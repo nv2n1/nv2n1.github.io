@@ -29,8 +29,7 @@ description: "XmVaCreateSimplePopupMenu — A RowColumn widget convenience creat
 <dt><code>XmVaCASCADEBUTTON</code></dt>
 <dd>This is followed by two additional arguments. The set specifies one button in the PopupMenu and some of its resource values. The button created is a CascadeButtonGadget. Following are the additional two arguments, in order:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>label</i></dt>
 <dd>The label string, of type <code>XmString</code></dd>
 <dt><i>mnemonic</i></dt>
@@ -39,8 +38,7 @@ description: "XmVaCreateSimplePopupMenu — A RowColumn widget convenience creat
 <dt><code>XmVaPUSHBUTTON</code></dt>
 <dd>This is followed by four additional arguments. The set specifies one button in the PopupMenu and some of its resource values. The button created is a PushButtonGadget. Following are the additional four arguments, in order:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>label</i></dt>
 <dd>The label string, of type <code>XmString</code></dd>
 <dt><i>mnemonic</i></dt>
@@ -53,8 +51,7 @@ description: "XmVaCreateSimplePopupMenu — A RowColumn widget convenience creat
 <dt><code>XmVaRADIOBUTTON</code></dt>
 <dd>This is followed by four additional arguments. The set specifies one button in the PopupMenu and some of its resource values. The button created is a ToggleButtonGadget. Following are the additional four arguments, in order:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>label</i></dt>
 <dd>The label string, of type <code>XmString</code></dd>
 <dt><i>mnemonic</i></dt>
@@ -67,8 +64,7 @@ description: "XmVaCreateSimplePopupMenu — A RowColumn widget convenience creat
 <dt><code>XmVaCHECKBUTTON</code></dt>
 <dd>This is followed by four additional arguments. The set specifies one button in the PopupMenu and some of its resource values. The button created is a ToggleButtonGadget. Following are the additional four arguments, in order:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>label</i></dt>
 <dd>The label string, of type <code>XmString</code></dd>
 <dt><i>mnemonic</i></dt>
@@ -81,8 +77,7 @@ description: "XmVaCreateSimplePopupMenu — A RowColumn widget convenience creat
 <dt><code>XmVaTITLE</code></dt>
 <dd>This is followed by one additional argument. The pair specifies a title LabelGadget in the PopupMenu. Following is the additional argument:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>title</i></dt>
 <dd>The title string, of type <code>XmString</code></dd></dl>
 </dl>
@@ -95,8 +90,7 @@ description: "XmVaCreateSimplePopupMenu — A RowColumn widget convenience creat
 <dt><code>XtVaTypedArg</code></dt>
 <dd>This is followed by four additional arguments. The set specifies a resource and its value for the RowColumn widget. A resource type conversion is performed if necessary. Following are the additional four arguments, in order:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>name</i></dt>
 <dd>The resource name, of type <code>String</code></dd>
 <dt><i>type</i></dt>

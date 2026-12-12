@@ -10,7 +10,7 @@ description: "giftopnm – convert a GIF file into a portable anymap"
 
 <p> giftopnm &#8211; convert a GIF file into a portable anymap </p>
 <h2>SYNOPSIS</h2>
-<p> <code>giftopnm</code> [<code>&#8211;alphaout=</code>{<i>alpha-filename</i>,<code>&#8211;</code>}] [<code>-verbose</code>] [<code>-comments</code>] [<code>-image</code> <i>N</i>] [<i>GIFfile</i>] </p>
+<p> <code>giftopnm</code> [<code>--alphaout=</code>{<i>alpha-filename</i>,<code>--</code>}] [<code>-verbose</code>] [<code>-comments</code>] [<code>-image</code> <i>N</i>] [<i>GIFfile</i>] </p>
 <h2>DESCRIPTION</h2>
 <p> This is a graphics format converter from the GIF format to the PNM (i.e. PBM, PGM, or PPM) format. </p>
 <p> If the image contains only black and maximally bright white, the output is PBM. If the image contains more than those two colors, but only grays, the output is PGM. If the image contains other colors, the output is PPM. </p>
@@ -18,9 +18,9 @@ description: "giftopnm – convert a GIF file into a portable anymap"
 <p> A GIF image contains rectangular pixels. They all have the same aspect ratio, but may not be square (it&#8217;s actually quite unusual for them not to be square, but it could happen). The pixels of a Netpbm image are always square. Because of the engineering complexity to do otherwise, <code>giftopnm</code> converts a GIF image to a Netpbm image pixel-for-pixel. This means if the GIF pixels are not square, the Netpbm output image has the wrong aspect ratio. In this case, <code>giftopnm</code> issues an informational message telling you to run <code>pnmscale</code> to correct the output. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;alphaout=</code><i>alpha-filename</i></dt>
-<dd> <code>giftopnm </code> creates a PGM (portable graymap) file containing the alpha channel values in the input image. If the input image doesn&#8217;t contain an alpha channel, the <i>alpha-filename</i> file contains all zero (transparent) alpha values. If you don&#8217;t specify <code>&#8211;alphaout</code>, <code>giftopnm</code> does not generate an alpha file, and if the input image has an alpha channel, <code>giftopnm</code> simply discards it. </dd>
-<p> If you specify <code>&#8211;</code> as the filename, <code>giftopnm</code> writes the alpha output to Standard Output and discards the image. </p>
+<dt><code>--alphaout=</code><i>alpha-filename</i></dt>
+<dd> <code>giftopnm </code> creates a PGM (portable graymap) file containing the alpha channel values in the input image. If the input image doesn&#8217;t contain an alpha channel, the <i>alpha-filename</i> file contains all zero (transparent) alpha values. If you don&#8217;t specify <code>--alphaout</code>, <code>giftopnm</code> does not generate an alpha file, and if the input image has an alpha channel, <code>giftopnm</code> simply discards it. </dd>
+<p> If you specify <code>--</code> as the filename, <code>giftopnm</code> writes the alpha output to Standard Output and discards the image. </p>
 <p> See <code><a href="/docs/linux/man/1-pnmcomp/">pnmcomp</a></code>(1) for one way to use the alpha output file.</p>
 <dt><code>-verbose</code></dt>
 <dd> Produce verbose output about the GIF file input.</dd>

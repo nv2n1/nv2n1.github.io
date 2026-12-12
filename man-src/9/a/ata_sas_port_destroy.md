@@ -13,8 +13,7 @@ description: "ata_sas_port_destroy – Destroy a SATA port allocated by ata_sas_
 <h2>Arguments</h2>
 <p><i>ap</i></p>
 <dl>
-<dd>
-</dd><dd>SATA port to destroy</dd></dl>
+<dd>SATA port to destroy</dd></dl>
 <h2>Author</h2>
 <p><code>Jeff Garzik</code></p>
 <dl>

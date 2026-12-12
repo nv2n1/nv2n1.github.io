@@ -15,23 +15,23 @@ description: "genhash – md5 hash generation tool for remote web pages"
 <p> <code>genhash</code> is a tool used for generating md5sum hashes of remote web pages. <code>genhash</code> can use HTTP or HTTPS to connect to the web page. The output by this utility includes the HTTP header, page data, and the md5sum of the data. This md5sum can then be used within the <code><a href="/docs/linux/man/8-keepalived/">keepalived</a>(8)</code> program, for monitoring HTTP and HTTPS services.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;use-ssl, -S</code></dt>
+<dt><code>--use-ssl, -S</code></dt>
 <dd> Use SSL to connect to the server.</dd>
-<dt><code>&#8211;server &lt;host&gt;, -s</code></dt>
+<dt><code>--server &lt;host&gt;, -s</code></dt>
 <dd> Specify the ip address to connect to.</dd>
-<dt><code>&#8211;port &lt;port&gt;, -p</code></dt>
+<dt><code>--port &lt;port&gt;, -p</code></dt>
 <dd> Specify the port to connect to.</dd>
-<dt><code>&#8211;url &lt;url&gt;, -u</code></dt>
+<dt><code>--url &lt;url&gt;, -u</code></dt>
 <dd> Specify the path to the file you want to generate the hash of.</dd>
-<dt><code>&#8211;use-virtualhost &lt;host&gt;, -V</code></dt>
+<dt><code>--use-virtualhost &lt;host&gt;, -V</code></dt>
 <dd> Specify the virtual host to send along with the HTTP headers.</dd>
-<dt><code>&#8211;hash &lt;alg&gt;, -H</code></dt>
+<dt><code>--hash &lt;alg&gt;, -H</code></dt>
 <dd> Specify the hash algorithm to make a digest of the target page. Consult the help screen for list of available ones with a mark of the default one.</dd>
-<dt><code>&#8211;verbose, -v</code></dt>
+<dt><code>--verbose, -v</code></dt>
 <dd> Be verbose with the output.</dd>
-<dt><code>&#8211;help, -h</code></dt>
+<dt><code>--help, -h</code></dt>
 <dd> Display the program help screen and exit.</dd>
-<dt><code>&#8211;release, -r</code></dt>
+<dt><code>--release, -r</code></dt>
 <dd> Display the release number (version) and exit.</dd>
 </dl>
 <h2>SEE ALSO</h2>

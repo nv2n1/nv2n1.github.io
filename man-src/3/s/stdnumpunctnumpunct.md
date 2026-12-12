@@ -4,6 +4,7 @@ name: "stdnumpunctnumpunct"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnumpunctnumpunct/"
+description: "std::numpunct<CharT>::~numpunct - std::numpunct<CharT>::~numpunct"
 ---
 
 std::numpunct&lt;CharT&gt;::~numpunct - std::numpunct&lt;CharT&gt;::~numpunct

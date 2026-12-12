@@ -33,7 +33,7 @@ description: "ztrevc.f –"
  input matrix. If Q is the unitary factor that reduces a matrix A to
  Schur form T, then Q*X and Q*Y are the matrices of right and left
  eigenvectors of A.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>SIDE</i> </dd>
@@ -117,7 +117,7 @@ description: "ztrevc.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -136,7 +136,7 @@ description: "ztrevc.f –"
  Each eigenvector is normalized so that the element of largest
  magnitude has magnitude 1; here the magnitude of a complex number
  (x,y) is taken to be |x| + |y|.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 218 of file ztrevc.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

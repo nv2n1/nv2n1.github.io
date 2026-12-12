@@ -15,8 +15,7 @@ description: "ps_mem – Memory profiling tool"
 <p> The ps_mem tool can determine how much RAM is used per program (not per process). </p>
 <p> In detail it reports: </p>
 <dl>
-<dt>
-</dt><dd> sum(private RAM for program processes) + sum(Shared RAM for program processes).
+<dd> sum(private RAM for program processes) + sum(Shared RAM for program processes).
 </dd></dl>
 <p> The shared RAM is problematic to calculate, and the tool automatically selects the most accurate method available for the running kernel.</p>
 <h2>OPTIONS</h2>

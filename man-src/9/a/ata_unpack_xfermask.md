@@ -13,8 +13,7 @@ description: "ata_unpack_xfermask – Unpack xfer_mask into pio, mwdma and udma 
 <h2>Arguments</h2>
 <p><i>xfer_mask</i></p>
 <dl>
-<dd>
-</dd><dd>xfer_mask to unpack</dd></dl>
+<dd>xfer_mask to unpack</dd></dl>
 <p> <i>pio_mask</i></p>
 <dl>
 <dd>resulting pio_mask</dd></dl>

@@ -5,6 +5,7 @@ name: "prove"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-prove/"
+description: "prove - Run tests through a TAP harness."
 ---
 
 prove - Run tests through a TAP harness. 

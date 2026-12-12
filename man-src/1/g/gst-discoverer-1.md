@@ -16,15 +16,15 @@ description: "gst-discoverer-1.0 – Display file metadata and stream informatio
 <h2>OPTIONS</h2>
 <p> <i>gst-discoverer-1.0</i> accepts the following options:</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help synopsis and available FLAGS</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Output all available information</dd>
-<dt><code>-a, &#8211;async</code></dt>
+<dt><code>-a, --async</code></dt>
 <dd> Use asynchronous code path</dd>
-<dt><code>-t, &#8211;timeout=T</code></dt>
+<dt><code>-t, --timeout=T</code></dt>
 <dd> Specify timeout in seconds (default: 10 seconds)</dd>
-<dt><code>-c, &#8211;toc</code></dt>
+<dt><code>-c, --toc</code></dt>
 <dd> Output TOC (chapters and editions) if available</dd>
 </dl>
 <h2>SEE ALSO</h2>

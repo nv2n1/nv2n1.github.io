@@ -12,7 +12,7 @@ description: "vmware – VMware SVGA video driver"
 <pre><code>Section &#34;Device&#34;</code>
 <code> Identifier &#34;</code><i>devname</i><code>&#34;</code>
 <code> Driver &#34;vmware&#34;</code>
-&nbsp;<wbr>&nbsp;...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>vmware </code> is an Xorg driver for VMware virtual video cards.</p>
@@ -45,7 +45,7 @@ description: "vmware – VMware SVGA video driver"
 <dd>This is a developer convenience option and should not be used by distros or normal users. When enabled, it copies software rendered contents to a 3D surface before presenting it, so that the visible screen is always present on a 3D surface. Default: off.</dd>
 <dt><code>Option &#34;RenderCheck&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
 <dd>This is a developer convenience option and should not be used by distros or normal users. When enabled, it tries to use 3D acceleration for all XRender operations where 3D acceleration is supported, resulting in a considerable slowdown due to the increased number of readbacks of accelerated contents from host to guest. This option is used to verify that the accelerated Xrender paths works correctly with the &quot;rendercheck&quot; application. Default: off.</dd>
-<dt></dt></dl>
+</dl>
 <h2>See Also</h2>
 <dd><a href="/docs/linux/man/1-xorg/">Xorg</a>(1), <a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a>(5), <a href="/docs/linux/man/1-xserver/">Xserver</a>(1), <a href="/docs/linux/man/7-x/">X</a>(7), <a href="/docs/linux/man/1-xrandr/">xrandr</a>(1)</dd>
 <h2>Authors</h2>

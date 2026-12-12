@@ -11,7 +11,7 @@ description: "svnserve.conf – Repository configuration file for svnserve"
 <h2>Synopsis</h2>
 <dl>
 <dt><i>repository-path</i><code>/conf/svnserve.conf</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>Description</h2>
 <p><code>svnserve.conf</code> controls the behavior of the <code>svnserve</code> daemon on a per-repository basis. It is located in the <code>conf</code> subdirectory of the repository. </p>
 <p> The overall structure of the file is the same as the structure of Subversion user configuration files. At the top level are sections, which are specified by words in square brackets; inside each section are variable definitions of the form &quot;variable = value&quot;. Lines beginning with &#8216;#&#8217; are ignored. <code>svnserve.conf</code> currently uses only one section named &quot;general&quot;, and supports the following variables: </p>

@@ -33,20 +33,19 @@ description: "docker-image-ls – List images"
 </dl>
 <h2>Format</h2>
 <p> Pretty-print images using a Go template.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;Valid placeholders:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.ID &#8211; Image ID<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.Repository &#8211; Image repository<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.Tag &#8211; Image tag<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.Digest &#8211; Image digest<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.CreatedSince &#8211; Elapsed time since the image was created<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.CreatedAt &#8211; Time when the image was created<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.Size &#8211; Image disk size </p>
+&nbsp;&nbsp;&nbsp;Valid placeholders:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.ID &#8211; Image ID<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.Repository &#8211; Image repository<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.Tag &#8211; Image tag<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.Digest &#8211; Image digest<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.CreatedSince &#8211; Elapsed time since the image was created<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.CreatedAt &#8211; Time when the image was created<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.Size &#8211; Image disk size </p>
 <h2>EXAMPLES</h2>
 <h2>Listing the images</h2>
 <p> To list the images in a local repository (not the registry) run: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 docker image ls
 </pre>
@@ -54,8 +53,7 @@ docker image ls
 <p> The list will contain the image repository name, a tag for the image, and an image ID, when it was created and its virtual size. Columns: REPOSITORY, TAG, IMAGE ID, CREATED, and SIZE. </p>
 <p> The docker image ls command takes an optional [REPOSITORY[:TAG]] argument that restricts the list to images that match the argument. If you specify REPOSITORY but no TAG, the docker image ls command lists all images in the given repository. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 docker image ls java
 </pre>
@@ -63,16 +61,14 @@ docker image ls java
 <p> The [REPOSITORY[:TAG]] value must be an &quot;exact match&quot;. This means that, for example, docker image ls jav does not match the image java. </p>
 <p> If both REPOSITORY and TAG are provided, only images matching that repository and tag are listed. To find all local images in the &quot;java&quot; repository with tag &quot;8&quot; you can use: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 docker image ls java:8
 </pre>
 </dd></dl>
 <p> To get a verbose list of images which contains all the intermediate images used in builds use <code>-a</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 docker image ls -a
 </pre>
@@ -82,8 +78,7 @@ docker image ls -a
 <p> When using the &#8211;format option, the image command will either output the data exactly as the template declares or, when using the table directive, will include column headers as well. You can use special characters like 	 for inserting tab spacing between columns. </p>
 <p> The following example uses a template without headers and outputs the ID and Repository entries separated by a colon for all images: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 docker images-- format "&#123;&#123;.ID}}: &#123;&#123;.Repository}}" 77af4d6b9913 : &lt;none&gt;
                                                                      b6fa739cedf5 : committ 78a85c484bad : ipbabble 30557a29d5ab : docker 5ed6274db6ce : &lt;none&gt; 746b819f315e : postgres 746b819f315e : postgres 746b819f315e : postgres 746b819f315e : postgres
@@ -91,8 +86,7 @@ docker images-- format "&#123;&#123;.ID}}: &#123;&#123;.Repository}}" 77af4d6b99
 </dd></dl>
 <p> To list all images with their repository and tag in a table format you can use: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 docker images-- format "table &#123;&#123;.ID}}	&#123;&#123;.Repository}}	&#123;&#123;.Tag}}" IMAGE ID REPOSITORY TAG 77af4d6b9913 &lt; none &gt; &lt;none&gt;
                                                                                                                     b6fa739cedf5 committ latest 78a85c484bad ipbabble&lt;none&gt; 30557a29d5ab docker latest 5ed6274db6ce &lt; none &gt; &lt;none&gt; 746b819f315e postgres 9 746b819f315e postgres 9.3 746b819f315e postgres 9.3.5 746b819f315e postgres latest
@@ -102,19 +96,18 @@ docker images-- format "table &#123;&#123;.ID}}	&#123;&#123;.Repository}}	&#123;
 <h2>Listing only the shortened image IDs</h2>
 <p> Listing just the shortened image IDs. This can be useful for some automated tools. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 docker image ls -q
 </pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> <code>-a</code>, <code>&#8211;all</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Show all images (default hides intermediate images)</p>
-<p> <code>&#8211;digests</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Show digests</p>
-<p> <code>-f</code>, <code>&#8211;filter</code>= <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Filter output based on conditions provided</p>
-<p> <code>&#8211;format</code>=&quot;&quot; <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Pretty-print images using a Go template</p>
-<p> <code>-h</code>, <code>&#8211;help</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>help for ls</p>
-<p> <code>&#8211;no-trunc</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Don&#8217;t truncate output</p>
-<p> <code>-q</code>, <code>&#8211;quiet</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Only show image IDs</p>
+<p> <code>-a</code>, <code>--all</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Show all images (default hides intermediate images)</p>
+<p> <code>--digests</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Show digests</p>
+<p> <code>-f</code>, <code>--filter</code>= <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Filter output based on conditions provided</p>
+<p> <code>--format</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Pretty-print images using a Go template</p>
+<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for ls</p>
+<p> <code>--no-trunc</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Don&#8217;t truncate output</p>
+<p> <code>-q</code>, <code>--quiet</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Only show image IDs</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-docker-image/">docker-image</a>(1)</code> </p>

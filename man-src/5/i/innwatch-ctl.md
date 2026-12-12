@@ -4,6 +4,7 @@ name: "innwatch-ctl"
 section: "5"
 letter: "i"
 url: "/docs/linux/man/5-innwatch-ctl/"
+description: "innwatch.ctl - control Usenet supervision by innwatch"
 ---
 
 innwatch.ctl - control Usenet supervision by innwatch
@@ -14,10 +15,10 @@ The file <i>&lt;pathetc in inn.conf&gt;/innwatch.ctl</i> is used to determine wh
 
  The file consists of a series of lines; blank lines and lines beginning with a number sign (``#'') are ignored. All other lines consist of seven fields, each preceded by a delimiting character, for example: 
 
- <pre><dl><dt></dt><dd>:label:state:condition:test:limit:command:reason
+ <pre><dl><dd>:label:state:condition:test:limit:command:reason
 </dd></dl>
 or
-<dl><dt></dt><dd>@label [at] state@condition [at] test@limit [at] command@reason
+<dl><dd>@label [at] state@condition [at] test@limit [at] command@reason
 </dd></dl></pre>The delimiter can be any one of several non-alphanumeric characters that does not appear elsewhere in the line; there is no way to quote it to include it in any of the fields. Any of ``!'', ``,'', ``:'', ``@'', ``;'', or ``?'' is a good choice. Each line can have a different delimiter; the first character on each line is the delimiter for that line. White space surrounding delimiters, except before the first, is ignored, and does not form part of the fields; white space within fields is permitted. All delimiters must be present. 
 
  The first field is a label for this control line. It is used as an internal state indicator and in <i>ctlinnd</i> messages to control the server. If this field is empty, the line number is used. 

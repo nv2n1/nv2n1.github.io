@@ -35,7 +35,7 @@ description: "include/antlr3input.h –"
 <p> The first implementation of this stream was ASCII 8 bit, but any character size and encoding can in theory be used, so long as they can return a 32 bit Integer representation of their characters amd efficiently mark and revert to specific offsets into their input streams.</p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_LEX_STATE_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_LEX_STATE</code>&quot; </p>
+<p>&nbsp;&nbsp;<code>ANTLR3_LEX_STATE</code>&quot; </p>
 <p> Structure for track lex input states as part of <code>mark()</code> and rewind() of lexer.</p>
 <h2>Function Documentation</h2>
 <h3>void antlr3AsciiSetupStream (<code>pANTLR3_INPUT_STREAM</code> input, <code>ANTLR3_UINT32</code> type)</h3>
@@ -44,8 +44,7 @@ description: "include/antlr3input.h –"
 <dd><i>input</i> Input stream context pointer</dd></dl>
 <p> <code>Remarks:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>Many of the 8 bit ASCII oriented file stream handling functions will be usable by any or at least some other input streams. Therefore it is perfectly acceptable to call this function to install the ASCII handler then override just those functions that would not work for the particular input encoding, such as consume for instance.</dd></dl>
 </dl>
@@ -60,8 +59,7 @@ description: "include/antlr3input.h –"
 <dd><i>input</i> Input stream context pointer</dd></dl>
 <p> <code>Remarks:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>Strictly speaking, there is no such thing as a UCS2 input stream as the term tends to confuse the notions of character encoding, unicode and so on. However because there will possibly be a need for a UTF-16 stream, I needed to identify 16 bit streams that do not support surrogate encodings and UCS2 is how it is mostly referred to. For instance Java, Oracle and others use a 16 bit encoding of characters and so this type of stream is very common. Take it to mean, therefore, a straight 16 bit uncomplicated encoding of Unicode code points.</dd></dl>
 </dl>

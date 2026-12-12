@@ -508,8 +508,7 @@ description: "XmMessageBox — The MessageBox widget class"
 <dt><code>XmNdefaultButtonType</code></dt>
 <dd>Specifies the default PushButton. A value of <code>XmDIALOG_NONE</code> means that there should be no default PushButton. The following types are valid:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmDIALOG_CANCEL_BUTTON</code></dd>
 <dt> &bull;</dt>
@@ -522,8 +521,7 @@ description: "XmMessageBox — The MessageBox widget class"
 <dt><code>XmNdialogType</code></dt>
 <dd>Specifies the type of MessageBox dialog, which determines the default message symbol. The following are the possible values for this resource:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmDIALOG_ERROR</code></dt>
 <dd>Indicates an ErrorDialog.</dd>
 <dt><code>XmDIALOG_INFORMATION</code></dt>
@@ -546,8 +544,7 @@ description: "XmMessageBox — The MessageBox widget class"
 <dt><code>XmNmessageAlignment</code></dt>
 <dd>Controls the alignment of the message Label. Possible values include the following:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmALIGNMENT_BEGINNING</code> (default)</dd>
 <dt> &bull;</dt>

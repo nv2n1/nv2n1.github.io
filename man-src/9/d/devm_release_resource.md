@@ -13,8 +13,7 @@ description: "devm_release_resource – release a previously requested resource"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device for which to release the resource</dd></dl>
+<dd>device for which to release the resource</dd></dl>
 <p> <i>new</i></p>
 <dl>
 <dd>descriptor of the resource to release</dd></dl>

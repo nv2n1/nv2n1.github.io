@@ -31,8 +31,7 @@ description: "ods-enforcerd – OpenDNSSEC Policy Enforcer daemon"
 <h2>Signals</h2>
 <dl>
 <dt>The ods-enforcerd can be controlled using the ods-control utility. Signals may also be used.</dt>
-<dd>
-</dd><dt>SIGHUP</dt>
+<dt>SIGHUP</dt>
 <dd>ods-enforcerd runs on a schedule defined in conf.xml; this signal will interrupt that and force the daemon to wake up.</dd>
 <dt>SIGINT, SIGTERM</dt>
 <dd>Force the daemon to stop (if it is running it will finish what it is doing first).</dd></dl>

@@ -26,7 +26,7 @@ description: "log4cpp::Win32DebugAppender –"
 <h2>Detailed Description</h2>
 <p><code>Win32DebugAppender</code> simply sends the log message to the default system debugger on Win32 systems. </p>
 <p> This is useful for users of MSVC and Borland because the log messages will show up in the debugger window. </p>
-<p>&nbsp;<wbr><code>NB:</code>&nbsp;<wbr>This class is only available on Win32 platforms.&nbsp;<wbr></p>
+<p>&nbsp;<code>NB:</code>&nbsp;This class is only available on Win32 platforms.&nbsp;</p>
 <h2>Constructor &amp; Destructor Documentation</h2>
 <h3>log4cpp::Win32DebugAppender::Win32DebugAppender (const std::string &amp;name)</h3>
 <p>Constructor. </p>

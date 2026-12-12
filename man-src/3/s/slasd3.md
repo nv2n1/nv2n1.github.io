@@ -18,8 +18,7 @@ description: "slasd3.f –"
 <p> <code>SLASD3</code> finds all square roots of the roots of the secular equation, as defined by the values in D and Z, and then updates the singular vectors by matrix multiplication. Used by sbdsdc. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SLASD3 finds all the square roots of the roots of the secular
  equation, as defined by the values in D and Z.  It makes the
@@ -33,11 +32,10 @@ description: "slasd3.f –"
  without guard digits, but we know of none.
  SLASD3 is called from SLASD1.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>NL</i> </dd>
+<dd> <i>NL</i> </dd>
 <pre>
           NL is INTEGER
          The row dimension of the upper block.  NL &gt;= 1.
@@ -166,22 +164,19 @@ and the third is dense.The first column of U and the row of
          &lt; 0:  if INFO = -i, the i-th argument had an illegal value.
          &gt; 0:  if INFO = 1, a singular value did not converge
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Ming Gu and Huan Ren, Computer Science Division, University of California at Berkeley, USA</dd></dl>
+<dd> Ming Gu and Huan Ren, Computer Science Division, University of California at Berkeley, USA</dd></dl>
 <p> Definition at line 224 of file slasd3.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

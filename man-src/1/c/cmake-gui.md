@@ -20,22 +20,22 @@ cmake - gui[options] cmake - gui[options]&lt;path - to - source&gt; cmake - gui[
 <p> CMake is a cross-platform build system generator. Projects specify their build process with platform-independent CMake listfiles included in each directory of a source tree with the name CMakeLists.txt. Users build a project by using CMake to generate a build system for a native tool on their platform. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;copyright [file]</code></dt>
+<dt><code>--copyright [file]</code></dt>
 <dd> Print the CMake copyright and exit. </dd>
 <p> If a file is specified, the copyright is written into it. </p>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print usage information and exit. </dd>
 <p> Usage describes the basic command line interface and its options. </p>
-<dt><code>&#8211;help-full [file]</code></dt>
+<dt><code>--help-full [file]</code></dt>
 <dd> Print full help and exit. </dd>
 <p> Full help displays most of the documentation provided by the UNIX man page. It is provided for use on non-UNIX platforms, but is also convenient if the man page is not installed. If a file is specified, the help is written into it. </p>
-<dt><code>&#8211;help-html [file]</code></dt>
+<dt><code>--help-html [file]</code></dt>
 <dd> Print full help in HTML format. </dd>
 <p> This option is used by CMake authors to help produce web pages. If a file is specified, the help is written into it. </p>
-<dt><code>&#8211;help-man [file]</code></dt>
+<dt><code>--help-man [file]</code></dt>
 <dd> Print full help as a UNIX man page and exit. </dd>
 <p> This option is used by the cmake build to generate the UNIX man page. If a file is specified, the help is written into it. </p>
-<dt><code>&#8211;version [file]</code></dt>
+<dt><code>--version [file]</code></dt>
 <dd> Show program name/version banner and exit. </dd>
 <p> If a file is specified, the version is written into it. </p>
 </dl>
@@ -45,16 +45,16 @@ cmake - gui[options] cmake - gui[options]&lt;path - to - source&gt; cmake - gui[
 <dt><code>Unix Makefiles</code></dt>
 <dd> Generates standard UNIX makefiles. </dd>
 <p> A hierarchy of UNIX makefiles is generated into the build tree. Any standard UNIX-style make program can build the project through the default make target. A &quot;make install&quot; target is also provided. </p>
-<dt><code>CodeBlocks &#8211; Unix Makefiles</code></dt>
+<dt><code>CodeBlocks -- Unix Makefiles</code></dt>
 <dd> Generates CodeBlocks project files. </dd>
 <p> Project files for CodeBlocks will be created in the top directory and in every subdirectory which features a CMakeLists.txt file containing a PROJECT() call. Additionally a hierarchy of makefiles is generated into the build tree. The appropriate make program can build the project through the default make target. A &quot;make install&quot; target is also provided. </p>
-<dt><code>Eclipse CDT4 &#8211; Unix Makefiles</code></dt>
+<dt><code>Eclipse CDT4 -- Unix Makefiles</code></dt>
 <dd> Generates Eclipse CDT 4.0 project files. </dd>
 <p> Project files for Eclipse will be created in the top directory and will have a linked resource to every subdirectory which features a CMakeLists.txt file containing a PROJECT() call.Additionally a hierarchy of makefiles is generated into the build tree. The appropriate make program can build the project through the default make target. A &quot;make install&quot; target is also provided. </p>
 <dt><code>KDevelop3</code></dt>
 <dd> Generates KDevelop 3 project files. </dd>
 <p> Project files for KDevelop 3 will be created in the top directory and in every subdirectory which features a CMakeLists.txt file containing a PROJECT() call. If you change the settings using KDevelop cmake will try its best to keep your changes when regenerating the project files. Additionally a hierarchy of UNIX makefiles is generated into the build tree. Any standard UNIX-style make program can build the project through the default make target. A &quot;make install&quot; target is also provided. </p>
-<dt><code>KDevelop3 &#8211; Unix Makefiles</code></dt>
+<dt><code>KDevelop3 -- Unix Makefiles</code></dt>
 <dd> Generates KDevelop 3 project files. </dd>
 <p> Project files for KDevelop 3 will be created in the top directory and in every subdirectory which features a CMakeLists.txt file containing a PROJECT() call. If you change the settings using KDevelop cmake will try its best to keep your changes when regenerating the project files. Additionally a hierarchy of UNIX makefiles is generated into the build tree. Any standard UNIX-style make program can build the project through the default make target. A &quot;make install&quot; target is also provided. </p>
 </dl>

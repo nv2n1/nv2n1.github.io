@@ -4,6 +4,7 @@ name: "ncl_isosrfhr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_isosrfhr/"
+description: "Isosrfhr - Draws a wireframe surface with hidden contours removed."
 ---
 
 Isosrfhr - Draws a wireframe surface with hidden contours removed. 

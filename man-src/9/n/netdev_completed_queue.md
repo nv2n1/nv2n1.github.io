@@ -13,8 +13,7 @@ description: "netdev_completed_queue – report bytes and packets completed by d
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>network device</dd></dl>
+<dd>network device</dd></dl>
 <p> <i>pkts</i></p>
 <dl>
 <dd>actual number of packets sent over the medium</dd></dl>

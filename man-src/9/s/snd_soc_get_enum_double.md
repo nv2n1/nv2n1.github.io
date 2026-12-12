@@ -4,6 +4,7 @@ name: "snd_soc_get_enum_double"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_get_enum_double/"
+description: "snd_soc_get_enum_double - enumerated double mixer get callback"
 ---
 
 snd_soc_get_enum_double - enumerated double mixer get callback
@@ -15,7 +16,7 @@ snd_soc_get_enum_double - enumerated double mixer get callback
 <h2>Arguments</h2>
 
 <i>kcontrol</i>
-<dl><dd></dd><dd>mixer control</dd></dl>
+<dl><dd>mixer control</dd></dl>
  
 
  <i>ucontrol</i>

@@ -11,8 +11,8 @@ description: "doveconf – Dovecot's configuration dumping utility"
 <p> doveconf &#8211; Dovecot&#8217;s configuration dumping utility</p>
 <h2>SYNOPSIS</h2>
 <p> <code>doveconf</code> [<code>-adnNSx</code>] [<code>-c</code> <i>config-file</i>] [<code>-f</code> <i>filter</i>] [<code>-m</code> <i>module</i>]<br/>
- <code>doveconf</code> [<code>-n</code>] [<code>-c</code> <i>config-file</i>] <i>section_name</i>&nbsp;<wbr>&#8230;<br/>
- <code>doveconf</code> [<code>-h</code>] [<code>-c</code> <i>config-file</i>] [<code>-f</code> <i>filter</i>] <i>setting_name</i>&nbsp;<wbr>&#8230;</p>
+ <code>doveconf</code> [<code>-n</code>] [<code>-c</code> <i>config-file</i>] <i>section_name</i>&nbsp;&#8230;<br/>
+ <code>doveconf</code> [<code>-h</code>] [<code>-c</code> <i>config-file</i>] [<code>-f</code> <i>filter</i>] <i>setting_name</i>&nbsp;&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> <code>doveconf</code> reads and parses Dovecot&#8217;s configuration files and converts them into a simpler format used by the rest of Dovecot. All standalone programs, such as <code><a href="/docs/linux/man/1-dovecot/">dovecot</a></code>(1) and <code><a href="/docs/linux/man/1-dovecot-lda/">dovecot-lda</a></code>(1), will first get their settings by executing doveconf. </p>
 <p> For system administrators, <code>doveconf</code> is mainly useful for dumping the configuration in easy human readable output.</p>
@@ -20,11 +20,11 @@ description: "doveconf – Dovecot's configuration dumping utility"
 <dl>
 <dt><code>-a</code></dt>
 <dd> Show all settings with their currently configured values.</dd>
-<dt><code>-c</code><i>&nbsp;<wbr>config-file</i></dt>
+<dt><code>-c</code><i>&nbsp;config-file</i></dt>
 <dd> read configuration from the given <i>config-file</i>. By default <i>/etc/dovecot/dovecot.conf</i> will be used.</dd>
 <dt><code>-d</code></dt>
 <dd> Show the setting&#8217;s default value instead of the one currently configured.</dd>
-<dt><code>-f</code><i>&nbsp;<wbr>filter</i></dt>
+<dt><code>-f</code><i>&nbsp;filter</i></dt>
 <dd> Show the matching configuration for the specified <i>filter</i> condition. The <i>filter</i> option string has to be given as <i>name</i><code>=</code><i>value</i> pair. For multiple filter conditions the <code>-f</code> option can be supplied multiple times.<br/>
  Possible names for the <i>filter</i> are:</dd>
 <dl>
@@ -42,11 +42,10 @@ description: "doveconf – Dovecot's configuration dumping utility"
 </dl>
 <dt><code>-h</code></dt>
 <dd> Hide the setting&#8217;s name, show only the setting&#8217;s value.</dd>
-<dt><code>-m&nbsp;<wbr></code><i>module</i></dt>
+<dt><code>-m&nbsp;</code><i>module</i></dt>
 <dd> Show only settings for the given <i>module</i>.</dd>
 <dl>
-<dt>
-</dt><dd> e.g. <code>imap</code>, <code>imap-login</code>, <code>lmtp</code>, <code>pop3&nbsp;<wbr></code>or <code>pop3-login</code></dd></dl>
+<dd> e.g. <code>imap</code>, <code>imap-login</code>, <code>lmtp</code>, <code>pop3&nbsp;</code>or <code>pop3-login</code></dd></dl>
 <dt><code>-n</code></dt>
 <dd> Show only settings with non-default values.</dd>
 <dt><code>-N</code></dt>

@@ -5,6 +5,7 @@ name: "fwcscmp"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fwcscmp/"
+description: "fwcscmp - fuzzy comparison of two wide-character strings"
 ---
 
 fwcscmp - fuzzy comparison of two wide-character strings

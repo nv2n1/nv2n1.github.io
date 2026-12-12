@@ -4,6 +4,7 @@ name: "testmanifest"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-testmanifest/"
+description: "Test::Manifest - interact with a t/test_manifest file"
 ---
 
 Test::Manifest - interact with a t/test_manifest file 

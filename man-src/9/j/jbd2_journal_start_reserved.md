@@ -13,8 +13,7 @@ description: "jbd2_journal_start_reserved – start reserved handle"
 <h2>Arguments</h2>
 <p><i>handle</i></p>
 <dl>
-<dd>
-</dd><dd>handle to start</dd></dl>
+<dd>handle to start</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>&#8212; undescribed &#8212;</dd></dl>

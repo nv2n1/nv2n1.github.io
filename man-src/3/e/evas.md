@@ -916,7 +916,7 @@ description: "Evas.h – These routines are used for Evas library interaction."
  fprintf(stderr, 'WARNING: Memory is really low. Cleaning out RAM.);
  my_memory_cleanup();
  }</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References evas_alloc_error(). </p>
 <p> Referenced by evas_alloc_error().</p>
 <h3>EAPI void evas_color_argb_premul (int a, int * r, int * g, int * b)</h3>

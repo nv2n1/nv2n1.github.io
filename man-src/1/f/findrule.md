@@ -5,6 +5,7 @@ name: "findrule"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-findrule/"
+description: "findrule - command line wrapper to File::Find::Rule"
 ---
 
 findrule - command line wrapper to File::Find::Rule 

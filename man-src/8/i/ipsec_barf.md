@@ -10,12 +10,12 @@ description: "ipsec_barf – spew out collected IPsec debugging information"
 <p>ipsec_barf &#8211; spew out collected IPsec debugging information</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ipsec</code> <i>barf</i> [&#8211;short &#8211;maxlines&nbsp;<wbr><i>&lt;100&gt;</i>]</dt></dl>
+<dt> <code>ipsec</code> <i>barf</i> [&#8211;short &#8211;maxlines&nbsp;<i>&lt;100&gt;</i>]</dt></dl>
 <h2>Description</h2>
 <p><i>Barf</i></p>
 <dd>outputs (on standard output) a collection of debugging information (contents of files, selections from logs, etc.) related to the IPsec encryption/authentication system. It is primarily a convenience for remote debugging, a single command which packages up (and labels) all information that might be relevant to diagnosing a problem in IPsec. </dd>
-<p> The <code>&#8211;short</code> option limits the length of the log portion of <i>barf</i>&#8216;s output, which can otherwise be extremely voluminous if debug logging is turned on. </p>
-<p> <code>&#8211;maxlines &lt;100&gt;</code> option sets the length of some bits of information, currently netstat -rn. Useful on boxes where the routing table is thousands of lines long. Default is 100. </p>
+<p> The <code>--short</code> option limits the length of the log portion of <i>barf</i>&#8216;s output, which can otherwise be extremely voluminous if debug logging is turned on. </p>
+<p> <code>--maxlines &lt;100&gt;</code> option sets the length of some bits of information, currently netstat -rn. Useful on boxes where the routing table is thousands of lines long. Default is 100. </p>
 <p> On systems with systemd, ipsec barf will look for logs using the journalctl command. If the logfile= option is used, logs will also not be found by the ipsec barf command. </p>
 <p> <i>Barf</i> censors its output, replacing keys and secrets with brief checksums to avoid revealing sensitive information. </p>
 <p> Beware that the output of both commands is aimed at humans, not programs, and the output format is subject to change without warning. </p>

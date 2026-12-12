@@ -19,8 +19,7 @@ description: "Dpkg::Compression::Process – run compression/decompression proce
 <dt>$proc-&gt;set_compression_level($level)</dt>
 <dd>Select the compression level to use. It errors out if the level is not valid according to <tt>&quot;compression_is_valid_level&quot;</tt> (of <code>Dpkg::Compression</code>).</dd>
 <dt>my @exec = $proc-&gt;<i>get_compress_cmdline()</i></dt>
-<dd>
-</dd><dt>my @exec = $proc-&gt;<i>get_uncompress_cmdline()</i></dt>
+<dt>my @exec = $proc-&gt;<i>get_uncompress_cmdline()</i></dt>
 <dd>Returns a list ready to be passed to <tt>&quot;exec&quot;</tt>, its first element is the program name (either for compression or decompression) and the following elements are parameters for the program. </dd>
 <p> When executed the program acts as a filter between its standard input and its standard output.</p>
 <dt>$proc-&gt;compress(%opts)</dt>

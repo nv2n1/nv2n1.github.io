@@ -14,20 +14,20 @@ description: "mkfs.btrfs – create a btrfs filesystem"
 <p><code>mkfs.btrfs</code> is used to create the btrfs filesystem on a single or multiple devices. <i>&lt;device&gt;</i> is typically a block device but can be a file-backed image as well. Multiple devices are grouped by UUID of the filesystem. </p>
 <p> Before mounting such filesystem, the kernel module must know all the devices either via preceding execution of <code>btrfs device scan</code> or using the <code>device</code> mount option. See section <code>MULTIPLE DEVICES</code> for more details.</p>
 <h2>Options</h2>
-<p><code>-b|&#8211;byte-count </code><i>&lt;size&gt;</i></p>
+<p><code>-b|--byte-count </code><i>&lt;size&gt;</i></p>
 <dl>
 <dd>Specify the size of the filesystem. If this option is not used, then mkfs.btrfs uses the entire device space for the filesystem.</dd></dl>
-<p> <code>-d|&#8211;data </code><i>&lt;profile&gt;</i></p>
+<p> <code>-d|--data </code><i>&lt;profile&gt;</i></p>
 <dl>
 <dd>Specify the profile for the data block groups. Valid values are <i>raid0</i>, <i>raid1</i>, <i>raid5</i>, <i>raid6</i>, <i>raid10</i> or <i>single</i> or dup (case does not matter). </dd>
 <p> See <i>DUP PROFILES ON A SINGLE DEVICE</i> for more.</dl>
-<p> <code>-m|&#8211;metadata </code><i>&lt;profile&gt;</i></p>
+<p> <code>-m|--metadata </code><i>&lt;profile&gt;</i></p>
 <dl>
 <dd>Specify the profile for the metadata block groups. Valid values are <i>raid0</i>, <i>raid1</i>, <i>raid5</i>, <i>raid6</i>, <i>raid10</i>, <i>single</i> or <i>dup</i>, (case does not matter). </dd>
 <p> A single device filesystem will default to <i>DUP</i>, unless a SSD is detected. Then it will default to <i>single</i>. The detection is based on the value of <code>/sys/block/DEV/queue/rotational</code>, where <i>DEV</i> is the short name of the device. </p>
 <p> Note that the rotational status can be arbitrarily set by the underlying block device driver and may not reflect the true status (network block device, memory-backed SCSI devices etc). Use the options <i>&#8211;data/&#8211;metadata</i> to avoid confusion. </p>
 <p> See <i>DUP PROFILES ON A SINGLE DEVICE</i> for more details.</dl>
-<p> <code>-M|&#8211;mixed</code></p>
+<p> <code>-M|--mixed</code></p>
 <dl>
 <dd>Normally the data and metadata block groups are isolated. The <i>mixed</i> mode will remove the isolation and store both types in the same block group type. This helps to utilize the free space regardless of the purpose and is suitable for small devices. The separate allocation of block groups leads to a situation where the space is reserved for the other block group type, is not available for allocation and can lead to ENOSPC state. </dd>
 <p> The recommended size for the mixed mode is for filesystems less than 1GiB. The soft recommendation is to use it for filesystems smaller than 5GiB. The mixed mode may lead to degraded performance on larger filesystems, but is otherwise usable, even on multiple devices. </p>
@@ -37,10 +37,10 @@ description: "mkfs.btrfs – create a btrfs filesystem"
  versions up to 4.2.x forced the mixed mode for devices smaller than 1GiB. This has been removed in 4.3+ as it caused some usability issues. </dd>
 </dl>
 </dl>
-<p> <code>-l|&#8211;leafsize </code><i>&lt;size&gt;</i></p>
+<p> <code>-l|--leafsize </code><i>&lt;size&gt;</i></p>
 <dl>
 <dd>Alias for &#8211;nodesize. Deprecated.</dd></dl>
-<p> <code>-n|&#8211;nodesize </code><i>&lt;size&gt;</i></p>
+<p> <code>-n|--nodesize </code><i>&lt;size&gt;</i></p>
 <dl>
 <dd>Specify the nodesize, the tree block size in which btrfs stores metadata. The default value is 16KiB (16384) or the page size, whichever is bigger. Must be a multiple of the sectorsize and a power of 2, but not larger than 64KiB (65536). Leafsize always equals nodesize and the options are aliases. </dd>
 <p> Smaller node size increases fragmentation but leads to taller b-trees which in turn leads to lower locking contention. Higher node sizes give better packing and less fragmentation at the cost of more expensive memory operations while updating the metadata blocks. </p>
@@ -49,17 +49,17 @@ description: "mkfs.btrfs – create a btrfs filesystem"
  versions up to 3.11 set the nodesize to 4k. </dd>
 </dl>
 </dl>
-<p> <code>-s|&#8211;sectorsize </code><i>&lt;size&gt;</i></p>
+<p> <code>-s|--sectorsize </code><i>&lt;size&gt;</i></p>
 <dl>
 <dd>Specify the sectorsize, the minimum data block allocation unit. </dd>
 <p> The default value is the page size and is autodetected. If the sectorsize differs from the page size, the created filesystem may not be mountable by the kernel. Therefore it is not recommended to use this option unless you are going to mount it on a system with the appropriate page size.</dl>
-<p> <code>-L|&#8211;label </code><i>&lt;string&gt;</i></p>
+<p> <code>-L|--label </code><i>&lt;string&gt;</i></p>
 <dl>
 <dd>Specify a label for the filesystem. The <i>string</i> should be less than 256 bytes and must not contain newline characters.</dd></dl>
-<p> <code>-K|&#8211;nodiscard</code></p>
+<p> <code>-K|--nodiscard</code></p>
 <dl>
 <dd>Do not perform whole device TRIM operation on devices that are capable of that. This does not affect discard/trim operation when the filesystem is mounted. Please see the mount option <i>discard</i> for that in <code><a href="/docs/linux/man/5-btrfs/">btrfs</a></code>(5).</dd></dl>
-<p> <code>-r|&#8211;rootdir </code><i>&lt;rootdir&gt;</i></p>
+<p> <code>-r|--rootdir </code><i>&lt;rootdir&gt;</i></p>
 <dl>
 <dd>Populate the toplevel subvolume with files from <i>rootdir</i>. This does not require root permissions to write the new files or to mount the filesystem. </dd>
 <dl>
@@ -67,7 +67,7 @@ description: "mkfs.btrfs – create a btrfs filesystem"
  This option may enlarge the image or file to ensure it&#8217;s big enough to contain the files from <i>rootdir</i>. Since version 4.14.1 the filesystem size is not minimized. Please see option <i>&#8211;shrink</i> if you need that functionality. </dd>
 </dl>
 </dl>
-<p> <code>&#8211;shrink</code></p>
+<p> <code>--shrink</code></p>
 <dl>
 <dd>Shrink the filesystem to its minimal size, only works with <i>&#8211;rootdir</i> option. </dd>
 <p> If the destination is a regular file, this option will also truncate the file to the minimal size. Otherwise it will reduce the filesystem available space. Extra space will not be usable unless the filesystem is mounted and resized using <i>btrfs filesystem resize</i>. </p>
@@ -76,27 +76,27 @@ description: "mkfs.btrfs – create a btrfs filesystem"
  prior to version 4.14.1, the shrinking was done automatically. </dd>
 </dl>
 </dl>
-<p> <code>-O|&#8211;features </code><i>&lt;feature1&gt;</i><code>[,</code><i>&lt;feature2&gt;</i><code>&#8230;]</code></p>
+<p> <code>-O|--features </code><i>&lt;feature1&gt;</i><code>[,</code><i>&lt;feature2&gt;</i><code>&#8230;]</code></p>
 <dl>
 <dd>A list of filesystem features turned on at mkfs time. Not all features are supported by old kernels. To disable a feature, prefix it with <i>^</i>. </dd>
 <p> See section <code>FILESYSTEM FEATURES</code> for more details. To see all available features that mkfs.btrfs supports run: </p>
 <p> <code>mkfs.btrfs -O list-all</code></dl>
-<p> <code>-f|&#8211;force</code></p>
+<p> <code>-f|--force</code></p>
 <dl>
 <dd>Forcibly overwrite the block devices when an existing filesystem is detected. By default, mkfs.btrfs will utilize <i>libblkid</i> to check for any known filesystem on the devices. Alternatively you can use the <code>wipefs</code> utility to clear the devices.</dd></dl>
-<p> <code>-q|&#8211;quiet</code></p>
+<p> <code>-q|--quiet</code></p>
 <dl>
 <dd>Print only error or warning messages. Options &#8211;features or &#8211;help are unaffected.</dd></dl>
-<p> <code>-U|&#8211;uuid </code><i>&lt;UUID&gt;</i></p>
+<p> <code>-U|--uuid </code><i>&lt;UUID&gt;</i></p>
 <dl>
 <dd>Create the filesystem with the given <i>UUID</i>. The UUID must not exist on any filesystem currently present.</dd></dl>
-<p> <code>-V|&#8211;version</code></p>
+<p> <code>-V|--version</code></p>
 <dl>
 <dd>Print the <code>mkfs.btrfs</code> version and exit.</dd></dl>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
 <dd>Print help.</dd></dl>
-<p> <code>-A|&#8211;alloc-start </code><i>&lt;offset&gt;</i></p>
+<p> <code>-A|--alloc-start </code><i>&lt;offset&gt;</i></p>
 <dl>
 <dd><code>deprecated, will be removed</code> (An option to help debugging chunk allocator.) Specify the (physical) offset from the start of the device at which allocations start. The default value is zero.</dd></dl>
 <h2>Size Units</h2>

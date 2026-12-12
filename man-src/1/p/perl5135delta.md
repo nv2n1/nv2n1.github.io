@@ -197,9 +197,9 @@ description: "perl5135delta – what is new for perl v5.13.5"
 <h3>Platform-Specific Notes</h3>
 <dl>
 <dt>VMS</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Make <code>&quot;PerlIOUnix_open&quot;</code> honour default permissions on VMS. </p>
@@ -208,7 +208,7 @@ description: "perl5135delta – what is new for perl v5.13.5"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h2>Internal Changes</h2>
 <dl>

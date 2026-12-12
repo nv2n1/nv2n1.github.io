@@ -16,16 +16,14 @@ description: "lz4_decompress – decompress mysqlpump LZ4-compressed output"
 <dd>The <code>lz4_decompress</code> utility decompresses <code>mysqlpump</code> output that was created using LZ4 compression. <code>lz4_decompress</code> was added in MySQL 5.7.10. </dd>
 <p> Invoke <code>lz4_decompress</code> like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>lz4_decompress </code><i>input_file</i><i>output_file</i>
 </pre>
 </dd></dl>
 <p> Example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>mysqlpump --compress-output=LZ4 &gt; dump.lz4</code>
 shell&gt; <code>lz4_decompress dump.lz4 dump.txt</code>

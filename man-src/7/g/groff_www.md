@@ -189,8 +189,7 @@ description: "groff_www – groff macros for authoring web pages"
 <dt><code>.HX n</code></dt>
 <dd>Specify the cut off depth when generating links from section headings. For example, a parameter of~2 would cause <code>grohtml</code> to generate a list of links for <code>.NH 1</code> and <code>.NH 2</code> but not for <code>.NH 3</code>. Whereas</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre><code>.HX 0</code></pre>
 </dd></dl>
@@ -203,42 +202,36 @@ description: "groff_www – groff macros for authoring web pages"
 <dt><code>.URL url [description] [after]</code></dt>
 <dd>generates a URL using either one, two or three arguments. The first parameter is the actual URL, the second is the name of the link, and the third is optional stuff to be printed immediately afterwards. If <code>description</code> and <code>after</code> are absent then the <code>URL</code> becomes the anchor text. Hyphenation is disabled while printing the actual URL; explicit breakpoints should be inserted with the <code>\:</code> escape. Here is how to encode foo</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>.URL <a rel="nofollow" href="http://\:foo.\:org/">http://\:foo.\:org/</a> foo :</code></dd></dl>
 </dl>
 <dd>If this is processed by a device other than <code>-Thtml</code> or <code>-Txhtml</code> it appears as:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>foo &lt;<a rel="nofollow" href="http://foo.org">http://foo.org</a>&gt;:</dd></dl>
 </dl>
 <dd>The URL macro can be of any type; for example we can reference Eric Raymond&#8217;s pic guide by:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>.URL pic.html &quot;Eric Raymond&#8217;s pic guide&quot;</code></dd></dl>
 </dl>
 <dt><code>.MTO address [description] [after]</code></dt>
 <dd>Generate an email HTML reference. The first argument is mandatory as the email address. The optional second argument is the text you see in your browser. If an empty argument is given, <code>address</code> is used instead. An optional third argument is stuff printed immediately afterwards. Hyphenation is disabled while printing the actual email address. For example, Joe User can be achieved by the following macro:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>.MTO joe [at] user.org &quot;Joe User&quot;</code></dd></dl>
 </dl>
 <dd>Note that all the URLs actually are treated as consuming no textual space in groff. This could be considered as a bug since it causes some problems. To circumvent this, <code><a rel="nofollow" href="http://www.tmac">www.tmac</a></code> inserts a zero-width character which expands to a harmless space (only if run with <code>-Thtml</code> or <code>-Txhtml</code>).</dd>
 <dt><code>.FTP url [description] [after]</code></dt>
 <dd>indicates that data can be obtained via FTP. The first argument is the URL and the second is the browser text. A third argument, similar to the macros above, is intended for stuff printed immediately afterwards. The second and the third parameter are optional. Hyphenation is disabled while printing the actual URL. As an example, here is the location of the GNU FTP server The macro example above can be specified as:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>.FTP <a href="ftp://\:ftp.gnu.org/">ftp://\:ftp.gnu.org/</a> &quot;GNU FTP server&quot; .</code></dd></dl>
 </dl>
 <dt><code>.TAG name</code></dt>
 <dd>Generates an HTML name tag from its argument. This can then be referenced using the URL macro. As you can see, you must precede the tag name with <code>#</code> since it is a local reference. This link was achieved via placing a TAG in the URL description above; the source looks like this:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre><code>.TP
 .B URL
@@ -257,8 +250,7 @@ a URL using either two or three arguments.
 <dd>Place a PNG image on the margin and wrap text around it. The first parameters are optional. The alignment: left or right (<code>-L</code> or <code>-R</code>) specifies the margin where the picture is placed at. The default alignment is left (<code>-L</code>). Optionally, <code>-G</code><i>~gap</i> can be used to arrange a gap between the picture and the text that wraps around it. The default gap width is zero.<br/>
  The first non-optional argument is the filename. The optional following arguments are the width and height. If the width is absent it defaults to 1~inch. If the height is absent it defaults to the width. Example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre><code>.MPIMG -L -G 2c foo.png 3c 1.5c
 </code></pre>
@@ -266,8 +258,7 @@ a URL using either two or three arguments.
 </dl>
 <dd>The height and width may also be given as percentages. The PostScript device calculates the width from the <code>.l</code> register and the height from the <code>.p</code> register. For example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre><code>.MPIMG -L -G 2c foo.png 15%
 </code></pre>
@@ -276,8 +267,7 @@ a URL using either two or three arguments.
 <dt><code>.HnS n</code></dt>
 <dd>Begin heading. The numeric heading level <i>n</i> is specified by the first parameter. Use this macro if your headings contain URL, FTP or MTO macros. Example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre><code>.HnS 1
 .HR
@@ -307,8 +297,7 @@ Hosted by
 <dt><code>.HEAD</code></dt>
 <dd>Add arbitrary HTML data to the &lt;head&gt; block. Ignored if not processed with <code>-Thtml</code> or <code>-Txhtml</code>. Example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre><code>.HEAD &quot;&lt;link \</code>
 <code> rel=&quot;&quot;icon&quot;&quot; \</code>
@@ -320,8 +309,7 @@ Hosted by
 <dd>All text after this macro is treated as raw HTML. If the document is processed without <code>-Thtml</code> or <code>-Txhtml</code> then the macro is ignored. Internally, this macro is used as a building block for other higher-level macros.</dd>
 <dd>For example, the <code>BGIMG</code> macro is defined as</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre><code>.de BGIMG
 . HTML &lt;body background=\$1&gt;
@@ -344,8 +332,7 @@ Hosted by
 <dt><code>.LINKSTYLE color [ fontstyle [ openglyph closeglyph ] ]</code></dt>
 <dd>Initialize default URL attributes to be used if this macro set is not used with the HTML device. The macro set initializes itself with the following call</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre><code>.LINKSTYLE blue CR \[la] \[ra]
 </code></pre>

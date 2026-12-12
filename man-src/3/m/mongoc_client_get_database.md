@@ -17,8 +17,7 @@ mongoc_client_get_database (mongoc_client_t *client,
 <p> Get a newly allocated <code>mongoc_database_t</code> for the database named <code>name</code> \&amp;. </p>
 <p> <code>NOTE</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> Databases are automatically created on the MongoDB server upon insertion of the first document into a collection. There is no need to create a database manually.</dd></dl>
+<dd> Databases are automatically created on the MongoDB server upon insertion of the first document into a collection. There is no need to create a database manually.</dd></dl>
 <h2>Parameters</h2>
 <dl COMPACT>
 <dt><code>client</code></dt>

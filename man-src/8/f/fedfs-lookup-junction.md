@@ -28,19 +28,19 @@ description: "fedfs-lookup-junction – send a FEDFS_LOOKUP_JUNCTION ADMIN proto
 <dd>The remote server performs a fresh junction lookup and the results are returned. This includes an FSN UUID, the name and port of an NSDB, and a list of fileset locations matching the FSN UUID in the junction.</dd></dl>
 <h2>Options</h2>
 <dl>
-<dt><code>-d, &#8211;debug</dt>
+<dt><code>-d, --debug</dt>
 <dd>Enables debugging messages during operation.</dd>
-<dt>-?, &#8211;help</dt>
+<dt>-?, --help</dt>
 <dd>Displays <a href="/docs/linux/man/8-fedfs-lookup-junction/">fedfs-lookup-junction</a></code>(8) version information and a usage message on <i>stderr</i>.</dd>
-<dt><code>-h, &#8211;hostname=</code><i>hostname</i></dt>
+<dt><code>-h, --hostname=</code><i>hostname</i></dt>
 <dd>Specifies the hostname of a remote FedFS ADMIN service. If this option is not specified, the default value is <code>localhost</code>.</dd>
-<dt><code>-n, &#8211;nettype=</code><i>nettype</i></dt>
+<dt><code>-n, --nettype=</code><i>nettype</i></dt>
 <dd>Specifies the transport to use when contacting the remote FedFS ADMIN service. Typically the <i>nettype</i> is one of <code>tcp</code> or <code>udp</code>. If this option is not specified, the default value is <code>netpath</code>. See <code>rpc</code>(3t) for details.</dd>
-<dt><code>-p, &#8211;path=</code><i>pathname</i></dt>
+<dt><code>-p, --path=</code><i>pathname</i></dt>
 <dd>Specifies the location on the remote server where the target FedFS junction resides. This pathname is relative to the remote server&#8217;s physical root directory, not the remote server&#8217;s NFS pseudoroot.</dd>
-<dt><code>-t, &#8211;resolvetype=</code><i>type</i></dt>
+<dt><code>-t, --resolvetype=</code><i>type</i></dt>
 <dd>Specifies the desired type of resolution. Valid values for <i>type</i> are <code>0</code>, <code>none</code>, <code>fedfs_resolve_none</code>, <code>1</code>, <code>cache</code>, <code>fedfs_resolve_cache</code>, <code>2</code>, <code>nsdb</code>, or <code>fedfs_resolve_nsdb</code>. The value is not case-sensitive. If this option is not specified, the default value is <code>none</code>.</dd>
-<dt><code>-s, &#8211;security=</code><i>flavor</i></dt>
+<dt><code>-s, --security=</code><i>flavor</i></dt>
 <dd>Specifies the security flavor to use when contacting the remote FedFS ADMIN service. Valid flavors are <code>sys</code>, <code>unix</code>, <code>krb5</code>, <code>krb5i</code>, and <code>krb5p</code>. If this option is not specified, the <code>unix</code> flavor is used. See the <code>SECURITY</code> section of this man page for details.</dd></dl>
 <h2>Examples</h2>
 <p>Suppose you are the FedFS administrator of the <i>example.net</i> FedFS domain and that your domain&#8217;s NSDB hostname is <i>nsdb.example.net</i>. You have created a FedFS junction on remote server <i>fs.example.net</i>. To see how the junction appears on the file server, use:</p>
@@ -57,7 +57,7 @@ description: "fedfs-lookup-junction – send a FEDFS_LOOKUP_JUNCTION ADMIN proto
 </dl>
 <p> In this example, the junction exists on the file server, but the domain&#8217;s NSDB has not yet been updated to contain a list of fileset locations for the FSN UUID contained in the junction. The file server is therefore not able to resolve the junction.</p>
 <h2>Security</h2>
-<p>By default, or if the <code>sys</code> and <code>unix</code> flavors are specified with the <code>&#8211;security=</code><i>flavor</i> option, the <code><a href="/docs/linux/man/8-fedfs-create-junction/">fedfs-create-junction</a></code>(8) command uses AUTH_SYS security for the Remote Procedure Call. AUTH_SYS has known weaknesses and should be avoided on untrusted networks. </p>
+<p>By default, or if the <code>sys</code> and <code>unix</code> flavors are specified with the <code>--security=</code><i>flavor</i> option, the <code><a href="/docs/linux/man/8-fedfs-create-junction/">fedfs-create-junction</a></code>(8) command uses AUTH_SYS security for the Remote Procedure Call. AUTH_SYS has known weaknesses and should be avoided on untrusted networks. </p>
 <p> The RPC client uses the Kerberos v5 GSS mechanism if a Kerberos security flavor is specified. When specifying a Kerberos security flavor, the user must first obtain a valid Kerberos ticket using <code><a href="/docs/linux/man/1-kinit/">kinit</a></code>(1) before running <code><a href="/docs/linux/man/8-fedfs-create-junction/">fedfs-create-junction</a></code>(8). </p>
 <p> The AUTH_NONE security flavor is no longer supported by this implementation.</p>
 <h2>See Also</h2>

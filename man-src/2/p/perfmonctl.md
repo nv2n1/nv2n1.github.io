@@ -25,12 +25,9 @@ long perfmonctl(int fd, int cmd, void *arg, int narg);
 <dd>
 perfmonctl(int fd, PFM_CREATE_CONTEXT, pfarg_context_t *ctxt, 1);<br/>
  Set up a context.</dd>
-<dt>
-</dt><dd> The <i>fd</i> parameter is ignored. A new perfmon context is created as specified in <i>ctxt</i> and its file descriptor is returned in <i>ctxt-&gt;ctx_fd</i>.</dd>
-<dt>
-</dt><dd> The file descriptor can be used in subsequent calls to <code>perfmonctl</code>() and can be used to read event notifications (type <i>pfm_msg_t</i>) using <code><a href="/docs/linux/man/2-read/">read</a></code>(2). The file descriptor is pollable using <code><a href="/docs/linux/man/2-select/">select</a></code>(2), <code><a href="/docs/linux/man/2-poll/">poll</a></code>(2), and <code><a href="/docs/linux/man/7-epoll/">epoll</a></code>(7).</dd>
-<dt>
-</dt><dd> The context can be destroyed by calling <code><a href="/docs/linux/man/2-close/">close</a></code>(2) on the file descriptor.</dd>
+<dd> The <i>fd</i> parameter is ignored. A new perfmon context is created as specified in <i>ctxt</i> and its file descriptor is returned in <i>ctxt-&gt;ctx_fd</i>.</dd>
+<dd> The file descriptor can be used in subsequent calls to <code>perfmonctl</code>() and can be used to read event notifications (type <i>pfm_msg_t</i>) using <code><a href="/docs/linux/man/2-read/">read</a></code>(2). The file descriptor is pollable using <code><a href="/docs/linux/man/2-select/">select</a></code>(2), <code><a href="/docs/linux/man/2-poll/">poll</a></code>(2), and <code><a href="/docs/linux/man/7-epoll/">epoll</a></code>(7).</dd>
+<dd> The context can be destroyed by calling <code><a href="/docs/linux/man/2-close/">close</a></code>(2) on the file descriptor.</dd>
 <dt><code>PFM_WRITE_PMCS</code></dt>
 <dd>
 perfmonctl(int fd, PFM_WRITE_PMCS, pfarg_reg_t *pmcs, n);<br/>

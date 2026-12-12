@@ -4,6 +4,7 @@ name: "ncl_errof"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_errof/"
+description: "ERROF - Turns off the internal error flag of SETER."
 ---
 
 ERROF - Turns off the internal error flag of SETER. 

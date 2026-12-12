@@ -13,10 +13,10 @@ description: "undocumented – No manpage for this program, utility or function.
 <h2>Diagnostics</h2>
 <p>It is possible that the man page for the command you specified is installed and that your manual page index caches are out of sync. You should try running <code><a href="/docs/linux/man/8-mandb/">mandb</a></code>(8). </p>
 <p> Try the following options if you want more information: </p>
-<p> <i>foo</i> <code>&#8211;help</code>, <i>foo</i> <code>-h</code>, <i>foo</i><code> -?</code> </p>
+<p> <i>foo</i> <code>--help</code>, <i>foo</i> <code>-h</code>, <i>foo</i><code> -?</code> </p>
 <p> <code>info</code><i> foo</i> </p>
 <p> <code>whatis</code> <code>foo</code>, <code>apropos</code><i> foo</i> </p>
-<p> <code>dpkg &#8211;listfiles</code> <i>foo</i>, <code>dpkg &#8211;search </code><i>foo</i> </p>
+<p> <code>dpkg --listfiles</code> <i>foo</i>, <code>dpkg --search </code><i>foo</i> </p>
 <p> <code>locate &#8216;*</code><i>foo</i><code>*&#8217;</code> </p>
 <p> <code>find / -name &#8216;*</code><i>foo</i><code>*&#8217;</code> </p>
 <p> Additionally, check the directories <i>/usr/share/doc/foo</i>, <i>/usr/lib/foo</i>. </p>

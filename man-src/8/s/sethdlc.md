@@ -9,7 +9,7 @@ description: "sethdlc – get/set Linux HDLC packet radio modem driver port info
 
 <p>sethdlc &#8211; get/set Linux HDLC packet radio modem driver port information</p>
 <h2>Synopsis</h2>
-<p><code>sethdlc</code> <code>[ -bdhs ]</code> <code>[-i device]</code> <code>sethdlc [-i device] -c</code> cal <code>sethdlc -p</code> <code>[-i device]</code> <code>[&nbsp;<wbr>mode&nbsp;<wbr></code>mode<code>&nbsp;<wbr>]</code> <code>[&nbsp;<wbr>io&nbsp;<wbr></code>iobase<code>&nbsp;<wbr>]</code> <code>[&nbsp;<wbr>irq&nbsp;<wbr></code>irq<code>&nbsp;<wbr>]</code> <code>[&nbsp;<wbr>dma&nbsp;<wbr></code>dma<code>&nbsp;<wbr>]</code> <code>[&nbsp;<wbr>dma2&nbsp;<wbr></code>dma2<code>&nbsp;<wbr>]</code> <code>[&nbsp;<wbr>serio&nbsp;<wbr></code>seriobase<code>&nbsp;<wbr>]</code> <code>[&nbsp;<wbr>pario&nbsp;<wbr></code>pariobase<code>&nbsp;<wbr>]</code> <code>[&nbsp;<wbr>midiio&nbsp;<wbr></code>midiiobase<code>&nbsp;<wbr>]</code> <code>[&nbsp;<wbr>options&nbsp;<wbr></code>options<code>&nbsp;<wbr>]</code> <code>sethdlc -a</code> <code>[-i device]</code> <code>[&nbsp;<wbr>txd&nbsp;<wbr></code>txdelay<code>&nbsp;<wbr>]</code> <code>[&nbsp;<wbr>txtail&nbsp;<wbr></code>txtail<code>&nbsp;<wbr>]</code> <code>[&nbsp;<wbr>slot&nbsp;<wbr></code>slottime<code>&nbsp;<wbr>]</code> <code>[&nbsp;<wbr>ppersist&nbsp;<wbr></code>ppersistence<code>&nbsp;<wbr>]</code> <code>[&nbsp;<wbr>full&nbsp;<wbr>]</code> <code>[&nbsp;<wbr>half&nbsp;<wbr>]</code> </p>
+<p><code>sethdlc</code> <code>[ -bdhs ]</code> <code>[-i device]</code> <code>sethdlc [-i device] -c</code> cal <code>sethdlc -p</code> <code>[-i device]</code> <code>[&nbsp;mode&nbsp;</code>mode<code>&nbsp;]</code> <code>[&nbsp;io&nbsp;</code>iobase<code>&nbsp;]</code> <code>[&nbsp;irq&nbsp;</code>irq<code>&nbsp;]</code> <code>[&nbsp;dma&nbsp;</code>dma<code>&nbsp;]</code> <code>[&nbsp;dma2&nbsp;</code>dma2<code>&nbsp;]</code> <code>[&nbsp;serio&nbsp;</code>seriobase<code>&nbsp;]</code> <code>[&nbsp;pario&nbsp;</code>pariobase<code>&nbsp;]</code> <code>[&nbsp;midiio&nbsp;</code>midiiobase<code>&nbsp;]</code> <code>[&nbsp;options&nbsp;</code>options<code>&nbsp;]</code> <code>sethdlc -a</code> <code>[-i device]</code> <code>[&nbsp;txd&nbsp;</code>txdelay<code>&nbsp;]</code> <code>[&nbsp;txtail&nbsp;</code>txtail<code>&nbsp;]</code> <code>[&nbsp;slot&nbsp;</code>slottime<code>&nbsp;]</code> <code>[&nbsp;ppersist&nbsp;</code>ppersistence<code>&nbsp;]</code> <code>[&nbsp;full&nbsp;]</code> <code>[&nbsp;half&nbsp;]</code> </p>
 <h2>Description</h2>
 <p><code>sethdlc</code> is a program designed to set and/or report the configuration information associated with a soundcard radio modem port. This information includes the modem type, what I/O port, IRQ and DMA channel a particular modem port is using, and where to output a transmitter keying (PTT) signal. With the <code>-p</code> option, <code>sethdlc</code> sets and/or reports the port configuration. With the <code>-a</code> option, <code>sethdlc</code> sets and/or reports the AX.25 channel access parameters. These parameters can also be set with the <i>kissparms</i> utility. With the <code>-c</code> option, <code>sethdlc</code> instructs the driver to send a calibration pattern for <i>cal</i> seconds. Without the <code>-p,</code> <code>-a</code> and <code>-c</code> option, <code>sethdlc</code> will stay in the foreground and display received packets. The AX.25 header and eventually a FlexNet compressed header are decoded. CTRL-C terminates <code>sethdlc.</code> Specifying additional options, <code>sethdlc</code> may display additional information. </p>
 <h2>Options</h2>
@@ -47,7 +47,7 @@ description: "sethdlc – get/set Linux HDLC packet radio modem driver port info
 <p>It is important to note that sethdlc merely tells the Linux kernel where it should expect to find the I/O port and IRQ lines of a particular serial port. It does <i>not</i> configure the hardware to use a particular I/O port. In order to do that, you will need to physically program the serial board, usually by setting some jumpers or by switching some DIP switches. </p>
 <p> This section will provide some pointers in helping you decide how you would like to configure your baycom ports. </p>
 <p> The &quot;standard MS-DOS&quot; port associations are given below: </p>
-<pre><dl><dt></dt><dd>COM1, port 0x3f8, irq 4
+<pre><dl><dd>COM1, port 0x3f8, irq 4
 COM2, port 0x2f8, irq 3
 COM3, port 0x3e8, irq 4
 COM4, port 0x2e8, irq 3
@@ -63,7 +63,7 @@ LPT1, port 0x278, irq 5
 <h2>Caution</h2>
 <p>CAUTION: Using an invalid port can lock up your machine.</p>
 <h2>See Also</h2>
-<pre><code>smdiag</code>&nbsp;<wbr>(8), <code>smmixer</code>&nbsp;<wbr>(8), <code>kissparms</code>&nbsp;<wbr>(8),
+<pre><code>smdiag</code>&nbsp;(8), <code>smmixer</code>&nbsp;(8), <code>kissparms</code>&nbsp;(8),
 linux/drivers/net/hdlcdrv.c,
 linux/drivers/net/baycom.c,
 linux/drivers/net/soundmodem.c</pre>

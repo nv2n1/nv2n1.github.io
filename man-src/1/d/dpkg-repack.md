@@ -10,7 +10,7 @@ description: "dpkg-repack – put an unpacked .deb file back together"
 
 <p> dpkg-repack &#8211; put an unpacked .deb file back together </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dpkg-repack</code> [<code>&#8211;root=dir</code>] [<code>&#8211;arch=architecture</code>] [<code>&#8211;generate</code>] <code>packagename</code> [<code>packagename &#8230;</code>] </p>
+<p> <code>dpkg-repack</code> [<code>--root=dir</code>] [<code>--arch=architecture</code>] [<code>--generate</code>] <code>packagename</code> [<code>packagename &#8230;</code>] </p>
 <h2>DESCRIPTION</h2>
 <p> <i>dpkg-repack</i> creates a .deb file out of a Debian package that has already been installed on your system. </p>
 <p> If any changes have been made to the package while it was unpacked (ie, conffiles files in /etc modified), the new package will inherit the changes. (There are exceptions to this, including changes to configuration files that are not conffiles, including those managed by ucf.) </p>
@@ -21,7 +21,7 @@ description: "dpkg-repack – put an unpacked .deb file back together"
 <dt><i>&#8211;root=dir</i></dt>
 <dd> Take package from filesystem rooted on &lt;dir&gt;. This is useful if, for example, you have another computer nfs mounted on /mnt, then you can use &#8211;root=/mnt to reassemble packages from that computer. </dd>
 <dt><i>&#8211;arch=architecture</i></dt>
-<dd> Make the package be for a different architecture. <i>dpkg-repack</i> cannot tell if an installed package is architecture all or is specific to the system&#8217;s architecture, so by default it uses <code>dpkg &#8211;print-architecture</code> to determine the build architecture. If you know the package is architecture all, you can use this option to force <i>dpkg-repack</i> to use the right architecture. </dd>
+<dd> Make the package be for a different architecture. <i>dpkg-repack</i> cannot tell if an installed package is architecture all or is specific to the system&#8217;s architecture, so by default it uses <code>dpkg --print-architecture</code> to determine the build architecture. If you know the package is architecture all, you can use this option to force <i>dpkg-repack</i> to use the right architecture. </dd>
 <dt><i>&#8211;generate</i></dt>
 <dd> Generate a temporary directory suitable for building a package from, but do not actually create the package. This is useful if you want to move files around in the package before building it. The package can be built from this temporary directory by running &quot;dpkg &#8211;build&quot;, passing it the generated directory. </dd>
 <dt><i>packagename</i></dt>

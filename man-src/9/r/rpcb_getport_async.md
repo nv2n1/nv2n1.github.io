@@ -4,6 +4,7 @@ name: "rpcb_getport_async"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpcb_getport_async/"
+description: "rpcb_getport_async - obtain the port for a given RPC service on a given host"
 ---
 
 rpcb_getport_async - obtain the port for a given RPC service on a given host
@@ -15,7 +16,7 @@ rpcb_getport_async - obtain the port for a given RPC service on a given host
 <h2>Arguments</h2>
 
 <i>task</i>
-<dl><dd></dd><dd>task that is waiting for portmapper request</dd></dl>
+<dl><dd>task that is waiting for portmapper request</dd></dl>
 
 <h2>Description</h2>
 

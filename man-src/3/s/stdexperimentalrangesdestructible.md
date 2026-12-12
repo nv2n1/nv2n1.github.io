@@ -4,6 +4,7 @@ name: "stdexperimentalrangesdestructible"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesdestructible/"
+description: "std::experimental::ranges::Destructible - std::experimental::ranges::Destructible"
 ---
 
 std::experimental::ranges::Destructible - std::experimental::ranges::Destructible
@@ -25,7 +26,7 @@ Unlike the Destructible named requirement in the main C++ standard, Destructible
 is_destructible 
 is_trivially_destructible 
 is_nothrow_destructible checks if a type has a non-deleted destructor 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

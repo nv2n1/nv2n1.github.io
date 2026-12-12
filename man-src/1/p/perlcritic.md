@@ -167,8 +167,7 @@ perlcritic YourModule.pm<br/>
 <dt>&quot;&#8211;profile-strictness {warn|fatal|quiet}&quot;</dt>
 <dd> Directs perlcritic how to treat certain recoverable problems found in a <i>.perlcriticrc</i> or file specified via the <tt>&quot;--profile&quot;</tt> option. Valid values are <tt>&quot;warn&quot;</tt> (the default), <tt>&quot;fatal&quot;</tt>, and <tt>&quot;quiet&quot;</tt>. For example, perlcritic normally only warns about profiles referring to non-existent Policies, but this option can make this situation fatal. You can set the default value for this option in your <i>.perlcriticrc</i> file.</dd>
 <dt>&quot;&#8211;count&quot;</dt>
-<dd>
-</dd><dt>&quot;-C&quot;</dt>
+<dt>&quot;-C&quot;</dt>
 <dd> Display only the number of violations for each file. Use this feature to get a quick handle on where a large pile of code might need the most attention.</dd>
 <dt>&quot;&#8211;Safari&quot;</dt>
 <dd> Report &#8220;Perl Best Practice&#8221; citations as section numbers from &lt;<a rel="nofollow" href="http://safari.oreilly.com">http://safari.oreilly.com</a>&gt; instead of page numbers from the actual book. NOTE: This feature is not implemented yet.</dd>
@@ -213,18 +212,15 @@ perlcritic YourModule.pm<br/>
 <dt>&quot;&#8211;quiet&quot;</dt>
 <dd> Suppress the &#8220;source OK&#8221; message when no violations are found.</dd>
 <dt>&quot;&#8211;help&quot;</dt>
-<dd>
-</dd><dt>&quot;-?&quot;</dt>
-<dd>
-</dd><dt>&quot;-H&quot;</dt>
+<dt>&quot;-?&quot;</dt>
+<dt>&quot;-H&quot;</dt>
 <dd> Displays a brief summary of options and exits.</dd>
 <dt>&quot;&#8211;options&quot;</dt>
 <dd> Displays the descriptions of the options and exits. While this output is long, it it nowhere near the length of the output of <tt>&quot;--man&quot;</tt>.</dd>
 <dt>&quot;&#8211;man&quot;</dt>
 <dd> Displays the complete <tt>&quot;perlcritic&quot;</tt> manual and exits.</dd>
 <dt>&quot;&#8211;version&quot;</dt>
-<dd>
-</dd><dt>&quot;-V&quot;</dt>
+<dt>&quot;-V&quot;</dt>
 <dd> Displays the version number of <tt>&quot;perlcritic&quot;</tt> and exits.</dd></dl>
 <h2>CONFIGURATION</h2>
 <p> Most of the settings for Perl::Critic and each of the Policy modules can be controlled by a configuration file. The default configuration file is called <i>.perlcriticrc</i>. <tt>&quot;perlcritic&quot;</tt> will look for this file in the current directory first, and then in your home directory. Alternatively, you can set the <tt>&quot;PERLCRITIC&quot;</tt> environment variable to explicitly point to a different file in another location. If none of these files exist, and the <tt>&quot;--profile&quot;</tt> option is not given on the command-line, then all Policies will be loaded with their default configuration. </p>
@@ -370,8 +366,7 @@ $long_int = 10000000000;
 <p> If <tt>&quot;perlcritic&quot;</tt> has any errors itself, exits with status == 1. If there are no errors, but <tt>&quot;perlcritic&quot;</tt> finds Policy violations in your source code, exits with status == 2. If there were no errors and no violations were found, exits with status == 0.</p>
 <h2>THE Perl::Critic PHILOSOPHY</h2>
 <dl>
-<dt>
-</dt><dd> Coding standards are deeply personal and highly subjective. The goal of Perl::Critic is to help you write code that conforms with a set of best practices. Our primary goal is not to dictate what those practices are, but rather, to implement the practices discovered by others. Ultimately, you make the rules &#8212; Perl::Critic is merely a tool for encouraging consistency. If there is a policy that you think is important or that we have overlooked, we would be very grateful for contributions, or you can simply load your own private set of policies into Perl::Critic.</dd></dl>
+<dd> Coding standards are deeply personal and highly subjective. The goal of Perl::Critic is to help you write code that conforms with a set of best practices. Our primary goal is not to dictate what those practices are, but rather, to implement the practices discovered by others. Ultimately, you make the rules &#8212; Perl::Critic is merely a tool for encouraging consistency. If there is a policy that you think is important or that we have overlooked, we would be very grateful for contributions, or you can simply load your own private set of policies into Perl::Critic.</dd></dl>
 <h2>EXTENDING THE CRITIC</h2>
 <p> The modular design of Perl::Critic is intended to facilitate the addition of new Policies. You&#8217;ll need to have some understanding of PPI, but most Policy modules are pretty straightforward and only require about 20 lines of code, and half of those lines are simple use statements and simple declarations.. Please see the Perl::Critic::DEVELOPER file included in this distribution for a step-by-step demonstration of how to create new Policy modules. </p>
 <p> If you develop any new Policy modules, feel free to send them to <tt>&quot;&lt;jeff [at] imaginative-software.com&gt;&quot;</tt> and I&#8217;ll be happy to put them into the Perl::Critic distribution. Or if you would like to work on the Perl::Critic project directly, check out our repository at &lt;<a rel="nofollow" href="http://perlcritic.tigris.org">http://perlcritic.tigris.org</a>&gt;. To subscribe to our mailing list, send a message to &lt;mailto:dev-subscribe [at] perlcritic.tigris.org&gt;. </p>

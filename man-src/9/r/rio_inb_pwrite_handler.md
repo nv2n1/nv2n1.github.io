@@ -13,8 +13,7 @@ description: "rio_inb_pwrite_handler – inbound port-write message handler"
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>mport device associated with port-write</dd></dl>
+<dd>mport device associated with port-write</dd></dl>
 <p> <i>pw_msg</i></p>
 <dl>
 <dd>pointer to inbound port-write message</dd></dl>

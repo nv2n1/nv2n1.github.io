@@ -4,6 +4,7 @@ name: "rdma_get_local_addr"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_get_local_addr/"
+description: "rdma_get_local_addr - Returns the local IP address of a bound rdma_cm_id."
 ---
 
 rdma_get_local_addr - Returns the local IP address of a bound rdma_cm_id.

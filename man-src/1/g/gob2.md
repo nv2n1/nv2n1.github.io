@@ -15,53 +15,53 @@ description: "GOB2 – The GObject Builder"
 <p> GObject Builder is a simple preprocessor for easily creating GObject objects. It does not parse any C code and ignores any C errors. It is in spirit similar to things like lex or yacc. In some ways it also resembles java. But it is really just a simple preprocessor for creating GObjects for use in C or C++ and it is not a programming language. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-? -h &#8211;help</code></dt>
+<dt><code>-? -h --help</code></dt>
 <dd> Display a simple help screen.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version information</dd>
-<dt><code>-w &#8211;exit-on-warn</code></dt>
+<dt><code>-w --exit-on-warn</code></dt>
 <dd> Exit with an error code even when you encounter a warning.</dd>
-<dt><code>&#8211;no-exit-on-warn</code></dt>
+<dt><code>--no-exit-on-warn</code></dt>
 <dd> Exit with an error only on errors, not on warnings, this is the default.</dd>
-<dt><code>&#8211;for-cpp</code></dt>
+<dt><code>--for-cpp</code></dt>
 <dd> Generate C++ code.</dd>
-<dt><code>&#8211;no-extern-c</code></dt>
+<dt><code>--no-extern-c</code></dt>
 <dd> Never add the extern &quot;C&quot; to the header.</dd>
-<dt><code>&#8211;no-gnu</code></dt>
+<dt><code>--no-gnu</code></dt>
 <dd> Never generate any code with GNU C extensions. However all the GNU C extensions are always wrapped in #ifdef __GNUC__, so code using them compiles correctly even on non-GNU compilers. This option is for purists only. (using GNU extensions some warnings are eliminated, some ugly hacks and there is better argument type safety, so it&#8217;s good to use them)</dd>
-<dt><code>&#8211;no-touch</code></dt>
+<dt><code>--no-touch</code></dt>
 <dd> Don&#8217;t touch output files unless they really changed (implies &#8211;no-touch-headers). Be careful with automake, see section PREVENTING SPURIOUS BUILDS.</dd>
-<dt><code>&#8211;no-touch-headers</code></dt>
+<dt><code>--no-touch-headers</code></dt>
 <dd> Don&#8217;t touch the generated header file unless it really changed, this avoids spurious rebuilds, but can confuse some make systems (automake in particular), so it is not enabled by default. Private header is still touched even if unchanged however.</dd>
-<dt><code>&#8211;always-private-header</code></dt>
+<dt><code>--always-private-header</code></dt>
 <dd> Always create a <code>&lt;basename&gt;-private.h</code> file, even if it would be empty.</dd>
-<dt><code>&#8211;ondemand-private-header</code></dt>
+<dt><code>--ondemand-private-header</code></dt>
 <dd> Create the private header only if it would have something in it, that is, if there are some private data members or protected methods. This is the default.</dd>
-<dt><code>&#8211;no-private-header</code></dt>
+<dt><code>--no-private-header</code></dt>
 <dd> Never create a private header file. If we use any private data members, define the private data structure at the point in the .c source where the class definition begins.</dd>
-<dt><code>&#8211;m4</code></dt>
+<dt><code>--m4</code></dt>
 <dd> Preprocess source with m4. Following args will be passed to m4.</dd>
-<dt><code>&#8211;m4-dir</code></dt>
+<dt><code>--m4-dir</code></dt>
 <dd> Print directory that will be searched for m4 files.</dd>
-<dt><code>-n &#8211;no-write</code></dt>
+<dt><code>-n --no-write</code></dt>
 <dd> Do not write any output files, just check syntax of the input file.</dd>
-<dt><code>&#8211;no-lines</code></dt>
+<dt><code>--no-lines</code></dt>
 <dd> Do not print out the &#8216;#line&#8217; statements into the output. Useful for debugging the auto-generated generated code.</dd>
-<dt><code>&#8211;no-self-alias</code></dt>
+<dt><code>--no-self-alias</code></dt>
 <dd> Do not create the Self and SelfClass type aliases and the SELF, IS_SELF and SELF_CLASS macros.</dd>
-<dt><code>&#8211;no-kill-underscores</code></dt>
+<dt><code>--no-kill-underscores</code></dt>
 <dd> Do not remove the initial underscore from method names.</dd>
-<dt><code>&#8211;always-private-struct</code></dt>
+<dt><code>--always-private-struct</code></dt>
 <dd> Always include the private pointer in the public header file. This is useful for files which are part of a library and you want to reserve the right to add some private data members without breaking binary compatibility.</dd>
-<dt><code>-o &#8211;output-dir</code></dt>
+<dt><code>-o --output-dir</code></dt>
 <dd> The directory into which output should be placed.</dd>
-<dt><code>&#8211;file-sep[=c]</code></dt>
+<dt><code>--file-sep[=c]</code></dt>
 <dd> Replace default &#8216;-&#8216; file name separator. If no separator character is given then none is used. Only one character can be used. </dd>
 </dl>
 <h2>TYPENAMES</h2>
 <p> Because we need to parse out different parts of the typename, sometimes you need to specify the typename with some special syntax. Types are specified in capitalized form and words are separated by &#8216;:&#8217;. The first word of the type (which can be empty) is the &quot;namespace&quot;. This fact is for example used for the type checking macro and the type macro. For &quot;Gtk:New:Button&quot;, the macros will be GTK_IS_NEW_BUTTON and GTK_TYPE_NEW_BUTTON. This colon separated format of typenames is used in the class declaration header and for method argument types. </p>
 <h2>OUTPUT FILES</h2>
-<p> The filenames are created from the typename. The words are separated by &#8216;-&#8216; (this can be changed with <code>&#8211;file-sep</code> option) and all in lower case. For example for an object named &quot;Gtk:New:Button&quot;, the files are <code>gtk-new-button.c</code> and <code>gtk-new-button.h</code>. If you are using C++ mode, the output .c file will in fact be a .cc file. If you have any private data members, a private header file will also be created, called <code>&lt;basename&gt;-private.h</code> (for the example above it would be gtk-new-button-private.h). The public header file is created to be human readable and to be used as a reference to the object. The .c source file is not created as a human readable source and is littered with #line statements, which make the compiler attempt to point you to the right line in your .gob file in case of parsing errors. The output should not be edited by hand, and you should only edit the .gob file. </p>
+<p> The filenames are created from the typename. The words are separated by &#8216;-&#8216; (this can be changed with <code>--file-sep</code> option) and all in lower case. For example for an object named &quot;Gtk:New:Button&quot;, the files are <code>gtk-new-button.c</code> and <code>gtk-new-button.h</code>. If you are using C++ mode, the output .c file will in fact be a .cc file. If you have any private data members, a private header file will also be created, called <code>&lt;basename&gt;-private.h</code> (for the example above it would be gtk-new-button-private.h). The public header file is created to be human readable and to be used as a reference to the object. The .c source file is not created as a human readable source and is littered with #line statements, which make the compiler attempt to point you to the right line in your .gob file in case of parsing errors. The output should not be edited by hand, and you should only edit the .gob file. </p>
 <h2>INCLUDING NORMAL C CODE IN THE OUTPUT FILES</h2>
 <p> To include some code directly in the output C file begin with &#8216;%{&#8216; on an empty line and end the code with a &#8216;%}&#8217; on an empty line. These sections will appear in the output files in the order they are given. There are several other <i>sections</i> to which you can put code. You can put it in the &#8216;header&#8217; section (which can be abbreviated &#8216;h&#8217;) and it will go into the public header file. You can also put it in the &#8216;privateheader&#8217; section (abbreviated &#8216;ph&#8217;) which will make the code go into the private header file. Sometimes you want some code (other includes) to appear before the extern &quot;C&quot; and the protecting define. To do this you can put them into the &#8216;headertop&#8217; (or &#8216;ht&#8217;) section. You may wish to include code or comments in all the files, which you can do by putting them into the &#8216;all&#8217; (or &#8216;a&#8217;) section. Similarly, code you wish to appear at the top of all files go in the &#8216;alltop&#8217; (or &#8216;at&#8217;) section. When you want code to appear as in alltop but only in the cfile you use the &#8216;ctop&#8217; (or &#8216;ct&#8217;) section. Note that ctop requires 2.0.18. Finally, &#8216;afterdecls&#8217; includes code between the declarations and the method implementations, but note that &#8216;afterdecls&#8217; requires version 2.0.16. For example: </p>
 <pre><code>
@@ -118,7 +118,7 @@ long k;</p>
 <p> The private data members are defined in a structure which is only available inside the .c file, or by including a private header file. You must access them using the structure _priv. Example where &#8216;h&#8217; is the private data member (as in the above example):<br/>
 object-&gt;_priv-&gt;h = NULL;<br/>
  The _priv structure is defined in the <code>&lt;basename&gt;-private.h</code>. This file is automatically included if you don&#8217;t include it yourself. You should always explicitly include it in your .gob file if you explicitly also include the main header file. The reason it is a separate header file is that you can also include it in other places that need to access this objects private data, such as if you have the majority of functionality of an object in a separate .c file. Or if a derived object needs to access the protected methods. </p>
-<p> In case you use the <code>&#8211;no-private-header</code> option, no private header file is created and you can only access the _priv pointer below the class definition in the .gob file. </p>
+<p> In case you use the <code>--no-private-header</code> option, no private header file is created and you can only access the _priv pointer below the class definition in the .gob file. </p>
 <p> Also note that this structure is dynamically allocated, and is freed in the finalize handler. If you override the finalized handler, your code will be run first and only then will the _priv structure be freed. </p>
 <p> <code>Classwide data members:</code> </p>
 <p> Sometimes you want a datamember to be shared by all objects. You then need the &quot;classwide&quot; scope keyword. So for example the following adds a global member foo: </p>

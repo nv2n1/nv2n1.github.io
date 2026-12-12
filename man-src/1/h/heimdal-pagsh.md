@@ -10,18 +10,16 @@ description: "pagsh – creates a new credential cache sandbox"
 
 <p> <code>pagsh</code> &#8211; creates a new credential cache sandbox </p>
 <h2>SYNOPSIS</h2>
-<p> [-<code>c </code><i>command-string</i> ] [-<code>h | &#8211;help</code> ] [-<code>-version</code> ] [-<code>-cache-type= </code><i>string</i> ] <i>command [args&#8230;]</i></p>
+<p> [-<code>c </code><i>command-string</i> ] [-<code>h | --help</code> ] [-<code>-version</code> ] [-<code>-cache-type= </code><i>string</i> ] <i>command [args&#8230;]</i></p>
 <h2>DESCRIPTION</h2>
 <p> Supported options:</p>
 <dl>
 <dt> &#8211;<code>c </code><i>command-string</i></dt>
 <dd>Executes command(s) contained in <i>command-string</i></dd>
 <dt> &#8211;<code>-cache-type= </code><i>string</i></dt>
-<dd>
-</dd><dt> &#8211;<code>h</code> &#8211;<code>-help</code></dt>
-<dd>
-</dd><dt> &#8211;<code>-version</code></dt>
-<dd></dd></dl>
+<dt> &#8211;<code>h</code> &#8211;<code>-help</code></dt>
+<dt> &#8211;<code>-version</code></dt>
+</dl>
 <dd>creates a new credential cache sandbox for the user to live in. If AFS is installed on the computer, the user is put in a newly created Process Authentication Group (PAG). </dd>
 <p> For Kerberos 5, the credential cache type that is used is the same as the credential cache type that was used at the time of invocation. The credential cache type can be controlled by the option &#8211;<code>-cache-type</code></p>
 <h2>EXAMPLES</h2>

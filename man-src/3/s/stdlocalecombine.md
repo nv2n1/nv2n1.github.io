@@ -4,6 +4,7 @@ name: "stdlocalecombine"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlocalecombine/"
+description: "std::locale::combine - std::locale::combine"
 ---
 
 std::locale::combine - std::locale::combine
@@ -39,10 +40,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;&quot;C&quot; locale: 1000.25 
-&nbsp;<wbr>&nbsp;&quot;C&quot; locale with en_US numpunct: 1,000.25
+&nbsp;&nbsp;&quot;C&quot; locale: 1000.25 
+&nbsp;&nbsp;&quot;C&quot; locale with en_US numpunct: 1,000.25
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a new locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a new locale 
 constructor <i>(public member function)</i> 

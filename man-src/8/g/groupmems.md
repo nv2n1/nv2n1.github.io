@@ -16,29 +16,29 @@ description: "groupmems – administer members of a user's primary group"
 <p> Only the superuser, as administrator, can use <code>groupmems</code> to alter the memberships of other groups.</p>
 <h2>Options</h2>
 <p>The options which apply to the <code>groupmems</code> command are: </p>
-<p> <code>-a</code>, <code>&#8211;add</code>&nbsp;<i>user_name</i></p>
+<p> <code>-a</code>, <code>--add</code>&nbsp;<i>user_name</i></p>
 <dl>
 <dd>Add a user to the group membership list. </dd>
 <p> If the /etc/gshadow file exist, and the group has no entry in the /etc/gshadow file, a new entry will be created.</dl>
-<p> <code>-d</code>, <code>&#8211;delete</code>&nbsp;<i>user_name</i></p>
+<p> <code>-d</code>, <code>--delete</code>&nbsp;<i>user_name</i></p>
 <dl>
 <dd>Delete a user from the group membership list. </dd>
 <p> If the /etc/gshadow file exist, the user will be removed from the list of members and administrators of the group. </p>
 <p> If the /etc/gshadow file exist, and the group has no entry in the /etc/gshadow file, a new entry will be created.</dl>
-<p> <code>-g</code>, <code>&#8211;group</code>&nbsp;<i>group_name</i></p>
+<p> <code>-g</code>, <code>--group</code>&nbsp;<i>group_name</i></p>
 <dl>
 <dd>The superuser can specify which group membership list to modify.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help message and exit.</dd></dl>
-<p> <code>-l</code>, <code>&#8211;list</code></p>
+<p> <code>-l</code>, <code>--list</code></p>
 <dl>
 <dd>List the group membership list.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;purge</code></p>
+<p> <code>-p</code>, <code>--purge</code></p>
 <dl>
 <dd>Purge all users from the group membership list. </dd>
 <p> If the /etc/gshadow file exist, and the group has no entry in the /etc/gshadow file, a new entry will be created.</dl>
-<p> <code>-R</code>, <code>&#8211;root</code>&nbsp;<i>CHROOT_DIR</i></p>
+<p> <code>-R</code>, <code>--root</code>&nbsp;<i>CHROOT_DIR</i></p>
 <dl>
 <dd>Apply changes in the <i>CHROOT_DIR</i> directory and use the configuration files from the <i>CHROOT_DIR</i> directory.</dd></dl>
 <h2>Setup</h2>

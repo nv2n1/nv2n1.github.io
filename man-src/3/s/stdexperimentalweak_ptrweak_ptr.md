@@ -4,6 +4,7 @@ name: "stdexperimentalweak_ptrweak_ptr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalweak_ptrweak_ptr/"
+description: "std::experimental::weak_ptr<T>::weak_ptr - std::experimental::weak_ptr<T>::weak_ptr"
 ---
 
 std::experimental::weak_ptr&lt;T&gt;::weak_ptr - std::experimental::weak_ptr&lt;T&gt;::weak_ptr

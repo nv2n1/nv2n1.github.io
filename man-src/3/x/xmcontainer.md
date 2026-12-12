@@ -1074,8 +1074,7 @@ description: "XmContainer — The Container widget class"
 <dt><code>XmNautomaticSelection</code></dt>
 <dd>Indicates whether the Container invokes selection callbacks when each item is selected (or toggled) or whether selection callbacks are not invoked until the user has completed selection actions (for example, the user has released the mouse button). It can have one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmAUTO_SELECT</code></dt>
 <dd>Makes selection callbacks automatically when each item is selected or toggled. This may also be the value <code>TRUE</code>.</dd>
 <dt><code>XmNO_AUTO_SELECT</code></dt>
@@ -1102,8 +1101,7 @@ description: "XmContainer — The Container widget class"
 <dt><code>XmNentryViewType</code></dt>
 <dd>Specifies the view type for all Container children. The view type is specified for each item via the <code>ContainerItem</code> trait. It can have one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmANY_ICON</code></dt>
 <dd>No specification is made for Container children. Children use their own default specifications.</dd>
 <dt><code>XmLARGE_ICON</code></dt>
@@ -1122,8 +1120,7 @@ description: "XmContainer — The Container widget class"
 <dt><code>XmNlayoutType</code></dt>
 <dd>Specifies the policy for laying out child widgets within the Container. It can have one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmDETAIL</code></dt>
 <dd>Displays items in the same manner as when the resource is <code>XmOUTLINE</code>, except that each item displays detail information next to it.</dd>
 <dt><code>XmOUTLINE</code></dt>
@@ -1138,8 +1135,7 @@ description: "XmContainer — The Container widget class"
 <dt><code>XmNoutlineButtonPolicy</code></dt>
 <dd>Specifies whether or not to display buttons for users to expand and collapse the display of items. It can have one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmOUTLINE_BUTTON_ABSENT</code></dt>
 <dd>Do not display the outline buttons.</dd>
 <dt><code>XmOUTLINE_BUTTON_PRESENT</code></dt>
@@ -1154,8 +1150,7 @@ description: "XmContainer — The Container widget class"
 <dt><code>XmNoutlineLineStyle</code></dt>
 <dd>Specifies whether to draw lines between items with parent-child relationships when <code>XmNlayoutType</code> is <code>XmOUTLINE</code> or <code>XmDETAIL</code>. It can have one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmNO_LINE</code></dt>
 <dd>Draws no line.</dd>
 <dt><code>XmSINGLE</code></dt>
@@ -1164,8 +1159,7 @@ description: "XmContainer — The Container widget class"
 <dt><code>XmNprimaryOwnership</code></dt>
 <dd>Specifies whether Container takes ownership of the primary selection when a selection is made inside it. This resource can take the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmOWN_NEVER</code></dt>
 <dd>Never takes ownership.</dd>
 <dt><code>XmOWN_ALWAYS</code></dt>
@@ -1180,8 +1174,7 @@ description: "XmContainer — The Container widget class"
 <dt><code>XmNselectColor</code></dt>
 <dd>Specifies a Pixel that can be accessed by children of the Container and used to indicate that the child is in a selected state. In addition to a Pixel value, the following symbolic values can be specified:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmDEFAULT_SELECT_COLOR</code></dt>
 <dd>Specifies a color between the background and the bottom shadow color.</dd>
 <dt><code>XmREVERSED_GROUND_COLORS</code></dt>
@@ -1199,8 +1192,7 @@ description: "XmContainer — The Container widget class"
 <dt><code>XmNselectionPolicy</code></dt>
 <dd>Defines the interpretation of the selection action. This can be one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmSINGLE_SELECT</code></dt>
 <dd>Allows only single selections.</dd>
 <dt><code>XmBROWSE_SELECT</code></dt>
@@ -1213,8 +1205,7 @@ description: "XmContainer — The Container widget class"
 <dt><code>XmNselectionTechnique</code></dt>
 <dd>Specifies the selection technique to use when the Container displays items in a 2-dimensional layout (<code>XmNentryViewType</code> is <code>XmLARGE_ICON</code> or <code>XmSMALL_ICON</code>). In the <code>XmDETAIL</code> layout, the <code>XmNselectionTechnique</code> resource is treated as <code>XmTOUCH_ONLY</code>. In either case, it can have one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmMARQUEE</code></dt>
 <dd>Uses the Marquee technique only.</dd>
 <dt><code>XmMARQUEE_EXTEND_START</code></dt>
@@ -1233,8 +1224,7 @@ description: "XmContainer — The Container widget class"
 <dt><code>XmNspatialIncludeModel</code></dt>
 <dd>Specifies the layout of an item when the item is managed in the Container when <code>XmNlayoutType</code> is <code>XmSPATIAL</code> and <code>XmNspatialStyle</code> is <code>XmGRID</code> or <code>XmCELLS</code>. It can have one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmAPPEND</code></dt>
 <dd>Places the item after the last occupied cell according to <code>XmNlayoutDirection</code>.</dd>
 <dt><code>XmCLOSEST</code></dt>
@@ -1245,8 +1235,7 @@ description: "XmContainer — The Container widget class"
 <dt><code>XmNspatialResizeModel</code></dt>
 <dd>Specifies how Container will attempt to grow its dimensions when <code>XmNlayoutType</code> is <code>XmSPATIAL</code> and <code>XmNspatialStyle</code> is <code>XmGRID</code> or <code>XmCELLS</code> and there are not enough cells to contain a new Container item. It can have one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmGROW_BALANCED</code></dt>
 <dd>Container will request both width and height growth from its parent.</dd>
 <dt><code>XmGROW_MAJOR</code></dt>
@@ -1257,13 +1246,11 @@ description: "XmContainer — The Container widget class"
 <dt><code>XmNspatialSnapModel</code></dt>
 <dd>Specifies how Container will position an item within the cell layout when <code>XmNlayoutType</code> is <code>XmSPATIAL</code> and <code>XmNspatialStyle</code> is <code>XmGRID</code> or <code>XmCELLS</code>. It can have one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCENTER</code></dt>
 <dd>Center the items as follows, depending on the value of <code>XmNentryViewType</code>:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmLARGE_ICON</code></dt>
 <dd>The child is centered in the cell horizontally and baseline-aligned vertically.</dd>
 <dt><code>XmSMALL_ICON</code></dt>
@@ -1277,8 +1264,7 @@ description: "XmContainer — The Container widget class"
 <dt><code>XmNspatialStyle</code></dt>
 <dd>Specifies the layout of Container items when <code>XmNlayoutType</code> is <code>XmSPATIAL</code>. It can have one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCELLS</code></dt>
 <dd>Lays out items within a grid of same-size cells. Each item occupies as many cells as required to contain the item dimensions.</dd>
 <dt><code>XmGRID</code></dt>
@@ -1403,8 +1389,7 @@ description: "XmContainer — The Container widget class"
 <dt><code>XmNoutlineState</code></dt>
 <dd>Specifies whether to display child items when <code>XmNlayoutPolicy</code> is <code>XmOUTLINE</code> or <code>XmDETAIL</code>. It can have one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCOLLAPSED</code></dt>
 <dd>Does not display child items.</dd>
 <dt><code>XmEXPANDED</code></dt>
@@ -2533,8 +2518,7 @@ description: "XmContainer — The Container widget class"
 <dt><code>auto_selection_type</code></dt>
 <dd>Indicates the cause of the selection when <code>XmNautomaticSelection</code> is <code>XmAUTO_SELECT</code>. Valid values are the following:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmAUTO_UNSET</code></dt>
 <dd>Returned when <code>XmNautomaticSelection</code> is <code>XmNO_AUTO_SELECT</code>.</dd>
 <dt><code>XmAUTO_BEGIN</code></dt>
@@ -2584,8 +2568,7 @@ description: "XmContainer — The Container widget class"
 <dt><i>flags</i></dt>
 <dd>Indicates the status of the conversion. Following are the possible values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCONVERTING_NONE</code></dt>
 <dd>This flag is currently unused.</dd>
 <dt><code>XmCONVERTING_PARTIAL</code></dt>
@@ -2605,8 +2588,7 @@ description: "XmContainer — The Container widget class"
 <dt><i>status</i></dt>
 <dd>An IN/OUT member that specifies the status of the conversion. The initial value is <code>XmCONVERT_DEFAULT</code>. The callback procedure can set this member to one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCONVERT_DEFAULT</code></dt>
 <dd>The widget class conversion procedure, if any, is called after the callback procedures return. If the widget class conversion procedure produces any data, it overwrites the data provided by the callback procedures in the <i>value</i> member.</dd>
 <dt><code>XmCONVERT_MERGE</code></dt>
@@ -2647,8 +2629,7 @@ description: "XmContainer — The Container widget class"
 <dt><i>operation</i></dt>
 <dd>Indicates the type of transfer operation requested.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>When the selection is <code>PRIMARY</code>, possible values are <code>XmMOVE</code>, <code>XmCOPY</code>, and <code>XmLINK</code>.</dd>
 <dt> &bull;</dt>
@@ -2659,8 +2640,7 @@ description: "XmContainer — The Container widget class"
 <dt><i>flags</i></dt>
 <dd>Indicates whether or not the destination widget is also the source of the data to be transferred. Following are the possible values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCONVERTING_NONE</code></dt>
 <dd>The destination widget is not the source of the data to be transferred.</dd>
 <dt><code>XmCONVERTING_SAME</code></dt>
@@ -2818,8 +2798,7 @@ description: "XmContainer — The Container widget class"
 <dd>If this is a second ContainerBeginSelect() action that has occurred within the time specified by the display&#8217;s multiclick time, this action calls <code>XmNdefaultActionCallback</code> with reason <code>XmCR_DEFAULT_ACTION</code> and returns.</dd>
 <dd>Otherwise, processing depends on the value of <code>XmNselectionPolicy</code> as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmSINGLE_SELECT</code></dt>
 <dd>This action deselects all items and toggles the item (if any) under the pointer.</dd>
 <dt><code>XmBROWSE_SELECT</code></dt>
@@ -2835,8 +2814,7 @@ description: "XmContainer — The Container widget class"
 <dt>ContainerButtonMotion():</dt>
 <dd>Processing depends on the value of <code>XmNselectionPolicy</code>, as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmSINGLE_SELECT</code></dt>
 <dd>This action simply returns to the caller.</dd>
 <dt><code>XmBROWSE_SELECT</code></dt>
@@ -2859,8 +2837,7 @@ description: "XmContainer — The Container widget class"
 <dt>ContainerEndSelect():</dt>
 <dd>Processing depends on the value of <code>XmNselectionPolicy</code>, as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmSINGLE_SELECT</code></dt>
 <dd>This action calls <code>XmNselectionCallback</code> with reason <code>XmCR_SINGLE_SELECT</code>.</dd>
 <dt><code>XmBROWSE_SELECT</code></dt>
@@ -2895,8 +2872,7 @@ description: "XmContainer — The Container widget class"
 <dt>ContainerHandleBtn1Down(<i>string</i><code>)</code></dt>
 <dd>When Display&#8217;s <code>XmNenableBtn1Transfer</code> resource is not <code>XmOFF</code>, the actions for selection and transfer are integrated on <code>&lt;Btn1&gt;</code>. If the pointer is over an unselected item or background, the item is first selected before the transfer is started. Otherwise, if the item is already selected, the transfer is started. The value of <i>string</i> can be one of the following actions:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>ContainerBeginSelect,Copy</code></dd>
 <dt> &bull;</dt>
@@ -2911,8 +2887,7 @@ description: "XmContainer — The Container widget class"
 <dt>ContainerHandleBtn1Up(<i>string</i><code>)</code></dt>
 <dd>If a Button 1 transfer was in progress, then when this action is invoked, that transfer is cancelled. Otherwise, the default action as specified in <i>string</i> is performed. The value of <i>string</i> can be one of the following actions:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>ContainerEndSelect</code></dd>
 <dt> &bull;</dt>
@@ -2923,8 +2898,7 @@ description: "XmContainer — The Container widget class"
 <dt>ContainerHandleBtn2Down(<i>string</i><code>)</code></dt>
 <dd>When Display&#8217;s <code>XmNenableBtn1Transfer</code> resource has a value of <code>XmBUTTON2_ADJUST</code>, the actions for extending selection are bound on <code>&lt;Btn2&gt;</code>. Otherwise, the action that is performed depends on the value of <i>string</i>, which can be one of the following actions:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>ContainerStartTransfer,Copy</code></dd>
 <dt> &bull;</dt>

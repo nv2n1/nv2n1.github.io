@@ -62,8 +62,7 @@ description: "Lintian::Deb822Parser – Lintian's generic Deb822 parser function
 <p> NB: visit_dpkg_paragraph does <i>not</i> close the handle for the caller. </p>
 <p> CODE is expected to be a callable reference (e.g. a sub) and will be invoked as the following:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>CODE-&gt;(PARA, LINE_NUMBERS)</dt>
 <dd>The first argument, PARA, is a hashref to the most recent paragraph parsed. The second argument, LINE_NUMBERS, is a hashref mapping each of the field names to the line number where the field name appeared. LINE_NUMBERS will also have a special key &quot;<i>START-OF-PARAGRAPH</i>&quot; that gives the line number of the first field in that paragraph. </dd>
 <p> The return value of CODE is ignored. </p>
@@ -105,12 +104,10 @@ description: "Lintian::Deb822Parser – Lintian's generic Deb822 parser function
 <dd>The file had a &#8220;BEGIN PGP MESSAGE&#8221; header, but no signature was present.</dd></dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <dt>rstrip</dt>
-<dd>
-</dd><dt>read_dpkg_control_utf8(FILE[, FLAGS[, LINES]])</dt>
-<dd>
-</dd><dt>read_dpkg_control(FILE[, FLAGS[, LINES]])</dt>
+<dt>read_dpkg_control_utf8(FILE[, FLAGS[, LINES]])</dt>
+<dt>read_dpkg_control(FILE[, FLAGS[, LINES]])</dt>
 <dd>This is a convenience function to ease using &#8220;parse_dpkg_control&#8221; with paths to files (rather than open handles). The first argument must be the path to a FILE, which should be read as a debian control file. If the file is empty, an empty list is returned. </dd>
 <p> Otherwise, this behaves like: </p>
 <pre> use autodie;

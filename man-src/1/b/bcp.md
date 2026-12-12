@@ -10,29 +10,24 @@ description: "bcp – extract subsets of Boost"
 
 <p> bcp &#8211; extract subsets of Boost </p>
 <h2>SYNOPSIS</h2>
-<p> <code>bcp</code> <code>&#8211;list</code> [<i>options</i>] <i>module-list</i><br/>
+<p> <code>bcp</code> <code>--list</code> [<i>options</i>] <i>module-list</i><br/>
  <code>bcp</code> [<i>options</i>] <i>module-list output-path</i><br/>
- <code>bcp</code> <code>&#8211;report</code> [<i>options</i>] <i>module-list html-file</i><br/>
- <code>bcp</code> <code>&#8211;help</code></p>
+ <code>bcp</code> <code>--report</code> [<i>options</i>] <i>module-list html-file</i><br/>
+ <code>bcp</code> <code>--help</code></p>
 <h2>DESCRIPTION</h2>
 <p> Copies all the files, including dependencies, found in <i>module-list</i> to <i>output-path</i>. <i>output-path</i> must be an existing path. </p>
-<p> With <code>&#8211;list</code>, prints the list of all the files in <i>module-list</i>, including dependencies. </p>
-<p> With <code>&#8211;report</code>, writes the HTML report to <i>html-file</i>. </p>
-<p> With <code>&#8211;help</code>, prints a quick usage reminder. </p>
+<p> With <code>--list</code>, prints the list of all the files in <i>module-list</i>, including dependencies. </p>
+<p> With <code>--report</code>, writes the HTML report to <i>html-file</i>. </p>
+<p> With <code>--help</code>, prints a quick usage reminder. </p>
 <p> It is useful for Boost authors who want to distribute their library separately from Boost and for Boost users who want to distribute a subset of Boost with their application.</p>
 <h3><i>module-list</i></h3>
 <p> When the &#8211;scan option is not used, a list of Boost files or library names to copy. It can be:</p>
 <dl>
-<dt>
-</dt><dd> &#8211; The name of a tool: for example &quot;build&quot; will find &quot;tools/build&quot;.</dd>
-<dt>
-</dt><dd> &#8211; The name of a library: for example &quot;regex&quot;.</dd>
-<dt>
-</dt><dd> &#8211; The title of a header: for example &quot;scoped_ptr&quot; will find &quot;boost/scoped_ptr.hpp&quot;.</dd>
-<dt>
-</dt><dd> &#8211; The name of a header: for example &quot;scoped_ptr.hpp&quot; will find &quot;boost/scoped_ptr.hpp&quot;.</dd>
-<dt>
-</dt><dd> &#8211; The name of a file: for example &quot;boost/regex.hpp&quot;.</dd></dl>
+<dd> &#8211; The name of a tool: for example &quot;build&quot; will find &quot;tools/build&quot;.</dd>
+<dd> &#8211; The name of a library: for example &quot;regex&quot;.</dd>
+<dd> &#8211; The title of a header: for example &quot;scoped_ptr&quot; will find &quot;boost/scoped_ptr.hpp&quot;.</dd>
+<dd> &#8211; The name of a header: for example &quot;scoped_ptr.hpp&quot; will find &quot;boost/scoped_ptr.hpp&quot;.</dd>
+<dd> &#8211; The name of a file: for example &quot;boost/regex.hpp&quot;.</dd></dl>
 <p> When the &#8211;scan option is used, a list of (probably non-boost) files to scan for Boost dependencies, the files in the module list are not therefore copied/listed.</p>
 <h3>File dependencies</h3>
 <p> C++ source files are scanned for #includes, all #includes present in the Boost source tree will then be scanned for their dependencies and so on. </p>
@@ -47,13 +42,13 @@ description: "bcp – extract subsets of Boost"
 <p> &#8211; file dependency information &#8211; indicates the reason for the inclusion of any particular file in the dependencies found</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;boost</code>=<i>path</i></dt>
+<dt><code>--boost</code>=<i>path</i></dt>
 <dd> sets the location of the Boost tree to path</dd>
-<dt><code>&#8211;scan</code></dt>
+<dt><code>--scan</code></dt>
 <dd> treat the module list as a list of (possibly non-boost) files to scan for Boost dependencies</dd>
-<dt><code>&#8211;cvs</code></dt>
+<dt><code>--cvs</code></dt>
 <dd> only copy files under CVS version control</dd>
-<dt><code>&#8211;unix-lines</code></dt>
+<dt><code>--unix-lines</code></dt>
 <dd> make sure that all copied files use Unix style line endings</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
@@ -65,9 +60,9 @@ description: "bcp – extract subsets of Boost"
 <dd> Copies the full regex lib (in libs/regex) including dependencies (such as the Boost.Test source required by the regex test programs) to /foo.</dd>
 <dt><code>bcp</code> regex config build /foo</dt>
 <dd> Copies the full regex lib (in libs/regex) plus the config lib (libs/config) and the build system (tools/build) to /foo including all the dependencies.</dd>
-<dt><code>bcp &#8211;scan &#8211;boost</code>=/boost foo.cpp bar.cpp boost</dt>
+<dt><code>bcp --scan --boost</code>=/boost foo.cpp bar.cpp boost</dt>
 <dd> Scans the [non-boost] files foo.cpp and bar.cpp for Boost dependencies and copies those dependencies to the sub-directory boost.</dd>
-<dt><code>bcp &#8211;report</code> regex.hpp boost-regex-report.html</dt>
+<dt><code>bcp --report</code> regex.hpp boost-regex-report.html</dt>
 <dd> Creates a HTML report called boost-regex-report.html for the Boost module regex.hpp.</dd></dl>
 <h2>AUTHORS</h2>
 <p> Author of bcp is John Maddock. </p>

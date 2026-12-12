@@ -24,8 +24,7 @@ int selabel_lookup_best_match_raw(struct selabel_handle *hnd,
 <h2>Description</h2>
 <p><code>selabel_lookup_best_match</code>() performs a best match lookup operation on the handle <i>hnd</i>, returning the result in the memory pointed to by <i>context</i>, which must be freed by the caller using <code><a href="/docs/linux/man/3-freecon/">freecon</a></code>(3). The <i>key</i> parameter is a file path to check for best match using zero or more <i>link</i> (aliases) parameters. The order of precedence for best match is:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>An exact match for the real path (<i>key</i>) or</dd>
 <dt>2.</dt>

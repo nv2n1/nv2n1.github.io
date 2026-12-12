@@ -37,7 +37,7 @@ description: "srftopam – convert a SRF image file to Netpbm images"
 </dd><dt>&bull;</dt>
 <dd>
 <p> <code>pam</code>(1) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr> </p>
+<p>&nbsp;&nbsp; </p>
 </dd></dl>
 <h2>HISTORY</h2>
 <p> <code>srftopam</code> was new in Netpbm 10.55 (June 2011). </p>

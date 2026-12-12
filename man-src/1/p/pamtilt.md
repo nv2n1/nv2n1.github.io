@@ -26,7 +26,7 @@ description: "pamtilt – print the tilt angle of a PGM file"
 <p> <code>pamtilt</code> makes three iterations at successively finer increments, testing prospective rotation angles to find the best one. <code>pamtilt</code> works best for straightening images with strong horizontal lines and does poorly with arbitrary photos. If <code>pamtilt</code> has no confidence in its results, it prints the special value 00.00; you can check for this or just pass it as a legal argument to pnmrotate. </p>
 <p> <code>pamtilt</code> operates on the first plane of the input image, which is either PNM or PAM, and ignores any other planes. Ordinarily, the input is PGM or GRAYSCALE PAM, so there is only one plane. </p>
 <p> <code>pamtilt</code> works on bilevel (PBM, BLACKANDWHITE PAM) images as well as grayscale, but you will minimize artifacts if you scan and rotate in grayscale before you apply a threshold to make a bilevel image.<br/>
-&nbsp;<wbr>&nbsp;<wbr></p>
+&nbsp;&nbsp;</p>
 <h2>OPTIONS</h2>
 <p> A few options have general utility: </p>
 <dl>
@@ -40,8 +40,7 @@ description: "pamtilt – print the tilt angle of a PGM file"
 </dl>
 <p> Here are some other options you can use to tune the operation of <code>pamtilt</code> but they&#8217;re seldom needed. The default values accommodate a wide variety of input documents. </p>
 <dl>
-<dt>
-</dt><dd> <code>-quality=</code><i>q</i> Require a signal-to-noise ratio of a least <i>q</i> on the first iteration to report a valid result. Larger values reduce the chances of obtaining a bogus result at the risk of obtaining no result at all. </dd>
+<dd> <code>-quality=</code><i>q</i> Require a signal-to-noise ratio of a least <i>q</i> on the first iteration to report a valid result. Larger values reduce the chances of obtaining a bogus result at the risk of obtaining no result at all. </dd>
 <p> The default is 1.0. </p>
 <dt><code>-hstep=</code><i>n</i></dt>
 <dd> Set the horizontal increment to check every <i>n</i>th column. This value affects both run time and memory requirements. </dd>

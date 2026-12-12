@@ -4,6 +4,7 @@ name: "stdrel_opsoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrel_opsoperator/"
+description: "std::rel_ops::operator!=,>,<=,>= - std::rel_ops::operator!=,>,<=,>="
 ---
 
 std::rel_ops::operator!=,&gt;,&lt;=,&gt;= - std::rel_ops::operator!=,&gt;,&lt;=,&gt;=
@@ -49,47 +50,47 @@ rhs - right-hand argument
 
 <h2>First version</h2>
 
-&nbsp;<wbr>&nbsp;namespace rel_ops { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt; class T &gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool operator!=( const T&amp; lhs, const T&amp; rhs ) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return !(lhs == rhs); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;namespace rel_ops { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template&lt; class T &gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bool operator!=( const T&amp; lhs, const T&amp; rhs ) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return !(lhs == rhs); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} 
+&nbsp;&nbsp;}
 
 <h2>Second version</h2>
 
-&nbsp;<wbr>&nbsp;namespace rel_ops { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt; class T &gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool operator&gt;( const T&amp; lhs, const T&amp; rhs ) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return rhs &lt; lhs; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;namespace rel_ops { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template&lt; class T &gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bool operator&gt;( const T&amp; lhs, const T&amp; rhs ) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return rhs &lt; lhs; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} 
+&nbsp;&nbsp;} 
 
  
 Third version 
 
  
-&nbsp;<wbr>&nbsp;namespace rel_ops { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt; class T &gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool operator&lt;=( const T&amp; lhs, const T&amp; rhs ) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return !(rhs &lt; lhs); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;namespace rel_ops { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template&lt; class T &gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bool operator&lt;=( const T&amp; lhs, const T&amp; rhs ) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return !(rhs &lt; lhs); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} 
+&nbsp;&nbsp;} 
 
  
 Fourth version 
 
  
-&nbsp;<wbr>&nbsp;namespace rel_ops { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt; class T &gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool operator&gt;=( const T&amp; lhs, const T&amp; rhs ) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return !(lhs &lt; rhs); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;namespace rel_ops { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template&lt; class T &gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bool operator&gt;=( const T&amp; lhs, const T&amp; rhs ) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return !(lhs &lt; rhs); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} 
+&nbsp;&nbsp;}
 
 <h2>Notes</h2>
 
@@ -126,7 +127,7 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;not equal? : true 
-&nbsp;<wbr>&nbsp;greater? : false 
-&nbsp;<wbr>&nbsp;less equal? : true 
-&nbsp;<wbr>&nbsp;greater equal? : false
+&nbsp;&nbsp;not equal? : true 
+&nbsp;&nbsp;greater? : false 
+&nbsp;&nbsp;less equal? : true 
+&nbsp;&nbsp;greater equal? : false

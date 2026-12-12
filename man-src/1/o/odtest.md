@@ -27,8 +27,7 @@ description: "odtest – test cases for QDBM Odeum"
 <dd> Perform updating operations selected at random.</dd></dl>
 <p> Options feature the following. </p>
 <dl>
-<dt>
-</dt><dd> <code>-tune ibnum idnum cbnum csiz</code> : set tuning parameters.</dd></dl>
+<dd> <code>-tune ibnum idnum cbnum csiz</code> : set tuning parameters.</dd></dl>
 <p> This command returns 0 on success, another on failure. The environment variable `QDBMDBGFD&#8217; specifies the file descriptor to output the history of updating the variable `dpecode&#8217;. </p>
 <h2>SEE ALSO</h2>
 <p> <code>qdbm</code>(3), <code>odeum</code>(3) </p>

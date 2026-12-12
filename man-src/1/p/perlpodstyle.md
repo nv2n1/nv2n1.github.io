@@ -5,6 +5,7 @@ name: "perlpodstyle"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlpodstyle/"
+description: "perlpodstyle - Perl POD style guide"
 ---
 
 perlpodstyle - Perl POD style guide 

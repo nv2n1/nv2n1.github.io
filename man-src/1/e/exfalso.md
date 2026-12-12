@@ -24,7 +24,7 @@ description: "exfalso – audio tag editor"
 <p> You can use a &#8216;|&#8217; to only text when a tag is present: </p>
 <p> <code>&lt;tracknumber|&lt;tracknumber&gt;. &gt;&lt;title~version&gt;</code> </p>
 <p> You can also specify literal text to use if the tag is missing by adding another &#8216;|&#8217;: </p>
-<p> <code>&lt;album|&lt;album&gt;|No Album&gt; &#8211; &lt;title&gt;</code> </p>
+<p> <code>&lt;album|&lt;album&gt;|No Album&gt; -- &lt;title&gt;</code> </p>
 <p> See <i><a rel="nofollow" href="http://code.google.com/p/quodlibet/wiki/Guide_Renaming">http://code.google.com/p/quodlibet/wiki/Guide_Renaming</a></i>.</p>
 <h2>BUGS</h2>
 <p> See <i><a rel="nofollow" href="http://code.google.com/p/quodlibet/issues/list">http://code.google.com/p/quodlibet/issues/list</a></i> for a list of all currently open bugs and feature requests.</p>

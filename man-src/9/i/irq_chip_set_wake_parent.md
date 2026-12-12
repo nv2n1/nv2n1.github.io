@@ -13,8 +13,7 @@ description: "irq_chip_set_wake_parent – Set/reset wake-up on the parent inter
 <h2>Arguments</h2>
 <p><i>data</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to interrupt specific data</dd></dl>
+<dd>Pointer to interrupt specific data</dd></dl>
 <p> <i>on</i></p>
 <dl>
 <dd>Whether to set or reset the wake-up capability of this irq</dd></dl>

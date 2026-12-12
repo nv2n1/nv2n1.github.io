@@ -19,14 +19,12 @@ dblink_disconnect(text connname) returns text
 <h2>ARGUMENTS</h2>
 <p> <i>connname</i></p>
 <dl>
-<dt>
-</dt><dd> The name of a named connection to be closed.</dd></dl>
+<dd> The name of a named connection to be closed.</dd></dl>
 <h2>RETURN VALUE</h2>
 <p> Returns status, which is always OK (since any error causes the function to throw an error instead of returning).</p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 SELECT dblink_disconnect();
 dblink_disconnect-- -- -- -- -- -- -- -- -- -OK(1 row)

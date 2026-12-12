@@ -43,7 +43,7 @@ description: "sgeevx.f –"
  (in exact arithmetic) but diagonal scaling will. For further
  explanation of balancing, see section 4.10.2 of the LAPACK
  Users' Guide.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>BALANC</i> </dd>
@@ -186,7 +186,7 @@ description: "sgeevx.f –"
  eigenvalues, and no eigenvectors or condition numbers
  have been computed; elements 1:ILO-1 and i+1:N of WR
  and WI contain eigenvalues which have converged.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

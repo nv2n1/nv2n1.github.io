@@ -29,15 +29,15 @@ description: "csv1 – Format of the csv1 zone file that MaraDNS uses"
 <p>A domain name is a one-letter designation of its type, followed by the domain name separated by dots, ending with either a % or a trailing dot. If the domain name does not end with a % or trailing dot, an error is returned.</p>
 <h2>Supported Rr Types</h2>
 <p>MaraDNS only supports the following types of resource records (RRs) in csv1 files. More resource records types are supported in csv2 zone files; see <code><a href="/docs/linux/man/5-csv2/">csv2</a>(5)</code> for details. </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Letter<tt>&nbsp;<wbr></tt>Type<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>RFC1035 section 3.2.2 value</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>A<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>A<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>N<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>NS<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>2</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>C<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>CNAME<tt>&nbsp;<wbr>&nbsp;<wbr></tt>5</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>S<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>SOA<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>6</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>P<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>PTR<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>12</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>@<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>MX<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>15</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>T<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>TXT<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>16</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>U<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>any<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>determined in third field of line</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Letter<tt>&nbsp;</tt>Type<tt>&nbsp;&nbsp;&nbsp;</tt>RFC1035 section 3.2.2 value</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>A<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>A<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>N<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>NS<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>2</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>C<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>CNAME<tt>&nbsp;&nbsp;</tt>5</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>S<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SOA<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>6</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>P<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>PTR<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>12</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>@<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>MX<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>15</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>T<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>TXT<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>16</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>U<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>any<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>determined in third field of line</p>
 <h2>Format Of Supported Rr Types</h2>
 <p>Here are the formats, shown by letter name: </p>
 <pre>A: Has three fields

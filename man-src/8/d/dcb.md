@@ -18,23 +18,23 @@ description: "dcb – show / manipulate DCB (Data Center Bridging) settings"
  <code>dcb</code> [ <i>OPTIONS</i> ] <code>help</code> </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-n</code>,<code> &#8211;netns </code>&lt;NETNS&gt;</dt>
+<dt><code>-n</code>,<code> --netns </code>&lt;NETNS&gt;</dt>
 <dd>switches <code>dcb</code> to the specified network namespace <i>NETNS</i>. </dd>
-<dt><code>-V</code>,<code> &#8211;Version</code></dt>
+<dt><code>-V</code>,<code> --Version</code></dt>
 <dd>Print the version of the <code>dcb</code> utility and exit. </dd>
 <dt><code>-b,</code> &#8211;batch <code>&lt;FILENAME&gt;</code></dt>
 <dd>Read commands from provided file or standard input and invoke them. First failure will cause termination of dcb. </dd>
 <dt><code>-f,</code> &#8211;force</dt>
 <dd>Don&#8217;t terminate dcb on errors in batch mode. If there were any errors during execution of the commands, the application return code will be non zero. </dd>
-<dt><code>-i</code>,<code> &#8211;iec</code></dt>
+<dt><code>-i</code>,<code> --iec</code></dt>
 <dd>When showing rates, use ISO/IEC 1024-based prefixes (Ki, Mi, Bi) instead of the 1000-based ones (K, M, B). </dd>
-<dt><code>-j</code>,<code> &#8211;json</code></dt>
+<dt><code>-j</code>,<code> --json</code></dt>
 <dd>Generate JSON output. </dd>
-<dt><code>-N</code>,<code> &#8211;Numeric</code></dt>
+<dt><code>-N</code>,<code> --Numeric</code></dt>
 <dd>If the subtool in question translates numbers to symbolic names in some way, suppress this translation. </dd>
-<dt><code>-p</code>,<code> &#8211;pretty</code></dt>
+<dt><code>-p</code>,<code> --pretty</code></dt>
 <dd>When combined with -j generate a pretty JSON output. </dd>
-<dt><code>-s</code>,<code> &#8211;statistics</code></dt>
+<dt><code>-s</code>,<code> --statistics</code></dt>
 <dd>If the object in question contains any statistical counters, shown them as part of the &quot;show&quot; output. </dd>
 </dl>
 <h2>Objects</h2>

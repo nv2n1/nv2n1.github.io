@@ -55,24 +55,21 @@ description: "Handle Attributes –"
 <p> The attribute which can currently set on a handle concern the connection caching behavior of the handle, and the associations of plugins with a handle. </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>globus_ftp_client_handle_t</code></dd></dl>
+<dd> <code>globus_ftp_client_handle_t</code></dd></dl>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>globus_i_ftp_client_handleattr_t</code>* <code>globus_ftp_client_handleattr_t</code></h3>
 <p> Handle Attributes. </p>
 <p> Handle attributes are used to control the caching behavior of the ftp client handle, and to implement the plugin features for reliability and performance tuning. </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>globus_ftp_client_handle_t</code>, <code>Handle Attributes</code></dd></dl>
+<dd> <code>globus_ftp_client_handle_t</code>, <code>Handle Attributes</code></dd></dl>
 <h2>Function Documentation</h2>
 <h3>globus_result_t globus_ftp_client_handleattr_add_cached_url (<code>globus_ftp_client_handleattr_t</code> *attr, const char *url)</h3>
 <p> Enable/Disable caching for a specific URL. </p>
 <p> This function adds/removes the specified URL into the default cache for a handle attribute. Handles initialized with this attr will keep connections to FTP servers associated with the URLs in its cache open between <code>operations </code>. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attr</i> Attribute to modify<br/>
+<dd> <i>attr</i> Attribute to modify<br/>
  <i>url</i> URL string to cache</dd></dl>
 <h3>globus_result_t globus_ftp_client_handleattr_add_plugin (<code>globus_ftp_client_handleattr_t</code> *attr, <code>globus_ftp_client_plugin_t</code> *plugin)</h3>
 <p> Add/Remove a plugin to a handle attribute set. </p>
@@ -81,8 +78,7 @@ description: "Handle Attributes –"
 <p> A copy of the plugin is created via the plugins &#8216;copy&#8217; method when it is added to an attribute set. Thus, any changes to a particular plugin must be done before the plugin is added to an attribute set, and before the attribute set is used to create handles. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attr</i> The attribute set to modify.<br/>
+<dd> <i>attr</i> The attribute set to modify.<br/>
  <i>plugin</i> The plugin to add or remove from the list.</dd></dl>
 <p> <code>Examples: </code> <code>globus_ftp_client_debug_plugin.example</code>, and <code>globus_ftp_client_restart_plugin.example</code>.</p>
 <h3>globus_result_t globus_ftp_client_handleattr_copy (<code>globus_ftp_client_handleattr_t</code> *dest, <code>globus_ftp_client_handleattr_t</code> *src)</h3>
@@ -90,27 +86,23 @@ description: "Handle Attributes –"
 <p> The duplicated attribute set has a deep copy of all data in the attribute set, so the original may be destroyed while the copy is still valid. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>dest</i> The attribute set to be initialized to the same values as src.<br/>
+<dd> <i>dest</i> The attribute set to be initialized to the same values as src.<br/>
  <i>src</i> The original attribute set to duplicate.</dd></dl>
 <h3>globus_result_t globus_ftp_client_handleattr_destroy (<code>globus_ftp_client_handleattr_t</code> *attr)</h3>
 <p> Destroy an FTP client handle attribute set. </p>
 <p> This function destroys an ftp client handle attribute set. All attributes on this set will be lost. The user must call <code>globus_ftp_client_handleattr_init()</code> again on this attribute set before calling any other handle attribute functions on it. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attr</i> The attribute set to destroy.</dd></dl>
+<dd> <i>attr</i> The attribute set to destroy.</dd></dl>
 <h3>globus_result_t globus_ftp_client_handleattr_init (<code>globus_ftp_client_handleattr_t</code> *attr)</h3>
 <p> Initialize an FTP client handle attribute set. </p>
 <p> This function creates an empty FTP Client handle attribute set. This function must be called on each attribute set before any of the other functions in this section may be called. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attr</i> The new handle attribute.</dd></dl>
+<dd> <i>attr</i> The new handle attribute.</dd></dl>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>globus_ftp_client_handleattr_destroy()</code></dd></dl>
+<dd> <code>globus_ftp_client_handleattr_destroy()</code></dd></dl>
 <p> <code>Examples: </code> <code>globus_ftp_client_debug_plugin.example</code>, and <code>globus_ftp_client_restart_plugin.example</code>.</p>
 <h3>globus_result_t globus_ftp_client_handleattr_set_cache_all (<code>globus_ftp_client_handleattr_t</code> *attr, globus_bool_tcache_all)</h3>
 <p> Set/Get the cache all connections attribute for an ftp client handle attribute set. </p>
@@ -118,19 +110,16 @@ description: "Handle Attributes –"
 <p> Memory and network connections associated with the caching will be used until the handle is destroyed. If fine grained caching is needed, then the user should disable this attribute and explicitly cache specific URLs. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attr</i> Attribute to query or modify.<br/>
+<dd> <i>attr</i> Attribute to query or modify.<br/>
  <i>cache_all</i> Value of the cache_all attribute.</dd></dl>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>globus_ftp_client_handleattr_add_cached_url()</code>, globus_ftp_client_handleattr_remove_cached_url(), <code>globus_ftp_client_handle_cache_url_state()</code> <code>globus_ftp_client_handle_flush_url_state()</code></dd></dl>
+<dd> <code>globus_ftp_client_handleattr_add_cached_url()</code>, globus_ftp_client_handleattr_remove_cached_url(), <code>globus_ftp_client_handle_cache_url_state()</code> <code>globus_ftp_client_handle_flush_url_state()</code></dd></dl>
 <h3>globus_result_t globus_ftp_client_handleattr_set_clientinfo (<code>globus_ftp_client_handleattr_t</code> *attr, const char *app_name, const char *app_version, const char *other)</h3>
 <p> Set/Get client info reported to server. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attr</i> Attribute to modify<br/>
+<dd> <i>attr</i> Attribute to modify<br/>
  <i>app_name</i> Name of client application.<br/>
  <i>app_version</i> Client application specific version string.<br/>
  <i>other</i> Additional client info to be reported to the server. This may be used to pass custom info to a custom server module. The format of the string must be: key1=&#8217;value1&#8242;;key2=&#8217;value2&#8242;;[keyn=&#8217;valuen&#8217;;]</dd></dl>
@@ -139,8 +128,7 @@ description: "Handle Attributes –"
 <p> Enable/Disable GridFTP2 [GFD.41] support for servers supporting it. This currently only applies to the GET/PUT command. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attr</i> Attribute to modify<br/>
+<dd> <i>attr</i> Attribute to modify<br/>
  <i>gridftp2</i> Set to GLOBUS_FALSE to disable GridFTP2 support. GridFTP2 support is enabled by default for servers that support it.</dd></dl>
 <h3>globus_result_t globus_ftp_client_handleattr_set_netlogger (<code>globus_ftp_client_handleattr_t</code> *attr, globus_netlogger_handle_t *nl_handle)</h3>
 <p> Set the netlogger handle used with this transfer. </p>
@@ -148,15 +136,13 @@ description: "Handle Attributes –"
 <p> Only 1 netlogger handle can be associated with a client handle. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attr</i> The attribute set to modify.<br/>
+<dd> <i>attr</i> The attribute set to modify.<br/>
  <i>nl_handle</i> The open netlogger handle to be associated with this attribute set.</dd></dl>
 <h3>globus_result_t globus_ftp_client_handleattr_set_pipeline (<code>globus_ftp_client_handleattr_t</code> *attr, globus_size_toutstanding_commands, globus_ftp_client_pipeline_callback_tpipeline_callback, void *pipeline_arg)</h3>
 <p> Enable/Disable command queueing for pipelined transfers. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attr</i> Attribute to modify<br/>
+<dd> <i>attr</i> Attribute to modify<br/>
  <i>outstanding_commands</i> Set to the number of commands to have sent without receiving a reply. Use 0 for the library default.<br/>
  <i>pipeline_callback</i> Set to a function of type globus_ftp_client_pipeline_callback_t to enable command pipelining. This function will be called during a transfer operation to request the next urls to be transferred.<br/>
  <i>pipeline_arg</i> User data that will be passed in the pipeline_callback.</dd></dl>
@@ -164,8 +150,7 @@ description: "Handle Attributes –"
 <p> Enable/Disable rfc1738 support for non-root relative URLs. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attr</i> Attribute to modify<br/>
+<dd> <i>attr</i> Attribute to modify<br/>
  <i>rfc1738_url</i> Set to GLOBUS_TRUE to enable non-root relative URLs. Default of GLOBUS_FALSE specifies root-relative URLs.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for globus_ftp_client from the source code. </p>

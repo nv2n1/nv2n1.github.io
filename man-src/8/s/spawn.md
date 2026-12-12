@@ -17,8 +17,7 @@ description: "spawn – Postfix external command spawner"
 <p>The external command attributes are given in the <code>master.cf</code> file at the end of a service definition. The syntax is as follows:</p>
 <dl>
 <dt><code>user</code>=<i>username</i> (required)</dt>
-<dd>
-</dd><dt><code>user</code>=<i>username</i>:<i>groupname</i></dt>
+<dt><code>user</code>=<i>username</i>:<i>groupname</i></dt>
 <dd>The external command is executed with the rights of the specified <i>username</i>. The software refuses to execute commands with root privileges, or with the privileges of the mail system owner. If <i>groupname</i> is specified, the corresponding group ID is used instead of the group ID of <i>username</i>.</dd>
 <dt><code>argv</code>=<i>command</i>&#8230; (required)</dt>
 <dd>The command to be executed. This must be specified as the last command attribute. The command is executed directly, i.e. without interpretation of shell meta characters by a shell command interpreter.</dd></dl>

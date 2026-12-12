@@ -13,8 +13,7 @@ description: "ipcget – Common sys_*get code"
 <h2>Arguments</h2>
 <p><i>ns</i></p>
 <dl>
-<dd>
-</dd><dd>namespace</dd></dl>
+<dd>namespace</dd></dl>
 <p> <i>ids</i></p>
 <dl>
 <dd>ipc identifier set</dd></dl>

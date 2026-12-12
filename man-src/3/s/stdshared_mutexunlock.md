@@ -4,6 +4,7 @@ name: "stdshared_mutexunlock"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_mutexunlock/"
+description: "std::shared_mutex::unlock - std::shared_mutex::unlock"
 ---
 
 std::shared_mutex::unlock - std::shared_mutex::unlock
@@ -39,7 +40,7 @@ unlock() is usually not called directly: std::unique_lock and std::lock_guard ar
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;locks the mutex, blocks if the mutex is not available 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;locks the mutex, blocks if the mutex is not available 
 lock <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tries to lock the mutex, returns if the mutex is not available 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tries to lock the mutex, returns if the mutex is not available 
 try_lock <i>(public member function)</i> 

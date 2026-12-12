@@ -13,8 +13,7 @@ description: "sh64_put_wired_dtlb_entry – Free a wired (locked-in) entry in th
 <h2>Arguments</h2>
 <p><i>entry</i></p>
 <dl>
-<dd>
-</dd><dd>Address of TLB slot.</dd></dl>
+<dd>Address of TLB slot.</dd></dl>
 <h2>Description</h2>
 <p>Works like a stack, last one to allocate must be first one to free.</p>
 <h2>Author</h2>

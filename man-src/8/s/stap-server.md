@@ -58,17 +58,17 @@ description: "stap-server – systemtap compile server management"
 <dd>This option allows the specification of a server configuration by process id. When <code>-p</code> is specified, a currently running server with the given process id will be searched for. If no such server is found, it is an error. If a server with the given process id is found, the <code>-a</code>, <code>-r</code>, <code>-I</code>, <code>-R</code>, <code>-B</code> and <code>-u</code> options for that server will be used as if they were specified on the command line. </dd>
 <dt><code>-u</code> <i>user-name</i></dt>
 <dd>Each systemtap compile server is normally run by the user name <i>stap-server</i> (for the initscript) or as the user invoking <i>stap-server</i>, unless otherwise configured (see <code>FILES</code>). This option specifies the user name used to run the server(s). The user name specified must be a member of the group <i>stap-server</i>. </dd>
-<dt><code>&#8211;log</code> <i>logfile</i></dt>
+<dt><code>--log</code> <i>logfile</i></dt>
 <dd>This option allows the specification of a separate log file for each server. Each &#8211;log option is added to a list which will be applied, in turn, to each server specified. If more servers are specified than &#8211;log options, the default log file (see <code>FILES</code>) will be used for subsequent servers. </dd>
-<dt><code>&#8211;port</code> <i>port-number</i></dt>
+<dt><code>--port</code> <i>port-number</i></dt>
 <dd>This option allows the specification of a specific network port for each server. Each &#8211;port option is added to a list which will be applied, in turn, to each server specified. If more servers are specified than &#8211;port options, a randomly selected port is used for subsequent servers. </dd>
-<dt><code>&#8211;ssl</code> <i>certificate-db-path</i></dt>
+<dt><code>--ssl</code> <i>certificate-db-path</i></dt>
 <dd>This option allows the specification of a separate NSS certificate database for each server. Each &#8211;ssl option is added to a list which will be applied, in turn, to each server specified. If more servers are specified than &#8211;ssl options, the default certificate database (see <code>FILES</code>) for subsequent servers. </dd>
-<dt><code>&#8211;max-threads</code> <i>threads</i></dt>
+<dt><code>--max-threads</code> <i>threads</i></dt>
 <dd>This option allows the specification of the maximum number of worker threads to handle concurrent requests. If <i>threads</i> == 0, each request will be handled on the main thread, serially. The default is the number of available processor cores. </dd>
-<dt><code>&#8211;max-request-size</code> <i>size</i></dt>
+<dt><code>--max-request-size</code> <i>size</i></dt>
 <dd>This options allows the specification of the maximum size of an uncompressed client request. The arguement <i>size</i> is specified in bytes. The default is the 50000 bytes. </dd>
-<dt><code>&#8211;max-compressed-request</code> <i>size</i></dt>
+<dt><code>--max-compressed-request</code> <i>size</i></dt>
 <dd>This options allows the specification of the maximum size of a compressed client request. The arguement <i>size</i> is specified in bytes. The default is the 5000 bytes. </dd>
 </dl>
 <h2>Configuration</h2>
@@ -108,10 +108,10 @@ LOG_FILE=/tmp/stap-server/log</pre>
 <dd>Specifies the target architecture for this server and corresponds to the <code>-a</code> option (see <i>OPTIONS</i>). If <code>ARCH</code> is not set, the architecture of the host will be used. </dd>
 <dt><code>RELEASE</code></dt>
 <dd>Specifies the kernel release for this server and corresponds to the <code>-r</code> option (see <i>OPTIONS</i>). If <code>RELEASE</code> is not set, the release of the kernel running on the host will be used.<br/>
-&nbsp;<wbr></dd>
+&nbsp;</dd>
 <dt><code>BUILD</code></dt>
 <dd>Specifies options to be passed to the <i>make</i> process used by <i>systemtap</i> to build kernel modules. This an array variable with each element corresponding to a <code>-B</code> option (see <i>OPTIONS</i>). Using the form <code>BUILD=STRING</code> clears the array and sets the first element to <code>STRING</code>. Using the form <code>BUILD+=STRING</code> adds <code>STRING</code> as an additional element to the array.<br/>
-&nbsp;<wbr></dd>
+&nbsp;</dd>
 <dt><code>INCLUDE</code></dt>
 <dd>Specifies a list of directories to be searched by the server for tapsets. This is an array variable with each element corresponding to a <code>-I</code> option (see <i>OPTIONS</i>). Using the form <code>INCLUDE=PATH</code> clears the array and sets the first element to <code>PATH</code>. Using the form <code>INCLUDE+=PATH</code> adds <code>PATH</code> as an additional element to the array. </dd>
 <dt><code>RUNTIME</code></dt>
@@ -121,17 +121,17 @@ LOG_FILE=/tmp/stap-server/log</pre>
 <dt><code>NICKNAME</code></dt>
 <dd>Specifies the nickname to be used to refer to this server and corresponds to the <code>-n</code> option (see <i>OPTIONS</i>). </dd>
 <dt><code>LOG</code></dt>
-<dd>Specifies the location of the log file to be used by this server and corresponds to the <code>&#8211;log</code> option (see <i>OPTIONS</i>). </dd>
+<dd>Specifies the location of the log file to be used by this server and corresponds to the <code>--log</code> option (see <i>OPTIONS</i>). </dd>
 <dt><code>PORT</code></dt>
-<dd>Specifies the network port to be used by this server and corresponds to the <code>&#8211;port</code> option (see <i>OPTIONS</i>). </dd>
+<dd>Specifies the network port to be used by this server and corresponds to the <code>--port</code> option (see <i>OPTIONS</i>). </dd>
 <dt><code>SSL</code></dt>
-<dd>Specifies the location of the NSS certificate database to be used by this server and corresponds to the <code>&#8211;ssl</code> option (see <i>OPTIONS</i>). </dd>
+<dd>Specifies the location of the NSS certificate database to be used by this server and corresponds to the <code>--ssl</code> option (see <i>OPTIONS</i>). </dd>
 <dt><code>MAXTHREADS</code></dt>
-<dd>Specifies the maximum number of worker threads to handle concurrent requests to be used by this server and corresponds to the <code>&#8211;max-threads</code> option (see <i>OPTIONS</i>). </dd>
+<dd>Specifies the maximum number of worker threads to handle concurrent requests to be used by this server and corresponds to the <code>--max-threads</code> option (see <i>OPTIONS</i>). </dd>
 <dt><code>MAXREQSIZE</code></dt>
-<dd>Specifies the maximum size of an uncompressed client request, to be used by this server and correspnds to the <code>&#8211;max-request-size</code> option (see <i>OPTIONS</i>). </dd>
+<dd>Specifies the maximum size of an uncompressed client request, to be used by this server and correspnds to the <code>--max-request-size</code> option (see <i>OPTIONS</i>). </dd>
 <dt><code>MAXCOMPRESSEDREQ</code></dt>
-<dd>Specifies the maximum size of an compressed client request, to be used by this server and correspnds to the <code>&#8211;max-compressed-request</code> option (see <i>OPTIONS</i>). </dd>
+<dd>Specifies the maximum size of an compressed client request, to be used by this server and correspnds to the <code>--max-compressed-request</code> option (see <i>OPTIONS</i>). </dd>
 </dl>
 <p> Here is an example of a server configuration file: </p>
 <dl>
@@ -171,7 +171,7 @@ SSL=/path/to/NSS/certificate/database</pre>
 <p> Furthermore, when stap is invoked by an unprivileged user (not root, not a member of the group stapdev, but a member of the group stapusr and possibly the group stapsys), the options <i>&#8211;use-server</i> and <i>&#8211;privilege</i> are automatically added to the specified options. This means that unprivileged users on the local host can use a server on the local host in unprivileged mode with no further setup or options required. Normal users (those in none of the SystemTap groups) can also use compile-servers through the <i>&#8211;use-server</i> and <i>&#8211;privilege</i> options. But they will of course be unable to load the module (the <i>-p4</i> option can be used to stop short of loading). </p>
 <p> In order to use a server running on another host, that server&#8217;s certificate must be installed on the client&#8217;s host. See the <i>&#8211;trust-servers</i> option in the <i><a href="/docs/linux/man/1-stap/">stap</a></i>(1) manual page for more details and README.unprivileged in the systemtap sources for more details.</p>
 <h2>Examples</h2>
-<p>See the <i>stapex</i>(3stap) manual page for a collection of sample <i>systemtap</i> scripts. To start the configured servers, or the default server, if none are configured: <code> $ [ service ] stap-server start</code> To start a server for each kernel installed in /lib/modules: <code> $ [ service ] stap-server start -i</code> To obtain information about the running server(s): <code> $ [ service ] stap-server status</code> To start a server like another one, except targeting a different architecture, by referencing the first server&#8217;s nickname: <code> $ [ service ] stap-server start -n </code><i>NICKNAME</i><code> -a </code><i>ARCH</i> To start a server for a kernel release not installed (cross-compiling) <code> $ [ service ] stap-server start -a </code><i>ARCH</i><code> -r </code><i>/BUILDDIR</i> To stop one of the servers by referencing its process id (obtained by running <code>stap-server status</code>): <code> $ [ service ] stap-server stop -p </code><i>PID</i> To run a script using a compile server: <code> $ stap SCRIPT &#8211;use-server</code> To run a script as an unprivileged user using a compile server: <code> $ stap SCRIPT</code> To stop all running servers: <code> $ [ service ] stap-server stop</code> To restart servers after a global configuration change and/or when default servers have been added, changed, or removed: <code> $ [ service ] stap-server force-reload</code> </p>
+<p>See the <i>stapex</i>(3stap) manual page for a collection of sample <i>systemtap</i> scripts. To start the configured servers, or the default server, if none are configured: <code> $ [ service ] stap-server start</code> To start a server for each kernel installed in /lib/modules: <code> $ [ service ] stap-server start -i</code> To obtain information about the running server(s): <code> $ [ service ] stap-server status</code> To start a server like another one, except targeting a different architecture, by referencing the first server&#8217;s nickname: <code> $ [ service ] stap-server start -n </code><i>NICKNAME</i><code> -a </code><i>ARCH</i> To start a server for a kernel release not installed (cross-compiling) <code> $ [ service ] stap-server start -a </code><i>ARCH</i><code> -r </code><i>/BUILDDIR</i> To stop one of the servers by referencing its process id (obtained by running <code>stap-server status</code>): <code> $ [ service ] stap-server stop -p </code><i>PID</i> To run a script using a compile server: <code> $ stap SCRIPT --use-server</code> To run a script as an unprivileged user using a compile server: <code> $ stap SCRIPT</code> To stop all running servers: <code> $ [ service ] stap-server stop</code> To restart servers after a global configuration change and/or when default servers have been added, changed, or removed: <code> $ [ service ] stap-server force-reload</code> </p>
 <h2>Safety And Security</h2>
 <p>Systemtap is an administrative tool. It exposes kernel internal data structures and potentially private user information. See the <i><a href="/docs/linux/man/1-stap/">stap</a></i>(1) manual page for additional information on safety and security. </p>
 <p> As a network server, stap-server should be activated with care in order to limit the potential effects of bugs or mischevious users. Consider the following prophylactic measures.</p>

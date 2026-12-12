@@ -14,8 +14,7 @@ description: "USB_DEVICE – macro used to describe a specific usb device"
 <h2>Arguments</h2>
 <p><i>vend</i></p>
 <dl>
-<dd>
-</dd><dd>the 16 bit USB Vendor ID</dd></dl>
+<dd>the 16 bit USB Vendor ID</dd></dl>
 <p> <i>prod</i></p>
 <dl>
 <dd>the 16 bit USB Product ID</dd></dl>

@@ -5,6 +5,7 @@ name: "perltodo"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perltodo/"
+description: "perltodo - Link to the Perl to-do list"
 ---
 
 perltodo - Link to the Perl to-do list 

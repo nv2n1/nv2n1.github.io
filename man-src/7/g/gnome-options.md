@@ -15,43 +15,43 @@ description: "gnome-options – Standard Command Line Options for GNOME 2 Progra
 <h2>Options</h2>
 <h3>Help options</h3>
 <dl>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd>Show the application&#8217;s help message.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd>Display a brief usage message.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Show the application&#8217;s version information.</dd></dl>
 <h3>Bonobo Activation support</h3>
 <dl>
-<dt><code>&#8211;oaf-ior-fd</code>=<i>FD</i></dt>
+<dt><code>--oaf-ior-fd</code>=<i>FD</i></dt>
 <dd>File descriptor to print IOR on</dd>
-<dt><code>&#8211;oaf-activate-iid</code>=<i>IID</i></dt>
+<dt><code>--oaf-activate-iid</code>=<i>IID</i></dt>
 <dd>IID to activate</dd>
-<dt><code>&#8211;oaf-private</code></dt>
+<dt><code>--oaf-private</code></dt>
 <dd>Prevent registering of server with OAF</dd></dl>
 <h3>GNOME library options</h3>
 <dl>
-<dt><code>&#8211;disable-sound</code></dt>
+<dt><code>--disable-sound</code></dt>
 <dd>Disable sound server usage</dd>
-<dt><code>&#8211;enable-sound</code></dt>
+<dt><code>--enable-sound</code></dt>
 <dd>Enable sound server usage</dd>
-<dt><code>&#8211;espeaker</code>=<i>HOSTNAME</i>:PORT</dt>
+<dt><code>--espeaker</code>=<i>HOSTNAME</i>:PORT</dt>
 <dd><i>Host</i>:<i>port</i> on which the <code>esd</code> sound server to use is running. This is useful if you simultaneously run programs on several machines.</dd></dl>
 <h3>GNOME GUI options</h3>
 <dl>
-<dt><code>&#8211;disable-crash-dialog</code></dt>
+<dt><code>--disable-crash-dialog</code></dt>
 <dd>Disable the crash dialog, which is normally shown when the application segfaults.</dd></dl>
 <h3>Session management options</h3>
 <dl>
-<dt><code>&#8211;sm-client-id</code>=<i>ID</i></dt>
+<dt><code>--sm-client-id</code>=<i>ID</i></dt>
 <dd>Specify session management ID. Only used by the session manager itself while restarting the application.</dd>
-<dt><code>&#8211;sm-config-prefix</code>=<i>PREFIX</i></dt>
+<dt><code>--sm-config-prefix</code>=<i>PREFIX</i></dt>
 <dd>Specify prefix of saved configuration.</dd>
-<dt><code>&#8211;sm-disable</code></dt>
+<dt><code>--sm-disable</code></dt>
 <dd>Disable connection to session manager.</dd></dl>
 <h3>Other options</h3>
 <dl>
-<dt><code>&#8211;load-modules</code>=<i>MODULE1</i>,MODULE2,&#8230;</dt>
+<dt><code>--load-modules</code>=<i>MODULE1</i>,MODULE2,&#8230;</dt>
 <dd>Dynamic modules to load</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/7-gtk-options/">gtk-options</a></code>(7) </p>

@@ -4,6 +4,7 @@ name: "stdtimespec_get"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtimespec_get/"
+description: "std::timespec_get - std::timespec_get"
 ---
 
 std::timespec_get - std::timespec_get
@@ -49,12 +50,12 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Current time: 06/24/16 20:07:42.949494132 UTC
+&nbsp;&nbsp;Current time: 06/24/16 20:07:42.949494132 UTC
 
 <h2>See also</h2>
 
 timespec time in seconds and nanoseconds 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(struct) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(struct) 
 <i>(since C++17)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the current time of the system as time since epoch 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the current time of the system as time since epoch 
 time <i>(function)</i> 

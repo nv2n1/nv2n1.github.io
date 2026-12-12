@@ -5,6 +5,7 @@ name: "urxvt-keysym-list"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt-keysym-list/"
+description: "keysym-list - implement the \"list\" keysym expansion."
 ---
 
 keysym-list - implement the &quot;list&quot; keysym expansion. 

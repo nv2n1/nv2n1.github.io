@@ -18,15 +18,15 @@ description: "pumount – umount arbitrary hotpluggable devices as normal user"
 <p> Please note that, as with <code>pmount</code>, you can use labels and uuids as described in <code>fstab</code> (5) for devices present in <i>/etc/fstab</i>. In this case, the device name need to match exactly the corresponding entry in <i>/etc/fstab</i>, including the <i>LABEL=</i> or <i>UUID=</i> part. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-l, &#8211;lazy</code></dt>
+<dt><code>-l, --lazy</code></dt>
 <dd> Lazy unmount. Detach the filesystem from the filesystem hierarchy now, and cleanup all references to the filesystem as soon as it is not busy anymore. (Requires kernel 2.4.11 or later.) <code>IMPORTANT NOTES</code> This option should not be used unless you <code>really</code> know what you are doing, as chances are high that it will result in data loss on the removable drive. Please run <code>pumount</code> manually and wait until it finishes. In addition, <code>pumount</code> will not <i>luksClose</i> a device which was unmounted lazily. </dd>
-<dt><code>&#8211;luks-force</code></dt>
+<dt><code>--luks-force</code></dt>
 <dd> Normally, <code>pumount</code> will not <i>luksClose</i> (see <i>cryptsetup</i>(1)) a device <code>pmount</code> did not open. However, you can bypass this restriction with this flag. You probably will need it if you did mess around with the <i>/var/lock/pmount_luks</i> directory. </dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print a help message and exit successfully. </dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> Enable verbose debug messages. </dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the current version number and exit successfully. </dd>
 </dl>
 <h2>POLICY</h2>

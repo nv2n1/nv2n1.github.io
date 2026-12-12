@@ -10,12 +10,12 @@ description: "groff – front-end for the groff document formatting system"
 
 <p> groff &#8211; front-end for the groff document formatting system </p>
 <h2>SYNOPSIS</h2>
-<p> [ <code>-abcegijklpstzCEGNRSUVXZ</code> ] [ <code>-d </code><i>cs</i> ] [ <code>-D </code><i>arg</i> ] [ <code>-f </code><i>fam</i> ] [ <code>-F </code><i>dir</i> ] [ <code>-I </code><i>dir</i> ] [ <code>-K </code><i>arg</i> ] [ <code>-L </code><i>arg</i> ] [ <code>-m </code><i>name</i> ] [ <code>-M </code><i>dir</i> ] [ <code>-n </code><i>num</i> ] [ <code>-o </code><i>list</i> ] [ <code>-P </code><i>arg</i> ] [ <code>-r </code><i>cn</i> ] [ <code>-T </code><i>dev</i> ] [ <code>-w </code><i>name</i> ] [ <code>-W </code><i>name</i> ] [<i>file</i> &#8230;] <code>-h</code> <code>&#8211;help</code> <code>-v</code> [<i>option</i> &#8230;] <code>&#8211;version</code> [<i>option</i> &#8230;]</p>
+<p> [ <code>-abcegijklpstzCEGNRSUVXZ</code> ] [ <code>-d </code><i>cs</i> ] [ <code>-D </code><i>arg</i> ] [ <code>-f </code><i>fam</i> ] [ <code>-F </code><i>dir</i> ] [ <code>-I </code><i>dir</i> ] [ <code>-K </code><i>arg</i> ] [ <code>-L </code><i>arg</i> ] [ <code>-m </code><i>name</i> ] [ <code>-M </code><i>dir</i> ] [ <code>-n </code><i>num</i> ] [ <code>-o </code><i>list</i> ] [ <code>-P </code><i>arg</i> ] [ <code>-r </code><i>cn</i> ] [ <code>-T </code><i>dev</i> ] [ <code>-w </code><i>name</i> ] [ <code>-W </code><i>name</i> ] [<i>file</i> &#8230;] <code>-h</code> <code>--help</code> <code>-v</code> [<i>option</i> &#8230;] <code>--version</code> [<i>option</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> This document describes the <code>groff</code> program, the main front-end for the <i>groff</i> document formatting system. The <i>groff</i> program and macro suite is the implementation of a <code><a href="/docs/linux/man/7-roff/">roff</a></code>(7) system within the free software collection GNU The <i>groff</i> system has all features of the classical <i>roff</i>, but adds many extensions. </p>
 <p> The <code>groff</code> program allows control of the whole <i>groff</i> system by command-line options. This is a great simplification in comparison to the classical case (which uses pipes only).</p>
 <h2>OPTIONS</h2>
-<p> The command line is parsed according to the usual GNU convention. Whitespace is permitted between a command-line option and its argument. Options can be grouped behind a single &#8216;-&#8216; (minus character). A filename of <code>&#8211;</code> (minus character) denotes the standard input. </p>
+<p> The command line is parsed according to the usual GNU convention. Whitespace is permitted between a command-line option and its argument. Options can be grouped behind a single &#8216;-&#8216; (minus character). A filename of <code>--</code> (minus character) denotes the standard input. </p>
 <p> As <code>groff</code> is a wrapper program for <code>troff</code> both programs share a set of options. But the <code>groff</code> program has some additional, native options and gives a new meaning to some <code>troff</code> options. On the other hand, not all <code>troff</code> options can be fed into <code>groff</code>.</p>
 <h3>Native groff Options</h3>
 <p> The following options either do not exist for <code>troff</code> or are differently interpreted by <code>groff</code>.</p>
@@ -29,7 +29,7 @@ description: "groff – front-end for the groff document formatting system"
 <dt><code>-G</code></dt>
 <dd> Preprocess with <code>grap</code>. Implies <code>-p</code>.</dd>
 <dt><code>-h</code></dt>
-<dd> <code>&#8211;help</code> Print a help message.</dd>
+<dd> <code>--help</code> Print a help message.</dd>
 <dt><code>-I&nbsp;</code><i>dir</i></dt>
 <dd> This option may be used to specify a directory to search for files (both those on the command line and those named in <code>.psbb</code> and <code>.so</code> requests, and <code>\X&#8217;ps: import&#8217;</code> , <code>\X&#8217;ps: file&#8217;</code> and <code>\X&#8217;pdf: pdfpic&#8217;</code> escapes). The current directory is always searched first. This option may be specified more than once; the directories are searched in the order specified. No directory search is performed for files specified using an absolute path. This option implies the <code>-s</code> option.</dd>
 <dt><code>-j</code></dt>
@@ -50,15 +50,12 @@ description: "groff – front-end for the groff document formatting system"
 <dd> <code>-P&nbsp;</code><i>-option</i><code>&nbsp;-P&nbsp;</code><i>arg</i> Pass <i>-option</i> or <i>-option~arg</i> to the postprocessor. The option must be specified with the necessary preceding minus sign(s) &#8216;-&#8216; or &#8216;&#8211;&#8216; because <code>groff</code> does not prepend any dashes before passing it to the postprocessor. For example, to pass a title to the <code>gxditview</code> postprocessor, the shell command</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> groff -X -P -title -P &#8216;groff it&#8217; foo</dd></dl>
+<dd> groff -X -P -title -P &#8216;groff it&#8217; foo</dd></dl>
 </dl>
-<dt>
-</dt><dd> is equivalent to</dd>
+<dd> is equivalent to</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> groff -X -Z foo | gxditview -title &#8216;groff it&#8217; &#8211;</dd></dl>
+<dd> groff -X -Z foo | gxditview -title &#8216;groff it&#8217; &#8211;</dd></dl>
 </dl>
 <dt><code>-R</code></dt>
 <dd> Preprocess with <code>refer</code>. No mechanism is provided for passing arguments to <code>refer</code> because most <code>refer</code> options have equivalent language elements that can be specified within the document. See <code><a href="/docs/linux/man/1-refer/">refer</a></code>(1) for more details.</dd>
@@ -87,8 +84,7 @@ description: "groff – front-end for the groff document formatting system"
 <dd> Portable Document Format (PDF) output (postprocessor is <code>gropdf</code>).</dd></dl>
 </dl>
 </dl>
-<dt>
-</dt><dd> For the following TTY output devices (postprocessor is always <code>grotty</code>), <code>-T</code> selects the output encoding:</dd>
+<dd> For the following TTY output devices (postprocessor is always <code>grotty</code>), <code>-T</code> selects the output encoding:</dd>
 <dl>
 <dl>
 <dl>
@@ -102,8 +98,7 @@ description: "groff – front-end for the groff document formatting system"
 <dd> Unicode character set in UTF-8 encoding. This mode has the most useful fonts for TTY mode, so it is the best mode for TTY output.</dd></dl>
 </dl>
 </dl>
-<dt>
-</dt><dd> The following arguments select <code>gxditview</code> as the &#8216;postprocessor&#8217; (it is rather a viewing program):</dd>
+<dd> The following arguments select <code>gxditview</code> as the &#8216;postprocessor&#8217; (it is rather a viewing program):</dd>
 <dl>
 <dl>
 <dl>
@@ -117,20 +112,18 @@ description: "groff – front-end for the groff document formatting system"
 <dd> 100dpi resolution, 12pt document base font.</dd></dl>
 </dl>
 </dl>
-<dt>
-</dt><dd> The default device is <code>ps</code>.</dd>
+<dd> The default device is <code>ps</code>.</dd>
 <dt><code>-U</code></dt>
 <dd> Unsafe mode. Reverts to the (old) unsafe behaviour; see option <code>-S</code>.</dd>
 <dt><code>-v</code></dt>
-<dd> <code>&#8211;version</code> Output version information of <code>groff</code> and of all programs that are run by it; that is, the given command line is parsed in the usual way, passing <code>-v</code> to all subprograms.</dd>
+<dd> <code>--version</code> Output version information of <code>groff</code> and of all programs that are run by it; that is, the given command line is parsed in the usual way, passing <code>-v</code> to all subprograms.</dd>
 <dt><code>-V</code></dt>
 <dd> Output the pipeline that would be run by <code>groff</code> (as a wrapper program) on the standard output, but do not execute it. If given more than once, the commands are both printed on the standard error and run.</dd>
 <dt><code>-X</code></dt>
 <dd> Use <code>gxditview</code> instead of using the usual postprocessor to (pre)view a document. The printing spooler behavior as outlined with options <code>-l</code> and <code>-L</code> is carried over to <code><a href="/docs/linux/man/1-gxditview/">gxditview</a></code>(1) by determining an argument for the <code>-printCommand</code> option of <code><a href="/docs/linux/man/1-gxditview/">gxditview</a></code>(1). This sets the default <code>Print</code> action and the corresponding menu entry to that value. <code>-X</code> only produces good results with <code>-Tps</code>, <code>-TX75</code>, <code>-TX75-12</code>, <code>-TX100</code>, and <code>-TX100-12</code>. The default resolution for previewing <code>-Tps</code> output is 75dpi; this can be changed by passing the <code>-resolution</code> option to <code>gxditview</code>, for example</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> groff -X -P-resolution -P100 -man foo.1</dd></dl>
+<dd> groff -X -P-resolution -P100 -man foo.1</dd></dl>
 </dl>
 <dt><code>-z</code></dt>
 <dd> Suppress output generated by <code>troff</code>. Only error messages are printed.</dd>
@@ -177,8 +170,7 @@ description: "groff – front-end for the groff document formatting system"
 <p> The <i>virtual</i> paper size used by <code>troff</code> to format the input is controlled globally with the requests <code>.po</code>, <code>.pl</code>, and <code>.ll</code>. See <code><a href="/docs/linux/man/5-groff_tmac/">groff_tmac</a></code>(5) for the &#8216;papersize&#8217; macro package which provides a convenient interface. </p>
 <p> The <i>physical</i> paper size, giving the actual dimensions of the paper sheets, is controlled by output devices like <code>grops</code> with the command-line options <code>-p</code> and <code>-l</code>. See <code><a href="/docs/linux/man/5-groff_font/">groff_font</a></code>(5) and the man pages of the output devices for more details. <code>groff</code> uses the command-line option <code>-P</code> to pass options to output devices; for example, the following selects A4 paper in landscape orientation for the PS device:</p>
 <dl>
-<dt>
-</dt><dd> groff -Tps -P-pa4 -P-l &#8230;</dd></dl>
+<dd> groff -Tps -P-pa4 -P-l &#8230;</dd></dl>
 <h3>Front-ends</h3>
 <p> The <code>groff</code> program is a wrapper around the <code><a href="/docs/linux/man/1-troff/">troff</a></code>(1) program. It allows one to specify the preprocessors by command-line options and automatically runs the postprocessor that is appropriate for the selected device. Doing so, the sometimes tedious piping mechanism of classical <code><a href="/docs/linux/man/7-roff/">roff</a></code>(7) can be avoided. </p>
 <p> The <code><a href="/docs/linux/man/1-grog/">grog</a></code>(1) program can be used for guessing the correct <i>groff</i> command line to format a file. </p>
@@ -340,20 +332,16 @@ description: "groff – front-end for the groff document formatting system"
 <p> The following example illustrates the power of the <code>groff</code> program as a wrapper around <code>troff</code>. </p>
 <p> To process a <i>roff</i> file using the preprocessors <code>tbl</code> and <code>pic</code> and the <code>me</code> macro set, classical <i>troff</i> had to be called by</p>
 <dl>
-<dt>
-</dt><dd> pic foo.me | tbl | troff -me -Tlatin1 | grotty</dd></dl>
+<dd> pic foo.me | tbl | troff -me -Tlatin1 | grotty</dd></dl>
 <p> Using <code>groff</code>, this pipe can be shortened to the equivalent command</p>
 <dl>
-<dt>
-</dt><dd> groff -p -t -me -T latin1 foo.me</dd></dl>
+<dd> groff -p -t -me -T latin1 foo.me</dd></dl>
 <p> An even easier way to call this is to use <code><a href="/docs/linux/man/1-grog/">grog</a></code>(1) to guess the preprocessor and macro options and execute the generated command (by using backquotes to specify shell command substitution)</p>
 <dl>
-<dt>
-</dt><dd> `grog -Tlatin1 foo.me`</dd></dl>
+<dd> `grog -Tlatin1 foo.me`</dd></dl>
 <p> The simplest way is to view the contents in an automated way by calling</p>
 <dl>
-<dt>
-</dt><dd> groffer foo.me</dd></dl>
+<dd> groffer foo.me</dd></dl>
 <h2>BUGS</h2>
 <p> On EBCDIC hosts (e.g., OS/390 Unix), output devices <code>ascii</code> and <code>latin1</code> aren&#8217;t available. Similarly, output for EBCDIC code page <code>cp1047</code> is not available on ASCII based operating systems.</p>
 <h2>INSTALLATION DIRECTORIES</h2>
@@ -411,12 +399,9 @@ description: "groff – front-end for the groff document formatting system"
 <p> Information on how to get <i>groff</i> and related information is available at the groff page of the GNU website </p>
 <p> Three <i>groff</i> mailing lists are available:</p>
 <dl>
-<dt>
-</dt><dd> bug tracker activity (read-only)</dd>
-<dt>
-</dt><dd> general discussion and</dd>
-<dt>
-</dt><dd> commit activity (read-only) which reports changes to <i>groff</i>&#8216;s source code repository by its developers.</dd></dl>
+<dd> bug tracker activity (read-only)</dd>
+<dd> general discussion and</dd>
+<dd> commit activity (read-only) which reports changes to <i>groff</i>&#8216;s source code repository by its developers.</dd></dl>
 <p> Details on repository access and much more can be found in the file <i>README</i> at the top directory of the <i>groff</i> source package. </p>
 <p> A free implementation of the <code>grap</code> preprocessor, written by Ted Faber can be found at the grap website This is the only <i>grap</i> supported by <i>groff</i>.</p>
 <h2>AUTHORS</h2>
@@ -426,8 +411,7 @@ description: "groff – front-end for the groff document formatting system"
 <p> Due to its complex structure, the <i>groff</i> system has many man pages. They can be read with <code><a href="/docs/linux/man/1-man/">man</a></code>(1) or <code><a href="/docs/linux/man/1-groffer/">groffer</a></code>(1). </p>
 <p> But there are special sections of <i>man pages</i>. <i>groff</i> has man pages in sections <code>1</code>,<code> 5</code>,<code>and</code> 7<code>.</code> When there are several <i>man pages</i> with the same name in the same <i>man</i> section, the one with the lowest section is should as first. The other man pages can be shown anyway by adding the section number as argument before the man page name. Reading the man page about the <i>groff</i> language is done by one of</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>man 7 groff</code>
 <code>groffer 7 groff</code>

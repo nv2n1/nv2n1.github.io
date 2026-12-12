@@ -14,7 +14,7 @@ description: "PAPI_strerror –"
 <p><code>C Interface:</code></p>
 <dl COMPACT>
 <dd>#include &lt;<code>papi.h</code>&gt; </dd>
-<p>&nbsp;<wbr>char&nbsp;<wbr>*&nbsp;<wbr><code>PAPI_strerror(&nbsp;<wbr>int errorCode&nbsp;<wbr>)</code>;</dl>
+<p>&nbsp;char&nbsp;*&nbsp;<code>PAPI_strerror(&nbsp;int errorCode&nbsp;)</code>;</dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>code</i> &#8212; the error code to interpret</dd></dl>

@@ -9,31 +9,31 @@ description: "std::round,std::roundf,std::roundl,std::lround,std::lroundf,std::l
 
 <p>std::round,std::roundf,std::roundl,std::lround,std::lroundf,std::lroundl, &#8211; std::round,std::roundf,std::roundl,std::lround,std::lroundf,std::lroundl,</p>
 <h2>Synopsis</h2>
-<p>Defined in header&nbsp;<wbr>&lt;cmath&gt;<br/>
-float round&nbsp;<wbr>(&nbsp;<wbr>float arg&nbsp;<wbr>);&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>(1)</code>&nbsp;<wbr>&nbsp;<wbr><i>(since C++11)</i><br/>
-float roundf(&nbsp;<wbr>float arg&nbsp;<wbr>);<br/>
-double round&nbsp;<wbr>(&nbsp;<wbr>double arg&nbsp;<wbr>);&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>(2)</code>&nbsp;<wbr>&nbsp;<wbr><i>(since C++11)</i><br/>
-long double round&nbsp;<wbr>(&nbsp;<wbr>long double arg&nbsp;<wbr>);&nbsp;<wbr>&nbsp;<wbr><code>(3)</code>&nbsp;<wbr>&nbsp;<wbr><i>(since C++11)</i><br/>
-long double roundl(&nbsp;<wbr>long double arg&nbsp;<wbr>);<br/>
-double round&nbsp;<wbr>(&nbsp;<wbr>IntegralType arg&nbsp;<wbr>);&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>(4)</code>&nbsp;<wbr>&nbsp;<wbr><i>(since C++11)</i><br/>
-long lround&nbsp;<wbr>(&nbsp;<wbr>float arg&nbsp;<wbr>);&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>(5)</code>&nbsp;<wbr>&nbsp;<wbr><i>(since C++11)</i><br/>
-long lroundf(&nbsp;<wbr>float arg&nbsp;<wbr>);<br/>
-long lround&nbsp;<wbr>(&nbsp;<wbr>double arg&nbsp;<wbr>);&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>(6)</code>&nbsp;<wbr>&nbsp;<wbr><i>(since C++11)</i><br/>
-long lround&nbsp;<wbr>(&nbsp;<wbr>long double arg&nbsp;<wbr>);&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>(7)</code>&nbsp;<wbr>&nbsp;<wbr><i>(since C++11)</i><br/>
-long lroundl(&nbsp;<wbr>long double arg&nbsp;<wbr>);<br/>
-long lround&nbsp;<wbr>(&nbsp;<wbr>IntegralType arg&nbsp;<wbr>);&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>(8)</code>&nbsp;<wbr>&nbsp;<wbr><i>(since C++11)</i><br/>
-long long llround&nbsp;<wbr>(&nbsp;<wbr>float arg&nbsp;<wbr>);&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>(9)</code>&nbsp;<wbr>&nbsp;<wbr><i>(since C++11)</i><br/>
-long long llroundf(&nbsp;<wbr>float arg&nbsp;<wbr>);<br/>
-long long llround&nbsp;<wbr>(&nbsp;<wbr>double arg&nbsp;<wbr>);&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>(10)</code>&nbsp;<wbr><i>(since C++11)</i><br/>
-long long llround&nbsp;<wbr>(&nbsp;<wbr>long double arg&nbsp;<wbr>);&nbsp;<wbr>&nbsp;<wbr><code>(11)</code>&nbsp;<wbr><i>(since C++11)</i><br/>
-long long llroundl(&nbsp;<wbr>long double arg&nbsp;<wbr>);<br/>
-long long llround&nbsp;<wbr>(&nbsp;<wbr>IntegralType arg&nbsp;<wbr>);&nbsp;<wbr><code>(12)</code>&nbsp;<wbr><i>(since C++11)</i><br/>
-1-3)&nbsp;<wbr>Computes the nearest integer value to arg&nbsp;<wbr>(in floating-point format), rounding<br/>
+<p>Defined in header&nbsp;&lt;cmath&gt;<br/>
+float round&nbsp;(&nbsp;float arg&nbsp;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>(1)</code>&nbsp;&nbsp;<i>(since C++11)</i><br/>
+float roundf(&nbsp;float arg&nbsp;);<br/>
+double round&nbsp;(&nbsp;double arg&nbsp;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>(2)</code>&nbsp;&nbsp;<i>(since C++11)</i><br/>
+long double round&nbsp;(&nbsp;long double arg&nbsp;);&nbsp;&nbsp;<code>(3)</code>&nbsp;&nbsp;<i>(since C++11)</i><br/>
+long double roundl(&nbsp;long double arg&nbsp;);<br/>
+double round&nbsp;(&nbsp;IntegralType arg&nbsp;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>(4)</code>&nbsp;&nbsp;<i>(since C++11)</i><br/>
+long lround&nbsp;(&nbsp;float arg&nbsp;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>(5)</code>&nbsp;&nbsp;<i>(since C++11)</i><br/>
+long lroundf(&nbsp;float arg&nbsp;);<br/>
+long lround&nbsp;(&nbsp;double arg&nbsp;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>(6)</code>&nbsp;&nbsp;<i>(since C++11)</i><br/>
+long lround&nbsp;(&nbsp;long double arg&nbsp;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>(7)</code>&nbsp;&nbsp;<i>(since C++11)</i><br/>
+long lroundl(&nbsp;long double arg&nbsp;);<br/>
+long lround&nbsp;(&nbsp;IntegralType arg&nbsp;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>(8)</code>&nbsp;&nbsp;<i>(since C++11)</i><br/>
+long long llround&nbsp;(&nbsp;float arg&nbsp;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>(9)</code>&nbsp;&nbsp;<i>(since C++11)</i><br/>
+long long llroundf(&nbsp;float arg&nbsp;);<br/>
+long long llround&nbsp;(&nbsp;double arg&nbsp;);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>(10)</code>&nbsp;<i>(since C++11)</i><br/>
+long long llround&nbsp;(&nbsp;long double arg&nbsp;);&nbsp;&nbsp;<code>(11)</code>&nbsp;<i>(since C++11)</i><br/>
+long long llroundl(&nbsp;long double arg&nbsp;);<br/>
+long long llround&nbsp;(&nbsp;IntegralType arg&nbsp;);&nbsp;<code>(12)</code>&nbsp;<i>(since C++11)</i><br/>
+1-3)&nbsp;Computes the nearest integer value to arg&nbsp;(in floating-point format), rounding<br/>
 halfway cases away from zero, regardless of the current rounding mode.<br/>
-5-7, 9-11)&nbsp;<wbr>Computes the nearest integer value to arg&nbsp;<wbr>(in integer format), rounding<br/>
+5-7, 9-11)&nbsp;Computes the nearest integer value to arg&nbsp;(in integer format), rounding<br/>
 halfway cases away from zero, regardless of the current rounding mode.<br/>
-4,8,12)&nbsp;<wbr>A set of overloads or a function template accepting an argument of any<br/>
-integral type. Equivalent to 2), 6), or 10), respectively&nbsp;<wbr>(the argument is cast to<br/>
+4,8,12)&nbsp;A set of overloads or a function template accepting an argument of any<br/>
+integral type. Equivalent to 2), 6), or 10), respectively&nbsp;(the argument is cast to<br/>
 double). </p>
 <h2>Parameters</h2>
 <p>arg &#8211; floating point value</p>
@@ -48,27 +48,27 @@ If a domain error occurs, an implementation-defined value is returned </p>
 <p>Errors are reported as specified in math_errhandling. </p>
 <p>If the result of std::lround or std::llround is outside the range representable by<br/>
 the return type, a domain error or a range error may occur. </p>
-<p>If the implementation supports IEEE floating-point arithmetic&nbsp;<wbr>(IEC 60559), </p>
+<p>If the implementation supports IEEE floating-point arithmetic&nbsp;(IEC 60559), </p>
 <p>For the std::round function: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>The current rounding mode has no effect.<br/>
-&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>If arg is&nbsp;<wbr>±∞, it is returned, unmodified<br/>
-&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>If arg is&nbsp;<wbr>±0, it is returned, unmodified<br/>
-&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>If arg is NaN, NaN is returned </p>
+<p>&nbsp;&nbsp;*&nbsp;The current rounding mode has no effect.<br/>
+&nbsp;&nbsp;*&nbsp;If arg is&nbsp;±∞, it is returned, unmodified<br/>
+&nbsp;&nbsp;*&nbsp;If arg is&nbsp;±0, it is returned, unmodified<br/>
+&nbsp;&nbsp;*&nbsp;If arg is NaN, NaN is returned </p>
 <p>For std::lround and std::llround functions: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>FE_INEXACT is never raised<br/>
-&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>The current rounding mode has no effect.<br/>
-&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>If arg is&nbsp;<wbr>±∞, FE_INVALID is raised and an implementation-defined value is<br/>
-&nbsp;<wbr>returned<br/>
-&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>If the result of the rounding is outside the range of the return type,<br/>
-&nbsp;<wbr>FE_INVALID is raised and an implementation-defined value is returned<br/>
-&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>If arg is NaN, FE_INVALID is raised and an implementation-defined value is<br/>
-&nbsp;<wbr>returned</p>
+<p>&nbsp;&nbsp;*&nbsp;FE_INEXACT is never raised<br/>
+&nbsp;&nbsp;*&nbsp;The current rounding mode has no effect.<br/>
+&nbsp;&nbsp;*&nbsp;If arg is&nbsp;±∞, FE_INVALID is raised and an implementation-defined value is<br/>
+&nbsp;returned<br/>
+&nbsp;&nbsp;*&nbsp;If the result of the rounding is outside the range of the return type,<br/>
+&nbsp;FE_INVALID is raised and an implementation-defined value is returned<br/>
+&nbsp;&nbsp;*&nbsp;If arg is NaN, FE_INVALID is raised and an implementation-defined value is<br/>
+&nbsp;returned</p>
 <h2>Notes</h2>
-<p>FE_INEXACT may be&nbsp;<wbr>(but isn&#8217;t required to be)&nbsp;<wbr>raised by std::round when rounding a<br/>
+<p>FE_INEXACT may be&nbsp;(but isn&#8217;t required to be)&nbsp;raised by std::round when rounding a<br/>
 non-integer finite value.<br/>
 The largest representable floating-point values are exact integers in all standard<br/>
-floating-point formats, so std::round never overflows on its own;&nbsp;<wbr>however the result<br/>
-may overflow any integer type&nbsp;<wbr>(including std::intmax_t), when stored in an integer<br/>
+floating-point formats, so std::round never overflows on its own;&nbsp;however the result<br/>
+may overflow any integer type&nbsp;(including std::intmax_t), when stored in an integer<br/>
 variable.<br/>
 POSIX specifies that all cases where std::lround or std::llround raise FE_INEXACT<br/>
 are domain errors.<br/>
@@ -96,7 +96,7 @@ double round(double x)
 <p>#include &lt;cmath&gt;</p>
 <p>#include &lt;cfenv&gt;</p>
 <p>#include &lt;climits&gt;<br/>
-&nbsp;<wbr>#pragma STDC FENV_ACCESS ON </p>
+&nbsp;#pragma STDC FENV_ACCESS ON </p>
 <pre><code>int main()
 {
     // round
@@ -136,30 +136,30 @@ double round(double x)
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>round(+2.3)&nbsp;<wbr>=&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>round(+2.5)&nbsp;<wbr>=&nbsp;<wbr>3&nbsp;<wbr>&nbsp;<wbr>round(+2.7)&nbsp;<wbr>=&nbsp;<wbr>3<br/>
-&nbsp;<wbr>round(-2.3)&nbsp;<wbr>=&nbsp;<wbr>-2&nbsp;<wbr>&nbsp;<wbr>round(-2.5)&nbsp;<wbr>=&nbsp;<wbr>-3&nbsp;<wbr>&nbsp;<wbr>round(-2.7)&nbsp;<wbr>=&nbsp;<wbr>-3<br/>
-&nbsp;<wbr>round(-0.0)&nbsp;<wbr>=&nbsp;<wbr>-0<br/>
-&nbsp;<wbr>round(-Inf)&nbsp;<wbr>=&nbsp;<wbr>-inf<br/>
-&nbsp;<wbr>lround(+2.3)&nbsp;<wbr>=&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>lround(+2.5)&nbsp;<wbr>=&nbsp;<wbr>3&nbsp;<wbr>&nbsp;<wbr>lround(+2.7)&nbsp;<wbr>=&nbsp;<wbr>3<br/>
-&nbsp;<wbr>lround(-2.3)&nbsp;<wbr>=&nbsp;<wbr>-2&nbsp;<wbr>&nbsp;<wbr>lround(-2.5)&nbsp;<wbr>=&nbsp;<wbr>-3&nbsp;<wbr>&nbsp;<wbr>lround(-2.7)&nbsp;<wbr>=&nbsp;<wbr>-3<br/>
-&nbsp;<wbr>lround(-0.0)&nbsp;<wbr>=&nbsp;<wbr>0<br/>
-&nbsp;<wbr>lround(-Inf)&nbsp;<wbr>=&nbsp;<wbr>-9223372036854775808<br/>
-&nbsp;<wbr>std::lround(LONG_MAX+1.5)&nbsp;<wbr>=&nbsp;<wbr>-9223372036854775808<br/>
-&nbsp;<wbr>&nbsp;<wbr>FE_INVALID was raised</p>
+<p>&nbsp;round(+2.3)&nbsp;=&nbsp;2&nbsp;&nbsp;round(+2.5)&nbsp;=&nbsp;3&nbsp;&nbsp;round(+2.7)&nbsp;=&nbsp;3<br/>
+&nbsp;round(-2.3)&nbsp;=&nbsp;-2&nbsp;&nbsp;round(-2.5)&nbsp;=&nbsp;-3&nbsp;&nbsp;round(-2.7)&nbsp;=&nbsp;-3<br/>
+&nbsp;round(-0.0)&nbsp;=&nbsp;-0<br/>
+&nbsp;round(-Inf)&nbsp;=&nbsp;-inf<br/>
+&nbsp;lround(+2.3)&nbsp;=&nbsp;2&nbsp;&nbsp;lround(+2.5)&nbsp;=&nbsp;3&nbsp;&nbsp;lround(+2.7)&nbsp;=&nbsp;3<br/>
+&nbsp;lround(-2.3)&nbsp;=&nbsp;-2&nbsp;&nbsp;lround(-2.5)&nbsp;=&nbsp;-3&nbsp;&nbsp;lround(-2.7)&nbsp;=&nbsp;-3<br/>
+&nbsp;lround(-0.0)&nbsp;=&nbsp;0<br/>
+&nbsp;lround(-Inf)&nbsp;=&nbsp;-9223372036854775808<br/>
+&nbsp;std::lround(LONG_MAX+1.5)&nbsp;=&nbsp;-9223372036854775808<br/>
+&nbsp;&nbsp;FE_INVALID was raised</p>
 <h2>See also</h2>
 <p>floor<br/>
-floorf&nbsp;<wbr>&nbsp;<wbr>nearest integer not greater than the given value<br/>
-floorl&nbsp;<wbr>&nbsp;<wbr><i>(function)</i><br/>
+floorf&nbsp;&nbsp;nearest integer not greater than the given value<br/>
+floorl&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 ceil<br/>
-ceilf&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>nearest integer not less than the given value<br/>
-ceill&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>(function)</i><br/>
+ceilf&nbsp;&nbsp;&nbsp;nearest integer not less than the given value<br/>
+ceill&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 trunc<br/>
 truncf<br/>
-truncl&nbsp;<wbr>&nbsp;<wbr>nearest integer not greater in magnitude than the given value<br/>
-<i>(C++11)</i>&nbsp;<wbr><i>(function)</i><br/>
+truncl&nbsp;&nbsp;nearest integer not greater in magnitude than the given value<br/>
+<i>(C++11)</i>&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

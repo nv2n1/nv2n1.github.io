@@ -4,6 +4,7 @@ name: "mantisbt-conf"
 section: "5"
 letter: "m"
 url: "/docs/linux/man/5-mantisbt-conf/"
+description: "mantisbt.conf - configuration file for libreport."
 ---
 
 mantisbt.conf - configuration file for libreport.

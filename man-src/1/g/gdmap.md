@@ -11,17 +11,16 @@ description: "Graphical Disk Map"
 <p> <code>Graphical Disk Map </p>
 <p> </code></p>
 <h2>SYNOPSIS</h2>
-<p> gdmap [<code>-?</code>|<code>&#8211;help</code>]<br/>
-[<code>-f</code>&nbsp;<wbr><i>dir</i>|<code>&#8211;folder=</code><i>dir</i>] </p>
+<p> gdmap [<code>-?</code>|<code>--help</code>]<br/>
+[<code>-f</code>&nbsp;<i>dir</i>|<code>--folder=</code><i>dir</i>] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>GdMap</code> is a tool to display disk space using tree maps. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-?, &#8211;help</code></dt>
+<dt><code>-?, --help</code></dt>
 <dd> Prints the command line options. </dd>
 <dt><code>-f </code><i>dir</i></dt>
-<dd>
-</dd><dt><code>&#8211;folder=</code><i>dir</i></dt>
+<dt><code>--folder=</code><i>dir</i></dt>
 <dd> Inspect directory after startup. </dd>
 </dl>
 <h2>BUGS</h2>
@@ -29,5 +28,4 @@ description: "Graphical Disk Map"
 <h2>AUTHORS</h2>
 <dl>
 <dt>Markus Lausser (sgop [at] users.sourceforge.net)</dt>
-<dd>
-</dd></dl>
+</dl>

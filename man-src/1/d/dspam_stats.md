@@ -10,16 +10,16 @@ description: "dspam_stats – display spam statistics"
 
 <p> dspam_stats &#8211; display spam statistics</p>
 <h2>SYNOPSIS</h2>
-<p> <code>dspam_stats</code> [<code>&#8211;profile</code>=PROFILE][<code>-HhrSst</code>] [<i>username</i>] </p>
+<p> <code>dspam_stats</code> [<code>--profile</code>=PROFILE][<code>-HhrSst</code>] [<i>username</i>] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>dspam_stats</code> displays the spam filtering statistics for one or all users on the system. Displays TP (True Positives (Spam)), TN (True Negatives (Innocent)), FP (False Positives), FN (False Negatives), SC (Spam Corpusfed) and NC (Nonspam Corpusfed). </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&nbsp;<wbr>&#8211;profile=</code><i>PROFILE</i></dt>
+<dt><code>&nbsp;--profile=</code><i>PROFILE</i></dt>
 <dd> Specify a storage profile from dspam.conf. The storage profile selected will be used for all database connectivity. See dspam.conf for more information. </dd>
 <dt><code>-H</code></dt>
 <dd> Uses multi-line, human-readable output displaying the fully-qualified names for each class of totals, instead of their abbreviated terms.<br/>
-&nbsp;<wbr></dd>
+&nbsp;</dd>
 <dt><code>-h</code></dt>
 <dd> Displays help syntax </dd>
 <dt><code>-r</code></dt>

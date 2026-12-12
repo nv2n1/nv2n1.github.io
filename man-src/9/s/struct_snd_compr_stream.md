@@ -4,6 +4,7 @@ name: "struct_snd_compr_stream"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_snd_compr_stream/"
+description: "struct_snd_compr_stream -"
 ---
 
 struct_snd_compr_stream -

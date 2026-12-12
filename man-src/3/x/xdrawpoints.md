@@ -27,8 +27,7 @@ description: "XDrawPoint, XDrawPoints, XPoint – draw points and points structu
 <dt><i>points</i></dt>
 <dd>Specifies an array of points.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the x and y coordinates where you want the point drawn.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XDrawPoint</code> function uses the foreground pixel and function components of the GC to draw a single point into the specified drawable; <code>XDrawPoints</code> draws multiple points this way. <code>CoordModeOrigin</code> treats all coordinates as relative to the origin, and <code>CoordModePrevious</code> treats all coordinates after the first as relative to the previous point. <code>XDrawPoints</code> draws the points in the order listed in the array. </p>
@@ -37,7 +36,7 @@ description: "XDrawPoint, XDrawPoints, XPoint – draw points and points structu
 <h2>Structures</h2>
 <p>The <code>XPoint</code> structure contains: </p>
 <p> typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;short x, y; } XPoint; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;short x, y; } XPoint; </p>
 <p> All x and y members are signed integers. The width and height members are 16-bit unsigned integers. You should be careful not to generate coordinates and sizes out of the 16-bit ranges, because the protocol only has 16-bit fields for these values.</p>
 <h2>Diagnostics</h2>
 <dl COMPACT>

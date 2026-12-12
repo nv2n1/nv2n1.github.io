@@ -21,7 +21,7 @@ description: "ip – Linux IPv4 protocol implementation"
 <p>The programming interface is BSD-sockets compatible. For more information on sockets, see <code><a href="/docs/linux/man/7-socket/">socket</a></code>(7). </p>
 <p>An IP socket is created using <code><a href="/docs/linux/man/2-socket/">socket</a></code>(2): </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;socket(AF_INET, socket_type, protocol); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;socket(AF_INET, socket_type, protocol); </p>
 <p>Valid socket types include <code>SOCK_STREAM</code> to open a stream socket, <code>SOCK_DGRAM</code> to open a datagram socket, and <code>SOCK_RAW</code> to open a <code><a href="/docs/linux/man/7-raw/">raw</a></code>(7) socket to access the IP protocol directly. </p>
 <p> <i>protocol</i> is the IP protocol in the IP header to be received or sent. Valid values for <i>protocol</i> include: </p>
 <dl>
@@ -43,11 +43,11 @@ description: "ip – Linux IPv4 protocol implementation"
 <h3>Address format</h3>
 <p> An IP socket address is defined as a combination of an IP interface address and a 16-bit port number. The basic IP protocol does not supply port numbers, they are implemented by higher level protocols like <code><a href="/docs/linux/man/7-udp/">udp</a></code>(7) and <code><a href="/docs/linux/man/7-tcp/">tcp</a></code>(7). On raw sockets <i>sin_port</i> is set to the IP protocol. </p>
 <p>struct sockaddr_in { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sa_family_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sin_family;&nbsp;/*&nbsp;address family: AF_INET&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;in_port_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sin_port;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;port in network byte order&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct in_addr sin_addr;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;internet address&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;sa_family_t&nbsp;&nbsp;&nbsp;&nbsp;sin_family;&nbsp;/*&nbsp;address family: AF_INET&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;in_port_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sin_port;&nbsp;&nbsp;&nbsp;/*&nbsp;port in network byte order&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct in_addr sin_addr;&nbsp;&nbsp;&nbsp;/*&nbsp;internet address&nbsp;*/ }; </p>
 <p>/* Internet address. */ struct in_addr { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;s_addr;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;address in network byte order&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s_addr;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;address in network byte order&nbsp;*/ }; </p>
 <p> <i>sin_family</i> is always set to <code>AF_INET</code>. This is required; in Linux 2.2 most networking functions return <code>EINVAL</code> when this setting is missing. <i>sin_port</i> contains the port in network byte order. The port numbers below 1024 are called <i>privileged ports</i> (or sometimes: <i>reserved ports</i>). Only a privileged process (on Linux: a process that has the <code>CAP_NET_BIND_SERVICE</code> capability in the user namespace governing its network namespace) may <code><a href="/docs/linux/man/2-bind/">bind</a></code>(2) to these sockets. Note that the raw IPv4 protocol as such has no concept of a port, they are implemented only by higher protocols like <code><a href="/docs/linux/man/7-tcp/">tcp</a></code>(7) and <code><a href="/docs/linux/man/7-udp/">udp</a></code>(7). </p>
 <p> <i>sin_addr</i> is the IP host address. The <i>s_addr</i> member of <i>struct in_addr</i> contains the host interface address in network byte order. <i>in_addr</i> should be assigned one of the <code>INADDR_*</code> values (e.g., <code>INADDR_LOOPBACK</code>) using <code><a href="/docs/linux/man/3-htonl/">htonl</a></code>(3) or set using the <code><a href="/docs/linux/man/3-inet_aton/">inet_aton</a></code>(3), <code><a href="/docs/linux/man/3-inet_addr/">inet_addr</a></code>(3), <code><a href="/docs/linux/man/3-inet_makeaddr/">inet_makeaddr</a></code>(3) library functions or directly with the name resolver (see <code><a href="/docs/linux/man/3-gethostbyname/">gethostbyname</a></code>(3)). </p>
 <p>IPv4 addresses are divided into unicast, broadcast, and multicast addresses. Unicast addresses specify a single interface of a host, broadcast addresses specify all hosts on a network, and multicast addresses address all hosts in a multicast group. Datagrams to broadcast addresses can be sent or received only when the <code>SO_BROADCAST</code> socket flag is set. In the current implementation, connection-oriented sockets are allowed to use only unicast addresses. </p>
@@ -61,11 +61,11 @@ description: "ip – Linux IPv4 protocol implementation"
 <dd> <p> Join a multicast group. Argument is an <i>ip_mreqn</i> structure. </p>
  </dd></dl>
 <p>struct ip_mreqn { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct in_addr imr_multiaddr;&nbsp;/*&nbsp;IP multicast group <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;address&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct in_addr imr_address;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;IP address of local <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;interface&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;imr_ifindex;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;interface index&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;struct in_addr imr_multiaddr;&nbsp;/*&nbsp;IP multicast group <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;address&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct in_addr imr_address;&nbsp;&nbsp;&nbsp;/*&nbsp;IP address of local <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;interface&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;imr_ifindex;&nbsp;&nbsp;&nbsp;/*&nbsp;interface index&nbsp;*/ }; </p>
 <p> <i>imr_multiaddr</i> contains the address of the multicast group the application wants to join or leave. It must be a valid multicast address (or <code><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></code>(2) fails with the error <code>EINVAL</code>). <i>imr_address</i> is the address of the local interface with which the system should join the multicast group; if it is equal to <code>INADDR_ANY</code>, an appropriate interface is chosen by the system. <i>imr_ifindex</i> is the interface index of the interface that should join/leave the <i>imr_multiaddr</i> group, or 0 to indicate any interface. </p>
 <dl>
 <dd> <p> The <i>ip_mreqn</i> structure is available only since Linux 2.2. For compatibility, the old <i>ip_mreq</i> structure (present since Linux 1.2) is still supported; it differs from <i>ip_mreqn</i> only by not including the <i>imr_ifindex</i> field. (The kernel determines which structure is being passed based on the size passed in <i>optlen</i>.) </p>
@@ -76,12 +76,12 @@ description: "ip – Linux IPv4 protocol implementation"
 <dd> <p> Join a multicast group and allow receiving data only from a specified source. Argument is an <i>ip_mreq_source</i> structure. </p>
  </dd></dl>
 <p>struct ip_mreq_source { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct in_addr imr_multiaddr;&nbsp;<wbr>&nbsp;/*&nbsp;IP multicast group <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;address&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct in_addr imr_interface;&nbsp;<wbr>&nbsp;/*&nbsp;IP address of local <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;interface&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct in_addr imr_sourceaddr;&nbsp;/*&nbsp;IP address of <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;multicast source&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;struct in_addr imr_multiaddr;&nbsp;&nbsp;/*&nbsp;IP multicast group <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;address&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct in_addr imr_interface;&nbsp;&nbsp;/*&nbsp;IP address of local <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;interface&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct in_addr imr_sourceaddr;&nbsp;/*&nbsp;IP address of <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;multicast source&nbsp;*/ }; </p>
 <p>The <i>ip_mreq_source</i> structure is similar to <i>ip_mreqn</i> described under <code>IP_ADD_MEMBERSHIP</code>. The <i>imr_multiaddr</i> field contains the address of the multicast group the application wants to join or leave. The <i>imr_interface</i> field is the address of the local interface with which the system should join the multicast group. Finally, the <i>imr_sourceaddr</i> field contains the address of the source the application wants to receive data from. </p>
 <dl>
 <dd> <p> This option can be used multiple times to allow receiving data from more than one source. </p>
@@ -112,16 +112,16 @@ description: "ip – Linux IPv4 protocol implementation"
 <dd> <p> This option provides access to the advanced full-state filtering API. Argument is an <i>ip_msfilter</i> structure. </p>
  </dd></dl>
 <p>struct ip_msfilter { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct in_addr imsf_multiaddr;&nbsp;/*&nbsp;IP multicast group <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;address&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct in_addr imsf_interface;&nbsp;/*&nbsp;IP address of local <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;interface&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;imsf_fmode;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Filter-mode&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;struct in_addr imsf_multiaddr;&nbsp;/*&nbsp;IP multicast group <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;address&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct in_addr imsf_interface;&nbsp;/*&nbsp;IP address of local <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;interface&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;imsf_fmode;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Filter-mode&nbsp;*/ </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;imsf_numsrc;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of sources in <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the following array&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct in_addr imsf_slist[1];&nbsp;<wbr>&nbsp;/*&nbsp;Array of source <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;addresses&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;imsf_numsrc;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of sources in <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the following array&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct in_addr imsf_slist[1];&nbsp;&nbsp;/*&nbsp;Array of source <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;addresses&nbsp;*/ }; </p>
 <p>There are two macros, <code>MCAST_INCLUDE</code> and <code>MCAST_EXCLUDE</code>, which can be used to specify the filtering mode. Additionally, the <code>IP_MSFILTER_SIZE</code>(n) macro exists to determine how much memory is needed to store <i>ip_msfilter</i> structure with <i>n</i> sources in the source list. </p>
 <dl>
 <dd> <p> For the full description of multicast source filtering refer to RFC 3376. </p>
@@ -205,10 +205,10 @@ description: "ip – Linux IPv4 protocol implementation"
 <dd> <p> Pass an <code>IP_PKTINFO</code> ancillary message that contains a <i>pktinfo</i> structure that supplies some information about the incoming packet. This works only for datagram oriented sockets. The argument is a flag that tells the socket whether the <code>IP_PKTINFO</code> message should be passed or not. The message itself can be sent/retrieved only as a control message with a packet using <code><a href="/docs/linux/man/2-recvmsg/">recvmsg</a></code>(2) or <code><a href="/docs/linux/man/2-sendmsg/">sendmsg</a></code>(2). </p>
  </dd>
 <dd> <p> struct in_pktinfo { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;<wbr>&nbsp;<wbr>&nbsp;ipi_ifindex;&nbsp;<wbr>&nbsp;/*&nbsp;Interface index&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct in_addr ipi_spec_dst;&nbsp;/*&nbsp;Local address&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct in_addr ipi_addr;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Header Destination <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;address&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;&nbsp;&nbsp;ipi_ifindex;&nbsp;&nbsp;/*&nbsp;Interface index&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct in_addr ipi_spec_dst;&nbsp;/*&nbsp;Local address&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct in_addr ipi_addr;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Header Destination <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;address&nbsp;*/ }; </p>
  </dd>
 <dd> <p> <i>ipi_ifindex</i> is the unique index of the interface the packet was received on. <i>ipi_spec_dst</i> is the local address of the packet and <i>ipi_addr</i> is the destination address in the packet header. If <code>IP_PKTINFO</code> is passed to <code><a href="/docs/linux/man/2-sendmsg/">sendmsg</a></code>(2) and <i>ipi_spec_dst</i> is not zero, then it is used as the local source address for the routing table lookup and for setting up IP source route options. When <i>ipi_ifindex</i> is not zero, the primary local address of the interface specified by the index overwrites <i>ipi_spec_dst</i> for the routing table lookup. </p>
  </dd>
@@ -219,14 +219,14 @@ description: "ip – Linux IPv4 protocol implementation"
  </dd>
 <dd> <p> #define SO_EE_ORIGIN_NONE 0 #define SO_EE_ORIGIN_LOCAL 1 #define SO_EE_ORIGIN_ICMP 2 #define SO_EE_ORIGIN_ICMP6 3 </p>
 <p>struct sock_extended_err { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t ee_errno;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;error number&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint8_t&nbsp;<wbr>&nbsp;ee_origin;&nbsp;<wbr>&nbsp;/*&nbsp;where the error originated&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint8_t&nbsp;<wbr>&nbsp;ee_type;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;type&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint8_t&nbsp;<wbr>&nbsp;ee_code;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;code&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint8_t&nbsp;<wbr>&nbsp;ee_pad; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t ee_info;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;additional information&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t ee_data;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;other data&nbsp;*/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;More data may follow&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t ee_errno;&nbsp;&nbsp;&nbsp;/*&nbsp;error number&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint8_t&nbsp;&nbsp;ee_origin;&nbsp;&nbsp;/*&nbsp;where the error originated&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint8_t&nbsp;&nbsp;ee_type;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;type&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint8_t&nbsp;&nbsp;ee_code;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;code&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint8_t&nbsp;&nbsp;ee_pad; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t ee_info;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;additional information&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t ee_data;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;other data&nbsp;*/ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;More data may follow&nbsp;*/ }; </p>
 <p>struct sockaddr *SO_EE_OFFENDER(struct sock_extended_err *); </p>
  </dd>
 <dd> <p> <i>ee_errno</i> contains the <i>errno</i> number of the queued error. <i>ee_origin</i> is the origin code of where the error originated. The other fields are protocol-specific. The macro <code>SO_EE_OFFENDER</code> returns a pointer to the address of the network object where the error originated from given a pointer to the ancillary message. If this address is not known, the <i>sa_family</i> member of the <i>sockaddr</i> contains <code>AF_UNSPEC</code> and the other fields of the <i>sockaddr</i> are undefined. </p>
@@ -310,7 +310,7 @@ description: "ip – Linux IPv4 protocol implementation"
 <dd> <p> This file contains two integers that define the default local port range allocated to sockets that are not explicitly bound to a port number---that is, the range used for <i>ephemeral ports</i>. An ephemeral port is allocated to a socket in the following circumstances: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>*</dt>
 <dd> <p> the port number in a socket address is specified as 0 when calling <code><a href="/docs/linux/man/2-bind/">bind</a></code>(2); </p>

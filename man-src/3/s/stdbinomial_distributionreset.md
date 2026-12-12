@@ -4,6 +4,7 @@ name: "stdbinomial_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbinomial_distributionreset/"
+description: "std::binomial_distribution<IntType>::reset - std::binomial_distribution<IntType>::reset"
 ---
 
 std::binomial_distribution&lt;IntType&gt;::reset - std::binomial_distribution&lt;IntType&gt;::reset

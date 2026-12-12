@@ -4,6 +4,7 @@ name: "ncl_gagetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gagetr/"
+description: "GAGETR - Retrieves the real value of an internal parameter of Gridall."
 ---
 
 GAGETR - Retrieves the real value of an internal parameter of Gridall. 

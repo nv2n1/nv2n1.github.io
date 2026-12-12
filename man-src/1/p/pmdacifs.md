@@ -14,11 +14,11 @@ description: "pmdacifs – Common Internet Filesystem (CIFS) PMDA"
 <p> Further details on CIFS can be found at <a rel="nofollow" href="http://redhat.com">http://redhat.com</a></p>
 <h2>INSTALLATION</h2>
 <p> Install the CIFS PMDA by using the Install script as root: </p>
-<p>#&nbsp;<wbr>cd&nbsp;<wbr>$PCP_PMDAS_DIR/cifs </p>
-<p>#&nbsp;<wbr>./Install </p>
+<p>#&nbsp;cd&nbsp;$PCP_PMDAS_DIR/cifs </p>
+<p>#&nbsp;./Install </p>
 <p> To uninstall, do the following as root: </p>
-<p>#&nbsp;<wbr>cd&nbsp;<wbr>$PCP_PMDAS_DIR/cifs </p>
-<p>#&nbsp;<wbr>./Remove </p>
+<p>#&nbsp;cd&nbsp;$PCP_PMDAS_DIR/cifs </p>
+<p>#&nbsp;./Remove </p>
 <p> <code>pmdacifs</code> is launched by <code><a href="/docs/linux/man/1-pmcd/">pmcd</a></code>(1) and should never be executed directly. The Install and Remove scripts notify <code>pmcd</code> when the agent is installed or removed.</p>
 <h2>FILES</h2>
 <dl>

@@ -18,33 +18,33 @@ mdb - schema[options] database[backend]
 <p> It produces DDL (data definition language) output for the given <i>database</i>. This can be passed to another <i>database</i> to create a replica of the original access table format.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-T</code> &lt;table&gt;, <code>&#8211;table</code> &lt;table&gt;</dt>
+<dt><code>-T</code> &lt;table&gt;, <code>--table</code> &lt;table&gt;</dt>
 <dd> Single table option. Create schema for this table only. Default is to export all tables.</dd>
 <dt><code>-N</code> namespace</dt>
 <dd> Prefix identifiers with namespace.</dd>
-<dt><code>&#8211;drop-table</code></dt>
+<dt><code>--drop-table</code></dt>
 <dd> Issue DROP TABLE statement.</dd>
-<dt><code>&#8211;no-drop-table</code></dt>
+<dt><code>--no-drop-table</code></dt>
 <dd> Don&#8217;t issue DROP TABLE statement. This is the default.</dd>
-<dt><code>&#8211;not-null</code></dt>
+<dt><code>--not-null</code></dt>
 <dd> Issue NOT NULL constraints. This is the default.</dd>
-<dt><code>&#8211;no-not-null</code></dt>
+<dt><code>--no-not-null</code></dt>
 <dd> Don&#8217;t issue NOT NULL constraints.</dd>
-<dt><code>&#8211;default-values</code></dt>
+<dt><code>--default-values</code></dt>
 <dd> Issue DEFAULT values.</dd>
-<dt><code>&#8211;no-default-values</code></dt>
+<dt><code>--no-default-values</code></dt>
 <dd> Don&#8217;t issue DEFAULT values. This is the default.</dd>
-<dt><code>&#8211;not-empty</code></dt>
+<dt><code>--not-empty</code></dt>
 <dd> Issue CHECK &lt;&gt; &#8221; constraints.</dd>
-<dt><code>&#8211;no-not-empty</code></dt>
+<dt><code>--no-not-empty</code></dt>
 <dd> Don&#8217;t issue CHECK &lt;&gt; &#8221; constraints. This is the default.</dd>
-<dt><code>&#8211;indexes</code></dt>
+<dt><code>--indexes</code></dt>
 <dd> Export INDEXes. This is the default.</dd>
-<dt><code>&#8211;no-indexes</code></dt>
+<dt><code>--no-indexes</code></dt>
 <dd> Don&#8217;t export INDEXes.</dd>
-<dt><code>&#8211;relations</code></dt>
+<dt><code>--relations</code></dt>
 <dd> Export foreign keys constraints. This is the default.</dd>
-<dt><code>&#8211;no-relations</code></dt>
+<dt><code>--no-relations</code></dt>
 <dd> Don&#8217;t export foreign keys constraints.</dd>
 <dt><i>backend</i></dt>
 <dd> Specifies target DDL dialect. Supported values are access, sybase, oracle, postgres, mysql and sqlite. If not specified the generated DDL will be in access format.</dd></dl>

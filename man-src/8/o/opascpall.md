@@ -27,13 +27,13 @@ description: "opascpall (Linux) Copies files or directories from the current sys
 <dt>-u <i>user</i></dt>
 <dd>User to perform copy to. Default is current user code.</dd>
 <dt>
-&nbsp;<wbr><i>source_file</i>&nbsp;<wbr></dt>
+&nbsp;<i>source_file</i>&nbsp;</dt>
 <dd>Name of files to copy from this system, relative to the current directory. Multiple files may be listed.</dd>
 <dt>
-&nbsp;<wbr><i>source_dir</i>&nbsp;<wbr></dt>
+&nbsp;<i>source_dir</i>&nbsp;</dt>
 <dd>Name of directory to copy from this system, relative to the current directory.</dd>
 <dt>
-&nbsp;<wbr><i>dest_file</i>&nbsp;<wbr>or&nbsp;<wbr>&nbsp;<wbr><i>dest_dir</i>&nbsp;<wbr></dt>
+&nbsp;<i>dest_file</i>&nbsp;or&nbsp;&nbsp;<i>dest_dir</i>&nbsp;</dt>
 <dd>Name of the file or directory on the destination system to copy to, relative to the home directory of the specified user. An absolute path name may be specified.</dd></dl>
 <h2>Example</h2>
 <p># copy a single file<br/>

@@ -22,9 +22,9 @@ description: "cscope – interactively examine a C program"
 <dd> View the long usage help display.</dd>
 <dt><code>-V</code></dt>
 <dd> Print on the first line of screen the version number of cscope.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Same as <code>-h</code></dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Same as <code>-V</code> </dd>
 </dl>
 <p> The following options can appear in any combination:</p>
@@ -81,21 +81,14 @@ description: "cscope – interactively examine a C program"
 <p> <code>Find this C symbol:</code></p>
 <dl>
 <dt><code>Find this function definition:</code></dt>
-<dd>
-</dd><dt><code>Find functions called by this function:</code></dt>
-<dd>
-</dd><dt><code>Find functions calling this function:</code></dt>
-<dd>
-</dd><dt><code>Find this text string:</code></dt>
-<dd>
-</dd><dt><code>Change this text string:</code></dt>
-<dd>
-</dd><dt><code>Find this egrep pattern:</code></dt>
-<dd>
-</dd><dt><code>Find this file:</code></dt>
-<dd>
-</dd><dt><code>Find files #including this file:</code></dt>
-<dd></dd></dl>
+<dt><code>Find functions called by this function:</code></dt>
+<dt><code>Find functions calling this function:</code></dt>
+<dt><code>Find this text string:</code></dt>
+<dt><code>Change this text string:</code></dt>
+<dt><code>Find this egrep pattern:</code></dt>
+<dt><code>Find this file:</code></dt>
+<dt><code>Find files #including this file:</code></dt>
+</dl>
 <p> Press the &lt;Up&gt; or &lt;Down&gt; keys repeatedly to move to the desired input field, type the text to search for, and then press the &lt;Return&gt; key. </p>
 <h3>Issuing subsequent requests</h3>
 <p> If the search is successful, any of these single-character commands can be used:</p>
@@ -112,7 +105,7 @@ description: "cscope – interactively examine a C program"
 <dd> Move to the next menu item (if the cursor is in the menu) or move to the next matching line (if the cursor is in the matching line list.)</dd>
 <dt><code>+</code></dt>
 <dd> Display next set of matching lines.</dd>
-<dt><code>&#8211; </code></dt>
+<dt><code>-- </code></dt>
 <dd> Display previous set of matching lines.</dd>
 <dt><code>^e</code></dt>
 <dd> Edit displayed files in order.</dd>
@@ -164,7 +157,7 @@ description: "cscope – interactively examine a C program"
 <dd> Display next set of lines.</dd>
 <dt><code>+</code></dt>
 <dd> Display next set of lines.</dd>
-<dt><code>&#8211; </code></dt>
+<dt><code>-- </code></dt>
 <dd> Display previous set of lines.</dd>
 <dt><code>a</code></dt>
 <dd> Mark or unmark all lines to be changed.</dd>
@@ -224,19 +217,17 @@ description: "cscope – interactively examine a C program"
 <dd> Default files containing -I, -p, -q, and -T options and the list of source files (overridden by the -i option).</dd>
 <dt><code>cscope.out</code></dt>
 <dd> Symbol cross-reference file (overridden by the -f option), which is put in the home directory if it cannot be created in the current directory.</dd>
-<dt>
-</dt><dd> <code>cscope.in.out</code></dd>
+<dd> <code>cscope.in.out</code></dd>
 <dt><code>cscope.po.out</code></dt>
 <dd> Default files containing the inverted index used for quick symbol searching (-q option). If you use the -f option to rename the cross-reference file (so it&#8217;s not cscope.out), the names for these inverted index files will be created by adding<br/>
-&nbsp;<wbr>.in and .po to the name you supply with -f. For example, if you indicated -f xyz, then these files would be named xyz.in and xyz.po.</dd>
+&nbsp;.in and .po to the name you supply with -f. For example, if you indicated -f xyz, then these files would be named xyz.in and xyz.po.</dd>
 <dt><code>INCDIR</code></dt>
 <dd> Standard directory for #include files (usually /usr/include).</dd></dl>
 <h2>Notices</h2>
 <p> <i>cscope</i> recognizes function definitions of the form:</p>
 <dl>
 <dt>fname blank ( args ) white arg_decs white {</dt>
-<dd>
-</dd><dt>where:</dt>
+<dt>where:</dt>
 <dd> <i>fname</i> is the function name</dd>
 <dt><i>blank</i></dt>
 <dd> is zero or more spaces, tabs, vtabs, form feeds or carriage returns, not including newlines</dd>
@@ -248,40 +239,40 @@ description: "cscope – interactively examine a C program"
 <dd> are zero or more argument declarations (arg_decs may include comments and white space)</dd></dl>
 <p> It is not necessary for a function declaration to start at the beginning of a line. The return type may precede the function name; cscope will still recognize the declaration. Function definitions that deviate from this form will not be recognized by cscope. </p>
 <p> The &#8220;Function&#8221; column of the search output for the menu option Find functions called by this function: input field will only display the first function called in the line, that is, for this function </p>
-<p>&nbsp;<wbr>e()<br/>
-&nbsp;<wbr>{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>return&nbsp;<wbr>(f()&nbsp;<wbr>+&nbsp;<wbr>g());<br/>
-&nbsp;<wbr>} </p>
+<p>&nbsp;e()<br/>
+&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;return&nbsp;(f()&nbsp;+&nbsp;g());<br/>
+&nbsp;} </p>
 <p> the display would be </p>
 <p>Functions called by this function: e<br/>
 File Function Line<br/>
-a.c f 3 return(f()&nbsp;<wbr>+&nbsp;<wbr>g()); </p>
+a.c f 3 return(f()&nbsp;+&nbsp;g()); </p>
 <p> Occasionally, a function definition or call may not be recognized because of braces inside #if statements. Similarly, the use of a variable may be incorrectly recognized as a definition. </p>
 <p> A <code>typedef</code> name preceding a preprocessor statement will be incorrectly recognized as a global definition, for example, </p>
-<p>&nbsp;<wbr>LDFILE&nbsp;<wbr>&nbsp;<wbr>*<br/>
-&nbsp;<wbr>#if AR16WR </p>
+<p>&nbsp;LDFILE&nbsp;&nbsp;*<br/>
+&nbsp;#if AR16WR </p>
 <p> Preprocessor statements can also prevent the recognition of a global definition, for example, </p>
-<p>&nbsp;<wbr>char flag<br/>
-&nbsp;<wbr>#ifdef ALLOCATE_STORAGE<br/>
-=&nbsp;<wbr>-1<br/>
-&nbsp;<wbr>#endif<br/>
-&nbsp;<wbr>; </p>
+<p>&nbsp;char flag<br/>
+&nbsp;#ifdef ALLOCATE_STORAGE<br/>
+=&nbsp;-1<br/>
+&nbsp;#endif<br/>
+&nbsp;; </p>
 <p> A function declaration inside a function is incorrectly recognized as a function call, for example, </p>
-<p>&nbsp;<wbr>f()<br/>
-&nbsp;<wbr>{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>void g();<br/>
-&nbsp;<wbr>} </p>
+<p>&nbsp;f()<br/>
+&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;void g();<br/>
+&nbsp;} </p>
 <p> is incorrectly recognized as a call to g. </p>
 <p> <i>cscope</i> recognizes C++ classes by looking for the class keyword, but doesn&#8217;t recognize that a struct is also a class, so it doesn&#8217;t recognize inline member function definitions in a structure. It also doesn&#8217;t expect the class keyword in a <i>typedef</i> , so it incorrectly recognizes X as a definition in </p>
-<p>&nbsp;<wbr>typedef class X&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>&nbsp;<wbr>Y; </p>
+<p>&nbsp;typedef class X&nbsp;&nbsp;*&nbsp;&nbsp;Y; </p>
 <p> It also doesn&#8217;t recognize operator function definitions </p>
-<p>&nbsp;<wbr>Bool Feature::operator==(const Feature&nbsp;<wbr>&amp;&nbsp;<wbr>other)<br/>
-&nbsp;<wbr>{<br/>
+<p>&nbsp;Bool Feature::operator==(const Feature&nbsp;&amp;&nbsp;other)<br/>
+&nbsp;{<br/>
 &#8230;<br/>
-&nbsp;<wbr>} </p>
+&nbsp;} </p>
 <p> Nor does it recognize function definitions with a function pointer argument </p>
-<p>&nbsp;<wbr>ParseTable::Recognize(int startState, char&nbsp;<wbr>*pattern,<br/>
-int finishState, void&nbsp;<wbr>(*FinalAction)(char&nbsp;<wbr>*))<br/>
-&nbsp;<wbr>{<br/>
+<p>&nbsp;ParseTable::Recognize(int startState, char&nbsp;*pattern,<br/>
+int finishState, void&nbsp;(*FinalAction)(char&nbsp;*))<br/>
+&nbsp;{<br/>
 &#8230;<br/>
-&nbsp;<wbr>} </p>
+&nbsp;} </p>

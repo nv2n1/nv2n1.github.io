@@ -11,8 +11,7 @@ description: "npm-profile – Change settings on your registry profile"
 <p> <code>npm-profile</code> &#8211; Change settings on your registry profile </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm profile get[--json | --parseable][&lt;property&gt;] npm profile set[--json | --parseable]&lt;property&gt;&lt;value&gt;
         npm profile set password
@@ -29,8 +28,7 @@ npm profile get[--json | --parseable][&lt;property&gt;] npm profile set[--json |
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 + -- -- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -- -- -- -- -- -- -+ | name | example |
     +-- -- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -- -- -- -- -- -- -+ | email | me[at] example.com(verified) |
@@ -52,7 +50,7 @@ npm profile get[--json | --parseable][&lt;property&gt;] npm profile set[--json |
 <dl>
 <dt>&bull;</dt>
 <dd> <code>npm profile set &lt;property&gt; &lt;value&gt;</code>: Set the value of a profile property. You can set the following properties this way:<br/>
-&nbsp;<wbr>&nbsp;email, fullname, homepage, freenode, twitter, github</dd>
+&nbsp;&nbsp;email, fullname, homepage, freenode, twitter, github</dd>
 <dt>&bull;</dt>
 <dd> <code>npm profile set password</code>: Change your password. This is interactive, you&#8217;ll be prompted for your current password and a new password. You&#8217;ll also be prompted for an OTP if you have two-factor authentication enabled.</dd>
 <dt>&bull;</dt>
@@ -70,7 +68,7 @@ npm profile get[--json | --parseable][&lt;property&gt;] npm profile set[--json |
 </dl>
 </dl>
 <h3>Details</h3>
-<p> All of the <code>npm profile</code> subcommands accept <code>&#8211;json</code> and <code>&#8211;parseable</code> and will tailor their output based on those. Some of these commands may not be available on non npmjs.com registries.</p>
+<p> All of the <code>npm profile</code> subcommands accept <code>--json</code> and <code>--parseable</code> and will tailor their output based on those. Some of these commands may not be available on non npmjs.com registries.</p>
 <h3>See Also</h3>
 <dl>
 <dl>

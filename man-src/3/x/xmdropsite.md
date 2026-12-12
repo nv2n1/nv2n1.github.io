@@ -390,8 +390,7 @@ description: "XmDropSite — The DropSite Registry"
 <dt><code>XmNanimationStyle</code></dt>
 <dd>Specifies the drag-under animation style used when a drag enters a valid drop site. The possible values are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmDRAG_UNDER_HIGHLIGHT</code></dt>
 <dd>The drop site uses highlighting effects.</dd>
 <dt><code>XmDRAG_UNDER_SHADOW_OUT</code></dt>
@@ -406,8 +405,7 @@ description: "XmDropSite — The DropSite Registry"
 <dt><code>XmNdragProc</code></dt>
 <dd>Specifies the procedure that is invoked when the drop site receives a crossing, motion, or operation changed message. This procedure is called only when a dynamic protocol is used. The type of structure whose address is passed to this procedure is <code>XmDragProcCallbackStruct</code>. The reason sent to the procedure is one of the following:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmCR_DROP_SITE_ENTER_MESSAGE</code></dd>
 <dt> &bull;</dt>
@@ -431,8 +429,7 @@ description: "XmDropSite — The DropSite Registry"
 <dt><code>XmNdropSiteType</code></dt>
 <dd>Specifies the type of the drop site. The possible values are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmDROP_SITE_SIMPLE</code></dt>
 <dd>The widget does not have any additional children that are registered as drop sites.</dd>
 <dt><code>XmDROP_SITE_COMPOSITE</code></dt>
@@ -529,8 +526,7 @@ description: "XmDropSite — The DropSite Registry"
 <dt><code>dropAction</code></dt>
 <dd>An IN/OUT member that identifies the action associated with the drop. The possible values are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmDROP</code></dt>
 <dd>A drop was attempted. If the drop site is valid, drop transfer handling proceeds.</dd>
 <dt><code>XmDROP_HELP</code></dt>

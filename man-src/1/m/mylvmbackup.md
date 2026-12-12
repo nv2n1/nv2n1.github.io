@@ -59,55 +59,55 @@ description: "mylvmbackup – a utility for creating MySQL backups using LVM sna
 <h2>OPTIONS</h2>
 <p> <i>mylvmbackup</i> supports the following command line options. The same options can also be defined in the <i>/etc/mylvmbackup.conf</i> configuration file (omitting the leading dashes, of course). A sample configuration file is included in the distribution.</p>
 <dl>
-<dt><code>&#8211;action=string</code></dt>
+<dt><code>--action=string</code></dt>
 <dd> Selects the mode of action. Possible values are <i>backup</i> and <i>purge</i>. </dd>
 <p> When this option is omitted, the <i>backup</i> action is assumed by default, which performs the actual backup creation. Older backup files are preserved. </p>
 <p> The <i>purge</i> action can be used to remove older tar or local rsync backups from the backup directory, except for the a configurable number of most recent backups, defined by the <i>backupretention</i> option. The backup creation process is skipped in this case. </p>
 <p> Note that this option erases <code>all</code> files contained in this directory that match the criterion of being older than the last n backup files (with the exception of hidden (dot) files!</p>
-<dt><code>&#8211;user=string</code></dt>
+<dt><code>--user=string</code></dt>
 <dd> Specifies the username to use for connecting to the MySQL server. The default is <i>root</i>.</dd>
-<dt><code>&#8211;password=string</code></dt>
+<dt><code>--password=string</code></dt>
 <dd> Specifies the password to use for connecting to the MySQL server. The default is the empty string (no password). Alternatively, you can set the password by defining the environment variable <i></i><i>MYSQL_PWD</i><i></i> prior to starting the script. Note however that this method is considered to be highly insecure, as it&#8217;s possible for other users to obtain the password by examining the environment variables of the running process. See the MySQL Reference manual for more details on password security.</dd>
-<dt><code>&#8211;host=string</code></dt>
+<dt><code>--host=string</code></dt>
 <dd> Specifies the host name to use for connecting to the MySQL server. Note that <i>mylvmbackup</i> needs to be run on the same system that the MySQL server to be backed up runs on &#8211; do not enter a remote host&#8217;s host name or IP address here! A non-empty value for <i>host</i> other than <i>localhost</i> overrides any given <i>socket</i> path value. The default is the empty string.</dd>
-<dt><code>&#8211;port=number</code></dt>
+<dt><code>--port=number</code></dt>
 <dd> Specifies the TCP port number to use for connecting to the MySQL server. This value is only honoured, if <i>host</i> is provided as well and is not equal to <i>localhost</i>. The default is the empty string.</dd>
-<dt><code>&#8211;socket=string</code></dt>
+<dt><code>--socket=string</code></dt>
 <dd> Specifies the path to the local socket file, if it is not located at the default location. The default is the empty string.</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Suppresses logging of informal messages. Warnings and errors will still be printed or logged (depending on the selected logging mechanism). The default is verbose logging.</dd>
-<dt><code>&#8211;innodb_recover</code></dt>
+<dt><code>--innodb_recover</code></dt>
 <dd> Run InnoDB recovery on the writable snapshot prior to performing the backup.</dd>
-<dt><code>&#8211;recoveryopts</code></dt>
+<dt><code>--recoveryopts</code></dt>
 <dd> Additional values to pass to the startup options of the separate MySQL instance that gets spawned to perform the InnoDB log recovery option. Depending on your MySQL Server version, you may have to modify these startup parameters. </dd>
 <p> The default is <i>&#8211;skip-networking &#8211;skip-grant &#8211;bootstrap &#8211;skip-syslog &#8211;skip-slave-start</i>.</p>
-<dt><code>&#8211;skip_flush_tables</code></dt>
+<dt><code>--skip_flush_tables</code></dt>
 <dd> Don&#8217;t issue a <i></i><i>FLUSH TABLES WITH READ LOCK</i><i></i> command before creating the snapshot. Only use this option when backing up InnoDB tables (as they don&#8217;t support this function anyway and will require recovery in any case). This option skips the (probably time consuming) flushing of buffers.</dd>
-<dt><code>&#8211;extra_flush_tables</code></dt>
+<dt><code>--extra_flush_tables</code></dt>
 <dd> If your database performs a lot of writes, it may help to perform an extra initial <i></i><i>FLUSH TABLES</i><i></i> so that the <i>lvcreate</i> can finish within the interactivity timeout during the read-locked flush.</dd>
-<dt><code>&#8211;pidfile=string</code></dt>
+<dt><code>--pidfile=string</code></dt>
 <dd> Specifies the full path and file name to the PID file of the server instance that is spawned to perform the InnoDB recovery (see option <i>&#8211;innodb_recover</i>). Must be different from the PID file that the actual running server uses. The default is <i>/var/tmp/mylvmbackup_recoverserver.pid</i></dd>
-<dt><code>&#8211;lvcreate=string</code></dt>
+<dt><code>--lvcreate=string</code></dt>
 <dd> Specifies the pathname for the <i>lvcreate</i> program. The default is <i>lvcreate</i>.</dd>
-<dt><code>&#8211;lvremove=string</code></dt>
+<dt><code>--lvremove=string</code></dt>
 <dd> Specifies the pathname for the <i>lvremove</i> program. The default is <i>lvremove</i>.</dd>
-<dt><code>&#8211;lvs=string</code></dt>
+<dt><code>--lvs=string</code></dt>
 <dd> Specifies the pathname for the <i>lvs</i> program. The default is <i>lvs</i>.</dd>
-<dt><code>&#8211;mysqld_safe=string</code></dt>
+<dt><code>--mysqld_safe=string</code></dt>
 <dd> Specifies the pathname for the <i>mysqld_safe</i> program. The default is <i>mysqld_safe</i>. Only used to perform InnoDB recovery.</dd>
-<dt><code>&#8211;mycnf=string</code></dt>
+<dt><code>--mycnf=string</code></dt>
 <dd> Specifies the name of a MySQL config file (e.g. <i>/etc/my.cnf</i>) or an entire config directory (e.g. <i>/etc/mysql</i>) to include in the backup. The default is <i>/etc/my.cnf</i>.</dd>
-<dt><code>&#8211;skip_mycnf</code></dt>
+<dt><code>--skip_mycnf</code></dt>
 <dd> Skip backing up the MySQL configuration. The default is to include a copy of the MySQL configuration in the backup.</dd>
-<dt><code>&#8211;hooksdir=string</code></dt>
+<dt><code>--hooksdir=string</code></dt>
 <dd> The location of external scripts or executable to be called during various stages of the backup. See the HOOKS section in this manual page for more info. The default is <i>/usr/share/mylvmbackup</i>.</dd>
-<dt><code>&#8211;skip_hooks</code></dt>
+<dt><code>--skip_hooks</code></dt>
 <dd> Skip invoking any external hooks during the backup.</dd>
-<dt><code>&#8211;vgname=string</code></dt>
+<dt><code>--vgname=string</code></dt>
 <dd> Specifies the volume group of the logical volume where the MySQL data directory is located. The default is <i>mysql</i>.</dd>
-<dt><code>&#8211;lvname=string</code></dt>
+<dt><code>--lvname=string</code></dt>
 <dd> Specifies the name of the logical volume where the MySQL data directory is located. The default is <i>data</i>.</dd>
-<dt><code>&#8211;backuplv=string</code></dt>
+<dt><code>--backuplv=string</code></dt>
 <dd> Specifies the name used for the snapshot volume. If left empty, <code>_snapshot</code> will simply be appended to the original volume name (e.g. <i>data_snapshot</i>). </dd>
 <p> It is possible to use selected <i>timestr()</i> formatting sequences to create snapshot volume names which contain a dynamic date value. This can be useful if you use thin provisioned snapshots as the actual backup, by enabling the <i>keep_snapshot</i> option. </p>
 <p> Currently, the following format strings are supported:</p>
@@ -129,33 +129,32 @@ description: "mylvmbackup – a utility for creating MySQL backups using LVM sna
 <dd> Seconds, leading zero</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Example: <i></i>$backuplv<i>=backup-%Y-%m-%d-%H-%M-%S</i> will expand to <i>backup-2013-06-07-14-08-45</i>.</dd></dl>
-<dt><code>&#8211;keep_snapshot</code></dt>
+<dt><code>--keep_snapshot</code></dt>
 <dd> If this option is given, <i>mylvmbackup</i> will not remove the snapshot before terminating. Note that keeping multiple LVM snapshots open at the same time can reduce I/O performance and you will need to manually discard the snapshot before invoking <i>mylvmbackup</i> again.</dd>
-<dt><code>&#8211;keep_mount</code></dt>
+<dt><code>--keep_mount</code></dt>
 <dd> If this option is given, <i>mylvmbackup</i> will not remove the mounted partition before terminating. This option also implies <i>keep_snapshot=1</i>, as it would not be useful if the snapshot is removed. You need to manually unmount this directory before invoking <i>mylvmbackup</i> again.</dd>
-<dt><code>&#8211;thin</code></dt>
+<dt><code>--thin</code></dt>
 <dd> If this option is given, <i>mylvmbackup</i> will expect that the LVM volume is using thin provisioning and that the snapshot will use physical space from the existing thin pool. Any size specified with <i>lvsize</i> is ignored.</dd>
-<dt><code>&#8211;relpath=string</code></dt>
+<dt><code>--relpath=string</code></dt>
 <dd> Relative path on the logical volume to the MySQL data directory (no leading or trailing slash). Example: the logical volume is mounted on <i>/var/lib</i>, but the MySQL data directory is /var/lib/mysql. In this case, <i>relpath</i> should be set to <i>mysql</i>. The default is the empty string.</dd>
-<dt><code>&#8211;lvsize=string</code></dt>
+<dt><code>--lvsize=string</code></dt>
 <dd> Specifies the size for the snapshot volume. The default is <i>5G</i> (5 gigabytes).</dd>
-<dt><code>&#8211;backuptype=string</code></dt>
+<dt><code>--backuptype=string</code></dt>
 <dd> Specifies what type of backup to perform. The available options are <i>tar</i>, <i>rsync</i>, <i>rsnap</i>, <i>zbackup</i> and <i>none</i>. Note that using <i>zbackup</i> still requires a <i>tar</i> executable to prepare the backup archives.</dd>
-<dt><code>&#8211;backupretention=string</code></dt>
+<dt><code>--backupretention=string</code></dt>
 <dd> Specifies how many previous backups (tar archives or rsync directories only) to keep in the backup directory when performing the <i>purge</i> action. The default is <i>0</i> (keep all backups). </dd>
 <p> Note that this feature only works on a local backup directory with a static directory name! If you use <i>timestr()</i> formatting sequences for the backup directory, the retention mode will not work. </p>
 <p> The script looks at the last modification time (mtime) of each file and directory to determine which files will be removed. </p>
 <p> Be advised that this operation deletes <code>all</code> files and directories in the backup directory that are older than the last n files (with the exception of hidden (dot) files!</p>
-<dt><code>&#8211;prefix=string</code></dt>
+<dt><code>--prefix=string</code></dt>
 <dd> Prefix added to the backup file names. It is also appended to the name of the directory used to mount the snapshot volume. The default value is <i>backup</i>.</dd>
-<dt><code>&#8211;suffix=string</code></dt>
+<dt><code>--suffix=string</code></dt>
 <dd> Suffix added to the backup file names (after the time stamp). The default value is <i>_mysql</i>.</dd>
-<dt><code>&#8211;datefmt=string</code></dt>
+<dt><code>--datefmt=string</code></dt>
 <dd> Format of the time stamp included in the backup file name. See the <i>Date::Format</i> perldoc page for a description of the format. The default value is <i></i>%Y<i>%m%d_%H%M%S</i>, which creates a time stamp like <i></i><i>YYYYMMDD_HHMMSS</i><i></i>, e.g. <i>20070531_112549</i> Can be empty as well, to suppress adding a time stamp (e.g. when using rsync to always sync into the same backup directory).</dd>
-<dt><code>&#8211;mountdir=string</code></dt>
+<dt><code>--mountdir=string</code></dt>
 <dd> Path for mounting the snapshot volume to. The default value is <i>/var/tmp/mylvmbackup/mnt/</i>. If the directory does not exist, it will be created. </dd>
 <p> It is possible to use selected <i>timestr()</i> formatting sequences to create directory names which contain a dynamic date value. Currently, the following format strings are supported:</p>
 <dl>
@@ -176,10 +175,9 @@ description: "mylvmbackup – a utility for creating MySQL backups using LVM sna
 <dd> Seconds, leading zero</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Example: <i></i>$mountdir<i>=/path/to/%Y-%m-%d</i> will expand to <i>/path/to/2009-06-13</i></dd></dl>
-<dt><code>&#8211;backupdir=string</code></dt>
+<dt><code>--backupdir=string</code></dt>
 <dd> Specifies the pathname of the directory where the archive files will be written to. The backup directory must not be on the same volume as the MySQL data directory. If the directory does not exist, it will be created. </dd>
 <p> It is possible to use selected <i>timestr()</i> formatting sequences to create directory names which contain a dynamic date value. Currently, the following format strings are supported:</p>
 <dl>
@@ -200,82 +198,81 @@ description: "mylvmbackup – a utility for creating MySQL backups using LVM sna
 <dd> Seconds, leading zero</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Example: <i></i>$mountdir<i>=/path/to/%Y-%m-%d</i> will expand to <i>/path/to/2009-06-13</i> </p>
 <p> Instead of a local directory, you can also provide a valid rsync URL here, e.g. <i>username [at] hostname:/path</i>, <i>hostname:path</i> or <i>hostname::rsync-module/path</i>. This requires a properly configured remote rsync setup (e.g. pre-setup SSH keys or a working rsyncd configuration). </p>
 <p> Note that the <i>backupretention</i> option does not work for rsync URLs or directory names that use format strings. You need to define a static local directory name in <i>backupdir</i> if you want to use the <i>purge</i> action to automatically remove older backups from the backup directory. </p>
 <p> The default is <i>/var/tmp/mylvmbackup/backup/</i></dd></dl>
-<dt><code>&#8211;mount=string</code></dt>
+<dt><code>--mount=string</code></dt>
 <dd> Specifies the pathname for the <i>mount</i> program. The default is <i>mount</i>.</dd>
-<dt><code>&#8211;umount=string</code></dt>
+<dt><code>--umount=string</code></dt>
 <dd> Specifies the pathname for the <i>umount</i> program. The default is <i>umount</i>.</dd>
-<dt><code>&#8211;tar=string</code></dt>
+<dt><code>--tar=string</code></dt>
 <dd> Specifies the pathname for the <i>tar</i> program. The default is <i>tar</i>.</dd>
-<dt><code>&#8211;tararg=string</code></dt>
+<dt><code>--tararg=string</code></dt>
 <dd> Specifies the initial arguments for the <i>tar</i> program. The default is <i>cvf</i>.</dd>
-<dt><code>&#8211;tarsuffixarg=string</code></dt>
+<dt><code>--tarsuffixarg=string</code></dt>
 <dd> Specifies the suffix arguments for the <i>tar</i> program. The default is the empty string. To exclude a database, you would pass <i>&#8211;exclude dbname</i> here.</dd>
-<dt><code>&#8211;tarfilesuffix=string</code></dt>
+<dt><code>--tarfilesuffix=string</code></dt>
 <dd> Specifies the suffix for the tarball. This value should be set according to the selected compression method (e.g. <i>.tar.bz2</i> for bzip2 compression). The default is <i>.tar.gz</i>.</dd>
-<dt><code>&#8211;compress=string</code></dt>
+<dt><code>--compress=string</code></dt>
 <dd> Specifies the name of the compression program. Only used if <i>backuptype</i> is set to <i>tar</i>. Some possibilities are <i>gzip</i>, <i>bzip2</i> or <i>lzma</i>. The program must support reading the to be compressed data from <i>stdin</i> and writing to <i>stdout</i>, without requiring intermediate temporary files (for this reason, 7zip cannot be used). It&#8217;s also possible to use <i>cat</i>. In this case, no compression will be done. Make sure to update the <i>compressarg</i> option and the <i>tarfilesuffix</i> accordingly. The default is <i>gzip</i>. Can be left empty.</dd>
-<dt><code>&#8211;compressarg=string</code></dt>
+<dt><code>--compressarg=string</code></dt>
 <dd> Specifies the command line options given to the <i>compress</i> program. For <i>gzip</i>, that would be <i>&#8211;stdout &#8211;verbose &#8211;best</i>, for <i>lzma</i> or <i>bzip2</i> <i>&#8211;stdout &#8211;verbose -7</i> and for <i>cat</i>, it would be empty. The default is <i>&#8211;stdout &#8211;verbose &#8211;best</i>.</dd>
-<dt><code>&#8211;rsnap=string</code></dt>
+<dt><code>--rsnap=string</code></dt>
 <dd> Specifies the pathname for the <i>rsnap</i> program. The default is <i>rsnap</i>.</dd>
-<dt><code>&#8211;rsnaparg=string</code></dt>
+<dt><code>--rsnaparg=string</code></dt>
 <dd> Specifies the arguments for the <i>rsnap</i> program. The default is <i>7</i>, which causes it to keep the last 7 snapshot (useful when running <i>mylvmbackup</i> once per day).</dd>
-<dt><code>&#8211;rsnaprsyncarg=string</code></dt>
+<dt><code>--rsnaprsyncarg=string</code></dt>
 <dd> Specifies the arguments for the <i>rsync</i> process that is spawned by <i>rsnap</i>, e.g. <i>&#8211;exclude \*.o &#8211;bwlimit=8</i>. You don&#8217;t need to provide the double dashes usually required by <i>rsnap</i> to separate these arguments. Default value is the empty string.</dd>
-<dt><code>&#8211;rsync=string</code></dt>
+<dt><code>--rsync=string</code></dt>
 <dd> Specifies the pathname for the <i>rsync</i> program. The default is <i>rsync</i>.</dd>
-<dt><code>&#8211;rsyncarg=string</code></dt>
+<dt><code>--rsyncarg=string</code></dt>
 <dd> Specifies the arguments for the <i>rsync</i> program. The default is <i>-avWP</i>. You must ensure that the recursive option is included either implicitly by <i>-a</i>, or explicitly by using <i>-r</i>.</dd>
-<dt><code>&#8211;zbackup=string</code></dt>
+<dt><code>--zbackup=string</code></dt>
 <dd> Specifies the pathname for the <i>zbackup</i> program. The default is <i>zbackup</i>.</dd>
-<dt><code>&#8211;zbackuparg=string</code></dt>
+<dt><code>--zbackuparg=string</code></dt>
 <dd> Specifies the arguments for the <i>zbackup</i> program. The default is <i>&#8211;non-encrypted</i>. </dd>
 <p> You may use <i>&#8211;password-file /path/to/pass</i> to create an encrypted zbackup repository. The backup repository located in <i>backupdir</i> will be initialized automatically by running <i>zbackup init</i> before the first invocation.</p>
-<dt><code>&#8211;xfs</code></dt>
+<dt><code>--xfs</code></dt>
 <dd> Use the <i>nouuid</i> mount option to safely mount snapshot partitions that use the XFS file system.</dd>
-<dt><code>&#8211;log_method=string</code></dt>
+<dt><code>--log_method=string</code></dt>
 <dd> How to log output from this script. Valid options are <i>console</i>, <i>syslog</i> or <i>both</i>. The default value is <i>console</i>. Enabling the <i>syslog</i> option requires an installed <i>Sys::Syslog</i> Perl module.</dd>
-<dt><code>&#8211;syslog_socktype=string</code></dt>
+<dt><code>--syslog_socktype=string</code></dt>
 <dd> What type of socket to use for connecting to the syslog service. Valid options are <i>native</i>, <i>tcp</i> and <i>udp</i>. The default value is <i>native</i>.</dd>
-<dt><code>&#8211;syslog_facility=string</code></dt>
+<dt><code>--syslog_facility=string</code></dt>
 <dd> Define a particular syslog facility Default value is the empty string.</dd>
-<dt><code>&#8211;syslog_remotehost=string</code></dt>
+<dt><code>--syslog_remotehost=string</code></dt>
 <dd> Host name of a remote syslog server.</dd>
-<dt><code>&#8211;mail_report_on=string</code></dt>
+<dt><code>--mail_report_on=string</code></dt>
 <dd> Enable sending the logging output via email to a specified email address. </dd>
 <p> This option requires an installed <i>MIME::Lite</i> Perl module as well as a functional local sendmail (or alternative) facility. </p>
 <p> You should also review and adjust the <i>mail_from</i>, <i>mail_to</i> and <i>mail_subject</i> configuration options to match you requirements. </p>
 <p> Supported values are <i>never</i>, this disables the mail reporting completely. A value of <i>always</i> sends an email report for each invocation of <i>mylvmbackup</i>, <i>errors</i> only sends a report in case of an error condition. </p>
 <p> The default value is <i>never</i>.</p>
-<dt><code>&#8211;mail_from=string</code></dt>
+<dt><code>--mail_from=string</code></dt>
 <dd> The email address to be used in the <i>From:</i> header for email reports (requires the <i>mail_report</i> option to be set). The default value is <i>root [at] localhost</i>.</dd>
-<dt><code>&#8211;mail_to=string</code></dt>
+<dt><code>--mail_to=string</code></dt>
 <dd> The email address to be used to send email reports to (requires the <i>mail_report</i> option to be set). The default value is <i>root [at] localhost</i>.</dd>
-<dt><code>&#8211;mail_subject=string</code></dt>
+<dt><code>--mail_subject=string</code></dt>
 <dd> The text to be used in the <i>Subject:</i> header for email reports (requires the <i>mail_report</i> option to be set). The default value is &#8220;mylvmbackup report for localhost&#8221;.</dd>
-<dt><code>&#8211;snmp_report_on=string</code></dt>
+<dt><code>--snmp_report_on=string</code></dt>
 <dd> Enable sending SNMP traps to specified SNMP target hosts. </dd>
 <p> This option requires an installed <i>Net::SNMP</i> Perl module. </p>
 <p> You should also review and adjust the <i>snmp_base_oid</i>, <i>snmp_targets</i>, <i>snmp_community</i> <i>snmp_port</i> configuration options to match you requirements. </p>
 <p> Supported values are <i>never</i>, this disables sending SNMP traps completely. A value of <i>always</i> sends an SNMP trap for each invocation of <i>mylvmbackup</i>, <i>errors</i> only sends an SNMP trap in case of an error condition. </p>
 <p> The default value is <i>never</i>.</p>
-<dt><code>&#8211;snmp_base_oid=string</code></dt>
+<dt><code>--snmp_base_oid=string</code></dt>
 <dd> The SNMP object identifier (OID) in dotted notation. The default is <i>1.3.6.1.4.1.0.0</i>.</dd>
-<dt><code>&#8211;snmp_targets=string</code></dt>
+<dt><code>--snmp_targets=string</code></dt>
 <dd> A comma-separated list of host names or IP addresses to send SNMP traps to. The default is <i>localhost</i>.</dd>
-<dt><code>&#8211;snmp_community=string</code></dt>
+<dt><code>--snmp_community=string</code></dt>
 <dd> The SNMP community name. The default is <i>public</i>.</dd>
-<dt><code>&#8211;snmp_port=number</code></dt>
+<dt><code>--snmp_port=number</code></dt>
 <dd> The TCP port on the target host to send SNMP traps to. The default is <i>162</i>.</dd>
-<dt><code>&#8211;configfile=string</code></dt>
+<dt><code>--configfile=string</code></dt>
 <dd> Specify an alternative configuration file. The default is <i>/etc/mylvmbackup.conf</i>.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Displays a help message showing the available options.</dd></dl>
 <h2>FILES</h2>
 <dl>

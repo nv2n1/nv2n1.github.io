@@ -15,10 +15,8 @@ description: "bglpp – a Scheme Pretty Printer"
 <p> <code>bglpp</code> reads <i>sourcefile</i> one at a time and pretty print them. Normally <code>bglpp</code> output its result on the standard output device. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>
-</dt><dt><code>-o &lt;file&gt;</code></dt>
-<dd>
-</dd><dd> Output files to <i>file</i>. </dd>
+<dt><code>-o &lt;file&gt;</code></dt>
+<dd> Output files to <i>file</i>. </dd>
 <dt><code>-comment</code></dt>
 <dd> Don&#8217;t output any Scheme comments. </dd>
 <dt><code>-upper</code></dt>

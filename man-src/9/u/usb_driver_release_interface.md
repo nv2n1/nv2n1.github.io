@@ -13,8 +13,7 @@ description: "usb_driver_release_interface – unbind a driver from an interface
 <h2>Arguments</h2>
 <p><i>driver</i></p>
 <dl>
-<dd>
-</dd><dd>the driver to be unbound</dd></dl>
+<dd>the driver to be unbound</dd></dl>
 <p> <i>iface</i></p>
 <dl>
 <dd>the interface from which it will be unbound</dd></dl>

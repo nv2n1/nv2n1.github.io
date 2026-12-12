@@ -54,7 +54,7 @@ description: "tcdevices – Shorewall Traffic Shaping Devices file"
 <p> <code>OUT-BANDWIDTH</code> (out_bandwidth) &#8211; <i>bandwidth</i></p>
 <dl>
 <dd>The outgoing <i>bandwidth</i> of that interface. This is the maximum speed your connection can handle. It is also the speed you can refer as &quot;full&quot; if you define the tc classes in m[blue]<code>shorewall-tcclasses</code>m[][3](5). Outgoing traffic above this rate will be dropped.</dd></dl>
-<p> <code>OPTIONS</code> &#8211; {<code>&#8211;</code>|<code>{classify</code>|<code>htb|hfsc</code>|<code>linklayer</code>={<code>ethernet</code>|<code>atm</code>|<code>adsl</code>}|<code>tsize</code>=<i>tsize</i>|<code>mtu</code>=<i>mtu</i>|<code>mpu</code>=<i>mpu</i>|<code>overhead</code>=<i>overhead</i>} ,&#8230;}</p>
+<p> <code>OPTIONS</code> &#8211; {<code>--</code>|<code>{classify</code>|<code>htb|hfsc</code>|<code>linklayer</code>={<code>ethernet</code>|<code>atm</code>|<code>adsl</code>}|<code>tsize</code>=<i>tsize</i>|<code>mtu</code>=<i>mtu</i>|<code>mpu</code>=<i>mpu</i>|<code>overhead</code>=<i>overhead</i>} ,&#8230;}</p>
 <dl>
 <dd><code>classify</code> &#8212; When specified, Shorewall will not generate tc or Netfilter rules to classify traffic based on packet marks. You must do all classification using CLASSIFY rules in m[blue]<code>shorewall-mangle</code>m[][4](5). </dd>
 <p> <code>htb</code> &#8211; Use the Hierarchical Token Bucket queuing discipline. This is the default. </p>

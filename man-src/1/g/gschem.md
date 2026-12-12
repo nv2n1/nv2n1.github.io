@@ -40,11 +40,11 @@ description: "gschem – gEDA/gaf Schematic Capture"
 <h2>EXAMPLES</h2>
 <p> These examples assume that you have a schematic called stack_1.sch in the current directory </p>
 <p> To run <i>gschem</i> and then interact with the program: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>gschem </p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>gschem </p>
 <p> To run <i>gschem</i> in interactive mode but load a sample schematic: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>gschem adders_1.sch</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>gschem adders_1.sch</p>
 <p> To run <i>gschem</i> and load up all schematics in the current subdirectory: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>gschem *.sch</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>gschem *.sch</p>
 <h2>ENVIRONMENT</h2>
 <p> <i>gschem</i> respects the following environment variable: </p>
 <dl>

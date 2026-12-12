@@ -54,24 +54,21 @@ description: "virt-v2v-copy-to-local – Copy a remote guest to the local machin
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help.</dd>
 <dt><code>-ic</code> libvirtURI</dt>
 <dd> Specify a libvirt connection URI</dd>
-<dt><code>&#8211;password-file</code> file</dt>
+<dt><code>--password-file</code> file</dt>
 <dd> Instead of asking for password(s) interactively, pass the password through a file. Note the file should contain the whole password, <code>without any trailing newline</code>, and for security the file should have mode <tt>0600</tt> so that others cannot read it. </dd>
 <p> Currently this option does not have any effect on xen+ssh transfers, but that is a bug.</p>
 <dt><code>-q</code></dt>
-<dd>
-</dd><dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> This disables progress bars and other unnecessary output.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Enable verbose messages for debugging.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version number and exit.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/1-virt-v2v/">virt-v2v</a></i>(1), <i><a href="/docs/linux/man/1-virsh/">virsh</a></i>(1), <a rel="nofollow" href="http://libguestfs.org/,">http://libguestfs.org/,</a> <a rel="nofollow" href="https://libvirt.org/uri.html,">https://libvirt.org/uri.html,</a> <a rel="nofollow" href="https://libvirt.org/remote.html,">https://libvirt.org/remote.html,</a> <a rel="nofollow" href="https://libvirt.org/drvesx.html.">https://libvirt.org/drvesx.html.</a></p>

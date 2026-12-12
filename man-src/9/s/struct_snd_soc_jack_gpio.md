@@ -4,6 +4,7 @@ name: "struct_snd_soc_jack_gpio"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_snd_soc_jack_gpio/"
+description: "struct_snd_soc_jack_gpio - Describes a gpio pin for jack detection"
 ---
 
 struct_snd_soc_jack_gpio - Describes a gpio pin for jack detection

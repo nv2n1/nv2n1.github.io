@@ -24,7 +24,7 @@ description: "upldif – Barry Project's LDIF contact uploader"
 <p> Note! If this option is specified, all existing contacts on your Blackberry will be deleted and replaced with the LDIF contacts.</p>
 <dt><code>-v</code></dt>
 <dd> Dump verbose protocol data during operation.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options. </dd>
 </dl>
 <h2>RETURN STATUS</h2>

@@ -45,7 +45,6 @@ Operator operator+(const Operator &amp;, const Operator &amp;);
 </code></pre>
 <p> <code>Warning</code></p>
 <dl>
-<dt>
-</dt><dd> The differential operator must be linear for this evolver to work.</dd></dl>
+<dd> The differential operator must be linear for this evolver to work.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for QuantLib from the source code. </p>

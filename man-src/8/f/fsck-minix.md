@@ -40,31 +40,31 @@ description: "fsck.minix – check consistency of Minix filesystem"
 <h2>Warning</h2>
 <p><code>fsck.minix</code> should <code>not</code> be used on a mounted filesystem. Using <code>fsck.minix</code> on a mounted filesystem is very dangerous, due to the possibility that deleted files are still in use, and can seriously damage a perfectly good filesystem! If you absolutely have to run <code>fsck.minix</code> on a mounted filesystem, such as the root filesystem, make sure nothing is writing to the disk, and that no files are &quot;zombies&quot; waiting for deletion.</p>
 <h2>Options</h2>
-<p><code>-l</code>, <code>&#8211;list</code></p>
+<p><code>-l</code>, <code>--list</code></p>
 </dd><dl>
 <dd>List all filenames.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;repair</code></p>
+<p> <code>-r</code>, <code>--repair</code></p>
 <dl>
 <dd>Perform interactive repairs.</dd></dl>
-<p> <code>-a</code>, <code>&#8211;auto</code></p>
+<p> <code>-a</code>, <code>--auto</code></p>
 <dl>
-<dd>Perform automatic repairs. This option implies <code>&#8211;repair</code> and serves to answer all of the questions asked with the default. Note that this can be extremely dangerous in the case of extensive filesystem damage.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;verbose</code></p>
+<dd>Perform automatic repairs. This option implies <code>--repair</code> and serves to answer all of the questions asked with the default. Note that this can be extremely dangerous in the case of extensive filesystem damage.</dd></dl>
+<p> <code>-v</code>, <code>--verbose</code></p>
 <dl>
 <dd>Be verbose.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;super</code></p>
+<p> <code>-s</code>, <code>--super</code></p>
 <dl>
 <dd>Output super-block information.</dd></dl>
-<p> <code>-m</code>, <code>&#8211;uncleared</code></p>
+<p> <code>-m</code>, <code>--uncleared</code></p>
 <dl>
 <dd>Activate MINIX-like &quot;mode not cleared&quot; warnings.</dd></dl>
-<p> <code>-f</code>, <code>&#8211;force</code></p>
+<p> <code>-f</code>, <code>--force</code></p>
 <dl>
 <dd>Force a filesystem check even if the filesystem was marked as valid. Marking is done by the kernel when the filesystem is unmounted.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
 <dd>Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help text and exit.</dd></dl>
 <h2>Diagnostics</h2>

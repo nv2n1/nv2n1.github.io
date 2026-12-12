@@ -13,8 +13,7 @@ description: "panic_nand_wait_ready – [GENERIC] Wait for the ready pin after c
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>timeo</i></p>
 <dl>
 <dd>Timeout</dd></dl>

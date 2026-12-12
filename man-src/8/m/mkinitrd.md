@@ -16,28 +16,28 @@ description: "mkinitrd – is a compat wrapper, which calls dracut to generate a
 <dd> <code>Important</code> <br/>
  If a more fine grained control over the resulting image is needed, &quot;dracut&quot; should be called directly. </dd>
 <h2>Options</h2>
-<p><code>&#8211;version</code></p>
+<p><code>--version</code></p>
 <dl>
 <dd>print info about the version</dd></dl>
-<p> <code>-v, &#8211;verbose</code></p>
+<p> <code>-v, --verbose</code></p>
 <dl>
 <dd>increase verbosity level</dd></dl>
-<p> <code>-f, &#8211;force</code></p>
+<p> <code>-f, --force</code></p>
 <dl>
 <dd>overwrite existing initramfs file.</dd></dl>
-<p> <code>*&#8211;image-version</code></p>
+<p> <code>*--image-version</code></p>
 <dl>
 <dd>append the kernel version to the target image &lt;initrd-image&gt;-&lt;kernel-version&gt;.</dd></dl>
-<p> <code>&#8211;with=&lt;module&gt;</code></p>
+<p> <code>--with=&lt;module&gt;</code></p>
 <dl>
 <dd>add the kernel module &lt;module&gt; to the initramfs.</dd></dl>
-<p> <code>&#8211;preload=&lt;module&gt;</code></p>
+<p> <code>--preload=&lt;module&gt;</code></p>
 <dl>
 <dd>preload the kernel module &lt;module&gt; in the initramfs before any other kernel modules are loaded. This can be used to ensure a certain device naming, which should in theory be avoided and the use of symbolic links in /dev is encouraged.</dd></dl>
-<p> <code>&#8211;nocompress</code></p>
+<p> <code>--nocompress</code></p>
 <dl>
 <dd>do not compress the resulting image.</dd></dl>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
 <dd>print a help message and exit.</dd></dl>
 <h2>Availability</h2>

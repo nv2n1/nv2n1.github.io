@@ -23,32 +23,27 @@ description: "opaxlattopology_cust"
 <dt>-v <i>level</i></dt>
 <dd>Verbose level. Range = 0 &#8211; 8, default = 2. </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0 No output. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>1 Progress output. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>2 Reserved. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>4 Time stamps. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>8 Reserved. </dd>
 </dl>
 </dl>

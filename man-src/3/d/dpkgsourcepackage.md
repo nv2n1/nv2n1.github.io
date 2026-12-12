@@ -4,6 +4,7 @@ name: "dpkgsourcepackage"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgsourcepackage/"
+description: "Dpkg::Source::Package - manipulate Debian source packages"
 ---
 
 Dpkg::Source::Package - manipulate Debian source packages 
@@ -18,14 +19,14 @@ Dpkg::Source::Package - manipulate Debian source packages
 </dd><dt>$p = Dpkg::Source::Package-&gt;new(filename =&gt; $dscfile, options =&gt; {})
 </dt><dd>Creates a new object corresponding to the source package described by the file <tt>$dscfile</tt>. 
  The options hash supports the following options:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>skip_debianization
+</dd><dl COMPACT><dl COMPACT><dt>skip_debianization
 </dt><dd>If set to 1, do not apply Debian changes on the extracted source package.
 </dd><dt>skip_patches
 </dt><dd>If set to 1, do not apply Debian-specific patches. This options is specific for source packages using format ``2.0'' and ``3.0 (quilt)''.
 </dd><dt>require_valid_signature
 </dt><dd>If set to 1, the <i>check_signature()</i> method will be stricter and will error out if the signature can't be verified.
 </dd><dt>copy_orig_tarballs
-</dt><dd>If set to 1, the extraction will copy the upstream tarballs next the target directory. This is useful if you want to be able to rebuild the source package after its extraction.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt>$p-&gt;<i>get_filename()</i>
+</dt><dd>If set to 1, the extraction will copy the upstream tarballs next the target directory. This is useful if you want to be able to rebuild the source package after its extraction.</dd></dl></dl><dl COMPACT></dl><dt>$p-&gt;<i>get_filename()</i>
 </dt><dd>Returns the filename of the DSC file.
 </dd><dt>$p-&gt;<i>get_files()</i>
 </dt><dd>Returns the list of files referenced by the source package. The filenames usually do not have any path information.

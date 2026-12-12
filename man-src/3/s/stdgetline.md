@@ -4,6 +4,7 @@ name: "stdgetline"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdgetline/"
+description: "std::getline - std::getline"
 ---
 
 std::getline - std::getline
@@ -75,13 +76,13 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;What is your name? John Q. Public 
-&nbsp;<wbr>&nbsp;Hello John Q. Public, nice to meet you. 
+&nbsp;&nbsp;What is your name? John Q. Public 
+&nbsp;&nbsp;Hello John Q. Public, nice to meet you. 
 
  
-&nbsp;<wbr>&nbsp;The sum is 28
+&nbsp;&nbsp;The sum is 28
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;extracts characters until the given character is found 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;extracts characters until the given character is found 
 getline <i>(public member function of std::basic_istream&lt;CharT,Traits&gt;)</i> 

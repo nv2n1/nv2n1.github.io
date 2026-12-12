@@ -125,7 +125,7 @@ description: "netcdf – Unidata's Network Common Data Form (netCDF) library int
 <dd>Create an opaque type.</dd>
 <dt> <code>int nc_inq_opaque(int </code><i>ncid</i>, nc_type <i>xtype</i>, char <i>name</i>[], size_t* <i>sizep</i>) </dt>
 <dd>Learn about opaque type.</dd>
-<dt></dt></dl>
+</dl>
 <h2>Groups</h2>
 <dd>Users may organize data into hierarchical groups in netCDF-4/HDF5 files (unless <code>NC_CLASSIC_MODEL</code> was used when creating the file).</dd>
 <dl>
@@ -201,8 +201,7 @@ description: "netcdf – Unidata's Network Common Data Form (netCDF) library int
 <dd>Set endianness of variable.</dd>
 <dt> <code>int nc_inq_var_endian(int </code><i>ncid</i>, int <i>varid</i>, int* <i>endianp</i>) </dt>
 <dd>Learn the endianness of a variable.</dd>
-<dt>
-</dt></dl>
+</dl>
 <h2>Writing And Reading Whole Variables</h2>
 <dl>
 <dt> <code>int nc_put_var_text(int </code><i>ncid</i>, int <i>varid</i>, const char <i>out</i>[])</dt>
@@ -449,7 +448,7 @@ description: "netcdf – Unidata's Network Common Data Form (netCDF) library int
 <dt> <code>int nc_setfill(int </code><i>ncid</i>, int <i>fillmode</i>, int* <i>old_fillemode</i>) </dt>
 <p> (Corresponds to <code>ncsetfill()</code> in version 2) </p>
 <dd>Determines whether or not variable prefilling will be done (see above). The netCDF dataset shall be writable. <i>fillmode</i> is either <code>NC_FILL</code> to enable prefilling (the default) or <code>NC_NOFILL</code> to disable prefilling. This function returns the previous setting in <i>old_fillmode</i>. </dd>
-<dt></dt></dl>
+</dl>
 <h2>Mpp Function Descriptions</h2>
 <dd>Additional functions for use on SGI/Cray MPP machines (_CRAYMPP). These are used to set and inquire which PE is the base for MPP for a particular netCDF. These are only relevant when using the SGI/Cray &#8220;global&#8221; Flexible File I/O layer and desire to have only a subset of PEs to open the specific netCDF file. For technical reasons, these functions are available on all platforms. On a platform other than SGI/Cray MPP, it is as if only processor available were processor 0. </dd>
 <p> To use this feature, you need to specify a communicator group and call <code>glio_group_mpi()</code> or <code>glio_group_shmem()</code> prior to the netCDF <code>nc_open()</code> and <code>nc_create()</code> calls.</p>

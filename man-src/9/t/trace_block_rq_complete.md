@@ -13,8 +13,7 @@ description: "trace_block_rq_complete – block IO operation completed by device
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>queue containing the block operation request</dd></dl>
+<dd>queue containing the block operation request</dd></dl>
 <p> <i>rq</i></p>
 <dl>
 <dd>block operations request</dd></dl>

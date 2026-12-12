@@ -18,7 +18,7 @@ description: "RSA functions –"
 <p> int <code>RSA_set_app_data</code> (RSA *rsa, void *arg) </p>
 <p> void * <code>RSA_get_app_data</code> (const RSA *rsa) </p>
 <h2>Detailed Description</h2>
-<p>See the <code>RSA &#8211; public-key cryptography</code> for description and examples.</p>
+<p>See the <code>RSA -- public-key cryptography</code> for description and examples.</p>
 <h2>Function Documentation</h2>
 <h3>void RSA_free (RSA *rsa)</h3>
 <p>Free an allocation RSA object. </p>

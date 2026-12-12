@@ -5,6 +5,7 @@ name: "perlsource"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlsource/"
+description: "perlsource - A guide to the Perl source tree"
 ---
 
 perlsource - A guide to the Perl source tree 

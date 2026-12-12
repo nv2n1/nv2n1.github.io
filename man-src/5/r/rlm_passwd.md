@@ -13,7 +13,7 @@ description: "rlm_passwd – FreeRADIUS Module"
 <dl>
 <dt>filename</dt>
 <dd>The path to the file.</dd>
-<dt>delimiter&nbsp;<wbr>=&nbsp;<wbr>:</dt>
+<dt>delimiter&nbsp;=&nbsp;:</dt>
 <dd>The character to use as a delimiter between fields. The default is &quot;:&quot;</dd>
 <dt>hash_size</dt>
 <dd>The size of the hashtable. If 0, then the passwords are not cached and the passwd file is parsed for every request. We do not recommend such a configuration. A larger hash_size means less probability of collision and faster search in hashtable. Having a hash_size in the range of 30-100% of the number of passwd file records is reasonable.</dd>

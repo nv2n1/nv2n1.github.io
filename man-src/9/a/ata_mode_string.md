@@ -13,8 +13,7 @@ description: "ata_mode_string – convert xfer_mask to string"
 <h2>Arguments</h2>
 <p><i>xfer_mask</i></p>
 <dl>
-<dd>
-</dd><dd>mask of bits supported; only highest bit counts.</dd></dl>
+<dd>mask of bits supported; only highest bit counts.</dd></dl>
 <h2>Description</h2>
 <p>Determine string which represents the highest speed (highest bit in <i>modemask</i>). </p>
 <p> LOCKING: None.</p>

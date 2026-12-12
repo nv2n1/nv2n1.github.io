@@ -10,12 +10,11 @@ description: "memcmp – Compare two areas of memory"
 <p>memcmp &#8211; Compare two areas of memory</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>__visible int memcmp(const void&nbsp;<wbr>*&nbsp;<wbr></code><i>cs</i><code>, const void&nbsp;<wbr>*&nbsp;<wbr></code><i>ct</i><code>, size_t&nbsp;<wbr></code><i>count</i><code>);</code></dt></dl>
+<dt> <code>__visible int memcmp(const void&nbsp;*&nbsp;</code><i>cs</i><code>, const void&nbsp;*&nbsp;</code><i>ct</i><code>, size_t&nbsp;</code><i>count</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>cs</i></p>
 <dl>
-<dd>
-</dd><dd>One area of memory</dd></dl>
+<dd>One area of memory</dd></dl>
 <p> <i>ct</i></p>
 <dl>
 <dd>Another area of memory</dd></dl>

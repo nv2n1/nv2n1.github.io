@@ -10,7 +10,7 @@ description: "mha-dbrecover – rebuild a MHonArc archive database"
 
 <p> mha-dbrecover &#8211; rebuild a MHonArc archive database </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mha-dbrecover</code>&nbsp;<wbr>[<i>options</i>]</p>
+<p> <code>mha-dbrecover</code>&nbsp;[<i>options</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>mha-dbrecover</code> is a utility program that is part of the <code>MHonArc</code> software package. The program allows can be used to rebuild a <code>MHonArc</code> archive database from the HTML message files. This allows database recovery if the database gets corrupted or accidentally deleted. </p>
 <p> The documentation for <code>MHonArc</code> is distributed in HTML format. Due to its size and organization, it is not suited for manpage format. Consult your system administrator for where the documentation has been installed, or see &#8220;AVAILABILITY&#8221; on where you can access the documentation on the web.</p>

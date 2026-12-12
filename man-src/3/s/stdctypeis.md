@@ -31,5 +31,5 @@ vec &#8211; pointer to the first element of the array of masks to fill</p>
 &nbsp;Reason: no example </p>
 <h2>See also</h2>
 <p>do_is classifies a character or a character sequence<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::ctype&lt;CharT&gt;)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::ctype&lt;CharT&gt;)</i><br/>
 <code>[virtual]</code> </p>

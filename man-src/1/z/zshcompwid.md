@@ -13,8 +13,7 @@ description: "zshcompwid – zsh completion widgets"
 <p> The shell&#8217;s programmable completion mechanism can be manipulated in two ways; here the low-level features supporting the newer, function-based mechanism are defined. A complete set of shell functions based on these features is described in <i><a href="/docs/linux/man/1-zshcompsys/">zshcompsys</a></i>(1), and users with no interest in adding to that system (or, potentially, writing their own &#8212; see dictionary entry for `hubris&#8217;) should skip the current section. The older system based on the <code>compctl</code> builtin command is described in <i><a href="/docs/linux/man/1-zshcompctl/">zshcompctl</a></i>(1). </p>
 <p> Completion widgets are defined by the <code>-C</code> option to the <code>zle</code> builtin command provided by the <code>zsh/zle</code> module (see <i><a href="/docs/linux/man/1-zshzle/">zshzle</a></i>(1)). For example, </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zle -C complete expand-or-complete completer</code>
 </pre>
@@ -26,14 +25,12 @@ description: "zshcompwid – zsh completion widgets"
 <p> The parameters <code>ZLE_REMOVE_SUFFIX_CHARS</code> and <code>ZLE_SPACE_SUFFIX_CHARS</code> are used by the completion mechanism, but are not special. See <i>Parameters Used By The Shell</i> in <i><a href="/docs/linux/man/1-zshparam/">zshparam</a></i>(1). </p>
 <p> Inside completion widgets, and any functions called from them, some parameters have special meaning; outside these functions they are not special to the shell in any way. These parameters are used to pass information between the completion code and the completion widget. Some of the builtin commands and the condition codes use or change the current values of these parameters. Any existing values will be hidden during execution of completion widgets; except for <code>compstate</code>, the parameters are reset on each function exit (including nested function calls from within the completion widget) to the values they had when the function was entered. </p>
 <dl>
-<dt>
-</dt><dd> <code>CURRENT</code> This is the number of the current word, i.e. the word the cursor is currently on in the <code>words</code> array. Note that this value is only correct if the <code>ksharrays</code> option is not set.</dd>
+<dd> <code>CURRENT</code> This is the number of the current word, i.e. the word the cursor is currently on in the <code>words</code> array. Note that this value is only correct if the <code>ksharrays</code> option is not set.</dd>
 <dt><code>IPREFIX</code></dt>
 <dd> Initially this will be set to the empty string. This parameter functions like <code>PREFIX</code>; it contains a string which precedes the one in <code>PREFIX</code> and is not considered part of the list of matches. Typically, a string is transferred from the beginning of <code>PREFIX</code> to the end of <code>IPREFIX</code>, for example:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 IPREFIX = ${PREFIX % %\= *} =
     PREFIX = $
@@ -57,14 +54,12 @@ IPREFIX = ${PREFIX % %\= *} =
 <dd> This is an associative array with various keys and values that the completion code uses to exchange information with the completion widget. The keys are:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>all_quotes</code> The <code>-q</code> option of the <code>compset</code> builtin command (see below) allows a quoted string to be broken into separate words; if the cursor is on one of those words, that word will be completed, possibly invoking `<code>compset -q</code>&#8216; recursively. With this key it is possible to test the types of quoted strings which are currently broken into parts in this fashion. Its value contains one character for each quoting level. The characters are a single quote or a double quote for strings quoted with these characters, a dollars sign for strings quoted with <code>$&#8217;</code><i>&#8230;</i><code>&#8216;</code> and a backslash for strings not starting with a quote character. The first character in the value always corresponds to the innermost quoting level.</dd>
+<dd> <code>all_quotes</code> The <code>-q</code> option of the <code>compset</code> builtin command (see below) allows a quoted string to be broken into separate words; if the cursor is on one of those words, that word will be completed, possibly invoking `<code>compset -q</code>&#8216; recursively. With this key it is possible to test the types of quoted strings which are currently broken into parts in this fashion. Its value contains one character for each quoting level. The characters are a single quote or a double quote for strings quoted with these characters, a dollars sign for strings quoted with <code>$&#8217;</code><i>&#8230;</i><code>&#8216;</code> and a backslash for strings not starting with a quote character. The first character in the value always corresponds to the innermost quoting level.</dd>
 <dt><code>context</code></dt>
 <dd> This will be set by the completion code to the overall context in which completion is attempted. Possible values are:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>array_value</code> when completing inside the value of an array parameter assignment; in this case the <code>words</code> array contains the words inside the parentheses.</dd>
+<dd> <code>array_value</code> when completing inside the value of an array parameter assignment; in this case the <code>words</code> array contains the words inside the parentheses.</dd>
 <dt><code>brace_parameter</code></dt>
 <dd> when completing the name of a parameter in a parameter expansion beginning with <code>${</code>. This context will also be set when completing parameter flags following <code>${(</code>; the full command line argument is presented and the handler must test the value to be completed to ascertain that this is the case.</dd>
 <dt><code>assign_parameter</code></dt>
@@ -87,8 +82,7 @@ IPREFIX = ${PREFIX % %\= *} =
 <dt><code>exact</code></dt>
 <dd> Controls the behaviour when the <code>REC_EXACT</code> option is set. It will be set to <code>accept</code> if an exact match would be accepted, and will be unset otherwise.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If it was set when at least one match equal to the string on the line was generated, the match is accepted.</dd></dl>
 <dt><code>exact_string</code></dt>
 <dd> The string of an exact match if one was found, otherwise unset.</dd>
@@ -97,8 +91,7 @@ IPREFIX = ${PREFIX % %\= *} =
 <dt><code>insert</code></dt>
 <dd> This controls the manner in which a match is inserted into the command line. On entry to the widget function, if it is unset the command line is not to be changed; if set to <code>unambiguous</code>, any prefix common to all matches is to be inserted; if set to <code>automenu-unambiguous</code>, the common prefix is to be inserted and the next invocation of the completion code may start menu completion (due to the <code>AUTO_MENU</code> option being set); if set to <code>menu</code> or <code>automenu</code> menu completion will be started for the matches currently generated (in the latter case this will happen because the <code>AUTO_MENU</code> is set). The value may also contain the string `<code>tab</code>&#8216; when the completion code would normally not really do completion, but only insert the TAB character.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> On exit it may be set to any of the values above (where setting it to the empty string is the same as unsetting it), or to a number, in which case the match whose number is given will be inserted into the command line. Negative numbers count backward from the last match (with `<code>-1</code>&#8216; selecting the last match) and out-of-range values are wrapped around, so that a value of zero selects the last match and a value one more than the maximum selects the first. Unless the value of this key ends in a space, the match is inserted as in a menu completion, i.e. without automatically appending a space. </p>
 <p> Both <code>menu</code> and <code>automenu</code> may also specify the number of the match to insert, given after a colon. For example, `<code>menu:2</code>&#8216; says to start menu completion, beginning with the second match. </p>
 <p> Note that a value containing the substring `<code>tab</code>&#8216; makes the matches generated be ignored and only the TAB be inserted. </p>
@@ -110,8 +103,7 @@ IPREFIX = ${PREFIX % %\= *} =
 <dt><code>list</code></dt>
 <dd> This controls whether or how the list of matches will be displayed. If it is unset or empty they will never be listed; if its value begins with <code>list</code>, they will always be listed; if it begins with <code>autolist</code> or <code>ambiguous</code>, they will be listed when the <code>AUTO_LIST</code> or <code>LIST_AMBIGUOUS</code> options respectively would normally cause them to be.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the substring <code>force</code> appears in the value, this makes the list be shown even if there is only one match. Normally, the list would be shown only if there are at least two matches. </p>
 <p> The value contains the substring <code>packed</code> if the <code>LIST_PACKED</code> option is set. If this substring is given for all matches added to a group, this group will show the <code>LIST_PACKED</code> behavior. The same is done for the <code>LIST_ROWS_FIRST</code> option with the substring <code>rows</code>. </p>
 <p> Finally, if the value contains the string <code>explanations</code>, only the explanation strings, if any, will be listed and if it contains <code>messages</code>, only the messages (added with the <code>-x</code> option of <code>compadd</code>) will be listed. If it contains both <code>explanations</code> and <code>messages</code> both kinds of explanation strings will be listed. It will be set appropriately on entry to a completion widget and may be changed there.</dd></dl>
@@ -124,14 +116,12 @@ IPREFIX = ${PREFIX % %\= *} =
 <dt><code>old_insert</code></dt>
 <dd> On entry to the widget this will be set to the number of the match of an old list of completions that is currently inserted into the command line. If no match has been inserted, this is unset.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> As with <code>old_list</code>, the value of this key will only be used if it is the string <code>keep</code>. If it was set to this value by the widget and there was an old match inserted into the command line, this match will be kept and if the value of the <code>insert</code> key specifies that another match should be inserted, this will be inserted after the old one.</dd></dl>
 <dt><code>old_list</code></dt>
 <dd> This is set to <code>yes</code> if there is still a valid list of completions from a previous completion at the time the widget is invoked. This will usually be the case if and only if the previous editing operation was a completion widget or one of the builtin completion functions. If there is a valid list and it is also currently shown on the screen, the value of this key is <code>shown</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> After the widget has exited the value of this key is only used if it was set to <code>keep</code>. In this case the completion code will continue to use this old list. If the widget generated new matches, they will not be used.</dd></dl>
 <dt><code>parameter</code></dt>
 <dd> The name of the parameter when completing in a subscript or in the value of a parameter assignment.</dd>
@@ -140,8 +130,7 @@ IPREFIX = ${PREFIX % %\= *} =
 <dt><code>pattern_match</code></dt>
 <dd> Locally controls the behaviour given by the <code>GLOB_COMPLETE</code> option. Initially it is set to `<code>*</code>&#8216; if and only if the option is set. The completion widget may set it to this value, to an empty string (which has the same effect as unsetting it), or to any other non-empty string. If it is non-empty, unquoted metacharacters on the command line will be treated as patterns; if it is `<code>*</code>&#8216;, then additionally a wildcard `<code>*</code>&#8216; is assumed at the cursor position; if it is empty or unset, metacharacters will be treated literally.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that the matcher specifications given to the <code>compadd</code> builtin command are not used if this is set to a non-empty string.</dd></dl>
 <dt><code>quote</code></dt>
 <dd> When completing inside quotes, this contains the quotation character (i.e. either a single quote, a double quote, or a backtick). Otherwise it is unset.</dd>
@@ -154,8 +143,7 @@ IPREFIX = ${PREFIX % %\= *} =
 <dt><code>to_end</code></dt>
 <dd> Specifies the occasions on which the cursor is moved to the end of a string when a match is inserted. On entry to a widget function, it may be <code>single</code> if this will happen when a single unambiguous match was inserted or <code>match</code> if it will happen any time a match is inserted (for example, by menu completion; this is likely to be the effect of the <code>ALWAYS_TO_END</code> option).</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> On exit, it may be set to <code>single</code> as above. It may also be set to <code>always</code>, or to the empty string or unset; in those cases the cursor will be moved to the end of the string always or never respectively. Any other string is treated as <code>match</code>.</dd></dl>
 <dt><code>unambiguous</code></dt>
 <dd> This key is read-only and will always be set to the common (unambiguous) prefix the completion code has generated for all matches added so far.</dd>
@@ -170,36 +158,23 @@ IPREFIX = ${PREFIX % %\= *} =
 <dd> This array contains the words present on the command line currently being edited.</dd></dl>
 <h2>COMPLETION BUILTIN COMMANDS</h2>
 <dl>
-<dt>
-</dt><dd> <code>compadd </code>[ <code>-akqQfenUl12C</code> ] [ <code>-F</code> <i>array</i> ]</dd>
-<dt>
-</dt><dd> [<code>-P</code> <i>prefix</i> ] [ <code>-S</code> <i>suffix</i> ]</dd>
-<dt>
-</dt><dd> [<code>-p</code> <i>hidden-prefix</i> ] [ <code>-s</code> <i>hidden-suffix</i> ]</dd>
-<dt>
-</dt><dd> [<code>-i</code> <i>ignored-prefix</i> ] [ <code>-I</code> <i>ignored-suffix</i> ]</dd>
-<dt>
-</dt><dd> [<code>-W</code> <i>file-prefix</i> ] [ <code>-d</code> <i>array</i> ]</dd>
-<dt>
-</dt><dd> [<code>-J</code> <i>group-name</i> ] [ <code>-X</code> <i>explanation</i> ] [ <code>-x</code> <i>message</i> ]</dd>
-<dt>
-</dt><dd> [<code>-V</code> <i>group-name</i> ] [ <code>-o</code> [ <i>order</i> ] ]</dd>
-<dt>
-</dt><dd> [<code>-r</code> <i>remove-chars</i> ] [ <code>-R</code> <i>remove-func</i> ]</dd>
-<dt>
-</dt><dd> [<code>-D</code> <i>array</i> ] [ <code>-O</code> <i>array</i> ] [ <code>-A</code> <i>array</i> ]</dd>
-<dt>
-</dt><dd> [<code>-E</code> <i>number</i> ]</dd>
-<dt>
-</dt><dd> [<code>-M</code> <i>match-spec</i> ] [ <code>&#8211;</code><code>&#8211;</code> ] [ <i>words</i> &#8230; ]</dd>
+<dd> <code>compadd </code>[ <code>-akqQfenUl12C</code> ] [ <code>-F</code> <i>array</i> ]</dd>
+<dd> [<code>-P</code> <i>prefix</i> ] [ <code>-S</code> <i>suffix</i> ]</dd>
+<dd> [<code>-p</code> <i>hidden-prefix</i> ] [ <code>-s</code> <i>hidden-suffix</i> ]</dd>
+<dd> [<code>-i</code> <i>ignored-prefix</i> ] [ <code>-I</code> <i>ignored-suffix</i> ]</dd>
+<dd> [<code>-W</code> <i>file-prefix</i> ] [ <code>-d</code> <i>array</i> ]</dd>
+<dd> [<code>-J</code> <i>group-name</i> ] [ <code>-X</code> <i>explanation</i> ] [ <code>-x</code> <i>message</i> ]</dd>
+<dd> [<code>-V</code> <i>group-name</i> ] [ <code>-o</code> [ <i>order</i> ] ]</dd>
+<dd> [<code>-r</code> <i>remove-chars</i> ] [ <code>-R</code> <i>remove-func</i> ]</dd>
+<dd> [<code>-D</code> <i>array</i> ] [ <code>-O</code> <i>array</i> ] [ <code>-A</code> <i>array</i> ]</dd>
+<dd> [<code>-E</code> <i>number</i> ]</dd>
+<dd> [<code>-M</code> <i>match-spec</i> ] [ <code>--</code><code>--</code> ] [ <i>words</i> &#8230; ]</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This builtin command can be used to add matches directly and control all the information the completion code stores with each possible match. The return status is zero if at least one match was added and non-zero if no matches were added. </p>
 <p> The completion code breaks the string to complete into seven fields in the order: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>&lt;ipre&gt;&lt;apre&gt;&lt;hpre&gt;&lt;word&gt;&lt;hsuf&gt;&lt;asuf&gt;&lt;isuf&gt;</i>
 </pre>
@@ -207,8 +182,7 @@ IPREFIX = ${PREFIX % %\= *} =
 <p> The first field is an ignored prefix taken from the command line, the contents of the <code>IPREFIX</code> parameter plus the string given with the <code>-i</code> option. With the <code>-U</code> option, only the string from the <code>-i</code> option is used. The field <i>&lt;apre&gt;</i> is an optional prefix string given with the <code>-P</code> option. The <i>&lt;hpre&gt;</i> field is a string that is considered part of the match but that should not be shown when listing completions, given with the <code>-p</code> option; for example, functions that do filename generation might specify a common path prefix this way. <i>&lt;word&gt;</i> is the part of the match that should appear in the list of completions, i.e. one of the <i>words</i> given at the end of the <code>compadd</code> command line. The suffixes <i>&lt;hsuf&gt;</i>, <i>&lt;asuf&gt;</i> and <i>&lt;isuf&gt;</i> correspond to the prefixes <i>&lt;hpre&gt;</i>, <i>&lt;apre&gt;</i> and <i>&lt;ipre&gt;</i> and are given by the options <code>-s</code>, <code>-S</code> and <code>-I</code>, respectively. </p>
 <p> The supported flags are: </p>
 <dl>
-<dt>
-</dt><dd> <code>-P</code> <i>prefix</i> This gives a string to be inserted before the given <i>words</i>. The string given is not considered as part of the match and any shell metacharacters in it will not be quoted when the string is inserted.</dd>
+<dd> <code>-P</code> <i>prefix</i> This gives a string to be inserted before the given <i>words</i>. The string given is not considered as part of the match and any shell metacharacters in it will not be quoted when the string is inserted.</dd>
 <dt><code>-S</code> <i>suffix</i></dt>
 <dd> Like <code>-P</code>, but gives a string to be inserted after the match.</dd>
 <dt><code>-p</code> <i>hidden-prefix</i></dt>
@@ -226,8 +200,7 @@ IPREFIX = ${PREFIX % %\= *} =
 <dt><code>-d</code> <i>array</i></dt>
 <dd> This adds per-match display strings. The <i>array</i> should contain one element per <i>word</i> given. The completion code will then display the first element instead of the first <i>word</i>, and so on. The <i>array</i> may be given as the name of an array parameter or directly as a space-separated list of words in parentheses.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If there are fewer display strings than <i>words</i>, the leftover <i>words</i> will be displayed unchanged and if there are more display strings than <i>words</i>, the leftover display strings will be silently ignored.</dd></dl>
 <dt><code>-l</code></dt>
 <dd> This option only has an effect if used together with the <code>-d</code> option. If it is given, the display strings are listed one per line, not arrayed in columns.</dd>
@@ -235,8 +208,7 @@ IPREFIX = ${PREFIX % %\= *} =
 <dd> This controls the order in which matches are sorted. <i>order</i> is a comma-separated list comprising the following possible values. These values can be abbreviated to their initial two or three characters. Note that the order forms part of the group name space so matches with different orderings will not be in the same group.</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>match</code> If given, the order of the output is determined by the match strings; otherwise it is determined by the display strings (i.e. the strings given by the <code>-d</code> option). This is the default if `<code>-o</code>&#8216; is specified but the <i>order</i> argument is omitted.</dd>
+<dd> <code>match</code> If given, the order of the output is determined by the match strings; otherwise it is determined by the display strings (i.e. the strings given by the <code>-d</code> option). This is the default if `<code>-o</code>&#8216; is specified but the <i>order</i> argument is omitted.</dd>
 <dt><code>nosort</code></dt>
 <dd> This specifies that the matches are pre-sorted and their order should be preserved. This value only makes sense alone and cannot be combined with any others.</dd>
 <dt><code>numeric</code></dt>
@@ -255,8 +227,7 @@ IPREFIX = ${PREFIX % %\= *} =
 <dt><code>-X</code> <i>explanation</i></dt>
 <dd> The <i>explanation</i> string will be printed with the list of matches, above the group currently selected.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Within the <i>explanation</i>, the following sequences may be used to specify output attributes as described in the section EXPANSION OF PROMPT SEQUENCES in <i><a href="/docs/linux/man/1-zshmisc/">zshmisc</a></i>(1): `<code>%B</code>&#8216;, `<code>%S</code>&#8216;, `<code>%U</code>&#8216;, `<code>%F</code>&#8216;, `<code>%K</code>&#8216; and their lower case counterparts, as well as `<code>%{</code>&#8230;<code>%}</code>&#8216;. `<code>%F</code>&#8216;, `<code>%K</code>&#8216; and `<code>%{</code>&#8230;<code>%}</code>&#8216; take arguments in the same form as prompt expansion. (Note that the sequence `<code>%G</code>&#8216; is not available; an argument to `<code>%{</code>&#8216; should be used instead.) The sequence `<code>%%</code>&#8216; produces a literal `<code>%</code>&#8216;. </p>
 <p> These sequences are most often employed by users when customising the <code>format</code> style (see <i><a href="/docs/linux/man/1-zshcompsys/">zshcompsys</a></i>(1)), but they must also be taken into account when writing completion functions, as passing descriptions with unescaped `<code>%</code>&#8216; characters to utility functions such as <code>_arguments</code> and <code>_message</code> may produce unexpected results. If arbitrary text is to be passed in a description, it can be escaped using e.g. <code>${my_str//\%/%%}</code>.</dd></dl>
 <dt><code>-x</code> <i>message</i></dt>
@@ -267,8 +238,7 @@ IPREFIX = ${PREFIX % %\= *} =
 <dd> This is a more versatile form of the <code>-q</code> option. The suffix given with <code>-S</code> or the slash automatically added after completing directories will be automatically removed if the next character typed inserts one of the characters given in the <i>remove-chars</i>. This string is parsed as a characters class and understands the backslash sequences used by the <code>print</code> command. For example, `<code>-r &quot;a-z	&quot;</code>&#8216; removes the suffix if the next character typed inserts a lower case character or a TAB, and `<code>-r &quot;^0-9&quot;</code>&#8216; removes the suffix if the next character typed inserts anything but a digit. One extra backslash sequence is understood in this string: `<code>\-</code>&#8216; stands for all characters that insert nothing. Thus `<code>-S &quot;=&quot; -q</code>&#8216; is the same as `<code>-S &quot;=&quot; -r &quot;= 	
 \-&quot;</code>&#8216;.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This option may also be used without the <code>-S</code> option; then any automatically added space will be removed when one of the characters in the list is typed.</dd></dl>
 <dt><code>-R</code> <i>remove-func</i></dt>
 <dd> This is another form of the <code>-r</code> option. When a suffix has been inserted and the completion accepted, the function <i>remove-func</i> will be called after the next character typed. It is passed the length of the suffix as an argument and can use the special parameters available in ordinary (non-completion) zle widgets (see <i><a href="/docs/linux/man/1-zshzle/">zshzle</a></i>(1)) to analyse and modify the command line.</dd>
@@ -281,8 +251,7 @@ IPREFIX = ${PREFIX % %\= *} =
 <dt><code>-F</code> <i>array</i></dt>
 <dd> Specifies an array containing patterns. Words matching one of these patterns are ignored, i.e. not considered to be possible matches.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <i>array</i> may be the name of an array parameter or a list of literal patterns enclosed in parentheses and quoted, as in `<code>-F &quot;(*?.o *?.h)&quot;</code>&#8216;. If the name of an array is given, the elements of the array are taken as the patterns.</dd></dl>
 <dt><code>-Q</code></dt>
 <dd> This flag instructs the completion code not to quote any metacharacters in the words when inserting them into the command line.</dd>
@@ -302,37 +271,25 @@ IPREFIX = ${PREFIX % %\= *} =
 <dd> This option adds a special match which expands to all other matches when inserted into the line, even those that are added after this option is used. Together with the <code>-d</code> option it is possible to specify a string that should be displayed in the list for this special match. If no string is given, it will be shown as a string containing the strings that would be inserted for the other matches, truncated to the width of the screen.</dd>
 <dt><code>-E</code> <i>number</i></dt>
 <dd> This option adds <i>number</i> empty matches after the <i>words</i> have been added. An empty match takes up space in completion listings but will never be inserted in the line and can&#8217;t be selected with menu completion or menu selection. This makes empty matches only useful to format completion lists and to make explanatory string be shown in completion lists (since empty matches can be given display strings with the <code>-d</code> option). And because all but one empty string would otherwise be removed, this option implies the <code>-V</code> and <code>-2</code> options (even if an explicit <code>-J</code> option is given). This can be important to note as it affects the name space into which matches are added.</dd>
-<dt>
-</dt><dd> <code>&#8211;</code></dd>
-<dt>
-</dt><dd> <code>&#8211;</code><code>&#8211;</code> This flag ends the list of flags and options. All arguments after it will be taken as the words to use as matches even if they begin with hyphens.</dd></dl>
+<dd> <code>--</code></dd>
+<dd> <code>--</code><code>--</code> This flag ends the list of flags and options. All arguments after it will be taken as the words to use as matches even if they begin with hyphens.</dd></dl>
 <p> Except for the <code>-M</code> flag, if any of these flags is given more than once, the first one (and its argument) will be used.</dl>
-<dt>
-</dt><dd> <code>compset -p</code> <i>number</i></dd>
-<dt>
-</dt><dd> <code>compset -P</code> [ <i>number</i> ] <i>pattern</i></dd>
-<dt>
-</dt><dd> <code>compset -s</code> <i>number</i></dd>
-<dt>
-</dt><dd> <code>compset -S</code> [ <i>number</i> ] <i>pattern</i></dd>
-<dt>
-</dt><dd> <code>compset -n</code> <i>begin</i> [ <i>end</i> ]</dd>
-<dt>
-</dt><dd> <code>compset -N</code> <i>beg-pat</i> [ <i>end-pat</i> ]</dd>
-<dt>
-</dt><dd> <code>compset -q</code> This command simplifies modification of the special parameters, while its return status allows tests on them to be carried out.</dd>
+<dd> <code>compset -p</code> <i>number</i></dd>
+<dd> <code>compset -P</code> [ <i>number</i> ] <i>pattern</i></dd>
+<dd> <code>compset -s</code> <i>number</i></dd>
+<dd> <code>compset -S</code> [ <i>number</i> ] <i>pattern</i></dd>
+<dd> <code>compset -n</code> <i>begin</i> [ <i>end</i> ]</dd>
+<dd> <code>compset -N</code> <i>beg-pat</i> [ <i>end-pat</i> ]</dd>
+<dd> <code>compset -q</code> This command simplifies modification of the special parameters, while its return status allows tests on them to be carried out.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The options are: </p>
 </dd><dl>
-<dt>
-</dt><dd> <code>-p</code> <i>number</i> If the value of the <code>PREFIX</code> parameter is at least <i>number</i> characters long, the first <i>number</i> characters are removed from it and appended to the contents of the <code>IPREFIX</code> parameter.</dd>
+<dd> <code>-p</code> <i>number</i> If the value of the <code>PREFIX</code> parameter is at least <i>number</i> characters long, the first <i>number</i> characters are removed from it and appended to the contents of the <code>IPREFIX</code> parameter.</dd>
 <dt><code>-P</code> [ <i>number</i> ] <i>pattern</i></dt>
 <dd> If the value of the <code>PREFIX</code> parameter begins with anything that matches the <i>pattern</i>, the matched portion is removed from <code>PREFIX</code> and appended to <code>IPREFIX</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Without the optional <i>number</i>, the longest match is taken, but if <i>number</i> is given, anything up to the <i>number</i>th match is moved. If the <i>number</i> is negative, the <i>number</i>th longest match is moved. For example, if <code>PREFIX</code> contains the string `<code>a=b=c</code>&#8216;, then <code>compset -P &#8216;*\=&#8217;</code> will move the string `<code>a=b=</code>&#8216; into the <code>IPREFIX</code> parameter, but <code>compset -P 1 &#8216;*\=&#8217;</code> will move only the string `<code>a=</code>&#8216;.</dd></dl>
 <dt><code>-s</code> <i>number</i></dt>
 <dd> As <code>-p</code>, but transfer the last <i>number</i> characters from the value of <code>SUFFIX</code> to the front of the value of <code>ISUFFIX</code>.</dd>
@@ -341,22 +298,19 @@ IPREFIX = ${PREFIX % %\= *} =
 <dt><code>-n</code> <i>begin</i> [ <i>end</i> ]</dt>
 <dd> If the current word position as specified by the parameter <code>CURRENT</code> is greater than or equal to <i>begin</i>, anything up to the <i>begin</i>th word is removed from the <code>words</code> array and the value of the parameter <code>CURRENT</code> is decremented by <i>begin</i>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the optional <i>end</i> is given, the modification is done only if the current word position is also less than or equal to <i>end</i>. In this case, the words from position <i>end</i> onwards are also removed from the <code>words</code> array. </p>
 <p> Both <i>begin</i> and <i>end</i> may be negative to count backwards from the last element of the <code>words</code> array.</dd></dl>
 <dt><code>-N</code> <i>beg-pat</i> [ <i>end-pat</i> ]</dt>
 <dd> If one of the elements of the <code>words</code> array before the one at the index given by the value of the parameter <code>CURRENT</code> matches the pattern <i>beg-pat</i>, all elements up to and including the matching one are removed from the <code>words</code> array and the value of <code>CURRENT</code> is changed to point to the same word in the changed array.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the optional pattern <i>end-pat</i> is also given, and there is an element in the <code>words</code> array matching this pattern, the parameters are modified only if the index of this word is higher than the one given by the <code>CURRENT</code> parameter (so that the matching word has to be after the cursor). In this case, the words starting with the one matching <code>end-pat</code> are also removed from the <code>words</code> array. If <code>words</code> contains no word matching <i>end-pat</i>, the testing and modification is performed as if it were not given.</dd></dl>
 <dt><code>-q</code></dt>
 <dd> The word currently being completed is split on spaces into separate words, respecting the usual shell quoting conventions. The resulting words are stored in the <code>words</code> array, and <code>CURRENT</code>, <code>PREFIX</code>, <code>SUFFIX</code>, <code>QIPREFIX</code>, and <code>QISUFFIX</code> are modified to reflect the word part that is completed.</dd></dl>
 <p> In all the above cases the return status is zero if the test succeeded and the parameters were modified and non-zero otherwise. This allows one to use this builtin in tests such as: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>if compset -P '*\='; then ...</code>
 </pre>
@@ -365,16 +319,14 @@ IPREFIX = ${PREFIX % %\= *} =
 <dt><code>compcall</code> [ <code>-TD</code> ]</dt>
 <dd> This allows the use of completions defined with the <code>compctl</code> builtin from within completion widgets. The list of matches will be generated as if one of the non-widget completion functions (<code>complete-word</code>, etc.) had been called, except that only <code>compctl</code>s given for specific commands are used. To force the code to try completions defined with the <code>-T</code> option of <code>compctl</code> and/or the default completion (whether defined by <code>compctl -D</code> or the builtin default) in the appropriate places, the <code>-T</code> and/or <code>-D</code> flags can be passed to <code>compcall</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The return status can be used to test if a matching <code>compctl</code> definition was found. It is non-zero if a <code>compctl</code> was found and zero otherwise. </p>
 <p> Note that this builtin is defined by the <code>zsh/compctl</code> module.</dd></dl>
 </dl>
 <h2>COMPLETION CONDITION CODES</h2>
 <p> The following additional condition codes for use within the <code>[[</code> <i>&#8230;</i> <code>]]</code> construct are available in completion widgets. These work on the special parameters. All of these tests can also be performed by the <code>compset</code> builtin, but in the case of the condition codes the contents of the special parameters are not modified. </p>
 <dl>
-<dt>
-</dt><dd> <code>-prefix</code> [ <i>number</i> ] <i>pattern</i> true if the test for the <code>-P</code> option of <code>compset</code> would succeed.</dd>
+<dd> <code>-prefix</code> [ <i>number</i> ] <i>pattern</i> true if the test for the <code>-P</code> option of <code>compset</code> would succeed.</dd>
 <dt><code>-suffix</code> [ <i>number</i> ] <i>pattern</i></dt>
 <dd> true if the test for the <code>-S</code> option of <code>compset</code> would succeed.</dd>
 <dt><code>-after</code> <i>beg-pat</i></dt>
@@ -386,39 +338,24 @@ IPREFIX = ${PREFIX % %\= *} =
 <p> The <i>match-spec</i> given as the argument to the <code>-M</code> option (see `Completion Builtin Commands&#8217; above) consists of one or more matching descriptions separated by whitespace. Each description consists of a letter followed by a colon and then the patterns describing which character sequences on the line match which character sequences in the trial completion. Any sequence of characters not handled in this fashion must match exactly, as usual. </p>
 <p> The forms of <i>match-spec</i> understood are as follows. In each case, the form with an upper case initial character retains the string already typed on the command line as the final result of completion, while with a lower case initial character the string on the command line is changed into the corresponding part of the trial completion. </p>
 <dl>
-<dt>
-</dt><dd> <code>m:</code><i>lpat</i><code>=</code><i>tpat</i></dd>
-<dt>
-</dt><dd> <code>M:</code><i>lpat</i><code>=</code><i>tpat</i> Here, <i>lpat</i> is a pattern that matches on the command line, corresponding to <i>tpat</i> which matches in the trial completion.</dd>
-<dt>
-</dt><dd> <code>l:</code><i>lanchor</i><code>|</code><i>lpat</i><code>=</code><i>tpat</i></dd>
-<dt>
-</dt><dd> <code>L:</code><i>lanchor</i><code>|</code><i>lpat</i><code>=</code><i>tpat</i></dd>
-<dt>
-</dt><dd> <code>l:</code><i>lanchor</i><code>||</code><i>ranchor</i><code>=</code><i>tpat</i></dd>
-<dt>
-</dt><dd> <code>L:</code><i>lanchor</i><code>||</code><i>ranchor</i><code>=</code><i>tpat</i></dd>
-<dt>
-</dt><dd> <code>b:</code><i>lpat</i><code>=</code><i>tpat</i></dd>
-<dt>
-</dt><dd> <code>B:</code><i>lpat</i><code>=</code><i>tpat</i> These letters are for patterns that are anchored by another pattern on the left side. Matching for <i>lpat</i> and <i>tpat</i> is as for <code>m</code> and <code>M</code>, but the pattern <i>lpat</i> matched on the command line must be preceded by the pattern <i>lanchor</i>. The <i>lanchor</i> can be blank to anchor the match to the start of the command line string; otherwise the anchor can occur anywhere, but must match in both the command line and trial completion strings.</dd>
+<dd> <code>m:</code><i>lpat</i><code>=</code><i>tpat</i></dd>
+<dd> <code>M:</code><i>lpat</i><code>=</code><i>tpat</i> Here, <i>lpat</i> is a pattern that matches on the command line, corresponding to <i>tpat</i> which matches in the trial completion.</dd>
+<dd> <code>l:</code><i>lanchor</i><code>|</code><i>lpat</i><code>=</code><i>tpat</i></dd>
+<dd> <code>L:</code><i>lanchor</i><code>|</code><i>lpat</i><code>=</code><i>tpat</i></dd>
+<dd> <code>l:</code><i>lanchor</i><code>||</code><i>ranchor</i><code>=</code><i>tpat</i></dd>
+<dd> <code>L:</code><i>lanchor</i><code>||</code><i>ranchor</i><code>=</code><i>tpat</i></dd>
+<dd> <code>b:</code><i>lpat</i><code>=</code><i>tpat</i></dd>
+<dd> <code>B:</code><i>lpat</i><code>=</code><i>tpat</i> These letters are for patterns that are anchored by another pattern on the left side. Matching for <i>lpat</i> and <i>tpat</i> is as for <code>m</code> and <code>M</code>, but the pattern <i>lpat</i> matched on the command line must be preceded by the pattern <i>lanchor</i>. The <i>lanchor</i> can be blank to anchor the match to the start of the command line string; otherwise the anchor can occur anywhere, but must match in both the command line and trial completion strings.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If no <i>lpat</i> is given but a <i>ranchor</i> is, this matches the gap between substrings matched by <i>lanchor</i> and <i>ranchor</i>. Unlike <i>lanchor</i>, the <i>ranchor</i> only needs to match the trial completion string. </p>
 <p> The <code>b</code> and <code>B</code> forms are similar to <code>l</code> and <code>L</code> with an empty anchor, but need to match only the beginning of the word on the command line or trial completion, respectively.</dd></dl>
-<dt>
-</dt><dd> <code>r:</code><i>lpat</i><code>|</code><i>ranchor</i><code>=</code><i>tpat</i></dd>
-<dt>
-</dt><dd> <code>R:</code><i>lpat</i><code>|</code><i>ranchor</i><code>=</code><i>tpat</i></dd>
-<dt>
-</dt><dd> <code>r:</code><i>lanchor</i><code>||</code><i>ranchor</i><code>=</code><i>tpat</i></dd>
-<dt>
-</dt><dd> <code>R:</code><i>lanchor</i><code>||</code><i>ranchor</i><code>=</code><i>tpat</i></dd>
-<dt>
-</dt><dd> <code>e:</code><i>lpat</i><code>=</code><i>tpat</i></dd>
-<dt>
-</dt><dd> <code>E:</code><i>lpat</i><code>=</code><i>tpat</i> As <code>l</code>, <code>L</code>, <code>b</code> and <code>B</code>, with the difference that the command line and trial completion patterns are anchored on the right side. Here an empty <i>ranchor</i> and the <code>e</code> and <code>E</code> forms force the match to the end of the command line or trial completion string.</dd>
+<dd> <code>r:</code><i>lpat</i><code>|</code><i>ranchor</i><code>=</code><i>tpat</i></dd>
+<dd> <code>R:</code><i>lpat</i><code>|</code><i>ranchor</i><code>=</code><i>tpat</i></dd>
+<dd> <code>r:</code><i>lanchor</i><code>||</code><i>ranchor</i><code>=</code><i>tpat</i></dd>
+<dd> <code>R:</code><i>lanchor</i><code>||</code><i>ranchor</i><code>=</code><i>tpat</i></dd>
+<dd> <code>e:</code><i>lpat</i><code>=</code><i>tpat</i></dd>
+<dd> <code>E:</code><i>lpat</i><code>=</code><i>tpat</i> As <code>l</code>, <code>L</code>, <code>b</code> and <code>B</code>, with the difference that the command line and trial completion patterns are anchored on the right side. Here an empty <i>ranchor</i> and the <code>e</code> and <code>E</code> forms force the match to the end of the command line or trial completion string.</dd>
 <dt><code>x:</code></dt>
 <dd> This form is used to mark the end of matching specifications: subsequent specifications are ignored. In a single standalone list of specifications this has no use but where matching specifications are accumulated, such as from nested function calls, it can allow one function to override another.</dd></dl>
 <p> Each <i>lpat</i>, <i>tpat</i> or <i>anchor</i> is either an empty string or consists of a sequence of literal characters (which may be quoted with a backslash), question marks, character classes, and correspondence classes; ordinary shell patterns are not used. Literal characters match only themselves, question marks match any character, and character classes are formed as for globbing and match any character in the given set. </p>
@@ -428,8 +365,7 @@ IPREFIX = ${PREFIX % %\= *} =
 <p> Examples: </p>
 <p> The keys of the <code>options</code> association defined by the <code>parameter</code> module are the option names in all-lower-case form, without underscores, and without the optional <code>no</code> at the beginning even though the builtins <code>setopt</code> and <code>unsetopt</code> understand option names with upper case letters, underscores, and the optional <code>no</code>. The following alters the matching rules so that the prefix <code>no</code> and any underscore are ignored when trying to match the trial completions generated and upper case letters on the line match the corresponding lower case letters in the words: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 compadd &#8211; M &#8216;L:|[nN][oO]= M:_= M:{[:upper:]}={[:lower:]}&#8217; &#8211; \<br/>
   $<br/>
 {<br/>
@@ -440,20 +376,17 @@ compadd &#8211; M &#8216;L:|[nN][oO]= M:_= M:{[:upper:]}={[:lower:]}&#8217; &#82
 <p> Note that the use of <code>L</code> in the first part means that it matches only when at the beginning of both the command line string and the trial completion. I.e., the string `<code>_NO_f</code>&#8216; would not be completed to `<code>_NO_foo</code>&#8216;, nor would `<code>NONO_f</code>&#8216; be completed to `<code>NONO_foo</code>&#8216; because of the leading underscore or the second `<code>NO</code>&#8216; on the line which makes the pattern fail even though they are otherwise ignored. To fix this, one would use `<code>B:[nN][oO]=</code>&#8216; instead of the first part. As described above, this matches at the beginning of the trial completion, independent of other characters or substrings at the beginning of the command line word which are ignored by the same or other <i>match-spec</i>s. </p>
 <p> The second example makes completion case insensitive. This is just the same as in the option example, except here we wish to retain the characters in the list of completions: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 compadd &#8211; M &#8216;m:{[:lower:]}={[:upper:]}&#8217; &#8230;
 </dd></dl>
 <p> This makes lower case letters match their upper case counterparts. To make upper case letters match the lower case forms as well: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 compadd &#8211; M &#8216;m:{[:lower:][:upper:]}={[:upper:][:lower:]}&#8217; &#8230;
 </dd></dl>
 <p> A nice example for the use of <code>*</code> patterns is partial word completion. Sometimes you would like to make strings like `<code>c.s.u</code>&#8216; complete to strings like `<code>comp.source.unix</code>&#8216;, i.e. the word on the command line consists of multiple parts, separated by a dot in this example, where each part should be completed separately &#8212; note, however, that the case where each part of the word, i.e. `<code>comp</code>&#8216;, `<code>source</code>&#8216; and `<code>unix</code>&#8216; in this example, is to be completed from separate sets of matches is a different problem to be solved by the implementation of the completion widget. The example can be handled by: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>compadd -M 'r:|.=* r:|=*' \ 
   - comp.sources.unix comp.sources.misc ...</code>
@@ -464,8 +397,7 @@ compadd &#8211; M &#8216;m:{[:lower:][:upper:]}={[:upper:][:lower:]}&#8217; &#82
 <p> The second specification is needed to make this work when the cursor is in the middle of the string on the command line and the option <code>COMPLETE_IN_WORD</code> is set. In this case the completion code would normally try to match trial completions that end with the string as typed so far, i.e. it will only insert new characters at the cursor position rather than at the end. However in our example we would like the code to recognise matches which contain extra characters after the string on the line (the `<code>nix</code>&#8216; in the example). Hence we say that the empty string at the end of the string on the line matches any characters at the end of the trial completion. </p>
 <p> More generally, the specification </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>compadd -M 'r:|[.,_-]=* r:|=*' ... </code>
 </pre>
@@ -473,14 +405,12 @@ compadd &#8211; M &#8216;m:{[:lower:][:upper:]}={[:upper:][:lower:]}&#8217; &#82
 <p> allows one to complete words with abbreviations before any of the characters in the square brackets. For example, to complete <code>veryverylongfile.c</code> rather than <code>veryverylongheader.h</code> with the above in effect, you can just type <code>very.c</code> before attempting completion. </p>
 <p> The specifications with both a left and a right anchor are useful to complete partial words whose parts are not separated by some special character. For example, in some places strings have to be completed that are formed `<code>LikeThis</code>&#8216; (i.e. the separate parts are determined by a leading upper case letter) or maybe one has to complete strings with trailing numbers. Here one could use the simple form with only one anchor as in: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 compadd &#8211; M &#8216;r:|[[:upper:]0-9]=* r:|=*&#8217; LikeTHIS FooHoo 5foo123 5bar234
 </dd></dl>
 <p> But with this, the string `<code>H</code>&#8216; would neither complete to `<code>FooHoo</code>&#8216; nor to `<code>LikeTHIS</code>&#8216; because in each case there is an upper case letter before the `<code>H</code>&#8216; and that is matched by the anchor. Likewise, a `<code>2</code>&#8216; would not be completed. In both cases this could be changed by using `<code>r:|[[:upper:]0-9]=**</code>&#8216;, but then `<code>H</code>&#8216; completes to both `<code>LikeTHIS</code>&#8216; and `<code>FooHoo</code>&#8216; and a `<code>2</code>&#8216; matches the other strings because characters can be inserted before every upper case letter and digit. To avoid this one would use: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 compadd - M 'r:[^[:upper:]0-9]||[[:upper:]0-9]=** r:|=*' \ 
     LikeTHIS FooHoo foo123 bar234
@@ -491,24 +421,21 @@ compadd - M 'r:[^[:upper:]0-9]||[[:upper:]0-9]=** r:|=*' \
 <h2>COMPLETION WIDGET EXAMPLE</h2>
 <p> The first step is to define the widget: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>zle -C complete complete-word complete-files</code>
 </pre>
 </dd></dl>
 <p> Then the widget can be bound to a key using the <code>bindkey</code> builtin command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>bindkey '^X	' complete</code>
 </pre>
 </dd></dl>
 <p> After that the shell function <code>complete-files</code> will be invoked after typing control-X and TAB. The function should then generate the matches, e.g.: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>complete-files () { compadd - * }</code>
 </pre>

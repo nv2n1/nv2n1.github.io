@@ -4,6 +4,7 @@ name: "bio_associate_blkcg"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bio_associate_blkcg/"
+description: "bio_associate_blkcg - associate a bio with the specified blkcg"
 ---
 
 bio_associate_blkcg - associate a bio with the specified blkcg
@@ -15,7 +16,7 @@ bio_associate_blkcg - associate a bio with the specified blkcg
 <h2>Arguments</h2>
 
 <i>bio</i>
-<dl><dd></dd><dd>target bio</dd></dl>
+<dl><dd>target bio</dd></dl>
  
 
  <i>blkcg_css</i>

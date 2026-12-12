@@ -13,8 +13,7 @@ description: "usb_ep_align_maybe – returns len aligned to ep's maxpacketsize i
 <h2>Arguments</h2>
 <p><i>g</i></p>
 <dl>
-<dd>
-</dd><dd>controller to check for quirk</dd></dl>
+<dd>controller to check for quirk</dd></dl>
 <p> <i>ep</i></p>
 <dl>
 <dd>the endpoint whose maxpacketsize is used to align <i>len</i></dd></dl>

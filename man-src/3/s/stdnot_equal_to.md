@@ -4,6 +4,7 @@ name: "stdnot_equal_to"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnot_equal_to/"
+description: "std::not_equal_to<void> - std::not_equal_to<void>"
 ---
 
 std::not_equal_to&lt;void&gt; - std::not_equal_to&lt;void&gt;
@@ -23,7 +24,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tests if the two arguments do not compare equal 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tests if the two arguments do not compare equal 
 operator() <i>(public member function)</i> 
 
  

@@ -4,6 +4,7 @@ name: "ncl_nnseti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_nnseti/"
+description: "NNSETI - Sets the value of an internal parameter of type INTEGER."
 ---
 
 NNSETI - Sets the value of an internal parameter of type INTEGER.

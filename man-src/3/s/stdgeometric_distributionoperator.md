@@ -4,6 +4,7 @@ name: "stdgeometric_distributionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdgeometric_distributionoperator/"
+description: "std::geometric_distribution<IntType>::operator() - std::geometric_distribution<IntType>::operator()"
 ---
 
 std::geometric_distribution&lt;IntType&gt;::operator() - std::geometric_distribution&lt;IntType&gt;::operator()

@@ -4,6 +4,7 @@ name: "dpkgchangelogparse"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgchangelogparse/"
+description: "Dpkg::Changelog::Parse - generic changelog parser for dpkg-parsechangelog"
 ---
 
 Dpkg::Changelog::Parse - generic changelog parser for dpkg-parsechangelog 

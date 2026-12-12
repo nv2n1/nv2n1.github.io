@@ -25,7 +25,7 @@ int sd_uid_get_display(uid_t uid, char **session);</code></pre>
 <h2>Return Value</h2>
 <p>On success, <code>sd_uid_get_state()</code> returns 0 or a positive integer. If the test succeeds, <code>sd_uid_is_on_seat()</code> returns a positive integer; if it fails, 0. <code>sd_uid_get_sessions()</code> and <code>sd_uid_get_seats()</code> return the number of entries in the returned arrays. <code>sd_uid_get_display()</code> returns a non-negative code on success. On failure, these calls return a negative errno-style error code.</p>
 <h2>Notes</h2>
-<p>Functions described here are available as a shared library, and can be compiled and linked to using the <code>libsystemd</code>&nbsp;<wbr><code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) entry.</p>
+<p>Functions described here are available as a shared library, and can be compiled and linked to using the <code>libsystemd</code>&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) entry.</p>
 <h2>History</h2>
 <p><code>sd_uid_get_state()</code>, <code>sd_uid_is_on_seat()</code>, <code>sd_uid_get_sessions()</code>, and <code>sd_uid_get_seats()</code> functions were added in systemd-31. </p>
 <p> <code>sd_uid_get_display()</code> was added in systemd-213.</p>

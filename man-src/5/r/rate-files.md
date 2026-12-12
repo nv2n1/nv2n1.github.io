@@ -20,7 +20,7 @@ description: "rate-files – Format of rate-files"
 <dl>
 <dd><i>includefile</i> get&#8217;s substituted at the current position. There are two possibilities. In the rate source file (which is prepared by <i>pp_rate</i>) a small <i>&#8216;i&#8217;</i> puts the contents of the include file in the outputfile. An <i>&#8216;I&#8217;</i>-Tag means, for the preprocessor, write a new output file (the includefile) and leave the tag in the rate-files. This is for real include files.<br/>
  Includes may be nested twice. The filename should not contain any paths (except for &#8216;i&#8217; of course), they are taken relative to their parent file.</dd>
-<dd></dd></dl>
+</dl>
 <h3>Header entries</h3>
 <p><code>V:versionsstring</code></p>
 <dl>
@@ -45,7 +45,7 @@ description: "rate-files – Format of rate-files"
  e.g. in Austria, online service numbers 194x or 07189 go always via Telekom, ignoring your preselection:<br/>
  X: 194*=1,07189*=1<br/>
  or<br/>
- X: 194*=1z6<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt># Provider 1 Zone 6
+ X: 194*=1z6<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt># Provider 1 Zone 6
 </dd></dl>
 <h3>Provider entries</h3>
 <p>A new provider starts always with a <code>P:</code> tag and consists of a <i>Providerheader</i> followed by <i>Providerzones.</i></p>

@@ -10,8 +10,8 @@ description: "pkla-check-authorization – Evaluate pklocalauthority authorizati
 <p>pkla-check-authorization &#8211; Evaluate pklocalauthority authorization configuration</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>pkla-check-authorization</code> [<code>&#8211;help</code>]</dt>
-<dt> <code>pkla-check-authorization</code> [<code>&#8211;paths</code>&nbsp;<wbr><i>paths</i>] {<i>user-name</i>} {<i>is-local</i>} {<i>is-active</i>} {<i>action</i>}</dt></dl>
+<dt> <code>pkla-check-authorization</code> [<code>--help</code>]</dt>
+<dt> <code>pkla-check-authorization</code> [<code>--paths</code>&nbsp;<i>paths</i>] {<i>user-name</i>} {<i>is-local</i>} {<i>is-active</i>} {<i>action</i>}</dt></dl>
 <h2>Description</h2>
 <p><code>pkla-check-authorization</code></p>
 <dd>interprets non-JavaScript configuration files described below to determine the response of <code><a href="/docs/linux/man/8-polkit/">polkit</a></code>(8) to authorization queries. </dd>
@@ -33,16 +33,16 @@ description: "pkla-check-authorization – Evaluate pklocalauthority authorizati
 <dd>A string identifying the <code><a href="/docs/linux/man/8-polkit/">polkit</a></code>(8) action.</dd></dl>
 <p> If the configuration specifies an authorization decision, <code>pkla-check-authorization</code> outputs the decision and a terminating newline. If no decision is configured, the output is empty.</p>
 <h2>Options</h2>
-<p><code>-h</code>, <code>&#8211;help</code></p>
+<p><code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Write a summary of the available options to standard output and exit successfully.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;paths</code>=<i>paths</i></p>
+<p> <code>-p</code>, <code>--paths</code>=<i>paths</i></p>
 <dl>
 <dd>Search for configuration files in semicolon-separated <i>paths</i> instead of the default /var/lib/polkit-1/localauthority;/etc/polkit-1/localauthority.</dd></dl>
 <h2>Exit Status</h2>
 <p><code>pkla-check-authorization</code> exits with 0 on success (even if there is no decision configured), and a non-zero status on error.</p>
 <h2>Directory Structure</h2>
-<p>Files with .pkla extension are read from all directories located inside the /etc/polkit-1/localauthority and /var/lib/polkit-1/localauthority directories (or as specified using the <code>&#8211;paths</code> option). By default, the following sub-directories are installed. </p>
+<p>Files with .pkla extension are read from all directories located inside the /etc/polkit-1/localauthority and /var/lib/polkit-1/localauthority directories (or as specified using the <code>--paths</code> option). By default, the following sub-directories are installed. </p>
 <dl>
 <dd>
 <pre>/etc/polkit-1/

@@ -11,12 +11,11 @@ description: "XkbSetAutoResetControls – Changes the current values of the Auto
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Bool XkbSetAutoResetControls</code> <code>(Display *</code><i>dpy</i><code>,</code> <code>unsigned int </code><i>changes</i><code>,</code> <code>unsigned int *</code><i>auto_ctrls</i><code>,</code> <code>unsigned int *</code><i>auto_values</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; dpy</i></dt>
-<dd>
-</dd><dd>connection to X server</dd>
+<dd>connection to X server</dd>
 <dt><i>&#8211; changes</i></dt>
 <dd>controls for which to change auto-reset values</dd>
 <dt><i>&#8211; auto_ctrls</i></dt>

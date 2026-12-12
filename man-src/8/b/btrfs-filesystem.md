@@ -77,7 +77,7 @@ GlobalReserve, single: total=512.00MiB, used=0.00B</pre>
 <p> If <i>-r</i> is passed, files in dir will be defragmented recursively (not descending to subvolumes and mount points). The start position and the number of bytes to defragment can be specified by start and length using <i>-s</i> and <i>-l</i> options below. Extents bigger than value given by <i>-t</i> will be skipped, otherwise this value is used as a target extent size, but is only advisory and may not be reached if the free space is too fragmented. Use 0 to take the kernel default, which is 256kB but may change in the future. You can also turn on compression in defragment operations. </p>
 <dl>
 <dd> <code>Warning</code> <br/>
- Defragmenting with Linux kernel versions &lt; 3.9 or &ge; 3.14-rc2 as well as with Linux stable kernel versions &ge; 3.10.31, &ge; 3.12.12 or &ge; 3.13.4 will break up the reflinks of COW data (for example files copied with <code>cp &#8211;reflink</code>, snapshots or de-duplicated data). This may cause considerable increase of space usage depending on the broken up reflinks. </dd>
+ Defragmenting with Linux kernel versions &lt; 3.9 or &ge; 3.14-rc2 as well as with Linux stable kernel versions &ge; 3.10.31, &ge; 3.12.12 or &ge; 3.13.4 will break up the reflinks of COW data (for example files copied with <code>cp --reflink</code>, snapshots or de-duplicated data). This may cause considerable increase of space usage depending on the broken up reflinks. </dd>
 </dl>
 <dl>
 <dd> <code>Note</code> <br/>

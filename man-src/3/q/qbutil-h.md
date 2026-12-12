@@ -75,8 +75,7 @@ Typedefs</code></pre>
 <dd>Angus Salkeld asalkeld [at] redhat.com</dd></dl>
 <p> <code>Locking</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>qb_thread_lock_create()</code></dd>
 <dt>&bull;</dt>
@@ -90,8 +89,7 @@ Typedefs</code></pre>
 </dl>
 <p> <code>Time functions</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>qb_timespec_add_ms()</code></dd>
 <dt>&bull;</dt>
@@ -153,7 +151,7 @@ Typedefs</code></pre>
 *
 * qb_util_stopwatch_free(sw);
 * </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Macro Definition Documentation</h2>
 <h3>#define QB_UTIL_SW_OVERWRITE 0x01</h3>
 <h2>Typedef Documentation</h2>
@@ -166,9 +164,8 @@ Typedefs</code></pre>
 <p> <code>Enumerator</code></p>
 <dl>
 <dt><i>QB_THREAD_LOCK_SHORT </i></dt>
-<dd>
-</dd><dt><i>QB_THREAD_LOCK_LONG </i></dt>
-<dd></dd></dl>
+<dt><i>QB_THREAD_LOCK_LONG </i></dt>
+</dl>
 <h2>Function Documentation</h2>
 <h3>char* qb_strerror_r (interrnum, char *buf, size_tbuflen)</h3>
 <p>strerror_r replacement.</p>

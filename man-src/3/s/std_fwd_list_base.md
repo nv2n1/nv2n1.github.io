@@ -31,7 +31,7 @@ description: "std::_Fwd_list_base< _Tp, _Alloc > –"
 <p> typedef<br/>
  _Alloc_traits::template rebind<br/>
  &lt; <code>_Fwd_list_node</code>&lt; _Tp &gt; </p>
-<p>&nbsp;<wbr>&gt;::other&nbsp;<wbr><code>_Node_alloc_type</code>&quot; </p>
+<p>&nbsp;&gt;::other&nbsp;<code>_Node_alloc_type</code>&quot; </p>
 <p> typedef<br/>
  _Alloc_traits::template rebind<br/>
  &lt; _Tp &gt;::other <code>_Tp_alloc_type</code>&quot;</p>

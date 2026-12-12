@@ -51,9 +51,7 @@ Opening output file ieee-oui.txt
 <h2>SEE ALSO</h2>
 <dl>
 <dt><code><a href="/docs/linux/man/1-arp-scan/">arp-scan</a></code>(1)</dt>
-<dd>
-</dd><dt><code><a href="/docs/linux/man/1-get-iab/">get-iab</a></code>(1)</dt>
-<dd>
-</dd><dt><code><a href="/docs/linux/man/1-arp-fingerprint/">arp-fingerprint</a></code>(1)</dt>
-<dd></dd></dl>
+<dt><code><a href="/docs/linux/man/1-get-iab/">get-iab</a></code>(1)</dt>
+<dt><code><a href="/docs/linux/man/1-arp-fingerprint/">arp-fingerprint</a></code>(1)</dt>
+</dl>
 <p> <i><a rel="nofollow" href="http://www.nta-monitor.com/wiki/">http://www.nta-monitor.com/wiki/</a></i> The arp-scan wiki page. </p>

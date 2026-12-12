@@ -4,6 +4,7 @@ name: "stdminmax"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdminmax/"
+description: "std::minmax - std::minmax"
 ---
 
 std::minmax - std::minmax
@@ -49,13 +50,13 @@ The (1,3) versions use operator&lt; to compare the values, whereas the (2,4) ver
 
 a, b - the values to compare 
 ilist - initializer list with the values to compare 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;comparison function object (i.e. an object that satisfies the requirements of Compare) which returns true if the first argument is less than the second. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;The signature of the comparison function should be equivalent to the following: 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool cmp(const Type1 &amp;a, const Type2 &amp;b); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;comparison function object (i.e. an object that satisfies the requirements of Compare) which returns true if the first argument is less than the second. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The signature of the comparison function should be equivalent to the following: 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bool cmp(const Type1 &amp;a, const Type2 &amp;b); 
 comp - While the signature does not need to have const &amp;, the function must not modify the objects passed to it and must be able to accept all values of type (possibly const) Type1 and Type2 regardless of value_category (thus, Type1 &amp; is not allowed 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;, nor is Type1 unless for Type1 a move is equivalent to a copy 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(since C++11)</i>). 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;The types Type1 and Type2 must be such that an object of type T can be implicitly converted to both of them.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;, nor is Type1 unless for Type1 a move is equivalent to a copy 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(since C++11)</i>). 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The types Type1 and Type2 must be such that an object of type T can be implicitly converted to both of them.
 
 <h2>Type requirements</h2>
 
@@ -78,43 +79,43 @@ T must meet the requirements of CopyConstructible in order to use overloads (3,4
 
 <h2>First version</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;class T&gt; 
-&nbsp;<wbr>&nbsp;std::pair&lt;const T&amp;, const T&amp;&gt; minmax( const T&amp; a, const T&amp; b ) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return (b &lt; a) ? std::pair&lt;const T&amp;, const T&amp;&gt;(b, a) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: std::pair&lt;const T&amp;, const T&amp;&gt;(a, b); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt;class T&gt; 
+&nbsp;&nbsp;std::pair&lt;const T&amp;, const T&amp;&gt; minmax( const T&amp; a, const T&amp; b ) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return (b &lt; a) ? std::pair&lt;const T&amp;, const T&amp;&gt;(b, a) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: std::pair&lt;const T&amp;, const T&amp;&gt;(a, b); 
+&nbsp;&nbsp;}
 
 <h2>Second version</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;class T, class Compare&gt; 
-&nbsp;<wbr>&nbsp;std::pair&lt;const T&amp;, const T&amp;&gt; minmax( const T&amp; a, const T&amp; b, Compare comp ) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return comp(b, a) ? std::pair&lt;const T&amp;, const T&amp;&gt;(b, a) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: std::pair&lt;const T&amp;, const T&amp;&gt;(a, b); 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;template&lt;class T, class Compare&gt; 
+&nbsp;&nbsp;std::pair&lt;const T&amp;, const T&amp;&gt; minmax( const T&amp; a, const T&amp; b, Compare comp ) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return comp(b, a) ? std::pair&lt;const T&amp;, const T&amp;&gt;(b, a) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: std::pair&lt;const T&amp;, const T&amp;&gt;(a, b); 
+&nbsp;&nbsp;} 
 
  
 Third version 
 
  
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; 
-&nbsp;<wbr>&nbsp;std::pair&lt;T, T&gt; minmax( std::initializer_list&lt;T&gt; ilist ) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;auto p = std::minmax_element(ilist.begin(), ilist.end()); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::make_pair(*p.first, *p.second); 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;template&lt; class T &gt; 
+&nbsp;&nbsp;std::pair&lt;T, T&gt; minmax( std::initializer_list&lt;T&gt; ilist ) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auto p = std::minmax_element(ilist.begin(), ilist.end()); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::make_pair(*p.first, *p.second); 
+&nbsp;&nbsp;} 
 
  
 Fourth version 
 
  
-&nbsp;<wbr>&nbsp;template&lt; class T, class Compare &gt; 
-&nbsp;<wbr>&nbsp;std::pair&lt;T, T&gt; minmax( std::initializer_list&lt;T&gt; ilist, Compare comp ) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;auto p = std::minmax_element(ilist.begin(), ilist.end(), comp); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::make_pair(*p.first, *p.second); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt; class T, class Compare &gt; 
+&nbsp;&nbsp;std::pair&lt;T, T&gt; minmax( std::initializer_list&lt;T&gt; ilist, Compare comp ) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auto p = std::minmax_element(ilist.begin(), ilist.end(), comp); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::make_pair(*p.first, *p.second); 
+&nbsp;&nbsp;}
 
 <h2>Notes</h2>
 
@@ -150,14 +151,14 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;v[2,7]: 4 1 5 9 2
+&nbsp;&nbsp;v[2,7]: 4 1 5 9 2
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the smaller of the given values 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the smaller of the given values 
 min <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the greater of the given values 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the greater of the given values 
 max <i>(function template)</i> 
 minmax_element returns the smallest and the largest elements in a range 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

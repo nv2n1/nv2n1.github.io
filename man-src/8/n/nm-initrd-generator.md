@@ -15,22 +15,22 @@ description: "nm-initrd-generator – early boot NetworkManager configuration ge
 <p><code>nm-initrd-generator</code></p>
 <dd>scans the command line for options relevant to network configuration and creates configuration files for an early instance of NetworkManager run from the initial ramdisk during early boot.</dd>
 <h2>Options</h2>
-<p><code>-c</code> | <code>&#8211;connections-dir</code> <i>path</i></p>
+<p><code>-c</code> | <code>--connections-dir</code> <i>path</i></p>
 <dl>
 <dd>Output connection directory.</dd></dl>
-<p> <code>-p</code> | <code>&#8211;persistent-connections-dir</code> <i>path</i></p>
+<p> <code>-p</code> | <code>--persistent-connections-dir</code> <i>path</i></p>
 <dl>
 <dd>Persistent connection directory. If it exists, rd.neednet will not cause a default connection to be generated in absence of other options.</dd></dl>
-<p> <code>-i</code> | <code>&#8211;initrd-data-dir</code> <i>path</i></p>
+<p> <code>-i</code> | <code>--initrd-data-dir</code> <i>path</i></p>
 <dl>
 <dd>Output directory for initrd data (e.g. hostname).</dd></dl>
-<p> <code>-d</code> | <code>&#8211;sysfs-dir</code> <i>path</i></p>
+<p> <code>-d</code> | <code>--sysfs-dir</code> <i>path</i></p>
 <dl>
 <dd>The sysfs mount point.</dd></dl>
-<p> <code>-r</code> | <code>&#8211;run-config-dir</code> <i>path</i></p>
+<p> <code>-r</code> | <code>--run-config-dir</code> <i>path</i></p>
 <dl>
 <dd>Output directory for config files.</dd></dl>
-<p> <code>-s</code> | <code>&#8211;stdout</code></p>
+<p> <code>-s</code> | <code>--stdout</code></p>
 <dl>
 <dd>Dump connections to standard output. Useful for debugging.</dd></dl>
 <p> <i>CMDLINE</i></p>

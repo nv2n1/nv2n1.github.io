@@ -18,8 +18,8 @@ Otherwise, this function allocates a new buffer by calling upstream_resource()-&
 <h2>Exceptions</h2>
 <p>Throws nothing unless calling allocate() on the upstream memory resource throws.</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;allocates memory<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;allocates memory<br/>
 allocate <i>(public member function of std::experimental::pmr::memory_resource)</i><br/>
 do_allocate allocates memory<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::experimental::pmr::memory_resource)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::experimental::pmr::memory_resource)</i><br/>
 <code>[virtual]</code> </p>

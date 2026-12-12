@@ -10,11 +10,11 @@ description: "sgmldiff – Find differences in the markup of two SGML files"
 
 <p> sgmldiff &#8211; Find differences in the markup of two SGML files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>sgmldiff</code> [ <code>options </code><i> &#8230;</i> ] <i>file1</i> <i>file2</i> [ <code>-a</code> | <code>&#8211;attributes</code><br/>
-&nbsp;<wbr>|&nbsp;<wbr><code>-c&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr>attributes | nesting | textpos&nbsp;<wbr>]</code>&nbsp;<wbr>|&nbsp;<wbr><code>&#8211;context&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr>attributes | nesting | textpos&nbsp;<wbr>]</code><br/>
-&nbsp;<wbr>|&nbsp;<wbr><code>-s</code>&nbsp;<wbr>|&nbsp;<wbr><code>&#8211;statistics</code><br/>
-&nbsp;<wbr>|&nbsp;<wbr><code>-h</code>&nbsp;<wbr>|&nbsp;<wbr><code>&#8211;help</code><br/>
-&nbsp;<wbr>|&nbsp;<wbr><code>-v</code>&nbsp;<wbr>|&nbsp;<wbr><code>&#8211;version</code>&nbsp;<wbr>] </p>
+<p> <code>sgmldiff</code> [ <code>options </code><i> &#8230;</i> ] <i>file1</i> <i>file2</i> [ <code>-a</code> | <code>--attributes</code><br/>
+&nbsp;|&nbsp;<code>-c&nbsp;&nbsp;[&nbsp;attributes | nesting | textpos&nbsp;]</code>&nbsp;|&nbsp;<code>--context&nbsp;&nbsp;[&nbsp;attributes | nesting | textpos&nbsp;]</code><br/>
+&nbsp;|&nbsp;<code>-s</code>&nbsp;|&nbsp;<code>--statistics</code><br/>
+&nbsp;|&nbsp;<code>-h</code>&nbsp;|&nbsp;<code>--help</code><br/>
+&nbsp;|&nbsp;<code>-v</code>&nbsp;|&nbsp;<code>--version</code>&nbsp;] </p>
 <h2>DESCRIPTION</h2>
 <p> This perl script allows to determine the structural differences between two SGML files. It compares the files, regardless of what is in between the tags, to only focus on the markup. Its output is similar to <code><a href="/docs/linux/man/1-diff/">diff</a></code>(1). </p>
 <p> The typical use of <code>sgmldiff</code> is to compare an SGML file with its translation into another language. If the translation was done cleanly, <code>sgmldiff</code> returns without finding any difference in the markup. </p>
@@ -39,11 +39,11 @@ description: "sgmldiff – Find differences in the markup of two SGML files"
 <h2>OPTIONS</h2>
 <p> Here is the list of actions that can be requested to sgmldiff:</p>
 <dl>
-<dt><code> [ -a | &#8211;attributes ] </code></dt>
+<dt><code> [ -a | --attributes ] </code></dt>
 <dd> Include the attribute values in the difference tests. Don&#8217;t set this value if the attributes are likely to be translated. Set this value if the attributes value shouldn&#8217;t change between both files. Default is to don&#8217;t include the attributes in the difference tests.</dd>
-<dt><code> [ -c [ attributes | nesting | textpos ] | &#8211;context [ attributes | nesting | textpos ] ] </code></dt>
+<dt><code> [ -c [ attributes | nesting | textpos ] | --context [ attributes | nesting | textpos ] ] </code></dt>
 <dd> Add more context to the difference. Since every test between the tags is removed before testing the differences, <code>sgmldiff</code> is likely to resynchronize itself at the wrong place, by thinking the location in both files correspond, while it&#8217;s not true. By adding more context to the compared area, such risk is disminished. </dd>
-<p> The allowed values for the <code>&#8211;context</code> option are:</p>
+<p> The allowed values for the <code>--context</code> option are:</p>
 <dl>
 <dl>
 <dt><code>attributes</code></dt>
@@ -53,11 +53,11 @@ description: "sgmldiff – Find differences in the markup of two SGML files"
 <dt><code>textpos</code></dt>
 <dd> Take into account the position in the text.</dd></dl>
 </dl>
-<dt><code> [ -s | &#8211;statistics ] </code></dt>
+<dt><code> [ -s | --statistics ] </code></dt>
 <dd> Print some SGML information at the end.</dd>
-<dt><code> [ -h | &#8211;help ] </code></dt>
+<dt><code> [ -h | --help ] </code></dt>
 <dd> Print a short help message and exit</dd>
-<dt><code> [ -v | &#8211;version ] </code></dt>
+<dt><code> [ -v | --version ] </code></dt>
 <dd> Print the version identifier and exit</dd></dl>
 <h2>FILES</h2>
 <h2>AUTHORS</h2>

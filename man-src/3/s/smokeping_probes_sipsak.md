@@ -4,6 +4,7 @@ name: "smokeping_probes_sipsak"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_sipsak/"
+description: "Smokeping::probes::SipSak - tests sip server"
 ---
 
 Smokeping::probes::SipSak - tests sip server 

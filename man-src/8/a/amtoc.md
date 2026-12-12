@@ -10,7 +10,7 @@ description: "amtoc – generate TOC (Table Of Contents) for an Amanda run"
 <p>amtoc &#8211; generate TOC (Table Of Contents) for an Amanda run</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amtoc</code> [-a] [-i] [-t] [-f&nbsp;<wbr><i>file</i>] [-s&nbsp;<wbr><i>subs</i>] [-w] [&#8211;] <i>logfile</i></dt></dl>
+<dt> <code>amtoc</code> [-a] [-i] [-t] [-f&nbsp;<i>file</i>] [-s&nbsp;<i>subs</i>] [-w] [&#8211;] <i>logfile</i></dt></dl>
 <h2>Description</h2>
 <p><i>Amtoc</i></p>
 <dd>generates a table of contents for an Amanda run. It&#8217;s a perl script (if you don&#8217;t have perl, install it first!).</dd>

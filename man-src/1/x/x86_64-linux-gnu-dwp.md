@@ -10,20 +10,20 @@ description: "dwp – The DWARF packaging utility"
 
 <p> dwp &#8211; The DWARF packaging utility </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dwp</code> [<i>,options/</i>] [<i>,file/</i>&#8230;]</p>
+<p> <code>dwp</code> [<i>options</i>] [<i>file</i>&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print this help message</dd>
-<dt><code>-e</code> EXE, <code>&#8211;exec</code> EXE</dt>
+<dt><code>-e</code> EXE, <code>--exec</code> EXE</dt>
 <dd> Get list of dwo files from EXE (defaults output to EXE.dwp)</dd>
-<dt><code>-o</code> FILE, <code>&#8211;output</code> FILE</dt>
+<dt><code>-o</code> FILE, <code>--output</code> FILE</dt>
 <dd> Set output dwp file name</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Verbose output</dd>
-<dt><code>&#8211;verify-only</code></dt>
+<dt><code>--verify-only</code></dt>
 <dd> Verify output file against exec file</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print version number</dd></dl>
 <h2>REPORTING BUGS</h2>
 <p> Report bugs to &lt;<a rel="nofollow" href="https://sourceware.org/bugzilla/">https://sourceware.org/bugzilla/</a>&gt;</p>

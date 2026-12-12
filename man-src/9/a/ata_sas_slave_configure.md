@@ -13,8 +13,7 @@ description: "ata_sas_slave_configure – Default slave_config routine for libat
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI device to configure</dd></dl>
+<dd>SCSI device to configure</dd></dl>
 <p> <i>ap</i></p>
 <dl>
 <dd>ATA port to which SCSI device is attached</dd></dl>

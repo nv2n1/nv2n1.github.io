@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-mhash/"
 description: "mhash – Hash Library"
 ---
 
-<p> <code>mhash &#8211; Hash Library</code></p>
+<p> <code>mhash -- Hash Library</code></p>
 <h2>VERSION</h2>
 <p> mhash 0.9.2</p>
 <h2>SYNOPSIS</h2>
@@ -105,12 +105,12 @@ int mhash_hmac_deinit(MHASH thread, void *result);</p>
 <dl>
 <dt>int <code>mhash_keygen_ext</code>(keygenid <i>algorithm</i>, KEYGEN <i>algorithm_data</i>, void* <i>keyword</i>, int <i>keysize</i>, unsigned char* <i>password</i>, int <i>passwordlen</i>);</dt>
 <dd> This function, generates a key from a password. The password is read from <i>password</i> and it&#8217;s len should be in <i>passwordlen</i>. The key generation algorithm is specified in <i>algorithm</i>, and that algorithm may (internally) use the KEYGEN structure. The KEYGEN structure consists of:<br/>
-&nbsp;<wbr>typedef struct keygen&nbsp;<wbr>{<br/>
-&nbsp;<wbr>&nbsp;<wbr>hashid&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>hash_algorithm[2];<br/>
-&nbsp;<wbr>&nbsp;<wbr>unsigned int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>count;<br/>
-&nbsp;<wbr>&nbsp;<wbr>void*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>salt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>salt_size;<br/>
-&nbsp;<wbr>}&nbsp;<wbr>KEYGEN; </dd>
+&nbsp;typedef struct keygen&nbsp;{<br/>
+&nbsp;&nbsp;hashid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hash_algorithm[2];<br/>
+&nbsp;&nbsp;unsigned int&nbsp;&nbsp;&nbsp;&nbsp;count;<br/>
+&nbsp;&nbsp;void*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;salt;<br/>
+&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;salt_size;<br/>
+&nbsp;}&nbsp;KEYGEN; </dd>
 <p> The algorithm(s) specified in <i>algorithm_data.hash_algorithm</i>, should be hash algorithms and may be used by the key generation algorithm. Some key generation algorithms may use more than one hash algorithms (view also <i>mhash_keygen_uses_hash_algorithm()</i>). If it is desirable (and supported by the algorithm, eg. KEYGEN_S2K_SALTED) a salt may be specified in <i>algorithm_data.salt</i> of size <i>algorithm_data.salt_size</i> or may be NULL. </p>
 <p> The algorithm may use the <i>algorithm_data.count</i> internally (eg. KEYGEN_S2K_ISALTED). The generated keyword is stored in <i>keyword</i>, which should be (at least) <i>keysize</i> bytes long. The generated keyword is a binary one. Returns a negative number on failure.</p>
 <dt>int <code>mhash_keygen_uses_salt</code>( keygenid <i>algorithm</i>);</dt>

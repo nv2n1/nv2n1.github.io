@@ -10,7 +10,7 @@ description: "flumotion-manager – streaming media server central management"
 
 <p> flumotion-manager &#8211; streaming media server central management</p>
 <h2>SYNOPSIS</h2>
-<p> <code>flumotion-manager</code> [ <code>&#8211;</code> ] [ <code>&#8211;debug</code> <i>debug configuration</i> ] [ <code>-L</code> <i>logdir</i> ] [ <code>-R</code> <i>rundir</i> ] [ <code>-H</code> <i>host</i> ] [ <code>-P</code> <i>port</i> ] [ <code>-T</code> <i>protocol</i> ] [ <code>-C</code> <i>certificate</i> ] [ <code>-n</code> <i>name</i> ] [ <code>-s</code> <i>servicename</i> ] [ <code>-D</code> ] [ <code>&#8211;daemonize-to=directory</code> ] <i>manager.xml [flow1.xml flow2.xml &#8230;]</i> </p>
+<p> <code>flumotion-manager</code> [ <code>--</code> ] [ <code>--debug</code> <i>debug configuration</i> ] [ <code>-L</code> <i>logdir</i> ] [ <code>-R</code> <i>rundir</i> ] [ <code>-H</code> <i>host</i> ] [ <code>-P</code> <i>port</i> ] [ <code>-T</code> <i>protocol</i> ] [ <code>-C</code> <i>certificate</i> ] [ <code>-n</code> <i>name</i> ] [ <code>-s</code> <i>servicename</i> ] [ <code>-D</code> ] [ <code>--daemonize-to=directory</code> ] <i>manager.xml [flow1.xml flow2.xml &#8230;]</i> </p>
 <h2>DESCRIPTION</h2>
 <p> <code>flumotion-manager</code> is the central management component of the flumotion streaming server. <code>flumotion-manager</code> does not actually perform any streaming or encoding itself, it simply acts as a central point for <i>flumotion-worker</i> instances and <i>flumotion-admin</i> administration consoles to connect to. You need to start it before any other flumotion component. When starting flumotion-manager, you need only specify a <i>planet configuration file</i> , but it is frequently helpful to set other options from the command line. </p>
 <p> <code>flumotion-manager</code> can load other configuration files as well, if more than one is specified. These additional configuration files define <i>flows</i> that the manager will run on the workers. This allows you to define your manager configuration in the first configuration file, and your streaming configuration or configurations in one or more additional configurations files. </p>
@@ -49,20 +49,17 @@ description: "flumotion-manager – streaming media server central management"
 <p> In the unlikely event of something in flumotion not working, you might want to debug it. The flumotion tools ( <code>flumotion-worker</code> , <code>flumotion-admin</code> , and <code>flumotion-manager</code> ) all alow you to turn on debugging output in two different ways. </p>
 <p> Firstly, you can use an environment variable, FLU_DEBUG. Secondly, you can launch the program with a -d or &#8211;debug switch. Either approach allows you to specify a debug configuration string with the following syntax: </p>
 <dl>
-<dt>
-</dt><dd> <code>name1:n1,name2:n2,name3:n3</code></dd></dl>
+<dd> <code>name1:n1,name2:n2,name3:n3</code></dd></dl>
 <p> In this syntax, the &#8216;name&#8217; variables can be replaced with the name of a particular module within flumotion (such as &#8216;admin&#8217;, &#8216;twisted&#8217;, etc.). You can also use &#8216;*&#8217; to specify all modules. The &#8216;n&#8217; variables are numbers from 1 to 5, larger numbers corresponding to more verbose output (ERROR, WARN, INFO, DEBUG, and LOG). At level 4, full debugging information is emitted. </p>
 <p> You can also use an abbreviated form where you just supply a single number, thisuses that debug level for all modules. Thus the simplest way to enable full debug output for all modules is to use &#8216;-d 4&#8217; on the command line. </p>
 <p> A more complex example would be &#8216;-d *:3,admin:4&#8217; to set the logging level for the admin module to DEBUG, and for all other modules to INFO. </p>
 <h2>EXAMPLES</h2>
 <p> Simple example, starting flumotion-manager using TCP, in verbose mode: </p>
 <dl>
-<dt>
-</dt><dd> flumotion-manager -v -T tcp conf/managers/default/planet.xml</dd></dl>
+<dd> flumotion-manager -v -T tcp conf/managers/default/planet.xml</dd></dl>
 <p> A slightly more complex example, using two different configuration files and running in the background: </p>
 <dl>
-<dt>
-</dt><dd> flumotion-manager -T tcp -D conf/managers/default/planet.xml conf/managers/mystream.xml </dd>
+<dd> flumotion-manager -T tcp -D conf/managers/default/planet.xml conf/managers/mystream.xml </dd>
 </dl>
 <h2>BUGS</h2>
 <p> Hopefully none. If you find any bugs, please report them at <a rel="nofollow" href="https://core.fluendo.com/trac/cgi-bin/trac.cgi">https://core.fluendo.com/trac/cgi-bin/trac.cgi</a> </p>

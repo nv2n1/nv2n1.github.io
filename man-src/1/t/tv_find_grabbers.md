@@ -5,6 +5,7 @@ name: "tv_find_grabbers"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tv_find_grabbers/"
+description: "tv_find_grabbers - Find all XMLTV grabbers that are installed on the system."
 ---
 
 tv_find_grabbers - Find all XMLTV grabbers that are installed on the system. 
@@ -26,10 +27,10 @@ tv_find_grabbers - Find all XMLTV grabbers that are installed on the system.
 <h2>OPTIONS</h2>
 
  -I &lt;dir&gt; Include a directory in the search for grabbers. May be used 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>multiple times. The default is to search the&nbsp;<wbr>PATH. 
+&nbsp;&nbsp;&nbsp;&nbsp;multiple times. The default is to search the&nbsp;PATH. 
 
  --slow When checking grabbers, compile and run them instead of searching 
-&nbsp;<wbr>their source code for capabilities and description 
+&nbsp;their source code for capabilities and description 
 
  --verbose Print progress information to STDERR.
 

@@ -15,37 +15,37 @@ description: "groupadd – create a new group"
 <dd>The <code>groupadd</code> command creates a new group account using the values specified on the command line plus the default values from the system. The new group will be entered into the system files as needed.</dd>
 <h2>Options</h2>
 <p>The options which apply to the <code>groupadd</code> command are: </p>
-<p> <code>-f</code>, <code>&#8211;force</code></p>
+<p> <code>-f</code>, <code>--force</code></p>
 <dl>
 <dd>This option causes the command to simply exit with success status if the specified group already exists. When used with <code>-g</code>, and the specified GID already exists, another (unique) GID is chosen (i.e. <code>-g</code> is turned off).</dd></dl>
-<p> <code>-g</code>, <code>&#8211;gid</code>&nbsp;<i>GID</i></p>
+<p> <code>-g</code>, <code>--gid</code>&nbsp;<i>GID</i></p>
 <dl>
 <dd>The numerical value of the group&#8217;s ID. This value must be unique, unless the <code>-o</code> option is used. The value must be non-negative. The default is to use the smallest ID value greater than or equal to <code>GID_MIN</code> and greater than every other group. </dd>
 <p> See also the <code>-r</code> option and the <code>GID_MAX</code> description.</dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help message and exit.</dd></dl>
-<p> <code>-K</code>, <code>&#8211;key</code>&nbsp;<i>KEY</i>=<i>VALUE</i></p>
+<p> <code>-K</code>, <code>--key</code>&nbsp;<i>KEY</i>=<i>VALUE</i></p>
 <dl>
 <dd>Overrides /etc/login.defs defaults (GID_MIN, GID_MAX and others). Multiple <code>-K</code> options can be specified. </dd>
 <p> Example: <code>-K</code>&nbsp;<i>GID_MIN</i>=<i>100</i>&nbsp; <code>-K</code>&nbsp;<i>GID_MAX</i>=<i>499</i> </p>
 <p> Note: <code>-K</code>&nbsp;<i>GID_MIN</i>=<i>10</i>,<i>GID_MAX</i>=<i>499</i> doesn&#8217;t work yet.</dl>
-<p> <code>-o</code>, <code>&#8211;non-unique</code></p>
+<p> <code>-o</code>, <code>--non-unique</code></p>
 <dl>
 <dd>This option permits to add a group with a non-unique GID.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;password</code>&nbsp;<i>PASSWORD</i></p>
+<p> <code>-p</code>, <code>--password</code>&nbsp;<i>PASSWORD</i></p>
 <dl>
 <dd>The encrypted password, as returned by <code><a href="/docs/linux/man/3-crypt/">crypt</a></code>(3). The default is to disable the password. </dd>
 <p> <code>Note:</code> This option is not recommended because the password (or encrypted password) will be visible by users listing the processes. </p>
 <p> You should make sure the password respects the system&#8217;s password policy.</dl>
-<p> <code>-r</code>, <code>&#8211;system</code></p>
+<p> <code>-r</code>, <code>--system</code></p>
 <dl>
 <dd>Create a system group. </dd>
 <p> The numeric identifiers of new system groups are chosen in the <code>SYS_GID_MIN</code>&#8211;<code>SYS_GID_MAX</code> range, defined in login.defs, instead of <code>GID_MIN</code>&#8211;<code>GID_MAX</code>.</dl>
-<p> <code>-R</code>, <code>&#8211;root</code>&nbsp;<i>CHROOT_DIR</i></p>
+<p> <code>-R</code>, <code>--root</code>&nbsp;<i>CHROOT_DIR</i></p>
 <dl>
 <dd>Apply changes in the <i>CHROOT_DIR</i> directory and use the configuration files from the <i>CHROOT_DIR</i> directory.</dd></dl>
-<p> <code>-P</code>, <code>&#8211;prefix</code>&nbsp;<i>PREFIX_DIR</i></p>
+<p> <code>-P</code>, <code>--prefix</code>&nbsp;<i>PREFIX_DIR</i></p>
 <dl>
 <dd>Apply changes in the <i>PREFIX_DIR</i> directory and use the configuration files from the <i>PREFIX_DIR</i> directory. This option does not chroot and is intended for preparing a cross-compilation target. Some limitations: NIS and LDAP users/groups are not verified. PAM authentication is using the host files. No SELINUX support.</dd></dl>
 <h2>Configuration</h2>

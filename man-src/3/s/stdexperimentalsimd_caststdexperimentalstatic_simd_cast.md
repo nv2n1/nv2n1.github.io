@@ -4,6 +4,7 @@ name: "stdexperimentalsimd_caststdexperimentalstatic_simd_cast"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalsimd_caststdexperimentalstatic_simd_cast/"
+description: "std::experimental::simd_cast,std::experimental::static_simd_cast - std::experimental::simd_cast,std::experimental::static_simd_cast"
 ---
 
 std::experimental::simd_cast,std::experimental::static_simd_cast - std::experimental::simd_cast,std::experimental::static_simd_cast

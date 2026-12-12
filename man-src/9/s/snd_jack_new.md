@@ -4,6 +4,7 @@ name: "snd_jack_new"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_jack_new/"
+description: "snd_jack_new - Create a new jack"
 ---
 
 snd_jack_new - Create a new jack
@@ -15,7 +16,7 @@ snd_jack_new - Create a new jack
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>the card instance</dd></dl>
+<dl><dd>the card instance</dd></dl>
  
 
  <i>id</i>

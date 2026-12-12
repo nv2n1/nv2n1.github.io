@@ -13,8 +13,7 @@ description: "blkdev_issue_zeroout – zero-fill a block range"
 <h2>Arguments</h2>
 <p><i>bdev</i></p>
 <dl>
-<dd>
-</dd><dd>blockdev to write</dd></dl>
+<dd>blockdev to write</dd></dl>
 <p> <i>sector</i></p>
 <dl>
 <dd>start sector</dd></dl>

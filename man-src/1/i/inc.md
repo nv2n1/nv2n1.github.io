@@ -20,8 +20,7 @@ description: "inc – incorporate new mail"
 <p> If the user&#8217;s profile contains a &#8220;<i>Msg-Protect: nnn</i>&#8221; entry, it will be used as the protection on the newly created messages, otherwise the <code>nmh</code> default of 0600 will be used (on filesystems that support it). For all subsequent operations on these messages, this initially assigned protection will be preserved. </p>
 <p> If the switch <code>-audit</code> <i>audit-file</i> is specified (usually as a default switch in the profile), then <code>inc</code> will append a header line and a line per message to the end of the specified audit-file with the format: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 &lt;&lt;inc&gt;&gt; date
 &lt;scan line for first message&gt;
@@ -75,20 +74,16 @@ description: "inc – incorporate new mail"
 <dt>+folder</dt>
 <dd> defaulted by &#8220;Inbox&#8221; above.</dd>
 <dt>-noaudit</dt>
-<dd>
-</dd><dt>-changecur</dt>
-<dd>
-</dd><dt>-format</dt>
+<dt>-changecur</dt>
+<dt>-format</dt>
 <dd> As described above.</dd>
 <dt>-nosilent</dt>
-<dd>
-</dd><dt>-nosasl</dt>
-<dd>
-</dd><dt>-truncate</dt>
+<dt>-nosasl</dt>
+<dt>-truncate</dt>
 <dd> If <code>-file</code> <i>name</i> not given, -notruncate otherwise.</dd>
 <dt>-width</dt>
 <dd> The width of the terminal.</dd>
 <dt>-nopack</dt>
-<dd></dd></dl>
+</dl>
 <h2>CONTEXT</h2>
 <p> The folder into which messages are being incorporated will become the current folder. The first message incorporated will become the current message, unless the <code>-nochangecur</code> option is specified. This leaves the context ready for a <code>show</code> of the first new message. </p>

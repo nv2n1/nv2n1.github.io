@@ -17,34 +17,34 @@ description: "sieve-test – Pigeonhole's Sieve script tester"
 <p> This is a very useful tool to debug the execution of Sieve scripts. It can be used to verify newly installed scripts for the intended behaviour and it can provide more detailed information about script execution problems that are reported by the Sieve plugin, for example by tracing the execution and evaluation of commands and tests respectively.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a&nbsp;<wbr></code><i>orig-recipient-address</i></dt>
+<dt><code>-a&nbsp;</code><i>orig-recipient-address</i></dt>
 <dd> The original envelope recipient address. This is what Sieve&#8217;s envelope test will compare to when the &quot;to&quot; envelope part is requested. Some tests and actions will also use this as the script owner&#8217;s e-mail address. If this option is omitted, the recipient address is retrieved from the &quot;Envelope-To:&quot;, or &quot;To:&quot; message headers. If none of these headers is present either, the recipient address defaults to <i>recipient [at] example.com</i>.</dd>
-<dt><code>-c&nbsp;<wbr></code><i>config-file</i></dt>
+<dt><code>-c&nbsp;</code><i>config-file</i></dt>
 <dd> Alternative Dovecot configuration file path.</dd>
 <dt><code>-C</code></dt>
 <dd> Force compilation. By default, the compiled binary is stored on disk. When this binary is found during the next execution of <code>sieve-test</code> and its modification time is more recent than the script file, it is used and the script is not compiled again. This option forces the script to be compiled, thus ignoring any present binary. Refer to <code><a href="/docs/linux/man/1-sievec/">sievec</a></code>(1) for more information about Sieve compilation.</dd>
 <dt><code>-D</code></dt>
 <dd> Enable Sieve debugging.</dd>
-<dt><code>-d&nbsp;<wbr></code><i>dump-file</i></dt>
+<dt><code>-d&nbsp;</code><i>dump-file</i></dt>
 <dd> Causes a dump of the generated code to be written to the specified file. This is identical to the dump produced by <code><a href="/docs/linux/man/1-sieve-dump/">sieve-dump</a></code>(1). Using &#8216;-&#8216; as filename causes the dump to be written to <code>stdout</code>.</dd>
 <dt><code>-e</code></dt>
 <dd> Enables true execution of the set of actions that results from running the script. In combination with the <code>-l</code> parameter, the actual delivery of messages can be tested. Note that this will not transmit any messages to remote SMTP recipients. Such actions only print the outgoing message to <code>stdout</code>.</dd>
-<dt><code>-f&nbsp;<wbr></code><i>envelope-sender</i></dt>
+<dt><code>-f&nbsp;</code><i>envelope-sender</i></dt>
 <dd> The envelope sender address (return path). This is what Sieve&#8217;s envelope test will compare to when the &quot;from&quot; envelope part is requested. Also, this is where response messages are &#8216;sent&#8217; to. If this option is omitted, the sender address is retrieved from the &quot;Return-Path:&quot;, &quot;Sender:&quot; or &quot;From:&quot; message headers. If none of these headers is present either, the sender envelope address defaults to <i>sender [at] example.com</i>.</dd>
-<dt><code>-l&nbsp;<wbr></code><i>mail-location</i></dt>
+<dt><code>-l&nbsp;</code><i>mail-location</i></dt>
 <dd> The location of the user&#8217;s mail store. The syntax of this option&#8217;s <i>mail-location</i> parameter is identical to what is used for the mail_location setting in the Dovecot config file. This parameter is typically used in combination with <code>-e</code> to test the actual delivery of messages. If <code>-l</code> is omitted when <code>-e</code> is specified, mail store actions like fileinto and keep are skipped.</dd>
-<dt><code>-m&nbsp;<wbr></code><i>default-mailbox</i></dt>
+<dt><code>-m&nbsp;</code><i>default-mailbox</i></dt>
 <dd> The mailbox where the keep action stores the message. This is &quot;INBOX&quot; by default.</dd>
-<dt><code>-r&nbsp;<wbr></code><i>recipient-address</i></dt>
+<dt><code>-r&nbsp;</code><i>recipient-address</i></dt>
 <dd> The final envelope recipient address. Some tests and actions will use this as the script owner&#8217;s e-mail address. For example, this is what is used by the vacation action to check whether a reply is appropriate. If the <code>-r</code> option is omitted, the orignal envelope recipient address will be used in stead (see <code>-a</code> option for more info).</dd>
-<dt><code>-s&nbsp;<wbr></code><i>script-file</i></dt>
+<dt><code>-s&nbsp;</code><i>script-file</i></dt>
 <dd> Specify additional scripts to be executed before the main script. Multiple <code>-s</code> arguments are allowed and the specified scripts are executed sequentially in the order specified at the command line.</dd>
-<dt><code>-t&nbsp;<wbr></code><i>trace-file</i></dt>
+<dt><code>-t&nbsp;</code><i>trace-file</i></dt>
 <dd> Enables runtime trace debugging. Trace debugging provides detailed insight in the operations performed by the Sieve script. Refer to the runtime trace debugging section below. The trace information is written to the specified file. Using &#8216;-&#8216; as filename causes the trace data to be written to <code>stdout</code>.</dd>
-<dt><code>-T&nbsp;<wbr></code><i>trace-option</i></dt>
+<dt><code>-T&nbsp;</code><i>trace-option</i></dt>
 <dd> Configures runtime trace debugging, which is enabled with the -t option. Refer to the runtime trace debugging section below.</dd>
-<dt><code>-x&nbsp;<wbr></code><i>extensions</i></dt>
-<dd> Set the available extensions. The parameter is a space-separated list of the active extensions. By prepending the extension identifiers with <code>+</code> or <code>&#8211;</code>, extensions can be included or excluded relative to the configured set of active extensions. If no extensions have a <code>+</code> or <code>&#8211;</code> prefix, only those extensions that are explicitly listed will be enabled. Unknown extensions are ignored and a warning is produced. </dd>
+<dt><code>-x&nbsp;</code><i>extensions</i></dt>
+<dd> Set the available extensions. The parameter is a space-separated list of the active extensions. By prepending the extension identifiers with <code>+</code> or <code>--</code>, extensions can be included or excluded relative to the configured set of active extensions. If no extensions have a <code>+</code> or <code>--</code> prefix, only those extensions that are explicitly listed will be enabled. Unknown extensions are ignored and a warning is produced. </dd>
 <p> For example <code>-x</code> &quot;+imapflags -enotify&quot; will enable the deprecated imapflags extension and disable the enotify extension. The rest of the active extensions depends on the <i>sieve_extensions</i> and <i>sieve_global_extensions</i> settings. By default, i.e. when <i>sieve_extensions</i> and <i>sieve_global_extensions</i> remain unconfigured, all supported extensions are available, except for deprecated extensions or those that are still under development. </p>
 </dl>
 <h2>ARGUMENTS</h2>
@@ -81,7 +81,7 @@ description: "sieve-test – Pigeonhole's Sieve script tester"
 <p> Example: </p>
 <p> require &quot;vnd.dovecot.debug&quot;; </p>
 <p> if header :contains &quot;subject&quot; &quot;hello&quot; { </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>debug_log&nbsp;<wbr>&quot;Subject header contains hello!&quot;; </p>
+<p>&nbsp;&nbsp;debug_log&nbsp;&quot;Subject header contains hello!&quot;; </p>
 <p> } </p>
 <p> Tools such as <code>sieve-test</code>, <code>sievec</code> and <code>sieve-dump</code> have support for the vnd.dovecot.debug extension enabled by default and it is not necessary to enable nor possible to disable the availability of the debug extension with the <code>-x</code> option. The logged messages are written to <code>stdout</code> in this case. </p>
 <p> In contrast, for the actual Sieve plugin for the Dovecot LDA (<code><a href="/docs/linux/man/1-dovecot-lda/">dovecot-lda</a></code>(1)) the vnd.dovecot.debug extension needs to be enabled explicitly using the <i>sieve_extensions</i> setting. The messages are then logged to the user&#8217;s private script log file. If used in a global script, the messages are logged through the default Dovecot logging facility.</p>

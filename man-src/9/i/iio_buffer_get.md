@@ -13,8 +13,7 @@ description: "iio_buffer_get – Grab a reference to the buffer"
 <h2>Arguments</h2>
 <p><i>buffer</i></p>
 <dl>
-<dd>
-</dd><dd>The buffer to grab a reference for, may be NULL</dd></dl>
+<dd>The buffer to grab a reference for, may be NULL</dd></dl>
 <h2>Description</h2>
 <p>Returns the pointer to the buffer that was passed into the function.</p>
 <h2>Author</h2>

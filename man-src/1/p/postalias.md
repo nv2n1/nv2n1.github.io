@@ -11,7 +11,7 @@ description: "postalias – Postfix alias database maintenance"
 <p> postalias &#8211; Postfix alias database maintenance </p>
 <h2>SYNOPSIS</h2>
 <p> <code>postalias</code> [<code>-Nfinoprsuvw</code>] [<code>-c </code><i>config_dir</i>] [<code>-d </code><i>key</i>] [<code>-q </code><i>key</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<i>file_type</i>:]<i>file_name</i>&nbsp;&#8230;</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<i>file_type</i>:]<i>file_name</i>&nbsp;&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> The <code><a href="/docs/linux/man/1-postalias/">postalias</a></code>(1) command creates or queries one or more Postfix alias databases, or updates an existing one. The input and output file formats are expected to be compatible with Sendmail version 8, and are expected to be suitable for the use as NIS alias maps. </p>
 <p> If the result files do not exist they will be created with the same group and other read permissions as their source file. </p>
@@ -24,7 +24,7 @@ description: "postalias – Postfix alias database maintenance"
 <dd> Read the <code>main.cf</code> configuration file in the named directory instead of the default configuration directory.</dd>
 <dt><code>-d </code><i>key</i></dt>
 <dd> Search the specified maps for <i>key</i> and remove one entry per map. The exit status is zero when the requested information was found. </dd>
-<p> If a key value of <code>&#8211;</code> is specified, the program reads key values from the standard input stream. The exit status is zero when at least one of the requested keys was found.</p>
+<p> If a key value of <code>--</code> is specified, the program reads key values from the standard input stream. The exit status is zero when at least one of the requested keys was found.</p>
 <dt><code>-f</code></dt>
 <dd> Do not fold the lookup key to lower case while creating or querying a table. </dd>
 <p> With Postfix version 2.3 and later, this option has no effect for regular expression tables. There, case folding is controlled by appending a flag to a pattern.</p>
@@ -41,7 +41,7 @@ description: "postalias – Postfix alias database maintenance"
 <dt><code>-q </code><i>key</i></dt>
 <dd> Search the specified maps for <i>key</i> and write the first value found to the standard output stream. The exit status is zero when the requested information was found. </dd>
 <p> Note: this performs a single query with the key as specified, and does not make iterative queries with substrings of the key as described in the <a href="/docs/linux/man/5-aliases/">aliases</a>(5) manual page. </p>
-<p> If a key value of <code>&#8211;</code> is specified, the program reads key values from the standard input stream and writes one line of <i>key: value</i> output for each key that was found. The exit status is zero when at least one of the requested keys was found.</p>
+<p> If a key value of <code>--</code> is specified, the program reads key values from the standard input stream and writes one line of <i>key: value</i> output for each key that was found. The exit status is zero when at least one of the requested keys was found.</p>
 <dt><code>-r</code></dt>
 <dd> When updating a table, do not complain about attempts to update existing entries, and make those updates anyway.</dd>
 <dt><code>-s</code></dt>

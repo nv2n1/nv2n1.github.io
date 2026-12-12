@@ -108,18 +108,18 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;rvalue overload, n=2<br/>
-&nbsp;<wbr>&nbsp;lvalue overload, n=1<br/>
-&nbsp;<wbr>&nbsp;B<br/>
-&nbsp;<wbr>&nbsp;rvalue overload, n=2<br/>
-&nbsp;<wbr>&nbsp;lvalue overload, n=1<br/>
-&nbsp;<wbr>&nbsp;rvalue overload, n=3</p>
+<p>&nbsp;&nbsp;rvalue overload, n=2<br/>
+&nbsp;&nbsp;lvalue overload, n=1<br/>
+&nbsp;&nbsp;B<br/>
+&nbsp;&nbsp;rvalue overload, n=2<br/>
+&nbsp;&nbsp;lvalue overload, n=1<br/>
+&nbsp;&nbsp;rvalue overload, n=3</p>
 <h2>Complexity</h2>
 <p>Constant</p>
 <h2>See also</h2>
 <p>move obtains an rvalue reference<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i><br/>
 <i>(C++11)</i><br/>
 move_if_noexcept obtains an rvalue reference if the move constructor does not throw<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i><br/>
 <i>(C++11)</i> </p>

@@ -5,6 +5,7 @@ name: "gsm_print"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-gsm_print/"
+description: "gsm_print --- GSM 06.10 supplementary function for debugging"
 ---
 
 gsm_print --- GSM 06.10 supplementary function for debugging

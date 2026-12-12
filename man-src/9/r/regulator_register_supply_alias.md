@@ -13,8 +13,7 @@ description: "regulator_register_supply_alias – Provide device alias for suppl
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device that will be given as the regulator &#8220;consumer&#8221;</dd></dl>
+<dd>device that will be given as the regulator &#8220;consumer&#8221;</dd></dl>
 <p> <i>id</i></p>
 <dl>
 <dd>Supply name or regulator ID</dd></dl>
@@ -32,7 +31,7 @@ description: "regulator_register_supply_alias – Provide device alias for suppl
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

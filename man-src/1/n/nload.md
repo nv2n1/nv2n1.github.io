@@ -11,7 +11,7 @@ description: "nload – displays the current network usage"
 <p> nload &#8211; displays the current network usage </p>
 <h2>SYNOPSIS</h2>
 <p> <code>nload</code> [<code>-a</code> <i>period</i>] [<code>-i</code> <i>max_scaling</i>] [<code>-m</code>] [<code>-o</code> <i>max_scaling</i>] [<code>-t</code> <i>interval</i>] [<code>-u</code> <i>h|H|b|B|k|K|m|M|g|G</i>] [<code>-U</code> <i>h|H|b|B|k|K|m|M|g|G</i>] [<i>devices</i>] </p>
-<p> <code>nload &#8211;help|-h</code> </p>
+<p> <code>nload --help|-h</code> </p>
 <h2>DESCRIPTION</h2>
 <p> <code>nload</code> is a console application which monitors network traffic and bandwidth usage in real time. It visualizes the in- and outgoing traffic using two graphs and provides additional info like the total amount of transfered data and min/max network usage. </p>
 <h2>USAGE</h2>
@@ -37,7 +37,7 @@ description: "nload – displays the current network usage"
 <dd> Same as -u, but for an amount of data, e.g. Bit, kByte, GBit etc. (without &quot;/s&quot;). The default is M.</dd>
 <dt><code>devices</code></dt>
 <dd> Network devices to use. The default is &quot;all&quot;, which means to display all auto-detected devices.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show a short summary of these command line options. </dd>
 </dl>
 <h2>MAIN WINDOW</h2>

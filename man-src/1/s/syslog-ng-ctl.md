@@ -17,33 +17,27 @@ description: "syslog-ng-ctl – Display message statistics and enable verbose, d
 <p> This manual page is only an abstract; for the complete documentation of syslog-ng, see m[blue]<code>The syslog-ng Open Source Edition Administrator Guide</code>m[][2]. </p>
 <p> The <code>syslog-ng-ctl</code> application is a utility that can be used to: </p>
 <dl>
-<dt>
-</dt><dd> &bull; enable/disable various syslog-ng messages for troubleshooting;</dd></dl>
+<dd> &bull; enable/disable various syslog-ng messages for troubleshooting;</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; display statistics about the processed messages.</dd></dl>
+<dd> &bull; display statistics about the processed messages.</dd></dl>
 <h2>ENABLING TROUBLESHOOTING MESSAGES</h2>
 <dl>
 <dt> <code>command</code> [options]</dt></dl>
-<dd>Use the <code>syslog-ng-ctl &lt;command&gt; &#8211;set=on</code> command to display verbose, trace, or debug messages. If you are trying to solve configuration problems, the debug (and occassionally trace) messages are usually sufficient; debug messages are needed mostly for finding software errors. After solving the problem, do not forget to turn these messages off using the <code>syslog-ng-ctl &lt;command&gt; &#8211;set=off</code>. Note that enabling debug messages does not enable verbose and trace messages. </dd>
+<dd>Use the <code>syslog-ng-ctl &lt;command&gt; --set=on</code> command to display verbose, trace, or debug messages. If you are trying to solve configuration problems, the debug (and occassionally trace) messages are usually sufficient; debug messages are needed mostly for finding software errors. After solving the problem, do not forget to turn these messages off using the <code>syslog-ng-ctl &lt;command&gt; --set=off</code>. Note that enabling debug messages does not enable verbose and trace messages. </dd>
 <p> Use <code>syslog-ng-ctl &lt;command&gt;</code> without any parameters to display whether the particular type of messages are enabled or not. </p>
-<p> If you need to use a non-standard control socket to access syslog-ng, use the <code>syslog-ng-ctl &lt;command&gt; &#8211;set=on &#8211;control=&lt;socket&gt;</code> command to specify the socket to use. </p>
+<p> If you need to use a non-standard control socket to access syslog-ng, use the <code>syslog-ng-ctl &lt;command&gt; --set=on --control=&lt;socket&gt;</code> command to specify the socket to use. </p>
 <p> <code>verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Print verbose messages. If syslog-ng was started with the <i>&#8211;stderr</i> or <i>-e</i> option, the messages will be sent to stderr. If not specified, syslog-ng will log such messages to its internal source.</dd></dl>
+<dd> Print verbose messages. If syslog-ng was started with the <i>&#8211;stderr</i> or <i>-e</i> option, the messages will be sent to stderr. If not specified, syslog-ng will log such messages to its internal source.</dd></dl>
 <p> <code>trace</code></p>
 <dl>
-<dt>
-</dt><dd> Print trace messages of how messages are processed. If syslog-ng was started with the <i>&#8211;stderr</i> or <i>-e</i> option, the messages will be sent to stderr. If not specified, syslog-ng will log such messages to its internal source.</dd></dl>
+<dd> Print trace messages of how messages are processed. If syslog-ng was started with the <i>&#8211;stderr</i> or <i>-e</i> option, the messages will be sent to stderr. If not specified, syslog-ng will log such messages to its internal source.</dd></dl>
 <p> <code>debug</code></p>
 <dl>
-<dt>
-</dt><dd> Print debug messages. If syslog-ng was started with the <i>&#8211;stderr</i> or <i>-e</i> option, the messages will be sent to stderr. If not specified, syslog-ng will log such messages to its internal source.</dd></dl>
+<dd> Print debug messages. If syslog-ng was started with the <i>&#8211;stderr</i> or <i>-e</i> option, the messages will be sent to stderr. If not specified, syslog-ng will log such messages to its internal source.</dd></dl>
 <p> Example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 syslog-ng-ctl verbose --set=on
 </pre>
@@ -52,22 +46,19 @@ syslog-ng-ctl verbose --set=on
 <dl>
 <dt> <code>stats</code> [options]</dt></dl>
 <dd>Use the <code>stats</code> command to display statistics about the processed messages. The <code>stats</code> command has the following options: </dd>
-<p> <code>&#8211;control=&lt;socket&gt;</code> or <code>-c</code></p>
+<p> <code>--control=&lt;socket&gt;</code> or <code>-c</code></p>
 <dl>
-<dt>
-</dt><dd> Specify the socket to use to access syslog-ng. Only needed when using a non-standard socket.</dd></dl>
+<dd> Specify the socket to use to access syslog-ng. Only needed when using a non-standard socket.</dd></dl>
 <p> Example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 syslog-ng-ctl stats
 </pre>
 </dd></dl>
 <p> An example output: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 src.internal;
 s_all #0;
@@ -226,28 +217,23 @@ processed;
 <dt> 1.</dt>
 <dd> the official syslog-ng website</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.balabit.com/network-security/syslog-ng/">http://www.balabit.com/network-security/syslog-ng/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.balabit.com/network-security/syslog-ng/">http://www.balabit.com/network-security/syslog-ng/</a></dd></dl>
 <dt> 2.</dt>
 <dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>The syslog-ng Open Source Edition Administrator Guide</code><br/>
-&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>The syslog-ng Open Source Edition Administrator Guide</code><br/>
+&nbsp;&nbsp;</p>
 </dd><dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.balabit.com/support/documentation/">http://www.balabit.com/support/documentation/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.balabit.com/support/documentation/">http://www.balabit.com/support/documentation/</a></dd></dl>
 <dt> 3.</dt>
 <dd> visit the syslog-ng wiki</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.balabit.com/wiki/syslog-ng-faq">http://www.balabit.com/wiki/syslog-ng-faq</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.balabit.com/wiki/syslog-ng-faq">http://www.balabit.com/wiki/syslog-ng-faq</a></dd></dl>
 <dt> 4.</dt>
 <dd> <code>syslog-ng mailing list</code></dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="https://lists.balabit.hu/mailman/listinfo/syslog-ng">https://lists.balabit.hu/mailman/listinfo/syslog-ng</a></dd></dl>
+<dd> <a rel="nofollow" href="https://lists.balabit.hu/mailman/listinfo/syslog-ng">https://lists.balabit.hu/mailman/listinfo/syslog-ng</a></dd></dl>
 <dt> 5.</dt>
 <dd> <code>syslog-ng Insider Blog</code></dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://insider.blogs.balabit.com">http://insider.blogs.balabit.com</a></dd></dl>
+<dd> <a rel="nofollow" href="http://insider.blogs.balabit.com">http://insider.blogs.balabit.com</a></dd></dl>
 </dl>

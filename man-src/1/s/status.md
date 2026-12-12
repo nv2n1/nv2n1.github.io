@@ -5,6 +5,7 @@ name: "status"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-status/"
+description: "status - query fish runtime information Synopsis status [OPTION] Description * -c or --is-command-substitution returns 0 if fish is currently executing a..."
 ---
 
 status - query fish runtime information

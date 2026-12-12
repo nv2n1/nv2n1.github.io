@@ -18,19 +18,17 @@ description: "sgesc2.f –"
 <p> <code>SGESC2</code> solves a system of linear equations using the LU factorization with complete pivoting computed by sgetc2. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SGESC2 solves a system of linear equations
            A * X = scale* RHS
  with a general N-by-N matrix A using the LU factorization with
  complete pivoting computed by SGETC2.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
           The order of the matrix A.
@@ -74,22 +72,19 @@ JPIV is INTEGER array, dimension(N).The pivot indices; for
            On exit, SCALE contains the scale factor. SCALE is chosen
            0 &lt;= SCALE &lt;= 1 to prevent owerflow in the solution.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Bo Kagstrom and Peter Poromaa, Department of Computing Science, Umea University, S-901 87 Umea, Sweden.</dd></dl>
+<dd> Bo Kagstrom and Peter Poromaa, Department of Computing Science, Umea University, S-901 87 Umea, Sweden.</dd></dl>
 <p> Definition at line 115 of file sgesc2.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

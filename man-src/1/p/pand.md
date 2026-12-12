@@ -15,47 +15,47 @@ description: "pand – BlueZ Bluetooth PAN daemon"
 <p> pand &lt;options&gt;</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;show</code> <code>&#8211;list</code> <code>-l</code></dt>
+<dt><code>--show</code> <code>--list</code> <code>-l</code></dt>
 <dd> Show active PAN connections</dd>
-<dt><code>&#8211;listen</code> <code>-s</code></dt>
+<dt><code>--listen</code> <code>-s</code></dt>
 <dd> Listen for PAN connections</dd>
-<dt><code>&#8211;connect</code> <code>-c</code> &lt;bdaddr&gt;</dt>
+<dt><code>--connect</code> <code>-c</code> &lt;bdaddr&gt;</dt>
 <dd> Create PAN connection</dd>
-<dt><code>&#8211;search</code> <code>-Q[duration]</code></dt>
+<dt><code>--search</code> <code>-Q[duration]</code></dt>
 <dd> Search and connect</dd>
-<dt><code>&#8211;kill</code> <code>-k</code> &lt;bdaddr&gt;</dt>
+<dt><code>--kill</code> <code>-k</code> &lt;bdaddr&gt;</dt>
 <dd> Kill PAN connection</dd>
-<dt><code>&#8211;killall</code> <code>-K</code></dt>
+<dt><code>--killall</code> <code>-K</code></dt>
 <dd> Kill all PAN connections</dd>
-<dt><code>&#8211;role</code> <code>-r</code> &lt;role&gt;</dt>
+<dt><code>--role</code> <code>-r</code> &lt;role&gt;</dt>
 <dd> Local PAN role (PANU, NAP, GN)</dd>
-<dt><code>&#8211;service</code> <code>-d</code> &lt;role&gt;</dt>
+<dt><code>--service</code> <code>-d</code> &lt;role&gt;</dt>
 <dd> Remote PAN service (PANU, NAP, GN)</dd>
-<dt><code>&#8211;ethernet</code> <code>-e</code> &lt;name&gt;</dt>
+<dt><code>--ethernet</code> <code>-e</code> &lt;name&gt;</dt>
 <dd> Network interface name</dd>
-<dt><code>&#8211;device</code> <code>-i</code> &lt;bdaddr&gt;</dt>
+<dt><code>--device</code> <code>-i</code> &lt;bdaddr&gt;</dt>
 <dd> Source bdaddr</dd>
-<dt><code>&#8211;nosdp</code> <code>-D</code></dt>
+<dt><code>--nosdp</code> <code>-D</code></dt>
 <dd> Disable SDP</dd>
-<dt><code>&#8211;encrypt</code> <code>-E</code></dt>
+<dt><code>--encrypt</code> <code>-E</code></dt>
 <dd> Enable encryption</dd>
-<dt><code>&#8211;secure</code> <code>-S</code></dt>
+<dt><code>--secure</code> <code>-S</code></dt>
 <dd> Secure connection</dd>
-<dt><code>&#8211;master</code> <code>-M</code></dt>
+<dt><code>--master</code> <code>-M</code></dt>
 <dd> Become the master of a piconet</dd>
-<dt><code>&#8211;nodetach</code> <code>-n</code></dt>
+<dt><code>--nodetach</code> <code>-n</code></dt>
 <dd> Do not become a daemon</dd>
-<dt><code>&#8211;persist</code> <code>-p[interval]</code></dt>
+<dt><code>--persist</code> <code>-p[interval]</code></dt>
 <dd> Persist mode</dd>
-<dt><code>&#8211;cache</code> <code>-C[valid]</code></dt>
+<dt><code>--cache</code> <code>-C[valid]</code></dt>
 <dd> Cache addresses</dd>
-<dt><code>&#8211;pidfile</code> <code>-P &lt;pidfile&gt;</code></dt>
+<dt><code>--pidfile</code> <code>-P &lt;pidfile&gt;</code></dt>
 <dd> Create PID file</dd>
-<dt><code>&#8211;devup</code> <code>-u &lt;script&gt;</code></dt>
+<dt><code>--devup</code> <code>-u &lt;script&gt;</code></dt>
 <dd> Script to run when interface comes up</dd>
-<dt><code>&#8211;devdown</code> <code>-o &lt;script&gt;</code></dt>
+<dt><code>--devdown</code> <code>-o &lt;script&gt;</code></dt>
 <dd> Script to run when interface comes down</dd>
-<dt><code>&#8211;autozap</code> <code>-z</code></dt>
+<dt><code>--autozap</code> <code>-z</code></dt>
 <dd> Disconnect automatically on exit </dd>
 </dl>
 <h2>SCRIPTS</h2>

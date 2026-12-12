@@ -14,23 +14,22 @@ description: "upstart-file-bridge – Bridge between Upstart and inotify"
 <p><code>upstart-file-bridge</code> receives information about kernel file events that <code><a href="/docs/linux/man/7-inotify/">inotify</a></code>(7) has received and creates <code><a href="/docs/linux/man/8-init/">init</a></code>(8) events for them. Supported events exposed to Upstart allow jobs to detect creation, modification and deletion. See <code><a href="/docs/linux/man/7-file-event/">file-event</a></code>(7) for further details. The bridge works by querying the <code><a href="/docs/linux/man/8-init/">init</a></code>(8) daemon at bridge startup time to determine a list of all jobs whose <code>start on</code> or <code>stop on</code> conditions reference the <code>file</code> event. Further, the bridge arranges to be notified automatically when new jobs are created such that any subsequent jobs which reference the <code>file</code> event are also handled (as are job deletions). See <code><a href="/docs/linux/man/7-inotify/">inotify</a></code>(7) and for further details. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;daemon</code></dt>
+<dt><code>--daemon</code></dt>
 <dd>Detach and run in the background.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd>Enable debugging output.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Show brief usage summary.</dd>
-<dt><code>&#8211;user</code></dt>
+<dt><code>--user</code></dt>
 <dd>User-session mode: connect to Upstart via the user session rather than over the D-Bus system bus.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>Enable verbose output.</dd></dl>
 <h2>Job Environment Variables</h2>
 <dl>
 <dt><code>FILE</code></dt>
-<dd>Path to file to watch. When run without <code>&#8211;user</code>, this must be an absolute path. If <code>&#8211;user</code> is specified, certain relative path types are supported:</dd>
+<dd>Path to file to watch. When run without <code>--user</code>, this must be an absolute path. If <code>--user</code> is specified, certain relative path types are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>If the path begins with &#8216;~/&#8217;, the value will be expanded as would be performed by a shell for matching purposes (although when the event is emitted, the original value will be used).</dd>
 <dt>&bull;</dt>
@@ -55,7 +54,7 @@ description: "upstart-file-bridge – Bridge between Upstart and inotify"
 <h2>Notes</h2>
 <dl>
 <dt>&bull;</dt>
-<dd>A single instance of the bridge may be run at the system level, but multiple further instances may be run per user session instance by using the <code>&#8211;user</code>.</dd>
+<dd>A single instance of the bridge may be run at the system level, but multiple further instances may be run per user session instance by using the <code>--user</code>.</dd>
 <dt>&bull;</dt>
 <dd>All job conditions specifying the <code>file</code> event are multi-shot: if the same file event occurs multiple times, the bridge will emit an Upstart event each time.</dd></dl>
 <h2>Limitations</h2>
@@ -63,8 +62,7 @@ description: "upstart-file-bridge – Bridge between Upstart and inotify"
 <dt>&bull;</dt>
 <dd>Since the bridge currently uses <code><a href="/docs/linux/man/7-inotify/">inotify</a></code>(7), it is subject to the same limitations; namely that recursive watches cannot be created reliably in all circumstances. As such, pathological scenarios such as deep directory trees being created and then quickly removed <code>cannot</code> be handled reliably. The following provides advice to minimise unexpected behaviour:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Attempt to only watch for files to be created, modified or deleted in directories that are guaranteed to already exist at the time the job is registered by the bridge.</dd>
 <dt>&bull;</dt>

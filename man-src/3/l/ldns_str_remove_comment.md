@@ -13,7 +13,7 @@ description: "ldns_str_remove_comment"
 <p> #include &lt;stdint.h&gt;<br/>
  #include &lt;stdbool.h&gt; </p>
 <p> #include &lt;ldns/ldns.h&gt; </p>
-<p>&nbsp;<wbr>ldns_str_remove_comment(); </p>
+<p>&nbsp;ldns_str_remove_comment(); </p>
 <h2>DESCRIPTION</h2>
 <dl>
 <dt> <i>ldns_str_remove_comment</i>()</dt></dl>

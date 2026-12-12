@@ -4,6 +4,7 @@ name: "xungrabdevicebutton"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xungrabdevicebutton/"
+description: "XGrabDeviceButton, XUngrabDeviceButton - grab/ungrab extension input device buttons"
 ---
 
 XGrabDeviceButton, XUngrabDeviceButton - grab/ungrab extension input device buttons 

@@ -4,6 +4,7 @@ name: "stdconstructible"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdconstructible/"
+description: "std::Constructible - std::Constructible"
 ---
 
 std::Constructible - std::Constructible
@@ -21,7 +22,7 @@ The Constructible concept specifies that a variable of type T can be initialized
 is_constructible 
 is_trivially_constructible 
 is_nothrow_constructible checks if a type has a constructor for specific arguments 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

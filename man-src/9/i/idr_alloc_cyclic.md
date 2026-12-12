@@ -4,6 +4,7 @@ name: "idr_alloc_cyclic"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-idr_alloc_cyclic/"
+description: "idr_alloc_cyclic - allocate new idr entry in a cyclical fashion"
 ---
 
 idr_alloc_cyclic - allocate new idr entry in a cyclical fashion
@@ -15,7 +16,7 @@ idr_alloc_cyclic - allocate new idr entry in a cyclical fashion
 <h2>Arguments</h2>
 
 <i>idr</i>
-<dl><dd></dd><dd>the (initialized) idr</dd></dl>
+<dl><dd>the (initialized) idr</dd></dl>
  
 
  <i>ptr</i>

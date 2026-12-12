@@ -15,14 +15,10 @@ description: "ppmtoilbm – convert a portable pixmap into an ILBM file"
 <p> Reads a portable pixmap as input. Produces an ILBM file as output. Supported ILBM types are:</p>
 <dl>
 <dt>Normal ILBMs with 1-16 planes.</dt>
-<dd>
-</dd><dt>Amiga HAM with 3-16 planes.</dt>
-<dd>
-</dd><dt>24 bit.</dt>
-<dd>
-</dd><dt>Color map (BMHD + CMAP chunk only, nPlanes = 0).</dt>
-<dd>
-</dd><dt>Unofficial direct color.</dt>
+<dt>Amiga HAM with 3-16 planes.</dt>
+<dt>24 bit.</dt>
+<dt>Color map (BMHD + CMAP chunk only, nPlanes = 0).</dt>
+<dt>Unofficial direct color.</dt>
 <dd> 1-16 planes for each color component.</dd>
 <dt>Chunks written:</dt>
 <dd> BMHD, CMAP, CAMG (only for HAM), BODY (not for colormap files) unofficial DCOL chunk for direct color ILBM</dd></dl>
@@ -38,34 +34,25 @@ description: "ppmtoilbm – convert a portable pixmap into an ILBM file"
 <dt><code>-normal (default)</code></dt>
 <dd> Turns off -hamif/-24if/-dcif, -hamforce/-24force/-dcforce and -cmaponly. Also sets compression type to byterun1.</dd>
 <dt><code>-hamif (*)</code></dt>
-<dd>
-</dd><dt><code>-24if (*)</code></dt>
-<dd>
-</dd><dt><code>-dcif (*)</code></dt>
+<dt><code>-24if (*)</code></dt>
+<dt><code>-dcif (*)</code></dt>
 <dd> Write a HAM/24bit/direct color file if the pixmap does not fit into &lt;maxplanes&gt; planes.</dd>
 <dt><code>-hamforce (*)</code></dt>
-<dd>
-</dd><dt><code>-24force (*)</code></dt>
-<dd>
-</dd><dt><code>-dcforce (*)</code></dt>
+<dt><code>-24force (*)</code></dt>
+<dt><code>-dcforce (*)</code></dt>
 <dd> Write a HAM/24bit/direct color file.</dd>
 <dt><code>-dcbits | -dcplanes r g b</code></dt>
 <dd> (default 5, min 1, max 16). Select number of bits for red, green &amp; blue in a direct color ILBM.</dd>
 <dt><code>-ecs (default)</code></dt>
 <dd> Shortcut for: -hamplanes 6 -maxplanes 5</dd>
 <dt><code>-aga</code></dt>
-<dd>
-</dd><dt><code>Shortcut for: -hamplanes 8 -maxplanes 8</code></dt>
-<dd>
-</dd><dt><code>-ham6</code></dt>
-<dd>
-</dd><dt><code>Shortcut for: -hamplanes 6 -hamforce</code></dt>
-<dd>
-</dd><dt><code>-ham8</code></dt>
+<dt><code>Shortcut for: -hamplanes 8 -maxplanes 8</code></dt>
+<dt><code>-ham6</code></dt>
+<dt><code>Shortcut for: -hamplanes 6 -hamforce</code></dt>
+<dt><code>-ham8</code></dt>
 <dd> Shortcut for: -hamplanes 8 -hamforce</dd>
 <dt><code>-compress (*) (default)</code></dt>
-<dd>
-</dd><dt><code>-cmethod none|byterun1</code></dt>
+<dt><code>-cmethod none|byterun1</code></dt>
 <dd> Compress the BODY chunk. The default compression method is byterun1. Compression requires building the ILBM image in memory; turning compression off allows stream-writing of the image, but the resulting file will usually be 30% to 50% larger. Another alternative is the -savemem option, this will keep memory requirements for compression at a minimum, but is very slow.</dd>
 <dt><code>-map ppmfile</code></dt>
 <dd> Write a normal ILBM using the colors in &lt;ppmfile&gt; as the colormap. The colormap file also determines the number of planes, a -maxplanes or -fixplanes option is ignored.</dd>

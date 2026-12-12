@@ -14,8 +14,8 @@ description: "glutRemoveOverlay – Removes an overlay."
 <p>In openglut.h Ft void Fn glutRemoveOverlay void</p>
 <h2>Description</h2>
 <p>Removes the overlay associated with the Bf Li<br/>
-&nbsp;<wbr>current window Ef<br/>
-&nbsp;<wbr>. </p>
+&nbsp;current window Ef<br/>
+&nbsp;. </p>
 <h2>Caveats</h2>
 <p>Unimplemented. </p>
 <h2>See Also</h2>

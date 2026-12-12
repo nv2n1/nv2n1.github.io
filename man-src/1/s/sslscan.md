@@ -18,53 +18,53 @@ description: "sslscan – Fast SSL/TLS scanner"
  the certificate and output is in text and XML formats. It is TLS SNI aware when used with a supported version of OpenSSL.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>
  Show summary of options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version of program.</dd>
-<dt><code>&#8211;targets=&lt;file&gt;</code></dt>
+<dt><code>--targets=&lt;file&gt;</code></dt>
 <dd> A file containing a list of hosts to check. Hosts can be supplied with ports (i.e. host:port). One target per line.</dd>
-<dt><code>&#8211;no-failed</code></dt>
+<dt><code>--no-failed</code></dt>
 <dd> List only accepted ciphers (default is to listing all ciphers).</dd>
-<dt><code>&#8211;ssl2</code></dt>
+<dt><code>--ssl2</code></dt>
 <dd>
  Only check SSLv2 ciphers.</dd>
-<dt><code>&#8211;ssl3</code></dt>
+<dt><code>--ssl3</code></dt>
 <dd>
  Only check SSLv3 ciphers.</dd>
-<dt><code>&#8211;tls1</code></dt>
+<dt><code>--tls1</code></dt>
 <dd>
  Only check TLSv1 ciphers.</dd>
-<dt><code>&#8211;tls11</code></dt>
+<dt><code>--tls11</code></dt>
 <dd>
  Only check TLSv11 ciphers.</dd>
-<dt><code>&#8211;tls12</code></dt>
+<dt><code>--tls12</code></dt>
 <dd>
  Only check TLSv12 ciphers.</dd>
-<dt><code>&#8211;pk=&lt;file&gt;</code></dt>
+<dt><code>--pk=&lt;file&gt;</code></dt>
 <dd> A file containing the private key or a PKCS#12 file containing a private key/certificate pair (as produced by MSIE and Netscape).</dd>
-<dt><code>&#8211;pkpass=&lt;password&gt;</code></dt>
+<dt><code>--pkpass=&lt;password&gt;</code></dt>
 <dd> The password for the private key or PKCS#12 file.</dd>
-<dt><code>&#8211;certs=&lt;file&gt;</code></dt>
+<dt><code>--certs=&lt;file&gt;</code></dt>
 <dd> A file containing PEM/ASN1 formatted client certificates.</dd>
-<dt><code>&#8211;renegotiation</code></dt>
+<dt><code>--renegotiation</code></dt>
 <dd> Attempt TLS renegotiation</dd>
-<dt><code>&#8211;starttls-ftp</code></dt>
+<dt><code>--starttls-ftp</code></dt>
 <dd> STARTTLS setup for FTP</dd>
-<dt><code>&#8211;starttls-imap</code></dt>
+<dt><code>--starttls-imap</code></dt>
 <dd> STARTTLS setup for IMAP</dd>
-<dt><code>&#8211;starttls-pop3</code></dt>
+<dt><code>--starttls-pop3</code></dt>
 <dd> STARTTLS setup for POP3</dd>
-<dt><code>&#8211;starttls-smtp</code></dt>
+<dt><code>--starttls-smtp</code></dt>
 <dd> STARTTLS setup for SMTP</dd>
-<dt><code>&#8211;starttls-xmpp</code></dt>
+<dt><code>--starttls-xmpp</code></dt>
 <dd> STARTTLS setup for XMPP</dd>
-<dt><code>&#8211;html</code></dt>
+<dt><code>--html</code></dt>
 <dd> Makes a HTML request after a successful connection and returns the server response code.</dd>
-<dt><code>&#8211;bugs</code></dt>
+<dt><code>--bugs</code></dt>
 <dd> Enables workarounds for SSL bugs.</dd>
-<dt><code>&#8211;xml=&lt;file&gt;</code></dt>
+<dt><code>--xml=&lt;file&gt;</code></dt>
 <dd> Output results to an XML file.
 </dd></dl>
 <h2>AUTHOR</h2>

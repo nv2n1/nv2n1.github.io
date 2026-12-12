@@ -14,8 +14,7 @@ description: "newscache – Cache for Network News Transport Protocol (NNTP)"
 <p>NewsCache is a free cache server for USENET News. NewsCache acts to news reading clients like a news server, except that it stores only those articles that have been requested by at least one client. NewsCache targets problems of the current News System like network bandwidth consumption or the IO load caused by news clients. NewsCache acts to the upstream news server like a news reader programm.</p>
 <dl>
 <dt>It supports principles the following modes (for a detailed description read ServerSpec Configuration Options below):</dt>
-<dd>
-</dd><dt><i>cached</i></dt>
+<dt><i>cached</i></dt>
 <dd>NewsCache store every retrieved article in his internal cache. If this article is retrieved by another news reader client, then NewsCache can get the article from his cache instead of retrieving this article again from the upstream newsserver.</dd>
 <dt><i>not-cached</i></dt>
 <dd>NewsCache act as a &quot;proxy&quot; and does&#8217;nt store retrieved article in his local cache. This is usefull for combined multiple local newsserver configuration.</dd>
@@ -26,21 +25,20 @@ description: "newscache – Cache for Network News Transport Protocol (NNTP)"
 <h2>Options</h2>
 <p>This program follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below. For a complete description, see the Info files.</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show summary of options.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd>Show version of program.</dd>
-<dt><code>-f &#8211;fqdn</code></dt>
+<dt><code>-f --fqdn</code></dt>
 <dd>Print what newscache thinks is the fully qualified domain name.</dd>
-<dt><code>-c &#8211;configuration config-file</code></dt>
-<dd>
-</dd><dt><code>-i &#8211;inetd</code></dt>
+<dt><code>-c --configuration config-file</code></dt>
+<dt><code>-i --inetd</code></dt>
 <dd>newscache is used with inetd and read from stdin.</dd>
-<dt><code>-d &#8211;debug</code></dt>
+<dt><code>-d --debug</code></dt>
 <dd>Do not detach.</dd>
-<dt><code>-p &#8211;print-parameter</code></dt>
+<dt><code>-p --print-parameter</code></dt>
 <dd>Print current parameter settings.</dd>
-<dt><code>-o &#8211;configuration-options</code></dt>
+<dt><code>-o --configuration-options</code></dt>
 <dd>Print all options specified in the configure phase. </dd>
 </dl>
 <h2>Signals</h2>
@@ -53,7 +51,7 @@ description: "newscache – Cache for Network News Transport Protocol (NNTP)"
 <h2>Notes</h2>
 <p>Running NewsCache in <code>inetd</code> mode requires a correct inetd configuration. An example configuration line looks like: <code>news stream tcp nowait news /usr/sbin/newscache -i</code> </p>
 <h2>Diagnostics</h2>
-<p>NewsCache logs diagnostics messages with the syslog priority debug. If NewsCache is configured with the <code>&#8211;enabe-debug</code> option, he produce much more messages (for details see the INSTALL file). <code>newscache -o </code> prints out the actual configuration parameter. In some error situation you can try to create a core dump file or debug a client process with gdb (for details see the documentation directory).</p>
+<p>NewsCache logs diagnostics messages with the syslog priority debug. If NewsCache is configured with the <code>--enabe-debug</code> option, he produce much more messages (for details see the INSTALL file). <code>newscache -o </code> prints out the actual configuration parameter. In some error situation you can try to create a core dump file or debug a client process with gdb (for details see the documentation directory).</p>
 <h2>Files</h2>
 <p>/etc/newscache.conf<br/>
  /usr/sbin/newscache<br/>

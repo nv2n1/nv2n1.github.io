@@ -4,6 +4,7 @@ name: "idmap_hash"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-idmap_hash/"
+description: "idmap_hash - DO NOT USE THIS BACKEND"
 ---
 
 idmap_hash - DO NOT USE THIS BACKEND

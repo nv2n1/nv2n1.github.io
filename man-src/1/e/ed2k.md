@@ -16,18 +16,14 @@ description: "ed2k – aMule eD2k link parser"
 <h2>DESCRIPTION</h2>
 <p> Sends the given <i>&lt;eD2k-link&gt;</i> to aMule, i.e. writes it to the file ~/.aMule/ED2KLinks, which will be checked by aMule every second for links.</p>
 <dl>
-<dt><code>[ -c</code> <i>&lt;path&gt;</i>, <code>&#8211;config-dir</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
+<dt><code>[ -c</code> <i>&lt;path&gt;</i>, <code>--config-dir</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
 <dd> Read config from <i>&lt;path&gt;</i> instead of home</dd>
-<dt><code>[ -t</code>, <code>&#8211;category</code>=<i>&lt;num&gt;</i> <code>]</code></dt>
+<dt><code>[ -t</code>, <code>--category</code>=<i>&lt;num&gt;</i> <code>]</code></dt>
 <dd> Set category for passed eD2k links to <i>&lt;num&gt;</i></dd>
-<dt>
-</dt><dd> Loads all link found in the emulecollection given as <i>&lt;ed2k-link&gt;</i></dd>
-<dt>
-</dt><dd> Lists all link found in the emulecollection given as <i>&lt;ed2k-link&gt;</i></dd>
-<dt>
-</dt><dd> Prints a short usage description.</dd>
-<dt>
-</dt><dd> Displays the current version number.</dd>
+<dd> Loads all link found in the emulecollection given as <i>&lt;ed2k-link&gt;</i></dd>
+<dd> Lists all link found in the emulecollection given as <i>&lt;ed2k-link&gt;</i></dd>
+<dd> Prints a short usage description.</dd>
+<dd> Displays the current version number.</dd>
 <dt><code>[ eD2k-link ]</code></dt>
 <dd> Adds an eD2k-link to the core.</dd></dl>
 <p> The eD2k link to be added can be:</p>

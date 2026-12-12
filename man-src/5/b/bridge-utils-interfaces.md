@@ -63,8 +63,7 @@ iface br0 inet static
 <dt><code>bridge_ports</code><i> interface specification</i></dt>
 <dd>this option must exist for the scripts to setup the bridge, with it you specify the ports you want to add to your bridge, either using &quot;none&quot; if you want a bridge without any interfaces or you want to add them later using brctl, or a list of the interfaces you want to add separated by spaces, for example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>bridge_ports eth0 eth4</pre>
 </dd></dl>
@@ -115,7 +114,7 @@ iface br0 inet static
 <dl>
 <dt><i>/etc/network/interfaces</i></dt>
 <dd>definitions of network interfaces See <code><a href="/docs/linux/man/5-interfaces/">interfaces</a></code>(5) for more information.</dd>
-<dd></dd></dl>
+</dl>
 <h2>Known Bugs/Limitations</h2>
 <p>The default values shown here are current values as of this writing, but as they are not related to this package but to the bridge code itself, can change anytime.</p>
 <h2>Author</h2>

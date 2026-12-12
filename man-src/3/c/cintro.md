@@ -255,8 +255,7 @@ description: "C++Intro – Introduction to the GNU libstdc++ man pages"
 <dt><i>libstdc++.so[.N]</i></dt>
 <dd>The library implementation in shared object form. This will be used in preference to the static archive form by default. N will be a number equal to or greater than 3. If N is in the 2.x series, then you are looking at the old libstdc++-v2 library, which we do not maintain.</dd>
 <dt><i>libstdc++.la</i></dt>
-<dd>
-</dd><dt><i>libsupc++.la</i></dt>
+<dt><i>libsupc++.la</i></dt>
 <dd>These are Libtool library files, and should only be used when working with that tool.</dd></dl>
 <h2>Conforming To</h2>
 <p>Almost conforming to <code>International Standard ISO/IEC 14882:1998(E), </code><i>Programming Languages &#8212; C++</i> (aka the C++ standard), in addition to corrections proposed by the Library Working Group, JTC1/SC22/WG21.</p>

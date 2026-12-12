@@ -29,8 +29,8 @@ int lcong48_r(unsigned short param[7],
 </code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> All functions shown above:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Glibc since 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_SVID_SOURCE ||&nbsp;_BSD_SOURCE</p>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Glibc since 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_SVID_SOURCE ||&nbsp;_BSD_SOURCE</p>
 <h2>DESCRIPTION</h2>
 <p> These functions are the reentrant analogs of the functions described in <code><a href="/docs/linux/man/3-drand48/">drand48</a></code>(3). Instead of modifying the global random generator state, they use the supplied data <i>buffer</i>. </p>
 <p> Before the first use, this struct must be initialized, for example, by filling it with zeros, or by calling one of the functions <code>srand48_r</code>(), <code>seed48_r</code>(), or <code>lcong48_r</code>().</p>

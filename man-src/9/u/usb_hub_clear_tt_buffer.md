@@ -4,6 +4,7 @@ name: "usb_hub_clear_tt_buffer"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_hub_clear_tt_buffer/"
+description: "usb_hub_clear_tt_buffer - clear control/bulk TT state in high speed hub"
 ---
 
 usb_hub_clear_tt_buffer - clear control/bulk TT state in high speed hub
@@ -15,7 +16,7 @@ usb_hub_clear_tt_buffer - clear control/bulk TT state in high speed hub
 <h2>Arguments</h2>
 
 <i>urb</i>
-<dl><dd></dd><dd>an URB associated with the failed or incomplete split transaction</dd></dl>
+<dl><dd>an URB associated with the failed or incomplete split transaction</dd></dl>
 
 <h2>Description</h2>
 

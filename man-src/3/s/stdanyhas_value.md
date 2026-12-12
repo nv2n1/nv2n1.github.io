@@ -4,6 +4,7 @@ name: "stdanyhas_value"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdanyhas_value/"
+description: "std::any::has_value - std::any::has_value"
 ---
 
 std::any::has_value - std::any::has_value

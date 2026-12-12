@@ -16,12 +16,12 @@ description: "utf8trans – Transliterate UTF-8 characters according to a table"
 <p> This program is usually used to render characters in Unicode text files as some markup escapes or ASCII transliterations. (It is not intended for general charset conversions.) It provides functionality similar to the character maps in XSLT 2.0 (XML Stylesheet Language &#8211; Transformations, version 2.0).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-m</code>, <code>&#8211;modify</code></dt>
+<dt><code>-m</code>, <code>--modify</code></dt>
 <dd> Modifies the given files in-place with their transliterated output, instead of sending it to standard output. </dd>
 <p> This option is useful for efficient transliteration of many files at once.</p>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show brief usage information and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version and exit.</dd></dl>
 <h2>USAGE</h2>
 <p> The translation is done according to the rules in the &#8216;character map&#8217;, named in the file <i>charmap</i>. It has the following format:</p>

@@ -12,121 +12,121 @@ description: "virt-who – Agent for reporting virtual guest IDs to Subscription
 <p>virt-who [-d] [-i INTERVAL] [-b] [-o] [&#8211;sam|&#8211;satellite5|&#8211;satellite6] [&#8211;libvirt|&#8211;vdsm|&#8211;esx|&#8211;rhevm|&#8211;hyperv]</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>show this help message and exit</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd>Enable debugging output</dd>
-<dt><code>-o</code>, <code>&#8211;one-shot</code></dt>
+<dt><code>-o</code>, <code>--one-shot</code></dt>
 <dd>Send the list of guest IDs and exit immediately</dd>
-<dt><code>-i</code> INTERVAL, <code>&#8211;interval</code>=<i>INTERVAL</i></dt>
+<dt><code>-i</code> INTERVAL, <code>--interval</code>=<i>INTERVAL</i></dt>
 <dd>Acquire and send guest information each N seconds; note that this option is recommendation only, requested interval might not been honoured and the actual interval might be longer or shorter depending on backend that is used.</dd>
-<dt><code>-p</code>, <code>&#8211;print</code></dt>
+<dt><code>-p</code>, <code>--print</code></dt>
 <dd>Print the host/guests association in JSON format to stdout</dd>
-<dt><code>-c</code>, <code>&#8211;config</code></dt>
+<dt><code>-c</code>, <code>--config</code></dt>
 <dd>Use configuration file directly, can be used multiple times. See <a href="/docs/linux/man/5-virt-who-config/">virt-who-config</a>(5) for details about configuration file format.</dd>
-<dd></dd></dl>
+</dl>
 <h3>Virtualization backend</h3>
 <dl>
 <dd>Choose virtualization backend that should be used to gather host/guest associations</dd>
-<dt><code>&#8211;libvirt</code></dt>
+<dt><code>--libvirt</code></dt>
 <dd>Use libvirt to list virtual guests [default]</dd>
-<dt><code>&#8211;vdsm</code></dt>
+<dt><code>--vdsm</code></dt>
 <dd>Use vdsm to list virtual guests</dd>
-<dt><code>&#8211;esx</code></dt>
+<dt><code>--esx</code></dt>
 <dd>Register ESX machines using vCenter</dd>
-<dt><code>&#8211;rhevm</code></dt>
+<dt><code>--rhevm</code></dt>
 <dd>Register guests using RHEV-M</dd>
-<dt><code>&#8211;hyperv</code></dt>
+<dt><code>--hyperv</code></dt>
 <dd>Register guests using Hyper-V</dd>
-<dt><code>&#8211;xen</code></dt>
+<dt><code>--xen</code></dt>
 <dd>Register XEN machines using XenServer</dd>
-<dd></dd></dl>
+</dl>
 <h3>Subscription manager</h3>
 <dl>
 <dd>Choose where the host/guest associations should be reported</dd>
-<dt><code>&#8211;sam</code></dt>
+<dt><code>--sam</code></dt>
 <dd>Report host/guest associations to the Subscription Asset Manager or Satellite 6 [default]</dd>
-<dt><code>&#8211;satellite5</code></dt>
+<dt><code>--satellite5</code></dt>
 <dd>Report host/guest associations to the Satellite 5 server</dd>
-<dd><code>&#8211;satellite6</code> Report host/guest associations to the Satellite 6 server</dd>
-<dd></dd></dl>
+<dd><code>--satellite6</code> Report host/guest associations to the Satellite 6 server</dd>
+</dl>
 <h3>Libvirt options</h3>
 <dl>
-<dd>Use this options with <code>&#8211;libvirt</code></dd>
-<dt><code>&#8211;libvirt-owner</code>=<i>OWNER</i></dt>
+<dd>Use this options with <code>--libvirt</code></dd>
+<dt><code>--libvirt-owner</code>=<i>OWNER</i></dt>
 <dd>Organization who has purchased subscriptions of the products, same as current system registration by default</dd>
-<dt><code>&#8211;libvirt-env</code>=<i>ENV</i></dt>
+<dt><code>--libvirt-env</code>=<i>ENV</i></dt>
 <dd>Environment where the libvirt server belongs to, same as current system registration by default</dd>
-<dt><code>&#8211;libvirt-server</code>=<i>SERVER</i></dt>
+<dt><code>--libvirt-server</code>=<i>SERVER</i></dt>
 <dd>URL of the remote libvirt server to connect to, local server by default</dd>
-<dt><code>&#8211;libvirt-username</code>=<i>USERNAME</i></dt>
+<dt><code>--libvirt-username</code>=<i>USERNAME</i></dt>
 <dd>Username for connecting to libvirt, username of current user by default</dd>
-<dt><code>&#8211;libvirt-password</code>=<i>PASSWORD</i></dt>
+<dt><code>--libvirt-password</code>=<i>PASSWORD</i></dt>
 <dd>Password for connecting to libvirt. This option doesn&#8217;t work with ssh transport (default), copy your public ssh key to the remote machine.</dd>
-<dd></dd></dl>
+</dl>
 <h3>vCenter/ESX options</h3>
 <dl>
-<dd>Use this options with <code>&#8211;esx</code></dd>
-<dt><code>&#8211;esx-owner</code>=<i>OWNER</i></dt>
+<dd>Use this options with <code>--esx</code></dd>
+<dt><code>--esx-owner</code>=<i>OWNER</i></dt>
 <dd>Organization who has purchased subscriptions of the products</dd>
-<dt><code>&#8211;esx-env</code>=<i>ENV</i></dt>
+<dt><code>--esx-env</code>=<i>ENV</i></dt>
 <dd>Environment where the vCenter server belongs to</dd>
-<dt><code>&#8211;esx-server</code>=<i>SERVER</i></dt>
+<dt><code>--esx-server</code>=<i>SERVER</i></dt>
 <dd>URL of the vCenter server to connect to</dd>
-<dt><code>&#8211;esx-username</code>=<i>USERNAME</i></dt>
+<dt><code>--esx-username</code>=<i>USERNAME</i></dt>
 <dd>Username for connecting to vCenter</dd>
-<dt><code>&#8211;esx-password</code>=<i>PASSWORD</i></dt>
+<dt><code>--esx-password</code>=<i>PASSWORD</i></dt>
 <dd>Password for connecting to vCenter</dd>
-<dd></dd></dl>
+</dl>
 <h3>RHEV-M options</h3>
 <dl>
-<dd>Use this options with <code>&#8211;rhevm</code></dd>
-<dt><code>&#8211;rhevm-owner</code>=<i>OWNER</i></dt>
+<dd>Use this options with <code>--rhevm</code></dd>
+<dt><code>--rhevm-owner</code>=<i>OWNER</i></dt>
 <dd>Organization who has purchased subscriptions of the products</dd>
-<dt><code>&#8211;rhevm-env</code>=<i>ENV</i></dt>
+<dt><code>--rhevm-env</code>=<i>ENV</i></dt>
 <dd>Environment where the RHEV-M belongs to</dd>
-<dt><code>&#8211;rhevm-server</code>=<i>SERVER</i></dt>
+<dt><code>--rhevm-server</code>=<i>SERVER</i></dt>
 <dd>URL of the RHEV-M server to connect to</dd>
-<dt><code>&#8211;rhevm-username</code>=<i>USERNAME</i></dt>
+<dt><code>--rhevm-username</code>=<i>USERNAME</i></dt>
 <dd>Username for connecting to RHEV-M</dd>
-<dt><code>&#8211;rhevm-password</code>=<i>PASSWORD</i></dt>
+<dt><code>--rhevm-password</code>=<i>PASSWORD</i></dt>
 <dd>Password for connecting to RHEV-M</dd>
-<dd></dd></dl>
+</dl>
 <h3>Hyper-V options</h3>
 <dl>
-<dd>Use this options with <code>&#8211;hyperv</code></dd>
-<dt><code>&#8211;hyperv-owner</code>=<i>OWNER</i></dt>
+<dd>Use this options with <code>--hyperv</code></dd>
+<dt><code>--hyperv-owner</code>=<i>OWNER</i></dt>
 <dd>Organization who has purchased subscriptions of the products</dd>
-<dt><code>&#8211;hyperv-env</code>=<i>ENV</i></dt>
+<dt><code>--hyperv-env</code>=<i>ENV</i></dt>
 <dd>Environment where the Hyper-V belongs to</dd>
-<dt><code>&#8211;hyperv-server</code>=<i>SERVER</i></dt>
+<dt><code>--hyperv-server</code>=<i>SERVER</i></dt>
 <dd>URL of the Hyper-V server to connect to</dd>
-<dt><code>&#8211;hyperv-username</code>=<i>USERNAME</i></dt>
+<dt><code>--hyperv-username</code>=<i>USERNAME</i></dt>
 <dd>Username for connecting to Hyper-V</dd>
-<dt><code>&#8211;hyperv-password</code>=<i>PASSWORD</i></dt>
+<dt><code>--hyperv-password</code>=<i>PASSWORD</i></dt>
 <dd>Password for connecting to Hyper-V</dd></dl>
 <h3>XenServer options</h3>
 <dl>
-<dd>Use this options with <code>&#8211;xen</code></dd>
-<dt><code>&#8211;xen-owner</code>=<i>OWNER</i></dt>
+<dd>Use this options with <code>--xen</code></dd>
+<dt><code>--xen-owner</code>=<i>OWNER</i></dt>
 <dd>Organization who has purchased subscriptions of the products</dd>
-<dt><code>&#8211;xen-env</code>=<i>ENV</i></dt>
+<dt><code>--xen-env</code>=<i>ENV</i></dt>
 <dd>Environment where the XenServer belongs to</dd>
-<dt><code>&#8211;xen-server</code>=<i>SERVER</i></dt>
+<dt><code>--xen-server</code>=<i>SERVER</i></dt>
 <dd>URL of the XenServer server to connect to</dd>
-<dt><code>&#8211;xen-username</code>=<i>USERNAME</i></dt>
+<dt><code>--xen-username</code>=<i>USERNAME</i></dt>
 <dd>Username for connecting to XenServer</dd>
-<dt><code>&#8211;xen-password</code>=<i>PASSWORD</i></dt>
+<dt><code>--xen-password</code>=<i>PASSWORD</i></dt>
 <dd>Password for connecting to XenServer</dd>
-<dd></dd></dl>
+</dl>
 <h3>Satellite 5 options:</h3>
 <dl>
-<dd>Use this options with <code>&#8211;satellite5</code></dd>
-<dt><code>&#8211;satellite-server</code>=<i>SAT_SERVER</dt>
+<dd>Use this options with <code>--satellite5</code></dd>
+<dt><code>--satellite-server</code>=<i>SAT_SERVER</dt>
 <dd>Satellite server URL</dd>
-<dt></i><code>&#8211;satellite-username</code>=<i>SAT_USERNAME</dt>
+<dt></i><code>--satellite-username</code>=<i>SAT_USERNAME</dt>
 <dd>Username for connecting to Satellite server</dd>
-<dt></i><code>&#8211;satellite-password</code>=<i>SAT_PASSWORD</dt>
+<dt></i><code>--satellite-password</code>=<i>SAT_PASSWORD</dt>
 <dd>Password for connecting to Satellite server</dd></dl>
 <p> </i></p>
 <h2>Environment</h2>
@@ -191,12 +191,12 @@ description: "virt-who – Agent for reporting virtual guest IDs to Subscription
 <h2>Security</h2>
 <p>Virt-who may present security concerns in some scenarios because it needs access to every hypervisor in the environment. To minimize security risk, virt-who is a network client, not a server. It only does outbound connections to find and register new hypervisors and does not need access to any virtual machines. To further reduce risk, deploy virt-who in a small virtual machine with a minimal installation and lock it down from any unsolicited inbound network connections. </p>
 <p> Here is a list of ports that need to be open for different hypervisors: </p>
-<p>&nbsp;<wbr>VMWare ESX/vCenter: 443/tcp<br/>
-&nbsp;<wbr>Hyper-V: 5985/tcp<br/>
-&nbsp;<wbr>RHEV-M: 443/tcp or 8443/tcp&nbsp;<wbr>(depending on version)<br/>
-&nbsp;<wbr>XenServer: 443/tcp<br/>
-&nbsp;<wbr>libvirt: depending on transport type, default&nbsp;<wbr>(for remote connections)&nbsp;<wbr>is qemu over ssh on port 22<br/>
-&nbsp;<wbr>local libvirt and vdsm use local connections and don&#8217;t need open ports </p>
+<p>&nbsp;VMWare ESX/vCenter: 443/tcp<br/>
+&nbsp;Hyper-V: 5985/tcp<br/>
+&nbsp;RHEV-M: 443/tcp or 8443/tcp&nbsp;(depending on version)<br/>
+&nbsp;XenServer: 443/tcp<br/>
+&nbsp;libvirt: depending on transport type, default&nbsp;(for remote connections)&nbsp;is qemu over ssh on port 22<br/>
+&nbsp;local libvirt and vdsm use local connections and don&#8217;t need open ports </p>
 <p> virt-who also needs to have access to Subscription Asset Manager, Satellite 5, or Satellite 6. Default port is 443/tcp. All the ports might be changed by system administrators. </p>
 <p> Using the same network for machine running virt-who as for hypervisor management software instead of production VM networks is suggested.</p>
 <h2>Author</h2>

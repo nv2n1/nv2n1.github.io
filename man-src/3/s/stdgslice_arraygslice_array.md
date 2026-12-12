@@ -4,6 +4,7 @@ name: "stdgslice_arraygslice_array"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdgslice_arraygslice_array/"
+description: "std::gslice_array<T>::~gslice_array - std::gslice_array<T>::~gslice_array"
 ---
 
 std::gslice_array&lt;T&gt;::~gslice_array - std::gslice_array&lt;T&gt;::~gslice_array

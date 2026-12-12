@@ -14,8 +14,7 @@ description: "vpBruteForceRender – render using a simple brute-force method"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpBruteForceRender(</code><i>vpc</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd></dl>
+<dd>vpContext *<i>vpc;</i></dd></dl>
 <h2>Arguments</h2>
 <dl>
 <dt><i>vpc</i></dt>

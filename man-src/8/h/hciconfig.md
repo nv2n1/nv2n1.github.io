@@ -16,9 +16,9 @@ description: "hciconfig – configure Bluetooth devices"
 <p><code>hciconfig</code> is used to configure Bluetooth devices. <i>hciX</i> is the name of a Bluetooth device installed in the system. If <i>hciX</i> is not given, <code>hciconfig</code> prints name and basic information about all the Bluetooth devices installed in the system. If <i>hciX</i> is given but no command is given, it prints basic information on device <i>hciX</i> only. Basic information is interface type, BD address, ACL MTU, SCO MTU, flags (up, init, running, raw, page scan enabled, inquiry scan enabled, inquiry, authentication enabled, encryption enabled).</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Gives a list of possible commands.</dd>
-<dt><code>-a, &#8211;all</code></dt>
+<dt><code>-a, --all</code></dt>
 <dd>Other than the basic info, print features, packet type, link policy, link mode, name, class, version.</dd></dl>
 <h2>Commands</h2>
 <dl>

@@ -5,6 +5,7 @@ name: "perl5181delta"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perl5181delta/"
+description: "perl5181delta - what is new for perl v5.18.1"
 ---
 
 perl5181delta - what is new for perl v5.18.1 

@@ -37,11 +37,11 @@ description: "tifficc – little cms ICC profile applier for TIFF."
 <dd> SoftProof intent.</dd>
 <dt><code>-n</code></dt>
 <dd> Ignore embedded profile on input.</dd>
-<dt><code>-p&nbsp;<wbr></code><i>profile</i></dt>
+<dt><code>-p&nbsp;</code><i>profile</i></dt>
 <dd> Soft proof profile.</dd>
-<dt><code>-o&nbsp;<wbr></code><i>profile</i></dt>
+<dt><code>-o&nbsp;</code><i>profile</i></dt>
 <dd> Output profile (defaults to sRGB).</dd>
-<dt><code>-s&nbsp;<wbr></code><i>profile</i></dt>
+<dt><code>-s&nbsp;</code><i>profile</i></dt>
 <dd> Save embedded profile as &lt;new profile&gt;</dd>
 <dt><code>-t &lt;0,1,2,3&gt;</code></dt>
 <dd> Intent (0=Perceptual, 1=Colorimetric, 2=Saturation, 3=Absolute).</dd>

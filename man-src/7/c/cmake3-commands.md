@@ -244,10 +244,10 @@ add_executable(... $&lt;TARGET_OBJECTS:objlib&gt; ...)</pre>
 <p>Sets the given <code>&lt;variable&gt;</code> to a command-line string of the form: </p>
 <pre>&lt;cmake&gt; --build . [--config &lt;config&gt;] [--target &lt;target&gt;] [-- -i]</pre>
 <p>where <code>&lt;cmake&gt;</code> is the location of the <code><a href="/docs/linux/man/1-cmake3/">cmake3</a>(1)</code> command-line tool, and <code>&lt;config&gt;</code> and <code>&lt;target&gt;</code> are the values provided to the <code>CONFIGURATION</code> and <code>TARGET</code> options, if any. The trailing <code>&#8212; -i</code> option is added for <i>Makefile Generators</i> if policy <code>CMP0061</code> is not set to <code>NEW</code>. </p>
-<p> When invoked, this <code>cmake &#8211;build</code> command line will launch the underlying build system tool. </p>
+<p> When invoked, this <code>cmake --build</code> command line will launch the underlying build system tool. </p>
 <pre>build_command(&lt;cachevariable&gt; &lt;makecommand&gt;)</pre>
 <p>This second signature is deprecated, but still available for backwards compatibility. Use the first signature instead. </p>
-<p> It sets the given <code>&lt;cachevariable&gt;</code> to a command-line string as above but without the <code>&#8211;target</code> option. The <code>&lt;makecommand&gt;</code> is ignored but should be the full path to devenv, nmake, make or one of the end user build tools for legacy invocations. </p>
+<p> It sets the given <code>&lt;cachevariable&gt;</code> to a command-line string as above but without the <code>--target</code> option. The <code>&lt;makecommand&gt;</code> is ignored but should be the full path to devenv, nmake, make or one of the end user build tools for legacy invocations. </p>
 <p> <code>NOTE:</code> In CMake versions prior to 3.0 this command returned a command line that directly invokes the native build tool for the current generator. Their implementation of the <code>PROJECT_NAME</code> option had no useful effects, so CMake now warns on use of the option.</p>
 <h3>cmake_host_system_information</h3>
 <p>Query host system specific information. </p>
@@ -1254,7 +1254,7 @@ REALPATH = Full path to existing file with symlinks resolved</pre>
 <h3>get_test_property</h3>
 <p>Get a property of the test. </p>
 <pre>get_test_property(test property VAR)</pre>
-<p>Get a property from the test. The value of the property is stored in the variable <code>VAR</code>. If the test or property is not found, <code>VAR</code> will be set to &quot;NOTFOUND&quot;. For a list of standard properties you can type <code>cmake &#8211;help-property-list</code>. </p>
+<p>Get a property from the test. The value of the property is stored in the variable <code>VAR</code>. If the test or property is not found, <code>VAR</code> will be set to &quot;NOTFOUND&quot;. For a list of standard properties you can type <code>cmake --help-property-list</code>. </p>
 <p> See also the more general <code>get_property()</code> command.</p>
 <h3>if</h3>
 <p>Conditionally execute a group of commands. </p>
@@ -1938,7 +1938,7 @@ string(COMPARE GREATER &lt;string1&gt; &lt;string2&gt; &lt;output variable&gt;)<
 <dt>&bull;</dt>
 <dd><code>A plain library name</code>: The generated link line will ask the linker to search for the library (e.g. <code>foo</code> becomes <code>-lfoo</code> or <code>foo.lib</code>).</dd>
 <dt>&bull;</dt>
-<dd><code>A link flag</code>: Item names starting with <code>&#8211;</code>, but not <code>-l</code> or <code>-framework</code>, are treated as linker flags. Note that such flags will be treated like any other library link item for purposes of transitive dependencies, so they are generally safe to specify only as private link items that will not propagate to dependents.</dd>
+<dd><code>A link flag</code>: Item names starting with <code>--</code>, but not <code>-l</code> or <code>-framework</code>, are treated as linker flags. Note that such flags will be treated like any other library link item for purposes of transitive dependencies, so they are generally safe to specify only as private link items that will not propagate to dependents.</dd>
 <dt>&bull;</dt>
 <dd>A <code>debug</code>, <code>optimized</code>, or <code>general</code> keyword immediately followed by another <code>&lt;item&gt;</code>. The item following such a keyword will be used only for the corresponding build configuration. The <code>debug</code> keyword corresponds to the <code>Debug</code> configuration (or to configurations named in the <code>DEBUG_CONFIGURATIONS</code> global property if it is set). The <code>optimized</code> keyword corresponds to all other configurations. The <code>general</code> keyword corresponds to all configurations, and is purely optional. Higher granularity may be achieved for per-configuration rules by creating and linking to <i>IMPORTED library targets</i>. </dd>
 <p> Items containing <code>::</code>, such as <code>Foo::Bar</code>, are assumed to be <i>IMPORTED</i> or <i>ALIAS</i> library target names and will cause an error if no such target exists. See policy <code>CMP0028</code>. </p>
@@ -2020,7 +2020,7 @@ target_link_libraries(cmTryCompileExec ${LINK_LIBRARIES})</pre>
 <p> If this option is specified, any <code>-DLINK_LIBRARIES=&#8230;</code> value given to the <code>CMAKE_FLAGS</code> option will be ignored.</p>
 <dt><code>OUTPUT_VARIABLE &lt;var&gt;</code></dt>
 <dd>Store the output from the build process the given variable. </dd>
-<p> In this version all files in <code>&lt;bindir&gt;/CMakeFiles/CMakeTmp</code> will be cleaned automatically. For debugging, <code>&#8211;debug-trycompile</code> can be passed to <code>cmake3</code> to avoid this clean. However, multiple sequential <code>try_compile</code> operations reuse this single output directory. If you use <code>&#8211;debug-trycompile</code>, you can only debug one <code>try_compile</code> call at a time. The recommended procedure is to protect all <code>try_compile</code> calls in your project by <code>if(NOT DEFINED RESULT_VAR)</code> logic, configure with cmake all the way through once, then delete the cache entry associated with the try_compile call of interest, and then re-run cmake again with <code>&#8211;debug-trycompile</code>.</dl>
+<p> In this version all files in <code>&lt;bindir&gt;/CMakeFiles/CMakeTmp</code> will be cleaned automatically. For debugging, <code>--debug-trycompile</code> can be passed to <code>cmake3</code> to avoid this clean. However, multiple sequential <code>try_compile</code> operations reuse this single output directory. If you use <code>--debug-trycompile</code>, you can only debug one <code>try_compile</code> call at a time. The recommended procedure is to protect all <code>try_compile</code> calls in your project by <code>if(NOT DEFINED RESULT_VAR)</code> logic, configure with cmake all the way through once, then delete the cache entry associated with the try_compile call of interest, and then re-run cmake again with <code>--debug-trycompile</code>.</dl>
 <h3>Other Behavior Settings</h3>
 <p>If set, the following variables are passed in to the generated try_compile CMakeLists.txt to initialize compile target properties with default values:</p>
 <dl>
@@ -2397,7 +2397,7 @@ Submit = nothing</pre>
 <dt><code>PARALLEL_LEVEL &lt;level&gt;</code></dt>
 <dd>Specify a positive number representing the number of tests to be run in parallel.</dd>
 <dt><code>TEST_LOAD &lt;threshold&gt;</code></dt>
-<dd>While running tests in parallel, try not to start tests when they may cause the CPU load to pass above a given threshold. If not specified the <code>CTEST_TEST_LOAD</code> variable will be checked, and then the <code>&#8211;test-load</code> command-line argument to <code><a href="/docs/linux/man/1-ctest3/">ctest3</a>(1)</code>. See also the <code>TestLoad</code> setting in the <i>CTest Test Step</i>.</dd>
+<dd>While running tests in parallel, try not to start tests when they may cause the CPU load to pass above a given threshold. If not specified the <code>CTEST_TEST_LOAD</code> variable will be checked, and then the <code>--test-load</code> command-line argument to <code><a href="/docs/linux/man/1-ctest3/">ctest3</a>(1)</code>. See also the <code>TestLoad</code> setting in the <i>CTest Test Step</i>.</dd>
 <dt><code>SCHEDULE_RANDOM &lt;ON|OFF&gt;</code></dt>
 <dd>Launch tests in a random order. This may be useful for detecting implicit test dependencies.</dd>
 <dt><code>STOP_TIME &lt;time-of-day&gt;</code></dt>

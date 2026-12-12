@@ -4,6 +4,7 @@ name: "stdfeupdateenv"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfeupdateenv/"
+description: "std::feupdateenv - std::feupdateenv"
 ---
 
 std::feupdateenv - std::feupdateenv
@@ -26,11 +27,11 @@ envp - pointer to the object of type std::fenv_t set by an earlier call to std::
 <h2>See also</h2>
 
 feholdexcept saves the environment, clears all status flags and ignores all future errors 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 
 fegetenv saves or restores the current floating point environment 
 fesetenv <i>(function)</i> 
 <i>(C++11)</i> 
 FE_DFL_ENV default floating-point environment 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(macro constant) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(macro constant) 
 <i>(C++11)</i> 

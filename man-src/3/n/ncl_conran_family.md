@@ -4,6 +4,7 @@ name: "ncl_conran_family"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_conran_family/"
+description: "Conran_family - is a set of two dimensional contour mapping routines for irregularly distributed data. There are three Conran_family entries, CONRAN,..."
 ---
 
 Conran_family - is a set of two dimensional contour mapping routines for irregularly distributed data. 

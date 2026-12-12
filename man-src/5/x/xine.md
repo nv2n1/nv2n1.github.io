@@ -20,7 +20,7 @@ description: "xine – a free video player"
 <dd><code>dvd:/[</code><i>device_name</i><code>][/</code><i>title</i><code>[.</code><i>part</i><code>]]</code><br/>
  <code>dvd:/</code><i>DVD_image_file</i><code>[/</code><i>title</i><code>[.</code><i>part</i><code>]]</code><br/>
  <code>dvd:/</code><i>DVD_directory</i><code>[/</code><i>title</i><code>[.</code><i>part</i><code>]]</code><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>(use the path of the directory which contains VIDEO_TS)</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(use the path of the directory which contains VIDEO_TS)</dd>
 <p> <code><a href="vcd://[">vcd://[</a></code><i>CD_image_or_device_name</i><code>][@[</code><i>letter</i><code>]</code><i>number</i><code>]</code><br/>
  <code>vcdo://</code><i>track_number</i><br/>
  <code>cdda:/[</code><i>device</i><code>][/</code><i>track_number</i><code>]</code></dl>
@@ -29,14 +29,14 @@ description: "xine – a free video player"
 <dd><code>v4l://[</code><i>tuner_device</i><code>/</code><i>frequency</i><code>]</code><br/>
  <code>v4l2://</code><i>tuner_device</i><br/>
  <code>dvb://</code><i>channel_number</i><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>(nth channel in your channels.conf)</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(nth channel in your channels.conf)</dd>
 <p> <code>dvb://</code><i>channel_name</i><br/>
  <code>dvbc://</code><i>channel_name</i><code>:</code><i>tuning_parameters</i><br/>
  <code>dvbs://</code><i>channel_name</i><code>:</code><i>tuning_parameters</i><br/>
  <code>dvbt://</code><i>channel_name</i><code>:</code><i>tuning_parameters</i><br/>
  <code>dvba://</code><i>channel_name</i><code>:</code><i>tuning_parameters</i><br/>
  <code>pvr:/</code><i>tmp_files_path</i><code>!</code><i>saved_files_path</i><code>!</code><i>max_page_age</i><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>(for WinTV PVR 250 and 350)
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(for WinTV PVR 250 and 350)
 </dl>
 <dl>
 <dt>&bull; Network:</dt>
@@ -44,7 +44,7 @@ description: "xine – a free video player"
  <code>tcp://</code><i>host</i><code>[:</code><i>port</i><code>]</code><br/>
  <code>udp://</code><i>host</i><code>[:</code><i>port</i><code>[?iface=</code><i>interface</i><code>]]</code><br/>
  <code>rtp://</code><i>host</i><code>[:</code><i>port</i><code>[?iface=</code><i>interface</i><code>]]</code><br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>(default port for tcp, udp and rtp is 7658)</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(default port for tcp, udp and rtp is 7658)</dd>
 <p> <code><a href="smb://...">smb://&#8230;</a></code><br/>
  <code>mms://</code><i>host&#8230;</i><br/>
  <code>pnm://</code><i>host&#8230;</i><br/>
@@ -183,7 +183,7 @@ description: "xine – a free video player"
 <dd>Save the stream (if allowed) to the named file, relative to the directory given by the option &quot;media.capture.save_dir&quot;.</dd>
 <dt><code>change configuration option &#8216;on the fly&#8217;:</code></dt>
 <dd>You can change a configuration option at any time, using the special <code>cfg:/</code> MRL style. The syntax is:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>cfg:/&lt;config entry&gt; : &lt;config value&gt;</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>cfg:/&lt;config entry&gt; : &lt;config value&gt;</dd>
 <p> Unlike stream config option, you can change anything <i>before</i> playing the stream. </p>
 </dl>
 <h2>See Also</h2>

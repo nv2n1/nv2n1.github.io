@@ -4,6 +4,7 @@ name: "pci_hp_create_module_link"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_hp_create_module_link/"
+description: "pci_hp_create_module_link - create symbolic link to the hotplug driver module."
 ---
 
 pci_hp_create_module_link - create symbolic link to the hotplug driver module.
@@ -15,7 +16,7 @@ pci_hp_create_module_link - create symbolic link to the hotplug driver module.
 <h2>Arguments</h2>
 
 <i>pci_slot</i>
-<dl><dd></dd><dd>struct pci_slot</dd></dl>
+<dl><dd>struct pci_slot</dd></dl>
 
 <h2>Description</h2>
 

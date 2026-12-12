@@ -16,17 +16,14 @@ description: "flatpak-document-unexport – Stop exporting a file"
 <dd>Removes the document id for the file from the document portal. This will make the document unavailable to all sandboxed applications.</dd>
 <h2>OPTIONS</h2>
 <p> The following options are understood: </p>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show help options and exit.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;verbose</code></p>
+<dd> Show help options and exit.</dd></dl>
+<p> <code>-v</code>, <code>--verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Print debug information during command processing.</dd></dl>
-<p> <code>&#8211;ostree-verbose</code></p>
+<dd> Print debug information during command processing.</dd></dl>
+<p> <code>--ostree-verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Print OSTree debug information during command processing.</dd></dl>
+<dd> Print OSTree debug information during command processing.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-flatpak/">flatpak</a></code>(1), <code><a href="/docs/linux/man/1-flatpak-document-export/">flatpak-document-export</a></code>(1), <code><a href="/docs/linux/man/1-flatpak-document-info/">flatpak-document-info</a></code>(1), <code><a href="/docs/linux/man/1-flatpak-documents/">flatpak-documents</a></code>(1) </p>

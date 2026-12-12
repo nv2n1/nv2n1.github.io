@@ -13,8 +13,7 @@ description: "gadget_is_dualspeed – return true iff the hardware handles high 
 <h2>Arguments</h2>
 <p><i>g</i></p>
 <dl>
-<dd>
-</dd><dd>controller that might support both high and full speeds</dd></dl>
+<dd>controller that might support both high and full speeds</dd></dl>
 <h2>Author</h2>
 <p><code>David Brownell</code> &lt;dbrownell [at] users.sourceforge.net&gt;</p>
 <dl>

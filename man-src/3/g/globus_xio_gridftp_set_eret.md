@@ -4,6 +4,7 @@ name: "globus_xio_gridftp_set_eret"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_xio_gridftp_set_eret/"
+description: "Globus XIO GRIDFTP Client Driver - Typedefs typedef enum globus_l_xio_gridftp_mode_e globus_l_xio_gridftp_mode_t \" Enumerations enum..."
 ---
 
 Globus XIO GRIDFTP Client Driver - 

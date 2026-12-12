@@ -44,12 +44,10 @@ description: "XFillRectangle, XFillRectangles, XFillPolygon, XFillArc, XFillArcs
 <dt><i>shape</i></dt>
 <dd>Specifies a shape that helps the server to improve performance. You can pass <code>Complex</code>, <code>Convex</code>, or <code>Nonconvex</code>.</dd>
 <dt><i>width</i></dt>
-<dd>
-</dd><dt><i>height</i></dt>
+<dt><i>height</i></dt>
 <dd>Specify the width and height, which are the dimensions of the rectangle to be filled or the major and minor axes of the arc.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the x and y coordinates, which are relative to the origin of the drawable and specify the upper-left corner of the rectangle.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XFillRectangle</code> and <code>XFillRectangles</code> functions fill the specified rectangle or rectangles as if a four-point <code>FillPolygon</code> protocol request were specified for each rectangle: </p>

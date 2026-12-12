@@ -4,6 +4,7 @@ name: "stdchronoyearoperatorint"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoyearoperatorint/"
+description: "std::chrono::year::operatorint - std::chrono::year::operatorint"
 ---
 
 std::chrono::year::operatorint - std::chrono::year::operatorint

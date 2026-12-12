@@ -26,9 +26,9 @@ description: "qdbus – a communication-interface for qt-based applications"
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;system</code></dt>
+<dt><code>--system</code></dt>
 <dd> connect to the system bus</dd>
-<dt><code>&#8211;literal</code></dt>
+<dt><code>--literal</code></dt>
 <dd> print replies literally </dd>
 </dl>
 <h2>EXAMPLE</h2>

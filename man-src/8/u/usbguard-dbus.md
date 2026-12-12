@@ -4,13 +4,14 @@ name: "usbguard-dbus"
 section: "8"
 letter: "u"
 url: "/docs/linux/man/8-usbguard-dbus/"
+description: "usbguard-dbus -- USBGuard D-Bus interface service"
 ---
 
 usbguard-dbus -- USBGuard D-Bus interface service
 
 <h2>Synopsis</h2>
 
-usbguard-dbus&nbsp;<wbr>[OPTIONS]
+usbguard-dbus&nbsp;[OPTIONS]
 
 <h2>Description</h2>
 
@@ -20,11 +21,11 @@ The usbguard-dbus component exposes a D-Bus interface to a running instance of t
 
 <dl><dt>-s, --system
 </dt><dd>Listen on the system bus.
-</dd><dl><dd></dd></dl><dt>-S, --session
+</dd><dl></dl><dt>-S, --session
 </dt><dd>Listen on the session bus.
-</dd><dl><dd></dd></dl><dt>-h, --help
+</dd><dl></dl><dt>-h, --help
 </dt><dd>Show the help/usage screen.
-</dd><dl><dd></dd></dl></dl>
+</dd><dl></dl></dl>
 
 <h2>Bugs</h2>
 

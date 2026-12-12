@@ -13,8 +13,7 @@ description: "usb_ifnum_to_if – get the interface object with a given interfac
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the device whose current configuration is considered</dd></dl>
+<dd>the device whose current configuration is considered</dd></dl>
 <p> <i>ifnum</i></p>
 <dl>
 <dd>the desired interface</dd></dl>

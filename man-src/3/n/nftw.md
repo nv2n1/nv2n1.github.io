@@ -45,8 +45,7 @@ int ftw(const char *dirpath,
 <dt><code>FTW_ACTIONRETVAL</code> (since glibc 2.3.3)</dt>
 <dd>If this glibc-specific flag is set, then <code>nftw</code>() handles the return value from <i>fn</i>() differently. <i>fn</i>() should return one of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>FTW_CONTINUE</code></dt>
 <dd>Instructs <code>nftw</code>() to continue normally.</dd>
 <dt><code>FTW_SKIP_SIBLINGS</code></dt>

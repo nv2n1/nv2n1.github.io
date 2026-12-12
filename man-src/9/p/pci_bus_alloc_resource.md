@@ -4,6 +4,7 @@ name: "pci_bus_alloc_resource"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_bus_alloc_resource/"
+description: "pci_bus_alloc_resource - allocate a resource from a parent bus"
 ---
 
 pci_bus_alloc_resource - allocate a resource from a parent bus
@@ -15,7 +16,7 @@ pci_bus_alloc_resource - allocate a resource from a parent bus
 <h2>Arguments</h2>
 
 <i>bus</i>
-<dl><dd></dd><dd>PCI bus</dd></dl>
+<dl><dd>PCI bus</dd></dl>
  
 
  <i>res</i>

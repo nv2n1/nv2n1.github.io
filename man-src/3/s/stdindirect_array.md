@@ -4,6 +4,7 @@ name: "stdindirect_array"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdindirect_array/"
+description: "std::indirect_array - std::indirect_array"
 ---
 
 std::indirect_array - std::indirect_array
@@ -21,11 +22,11 @@ value_type T
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a indirect_array 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a indirect_array 
 constructor <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;destroys a indirect_array 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;destroys a indirect_array 
 destructor <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;assigns contents 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;assigns contents 
 operator= <i>(public member function)</i> 
 
  
@@ -63,5 +64,5 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Original valarray: 0 1 2 3 4 5 6 7 8 9 
-&nbsp;<wbr>&nbsp;After indirect modification: 0 1 4 3 8 5 12 7 16 9
+&nbsp;&nbsp;Original valarray: 0 1 2 3 4 5 6 7 8 9 
+&nbsp;&nbsp;After indirect modification: 0 1 4 3 8 5 12 7 16 9

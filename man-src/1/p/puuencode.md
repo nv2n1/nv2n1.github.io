@@ -5,6 +5,7 @@ name: "puuencode"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-puuencode/"
+description: "puuencode - perl replacement for uuencode"
 ---
 
 <pre>

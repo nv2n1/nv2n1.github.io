@@ -4,6 +4,7 @@ name: "ncl_colconv"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_colconv/"
+description: "Colconv - Allows a user to convert among the color models RGB, HSV, HLS, and YIQ."
 ---
 
 Colconv - Allows a user to convert among the color models RGB, HSV, HLS, and YIQ. 

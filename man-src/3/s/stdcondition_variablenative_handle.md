@@ -4,6 +4,7 @@ name: "stdcondition_variablenative_handle"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcondition_variablenative_handle/"
+description: "std::condition_variable::native_handle - std::condition_variable::native_handle"
 ---
 
 std::condition_variable::native_handle - std::condition_variable::native_handle
@@ -24,5 +25,5 @@ The native handle of this condition variable.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the underlying implementation-defined thread handle 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the underlying implementation-defined thread handle 
 native_handle <i>(public member function of std::thread)</i> 

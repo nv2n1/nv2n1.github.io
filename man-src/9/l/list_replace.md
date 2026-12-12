@@ -4,6 +4,7 @@ name: "list_replace"
 section: "9"
 letter: "l"
 url: "/docs/linux/man/9-list_replace/"
+description: "list_replace - replace old entry by new one"
 ---
 
 list_replace - replace old entry by new one
@@ -15,7 +16,7 @@ list_replace - replace old entry by new one
 <h2>Arguments</h2>
 
 <i>old</i>
-<dl><dd></dd><dd>the element to be replaced</dd></dl>
+<dl><dd>the element to be replaced</dd></dl>
  
 
  <i>new</i>

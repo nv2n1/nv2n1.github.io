@@ -4,6 +4,7 @@ name: "ncl_histogram_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_histogram_params/"
+description: "Histogram_params - This document briefly describes all histogram internal parameters. The Histogram utility has four parameter setting routines: HSTOPC sets..."
 ---
 
 Histogram_params - This document briefly describes all histogram internal parameters. The Histogram utility has four parameter setting routines: HSTOPC sets parameters of type CHARACTER; HSTOPI sets parameters of type INTEGER; HSTOPL sets parameters of type LOGICAL; HSTOPR sets parameters of type REAL. 

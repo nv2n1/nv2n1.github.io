@@ -35,12 +35,11 @@ description: "docker-container-diff – Inspect changes to files or directories 
 </td>
 </tr>
 </table>
-<p> You can use the full or shortened container ID or the container name set using <code>docker run &#8211;name</code> option. </p>
+<p> You can use the full or shortened container ID or the container name set using <code>docker run --name</code> option. </p>
 <h2>EXAMPLES</h2>
 <p> Inspect the changes to an nginx container: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker diff 1fdfd1f54c1b
 C /dev
@@ -65,6 +64,6 @@ A /var/log/nginx/error.log
 </pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>&#8211;help</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>help for diff</p>
+<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for diff</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-docker-container/">docker-container</a>(1)</code> </p>

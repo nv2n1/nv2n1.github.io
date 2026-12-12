@@ -4,6 +4,7 @@ name: "ncl_csgeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_csgeti/"
+description: "CSGETI - Retrieves the value of an internal parameter of type INTEGER."
 ---
 
 CSGETI - Retrieves the value of an internal parameter of type INTEGER. 

@@ -24,23 +24,23 @@ description: "dovecot-lda – Dovecot's local mail delivery agent"
 <h2>OPTIONS</h2>
 <p> Options accepted by <code>dovecot-lda</code>:</p>
 <dl>
-<dt><code>-a&nbsp;<wbr></code><i>address</i></dt>
+<dt><code>-a&nbsp;</code><i>address</i></dt>
 <dd> Destination address (e.g. user+ext [at] domain). Default is the same as <i>username</i>.</dd>
-<dt><code>-c&nbsp;<wbr></code><i>config_file</i></dt>
+<dt><code>-c&nbsp;</code><i>config_file</i></dt>
 <dd> Alternative configuration file path.</dd>
-<dt><code>-d&nbsp;<wbr></code><i>username</i></dt>
+<dt><code>-d&nbsp;</code><i>username</i></dt>
 <dd> Destination <i>username</i>. If given, the user information is looked up from userdb. Typically used with virtual users, but not necessarily with system users.</dd>
 <dt><code>-e</code></dt>
 <dd> If mail gets rejected, write the rejection reason to stderr and exit with status 77 (EX_NOPERM). The default is to send a rejection mail ourself.</dd>
-<dt><code>-f&nbsp;<wbr></code><i>envelope_sender</i></dt>
+<dt><code>-f&nbsp;</code><i>envelope_sender</i></dt>
 <dd> Envelope sender address.</dd>
 <dt><code>-k</code></dt>
 <dd> Don&#8217;t clear all environment at startup.</dd>
-<dt><code>-m&nbsp;<wbr></code><i>mailbox</i></dt>
+<dt><code>-m&nbsp;</code><i>mailbox</i></dt>
 <dd> Destination mailbox (default is <code>INBOX</code>). If the mailbox doesn&#8217;t exist, it will not be created (unless the <i>lda_mailbox_autocreate</i> setting is set to <code>yes</code>). If a message couldn&#8217;t be saved to the <i>mailbox</i> for any reason, it&#8217;s delivered to <code>INBOX</code> instead.</dd>
-<dt><code>-o&nbsp;<wbr></code><i>setting</i><code>=</code><i>value</i></dt>
+<dt><code>-o&nbsp;</code><i>setting</i><code>=</code><i>value</i></dt>
 <dd> Overrides the configuration <i>setting</i> from <i>/etc/dovecot/dovecot.conf</i> and from the userdb with the given <i>value</i>. In order to override multiple settings, the <code>-o</code> option may be specified multiple times.</dd>
-<dt><code>-p&nbsp;<wbr></code><i>path</i></dt>
+<dt><code>-p&nbsp;</code><i>path</i></dt>
 <dd> Path to the mail to be delivered instead of reading from stdin. If using maildir the file is hard linked to the destination if possible. This allows a single mail to be delivered to multiple users using hard links, but currently it also prevents deliver from updating cache file so it shouldn&#8217;t be used unless really necessary.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> <code>dovecot-lda</code> will exit with one of the following values:</p>

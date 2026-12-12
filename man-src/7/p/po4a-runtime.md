@@ -4,6 +4,7 @@ name: "po4a-runtime"
 section: "7"
 letter: "p"
 url: "/docs/linux/man/7-po4a-runtime/"
+description: "po4a-runtime - po4a and runtime gettext translation without Autotools"
 ---
 
 po4a-runtime - po4a and runtime gettext translation without Autotools

@@ -4,6 +4,7 @@ name: "stdisdigitstdlocale"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdisdigitstdlocale/"
+description: "std::isdigit(std::locale) - std::isdigit(std::locale)"
 ---
 
 std::isdigit(std::locale) - std::isdigit(std::locale)
@@ -26,10 +27,10 @@ Returns true if the character is classified as a digit, false otherwise.
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class charT &gt; 
-&nbsp;<wbr>&nbsp;bool isdigit( charT ch, const std::locale&amp; loc ) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::use_facet&lt;std::ctype&lt;charT&gt;&gt;(loc).is(std::ctype_base::digit, ch); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt; class charT &gt; 
+&nbsp;&nbsp;bool isdigit( charT ch, const std::locale&amp; loc ) { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::use_facet&lt;std::ctype&lt;charT&gt;&gt;(loc).is(std::ctype_base::digit, ch); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -63,19 +64,19 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;1 is a digit 
-&nbsp;<wbr>&nbsp;2 is a digit 
-&nbsp;<wbr>&nbsp;3 is a digit 
-&nbsp;<wbr>&nbsp;一 is a digit 
-&nbsp;<wbr>&nbsp;二 is a digit 
-&nbsp;<wbr>&nbsp;三 is a digit 
-&nbsp;<wbr>&nbsp;１ is NOT a digit 
-&nbsp;<wbr>&nbsp;２ is NOT a digit 
-&nbsp;<wbr>&nbsp;３ is NOT a digit
+&nbsp;&nbsp;1 is a digit 
+&nbsp;&nbsp;2 is a digit 
+&nbsp;&nbsp;3 is a digit 
+&nbsp;&nbsp;一 is a digit 
+&nbsp;&nbsp;二 is a digit 
+&nbsp;&nbsp;三 is a digit 
+&nbsp;&nbsp;１ is NOT a digit 
+&nbsp;&nbsp;２ is NOT a digit 
+&nbsp;&nbsp;３ is NOT a digit
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if a character is a digit 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if a character is a digit 
 isdigit <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if a wide character is a digit 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if a wide character is a digit 
 iswdigit <i>(function)</i> 

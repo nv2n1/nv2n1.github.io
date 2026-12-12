@@ -4,6 +4,7 @@ name: "smokeping_probes_anotherssh"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_anotherssh/"
+description: "Smokeping::probes::AnotherSSH - Another SSH probe"
 ---
 
 Smokeping::probes::AnotherSSH - Another SSH probe 
@@ -53,7 +54,7 @@ Smokeping::probes::AnotherSSH - Another SSH probe
  Default value: SSH-Latency-Measurement-Sorry-for-this-logmessage
 </dd><dt>interval
 </dt><dd>The interval to be measured. One of:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>connect
+</dd><dl COMPACT><dl COMPACT><dt>connect
 </dt><dd>Interval between <i>connect()</i> and the greeting string from the host.
 </dd><dt>established
 </dt><dd>Interval between our greeting message and the end of the connection because of Protocol mismatch. This is the default.

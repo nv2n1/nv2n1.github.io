@@ -16,27 +16,27 @@ description: "FvwmPerl – the fvwm perl manipulator and preprocessor"
 <pre> ModuleSynchronize FvwmPerl [params]</pre>
 <p>if you want to immediately start to send commands to FvwmPerl.</p>
 <h2>Description</h2>
-<p>This module is intended to extend fvwm commands with the perl scripting power.&nbsp;<wbr> It enables to embed perl expressions in the fvwm config files and construct fvwm commands.</p>
+<p>This module is intended to extend fvwm commands with the perl scripting power.&nbsp; It enables to embed perl expressions in the fvwm config files and construct fvwm commands.</p>
 <h2>Invocation</h2>
-<p>If you want to invoke the unique and persistent instanse of FvwmPerl, it is suggested to do this from the <i>StartFunction</i>.&nbsp;<wbr> Calling it from the top is also possible, but involves some issues not discussed here. </p>
+<p>If you want to invoke the unique and persistent instanse of FvwmPerl, it is suggested to do this from the <i>StartFunction</i>.&nbsp; Calling it from the top is also possible, but involves some issues not discussed here. </p>
 <pre> AddToFunc StartFunction I Module FvwmPerl</pre>
 <p>There are several command line switches: </p>
-<p> <code>FvwmPerl</code> [ <code>&#8211;eval</code> line ] [ <code>&#8211;load</code> file ] [ <code>&#8211;preprocess</code> [ <code>&#8211;quote</code> char ] [ <code>&#8211;winid</code> wid ] [ <code>&#8211;cmd</code> ] [ <code>&#8211;nosend</code> ] [ <code>&#8211;noremove</code> ] [ line | file ] ] [ <code>&#8211;export</code> [names] ] [ <code>&#8211;stay</code> ] [ <code>&#8211;nolock</code> ] [ alias ] </p>
+<p> <code>FvwmPerl</code> [ <code>--eval</code> line ] [ <code>--load</code> file ] [ <code>--preprocess</code> [ <code>--quote</code> char ] [ <code>--winid</code> wid ] [ <code>--cmd</code> ] [ <code>--nosend</code> ] [ <code>--noremove</code> ] [ line | file ] ] [ <code>--export</code> [names] ] [ <code>--stay</code> ] [ <code>--nolock</code> ] [ alias ] </p>
 <p> Long switches may be abbreviated to short one-letter switches. </p>
-<p> <code>-e</code>|<code>&#8211;eval</code> line &#8211; evaluate the given perl code </p>
-<p> <code>-l</code>|<code>&#8211;load</code> file &#8211; evaluate perl code in the given file </p>
-<p> <code>-p</code>|<code>&#8211;preprocess</code> [ file ] &#8211; preprocess the given fvwm config file </p>
-<p> The following 5 options are only valid together with <code>&#8211;preprocess</code> option. </p>
-<p> <code>-c</code>|<code>&#8211;cmd</code> line &#8211; an fvwm command to be preprocessed instead of file </p>
-<p> <code>-q</code>|<code>&#8211;quote</code> char &#8211; change the default &#8216;%&#8217; quote </p>
-<p> <code>-w</code>|<code>&#8211;winid</code> wid &#8211; set explicit window context (should begin with digit, may be in oct or hex form; this window id overwrites implicit window context if any) </p>
-<p> <code>&#8211;nosend</code> &#8211; do not send the preprocessed file to <i>fvwm</i> for <code>Read</code>ing, the default is send. Useful for preprocessing non fvwm config files. </p>
-<p> <code>&#8211;noremove</code> &#8211; do not remove the preprocessed file after sending it to <i>fvwm</i> for <code>Read</code>ing, the default is remove. Useful for debugging. </p>
-<p> <code>-x</code>|<code>&#8211;export</code> [names] &#8211; define fvwm shortcut functions (by default, two functions named &#8220;Eval&#8221; and &#8220;.&#8221;).&nbsp;<wbr> This option implies <code>&#8211;stay</code>. </p>
-<p> <code>-s</code>|<code>&#8211;stay</code> &#8211; continues an execution after <code>&#8211;eval</code>, <code>&#8211;load</code> or <code>&#8211;preprocess</code> are processed.&nbsp;<wbr> By default, the module is not persistent in this case, i.e. <code>&#8211;nostay</code> is assumed. </p>
-<p> <code>&#8211;nolock</code> &#8211; when one of the 3 action options is given, this option causes unlocking <i>fvwm</i> immediately. By default the requested action is executed synchronously; this only makes difference when invoked like: </p>
+<p> <code>-e</code>|<code>--eval</code> line &#8211; evaluate the given perl code </p>
+<p> <code>-l</code>|<code>--load</code> file &#8211; evaluate perl code in the given file </p>
+<p> <code>-p</code>|<code>--preprocess</code> [ file ] &#8211; preprocess the given fvwm config file </p>
+<p> The following 5 options are only valid together with <code>--preprocess</code> option. </p>
+<p> <code>-c</code>|<code>--cmd</code> line &#8211; an fvwm command to be preprocessed instead of file </p>
+<p> <code>-q</code>|<code>--quote</code> char &#8211; change the default &#8216;%&#8217; quote </p>
+<p> <code>-w</code>|<code>--winid</code> wid &#8211; set explicit window context (should begin with digit, may be in oct or hex form; this window id overwrites implicit window context if any) </p>
+<p> <code>--nosend</code> &#8211; do not send the preprocessed file to <i>fvwm</i> for <code>Read</code>ing, the default is send. Useful for preprocessing non fvwm config files. </p>
+<p> <code>--noremove</code> &#8211; do not remove the preprocessed file after sending it to <i>fvwm</i> for <code>Read</code>ing, the default is remove. Useful for debugging. </p>
+<p> <code>-x</code>|<code>--export</code> [names] &#8211; define fvwm shortcut functions (by default, two functions named &#8220;Eval&#8221; and &#8220;.&#8221;).&nbsp; This option implies <code>--stay</code>. </p>
+<p> <code>-s</code>|<code>--stay</code> &#8211; continues an execution after <code>--eval</code>, <code>--load</code> or <code>--preprocess</code> are processed.&nbsp; By default, the module is not persistent in this case, i.e. <code>--nostay</code> is assumed. </p>
+<p> <code>--nolock</code> &#8211; when one of the 3 action options is given, this option causes unlocking <i>fvwm</i> immediately. By default the requested action is executed synchronously; this only makes difference when invoked like: </p>
 <pre> ModuleSynchronous FvwmPerl --preprocess someconfig.ppp</pre>
-<p>If <code>&#8211;nolock</code> is added here, <code>ModuleSynchronous</code> returns immediately. Note that <code>Module</code> returns immediately regardless of this option.</p>
+<p>If <code>--nolock</code> is added here, <code>ModuleSynchronous</code> returns immediately. Note that <code>Module</code> returns immediately regardless of this option.</p>
 <h2>Using Alias</h2>
 <p>Aliases allow to have several module invocations and work separately with all invocations, here is an example: </p>
 <pre> ModuleSynchronous FvwmPerl FvwmPerl-JustTest
@@ -70,7 +70,7 @@ description: "FvwmPerl – the fvwm perl manipulator and preprocessor"
 <p> If perl code contains an error, it is printed to the standard error stream with the <i>[FvwmPerl][load]:</i> header prepended.</p>
 <dt><code>preprocess</code> [-q|&#8211;quote char] [-c|&#8211;cmd] [<i>line</i> | <i>file</i>]</dt>
 <dd>Preprocess fvwm config <i>file</i> or (if &#8211;cmd is given) <i>line</i>. This file contains lines that are not touched (usually fvwm commands) and specially preformatted perl code that is processed and replaced. Text enclosed in <code>%{</code> &#8230; <code>}%</code> delimiters, that may start anywhere on the line and end anywhere on the same or another line, is perl code. </dd>
-<p> The <i>quote</i> parameter changes perl code delimiters.&nbsp;<wbr> If a single char is given, like &#8216;@&#8217;, the delimiters are <code>@{</code> &#8230; <code>}@</code>. If the given quote is 2 chars, like <code>&lt;&gt;</code>, the quotes are <code>&lt;{</code> &#8230; <code>}&gt;</code> </p>
+<p> The <i>quote</i> parameter changes perl code delimiters.&nbsp; If a single char is given, like &#8216;@&#8217;, the delimiters are <code>@{</code> &#8230; <code>}@</code>. If the given quote is 2 chars, like <code>&lt;&gt;</code>, the quotes are <code>&lt;{</code> &#8230; <code>}&gt;</code> </p>
 <p> The perl code is substituted for the result of its evaluation. I.e. %{$a = &#8220;c&#8221;; ++$a}% is replaced with &#8220;d&#8221;. </p>
 <p> The evaluation is unlike <code>eval</code> and <code>load</code> is done under the package PreprocessNamespace and without <i>use strict</i>, so you are free to use any variable names without fear of conflicts. Just don&#8217;t use uninitialized variables to mean undef or empty list (they may be in fact initialized by the previous preprocess action), and do a clean-up if needed. The variables and function in the <i>main</i> package are still available, like ::<i>cmd()</i> or ::<i>skip()</i>, but it is just not a good idea to access them while preprocessing. </p>
 <p> There is a special function <code>include</code>(<i>file</i>) that loads a file, preprocesses it and returns the preprocessed result. Avoid recursion. </p>
@@ -79,8 +79,7 @@ description: "FvwmPerl – the fvwm perl manipulator and preprocessor"
 <p> <tt>$USER</tt>, <tt>$DISPLAY</tt>, <tt>$WIDTH</tt>, <tt>$HEIGHT</tt>, <tt>$FVWM_VERSION</tt>, <tt>$FVWM_MODULEDIR</tt>, <tt>$FVWM_DATADIR</tt>, <tt>$FVWM_USERDIR</tt> </p>
 <p> The following line based directives are recognized when preprocessing. They are processed after the perl code (if any) is substituted.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%<code>Repeat</code> <i>count</i></dt>
 <dd>Causes the following lines to be repeated <i>count</i> times.</dd>
 <dt>%<code>ModuleConfig</code> <i>module-name</i> [ destroy ]</dt>
@@ -127,7 +126,7 @@ description: "FvwmPerl – the fvwm perl manipulator and preprocessor"
  DestroyFunc PP
  AddToFunc I SendToModule MyPerl preprocess -c -- $*</pre>
 </dl>
-<p> These 4 actions may be requested in one of 3 ways: 1) in the command line when FvwmPerl is invoked (in this case FvwmPerl is short-lived unless <code>&#8211;stay</code> or <code>&#8211;export</code> is also given), 2) by sending the corresponding message in fvwm config using SendToModule, 3) by calling the corresponding perl function in perl code.</p>
+<p> These 4 actions may be requested in one of 3 ways: 1) in the command line when FvwmPerl is invoked (in this case FvwmPerl is short-lived unless <code>--stay</code> or <code>--export</code> is also given), 2) by sending the corresponding message in fvwm config using SendToModule, 3) by calling the corresponding perl function in perl code.</p>
 <h2>Functions</h2>
 <p>There are several functions that perl code may call:</p>
 <dl>
@@ -196,7 +195,7 @@ description: "FvwmPerl – the fvwm perl manipulator and preprocessor"
  PerlEval cmd(&quot;AddToFunc \
  InitFunction + I Exec exec fvwm-root $a/&quot; . $b[int(random(@b))])</pre>
 <h2>Escaping</h2>
-<p><code>SendToModule</code> just like any other fvwm commands expands several dollar prefixed variables.&nbsp;<wbr> This may clash with the dollars perl uses. You may avoid this by prefixing SendToModule with a leading dash. The following 2 lines in each pair are equivalent: </p>
+<p><code>SendToModule</code> just like any other fvwm commands expands several dollar prefixed variables.&nbsp; This may clash with the dollars perl uses. You may avoid this by prefixing SendToModule with a leading dash. The following 2 lines in each pair are equivalent: </p>
 <pre> SendToModule FvwmPerl eval $$d = &quot;$[DISPLAY]&quot;
  -SendToModule FvwmPerl eval $d = &quot;$ENV{DISPLAY}&quot;
  SendToModule FvwmPerl eval \
@@ -222,7 +221,7 @@ description: "FvwmPerl – the fvwm perl manipulator and preprocessor"
  Module FvwmPerl -e 'load(&quot;my.fpl&quot;)' -s
  SendToModule FvwmPerl preprocess --quote '@' my.ppp
  SendToModule FvwmPerl eval preprocess({quote =&gt; '@'}, &quot;my.ppp&quot;);</pre>
-<p>Warning, you may affect the way FvwmPerl works by evaluating appropriate perl code, this is considered a feature not a bug.&nbsp;<wbr> But please don&#8217;t do this, write your own fvwm module in perl instead.</p>
+<p>Warning, you may affect the way FvwmPerl works by evaluating appropriate perl code, this is considered a feature not a bug.&nbsp; But please don&#8217;t do this, write your own fvwm module in perl instead.</p>
 <h2>See Also</h2>
 <p>The <i><a href="/docs/linux/man/1-fvwm/">fvwm</a></i>(1) man page describes all available commands. </p>
 <p> Basically, in your perl code you may use any function or class method from the perl library installed with fvwm, see the man pages of perl packages <code>General::FileSystem</code>, <code>General::Parse</code> and <code>FVWM::Module</code>.</p>

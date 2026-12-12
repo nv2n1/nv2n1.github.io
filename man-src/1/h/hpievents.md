@@ -20,36 +20,35 @@ hpievents[-D&lt;value&gt;][-N host[:port]][-C&lt;cfgfile&gt;][-t BLOCK | SAHPI_T
 <h2>OPTIONS</h2>
 <h3>Help Options:</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show help options</dd></dl>
 <h3>Application Options:</h3>
 <dl>
-<dt><code>-t</code> <i>n|BLOCK</i>, <code>&#8211;timeout</code>=<i>n|BLOCK</i></dt>
+<dt><code>-t</code> <i>n|BLOCK</i>, <code>--timeout</code>=<i>n|BLOCK</i></dt>
 <dd> Wait <i>n</i> seconds for event or infinite wait (<i></i><i>BLOCK</i><i></i>)</dd>
-<dt><code>-d</code>, <code>&#8211;discover</code></dt>
+<dt><code>-d</code>, <code>--discover</code></dt>
 <dd> Call <i>saHpiDiscover()</i> after <i>saHpiSubscribe()</i></dd>
-<dt><code>-D</code> <i>nn</i>, <code>&#8211;domain</code>=<i>nn</i></dt>
+<dt><code>-D</code> <i>nn</i>, <code>--domain</code>=<i>nn</i></dt>
 <dd> Select domain id <i>nn</i></dd>
-<dt><code>-X</code>, <code>&#8211;debug</code></dt>
+<dt><code>-X</code>, <code>--debug</code></dt>
 <dd> Display debug messages</dd>
-<dt><code>-N</code> <i>&quot;host[:port]&quot;</i>, <code>&#8211;host</code>=<i>&quot;host[:port]&quot;</i></dt>
+<dt><code>-N</code> <i>&quot;host[:port]&quot;</i>, <code>--host</code>=<i>&quot;host[:port]&quot;</i></dt>
 <dd> Open session to the domain served by the daemon at the specified URL (host:port). This option overrides the OPENHPI_DAEMON_HOST and OPENHPI_DAEMON_PORT environment variables. If host contains &#8216;:&#8217; (for example IPv6 address) then enclose it in square brackets. For example: <i>&#8220;[::1]&#8221;</i> or <i>&#8220;[::1]:4743&#8221;</i>.</dd>
-<dt><code>-C</code> <i>&quot;file&quot;</i>, <code>&#8211;cfgfile</code>=<i>&quot;file&quot;</i></dt>
+<dt><code>-C</code> <i>&quot;file&quot;</i>, <code>--cfgfile</code>=<i>&quot;file&quot;</i></dt>
 <dd> Use passed file as client configuration file. This option overrides the OPENHPICLIENT_CONf environment variable.</dd></dl>
 <h2>HPI APIs uniquely used in this application</h2>
 <dl>
-<dt>
-</dt><dd> SaErrorT SAHPI_API saHpiSubscribe (<br/>
-&nbsp;<wbr>SAHPI_IN&nbsp;<wbr>SaHpiSessionIdT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SessionId ); </dd>
+<dd> SaErrorT SAHPI_API saHpiSubscribe (<br/>
+&nbsp;SAHPI_IN&nbsp;SaHpiSessionIdT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SessionId ); </dd>
 <p> SaErrorT SAHPI_API saHpiUnsubscribe (<br/>
-&nbsp;<wbr>SAHPI_IN&nbsp;<wbr>SaHpiSessionIdT&nbsp;<wbr>&nbsp;<wbr>SessionId ); </p>
+&nbsp;SAHPI_IN&nbsp;SaHpiSessionIdT&nbsp;&nbsp;SessionId ); </p>
 <p> SaErrorT SAHPI_API saHpiEventGet (<br/>
-&nbsp;<wbr>SAHPI_IN&nbsp;<wbr>SaHpiSessionIdT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SessionId,<br/>
-&nbsp;<wbr>SAHPI_IN&nbsp;<wbr>SaHpiTimeoutT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Timeout,<br/>
-&nbsp;<wbr>SAHPI_OUT&nbsp;<wbr>SaHpiEventT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*Event,<br/>
-&nbsp;<wbr>SAHPI_INOUT&nbsp;<wbr>SaHpiRdrT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*Rdr,<br/>
-&nbsp;<wbr>SAHPI_INOUT&nbsp;<wbr>SaHpiRptEntryT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*RptEntry,<br/>
-&nbsp;<wbr>SAHPI_INOUT&nbsp;<wbr>SaHpiEvtQueueStatusT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*EventQueueStatus );</dl>
+&nbsp;SAHPI_IN&nbsp;SaHpiSessionIdT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SessionId,<br/>
+&nbsp;SAHPI_IN&nbsp;SaHpiTimeoutT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Timeout,<br/>
+&nbsp;SAHPI_OUT&nbsp;SaHpiEventT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Event,<br/>
+&nbsp;SAHPI_INOUT&nbsp;SaHpiRdrT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Rdr,<br/>
+&nbsp;SAHPI_INOUT&nbsp;SaHpiRptEntryT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*RptEntry,<br/>
+&nbsp;SAHPI_INOUT&nbsp;SaHpiEvtQueueStatusT&nbsp;&nbsp;&nbsp;&nbsp;*EventQueueStatus );</dl>
 <h2>SEE ALSO</h2>
 <pre>
          hpi_shell

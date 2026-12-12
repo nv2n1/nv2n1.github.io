@@ -13,8 +13,7 @@ description: "akcipher_request_alloc – allocates public key request"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>AKCIPHER tfm handle allocated with <code>crypto_alloc_akcipher</code></dd></dl>
+<dd>AKCIPHER tfm handle allocated with <code>crypto_alloc_akcipher</code></dd></dl>
 <p> <i>gfp</i></p>
 <dl>
 <dd>allocation flags</dd></dl>

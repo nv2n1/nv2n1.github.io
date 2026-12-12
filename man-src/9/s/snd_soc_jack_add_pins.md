@@ -4,6 +4,7 @@ name: "snd_soc_jack_add_pins"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_jack_add_pins/"
+description: "snd_soc_jack_add_pins - Associate DAPM pins with an ASoC jack"
 ---
 
 snd_soc_jack_add_pins - Associate DAPM pins with an ASoC jack
@@ -15,7 +16,7 @@ snd_soc_jack_add_pins - Associate DAPM pins with an ASoC jack
 <h2>Arguments</h2>
 
 <i>jack</i>
-<dl><dd></dd><dd>ASoC jack</dd></dl>
+<dl><dd>ASoC jack</dd></dl>
  
 
  <i>count</i>

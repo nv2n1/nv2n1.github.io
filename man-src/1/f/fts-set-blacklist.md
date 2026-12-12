@@ -5,6 +5,7 @@ name: "fts-set-blacklist"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fts-set-blacklist/"
+description: "fts-set-blacklist"
 ---
 
 fts-set-blacklist
@@ -20,27 +21,27 @@ fts-set-blacklist
 <h2>OPTIONS</h2>
 
  
-&nbsp;<wbr>&nbsp;<wbr>-h&nbsp;<wbr>[&nbsp;<wbr>--help&nbsp;<wbr>]&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Print this help text and exit. 
-&nbsp;<wbr>&nbsp;<wbr>-q&nbsp;<wbr>[&nbsp;<wbr>--quite&nbsp;<wbr>]&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Quiet operation. 
-&nbsp;<wbr>&nbsp;<wbr>-v&nbsp;<wbr>[&nbsp;<wbr>--verbose&nbsp;<wbr>]&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Be more verbose. 
-&nbsp;<wbr>&nbsp;<wbr>-s&nbsp;<wbr>[&nbsp;<wbr>--service&nbsp;<wbr>]&nbsp;<wbr>arg&nbsp;<wbr>&nbsp;<wbr>Use the transfer service at the specified URL. 
-&nbsp;<wbr>&nbsp;<wbr>-V&nbsp;<wbr>[&nbsp;<wbr>--version&nbsp;<wbr>]&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Print the version number and exit.
+&nbsp;&nbsp;-h&nbsp;[&nbsp;--help&nbsp;]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print this help text and exit. 
+&nbsp;&nbsp;-q&nbsp;[&nbsp;--quite&nbsp;]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Quiet operation. 
+&nbsp;&nbsp;-v&nbsp;[&nbsp;--verbose&nbsp;]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Be more verbose. 
+&nbsp;&nbsp;-s&nbsp;[&nbsp;--service&nbsp;]&nbsp;arg&nbsp;&nbsp;Use the transfer service at the specified URL. 
+&nbsp;&nbsp;-V&nbsp;[&nbsp;--version&nbsp;]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print the version number and exit.
 
 <h2>EXAMPLE</h2>
 
  
-&nbsp;<wbr>&nbsp;<wbr>- To blacklist a SE: 
-&nbsp;<wbr>fts-set-blacklist -s&nbsp;<wbr>$FTSENDPOINT se&nbsp;<wbr>$SE on 
-&nbsp;<wbr>&nbsp;<wbr>- To blacklist a SE for given VO: 
-&nbsp;<wbr>fts-set-blacklist -s&nbsp;<wbr>$FTSENDPOINT se&nbsp;<wbr>$SE on --vo&nbsp;<wbr>$VO 
-&nbsp;<wbr>&nbsp;<wbr>- To blacklist a SE but still accept transfer-jobs: 
-&nbsp;<wbr>fts-set-blacklist -s&nbsp;<wbr>$FTSENDPOINT se&nbsp;<wbr>$SE on --allow-submit 
-&nbsp;<wbr>&nbsp;<wbr>- To remove a SE from blacklist: 
-&nbsp;<wbr>fts-set-blacklist -s&nbsp;<wbr>$FTSENDPOINT se&nbsp;<wbr>$SE off 
-&nbsp;<wbr>&nbsp;<wbr>- To blacklist a DN: 
-&nbsp;<wbr>fts-set-blacklist -s&nbsp;<wbr>$FTSENDPOINT dn&nbsp;<wbr>$DN on 
-&nbsp;<wbr>&nbsp;<wbr>- To remove a DN from blacklist: 
-&nbsp;<wbr>fts-set-blacklist -s&nbsp;<wbr>$FTSENDPOINT dn&nbsp;<wbr>$DN off
+&nbsp;&nbsp;- To blacklist a SE: 
+&nbsp;fts-set-blacklist -s&nbsp;$FTSENDPOINT se&nbsp;$SE on 
+&nbsp;&nbsp;- To blacklist a SE for given VO: 
+&nbsp;fts-set-blacklist -s&nbsp;$FTSENDPOINT se&nbsp;$SE on --vo&nbsp;$VO 
+&nbsp;&nbsp;- To blacklist a SE but still accept transfer-jobs: 
+&nbsp;fts-set-blacklist -s&nbsp;$FTSENDPOINT se&nbsp;$SE on --allow-submit 
+&nbsp;&nbsp;- To remove a SE from blacklist: 
+&nbsp;fts-set-blacklist -s&nbsp;$FTSENDPOINT se&nbsp;$SE off 
+&nbsp;&nbsp;- To blacklist a DN: 
+&nbsp;fts-set-blacklist -s&nbsp;$FTSENDPOINT dn&nbsp;$DN on 
+&nbsp;&nbsp;- To remove a DN from blacklist: 
+&nbsp;fts-set-blacklist -s&nbsp;$FTSENDPOINT dn&nbsp;$DN off
 
 <h2>SEE ALSO</h2>
 

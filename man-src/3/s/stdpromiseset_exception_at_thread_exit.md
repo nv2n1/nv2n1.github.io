@@ -4,6 +4,7 @@ name: "stdpromiseset_exception_at_thread_exit"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpromiseset_exception_at_thread_exit/"
+description: "std::promise<R>::set_exception_at_thread_exit - std::promise<R>::set_exception_at_thread_exit"
 ---
 
 std::promise&lt;R&gt;::set_exception_at_thread_exit - std::promise&lt;R&gt;::set_exception_at_thread_exit
@@ -44,5 +45,5 @@ std::future_error on the following conditions:
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets the result to indicate an exception 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets the result to indicate an exception 
 set_exception <i>(public member function)</i> 

@@ -26,12 +26,10 @@ description: "XRecolorCursor, XFreeCursor, XQueryBestCursor – manipulate curso
 <dt><i>foreground_color</i></dt>
 <dd>Specifies the RGB values for the foreground of the source.</dd>
 <dt><i>width</i></dt>
-<dd>
-</dd><dt><i>height</i></dt>
+<dt><i>height</i></dt>
 <dd>Specify the width and height of the cursor that you want the size information for.</dd>
 <dt><i>width_return</i></dt>
-<dd>
-</dd><dt><i>height_return</i></dt>
+<dt><i>height_return</i></dt>
 <dd>Return the best width and height that is closest to the specified width and height.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XRecolorCursor</code> function changes the color of the specified cursor, and if the cursor is being displayed on a screen, the change is visible immediately. The pixel members of the <code>XColor</code> structures are ignored; only the RGB values are used. </p>

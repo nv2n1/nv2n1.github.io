@@ -4,6 +4,7 @@ name: "ncl_aggetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_aggetr/"
+description: "AGGETR - Allows a user program to retrieve the real value of a single parameter."
 ---
 
 AGGETR - Allows a user program to retrieve the real value of a single parameter. 

@@ -17,7 +17,7 @@ description: "XmColumn — The XmColumn widget class"
 <p> The class pointer is <code>xmColumnWidgetClass</code>. </p>
 <p> The class name is <code>XmColumn</code>.</p>
 <h3>New Resources</h3>
-<p>The following table defines a set of widget resources used by the programmer to specify data. The programmer can also set the resource values for the inherited classes to set attributes for this widget. To reference a resource by name or by class in a <code>.Xdefaults</code> file, remove the <code>XmN</code> or <code>XmC</code> prefix and use the remaining letters&nbsp;<wbr>(in either lowercase or uppercase, but include any underscores between words). The codes in the access column indicate if the given resource can be at createion time (C), or is not applicable (N/A). </p>
+<p>The following table defines a set of widget resources used by the programmer to specify data. The programmer can also set the resource values for the inherited classes to set attributes for this widget. To reference a resource by name or by class in a <code>.Xdefaults</code> file, remove the <code>XmN</code> or <code>XmC</code> prefix and use the remaining letters&nbsp;(in either lowercase or uppercase, but include any underscores between words). The codes in the access column indicate if the given resource can be at createion time (C), or is not applicable (N/A). </p>
 <table BORDER>
 <tr>
 <td>
@@ -270,7 +270,7 @@ description: "XmColumn — The XmColumn widget class"
 <dd>Specifies the spacing between the column containing the labels and the column containing the XmColumn&#8217;s children.</dd>
 <dt><code>XmNorientation</code></dt>
 <dd>Specifies the layout direction of the XmColumn. When XmVERTICAL, the widgets and their associated labels are laid out in two vertical columns. When XmHORIZONTAL, the widgets and their associated labels are laid out in a single row.</dd>
-<dd></dd></dl>
+</dl>
 <p> The visual appearance of columns is affected by setting constraint resources on the children of the XmColumn. These resources are derived from those supported by XmLabel; see the manual page for XmLabel for valid values and usage. </p>
 <table BORDER>
 <tr>

@@ -51,29 +51,29 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;N_.5(1.2345) = -0.236973<br/>
-&nbsp;<wbr>&nbsp;calculated via J = -0.236973</p>
+<p>&nbsp;&nbsp;N_.5(1.2345) = -0.236973<br/>
+&nbsp;&nbsp;calculated via J = -0.236973</p>
 <h2>External links</h2>
 <p>Weisstein,_Eric_W._&quot;Bessel_Function_of_the_Second_Kind.&quot; From MathWorld&#8211;A Wolfram Web Resource.</p>
 <h2>See also</h2>
 <p>cyl_bessel_i<br/>
 cyl_bessel_if<br/>
 cyl_bessel_il regular modified cylindrical Bessel functions<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 cyl_bessel_j<br/>
 cyl_bessel_jf<br/>
 cyl_bessel_jl cylindrical Bessel functions (of the first kind)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 cyl_bessel_k<br/>
 cyl_bessel_kf<br/>
 cyl_bessel_kl irregular modified cylindrical Bessel functions<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i> </p>

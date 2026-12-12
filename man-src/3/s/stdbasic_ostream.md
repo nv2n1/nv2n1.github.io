@@ -4,6 +4,7 @@ name: "stdbasic_ostream"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbasic_ostream/"
+description: "std::basic_ostream<CharT,Traits>::~basic_ostream - std::basic_ostream<CharT,Traits>::~basic_ostream"
 ---
 
 std::basic_ostream&lt;CharT,Traits&gt;::~basic_ostream - std::basic_ostream&lt;CharT,Traits&gt;::~basic_ostream
@@ -34,4 +35,4 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;42 is the answer.
+&nbsp;&nbsp;42 is the answer.

@@ -14,37 +14,32 @@ description: "lcp_crtpol – create a TXT v1 Launch Control Policy"
 <p><code>lcp_crtpol</code> is used to create a TXT v1 LCP policy (and optionally policy data), which can later be written to the TPM. The policy created are for platforms produced before 2009 (Weybridge, Montevina, McCreary).</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-t&nbsp;<wbr></code><i>policy-type</i></dt>
+<dt><code>-t&nbsp;</code><i>policy-type</i></dt>
 <dd>Policy type can be UINT8 or string. 5 strings are supported for the reserved LCP policy types. Strings and default policy type values for each string are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>0 or &quot;hashonly&quot;</dt>
-<dd>
-</dd><dt>1 or &quot;unsigned&quot;</dt>
-<dd>
-</dd><dt>2 or &quot;signed&quot;</dt>
-<dd>
-</dd><dt>3 or &quot;any&quot;</dt>
-<dd>
-</dd><dt>4 or &quot;forceowner&quot;</dt>
-<dd></dd></dl>
+<dt>1 or &quot;unsigned&quot;</dt>
+<dt>2 or &quot;signed&quot;</dt>
+<dt>3 or &quot;any&quot;</dt>
+<dt>4 or &quot;forceowner&quot;</dt>
 </dl>
-<dt><code>-a&nbsp;<wbr></code><i>hashalg</i></dt>
+</dl>
+<dt><code>-a&nbsp;</code><i>hashalg</i></dt>
 <dd>Hash algorithm. Currently we only support SHA-1 algorithm: 0 OR &#8216;sha1&#8217;.</dd>
-<dt><code>-v&nbsp;<wbr></code><i>version</i></dt>
+<dt><code>-v&nbsp;</code><i>version</i></dt>
 <dd>Version number. Currently it can be set to 0 or 1 if specified. The default value is 0.</dd>
-<dt><code>-sr&nbsp;<wbr></code><i>SINIT-revocation-counter</i></dt>
+<dt><code>-sr&nbsp;</code><i>SINIT-revocation-counter</i></dt>
 <dd>The default sinit revocation counter is 0.</dd>
-<dt><code>-s&nbsp;<wbr></code><i>srtm-file</i></dt>
+<dt><code>-s&nbsp;</code><i>srtm-file</i></dt>
 <dd>File name of platform configuration data, as produced by <code>lcp_crtpconf.</code></dd>
-<dt><code>-m&nbsp;<wbr></code><i>mle-file</i></dt>
+<dt><code>-m&nbsp;</code><i>mle-file</i></dt>
 <dd>File name of file containing the MLE hash values. This is a text file that contains one SHA-1 hash per line. The value of the hash must be hexadecimal values, specified either a single un-deliminated set or as space-delimited two-character (i.e. one byte) values. This can be produced by the <code>lcp_mlehash</code> command.</dd>
-<dt><code>-o&nbsp;<wbr></code><i>policy-file</i></dt>
+<dt><code>-o&nbsp;</code><i>policy-file</i></dt>
 <dd>File name to store the output policy.</dd>
-<dt><code>-b&nbsp;<wbr></code><i>policy-data-file</i></dt>
+<dt><code>-b&nbsp;</code><i>policy-data-file</i></dt>
 <dd>File name to store the LCP Policy data.</dd>
-<dt><code>-pcf&nbsp;<wbr></code><i>policy-control-field</i></dt>
+<dt><code>-pcf&nbsp;</code><i>policy-control-field</i></dt>
 <dd>The default policy control field value is 0.</dd>
 <dt><code>-h</code></dt>
 <dd>Print out the help message</dd></dl>

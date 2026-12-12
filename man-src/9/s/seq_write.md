@@ -4,6 +4,7 @@ name: "seq_write"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-seq_write/"
+description: "seq_write - write arbitrary data to buffer"
 ---
 
 seq_write - write arbitrary data to buffer
@@ -15,7 +16,7 @@ seq_write - write arbitrary data to buffer
 <h2>Arguments</h2>
 
 <i>seq</i>
-<dl><dd></dd><dd>seq_file identifying the buffer to which data should be written</dd></dl>
+<dl><dd>seq_file identifying the buffer to which data should be written</dd></dl>
  
 
  <i>data</i>

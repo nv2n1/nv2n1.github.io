@@ -4,6 +4,7 @@ name: "razor-whitelist"
 section: "5"
 letter: "r"
 url: "/docs/linux/man/5-razor-whitelist/"
+description: "\"razor-whitelist\" - Format for Vipul's Razor Whitelist"
 ---
 
 &quot;razor-whitelist&quot; - Format for Vipul's Razor Whitelist

@@ -38,7 +38,7 @@ SP-600C/620C fi-5015C
 <dd>Selects the mode for the scan. Options may include &quot;Lineart&quot;, &quot;Halftone&quot;, &quot;Gray&quot;, and &quot;Color&quot;.</dd></dl>
 <p> <code>resolution, y-resolution</code></p>
 <dl>
-<dd>Controls scan resolution. Setting <code>&#8211;resolution</code> also sets <code>&#8211;y-resolution,</code> though this behavior is overridden by some frontends.</dd></dl>
+<dd>Controls scan resolution. Setting <code>--resolution</code> also sets <code>--y-resolution,</code> though this behavior is overridden by some frontends.</dd></dl>
 <p> <code>tl-x, tl-y, br-x, br-y</code></p>
 <dl>
 <dd>Sets scan area upper left and lower right coordinates. These are renamed <code>t, l, x, y</code> by some frontends.</dd></dl>
@@ -94,27 +94,27 @@ SP-600C/620C fi-5015C
 <h2>Credits</h2>
 <p>m3091 backend: Frederik Ramm &lt;<i>frederik a t remote d o t org</i>&gt;<br/>
  m3096g backend: Randolph Bentson &lt;<i>bentson a t holmsjoen d o t com</i>&gt; </p>
-<p>&nbsp;<wbr>&nbsp;(with credit to the unnamed author of the coolscan driver)<br/>
+<p>&nbsp;&nbsp;(with credit to the unnamed author of the coolscan driver)<br/>
  fujitsu backend, m3093, fi-4340C, ipc, cmp, long-time maintainer: </p>
-<p>&nbsp;<wbr>&nbsp;Oliver Schirrmeister &lt;<i>oschirr a t abm d o t de</i>&gt;<br/>
+<p>&nbsp;&nbsp;Oliver Schirrmeister &lt;<i>oschirr a t abm d o t de</i>&gt;<br/>
  m3092: Mario Goppold &lt;<i>mgoppold a t tbzpariv d o t tcc-chemnitz dot de</i>&gt;<br/>
  fi-4220C and basic USB support: Ron Cemer &lt;<i>ron a t roncemer d o t com</i>&gt;<br/>
  fi-4120, fi-series color, backend re-write, jpeg, current maintainer:<br/>
-&nbsp;<wbr>&nbsp;m. allan noah: &lt;<i>kitno455 a t gmail d o t com</i>&gt; </p>
+&nbsp;&nbsp;m. allan noah: &lt;<i>kitno455 a t gmail d o t com</i>&gt; </p>
 <p> JPEG output and low memory usage support funded by:<br/>
-&nbsp;<wbr>&nbsp;Archivista GmbH <i><a rel="nofollow" href="http://www.archivista.ch">www.archivista.ch</a></i> </p>
+&nbsp;&nbsp;Archivista GmbH <i><a rel="nofollow" href="http://www.archivista.ch">www.archivista.ch</a></i> </p>
 <p> Endorser support funded by:<br/>
-&nbsp;<wbr>&nbsp;O A S Oilfield Accounting Service Ltd<br/>
-&nbsp;<wbr>&nbsp;1500, 840 &#8211; 7th Avenue S.W.<br/>
-&nbsp;<wbr>&nbsp;Calgary, Alberta<br/>
-&nbsp;<wbr>&nbsp;T2P 3G2 Canada<br/>
-&nbsp;<wbr>&nbsp;1-403-263-2600 <i><a rel="nofollow" href="http://www.oas.ca">www.oas.ca</a></i> </p>
+&nbsp;&nbsp;O A S Oilfield Accounting Service Ltd<br/>
+&nbsp;&nbsp;1500, 840 &#8211; 7th Avenue S.W.<br/>
+&nbsp;&nbsp;Calgary, Alberta<br/>
+&nbsp;&nbsp;T2P 3G2 Canada<br/>
+&nbsp;&nbsp;1-403-263-2600 <i><a rel="nofollow" href="http://www.oas.ca">www.oas.ca</a></i> </p>
 <p> Automatic length detection support funded by:<br/>
-&nbsp;<wbr>&nbsp;Martin G. Miller <i>mgmiller at optonline.net</i> </p>
+&nbsp;&nbsp;Martin G. Miller <i>mgmiller at optonline.net</i> </p>
 <p> Hardware donated, software image enhancement and fi-6/7xxx support funded by:<br/>
-&nbsp;<wbr>&nbsp;Fujitsu Computer Products of America, Inc. <i><a rel="nofollow" href="http://www.fcpa.com">www.fcpa.com</a></i> </p>
+&nbsp;&nbsp;Fujitsu Computer Products of America, Inc. <i><a rel="nofollow" href="http://www.fcpa.com">www.fcpa.com</a></i> </p>
 <p> iX500 support funded by:<br/>
-&nbsp;<wbr>&nbsp;Prefix Computer Services <i><a rel="nofollow" href="http://www.prefixservice.com">www.prefixservice.com</a></i></p>
+&nbsp;&nbsp;Prefix Computer Services <i><a rel="nofollow" href="http://www.prefixservice.com">www.prefixservice.com</a></i></p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/7-sane/">sane</a></code>(7), <code><a href="/docs/linux/man/5-sane-scsi/">sane-scsi</a></code>(5), <code><a href="/docs/linux/man/5-sane-usb/">sane-usb</a></code>(5), <code><a href="/docs/linux/man/5-sane-sp15c/">sane-sp15c</a></code>(5), <code><a href="/docs/linux/man/5-sane-avision/">sane-avision</a></code>(5), <code><a href="/docs/linux/man/5-sane-epjitsu/">sane-epjitsu</a></code>(5) </p>
 <h2>Author</h2>

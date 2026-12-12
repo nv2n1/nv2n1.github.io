@@ -4,6 +4,7 @@ name: "deductionguidesforstdoptional"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-deductionguidesforstdoptional/"
+description: "deductionguidesforstd::optional - deductionguidesforstd::optional"
 ---
 
 deductionguidesforstd::optional - deductionguidesforstd::optional
@@ -17,11 +18,11 @@ One deduction_guide is provided for std::optional to account for the edge cases 
 <h2>Example</h2>// Run this code 
 
  
-&nbsp;<wbr>&nbsp;#include &lt;optional&gt; 
+&nbsp;&nbsp;#include &lt;optional&gt; 
 
  
-&nbsp;<wbr>&nbsp;int main() 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int a[2]; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::optional oa{a}; // explicit deduction guide is used in this case 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;int main() 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int a[2]; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::optional oa{a}; // explicit deduction guide is used in this case 
+&nbsp;&nbsp;}

@@ -4,6 +4,7 @@ name: "stdexperimentalostream_joiner"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalostream_joiner/"
+description: "std::experimental::ostream_joiner<DelimT,CharT,Traits>::ostream_joiner - std::experimental::ostream_joiner<DelimT,CharT,Traits>::ostream_joiner"
 ---
 
 std::experimental::ostream_joiner&lt;DelimT,CharT,Traits&gt;::ostream_joiner - std::experimental::ostream_joiner&lt;DelimT,CharT,Traits&gt;::ostream_joiner

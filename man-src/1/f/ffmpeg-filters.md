@@ -119,8 +119,7 @@ description: "ffmpeg-filters – FFmpeg filters"
 <dt><code>pos</code></dt>
 <dd> the position in the file of the input frame, NAN if unknown</dd>
 <dt><code>w</code></dt>
-<dd>
-</dd><dt><code>h</code></dt>
+<dt><code>h</code></dt>
 <dd> width and height of the input frame if video</dd></dl>
 <p> Additionally, these filters support an <code>enable</code> command that can be used to re-define the expression. </p>
 <p> Like any other filtering option, the <code>enable</code> option follows the same rules. </p>
@@ -253,8 +252,7 @@ description: "ffmpeg-filters – FFmpeg filters"
 <dd> 120 dB per octave.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <i>4th</i>.</dd></dl>
 <dt><code>level</code></dt>
 <dd> Set input gain level. Allowed range is from 0 to 1. Default value is 1.</dd>
@@ -329,8 +327,7 @@ description: "ffmpeg-filters – FFmpeg filters"
 <dd> Select overlap-save method. Not interpolated samples remain unchanged.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>&quot;a&quot;</tt>.</dd></dl>
 </dl>
 <h3>adeclip</h3>
@@ -358,8 +355,7 @@ description: "ffmpeg-filters – FFmpeg filters"
 <dd> Select overlap-save method. Not interpolated samples remain unchanged.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>&quot;a&quot;</tt>.</dd></dl>
 </dl>
 <h3>adelay</h3>
@@ -410,8 +406,7 @@ description: "ffmpeg-filters – FFmpeg filters"
 <dd> Add pulse signal.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;dc&quot;</tt>.</dd></dl>
 </dl>
 <p> <i>Commands</i> </p>
@@ -513,8 +508,7 @@ description: "ffmpeg-filters – FFmpeg filters"
 <dt><code>t</code></dt>
 <dd> time of the evaluated sample expressed in seconds</dd>
 <dt><code>nb_in_channels</code></dt>
-<dd>
-</dd><dt><code>nb_out_channels</code></dt>
+<dt><code>nb_out_channels</code></dt>
 <dd> input and output number of channels</dd>
 <dt><code>val(</code><code>CH</code><code>)</code></dt>
 <dd> the value of input channel with number <i></i><i>CH</i><i></i></dd></dl>
@@ -1016,13 +1010,10 @@ description: "ffmpeg-filters – FFmpeg filters"
 <dl>
 <dl>
 <dt><code>di</code></dt>
-<dd>
-</dd><dt><code>dii</code></dt>
-<dd>
-</dd><dt><code>tdii</code></dt>
-<dd>
-</dd><dt><code>latt</code></dt>
-<dd></dd></dl>
+<dt><code>dii</code></dt>
+<dt><code>tdii</code></dt>
+<dt><code>latt</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -1122,8 +1113,7 @@ amovie = right.mp3[r];<br/>
 <p> This filter supports the following commands:</p>
 <dl>
 <dt><code>weights</code></dt>
-<dd>
-</dd><dt><code>sum</code></dt>
+<dt><code>sum</code></dt>
 <dd> Syntax is same as option with same name.</dd></dl>
 <h3>amultiply</h3>
 <p> Multiply first audio stream with second audio stream and store result in output audio stream. Multiplication is done by multiplying each sample from first stream with sample at same position from second stream. </p>
@@ -1311,9 +1301,8 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><code>triangular, t</code></dt>
-<dd>
-</dd><dt><code>sinusoidal, s</code></dt>
-<dd></dd></dl>
+<dt><code>sinusoidal, s</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -1447,23 +1436,15 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><code>hard</code></dt>
-<dd>
-</dd><dt><code>tanh</code></dt>
-<dd>
-</dd><dt><code>atan</code></dt>
-<dd>
-</dd><dt><code>cubic</code></dt>
-<dd>
-</dd><dt><code>exp</code></dt>
-<dd>
-</dd><dt><code>alg</code></dt>
-<dd>
-</dd><dt><code>quintic</code></dt>
-<dd>
-</dd><dt><code>sin</code></dt>
-<dd>
-</dd><dt><code>erf</code></dt>
-<dd></dd></dl>
+<dt><code>tanh</code></dt>
+<dt><code>atan</code></dt>
+<dt><code>cubic</code></dt>
+<dt><code>exp</code></dt>
+<dt><code>alg</code></dt>
+<dt><code>quintic</code></dt>
+<dt><code>sin</code></dt>
+<dt><code>erf</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -1532,12 +1513,10 @@ amovie = right.mp3[r];<br/>
 <dt><code>RMS</code><code> difference</code></dt>
 <dd> Root Mean Square difference between two consecutive samples.</dd>
 <dt><code>Peak level dB</code></dt>
-<dd>
-</dd><dt><code>RMS</code><code> level dB</code></dt>
+<dt><code>RMS</code><code> level dB</code></dt>
 <dd> Standard peak and RMS level measured in dBFS.</dd>
 <dt><code>RMS</code><code> peak dB</code></dt>
-<dd>
-</dd><dt><code>RMS</code><code> trough dB</code></dt>
+<dt><code>RMS</code><code> trough dB</code></dt>
 <dd> Peak and trough values for RMS level measured over a short window.</dd>
 <dt><code>Crest factor</code></dt>
 <dd> Standard ratio of peak to RMS level (note: not in dB).</dd>
@@ -1747,13 +1726,10 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><code>di</code></dt>
-<dd>
-</dd><dt><code>dii</code></dt>
-<dd>
-</dd><dt><code>tdii</code></dt>
-<dd>
-</dd><dt><code>latt</code></dt>
-<dd></dd></dl>
+<dt><code>dii</code></dt>
+<dt><code>tdii</code></dt>
+<dt><code>latt</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -1822,13 +1798,10 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><code>di</code></dt>
-<dd>
-</dd><dt><code>dii</code></dt>
-<dd>
-</dd><dt><code>tdii</code></dt>
-<dd>
-</dd><dt><code>latt</code></dt>
-<dd></dd></dl>
+<dt><code>dii</code></dt>
+<dt><code>tdii</code></dt>
+<dt><code>latt</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -1901,13 +1874,10 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><code>di</code></dt>
-<dd>
-</dd><dt><code>dii</code></dt>
-<dd>
-</dd><dt><code>tdii</code></dt>
-<dd>
-</dd><dt><code>latt</code></dt>
-<dd></dd></dl>
+<dt><code>dii</code></dt>
+<dt><code>tdii</code></dt>
+<dt><code>latt</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -1948,16 +1918,11 @@ amovie = right.mp3[r];<br/>
 <p> This filter supports the following commands:</p>
 <dl>
 <dt><code>a0</code></dt>
-<dd>
-</dd><dt><code>a1</code></dt>
-<dd>
-</dd><dt><code>a2</code></dt>
-<dd>
-</dd><dt><code>b0</code></dt>
-<dd>
-</dd><dt><code>b1</code></dt>
-<dd>
-</dd><dt><code>b2</code></dt>
+<dt><code>a1</code></dt>
+<dt><code>a2</code></dt>
+<dt><code>b0</code></dt>
+<dt><code>b1</code></dt>
+<dt><code>b2</code></dt>
 <dd> Change biquad parameter. Syntax for the command is : &quot;<i>value</i>&quot;</dd>
 <dt><code>mix, m</code></dt>
 <dd> How much to use filtered signal in output. Default is 1. Range is between 0 and 1.</dd>
@@ -1970,13 +1935,10 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><code>di</code></dt>
-<dd>
-</dd><dt><code>dii</code></dt>
-<dd>
-</dd><dt><code>tdii</code></dt>
-<dd>
-</dd><dt><code>latt</code></dt>
-<dd></dd></dl>
+<dt><code>dii</code></dt>
+<dt><code>tdii</code></dt>
+<dt><code>latt</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -2108,8 +2070,7 @@ amovie = right.mp3[r];<br/>
 <p> It accepts the following parameters:</p>
 <dl>
 <dt><code>attacks</code></dt>
-<dd>
-</dd><dt><code>decays</code></dt>
+<dt><code>decays</code></dt>
 <dd> A list of times in seconds for each channel over which the instantaneous level of the input signal is averaged to determine its volume. <i>attacks</i> refers to increase of volume and <i>decays</i> refers to decrease of volume. For most situations, the attack time (response to the audio getting louder) should be shorter than the decay time, because the human ear is more sensitive to sudden loud audio than sudden soft audio. A typical value for attack is 0.3 seconds and a typical value for decay is 0.8 seconds. If specified number of attacks &amp; decays is lower than number of channels, the last set attack/decay will be used for all remaining channels.</dd>
 <dt><code>points</code></dt>
 <dd> A list of points for the transfer function, specified in dB relative to the maximum possible signal amplitude. Each key points list must be defined using the following syntax: <tt>&quot;x0/y0|x1/y1|x2/y2|....&quot;</tt> or <tt>&quot;x0/y0 x1/y1 x2/y2 ....&quot;</tt> </dd>
@@ -2355,13 +2316,10 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><code>di</code></dt>
-<dd>
-</dd><dt><code>dii</code></dt>
-<dd>
-</dd><dt><code>tdii</code></dt>
-<dd>
-</dd><dt><code>latt</code></dt>
-<dd></dd></dl>
+<dt><code>dii</code></dt>
+<dt><code>tdii</code></dt>
+<dt><code>latt</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -2441,8 +2399,7 @@ amovie = right.mp3[r];<br/>
 <dd> channel_layout, see libavutil/channel_layout.h</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> and functions:</p>
 </dd><dl>
 <dt><code>gain_interpolate(f)</code></dt>
@@ -2451,8 +2408,7 @@ amovie = right.mp3[r];<br/>
 <dd> same as gain_interpolate, but smoother</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This option is also available as command. Default is <tt>gain_interpolate(f)</tt>.</dd></dl>
 <dt><code>gain_entry</code></dt>
 <dd> Set gain entry for gain_interpolate function. The expression can contain functions:</dd>
@@ -2462,8 +2418,7 @@ amovie = right.mp3[r];<br/>
 <dd> store gain entry at frequency f with value g</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This option is also available as command.</dd></dl>
 <dt><code>delay</code></dt>
 <dd> Set filter delay in seconds. Higher value means more accurate. Default is <tt>0.01</tt>.</dd>
@@ -2718,13 +2673,10 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><code>di</code></dt>
-<dd>
-</dd><dt><code>dii</code></dt>
-<dd>
-</dd><dt><code>tdii</code></dt>
-<dd>
-</dd><dt><code>latt</code></dt>
-<dd></dd></dl>
+<dt><code>dii</code></dt>
+<dt><code>tdii</code></dt>
+<dt><code>latt</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -2934,13 +2886,10 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><code>di</code></dt>
-<dd>
-</dd><dt><code>dii</code></dt>
-<dd>
-</dd><dt><code>tdii</code></dt>
-<dd>
-</dd><dt><code>latt</code></dt>
-<dd></dd></dl>
+<dt><code>dii</code></dt>
+<dt><code>tdii</code></dt>
+<dt><code>latt</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -3050,9 +2999,8 @@ amovie = right.mp3[r];<br/>
 <p> The channel remapping will be effective if, and only if:</p>
 <dl>
 <dt>*&lt;gain coefficients are zeroes or ones,&gt;</dt>
-<dd>
-</dd><dt>*&lt;only one input per channel output,&gt;</dt>
-<dd></dd></dl>
+<dt>*&lt;only one input per channel output,&gt;</dt>
+</dl>
 <p> If all these conditions are satisfied, the filter will notify the user (&#8220;Pure channel mapping detected&#8221;), and use an optimized and lossless method to do the remapping. </p>
 <p> For example, if you have a 5.1 source and want a stereo audio stream by dropping the extra channels: </p>
 <pre>
@@ -3088,11 +3036,9 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><i>crisp</i></dt>
-<dd>
-</dd><dt><i>mixed</i></dt>
-<dd>
-</dd><dt><i>smooth</i></dt>
-<dd></dd></dl>
+<dt><i>mixed</i></dt>
+<dt><i>smooth</i></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -3101,11 +3047,9 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><i>compound</i></dt>
-<dd>
-</dd><dt><i>percussive</i></dt>
-<dd>
-</dd><dt><i>soft</i></dt>
-<dd></dd></dl>
+<dt><i>percussive</i></dt>
+<dt><i>soft</i></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -3114,9 +3058,8 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><i>laminar</i></dt>
-<dd>
-</dd><dt><i>independent</i></dt>
-<dd></dd></dl>
+<dt><i>independent</i></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -3125,11 +3068,9 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><i>standard</i></dt>
-<dd>
-</dd><dt><i>short</i></dt>
-<dd>
-</dd><dt><i>long</i></dt>
-<dd></dd></dl>
+<dt><i>short</i></dt>
+<dt><i>long</i></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -3138,9 +3079,8 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><i>off</i></dt>
-<dd>
-</dd><dt><i>on</i></dt>
-<dd></dd></dl>
+<dt><i>on</i></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -3149,9 +3089,8 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><i>shifted</i></dt>
-<dd>
-</dd><dt><i>preserved</i></dt>
-<dd></dd></dl>
+<dt><i>preserved</i></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -3160,11 +3099,9 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><i>quality</i></dt>
-<dd>
-</dd><dt><i>speed</i></dt>
-<dd>
-</dd><dt><i>consistency</i></dt>
-<dd></dd></dl>
+<dt><i>speed</i></dt>
+<dt><i>consistency</i></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -3173,9 +3110,8 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><i>apart</i></dt>
-<dd>
-</dd><dt><i>together</i></dt>
-<dd></dd></dl>
+<dt><i>together</i></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -3629,49 +3565,29 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><code>rect</code></dt>
-<dd>
-</dd><dt><code>bartlett</code></dt>
-<dd>
-</dd><dt><code>hann, hanning</code></dt>
-<dd>
-</dd><dt><code>hamming</code></dt>
-<dd>
-</dd><dt><code>blackman</code></dt>
-<dd>
-</dd><dt><code>welch</code></dt>
-<dd>
-</dd><dt><code>flattop</code></dt>
-<dd>
-</dd><dt><code>bharris</code></dt>
-<dd>
-</dd><dt><code>bnuttall</code></dt>
-<dd>
-</dd><dt><code>bhann</code></dt>
-<dd>
-</dd><dt><code>sine</code></dt>
-<dd>
-</dd><dt><code>nuttall</code></dt>
-<dd>
-</dd><dt><code>lanczos</code></dt>
-<dd>
-</dd><dt><code>gauss</code></dt>
-<dd>
-</dd><dt><code>tukey</code></dt>
-<dd>
-</dd><dt><code>dolph</code></dt>
-<dd>
-</dd><dt><code>cauchy</code></dt>
-<dd>
-</dd><dt><code>parzen</code></dt>
-<dd>
-</dd><dt><code>poisson</code></dt>
-<dd>
-</dd><dt><code>bohman</code></dt>
-<dd></dd></dl>
+<dt><code>bartlett</code></dt>
+<dt><code>hann, hanning</code></dt>
+<dt><code>hamming</code></dt>
+<dt><code>blackman</code></dt>
+<dt><code>welch</code></dt>
+<dt><code>flattop</code></dt>
+<dt><code>bharris</code></dt>
+<dt><code>bnuttall</code></dt>
+<dt><code>bhann</code></dt>
+<dt><code>sine</code></dt>
+<dt><code>nuttall</code></dt>
+<dt><code>lanczos</code></dt>
+<dt><code>gauss</code></dt>
+<dt><code>tukey</code></dt>
+<dt><code>dolph</code></dt>
+<dt><code>cauchy</code></dt>
+<dt><code>parzen</code></dt>
+<dt><code>poisson</code></dt>
+<dt><code>bohman</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;hann&quot;</tt>.</dd></dl>
 <dt><code>overlap</code></dt>
 <dd> Set window overlap. If set to 1, the recommended overlap for selected window function will be picked. Default is <tt>0.5</tt>.</dd></dl>
@@ -3715,13 +3631,10 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><code>di</code></dt>
-<dd>
-</dd><dt><code>dii</code></dt>
-<dd>
-</dd><dt><code>tdii</code></dt>
-<dd>
-</dd><dt><code>latt</code></dt>
-<dd></dd></dl>
+<dt><code>dii</code></dt>
+<dt><code>tdii</code></dt>
+<dt><code>latt</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -3830,8 +3743,7 @@ amovie = right.mp3[r];<br/>
 <dd> evaluate expression for each incoming frame</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>once</code>.</dd></dl>
 </dl>
 <p> The volume expression can contain the following parameters.</p>
@@ -4176,8 +4088,7 @@ amovie = right.mp3[r];<br/>
 <dd> The timebase of the output audio frames.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>1024</tt>.</dd></dl>
 </dl>
 <p> <i>Examples</i></p>
@@ -4282,17 +4193,12 @@ amovie = right.mp3[r];<br/>
 <p> This filter supports the following <code>commands</code> that corresponds to option of same name:</p>
 <dl>
 <dt><code>factor</code></dt>
-<dd>
-</dd><dt><code>threshold</code></dt>
-<dd>
-</dd><dt><code>tolerance</code></dt>
-<dd>
-</dd><dt><code>low</code></dt>
-<dd>
-</dd><dt><code>high</code></dt>
-<dd>
-</dd><dt><code>planes</code></dt>
-<dd></dd></dl>
+<dt><code>threshold</code></dt>
+<dt><code>tolerance</code></dt>
+<dt><code>low</code></dt>
+<dt><code>high</code></dt>
+<dt><code>planes</code></dt>
+</dl>
 <h3>ass</h3>
 <p> Same as the <code>subtitles</code> filter, except that it doesn&#8217;t require libavcodec and libavformat to work. On the other hand, it is limited to ASS (Advanced Substation Alpha) subtitles files. </p>
 <p> This filter accepts the following option in addition to the common options from the <code>subtitles</code> filter:</p>
@@ -4310,8 +4216,7 @@ amovie = right.mp3[r];<br/>
 <dd> Slower shaper using OpenType for substitutions and positioning</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default is <tt>&quot;auto&quot;</tt>.</dd></dl>
 </dl>
 <h3>atadenoise</h3>
@@ -4339,10 +4244,8 @@ amovie = right.mp3[r];<br/>
 <dd> Set what variant of algorithm filter will use for averaging. Default is <tt>&quot;p&quot;</tt> parallel. Alternatively can be set to <tt>&quot;s&quot;</tt> serial. </dd>
 <p> Parallel can be faster then serial, while other way around is never true. Parallel will abort early on first change being greater then thresholds, while serial will continue processing other side of frames if they are equal or below thresholds.</p>
 <dt><code>0s</code></dt>
-<dd>
-</dd><dt><code>1s</code></dt>
-<dd>
-</dd><dt><code>2s</code></dt>
+<dt><code>1s</code></dt>
+<dt><code>2s</code></dt>
 <dd> Set sigma for 1st plane, 2nd plane or 3rd plane. Default is 32767. Valid range is from 0 to 32767. This options controls weight for each pixel in radius defined by size. Default value means every pixel have same weight. Setting this option to 0 effectively disables filtering.</dd></dl>
 <p> <i>Commands</i> </p>
 <p> This filter supports same <code>commands</code> as options except option <tt>&quot;s&quot;</tt>. The command accepts the same syntax of the corresponding option.</p>
@@ -4432,106 +4335,62 @@ amovie = right.mp3[r];<br/>
 <p> A description of the accepted options follows.</p>
 <dl>
 <dt><code>c0_mode</code></dt>
-<dd>
-</dd><dt><code>c1_mode</code></dt>
-<dd>
-</dd><dt><code>c2_mode</code></dt>
-<dd>
-</dd><dt><code>c3_mode</code></dt>
-<dd>
-</dd><dt><code>all_mode</code></dt>
+<dt><code>c1_mode</code></dt>
+<dt><code>c2_mode</code></dt>
+<dt><code>c3_mode</code></dt>
+<dt><code>all_mode</code></dt>
 <dd> Set blend mode for specific pixel component or all pixel components in case of <i>all_mode</i>. Default value is <tt>&quot;normal&quot;</tt>. </dd>
 <p> Available values for component modes are:</p>
 <dl>
 <dl>
 <dt><code>addition</code></dt>
-<dd>
-</dd><dt><code>grainmerge</code></dt>
-<dd>
-</dd><dt><code>and</code></dt>
-<dd>
-</dd><dt><code>average</code></dt>
-<dd>
-</dd><dt><code>burn</code></dt>
-<dd>
-</dd><dt><code>darken</code></dt>
-<dd>
-</dd><dt><code>difference</code></dt>
-<dd>
-</dd><dt><code>grainextract</code></dt>
-<dd>
-</dd><dt><code>divide</code></dt>
-<dd>
-</dd><dt><code>dodge</code></dt>
-<dd>
-</dd><dt><code>freeze</code></dt>
-<dd>
-</dd><dt><code>exclusion</code></dt>
-<dd>
-</dd><dt><code>extremity</code></dt>
-<dd>
-</dd><dt><code>glow</code></dt>
-<dd>
-</dd><dt><code>hardlight</code></dt>
-<dd>
-</dd><dt><code>hardmix</code></dt>
-<dd>
-</dd><dt><code>heat</code></dt>
-<dd>
-</dd><dt><code>lighten</code></dt>
-<dd>
-</dd><dt><code>linearlight</code></dt>
-<dd>
-</dd><dt><code>multiply</code></dt>
-<dd>
-</dd><dt><code>multiply128</code></dt>
-<dd>
-</dd><dt><code>negation</code></dt>
-<dd>
-</dd><dt><code>normal</code></dt>
-<dd>
-</dd><dt><code>or</code></dt>
-<dd>
-</dd><dt><code>overlay</code></dt>
-<dd>
-</dd><dt><code>phoenix</code></dt>
-<dd>
-</dd><dt><code>pinlight</code></dt>
-<dd>
-</dd><dt><code>reflect</code></dt>
-<dd>
-</dd><dt><code>screen</code></dt>
-<dd>
-</dd><dt><code>softlight</code></dt>
-<dd>
-</dd><dt><code>subtract</code></dt>
-<dd>
-</dd><dt><code>vividlight</code></dt>
-<dd>
-</dd><dt><code>xor</code></dt>
-<dd></dd></dl>
+<dt><code>grainmerge</code></dt>
+<dt><code>and</code></dt>
+<dt><code>average</code></dt>
+<dt><code>burn</code></dt>
+<dt><code>darken</code></dt>
+<dt><code>difference</code></dt>
+<dt><code>grainextract</code></dt>
+<dt><code>divide</code></dt>
+<dt><code>dodge</code></dt>
+<dt><code>freeze</code></dt>
+<dt><code>exclusion</code></dt>
+<dt><code>extremity</code></dt>
+<dt><code>glow</code></dt>
+<dt><code>hardlight</code></dt>
+<dt><code>hardmix</code></dt>
+<dt><code>heat</code></dt>
+<dt><code>lighten</code></dt>
+<dt><code>linearlight</code></dt>
+<dt><code>multiply</code></dt>
+<dt><code>multiply128</code></dt>
+<dt><code>negation</code></dt>
+<dt><code>normal</code></dt>
+<dt><code>or</code></dt>
+<dt><code>overlay</code></dt>
+<dt><code>phoenix</code></dt>
+<dt><code>pinlight</code></dt>
+<dt><code>reflect</code></dt>
+<dt><code>screen</code></dt>
+<dt><code>softlight</code></dt>
+<dt><code>subtract</code></dt>
+<dt><code>vividlight</code></dt>
+<dt><code>xor</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>c0_opacity</code></dt>
-<dd>
-</dd><dt><code>c1_opacity</code></dt>
-<dd>
-</dd><dt><code>c2_opacity</code></dt>
-<dd>
-</dd><dt><code>c3_opacity</code></dt>
-<dd>
-</dd><dt><code>all_opacity</code></dt>
+<dt><code>c1_opacity</code></dt>
+<dt><code>c2_opacity</code></dt>
+<dt><code>c3_opacity</code></dt>
+<dt><code>all_opacity</code></dt>
 <dd> Set blend opacity for specific pixel component or all pixel components in case of <i>all_opacity</i>. Only used in combination with pixel component blend modes.</dd>
 <dt><code>c0_expr</code></dt>
-<dd>
-</dd><dt><code>c1_expr</code></dt>
-<dd>
-</dd><dt><code>c2_expr</code></dt>
-<dd>
-</dd><dt><code>c3_expr</code></dt>
-<dd>
-</dd><dt><code>all_expr</code></dt>
+<dt><code>c1_expr</code></dt>
+<dt><code>c2_expr</code></dt>
+<dt><code>c3_expr</code></dt>
+<dt><code>all_expr</code></dt>
 <dd> Set blend expression for specific pixel component or all pixel components in case of <i>all_expr</i>. Note that related mode options will be ignored if those are set. </dd>
 <p> The expressions can use the following variables:</p>
 <dl>
@@ -4539,16 +4398,13 @@ amovie = right.mp3[r];<br/>
 <dt><code>N</code></dt>
 <dd> The sequential number of the filtered frame, starting from <tt>0</tt>.</dd>
 <dt><code>X</code></dt>
-<dd>
-</dd><dt><code>Y</code></dt>
+<dt><code>Y</code></dt>
 <dd> the coordinates of the current sample</dd>
 <dt><code>W</code></dt>
-<dd>
-</dd><dt><code>H</code></dt>
+<dt><code>H</code></dt>
 <dd> the width and height of currently filtered plane</dd>
 <dt><code>SW</code></dt>
-<dd>
-</dd><dt><code>SH</code></dt>
+<dt><code>SH</code></dt>
 <dd> Width and height scale for the plane being filtered. It is the ratio between the dimensions of the current plane to the luma plane, e.g. for a <tt>&quot;yuv420p&quot;</tt> frame, the values are <tt>&quot;1,1&quot;</tt> for the luma plane and <tt>&quot;0.5,0.5&quot;</tt> for the chroma planes.</dd>
 <dt><code>T</code></dt>
 <dd> Time of the current frame, expressed in seconds.</dd>
@@ -4656,24 +4512,17 @@ amovie = right.mp3[r];<br/>
 <p> It accepts the following parameters:</p>
 <dl>
 <dt><code>luma_radius, lr</code></dt>
-<dd>
-</dd><dt><code>luma_power, lp</code></dt>
-<dd>
-</dd><dt><code>chroma_radius, cr</code></dt>
-<dd>
-</dd><dt><code>chroma_power, cp</code></dt>
-<dd>
-</dd><dt><code>alpha_radius, ar</code></dt>
-<dd>
-</dd><dt><code>alpha_power, ap</code></dt>
-<dd></dd></dl>
+<dt><code>luma_power, lp</code></dt>
+<dt><code>chroma_radius, cr</code></dt>
+<dt><code>chroma_power, cp</code></dt>
+<dt><code>alpha_radius, ar</code></dt>
+<dt><code>alpha_power, ap</code></dt>
+</dl>
 <p> A description of the accepted options follows.</p>
 <dl>
 <dt><code>luma_radius, lr</code></dt>
-<dd>
-</dd><dt><code>chroma_radius, cr</code></dt>
-<dd>
-</dd><dt><code>alpha_radius, ar</code></dt>
+<dt><code>chroma_radius, cr</code></dt>
+<dt><code>alpha_radius, ar</code></dt>
 <dd> Set an expression for the box radius in pixels used for blurring the corresponding input plane. </dd>
 <p> The radius value must be a non-negative number, and must not be greater than the value of the expression <tt>&quot;min(w,h)/2&quot;</tt> for the luma and alpha planes, and of <tt>&quot;min(cw,ch)/2&quot;</tt> for the chroma planes. </p>
 <p> Default value for <code>luma_radius</code> is &#8220;2&#8221;. If not specified, <code>chroma_radius</code> and <code>alpha_radius</code> default to the corresponding value set for <code>luma_radius</code>. </p>
@@ -4681,25 +4530,20 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><code>w</code></dt>
-<dd>
-</dd><dt><code>h</code></dt>
+<dt><code>h</code></dt>
 <dd> The input width and height in pixels.</dd>
 <dt><code>cw</code></dt>
-<dd>
-</dd><dt><code>ch</code></dt>
+<dt><code>ch</code></dt>
 <dd> The input chroma image width and height in pixels.</dd>
 <dt><code>hsub</code></dt>
-<dd>
-</dd><dt><code>vsub</code></dt>
+<dt><code>vsub</code></dt>
 <dd> The horizontal and vertical chroma subsample values. For example, for the pixel format &#8220;yuv422p&#8221;, <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd></dl>
 </dl>
 <dl>
 </dl>
 <dt><code>luma_power, lp</code></dt>
-<dd>
-</dd><dt><code>chroma_power, cp</code></dt>
-<dd>
-</dd><dt><code>alpha_power, ap</code></dt>
+<dt><code>chroma_power, cp</code></dt>
+<dt><code>alpha_power, ap</code></dt>
 <dd> Specify how many times the boxblur filter is applied to the corresponding plane. </dd>
 <p> Default value for <code>luma_power</code> is 2. If not specified, <code>chroma_power</code> and <code>alpha_power</code> default to the corresponding value set for <code>luma_power</code>. </p>
 <p> A value of 0 will disable the effect.</dl>
@@ -4736,8 +4580,7 @@ amovie = right.mp3[r];<br/>
 <dd> Output one frame for each field.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default value is <tt>&quot;send_field&quot;</tt>.</dd></dl>
 <dt><code>parity</code></dt>
 <dd> The picture field parity assumed for the input interlaced video. It accepts one of the following values:</dd>
@@ -4751,8 +4594,7 @@ amovie = right.mp3[r];<br/>
 <dd> Enable automatic detection of field parity.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default value is <tt>&quot;auto&quot;</tt>. If the interlacing is unknown or the decoder does not export this information, top field first will be assumed.</dd></dl>
 <dt><code>deint</code></dt>
 <dd> Specify which frames to deinterlace. Accepts one of the following values:</dd>
@@ -4764,8 +4606,7 @@ amovie = right.mp3[r];<br/>
 <dd> Only deinterlace frames marked as interlaced.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default value is <tt>&quot;all&quot;</tt>.</dd></dl>
 </dl>
 <h3>cas</h3>
@@ -4871,25 +4712,16 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><code>ntsc, 470m</code></dt>
-<dd>
-</dd><dt><code>ebu, 470bg</code></dt>
-<dd>
-</dd><dt><code>smpte</code></dt>
-<dd>
-</dd><dt><code>240m</code></dt>
-<dd>
-</dd><dt><code>apple</code></dt>
-<dd>
-</dd><dt><code>widergb</code></dt>
-<dd>
-</dd><dt><code>cie1931</code></dt>
-<dd>
-</dd><dt><code>rec709, hdtv</code></dt>
-<dd>
-</dd><dt><code>uhdtv, rec2020</code></dt>
-<dd>
-</dd><dt><code>dcip3</code></dt>
-<dd></dd></dl>
+<dt><code>ebu, 470bg</code></dt>
+<dt><code>smpte</code></dt>
+<dt><code>240m</code></dt>
+<dt><code>apple</code></dt>
+<dt><code>widergb</code></dt>
+<dt><code>cie1931</code></dt>
+<dt><code>rec709, hdtv</code></dt>
+<dt><code>uhdtv, rec2020</code></dt>
+<dt><code>dcip3</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -4898,11 +4730,9 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><code>xyy</code></dt>
-<dd>
-</dd><dt><code>ucs</code></dt>
-<dd>
-</dd><dt><code>luv</code></dt>
-<dd></dd></dl>
+<dt><code>ucs</code></dt>
+<dt><code>luv</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -4989,22 +4819,16 @@ amovie = right.mp3[r];<br/>
 <p> The filter accepts the following options:</p>
 <dl>
 <dt><code>rs</code></dt>
-<dd>
-</dd><dt><code>gs</code></dt>
-<dd>
-</dd><dt><code>bs</code></dt>
+<dt><code>gs</code></dt>
+<dt><code>bs</code></dt>
 <dd> Adjust red, green and blue shadows (darkest pixels).</dd>
 <dt><code>rm</code></dt>
-<dd>
-</dd><dt><code>gm</code></dt>
-<dd>
-</dd><dt><code>bm</code></dt>
+<dt><code>gm</code></dt>
+<dt><code>bm</code></dt>
 <dd> Adjust red, green and blue midtones (medium pixels).</dd>
 <dt><code>rh</code></dt>
-<dd>
-</dd><dt><code>gh</code></dt>
-<dd>
-</dd><dt><code>bh</code></dt>
+<dt><code>gh</code></dt>
+<dt><code>bh</code></dt>
 <dd> Adjust red, green and blue highlights (brightest pixels). </dd>
 <p> Allowed ranges for options are <tt>&quot;[-1.0, 1.0]&quot;</tt>. Defaults are <tt>0</tt>.</p>
 <dt><code>pl</code></dt>
@@ -5030,10 +4854,8 @@ amovie = right.mp3[r];<br/>
 <dt><code>by</code></dt>
 <dd> Set the blue-yellow contrast. Defaults is 0.0. Allowed range is from -1.0 to 1.0.</dd>
 <dt><code>rcw</code></dt>
-<dd>
-</dd><dt><code>gmw</code></dt>
-<dd>
-</dd><dt><code>byw</code></dt>
+<dt><code>gmw</code></dt>
+<dt><code>byw</code></dt>
 <dd> Set the weight of each <tt>&quot;rc&quot;</tt>, <tt>&quot;gm&quot;</tt>, <tt>&quot;by&quot;</tt> option value. Default value is 0.0. Allowed range is from 0.0 to 1.0. If all weights are 0.0 filtering is disabled.</dd>
 <dt><code>pl</code></dt>
 <dd> Set the amount of preserving lightness. Default value is 0.0. Allowed range is from 0.0 to 1.0.</dd></dl>
@@ -5064,36 +4886,24 @@ amovie = right.mp3[r];<br/>
 <p> The filter accepts the following options:</p>
 <dl>
 <dt><code>rr</code></dt>
-<dd>
-</dd><dt><code>rg</code></dt>
-<dd>
-</dd><dt><code>rb</code></dt>
-<dd>
-</dd><dt><code>ra</code></dt>
+<dt><code>rg</code></dt>
+<dt><code>rb</code></dt>
+<dt><code>ra</code></dt>
 <dd> Adjust contribution of input red, green, blue and alpha channels for output red channel. Default is <tt>1</tt> for <i>rr</i>, and <tt>0</tt> for <i>rg</i>, <i>rb</i> and <i>ra</i>.</dd>
 <dt><code>gr</code></dt>
-<dd>
-</dd><dt><code>gg</code></dt>
-<dd>
-</dd><dt><code>gb</code></dt>
-<dd>
-</dd><dt><code>ga</code></dt>
+<dt><code>gg</code></dt>
+<dt><code>gb</code></dt>
+<dt><code>ga</code></dt>
 <dd> Adjust contribution of input red, green, blue and alpha channels for output green channel. Default is <tt>1</tt> for <i>gg</i>, and <tt>0</tt> for <i>gr</i>, <i>gb</i> and <i>ga</i>.</dd>
 <dt><code>br</code></dt>
-<dd>
-</dd><dt><code>bg</code></dt>
-<dd>
-</dd><dt><code>bb</code></dt>
-<dd>
-</dd><dt><code>ba</code></dt>
+<dt><code>bg</code></dt>
+<dt><code>bb</code></dt>
+<dt><code>ba</code></dt>
 <dd> Adjust contribution of input red, green, blue and alpha channels for output blue channel. Default is <tt>1</tt> for <i>bb</i>, and <tt>0</tt> for <i>br</i>, <i>bg</i> and <i>ba</i>.</dd>
 <dt><code>ar</code></dt>
-<dd>
-</dd><dt><code>ag</code></dt>
-<dd>
-</dd><dt><code>ab</code></dt>
-<dd>
-</dd><dt><code>aa</code></dt>
+<dt><code>ag</code></dt>
+<dt><code>ab</code></dt>
+<dt><code>aa</code></dt>
 <dd> Adjust contribution of input red, green, blue and alpha channels for output alpha channel. Default is <tt>1</tt> for <i>aa</i>, and <tt>0</tt> for <i>ar</i>, <i>ag</i> and <i>ab</i>. </dd>
 <p> Allowed ranges for options are <tt>&quot;[-2.0, 2.0]&quot;</tt>.</p>
 <dt><code>pl</code></dt>
@@ -5172,37 +4982,25 @@ amovie = right.mp3[r];<br/>
 <p> The filter accepts the following options:</p>
 <dl>
 <dt><code>rimin</code></dt>
-<dd>
-</dd><dt><code>gimin</code></dt>
-<dd>
-</dd><dt><code>bimin</code></dt>
-<dd>
-</dd><dt><code>aimin</code></dt>
+<dt><code>gimin</code></dt>
+<dt><code>bimin</code></dt>
+<dt><code>aimin</code></dt>
 <dd> Adjust red, green, blue and alpha input black point. Allowed ranges for options are <tt>&quot;[-1.0, 1.0]&quot;</tt>. Defaults are <tt>0</tt>.</dd>
 <dt><code>rimax</code></dt>
-<dd>
-</dd><dt><code>gimax</code></dt>
-<dd>
-</dd><dt><code>bimax</code></dt>
-<dd>
-</dd><dt><code>aimax</code></dt>
+<dt><code>gimax</code></dt>
+<dt><code>bimax</code></dt>
+<dt><code>aimax</code></dt>
 <dd> Adjust red, green, blue and alpha input white point. Allowed ranges for options are <tt>&quot;[-1.0, 1.0]&quot;</tt>. Defaults are <tt>1</tt>. </dd>
 <p> Input levels are used to lighten highlights (bright tones), darken shadows (dark tones), change the balance of bright and dark tones.</p>
 <dt><code>romin</code></dt>
-<dd>
-</dd><dt><code>gomin</code></dt>
-<dd>
-</dd><dt><code>bomin</code></dt>
-<dd>
-</dd><dt><code>aomin</code></dt>
+<dt><code>gomin</code></dt>
+<dt><code>bomin</code></dt>
+<dt><code>aomin</code></dt>
 <dd> Adjust red, green, blue and alpha output black point. Allowed ranges for options are <tt>&quot;[0, 1.0]&quot;</tt>. Defaults are <tt>0</tt>.</dd>
 <dt><code>romax</code></dt>
-<dd>
-</dd><dt><code>gomax</code></dt>
-<dd>
-</dd><dt><code>bomax</code></dt>
-<dd>
-</dd><dt><code>aomax</code></dt>
+<dt><code>gomax</code></dt>
+<dt><code>bomax</code></dt>
+<dt><code>aomax</code></dt>
 <dd> Adjust red, green, blue and alpha output white point. Allowed ranges for options are <tt>&quot;[0, 1.0]&quot;</tt>. Defaults are <tt>1</tt>. </dd>
 <p> Output levels allows manual selection of a constrained output level range.</dl>
 <p> <i>Examples</i></p>
@@ -5235,8 +5033,7 @@ amovie = right.mp3[r];<br/>
 <p> The filter accepts the following options:</p>
 <dl>
 <dt><code>src</code></dt>
-<dd>
-</dd><dt><code>dst</code></dt>
+<dt><code>dst</code></dt>
 <dd> Specify the source and destination color matrix. Both values must be specified. </dd>
 <p> The accepted values are:</p>
 <dl>
@@ -5479,36 +5276,24 @@ amovie = right.mp3[r];<br/>
 <p> The filter accepts the following options:</p>
 <dl>
 <dt><code>0m</code></dt>
-<dd>
-</dd><dt><code>1m</code></dt>
-<dd>
-</dd><dt><code>2m</code></dt>
-<dd>
-</dd><dt><code>3m</code></dt>
+<dt><code>1m</code></dt>
+<dt><code>2m</code></dt>
+<dt><code>3m</code></dt>
 <dd> Set matrix for each plane. Matrix is sequence of 9, 25 or 49 signed integers in <i>square</i> mode, and from 1 to 49 odd number of signed integers in <i>row</i> mode.</dd>
 <dt><code>0rdiv</code></dt>
-<dd>
-</dd><dt><code>1rdiv</code></dt>
-<dd>
-</dd><dt><code>2rdiv</code></dt>
-<dd>
-</dd><dt><code>3rdiv</code></dt>
+<dt><code>1rdiv</code></dt>
+<dt><code>2rdiv</code></dt>
+<dt><code>3rdiv</code></dt>
 <dd> Set multiplier for calculated value for each plane. If unset or 0, it will be sum of all matrix elements.</dd>
 <dt><code>0bias</code></dt>
-<dd>
-</dd><dt><code>1bias</code></dt>
-<dd>
-</dd><dt><code>2bias</code></dt>
-<dd>
-</dd><dt><code>3bias</code></dt>
+<dt><code>1bias</code></dt>
+<dt><code>2bias</code></dt>
+<dt><code>3bias</code></dt>
 <dd> Set bias for each plane. This value is added to the result of the multiplication. Useful for making the overall image brighter or darker. Default is 0.0.</dd>
 <dt><code>0mode</code></dt>
-<dd>
-</dd><dt><code>1mode</code></dt>
-<dd>
-</dd><dt><code>2mode</code></dt>
-<dd>
-</dd><dt><code>3mode</code></dt>
+<dt><code>1mode</code></dt>
+<dt><code>2mode</code></dt>
+<dt><code>3mode</code></dt>
 <dd> Set matrix mode for each plane. Can be <i>square</i>, <i>row</i> or <i>column</i>. Default is <i>square</i>.</dd></dl>
 <p> <i>Commands</i> </p>
 <p> This filter supports the all above options as <code>commands</code>. </p>
@@ -5623,8 +5408,7 @@ amovie = right.mp3[r];<br/>
 <dd> cover it by interpolating the surrounding pixels</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <i>blur</i>.</dd></dl>
 </dl>
 <p> <i>Examples</i></p>
@@ -5654,24 +5438,19 @@ amovie = right.mp3[r];<br/>
 <p> The <i>out_w</i>, <i>out_h</i>, <i>x</i>, <i>y</i> parameters are expressions containing the following constants:</p>
 <dl>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> The computed values for <i>x</i> and <i>y</i>. They are evaluated for each new frame.</dd>
 <dt><code>in_w</code></dt>
-<dd>
-</dd><dt><code>in_h</code></dt>
+<dt><code>in_h</code></dt>
 <dd> The input width and height.</dd>
 <dt><code>iw</code></dt>
-<dd>
-</dd><dt><code>ih</code></dt>
+<dt><code>ih</code></dt>
 <dd> These are the same as <i>in_w</i> and <i>in_h</i>.</dd>
 <dt><code>out_w</code></dt>
-<dd>
-</dd><dt><code>out_h</code></dt>
+<dt><code>out_h</code></dt>
 <dd> The output (cropped) width and height.</dd>
 <dt><code>ow</code></dt>
-<dd>
-</dd><dt><code>oh</code></dt>
+<dt><code>oh</code></dt>
 <dd> These are the same as <i>out_w</i> and <i>out_h</i>.</dd>
 <dt><code>a</code></dt>
 <dd> same as <i>iw</i> / <i>ih</i></dd>
@@ -5680,8 +5459,7 @@ amovie = right.mp3[r];<br/>
 <dt><code>dar</code></dt>
 <dd> input display aspect ratio, it is the same as (<i>iw</i> / <i>ih</i>) * <i>sar</i></dd>
 <dt><code>hsub</code></dt>
-<dd>
-</dd><dt><code>vsub</code></dt>
+<dt><code>vsub</code></dt>
 <dd> horizontal and vertical chroma subsample values. For example for the pixel format &#8220;yuv422p&#8221; <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd>
 <dt><code>n</code></dt>
 <dd> The number of the input frame, starting from 0.</dd>
@@ -5759,12 +5537,9 @@ amovie = right.mp3[r];<br/>
 <p> This filter supports the following commands:</p>
 <dl>
 <dt><code>w, out_w</code></dt>
-<dd>
-</dd><dt><code>h, out_h</code></dt>
-<dd>
-</dd><dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>h, out_h</code></dt>
+<dt><code>x</code></dt>
+<dt><code>y</code></dt>
 <dd> Set width/height of the output video and the horizontal/vertical position in the input video. The command accepts the same syntax of the corresponding option. </dd>
 <p> If the specified expression is not valid, it is kept at its current value.</dl>
 <h3>cropdetect</h3>
@@ -5804,31 +5579,20 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><code>none</code></dt>
-<dd>
-</dd><dt><code>color_negative</code></dt>
-<dd>
-</dd><dt><code>cross_process</code></dt>
-<dd>
-</dd><dt><code>darker</code></dt>
-<dd>
-</dd><dt><code>increase_contrast</code></dt>
-<dd>
-</dd><dt><code>lighter</code></dt>
-<dd>
-</dd><dt><code>linear_contrast</code></dt>
-<dd>
-</dd><dt><code>medium_contrast</code></dt>
-<dd>
-</dd><dt><code>negative</code></dt>
-<dd>
-</dd><dt><code>strong_contrast</code></dt>
-<dd>
-</dd><dt><code>vintage</code></dt>
-<dd></dd></dl>
+<dt><code>color_negative</code></dt>
+<dt><code>cross_process</code></dt>
+<dt><code>darker</code></dt>
+<dt><code>increase_contrast</code></dt>
+<dt><code>lighter</code></dt>
+<dt><code>linear_contrast</code></dt>
+<dt><code>medium_contrast</code></dt>
+<dt><code>negative</code></dt>
+<dt><code>strong_contrast</code></dt>
+<dt><code>vintage</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;none&quot;</tt>.</dd></dl>
 <dt><code>master, m</code></dt>
 <dd> Set the master key points. These points will define a second pass mapping. It is sometimes called a &#8220;luminance&#8221; or &#8220;value&#8221; mapping. It can be used with <code>r</code>, <code>g</code>, <code>b</code> or <code>all</code> since it acts like a post-processing LUT.</dd>
@@ -5980,12 +5744,9 @@ amovie = right.mp3[r];<br/>
 <p> The filter accepts the following options:</p>
 <dl>
 <dt><code>1thr</code></dt>
-<dd>
-</dd><dt><code>2thr</code></dt>
-<dd>
-</dd><dt><code>3thr</code></dt>
-<dd>
-</dd><dt><code>4thr</code></dt>
+<dt><code>2thr</code></dt>
+<dt><code>3thr</code></dt>
+<dt><code>4thr</code></dt>
 <dd> Set banding detection threshold for each plane. Default is 0.02. Valid range is 0.00003 to 0.5. If difference between current pixel and reference pixel is less than threshold, it will be considered as banded.</dd>
 <dt><code>range, r</code></dt>
 <dd> Banding detection range in pixels. Default is 16. If positive, random number in range 0 to set value will be used. If negative, exact absolute value will be used. The range defines square of four pixels around current pixel.</dd>
@@ -6006,12 +5767,9 @@ amovie = right.mp3[r];<br/>
 <dt><code>block</code></dt>
 <dd> Set size of block, allowed range is from 4 to 512. Default is <i>8</i>.</dd>
 <dt><code>alpha</code></dt>
-<dd>
-</dd><dt><code>beta</code></dt>
-<dd>
-</dd><dt><code>gamma</code></dt>
-<dd>
-</dd><dt><code>delta</code></dt>
+<dt><code>beta</code></dt>
+<dt><code>gamma</code></dt>
+<dt><code>delta</code></dt>
 <dd> Set blocking detection thresholds. Allowed range is 0 to 1. Defaults are: <i>0.098</i> for <i>alpha</i> and <i>0.05</i> for the rest. Using higher threshold gives more deblocking strength. Setting <i>alpha</i> controls threshold detection at exact edge of block. Remaining options controls threshold detection near the edge. Each one for below/above or left/right. Setting any of those to <i>0</i> disables deblocking.</dd>
 <dt><code>planes</code></dt>
 <dd> Set planes to filter. Default is to filter all available planes.</dd></dl>
@@ -6051,8 +5809,7 @@ amovie = right.mp3[r];<br/>
 <dt><code>scthresh</code></dt>
 <dd> Set scene change threshold. Default is <tt>15</tt>.</dd>
 <dt><code>blockx</code></dt>
-<dd>
-</dd><dt><code>blocky</code></dt>
+<dt><code>blocky</code></dt>
 <dd> Set the size of the x and y-axis blocks used during metric calculations. Larger blocks give better noise suppression, but also give worse detection of small movements. Must be a power of two. Default is <tt>32</tt>.</dd>
 <dt><code>ppsrc</code></dt>
 <dd> Mark main input as a pre-processed input and activate clean source input stream. This allows the input to be pre-processed with various filters to help the metrics calculation while keeping the frame selection lossless. When set to <tt>1</tt>, the first stream is for the pre-processed input, and the second stream is the clean source from where the kept frames are chosen. Default is <tt>0</tt>.</dd>
@@ -6089,12 +5846,9 @@ amovie = right.mp3[r];<br/>
 <p> It accepts the following options:</p>
 <dl>
 <dt><code>threshold0</code></dt>
-<dd>
-</dd><dt><code>threshold1</code></dt>
-<dd>
-</dd><dt><code>threshold2</code></dt>
-<dd>
-</dd><dt><code>threshold3</code></dt>
+<dt><code>threshold1</code></dt>
+<dt><code>threshold2</code></dt>
+<dt><code>threshold3</code></dt>
 <dd> Limit the maximum change for each plane, default is 65535. If 0, plane will remain unchanged.</dd></dl>
 <p> <i>Commands</i> </p>
 <p> This filter supports the all above options as <code>commands</code>.</p>
@@ -6146,8 +5900,7 @@ amovie = right.mp3[r];<br/>
 <dd> If a mixture of the two.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default is <code>4</code>.</dd></dl>
 </dl>
 <h3>delogo</h3>
@@ -6155,12 +5908,10 @@ amovie = right.mp3[r];<br/>
 <p> It accepts the following parameters:</p>
 <dl>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> Specify the top left corner coordinates of the logo. They must be specified.</dd>
 <dt><code>w</code></dt>
-<dd>
-</dd><dt><code>h</code></dt>
+<dt><code>h</code></dt>
 <dd> Specify the width and height of the logo to clear. They must be specified.</dd>
 <dt><code>show</code></dt>
 <dd> When set to 1, a green rectangle is drawn on the screen to simplify finding the right <i>x</i>, <i>y</i>, <i>w</i>, and <i>h</i> parameters. The default value is 0. </dd>
@@ -6192,8 +5943,7 @@ amovie = right.mp3[r];<br/>
 <dd> Dehaze filter. To conduct dehaze filter, you need to use a dehaze model.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>derain</code>.</dd></dl>
 <dt><code>dnn_backend</code></dt>
 <dd> Specify which DNN backend to use for model loading and execution. This option accepts the following values:</dd>
@@ -6205,8 +5955,7 @@ amovie = right.mp3[r];<br/>
 <dd> TensorFlow backend. To enable this backend you need to install the TensorFlow for C library (see &lt;<code><a rel="nofollow" href="https://www.tensorflow.org/install/install_c">https://www.tensorflow.org/install/install_c</a></code>&gt;) and configure FFmpeg with <tt>&quot;--enable-libtensorflow&quot;</tt></dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>native</code>.</dd></dl>
 <dt><code>model</code></dt>
 <dd> Set path to model file specifying network architecture and its parameters. Note that different backends use different file formats. TensorFlow and native backend can load files for only its format.</dd></dl>
@@ -6216,19 +5965,15 @@ amovie = right.mp3[r];<br/>
 <p> The filter accepts the following options:</p>
 <dl>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
-<dd>
-</dd><dt><code>w</code></dt>
-<dd>
-</dd><dt><code>h</code></dt>
+<dt><code>y</code></dt>
+<dt><code>w</code></dt>
+<dt><code>h</code></dt>
 <dd> Specify a rectangular area where to limit the search for motion vectors. If desired the search for motion vectors can be limited to a rectangular area of the frame defined by its top left corner, width and height. These parameters have the same meaning as the drawbox filter which can be used to visualise the position of the bounding box. </dd>
 <p> This is useful when simultaneous movement of subjects within the frame might be confused for camera motion by the motion vector search. </p>
 <p> If any or all of <i>x</i>, <i>y</i>, <i>w</i> and <i>h</i> are set to -1 then the full frame is used. This allows later options to be set without specifying the bounding box for the motion vector search. </p>
 <p> Default &#8211; search the whole frame.</p>
 <dt><code>rx</code></dt>
-<dd>
-</dd><dt><code>ry</code></dt>
+<dt><code>ry</code></dt>
 <dd> Specify the maximum extent of movement in x and y directions in the range 0-64 pixels. Default 16.</dd>
 <dt><code>edge</code></dt>
 <dd> Specify how to generate pixels to fill blanks at the edge of the frame. Available values are:</dd>
@@ -6244,8 +5989,7 @@ amovie = right.mp3[r];<br/>
 <dd> Mirrored edge at blank locations</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>mirror</code>.</dd></dl>
 <dt><code>blocksize</code></dt>
 <dd> Specify the blocksize to use for motion search. Range 4-128 pixels, default 8.</dd>
@@ -6261,8 +6005,7 @@ amovie = right.mp3[r];<br/>
 <dd> Set less exhaustive search.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>exhaustive</code>.</dd></dl>
 <dt><code>filename</code></dt>
 <dd> If set then a detailed log of the motion search is written to the specified file.</dd></dl>
@@ -6293,8 +6036,7 @@ amovie = right.mp3[r];<br/>
 <p> This filter accepts the following options:</p>
 <dl>
 <dt><code>first_field</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>top, t</code></dt>
 <dd> top field first</dd>
@@ -6313,12 +6055,9 @@ amovie = right.mp3[r];<br/>
 <p> It accepts the following options:</p>
 <dl>
 <dt><code>threshold0</code></dt>
-<dd>
-</dd><dt><code>threshold1</code></dt>
-<dd>
-</dd><dt><code>threshold2</code></dt>
-<dd>
-</dd><dt><code>threshold3</code></dt>
+<dt><code>threshold1</code></dt>
+<dt><code>threshold2</code></dt>
+<dt><code>threshold3</code></dt>
 <dd> Limit the maximum change for each plane, default is 65535. If 0, plane will remain unchanged.</dd>
 <dt><code>coordinates</code></dt>
 <dd> Flag which specifies the pixel to refer to. Default is 255 i.e. all eight pixels are used. </dd>
@@ -6353,8 +6092,7 @@ amovie = right.mp3[r];<br/>
 <dd> Out of range pixels will be replaced with mirrored pixels.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <code>smear</code>.</dd></dl>
 </dl>
 <p> <i>Examples</i></p>
@@ -6382,8 +6120,7 @@ amovie = right.mp3[r];<br/>
 <dd> OpenVINO backend. To enable this backend you need to build and install the OpenVINO for C library (see &lt;<code><a rel="nofollow" href="https://github.com/openvinotoolkit/openvino/blob/master/build-instruction.md">https://github.com/openvinotoolkit/openvino/blob/master/build-instruction.md</a></code>&gt;) and configure FFmpeg with <tt>&quot;--enable-libopenvino&quot;</tt> (&#8211;extra-cflags=-I&#8230; &#8211;extra-ldflags=-L&#8230; might be needed if the header files and libraries are not installed into system path)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>native</code>.</dd></dl>
 <dt><code>model</code></dt>
 <dd> Set path to model file specifying network architecture and its parameters. Note that different backends use different file formats. TensorFlow, OpenVINO and native backend can load files for only its format. </dd>
@@ -6422,12 +6159,10 @@ amovie = right.mp3[r];<br/>
 <p> It accepts the following parameters:</p>
 <dl>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> The expressions which specify the top left corner coordinates of the box. It defaults to 0.</dd>
 <dt><code>width, w</code></dt>
-<dd>
-</dd><dt><code>height, h</code></dt>
+<dt><code>height, h</code></dt>
 <dd> The expressions which specify the width and height of the box; if 0 they are interpreted as the input width and height. It defaults to 0.</dd>
 <dt><code>color, c</code></dt>
 <dd> Specify the color of the box to write. For the general syntax of this option, check the <code>&#8220;Color&#8221; section in the ffmpeg-utils manual</code>. If the special value <tt>&quot;invert&quot;</tt> is used, the box edge color is the same as the video with inverted luma.</dd>
@@ -6441,22 +6176,18 @@ amovie = right.mp3[r];<br/>
 <dt><code>dar</code></dt>
 <dd> The input display aspect ratio, it is the same as (<i>w</i> / <i>h</i>) * <i>sar</i>.</dd>
 <dt><code>hsub</code></dt>
-<dd>
-</dd><dt><code>vsub</code></dt>
+<dt><code>vsub</code></dt>
 <dd> horizontal and vertical chroma subsample values. For example for the pixel format &#8220;yuv422p&#8221; <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd>
 <dt><code>in_h, ih</code></dt>
-<dd>
-</dd><dt><code>in_w, iw</code></dt>
+<dt><code>in_w, iw</code></dt>
 <dd> The input width and height.</dd>
 <dt><code>sar</code></dt>
 <dd> The input sample aspect ratio.</dd>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> The x and y offset coordinates where the box is drawn.</dd>
 <dt><code>w</code></dt>
-<dd>
-</dd><dt><code>h</code></dt>
+<dt><code>h</code></dt>
 <dd> The width and height of the drawn box.</dd>
 <dt><code>t</code></dt>
 <dd> The thickness of the drawn box. </dd>
@@ -6523,15 +6254,12 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><code>bar</code></dt>
-<dd>
-</dd><dt><code>dot</code></dt>
-<dd>
-</dd><dt><code>line</code></dt>
-<dd></dd></dl>
+<dt><code>dot</code></dt>
+<dt><code>line</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;line&quot;</tt>.</dd></dl>
 <dt><code>slide</code></dt>
 <dd> Set slide mode. </dd>
@@ -6550,8 +6278,7 @@ amovie = right.mp3[r];<br/>
 <dd> Draw single picture.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;frame&quot;</tt>.</dd></dl>
 <dt><code>size</code></dt>
 <dd> Set size of graph video. For the syntax of this option, check the <code>&#8220;Video size&#8221; section in the ffmpeg-utils manual</code>. The default value is <tt>&quot;900x256&quot;</tt>.</dd>
@@ -6568,8 +6295,7 @@ amovie = right.mp3[r];<br/>
 <dd> Current metadata key value.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The color is defined as 0xAABBGGRR.</dd></dl>
 </dl>
 <p> Example using metadata from <code>signalstats</code> filter: </p>
@@ -6585,12 +6311,10 @@ amovie = right.mp3[r];<br/>
 <p> It accepts the following parameters:</p>
 <dl>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> The expressions which specify the coordinates of some point of grid intersection (meant to configure offset). Both default to 0.</dd>
 <dt><code>width, w</code></dt>
-<dd>
-</dd><dt><code>height, h</code></dt>
+<dt><code>height, h</code></dt>
 <dd> The expressions which specify the width and height of the grid cell, if 0 they are interpreted as the input width and height, respectively, minus <tt>&quot;thickness&quot;</tt>, so image gets framed. Default to 0.</dd>
 <dt><code>color, c</code></dt>
 <dd> Specify the color of the grid. For the general syntax of this option, check the <code>&#8220;Color&#8221; section in the ffmpeg-utils manual</code>. If the special value <tt>&quot;invert&quot;</tt> is used, the grid color is the same as the video with inverted luma.</dd>
@@ -6604,22 +6328,18 @@ amovie = right.mp3[r];<br/>
 <dt><code>dar</code></dt>
 <dd> The input display aspect ratio, it is the same as (<i>w</i> / <i>h</i>) * <i>sar</i>.</dd>
 <dt><code>hsub</code></dt>
-<dd>
-</dd><dt><code>vsub</code></dt>
+<dt><code>vsub</code></dt>
 <dd> horizontal and vertical chroma subsample values. For example for the pixel format &#8220;yuv422p&#8221; <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd>
 <dt><code>in_h, ih</code></dt>
-<dd>
-</dd><dt><code>in_w, iw</code></dt>
+<dt><code>in_w, iw</code></dt>
 <dd> The input grid cell width and height.</dd>
 <dt><code>sar</code></dt>
 <dd> The input sample aspect ratio.</dd>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> The x and y coordinates of some point of grid intersection (meant to configure offset).</dd>
 <dt><code>w</code></dt>
-<dd>
-</dd><dt><code>h</code></dt>
+<dt><code>h</code></dt>
 <dd> The width and height of the drawn cell.</dd>
 <dt><code>t</code></dt>
 <dd> The thickness of the drawn cell. </dd>
@@ -6687,47 +6407,31 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><i>default</i></dt>
-<dd>
-</dd><dt><i>no_scale</i></dt>
-<dd>
-</dd><dt><i>no_hinting</i></dt>
-<dd>
-</dd><dt><i>render</i></dt>
-<dd>
-</dd><dt><i>no_bitmap</i></dt>
-<dd>
-</dd><dt><i>vertical_layout</i></dt>
-<dd>
-</dd><dt><i>force_autohint</i></dt>
-<dd>
-</dd><dt><i>crop_bitmap</i></dt>
-<dd>
-</dd><dt><i>pedantic</i></dt>
-<dd>
-</dd><dt><i>ignore_global_advance_width</i></dt>
-<dd>
-</dd><dt><i>no_recurse</i></dt>
-<dd>
-</dd><dt><i>ignore_transform</i></dt>
-<dd>
-</dd><dt><i>monochrome</i></dt>
-<dd>
-</dd><dt><i>linear_design</i></dt>
-<dd>
-</dd><dt><i>no_autohint</i></dt>
-<dd></dd></dl>
+<dt><i>no_scale</i></dt>
+<dt><i>no_hinting</i></dt>
+<dt><i>render</i></dt>
+<dt><i>no_bitmap</i></dt>
+<dt><i>vertical_layout</i></dt>
+<dt><i>force_autohint</i></dt>
+<dt><i>crop_bitmap</i></dt>
+<dt><i>pedantic</i></dt>
+<dt><i>ignore_global_advance_width</i></dt>
+<dt><i>no_recurse</i></dt>
+<dt><i>ignore_transform</i></dt>
+<dt><i>monochrome</i></dt>
+<dt><i>linear_design</i></dt>
+<dt><i>no_autohint</i></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is &#8220;default&#8221;. </p>
 <p> For more information consult the documentation for the FT_LOAD_* libfreetype flags.</dd></dl>
 <dt><code>shadowcolor</code></dt>
 <dd> The color to be used for drawing a shadow behind the drawn text. For the syntax of this option, check the <code>&#8220;Color&#8221; section in the ffmpeg-utils manual</code>. </dd>
 <p> The default value of <i>shadowcolor</i> is &#8220;black&#8221;.</p>
 <dt><code>shadowx</code></dt>
-<dd>
-</dd><dt><code>shadowy</code></dt>
+<dt><code>shadowy</code></dt>
 <dd> The x and y offsets for the text shadow position with respect to the position of the text. They can be either positive or negative values. The default value for both is &#8220;0&#8221;.</dd>
 <dt><code>start_number</code></dt>
 <dd> The starting frame number for the n/frame_num variable. The default value is &#8220;0&#8221;.</dd>
@@ -6748,8 +6452,7 @@ amovie = right.mp3[r];<br/>
 <dt><code>reload</code></dt>
 <dd> If set to 1, the <i>textfile</i> will be reloaded before each frame. Be sure to update it atomically, or it may be read partially, or even fail.</dd>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> The expressions which specify the offsets where text will be drawn within the video frame. They are relative to the top/left border of the output image. </dd>
 <p> The default value of <i>x</i> and <i>y</i> is &#8220;0&#8221;. </p>
 <p> See below for the list of accepted constants and functions.</dl>
@@ -6758,8 +6461,7 @@ amovie = right.mp3[r];<br/>
 <dt><code>dar</code></dt>
 <dd> input display aspect ratio, it is the same as (<i>w</i> / <i>h</i>) * <i>sar</i></dd>
 <dt><code>hsub</code></dt>
-<dd>
-</dd><dt><code>vsub</code></dt>
+<dt><code>vsub</code></dt>
 <dd> horizontal and vertical chroma subsample values. For example for the pixel format &#8220;yuv422p&#8221; <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd>
 <dt><code>line_h, lh</code></dt>
 <dd> the height of each text line</dd>
@@ -6788,8 +6490,7 @@ amovie = right.mp3[r];<br/>
 <dt><code>text_w, tw</code></dt>
 <dd> the width of the rendered text</dd>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> the x and y offset coordinates where the text is drawn. </dd>
 <p> These parameters allow the <i>x</i> and <i>y</i> expressions to refer to each other, so you can for example specify <tt>&quot;y=x/dar&quot;</tt>.</p>
 <dt><code>pict_type</code></dt>
@@ -6939,8 +6640,7 @@ amovie = right.mp3[r];<br/>
 <p> The filter accepts the following options:</p>
 <dl>
 <dt><code>low</code></dt>
-<dd>
-</dd><dt><code>high</code></dt>
+<dt><code>high</code></dt>
 <dd> Set low and high threshold values used by the Canny thresholding algorithm. </dd>
 <p> The high threshold selects the &#8220;strong&#8221; edge pixels, which are then connected through 8-connectivity with the &#8220;weak&#8221; edge pixels selected by the low threshold. </p>
 <p> <i>low</i> and <i>high</i> threshold values must be chosen in the range [0,1], and <i>low</i> should be lesser or equal to <i>high</i>. </p>
@@ -6957,8 +6657,7 @@ amovie = right.mp3[r];<br/>
 <dd> Apply Canny edge detector on all selected planes.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <i>wires</i>.</dd></dl>
 <dt><code>planes</code></dt>
 <dd> Select planes for filtering. By default all available planes are filtered.</dd></dl>
@@ -7032,8 +6731,7 @@ amovie = right.mp3[r];<br/>
 <dd> evaluate expressions for each incoming frame</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>init</code>.</dd></dl>
 </dl>
 <p> The expressions accept the following parameters:</p>
@@ -7073,12 +6771,9 @@ amovie = right.mp3[r];<br/>
 <p> It accepts the following options:</p>
 <dl>
 <dt><code>threshold0</code></dt>
-<dd>
-</dd><dt><code>threshold1</code></dt>
-<dd>
-</dd><dt><code>threshold2</code></dt>
-<dd>
-</dd><dt><code>threshold3</code></dt>
+<dt><code>threshold1</code></dt>
+<dt><code>threshold2</code></dt>
+<dt><code>threshold3</code></dt>
 <dd> Limit the maximum change for each plane, default is 65535. If 0, plane will remain unchanged.</dd>
 <dt><code>coordinates</code></dt>
 <dd> Flag which specifies the pixel to refer to. Default is 255 i.e. all eight pixels are used. </dd>
@@ -7105,8 +6800,7 @@ amovie = right.mp3[r];<br/>
 <dd> Output one frame for each field.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default value is <tt>&quot;field&quot;</tt>.</dd></dl>
 <dt><code>parity</code></dt>
 <dd> The picture field parity assumed for the input interlaced video. It accepts one of the following values:</dd>
@@ -7120,8 +6814,7 @@ amovie = right.mp3[r];<br/>
 <dd> Enable automatic detection of field parity.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default value is <tt>&quot;auto&quot;</tt>. If the interlacing is unknown or the decoder does not export this information, top field first will be assumed.</dd></dl>
 <dt><code>deint</code></dt>
 <dd> Specify which frames to deinterlace. Accepts one of the following values:</dd>
@@ -7133,8 +6826,7 @@ amovie = right.mp3[r];<br/>
 <dd> Only deinterlace frames marked as interlaced.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default value is <tt>&quot;all&quot;</tt>.</dd></dl>
 <dt><code>rslope</code></dt>
 <dd> Specify the search radius for edge slope tracing. Default value is 1. Allowed range is from 1 to 15.</dd>
@@ -7176,23 +6868,16 @@ amovie = right.mp3[r];<br/>
 <dl>
 <dl>
 <dt><code>y</code></dt>
-<dd>
-</dd><dt><code>u</code></dt>
-<dd>
-</dd><dt><code>v</code></dt>
-<dd>
-</dd><dt><code>a</code></dt>
-<dd>
-</dd><dt><code>r</code></dt>
-<dd>
-</dd><dt><code>g</code></dt>
-<dd>
-</dd><dt><code>b</code></dt>
-<dd></dd></dl>
+<dt><code>u</code></dt>
+<dt><code>v</code></dt>
+<dt><code>a</code></dt>
+<dt><code>r</code></dt>
+<dt><code>g</code></dt>
+<dt><code>b</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Choosing planes not available in the input will result in an error. That means you cannot select <tt>&quot;r&quot;</tt>, <tt>&quot;g&quot;</tt>, <tt>&quot;b&quot;</tt> planes with <tt>&quot;y&quot;</tt>, <tt>&quot;u&quot;</tt>, <tt>&quot;v&quot;</tt> planes at same time.</dd></dl>
 </dl>
 <p> <i>Examples</i></p>
@@ -7301,17 +6986,14 @@ amovie = right.mp3[r];<br/>
 <dd> Evaluate expressions for each incoming frame.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>init</code>. </p>
 <p> The filter accepts the following variables:</dd></dl>
 <dt><code>X</code></dt>
-<dd>
-</dd><dt><code>Y</code></dt>
+<dt><code>Y</code></dt>
 <dd> The coordinates of the current sample.</dd>
 <dt><code>W</code></dt>
-<dd>
-</dd><dt><code>H</code></dt>
+<dt><code>H</code></dt>
 <dd> The width and height of the image.</dd>
 <dt><code>N</code></dt>
 <dd> The number of input frame, starting from 0.</dd></dl>
@@ -7391,8 +7073,7 @@ amovie = right.mp3[r];<br/>
 <dd> Assume top field first.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that it is sometimes recommended not to trust the parity announced by the stream. </p>
 <p> Default value is <i>auto</i>.</dd></dl>
 <dt><code>mode</code></dt>
@@ -7415,8 +7096,7 @@ amovie = right.mp3[r];<br/>
 <dd> 3-way matching, and trying 4th/5th matches if all 3 of the original matches are detected as combed (p/c/n + u/b)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The parenthesis at the end indicate the matches that would be used for that mode assuming <code>order</code>=<i>tff</i> (and <code>field</code> on <i>auto</i> or <i>top</i>). </p>
 <p> In terms of speed <code>pc</code> mode is by far the fastest and <code>pcn_ub</code> is the slowest. </p>
 <p> Default value is <i>pc_n</i>.</dd></dl>
@@ -7435,15 +7115,13 @@ amovie = right.mp3[r];<br/>
 <dd> Match from the top field.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <i>auto</i>.</dd></dl>
 <dt><code>mchroma</code></dt>
 <dd> Set whether or not chroma is included during the match comparisons. In most cases it is recommended to leave this enabled. You should set this to <tt>0</tt> only if your clip has bad chroma problems such as heavy rainbowing or other artifacts. Setting this to <tt>0</tt> could also be used to speed things up at the cost of some accuracy. </dd>
 <p> Default value is <tt>1</tt>.</p>
 <dt><code>y0</code></dt>
-<dd>
-</dd><dt><code>y1</code></dt>
+<dt><code>y1</code></dt>
 <dd> These define an exclusion band which excludes the lines between <code>y0</code> and <code>y1</code> from being included in the field matching decision. An exclusion band can be used to ignore subtitles, a logo, or other things that may interfere with the matching. <code>y0</code> sets the starting scan line and <code>y1</code> sets the ending line; all lines in between <code>y0</code> and <code>y1</code> (including <code>y0</code> and <code>y1</code>) will be ignored. Setting <code>y0</code> and <code>y1</code> to the same value will disable the feature. <code>y0</code> and <code>y1</code> defaults to <tt>0</tt>.</dd>
 <dt><code>scthresh</code></dt>
 <dd> Set the scene change detection threshold as a percentage of maximum change on the luma plane. Good values are in the <tt>&quot;[8.0, 14.0]&quot;</tt> range. Scene change detection is only relevant in case <code>combmatch</code>=<i>sc</i>. The range for <code>scthresh</code> is <tt>&quot;[0.0, 100.0]&quot;</tt>. </dd>
@@ -7460,8 +7138,7 @@ amovie = right.mp3[r];<br/>
 <dd> Use combed scores all the time.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <i>sc</i>.</dd></dl>
 <dt><code>combdbg</code></dt>
 <dd> Force <tt>&quot;fieldmatch&quot;</tt> to calculate the combed metrics for certain matches and print them. This setting is known as <code>micout</code> in TFM/VFM vocabulary. Available values are:</dd>
@@ -7475,8 +7152,7 @@ amovie = right.mp3[r];<br/>
 <dd> Force p/c/n/u/b calculations.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <i>none</i>.</dd></dl>
 <dt><code>cthresh</code></dt>
 <dd> This is the area combing threshold used for combed frame detection. This essentially controls how &#8220;strong&#8221; or &#8220;visible&#8221; combing must be to be detected. Larger values mean combing must be more visible and smaller values mean combing can be less visible or strong and still be detected. Valid settings are from <tt>&quot;-1&quot;</tt> (every pixel will be detected as combed) to <tt>255</tt> (no pixel will be detected as combed). This is basically a pixel difference value. A good range is <tt>&quot;[8, 12]&quot;</tt>. </dd>
@@ -7485,8 +7161,7 @@ amovie = right.mp3[r];<br/>
 <dd> Sets whether or not chroma is considered in the combed frame decision. Only disable this if your source has chroma problems (rainbowing, etc.) that are causing problems for the combed frame detection with chroma enabled. Actually, using <code>chroma</code>=<i>0</i> is usually more reliable, except for the case where there is chroma only combing in the source. </dd>
 <p> Default value is <tt>0</tt>.</p>
 <dt><code>blockx</code></dt>
-<dd>
-</dd><dt><code>blocky</code></dt>
+<dt><code>blocky</code></dt>
 <dd> Respectively set the x-axis and y-axis size of the window used during combed frame detection. This has to do with the size of the area in which <code>combpel</code> pixels are required to be detected as combed for a frame to be declared combed. See the <code>combpel</code> parameter description for more info. Possible values are any number that is a power of 2 starting at 4 and going up to 512. </dd>
 <p> Default value is <tt>16</tt>.</p>
 <dt><code>combpel</code></dt>
@@ -7524,11 +7199,9 @@ amovie = right.mp3[r];<br/>
 <p> In these examples, we can see what <i>p</i>, <i>c</i> and <i>n</i> mean; basically, they refer to the frame and field of the opposite parity:</p>
 <dl>
 <dt>*&lt;<i>p</i> matches the field of the opposite parity in the previous frame&gt;</dt>
-<dd>
-</dd><dt>*&lt;<i>c</i> matches the field of the opposite parity in the current frame&gt;</dt>
-<dd>
-</dd><dt>*&lt;<i>n</i> matches the field of the opposite parity in the next frame&gt;</dt>
-<dd></dd></dl>
+<dt>*&lt;<i>c</i> matches the field of the opposite parity in the current frame&gt;</dt>
+<dt>*&lt;<i>n</i> matches the field of the opposite parity in the next frame&gt;</dt>
+</dl>
 <p> u/b </p>
 <p> The <i>u</i> and <i>b</i> matching are a bit special in the sense that they match from the opposite parity flag. In the following examples, we assume that we are currently matching the 2nd frame (Top:2, bottom:2). According to the match, a &#8216;x&#8217; is placed above and below each matched fields. </p>
 <p> With bottom matching (<code>field</code>=<i>bottom</i>): </p>
@@ -7611,8 +7284,7 @@ amovie = right.mp3[r];<br/>
 <dd> fade pixels to constant value</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <i>smear</i>.</dd></dl>
 <dt><code>color</code></dt>
 <dd> Set color for pixels in fixed or fade mode. Default is <i>black</i>.</dd></dl>
@@ -7706,8 +7378,7 @@ amovie = right.mp3[r];<br/>
 <dd> round to nearest</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default is <tt>&quot;near&quot;</tt>.</dd></dl>
 <dt><code>eof_action</code></dt>
 <dd> Action performed when reading the last frame. </dd>
@@ -7720,8 +7391,7 @@ amovie = right.mp3[r];<br/>
 <dd> Pass through last frame if input duration has not been reached yet.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default is <tt>&quot;round&quot;</tt>.</dd></dl>
 </dl>
 <p> Alternatively, the options can be specified as a flat string: <i>fps</i>[:<i>start_time</i>[:<i>round</i>]]. </p>
@@ -7906,16 +7576,13 @@ ffmpeg &#8211; i LEFT &#8211; i RIGHT &#8211; filter_complex framepack = framese
 <dt><code>N</code></dt>
 <dd> The sequential number of the filtered frame, starting from <tt>0</tt>.</dd>
 <dt><code>X</code></dt>
-<dd>
-</dd><dt><code>Y</code></dt>
+<dt><code>Y</code></dt>
 <dd> The coordinates of the current sample.</dd>
 <dt><code>W</code></dt>
-<dd>
-</dd><dt><code>H</code></dt>
+<dt><code>H</code></dt>
 <dd> The width and height of the image.</dd>
 <dt><code>SW</code></dt>
-<dd>
-</dd><dt><code>SH</code></dt>
+<dt><code>SH</code></dt>
 <dd> Width and height scale depending on the currently filtered plane. It is the ratio between the corresponding luma plane number of pixels and the current plane ones. E.g. for YUV4:2:0 the values are <tt>&quot;1,1&quot;</tt> for the luma plane, and <tt>&quot;0.5,0.5&quot;</tt> for chroma planes.</dd>
 <dt><code>T</code></dt>
 <dd> Time of the current frame, expressed in seconds.</dd>
@@ -7928,10 +7595,8 @@ ffmpeg &#8211; i LEFT &#8211; i RIGHT &#8211; filter_complex framepack = framese
 <dt><code>cr(x, y)</code></dt>
 <dd> Return the value of the pixel at location (<i>x</i>,<i>y</i>) of the red-difference chroma plane. Return 0 if there is no such plane.</dd>
 <dt><code>r(x, y)</code></dt>
-<dd>
-</dd><dt><code>g(x, y)</code></dt>
-<dd>
-</dd><dt><code>b(x, y)</code></dt>
+<dt><code>g(x, y)</code></dt>
+<dt><code>b(x, y)</code></dt>
 <dd> Return the value of the pixel at location (<i>x</i>,<i>y</i>) of the red/green/blue component. Return 0 if there is no such component.</dd>
 <dt><code>alpha(x, y)</code></dt>
 <dd> Return the value of the pixel at location (<i>x</i>,<i>y</i>) of the alpha plane. Return 0 if there is no such plane.</dd>
@@ -7942,13 +7607,11 @@ ffmpeg &#8211; i LEFT &#8211; i RIGHT &#8211; filter_complex framepack = framese
 <dl>
 <dl>
 <dt><code>nearest, n</code></dt>
-<dd>
-</dd><dt><code>bilinear, b</code></dt>
-<dd></dd></dl>
+<dt><code>bilinear, b</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is bilinear.</dd></dl>
 </dl>
 <p> For functions, if <i>x</i> and <i>y</i> are outside the area, the value will be automatically clipped to the closer edge. </p>
@@ -8150,8 +7813,7 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <dd> Presents information identical to that in the <tt>&quot;parade&quot;</tt>, except that the graphs representing color components are superimposed directly over one another.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;stack&quot;</tt>.</dd></dl>
 <dt><code>levels_mode</code></dt>
 <dd> Set mode. Can be either <tt>&quot;linear&quot;</tt>, or <tt>&quot;logarithmic&quot;</tt>. Default is <tt>&quot;linear&quot;</tt>.</dd>
@@ -8221,8 +7883,7 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <p> Indirect mappings to copies of frames are created in some cases where either direct mapping is not possible or it would have unexpected properties. Setting this flag ensures that the mapping is direct and will fail if that is not possible.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Defaults to <i>read+write</i> if not specified.</dd></dl>
 <dt><code>derive_device</code> <i>type</i></dt>
 <dd> Rather than using the device supplied at initialisation, instead derive a new device of type <i>type</i> from the device the input frames exist on.</dd>
@@ -8323,12 +7984,9 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <p> This filter supports the following commands:</p>
 <dl>
 <dt><code>b</code></dt>
-<dd>
-</dd><dt><code>s</code></dt>
-<dd>
-</dd><dt><code>h</code></dt>
-<dd>
-</dd><dt><code>H</code></dt>
+<dt><code>s</code></dt>
+<dt><code>h</code></dt>
+<dt><code>H</code></dt>
 <dd> Modify the hue and/or the saturation and/or brightness of the input video. The command accepts the same syntax of the corresponding option. </dd>
 <p> If the specified expression is not valid, it is kept at its current value.</dl>
 <h3>hysteresis</h3>
@@ -8402,10 +8060,8 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <p> The filter accepts the following options:</p>
 <dl>
 <dt><code>luma_mode, l</code></dt>
-<dd>
-</dd><dt><code>chroma_mode, c</code></dt>
-<dd>
-</dd><dt><code>alpha_mode, a</code></dt>
+<dt><code>chroma_mode, c</code></dt>
+<dt><code>alpha_mode, a</code></dt>
 <dd> Available values for <i>luma_mode</i>, <i>chroma_mode</i> and <i>alpha_mode</i> are:</dd>
 <dl>
 <dl>
@@ -8417,14 +8073,11 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <dd> Interleave fields. Reverse the effect of deinterleaving.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>&quot;none&quot;</tt>.</dd></dl>
 <dt><code>luma_swap, ls</code></dt>
-<dd>
-</dd><dt><code>chroma_swap, cs</code></dt>
-<dd>
-</dd><dt><code>alpha_swap, as</code></dt>
+<dt><code>chroma_swap, cs</code></dt>
+<dt><code>alpha_swap, as</code></dt>
 <dd> Swap luma/chroma/alpha fields. Exchange even &amp; odd lines. Default value is <tt>0</tt>.</dd></dl>
 <p> <i>Commands</i> </p>
 <p> This filter supports the all above options as <code>commands</code>.</p>
@@ -8434,12 +8087,9 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <p> It accepts the following options:</p>
 <dl>
 <dt><code>threshold0</code></dt>
-<dd>
-</dd><dt><code>threshold1</code></dt>
-<dd>
-</dd><dt><code>threshold2</code></dt>
-<dd>
-</dd><dt><code>threshold3</code></dt>
+<dt><code>threshold1</code></dt>
+<dt><code>threshold2</code></dt>
+<dt><code>threshold3</code></dt>
 <dd> Limit the maximum change for each plane, default is 65535. If 0, plane will remain unchanged.</dd></dl>
 <p> <i>Commands</i> </p>
 <p> This filter supports the all above options as <code>commands</code>.</p>
@@ -8593,21 +8243,14 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <dl>
 <dl>
 <dt><code>rectilinear (default)</code></dt>
-<dd>
-</dd><dt><code>fisheye</code></dt>
-<dd>
-</dd><dt><code>panoramic</code></dt>
-<dd>
-</dd><dt><code>equirectangular</code></dt>
-<dd>
-</dd><dt><code>fisheye_orthographic</code></dt>
-<dd>
-</dd><dt><code>fisheye_stereographic</code></dt>
-<dd>
-</dd><dt><code>fisheye_equisolid</code></dt>
-<dd>
-</dd><dt><code>fisheye_thoby</code></dt>
-<dd></dd></dl>
+<dt><code>fisheye</code></dt>
+<dt><code>panoramic</code></dt>
+<dt><code>equirectangular</code></dt>
+<dt><code>fisheye_orthographic</code></dt>
+<dt><code>fisheye_stereographic</code></dt>
+<dt><code>fisheye_equisolid</code></dt>
+<dt><code>fisheye_thoby</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -8618,11 +8261,9 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <dl>
 <dl>
 <dt><code>nearest</code></dt>
-<dd>
-</dd><dt><code>linear (default)</code></dt>
-<dd>
-</dd><dt><code>lanczos</code></dt>
-<dd></dd></dl>
+<dt><code>linear (default)</code></dt>
+<dt><code>lanczos</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -8853,8 +8494,7 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <p> The expressions can contain the following constants and functions:</p>
 <dl>
 <dt><code>w</code></dt>
-<dd>
-</dd><dt><code>h</code></dt>
+<dt><code>h</code></dt>
 <dd> The input width and height.</dd>
 <dt><code>val</code></dt>
 <dd> The input value for the pixel component.</dd>
@@ -8948,8 +8588,7 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <p> The expressions can contain the following constants:</p>
 <dl>
 <dt><code>w</code></dt>
-<dd>
-</dd><dt><code>h</code></dt>
+<dt><code>h</code></dt>
 <dd> The input width and height.</dd>
 <dt><code>x</code></dt>
 <dd> The first input value for the pixel component.</dd>
@@ -9055,17 +8694,14 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <dl>
 <dl>
 <dt><code>fast</code></dt>
-<dd>
-</dd><dt><code>medium</code></dt>
-<dd>
-</dd><dt><code>slow</code></dt>
+<dt><code>medium</code></dt>
+<dt><code>slow</code></dt>
 <dd> use iterative motion estimation</dd>
 <dt><code>extra_slow</code></dt>
 <dd> like <code>slow</code>, but use multiple reference frames.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>fast</code>.</dd></dl>
 <dt><code>parity</code></dt>
 <dd> Set the picture field parity assumed for the input video. It must be one of the following values:</dd>
@@ -9077,8 +8713,7 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <dd> assume bottom field first</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>bff</code>.</dd></dl>
 <dt><code>qp</code></dt>
 <dd> Set per-block quantization parameter (QP) used by the internal encoder. </dd>
@@ -9160,8 +8795,7 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <dd> Uneven multi-hexagon search algorithm.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>esa</code>.</dd></dl>
 <dt><code>mb_size</code></dt>
 <dd> Macroblock size. Default <tt>16</tt>.</dd>
@@ -9203,8 +8837,7 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <dd> Adaptive overlapped block motion compensation. Window weighting coefficients are controlled adaptively according to the reliabilities of the neighboring motion vectors to reduce oversmoothing.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default mode is <code>obmc</code>.</dd></dl>
 <dt><code>me_mode</code></dt>
 <dd> Motion estimation mode. Following values are accepted:</dd>
@@ -9216,8 +8849,7 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <dd> Bilateral motion estimation. Motion vectors are estimated directly for interpolated frame.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default mode is <code>bilat</code>.</dd></dl>
 <dt><code>me</code></dt>
 <dd> The algorithm to be used for motion estimation. Following values are accepted:</dd>
@@ -9243,8 +8875,7 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <dd> Uneven multi-hexagon search algorithm.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default algorithm is <code>epzs</code>.</dd></dl>
 <dt><code>mb_size</code></dt>
 <dd> Macroblock size. Default <tt>16</tt>.</dd>
@@ -9269,8 +8900,7 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <dd> Frame difference. Corresponding pixel values are compared and if it satisfies <i>scd_threshold</i> scene change is detected.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default method is <code>fdiff</code>.</dd></dl>
 <dt><code>scd_threshold</code></dt>
 <dd> Scene change detection threshold. Default is <tt>10.</tt>.</dd></dl>
@@ -9302,8 +8932,7 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <p> This filter supports the following commands:</p>
 <dl>
 <dt><code>weights</code></dt>
-<dd>
-</dd><dt><code>scale</code></dt>
+<dt><code>scale</code></dt>
 <dd> Syntax is same as option with same name.</dd></dl>
 <h3>monochrome</h3>
 <p> Convert video to gray using custom color filter. </p>
@@ -9328,10 +8957,8 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <dd> Set the maximum number of consecutive frames which can be dropped (if positive), or the minimum interval between dropped frames (if negative). If the value is 0, the frame is dropped disregarding the number of previous sequentially dropped frames. </dd>
 <p> Default value is 0.</p>
 <dt><code>hi</code></dt>
-<dd>
-</dd><dt><code>lo</code></dt>
-<dd>
-</dd><dt><code>frac</code></dt>
+<dt><code>lo</code></dt>
+<dt><code>frac</code></dt>
 <dd> Set the dropping threshold values. </dd>
 <p> Values for <code>hi</code> and <code>lo</code> are for 8&#215;8 pixel blocks and represent actual pixel value differences, so a threshold of 64 corresponds to 1 unit of difference for each pixel, or the same spread out differently over the block. </p>
 <p> A frame is a candidate for dropping if no 8&#215;8 blocks differ by more than a threshold of <code>hi</code>, and if no more than <code>frac</code> blocks (1 meaning the whole image) differ by more than a threshold of <code>lo</code>. </p>
@@ -9408,19 +9035,13 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <dl>
 <dl>
 <dt><code>s8x6</code></dt>
-<dd>
-</dd><dt><code>s16x6</code></dt>
-<dd>
-</dd><dt><code>s32x6</code></dt>
-<dd>
-</dd><dt><code>s48x6</code></dt>
-<dd>
-</dd><dt><code>s8x4</code></dt>
-<dd>
-</dd><dt><code>s16x4</code></dt>
-<dd>
-</dd><dt><code>s32x4</code></dt>
-<dd></dd></dl>
+<dt><code>s16x6</code></dt>
+<dt><code>s32x6</code></dt>
+<dt><code>s48x6</code></dt>
+<dt><code>s8x4</code></dt>
+<dt><code>s16x4</code></dt>
+<dt><code>s32x4</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -9429,15 +9050,11 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <dl>
 <dl>
 <dt><code>n16</code></dt>
-<dd>
-</dd><dt><code>n32</code></dt>
-<dd>
-</dd><dt><code>n64</code></dt>
-<dd>
-</dd><dt><code>n128</code></dt>
-<dd>
-</dd><dt><code>n256</code></dt>
-<dd></dd></dl>
+<dt><code>n32</code></dt>
+<dt><code>n64</code></dt>
+<dt><code>n128</code></dt>
+<dt><code>n256</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -9460,19 +9077,14 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <dl>
 <dl>
 <dt><code>none</code></dt>
-<dd>
-</dd><dt><code>original</code></dt>
-<dd>
-</dd><dt><code>new</code></dt>
-<dd>
-</dd><dt><code>new2</code></dt>
-<dd>
-</dd><dt><code>new3</code></dt>
-<dd></dd></dl>
+<dt><code>original</code></dt>
+<dt><code>new</code></dt>
+<dt><code>new2</code></dt>
+<dt><code>new3</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;new&quot;</tt>.</dd></dl>
 </dl>
 <p> <i>Commands</i> </p>
@@ -9501,34 +9113,22 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <p> The filter accepts the following options:</p>
 <dl>
 <dt><code>all_seed</code></dt>
-<dd>
-</dd><dt><code>c0_seed</code></dt>
-<dd>
-</dd><dt><code>c1_seed</code></dt>
-<dd>
-</dd><dt><code>c2_seed</code></dt>
-<dd>
-</dd><dt><code>c3_seed</code></dt>
+<dt><code>c0_seed</code></dt>
+<dt><code>c1_seed</code></dt>
+<dt><code>c2_seed</code></dt>
+<dt><code>c3_seed</code></dt>
 <dd> Set noise seed for specific pixel component or all pixel components in case of <i>all_seed</i>. Default value is <tt>123457</tt>.</dd>
 <dt><code>all_strength, alls</code></dt>
-<dd>
-</dd><dt><code>c0_strength, c0s</code></dt>
-<dd>
-</dd><dt><code>c1_strength, c1s</code></dt>
-<dd>
-</dd><dt><code>c2_strength, c2s</code></dt>
-<dd>
-</dd><dt><code>c3_strength, c3s</code></dt>
+<dt><code>c0_strength, c0s</code></dt>
+<dt><code>c1_strength, c1s</code></dt>
+<dt><code>c2_strength, c2s</code></dt>
+<dt><code>c3_strength, c3s</code></dt>
 <dd> Set noise strength for specific pixel component or all pixel components in case <i>all_strength</i>. Default value is <tt>0</tt>. Allowed range is [0, 100].</dd>
 <dt><code>all_flags, allf</code></dt>
-<dd>
-</dd><dt><code>c0_flags, c0f</code></dt>
-<dd>
-</dd><dt><code>c1_flags, c1f</code></dt>
-<dd>
-</dd><dt><code>c2_flags, c2f</code></dt>
-<dd>
-</dd><dt><code>c3_flags, c3f</code></dt>
+<dt><code>c0_flags, c0f</code></dt>
+<dt><code>c1_flags, c1f</code></dt>
+<dt><code>c2_flags, c2f</code></dt>
+<dt><code>c3_flags, c3f</code></dt>
 <dd> Set pixel component flags or set flags for all components if <i>all_flags</i>. Available values for component flags are:</dd>
 <dl>
 <dl>
@@ -9557,8 +9157,7 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <p> The normalize filter accepts the following options:</p>
 <dl>
 <dt><code>blackpt</code></dt>
-<dd>
-</dd><dt><code>whitept</code></dt>
+<dt><code>whitept</code></dt>
 <dd> Colors which define the output range. The minimum input value is mapped to the <i>blackpt</i>. The maximum input value is mapped to the <i>whitept</i>. The defaults are black and white respectively. Specifying white for <i>blackpt</i> and black for <i>whitept</i> will give color-inverted, normalized video. Shades of grey can be used to reduce the dynamic range (contrast). Specifying saturated colors here can create some interesting effects.</dd>
 <dt><code>smoothing</code></dt>
 <dd> The number of previous frames to use for temporal smoothing. The input range of each channel is smoothed using a rolling average over the current frame and the <i>smoothing</i> previous frames. The default is 0 (no temporal smoothing).</dd>
@@ -9716,8 +9315,7 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <p> A description of the accepted options follows.</p>
 <dl>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> Set the expression for the x and y coordinates of the overlaid video on the main video. Default value is &#8220;0&#8221; for both expressions. In case the expression is invalid, it is set to a huge value (meaning that the overlay will not be displayed within the output visible area).</dd>
 <dt><code>eof_action</code></dt>
 <dd> See <code>framesync</code>.</dd>
@@ -9732,8 +9330,7 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <dd> evaluate expressions for each incoming frame</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>frame</code>.</dd></dl>
 <dt><code>shortest</code></dt>
 <dd> See <code>framesync</code>.</dd>
@@ -9760,8 +9357,7 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <dd> automatically pick format</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>yuv420</code>.</dd></dl>
 <dt><code>repeatlast</code></dt>
 <dd> See <code>framesync</code>.</dd>
@@ -9770,20 +9366,16 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <p> The <code>x</code>, and <code>y</code> expressions can contain the following parameters.</p>
 <dl>
 <dt><code>main_w, W</code></dt>
-<dd>
-</dd><dt><code>main_h, H</code></dt>
+<dt><code>main_h, H</code></dt>
 <dd> The main input width and height.</dd>
 <dt><code>overlay_w, w</code></dt>
-<dd>
-</dd><dt><code>overlay_h, h</code></dt>
+<dt><code>overlay_h, h</code></dt>
 <dd> The overlay input width and height.</dd>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> The computed values for <i>x</i> and <i>y</i>. They are evaluated for each new frame.</dd>
 <dt><code>hsub</code></dt>
-<dd>
-</dd><dt><code>vsub</code></dt>
+<dt><code>vsub</code></dt>
 <dd> horizontal and vertical chroma subsample values of the output format. For example for the pixel format &#8220;yuv422p&#8221; <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd>
 <dt><code>n</code></dt>
 <dd> the number of input frame, starting from 0</dd>
@@ -9799,8 +9391,7 @@ smptebars = s = 320&#215;256, split[a][b];<br/>
 <p> This filter supports the following commands:</p>
 <dl>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> Modify the x and y of the overlay input. The command accepts the same syntax of the corresponding option. </dd>
 <p> If the specified expression is not valid, it is kept at its current value.</dl>
 <p> <i>Examples</i></p>
@@ -9865,8 +9456,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <p> It accepts the following parameters:</p>
 <dl>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> Set the x and y coordinates of the overlaid video on the main video. Default value is &#8220;0&#8221; for both expressions.</dd>
 <dt><code>eof_action</code></dt>
 <dd> See <code>framesync</code>.</dd>
@@ -9894,14 +9484,12 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <p> It accepts the following parameters:</p>
 <dl>
 <dt><code>width, w</code></dt>
-<dd>
-</dd><dt><code>height, h</code></dt>
+<dt><code>height, h</code></dt>
 <dd> Specify an expression for the size of the output image with the paddings added. If the value for <i>width</i> or <i>height</i> is 0, the corresponding input size is used for the output. </dd>
 <p> The <i>width</i> expression can reference the value set by the <i>height</i> expression, and vice versa. </p>
 <p> The default value of <i>width</i> and <i>height</i> is 0.</p>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> Specify the offsets to place the input image at within the padded area, with respect to the top/left border of the output image. </dd>
 <p> The <i>x</i> expression can reference the value set by the <i>y</i> expression, and vice versa. </p>
 <p> The default value of <i>x</i> and <i>y</i> is 0. </p>
@@ -9920,32 +9508,26 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dd> Evaluate expressions for each incoming frame.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>init</code>.</dd></dl>
 <dt><code>aspect</code></dt>
 <dd> Pad to aspect instead to a resolution.</dd></dl>
 <p> The value for the <i>width</i>, <i>height</i>, <i>x</i>, and <i>y</i> options are expressions containing the following constants:</p>
 <dl>
 <dt><code>in_w</code></dt>
-<dd>
-</dd><dt><code>in_h</code></dt>
+<dt><code>in_h</code></dt>
 <dd> The input video width and height.</dd>
 <dt><code>iw</code></dt>
-<dd>
-</dd><dt><code>ih</code></dt>
+<dt><code>ih</code></dt>
 <dd> These are the same as <i>in_w</i> and <i>in_h</i>.</dd>
 <dt><code>out_w</code></dt>
-<dd>
-</dd><dt><code>out_h</code></dt>
+<dt><code>out_h</code></dt>
 <dd> The output width and height (the size of the padded area), as specified by the <i>width</i> and <i>height</i> expressions.</dd>
 <dt><code>ow</code></dt>
-<dd>
-</dd><dt><code>oh</code></dt>
+<dt><code>oh</code></dt>
 <dd> These are the same as <i>out_w</i> and <i>out_h</i>.</dd>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> The x and y offsets as specified by the <i>x</i> and <i>y</i> expressions, or NAN if not yet specified.</dd>
 <dt><code>a</code></dt>
 <dd> same as <i>iw</i> / <i>ih</i></dd>
@@ -9954,8 +9536,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dt><code>dar</code></dt>
 <dd> input display aspect ratio, it is the same as (<i>iw</i> / <i>ih</i>) * <i>sar</i></dd>
 <dt><code>hsub</code></dt>
-<dd>
-</dd><dt><code>vsub</code></dt>
+<dt><code>vsub</code></dt>
 <dd> The horizontal and vertical chroma subsample values. For example for the pixel format &#8220;yuv422p&#8221; <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd></dl>
 <p> <i>Examples</i></p>
 <dl>
@@ -10022,8 +9603,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dd> Compute new histogram for each frame.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <i>full</i>.</dd></dl>
 </dl>
 <p> The filter also exports the frame metadata <tt>&quot;lavfi.color_quant_ratio&quot;</tt> (<tt>&quot;nb_color_in / nb_color_out&quot;</tt>) which you can use to evaluate the degree of color quantization of the palette. This information is also visible at <i>info</i> logging level. </p>
@@ -10056,8 +9636,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dd> Frankie Sierra dithering v2 &#8220;Lite&#8221; (error diffusion)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <i>sierra2_4a</i>.</dd></dl>
 <dt><code>bayer_scale</code></dt>
 <dd> When <i>bayer</i> dithering is selected, this option defines the scale of the pattern (how much the crosshatch pattern is visible). A low value means more visible pattern for less banding, and higher value means less visible pattern at the cost of more banding. </dd>
@@ -10070,8 +9649,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dd> Only the changing rectangle will be reprocessed. This is similar to GIF cropping/offsetting compression mechanism. This option can be useful for speed if only a part of the image is changing, and has use cases such as limiting the scope of the error diffusal <code>dither</code> to the rectangle that bounds the moving scene (it leads to more deterministic output if the scene doesn&#8217;t change much, and as a result less moving noise and better GIF compression).</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <i>none</i>.</dd></dl>
 <dt><code>new</code></dt>
 <dd> Take new palette for each output frame.</dd>
@@ -10091,27 +9669,19 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <p> A description of the accepted parameters follows.</p>
 <dl>
 <dt><code>x0</code></dt>
-<dd>
-</dd><dt><code>y0</code></dt>
-<dd>
-</dd><dt><code>x1</code></dt>
-<dd>
-</dd><dt><code>y1</code></dt>
-<dd>
-</dd><dt><code>x2</code></dt>
-<dd>
-</dd><dt><code>y2</code></dt>
-<dd>
-</dd><dt><code>x3</code></dt>
-<dd>
-</dd><dt><code>y3</code></dt>
+<dt><code>y0</code></dt>
+<dt><code>x1</code></dt>
+<dt><code>y1</code></dt>
+<dt><code>x2</code></dt>
+<dt><code>y2</code></dt>
+<dt><code>x3</code></dt>
+<dt><code>y3</code></dt>
 <dd> Set coordinates expression for top left, top right, bottom left and bottom right corners. Default values are <tt>&quot;0:0:W:0:0:H:W:H&quot;</tt> with which perspective will remain unchanged. If the <tt>&quot;sense&quot;</tt> option is set to <tt>&quot;source&quot;</tt>, then the specified points will be sent to the corners of the destination. If the <tt>&quot;sense&quot;</tt> option is set to <tt>&quot;destination&quot;</tt>, then the corners of the source will be sent to the specified coordinates. </dd>
 <p> The expressions can use the following variables:</p>
 <dl>
 <dl>
 <dt><code>W</code></dt>
-<dd>
-</dd><dt><code>H</code></dt>
+<dt><code>H</code></dt>
 <dd> the width and height of video frame.</dd>
 <dt><code>in</code></dt>
 <dd> Input frame count.</dd>
@@ -10126,13 +9696,11 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dl>
 <dl>
 <dt><code>linear</code></dt>
-<dd>
-</dd><dt><code>cubic</code></dt>
-<dd></dd></dl>
+<dt><code>cubic</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>linear</code>.</dd></dl>
 <dt><code>sense</code></dt>
 <dd> Set interpretation of coordinate options. </dd>
@@ -10158,8 +9726,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dd> evaluate expressions for each incoming frame</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>init</code>.</dd></dl>
 </dl>
 <h3>phase</h3>
@@ -10308,8 +9875,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dt><code>dr/dering</code></dt>
 <dd> Deringing filter</dd>
 <dt><code>tn/tmpnoise[|threshold1[|threshold2[|threshold3]]], temporal noise reducer</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>threshold1</code></dt>
 <dd> larger -&gt; stronger filtering</dd>
@@ -10321,8 +9887,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dl>
 </dl>
 <dt><code>al/autolevels[:f/fullyrange], automatic brightness / contrast correction</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>f/fullyrange</code></dt>
 <dd> Stretch luminance to <tt>&quot;0-255&quot;</tt>.</dd></dl>
@@ -10440,25 +10005,16 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dl>
 <dl>
 <dt><code>magma</code></dt>
-<dd>
-</dd><dt><code>inferno</code></dt>
-<dd>
-</dd><dt><code>plasma</code></dt>
-<dd>
-</dd><dt><code>viridis</code></dt>
-<dd>
-</dd><dt><code>turbo</code></dt>
-<dd>
-</dd><dt><code>cividis</code></dt>
-<dd>
-</dd><dt><code>range1</code></dt>
-<dd>
-</dd><dt><code>range2</code></dt>
-<dd>
-</dd><dt><code>shadows</code></dt>
-<dd>
-</dd><dt><code>highlights</code></dt>
-<dd></dd></dl>
+<dt><code>inferno</code></dt>
+<dt><code>plasma</code></dt>
+<dt><code>viridis</code></dt>
+<dt><code>turbo</code></dt>
+<dt><code>cividis</code></dt>
+<dt><code>range1</code></dt>
+<dt><code>range2</code></dt>
+<dt><code>shadows</code></dt>
+<dt><code>highlights</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -10468,8 +10024,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <p> The expressions can contain the following constants and functions:</p>
 <dl>
 <dt><code>w</code></dt>
-<dd>
-</dd><dt><code>h</code></dt>
+<dt><code>h</code></dt>
 <dd> The input width and height.</dd>
 <dt><code>val</code></dt>
 <dd> The input value for the pixel component.</dd>
@@ -10544,12 +10099,9 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <p> The filter accepts the following options:</p>
 <dl>
 <dt><code>jl</code></dt>
-<dd>
-</dd><dt><code>jr</code></dt>
-<dd>
-</dd><dt><code>jt</code></dt>
-<dd>
-</dd><dt><code>jb</code></dt>
+<dt><code>jr</code></dt>
+<dt><code>jt</code></dt>
+<dt><code>jb</code></dt>
 <dd> These options set the amount of &#8220;junk&#8221; to ignore at the left, right, top, and bottom of the image, respectively. Left and right are in units of 8 pixels, while top and bottom are in units of 2 lines. The default is 8 pixels on each side.</dd>
 <dt><code>sb</code></dt>
 <dd> Set the strict breaks. Setting this option to 1 will reduce the chances of filter generating an occasional mismatched frame, but it may also cause an excessive number of frames to be dropped during high motion sequences. Conversely, setting it to -1 will make filter match fields more easily. This may help processing of video where there is slight blurring between the fields, but may also cause there to be interlaced frames in the output. Default value is <tt>0</tt>.</dd>
@@ -10565,8 +10117,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dd> Use chroma red plane.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This option may be set to use chroma plane instead of the default luma plane for doing filter&#8217;s computations. This may improve accuracy on very clean source material, but more likely will decrease accuracy, especially if there is chroma noise (rainbow effect) or any grayscale video. The main purpose of setting <code>mp</code> to a chroma plane is to reduce CPU load and make pullup usable in realtime on slow machines.</dd></dl>
 </dl>
 <p> For best results (without duplicated frames in the output file) it is necessary to change the output frame rate. For example, to inverse telecine NTSC input: </p>
@@ -10800,20 +10351,16 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dt><code>t</code></dt>
 <dd> time in seconds of the input frame, it is set to 0 when the filter is configured. It is always NAN before the first frame is filtered.</dd>
 <dt><code>hsub</code></dt>
-<dd>
-</dd><dt><code>vsub</code></dt>
+<dt><code>vsub</code></dt>
 <dd> horizontal and vertical chroma subsample values. For example for the pixel format &#8220;yuv422p&#8221; <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd>
 <dt><code>in_w, iw</code></dt>
-<dd>
-</dd><dt><code>in_h, ih</code></dt>
+<dt><code>in_h, ih</code></dt>
 <dd> the input video width and height</dd>
 <dt><code>out_w, ow</code></dt>
-<dd>
-</dd><dt><code>out_h, oh</code></dt>
+<dt><code>out_h, oh</code></dt>
 <dd> the output width and height, that is the size of the padded area as specified by the <i>width</i> and <i>height</i> expressions</dd>
 <dt><code>rotw(a)</code></dt>
-<dd>
-</dd><dt><code>roth(a)</code></dt>
+<dt><code>roth(a)</code></dt>
 <dd> the minimal width/height required for completely containing the input video rotated by <i>a</i> radians. </dd>
 <p> These are only available when computing the <code>out_w</code> and <code>out_h</code> expressions.</dl>
 <p> <i>Examples</i></p>
@@ -10886,8 +10433,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <p> See <code>the ffmpeg-scaler manual</code> for the complete list of scaler options.</p>
 <dl>
 <dt><code>width, w</code></dt>
-<dd>
-</dd><dt><code>height, h</code></dt>
+<dt><code>height, h</code></dt>
 <dd> Set the output video dimension expression. Default value is the input dimension. </dd>
 <p> If the <i>width</i> or <i>w</i> value is 0, the input width is used for the output. If the <i>height</i> or <i>h</i> value is 0, the input height is used for the output. </p>
 <p> If one and only one of the values is -n with n &gt;= 1, the scale filter will use a value that maintains the aspect ratio of the input image, calculated from the other specified dimension. After that it will, however, make sure that the calculated dimension is divisible by n and adjust the value if necessary. </p>
@@ -10903,8 +10449,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dd> Evaluate expressions for each incoming frame.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>init</code>.</dd></dl>
 <dt><code>interl</code></dt>
 <dd> Set the interlacing mode. It accepts the following values:</dd>
@@ -10918,8 +10463,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dd> Select interlaced aware scaling depending on whether the source frames are flagged as interlaced or not.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>0</code>.</dd></dl>
 <dt><code>flags</code></dt>
 <dd> Set libswscale scaling flags. See <code>the ffmpeg-scaler manual</code> for the complete list of values. If not explicitly specified the filter applies the default flags.</dd>
@@ -10928,8 +10472,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dt><code>size, s</code></dt>
 <dd> Set the video size. For the syntax of this option, check the <code>&#8220;Video size&#8221; section in the ffmpeg-utils manual</code>.</dd>
 <dt><code>in_color_matrix</code></dt>
-<dd>
-</dd><dt><code>out_color_matrix</code></dt>
+<dt><code>out_color_matrix</code></dt>
 <dd> Set in/output YCbCr color space type. </dd>
 <p> This allows the autodetected value to be overridden as well as allows forcing a specific value used for the output and encoder. </p>
 <p> If not specified, the color space type depends on the pixel format. </p>
@@ -10943,10 +10486,8 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dt><code>fcc</code></dt>
 <dd> Set color space conforming to the United States Federal Communications Commission (FCC) Code of Federal Regulations (CFR) Title 47 (2003) 73.682 (a).</dd>
 <dt><code>bt601</code></dt>
-<dd>
-</dd><dt><code>bt470</code></dt>
-<dd>
-</dd><dt><code>smpte170m</code></dt>
+<dt><code>bt470</code></dt>
+<dt><code>smpte170m</code></dt>
 <dd> Set color space conforming to:</dd>
 <dl>
 <dl>
@@ -10967,8 +10508,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dl>
 </dl>
 <dt><code>in_range</code></dt>
-<dd>
-</dd><dt><code>out_range</code></dt>
+<dt><code>out_range</code></dt>
 <dd> Set in/output YCbCr sample range. </dd>
 <p> This allows the autodetected value to be overridden as well as allows forcing a specific value used for the output and encoder. If not specified, the range depends on the pixel format. Possible values:</p>
 <dl>
@@ -10994,8 +10534,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dd> The output video dimensions will automatically be increased if needed.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> One useful instance of this option is that when you know a specific device&#8217;s maximum allowed resolution, you can use this to limit the output video to that, while retaining the aspect ratio. For example, device A allows 1280&#215;720 playback, and your video is 1920&#215;800. Using this option (set it to decrease) and specifying 1280&#215;720 to the command line makes the output 1280&#215;533. </p>
 <p> Please note that this is a different thing than specifying -1 for <code>w</code> or <code>h</code>, you still need to specify the output resolution for this option to work.</dd></dl>
 <dt><code>force_divisible_by</code></dt>
@@ -11005,20 +10544,16 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <p> The values of the <code>w</code> and <code>h</code> options are expressions containing the following constants:</p>
 <dl>
 <dt><i>in_w</i></dt>
-<dd>
-</dd><dt><i>in_h</i></dt>
+<dt><i>in_h</i></dt>
 <dd> The input width and height</dd>
 <dt><i>iw</i></dt>
-<dd>
-</dd><dt><i>ih</i></dt>
+<dt><i>ih</i></dt>
 <dd> These are the same as <i>in_w</i> and <i>in_h</i>.</dd>
 <dt><i>out_w</i></dt>
-<dd>
-</dd><dt><i>out_h</i></dt>
+<dt><i>out_h</i></dt>
 <dd> The output (scaled) width and height</dd>
 <dt><i>ow</i></dt>
-<dd>
-</dd><dt><i>oh</i></dt>
+<dt><i>oh</i></dt>
 <dd> These are the same as <i>out_w</i> and <i>out_h</i></dd>
 <dt><i>a</i></dt>
 <dd> The same as <i>iw</i> / <i>ih</i></dd>
@@ -11027,12 +10562,10 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dt><i>dar</i></dt>
 <dd> The input display aspect ratio. Calculated from <tt>&quot;(iw / ih) * sar&quot;</tt>.</dd>
 <dt><i>hsub</i></dt>
-<dd>
-</dd><dt><i>vsub</i></dt>
+<dt><i>vsub</i></dt>
 <dd> horizontal and vertical input chroma subsample values. For example for the pixel format &#8220;yuv422p&#8221; <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd>
 <dt><i>ohsub</i></dt>
-<dd>
-</dd><dt><i>ovsub</i></dt>
+<dt><i>ovsub</i></dt>
 <dd> horizontal and vertical output chroma subsample values. For example for the pixel format &#8220;yuv422p&#8221; <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd>
 <dt><i>n</i></dt>
 <dd> The (sequential) number of the input frame, starting from 0. Only available with <tt>&quot;eval=frame&quot;</tt>.</dd>
@@ -11125,8 +10658,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <p> This filter supports the following commands:</p>
 <dl>
 <dt><code>width, w</code></dt>
-<dd>
-</dd><dt><code>height, h</code></dt>
+<dt><code>height, h</code></dt>
 <dd> Set the output video dimension expression. The command accepts the same syntax of the corresponding option. </dd>
 <p> If the specified expression is not valid, it is kept at its current value.</dl>
 <h3>scale_npp</h3>
@@ -11142,10 +10674,8 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dt><code>nn</code></dt>
 <dd> Nearest neighbour.</dd>
 <dt><code>linear</code></dt>
-<dd>
-</dd><dt><code>cubic</code></dt>
-<dd>
-</dd><dt><code>cubic2p_bspline</code></dt>
+<dt><code>cubic</code></dt>
+<dt><code>cubic2p_bspline</code></dt>
 <dd> 2-parameter cubic (B=1, C=0)</dd>
 <dt><code>cubic2p_catmullrom</code></dt>
 <dd> 2-parameter cubic (B=0, C=1/2)</dd>
@@ -11154,7 +10684,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dt><code>super</code></dt>
 <dd> Supersampling</dd>
 <dt><code>lanczos</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -11170,8 +10700,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dd> The output video dimensions will automatically be increased if needed.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> One useful instance of this option is that when you know a specific device&#8217;s maximum allowed resolution, you can use this to limit the output video to that, while retaining the aspect ratio. For example, device A allows 1280&#215;720 playback, and your video is 1920&#215;800. Using this option (set it to decrease) and specifying 1280&#215;720 to the command line makes the output 1280&#215;533. </p>
 <p> Please note that this is a different thing than specifying -1 for <code>w</code> or <code>h</code>, you still need to specify the output resolution for this option to work.</dd></dl>
 <dt><code>force_divisible_by</code></dt>
@@ -11183,8 +10712,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <p> See the scale filter for available options, scale2ref supports the same but uses the reference video instead of the main input as basis. scale2ref also supports the following additional constants for the <code>w</code> and <code>h</code> options:</p>
 <dl>
 <dt><i>main_w</i></dt>
-<dd>
-</dd><dt><i>main_h</i></dt>
+<dt><i>main_h</i></dt>
 <dd> The main input video&#8217;s width and height</dd>
 <dt><i>main_a</i></dt>
 <dd> The same as <i>main_w</i> / <i>main_h</i></dd>
@@ -11193,8 +10721,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dt><i>main_dar, mdar</i></dt>
 <dd> The main input video&#8217;s display aspect ratio. Calculated from <tt>&quot;(main_w / main_h) * main_sar&quot;</tt>.</dd>
 <dt><i>main_hsub</i></dt>
-<dd>
-</dd><dt><i>main_vsub</i></dt>
+<dt><i>main_vsub</i></dt>
 <dd> The main input video&#8217;s horizontal and vertical chroma subsample values. For example for the pixel format &#8220;yuv422p&#8221; <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd>
 <dt><i>main_n</i></dt>
 <dd> The (sequential) number of the main input frame, starting from 0. Only available with <tt>&quot;eval=frame&quot;</tt>.</dd>
@@ -11215,8 +10742,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <p> This filter supports the following commands:</p>
 <dl>
 <dt><code>width, w</code></dt>
-<dd>
-</dd><dt><code>height, h</code></dt>
+<dt><code>height, h</code></dt>
 <dd> Set the output video dimension expression. The command accepts the same syntax of the corresponding option. </dd>
 <p> If the specified expression is not valid, it is kept at its current value.</dl>
 <h3>scroll</h3>
@@ -11268,8 +10794,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dd> Specified adjustments are relative to the original component value.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;absolute&quot;</tt>.</dd></dl>
 <dt><code>reds</code></dt>
 <dd> Adjustments for red pixels (pixels where the red component is the maximum)</dd>
@@ -11420,29 +10945,18 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dt><code>auto</code></dt>
 <dd> Keep the same color primaries property (default).</dd>
 <dt><code>bt709</code></dt>
-<dd>
-</dd><dt><code>unknown</code></dt>
-<dd>
-</dd><dt><code>bt470m</code></dt>
-<dd>
-</dd><dt><code>bt470bg</code></dt>
-<dd>
-</dd><dt><code>smpte170m</code></dt>
-<dd>
-</dd><dt><code>smpte240m</code></dt>
-<dd>
-</dd><dt><code>film</code></dt>
-<dd>
-</dd><dt><code>bt2020</code></dt>
-<dd>
-</dd><dt><code>smpte428</code></dt>
-<dd>
-</dd><dt><code>smpte431</code></dt>
-<dd>
-</dd><dt><code>smpte432</code></dt>
-<dd>
-</dd><dt><code>jedec-p22</code></dt>
-<dd></dd></dl>
+<dt><code>unknown</code></dt>
+<dt><code>bt470m</code></dt>
+<dt><code>bt470bg</code></dt>
+<dt><code>smpte170m</code></dt>
+<dt><code>smpte240m</code></dt>
+<dt><code>film</code></dt>
+<dt><code>bt2020</code></dt>
+<dt><code>smpte428</code></dt>
+<dt><code>smpte431</code></dt>
+<dt><code>smpte432</code></dt>
+<dt><code>jedec-p22</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -11453,39 +10967,23 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dt><code>auto</code></dt>
 <dd> Keep the same color trc property (default).</dd>
 <dt><code>bt709</code></dt>
-<dd>
-</dd><dt><code>unknown</code></dt>
-<dd>
-</dd><dt><code>bt470m</code></dt>
-<dd>
-</dd><dt><code>bt470bg</code></dt>
-<dd>
-</dd><dt><code>smpte170m</code></dt>
-<dd>
-</dd><dt><code>smpte240m</code></dt>
-<dd>
-</dd><dt><code>linear</code></dt>
-<dd>
-</dd><dt><code>log100</code></dt>
-<dd>
-</dd><dt><code>log316</code></dt>
-<dd>
-</dd><dt><code>iec61966-2-4</code></dt>
-<dd>
-</dd><dt><code>bt1361e</code></dt>
-<dd>
-</dd><dt><code>iec61966-2-1</code></dt>
-<dd>
-</dd><dt><code>bt2020-10</code></dt>
-<dd>
-</dd><dt><code>bt2020-12</code></dt>
-<dd>
-</dd><dt><code>smpte2084</code></dt>
-<dd>
-</dd><dt><code>smpte428</code></dt>
-<dd>
-</dd><dt><code>arib-std-b67</code></dt>
-<dd></dd></dl>
+<dt><code>unknown</code></dt>
+<dt><code>bt470m</code></dt>
+<dt><code>bt470bg</code></dt>
+<dt><code>smpte170m</code></dt>
+<dt><code>smpte240m</code></dt>
+<dt><code>linear</code></dt>
+<dt><code>log100</code></dt>
+<dt><code>log316</code></dt>
+<dt><code>iec61966-2-4</code></dt>
+<dt><code>bt1361e</code></dt>
+<dt><code>iec61966-2-1</code></dt>
+<dt><code>bt2020-10</code></dt>
+<dt><code>bt2020-12</code></dt>
+<dt><code>smpte2084</code></dt>
+<dt><code>smpte428</code></dt>
+<dt><code>arib-std-b67</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -11496,33 +10994,20 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dt><code>auto</code></dt>
 <dd> Keep the same colorspace property (default).</dd>
 <dt><code>gbr</code></dt>
-<dd>
-</dd><dt><code>bt709</code></dt>
-<dd>
-</dd><dt><code>unknown</code></dt>
-<dd>
-</dd><dt><code>fcc</code></dt>
-<dd>
-</dd><dt><code>bt470bg</code></dt>
-<dd>
-</dd><dt><code>smpte170m</code></dt>
-<dd>
-</dd><dt><code>smpte240m</code></dt>
-<dd>
-</dd><dt><code>ycgco</code></dt>
-<dd>
-</dd><dt><code>bt2020nc</code></dt>
-<dd>
-</dd><dt><code>bt2020c</code></dt>
-<dd>
-</dd><dt><code>smpte2085</code></dt>
-<dd>
-</dd><dt><code>chroma-derived-nc</code></dt>
-<dd>
-</dd><dt><code>chroma-derived-c</code></dt>
-<dd>
-</dd><dt><code>ictcp</code></dt>
-<dd></dd></dl>
+<dt><code>bt709</code></dt>
+<dt><code>unknown</code></dt>
+<dt><code>fcc</code></dt>
+<dt><code>bt470bg</code></dt>
+<dt><code>smpte170m</code></dt>
+<dt><code>smpte240m</code></dt>
+<dt><code>ycgco</code></dt>
+<dt><code>bt2020nc</code></dt>
+<dt><code>bt2020c</code></dt>
+<dt><code>smpte2085</code></dt>
+<dt><code>chroma-derived-nc</code></dt>
+<dt><code>chroma-derived-c</code></dt>
+<dt><code>ictcp</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -11614,8 +11099,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <dt><code>mode, m</code></dt>
 <dd> Set shuffle mode. Can be horizontal, vertical or block mode.</dd>
 <dt><code>width, w</code></dt>
-<dd>
-</dd><dt><code>height, h</code></dt>
+<dt><code>height, h</code></dt>
 <dd> Set shuffle block_size. In case of horizontal shuffle mode only width part of size is used, and in case of vertical shuffle mode only height part of size is used.</dd>
 <dt><code>seed, s</code></dt>
 <dd> Set random seed used with shuffling pixels. Mainly useful to set to be able to reverse filtering process to get original input. For example, to reverse forward shuffle you need to use same parameters and exact same seed and to set direction to inverse.</dd></dl>
@@ -11703,8 +11187,7 @@ testsrc = s = 100&#215;100, split = 4 [in0][in1][in2][in3];<br/>
 <p> The filter accepts the following options:</p>
 <dl>
 <dt><code>stat</code></dt>
-<dd>
-</dd><dt><code>out</code></dt>
+<dt><code>out</code></dt>
 <dd> <code>stat</code> specify an additional form of image analysis. <code>out</code> output video with the specified type of pixel highlighted. </dd>
 <p> Both options accept the following values:</p>
 <dl>
@@ -11880,8 +11363,7 @@ metadata:<br/>
 <dd> TensorFlow backend. To enable this backend you need to install the TensorFlow for C library (see &lt;<code><a rel="nofollow" href="https://www.tensorflow.org/install/install_c">https://www.tensorflow.org/install/install_c</a></code>&gt;) and configure FFmpeg with <tt>&quot;--enable-libtensorflow&quot;</tt></dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>native</code>.</dd></dl>
 <dt><code>model</code></dt>
 <dd> Set path to model file specifying network architecture and its parameters. Note that different backends use different file formats. TensorFlow backend can load files for both formats, while native backend can load files for only its format.</dd>
@@ -11941,20 +11423,16 @@ metadata:<br/>
 <dt><code>sbs2r</code></dt>
 <dd> side by side crosseye with half width resolution (right eye left, left eye right)</dd>
 <dt><code>abl</code></dt>
-<dd>
-</dd><dt><code>tbl</code></dt>
+<dt><code>tbl</code></dt>
 <dd> above-below (left eye above, right eye below)</dd>
 <dt><code>abr</code></dt>
-<dd>
-</dd><dt><code>tbr</code></dt>
+<dt><code>tbr</code></dt>
 <dd> above-below (right eye above, left eye below)</dd>
 <dt><code>ab2l</code></dt>
-<dd>
-</dd><dt><code>tb2l</code></dt>
+<dt><code>tb2l</code></dt>
 <dd> above-below with half height resolution (left eye above, right eye below)</dd>
 <dt><code>ab2r</code></dt>
-<dd>
-</dd><dt><code>tb2r</code></dt>
+<dt><code>tb2r</code></dt>
 <dd> above-below with half height resolution (right eye above, left eye below)</dd>
 <dt><code>al</code></dt>
 <dd> alternating frames (left eye first, right eye second)</dd>
@@ -11985,20 +11463,16 @@ metadata:<br/>
 <dt><code>sbs2r</code></dt>
 <dd> side by side crosseye with half width resolution (right eye left, left eye right)</dd>
 <dt><code>abl</code></dt>
-<dd>
-</dd><dt><code>tbl</code></dt>
+<dt><code>tbl</code></dt>
 <dd> above-below (left eye above, right eye below)</dd>
 <dt><code>abr</code></dt>
-<dd>
-</dd><dt><code>tbr</code></dt>
+<dt><code>tbr</code></dt>
 <dd> above-below (right eye above, left eye below)</dd>
 <dt><code>ab2l</code></dt>
-<dd>
-</dd><dt><code>tb2l</code></dt>
+<dt><code>tb2l</code></dt>
 <dd> above-below with half height resolution (left eye above, right eye below)</dd>
 <dt><code>ab2r</code></dt>
-<dd>
-</dd><dt><code>tb2r</code></dt>
+<dt><code>tb2r</code></dt>
 <dd> above-below with half height resolution (right eye above, left eye below)</dd>
 <dt><code>al</code></dt>
 <dd> alternating frames (left eye first, right eye second)</dd>
@@ -12052,8 +11526,7 @@ metadata:<br/>
 <dd> HDMI frame pack</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>arcd</code>.</dd></dl>
 </dl>
 <p> <i>Examples</i></p>
@@ -12158,8 +11631,7 @@ metadata:<br/>
 <p> The all options are expressions containing the following constants:</p>
 <dl>
 <dt><code>w</code></dt>
-<dd>
-</dd><dt><code>h</code></dt>
+<dt><code>h</code></dt>
 <dd> The input width and height.</dd>
 <dt><code>a</code></dt>
 <dd> same as <i>w</i> / <i>h</i></dd>
@@ -12185,8 +11657,7 @@ metadata:<br/>
 <p> This filter accepts the following options:</p>
 <dl>
 <dt><code>first_field</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>top, t</code></dt>
 <dd> top field first</dd>
@@ -12232,8 +11703,7 @@ metadata:<br/>
 <dd> Presents information identical to that in the <tt>&quot;parade&quot;</tt>, except that the graphs representing color components are superimposed directly over one another.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;stack&quot;</tt>.</dd></dl>
 <dt><code>levels_mode, m</code></dt>
 <dd> Set mode. Can be either <tt>&quot;linear&quot;</tt>, or <tt>&quot;logarithmic&quot;</tt>. Default is <tt>&quot;linear&quot;</tt>.</dd>
@@ -12262,8 +11732,7 @@ metadata:<br/>
 <dd> Draw single picture.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;replace&quot;</tt>.</dd></dl>
 </dl>
 <h3>threshold</h3>
@@ -12509,8 +11978,7 @@ metadata:<br/>
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Numeric values are deprecated but are accepted for backward compatibility reasons. </p>
 <p> Default mode is <tt>&quot;merge&quot;</tt>.</dd></dl>
 <dt><code>flags</code></dt>
@@ -12526,8 +11994,7 @@ metadata:<br/>
 <dd> Bypass already interlaced frames, only adjust the frame rate.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Vertical low-pass filtering and bypassing already interlaced frames can only be enabled for <code>mode</code> <i>interleave_top</i> and <i>interleave_bottom</i>.</dd></dl>
 </dl>
 <h3>tmedian</h3>
@@ -12585,8 +12052,7 @@ metadata:<br/>
 <p> This filter supports the following commands:</p>
 <dl>
 <dt><code>weights</code></dt>
-<dd>
-</dd><dt><code>scale</code></dt>
+<dt><code>scale</code></dt>
 <dd> Syntax is same as option with same name.</dd></dl>
 <h3>tonemap</h3>
 <p> Tone map colors from different dynamic ranges. </p>
@@ -12619,8 +12085,7 @@ metadata:<br/>
 <dd> Smoothly map out-of-range values, while retaining contrast and colors for in-range material as much as possible. Use it when color accuracy is more important than detail preservation.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is none.</dd></dl>
 <dt><code>param</code></dt>
 <dd> Tune the tone mapping algorithm. </dd>
@@ -12707,8 +12172,7 @@ metadata:<br/>
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For values between 4-7, the transposition is only done if the input video geometry is portrait and not landscape. These values are deprecated, the <tt>&quot;passthrough&quot;</tt> option should be used instead. </p>
 <p> Numerical values are deprecated, and should be dropped in favor of symbolic constants.</dd></dl>
 <dt><code>passthrough</code></dt>
@@ -12723,8 +12187,7 @@ metadata:<br/>
 <dd> Preserve landscape geometry (when <i>width</i> &gt;= <i>height</i>).</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>&quot;none&quot;</tt>.</dd></dl>
 </dl>
 <p> For example to rotate by 90 degrees clockwise and preserve portrait layout: </p>
@@ -12878,28 +12341,23 @@ metadata:<br/>
 <p> The filter accepts the following options:</p>
 <dl>
 <dt><code>input</code></dt>
-<dd>
-</dd><dt><code>output</code></dt>
+<dt><code>output</code></dt>
 <dd> Set format of the input/output video. </dd>
 <p> Available formats:</p>
 <dl>
 <dl>
 <dt><code>e</code></dt>
-<dd>
-</dd><dt><code>equirect</code></dt>
+<dt><code>equirect</code></dt>
 <dd> Equirectangular projection.</dd>
 <dt><code>c3x2</code></dt>
-<dd>
-</dd><dt><code>c6x1</code></dt>
-<dd>
-</dd><dt><code>c1x6</code></dt>
+<dt><code>c6x1</code></dt>
+<dt><code>c1x6</code></dt>
 <dd> Cubemap with 3&#215;2/6&#215;1/1&#215;6 layout. </dd>
 <p> Format specific options:</p>
 <dl>
 <dl>
 <dt><code>in_pad</code></dt>
-<dd>
-</dd><dt><code>out_pad</code></dt>
+<dt><code>out_pad</code></dt>
 <dd> Set padding proportion for the input/output cubemap. Values in decimals. </dd>
 <p> Example values:</p>
 <dl>
@@ -12910,17 +12368,14 @@ metadata:<br/>
 <dd> 1% of face is padding. For example, with 1920&#215;1280 resolution face size would be 640&#215;640 and padding would be 3 pixels from each side. (640 * 0.01 = 6 pixels)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is @samp<code>{0</code>}. Maximum value is @samp<code>{0.1</code>}.</dd></dl>
 <dt><code>fin_pad</code></dt>
-<dd>
-</dd><dt><code>fout_pad</code></dt>
+<dt><code>fout_pad</code></dt>
 <dd> Set fixed padding for the input/output cubemap. Values in pixels. </dd>
 <p> Default value is @samp<code>{0</code>}. If greater than zero it overrides other padding options.</p>
 <dt><code>in_forder</code></dt>
-<dd>
-</dd><dt><code>out_forder</code></dt>
+<dt><code>out_forder</code></dt>
 <dd> Set order of faces for the input/output cubemap. Choose one direction for each position. </dd>
 <p> Designation of directions:</p>
 <dl>
@@ -12939,12 +12394,10 @@ metadata:<br/>
 <dd> back</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is @samp<code>{rludfb</code>}.</dd></dl>
 <dt><code>in_frot</code></dt>
-<dd>
-</dd><dt><code>out_frot</code></dt>
+<dt><code>out_frot</code></dt>
 <dd> Set rotation of faces for the input/output cubemap. Choose one angle for each position. </dd>
 <p> Designation of angles:</p>
 <dl>
@@ -12959,8 +12412,7 @@ metadata:<br/>
 <dd> 270 degrees clockwise</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is @samp<code>{000000</code>}.</dd></dl>
 </dl>
 </dl>
@@ -12969,26 +12421,20 @@ metadata:<br/>
 <dt><code>eac</code></dt>
 <dd> Equi-Angular Cubemap.</dd>
 <dt><code>flat</code></dt>
-<dd>
-</dd><dt><code>gnomonic</code></dt>
-<dd>
-</dd><dt><code>rectilinear</code></dt>
+<dt><code>gnomonic</code></dt>
+<dt><code>rectilinear</code></dt>
 <dd> Regular video. </dd>
 <p> Format specific options:</p>
 <dl>
 <dl>
 <dt><code>h_fov</code></dt>
-<dd>
-</dd><dt><code>v_fov</code></dt>
-<dd>
-</dd><dt><code>d_fov</code></dt>
+<dt><code>v_fov</code></dt>
+<dt><code>d_fov</code></dt>
 <dd> Set output horizontal/vertical/diagonal field of view. Values in degrees. </dd>
 <p> If diagonal field of view is set it overrides horizontal and vertical field of view.</p>
 <dt><code>ih_fov</code></dt>
-<dd>
-</dd><dt><code>iv_fov</code></dt>
-<dd>
-</dd><dt><code>id_fov</code></dt>
+<dt><code>iv_fov</code></dt>
+<dt><code>id_fov</code></dt>
 <dd> Set input horizontal/vertical/diagonal field of view. Values in degrees. </dd>
 <p> If diagonal field of view is set it overrides horizontal and vertical field of view.</dl>
 </dl>
@@ -13000,27 +12446,21 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><code>h_fov</code></dt>
-<dd>
-</dd><dt><code>v_fov</code></dt>
-<dd>
-</dd><dt><code>d_fov</code></dt>
+<dt><code>v_fov</code></dt>
+<dt><code>d_fov</code></dt>
 <dd> Set output horizontal/vertical/diagonal field of view. Values in degrees. </dd>
 <p> If diagonal field of view is set it overrides horizontal and vertical field of view.</p>
 <dt><code>ih_fov</code></dt>
-<dd>
-</dd><dt><code>iv_fov</code></dt>
-<dd>
-</dd><dt><code>id_fov</code></dt>
+<dt><code>iv_fov</code></dt>
+<dt><code>id_fov</code></dt>
 <dd> Set input horizontal/vertical/diagonal field of view. Values in degrees. </dd>
 <p> If diagonal field of view is set it overrides horizontal and vertical field of view.</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>barrel</code></dt>
-<dd>
-</dd><dt><code>fb</code></dt>
-<dd>
-</dd><dt><code>barrelsplit</code></dt>
+<dt><code>fb</code></dt>
+<dt><code>barrelsplit</code></dt>
 <dd> Facebook&#8217;s 360 formats.</dd>
 <dt><code>sg</code></dt>
 <dd> Stereographic format. </dd>
@@ -13028,17 +12468,13 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><code>h_fov</code></dt>
-<dd>
-</dd><dt><code>v_fov</code></dt>
-<dd>
-</dd><dt><code>d_fov</code></dt>
+<dt><code>v_fov</code></dt>
+<dt><code>d_fov</code></dt>
 <dd> Set output horizontal/vertical/diagonal field of view. Values in degrees. </dd>
 <p> If diagonal field of view is set it overrides horizontal and vertical field of view.</p>
 <dt><code>ih_fov</code></dt>
-<dd>
-</dd><dt><code>iv_fov</code></dt>
-<dd>
-</dd><dt><code>id_fov</code></dt>
+<dt><code>iv_fov</code></dt>
+<dt><code>id_fov</code></dt>
 <dd> Set input horizontal/vertical/diagonal field of view. Values in degrees. </dd>
 <p> If diagonal field of view is set it overrides horizontal and vertical field of view.</dl>
 </dl>
@@ -13058,17 +12494,13 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><code>h_fov</code></dt>
-<dd>
-</dd><dt><code>v_fov</code></dt>
-<dd>
-</dd><dt><code>d_fov</code></dt>
+<dt><code>v_fov</code></dt>
+<dt><code>d_fov</code></dt>
 <dd> Set output horizontal/vertical/diagonal field of view. Values in degrees. </dd>
 <p> If diagonal field of view is set it overrides horizontal and vertical field of view.</p>
 <dt><code>ih_fov</code></dt>
-<dd>
-</dd><dt><code>iv_fov</code></dt>
-<dd>
-</dd><dt><code>id_fov</code></dt>
+<dt><code>iv_fov</code></dt>
+<dt><code>id_fov</code></dt>
 <dd> Set input horizontal/vertical/diagonal field of view. Values in degrees. </dd>
 <p> If diagonal field of view is set it overrides horizontal and vertical field of view.</dl>
 </dl>
@@ -13092,17 +12524,13 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><code>h_fov</code></dt>
-<dd>
-</dd><dt><code>v_fov</code></dt>
-<dd>
-</dd><dt><code>d_fov</code></dt>
+<dt><code>v_fov</code></dt>
+<dt><code>d_fov</code></dt>
 <dd> Set output horizontal/vertical/diagonal field of view. Values in degrees. </dd>
 <p> If diagonal field of view is set it overrides horizontal and vertical field of view.</p>
 <dt><code>ih_fov</code></dt>
-<dd>
-</dd><dt><code>iv_fov</code></dt>
-<dd>
-</dd><dt><code>id_fov</code></dt>
+<dt><code>iv_fov</code></dt>
+<dt><code>id_fov</code></dt>
 <dd> Set input horizontal/vertical/diagonal field of view. Values in degrees. </dd>
 <p> If diagonal field of view is set it overrides horizontal and vertical field of view.</dl>
 </dl>
@@ -13123,8 +12551,7 @@ metadata:<br/>
 <dt><code>tsp</code></dt>
 <dd> Truncated square pyramid projection.</dd>
 <dt><code>he</code></dt>
-<dd>
-</dd><dt><code>hequirect</code></dt>
+<dt><code>hequirect</code></dt>
 <dd> Half equirectangular projection.</dd>
 <dt><code>equisolid</code></dt>
 <dd> Equisolid format. </dd>
@@ -13132,17 +12559,13 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><code>h_fov</code></dt>
-<dd>
-</dd><dt><code>v_fov</code></dt>
-<dd>
-</dd><dt><code>d_fov</code></dt>
+<dt><code>v_fov</code></dt>
+<dt><code>d_fov</code></dt>
 <dd> Set output horizontal/vertical/diagonal field of view. Values in degrees. </dd>
 <p> If diagonal field of view is set it overrides horizontal and vertical field of view.</p>
 <dt><code>ih_fov</code></dt>
-<dd>
-</dd><dt><code>iv_fov</code></dt>
-<dd>
-</dd><dt><code>id_fov</code></dt>
+<dt><code>iv_fov</code></dt>
+<dt><code>id_fov</code></dt>
 <dd> Set input horizontal/vertical/diagonal field of view. Values in degrees. </dd>
 <p> If diagonal field of view is set it overrides horizontal and vertical field of view.</dl>
 </dl>
@@ -13154,17 +12577,13 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><code>h_fov</code></dt>
-<dd>
-</dd><dt><code>v_fov</code></dt>
-<dd>
-</dd><dt><code>d_fov</code></dt>
+<dt><code>v_fov</code></dt>
+<dt><code>d_fov</code></dt>
 <dd> Set output horizontal/vertical/diagonal field of view. Values in degrees. </dd>
 <p> If diagonal field of view is set it overrides horizontal and vertical field of view.</p>
 <dt><code>ih_fov</code></dt>
-<dd>
-</dd><dt><code>iv_fov</code></dt>
-<dd>
-</dd><dt><code>id_fov</code></dt>
+<dt><code>iv_fov</code></dt>
+<dt><code>id_fov</code></dt>
 <dd> Set input horizontal/vertical/diagonal field of view. Values in degrees. </dd>
 <p> If diagonal field of view is set it overrides horizontal and vertical field of view.</dl>
 </dl>
@@ -13181,46 +12600,37 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><code>near</code></dt>
-<dd>
-</dd><dt><code>nearest</code></dt>
+<dt><code>nearest</code></dt>
 <dd> Nearest neighbour.</dd>
 <dt><code>line</code></dt>
-<dd>
-</dd><dt><code>linear</code></dt>
+<dt><code>linear</code></dt>
 <dd> Bilinear interpolation.</dd>
 <dt><code>lagrange9</code></dt>
 <dd> Lagrange9 interpolation.</dd>
 <dt><code>cube</code></dt>
-<dd>
-</dd><dt><code>cubic</code></dt>
+<dt><code>cubic</code></dt>
 <dd> Bicubic interpolation.</dd>
 <dt><code>lanc</code></dt>
-<dd>
-</dd><dt><code>lanczos</code></dt>
+<dt><code>lanczos</code></dt>
 <dd> Lanczos interpolation.</dd>
 <dt><code>sp16</code></dt>
-<dd>
-</dd><dt><code>spline16</code></dt>
+<dt><code>spline16</code></dt>
 <dd> Spline16 interpolation.</dd>
 <dt><code>gauss</code></dt>
-<dd>
-</dd><dt><code>gaussian</code></dt>
+<dt><code>gaussian</code></dt>
 <dd> Gaussian interpolation.</dd>
 <dt><code>mitchell</code></dt>
 <dd> Mitchell interpolation.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is @samp<code>{line</code>}.</dd></dl>
 <dt><code>w</code></dt>
-<dd>
-</dd><dt><code>h</code></dt>
+<dt><code>h</code></dt>
 <dd> Set the output video resolution. </dd>
 <p> Default resolution depends on formats.</p>
 <dt><code>in_stereo</code></dt>
-<dd>
-</dd><dt><code>out_stereo</code></dt>
+<dt><code>out_stereo</code></dt>
 <dd> Set the input/output stereo format.</dd>
 <dl>
 <dl>
@@ -13232,14 +12642,11 @@ metadata:<br/>
 <dd> Top bottom</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is @samp<code>{2d</code>} for input and output format.</dd></dl>
 <dt><code>yaw</code></dt>
-<dd>
-</dd><dt><code>pitch</code></dt>
-<dd>
-</dd><dt><code>roll</code></dt>
+<dt><code>pitch</code></dt>
+<dt><code>roll</code></dt>
 <dd> Set rotation for the output video. Values in degrees.</dd>
 <dt><code>rorder</code></dt>
 <dd> Set rotation order for the output video. Choose one item for each position.</dd>
@@ -13253,18 +12660,14 @@ metadata:<br/>
 <dd> roll</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is @samp<code>{ypr</code>}.</dd></dl>
 <dt><code>h_flip</code></dt>
-<dd>
-</dd><dt><code>v_flip</code></dt>
-<dd>
-</dd><dt><code>d_flip</code></dt>
+<dt><code>v_flip</code></dt>
+<dt><code>d_flip</code></dt>
 <dd> Flip the output video horizontally(swaps left-right)/vertically(swaps up-down)/in-depth(swaps back-forward). Boolean values.</dd>
 <dt><code>ih_flip</code></dt>
-<dd>
-</dd><dt><code>iv_flip</code></dt>
+<dt><code>iv_flip</code></dt>
 <dd> Set if input video is flipped horizontally/vertically. Boolean values.</dd>
 <dt><code>in_trans</code></dt>
 <dd> Set if input video is transposed. Boolean value, by default disabled.</dd>
@@ -13312,8 +12715,7 @@ metadata:<br/>
 <dd> Scales or nullifies coefficients &#8211; intermediary between (more) soft and (less) hard thresholding.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is garrote.</dd></dl>
 <dt><code>nsteps</code></dt>
 <dd> Number of times, the wavelet will decompose the picture. Picture can&#8217;t be decomposed beyond a particular point (typically, 8 for a 640&#215;480 frame &#8211; as 2^9 = 512 &gt; 480). Valid values are integers between 1 and 32. Default value is 6.</dd>
@@ -13332,8 +12734,7 @@ metadata:<br/>
 <dd> Threshold used depends also on each decomposition coefficients.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is universal.</dd></dl>
 </dl>
 <h3>vectorscope</h3>
@@ -13346,8 +12747,7 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><code>gray</code></dt>
-<dd>
-</dd><dt><code>tint</code></dt>
+<dt><code>tint</code></dt>
 <dd> Gray values are displayed on graph, higher brightness means more pixels have same component color value on location in graph. This is the default mode.</dd>
 <dt><code>color</code></dt>
 <dd> Gray values are displayed on graph. Surrounding pixels values which are not present in video frame are drawn in gradient of 2 color components which are set by option <tt>&quot;x&quot;</tt> and <tt>&quot;y&quot;</tt>. The 3rd color component is static.</dd>
@@ -13369,8 +12769,7 @@ metadata:<br/>
 <dt><code>intensity, i</code></dt>
 <dd> Set intensity, used by modes: gray, color, color3 and color5 for increasing brightness of color component which represents frequency of (X, Y) location in graph.</dd>
 <dt><code>envelope, e</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>none</code></dt>
 <dd> No envelope, this is default.</dd>
@@ -13388,13 +12787,10 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><code>none</code></dt>
-<dd>
-</dd><dt><code>green</code></dt>
-<dd>
-</dd><dt><code>color</code></dt>
-<dd>
-</dd><dt><code>invert</code></dt>
-<dd></dd></dl>
+<dt><code>green</code></dt>
+<dt><code>color</code></dt>
+<dt><code>invert</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -13424,19 +12820,15 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><code>auto</code></dt>
-<dd>
-</dd><dt><code>601</code></dt>
-<dd>
-</dd><dt><code>709</code></dt>
-<dd></dd></dl>
+<dt><code>601</code></dt>
+<dt><code>709</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is auto.</dd></dl>
 <dt><code>tint0, t0</code></dt>
-<dd>
-</dd><dt><code>tint1, t1</code></dt>
+<dt><code>tint1, t1</code></dt>
 <dd> Set color tint for gray/tint vectorscope mode. By default both options are zero. This means no tint, and output will remain gray.</dd></dl>
 <h3>vidstabdetect</h3>
 <p> Analyze video stabilization/deshaking. Perform pass 1 of 2, see <code>vidstabtransform</code> for pass 2. </p>
@@ -13541,8 +12933,7 @@ metadata:<br/>
 <dd> optimal adaptive zoom value is determined (no borders will be visible), see <code>zoomspeed</code></dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that the value given at zoom is added to the one calculated here.</dd></dl>
 <dt><code>zoomspeed</code></dt>
 <dd> Set percent to zoom maximally each frame (enabled when <code>optzoom</code> is set to 2). Range is from 0 to 5, default value is 0.25.</dd>
@@ -13637,8 +13028,7 @@ metadata:<br/>
 <p> The value is clipped in the <tt>&quot;[0,PI/2]&quot;</tt> range. </p>
 <p> Default value: <tt>&quot;PI/5&quot;</tt></p>
 <dt><code>x0</code></dt>
-<dd>
-</dd><dt><code>y0</code></dt>
+<dt><code>y0</code></dt>
 <dd> Set center coordinates expressions. Respectively <tt>&quot;w/2&quot;</tt> and <tt>&quot;h/2&quot;</tt> by default.</dd>
 <dt><code>mode</code></dt>
 <dd> Set forward/backward mode. </dd>
@@ -13651,8 +13041,7 @@ metadata:<br/>
 <dd> The larger the distance from the central point, the brighter the image becomes. This can be used to reverse a vignette effect, though there is no automatic detection to extract the lens <code>angle</code> and other settings (yet). It can also be used to create a burning effect.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>forward</code>.</dd></dl>
 <dt><code>eval</code></dt>
 <dd> Set evaluation mode for the expressions (<code>angle</code>, <code>x0</code>, <code>y0</code>). </dd>
@@ -13665,8 +13054,7 @@ metadata:<br/>
 <dd> Evaluate expressions for each incoming frame. This is way slower than the <code>init</code> mode since it requires all the scalers to be re-computed, but it allows advanced dynamic expressions.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>init</code>.</dd></dl>
 <dt><code>dither</code></dt>
 <dd> Set dithering to reduce the circular banding effects. Default is <tt>1</tt> (enabled).</dd>
@@ -13677,8 +13065,7 @@ metadata:<br/>
 <p> The <code>alpha</code>, <code>x0</code> and <code>y0</code> expressions can contain the following parameters.</p>
 <dl>
 <dt><code>w</code></dt>
-<dd>
-</dd><dt><code>h</code></dt>
+<dt><code>h</code></dt>
 <dd> input width and height</dd>
 <dt><code>n</code></dt>
 <dd> the number of input frame, starting from 0</dd>
@@ -13740,8 +13127,7 @@ metadata:<br/>
 <dd> More-complex filter coefficient set.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>complex</code>.</dd></dl>
 <dt><code>mode</code></dt>
 <dd> The interlacing mode to adopt. It accepts one of the following values:</dd>
@@ -13753,8 +13139,7 @@ metadata:<br/>
 <dd> Output one frame for each field.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default value is <tt>&quot;field&quot;</tt>.</dd></dl>
 <dt><code>parity</code></dt>
 <dd> The picture field parity assumed for the input interlaced video. It accepts one of the following values:</dd>
@@ -13768,8 +13153,7 @@ metadata:<br/>
 <dd> Enable automatic detection of field parity.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default value is <tt>&quot;auto&quot;</tt>. If the interlacing is unknown or the decoder does not export this information, top field first will be assumed.</dd></dl>
 <dt><code>deint</code></dt>
 <dd> Specify which frames to deinterlace. Accepts one of the following values:</dd>
@@ -13781,8 +13165,7 @@ metadata:<br/>
 <dd> Only deinterlace frames marked as interlaced.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>all</code>.</dd></dl>
 </dl>
 <p> <i>Commands</i> </p>
@@ -13812,14 +13195,12 @@ metadata:<br/>
 <p> Using this display mode makes it easy to spot color casts in the highlights and shadows of an image, by comparing the contours of the top and the bottom graphs of each waveform. Since whites, grays, and blacks are characterized by exactly equal amounts of red, green, and blue, neutral areas of the picture should display three waveforms of roughly equal width/height. If not, the correction is easy to perform by making level adjustments the three waveforms.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;stack&quot;</tt>.</dd></dl>
 <dt><code>components, c</code></dt>
 <dd> Set which color components to display. Default is 1, which means only luminance or red color component if input is in RGB colorspace. If is set for example to 7 it will display all 3 (if) available color components.</dd>
 <dt><code>envelope, e</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>none</code></dt>
 <dd> No envelope, this is default.</dd>
@@ -13833,8 +13214,7 @@ metadata:<br/>
 <dl>
 </dl>
 <dt><code>filter, f</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>lowpass</code></dt>
 <dd> No filtering, this is default.</dd>
@@ -13888,21 +13268,17 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><code>digital</code></dt>
-<dd>
-</dd><dt><code>millivolts</code></dt>
-<dd>
-</dd><dt><code>ire</code></dt>
-<dd></dd></dl>
+<dt><code>millivolts</code></dt>
+<dt><code>ire</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is digital.</dd></dl>
 <dt><code>bgopacity, b</code></dt>
 <dd> Set background opacity.</dd>
 <dt><code>tint0, t0</code></dt>
-<dd>
-</dd><dt><code>tint1, t1</code></dt>
+<dt><code>tint1, t1</code></dt>
 <dd> Set tint for output. Only used with lowpass filter and when display is not overlay and input pixel formats are not RGB.</dd></dl>
 <h3>weave, doubleweave</h3>
 <p> The <tt>&quot;weave&quot;</tt> takes a field-based video input and join each two sequential fields into single frame, producing a new double height clip with half the frame rate and half the frame count. </p>
@@ -13944,97 +13320,53 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><code>custom</code></dt>
-<dd>
-</dd><dt><code>fade</code></dt>
-<dd>
-</dd><dt><code>wipeleft</code></dt>
-<dd>
-</dd><dt><code>wiperight</code></dt>
-<dd>
-</dd><dt><code>wipeup</code></dt>
-<dd>
-</dd><dt><code>wipedown</code></dt>
-<dd>
-</dd><dt><code>slideleft</code></dt>
-<dd>
-</dd><dt><code>slideright</code></dt>
-<dd>
-</dd><dt><code>slideup</code></dt>
-<dd>
-</dd><dt><code>slidedown</code></dt>
-<dd>
-</dd><dt><code>circlecrop</code></dt>
-<dd>
-</dd><dt><code>rectcrop</code></dt>
-<dd>
-</dd><dt><code>distance</code></dt>
-<dd>
-</dd><dt><code>fadeblack</code></dt>
-<dd>
-</dd><dt><code>fadewhite</code></dt>
-<dd>
-</dd><dt><code>radial</code></dt>
-<dd>
-</dd><dt><code>smoothleft</code></dt>
-<dd>
-</dd><dt><code>smoothright</code></dt>
-<dd>
-</dd><dt><code>smoothup</code></dt>
-<dd>
-</dd><dt><code>smoothdown</code></dt>
-<dd>
-</dd><dt><code>circleopen</code></dt>
-<dd>
-</dd><dt><code>circleclose</code></dt>
-<dd>
-</dd><dt><code>vertopen</code></dt>
-<dd>
-</dd><dt><code>vertclose</code></dt>
-<dd>
-</dd><dt><code>horzopen</code></dt>
-<dd>
-</dd><dt><code>horzclose</code></dt>
-<dd>
-</dd><dt><code>dissolve</code></dt>
-<dd>
-</dd><dt><code>pixelize</code></dt>
-<dd>
-</dd><dt><code>diagtl</code></dt>
-<dd>
-</dd><dt><code>diagtr</code></dt>
-<dd>
-</dd><dt><code>diagbl</code></dt>
-<dd>
-</dd><dt><code>diagbr</code></dt>
-<dd>
-</dd><dt><code>hlslice</code></dt>
-<dd>
-</dd><dt><code>hrslice</code></dt>
-<dd>
-</dd><dt><code>vuslice</code></dt>
-<dd>
-</dd><dt><code>vdslice</code></dt>
-<dd>
-</dd><dt><code>hblur</code></dt>
-<dd>
-</dd><dt><code>fadegrays</code></dt>
-<dd>
-</dd><dt><code>wipetl</code></dt>
-<dd>
-</dd><dt><code>wipetr</code></dt>
-<dd>
-</dd><dt><code>wipebl</code></dt>
-<dd>
-</dd><dt><code>wipebr</code></dt>
-<dd>
-</dd><dt><code>squeezeh</code></dt>
-<dd>
-</dd><dt><code>squeezev</code></dt>
-<dd></dd></dl>
+<dt><code>fade</code></dt>
+<dt><code>wipeleft</code></dt>
+<dt><code>wiperight</code></dt>
+<dt><code>wipeup</code></dt>
+<dt><code>wipedown</code></dt>
+<dt><code>slideleft</code></dt>
+<dt><code>slideright</code></dt>
+<dt><code>slideup</code></dt>
+<dt><code>slidedown</code></dt>
+<dt><code>circlecrop</code></dt>
+<dt><code>rectcrop</code></dt>
+<dt><code>distance</code></dt>
+<dt><code>fadeblack</code></dt>
+<dt><code>fadewhite</code></dt>
+<dt><code>radial</code></dt>
+<dt><code>smoothleft</code></dt>
+<dt><code>smoothright</code></dt>
+<dt><code>smoothup</code></dt>
+<dt><code>smoothdown</code></dt>
+<dt><code>circleopen</code></dt>
+<dt><code>circleclose</code></dt>
+<dt><code>vertopen</code></dt>
+<dt><code>vertclose</code></dt>
+<dt><code>horzopen</code></dt>
+<dt><code>horzclose</code></dt>
+<dt><code>dissolve</code></dt>
+<dt><code>pixelize</code></dt>
+<dt><code>diagtl</code></dt>
+<dt><code>diagtr</code></dt>
+<dt><code>diagbl</code></dt>
+<dt><code>diagbr</code></dt>
+<dt><code>hlslice</code></dt>
+<dt><code>hrslice</code></dt>
+<dt><code>vuslice</code></dt>
+<dt><code>vdslice</code></dt>
+<dt><code>hblur</code></dt>
+<dt><code>fadegrays</code></dt>
+<dt><code>wipetl</code></dt>
+<dt><code>wipetr</code></dt>
+<dt><code>wipebl</code></dt>
+<dt><code>wipebr</code></dt>
+<dt><code>squeezeh</code></dt>
+<dt><code>squeezev</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default transition effect is fade.</dd></dl>
 <dt><code>duration</code></dt>
 <dd> Set cross fade duration in seconds. Default duration is 1 second.</dd>
@@ -14046,12 +13378,10 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><code>X</code></dt>
-<dd>
-</dd><dt><code>Y</code></dt>
+<dt><code>Y</code></dt>
 <dd> The coordinates of the current sample.</dd>
 <dt><code>W</code></dt>
-<dd>
-</dd><dt><code>H</code></dt>
+<dt><code>H</code></dt>
 <dd> The width and height of the image.</dd>
 <dt><code>P</code></dt>
 <dd> Progress of transition effect.</dd>
@@ -14062,20 +13392,14 @@ metadata:<br/>
 <dt><code>B</code></dt>
 <dd> Return value of second input at current location and plane.</dd>
 <dt><code>a0(x, y)</code></dt>
-<dd>
-</dd><dt><code>a1(x, y)</code></dt>
-<dd>
-</dd><dt><code>a2(x, y)</code></dt>
-<dd>
-</dd><dt><code>a3(x, y)</code></dt>
+<dt><code>a1(x, y)</code></dt>
+<dt><code>a2(x, y)</code></dt>
+<dt><code>a3(x, y)</code></dt>
 <dd> Return the value of the pixel at location (<i>x</i>,<i>y</i>) of the first/second/third/fourth component of first input.</dd>
 <dt><code>b0(x, y)</code></dt>
-<dd>
-</dd><dt><code>b1(x, y)</code></dt>
-<dd>
-</dd><dt><code>b2(x, y)</code></dt>
-<dd>
-</dd><dt><code>b3(x, y)</code></dt>
+<dt><code>b1(x, y)</code></dt>
+<dt><code>b2(x, y)</code></dt>
+<dt><code>b3(x, y)</code></dt>
 <dd> Return the value of the pixel at location (<i>x</i>,<i>y</i>) of the first/second/third/fourth component of second input.</dd></dl>
 </dl>
 <dl>
@@ -14178,8 +13502,7 @@ metadata:<br/>
 <dd> Like <tt>&quot;send_field&quot;</tt>, but it skips the spatial interlacing check.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default value is <tt>&quot;send_frame&quot;</tt>.</dd></dl>
 <dt><code>parity</code></dt>
 <dd> The picture field parity assumed for the input interlaced video. It accepts one of the following values:</dd>
@@ -14193,8 +13516,7 @@ metadata:<br/>
 <dd> Enable automatic detection of field parity.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default value is <tt>&quot;auto&quot;</tt>. If the interlacing is unknown or the decoder does not export this information, top field first will be assumed.</dd></dl>
 <dt><code>deint</code></dt>
 <dd> Specify which frames to deinterlace. Accepts one of the following values:</dd>
@@ -14206,8 +13528,7 @@ metadata:<br/>
 <dd> Only deinterlace frames marked as interlaced.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default value is <tt>&quot;all&quot;</tt>.</dd></dl>
 </dl>
 <h3>yadif_cuda</h3>
@@ -14228,8 +13549,7 @@ metadata:<br/>
 <dd> Like <tt>&quot;send_field&quot;</tt>, but it skips the spatial interlacing check.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default value is <tt>&quot;send_frame&quot;</tt>.</dd></dl>
 <dt><code>parity</code></dt>
 <dd> The picture field parity assumed for the input interlaced video. It accepts one of the following values:</dd>
@@ -14243,8 +13563,7 @@ metadata:<br/>
 <dd> Enable automatic detection of field parity.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default value is <tt>&quot;auto&quot;</tt>. If the interlacing is unknown or the decoder does not export this information, top field first will be assumed.</dd></dl>
 <dt><code>deint</code></dt>
 <dd> Specify which frames to deinterlace. Accepts one of the following values:</dd>
@@ -14256,8 +13575,7 @@ metadata:<br/>
 <dd> Only deinterlace frames marked as interlaced.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default value is <tt>&quot;all&quot;</tt>.</dd></dl>
 </dl>
 <h3>yaepblur</h3>
@@ -14279,8 +13597,7 @@ metadata:<br/>
 <dt><code>zoom, z</code></dt>
 <dd> Set the zoom expression. Range is 1-10. Default is 1.</dd>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> Set the x and y expression. Default is 0.</dd>
 <dt><code>d</code></dt>
 <dd> Set the duration expression in number of frames. This sets for how many number of frames effect will last for single input image. Default is 90.</dd>
@@ -14307,12 +13624,10 @@ metadata:<br/>
 <dt><code>out_time, time, ot</code></dt>
 <dd> The output timestamp expressed in seconds.</dd>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> Last calculated &#8216;x&#8217; and &#8216;y&#8217; position from &#8216;x&#8217; and &#8216;y&#8217; expression for current input frame.</dd>
 <dt><code>px</code></dt>
-<dd>
-</dd><dt><code>py</code></dt>
+<dt><code>py</code></dt>
 <dd> &#8216;x&#8217; and &#8216;y&#8217; of last output frame of previous input frame or 0 when there was not yet such frame (first input frame).</dd>
 <dt><code>zoom</code></dt>
 <dd> Last calculated zoom from &#8216;z&#8217; expression for current input frame.</dd>
@@ -14359,8 +13674,7 @@ metadata:<br/>
 <p> The filter accepts the following options.</p>
 <dl>
 <dt><code>width, w</code></dt>
-<dd>
-</dd><dt><code>height, h</code></dt>
+<dt><code>height, h</code></dt>
 <dd> Set the output video dimension expression. Default value is the input dimension. </dd>
 <p> If the <i>width</i> or <i>w</i> value is 0, the input width is used for the output. If the <i>height</i> or <i>h</i> value is 0, the input height is used for the output. </p>
 <p> If one and only one of the values is -n with n &gt;= 1, the zscale filter will use a value that maintains the aspect ratio of the input image, calculated from the other specified dimension. After that it will, however, make sure that the calculated dimension is divisible by n and adjust the value if necessary. </p>
@@ -14374,17 +13688,13 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>none</i></dt>
-<dd>
-</dd><dt><i>ordered</i></dt>
-<dd>
-</dd><dt><i>random</i></dt>
-<dd>
-</dd><dt><i>error_diffusion</i></dt>
-<dd></dd></dl>
+<dt><i>ordered</i></dt>
+<dt><i>random</i></dt>
+<dt><i>error_diffusion</i></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is none.</dd></dl>
 <dt><code>filter, f</code></dt>
 <dd> Set the resize filter type. </dd>
@@ -14392,21 +13702,15 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>point</i></dt>
-<dd>
-</dd><dt><i>bilinear</i></dt>
-<dd>
-</dd><dt><i>bicubic</i></dt>
-<dd>
-</dd><dt><i>spline16</i></dt>
-<dd>
-</dd><dt><i>spline36</i></dt>
-<dd>
-</dd><dt><i>lanczos</i></dt>
-<dd></dd></dl>
+<dt><i>bilinear</i></dt>
+<dt><i>bicubic</i></dt>
+<dt><i>spline16</i></dt>
+<dt><i>spline36</i></dt>
+<dt><i>lanczos</i></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is bilinear.</dd></dl>
 <dt><code>range, r</code></dt>
 <dd> Set the color range. </dd>
@@ -14414,15 +13718,12 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>input</i></dt>
-<dd>
-</dd><dt><i>limited</i></dt>
-<dd>
-</dd><dt><i>full</i></dt>
-<dd></dd></dl>
+<dt><i>limited</i></dt>
+<dt><i>full</i></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is same as input.</dd></dl>
 <dt><code>primaries, p</code></dt>
 <dd> Set the color primaries. </dd>
@@ -14430,21 +13731,15 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>input</i></dt>
-<dd>
-</dd><dt><i>709</i></dt>
-<dd>
-</dd><dt><i>unspecified</i></dt>
-<dd>
-</dd><dt><i>170m</i></dt>
-<dd>
-</dd><dt><i>240m</i></dt>
-<dd>
-</dd><dt><i>2020</i></dt>
-<dd></dd></dl>
+<dt><i>709</i></dt>
+<dt><i>unspecified</i></dt>
+<dt><i>170m</i></dt>
+<dt><i>240m</i></dt>
+<dt><i>2020</i></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is same as input.</dd></dl>
 <dt><code>transfer, t</code></dt>
 <dd> Set the transfer characteristics. </dd>
@@ -14452,29 +13747,19 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>input</i></dt>
-<dd>
-</dd><dt><i>709</i></dt>
-<dd>
-</dd><dt><i>unspecified</i></dt>
-<dd>
-</dd><dt><i>601</i></dt>
-<dd>
-</dd><dt><i>linear</i></dt>
-<dd>
-</dd><dt><i>2020_10</i></dt>
-<dd>
-</dd><dt><i>2020_12</i></dt>
-<dd>
-</dd><dt><i>smpte2084</i></dt>
-<dd>
-</dd><dt><i>iec61966-2-1</i></dt>
-<dd>
-</dd><dt><i>arib-std-b67</i></dt>
-<dd></dd></dl>
+<dt><i>709</i></dt>
+<dt><i>unspecified</i></dt>
+<dt><i>601</i></dt>
+<dt><i>linear</i></dt>
+<dt><i>2020_10</i></dt>
+<dt><i>2020_12</i></dt>
+<dt><i>smpte2084</i></dt>
+<dt><i>iec61966-2-1</i></dt>
+<dt><i>arib-std-b67</i></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is same as input.</dd></dl>
 <dt><code>matrix, m</code></dt>
 <dd> Set the colorspace matrix. </dd>
@@ -14482,23 +13767,16 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>input</i></dt>
-<dd>
-</dd><dt><i>709</i></dt>
-<dd>
-</dd><dt><i>unspecified</i></dt>
-<dd>
-</dd><dt><i>470bg</i></dt>
-<dd>
-</dd><dt><i>170m</i></dt>
-<dd>
-</dd><dt><i>2020_ncl</i></dt>
-<dd>
-</dd><dt><i>2020_cl</i></dt>
-<dd></dd></dl>
+<dt><i>709</i></dt>
+<dt><i>unspecified</i></dt>
+<dt><i>470bg</i></dt>
+<dt><i>170m</i></dt>
+<dt><i>2020_ncl</i></dt>
+<dt><i>2020_cl</i></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is same as input.</dd></dl>
 <dt><code>rangein, rin</code></dt>
 <dd> Set the input color range. </dd>
@@ -14506,15 +13784,12 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>input</i></dt>
-<dd>
-</dd><dt><i>limited</i></dt>
-<dd>
-</dd><dt><i>full</i></dt>
-<dd></dd></dl>
+<dt><i>limited</i></dt>
+<dt><i>full</i></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is same as input.</dd></dl>
 <dt><code>primariesin, pin</code></dt>
 <dd> Set the input color primaries. </dd>
@@ -14522,21 +13797,15 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>input</i></dt>
-<dd>
-</dd><dt><i>709</i></dt>
-<dd>
-</dd><dt><i>unspecified</i></dt>
-<dd>
-</dd><dt><i>170m</i></dt>
-<dd>
-</dd><dt><i>240m</i></dt>
-<dd>
-</dd><dt><i>2020</i></dt>
-<dd></dd></dl>
+<dt><i>709</i></dt>
+<dt><i>unspecified</i></dt>
+<dt><i>170m</i></dt>
+<dt><i>240m</i></dt>
+<dt><i>2020</i></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is same as input.</dd></dl>
 <dt><code>transferin, tin</code></dt>
 <dd> Set the input transfer characteristics. </dd>
@@ -14544,23 +13813,16 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>input</i></dt>
-<dd>
-</dd><dt><i>709</i></dt>
-<dd>
-</dd><dt><i>unspecified</i></dt>
-<dd>
-</dd><dt><i>601</i></dt>
-<dd>
-</dd><dt><i>linear</i></dt>
-<dd>
-</dd><dt><i>2020_10</i></dt>
-<dd>
-</dd><dt><i>2020_12</i></dt>
-<dd></dd></dl>
+<dt><i>709</i></dt>
+<dt><i>unspecified</i></dt>
+<dt><i>601</i></dt>
+<dt><i>linear</i></dt>
+<dt><i>2020_10</i></dt>
+<dt><i>2020_12</i></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is same as input.</dd></dl>
 <dt><code>matrixin, min</code></dt>
 <dd> Set the input colorspace matrix. </dd>
@@ -14568,19 +13830,13 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>input</i></dt>
-<dd>
-</dd><dt><i>709</i></dt>
-<dd>
-</dd><dt><i>unspecified</i></dt>
-<dd>
-</dd><dt><i>470bg</i></dt>
-<dd>
-</dd><dt><i>170m</i></dt>
-<dd>
-</dd><dt><i>2020_ncl</i></dt>
-<dd>
-</dd><dt><i>2020_cl</i></dt>
-<dd></dd></dl>
+<dt><i>709</i></dt>
+<dt><i>unspecified</i></dt>
+<dt><i>470bg</i></dt>
+<dt><i>170m</i></dt>
+<dt><i>2020_ncl</i></dt>
+<dt><i>2020_cl</i></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -14590,19 +13846,13 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>input</i></dt>
-<dd>
-</dd><dt><i>left</i></dt>
-<dd>
-</dd><dt><i>center</i></dt>
-<dd>
-</dd><dt><i>topleft</i></dt>
-<dd>
-</dd><dt><i>top</i></dt>
-<dd>
-</dd><dt><i>bottomleft</i></dt>
-<dd>
-</dd><dt><i>bottom</i></dt>
-<dd></dd></dl>
+<dt><i>left</i></dt>
+<dt><i>center</i></dt>
+<dt><i>topleft</i></dt>
+<dt><i>top</i></dt>
+<dt><i>bottomleft</i></dt>
+<dt><i>bottom</i></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -14612,19 +13862,13 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>input</i></dt>
-<dd>
-</dd><dt><i>left</i></dt>
-<dd>
-</dd><dt><i>center</i></dt>
-<dd>
-</dd><dt><i>topleft</i></dt>
-<dd>
-</dd><dt><i>top</i></dt>
-<dd>
-</dd><dt><i>bottomleft</i></dt>
-<dd>
-</dd><dt><i>bottom</i></dt>
-<dd></dd></dl>
+<dt><i>left</i></dt>
+<dt><i>center</i></dt>
+<dt><i>topleft</i></dt>
+<dt><i>top</i></dt>
+<dt><i>bottomleft</i></dt>
+<dt><i>bottom</i></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -14637,20 +13881,16 @@ metadata:<br/>
 <p> The values of the <code>w</code> and <code>h</code> options are expressions containing the following constants:</p>
 <dl>
 <dt><i>in_w</i></dt>
-<dd>
-</dd><dt><i>in_h</i></dt>
+<dt><i>in_h</i></dt>
 <dd> The input width and height</dd>
 <dt><i>iw</i></dt>
-<dd>
-</dd><dt><i>ih</i></dt>
+<dt><i>ih</i></dt>
 <dd> These are the same as <i>in_w</i> and <i>in_h</i>.</dd>
 <dt><i>out_w</i></dt>
-<dd>
-</dd><dt><i>out_h</i></dt>
+<dt><i>out_h</i></dt>
 <dd> The output (scaled) width and height</dd>
 <dt><i>ow</i></dt>
-<dd>
-</dd><dt><i>oh</i></dt>
+<dt><i>oh</i></dt>
 <dd> These are the same as <i>out_w</i> and <i>out_h</i></dd>
 <dt><i>a</i></dt>
 <dd> The same as <i>iw</i> / <i>ih</i></dd>
@@ -14659,19 +13899,16 @@ metadata:<br/>
 <dt><i>dar</i></dt>
 <dd> The input display aspect ratio. Calculated from <tt>&quot;(iw / ih) * sar&quot;</tt>.</dd>
 <dt><i>hsub</i></dt>
-<dd>
-</dd><dt><i>vsub</i></dt>
+<dt><i>vsub</i></dt>
 <dd> horizontal and vertical input chroma subsample values. For example for the pixel format &#8220;yuv422p&#8221; <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd>
 <dt><i>ohsub</i></dt>
-<dd>
-</dd><dt><i>ovsub</i></dt>
+<dt><i>ovsub</i></dt>
 <dd> horizontal and vertical output chroma subsample values. For example for the pixel format &#8220;yuv422p&#8221; <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd></dl>
 <p> <i>Commands</i> </p>
 <p> This filter supports the following commands:</p>
 <dl>
 <dt><code>width, w</code></dt>
-<dd>
-</dd><dt><code>height, h</code></dt>
+<dt><code>height, h</code></dt>
 <dd> Set the output video dimension expression. The command accepts the same syntax of the corresponding option. </dd>
 <p> If the specified expression is not valid, it is kept at its current value.</dl>
 <h2>OPENCL VIDEO FILTERS</h2>
@@ -14715,24 +13952,17 @@ metadata:<br/>
 <p> It accepts the following parameters:</p>
 <dl>
 <dt><code>luma_radius, lr</code></dt>
-<dd>
-</dd><dt><code>luma_power, lp</code></dt>
-<dd>
-</dd><dt><code>chroma_radius, cr</code></dt>
-<dd>
-</dd><dt><code>chroma_power, cp</code></dt>
-<dd>
-</dd><dt><code>alpha_radius, ar</code></dt>
-<dd>
-</dd><dt><code>alpha_power, ap</code></dt>
-<dd></dd></dl>
+<dt><code>luma_power, lp</code></dt>
+<dt><code>chroma_radius, cr</code></dt>
+<dt><code>chroma_power, cp</code></dt>
+<dt><code>alpha_radius, ar</code></dt>
+<dt><code>alpha_power, ap</code></dt>
+</dl>
 <p> A description of the accepted options follows.</p>
 <dl>
 <dt><code>luma_radius, lr</code></dt>
-<dd>
-</dd><dt><code>chroma_radius, cr</code></dt>
-<dd>
-</dd><dt><code>alpha_radius, ar</code></dt>
+<dt><code>chroma_radius, cr</code></dt>
+<dt><code>alpha_radius, ar</code></dt>
 <dd> Set an expression for the box radius in pixels used for blurring the corresponding input plane. </dd>
 <p> The radius value must be a non-negative number, and must not be greater than the value of the expression <tt>&quot;min(w,h)/2&quot;</tt> for the luma and alpha planes, and of <tt>&quot;min(cw,ch)/2&quot;</tt> for the chroma planes. </p>
 <p> Default value for <code>luma_radius</code> is &#8220;2&#8221;. If not specified, <code>chroma_radius</code> and <code>alpha_radius</code> default to the corresponding value set for <code>luma_radius</code>. </p>
@@ -14740,25 +13970,20 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><code>w</code></dt>
-<dd>
-</dd><dt><code>h</code></dt>
+<dt><code>h</code></dt>
 <dd> The input width and height in pixels.</dd>
 <dt><code>cw</code></dt>
-<dd>
-</dd><dt><code>ch</code></dt>
+<dt><code>ch</code></dt>
 <dd> The input chroma image width and height in pixels.</dd>
 <dt><code>hsub</code></dt>
-<dd>
-</dd><dt><code>vsub</code></dt>
+<dt><code>vsub</code></dt>
 <dd> The horizontal and vertical chroma subsample values. For example, for the pixel format &#8220;yuv422p&#8221;, <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd></dl>
 </dl>
 <dl>
 </dl>
 <dt><code>luma_power, lp</code></dt>
-<dd>
-</dd><dt><code>chroma_power, cp</code></dt>
-<dd>
-</dd><dt><code>alpha_power, ap</code></dt>
+<dt><code>chroma_power, cp</code></dt>
+<dt><code>alpha_power, ap</code></dt>
 <dd> Specify how many times the boxblur filter is applied to the corresponding plane. </dd>
 <p> Default value for <code>luma_power</code> is 2. If not specified, <code>chroma_power</code> and <code>alpha_power</code> default to the corresponding value set for <code>luma_power</code>. </p>
 <p> A value of 0 will disable the effect.</dl>
@@ -14806,28 +14031,19 @@ metadata:<br/>
 <p> The filter accepts the following options:</p>
 <dl>
 <dt><code>0m</code></dt>
-<dd>
-</dd><dt><code>1m</code></dt>
-<dd>
-</dd><dt><code>2m</code></dt>
-<dd>
-</dd><dt><code>3m</code></dt>
+<dt><code>1m</code></dt>
+<dt><code>2m</code></dt>
+<dt><code>3m</code></dt>
 <dd> Set matrix for each plane. Matrix is sequence of 9, 25 or 49 signed numbers. Default value for each plane is <tt>&quot;0 0 0 0 1 0 0 0 0&quot;</tt>.</dd>
 <dt><code>0rdiv</code></dt>
-<dd>
-</dd><dt><code>1rdiv</code></dt>
-<dd>
-</dd><dt><code>2rdiv</code></dt>
-<dd>
-</dd><dt><code>3rdiv</code></dt>
+<dt><code>1rdiv</code></dt>
+<dt><code>2rdiv</code></dt>
+<dt><code>3rdiv</code></dt>
 <dd> Set multiplier for calculated value for each plane. If unset or 0, it will be sum of all matrix elements. The option value must be a float number greater or equal to <tt>0.0</tt>. Default value is <tt>1.0</tt>.</dd>
 <dt><code>0bias</code></dt>
-<dd>
-</dd><dt><code>1bias</code></dt>
-<dd>
-</dd><dt><code>2bias</code></dt>
-<dd>
-</dd><dt><code>3bias</code></dt>
+<dt><code>1bias</code></dt>
+<dt><code>2bias</code></dt>
+<dt><code>3bias</code></dt>
 <dd> Set bias for each plane. This value is added to the result of the multiplication. Useful for making the overall image brighter or darker. The option value must be a float number greater or equal to <tt>0.0</tt>. Default value is <tt>0.0</tt>.</dd></dl>
 <p> <i>Examples</i></p>
 <dl>
@@ -14868,12 +14084,9 @@ metadata:<br/>
 <p> It accepts the following options:</p>
 <dl>
 <dt><code>threshold0</code></dt>
-<dd>
-</dd><dt><code>threshold1</code></dt>
-<dd>
-</dd><dt><code>threshold2</code></dt>
-<dd>
-</dd><dt><code>threshold3</code></dt>
+<dt><code>threshold1</code></dt>
+<dt><code>threshold2</code></dt>
+<dt><code>threshold3</code></dt>
 <dd> Limit the maximum change for each plane. Range is <tt>&quot;[0, 65535]&quot;</tt> and default value is <tt>65535</tt>. If <tt>0</tt>, plane will remain unchanged.</dd>
 <dt><code>coordinates</code></dt>
 <dd> Flag which specifies the pixel to refer to. Range is <tt>&quot;[0, 255]&quot;</tt> and default value is <tt>255</tt>, i.e. all eight pixels are used. </dd>
@@ -14940,12 +14153,9 @@ metadata:<br/>
 <p> It accepts the following options:</p>
 <dl>
 <dt><code>threshold0</code></dt>
-<dd>
-</dd><dt><code>threshold1</code></dt>
-<dd>
-</dd><dt><code>threshold2</code></dt>
-<dd>
-</dd><dt><code>threshold3</code></dt>
+<dt><code>threshold1</code></dt>
+<dt><code>threshold2</code></dt>
+<dt><code>threshold3</code></dt>
 <dd> Limit the maximum change for each plane. Range is <tt>&quot;[0, 65535]&quot;</tt> and default value is <tt>65535</tt>. If <tt>0</tt>, plane will remain unchanged.</dd>
 <dt><code>coordinates</code></dt>
 <dd> Flag which specifies the pixel to refer to. Range is <tt>&quot;[0, 255]&quot;</tt> and default value is <tt>255</tt>, i.e. all eight pixels are used. </dd>
@@ -14989,14 +14199,12 @@ metadata:<br/>
 <p> It accepts the following options:</p>
 <dl>
 <dt><code>width, w</code></dt>
-<dd>
-</dd><dt><code>height, h</code></dt>
+<dt><code>height, h</code></dt>
 <dd> Specify an expression for the size of the output image with the paddings added. If the value for <i>width</i> or <i>height</i> is 0, the corresponding input size is used for the output. </dd>
 <p> The <i>width</i> expression can reference the value set by the <i>height</i> expression, and vice versa. </p>
 <p> The default value of <i>width</i> and <i>height</i> is 0.</p>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> Specify the offsets to place the input image at within the padded area, with respect to the top/left border of the output image. </dd>
 <p> The <i>x</i> expression can reference the value set by the <i>y</i> expression, and vice versa. </p>
 <p> The default value of <i>x</i> and <i>y</i> is 0. </p>
@@ -15008,24 +14216,19 @@ metadata:<br/>
 <p> The value for the <i>width</i>, <i>height</i>, <i>x</i>, and <i>y</i> options are expressions containing the following constants:</p>
 <dl>
 <dt><code>in_w</code></dt>
-<dd>
-</dd><dt><code>in_h</code></dt>
+<dt><code>in_h</code></dt>
 <dd> The input video width and height.</dd>
 <dt><code>iw</code></dt>
-<dd>
-</dd><dt><code>ih</code></dt>
+<dt><code>ih</code></dt>
 <dd> These are the same as <i>in_w</i> and <i>in_h</i>.</dd>
 <dt><code>out_w</code></dt>
-<dd>
-</dd><dt><code>out_h</code></dt>
+<dt><code>out_h</code></dt>
 <dd> The output width and height (the size of the padded area), as specified by the <i>width</i> and <i>height</i> expressions.</dd>
 <dt><code>ow</code></dt>
-<dd>
-</dd><dt><code>oh</code></dt>
+<dt><code>oh</code></dt>
 <dd> These are the same as <i>out_w</i> and <i>out_h</i>.</dd>
 <dt><code>x</code></dt>
-<dd>
-</dd><dt><code>y</code></dt>
+<dt><code>y</code></dt>
 <dd> The x and y offsets as specified by the <i>x</i> and <i>y</i> expressions, or NAN if not yet specified.</dd>
 <dt><code>a</code></dt>
 <dd> same as <i>iw</i> / <i>ih</i></dd>
@@ -15187,9 +14390,8 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>p010</i></dt>
-<dd>
-</dd><dt><i>nv12</i></dt>
-<dd></dd></dl>
+<dt><i>nv12</i></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -15199,13 +14401,11 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>tv/mpeg</i></dt>
-<dd>
-</dd><dt><i>pc/jpeg</i></dt>
-<dd></dd></dl>
+<dt><i>pc/jpeg</i></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is same as input.</dd></dl>
 <dt><code>primaries, p</code></dt>
 <dd> Set the output color primaries. </dd>
@@ -15213,13 +14413,11 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>bt709</i></dt>
-<dd>
-</dd><dt><i>bt2020</i></dt>
-<dd></dd></dl>
+<dt><i>bt2020</i></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is same as input.</dd></dl>
 <dt><code>transfer, t</code></dt>
 <dd> Set the output transfer characteristics. </dd>
@@ -15227,13 +14425,11 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>bt709</i></dt>
-<dd>
-</dd><dt><i>bt2020</i></dt>
-<dd></dd></dl>
+<dt><i>bt2020</i></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is bt709.</dd></dl>
 <dt><code>matrix, m</code></dt>
 <dd> Set the output colorspace matrix. </dd>
@@ -15241,13 +14437,11 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>bt709</i></dt>
-<dd>
-</dd><dt><i>bt2020</i></dt>
-<dd></dd></dl>
+<dt><i>bt2020</i></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is same as input.</dd></dl>
 </dl>
 <p> <i>Example</i></p>
@@ -15301,22 +14495,14 @@ metadata:<br/>
 <dt><code>custom</code></dt>
 <dd> Select custom transition effect, the actual transition description will be picked from source and kernel options.</dd>
 <dt><code>fade</code></dt>
-<dd>
-</dd><dt><code>wipeleft</code></dt>
-<dd>
-</dd><dt><code>wiperight</code></dt>
-<dd>
-</dd><dt><code>wipeup</code></dt>
-<dd>
-</dd><dt><code>wipedown</code></dt>
-<dd>
-</dd><dt><code>slideleft</code></dt>
-<dd>
-</dd><dt><code>slideright</code></dt>
-<dd>
-</dd><dt><code>slideup</code></dt>
-<dd>
-</dd><dt><code>slidedown</code></dt>
+<dt><code>wipeleft</code></dt>
+<dt><code>wiperight</code></dt>
+<dt><code>wipeup</code></dt>
+<dt><code>wipedown</code></dt>
+<dt><code>slideleft</code></dt>
+<dt><code>slideright</code></dt>
+<dt><code>slideup</code></dt>
+<dt><code>slidedown</code></dt>
 <dd> Default transition is fade.</dd></dl>
 </dl>
 <dl>
@@ -15378,13 +14564,11 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><i>p010</i></dt>
-<dd>
-</dd><dt><i>nv12</i></dt>
-<dd></dd></dl>
+<dt><i>nv12</i></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is nv12.</dd></dl>
 <dt><code>primaries, p</code></dt>
 <dd> Set the output color primaries. </dd>
@@ -15563,8 +14747,7 @@ metadata:<br/>
 <dd> Set period mode.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <i>mincol</i>.</dd></dl>
 <dt><code>bailout</code></dt>
 <dd> Set the bailout value. Default value is 10.0.</dd>
@@ -15580,8 +14763,7 @@ metadata:<br/>
 <dd> set normalized iteration count mode.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <i>normalized_iteration_count</i>.</dd></dl>
 <dt><code>rate, r</code></dt>
 <dd> Set frame rate, expressed as number of frames per second. Default value is &#8220;25&#8221;.</dd>
@@ -15608,33 +14790,21 @@ metadata:<br/>
 <dl>
 <dl>
 <dt><code>dc_luma</code></dt>
-<dd>
-</dd><dt><code>dc_chroma</code></dt>
-<dd>
-</dd><dt><code>freq_luma</code></dt>
-<dd>
-</dd><dt><code>freq_chroma</code></dt>
-<dd>
-</dd><dt><code>amp_luma</code></dt>
-<dd>
-</dd><dt><code>amp_chroma</code></dt>
-<dd>
-</dd><dt><code>cbp</code></dt>
-<dd>
-</dd><dt><code>mv</code></dt>
-<dd>
-</dd><dt><code>ring1</code></dt>
-<dd>
-</dd><dt><code>ring2</code></dt>
-<dd>
-</dd><dt><code>all</code></dt>
-<dd>
-</dd><dt><code>max_frames, m</code></dt>
+<dt><code>dc_chroma</code></dt>
+<dt><code>freq_luma</code></dt>
+<dt><code>freq_chroma</code></dt>
+<dt><code>amp_luma</code></dt>
+<dt><code>amp_chroma</code></dt>
+<dt><code>cbp</code></dt>
+<dt><code>mv</code></dt>
+<dt><code>ring1</code></dt>
+<dt><code>ring2</code></dt>
+<dt><code>all</code></dt>
+<dt><code>max_frames, m</code></dt>
 <dd> Set the maximum number of frames generated for each test, default value is 30.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is &#8220;all&#8221;, which will cycle through the list of all tests.</dd></dl>
 </dl>
 <p> Some examples: </p>
@@ -15876,8 +15046,7 @@ metadata:<br/>
 <dd> Use separate histogram for each channel.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;single&quot;</tt>.</dd></dl>
 <dt><code>rate, r</code></dt>
 <dd> Set frame rate, expressed as number of frames per second. Default value is &#8220;25&#8221;.</dd>
@@ -15900,8 +15069,7 @@ metadata:<br/>
 <dd> reverse logarithmic</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;log&quot;</tt>.</dd></dl>
 <dt><code>ascale</code></dt>
 <dd> Set amplitude scale. </dd>
@@ -15914,8 +15082,7 @@ metadata:<br/>
 <dd> linear</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;log&quot;</tt>.</dd></dl>
 <dt><code>acount</code></dt>
 <dd> Set how much frames to accumulate in histogram. Default is 1. Setting this to -1 accumulates all frames.</dd>
@@ -15932,8 +15099,7 @@ metadata:<br/>
 <dd> scroll from top to bottom.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;replace&quot;</tt>.</dd></dl>
 </dl>
 <h3>aphasemeter</h3>
@@ -15946,10 +15112,8 @@ metadata:<br/>
 <dt><code>size, s</code></dt>
 <dd> Set the video size for the output. For the syntax of this option, check the <code>&#8220;Video size&#8221; section in the ffmpeg-utils manual</code>. Default value is <tt>&quot;800x400&quot;</tt>.</dd>
 <dt><code>rc</code></dt>
-<dd>
-</dd><dt><code>gc</code></dt>
-<dd>
-</dd><dt><code>bc</code></dt>
+<dt><code>gc</code></dt>
+<dt><code>bc</code></dt>
 <dd> Specify the red, green, blue contrast. Default values are <tt>2</tt>, <tt>7</tt> and <tt>1</tt>. Allowed range is <tt>&quot;[0, 255]&quot;</tt>.</dd>
 <dt><code>mpc</code></dt>
 <dd> Set color which will be used for drawing median phase. If color is <tt>&quot;none&quot;</tt> which is default, no median phase value will be drawn.</dd>
@@ -15993,28 +15157,21 @@ metadata:<br/>
 <dd> Shape resembling half of circle.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>lissajous</code>.</dd></dl>
 <dt><code>size, s</code></dt>
 <dd> Set the video size for the output. For the syntax of this option, check the <code>&#8220;Video size&#8221; section in the ffmpeg-utils manual</code>. Default value is <tt>&quot;400x400&quot;</tt>.</dd>
 <dt><code>rate, r</code></dt>
 <dd> Set the output frame rate. Default value is <tt>25</tt>.</dd>
 <dt><code>rc</code></dt>
-<dd>
-</dd><dt><code>gc</code></dt>
-<dd>
-</dd><dt><code>bc</code></dt>
-<dd>
-</dd><dt><code>ac</code></dt>
+<dt><code>gc</code></dt>
+<dt><code>bc</code></dt>
+<dt><code>ac</code></dt>
 <dd> Specify the red, green, blue and alpha contrast. Default values are <tt>40</tt>, <tt>160</tt>, <tt>80</tt> and <tt>255</tt>. Allowed range is <tt>&quot;[0, 255]&quot;</tt>.</dd>
 <dt><code>rf</code></dt>
-<dd>
-</dd><dt><code>gf</code></dt>
-<dd>
-</dd><dt><code>bf</code></dt>
-<dd>
-</dd><dt><code>af</code></dt>
+<dt><code>gf</code></dt>
+<dt><code>bf</code></dt>
+<dt><code>af</code></dt>
 <dd> Specify the red, green, blue and alpha fade. Default values are <tt>15</tt>, <tt>10</tt>, <tt>5</tt> and <tt>5</tt>. Allowed range is <tt>&quot;[0, 255]&quot;</tt>.</dd>
 <dt><code>zoom</code></dt>
 <dd> Set the zoom factor. Default value is <tt>1</tt>. Allowed range is <tt>&quot;[0, 10]&quot;</tt>. Values lower than <i>1</i> will auto adjust zoom factor to maximal possible value.</dd>
@@ -16029,8 +15186,7 @@ metadata:<br/>
 <dd> Draw line between previous and current sample.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>dot</code>.</dd></dl>
 <dt><code>scale</code></dt>
 <dd> Specify amplitude scale of audio samples. </dd>
@@ -16166,8 +15322,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> verbose logging level</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> By default, the logging level is set to <i>info</i>. If the <code>video</code> or the <code>metadata</code> options are set, it switches to <i>verbose</i>.</dd></dl>
 <dt><code>peak</code></dt>
 <dd> Set peak mode(s). </dd>
@@ -16398,19 +15553,13 @@ amovie = part2.mp4[a2];<br/>
 <dl>
 <dl>
 <dt><code>I</code></dt>
-<dd>
-</dd><dt><code>P</code></dt>
-<dd>
-</dd><dt><code>B</code></dt>
-<dd>
-</dd><dt><code>S</code></dt>
-<dd>
-</dd><dt><code>SI</code></dt>
-<dd>
-</dd><dt><code>SP</code></dt>
-<dd>
-</dd><dt><code>BI</code></dt>
-<dd></dd></dl>
+<dt><code>P</code></dt>
+<dt><code>B</code></dt>
+<dt><code>S</code></dt>
+<dt><code>SI</code></dt>
+<dt><code>SP</code></dt>
+<dt><code>BI</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -16774,8 +15923,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> the value of <i>timeclamp</i> option</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> and functions:</p>
 </dd><dl>
 <dt><code>a_weighting(f)</code></dt>
@@ -16786,8 +15934,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> C-weighting of equal loudness.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>16</tt>.</dd></dl>
 <dt><code>bar_v, volume2</code></dt>
 <dd> Specify the bargraph volume expression. It can contain variables:</dd>
@@ -16801,8 +15948,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> the value of <i>timeclamp</i> option</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> and functions:</p>
 </dd><dl>
 <dt><code>a_weighting(f)</code></dt>
@@ -16813,8 +15959,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> C-weighting of equal loudness.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>&quot;sono_v&quot;</tt>.</dd></dl>
 <dt><code>sono_g, gamma</code></dt>
 <dd> Specify the sonogram gamma. Lower gamma makes the spectrum more contrast, higher gamma makes the spectrum having more range. Default value is <tt>3</tt>. Acceptable range is <tt>&quot;[1, 7]&quot;</tt>.</dd>
@@ -16842,8 +15987,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> the value of <i>timeclamp</i> option.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>&quot;384*tc/(384+tc*f)&quot;</tt>.</dd></dl>
 <dt><code>count</code></dt>
 <dd> Specify the transform count for every video frame. Default value is <tt>6</tt>. Acceptable range is <tt>&quot;[1, 30]&quot;</tt>.</dd>
@@ -16863,8 +16007,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> the value of <i>timeclamp</i> option</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> and functions:</p>
 </dd><dl>
 <dt><code>midi(f)</code></dt>
@@ -16873,8 +16016,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> red, green, and blue value of intensity x.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>&quot;st(0, (midi(f)-59.5)/12); st(1, if(between(ld(0),0,1), 0.5-0.5*cos(2*PI*ld(0)), 0)); r(1-ld(1)) + b(<a href="/docs/linux/man/1-ld/">ld</a>(1))&quot;</tt>.</dd></dl>
 <dt><code>axisfile</code></dt>
 <dd> Specify image file to draw the axis. This option override <i>fontfile</i> and <i>fontcolor</i> option.</dd>
@@ -16970,15 +16112,12 @@ amovie = part2.mp4[a2];<br/>
 <dl>
 <dl>
 <dt><code>line</code></dt>
-<dd>
-</dd><dt><code>bar</code></dt>
-<dd>
-</dd><dt><code>dot</code></dt>
-<dd></dd></dl>
+<dt><code>bar</code></dt>
+<dt><code>dot</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;bar&quot;</tt>.</dd></dl>
 <dt><code>ascale</code></dt>
 <dd> Set amplitude scale. </dd>
@@ -16995,8 +16134,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> Logarithmic scale.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;log&quot;</tt>.</dd></dl>
 <dt><code>fscale</code></dt>
 <dd> Set frequency scale. </dd>
@@ -17011,8 +16149,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> Reverse logarithmic scale.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;lin&quot;</tt>.</dd></dl>
 <dt><code>win_size</code></dt>
 <dd> Set window size. Allowed range is from 16 to 65536. </dd>
@@ -17023,49 +16160,29 @@ amovie = part2.mp4[a2];<br/>
 <dl>
 <dl>
 <dt><code>rect</code></dt>
-<dd>
-</dd><dt><code>bartlett</code></dt>
-<dd>
-</dd><dt><code>hanning</code></dt>
-<dd>
-</dd><dt><code>hamming</code></dt>
-<dd>
-</dd><dt><code>blackman</code></dt>
-<dd>
-</dd><dt><code>welch</code></dt>
-<dd>
-</dd><dt><code>flattop</code></dt>
-<dd>
-</dd><dt><code>bharris</code></dt>
-<dd>
-</dd><dt><code>bnuttall</code></dt>
-<dd>
-</dd><dt><code>bhann</code></dt>
-<dd>
-</dd><dt><code>sine</code></dt>
-<dd>
-</dd><dt><code>nuttall</code></dt>
-<dd>
-</dd><dt><code>lanczos</code></dt>
-<dd>
-</dd><dt><code>gauss</code></dt>
-<dd>
-</dd><dt><code>tukey</code></dt>
-<dd>
-</dd><dt><code>dolph</code></dt>
-<dd>
-</dd><dt><code>cauchy</code></dt>
-<dd>
-</dd><dt><code>parzen</code></dt>
-<dd>
-</dd><dt><code>poisson</code></dt>
-<dd>
-</dd><dt><code>bohman</code></dt>
-<dd></dd></dl>
+<dt><code>bartlett</code></dt>
+<dt><code>hanning</code></dt>
+<dt><code>hamming</code></dt>
+<dt><code>blackman</code></dt>
+<dt><code>welch</code></dt>
+<dt><code>flattop</code></dt>
+<dt><code>bharris</code></dt>
+<dt><code>bnuttall</code></dt>
+<dt><code>bhann</code></dt>
+<dt><code>sine</code></dt>
+<dt><code>nuttall</code></dt>
+<dt><code>lanczos</code></dt>
+<dt><code>gauss</code></dt>
+<dt><code>tukey</code></dt>
+<dt><code>dolph</code></dt>
+<dt><code>cauchy</code></dt>
+<dt><code>parzen</code></dt>
+<dt><code>poisson</code></dt>
+<dt><code>bohman</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;hanning&quot;</tt>.</dd></dl>
 <dt><code>overlap</code></dt>
 <dd> Set window overlap. In range <tt>&quot;[0, 1]&quot;</tt>. Default is <tt>1</tt>, which means optimal overlap for selected window function will be picked.</dd>
@@ -17079,13 +16196,11 @@ amovie = part2.mp4[a2];<br/>
 <dl>
 <dl>
 <dt><code>combined</code></dt>
-<dd>
-</dd><dt><code>separate</code></dt>
-<dd></dd></dl>
+<dt><code>separate</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;combined&quot;</tt>.</dd></dl>
 <dt><code>minamp</code></dt>
 <dd> Set minimum amplitude used in <tt>&quot;log&quot;</tt> amplitude scaler.</dd>
@@ -17095,15 +16210,12 @@ amovie = part2.mp4[a2];<br/>
 <dl>
 <dl>
 <dt><code>magnitude</code></dt>
-<dd>
-</dd><dt><code>phase</code></dt>
-<dd>
-</dd><dt><code>delay</code></dt>
-<dd></dd></dl>
+<dt><code>phase</code></dt>
+<dt><code>delay</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is <tt>&quot;magnitude&quot;</tt>.</dd></dl>
 </dl>
 <h3>showspatial</h3>
@@ -17120,51 +16232,30 @@ amovie = part2.mp4[a2];<br/>
 <dl>
 <dl>
 <dt><code>rect</code></dt>
-<dd>
-</dd><dt><code>bartlett</code></dt>
-<dd>
-</dd><dt><code>hann</code></dt>
-<dd>
-</dd><dt><code>hanning</code></dt>
-<dd>
-</dd><dt><code>hamming</code></dt>
-<dd>
-</dd><dt><code>blackman</code></dt>
-<dd>
-</dd><dt><code>welch</code></dt>
-<dd>
-</dd><dt><code>flattop</code></dt>
-<dd>
-</dd><dt><code>bharris</code></dt>
-<dd>
-</dd><dt><code>bnuttall</code></dt>
-<dd>
-</dd><dt><code>bhann</code></dt>
-<dd>
-</dd><dt><code>sine</code></dt>
-<dd>
-</dd><dt><code>nuttall</code></dt>
-<dd>
-</dd><dt><code>lanczos</code></dt>
-<dd>
-</dd><dt><code>gauss</code></dt>
-<dd>
-</dd><dt><code>tukey</code></dt>
-<dd>
-</dd><dt><code>dolph</code></dt>
-<dd>
-</dd><dt><code>cauchy</code></dt>
-<dd>
-</dd><dt><code>parzen</code></dt>
-<dd>
-</dd><dt><code>poisson</code></dt>
-<dd>
-</dd><dt><code>bohman</code></dt>
-<dd></dd></dl>
+<dt><code>bartlett</code></dt>
+<dt><code>hann</code></dt>
+<dt><code>hanning</code></dt>
+<dt><code>hamming</code></dt>
+<dt><code>blackman</code></dt>
+<dt><code>welch</code></dt>
+<dt><code>flattop</code></dt>
+<dt><code>bharris</code></dt>
+<dt><code>bnuttall</code></dt>
+<dt><code>bhann</code></dt>
+<dt><code>sine</code></dt>
+<dt><code>nuttall</code></dt>
+<dt><code>lanczos</code></dt>
+<dt><code>gauss</code></dt>
+<dt><code>tukey</code></dt>
+<dt><code>dolph</code></dt>
+<dt><code>cauchy</code></dt>
+<dt><code>parzen</code></dt>
+<dt><code>poisson</code></dt>
+<dt><code>bohman</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>&quot;hann&quot;</tt>.</dd></dl>
 <dt><code>overlap</code></dt>
 <dd> Set ratio of overlap window. Default value is <tt>0.5</tt>. When value is <tt>1</tt> overlap is set to recommended size for specific window function currently used.</dd></dl>
@@ -17189,8 +16280,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> the samples scroll from left to right</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>&quot;replace&quot;</tt>.</dd></dl>
 <dt><code>mode</code></dt>
 <dd> Specify display mode. </dd>
@@ -17203,8 +16293,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> all channels are displayed in separate rows</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>combined</code>.</dd></dl>
 <dt><code>color</code></dt>
 <dd> Specify display color mode. </dd>
@@ -17243,8 +16332,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> each channel is displayed using the terrain color scheme</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>channel</code>.</dd></dl>
 <dt><code>scale</code></dt>
 <dd> Specify scale used for calculating intensity color values. </dd>
@@ -17265,8 +16353,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> 5th root</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>sqrt</code>.</dd></dl>
 <dt><code>fscale</code></dt>
 <dd> Specify frequency scale. </dd>
@@ -17279,8 +16366,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> logarithmic</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>lin</code>.</dd></dl>
 <dt><code>saturation</code></dt>
 <dd> Set saturation modifier for displayed colors. Negative values provide alternative color scheme. <tt>0</tt> is no saturation at all. Saturation must be in [-10.0, 10.0] range. Default value is <tt>1</tt>.</dd>
@@ -17290,51 +16376,30 @@ amovie = part2.mp4[a2];<br/>
 <dl>
 <dl>
 <dt><code>rect</code></dt>
-<dd>
-</dd><dt><code>bartlett</code></dt>
-<dd>
-</dd><dt><code>hann</code></dt>
-<dd>
-</dd><dt><code>hanning</code></dt>
-<dd>
-</dd><dt><code>hamming</code></dt>
-<dd>
-</dd><dt><code>blackman</code></dt>
-<dd>
-</dd><dt><code>welch</code></dt>
-<dd>
-</dd><dt><code>flattop</code></dt>
-<dd>
-</dd><dt><code>bharris</code></dt>
-<dd>
-</dd><dt><code>bnuttall</code></dt>
-<dd>
-</dd><dt><code>bhann</code></dt>
-<dd>
-</dd><dt><code>sine</code></dt>
-<dd>
-</dd><dt><code>nuttall</code></dt>
-<dd>
-</dd><dt><code>lanczos</code></dt>
-<dd>
-</dd><dt><code>gauss</code></dt>
-<dd>
-</dd><dt><code>tukey</code></dt>
-<dd>
-</dd><dt><code>dolph</code></dt>
-<dd>
-</dd><dt><code>cauchy</code></dt>
-<dd>
-</dd><dt><code>parzen</code></dt>
-<dd>
-</dd><dt><code>poisson</code></dt>
-<dd>
-</dd><dt><code>bohman</code></dt>
-<dd></dd></dl>
+<dt><code>bartlett</code></dt>
+<dt><code>hann</code></dt>
+<dt><code>hanning</code></dt>
+<dt><code>hamming</code></dt>
+<dt><code>blackman</code></dt>
+<dt><code>welch</code></dt>
+<dt><code>flattop</code></dt>
+<dt><code>bharris</code></dt>
+<dt><code>bnuttall</code></dt>
+<dt><code>bhann</code></dt>
+<dt><code>sine</code></dt>
+<dt><code>nuttall</code></dt>
+<dt><code>lanczos</code></dt>
+<dt><code>gauss</code></dt>
+<dt><code>tukey</code></dt>
+<dt><code>dolph</code></dt>
+<dt><code>cauchy</code></dt>
+<dt><code>parzen</code></dt>
+<dt><code>poisson</code></dt>
+<dt><code>bohman</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>&quot;hann&quot;</tt>.</dd></dl>
 <dt><code>orientation</code></dt>
 <dd> Set orientation of time vs frequency axis. Can be <tt>&quot;vertical&quot;</tt> or <tt>&quot;horizontal&quot;</tt>. Default is <tt>&quot;vertical&quot;</tt>.</dd>
@@ -17384,8 +16449,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> all channels are displayed in separate rows</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>combined</code>.</dd></dl>
 <dt><code>color</code></dt>
 <dd> Specify display color mode. </dd>
@@ -17424,8 +16488,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> each channel is displayed using the terrain color scheme</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>intensity</code>.</dd></dl>
 <dt><code>scale</code></dt>
 <dd> Specify scale used for calculating intensity color values. </dd>
@@ -17446,8 +16509,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> 5th root</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>log</code>.</dd></dl>
 <dt><code>fscale</code></dt>
 <dd> Specify frequency scale. </dd>
@@ -17460,8 +16522,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> logarithmic</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>lin</code>.</dd></dl>
 <dt><code>saturation</code></dt>
 <dd> Set saturation modifier for displayed colors. Negative values provide alternative color scheme. <tt>0</tt> is no saturation at all. Saturation must be in [-10.0, 10.0] range. Default value is <tt>1</tt>.</dd>
@@ -17471,51 +16532,30 @@ amovie = part2.mp4[a2];<br/>
 <dl>
 <dl>
 <dt><code>rect</code></dt>
-<dd>
-</dd><dt><code>bartlett</code></dt>
-<dd>
-</dd><dt><code>hann</code></dt>
-<dd>
-</dd><dt><code>hanning</code></dt>
-<dd>
-</dd><dt><code>hamming</code></dt>
-<dd>
-</dd><dt><code>blackman</code></dt>
-<dd>
-</dd><dt><code>welch</code></dt>
-<dd>
-</dd><dt><code>flattop</code></dt>
-<dd>
-</dd><dt><code>bharris</code></dt>
-<dd>
-</dd><dt><code>bnuttall</code></dt>
-<dd>
-</dd><dt><code>bhann</code></dt>
-<dd>
-</dd><dt><code>sine</code></dt>
-<dd>
-</dd><dt><code>nuttall</code></dt>
-<dd>
-</dd><dt><code>lanczos</code></dt>
-<dd>
-</dd><dt><code>gauss</code></dt>
-<dd>
-</dd><dt><code>tukey</code></dt>
-<dd>
-</dd><dt><code>dolph</code></dt>
-<dd>
-</dd><dt><code>cauchy</code></dt>
-<dd>
-</dd><dt><code>parzen</code></dt>
-<dd>
-</dd><dt><code>poisson</code></dt>
-<dd>
-</dd><dt><code>bohman</code></dt>
-<dd></dd></dl>
+<dt><code>bartlett</code></dt>
+<dt><code>hann</code></dt>
+<dt><code>hanning</code></dt>
+<dt><code>hamming</code></dt>
+<dt><code>blackman</code></dt>
+<dt><code>welch</code></dt>
+<dt><code>flattop</code></dt>
+<dt><code>bharris</code></dt>
+<dt><code>bnuttall</code></dt>
+<dt><code>bhann</code></dt>
+<dt><code>sine</code></dt>
+<dt><code>nuttall</code></dt>
+<dt><code>lanczos</code></dt>
+<dt><code>gauss</code></dt>
+<dt><code>tukey</code></dt>
+<dt><code>dolph</code></dt>
+<dt><code>cauchy</code></dt>
+<dt><code>parzen</code></dt>
+<dt><code>poisson</code></dt>
+<dt><code>bohman</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>&quot;hann&quot;</tt>.</dd></dl>
 <dt><code>orientation</code></dt>
 <dd> Set orientation of time vs frequency axis. Can be <tt>&quot;vertical&quot;</tt> or <tt>&quot;horizontal&quot;</tt>. Default is <tt>&quot;vertical&quot;</tt>.</dd>
@@ -17604,8 +16644,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> Draw a centered vertical line for each sample.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>&quot;point&quot;</tt>.</dd></dl>
 <dt><code>n</code></dt>
 <dd> Set the number of samples which are printed on the same column. A larger value will decrease the frame rate. Must be a positive integer. This option can be set only if the value for <i>rate</i> is not explicitly specified.</dd>
@@ -17630,8 +16669,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> Cubic root.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is linear.</dd></dl>
 <dt><code>draw</code></dt>
 <dd> Set the draw mode. This is mostly useful to set for high <i>n</i>. </dd>
@@ -17644,8 +16682,7 @@ amovie = part2.mp4[a2];<br/>
 <dd> Draw every sample directly.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>&quot;scale&quot;</tt>.</dd></dl>
 </dl>
 <p> <i>Examples</i></p>
@@ -17684,8 +16721,7 @@ asplit[out0], showwaves = r = 30 [out1]
 <dd> Cubic root.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default is linear.</dd></dl>
 <dt><code>draw</code></dt>
 <dd> Set the draw mode. </dd>
@@ -17698,8 +16734,7 @@ asplit[out0], showwaves = r = 30 [out1]
 <dd> Draw every sample directly.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>&quot;scale&quot;</tt>.</dd></dl>
 <dt><code>filter</code></dt>
 <dd> Set the filter mode. </dd>
@@ -17712,8 +16747,7 @@ asplit[out0], showwaves = r = 30 [out1]
 <dd> Use peak samples values for each drawn sample.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>&quot;average&quot;</tt>.</dd></dl>
 </dl>
 <p> <i>Examples</i></p>

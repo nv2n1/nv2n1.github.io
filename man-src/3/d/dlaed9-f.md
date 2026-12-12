@@ -22,7 +22,7 @@ description: "dlaed9.f –"
  values in D, Z, and RHO, between KSTART and KSTOP. It makes the
  appropriate calls to DLAED4 and then stores the new matrix of
  eigenvectors for use in calculating the next level of Z vectors.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>K</i> </dd>
@@ -75,7 +75,7 @@ description: "dlaed9.f –"
  = 0: successful exit.
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.
  &gt; 0: if INFO = 1, an eigenvalue did not converge</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

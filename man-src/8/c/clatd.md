@@ -33,9 +33,8 @@ description: "clatd – a CLAT / SIIT-DC Edge Relay implementation for Linux"
 <p>The following commands will quickly download and install the latest version of <code>clatd</code> and its dependencies:</p>
 <dl>
 <dt>git clone <a rel="nofollow" href="https://github.com/toreanderson/clatd">https://github.com/toreanderson/clatd</a></dt>
-<dd>
-</dd><dt>sudo make -C clatd install installdeps</dt>
-<dd></dd></dl>
+<dt>sudo make -C clatd install installdeps</dt>
+</dl>
 <p> This will install <code>clatd</code> to /usr/sbin, plus install systemd, upstart, and/or NetworkManager scripts if your distribution appears to be using them, and install all the dependencies. Note that TAYGA isn&#8217;t available in RPM format, so on RedHat/Fedora the installdeps target will install gcc and attempt to compile TAYGA from source.</p>
 <h2>Configuration</h2>
 <p><code>clatd</code> is designed to be able to run without any user-supplied configuration in most cases. However, user-specified onfiguration settings may be added to the configuration file, the path to which may be given on the command line using the <i>-c</i> option, or if it is not, the default location <i>/etc/clatd.conf</i> is used. Configuration settings may also be given directly on the command line when starting <code>clatd</code>, which takes precedence over settings in the configuration file. </p>

@@ -23,17 +23,17 @@ description: "jbig2dec – File format converter specialized in JBIG2 decoding"
 <dd> Store the decoded output in <i>file</i>. Defaults to the input with a different extension. Set to <i>&#8211;</i> for standard output.</dd>
 <dt><code>-t</code><i> type</i></dt>
 <dd> Force a particular output file format. Supported are <i>png</i> and <i>pbm</i>.</dd>
-<dt><code>-d</code> or <code>&#8211;dump</code></dt>
+<dt><code>-d</code> or <code>--dump</code></dt>
 <dd> Print the structure of the JBIG2 file rather than explicitly decoding it.</dd>
-<dt><code>&#8211;hash</code></dt>
+<dt><code>--hash</code></dt>
 <dd> Print a hash of the decoded document.</dd>
-<dt><code>-q</code> or <code>&#8211;quiet</code></dt>
+<dt><code>-q</code> or <code>--quiet</code></dt>
 <dd> Suppress warnings and other diagnostic output.</dd>
-<dt><code>-v</code> or <code>&#8211;verbose</code></dt>
-<dd> Report additional information about the decoding process. Pass just <code>-v</code> for information about the file as it&#8217;s being decoded. This is the same as <code>&#8211;verbose=2</code>. Pass <code>&#8211;verbose=3</code> or higher for debugging information.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>-v</code> or <code>--verbose</code></dt>
+<dd> Report additional information about the decoding process. Pass just <code>-v</code> for information about the file as it&#8217;s being decoded. This is the same as <code>--verbose=2</code>. Pass <code>--verbose=3</code> or higher for debugging information.</dd>
+<dt><code>--version</code></dt>
 <dd> Show program version information.</dd>
-<dt><code>-h</code> or <code>&#8211;help</code></dt>
+<dt><code>-h</code> or <code>--help</code></dt>
 <dd> Show usage summary. </dd>
 </dl>
 <h2>AUTHOR</h2>

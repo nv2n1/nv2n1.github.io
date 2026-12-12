@@ -10,7 +10,7 @@ description: "mate-multiload-applet – Multiload (cpu, load average, memory, ne
 
 <p> mate-multiload-applet &#8211; Multiload (cpu, load average, memory, net, swap) applet for the MATE panel.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>mate-multiload-applet</code> [ <code>&#8211;activate-goad-server</code><i>[=GOAD_ID]</i> ] </p>
+<p> <code>mate-multiload-applet</code> [ <code>--activate-goad-server</code><i>[=GOAD_ID]</i> ] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>mate-multiload-applet</code> Contains 5 applets. </p>
 <p> CPU Load Applet. To add this applet to a Panel, right-click on the Panel and choose Applets-&gt;Monitors-&gt;CPULoad </p>
@@ -20,7 +20,7 @@ description: "mate-multiload-applet – Multiload (cpu, load average, memory, ne
 <p> Swap Applet. To add this applet to a Panel, right-click on the Panel and choose Applets-&gt;Monitors-&gt;SwapLoad</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;activate-goad-server</code></dt>
+<dt><code>--activate-goad-server</code></dt>
 <dd> (Internal use only) GOAD server ID to activate </dd>
 <p> GOAD_ID may be: </p>
 <p> <code>multiload_cpuload_applet </code>start the cpu applet. </p>

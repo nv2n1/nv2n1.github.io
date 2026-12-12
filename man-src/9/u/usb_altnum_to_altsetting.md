@@ -13,8 +13,7 @@ description: "usb_altnum_to_altsetting – get the altsetting structure with a g
 <h2>Arguments</h2>
 <p><i>intf</i></p>
 <dl>
-<dd>
-</dd><dd>the interface containing the altsetting in question</dd></dl>
+<dd>the interface containing the altsetting in question</dd></dl>
 <p> <i>altnum</i></p>
 <dl>
 <dd>the desired alternate setting number</dd></dl>

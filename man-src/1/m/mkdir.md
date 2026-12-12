@@ -10,24 +10,24 @@ description: "mkdir – make directories"
 
 <p> mkdir &#8211; make directories </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mkdir</code> [<i>,OPTION/</i>]&#8230; <i>,DIRECTORY/</i>&#8230;</p>
+<p> <code>mkdir</code> [<i>OPTION</i>]&#8230; <i>DIRECTORY</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Create the DIRECTORY(ies), if they do not already exist. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-m</code>, <code>&#8211;mode</code>=<i>,MODE/</i></dt>
+<dt><code>-m</code>, <code>--mode</code>=<i>MODE</i></dt>
 <dd> set file mode (as in chmod), not a=rwx &#8211; umask</dd>
-<dt><code>-p</code>, <code>&#8211;parents</code></dt>
+<dt><code>-p</code>, <code>--parents</code></dt>
 <dd> no error if existing, make parent directories as needed</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> print a message for each created directory</dd>
 <dt><code>-Z</code></dt>
 <dd> set SELinux security context of each created directory to the default type</dd>
-<dt><code>&#8211;context</code>[=<i>,CTX/</i>]</dt>
+<dt><code>--context</code>[=<i>CTX</i>]</dt>
 <dd> like <code>-Z</code>, or if CTX is specified then set the SELinux or SMACK security context to CTX</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by David MacKenzie.</p>

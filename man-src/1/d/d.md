@@ -32,10 +32,10 @@ description: "d.zoom – Allows the user to change the current geographic region
 <dt><code>-r</code></dt>
 <dd>
  Return to previous zoom</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>
  Verbose module output</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd>
  Quiet module output</dd></dl>
 <h3>Parameters:</h3>

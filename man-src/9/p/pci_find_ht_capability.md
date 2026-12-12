@@ -4,6 +4,7 @@ name: "pci_find_ht_capability"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_find_ht_capability/"
+description: "pci_find_ht_capability - query a device's Hypertransport capabilities"
 ---
 
 pci_find_ht_capability - query a device's Hypertransport capabilities
@@ -15,7 +16,7 @@ pci_find_ht_capability - query a device's Hypertransport capabilities
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>PCI device to query</dd></dl>
+<dl><dd>PCI device to query</dd></dl>
  
 
  <i>ht_cap</i>

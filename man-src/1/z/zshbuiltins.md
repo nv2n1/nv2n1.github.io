@@ -155,7 +155,7 @@ description: "zshbuiltins – zsh built-in commands"
 <dd> <p> <code>dirs</code> [ <code>-lpv</code> ] With no arguments, print the contents of the directory stack. Directories are added to this stack with the <code>pushd</code> command, and removed with the <code>cd</code> or <code>popd</code> commands. If arguments are specified, load them onto the directory stack, replacing anything that was there, and push the current directory onto the stack. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>-c</code> clear the directory stack. </p>
  </dd>
@@ -232,7 +232,7 @@ description: "zshbuiltins – zsh built-in commands"
 <dd> <p> Write each <i>arg</i> on the standard output, with a space separating each one. If the <code>-n</code> flag is not present, print a newline at the end. <code>echo</code> recognizes the following escape sequences: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>\a</code></dt>
 <dd> <p> bell character </p>
@@ -625,7 +625,7 @@ print $(( stringfn(foo,bar,rod) ))
 <dd> <p> [ <code>-v</code> <i>name</i> ] [ <code>-xX</code> <i>tabstop</i> ] [ <code>-R</code> [ <code>-en</code> ]] [ <i>arg</i> ... ] With the `<code>-f</code>&#8216; option the arguments are printed as described by <code>printf</code>. With no flags or with the flag `<code>-</code>&#8216;, the arguments are printed on the standard output as described by <code>echo</code>, with the following differences: the escape sequence `<code>\M-</code><i>x</i>&#8216; (or `<code>\M</code><i>x</i>&#8216;) metafies the character <i>x</i> (sets the highest bit), `<code>\C-</code><i>x</i>&#8216; (or `<code>\C</code><i>x</i>&#8216;) produces a control character (`<code>\C-@</code>&#8216; and `<code>\C-?</code>&#8216; give the characters NULL and delete), a character code in octal is represented by `<code>\</code><i>NNN</i>&#8216; (instead of `<code>\0</code><i>NNN</i>&#8216;), and `<code>\E</code>&#8216; is a synonym for `<code>\e</code>&#8216;. Finally, if not in an escape sequence, `<code>\</code>&#8216; escapes the following character and is not printed. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>-a</code> Print arguments with the column incrementing first. Only useful with the <code>-c</code> and <code>-C</code> options. </p>
  </dd>
@@ -734,7 +734,7 @@ print $(( stringfn(foo,bar,rod) ))
 <dd> <p> [ <code>-u</code> <i>n</i> ] [ <i>name</i>[<code>?</code><i>prompt</i>] ] [ <i>name</i> ... ] Read one line and break it into fields using the characters in <code>$IFS</code> as separators, except as noted below. The first field is assigned to the first <i>name</i>, the second field to the second <i>name</i>, etc., with leftover fields assigned to the last <i>name</i>. If <i>name</i> is omitted then <code>REPLY</code> is used for scalars and <code>reply</code> for arrays. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>-r</code> Raw mode: a `<code>\</code>&#8216; at the end of a line does not signify line continuation and backslashes in the line don&#8217;t quote the following character and are not removed. </p>
  </dd>

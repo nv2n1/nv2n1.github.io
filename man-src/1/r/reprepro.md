@@ -217,19 +217,19 @@ description: "reprepro – produce, manage and sync a local repository of Debian
 <p> The only advantage over running that command always directly after reprepro is that you can some environment variables set and cannot so easily forget it if this option is in conf/options. </p>
 <p> The script is supposed to be located relative to <i>confdir</i>, unless its name starts with <code>/</code>, <code>./</code>, <code>+b/</code>, <code>+o/</code>, or <code>+c/</code> and the name may not start (except in the cases given before) with a <code>+</code>. </p>
 <p> An example script looks like: <code> <br/>
-&nbsp;<wbr>#!/bin/sh <br/>
-&nbsp;<wbr> <br/>
-&nbsp;<wbr>if&nbsp;<wbr>[&nbsp;<wbr>&quot;$REPREPRO_EXIT_CODE&quot;&nbsp;<wbr>-ne 0&nbsp;<wbr>]&nbsp;<wbr>;&nbsp;<wbr>then <br/>
-&nbsp;<wbr><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>exit&nbsp;<wbr>&quot;$REPREPRO_EXIT_CODE&quot;<br/>
+&nbsp;#!/bin/sh <br/>
+&nbsp; <br/>
+&nbsp;if&nbsp;[&nbsp;&quot;$REPREPRO_EXIT_CODE&quot;&nbsp;-ne 0&nbsp;]&nbsp;;&nbsp;then <br/>
+&nbsp;<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>exit&nbsp;&quot;$REPREPRO_EXIT_CODE&quot;<br/>
  <br/>
-&nbsp;<wbr>fi <br/>
-&nbsp;<wbr> <br/>
-&nbsp;<wbr>echo&nbsp;<wbr>&quot;congratulations, reprepro with arguments:&nbsp;<wbr>$*&quot; <br/>
-&nbsp;<wbr>echo&nbsp;<wbr>&quot;seems to have run successfully. REPREPRO_&nbsp;<wbr>part of the environment is:&quot; <br/>
-&nbsp;<wbr>set | grep&nbsp;<wbr>^REPREPRO_ <br/>
-&nbsp;<wbr> <br/>
-&nbsp;<wbr>exit 0 <br/>
-&nbsp;<wbr></code> </p>
+&nbsp;fi <br/>
+&nbsp; <br/>
+&nbsp;echo&nbsp;&quot;congratulations, reprepro with arguments:&nbsp;$*&quot; <br/>
+&nbsp;echo&nbsp;&quot;seems to have run successfully. REPREPRO_&nbsp;part of the environment is:&quot; <br/>
+&nbsp;set | grep&nbsp;^REPREPRO_ <br/>
+&nbsp; <br/>
+&nbsp;exit 0 <br/>
+&nbsp;</code> </p>
  </dd>
 <dt><code>--outhook </code><i>hookscript</i></dt>
 <dd> <p> <i>hookscript</i> is called with a <code>.outlog</code> file as argument (located in <i>logdir</i>) containing a description of all changes made to <i>outdir</i>. </p>
@@ -408,9 +408,9 @@ description: "reprepro – produce, manage and sync a local repository of Debian
 <dd> <p> Copy packages matching the given formula (see <code>listfilter</code>). (all versions if no version is specified). The packages are copied verbatim, no override files are consulted. Only components and architectures present in the source distribution are copied. </p>
  </dd>
 <dt><code>restore </code><i>codename</i><i>snapshot</i><i>packages...</i></dt>
-<dd>  </dd>
+
 <dt><code>restoresrc </code><i>codename</i><i>snapshot</i><i>source-epackage</i> [<i>versions</i>] </dt>
-<dd>  </dd>
+
 <dt><code>restorefilter </code><i>destination-codename</i><i>snapshot</i><i>formula</i></dt>
 <dd> <p> Like the copy commands, but do not copy from another distribution, but from a snapshot generated with <code>gensnapshot</code>. Note that this blindly trusts the contents of the files in your <code>dists/</code> directory and does no checking. </p>
  </dd>
@@ -440,9 +440,9 @@ description: "reprepro – produce, manage and sync a local repository of Debian
 <dt><code>flood </code><i>distribution</i> [<i>architecture</i>] </dt>
 <dd> <p> For each architecture of <i>distribution</i> (or for the one specified) add architecture <code>all</code> packages from other architectures (but the same component or packagetype) under the following conditions: </p>
 <p> <br/>
-&nbsp;<wbr>Packages are only upgraded, never downgraded. <br/>
-&nbsp;<wbr>If there is a package not being architecture all, then architecture <code>all</code> packages of the same source from the same source version are preferred over those that have no such binary sibling. <br/>
-&nbsp;<wbr>Otherwise the package with the highest version wins. </p>
+&nbsp;Packages are only upgraded, never downgraded. <br/>
+&nbsp;If there is a package not being architecture all, then architecture <code>all</code> packages of the same source from the same source version are preferred over those that have no such binary sibling. <br/>
+&nbsp;Otherwise the package with the highest version wins. </p>
 <p> You can restrict with architectures are looked for architecture all packages using <code>-A</code> and which components/packagetypes are flooded by <code>-C</code>/<code>-T</code> as usual. </p>
 <p> There are mostly two use cases for this command: If you added an new architecture to an distribution and want to copy all architecture <code>all</code> packages to it. Or if you included some architecture all packages only to some architectures using <code>-A</code> to avoid breaking the other architectures for which the binary packages were still missing and now want to copy it to those architectures were they are unlikely to break something (because a newbinary is already available). </p>
  </dd>
@@ -542,20 +542,20 @@ description: "reprepro – produce, manage and sync a local repository of Debian
 <dt><code>FakeComponentPrefix</code></dt>
 <dd> <p> If this field is present, its argument is added - separated by a slash - before every Component written to the main Release file (unless the component already starts with it), and removed from the end of the Codename and Suite fields in that file. Also if a component starts with it, its directory in the dists dir is shortened by this. <br/>
  So <code> <br/>
-&nbsp;<wbr>Codename: bla/updates <br/>
-&nbsp;<wbr>Suite: foo/updates <br/>
-&nbsp;<wbr>FakeComponentPrefix: updates <br/>
-&nbsp;<wbr>Components: main bad </code> will create a Release file with <code> <br/>
-&nbsp;<wbr>Codename: bla <br/>
-&nbsp;<wbr>Suite: foo <br/>
-&nbsp;<wbr>Components: updates/main updates/bad </code> in it, but otherwise nothing is changed, while <code> <br/>
-&nbsp;<wbr>Codename: bla/updates <br/>
-&nbsp;<wbr>Suite: foo/updates <br/>
-&nbsp;<wbr>FakeComponentPrefix: updates <br/>
-&nbsp;<wbr>Components: updates/main updates/bad </code> will also create a Release file with <code> <br/>
-&nbsp;<wbr>Codename: bla <br/>
-&nbsp;<wbr>Suite: foo <br/>
-&nbsp;<wbr>Components: updates/main updates/bad </code> but the packages will actually be in the components <code>updates/main</code> and <code>updates/bad</code>, most likely causing the same file using duplicate storage space. </p>
+&nbsp;Codename: bla/updates <br/>
+&nbsp;Suite: foo/updates <br/>
+&nbsp;FakeComponentPrefix: updates <br/>
+&nbsp;Components: main bad </code> will create a Release file with <code> <br/>
+&nbsp;Codename: bla <br/>
+&nbsp;Suite: foo <br/>
+&nbsp;Components: updates/main updates/bad </code> in it, but otherwise nothing is changed, while <code> <br/>
+&nbsp;Codename: bla/updates <br/>
+&nbsp;Suite: foo/updates <br/>
+&nbsp;FakeComponentPrefix: updates <br/>
+&nbsp;Components: updates/main updates/bad </code> will also create a Release file with <code> <br/>
+&nbsp;Codename: bla <br/>
+&nbsp;Suite: foo <br/>
+&nbsp;Components: updates/main updates/bad </code> but the packages will actually be in the components <code>updates/main</code> and <code>updates/bad</code>, most likely causing the same file using duplicate storage space. </p>
 <p> This makes the distribution look more like Debian&#8217;s security archive, thus work around problems with apt&#8217;s workarounds for that. </p>
  </dd>
 <dt><code>AlsoAcceptFor</code></dt>
@@ -719,13 +719,13 @@ description: "reprepro – produce, manage and sync a local repository of Debian
 <dt><code>Flat</code></dt>
 <dd> <p> If this field is in an update rule, it is supposed to be a flat repository, i.e. a repository without a <code>dists</code> dir and no subdirectories for the index files. (If the corresponding <code>sources.list</code> line has the suite end with a slash, then you might need this one.) The argument for the <code>Flat:</code> field is the Component to put those packages into. No <code>Components</code> or <code>UDebComponents</code> fields are allowed in a flat update rule. If the <code>Architecture</code> field has any <code>&gt;</code> items, the part left of the &quot;<code>&gt;</code>&quot; is ignored. <br/>
  For example the <code>sources.list</code> line <br/>
-&nbsp;<wbr>deb&nbsp;<wbr><a rel="nofollow" href="http://cran.r-project.org/bin/linux/debian">http://cran.r-project.org/bin/linux/debian</a>&nbsp;<wbr>etch-cran/ <br/>
+&nbsp;deb&nbsp;<a rel="nofollow" href="http://cran.r-project.org/bin/linux/debian">http://cran.r-project.org/bin/linux/debian</a>&nbsp;etch-cran/ <br/>
  would translate to <br/>
  <br/>
-&nbsp;<wbr>Name: R <br/>
-&nbsp;<wbr>Method:&nbsp;<wbr><a rel="nofollow" href="http://cran.r-project.org/bin/linux/debian">http://cran.r-project.org/bin/linux/debian</a> <br/>
-&nbsp;<wbr>Suite: etch-cran <br/>
-&nbsp;<wbr>Flat: whatevercomponentyoudlikethepackagesin </p>
+&nbsp;Name: R <br/>
+&nbsp;Method:&nbsp;<a rel="nofollow" href="http://cran.r-project.org/bin/linux/debian">http://cran.r-project.org/bin/linux/debian</a> <br/>
+&nbsp;Suite: etch-cran <br/>
+&nbsp;Flat: whatevercomponentyoudlikethepackagesin </p>
  </dd>
 <dt><code>IgnoreHashes</code></dt>
 <dd> <p> This directive tells reprepro to not check the listed hashes in the downloaded Release file (and only in the Release file). Possible values are currently <code>md5</code>, <code>sha1</code> and <code>sha256</code>. </p>
@@ -784,9 +784,9 @@ description: "reprepro – produce, manage and sync a local repository of Debian
 <dd> <p> Like <code>Components</code> but for the udebs. </p>
  </dd>
 <dt><code>FilterFormula</code></dt>
-<dd>  </dd>
+
 <dt><code>FilterList</code></dt>
-<dd>  </dd>
+
 <dt><code>FilterSrcList</code></dt>
 <dd> <p> The same as with update rules. </p>
  </dd></dl>
@@ -803,9 +803,9 @@ description: "reprepro – produce, manage and sync a local repository of Debian
 <p> As an extension reprepro also supports patterns instead of packagenames. If the package name contains &#8216;*&#8216;, &#8216;[&#8216; or &#8216;?&#8216;, it is considered a pattern and applied to each package that is not matched by any non-pattern override nor by any previous pattern. </p>
 <p> Fieldnames starting with a dollar ($) are not be placed in the exported control data but have special meaning. Unknown ones are loudly ignored. Special fields are: </p>
 <p> <br/>
-&nbsp;<wbr><code>$Component</code>: includedeb, includedsc, include and processincoming will put the package in the component given as value (unless itself overridden with <code>-C</code>). Note that the proper way to specify the component is by setting the section field and using this extension will most likely confuse people and/or tools. </p>
+&nbsp;<code>$Component</code>: includedeb, includedsc, include and processincoming will put the package in the component given as value (unless itself overridden with <code>-C</code>). Note that the proper way to specify the component is by setting the section field and using this extension will most likely confuse people and/or tools. </p>
 <p> <br/>
-&nbsp;<wbr><code>$Delete</code>: the value is treated a fieldname and fields of that name are removed. (This way one can remove fields previously added without removing and readding the package. And fields already included in the package can be removed, too). </p>
+&nbsp;<code>$Delete</code>: the value is treated a fieldname and fields of that name are removed. (This way one can remove fields previously added without removing and readding the package. And fields already included in the package can be removed, too). </p>
 <h3>conf/incoming</h3>
 <p> Every chunk is a rule set for the <code>process_incoming</code> command. Possible fields are: </p>
 <dl>
@@ -1098,7 +1098,7 @@ description: "reprepro – produce, manage and sync a local repository of Debian
 <dd> <p> This is not used, but only set in hook scripts called by reprepro to the value setable by <code>--logdir</code>. </p>
  </dd>
 <dt><code>REPREPRO_CAUSING_COMMAND</code></dt>
-<dd>  </dd>
+
 <dt><code>REPREPRO_CAUSING_FILE</code></dt>
 <dd> <p> Those two environment variable are set (or unset) in <code>Log:</code> and <code>ByHandHooks:</code> scripts and hint what command and what file caused the hook to be called (if there is some). </p>
  </dd>
@@ -1109,13 +1109,13 @@ description: "reprepro – produce, manage and sync a local repository of Debian
 <dd> <p> This environment variable is set (or unset) in <code>Log:</code> scripts and denotes what other distribution a package is copied from (with pull and copy commands). </p>
  </dd>
 <dt><code>REPREPRO_FILTER_ARCHITECTURE</code></dt>
-<dd>  </dd>
+
 <dt><code>REPREPRO_FILTER_CODENAME</code></dt>
-<dd>  </dd>
+
 <dt><code>REPREPRO_FILTER_COMPONENT</code></dt>
-<dd>  </dd>
+
 <dt><code>REPREPRO_FILTER_PACKAGETYPE</code></dt>
-<dd>  </dd>
+
 <dt><code>REPREPRO_FILTER_PATTERN</code></dt>
 <dd> <p> Set in <code>FilterList:</code> and <code>FilterSrcList:</code> scripts. </p>
  </dd>

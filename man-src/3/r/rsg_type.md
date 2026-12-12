@@ -4,6 +4,7 @@ name: "rsg_type"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rsg_type/"
+description: "QuantLib::SingleVariate - default Monte Carlo traits for single-variate models"
 ---
 
 QuantLib::SingleVariate - default Monte Carlo traits for single-variate models 

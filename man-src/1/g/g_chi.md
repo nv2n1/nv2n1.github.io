@@ -27,96 +27,96 @@ description: "g_chi – calculates everything you want to know about chi and oth
 <p> The option <code> -r</code> generates a contour plot of the average omega angle as a function of the phi and psi angles, that is, in a Ramachandran plot the average omega angle is plotted using color coding.</p>
 <h2>FILES</h2>
 <p> <code>-s</code><i> conf.gro</i> <code>Input</code><br/>
-&nbsp;<wbr>Structure file: gro g96 pdb tpr tpb tpa&nbsp;<wbr> </p>
+&nbsp;Structure file: gro g96 pdb tpr tpb tpa&nbsp; </p>
 <p> <code>-f</code><i> traj.xtc</i> <code>Input</code><br/>
-&nbsp;<wbr>Trajectory: xtc trr trj gro g96 pdb cpt&nbsp;<wbr> </p>
+&nbsp;Trajectory: xtc trr trj gro g96 pdb cpt&nbsp; </p>
 <p> <code>-o</code><i> order.xvg</i> <code>Output</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-p</code><i> order.pdb</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Protein data bank file&nbsp;<wbr> </p>
+&nbsp;Protein data bank file&nbsp; </p>
 <p> <code>-ss</code><i> ssdump.dat</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Generic data file&nbsp;<wbr> </p>
+&nbsp;Generic data file&nbsp; </p>
 <p> <code>-jc</code><i> Jcoupling.xvg</i> <code>Output</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-corr</code><i> dihcorr.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-g</code><i> chi.log</i> <code>Output</code><br/>
-&nbsp;<wbr>Log file&nbsp;<wbr> </p>
+&nbsp;Log file&nbsp; </p>
 <p> <code>-ot</code><i> dihtrans.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-oh</code><i> trhisto.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-rt</code><i> restrans.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-cp</code><i> chiprodhisto.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-b</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>First frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;First frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-e</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Last frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;Last frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-dt</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Only use frame when t MOD dt&nbsp;<wbr>=&nbsp;<wbr>first time&nbsp;<wbr>(ps) </p>
+&nbsp;Only use frame when t MOD dt&nbsp;=&nbsp;first time&nbsp;(ps) </p>
 <p> <code>-[no]w</code><i>no </i><br/>
-&nbsp;<wbr>View output xvg, xpm, eps and pdb files </p>
+&nbsp;View output xvg, xpm, eps and pdb files </p>
 <p> <code>-[no]xvgr</code><i>yes </i><br/>
-&nbsp;<wbr>Add specific codes&nbsp;<wbr>(legends etc.)&nbsp;<wbr>in the output xvg files for the xmgrace program </p>
+&nbsp;Add specific codes&nbsp;(legends etc.)&nbsp;in the output xvg files for the xmgrace program </p>
 <p> <code>-r0</code><i> int</i><code> 1</code><br/>
-&nbsp;<wbr>starting residue </p>
+&nbsp;starting residue </p>
 <p> <code>-[no]phi</code><i>no </i><br/>
-&nbsp;<wbr>Output for Phi dihedral angles </p>
+&nbsp;Output for Phi dihedral angles </p>
 <p> <code>-[no]psi</code><i>no </i><br/>
-&nbsp;<wbr>Output for Psi dihedral angles </p>
+&nbsp;Output for Psi dihedral angles </p>
 <p> <code>-[no]omega</code><i>no </i><br/>
-&nbsp;<wbr>Output for Omega dihedrals&nbsp;<wbr>(peptide bonds) </p>
+&nbsp;Output for Omega dihedrals&nbsp;(peptide bonds) </p>
 <p> <code>-[no]rama</code><i>no </i><br/>
-&nbsp;<wbr>Generate Phi/Psi and Chi1/Chi2 ramachandran plots </p>
+&nbsp;Generate Phi/Psi and Chi1/Chi2 ramachandran plots </p>
 <p> <code>-[no]viol</code><i>no </i><br/>
-&nbsp;<wbr>Write a file that gives 0 or 1 for violated Ramachandran angles </p>
+&nbsp;Write a file that gives 0 or 1 for violated Ramachandran angles </p>
 <p> <code>-[no]periodic</code><i>yes </i><br/>
-&nbsp;<wbr>Print dihedral angles modulo 360 degrees </p>
+&nbsp;Print dihedral angles modulo 360 degrees </p>
 <p> <code>-[no]all</code><i>no </i><br/>
-&nbsp;<wbr>Output separate files for every dihedral. </p>
+&nbsp;Output separate files for every dihedral. </p>
 <p> <code>-[no]rad</code><i>no </i><br/>
-&nbsp;<wbr>in angle vs time files, use radians rather than degrees. </p>
+&nbsp;in angle vs time files, use radians rather than degrees. </p>
 <p> <code>-[no]shift</code><i>no </i><br/>
-&nbsp;<wbr>Compute chemical shifts from Phi/Psi angles </p>
+&nbsp;Compute chemical shifts from Phi/Psi angles </p>
 <p> <code>-binwidth</code><i> int</i><code> 1</code><br/>
-&nbsp;<wbr>bin width for histograms&nbsp;<wbr>(degrees) </p>
+&nbsp;bin width for histograms&nbsp;(degrees) </p>
 <p> <code>-core_rotamer</code><i> real</i><code> 0.5 </code><br/>
-&nbsp;<wbr>only the central -core_rotamer*(360/multiplicity)&nbsp;<wbr>belongs to each rotamer&nbsp;<wbr>(the rest is assigned to rotamer 0) </p>
+&nbsp;only the central -core_rotamer*(360/multiplicity)&nbsp;belongs to each rotamer&nbsp;(the rest is assigned to rotamer 0) </p>
 <p> <code>-maxchi</code><i> enum</i><code> 0</code><br/>
-&nbsp;<wbr>calculate first ndih Chi dihedrals:&nbsp;<wbr><code>&nbsp;<wbr>0</code>,&nbsp;<wbr><code>&nbsp;<wbr>1</code>,&nbsp;<wbr><code>&nbsp;<wbr>2</code>,&nbsp;<wbr><code>&nbsp;<wbr>3</code>,&nbsp;<wbr><code>&nbsp;<wbr>4</code>,&nbsp;<wbr><code>&nbsp;<wbr>5</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>6</code> </p>
+&nbsp;calculate first ndih Chi dihedrals:&nbsp;<code>&nbsp;0</code>,&nbsp;<code>&nbsp;1</code>,&nbsp;<code>&nbsp;2</code>,&nbsp;<code>&nbsp;3</code>,&nbsp;<code>&nbsp;4</code>,&nbsp;<code>&nbsp;5</code>&nbsp;or&nbsp;<code>&nbsp;6</code> </p>
 <p> <code>-[no]normhisto</code><i>yes </i><br/>
-&nbsp;<wbr>Normalize histograms </p>
+&nbsp;Normalize histograms </p>
 <p> <code>-[no]ramomega</code><i>no </i><br/>
-&nbsp;<wbr>compute average omega as a function of phi/psi and plot it in an xpm plot </p>
+&nbsp;compute average omega as a function of phi/psi and plot it in an xpm plot </p>
 <p> <code>-bfact</code><i> real</i><code> -1 </code><br/>
-&nbsp;<wbr>B-factor value for pdb file for atoms with no calculated dihedral order parameter </p>
+&nbsp;B-factor value for pdb file for atoms with no calculated dihedral order parameter </p>
 <p> <code>-[no]chi_prod</code><i>no </i><br/>
-&nbsp;<wbr>compute a single cumulative rotamer for each residue </p>
+&nbsp;compute a single cumulative rotamer for each residue </p>
 <p> <code>-[no]HChi</code><i>no </i><br/>
-&nbsp;<wbr>Include dihedrals to sidechain hydrogens </p>
+&nbsp;Include dihedrals to sidechain hydrogens </p>
 <p> <code>-bmax</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Maximum B-factor on any of the atoms that make up a dihedral, for the dihedral angle to be considere in the statistics. Applies to database work where a number of X-Ray structures is analyzed. -bmax&nbsp;<wbr>=&nbsp;<wbr>0 means no limit. </p>
+&nbsp;Maximum B-factor on any of the atoms that make up a dihedral, for the dihedral angle to be considere in the statistics. Applies to database work where a number of X-Ray structures is analyzed. -bmax&nbsp;=&nbsp;0 means no limit. </p>
 <p> <code>-acflen</code><i> int</i><code> -1</code><br/>
-&nbsp;<wbr>Length of the ACF, default is half the number of frames </p>
+&nbsp;Length of the ACF, default is half the number of frames </p>
 <p> <code>-[no]normalize</code><i>yes </i><br/>
-&nbsp;<wbr>Normalize ACF </p>
+&nbsp;Normalize ACF </p>
 <p> <code>-P</code><i> enum</i><code> 0</code><br/>
-&nbsp;<wbr>Order of Legendre polynomial for ACF&nbsp;<wbr>(0 indicates none):&nbsp;<wbr><code>&nbsp;<wbr>0</code>,&nbsp;<wbr><code>&nbsp;<wbr>1</code>,&nbsp;<wbr><code>&nbsp;<wbr>2</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>3</code> </p>
+&nbsp;Order of Legendre polynomial for ACF&nbsp;(0 indicates none):&nbsp;<code>&nbsp;0</code>,&nbsp;<code>&nbsp;1</code>,&nbsp;<code>&nbsp;2</code>&nbsp;or&nbsp;<code>&nbsp;3</code> </p>
 <p> <code>-fitfn</code><i> enum</i><code> none</code><br/>
-&nbsp;<wbr>Fit function:&nbsp;<wbr><code>&nbsp;<wbr>none</code>,&nbsp;<wbr><code>&nbsp;<wbr>exp</code>,&nbsp;<wbr><code>&nbsp;<wbr>aexp</code>,&nbsp;<wbr><code>&nbsp;<wbr>exp_exp</code>,&nbsp;<wbr><code>&nbsp;<wbr>vac</code>,&nbsp;<wbr><code>&nbsp;<wbr>exp5</code>,&nbsp;<wbr><code>&nbsp;<wbr>exp7</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>exp9</code> </p>
+&nbsp;Fit function:&nbsp;<code>&nbsp;none</code>,&nbsp;<code>&nbsp;exp</code>,&nbsp;<code>&nbsp;aexp</code>,&nbsp;<code>&nbsp;exp_exp</code>,&nbsp;<code>&nbsp;vac</code>,&nbsp;<code>&nbsp;exp5</code>,&nbsp;<code>&nbsp;exp7</code>&nbsp;or&nbsp;<code>&nbsp;exp9</code> </p>
 <p> <code>-ncskip</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>Skip N points in the output file of correlation functions </p>
+&nbsp;Skip N points in the output file of correlation functions </p>
 <p> <code>-beginfit</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Time where to begin the exponential fit of the correlation function </p>
+&nbsp;Time where to begin the exponential fit of the correlation function </p>
 <p> <code>-endfit</code><i> real</i><code> -1 </code><br/>
-&nbsp;<wbr>Time where to end the exponential fit of the correlation function, -1 is till the end </p>
+&nbsp;Time where to end the exponential fit of the correlation function, -1 is till the end </p>
 <h2>KNOWN PROBLEMS</h2>
 <p> &#8211; Produces MANY output files (up to about 4 times the number of residues in the protein, twice that if autocorrelation functions are calculated). Typically several hundred files are output. </p>
 <p> &#8211; Phi and psi dihedrals are calculated in a non-standard way, using H-N-CA-C for phi instead of C(-)-N-CA-C, and N-CA-C-O for psi instead of N-CA-C-N(+). This causes (usually small) discrepancies with the output of other tools like g_rama. </p>

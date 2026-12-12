@@ -18,8 +18,7 @@ description: "xmms2 – offers a simple command-line interface to the XMMS2 daem
 <p> <i>xmms2</i> includes many commands that allow the user to execute actions on <i>xmms2d.</i></p>
 <dl>
 <dt><code>These</code>commands<code>are</code>currently<code>recognized:</code></dt>
-<dd>
-</dd><dt><i>add  url&#8230;</i></dt>
+<dt><i>add  url&#8230;</i></dt>
 <dd> Adds URL(s) to <i>playlist</i> or the active playlist.</dd>
 <dt><i>addarg  url arguments</i></dt>
 <dd> Adds an URL to <i>playlist</i> or the active playlist, with arguments.</dd>
@@ -106,12 +105,9 @@ description: "xmms2 – offers a simple command-line interface to the XMMS2 daem
 <dd> Searches the Media Library for songs that match <i>pattern</i> criteria and adds them to the current playlist.</dd>
 <dt><i>search pattern</i></dt>
 <dd> Searches and returns a list of songs in the Media Library that match <i>pattern.</i></dd>
-<dt>
-</dt><dd> For example one could execute:</dd>
-<dt>
-</dt><dd> <i>xmms2 mlib search artist:Dismantled</i></dd>
-<dt>
-</dt><dd> The result of which would be that all songs by Dismantled in the Media Library would be listed.</dd>
+<dd> For example one could execute:</dd>
+<dd> <i>xmms2 mlib search artist:Dismantled</i></dd>
+<dd> The result of which would be that all songs by Dismantled in the Media Library would be listed.</dd>
 <dt><i>addpath path</i></dt>
 <dd> Adds all songs in directory <i>path</i> into the Media Library.</dd>
 <dt><i>rehash</i></dt>

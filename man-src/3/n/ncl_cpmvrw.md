@@ -4,6 +4,7 @@ name: "ncl_cpmvrw"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpmvrw/"
+description: "CPMVRW - Moves the contents of an old real workspace to a new one."
 ---
 
 CPMVRW - Moves the contents of an old real workspace to a new one. 

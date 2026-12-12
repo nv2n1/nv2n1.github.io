@@ -15,17 +15,17 @@ description: "gnome-commander – a GNOME file manager"
 <p> <code>GNOME Commander</code> is a fast and powerful graphical filemanager for the GNOME desktop environment, it has a &quot;two-pane&quot; interface in the tradition of Norton and Midnight Commander.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version of program.</dd>
-<dt><code>-l, &#8211;start-left-dir=STRING</code></dt>
+<dt><code>-l, --start-left-dir=STRING</code></dt>
 <dd> Specify the start directory for the left pane</dd>
-<dt><code>-r, &#8211;start-right-dir=STRING</code></dt>
+<dt><code>-r, --start-right-dir=STRING</code></dt>
 <dd> Specify the start directory for the right pane</dd>
-<dt><code>&nbsp;<wbr> &#8211;config-dir=STRING</code></dt>
+<dt><code>&nbsp; --config-dir=STRING</code></dt>
 <dd> Specify the directory for configuration files</dd>
-<dt><code>-d, &#8211;debug=STRING</code></dt>
+<dt><code>-d, --debug=STRING</code></dt>
 <dd> Specify debug flags to use. Debug output will be written to STDOUT.<br/>
  Possible flags:<br/>
  a: set all debug flags<br/>
@@ -48,7 +48,7 @@ description: "gnome-commander – a GNOME file manager"
  y: brief MIME based imageload<br/>
  z: detailed MIME based imageload </dd>
 <dt><code>[gtk,gnome,bonobo options]</code></dt>
-<dd> Standard gtk, gnome, bonobo options are supported. Use <code>&#8211;help</code> to see possible options.</dd></dl>
+<dd> Standard gtk, gnome, bonobo options are supported. Use <code>--help</code> to see possible options.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dt><code>gnome-commander -d nvl</code></dt>
@@ -56,11 +56,8 @@ description: "gnome-commander – a GNOME file manager"
 <h2>FILES</h2>
 <dl>
 <dt><code>~/.gnome-commander/gnome-commander.xml</code></dt>
-<dd>
-</dd><dt>
-</dt><dt><code>~/.gnome-commander/devices</code></dt>
-<dd>
-</dd><dd> List of user defined devices (see &quot;Devices&quot; tab in the &quot;Options&quot; dialog).</dd>
+<dt><code>~/.gnome-commander/devices</code></dt>
+<dd> List of user defined devices (see &quot;Devices&quot; tab in the &quot;Options&quot; dialog).</dd>
 <dt><code>~/.gnome-commander/fav-apps</code></dt>
 <dd> List of user defined applications (see &quot;Programs&quot; tab in the &quot;Options&quot; dialog).</dd>
 <dt><code>~/.gnome-commander/plugins</code></dt>

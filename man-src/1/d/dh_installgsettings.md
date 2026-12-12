@@ -10,7 +10,7 @@ description: "dh_installgsettings – install GSettings overrides and set depend
 
 <p> dh_installgsettings &#8211; install GSettings overrides and set dependencies </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_installgsettings</code> [<i>debhelper options</i>] [<code>&#8211;priority=&lt;number</code>&gt;]</p>
+<p> <code>dh_installgsettings</code> [<i>debhelper options</i>] [<code>--priority=&lt;number</code>&gt;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_installgsettings</code> is a debhelper program that is responsible for installing GSettings override files and generating appropriate dependencies on the GSettings backend. </p>
 <p> The dependency on the backend will be generated in <code>${misc:Depends}</code>.</p>
@@ -28,7 +28,7 @@ description: "dh_installgsettings – install GSettings overrides and set depend
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;priority</code> <i>priority</i></dt>
+<dt><code>--priority</code> <i>priority</i></dt>
 <dd> Use <i>priority</i> (which should be a 2-digit number) as the override priority instead of 10. Higher values than ten can be used by derived distributions (20), blend distributions (50), or site-specific packages (90).</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/7-debhelper/">debhelper</a></i>(7) </p>

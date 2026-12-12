@@ -19,13 +19,13 @@ description: "ETS – Enhanced Transmission Selection scheduler"
 <h2>Classification</h2>
 <p>The ETS qdisc allows three ways to decide which band to enqueue a packet to: </p>
 <p> &#8211; Packet priority can be directly set to a class handle, in which case that<br/>
-&nbsp;<wbr>&nbsp;is the queue where the packet will be put. For example, band number 2 of<br/>
-&nbsp;<wbr>&nbsp;a qdisc with handle of 11: will have classid 11:3. To mark a packet for<br/>
-&nbsp;<wbr>&nbsp;queuing to this band, the packet priority should be set to 0x110003. </p>
+&nbsp;&nbsp;is the queue where the packet will be put. For example, band number 2 of<br/>
+&nbsp;&nbsp;a qdisc with handle of 11: will have classid 11:3. To mark a packet for<br/>
+&nbsp;&nbsp;queuing to this band, the packet priority should be set to 0x110003. </p>
 <p> &#8211; A tc filter attached to the qdisc can put the packet to a band by using<br/>
-&nbsp;<wbr>&nbsp;the&nbsp;<code>flowid</code>&nbsp;keyword. </p>
+&nbsp;&nbsp;the&nbsp;<code>flowid</code>&nbsp;keyword. </p>
 <p> &#8211; As a last resort, the ETS qdisc consults its priomap (see below), which<br/>
-&nbsp;<wbr>&nbsp;maps packets to bands based on packet priority.</p>
+&nbsp;&nbsp;maps packets to bands based on packet priority.</p>
 <h2>Parameters</h2>
 <dl>
 <dt>strict</dt>

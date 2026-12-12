@@ -10,7 +10,7 @@ description: "cockpit-ws – Cockpit web service"
 <p>cockpit-ws &#8211; Cockpit web service</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>cockpit-ws</code> [<code>&#8211;help</code>] [<code>&#8211;port</code>&nbsp;<wbr><i>PORT</i>] [<code>&#8211;no-tls</code>] [<code>&#8211;local-ssh</code>] [<code>&#8211;address</code>&nbsp;<wbr><i>ADDRESS</i>]</dt></dl>
+<dt> <code>cockpit-ws</code> [<code>--help</code>] [<code>--port</code>&nbsp;<i>PORT</i>] [<code>--no-tls</code>] [<code>--local-ssh</code>] [<code>--address</code>&nbsp;<i>ADDRESS</i>]</dt></dl>
 <h2>Description</h2>
 <dd>The <code>cockpit-ws</code> program is the web service component used for communication between the browser application and various configuration tools and services like <code>cockpit-bridge</code>(8). </dd>
 <p> Users or administrators should never need to start this program as it automatically started by <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1) on bootup.</p>
@@ -25,19 +25,19 @@ description: "cockpit-ws – Cockpit web service"
 <h2>Timeout</h2>
 <p>When started via <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1) then <code>cockpit-ws</code> will exit after 90 seconds if nobody logs in, or after the last user is disconnected.</p>
 <h2>Options</h2>
-<p><code>&#8211;help</code></p>
+<p><code>--help</code></p>
 <dl>
 <dd>Show help options.</dd></dl>
-<p> <code>&#8211;local-ssh</code></p>
+<p> <code>--local-ssh</code></p>
 <dl>
 <dd>Normally <code>cockpit-ws</code> uses <code>cockpit-session</code> and PAM to authenticate the user and start a user session. With this option enabled, it will instead authenticate via SSH at 127.0.0.1 port 22.</dd></dl>
-<p> <code>&#8211;port</code> <i>PORT</i></p>
+<p> <code>--port</code> <i>PORT</i></p>
 <dl>
 <dd>Serve HTTP requests <i>PORT</i> instead of port 9090. Usually Cockpit is started on demand by <code>systemd</code> socket activation, and this option has no effect. Update the ListenStream directive cockpit.socket file in the usual <code>systemd</code> manner.</dd></dl>
-<p> <code>&#8211;address</code> <i>ADDRESS</i></p>
+<p> <code>--address</code> <i>ADDRESS</i></p>
 <dl>
 <dd>Bind to address <i>ADDRESS</i> instead of binding to all available addresses. Usually Cockpit is started on demand by <code>systemd</code> socket activation, and this option has no effect. In that case, update the ListenStream directive in the cockpit.socket file in the usual <code>systemd</code> manner.</dd></dl>
-<p> <code>&#8211;no-tls</code></p>
+<p> <code>--no-tls</code></p>
 <dl>
 <dd>Don&#8217;t use TLS.</dd></dl>
 <h2>Environment</h2>

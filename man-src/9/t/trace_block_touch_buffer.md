@@ -13,8 +13,7 @@ description: "trace_block_touch_buffer – mark a buffer accessed"
 <h2>Arguments</h2>
 <p><i>bh</i></p>
 <dl>
-<dd>
-</dd><dd>buffer_head being touched</dd></dl>
+<dd>buffer_head being touched</dd></dl>
 <h2>Description</h2>
 <p>Called from <code>touch_buffer</code>.</p>
 <h2>Authors</h2>

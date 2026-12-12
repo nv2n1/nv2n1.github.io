@@ -28,7 +28,7 @@ description: "ncftpls – Internet file transfer program for scripts"
 <dd> Show all files, if server allows it (as in &quot;/bin/ls -a&quot;).</dd>
 <dt><code>-i </code><i>XX</i></dt>
 <dd> Filter the listing (if server supports it) with the wildcard <i>XX</i>.</dd>
-<dt><code>-x &#8211;</code><i>XX</i></dt>
+<dt><code>-x --</code><i>XX</i></dt>
 <dd> Set the <i>ls</i> flags to use on the server.</dd>
 <dt><code>-u </code><i>XX</i></dt>
 <dd> Use username <i>XX</i> instead of anonymous.</dd>
@@ -52,31 +52,25 @@ description: "ncftpls – Internet file transfer program for scripts"
 <dd> Send raw FTP command <i>XX</i> after each file transferred.</dd>
 <dt><code>-Y </code><i>XX</i></dt>
 <dd> Send raw FTP command <i>XX</i> before logging out.</dd>
-<dt>
-</dt><dd> The <code>-W</code>, <code>-X</code>, and <code>-Y</code> options are useful for advanced users who need to tweak behavior on some servers. For example, users accessing mainframes might need to send some special SITE commands to set blocksize and record format information.</dd>
-<dt>
-</dt><dd> For these options, you can use them multiple times each if you need to send multiple commands. For the <code>-X</code> option, you can use the cookie <code>%s</code> to expand into the name of the file that was transferred.</dd>
+<dd> The <code>-W</code>, <code>-X</code>, and <code>-Y</code> options are useful for advanced users who need to tweak behavior on some servers. For example, users accessing mainframes might need to send some special SITE commands to set blocksize and record format information.</dd>
+<dd> For these options, you can use them multiple times each if you need to send multiple commands. For the <code>-X</code> option, you can use the cookie <code>%s</code> to expand into the name of the file that was transferred.</dd>
 <dt><code>-o </code><i>XX</i></dt>
 <dd> Set advanced option <i>XX</i>.</dd>
-<dt>
-</dt><dd> This option is used primarily for debugging. It sets the value of an internal variable to an integer value. An example usage would be: <code>-o </code><i>useFEAT=0,useCLNT=1</i> which in this case, disables use of the FEAT command and enables the CLNT command. The available variables include: usePASV, useSIZE, useMDTM, useREST, useNLST_a, useNLST_d, useFEAT, useMLSD, useMLST, useCLNT, useHELP_SITE, useSITE_UTIME, STATfileParamWorks, NLSTfileParamWorks, require20, allowProxyForPORT, doNotGetStartCWD.</dd></dl>
+<dd> This option is used primarily for debugging. It sets the value of an internal variable to an integer value. An example usage would be: <code>-o </code><i>useFEAT=0,useCLNT=1</i> which in this case, disables use of the FEAT command and enables the CLNT command. The available variables include: usePASV, useSIZE, useMDTM, useREST, useNLST_a, useNLST_d, useFEAT, useMLSD, useMLST, useCLNT, useHELP_SITE, useSITE_UTIME, STATfileParamWorks, NLSTfileParamWorks, require20, allowProxyForPORT, doNotGetStartCWD.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> The purpose of <i>ncftpls</i> is to do remote directory listings using the File Transfer Protocol without entering an interactive shell. This lets you write shell scripts or other unattended processes that can do FTP. </p>
 <p> The default behavior is to print the directory listing in columnized format (i.e. ls -CF), but that is not very useful for scripting. This example uses the <code>-1</code> flag, to print one file per line:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> $ ncftpls -1 <a href="ftp://ftp.ncftp.com/pub/ncftp/">ftp://ftp.ncftp.com/pub/ncftp/</a></dd></dl>
 <p> You can also do a remote &quot;ls -l&quot;, by using &quot;ncftpls -l&quot;. If you want to try other flags, you have to use them with the <code>-x</code> flag. For example, if you wanted to do a remote &quot;ls -lrt&quot;, you could do this:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> $ ncftpls -x &quot;-lrt&quot; <a href="ftp://ftp.ncftp.com/pub/ncftp/">ftp://ftp.ncftp.com/pub/ncftp/</a></dd></dl>
 <p> By default the program tries to open the remote host and login anonymously, but you can specify a username and password information like you can with <i>ncftpget</i> or <i>ncftpput</i>. </p>
 <p> Note that the standard specifies that URL pathnames are are relative pathnames. For FTP, this means that URLs specify relative pathnames from the start directory, which for user logins, are typically the user&#8217;s home directory. If you want to use absolute pathnames, you need to include a literal slash, using the &quot;%2F&quot; code for a &quot;/&quot; character. Examples:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> $ ncftpls -u linus <a href="ftp://ftp.kernel.org/%2Fusr/src/">ftp://ftp.kernel.org/%2Fusr/src/</a><br/>
  $ ncftpls <a href="ftp://steve@ftp.apple.com/%2Fetc/">ftp://steve@ftp.apple.com/%2Fetc/</a></dd></dl>
 <h2>DIAGNOSTICS</h2>

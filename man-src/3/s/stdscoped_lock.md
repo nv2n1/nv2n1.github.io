@@ -4,6 +4,7 @@ name: "stdscoped_lock"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdscoped_lock/"
+description: "std::scoped_lock - std::scoped_lock"
 ---
 
 std::scoped_lock - std::scoped_lock
@@ -28,14 +29,14 @@ mutex_type (if sizeof...(MutexTypes)==1) Mutex, the sole type in MutexTypes...
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a scoped_lock, optionally locking the given mutexes 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a scoped_lock, optionally locking the given mutexes 
 constructor <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;destructs the scoped_lock object, unlocks the underlying mutexes 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;destructs the scoped_lock object, unlocks the underlying mutexes 
 destructor <i>(public member function)</i> 
 
  
 operator= not copy-assignable 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i> 
 [deleted]
 
 <h2>Example</h2>
@@ -120,18 +121,18 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;alice and bob are waiting for locks 
-&nbsp;<wbr>&nbsp;alice and bob got locks 
-&nbsp;<wbr>&nbsp;christina and bob are waiting for locks 
-&nbsp;<wbr>&nbsp;christina and alice are waiting for locks 
-&nbsp;<wbr>&nbsp;dave and bob are waiting for locks 
-&nbsp;<wbr>&nbsp;dave and bob got locks 
-&nbsp;<wbr>&nbsp;christina and alice got locks 
-&nbsp;<wbr>&nbsp;christina and bob got locks 
-&nbsp;<wbr>&nbsp;Employee alice has lunch partners: bob christina 
-&nbsp;<wbr>&nbsp;Employee bob has lunch partners: alice dave christina 
-&nbsp;<wbr>&nbsp;Employee christina has lunch partners: alice bob 
-&nbsp;<wbr>&nbsp;Employee dave has lunch partners: bob 
+&nbsp;&nbsp;alice and bob are waiting for locks 
+&nbsp;&nbsp;alice and bob got locks 
+&nbsp;&nbsp;christina and bob are waiting for locks 
+&nbsp;&nbsp;christina and alice are waiting for locks 
+&nbsp;&nbsp;dave and bob are waiting for locks 
+&nbsp;&nbsp;dave and bob got locks 
+&nbsp;&nbsp;christina and alice got locks 
+&nbsp;&nbsp;christina and bob got locks 
+&nbsp;&nbsp;Employee alice has lunch partners: bob christina 
+&nbsp;&nbsp;Employee bob has lunch partners: alice dave christina 
+&nbsp;&nbsp;Employee christina has lunch partners: alice bob 
+&nbsp;&nbsp;Employee dave has lunch partners: bob 
 
  
 
@@ -148,8 +149,8 @@ LWG_2981 C++17 redundant deduction guide from scoped_lock&lt;MutexTypes...&gt; w
 <h2>See also</h2>
 
 unique_lock implements movable mutex ownership wrapper 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 lock_guard implements a strictly scope-based mutex ownership wrapper 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

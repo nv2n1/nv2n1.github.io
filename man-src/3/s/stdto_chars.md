@@ -4,6 +4,7 @@ name: "stdto_chars"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdto_chars/"
+description: "std::to_chars - std::to_chars"
 ---
 
 std::to_chars - std::to_chars
@@ -84,7 +85,7 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;42 
+&nbsp;&nbsp;42 
 
  
 
@@ -101,16 +102,16 @@ LWG_2955 C++17 this function was in &lt;utility&gt; and used std::error_code mov
 <h2>See also</h2>
 
 from_chars converts a character sequence to an integer or floating-point value 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 
 to_string converts an integral or floating point value to string 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 
 printf 
 fprintf 
 sprintf 
 snprintf prints formatted output to stdout, a file stream or a buffer 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;inserts formatted data 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inserts formatted data 
 operator&lt;&lt; <i>(public member function of std::basic_ostream&lt;CharT,Traits&gt;)</i> 

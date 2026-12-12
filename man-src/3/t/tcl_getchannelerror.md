@@ -59,39 +59,25 @@ void
 <p> Given the information above the following public functions of the Tcl C API are affected by these changes. I.e. when these functions are called the channel may now contain a stored arbitrary error message requiring processing by the caller. </p>
 <dl COMPACT>
 <dt><code>Tcl_StackChannel</code></dt>
-<dd>
-</dd><dt><code>Tcl_Seek</code></dt>
-<dd>
-</dd><dt><code>Tcl_Tell</code></dt>
-<dd>
-</dd><dt><code>Tcl_ReadRaw</code></dt>
-<dd>
-</dd><dt><code>Tcl_Read</code></dt>
-<dd>
-</dd><dt><code>Tcl_ReadChars</code></dt>
-<dd>
-</dd><dt><code>Tcl_Gets</code></dt>
-<dd>
-</dd><dt><code>Tcl_GetsObj</code></dt>
-<dd>
-</dd><dt><code>Tcl_Flush</code></dt>
-<dd>
-</dd><dt><code>Tcl_WriteRaw</code></dt>
-<dd>
-</dd><dt><code>Tcl_WriteObj</code></dt>
-<dd>
-</dd><dt><code>Tcl_Write</code></dt>
-<dd>
-</dd><dt><code>Tcl_WriteChars</code></dt>
-<dd></dd></dl>
+<dt><code>Tcl_Seek</code></dt>
+<dt><code>Tcl_Tell</code></dt>
+<dt><code>Tcl_ReadRaw</code></dt>
+<dt><code>Tcl_Read</code></dt>
+<dt><code>Tcl_ReadChars</code></dt>
+<dt><code>Tcl_Gets</code></dt>
+<dt><code>Tcl_GetsObj</code></dt>
+<dt><code>Tcl_Flush</code></dt>
+<dt><code>Tcl_WriteRaw</code></dt>
+<dt><code>Tcl_WriteObj</code></dt>
+<dt><code>Tcl_Write</code></dt>
+<dt><code>Tcl_WriteChars</code></dt>
+</dl>
 <p> All other API functions are unchanged. Especially the functions below leave all their error information in the interpreter result. </p>
 <dl COMPACT>
 <dt><code>Tcl_Close</code></dt>
-<dd>
-</dd><dt><code>Tcl_UnregisterChannel</code></dt>
-<dd>
-</dd><dt><code>Tcl_UnstackChannel</code></dt>
-<dd></dd></dl>
+<dt><code>Tcl_UnregisterChannel</code></dt>
+<dt><code>Tcl_UnstackChannel</code></dt>
+</dl>
 <h2>See Also</h2>
 <p><a href="/docs/linux/man/3-tcl_close/">Tcl_Close</a>(3), <a href="/docs/linux/man/3-tcl_openfilechannel/">Tcl_OpenFileChannel</a>(3), <a href="/docs/linux/man/3-tcl_seterrno/">Tcl_SetErrno</a>(3) </p>
 <h2>Keywords</h2>

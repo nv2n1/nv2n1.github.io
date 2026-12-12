@@ -45,7 +45,7 @@ description: "myproxy-admin-adduser – add a user or service credential"
 <dd>Allow the specified entity to retrieve credentials. See <code>-x</code> and <code>-X</code> options for controlling name matching behavior.</dd>
 <dt><code>-R</code><i> name</i></dt>
 <dd>Allow the specified entity to renew credentials. See <code>-x</code> and <code>-X</code> options for controlling name matching behavior. This option implies <code>-n</code> since passphrase authentication is not used for credential renewal.</dd>
-<dt><code>-Z</code><i> name, </i><code>&#8211;retrievable_by_cert</code><i> name</i></dt>
+<dt><code>-Z</code><i> name, </i><code>--retrievable_by_cert</code><i> name</i></dt>
 <dd>Allow the specified entity to retrieve credentials without a passphrase. See <code>-x</code> and <code>-X</code> options for controlling name matching behavior. This option implies <code>-n</code>.</dd>
 <dt><code>-x</code></dt>
 <dd>Specifies that names used with following options <code>-r</code>, <code>-R</code>, and <code>-Z</code> will be matched against the full certificate subject distinguished name (DN) according to <code>REGULAR EXPRESSIONS</code> in <code><a href="/docs/linux/man/5-myproxy-server-config/">myproxy-server.config</a></code>(5).</dd>

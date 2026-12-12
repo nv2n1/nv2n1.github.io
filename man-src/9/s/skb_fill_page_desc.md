@@ -13,8 +13,7 @@ description: "skb_fill_page_desc – initialise a paged fragment in an skb"
 <h2>Arguments</h2>
 <p><i>skb</i></p>
 <dl>
-<dd>
-</dd><dd>buffer containing fragment to be initialised</dd></dl>
+<dd>buffer containing fragment to be initialised</dd></dl>
 <p> <i>i</i></p>
 <dl>
 <dd>paged fragment index to initialise</dd></dl>

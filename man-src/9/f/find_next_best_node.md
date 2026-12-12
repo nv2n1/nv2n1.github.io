@@ -4,6 +4,7 @@ name: "find_next_best_node"
 section: "9"
 letter: "f"
 url: "/docs/linux/man/9-find_next_best_node/"
+description: "find_next_best_node - find the next node that should appear in a given node's fallback list"
 ---
 
 find_next_best_node - find the next node that should appear in a given node's fallback list
@@ -15,7 +16,7 @@ find_next_best_node - find the next node that should appear in a given node's fa
 <h2>Arguments</h2>
 
 <i>node</i>
-<dl><dd></dd><dd>node whose fallback list we're appending</dd></dl>
+<dl><dd>node whose fallback list we're appending</dd></dl>
  
 
  <i>used_node_mask</i>

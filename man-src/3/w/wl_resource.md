@@ -4,6 +4,7 @@ name: "wl_resource"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-wl_resource/"
+description: "wl_resource -"
 ---
 
 wl_resource -

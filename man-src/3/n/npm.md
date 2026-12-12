@@ -40,8 +40,7 @@ npm.load([configObject,] function (er, npm) {
 <dd><code>npm.config.set(key, val)</code></dd>
 <dt>&bull;</dt>
 <dd><code>npm.config.del(key)</code></dd>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd><code>npm.dir</code> or <code>npm.root</code></dd>
 <dd>The <code>node_modules</code> directory where npm will operate.</dd>
 <dt>&bull;</dt>
@@ -56,7 +55,7 @@ npm.load([configObject,] function (er, npm) {
 <dt>&bull;</dt>
 <dd><code>npm.deref</code></dd>
 <dd>Get the &quot;real&quot; name for a command that has either an alias or abbreviation.</dd>
-<dd></dd></dl>
+</dl>
 <h2>Magic</h2>
 <p>For each of the methods in the <code>npm.commands</code> hash, a method is added to the npm object, which takes a set of positional string arguments rather than an array and a callback. </p>
 <p> If the last argument is a callback, then it will use the supplied callback. However, if no callback is provided, then it will print out the error or results. </p>
@@ -66,7 +65,7 @@ npm.load([configObject,] function (er, npm) {
 <pre>&gt; npm = require(&quot;npm&quot;)
 &gt; npm.load() // wait a sec...
 &gt; npm.install(&quot;dnode&quot;, &quot;express&quot;)</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> Note that that <i>won&#8217;t</i> work in a node program, since the <code>install</code> method will get called before the configuration load is completed.</p>
 <h2>Abbrevs</h2>
 <p>In order to support <code>npm ins foo</code> instead of <code>npm install foo</code>, the <code>npm.commands</code> object has a set of abbreviations as well as the full method names. Use the <code>npm.deref</code> method to find the real name. </p>
@@ -74,4 +73,4 @@ npm.load([configObject,] function (er, npm) {
 <dl>
 <dd>
 <pre>var cmd = npm.deref(&quot;unp&quot;) // cmd === &quot;unpublish&quot;</pre>
-</dd><dd></dd></dl>
+</dd></dl>

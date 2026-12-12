@@ -11,8 +11,7 @@ description: "npm-outdated – Check for outdated packages"
 <p> <code>npm-outdated</code> &#8211; Check for outdated packages </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm outdated[[&lt;@scope&gt; / ]&lt;pkg&gt;...]
 </code></pre>
@@ -23,15 +22,15 @@ npm outdated[[&lt;@scope&gt; / ]&lt;pkg&gt;...]
 <dl>
 <dl>
 <dt>&bull;</dt>
-<dd> <code>wanted</code> is the maximum version of the package that satisfies the semver range specified in <code>package.json</code>. If there&#8217;s no available semver range (i.e. you&#8217;re running <code>npm outdated &#8211;global</code>, or the package isn&#8217;t included in <code>package.json</code>), then <code>wanted</code> shows the currently-installed version.</dd>
+<dd> <code>wanted</code> is the maximum version of the package that satisfies the semver range specified in <code>package.json</code>. If there&#8217;s no available semver range (i.e. you&#8217;re running <code>npm outdated --global</code>, or the package isn&#8217;t included in <code>package.json</code>), then <code>wanted</code> shows the currently-installed version.</dd>
 <dt>&bull;</dt>
 <dd> <code>latest</code> is the version of the package tagged as latest in the registry. Running <code>npm publish</code> with no special configuration will publish the package with a dist-tag of <code>latest</code>. This may or may not be the maximum version of the package, or the most-recently published version of the package, depending on how the package&#8217;s developer manages the latest dist-tag <i>npm-dist-tag</i>.</dd>
 <dt>&bull;</dt>
 <dd> <code>location</code> is where in the dependency tree the package is located. Note that <code>npm outdated</code> defaults to a depth of 0, so unless you override that, you&#8217;ll always be seeing only top-level dependencies that are outdated.</dd>
 <dt>&bull;</dt>
-<dd> <code>package type</code> (when using <code>&#8211;long</code> / <code>-l</code>) tells you whether this package is a <code>dependency</code> or a <code>devDependency</code>. Packages not included in <code>package.json</code> are always marked <code>dependencies</code>.</dd>
+<dd> <code>package type</code> (when using <code>--long</code> / <code>-l</code>) tells you whether this package is a <code>dependency</code> or a <code>devDependency</code>. Packages not included in <code>package.json</code> are always marked <code>dependencies</code>.</dd>
 <dt>&bull;</dt>
-<dd> <code>homepage</code> (when using <code>&#8211;long</code> / <code>-l</code>) is the <code>homepage</code> value contained in the package&#8217;s <code>package.json</code></dd>
+<dd> <code>homepage</code> (when using <code>--long</code> / <code>-l</code>) is the <code>homepage</code> value contained in the package&#8217;s <code>package.json</code></dd>
 <dt>&bull;</dt>
 <dd> Red means there&#8217;s a newer version matching your semver requirements, so you should update now.</dd>
 <dt>&bull;</dt>
@@ -40,8 +39,7 @@ npm outdated[[&lt;@scope&gt; / ]&lt;pkg&gt;...]
 </dl>
 <h3>An example</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ npm outdated
 Package      Current   Wanted   Latest  Location
@@ -54,8 +52,7 @@ once           1.3.2    1.3.3    1.3.3  test-outdated-output
 </dd></dl>
 <p> With these <code>dependencies</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 {
   &quot;glob&quot;: &quot;^5.0.15&quot;,

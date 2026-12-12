@@ -4,6 +4,7 @@ name: "operator-stdmove_iterator"
 section: "3"
 letter: "o"
 url: "/docs/linux/man/3-operator-stdmove_iterator/"
+description: "operator-(std::move_iterator) - operator-(std::move_iterator)"
 ---
 
 operator-(std::move_iterator) - operator-(std::move_iterator)

@@ -18,19 +18,17 @@ description: "dgtts2.f –"
 <p> <code>DGTTS2</code> solves a system of linear equations with a tridiagonal matrix using the LU factorization computed by sgttrf. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DGTTS2 solves one of the systems of equations
     A*X = B  or  A**T*X = B,
  with a tridiagonal matrix A using the LU factorization computed
  by DGTTRF.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ITRANS</i> </dd>
+<dd> <i>ITRANS</i> </dd>
 <pre>
           ITRANS is INTEGER
           Specifies the form of the system of equations.
@@ -93,18 +91,16 @@ IPIV(i) = i indicates a row interchange was not required.
           LDB is INTEGER
           The leading dimension of the array B.  LDB &gt;= max(1,N).
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 129 of file dgtts2.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

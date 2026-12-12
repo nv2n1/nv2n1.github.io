@@ -4,6 +4,7 @@ name: "stdenable_shared_from_thisoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdenable_shared_from_thisoperator/"
+description: "std::enable_shared_from_this<T>::operator= - std::enable_shared_from_this<T>::operator="
 ---
 
 std::enable_shared_from_this&lt;T&gt;::operator= - std::enable_shared_from_this&lt;T&gt;::operator=
@@ -62,10 +63,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;4
+&nbsp;&nbsp;4
 
 <h2>See also</h2>
 
 shared_ptr smart pointer with shared object ownership semantics 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemfilesystem_errorpath1path2"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemfilesystem_errorpath1path2/"
+description: "std::experimental::filesystem::filesystem_error::path1,path2 - std::experimental::filesystem::filesystem_error::path1,path2"
 ---
 
 std::experimental::filesystem::filesystem_error::path1,path2 - std::experimental::filesystem::filesystem_error::path1,path2

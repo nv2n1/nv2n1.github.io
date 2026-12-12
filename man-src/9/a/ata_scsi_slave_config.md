@@ -13,8 +13,7 @@ description: "ata_scsi_slave_config – Set SCSI device attributes"
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI device to examine</dd></dl>
+<dd>SCSI device to examine</dd></dl>
 <h2>Description</h2>
 <p>This is called before we actually start reading and writing to the device, to configure certain SCSI mid-layer behaviors. </p>
 <p> LOCKING: Defined by SCSI layer. We don&#8217;t really care.</p>

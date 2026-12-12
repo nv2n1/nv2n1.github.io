@@ -13,8 +13,7 @@ description: "usb_copy_descriptors – copy a vector of USB descriptors"
 <h2>Arguments</h2>
 <p><i>src</i></p>
 <dl>
-<dd>
-</dd><dd>null-terminated vector to copy</dd></dl>
+<dd>null-terminated vector to copy</dd></dl>
 <h2>Context</h2>
 <p>initialization code, which may sleep</p>
 <h2>Description</h2>

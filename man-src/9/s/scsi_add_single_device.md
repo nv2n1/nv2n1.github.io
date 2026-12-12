@@ -13,8 +13,7 @@ description: "scsi_add_single_device – Respond to user request to probe for/ad
 <h2>Arguments</h2>
 <p><i>host</i></p>
 <dl>
-<dd>
-</dd><dd>user-supplied decimal integer</dd></dl>
+<dd>user-supplied decimal integer</dd></dl>
 <p> <i>channel</i></p>
 <dl>
 <dd>user-supplied decimal integer</dd></dl>

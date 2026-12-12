@@ -4,6 +4,7 @@ name: "stdinitializer_listend"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdinitializer_listend/"
+description: "std::initializer_list<T>::end - std::initializer_list<T>::end"
 ---
 
 std::initializer_list&lt;T&gt;::end - std::initializer_list&lt;T&gt;::end
@@ -31,5 +32,5 @@ Constant
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns a pointer to the first element 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns a pointer to the first element 
 begin <i>(public member function)</i> 

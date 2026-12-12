@@ -5,6 +5,7 @@ name: "perllocale"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perllocale/"
+description: "perllocale - Perl locale handling (internationalization and localization)"
 ---
 
 perllocale - Perl locale handling (internationalization and localization) 
@@ -32,10 +33,8 @@ perllocale - Perl locale handling (internationalization and localization)
 <dt>Category &quot;LC_NUMERIC&quot;: Numeric formatting
 </dt><dd> This indicates how numbers should be formatted for human readability, for example the character used as the decimal point.
 </dd><dt>Category &quot;LC_MONETARY&quot;: Formatting of monetary amounts
-</dt><dd> 
-</dd><dt>Category &quot;LC_TIME&quot;: Date/Time formatting
-</dt><dd> 
-</dd><dt>Category &quot;LC_MESSAGES&quot;: Error and other messages
+</dt><dt>Category &quot;LC_TIME&quot;: Date/Time formatting
+</dt><dt>Category &quot;LC_MESSAGES&quot;: Error and other messages
 </dt><dd> This is used by Perl itself only for accessing operating system error messages via $! and $^E.
 </dd><dt>Category &quot;LC_COLLATE&quot;: Collation
 </dt><dd> This indicates the ordering of letters for comparison and sorting. In Latin alphabets, for example, ``b'', generally follows ``a''.
@@ -94,8 +93,7 @@ perllocale - Perl locale handling (internationalization and localization)
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Note that all C programs (including the perl interpreter, which is written in C) always have an underlying locale. That locale is the ``C'' locale unless changed by a call to <b>setlocale()</b>. When Perl starts up, it changes the underlying locale to the one which is indicated by the ``ENVIRONMENT''. When using the POSIX module or writing XS code, it is important to keep in mind that the underlying locale may be something other than ``C'', even if the program hasn't explicitly changed it. 
 </dd></dl>
 
@@ -113,8 +111,7 @@ perllocale - Perl locale handling (internationalization and localization)
 </dl>
 
 <dt><b>Under </b>&quot;&quot;use locale&quot;;&quot;
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt>&bull;
 </dt><dd> All the above operations
@@ -859,26 +856,11 @@ print "\n";
 
 
 <dt><a HREF="#lbAS">LOCALE CATEGORIES</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAZ">SECURITY</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBA">ENVIRONMENT</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBC">NOTES</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBK">Unicode and UTF-8</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBL">BUGS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBP">SEE ALSO</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBQ">HISTORY</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAZ">SECURITY</a>
+</dt><dt><a HREF="#lbBA">ENVIRONMENT</a>
+</dt><dt><a HREF="#lbBC">NOTES</a>
+</dt><dt><a HREF="#lbBK">Unicode and UTF-8</a>
+</dt><dt><a HREF="#lbBL">BUGS</a>
+</dt><dt><a HREF="#lbBP">SEE ALSO</a>
+</dt><dt><a HREF="#lbBQ">HISTORY</a>
+</dt></dl>

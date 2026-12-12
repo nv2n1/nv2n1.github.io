@@ -4,6 +4,7 @@ name: "ncl_mapaci"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapaci/"
+description: "MAPACI - Normally used to pick colors for the areas created by the boundary lines added to an area map by a call to MAPBLA. Note that this function should..."
 ---
 
 MAPACI - Normally used to pick colors for the areas created by the boundary lines added to an area map by a call to MAPBLA. Note that this function should not be used to select color indices for areas defined by the new map database &quot;Earth..1&quot;, which was created in 1998; for that purpose, use EZMAPB functions instead (in particular, MPISCI). 

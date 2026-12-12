@@ -22,8 +22,7 @@ int attr_multif(int fd, attr_multiop_t *oplist,
 <p> <i>Path</i> points to a path name for a filesystem object, and <i>fd</i> refers to the file descriptor associated with a file. The <i>oplist</i> is an array of <tt>attr_multiop_t</tt> structures. Each element in that array describes a single attribute operation and provides all the information required to carry out that operation and to check for success or failure of that operation. <i>Count</i> tells how many elements are in the <i>oplist</i> array. </p>
 <p> [c p a] The contents of an <tt>attr_multiop_t</tt> structure include the following members: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 int am_opcode;      /* which operation to perform (see below) */
 int am_error;       /* [out arg] result of this sub-op (an errno) */
@@ -35,8 +34,7 @@ int am_flags;       /* flags (bit-wise OR of #defines below) */
 </dd></dl>
 <p> The <i>am_opcode</i> field defines how the remaining fields are to be interpreted and can take on one of the following values: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <tt>
 ATTR_OP_GET /* return the indicated attr's value */

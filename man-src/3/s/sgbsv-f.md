@@ -26,7 +26,7 @@ SGBSV computes the solution to system of linear equations A * X = B for GB matri
  and unit lower triangular matrices with KL subdiagonals, and U is
  upper triangular with KL+KU superdiagonals. The factored form of A
  is then used to solve the system of equations A * X = B.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -76,7 +76,7 @@ SGBSV computes the solution to system of linear equations A * X = B for GB matri
  &gt; 0: if INFO = i, U(i,i) is exactly zero. The factorization
  has been completed, but the factor U is exactly
  singular, and the solution has not been computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -101,7 +101,7 @@ SGBSV computes the solution to system of linear equations A * X = B for GB matri
  Array elements marked * are not used by the routine; elements marked
  + need not be set on entry, but are required by the routine to store
  elements of U because of fill-in resulting from the row interchanges.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 163 of file sgbsv.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

@@ -5,6 +5,7 @@ name: "abrt-action-notify"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-action-notify/"
+description: "abrt-action-notify - Announces a new occurrence of problem via all accessible channels"
 ---
 
 abrt-action-notify - Announces a new occurrence of problem via all accessible channels 
@@ -28,8 +29,7 @@ abrt-action-notify - Announces a new occurrence of problem via all accessible ch
  <i>abrt-action-notify</i> is used to notify new problems and consecutive occurrences of a single problem for all crash types. 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 EVENT=notify package!=
     abrt-action-notify
 </pre></dd></dl>
@@ -40,32 +40,27 @@ EVENT=notify package!=
 
  -v, --verbose
 <dl>
-<dt>
-</dt><dd> Be verbose</dd></dl>
+<dd> Be verbose</dd></dl>
  
 
  -d, --problem-dir PROBLEM_DIR
 <dl>
-<dt>
-</dt><dd> Problem directory [Default: current directory]</dd></dl>
+<dd> Problem directory [Default: current directory]</dd></dl>
  
 
  -h, --help
 <dl>
-<dt>
-</dt><dd> Show help message</dd></dl>
+<dd> Show help message</dd></dl>
  
 
  -a, --autoreporting
 <dl>
-<dt>
-</dt><dd> Force to run autoreporting event</dd></dl>
+<dd> Force to run autoreporting event</dd></dl>
  
 
  -e, --autoreporting-event AUTOREPORTING_EVENT
 <dl>
-<dt>
-</dt><dd> Overwrite autoreporting event name</dd></dl>
+<dd> Overwrite autoreporting event name</dd></dl>
 
 <h2>ENVIRONMENT</h2>
 
@@ -73,8 +68,7 @@ EVENT=notify package!=
 
  ABRT_VERBOSE
 <dl>
-<dt>
-</dt><dd> ABRT verbosity level</dd></dl>
+<dd> ABRT verbosity level</dd></dl>
 
 <h2>FILES</h2>
 
@@ -84,14 +78,12 @@ EVENT=notify package!=
 
  AutoreportingEnabled
 <dl>
-<dt>
-</dt><dd> If enabled, abrt-action-notify runs AutoreportingEvent</dd></dl>
+<dd> If enabled, abrt-action-notify runs AutoreportingEvent</dd></dl>
  
 
  AutoreportingEvent
 <dl>
-<dt>
-</dt><dd> Name of event to be run if autoreporting is enabled</dd></dl>
+<dd> Name of event to be run if autoreporting is enabled</dd></dl>
 
 <h2>SEE ALSO</h2>
 
@@ -104,5 +96,4 @@ EVENT=notify package!=
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

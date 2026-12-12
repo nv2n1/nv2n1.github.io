@@ -9,7 +9,7 @@ description: "GeodSolve — perform geodesic calculations"
 
 <p>GeodSolve &#8212; perform geodesic calculations </p>
 <h2>Synopsis</h2>
-<p><code>GeodSolve</code> [ <code>-i</code> | <code>-l</code> <i>lat1</i> <i>lon1</i> <i>azi1</i> ] [ <code>-a</code> ] [ <code>-e</code> <i>a</i> <i>f</i> ] <code>-u</code> ] [ <code>-d</code> | <code>-:</code> ] [ <code>-b</code> ] [ <code>-f</code> ] [ <code>-p</code> <i>prec</i> ] [ <code>-E</code> ] [ <code>&#8211;comment-delimiter</code> <i>commentdelim</i> ] [ <code>&#8211;version</code> | <code>-h</code> | <code>&#8211;help</code> ] [ <code>&#8211;input-file</code> <i>infile</i> | <code>&#8211;input-string</code> <i>instring</i> ] [ <code>&#8211;line-separator</code> <i>linesep</i> ] [ <code>&#8211;output-file</code> <i>outfile</i> ]</p>
+<p><code>GeodSolve</code> [ <code>-i</code> | <code>-l</code> <i>lat1</i> <i>lon1</i> <i>azi1</i> ] [ <code>-a</code> ] [ <code>-e</code> <i>a</i> <i>f</i> ] <code>-u</code> ] [ <code>-d</code> | <code>-:</code> ] [ <code>-b</code> ] [ <code>-f</code> ] [ <code>-p</code> <i>prec</i> ] [ <code>-E</code> ] [ <code>--comment-delimiter</code> <i>commentdelim</i> ] [ <code>--version</code> | <code>-h</code> | <code>--help</code> ] [ <code>--input-file</code> <i>infile</i> | <code>--input-string</code> <i>instring</i> ] [ <code>--line-separator</code> <i>linesep</i> ] [ <code>--output-file</code> <i>outfile</i> ]</p>
 <h2>Description</h2>
 <p>The shortest path between two points on the ellipsoid at (<i>lat1</i>, <i>lon1</i>) and (<i>lat2</i>, <i>lon2</i>) is called the geodesic. Its length is <i>s12</i> and the geodesic from point 1 to point 2 has forward azimuths <i>azi1</i> and <i>azi2</i> at the two end points. </p>
 <p> <code>GeodSolve</code> operates in one of three modes:</p>
@@ -44,21 +44,21 @@ description: "GeodSolve — perform geodesic calculations"
 <dd>set the output precision to <i>prec</i> (default 3); <i>prec</i> is the precision relative to 1 m. See &#8220;PRECISION&#8221;.</dd>
 <dt><code>-E</code></dt>
 <dd>use &#8220;exact&#8221; algorithms (based on elliptic integrals) for the geodesic calculations. These are more accurate than the (default) series expansions for |<i>f</i>| &gt; 0.02.</dd>
-<dt><code>&#8211;comment-delimiter</code></dt>
+<dt><code>--comment-delimiter</code></dt>
 <dd>set the comment delimiter to <i>commentdelim</i> (e.g., &#8220;#&#8221; or &#8220;//&#8221;). If set, the input lines will be scanned for this delimiter and, if found, the delimiter and the rest of the line will be removed prior to processing and subsequently appended to the output line (separated by a space).</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>print version and exit.</dd>
 <dt><code>-h</code></dt>
 <dd>print usage and exit.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>print full documentation and exit.</dd>
-<dt><code>&#8211;input-file</code></dt>
+<dt><code>--input-file</code></dt>
 <dd>read input from the file <i>infile</i> instead of from standard input; a file name of &#8220;-&#8221; stands for standard input.</dd>
-<dt><code>&#8211;input-string</code></dt>
+<dt><code>--input-string</code></dt>
 <dd>read input from the string <i>instring</i> instead of from standard input. All occurrences of the line separator character (default is a semicolon) in <i>instring</i> are converted to newlines before the reading begins.</dd>
-<dt><code>&#8211;line-separator</code></dt>
+<dt><code>--line-separator</code></dt>
 <dd>set the line separator character to <i>linesep</i>. By default this is a semicolon.</dd>
-<dt><code>&#8211;output-file</code></dt>
+<dt><code>--output-file</code></dt>
 <dd>write output to the file <i>outfile</i> instead of to standard output; a file name of &#8220;-&#8221; stands for standard output.</dd></dl>
 <h2>Input</h2>
 <p><code>GeodSolve</code> measures all angles in degrees and all lengths (<i>s12</i>) in meters. On input angles (latitude, longitude, azimuth, arc length) can be as decimal degrees or degrees (d), minutes (&#8216;), seconds (&#8220;). A decimal point can only appear in the least significant component and the designator (d, &#8216;, or &#8221;) for this component is optional; thus <tt>&quot;40d30&quot;</tt>, <tt>&quot;40d30'&quot;</tt>, <tt>&quot;40.5d&quot;</tt>, and <tt>40.5</tt> are all equivalent. By default, latitude precedes longitude for each point; however on input either may be given first by appending (or prepending) <i>N</i> or <i>S</i> to the latitude and <i>E</i> or <i>W</i> to the longitude. Azimuths are measured clockwise from north; however this may be overridden with <i>E</i> or <i>W</i>. </p>

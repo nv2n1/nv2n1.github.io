@@ -4,6 +4,7 @@ name: "shorewall6-modules"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-shorewall6-modules/"
+description: "modules - shorewall6 file"
 ---
 
 modules - shorewall6 file

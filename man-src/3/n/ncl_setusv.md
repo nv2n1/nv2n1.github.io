@@ -4,6 +4,7 @@ name: "ncl_setusv"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_setusv/"
+description: "SETUSV - sets the value of one of the internal parameters of SPPS."
 ---
 
 SETUSV - sets the value of one of the internal parameters of SPPS.

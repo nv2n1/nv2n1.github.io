@@ -4,6 +4,7 @@ name: "stdregex_traitsregex_traits"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdregex_traitsregex_traits/"
+description: "std::regex_traits<CharT>::regex_traits - std::regex_traits<CharT>::regex_traits"
 ---
 
 std::regex_traits&lt;CharT&gt;::regex_traits - std::regex_traits&lt;CharT&gt;::regex_traits
@@ -36,4 +37,4 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;The regex locale is en_US.utf8
+&nbsp;&nbsp;The regex locale is en_US.utf8

@@ -4,6 +4,7 @@ name: "lintianlab"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintianlab/"
+description: "Lintian::Lab -- Interface to the Lintian Lab"
 ---
 
 Lintian::Lab -- Interface to the Lintian Lab 
@@ -38,7 +39,7 @@ Lintian::Lab -- Interface to the Lintian Lab
  The first argument can be a processable. In that case all other arguments are ignored. 
  If the first calling convention is used then this method will search for an existing package. The EXTRA argument can be used to narrow the search or even to add a new entry. 
  EXTRA consists of (in order):
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>version
 </dd><dt>&bull;
 </dt><dd>arch (ignored if TYPE is ``source'')</dd></dl></dl><dl COMPACT><dd>If version or arch is omitted (or if it is undef) then that search parameter is consider a wildcard for ``any''. Example: 
@@ -87,7 +88,7 @@ Lintian::Lab -- Interface to the Lintian Lab
  The lab will <i>not</i> be opened by this method. This should be done afterwards by invoking the ``open'' method. 
 
  OPTS (if present) is a hashref containing options. The following options are accepted:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>keep-lab
+</dd><dl COMPACT><dl COMPACT><dt>keep-lab
 </dt><dd>If ``keep-lab'' points to a truth value the temporary directory will <i>not</i> be removed by closing the lab (nor exiting the application). However, explicitly calling ``remove'' will remove the lab.
 </dd><dt>mode
 </dt><dd>If present, this will be used as mode for creating directories. Will default to 0777 if not specified. It is passed to mkdir and is thus subject to umask settings.</dd></dl></dl><dl COMPACT><dd>Note: This will not create parent directories of ``dir'' and will croak if these does not exist. 

@@ -14,8 +14,7 @@ description: "list_first_entry – get the first element from a list"
 <h2>Arguments</h2>
 <p><i>ptr</i></p>
 <dl>
-<dd>
-</dd><dd>the list head to take the element from.</dd></dl>
+<dd>the list head to take the element from.</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>the type of the struct this is embedded in.</dd></dl>

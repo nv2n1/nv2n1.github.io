@@ -15,14 +15,12 @@ description: "rev – reverse lines characterwise"
 <p> The <code>rev</code> utility copies the specified files to standard output, reversing the order of characters in every line. If no files are specified, standard input is read. </p>
 <p> This utility is a line-oriented tool and it uses in-memory allocated buffer for a whole wide-char line. If the input file is huge and without line breaks than allocate the memory for the file may be unsuccessful.</p>
 <h2>OPTIONS</h2>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd> Display version information and exit.</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Display help text and exit.</dd></dl>
+<dd> Display help text and exit.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-tac/">tac</a></code>(1)</p>
 <h2>REPORTING BUGS</h2>

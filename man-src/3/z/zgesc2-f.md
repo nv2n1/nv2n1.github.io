@@ -22,7 +22,7 @@ description: "zgesc2.f –"
  A * X = scale* RHS
  with a general N-by-N matrix A using the LU factorization with
  complete pivoting computed by ZGETC2.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -51,7 +51,7 @@ description: "zgesc2.f –"
 <pre> SCALE is DOUBLE PRECISION
  On exit, SCALE contains the scale factor. SCALE is chosen
  0 &lt;= SCALE &lt;= 1 to prevent owerflow in the solution.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

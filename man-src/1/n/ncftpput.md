@@ -68,8 +68,7 @@ description: "ncftpput – Internet file transfer program for scripts"
 <dd> Run in background (by submitting a batch job and then spawning <i>ncftpbatch</i>).</dd>
 <dt><code>-bb</code></dt>
 <dd> Similar to <code>-b</code> option, but only submits the batch job. You will need to run <i>ncftpbatch</i> for the batch job to be processed. This is useful if you already have a <i>ncftpbatch</i> process running, or wish to have better control of when batch jobs are processed.</dd>
-<dt>
-</dt><dd> For example, if you wanted to do background processing of three files all on the same remote server, it is more polite to use just one <i>ncftpbatch</i> process to process the three jobs sequentially, rather than having three <i>ncftpbatch</i> processes open three simultaneous FTP sessions to the same server.</dd>
+<dd> For example, if you wanted to do background processing of three files all on the same remote server, it is more polite to use just one <i>ncftpbatch</i> process to process the three jobs sequentially, rather than having three <i>ncftpbatch</i> processes open three simultaneous FTP sessions to the same server.</dd>
 <dt><code>-B </code><i>XX</i></dt>
 <dd> Try setting the TCP/IP socket buffer size to <i>XX</i> bytes.</dd>
 <dt><code>-W </code><i>XX</i></dt>
@@ -78,22 +77,18 @@ description: "ncftpput – Internet file transfer program for scripts"
 <dd> Send raw FTP command <i>XX</i> after each file transferred.</dd>
 <dt><code>-Y </code><i>XX</i></dt>
 <dd> Send raw FTP command <i>XX</i> before logging out.</dd>
-<dt>
-</dt><dd> The <code>-W</code>, <code>-X</code>, and <code>-Y</code> options are useful for advanced users who need to tweak behavior on some servers. For example, users accessing mainframes might need to send some special SITE commands to set blocksize and record format information.</dd>
-<dt>
-</dt><dd> For these options, you can use them multiple times each if you need to send multiple commands. For the <code>-X</code> option, you can use the cookie <code>%s</code> to expand into the name of the file that was transferred.</dd>
+<dd> The <code>-W</code>, <code>-X</code>, and <code>-Y</code> options are useful for advanced users who need to tweak behavior on some servers. For example, users accessing mainframes might need to send some special SITE commands to set blocksize and record format information.</dd>
+<dd> For these options, you can use them multiple times each if you need to send multiple commands. For the <code>-X</code> option, you can use the cookie <code>%s</code> to expand into the name of the file that was transferred.</dd>
 <dt><code>-o </code><i>XX</i></dt>
 <dd> Set advanced option <i>XX</i>.</dd>
-<dt>
-</dt><dd> This option is used primarily for debugging. It sets the value of an internal variable to an integer value. An example usage would be: <code>-o </code><i>useFEAT=0,useCLNT=1</i> which in this case, disables use of the FEAT command and enables the CLNT command. The available variables include: usePASV, useSIZE, useMDTM, useREST, useNLST_a, useNLST_d, useFEAT, useMLSD, useMLST, useCLNT, useHELP_SITE, useSITE_UTIME, STATfileParamWorks, NLSTfileParamWorks, require20, allowProxyForPORT, doNotGetStartCWD.</dd></dl>
+<dd> This option is used primarily for debugging. It sets the value of an internal variable to an integer value. An example usage would be: <code>-o </code><i>useFEAT=0,useCLNT=1</i> which in this case, disables use of the FEAT command and enables the CLNT command. The available variables include: usePASV, useSIZE, useMDTM, useREST, useNLST_a, useNLST_d, useFEAT, useMLSD, useMLST, useCLNT, useHELP_SITE, useSITE_UTIME, STATfileParamWorks, NLSTfileParamWorks, require20, allowProxyForPORT, doNotGetStartCWD.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> The purpose of <i>ncftpput</i> is to do file transfers from the command-line without entering an interactive shell. This lets you write shell scripts or other unattended processes that can do FTP. It is also useful for advanced users who want to send files from the shell command line without entering an interactive FTP program such as <i>ncftp</i>. </p>
 <p> By default the program tries to open the remote host and login anonymously, but you can specify a username and password information. The <code>-u</code> option is used to specify the username to login as, and the <code>-p</code> option is used to specify the password. If you are running the program from the shell, you may omit the <code>-p</code> option and the program will prompt you for the password. </p>
 <p> Using the <code>-u</code> and <code>-p</code> options are not recommended, because your account information is exposed to anyone who can see your shell script or your process information. For example, someone using the <i>ps</i> program could see your password while the program runs. </p>
 <p> You may use the <code>-f</code> option instead to specify a file with the account information. However, this is still not secure because anyone who has read access to the information file can see the account information. Nevertheless, if you choose to use the <code>-f</code> option the file should look something like this:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> host sphygmomanometer.nc<a href="ftp://ftp.com">ftp.com</a><br/>
  user gleason<br/>
  pass mypassword </p>
@@ -103,20 +98,17 @@ description: "ncftpput – Internet file transfer program for scripts"
 <p> Using ASCII mode is helpful when the text format of your host differs from that of the remote host. For example, if you are sending a text file from a UNIX system to a Windows-based host, you could use the <code>-a</code> flag which would use ASCII transfer mode so that the file created on the Windows machine would be in its native text format instead of the UNIX text format. </p>
 <p> You can upload an entire directory tree of files by using the <code>-R</code> flag. Example:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> $ ncftpput -R pikachu.nintendo.co.jp /incoming /tmp/stuff </p>
 </dd></dl>
 <p> This would create a /incoming/stuff hierarchy on the remote host. </p>
 <p> The <code>-T</code> and <code>-S</code> options are useful when you want to upload file to the remote host, but you don&#8217;t want to use the destination pathname until the file is complete. Using these options, you will not destroy a remote file by the same name until your file is finished. These options are also useful when a remote process on the remote host polls a specific filename, and you don&#8217;t want that process to see that file until you know the file is finished sending. Here is an example that uploads to the file /pub/incoming/README, using the filename /pub/incoming/README.tmp as a temporary filename:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> $ ncftpput -S .tmp bowser.nintendo.co.jp /pub/incoming /a/README</dd></dl>
 <p> A neat way to pipe the output from any local command into a remote file is to use the <code>-c</code> option, which denotes that you&#8217;re using <i>stdin</i> as input. The following example shows how to make a backup and store it on a remote machine:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> $ tar cf &#8211; / | ncftpput -c sonic.sega.co.jp /usr/local/backup.tar</dd></dl>
 <h2>DIAGNOSTICS</h2>
 <p> <i>ncftpput</i> returns the following exit values:</p>

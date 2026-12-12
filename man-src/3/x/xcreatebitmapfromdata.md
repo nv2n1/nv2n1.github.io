@@ -34,26 +34,21 @@ description: "XReadBitmapFile, XReadBitmapFileData, XWriteBitmapFile, XCreatePix
 <dt><i>display</i></dt>
 <dd>Specifies the connection to the X server.</dd>
 <dt><i>fg</i></dt>
-<dd>
-</dd><dt><i>bg</i></dt>
+<dt><i>bg</i></dt>
 <dd>Specify the foreground and background pixel values to use.</dd>
 <dt><i>filename</i></dt>
 <dd>Specifies the file name to use. The format of the file name is operating-system dependent.</dd>
 <dt><i>width</i></dt>
-<dd>
-</dd><dt><i>height</i></dt>
+<dt><i>height</i></dt>
 <dd>Specify the width and height.</dd>
 <dt><i>width_return</i></dt>
-<dd>
-</dd><dt><i>height_return</i></dt>
+<dt><i>height_return</i></dt>
 <dd>Return the width and height values of the read in bitmap file.</dd>
 <dt><i>x_hot</i></dt>
-<dd>
-</dd><dt><i>y_hot</i></dt>
+<dt><i>y_hot</i></dt>
 <dd>Specify where to place the hotspot coordinates (or -1,-1 if none are present) in the file.</dd>
 <dt><i>x_hot_return</i></dt>
-<dd>
-</dd><dt><i>y_hot_return</i></dt>
+<dt><i>y_hot_return</i></dt>
 <dd>Return the hotspot coordinates.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XReadBitmapFile</code> function reads in a file containing a bitmap. The file is parsed in the encoding of the current locale. The ability to read other than the standard format is implementation-dependent. If the file cannot be opened, <code>XReadBitmapFile</code> returns <code>BitmapOpenFailed</code>. If the file can be opened but does not contain valid bitmap data, it returns <code>BitmapFileInvalid</code>. If insufficient working storage is allocated, it returns <code>BitmapNoMemory</code>. If the file is readable and valid, it returns <code>BitmapSuccess</code>. </p>

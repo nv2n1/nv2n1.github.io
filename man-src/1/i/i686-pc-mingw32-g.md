@@ -10,12 +10,12 @@ description: "gcc – GNU project C and C++ compiler"
 <p>gcc &#8211; GNU project C and C++ compiler </p>
 <h2>Synopsis</h2>
 <p>gcc [<code>-c</code>|<code>-S</code>|<code>-E</code>] [<code>-std=</code><i>standard</i>]<br/>
-&nbsp;<wbr>[<code>-g</code>]&nbsp;<wbr>[<code>-pg</code>]&nbsp;<wbr>[<code>-O</code><i>level</i>]<br/>
-&nbsp;<wbr>[<code>-W</code><i>warn</i>&#8230;]&nbsp;<wbr>[<code>-pedantic</code>]<br/>
-&nbsp;<wbr>[<code>-I</code><i>dir</i>&#8230;]&nbsp;<wbr>[<code>-L</code><i>dir</i>&#8230;]<br/>
-&nbsp;<wbr>[<code>-D</code><i>macro</i>[=<i>defn</i>]&#8230;]&nbsp;<wbr>[<code>-U</code><i>macro</i>]<br/>
-&nbsp;<wbr>[<code>-f</code><i>option</i>&#8230;]&nbsp;<wbr>[<code>-m</code><i>machine-option</i>&#8230;]<br/>
-&nbsp;<wbr>[<code>-o</code>&nbsp;<wbr><i>outfile</i>]&nbsp;<wbr>[@<i>file</i>]&nbsp;<wbr><i>infile</i>&#8230; </p>
+&nbsp;[<code>-g</code>]&nbsp;[<code>-pg</code>]&nbsp;[<code>-O</code><i>level</i>]<br/>
+&nbsp;[<code>-W</code><i>warn</i>&#8230;]&nbsp;[<code>-pedantic</code>]<br/>
+&nbsp;[<code>-I</code><i>dir</i>&#8230;]&nbsp;[<code>-L</code><i>dir</i>&#8230;]<br/>
+&nbsp;[<code>-D</code><i>macro</i>[=<i>defn</i>]&#8230;]&nbsp;[<code>-U</code><i>macro</i>]<br/>
+&nbsp;[<code>-f</code><i>option</i>&#8230;]&nbsp;[<code>-m</code><i>machine-option</i>&#8230;]<br/>
+&nbsp;[<code>-o</code>&nbsp;<i>outfile</i>]&nbsp;[@<i>file</i>]&nbsp;<i>infile</i>&#8230; </p>
 <p> Only the most useful options are listed here; see below for the remainder. <code>g++</code> accepts mostly the same options as <code>gcc</code>.</p>
 <h2>Description</h2>
 <p>When you invoke GCC, it normally does preprocessing, compilation, assembly and linking. The &#8220;overall options&#8221; allow you to stop this process at an intermediate stage. For example, the <code>-c</code> option says not to run the linker. Then the output consists of object files output by the assembler. </p>
@@ -29,7 +29,7 @@ description: "gcc – GNU project C and C++ compiler"
 <p>Here is a summary of all the options, grouped by type. Explanations are in the following sections.</p>
 <dl>
 <dt><i>Overall Options</i></dt>
-<dd><code>-c -S -E -o</code> <i>file</i> <code>-combine -pipe -pass-exit-codes -x</code> <i>language</i> <code>-v -### &#8211;help</code>[<code>=</code><i>class</i>[<code>,&#8230;</code>]] <code>&#8211;target-help &#8211;version -wrapper@</code><i>file</i></dd>
+<dd><code>-c -S -E -o</code> <i>file</i> <code>-combine -pipe -pass-exit-codes -x</code> <i>language</i> <code>-v -### --help</code>[<code>=</code><i>class</i>[<code>,&#8230;</code>]] <code>--target-help --version -wrapper@</code><i>file</i></dd>
 <dt><i>C Language Options</i></dt>
 <dd><code>-ansi -std=</code><i>standard</i> <code>-fgnu89-inline -aux-info</code> <i>filename</i> <code>-fno-asm -fno-builtin -fno-builtin-</code><i>function</i> <code>-fhosted -ffreestanding -fopenmp -fms-extensions -trigraphs -no-integrated-cpp -traditional -traditional-cpp -fallow-single-precision -fcond-mismatch -flax-vector-conversions -fsigned-bitfields -fsigned-char -funsigned-bitfields -funsigned-char</code></dd>
 <dt><i>C++ Language Options</i></dt>
@@ -43,9 +43,9 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><i>C and Objective-C-only Warning Options</i></dt>
 <dd><code>-Wbad-function-cast -Wmissing-declarations -Wmissing-parameter-type -Wmissing-prototypes -Wnested-externs -Wold-style-declaration -Wold-style-definition -Wstrict-prototypes -Wtraditional -Wtraditional-conversion -Wdeclaration-after-statement -Wpointer-sign</code></dd>
 <dt><i>Debugging Options</i></dt>
-<dd><code>-d</code><i>letters</i> <code>-dumpspecs -dumpmachine -dumpversion -fdbg-cnt-list -fdbg-cnt=</code><i>counter-value-list</i> <code>-fdump-noaddr -fdump-unnumbered -fdump-translation-unit</code>[<code>&#8211;</code><i>n</i>] <code>-fdump-class-hierarchy</code>[<code>&#8211;</code><i>n</i>] <code>-fdump-ipa-all -fdump-ipa-cgraph -fdump-ipa-inline -fdump-statistics -fdump-tree-all -fdump-tree-original</code>[<code>&#8211;</code><i>n</i>] <code>-fdump-tree-optimized</code>[<code>&#8211;</code><i>n</i>] <code>-fdump-tree-cfg -fdump-tree-vcg -fdump-tree-alias -fdump-tree-ch -fdump-tree-ssa</code>[<code>&#8211;</code><i>n</i>] <code>-fdump-tree-pre</code>[<code>&#8211;</code><i>n</i>] <code>-fdump-tree-ccp</code>[<code>&#8211;</code><i>n</i>] <code>-fdump-tree-dce</code>[<code>&#8211;</code><i>n</i>] <code>-fdump-tree-gimple</code>[<code>-raw</code>] <code>-fdump-tree-mudflap</code>[<code>&#8211;</code><i>n</i>] <code>-fdump-tree-dom</code>[<code>&#8211;</code><i>n</i>] <code>-fdump-tree-dse</code>[<code>&#8211;</code><i>n</i>] <code>-fdump-tree-phiopt</code>[<code>&#8211;</code><i>n</i>] <code>-fdump-tree-forwprop</code>[<code>&#8211;</code><i>n</i>] <code>-fdump-tree-copyrename</code>[<code>&#8211;</code><i>n</i>] <code>-fdump-tree-nrv -fdump-tree-vect -fdump-tree-sink -fdump-tree-sra</code>[<code>&#8211;</code><i>n</i>] <code>-fdump-tree-fre</code>[<code>&#8211;</code><i>n</i>] <code>-fdump-tree-vrp</code>[<code>&#8211;</code><i>n</i>] <code>-ftree-vectorizer-verbose=</code><i>n</i> <code>-fdump-tree-storeccp</code>[<code>&#8211;</code><i>n</i>] <code>-feliminate-dwarf2-dups -feliminate-unused-debug-types -feliminate-unused-debug-symbols -femit-class-debug-always -fmem-report -fpre-ipa-mem-report -fpost-ipa-mem-report -fprofile-arcs -frandom-seed=</code><i>string</i> <code>-fsched-verbose=</code><i>n</i> <code>-fsel-sched-verbose -fsel-sched-dump-cfg -fsel-sched-pipelining-verbose -ftest-coverage -ftime-report -fvar-tracking -g -g</code><i>level</i> <code>-gcoff -gdwarf-</code><i>version</i> <code>-ggdb -gstabs -gstabs+ -gvms -gxcoff -gxcoff+ -fno-merge-debug-strings -fno-dwarf2-cfi-asm -fdebug-prefix-map=</code><i>old</i><code>=</code><i>new</i> <code>-femit-struct-debug-baseonly -femit-struct-debug-reduced -femit-struct-debug-detailed</code>[<code>=</code><i>spec-list</i>] <code>-p -pg -print-file-name=</code><i>library</i> <code>-print-libgcc-file-name -print-multi-directory -print-multi-lib -print-prog-name=</code><i>program</i> <code>-print-search-dirs -Q -print-sysroot -print-sysroot-headers-suffix -save-temps -time</code></dd>
+<dd><code>-d</code><i>letters</i> <code>-dumpspecs -dumpmachine -dumpversion -fdbg-cnt-list -fdbg-cnt=</code><i>counter-value-list</i> <code>-fdump-noaddr -fdump-unnumbered -fdump-translation-unit</code>[<code>--</code><i>n</i>] <code>-fdump-class-hierarchy</code>[<code>--</code><i>n</i>] <code>-fdump-ipa-all -fdump-ipa-cgraph -fdump-ipa-inline -fdump-statistics -fdump-tree-all -fdump-tree-original</code>[<code>--</code><i>n</i>] <code>-fdump-tree-optimized</code>[<code>--</code><i>n</i>] <code>-fdump-tree-cfg -fdump-tree-vcg -fdump-tree-alias -fdump-tree-ch -fdump-tree-ssa</code>[<code>--</code><i>n</i>] <code>-fdump-tree-pre</code>[<code>--</code><i>n</i>] <code>-fdump-tree-ccp</code>[<code>--</code><i>n</i>] <code>-fdump-tree-dce</code>[<code>--</code><i>n</i>] <code>-fdump-tree-gimple</code>[<code>-raw</code>] <code>-fdump-tree-mudflap</code>[<code>--</code><i>n</i>] <code>-fdump-tree-dom</code>[<code>--</code><i>n</i>] <code>-fdump-tree-dse</code>[<code>--</code><i>n</i>] <code>-fdump-tree-phiopt</code>[<code>--</code><i>n</i>] <code>-fdump-tree-forwprop</code>[<code>--</code><i>n</i>] <code>-fdump-tree-copyrename</code>[<code>--</code><i>n</i>] <code>-fdump-tree-nrv -fdump-tree-vect -fdump-tree-sink -fdump-tree-sra</code>[<code>--</code><i>n</i>] <code>-fdump-tree-fre</code>[<code>--</code><i>n</i>] <code>-fdump-tree-vrp</code>[<code>--</code><i>n</i>] <code>-ftree-vectorizer-verbose=</code><i>n</i> <code>-fdump-tree-storeccp</code>[<code>--</code><i>n</i>] <code>-feliminate-dwarf2-dups -feliminate-unused-debug-types -feliminate-unused-debug-symbols -femit-class-debug-always -fmem-report -fpre-ipa-mem-report -fpost-ipa-mem-report -fprofile-arcs -frandom-seed=</code><i>string</i> <code>-fsched-verbose=</code><i>n</i> <code>-fsel-sched-verbose -fsel-sched-dump-cfg -fsel-sched-pipelining-verbose -ftest-coverage -ftime-report -fvar-tracking -g -g</code><i>level</i> <code>-gcoff -gdwarf-</code><i>version</i> <code>-ggdb -gstabs -gstabs+ -gvms -gxcoff -gxcoff+ -fno-merge-debug-strings -fno-dwarf2-cfi-asm -fdebug-prefix-map=</code><i>old</i><code>=</code><i>new</i> <code>-femit-struct-debug-baseonly -femit-struct-debug-reduced -femit-struct-debug-detailed</code>[<code>=</code><i>spec-list</i>] <code>-p -pg -print-file-name=</code><i>library</i> <code>-print-libgcc-file-name -print-multi-directory -print-multi-lib -print-prog-name=</code><i>program</i> <code>-print-search-dirs -Q -print-sysroot -print-sysroot-headers-suffix -save-temps -time</code></dd>
 <dt><i>Optimization Options</i></dt>
-<dd><code>-falign-functions[=</code><i>n</i><code>] -falign-jumps[=</code><i>n</i><code>] -falign-labels[=</code><i>n</i><code>] -falign-loops[=</code><i>n</i><code>] -fassociative-math -fauto-inc-dec -fbranch-probabilities -fbranch-target-load-optimize -fbranch-target-load-optimize2 -fbtr-bb-exclusive -fcaller-saves -fcheck-data-deps -fconserve-stack -fcprop-registers -fcrossjumping -fcse-follow-jumps -fcse-skip-blocks -fcx-fortran-rules -fcx-limited-range -fdata-sections -fdce -fdce -fdelayed-branch -fdelete-null-pointer-checks -fdse -fdse -fearly-inlining -fexpensive-optimizations -ffast-math -ffinite-math-only -ffloat-store -fforward-propagate -ffunction-sections -fgcse -fgcse-after-reload -fgcse-las -fgcse-lm -fgcse-sm -fif-conversion -fif-conversion2 -findirect-inlining -finline-functions -finline-functions-called-once -finline-limit=</code><i>n</i> <code>-finline-small-functions -fipa-cp -fipa-cp-clone -fipa-matrix-reorg -fipa-pta -fipa-pure-const -fipa-reference -fipa-struct-reorg -fipa-type-escape -fira-algorithm=</code><i>algorithm</i> <code>-fira-region=</code><i>region</i> <code>-fira-coalesce -fno-ira-share-save-slots -fno-ira-share-spill-slots -fira-verbose=</code><i>n</i> <code>-fivopts -fkeep-inline-functions -fkeep-static-consts -floop-block -floop-interchange -floop-strip-mine -fmerge-all-constants -fmerge-constants -fmodulo-sched -fmodulo-sched-allow-regmoves -fmove-loop-invariants -fmudflap -fmudflapir -fmudflapth -fno-branch-count-reg -fno-default-inline -fno-defer-pop -fno-function-cse -fno-guess-branch-probability -fno-inline -fno-math-errno -fno-peephole -fno-peephole2 -fno-sched-interblock -fno-sched-spec -fno-signed-zeros -fno-toplevel-reorder -fno-trapping-math -fno-zero-initialized-in-bss -fomit-frame-pointer -foptimize-register-move -foptimize-sibling-calls -fpeel-loops -fpredictive-commoning -fprefetch-loop-arrays -fprofile-correction -fprofile-dir=</code><i>path</i> <code>-fprofile-generate -fprofile-generate=</code><i>path</i> <code>-fprofile-use -fprofile-use=</code><i>path</i> <code>-fprofile-values -freciprocal-math -fregmove -frename-registers -freorder-blocks -freorder-blocks-and-partition -freorder-functions -frerun-cse-after-loop -freschedule-modulo-scheduled-loops -frounding-math -frtl-abstract-sequences -fsched2-use-superblocks -fsched2-use-traces -fsched-spec-load -fsched-spec-load-dangerous -fsched-stalled-insns-dep[=</code><i>n</i><code>] -fsched-stalled-insns[=</code><i>n</i><code>] -fschedule-insns -fschedule-insns2 -fsection-anchors -fsee -fselective-scheduling -fselective-scheduling2 -fsel-sched-pipelining -fsel-sched-pipelining-outer-loops -fsignaling-nans -fsingle-precision-constant -fsplit-ivs-in-unroller -fsplit-wide-types -fstack-protector -fstack-protector-all -fstrict-aliasing -fstrict-overflow -fthread-jumps -ftracer -ftree-builtin-call-dce -ftree-ccp -ftree-ch -ftree-copy-prop -ftree-copyrename -ftree-dce -ftree-dominator-opts -ftree-dse -ftree-fre -ftree-loop-im -ftree-loop-distribution -ftree-loop-ivcanon -ftree-loop-linear -ftree-loop-optimize -ftree-parallelize-loops=</code><i>n</i> <code>-ftree-pre -ftree-reassoc -ftree-sink -ftree-sra -ftree-switch-conversion -ftree-ter -ftree-vect-loop-version -ftree-vectorize -ftree-vrp -funit-at-a-time -funroll-all-loops -funroll-loops -funsafe-loop-optimizations -funsafe-math-optimizations -funswitch-loops -fvariable-expansion-in-unroller -fvect-cost-model -fvpt -fweb -fwhole-program &#8211;param</code> <i>name</i><code>=</code><i>value</i> <code>-O -O0 -O1 -O2 -O3 -Os</code></dd>
+<dd><code>-falign-functions[=</code><i>n</i><code>] -falign-jumps[=</code><i>n</i><code>] -falign-labels[=</code><i>n</i><code>] -falign-loops[=</code><i>n</i><code>] -fassociative-math -fauto-inc-dec -fbranch-probabilities -fbranch-target-load-optimize -fbranch-target-load-optimize2 -fbtr-bb-exclusive -fcaller-saves -fcheck-data-deps -fconserve-stack -fcprop-registers -fcrossjumping -fcse-follow-jumps -fcse-skip-blocks -fcx-fortran-rules -fcx-limited-range -fdata-sections -fdce -fdce -fdelayed-branch -fdelete-null-pointer-checks -fdse -fdse -fearly-inlining -fexpensive-optimizations -ffast-math -ffinite-math-only -ffloat-store -fforward-propagate -ffunction-sections -fgcse -fgcse-after-reload -fgcse-las -fgcse-lm -fgcse-sm -fif-conversion -fif-conversion2 -findirect-inlining -finline-functions -finline-functions-called-once -finline-limit=</code><i>n</i> <code>-finline-small-functions -fipa-cp -fipa-cp-clone -fipa-matrix-reorg -fipa-pta -fipa-pure-const -fipa-reference -fipa-struct-reorg -fipa-type-escape -fira-algorithm=</code><i>algorithm</i> <code>-fira-region=</code><i>region</i> <code>-fira-coalesce -fno-ira-share-save-slots -fno-ira-share-spill-slots -fira-verbose=</code><i>n</i> <code>-fivopts -fkeep-inline-functions -fkeep-static-consts -floop-block -floop-interchange -floop-strip-mine -fmerge-all-constants -fmerge-constants -fmodulo-sched -fmodulo-sched-allow-regmoves -fmove-loop-invariants -fmudflap -fmudflapir -fmudflapth -fno-branch-count-reg -fno-default-inline -fno-defer-pop -fno-function-cse -fno-guess-branch-probability -fno-inline -fno-math-errno -fno-peephole -fno-peephole2 -fno-sched-interblock -fno-sched-spec -fno-signed-zeros -fno-toplevel-reorder -fno-trapping-math -fno-zero-initialized-in-bss -fomit-frame-pointer -foptimize-register-move -foptimize-sibling-calls -fpeel-loops -fpredictive-commoning -fprefetch-loop-arrays -fprofile-correction -fprofile-dir=</code><i>path</i> <code>-fprofile-generate -fprofile-generate=</code><i>path</i> <code>-fprofile-use -fprofile-use=</code><i>path</i> <code>-fprofile-values -freciprocal-math -fregmove -frename-registers -freorder-blocks -freorder-blocks-and-partition -freorder-functions -frerun-cse-after-loop -freschedule-modulo-scheduled-loops -frounding-math -frtl-abstract-sequences -fsched2-use-superblocks -fsched2-use-traces -fsched-spec-load -fsched-spec-load-dangerous -fsched-stalled-insns-dep[=</code><i>n</i><code>] -fsched-stalled-insns[=</code><i>n</i><code>] -fschedule-insns -fschedule-insns2 -fsection-anchors -fsee -fselective-scheduling -fselective-scheduling2 -fsel-sched-pipelining -fsel-sched-pipelining-outer-loops -fsignaling-nans -fsingle-precision-constant -fsplit-ivs-in-unroller -fsplit-wide-types -fstack-protector -fstack-protector-all -fstrict-aliasing -fstrict-overflow -fthread-jumps -ftracer -ftree-builtin-call-dce -ftree-ccp -ftree-ch -ftree-copy-prop -ftree-copyrename -ftree-dce -ftree-dominator-opts -ftree-dse -ftree-fre -ftree-loop-im -ftree-loop-distribution -ftree-loop-ivcanon -ftree-loop-linear -ftree-loop-optimize -ftree-parallelize-loops=</code><i>n</i> <code>-ftree-pre -ftree-reassoc -ftree-sink -ftree-sra -ftree-switch-conversion -ftree-ter -ftree-vect-loop-version -ftree-vectorize -ftree-vrp -funit-at-a-time -funroll-all-loops -funroll-loops -funsafe-loop-optimizations -funsafe-math-optimizations -funswitch-loops -fvariable-expansion-in-unroller -fvect-cost-model -fvpt -fweb -fwhole-program --param</code> <i>name</i><code>=</code><i>value</i> <code>-O -O0 -O1 -O2 -O3 -Os</code></dd>
 <dt><i>Preprocessor Options</i></dt>
 <dd><code>-A</code><i>question</i><code>=</code><i>answer</i> <code>-A-</code><i>question</i>[<code>=</code><i>answer</i>] <code>-C -dD -dI -dM -dN -D</code><i>macro</i>[<code>=</code><i>defn</i>] <code>-E -H -idirafter</code> <i>dir</i> <code>-include</code> <i>file</i> <code>-imacros</code> <i>file</i> <code>-iprefix</code> <i>file</i> <code>-iwithprefix</code> <i>dir</i> <code>-iwithprefixbefore</code> <i>dir</i> <code>-isystem</code> <i>dir</i> <code>-imultilib</code> <i>dir</i> <code>-isysroot</code> <i>dir</i> <code>-M -MM -MF -MG -MP -MQ -MT -nostdinc -P -fworking-directory -remap -trigraphs -undef -U</code><i>macro</i> <code>-Wp,</code><i>option</i> <code>-Xpreprocessor</code> <i>option</i></dd>
 <dt><i>Assembler Option</i></dt>
@@ -53,14 +53,14 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><i>Linker Options</i></dt>
 <dd><i>object-file-name</i> <code>-l</code><i>library</i> <code>-nostartfiles -nodefaultlibs -nostdlib -pie -rdynamic -s -static -static-libgcc -shared -shared-libgcc -symbolic -T</code> <i>script</i> <code>-Wl,</code><i>option</i> <code>-Xlinker</code> <i>option</i> <code>-u</code> <i>symbol</i></dd>
 <dt><i>Directory Options</i></dt>
-<dd><code>-B</code><i>prefix</i> <code>-I</code><i>dir</i> <code>-iquote</code><i>dir</i> <code>-L</code><i>dir</i> <code>-specs=</code><i>file</i> <code>-I- &#8211;sysroot=</code><i>dir</i></dd>
+<dd><code>-B</code><i>prefix</i> <code>-I</code><i>dir</i> <code>-iquote</code><i>dir</i> <code>-L</code><i>dir</i> <code>-specs=</code><i>file</i> <code>-I- --sysroot=</code><i>dir</i></dd>
 <dt><i>Target Options</i></dt>
 <dd><code>-V</code> <i>version</i> <code>-b</code> <i>machine</i></dd>
 <dt><i>Machine Dependent Options</i></dt>
 <dd><i></i><i>ARC</i><i> Options</i> <code>-EB -EL -mmangle-cpu -mcpu=</code><i>cpu</i> <code>-mtext=</code><i>text-section</i> <code>-mdata=</code><i>data-section</i> <code>-mrodata=</code><i>readonly-data-section</i> </dd>
 <p> <i></i><i>ARM</i><i> Options</i> <code>-mapcs-frame -mno-apcs-frame -mabi=</code><i>name</i> <code>-mapcs-stack-check -mno-apcs-stack-check -mapcs-float -mno-apcs-float -mapcs-reentrant -mno-apcs-reentrant -msched-prolog -mno-sched-prolog -mlittle-endian -mbig-endian -mwords-little-endian -mfloat-abi=</code><i>name</i> <code>-msoft-float -mhard-float -mfpe -mthumb-interwork -mno-thumb-interwork -mcpu=</code><i>name</i> <code>-march=</code><i>name</i> <code>-mfpu=</code><i>name</i> <code>-mstructure-size-boundary=</code><i>n</i> <code>-mabort-on-noreturn -mlong-calls -mno-long-calls -msingle-pic-base -mno-single-pic-base -mpic-register=</code><i>reg</i> <code>-mnop-fun-dllimport -mcirrus-fix-invalid-insns -mno-cirrus-fix-invalid-insns -mpoke-function-name -mthumb -marm -mtpcs-frame -mtpcs-leaf-frame -mcaller-super-interworking -mcallee-super-interworking -mtp=</code><i>name</i> <code>-mword-relocations -mfix-cortex-m3-ldrd</code> </p>
 <p> <i></i><i>AVR</i><i> Options</i> <code>-mmcu=</code><i>mcu</i> <code>-msize -mno-interrupts -mcall-prologues -mno-tablejump -mtiny-stack -mint8</code> </p>
-<p> <i>Blackfin Options</i> <code>-mcpu=</code><i>cpu</i>[<code>&#8211;</code><i>sirevision</i>] <code>-msim -momit-leaf-frame-pointer -mno-omit-leaf-frame-pointer -mspecld-anomaly -mno-specld-anomaly -mcsync-anomaly -mno-csync-anomaly -mlow-64k -mno-low64k -mstack-check-l1 -mid-shared-library -mno-id-shared-library -mshared-library-id=</code><i>n</i> <code>-mleaf-id-shared-library -mno-leaf-id-shared-library -msep-data -mno-sep-data -mlong-calls -mno-long-calls -mfast-fp -minline-plt -mmulticore -mcorea -mcoreb -msdram -micplb</code> </p>
+<p> <i>Blackfin Options</i> <code>-mcpu=</code><i>cpu</i>[<code>--</code><i>sirevision</i>] <code>-msim -momit-leaf-frame-pointer -mno-omit-leaf-frame-pointer -mspecld-anomaly -mno-specld-anomaly -mcsync-anomaly -mno-csync-anomaly -mlow-64k -mno-low64k -mstack-check-l1 -mid-shared-library -mno-id-shared-library -mshared-library-id=</code><i>n</i> <code>-mleaf-id-shared-library -mno-leaf-id-shared-library -msep-data -mno-sep-data -mlong-calls -mno-long-calls -mfast-fp -minline-plt -mmulticore -mcorea -mcoreb -msdram -micplb</code> </p>
 <p> <i></i><i>CRIS</i><i> Options</i> <code>-mcpu=</code><i>cpu</i> <code>-march=</code><i>cpu</i> <code>-mtune=</code><i>cpu</i> <code>-mmax-stack-frame=</code><i>n</i> <code>-melinux-stacksize=</code><i>n</i> <code>-metrax4 -metrax100 -mpdebug -mcc-init -mno-side-effects -mstack-align -mdata-align -mconst-align -m32-bit -m16-bit -m8-bit -mno-prologue-epilogue -mno-gotplt -melf -maout -melinux -mlinux -sim -sim2 -mmul-bug-workaround -mno-mul-bug-workaround</code> </p>
 <p> <i></i><i>CRX</i><i> Options</i> <code>-mmac -mpush-args</code> </p>
 <p> <i>Darwin Options</i> <code>-all_load -allowable_client -arch -arch_errors_fatal -arch_only -bind_at_load -bundle -bundle_loader -client_name -compatibility_version -current_version -dead_strip -dependency-file -dylib_file -dylinker_install_name -dynamic -dynamiclib -exported_symbols_list -filelist -flat_namespace -force_cpusubtype_ALL -force_flat_namespace -headerpad_max_install_names -iframework -image_base -init -install_name -keep_private_externs -multi_module -multiply_defined -multiply_defined_unused -noall_load -no_dead_strip_inits_and_terms -nofixprebinding -nomultidefs -noprebind -noseglinkedit -pagezero_size -prebind -prebind_all_twolevel_modules -private_bundle -read_only_relocs -sectalign -sectobjectsymbols -whyload -seg1addr -sectcreate -sectobjectsymbols -sectorder -segaddr -segs_read_only_addr -segs_read_write_addr -seg_addr_table -seg_addr_table_filename -seglinkedit -segprot -segs_read_only_addr -segs_read_write_addr -single_module -static -sub_library -sub_umbrella -twolevel_namespace -umbrella -undefined -unexported_symbols_list -weak_reference_mismatches -whatsloaded -F -gused -gfull -mmacosx-version-min=</code><i>version</i> <code>-mkernel -mone-byte-bool</code> </p>
@@ -116,80 +116,53 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><i>file</i><code>.mi</code></dt>
 <dd>Objective-C source code which should not be preprocessed.</dd>
 <dt><i>file</i><code>.mm</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.M</code></dt>
+<dt><i>file</i><code>.M</code></dt>
 <dd>Objective-C++ source code. Note that you must link with the <i>libobjc</i> library to make an Objective-C++ program work. Note that <code>.M</code> refers to a literal capital M.</dd>
 <dt><i>file</i><code>.mii</code></dt>
 <dd>Objective-C++ source code which should not be preprocessed.</dd>
 <dt><i>file</i><code>.h</code></dt>
 <dd>C, C++, Objective-C or Objective-C++ header file to be turned into a precompiled header.</dd>
 <dt><i>file</i><code>.cc</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.cp</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.cxx</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.cpp</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.CPP</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.c++</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.C</code></dt>
+<dt><i>file</i><code>.cp</code></dt>
+<dt><i>file</i><code>.cxx</code></dt>
+<dt><i>file</i><code>.cpp</code></dt>
+<dt><i>file</i><code>.CPP</code></dt>
+<dt><i>file</i><code>.c++</code></dt>
+<dt><i>file</i><code>.C</code></dt>
 <dd>C++ source code which must be preprocessed. Note that in <code>.cxx</code>, the last two letters must both be literally <code>x</code>. Likewise, <code>.C</code> refers to a literal capital C.</dd>
 <dt><i>file</i><code>.mm</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.M</code></dt>
+<dt><i>file</i><code>.M</code></dt>
 <dd>Objective-C++ source code which must be preprocessed.</dd>
 <dt><i>file</i><code>.mii</code></dt>
 <dd>Objective-C++ source code which should not be preprocessed.</dd>
 <dt><i>file</i><code>.hh</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.H</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.hp</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.hxx</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.hpp</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.HPP</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.h++</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.tcc</code></dt>
+<dt><i>file</i><code>.H</code></dt>
+<dt><i>file</i><code>.hp</code></dt>
+<dt><i>file</i><code>.hxx</code></dt>
+<dt><i>file</i><code>.hpp</code></dt>
+<dt><i>file</i><code>.HPP</code></dt>
+<dt><i>file</i><code>.h++</code></dt>
+<dt><i>file</i><code>.tcc</code></dt>
 <dd>C++ header file to be turned into a precompiled header.</dd>
 <dt><i>file</i><code>.f</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.for</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.ftn</code></dt>
+<dt><i>file</i><code>.for</code></dt>
+<dt><i>file</i><code>.ftn</code></dt>
 <dd>Fixed form Fortran source code which should not be preprocessed.</dd>
 <dt><i>file</i><code>.F</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.FOR</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.fpp</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.FPP</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.FTN</code></dt>
+<dt><i>file</i><code>.FOR</code></dt>
+<dt><i>file</i><code>.fpp</code></dt>
+<dt><i>file</i><code>.FPP</code></dt>
+<dt><i>file</i><code>.FTN</code></dt>
 <dd>Fixed form Fortran source code which must be preprocessed (with the traditional preprocessor).</dd>
 <dt><i>file</i><code>.f90</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.f95</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.f03</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.f08</code></dt>
+<dt><i>file</i><code>.f95</code></dt>
+<dt><i>file</i><code>.f03</code></dt>
+<dt><i>file</i><code>.f08</code></dt>
 <dd>Free form Fortran source code which should not be preprocessed.</dd>
 <dt><i>file</i><code>.F90</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.F95</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.F03</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.F08</code></dt>
+<dt><i>file</i><code>.F95</code></dt>
+<dt><i>file</i><code>.F03</code></dt>
+<dt><i>file</i><code>.F08</code></dt>
 <dd>Free form Fortran source code which must be preprocessed (with the traditional preprocessor).</dd>
 <dt><i>file</i><code>.ads</code></dt>
 <dd>Ada source code file which contains a library unit declaration (a declaration of a package, subprogram, or generic, or a generic instantiation), or a library unit renaming declaration (a package, generic, or subprogram renaming declaration). Such files are also called <i>specs</i>.</dd>
@@ -198,8 +171,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><i>file</i><code>.s</code></dt>
 <dd>Assembler code.</dd>
 <dt><i>file</i><code>.S</code></dt>
-<dd>
-</dd><dt><i>file</i><code>.sx</code></dt>
+<dt><i>file</i><code>.sx</code></dt>
 <dd>Assembler code which must be preprocessed.</dd>
 <dt><i>other</i></dt>
 <dd>An object file to be fed straight into linking. Any file name with no recognized suffix is treated this way.</dd></dl>
@@ -243,23 +215,22 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Use pipes rather than temporary files for communication between the various stages of compilation. This fails to work on some systems where the assembler is unable to read from a pipe; but the GNU assembler has no trouble.</dd>
 <dt><code>-combine</code></dt>
 <dd>If you are compiling multiple source files, this option tells the driver to pass all the source files to the compiler at once (for those languages for which the compiler can handle this). This will allow intermodule analysis (IMA) to be performed by the compiler. Currently the only language for which this is supported is C. If you pass source files for multiple languages to the driver, using this option, the driver will invoke the compiler(s) that support IMA once each, passing each compiler all the source files appropriate for it. For those languages that do not support IMA this option will be ignored, and the compiler will be invoked once for each source file in that language. If you use this option in conjunction with <code>-save-temps</code>, the compiler will generate multiple pre-processed files (one for each source file), but only one (combined) <i>.o</i> or <i>.s</i> file.</dd>
-<dt><code>&#8211;help</code></dt>
-<dd>Print (on the standard output) a description of the command line options understood by <code>gcc</code>. If the <code>-v</code> option is also specified then <code>&#8211;help</code> will also be passed on to the various processes invoked by <code>gcc</code>, so that they can display the command line options they accept. If the <code>-Wextra</code> option has also been specified (prior to the <code>&#8211;help</code> option), then command line options which have no documentation associated with them will also be displayed.</dd>
-<dt><code>&#8211;target-help</code></dt>
+<dt><code>--help</code></dt>
+<dd>Print (on the standard output) a description of the command line options understood by <code>gcc</code>. If the <code>-v</code> option is also specified then <code>--help</code> will also be passed on to the various processes invoked by <code>gcc</code>, so that they can display the command line options they accept. If the <code>-Wextra</code> option has also been specified (prior to the <code>--help</code> option), then command line options which have no documentation associated with them will also be displayed.</dd>
+<dt><code>--target-help</code></dt>
 <dd>Print (on the standard output) a description of target-specific command line options for each tool. For some targets extra target-specific information may also be printed.</dd>
-<dt><code>&#8211;help={</code><i>class</i>|[<code>^</code>]<i>qualifier</i><code>}</code>[<code>,&#8230;</code>]</dt>
+<dt><code>--help={</code><i>class</i>|[<code>^</code>]<i>qualifier</i><code>}</code>[<code>,&#8230;</code>]</dt>
 <dd>Print (on the standard output) a description of the command line options understood by the compiler that fit into all specified classes and qualifiers. These are the supported classes:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>optimizers</code></dt>
 <dd>This will display all of the optimization options supported by the compiler.</dd>
 <dt><code>warnings</code></dt>
 <dd>This will display all of the options controlling warning messages produced by the compiler.</dd>
 <dt><code>target</code></dt>
-<dd>This will display target-specific options. Unlike the <code>&#8211;target-help</code> option however, target-specific options of the linker and assembler will not be displayed. This is because those tools do not currently support the extended <code>&#8211;help=</code> syntax.</dd>
+<dd>This will display target-specific options. Unlike the <code>--target-help</code> option however, target-specific options of the linker and assembler will not be displayed. This is because those tools do not currently support the extended <code>--help=</code> syntax.</dd>
 <dt><code>params</code></dt>
-<dd>This will display the values recognized by the <code>&#8211;param</code> option.</dd>
+<dd>This will display the values recognized by the <code>--param</code> option.</dd>
 <dt><i>language</i></dt>
 <dd>This will display the options supported for <i>language</i>, where <i>language</i> is the name of one of the languages supported in this version of GCC.</dd>
 <dt><code>common</code></dt>
@@ -271,7 +242,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>undocumented</code></dt>
 <dd>Display only those options which are undocumented.</dd>
 <dt><code>joined</code></dt>
-<dd>Display options which take an argument that appears after an equal sign in the same continuous piece of text, such as: <code>&#8211;help=target</code>.</dd>
+<dd>Display options which take an argument that appears after an equal sign in the same continuous piece of text, such as: <code>--help=target</code>.</dd>
 <dt><code>separate</code></dt>
 <dd>Display options which take an argument that appears as a separate word following the original option, such as: <code>-o output-file</code>.</dd></dl>
 </dl>
@@ -280,11 +251,11 @@ description: "gcc – GNU project C and C++ compiler"
 <pre> --help=target,undocumented</pre>
 <p>The sense of a qualifier can be inverted by prefixing it with the <code>^</code> character, so for example to display all binary warning options (i.e., ones that are either on or off and that do not take an argument), which have a description the following can be used: </p>
 <pre> --help=warnings,^joined,^undocumented</pre>
-<p>The argument to <code>&#8211;help=</code> should not consist solely of inverted qualifiers. </p>
+<p>The argument to <code>--help=</code> should not consist solely of inverted qualifiers. </p>
 <p> Combining several classes is possible, although this usually restricts the output by so much that there is nothing to display. One case where it does work however is when one of the classes is <i>target</i>. So for example to display all the target-specific optimization options the following can be used: </p>
 <pre> --help=target,optimizers</pre>
-<p>The <code>&#8211;help=</code> option can be repeated on the command line. Each successive use will display its requested class of options, skipping those that have already been displayed. </p>
-<p> If the <code>-Q</code> option appears on the command line before the <code>&#8211;help=</code> option, then the descriptive text displayed by <code>&#8211;help=</code> is changed. Instead of describing the displayed options, an indication is given as to whether the option is enabled, disabled or set to a specific value (assuming that the compiler knows this at the point where the <code>&#8211;help=</code> option is used). </p>
+<p>The <code>--help=</code> option can be repeated on the command line. Each successive use will display its requested class of options, skipping those that have already been displayed. </p>
+<p> If the <code>-Q</code> option appears on the command line before the <code>--help=</code> option, then the descriptive text displayed by <code>--help=</code> is changed. Instead of describing the displayed options, an indication is given as to whether the option is enabled, disabled or set to a specific value (assuming that the compiler knows this at the point where the <code>--help=</code> option is used). </p>
 <p> Here is a truncated example from the ARM port of <code>gcc</code>: </p>
 <pre> % gcc -Q -mabi=2 --help=target -c
  The following options are target specific:
@@ -298,7 +269,7 @@ description: "gcc – GNU project C and C++ compiler"
  gcc -c -Q -O2 --help=optimizers &gt; /tmp/O2-opts
  diff /tmp/O2-opts /tmp/O3-opts | grep enabled</pre>
 </dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Display the version number and copyrights of the invoked GCC.</dd>
 <dt><code>-wrapper</code></dt>
 <dd>Invoke all subcommands under a wrapper program. It takes a single comma separated list as an argument, which will be used to invoke the wrapper: </dd>
@@ -326,27 +297,21 @@ description: "gcc – GNU project C and C++ compiler"
 <p> The compiler can accept several base standards, such as <code>c89</code> or <code>c++98</code>, and GNU dialects of those standards, such as <code>gnu89</code> or <code>gnu++98</code>. By specifying a base standard, the compiler will accept all programs following that standard and those using GNU extensions that do not contradict it. For example, <code>-std=c89</code> turns off certain features of GCC that are incompatible with ISO C90, such as the <tt>&quot;asm&quot;</tt> and <tt>&quot;typeof&quot;</tt> keywords, but not other GNU extensions that do not have a meaning in ISO C90, such as omitting the middle term of a <tt>&quot;?:&quot;</tt> expression. On the other hand, by specifying a GNU dialect of a standard, all features the compiler support are enabled, even when those features change the meaning of the base standard and some strict-conforming programs may be rejected. The particular standard is used by <code>-pedantic</code> to identify which features are GNU extensions given that version of the standard. For example <code>-std=gnu89 -pedantic</code> would warn about C++ style <code>//</code> comments, while <code>-std=gnu99 -pedantic</code> would not. </p>
 <p> A value for this option must be provided; possible values are</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>c89</code></dt>
-<dd>
-</dd><dt><code>iso9899:1990</code></dt>
+<dt><code>iso9899:1990</code></dt>
 <dd>Support all ISO C90 programs (certain GNU extensions that conflict with ISO C90 are disabled). Same as <code>-ansi</code> for C code.</dd>
 <dt><code>iso9899:199409</code></dt>
 <dd>ISO C90 as modified in amendment 1.</dd>
 <dt><code>c99</code></dt>
-<dd>
-</dd><dt><code>c9x</code></dt>
-<dd>
-</dd><dt><code>iso9899:1999</code></dt>
-<dd>
-</dd><dt><code>iso9899:199x</code></dt>
+<dt><code>c9x</code></dt>
+<dt><code>iso9899:1999</code></dt>
+<dt><code>iso9899:199x</code></dt>
 <dd>ISO C99. Note that this standard is not yet fully supported; see &lt;<code><a rel="nofollow" href="http://gcc.gnu.org/gcc-4.4/c99status.html">http://gcc.gnu.org/gcc-4.4/c99status.html</a></code>&gt; for more information. The names <code>c9x</code> and <code>iso9899:199x</code> are deprecated.</dd>
 <dt><code>gnu89</code></dt>
 <dd>GNU dialect of ISO C90 (including some C99 features). This is the default for C code.</dd>
 <dt><code>gnu99</code></dt>
-<dd>
-</dd><dt><code>gnu9x</code></dt>
+<dt><code>gnu9x</code></dt>
 <dd>GNU dialect of ISO C99. When ISO C99 is fully implemented in GCC, this will become the default. The name <code>gnu9x</code> is deprecated.</dd>
 <dt><code>c++98</code></dt>
 <dd>The 1998 ISO C++ standard plus amendments. Same as <code>-ansi</code> for C++ code.</dd>
@@ -358,10 +323,10 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>GNU dialect of <code>-std=c++0x</code>. This option enables experimental features that may be removed in future versions of GCC.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-fgnu89-inline</code></dt>
 <dd>The option <code>-fgnu89-inline</code> tells GCC to use the traditional GNU semantics for <tt>&quot;inline&quot;</tt> functions when in C99 mode.<br/>
-&nbsp;<wbr>&nbsp;<wbr>This option is accepted and ignored by GCC versions 4.1.3 up to but not including 4.3. In GCC versions 4.3 and later it changes the behavior of GCC in C99 mode. Using this option is roughly equivalent to adding the <tt>&quot;gnu_inline&quot;</tt> function attribute to all inline functions. </dd>
+&nbsp;&nbsp;This option is accepted and ignored by GCC versions 4.1.3 up to but not including 4.3. In GCC versions 4.3 and later it changes the behavior of GCC in C99 mode. Using this option is roughly equivalent to adding the <tt>&quot;gnu_inline&quot;</tt> function attribute to all inline functions. </dd>
 <p> The option <code>-fno-gnu89-inline</code> explicitly tells GCC to use the C99 semantics for <tt>&quot;inline&quot;</tt> when in C99 or gnu99 mode (i.e., it specifies the default behavior). This option was first supported in GCC 4.3. This option is not supported in C89 or gnu89 mode. </p>
 <p> The preprocessor macros <tt>&quot;__GNUC_GNU_INLINE__&quot;</tt> and <tt>&quot;__GNUC_STDC_INLINE__&quot;</tt> may be used to check which semantics are in effect for <tt>&quot;inline&quot;</tt> functions.</p>
 <dt><code>-aux-info</code> <i>filename</i></dt>
@@ -371,8 +336,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Do not recognize <tt>&quot;asm&quot;</tt>, <tt>&quot;inline&quot;</tt> or <tt>&quot;typeof&quot;</tt> as a keyword, so that code can use these words as identifiers. You can use the keywords <tt>&quot;__asm__&quot;</tt>, <tt>&quot;__inline__&quot;</tt> and <tt>&quot;__typeof__&quot;</tt> instead. <code>-ansi</code> implies <code>-fno-asm</code>. </dd>
 <p> In C++, this switch only affects the <tt>&quot;typeof&quot;</tt> keyword, since <tt>&quot;asm&quot;</tt> and <tt>&quot;inline&quot;</tt> are standard keywords. You may want to use the <code>-fno-gnu-keywords</code> flag instead, which has the same effect. In C99 mode (<code>-std=c99</code> or <code>-std=gnu99</code>), this switch only affects the <tt>&quot;asm&quot;</tt> and <tt>&quot;typeof&quot;</tt> keywords, since <tt>&quot;inline&quot;</tt> is a standard keyword in ISO C99.</p>
 <dt><code>-fno-builtin</code></dt>
-<dd>
-</dd><dt><code>-fno-builtin-</code><i>function</i></dt>
+<dt><code>-fno-builtin-</code><i>function</i></dt>
 <dd>Don&#8217;t recognize built-in functions that do not begin with <code>__builtin_</code> as prefix. </dd>
 <p> GCC normally generates special code to handle certain built-in functions more efficiently; for instance, calls to <tt>&quot;alloca&quot;</tt> may become single instructions that adjust the stack directly, and calls to <tt>&quot;memcpy&quot;</tt> may become inline copy loops. The resulting code is often both smaller and faster, but since the function calls no longer appear as such, you cannot set a breakpoint on those calls, nor can you change the behavior of the functions by linking with a different library. In addition, when a function is recognized as a built-in function, GCC may use information about that function to warn about problems with calls to that function, or to generate more efficient code, even if the resulting code still contains calls to that function. For example, warnings are given with <code>-Wformat</code> for bad calls to <tt>&quot;printf&quot;</tt>, when <tt>&quot;printf&quot;</tt> is built in, and <tt>&quot;strlen&quot;</tt> is known not to modify global memory. </p>
 <p> With the <code>-fno-builtin-</code><i>function</i> option only the built-in function <i>function</i> is disabled. <i>function</i> must not begin with <code>__builtin_</code>. If a function is named that is not built-in in this version of GCC, this option is ignored. There is no corresponding <code>-fbuiltin-</code><i>function</i> option; if you wish to enable built-in functions selectively when using <code>-fno-builtin</code> or <code>-ffreestanding</code>, you may define macros such as: </p>
@@ -393,8 +357,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Performs a compilation in two passes: preprocessing and compiling. This option allows a user supplied &#8220;cc1&#8221;, &#8220;cc1plus&#8221;, or &#8220;cc1obj&#8221; via the <code>-B</code> option. The user supplied compilation step can then add in an additional preprocessing step after normal preprocessing but before compiling. The default is to use the integrated cpp (internal cpp) </dd>
 <p> The semantics of this option will change if &#8220;cc1&#8221;, &#8220;cc1plus&#8221;, and &#8220;cc1obj&#8221; are merged.</p>
 <dt><code>-traditional</code></dt>
-<dd>
-</dd><dt><code>-traditional-cpp</code></dt>
+<dt><code>-traditional-cpp</code></dt>
 <dd>Formerly, these options caused GCC to attempt to emulate a pre-standard C compiler. They are now only supported with the <code>-E</code> switch. The preprocessor continues to support a pre-standard mode. See the GNU CPP manual for details.</dd>
 <dt><code>-fcond-mismatch</code></dt>
 <dd>Allow conditional expressions with mismatched types in the second and third arguments. The value of such an expression is void. This option is not supported for C++.</dd>
@@ -409,12 +372,9 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Let the type <tt>&quot;char&quot;</tt> be signed, like <tt>&quot;signed char&quot;</tt>. </dd>
 <p> Note that this is equivalent to <code>-fno-unsigned-char</code>, which is the negative form of <code>-funsigned-char</code>. Likewise, the option <code>-fno-signed-char</code> is equivalent to <code>-funsigned-char</code>.</p>
 <dt><code>-fsigned-bitfields</code></dt>
-<dd>
-</dd><dt><code>-funsigned-bitfields</code></dt>
-<dd>
-</dd><dt><code>-fno-signed-bitfields</code></dt>
-<dd>
-</dd><dt><code>-fno-unsigned-bitfields</code></dt>
+<dt><code>-funsigned-bitfields</code></dt>
+<dt><code>-fno-signed-bitfields</code></dt>
+<dt><code>-fno-unsigned-bitfields</code></dt>
 <dd>These options control whether a bit-field is signed or unsigned, when the declaration does not use either <tt>&quot;signed&quot;</tt> or <tt>&quot;unsigned&quot;</tt>. By default, such a bit-field is signed, because this is consistent: the basic integer types such as <tt>&quot;int&quot;</tt> are signed types.</dd></dl>
 <h2>Options Controlling C++ Dialect</h2>
 <p>This section describes the command-line options that are only meaningful for C++ programs; but you can also use most of the GNU compiler options regardless of what language your program is in. For example, you might compile a file <tt>&quot;firstClass.C&quot;</tt> like this: </p>
@@ -440,8 +400,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-fno-enforce-eh-specs</code></dt>
 <dd>Don&#8217;t generate code to check for violation of exception specifications at runtime. This option violates the C++ standard, but may be useful for reducing code size in production builds, much like defining <code>NDEBUG</code>. This does not give user code permission to throw exceptions in violation of the exception specifications; the compiler will still optimize based on the specifications, so throwing an unexpected exception will result in undefined behavior.</dd>
 <dt><code>-ffor-scope</code></dt>
-<dd>
-</dd><dt><code>-fno-for-scope</code></dt>
+<dt><code>-fno-for-scope</code></dt>
 <dd>If <code>-ffor-scope</code> is specified, the scope of variables declared in a <i>for-init-statement</i> is limited to the <code>for</code> loop itself, as specified by the C++ standard. If <code>-fno-for-scope</code> is specified, the scope of variables declared in a <i>for-init-statement</i> extends to the end of the enclosing scope, as was the case in old versions of G++, and other (traditional) implementations of C++. </dd>
 <p> The default if neither flag is given to follow the standard, but to allow and give a warning for old-style code that would otherwise be invalid, or have different behavior.</p>
 <dt><code>-fno-gnu-keywords</code></dt>
@@ -486,8 +445,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>This flag attempts to use visibility settings to make GCC&#8216;s C++ linkage model compatible with that of Microsoft Visual Studio. </dd>
 <p> The flag makes these changes to GCC&#8216;s linkage model:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>It sets the default visibility to <tt>&quot;hidden&quot;</tt>, like <code>-fvisibility=hidden</code>.</dd>
 <dt>2.</dt>
@@ -506,14 +464,13 @@ description: "gcc – GNU project C and C++ compiler"
 <dl>
 <dt><code>-fno-default-inline</code></dt>
 <dd>Do not assume <code>inline</code> for functions defined inside a class scope.<br/>
-&nbsp;<wbr>&nbsp;<wbr>Note that these functions will have linkage like inline functions; they just won&#8217;t be inlined by default.</dd>
+&nbsp;&nbsp;Note that these functions will have linkage like inline functions; they just won&#8217;t be inlined by default.</dd>
 <dt><code>-Wabi</code> (C, Objective-C, C++ and Objective-C++ only)</dt>
 <dd>Warn when G++ generates code that is probably not compatible with the vendor-neutral C++ ABI. Although an effort has been made to warn about all such cases, there are probably some cases that are not warned about, even though G++ is generating incompatible code. There may also be cases where warnings are emitted even though the code that is generated will be compatible. </dd>
 <p> You should rewrite your code to avoid these warnings if you are concerned about the fact that code generated by G++ may not be binary compatible with code generated by other compilers. </p>
 <p> The known incompatibilities at this point include:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>Incorrect handling of tail-padding for bit-fields. G++ may attempt to pack data into the same byte as a base class. For example: </dd>
 <pre> struct A { virtual void f(); int f1 : 1; };
@@ -558,7 +515,7 @@ description: "gcc – GNU project C and C++ compiler"
 <p><tt>&quot;union U&quot;</tt> will always be passed in memory.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-Wctor-dtor-privacy</code> (C++ and Objective-C++ only)</dt>
 <dd>Warn when a class seems unusable because all the constructors or destructors in that class are private, and it has neither friends nor public static member functions.</dd>
 <dt><code>-Wnon-virtual-dtor</code> (C++ and Objective-C++ only)</dt>
@@ -576,8 +533,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-Weffc++</code> (C++ and Objective-C++ only)</dt>
 <dd>Warn about violations of the following style guidelines from Scott Meyers&#8217; <i>Effective C++</i> book:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>Item 11: Define a copy constructor and an assignment operator for classes with dynamically allocated memory.</dd>
 <dt>*</dt>
@@ -683,8 +639,7 @@ description: "gcc – GNU project C and C++ compiler"
 <p> The <tt>@finally</tt> clause, if present, will be executed upon exit from the immediately preceding <tt>&quot;@try ... @catch&quot;</tt> section. This will happen regardless of whether any exceptions are thrown, caught or rethrown inside the <tt>&quot;@try ... @catch&quot;</tt> section, analogously to the behavior of the <tt>&quot;finally&quot;</tt> clause in Java. </p>
 <p> There are several caveats to using the new exception mechanism:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>Although currently designed to be binary compatible with <tt>&quot;NS_HANDLER&quot;</tt>-style idioms provided by the <tt>&quot;NSException&quot;</tt> class, the new exceptions can only be used on Mac OS X 10.3 (Panther) and later systems, due to additional functionality needed in the (NeXT) Objective-C runtime.</dd>
 <dt>*</dt>
@@ -766,8 +721,7 @@ description: "gcc – GNU project C and C++ compiler"
 <p> <code>-Wclobbered -Wempty-body -Wignored-qualifiers -Wmissing-field-initializers -Wmissing-parameter-type</code> (C only) <code>-Wold-style-declaration</code> (C only) <code>-Woverride-init -Wsign-compare -Wtype-limits -Wuninitialized -Wunused-parameter</code> (only with<code>-Wunused</code>or<code>-Wall</code>) </p>
 <p> The option <code>-Wextra</code> also prints warning messages for the following cases:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>A pointer is compared against integer zero with <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, or <code>&gt;=</code>.</dd>
 <dt>*</dt>
@@ -782,7 +736,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>(C++ only) A base class is not initialized in a derived class&#8217; copy constructor.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-Wchar-subscripts</code></dt>
 <dd>Warn if an array subscript has type <tt>&quot;char&quot;</tt>. This is a common cause of error, as programmers often forget that this type is signed on some machines. This warning is enabled by <code>-Wall</code>.</dd>
 <dt><code>-Wcomment</code></dt>
@@ -938,13 +892,11 @@ description: "gcc – GNU project C and C++ compiler"
 <p> Level 2: Aggressive, quick, not too precise. May still have many false positives (not as many as level 1 though), and few false negatives (but possibly more than level 1). Unlike level 1, it only warns when an address is taken. Warns about incomplete types. Runs in the frontend only. </p>
 <p> Level 3 (default for <code>-Wstrict-aliasing</code>): Should have very few false positives and few false negatives. Slightly slower than levels 1 or 2 when optimization is enabled. Takes care of the common punn+dereference pattern in the frontend: <tt>&quot;*(int*)&amp;some_float&quot;</tt>. If optimization is enabled, it also runs in the backend, where it deals with multiple statement cases using flow-sensitive points-to information. Only warns when the converted pointer is dereferenced. Does not warn about incomplete types.</p>
 <dt><code>-Wstrict-overflow</code></dt>
-<dd>
-</dd><dt><code>-Wstrict-overflow=</code><i>n</i></dt>
+<dt><code>-Wstrict-overflow=</code><i>n</i></dt>
 <dd>This option is only active when <code>-fstrict-overflow</code> is active. It warns about cases where the compiler optimizes based on the assumption that signed overflow does not occur. Note that it does not warn about all cases where the code might overflow: it only warns about cases where the compiler implements some optimization. Thus this warning depends on the optimization level. </dd>
 <p> An optimization which assumes that signed overflow does not occur is perfectly safe if the values of the variables involved are such that overflow never does, in fact, occur. Therefore this warning can easily give a false positive: a warning about code which is not actually a problem. To help focus on important issues, several warning levels are defined. No warnings are issued for the use of undefined signed overflow when estimating how many iterations a loop will require, in particular when determining whether a loop will be executed at all.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-Wstrict-overflow=1</code></dt>
 <dd>Warn about cases which are both questionable and easy to avoid. For example: <tt>&quot;x + 1 &gt; x&quot;</tt>; with <code>-fstrict-overflow</code>, the compiler will simplify this to <tt>1</tt>. This level of <code>-Wstrict-overflow</code> is enabled by <code>-Wall</code>; higher levels are not, and must be explicitly requested.</dd>
 <dt><code>-Wstrict-overflow=2</code></dt>
@@ -957,7 +909,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Also warn about cases where the compiler reduces the magnitude of a constant involved in a comparison. For example: <tt>&quot;x + 2 &gt; y&quot;</tt> will be simplified to <tt>&quot;x + 1 &gt;= y&quot;</tt>. This is reported only at the highest warning level because this simplification applies to many comparisons, so this warning level will give a very large number of false positives.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-Warray-bounds</code></dt>
 <dd>This option is only active when <code>-ftree-vrp</code> is active (default for -O2 and above). It warns about subscripts to arrays that are always out of bounds. This warning is enabled by <code>-Wall</code>.</dd>
 <dt><code>-Wno-div-by-zero</code></dt>
@@ -970,8 +922,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-Wtraditional</code> (C and Objective-C only)</dt>
 <dd>Warn about certain constructs that behave differently in traditional and ISO C. Also warn about ISO C constructs that have no traditional C equivalent, and/or problematic constructs which should be avoided.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>Macro parameters that appear within string literals in the macro body. In traditional C macro replacement takes place within string literals, but does not in ISO C.</dd>
 <dt>*</dt>
@@ -1004,7 +955,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Use of ISO C style function definitions. This warning intentionally is <i>not</i> issued for prototype declarations or variadic functions because these ISO C features will appear in your code when using libiberty&#8217;s traditional C compatibility macros, <tt>&quot;PARAMS&quot;</tt> and <tt>&quot;VPARAMS&quot;</tt>. This warning is also bypassed for nested functions because that feature is already a GCC extension and thus not relevant to traditional C compatibility.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-Wtraditional-conversion</code> (C and Objective-C only)</dt>
 <dd>Warn if a prototype causes a type conversion that is different from what would happen to the same argument in the absence of a prototype. This includes conversions of fixed point to floating and vice versa, and conversions changing the width or signedness of a fixed point argument except when the same as the default promotion.</dd>
 <dt><code>-Wdeclaration-after-statement</code> (C and Objective-C only)</dt>
@@ -1200,16 +1151,11 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-gvms</code></dt>
 <dd>Produce debugging information in VMS debug format (if that is supported). This is the format used by DEBUG on VMS systems.</dd>
 <dt><code>-g</code><i>level</i></dt>
-<dd>
-</dd><dt><code>-ggdb</code><i>level</i></dt>
-<dd>
-</dd><dt><code>-gstabs</code><i>level</i></dt>
-<dd>
-</dd><dt><code>-gcoff</code><i>level</i></dt>
-<dd>
-</dd><dt><code>-gxcoff</code><i>level</i></dt>
-<dd>
-</dd><dt><code>-gvms</code><i>level</i></dt>
+<dt><code>-ggdb</code><i>level</i></dt>
+<dt><code>-gstabs</code><i>level</i></dt>
+<dt><code>-gcoff</code><i>level</i></dt>
+<dt><code>-gxcoff</code><i>level</i></dt>
+<dt><code>-gvms</code><i>level</i></dt>
 <dd>Request debugging information and also use <i>level</i> to specify how much information. The default level is 2. </dd>
 <p> Level 0 produces no debug information at all. Thus, <code>-g0</code> negates <code>-g</code>. </p>
 <p> Level 1 produces minimal information, enough for making backtraces in parts of the program that you don&#8217;t plan to debug. This includes descriptions of functions and external variables, but no information about local variables and no line numbers. </p>
@@ -1252,16 +1198,14 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-fmem-report</code></dt>
 <dd>Makes the compiler print some statistics about permanent memory allocation when it finishes.</dd>
 <dt><code>-fpre-ipa-mem-report</code></dt>
-<dd>
-</dd><dt><code>-fpost-ipa-mem-report</code></dt>
+<dt><code>-fpost-ipa-mem-report</code></dt>
 <dd>Makes the compiler print some statistics about permanent memory allocation before or after interprocedural optimization.</dd>
 <dt><code>-fprofile-arcs</code></dt>
 <dd>Add code so that program flow <i>arcs</i> are instrumented. During execution the program records how many times each branch and call is executed and how many times it is taken or returns. When the compiled program exits it saves this data to a file called <i>auxname.gcda</i> for each source file. The data may be used for profile-directed optimizations (<code>-fbranch-probabilities</code>), or for test coverage analysis (<code>-ftest-coverage</code>). Each object file&#8217;s <i>auxname</i> is generated from the name of the output file, if explicitly specified and it is not the final executable, otherwise it is the basename of the source file. In both cases any suffix is removed (e.g. <i>foo.gcda</i> for input file <i>dir/foo.c</i>, or <i>dir/foo.gcda</i> for output file specified as <code>-o dir/foo.o</code>).</dd>
-<dt><code>&#8211;coverage</code></dt>
+<dt><code>--coverage</code></dt>
 <dd>This option is used to compile and link code instrumented for coverage analysis. The option is a synonym for <code>-fprofile-arcs</code> <code>-ftest-coverage</code> (when compiling) and <code>-lgcov</code> (when linking). See the documentation for those options for more details.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>Compile the source files with <code>-fprofile-arcs</code> plus optimization and code generation options. For test coverage analysis, use the additional <code>-ftest-coverage</code> option. You do not need to profile every source file in a program.</dd>
 <dt>*</dt>
@@ -1282,13 +1226,11 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-fdbg-cnt=</code><i>counter-value-list</i></dt>
 <dd>Set the internal debug counter upperbound. <i>counter-value-list</i> is a comma-separated list of <i>name</i>:<i>value</i> pairs which sets the upperbound of each debug counter <i>name</i> to <i>value</i>. All debug counters have the initial upperbound of <i></i><i>UINT_MAX</i><i></i>, thus <i>dbg_cnt()</i> returns true always unless the upperbound is set by this option. e.g. With -fdbg-cnt=dce:10,tail_call:0 dbg_cnt(dce) will return true only for first 10 invocations and dbg_cnt(tail_call) will return false always.</dd>
 <dt><code>-d</code><i>letters</i></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-</code><i>pass</i></dt>
+<dt><code>-fdump-rtl-</code><i>pass</i></dt>
 <dd>Says to make debugging dumps during compilation at times specified by <i>letters</i>. This is used for debugging the RTL-based passes of the compiler. The file names for most of the dumps are made by appending a pass number and a word to the <i>dumpname</i>. <i>dumpname</i> is generated from the name of the output file, if explicitly specified and it is not an executable, otherwise it is the basename of the source file. These switches may have different effects when <code>-E</code> is used for preprocessing. </dd>
 <p> Debug dumps can be enabled with a <code>-fdump-rtl</code> switch or some <code>-d</code> option <i>letters</i>. Here are the possible letters for use in <i>pass</i> and <i>letters</i>, and their meanings:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-fdump-rtl-alignments</code></dt>
 <dd>Dump after branch alignments have been computed.</dd>
 <dt><code>-fdump-rtl-asmcons</code></dt>
@@ -1302,8 +1244,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-fdump-rtl-bbro</code></dt>
 <dd>Dump after block reordering.</dd>
 <dt><code>-fdump-rtl-btl1</code></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-btl2</code></dt>
+<dt><code>-fdump-rtl-btl2</code></dt>
 <dd><code>-fdump-rtl-btl1</code> and <code>-fdump-rtl-btl2</code> enable dumping after the two branch target load optimization passes.</dd>
 <dt><code>-fdump-rtl-bypass</code></dt>
 <dd>Dump after jump bypassing and control flow optimizations.</dd>
@@ -1312,26 +1253,22 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-fdump-rtl-compgotos</code></dt>
 <dd>Dump after duplicating the computed gotos.</dd>
 <dt><code>-fdump-rtl-ce1</code></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-ce2</code></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-ce3</code></dt>
+<dt><code>-fdump-rtl-ce2</code></dt>
+<dt><code>-fdump-rtl-ce3</code></dt>
 <dd><code>-fdump-rtl-ce1</code>, <code>-fdump-rtl-ce2</code>, and <code>-fdump-rtl-ce3</code> enable dumping after the three if conversion passes.</dd>
 <dt><code>-fdump-rtl-cprop_hardreg</code></dt>
 <dd>Dump after hard register copy propagation.</dd>
 <dt><code>-fdump-rtl-csa</code></dt>
 <dd>Dump after combining stack adjustments.</dd>
 <dt><code>-fdump-rtl-cse1</code></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-cse2</code></dt>
+<dt><code>-fdump-rtl-cse2</code></dt>
 <dd><code>-fdump-rtl-cse1</code> and <code>-fdump-rtl-cse2</code> enable dumping after the two common sub-expression elimination passes.</dd>
 <dt><code>-fdump-rtl-dce</code></dt>
 <dd>Dump after the standalone dead code elimination passes.</dd>
 <dt><code>-fdump-rtl-dbr</code></dt>
 <dd>Dump after delayed branch scheduling.</dd>
 <dt><code>-fdump-rtl-dce1</code></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-dce2</code></dt>
+<dt><code>-fdump-rtl-dce2</code></dt>
 <dd><code>-fdump-rtl-dce1</code> and <code>-fdump-rtl-dce2</code> enable dumping after the two dead store elimination passes.</dd>
 <dt><code>-fdump-rtl-eh</code></dt>
 <dd>Dump after finalization of EH handling code.</dd>
@@ -1340,12 +1277,10 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-fdump-rtl-expand</code></dt>
 <dd>Dump after RTL generation.</dd>
 <dt><code>-fdump-rtl-fwprop1</code></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-fwprop2</code></dt>
+<dt><code>-fdump-rtl-fwprop2</code></dt>
 <dd><code>-fdump-rtl-fwprop1</code> and <code>-fdump-rtl-fwprop2</code> enable dumping after the two forward propagation passes.</dd>
 <dt><code>-fdump-rtl-gcse1</code></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-gcse2</code></dt>
+<dt><code>-fdump-rtl-gcse2</code></dt>
 <dd><code>-fdump-rtl-gcse1</code> and <code>-fdump-rtl-gcse2</code> enable dumping after global common subexpression elimination.</dd>
 <dt><code>-fdump-rtl-init-regs</code></dt>
 <dd>Dump after the initialization of the registers.</dd>
@@ -1376,8 +1311,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-fdump-rtl-regmove</code></dt>
 <dd>Dump after the register move pass.</dd>
 <dt><code>-fdump-rtl-sched1</code></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-sched2</code></dt>
+<dt><code>-fdump-rtl-sched2</code></dt>
 <dd><code>-fdump-rtl-sched1</code> and <code>-fdump-rtl-sched2</code> enable dumping after the basic block scheduling passes.</dd>
 <dt><code>-fdump-rtl-see</code></dt>
 <dd>Dump after sign extension elimination.</dd>
@@ -1388,22 +1322,17 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-fdump-rtl-sibling</code></dt>
 <dd>Dump after sibling call optimizations.</dd>
 <dt><code>-fdump-rtl-split1</code></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-split2</code></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-split3</code></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-split4</code></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-split5</code></dt>
+<dt><code>-fdump-rtl-split2</code></dt>
+<dt><code>-fdump-rtl-split3</code></dt>
+<dt><code>-fdump-rtl-split4</code></dt>
+<dt><code>-fdump-rtl-split5</code></dt>
 <dd><code>-fdump-rtl-split1</code>, <code>-fdump-rtl-split2</code>, <code>-fdump-rtl-split3</code>, <code>-fdump-rtl-split4</code> and <code>-fdump-rtl-split5</code> enable dumping after five rounds of instruction splitting.</dd>
 <dt><code>-fdump-rtl-sms</code></dt>
 <dd>Dump after modulo scheduling. This pass is only run on some architectures.</dd>
 <dt><code>-fdump-rtl-stack</code></dt>
 <dd>Dump after conversion from GCC&#8216;s &#8220;flat register file&#8221; registers to the x87&#8217;s stack-like registers. This pass is only run on x86 variants.</dd>
 <dt><code>-fdump-rtl-subreg1</code></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-subreg2</code></dt>
+<dt><code>-fdump-rtl-subreg2</code></dt>
 <dd><code>-fdump-rtl-subreg1</code> and <code>-fdump-rtl-subreg2</code> enable dumping after the two subreg expansion passes.</dd>
 <dt><code>-fdump-rtl-unshare</code></dt>
 <dd>Dump after all rtl has been unshared.</dd>
@@ -1414,14 +1343,10 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-fdump-rtl-web</code></dt>
 <dd>Dump after live range splitting.</dd>
 <dt><code>-fdump-rtl-regclass</code></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-subregs_of_mode_init</code></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-subregs_of_mode_finish</code></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-dfinit</code></dt>
-<dd>
-</dd><dt><code>-fdump-rtl-dfinish</code></dt>
+<dt><code>-fdump-rtl-subregs_of_mode_init</code></dt>
+<dt><code>-fdump-rtl-subregs_of_mode_finish</code></dt>
+<dt><code>-fdump-rtl-dfinit</code></dt>
+<dt><code>-fdump-rtl-dfinish</code></dt>
 <dd>These dumps are defined but always produce empty files.</dd>
 <dt><code>-fdump-rtl-all</code></dt>
 <dd>Produce all the dumps listed above.</dd>
@@ -1445,24 +1370,21 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Dump debugging information during parsing, to standard error.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-fdump-noaddr</code></dt>
 <dd>When doing debugging dumps, suppress address output. This makes it more feasible to use diff on debugging dumps for compiler invocations with different compiler binaries and/or different text / bss / data / heap / stack / dso start locations.</dd>
 <dt><code>-fdump-unnumbered</code></dt>
 <dd>When doing debugging dumps, suppress instruction numbers and address output. This makes it more feasible to use diff on debugging dumps for compiler invocations with different options, in particular with and without <code>-g</code>.</dd>
 <dt><code>-fdump-translation-unit</code> (C++ only)</dt>
-<dd>
-</dd><dt><code>-fdump-translation-unit-</code><i>options</i>(C++ only)</dt>
-<dd>Dump a representation of the tree structure for the entire translation unit to a file. The file name is made by appending <i>.tu</i> to the source file name. If the <code>&#8211;</code><i>options</i> form is used, <i>options</i> controls the details of the dump as described for the <code>-fdump-tree</code> options.</dd>
+<dt><code>-fdump-translation-unit-</code><i>options</i>(C++ only)</dt>
+<dd>Dump a representation of the tree structure for the entire translation unit to a file. The file name is made by appending <i>.tu</i> to the source file name. If the <code>--</code><i>options</i> form is used, <i>options</i> controls the details of the dump as described for the <code>-fdump-tree</code> options.</dd>
 <dt><code>-fdump-class-hierarchy</code> (C++ only)</dt>
-<dd>
-</dd><dt><code>-fdump-class-hierarchy-</code><i>options</i>(C++ only)</dt>
-<dd>Dump a representation of each class&#8217;s hierarchy and virtual function table layout to a file. The file name is made by appending <i>.class</i> to the source file name. If the <code>&#8211;</code><i>options</i> form is used, <i>options</i> controls the details of the dump as described for the <code>-fdump-tree</code> options.</dd>
+<dt><code>-fdump-class-hierarchy-</code><i>options</i>(C++ only)</dt>
+<dd>Dump a representation of each class&#8217;s hierarchy and virtual function table layout to a file. The file name is made by appending <i>.class</i> to the source file name. If the <code>--</code><i>options</i> form is used, <i>options</i> controls the details of the dump as described for the <code>-fdump-tree</code> options.</dd>
 <dt><code>-fdump-ipa-</code><i>switch</i></dt>
 <dd>Control the dumping at various stages of inter-procedural analysis language tree to a file. The file name is generated by appending a switch specific suffix to the source file name. The following dumps are possible:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>all</code></dt>
 <dd>Enables all inter-procedural analysis dumps.</dd>
 <dt><code>cgraph</code></dt>
@@ -1471,16 +1393,14 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Dump after function inlining.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-fdump-statistics-</code><i>option</i></dt>
-<dd>Enable and control dumping of pass statistics in a separate file. The file name is generated by appending a suffix ending in <code>.statistics</code> to the source file name. If the <code>&#8211;</code><i>option</i> form is used, <code>-stats</code> will cause counters to be summed over the whole compilation unit while <code>-details</code> will dump every event as the passes generate them. The default with no option is to sum counters for each function compiled.</dd>
+<dd>Enable and control dumping of pass statistics in a separate file. The file name is generated by appending a suffix ending in <code>.statistics</code> to the source file name. If the <code>--</code><i>option</i> form is used, <code>-stats</code> will cause counters to be summed over the whole compilation unit while <code>-details</code> will dump every event as the passes generate them. The default with no option is to sum counters for each function compiled.</dd>
 <dt><code>-fdump-tree-</code><i>switch</i></dt>
-<dd>
-</dd><dt><code>-fdump-tree-</code><i>switch</i><code>&#8211;</code><i>options</i></dt>
-<dd>Control the dumping at various stages of processing the intermediate language tree to a file. The file name is generated by appending a switch specific suffix to the source file name. If the <code>&#8211;</code><i>options</i> form is used, <i>options</i> is a list of <code>&#8211;</code> separated options that control the details of the dump. Not all options are applicable to all dumps, those which are not meaningful will be ignored. The following options are available</dd>
+<dt><code>-fdump-tree-</code><i>switch</i><code>--</code><i>options</i></dt>
+<dd>Control the dumping at various stages of processing the intermediate language tree to a file. The file name is generated by appending a switch specific suffix to the source file name. If the <code>--</code><i>options</i> form is used, <i>options</i> is a list of <code>--</code> separated options that control the details of the dump. Not all options are applicable to all dumps, those which are not meaningful will be ignored. The following options are available</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>address</code></dt>
 <dd>Print the address of each node. Usually this is not meaningful as it changes according to the environment and source file. Its primary use is for tying up a dump file with a debug environment.</dd>
 <dt><code>slim</code></dt>
@@ -1563,7 +1483,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Enable all the available tree dumps with the flags provided in this option.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-ftree-vectorizer-verbose=</code><i>n</i></dt>
 <dd>This option controls the amount of debugging output the vectorizer prints. This information is written to standard error, unless <code>-fdump-tree-all</code> or <code>-fdump-tree-vect</code> is specified, in which case it is output to the usual dump listing file, <i>.vect</i>. For <i>n</i>=0 no diagnostic information is reported. If <i>n</i>=1 the vectorizer reports each loop that got vectorized, and the total number of loops that got vectorized. If <i>n</i>=2 the vectorizer also reports non-vectorized loops that passed the first analysis phase (vect_analyze_loop_form) &#8211; i.e. countable, inner-most, single-bb, single-entry/exit loops. This is the same verbosity level that <code>-fdump-tree-vect-stats</code> uses. Higher verbosity levels mean either more information dumped for each reported loop, or same amount of information reported for more loops: If <i>n</i>=3, alignment related information is added to the reports. If <i>n</i>=4, data-references related information (e.g. memory dependences, memory access-patterns) is added to the reports. If <i>n</i>=5, the vectorizer reports also non-vectorized inner-most loops that did not pass the first analysis phase (i.e., may not be countable, or may have complicated control-flow). If <i>n</i>=6, the vectorizer reports also non-vectorized nested loops. For <i>n</i>=7, all the information the vectorizer generates during its analysis and transformation is reported. This is the same verbosity level that <code>-fdump-tree-vect-details</code> uses.</dd>
 <dt><code>-frandom-seed=</code><i>string</i></dt>
@@ -1599,7 +1519,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Print the name of the configured installation directory and a list of program and library directories <code>gcc</code> will search&#8212;and don&#8217;t do anything else. </dd>
 <p> This is useful when <code>gcc</code> prints the error message <code>installation problem, cannot exec cpp0: No such file or directory</code>. To resolve this you either need to put <i>cpp0</i> and the other compiler components where <code>gcc</code> expects to find them, or you can set the environment variable <code>GCC_EXEC_PREFIX</code> to the directory where you installed them. Don&#8217;t forget the trailing <code>/</code>.</p>
 <dt><code>-print-sysroot</code></dt>
-<dd>Print the target sysroot directory that will be used during compilation. This is the target sysroot specified either at configure time or using the <code>&#8211;sysroot</code> option, possibly with an extra suffix that depends on compilation options. If no target sysroot is specified, the option prints nothing.</dd>
+<dd>Print the target sysroot directory that will be used during compilation. This is the target sysroot specified either at configure time or using the <code>--sysroot</code> option, possibly with an extra suffix that depends on compilation options. If no target sysroot is specified, the option prints nothing.</dd>
 <dt><code>-print-sysroot-headers-suffix</code></dt>
 <dd>Print the suffix added to the target sysroot when searching for headers, or give an error if the compiler is not configured with such a suffix&#8212;and don&#8217;t do anything else.</dd>
 <dt><code>-dumpmachine</code></dt>
@@ -1618,8 +1538,7 @@ description: "gcc – GNU project C and C++ compiler"
 <p> Not all optimizations are controlled directly by a flag. Only optimizations that have a flag are listed.</p>
 <dl>
 <dt><code>-O</code></dt>
-<dd>
-</dd><dt><code>-O1</code></dt>
+<dt><code>-O1</code></dt>
 <dd>Optimize. Optimizing compilation takes somewhat more time, and a lot more memory for a large function. </dd>
 <p> With <code>-O</code>, the compiler tries to reduce code size and execution time, without performing any optimizations that take a great deal of compilation time. </p>
 <p> <code>-O</code> turns on the following optimization flags: </p>
@@ -1675,10 +1594,9 @@ description: "gcc – GNU project C and C++ compiler"
 <p> Enabled by default.</p>
 <dt><code>-finline-limit=</code><i>n</i></dt>
 <dd>By default, GCC limits the size of functions that can be inlined. This flag allows coarse control of this limit. <i>n</i> is the size of functions that can be inlined in number of pseudo instructions. </dd>
-<p> Inlining is actually controlled by a number of parameters, which may be specified individually by using <code>&#8211;param</code> <i>name</i><code>=</code><i>value</i>. The <code>-finline-limit=</code><i>n</i> option sets some of these parameters as follows:</p>
+<p> Inlining is actually controlled by a number of parameters, which may be specified individually by using <code>--param</code> <i>name</i><code>=</code><i>value</i>. The <code>-finline-limit=</code><i>n</i> option sets some of these parameters as follows:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>max-inline-insns-single</code></dt>
 <dd>is set to <i>n</i>/2.</dd>
 <dt><code>max-inline-insns-auto</code></dt>
@@ -1773,8 +1691,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Perform a number of minor optimizations that are relatively expensive. </dd>
 <p> Enabled at levels <code>-O2</code>, <code>-O3</code>, <code>-Os</code>.</p>
 <dt><code>-foptimize-register-move</code></dt>
-<dd>
-</dd><dt><code>-fregmove</code></dt>
+<dt><code>-fregmove</code></dt>
 <dd>Attempt to reassign register numbers in move instructions and as operands of other simple instructions in order to maximize the amount of register tying. This is especially helpful on machines with two-operand instructions. </dd>
 <p> Note <code>-fregmove</code> and <code>-foptimize-register-move</code> are the same optimization. </p>
 <p> Enabled at levels <code>-O2</code>, <code>-O3</code>, <code>-Os</code>.</p>
@@ -1808,12 +1725,10 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-fsched-spec-load-dangerous</code></dt>
 <dd>Allow speculative motion of more load instructions. This only makes sense when scheduling before register allocation, i.e. with <code>-fschedule-insns</code> or at <code>-O2</code> or higher.</dd>
 <dt><code>-fsched-stalled-insns</code></dt>
-<dd>
-</dd><dt><code>-fsched-stalled-insns=</code><i>n</i></dt>
+<dt><code>-fsched-stalled-insns=</code><i>n</i></dt>
 <dd>Define how many insns (if any) can be moved prematurely from the queue of stalled insns into the ready list, during the second scheduling pass. <code>-fno-sched-stalled-insns</code> means that no insns will be moved prematurely, <code>-fsched-stalled-insns=0</code> means there is no limit on how many queued insns can be moved prematurely. <code>-fsched-stalled-insns</code> without a value is equivalent to <code>-fsched-stalled-insns=1</code>.</dd>
 <dt><code>-fsched-stalled-insns-dep</code></dt>
-<dd>
-</dd><dt><code>-fsched-stalled-insns-dep=</code><i>n</i></dt>
+<dt><code>-fsched-stalled-insns-dep=</code><i>n</i></dt>
 <dd>Define how many insn groups (cycles) will be examined for a dependency on a stalled insn that is candidate for premature removal from the queue of stalled insns. This has an effect only during the second scheduling pass, and only if <code>-fsched-stalled-insns</code> is used. <code>-fno-sched-stalled-insns-dep</code> is equivalent to <code>-fsched-stalled-insns-dep=0</code>. <code>-fsched-stalled-insns-dep</code> without a value is equivalent to <code>-fsched-stalled-insns-dep=1</code>.</dd>
 <dt><code>-fsched2-use-superblocks</code></dt>
 <dd>When scheduling after register allocation, do use superblock scheduling algorithm. Superblock scheduling allows motion across basic block boundaries resulting on faster schedules. This option is experimental, as not all machine descriptions used by GCC model the CPU closely enough to avoid unreliable results from the algorithm. </dd>
@@ -1852,14 +1767,14 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-fipa-reference</code></dt>
 <dd>Discover which static variables do not escape cannot escape the compilation unit. Enabled by default at <code>-O</code> and higher.</dd>
 <dt><code>-fipa-struct-reorg</code></dt>
-<dd>Perform structure reorganization optimization, that change C-like structures layout in order to better utilize spatial locality. This transformation is affective for programs containing arrays of structures. Available in two compilation modes: profile-based (enabled with <code>-fprofile-generate</code>) or static (which uses built-in heuristics). Require <code>-fipa-type-escape</code> to provide the safety of this transformation. It works only in whole program mode, so it requires <code>-fwhole-program</code> and <code>-combine</code> to be enabled. Structures considered <code>cold</code> by this transformation are not affected (see <code>&#8211;param struct-reorg-cold-struct-ratio=</code><i>value</i>). </dd>
+<dd>Perform structure reorganization optimization, that change C-like structures layout in order to better utilize spatial locality. This transformation is affective for programs containing arrays of structures. Available in two compilation modes: profile-based (enabled with <code>-fprofile-generate</code>) or static (which uses built-in heuristics). Require <code>-fipa-type-escape</code> to provide the safety of this transformation. It works only in whole program mode, so it requires <code>-fwhole-program</code> and <code>-combine</code> to be enabled. Structures considered <code>cold</code> by this transformation are not affected (see <code>--param struct-reorg-cold-struct-ratio=</code><i>value</i>). </dd>
 <p> With this flag, the program debug info reflects a new structure layout.</p>
 <dt><code>-fipa-pta</code></dt>
 <dd>Perform interprocedural pointer analysis. This option is experimental and does not affect generated code.</dd>
 <dt><code>-fipa-cp</code></dt>
 <dd>Perform interprocedural constant propagation. This optimization analyzes the program to determine when values passed to functions are constants and then optimizes accordingly. This optimization can substantially increase performance if the application has constants passed to functions. This flag is enabled by default at <code>-O2</code>, <code>-Os</code> and <code>-O3</code>.</dd>
 <dt><code>-fipa-cp-clone</code></dt>
-<dd>Perform function cloning to make interprocedural constant propagation stronger. When enabled, interprocedural constant propagation will perform function cloning when externally visible function can be called with constant arguments. Because this optimization can create multiple copies of functions, it may significantly increase code size (see <code>&#8211;param ipcp-unit-growth=</code><i>value</i>). This flag is enabled by default at <code>-O3</code>.</dd>
+<dd>Perform function cloning to make interprocedural constant propagation stronger. When enabled, interprocedural constant propagation will perform function cloning when externally visible function can be called with constant arguments. Because this optimization can create multiple copies of functions, it may significantly increase code size (see <code>--param ipcp-unit-growth=</code><i>value</i>). This flag is enabled by default at <code>-O3</code>.</dd>
 <dt><code>-fipa-matrix-reorg</code></dt>
 <dd>Perform matrix flattening and transposing. Matrix flattening tries to replace a m-dimensional matrix with its equivalent n-dimensional matrix, where n &lt; m. This reduces the level of indirection needed for accessing the elements of the matrix. The second optimization is matrix transposing that attempts to change the order of the matrix&#8217;s dimensions in order to improve cache locality. Both optimizations need the <code>-fwhole-program</code> flag. Transposing is enabled only if profiling information is available.</dd>
 <dt><code>-ftree-sink</code></dt>
@@ -1895,7 +1810,7 @@ description: "gcc – GNU project C and C++ compiler"
  A(J, I) = A(J, I) * C
  ENDDO
  ENDDO</pre>
-<p>which can be beneficial when <tt>&quot;N&quot;</tt> is larger than the caches, because in Fortran, the elements of an array are stored in memory contiguously by column, and the original loop iterates over rows, potentially creating at each access a cache miss. This optimization applies to all the languages supported by GCC and is not limited to Fortran. To use this code transformation, GCC has to be configured with <code>&#8211;with-ppl</code> and <code>&#8211;with-cloog</code> to enable the Graphite loop transformation infrastructure.</p>
+<p>which can be beneficial when <tt>&quot;N&quot;</tt> is larger than the caches, because in Fortran, the elements of an array are stored in memory contiguously by column, and the original loop iterates over rows, potentially creating at each access a cache miss. This optimization applies to all the languages supported by GCC and is not limited to Fortran. To use this code transformation, GCC has to be configured with <code>--with-ppl</code> and <code>--with-cloog</code> to enable the Graphite loop transformation infrastructure.</p>
 <dt><code>-floop-strip-mine</code></dt>
 <dd>Perform loop strip mining transformations on loops. Strip mining splits a loop into two nested loops. The outer loop has strides equal to the strip size and the inner loop has strides of the original loop within a strip. For example, given a loop like: </dd>
 <pre> DO I = 1, N
@@ -1907,7 +1822,7 @@ description: "gcc – GNU project C and C++ compiler"
  A(I) = A(I) + C
  ENDDO
  ENDDO</pre>
-<p>This optimization applies to all the languages supported by GCC and is not limited to Fortran. To use this code transformation, GCC has to be configured with <code>&#8211;with-ppl</code> and <code>&#8211;with-cloog</code> to enable the Graphite loop transformation infrastructure.</p>
+<p>This optimization applies to all the languages supported by GCC and is not limited to Fortran. To use this code transformation, GCC has to be configured with <code>--with-ppl</code> and <code>--with-cloog</code> to enable the Graphite loop transformation infrastructure.</p>
 <dt><code>-floop-block</code></dt>
 <dd>Perform loop blocking transformations on loops. Blocking strip mines each loop in the loop nest such that the memory accesses of the element loops fit inside caches. For example, given a loop like: </dd>
 <pre> DO I = 1, N
@@ -1925,7 +1840,7 @@ description: "gcc – GNU project C and C++ compiler"
  ENDDO
  ENDDO
  ENDDO</pre>
-<p>which can be beneficial when <tt>&quot;M&quot;</tt> is larger than the caches, because the innermost loop will iterate over a smaller amount of data that can be kept in the caches. This optimization applies to all the languages supported by GCC and is not limited to Fortran. To use this code transformation, GCC has to be configured with <code>&#8211;with-ppl</code> and <code>&#8211;with-cloog</code> to enable the Graphite loop transformation infrastructure.</p>
+<p>which can be beneficial when <tt>&quot;M&quot;</tt> is larger than the caches, because the innermost loop will iterate over a smaller amount of data that can be kept in the caches. This optimization applies to all the languages supported by GCC and is not limited to Fortran. To use this code transformation, GCC has to be configured with <code>--with-ppl</code> and <code>--with-cloog</code> to enable the Graphite loop transformation infrastructure.</p>
 <dt><code>-fcheck-data-deps</code></dt>
 <dd>Compare the results of several data dependence analyzers. This option is used for debugging the data dependence analyzers.</dd>
 <dt><code>-ftree-loop-distribution</code></dt>
@@ -1983,8 +1898,7 @@ description: "gcc – GNU project C and C++ compiler"
 <p> This option may generate better or worse code; results are highly dependent on the structure of loops within the source code. </p>
 <p> Disabled at level <code>-Os</code>.</p>
 <dt><code>-fno-peephole</code></dt>
-<dd>
-</dd><dt><code>-fno-peephole2</code></dt>
+<dt><code>-fno-peephole2</code></dt>
 <dd>Disable any machine-specific peephole optimizations. The difference between <code>-fno-peephole</code> and <code>-fno-peephole2</code> is in how they are implemented in the compiler; some targets use one, some use the other, a few use both. </dd>
 <p> <code>-fpeephole</code> is enabled by default. <code>-fpeephole2</code> enabled at levels <code>-O2</code>, <code>-O3</code>, <code>-Os</code>.</p>
 <dt><code>-fno-guess-branch-probability</code></dt>
@@ -2033,31 +1947,27 @@ description: "gcc – GNU project C and C++ compiler"
 <p> See also the <code>-fwrapv</code> option. Using <code>-fwrapv</code> means that integer signed overflow is fully defined: it wraps. When <code>-fwrapv</code> is used, there is no difference between <code>-fstrict-overflow</code> and <code>-fno-strict-overflow</code> for integers. With <code>-fwrapv</code> certain types of overflow are permitted. For example, if the compiler gets an overflow when doing arithmetic on constants, the overflowed value can still be used with <code>-fwrapv</code>, but not otherwise. </p>
 <p> The <code>-fstrict-overflow</code> option is enabled at levels <code>-O2</code>, <code>-O3</code>, <code>-Os</code>.</p>
 <dt><code>-falign-functions</code></dt>
-<dd>
-</dd><dt><code>-falign-functions=</code><i>n</i></dt>
+<dt><code>-falign-functions=</code><i>n</i></dt>
 <dd>Align the start of functions to the next power-of-two greater than <i>n</i>, skipping up to <i>n</i> bytes. For instance, <code>-falign-functions=32</code> aligns functions to the next 32-byte boundary, but <code>-falign-functions=24</code> would align to the next 32-byte boundary only if this can be done by skipping 23 bytes or less. </dd>
 <p> <code>-fno-align-functions</code> and <code>-falign-functions=1</code> are equivalent and mean that functions will not be aligned. </p>
 <p> Some assemblers only support this flag when <i>n</i> is a power of two; in that case, it is rounded up. </p>
 <p> If <i>n</i> is not specified or is zero, use a machine-dependent default. </p>
 <p> Enabled at levels <code>-O2</code>, <code>-O3</code>.</p>
 <dt><code>-falign-labels</code></dt>
-<dd>
-</dd><dt><code>-falign-labels=</code><i>n</i></dt>
+<dt><code>-falign-labels=</code><i>n</i></dt>
 <dd>Align all branch targets to a power-of-two boundary, skipping up to <i>n</i> bytes like <code>-falign-functions</code>. This option can easily make code slower, because it must insert dummy operations for when the branch target is reached in the usual flow of the code. </dd>
 <p> <code>-fno-align-labels</code> and <code>-falign-labels=1</code> are equivalent and mean that labels will not be aligned. </p>
 <p> If <code>-falign-loops</code> or <code>-falign-jumps</code> are applicable and are greater than this value, then their values are used instead. </p>
 <p> If <i>n</i> is not specified or is zero, use a machine-dependent default which is very likely to be <code>1</code>, meaning no alignment. </p>
 <p> Enabled at levels <code>-O2</code>, <code>-O3</code>.</p>
 <dt><code>-falign-loops</code></dt>
-<dd>
-</dd><dt><code>-falign-loops=</code><i>n</i></dt>
+<dt><code>-falign-loops=</code><i>n</i></dt>
 <dd>Align loops to a power-of-two boundary, skipping up to <i>n</i> bytes like <code>-falign-functions</code>. The hope is that the loop will be executed many times, which will make up for any execution of the dummy operations. </dd>
 <p> <code>-fno-align-loops</code> and <code>-falign-loops=1</code> are equivalent and mean that loops will not be aligned. </p>
 <p> If <i>n</i> is not specified or is zero, use a machine-dependent default. </p>
 <p> Enabled at levels <code>-O2</code>, <code>-O3</code>.</p>
 <dt><code>-falign-jumps</code></dt>
-<dd>
-</dd><dt><code>-falign-jumps=</code><i>n</i></dt>
+<dt><code>-falign-jumps=</code><i>n</i></dt>
 <dd>Align branch targets to a power-of-two boundary, for branch targets where the targets can only be reached by jumping, skipping up to <i>n</i> bytes like <code>-falign-functions</code>. In this case, no dummy operations need be executed. </dd>
 <p> <code>-fno-align-jumps</code> and <code>-falign-jumps=1</code> are equivalent and mean that loops will not be aligned. </p>
 <p> If <i>n</i> is not specified or is zero, use a machine-dependent default. </p>
@@ -2072,7 +1982,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Constructs webs as commonly used for register allocation purposes and assign each web individual pseudo register. This allows the register allocation pass to operate on pseudos directly, but also strengthens several other optimization passes, such as CSE, loop optimizer and trivial dead code remover. It can, however, make debugging impossible, since variables will no longer stay in a &#8220;home register&#8221;. </dd>
 <p> Enabled by default with <code>-funroll-loops</code>.</p>
 <dt><code>-fwhole-program</code></dt>
-<dd>Assume that the current compilation unit represents whole program being compiled. All public functions and variables with the exception of <tt>&quot;main&quot;</tt> and those merged by attribute <tt>&quot;externally_visible&quot;</tt> become static functions and in a affect gets more aggressively optimized by interprocedural optimizers. While this option is equivalent to proper use of <tt>&quot;static&quot;</tt> keyword for programs consisting of single file, in combination with option <code>&#8211;combine</code> this flag can be used to compile most of smaller scale C programs since the functions and variables become local for the whole combined compilation unit, not for the single source file itself. </dd>
+<dd>Assume that the current compilation unit represents whole program being compiled. All public functions and variables with the exception of <tt>&quot;main&quot;</tt> and those merged by attribute <tt>&quot;externally_visible&quot;</tt> become static functions and in a affect gets more aggressively optimized by interprocedural optimizers. While this option is equivalent to proper use of <tt>&quot;static&quot;</tt> keyword for programs consisting of single file, in combination with option <code>--combine</code> this flag can be used to compile most of smaller scale C programs since the functions and variables become local for the whole combined compilation unit, not for the single source file itself. </dd>
 <p> This option is not supported for Fortran programs.</p>
 <dt><code>-fcprop-registers</code></dt>
 <dd>After register allocation and post-register allocation instruction splitting, we perform a copy-propagation pass to try to reduce scheduling dependencies and occasionally eliminate the copy. </dd>
@@ -2082,14 +1992,12 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-fprofile-dir=</code><i>path</i></dt>
 <dd>Set the directory to search the profile data files in to <i>path</i>. This option affects only the profile data generated by <code>-fprofile-generate</code>, <code>-ftest-coverage</code>, <code>-fprofile-arcs</code> and used by <code>-fprofile-use</code> and <code>-fbranch-probabilities</code> and its related options. By default, GCC will use the current directory as <i>path</i> thus the profile data file will appear in the same directory as the object file.</dd>
 <dt><code>-fprofile-generate</code></dt>
-<dd>
-</dd><dt><code>-fprofile-generate=</code><i>path</i></dt>
+<dt><code>-fprofile-generate=</code><i>path</i></dt>
 <dd>Enable options usually used for instrumenting application to produce profile useful for later recompilation with profile feedback based optimization. You must use <code>-fprofile-generate</code> both when compiling and when linking your program. </dd>
 <p> The following options are enabled: <tt>&quot;-fprofile-arcs&quot;</tt>, <tt>&quot;-fprofile-values&quot;</tt>, <tt>&quot;-fvpt&quot;</tt>. </p>
 <p> If <i>path</i> is specified, GCC will look at the <i>path</i> to find the profile feedback data files. See <code>-fprofile-dir</code>.</p>
 <dt><code>-fprofile-use</code></dt>
-<dd>
-</dd><dt><code>-fprofile-use=</code><i>path</i></dt>
+<dt><code>-fprofile-use=</code><i>path</i></dt>
 <dd>Enable profile feedback directed optimizations, and optimizations generally profitable only with profile feedback available. </dd>
 <p> The following options are enabled: <tt>&quot;-fbranch-probabilities&quot;</tt>, <tt>&quot;-fvpt&quot;</tt>, <tt>&quot;-funroll-loops&quot;</tt>, <tt>&quot;-fpeel-loops&quot;</tt>, <tt>&quot;-ftracer&quot;</tt> </p>
 <p> By default, GCC emits an error message if the feedback profiles do not match the source code. This error can be turned into a warning by using <code>-Wcoverage-mismatch</code>. Note this may result in poorly optimized code. </p>
@@ -2179,8 +2087,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-funswitch-loops</code></dt>
 <dd>Move branches with loop invariant conditions out of the loop, with duplicates of the loop on both branches (modified according to result of the condition).</dd>
 <dt><code>-ffunction-sections</code></dt>
-<dd>
-</dd><dt><code>-fdata-sections</code></dt>
+<dt><code>-fdata-sections</code></dt>
 <dd>Place each function or data item into its own section in the output file if the target supports arbitrary sections. The name of the function or the name of the data item determines the section&#8217;s name in the output file. </dd>
 <p> Use these options on systems where the linker can perform optimizations to improve locality of reference in the instruction space. Most systems using the ELF object format and SPARC processors running Solaris 2 have linkers with such optimizations. AIX may have these optimizations in the future. </p>
 <p> Only use these options when there are significant benefits from doing so. When you specify these options, the assembler and linker will create larger object and executable files and will also be slower. You will not be able to use <tt>&quot;gprof&quot;</tt> on all systems if you specify this option and you may have problems with debugging if you specify both this option and <code>-g</code>.</p>
@@ -2206,13 +2113,12 @@ description: "gcc – GNU project C and C++ compiler"
  return xr[&amp;a - &amp;x] + xr[&amp;b - &amp;x] + xr[&amp;c - &amp;x];
  }</pre>
 <p>Not all targets support this option.</p>
-<dt><code>&#8211;param</code> <i>name</i><code>=</code><i>value</i></dt>
-<dd>In some places, GCC uses various constants to control the amount of optimization that is done. For example, GCC will not inline functions that contain more that a certain number of instructions. You can control some of these constants on the command-line using the <code>&#8211;param</code> option. </dd>
+<dt><code>--param</code> <i>name</i><code>=</code><i>value</i></dt>
+<dd>In some places, GCC uses various constants to control the amount of optimization that is done. For example, GCC will not inline functions that contain more that a certain number of instructions. You can control some of these constants on the command-line using the <code>--param</code> option. </dd>
 <p> The names of specific parameters, and the meaning of the values, are tied to the internals of the compiler, and are subject to change without notice in future releases. </p>
 <p> In each case, the <i>value</i> is an integer. The allowable choices for <i>name</i> are given in the following table:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>sra-max-structure-size</code></dt>
 <dd>The maximum structure size, in bytes, at which the scalar replacement of aggregates (SRA) optimization will perform block copies. The default value, 0, implies that GCC will select the most appropriate size itself.</dd>
 <dt><code>sra-field-structure-ratio</code></dt>
@@ -2244,11 +2150,11 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>max-inline-insns-auto</code></dt>
 <dd>When you use <code>-finline-functions</code> (included in <code>-O3</code>), a lot of functions that would otherwise not be considered for inlining by the compiler will be investigated. To those functions, a different (more restrictive) limit compared to functions declared inline can be applied. The default value is 90.</dd>
 <dt><code>large-function-insns</code></dt>
-<dd>The limit specifying really large functions. For functions larger than this limit after inlining, inlining is constrained by <code>&#8211;param large-function-growth</code>. This parameter is useful primarily to avoid extreme compilation time caused by non-linear algorithms used by the backend. The default value is 2700.</dd>
+<dd>The limit specifying really large functions. For functions larger than this limit after inlining, inlining is constrained by <code>--param large-function-growth</code>. This parameter is useful primarily to avoid extreme compilation time caused by non-linear algorithms used by the backend. The default value is 2700.</dd>
 <dt><code>large-function-growth</code></dt>
 <dd>Specifies maximal growth of large function caused by inlining in percents. The default value is 100 which limits large function growth to 2.0 times the original size.</dd>
 <dt><code>large-unit-insns</code></dt>
-<dd>The limit specifying large translation unit. Growth caused by inlining of units larger than this limit is limited by <code>&#8211;param inline-unit-growth</code>. For small units this might be too tight (consider unit consisting of function A that is inline and B that just calls A three time. If B is small relative to A, the growth of unit is 300\% and yet such inlining is very sane. For very large units consisting of small inlineable functions however the overall unit growth limit is needed to avoid exponential explosion of code size. Thus for smaller units, the size is increased to <code>&#8211;param large-unit-insns</code> before applying <code>&#8211;param inline-unit-growth</code>. The default is 10000</dd>
+<dd>The limit specifying large translation unit. Growth caused by inlining of units larger than this limit is limited by <code>--param inline-unit-growth</code>. For small units this might be too tight (consider unit consisting of function A that is inline and B that just calls A three time. If B is small relative to A, the growth of unit is 300\% and yet such inlining is very sane. For very large units consisting of small inlineable functions however the overall unit growth limit is needed to avoid exponential explosion of code size. Thus for smaller units, the size is increased to <code>--param large-unit-insns</code> before applying <code>--param inline-unit-growth</code>. The default is 10000</dd>
 <dt><code>inline-unit-growth</code></dt>
 <dd>Specifies maximal overall growth of the compilation unit caused by inlining. The default value is 30 which limits unit growth to 1.3 times the original size.</dd>
 <dt><code>ipcp-unit-growth</code></dt>
@@ -2258,15 +2164,13 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>large-stack-frame-growth</code></dt>
 <dd>Specifies maximal growth of large stack frames caused by inlining in percents. The default value is 1000 which limits large stack frame growth to 11 times the original size.</dd>
 <dt><code>max-inline-insns-recursive</code></dt>
-<dd>
-</dd><dt><code>max-inline-insns-recursive-auto</code></dt>
+<dt><code>max-inline-insns-recursive-auto</code></dt>
 <dd>Specifies maximum number of instructions out-of-line copy of self recursive inline function can grow into by performing recursive inlining. </dd>
-<p> For functions declared inline <code>&#8211;param max-inline-insns-recursive</code> is taken into account. For function not declared inline, recursive inlining happens only when <code>-finline-functions</code> (included in <code>-O3</code>) is enabled and <code>&#8211;param max-inline-insns-recursive-auto</code> is used. The default value is 450.</p>
+<p> For functions declared inline <code>--param max-inline-insns-recursive</code> is taken into account. For function not declared inline, recursive inlining happens only when <code>-finline-functions</code> (included in <code>-O3</code>) is enabled and <code>--param max-inline-insns-recursive-auto</code> is used. The default value is 450.</p>
 <dt><code>max-inline-recursive-depth</code></dt>
-<dd>
-</dd><dt><code>max-inline-recursive-depth-auto</code></dt>
+<dt><code>max-inline-recursive-depth-auto</code></dt>
 <dd>Specifies maximum recursion depth used by the recursive inlining. </dd>
-<p> For functions declared inline <code>&#8211;param max-inline-recursive-depth</code> is taken into account. For function not declared inline, recursive inlining happens only when <code>-finline-functions</code> (included in <code>-O3</code>) is enabled and <code>&#8211;param max-inline-recursive-depth-auto</code> is used. The default value is 8.</p>
+<p> For functions declared inline <code>--param max-inline-recursive-depth</code> is taken into account. For function not declared inline, recursive inlining happens only when <code>-finline-functions</code> (included in <code>-O3</code>) is enabled and <code>--param max-inline-recursive-depth-auto</code> is used. The default value is 8.</p>
 <dt><code>min-inline-recursive-probability</code></dt>
 <dd>Recursive inlining is profitable only for function having deep recursion in average and can hurt for function having little recursion depth by increasing the prologue size or complexity of function body to other optimizers. </dd>
 <p> When profile feedback is available (see <code>-fprofile-generate</code>) the actual recursion depth can be guessed from probability that function will recurse via given call expression. This parameter limits inlining only to call expression whose probability exceeds given threshold (in percents). The default value is 10.</p>
@@ -2333,8 +2237,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>align-loop-iterations</code></dt>
 <dd>A loop expected to iterate at lest the selected number of iterations will get aligned.</dd>
 <dt><code>tracer-dynamic-coverage</code></dt>
-<dd>
-</dd><dt><code>tracer-dynamic-coverage-feedback</code></dt>
+<dt><code>tracer-dynamic-coverage-feedback</code></dt>
 <dd>This value is used to limit superblock formation once the given percentage of executed instructions is covered. This limits unnecessary code size expansion. </dd>
 <p> The <code>tracer-dynamic-coverage-feedback</code> is used only when profile feedback is available. The real profiles (as opposed to statically estimated ones) are much less balanced allowing the threshold to be larger value.</p>
 <dt><code>tracer-max-code-growth</code></dt>
@@ -2342,8 +2245,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>tracer-min-branch-ratio</code></dt>
 <dd>Stop reverse growth when the reverse probability of best edge is less than this threshold (in percent).</dd>
 <dt><code>tracer-min-branch-ratio</code></dt>
-<dd>
-</dd><dt><code>tracer-min-branch-ratio-feedback</code></dt>
+<dt><code>tracer-min-branch-ratio-feedback</code></dt>
 <dd>Stop forward growth if the best edge do have probability lower than this threshold. </dd>
 <p> Similarly to <code>tracer-dynamic-coverage</code> two values are present, one for compilation for profile feedback and one for compilation without. The value for compilation with profile feedback needs to be more conservative (higher) in order to make tracer effective.</p>
 <dt><code>max-cse-path-length</code></dt>
@@ -2366,8 +2268,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>max-cselib-memory-locations</code></dt>
 <dd>The maximum number of memory locations cselib should take into account. Increasing values mean more aggressive optimization, making the compile time increase with probably slightly better performance. The default value is 500.</dd>
 <dt><code>reorder-blocks-duplicate</code></dt>
-<dd>
-</dd><dt><code>reorder-blocks-duplicate-feedback</code></dt>
+<dt><code>reorder-blocks-duplicate-feedback</code></dt>
 <dd>Used by basic block reordering pass to decide whether to use unconditional branch or duplicate the code on its destination. Code is duplicated when its estimated size is smaller than this value multiplied by the estimated size of unconditional jump in the hot spots of the program. </dd>
 <p> The <code>reorder-block-duplicate-feedback</code> is used only when profile feedback is available and may be set to higher values than <code>reorder-block-duplicate</code> since information about the hot spots is more accurate.</p>
 <dt><code>max-sched-ready-insns</code></dt>
@@ -2436,7 +2337,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Loop invariant motion can be very expensive, both in compile time and in amount of needed compile time memory, with very large loops. Loops with more basic blocks than this parameter won&#8217;t have loop invariant motion optimization performed on them. The default value of the parameter is 1000 for -O1 and 10000 for -O2 and above.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>Options Controlling the Preprocessor</h2>
 <p>These options control the C preprocessor, which is run on each C source file before actual compilation. </p>
@@ -2459,14 +2360,13 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-undef</code></dt>
 <dd>Do not predefine any system-specific or GCC-specific macros. The standard predefined macros remain defined.</dd>
 <dt><code>-I</code> <i>dir</i></dt>
-<dd>Add the directory <i>dir</i> to the list of directories to be searched for header files. Directories named by <code>-I</code> are searched before the standard system include directories. If the directory <i>dir</i> is a standard system include directory, the option is ignored to ensure that the default search order for system directories and the special treatment of system headers are not defeated . If <i>dir</i> begins with <tt>&quot;=&quot;</tt>, then the <tt>&quot;=&quot;</tt> will be replaced by the sysroot prefix; see <code>&#8211;sysroot</code> and <code>-isysroot</code>.</dd>
+<dd>Add the directory <i>dir</i> to the list of directories to be searched for header files. Directories named by <code>-I</code> are searched before the standard system include directories. If the directory <i>dir</i> is a standard system include directory, the option is ignored to ensure that the default search order for system directories and the special treatment of system headers are not defeated . If <i>dir</i> begins with <tt>&quot;=&quot;</tt>, then the <tt>&quot;=&quot;</tt> will be replaced by the sysroot prefix; see <code>--sysroot</code> and <code>-isysroot</code>.</dd>
 <dt><code>-o</code> <i>file</i></dt>
 <dd>Write output to <i>file</i>. This is the same as specifying <i>file</i> as the second non-option argument to <code>cpp</code>. <code>gcc</code> has a different interpretation of a second non-option argument, so you must use <code>-o</code> to specify the output file.</dd>
 <dt><code>-Wall</code></dt>
 <dd>Turns on all optional warnings which are desirable for normal code. At present this is <code>-Wcomment</code>, <code>-Wtrigraphs</code>, <code>-Wmultichar</code> and a warning about integer promotion causing a change of sign in <tt>&quot;#if&quot;</tt> expressions. Note that many of the preprocessor&#8217;s warnings are on by default and have no options to control them.</dd>
 <dt><code>-Wcomment</code></dt>
-<dd>
-</dd><dt><code>-Wcomments</code></dt>
+<dt><code>-Wcomments</code></dt>
 <dd>Warn whenever a comment-start sequence <code>/*</code> appears in a <code>/*</code> comment, or whenever a backslash-newline appears in a <code>//</code> comment. (Both forms have the same effect.)</dd>
 <dt><code>-Wtrigraphs</code></dt>
 <dd>Most trigraphs in comments cannot affect the meaning of the program. However, a trigraph that would form an escaped newline (<code>??/</code> at the end of a line) can, by changing where the comment begins or ends. Therefore, only trigraphs that would form escaped newlines produce warnings inside a comment. </dd>
@@ -2521,10 +2421,10 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-MT</code> <i>target</i></dt>
 <dd>Change the target of the rule emitted by dependency generation. By default CPP takes the name of the main input file, deletes any directory components and any file suffix such as <code>.c</code>, and appends the platform&#8217;s usual object suffix. The result is the target. </dd>
 <p> An <code>-MT</code> option will set the target to be exactly the string you specify. If you want multiple targets, you can specify them as a single argument to <code>-MT</code>, or use multiple <code>-MT</code> options. </p>
-<p> For example, <code>-MT&nbsp;<wbr>&#8216;$(objpfx)foo.o&#8217;</code> might give </p>
+<p> For example, <code>-MT&nbsp;&#8216;$(objpfx)foo.o&#8217;</code> might give </p>
 <pre> $(objpfx)foo.o: foo.c</pre>
 <dt><code>-MQ</code> <i>target</i></dt>
-<dd>Same as <code>-MT</code>, but it quotes any characters which are special to Make. <code>-MQ&nbsp;<wbr>&#8216;$(objpfx)foo.o&#8217;</code> gives </dd>
+<dd>Same as <code>-MT</code>, but it quotes any characters which are special to Make. <code>-MQ&nbsp;&#8216;$(objpfx)foo.o&#8217;</code> gives </dd>
 <pre> $$(objpfx)foo.o: foo.c</pre>
 <p>The default target is automatically quoted, as if it were given with <code>-MQ</code>.</p>
 <dt><code>-MD</code></dt>
@@ -2540,42 +2440,32 @@ description: "gcc – GNU project C and C++ compiler"
 <p> This option is off by default, because the resulting preprocessed output is only really suitable as input to GCC. It is switched on by <code>-save-temps</code>. </p>
 <p> You should not write this <tt>&quot;#pragma&quot;</tt> in your own code, but it is safe to edit the filename if the PCH file is available in a different location. The filename may be absolute or it may be relative to GCC&#8216;s current directory.</p>
 <dt><code>-x c</code></dt>
-<dd>
-</dd><dt><code>-x c++</code></dt>
-<dd>
-</dd><dt><code>-x objective-c</code></dt>
-<dd>
-</dd><dt><code>-x assembler-with-cpp</code></dt>
+<dt><code>-x c++</code></dt>
+<dt><code>-x objective-c</code></dt>
+<dt><code>-x assembler-with-cpp</code></dt>
 <dd>Specify the source language: C, C++, Objective-C, or assembly. This has nothing to do with standards conformance or extensions; it merely selects which base syntax to expect. If you give none of these options, cpp will deduce the language from the extension of the source file: <code>.c</code>, <code>.cc</code>, <code>.m</code>, or <code>.S</code>. Some other common extensions for C++ and assembly are also recognized. If cpp does not recognize the extension, it will treat the file as C; this is the most generic mode. </dd>
 <p> <i>Note:</i> Previous versions of cpp accepted a <code>-lang</code> option which selected both the language and the standards conformance level. This option has been removed, because it conflicts with the <code>-l</code> option.</p>
 <dt><code>-std=</code><i>standard</i></dt>
-<dd>
-</dd><dt><code>-ansi</code></dt>
+<dt><code>-ansi</code></dt>
 <dd>Specify the standard to which the code should conform. Currently CPP knows about C and C++ standards; others may be added in the future. </dd>
 <p> <i>standard</i> may be one of:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>iso9899:1990</dt>
-<dd>
-</dd><dt>c89</dt>
+<dt>c89</dt>
 <dd>The ISO C standard from 1990. <code>c89</code> is the customary shorthand for this version of the standard. </dd>
 <p> The <code>-ansi</code> option is equivalent to <code>-std=c89</code>.</p>
 <dt>iso9899:199409</dt>
 <dd>The 1990 C standard, as amended in 1994.</dd>
 <dt>iso9899:1999</dt>
-<dd>
-</dd><dt>c99</dt>
-<dd>
-</dd><dt>iso9899:199x</dt>
-<dd>
-</dd><dt>c9x</dt>
+<dt>c99</dt>
+<dt>iso9899:199x</dt>
+<dt>c9x</dt>
 <dd>The revised ISO C standard, published in December 1999. Before publication, this was known as C9X.</dd>
 <dt>gnu89</dt>
 <dd>The 1990 C standard plus GNU extensions. This is the default.</dd>
 <dt>gnu99</dt>
-<dd>
-</dd><dt>gnu9x</dt>
+<dt>gnu9x</dt>
 <dd>The 1999 C standard plus GNU extensions.</dd>
 <dt>c++98</dt>
 <dd>The 1998 ISO C++ standard plus amendments.</dd>
@@ -2583,10 +2473,10 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>The same as <code>-std=c++98</code> plus GNU extensions. This is the default for C++ code.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-I-</code></dt>
-<dd>Split the include path. Any directories specified with <code>-I</code> options before <code>-I-</code> are searched only for headers requested with <tt>&quot;#include&nbsp;<wbr>&quot;</tt>file<tt>&quot;&quot;</tt>; they are not searched for <tt>&quot;#include&nbsp;<wbr>&lt;</tt>file<tt>&gt;&quot;</tt>. If additional directories are specified with <code>-I</code> options after the <code>-I-</code>, those directories are searched for all <code>#include</code> directives. </dd>
-<p> In addition, <code>-I-</code> inhibits the use of the directory of the current file directory as the first search directory for <tt>&quot;#include&nbsp;<wbr>&quot;</tt>file<tt>&quot;&quot;</tt>. This option has been deprecated.</p>
+<dd>Split the include path. Any directories specified with <code>-I</code> options before <code>-I-</code> are searched only for headers requested with <tt>&quot;#include&nbsp;&quot;</tt>file<tt>&quot;&quot;</tt>; they are not searched for <tt>&quot;#include&nbsp;&lt;</tt>file<tt>&gt;&quot;</tt>. If additional directories are specified with <code>-I</code> options after the <code>-I-</code>, those directories are searched for all <code>#include</code> directives. </dd>
+<p> In addition, <code>-I-</code> inhibits the use of the directory of the current file directory as the first search directory for <tt>&quot;#include&nbsp;&quot;</tt>file<tt>&quot;&quot;</tt>. This option has been deprecated.</p>
 <dt><code>-nostdinc</code></dt>
 <dd>Do not search the standard system directories for header files. Only the directories you have specified with <code>-I</code> options (and the directory of the current file, if appropriate) are searched.</dd>
 <dt><code>-nostdinc++</code></dt>
@@ -2598,21 +2488,20 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Exactly like <code>-include</code>, except that any output produced by scanning <i>file</i> is thrown away. Macros it defines remain defined. This allows you to acquire all the macros from a header without also processing its declarations. </dd>
 <p> All files specified by <code>-imacros</code> are processed before all files specified by <code>-include</code>.</p>
 <dt><code>-idirafter</code> <i>dir</i></dt>
-<dd>Search <i>dir</i> for header files, but do it <i>after</i> all directories specified with <code>-I</code> and the standard system directories have been exhausted. <i>dir</i> is treated as a system include directory. If <i>dir</i> begins with <tt>&quot;=&quot;</tt>, then the <tt>&quot;=&quot;</tt> will be replaced by the sysroot prefix; see <code>&#8211;sysroot</code> and <code>-isysroot</code>.</dd>
+<dd>Search <i>dir</i> for header files, but do it <i>after</i> all directories specified with <code>-I</code> and the standard system directories have been exhausted. <i>dir</i> is treated as a system include directory. If <i>dir</i> begins with <tt>&quot;=&quot;</tt>, then the <tt>&quot;=&quot;</tt> will be replaced by the sysroot prefix; see <code>--sysroot</code> and <code>-isysroot</code>.</dd>
 <dt><code>-iprefix</code> <i>prefix</i></dt>
 <dd>Specify <i>prefix</i> as the prefix for subsequent <code>-iwithprefix</code> options. If the prefix represents a directory, you should include the final <code>/</code>.</dd>
 <dt><code>-iwithprefix</code> <i>dir</i></dt>
-<dd>
-</dd><dt><code>-iwithprefixbefore</code> <i>dir</i></dt>
+<dt><code>-iwithprefixbefore</code> <i>dir</i></dt>
 <dd>Append <i>dir</i> to the prefix specified previously with <code>-iprefix</code>, and add the resulting directory to the include search path. <code>-iwithprefixbefore</code> puts it in the same place <code>-I</code> would; <code>-iwithprefix</code> puts it where <code>-idirafter</code> would.</dd>
 <dt><code>-isysroot</code> <i>dir</i></dt>
-<dd>This option is like the <code>&#8211;sysroot</code> option, but applies only to header files. See the <code>&#8211;sysroot</code> option for more information.</dd>
+<dd>This option is like the <code>--sysroot</code> option, but applies only to header files. See the <code>--sysroot</code> option for more information.</dd>
 <dt><code>-imultilib</code> <i>dir</i></dt>
 <dd>Use <i>dir</i> as a subdirectory of the directory containing target-specific C++ headers.</dd>
 <dt><code>-isystem</code> <i>dir</i></dt>
-<dd>Search <i>dir</i> for header files, after all directories specified by <code>-I</code> but before the standard system directories. Mark it as a system directory, so that it gets the same special treatment as is applied to the standard system directories. If <i>dir</i> begins with <tt>&quot;=&quot;</tt>, then the <tt>&quot;=&quot;</tt> will be replaced by the sysroot prefix; see <code>&#8211;sysroot</code> and <code>-isysroot</code>.</dd>
+<dd>Search <i>dir</i> for header files, after all directories specified by <code>-I</code> but before the standard system directories. Mark it as a system directory, so that it gets the same special treatment as is applied to the standard system directories. If <i>dir</i> begins with <tt>&quot;=&quot;</tt>, then the <tt>&quot;=&quot;</tt> will be replaced by the sysroot prefix; see <code>--sysroot</code> and <code>-isysroot</code>.</dd>
 <dt><code>-iquote</code> <i>dir</i></dt>
-<dd>Search <i>dir</i> only for header files requested with <tt>&quot;#include&nbsp;<wbr>&quot;</tt>file<tt>&quot;&quot;</tt>; they are not searched for <tt>&quot;#include&nbsp;<wbr>&lt;</tt>file<tt>&gt;&quot;</tt>, before all directories specified by <code>-I</code> and before the standard system directories. If <i>dir</i> begins with <tt>&quot;=&quot;</tt>, then the <tt>&quot;=&quot;</tt> will be replaced by the sysroot prefix; see <code>&#8211;sysroot</code> and <code>-isysroot</code>.</dd>
+<dd>Search <i>dir</i> only for header files requested with <tt>&quot;#include&nbsp;&quot;</tt>file<tt>&quot;&quot;</tt>; they are not searched for <tt>&quot;#include&nbsp;&lt;</tt>file<tt>&gt;&quot;</tt>, before all directories specified by <code>-I</code> and before the standard system directories. If <i>dir</i> begins with <tt>&quot;=&quot;</tt>, then the <tt>&quot;=&quot;</tt> will be replaced by the sysroot prefix; see <code>--sysroot</code> and <code>-isysroot</code>.</dd>
 <dt><code>-fdirectives-only</code></dt>
 <dd>When preprocessing, handle directives, but do not expand macros. </dd>
 <p> The option&#8217;s behavior depends on the <code>-E</code> and <code>-fpreprocessed</code> options. </p>
@@ -2640,13 +2529,12 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Do not print column numbers in diagnostics. This may be necessary if diagnostics are being scanned by a program that does not understand the column numbers, such as <code>dejagnu</code>.</dd>
 <dt><code>-A</code> <i>predicate</i><code>=</code><i>answer</i></dt>
 <dd>Make an assertion with the predicate <i>predicate</i> and answer <i>answer</i>. This form is preferred to the older form <code>-A</code> <i>predicate</i><code>(</code><i>answer</i><code>)</code>, which is still supported, because it does not use shell special characters.</dd>
-<dt><code>-A &#8211;</code><i>predicate</i><code>=</code><i>answer</i></dt>
+<dt><code>-A --</code><i>predicate</i><code>=</code><i>answer</i></dt>
 <dd>Cancel an assertion with the predicate <i>predicate</i> and answer <i>answer</i>.</dd>
 <dt><code>-dCHARS</code></dt>
 <dd><i></i><i>CHARS</i><i></i> is a sequence of one or more of the following characters, and must not be preceded by a space. Other characters are interpreted by the compiler proper, or reserved for future versions of GCC, and so are silently ignored. If you specify characters whose behavior conflicts, the result is undefined.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>M</code></dt>
 <dd>Instead of the normal output, generate a list of <code>#define</code> directives for all the macros defined during the execution of the preprocessor, including predefined macros. This gives you a way of finding out what is predefined in your version of the preprocessor. Assuming you have no file <i>foo.h</i>, the command </dd>
 <pre> touch foo.h; cpp -dM foo.h</pre>
@@ -2662,7 +2550,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Like <code>D</code> except that only macros that are expanded, or whose definedness is tested in preprocessor directives, are output; the output is delayed until the use or test of the macro; and <code>#undef</code> directives are also output for macros tested but undefined at the time.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-P</code></dt>
 <dd>Inhibit generation of linemarkers in the output from the preprocessor. This might be useful when running the preprocessor on something that is not C code, and will be sent to a program which might be confused by the linemarkers.</dd>
 <dt><code>-C</code></dt>
@@ -2681,17 +2569,15 @@ description: "gcc – GNU project C and C++ compiler"
  Replacement: [ ] { } # \ ^ | ~</pre>
 <dt><code>-remap</code></dt>
 <dd>Enable special code to work around file systems which only permit very short file names, such as MS-DOS.</dd>
-<dt><code>&#8211;help</code></dt>
-<dd>
-</dd><dt><code>&#8211;target-help</code></dt>
+<dt><code>--help</code></dt>
+<dt><code>--target-help</code></dt>
 <dd>Print text describing all the command line options instead of preprocessing anything.</dd>
 <dt><code>-v</code></dt>
 <dd>Verbose mode. Print out GNU CPP&#8216;s version number at the beginning of execution, and report the final form of the include path.</dd>
 <dt><code>-H</code></dt>
 <dd>Print the name of each header file used, in addition to other normal activities. Each name is indented to show how deep in the <code>#include</code> stack it is. Precompiled header files are also printed, even if they are found to be invalid; an invalid precompiled header file is printed with <code>&#8230;x</code> and a valid one with <code>&#8230;!</code> .</dd>
 <dt><code>-version</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Print out GNU CPP&#8216;s version number. With one dash, proceed to preprocess as normal. With two dashes, exit immediately.</dd></dl>
 <h2>Passing Options to the Assembler</h2>
 <p>You can pass options to the assembler.</p>
@@ -2707,14 +2593,11 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><i>object-file-name</i></dt>
 <dd>A file name that does not end in a special recognized suffix is considered to name an object file or library. (Object files are distinguished from libraries by the linker according to the file contents.) If linking is done, these object files are used as input to the linker.</dd>
 <dt><code>-c</code></dt>
-<dd>
-</dd><dt><code>-S</code></dt>
-<dd>
-</dd><dt><code>-E</code></dt>
+<dt><code>-S</code></dt>
+<dt><code>-E</code></dt>
 <dd>If any of these options is used, then the linker is not run, and object file names should not be used as arguments.</dd>
 <dt><code>-l</code><i>library</i></dt>
-<dd>
-</dd><dt><code>-l</code> <i>library</i></dt>
+<dt><code>-l</code> <i>library</i></dt>
 <dd>Search the library named <i>library</i> when linking. (The second alternative with the library as a separate argument is only for POSIX compliance and is not recommended.) </dd>
 <p> It makes a difference where in the command you write this option; the linker searches and processes libraries and object files in the order they are specified. Thus, <code>foo.o -lz bar.o</code> searches library <code>z</code> after file <i>foo.o</i> but before <i>bar.o</i>. If <i>bar.o</i> refers to functions in <code>z</code>, those functions may not be loaded. </p>
 <p> The linker searches a standard list of directories for the library, which is actually a file named <i>liblibrary.a</i>. The linker then uses this file as if it had been specified precisely by name. </p>
@@ -2741,12 +2624,11 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-shared</code></dt>
 <dd>Produce a shared object which can then be linked with other objects to form an executable. Not all systems support this option. For predictable results, you must also specify the same set of options that were used to generate code (<code>-fpic</code>, <code>-fPIC</code>, or model suboptions) when you specify this option.[1]</dd>
 <dt><code>-shared-libgcc</code></dt>
-<dd>
-</dd><dt><code>-static-libgcc</code></dt>
+<dt><code>-static-libgcc</code></dt>
 <dd>On systems that provide <i>libgcc</i> as a shared library, these options force the use of either the shared or static version respectively. If no shared version of <i>libgcc</i> was built when the compiler was configured, these options have no effect. </dd>
 <p> There are several situations in which an application should use the shared <i>libgcc</i> instead of the static version. The most common of these is when the application wishes to throw and catch exceptions across different shared libraries. In that case, each of the libraries as well as the application itself should use the shared <i>libgcc</i>. </p>
 <p> Therefore, the G++ and GCJ drivers automatically add <code>-shared-libgcc</code> whenever you build a shared library or a main executable, because C++ and Java programs typically use exceptions, so this is the right thing to do. </p>
-<p> If, instead, you use the GCC driver to create shared libraries, you may find that they will not always be linked with the shared <i>libgcc</i>. If GCC finds, at its configuration time, that you have a non-GNU linker or a GNU linker that does not support option <code>&#8211;eh-frame-hdr</code>, it will link the shared version of <i>libgcc</i> into shared libraries by default. Otherwise, it will take advantage of the linker and optimize away the linking with the shared version of <i>libgcc</i>, linking with the static version of libgcc by default. This allows exceptions to propagate through such shared libraries, without incurring relocation costs at library load time. </p>
+<p> If, instead, you use the GCC driver to create shared libraries, you may find that they will not always be linked with the shared <i>libgcc</i>. If GCC finds, at its configuration time, that you have a non-GNU linker or a GNU linker that does not support option <code>--eh-frame-hdr</code>, it will link the shared version of <i>libgcc</i> into shared libraries by default. Otherwise, it will take advantage of the linker and optimize away the linking with the shared version of <i>libgcc</i>, linking with the static version of libgcc by default. This allows exceptions to propagate through such shared libraries, without incurring relocation costs at library load time. </p>
 <p> However, if a library or main executable is supposed to throw or catch exceptions, you must link it using the G++ or GCJ driver, as appropriate for the languages used in the program, or using the option <code>-shared-libgcc</code>, such that it is linked with the shared <i>libgcc</i>.</p>
 <dt><code>-symbolic</code></dt>
 <dd>Bind references to global symbols when building a shared object. Warn about any unresolved references (unless overridden by the link editor option <code>-Xlinker -z -Xlinker defs</code>). Only a few systems support this option.</dd>
@@ -2781,10 +2663,10 @@ description: "gcc – GNU project C and C++ compiler"
 <p> As a special kludge, if the path provided by <code>-B</code> is <i>[dir/]stageN/</i>, where <i>N</i> is a number in the range 0 to 9, then it will be replaced by <i>[dir/]include</i>. This is to help with boot-strapping the compiler.</p>
 <dt><code>-specs=</code><i>file</i></dt>
 <dd>Process <i>file</i> after the compiler reads in the standard <i>specs</i> file, in order to override the defaults that the <i>gcc</i> driver program uses when determining what switches to pass to <i>cc1</i>, <i>cc1plus</i>, <i>as</i>, <i>ld</i>, etc. More than one <code>-specs=</code><i>file</i> can be specified on the command line, and they are processed in order, from left to right.</dd>
-<dt><code>&#8211;sysroot=</code><i>dir</i></dt>
+<dt><code>--sysroot=</code><i>dir</i></dt>
 <dd>Use <i>dir</i> as the logical root directory for headers and libraries. For example, if the compiler would normally search for headers in <i>/usr/include</i> and libraries in <i>/usr/lib</i>, it will instead search <i>dir/usr/include</i> and <i>dir/usr/lib</i>. </dd>
-<p> If you use both this option and the <code>-isysroot</code> option, then the <code>&#8211;sysroot</code> option will apply to libraries, but the <code>-isysroot</code> option will apply to header files. </p>
-<p> The GNU linker (beginning with version 2.16) has the necessary support for this option. If your linker does not support this option, the header file aspect of <code>&#8211;sysroot</code> will still work, but the library aspect will not.</p>
+<p> If you use both this option and the <code>-isysroot</code> option, then the <code>--sysroot</code> option will apply to libraries, but the <code>-isysroot</code> option will apply to header files. </p>
+<p> The GNU linker (beginning with version 2.16) has the necessary support for this option. If your linker does not support this option, the header file aspect of <code>--sysroot</code> will still work, but the library aspect will not.</p>
 <dt><code>-I-</code></dt>
 <dd>This option has been deprecated. Please use <code>-iquote</code> instead for <code>-I</code> directories before the <code>-I-</code> and remove the <code>-I-</code>. Any directories you specify with <code>-I</code> options before the <code>-I-</code> option are searched only for the case of <code>#include &quot;</code><i>file</i><code>&quot;</code>; they are not searched for <code>#include &lt;</code><i>file</i><code>&gt;</code>. </dd>
 <p> If additional directories are specified with <code>-I</code> options after the <code>-I-</code>, these directories are searched for all <code>#include</code> directives. (Ordinarily <i>all</i> <code>-I</code> directories are used this way.) </p>
@@ -2815,10 +2697,8 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mcpu=</code><i>cpu</i></dt>
 <dd>Compile code for ARC variant <i>cpu</i>. Which variants are supported depend on the configuration. All variants support <code>-mcpu=base</code>, this is the default.</dd>
 <dt><code>-mtext=</code><i>text-section</i></dt>
-<dd>
-</dd><dt><code>-mdata=</code><i>data-section</i></dt>
-<dd>
-</dd><dt><code>-mrodata=</code><i>readonly-data-section</i></dt>
+<dt><code>-mdata=</code><i>data-section</i></dt>
+<dt><code>-mrodata=</code><i>readonly-data-section</i></dt>
 <dd>Put functions, data, and readonly data in <i>text-section</i>, <i>data-section</i>, and <i>readonly-data-section</i> respectively by default. This can be overridden with the <tt>&quot;section&quot;</tt> attribute.</dd>
 <dt><code>-mfix-cortex-m3-ldrd</code></dt>
 <dd>Some Cortex-M3 cores can cause data corruption when <tt>&quot;ldrd&quot;</tt> instructions with overlapping destination and base registers are used. This option avoids generating these instructions. This option is enabled by default when <code>-mcpu=cortex-m3</code> is specified.</dd></dl>
@@ -2857,10 +2737,8 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-march=</code><i>name</i></dt>
 <dd>This specifies the name of the target ARM architecture. GCC uses this name to determine what kind of instructions it can emit when generating assembly code. This option can be used in conjunction with or instead of the <code>-mcpu=</code> option. Permissible names are: <code>armv2</code>, <code>armv2a</code>, <code>armv3</code>, <code>armv3m</code>, <code>armv4</code>, <code>armv4t</code>, <code>armv5</code>, <code>armv5t</code>, <code>armv5e</code>, <code>armv5te</code>, <code>armv6</code>, <code>armv6j</code>, <code>armv6t2</code>, <code>armv6z</code>, <code>armv6zk</code>, <code>armv6-m</code>, <code>armv7</code>, <code>armv7-a</code>, <code>armv7-r</code>, <code>armv7-m</code>, <code>iwmmxt</code>, <code>iwmmxt2</code>, <code>ep9312</code>.</dd>
 <dt><code>-mfpu=</code><i>name</i></dt>
-<dd>
-</dd><dt><code>-mfpe=</code><i>number</i></dt>
-<dd>
-</dd><dt><code>-mfp=</code><i>number</i></dt>
+<dt><code>-mfpe=</code><i>number</i></dt>
+<dt><code>-mfp=</code><i>number</i></dt>
 <dd>This specifies what floating point hardware (or hardware emulation) is available on the target. Permissible names are: <code>fpa</code>, <code>fpe2</code>, <code>fpe3</code>, <code>maverick</code>, <code>vfp</code>, <code>vfpv3</code>, <code>vfpv3-d16</code> and <code>neon</code>. <code>-mfp</code> and <code>-mfpe</code> are synonyms for <code>-mfpu</code>=<code>fpe</code><i>number</i>, for compatibility with older versions of GCC. </dd>
 <p> If <code>-msoft-float</code> is specified this specifies the format of floating point values.</p>
 <dt><code>-mstructure-size-boundary=</code><i>n</i></dt>
@@ -2869,8 +2747,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mabort-on-noreturn</code></dt>
 <dd>Generate a call to the function <tt>&quot;abort&quot;</tt> at the end of a <tt>&quot;noreturn&quot;</tt> function. It will be executed if the function tries to return.</dd>
 <dt><code>-mlong-calls</code></dt>
-<dd>
-</dd><dt><code>-mno-long-calls</code></dt>
+<dt><code>-mno-long-calls</code></dt>
 <dd>Tells the compiler to perform function calls by first loading the address of the function into a register and then performing a subroutine call on this register. This switch is needed if the target function will lie outside of the 64 megabyte addressing range of the offset based version of subroutine call instruction. </dd>
 <p> Even if this switch is enabled, not all function calls will be turned into long calls. The heuristic is that static functions, functions which have the <code>short-call</code> attribute, functions that are inside the scope of a <code>#pragma no_long_calls</code> directive and functions whose definitions have already been compiled within the current compilation unit, will not be turned into long calls. The exception to this rule is that weak function definitions, functions with the <code>long-call</code> attribute or the <code>section</code> attribute, and functions that are within the scope of a <code>#pragma long_calls</code> directive, will always be turned into long calls. </p>
 <p> This feature is not enabled by default. Specifying <code>-mno-long-calls</code> will restore the default behavior, as will placing the function calls within the scope of a <code>#pragma long_calls_off</code> directive. Note these switches have no effect on how the compiler generates code to handle function calls via function pointers.</p>
@@ -2930,7 +2807,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Assume int to be 8 bit integer. This affects the sizes of all types: A char will be 1 byte, an int will be 1 byte, an long will be 2 bytes and long long will be 4 bytes. Please note that this option does not comply to the C standards, but it will provide you with smaller code size.</dd></dl>
 <p> <i>Blackfin Options</i></p>
 <dl>
-<dt><code>-mcpu=</code><i>cpu</i>[<code>&#8211;</code><i>sirevision</i>]</dt>
+<dt><code>-mcpu=</code><i>cpu</i>[<code>--</code><i>sirevision</i>]</dt>
 <dd>Specifies the name of the target Blackfin processor. Currently, <i>cpu</i> can be one of <code>bf512</code>, <code>bf514</code>, <code>bf516</code>, <code>bf518</code>, <code>bf522</code>, <code>bf523</code>, <code>bf524</code>, <code>bf525</code>, <code>bf526</code>, <code>bf527</code>, <code>bf531</code>, <code>bf532</code>, <code>bf533</code>, <code>bf534</code>, <code>bf536</code>, <code>bf537</code>, <code>bf538</code>, <code>bf539</code>, <code>bf542</code>, <code>bf544</code>, <code>bf547</code>, <code>bf548</code>, <code>bf549</code>, <code>bf561</code>. The optional <i>sirevision</i> specifies the silicon revision of the target Blackfin processor. Any workarounds available for the targeted silicon revision will be enabled. If <i>sirevision</i> is <code>none</code>, no workarounds are enabled. If <i>sirevision</i> is <code>any</code>, all workarounds for the targeted processor will be enabled. The <tt>&quot;__SILICON_REVISION__&quot;</tt> macro is defined to two hexadecimal digits representing the major and minor numbers in the silicon revision. If <i>sirevision</i> is <code>none</code>, the <tt>&quot;__SILICON_REVISION__&quot;</tt> is not defined. If <i>sirevision</i> is <code>any</code>, the <tt>&quot;__SILICON_REVISION__&quot;</tt> is defined to be <tt>0xffff</tt>. If this optional <i>sirevision</i> is not used, GCC assumes the latest known silicon revision of the targeted Blackfin processor. </dd>
 <p> Support for <code>bf561</code> is incomplete. For <code>bf561</code>, Only the processor macro is defined. Without this option, <code>bf532</code> is used as the processor by default. The corresponding predefined processor macros for <i>cpu</i> is to be defined. And for <code>bfin-elf</code> toolchain, this causes the hardware BSP provided by libgloss to be linked in if <code>-msim</code> is not given.</p>
 <dt><code>-msim</code></dt>
@@ -2966,8 +2843,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mno-sep-data</code></dt>
 <dd>Generate code that assumes that the data segment follows the text segment. This is the default.</dd>
 <dt><code>-mlong-calls</code></dt>
-<dd>
-</dd><dt><code>-mno-long-calls</code></dt>
+<dt><code>-mno-long-calls</code></dt>
 <dd>Tells the compiler to perform function calls by first loading the address of the function into a register and then performing a subroutine call on this register. This switch is needed if the target function will lie outside of the 24 bit addressing range of the offset based version of subroutine call instruction. </dd>
 <p> This feature is not enabled by default. Specifying <code>-mno-long-calls</code> will restore the default behavior. Note these switches have no effect on how the compiler generates code to handle function calls via function pointers.</p>
 <dt><code>-mfast-fp</code></dt>
@@ -2975,7 +2851,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-minline-plt</code></dt>
 <dd>Enable inlining of PLT entries in function calls to functions that are not known to bind locally. It has no effect without <code>-mfdpic</code>.</dd>
 <dt><code>-mmulticore</code></dt>
-<dd>Build standalone application for multicore Blackfin processor. Proper start files and link scripts will be used to support multicore. This option defines <tt>&quot;__BFIN_MULTICORE&quot;</tt>. It can only be used with <code>-mcpu=bf561</code>[<code>&#8211;</code><i>sirevision</i>]. It can be used with <code>-mcorea</code> or <code>-mcoreb</code>. If it&#8217;s used without <code>-mcorea</code> or <code>-mcoreb</code>, single application/dual core programming model is used. In this model, the main function of Core B should be named as coreb_main. If it&#8217;s used with <code>-mcorea</code> or <code>-mcoreb</code>, one application per core programming model is used. If this option is not used, single core application programming model is used.</dd>
+<dd>Build standalone application for multicore Blackfin processor. Proper start files and link scripts will be used to support multicore. This option defines <tt>&quot;__BFIN_MULTICORE&quot;</tt>. It can only be used with <code>-mcpu=bf561</code>[<code>--</code><i>sirevision</i>]. It can be used with <code>-mcorea</code> or <code>-mcoreb</code>. If it&#8217;s used without <code>-mcorea</code> or <code>-mcoreb</code>, single application/dual core programming model is used. In this model, the main function of Core B should be named as coreb_main. If it&#8217;s used with <code>-mcorea</code> or <code>-mcoreb</code>, one application per core programming model is used. If this option is not used, single core application programming model is used.</dd>
 <dt><code>-mcorea</code></dt>
 <dd>Build standalone application for Core A of BF561 when using one application per core programming model. Proper start files and link scripts will be used to support Core A. This option defines <tt>&quot;__BFIN_COREA&quot;</tt>. It must be used with <code>-mmulticore</code>.</dd>
 <dt><code>-mcoreb</code></dt>
@@ -2988,20 +2864,17 @@ description: "gcc – GNU project C and C++ compiler"
 <p> These options are defined specifically for the CRIS ports.</p>
 <dl>
 <dt><code>-march=</code><i>architecture-type</i></dt>
-<dd>
-</dd><dt><code>-mcpu=</code><i>architecture-type</i></dt>
-<dd>Generate code for the specified architecture. The choices for <i>architecture-type</i> are <code>v3</code>, <code>v8</code> and <code>v10</code> for respectively ETRAX&nbsp;<wbr>4, ETRAX&nbsp;<wbr>100, and ETRAX&nbsp;<wbr>100&nbsp;<wbr>LX. Default is <code>v0</code> except for cris-axis-linux-gnu, where the default is <code>v10</code>.</dd>
+<dt><code>-mcpu=</code><i>architecture-type</i></dt>
+<dd>Generate code for the specified architecture. The choices for <i>architecture-type</i> are <code>v3</code>, <code>v8</code> and <code>v10</code> for respectively ETRAX&nbsp;4, ETRAX&nbsp;100, and ETRAX&nbsp;100&nbsp;LX. Default is <code>v0</code> except for cris-axis-linux-gnu, where the default is <code>v10</code>.</dd>
 <dt><code>-mtune=</code><i>architecture-type</i></dt>
 <dd>Tune to <i>architecture-type</i> everything applicable about the generated code, except for the ABI and the set of available instructions. The choices for <i>architecture-type</i> are the same as for <code>-march=</code><i>architecture-type</i>.</dd>
 <dt><code>-mmax-stack-frame=</code><i>n</i></dt>
 <dd>Warn when the stack frame of a function exceeds <i>n</i> bytes.</dd>
 <dt><code>-metrax4</code></dt>
-<dd>
-</dd><dt><code>-metrax100</code></dt>
+<dt><code>-metrax100</code></dt>
 <dd>The options <code>-metrax4</code> and <code>-metrax100</code> are synonyms for <code>-march=v3</code> and <code>-march=v8</code> respectively.</dd>
 <dt><code>-mmul-bug-workaround</code></dt>
-<dd>
-</dd><dt><code>-mno-mul-bug-workaround</code></dt>
+<dt><code>-mno-mul-bug-workaround</code></dt>
 <dd>Work around a bug in the <tt>&quot;muls&quot;</tt> and <tt>&quot;mulu&quot;</tt> instructions for CPU models where it applies. This option is active by default.</dd>
 <dt><code>-mpdebug</code></dt>
 <dd>Enable CRIS-specific verbose debug-related information in the assembly code. This option also has the effect to turn off the <code>#NO_APP</code> formatted-code indicator to the assembler at the beginning of the assembly file.</dd>
@@ -3010,30 +2883,21 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mno-side-effects</code></dt>
 <dd>Do not emit instructions with side-effects in addressing modes other than post-increment.</dd>
 <dt><code>-mstack-align</code></dt>
-<dd>
-</dd><dt><code>-mno-stack-align</code></dt>
-<dd>
-</dd><dt><code>-mdata-align</code></dt>
-<dd>
-</dd><dt><code>-mno-data-align</code></dt>
-<dd>
-</dd><dt><code>-mconst-align</code></dt>
-<dd>
-</dd><dt><code>-mno-const-align</code></dt>
+<dt><code>-mno-stack-align</code></dt>
+<dt><code>-mdata-align</code></dt>
+<dt><code>-mno-data-align</code></dt>
+<dt><code>-mconst-align</code></dt>
+<dt><code>-mno-const-align</code></dt>
 <dd>These options (no-options) arranges (eliminate arrangements) for the stack-frame, individual data and constants to be aligned for the maximum single data access size for the chosen CPU model. The default is to arrange for 32-bit alignment. ABI details such as structure layout are not affected by these options.</dd>
 <dt><code>-m32-bit</code></dt>
-<dd>
-</dd><dt><code>-m16-bit</code></dt>
-<dd>
-</dd><dt><code>-m8-bit</code></dt>
+<dt><code>-m16-bit</code></dt>
+<dt><code>-m8-bit</code></dt>
 <dd>Similar to the stack- data- and const-align options above, these options arrange for stack-frame, writable data and constants to all be 32-bit, 16-bit or 8-bit aligned. The default is 32-bit alignment.</dd>
 <dt><code>-mno-prologue-epilogue</code></dt>
-<dd>
-</dd><dt><code>-mprologue-epilogue</code></dt>
+<dt><code>-mprologue-epilogue</code></dt>
 <dd>With <code>-mno-prologue-epilogue</code>, the normal function prologue and epilogue that sets up the stack-frame are omitted and no return instructions or return sequences are generated in the code. Use this option only together with visual inspection of the compiled code: no warnings or errors are generated when call-saved registers must be saved, or storage for local variable needs to be allocated.</dd>
 <dt><code>-mno-gotplt</code></dt>
-<dd>
-</dd><dt><code>-mgotplt</code></dt>
+<dt><code>-mgotplt</code></dt>
 <dd>With <code>-fpic</code> and <code>-fPIC</code>, don&#8217;t generate (do generate) instruction sequences that load addresses for functions from the PLT part of the GOT rather than (traditional on other architectures) calls to the PLT. The default is <code>-mgotplt</code>.</dd>
 <dt><code>-melf</code></dt>
 <dd>Legacy no-op option only recognized with the cris-axis-elf and cris-axis-linux-gnu targets.</dd>
@@ -3074,10 +2938,8 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Override the defaults for <code>bool</code> so that <code>sizeof(bool)==1</code>. By default <code>sizeof(bool)</code> is <code>4</code> when compiling for Darwin/PowerPC and <code>1</code> when compiling for Darwin/x86, so this option has no effect on x86. </dd>
 <p> <code>Warning:</code> The <code>-mone-byte-bool</code> switch causes GCC to generate code that is not binary compatible with code generated without that switch. Using this switch may require recompiling all other modules in a program, including system libraries. Use this switch to conform to a non-default data model.</p>
 <dt><code>-mfix-and-continue</code></dt>
-<dd>
-</dd><dt><code>-ffix-and-continue</code></dt>
-<dd>
-</dd><dt><code>-findirect-data</code></dt>
+<dt><code>-ffix-and-continue</code></dt>
+<dt><code>-findirect-data</code></dt>
 <dd>Generate code suitable for fast turn around development. Needed to enable gdb to dynamically load <tt>&quot;.o&quot;</tt> files into already running programs. <code>-findirect-data</code> and <code>-ffix-and-continue</code> are provided for backwards compatibility.</dd>
 <dt><code>-all_load</code></dt>
 <dd>Loads all members of static archive libraries. See man <i><a href="/docs/linux/man/1-ld/">ld</a></i>(1) for more information.</dd>
@@ -3094,132 +2956,73 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-force_cpusubtype_ALL</code></dt>
 <dd>This causes GCC&#8216;s output file to have the <i></i><i>ALL</i><i></i> subtype, instead of one controlled by the <code>-mcpu</code> or <code>-march</code> option.</dd>
 <dt><code>-allowable_client</code> <i>client_name</i></dt>
-<dd>
-</dd><dt><code>-client_name</code></dt>
-<dd>
-</dd><dt><code>-compatibility_version</code></dt>
-<dd>
-</dd><dt><code>-current_version</code></dt>
-<dd>
-</dd><dt><code>-dead_strip</code></dt>
-<dd>
-</dd><dt><code>-dependency-file</code></dt>
-<dd>
-</dd><dt><code>-dylib_file</code></dt>
-<dd>
-</dd><dt><code>-dylinker_install_name</code></dt>
-<dd>
-</dd><dt><code>-dynamic</code></dt>
-<dd>
-</dd><dt><code>-exported_symbols_list</code></dt>
-<dd>
-</dd><dt><code>-filelist</code></dt>
-<dd>
-</dd><dt><code>-flat_namespace</code></dt>
-<dd>
-</dd><dt><code>-force_flat_namespace</code></dt>
-<dd>
-</dd><dt><code>-headerpad_max_install_names</code></dt>
-<dd>
-</dd><dt><code>-image_base</code></dt>
-<dd>
-</dd><dt><code>-init</code></dt>
-<dd>
-</dd><dt><code>-install_name</code></dt>
-<dd>
-</dd><dt><code>-keep_private_externs</code></dt>
-<dd>
-</dd><dt><code>-multi_module</code></dt>
-<dd>
-</dd><dt><code>-multiply_defined</code></dt>
-<dd>
-</dd><dt><code>-multiply_defined_unused</code></dt>
-<dd>
-</dd><dt><code>-noall_load</code></dt>
-<dd>
-</dd><dt><code>-no_dead_strip_inits_and_terms</code></dt>
-<dd>
-</dd><dt><code>-nofixprebinding</code></dt>
-<dd>
-</dd><dt><code>-nomultidefs</code></dt>
-<dd>
-</dd><dt><code>-noprebind</code></dt>
-<dd>
-</dd><dt><code>-noseglinkedit</code></dt>
-<dd>
-</dd><dt><code>-pagezero_size</code></dt>
-<dd>
-</dd><dt><code>-prebind</code></dt>
-<dd>
-</dd><dt><code>-prebind_all_twolevel_modules</code></dt>
-<dd>
-</dd><dt><code>-private_bundle</code></dt>
-<dd>
-</dd><dt><code>-read_only_relocs</code></dt>
-<dd>
-</dd><dt><code>-sectalign</code></dt>
-<dd>
-</dd><dt><code>-sectobjectsymbols</code></dt>
-<dd>
-</dd><dt><code>-whyload</code></dt>
-<dd>
-</dd><dt><code>-seg1addr</code></dt>
-<dd>
-</dd><dt><code>-sectcreate</code></dt>
-<dd>
-</dd><dt><code>-sectobjectsymbols</code></dt>
-<dd>
-</dd><dt><code>-sectorder</code></dt>
-<dd>
-</dd><dt><code>-segaddr</code></dt>
-<dd>
-</dd><dt><code>-segs_read_only_addr</code></dt>
-<dd>
-</dd><dt><code>-segs_read_write_addr</code></dt>
-<dd>
-</dd><dt><code>-seg_addr_table</code></dt>
-<dd>
-</dd><dt><code>-seg_addr_table_filename</code></dt>
-<dd>
-</dd><dt><code>-seglinkedit</code></dt>
-<dd>
-</dd><dt><code>-segprot</code></dt>
-<dd>
-</dd><dt><code>-segs_read_only_addr</code></dt>
-<dd>
-</dd><dt><code>-segs_read_write_addr</code></dt>
-<dd>
-</dd><dt><code>-single_module</code></dt>
-<dd>
-</dd><dt><code>-static</code></dt>
-<dd>
-</dd><dt><code>-sub_library</code></dt>
-<dd>
-</dd><dt><code>-sub_umbrella</code></dt>
-<dd>
-</dd><dt><code>-twolevel_namespace</code></dt>
-<dd>
-</dd><dt><code>-umbrella</code></dt>
-<dd>
-</dd><dt><code>-undefined</code></dt>
-<dd>
-</dd><dt><code>-unexported_symbols_list</code></dt>
-<dd>
-</dd><dt><code>-weak_reference_mismatches</code></dt>
-<dd>
-</dd><dt><code>-whatsloaded</code></dt>
+<dt><code>-client_name</code></dt>
+<dt><code>-compatibility_version</code></dt>
+<dt><code>-current_version</code></dt>
+<dt><code>-dead_strip</code></dt>
+<dt><code>-dependency-file</code></dt>
+<dt><code>-dylib_file</code></dt>
+<dt><code>-dylinker_install_name</code></dt>
+<dt><code>-dynamic</code></dt>
+<dt><code>-exported_symbols_list</code></dt>
+<dt><code>-filelist</code></dt>
+<dt><code>-flat_namespace</code></dt>
+<dt><code>-force_flat_namespace</code></dt>
+<dt><code>-headerpad_max_install_names</code></dt>
+<dt><code>-image_base</code></dt>
+<dt><code>-init</code></dt>
+<dt><code>-install_name</code></dt>
+<dt><code>-keep_private_externs</code></dt>
+<dt><code>-multi_module</code></dt>
+<dt><code>-multiply_defined</code></dt>
+<dt><code>-multiply_defined_unused</code></dt>
+<dt><code>-noall_load</code></dt>
+<dt><code>-no_dead_strip_inits_and_terms</code></dt>
+<dt><code>-nofixprebinding</code></dt>
+<dt><code>-nomultidefs</code></dt>
+<dt><code>-noprebind</code></dt>
+<dt><code>-noseglinkedit</code></dt>
+<dt><code>-pagezero_size</code></dt>
+<dt><code>-prebind</code></dt>
+<dt><code>-prebind_all_twolevel_modules</code></dt>
+<dt><code>-private_bundle</code></dt>
+<dt><code>-read_only_relocs</code></dt>
+<dt><code>-sectalign</code></dt>
+<dt><code>-sectobjectsymbols</code></dt>
+<dt><code>-whyload</code></dt>
+<dt><code>-seg1addr</code></dt>
+<dt><code>-sectcreate</code></dt>
+<dt><code>-sectobjectsymbols</code></dt>
+<dt><code>-sectorder</code></dt>
+<dt><code>-segaddr</code></dt>
+<dt><code>-segs_read_only_addr</code></dt>
+<dt><code>-segs_read_write_addr</code></dt>
+<dt><code>-seg_addr_table</code></dt>
+<dt><code>-seg_addr_table_filename</code></dt>
+<dt><code>-seglinkedit</code></dt>
+<dt><code>-segprot</code></dt>
+<dt><code>-segs_read_only_addr</code></dt>
+<dt><code>-segs_read_write_addr</code></dt>
+<dt><code>-single_module</code></dt>
+<dt><code>-static</code></dt>
+<dt><code>-sub_library</code></dt>
+<dt><code>-sub_umbrella</code></dt>
+<dt><code>-twolevel_namespace</code></dt>
+<dt><code>-umbrella</code></dt>
+<dt><code>-undefined</code></dt>
+<dt><code>-unexported_symbols_list</code></dt>
+<dt><code>-weak_reference_mismatches</code></dt>
+<dt><code>-whatsloaded</code></dt>
 <dd>These options are passed to the Darwin linker. The Darwin linker man page describes them in detail.</dd></dl>
 <p> <i></i><i>DEC</i><i> Alpha Options</i> </p>
 <p> These <code>-m</code> options are defined for the DEC Alpha implementations:</p>
 <dl>
 <dt><code>-mno-soft-float</code></dt>
-<dd>
-</dd><dt><code>-msoft-float</code></dt>
+<dt><code>-msoft-float</code></dt>
 <dd>Use (do not use) the hardware floating-point instructions for floating-point operations. When <code>-msoft-float</code> is specified, functions in <i>libgcc.a</i> will be used to perform floating-point operations. Unless they are replaced by routines that emulate the floating-point operations, or compiled in such a way as to call such emulations routines, these routines will issue floating-point operations. If you are compiling for an Alpha without floating-point operations, you must ensure that the library is built so as not to call them. </dd>
 <p> Note that Alpha implementations without floating-point operations are required to have floating-point registers.</p>
 <dt><code>-mfp-reg</code></dt>
-<dd>
-</dd><dt><code>-mno-fp-regs</code></dt>
+<dt><code>-mno-fp-regs</code></dt>
 <dd>Generate code that uses (does not use) the floating-point register set. <code>-mno-fp-regs</code> implies <code>-msoft-float</code>. If the floating-point register set is not used, floating point operands are passed in integer registers as if they were integers and floating-point results are passed in <tt>$0</tt> instead of <tt>$f0</tt>. This is a non-standard calling sequence, so any function with a floating-point argument or return value called by code compiled with <code>-mno-fp-regs</code> must also be compiled with that option. </dd>
 <p> A typical use of this option is building a kernel that does not use, and hence need not save and restore, any floating-point registers.</p>
 <dt><code>-mieee</code></dt>
@@ -3229,8 +3032,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mfp-trap-mode=</code><i>trap-mode</i></dt>
 <dd>This option controls what floating-point related traps are enabled. Other Alpha compilers call this option <code>-fptm</code> <i>trap-mode</i>. The trap mode can be set to one of four values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>n</code></dt>
 <dd>This is the default (normal) setting. The only traps that are enabled are the ones that cannot be disabled in software (e.g., division by zero trap).</dd>
 <dt><code>u</code></dt>
@@ -3241,12 +3043,11 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Like <code>su</code>, but inexact traps are enabled as well.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-mfp-rounding-mode=</code><i>rounding-mode</i></dt>
 <dd>Selects the IEEE rounding mode. Other Alpha compilers call this option <code>-fprm</code> <i>rounding-mode</i>. The <i>rounding-mode</i> can be one of:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>n</code></dt>
 <dd>Normal IEEE rounding mode. Floating point numbers are rounded towards the nearest machine number or towards the even machine number in case of a tie.</dd>
 <dt><code>m</code></dt>
@@ -3257,12 +3058,11 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Dynamic rounding mode. A field in the floating point control register (<i>fpcr</i>, see Alpha architecture reference manual) controls the rounding mode in effect. The C library initializes this register for rounding towards plus infinity. Thus, unless your program modifies the <i>fpcr</i>, <code>d</code> corresponds to round towards plus infinity.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-mtrap-precision=</code><i>trap-precision</i></dt>
 <dd>In the Alpha architecture, floating point traps are imprecise. This means without software assistance it is impossible to recover from a floating trap and program execution normally needs to be terminated. GCC can generate code that can assist operating system trap handlers in determining the exact location that caused a floating point trap. Depending on the requirements of an application, different levels of precisions can be selected:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>p</code></dt>
 <dd>Program precision. This option is the default and means a trap handler can only identify which program caused a floating point exception.</dd>
 <dt><code>f</code></dt>
@@ -3279,77 +3079,56 @@ description: "gcc – GNU project C and C++ compiler"
 <p> Use this option to require GCC to construct <i>all</i> integer constants using code, even if it takes more instructions (the maximum is six). </p>
 <p> You would typically use this option to build a shared library dynamic loader. Itself a shared library, it must relocate itself in memory before it can find the variables and constants in its own data segment.</p>
 <dt><code>-malpha-as</code></dt>
-<dd>
-</dd><dt><code>-mgas</code></dt>
+<dt><code>-mgas</code></dt>
 <dd>Select whether to generate code to be assembled by the vendor-supplied assembler (<code>-malpha-as</code>) or by the GNU assembler <code>-mgas</code>.</dd>
 <dt><code>-mbwx</code></dt>
-<dd>
-</dd><dt><code>-mno-bwx</code></dt>
-<dd>
-</dd><dt><code>-mcix</code></dt>
-<dd>
-</dd><dt><code>-mno-cix</code></dt>
-<dd>
-</dd><dt><code>-mfix</code></dt>
-<dd>
-</dd><dt><code>-mno-fix</code></dt>
-<dd>
-</dd><dt><code>-mmax</code></dt>
-<dd>
-</dd><dt><code>-mno-max</code></dt>
+<dt><code>-mno-bwx</code></dt>
+<dt><code>-mcix</code></dt>
+<dt><code>-mno-cix</code></dt>
+<dt><code>-mfix</code></dt>
+<dt><code>-mno-fix</code></dt>
+<dt><code>-mmax</code></dt>
+<dt><code>-mno-max</code></dt>
 <dd>Indicate whether GCC should generate code to use the optional BWX, CIX, FIX and MAX instruction sets. The default is to use the instruction sets supported by the CPU type specified via <code>-mcpu=</code> option or that of the CPU on which GCC was built if none was specified.</dd>
 <dt><code>-mfloat-vax</code></dt>
-<dd>
-</dd><dt><code>-mfloat-ieee</code></dt>
+<dt><code>-mfloat-ieee</code></dt>
 <dd>Generate code that uses (does not use) VAX F and G floating point arithmetic instead of IEEE single and double precision.</dd>
 <dt><code>-mexplicit-relocs</code></dt>
-<dd>
-</dd><dt><code>-mno-explicit-relocs</code></dt>
+<dt><code>-mno-explicit-relocs</code></dt>
 <dd>Older Alpha assemblers provided no way to generate symbol relocations except via assembler macros. Use of these macros does not allow optimal instruction scheduling. GNU binutils as of version 2.12 supports a new syntax that allows the compiler to explicitly mark which relocations should apply to which instructions. This option is mostly useful for debugging, as GCC detects the capabilities of the assembler when it is built and sets the default accordingly.</dd>
 <dt><code>-msmall-data</code></dt>
-<dd>
-</dd><dt><code>-mlarge-data</code></dt>
+<dt><code>-mlarge-data</code></dt>
 <dd>When <code>-mexplicit-relocs</code> is in effect, static data is accessed via <i>gp-relative</i> relocations. When <code>-msmall-data</code> is used, objects 8 bytes long or smaller are placed in a <i>small data area</i> (the <tt>&quot;.sdata&quot;</tt> and <tt>&quot;.sbss&quot;</tt> sections) and are accessed via 16-bit relocations off of the <tt>$gp</tt> register. This limits the size of the small data area to 64KB, but allows the variables to be directly accessed via a single instruction. </dd>
 <p> The default is <code>-mlarge-data</code>. With this option the data area is limited to just below 2GB. Programs that require more than 2GB of data must use <tt>&quot;malloc&quot;</tt> or <tt>&quot;mmap&quot;</tt> to allocate the data in the heap instead of in the program&#8217;s data segment. </p>
 <p> When generating code for shared libraries, <code>-fpic</code> implies <code>-msmall-data</code> and <code>-fPIC</code> implies <code>-mlarge-data</code>.</p>
 <dt><code>-msmall-text</code></dt>
-<dd>
-</dd><dt><code>-mlarge-text</code></dt>
+<dt><code>-mlarge-text</code></dt>
 <dd>When <code>-msmall-text</code> is used, the compiler assumes that the code of the entire program (or shared library) fits in 4MB, and is thus reachable with a branch instruction. When <code>-msmall-data</code> is used, the compiler can assume that all local symbols share the same <tt>$gp</tt> value, and thus reduce the number of instructions required for a function call from 4 to 1. </dd>
 <p> The default is <code>-mlarge-text</code>.</p>
 <dt><code>-mcpu=</code><i>cpu_type</i></dt>
 <dd>Set the instruction set and instruction scheduling parameters for machine type <i>cpu_type</i>. You can specify either the <code>EV</code> style name or the corresponding chip number. GCC supports scheduling parameters for the EV4, EV5 and EV6 family of processors and will choose the default values for the instruction set from the processor you specify. If you do not specify a processor type, GCC will default to the processor on which the compiler was built. </dd>
 <p> Supported values for <i>cpu_type</i> are</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ev4</code></dt>
-<dd>
-</dd><dt><code>ev45</code></dt>
-<dd>
-</dd><dt><code>21064</code></dt>
+<dt><code>ev45</code></dt>
+<dt><code>21064</code></dt>
 <dd>Schedules as an EV4 and has no instruction set extensions.</dd>
 <dt><code>ev5</code></dt>
-<dd>
-</dd><dt><code>21164</code></dt>
+<dt><code>21164</code></dt>
 <dd>Schedules as an EV5 and has no instruction set extensions.</dd>
 <dt><code>ev56</code></dt>
-<dd>
-</dd><dt><code>21164a</code></dt>
+<dt><code>21164a</code></dt>
 <dd>Schedules as an EV5 and supports the BWX extension.</dd>
 <dt><code>pca56</code></dt>
-<dd>
-</dd><dt><code>21164pc</code></dt>
-<dd>
-</dd><dt><code>21164PC</code></dt>
+<dt><code>21164pc</code></dt>
+<dt><code>21164PC</code></dt>
 <dd>Schedules as an EV5 and supports the BWX and MAX extensions.</dd>
 <dt><code>ev6</code></dt>
-<dd>
-</dd><dt><code>21264</code></dt>
+<dt><code>21264</code></dt>
 <dd>Schedules as an EV6 and supports the BWX, FIX, and MAX extensions.</dd>
 <dt><code>ev67</code></dt>
-<dd>
-</dd><dt><code>21264a</code></dt>
+<dt><code>21264a</code></dt>
 <dd>Schedules as an EV6 and supports the BWX, CIX, FIX, and MAX extensions.</dd></dl>
 </dl>
 <dl>
@@ -3361,21 +3140,17 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Sets the latency the scheduler should assume for typical memory references as seen by the application. This number is highly dependent on the memory access patterns used by the application and the size of the external cache on the machine. </dd>
 <p> Valid options for <i>time</i> are</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>number</i></dt>
 <dd>A decimal number representing clock cycles.</dd>
 <dt><code>L1</code></dt>
-<dd>
-</dd><dt><code>L2</code></dt>
-<dd>
-</dd><dt><code>L3</code></dt>
-<dd>
-</dd><dt><code>main</code></dt>
+<dt><code>L2</code></dt>
+<dt><code>L3</code></dt>
+<dt><code>main</code></dt>
 <dd>The compiler contains estimates of the number of clock cycles for &#8220;typical&#8221; EV4 &amp; EV5 hardware for the Level 1, 2 &amp; 3 caches (also called Dcache, Scache, and Bcache), as well as to main memory. Note that L3 is only valid for EV5.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> <i></i><i>DEC</i><i> Alpha/VMS Options</i> </p>
 <p> These <code>-m</code> options are defined for the DEC Alpha/VMS implementations:</p>
@@ -3527,10 +3302,8 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-march=</code><i>architecture-type</i></dt>
 <dd>Generate code for the specified architecture. The choices for <i>architecture-type</i> are <code>1.0</code> for PA 1.0, <code>1.1</code> for PA 1.1, and <code>2.0</code> for PA 2.0 processors. Refer to <i>/usr/lib/sched.models</i> on an HP-UX system to determine the proper architecture option for your machine. Code compiled for lower numbered architectures will run on higher numbered architectures, but not the other way around.</dd>
 <dt><code>-mpa-risc-1-0</code></dt>
-<dd>
-</dd><dt><code>-mpa-risc-1-1</code></dt>
-<dd>
-</dd><dt><code>-mpa-risc-2-0</code></dt>
+<dt><code>-mpa-risc-1-1</code></dt>
+<dt><code>-mpa-risc-2-0</code></dt>
 <dd>Synonyms for <code>-march=1.0</code>, <code>-march=1.1</code>, and <code>-march=2.0</code> respectively.</dd>
 <dt><code>-mbig-switch</code></dt>
 <dd>Generate code suitable for big switch tables. Use this option only if the assembler/linker complain about out of range branches within a switch table.</dd>
@@ -3564,9 +3337,9 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-msio</code></dt>
 <dd>Generate the predefine, <tt>&quot;_SIO&quot;</tt>, for server IO. The default is <code>-mwsio</code>. This generates the predefines, <tt>&quot;__hp9000s700&quot;</tt>, <tt>&quot;__hp9000s700__&quot;</tt> and <tt>&quot;_WSIO&quot;</tt>, for workstation IO. These options are available under HP-UX and HI-UX.</dd>
 <dt><code>-mgnu-ld</code></dt>
-<dd>Use GNU ld specific options. This passes <code>-shared</code> to ld when building a shared library. It is the default when GCC is configured, explicitly or implicitly, with the GNU linker. This option does not have any affect on which ld is called, it only changes what parameters are passed to that ld. The ld that is called is determined by the <code>&#8211;with-ld</code> configure option, GCC&#8216;s program search path, and finally by the user&#8217;s <code>PATH</code>. The linker used by GCC can be printed using <code>which `gcc -print-prog-name=ld`</code>. This option is only available on the 64 bit HP-UX GCC, i.e. configured with <code>hppa*64*-*-hpux*</code>.</dd>
+<dd>Use GNU ld specific options. This passes <code>-shared</code> to ld when building a shared library. It is the default when GCC is configured, explicitly or implicitly, with the GNU linker. This option does not have any affect on which ld is called, it only changes what parameters are passed to that ld. The ld that is called is determined by the <code>--with-ld</code> configure option, GCC&#8216;s program search path, and finally by the user&#8217;s <code>PATH</code>. The linker used by GCC can be printed using <code>which `gcc -print-prog-name=ld`</code>. This option is only available on the 64 bit HP-UX GCC, i.e. configured with <code>hppa*64*-*-hpux*</code>.</dd>
 <dt><code>-mhp-ld</code></dt>
-<dd>Use HP ld specific options. This passes <code>-b</code> to ld when building a shared library and passes <code>+Accept TypeMismatch</code> to ld on all links. It is the default when GCC is configured, explicitly or implicitly, with the HP linker. This option does not have any affect on which ld is called, it only changes what parameters are passed to that ld. The ld that is called is determined by the <code>&#8211;with-ld</code> configure option, GCC&#8216;s program search path, and finally by the user&#8217;s <code>PATH</code>. The linker used by GCC can be printed using <code>which `gcc -print-prog-name=ld`</code>. This option is only available on the 64 bit HP-UX GCC, i.e. configured with <code>hppa*64*-*-hpux*</code>.</dd>
+<dd>Use HP ld specific options. This passes <code>-b</code> to ld when building a shared library and passes <code>+Accept TypeMismatch</code> to ld on all links. It is the default when GCC is configured, explicitly or implicitly, with the HP linker. This option does not have any affect on which ld is called, it only changes what parameters are passed to that ld. The ld that is called is determined by the <code>--with-ld</code> configure option, GCC&#8216;s program search path, and finally by the user&#8217;s <code>PATH</code>. The linker used by GCC can be printed using <code>which `gcc -print-prog-name=ld`</code>. This option is only available on the 64 bit HP-UX GCC, i.e. configured with <code>hppa*64*-*-hpux*</code>.</dd>
 <dt><code>-mlong-calls</code></dt>
 <dd>Generate code that uses long call sequences. This ensures that a call is always able to reach linker generated stubs. The default is to generate long calls only when the distance from the call site to the beginning of the function or translation unit, as the case may be, exceeds a predefined limit set by the branch type being used. The limits for normal calls are 7,600,000 and 240,000 bytes, respectively for the PA 2.0 and PA 1.X architectures. Sibcalls are always limited at 240,000 bytes. </dd>
 <p> Distances are measured from the beginning of functions when using the <code>-ffunction-sections</code> option, or when using the <code>-mgas</code> and <code>-mno-portable-runtime</code> options together under HP-UX with the SOM linker. </p>
@@ -3590,8 +3363,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mtune=</code><i>cpu-type</i></dt>
 <dd>Tune to <i>cpu-type</i> everything applicable about the generated code, except for the ABI and the set of available instructions. The choices for <i>cpu-type</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>generic</i></dt>
 <dd>Produce code optimized for the most common IA32/AMD64/EM64T processors. If you know the CPU on which your code will run, then you should use the corresponding <code>-mtune</code> option instead of <code>-mtune=generic</code>. But, if you do not know exactly what CPU users of your application will have, then you should use this option. </dd>
 <p> As new processors are deployed in the marketplace, the behavior of this option will change. Therefore, if you upgrade to a newer version of GCC, the code generated option will change to reflect the processors that were most common when that version of GCC was released. </p>
@@ -3658,8 +3430,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mfpmath=</code><i>unit</i></dt>
 <dd>Generate floating point arithmetics for selected unit <i>unit</i>. The choices for <i>unit</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>387</code></dt>
 <dd>Use the standard 387 floating point coprocessor present majority of chips and emulated otherwise. Code compiled with this option will run almost everywhere. The temporary results are computed in 80bit precision instead of precision specified by the type resulting in slightly different results compared to most of other chips. See <code>-ffloat-store</code> for more detailed description. </dd>
 <p> This is the default choice for i386 compiler.</p>
@@ -3669,19 +3440,16 @@ description: "gcc – GNU project C and C++ compiler"
 <p> The resulting code should be considerably faster in the majority of cases and avoid the numerical instability problems of 387 code, but may break some existing code that expects temporaries to be 80bit. </p>
 <p> This is the default choice for the x86-64 compiler.</p>
 <dt><code>sse,387</code></dt>
-<dd>
-</dd><dt><code>sse+387</code></dt>
-<dd>
-</dd><dt><code>both</code></dt>
+<dt><code>sse+387</code></dt>
+<dt><code>both</code></dt>
 <dd>Attempt to utilize both instruction sets at once. This effectively double the amount of available registers and on chips with separate execution units for 387 and SSE the execution resources too. Use this option with care, as it is still experimental, because the GCC register allocator does not model separate functional units well resulting in instable performance.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-masm=</code><i>dialect</i></dt>
 <dd>Output asm instructions using selected <i>dialect</i>. Supported choices are <code>intel</code> or <code>att</code> (the default one). Darwin does not support <code>intel</code>.</dd>
 <dt><code>-mieee-fp</code></dt>
-<dd>
-</dd><dt><code>-mno-ieee-fp</code></dt>
+<dt><code>-mno-ieee-fp</code></dt>
 <dd>Control whether or not the compiler uses IEEE floating point comparisons. These handle correctly the case where the result of a comparison is unordered.</dd>
 <dt><code>-msoft-float</code></dt>
 <dd>Generate output containing library calls for floating point. <code>Warning:</code> the requisite libraries are not part of GCC. Normally the facilities of the machine&#8217;s usual C compiler are used, but this can&#8217;t be done directly in cross-compilation. You must make your own arrangements to provide suitable library functions for cross-compilation. </dd>
@@ -3693,14 +3461,12 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mno-fancy-math-387</code></dt>
 <dd>Some 387 emulators do not support the <tt>&quot;sin&quot;</tt>, <tt>&quot;cos&quot;</tt> and <tt>&quot;sqrt&quot;</tt> instructions for the 387. Specify this option to avoid generating those instructions. This option is the default on FreeBSD, OpenBSD and NetBSD. This option is overridden when <code>-march</code> indicates that the target cpu will always have an FPU and so the instruction will not need emulation. As of revision 2.6.1, these instructions are not generated unless you also use the <code>-funsafe-math-optimizations</code> switch.</dd>
 <dt><code>-malign-double</code></dt>
-<dd>
-</dd><dt><code>-mno-align-double</code></dt>
+<dt><code>-mno-align-double</code></dt>
 <dd>Control whether GCC aligns <tt>&quot;double&quot;</tt>, <tt>&quot;long double&quot;</tt>, and <tt>&quot;long long&quot;</tt> variables on a two word boundary or a one word boundary. Aligning <tt>&quot;double&quot;</tt> variables on a two word boundary will produce code that runs somewhat faster on a <code>Pentium</code> at the expense of more memory. </dd>
 <p> On x86-64, <code>-malign-double</code> is enabled by default. </p>
 <p> <code>Warning:</code> if you use the <code>-malign-double</code> switch, structures containing the above types will be aligned differently than the published application binary interface specifications for the 386 and will not be binary compatible with structures in code compiled without that switch.</p>
 <dt><code>-m96bit-long-double</code></dt>
-<dd>
-</dd><dt><code>-m128bit-long-double</code></dt>
+<dt><code>-m128bit-long-double</code></dt>
 <dd>These switches control the size of <tt>&quot;long double&quot;</tt> type. The i386 application binary interface specifies the size to be 96 bits, so <code>-m96bit-long-double</code> is the default in 32 bit mode. </dd>
 <p> Modern architectures (Pentium and newer) would prefer <tt>&quot;long double&quot;</tt> to be aligned to an 8 or 16 byte boundary. In arrays or structures conforming to the ABI, this would not be possible. So specifying a <code>-m128bit-long-double</code> will align <tt>&quot;long double&quot;</tt> to a 16 byte boundary by padding the <tt>&quot;long double&quot;</tt> with an additional 32 bit zero. </p>
 <p> In the x86-64 compiler, <code>-m128bit-long-double</code> is the default choice as its ABI specifies that <tt>&quot;long double&quot;</tt> is to be aligned on 16 byte boundary. </p>
@@ -3721,10 +3487,8 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Use SSE register passing conventions for float and double arguments and return values. You can control this behavior for a specific function by using the function attribute <code>sseregparm</code>. </dd>
 <p> <code>Warning:</code> if you use this switch then you must build all modules with the same value, including any libraries. This includes the system libraries and startup modules.</p>
 <dt><code>-mpc32</code></dt>
-<dd>
-</dd><dt><code>-mpc64</code></dt>
-<dd>
-</dd><dt><code>-mpc80</code></dt>
+<dt><code>-mpc64</code></dt>
+<dt><code>-mpc80</code></dt>
 <dd>Set 80387 floating-point precision to 32, 64 or 80 bits. When <code>-mpc32</code> is specified, the significands of results of floating-point operations are rounded to 24 bits (single precision); <code>-mpc64</code> rounds the significands of results of floating-point operations to 53 bits (double precision) and <code>-mpc80</code> rounds the significands of results of floating-point operations to 64 bits (extended double precision), which is the default. When this option is used, floating-point operations in higher precisions are not available to the programmer without setting the FPU control word explicitly. </dd>
 <p> Setting the rounding of floating-point operations to less than the default 80 bits can speed some programs by 2% or more. Note that some mathematical libraries assume that extended precision (80 bit) floating-point operations are enabled by default; routines in such libraries could suffer significant loss of accuracy, typically through so-called &#8220;catastrophic cancellation&#8221;, when this option is used to set the precision to less than extended precision.</p>
 <dt><code>-mstackrealign</code></dt>
@@ -3737,74 +3501,43 @@ description: "gcc – GNU project C and C++ compiler"
 <p> To ensure proper alignment of this values on the stack, the stack boundary must be as aligned as that required by any value stored on the stack. Further, every function must be generated such that it keeps the stack aligned. Thus calling a function compiled with a higher preferred stack boundary from a function compiled with a lower preferred stack boundary will most likely misalign the stack. It is recommended that libraries that use callbacks always use the default setting. </p>
 <p> This extra alignment does consume extra stack space, and generally increases code size. Code that is sensitive to stack space usage, such as embedded systems and operating system kernels, may want to reduce the preferred alignment to <code>-mpreferred-stack-boundary=2</code>.</p>
 <dt><code>-mmmx</code></dt>
-<dd>
-</dd><dt><code>-mno-mmx</code></dt>
-<dd>
-</dd><dt><code>-msse</code></dt>
-<dd>
-</dd><dt><code>-mno-sse</code></dt>
-<dd>
-</dd><dt><code>-msse2</code></dt>
-<dd>
-</dd><dt><code>-mno-sse2</code></dt>
-<dd>
-</dd><dt><code>-msse3</code></dt>
-<dd>
-</dd><dt><code>-mno-sse3</code></dt>
-<dd>
-</dd><dt><code>-mssse3</code></dt>
-<dd>
-</dd><dt><code>-mno-ssse3</code></dt>
-<dd>
-</dd><dt><code>-msse4.1</code></dt>
-<dd>
-</dd><dt><code>-mno-sse4.1</code></dt>
-<dd>
-</dd><dt><code>-msse4.2</code></dt>
-<dd>
-</dd><dt><code>-mno-sse4.2</code></dt>
-<dd>
-</dd><dt><code>-msse4</code></dt>
-<dd>
-</dd><dt><code>-mno-sse4</code></dt>
-<dd>
-</dd><dt><code>-mavx</code></dt>
-<dd>
-</dd><dt><code>-mno-avx</code></dt>
-<dd>
-</dd><dt><code>-maes</code></dt>
-<dd>
-</dd><dt><code>-mno-aes</code></dt>
-<dd>
-</dd><dt><code>-mpclmul</code></dt>
-<dd>
-</dd><dt><code>-mno-pclmul</code></dt>
-<dd>
-</dd><dt><code>-msse4a</code></dt>
-<dd>
-</dd><dt><code>-mno-sse4a</code></dt>
-<dd>
-</dd><dt><code>-msse5</code></dt>
-<dd>
-</dd><dt><code>-mno-sse5</code></dt>
-<dd>
-</dd><dt><code>-m3dnow</code></dt>
-<dd>
-</dd><dt><code>-mno-3dnow</code></dt>
-<dd>
-</dd><dt><code>-mpopcnt</code></dt>
-<dd>
-</dd><dt><code>-mno-popcnt</code></dt>
-<dd>
-</dd><dt><code>-mabm</code></dt>
-<dd>
-</dd><dt><code>-mno-abm</code></dt>
+<dt><code>-mno-mmx</code></dt>
+<dt><code>-msse</code></dt>
+<dt><code>-mno-sse</code></dt>
+<dt><code>-msse2</code></dt>
+<dt><code>-mno-sse2</code></dt>
+<dt><code>-msse3</code></dt>
+<dt><code>-mno-sse3</code></dt>
+<dt><code>-mssse3</code></dt>
+<dt><code>-mno-ssse3</code></dt>
+<dt><code>-msse4.1</code></dt>
+<dt><code>-mno-sse4.1</code></dt>
+<dt><code>-msse4.2</code></dt>
+<dt><code>-mno-sse4.2</code></dt>
+<dt><code>-msse4</code></dt>
+<dt><code>-mno-sse4</code></dt>
+<dt><code>-mavx</code></dt>
+<dt><code>-mno-avx</code></dt>
+<dt><code>-maes</code></dt>
+<dt><code>-mno-aes</code></dt>
+<dt><code>-mpclmul</code></dt>
+<dt><code>-mno-pclmul</code></dt>
+<dt><code>-msse4a</code></dt>
+<dt><code>-mno-sse4a</code></dt>
+<dt><code>-msse5</code></dt>
+<dt><code>-mno-sse5</code></dt>
+<dt><code>-m3dnow</code></dt>
+<dt><code>-mno-3dnow</code></dt>
+<dt><code>-mpopcnt</code></dt>
+<dt><code>-mno-popcnt</code></dt>
+<dt><code>-mabm</code></dt>
+<dt><code>-mno-abm</code></dt>
 <dd>These switches enable or disable the use of instructions in the MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, AVX, AES, PCLMUL, SSE4A, SSE5, ABM or 3DNow! extended instruction sets. These extensions are also available as built-in functions: see <code>X86 Built-in Functions</code>, for details of the functions enabled and disabled by these switches. </dd>
 <p> To have SSE/SSE2 instructions generated automatically from floating-point code (as opposed to 387 instructions), see <code>-mfpmath=sse</code>. </p>
 <p> GCC depresses SSEx instructions when <code>-mavx</code> is used. Instead, it generates new AVX instructions or AVX equivalence for all SSEx instructions when needed. </p>
 <p> These options will enable GCC to use these extended instructions in generated code, even without <code>-mfpmath=sse</code>. Applications which perform runtime CPU detection must compile separate files for each supported architecture, using the appropriate flags. In particular, the file containing the CPU detection code should be compiled without these options.</p>
 <dt><code>-mcld</code></dt>
-<dd>This option instructs GCC to emit a <tt>&quot;cld&quot;</tt> instruction in the prologue of functions that use string instructions. String instructions depend on the DF flag to select between autoincrement or autodecrement mode. While the ABI specifies the DF flag to be cleared on function entry, some operating systems violate this specification by not clearing the DF flag in their exception dispatchers. The exception handler can be invoked with the DF flag set which leads to wrong direction mode, when string instructions are used. This option can be enabled by default on 32-bit x86 targets by configuring GCC with the <code>&#8211;enable-cld</code> configure option. Generation of <tt>&quot;cld&quot;</tt> instructions can be suppressed with the <code>-mno-cld</code> compiler option in this case.</dd>
+<dd>This option instructs GCC to emit a <tt>&quot;cld&quot;</tt> instruction in the prologue of functions that use string instructions. String instructions depend on the DF flag to select between autoincrement or autodecrement mode. While the ABI specifies the DF flag to be cleared on function entry, some operating systems violate this specification by not clearing the DF flag in their exception dispatchers. The exception handler can be invoked with the DF flag set which leads to wrong direction mode, when string instructions are used. This option can be enabled by default on 32-bit x86 targets by configuring GCC with the <code>--enable-cld</code> configure option. Generation of <tt>&quot;cld&quot;</tt> instructions can be suppressed with the <code>-mno-cld</code> compiler option in this case.</dd>
 <dt><code>-mcx16</code></dt>
 <dd>This option will enable GCC to use CMPXCHG16B instruction in generated code. CMPXCHG16B allows for atomic operations on 128-bit double quadword (or oword) data types. This is useful for high resolution counters that could be updated by multiple processors (or cores). This instruction is generated as part of atomic built-in functions: see <code>Atomic Builtins</code> for details.</dd>
 <dt><code>-msahf</code></dt>
@@ -3818,8 +3551,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mveclibabi=</code><i>type</i></dt>
 <dd>Specifies the ABI type to use for vectorizing intrinsics using an external library. Supported types are <tt>&quot;svml&quot;</tt> for the Intel short vector math library and <tt>&quot;acml&quot;</tt> for the AMD math core library style of interfacing. GCC will currently emit calls to <tt>&quot;vmldExp2&quot;</tt>, <tt>&quot;vmldLn2&quot;</tt>, <tt>&quot;vmldLog102&quot;</tt>, <tt>&quot;vmldLog102&quot;</tt>, <tt>&quot;vmldPow2&quot;</tt>, <tt>&quot;vmldTanh2&quot;</tt>, <tt>&quot;vmldTan2&quot;</tt>, <tt>&quot;vmldAtan2&quot;</tt>, <tt>&quot;vmldAtanh2&quot;</tt>, <tt>&quot;vmldCbrt2&quot;</tt>, <tt>&quot;vmldSinh2&quot;</tt>, <tt>&quot;vmldSin2&quot;</tt>, <tt>&quot;vmldAsinh2&quot;</tt>, <tt>&quot;vmldAsin2&quot;</tt>, <tt>&quot;vmldCosh2&quot;</tt>, <tt>&quot;vmldCos2&quot;</tt>, <tt>&quot;vmldAcosh2&quot;</tt>, <tt>&quot;vmldAcos2&quot;</tt>, <tt>&quot;vmlsExp4&quot;</tt>, <tt>&quot;vmlsLn4&quot;</tt>, <tt>&quot;vmlsLog104&quot;</tt>, <tt>&quot;vmlsLog104&quot;</tt>, <tt>&quot;vmlsPow4&quot;</tt>, <tt>&quot;vmlsTanh4&quot;</tt>, <tt>&quot;vmlsTan4&quot;</tt>, <tt>&quot;vmlsAtan4&quot;</tt>, <tt>&quot;vmlsAtanh4&quot;</tt>, <tt>&quot;vmlsCbrt4&quot;</tt>, <tt>&quot;vmlsSinh4&quot;</tt>, <tt>&quot;vmlsSin4&quot;</tt>, <tt>&quot;vmlsAsinh4&quot;</tt>, <tt>&quot;vmlsAsin4&quot;</tt>, <tt>&quot;vmlsCosh4&quot;</tt>, <tt>&quot;vmlsCos4&quot;</tt>, <tt>&quot;vmlsAcosh4&quot;</tt> and <tt>&quot;vmlsAcos4&quot;</tt> for corresponding function type when <code>-mveclibabi=svml</code> is used and <tt>&quot;__vrd2_sin&quot;</tt>, <tt>&quot;__vrd2_cos&quot;</tt>, <tt>&quot;__vrd2_exp&quot;</tt>, <tt>&quot;__vrd2_log&quot;</tt>, <tt>&quot;__vrd2_log2&quot;</tt>, <tt>&quot;__vrd2_log10&quot;</tt>, <tt>&quot;__vrs4_sinf&quot;</tt>, <tt>&quot;__vrs4_cosf&quot;</tt>, <tt>&quot;__vrs4_expf&quot;</tt>, <tt>&quot;__vrs4_logf&quot;</tt>, <tt>&quot;__vrs4_log2f&quot;</tt>, <tt>&quot;__vrs4_log10f&quot;</tt> and <tt>&quot;__vrs4_powf&quot;</tt> for corresponding function type when <code>-mveclibabi=acml</code> is used. Both <code>-ftree-vectorize</code> and <code>-funsafe-math-optimizations</code> have to be enabled. A SVML or ACML ABI compatible library will have to be specified at link time.</dd>
 <dt><code>-mpush-args</code></dt>
-<dd>
-</dd><dt><code>-mno-push-args</code></dt>
+<dt><code>-mno-push-args</code></dt>
 <dd>Use PUSH operations to store outgoing parameters. This method is shorter and usually equally fast as method using SUB/MOV operations and is enabled by default. In some cases disabling it may improve performance because of improved scheduling and reduced dependencies.</dd>
 <dt><code>-maccumulate-outgoing-args</code></dt>
 <dd>If enabled, the maximum amount of space required for outgoing arguments will be computed in the function prologue. This is faster on most modern CPUs because of reduced dependencies, improved scheduling and reduced stack usage when preferred stack boundary is not equal to 2. The drawback is a notable increase in code size. This switch implies <code>-mno-push-args</code>.</dd>
@@ -3836,23 +3568,19 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-momit-leaf-frame-pointer</code></dt>
 <dd>Don&#8217;t keep the frame pointer in a register for leaf functions. This avoids the instructions to save, set up and restore frame pointers and makes an extra register available in leaf functions. The option <code>-fomit-frame-pointer</code> removes the frame pointer for all functions which might make debugging harder.</dd>
 <dt><code>-mtls-direct-seg-refs</code></dt>
-<dd>
-</dd><dt><code>-mno-tls-direct-seg-refs</code></dt>
+<dt><code>-mno-tls-direct-seg-refs</code></dt>
 <dd>Controls whether TLS variables may be accessed with offsets from the TLS segment register (<tt>%gs</tt> for 32-bit, <tt>%fs</tt> for 64-bit), or whether the thread base pointer must be added. Whether or not this is legal depends on the operating system, and whether it maps the segment to cover the entire TLS area. </dd>
 <p> For systems that use GNU libc, the default is on.</p>
 <dt><code>-mfused-madd</code></dt>
-<dd>
-</dd><dt><code>-mno-fused-madd</code></dt>
+<dt><code>-mno-fused-madd</code></dt>
 <dd>Enable automatic generation of fused floating point multiply-add instructions if the ISA supports such instructions. The -mfused-madd option is on by default. The fused multiply-add instructions have a different rounding behavior compared to executing a multiply followed by an add.</dd>
 <dt><code>-msse2avx</code></dt>
-<dd>
-</dd><dt><code>-mno-sse2avx</code></dt>
+<dt><code>-mno-sse2avx</code></dt>
 <dd>Specify that the assembler should encode SSE instructions with VEX prefix. The option <code>-mavx</code> turns this on by default.</dd></dl>
 <p> These <code>-m</code> switches are supported in addition to the above on AMD x86-64 processors in 64-bit environments.</p>
 <dl>
 <dt><code>-m32</code></dt>
-<dd>
-</dd><dt><code>-m64</code></dt>
+<dt><code>-m64</code></dt>
 <dd>Generate code for a 32-bit or 64-bit environment. The 32-bit environment sets int, long and pointer to 32 bits and generates code that runs on any i386 system. The 64-bit environment sets int to 32 bits and long and pointer to 64 bits and generates code for AMD&#8216;s x86-64 architecture. For darwin only the -m64 option turns off the <code>-fno-pic</code> and <code>-mdynamic-no-pic</code> options.</dd>
 <dt><code>-mno-red-zone</code></dt>
 <dd>Do not use a so called red zone for x86-64 code. The red zone is mandated by the x86-64 ABI, it is a 128-byte area beyond the location of the stack pointer that will not be modified by signal or interrupt handlers and therefore can be used for temporary data without adjusting the stack pointer. The flag <code>-mno-red-zone</code> disables this red zone.</dd>
@@ -3872,26 +3600,21 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mlittle-endian</code></dt>
 <dd>Generate code for a little endian target. This is the default for AIX5 and GNU/Linux.</dd>
 <dt><code>-mgnu-as</code></dt>
-<dd>
-</dd><dt><code>-mno-gnu-as</code></dt>
+<dt><code>-mno-gnu-as</code></dt>
 <dd>Generate (or don&#8217;t) code for the GNU assembler. This is the default.</dd>
 <dt><code>-mgnu-ld</code></dt>
-<dd>
-</dd><dt><code>-mno-gnu-ld</code></dt>
+<dt><code>-mno-gnu-ld</code></dt>
 <dd>Generate (or don&#8217;t) code for the GNU linker. This is the default.</dd>
 <dt><code>-mno-pic</code></dt>
 <dd>Generate code that does not use a global pointer register. The result is not position independent code, and violates the IA-64 ABI.</dd>
 <dt><code>-mvolatile-asm-stop</code></dt>
-<dd>
-</dd><dt><code>-mno-volatile-asm-stop</code></dt>
+<dt><code>-mno-volatile-asm-stop</code></dt>
 <dd>Generate (or don&#8217;t) a stop bit immediately before and after volatile asm statements.</dd>
 <dt><code>-mregister-names</code></dt>
-<dd>
-</dd><dt><code>-mno-register-names</code></dt>
+<dt><code>-mno-register-names</code></dt>
 <dd>Generate (or don&#8217;t) <code>in</code>, <code>loc</code>, and <code>out</code> register names for the stacked registers. This may make assembler output more readable.</dd>
 <dt><code>-mno-sdata</code></dt>
-<dd>
-</dd><dt><code>-msdata</code></dt>
+<dt><code>-msdata</code></dt>
 <dd>Disable (or enable) optimizations that use the small data section. This may be useful for working around optimizer bugs.</dd>
 <dt><code>-mconstant-gp</code></dt>
 <dd>Generate code that uses a single constant global pointer value. This is useful when compiling kernel code.</dd>
@@ -3910,12 +3633,10 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-minline-sqrt-max-throughput</code></dt>
 <dd>Generate code for inline square roots using the maximum throughput algorithm.</dd>
 <dt><code>-mno-dwarf2-asm</code></dt>
-<dd>
-</dd><dt><code>-mdwarf2-asm</code></dt>
+<dt><code>-mdwarf2-asm</code></dt>
 <dd>Don&#8217;t (or do) generate assembler code for the DWARF2 line number debugging info. This may be useful when not using the GNU assembler.</dd>
 <dt><code>-mearly-stop-bits</code></dt>
-<dd>
-</dd><dt><code>-mno-early-stop-bits</code></dt>
+<dt><code>-mno-early-stop-bits</code></dt>
 <dd>Allow stop bits to be placed earlier than immediately preceding the instruction that triggered the stop bit. This can improve instruction scheduling, but does not always do so.</dd>
 <dt><code>-mfixed-range=</code><i>register-range</i></dt>
 <dd>Generate code treating the given register range as fixed registers. A fixed register is one that the register allocator can not use. This is useful when compiling kernel code. A register range is specified as two registers separated by a dash. Multiple register ranges can be specified separated by a comma.</dd>
@@ -3924,60 +3645,46 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mtune=</code><i>cpu-type</i></dt>
 <dd>Tune the instruction scheduling for a particular CPU, Valid values are itanium, itanium1, merced, itanium2, and mckinley.</dd>
 <dt><code>-mt</code></dt>
-<dd>
-</dd><dt><code>-pthread</code></dt>
+<dt><code>-pthread</code></dt>
 <dd>Add support for multithreading using the POSIX threads library. This option sets flags for both the preprocessor and linker. It does not affect the thread safety of object code produced by the compiler or that of libraries supplied with it. These are HP-UX specific flags.</dd>
 <dt><code>-milp32</code></dt>
-<dd>
-</dd><dt><code>-mlp64</code></dt>
+<dt><code>-mlp64</code></dt>
 <dd>Generate code for a 32-bit or 64-bit environment. The 32-bit environment sets int, long and pointer to 32 bits. The 64-bit environment sets int to 32 bits and long and pointer to 64 bits. These are HP-UX specific flags.</dd>
 <dt><code>-mno-sched-br-data-spec</code></dt>
-<dd>
-</dd><dt><code>-msched-br-data-spec</code></dt>
+<dt><code>-msched-br-data-spec</code></dt>
 <dd>(Dis/En)able data speculative scheduling before reload. This will result in generation of the ld.a instructions and the corresponding check instructions (ld.c / chk.a). The default is &#8216;disable&#8217;.</dd>
 <dt><code>-msched-ar-data-spec</code></dt>
-<dd>
-</dd><dt><code>-mno-sched-ar-data-spec</code></dt>
+<dt><code>-mno-sched-ar-data-spec</code></dt>
 <dd>(En/Dis)able data speculative scheduling after reload. This will result in generation of the ld.a instructions and the corresponding check instructions (ld.c / chk.a). The default is &#8216;enable&#8217;.</dd>
 <dt><code>-mno-sched-control-spec</code></dt>
-<dd>
-</dd><dt><code>-msched-control-spec</code></dt>
+<dt><code>-msched-control-spec</code></dt>
 <dd>(Dis/En)able control speculative scheduling. This feature is available only during region scheduling (i.e. before reload). This will result in generation of the ld.s instructions and the corresponding check instructions chk.s . The default is &#8216;disable&#8217;.</dd>
 <dt><code>-msched-br-in-data-spec</code></dt>
-<dd>
-</dd><dt><code>-mno-sched-br-in-data-spec</code></dt>
+<dt><code>-mno-sched-br-in-data-spec</code></dt>
 <dd>(En/Dis)able speculative scheduling of the instructions that are dependent on the data speculative loads before reload. This is effective only with <code>-msched-br-data-spec</code> enabled. The default is &#8216;enable&#8217;.</dd>
 <dt><code>-msched-ar-in-data-spec</code></dt>
-<dd>
-</dd><dt><code>-mno-sched-ar-in-data-spec</code></dt>
+<dt><code>-mno-sched-ar-in-data-spec</code></dt>
 <dd>(En/Dis)able speculative scheduling of the instructions that are dependent on the data speculative loads after reload. This is effective only with <code>-msched-ar-data-spec</code> enabled. The default is &#8216;enable&#8217;.</dd>
 <dt><code>-msched-in-control-spec</code></dt>
-<dd>
-</dd><dt><code>-mno-sched-in-control-spec</code></dt>
+<dt><code>-mno-sched-in-control-spec</code></dt>
 <dd>(En/Dis)able speculative scheduling of the instructions that are dependent on the control speculative loads. This is effective only with <code>-msched-control-spec</code> enabled. The default is &#8216;enable&#8217;.</dd>
 <dt><code>-msched-ldc</code></dt>
-<dd>
-</dd><dt><code>-mno-sched-ldc</code></dt>
+<dt><code>-mno-sched-ldc</code></dt>
 <dd>(En/Dis)able use of simple data speculation checks ld.c . If disabled, only chk.a instructions will be emitted to check data speculative loads. The default is &#8216;enable&#8217;.</dd>
 <dt><code>-mno-sched-control-ldc</code></dt>
-<dd>
-</dd><dt><code>-msched-control-ldc</code></dt>
+<dt><code>-msched-control-ldc</code></dt>
 <dd>(Dis/En)able use of ld.c instructions to check control speculative loads. If enabled, in case of control speculative load with no speculatively scheduled dependent instructions this load will be emitted as ld.sa and ld.c will be used to check it. The default is &#8216;disable&#8217;.</dd>
 <dt><code>-mno-sched-spec-verbose</code></dt>
-<dd>
-</dd><dt><code>-msched-spec-verbose</code></dt>
+<dt><code>-msched-spec-verbose</code></dt>
 <dd>(Dis/En)able printing of the information about speculative motions.</dd>
 <dt><code>-mno-sched-prefer-non-data-spec-insns</code></dt>
-<dd>
-</dd><dt><code>-msched-prefer-non-data-spec-insns</code></dt>
+<dt><code>-msched-prefer-non-data-spec-insns</code></dt>
 <dd>If enabled, data speculative instructions will be chosen for schedule only if there are no other choices at the moment. This will make the use of the data speculation much more conservative. The default is &#8216;disable&#8217;.</dd>
 <dt><code>-mno-sched-prefer-non-control-spec-insns</code></dt>
-<dd>
-</dd><dt><code>-msched-prefer-non-control-spec-insns</code></dt>
+<dt><code>-msched-prefer-non-control-spec-insns</code></dt>
 <dd>If enabled, control speculative instructions will be chosen for schedule only if there are no other choices at the moment. This will make the use of the control speculation much more conservative. The default is &#8216;disable&#8217;.</dd>
 <dt><code>-mno-sched-count-spec-in-critical-path</code></dt>
-<dd>
-</dd><dt><code>-msched-count-spec-in-critical-path</code></dt>
+<dt><code>-msched-count-spec-in-critical-path</code></dt>
 <dd>If enabled, speculative dependencies will be considered during computation of the instructions priorities. This will make the use of the speculation a bit more conservative. The default is &#8216;disable&#8217;.</dd></dl>
 <p> <i>M32C Options</i></p>
 <dl>
@@ -4041,52 +3748,30 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mcpu=</code><i>cpu</i></dt>
 <dd>Generate code for a specific M680x0 or ColdFire processor. The M680x0 <i>cpu</i>s are: <code>68000</code>, <code>68010</code>, <code>68020</code>, <code>68030</code>, <code>68040</code>, <code>68060</code>, <code>68302</code>, <code>68332</code> and <code>cpu32</code>. The ColdFire <i>cpu</i>s are given by the table below, which also classifies the CPUs into families:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Family : <code>-mcpu</code> arguments</dt>
-<dd>
-</dd><dt><code>51qe</code> : <code>51qe</code></dt>
-<dd>
-</dd><dt><code>5206</code> : <code>5202</code> <code>5204</code> <code>5206</code></dt>
-<dd>
-</dd><dt><code>5206e</code> : <code>5206e</code></dt>
-<dd>
-</dd><dt><code>5208</code> : <code>5207</code> <code>5208</code></dt>
-<dd>
-</dd><dt><code>5211a</code> : <code>5210a</code> <code>5211a</code></dt>
-<dd>
-</dd><dt><code>5213</code> : <code>5211</code> <code>5212</code> <code>5213</code></dt>
-<dd>
-</dd><dt><code>5216</code> : <code>5214</code> <code>5216</code></dt>
-<dd>
-</dd><dt><code>52235</code> : <code>52230</code> <code>52231</code> <code>52232</code> <code>52233</code> <code>52234</code> <code>52235</code></dt>
-<dd>
-</dd><dt><code>5225</code> : <code>5224</code> <code>5225</code></dt>
-<dd>
-</dd><dt><code>5235</code> : <code>5232</code> <code>5233</code> <code>5234</code> <code>5235</code> <code>523x</code></dt>
-<dd>
-</dd><dt><code>5249</code> : <code>5249</code></dt>
-<dd>
-</dd><dt><code>5250</code> : <code>5250</code></dt>
-<dd>
-</dd><dt><code>5271</code> : <code>5270</code> <code>5271</code></dt>
-<dd>
-</dd><dt><code>5272</code> : <code>5272</code></dt>
-<dd>
-</dd><dt><code>5275</code> : <code>5274</code> <code>5275</code></dt>
-<dd>
-</dd><dt><code>5282</code> : <code>5280</code> <code>5281</code> <code>5282</code> <code>528x</code></dt>
-<dd>
-</dd><dt><code>5307</code> : <code>5307</code></dt>
-<dd>
-</dd><dt><code>5329</code> : <code>5327</code> <code>5328</code> <code>5329</code> <code>532x</code></dt>
-<dd>
-</dd><dt><code>5373</code> : <code>5372</code> <code>5373</code> <code>537x</code></dt>
-<dd>
-</dd><dt><code>5407</code> : <code>5407</code></dt>
-<dd>
-</dd><dt><code>5475</code> : <code>5470</code> <code>5471</code> <code>5472</code> <code>5473</code> <code>5474</code> <code>5475</code> <code>547x</code> <code>5480</code> <code>5481</code> <code>5482</code> <code>5483</code> <code>5484</code> <code>5485</code></dt>
-<dd></dd></dl>
+<dt><code>51qe</code> : <code>51qe</code></dt>
+<dt><code>5206</code> : <code>5202</code> <code>5204</code> <code>5206</code></dt>
+<dt><code>5206e</code> : <code>5206e</code></dt>
+<dt><code>5208</code> : <code>5207</code> <code>5208</code></dt>
+<dt><code>5211a</code> : <code>5210a</code> <code>5211a</code></dt>
+<dt><code>5213</code> : <code>5211</code> <code>5212</code> <code>5213</code></dt>
+<dt><code>5216</code> : <code>5214</code> <code>5216</code></dt>
+<dt><code>52235</code> : <code>52230</code> <code>52231</code> <code>52232</code> <code>52233</code> <code>52234</code> <code>52235</code></dt>
+<dt><code>5225</code> : <code>5224</code> <code>5225</code></dt>
+<dt><code>5235</code> : <code>5232</code> <code>5233</code> <code>5234</code> <code>5235</code> <code>523x</code></dt>
+<dt><code>5249</code> : <code>5249</code></dt>
+<dt><code>5250</code> : <code>5250</code></dt>
+<dt><code>5271</code> : <code>5270</code> <code>5271</code></dt>
+<dt><code>5272</code> : <code>5272</code></dt>
+<dt><code>5275</code> : <code>5274</code> <code>5275</code></dt>
+<dt><code>5282</code> : <code>5280</code> <code>5281</code> <code>5282</code> <code>528x</code></dt>
+<dt><code>5307</code> : <code>5307</code></dt>
+<dt><code>5329</code> : <code>5327</code> <code>5328</code> <code>5329</code> <code>532x</code></dt>
+<dt><code>5373</code> : <code>5372</code> <code>5373</code> <code>537x</code></dt>
+<dt><code>5407</code> : <code>5407</code></dt>
+<dt><code>5475</code> : <code>5470</code> <code>5471</code> <code>5472</code> <code>5473</code> <code>5474</code> <code>5475</code> <code>547x</code> <code>5480</code> <code>5481</code> <code>5482</code> <code>5483</code> <code>5484</code> <code>5485</code></dt>
+</dl>
 </dl>
 <dl>
 <dd><code>-mcpu=</code><i>cpu</i> overrides <code>-march=</code><i>arch</i> if <i>arch</i> is compatible with <i>cpu</i>. Other combinations of <code>-mcpu</code> and <code>-march</code> are rejected. </dd>
@@ -4097,15 +3782,13 @@ description: "gcc – GNU project C and C++ compiler"
 <p> gcc defines the macros <code>__mc</code><i>arch</i> and <code>__mc</code><i>arch</i><code>__</code> when tuning for 680&#215;0 architecture <i>arch</i>. It also defines <code>mc</code><i>arch</i> unless either <code>-ansi</code> or a non-GNU <code>-std</code> option is used. If gcc is tuning for a range of architectures, as selected by <code>-mtune=68020-40</code> or <code>-mtune=68020-60</code>, it defines the macros for every architecture in the range. </p>
 <p> gcc also defines the macro <code>__m</code><i>uarch</i><code>__</code> when tuning for ColdFire microarchitecture <i>uarch</i>, where <i>uarch</i> is one of the arguments given above.</p>
 <dt><code>-m68000</code></dt>
-<dd>
-</dd><dt><code>-mc68000</code></dt>
+<dt><code>-mc68000</code></dt>
 <dd>Generate output for a 68000. This is the default when the compiler is configured for 68000-based systems. It is equivalent to <code>-march=68000</code>. </dd>
 <p> Use this option for microcontrollers with a 68000 or EC000 core, including the 68008, 68302, 68306, 68307, 68322, 68328 and 68356.</p>
 <dt><code>-m68010</code></dt>
 <dd>Generate output for a 68010. This is the default when the compiler is configured for 68010-based systems. It is equivalent to <code>-march=68010</code>.</dd>
 <dt><code>-m68020</code></dt>
-<dd>
-</dd><dt><code>-mc68020</code></dt>
+<dt><code>-mc68020</code></dt>
 <dd>Generate output for a 68020. This is the default when the compiler is configured for 68020-based systems. It is equivalent to <code>-march=68020</code>.</dd>
 <dt><code>-m68030</code></dt>
 <dd>Generate output for a 68030. This is the default when the compiler is configured for 68030-based systems. It is equivalent to <code>-march=68030</code>.</dd>
@@ -4138,14 +3821,12 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Generate output for a 68060, without using any of the new instructions. This results in code which can run relatively efficiently on either a 68020/68881 or a 68030 or a 68040. The generated code does use the 68881 instructions that are emulated on the 68060. </dd>
 <p> The option is equivalent to <code>-march=68020</code> <code>-mtune=68020-60</code>.</p>
 <dt><code>-mhard-float</code></dt>
-<dd>
-</dd><dt><code>-m68881</code></dt>
+<dt><code>-m68881</code></dt>
 <dd>Generate floating-point instructions. This is the default for 68020 and above, and for ColdFire devices that have an FPU. It defines the macro <code>__HAVE_68881__</code> on M680x0 targets and <code>__mcffpu__</code> on ColdFire targets.</dd>
 <dt><code>-msoft-float</code></dt>
 <dd>Do not generate floating-point instructions; use library calls instead. This is the default for 68000, 68010, and 68832 targets. It is also the default for ColdFire devices that have no FPU.</dd>
 <dt><code>-mdiv</code></dt>
-<dd>
-</dd><dt><code>-mno-div</code></dt>
+<dt><code>-mno-div</code></dt>
 <dd>Generate (do not generate) ColdFire hardware divide and remainder instructions. If <code>-march</code> is used without <code>-mcpu</code>, the default is &#8220;on&#8221; for ColdFire architectures and &#8220;off&#8221; for M680x0 architectures. Otherwise, the default is taken from the target CPU (either the default CPU, or the one specified by <code>-mcpu</code>). For example, the default is &#8220;off&#8221; for <code>-mcpu=5206</code> and &#8220;on&#8221; for <code>-mcpu=5206e</code>. </dd>
 <p> gcc defines the macro <code>__mcfhwdiv__</code> when this option is enabled.</p>
 <dt><code>-mshort</code></dt>
@@ -4153,8 +3834,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mno-short</code></dt>
 <dd>Do not consider type <tt>&quot;int&quot;</tt> to be 16 bits wide. This is the default.</dd>
 <dt><code>-mnobitfield</code></dt>
-<dd>
-</dd><dt><code>-mno-bitfield</code></dt>
+<dt><code>-mno-bitfield</code></dt>
 <dd>Do not use the bit-field instructions. The <code>-m68000</code>, <code>-mcpu32</code> and <code>-m5200</code> options imply <code>-mnobitfield</code>.</dd>
 <dt><code>-mbitfield</code></dt>
 <dd>Do use the bit-field instructions. The <code>-m68020</code> option implies <code>-mbitfield</code>. This is the default if you use a configuration designed for a 68020.</dd>
@@ -4167,15 +3847,13 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mno-rtd</code></dt>
 <dd>Do not use the calling conventions selected by <code>-mrtd</code>. This is the default.</dd>
 <dt><code>-malign-int</code></dt>
-<dd>
-</dd><dt><code>-mno-align-int</code></dt>
+<dt><code>-mno-align-int</code></dt>
 <dd>Control whether GCC aligns <tt>&quot;int&quot;</tt>, <tt>&quot;long&quot;</tt>, <tt>&quot;long long&quot;</tt>, <tt>&quot;float&quot;</tt>, <tt>&quot;double&quot;</tt>, and <tt>&quot;long double&quot;</tt> variables on a 32-bit boundary (<code>-malign-int</code>) or a 16-bit boundary (<code>-mno-align-int</code>). Aligning variables on 32-bit boundaries produces code that runs somewhat faster on processors with 32-bit busses at the expense of more memory. </dd>
 <p> <code>Warning:</code> if you use the <code>-malign-int</code> switch, GCC will align structures containing the above types differently than most published application binary interface specifications for the m68k.</p>
 <dt><code>-mpcrel</code></dt>
 <dd>Use the pc-relative addressing mode of the 68000 directly, instead of using a global offset table. At present, this option implies <code>-fpic</code>, allowing at most a 16-bit offset for pc-relative addressing. <code>-fPIC</code> is not presently supported with <code>-mpcrel</code>, though this could be supported for 68020 and higher processors.</dd>
 <dt><code>-mno-strict-align</code></dt>
-<dd>
-</dd><dt><code>-mstrict-align</code></dt>
+<dt><code>-mstrict-align</code></dt>
 <dd>Do not (do) assume that unaligned memory references will be handled by the system.</dd>
 <dt><code>-msep-data</code></dt>
 <dd>Generate code that allows the data segment to be located in a different area of memory from the text segment. This allows for execute in place in an environment without virtual memory management. This option implies <code>-fPIC</code>.</dd>
@@ -4188,8 +3866,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mshared-library-id=n</code></dt>
 <dd>Specified the identification number of the ID based shared library being compiled. Specifying a value of 0 will generate more compact code, specifying other values will force the allocation of that number to the current library but is no more space or time efficient than omitting this option.</dd>
 <dt><code>-mxgot</code></dt>
-<dd>
-</dd><dt><code>-mno-xgot</code></dt>
+<dt><code>-mno-xgot</code></dt>
 <dd>When generating position-independent code for ColdFire, generate code that works if the GOT has more than 8192 entries. This code is larger and slower than code generated without this option. On M680x0 processors, this option is not needed; <code>-fPIC</code> suffices. </dd>
 <p> GCC normally uses a single instruction to load values from the GOT. While this is relatively efficient, it only works if the GOT is smaller than about 64k. Anything larger causes the linker to report an error such as: </p>
 <pre> relocation truncated to fit: R_68K_GOT16O foobar</pre>
@@ -4200,26 +3877,21 @@ description: "gcc – GNU project C and C++ compiler"
 <p> These are the <code>-m</code> options defined for the 68hc11 and 68hc12 microcontrollers. The default values for these options depends on which style of microcontroller was selected when the compiler was configured; the defaults for the most common choices are given below.</p>
 <dl>
 <dt><code>-m6811</code></dt>
-<dd>
-</dd><dt><code>-m68hc11</code></dt>
+<dt><code>-m68hc11</code></dt>
 <dd>Generate output for a 68HC11. This is the default when the compiler is configured for 68HC11-based systems.</dd>
 <dt><code>-m6812</code></dt>
-<dd>
-</dd><dt><code>-m68hc12</code></dt>
+<dt><code>-m68hc12</code></dt>
 <dd>Generate output for a 68HC12. This is the default when the compiler is configured for 68HC12-based systems.</dd>
 <dt><code>-m68S12</code></dt>
-<dd>
-</dd><dt><code>-m68hcs12</code></dt>
+<dt><code>-m68hcs12</code></dt>
 <dd>Generate output for a 68HCS12.</dd>
 <dt><code>-mauto-incdec</code></dt>
 <dd>Enable the use of 68HC12 pre and post auto-increment and auto-decrement addressing modes.</dd>
 <dt><code>-minmax</code></dt>
-<dd>
-</dd><dt><code>-nominmax</code></dt>
+<dt><code>-nominmax</code></dt>
 <dd>Enable the use of 68HC12 min and max instructions.</dd>
 <dt><code>-mlong-calls</code></dt>
-<dd>
-</dd><dt><code>-mno-long-calls</code></dt>
+<dt><code>-mno-long-calls</code></dt>
 <dd>Treat all calls as being far away (near). If calls are assumed to be far away, the compiler will use the <tt>&quot;call&quot;</tt> instruction to call a function and the <tt>&quot;rtc&quot;</tt> instruction for returning.</dd>
 <dt><code>-mshort</code></dt>
 <dd>Consider type <tt>&quot;int&quot;</tt> to be 16 bits wide, like <tt>&quot;short int&quot;</tt>.</dd>
@@ -4229,40 +3901,31 @@ description: "gcc – GNU project C and C++ compiler"
 <p> These are the <code>-m</code> options defined for the Motorola M*Core processors.</p>
 <dl>
 <dt><code>-mhardlit</code></dt>
-<dd>
-</dd><dt><code>-mno-hardlit</code></dt>
+<dt><code>-mno-hardlit</code></dt>
 <dd>Inline constants into the code stream if it can be done in two instructions or less.</dd>
 <dt><code>-mdiv</code></dt>
-<dd>
-</dd><dt><code>-mno-div</code></dt>
+<dt><code>-mno-div</code></dt>
 <dd>Use the divide instruction. (Enabled by default).</dd>
 <dt><code>-mrelax-immediate</code></dt>
-<dd>
-</dd><dt><code>-mno-relax-immediate</code></dt>
+<dt><code>-mno-relax-immediate</code></dt>
 <dd>Allow arbitrary sized immediates in bit operations.</dd>
 <dt><code>-mwide-bitfields</code></dt>
-<dd>
-</dd><dt><code>-mno-wide-bitfields</code></dt>
+<dt><code>-mno-wide-bitfields</code></dt>
 <dd>Always treat bit-fields as int-sized.</dd>
 <dt><code>-m4byte-functions</code></dt>
-<dd>
-</dd><dt><code>-mno-4byte-functions</code></dt>
+<dt><code>-mno-4byte-functions</code></dt>
 <dd>Force all functions to be aligned to a four byte boundary.</dd>
 <dt><code>-mcallgraph-data</code></dt>
-<dd>
-</dd><dt><code>-mno-callgraph-data</code></dt>
+<dt><code>-mno-callgraph-data</code></dt>
 <dd>Emit callgraph information.</dd>
 <dt><code>-mslow-bytes</code></dt>
-<dd>
-</dd><dt><code>-mno-slow-bytes</code></dt>
+<dt><code>-mno-slow-bytes</code></dt>
 <dd>Prefer word access when reading byte quantities.</dd>
 <dt><code>-mlittle-endian</code></dt>
-<dd>
-</dd><dt><code>-mbig-endian</code></dt>
+<dt><code>-mbig-endian</code></dt>
 <dd>Generate code for a little endian target.</dd>
 <dt><code>-m210</code></dt>
-<dd>
-</dd><dt><code>-m340</code></dt>
+<dt><code>-m340</code></dt>
 <dd>Generate code for the 210 processor.</dd>
 <dt><code>-mno-lsim</code></dt>
 <dd>Assume that run-time support has been provided and so omit the simulator library (<i>libsim.a)</i> from the linker command line.</dd>
@@ -4302,50 +3965,40 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mips64r2</code></dt>
 <dd>Equivalent to <code>-march=mips64r2</code>.</dd>
 <dt><code>-mips16</code></dt>
-<dd>
-</dd><dt><code>-mno-mips16</code></dt>
+<dt><code>-mno-mips16</code></dt>
 <dd>Generate (do not generate) MIPS16 code. If GCC is targetting a MIPS32 or MIPS64 architecture, it will make use of the MIPS16e ASE. </dd>
 <p> MIPS16 code generation can also be controlled on a per-function basis by means of <tt>&quot;mips16&quot;</tt> and <tt>&quot;nomips16&quot;</tt> attributes.</p>
 <dt><code>-mflip-mips16</code></dt>
 <dd>Generate MIPS16 code on alternating functions. This option is provided for regression testing of mixed MIPS16/non-MIPS16 code generation, and is not intended for ordinary use in compiling user code.</dd>
 <dt><code>-minterlink-mips16</code></dt>
-<dd>
-</dd><dt><code>-mno-interlink-mips16</code></dt>
+<dt><code>-mno-interlink-mips16</code></dt>
 <dd>Require (do not require) that non-MIPS16 code be link-compatible with MIPS16 code. </dd>
 <p> For example, non-MIPS16 code cannot jump directly to MIPS16 code; it must either use a call or an indirect jump. <code>-minterlink-mips16</code> therefore disables direct jumps unless GCC knows that the target of the jump is not MIPS16.</p>
 <dt><code>-mabi=32</code></dt>
-<dd>
-</dd><dt><code>-mabi=o64</code></dt>
-<dd>
-</dd><dt><code>-mabi=n32</code></dt>
-<dd>
-</dd><dt><code>-mabi=64</code></dt>
-<dd>
-</dd><dt><code>-mabi=eabi</code></dt>
+<dt><code>-mabi=o64</code></dt>
+<dt><code>-mabi=n32</code></dt>
+<dt><code>-mabi=64</code></dt>
+<dt><code>-mabi=eabi</code></dt>
 <dd>Generate code for the given ABI. </dd>
 <p> Note that the EABI has a 32-bit and a 64-bit variant. GCC normally generates 64-bit code when you select a 64-bit architecture, but you can use <code>-mgp32</code> to get 32-bit code instead. </p>
 <p> For information about the O64 ABI, see &lt;<code><a rel="nofollow" href="http://gcc.gnu.org/projects/mipso64-abi.html">http://gcc.gnu.org/projects/mipso64-abi.html</a></code>&gt;. </p>
 <p> GCC supports a variant of the o32 ABI in which floating-point registers are 64 rather than 32 bits wide. You can select this combination with <code>-mabi=32</code> <code>-mfp64</code>. This ABI relies on the <code>mthc1</code> and <code>mfhc1</code> instructions and is therefore only supported for MIPS32R2 processors. </p>
 <p> The register assignments for arguments and return values remain the same, but each scalar value is passed in a single 64-bit register rather than a pair of 32-bit registers. For example, scalar floating-point values are returned in $f0 only, not a $f0/$f1 pair. The set of call-saved registers also remains the same, but all 64 bits are saved.</p>
 <dt><code>-mabicalls</code></dt>
-<dd>
-</dd><dt><code>-mno-abicalls</code></dt>
+<dt><code>-mno-abicalls</code></dt>
 <dd>Generate (do not generate) code that is suitable for SVR4-style dynamic objects. <code>-mabicalls</code> is the default for SVR4-based systems.</dd>
 <dt><code>-mshared</code></dt>
-<dd>
-</dd><dt><code>-mno-shared</code></dt>
+<dt><code>-mno-shared</code></dt>
 <dd>Generate (do not generate) code that is fully position-independent, and that can therefore be linked into shared libraries. This option only affects <code>-mabicalls</code>. </dd>
 <p> All <code>-mabicalls</code> code has traditionally been position-independent, regardless of options like <code>-fPIC</code> and <code>-fpic</code>. However, as an extension, the GNU toolchain allows executables to use absolute accesses for locally-binding symbols. It can also use shorter GP initialization sequences and generate direct calls to locally-defined functions. This mode is selected by <code>-mno-shared</code>. </p>
 <p> <code>-mno-shared</code> depends on binutils 2.16 or higher and generates objects that can only be linked by the GNU linker. However, the option does not affect the ABI of the final executable; it only affects the ABI of relocatable objects. Using <code>-mno-shared</code> will generally make executables both smaller and quicker. </p>
 <p> <code>-mshared</code> is the default.</p>
 <dt><code>-mplt</code></dt>
-<dd>
-</dd><dt><code>-mno-plt</code></dt>
+<dt><code>-mno-plt</code></dt>
 <dd>Assume (do not assume) that the static and dynamic linkers support PLTs and copy relocations. This option only affects <code>-mno-shared -mabicalls</code>. For the n64 ABI, this option has no effect without <code>-msym32</code>. </dd>
-<p> You can make <code>-mplt</code> the default by configuring GCC with <code>&#8211;with-mips-plt</code>. The default is <code>-mno-plt</code> otherwise.</p>
+<p> You can make <code>-mplt</code> the default by configuring GCC with <code>--with-mips-plt</code>. The default is <code>-mno-plt</code> otherwise.</p>
 <dt><code>-mxgot</code></dt>
-<dd>
-</dd><dt><code>-mno-xgot</code></dt>
+<dt><code>-mno-xgot</code></dt>
 <dd>Lift (do not lift) the usual restrictions on the size of the global offset table. </dd>
 <p> GCC normally uses a single instruction to load values from the GOT. While this is relatively efficient, it will only work if the GOT is smaller than about 64k. Anything larger will cause the linker to report an error such as: </p>
 <pre> relocation truncated to fit: R_MIPS_GOT16 foobar</pre>
@@ -4369,40 +4022,32 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mdouble-float</code></dt>
 <dd>Assume that the floating-point coprocessor supports double-precision operations. This is the default.</dd>
 <dt><code>-mllsc</code></dt>
-<dd>
-</dd><dt><code>-mno-llsc</code></dt>
+<dt><code>-mno-llsc</code></dt>
 <dd>Use (do not use) <code>ll</code>, <code>sc</code>, and <code>sync</code> instructions to implement atomic memory built-in functions. When neither option is specified, GCC will use the instructions if the target architecture supports them. </dd>
-<p> <code>-mllsc</code> is useful if the runtime environment can emulate the instructions and <code>-mno-llsc</code> can be useful when compiling for nonstandard ISAs. You can make either option the default by configuring GCC with <code>&#8211;with-llsc</code> and <code>&#8211;without-llsc</code> respectively. <code>&#8211;with-llsc</code> is the default for some configurations; see the installation documentation for details.</p>
+<p> <code>-mllsc</code> is useful if the runtime environment can emulate the instructions and <code>-mno-llsc</code> can be useful when compiling for nonstandard ISAs. You can make either option the default by configuring GCC with <code>--with-llsc</code> and <code>--without-llsc</code> respectively. <code>--with-llsc</code> is the default for some configurations; see the installation documentation for details.</p>
 <dt><code>-mdsp</code></dt>
-<dd>
-</dd><dt><code>-mno-dsp</code></dt>
+<dt><code>-mno-dsp</code></dt>
 <dd>Use (do not use) revision 1 of the MIPS DSP ASE.<br/>
-&nbsp;<wbr>&nbsp;<wbr>This option defines the preprocessor macro <code>__mips_dsp</code>. It also defines <code>__mips_dsp_rev</code> to 1.</dd>
+&nbsp;&nbsp;This option defines the preprocessor macro <code>__mips_dsp</code>. It also defines <code>__mips_dsp_rev</code> to 1.</dd>
 <dt><code>-mdspr2</code></dt>
-<dd>
-</dd><dt><code>-mno-dspr2</code></dt>
+<dt><code>-mno-dspr2</code></dt>
 <dd>Use (do not use) revision 2 of the MIPS DSP ASE.<br/>
-&nbsp;<wbr>&nbsp;<wbr>This option defines the preprocessor macros <code>__mips_dsp</code> and <code>__mips_dspr2</code>. It also defines <code>__mips_dsp_rev</code> to 2.</dd>
+&nbsp;&nbsp;This option defines the preprocessor macros <code>__mips_dsp</code> and <code>__mips_dspr2</code>. It also defines <code>__mips_dsp_rev</code> to 2.</dd>
 <dt><code>-msmartmips</code></dt>
-<dd>
-</dd><dt><code>-mno-smartmips</code></dt>
+<dt><code>-mno-smartmips</code></dt>
 <dd>Use (do not use) the MIPS SmartMIPS ASE.</dd>
 <dt><code>-mpaired-single</code></dt>
-<dd>
-</dd><dt><code>-mno-paired-single</code></dt>
+<dt><code>-mno-paired-single</code></dt>
 <dd>Use (do not use) paired-single floating-point instructions.<br/>
-&nbsp;<wbr>&nbsp;<wbr>This option requires hardware floating-point support to be enabled.</dd>
+&nbsp;&nbsp;This option requires hardware floating-point support to be enabled.</dd>
 <dt><code>-mdmx</code></dt>
-<dd>
-</dd><dt><code>-mno-mdmx</code></dt>
+<dt><code>-mno-mdmx</code></dt>
 <dd>Use (do not use) MIPS Digital Media Extension instructions. This option can only be used when generating 64-bit code and requires hardware floating-point support to be enabled.</dd>
 <dt><code>-mips3d</code></dt>
-<dd>
-</dd><dt><code>-mno-mips3d</code></dt>
+<dt><code>-mno-mips3d</code></dt>
 <dd>Use (do not use) the MIPS-3D ASE. The option <code>-mips3d</code> implies <code>-mpaired-single</code>.</dd>
 <dt><code>-mmt</code></dt>
-<dd>
-</dd><dt><code>-mno-mt</code></dt>
+<dt><code>-mno-mt</code></dt>
 <dd>Use (do not use) MT Multithreading instructions.</dd>
 <dt><code>-mlong64</code></dt>
 <dd>Force <tt>&quot;long&quot;</tt> types to be 64 bits wide. See <code>-mlong32</code> for an explanation of the default and the way that the pointer size is determined.</dd>
@@ -4410,42 +4055,35 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Force <tt>&quot;long&quot;</tt>, <tt>&quot;int&quot;</tt>, and pointer types to be 32 bits wide. </dd>
 <p> The default size of <tt>&quot;int&quot;</tt>s, <tt>&quot;long&quot;</tt>s and pointers depends on the ABI. All the supported ABIs use 32-bit <tt>&quot;int&quot;</tt>s. The n64 ABI uses 64-bit <tt>&quot;long&quot;</tt>s, as does the 64-bit EABI; the others use 32-bit <tt>&quot;long&quot;</tt>s. Pointers are the same size as <tt>&quot;long&quot;</tt>s, or the same size as integer registers, whichever is smaller.</p>
 <dt><code>-msym32</code></dt>
-<dd>
-</dd><dt><code>-mno-sym32</code></dt>
+<dt><code>-mno-sym32</code></dt>
 <dd>Assume (do not assume) that all symbols have 32-bit values, regardless of the selected ABI. This option is useful in combination with <code>-mabi=64</code> and <code>-mno-abicalls</code> because it allows GCC to generate shorter and faster references to symbolic addresses.</dd>
 <dt><code>-G</code> <i>num</i></dt>
 <dd>Put definitions of externally-visible data in a small data section if that data is no bigger than <i>num</i> bytes. GCC can then access the data more efficiently; see <code>-mgpopt</code> for details. </dd>
 <p> The default <code>-G</code> option depends on the configuration.</p>
 <dt><code>-mlocal-sdata</code></dt>
-<dd>
-</dd><dt><code>-mno-local-sdata</code></dt>
+<dt><code>-mno-local-sdata</code></dt>
 <dd>Extend (do not extend) the <code>-G</code> behavior to local data too, such as to static variables in C. <code>-mlocal-sdata</code> is the default for all configurations. </dd>
 <p> If the linker complains that an application is using too much small data, you might want to try rebuilding the less performance-critical parts with <code>-mno-local-sdata</code>. You might also want to build large libraries with <code>-mno-local-sdata</code>, so that the libraries leave more room for the main program.</p>
 <dt><code>-mextern-sdata</code></dt>
-<dd>
-</dd><dt><code>-mno-extern-sdata</code></dt>
+<dt><code>-mno-extern-sdata</code></dt>
 <dd>Assume (do not assume) that externally-defined data will be in a small data section if that data is within the <code>-G</code> limit. <code>-mextern-sdata</code> is the default for all configurations. </dd>
 <p> If you compile a module <i>Mod</i> with <code>-mextern-sdata</code> <code>-G</code> <i>num</i> <code>-mgpopt</code>, and <i>Mod</i> references a variable <i>Var</i> that is no bigger than <i>num</i> bytes, you must make sure that <i>Var</i> is placed in a small data section. If <i>Var</i> is defined by another module, you must either compile that module with a high-enough <code>-G</code> setting or attach a <tt>&quot;section&quot;</tt> attribute to <i>Var</i>&#8216;s definition. If <i>Var</i> is common, you must link the application with a high-enough <code>-G</code> setting. </p>
 <p> The easiest way of satisfying these restrictions is to compile and link every module with the same <code>-G</code> option. However, you may wish to build a library that supports several different small data limits. You can do this by compiling the library with the highest supported <code>-G</code> setting and additionally using <code>-mno-extern-sdata</code> to stop the library from making assumptions about externally-defined data.</p>
 <dt><code>-mgpopt</code></dt>
-<dd>
-</dd><dt><code>-mno-gpopt</code></dt>
+<dt><code>-mno-gpopt</code></dt>
 <dd>Use (do not use) GP-relative accesses for symbols that are known to be in a small data section; see <code>-G</code>, <code>-mlocal-sdata</code> and <code>-mextern-sdata</code>. <code>-mgpopt</code> is the default for all configurations. </dd>
 <p> <code>-mno-gpopt</code> is useful for cases where the <tt>$gp</tt> register might not hold the value of <tt>&quot;_gp&quot;</tt>. For example, if the code is part of a library that might be used in a boot monitor, programs that call boot monitor routines will pass an unknown value in <tt>$gp</tt>. (In such situations, the boot monitor itself would usually be compiled with <code>-G0</code>.) </p>
 <p> <code>-mno-gpopt</code> implies <code>-mno-local-sdata</code> and <code>-mno-extern-sdata</code>.</p>
 <dt><code>-membedded-data</code></dt>
-<dd>
-</dd><dt><code>-mno-embedded-data</code></dt>
+<dt><code>-mno-embedded-data</code></dt>
 <dd>Allocate variables to the read-only data section first if possible, then next in the small data section if possible, otherwise in data. This gives slightly slower code than the default, but reduces the amount of RAM required when executing, and thus may be preferred for some embedded systems.</dd>
 <dt><code>-muninit-const-in-rodata</code></dt>
-<dd>
-</dd><dt><code>-mno-uninit-const-in-rodata</code></dt>
+<dt><code>-mno-uninit-const-in-rodata</code></dt>
 <dd>Put uninitialized <tt>&quot;const&quot;</tt> variables in the read-only data section. This option is only meaningful in conjunction with <code>-membedded-data</code>.</dd>
 <dt><code>-mcode-readable=</code><i>setting</i></dt>
 <dd>Specify whether GCC may generate code that reads from executable sections. There are three possible settings:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-mcode-readable=yes</code></dt>
 <dd>Instructions may freely access executable sections. This is the default setting.</dd>
 <dt><code>-mcode-readable=pcrel</code></dt>
@@ -4454,53 +4092,43 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Instructions must not access executable sections. This option can be useful on targets that are configured to have a dual instruction/data SRAM interface but that (unlike the M4K) do not automatically redirect PC-relative loads to the instruction RAM.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-msplit-addresses</code></dt>
-<dd>
-</dd><dt><code>-mno-split-addresses</code></dt>
+<dt><code>-mno-split-addresses</code></dt>
 <dd>Enable (disable) use of the <tt>&quot;%hi()&quot;</tt> and <tt>&quot;%lo()&quot;</tt> assembler relocation operators. This option has been superseded by <code>-mexplicit-relocs</code> but is retained for backwards compatibility.</dd>
 <dt><code>-mexplicit-relocs</code></dt>
-<dd>
-</dd><dt><code>-mno-explicit-relocs</code></dt>
+<dt><code>-mno-explicit-relocs</code></dt>
 <dd>Use (do not use) assembler relocation operators when dealing with symbolic addresses. The alternative, selected by <code>-mno-explicit-relocs</code>, is to use assembler macros instead. </dd>
 <p> <code>-mexplicit-relocs</code> is the default if GCC was configured to use an assembler that supports relocation operators.</p>
 <dt><code>-mcheck-zero-division</code></dt>
-<dd>
-</dd><dt><code>-mno-check-zero-division</code></dt>
+<dt><code>-mno-check-zero-division</code></dt>
 <dd>Trap (do not trap) on integer division by zero. </dd>
 <p> The default is <code>-mcheck-zero-division</code>.</p>
 <dt><code>-mdivide-traps</code></dt>
-<dd>
-</dd><dt><code>-mdivide-breaks</code></dt>
+<dt><code>-mdivide-breaks</code></dt>
 <dd>MIPS systems check for division by zero by generating either a conditional trap or a break instruction. Using traps results in smaller code, but is only supported on MIPS II and later. Also, some versions of the Linux kernel have a bug that prevents trap from generating the proper signal (<tt>&quot;SIGFPE&quot;</tt>). Use <code>-mdivide-traps</code> to allow conditional traps on architectures that support them and <code>-mdivide-breaks</code> to force the use of breaks. </dd>
-<p> The default is usually <code>-mdivide-traps</code>, but this can be overridden at configure time using <code>&#8211;with-divide=breaks</code>. Divide-by-zero checks can be completely disabled using <code>-mno-check-zero-division</code>.</p>
+<p> The default is usually <code>-mdivide-traps</code>, but this can be overridden at configure time using <code>--with-divide=breaks</code>. Divide-by-zero checks can be completely disabled using <code>-mno-check-zero-division</code>.</p>
 <dt><code>-mmemcpy</code></dt>
-<dd>
-</dd><dt><code>-mno-memcpy</code></dt>
+<dt><code>-mno-memcpy</code></dt>
 <dd>Force (do not force) the use of <tt>&quot;memcpy()&quot;</tt> for non-trivial block moves. The default is <code>-mno-memcpy</code>, which allows GCC to inline most constant-sized copies.</dd>
 <dt><code>-mlong-calls</code></dt>
-<dd>
-</dd><dt><code>-mno-long-calls</code></dt>
+<dt><code>-mno-long-calls</code></dt>
 <dd>Disable (do not disable) use of the <tt>&quot;jal&quot;</tt> instruction. Calling functions using <tt>&quot;jal&quot;</tt> is more efficient but requires the caller and callee to be in the same 256 megabyte segment. </dd>
 <p> This option has no effect on abicalls code. The default is <code>-mno-long-calls</code>.</p>
 <dt><code>-mmad</code></dt>
-<dd>
-</dd><dt><code>-mno-mad</code></dt>
+<dt><code>-mno-mad</code></dt>
 <dd>Enable (disable) use of the <tt>&quot;mad&quot;</tt>, <tt>&quot;madu&quot;</tt> and <tt>&quot;mul&quot;</tt> instructions, as provided by the R4650 ISA.</dd>
 <dt><code>-mfused-madd</code></dt>
-<dd>
-</dd><dt><code>-mno-fused-madd</code></dt>
+<dt><code>-mno-fused-madd</code></dt>
 <dd>Enable (disable) use of the floating point multiply-accumulate instructions, when they are available. The default is <code>-mfused-madd</code>. </dd>
 <p> When multiply-accumulate instructions are used, the intermediate product is calculated to infinite precision and is not subject to the FCSR Flush to Zero bit. This may be undesirable in some circumstances.</p>
 <dt><code>-nocpp</code></dt>
 <dd>Tell the MIPS assembler to not run its preprocessor over user assembler files (with a <code>.s</code> suffix) when assembling them.</dd>
 <dt><code>-mfix-r4000</code></dt>
-<dd>
-</dd><dt><code>-mno-fix-r4000</code></dt>
+<dt><code>-mno-fix-r4000</code></dt>
 <dd>Work around certain R4000 CPU errata:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>A double-word or a variable shift may give an incorrect result if executed immediately after starting an integer division.</dd>
 <dt>&#8211;</dt>
@@ -4509,38 +4137,32 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>An integer division may give an incorrect result if started in a delay slot of a taken branch or a jump.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-mfix-r4400</code></dt>
-<dd>
-</dd><dt><code>-mno-fix-r4400</code></dt>
+<dt><code>-mno-fix-r4400</code></dt>
 <dd>Work around certain R4400 CPU errata:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>A double-word or a variable shift may give an incorrect result if executed immediately after starting an integer division.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-mfix-r10000</code></dt>
-<dd>
-</dd><dt><code>-mno-fix-r10000</code></dt>
+<dt><code>-mno-fix-r10000</code></dt>
 <dd>Work around certain R10000 errata:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd><tt>&quot;ll&quot;</tt>/<tt>&quot;sc&quot;</tt> sequences may not behave atomically on revisions prior to 3.0. They may deadlock on revisions 2.6 and earlier.</dd></dl>
 </dl>
 <dl>
 <dd>This option can only be used if the target architecture supports branch-likely instructions. <code>-mfix-r10000</code> is the default when <code>-march=r10000</code> is used; <code>-mno-fix-r10000</code> is the default otherwise.</dd></dl>
 <dt><code>-mfix-vr4120</code></dt>
-<dd>
-</dd><dt><code>-mno-fix-vr4120</code></dt>
+<dt><code>-mno-fix-vr4120</code></dt>
 <dd>Work around certain VR4120 errata:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd><tt>&quot;dmultu&quot;</tt> does not always produce the correct result.</dd>
 <dt>&#8211;</dt>
@@ -4552,8 +4174,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mfix-vr4130</code></dt>
 <dd>Work around the VR4130 <tt>&quot;mflo&quot;</tt>/<tt>&quot;mfhi&quot;</tt> errata. The workarounds are implemented by the assembler rather than by GCC, although GCC will avoid using <tt>&quot;mflo&quot;</tt> and <tt>&quot;mfhi&quot;</tt> if the VR4130 <tt>&quot;macc&quot;</tt>, <tt>&quot;macchi&quot;</tt>, <tt>&quot;dmacc&quot;</tt> and <tt>&quot;dmacchi&quot;</tt> instructions are available instead.</dd>
 <dt><code>-mfix-sb1</code></dt>
-<dd>
-</dd><dt><code>-mno-fix-sb1</code></dt>
+<dt><code>-mno-fix-sb1</code></dt>
 <dd>Work around certain SB-1 CPU core errata. (This flag currently works around the SB-1 revision 2 &#8220;F1&#8221; and &#8220;F2&#8221; floating point errata.)</dd>
 <dt><code>-mr10k-cache-barrier=</code><i>setting</i></dt>
 <dd>Specify whether GCC should insert cache barriers to avoid the side-effects of speculation on R10K processors. </dd>
@@ -4561,8 +4182,7 @@ description: "gcc – GNU project C and C++ compiler"
 <p> This problem only affects kernel stores and, depending on the system, kernel loads. As an example, a speculatively-executed store may load the target memory into cache and mark the cache line as dirty, even if the store itself is later aborted. If a DMA operation writes to the same area of memory before the &#8220;dirty&#8221; line is flushed, the cached data will overwrite the DMA-ed data. See the R10K processor manual for a full description, including other potential problems. </p>
 <p> One workaround is to insert cache barrier instructions before every memory access that might be speculatively executed and that might have side effects even if aborted. <code>-mr10k-cache-barrier=</code><i>setting</i> controls GCC&#8216;s implementation of this workaround. It assumes that aborted accesses to any byte in the following regions will not have side effects:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>the memory occupied by the current function&#8217;s stack frame;</dd>
 <dt>2.</dt>
@@ -4585,67 +4205,54 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Disable the insertion of cache barriers. This is the default setting.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-mflush-func=</code><i>func</i></dt>
-<dd>
-</dd><dt><code>-mno-flush-func</code></dt>
+<dt><code>-mno-flush-func</code></dt>
 <dd>Specifies the function to call to flush the I and D caches, or to not call any such function. If called, the function must take the same arguments as the common <tt>&quot;_flush_func()&quot;</tt>, that is, the address of the memory range for which the cache is being flushed, the size of the memory range, and the number 3 (to flush both caches). The default depends on the target GCC was configured for, but commonly is either <code>_flush_func</code> or <code>__cpu_flush</code>.</dd>
 <dt><code>mbranch-cost=</code><i>num</i></dt>
 <dd>Set the cost of branches to roughly <i>num</i> &#8220;simple&#8221; instructions. This cost is only a heuristic and is not guaranteed to produce consistent results across releases. A zero cost redundantly selects the default, which is based on the <code>-mtune</code> setting.</dd>
 <dt><code>-mbranch-likely</code></dt>
-<dd>
-</dd><dt><code>-mno-branch-likely</code></dt>
+<dt><code>-mno-branch-likely</code></dt>
 <dd>Enable or disable use of Branch Likely instructions, regardless of the default for the selected architecture. By default, Branch Likely instructions may be generated if they are supported by the selected architecture. An exception is for the MIPS32 and MIPS64 architectures and processors which implement those architectures; for those, Branch Likely instructions will not be generated by default because the MIPS32 and MIPS64 architectures specifically deprecate their use.</dd>
 <dt><code>-mfp-exceptions</code></dt>
-<dd>
-</dd><dt><code>-mno-fp-exceptions</code></dt>
+<dt><code>-mno-fp-exceptions</code></dt>
 <dd>Specifies whether FP exceptions are enabled. This affects how we schedule FP instructions for some processors. The default is that FP exceptions are enabled. </dd>
 <p> For instance, on the SB-1, if FP exceptions are disabled, and we are emitting 64-bit code, then we can use both FP pipes. Otherwise, we can only use one FP pipe.</p>
 <dt><code>-mvr4130-align</code></dt>
-<dd>
-</dd><dt><code>-mno-vr4130-align</code></dt>
+<dt><code>-mno-vr4130-align</code></dt>
 <dd>The VR4130 pipeline is two-way superscalar, but can only issue two instructions together if the first one is 8-byte aligned. When this option is enabled, GCC will align pairs of instructions that it thinks should execute in parallel. </dd>
 <p> This option only has an effect when optimizing for the VR4130. It normally makes code faster, but at the expense of making it bigger. It is enabled by default at optimization level <code>-O3</code>.</dl>
 <p> <i></i><i>MMIX</i><i> Options</i> </p>
 <p> These options are defined for the MMIX:</p>
 <dl>
 <dt><code>-mlibfuncs</code></dt>
-<dd>
-</dd><dt><code>-mno-libfuncs</code></dt>
+<dt><code>-mno-libfuncs</code></dt>
 <dd>Specify that intrinsic library functions are being compiled, passing all values in registers, no matter the size.</dd>
 <dt><code>-mepsilon</code></dt>
-<dd>
-</dd><dt><code>-mno-epsilon</code></dt>
+<dt><code>-mno-epsilon</code></dt>
 <dd>Generate floating-point comparison instructions that compare with respect to the <tt>&quot;rE&quot;</tt> epsilon register.</dd>
 <dt><code>-mabi=mmixware</code></dt>
-<dd>
-</dd><dt><code>-mabi=gnu</code></dt>
+<dt><code>-mabi=gnu</code></dt>
 <dd>Generate code that passes function parameters and return values that (in the called function) are seen as registers <tt>$0</tt> and up, as opposed to the GNU ABI which uses global registers <tt>$231</tt> and up.</dd>
 <dt><code>-mzero-extend</code></dt>
-<dd>
-</dd><dt><code>-mno-zero-extend</code></dt>
+<dt><code>-mno-zero-extend</code></dt>
 <dd>When reading data from memory in sizes shorter than 64 bits, use (do not use) zero-extending load instructions by default, rather than sign-extending ones.</dd>
 <dt><code>-mknuthdiv</code></dt>
-<dd>
-</dd><dt><code>-mno-knuthdiv</code></dt>
+<dt><code>-mno-knuthdiv</code></dt>
 <dd>Make the result of a division yielding a remainder have the same sign as the divisor. With the default, <code>-mno-knuthdiv</code>, the sign of the remainder follows the sign of the dividend. Both methods are arithmetically valid, the latter being almost exclusively used.</dd>
 <dt><code>-mtoplevel-symbols</code></dt>
-<dd>
-</dd><dt><code>-mno-toplevel-symbols</code></dt>
+<dt><code>-mno-toplevel-symbols</code></dt>
 <dd>Prepend (do not prepend) a <code>:</code> to all global symbols, so the assembly code can be used with the <tt>&quot;PREFIX&quot;</tt> assembly directive.</dd>
 <dt><code>-melf</code></dt>
 <dd>Generate an executable in the ELF format, rather than the default <code>mmo</code> format used by the <code>mmix</code> simulator.</dd>
 <dt><code>-mbranch-predict</code></dt>
-<dd>
-</dd><dt><code>-mno-branch-predict</code></dt>
+<dt><code>-mno-branch-predict</code></dt>
 <dd>Use (do not use) the probable-branch instructions, when static branch prediction indicates a probable branch.</dd>
 <dt><code>-mbase-addresses</code></dt>
-<dd>
-</dd><dt><code>-mno-base-addresses</code></dt>
+<dt><code>-mno-base-addresses</code></dt>
 <dd>Generate (do not generate) code that uses <i>base addresses</i>. Using a base address automatically generates a request (handled by the assembler and the linker) for a constant to be set up in a global register. The register is used for one or more base address requests within the range 0 to 255 from the value held in the register. The generally leads to short and fast code, but the number of different data items that can be addressed is limited. This means that a program that uses lots of static data may require <code>-mno-base-addresses</code>.</dd>
 <dt><code>-msingle-exit</code></dt>
-<dd>
-</dd><dt><code>-mno-single-exit</code></dt>
+<dt><code>-mno-single-exit</code></dt>
 <dd>Force (do not force) generated code to have a single exit point in each function.</dd></dl>
 <p> <i></i><i>MN10300</i><i> Options</i> </p>
 <p> These <code>-m</code> options are defined for Matsushita MN10300 architectures:</p>
@@ -4687,20 +4294,16 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mbcopy</code></dt>
 <dd>Do not use inline <tt>&quot;movmemhi&quot;</tt> patterns for copying memory.</dd>
 <dt><code>-mint16</code></dt>
-<dd>
-</dd><dt><code>-mno-int32</code></dt>
+<dt><code>-mno-int32</code></dt>
 <dd>Use 16-bit <tt>&quot;int&quot;</tt>. This is the default.</dd>
 <dt><code>-mint32</code></dt>
-<dd>
-</dd><dt><code>-mno-int16</code></dt>
+<dt><code>-mno-int16</code></dt>
 <dd>Use 32-bit <tt>&quot;int&quot;</tt>.</dd>
 <dt><code>-mfloat64</code></dt>
-<dd>
-</dd><dt><code>-mno-float32</code></dt>
+<dt><code>-mno-float32</code></dt>
 <dd>Use 64-bit <tt>&quot;float&quot;</tt>. This is the default.</dd>
 <dt><code>-mfloat32</code></dt>
-<dd>
-</dd><dt><code>-mno-float64</code></dt>
+<dt><code>-mno-float64</code></dt>
 <dd>Use 32-bit <tt>&quot;float&quot;</tt>.</dd>
 <dt><code>-mabshi</code></dt>
 <dd>Use <tt>&quot;abshi2&quot;</tt> pattern. This is the default.</dd>
@@ -4736,56 +4339,31 @@ description: "gcc – GNU project C and C++ compiler"
 <p> These <code>-m</code> options are defined for the IBM RS/6000 and PowerPC:</p>
 <dl>
 <dt><code>-mpower</code></dt>
-<dd>
-</dd><dt><code>-mno-power</code></dt>
-<dd>
-</dd><dt><code>-mpower2</code></dt>
-<dd>
-</dd><dt><code>-mno-power2</code></dt>
-<dd>
-</dd><dt><code>-mpowerpc</code></dt>
-<dd>
-</dd><dt><code>-mno-powerpc</code></dt>
-<dd>
-</dd><dt><code>-mpowerpc-gpopt</code></dt>
-<dd>
-</dd><dt><code>-mno-powerpc-gpopt</code></dt>
-<dd>
-</dd><dt><code>-mpowerpc-gfxopt</code></dt>
-<dd>
-</dd><dt><code>-mno-powerpc-gfxopt</code></dt>
-<dd>
-</dd><dt><code>-mpowerpc64</code></dt>
-<dd>
-</dd><dt><code>-mno-powerpc64</code></dt>
-<dd>
-</dd><dt><code>-mmfcrf</code></dt>
-<dd>
-</dd><dt><code>-mno-mfcrf</code></dt>
-<dd>
-</dd><dt><code>-mpopcntb</code></dt>
-<dd>
-</dd><dt><code>-mno-popcntb</code></dt>
-<dd>
-</dd><dt><code>-mpopcntd</code></dt>
-<dd>
-</dd><dt><code>-mno-popcntd</code></dt>
-<dd>
-</dd><dt><code>-mfprnd</code></dt>
-<dd>
-</dd><dt><code>-mno-fprnd</code></dt>
-<dd>
-</dd><dt><code>-mcmpb</code></dt>
-<dd>
-</dd><dt><code>-mno-cmpb</code></dt>
-<dd>
-</dd><dt><code>-mmfpgpr</code></dt>
-<dd>
-</dd><dt><code>-mno-mfpgpr</code></dt>
-<dd>
-</dd><dt><code>-mhard-dfp</code></dt>
-<dd>
-</dd><dt><code>-mno-hard-dfp</code></dt>
+<dt><code>-mno-power</code></dt>
+<dt><code>-mpower2</code></dt>
+<dt><code>-mno-power2</code></dt>
+<dt><code>-mpowerpc</code></dt>
+<dt><code>-mno-powerpc</code></dt>
+<dt><code>-mpowerpc-gpopt</code></dt>
+<dt><code>-mno-powerpc-gpopt</code></dt>
+<dt><code>-mpowerpc-gfxopt</code></dt>
+<dt><code>-mno-powerpc-gfxopt</code></dt>
+<dt><code>-mpowerpc64</code></dt>
+<dt><code>-mno-powerpc64</code></dt>
+<dt><code>-mmfcrf</code></dt>
+<dt><code>-mno-mfcrf</code></dt>
+<dt><code>-mpopcntb</code></dt>
+<dt><code>-mno-popcntb</code></dt>
+<dt><code>-mpopcntd</code></dt>
+<dt><code>-mno-popcntd</code></dt>
+<dt><code>-mfprnd</code></dt>
+<dt><code>-mno-fprnd</code></dt>
+<dt><code>-mcmpb</code></dt>
+<dt><code>-mno-cmpb</code></dt>
+<dt><code>-mmfpgpr</code></dt>
+<dt><code>-mno-mfpgpr</code></dt>
+<dt><code>-mhard-dfp</code></dt>
+<dt><code>-mno-hard-dfp</code></dt>
 <dd>GCC supports two related instruction set architectures for the RS/6000 and PowerPC. The <i></i><i>POWER</i><i></i> instruction set are those instructions supported by the <code>rios</code> chip set used in the original RS/6000 systems and the <i>PowerPC</i> instruction set is the architecture of the Freescale MPC5xx, MPC6xx, MPC8xx microprocessors, and the IBM 4xx, 6xx, and follow-on microprocessors. </dd>
 <p> Neither architecture is a subset of the other. However there is a large common subset of instructions supported by both. An MQ register is included in processors supporting the POWER architecture. </p>
 <p> You use these options to specify which instructions are available on the processor you are using. The default value of these options is determined when configuring GCC. Specifying the <code>-mcpu=</code><i>cpu_type</i> overrides the specification of these options. We recommend you use the <code>-mcpu=</code><i>cpu_type</i> option rather than the options listed above. </p>
@@ -4795,8 +4373,7 @@ description: "gcc – GNU project C and C++ compiler"
 <p> The <code>-mpowerpc64</code> option allows GCC to generate the additional 64-bit instructions that are found in the full PowerPC64 architecture and to treat GPRs as 64-bit, doubleword quantities. GCC defaults to <code>-mno-powerpc64</code>. </p>
 <p> If you specify both <code>-mno-power</code> and <code>-mno-powerpc</code>, GCC will use only the instructions in the common subset of both architectures plus some special AIX common-mode calls, and will not use the MQ register. Specifying both <code>-mpower</code> and <code>-mpowerpc</code> permits GCC to use any instruction from either architecture and to allow use of the MQ register; specify this for the Motorola MPC601.</p>
 <dt><code>-mnew-mnemonics</code></dt>
-<dd>
-</dd><dt><code>-mold-mnemonics</code></dt>
+<dt><code>-mold-mnemonics</code></dt>
 <dd>Select which mnemonics to use in the generated assembler code. With <code>-mnew-mnemonics</code>, GCC uses the assembler mnemonics defined for the PowerPC architecture. With <code>-mold-mnemonics</code> it uses the assembler mnemonics defined for the POWER architecture. Instructions defined in only one architecture have only one mnemonic; GCC uses that mnemonic irrespective of which of these options is specified. </dd>
 <p> GCC defaults to the mnemonics appropriate for the architecture in use. Specifying <code>-mcpu=</code><i>cpu_type</i> sometimes overrides the value of these option. Unless you are building a cross-compiler, you should normally not specify either <code>-mnew-mnemonics</code> or <code>-mold-mnemonics</code>, but should instead accept the default.</p>
 <dt><code>-mcpu=</code><i>cpu_type</i></dt>
@@ -4811,16 +4388,13 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mtune=</code><i>cpu_type</i></dt>
 <dd>Set the instruction scheduling parameters for machine type <i>cpu_type</i>, but do not set the architecture type, register usage, or choice of mnemonics, as <code>-mcpu=</code><i>cpu_type</i> would. The same values for <i>cpu_type</i> are used for <code>-mtune</code> as for <code>-mcpu</code>. If both are specified, the code generated will use the architecture, registers, and mnemonics set by <code>-mcpu</code>, but the scheduling parameters set by <code>-mtune</code>.</dd>
 <dt><code>-mswdiv</code></dt>
-<dd>
-</dd><dt><code>-mno-swdiv</code></dt>
+<dt><code>-mno-swdiv</code></dt>
 <dd>Generate code to compute division as reciprocal estimate and iterative refinement, creating opportunities for increased throughput. This feature requires: optional PowerPC Graphics instruction set for single precision and FRE instruction for double precision, assuming divides cannot generate user-visible traps, and the domain values not include Infinities, denormals or zero denominator.</dd>
 <dt><code>-maltivec</code></dt>
-<dd>
-</dd><dt><code>-mno-altivec</code></dt>
+<dt><code>-mno-altivec</code></dt>
 <dd>Generate code that uses (does not use) AltiVec instructions, and also enable the use of built-in functions that allow more direct access to the AltiVec instruction set. You may also need to set <code>-mabi=altivec</code> to adjust the current ABI with AltiVec ABI enhancements.</dd>
 <dt><code>-mvrsave</code></dt>
-<dd>
-</dd><dt><code>-mno-vrsave</code></dt>
+<dt><code>-mno-vrsave</code></dt>
 <dd>Generate VRSAVE instructions when generating AltiVec code.</dd>
 <dt><code>-mgen-cell-microcode</code></dt>
 <dd>Generate Cell microcode instructions</dd>
@@ -4831,70 +4405,56 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mbss-plt</code></dt>
 <dd>Generate code that uses a BSS .plt section that ld.so fills in, and requires .plt and .got sections that are both writable and executable. This is a PowerPC 32-bit SYSV ABI option.</dd>
 <dt><code>-misel</code></dt>
-<dd>
-</dd><dt><code>-mno-isel</code></dt>
+<dt><code>-mno-isel</code></dt>
 <dd>This switch enables or disables the generation of ISEL instructions.</dd>
 <dt><code>-misel=</code><i>yes/no</i></dt>
 <dd>This switch has been deprecated. Use <code>-misel</code> and <code>-mno-isel</code> instead.</dd>
 <dt><code>-mspe</code></dt>
-<dd>
-</dd><dt><code>-mno-spe</code></dt>
+<dt><code>-mno-spe</code></dt>
 <dd>This switch enables or disables the generation of SPE simd instructions.</dd>
 <dt><code>-mpaired</code></dt>
-<dd>
-</dd><dt><code>-mno-paired</code></dt>
+<dt><code>-mno-paired</code></dt>
 <dd>This switch enables or disables the generation of PAIRED simd instructions.</dd>
 <dt><code>-mspe=</code><i>yes/no</i></dt>
 <dd>This option has been deprecated. Use <code>-mspe</code> and <code>-mno-spe</code> instead.</dd>
 <dt><code>-mvsx</code></dt>
-<dd>
-</dd><dt><code>-mno-vsx</code></dt>
+<dt><code>-mno-vsx</code></dt>
 <dd>Generate code that uses (does not use) vector/scalar (VSX) instructions, and also enable the use of built-in functions that allow more direct access to the VSX instruction set.</dd>
 <dt><code>-mfloat-gprs=</code><i>yes/single/double/no</i></dt>
-<dd>
-</dd><dt><code>-mfloat-gprs</code></dt>
+<dt><code>-mfloat-gprs</code></dt>
 <dd>This switch enables or disables the generation of floating point operations on the general purpose registers for architectures that support it. </dd>
 <p> The argument <i>yes</i> or <i>single</i> enables the use of single-precision floating point operations. </p>
 <p> The argument <i>double</i> enables the use of single and double-precision floating point operations. </p>
 <p> The argument <i>no</i> disables floating point operations on the general purpose registers. </p>
 <p> This option is currently only available on the MPC854x.</p>
 <dt><code>-m32</code></dt>
-<dd>
-</dd><dt><code>-m64</code></dt>
+<dt><code>-m64</code></dt>
 <dd>Generate code for 32-bit or 64-bit environments of Darwin and SVR4 targets (including GNU/Linux). The 32-bit environment sets int, long and pointer to 32 bits and generates code that runs on any PowerPC variant. The 64-bit environment sets int to 32 bits and long and pointer to 64 bits, and generates code for PowerPC64, as for <code>-mpowerpc64</code>.</dd>
 <dt><code>-mfull-toc</code></dt>
-<dd>
-</dd><dt><code>-mno-fp-in-toc</code></dt>
-<dd>
-</dd><dt><code>-mno-sum-in-toc</code></dt>
-<dd>
-</dd><dt><code>-mminimal-toc</code></dt>
+<dt><code>-mno-fp-in-toc</code></dt>
+<dt><code>-mno-sum-in-toc</code></dt>
+<dt><code>-mminimal-toc</code></dt>
 <dd>Modify generation of the TOC (Table Of Contents), which is created for every executable file. The <code>-mfull-toc</code> option is selected by default. In that case, GCC will allocate at least one TOC entry for each unique non-automatic variable reference in your program. GCC will also place floating-point constants in the TOC. However, only 16,384 entries are available in the TOC. </dd>
 <p> If you receive a linker error message that saying you have overflowed the available TOC space, you can reduce the amount of TOC space used with the <code>-mno-fp-in-toc</code> and <code>-mno-sum-in-toc</code> options. <code>-mno-fp-in-toc</code> prevents GCC from putting floating-point constants in the TOC and <code>-mno-sum-in-toc</code> forces GCC to generate code to calculate the sum of an address and a constant at run-time instead of putting that sum into the TOC. You may specify one or both of these options. Each causes GCC to produce very slightly slower and larger code at the expense of conserving TOC space. </p>
 <p> If you still run out of space in the TOC even when you specify both of these options, specify <code>-mminimal-toc</code> instead. This option causes GCC to make only one TOC entry for every file. When you specify this option, GCC will produce code that is slower and larger but which uses extremely little TOC space. You may wish to use this option only on files that contain less frequently executed code.</p>
 <dt><code>-maix64</code></dt>
-<dd>
-</dd><dt><code>-maix32</code></dt>
+<dt><code>-maix32</code></dt>
 <dd>Enable 64-bit AIX ABI and calling convention: 64-bit pointers, 64-bit <tt>&quot;long&quot;</tt> type, and the infrastructure needed to support them. Specifying <code>-maix64</code> implies <code>-mpowerpc64</code> and <code>-mpowerpc</code>, while <code>-maix32</code> disables the 64-bit ABI and implies <code>-mno-powerpc64</code>. GCC defaults to <code>-maix32</code>.</dd>
 <dt><code>-mxl-compat</code></dt>
-<dd>
-</dd><dt><code>-mno-xl-compat</code></dt>
+<dt><code>-mno-xl-compat</code></dt>
 <dd>Produce code that conforms more closely to IBM XL compiler semantics when using AIX-compatible ABI. Pass floating-point arguments to prototyped functions beyond the register save area (RSA) on the stack in addition to argument FPRs. Do not assume that most significant double in 128-bit long double value is properly rounded when comparing values and converting to double. Use XL symbol names for long double support routines. </dd>
 <p> The AIX calling convention was extended but not initially documented to handle an obscure K&amp;R C case of calling a function that takes the address of its arguments with fewer arguments than declared. IBM XL compilers access floating point arguments which do not fit in the RSA from the stack when a subroutine is compiled without optimization. Because always storing floating-point arguments on the stack is inefficient and rarely needed, this option is not enabled by default and only is necessary when calling subroutines compiled by IBM XL compilers without optimization.</p>
 <dt><code>-mpe</code></dt>
 <dd>Support <i></i><i>IBM</i><i> </i><i>RS/6000</i><i> </i><i>SP</i><i></i> <i>Parallel Environment</i> (PE). Link an application written to use message passing with special startup code to enable the application to run. The system must have PE installed in the standard location (<i>/usr/lpp/ppe.poe/</i>), or the <i>specs</i> file must be overridden with the <code>-specs=</code> option to specify the appropriate directory location. The Parallel Environment does not support threads, so the <code>-mpe</code> option and the <code>-pthread</code> option are incompatible.</dd>
 <dt><code>-malign-natural</code></dt>
-<dd>
-</dd><dt><code>-malign-power</code></dt>
+<dt><code>-malign-power</code></dt>
 <dd>On AIX, 32-bit Darwin, and 64-bit PowerPC GNU/Linux, the option <code>-malign-natural</code> overrides the ABI-defined alignment of larger types, such as floating-point doubles, on their natural size-based boundary. The option <code>-malign-power</code> instructs GCC to follow the ABI-specified alignment rules. GCC defaults to the standard alignment defined in the ABI. </dd>
 <p> On 64-bit Darwin, natural alignment is the default, and <code>-malign-power</code> is not supported.</p>
 <dt><code>-msoft-float</code></dt>
-<dd>
-</dd><dt><code>-mhard-float</code></dt>
+<dt><code>-mhard-float</code></dt>
 <dd>Generate code that does not use (uses) the floating-point register set. Software floating point emulation is provided if you use the <code>-msoft-float</code> option, and pass the option to GCC when linking.</dd>
 <dt><code>-msingle-float</code></dt>
-<dd>
-</dd><dt><code>-mdouble-float</code></dt>
+<dt><code>-mdouble-float</code></dt>
 <dd>Generate code for single or double-precision floating point operations. <code>-mdouble-float</code> implies <code>-msingle-float</code>.</dd>
 <dt><code>-msimple-fpu</code></dt>
 <dd>Do not generate sqrt and div instructions for hardware floating point unit.</dd>
@@ -4903,61 +4463,47 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mxilinx-fpu</code></dt>
 <dd>Perform optimizations for floating point unit on Xilinx PPC 405/440.</dd>
 <dt><code>-mmultiple</code></dt>
-<dd>
-</dd><dt><code>-mno-multiple</code></dt>
+<dt><code>-mno-multiple</code></dt>
 <dd>Generate code that uses (does not use) the load multiple word instructions and the store multiple word instructions. These instructions are generated by default on POWER systems, and not generated on PowerPC systems. Do not use <code>-mmultiple</code> on little endian PowerPC systems, since those instructions do not work when the processor is in little endian mode. The exceptions are PPC740 and PPC750 which permit the instructions usage in little endian mode.</dd>
 <dt><code>-mstring</code></dt>
-<dd>
-</dd><dt><code>-mno-string</code></dt>
+<dt><code>-mno-string</code></dt>
 <dd>Generate code that uses (does not use) the load string instructions and the store string word instructions to save multiple registers and do small block moves. These instructions are generated by default on POWER systems, and not generated on PowerPC systems. Do not use <code>-mstring</code> on little endian PowerPC systems, since those instructions do not work when the processor is in little endian mode. The exceptions are PPC740 and PPC750 which permit the instructions usage in little endian mode.</dd>
 <dt><code>-mupdate</code></dt>
-<dd>
-</dd><dt><code>-mno-update</code></dt>
+<dt><code>-mno-update</code></dt>
 <dd>Generate code that uses (does not use) the load or store instructions that update the base register to the address of the calculated memory location. These instructions are generated by default. If you use <code>-mno-update</code>, there is a small window between the time that the stack pointer is updated and the address of the previous frame is stored, which means code that walks the stack frame across interrupts or signals may get corrupted data.</dd>
 <dt><code>-mavoid-indexed-addresses</code></dt>
-<dd>
-</dd><dt><code>-mno-avoid-indexed-addresses</code></dt>
+<dt><code>-mno-avoid-indexed-addresses</code></dt>
 <dd>Generate code that tries to avoid (not avoid) the use of indexed load or store instructions. These instructions can incur a performance penalty on Power6 processors in certain situations, such as when stepping through large arrays that cross a 16M boundary. This option is enabled by default when targetting Power6 and disabled otherwise.</dd>
 <dt><code>-mfused-madd</code></dt>
-<dd>
-</dd><dt><code>-mno-fused-madd</code></dt>
+<dt><code>-mno-fused-madd</code></dt>
 <dd>Generate code that uses (does not use) the floating point multiply and accumulate instructions. These instructions are generated by default if hardware floating is used.</dd>
 <dt><code>-mmulhw</code></dt>
-<dd>
-</dd><dt><code>-mno-mulhw</code></dt>
+<dt><code>-mno-mulhw</code></dt>
 <dd>Generate code that uses (does not use) the half-word multiply and multiply-accumulate instructions on the IBM 405, 440 and 464 processors. These instructions are generated by default when targetting those processors.</dd>
 <dt><code>-mdlmzb</code></dt>
-<dd>
-</dd><dt><code>-mno-dlmzb</code></dt>
+<dt><code>-mno-dlmzb</code></dt>
 <dd>Generate code that uses (does not use) the string-search <code>dlmzb</code> instruction on the IBM 405, 440 and 464 processors. This instruction is generated by default when targetting those processors.</dd>
 <dt><code>-mno-bit-align</code></dt>
-<dd>
-</dd><dt><code>-mbit-align</code></dt>
+<dt><code>-mbit-align</code></dt>
 <dd>On System V.4 and embedded PowerPC systems do not (do) force structures and unions that contain bit-fields to be aligned to the base type of the bit-field. </dd>
 <p> For example, by default a structure containing nothing but 8 <tt>&quot;unsigned&quot;</tt> bit-fields of length 1 would be aligned to a 4 byte boundary and have a size of 4 bytes. By using <code>-mno-bit-align</code>, the structure would be aligned to a 1 byte boundary and be one byte in size.</p>
 <dt><code>-mno-strict-align</code></dt>
-<dd>
-</dd><dt><code>-mstrict-align</code></dt>
+<dt><code>-mstrict-align</code></dt>
 <dd>On System V.4 and embedded PowerPC systems do not (do) assume that unaligned memory references will be handled by the system.</dd>
 <dt><code>-mrelocatable</code></dt>
-<dd>
-</dd><dt><code>-mno-relocatable</code></dt>
+<dt><code>-mno-relocatable</code></dt>
 <dd>On embedded PowerPC systems generate code that allows (does not allow) the program to be relocated to a different address at runtime. If you use <code>-mrelocatable</code> on any module, all objects linked together must be compiled with <code>-mrelocatable</code> or <code>-mrelocatable-lib</code>.</dd>
 <dt><code>-mrelocatable-lib</code></dt>
-<dd>
-</dd><dt><code>-mno-relocatable-lib</code></dt>
+<dt><code>-mno-relocatable-lib</code></dt>
 <dd>On embedded PowerPC systems generate code that allows (does not allow) the program to be relocated to a different address at runtime. Modules compiled with <code>-mrelocatable-lib</code> can be linked with either modules compiled without <code>-mrelocatable</code> and <code>-mrelocatable-lib</code> or with modules compiled with the <code>-mrelocatable</code> options.</dd>
 <dt><code>-mno-toc</code></dt>
-<dd>
-</dd><dt><code>-mtoc</code></dt>
+<dt><code>-mtoc</code></dt>
 <dd>On System V.4 and embedded PowerPC systems do not (do) assume that register 2 contains a pointer to a global area pointing to the addresses used in the program.</dd>
 <dt><code>-mlittle</code></dt>
-<dd>
-</dd><dt><code>-mlittle-endian</code></dt>
+<dt><code>-mlittle-endian</code></dt>
 <dd>On System V.4 and embedded PowerPC systems compile code for the processor in little endian mode. The <code>-mlittle-endian</code> option is the same as <code>-mlittle</code>.</dd>
 <dt><code>-mbig</code></dt>
-<dd>
-</dd><dt><code>-mbig-endian</code></dt>
+<dt><code>-mbig-endian</code></dt>
 <dd>On System V.4 and embedded PowerPC systems compile code for the processor in big endian mode. The <code>-mbig-endian</code> option is the same as <code>-mbig</code>.</dd>
 <dt><code>-mdynamic-no-pic</code></dt>
 <dd>On Darwin and Mac OS X systems, compile code so that it is not relocatable, but that its external references are relocatable. The resulting code is suitable for applications, but not shared libraries.</dd>
@@ -4996,8 +4542,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mabi=ieeelongdouble</code></dt>
 <dd>Change the current ABI to use IEEE extended precision long double. This is a PowerPC 32-bit Linux ABI option.</dd>
 <dt><code>-mprototype</code></dt>
-<dd>
-</dd><dt><code>-mno-prototype</code></dt>
+<dt><code>-mno-prototype</code></dt>
 <dd>On System V.4 and embedded PowerPC systems assume that all calls to variable argument functions are properly prototyped. Otherwise, the compiler must insert an instruction before every non prototyped call to set or clear bit 6 of the condition code register (<i></i><i>CR</i><i></i>) to indicate whether floating point values were passed in the floating point registers in case the function takes a variable arguments. With <code>-mprototype</code>, only calls to prototyped variable argument functions will set or clear the bit.</dd>
 <dt><code>-msim</code></dt>
 <dd>On embedded PowerPC systems, assume that the startup module is called <i>sim-crt0.o</i> and that the standard C libraries are <i>libsim.a</i> and <i>libc.a</i>. This is the default for <code>powerpc-*-eabisim</code> configurations.</dd>
@@ -5012,32 +4557,27 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-memb</code></dt>
 <dd>On embedded PowerPC systems, set the <i></i><i>PPC_EMB</i><i></i> bit in the ELF flags header to indicate that <code>eabi</code> extended relocations are used.</dd>
 <dt><code>-meabi</code></dt>
-<dd>
-</dd><dt><code>-mno-eabi</code></dt>
+<dt><code>-mno-eabi</code></dt>
 <dd>On System V.4 and embedded PowerPC systems do (do not) adhere to the Embedded Applications Binary Interface (eabi) which is a set of modifications to the System V.4 specifications. Selecting <code>-meabi</code> means that the stack is aligned to an 8 byte boundary, a function <tt>&quot;__eabi&quot;</tt> is called to from <tt>&quot;main&quot;</tt> to set up the eabi environment, and the <code>-msdata</code> option can use both <tt>&quot;r2&quot;</tt> and <tt>&quot;r13&quot;</tt> to point to two separate small data areas. Selecting <code>-mno-eabi</code> means that the stack is aligned to a 16 byte boundary, do not call an initialization function from <tt>&quot;main&quot;</tt>, and the <code>-msdata</code> option will only use <tt>&quot;r13&quot;</tt> to point to a single small data area. The <code>-meabi</code> option is on by default if you configured GCC using one of the <code>powerpc*-*-eabi*</code> options.</dd>
 <dt><code>-msdata=eabi</code></dt>
 <dd>On System V.4 and embedded PowerPC systems, put small initialized <tt>&quot;const&quot;</tt> global and static data in the <code>.sdata2</code> section, which is pointed to by register <tt>&quot;r2&quot;</tt>. Put small initialized non-<tt>&quot;const&quot;</tt> global and static data in the <code>.sdata</code> section, which is pointed to by register <tt>&quot;r13&quot;</tt>. Put small uninitialized global and static data in the <code>.sbss</code> section, which is adjacent to the <code>.sdata</code> section. The <code>-msdata=eabi</code> option is incompatible with the <code>-mrelocatable</code> option. The <code>-msdata=eabi</code> option also sets the <code>-memb</code> option.</dd>
 <dt><code>-msdata=sysv</code></dt>
 <dd>On System V.4 and embedded PowerPC systems, put small global and static data in the <code>.sdata</code> section, which is pointed to by register <tt>&quot;r13&quot;</tt>. Put small uninitialized global and static data in the <code>.sbss</code> section, which is adjacent to the <code>.sdata</code> section. The <code>-msdata=sysv</code> option is incompatible with the <code>-mrelocatable</code> option.</dd>
 <dt><code>-msdata=default</code></dt>
-<dd>
-</dd><dt><code>-msdata</code></dt>
+<dt><code>-msdata</code></dt>
 <dd>On System V.4 and embedded PowerPC systems, if <code>-meabi</code> is used, compile code the same as <code>-msdata=eabi</code>, otherwise compile code the same as <code>-msdata=sysv</code>.</dd>
 <dt><code>-msdata=data</code></dt>
 <dd>On System V.4 and embedded PowerPC systems, put small global data in the <code>.sdata</code> section. Put small uninitialized global data in the <code>.sbss</code> section. Do not use register <tt>&quot;r13&quot;</tt> to address small data however. This is the default behavior unless other <code>-msdata</code> options are used.</dd>
 <dt><code>-msdata=none</code></dt>
-<dd>
-</dd><dt><code>-mno-sdata</code></dt>
+<dt><code>-mno-sdata</code></dt>
 <dd>On embedded PowerPC systems, put all initialized global and static data in the <code>.data</code> section, and all uninitialized data in the <code>.bss</code> section.</dd>
 <dt><code>-G</code> <i>num</i></dt>
 <dd>On embedded PowerPC systems, put global and static items less than or equal to <i>num</i> bytes into the small data or bss sections instead of the normal data or bss section. By default, <i>num</i> is 8. The <code>-G</code> <i>num</i> switch is also passed to the linker. All modules should be compiled with the same <code>-G</code> <i>num</i> value.</dd>
 <dt><code>-mregnames</code></dt>
-<dd>
-</dd><dt><code>-mno-regnames</code></dt>
+<dt><code>-mno-regnames</code></dt>
 <dd>On System V.4 and embedded PowerPC systems do (do not) emit register names in the assembly language output using symbolic forms.</dd>
 <dt><code>-mlongcall</code></dt>
-<dd>
-</dd><dt><code>-mno-longcall</code></dt>
+<dt><code>-mno-longcall</code></dt>
 <dd>By default assume that all calls are far away so that a longer more expensive calling sequence is required. This is required for calls further than 32 megabytes (33,554,432 bytes) from the current location. A short call will be generated if the compiler knows the call cannot be that far away. This setting can be overridden by the <tt>&quot;shortcall&quot;</tt> function attribute, or by <tt>&quot;#pragma longcall(0)&quot;</tt>. </dd>
 <p> Some linkers are capable of detecting out-of-range calls and generating glue code on the fly. On these systems, long calls are unnecessary and generate slower code. As of this writing, the AIX linker can do this, as can the GNU linker for PowerPC/64. It is planned to add this feature to the GNU linker for 32-bit PowerPC systems as well. </p>
 <p> On Darwin/PPC systems, <tt>&quot;#pragma longcall&quot;</tt> will generate &#8220;jbsr callee, L42&#8221;, plus a &#8220;branch island&#8221; (glue code). The two target addresses represent the callee and the &#8220;branch island&#8221;. The Darwin/PPC linker will prefer the first address and generate a &#8220;bl callee&#8221; if the PPC &#8220;bl&#8221; instruction will reach the callee directly; otherwise, the linker will generate &#8220;bl L42&#8221; to call the &#8220;branch island&#8221;. The &#8220;branch island&#8221; is appended to the body of the calling function; it computes the full 32-bit address of the callee and jumps to it. </p>
@@ -5049,68 +4589,55 @@ description: "gcc – GNU project C and C++ compiler"
 <p> These are the <code>-m</code> options defined for the S/390 and zSeries architecture.</p>
 <dl>
 <dt><code>-mhard-float</code></dt>
-<dd>
-</dd><dt><code>-msoft-float</code></dt>
+<dt><code>-msoft-float</code></dt>
 <dd>Use (do not use) the hardware floating-point instructions and registers for floating-point operations. When <code>-msoft-float</code> is specified, functions in <i>libgcc.a</i> will be used to perform floating-point operations. When <code>-mhard-float</code> is specified, the compiler generates IEEE floating-point instructions. This is the default.</dd>
 <dt><code>-mhard-dfp</code></dt>
-<dd>
-</dd><dt><code>-mno-hard-dfp</code></dt>
+<dt><code>-mno-hard-dfp</code></dt>
 <dd>Use (do not use) the hardware decimal-floating-point instructions for decimal-floating-point operations. When <code>-mno-hard-dfp</code> is specified, functions in <i>libgcc.a</i> will be used to perform decimal-floating-point operations. When <code>-mhard-dfp</code> is specified, the compiler generates decimal-floating-point hardware instructions. This is the default for <code>-march=z9-ec</code> or higher.</dd>
 <dt><code>-mlong-double-64</code></dt>
-<dd>
-</dd><dt><code>-mlong-double-128</code></dt>
+<dt><code>-mlong-double-128</code></dt>
 <dd>These switches control the size of <tt>&quot;long double&quot;</tt> type. A size of 64bit makes the <tt>&quot;long double&quot;</tt> type equivalent to the <tt>&quot;double&quot;</tt> type. This is the default.</dd>
 <dt><code>-mbackchain</code></dt>
-<dd>
-</dd><dt><code>-mno-backchain</code></dt>
+<dt><code>-mno-backchain</code></dt>
 <dd>Store (do not store) the address of the caller&#8217;s frame as backchain pointer into the callee&#8217;s stack frame. A backchain may be needed to allow debugging using tools that do not understand DWARF-2 call frame information. When <code>-mno-packed-stack</code> is in effect, the backchain pointer is stored at the bottom of the stack frame; when <code>-mpacked-stack</code> is in effect, the backchain is placed into the topmost word of the 96/160 byte register save area. </dd>
 <p> In general, code compiled with <code>-mbackchain</code> is call-compatible with code compiled with <code>-mmo-backchain</code>; however, use of the backchain for debugging purposes usually requires that the whole binary is built with <code>-mbackchain</code>. Note that the combination of <code>-mbackchain</code>, <code>-mpacked-stack</code> and <code>-mhard-float</code> is not supported. In order to build a linux kernel use <code>-msoft-float</code>. </p>
 <p> The default is to not maintain the backchain.</p>
 <dt><code>-mpacked-stack</code></dt>
-<dd>
-</dd><dt><code>-mno-packed-stack</code></dt>
+<dt><code>-mno-packed-stack</code></dt>
 <dd>Use (do not use) the packed stack layout. When <code>-mno-packed-stack</code> is specified, the compiler uses the all fields of the 96/160 byte register save area only for their default purpose; unused fields still take up stack space. When <code>-mpacked-stack</code> is specified, register save slots are densely packed at the top of the register save area; unused space is reused for other purposes, allowing for more efficient use of the available stack space. However, when <code>-mbackchain</code> is also in effect, the topmost word of the save area is always used to store the backchain, and the return address register is always saved two words below the backchain. </dd>
 <p> As long as the stack frame backchain is not used, code generated with <code>-mpacked-stack</code> is call-compatible with code generated with <code>-mno-packed-stack</code>. Note that some non-FSF releases of GCC 2.95 for S/390 or zSeries generated code that uses the stack frame backchain at run time, not just for debugging purposes. Such code is not call-compatible with code compiled with <code>-mpacked-stack</code>. Also, note that the combination of <code>-mbackchain</code>, <code>-mpacked-stack</code> and <code>-mhard-float</code> is not supported. In order to build a linux kernel use <code>-msoft-float</code>. </p>
 <p> The default is to not use the packed stack layout.</p>
 <dt><code>-msmall-exec</code></dt>
-<dd>
-</dd><dt><code>-mno-small-exec</code></dt>
+<dt><code>-mno-small-exec</code></dt>
 <dd>Generate (or do not generate) code using the <tt>&quot;bras&quot;</tt> instruction to do subroutine calls. This only works reliably if the total executable size does not exceed 64k. The default is to use the <tt>&quot;basr&quot;</tt> instruction instead, which does not have this limitation.</dd>
 <dt><code>-m64</code></dt>
-<dd>
-</dd><dt><code>-m31</code></dt>
+<dt><code>-m31</code></dt>
 <dd>When <code>-m31</code> is specified, generate code compliant to the GNU/Linux for S/390 ABI. When <code>-m64</code> is specified, generate code compliant to the GNU/Linux for zSeries ABI. This allows GCC in particular to generate 64-bit instructions. For the <code>s390</code> targets, the default is <code>-m31</code>, while the <code>s390x</code> targets default to <code>-m64</code>.</dd>
 <dt><code>-mzarch</code></dt>
-<dd>
-</dd><dt><code>-mesa</code></dt>
+<dt><code>-mesa</code></dt>
 <dd>When <code>-mzarch</code> is specified, generate code using the instructions available on z/Architecture. When <code>-mesa</code> is specified, generate code using the instructions available on ESA/390. Note that <code>-mesa</code> is not possible with <code>-m64</code>. When generating code compliant to the GNU/Linux for S/390 ABI, the default is <code>-mesa</code>. When generating code compliant to the GNU/Linux for zSeries ABI, the default is <code>-mzarch</code>.</dd>
 <dt><code>-mmvcle</code></dt>
-<dd>
-</dd><dt><code>-mno-mvcle</code></dt>
+<dt><code>-mno-mvcle</code></dt>
 <dd>Generate (or do not generate) code using the <tt>&quot;mvcle&quot;</tt> instruction to perform block moves. When <code>-mno-mvcle</code> is specified, use a <tt>&quot;mvc&quot;</tt> loop instead. This is the default unless optimizing for size.</dd>
 <dt><code>-mdebug</code></dt>
-<dd>
-</dd><dt><code>-mno-debug</code></dt>
+<dt><code>-mno-debug</code></dt>
 <dd>Print (or do not print) additional debug information when compiling. The default is to not print debug information.</dd>
 <dt><code>-march=</code><i>cpu-type</i></dt>
 <dd>Generate code that will run on <i>cpu-type</i>, which is the name of a system representing a certain processor type. Possible values for <i>cpu-type</i> are <code>g5</code>, <code>g6</code>, <code>z900</code>, <code>z990</code>, <code>z9-109</code>, <code>z9-ec</code> and <code>z10</code>. When generating code using the instructions available on z/Architecture, the default is <code>-march=z900</code>. Otherwise, the default is <code>-march=g5</code>.</dd>
 <dt><code>-mtune=</code><i>cpu-type</i></dt>
 <dd>Tune to <i>cpu-type</i> everything applicable about the generated code, except for the ABI and the set of available instructions. The list of <i>cpu-type</i> values is the same as for <code>-march</code>. The default is the value used for <code>-march</code>.</dd>
 <dt><code>-mtpf-trace</code></dt>
-<dd>
-</dd><dt><code>-mno-tpf-trace</code></dt>
+<dt><code>-mno-tpf-trace</code></dt>
 <dd>Generate code that adds (does not add) in TPF OS specific branches to trace routines in the operating system. This option is off by default, even when compiling for the TPF OS.</dd>
 <dt><code>-mfused-madd</code></dt>
-<dd>
-</dd><dt><code>-mno-fused-madd</code></dt>
+<dt><code>-mno-fused-madd</code></dt>
 <dd>Generate code that uses (does not use) the floating point multiply and accumulate instructions. These instructions are generated by default if hardware floating point is used.</dd>
 <dt><code>-mwarn-framesize=</code><i>framesize</i></dt>
 <dd>Emit a warning if the current function exceeds the given frame size. Because this is a compile time check it doesn&#8217;t need to be a real problem when the program runs. It is intended to identify functions which most probably cause a stack overflow. It is useful to be used in an environment with limited stack size e.g. the linux kernel.</dd>
 <dt><code>-mwarn-dynamicstack</code></dt>
 <dd>Emit a warning if the function calls alloca or uses dynamically sized arrays. This is generally a bad idea with a limited stack size.</dd>
 <dt><code>-mstack-guard=</code><i>stack-guard</i></dt>
-<dd>
-</dd><dt><code>-mstack-size=</code><i>stack-size</i></dt>
+<dt><code>-mstack-size=</code><i>stack-size</i></dt>
 <dd>If these options are provided the s390 back end emits additional instructions in the function prologue which trigger a trap if the stack size is <i>stack-guard</i> bytes above the <i>stack-size</i> (remember that the stack on s390 grows downward). If the <i>stack-guard</i> option is omitted the smallest power of 2 larger than the frame size of the compiled function is chosen. These options are intended to be used to help debugging stack overflow problems. The additionally emitted code causes only little overhead and hence can also be used in production like systems without greater performance degradation. The given values have to be exact powers of 2 and <i>stack-size</i> has to be greater than <i>stack-guard</i> without exceeding 64k. In order to be efficient the extra code makes the assumption that the stack starts at an address aligned to the value given by <i>stack-size</i>. The <i>stack-guard</i> option can only be used in conjunction with <i>stack-size</i>.</dd></dl>
 <p> <i>Score Options</i> </p>
 <p> These options are defined for Score implementations:</p>
@@ -5222,17 +4749,14 @@ description: "gcc – GNU project C and C++ compiler"
 <p> These <code>-m</code> options are supported on the SPARC:</p>
 <dl>
 <dt><code>-mno-app-regs</code></dt>
-<dd>
-</dd><dt><code>-mapp-regs</code></dt>
+<dt><code>-mapp-regs</code></dt>
 <dd>Specify <code>-mapp-regs</code> to generate output using the global registers 2 through 4, which the SPARC SVR4 ABI reserves for applications. This is the default. </dd>
 <p> To be fully SVR4 ABI compliant at the cost of some performance loss, specify <code>-mno-app-regs</code>. You should compile libraries and system software with this option.</p>
 <dt><code>-mfpu</code></dt>
-<dd>
-</dd><dt><code>-mhard-float</code></dt>
+<dt><code>-mhard-float</code></dt>
 <dd>Generate output containing floating point instructions. This is the default.</dd>
 <dt><code>-mno-fpu</code></dt>
-<dd>
-</dd><dt><code>-msoft-float</code></dt>
+<dt><code>-msoft-float</code></dt>
 <dd>Generate output containing library calls for floating point. <code>Warning:</code> the requisite libraries are not available for all SPARC targets. Normally the facilities of the machine&#8217;s usual C compiler are used, but this cannot be done directly in cross-compilation. You must make your own arrangements to provide suitable library functions for cross-compilation. The embedded targets <code>sparc-*-aout</code> and <code>sparclite-*-*</code> do provide software floating point support. </dd>
 <p> <code>-msoft-float</code> changes the calling convention in the output file; therefore, it is only useful if you compile <i>all</i> of a program with this option. In particular, you need to compile <i>libgcc.a</i>, the library that comes with GCC, with <code>-msoft-float</code> in order for this to work.</p>
 <dt><code>-mhard-quad-float</code></dt>
@@ -5241,13 +4765,11 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Generate output containing library calls for quad-word (long double) floating point instructions. The functions called are those specified in the SPARC ABI. This is the default. </dd>
 <p> As of this writing, there are no SPARC implementations that have hardware support for the quad-word floating point instructions. They all invoke a trap handler for one of these instructions, and then the trap handler emulates the effect of the instruction. Because of the trap handler overhead, this is much slower than calling the ABI library routines. Thus the <code>-msoft-quad-float</code> option is the default.</p>
 <dt><code>-mno-unaligned-doubles</code></dt>
-<dd>
-</dd><dt><code>-munaligned-doubles</code></dt>
+<dt><code>-munaligned-doubles</code></dt>
 <dd>Assume that doubles have 8 byte alignment. This is the default. </dd>
 <p> With <code>-munaligned-doubles</code>, GCC assumes that doubles have 8 byte alignment only if they are contained in another type, or if they have an absolute address. Otherwise, it assumes they have 4 byte alignment. Specifying this option avoids some rare compatibility problems with code generated by other compilers. It is not the default because it results in a performance loss, especially for floating point code.</p>
 <dt><code>-mno-faster-structs</code></dt>
-<dd>
-</dd><dt><code>-mfaster-structs</code></dt>
+<dt><code>-mfaster-structs</code></dt>
 <dd>With <code>-mfaster-structs</code>, the compiler assumes that structures should have 8 byte alignment. This enables the use of pairs of <tt>&quot;ldd&quot;</tt> and <tt>&quot;std&quot;</tt> instructions for copies in structure assignment, in place of twice as many <tt>&quot;ld&quot;</tt> and <tt>&quot;st&quot;</tt> pairs. However, the use of this changed alignment directly violates the SPARC ABI. Thus, it&#8217;s intended only for use on targets where the developer acknowledges that their resulting code will not be directly in line with the rules of the ABI.</dd>
 <dt><code>-mimpure-text</code></dt>
 <dd><code>-mimpure-text</code>, used in addition to <code>-shared</code>, tells the compiler to not pass <code>-z text</code> to the linker when linking a shared object. Using this option, you can link position-dependent code into a shared object. </dd>
@@ -5271,20 +4793,17 @@ description: "gcc – GNU project C and C++ compiler"
 <dd>Set the instruction scheduling parameters for machine type <i>cpu_type</i>, but do not set the instruction set or register set that the option <code>-mcpu=</code><i>cpu_type</i> would. </dd>
 <p> The same values for <code>-mcpu=</code><i>cpu_type</i> can be used for <code>-mtune=</code><i>cpu_type</i>, but the only useful values are those that select a particular cpu implementation. Those are <code>cypress</code>, <code>supersparc</code>, <code>hypersparc</code>, <code>f930</code>, <code>f934</code>, <code>sparclite86x</code>, <code>tsc701</code>, <code>ultrasparc</code>, <code>ultrasparc3</code>, <code>niagara</code>, and <code>niagara2</code>.</p>
 <dt><code>-mv8plus</code></dt>
-<dd>
-</dd><dt><code>-mno-v8plus</code></dt>
+<dt><code>-mno-v8plus</code></dt>
 <dd>With <code>-mv8plus</code>, GCC generates code for the SPARC-V8+ ABI. The difference from the V8 ABI is that the global and out registers are considered 64-bit wide. This is enabled by default on Solaris in 32-bit mode for all SPARC-V9 processors.</dd>
 <dt><code>-mvis</code></dt>
-<dd>
-</dd><dt><code>-mno-vis</code></dt>
+<dt><code>-mno-vis</code></dt>
 <dd>With <code>-mvis</code>, GCC generates code that takes advantage of the UltraSPARC Visual Instruction Set extensions. The default is <code>-mno-vis</code>.</dd></dl>
 <p> These <code>-m</code> options are supported in addition to the above on SPARC-V9 processors in 64-bit environments:</p>
 <dl>
 <dt><code>-mlittle-endian</code></dt>
 <dd>Generate code for a processor running in little-endian mode. It is only available for a few configurations and most notably not on Solaris and Linux.</dd>
 <dt><code>-m32</code></dt>
-<dd>
-</dd><dt><code>-m64</code></dt>
+<dt><code>-m64</code></dt>
 <dd>Generate code for a 32-bit or 64-bit environment. The 32-bit environment sets int, long and pointer to 32 bits. The 64-bit environment sets int to 32 bits and long and pointer to 64 bits.</dd>
 <dt><code>-mcmodel=medlow</code></dt>
 <dd>Generate code for the Medium/Low code model: 64-bit addresses, programs must be linked in the low 32 bits of memory. Programs can be statically or dynamically linked.</dd>
@@ -5295,8 +4814,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-mcmodel=embmedany</code></dt>
 <dd>Generate code for the Medium/Anywhere code model for embedded systems: 64-bit addresses, the text and data segments must be less than 2GB in size, both starting anywhere in memory (determined at link time). The global register <tt>%g4</tt> points to the base of the data segment. Programs are statically linked and PIC is not supported.</dd>
 <dt><code>-mstack-bias</code></dt>
-<dd>
-</dd><dt><code>-mno-stack-bias</code></dt>
+<dt><code>-mno-stack-bias</code></dt>
 <dd>With <code>-mstack-bias</code>, GCC assumes that the stack pointer, and frame pointer if present, are offset by -2047 which must be added back when making stack frame references. This is the default in 64-bit mode. Otherwise, assume no such offset is present.</dd></dl>
 <p> These switches are supported in addition to the above on Solaris:</p>
 <dl>
@@ -5310,26 +4828,22 @@ description: "gcc – GNU project C and C++ compiler"
 <p> These <code>-m</code> options are supported on the SPU:</p>
 <dl>
 <dt><code>-mwarn-reloc</code></dt>
-<dd>
-</dd><dt><code>-merror-reloc</code></dt>
+<dt><code>-merror-reloc</code></dt>
 <dd>The loader for SPU does not handle dynamic relocations. By default, GCC will give an error when it generates code that requires a dynamic relocation. <code>-mno-error-reloc</code> disables the error, <code>-mwarn-reloc</code> will generate a warning instead.</dd>
 <dt><code>-msafe-dma</code></dt>
-<dd>
-</dd><dt><code>-munsafe-dma</code></dt>
+<dt><code>-munsafe-dma</code></dt>
 <dd>Instructions which initiate or test completion of DMA must not be reordered with respect to loads and stores of the memory which is being accessed. Users typically address this problem using the volatile keyword, but that can lead to inefficient code in places where the memory is known to not change. Rather than mark the memory as volatile we treat the DMA instructions as potentially effecting all memory. With <code>-munsafe-dma</code> users must use the volatile keyword to protect memory accesses.</dd>
 <dt><code>-mbranch-hints</code></dt>
 <dd>By default, GCC will generate a branch hint instruction to avoid pipeline stalls for always taken or probably taken branches. A hint will not be generated closer than 8 instructions away from its branch. There is little reason to disable them, except for debugging purposes, or to make an object a little bit smaller.</dd>
 <dt><code>-msmall-mem</code></dt>
-<dd>
-</dd><dt><code>-mlarge-mem</code></dt>
+<dt><code>-mlarge-mem</code></dt>
 <dd>By default, GCC generates code assuming that addresses are never larger than 18 bits. With <code>-mlarge-mem</code> code is generated that assumes a full 32 bit address.</dd>
 <dt><code>-mstdmain</code></dt>
 <dd>By default, GCC links against startup code that assumes the SPU-style main function interface (which has an unconventional parameter list). With <code>-mstdmain</code>, GCC will link your program against startup code that assumes a C99-style interface to <tt>&quot;main&quot;</tt>, including a local copy of <tt>&quot;argv&quot;</tt> strings.</dd>
 <dt><code>-mfixed-range=</code><i>register-range</i></dt>
 <dd>Generate code treating the given register range as fixed registers. A fixed register is one that the register allocator can not use. This is useful when compiling kernel code. A register range is specified as two registers separated by a dash. Multiple register ranges can be specified separated by a comma.</dd>
 <dt><code>-mdual-nops</code></dt>
-<dd>
-</dd><dt><code>-mdual-nops=</code><i>n</i></dt>
+<dt><code>-mdual-nops=</code><i>n</i></dt>
 <dd>By default, GCC will insert nops to increase dual issue when it expects it to increase performance. <i>n</i> can be a value from 0 to 10. A smaller <i>n</i> will insert fewer nops. 10 is the default, 0 is the same as <code>-mno-dual-nops</code>. Disabled with <code>-Os</code>.</dd>
 <dt><code>-mhint-max-nops=</code><i>n</i></dt>
 <dd>Maximum number of nops to insert for a branch hint. A branch hint must be at least 8 instructions away from the branch it is effecting. GCC will insert up to <i>n</i> nops to enforce this, otherwise it will not generate the branch hint.</dd>
@@ -5354,16 +4868,13 @@ description: "gcc – GNU project C and C++ compiler"
 <p> These <code>-m</code> options are defined for V850 implementations:</p>
 <dl>
 <dt><code>-mlong-calls</code></dt>
-<dd>
-</dd><dt><code>-mno-long-calls</code></dt>
+<dt><code>-mno-long-calls</code></dt>
 <dd>Treat all calls as being far away (near). If calls are assumed to be far away, the compiler will always load the functions address up into a register, and call indirect through the pointer.</dd>
 <dt><code>-mno-ep</code></dt>
-<dd>
-</dd><dt><code>-mep</code></dt>
+<dt><code>-mep</code></dt>
 <dd>Do not optimize (do optimize) basic blocks that use the same index pointer 4 or more times to copy pointer into the <tt>&quot;ep&quot;</tt> register, and use the shorter <tt>&quot;sld&quot;</tt> and <tt>&quot;sst&quot;</tt> instructions. The <code>-mep</code> option is on by default if you optimize.</dd>
 <dt><code>-mno-prolog-function</code></dt>
-<dd>
-</dd><dt><code>-mprolog-function</code></dt>
+<dt><code>-mprolog-function</code></dt>
 <dd>Do not use (do use) external functions to save and restore registers at the prologue and epilogue of a function. The external functions are slower, but use less code space if more than one function saves the same number of registers. The <code>-mprolog-function</code> option is on by default if you optimize.</dd>
 <dt><code>-mspace</code></dt>
 <dd>Try to make the code as small as possible. At present, this just turns on the <code>-mep</code> and <code>-mprolog-function</code> options.</dd>
@@ -5406,8 +4917,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-non-static</code></dt>
 <dd>Link an RTP executable against shared libraries rather than static libraries. The options <code>-static</code> and <code>-shared</code> can also be used for RTPs; <code>-static</code> is the default.</dd>
 <dt><code>-Bstatic</code></dt>
-<dd>
-</dd><dt><code>-Bdynamic</code></dt>
+<dt><code>-Bdynamic</code></dt>
 <dd>These options are passed down to the linker. They are defined for compatibility with Diab.</dd>
 <dt><code>-Xbind-lazy</code></dt>
 <dd>Enable lazy binding of function calls. This option is equivalent to <code>-Wl,-z,now</code> and is defined for compatibility with Diab.</dd>
@@ -5444,28 +4954,22 @@ description: "gcc – GNU project C and C++ compiler"
 <p> These options are supported for Xtensa targets:</p>
 <dl>
 <dt><code>-mconst16</code></dt>
-<dd>
-</dd><dt><code>-mno-const16</code></dt>
+<dt><code>-mno-const16</code></dt>
 <dd>Enable or disable use of <tt>&quot;CONST16&quot;</tt> instructions for loading constant values. The <tt>&quot;CONST16&quot;</tt> instruction is currently not a standard option from Tensilica. When enabled, <tt>&quot;CONST16&quot;</tt> instructions are always used in place of the standard <tt>&quot;L32R&quot;</tt> instructions. The use of <tt>&quot;CONST16&quot;</tt> is enabled by default only if the <tt>&quot;L32R&quot;</tt> instruction is not available.</dd>
 <dt><code>-mfused-madd</code></dt>
-<dd>
-</dd><dt><code>-mno-fused-madd</code></dt>
+<dt><code>-mno-fused-madd</code></dt>
 <dd>Enable or disable use of fused multiply/add and multiply/subtract instructions in the floating-point option. This has no effect if the floating-point option is not also enabled. Disabling fused multiply/add and multiply/subtract instructions forces the compiler to use separate instructions for the multiply and add/subtract operations. This may be desirable in some cases where strict IEEE 754-compliant results are required: the fused multiply add/subtract instructions do not round the intermediate result, thereby producing results with <i>more</i> bits of precision than specified by the IEEE standard. Disabling fused multiply add/subtract instructions also ensures that the program output is not sensitive to the compiler&#8217;s ability to combine multiply and add/subtract operations.</dd>
 <dt><code>-mserialize-volatile</code></dt>
-<dd>
-</dd><dt><code>-mno-serialize-volatile</code></dt>
+<dt><code>-mno-serialize-volatile</code></dt>
 <dd>When this option is enabled, GCC inserts <tt>&quot;MEMW&quot;</tt> instructions before <tt>&quot;volatile&quot;</tt> memory references to guarantee sequential consistency. The default is <code>-mserialize-volatile</code>. Use <code>-mno-serialize-volatile</code> to omit the <tt>&quot;MEMW&quot;</tt> instructions.</dd>
 <dt><code>-mtext-section-literals</code></dt>
-<dd>
-</dd><dt><code>-mno-text-section-literals</code></dt>
+<dt><code>-mno-text-section-literals</code></dt>
 <dd>Control the treatment of literal pools. The default is <code>-mno-text-section-literals</code>, which places literals in a separate section in the output file. This allows the literal pool to be placed in a data RAM/ROM, and it also allows the linker to combine literal pools from separate object files to remove redundant literals and improve code size. With <code>-mtext-section-literals</code>, the literals are interspersed in the text section in order to keep them as close as possible to their references. This may be necessary for large assembly files.</dd>
 <dt><code>-mtarget-align</code></dt>
-<dd>
-</dd><dt><code>-mno-target-align</code></dt>
+<dt><code>-mno-target-align</code></dt>
 <dd>When this option is enabled, GCC instructs the assembler to automatically align instructions to reduce branch penalties at the expense of some code density. The assembler attempts to widen density instructions to align branch targets and the instructions following call instructions. If there are not enough preceding safe density instructions to align a target, no widening will be performed. The default is <code>-mtarget-align</code>. These options do not affect the treatment of auto-aligned instructions like <tt>&quot;LOOP&quot;</tt>, which the assembler will always align, either by widening density instructions or by inserting no-op instructions.</dd>
 <dt><code>-mlongcalls</code></dt>
-<dd>
-</dd><dt><code>-mno-longcalls</code></dt>
+<dt><code>-mno-longcalls</code></dt>
 <dd>When this option is enabled, GCC instructs the assembler to translate direct calls to indirect calls unless it can determine that the target of a direct call is in the range allowed by the call instruction. This translation typically occurs for calls to functions in other source files. Specifically, the assembler translates a direct <tt>&quot;CALL&quot;</tt> instruction into an <tt>&quot;L32R&quot;</tt> followed by a <tt>&quot;CALLX&quot;</tt> instruction. The default is <code>-mno-longcalls</code>. This option should be used in programs where the call target can potentially be out of range. This option is implemented in the assembler, not the compiler, so the assembly code generated by GCC will still show direct call instructions&#8212;look at the disassembled object code to see the actual instructions. Note that the assembler will use an indirect call for every cross-file call, not just those that really will be out of range.</dd></dl>
 <p> <i>zSeries Options</i> </p>
 <p> These are listed under</p>
@@ -5525,8 +5029,7 @@ description: "gcc – GNU project C and C++ compiler"
 <p> Position-independent code requires special support, and therefore works only on certain machines. </p>
 <p> When this flag is set, the macros <tt>&quot;__pic__&quot;</tt> and <tt>&quot;__PIC__&quot;</tt> are defined to 2.</p>
 <dt><code>-fpie</code></dt>
-<dd>
-</dd><dt><code>-fPIE</code></dt>
+<dt><code>-fPIE</code></dt>
 <dd>These options are similar to <code>-fpic</code> and <code>-fPIC</code>, but generated position independent code can be only linked into executables. Usually these options are used when <code>-pie</code> GCC option will be used during linking. </dd>
 <p> <code>-fpie</code> and <code>-fPIE</code> both define the macros <tt>&quot;__pie__&quot;</tt> and <tt>&quot;__PIE__&quot;</tt>. The macros have the value 1 for <code>-fpie</code> and 2 for <code>-fPIE</code>.</p>
 <dt><code>-fno-jump-tables</code></dt>
@@ -5568,8 +5071,7 @@ description: "gcc – GNU project C and C++ compiler"
 <p> You can additionally specify a string parameter: <tt>&quot;no&quot;</tt> means no checking, <tt>&quot;generic&quot;</tt> means force the use of old-style checking, <tt>&quot;specific&quot;</tt> means use the best checking method and is equivalent to bare <code>-fstack-check</code>. </p>
 <p> Old-style checking is a generic mechanism that requires no specific target support in the compiler but comes with the following drawbacks:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Modified allocation strategy for large objects: they will always be allocated dynamically if their size exceeds a fixed threshold.</dd>
 <dt>2.</dt>
@@ -5580,19 +5082,14 @@ description: "gcc – GNU project C and C++ compiler"
 <dl>
 <dd>Note that old-style stack checking is also the fallback method for <tt>&quot;specific&quot;</tt> if no target support has been added in the compiler.</dd></dl>
 <dt><code>-fstack-limit-register=</code><i>reg</i></dt>
-<dd>
-</dd><dt><code>-fstack-limit-symbol=</code><i>sym</i></dt>
-<dd>
-</dd><dt><code>-fno-stack-limit</code></dt>
+<dt><code>-fstack-limit-symbol=</code><i>sym</i></dt>
+<dt><code>-fno-stack-limit</code></dt>
 <dd>Generate code to ensure that the stack does not grow beyond a certain value, either the value of a register or the address of a symbol. If the stack would grow beyond the value, a signal is raised. For most targets, the signal is raised before the stack overruns the boundary, so it is possible to catch the signal without taking special precautions. </dd>
-<p> For instance, if the stack starts at absolute address <code>0x80000000</code> and grows downwards, you can use the flags <code>-fstack-limit-symbol=__stack_limit</code> and <code>-Wl,&#8211;defsym,__stack_limit=0x7ffe0000</code> to enforce a stack limit of 128KB. Note that this may only work with the GNU linker.</p>
+<p> For instance, if the stack starts at absolute address <code>0x80000000</code> and grows downwards, you can use the flags <code>-fstack-limit-symbol=__stack_limit</code> and <code>-Wl,--defsym,__stack_limit=0x7ffe0000</code> to enforce a stack limit of 128KB. Note that this may only work with the GNU linker.</p>
 <dt><code>-fargument-alias</code></dt>
-<dd>
-</dd><dt><code>-fargument-noalias</code></dt>
-<dd>
-</dd><dt><code>-fargument-noalias-global</code></dt>
-<dd>
-</dd><dt><code>-fargument-noalias-anything</code></dt>
+<dt><code>-fargument-noalias</code></dt>
+<dt><code>-fargument-noalias-global</code></dt>
+<dt><code>-fargument-noalias-anything</code></dt>
 <dd>Specify the possible relationships among parameters and between parameters and global data. </dd>
 <p> <code>-fargument-alias</code> specifies that arguments (parameters) may alias each other and may alias global storage.<code>-fargument-noalias</code> specifies that arguments do not alias each other, but may alias global storage.<code>-fargument-noalias-global</code> specifies that arguments do not alias each other and do not alias global storage. <code>-fargument-noalias-anything</code> specifies that arguments do not alias any other storage. </p>
 <p> Each language will automatically use whatever option is required by the language standard. You should not need to use these options yourself.</p>
@@ -5616,12 +5113,9 @@ description: "gcc – GNU project C and C++ compiler"
 <p> Note that you can also specify places to search using options such as <code>-B</code>, <code>-I</code> and <code>-L</code>. These take precedence over places specified using environment variables, which in turn take precedence over those specified by the configuration of GCC.</p>
 <dl>
 <dt><code>LANG</code></dt>
-<dd>
-</dd><dt><code>LC_CTYPE</code></dt>
-<dd>
-</dd><dt><code>LC_MESSAGES</code></dt>
-<dd>
-</dd><dt><code>LC_ALL</code></dt>
+<dt><code>LC_CTYPE</code></dt>
+<dt><code>LC_MESSAGES</code></dt>
+<dt><code>LC_ALL</code></dt>
 <dd>These environment variables control the way that GCC uses localization information that allow GCC to work with different national conventions. GCC inspects the locale categories <code>LC_CTYPE</code> and <code>LC_MESSAGES</code> if it has been configured to do so. These locale categories can be set to any value supported by your installation. A typical value is <code>en_GB.UTF-8</code> for English in the United Kingdom encoded in UTF-8. </dd>
 <p> The <code>LC_CTYPE</code> environment variable specifies character classification. GCC uses it to determine the character boundaries in a string; this is needed for some multibyte encodings that contain quote and escape characters that would otherwise be interpreted as a string end or escape. </p>
 <p> The <code>LC_MESSAGES</code> environment variable specifies the language to use in diagnostic messages. </p>
@@ -5643,8 +5137,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>LANG</code></dt>
 <dd>This variable is used to pass locale information to the compiler. One way in which this information is used is to determine the character set to be used when character literals, string literals and comments are parsed in C and C++. When the compiler is configured to allow multibyte characters, the following values for <code>LANG</code> are recognized:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>C-JIS</code></dt>
 <dd>Recognize JIS characters.</dd>
 <dt><code>C-SJIS</code></dt>
@@ -5658,12 +5151,9 @@ description: "gcc – GNU project C and C++ compiler"
 <p> Some additional environments variables affect the behavior of the preprocessor.</p>
 <dl>
 <dt><code>CPATH</code></dt>
-<dd>
-</dd><dt><code>C_INCLUDE_PATH</code></dt>
-<dd>
-</dd><dt><code>CPLUS_INCLUDE_PATH</code></dt>
-<dd>
-</dd><dt><code>OBJC_INCLUDE_PATH</code></dt>
+<dt><code>C_INCLUDE_PATH</code></dt>
+<dt><code>CPLUS_INCLUDE_PATH</code></dt>
+<dt><code>OBJC_INCLUDE_PATH</code></dt>
 <dd>Each variable&#8217;s value is a list of directories separated by a special character, much like <code>PATH</code>, in which to look for header files. The special character, <tt>&quot;PATH_SEPARATOR&quot;</tt>, is target-dependent and determined at GCC build time. For Microsoft Windows-based targets it is a semicolon, and for almost all other targets it is a colon. </dd>
 <p> <code>CPATH</code> specifies a list of directories to be searched as if specified with <code>-I</code>, but after any paths given with <code>-I</code> options on the command line. This environment variable is used regardless of which language is being preprocessed. </p>
 <p> The remaining environment variables apply only when preprocessing the particular language indicated. Each specifies a list of directories to be searched as if specified with <code>-isystem</code>, but after any paths given with <code>-isystem</code> options on the command line. </p>

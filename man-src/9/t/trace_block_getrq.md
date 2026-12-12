@@ -13,8 +13,7 @@ description: "trace_block_getrq – get a free request entry in queue for block 
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>queue for operations</dd></dl>
+<dd>queue for operations</dd></dl>
 <p> <i>bio</i></p>
 <dl>
 <dd>pending block IO operation</dd></dl>

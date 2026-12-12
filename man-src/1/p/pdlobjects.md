@@ -4,6 +4,7 @@ name: "pdlobjects"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pdlobjects/"
+description: "PDL::Objects -- Object-Orientation, what is it and how to exploit it"
 ---
 
 PDL::Objects -- Object-Orientation, what is it and how to exploit it 

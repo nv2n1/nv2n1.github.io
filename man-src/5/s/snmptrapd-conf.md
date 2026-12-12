@@ -31,8 +31,7 @@ description: "snmptrapd.conf – configuration file for the Net-SNMP notificatio
 <p>Starting with release 5.3, it is necessary to explicitly specify who is authorised to send traps and informs to the notification receiver (and what types of processing these are allowed to trigger). This uses an extension of the VACM model, used in the main SNMP agent. </p>
 <p> There are currently three types of processing that can be specified:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>log</dt>
 <dd>log the details of the notification &#8211; either in a specified file, to standard output (or stderr), or via <i>syslog</i> (or similar).</dd>
 <dt>execute</dt>
@@ -48,34 +47,29 @@ description: "snmptrapd.conf – configuration file for the Net-SNMP notificatio
 <dd>authorises SNMPv3 notifications with the specified user to trigger the types of processing listed. By default, this will accept authenticated requests. (<i>authNoPriv</i> or <i>authPriv</i>). The LEVEL field can be used to allow unauthenticated notifications (<i>noauth</i>), or to require encryption (<i>priv</i>), just as for the SNMP agent.</dd>
 <dd>With both of these directives, the OID (or <i>-v VIEW</i>) field can be used to retrict this configuration to the processing of particular notifications.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>Unlike the VACM processing described in RFC 3415, this view is <code>only</code> matched against the snmpTrapOID value of the incoming notification. It is not applied to the payload varbinds held within that notification.</dd></dl>
 </dl>
 <dt>authGroup TYPES [-s MODEL] GROUP [LEVEL [OID | -v VIEW ]]</dt>
-<dd>
-</dd><dt>authAccess TYPES [-s MODEL] GROUP VIEW [LEVEL [CONTEXT]]</dt>
-<dd>
-</dd><dt>setAccess GROUP CONTEXT MODEL LEVEL PREFIX VIEW TYPES</dt>
+<dt>authAccess TYPES [-s MODEL] GROUP VIEW [LEVEL [CONTEXT]]</dt>
+<dt>setAccess GROUP CONTEXT MODEL LEVEL PREFIX VIEW TYPES</dt>
 <dd>authorise notifications in the specified GROUP (configured using the <i>group</i> directive) to trigger the types of processing listed. See <i><a href="/docs/linux/man/5-snmpd-conf/">snmpd.conf</a>(5)</i> for more details.</dd>
 <dt>createUser [-e ENGINEID] username (MD5|SHA) authpassphrase [DES|AES]</dt>
 <dd>See the <i><a href="/docs/linux/man/5-snmpd-conf/">snmpd.conf</a>(5)</i> manual page for a description of how to create SNMPv3 users. This is roughly the same, but the file name changes to snmptrapd.conf from snmpd.conf.</dd>
 <dt>disableAuthorization yes</dt>
 <dd>will disable the above access control checks, and revert to the previous behaviour of accepting all incoming notifications.</dd>
-<dd></dd></dl>
+</dl>
 <h2>Logging</h2>
 <dl>
 <dt>format1 FORMAT</dt>
-<dd>
-</dd><dt>format2 FORMAT</dt>
+<dt>format2 FORMAT</dt>
 <dd>specify the format used to display SNMPv1 TRAPs and SNMPv2 notifications respectively. Note that SNMPv2c and SNMPv3 both use the same SNMPv2 PDU format.</dd>
 <dd>See <i><a href="/docs/linux/man/8-snmptrapd/">snmptrapd</a>(8)</i> for the layout characters available.</dd>
 <dt>ignoreAuthFailure yes</dt>
 <dd>instructs the receiver to ignore <i>authenticationFailure</i> traps.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>This currently only affects the logging of such notifications. <i>authenticationFailure</i> traps will still be passed to trap handler scripts, and forwarded to other notification receivers. This behaviour should not be relied on, as it is likely to change in future versions.</dd></dl>
 </dl>
@@ -99,8 +93,7 @@ description: "snmptrapd.conf – configuration file for the Net-SNMP notificatio
 <dd>If the OID field is the token <i>default</i> then the program will be invoked for any notification not matching another (OID specific) <i>traphandle</i> entry.</dd></dl>
 <p> Details of the notification are fed to the program via its standard input. Note that this will always use the SNMPv2-style notification format, with SNMPv1 traps being converted as per RFC 2576, before being passed to the program. The input format is as follows, one entry per line:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>HOSTNAME</dt>
 <dd>The name of the host that sent the notification, as determined by <i><a href="/docs/linux/man/3-gethostbyaddr/">gethostbyaddr</a>(3)</i>. </dd>
 <dt>IPADDRESS</dt>

@@ -25,7 +25,7 @@ description: "gml2gv,gv2gml – GML-DOT converters"
 <dd> The string <i>gname</i> is used as the name of the generated graph. If multiple graphs are generated, subsequent graphs use the name <i>gname</i> appended with an integer.</dd>
 <dt><code>-o</code><i>outfile</i></dt>
 <dd> Prints output to the file <i>outfile</i>. If not given, <code>gml2gv</code> uses stdout.</dd>
-<dt></dt></dl>
+</dl>
 <h2>OPERANDS</h2>
 <dd> The following operand is supported:</dd>
 <dl>

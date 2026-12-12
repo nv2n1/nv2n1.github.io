@@ -16,14 +16,14 @@ starting point.
 The time is returned in microseconds. 
 This call is equivalent to wall clock time.
 @par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre> s = PAPI_get_real_cyc();
  your_slow_code();
  e = PAPI_get_real_cyc();
  printf(&quot;Wallclock cycles: %lld
 &quot;,e-s);
 * </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd>PAPIF </dd>

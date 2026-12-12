@@ -13,20 +13,20 @@ description: "rosinstall – rosinstall command"
 <p> <code>rosinstall</code> [<i>options</i>] &lt;<i>install-path</i>&gt; [<i>rosinstall files or directories</i>]&#8230;</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show program&#8217;s version number and exit</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show this help message and exit</dd>
-<dt><code>-n, &#8211;nobuild</code></dt>
+<dt><code>-n, --nobuild</code></dt>
 <dd> Skip the build step for the ROS stack</dd>
-<dt><code>&#8211;rosdep-yes</code></dt>
+<dt><code>--rosdep-yes</code></dt>
 <dd> Pass through &#8211;rosdep-yes to rosmake</dd>
-<dt><code>&#8211;continue-on-error</code></dt>
+<dt><code>--continue-on-error</code></dt>
 <dd> Continue despite checkout errors </dd>
-<p> <code>&#8211;delete-changed-uris</code> Delete the local copy of a directory before changing URI. </p>
-<p> <code>&#8211;abort-changed-uris</code> Abort if changed uri detected </p>
-<p> <code>&#8211;backup-changed-uris=BACKUP_CHANGED</code> Backup the local copy of a directory before changing URI to this directory. </p>
-<p> <code>&#8211;generate-versioned-rosinstall=GENERATE_VERSIONED</code> Generate a versioned rosinstall file</dl>
+<p> <code>--delete-changed-uris</code> Delete the local copy of a directory before changing URI. </p>
+<p> <code>--abort-changed-uris</code> Abort if changed uri detected </p>
+<p> <code>--backup-changed-uris=BACKUP_CHANGED</code> Backup the local copy of a directory before changing URI to this directory. </p>
+<p> <code>--generate-versioned-rosinstall=GENERATE_VERSIONED</code> Generate a versioned rosinstall file</dl>
 <h2>DESCRIPTION</h2>
 <p> The <code>rosinstall</code> command can download source code trees from a variety of source control systems (e.g. Git, Mercurial, Bazaar, Subversion). The rosinstall file format lets you specify multiple source code trees, which simplifies the process of creating development workspaces. </p>
 <p> rosinstall does the following:</p>

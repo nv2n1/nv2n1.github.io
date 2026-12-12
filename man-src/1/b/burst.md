@@ -43,13 +43,10 @@ description: "burst – explode digests into messages"
 <dt>msgs</dt>
 <dd> The current message.</dd>
 <dt>-noinplace</dt>
-<dd>
-</dd><dt>-automime</dt>
-<dd>
-</dd><dt>-noquiet</dt>
-<dd>
-</dd><dt>-noverbose</dt>
-<dd></dd></dl>
+<dt>-automime</dt>
+<dt>-noquiet</dt>
+<dt>-noverbose</dt>
+</dl>
 <h2>CONTEXT</h2>
 <p> If a folder is given, it will become the current folder. If <code>-inplace</code> is given, then the first message burst becomes the current message. This leaves the context ready for a <code>show</code> of the table of contents of the digest, and a <code>next</code> to see the first message of the digest. If <code>-noinplace</code> is given, then the first message extracted from the first digest burst becomes the current message. This leaves the context in a similar, but not identical, state to the context achieved when using <code>-inplace</code>.</p>
 <h2>BUGS</h2>

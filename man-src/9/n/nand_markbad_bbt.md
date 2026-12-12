@@ -13,8 +13,7 @@ description: "nand_markbad_bbt – [NAND Interface] Mark a block bad in the BBT"
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>offs</i></p>
 <dl>
 <dd>offset of the bad block</dd></dl>

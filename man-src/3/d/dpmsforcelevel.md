@@ -12,13 +12,12 @@ description: "DPMSForceLevel – forces a DPMS capable display into the specifie
 <pre><code>cc</code> [ <i>flag</i> ... ] <i>file</i> ... -<code>lXext</code> [ <i>library</i> ... ]
 #include &lt;X11/extensions/dpms.h&gt;
 <dl COMPACT><dt><code>Status DPMSForceLevel</code> ( Display <i>*display</i>, CARD16 <i>level</i> );
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl></pre>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl></pre>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>display</i></dt>
-<dd>
-</dd><dd>Specifies the connection to the X server</dd>
+<dd>Specifies the connection to the X server</dd>
 <dt><i>level</i></dt>
 <dd>Specifies the level to force power to</dd></dl>
 <h2>Description</h2>

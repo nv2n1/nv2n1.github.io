@@ -4,6 +4,7 @@ name: "ncl_mapdrw"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapdrw/"
+description: "MAPDRW - Draws the complete map described by the current values of the internal parameters of EZMAP. Note that this routine uses whichever old outline..."
 ---
 
 MAPDRW - Draws the complete map described by the current values of the internal parameters of EZMAP. Note that this routine uses whichever old outline dataset is selected by the value of the internal parameter 'OU'; to access the new map database &quot;Earth..1&quot;, which was created in 1998, one must call instead the routines that MAPDRW would have called, but call MPLNDR instead of MAPLOT. 

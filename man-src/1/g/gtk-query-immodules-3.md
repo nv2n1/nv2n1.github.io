@@ -21,19 +21,15 @@ description: "gtk-query-immodules-3.0 – Input method module registration utili
 <h2>OPTIONS</h2>
 <p> &#8211;update-cache</p>
 <dl>
-<dt>
-</dt><dd> Write the output to the default cache location instead of stdout</dd></dl>
+<dd> Write the output to the default cache location instead of stdout</dd></dl>
 <h2>FILES</h2>
 <p> <i>libdir</i>/gtk-3.0/3.0.0/immodules.cache</p>
 <dl>
-<dt>
-</dt><dd> The default im cache file used by GTK+ applications</dd></dl>
+<dd> The default im cache file used by GTK+ applications</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> <code>GTK_PATH</code></p>
 <dl>
-<dt>
-</dt><dd> Prepends directories to the input method module path</dd></dl>
+<dd> Prepends directories to the input method module path</dd></dl>
 <p> <code>GTK_IM_MODULE_FILE</code></p>
 <dl>
-<dt>
-</dt><dd> Specifies an alternative im module cache for GTK+ applications</dd></dl>
+<dd> Specifies an alternative im module cache for GTK+ applications</dd></dl>

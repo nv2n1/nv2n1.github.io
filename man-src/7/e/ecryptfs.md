@@ -14,7 +14,7 @@ description: "eCryptfs – an enterprise-class cryptographic filesystem for linu
 <p>eCryptfs is a POSIX-compliant enterprise-class stacked cryptographic filesystem for Linux. It is derived from Erez Zadok&#8217;s Cryptfs, implemented through the FiST framework for generating stacked filesystems. eCryptfs extends Cryptfs to provide advanced key management and policy features. eCryptfs stores cryptographic metadata in the header of each file written, so that encrypted files can be copied between hosts; the file will be decryptable with the proper key, and there is no need to keep track of any additional information aside from what is already in the encrypted file itself. Think of eCryptfs as a sort of &quot;gnupgfs.&quot; </p>
 <h2>Options</h2>
 <p>KERNEL OPTIONS </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Parameters that apply to the eCryptfs kernel module.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Parameters that apply to the eCryptfs kernel module.</p>
 <dl>
 <dt><code>ecryptfs_sig=(fekek_sig)</code></dt>
 <dd>Specify the signature of the mount wide authentication token. The authentication token must be in the kernel keyring before the mount is performed. ecryptfs-manager or the eCryptfs mount helper can be used to construct the authentication token and add it to the keyring prior to mounting.</dd>
@@ -66,10 +66,8 @@ description: "eCryptfs – an enterprise-class cryptographic filesystem for linu
 <h2>See Also</h2>
 <dl>
 <dt><code><a href="/docs/linux/man/8-mount/">mount</a></code>(8)</dt>
-<dd>
-</dd><dt><i>/usr/share/doc/ecryptfs-utils/ecryptfs-faq.html</i></dt>
-<dd>
-</dd><dt><i><a rel="nofollow" href="http://ecryptfs.org/">http://ecryptfs.org/</a></i></dt>
+<dt><i>/usr/share/doc/ecryptfs-utils/ecryptfs-faq.html</i></dt>
+<dt><i><a rel="nofollow" href="http://ecryptfs.org/">http://ecryptfs.org/</a></i></dt>
 <dd>
 <h2>Notes</h2>
 <p>Do not run eCryptfs in verbose-mode unless you are doing so for the sole purpose of development, since secret values will be written out to the system log in that case. Make certain that your eCryptfs mount covers all locations where your applications may write sensitive data. In addition, use dm-crypt to encrypt your swap space with a random key on boot, or see <code><a href="/docs/linux/man/1-ecryptfs-setup-swap/">ecryptfs-setup-swap</a></code>(1). Passphrases have a maximum length of 64 characters. </p>

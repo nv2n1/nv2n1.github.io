@@ -33,11 +33,9 @@ description: "ndrdump – DCE/RPC Packet Parser and Dumper"
 <dt> 1.</dt>
 <dd> Samba</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.samba.org/">http://www.samba.org/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.samba.org/">http://www.samba.org/</a></dd></dl>
 <dt> 2.</dt>
 <dd> Samba Team</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.samba.org/samba/team/">http://www.samba.org/samba/team/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.samba.org/samba/team/">http://www.samba.org/samba/team/</a></dd></dl>
 </dl>

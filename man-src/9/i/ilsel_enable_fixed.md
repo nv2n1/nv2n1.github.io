@@ -13,8 +13,7 @@ description: "ilsel_enable_fixed – Enable an ILSEL set at a fixed interrupt le
 <h2>Arguments</h2>
 <p><i>set</i></p>
 <dl>
-<dd>
-</dd><dd>ILSEL source (see ilsel_source_t enum in include/asm-sh/ilsel.h).</dd></dl>
+<dd>ILSEL source (see ilsel_source_t enum in include/asm-sh/ilsel.h).</dd></dl>
 <p> <i>level</i></p>
 <dl>
 <dd>Interrupt level (1 &#8211; 15)</dd></dl>

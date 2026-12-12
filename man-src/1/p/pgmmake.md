@@ -27,7 +27,7 @@ description: "pgmmake – create a PGM image of a specified gray level and dimen
 <dl>
 <dt><code>-maxval=</code><i>maxval</i></dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>The maxval for the generated image.&nbsp;<wbr>&nbsp;<wbr>Default is 255. </dd>
+&nbsp;&nbsp;The maxval for the generated image.&nbsp;&nbsp;Default is 255. </dd>
 </dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-pbmmake/">pbmmake</a></code>(1) , <code><a href="/docs/linux/man/1-ppmmake/">ppmmake</a></code>(1) , <code>pgm</code>(1) </p>

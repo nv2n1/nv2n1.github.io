@@ -4,6 +4,7 @@ name: "stdhashstdexperimentalpropagate_const"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdhashstdexperimentalpropagate_const/"
+description: "std::hash(std::experimental::propagate_const) - std::hash(std::experimental::propagate_const)"
 ---
 
 std::hash(std::experimental::propagate_const) - std::hash(std::experimental::propagate_const)
@@ -23,5 +24,5 @@ For a given std::experimental::propagate_const&lt;T&gt; p, this specialization e
 <h2>See also</h2>
 
 hash hash function object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

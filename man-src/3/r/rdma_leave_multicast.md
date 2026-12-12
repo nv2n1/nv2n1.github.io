@@ -4,6 +4,7 @@ name: "rdma_leave_multicast"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_leave_multicast/"
+description: "rdma_leave_multicast - Leaves a multicast group."
 ---
 
 rdma_leave_multicast - Leaves a multicast group.

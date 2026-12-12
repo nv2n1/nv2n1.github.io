@@ -23,48 +23,41 @@ description: "opatmmtool"
 <dt>-f <i>file</i></dt>
 <dd> File parameter for <i>fileversion</i>, <i>update</i>, and <i>dumpotp</i> operations. </dd>
 <dt>
-&nbsp;<wbr><i>operation</i>&nbsp;<wbr></dt>
+&nbsp;<i>operation</i>&nbsp;</dt>
 <dd> Includes one of the following: </dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> reboot Reboots the TMM.</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> fwversion Reports the current firmware version.</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> fileversion Reports the file version. Requires -f <i>fw_file</i> option.</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> update Performs a firmware update. Requires -f <i>fw_file</i> option.</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> dumpotp Dumps the one-time programmable (OTP) region. Requires -f <i>output_file</i> option.</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> lockotp Locks the one-time programmable (OTP) region.</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> status Displays the current GPIO pin status.</dd></dl>
 </dl>
 </dl>

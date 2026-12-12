@@ -9,7 +9,7 @@ description: "inxi – Info script for console and IRC."
 
 <p>inxi &#8211; Info script for console and IRC. </p>
 <h2>Synopsis</h2>
-<p><code>inxi</code> <code>inxi </code>[<code>-AbCdDfFGhHiIlMnNopPrsSu</code>] [<code>-c NUMBER</code>] [<code>-v NUMBER</code>] <code>inxi </code>[<code>-t </code>(<code>c</code> or<code> m</code> or<code> cm</code> or<code> cm NUMBER</code>)] [<code>-x LETTER</code>(<code>s</code>)] [<code>-xx LETTER</code>] <code>inxi </code>[<code>&#8211;help</code>] [<code>&#8211;recommends</code>] [<code>&#8211;version</code>] [<code>-@ NUMBER</code>] </p>
+<p><code>inxi</code> <code>inxi </code>[<code>-AbCdDfFGhHiIlMnNopPrsSu</code>] [<code>-c NUMBER</code>] [<code>-v NUMBER</code>] <code>inxi </code>[<code>-t </code>(<code>c</code> or<code> m</code> or<code> cm</code> or<code> cm NUMBER</code>)] [<code>-x LETTER</code>(<code>s</code>)] [<code>-xx LETTER</code>] <code>inxi </code>[<code>--help</code>] [<code>--recommends</code>] [<code>--version</code>] [<code>-@ NUMBER</code>] </p>
 <h2>Description</h2>
 <p><code>inxi</code> forum posts as well &#8211; for the same reason. It is is a fork of locsmif&#8217;s largely unmaintained yet very clever, infobash script. inxi is co-developed, a group project, primarily with trash80 on the programming side. But the nice people at irc.oftc.net channel #linux-smokers-club all really have to be considered to be co-developers because of their non-stop enthusiasm and willingness to provide real time testing and debugging of inxi development. Without a wide range of diverse Linux kernel based Free Desktop systems to test on, we could never have gotten inxi to be as reliable and solid as it&#8217;s turning out to be. And of course, locsmif, who figured out a lot of the core methods, logic, and tricks used in inxi, has to be considered as a primary author as well, even if inxi has been officially forked from his infobash script. </p>
 <h2>Notes For All Users For The Options Section</h2>
@@ -24,22 +24,18 @@ description: "inxi – Info script for console and IRC."
 <dd>Shows basic output, short form (previously -d). Same as: inxi -v 2</dd>
 <dt><code>-c </code>[<code>0</code>&#8211;<code>32</code>]</dt>
 <dd>Available color schemes. Scheme number is required.<br/>
-&nbsp;<wbr>&nbsp;<wbr> Supported color schemes: 0-32. </dd>
+&nbsp;&nbsp; Supported color schemes: 0-32. </dd>
 <dt><code>-c </code>[<code>94</code>&#8211;<code>99</code>]</dt>
 <dd>Color selectors run a color selector option prior to inxi starting which lets you set the config file value for the selection. </dd>
 <p> Color selectors for each type display </p>
 <p> (NOTE: irc and global only show safe color set):</p>
 <dt><code> -c 94 </code> Console, out of X</dt>
-<dd>
-</dd><dt><code> -c 95 </code> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Terminal, running in X &#8211; like xTerm</dt>
-<dd>
-</dd><dt><code> -c 96 </code> Gui IRC, running in X &#8211; like Xchat, Quassel,</dt>
+<dt><code> -c 95 </code> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Terminal, running in X &#8211; like xTerm</dt>
+<dt><code> -c 96 </code> Gui IRC, running in X &#8211; like Xchat, Quassel,</dt>
 <dd>Konversation etc.</dd>
-<dt><code> -c 97 </code><tt>&nbsp;<wbr></tt>Console IRC running in X &#8211; like irssi in xTerm</dt>
-<dd>
-</dd><dt><code> -c 98 </code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Console IRC not in X</dt>
-<dd>
-</dd><dt><code> -c 99 </code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Global &#8211; Overrides/removes all settings.</dt>
+<dt><code> -c 97 </code><tt>&nbsp;</tt>Console IRC running in X &#8211; like irssi in xTerm</dt>
+<dt><code> -c 98 </code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Console IRC not in X</dt>
+<dt><code> -c 99 </code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Global &#8211; Overrides/removes all settings.</dt>
 <dd>Setting specific removes global. </dd>
 <dt><code>-C </code></dt>
 <dd>Show full CPU output, including per CPU clockspeed.</dd>
@@ -55,7 +51,7 @@ description: "inxi – Info script for console and IRC."
 <dd>Show Graphic card information (card, x type, resolution, glx renderer, version).</dd>
 <dt><code>-h </code></dt>
 <dd>This help menu.</dd>
-<dt><code>&#8211;help </code></dt>
+<dt><code>--help </code></dt>
 <dd>Same as -h</dd>
 <dt><code>-H </code></dt>
 <dd>This help menu, plus developer options. Do not use dev options in normal operation!</dd>
@@ -85,15 +81,14 @@ description: "inxi – Info script for console and IRC."
 <p> (as distro data is collected more will be added. If your&#8217;s is missing please show us how to get this information and we&#8217;ll try to add it.)</p>
 <dt><code>-R</code></dt>
 <dd>Show RAID data. Shows RAID devices, states, levels, and components, and extra data with -x/-xx. If device is resyncing, shows resync progress line as well.</dd>
-<dt><code>&#8211;recommends </code></dt>
+<dt><code>--recommends </code></dt>
 <dd>Checks inxi application dependencies + recommends, and directories, then shows what package(s) you need to install to add support for that feature.</dd>
 <dt><code>-s</code></dt>
 <dd>Show sensors output (if sensors installed/configured): mobo/cpu/gpu temp; detected fan speeds. Gpu temp only for Fglrx/Nvidia drivers. Nvidia shows screen number for &gt; 1 screens.</dd>
 <dt><code>-S </code></dt>
 <dd>Show System information: host name, kernel, desktop environment (if in X), distro</dd>
 <dt><code>-t </code>[<code>c</code> or<code> m</code> or<code> cm</code> or<code> cm NUMBER</code>]- Show processes.</dt>
-<dd>
-</dd><dt><code>-t c </code></dt>
+<dt><code>-t c </code></dt>
 <dd>cpu</dd>
 <dt><code>-t m </code></dt>
 <dd>memory</dd>
@@ -106,9 +101,9 @@ description: "inxi – Info script for console and IRC."
 <dd>Auto-update script. Note: if you installed as root, you must be root to update, otherwise user is fine.</dd>
 <dt><code>-V </code></dt>
 <dd>inxi version information. Prints information then exits.</dd>
-<dt><code>&#8211;version </code></dt>
+<dt><code>--version </code></dt>
 <dd>same as -V</dd>
-<dt><code>-v<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></code></dt>
+<dt><code>-v<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></code></dt>
 <dd>Script verbosity levels. Verbosity level number is required. Should not be used with -b or -F. </dd>
 <p> Supported levels: 0-7 Examples :<i> inxi -v 4 </i> or <i> inxi -v4</p>
 <dt></i><code>-v 0 </code></dt>
@@ -145,10 +140,8 @@ description: "inxi – Info script for console and IRC."
 <dt><code>-x -I</code></dt>
 <dd>&#8211; Show system GCC, default. With -xx, also show other installed GCC versions.</dd>
 <dt><code>-x -N -A </code>&#8211; Adds version/port(s)/driver version (if available) for Network/Audio;</dt>
-<dd>
-</dd><dt><code>-x -N -A -G </code>&#8211; Network, audio, graphics, shows PCI Bus ID/Usb ID number of card</dt>
-<dd>
-</dd><dt><code>-x -R </code></dt>
+<dt><code>-x -N -A -G </code>&#8211; Network, audio, graphics, shows PCI Bus ID/Usb ID number of card</dt>
+<dt><code>-x -R </code></dt>
 <dd>&#8211; Shows component raid id. Adds second RAID Info line: raid level; report on drives (like 5/5); blocks; chunk size; bitmap (if present). Resync line, shows blocks synced/total blocks.</dd>
 <dt><code>-x -S </code></dt>
 <dd>&#8211; Desktop toolkit if avaliable (GNOME/XFCE/KDE only); Kernel gcc version</dd>
@@ -170,7 +163,7 @@ description: "inxi – Info script for console and IRC."
 <dd>Adds security filters for IP addresses, Mac, and user home directory name. Default on for irc clients.</dd>
 <dt><code>-Z </code></dt>
 <dd>Absolute override for output filters. Useful for debugging networking issues in irc for example.</dd>
-<dd></dd></dl>
+</dl>
 <h2>Debugging Options</h2>
 <dl>
 <dt><code>-% </code></dt>
@@ -200,19 +193,15 @@ description: "inxi – Info script for console and IRC."
 <h2>Supported Irc Clients</h2>
 <dl>
 <dt>BitchX Gaim/Pidgin ircII Irssi Konversation Kopete KSirc KVIrc Weechat Xchat</dt>
-<dd></dd></dl>
+</dl>
 <h2>Initialization File</h2>
 <dl>
 <dt>inxi will read the following configuration/initialization files in the following order:</dt>
-<dd>
-</dd><dt>/etc/inxi.conf</dt>
-<dd>
-</dd><dt>$HOME/.inxi/inxi.conf</dt>
-<dd>
-</dd><dt>See wiki pages for more information on how to set these up:</dt>
-<dd>
-</dd><dt><i><a rel="nofollow" href="http://code.google.com/p/inxi/wiki/script_configuration_files">http://code.google.com/p/inxi/wiki/script_configuration_files</a> </i></dt>
-<dd></dd></dl>
+<dt>/etc/inxi.conf</dt>
+<dt>$HOME/.inxi/inxi.conf</dt>
+<dt>See wiki pages for more information on how to set these up:</dt>
+<dt><i><a rel="nofollow" href="http://code.google.com/p/inxi/wiki/script_configuration_files">http://code.google.com/p/inxi/wiki/script_configuration_files</a> </i></dt>
+</dl>
 <h2>Bugs</h2>
 <p>Please report bugs using the following resources: </p>
 <p> inxi wiki, file an issue report: <i><a rel="nofollow" href="http://code.google.com/p/inxi/issues/list">http://code.google.com/p/inxi/issues/list</a> </i> </p>

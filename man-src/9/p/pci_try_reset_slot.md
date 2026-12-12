@@ -4,6 +4,7 @@ name: "pci_try_reset_slot"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_try_reset_slot/"
+description: "pci_try_reset_slot - Try to reset a PCI slot"
 ---
 
 pci_try_reset_slot - Try to reset a PCI slot
@@ -15,7 +16,7 @@ pci_try_reset_slot - Try to reset a PCI slot
 <h2>Arguments</h2>
 
 <i>slot</i>
-<dl><dd></dd><dd>PCI slot to reset</dd></dl>
+<dl><dd>PCI slot to reset</dd></dl>
 
 <h2>Description</h2>
 

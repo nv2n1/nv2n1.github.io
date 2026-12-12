@@ -5,6 +5,7 @@ name: "mlx5dv_create_flow"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_create_flow/"
+description: "mlx5dv_create_flow - creates a steering flow rule"
 ---
 
 mlx5dv_create_flow - creates a steering flow rule 
@@ -12,8 +13,7 @@ mlx5dv_create_flow - creates a steering flow rule
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 struct ibv_flow *
 mlx5dv_create_flow(struct mlx5dv_flow_matcher *flow_matcher,
@@ -40,8 +40,7 @@ mlx5dv_create_flow(struct mlx5dv_flow_matcher *flow_matcher,
 <h3>actions_attr</h3>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 struct mlx5dv_flow_action_attr {
     enum mlx5dv_flow_action_type type;
     union {

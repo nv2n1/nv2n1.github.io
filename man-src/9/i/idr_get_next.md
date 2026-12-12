@@ -13,8 +13,7 @@ description: "idr_get_next – lookup next object of id to given id."
 <h2>Arguments</h2>
 <p><i>idp</i></p>
 <dl>
-<dd>
-</dd><dd>idr handle</dd></dl>
+<dd>idr handle</dd></dl>
 <p> <i>nextidp</i></p>
 <dl>
 <dd>pointer to lookup key</dd></dl>

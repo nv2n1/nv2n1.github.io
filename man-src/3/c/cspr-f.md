@@ -22,7 +22,7 @@ description: "cspr.f –"
  A := alpha*x*x**H + A,
  where alpha is a complex scalar, x is an n element vector and A is an
  n by n symmetric matrix, supplied in packed form.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -75,7 +75,7 @@ description: "cspr.f –"
  Note that the imaginary parts of the diagonal elements need
  not be set, they are assumed to be zero, and on exit they
  are set to zero.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

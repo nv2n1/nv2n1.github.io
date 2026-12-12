@@ -11,15 +11,15 @@ description: "gdbmtool – examine and modify a GDBM database"
 <p> gdbmtool &#8211; examine and modify a GDBM database</p>
 <h2>SYNOPSIS</h2>
 <p> <code>gdbmtool</code> [<code>-lmNnqrs</code>] [<code>-b</code> <i>SIZE</i>] [<code>-c</code> <i>SIZE</i>]<br/>
-&nbsp;<wbr>[<code>-f</code>&nbsp;<wbr><i>FILE</i>]&nbsp;<wbr>[<code>&#8211;block-size</code>=<i>SIZE</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;cache-size</code>=<i>SIZE</i>]&nbsp;<wbr>[<code>&#8211;file</code>&nbsp;<wbr><i>FILE</i>]&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;newdb</code>]&nbsp;<wbr>[<code>&#8211;no-lock</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;no-mmap</code>]&nbsp;<wbr>[<code>&#8211;norc</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;quiet</code>]&nbsp;<wbr>[<code>&#8211;read-only</code>]&nbsp;<wbr>[<code>&#8211;synchronize</code>]&nbsp;<wbr>[<i>DBFILE</i>] </p>
-<p> <code>gdbmtool</code> [<code>-Vh</code>] ][<code>&#8211;help</code>] [<code>&#8211;usage</code>] [<code>&#8211;version</code>]</p>
+&nbsp;[<code>-f</code>&nbsp;<i>FILE</i>]&nbsp;[<code>--block-size</code>=<i>SIZE</i>]<br/>
+&nbsp;&nbsp;&nbsp;[<code>--cache-size</code>=<i>SIZE</i>]&nbsp;[<code>--file</code>&nbsp;<i>FILE</i>]&nbsp;&nbsp;[<code>--newdb</code>]&nbsp;[<code>--no-lock</code>]<br/>
+&nbsp;&nbsp;&nbsp;[<code>--no-mmap</code>]&nbsp;[<code>--norc</code>]<br/>
+&nbsp;&nbsp;&nbsp;[<code>--quiet</code>]&nbsp;[<code>--read-only</code>]&nbsp;[<code>--synchronize</code>]&nbsp;[<i>DBFILE</i>] </p>
+<p> <code>gdbmtool</code> [<code>-Vh</code>] ][<code>--help</code>] [<code>--usage</code>] [<code>--version</code>]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>gdbmtool</code> utility allows you to view and modify an existing GDBM database or to create a new one. </p>
-<p> The <i>DBFILE</i> argument supplies the name of the database to open. If not supplied, the default name <code>junk.gdbm</code> is used instead. If the named database does not exist, it will be created. An existing database can be cleared (i.e. all records removed from it) using the <code>&#8211;newdb</code> option (see below). </p>
-<p> Unless the <code>-N</code> (<code>&#8211;norc</code>) option is given, after startup <code>gdbmtool</code> looks for file named <code>.gdbmtoolrc</code> first in the current working directory, and, if not found there, in the home directory of the user who started the program. If found, this file is read and interpreted as a list of <code>gdbmtool</code> commands. </p>
+<p> The <i>DBFILE</i> argument supplies the name of the database to open. If not supplied, the default name <code>junk.gdbm</code> is used instead. If the named database does not exist, it will be created. An existing database can be cleared (i.e. all records removed from it) using the <code>--newdb</code> option (see below). </p>
+<p> Unless the <code>-N</code> (<code>--norc</code>) option is given, after startup <code>gdbmtool</code> looks for file named <code>.gdbmtoolrc</code> first in the current working directory, and, if not found there, in the home directory of the user who started the program. If found, this file is read and interpreted as a list of <code>gdbmtool</code> commands. </p>
 <p> Then <code>gdbmtool</code> starts a loop, in which it reads commands from the standard input, executes them and prints the results on the standard output. If the standard input is attached to a console, the program runs in interactive mode. </p>
 <p> The program terminates when the <code>quit</code> command is given, or end-of-file is detected on its standard input. </p>
 <p> A <code>gdbmtool</code> command consists of a command verb, optionally followed by one or more arguments, separated by any amount of white space. A command verb can be entered either in full or in an abbreviated form, as long as that abbreviation does not match any other verb. </p>
@@ -39,29 +39,29 @@ description: "gdbmtool – examine and modify a GDBM database"
  character effectively removes that character, allowing to split long arguments over several input lines.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-b</code>, <code>&#8211;block-size</code>=<i>SIZE</i></dt>
+<dt><code>-b</code>, <code>--block-size</code>=<i>SIZE</i></dt>
 <dd> Set block size.</dd>
-<dt><code>-c</code>, <code>&#8211;cache-size</code>=<i>SIZE</i></dt>
+<dt><code>-c</code>, <code>--cache-size</code>=<i>SIZE</i></dt>
 <dd> Set cache size.</dd>
-<dt><code>-f</code>, <code>&#8211;file</code>=<i>FILE</i></dt>
+<dt><code>-f</code>, <code>--file</code>=<i>FILE</i></dt>
 <dd> Read commands from <i>FILE</i>, instead of from the standard input.</dd>
-<dt><code>-l</code>, <code>&#8211;no-lock</code></dt>
+<dt><code>-l</code>, <code>--no-lock</code></dt>
 <dd> Disable file locking.</dd>
-<dt><code>-m</code>, <code>&#8211;no-mmap</code></dt>
+<dt><code>-m</code>, <code>--no-mmap</code></dt>
 <dd> Do not use <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2).</dd>
-<dt><code>-n</code>, <code>&#8211;newdb</code></dt>
+<dt><code>-n</code>, <code>--newdb</code></dt>
 <dd> Create the database, truncating it if it already exists.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Don&#8217;t print initial banner.</dd>
-<dt><code>-r</code>, <code>&#8211;read-only</code></dt>
+<dt><code>-r</code>, <code>--read-only</code></dt>
 <dd> Open database in read-only mode.</dd>
-<dt><code>-s</code>, <code>&#8211;synchronize</code></dt>
+<dt><code>-s</code>, <code>--synchronize</code></dt>
 <dd> Synchronize to disk after each write.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print a short usage summary.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Print a list of available options.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print program version</dd></dl>
 <h2>SHELL COMMANDS</h2>
 <dl>

@@ -4,6 +4,7 @@ name: "ncl_agpwrt"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_agpwrt/"
+description: "AGPWRT - Provides a way for the user to change the style of all text strings drawn by Autograph."
 ---
 
 AGPWRT - Provides a way for the user to change the style of all text strings drawn by Autograph. 

@@ -19,19 +19,19 @@ description: "zeitgeist-daemon – D-Bus interface providing a log of activities
 <h2>OPTIONS</h2>
 <p> The program follows the usual GNU command line syntax, with options starting with two dashes (`&#8211;&#8216;). A summary of options is included below.</p>
 <dl>
-<dt><code>&#8211;no-datahub</code></dt>
+<dt><code>--no-datahub</code></dt>
 <dd> Do not start <code>zeitgeist-datahub</code> together with this daemon.</dd>
-<dt><code>-r, &#8211;replace</code></dt>
+<dt><code>-r, --replace</code></dt>
 <dd> Replace any existing Zeitgeist instance if there is one already running. If this option isn&#8217;t used, <code>zeitgeist-daemon</code> will refuse to start if another running instance is found.</dd>
-<dt><code>&#8211;log-level=</code><i>LOG_LEVEL</i></dt>
+<dt><code>--log-level=</code><i>LOG_LEVEL</i></dt>
 <dd> Specifies how much information should be printed to the standard output. Possible values are: DEBUG, INFO, WARNING, ERROR, CRITICAL.</dd>
-<dt><code>&#8211;log-file=</code><i>LOG_FILE</i></dt>
+<dt><code>--log-file=</code><i>LOG_FILE</i></dt>
 <dd> Specifies a file to which log output will be appended.</dd>
-<dt><code>-q, &#8211;quit</code></dt>
+<dt><code>-q, --quit</code></dt>
 <dd> Stop a currently running Zeitgeist instance and exit. This lets Zeitgeist finish any operation it may currently be doing.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Shows which version of Zeitgeist is being executed.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Shows a short help message listing all supported options. </dd>
 </dl>
 <h2>ENVIRONMENT VARIABLES</h2>
@@ -48,8 +48,7 @@ description: "zeitgeist-daemon – D-Bus interface providing a log of activities
 <h2>SIGNALS</h2>
 <p> <i>SIGHUP</i>: zeitgeist-daemon will shut itself down in a clean way.</p>
 <dl>
-<dt>
-</dt><dd> It is recommended that system updates of Zeitgeist send this signal to all running instances of zeitgeist-daemon. DBus activation will make sure the updated software is automatically restarted when needed. </dd>
+<dd> It is recommended that system updates of Zeitgeist send this signal to all running instances of zeitgeist-daemon. DBus activation will make sure the updated software is automatically restarted when needed. </dd>
 </dl>
 <h2>EXIT CODES</h2>
 <dl>

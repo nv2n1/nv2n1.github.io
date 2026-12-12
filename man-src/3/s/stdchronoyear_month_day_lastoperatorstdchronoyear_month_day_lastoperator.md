@@ -4,6 +4,7 @@ name: "stdchronoyear_month_day_lastoperatorstdchronoyear_month_day_lastoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoyear_month_day_lastoperatorstdchronoyear_month_day_lastoperator/"
+description: "std::chrono::year_month_day_last::operator+=,std::chrono::year_month_day_last::operator-= -..."
 ---
 
 std::chrono::year_month_day_last::operator+=,std::chrono::year_month_day_last::operator-= - std::chrono::year_month_day_last::operator+=,std::chrono::year_month_day_last::operator-=
@@ -39,6 +40,6 @@ ymdl += kilomonths{1}; // OK
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;adds or subtracts a year_month_day_last and some number of years or months 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;adds or subtracts a year_month_day_last and some number of years or months 
 operator+ <i>(public member function)</i> 
 operator- 

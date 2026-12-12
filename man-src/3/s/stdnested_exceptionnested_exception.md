@@ -4,6 +4,7 @@ name: "stdnested_exceptionnested_exception"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnested_exceptionnested_exception/"
+description: "std::nested_exception::~nested_exception - std::nested_exception::~nested_exception"
 ---
 
 std::nested_exception::~nested_exception - std::nested_exception::~nested_exception

@@ -23,7 +23,7 @@ description: "zsteqr.f –"
  The eigenvectors of a full or band complex Hermitian matrix can also
  be found if ZHETRD or ZHPTRD or ZHBTRD has been used to reduce this
  matrix to tridiagonal form.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>COMPZ</i> </dd>
@@ -74,7 +74,7 @@ description: "zsteqr.f –"
  and E contain the elements of a symmetric tridiagonal
  matrix which is unitarily similar to the original
  matrix.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

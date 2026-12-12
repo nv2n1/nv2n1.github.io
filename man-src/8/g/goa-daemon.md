@@ -10,7 +10,7 @@ description: "goa-daemon – GNOME Online Accounts Daemon"
 <p>goa-daemon &#8211; GNOME Online Accounts Daemon</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>goa-daemon</code> [<code>&#8211;help</code>] [<code>&#8211;replace</code>]</dt></dl>
+<dt> <code>goa-daemon</code> [<code>--help</code>] [<code>--replace</code>]</dt></dl>
 <h2>Description</h2>
 <dd>The <code>goa-daemon</code> program provides the <i>org.gnome.OnlineAccounts</i> name on the session message bus. Users or administrators should never need to start this daemon as it will be automatically started by <code><a href="/docs/linux/man/1-dbus-daemon/">dbus-daemon</a></code>(1) whenever an application sends a D-Bus message to the <i>org.gnome.OnlineAccounts</i> name on the session bus.</dd>
 <h2>Configuration File</h2>
@@ -19,10 +19,10 @@ description: "goa-daemon – GNOME Online Accounts Daemon"
 <h2>Secrets</h2>
 <p>The <code>goa-daemon</code> program stores secrets (such as OAuth tokens) in m[blue]<code>GNOME Keyring</code>m[][2]. The format of the stored secrets is private and 3rd party programs or libraries should never read, modify or delete these secrets.</p>
 <h2>Options</h2>
-<p><code>&#8211;replace</code></p>
+<p><code>--replace</code></p>
 <dl>
 <dd>Replace existing instance.</dd></dl>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
 <dd>Show help options.</dd></dl>
 <h2>Author</h2>

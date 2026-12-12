@@ -33,28 +33,27 @@ description: "oping – send ICMP ECHO_REQUEST to network hosts"
 <dt><code>-D</code> <i>interface name</i></dt>
 <dd>Set the outgoing network device to use.</dd>
 <dt><code>-f</code> <i>filename</i></dt>
-<dd>Instead of specifying hostnames on the command line, read them from <i>filename</i>. If <i>filename</i> is <code>&#8211;</code>, read from <tt>&quot;STDIN&quot;</tt>. </dd>
-<p> If <i>oping</i> is installed with the SetUID-bit, it will set the effective UID to the real UID before opening the file. In the special (but common) case that <i>oping</i> is owned by the super-user (UID&nbsp;<wbr>0), this means that privileges are temporarily dropped before opening the file, in order to prevent users from reading arbitrary files on the system. </p>
-<p> If your system doesn&#8217;t provide <i>saved set-user IDs</i> (this was an optional feature before POSIX&nbsp;<wbr>2001), the behavior is different because it is not possible to <i>temporarily</i> drop privileges. The alternative behavior is: If the real user ID (as returned by <i><a href="/docs/linux/man/2-getuid/">getuid</a></i>(2)) and the effective user ID (as returned by <i><a href="/docs/linux/man/2-geteuid/">geteuid</a></i>(2)) differ, the only argument allowed for this option is &#8220;-&#8221; (i.e. standard input).</p>
+<dd>Instead of specifying hostnames on the command line, read them from <i>filename</i>. If <i>filename</i> is <code>--</code>, read from <tt>&quot;STDIN&quot;</tt>. </dd>
+<p> If <i>oping</i> is installed with the SetUID-bit, it will set the effective UID to the real UID before opening the file. In the special (but common) case that <i>oping</i> is owned by the super-user (UID&nbsp;0), this means that privileges are temporarily dropped before opening the file, in order to prevent users from reading arbitrary files on the system. </p>
+<p> If your system doesn&#8217;t provide <i>saved set-user IDs</i> (this was an optional feature before POSIX&nbsp;2001), the behavior is different because it is not possible to <i>temporarily</i> drop privileges. The alternative behavior is: If the real user ID (as returned by <i><a href="/docs/linux/man/2-getuid/">getuid</a></i>(2)) and the effective user ID (as returned by <i><a href="/docs/linux/man/2-geteuid/">geteuid</a></i>(2)) differ, the only argument allowed for this option is &#8220;-&#8221; (i.e. standard input).</p>
 <dt><code>-Q</code> <i>qos</i></dt>
 <dd>Specify the <i>Quality of Service</i> (QoS) for outgoing packets. This is a somewhat tricky option, since the meaning of the bits in the IPv4 header has been revised several times. </dd>
 <p> The currently recommended method is <i>Differentiated Services</i> which is used in IPv6 headers as well. There are shortcuts for various predefined <i>per-hop behaviors</i> (PHBs):</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>be</code></dt>
 <dd>Selects the <i>Best Effort</i> behavior. This is the default behavior.</dd>
 <dt><code>ef</code></dt>
-<dd>Selects the <i>Expedited Forwarding</i> (EF) per-hop behavior, as defined in <i></i><i>RFC</i><i>&nbsp;<wbr>3246</i>. This PHB is characterised by low delay, low loss and low jitter, i.e. high priority traffic.</dd>
+<dd>Selects the <i>Expedited Forwarding</i> (EF) per-hop behavior, as defined in <i></i><i>RFC</i><i>&nbsp;3246</i>. This PHB is characterised by low delay, low loss and low jitter, i.e. high priority traffic.</dd>
 <dt><code>va</code></dt>
-<dd>Selects the <i>Voice Admitted</i> (VA) per-hop behavior, as defined in <i></i><i>RFC</i><i>&nbsp;<wbr>5865</i>. This traffic class is meant for <i>Voice over </i><i>IP</i><i></i> (VoIP) traffic which uses <i>Call Admission Control</i> (CAC) for reserving network capacity.</dd>
+<dd>Selects the <i>Voice Admitted</i> (VA) per-hop behavior, as defined in <i></i><i>RFC</i><i>&nbsp;5865</i>. This traffic class is meant for <i>Voice over </i><i>IP</i><i></i> (VoIP) traffic which uses <i>Call Admission Control</i> (CAC) for reserving network capacity.</dd>
 <dt><code>af</code><i>c</i><i>p</i></dt>
 <dd>Selects one of 12 differentiated services code points (DSCPs), which are organized in four <i>classes</i> with three <i>priorities</i> each. Therefore, <i>c</i> must be a number between 1 through 4 and <i>p</i> must be a number between 1 through 3, for example &#8220;af13&#8221;, &#8220;af22&#8221; and &#8220;af41&#8221;. In each class, the lower priority number takes precedence over the higher priority number.</dd>
 <dt><code>cs</code><i>n</i></dt>
-<dd>Selects one of the eight <i>Class Selector</i> PHBs. <i>n</i> is a number between 0 through 7. The class selectors have been defined to be compatible to the <i>Precedence</i> field in the IPv4 header as defined in <i></i><i>RFC</i><i>&nbsp;<wbr>791</i>. Please note that &#8220;cs0&#8221; is synonymous to &#8220;be&#8221;.</dd></dl>
+<dd>Selects one of the eight <i>Class Selector</i> PHBs. <i>n</i> is a number between 0 through 7. The class selectors have been defined to be compatible to the <i>Precedence</i> field in the IPv4 header as defined in <i></i><i>RFC</i><i>&nbsp;791</i>. Please note that &#8220;cs0&#8221; is synonymous to &#8220;be&#8221;.</dd></dl>
 </dl>
 <dl>
-<dd>The old definition of the same bits in the IPv4 header was as <i>Type of Service</i> (ToS) field, specified in <i></i><i>RFC</i><i>&nbsp;<wbr>1349</i>. It defined four possible values which have appropriate aliases. Please note that this use of the bits is <code>deprecated</code> and the meaning is limited to IPv4!</dd>
+<dd>The old definition of the same bits in the IPv4 header was as <i>Type of Service</i> (ToS) field, specified in <i></i><i>RFC</i><i>&nbsp;1349</i>. It defined four possible values which have appropriate aliases. Please note that this use of the bits is <code>deprecated</code> and the meaning is limited to IPv4!</dd>
 <dl>
 <dt><code>lowdelay</code></dt>
 <dd>Minimize delay</dd>

@@ -4,6 +4,7 @@ name: "smokeping_probes_echopingplugin"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_echopingplugin/"
+description: "Smokeping::probes::EchoPingPlugin - a basis for using echoping (1) plugins as probes for SmokePing"
 ---
 
 Smokeping::probes::EchoPingPlugin - a basis for using 

@@ -16,17 +16,14 @@ description: "tracker-writeback-3 – Used to write metadata set in Tracker back
 <p> <code>tracker-writeback</code> writes metadata from the Tracker database back into files only. Currently support is limited to XMP metadata (which covers PNG, JPEG, TIFF, MP4 and 3GPP formats), play lists (which covers MPEGURL, SCPLS and IRIVER formats) and taglib supported mime types (which covers MP3, MP4, OGG, WAV, FLAC and some Windows media formats). </p>
 <p> Data is only written back if write-back is enabled in the tracker-miner-fs configuration.</p>
 <h2>OPTIONS</h2>
-<p> <code>-?, &#8211;help</code></p>
+<p> <code>-?, --help</code></p>
 <dl>
-<dt>
-</dt><dd> Show summary of options.</dd></dl>
-<p> <code>-V, &#8211;version</code></p>
+<dd> Show summary of options.</dd></dl>
+<p> <code>-V, --version</code></p>
 <dl>
-<dt>
-</dt><dd> Returns the version of this binary.</dd></dl>
-<p> <code>-d, &#8211;disable-shutdown</code></p>
+<dd> Returns the version of this binary.</dd></dl>
+<p> <code>-d, --disable-shutdown</code></p>
 <dl>
-<dt>
-</dt><dd> Disable shutting down after 30 seconds of inactivity.</dd></dl>
+<dd> Disable shutting down after 30 seconds of inactivity.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-tracker-miner-fs-3/">tracker-miner-fs-3</a></code>(1). <code><a href="/docs/linux/man/1-tracker3-extract/">tracker3-extract</a></code>(1). </p>

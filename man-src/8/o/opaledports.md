@@ -21,7 +21,7 @@ description: "opaledports"
 <dd>Port to send through/to. Default is first active port. </dd>
 <dt>-C</dt>
 <dd>Clears beaconing LED on all ports. </dd>
-<dd></dd></dl>
+</dl>
 <p> <code>NOTE:</code> If -C is entered, no other options are valid. </p>
 <dl>
 <dt>-s</dt>
@@ -31,14 +31,12 @@ description: "opaledports"
 <dt>on|off</dt>
 <dd>Action to perform. Options include: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>on Turns on beaconing LED. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>off Turns off beaconing LED. </dd>
 </dl>
 </dl>

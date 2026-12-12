@@ -4,6 +4,7 @@ name: "stdfputwc"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfputwc/"
+description: "std::fputwc - std::fputwc"
 ---
 
 std::fputwc - std::fputwc
@@ -26,11 +27,11 @@ ch on success, WEOF on failure. If an encoding error occurs, errno is set to EIL
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes a character to a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes a character to a file stream 
 fputc <i>(function)</i> 
 putc 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes a wide string to a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes a wide string to a file stream 
 fputws <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets a wide character from a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets a wide character from a file stream 
 fgetwc <i>(function)</i> 
 getwc 

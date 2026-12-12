@@ -13,8 +13,7 @@ description: "trace_block_rq_requeue – place block IO request back on a queue"
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>queue holding operation</dd></dl>
+<dd>queue holding operation</dd></dl>
 <p> <i>rq</i></p>
 <dl>
 <dd>block IO operation request</dd></dl>

@@ -32,7 +32,7 @@ description: "SDL_GetModState – Get the state of modifier keys."
  KMOD_MODE = 0x4000,
 } SDLMod;</tt></pre>
 </dl>
-<p>&nbsp;<wbr>SDL also defines the following symbols for convenience:&nbsp;<wbr> </p>
+<p>&nbsp;SDL also defines the following symbols for convenience:&nbsp; </p>
 <dl COMPACT>
 <dd>
 <pre><tt>#define KMOD_CTRL (KMOD_LCTRL|KMOD_RCTRL)

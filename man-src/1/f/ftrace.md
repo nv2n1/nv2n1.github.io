@@ -11,7 +11,7 @@ description: "ftrace – trace system calls, function calls and signals"
 <p> ftrace &#8211; trace system calls, function calls and signals </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>ftrace</code> [-f] [-follow] [-dl] [-m] [-o=<i>FILE</i>] [-p=<i>PID</i>&#8230;] [-pc] [-sys=<i>SYSCALL</i>[,<i>SYSCALL</i>&#8230;]] [-sig=<i>SIG</i>[,<i>SIG</i>&#8230;]] [-sym=<i>RULE</i>[,<i>RULE</i>&#8230;]] [-addr=<i>RULE</i>[,<i>RULE</i>&#8230;]] [-stack] [&#8211;] <i>command</i>&nbsp;<wbr>[<i>arguments</i>&#8230;]</dt></dl>
+<dt> <code>ftrace</code> [-f] [-follow] [-dl] [-m] [-o=<i>FILE</i>] [-p=<i>PID</i>&#8230;] [-pc] [-sys=<i>SYSCALL</i>[,<i>SYSCALL</i>&#8230;]] [-sig=<i>SIG</i>[,<i>SIG</i>&#8230;]] [-sym=<i>RULE</i>[,<i>RULE</i>&#8230;]] [-addr=<i>RULE</i>[,<i>RULE</i>&#8230;]] [-stack] [&#8211;] <i>command</i>&nbsp;[<i>arguments</i>&#8230;]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>ftrace</code></p>
 <dd>starts given <i>command</i> and according to tracing script given via command-line arguments, it traces its system calls, symbol entry points in general, and possibly other events as well. It uses the Frysk framework to implement tracing. </dd>
@@ -19,67 +19,53 @@ description: "ftrace – trace system calls, function calls and signals"
 <h3>Process Selection Options</h3>
 <p> -p=<i>PID</i></p>
 <dl>
-<dt>
-</dt><dd> Attach to a process with given <i>PID</i>.</dd></dl>
+<dd> Attach to a process with given <i>PID</i>.</dd></dl>
 <p> -f, -follow</p>
 <dl>
-<dt>
-</dt><dd> Follow children: automatically attach to forks of traced process.</dd></dl>
+<dd> Follow children: automatically attach to forks of traced process.</dd></dl>
 <h3>Symbol Tracing</h3>
 <p> -dl</p>
 <dl>
-<dt>
-</dt><dd> Trace inside dynamic linker. When this option is not present, <code>ftrace</code> will function as if -#INTERP#* rule was present at the end of each tracing script.</dd></dl>
+<dd> Trace inside dynamic linker. When this option is not present, <code>ftrace</code> will function as if -#INTERP#* rule was present at the end of each tracing script.</dd></dl>
 <p> -sym=<i>SYMBOL</i>[,<i>SYMBOL</i>&#8230;]</p>
 <dl>
-<dt>
-</dt><dd> Trace calls through the symbol entry points. Ftrace displays a message each time a thread of execution hits entry point of one of the traced functions, and then when (if) the function returns. </dd>
+<dd> Trace calls through the symbol entry points. Ftrace displays a message each time a thread of execution hits entry point of one of the traced functions, and then when (if) the function returns. </dd>
 <p> If <i>SYMBOL</i> references PLT slot, calls done through that PLT slot are recorded. You then effectively trace calls done FROM given library or executable, and generally can&#8217;t say which library the call leads TO. </p>
 <p> When tracing ordinary symbol, catch all calls that end up at this symbol. That includes the calls that don&#8217;t go through PLT and as such are not intended as inter-library calls, but rather intra-library calls. </p>
 <p> See below for detailed description of <i>SYMBOL</i> rule syntax.</dl>
 <h3>Other Traceable Events</h3>
 <p> -sys=<i>SYSCALL</i>[,<i>SYSCALL</i>&#8230;]</p>
 <dl>
-<dt>
-</dt><dd> Trace system calls that match given <i>SYSCALL</i> ruleset. See below for description of <i>SYSCALL</i> syntax.</dd></dl>
+<dd> Trace system calls that match given <i>SYSCALL</i> ruleset. See below for description of <i>SYSCALL</i> syntax.</dd></dl>
 <p> -sig=<i>SIGNAL</i>[,<i>SIGNAL</i>&#8230;]</p>
 <dl>
-<dt>
-</dt><dd> Trace signals that match given <i>SIGNAL</i> ruleset. See below for description of <i>SIGNAL</i> syntax.</dd></dl>
+<dd> Trace signals that match given <i>SIGNAL</i> ruleset. See below for description of <i>SIGNAL</i> syntax.</dd></dl>
 <p> -addr=<i>RULE</i>[,<i>RULE</i>&#8230;]</p>
 <dl>
-<dt>
-</dt><dd> Trace addresses given by <i>RULE</i>s. See below for description of address <i>RULE</i> syntax.</dd></dl>
+<dd> Trace addresses given by <i>RULE</i>s. See below for description of address <i>RULE</i> syntax.</dd></dl>
 <h3>Other Options</h3>
 <p> -m</p>
 <dl>
-<dt>
-</dt><dd> Print each file mapped to or unmapped from address space of the traced process.</dd></dl>
+<dd> Print each file mapped to or unmapped from address space of the traced process.</dd></dl>
 <p> -pc</p>
 <dl>
-<dt>
-</dt><dd> Show the value of instruction pointer at each reported event.</dd></dl>
+<dd> Show the value of instruction pointer at each reported event.</dd></dl>
 <p> -stack</p>
 <dl>
-<dt>
-</dt><dd> Stack trace when traced symbol is hit. Note that this option also applies to traced system calls. If you need to cherry-pick which event should stack trace, use # operator described in sections below.</dd></dl>
+<dd> Stack trace when traced symbol is hit. Note that this option also applies to traced system calls. If you need to cherry-pick which event should stack trace, use # operator described in sections below.</dd></dl>
 <h3>Stack Print Options</h3>
 <p> <code>-number-of-frames </code><i>count</i></p>
 <dl>
-<dt>
-</dt><dd> Limit the back-trace to <i>count</i> frames. The default is to limit the back-trace to 10 frames. Specify 0 or &quot;all&quot; to print all frames.</dd></dl>
+<dd> Limit the back-trace to <i>count</i> frames. The default is to limit the back-trace to 10 frames. Specify 0 or &quot;all&quot; to print all frames.</dd></dl>
 <p> <code>-lite</code></p>
 <dl>
-<dt>
-</dt><dd> Perform a light-weight stack backtrace containing only minimal information. Equivalent to <code>-print &#8211;</code>.</dd></dl>
+<dd> Perform a light-weight stack backtrace containing only minimal information. Equivalent to <code>-print --</code>.</dd></dl>
 <p> <code>-rich</code></p>
 <dl>
-<dt>
-</dt><dd> Perform a detailed stack back-trace that includes, where possible, inlined function calls, parameter names and values, and debug-names. Equivalent to <code>-print inline,params,debug-names</code>.</dd></dl>
+<dd> Perform a detailed stack back-trace that includes, where possible, inlined function calls, parameter names and values, and debug-names. Equivalent to <code>-print inline,params,debug-names</code>.</dd></dl>
 <p> <code>-print </code><i>print-option</i><code>,&#8230;</code></p>
 <dl>
-<dt>
-</dt><dd> Specify the level of detail to include in a stack back-trace. <i>print-option</i> can be any of: </dd>
+<dd> Specify the level of detail to include in a stack back-trace. <i>print-option</i> can be any of: </dd>
 <p> debug-names: use debug information, such as DWARF, to determine the name of functions </p>
 <p> paths: include the full path to source files and libraries </p>
 <p> inline: include in-line function in back-trace </p>
@@ -89,20 +75,16 @@ description: "ftrace – trace system calls, function calls and signals"
 <h3>Standard Frysk Options</h3>
 <p> <code>-exe</code></p>
 <dl>
-<dt>
-</dt><dd> The full path of the executable to read.</dd></dl>
+<dd> The full path of the executable to read.</dd></dl>
 <p> <code>-noexe</code></p>
 <dl>
-<dt>
-</dt><dd> Do not attempt to read the corresponding executable when loading a core file.</dd></dl>
+<dd> Do not attempt to read the corresponding executable when loading a core file.</dd></dl>
 <p> <code>-sysroot </code><i>directory</i></p>
 <dl>
-<dt>
-</dt><dd> The system root directory under which all executables, libraries, and source are located.</dd></dl>
+<dd> The system root directory under which all executables, libraries, and source are located.</dd></dl>
 <p> <code>-debug </code><i>class</i><code>=</code><i>level</i><code>&#8230;</code></p>
 <dl>
-<dt>
-</dt><dd> Set internal debug-tracing of the specified Java <i>class</i> to <i>level</i> (level can be NONE, INFO, WARNING, FINE, and FINEST). If the <i>level</i> is absent, FINE is assumed; if the <i>class</i> is absent, the global level is set.</dd></dl>
+<dd> Set internal debug-tracing of the specified Java <i>class</i> to <i>level</i> (level can be NONE, INFO, WARNING, FINE, and FINEST). If the <i>level</i> is absent, FINE is assumed; if the <i>class</i> is absent, the global level is set.</dd></dl>
 <h2>SYMBOL RULE SYNTAX</h2>
 <p> To decide which PLT slots or entry points should be traced, following process takes place. A set of symbols to trace (&quot;working set&quot;) is initially empty. Rules, if present, are then enumerated from left to right, and set is modified depending on the rules. Rules are delimited by a comma. Syntax of each rule is following: </p>
 <p> [-]<i>pattern</i>[/<i>options</i>] </p>
@@ -165,16 +147,14 @@ description: "ftrace – trace system calls, function calls and signals"
 <h2>BUGS</h2>
 <p> The option parser is greedy when looking for options so running ftrace on a program that uses options can be a problem, use &#8212; to split between ftrace and the program. So change from: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ~/prefix/bin/ftrace ~/prefix/lib64/frysk/funit --arch 32 frysk.proc.TestAbandon
 </pre>
 </dd></dl>
 <p> to </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ~/prefix/bin/ftrace -- ~/prefix/lib64/frysk/funit --arch 32 frysk.proc.TestAbandon
 </pre>

@@ -26,29 +26,29 @@ description: "wdmd – watchdog multiplexing daemon"
 <p>wdmd will run scripts from a designated directory every test interval. If a script exits with 0, the test is considered a success, otherwise a failure. If a script does not exit by the end of the test interval, it is considered a failure. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;version, -V</code></dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>Print version. </dd>
-<dt><code>&#8211;help, -h</code></dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>Print usage. </dd>
-<dt><code>&#8211;dump, -d</code></dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>Print debug information from the daemon. </dd>
-<dt><code>&#8211;probe, -p</code></dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>Print path of functional watchdog device.&nbsp;<wbr>&nbsp;<wbr>Exit code 0 indicates a<br/>
-&nbsp;<wbr>&nbsp;<wbr>functional device was found.&nbsp;<wbr>&nbsp;<wbr>Exit code 1 indicates a functional device<br/>
-&nbsp;<wbr>&nbsp;<wbr>was not found. </dd>
+<dt><code>--version, -V</code></dt>
+<dd>&nbsp;&nbsp;Print version. </dd>
+<dt><code>--help, -h</code></dt>
+<dd>&nbsp;&nbsp;Print usage. </dd>
+<dt><code>--dump, -d</code></dt>
+<dd>&nbsp;&nbsp;Print debug information from the daemon. </dd>
+<dt><code>--probe, -p</code></dt>
+<dd>&nbsp;&nbsp;Print path of functional watchdog device.&nbsp;&nbsp;Exit code 0 indicates a<br/>
+&nbsp;&nbsp;functional device was found.&nbsp;&nbsp;Exit code 1 indicates a functional device<br/>
+&nbsp;&nbsp;was not found. </dd>
 <dt><code>-D</code></dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>Enable debugging to stderr and don&#8217;t fork. </dd>
+<dd>&nbsp;&nbsp;Enable debugging to stderr and don&#8217;t fork. </dd>
 <dt><code>-H</code><i> 0|1</i></dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>Enable&nbsp;<wbr>(1)&nbsp;<wbr>or disable&nbsp;<wbr>(0)&nbsp;<wbr>high priority features such as realtime<br/>
-&nbsp;<wbr>&nbsp;<wbr>scheduling priority and mlockall. </dd>
+<dd>&nbsp;&nbsp;Enable&nbsp;(1)&nbsp;or disable&nbsp;(0)&nbsp;high priority features such as realtime<br/>
+&nbsp;&nbsp;scheduling priority and mlockall. </dd>
 <dt><code>-G</code><i> name</i></dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>Group ownership for the socket. </dd>
+<dd>&nbsp;&nbsp;Group ownership for the socket. </dd>
 <dt><code>-S</code><i> 0|1</i></dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>Enable&nbsp;<wbr>(1)&nbsp;<wbr>or disable&nbsp;<wbr>(0)&nbsp;<wbr>script tests. </dd>
+<dd>&nbsp;&nbsp;Enable&nbsp;(1)&nbsp;or disable&nbsp;(0)&nbsp;script tests. </dd>
 <dt><code>-s</code><i> path</i></dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>Path to scripts dir. </dd>
+<dd>&nbsp;&nbsp;Path to scripts dir. </dd>
 <dt><code>-k</code><i> num</i></dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>Kill unfinished scripts after num seconds. </dd>
+<dd>&nbsp;&nbsp;Kill unfinished scripts after num seconds. </dd>
 <dt><code>-w</code><i> path</i></dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>The path to the watchdog device to try first. </dd>
+<dd>&nbsp;&nbsp;The path to the watchdog device to try first. </dd>
 </dl>

@@ -22,16 +22,16 @@ description: "dmtxquery – extract information from dmtxread output"
 <p> message.<code>N</code>.barcode.<code>M</code> Mth barcode of Nth message, print all </p>
 <p> message.<code>N</code>.barcode.<code>M</code>.<code>BPROP</code> Mth barcode of Nth message, print BPROP </p>
 <p> <code>BPROP</code> barcode properties:<br/>
-message&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>message_number&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>message_position<br/>
-matrix_size&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>data_codewords&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>error_codewords<br/>
-rotation&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>data_regions_count&nbsp;<wbr>&nbsp;<wbr>interleaved_blocks </p>
+message&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;message_number&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;message_position<br/>
+matrix_size&nbsp;&nbsp;&nbsp;&nbsp;data_codewords&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;error_codewords<br/>
+rotation&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data_regions_count&nbsp;&nbsp;interleaved_blocks </p>
 <p> <code>MPROP</code> message properties:<br/>
-message&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>data_codeword&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>error_codeword</p>
+message&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data_codeword&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;error_codeword</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print program version information.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display this help message and quit.</dd></dl>
 <h2>STANDARDS</h2>
 <p> ISO/IEC 16022:2000 </p>

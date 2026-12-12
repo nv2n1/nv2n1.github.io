@@ -22,8 +22,7 @@ description: "snmpconf – creates and modifies SNMP configuration files"
 <p> Finally, when the user quits the program any configuration files that have been edited by the user are saved to the local directory, fully commented. </p>
 <p> A particularly useful option is the <code>-g</code> switch, which walks a user through a specific set of configuration questions. Run:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> snmpconf -g basic_setup</dd></dl>
 <p> for an example.</p>
 <h2>OPTIONS</h2>
@@ -46,8 +45,7 @@ description: "snmpconf – creates and modifies SNMP configuration files"
 <dd> Groups of configuration entries can be created that can be used to walk a user through a series of questions to create an initial configuration file. There are no menus to navigate, just a list of questions. Run:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> snmpconf -g basic_setup</dd></dl>
 <p> for a good example.</dl>
 <dt><code>-G</code></dt>

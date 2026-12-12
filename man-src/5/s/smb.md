@@ -3278,7 +3278,7 @@ print5|My Printer 5
 <p>LDAP connections should be secured where possible. This may be done using either Start-TLS (see m[blue]<code>ldap ssl</code>m[]) or by specifying <i>ldaps://</i> in the URL argument. </p>
 <p>Multiple servers may also be specified in double-quotes. Whether multiple servers are supported or not and the exact syntax depends on the LDAP library you use. </p>
  </dd></dl>
-<p> <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>Examples of use are:<br/>
+<p> <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>Examples of use are:<br/>
  </p>
 <dl>
 <dd> <pre><code>passdb backend = tdbsam:/etc/samba/private/passdb.tdb
@@ -3760,7 +3760,7 @@ guest = *
  </dd></dl>
 <p>socket options (G) </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <br/>
   <code>Warning</code>  <br/>

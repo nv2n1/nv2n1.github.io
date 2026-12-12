@@ -13,8 +13,7 @@ description: "scsi_eh_get_sense – Get device sense data."
 <h2>Arguments</h2>
 <p><i>work_q</i></p>
 <dl>
-<dd>
-</dd><dd>Queue of commands to process.</dd></dl>
+<dd>Queue of commands to process.</dd></dl>
 <p> <i>done_q</i></p>
 <dl>
 <dd>Queue of processed commands.</dd></dl>

@@ -21,60 +21,60 @@ description: "g_rdf – calculates radial distribution functions"
 <p> To bridge the gap between theory and experiment structure factors can be computed (option <code> -sq</code>). The algorithm uses FFT, the gridspacing of which is determined by option <code> -grid</code>.</p>
 <h2>FILES</h2>
 <p> <code>-f</code><i> traj.xtc</i> <code>Input</code><br/>
-&nbsp;<wbr>Trajectory: xtc trr trj gro g96 pdb cpt&nbsp;<wbr> </p>
+&nbsp;Trajectory: xtc trr trj gro g96 pdb cpt&nbsp; </p>
 <p> <code>-s</code><i> topol.tpr</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Structure+mass(db): tpr tpb tpa gro g96 pdb&nbsp;<wbr> </p>
+&nbsp;Structure+mass(db): tpr tpb tpa gro g96 pdb&nbsp; </p>
 <p> <code>-n</code><i> index.ndx</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Index file&nbsp;<wbr> </p>
+&nbsp;Index file&nbsp; </p>
 <p> <code>-o</code><i> rdf.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-sq</code><i> sq.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-cn</code><i> rdf_cn.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-hq</code><i> hq.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-b</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>First frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;First frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-e</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Last frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;Last frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-dt</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Only use frame when t MOD dt&nbsp;<wbr>=&nbsp;<wbr>first time&nbsp;<wbr>(ps) </p>
+&nbsp;Only use frame when t MOD dt&nbsp;=&nbsp;first time&nbsp;(ps) </p>
 <p> <code>-[no]w</code><i>no </i><br/>
-&nbsp;<wbr>View output xvg, xpm, eps and pdb files </p>
+&nbsp;View output xvg, xpm, eps and pdb files </p>
 <p> <code>-[no]xvgr</code><i>yes </i><br/>
-&nbsp;<wbr>Add specific codes&nbsp;<wbr>(legends etc.)&nbsp;<wbr>in the output xvg files for the xmgrace program </p>
+&nbsp;Add specific codes&nbsp;(legends etc.)&nbsp;in the output xvg files for the xmgrace program </p>
 <p> <code>-bin</code><i> real</i><code> 0.002 </code><br/>
-&nbsp;<wbr>Binwidth&nbsp;<wbr>(nm) </p>
+&nbsp;Binwidth&nbsp;(nm) </p>
 <p> <code>-[no]com</code><i>no </i><br/>
-&nbsp;<wbr>RDF with respect to the center of mass of first group </p>
+&nbsp;RDF with respect to the center of mass of first group </p>
 <p> <code>-rdf</code><i> enum</i><code> atom</code><br/>
-&nbsp;<wbr>RDF type:&nbsp;<wbr><code>&nbsp;<wbr>atom</code>,&nbsp;<wbr><code>&nbsp;<wbr>mol_com</code>,&nbsp;<wbr><code>&nbsp;<wbr>mol_cog</code>,&nbsp;<wbr><code>&nbsp;<wbr>res_com</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>res_cog</code> </p>
+&nbsp;RDF type:&nbsp;<code>&nbsp;atom</code>,&nbsp;<code>&nbsp;mol_com</code>,&nbsp;<code>&nbsp;mol_cog</code>,&nbsp;<code>&nbsp;res_com</code>&nbsp;or&nbsp;<code>&nbsp;res_cog</code> </p>
 <p> <code>-[no]pbc</code><i>yes </i><br/>
-&nbsp;<wbr>Use periodic boundary conditions for computing distances. Without PBC the maximum range will be three times the larges box edge. </p>
+&nbsp;Use periodic boundary conditions for computing distances. Without PBC the maximum range will be three times the larges box edge. </p>
 <p> <code>-[no]norm</code><i>yes </i><br/>
-&nbsp;<wbr>Normalize for volume and density </p>
+&nbsp;Normalize for volume and density </p>
 <p> <code>-[no]xy</code><i>no </i><br/>
-&nbsp;<wbr>Use only the x and y components of the distance </p>
+&nbsp;Use only the x and y components of the distance </p>
 <p> <code>-cut</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Shortest distance&nbsp;<wbr>(nm)&nbsp;<wbr>to be considered </p>
+&nbsp;Shortest distance&nbsp;(nm)&nbsp;to be considered </p>
 <p> <code>-ng</code><i> int</i><code> 1</code><br/>
-&nbsp;<wbr>Number of secondary groups to compute RDFs around a central group </p>
+&nbsp;Number of secondary groups to compute RDFs around a central group </p>
 <p> <code>-fade</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>From this distance onwards the RDF is tranformed by g'(r)&nbsp;<wbr>=&nbsp;<wbr>1&nbsp;<wbr>+&nbsp;<wbr>[g(r)-1]&nbsp;<wbr>exp(-(r/fade-1)2 to make it go to 1 smoothly. If fade is 0.0 nothing is done. </p>
+&nbsp;From this distance onwards the RDF is tranformed by g'(r)&nbsp;=&nbsp;1&nbsp;+&nbsp;[g(r)-1]&nbsp;exp(-(r/fade-1)2 to make it go to 1 smoothly. If fade is 0.0 nothing is done. </p>
 <p> <code>-nlevel</code><i> int</i><code> 20</code><br/>
-&nbsp;<wbr>Number of different colors in the diffraction image </p>
+&nbsp;Number of different colors in the diffraction image </p>
 <p> <code>-startq</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Starting q&nbsp;<wbr>(1/nm)&nbsp;<wbr> </p>
+&nbsp;Starting q&nbsp;(1/nm)&nbsp; </p>
 <p> <code>-endq</code><i> real</i><code> 60 </code><br/>
-&nbsp;<wbr>Ending q&nbsp;<wbr>(1/nm) </p>
+&nbsp;Ending q&nbsp;(1/nm) </p>
 <p> <code>-energy</code><i> real</i><code> 12 </code><br/>
-&nbsp;<wbr>Energy of the incoming X-ray&nbsp;<wbr>(keV)&nbsp;<wbr> </p>
+&nbsp;Energy of the incoming X-ray&nbsp;(keV)&nbsp; </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

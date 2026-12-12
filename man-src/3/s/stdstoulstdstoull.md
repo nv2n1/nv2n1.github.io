@@ -42,14 +42,14 @@ base &#8211; the number base</p>
 <p>stoi<br/>
 stol<br/>
 stoll converts a string to a signed integer<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 stof<br/>
 stod<br/>
 stold converts a string to a floating point value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

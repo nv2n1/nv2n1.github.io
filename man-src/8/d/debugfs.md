@@ -5,6 +5,7 @@ name: "debugfs"
 section: "8"
 letter: "d"
 url: "/docs/linux/man/8-debugfs/"
+description: "debugfs – ext2/ext3/ext4 file system debugger debugfs [ -DVwcin ] [ -b blocksize ] [ -s superblock ] [ -f cmd_file ] [ -R request ] [ -d data_source_device..."
 ---
 
 <p>debugfs &#8211; ext2/ext3/ext4 file system debugger </p>

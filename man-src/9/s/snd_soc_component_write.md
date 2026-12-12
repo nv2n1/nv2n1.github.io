@@ -4,6 +4,7 @@ name: "snd_soc_component_write"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_component_write/"
+description: "snd_soc_component_write - Write register value"
 ---
 
 snd_soc_component_write - Write register value
@@ -15,7 +16,7 @@ snd_soc_component_write - Write register value
 <h2>Arguments</h2>
 
 <i>component</i>
-<dl><dd></dd><dd>Component to write to</dd></dl>
+<dl><dd>Component to write to</dd></dl>
  
 
  <i>reg</i>

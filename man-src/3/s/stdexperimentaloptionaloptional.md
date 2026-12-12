@@ -4,6 +4,7 @@ name: "stdexperimentaloptionaloptional"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentaloptionaloptional/"
+description: "std::experimental::optional<T>::~optional - std::experimental::optional<T>::~optional"
 ---
 
 std::experimental::optional&lt;T&gt;::~optional - std::experimental::optional&lt;T&gt;::~optional

@@ -4,6 +4,7 @@ name: "ncl_cfux"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cfux/"
+description: "CFUX - Converts from fractional coordinates to user coordinates."
 ---
 
 CFUX - Converts from fractional coordinates to user coordinates.

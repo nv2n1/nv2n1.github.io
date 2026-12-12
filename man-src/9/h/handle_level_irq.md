@@ -13,8 +13,7 @@ description: "handle_level_irq – Level type irq handler"
 <h2>Arguments</h2>
 <p><i>desc</i></p>
 <dl>
-<dd>
-</dd><dd>the interrupt description structure for this irq</dd></dl>
+<dd>the interrupt description structure for this irq</dd></dl>
 <h2>Description</h2>
 <p>Level type interrupts are active as long as the hardware line has the active level. This may require to mask the interrupt and unmask it after the associated handler has acknowledged the device, so the interrupt line is back to inactive.</p>
 <h2>Authors</h2>

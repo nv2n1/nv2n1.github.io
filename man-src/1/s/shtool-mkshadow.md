@@ -10,17 +10,17 @@ description: "shtool mkshadow – GNU shtool create shadow tree using symlinks"
 
 <p> shtool mkshadow &#8211; GNU shtool create shadow tree using symlinks </p>
 <h2>SYNOPSIS</h2>
-<p> <code>shtool mkshadow</code> [<code>-v</code>|<code>&#8211;verbose</code>] [<code>-t</code>|<code>&#8211;trace</code>] [<code>-a</code>|<code>&#8211;all</code>] <i>src-dir</i> <i>dst-dir</i></p>
+<p> <code>shtool mkshadow</code> [<code>-v</code>|<code>--verbose</code>] [<code>-t</code>|<code>--trace</code>] [<code>-a</code>|<code>--all</code>] <i>src-dir</i> <i>dst-dir</i></p>
 <h2>DESCRIPTION</h2>
 <p> This command creates a shadow tree of <i>src-dir</i> under <i>dst-dir</i> by recreating the directory hierarchy of <i>src-dir</i> under <i>dst-dir</i> and by creating the files of <i>src-dir</i> by linking them into the corresponding directories under <i>dst-dir</i> via symbolic links. When <i>src-dir</i> can be reached via relative paths from <i>dst-dir</i>, relative symbolic links are used, too. This high-level functionality is originally designed for developers to create copies of source trees.</p>
 <h2>OPTIONS</h2>
 <p> The following command line options are available.</p>
 <dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Display some processing information.</dd>
-<dt><code>-t</code>, <code>&#8211;trace</code></dt>
+<dt><code>-t</code>, <code>--trace</code></dt>
 <dd> Enable the output of the essential shell commands which are executed.</dd>
-<dt><code>-a</code>, <code>&#8211;all</code></dt>
+<dt><code>-a</code>, <code>--all</code></dt>
 <dd> Really shadow all files and directories in <i>src-dir</i>. Default is to skip CVS related files and directories, backup files, object files, etc.</dd></dl>
 <h2>EXAMPLE</h2>
 <pre>

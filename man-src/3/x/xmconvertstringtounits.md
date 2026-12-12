@@ -28,8 +28,7 @@ description: "XmConvertStringToUnits — A function that converts a string speci
 <dt><i>to_type</i></dt>
 <dd>Converts the value to the unit type specified. Refer to the <code>XmNunitType</code> resource of the <code>XmGadget</code>, <code>XmManager</code>, or <code>XmPrimitive</code> reference page. This parameter can have one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmPIXELS</code></dt>
 <dd>The returned value will be the number of pixels.</dd>
 <dt><code>XmMILLIMETERS</code></dt>

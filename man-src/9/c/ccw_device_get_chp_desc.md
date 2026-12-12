@@ -13,8 +13,7 @@ description: "ccw_device_get_chp_desc – return newly allocated channel-path de
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>device to obtain the descriptor for</dd></dl>
+<dd>device to obtain the descriptor for</dd></dl>
 <p> <i>chp_idx</i></p>
 <dl>
 <dd>index of the channel path</dd></dl>

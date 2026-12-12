@@ -4,6 +4,7 @@ name: "usb_hcd_pci_shutdown"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_hcd_pci_shutdown/"
+description: "usb_hcd_pci_shutdown - shutdown host controller"
 ---
 
 usb_hcd_pci_shutdown - shutdown host controller
@@ -15,7 +16,7 @@ usb_hcd_pci_shutdown - shutdown host controller
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>USB Host Controller being shutdown</dd></dl>
+<dl><dd>USB Host Controller being shutdown</dd></dl>
 
 <h2>Copyright</h2>
 

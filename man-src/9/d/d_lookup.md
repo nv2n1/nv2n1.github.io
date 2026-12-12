@@ -13,8 +13,7 @@ description: "d_lookup – search for a dentry"
 <h2>Arguments</h2>
 <p><i>parent</i></p>
 <dl>
-<dd>
-</dd><dd>parent dentry</dd></dl>
+<dd>parent dentry</dd></dl>
 <p> <i>name</i></p>
 <dl>
 <dd>qstr of name we wish to find</dd></dl>

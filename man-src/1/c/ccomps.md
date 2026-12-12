@@ -33,16 +33,12 @@ description: "ccomps – connected components filter for graphs"
 <dt><code>-X</code><i> node_name</i></dt>
 <dd> Prints only the component containing the node <i>node_name</i>, if any.</dd>
 <dt><code>-X#</code><i> start</i></dt>
-<dd>
-</dd><dt><code>-X#</code><i> start-</i></dt>
-<dd>
-</dd><dt><code>-X#</code><i> start-last</i></dt>
+<dt><code>-X#</code><i> start-</i></dt>
+<dt><code>-X#</code><i> start-last</i></dt>
 <dd> Prints only components in the given range of indices. In the first form, only the component whose index is <i>start</i>, if any, is printed. In the second form, each component whose index is at least <i>start</i> is printed. In the last form, only those components whose indices are in the range <code>[</code><i>Istart</i><code>,</code><i>last</i><code>]</code> are printed. Thus, the flag <code>-x</code> is equivalent to <code>-X#0-</code>.</dd>
 <dt><code>-X%</code><i> min</i></dt>
-<dd>
-</dd><dt><code>-X%</code><i> min-</i></dt>
-<dd>
-</dd><dt><code>-X%</code><i> min-max</i></dt>
+<dt><code>-X%</code><i> min-</i></dt>
+<dt><code>-X%</code><i> min-max</i></dt>
 <dd> Prints only components in the given range of sizes. In the first form, only a component whose size is <i>min</i>, if any, is printed. In the second form, each component whose size is at least <i>min</i> is printed. In the last form, only those components whose sizes are in the range <code>[</code><i>Imin</i><code>,</code><i>max</i><code>]</code> are printed.</dd>
 <dt><code>-o</code><i> outfile</i></dt>
 <dd> If specified, each graph will be written to a different file with the names derived from <i>outfile</i>. In particular, if both <code>-o</code> and <code>-x</code> flags are used, then each connected component is written to a different file. If <i>outfile</i> does not have a suffix, the first file will have the name <i>outfile</i>; then next <i>outfile_1</i>, then next <i>outfile_2</i>, and so on. If <i>outfile</i> has a suffix, i.e., has the form <i>base.sfx</i>, then the files will be named <i>base.sfx</i>, <i>base_1.sfx</i>, <i>base_2.sfx</i>, etc.</dd></dl>

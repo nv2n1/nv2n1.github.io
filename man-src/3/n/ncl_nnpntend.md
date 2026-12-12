@@ -4,6 +4,7 @@ name: "ncl_nnpntend"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_nnpntend/"
+description: "NNPNTEND - terminate interpolation in single point mode"
 ---
 
 NNPNTEND - terminate interpolation in single point mode

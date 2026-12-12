@@ -5,6 +5,7 @@ name: "beakerlib-journal"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-beakerlib-journal/"
+description: "BeakerLib - journal - journalling functionality"
 ---
 
 BeakerLib - journal - journalling functionality 

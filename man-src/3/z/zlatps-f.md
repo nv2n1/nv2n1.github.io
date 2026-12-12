@@ -29,7 +29,7 @@ description: "zlatps.f –"
  overflow, the Level 2 BLAS routine ZTPSV is called. If the matrix A
  is singular (A(j,j) = 0 for some j), then s is set to 0 and a
  non-trivial solution to A*x = 0 is returned.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -88,7 +88,7 @@ description: "zlatps.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -k, the k-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -150,7 +150,7 @@ description: "zlatps.f –"
  1&lt;=i&lt;=j
  and we can safely call ZTPSV if 1/M(n) and 1/G(n) are both greater
  than max(underflow, 1/overflow).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 231 of file zlatps.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

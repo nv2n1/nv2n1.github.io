@@ -16,39 +16,39 @@ description: "i3-ipc — inter-process communication with i3"
 <dl>
 <dt><code>0 (COMMAND)</code></dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>The payload of the message is a command for i3<br/>
-&nbsp;<wbr>&nbsp;<wbr>(like the commands you can bind to keys in the configuration file)<br/>
-&nbsp;<wbr>&nbsp;<wbr>The command will be executed directly after receiving it.<br/>
-&nbsp;<wbr>&nbsp;<wbr>The reply will be always&nbsp;<wbr>{&quot;succes&quot;:true}&nbsp;<wbr>for now.</dd>
+&nbsp;&nbsp;The payload of the message is a command for i3<br/>
+&nbsp;&nbsp;(like the commands you can bind to keys in the configuration file)<br/>
+&nbsp;&nbsp;The command will be executed directly after receiving it.<br/>
+&nbsp;&nbsp;The reply will be always&nbsp;{&quot;succes&quot;:true}&nbsp;for now.</dd>
 <dt><code>1 (GET_WORKSPACES)</code></dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>Gets the current workspaces.<br/>
-&nbsp;<wbr>&nbsp;<wbr>The reply will be a JSON-encoded list of workspaces.</dd>
+&nbsp;&nbsp;Gets the current workspaces.<br/>
+&nbsp;&nbsp;The reply will be a JSON-encoded list of workspaces.</dd>
 <dt><code>2 (SUBSCRIBE)</code></dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>Subscribes your connection to the&nbsp;<wbr><code>workspace</code>&nbsp;<wbr>event.</dd>
+&nbsp;&nbsp;Subscribes your connection to the&nbsp;<code>workspace</code>&nbsp;event.</dd>
 <dt><code>3 (GET_OUTPUTS)</code></dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>Gets the current outputs.<br/>
-&nbsp;<wbr>&nbsp;<wbr>The reply will be a JSON-encoded list of outputs.</dd></dl>
+&nbsp;&nbsp;Gets the current outputs.<br/>
+&nbsp;&nbsp;The reply will be a JSON-encoded list of outputs.</dd></dl>
 <h2>OPTIONS</h2>
 <p> <code>i3-ipc</code>&#8216;s default mode of operation is to send the command (type 0) specified on the command line. These options can be used to change this behavior:</p>
 <dl>
-<dt><code>-s</code>, <code>&#8211;socket</code></dt>
+<dt><code>-s</code>, <code>--socket</code></dt>
 <dd> Set the socket file, defaults to ~/.i3/ipc.sock</dd>
-<dt><code>-t</code>, <code>&#8211;type</code></dt>
+<dt><code>-t</code>, <code>--type</code></dt>
 <dd> Set the type. Passing a type of 0 is the default and will send the specified command, type 1 gets the current workspace list, type 2 subscribes to the workspace stream, type 3 gets the current output list.</dd>
-<dt><code>-p</code>, <code>&#8211;pretty-print</code></dt>
+<dt><code>-p</code>, <code>--pretty-print</code></dt>
 <dd> This will pretty print the received reply. Useful for the workspace list.</dd>
-<dt><code>-j</code>, <code>&#8211;json</code></dt>
+<dt><code>-j</code>, <code>--json</code></dt>
 <dd> This will print the received reply as raw json-encoded data. Useful to pass to another script.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Turn off the output. Useful for command mode.</dd>
 <dt><code>message</code></dt>
 <dd> This is the actual command to send as defined by i3 You may additionally ask for help:</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print help.</dd>
-<dt><code>-m</code>, <code>&#8211;man</code></dt>
+<dt><code>-m</code>, <code>--man</code></dt>
 <dd> Display this man page.</dd></dl>
 <h2>EXAMPLES</h2>
 <pre>

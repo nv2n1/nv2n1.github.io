@@ -18,8 +18,7 @@ description: "ssygs2.f –"
 <p> <code>SSYGS2</code> reduces a symmetric definite generalized eigenproblem to standard form, using the factorization results obtained from spotrf (unblocked algorithm). </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SSYGS2 reduces a real symmetric-definite generalized eigenproblem
  to standard form.
@@ -29,11 +28,10 @@ description: "ssygs2.f –"
  B*A*x = lambda*x, and A is overwritten by U*A*U**T or L**T *A*L.
  B must have been previously factorized as U**T *U or L*L**T by SPOTRF.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ITYPE</i> </dd>
+<dd> <i>ITYPE</i> </dd>
 <pre>
           ITYPE is INTEGER
           = 1: compute inv(U**T)*A*inv(U) or inv(L)*A*inv(L**T);
@@ -87,18 +85,16 @@ description: "ssygs2.f –"
           = 0:  successful exit.
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 128 of file ssygs2.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

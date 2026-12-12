@@ -11,7 +11,7 @@ description: "postmap – Postfix lookup table management"
 <p> postmap &#8211; Postfix lookup table management </p>
 <h2>SYNOPSIS</h2>
 <p> <code>postmap</code> [<code>-bfFhimnNoprsuUvw</code>] [<code>-c </code><i>config_dir</i>] [<code>-d </code><i>key</i>] [<code>-q </code><i>key</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<i>file_type</i>:]<i>file_name</i>&nbsp;&#8230;</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<i>file_type</i>:]<i>file_name</i>&nbsp;&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> The <code><a href="/docs/linux/man/1-postmap/">postmap</a></code>(1) command creates or queries one or more Postfix lookup tables, or updates an existing one. </p>
 <p> If the result files do not exist they will be created with the same group and other read permissions as their source file. </p>
@@ -35,7 +35,7 @@ description: "postmap – Postfix lookup table management"
 <h2>COMMAND-LINE ARGUMENTS</h2>
 <dl>
 <dt><code>-b</code></dt>
-<dd> Enable message body query mode. When reading lookup keys from standard input with &quot;<code>-q &#8211;</code>&quot;, process the input as if it is an email message in RFC 5322 format. Each line of body content becomes one lookup key. </dd>
+<dd> Enable message body query mode. When reading lookup keys from standard input with &quot;<code>-q --</code>&quot;, process the input as if it is an email message in RFC 5322 format. Each line of body content becomes one lookup key. </dd>
 <p> By default, the <code>-b</code> option starts generating lookup keys at the first non-header line, and stops when the end of the message is reached. To simulate <code><a href="/docs/linux/man/5-body_checks/">body_checks</a></code>(5) processing, enable MIME parsing with <code>-m</code>. With this, the <code>-b</code> option generates no body-style lookup keys for attachment MIME headers and for attached message/* headers. </p>
 <p> NOTE: with &quot;smtputf8_enable = yes&quot;, the <code>-b</code> option option disables UTF-8 syntax checks on query keys and lookup results. Specify the <code>-U</code> option to force UTF-8 syntax checks anyway. </p>
 <p> This feature is available in Postfix version 2.6 and later.</p>
@@ -43,14 +43,14 @@ description: "postmap – Postfix lookup table management"
 <dd> Read the <code>main.cf</code> configuration file in the named directory instead of the default configuration directory.</dd>
 <dt><code>-d </code><i>key</i></dt>
 <dd> Search the specified maps for <i>key</i> and remove one entry per map. The exit status is zero when the requested information was found. </dd>
-<p> If a key value of <code>&#8211;</code> is specified, the program reads key values from the standard input stream. The exit status is zero when at least one of the requested keys was found.</p>
+<p> If a key value of <code>--</code> is specified, the program reads key values from the standard input stream. The exit status is zero when at least one of the requested keys was found.</p>
 <dt><code>-f</code></dt>
 <dd> Do not fold the lookup key to lower case while creating or querying a table. </dd>
 <p> With Postfix version 2.3 and later, this option has no effect for regular expression tables. There, case folding is controlled by appending a flag to a pattern.</p>
 <dt><code>-F</code></dt>
 <dd> When querying a map, or listing a map, base64-decode each value. When creating a map from source file, process each value as a list of filenames, concatenate the content of those files, and store the base64-encoded result instead of the value (see INPUT FORMAT for details).</dd>
 <dt><code>-h</code></dt>
-<dd> Enable message header query mode. When reading lookup keys from standard input with &quot;<code>-q &#8211;</code>&quot;, process the input as if it is an email message in RFC 5322 format. Each logical header line becomes one lookup key. A multi-line header becomes one lookup key with one or more embedded newline characters. </dd>
+<dd> Enable message header query mode. When reading lookup keys from standard input with &quot;<code>-q --</code>&quot;, process the input as if it is an email message in RFC 5322 format. Each logical header line becomes one lookup key. A multi-line header becomes one lookup key with one or more embedded newline characters. </dd>
 <p> By default, the <code>-h</code> option generates lookup keys until the first non-header line is reached. To simulate <code><a href="/docs/linux/man/5-header_checks/">header_checks</a></code>(5) processing, enable MIME parsing with <code>-m</code>. With this, the <code>-h</code> option also generates header-style lookup keys for attachment MIME headers and for attached message/* headers. </p>
 <p> NOTE: with &quot;smtputf8_enable = yes&quot;, the <code>-b</code> option option disables UTF-8 syntax checks on query keys and lookup results. Specify the <code>-U</code> option to force UTF-8 syntax checks anyway. </p>
 <p> This feature is available in Postfix version 2.6 and later.</p>
@@ -70,7 +70,7 @@ description: "postmap – Postfix lookup table management"
 <dt><code>-q </code><i>key</i></dt>
 <dd> Search the specified maps for <i>key</i> and write the first value found to the standard output stream. The exit status is zero when the requested information was found. </dd>
 <p> Note: this performs a single query with the key as specified, and does not make iterative queries with substrings of the key as described for <a href="/docs/linux/man/5-access/">access</a>(5), <a href="/docs/linux/man/5-canonical/">canonical</a>(5), <a href="/docs/linux/man/5-transport/">transport</a>(5), <a href="/docs/linux/man/5-virtual/">virtual</a>(5) and other Postfix table-driven features. </p>
-<p> If a key value of <code>&#8211;</code> is specified, the program reads key values from the standard input stream and writes one line of <i>key value</i> output for each key that was found. The exit status is zero when at least one of the requested keys was found.</p>
+<p> If a key value of <code>--</code> is specified, the program reads key values from the standard input stream and writes one line of <i>key value</i> output for each key that was found. The exit status is zero when at least one of the requested keys was found.</p>
 <dt><code>-r</code></dt>
 <dd> When updating a table, do not complain about attempts to update existing entries, and make those updates anyway.</dd>
 <dt><code>-s</code></dt>

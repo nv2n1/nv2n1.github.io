@@ -18,8 +18,7 @@ description: "dtzrzf.f –"
 <p> <code>DTZRZF</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DTZRZF reduces the M-by-N ( M&lt;=N ) real upper trapezoidal matrix A
  to upper triangular form by means of orthogonal transformations.
@@ -28,11 +27,10 @@ description: "dtzrzf.f –"
  where Z is an N-by-N orthogonal matrix and R is an M-by-M upper
  triangular matrix.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>M</i> </dd>
+<dd> <i>M</i> </dd>
 <pre>
           M is INTEGER
           The number of rows of the matrix A.  M &gt;= 0.
@@ -84,26 +82,22 @@ description: "dtzrzf.f –"
           = 0:  successful exit
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> April 2012</dd></dl>
+<dd> April 2012</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> A. Petitet, Computer Science Dept., Univ. of Tenn., Knoxville, USA</dd></dl>
+<dd> A. Petitet, Computer Science Dept., Univ. of Tenn., Knoxville, USA</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   The N-by-N matrix Z can be computed by
      Z =  Z(1)*Z(2)* ... *Z(M)
@@ -115,7 +109,7 @@ description: "dtzrzf.f –"
   is the output stored in A on exit from DTZRZF,
   and tau(k) is the kth element of the array TAU.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 152 of file dtzrzf.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

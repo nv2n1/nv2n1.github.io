@@ -14,23 +14,23 @@ description: "glutButtonBoxFunc – Sets a button-box button callback."
 <p>In openglut.h Ft void Fn glutButtonBoxFunc void( *callback )( int button int state )</p>
 <h2>Parameters</h2>
 <p>Bf Em<br/>
-&nbsp;<wbr>callback Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Client buttonbox button hook.</p>
+&nbsp;callback Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Client buttonbox button hook.</p>
 <h2>Description</h2>
 <p>A dials-and-buttons box has buttons numbered from 1 to glutDeviceGet( Bf Sy<br/>
-&nbsp;<wbr>GLUT_NUM_BUTTON_BOX_BUTTONS), Ef<br/>
-&nbsp;<wbr>inclusive. The parameters callback are the Bf Sy<br/>
-&nbsp;<wbr>button Ef<br/>
-&nbsp;<wbr>and its Bf Sy<br/>
-&nbsp;<wbr>state Ef<br/>
-&nbsp;<wbr>as either&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>GLUT_UP Ef<br/>
-&nbsp;<wbr>or&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>GLUT_DOWN Ef<br/>
-&nbsp;<wbr>. </p>
+&nbsp;GLUT_NUM_BUTTON_BOX_BUTTONS), Ef<br/>
+&nbsp;inclusive. The parameters callback are the Bf Sy<br/>
+&nbsp;button Ef<br/>
+&nbsp;and its Bf Sy<br/>
+&nbsp;state Ef<br/>
+&nbsp;as either&nbsp; Bf Sy<br/>
+&nbsp;GLUT_UP Ef<br/>
+&nbsp;or&nbsp; Bf Sy<br/>
+&nbsp;GLUT_DOWN Ef<br/>
+&nbsp;. </p>
 <p> The callback is bound to the Bf Li<br/>
-&nbsp;<wbr>current window Ef<br/>
-&nbsp;<wbr>. </p>
+&nbsp;current window Ef<br/>
+&nbsp;. </p>
 <h2>Caveats</h2>
 <p>OpenGLUT does not implement button-box support. </p>
 <p> Also in contrast, mouse buttons are numbered from 0 in the GLUT API. This is a wrinkle. </p>

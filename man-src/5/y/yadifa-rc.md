@@ -14,9 +14,9 @@ description: "yadifa.rc is the configuration file for yadifa(8)."
 <p>The configuration of yadifa has several containers:</p>
 <dl>
 <dt><code>&lt;yadifa&gt;</code></dt>
-<dd>&nbsp;<wbr>General container&nbsp;<wbr></dd>
+<dd>&nbsp;General container&nbsp;</dd>
 <dt><code>&lt;key&gt;</code></dt>
-<dd>&nbsp;<wbr>TSIG keys&nbsp;<wbr></dd></dl>
+<dd>&nbsp;TSIG keys&nbsp;</dd></dl>
 <p> The configuration supports included files.<br/>
  example: include /home/yadifa/yadifa-keys.conf The configuration files can be nested. The configuration consists of:</p>
 <dl>
@@ -43,8 +43,7 @@ description: "yadifa.rc is the configuration file for yadifa(8)."
 <dt><code>*</code></dt>
 <dd>YADIFA, General</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Config with Key</dd>
 <dl>
@@ -60,8 +59,7 @@ description: "yadifa.rc is the configuration file for yadifa(8)."
 <dd>KEY, TSIG-key configuration
 </dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Admin-key key definition (the name is arbitrary) </dd>
 <pre>&lt;key&gt;
@@ -76,14 +74,14 @@ description: "yadifa.rc is the configuration file for yadifa(8)."
 <h2>Files</h2>
 </dd><dl>
 <dt>yadifa</dt>
-<dd>&nbsp;<wbr>The name server remote client.&nbsp;<wbr></dd>
+<dd>&nbsp;The name server remote client.&nbsp;</dd>
 <dt>$HOME/.yadifa.rc</dt>
-<dd>&nbsp;<wbr>default rcfile.&nbsp;<wbr></dd></dl>
+<dd>&nbsp;default rcfile.&nbsp;</dd></dl>
 <dl>
 <dt>yadifa.rc.5</dt>
-<dd>&nbsp;<wbr>This man page.&nbsp;<wbr></dd>
+<dd>&nbsp;This man page.&nbsp;</dd>
 <dt>yadifa.8</dt>
-<dd>&nbsp;<wbr>Man page for yadifa.</dd></dl>
+<dd>&nbsp;Man page for yadifa.</dd></dl>
 <h2>See Also</h2>
 <p><i><a href="/docs/linux/man/8-yadifa/">yadifa</a></i>(8) </p>
 <h2>Notes</h2>

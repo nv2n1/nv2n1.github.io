@@ -21,52 +21,52 @@ description: "wildmidi – example player for libWildMidi"
 <p> You can have more than one <i>midifile</i> on the command line and <code>wildmidi</code> will pass them to libWildMidi for processing, one after the other. You can also use wildcards, for example: <code>wildmidi *.mid</code> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-b</code> | <code>&#8211;reverb</code></dt>
+<dt><code>-b</code> | <code>--reverb</code></dt>
 <dd> Turns on an 8 point reverb engine that adds depth to the final mix.</dd></dl>
 <dl>
-<dt><code>-c</code> <i>config-file</i> | <code>&#8211;config</code> <i>config-file</i></dt>
+<dt><code>-c</code> <i>config-file</i> | <code>--config</code> <i>config-file</i></dt>
 <dd> Uses the configuration file stated by <i>config-file</i> instead of /etc/wildmidi/wildmidi.cfg</dd></dl>
 <dl>
-<dt><code>-d</code> <i>audiodev</i> | <code>&#8211;device=</code><i>audiodev</i></dt>
+<dt><code>-d</code> <i>audiodev</i> | <code>--device=</code><i>audiodev</i></dt>
 <dd> Send the audio to <i>audiodev</i> instead of the default. ALSA defaults to the system &quot;default&quot; while OSS defaults to &quot;/dev/dsp&quot;. Other environments do not support this option.</dd></dl>
 <dl>
-<dt><code>-e</code> | <code>&#8211;enhanced</code></dt>
+<dt><code>-e</code> | <code>--enhanced</code></dt>
 <dd> Switches to a gauss based resampling algorithm which can improve the shape of the sound.</dd></dl>
 <dl>
-<dt><code>-h</code> | <code>&#8211;help</code></dt>
+<dt><code>-h</code> | <code>--help</code></dt>
 <dd> Displays command line options</dd></dl>
 <dl>
-<dt><code>-l</code> | <code>&#8211;log_vol</code></dt>
+<dt><code>-l</code> | <code>--log_vol</code></dt>
 <dd> Some MIDI files have been recorded on hardware that uses a volume curve, making them sound really badly mixed on other MIDI devices. Use this option to use volume curves.</dd></dl>
 <dl>
-<dt><code>-m</code> <i>volume-level</i> | <code>&#8211;mastervol=</code><i>volume-level</i></dt>
+<dt><code>-m</code> <i>volume-level</i> | <code>--mastervol=</code><i>volume-level</i></dt>
 <dd> Set the overall volume level to <i>volume-level</i>. The minimum is 0 and the maximum is 127, with the default being 100.</dd></dl>
 <dl>
-<dt><code>-o</code> <i>wav-file</i> | <code>&#8211;wavout=</code><i>wav-file</i></dt>
+<dt><code>-o</code> <i>wav-file</i> | <code>--wavout=</code><i>wav-file</i></dt>
 <dd> Records the audio in wav format to <i>wav-file</i>.</dd></dl>
 <dl>
-<dt><code>-r</code> <i>sndrate</i> | <code>&#8211;rate=</code><i>sndrate</i></dt>
+<dt><code>-r</code> <i>sndrate</i> | <code>--rate=</code><i>sndrate</i></dt>
 <dd> Set the audio output rate to <i>sndrate</i>. The default rate is 32072.</dd></dl>
 <dl>
-<dt><code>-w</code> | <code>&#8211;wholetempo</code></dt>
+<dt><code>-w</code> | <code>--wholetempo</code></dt>
 <dd> Round down tempo to whole number</dd></dl>
 <dl>
-<dt><code>-n</code> | <code>&#8211;roundtempo</code></dt>
+<dt><code>-n</code> | <code>--roundtempo</code></dt>
 <dd> Round tempo to nearest whole number</dd></dl>
 <dl>
-<dt><code>-v</code> | <code>&#8211;version</code></dt>
+<dt><code>-v</code> | <code>--version</code></dt>
 <dd> Display version and copyright information</dd></dl>
 <h2>TEST OPTIONS</h2>
 <p> These options are not designed for general use. Instead these options are designed to make it easier to listen to specific sound samples. </p>
-<p> Note: These options are not displayed by <code>-h</code> | <code>&#8211;help</code> </p>
+<p> Note: These options are not displayed by <code>-h</code> | <code>--help</code> </p>
 <dl>
-<dt><code>-k</code> <i>N</i> | <code>&#8211;test_bank=</code><i>N</i></dt>
+<dt><code>-k</code> <i>N</i> | <code>--test_bank=</code><i>N</i></dt>
 <dd> Set the test bank to <i>N</i>. Range is 0 to 127.</dd></dl>
 <dl>
-<dt><code>-p</code> <i>N</i> | <code>&#8211;test_patch=</code><i>N</i></dt>
+<dt><code>-p</code> <i>N</i> | <code>--test_patch=</code><i>N</i></dt>
 <dd> Set the test patch to <i>N</i>. Range is 0 to 127.</dd></dl>
 <dl>
-<dt><code>-t</code> | <code>&#8211;test_midi</code></dt>
+<dt><code>-t</code> | <code>--test_midi</code></dt>
 <dd> Plays the built in test midi which plays all 127 notes.</dd></dl>
 <h2>USER INTERFACE</h2>
 <p> The player accepts limited user input that allows some interaction while playing midi files. </p>
@@ -74,7 +74,7 @@ description: "wildmidi – example player for libWildMidi"
 <dt><code>+</code></dt>
 <dd> Turns the master volume up.</dd></dl>
 <dl>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Turns the master volume down.</dd></dl>
 <dl>
 <dt><code>e</code></dt>

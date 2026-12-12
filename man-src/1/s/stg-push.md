@@ -19,29 +19,23 @@ stg push[options][--][&lt;patch1&gt;][&lt;patch2&gt;][&lt;patch3&gt;..&lt;patch4
 <h2>OPTIONS</h2>
 <p> -a, &#8211;all</p>
 <dl>
-<dt>
-</dt><dd> Push all the unapplied patches.</dd></dl>
+<dd> Push all the unapplied patches.</dd></dl>
 <p> -n NUMBER, &#8211;number NUMBER</p>
 <dl>
-<dt>
-</dt><dd> Push the specified number of patches. </dd>
+<dd> Push the specified number of patches. </dd>
 <p> With a negative number, push all but that many patches.</dl>
 <p> &#8211;reverse</p>
 <dl>
-<dt>
-</dt><dd> Push the patches in reverse order.</dd></dl>
+<dd> Push the patches in reverse order.</dd></dl>
 <p> &#8211;set-tree</p>
 <dl>
-<dt>
-</dt><dd> Push the patches, but don&#8217;t perform a merge. Instead, the resulting tree will be identical to the tree that the patch previously created. </dd>
+<dd> Push the patches, but don&#8217;t perform a merge. Instead, the resulting tree will be identical to the tree that the patch previously created. </dd>
 <p> This can be useful when splitting a patch by first popping the patch and creating a new patch with some of the changes. Pushing the original patch with <i>&#8211;set-tree</i> will avoid conflicts and only the remaining changes will be in the patch.</dl>
 <p> -k, &#8211;keep</p>
 <dl>
-<dt>
-</dt><dd> Keep the local changes.</dd></dl>
+<dd> Keep the local changes.</dd></dl>
 <p> -m, &#8211;merged</p>
 <dl>
-<dt>
-</dt><dd> Check for patches merged upstream.</dd></dl>
+<dd> Check for patches merged upstream.</dd></dl>
 <h2>STGIT</h2>
 <p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>

@@ -22,7 +22,7 @@ xcb_x_print_print_set_image_resolution_cookie_t xcb_x_print_print_set_image_reso
 } <code>xcb_x_print_print_set_image_resolution_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_x_print_print_set_image_resolution_reply_t *<code>xcb_x_print_print_set_image_resolution_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_x_print_print_set_image_resolution_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);
+<dd>xcb_x_print_print_set_image_resolution_reply_t *<code>xcb_x_print_print_set_image_resolution_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_x_print_print_set_image_resolution_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);
 </dd></dl>
 <h2>Request Arguments</h2>
 <dl>

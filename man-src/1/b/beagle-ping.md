@@ -12,7 +12,7 @@ description: "beagle-ping"
 <h2>SYNOPSIS</h2>
 <p> <code>beagle-ping</code></p>
 <h2>DESCRIPTION</h2>
-<p> <code>beagle-ping</code> prints the version number of the beagle-daemon. It is identical to <code>beagle-info</code> <code>&#8211;daemon-version</code> </p>
+<p> <code>beagle-ping</code> prints the version number of the beagle-daemon. It is identical to <code>beagle-info</code> <code>--daemon-version</code> </p>
 <h2>AUTHOR</h2>
 <p> Novell, Inc.</p>
 <h2>REPORTING BUGS</h2>

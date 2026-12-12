@@ -17,33 +17,33 @@ description: "quotacheck – scan a filesystem for disk usage, create, check and
 <p> It is strongly recommended to run <code>quotacheck</code> with quotas turned off for the filesystem. Otherwise, possible damage or loss to data in the quota files can result. It is also unwise to run <code>quotacheck</code> on a live filesystem as actual usage may change during the scan. To prevent this, <code>quotacheck</code> tries to remount the filesystem read-only before starting the scan. After the scan is done it remounts the filesystem read-write. You can disable this with option <code>-m</code>. You can also make <code>quotacheck</code> ignore the failure to remount the filesystem read-only with option <code>-M</code>.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-b, &#8211;backup</code></dt>
+<dt><code>-b, --backup</code></dt>
 <dd>Forces <code>quotacheck</code> to make backups of the quota file before writing the new data.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd><code>quotacheck</code> reports its operation as it progresses. Normally it operates silently. If the option is specified twice, also the current directory is printed (note that printing can slow down the scan measurably).</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd>Enable debugging mode. It will result in a lot of information which can be used in debugging the program. The output is very verbose and the scan will be slow.</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd>Only user quotas listed in <i>/etc/mtab</i> or on the filesystems specified are to be checked. This is the default action.</dd>
-<dt><code>-g, &#8211;group</code></dt>
+<dt><code>-g, --group</code></dt>
 <dd>Only group quotas listed in <i>/etc/mtab</i> or on the filesystems specified are to be checked.</dd>
-<dt><code>-c, &#8211;create-files</code></dt>
+<dt><code>-c, --create-files</code></dt>
 <dd>Don&#8217;t read existing quota files. Just perform a new scan and save it to disk. <code>quotacheck</code> also skips scanning of old quota files when they are not found.</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd>Forces checking and writing of new quota files on filesystems with quotas enabled. This is not recommended as the created quota files may be out of sync.</dd>
-<dt><code>-M, &#8211;try-remount</code></dt>
+<dt><code>-M, --try-remount</code></dt>
 <dd>This flag forces checking of filesystem in read-write mode if a remount fails. Do this only when you are sure no process will write to a filesystem while scanning.</dd>
-<dt><code>-m, &#8211;no-remount</code></dt>
+<dt><code>-m, --no-remount</code></dt>
 <dd>Don&#8217;t try to remount filesystem read-only. See comment with option <code>-M</code>.</dd>
-<dt><code>-i, &#8211;interactive</code></dt>
+<dt><code>-i, --interactive</code></dt>
 <dd>Interactive mode. By default <code>quotacheck</code> exits when it finds an error. In interactive mode user is asked for input instead. See option <code>-n</code>.</dd>
-<dt><code>-n, &#8211;use-first-dquot</code></dt>
+<dt><code>-n, --use-first-dquot</code></dt>
 <dd>If the quota files become corrupted, it is possible for duplicate entries for a single user or group ID to exist. Normally in this case, <code>quotacheck</code> exits or asks user for input. When this option is set, the first entry found is always used (this option works in interactive mode too).</dd>
-<dt><code>-F, &#8211;format=</code><i>format-name</i></dt>
+<dt><code>-F, --format=</code><i>format-name</i></dt>
 <dd>Check and fix quota files of specified format (ie. don&#8217;t perform format auto-detection). This is recommended as detection might not work well on corrupted quota files. Possible format names are: <code>vfsold</code> Original quota format with 16-bit UIDs / GIDs, <code>vfsv0</code> Quota format with 32-bit UIDs / GIDs, 64-bit space usage, 32-bit inode usage and limits, <code>vfsv1</code> Quota format with 64-bit quota limits and usage, <code>rpc</code> (quota over NFS), <code>xfs</code> (quota on XFS filesystem)</dd>
-<dt><code>-a, &#8211;all</code></dt>
+<dt><code>-a, --all</code></dt>
 <dd>Check all mounted non-NFS filesystems in <code>/etc/mtab</code></dd>
-<dt><code>-R, &#8211;exclude-root</code></dt>
+<dt><code>-R, --exclude-root</code></dt>
 <dd>When used together with the <code>-a</code> option, all filesystems except for the root filesystem are checked for quotas. </dd>
 </dl>
 <h2>Note</h2>

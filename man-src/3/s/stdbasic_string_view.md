@@ -4,6 +4,7 @@ name: "stdbasic_string_view"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbasic_string_view/"
+description: "std::basic_string_view<CharT,Traits>::swap - std::basic_string_view<CharT,Traits>::swap"
 ---
 
 std::basic_string_view&lt;CharT,Traits&gt;::swap - std::basic_string_view&lt;CharT,Traits&gt;::swap

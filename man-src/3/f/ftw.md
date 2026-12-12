@@ -46,8 +46,8 @@ int ftw(const char *dirpath,
 <dd> <i>fpath</i> is a symbolic link pointing to a nonexistent file. (This occurs only if <code>FTW_PHYS</code> is not set.) In this case the <i>sb</i> argument passed to <i>fn</i>() contains information returned by performing <code><a href="/docs/linux/man/2-lstat/">lstat</a></code>(2) on the &quot;dangling&quot; symbolic link. (But see BUGS.)</dd></dl>
 <p> The fourth argument (<i>ftwbuf</i>) that <code>nftw</code>() supplies when calling <i>fn</i>() is a pointer to a structure of type <i>FTW</i>: </p>
 <p> struct FTW {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int base;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int level; }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;int base;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int level; }; </p>
 <p> <i>base</i> is the offset of the filename (i.e., basename component) in the pathname given in <i>fpath</i>. <i>level</i> is the depth of <i>fpath</i> in the directory tree, relative to the root of the tree (<i>dirpath</i>, which has depth 0). </p>
 <p> To stop the tree walk, <i>fn</i>() returns a nonzero value; this value will become the return value of <code>nftw</code>(). As long as <i>fn</i>() returns 0, <code>nftw</code>() will continue either until it has traversed the entire tree, in which case it will return zero, or until it encounters an error (such as a <code><a href="/docs/linux/man/3-malloc/">malloc</a></code>(3) failure), in which case it will return -1. </p>
 <p> Because <code>nftw</code>() uses dynamic data structures, the only safe way to exit out of a tree walk is to return a nonzero value from <i>fn</i>(). To allow a signal to terminate the walk without causing a memory leak, have the handler set a global flag that is checked by <i>fn</i>(). <i>Don&#8217;t</i> use <code><a href="/docs/linux/man/3-longjmp/">longjmp</a></code>(3) unless the program is going to terminate. </p>
@@ -75,8 +75,7 @@ int ftw(const char *dirpath,
 <dd> If set, stay within the same filesystem (i.e., do not cross mount points).</dd>
 <dt><code>FTW_PHYS</code></dt>
 <dd> If set, do not follow symbolic links. (This is what you want.) If not set, symbolic links are followed, but no file is reported twice.</dd>
-<dt>
-</dt><dd> If <code>FTW_PHYS</code> is not set, but <code>FTW_DEPTH</code> is set, then the function <i>fn</i>() is never called for a directory that would be a descendant of itself.</dd></dl>
+<dd> If <code>FTW_PHYS</code> is not set, but <code>FTW_DEPTH</code> is set, then the function <i>fn</i>() is never called for a directory that would be a descendant of itself.</dd></dl>
 <h3>ftw()</h3>
 <p> <code>ftw</code>() is an older function that offers a subset of the functionality of <code>nftw</code>(). The notable differences are as follows:</p>
 <dl>
@@ -127,33 +126,33 @@ int ftw(const char *dirpath,
 <h3>Program source</h3>
 <p> #define _XOPEN_SOURCE 500 #include &lt;ftw.h&gt; #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;string.h&gt; #include &lt;stdint.h&gt; </p>
 <p> static int display_info(const char *fpath, const struct stat *sb,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int tflag, struct FTW&nbsp;*ftwbuf) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;%-3s&nbsp;%2d&nbsp;&quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(tflag&nbsp;==&nbsp;FTW_D)&nbsp;?&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;d&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;:&nbsp;(tflag&nbsp;==&nbsp;FTW_DNR)&nbsp;?&nbsp;&quot;dnr&quot;&nbsp;:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(tflag&nbsp;==&nbsp;FTW_DP)&nbsp;?&nbsp;<wbr>&nbsp;&quot;dp&quot;&nbsp;<wbr>&nbsp;:&nbsp;(tflag&nbsp;==&nbsp;FTW_F)&nbsp;?&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;f&quot;&nbsp;:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(tflag&nbsp;==&nbsp;FTW_NS)&nbsp;?&nbsp;<wbr>&nbsp;&quot;ns&quot;&nbsp;<wbr>&nbsp;:&nbsp;(tflag&nbsp;==&nbsp;FTW_SL)&nbsp;?&nbsp;<wbr>&nbsp;&quot;sl&quot;&nbsp;:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(tflag&nbsp;==&nbsp;FTW_SLN)&nbsp;?&nbsp;&quot;sln&quot;&nbsp;:&nbsp;&quot;???&quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ftwbuf-&gt;level); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(tflag&nbsp;==&nbsp;FTW_NS)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;&#8212;&#8212;-&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;else<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;%7jd&quot;,&nbsp;(intmax_t)&nbsp;sb-&gt;st_size); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;%-40s&nbsp;%d&nbsp;%s
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int tflag, struct FTW&nbsp;*ftwbuf) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%-3s&nbsp;%2d&nbsp;&quot;,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(tflag&nbsp;==&nbsp;FTW_D)&nbsp;?&nbsp;&nbsp;&nbsp;&quot;d&quot;&nbsp;&nbsp;&nbsp;:&nbsp;(tflag&nbsp;==&nbsp;FTW_DNR)&nbsp;?&nbsp;&quot;dnr&quot;&nbsp;:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(tflag&nbsp;==&nbsp;FTW_DP)&nbsp;?&nbsp;&nbsp;&quot;dp&quot;&nbsp;&nbsp;:&nbsp;(tflag&nbsp;==&nbsp;FTW_F)&nbsp;?&nbsp;&nbsp;&nbsp;&quot;f&quot;&nbsp;:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(tflag&nbsp;==&nbsp;FTW_NS)&nbsp;?&nbsp;&nbsp;&quot;ns&quot;&nbsp;&nbsp;:&nbsp;(tflag&nbsp;==&nbsp;FTW_SL)&nbsp;?&nbsp;&nbsp;&quot;sl&quot;&nbsp;:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(tflag&nbsp;==&nbsp;FTW_SLN)&nbsp;?&nbsp;&quot;sln&quot;&nbsp;:&nbsp;&quot;???&quot;,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ftwbuf-&gt;level); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(tflag&nbsp;==&nbsp;FTW_NS)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;&#8212;&#8212;-&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;else<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%7jd&quot;,&nbsp;(intmax_t)&nbsp;sb-&gt;st_size); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;&nbsp;&nbsp;&nbsp;%-40s&nbsp;%d&nbsp;%s
 &quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fpath, ftwbuf-&gt;base, fpath&nbsp;+&nbsp;ftwbuf-&gt;base); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return 0;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;To tell nftw()&nbsp;to continue&nbsp;*/ } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fpath, ftwbuf-&gt;base, fpath&nbsp;+&nbsp;ftwbuf-&gt;base); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;return 0;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;To tell nftw()&nbsp;to continue&nbsp;*/ } </p>
 <p> int main(int argc, char *argv[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int flags&nbsp;=&nbsp;0; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(argc&nbsp;&gt;&nbsp;2&nbsp;&amp;&amp;&nbsp;strchr(argv[2],&nbsp;&#8216;d&#8217;)&nbsp;!=&nbsp;NULL)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;flags |=&nbsp;FTW_DEPTH;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(argc&nbsp;&gt;&nbsp;2&nbsp;&amp;&amp;&nbsp;strchr(argv[2],&nbsp;&#8216;p&#8217;)&nbsp;!=&nbsp;NULL)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;flags |=&nbsp;FTW_PHYS; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(nftw((argc&nbsp;&lt;&nbsp;2)&nbsp;?&nbsp;&quot;.&quot;&nbsp;: argv[1], display_info, 20, flags)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;==&nbsp;-1)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;nftw&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+&nbsp;&nbsp;&nbsp;&nbsp;int flags&nbsp;=&nbsp;0; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;&gt;&nbsp;2&nbsp;&amp;&amp;&nbsp;strchr(argv[2],&nbsp;&#8216;d&#8217;)&nbsp;!=&nbsp;NULL)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;flags |=&nbsp;FTW_DEPTH;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;&gt;&nbsp;2&nbsp;&amp;&amp;&nbsp;strchr(argv[2],&nbsp;&#8216;p&#8217;)&nbsp;!=&nbsp;NULL)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;flags |=&nbsp;FTW_PHYS; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(nftw((argc&nbsp;&lt;&nbsp;2)&nbsp;?&nbsp;&quot;.&quot;&nbsp;: argv[1], display_info, 20, flags)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;==&nbsp;-1)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;nftw&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/2-stat/">stat</a></code>(2), <code><a href="/docs/linux/man/3-fts/">fts</a></code>(3), <code><a href="/docs/linux/man/3-readdir/">readdir</a></code>(3)</p>
 <h2>COLOPHON</h2>

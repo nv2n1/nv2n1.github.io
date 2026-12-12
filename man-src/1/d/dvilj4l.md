@@ -22,18 +22,18 @@ dvilj[--Dnumber][-ccopies][-dmode][-D][-E][-eoutputfile]
 <p> All programs are generated from one source file <i>dvi2xx.c</i>. They are usually called via a shell script or as a line printer filter. One such script, <i><a href="/docs/linux/man/1-dvihp/">dvihp</a></i>(1), is included in the distribution. It provides command-line options similar to those of <i><a href="/docs/linux/man/1-dvips/">dvips</a></i>(1).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;D</code><i>number</i></dt>
+<dt><code>--D</code><i>number</i></dt>
 <dd> Debug according to the bits of <i>number</i>; see the <i>kpathsea</i>(3) manual for values. Also turns on general verbosity.</dd>
 <dt><code>-c</code><i>number</i></dt>
 <dd> Print each page <i>number</i> times (including original)</dd>
 <dt><code>-d</code><i>number</i></dt>
 <dd> print in duplex mode. The option <code>-d1</code> means long edge binding, <code>-d2</code> stands for short edge binding. This option is only selectable in <code>dvilj4</code> and <code>dvilj2p</code>.</dd>
 <dt><code>-D</code><i>[-12]</i></dt>
-<dd> Double-sided printing &#8211; see below; <code>-D1</code> prints odd sides only, <code>-D2</code> is for even pages, a trailing <code>&#8211;</code> suppresses printing of empty padding pages.</dd>
+<dd> Double-sided printing &#8211; see below; <code>-D1</code> prints odd sides only, <code>-D2</code> is for even pages, a trailing <code>--</code> suppresses printing of empty padding pages.</dd>
 <dt><code>-E</code></dt>
 <dd> Switch printer into econo mode (<code>dvilj4</code> only).</dd>
 <dt><code>-e</code><i>outfile</i></dt>
-<dd> Send output to <i>outfile</i> instead of the basename of dvi file extended with <tt>&quot;.lj&quot;</tt>. If outfile is <code>&#8211;</code> (as in <tt>&quot;-e-&quot;</tt>) the output is directed to standard output and can be directly piped into a spooler.</dd>
+<dd> Send output to <i>outfile</i> instead of the basename of dvi file extended with <tt>&quot;.lj&quot;</tt>. If outfile is <code>--</code> (as in <tt>&quot;-e-&quot;</tt>) the output is directed to standard output and can be directly piped into a spooler.</dd>
 <dt><code>-f</code><i>pagenum</i></dt>
 <dd> Print pages with TeX page numbers greater than or equal to <i>pagenum</i>.</dd>
 <dt><code>-g</code></dt>
@@ -108,7 +108,7 @@ dvilj[--Dnumber][-ccopies][-dmode][-D][-E][-eoutputfile]
 <dt><i>filename</i></dt>
 <dd> The DVI file name that shall be converted by <code>dvilj</code>. It must always be seekable. </dd>
 <p> The output file name is constructed from <i>filename</i>. Either an extension <tt>&quot;.dvi&quot;</tt> is replaced by <tt>&quot;.lj&quot;</tt>, or the extension <tt>&quot;.lj&quot;</tt> is appended. </p>
-<p> If <i>filename</i> is <code>&#8211;</code>, the DVI file is read from standard input and the resulting PCL document is written to standard output. (Please remember that thhe DVI file must be seekable, even if it&#8217;s stdin.)</dl>
+<p> If <i>filename</i> is <code>--</code>, the DVI file is read from standard input and the resulting PCL document is written to standard output. (Please remember that thhe DVI file must be seekable, even if it&#8217;s stdin.)</dl>
 <h2>SUPPORTED TeX \special COMMANDS</h2>
 <p> <tt>&quot;\special&quot;</tt> commands supported by <code>dvilj</code> have the generic syntax </p>
 <p>\special<br/>
@@ -141,8 +141,7 @@ dvilj[--Dnumber][-ccopies][-dmode][-D][-E][-eoutputfile]
 <p> An obvious, planned, extension is the value <tt>&quot;dvips&quot;</tt>, but this has not been implemented yet. </p>
 <p> That special is not as simple as it sounds at first. Since its semantics is defined by processing order, it is only of use if it is placed on the same page as the <code>psfile</code> special. Having it once in a file (e.g., on the first page) does not help if you print just one page of the document &#8212; <code>dvilj</code> does not do prescanning of first-page specials like some other drivers do. (Patches would be welcome, of course.)</p>
 <dt><code>comment</code>=<i>arbitrary text</i></dt>
-<dd>
-</dd><dt><code>comment</code> <i>arbitrary text</i></dt>
+<dt><code>comment</code> <i>arbitrary text</i></dt>
 <dd> This causes the rest of the special to be ignored; it may be used to add meta-information to a DVI file. </dd>
 <p> With the first form, the comment may appear anywhere in the special. When it appears first, the processing of this special is terminated and all other text behind is ignored. </p>
 <p> The second form is a speciality that has been introduced for compatibility with other drivers. If the first keyword of the special is <code>comment</code> and has no value, it is taken as a valid comment syntax, too; the rest of the special is ignored.</p>
@@ -161,8 +160,7 @@ dvilj[--Dnumber][-ccopies][-dmode][-D][-E][-eoutputfile]
 <dt><code>resetpoints</code>=&quot;all&quot;</dt>
 <dd> This undefines all points again.</dd>
 <dt><code>gray</code>=<i>gray_scale</i></dt>
-<dd>
-</dd><dt><code>grey</code>=<i>gray_scale</i></dt>
+<dt><code>grey</code>=<i>gray_scale</i></dt>
 <dd> This sets the fill mode for the next <code>fill</code> special, the area will be filled with gray color. (<code>grey</code> is an alias for <code>gray</code>.) Any pattern specification is reset. </dd>
 <p> <i>gray_scale</i> is the percentage of gray that shall be used here; with <tt>0</tt> meaning white and <tt>100</tt> meaning black. </p>
 <p> Caveat: That special is actually a misnomer. PCL names these gray scales <i>shading patterns</i> and they are created by placing dots in the area. The gray scale selects how far spread the dots are. In the lower ranges, this doesn&#8217;t look very gray on close sight, but more like a dotted background. Furthermore, the gray scales are not as fine-grained as the value range 0..100 might make you believe. In reality, there are only 8 different gray patterns available: </p>

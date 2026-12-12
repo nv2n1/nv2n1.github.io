@@ -14,23 +14,19 @@ description: "vpLoadRawVolume, vpLoadMinMaxOctree, vpLoadClassifiedVolume, vpLoa
 <p> vpResult</p>
 <dl>
 <dt> <code>vpLoadRawVolume(</code><i>vpc, fd</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>fd;</i>  vpResult</dd>
 <dl>
 <dt> <code>vpLoadMinMaxOctree(</code><i>vpc, fd</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>fd;</i>  vpResult</dd>
 <dl>
 <dt> <code>vpLoadClassifiedVolume(</code><i>vpc, fd</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>fd;</i>  vpResult</dd>
 <dl>
 <dt> <code>vpLoadContext(</code><i>vpc, fd</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>fd;</i></dd></dl>
 <h2>Arguments</h2>
 <dl>

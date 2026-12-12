@@ -4,6 +4,7 @@ name: "cpan5-26-x86_64-linux-gnu"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cpan5-26-x86_64-linux-gnu/"
+description: "cpan - easily interact with CPAN from the command line"
 ---
 
 cpan - easily interact with CPAN from the command line 

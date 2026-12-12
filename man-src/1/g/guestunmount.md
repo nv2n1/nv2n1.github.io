@@ -45,24 +45,21 @@ description: "guestunmount – Unmount a guestmounted filesystem"
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;fd=FD</code></dt>
+<dt><code>--fd=FD</code></dt>
 <dd> Specify the pipe file descriptor to monitor, and delay cleanup until that pipe is closed.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display brief help and exit.</dd>
 <dt><code>-q</code></dt>
-<dd>
-</dd><dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Don&#8217;t display error messages from fusermount. The return status is still set (see &#8220;EXIT STATUS&#8221; below).</dd>
-<dt><code>&#8211;no-retry</code></dt>
-<dd>
-</dd><dt><code>&#8211;retry=N</code></dt>
+<dt><code>--no-retry</code></dt>
+<dt><code>--retry=N</code></dt>
 <dd> By default, guestunmount will retry the fusermount operation up to 5 times (that is, it will run it up to 6 times = 1 try + 5 retries). </dd>
 <p> Use <i>&#8211;no-retry</i> to make guestunmount run fusermount only once. </p>
 <p> Use <i>&#8211;retry=N</i> to make guestunmount retry <tt>&quot;N&quot;</tt> times instead of 5. </p>
 <p> guestunmount performs an exponential back-off between retries, waiting 1 second, 2 seconds, 4 seconds, etc before each retry.</p>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display the program version and exit.</dd></dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>

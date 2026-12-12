@@ -12,7 +12,7 @@ description: "innbind – Helper program to bind sockets to privileged ports"
 <p><code>innbind</code> [<code>-p</code>] <i>fd</i>,<i>family</i>,<i>address</i>,<i>port</i> [&#8230;]</p>
 <h2>Description</h2>
 <p><code>innbind</code> is a helper program that&#8217;s not meant to be run directly. Instead, <code>innd</code> and <code>nnrpd</code> use it internally to bind to ports that require root privileges to bind to. </p>
-<p> This program must be installed setuid root in order for <code>innd</code> or <code>nnrpd</code> to bind to ports under 1024. The only functions that it&#8217;s willing to perform are to bind an open file descriptor to a given address and port or to create a new socket, bind it, and return the bound socket to its caller. It can only be run as the news user (as specified at configure time), and will only bind to ports 119, 433, 563, an additional port specified with the <code>&#8211;with-innd-port</code> argument to configure, or ports numbered 1024 or higher. </p>
+<p> This program must be installed setuid root in order for <code>innd</code> or <code>nnrpd</code> to bind to ports under 1024. The only functions that it&#8217;s willing to perform are to bind an open file descriptor to a given address and port or to create a new socket, bind it, and return the bound socket to its caller. It can only be run as the news user (as specified at configure time), and will only bind to ports 119, 433, 563, an additional port specified with the <code>--with-innd-port</code> argument to configure, or ports numbered 1024 or higher. </p>
 <p> Each argument to <code>innbind</code> must be a comma-separated list of four elements. The first is the file descriptor number that should be bound, the second is the numeric family of the socket (AF_INET or AF_INET6), the third is the local address to bind to (in dotted-quad format for IPv4 and in colon-separated address format for IPv6), and the fourth is the port number. To bind to all addresses with IPv4, use <tt>0.0.0.0</tt> as the address. To bind to all addresses with IPv6, use <tt>&quot;::&quot;</tt> as the address. </p>
 <p> Multiple arguments can be specified to tell <code>innbind</code> to bind multiple sockets at the same time. Any errors (other than permission denied &#8212; see below) encountered will cause <code>innbind</code> to abort, and error messages will be sent both to syslog and to standard error. </p>
 <p> By default, <code>innbind</code> attempts to just bind the already open file descriptor that it inherits from its caller. For each successfully bound file descriptor (in the order given on the command line), <code>innbind</code> prints <tt>&quot;ok&quot;</tt> and a newline to its standard output. </p>
@@ -34,7 +34,7 @@ description: "innbind – Helper program to bind sockets to privileged ports"
 <dt>cannot bind socket for %s: %s</dt>
 <dd>(Fatal) Calling bind for the socket corresponding to the given argument failed with a system error. If the error indicates permission denied, make sure that <code>innbind</code> is setuid root. This can also be caused by trying to use IPv6 on a system whose kernel does not support it.</dd>
 <dt>cannot bind to restricted port %hu in %s</dt>
-<dd>(Fatal) The port number portion of the given command-line argument is for a port below 1024 which is not 119, 433, 563, or a port given to <code>&#8211;with-innd-port</code> at configure time. Other ports are not allowed for security reasons.</dd>
+<dd>(Fatal) The port number portion of the given command-line argument is for a port below 1024 which is not 119, 433, 563, or a port given to <code>--with-innd-port</code> at configure time. Other ports are not allowed for security reasons.</dd>
 <dt>cannot get socket options for file descriptor %d: %s</dt>
 <dd>(Fatal) <code>innbind</code> was unable to get the socket options for that file descriptor. The most likely cause of this error is passing the wrong file descriptor number to <code>innbind</code> (a file descriptor that isn&#8217;t open, or that corresponds to a regular file rather than a network socket).</dd>
 <dt>cannot get UID for %s</dt>
@@ -48,7 +48,7 @@ description: "innbind – Helper program to bind sockets to privileged ports"
 <dt>invalid IPv4 address %s in %s</dt>
 <dd>(Fatal) The IPv4 address specified in the given command-line option could not be parsed by <i>inet_aton</i>(3). IPv4 addresses should be specified in the standard dotted-quad format (10.2.3.4).</dd>
 <dt>invalid IPv6 address %s in %s</dt>
-<dd>(Fatal) The IPv6 address specified in the given command-line option could not be parsed by <i>inet_pton</i>(3). IPv6 addresses should be specified in RFC&nbsp;<wbr>4291 format (1080:0:0:0:8:800:200C:417A or 1080::8:800:200C:417A).</dd>
+<dd>(Fatal) The IPv6 address specified in the given command-line option could not be parsed by <i>inet_pton</i>(3). IPv6 addresses should be specified in RFC&nbsp;4291 format (1080:0:0:0:8:800:200C:417A or 1080::8:800:200C:417A).</dd>
 <dt>invalid command-line argument %s</dt>
 <dd>(Fatal) The specified command-line argument could not be parsed or was not in the correct format.</dd>
 <dt>invalid file descriptor %s in %s</dt>

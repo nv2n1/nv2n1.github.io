@@ -14,41 +14,40 @@ description: "rdfproc – Redland RDF processor utility"
 <h2>EXAMPLE</h2>
 <pre>
 <code>rdfproc test parse <a rel="nofollow" href="http://planetrdf.com/guide/rss.rdf">http://planetrdf.com/guide/rss.rdf</a></code>
-<br>
+<br/>
 <code>rdfproc test print</code>
-<br>
+<br/>
 <code>rdfproc test serialize ntriples</code>
-<br>
+<br/>
 </pre>
 <h2>DESCRIPTION</h2>
 <p> The <code>rdfproc</code> utility allows parsing, querying, manipulating and serializing of RDF content using the <code>Redland</code> RDF library. The <i>store-name</i> is a Redland store name, typically a short identifier. The arguments to <i>command</i> vary and are explained in section COMMANDS below.</p>
 <h2>OPTIONS</h2>
 <p> rdfproc uses the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;) if supported by the getopt_long function. Otherwise the short options are only available.</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show a summary of the options.</dd>
-<dt><code>-c, &#8211;contexts</code></dt>
+<dt><code>-c, --contexts</code></dt>
 <dd> Use a store with Redland contexts.</dd>
-<dt><code>-n, &#8211;new</code></dt>
+<dt><code>-n, --new</code></dt>
 <dd> Make a new store, overwriting any existing one.</dd>
-<dt><code>-o, &#8211;output </code><i>FORMAT</i></dt>
+<dt><code>-o, --output </code><i>FORMAT</i></dt>
 <dd> Set the output FORMAT for sequences of triples, such as from a search (find command) to a Redland serializer. Use -h or -o help to see the full list of supported formats.</dd>
-<dt><code>-p, &#8211;password</code></dt>
+<dt><code>-p, --password</code></dt>
 <dd> Read the storage option &#8216;password&#8217; from standard input. Terminated by end of line (&#8216;
 &#8217;) or end of file. This is equivalent to setting it using -t or &#8211;storage-options but does not require exposing the password in the argument list.</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Suppress informational messages (that go to stderr)</dd>
-<dt><code>-r, &#8211;results </code><i>FORMAT</i></dt>
+<dt><code>-r, --results </code><i>FORMAT</i></dt>
 <dd> Set the query results syntax format. Use -h or -r help to see the full list of query result formats.</dd>
-<dt>
-</dt><dd> The exact list of formats depends on what <a href="/docs/linux/man/3-libraptor/">libraptor</a>(3) was built with but is given correct in the usage message with -h.</dd>
-<dt><code>-s, &#8211;storage </code><i>TYPE</i></dt>
+<dd> The exact list of formats depends on what <a href="/docs/linux/man/3-libraptor/">libraptor</a>(3) was built with but is given correct in the usage message with -h.</dd>
+<dt><code>-s, --storage </code><i>TYPE</i></dt>
 <dd> Set the Redland storage type (default &#8216;hashes&#8217;). If environment variable RDFPROC_STORAGE_TYPE is set, the storage type given here will override it. Use -h or -s help to see the full list of query result formats.</dd>
-<dt><code>-t, &#8211;storage-options </code><i>OPTIONS</i></dt>
+<dt><code>-t, --storage-options </code><i>OPTIONS</i></dt>
 <dd> Set options for the the Redland storage, default is &quot;hash-type=&#8217;bdb&#8217;,dir=&#8217;.&#8217;&quot; to match the default storage &quot;hashes&quot;. For storages types such as &#8216;mysql&#8217; that need extra options this would typically be something like &quot;host=&#8217;hostname&#8217;,database=&#8217;dbname&#8217;,user=&#8217;abc&#8217;,password=&#8217;pass&#8217;&quot;. If environment variable RDFPROC_STORAGE_OPTIONS is set, the storage options given here will be applied afterwards.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Print the Redland version and exit.</dd>
-<dt><code>-V, &#8211;verbose</code></dt>
+<dt><code>-V, --verbose</code></dt>
 <dd> Show informational messages on stderr.</dd></dl>
 <h2>COMMANDS</h2>
 <p> Where a node is allowed, such as <i>NODE</i>, <i>SUBJECT</i>, <i>PREDICATE</i> or <i>OBJECT</i> below, simple heuristics are used to guess which are blank node identifiers, URIs or literals (to add a statement with a literal, use add-typed). If the item starts with _: then it is assumed to be a blank node identifier, otherwise if it matches something:// it is assumed to be a URI, otherwise it is a literal. Literals are only allowed as objects of statements and blank nodes are not allowed as predicates.</p>
@@ -58,8 +57,7 @@ description: "rdfproc – Redland RDF processor utility"
 <dt><code>add-typed </code><i>SUBJECT</i> <i>PREDICATE</i> <i>OBJECT</i> <i>OBJECT-LANG</i> <i>OBJECT-URI</i> <i>[CONTEXT]</i></dt>
 <dd> Add the triple with the datatyped literal object to the graph, in the optional Redland context if <i>CONTEXT</i> is given. </dd>
 <dt><code>arc </code><i>SUBJECT</i> <i>OBJECT</i></dt>
-<dd>
-</dd><dt><code>arcs </code><i>SUBJECT</i> <i>OBJECT</i></dt>
+<dt><code>arcs </code><i>SUBJECT</i> <i>OBJECT</i></dt>
 <dd> Show one node/all nodes that match triples (<i>SUBJECT</i>, ?, <i>OBJECT</i>) </dd>
 <dt><code>arcs-in </code><i>NODE</i></dt>
 <dd> Show all properties of triples with <i>NODE</i> as a subject. </dd>
@@ -90,12 +88,10 @@ description: "rdfproc – Redland RDF processor utility"
 <dt><code>serialize [</code><i>SYNTAX</i> [<i>URI</i> [<i>MIME-TYPE</i>]]]</dt>
 <dd> Serializes the graph to a syntax with a particular ISYNTAX <i>URI</i> or Internet Media Type/MIME Type. The default is RDF/XML (<i>NAME</i> &quot;rdfxml&quot;, MIME Type &quot;application/rdf/xml&quot;) if none of the above are given. Other alternatives are &quot;ntriples&quot; (no MIME Type). </dd>
 <dt><code>source </code><i>PREDICATE</i> <i>OBJECT</i></dt>
-<dd>
-</dd><dt><code>sources </code><i>PREDICATE</i> <i>OBJECT</i></dt>
+<dt><code>sources </code><i>PREDICATE</i> <i>OBJECT</i></dt>
 <dd> Show one node/all nodes that match triples (?, <i>PREDICATE</i>, <i>OBJECT</i>) </dd>
 <dt><code>target </code><i>SUBJECT</i> <i>PREDICATE</i></dt>
-<dd>
-</dd><dt><code>targets </code><i>SUBJECT</i> <i>PREDICATE</i></dt>
+<dt><code>targets </code><i>SUBJECT</i> <i>PREDICATE</i></dt>
 <dd> Show one node/all nodes that match triples (<i>SUBJECT</i>, <i>PREDICATE</i>, ?) </dd>
 </dl>
 <h2>ENVIRONMENT</h2>

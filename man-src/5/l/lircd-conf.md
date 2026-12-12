@@ -120,11 +120,7 @@ description: "lircd.conf – lirc main configuration file"
 <h2>See Also</h2>
 <dl>
 <dt><a href="/docs/linux/man/8-lircd/">lircd</a>(8)</dt>
-<dd>
-</dd><dt><a href="/docs/linux/man/1-irrecord/">irrecord</a>(1)</dt>
-<dd>
-</dd><dt><a rel="nofollow" href="http://en.wikipedia.org/wiki/RC-5">http://en.wikipedia.org/wiki/RC-5</a></dt>
-<dd>
-</dd><dt><a rel="nofollow" href="http://www.sbprojects.com/knowledge/ir/">http://www.sbprojects.com/knowledge/ir/</a></dt>
-<dd>
-</dd></dl>
+<dt><a href="/docs/linux/man/1-irrecord/">irrecord</a>(1)</dt>
+<dt><a rel="nofollow" href="http://en.wikipedia.org/wiki/RC-5">http://en.wikipedia.org/wiki/RC-5</a></dt>
+<dt><a rel="nofollow" href="http://www.sbprojects.com/knowledge/ir/">http://www.sbprojects.com/knowledge/ir/</a></dt>
+</dl>

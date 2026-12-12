@@ -17,11 +17,11 @@ description: "varnishadm – Control a running Varnish instance"
 <p> If no command argument is given varnishadm will pass commands and replies between the CLI socket and stdin/stdout.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-t</code><i>&nbsp;<wbr>timeout</i></dt>
+<dt><code>-t</code><i>&nbsp;timeout</i></dt>
 <dd> Wait no longer than this many seconds for an operation to finish.</dd>
-<dt><code>-S</code><i>&nbsp;<wbr>secret_file</i></dt>
+<dt><code>-S</code><i>&nbsp;secret_file</i></dt>
 <dd> Specify the authentication secret file. This should be the same -S argument as was given to varnishd. Only processes which can read the contents of this file, will be able to authenticate the CLI connection.</dd>
-<dt><code>-n</code><i>&nbsp;<wbr>name</i></dt>
+<dt><code>-n</code><i>&nbsp;name</i></dt>
 <dd> Connect to the instance of varnishd with this name.</dd>
 <dt><code>-T address:port</code></dt>
 <dd> Connect to the management interface at the specified address and port. </dd>

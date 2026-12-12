@@ -16,14 +16,13 @@ description: "docker-volume – Manage volumes"
 <p> Data volumes persist data independent of a container&#8217;s life cycle. When you delete a container, the Docker daemon does not delete any data volumes. You can share volumes across multiple containers. Moreover, you can share data volumes with other computing resources in your system. </p>
 <p> To see help for a subcommand, use: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 docker volume COMMAND --help
 </pre>
 </dd></dl>
 <p> For full details on using docker volume visit Docker&#8217;s online documentation. </p>
 <h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>&#8211;help</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>help for volume</p>
+<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for volume</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-docker/">docker</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-volume-create/">docker-volume-create</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-volume-inspect/">docker-volume-inspect</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-volume-ls/">docker-volume-ls</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-volume-prune/">docker-volume-prune</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-volume-rm/">docker-volume-rm</a>(1)</code> </p>

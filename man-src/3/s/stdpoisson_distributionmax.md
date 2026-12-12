@@ -4,6 +4,7 @@ name: "stdpoisson_distributionmax"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpoisson_distributionmax/"
+description: "std::poisson_distribution<IntType>::max - std::poisson_distribution<IntType>::max"
 ---
 
 std::poisson_distribution&lt;IntType&gt;::max - std::poisson_distribution&lt;IntType&gt;::max
@@ -27,5 +28,5 @@ Constant.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the minimum potentially generated value 
+&nbsp;&nbsp;&nbsp;&nbsp;returns the minimum potentially generated value 
 min <i>(public member function)</i> 

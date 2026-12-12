@@ -4,6 +4,7 @@ name: "snd_soc_dapm_get_pin_status"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_dapm_get_pin_status/"
+description: "snd_soc_dapm_get_pin_status - get audio pin status"
 ---
 
 snd_soc_dapm_get_pin_status - get audio pin status
@@ -15,7 +16,7 @@ snd_soc_dapm_get_pin_status - get audio pin status
 <h2>Arguments</h2>
 
 <i>dapm</i>
-<dl><dd></dd><dd>DAPM context</dd></dl>
+<dl><dd>DAPM context</dd></dl>
  
 
  <i>pin</i>

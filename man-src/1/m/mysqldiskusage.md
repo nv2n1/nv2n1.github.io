@@ -19,87 +19,69 @@ description: "mysqldiskusage – Show Database Disk Usage"
 <p> The utility determines the the location of the data directory by requesting it from the server. For a local server, the utility obtains size information directly from files in the data directory and InnoDB home directory. In this case, you must have file system access to read those directories. Disk space usage shown includes the sum of all storage engine- specific files such as the .MYI and .MYD files for MyISAM and the tablespace files for InnoDB. </p>
 <p> If the file system read fails, or if the server is not local, the utility cannot determine exact file sizes. It is limited to information that can be obtained from the system tables, which therefore should be considered an estimate. For information read from the server, the account used to connect to the server must have the appropriate permissions to read any objects accessed during the operation. </p>
 <p> If information requested requires file system access but is not available that way, the utility prints a message that the information is not accessible. This occurs, for example, if you request log usage but the server is not local and the log files cannot be examined directly. </p>
-<p> To specify how to display output, use one of the following values with the <code>&#8211;format</code> option: </p>
+<p> To specify how to display output, use one of the following values with the <code>--format</code> option: </p>
 <dl>
-<dt>
-</dt><dd> &bull; <code>grid</code> (default) </dd>
+<dd> &bull; <code>grid</code> (default) </dd>
 <p> Display output in grid or table format like that of the <code>mysql</code> monitor.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>csv</code> </dd>
+<dd> &bull; <code>csv</code> </dd>
 <p> Display output in comma-separated values format.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>tab</code> </dd>
+<dd> &bull; <code>tab</code> </dd>
 <p> Display output in tab-separated format.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>vertical</code> </dd>
+<dd> &bull; <code>vertical</code> </dd>
 <p> Display output in single-column format like that of the \G command for the <code>mysql</code> monitor.</dl>
-<p> To turn off the headers for <code>csv</code> or <code>tab</code> display format, specify the <code>&#8211;no-headers</code> option.<br/>
+<p> To turn off the headers for <code>csv</code> or <code>tab</code> display format, specify the <code>--no-headers</code> option.<br/>
 OPTIONS </p>
 <p> <code>mysqldiskusage</code> accepts the following command-line options: </p>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;help </dd>
+<dd> &bull; &#8211;help </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;all, -a </dd>
+<dd> &bull; &#8211;all, -a </dd>
 <p> Display all disk usage. This includes usage for databases, logs, and InnoDB tablespaces.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;binlog, -b </dd>
+<dd> &bull; &#8211;binlog, -b </dd>
 <p> Display binary log usage.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;empty, -m </dd>
+<dd> &bull; &#8211;empty, -m </dd>
 <p> Include empty databases.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;format=&lt;format&gt;, -f&lt;format&gt; </dd>
+<dd> &bull; &#8211;format=&lt;format&gt;, -f&lt;format&gt; </dd>
 <p> Specify the output display format. Permitted format values are <code>grid</code>, <code>csv</code>, <code>tab</code>, and <code>vertical</code>. The default is <code>grid</code>.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;innodb, -i </dd>
+<dd> &bull; &#8211;innodb, -i </dd>
 <p> Display InnoDB tablespace usage. This includes information about the shared InnoDB tablespace as well as .idb files for InnoDB tables with their own tablespace.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;logs, -l </dd>
+<dd> &bull; &#8211;logs, -l </dd>
 <p> Display general query log, error log, and slow query log usage.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;no-headers, -h </dd>
+<dd> &bull; &#8211;no-headers, -h </dd>
 <p> Do not display column headers. This option applies only for <code>csv</code> and <code>tab</code> output.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;quiet, -q </dd>
+<dd> &bull; &#8211;quiet, -q </dd>
 <p> Suppress informational messages.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;relaylog, -r </dd>
+<dd> &bull; &#8211;relaylog, -r </dd>
 <p> Display relay log usage.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;server=&lt;server&gt; </dd>
+<dd> &bull; &#8211;server=&lt;server&gt; </dd>
 <p> Connection information for the server in the format: &lt;<i>user</i>&gt;[:&lt;<i>passwd</i>&gt;]@&lt;<i>host</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;] or &lt;<i>login-path</i>&gt;[:&lt;<i>port</i>&gt;][:&lt;<i>socket</i>&gt;].</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; &#8211;verbose, -v </dd>
 <p> Specify how much information to display. Use this option multiple times to increase the amount of information. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;version </dd>
+<dd> &bull; &#8211;version </dd>
 <p> Display version information and exit.</dl>
-<p> For the <code>&#8211;format</code> option, the permitted values are not case sensitive. In addition, values may be specified as any unambiguous prefix of a valid value. For example, <code>&#8211;format=g</code> specifies the grid format. An error occurs if a prefix matches more than one valid value.<br/>
+<p> For the <code>--format</code> option, the permitted values are not case sensitive. In addition, values may be specified as any unambiguous prefix of a valid value. For example, <code>--format=g</code> specifies the grid format. An error occurs if a prefix matches more than one valid value.<br/>
 NOTES </p>
 <p> You must provide connection parameters (user, host, password, and so forth) for an account that has the appropriate privileges for all objects accessed during the operation. </p>
 <p> The path to the MySQL client tools should be included in the PATH environment variable in order to use the authentication mechanism with login-paths. This will allow the utility to use the my_print_defaults tools which is required to read the login-path values from the login configuration file (.mylogin.cnf).<br/>
 EXAMPLES </p>
 <p> To show only the disk space usage for the employees and test databases in grid format (the default), use this command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ mysqldiskusage-- server = root[at] localhost employees test
 #Source on localhost : ... connected.
@@ -113,8 +95,7 @@ $ mysqldiskusage-- server = root[at] localhost employees test
 </dd></dl>
 <p> To see all disk usage for the server in CSV format, use this command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ mysqldiskusage-- server = root[at] localhost-- format = csv - a - vv
 #Source on localhost : ... connected.

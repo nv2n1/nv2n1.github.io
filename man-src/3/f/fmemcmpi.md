@@ -5,6 +5,7 @@ name: "fmemcmpi"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fmemcmpi/"
+description: "fmemcmpi - fuzzy comparison of two memory areas"
 ---
 
 fmemcmpi - fuzzy comparison of two memory areas

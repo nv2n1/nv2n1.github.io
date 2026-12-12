@@ -13,8 +13,7 @@ description: "rpc_mkpipe_dentry – make an rpc_pipefs file for kernel<->userspa
 <h2>Arguments</h2>
 <p><i>parent</i></p>
 <dl>
-<dd>
-</dd><dd>dentry of directory to create new &#8220;pipe&#8221; in</dd></dl>
+<dd>dentry of directory to create new &#8220;pipe&#8221; in</dd></dl>
 <p> <i>name</i></p>
 <dl>
 <dd>name of pipe</dd></dl>

@@ -4,6 +4,7 @@ name: "stdfilesystemdirectory_entrylast_write_time"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemdirectory_entrylast_write_time/"
+description: "std::filesystem::directory_entry::last_write_time - std::filesystem::directory_entry::last_write_time"
 ---
 
 std::filesystem::directory_entry::last_write_time - std::filesystem::directory_entry::last_write_time
@@ -35,5 +36,5 @@ The overload that does not take a std::error_code&amp; parameter throws filesyst
 <h2>See also</h2>
 
 last_write_time gets or sets the time of the last data modification 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 

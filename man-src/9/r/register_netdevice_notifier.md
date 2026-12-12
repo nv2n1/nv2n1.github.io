@@ -4,6 +4,7 @@ name: "register_netdevice_notifier"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-register_netdevice_notifier/"
+description: "register_netdevice_notifier - register a network notifier block"
 ---
 
 register_netdevice_notifier - register a network notifier block
@@ -15,7 +16,7 @@ register_netdevice_notifier - register a network notifier block
 <h2>Arguments</h2>
 
 <i>nb</i>
-<dl><dd></dd><dd>notifier</dd></dl>
+<dl><dd>notifier</dd></dl>
 
 <h2>Description</h2>
 

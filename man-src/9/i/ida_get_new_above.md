@@ -13,8 +13,7 @@ description: "ida_get_new_above – allocate new ID above or equal to a start id
 <h2>Arguments</h2>
 <p><i>ida</i></p>
 <dl>
-<dd>
-</dd><dd>ida handle</dd></dl>
+<dd>ida handle</dd></dl>
 <p> <i>starting_id</i></p>
 <dl>
 <dd>id to start search at</dd></dl>

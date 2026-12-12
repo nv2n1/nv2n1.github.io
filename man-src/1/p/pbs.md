@@ -5,6 +5,7 @@ name: "pbs"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pbs/"
+description: "pbs - general information on pbs"
 ---
 
 pbs - general information on pbs 

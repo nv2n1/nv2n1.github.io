@@ -17,31 +17,27 @@ stg edit[options][--][&lt;patch&gt;]
 <p> Edit the description and author information of the given patch (or the current patch if no patch name was given). With &#8211;diff, also edit the diff. </p>
 <p> The editor is invoked with the following contents: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 From: A U Thor &lt;author [at] example.com&gt;
 Date: creation date
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Patch description
 </pre>
 </dd></dl>
 <p> If &#8211;diff was specified, the diff appears at the bottom, after a separator: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ---
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Diff text
 </pre>
@@ -52,56 +48,43 @@ Diff text
 <h2>OPTIONS</h2>
 <p> -d, &#8211;diff</p>
 <dl>
-<dt>
-</dt><dd> Edit the patch diff.</dd></dl>
+<dd> Edit the patch diff.</dd></dl>
 <p> -e, &#8211;edit</p>
 <dl>
-<dt>
-</dt><dd> Invoke interactive editor.</dd></dl>
+<dd> Invoke interactive editor.</dd></dl>
 <p> &#8211;sign</p>
 <dl>
-<dt>
-</dt><dd> Add a &quot;Signed-off-by:&quot; to the end of the patch.</dd></dl>
+<dd> Add a &quot;Signed-off-by:&quot; to the end of the patch.</dd></dl>
 <p> &#8211;ack</p>
 <dl>
-<dt>
-</dt><dd> Add an &quot;Acked-by:&quot; line to the end of the patch.</dd></dl>
+<dd> Add an &quot;Acked-by:&quot; line to the end of the patch.</dd></dl>
 <p> -m MESSAGE, &#8211;message MESSAGE</p>
 <dl>
-<dt>
-</dt><dd> Use MESSAGE instead of invoking the editor.</dd></dl>
+<dd> Use MESSAGE instead of invoking the editor.</dd></dl>
 <p> -f FILE, &#8211;file FILE</p>
 <dl>
-<dt>
-</dt><dd> Use the contents of FILE instead of invoking the editor. (If FILE is &quot;-&quot;, write to stdout.)</dd></dl>
+<dd> Use the contents of FILE instead of invoking the editor. (If FILE is &quot;-&quot;, write to stdout.)</dd></dl>
 <p> &#8211;save-template FILE</p>
 <dl>
-<dt>
-</dt><dd> Instead of running the command, just write the message template to FILE, and exit. (If FILE is &quot;-&quot;, write to stdout.) </dd>
+<dd> Instead of running the command, just write the message template to FILE, and exit. (If FILE is &quot;-&quot;, write to stdout.) </dd>
 <p> When driving StGit from another program, it is often useful to first call a command with <i>&#8211;save-template</i>, then let the user edit the message, and then call the same command with <i>&#8211;file</i>.</dl>
 <p> &#8211;author &quot;NAME &lt;EMAIL&gt;&quot;</p>
 <dl>
-<dt>
-</dt><dd> Set the author details.</dd></dl>
+<dd> Set the author details.</dd></dl>
 <p> &#8211;authname NAME</p>
 <dl>
-<dt>
-</dt><dd> Set the author name.</dd></dl>
+<dd> Set the author name.</dd></dl>
 <p> &#8211;authemail EMAIL</p>
 <dl>
-<dt>
-</dt><dd> Set the author email.</dd></dl>
+<dd> Set the author email.</dd></dl>
 <p> &#8211;authdate DATE</p>
 <dl>
-<dt>
-</dt><dd> Set the author date.</dd></dl>
+<dd> Set the author date.</dd></dl>
 <p> -O OPTIONS, &#8211;diff-opts OPTIONS</p>
 <dl>
-<dt>
-</dt><dd> Extra options to pass to &quot;git diff&quot;.</dd></dl>
+<dd> Extra options to pass to &quot;git diff&quot;.</dd></dl>
 <p> -t TREE-ISH, &#8211;set-tree TREE-ISH</p>
 <dl>
-<dt>
-</dt><dd> Set the git tree of the patch to TREE-ISH.</dd></dl>
+<dd> Set the git tree of the patch to TREE-ISH.</dd></dl>
 <h2>STGIT</h2>
 <p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>

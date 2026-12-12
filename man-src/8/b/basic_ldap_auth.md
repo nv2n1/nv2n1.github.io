@@ -9,8 +9,8 @@ description: "basic_ldap_auth – LDAP authentication helper for Squid"
 
 <p>basic_ldap_auth &#8211; LDAP authentication helper for Squid</p>
 <h2>Synopsis</h2>
-<p><code>basic_ldap_auth</code> <code>-b base DN</code> <code>attribute</code> <code>]&nbsp;<wbr>[</code> options <code>]&nbsp;<wbr>[</code> LDAP server name <code>[:</code> port <code>]|</code> URI <code>]&#8230;</code><br/>
- <code>basic_ldap_auth</code> <code>-b base DN</code> <code>LDAP search filter</code> <code>options</code> <code>]&nbsp;<wbr>[</code> LDAP server name <code>[:</code> port <code>]|</code> URI <code>]&#8230;</code></p>
+<p><code>basic_ldap_auth</code> <code>-b base DN</code> <code>attribute</code> <code>]&nbsp;[</code> options <code>]&nbsp;[</code> LDAP server name <code>[:</code> port <code>]|</code> URI <code>]&#8230;</code><br/>
+ <code>basic_ldap_auth</code> <code>-b base DN</code> <code>LDAP search filter</code> <code>options</code> <code>]&nbsp;[</code> LDAP server name <code>[:</code> port <code>]|</code> URI <code>]&#8230;</code></p>
 <h2>Description</h2>
 <p><code>basic_ldap_auth</code> allows Squid to connect to a LDAP directory to validate the user name and password of Basic HTTP authentication. LDAP options are specified as parameters on the command line, while the username(s) and password(s) to be checked against the LDAP directory are specified on subsequent lines of input to the helper, one username/password pair per line separated by a space. </p>
 <p> As expected by the basic authentication construct of Squid, after specifying a username and password followed by a new line, this helper will produce either <code>OK</code> or <code>ERR</code> on the following line to show if the specified credentials are correct according to the LDAP directory. </p>
@@ -69,43 +69,38 @@ description: "basic_ldap_auth – LDAP authentication helper for Squid"
 <h2>Configuration</h2>
 <p>For directories using the RFC2307 layout with a single domain, all you need to specify is usually the base DN under where your users are located and the server name:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>basic_ldap_auth -b ou=people,dc=your,dc=domain ldapserver</code></dd></dl>
 </dl>
 <p> If you have sub-domains then you need to use a search filter approach to locate your user DNs as these can no longer be constructed directly from the base DN and login name alone:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>basic_ldap_auth -b dc=your,dc=domain -f uid=%s ldapserver</code></dd></dl>
 </dl>
 <p> And similarly if you only want to allow access to users having a specific attribute</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>basic_ldap_auth -b dc=your,dc=domain -f (&amp;(uid=%s)(specialattribute=value)) ldapserver</code></dd></dl>
 </dl>
 <p> Or if the user attribute of the user DN is <code>cn</code> instead of <code>uid</code> and you do not want to have to search for the users then you could use something like the following example for Active Directory:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>basic_ldap_auth -u cn -b cn=Users,dc=your,dc=domain ldapserver</code></dd></dl>
 </dl>
 <p> If you want to search for the user DN and your directory does not allow anonymous searches then you must also use the <code>-D</code> and <code>-w</code> flags to specify a user DN and password to log in as to perform the searches, as in the following complex Active Directory example</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>basic_ldap_auth -P -R -b dc=your,dc=domain -D cn=squid,cn=users,dc=your,dc=domain -w secretsquidpassword -f (&amp;(userPrincipalName=%s)(objectClass=Person)) activedirectoryserver</code></dd></dl>
 </dl>
 <p> <code>NOTE:</code> When constructing search filters it is strongly recommended to test the filter using <code>ldapsearch</code> before you attempt to use <code>basic_ldap_auth.</code> This to verify that the filter matches what you expect.</p>
 <h2>Author</h2>
 <p>This program is written by <i>Glenn Newton &lt;gnewton [at] wapiti.cisti.nrc.ca&gt;</i> <i>Henrik Nordstrom &lt;hno [at] squid-cache.org&gt;</i> This manual is written by <i>Henrik Nordstrom &lt;hno [at] squid-cache.org&gt;</i></p>
 <h2>Copyright</h2>
-<p>&nbsp;<wbr>*&nbsp;<wbr>Copyright&nbsp;<wbr>(C)&nbsp;<wbr>1996-2016 The Squid Software Foundation and contributors<br/>
-&nbsp;<wbr>*<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Squid software is distributed under GPLv2+&nbsp;<wbr>license and includes<br/>
-&nbsp;<wbr>*&nbsp;<wbr>contributions from numerous individuals and organizations.<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Please see the COPYING and CONTRIBUTORS files for details. </p>
+<p>&nbsp;*&nbsp;Copyright&nbsp;(C)&nbsp;1996-2016 The Squid Software Foundation and contributors<br/>
+&nbsp;*<br/>
+&nbsp;*&nbsp;Squid software is distributed under GPLv2+&nbsp;license and includes<br/>
+&nbsp;*&nbsp;contributions from numerous individuals and organizations.<br/>
+&nbsp;*&nbsp;Please see the COPYING and CONTRIBUTORS files for details. </p>
 <p> This program and documentation is copyright to the authors named above. </p>
 <p> Distributed under the GNU General Public License (GNU GPL) version 2 or later (GPLv2+).</p>
 <h2>Questions</h2>

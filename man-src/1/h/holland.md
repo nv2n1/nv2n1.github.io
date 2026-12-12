@@ -50,13 +50,13 @@ description: "holland – pluggable database backup agent"
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;config</code>=<i>&lt;file&gt;</i></dt>
+<dt><code>--config</code>=<i>&lt;file&gt;</i></dt>
 <dd> Read configuration settings from &lt;file&gt;, if it exists. </dd>
-<dt><code>bk &#8211;ry-run</code></dt>
+<dt><code>bk --ry-run</code></dt>
 <dd> Performs a dry run of one of more backup jobs. </dd>
-<dt><code>&#8211;version , -V</code></dt>
+<dt><code>--version , -V</code></dt>
 <dd> Show this program&#8217;s version number and exit. </dd>
-<dt><code>&#8211;help , -h</code></dt>
+<dt><code>--help , -h</code></dt>
 <dd> Show this help message and exit. </dd>
 </dl>
 <h2>PROBLEMS</h2>

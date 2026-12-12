@@ -13,8 +13,7 @@ description: "rio_local_read_config_8 – Read 8 bits from local configuration s
 <h2>Arguments</h2>
 <p><i>port</i></p>
 <dl>
-<dd>
-</dd><dd>Master port</dd></dl>
+<dd>Master port</dd></dl>
 <p> <i>offset</i></p>
 <dl>
 <dd>Offset into local configuration space</dd></dl>

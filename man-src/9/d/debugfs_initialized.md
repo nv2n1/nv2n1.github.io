@@ -14,6 +14,5 @@ description: "debugfs_initialized – Tells whether debugfs has been registered"
 <h2>Arguments</h2>
 <p><i>void</i></p>
 <dl>
-<dd>
-</dd><dd>no arguments</dd></dl>
+<dd>no arguments</dd></dl>
 <h2>Copyright</h2>

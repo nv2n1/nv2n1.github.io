@@ -13,8 +13,7 @@ description: "iio_device_free – free an iio_dev from a driver"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the iio_dev associated with the device</dd></dl>
+<dd>the iio_dev associated with the device</dd></dl>
 <h2>Author</h2>
 <p><code>Daniel Baluta</code> &lt;daniel.baluta [at] intel.com&gt;</p>
 <dl>

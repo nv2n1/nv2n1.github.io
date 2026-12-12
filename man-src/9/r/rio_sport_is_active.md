@@ -13,8 +13,7 @@ description: "rio_sport_is_active – Tests if a switch port has an active conne
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RapidIO device object</dd></dl>
+<dd>RapidIO device object</dd></dl>
 <p> <i>sp</i></p>
 <dl>
 <dd>Switch port number</dd></dl>

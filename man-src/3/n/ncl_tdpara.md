@@ -4,6 +4,7 @@ name: "ncl_tdpara"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdpara/"
+description: "TDPARA - Initialization routine for TDPACK, called to set the value of certain internal values."
 ---
 
 TDPARA - Initialization routine for TDPACK, called to set the value of certain internal values.

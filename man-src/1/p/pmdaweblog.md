@@ -23,8 +23,7 @@ description: "pmdaweblog – performance metrics domain agent (PMDA) for Web ser
 <dt><code>-d</code><i> domain</i></dt>
 <dd> Specify the <i>domain</i> number. It is absolutely crucial that the performance metrics <i>domain</i> number specified here is unique and consistent. That is, <i>domain</i> should be different for every PMDA on the one host, and the same <i>domain</i> number should be used for the <code>pmdaweblog</code> PMDA on all hosts.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For most installations, the default <i>domain</i> as encapsulated in the file <code>$PCP_PMDAS_DIR/weblog/domain.h</code> will suffice. For alternate values, check <i>$PCP_PMCDCONF_PATH</i> for the <i>domain</i> values already in use on this host, and the file <code>$PCP_VAR_DIR/pmns/stdpmid</code> contains a repository of &#8220;well known&#8221; <i>domain</i> assignments that probably should be avoided.</dd></dl>
 <dt><code>-h</code><i> helpfile</i></dt>
 <dd> Get the help text from the supplied <i>helpfile</i> rather than from the default location.</dd>
@@ -67,7 +66,7 @@ description: "pmdaweblog – performance metrics domain agent (PMDA) for Web ser
 <p> The <i>regexName</i> is a word which uniquely identifies the regular expression. This is the reference used in the server specification. The <i>regexp</i> for access logs is in the format described for <code>regcmp</code>(3). The <i>regexp_posix</i> for access logs is in the format described for <code><a href="/docs/linux/man/3-regcomp/">regcomp</a></code>(3). The argument <i>ordering</i> is explained below. The <code>Posix</code> form should be available on all platforms. </p>
 <p> The regular expression requires the specification of up to four arguments to be extracted from each line of a Web server access log, depending on the type of server. In the most common case there are two arguments representing the method and the size. </p>
 <p> For the non- <code>Posix</code> version, argument <i>$0</i> should contain the method: <code>GET</code>, <code>HEAD ,</code> <code>POST</code> or <code>PUT</code>. The method <code>PUT</code> is treated as a synonym for <code>POST</code>, and anything else is categorized as <code>OTHER</code>. </p>
-<p> The second argument, <i>$1</i>, should contain the size of the request. A size of &#8220;<code>&#8211;</code>&#8221; or &#8220; &#8221; is treated as unknown. </p>
+<p> The second argument, <i>$1</i>, should contain the size of the request. A size of &#8220;<code>--</code>&#8221; or &#8220; &#8221; is treated as unknown. </p>
 <p> Argument <i>$3</i> should contain the status code returned to the client browser and argument <i>$4</i> should contain the status code returned to the server from a remote host. These latter two arguments are used for caching servers and must be specified as a pair (or <i>$3</i> will be ignored). For further information on status codes, refer to the web site <code><a rel="nofollow" href="http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html">http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html</a></code> </p>
 <p> Some legal non- <code>Posix</code> regex expression specifications for monitoring an access log are: </p>
 <pre><code>

@@ -16,23 +16,23 @@ description: "smp_zone_unlock – invoke ZONE UNLOCK SMP function"
 <h2>Options</h2>
 <p>Mandatory arguments to long options are mandatory for short options as well.</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;activate</code></dt>
+<dt><code>-a</code>, <code>--activate</code></dt>
 <dd>sets the ACTIVATE REQUIRED bit in the function request. When it is set the function call will fail with a function result of NOT ACTIVATED if the expander has not &quot;processed the activate step&quot;.</dd>
-<dt><code>-E</code>, <code>&#8211;expected</code>=<i>EX</i></dt>
+<dt><code>-E</code>, <code>--expected</code>=<i>EX</i></dt>
 <dd>set the &#8216;expected expander change count&#8217; field in the SMP request. The value <i>EX</i> is from 0 to 65535 inclusive with 0 being the default value. When <i>EX</i> is greater than zero then if the value doesn&#8217;t match the expander change count of the SMP target (i.e. the expander) when the request arrives then the target ignores the request and sets a function result of &quot;invalid expander change count&quot; in the response.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>output the usage message then exit.</dd>
-<dt><code>-H</code>, <code>&#8211;hex</code></dt>
+<dt><code>-H</code>, <code>--hex</code></dt>
 <dd>output the response (less the CRC field) in hexadecimal.</dd>
-<dt><code>-I</code>, <code>&#8211;interface</code>=<i>PARAMS</i></dt>
+<dt><code>-I</code>, <code>--interface</code>=<i>PARAMS</i></dt>
 <dd>interface specific parameters. In this case &quot;interface&quot; refers to the path through the operating system to the SMP initiator. See the smp_utils man page for more information.</dd>
-<dt><code>-r</code>, <code>&#8211;raw</code></dt>
+<dt><code>-r</code>, <code>--raw</code></dt>
 <dd>send the response (less the CRC field) to stdout in binary. All error messages are sent to stderr.</dd>
-<dt><code>-s</code>, <code>&#8211;sa</code>=<i>SAS_ADDR</i></dt>
+<dt><code>-s</code>, <code>--sa</code>=<i>SAS_ADDR</i></dt>
 <dd>specifies the SAS address of the SMP target device. The mpt interface needs this option and it will typically be an expander&#8217;s SAS address. The <i>SAS_ADDR</i> is in decimal but most SAS addresses are shown in hexadecimal. To give a number in hexadecimal either prefix it with &#8216;0x&#8217; or put a trailing &#8216;h&#8217; on it.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase the verbosity of the output. Can be used multiple times.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print the version string and then exit.</dd></dl>
 <h2>Conforming To</h2>
 <p>The SMP ZONE UNLOCK function was introduced in SAS-2 .</p>

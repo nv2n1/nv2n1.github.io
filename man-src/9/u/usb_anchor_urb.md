@@ -4,6 +4,7 @@ name: "usb_anchor_urb"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_anchor_urb/"
+description: "usb_anchor_urb - anchors an URB while it is processed"
 ---
 
 usb_anchor_urb - anchors an URB while it is processed
@@ -15,7 +16,7 @@ usb_anchor_urb - anchors an URB while it is processed
 <h2>Arguments</h2>
 
 <i>urb</i>
-<dl><dd></dd><dd>pointer to the urb to anchor</dd></dl>
+<dl><dd>pointer to the urb to anchor</dd></dl>
  
 
  <i>anchor</i>

@@ -13,8 +13,7 @@ description: "nand_get_sdr_timings – get SDR timing from data interface"
 <h2>Arguments</h2>
 <p><i>conf</i></p>
 <dl>
-<dd>
-</dd><dd>The data interface</dd></dl>
+<dd>The data interface</dd></dl>
 <h2>Author</h2>
 <p><code>Thomas Gleixner</code> &lt;tglx [at] linutronix.de&gt;</p>
 <dl>

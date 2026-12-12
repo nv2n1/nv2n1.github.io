@@ -16,145 +16,110 @@ description: "nasm – the Netwide Assembler, a portable 80×86 assembler"
 <h2>OPTIONS</h2>
 <p> <code>-@</code> <i>filename</i></p>
 <dl>
-<dt>
-</dt><dd> Causes <code>nasm</code> to process options from filename as if they were included on the command line.</dd></dl>
+<dd> Causes <code>nasm</code> to process options from filename as if they were included on the command line.</dd></dl>
 <p> <code>-a</code></p>
 <dl>
-<dt>
-</dt><dd> Causes <code>nasm</code> to assemble the given input file without first applying the macro preprocessor.</dd></dl>
+<dd> Causes <code>nasm</code> to assemble the given input file without first applying the macro preprocessor.</dd></dl>
 <p> <code>-D</code>|<code>-d</code> <i>macro[=value]</i></p>
 <dl>
-<dt>
-</dt><dd> Pre-defines a single-line macro.</dd></dl>
+<dd> Pre-defines a single-line macro.</dd></dl>
 <p> <code>-E</code>|<code>-e</code></p>
 <dl>
-<dt>
-</dt><dd> Causes <code>nasm</code> to preprocess the given input file, and write the output to <i>stdout</i> (or the specified output file name), and not actually assemble anything.</dd></dl>
+<dd> Causes <code>nasm</code> to preprocess the given input file, and write the output to <i>stdout</i> (or the specified output file name), and not actually assemble anything.</dd></dl>
 <p> <code>-f</code> <i>format</i></p>
 <dl>
-<dt>
-</dt><dd> Specifies the output file format. To see a list of valid output formats, use the <code>-hf</code> option.</dd></dl>
+<dd> Specifies the output file format. To see a list of valid output formats, use the <code>-hf</code> option.</dd></dl>
 <p> <code>-F</code> <i>format</i></p>
 <dl>
-<dt>
-</dt><dd> Specifies the debug information format. To see a list of valid output formats, use the <code>-y</code> option (for example <code>-felf -y</code>).</dd></dl>
+<dd> Specifies the debug information format. To see a list of valid output formats, use the <code>-y</code> option (for example <code>-felf -y</code>).</dd></dl>
 <p> <code>-g</code></p>
 <dl>
-<dt>
-</dt><dd> Causes <code>nasm</code> to generate debug information in selected format.</dd></dl>
+<dd> Causes <code>nasm</code> to generate debug information in selected format.</dd></dl>
 <p> <code>-h</code></p>
 <dl>
-<dt>
-</dt><dd> Causes <code>nasm</code> to exit immediately, after giving a summary of its invocation options.</dd></dl>
+<dd> Causes <code>nasm</code> to exit immediately, after giving a summary of its invocation options.</dd></dl>
 <p> <code>-hf</code></p>
 <dl>
-<dt>
-</dt><dd> Same as <code>-h</code> , but also lists all valid output formats.</dd></dl>
+<dd> Same as <code>-h</code> , but also lists all valid output formats.</dd></dl>
 <p> <code>-I</code>|<code>-i</code> <i>directory</i></p>
 <dl>
-<dt>
-</dt><dd> Adds a directory to the search path for include files. The directory specification must include the trailing slash, as it will be directly prepended to the name of the include file.</dd></dl>
+<dd> Adds a directory to the search path for include files. The directory specification must include the trailing slash, as it will be directly prepended to the name of the include file.</dd></dl>
 <p> <code>-l</code> <i>listfile</i></p>
 <dl>
-<dt>
-</dt><dd> Causes an assembly listing to be directed to the given file, in which the original source is displayed on the right hand side (plus the source for included files and the expansions of multi-line macros) and the generated code is shown in hex on the left.</dd></dl>
+<dd> Causes an assembly listing to be directed to the given file, in which the original source is displayed on the right hand side (plus the source for included files and the expansions of multi-line macros) and the generated code is shown in hex on the left.</dd></dl>
 <p> <code>-M</code></p>
 <dl>
-<dt>
-</dt><dd> Causes <code>nasm</code> to output Makefile-style dependencies to stdout; normal output is suppressed.</dd></dl>
+<dd> Causes <code>nasm</code> to output Makefile-style dependencies to stdout; normal output is suppressed.</dd></dl>
 <p> <code>-MG</code> <i>file</i></p>
 <dl>
-<dt>
-</dt><dd> Same as <code>-M</code> but assumes that missing Makefile dependecies are generated and added to dependency list without a prefix.</dd></dl>
+<dd> Same as <code>-M</code> but assumes that missing Makefile dependecies are generated and added to dependency list without a prefix.</dd></dl>
 <p> <code>-MF</code> <i>file</i></p>
 <dl>
-<dt>
-</dt><dd> Output Makefile-style dependencies to the specified file.</dd></dl>
+<dd> Output Makefile-style dependencies to the specified file.</dd></dl>
 <p> <code>-MD</code> <i>file</i></p>
 <dl>
-<dt>
-</dt><dd> Same as a combination of <code>-M</code> and <code>-MF</code> options.</dd></dl>
+<dd> Same as a combination of <code>-M</code> and <code>-MF</code> options.</dd></dl>
 <p> <code>-MT</code> <i>file</i></p>
 <dl>
-<dt>
-</dt><dd> Override the default name of the dependency target dependency target name. This is normally the same as the output filename, specified by the <code>-o</code> option.</dd></dl>
+<dd> Override the default name of the dependency target dependency target name. This is normally the same as the output filename, specified by the <code>-o</code> option.</dd></dl>
 <p> <code>-MQ</code> <i>file</i></p>
 <dl>
-<dt>
-</dt><dd> The same as <code>-MT</code> except it tries to quote characters that have special meaning in Makefile syntax. This is not foolproof, as not all characters with special meaning are quotable in Make.</dd></dl>
+<dd> The same as <code>-MT</code> except it tries to quote characters that have special meaning in Makefile syntax. This is not foolproof, as not all characters with special meaning are quotable in Make.</dd></dl>
 <p> <code>-MP</code></p>
 <dl>
-<dt>
-</dt><dd> Emit phony target.</dd></dl>
+<dd> Emit phony target.</dd></dl>
 <p> <code>-O</code> <i>number</i></p>
 <dl>
-<dt>
-</dt><dd> Optimize branch offsets. </dd>
+<dd> Optimize branch offsets. </dd>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-O0</code>: No optimization</dd></dl>
+<dd> &bull; <code>-O0</code>: No optimization</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-O1</code>: Minimal optimization</dd></dl>
+<dd> &bull; <code>-O1</code>: Minimal optimization</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-Ox</code>: Multipass optimization (default)</dd></dl>
+<dd> &bull; <code>-Ox</code>: Multipass optimization (default)</dd></dl>
 </dl>
 <p> <code>-o</code> <i>outfile</i></p>
 <dl>
-<dt>
-</dt><dd> Specifies a precise name for the output file, overriding <code>nasm</code>&#8216;s default means of determining it.</dd></dl>
+<dd> Specifies a precise name for the output file, overriding <code>nasm</code>&#8216;s default means of determining it.</dd></dl>
 <p> <code>-P</code>|<code>-p</code> <i>file</i></p>
 <dl>
-<dt>
-</dt><dd> Specifies a file to be pre-included, before the main source file starts to be processed.</dd></dl>
+<dd> Specifies a file to be pre-included, before the main source file starts to be processed.</dd></dl>
 <p> <code>-s</code></p>
 <dl>
-<dt>
-</dt><dd> Causes <code>nasm</code> to send its error messages and/or help text to stdout instead of stderr.</dd></dl>
+<dd> Causes <code>nasm</code> to send its error messages and/or help text to stdout instead of stderr.</dd></dl>
 <p> <code>-t</code></p>
 <dl>
-<dt>
-</dt><dd> Causes <code>nasm</code> to assemble in SciTech TASM compatible mode.</dd></dl>
+<dd> Causes <code>nasm</code> to assemble in SciTech TASM compatible mode.</dd></dl>
 <p> <code>-U</code>|<code>-u</code> <i>macro</i></p>
 <dl>
-<dt>
-</dt><dd> Undefines a single-line macro.</dd></dl>
+<dd> Undefines a single-line macro.</dd></dl>
 <p> <code>-v</code></p>
 <dl>
-<dt>
-</dt><dd> Causes <code>nasm</code> to exit immediately, after displaying its version number.</dd></dl>
+<dd> Causes <code>nasm</code> to exit immediately, after displaying its version number.</dd></dl>
 <p> *-W[no-]foo&#8217;</p>
 <dl>
-<dt>
-</dt><dd> Causes <code>nasm</code> to enable or disable certain classes of warning messages, in gcc-like style, for example <code>-Worphan-labels</code> or <code>-Wno-orphan-labels</code>.</dd></dl>
+<dd> Causes <code>nasm</code> to enable or disable certain classes of warning messages, in gcc-like style, for example <code>-Worphan-labels</code> or <code>-Wno-orphan-labels</code>.</dd></dl>
 <p> <code>-w</code><i>[+-]foo</i></p>
 <dl>
-<dt>
-</dt><dd> Causes <code>nasm</code> to enable or disable certain classes of warning messages, for example <code>-w+orphan-labels</code> or <code>-w-macro-params</code>.</dd></dl>
+<dd> Causes <code>nasm</code> to enable or disable certain classes of warning messages, for example <code>-w+orphan-labels</code> or <code>-w-macro-params</code>.</dd></dl>
 <p> <code>-X</code> <i>format</i></p>
 <dl>
-<dt>
-</dt><dd> Specifies error reporting format (gnu or vc).</dd></dl>
+<dd> Specifies error reporting format (gnu or vc).</dd></dl>
 <p> <code>-y</code></p>
 <dl>
-<dt>
-</dt><dd> Causes <code>nasm</code> to list supported debug formats.</dd></dl>
+<dd> Causes <code>nasm</code> to list supported debug formats.</dd></dl>
 <p> <code>-Z</code> <i>filename</i></p>
 <dl>
-<dt>
-</dt><dd> Causes <code>nasm</code> to redirect error messages to <i>filename</i>. This option exists to support operating systems on which stderr is not easily redirected.</dd></dl>
+<dd> Causes <code>nasm</code> to redirect error messages to <i>filename</i>. This option exists to support operating systems on which stderr is not easily redirected.</dd></dl>
 <p> &#8211;prefix, &#8211;postfix</p>
 <dl>
-<dt>
-</dt><dd> Prepend or append (respectively) the given argument to all global or extern variables.</dd></dl>
+<dd> Prepend or append (respectively) the given argument to all global or extern variables.</dd></dl>
 <h2>SYNTAX</h2>
 <p> This man page does not fully describe the syntax of <code>nasm</code>&#8216;s assembly language, but does give a summary of the differences from other assemblers. </p>
 <p> <i>Registers</i> have no leading &#8216;%&#8217; sign, unlike <code>gas</code>, and floating-point stack registers are referred to as <i>st0</i>, <i>st1</i>, and so on. </p>
 <p> <i>Floating-point instructions</i> may use either the single-operand form or the double. A <i>TO</i> keyword is provided; thus, one could either write </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 fadd st0,st1
 fadd st1,st0
@@ -162,8 +127,7 @@ fadd st1,st0
 </dd></dl>
 <p> or one could use the alternative single-operand forms </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 fadd st1
 fadd to st1
@@ -172,8 +136,7 @@ fadd to st1
 <p> <i>Uninitialised storage</i> is reserved using the <i>RESB</i>, <i>RESW</i>, <i>RESD</i>, <i>RESQ</i>, <i>REST</i> and <i>RESO</i> pseudo-opcodes, each taking one parameter which gives the number of bytes, words, doublewords, quadwords or ten-byte words to reserve. </p>
 <p> <i>Repetition</i> of data items is not done by the <i>DUP</i> keyword as seen in DOS assemblers, but by the use of the <i>TIMES</i> prefix, like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 message: times 3 db 'abc'
          times 64-$+message db 0
@@ -182,24 +145,21 @@ message: times 3 db 'abc'
 <p> which defines the string abcabcabc, followed by the right number of zero bytes to make the total length up to 64 bytes. </p>
 <p> <i>Symbol references</i> are always understood to be immediate (i.e. the address of the symbol), unless square brackets are used, in which case the contents of the memory location are used. Thus: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 mov ax,wordvar
 </pre>
 </dd></dl>
 <p> loads AX with the address of the variable wordvar, whereas </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 mov ax, [wordvar] mov ax, [wordvar + 1] mov ax, [es:wordvar + bx]
 </code></pre>
 </dd></dl>
 <p> all refer to the <i>contents</i> of memory locations. The syntaxes </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 mov ax, es : wordvar[bx] es mov ax, wordvar[1]
 </dd></dl>
 <p> are not legal at all, although the use of a segment register name as an instruction prefix is valid, and can be used with instructions such as <i>LODSB</i> which can&#8217;t be overridden any other way. </p>
@@ -219,8 +179,7 @@ mov ax, es : wordvar[bx] es mov ax, wordvar[1]
 <p> Single-line macros are defined using the <i>%define</i> or <i>%idefine</i> commands, in a similar fashion to the C preprocessor. They can be overloaded with respect to number of parameters, although defining a macro with no parameters prevents the definition of any macro with the same name taking parameters, and vice versa. <i>%define</i> defines macros whose names match case-sensitively, whereas <i>%idefine</i> defines case-insensitive macros. </p>
 <p> Multi-line macros are defined using <i>%macro</i> and <i>%imacro</i> (the distinction is the same as that between <i>%define</i> and <i>%idefine</i>), whose syntax is as follows </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 % macro name minprm[-maxprm][+][.nolist][defaults]&lt;some lines of macro expansion text&gt; % endmacro
 </code></pre>

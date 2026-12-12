@@ -28,7 +28,7 @@ description: "update-initramfs – generate an initramfs image"
 <dd>This option increases the amount of information you are given during the chosen action. </dd>
 <dt>-b </code><i> directory</dt>
 <dd>Set an different bootdir for the image creation. </dd>
-<dt></i><code>-h</code>, <code>&#8211;help</code></dt>
+<dt></i><code>-h</code>, <code>--help</code></dt>
 <dd>Print a short help page describing the available options in <code>update-initramfs.</code> </dd>
 </dl>
 <h2>Examples</h2>

@@ -4,6 +4,7 @@ name: "pci_probe_reset_slot"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_probe_reset_slot/"
+description: "pci_probe_reset_slot - probe whether a PCI slot can be reset"
 ---
 
 pci_probe_reset_slot - probe whether a PCI slot can be reset
@@ -15,7 +16,7 @@ pci_probe_reset_slot - probe whether a PCI slot can be reset
 <h2>Arguments</h2>
 
 <i>slot</i>
-<dl><dd></dd><dd>PCI slot to probe</dd></dl>
+<dl><dd>PCI slot to probe</dd></dl>
 
 <h2>Description</h2>
 

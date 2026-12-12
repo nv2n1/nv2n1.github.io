@@ -4,6 +4,7 @@ name: "rpc_alloc_iostats"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_alloc_iostats/"
+description: "rpc_alloc_iostats - allocate an rpc_iostats structure"
 ---
 
 rpc_alloc_iostats - allocate an rpc_iostats structure
@@ -15,7 +16,7 @@ rpc_alloc_iostats - allocate an rpc_iostats structure
 <h2>Arguments</h2>
 
 <i>clnt</i>
-<dl><dd></dd><dd>RPC program, version, and xprt</dd></dl>
+<dl><dd>RPC program, version, and xprt</dd></dl>
 
 <h2>Copyright</h2>
 

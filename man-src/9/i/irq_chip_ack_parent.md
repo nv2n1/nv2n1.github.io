@@ -13,8 +13,7 @@ description: "irq_chip_ack_parent – Acknowledge the parent interrupt"
 <h2>Arguments</h2>
 <p><i>data</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to interrupt specific data</dd></dl>
+<dd>Pointer to interrupt specific data</dd></dl>
 <h2>Authors</h2>
 <p><code>Thomas Gleixner</code> &lt;tglx [at] linutronix.de&gt;</p>
 <dl>

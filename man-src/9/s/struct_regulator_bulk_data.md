@@ -28,7 +28,7 @@ description: "struct_regulator_bulk_data – Data used for bulk regulator operat
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

@@ -10,12 +10,11 @@ description: "generic_file_write_iter – write data to a file"
 <p>generic_file_write_iter &#8211; write data to a file</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ssize_t generic_file_write_iter(struct kiocb&nbsp;<wbr>*&nbsp;<wbr></code><i>iocb</i><code>, struct iov_iter&nbsp;<wbr>*&nbsp;<wbr></code><i>from</i><code>);</code></dt></dl>
+<dt> <code>ssize_t generic_file_write_iter(struct kiocb&nbsp;*&nbsp;</code><i>iocb</i><code>, struct iov_iter&nbsp;*&nbsp;</code><i>from</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>iocb</i></p>
 <dl>
-<dd>
-</dd><dd>IO state structure</dd></dl>
+<dd>IO state structure</dd></dl>
 <p> <i>from</i></p>
 <dl>
 <dd>iov_iter with data to write</dd></dl>

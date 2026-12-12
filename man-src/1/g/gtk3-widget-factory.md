@@ -18,7 +18,6 @@ description: "gtk3-widget-factory – Demonstrate GTK+ widgets"
 <p> The application shows widgets in different, typical combinations and states.</p>
 <h2>OPTIONS</h2>
 <p> The following options are understood: </p>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show help options</dd></dl>
+<dd> Show help options</dd></dl>

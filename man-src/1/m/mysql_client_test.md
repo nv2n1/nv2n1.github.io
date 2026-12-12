@@ -20,68 +20,52 @@ description: "mysql_client_test â€“ test client API mysql_client_test_embedded â
 <p> <code>mysql_client_test</code> is used in a test by the same name in the main tests suite of <code>mysql-test-run.pl</code> but may also be run directly. Unlike the other programs listed here, it does not read an external description of what tests to run. Instead, all tests are coded into the program, which is written to cover all aspects of the C language API. </p>
 <p> <code>mysql_client_test</code> supports the following options: </p>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;help</code>, <code>-?</code> </dd>
+<dd> &bull; <code>--help</code>, <code>-?</code> </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;basedir=</code><i>dir_name</i>, <code>-b </code><i>dir_name</i> </dd>
+<dd> &bull; <code>--basedir=</code><i>dir_name</i>, <code>-b </code><i>dir_name</i> </dd>
 <p> The base directory for the tests.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;count=</code><i>count</i>, <code>-t </code><i>count</i> </dd>
+<dd> &bull; <code>--count=</code><i>count</i>, <code>-t </code><i>count</i> </dd>
 <p> The number of times to execute the tests.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;database=</code><i>db_name</i>, <code>-D </code><i>db_name</i> </dd>
+<dd> &bull; <code>--database=</code><i>db_name</i>, <code>-D </code><i>db_name</i> </dd>
 <p> The database to use.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;debug[=</code><i>debug_options</i><code>]</code>, <code>-#[</code><i>debug_options</i><code>]</code> </dd>
+<dd> &bull; <code>--debug[=</code><i>debug_options</i><code>]</code>, <code>-#[</code><i>debug_options</i><code>]</code> </dd>
 <p> Write a debugging log if MariaDB is built with debugging support. The default <i>debug_options</i> value is &#8216;d:t:o,/tmp/mysql_client_test.trace&#8217;.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;getopt-ll-test=</code><i>option</i>, <code>-g </code><i>option</i> </dd>
+<dd> &bull; <code>--getopt-ll-test=</code><i>option</i>, <code>-g </code><i>option</i> </dd>
 <p> Option to use for testing bugs in the getopt library.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;host=</code><i>host_name</i>, <code>-h </code><i>host_name</i> </dd>
+<dd> &bull; <code>--host=</code><i>host_name</i>, <code>-h </code><i>host_name</i> </dd>
 <p> Connect to the MariaDB server on the given host.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;password[=</code><i>password</i><code>]</code>, <code>-p[</code><i>password</i><code>]</code> </dd>
-<p> The password to use when connecting to the server. If you use the short option form (<code>-p</code>), you <i>cannot</i> have a space between the option and the password. If you omit the <i>password</i> value following the <code>&#8211;password</code> or <code>-p</code> option on the command line, you are prompted for one.</dl>
+<dd> &bull; <code>--password[=</code><i>password</i><code>]</code>, <code>-p[</code><i>password</i><code>]</code> </dd>
+<p> The password to use when connecting to the server. If you use the short option form (<code>-p</code>), you <i>cannot</i> have a space between the option and the password. If you omit the <i>password</i> value following the <code>--password</code> or <code>-p</code> option on the command line, you are prompted for one.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;port=</code><i>port_num</i>, <code>-P </code><i>port_num</i> </dd>
+<dd> &bull; <code>--port=</code><i>port_num</i>, <code>-P </code><i>port_num</i> </dd>
 <p> The TCP/IP port number to use for the connection.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;server-arg=</code><i>arg</i>, <code>-A </code><i>arg</i> </dd>
+<dd> &bull; <code>--server-arg=</code><i>arg</i>, <code>-A </code><i>arg</i> </dd>
 <p> Argument to send to the embedded server.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;show-tests</code>, <code>-T</code> </dd>
+<dd> &bull; <code>--show-tests</code>, <code>-T</code> </dd>
 <p> Show all test names.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;silent</code>, <code>-s</code> </dd>
+<dd> &bull; <code>--silent</code>, <code>-s</code> </dd>
 <p> Be more silent.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;socket=</code><i>path</i>, <code>-S </code><i>path</i> </dd>
+<dd> &bull; <code>--socket=</code><i>path</i>, <code>-S </code><i>path</i> </dd>
 <p> The socket file to use when connecting to localhost (which is the default host).</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;testcase</code>, <code>-c</code> </dd>
+<dd> &bull; <code>--testcase</code>, <code>-c</code> </dd>
 <p> The option is used when called from <code>mysql-test-run.pl</code>, so that <code>mysql_client_test</code> may optionally behave in a different way than if called manually, for example by skipping some tests. Currently, there is no difference in behavior but the option is included in order to make this possible.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;user=</code><i>user_name</i>, <code>-u </code><i>user_name</i> </dd>
+<dd> &bull; <code>--user=</code><i>user_name</i>, <code>-u </code><i>user_name</i> </dd>
 <p> The MariaDB user name to use when connecting to the server.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-v </code><i>dir_name</i>, <code>&#8211;vardir=</code><i>dir_name</i> </dd>
+<dd> &bull; <code>-v </code><i>dir_name</i>, <code>--vardir=</code><i>dir_name</i> </dd>
 <p> The data directory for tests. The default is mysql-test/var.</dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 2007, 2010, Oracle and/or its affiliates, 2010-2015 MariaDB Foundation </p>

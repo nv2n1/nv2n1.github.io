@@ -15,15 +15,15 @@ description: "panelctl – manual page for panelctl (libavc1394) 0.1"
 <p> <code>panelctl</code> is a command line tool to send control commands via an IEEE1394 link to an AV/C Panel such as the Motorola Digital Consumer Terminal (DCT) series. Or for the non-techies: <code>panelctl</code> lets you remote control your digital cable box via a Firewire cable.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Display debug information</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display this help and exit</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Output version information and exit</dd></dl>
 <h3>Channels:</h3>
 <dl>
-<dt><code>001 &#8211; 999</code></dt>
+<dt><code>001 -- 999</code></dt>
 <dd> Tune directly to a specific channel</dd></dl>
 <h3>Commands:</h3>
 <dl>
@@ -87,18 +87,17 @@ description: "panelctl – manual page for panelctl (libavc1394) 0.1"
 <dd> Turn sound off</dd>
 <dt><code>soundon</code></dt>
 <dd> Turn sound on</dd>
-<dt><code>num0 &#8211; num9</code></dt>
+<dt><code>num0 -- num9</code></dt>
 <dd> Emulate a number key pressed</dd></dl>
 <h2>AUTHOR</h2>
 <dl>
 <dt>Written by Stacey Son, John Woodell, and Dan Dennedy.</dt>
-<dd></dd></dl>
+</dl>
 <h2>COPYRIGHT</h2>
 <dl>
 <dt>Copyright (C) 2004-2006</dt>
-<dd></dd></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <dl>
 <dt><code>dvcont</code></dt>
-<dd>
-</dd></dl>
+</dl>

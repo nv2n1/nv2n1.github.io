@@ -4,6 +4,7 @@ name: "devm_snd_soc_register_platform"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-devm_snd_soc_register_platform/"
+description: "devm_snd_soc_register_platform - resource managed platform registration"
 ---
 
 devm_snd_soc_register_platform - resource managed platform registration
@@ -15,7 +16,7 @@ devm_snd_soc_register_platform - resource managed platform registration
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>Device used to manage platform</dd></dl>
+<dl><dd>Device used to manage platform</dd></dl>
  
 
  <i>platform_drv</i>

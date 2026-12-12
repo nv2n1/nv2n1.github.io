@@ -5,6 +5,7 @@ name: "reporter-kerneloops"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-reporter-kerneloops/"
+description: "reporter-kerneloops - Reports kernel oops to kerneloops.org (or similar) site."
 ---
 
 reporter-kerneloops - Reports kernel oops to kerneloops.org (or similar) site. 
@@ -31,8 +32,7 @@ reporter-kerneloops - Reports kernel oops to kerneloops.org (or similar) site.
 
  <i>SubmitURL</i>
 <dl>
-<dt>
-</dt><dd> The URL of the kerneloops tracker, the default is &quot;<a rel="nofollow" HREF="http://submit.kerneloops.org/submitoops.php">http://submit.kerneloops.org/submitoops.php</a>&quot;.</dd></dl>
+<dd> The URL of the kerneloops tracker, the default is &quot;<a rel="nofollow" HREF="http://submit.kerneloops.org/submitoops.php">http://submit.kerneloops.org/submitoops.php</a>&quot;.</dd></dl>
 
 <h3>Integration with ABRT events</h3>
 
@@ -41,8 +41,7 @@ reporter-kerneloops - Reports kernel oops to kerneloops.org (or similar) site.
  <i>reporter-kerneloops</i> can be used as a reporter, to allow users to report problems to the Kerneloops tracker. This usage is pre-configured in /etc/libreport/events.d/koops_event.conf: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 EVENT=report_Kerneloops analyzer=Kerneloops reporter-kerneloops
 </pre></dd></dl>
  
@@ -50,8 +49,7 @@ EVENT=report_Kerneloops analyzer=Kerneloops reporter-kerneloops
  It can be also used automatically and immediately without user interaction. When this is desired, modify the event configuration file to run the tool on the <i>post-create</i> event: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 EVENT=post-create analyzer=Kerneloops  reporter-kerneloops
 </pre></dd></dl>
 
@@ -61,20 +59,17 @@ EVENT=post-create analyzer=Kerneloops  reporter-kerneloops
 
  -v
 <dl>
-<dt>
-</dt><dd> Be more verbose. Can be given multiple times.</dd></dl>
+<dd> Be more verbose. Can be given multiple times.</dd></dl>
  
 
  -d DIR
 <dl>
-<dt>
-</dt><dd> Path to problem directory.</dd></dl>
+<dd> Path to problem directory.</dd></dl>
  
 
  -c CONFFILE
 <dl>
-<dt>
-</dt><dd> Path to configuration file. When used in ABRT event system, the file contains site-wide configuration. Users can change the values via environment variables.</dd></dl>
+<dd> Path to configuration file. When used in ABRT event system, the file contains site-wide configuration. Users can change the values via environment variables.</dd></dl>
 
 <h2>ENVIRONMENT VARIABLES</h2>
 
@@ -84,8 +79,7 @@ EVENT=post-create analyzer=Kerneloops  reporter-kerneloops
 
  <i>KerneloopsReporter_SubmitURL</i>
 <dl>
-<dt>
-</dt><dd> The URL of the kerneloops tracker.</dd></dl>
+<dd> The URL of the kerneloops tracker.</dd></dl>
 
 <h2>SEE ALSO</h2>
 
@@ -98,5 +92,4 @@ EVENT=post-create analyzer=Kerneloops  reporter-kerneloops
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

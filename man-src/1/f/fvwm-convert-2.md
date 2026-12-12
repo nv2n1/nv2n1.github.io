@@ -14,9 +14,9 @@ description: "fvwm-convert-2.6 – convert fvwm 2.4.x configuration file to fvwm
 <h2>OPTIONS</h2>
 <p> The following options are supported:</p>
 <dl>
-<dt><code>&#8211;help</code> | <code>-h</code></dt>
+<dt><code>--help</code> | <code>-h</code></dt>
 <dd> Prints a usage message to the screen.</dd>
-<dt><code>&#8211;follow-read</code> | <code>-f</code></dt>
+<dt><code>--follow-read</code> | <code>-f</code></dt>
 <dd> Follows files found along with the <code>Read</code> command.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>fvwm-convert-2.6</code> converts an fvwm 2.4.x configuration file into a fvwm 2.6 file with compatible syntax. It is not suitable to convert older 2.x configuration files. Please use <code>fvwm-convert-2.2</code> to convert these to the 2.2.x format first, and then if necessary <code>fvwm-convert-2.4</code> </p>
@@ -38,8 +38,8 @@ description: "fvwm-convert-2.6 – convert fvwm 2.4.x configuration file to fvwm
 <dt><code>StartFunction / RestartFunction / InitFunction</code></dt>
 <dd> In fvwm 2.6, the need for using InitFunction and/or RestartFunction is redundant when StartFunction is read at both of these times. <code>fvwm-convert-2.6 </code> attempts to convert this.</dd>
 <dt><code>Read</code></dt>
-<dd> If <code>-f</code> or <code>&#8211;follow-read</code> is given, any files <code>fvwm-convert-2.6</code> can detect and open will be converted automatically, else a list of files that can be followed are printed to the screen. </dd>
-<dt></dt></dl>
+<dd> If <code>-f</code> or <code>--follow-read</code> is given, any files <code>fvwm-convert-2.6</code> can detect and open will be converted automatically, else a list of files that can be followed are printed to the screen. </dd>
+</dl>
 <h2>BUGS</h2>
 <dd>
 <p> <i>InitFunction</i> and <i>RestartFunction</i> and hence <i>StartFunction</i> are printed at the end of the files &#8212; this slight reordering might put some comments before in an odd spot. </p>

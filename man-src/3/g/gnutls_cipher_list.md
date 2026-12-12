@@ -15,7 +15,7 @@ description: "gnutls_cipher_list – API function"
 <h2>ARGUMENTS</h2>
 <dl>
 <dt> void</dt>
-<dd></dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> Get a list of supported cipher algorithms. Note that not necessarily all ciphers are supported as TLS cipher suites. For example, DES is not supported as a cipher suite, but is supported for other purposes (e.g., PKCS<code>8</code> or similar). </p>
 <p> This function is not thread safe.</p>

@@ -16,32 +16,32 @@ description: "ibus-daemon – daemon program for ibus"
 <p> <code>ibus-daemon</code> is a daemon program for ibus and it is also a start up program for users to activate ibus daemon, engines and panel. </p>
 <h3>Help Options:</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show help options </dd>
 </dl>
 <h3>Application Options:</h3>
 <dl>
-<dt><code>-d</code>, <code>&#8211;daemonize</code></dt>
+<dt><code>-d</code>, <code>--daemonize</code></dt>
 <dd> run ibus as background process.</dd>
-<dt><code>-s</code>, <code>&#8211;single</code></dt>
+<dt><code>-s</code>, <code>--single</code></dt>
 <dd> do not execute panel and config module.</dd>
-<dt><code>-x</code>, <code>&#8211;xim</code></dt>
+<dt><code>-x</code>, <code>--xim</code></dt>
 <dd> execute ibus XIM server.</dd>
-<dt><code>-n</code>, <code>&#8211;desktop</code>=<i>name</i></dt>
+<dt><code>-n</code>, <code>--desktop</code>=<i>name</i></dt>
 <dd> specify the name of desktop session. [default=gnome]</dd>
-<dt><code>-p</code>, <code>&#8211;panel</code>=<i>cmdline</i></dt>
+<dt><code>-p</code>, <code>--panel</code>=<i>cmdline</i></dt>
 <dd> specify the cmdline of panel program.</dd>
-<dt><code>-c</code>, <code>&#8211;config</code>=<i>cmdline</i></dt>
+<dt><code>-c</code>, <code>--config</code>=<i>cmdline</i></dt>
 <dd> specify the cmdline of config program.</dd>
-<dt><code>-a</code>, <code>&#8211;address</code>=<i>address</i></dt>
+<dt><code>-a</code>, <code>--address</code>=<i>address</i></dt>
 <dd> specify the address of ibus daemon.</dd>
-<dt><code>-r</code>, <code>&#8211;replace</code></dt>
+<dt><code>-r</code>, <code>--replace</code></dt>
 <dd> if there is an old ibus-daemon is running, it will be replaced.</dd>
-<dt><code>-t</code>, <code>&#8211;cache</code>=<i>mode</i> [default is auto]</dt>
+<dt><code>-t</code>, <code>--cache</code>=<i>mode</i> [default is auto]</dt>
 <dd> force to re-scan components, and re-create registry cache. auto, refresh, none is available.</dd>
-<dt><code>-o</code>, <code>&#8211;timeout</code>=<i>timeout</i> [default is 2000]</dt>
+<dt><code>-o</code>, <code>--timeout</code>=<i>timeout</i> [default is 2000]</dt>
 <dd> dbus reply timeout in milliseconds.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> verbose. </dd>
 </dl>
 <h2>BUGS</h2>

@@ -28,14 +28,10 @@ description: "blackbox – a window manager for X11"
 <h2>OPTIONS</h2>
 <p> Blackbox supports the following command line options:</p>
 <dl>
-<dt>
-</dt><dd> <code>-help </code> Display command line options, compiled-in features, and exit.</dd>
-<dt>
-</dt><dd> <code>-version</code> Display version and exit.</dd>
-<dt>
-</dt><dd> <code>-rc</code><i>&nbsp;<wbr>rcfile</i> Use an alternate resource file.</dd>
-<dt>
-</dt><dd> <code>-display</code><i>&nbsp;<wbr>display</i> Start Blackbox on the specified display, and set the <code>DISPLAY </code> environment variable to this value for programs started by Blackbox.</dd></dl>
+<dd> <code>-help </code> Display command line options, compiled-in features, and exit.</dd>
+<dd> <code>-version</code> Display version and exit.</dd>
+<dd> <code>-rc</code><i>&nbsp;rcfile</i> Use an alternate resource file.</dd>
+<dd> <code>-display</code><i>&nbsp;display</i> Start Blackbox on the specified display, and set the <code>DISPLAY </code> environment variable to this value for programs started by Blackbox.</dd></dl>
 <h2>STARTING AND EXITING BLACKBOX</h2>
 <p> The most common method for starting Blackbox is to place the the command &quot;blackbox&quot; (no quotes) at the end of your <code>~/.xinitrc</code> or <code>~/.xsession</code> file. The advantage of putting Blackbox at the end of the file is that the X Server will shutdown when you exit Blackbox. Blackbox can also be started from the command line of a terminal program like xterm in an X session that does not already have a window manager running. </p>
 <p> On startup, Blackbox will look for <code>~/.blackboxrc </code> and use the resource <code>session.menuFile </code> to determine where to get the menu for the session. If this file is not found Blackbox will use <code>/usr/share/blackbox/menu</code> as the menu file. If that fails as well Blackbox will use a default menu that contains commands to start an xterm as well as restart and exit the window manager. The other resources available in the <code>~/.blackboxrc </code> file are discussed later in this manual under the heading RESOURCE FILE. </p>
@@ -57,8 +53,7 @@ re-read ~/.blackboxrc and apply the changes immediately.
 <dt><code>Button Three</code> (Right Button)</dt>
 <dd> Open main menu</dd>
 <dt>Note that Button One (Left Button) is not used.</dt>
-<dd>
-</dd><dt><code>Main Menu</code></dt>
+<dt><code>Main Menu</code></dt>
 <dd> The default installation assumes you have a number of common X Window System programs in their typical locations. The default menu is defined by a plain text file named &#8216;menu&#8217;. It is heavily commented and covers a number of details of menu file syntax. This file can also be edited graphically by using the extension program bbconf which makes menu creation very easy. Menu file syntax is discussed later in this manual. </dd>
 <pre>
 <code>Caveat:</code>
@@ -124,8 +119,7 @@ the next best thing.
 <dd> Click on title bar or bottom center handle pulls down a control menu. Click the maximize button to maximize the window horizontally.</dd>
 <dt><code>Alt + Button Three</code></dt>
 <dd> Click anywhere on client window and drag to resize the window. </dd>
-<dt>
-</dt><dd> <code>The control menu contains:</code></dd>
+<dd> <code>The control menu contains:</code></dd>
 <dt><code>Send To &#8230;</code></dt>
 <dd>
 <pre>
@@ -181,8 +175,7 @@ it is benign.
 </pre>
 <dl>
 <dt><code>Things that go wrong.</code></dt>
-<dd>
-</dd><dt>1. The theme is pre Blackbox 0.51.</dt>
+<dt>1. The theme is pre Blackbox 0.51.</dt>
 <dd> Style file syntax changed with version 0.51</dd>
 <dt>2. The style tarball was formatted incorrectly.</dt>
 <dd> Some styles use the directories <code>~/.blackbox/Backgrounds </code> and <code>~/.blackbox/Styles</code> </dd>
@@ -190,8 +183,7 @@ it is benign.
 <dt>3. The rootCommmand line is broken.</dt>
 <dd> The rootCommand line in the style file will run an arbitrary executable. It is important that this executable be set to bsetbg to maintain portability between systems with different graphics software. In addition bsetbg can execute a shell script and do it in a portable fashion as well.</dd>
 <dt><code>The documented method for creating styles is as follows:</code></dt>
-<dd>
-</dd><dt>1. Create or acquire the background for the style if</dt>
+<dt>1. Create or acquire the background for the style if</dt>
 <dd> it will not be using <code>bsetroot </code> to draw a patterned background for the root window. </dd>
 <pre>
 <code>NOTE:</code>
@@ -233,8 +225,7 @@ style graphic should be at least 1024x768.
 <p> <code>[command]</code><i> (label|filename) {shell command|filename}</i></p>
 <dl>
 <dt><code>Blackbox menu commands:</code></dt>
-<dd>
-</dd><dt><code> # </code><i>string&#8230;</i></dt>
+<dt><code> # </code><i>string&#8230;</i></dt>
 <dd> Hash (or pound or number sign) is used as the comment delimiter. It can be used as a full line comment or as an end of line comment after a valid command statement.</dd>
 <dt><code>[begin]</code><i> (string)</i></dt>
 <dd> This tag is used only once at the beginning of the menu file. &quot;string&quot; is the name or description used at the top of the menu.</dd>
@@ -314,8 +305,7 @@ Here is a working example of a menu file : [begin](MenuName)
 <code>Default is False.</code>
 </pre>
 <dt><i>Menu Configurable</i><code> (Main Menu):</code></dt>
-<dd>
-</dd><dt><code>session.screen&lt;num&gt;.focusModel</code><i> SEE BELOW</i></dt>
+<dt><code>session.screen&lt;num&gt;.focusModel</code><i> SEE BELOW</i></dt>
 <dd> Sloppy focus (mouse focus) is the conventional X Window behavior and can be modified with AutoRaise or Click-Raise. </dd>
 <p> AutoRaise causes the window to automatically raise after session.autoRaiseDelay milliseconds. </p>
 <p> ClickRaise causes the window to raise if you click anywhere inside the client area of the window. </p>
@@ -383,8 +373,7 @@ Default is SloppyFocus
 <code>Default is 1</code>
 </pre>
 <dt><i>Menu Configurable</i><code> (Toolbar Menu):</code></dt>
-<dd>
-</dd><dt><code>session.screen&lt;num&gt;.workspaceNames</code><i> [string[, string&#8230;]]</i></dt>
+<dt><code>session.screen&lt;num&gt;.workspaceNames</code><i> [string[, string&#8230;]]</i></dt>
 <dd> Workspaces are named in the order specified in this resource. Names should be delimited by commas. If there are more workspaces than explicit names, un-named workspaces will be named as &quot;Workspace [number]&quot;. </dd>
 <pre>
 <code>Default is </code>
@@ -408,8 +397,7 @@ Workspace 1.
 <code>Default is False.</code>
 </pre>
 <dt><i>Configurable in</i><code> ~/.Blackboxrc only:</code></dt>
-<dd>
-</dd><dt><code>session.screen&lt;num&gt;.toolbar.widthPercent</code><i> [1-100]</i></dt>
+<dt><code>session.screen&lt;num&gt;.toolbar.widthPercent</code><i> [1-100]</i></dt>
 <dd> Percentage of screen used by the toolbar. A number from 1-100 that sets the width of the toolbar. 0 (zero) does not cause the toolbar to disappear, instead the toolbar is set to the default. If you want to lose the toolbar there are patches that can remove it. </dd>
 <pre>
 <code>Default is 66.</code>
@@ -488,14 +476,12 @@ for more details.
 <dt><code>~/.blackboxrc</code></dt>
 <dd> User&#8217;s startup and resource file.</dd>
 <dt><code>/usr/share/blackbox/menu</code></dt>
-<dd> Default system wide menu <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>
+<dd> Default system wide menu <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>
 </dd></dl>
 <h2>WEB SITES</h2>
 <dl>
-<dt>
-</dt><dd> <code>General info website:</code> <a rel="nofollow" href="http://blackboxwm.sourceforge.net/">http://blackboxwm.sourceforge.net/</a></dd>
-<dt>
-</dt><dd> <code>Development website:</code> <a rel="nofollow" href="http://sourceforge.net/projects/blackboxwm/">http://sourceforge.net/projects/blackboxwm/</a> </dd>
+<dd> <code>General info website:</code> <a rel="nofollow" href="http://blackboxwm.sourceforge.net/">http://blackboxwm.sourceforge.net/</a></dd>
+<dd> <code>Development website:</code> <a rel="nofollow" href="http://sourceforge.net/projects/blackboxwm/">http://sourceforge.net/projects/blackboxwm/</a> </dd>
 </dl>
 <h2>BUGS</h2>
 <p> If you think you have found a bug, please help by going to the development website and select &quot;Bugs&quot; in the upper menu. Check the bug list to see if your problem has already been reported. If it has please read the summary and add any information that you believe would help. If your bug has not been submitted select &quot;Submit New&quot; and fill out the form. </p>

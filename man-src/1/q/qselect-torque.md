@@ -34,11 +34,9 @@ description: "qselect – select pbs batch jobs"
 <dl>
 <dt>-a [op]date_time</dt>
 <dd> Restricts selection to a specific time, or a range of times.</dd>
-<dt>
-</dt><dd> The qselect command selects only jobs for which the value of the </i><i> attribute is related to the argument by the optional operator. The argument is in the form of the date_time operand of the </i><code><a href="/docs/linux/man/1-touch/">touch</a></code>(1) command: <code><br/>
+<dd> The qselect command selects only jobs for which the value of the </i><i> attribute is related to the argument by the optional operator. The argument is in the form of the date_time operand of the </i><code><a href="/docs/linux/man/1-touch/">touch</a></code>(1) command: <code><br/>
  where the MM is the two digits for the month, DD is the day of the month, hh is the hour, mm is the minute, and the optional SS is the seconds. CC is the century and YY the year.</dd>
-<dt>
-</dt><dd> If </code><i> is not specified, jobs will be selected for which the </i><i> and values are equal. If is specified, jobs will be selected according to the following definitions:</dd>
+<dd> If </code><i> is not specified, jobs will be selected for which the </i><i> and values are equal. If is specified, jobs will be selected according to the following definitions:</dd>
 <dl>
 <dl>
 <dt>.eq.</dt>
@@ -60,9 +58,8 @@ description: "qselect – select pbs batch jobs"
 <dd> Restricts selection to jobs whose </i><i> attribute matches the specified</dd>
 <dt>-c [op]interval</dt>
 <dd> Restricts selection to jobs whose interval attribute matches the specified relationship.</dd>
-<dt>
-</dt><dd> The values of the attribute are defined to have the following ordered relationship:<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>n&nbsp;<wbr>&gt;&nbsp;<wbr> s&nbsp;<wbr>&gt;&nbsp;<wbr>c=minutes&nbsp;<wbr>&gt;&nbsp;<wbr>c&nbsp;<wbr>&gt;&nbsp;<wbr>u<br/>
+<dd> The values of the attribute are defined to have the following ordered relationship:<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;n&nbsp;&gt;&nbsp; s&nbsp;&gt;&nbsp;c=minutes&nbsp;&gt;&nbsp;c&nbsp;&gt;&nbsp;u<br/>
  If the optional is not specified, jobs will be selected whose attribute is equal to the argument. If is specified, jobs will be selected according to:</dd>
 <dl>
 <dl>
@@ -79,13 +76,11 @@ description: "qselect – select pbs batch jobs"
 <dt>.lt.</dt>
 <dd> attribute of the job is less than the argument.</dd></dl>
 </dl>
-<dt>
-</dt><dd> For an interval value of &quot;u&quot;, only &quot;.eq.&quot; and &quot;.ne.&quot; are valid.</dd>
+<dd> For an interval value of &quot;u&quot;, only &quot;.eq.&quot; and &quot;.ne.&quot; are valid.</dd>
 <dt>-h hold_list</dt>
 <dd> Restricts the selection of jobs to those with a specific set of hold types. Only those jobs will be selected whose attribute exactly match the value of the argument.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The argument is a string consisting of one or more occurrences the single letter </i><code> or one or more of the letters or in any combination. If letters are duplicated, they are treated as if they occurred once. The letters represent the hold types: </code></p>
 <pre>
   <code>n</code> - none
@@ -97,8 +92,7 @@ description: "qselect – select pbs batch jobs"
 <dt>-l resource_list</dt>
 <dd> Restricts selection of jobs to those with specified resource amounts.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Only those jobs will be selected whose <i> </i><i> attribute matches the specified relation with each resource and value listed in the argument. The is in the following format:<br/>
  resource_name</i><code>op</code>value[,resource_name<code>op</code>val,&#8230;]<br/>
  The relation operator <i> must be present. </p>
@@ -122,8 +116,7 @@ description: "qselect – select pbs batch jobs"
 <dt>-p [op]priority</dt>
 <dd> Restricts selection of jobs to those with a priority that matches the specified relationship. If is not specified, jobs are selected for which the job </i><i> attribute is equal to the</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the is specified, the relationship is defined as:</p>
 </dd><dl>
 <dt>.eq.</dt>
@@ -142,8 +135,7 @@ description: "qselect – select pbs batch jobs"
 <dt>-q destination</dt>
 <dd> Restricts selection to those jobs residing at the specified destination.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The may be of one of the following three forms:<br/>
  </i><code> </p>
 <p> If the </code><i> option is not specified, jobs will be selected from the default server. </p>
@@ -155,8 +147,7 @@ description: "qselect – select pbs batch jobs"
 <dt>-s states</dt>
 <dd> Restricts job selection to those in the specified states.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The </code><i> argument is a character string which consists of any combination of the characters: </i><code> and </p>
 <p> The characters in the </code><i> argument have the following interpretation:</p>
 </dd><dl>
@@ -176,8 +167,7 @@ description: "qselect – select pbs batch jobs"
 <dt>-u user_list</dt>
 <dd> Restricts selection to jobs owned by the specified user names.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This provides a means of limiting the selection to jobs owned by one or more users. </p>
 <p> The syntax of the <i> is:<br/>
  </i><code><br/>

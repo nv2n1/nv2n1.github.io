@@ -10,7 +10,7 @@ description: "buffindexed.conf – Configuration for the buffindexed overview me
 <p>buffindexed.conf &#8211; Configuration for the buffindexed overview method</p>
 <h2>Description</h2>
 <p><i>buffindexed.conf</i>, found in <i>pathetc</i>, specifies the buffers that the buffindexed overview method should use. It is required if the server uses buffindexed (as configured by the <i>ovmethod</i> parameter in <i>inn.conf</i>). </p>
-<p> Buffindexed uses pre-built buffer files to store overview data and indexes to that data. The buffers are divided into 8&nbsp;<wbr>KB internally, and a given block is used either for overview data or for index data. A block is always allocated to a single newsgroup and is never shared among newsgroups. </p>
+<p> Buffindexed uses pre-built buffer files to store overview data and indexes to that data. The buffers are divided into 8&nbsp;KB internally, and a given block is used either for overview data or for index data. A block is always allocated to a single newsgroup and is never shared among newsgroups. </p>
 <p> In addition to the buffers, buffindexed also stores information in a file named <i>group.index</i> in <i>pathdb</i>. (This file should not be mistaken for the one named <i>group.index</i> in <i>pathoverview</i> which is used by the tradindexed overview method.) It contains information about each newsgroup: the pointer to the index block for the newsgroup, the high mark, the low mark, the flag of the group, the number of articles, and so forth. This file is created automatically when all buffers are initialized and should not be manually edited. </p>
 <p> Buffindexed buffers are of fixed size, so buffindexed will never use more space than what is available in those buffers. If all buffers are full, <code>innd</code> will throttle when it attempts to store overview information for any additional articles until space is freed (with <code>expireover</code>, for instance) or another buffer is added. This is unlike the CNFS storage method. </p>
 <p> You can see the current usage of the buffers with the <code>-o</code> option to <code>inndf</code>. </p>
@@ -19,7 +19,7 @@ description: "buffindexed.conf – Configuration for the buffindexed overview me
 <p>The order of lines is not significant. </p>
 <p> &lt;index&gt; is the index of this overview buffer and must be unique. Other than that constraint, it can be any number between 0 and 65535. </p>
 <p> &lt;filename&gt; is the path to the buffer. The length of the path should not be longer than 63 characters. </p>
-<p> &lt;size&gt; is the length of the buffer in kilobytes (1&nbsp;<wbr>KB&nbsp;<wbr>=&nbsp;<wbr>1024 bytes). If &lt;filename&gt; does not specify a special device, the file size of the buffer must be &lt;size&gt;&nbsp;<wbr>*&nbsp;<wbr>1024 bytes. If it does specify a special device, that device must have at least &lt;size&gt; space available. For more information on setting up the buffers, see &#8220;CREATING BUFFERS&#8221;. </p>
+<p> &lt;size&gt; is the length of the buffer in kilobytes (1&nbsp;KB&nbsp;=&nbsp;1024 bytes). If &lt;filename&gt; does not specify a special device, the file size of the buffer must be &lt;size&gt;&nbsp;*&nbsp;1024 bytes. If it does specify a special device, that device must have at least &lt;size&gt; space available. For more information on setting up the buffers, see &#8220;CREATING BUFFERS&#8221;. </p>
 <p> An example of <i>buffindexed.conf</i> file can be: </p>
 <pre> 0:&lt;pathoverview in inn.conf&gt;/OV1:1536000
  1:&lt;pathoverview in inn.conf&gt;/OV2:1536000</pre>

@@ -14,7 +14,7 @@ description: "PAPIF_get_preload –"
 <p><code>Fortran Prototype:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_get_preload(&nbsp;<wbr>C_STRING lib_preload_env, C_INT check&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_get_preload(&nbsp;C_STRING lib_preload_env, C_INT check&nbsp;)</code></dl>
 <p> <code>Note:</code></p>
 <dl COMPACT>
 <dd>This is a Fortran only interface that returns a value from the <code>PAPI_get_opt</code> call.</dd></dl>

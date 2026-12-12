@@ -5,6 +5,7 @@ name: "pfb2pfa"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pfb2pfa/"
+description: "pfb2pfa - convert a type1 pfb file (binary MSDOS) into a pfa (ASCII)"
 ---
 
 pfb2pfa - convert a type1 pfb file (binary MSDOS) into a pfa (ASCII) 

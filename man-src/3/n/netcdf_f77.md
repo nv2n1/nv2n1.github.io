@@ -232,7 +232,7 @@ description: "netcdf – Unidata's Network Common Data Form (netCDF) library int
 <dt>character*(*) <i>name</i></dt>
 <dd>is the name of a dimension, variable, or attribute. The names of dimensions, variables and attributes consist of arbitrary sequences of alphanumeric characters (as well as underscore &#8216;_&#8217;, period &#8216;.&#8217; and hyphen &#8216;-&#8216;), beginning with a letter or underscore. (However names commencing with underscore are reserved for system use.) Case is significant in netCDF names. A zero-length name is not allowed. </dd>
 <p> The maximum allowable number of characters<br/>
-&nbsp;<wbr>is&nbsp;<wbr><code>NF_MAX_NAME</code>.</p>
+&nbsp;is&nbsp;<code>NF_MAX_NAME</code>.</p>
 <dt>integer <i>xtype</i></dt>
 <dd>specifies the external data type of a netCDF variable or attribute and is one of the following: <code>NF_BYTE</code>, <code>NF_CHAR</code>, <code>NF_SHORT</code>, <code>NF_INT</code>, <code>NF_FLOAT</code>, or <code>NF_DOUBLE</code>. These are used to specify 8-bit integers, characters, 16-bit integers, 32-bit integers, 32-bit IEEE floating point numbers, and 64-bit IEEE floating-point numbers, respectively. </dd>
 <dt>integer <i>dimids</i>(1)</dt>
@@ -264,7 +264,7 @@ description: "netcdf – Unidata's Network Common Data Form (netCDF) library int
 <dl>
 <dt> <code>integer function nf_setfill(integer </code><i>ncid</i>, integer <i>fillmode</i>, integer <i>old_fillemode</i>) </dt>
 <dd>Determines whether or not variable prefilling will be done (see above). The netCDF dataset shall be writable. <i>fillmode</i> is either <code>NF_FILL</code> to enable prefilling (the default) or <code>NF_NOFILL</code> to disable prefilling. This function returns the previous setting in <i>old_fillmode</i>. </dd>
-<dt></dt></dl>
+</dl>
 <h2>Mpp Function Descriptions</h2>
 <dd>Additional functions for use on SGI/Cray MPP machines (_CRAYMPP). These are used to set and inquire which PE is the base for MPP for a particular netCDF. These are only relevant when using the SGI/Cray &#8220;global&#8221; Flexible File I/O layer and desire to have only a subset of PEs to open the specific netCDF file. For technical reasons, these functions are available on all platforms. On a platform other than SGI/Cray MPP, it is as if only processor available were processor 0. </dd>
 <p> To use this feature, you need to specify a communicator group and call <code>glio_group_mpi()</code> or <code>glio_group_shmem()</code> prior to the netCDF <code>nf_open()</code> and <code>nf_create()</code> calls.</p>

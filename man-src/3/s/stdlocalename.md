@@ -4,6 +4,7 @@ name: "stdlocalename"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlocalename/"
+description: "std::locale::name - std::locale::name"
 ---
 
 std::locale::name - std::locale::name
@@ -34,11 +35,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;The default locale is C 
-&nbsp;<wbr>&nbsp;The user's locale is en_US.UTF8 
-&nbsp;<wbr>&nbsp;A nameless locale is *
+&nbsp;&nbsp;The default locale is C 
+&nbsp;&nbsp;The user's locale is en_US.UTF8 
+&nbsp;&nbsp;A nameless locale is *
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a new locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a new locale 
 constructor <i>(public member function)</i> 

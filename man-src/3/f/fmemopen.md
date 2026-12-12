@@ -17,7 +17,7 @@ description: "fmemopen – open memory as stream"
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>fmemopen</code>(): </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>Since glibc 2.10:</dt>
 <dd> <p> _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L </p>
@@ -56,7 +56,7 @@ description: "fmemopen – open memory as stream"
 <p> Write operations take place either at the current position (for modes other than append), or at the current size of the stream (for append modes). </p>
 <p> Attempts to write more than <i>size</i> bytes to the buffer result in an error. By default, such errors will be visible (by the absence of data) only when the <i>stdio</i> buffer is flushed. Disabling buffering with the following call may be useful to detect errors at the time of an output operation: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;setbuf(stream, NULL);  </p>
+&nbsp;&nbsp;&nbsp;&nbsp;setbuf(stream, NULL);  </p>
 <h2>RETURN VALUE</h2>
 <p> Upon successful completion, <code>fmemopen</code>() returns a <i>FILE</i> pointer. Otherwise, NULL is returned and <i>errno</i> is set to indicate the error.  </p>
 <h2>VERSIONS</h2>
@@ -99,43 +99,43 @@ description: "fmemopen – open memory as stream"
 <h3>Program source</h3>
 <p> #define _GNU_SOURCE #include &lt;string.h&gt; #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; </p>
 <p> #define handle_error(msg) \ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;do&nbsp;{&nbsp;perror(msg);&nbsp;exit(EXIT_FAILURE);&nbsp;}&nbsp;while&nbsp;(0) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;do&nbsp;{&nbsp;perror(msg);&nbsp;exit(EXIT_FAILURE);&nbsp;}&nbsp;while&nbsp;(0) </p>
 <p> int main(int argc, char *argv[]) { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FILE&nbsp;*out,&nbsp;*in; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int v, s; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size_t size; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;*ptr; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;FILE&nbsp;*out,&nbsp;*in; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int v, s; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;size_t size; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*ptr; </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(argc&nbsp;!=&nbsp;2)&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;&#8216;&lt;num&gt;...&#8216;\n&quot;, argv[0]); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;!=&nbsp;2)&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;&#8216;&lt;num&gt;...&#8216;\n&quot;, argv[0]); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;in&nbsp;=&nbsp;fmemopen(argv[1], strlen(argv[1]),&nbsp;&quot;r&quot;); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(in&nbsp;==&nbsp;NULL) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error(&quot;fmemopen&quot;); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;in&nbsp;=&nbsp;fmemopen(argv[1], strlen(argv[1]),&nbsp;&quot;r&quot;); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(in&nbsp;==&nbsp;NULL) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error(&quot;fmemopen&quot;); </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;out&nbsp;=&nbsp;open_memstream(&amp;ptr,&nbsp;&amp;size); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(out&nbsp;==&nbsp;NULL) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error(&quot;open_memstream&quot;); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;out&nbsp;=&nbsp;open_memstream(&amp;ptr,&nbsp;&amp;size); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(out&nbsp;==&nbsp;NULL) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error(&quot;open_memstream&quot;); </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for&nbsp;(;;)&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;s&nbsp;=&nbsp;fscanf(in,&nbsp;&quot;%d&quot;,&nbsp;&amp;v); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(s&nbsp;&lt;=&nbsp;0) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(;;)&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s&nbsp;=&nbsp;fscanf(in,&nbsp;&quot;%d&quot;,&nbsp;&amp;v); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(s&nbsp;&lt;=&nbsp;0) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break; </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;s&nbsp;=&nbsp;fprintf(out,&nbsp;&quot;%d&nbsp;&quot;, v&nbsp;*&nbsp;v); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(s&nbsp;==&nbsp;-1) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error(&quot;fprintf&quot;); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s&nbsp;=&nbsp;fprintf(out,&nbsp;&quot;%d&nbsp;&quot;, v&nbsp;*&nbsp;v); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(s&nbsp;==&nbsp;-1) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error(&quot;fprintf&quot;); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fclose(in); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fclose(out); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;fclose(in); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;fclose(out); </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;size=%zu;&nbsp;ptr=%s\n&quot;, size, ptr); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;size=%zu;&nbsp;ptr=%s\n&quot;, size, ptr); </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;free(ptr); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }  </p>
+&nbsp;&nbsp;&nbsp;&nbsp;free(ptr); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }  </p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-fopen/">fopen</a></code>(3), <code><a href="/docs/linux/man/3-fopencookie/">fopencookie</a></code>(3), <code>open_memstream</code>(3)  </p>
 <h2>COLOPHON</h2>

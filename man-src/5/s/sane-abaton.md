@@ -43,8 +43,7 @@ description: "sane-abaton – SANE backend for Abaton flatbed scanners"
 <h2>Todo</h2>
 <dl>
 <dt><code>Implement non-blocking support</code></dt>
-<dd>
-</dd><dt><code>Finish reverse-engineering the MacOS driver</code></dt>
+<dt><code>Finish reverse-engineering the MacOS driver</code></dt>
 <dd>This will allow me to add support for other models with reasonable confidence that it will work, as well as to fully exploit the information returned by the INQUIRY command. </dd>
 </dl>
 <h2>See Also</h2>

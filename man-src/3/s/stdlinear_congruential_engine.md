@@ -4,6 +4,7 @@ name: "stdlinear_congruential_engine"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlinear_congruential_engine/"
+description: "std::linear_congruential_engine<UIntType,a,c,m>::seed - std::linear_congruential_engine<UIntType,a,c,m>::seed"
 ---
 
 std::linear_congruential_engine&lt;UIntType,a,c,m&gt;::seed - std::linear_congruential_engine&lt;UIntType,a,c,m&gt;::seed

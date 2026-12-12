@@ -4,6 +4,7 @@ name: "stdexperimentaloveraligned_tagstdexperimentaloveraligned"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentaloveraligned_tagstdexperimentaloveraligned/"
+description: "std::experimental::overaligned_tag,std::experimental::overaligned - std::experimental::overaligned_tag,std::experimental::overaligned"
 ---
 
 std::experimental::overaligned_tag,std::experimental::overaligned - std::experimental::overaligned_tag,std::experimental::overaligned

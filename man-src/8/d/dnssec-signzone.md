@@ -10,7 +10,7 @@ description: "dnssec-signzone – DNSSEC zone signing tool"
 <p>dnssec-signzone &#8211; DNSSEC zone signing tool</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>dnssec-signzone</code> [<code>-a</code>] [<code>-c&nbsp;<wbr></code><i>class</i>] [<code>-d&nbsp;<wbr></code><i>directory</i>] [<code>-D</code>] [<code>-E&nbsp;<wbr></code><i>engine</i>] [<code>-e&nbsp;<wbr></code><i>end-time</i>] [<code>-f&nbsp;<wbr></code><i>output-file</i>] [<code>-g</code>] [<code>-h</code>] [<code>-K&nbsp;<wbr></code><i>directory</i>] [<code>-k&nbsp;<wbr></code><i>key</i>] [<code>-L&nbsp;<wbr></code><i>serial</i>] [<code>-l&nbsp;<wbr></code><i>domain</i>] [<code>-i&nbsp;<wbr></code><i>interval</i>] [<code>-I&nbsp;<wbr></code><i>input-format</i>] [<code>-j&nbsp;<wbr></code><i>jitter</i>] [<code>-N&nbsp;<wbr></code><i>soa-serial-format</i>] [<code>-o&nbsp;<wbr></code><i>origin</i>] [<code>-O&nbsp;<wbr></code><i>output-format</i>] [<code>-P</code>] [<code>-p</code>] [<code>-R</code>] [<code>-r&nbsp;<wbr></code><i>randomdev</i>] [<code>-S</code>] [<code>-s&nbsp;<wbr></code><i>start-time</i>] [<code>-T&nbsp;<wbr></code><i>ttl</i>] [<code>-t</code>] [<code>-u</code>] [<code>-v&nbsp;<wbr></code><i>level</i>] [<code>-X&nbsp;<wbr></code><i>extended end-time</i>] [<code>-x</code>] [<code>-z</code>] [<code>-3&nbsp;<wbr></code><i>salt</i>] [<code>-H&nbsp;<wbr></code><i>iterations</i>] [<code>-A</code>] {zonefile} [key&#8230;]</dt></dl>
+<dt> <code>dnssec-signzone</code> [<code>-a</code>] [<code>-c&nbsp;</code><i>class</i>] [<code>-d&nbsp;</code><i>directory</i>] [<code>-D</code>] [<code>-E&nbsp;</code><i>engine</i>] [<code>-e&nbsp;</code><i>end-time</i>] [<code>-f&nbsp;</code><i>output-file</i>] [<code>-g</code>] [<code>-h</code>] [<code>-K&nbsp;</code><i>directory</i>] [<code>-k&nbsp;</code><i>key</i>] [<code>-L&nbsp;</code><i>serial</i>] [<code>-l&nbsp;</code><i>domain</i>] [<code>-i&nbsp;</code><i>interval</i>] [<code>-I&nbsp;</code><i>input-format</i>] [<code>-j&nbsp;</code><i>jitter</i>] [<code>-N&nbsp;</code><i>soa-serial-format</i>] [<code>-o&nbsp;</code><i>origin</i>] [<code>-O&nbsp;</code><i>output-format</i>] [<code>-P</code>] [<code>-p</code>] [<code>-R</code>] [<code>-r&nbsp;</code><i>randomdev</i>] [<code>-S</code>] [<code>-s&nbsp;</code><i>start-time</i>] [<code>-T&nbsp;</code><i>ttl</i>] [<code>-t</code>] [<code>-u</code>] [<code>-v&nbsp;</code><i>level</i>] [<code>-X&nbsp;</code><i>extended end-time</i>] [<code>-x</code>] [<code>-z</code>] [<code>-3&nbsp;</code><i>salt</i>] [<code>-H&nbsp;</code><i>iterations</i>] [<code>-A</code>] {zonefile} [key&#8230;]</dt></dl>
 <h2>Description</h2>
 <p><code>dnssec-signzone</code></p>
 <dd>signs a zone. It generates NSEC and RRSIG records and produces a signed version of the zone. The security status of delegations from the signed zone (that is, whether the child zones are secure or not) is determined by the presence or absence of a <i>keyset</i> file for each child zone.</dd>
@@ -118,8 +118,7 @@ description: "dnssec-signzone – DNSSEC zone signing tool"
 <dd>Smart signing: Instructs <code>dnssec-signzone</code> to search the key repository for keys that match the zone being signed, and to include them in the zone if appropriate. </dd>
 <p> When a key is found, its timing metadata is examined to determine how it should be used, according to the following rules. Each successive rule takes priority over the prior ones:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>If no timing metadata has been set for the key, the key is published in the zone and used to sign the zone.</dd></dl>
 <dl>
 <dd>If the key&#8217;s publication date is set and is in the past, the key is published in the zone.</dd></dl>

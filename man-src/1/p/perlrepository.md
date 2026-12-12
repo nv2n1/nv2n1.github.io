@@ -5,6 +5,7 @@ name: "perlrepository"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlrepository/"
+description: "perlrepository - Links to current information on the Perl source repository"
 ---
 
 perlrepository - Links to current information on the Perl source repository 

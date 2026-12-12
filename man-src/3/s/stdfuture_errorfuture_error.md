@@ -4,6 +4,7 @@ name: "stdfuture_errorfuture_error"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfuture_errorfuture_error/"
+description: "std::future_error::future_error - std::future_error::future_error"
 ---
 
 std::future_error::future_error - std::future_error::future_error

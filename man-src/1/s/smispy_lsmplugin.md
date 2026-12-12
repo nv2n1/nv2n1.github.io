@@ -38,9 +38,9 @@ description: "smispy_lsmplugin — LibstorageMgmt SMI-S Plugin"
 <dd> This URI parameter is for LSI MegaRAID and NetApp E-Series only. </dd>
 <dt><code>system=&lt;system_id&gt;</code></dt>
 <dd> For those SMI-S providers which support multi-systems(Example EMC ECIM), this URI parameter can be used to limit network communication for specified system only. The <code>system_id</code> is the ID of the system:<br/>
-&nbsp;<wbr>*&nbsp;<wbr><code>lsm.System.id</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(Python API)<br/>
-&nbsp;<wbr>*&nbsp;<wbr><code>lsm_system_id_get()</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(C API)<br/>
-&nbsp;<wbr>*&nbsp;<wbr><code>lsmcli list &#8211;systems</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(lsmcli command line) </dd>
+&nbsp;*&nbsp;<code>lsm.System.id</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Python API)<br/>
+&nbsp;*&nbsp;<code>lsm_system_id_get()</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(C API)<br/>
+&nbsp;*&nbsp;<code>lsmcli list --systems</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(lsmcli command line) </dd>
 <dt><code>no_ssl_verify=yes</code></dt>
 <dd> This URI parameter is for HTTPS connections only. With this URI parameter, the SMI-S plugin will not validate SMI-S provider&#8217;s server SSL certificate. It&#8217;s often used for self-signed CA environment, but it&#8217;s strongly suggested to remove this URI parameter and install self-signed CA properly. </dd>
 </dl>
@@ -48,9 +48,9 @@ description: "smispy_lsmplugin — LibstorageMgmt SMI-S Plugin"
 </dl>
 <h2>Supported Hardware</h2>
 <p> The LibstorageMgmt SMI-S plugin is based on &#8216;Block Services Package&#8217; profile , SNIA SMI-S 1.4 or later. Any storage system which implements that profile may be supported. Detailed support status can be queried via: </p>
-<p>&nbsp;<wbr>*&nbsp;<wbr><code>lsm.Client.capabilities()</code>&nbsp;<wbr>&nbsp;<wbr>(Python API)<br/>
-&nbsp;<wbr>*&nbsp;<wbr><code>lsm_capabilities()</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(C API)<br/>
-&nbsp;<wbr>*&nbsp;<wbr><code>lsmcli capabilities</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(lsmcli command line). </p>
+<p>&nbsp;*&nbsp;<code>lsm.Client.capabilities()</code>&nbsp;&nbsp;(Python API)<br/>
+&nbsp;*&nbsp;<code>lsm_capabilities()</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(C API)<br/>
+&nbsp;*&nbsp;<code>lsmcli capabilities</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(lsmcli command line). </p>
 <h2>FIREWALL RULES</h2>
 <p> By default, this plugin requires access to the SMI-S provider&#8217;s TCP 5988 port for HTTP conenction and TCP 5989 port for HTTPS connection. </p>
 <h2>SEE ALSO</h2>

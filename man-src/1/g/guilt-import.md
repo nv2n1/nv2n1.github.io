@@ -16,12 +16,10 @@ description: "guilt-import – Import specified patch file"
 <h2>OPTIONS</h2>
 <p> -P &lt;patch&gt;</p>
 <dl>
-<dt>
-</dt><dd> Name of the patch within Guilt.</dd></dl>
+<dd> Name of the patch within Guilt.</dd></dl>
 <p> &lt;patch_file&gt;</p>
 <dl>
-<dt>
-</dt><dd> Name of the file to be imported into the series.</dd></dl>
+<dd> Name of the file to be imported into the series.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[][1]&gt;</p>
 <h2>DOCUMENTATION</h2>
@@ -33,6 +31,5 @@ description: "guilt-import – Import specified patch file"
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 </dl>

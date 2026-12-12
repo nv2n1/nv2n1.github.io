@@ -12,7 +12,7 @@ description: "cirrus – Cirrus Logic video driver"
 <pre><code>Section &#34;Device&#34;</code>
 <code> Identifier &#34;</code><i>devname</i><code>&#34;</code>
 <code> Driver &#34;cirrus&#34;</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>cirrus </code> is an Xorg driver for Cirrus Logic video chips. THIS MAN PAGE NEEDS TO BE FILLED IN.</p>

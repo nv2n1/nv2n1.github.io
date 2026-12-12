@@ -4,6 +4,7 @@ name: "stdmake_move_iterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmake_move_iterator/"
+description: "std::make_move_iterator - std::make_move_iterator"
 ---
 
 std::make_move_iterator - std::make_move_iterator
@@ -34,11 +35,11 @@ A std::move_iterator which can be used to move from the elements accessed throug
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class Iter &gt; 
-&nbsp;<wbr>&nbsp;constexpr std::move_iterator&lt;Iter&gt; make_move_iterator( Iter i ) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::move_iterator&lt;Iter&gt;(i); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt; class Iter &gt; 
+&nbsp;&nbsp;constexpr std::move_iterator&lt;Iter&gt; make_move_iterator( Iter i ) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::move_iterator&lt;Iter&gt;(i); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -68,15 +69,15 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;v1 now holds: &quot;one&quot; &quot;two&quot; &quot;three&quot; 
-&nbsp;<wbr>&nbsp;v2 now holds: &quot;one&quot; &quot;two&quot; &quot;three&quot; 
-&nbsp;<wbr>&nbsp;original list now holds: &quot;&quot; &quot;&quot; &quot;&quot;
+&nbsp;&nbsp;v1 now holds: &quot;one&quot; &quot;two&quot; &quot;three&quot; 
+&nbsp;&nbsp;v2 now holds: &quot;one&quot; &quot;two&quot; &quot;three&quot; 
+&nbsp;&nbsp;original list now holds: &quot;&quot; &quot;&quot; &quot;&quot;
 
 <h2>See also</h2>
 
 move_iterator iterator adaptor which dereferences to an rvalue reference 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 move obtains an rvalue reference 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

@@ -82,8 +82,7 @@ void
 <p> <code>Tcl_ExternalToUtfDString</code> converts a source buffer <i>src</i> from the specified <i>encoding</i> into UTF-8. The converted bytes are stored in <i>dstPtr</i>, which is then null-terminated. The caller should eventually call <code>Tcl_DStringFree</code> to free any information stored in <i>dstPtr</i>. When converting, if any of the characters in the source buffer cannot be represented in the target encoding, a default fallback character will be used. The return value is a pointer to the value stored in the DString. </p>
 <p> <code>Tcl_ExternalToUtf</code> converts a source buffer <i>src</i> from the specified <i>encoding</i> into UTF-8. Up to <i>srcLen</i> bytes are converted from the source buffer and up to <i>dstLen</i> converted bytes are stored in <i>dst</i>. In all cases, <i>*srcReadPtr</i> is filled with the number of bytes that were successfully converted from <i>src</i> and <i>*dstWrotePtr</i> is filled with the corresponding number of bytes that were stored in <i>dst</i>. The return value is one of the following:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>TCL_OK</code></dt>
 <dd>All bytes of <i>src</i> were converted.</dd>
 <dt><code>TCL_CONVERT_NOSPACE</code></dt>

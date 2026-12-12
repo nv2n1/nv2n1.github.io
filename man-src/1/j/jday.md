@@ -13,17 +13,12 @@ description: "jday, j2d – astronomical julian date conversion utilities"
 <p> <code>jday</code></p>
 <dl>
 <dt><code>jday [-d [-]year-mm-dd hh:mm:ss]</code></dt>
-<dd>
-</dd><dt><code>jday [&#8211;version]</code></dt>
-<dd>
-</dd><dt><code>jday [&#8211;h[elp]]</code></dt>
-<dd>
-</dd><dt><code>j2d &lt;julian decimal date&gt;</code></dt>
-<dd>
-</dd><dt><code>j2d [&#8211;version]</code></dt>
-<dd>
-</dd><dt><code>j2d [&#8211;h[elp]]</code></dt>
-<dd></dd></dl>
+<dt><code>jday [--version]</code></dt>
+<dt><code>jday [--h[elp]]</code></dt>
+<dt><code>j2d &lt;julian decimal date&gt;</code></dt>
+<dt><code>j2d [--version]</code></dt>
+<dt><code>j2d [--h[elp]]</code></dt>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> <i>jday and j2d</i> are command line utilities to convert calendar dates to astronomical julian dates, and julian dates to calendar dates. There is a corresponding library <i>libjday.a</i> which can be used for the same functionality within applications.</p>
 <h2>OPTIONS</h2>
@@ -36,14 +31,12 @@ description: "jday, j2d – astronomical julian date conversion utilities"
 <dt><code>-d [-]year-mm-dd hh:mm:ss</code></dt>
 <dd> Specify a year in the same format as that printed out by <i>j2d</i></dd>
 <dt><i>j2d</i> accepts the following options:</dt>
-<dd>
-</dd><dt><code>&lt;julian decimal date&gt;</code></dt>
+<dt><code>&lt;julian decimal date&gt;</code></dt>
 <dd> This is the only, and required argument to <i>j2d</i></dd>
 <dt><i>both commands</i> accept the following options:</dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display the version of the programs.</dd>
-<dt><code>&#8211;h[elp]</code></dt>
+<dt><code>--h[elp]</code></dt>
 <dd> Display a command help message</dd></dl>
 <h2>EXAMPLES</h2>
 <p> <code>$ jday 1970 1 1 12 0 0</code><br/>
@@ -67,10 +60,8 @@ description: "jday, j2d – astronomical julian date conversion utilities"
 <p> Copyright &#169; 1986-2005, Hiram Clawson</p>
 <dl>
 <dt>jday at hiram.ws</dt>
-<dd>
-</dd><dt>All rights reserved.</dt>
-<dd>
-</dd><dt>Redistribution and use in source and binary forms, with or</dt>
+<dt>All rights reserved.</dt>
+<dt>Redistribution and use in source and binary forms, with or</dt>
 <dd> without modification, are permitted provided that the following conditions are met:</dd>
 <dt>Redistributions of source code must retain the above</dt>
 <dd> copyright notice, this list of conditions and the following disclaimer.</dd>

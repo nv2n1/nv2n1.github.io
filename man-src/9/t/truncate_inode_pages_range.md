@@ -13,8 +13,7 @@ description: "truncate_inode_pages_range – truncate range of pages specified b
 <h2>Arguments</h2>
 <p><i>mapping</i></p>
 <dl>
-<dd>
-</dd><dd>mapping to truncate</dd></dl>
+<dd>mapping to truncate</dd></dl>
 <p> <i>lstart</i></p>
 <dl>
 <dd>offset from which to truncate</dd></dl>

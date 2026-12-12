@@ -16,20 +16,20 @@ description: "FreeHDL-CONFIG – The FreeHDL configuration script."
 <p> <code>FreeHDL-CONFIG</code> can be used to obtain the installation (path) configuration of the FreeHDL package.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> show installed FreeHDL version</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> show usage info</dd>
-<dt><code>-l, &#8211;ldflags</code></dt>
+<dt><code>-l, --ldflags</code></dt>
 <dd> print libraries to link with</dd>
-<dt><code>-libs, &#8211;libtool</code></dt>
+<dt><code>-libs, --libtool</code></dt>
 <dd> print libtool libraries to link with</dd>
-<dt><code>-ieee, &#8211;ieee</code></dt>
+<dt><code>-ieee, --ieee</code></dt>
 <dd> print IEEE libtool libraries to link with</dd>
-<dt><code>-c, &#8211;cxxflags</code></dt>
+<dt><code>-c, --cxxflags</code></dt>
 <dd> print C++ compiler flags to compile with</dd>
-<dt><code>-cxx, &#8211;cxx</code></dt>
-<dd> print C++ compiler <code>-linker, &#8211;linker</code> print libtool linker</dd></dl>
+<dt><code>-cxx, --cxx</code></dt>
+<dd> print C++ compiler <code>-linker, --linker</code> print libtool linker</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-gvhdl/">gvhdl</a>(1), <a href="/docs/linux/man/1-freehdl-v2cc/">freehdl-v2cc</a>(1), v2cc.libs(5)</p>
 <h2>AVAILABILITY</h2>

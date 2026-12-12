@@ -30,7 +30,7 @@ The array mentioned above is managed by PAPI and allocated to each
 thread which has called PAPI_thread_init. 
 There is no Fortran equivalent function. 
 @par Example:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>int ret;
 HighLevelInfo *state = NULL;
 ret = PAPI_thread_init(pthread_self);
@@ -48,7 +48,7 @@ if (ret != PAPI_OK || state == NULL) {
  if (ret != PAPI_OK) return (ret);
 }
  * </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_register_thread</code> <code>PAPI_thread_init</code> <code>PAPI_thread_id</code> <code>PAPI_get_thr_specific</code></dd></dl>

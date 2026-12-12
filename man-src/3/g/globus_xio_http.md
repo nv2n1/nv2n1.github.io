@@ -41,8 +41,7 @@ description: "globus_xio_http.h –"
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get HTTP Request Information. Returns in the passed parameters values concerning the HTTP request. Any of the parameters may be NULL if the application is not interested in that part of the information. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>method</i> Pointer to be set to the HTTP request method (typically GET, PUT, or POST). The caller must not access this value outside of the lifetime of the data descriptor nor free it.<br/>
+<dd> <i>method</i> Pointer to be set to the HTTP request method (typically GET, PUT, or POST). The caller must not access this value outside of the lifetime of the data descriptor nor free it.<br/>
  <i>uri</i> Pointer to be set to the requested HTTP path. The caller must not access this value outside of the lifetime of the data descriptor nor free it.<br/>
  <i>http_version</i> Pointer to be set to the HTTP version used for this request.<br/>
  <i>headers</i> Pointer to be set to point to a hashtable of <code>globus_xio_http_header_t</code> values, keyed by the HTTP header names. The caller must not access this value outside of the lifetime of the data descriptor nor free it or any values in it.</dd></dl>
@@ -50,8 +49,7 @@ description: "globus_xio_http.h –"
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get HTTP Response Information. Returns in the passed parameters values concerning the HTTP response. Any of the parameters may be NULL if the application is not interested in that part of the information. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>status_code</i> Pointer to be set to the HTTP response status code (such as 404), as per RFC 2616. The caller must not access this value outside of the lifetime of the data descriptor nor free it or any values in it.<br/>
+<dd> <i>status_code</i> Pointer to be set to the HTTP response status code (such as 404), as per RFC 2616. The caller must not access this value outside of the lifetime of the data descriptor nor free it or any values in it.<br/>
  <i>reason_phrase</i> Pointer to be set to the HTTP response reason phrase (such as Not Found). The caller must not access this value outside of the lifetime of the data descriptor nor free it or any values in it.<br/>
  <i>http_version</i> Pointer to be set to the HTTP version used for this request.<br/>
  <i>headers</i> Pointer to be set to point to a hashtable of <code>globus_xio_http_header_t</code> values, keyed by the HTTP header names. The caller must not access this value outside of the lifetime of the data descriptor nor free it or any values in it.</dd></dl>

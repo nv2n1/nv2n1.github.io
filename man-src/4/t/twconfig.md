@@ -11,7 +11,7 @@ description: "twconfig – Tripwire configuration file reference"
 <h2>Description</h2>
 <p>The configuration file stores system-specific information, including the location of <i>Tripwire</i> data files, and the settings used to send email notification. The configuration file settings are generated during the installation process, but can be changed by the system administrator at any time. The configuration file is signed with the site key, and the site passphrase is required to edit the file. </p>
 <p> During installation, a signed <i>Tripwire</i> configuration file <i>tw.cfg</i> will be created in the <i>/etc/tripwire</i> directory, and a plain text copy of this configuration file <i>twcfg.txt</i> will be created in the same directory. </p>
-<p> The configuration file is modified using the <code>twadmin &#8211;create-cfgfile</code> command. With this command, the user can designate an existing plain text file as the current configuration file. Using the current site key and passphrase, the new configuration file is cryptographically signed and saved with this command.</p>
+<p> The configuration file is modified using the <code>twadmin --create-cfgfile</code> command. With this command, the user can designate an existing plain text file as the current configuration file. Using the current site key and passphrase, the new configuration file is cryptographically signed and saved with this command.</p>
 <h3>Components of the Configuration File</h3>
 <p>The <i>Tripwire</i> configuration file is structured as a list of keyword-value pairs, and may also contain comments and variable definitions. Any lines with &quot;#&quot; in the first column are treated as comments. </p>
 <p> The general syntax for variable definition is: </p>
@@ -49,7 +49,7 @@ LOCALKEYFILE Default = /etc/tripwire/$(HOSTNAME)-local.key</pre>
  Initial value: <i>false</i></dd>
 <dt><tt>LOOSEDIRECTORYCHECKING</tt></dt>
 <dd>When a file is added or removed from a directory, <i>Tripwire</i> reports both the changes to the file itself, and the modification to the directory (size, num links, etc.). This can create redundant entries in <i>Tripwire</i> reports. With loose directory checking, Tripwire will not check directories for any properties that would change when a file was added or deleted. This includes: size, number of links, access time, change time, modification time, number of blocks, growing file, and all hashes.</dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></dt>
+<dt>&nbsp;&nbsp;&nbsp;</dt>
 <dd>If the value for this variable is <i>true</i> (case-sensitive), then loose directory checking is turned on, and these properties will be ignored for all directories. With any other value, or if the variable is removed from the configuration file, loose directory checking is turned off. Turning loose directory checking on is equivalent to appending the following propertymask to the rules for all directory inodes:  -snacmblCMSH <br/>
  Initial value: <i>false</i></dd>
 <dt><tt>SYSLOGREPORTING</tt></dt>
@@ -65,7 +65,7 @@ Jun 18 14:18:26 lighthouse tripwire[9683]: Policy Update Complete:
 <p>The letters in the Integrity Checking log correspond to # of violations, maximum severity level, and # of files added, deleted, and changed, respectively. With any value other than <i>true</i>, or if this variable is removed from the configuration file, syslog reporting will be turned off.<br/>
  Initial value: <i>true</i></p>
 <dt><tt>REPORTLEVEL</tt></dt>
-<dd>Specifies the default level of report produced by the <code>twprint &#8211;print-report</code> mode. Valid values for this option are 0 to 4. The report level specified by this option can be overridden with the (<code>-t</code>&nbsp;<wbr>or&nbsp;<wbr><code>&#8211;report-level</code>) option on the command line. If this variable is not included in the configuration file, the default report level is 3. Note that only reports printed using the <code>twprint &#8211;print-report</code> mode are affected by this parameter; reports displayed by other modes and other commands are not affected.<br/>
+<dd>Specifies the default level of report produced by the <code>twprint --print-report</code> mode. Valid values for this option are 0 to 4. The report level specified by this option can be overridden with the (<code>-t</code>&nbsp;or&nbsp;<code>--report-level</code>) option on the command line. If this variable is not included in the configuration file, the default report level is 3. Note that only reports printed using the <code>twprint --print-report</code> mode are affected by this parameter; reports displayed by other modes and other commands are not affected.<br/>
  Initial value: <i>3</i></dd>
 <dt><tt>HASH_DIRECT_IO</tt></dt>
 <dd>Use direct i/o when hashing files. (Linux-only as of OST 2.4.3.2)<br/>
@@ -88,11 +88,11 @@ Jun 18 14:18:26 lighthouse tripwire[9683]: Policy Update Complete:
 <dd>Specifies the program used for email reporting of rule violations if <tt>MAILMETHOD</tt> is set to <tt>SENDMAIL</tt>. The program must take an RFC822 style mail header, and recipients will be listed in the &quot;To:&quot; field of the mail header. Some mail programs interpret a line consisting of only a single period character to mean end-of-input, and all text after that is ignored. Since there is a small possibility that a <i>Tripwire</i> report would contain such a line, the mail program specified must be able to ignore lines that consist of a single period (the <code>-oi</code> option to sendmail produces this behavior).<br/>
  Initial value: <i>/usr/lib/sendmail -oi -t</i></dd>
 <dt><tt>EMAILREPORTLEVEL</tt></dt>
-<dd>Specifies the default level of report produced by the <code>tripwire &#8211;check</code> mode email report. Valid values for this option are 0 to 4. The report level specified by this option can be overridden with the (<code>-t</code>&nbsp;<wbr>or&nbsp;<wbr><code>&#8211;email-report-level</code>) option on the command-line. If this variable is not included in the configuration file, the default report level is 3.<br/>
+<dd>Specifies the default level of report produced by the <code>tripwire --check</code> mode email report. Valid values for this option are 0 to 4. The report level specified by this option can be overridden with the (<code>-t</code>&nbsp;or&nbsp;<code>--email-report-level</code>) option on the command-line. If this variable is not included in the configuration file, the default report level is 3.<br/>
  Initial value: <i>3</i></dd>
 <dt><tt>MAILNOVIOLATIONS</tt></dt>
 <dd>This option controls the way that <i>Tripwire</i> sends email notification if no rule violations are found during an integrity check. If <tt>MAILNOVIOLATIONS</tt> is set to <i>false</i> and no violations are found, <i>Tripwire</i> will not send a report. With any other value, or if the variable is removed from the configuration file, <i>Tripwire</i> will send an email message stating that no violations were found.</dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></dt>
+<dt>&nbsp;&nbsp;&nbsp;</dt>
 <dd>Mailing reports of no violations allows an administrator to distinguish between unattended integrity checks that are failing to run and integrity checks that are running but are not finding any violations. However, mailing no violations reports will increase the amount of data that must be processed.<br/>
  Initial value: <i>true</i></dd>
 <dt><tt>MAILFROMADDRESS</tt></dt>

@@ -5,6 +5,7 @@ name: "razor-revoke"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-razor-revoke/"
+description: "\"razor-revoke\" - Razor Revoking Agent"
 ---
 
 &quot;razor-revoke&quot; - Razor Revoking Agent 

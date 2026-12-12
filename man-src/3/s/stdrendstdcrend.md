@@ -4,6 +4,7 @@ name: "stdrendstdcrend"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrendstdcrend/"
+description: "std::rend,std::crend - std::rend,std::crend"
 ---
 
 std::rend,std::crend - std::rend,std::crend
@@ -66,7 +67,7 @@ In addition to being included in &lt;iterator&gt;, std::rend and std::crend are 
 Overloads 
 Custom overloads of rend may be provided for classes that do not expose a suitable rend() member function, yet can be iterated. The following overload is already provided by the standard library: 
 rend(std::initializer_list) specializes std::rend 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++14)</i> 
 
 <h2>Example</h2>
@@ -88,14 +89,14 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Array backwards: 10 9 -3 6 4 
-&nbsp;<wbr>&nbsp;Vector backwards: 10 9 -3 6 4
+&nbsp;&nbsp;Array backwards: 10 9 -3 6 4 
+&nbsp;&nbsp;Vector backwards: 10 9 -3 6 4
 
 <h2>See also</h2>
 
 end 
 cend returns an iterator to the end of a container or array 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 <i>(C++14)</i> 
 rbegin returns a reverse iterator to a container or array 
@@ -103,6 +104,6 @@ crbegin <i>(function template)</i>
 <i>(C++14)</i> 
 begin 
 cbegin returns an iterator to the beginning of a container or array 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 <i>(C++14)</i> 

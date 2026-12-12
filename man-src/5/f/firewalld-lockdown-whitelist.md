@@ -30,7 +30,7 @@ description: "firewalld.lockdown-whitelist – firewalld lockdown whitelist conf
 <p> context=&quot;<i>string</i>&quot;</p>
 <dl>
 <dd>The context is the security (SELinux) context of a running application or service. </dd>
-<p> To get the context of a running application use <code>ps -e &#8211;context</code> and search for the application that should be white-listed. </p>
+<p> To get the context of a running application use <code>ps -e --context</code> and search for the application that should be white-listed. </p>
 <p> Warning: If the context of an application is unconfined, then this will open access for more than the desired application.</dl>
 <h3>command</h3>
 <p>Is an optional empty-element tag and can be used several times to have more than one command entry. A command entry has exactly one attribute: </p>

@@ -24,9 +24,8 @@ description: "suffix2instance – Directory Server script for finding a backend 
 <h2>Example</h2>
 <dl>
 <dt>suffix2instance -s &#8216;dc=example,dc=com&#8217;</dt>
-<dd>
-</dd><dt>suffix2instance -Z instance3 -s &#8216;dc=example,dc=com&#8217;</dt>
-<dd></dd></dl>
+<dt>suffix2instance -Z instance3 -s &#8216;dc=example,dc=com&#8217;</dt>
+</dl>
 <h2>Diagnostics</h2>
 <p>Exit status is zero if no errors occur. Errors result in a non-zero exit status and a diagnostic message being written to standard error.</p>
 <h2>Author</h2>

@@ -4,6 +4,7 @@ name: "clk_set_parent"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-clk_set_parent/"
+description: "clk_set_parent - set the parent clock source for this clock"
 ---
 
 clk_set_parent - set the parent clock source for this clock
@@ -15,7 +16,7 @@ clk_set_parent - set the parent clock source for this clock
 <h2>Arguments</h2>
 
 <i>clk</i>
-<dl><dd></dd><dd>clock source</dd></dl>
+<dl><dd>clock source</dd></dl>
  
 
  <i>parent</i>

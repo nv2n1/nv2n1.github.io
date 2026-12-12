@@ -63,7 +63,7 @@ description: "inn.conf – Configuration data for InterNetNews programs"
 <dt><i>linecountfuzz</i></dt>
 <dd>If set to something other than <tt>0</tt>, the line count of the article is checked against the Lines: header of the article (if present) and the article is rejected if the values differ by more than this amount. A reasonable setting is <tt>5</tt>, which is the standard maximum signature length plus one (some injection software calculates the Lines: header before adding the signature). The default value is <tt>0</tt>, which tells INN not to check the Lines: header of incoming articles.</dd>
 <dt><i>maxartsize</i></dt>
-<dd>The maximum size of article (headers and body) that will be accepted by the server, in bytes. A value of <tt>0</tt> allows any size of article, but note that <code>innd</code> will crash if system memory is exceeded. The default value is <tt>1000000</tt> (approximately 1&nbsp;<wbr>MB). This is checked against the article in wire format (CRLF at the end of each line, leading periods protected, and with the trailing &#8220;
+<dd>The maximum size of article (headers and body) that will be accepted by the server, in bytes. A value of <tt>0</tt> allows any size of article, but note that <code>innd</code> will crash if system memory is exceeded. The default value is <tt>1000000</tt> (approximately 1&nbsp;MB). This is checked against the article in wire format (CRLF at the end of each line, leading periods protected, and with the trailing &#8220;
 .
 &#8221; at the end). See also <i>localmaxartsize</i>.</dd>
 <dt><i>maxconnections</i></dt>
@@ -104,13 +104,12 @@ description: "inn.conf – Configuration data for InterNetNews programs"
 <dt><i>hismethod</i></dt>
 <dd>Which history storage method to use. The only currently supported value is <tt>&quot;hisv6&quot;</tt>. There is no default value; this parameter must be set.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&quot;hisv6&quot;</dt>
 <dd>Stores history data in the INN history v6 format: <i><a href="/docs/linux/man/5-history/">history</a></i>(5) text file and a number of <i><a href="/docs/linux/man/3-dbz/">dbz</a></i>(3) database files; this may be in true history v6 format, or tagged hash format, depending on the build options. Separation of these two is a project which has not yet been undertaken.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>Article Storage</h3>
 <p>These parameters affect how articles are stored on disk.</p>
@@ -157,17 +156,16 @@ description: "inn.conf – Configuration data for InterNetNews programs"
 <dt><i>ovmethod</i></dt>
 <dd>Which overview storage method to use. Currently supported values are <tt>&quot;tradindexed&quot;</tt>, <tt>&quot;buffindexed&quot;</tt>, and <tt>&quot;ovdb&quot;</tt>. There is no default value; this parameter must be set if <i>enableoverview</i> is true (the default).</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&quot;buffindexed&quot;</dt>
 <dd>Stores overview data and index information into buffers, which are preconfigured files defined in <i>buffindexed.conf</i>. <tt>&quot;buffindexed&quot;</tt> never consumes additional disk space beyond that allocated to these buffers.</dd>
 <dt>&quot;tradindexed&quot;</dt>
 <dd>Uses two files per newsgroup, one containing the overview data and one containing the index. Fast for readers, but slow to write to.</dd>
 <dt>&quot;ovdb&quot;</dt>
-<dd>Stores data into a Berkeley&nbsp;<wbr>DB database. See the <i><a href="/docs/linux/man/5-ovdb/">ovdb</a></i>(5) man page.</dd></dl>
+<dd>Stores data into a Berkeley&nbsp;DB database. See the <i><a href="/docs/linux/man/5-ovdb/">ovdb</a></i>(5) man page.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>storeonxref</i></dt>
 <dd>If set to true, articles will be stored based on the newsgroup names in the Xref: header rather than in the Newsgroups: header. This affects what the patterns in <i>storage.conf</i> apply to. The primary interesting effect of setting this to true is to enable filing of all control messages according to what storage class the control pseudogroups are filed in rather than according to the newsgroups the control messages are posted to. This is a boolean value and the default is true. </dd>
 <p> If the tradspool article storage method is used, <i>storeonxref</i> must be true.</p>
@@ -216,9 +214,9 @@ description: "inn.conf – Configuration data for InterNetNews programs"
 <dt><i>keywords</i></dt>
 <dd>Whether the keyword generation support should be enabled. This is a boolean value and the default is false. </dd>
 <p> If an article already contains a Keywords: header, no keyword generation is done and the original Keywords: header is kept untouched. </p>
-<p> In order to use this feature, the regex library should be available and INN configured with the <code>&#8211;enable-keywords</code> flag. Otherwise, no keywords will be generated, even though this boolean value is set to true. You also have to add the integration of the Keywords: header into the overview with <i>extraoverviewadvertised</i> or <i>extraoverviewhidden</i>.</p>
+<p> In order to use this feature, the regex library should be available and INN configured with the <code>--enable-keywords</code> flag. Otherwise, no keywords will be generated, even though this boolean value is set to true. You also have to add the integration of the Keywords: header into the overview with <i>extraoverviewadvertised</i> or <i>extraoverviewhidden</i>.</p>
 <dt><i>keyartlimit</i></dt>
-<dd>Articles larger than this value in bytes will not have keywords generated for them (since it would take too long to do so). The default value is <tt>100000</tt> (approximately 100&nbsp;<wbr>KB).</dd>
+<dd>Articles larger than this value in bytes will not have keywords generated for them (since it would take too long to do so). The default value is <tt>100000</tt> (approximately 100&nbsp;KB).</dd>
 <dt><i>keylimit</i></dt>
 <dd>Maximum number of bytes allocated for keyword data. If there are more keywords than will fit into this many bytes when separated by commas, the rest are discarded. The default value is <tt>512</tt>.</dd>
 <dt><i>keymaxwords</i></dt>
@@ -237,7 +235,7 @@ description: "inn.conf – Configuration data for InterNetNews programs"
 <dt><i>fromhost</i></dt>
 <dd>Contains a domain used to construct e-mail addresses. The address of the local news administrator will be given as &lt;user&gt;@<i>fromhost</i>, where &lt;user&gt; is the newsmaster user set at compile time (<tt>&quot;usenet&quot;</tt> by default). This setting will also be used by <i><a href="/docs/linux/man/8-mailpost/">mailpost</a></i>(8) to fully qualify addresses and by <i><a href="/docs/linux/man/1-inews/">inews</a></i>(1) to generate the Sender: header (and From: header if missing). The value of the FROMHOST environment variable, if set, overrides this setting. The default is the fully-qualified domain name of the local host.</dd>
 <dt><i>localmaxartsize</i></dt>
-<dd>The maximum article size (in bytes) for locally posted articles. Articles larger than this will be rejected. A value of <tt>0</tt> allows any size of article, but note that <code>nnrpd</code> and <code>innd</code> will crash if system memory is exceeded. See also <i>maxartsize</i>, which applies to all articles including those posted locally. The default value is <tt>1000000</tt> (approximately 1&nbsp;<wbr>MB).</dd>
+<dd>The maximum article size (in bytes) for locally posted articles. Articles larger than this will be rejected. A value of <tt>0</tt> allows any size of article, but note that <code>nnrpd</code> and <code>innd</code> will crash if system memory is exceeded. See also <i>maxartsize</i>, which applies to all articles including those posted locally. The default value is <tt>1000000</tt> (approximately 1&nbsp;MB).</dd>
 <dt><i>moderatormailer</i></dt>
 <dd>The address to which to send submissions for moderated groups. It is only used if the <i>moderators</i> file doesn&#8217;t exist, or if the moderated group to which an article is posted is not matched by any entry in that file, and takes the same form as an entry in the <i>moderators</i> file. In most cases, <tt>&quot;%s [at] moderators.isc.org&quot;</tt> is a good value for this parameter (<tt>%s</tt> is expanded into a form of the newsgroup name). See <i><a href="/docs/linux/man/5-moderators/">moderators</a></i>(5) for more details about the syntax. The default is unset. If this parameter isn&#8217;t set and an article is posted to a moderated group that does not have a matching entry in the <i>moderators</i> file, the posting will be rejected with an error.</dd>
 <dt><i>nnrpdauthsender</i></dt>
@@ -371,7 +369,7 @@ description: "inn.conf – Configuration data for InterNetNews programs"
 <dt><i>icdsynccount</i></dt>
 <dd>How many article writes between updating the active and history files. The default value is <tt>10</tt>.</dd>
 <dt><i>keepmmappedthreshold</i></dt>
-<dd>When using buffindexed, retrieving overview data (that is, responding to OVER or running expireover) causes mmapping of all overview data blocks which include requested overview data for newsgroup. But for high volume newsgroups like control.cancel, this may cause too much mmapping at once leading to system resource problems. To avoid this, if the amount to be mmapped exceeds <i>keepmmappedthreshold</i> (in KB), buffindexed mmap&#8217;s just one overview block (8&nbsp;<wbr>KB). This parameter is specific to buffindexed overview storage method. The default value is <tt>1024</tt> (1&nbsp;<wbr>MB).</dd>
+<dd>When using buffindexed, retrieving overview data (that is, responding to OVER or running expireover) causes mmapping of all overview data blocks which include requested overview data for newsgroup. But for high volume newsgroups like control.cancel, this may cause too much mmapping at once leading to system resource problems. To avoid this, if the amount to be mmapped exceeds <i>keepmmappedthreshold</i> (in KB), buffindexed mmap&#8217;s just one overview block (8&nbsp;KB). This parameter is specific to buffindexed overview storage method. The default value is <tt>1024</tt> (1&nbsp;MB).</dd>
 <dt><i>maxcmdreadsize</i></dt>
 <dd>If set to anything other than <tt>0</tt>, maximum buffer size (in bytes) for reading NNTP command will have this value. It should not be large on systems which are slow to process and store articles, as that would lead to <i><a href="/docs/linux/man/8-innd/">innd</a></i>(8) spending a long time on each channel and keeping other channels waiting. The default value is BUFSIZ defined in stdio.h (<tt>1024</tt> in most environments, see <i><a href="/docs/linux/man/3-setbuf/">setbuf</a></i>(3)).</dd>
 <dt><i>maxforks</i></dt>

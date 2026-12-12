@@ -21,7 +21,7 @@ description: "gnutls_certificate_server_set_retrieve_function – API function"
 <h2>DESCRIPTION</h2>
 <p> This function sets a callback to be called in order to retrieve the certificate to be used in the handshake. You are advised to use <code>gnutls_certificate_set_retrieve_function2()</code> because it is much more efficient in the processing it requires from gnutls. </p>
 <p> The callback&#8217;s function prototype is: int (*callback)(gnutls_session_t, gnutls_retr_st* st); </p>
-<p>&nbsp;<wbr><i>st</i>&nbsp;<wbr>should contain the certificates and private keys. </p>
+<p>&nbsp;<i>st</i>&nbsp;should contain the certificates and private keys. </p>
 <p> If the callback function is provided then gnutls will call it, in the handshake, after the certificate request message has been received. </p>
 <p> The callback function should set the certificate list to be sent, and return 0 on success. The value (-1) indicates error and the handshake will be terminated.</p>
 <h2>REPORTING BUGS</h2>

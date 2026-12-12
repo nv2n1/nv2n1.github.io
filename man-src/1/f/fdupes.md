@@ -5,6 +5,7 @@ name: "fdupes"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fdupes/"
+description: "fdupes - finds duplicate files in a given set of directories"
 ---
 
 fdupes - finds duplicate files in a given set of directories 

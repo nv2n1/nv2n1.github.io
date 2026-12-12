@@ -4,6 +4,7 @@ name: "stdrangesviewcounted"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrangesviewcounted/"
+description: "std::ranges::view::counted - std::ranges::view::counted"
 ---
 
 std::ranges::view::counted - std::ranges::view::counted
@@ -17,12 +18,12 @@ A counted view presents a View of the elements of the counted range [i, n) for s
 A counted range [i, n) is the n elements starting with the element pointed to by i and up to but not including the element, if any, pointed to by the result of n applications of ++i. 
 If n == 0, the counted range is valid and empty. Otherwise, the counted range is only valid if n is positive, i is dereferenceable, and [++i, --n) is a valid counted range. 
 Formally, if E and F are expressions, and T is the type std::decay_t&lt;decltype((E))&gt;, then 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if T models Iterator and decltype((F)) models ConvertibleTo&lt;iter_difference_t&lt;T&gt;&gt;, if T
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if T models Iterator and decltype((F)) models ConvertibleTo&lt;iter_difference_t&lt;T&gt;&gt;, if T
     models RandomAccessIterator, view::counted(E, F) is expression - equivalent to ranges::subrange{E, E + static_cast&lt;std::iter_difference_t&lt;T&gt;&gt;(F)} otherwise view::counted(E, F) is expression - equivalent to ranges::subrange
     {
         std::counted_iterator{E, F}, std::default_sentinel
     } 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;otherwise, view::counted(E, F) is ill-formed. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;otherwise, view::counted(E, F) is ill-formed. 
 
 <h2>Example</h2>
 
@@ -38,12 +39,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;1 2 3
+&nbsp;&nbsp;1 2 3
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;combines an iterator-sentinel pair into a View 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;combines an iterator-sentinel pair into a View 
 subrange <i>(class template)</i> 
 counted_iterator iterator adaptor that tracks the distance to the end of the range 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 (C++20) 

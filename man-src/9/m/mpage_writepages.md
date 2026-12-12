@@ -13,8 +13,7 @@ description: "mpage_writepages – walk the list of dirty pages of the given add
 <h2>Arguments</h2>
 <p><i>mapping</i></p>
 <dl>
-<dd>
-</dd><dd>address space structure to write</dd></dl>
+<dd>address space structure to write</dd></dl>
 <p> <i>wbc</i></p>
 <dl>
 <dd>subtract the number of written pages from *<i>wbc</i>-&gt;nr_to_write</dd></dl>

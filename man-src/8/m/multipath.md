@@ -9,7 +9,7 @@ description: "multipath – Device mapper target autoconfig"
 
 <p>multipath &#8211; Device mapper target autoconfig</p>
 <h2>Synopsis</h2>
-<p><code>multipath</code> [<code>-v&nbsp;<wbr></code><i>verbosity</i>] [<code>-b&nbsp;<wbr></code><i>bindings_file</i>] [<code>-d</code>] [<code>-h</code>|<code>-l</code>|<code>-ll</code>|<code>-f</code>|<code>-t</code>|<code>-F</code>|<code>-B</code>|<code>-c</code>|<code>-q</code>|<code>-r</code>|<code>-r</code>|<code>-a</code>|<code>-A</code>|<code>-w</code>|<code>]</code> [<code>-p&nbsp;<wbr></code><code>failover</code>|<code>multibus</code>|<code>group_by_serial</code>|<code>group_by_prio</code>|<code>group_by_node_name</code>] [<code>device</code>]</p>
+<p><code>multipath</code> [<code>-v&nbsp;</code><i>verbosity</i>] [<code>-b&nbsp;</code><i>bindings_file</i>] [<code>-d</code>] [<code>-h</code>|<code>-l</code>|<code>-ll</code>|<code>-f</code>|<code>-t</code>|<code>-F</code>|<code>-B</code>|<code>-c</code>|<code>-q</code>|<code>-r</code>|<code>-r</code>|<code>-a</code>|<code>-A</code>|<code>-w</code>|<code>]</code> [<code>-p&nbsp;</code><code>failover</code>|<code>multibus</code>|<code>group_by_serial</code>|<code>group_by_prio</code>|<code>group_by_node_name</code>] [<code>device</code>]</p>
 <h2>Description</h2>
 <p><code>multipath</code> is used to detect multiple paths to devices for fail-over or performance reasons and coalesces them</p>
 <h2>Options</h2>
@@ -17,8 +17,7 @@ description: "multipath – Device mapper target autoconfig"
 <dt><code>-v level</code></dt>
 <dd>verbosity, print all paths and multipaths</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0</code></dt>
 <dd>no output</dd>
 <dt><code>1</code></dt>
@@ -65,8 +64,7 @@ description: "multipath – Device mapper target autoconfig"
 <dt><code>-p</code><i> policy</i></dt>
 <dd>force new maps to use the specified policy:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>failover</code></dt>
 <dd>1 path per priority group</dd>
 <dt><code>multibus</code></dt>
@@ -77,7 +75,7 @@ description: "multipath – Device mapper target autoconfig"
 <dd>1 priority group per priority value. Priorities are determined by callout programs specified as a global, per-controller or per-multipath option in the configuration file</dd>
 <dt><code>group_by_node_name</code></dt>
 <dd>1 priority group per target node name. Target node names are fetched in /sys/class/fc_transport/target*/node_name.</dd>
-<dt></dt></dl>
+</dl>
 </dl>
 <dd>Existing maps are not modified.</dd>
 <dt><code>device</code></dt>

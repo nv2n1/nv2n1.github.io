@@ -5,6 +5,7 @@ name: "evp_aes_256_cfb8"
 section: "3"
 letter: "e"
 url: "/docs/linux/man/3-evp_aes_256_cfb8/"
+description: "EVP generic crypto functions – Functions const EVP_CIPHER * EVP_wincrypt_des_ede3_cbc (void) const EVP_CIPHER * EVP_hcrypto_aes_128_cbc (void) const..."
 ---
 
 <p> EVP generic crypto functions &#8211; </p>
@@ -171,7 +172,7 @@ url: "/docs/linux/man/3-evp_aes_256_cfb8/"
  int <code>EVP_BytesToKey</code> (const EVP_CIPHER *type, const EVP_MD *md, const void *salt, const void *data, size_t datalen, unsigned int count, void *keydata, void *ivdata) <br/>
   </p>
 <h2>Detailed Description</h2>
-<p> See the <code>EVP &#8211; generic crypto interface</code> for description and examples.  </p>
+<p> See the <code>EVP -- generic crypto interface</code> for description and examples.  </p>
 <h2>Function Documentation</h2>
 <h3>const EVP_CIPHER* EVP_aes_128_cbc (void)</h3>
 <p> The AES-128 cipher type </p>

@@ -13,8 +13,7 @@ description: "regulator_bulk_enable – enable multiple regulator consumers"
 <h2>Arguments</h2>
 <p><i>num_consumers</i></p>
 <dl>
-<dd>
-</dd><dd>Number of consumers</dd></dl>
+<dd>Number of consumers</dd></dl>
 <p> <i>consumers</i></p>
 <dl>
 <dd>Consumer data; clients are stored here. <i>return</i> 0 on success, an errno on failure</dd></dl>
@@ -26,7 +25,7 @@ description: "regulator_bulk_enable – enable multiple regulator consumers"
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

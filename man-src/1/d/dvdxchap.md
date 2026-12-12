@@ -14,9 +14,9 @@ description: "dvdxchap – Extract chapter information from DVDs"
 <h2>DESCRIPTION</h2>
 <p> This program extracts chapter information from a DVD and displays it in a form usable by <code><a href="/docs/linux/man/1-ogmmerge/">ogmmerge</a>(1)</code>.</p>
 <dl>
-<dt><code>-t</code>, <code>&#8211;title</code> <i>num</i></dt>
+<dt><code>-t</code>, <code>--title</code> <i>num</i></dt>
 <dd> Use title &#8216;<i>num</i>&#8216;. Default is 1.</dd>
-<dt><code>-c</code>, <code>&#8211;chapter</code> <i>start</i>[-<i>end</i>]</dt>
+<dt><code>-c</code>, <code>--chapter</code> <i>start</i>[-<i>end</i>]</dt>
 <dd> Only output the given range of chapters and adjust all timecodes so that they start at 0. The default is to output all chapters.</dd>
 <dt><code>-v</code></dt>
 <dd> Increase verbosity</dd>

@@ -4,6 +4,7 @@ name: "ncl_mapstr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapstr/"
+description: "MAPSTR - Sets the values of certain EZMAP parameters of type REAL. MPSETR is an alternate name for the routine MAPSTR."
 ---
 
 MAPSTR - Sets the values of certain EZMAP parameters of type REAL. <pre><code>MPSETR is an alternate name for the routine MAPSTR.</code></pre>

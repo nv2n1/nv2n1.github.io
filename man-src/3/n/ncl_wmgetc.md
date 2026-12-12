@@ -4,6 +4,7 @@ name: "ncl_wmgetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_wmgetc/"
+description: "WMGETC - Retrieves the current character value of an internal parameter of type character."
 ---
 
 WMGETC - Retrieves the current character value of an internal parameter of type character.

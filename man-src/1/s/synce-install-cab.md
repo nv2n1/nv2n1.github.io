@@ -17,30 +17,21 @@ description: "synce-install-cab – install .cab file"
 <dl>
 <dt>-d <i>LEVEL</i></dt>
 <dd> Set debug log level:</dd>
-<dt>
-</dt><dd> 0 &#8211; No logging (default)</dd>
-<dt>
-</dt><dd> 1 &#8211; Errors only</dd>
-<dt>
-</dt><dd> 2 &#8211; Errors and warnings</dd>
-<dt>
-</dt><dd> 3 &#8211; Everything </dd>
+<dd> 0 &#8211; No logging (default)</dd>
+<dd> 1 &#8211; Errors only</dd>
+<dd> 2 &#8211; Errors and warnings</dd>
+<dd> 3 &#8211; Everything </dd>
 <dt>-p <i>PATH</i></dt>
 <dd> Path to device </dd>
 <dt>-h</dt>
 <dd> Display help message. </dd>
 <dt>-o <i>WCE_OPT</i></dt>
 <dd> Flags to pass to <i>wceload.exe</i> on the remote device. Useful flags include:</dd>
-<dt>
-</dt><dd> /noui &#8211; Install silently</dd>
-<dt>
-</dt><dd> /delete 1 &#8211; Don&#8217;t delete CAB file after installation</dd>
-<dt>
-</dt><dd> /nouninstall &#8211; Don&#8217;t create an uninstall file</dd>
-<dt>
-</dt><dd> /askdest &#8211; Ask where to install</dd>
-<dt>
-</dt><dd> /noaskdest &#8211; Get install information from registry </dd>
+<dd> /noui &#8211; Install silently</dd>
+<dd> /delete 1 &#8211; Don&#8217;t delete CAB file after installation</dd>
+<dd> /nouninstall &#8211; Don&#8217;t create an uninstall file</dd>
+<dd> /askdest &#8211; Ask where to install</dd>
+<dd> /noaskdest &#8211; Get install information from registry </dd>
 <dt>-n</dt>
 <dd> Don&#8217;t run wceload (just copy CAB files) </dd>
 <dt><i>FILENAME</i></dt>

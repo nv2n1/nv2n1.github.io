@@ -4,6 +4,7 @@ name: "devm_snd_dmaengine_pcm_register"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-devm_snd_dmaengine_pcm_register/"
+description: "devm_snd_dmaengine_pcm_register - resource managed dmaengine PCM registration"
 ---
 
 devm_snd_dmaengine_pcm_register - resource managed dmaengine PCM registration
@@ -15,7 +16,7 @@ devm_snd_dmaengine_pcm_register - resource managed dmaengine PCM registration
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>The parent device for the PCM device</dd></dl>
+<dl><dd>The parent device for the PCM device</dd></dl>
  
 
  <i>config</i>

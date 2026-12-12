@@ -18,8 +18,7 @@ description: "claev2.f –"
 <p> <code>CLAEV2</code> computes the eigenvalues and eigenvectors of a 2-by-2 symmetric/Hermitian matrix. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  CLAEV2 computes the eigendecomposition of a 2-by-2 Hermitian matrix
     [  A         B  ]
@@ -30,11 +29,10 @@ description: "claev2.f –"
  [ CS1  CONJG(SN1) ] [    A     B ] [ CS1 -CONJG(SN1) ] = [ RT1  0  ]
  [-SN1     CS1     ] [ CONJG(B) C ] [ SN1     CS1     ]   [  0  RT2 ].
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>A</i> </dd>
+<dd> <i>A</i> </dd>
 <pre>
           A is COMPLEX
          The (1,1) element of the 2-by-2 matrix.
@@ -69,22 +67,19 @@ description: "claev2.f –"
           SN1 is COMPLEX
          The vector (CS1, SN1) is a unit right eigenvector for RT1.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   RT1 is accurate to a few ulps barring over/underflow.
   RT2 may be inaccurate if there is massive cancellation in the
@@ -96,7 +91,7 @@ description: "claev2.f –"
   Underflow is harmless if the input data is 0 or exceeds
      underflow_threshold / macheps.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 122 of file claev2.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

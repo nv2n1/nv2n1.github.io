@@ -46,9 +46,9 @@ description: "dpkg-gencontrol – generate Debian control files"
 <dd> Scan <i>package-build-dir</i> instead of <code>debian/tmp</code>. This value is used to find the default value of the <code>Installed-Size</code> substitution variable and control file field, and for the default location of the output file.</dd>
 <dt><code>-O</code>[<i>filename</i>]</dt>
 <dd> Print the control file to standard output (or <i>filename</i> if specified, since dpkg 1.17.2), rather than to <code>debian/tmp/DEBIAN/control</code> (or <i>package-build-dir</i><code>/DEBIAN/control</code> if <code>-P</code> was used).</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Show the usage message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version and exit.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>

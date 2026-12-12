@@ -4,6 +4,7 @@ name: "ncl_tdlbls"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdlbls/"
+description: "TDLBLS - Draw labels on selected sides of a projected box. This routine calls TDPARA and will therefore change the definition of the reference..."
 ---
 
 TDLBLS - Draw labels on selected sides of a projected box. This routine calls TDPARA and will therefore change the definition of the reference parallelogram; it also changes the value of the internal parameter 'CS2'.

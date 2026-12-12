@@ -4,6 +4,7 @@ name: "pmix_constants"
 section: "7"
 letter: "p"
 url: "/docs/linux/man/7-pmix_constants/"
+description: "PMIx Constants"
 ---
 
 PMIx Constants

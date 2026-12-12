@@ -10,35 +10,35 @@ description: "tcpick – tcp stream sniffer and connection tracker"
 <p>tcpick &#8211; tcp stream sniffer and connection tracker</p>
 <h2>Synopsis</h2>
 <p><code>tcpick </code> [<code> -a </code>] [<code> -n </code>] [<code> -C </code>] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [<code> -e </code><i>count</i> ] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [<code> -i </code><i>interface </i>|<code> -r </code><i> file </i>] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [<code> -X </code><i>timeout</i> ] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [<code> -D </code> ] [<code> -F1 </code>|<code> -F2 </code>] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [<code> -yH </code>|<code> -yP </code>|<code> -yR </code>|<code> -yU </code>|<code> -yx </code>|<code> -yX </code>] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [<code> -bH </code>|<code> -bP </code>|<code> -bR </code>|<code> -bU </code>|<code> -bx </code>|<code> -bX </code>] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [<code> -wH[ub] </code>|<code> -wP[ub] </code>|<code> -wR[ub] </code>|<code> -wU[ub] </code>] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [<code> -v </code> [<i> verbosity </i>]] [<code> -S </code>] [<code> -h </code>] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [<code> &#8211;separator </code>] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [<code> -T </code>|<code> -Tf </code> [<i> number </i>]] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [<code> -E </code>|<code> -Ef </code> [<i> number </i>]] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [<code> -Pc </code> | <code> -Ps </code>] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [<i> &quot;filter&quot; </i>] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [<code> &#8211;help </code>] [<code> &#8211;version </code>] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code> -e </code><i>count</i> ] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code> -i </code><i>interface </i>|<code> -r </code><i> file </i>] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code> -X </code><i>timeout</i> ] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code> -D </code> ] [<code> -F1 </code>|<code> -F2 </code>] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code> -yH </code>|<code> -yP </code>|<code> -yR </code>|<code> -yU </code>|<code> -yx </code>|<code> -yX </code>] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code> -bH </code>|<code> -bP </code>|<code> -bR </code>|<code> -bU </code>|<code> -bx </code>|<code> -bX </code>] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code> -wH[ub] </code>|<code> -wP[ub] </code>|<code> -wR[ub] </code>|<code> -wU[ub] </code>] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code> -v </code> [<i> verbosity </i>]] [<code> -S </code>] [<code> -h </code>] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code> --separator </code>] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code> -T </code>|<code> -Tf </code> [<i> number </i>]] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code> -E </code>|<code> -Ef </code> [<i> number </i>]] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code> -Pc </code> | <code> -Ps </code>] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<i> &quot;filter&quot; </i>] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [<code> --help </code>] [<code> --version </code>] </p>
 <h2>Description</h2>
 <p><code>tcpick</code> is a textmode sniffer libpcap-based that can track tcp streams and saves the data captured in different files, each for every connection, or displays them in the terminal in different formats (hexdump, printable charachters, raw&#8230;) Useful for picking files in a passive way. It is useful to keep track of what users of a network are doing, and is usable with textmode tools like grep, sed, awk. Happy data hunting :-) </p>
 <h2>Base Options</h2>
 <dl>
-<dt><code>-i &#8211;interface </code><i>interface</i></dt>
+<dt><code>-i --interface </code><i>interface</i></dt>
 <dd>listen on selected interface, (i.e. <i>ppp0</i> or <i>eth0</i>). If option <code>-i</code> is omitted, tcpick is able to select the first open interface (usually a ethernet card).</dd>
-<dt><code>-r &#8211;readfile</code></dt>
+<dt><code>-r --readfile</code></dt>
 <dd>reads raw packets from a file written with <code>tcpdump -w</code> instead of using a network device.</dd>
 <dt><code> &quot;filter&quot; </code></dt>
 <dd>This is the filter for the capturer engine. You can set it in the same way of setting the <code>tcpdump(1)</code> filter. Read tcpdump(1) manpage for other explanations.</dd>
 <dt><code>-a</code></dt>
 <dd>Displays host names instead of ip addresses. Warning: for every new ip grabbed a dns query will be generated! Use it carefully on high-traffic network devices!</dd>
-<dt><code>-C &#8211;colors</code></dt>
+<dt><code>-C --colors</code></dt>
 <dd>Uses terminal colors: very nice! It should help you to read the output of tcpick</dd>
-<dt><code>-D </code><i>number</i> <code>&#8211;dirs</code> <i>number</i></dt>
+<dt><code>-D </code><i>number</i> <code>--dirs</code> <i>number</i></dt>
 <dd>Create directories to store sniffed sessions. When a directory contains <i>number</i> sessions, a new one will be created.</dd>
 <dt><code>-e </code><i>count</i></dt>
 <dd>Exits when <i>count</i> packets have been sniffed</dd>
@@ -46,20 +46,20 @@ description: "tcpick – tcp stream sniffer and connection tracker"
 <dd>Exit when <i>number</i> sniffed connections are detected as &quot;CLOSED&quot;</dd>
 <dt><code>-Ef </code><i>number</i></dt>
 <dd>Exit when <code>the first</code> <i>number</i> connections are detected as &quot;CLOSED&quot;</dd>
-<dt><code>-F1 -F2 &#8211;filenaming 1|2</code></dt>
+<dt><code>-F1 -F2 --filenaming 1|2</code></dt>
 <dd>Choose the filenaming system.<br/>
  <code> -F1 </code>: tcpick_<code>clientip</code>_<code>serverip</code>.<code>side</code>.dat<br/>
  (side means <code>clnt</code>, <code>serv</code> or <code>both</code>)<br/>
  <code> -F2 </code>: tcpick_<code>connectionnumber</code>_<code>clientip</code>_<code>serverip</code>.<code>side</code>.dat</dd>
 <dt><code>-h</code></dt>
 <dd>Shows source and destination ip and port; shows tcp flags as letters.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Displays a short help summary</dd>
 <dt><code>-p</code></dt>
 <dd><i>Don&#8217;t</i> put the network interface in promiscuous mode. Note that the interface might be in promiscuous mode for some other reason.</dd>
 <dt><code>-S</code></dt>
 <dd>Suppresses the &quot;status of the connection&quot; banner.</dd>
-<dt><code>&#8211;separator</code></dt>
+<dt><code>--separator</code></dt>
 <dd>Add a separator for the payloads displayed.</dd>
 <dt><code>-t</code></dt>
 <dd>Adds timestamp in <code>hour:minutes:seconds:microseconds</code> format</dd>
@@ -73,7 +73,7 @@ description: "tcpick – tcp stream sniffer and connection tracker"
 <dd>Quite unuseful, yet. Set verbosity level. Actually there are not really many extra messages to display, this means it is enabled by default (<code>-v1</code>). Set verbosity level to <code>0</code> to suppress extra messages (<code>-v0</code>) except error messages. Set verbosity level to <code>5</code> to display debug messages (<code>-v5</code>). There are not other verbosity levels.</dd>
 <dt><code>-X </code><i>timeout</i></dt>
 <dd>Connections are considered <code>EXPIRED</code> when there is no traffic for at least <i>timeout</i> seconds. Default is 600.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Displays the tcpick version </dd>
 </dl>
 <h2>Display The Data In The Tcp Packets</h2>
@@ -102,7 +102,7 @@ description: "tcpick – tcp stream sniffer and connection tracker"
 <p> <code>[client|server] offset before:offset after (lenght of rebuilded segment)</code> </p>
 <p> to distinguish between client and server data.<br/>
  The flow is rebuilded, reordered and the duplicates are dropped. In that way it is possible to sniff entire files transmitted via ftp without data corruption (you can see this with md5sum). If no argument is given to <code>-w</code> the data will be written like <code>-wR</code> You can decide to write only client or server data by setting the flag<br/>
-&nbsp;<wbr><code>C</code>&nbsp;<wbr>(output only client data)&nbsp;<wbr>and&nbsp;<wbr><code>S</code>&nbsp;<wbr>(output only server data) to the <code>-w</code> set. </p>
+&nbsp;<code>C</code>&nbsp;(output only client data)&nbsp;and&nbsp;<code>S</code>&nbsp;(output only server data) to the <code>-w</code> set. </p>
 <dl>
 <dt><code>-wR</code></dt>
 <dd>This is the preferred option: data will be written without any changes. Useful for sniffing binary or compressed files.<br/>
@@ -133,9 +133,9 @@ description: "tcpick – tcp stream sniffer and connection tracker"
 <dd>(<code>-bxC</code> only the client, <code>-bxS</code> only the server)</dd>
 <dt><code> -bU </code> hexdump + ascii</dt>
 <dd>(<code>-bXC</code> only the client, <code>-bXS</code> only the server)</dd>
-<dt><code> -PC &#8211;pipe client </code></dt>
+<dt><code> -PC --pipe client </code></dt>
 <dd>This is an alias for <code>-bRC -S -v0 -Tf1 -Ef1</code>. With this option you are able to track only the first connection (<code>-T1</code>) matched by tcpick and data are displayed as raw. Only data from the client are put on stdout. All messages and banners are suppressed, except error messages (<code>-S -v0</code>), so this option is particulary useful to download an entire fully rebuilded and acknowledged connection.</dd>
-<dt><code> -PS &#8211;pipe server </code></dt>
+<dt><code> -PS --pipe server </code></dt>
 <dd>This is an alias for <code>-bRS -S -v0 -Tf1 -Ef1</code>. </dd>
 </dl>
 <h2>Examples</h2>
@@ -151,8 +151,8 @@ description: "tcpick – tcp stream sniffer and connection tracker"
 <dt>log http data in unique files (client and server mixed together):</dt>
 <dd><code> # tcpick -i eth0 &quot;port 80&quot; -wRub</code></dd>
 <dt>redirect the first connection to a software:</dt>
-<dd><code> # tcpick -i eth0 &#8211;pipe client &quot;port 80&quot; | gzip &gt; http_response.gz</code><br/>
- <code> # tcpick -i eth0 &#8211;pipe server &quot;port 25&quot; | nc foobar.net 25</code> </dd>
+<dd><code> # tcpick -i eth0 --pipe client &quot;port 80&quot; | gzip &gt; http_response.gz</code><br/>
+ <code> # tcpick -i eth0 --pipe server &quot;port 25&quot; | nc foobar.net 25</code> </dd>
 <h2>Mailing-List</h2>
 <p>Address: <i>&lt;tcpick-project[a]lists.sourceforge.net&gt;</i><br/>
  Archive: <i><a rel="nofollow" href="http://sourceforge.net/mailarchive/forum.php?forum=tcpick-project">http://sourceforge.net/mailarchive/forum.php?forum=tcpick-project</a></i><br/>

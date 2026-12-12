@@ -30,7 +30,7 @@ description: "hciattach – attach serial devices via UART HCI to BlueZ stack"
 <dd> List all available configurations.</dd>
 <dt><code>-r</code></dt>
 <dd> Set the HCI device into raw mode. The kernel and bluetooth daemon will ignore it.</dd>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd> Show help options</dd></dl>
 <h2>ARGUMENTS</h2>
 <dl>

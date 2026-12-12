@@ -136,13 +136,11 @@ description: "BrlAPI's protocol –"
 <p> The syntax is the same as read()&#8217;s. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> packet&#8217;s size, -2 if EOF occurred, -1 on error or signal interruption.</dd></dl>
+<dd> packet&#8217;s size, -2 if EOF occurred, -1 on error or signal interruption.</dd></dl>
 <p> If the packet is larger than the supplied buffer, the buffer will be filled with the beginning of the packet, the rest of the packet being discarded. This follows the semantics of the recv system call when the MSG_TRUNC option is given. </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>brlapi_writePacket()</code></dd></dl>
+<dd> <code>brlapi_writePacket()</code></dd></dl>
 <h3>ssize_t brlapi_readPacketContent (<code>brlapi_fileDescriptor</code>fd, size_tpacketSize, void *buf, size_tbufSize)</h3>
 <p> Read the content of a packet from <i>BrlAPI</i> server </p>
 <p> This function is for internal use, but one might use it if one really knows what one is doing&#8230; </p>
@@ -150,25 +148,21 @@ description: "BrlAPI's protocol –"
 <p> <i>bufSize</i> is the size of <i>buf</i> </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> packetSize, -2 if EOF occurred, -1 on error.</dd></dl>
+<dd> packetSize, -2 if EOF occurred, -1 on error.</dd></dl>
 <p> If the packet is larger than the supplied buffer, the buffer will be filled with the beginning of the packet, the rest of the packet being discarded. This follows the semantics of the recv system call when the MSG_TRUNC option is given. </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>brlapi_writePacket()</code> <code>brlapi_readPacketHeader()</code> <code>brlapi_readPacket()</code></dd></dl>
+<dd> <code>brlapi_writePacket()</code> <code>brlapi_readPacketHeader()</code> <code>brlapi_readPacket()</code></dd></dl>
 <h3>ssize_t brlapi_readPacketHeader (<code>brlapi_fileDescriptor</code>fd, <code>brlapi_packetType_t</code> *packetType)</h3>
 <p> Read the header (type+size) of a packet from <i>BrlAPI</i> server </p>
 <p> This function is for internal use, but one might use it if one really knows what one is doing&#8230; </p>
 <p> <i>type</i> is where the function will store the packet type; it should always be one of the above defined BRLPACKET_* (or else something very nasty must have happened :/). </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> packet&#8217;s size, -2 if EOF occurred, -1 on error or signal interruption.</dd></dl>
+<dd> packet&#8217;s size, -2 if EOF occurred, -1 on error or signal interruption.</dd></dl>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>brlapi_writePacket()</code> <code>brlapi_readPacketContent</code> <code>brlapi_readPacket</code></dd></dl>
+<dd> <code>brlapi_writePacket()</code> <code>brlapi_readPacketContent</code> <code>brlapi_readPacket</code></dd></dl>
 <h3>ssize_t brlapi_writePacket (<code>brlapi_fileDescriptor</code>fd, <code>brlapi_packetType_t</code>type, const void *buf, size_tsize)</h3>
 <p> Send a packet to <i>BrlAPI</i> server </p>
 <p> This function is for internal use, but one might use it if one really knows what one is doing&#8230; </p>
@@ -176,12 +170,10 @@ description: "BrlAPI's protocol –"
 <p> The syntax is the same as write()&#8217;s. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> 0 on success, -1 on failure.</dd></dl>
+<dd> 0 on success, -1 on failure.</dd></dl>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>brlapi_readPacketHeader()</code> <code>brlapi_readPacketContent()</code> <code>brlapi_readPacket()</code></dd></dl>
+<dd> <code>brlapi_readPacketHeader()</code> <code>brlapi_readPacketContent()</code> <code>brlapi_readPacket()</code></dd></dl>
 <h2>Variable Documentation</h2>
 <h3>pthread_mutex_t brlapi_fd_mutex</h3>
 <p> Mutex for protecting concurrent fd access </p>

@@ -12,7 +12,7 @@ description: "sisusb – SiS USB video driver"
 <pre><code>Section &#34;Device&#34;</code>
 <code> Identifier &#34;</code><i>devname</i><code>&#34;</code>
 <code> Driver &#34;sisusb&#34;</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>sisusb</code> is an Xorg driver for SiS (Silicon Integrated Systems) video chips that are connected via a Net2280-based USB dongle. The driver is not accelerated, but provides support for colordepths of 8, 16 and 24 bpp as well as Render and other extensions.</p>

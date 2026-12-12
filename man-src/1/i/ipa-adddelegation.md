@@ -17,15 +17,15 @@ description: "ipa-adddelegation – Add a delegation"
 <p> For example, a secretary group may be granted write access to modify the phone attribute of all users in a manager&#8217;s group.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a</code>, <code>&#8211;attributes</code>=<i>ATTRIBUTES</i></dt>
+<dt><code>-a</code>, <code>--attributes</code>=<i>ATTRIBUTES</i></dt>
 <dd> A comma-separated list of the SM]attributes that may be written by the source group.</dd>
 <dt><code>-l</code></dt>
 <dd> Provide a list of common attribute names. This is not an exhaustive list.</dd>
-<dt><code>-s</code>, <code>&#8211;source</code>=<i>SOURCE</i></dt>
+<dt><code>-s</code>, <code>--source</code>=<i>SOURCE</i></dt>
 <dd> The name of the group that is being granted write permission.</dd>
-<dt><code>-t</code>, <code>&#8211;target</code>=<i>TARGET</i></dt>
+<dt><code>-t</code>, <code>--target</code>=<i>TARGET</i></dt>
 <dd> The name of the group that will be written to.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Display the XML-RPC request and response for more verbose debugging output</dd></dl>
 <p> All arguments except -v/&#8211;verbose are mandatory.</p>
 <h2>EXAMPLES</h2>

@@ -22,13 +22,12 @@ description: "nfsiostat – Emulate iostat for NFS mount points using /proc/self
 <dt>&lt;mount_point&gt;</dt>
 <dd>If one or more <i>&lt;mount point&gt; </i> names are specified, statistics for only these mount points will be displayed. Otherwise, all NFS mount points on the client are listed.</dd>
 <dt>The meaning of each column of <code>nfsiostat</code>&#8216;s output is the following:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>&#8211; <code>op/s</code></dd>
 <dl>
 <dd>This is the number of operations per second.</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 </dl>
 <dl>
@@ -65,24 +64,24 @@ description: "nfsiostat – Emulate iostat for NFS mount points using /proc/self
 <dd>
 <h2>Options</h2>
 </dd><dl>
-<dt><code>-a or &#8211;attr</code></dt>
+<dt><code>-a or --attr</code></dt>
 <dd>displays statistics related to the attribute cache</dd>
-<dt><code>-d or &#8211;dir </code></dt>
+<dt><code>-d or --dir </code></dt>
 <dd>displays statistics related to directory operations</dd>
-<dt><code>-h or &#8211;help </code></dt>
+<dt><code>-h or --help </code></dt>
 <dd>shows help message and exit</dd>
-<dt><code>-l LIST or &#8211;list=LIST </code></dt>
+<dt><code>-l LIST or --list=LIST </code></dt>
 <dd>only print stats for first LIST mount points</dd>
-<dt><code>-p or &#8211;page</code></dt>
+<dt><code>-p or --page</code></dt>
 <dd>displays statistics related to the page cache</dd>
-<dt><code>-s or &#8211;sort</code></dt>
+<dt><code>-s or --sort</code></dt>
 <dd>Sort NFS mount points by ops/second</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>show program&#8217;s version number and exit</dd></dl>
 <h2>Files</h2>
 <dl>
 <dt><code>/proc/self/mountstats</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code>iostat</code>(8), <code><a href="/docs/linux/man/8-mountstats/">mountstats</a></code>(8), <code><a href="/docs/linux/man/8-nfsstat/">nfsstat</a>(8)</code></p>
 <h2>Author</h2>

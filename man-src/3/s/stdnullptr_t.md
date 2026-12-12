@@ -4,6 +4,7 @@ name: "stdnullptr_t"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnullptr_t/"
+description: "std::nullptr_t - std::nullptr_t"
 ---
 
 std::nullptr_t - std::nullptr_t
@@ -46,15 +47,15 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Pointer to integer overload 
-&nbsp;<wbr>&nbsp;Pointer to double overload 
-&nbsp;<wbr>&nbsp;null pointer overload
+&nbsp;&nbsp;Pointer to integer overload 
+&nbsp;&nbsp;Pointer to double overload 
+&nbsp;&nbsp;null pointer overload
 
 <h2>See also</h2>
 
 nullptr the pointer literal which specifies a null pointer value <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;implementation-defined null pointer constant 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;implementation-defined null pointer constant 
 NULL (macro constant) 
 is_null_pointer checks if a type is std::nullptr_t 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++14)</i> 

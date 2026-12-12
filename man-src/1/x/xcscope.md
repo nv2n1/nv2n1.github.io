@@ -12,12 +12,12 @@ description: "xcscope.el – xemacs cscope lisp support package"
 <h2>DESCRIPTION</h2>
 <p> xcscope is a lisp package for use in integrating cscope functionality into xemacs</p>
 <h2>INSTALLATION</h2>
-<p>&nbsp;<wbr>Installation steps: </p>
-<p>&nbsp;<wbr>0.&nbsp;<wbr>(It is, of course, assumed that cscope is already properly<br/>
-&nbsp;<wbr>installed on the current system.)<br/>
-&nbsp;<wbr>1. Ensure that the location of cscope-indexer is located in your path </p>
-<p>&nbsp;<wbr>2. Ensure that the location of xcscope.el is in the xemacs module load path </p>
-<p>&nbsp;<wbr>3. Edit your&nbsp;<wbr>~/.emacs file to add the line: <code>(require</code><i>&#8216;xcscope)</i> </p>
+<p>&nbsp;Installation steps: </p>
+<p>&nbsp;0.&nbsp;(It is, of course, assumed that cscope is already properly<br/>
+&nbsp;installed on the current system.)<br/>
+&nbsp;1. Ensure that the location of cscope-indexer is located in your path </p>
+<p>&nbsp;2. Ensure that the location of xcscope.el is in the xemacs module load path </p>
+<p>&nbsp;3. Edit your&nbsp;~/.emacs file to add the line: <code>(require</code><i>&#8216;xcscope)</i> </p>
 <p> 5. If you intend to use xcscope.el often you can optionally edit your ~/.emacs file to add keybindings that reduce the number of keystrokes required. For example, the following will add &quot;C-f#&quot; keybindings, which are easier to type than the usual &quot;C-c s&quot; prefixed keybindings. Note that specifying &quot;global-map&quot; instead of &quot;cscope:map&quot; makes the keybindings available in all buffers: </p>
 <pre><code>
         (define-key global-map [(ctrl f3)]  'cscope-set-initial-directory)
@@ -34,14 +34,14 @@ description: "xcscope.el – xemacs cscope lisp support package"
         (define-key global-map [(meta f9)]  'cscope-display-buffer)
         (define-key global-map [(meta f10)] 'cscope-display-buffer-toggle)
 </code></pre>
-<p>&nbsp;<wbr>6. Restart&nbsp;<wbr>(X)Emacs.&nbsp;<wbr>&nbsp;<wbr>That&#8217;s it. </p>
+<p>&nbsp;6. Restart&nbsp;(X)Emacs.&nbsp;&nbsp;That&#8217;s it. </p>
 <h2>USING THIS MODULE</h2>
 <h3>* Basic usage:</h3>
-<p>&nbsp;<wbr>If all of your C/C++/lex/yacc source files are in the same<br/>
-&nbsp;<wbr>directory, you can just start using this module.&nbsp;<wbr>&nbsp;<wbr>If your files are<br/>
-&nbsp;<wbr>spread out over multiple directories, see&nbsp;<wbr>&quot;Advanced usage&quot;, below. </p>
-<p>&nbsp;<wbr>Just edit a source file, and use the pull-down or pop-up&nbsp;<wbr>(button 3)<br/>
-&nbsp;<wbr>menus to select one of: </p>
+<p>&nbsp;If all of your C/C++/lex/yacc source files are in the same<br/>
+&nbsp;directory, you can just start using this module.&nbsp;&nbsp;If your files are<br/>
+&nbsp;spread out over multiple directories, see&nbsp;&quot;Advanced usage&quot;, below. </p>
+<p>&nbsp;Just edit a source file, and use the pull-down or pop-up&nbsp;(button 3)<br/>
+&nbsp;menus to select one of: </p>
 <pre>
         Find symbol
         Find global definition
@@ -70,36 +70,24 @@ description: "xcscope.el – xemacs cscope lisp support package"
 <p> <code>C-c s s Find symbol.</code></p>
 <dl>
 <dt><code>C-c s d Find global definition.</code></dt>
-<dd>
-</dd><dt><code>C-c s g Find global definition (alternate binding).</code></dt>
-<dd>
-</dd><dt><code>C-c s G Find global definition without prompting.</code></dt>
-<dd>
-</dd><dt><code>C-c s c Find functions calling a function.</code></dt>
-<dd>
-</dd><dt><code>C-c s C Find called functions (list functions called</code></dt>
+<dt><code>C-c s g Find global definition (alternate binding).</code></dt>
+<dt><code>C-c s G Find global definition without prompting.</code></dt>
+<dt><code>C-c s c Find functions calling a function.</code></dt>
+<dt><code>C-c s C Find called functions (list functions called</code></dt>
 <dd> <code> from a function).</code></dd>
 <dt><code>C-c s t Find text string.</code></dt>
-<dd>
-</dd><dt><code>C-c s e Find egrep pattern.</code></dt>
-<dd>
-</dd><dt><code>C-c s f Find a file.</code></dt>
-<dd>
-</dd><dt><code>C-c s i Find files #including a file.</code></dt>
+<dt><code>C-c s e Find egrep pattern.</code></dt>
+<dt><code>C-c s f Find a file.</code></dt>
+<dt><code>C-c s i Find files #including a file.</code></dt>
 <dd>
 <p> These pertain to navigation through the search results: </p>
 <p> <code>C-c s b Display *cscope* buffer.</code></p>
 </dd><dt><code>C-c s B Auto display *cscope* buffer toggle.</code></dt>
-<dd>
-</dd><dt><code>C-c s n Next symbol.</code></dt>
-<dd>
-</dd><dt><code>C-c s N Next file.</code></dt>
-<dd>
-</dd><dt><code>C-c s p Previous symbol.</code></dt>
-<dd>
-</dd><dt><code>C-c s P Previous file.</code></dt>
-<dd>
-</dd><dt><code>C-c s u Pop mark.</code></dt>
+<dt><code>C-c s n Next symbol.</code></dt>
+<dt><code>C-c s N Next file.</code></dt>
+<dt><code>C-c s p Previous symbol.</code></dt>
+<dt><code>C-c s P Previous file.</code></dt>
+<dt><code>C-c s u Pop mark.</code></dt>
 <dd>
 <p> These pertain to setting and unsetting the variable, `cscope-initial-directory&#8217;, (location searched for the cscope database directory): </p>
 <p> <code>C-c s a Set initial directory.</code></p>
@@ -107,18 +95,15 @@ description: "xcscope.el – xemacs cscope lisp support package"
 <dd>
 <p> These pertain to cscope database maintenance: <code>C-c s L Create list of files to index.</code></p>
 </dd><dt><code>C-c s I Create list and index.</code></dt>
-<dd>
-</dd><dt><code>C-c s E Edit list of files to index.</code></dt>
-<dd>
-</dd><dt><code>C-c s W Locate this buffer&#8217;s cscope directory</code></dt>
+<dt><code>C-c s E Edit list of files to index.</code></dt>
+<dt><code>C-c s W Locate this buffer&#8217;s cscope directory</code></dt>
 <dd> <code> (</code> &quot;W&quot; &#8211;&gt; &quot;where&quot; <code>).</code></dd>
 <dt><code>C-c s S Locate this buffer&#8217;s cscope directory.</code></dt>
 <dd> <code> (alternate binding: </code> &quot;S&quot; &#8211;&gt; &quot;show&quot; <code>).</code></dd>
 <dt><code>C-c s T Locate this buffer&#8217;s cscope directory.</code></dt>
 <dd> <code> (alternate binding: </code> &quot;T&quot; &#8211;&gt; &quot;tell&quot; <code>).</code></dd>
 <dt><code>C-c s D Dired this buffer&#8217;s directory.</code></dt>
-<dd>
-</dd></dl>
+</dl>
 <h3>* Advanced usage:</h3>
 <p> If the source files are spread out over multiple directories, you&#8217;ve got a few choices: </p>
 <p> [ NOTE: you will need to have the script, &quot;cscope-indexer&quot;, properly installed in order for the following to work. ] </p>
@@ -126,14 +111,10 @@ description: "xcscope.el – xemacs cscope lisp support package"
 <p> If you do have cscope databases in any subdirectory, the following instructions may not work right. </p>
 <p> It&#8217;s pretty easy to tell this module to use a top-level, common directory: </p>
 <dl>
-<dt>
-</dt><dd>a. Make sure that the menu pick, &quot;Cscope/Index recursively&quot;, is checked (the default value). </dd>
-<dt>
-</dt><dd>b. Select the menu pick, &quot;Cscope/Create list and index&quot;, and specify the top-level directory. This will run the script, &quot;cscope-indexer&quot;, in the background, so you can do other things if indexing takes a long time. A list of files to index will be created in &quot;cscope.files&quot;, and the cscope database will be created in &quot;cscope.out&quot;. </dd>
-<dt>
-</dt><dd>Once this has been done, you can then use the menu picks (described in &quot;Basic usage&quot;, above) to search for symbols. </dd>
-<dt>
-</dt><dd>Note, however, that, if you add or delete source files, you&#8217;ll have to either rebuild the database using the above procedure, or edit the file, &quot;cscope.files&quot; to add/delete the names of the source files. To edit this file, you can use the menu pick, &quot;Cscope/Edit list of files to index&quot;. </dd>
+<dd>a. Make sure that the menu pick, &quot;Cscope/Index recursively&quot;, is checked (the default value). </dd>
+<dd>b. Select the menu pick, &quot;Cscope/Create list and index&quot;, and specify the top-level directory. This will run the script, &quot;cscope-indexer&quot;, in the background, so you can do other things if indexing takes a long time. A list of files to index will be created in &quot;cscope.files&quot;, and the cscope database will be created in &quot;cscope.out&quot;. </dd>
+<dd>Once this has been done, you can then use the menu picks (described in &quot;Basic usage&quot;, above) to search for symbols. </dd>
+<dd>Note, however, that, if you add or delete source files, you&#8217;ll have to either rebuild the database using the above procedure, or edit the file, &quot;cscope.files&quot; to add/delete the names of the source files. To edit this file, you can use the menu pick, &quot;Cscope/Edit list of files to index&quot;. </dd>
 <p> 2. If most of the files exist below a common directory, but a few are outside, you can use the menu pick, &quot;Cscope/Create list of files to index&quot;, and specify the top-level directory. Make sure that &quot;Cscope/Index recursively&quot;, is checked before you do so, though. You can then edit the list of files to index using the menu pick, &quot;Cscope/Edit list of files to index&quot;. Just edit the list to include any additional source files not already listed. </p>
 <p> Once you&#8217;ve created, edited, and saved the list, you can then use the menu picks described under &quot;Basic usage&quot;, above, to search for symbols. The first time you search, you will have to wait a while for cscope to fully index the source files, though. If you have a lot of source files, you may want to manually run cscope to build the database: </p>
 <pre>
@@ -141,9 +122,9 @@ description: "xcscope.el – xemacs cscope lisp support package"
         rm -f cscope.out          # not always necessary
         cscope -b
 </pre>
-<p>&nbsp;<wbr>3. If the source files are scattered in many different, unrelated<br/>
-&nbsp;<wbr>places, you&#8217;ll have to manually create cscope.files and put a<br/>
-&nbsp;<wbr>list of all pathnames into it.&nbsp;<wbr>&nbsp;<wbr>Then build the database using: </p>
+<p>&nbsp;3. If the source files are scattered in many different, unrelated<br/>
+&nbsp;places, you&#8217;ll have to manually create cscope.files and put a<br/>
+&nbsp;list of all pathnames into it.&nbsp;&nbsp;Then build the database using: </p>
 <pre>
         cd some-directory         # wherever cscope.files exists
         rm -f cscope.out          # not always necessary
@@ -169,31 +150,31 @@ description: "xcscope.el – xemacs cscope lisp support package"
         t
 </pre>
 <p> Here, <code>DBDIR </code> is a directory (or a file) that contains a cscope database. If DBDIR is a directory, then it is expected that the cscope database, if present, has the filename given by the variable, `cscope-database-file&#8217;; if DBDIR is a file, then DBDIR is the path name to a cscope database file (which does not have to be the same as that given by `cscope-database-file&#8217;). If only DBDIR is specified, then that cscope database will be searched without any additional cscope command-line options. If OPTIONS is given, then OPTIONS is a list of strings, where each string is a separate cscope command-line option. </p>
-<p>&nbsp;<wbr>In the case of&nbsp;<wbr>&quot;(&nbsp;<wbr>t&nbsp;<wbr>)&quot;, this specifies that the search is to use the<br/>
-&nbsp;<wbr>normal hierarchical database search.&nbsp;<wbr>&nbsp;<wbr>This option is used to<br/>
-&nbsp;<wbr>explicitly search using the hierarchical database search either before<br/>
-&nbsp;<wbr>or after other cscope database directories. </p>
-<p>&nbsp;<wbr>If&nbsp;<wbr>&quot;t&quot;&nbsp;<wbr>is specified&nbsp;<wbr>(not inside a list), this tells the searching<br/>
-&nbsp;<wbr>mechanism to stop searching if a match has been found&nbsp;<wbr>(at the point<br/>
-&nbsp;<wbr>where&nbsp;<wbr>&quot;t&quot;&nbsp;<wbr>is encountered).&nbsp;<wbr>&nbsp;<wbr>This is useful for those projects that<br/>
-&nbsp;<wbr>consist of many subprojects.&nbsp;<wbr>&nbsp;<wbr>You can specify the most-used<br/>
-&nbsp;<wbr>subprojects first, followed by a&nbsp;<wbr>&quot;t&quot;, and then followed by a master<br/>
-&nbsp;<wbr>cscope database directory that covers all subprojects.&nbsp;<wbr>&nbsp;<wbr>This will<br/>
-&nbsp;<wbr>cause the most-used subprojects to be searched first&nbsp;<wbr>(hopefully<br/>
-&nbsp;<wbr>quickly), and the search will then stop if a match was found.&nbsp;<wbr>&nbsp;<wbr>If not,<br/>
-&nbsp;<wbr>the search will continue using the master cscope database directory. </p>
-<p>&nbsp;<wbr>Here,&nbsp;<wbr>`cscope-database-regexps&#8217;&nbsp;<wbr>is generally not used, as the normal<br/>
-&nbsp;<wbr>hierarchical database search is sufficient for placing and/or locating<br/>
-&nbsp;<wbr>the cscope databases.&nbsp;<wbr>&nbsp;<wbr>However, there may be cases where it makes<br/>
-&nbsp;<wbr>sense to place the cscope databases away from where the source files<br/>
-&nbsp;<wbr>are kept;&nbsp;<wbr>in this case, this variable is used to determine the<br/>
-&nbsp;<wbr>mapping. </p>
-<p>&nbsp;<wbr>This module searches for the cscope databases by first using this<br/>
-&nbsp;<wbr>variable;&nbsp;<wbr>if a database location cannot be found using this variable,<br/>
-&nbsp;<wbr>then the current directory is searched, then the parent, then the<br/>
-&nbsp;<wbr>parent&#8217;s parent, until a cscope database directory is found, or the<br/>
-&nbsp;<wbr>root directory is reached.&nbsp;<wbr>&nbsp;<wbr>If the root directory is reached, the<br/>
-&nbsp;<wbr>current directory will be used. </p>
+<p>&nbsp;In the case of&nbsp;&quot;(&nbsp;t&nbsp;)&quot;, this specifies that the search is to use the<br/>
+&nbsp;normal hierarchical database search.&nbsp;&nbsp;This option is used to<br/>
+&nbsp;explicitly search using the hierarchical database search either before<br/>
+&nbsp;or after other cscope database directories. </p>
+<p>&nbsp;If&nbsp;&quot;t&quot;&nbsp;is specified&nbsp;(not inside a list), this tells the searching<br/>
+&nbsp;mechanism to stop searching if a match has been found&nbsp;(at the point<br/>
+&nbsp;where&nbsp;&quot;t&quot;&nbsp;is encountered).&nbsp;&nbsp;This is useful for those projects that<br/>
+&nbsp;consist of many subprojects.&nbsp;&nbsp;You can specify the most-used<br/>
+&nbsp;subprojects first, followed by a&nbsp;&quot;t&quot;, and then followed by a master<br/>
+&nbsp;cscope database directory that covers all subprojects.&nbsp;&nbsp;This will<br/>
+&nbsp;cause the most-used subprojects to be searched first&nbsp;(hopefully<br/>
+&nbsp;quickly), and the search will then stop if a match was found.&nbsp;&nbsp;If not,<br/>
+&nbsp;the search will continue using the master cscope database directory. </p>
+<p>&nbsp;Here,&nbsp;`cscope-database-regexps&#8217;&nbsp;is generally not used, as the normal<br/>
+&nbsp;hierarchical database search is sufficient for placing and/or locating<br/>
+&nbsp;the cscope databases.&nbsp;&nbsp;However, there may be cases where it makes<br/>
+&nbsp;sense to place the cscope databases away from where the source files<br/>
+&nbsp;are kept;&nbsp;in this case, this variable is used to determine the<br/>
+&nbsp;mapping. </p>
+<p>&nbsp;This module searches for the cscope databases by first using this<br/>
+&nbsp;variable;&nbsp;if a database location cannot be found using this variable,<br/>
+&nbsp;then the current directory is searched, then the parent, then the<br/>
+&nbsp;parent&#8217;s parent, until a cscope database directory is found, or the<br/>
+&nbsp;root directory is reached.&nbsp;&nbsp;If the root directory is reached, the<br/>
+&nbsp;current directory will be used. </p>
 <p> A cscope database directory is one in which EITHER a cscope database file (e.g., &quot;cscope.out&quot;) OR a cscope file list (e.g., &quot;cscope.files&quot;) exists. If only &quot;cscope.files&quot; exists, the corresponding &quot;cscope.out&quot; will be automatically created by cscope when a search is done. By default, the cscope database file is called &quot;cscope.out&quot;, but this can be changed (on a global basis) via the variable, `cscope-database-file&#8217;. There is limited support for cscope databases that are named differently than that given by `cscope-database-file&#8217;, using the variable, `cscope-database-regexps&#8217;. </p>
 <p> Here is an example of `cscope-database-regexps&#8217;: </p>
 <pre>
@@ -219,8 +200,7 @@ description: "xcscope.el – xemacs cscope lisp support package"
 <dt>2. Next, searches will be done using the cscope database</dt>
 <dd> directories, &quot;/users/jdoe/sources/proj2&quot;, &quot;/users/jdoe/sources/proj3/mycscope.out&quot;, and &quot;/users/jdoe/sources/proj4&quot;. Note that, instead of the file, &quot;cscope.out&quot;, the file, &quot;mycscope.out&quot;, will be used in the directory &quot;/users/jdoe/sources/proj3&quot;. </dd>
 <dt>3. If a match was found, searching will stop.</dt>
-<dd>
-</dd><dt>4. If a match was not found, searching will be done using</dt>
+<dt>4. If a match was not found, searching will be done using</dt>
 <dd> &quot;/some/master/directory&quot;, and the command-line options &quot;-d&quot; and &quot;-I/usr/local/include&quot; will be passed to cscope. </dd>
 <dt>If the current buffer&#8217;s directory matches the regexp,</dt>
 <dd> &quot;^/users/jdoe/sources/gnome&quot;, then the following search will be done: </dd>
@@ -237,10 +217,8 @@ description: "xcscope.el – xemacs cscope lisp support package"
 <p> 2. By default, colored faces are used to display results. If you happen to use a black background, part of the results may be invisible (because the foreground color may be black, too). There are at least two solutions for this: </p>
 <dl>
 <dt><code>2a. Turn off colored faces, by setting `cscope-use-face&#8217; to `nil&#8217;, eg:</code></dt>
-<dd>
-</dd><dt><code>(setq cscope-use-face nil)</code></dt>
-<dd>
-</dd><dt><code> 2b. Explicitly set colors for the faces used by cscope. The faces are</code></dt>
+<dt><code>(setq cscope-use-face nil)</code></dt>
+<dt><code> 2b. Explicitly set colors for the faces used by cscope. The faces are</code></dt>
 <dd>
 <pre>
         cscope-file-face

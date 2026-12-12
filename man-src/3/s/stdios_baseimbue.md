@@ -4,6 +4,7 @@ name: "stdios_baseimbue"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdios_baseimbue/"
+description: "std::ios_base::imbue - std::ios_base::imbue"
 ---
 
 std::ios_base::imbue - std::ios_base::imbue
@@ -28,5 +29,5 @@ The locale object, associated with the stream before the operation
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns current locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns current locale 
 getloc <i>(public member function)</i> 

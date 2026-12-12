@@ -70,7 +70,7 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;read in [String with spaces, and embedded &quot;quotes&quot; too]<br/>
-&nbsp;<wbr>&nbsp;stored as [&quot;String with spaces, and embedded \&quot;quotes\&quot; too&quot;]<br/>
-&nbsp;<wbr>&nbsp;written out [String with spaces, and embedded &quot;quotes&quot; too]</p>
+<p>&nbsp;&nbsp;read in [String with spaces, and embedded &quot;quotes&quot; too]<br/>
+&nbsp;&nbsp;stored as [&quot;String with spaces, and embedded \&quot;quotes\&quot; too&quot;]<br/>
+&nbsp;&nbsp;written out [String with spaces, and embedded &quot;quotes&quot; too]</p>
 <h2>See also</h2>

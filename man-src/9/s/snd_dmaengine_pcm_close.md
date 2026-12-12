@@ -4,6 +4,7 @@ name: "snd_dmaengine_pcm_close"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_dmaengine_pcm_close/"
+description: "snd_dmaengine_pcm_close - Close a dmaengine based PCM substream"
 ---
 
 snd_dmaengine_pcm_close - Close a dmaengine based PCM substream
@@ -15,7 +16,7 @@ snd_dmaengine_pcm_close - Close a dmaengine based PCM substream
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>PCM substream</dd></dl>
+<dl><dd>PCM substream</dd></dl>
 
 <h2>Copyright</h2>
 

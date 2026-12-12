@@ -13,8 +13,7 @@ description: "ipc_check_perms – check security and permissions for an ipc obje
 <h2>Arguments</h2>
 <p><i>ns</i></p>
 <dl>
-<dd>
-</dd><dd>ipc namespace</dd></dl>
+<dd>ipc namespace</dd></dl>
 <p> <i>ipcp</i></p>
 <dl>
 <dd>ipc permission set</dd></dl>

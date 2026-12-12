@@ -4,6 +4,7 @@ name: "stdunique_lockunlock"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdunique_lockunlock/"
+description: "std::unique_lock<Mutex>::unlock - std::unique_lock<Mutex>::unlock"
 ---
 
 std::unique_lock&lt;Mutex&gt;::unlock - std::unique_lock&lt;Mutex&gt;::unlock
@@ -39,7 +40,7 @@ std::system_error is thrown if there is no associated mutex or if the mutex is n
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;locks the associated mutex 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;locks the associated mutex 
 lock <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;disassociates the associated mutex without unlocking it 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;disassociates the associated mutex without unlocking it 
 release <i>(public member function)</i> 

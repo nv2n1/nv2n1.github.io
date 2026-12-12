@@ -11,12 +11,11 @@ description: "XkbAllocGeomSections – Allocate geometry sections"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Status XkbAllocGeomSections</code> <code>(XkbGeometryPtr </code><i>geom</i><code>,</code> <code>int </code><i>num_needed</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; geom</i></dt>
-<dd>
-</dd><dd>geometry for which sections should be allocated</dd>
+<dd>geometry for which sections should be allocated</dd>
 <dt><i>&#8211; num_needed</i></dt>
 <dd>number of new sections required</dd></dl>
 <h2>Description</h2>

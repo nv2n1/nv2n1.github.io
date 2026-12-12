@@ -24,22 +24,14 @@ description: "XtGrabKey, XtUngrabKey, XtGrabKeyboard, XtUngrabKeyboard, XtGrabBu
 <dt><i>widget</i></dt>
 <dd>Specifies the widget in whose window the grab will occur. Must be of class Core or a subclass thereof. </dd>
 <dt><i>keycode</i></dt>
-<dd>
-</dd><dt><i>modifiers</i></dt>
-<dd>
-</dd><dt><i>owner_events</i></dt>
-<dd>
-</dd><dt><i>pointer_mode</i></dt>
-<dd>
-</dd><dt><i>keyboard_mode</i></dt>
-<dd>
-</dd><dt><i>time</i></dt>
-<dd>
-</dd><dt><i>button</i></dt>
-<dd>
-</dd><dt><i>confine_to</i></dt>
-<dd>
-</dd><dt><i>cursor</i></dt>
+<dt><i>modifiers</i></dt>
+<dt><i>owner_events</i></dt>
+<dt><i>pointer_mode</i></dt>
+<dt><i>keyboard_mode</i></dt>
+<dt><i>time</i></dt>
+<dt><i>button</i></dt>
+<dt><i>confine_to</i></dt>
+<dt><i>cursor</i></dt>
 <dd>Specifies arguments to the associated Xlib function call.</dd></dl>
 <h2>Description</h2>
 <p><code>XtGrabKey</code> calls <code>XGrabKey</code> specifying the widget&#8217;s window as the grab window if the widget is realized. The remaining arguments are exactly as for <code>XGrabKey</code>. If the widget is not realized, or is later unrealized, the call to <code>XGrabKey</code> will be performed (again) when the widget is realized and its window becomes mapped. In the future, if <code>XtDispatchEvent</code> is called with a <code>KeyPress</code> event matching the specified keycode and modifiers (which may be <code>AnyKey</code> or <code>AnyModifier</code>, respectively) for the widget&#8217;s window, the Intrinsics will call <code>XtUngrabKeyboard</code> with the timestamp from the <code>KeyPress</code> event if either of the following conditions is true:</p>

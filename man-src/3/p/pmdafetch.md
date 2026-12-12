@@ -12,8 +12,8 @@ description: "pmdaFetch, pmdaSetFetchCallBack – fill a pmResult structure with
 <p><code> #include &lt;pcp/pmapi.h&gt;<br/>
  #include &lt;pcp/impl.h&gt;<br/>
  #include &lt;pcp/pmda.h&gt; </p>
-<p> int pmdaFetch(int </code><i>numpmid</i>, pmID *<i>pmidlist</i>, pmResult **<i>resp</i>, pmdaExt&nbsp;<wbr>*<i>pmda</i>); </p>
-<p> void pmdaSetFetchCallBack(pmdaInterface *<i>dispatch</i>, pmdaFetchCallBack&nbsp;<wbr><i>callback</i>); </p>
+<p> int pmdaFetch(int </code><i>numpmid</i>, pmID *<i>pmidlist</i>, pmResult **<i>resp</i>, pmdaExt&nbsp;*<i>pmda</i>); </p>
+<p> void pmdaSetFetchCallBack(pmdaInterface *<i>dispatch</i>, pmdaFetchCallBack&nbsp;<i>callback</i>); </p>
 <p> cc &#8230; -lpcp_pmda -lpcp</p>
 <h2>Description</h2>
 <p><code>pmdaFetch</code> is a generic callback used by a <code><a href="/docs/linux/man/3-pmda/">PMDA</a></code>(3) to process a fetch request from <code><a href="/docs/linux/man/1-pmcd/">pmcd</a></code>(1). The request from <code>pmcd</code> is initiated by a client calling <code><a href="/docs/linux/man/3-pmfetch/">pmFetch</a></code>(3). </p>

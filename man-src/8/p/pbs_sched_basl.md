@@ -9,7 +9,7 @@ description: "pbs_sched_basl – pbs BASL scheduler"
 
 <p>pbs_sched_basl &#8211; pbs BASL scheduler</p>
 <h2>Synopsis</h2>
-<p>pbs_sched&nbsp;<wbr>[-d home] [-L logfile] [-p print_file] [-a alarm] [-S port] [-c configfile]</p>
+<p>pbs_sched&nbsp;[-d home] [-L logfile] [-p print_file] [-a alarm] [-S port] [-c configfile]</p>
 <h2>Description</h2>
 <p>The <code>pbs_sched</code> command starts the operation of a batch scheduler on the local host. It runs in conjunction with the PBS server. It queries the server about the state of PBS and communicates with <code>pbs_mom</code> to get information about the status of running jobs, memory available etc. It then makes decisions as to what jobs to run. </p>
 <p> Typically, this command will be in a local boot file such as <i>/etc/rc.local .</i> </p>
@@ -64,7 +64,7 @@ description: "pbs_sched_basl – pbs BASL scheduler"
 <dd>The list of servers is specified in a one host per line manner, using the syntax: </dd>
 <p> or where and are separated by white space. </p>
 <p> If is 0, then the default PBS server port will be used. </p>
-<p> Regardless of what has been specified in the file, the list of servers will always include the local server &#8211; one running on the same host where the scheduler is running. </p>
+<p> Regardless of what has been specified in the file, the list of servers will always include the local server -- one running on the same host where the scheduler is running. </p>
 <p> Within the BASL code, access to data of the list of servers is done by calling </code><i>AllServersGet(),</i> or <i>AllServersLocalHostGet()</i> which returns the local server on the list.</p>
 <dt>(3) specifying the list of execution hosts:</dt>
 <dd>The list of execution hosts (nodes), whose MOMs are to be queried from the scheduler, is specified in a one host per line manner, using the syntax: </dd>

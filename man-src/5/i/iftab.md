@@ -78,13 +78,13 @@ description: "iftab – static information about the network interfaces"
 <dd>Valid only from kernel 2.6.21. Same as the <code>irq</code> descriptor.</dd></dl>
 <h2>Examples</h2>
 <p># This is a comment<br/>
- eth2<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>mac 08:00:09:DE:82:0E</p>
-<p> eth3<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>driver wavelan interrupt 15 baseaddress 0x390</p>
-<p> eth4<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>driver pcnet32 businfo 0000:02:05.0</p>
-<p> air*<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>mac 00:07:0E:* arp 1</p>
-<p> myvpn<tt>&nbsp;<wbr>&nbsp;<wbr></tt>SYSFS{address} 00:10:83:* SYSFS{type} 1</p>
-<p> bcm*<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>SYSFS{device} 0000:03:00.0 SYSFS{device/driver} bcm43xx</p>
-<p> bcm*<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>SYSFS{..} 0000:03:00.0 SYSFS{../driver} bcm43xx</p>
+ eth2<tt>&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>mac 08:00:09:DE:82:0E</p>
+<p> eth3<tt>&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>driver wavelan interrupt 15 baseaddress 0x390</p>
+<p> eth4<tt>&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>driver pcnet32 businfo 0000:02:05.0</p>
+<p> air*<tt>&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>mac 00:07:0E:* arp 1</p>
+<p> myvpn<tt>&nbsp;&nbsp;</tt>SYSFS{address} 00:10:83:* SYSFS{type} 1</p>
+<p> bcm*<tt>&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SYSFS{device} 0000:03:00.0 SYSFS{device/driver} bcm43xx</p>
+<p> bcm*<tt>&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SYSFS{..} 0000:03:00.0 SYSFS{../driver} bcm43xx</p>
 <h2>Author</h2>
 <p>Jean Tourrilhes &#8211; jt [at] hpl.hp.com</p>
 <h2>Files</h2>

@@ -58,24 +58,19 @@ int munmap(void *addr, size_t length);
 <dd> Compatibility flag. Ignored.</dd>
 <dt><code>MAP_FIXED</code></dt>
 <dd> Don&#8217;t interpret <i>addr</i> as a hint: place the mapping at exactly that address. <i>addr</i> must be suitably aligned: for most architectures a multiple of the page size is sufficient; however, some architectures may impose additional restrictions. If the memory region specified by <i>addr</i> and <i>len</i> overlaps pages of any existing mapping(s), then the overlapped part of the existing mapping(s) will be discarded. If the specified address cannot be used, <code>mmap</code>() will fail.</dd>
-<dt>
-</dt><dd> Software that aspires to be portable should use the <code>MAP_FIXED</code> flag with care, keeping in mind that the exact layout of a process&#8217;s memory mappings is allowed to change significantly between kernel versions, C library versions, and operating system releases. <i>Carefully read the discussion of this flag in NOTES!</i></dd>
+<dd> Software that aspires to be portable should use the <code>MAP_FIXED</code> flag with care, keeping in mind that the exact layout of a process&#8217;s memory mappings is allowed to change significantly between kernel versions, C library versions, and operating system releases. <i>Carefully read the discussion of this flag in NOTES!</i></dd>
 <dt><code>MAP_FIXED_NOREPLACE</code> (since Linux 4.17)</dt>
 <dd> This flag provides behavior that is similar to <code>MAP_FIXED</code> with respect to the <i>addr</i> enforcement, but differs in that <code>MAP_FIXED_NOREPLACE</code> never clobbers a preexisting mapped range. If the requested range would collide with an existing mapping, then this call fails with the error <code>EEXIST.</code> This flag can therefore be used as a way to atomically (with respect to other threads) attempt to map an address range: one thread will succeed; all others will report failure.</dd>
-<dt>
-</dt><dd> Note that older kernels which do not recognize the <code>MAP_FIXED_NOREPLACE</code> flag will typically (upon detecting a collision with a preexisting mapping) fall back to a &quot;non-<code>MAP_FIXED</code>&quot; type of behavior: they will return an address that is different from the requested address. Therefore, backward-compatible software should check the returned address against the requested address.</dd>
+<dd> Note that older kernels which do not recognize the <code>MAP_FIXED_NOREPLACE</code> flag will typically (upon detecting a collision with a preexisting mapping) fall back to a &quot;non-<code>MAP_FIXED</code>&quot; type of behavior: they will return an address that is different from the requested address. Therefore, backward-compatible software should check the returned address against the requested address.</dd>
 <dt><code>MAP_GROWSDOWN</code></dt>
 <dd> This flag is used for stacks. It indicates to the kernel virtual memory system that the mapping should extend downward in memory. The return address is one page lower than the memory area that is actually created in the process&#8217;s virtual address space. Touching an address in the &quot;guard&quot; page below the mapping will cause the mapping to grow by a page. This growth can be repeated until the mapping grows to within a page of the high end of the next lower mapping, at which point touching the &quot;guard&quot; page will result in a <code>SIGSEGV</code> signal.</dd>
 <dt><code>MAP_HUGETLB</code> (since Linux 2.6.32)</dt>
 <dd> Allocate the mapping using &quot;huge pages.&quot; See the Linux kernel source file <i>Documentation/admin-guide/mm/hugetlbpage.rst</i> for further information, as well as NOTES, below.</dd>
 <dt><code>MAP_HUGE_2MB</code>, <code>MAP_HUGE_1GB</code> (since Linux 3.8)</dt>
 <dd> Used in conjunction with <code>MAP_HUGETLB</code> to select alternative hugetlb page sizes (respectively, 2 MB and 1 GB) on systems that support multiple hugetlb page sizes.</dd>
-<dt>
-</dt><dd> More generally, the desired huge page size can be configured by encoding the base-2 logarithm of the desired page size in the six bits at the offset <code>MAP_HUGE_SHIFT</code>. (A value of zero in this bit field provides the default huge page size; the default huge page size can be discovered via the <i>Hugepagesize</i> field exposed by <i>/proc/meminfo</i>.) Thus, the above two constants are defined as:</dd>
-<dt>
-</dt><dd> #define MAP_HUGE_2MB (21 &lt;&lt; MAP_HUGE_SHIFT) #define MAP_HUGE_1GB (30 &lt;&lt; MAP_HUGE_SHIFT)</dd>
-<dt>
-</dt><dd> The range of huge page sizes that are supported by the system can be discovered by listing the subdirectories in <i>/sys/kernel/mm/hugepages</i>.</dd>
+<dd> More generally, the desired huge page size can be configured by encoding the base-2 logarithm of the desired page size in the six bits at the offset <code>MAP_HUGE_SHIFT</code>. (A value of zero in this bit field provides the default huge page size; the default huge page size can be discovered via the <i>Hugepagesize</i> field exposed by <i>/proc/meminfo</i>.) Thus, the above two constants are defined as:</dd>
+<dd> #define MAP_HUGE_2MB (21 &lt;&lt; MAP_HUGE_SHIFT) #define MAP_HUGE_1GB (30 &lt;&lt; MAP_HUGE_SHIFT)</dd>
+<dd> The range of huge page sizes that are supported by the system can be discovered by listing the subdirectories in <i>/sys/kernel/mm/hugepages</i>.</dd>
 <dt><code>MAP_LOCKED</code> (since Linux 2.5.37)</dt>
 <dd> Mark the mapped region to be locked in the same way as <code><a href="/docs/linux/man/2-mlock/">mlock</a></code>(2). This implementation will try to populate (prefault) the whole range but the <code>mmap</code>() call doesn&#8217;t fail with <code>ENOMEM</code> if this fails. Therefore major faults might happen later on. So the semantic is not as strong as <code><a href="/docs/linux/man/2-mlock/">mlock</a></code>(2). One should use <code>mmap</code>() plus <code><a href="/docs/linux/man/2-mlock/">mlock</a></code>(2) when major faults are not acceptable after the initialization of the mapping. The <code>MAP_LOCKED</code> flag is ignored in older kernels.</dd>
 <dt><code>MAP_NONBLOCK</code> (since Linux 2.5.46)</dt>
@@ -86,12 +81,10 @@ int munmap(void *addr, size_t length);
 <dd> Populate (prefault) page tables for a mapping. For a file mapping, this causes read-ahead on the file. This will help to reduce blocking on page faults later. <code>MAP_POPULATE</code> is supported for private mappings only since Linux 2.6.23.</dd>
 <dt><code>MAP_STACK</code> (since Linux 2.6.27)</dt>
 <dd> Allocate the mapping at an address suitable for a process or thread stack.</dd>
-<dt>
-</dt><dd> This flag is currently a no-op on Linux. However, by employing this flag, applications can ensure that they transparently obtain support if the flag is implemented in the future. Thus, it is used in the glibc threading implementation to allow for the fact that some architectures may (later) require special treatment for stack allocations. A further reason to employ this flag is portability: <code>MAP_STACK</code> exists (and has an effect) on some other systems (e.g., some of the BSDs).</dd>
+<dd> This flag is currently a no-op on Linux. However, by employing this flag, applications can ensure that they transparently obtain support if the flag is implemented in the future. Thus, it is used in the glibc threading implementation to allow for the fact that some architectures may (later) require special treatment for stack allocations. A further reason to employ this flag is portability: <code>MAP_STACK</code> exists (and has an effect) on some other systems (e.g., some of the BSDs).</dd>
 <dt><code>MAP_SYNC</code> (since Linux 4.15)</dt>
 <dd> This flag is available only with the <code>MAP_SHARED_VALIDATE</code> mapping type; mappings of type <code>MAP_SHARED</code> will silently ignore this flag. This flag is supported only for files supporting DAX (direct mapping of persistent memory). For other files, creating a mapping with this flag results in an <code>EOPNOTSUPP</code> error.</dd>
-<dt>
-</dt><dd> Shared file mappings with this flag provide the guarantee that while some memory is mapped writable in the address space of the process, it will be visible in the same file at the same offset even after the system crashes or is rebooted. In conjunction with the use of appropriate CPU instructions, this provides users of such mappings with a more efficient way of making data modifications persistent.</dd>
+<dd> Shared file mappings with this flag provide the guarantee that while some memory is mapped writable in the address space of the process, it will be visible in the same file at the same offset even after the system crashes or is rebooted. In conjunction with the use of appropriate CPU instructions, this provides users of such mappings with a more efficient way of making data modifications persistent.</dd>
 <dt><code>MAP_UNINITIALIZED</code> (since Linux 2.6.33)</dt>
 <dd> Don&#8217;t clear anonymous pages. This flag is intended to improve performance on embedded devices. This flag is honored only if the kernel was configured with the <code>CONFIG_MMAP_ALLOW_UNINITIALIZED</code> option. Because of the security implications, that option is normally enabled only on embedded devices (i.e., devices where one has complete control of the contents of user memory).</dd></dl>
 <p> Of the above flags, only <code>MAP_FIXED</code> is specified in POSIX.1-2001 and POSIX.1-2008. However, most systems also support <code>MAP_ANONYMOUS</code> (or its synonym <code>MAP_ANON</code>).</p>
@@ -190,54 +183,54 @@ int munmap(void *addr, size_t length);
 <h3>Program source</h3>
 <p> #include &lt;sys/mman.h&gt; #include &lt;sys/stat.h&gt; #include &lt;fcntl.h&gt; #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;unistd.h&gt; </p>
 <p> #define handle_error(msg) \<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;do&nbsp;{&nbsp;perror(msg);&nbsp;exit(EXIT_FAILURE);&nbsp;}&nbsp;while&nbsp;(0) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;do&nbsp;{&nbsp;perror(msg);&nbsp;exit(EXIT_FAILURE);&nbsp;}&nbsp;while&nbsp;(0) </p>
 <p> int main(int argc, char *argv[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;*addr;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int fd;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct stat sb;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;off_t offset, pa_offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size_t length;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ssize_t s; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(argc&nbsp;&lt;&nbsp;3 || argc&nbsp;&gt;&nbsp;4)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;%s file offset&nbsp;[length]
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*addr;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int fd;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct stat sb;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;off_t offset, pa_offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;size_t length;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;ssize_t s; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;&lt;&nbsp;3 || argc&nbsp;&gt;&nbsp;4)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;%s file offset&nbsp;[length]
 &quot;, argv[0]);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fd&nbsp;=&nbsp;open(argv[1], O_RDONLY);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(fd&nbsp;==&nbsp;-1)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error(&quot;open&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(fstat(fd,&nbsp;&amp;sb)&nbsp;==&nbsp;-1)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;To obtain file size&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error(&quot;fstat&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;offset&nbsp;=&nbsp;atoi(argv[2]);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pa_offset&nbsp;=&nbsp;offset&nbsp;&amp;&nbsp;~(sysconf(_SC_PAGE_SIZE)&nbsp;&#8211; 1);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;offset for mmap()&nbsp;must be page aligned&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(offset&nbsp;&gt;=&nbsp;sb.st_size)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;offset is past end of file
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;fd&nbsp;=&nbsp;open(argv[1], O_RDONLY);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(fd&nbsp;==&nbsp;-1)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error(&quot;open&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(fstat(fd,&nbsp;&amp;sb)&nbsp;==&nbsp;-1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;To obtain file size&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error(&quot;fstat&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;offset&nbsp;=&nbsp;atoi(argv[2]);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;pa_offset&nbsp;=&nbsp;offset&nbsp;&amp;&nbsp;~(sysconf(_SC_PAGE_SIZE)&nbsp;&#8211; 1);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;offset for mmap()&nbsp;must be page aligned&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(offset&nbsp;&gt;=&nbsp;sb.st_size)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;offset is past end of file
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(argc&nbsp;==&nbsp;4)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;length&nbsp;=&nbsp;atoi(argv[3]);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(offset&nbsp;+&nbsp;length&nbsp;&gt;&nbsp;sb.st_size)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;length&nbsp;=&nbsp;sb.st_size &#8211; offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Can&#8217;t display bytes past end of file&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;else&nbsp;{&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;No length arg&nbsp;==&gt;&nbsp;display to end of file&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;length&nbsp;=&nbsp;sb.st_size &#8211; offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;addr&nbsp;=&nbsp;mmap(NULL, length&nbsp;+&nbsp;offset &#8211; pa_offset, PROT_READ,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;MAP_PRIVATE, fd, pa_offset);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(addr&nbsp;==&nbsp;MAP_FAILED)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error(&quot;mmap&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;s&nbsp;=&nbsp;write(STDOUT_FILENO, addr&nbsp;+&nbsp;offset &#8211; pa_offset, length);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(s&nbsp;!=&nbsp;length)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(s&nbsp;==&nbsp;-1)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;handle_error(&quot;write&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;partial write&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;munmap(addr, length&nbsp;+&nbsp;offset &#8211; pa_offset);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;close(fd); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;==&nbsp;4)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;length&nbsp;=&nbsp;atoi(argv[3]);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(offset&nbsp;+&nbsp;length&nbsp;&gt;&nbsp;sb.st_size)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;length&nbsp;=&nbsp;sb.st_size &#8211; offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Can&#8217;t display bytes past end of file&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;else&nbsp;{&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;No length arg&nbsp;==&gt;&nbsp;display to end of file&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;length&nbsp;=&nbsp;sb.st_size &#8211; offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;addr&nbsp;=&nbsp;mmap(NULL, length&nbsp;+&nbsp;offset &#8211; pa_offset, PROT_READ,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MAP_PRIVATE, fd, pa_offset);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(addr&nbsp;==&nbsp;MAP_FAILED)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error(&quot;mmap&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;s&nbsp;=&nbsp;write(STDOUT_FILENO, addr&nbsp;+&nbsp;offset &#8211; pa_offset, length);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(s&nbsp;!=&nbsp;length)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(s&nbsp;==&nbsp;-1)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle_error(&quot;write&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;partial write&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;munmap(addr, length&nbsp;+&nbsp;offset &#8211; pa_offset);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;close(fd); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/2-ftruncate/">ftruncate</a></code>(2), <code><a href="/docs/linux/man/2-getpagesize/">getpagesize</a></code>(2), <code><a href="/docs/linux/man/2-memfd_create/">memfd_create</a></code>(2), <code><a href="/docs/linux/man/2-mincore/">mincore</a></code>(2), <code><a href="/docs/linux/man/2-mlock/">mlock</a></code>(2), <code><a href="/docs/linux/man/2-mmap2/">mmap2</a></code>(2), <code><a href="/docs/linux/man/2-mprotect/">mprotect</a></code>(2), <code><a href="/docs/linux/man/2-mremap/">mremap</a></code>(2), <code><a href="/docs/linux/man/2-msync/">msync</a></code>(2), <code><a href="/docs/linux/man/2-remap_file_pages/">remap_file_pages</a></code>(2), <code><a href="/docs/linux/man/2-setrlimit/">setrlimit</a></code>(2), <code><a href="/docs/linux/man/2-shmat/">shmat</a></code>(2), <code><a href="/docs/linux/man/2-userfaultfd/">userfaultfd</a></code>(2), <code><a href="/docs/linux/man/3-shm_open/">shm_open</a></code>(3), <code><a href="/docs/linux/man/7-shm_overview/">shm_overview</a></code>(7) </p>
 <p> The descriptions of the following files in <code><a href="/docs/linux/man/5-proc/">proc</a></code>(5): <i>/proc/[pid]/maps</i>, <i>/proc/[pid]/map_files</i>, and <i>/proc/[pid]/smaps</i>. </p>

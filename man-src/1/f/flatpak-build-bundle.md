@@ -18,50 +18,39 @@ description: "flatpak-build-bundle – Create a single-file bundle from a local 
 <p> The format of the bundle file is that of an ostree static delta (against an empty base) with some flatpak specific metadata for the application icons and appdata.</p>
 <h2>OPTIONS</h2>
 <p> The following options are understood: </p>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show help options and exit.</dd></dl>
-<p> <code>&#8211;runtime</code></p>
+<dd> Show help options and exit.</dd></dl>
+<p> <code>--runtime</code></p>
 <dl>
-<dt>
-</dt><dd> Export a runtime instead of an application.</dd></dl>
-<p> <code>&#8211;arch=ARCH</code></p>
+<dd> Export a runtime instead of an application.</dd></dl>
+<p> <code>--arch=ARCH</code></p>
 <dl>
-<dt>
-</dt><dd> The arch to create a bundle for. See <code>flatpak &#8211;supported-arches</code> for architectures supported by the host.</dd></dl>
-<p> <code>&#8211;repo-url=URL</code></p>
+<dd> The arch to create a bundle for. See <code>flatpak --supported-arches</code> for architectures supported by the host.</dd></dl>
+<p> <code>--repo-url=URL</code></p>
 <dl>
-<dt>
-</dt><dd> The URL for the repository from which the application can be updated. Installing the bundle will automatically configure a remote for this URL.</dd></dl>
-<p> <code>&#8211;runtime-repo=URL</code></p>
+<dd> The URL for the repository from which the application can be updated. Installing the bundle will automatically configure a remote for this URL.</dd></dl>
+<p> <code>--runtime-repo=URL</code></p>
 <dl>
-<dt>
-</dt><dd> The URL for a .flatpakrepo file that contains the information about the repository that supplies the runtimes required by the app.</dd></dl>
-<p> <code>&#8211;gpg-keys=FILE</code></p>
+<dd> The URL for a .flatpakrepo file that contains the information about the repository that supplies the runtimes required by the app.</dd></dl>
+<p> <code>--gpg-keys=FILE</code></p>
 <dl>
-<dt>
-</dt><dd> Add the GPG key from FILE (use &#8211; for stdin).</dd></dl>
-<p> <code>&#8211;gpg-homedir=PATH</code></p>
+<dd> Add the GPG key from FILE (use &#8211; for stdin).</dd></dl>
+<p> <code>--gpg-homedir=PATH</code></p>
 <dl>
-<dt>
-</dt><dd> GPG Homedir to use when looking for keyrings.</dd></dl>
-<p> <code>&#8211;from-commit=COMMIT</code></p>
+<dd> GPG Homedir to use when looking for keyrings.</dd></dl>
+<p> <code>--from-commit=COMMIT</code></p>
 <dl>
-<dt>
-</dt><dd> The OSTree commit to create a delta bundle from.</dd></dl>
-<p> <code>&#8211;oci</code></p>
+<dd> The OSTree commit to create a delta bundle from.</dd></dl>
+<p> <code>--oci</code></p>
 <dl>
-<dt>
-</dt><dd> Export to an OCI image instead of a Flatpak bundle.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;verbose</code></p>
+<dd> Export to an OCI image instead of a Flatpak bundle.</dd></dl>
+<p> <code>-v</code>, <code>--verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Print debug information during command processing.</dd></dl>
-<p> <code>&#8211;ostree-verbose</code></p>
+<dd> Print debug information during command processing.</dd></dl>
+<p> <code>--ostree-verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Print OSTree debug information during command processing.</dd></dl>
+<dd> Print OSTree debug information during command processing.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> <code>$ flatpak build-bundle /var/lib/flatpak/repo gnome-calculator.flatpak org.gnome.Calculator stable</code> </p>
 <p> <code>$ flatpak build-bundle ~/.local/share/flatpak/repo gnome-calculator.flatpak org.gnome.Calculator stable</code></p>

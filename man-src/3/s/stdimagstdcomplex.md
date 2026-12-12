@@ -4,6 +4,7 @@ name: "stdimagstdcomplex"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdimagstdcomplex/"
+description: "std::imag(std::complex) - std::imag(std::complex)"
 ---
 
 std::imag(std::complex) - std::imag(std::complex)
@@ -42,7 +43,7 @@ the imaginary component of z
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;accesses the imaginary part of the complex number 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;accesses the imaginary part of the complex number 
 imag <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the real component 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the real component 
 real <i>(function template)</i> 

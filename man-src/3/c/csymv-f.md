@@ -22,7 +22,7 @@ description: "csymv.f –"
  y := alpha*A*x + beta*y,
  where alpha and beta are scalars, x and y are n element vectors and
  A is an n by n symmetric matrix.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -88,7 +88,7 @@ description: "csymv.f –"
  On entry, INCY specifies the increment for the elements of
  Y. INCY must not be zero.
  Unchanged on exit.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

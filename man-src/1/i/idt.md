@@ -19,12 +19,9 @@ description: "idt – X window interactive image display tool"
 <dl>
 <dt><code>-f</code><i> fontcap</i></dt>
 <dd> Fontcap file to be used for stroking text. When interpreting CGM <code>TEXT</code> command elements use <i>fontcap</i> as the default font for textual translation. Note: CGMs may contain textual descriptions which are not embedded in CGM <code>TEXT</code> elements. Hence they are not influenced by <i>fontcap</i> specifications. Note also that a CGM may explicitly specify a named font which may override a font provided on the command line. The environment variable FONTCAP may also be used to specify a default fontcap.</dd>
-<dt>
-</dt><dd> If <i>fontcap</i> is preceded by a UNIX directory path then <code>ctrans</code> will look in that directory for the specified fontcap. Otherwise <code>idt</code> searches the directory $NCARG_ROOT/lib/ncarg/fontcaps for the fontcap.</dd>
-<dt>
-</dt><dd> See <code>fontcap(5NCARG)</code> for a description of the available fontcaps. See <code>fcap(1NCARG)</code> for a list of the fontcaps installed on your system.</dd>
-<dt>
-</dt><dd> This option overrides the <code>FONTCAP</code> environment variable.</dd>
+<dd> If <i>fontcap</i> is preceded by a UNIX directory path then <code>ctrans</code> will look in that directory for the specified fontcap. Otherwise <code>idt</code> searches the directory $NCARG_ROOT/lib/ncarg/fontcaps for the fontcap.</dd>
+<dd> See <code>fontcap(5NCARG)</code> for a description of the available fontcaps. See <code>fcap(1NCARG)</code> for a list of the fontcaps installed on your system.</dd>
+<dd> This option overrides the <code>FONTCAP</code> environment variable.</dd>
 <dt><code>-history</code></dt>
 <dd> Write a record of all commands sent to the translator to the file <code>./.idthist</code>.</dd>
 <dt><code>-Version</code></dt>
@@ -32,28 +29,20 @@ description: "idt – X window interactive image display tool"
 <p> The following options are ignored by <code>idt</code> and are passed on to the metafile translator <code>ictrans</code>. See <code>ictrans(1NCARG)</code> for a description of their use.</p>
 <dl>
 <dt><code>-soft</code></dt>
-<dd>
-</dd><dt><code>-lmin</code><i> linewidth</i></dt>
-<dd>
-</dd><dt><code>-lmax</code><i> linewidth</i></dt>
-<dd>
-</dd><dt><code>-lscale</code><i> linewidth</i></dt>
-<dd>
-</dd><dt><code>-pal</code><i> pal_fname</i></dt>
-<dd>
-</dd><dt><code>-foreground</code><i> color</i></dt>
-<dd>
-</dd><dt><code>-background</code><i> color</i></dt>
-<dd>
-</dd><dt><code>-reverse</code></dt>
-<dd></dd></dl>
+<dt><code>-lmin</code><i> linewidth</i></dt>
+<dt><code>-lmax</code><i> linewidth</i></dt>
+<dt><code>-lscale</code><i> linewidth</i></dt>
+<dt><code>-pal</code><i> pal_fname</i></dt>
+<dt><code>-foreground</code><i> color</i></dt>
+<dt><code>-background</code><i> color</i></dt>
+<dt><code>-reverse</code></dt>
+</dl>
 <h2>CONTROL PANEL COMMANDS</h2>
 <p> The control panel provides a text widget for displaying messages from the translators and a row of command buttons. Messages are preceded with the string &quot;Display[X]&quot;, where &quot;X&quot; is an integer id associated with the translator sending the message. The first translator spawned is &quot;Display[0]&quot;, the second is &quot;Display[1]&quot;, etc.</p>
 <dl>
 <dt>select file</dt>
 <dd> Selects a file for translation. This button brings up a popup menu containing a file selection box. The uppermost dialog box of the file selection box is used for specifying a filter for searching for files. For example, the filter &quot;/usr/local/lib/*.cgm&quot; finds all files in the directory /usr/local/lib whose names end with &quot;.cgm&quot;. The finder understands standard shell metacharacters.</dd>
-<dt>
-</dt><dd> The bottom dialog box displays the currently selected file. The user may enter a file name here or select one with the mouse from the list of files displayed in the middle text widget.</dd>
+<dd> The bottom dialog box displays the currently selected file. The user may enter a file name here or select one with the mouse from the list of files displayed in the middle text widget.</dd>
 <dt>display</dt>
 <dd> Popup a display panel. A display panel is popped up ready for translation of the file most recently selected with the file selector. This command will fail if a file has not been selected.</dd>
 <dt>quit</dt>
@@ -192,13 +181,13 @@ Idt  idt
 <p> Paned</p>
 <h2>EXAMPLES</h2>
 <p> The following resource specification can be used to set the default size of the graphics display window to 200 by 200 pixels: </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </p>
 <pre>
         Idt*canvas.width:       200
         Idt*canvas.height:      200
 </pre>
 <p> If you want to place the control panel in the top right corner insert the following into your .Xdefaults file: </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> <tt>&nbsp;<wbr>&nbsp;<wbr></tt>idt.geometry: -0+0</p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <tt>&nbsp;&nbsp;</tt>idt.geometry: -0+0</p>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><code>DISPLAY</code></dt>

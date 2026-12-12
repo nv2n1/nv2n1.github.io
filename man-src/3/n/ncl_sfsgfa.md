@@ -4,6 +4,7 @@ name: "ncl_sfsgfa"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_sfsgfa/"
+description: "SFSGFA - (which stands for \"SOFTFILL - Simulate GFA\") fills, in one of various ways, an area of the plotter frame defined by a given set of points; it is..."
 ---
 
 SFSGFA - (which stands for &quot;SOFTFILL - Simulate GFA&quot;) fills, in one of various ways, an area of the plotter frame defined by a given set of points; it is intended to provide a way to use the GKS fill-area routine, if it works (as is the case in the version of GKS distributed with NCAR Graphics), or a suitable pattern-fill substitute, otherwise. Doing all area fills with SFSGFA has the advantage that the way in which they are done can then be changed by modifying the value of a single internal parameter of Softfill, named 'TY'.

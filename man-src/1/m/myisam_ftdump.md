@@ -18,8 +18,7 @@ description: "myisam_ftdump – display full-text index information"
 <p> <code>myisam_ftdump</code> scans and dumps the entire index, which is not particularly fast. On the other hand, the distribution of words changes infrequently, so it need not be run often. </p>
 <p> Invoke <code>myisam_ftdump</code> like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>myisam_ftdump [</code><i>options</i><code>] </code><i>tbl_name</i><i>index_num</i>
 </pre>
@@ -27,8 +26,7 @@ shell&gt; <code>myisam_ftdump [</code><i>options</i><code>] </code><i>tbl_name</
 <p> The <i>tbl_name</i> argument should be the name of a MyISAM table. You can also specify a table by naming its index file (the file with the .MYI suffix). If you do not invoke <code>myisam_ftdump</code> in the directory where the table files are located, the table or index file name must be preceded by the path name to the table&#8217;s database directory. Index numbers begin with 0. </p>
 <p> Example: Suppose that the test database contains a table named mytexttable that has the following definition: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 CREATE TABLE mytexttable
 (
@@ -41,60 +39,50 @@ CREATE TABLE mytexttable
 </dd></dl>
 <p> The index on id is index 0 and the FULLTEXT index on txt is index 1. If your working directory is the test database directory, invoke <code>myisam_ftdump</code> as follows: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>myisam_ftdump mytexttable 1</code>
 </pre>
 </dd></dl>
 <p> If the path name to the test database directory is /usr/local/mysql/data/test, you can also specify the table name argument using that path name. This is useful if you do not invoke <code>myisam_ftdump</code> in the database directory: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>myisam_ftdump /usr/local/mysql/data/test/mytexttable 1</code>
 </pre>
 </dd></dl>
 <p> You can use <code>myisam_ftdump</code> to generate a list of index entries in order of frequency of occurrence like this on Unix-like systems: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>myisam_ftdump -c mytexttable 1 | sort -r</code>
 </pre>
 </dd></dl>
 <p> On Windows, use: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>myisam_ftdump -c mytexttable 1 | sort /R</code>
 </pre>
 </dd></dl>
 <p> <code>myisam_ftdump</code> supports the following options: </p>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;help</code>, <code>-h</code> <code>-?</code> </dd>
+<dd> &bull; <code>--help</code>, <code>-h</code> <code>-?</code> </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;count</code>, <code>-c</code> </dd>
+<dd> &bull; <code>--count</code>, <code>-c</code> </dd>
 <p> Calculate per-word statistics (counts and global weights).</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;dump</code>, <code>-d</code> </dd>
+<dd> &bull; <code>--dump</code>, <code>-d</code> </dd>
 <p> Dump the index, including data offsets and word weights.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;length</code>, <code>-l</code> </dd>
+<dd> &bull; <code>--length</code>, <code>-l</code> </dd>
 <p> Report the length distribution.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;stats</code>, <code>-s</code> </dd>
+<dd> &bull; <code>--stats</code>, <code>-s</code> </dd>
 <p> Report global index statistics. This is the default operation if no other operation is specified.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;verbose</code>, <code>-v</code> </dd>
+<dd> &bull; <code>--verbose</code>, <code>-v</code> </dd>
 <p> Verbose mode. Print more output about what the program does.</dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 1997, 2020, Oracle and/or its affiliates. All rights reserved. </p>

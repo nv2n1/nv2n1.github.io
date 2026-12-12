@@ -16,11 +16,11 @@ description: "texworks – a simple TeX front-end program"
 <p> It is inspired by Dick Koch&#8217;s award-winning TeXShop program for Mac OS X, which has made quality typesetting through TeX accessible to a wider community of users, without a technical or intimidating face. The goal of <code>TeXworks</code> is to deliver a similarly integrated, easy-to-use environment for users on other platforms, especially GNU/Linux and Windows. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help, -?</code></dt>
+<dt><code>--help, -?</code></dt>
 <dd> Display a short overview over all command line options</dd>
-<dt><code>&#8211;position=, -p</code></dt>
+<dt><code>--position=, -p</code></dt>
 <dd> Open the next specified file at the given position (line or page)</dd>
-<dt><code>&#8211;version, -v</code></dt>
+<dt><code>--version, -v</code></dt>
 <dd> Display version information </dd>
 </dl>
 <h2>ENVIRONMENT</h2>

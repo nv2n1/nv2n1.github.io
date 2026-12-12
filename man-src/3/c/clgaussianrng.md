@@ -23,6 +23,6 @@ description: "QuantLib::CLGaussianRng – Gaussian random number generator."
 <p> It uses the well-known fact that the sum of 12 uniform deviate in (-.5,.5) is approximately a Gaussian deviate with average 0 and standard deviation 1. The uniform deviate is supplied by RNG. </p>
 <p> Class RNG must implement the following interface: </p>
 <pre> RNG::sample_type RNG::next() const;</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for QuantLib from the source code.</p>

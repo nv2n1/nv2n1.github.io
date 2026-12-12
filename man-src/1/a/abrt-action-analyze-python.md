@@ -5,6 +5,7 @@ name: "abrt-action-analyze-python"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-action-analyze-python/"
+description: "abrt-action-analyze-python - Calculate and save UUID and duplicate hash for a problem data directory DIR with Python crash data."
 ---
 
 abrt-action-analyze-python - Calculate and save UUID and duplicate hash for a problem data directory DIR with Python crash data. 
@@ -28,8 +29,7 @@ abrt-action-analyze-python - Calculate and save UUID and duplicate hash for a pr
  <i>abrt-action-analyze-python</i> can be used to generate the duplication hash of a newly discovered Python crash. 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 EVENT=post-create analyzer=Python   abrt-action-analyze-python
 </pre></dd></dl>
 
@@ -39,19 +39,16 @@ EVENT=post-create analyzer=Python   abrt-action-analyze-python
 
  -d DIR
 <dl>
-<dt>
-</dt><dd> Path to a problem directory. Current working directory is used when this option is not provided.</dd></dl>
+<dd> Path to a problem directory. Current working directory is used when this option is not provided.</dd></dl>
  
 
  -v
 <dl>
-<dt>
-</dt><dd> Be more verbose. Can be given multiple times.</dd></dl>
+<dd> Be more verbose. Can be given multiple times.</dd></dl>
 
 <h2>AUTHORS</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

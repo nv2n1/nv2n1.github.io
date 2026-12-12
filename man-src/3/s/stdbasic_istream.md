@@ -4,6 +4,7 @@ name: "stdbasic_istream"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbasic_istream/"
+description: "std::basic_istream<CharT,Traits>::~basic_istream - std::basic_istream<CharT,Traits>::~basic_istream"
 ---
 
 std::basic_istream&lt;CharT,Traits&gt;::~basic_istream - std::basic_istream&lt;CharT,Traits&gt;::~basic_istream
@@ -40,4 +41,4 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;10,20
+&nbsp;&nbsp;10,20

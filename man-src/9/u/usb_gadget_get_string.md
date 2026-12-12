@@ -13,8 +13,7 @@ description: "usb_gadget_get_string – fill out a string descriptor"
 <h2>Arguments</h2>
 <p><i>table</i></p>
 <dl>
-<dd>
-</dd><dd>of c strings encoded using UTF-8</dd></dl>
+<dd>of c strings encoded using UTF-8</dd></dl>
 <p> <i>id</i></p>
 <dl>
 <dd>string id, from low byte of wValue in get string descriptor</dd></dl>

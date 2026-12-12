@@ -15,43 +15,41 @@ description: "ncurses6-config – helper script for ncurses libraries"
 <p> This is a shell script which simplifies configuring applications against a particular set of ncurses libraries.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;prefix</code></dt>
+<dt><code>--prefix</code></dt>
 <dd> echos the package-prefix of ncurses</dd>
-<dt><code>&#8211;exec-prefix</code></dt>
+<dt><code>--exec-prefix</code></dt>
 <dd> echos the executable-prefix of ncurses</dd>
-<dt><code>&#8211;cflags</code></dt>
+<dt><code>--cflags</code></dt>
 <dd> echos the C compiler flags needed to compile with ncurses</dd>
-<dt><code>&#8211;libs</code></dt>
+<dt><code>--libs</code></dt>
 <dd> echos the libraries needed to link with ncurses</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> echos the release+patchdate version of ncurses</dd>
-<dt><code>&#8211;abi-version</code></dt>
+<dt><code>--abi-version</code></dt>
 <dd> echos the ABI version of ncurses</dd>
-<dt><code>&#8211;mouse-version</code></dt>
+<dt><code>--mouse-version</code></dt>
 <dd> echos the mouse-interface version of ncurses</dd>
-<dt><code>&#8211;bindir</code></dt>
+<dt><code>--bindir</code></dt>
 <dd> echos the directory containing ncurses programs</dd>
-<dt><code>&#8211;datadir</code></dt>
+<dt><code>--datadir</code></dt>
 <dd> echos the directory containing ncurses data</dd>
-<dt><code>&#8211;includedir</code></dt>
+<dt><code>--includedir</code></dt>
 <dd> echos the directory containing ncurses header files</dd>
-<dt><code>&#8211;libdir</code></dt>
+<dt><code>--libdir</code></dt>
 <dd> echos the directory containing ncurses libraries</dd>
-<dt><code>&#8211;mandir</code></dt>
+<dt><code>--mandir</code></dt>
 <dd> echos the directory containing ncurses manpages</dd>
-<dt><code>&#8211;terminfo</code></dt>
+<dt><code>--terminfo</code></dt>
 <dd> echos the $TERMINFO terminfo database path, e.g.,</dd>
 <dl>
-<dt>
-</dt><dd> /etc/terminfo</dd></dl>
-<dt><code>&#8211;terminfo-dirs</code></dt>
+<dd> /etc/terminfo</dd></dl>
+<dt><code>--terminfo-dirs</code></dt>
 <dd> echos the $TERMINFO_DIRS directory list, e.g.,</dd>
 <dl>
-<dt>
-</dt><dd> /etc/terminfo:/lib/terminfo:/usr/share/terminfo</dd></dl>
-<dt><code>&#8211;termpath</code></dt>
+<dd> /etc/terminfo:/lib/terminfo:/usr/share/terminfo</dd></dl>
+<dt><code>--termpath</code></dt>
 <dd> echos the $TERMPATH termcap list, if support for termcap is configured.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> prints this message</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code>curses</code>(3X) </p>

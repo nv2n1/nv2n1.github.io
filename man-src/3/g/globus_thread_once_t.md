@@ -5,6 +5,7 @@ name: "globus_thread_once_t"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_thread_once_t/"
+description: "globus_thread_once_t - Thread once structure."
 ---
 
 globus_thread_once_t - 

@@ -58,8 +58,7 @@ description: "ykpersonalize – personalize YubiKey OTP tokens"
 <dt><code>-V</code></dt>
 <dd> Version</dd>
 <dt><code>YubiKey Neo only</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>-m mode</code></dt>
 <dd> set device configuration for the YubiKey. It is parsed in the form <i>mode:cr_timeout:autoeject_timeout</i><br/>
@@ -80,8 +79,7 @@ description: "ykpersonalize – personalize YubiKey OTP tokens"
 <dd> Program NFC NDEF text</dd></dl>
 </dl>
 <dt><code>YubiKey 3.0 and above</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>-S</code><i>0605&#8230;</i></dt>
 <dd> set the scanmap to be used with the YubiKey NEO. It must be 45 unique bytes as 90 characters. Leave argument empty to reset to the YubiKey&#8217;s default. The scanmap must be sent in the order:<br/>
@@ -102,8 +100,7 @@ description: "ykpersonalize – personalize YubiKey OTP tokens"
  Note that you must remove any whitespace present in these examples before using the values.</dd></dl>
 </dl>
 <dt><code>YubiKey 2.3 and above</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>-u</code></dt>
 <dd> Update existing configuration, rather than overwriting</dd>
@@ -126,16 +123,13 @@ description: "ykpersonalize – personalize YubiKey OTP tokens"
 <dt>[-]<code>append-cr</code></dt>
 <dd> Send a carriage return after sending the one-time password part.</dd>
 <dt><code>YubiKey 2.0 firmware and above</code></dt>
-<dd>
-</dd><dt>[-]<code>protect-cfg2</code></dt>
+<dt>[-]<code>protect-cfg2</code></dt>
 <dd> When written to configuration 1, block later updates to configuration 2. When written to configuration 2, prevent configuration 1 from having the lock bit set.</dd>
 <dt><code>YubiKey 2.1 firmware and above</code></dt>
-<dd>
-</dd><dt>[-]<code>oath-hotp</code></dt>
+<dt>[-]<code>oath-hotp</code></dt>
 <dd> Set OATH-HOTP mode rather than YubiKey mode. In this mode, the token functions according to the OATH-HOTP standard.</dd>
 <dt><code>YubiKey 2.2 firmware and above</code></dt>
-<dd>
-</dd><dt>[-]<code>chal-resp</code></dt>
+<dt>[-]<code>chal-resp</code></dt>
 <dd> Set challenge-response mode.</dd></dl>
 <h2>Configuration flags</h2>
 <p> [-]<code>send-ref</code> Send a reference string of all 16 modhex characters before the fixed part. This can not be combined with the <code>-ostrong-pw2</code> flag.</p>
@@ -147,14 +141,12 @@ description: "ykpersonalize – personalize YubiKey OTP tokens"
 <dt>[-]<code>static-ticket</code></dt>
 <dd> Output a fixed string rather than a one-time password. The password is still based on the AES key and should be hard to guess and impossible to remember.</dd>
 <dt><code>YubiKey 1.x firmware only</code></dt>
-<dd>
-</dd><dt>[-]<code>ticket-first</code></dt>
+<dt>[-]<code>ticket-first</code></dt>
 <dd> Send the one-time password rather than the fixed part first.</dd>
 <dt>[-]<code>allow-hidtrig</code></dt>
 <dd> Allow trigger through HID/keyboard by pressing caps-, num or scroll-lock twice. Not recommended for security reasons.</dd>
 <dt><code>YubiKey 2.0 firmware and above</code></dt>
-<dd>
-</dd><dt>[-]<code>short-ticket</code></dt>
+<dt>[-]<code>short-ticket</code></dt>
 <dd> Limit the length of the static string to max 16 digits. This flag only makes sense with the <code>-ostatic-ticket</code> option. When <code>-oshort-ticket</code> is used without <code>-ostatic-ticket</code> it will program the YubiKey in &quot;scan-code mode&quot;, in this mode the key sends the contents of fixed, uid and key as raw keyboard scancodes. For example, by using the fixed string <i>h:8b080f0f122c9a12150f079e</i> in this mode it will send <i>Hello World!</i> on a qwerty keyboard. This mode sends raw scan codes, so output will differ between keyboard layouts.</dd>
 <dt>[-]<code>strong-pw1</code></dt>
 <dd> Upper-case the two first letters of the output string. This is for compatibility with legacy systems that enforce both uppercase and lowercase characters in a password and does not add any security.</dd>
@@ -163,8 +155,7 @@ description: "ykpersonalize – personalize YubiKey OTP tokens"
 <dt>[-]<code>man-update</code></dt>
 <dd> Enable user-initiated update of the static password. Only makes sense with the <code>-ostatic-ticket</code> option. This is only valid for firmware 2.x.</dd>
 <dt><code>YubiKey 2.1 firmware and above</code></dt>
-<dd>
-</dd><dt>[-]<code>oath-hotp8</code></dt>
+<dt>[-]<code>oath-hotp8</code></dt>
 <dd> When set, generate an 8-digit HOTP rather than a 6-digit one.</dd>
 <dt>[-]<code>oath-fixed-modhex1</code></dt>
 <dd> When set, the first byte of the fixed part is sent as modhex.</dd>
@@ -175,8 +166,7 @@ description: "ykpersonalize – personalize YubiKey OTP tokens"
 <dt><code>oath-id=m:OOTTUUUUUUUU</code></dt>
 <dd> Configure OATH token id with a provided value. See description of this option under the 2.2 section for details, but note that a YubiKey 2.1 key can&#8217;t report its serial number and thus a token identifier value must be specified.</dd>
 <dt><code>YubiKey 2.2 firmware and above</code></dt>
-<dd>
-</dd><dt>[-]<code>chal-yubico</code></dt>
+<dt>[-]<code>chal-yubico</code></dt>
 <dd> Yubico OTP challenge-response mode.</dd>
 <dt>[-]<code>chal-hmac</code></dt>
 <dd> Generate HMAC-SHA1 challenge responses.</dd>
@@ -197,8 +187,7 @@ description: "ykpersonalize – personalize YubiKey OTP tokens"
 <p> Note that the YubiKey must be programmed to allow reading its serial number, otherwise automatic token id creation is not possible. </p>
 <p> See section &quot;5.3.4 &#8211; OATH-HOTP Token Identifier&quot; of the YubiKey manual &lt;URL: <a rel="nofollow" href="http://yubico.com/files/YubiKey_manual-2.0.pdf">http://yubico.com/files/YubiKey_manual-2.0.pdf</a> &gt; for further details.</p>
 <dt><code>YubiKey 2.3 firmware and above</code></dt>
-<dd>
-</dd><dt>[-]<code>use-numeric-keypad</code></dt>
+<dt>[-]<code>use-numeric-keypad</code></dt>
 <dd> Send scancodes for numeric keypad keypresses when sending digits &#8211; helps with some keyboard layouts. This option is only valid for the 2.x firmware line.</dd>
 <dt>[-]<code>fast-trig</code></dt>
 <dd> Faster triggering when only configuration 1 is available. This option is always in effect on firmware versions 3.0 and above.</dd>
@@ -207,8 +196,7 @@ description: "ykpersonalize – personalize YubiKey OTP tokens"
 <dt>[-]<code>dormant</code></dt>
 <dd> Hides/unhides a configuration stored in a YubiKey.</dd>
 <dt><code>YubiKey 2.4/3.1 firmware and above</code></dt>
-<dd>
-</dd><dt>[-]<code>led-inv</code></dt>
+<dt>[-]<code>led-inv</code></dt>
 <dd> Inverts the behaviour of the led on the YubiKey. </dd>
 </dl>
 <h2>OATH-HOTP Mode</h2>
@@ -219,15 +207,11 @@ description: "ykpersonalize – personalize YubiKey OTP tokens"
 <p> Modhex is a way of writing hex digits where the &#8220;digits&#8221; are chosen for being in the same place on most keyboard layouts.</p>
 <dl>
 <dt>To convert from hex to modhex, you can use</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> tr &quot;[0123456789abcdef]&quot; &quot;[cbdefghijklnrtuv]&quot;</dd></dl>
+<dl>
+<dd> tr &quot;[0123456789abcdef]&quot; &quot;[cbdefghijklnrtuv]&quot;</dd></dl>
 <dt>To convert the other way, use</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> tr &quot;[cbdefghijklnrtuv]&quot; &quot;[0123456789abcdef]&quot;</dd></dl>
+<dl>
+<dd> tr &quot;[cbdefghijklnrtuv]&quot; &quot;[0123456789abcdef]&quot;</dd></dl>
 </dl>
 <h2>BUGS</h2>
 <p> Report ykpersonalize bugs in the issue tracker &lt;URL: <a rel="nofollow" href="https://github.com/Yubico/yubikey-personalization/issues">https://github.com/Yubico/yubikey-personalization/issues</a> &gt;</p>

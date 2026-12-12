@@ -13,8 +13,7 @@ description: "devm_request_resource – request and reserve an I/O or memory res
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device for which to request the resource</dd></dl>
+<dd>device for which to request the resource</dd></dl>
 <p> <i>root</i></p>
 <dl>
 <dd>root of the resource tree from which to request the resource</dd></dl>

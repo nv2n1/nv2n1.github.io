@@ -14,7 +14,7 @@ description: "PAPIF_stop –"
 <p><code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_stop</code>(&nbsp;<wbr>C_INT EventSet, C_LONG_LONG(*)&nbsp;<wbr>values, C_INT check&nbsp;<wbr>)</dl>
+<p>&nbsp;<code>PAPIF_stop</code>(&nbsp;C_INT EventSet, C_LONG_LONG(*)&nbsp;values, C_INT check&nbsp;)</dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_stop</code></dd></dl>

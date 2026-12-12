@@ -13,8 +13,7 @@ description: "scsi_mode_select – issue a mode select"
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI device to be queried</dd></dl>
+<dd>SCSI device to be queried</dd></dl>
 <p> <i>pf</i></p>
 <dl>
 <dd>Page format bit (1 == standard, 0 == vendor specific)</dd></dl>

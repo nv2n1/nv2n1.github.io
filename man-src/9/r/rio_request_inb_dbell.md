@@ -13,8 +13,7 @@ description: "rio_request_inb_dbell – request inbound doorbell message service
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>RIO master port from which to allocate the doorbell resource</dd></dl>
+<dd>RIO master port from which to allocate the doorbell resource</dd></dl>
 <p> <i>dev_id</i></p>
 <dl>
 <dd>Device specific pointer to pass on event</dd></dl>

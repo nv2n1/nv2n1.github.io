@@ -140,7 +140,7 @@ description: "globus_gsi_proxy.h – Globus GSI Proxy API."
 <p>Set the private key in a GSI Proxy handle. </p>
 <pre>Copies the private key pointed to by proxy_key to the 
 handle.</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>handle</i> The handle for which to set the private key<br/>

@@ -14,7 +14,7 @@ description: "yadifad.conf – configuration file for yadifad(8)."
 <p>The configuration of yadifad has several containers:</p>
 <dl>
 <dt><code>&lt;main&gt;</code></dt>
-<dd>&nbsp;<wbr>General container&nbsp;<wbr></dd>
+<dd>&nbsp;General container&nbsp;</dd>
 <dt>&lt;key&gt;</dt>
 <dd>TSIG keys</dd>
 <dt>&lt;acl&gt;</dt>
@@ -63,8 +63,7 @@ description: "yadifad.conf – configuration file for yadifad(8)."
 <dt><code>*</code></dt>
 <dd>Main</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Config with includes</dd>
 <dl>
@@ -176,8 +175,7 @@ include /etc/yadifa/conf.d/local.conf
  TSIG-key configuration
 </dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Admin-key key definition (the name is arbitrary)</dd>
 <dl>
@@ -206,8 +204,7 @@ include /etc/yadifa/conf.d/local.conf
  Access Control List definitions
 </dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Master-slave key use</dd>
 <dl>
@@ -224,8 +221,7 @@ include /etc/yadifa/conf.d/local.conf
  DNS NameServer IDentifier
 </dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Example with ascii</dd>
 <dl>
@@ -270,8 +266,7 @@ include /etc/yadifa/conf.d/local.conf
 <dt><code>*</code></dt>
 <dd>Zone</dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Master domain zone config</dd>
 <dl>
@@ -316,8 +311,7 @@ include /etc/yadifa/conf.d/local.conf
 <dd>DNSSEC-Policy</dd></dl>
 <p> DNSSEC-Policy needs some extra sections: key-suite, key-roll, key-template (and denial if NSEC3 is configured)</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>dnssec-policy example with all the needed sections</dd>
 <dl>
@@ -445,8 +439,7 @@ include /etc/yadifa/conf.d/local.conf
  The &quot;debuglevel&quot; uses the same names as syslog or &quot;*&quot; or &quot;all&quot; to filter the input.<br/>
  The &quot;channels&quot; are a comma-separated list of channels.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Example without syslog</dd>
 <dl>
@@ -481,7 +474,7 @@ include /etc/yadifa/conf.d/local.conf
 </dl>
 <p> The defined loggers are:</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dt>system</dt>
 <dd>contains low level messages about the system such as memory allocation, threading, IOs, timers and cryptography, &#8230;</dd>
@@ -503,8 +496,7 @@ include /etc/yadifa/conf.d/local.conf
 <p> query [ id ] {+SETDC} fqdn class type (sender-ip#port) </p>
 <p> where:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>id</dt>
 <dd>is the query message id</dd>
 <dt>+</dt>

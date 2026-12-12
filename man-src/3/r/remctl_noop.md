@@ -4,6 +4,7 @@ name: "remctl_noop"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-remctl_noop/"
+description: "remctl_noop - Send a NOOP message to a remctl server"
 ---
 
 remctl_noop - Send a NOOP message to a remctl server

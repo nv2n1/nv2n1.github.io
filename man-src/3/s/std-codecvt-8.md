@@ -25,15 +25,15 @@ If s is a null pointer, resets its internal conversion state to represent the in
 <p>Each call to wctomb updates the internal global conversion state (a static object of type std::mbstate_t, only known to this function). If the multibyte encoding uses shift states, this function is not reentrant. In any case, multiple threads should not call wctomb without synchronization: std::wcrtomb may be used instead. </p>
 <h2>Example</h2>
 <p> // Run this code </p>
-<p>&nbsp;<wbr>&nbsp;#include &lt;iostream&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;clocale&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;string&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;cstdlib&gt; </p>
-<p>&nbsp;<wbr>&nbsp;void print_wide(const std::wstring&amp; wstr)<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool shifts = std::wctomb(nullptr, 0); // reset the conversion state<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::cout &lt;&lt; &quot;shift sequences &quot; &lt;&lt; (shifts ? &quot;are&quot; : &quot;not&quot; ) &lt;&lt; &quot; used
+<p>&nbsp;&nbsp;#include &lt;iostream&gt;<br/>
+&nbsp;&nbsp;#include &lt;clocale&gt;<br/>
+&nbsp;&nbsp;#include &lt;string&gt;<br/>
+&nbsp;&nbsp;#include &lt;cstdlib&gt; </p>
+<p>&nbsp;&nbsp;void print_wide(const std::wstring&amp; wstr)<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bool shifts = std::wctomb(nullptr, 0); // reset the conversion state<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::cout &lt;&lt; &quot;shift sequences &quot; &lt;&lt; (shifts ? &quot;are&quot; : &quot;not&quot; ) &lt;&lt; &quot; used
 &quot;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for (wchar_t wc : wstr) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::string mb(MB_CUR_MAX, &#8216;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (wchar_t wc : wstr) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::string mb(MB_CUR_MAX, &#8216;
 </p>

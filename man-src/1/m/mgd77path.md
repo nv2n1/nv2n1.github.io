@@ -10,7 +10,7 @@ description: "mgd77path – Return paths to MGD77 cruises and directories"
 
 <p> mgd77path &#8211; Return paths to MGD77 cruises and directories</p>
 <h2>SYNOPSIS</h2>
-<p> <code>mgd77path</code> <i>NGDC-ids</i> [ [<code>&#8211;</code>] ] [ ] [ <i>ignore</i> ] [ [<i>level</i>] ] </p>
+<p> <code>mgd77path</code> <i>NGDC-ids</i> [ [<code>--</code>] ] [ ] [ <i>ignore</i> ] [ [<i>level</i>] ] </p>
 <p> <code>Note:</code> No space is allowed between the option flag and the associated arguments.</p>
 <h2>DESCRIPTION</h2>
 <p> <code>mgd77path</code> returns the full pathname to one or more MGD77 files. The pathname returned for a given cruise may change with time due to reshuffling of disks/subdirectories.</p>
@@ -31,23 +31,23 @@ description: "mgd77path – Return paths to MGD77 cruises and directories"
 <p> (See mgd77info <code>-L</code> for agency and vessel codes). The &quot;.mgd77&quot; or &quot;.nc&quot; extensions will automatically be appended, if needed (use <code>-I</code> to ignore certain file types). Cruise files will be looked for first in the current directory and second in all directories listed in <code>$MGD77_HOME</code>/mgd77_paths.txt [If <code>$MGD77_HOME</code> is not set it will default to <code>$GMT_SHAREDIR</code>/mgd77].</dl>
 <h2>OPTIONAL ARGUMENTS</h2>
 <dl>
-<dt><code>-A</code>[<code>&#8211;</code>]</dt>
-<dd> Display the full path to each cruise [Default]. Optionally, append <code>&#8211;</code> which will list just the cruise IDs instead.</dd>
+<dt><code>-A</code>[<code>--</code>]</dt>
+<dd> Display the full path to each cruise [Default]. Optionally, append <code>--</code> which will list just the cruise IDs instead.</dd>
 <dt><code>-D</code></dt>
 <dd> Instead of cruise listings, just show the directory paths currently used in the search.</dd>
 <dt><code>-I</code><i>ignore</i></dt>
 <dd> Ignore certain data file formats from consideration. Append <code>a|c|t</code> to ignore MGD77 ASCII, MGD77+ netCDF, or plain tab-separated ASCII table files, respectively. The option may be repeated to ignore more than one format. [Default ignores none].</dd>
 <dt><code>-V</code>[<i>level</i>] <i>(more &#8230;)</i></dt>
 <dd> Select verbosity level [c]. Reports the total number of cruises found.</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To obtain pathnames for cruises 01010008 and 01010007, run </p>

@@ -13,8 +13,7 @@ description: "skb_dst_set – sets skb dst"
 <h2>Arguments</h2>
 <p><i>skb</i></p>
 <dl>
-<dd>
-</dd><dd>buffer</dd></dl>
+<dd>buffer</dd></dl>
 <p> <i>dst</i></p>
 <dl>
 <dd>dst entry</dd></dl>

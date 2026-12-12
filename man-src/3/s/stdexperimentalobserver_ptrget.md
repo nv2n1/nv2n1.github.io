@@ -4,6 +4,7 @@ name: "stdexperimentalobserver_ptrget"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalobserver_ptrget/"
+description: "std::experimental::observer_ptr<W>::get - std::experimental::observer_ptr<W>::get"
 ---
 
 std::experimental::observer_ptr&lt;W&gt;::get - std::experimental::observer_ptr&lt;W&gt;::get
@@ -28,5 +29,5 @@ Pointer to the watched object or nullptr if no object is watched.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns a pointer to the watched object and stops watching the object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns a pointer to the watched object and stops watching the object 
 release <i>(public member function)</i> 

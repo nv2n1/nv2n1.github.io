@@ -41,7 +41,7 @@ int PAPI_remove_event( int EventSet, int EventCode );
 @retval PAPI_ENOEVNT 
  The PAPI preset is not available on the underlying hardware. 
 @par Example:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>* char EventName = &quot;PAPI_TOT_INS&quot;;
 * int EventSet = PAPI_NULL;
 * int ret;
@@ -69,8 +69,8 @@ int PAPI_remove_event( int EventSet, int EventCode );
 <p><code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_remove_event</code> </dd>
-<p>&nbsp;<wbr><code>PAPI_query_named_event</code>&nbsp;<wbr> </p>
-<p>&nbsp;<wbr><code>PAPI_add_named_event</code>&nbsp;<wbr></dl>
+<p>&nbsp;<code>PAPI_query_named_event</code>&nbsp; </p>
+<p>&nbsp;<code>PAPI_add_named_event</code>&nbsp;</dl>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for PAPI from the source code.</p>
 </p>

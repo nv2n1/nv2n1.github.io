@@ -165,7 +165,7 @@ add_custom_target(drive ALL DEPENDS out.txt)</pre>
 <p> For compatibility with versions of CMake prior to 3.0, if a user or project explicitly adds <code>CMAKE_MAKE_PROGRAM</code> to the CMake cache then CMake will use the specified value if possible.</p>
 <dt>&bull;</dt>
 <dd>The <code>Green Hills MULTI</code> generator sets this to <code>gbuild</code>. If a user or project explicitly adds <code>CMAKE_MAKE_PROGRAM</code> to the CMake cache then CMake will use the specified value. </dd>
-<p> The <code>CMAKE_MAKE_PROGRAM</code> variable is set for use by project code. The value is also used by the <code><a href="/docs/linux/man/1-cmake3/">cmake3</a>(1)</code> <code>&#8211;build</code> and <code><a href="/docs/linux/man/1-ctest3/">ctest3</a>(1)</code> <code>&#8211;build-and-test</code> tools to launch the native build process.</dl>
+<p> The <code>CMAKE_MAKE_PROGRAM</code> variable is set for use by project code. The value is also used by the <code><a href="/docs/linux/man/1-cmake3/">cmake3</a>(1)</code> <code>--build</code> and <code><a href="/docs/linux/man/1-ctest3/">ctest3</a>(1)</code> <code>--build-and-test</code> tools to launch the native build process.</dl>
 <h3>Cmake_Match_Count</h3>
 <p>The number of matches with the last regular expression. </p>
 <p> When a regular expression match is used, CMake fills in <code>CMAKE_MATCH_&lt;n&gt;</code> variables with the match contents. The <code>CMAKE_MATCH_COUNT</code> variable holds the number of match expressions when these are filled.</p>
@@ -238,7 +238,7 @@ add_custom_target(drive ALL DEPENDS out.txt)</pre>
 <p>Enable verbose output from Makefile builds. </p>
 <p> This variable is a cache entry initialized (to <code>FALSE</code>) by the <code>project()</code> command. Users may enable the option in their local build tree to get more verbose output from Makefile builds and show each command line as it is launched.</p>
 <h3>Cmake_Version</h3>
-<p>The CMake version string as three non-negative integer components separated by <code>.</code> and possibly followed by <code>&#8211;</code> and other information. The first two components represent the feature level and the third component represents either a bug-fix level or development date. </p>
+<p>The CMake version string as three non-negative integer components separated by <code>.</code> and possibly followed by <code>--</code> and other information. The first two components represent the feature level and the third component represents either a bug-fix level or development date. </p>
 <p> Release versions and release candidate versions of CMake use the format: </p>
 <pre>&lt;major&gt;.&lt;minor&gt;.&lt;patch&gt;[-rc&lt;n&gt;]</pre>
 <p>where the <code>&lt;patch&gt;</code> component is less than <code>20000000</code>. Development versions of CMake use the format: </p>
@@ -393,8 +393,8 @@ add_custom_target(drive ALL DEPENDS out.txt)</pre>
 <p> In some cases, for example for packaging and for system wide installations, it is not desirable to write the user package registry. If the <code>CMAKE_EXPORT_NO_PACKAGE_REGISTRY</code> variable is enabled, the <code>export(PACKAGE)</code> command will do nothing. </p>
 <p> See also <i>Disabling the Package Registry</i>.</p>
 <h3>Cmake_Sysroot</h3>
-<p>Path to pass to the compiler in the <code>&#8211;sysroot</code> flag. </p>
-<p> The <code>CMAKE_SYSROOT</code> content is passed to the compiler in the <code>&#8211;sysroot</code> flag, if supported. The path is also stripped from the RPATH/RUNPATH if necessary on installation. The <code>CMAKE_SYSROOT</code> is also used to prefix paths searched by the <code>find_*</code> commands. </p>
+<p>Path to pass to the compiler in the <code>--sysroot</code> flag. </p>
+<p> The <code>CMAKE_SYSROOT</code> content is passed to the compiler in the <code>--sysroot</code> flag, if supported. The path is also stripped from the RPATH/RUNPATH if necessary on installation. The <code>CMAKE_SYSROOT</code> is also used to prefix paths searched by the <code>find_*</code> commands. </p>
 <p> This variable may only be set in a toolchain file specified by the <code>CMAKE_TOOLCHAIN_FILE</code> variable.</p>
 <h3>Cmake_Find_Appbundle</h3>
 <p>This variable affects how <code>find_*</code> commands choose between OS X Application Bundles and unix-style package components. </p>
@@ -528,7 +528,7 @@ add_executable(CMakeSetup WIN32 ${SRCS})</pre>
 <dd><code>CMAKE_POLICY_WARNING_CMP0060</code> controls the warning for policy <code>CMP0060</code>.</dd>
 <dt>&bull;</dt>
 <dd><code>CMAKE_POLICY_WARNING_CMP0065</code> controls the warning for policy <code>CMP0065</code>. </dd>
-<p> This variable should not be set by a project in CMake code. Project developers running CMake may set this variable in their cache to enable the warning (e.g. <code>-DCMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;=ON</code>). Alternatively, running <code><a href="/docs/linux/man/1-cmake3/">cmake3</a>(1)</code> with the <code>&#8211;debug-output</code>, <code>&#8211;trace</code>, or <code>&#8211;trace-expand</code> option will also enable the warning.</dl>
+<p> This variable should not be set by a project in CMake code. Project developers running CMake may set this variable in their cache to enable the warning (e.g. <code>-DCMAKE_POLICY_WARNING_CMP&lt;NNNN&gt;=ON</code>). Alternatively, running <code><a href="/docs/linux/man/1-cmake3/">cmake3</a>(1)</code> with the <code>--debug-output</code>, <code>--trace</code>, or <code>--trace-expand</code> option will also enable the warning.</dl>
 <h3>Cmake_Prefix_Path</h3>
 <p><i>;-list</i> of directories specifying installation <i>prefixes</i> to be searched by the <code>find_package()</code>, <code>find_program()</code>, <code>find_library()</code>, <code>find_file()</code>, and <code>find_path()</code> commands. Each command will add appropriate subdirectories (like <code>bin</code>, <code>lib</code>, or <code>include</code>) as specified in its own documentation. </p>
 <p> By default this is empty. It is intended to be set by the project. </p>
@@ -1211,14 +1211,14 @@ SourceDirs=&quot;$(find &quot;/path/to/source&quot; -name &quot;java&quot; -type
 cobertura-merge --datafile coberturamerge.ser $CoberturaFiles
 cobertura-report --datafile coberturamerge.ser --destination . \
  --format xml $SourceDirs</pre>
-<p>The script uses <code>find</code> to capture the paths to all of the <code>cobertura.ser</code> files found below the project&#8217;s source directory. It keeps the list of files and supplies it as an argument to the <code>cobertura-merge</code> program. The <code>&#8211;datafile</code> argument signifies where the result of the merge will be kept. </p>
+<p>The script uses <code>find</code> to capture the paths to all of the <code>cobertura.ser</code> files found below the project&#8217;s source directory. It keeps the list of files and supplies it as an argument to the <code>cobertura-merge</code> program. The <code>--datafile</code> argument signifies where the result of the merge will be kept. </p>
 <p> The combined <code>coberturamerge.ser</code> file is then used to generate the XML report using the <code>cobertura-report</code> program. The call to the cobertura-report program requires some named arguments.</p>
 <dl>
-<dt><code>&#8211;datafila</code></dt>
+<dt><code>--datafila</code></dt>
 <dd>path to the merged <code>.ser</code> file</dd>
-<dt><code>&#8211;destination</code></dt>
+<dt><code>--destination</code></dt>
 <dd>path to put the output files(s)</dd>
-<dt><code>&#8211;format</code></dt>
+<dt><code>--format</code></dt>
 <dd>file format to write output in: xml or html </dd>
 <p> The rest of the supplied arguments consist of the full paths to the <code>/src/main/java</code> directories of each module within the source tree. These directories are needed and should not be forgotten.</dl>
 <h3>Ctest_Coverage_Extra_Flags</h3>

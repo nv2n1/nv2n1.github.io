@@ -41,13 +41,11 @@ Options:
 <p>The current schema generator simply creates a schema file for each namespace referenced in your Java classes. There is no way to control the name of the generated schema files at this time. For that purpose, use the schema generator ant task. </p>
 <h2>See Also</h2>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>o</dt>
 <dd>JAXB 2.0:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd><i>Release Notes</i> @ <a rel="nofollow" href="http://java.sun.com/webservices/docs/2.0/jaxb/ReleaseNotes.html">http://java.sun.com/webservices/docs/2.0/jaxb/ReleaseNotes.html</a></dd>
 <dt>*</dt>
@@ -66,8 +64,7 @@ Options:
 <dt>o</dt>
 <dd>JAXB 1.0.x:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd><i>Release Notes</i> @ <a rel="nofollow" href="http://java.sun.com/webservices/docs/2.0/jaxb/jaxb-1_0.html">http://java.sun.com/webservices/docs/2.0/jaxb/jaxb-1_0.html</a></dd>
 <dt>*</dt>
@@ -76,8 +73,7 @@ Options:
 <dt>o</dt>
 <dd>JAXB RI Extensions:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd><i>Runtime Properties</i> @ <a rel="nofollow" href="http://java.sun.com/webservices/docs/2.0/jaxb/vendorProperties.html">http://java.sun.com/webservices/docs/2.0/jaxb/vendorProperties.html</a></dd>
 <dt>*</dt>
@@ -88,8 +84,7 @@ Options:
 <dt>o</dt>
 <dd>JAXB RI Schema Languages:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd><i>W3C XML Schema</i> @ <a rel="nofollow" href="http://java.sun.com/webservices/docs/2.0/jaxb/vendorSchemaLangs.html#xschema">http://java.sun.com/webservices/docs/2.0/jaxb/vendorSchemaLangs.html#xschema</a></dd>
 <dt>*</dt>
@@ -100,8 +95,7 @@ Options:
 <dt>o</dt>
 <dd>JAXB Community:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd><i>Java.net Homepage</i> @ <a rel="nofollow" href="http://jaxb.dev.java.net">http://jaxb.dev.java.net</a></dd>
 <dt>*</dt>
@@ -111,4 +105,4 @@ Options:
 </dl>
 </dl>
 </dl>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

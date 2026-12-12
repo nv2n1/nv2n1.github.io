@@ -4,6 +4,7 @@ name: "mangle_path"
 section: "9"
 letter: "m"
 url: "/docs/linux/man/9-mangle_path/"
+description: "mangle_path - mangle and copy path to buffer beginning"
 ---
 
 mangle_path - mangle and copy path to buffer beginning
@@ -15,7 +16,7 @@ mangle_path - mangle and copy path to buffer beginning
 <h2>Arguments</h2>
 
 <i>s</i>
-<dl><dd></dd><dd>buffer start</dd></dl>
+<dl><dd>buffer start</dd></dl>
  
 
  <i>p</i>

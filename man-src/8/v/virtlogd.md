@@ -16,19 +16,19 @@ description: "virtlogd – libvirt log management daemon"
 <p> The virtlogd daemon listens for requests on a local Unix domain socket.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Display command line help usage then exit.</dd>
-<dt><code>-d, &#8211;daemon</code></dt>
+<dt><code>-d, --daemon</code></dt>
 <dd>Run as a daemon and write PID file.</dd>
-<dt><code>-f, &#8211;config</code> <i></i><i>FILE</i><i></i></dt>
+<dt><code>-f, --config</code> <i></i><i>FILE</i><i></i></dt>
 <dd>Use this configuration file, overriding the default value.</dd>
-<dt><code>-t, &#8211;timeout</code> <i></i><i>SECONDS</i><i></i></dt>
+<dt><code>-t, --timeout</code> <i></i><i>SECONDS</i><i></i></dt>
 <dd>Automatically shutdown after <i></i><i>SECONDS</i><i></i> have elapsed with no active console log.</dd>
-<dt><code>-p, &#8211;pid-file</code> <i></i><i>FILE</i><i></i></dt>
+<dt><code>-p, --pid-file</code> <i></i><i>FILE</i><i></i></dt>
 <dd>Use this name for the PID file, overriding the default value.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Enable output of verbose messages.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd>Display version information then exit.</dd></dl>
 <h2>Signals</h2>
 <p>On receipt of <code>SIGUSR1</code> virtlogd will re-<i>exec()</i> its binary, while maintaining all current logs and clients. This allows for live upgrades of the virtlogd service.</p>
@@ -36,23 +36,22 @@ description: "virtlogd – libvirt log management daemon"
 <h3>When run as <code>root</code>.</h3>
 <dl>
 <dt><i>/etc/virtlogd.conf</i></dt>
-<dd>The default configuration file used by virtlogd, unless overridden on the command line using the <code>-f</code>|<code>&#8211;config</code> option.</dd>
+<dd>The default configuration file used by virtlogd, unless overridden on the command line using the <code>-f</code>|<code>--config</code> option.</dd>
 <dt><i>/var/run/libvirt/virtlogd-sock</i></dt>
 <dd>The sockets libvirtd will use.</dd>
 <dt><i>/var/run/virtlogd.pid</i></dt>
-<dd>The PID file to use, unless overridden by the <code>-p</code>|<code>&#8211;pid-file</code> option.</dd></dl>
+<dd>The PID file to use, unless overridden by the <code>-p</code>|<code>--pid-file</code> option.</dd></dl>
 <h3>When run as <code>non-root</code>.</h3>
 <dl>
 <dt><i>$XDG_CONFIG_HOME/virtlogd.conf</i></dt>
-<dd>The default configuration file used by libvirtd, unless overridden on the command line using the <code>-f</code>|<code>&#8211;config</code> option.</dd>
+<dd>The default configuration file used by libvirtd, unless overridden on the command line using the <code>-f</code>|<code>--config</code> option.</dd>
 <dt><i>$XDG_RUNTIME_DIR/libvirt/virtlogd-sock</i></dt>
 <dd>The socket libvirtd will use.</dd>
 <dt><i>$XDG_RUNTIME_DIR/libvirt/virtlogd.pid</i></dt>
-<dd>The PID file to use, unless overridden by the <code>-p</code>|<code>&#8211;pid-file</code> option.</dd>
+<dd>The PID file to use, unless overridden by the <code>-p</code>|<code>--pid-file</code> option.</dd>
 <dt>If $XDG_CONFIG_HOME is not set in your environment, libvirtd will use <i>$HOME/.config</i></dt>
-<dd>
-</dd><dt>If $XDG_RUNTIME_DIR is not set in your environment, libvirtd will use <i>$HOME/.cache</i></dt>
-<dd></dd></dl>
+<dt>If $XDG_RUNTIME_DIR is not set in your environment, libvirtd will use <i>$HOME/.cache</i></dt>
+</dl>
 <h2>Examples</h2>
 <p>To retrieve the version of virtlogd: </p>
 <pre> # virtlogd --version
@@ -69,11 +68,10 @@ description: "virtlogd – libvirt log management daemon"
 <dt>a) the mailing list</dt>
 <dd>&lt;<a rel="nofollow" href="http://libvirt.org/contact.html">http://libvirt.org/contact.html</a>&gt;</dd>
 <dt>or,</dt>
-<dd>
-</dd><dt>b) the bug tracker</dt>
+<dt>b) the bug tracker</dt>
 <dd>&lt;<a rel="nofollow" href="http://libvirt.org/bugs.html">http://libvirt.org/bugs.html</a>&gt;</dd>
 <dt>Alternatively, you may report bugs to your software distributor / vendor.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Authors</h2>
 <p>Please refer to the AUTHORS file distributed with libvirt.</p>
 <h2>Copyright</h2>

@@ -43,8 +43,8 @@ $HOME/.local/share/systemd/user/*
 <p> The unit file format is covered by the m[blue]<code>Interface Stability Promise</code>m[][2].</p>
 <h2>Unit Load Path</h2>
 <p>Unit files are loaded from a set of paths determined during compilation, described in the two tables below. Unit files found in directories listed earlier override files with the same name in directories lower in the list. </p>
-<p> When systemd is running in user mode (<code>&#8211;user</code>) and the variable <i>$SYSTEMD_UNIT_PATH</i> is set, this contents of this variable overrides the unit load path. If <i>$SYSTEMD_UNIT_PATH</i> ends with an empty component (&quot;:&quot;), the usual unit load path will be appended to the contents of the variable. </p>
-<p> <code>Table 1.&nbsp;<wbr> Load path when running in system mode (&#8211;system).</code> </p>
+<p> When systemd is running in user mode (<code>--user</code>) and the variable <i>$SYSTEMD_UNIT_PATH</i> is set, this contents of this variable overrides the unit load path. If <i>$SYSTEMD_UNIT_PATH</i> ends with an empty component (&quot;:&quot;), the usual unit load path will be appended to the contents of the variable. </p>
+<p> <code>Table 1.&nbsp; Load path when running in system mode (--system).</code> </p>
 <table BORDER>
 <tr VALIGN=top>
 <td><code> Path </code></td>
@@ -67,7 +67,7 @@ $HOME/.local/share/systemd/user/*
 </td>
 </tr>
 </table>
-<p> <code>Table 2.&nbsp;<wbr> Load path when running in user mode (&#8211;user).</code> </p>
+<p> <code>Table 2.&nbsp; Load path when running in user mode (--user).</code> </p>
 <table BORDER>
 <tr VALIGN=top>
 <td><code> Path </code></td>
@@ -166,7 +166,7 @@ $HOME/.local/share/systemd/user/*
 <p> Mount points marked with <code>noauto</code> are not mounted automatically and will be ignored for the purposes of this option. If such a mount should be a requirement for this unit, direct dependencies on the mount units may be added (<i>Requires=</i> and <i>After=</i> or some other combination).</dl>
 <p> <i>OnFailureJobMode=</i></p>
 <dl>
-<dd>Takes a value of &quot;fail&quot;, &quot;replace&quot;, &quot;replace-irreversibly&quot;, &quot;isolate&quot;, &quot;flush&quot;, &quot;ignore-dependencies&quot; or &quot;ignore-requirements&quot;. Defaults to &quot;replace&quot;. Specifies how the units listed in <i>OnFailure=</i> will be enqueued. See <code><a href="/docs/linux/man/1-systemctl/">systemctl</a></code>(1)&#8217;s <code>&#8211;job-mode=</code> option for details on the possible values. If this is set to &quot;isolate&quot;, only a single unit may be listed in <i>OnFailure=</i>..</dd></dl>
+<dd>Takes a value of &quot;fail&quot;, &quot;replace&quot;, &quot;replace-irreversibly&quot;, &quot;isolate&quot;, &quot;flush&quot;, &quot;ignore-dependencies&quot; or &quot;ignore-requirements&quot;. Defaults to &quot;replace&quot;. Specifies how the units listed in <i>OnFailure=</i> will be enqueued. See <code><a href="/docs/linux/man/1-systemctl/">systemctl</a></code>(1)&#8217;s <code>--job-mode=</code> option for details on the possible values. If this is set to &quot;isolate&quot;, only a single unit may be listed in <i>OnFailure=</i>..</dd></dl>
 <p> <i>IgnoreOnIsolate=</i></p>
 <dl>
 <dd>Takes a boolean argument. If <code>true</code>, this unit will not be stopped when isolating another unit. Defaults to <code>false</code>.</dd></dl>
@@ -245,7 +245,7 @@ $HOME/.local/share/systemd/user/*
 <tr VALIGN=top>
 <td> &quot;%n&quot; </td>
 <td> Full unit name </td>
-<td> &nbsp;<wbr>
+<td> &nbsp;
 </td>
 </tr>
 <tr VALIGN=top>

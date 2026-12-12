@@ -48,11 +48,11 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;&#8216;Кошка&#8217;<br/>
-&nbsp;<wbr>&nbsp;&#8216;ネプネプ&#8217;</p>
+<p>&nbsp;&nbsp;&#8216;Кошка&#8217;<br/>
+&nbsp;&nbsp;&#8216;ネプネプ&#8217;</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;locates the first character in a sequence that conforms to given classification, using the classification table<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;locates the first character in a sequence that conforms to given classification, using the classification table<br/>
 scan_is <i>(public member function of std::ctype&lt;char&gt;)</i><br/>
 do_scan_not locates the first character in a sequence that fails given classification<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function)</i><br/>
 <code>[virtual]</code> </p>

@@ -4,6 +4,7 @@ name: "ncl_gdawk"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gdawk/"
+description: "GDAWK (Deactivate workstation) - deactivates a workstation."
 ---
 
 GDAWK (Deactivate workstation) - deactivates a workstation.

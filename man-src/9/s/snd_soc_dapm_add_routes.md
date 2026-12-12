@@ -13,8 +13,7 @@ description: "snd_soc_dapm_add_routes – Add routes between DAPM widgets"
 <h2>Arguments</h2>
 <p><i>dapm</i></p>
 <dl>
-<dd>
-</dd><dd>DAPM context</dd></dl>
+<dd>DAPM context</dd></dl>
 <p> <i>route</i></p>
 <dl>
 <dd>audio routes</dd></dl>

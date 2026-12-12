@@ -18,17 +18,17 @@ description: "alevt-date – display/set time received via Teletext"
 <dl>
 <dt><code>-set</code></dt>
 <dd> Set system time from time received via Teletext.</dd>
-<dt><code>-delta</code><i>&nbsp;<wbr>seconds</i></dt>
+<dt><code>-delta</code><i>&nbsp;seconds</i></dt>
 <dd> Maximum allowed adjustment made to the system time. The default is 7200 seconds (2 hours) and the maximum that may be given is 12 hours.</dd>
-<dt><code>-format</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-format</code><i>&nbsp;string</i></dt>
 <dd> Format string to used to print the time. Look at <code><a href="/docs/linux/man/3-strftime/">strftime</a></code>(3) for possible control sequences.</dd>
-<dt><code>-vbi</code><i>&nbsp;<wbr>device</i></dt>
+<dt><code>-vbi</code><i>&nbsp;device</i></dt>
 <dd> Use the given device name (default: /dev/vbi0).</dd>
-<dt><code>-timeout</code><i>&nbsp;<wbr>seconds</i></dt>
+<dt><code>-timeout</code><i>&nbsp;seconds</i></dt>
 <dd> If the time can&#8217;t be detected in <i>seconds</i>, the program is terminated with a SIGALRM.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version of program.</dd></dl>
 <p> Before starting this program, you have to set the TV channel with another program like <code>xawtv</code> of <code>set-tv</code>. </p>
 <p> Note: This program does <code>not</code> set the battery backed up clock of your computer. <i>clock -w</i> will do this. </p>

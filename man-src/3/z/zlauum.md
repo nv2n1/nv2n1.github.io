@@ -26,7 +26,7 @@ description: "zlauum.f –"
  If UPLO = 'L' or 'l' then the lower triangle of the result is stored,
  overwriting the factor L in A.
  This is the blocked form of the algorithm, calling Level 3 BLAS.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -52,7 +52,7 @@ description: "zlauum.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -k, the k-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

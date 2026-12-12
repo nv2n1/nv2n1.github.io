@@ -29,7 +29,7 @@ Request function
 } <code>xcb_query_text_extents_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_query_text_extents_reply_t *<code>xcb_query_text_extents_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_query_text_extents_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);
+<dd>xcb_query_text_extents_reply_t *<code>xcb_query_text_extents_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_query_text_extents_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);
 </dd></dl>
 <h2>Request Arguments</h2>
 <dl>
@@ -52,8 +52,7 @@ Request function
 <dt><i>draw_direction</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_FONT_DRAW_LEFT_TO_RIGHT</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_FONT_DRAW_RIGHT_TO_LEFT</i></dt>

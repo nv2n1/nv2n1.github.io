@@ -17,19 +17,19 @@ description: "xbrlapi – X11 BrlAPI helper for Linux/Unix"
 <p> Options are processed sequentially from left to right. If an option is specified more than once, or in case of a conflict, the rightmost specification takes precedence. </p>
 <p> The following options are supported:</p>
 <dl>
-<dt><code>-b</code> [<i>host</i>][:<i>port</i>] (<code>&#8211;brlapi=</code>)</dt>
+<dt><code>-b</code> [<i>host</i>][:<i>port</i>] (<code>--brlapi=</code>)</dt>
 <dd> The <code>BrlAPI</code> server to connect to.</dd>
-<dt><code>-a</code> <i>string</i> (<code>&#8211;auth=</code>)</dt>
+<dt><code>-a</code> <i>string</i> (<code>--auth=</code>)</dt>
 <dd> The <code>BrlAPI</code> authorization/authentication string.</dd>
-<dt><code>-d</code> <i>display</i> (<code>&#8211;display=</code>)</dt>
+<dt><code>-d</code> <i>display</i> (<code>--display=</code>)</dt>
 <dd> The <code>X</code> display to connect to. If not specified, the content of the <code>DISPLAY</code> environment variable is used.</dd>
-<dt><code>-n</code> (<code>&#8211;no-daemon</code>)</dt>
+<dt><code>-n</code> (<code>--no-daemon</code>)</dt>
 <dd> Keep xbrlapi in the foreground.</dd>
-<dt><code>-q</code> (<code>&#8211;quiet</code>)</dt>
+<dt><code>-q</code> (<code>--quiet</code>)</dt>
 <dd> Do not write any text to the braille device.</dd>
-<dt><code>-h</code> (<code>&#8211;help</code>)</dt>
+<dt><code>-h</code> (<code>--help</code>)</dt>
 <dd> Print a command line usage summary and then exit.</dd>
-<dt><code>-H</code> (<code>&#8211;full-help</code>)</dt>
+<dt><code>-H</code> (<code>--full-help</code>)</dt>
 <dd> Print a thorough command line usage summary and then exit.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> For more details on the purpose of <code>xbrlapi</code>, see <code>BrlAPI</code>&#8216;s on-line manual at [<code><a rel="nofollow" href="http://brltty.app/doc/Manual-BrlAPI/English/BrlAPI-3.html">http://brltty.app/doc/Manual-BrlAPI/English/BrlAPI-3.html</a></code>]. </p>

@@ -10,7 +10,7 @@ description: "dnssec-revoke – Set the REVOKED bit on a DNSSEC key"
 <p>dnssec-revoke &#8211; Set the REVOKED bit on a DNSSEC key</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>dnssec-revoke</code> [<code>-hr</code>] [<code>-v&nbsp;<wbr></code><i>level</i>] [<code>-K&nbsp;<wbr></code><i>directory</i>] [<code>-E&nbsp;<wbr></code><i>engine</i>] [<code>-f</code>] [<code>-R</code>] {keyfile}</dt></dl>
+<dt> <code>dnssec-revoke</code> [<code>-hr</code>] [<code>-v&nbsp;</code><i>level</i>] [<code>-K&nbsp;</code><i>directory</i>] [<code>-E&nbsp;</code><i>engine</i>] [<code>-f</code>] [<code>-R</code>] {keyfile}</dt></dl>
 <h2>Description</h2>
 <p><code>dnssec-revoke</code></p>
 <dd>reads a DNSSEC key file, sets the REVOKED bit on the key as defined in RFC 5011, and creates a new pair of key files containing the now-revoked key.</dd>

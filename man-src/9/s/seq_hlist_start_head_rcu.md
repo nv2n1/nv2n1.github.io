@@ -13,8 +13,7 @@ description: "seq_hlist_start_head_rcu – start an iteration of a hlist protect
 <h2>Arguments</h2>
 <p><i>head</i></p>
 <dl>
-<dd>
-</dd><dd>the head of the hlist</dd></dl>
+<dd>the head of the hlist</dd></dl>
 <p> <i>pos</i></p>
 <dl>
 <dd>the start position of the sequence</dd></dl>

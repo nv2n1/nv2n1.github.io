@@ -168,16 +168,14 @@ description: "isdnctrl – ISDN control device"
 <dt><code>IIOCNETBUD</code></dt>
 <dd>Handle budget accounting of an ISDN network interface.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Argument and Return:</dt>
 <dd>to be defined.</dd></dl>
 </dl>
 <dt><code>IIOCSETVER</code></dt>
 <dd>Set verbosity of link level.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Argument:</dt>
 <dd><i>arg</i> is an integer, defining the new verbose value.</dd>
 <dt>Return:</dt>
@@ -186,8 +184,7 @@ description: "isdnctrl – ISDN control device"
 <dt><code>IIOCSETGST</code></dt>
 <dd>Set global stop flag of link level.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Argument:</dt>
 <dd><i>arg</i> is an integer, defining the new stop flag value (0 or !0).</dd>
 <dt>Return:</dt>
@@ -196,8 +193,7 @@ description: "isdnctrl – ISDN control device"
 <dt><code>IIOCSETBRJ</code></dt>
 <dd>Set busreject flag of a lowlevel driver.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Argument:</dt>
 <dd><i>arg</i> should point to an <i>struct isdn_ioctl_struct</i> containing the driver&#8217;s ID and the value of the busreject flag.</dd>
 <dt>Return:</dt>

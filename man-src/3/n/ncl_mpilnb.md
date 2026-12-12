@@ -4,6 +4,7 @@ name: "ncl_mpilnb"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mpilnb/"
+description: "MPILNB - A simple utility function that finds the index of the last non-blank character in a character string."
 ---
 
 MPILNB - A simple utility function that finds the index of the last non-blank character in a character string. 

@@ -4,6 +4,7 @@ name: "ncl_cmuy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cmuy/"
+description: "CMUY - Converts from metacode coordinates to user coordinates."
 ---
 
 CMUY - Converts from metacode coordinates to user coordinates.

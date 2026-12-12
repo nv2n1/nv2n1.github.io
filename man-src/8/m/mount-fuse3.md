@@ -30,7 +30,7 @@ description: "fuse – configuration and mount options for FUSE file systems"
 <dt><code>user_allow_other</code></dt>
 <dd>Allow non-root users to specify the <code>allow_other</code> or <code>allow_root</code> mount options (see below).</dd>
 <dt>These limits are enforced by the <code>fusermount3</code> helper, so they can be avoided by filesystems that run as root.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Options</h2>
 <p>Most of the generic mount options described in <code>mount</code> are supported (<code>ro</code>, <code>rw</code>, <code>suid</code>, <code>nosuid</code>, <code>dev</code>, <code>nodev</code>, <code>exec</code>, <code>noexec</code>, <code>atime</code>, <code>noatime</code>, <code>sync</code>, <code>async</code>, <code>dirsync</code>). Filesystems are mounted with <code>nodev,nosuid</code> by default, which can only be overridden by a privileged user.</p>
 <h3>General mount options:</h3>
@@ -97,8 +97,7 @@ description: "fuse – configuration and mount options for FUSE file systems"
 <dt><code>ac_attr_timeout=T</code></dt>
 <dd>The timeout in seconds for which file attributes are cached for the purpose of checking if <code>auto_cache</code> should flush the file data on open. The default is the value of <code>attr_timeout</code></dd>
 <dt><code>noforget</code></dt>
-<dd>
-</dd><dt><code>remember=T</code></dt>
+<dt><code>remember=T</code></dt>
 <dd>Normally, libfuse assigns inodes to paths only for as long as the kernel is aware of them. With this option inodes are instead assigned for at least <code>T</code> seconds (or, in the case of <code>noforget</code>, the life-time of the filesystem). This will require more memory, but may be necessary when using applications that make use of inode numbers.</dd>
 <dt><code>modules=M1[:M2&#8230;]</code></dt>
 <dd>Add modules to the filesystem stack. Modules are pushed in the order they are specified, with the original filesystem being on the bottom of the stack. </dd>

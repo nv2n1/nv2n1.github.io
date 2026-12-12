@@ -26,7 +26,6 @@ description: "xrdp-dis – xrdp disconnect utility"
 <h2>KNOWN ISSUES</h2>
 <dl>
 <dt>This utility doesn&#8217;t support disconnecting xorgxrdp sessions so far.</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/8-xrdp/">xrdp</a></code>(8). </p>

@@ -63,8 +63,7 @@ description: "Globus Callback Spaces –"
 <dd><i>attr</i> attr to destroy, previously initialized with <code>globus_callback_space_attr_init()</code></dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_CALLBACK_ERROR_INVALID_ARGUMENT on NULL attr</dd>
 <dt>&bull;</dt>
@@ -81,8 +80,7 @@ description: "Globus Callback Spaces –"
  <i>behavior</i> storage for the behavior</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_CALLBACK_ERROR_INVALID_ARGUMENT</dd>
 <dt>&bull;</dt>
@@ -95,8 +93,7 @@ description: "Globus Callback Spaces –"
 <dd><i>attr</i> storage for the intialized attr. Must be destroyed with <code>globus_callback_space_attr_destroy()</code></dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_CALLBACK_ERROR_INVALID_ARGUMENT on NULL attr</dd>
 <dt>&bull;</dt>
@@ -112,8 +109,7 @@ description: "Globus Callback Spaces –"
  <i>behavior</i> desired behavior</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_CALLBACK_ERROR_INVALID_ARGUMENT</dd>
 <dt>&bull;</dt>
@@ -129,8 +125,7 @@ description: "Globus Callback Spaces –"
 <dd><i>space</i> space to destroy, previously initialized by <code>globus_callback_space_init()</code> or referenced with <code>globus_callback_space_reference()</code></dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_CALLBACK_ERROR_INVALID_SPACE</dd>
 <dt>&bull;</dt>
@@ -147,8 +142,7 @@ description: "Globus Callback Spaces –"
 <dd><i>space</i> storage for the handle to the space currently running</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_CALLBACK_ERROR_INVALID_ARGUMENT on NULL space</dd>
 <dt>&bull;</dt>
@@ -163,8 +157,7 @@ description: "Globus Callback Spaces –"
 <dd><i>space</i> The space to query.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>the current nesting level</dd>
 <dt>&bull;</dt>
@@ -178,8 +171,7 @@ description: "Globus Callback Spaces –"
  <i>attr</i> a space attr descibing desired behaviors. If GLOBUS_NULL, the default behavior of GLOBUS_CALLBACK_SPACE_BEHAVIOR_SINGLE is assumed. This attr is copied into the space, so it is acceptable to destroy the attr as soon as it is no longer needed</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_CALLBACK_ERROR_INVALID_ARGUMENT on NULL space</dd>
 <dt>&bull;</dt>
@@ -198,8 +190,7 @@ description: "Globus Callback Spaces –"
 <dd><i>space</i> the space to query</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_TRUE if space&#8217;s behavior is _BEHAVIOR_SINGLE</dd>
 <dt>&bull;</dt>
@@ -212,8 +203,7 @@ description: "Globus Callback Spaces –"
 <dd><i>space</i> space to reference</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_CALLBACK_ERROR_INVALID_SPACE</dd>
 <dt>&bull;</dt>

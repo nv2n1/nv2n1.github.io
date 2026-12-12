@@ -27,11 +27,11 @@ description: "QuantLib::Settings – global repository for run-time library sett
 <p>the date at which pricing is to be performed. </p>
 <p> Client code can inspect the evaluation date, as in: </p>
 <pre> Date d = Settings::instance().evaluationDate();</pre>
-<p>&nbsp;<wbr>where today&#8217;s date is returned if the evaluation date is set to the null date&nbsp;<wbr>(its default value;)&nbsp;<wbr>can set it to a new value, as in:&nbsp;<wbr> </p>
+<p>&nbsp;where today&#8217;s date is returned if the evaluation date is set to the null date&nbsp;(its default value;)&nbsp;can set it to a new value, as in:&nbsp; </p>
 <pre> Settings::instance().evaluationDate() = d;</pre>
-<p>&nbsp;<wbr>and can register with it, as in:&nbsp;<wbr> </p>
+<p>&nbsp;and can register with it, as in:&nbsp; </p>
 <pre> registerWith(Settings::instance().evaluationDate());</pre>
-<p>&nbsp;<wbr>to be notified when it is set to a new value.&nbsp;<wbr> </p>
+<p>&nbsp;to be notified when it is set to a new value.&nbsp; </p>
 <p> <code>Warning</code></p>
 <dl COMPACT>
 <dd>a notification is not sent when the evaluation date changes for natural causes&#8212;i.e., a date was not explicitly set (which results in today&#8217;s date being used for pricing) and the current date changes as the clock strikes midnight.</dd></dl>

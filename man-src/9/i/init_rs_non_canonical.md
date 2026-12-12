@@ -13,8 +13,7 @@ description: "init_rs_non_canonical – Find a matching or allocate a new rs con
 <h2>Arguments</h2>
 <p><i>symsize</i></p>
 <dl>
-<dd>
-</dd><dd>the symbol size (number of bits)</dd></dl>
+<dd>the symbol size (number of bits)</dd></dl>
 <p> <i>gffunc</i></p>
 <dl>
 <dd>pointer to function to generate the next field element, or the multiplicative identity element if given 0. Used instead of gfpoly if gfpoly is 0</dd></dl>

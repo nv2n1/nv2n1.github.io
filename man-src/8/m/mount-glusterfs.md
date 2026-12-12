@@ -7,16 +7,14 @@ url: "/docs/linux/man/8-mount-glusterfs/"
 description: "mount.glusterfs – script to mount native GlusterFS volume"
 ---
 
-<p><code>mount.glusterfs &#8211; script to mount native GlusterFS volume</code></p>
+<p><code>mount.glusterfs -- script to mount native GlusterFS volume</code></p>
 <h2>Synopsis</h2>
 <p><code>mount -t glusterfs [-o &lt;options&gt;] &lt;volumeserver&gt;:/&lt;volume&gt;</code> <code>&lt;mountpoint&gt;</code></p>
 <dl>
 <dt><code>mount -t glusterfs [-o &lt;options&gt;] &lt;server1&gt;,&lt;server2&gt;,</code></dt>
 <dd><code>&lt;server3&gt;,..&lt;serverN&gt;:/&lt;volname&gt; &lt;mount_point&gt;</code></dd>
-<dt>
-</dt><dt><code>mount -t glusterfs [-o &lt;options&gt;] &lt;path/to/volumefile&gt; &lt;mountpoint&gt;</code></dt>
-<dd>
-</dd><dd></dd></dl>
+<dt><code>mount -t glusterfs [-o &lt;options&gt;] &lt;path/to/volumefile&gt; &lt;mountpoint&gt;</code></dt>
+</dl>
 <h2>Description</h2>
 <p>This tool is part of <code><a href="/docs/linux/man/8-glusterfs/">glusterfs</a></code>(8) package, which is used to mount using GlusterFS native binary. <code>mount.glusterfs</code> is meant to be used by the <a href="/docs/linux/man/8-mount/">mount</a>(8) command for mounting native GlusterFS client. This subcommand, however, can also be used as a standalone command with limited functionality. </p>
 <h2>Options</h2>
@@ -62,24 +60,16 @@ description: "mount.glusterfs – script to mount native GlusterFS volume"
 <dd>Disable direct I/O mode in fuse kernel module</dd>
 <dt><code>congestion-threshold=</code>N</dt>
 <dd>Set fuse module&#8217;s congestion threshold to N [default: 48]</dd>
-<dt>
-</dt><dt><code>backup-volfile-servers=</code>SERVERLIST</dt>
-<dd>
-</dd><dd>Provide list of backup volfile servers in the following format [default: None] </dd>
+<dt><code>backup-volfile-servers=</code>SERVERLIST</dt>
+<dd>Provide list of backup volfile servers in the following format [default: None] </dd>
 <p> <code>$ mount -t glusterfs -obackup-volfile-servers=&lt;server2&gt;:</code> <code> &lt;server3&gt;:&#8230;:&lt;serverN&gt; &lt;server1&gt;:/&lt;volname&gt; &lt;mount_point&gt;</code> </p>
-<dt>
-</dt><dt><code>backupvolfile-server=</code>SERVER</dt>
-<dd>
-</dd><dd>Provide list of backup volfile servers in the following format [default: None] </dd>
+<dt><code>backupvolfile-server=</code>SERVER</dt>
+<dd>Provide list of backup volfile servers in the following format [default: None] </dd>
 <p> <code> $ mount -t glusterfs -obackupvolfile-server=&lt;server2&gt; &lt;server1&gt;:/&lt;volname&gt; &lt;mount_point&gt; </p>
-<dt>
-</dt><dt>fetch-attempts=</code>N</dt>
-<dd>
-</dd><dd><code>Deprecated</code> option &#8211; placed here for backward compatibility [default: 1]</dd>
-<dt>
-</dt><dt><code>background-qlen=</code>N</dt>
-<dd>
-</dd><dd>Set fuse module&#8217;s background queue length to N [default: 64]</dd>
+<dt>fetch-attempts=</code>N</dt>
+<dd><code>Deprecated</code> option &#8211; placed here for backward compatibility [default: 1]</dd>
+<dt><code>background-qlen=</code>N</dt>
+<dd>Set fuse module&#8217;s background queue length to N [default: 64]</dd>
 <dt><code>no-root-squash=</code>BOOL</dt>
 <dd>disable root squashing for the trusted client [default: off]</dd>
 <dt><code>root-squash=</code>BOOL</dt>

@@ -4,6 +4,7 @@ name: "stdchronomonthoperatorunsigned"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronomonthoperatorunsigned/"
+description: "std::chrono::month::operatorunsigned - std::chrono::month::operatorunsigned"
 ---
 
 std::chrono::month::operatorunsigned - std::chrono::month::operatorunsigned

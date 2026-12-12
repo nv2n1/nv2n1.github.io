@@ -105,15 +105,15 @@ and &quot; &lt;&lt; to3 &lt;&lt; std::hexfloat &lt;&lt; &quot; (&quot; &lt;&lt; 
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;The next representable float after 0 is 1.4012984643248170709e-45 (0x1p-149)<br/>
-&nbsp;<wbr>&nbsp;The next representable float after 1 is 1.0000001192092895508 (0x1.000002p+0)<br/>
-&nbsp;<wbr>&nbsp;The number 0.1 lies between two valid doubles:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0.09999999999999999167332731531132594682276248931884765625 (0x1.9999999999999p-4)<br/>
-&nbsp;<wbr>&nbsp;and 0.1000000000000000055511151231257827021181583404541015625 (0x1.999999999999ap-4)<br/>
-&nbsp;<wbr>&nbsp;With nextafter, next float after 0 is 0<br/>
-&nbsp;<wbr>&nbsp;With nexttoward, next float after 0 is 1.4012984643248170709e-45<br/>
-&nbsp;<wbr>&nbsp;The next representable double after 1.79769e+308 (0x1.fffffffffffffp+1023) is inf (inf)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;raised FE_OVERFLOW<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;raised FE_INEXACT<br/>
-&nbsp;<wbr>&nbsp;std::nextafter(+0.0, -0.0) gives -0.000000</p>
+<p>&nbsp;&nbsp;The next representable float after 0 is 1.4012984643248170709e-45 (0x1p-149)<br/>
+&nbsp;&nbsp;The next representable float after 1 is 1.0000001192092895508 (0x1.000002p+0)<br/>
+&nbsp;&nbsp;The number 0.1 lies between two valid doubles:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.09999999999999999167332731531132594682276248931884765625 (0x1.9999999999999p-4)<br/>
+&nbsp;&nbsp;and 0.1000000000000000055511151231257827021181583404541015625 (0x1.999999999999ap-4)<br/>
+&nbsp;&nbsp;With nextafter, next float after 0 is 0<br/>
+&nbsp;&nbsp;With nexttoward, next float after 0 is 1.4012984643248170709e-45<br/>
+&nbsp;&nbsp;The next representable double after 1.79769e+308 (0x1.fffffffffffffp+1023) is inf (inf)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raised FE_OVERFLOW<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;raised FE_INEXACT<br/>
+&nbsp;&nbsp;std::nextafter(+0.0, -0.0) gives -0.000000</p>
 <h2>See also</h2>

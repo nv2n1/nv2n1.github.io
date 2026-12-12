@@ -5,6 +5,7 @@ name: "ibv_rereg_mr"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_rereg_mr/"
+description: "ibv_rereg_mr - re-register a memory region (MR)"
 ---
 
 ibv_rereg_mr - re-register a memory region (MR) 
@@ -12,8 +13,7 @@ ibv_rereg_mr - re-register a memory region (MR)
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 int ibv_rereg_mr(struct ibv_mr *mr,
                  int flags,

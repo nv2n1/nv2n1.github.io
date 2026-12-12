@@ -101,5 +101,4 @@ enum mlx4dv_obj_type {
 <h2>AUTHORS</h2>
 <dl>
 <dt>Maor Gottlieb &lt;maorg [at] mellanox.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

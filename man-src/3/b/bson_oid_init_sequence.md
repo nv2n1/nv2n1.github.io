@@ -26,7 +26,6 @@ bson_oid_init_sequence (bson_oid_t     *oid,
 <p> Generates a new ObjectID using the 64-bit sequence. </p>
 <p> <code>NOTE</code></p>
 <dl>
-<dt>
-</dt><dd> This form of ObjectID is generally used by MongoDB replica peers only.</dd></dl>
+<dd> This form of ObjectID is generally used by MongoDB replica peers only.</dd></dl>
 <h2>COLOPHON</h2>
 <p> This page is part of libbson. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a> </p>

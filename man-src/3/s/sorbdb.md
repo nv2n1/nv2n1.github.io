@@ -18,8 +18,7 @@ description: "sorbdb.f –"
 <p> <code>SORBDB</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  SORBDB simultaneously bidiagonalizes the blocks of an M-by-M
  partitioned orthogonal matrix X:
@@ -38,11 +37,10 @@ description: "sorbdb.f –"
  B11, B12, B21, and B22 are Q-by-Q bidiagonal matrices represented
  implicitly by angles THETA, PHI.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>TRANS</i> </dd>
+<dd> <i>TRANS</i> </dd>
 <pre>
           TRANS is CHARACTER
           = 'T':      X, U1, U2, V1T, and V2T are stored in row-major
@@ -180,22 +178,19 @@ else LDX22 &gt;= M &#8211; Q.</p>
           = 0:  successful exit.
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2013</dd></dl>
+<dd> November 2013</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
   The bidiagonal blocks B11, B12, B21, and B22 are represented
   implicitly by angles THETA(1), ..., THETA(Q) and PHI(1), ...,
@@ -207,11 +202,10 @@ else LDX22 &gt;= M &#8211; Q.</p>
   reflectors. See SORCSD for details on generating P1, P2, Q1, and Q2
   using SORGQR and SORGLQ.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>References: </code></p>
 <dl>
-<dt>
-</dt><dd> [1] Brian D. Sutton. Computing the complete CS decomposition. Numer. Algorithms, 50(1):33-65, 2009.</dd></dl>
+<dd> [1] Brian D. Sutton. Computing the complete CS decomposition. Numer. Algorithms, 50(1):33-65, 2009.</dd></dl>
 <p> Definition at line 286 of file sorbdb.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -22,8 +22,7 @@ void ares_process(ares_channel channel, fd_set *read_fds,
 <h3>EXAMPLE</h3>
 <p> The following code fragment waits for all pending queries on a channel to complete: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 int nfds, count;
 fd_set readers, writers;

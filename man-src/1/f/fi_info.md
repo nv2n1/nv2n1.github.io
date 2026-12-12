@@ -5,6 +5,7 @@ name: "fi_info"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fi_info/"
+description: "fi_info - Simple utility to query for fabric interfaces"
 ---
 
 fi_info - Simple utility to query for fabric interfaces 
@@ -12,8 +13,7 @@ fi_info - Simple utility to query for fabric interfaces
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 &amp;nbsp;
 fi_info &amp;nbsp;
 [OPTIONS]
@@ -64,8 +64,7 @@ fi_info &amp;nbsp;
 <h2>USAGE EXAMPLES</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 $&nbsp;fi_info -n 30.0.11.1 -p usnic -t FI_EP_DGRAM
 </pre></dd></dl>
  
@@ -78,8 +77,7 @@ $&nbsp;fi_info -n 30.0.11.1 -p usnic -t FI_EP_DGRAM
 
  By default fi_info will output a summary of the fabric interfaces discovered:
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 $ &amp;nbsp;
 ./ fi_info - n 30.0.11.1 - p usnic - t FI_EP_DGRAM provider : usnic &amp;nbsp;
 &amp;nbsp;

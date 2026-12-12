@@ -10,7 +10,7 @@ description: "yasm_parsers – Yasm Supported Parsers (Assembler Syntaxes)"
 <p>yasm_parsers &#8211; Yasm Supported Parsers (Assembler Syntaxes)</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>yasm</code> <code>-p&nbsp;<wbr></code><i>parser</i> [<code>-r&nbsp;<wbr></code><i>preproc</i>] <i>&#8230;</i></dt></dl>
+<dt> <code>yasm</code> <code>-p&nbsp;</code><i>parser</i> [<code>-r&nbsp;</code><i>preproc</i>] <i>&#8230;</i></dt></dl>
 <h2>Description</h2>
 <dd>The standard Yasm distribution includes a number of modules for different parsers (assembler syntaxes). </dd>
 <p> The parser is selected on the <code><a href="/docs/linux/man/1-yasm/">yasm</a></code>(1) command line by use of the <code>-p </code><i>parser</i> command line option.</p>

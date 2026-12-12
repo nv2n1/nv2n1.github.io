@@ -4,6 +4,7 @@ name: "withfloors"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-withfloors/"
+description: "QuantLib::CmsLeg - helper class building a sequence of capped/floored cms-rate coupons"
 ---
 
 QuantLib::CmsLeg - helper class building a sequence of capped/floored cms-rate coupons 

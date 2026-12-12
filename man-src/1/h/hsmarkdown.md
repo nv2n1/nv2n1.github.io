@@ -5,6 +5,7 @@ name: "hsmarkdown"
 section: "1"
 letter: "h"
 url: "/docs/linux/man/1-hsmarkdown/"
+description: "hsmarkdown - convert markdown-formatted text to HTML"
 ---
 
 hsmarkdown - convert markdown-formatted text to HTML 
@@ -24,7 +25,7 @@ hsmarkdown - convert markdown-formatted text to HTML
  If no input-file is specified, input is read from stdin. Otherwise, the input-files are concatenated (with a blank line between each) and used as input. Output goes to stdout by default. For output to a file, use shell redirection: 
 
  
-hsmarkdown input.txt&nbsp;<wbr>&gt;&nbsp;<wbr>output.html 
+hsmarkdown input.txt&nbsp;&gt;&nbsp;output.html 
 
  hsmarkdown is implemented as a symlink to the <a HREF="/docs/linux/man/1-pandoc/">pandoc</a>(1) executable. When called under the name hsmarkdown, pandoc behaves as if it had been called with the options --from markdown --to html --strict and disables all other options. (Command-line options will be interpreted as filenames, as they are by Markdown.pl.)
 

@@ -17,7 +17,7 @@ description: "anytopnm – attempt to convert an unknown type of image file to a
 <p> The type of the output file depends on the input image. </p>
 <p> If <code>file</code> indicates that the input file is compressed (either via Unix compress, gzip, or bzip compression), <code>anytopnm</code> uncompresses it and proceeds as above with the uncompressed result. </p>
 <p> If <code>file</code> indicates that the input file is encoded by uuencode or btoa, <code>anytopnm</code> decodes it and proceeds as above with the decoded result. </p>
-<p> If <i>file</i> is <code>&#8211;</code> or not given, <code>anytopnm</code> takes its input from Standard Input. </p>
+<p> If <i>file</i> is <code>--</code> or not given, <code>anytopnm</code> takes its input from Standard Input. </p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-pnmfile/">pnmfile</a></code>(1), <code><a href="/docs/linux/man/5-pnm/">pnm</a></code>(5), <code><a href="/docs/linux/man/1-file/">file</a></code>(1) </p>
 <h2>AUTHOR</h2>

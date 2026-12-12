@@ -20,23 +20,23 @@ Helper variable template template&lt; class T, class U &gt;                     
 <p>Inherited from std::integral_constant </p>
 <h2>Member constants</h2>
 <p>value true if T and U is the same type , false otherwise<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member constant)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member constant)</i><br/>
 <code>[static]</code></p>
 <h2>Member functions</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts the object to bool, returns value<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts the object to bool, returns value<br/>
 operator bool <i>(public member function)</i> </p>
 <p>operator() returns value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i><br/>
 <i>(C++14)</i></p>
 <h2>Member types</h2>
 <p>Type Definition<br/>
 value_type bool<br/>
 type std::integral_constant&lt;bool, value&gt;</p>
 <h2>Possible implementation</h2>
-<p>&nbsp;<wbr>&nbsp;template&lt;class T, class U&gt;<br/>
-&nbsp;<wbr>&nbsp;struct is_same : std::false_type {}; </p>
-<p>&nbsp;<wbr>&nbsp;template&lt;class T&gt;<br/>
-&nbsp;<wbr>&nbsp;struct is_same&lt;T, T&gt; : std::true_type {};</p>
+<p>&nbsp;&nbsp;template&lt;class T, class U&gt;<br/>
+&nbsp;&nbsp;struct is_same : std::false_type {}; </p>
+<p>&nbsp;&nbsp;template&lt;class T&gt;<br/>
+&nbsp;&nbsp;struct is_same&lt;T, T&gt; : std::true_type {};</p>
 <h2>Example</h2>
 <p>// Run this code </p>
 <pre><code>#include &lt;iostream&gt;
@@ -80,25 +80,25 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;true<br/>
-&nbsp;<wbr>&nbsp;false<br/>
-&nbsp;<wbr>&nbsp;&#8212;&#8211;<br/>
-&nbsp;<wbr>&nbsp;false<br/>
-&nbsp;<wbr>&nbsp;&#8212;&#8211;<br/>
-&nbsp;<wbr>&nbsp;true<br/>
-&nbsp;<wbr>&nbsp;false<br/>
-&nbsp;<wbr>&nbsp;true<br/>
-&nbsp;<wbr>&nbsp;&#8212;&#8211;<br/>
-&nbsp;<wbr>&nbsp;true<br/>
-&nbsp;<wbr>&nbsp;false<br/>
-&nbsp;<wbr>&nbsp;false</p>
+<p>&nbsp;&nbsp;true<br/>
+&nbsp;&nbsp;false<br/>
+&nbsp;&nbsp;&#8212;&#8211;<br/>
+&nbsp;&nbsp;false<br/>
+&nbsp;&nbsp;&#8212;&#8211;<br/>
+&nbsp;&nbsp;true<br/>
+&nbsp;&nbsp;false<br/>
+&nbsp;&nbsp;true<br/>
+&nbsp;&nbsp;&#8212;&#8211;<br/>
+&nbsp;&nbsp;true<br/>
+&nbsp;&nbsp;false<br/>
+&nbsp;&nbsp;false</p>
 <h2>See also</h2>
 <p>is_integral checks if a type is an integral type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i><br/>
 make_signed makes the given integral type signed<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i><br/>
 make_unsigned makes the given integral type unsigned<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i> </p>

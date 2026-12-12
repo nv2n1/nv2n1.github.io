@@ -13,8 +13,7 @@ description: "call_netdevice_notifiers – call all network notifier blocks"
 <h2>Arguments</h2>
 <p><i>val</i></p>
 <dl>
-<dd>
-</dd><dd>value passed unmodified to notifier function</dd></dl>
+<dd>value passed unmodified to notifier function</dd></dl>
 <p> <i>dev</i></p>
 <dl>
 <dd>net_device pointer passed unmodified to notifier function</dd></dl>

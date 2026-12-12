@@ -18,8 +18,7 @@ description: "cgees.f –"
 <p> <code> CGEES computes the eigenvalues, the Schur form, and, optionally, the matrix of Schur vectors for GE matrices</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CGEES computes for an N-by-N complex nonsymmetric matrix A, the
  eigenvalues, the Schur form T, and, optionally, the matrix of Schur
@@ -30,11 +29,10 @@ description: "cgees.f –"
  invariant subspace corresponding to the selected eigenvalues.
  A complex matrix is in Schur form if it is upper triangular.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOBVS</i> </dd>
+<dd> <i>JOBVS</i> </dd>
 <pre>
           JOBVS is CHARACTER*1
           = 'N': Schur vectors are not computed;
@@ -142,18 +140,16 @@ if JOBVS
                                         SELECT =.TRUE..This could also be caused by
                                                     underflow due to scaling.
 </code></pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 197 of file cgees.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

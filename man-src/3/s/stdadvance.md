@@ -4,6 +4,7 @@ name: "stdadvance"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdadvance/"
+description: "std::advance - std::advance"
 ---
 
 std::advance - std::advance
@@ -59,12 +60,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;4
+&nbsp;&nbsp;4
 
 <h2>See also</h2>
 
 next increment an iterator 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the distance between two iterators 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the distance between two iterators 
 distance <i>(function template)</i> 

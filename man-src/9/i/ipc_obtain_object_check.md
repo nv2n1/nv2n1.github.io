@@ -13,8 +13,7 @@ description: "ipc_obtain_object_check –"
 <h2>Arguments</h2>
 <p><i>ids</i></p>
 <dl>
-<dd>
-</dd><dd>ipc identifier set</dd></dl>
+<dd>ipc identifier set</dd></dl>
 <p> <i>id</i></p>
 <dl>
 <dd>ipc id to look for</dd></dl>

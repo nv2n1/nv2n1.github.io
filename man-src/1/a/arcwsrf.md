@@ -14,24 +14,24 @@ description: "arcwsrf – run WSRF query against service"
 <h2>SYNOPSIS</h2>
 <p> <code>arcwsrf [options] service_url [query]</code> </p>
 <h2>OPTIONS</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>-h, &#8211;help&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Show help options<br/>
-&nbsp;<wbr>&nbsp;<wbr>-p, &#8211;property=[-]name&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Request for specific Resource Property<br/>
-&nbsp;<wbr>&nbsp;<wbr>-t, &#8211;timeout=seconds&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>timeout in seconds&nbsp;<wbr>(default 20)<br/>
-&nbsp;<wbr>&nbsp;<wbr>-z, &#8211;conffile=filename&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>configuration file&nbsp;<wbr>(default&nbsp;<wbr>~/.arc/client.conf)<br/>
-&nbsp;<wbr>&nbsp;<wbr>-d, &#8211;debug=debuglevel&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>FATAL, ERROR, WARNING, INFO, VERBOSE or DEBUG<br/>
-&nbsp;<wbr>&nbsp;<wbr>-v, &#8211;version&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>print version information </p>
+<p>&nbsp;&nbsp;-h, &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Show help options<br/>
+&nbsp;&nbsp;-p, &#8211;property=[-]name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Request for specific Resource Property<br/>
+&nbsp;&nbsp;-t, &#8211;timeout=seconds&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;timeout in seconds&nbsp;(default 20)<br/>
+&nbsp;&nbsp;-z, &#8211;conffile=filename&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;configuration file&nbsp;(default&nbsp;~/.arc/client.conf)<br/>
+&nbsp;&nbsp;-d, &#8211;debug=debuglevel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FATAL, ERROR, WARNING, INFO, VERBOSE or DEBUG<br/>
+&nbsp;&nbsp;-v, &#8211;version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print version information </p>
 <dl>
-<dt><code>-p</code>, <code>&#8211;property</code></dt>
+<dt><code>-p</code>, <code>--property</code></dt>
 <dd> request specific Resource Property.</dd>
-<dt><code>-t</code>, <code>&#8211;timeout</code>=<i>seconds</i></dt>
+<dt><code>-t</code>, <code>--timeout</code>=<i>seconds</i></dt>
 <dd> timeout in seconds (default 20)</dd>
-<dt><code>-z</code>, <code>&#8211;conffile</code>=<i>filename</i></dt>
+<dt><code>-z</code>, <code>--conffile</code>=<i>filename</i></dt>
 <dd> configuration file (default ~/.arc/client.conf)</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code>=<i>debuglevel</i></dt>
+<dt><code>-d</code>, <code>--debug</code>=<i>debuglevel</i></dt>
 <dd> FATAL, ERROR, WARNING, INFO, VERBOSE or DEBUG</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> print version information</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> print help </dd>
 </dl>
 <h2>ARGUMENTS</h2>
@@ -45,7 +45,7 @@ description: "arcwsrf – run WSRF query against service"
 <h2>FILES</h2>
 <dl>
 <dt><code>~/.arc/client.conf</code></dt>
-<dd> Some options can be given default values by specifying them in the ARC client configuration file. By using the <code>&#8211;conffile</code> option a different configuration file can be used than the default. </dd>
+<dd> Some options can be given default values by specifying them in the ARC client configuration file. By using the <code>--conffile</code> option a different configuration file can be used than the default. </dd>
 </dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>

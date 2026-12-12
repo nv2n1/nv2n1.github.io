@@ -4,6 +4,7 @@ name: "mce-inject"
 section: "8"
 letter: "m"
 url: "/docs/linux/man/8-mce-inject/"
+description: "mce-inject - Inject machine checks into x86 kernel for testing"
 ---
 
 mce-inject - Inject machine checks into x86 kernel for testing

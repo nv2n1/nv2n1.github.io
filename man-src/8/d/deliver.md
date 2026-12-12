@@ -8,13 +8,13 @@ url: "/docs/linux/man/8-deliver/"
 description: "deliver – deliver mail to an IMAP mailbox"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>deliver &#8211; deliver mail to an IMAP mailbox</p>
 <h2>Synopsis</h2>
 <p><code>deliver</code> [ <code>-C</code> <i>config-file</i> ] [ <code>-d</code> ] [ <code>-r</code> <i>address</i> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>[ <code>-f</code> <i>address</i> ] [ <code>-m</code> <i>mailbox</i> ] [ <code>-a</code> <i>auth-id</i> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>[ <code>-q</code> ] [ <i>userid</i> ]&#8230;<br/>
+<p>&nbsp;&nbsp;[ <code>-f</code> <i>address</i> ] [ <code>-m</code> <i>mailbox</i> ] [ <code>-a</code> <i>auth-id</i> ] </p>
+<p>&nbsp;&nbsp;[ <code>-q</code> ] [ <i>userid</i> ]&#8230;<br/>
  <code>deliver</code> [ <code>-C</code> <i>config-file</i> ] <code>-l</code></p>
 <h2>Description</h2>
 <p><i>Deliver</i> reads a message from the standard input and delivers it to one or more IMAP mailboxes. </p>
@@ -44,6 +44,6 @@ description: "deliver – deliver mail to an IMAP mailbox"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-lmtpd/">lmtpd</a>(8)</code> </p>

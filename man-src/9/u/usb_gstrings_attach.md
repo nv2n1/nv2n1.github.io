@@ -13,8 +13,7 @@ description: "usb_gstrings_attach – attach gadget strings to a cdev and assign
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>the device whose string descriptor IDs are being allocated and attached.</dd></dl>
+<dd>the device whose string descriptor IDs are being allocated and attached.</dd></dl>
 <p> <i>sp</i></p>
 <dl>
 <dd>an array of usb_gadget_strings to attach.</dd></dl>

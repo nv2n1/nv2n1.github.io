@@ -10,14 +10,14 @@ description: "certmaster-getcert"
 
 <p> certmaster-getcert</p>
 <h2>SYNOPSIS</h2>
-<p>&nbsp;<wbr>certmaster-getcert request&nbsp;<wbr>[options]<br/>
-&nbsp;<wbr>certmaster-getcert resubmit&nbsp;<wbr>[options]<br/>
-&nbsp;<wbr>certmaster-getcert start-tracking&nbsp;<wbr>[options]<br/>
-&nbsp;<wbr>certmaster-getcert status&nbsp;<wbr>[options]<br/>
-&nbsp;<wbr>certmaster-getcert stop-tracking&nbsp;<wbr>[options]<br/>
-&nbsp;<wbr>certmaster-getcert list&nbsp;<wbr>[options]<br/>
-&nbsp;<wbr>certmaster-getcert list-cas&nbsp;<wbr>[options]<br/>
-&nbsp;<wbr>certmaster-getcert refresh-cas&nbsp;<wbr>[options] </p>
+<p>&nbsp;certmaster-getcert request&nbsp;[options]<br/>
+&nbsp;certmaster-getcert resubmit&nbsp;[options]<br/>
+&nbsp;certmaster-getcert start-tracking&nbsp;[options]<br/>
+&nbsp;certmaster-getcert status&nbsp;[options]<br/>
+&nbsp;certmaster-getcert stop-tracking&nbsp;[options]<br/>
+&nbsp;certmaster-getcert list&nbsp;[options]<br/>
+&nbsp;certmaster-getcert list-cas&nbsp;[options]<br/>
+&nbsp;certmaster-getcert refresh-cas&nbsp;[options] </p>
 <h2>DESCRIPTION</h2>
 <p> The <i>certmaster-getcert</i> tool issues requests to a org.fedorahosted.certmonger service on behalf of the invoking user. It can ask the service to begin enrollment, optionally generating a key pair to use, it can ask the service to begin monitoring a certificate in a specified location for expiration, and optionally to refresh it when expiration nears, it can list the set of certificates that the service is already monitoring, or it can list the set of CAs that the service is capable of using. </p>
 <p> If no command is given as the first command-line argument, <i>certmaster-getcert</i> will print short usage information for each of its functions. </p>

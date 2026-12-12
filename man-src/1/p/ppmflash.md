@@ -5,6 +5,7 @@ name: "ppmflash"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppmflash/"
+description: "ppmflash - brighten a picture up to complete white-out"
 ---
 
 ppmflash - brighten a picture up to complete white-out 

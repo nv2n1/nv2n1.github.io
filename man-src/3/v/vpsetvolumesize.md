@@ -14,8 +14,7 @@ description: "vpSetVolumeSize – define the dimensions of a volume"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpSetVolumeSize(</code><i>vpc, xlen, ylen, zlen</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>xlen, ylen, zlen;</i></dd></dl>
 <h2>Arguments</h2>
 <dl>

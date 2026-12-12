@@ -13,8 +13,7 @@ description: "skb_clone – duplicate an sk_buff"
 <h2>Arguments</h2>
 <p><i>skb</i></p>
 <dl>
-<dd>
-</dd><dd>buffer to clone</dd></dl>
+<dd>buffer to clone</dd></dl>
 <p> <i>gfp_mask</i></p>
 <dl>
 <dd>allocation priority</dd></dl>

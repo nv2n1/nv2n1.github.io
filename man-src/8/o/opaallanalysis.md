@@ -30,24 +30,20 @@ description: "opaallanalysis"
 <dt>-p <i>ports</i></dt>
 <dd>List of local HFI ports used to access fabric(s) for analysis. Default is the first active port. Specified as HFI:port as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0:0 First active port in system.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0: <i>y</i> Port <i>y</i> within system.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
-<dd>&nbsp;<wbr><i>x</i>:0&nbsp;<wbr> First active port on HFI <i>x</i>.</dd></dl>
+<dl>
+<dd>&nbsp;<i>x</i>:0&nbsp; First active port on HFI <i>x</i>.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
-<dd>&nbsp;<wbr><i>x</i>:&nbsp;<wbr><i>y</i>&nbsp;<wbr> HFI <i>x</i>, port <i>y</i>.</dd></dl>
+<dl>
+<dd>&nbsp;<i>x</i>:&nbsp;<i>y</i>&nbsp; HFI <i>x</i>, port <i>y</i>.</dd></dl>
 </dl>
 <dt>-F#8217#160; <i>chassisfile</i></dt>
 <dd>File with a chassis in a cluster. Default = /etc/sysconfig/opa/chassis</dd>

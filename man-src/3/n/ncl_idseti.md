@@ -4,6 +4,7 @@ name: "ncl_idseti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_idseti/"
+description: "IDSETI - Provides a new integer value for a Bivar parameter."
 ---
 
 IDSETI - Provides a new integer value for a Bivar parameter. 

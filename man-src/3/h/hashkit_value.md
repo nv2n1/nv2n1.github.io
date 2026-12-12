@@ -13,7 +13,7 @@ description: "hashkit_value – libhashkit Documentation"
 <h2>SYNOPSIS</h2>
 <p> #include &lt;libhashkit/hashkit.h&gt;</p>
 <dl>
-<dt><code>uint32_t hashkit_value(hashkit_st</code><i>&nbsp;<wbr>*hash</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>)</dt>
+<dt><code>uint32_t hashkit_value(hashkit_st</code><i>&nbsp;*hash</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>)</dt>
 <dd>
 <p> Compile and link with -lhashkit</dd></dl>
 <h2>DESCRIPTION</h2>

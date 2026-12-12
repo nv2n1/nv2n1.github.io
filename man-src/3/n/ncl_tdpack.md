@@ -4,6 +4,7 @@ name: "ncl_tdpack"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdpack/"
+description: "Tdpack - A set of routines allowing one to draw representations of three-dimensional objects."
 ---
 
 Tdpack - A set of routines allowing one to draw representations of three-dimensional objects.
@@ -14,14 +15,14 @@ TDPACK (which stands for &quot;Three Dimensional PACKage&quot;) is a collection 
 
  Tdpack consists of the following routines:
 <dl><dt>Initialization Routines:
-</dt><dd></dd><dt> TDINIT -
+</dt><dt> TDINIT -
 </dt><dd>Define eye position, line of sight, up direction, and stereo flag.
 </dd><dt> TDPARA -
 </dt><dd>Define the reference parallelogram.
 </dd><dt> TDCLRS -
 </dt><dd>Define colors for TDPACK.
 </dd><dt>Parameter-Access Routines:
-</dt><dd></dd><dt> TDGETI -
+</dt><dt> TDGETI -
 </dt><dd>Get the integer value of an internal parameter.
 </dd><dt> TDGETR -
 </dt><dd>Get the real value of an internal parameter.
@@ -34,31 +35,31 @@ TDPACK (which stands for &quot;Three Dimensional PACKage&quot;) is a collection 
 </dd><dt> TDSTRS -
 </dt><dd>Define a specified rendering style.
 </dd><dt>Point-Transforming Routines:
-</dt><dd></dd><dt> TDPRPT -
+</dt><dt> TDPRPT -
 </dt><dd>Project from 3-space to the projection plane.
 </dd><dt> TDPRPA -
 </dt><dd>Project from 3-space to the plane of the reference parallelogram.
 </dd><dt> TDPRPI -
 </dt><dd>Project from the plane of the reference parallelogram to 3-space.
 </dd><dt>Line-Drawing Routines:
-</dt><dd></dd><dt> TDLINE -
+</dt><dt> TDLINE -
 </dt><dd>Draw the projection of a line in 3-space.
 </dd><dt> TDLNPA -
 </dt><dd>Draw the projection of a line in the plane of the reference parallelogram.
 </dd><dt>Grid-Drawing Routines:
-</dt><dd></dd><dt> TDGRDS -
+</dt><dt> TDGRDS -
 </dt><dd>Draw the grids on all the faces of a box in 3-space.
 </dd><dt> TDGRID -
 </dt><dd>Draw the grid on a particular face of a box in 3-space.
 </dd><dt>Label-Drawing Routines:
-</dt><dd></dd><dt> TDLBLS -
+</dt><dt> TDLBLS -
 </dt><dd>Draw labels for all faces of a box in 3-space.
 </dd><dt> TDLBLA -
 </dt><dd>Draw labels for a particular face of a box in 3-space.
 </dd><dt> TDPLCH -
 </dt><dd>Draw characters in the plane of the reference parallelogram.
 </dd><dt>Surface-Drawing Routines:
-</dt><dd></dd><dt> TDDTRI -
+</dt><dt> TDDTRI -
 </dt><dd>Draw triangles defined by a triangle list.
 </dd><dt> TDSTRI -
 </dt><dd>Add triangles defining a simple surface to a triangle list.

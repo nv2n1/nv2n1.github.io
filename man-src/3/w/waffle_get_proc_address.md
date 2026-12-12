@@ -14,8 +14,7 @@ void *waffle_get_proc_address(const char *name);</code></pre>
 <h2>Description</h2>
 <p><code>waffle_get_proc_address()</code></p>
 <dl>
-<dd>
-</dd><dd>On GLX, this redirects to <code>glXGetProcAddress</code>(3). On EGL, this redirects to <code>eglGetProcAddress</code>(3). On CGL, this function returns <code>NULL</code> because there exists no <code>CGLGetProcAdress()</code>. On WGL, this redirects to <code>wglGetProcAddress</code>(3). </dd>
+<dd>On GLX, this redirects to <code>glXGetProcAddress</code>(3). On EGL, this redirects to <code>eglGetProcAddress</code>(3). On CGL, this function returns <code>NULL</code> because there exists no <code>CGLGetProcAdress()</code>. On WGL, this redirects to <code>wglGetProcAddress</code>(3). </dd>
 <p> Some aspects of this function&#8217;s behavior are platform-specific and non-intuitive. For example, </p>
 <dl>
 <dd>&bull; If the queried function is not available, <code>waffle_get_proc_address()</code> may return a non-null pointer.</dd></dl>

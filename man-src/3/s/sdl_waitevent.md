@@ -4,6 +4,7 @@ name: "sdl_waitevent"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_waitevent/"
+description: "SDL_WaitEvent - Waits indefinitely for the next available event."
 ---
 
 SDL_WaitEvent - Waits indefinitely for the next available event.

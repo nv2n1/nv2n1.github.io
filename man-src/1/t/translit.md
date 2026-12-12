@@ -16,16 +16,16 @@ description: "translit – transliterate text between various writing systems"
 <p> It utilizes the Perl module Lingua::Translit to accomplish this task and follows the provided transliteration standards as strict as possible. </p>
 <p> <code>translit</code> regards the following commandline switches:</p>
 <dl>
-<dt><code>&#8211;trans</code>, <code>-t</code> <i>name</i></dt>
+<dt><code>--trans</code>, <code>-t</code> <i>name</i></dt>
 <dd> Use the transliteration standard named <i>name</i>.</dd>
-<dt><code>&#8211;reverse</code>, <code>-r</code></dt>
+<dt><code>--reverse</code>, <code>-r</code></dt>
 <dd> Transliterate in reverse direction. </dd>
-<p> <code>NOTE</code>: Not every transliteration is capable of being reversed. If unsure, have a look at the list of supported transliterations using the <code>&#8211;list</code> switch.</p>
-<dt><code>&#8211;infile</code>, <code>-i</code> <i></i><i>FILE</i><i></i></dt>
+<p> <code>NOTE</code>: Not every transliteration is capable of being reversed. If unsure, have a look at the list of supported transliterations using the <code>--list</code> switch.</p>
+<dt><code>--infile</code>, <code>-i</code> <i></i><i>FILE</i><i></i></dt>
 <dd> Read text from <i></i><i>FILE</i><i></i>. Defaults to STDIN.</dd>
-<dt><code>&#8211;outfile</code>, <code>-o</code> <i></i><i>FILE</i><i></i></dt>
+<dt><code>--outfile</code>, <code>-o</code> <i></i><i>FILE</i><i></i></dt>
 <dd> Write the transliterated text to <i></i><i>FILE</i><i></i>. Defaults to STDOUT.</dd>
-<dt><code>&#8211;list</code>, <code>-l</code></dt>
+<dt><code>--list</code>, <code>-l</code></dt>
 <dd> Print a list of supported transliterations showing their</dd>
 <dl>
 <dl>
@@ -38,9 +38,9 @@ description: "translit – transliterate text between various writing systems"
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;verbose</code>, <code>-v</code></dt>
+<dt><code>--verbose</code>, <code>-v</code></dt>
 <dd> Print verbose status messages to STDERR.</dd>
-<dt><code>&#8211;help</code>, <code>-h</code></dt>
+<dt><code>--help</code>, <code>-h</code></dt>
 <dd> Show a short help text introducing command line switches only.</dd></dl>
 <h2>RESTRICTIONS</h2>
 <p> The input has to be UTF-8 encoded.</p>

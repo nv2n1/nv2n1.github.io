@@ -4,6 +4,7 @@ name: "stdexperimentalin_place"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalin_place/"
+description: "std::experimental::in_place - std::experimental::in_place"
 ---
 
 std::experimental::in_place - std::experimental::in_place
@@ -24,5 +25,5 @@ in_place_type_t_
 in_place_index_t 
 <i>(C++17)</i> 
 optional a wrapper that may or may not hold an object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++17)</i> 

@@ -18,36 +18,36 @@ description: "sphinx-apidoc – Sphinx API doc generator tool"
 <p> If you document scripts (as opposed to library modules), make sure their main routine is protected by a <code>if __name__ == &#8216;__main__&#8217;</code> condition.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-o</code><i>&nbsp;<wbr>&lt;outputdir&gt;</i></dt>
+<dt><code>-o</code><i>&nbsp;&lt;outputdir&gt;</i></dt>
 <dd> Directory to place the output files. If it does not exist, it is created.</dd>
-<dt><code>-f</code>,<code> &#8211;force</code></dt>
+<dt><code>-f</code>,<code> --force</code></dt>
 <dd> Usually, apidoc does not overwrite files, unless this option is given.</dd>
-<dt><code>-l</code>,<code> &#8211;follow-links</code></dt>
+<dt><code>-l</code>,<code> --follow-links</code></dt>
 <dd> Follow symbolic links.</dd>
-<dt><code>-n</code>,<code> &#8211;dry-run</code></dt>
+<dt><code>-n</code>,<code> --dry-run</code></dt>
 <dd> If given, apidoc does not create any files.</dd>
-<dt><code>-s</code><i>&nbsp;<wbr>&lt;suffix&gt;</i></dt>
+<dt><code>-s</code><i>&nbsp;&lt;suffix&gt;</i></dt>
 <dd> Suffix for the source files generated, default is <code>rst</code>.</dd>
-<dt><code>-d</code><i>&nbsp;<wbr>&lt;maxdepth&gt;</i></dt>
+<dt><code>-d</code><i>&nbsp;&lt;maxdepth&gt;</i></dt>
 <dd> Maximum depth for the generated table of contents file.</dd>
-<dt><code>-T</code>,<code> &#8211;no-toc</code></dt>
+<dt><code>-T</code>,<code> --no-toc</code></dt>
 <dd> Do not create a table of contents file.</dd>
-<dt><code>-F</code>,<code> &#8211;full</code></dt>
+<dt><code>-F</code>,<code> --full</code></dt>
 <dd> If given, a full Sphinx project is generated (<code>conf.py</code>, <code>Makefile</code> etc.) using sphinx-quickstart.</dd>
-<dt><code>-e</code>,<code> &#8211;separate</code></dt>
+<dt><code>-e</code>,<code> --separate</code></dt>
 <dd> Put each module file in its own page.</dd>
-<dt><code>-E</code>,<code> &#8211;no-headings</code></dt>
+<dt><code>-E</code>,<code> --no-headings</code></dt>
 <dd> Don&#8217;t create headings for the modules/packages</dd>
-<dt><code>-P</code>,<code> &#8211;private</code></dt>
+<dt><code>-P</code>,<code> --private</code></dt>
 <dd> Include &quot;_private&quot; modules </dd>
 <p> These options are used with <code>-F</code>:</p>
-<dt><code>-H</code><i>&nbsp;<wbr>&lt;project&gt;</i></dt>
+<dt><code>-H</code><i>&nbsp;&lt;project&gt;</i></dt>
 <dd> Project name to put into the configuration.</dd>
-<dt><code>-A</code><i>&nbsp;<wbr>&lt;author&gt;</i></dt>
+<dt><code>-A</code><i>&nbsp;&lt;author&gt;</i></dt>
 <dd> Author name(s) to put into the configuration.</dd>
-<dt><code>-V</code><i>&nbsp;<wbr>&lt;version&gt;</i></dt>
+<dt><code>-V</code><i>&nbsp;&lt;version&gt;</i></dt>
 <dd> Project version.</dd>
-<dt><code>-R</code><i>&nbsp;<wbr>&lt;release&gt;</i></dt>
+<dt><code>-R</code><i>&nbsp;&lt;release&gt;</i></dt>
 <dd> Project release.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/1-sphinx-build/">sphinx-build</a>(1)</i></p>

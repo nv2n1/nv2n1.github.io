@@ -5,6 +5,7 @@ name: "ctanbib"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-ctanbib/"
+description: "ctanbib - retrieve bibliographic information for packages hosted on CTAN."
 ---
 
 ctanbib - retrieve bibliographic information for packages hosted on CTAN. 

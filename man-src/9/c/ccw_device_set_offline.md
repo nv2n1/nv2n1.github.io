@@ -13,8 +13,7 @@ description: "ccw_device_set_offline – disable a ccw device for I/O"
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>target ccw device</dd></dl>
+<dd>target ccw device</dd></dl>
 <h2>Description</h2>
 <p>This function calls the driver&#8217;s <code>set_offline</code> function for <i>cdev</i>, if given, and then disables <i>cdev</i>.</p>
 <h2>Return</h2>

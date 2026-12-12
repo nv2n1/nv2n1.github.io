@@ -29,10 +29,10 @@ description: "systemd-bless-boot.service, systemd-bless-boot – Mark current bo
 <p> <code>indeterminate</code></p>
 <dl>
 <dd>This command undoes any marking of the current boot loader entry file or unified kernel image file as good or bad. This is implemented by renaming the boot loader entry file or unified kernel image file back to the path encoded in the <i>LoaderBootCountPath</i> EFI variable.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Print a short help text and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Print a short version string and exit.</dd></dl>
 <h2>See Also</h2>

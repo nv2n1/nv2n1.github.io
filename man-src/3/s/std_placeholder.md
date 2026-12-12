@@ -4,6 +4,7 @@ name: "std_placeholder"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std_placeholder/"
+description: "std::_Placeholder< _Num > -"
 ---
 
 std::_Placeholder&lt; _Num &gt; -

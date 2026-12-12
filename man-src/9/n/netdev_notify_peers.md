@@ -4,6 +4,7 @@ name: "netdev_notify_peers"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netdev_notify_peers/"
+description: "netdev_notify_peers - notify network peers about existence of dev"
 ---
 
 netdev_notify_peers - notify network peers about existence of <i>dev</i>
@@ -15,7 +16,7 @@ netdev_notify_peers - notify network peers about existence of <i>dev</i>
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
 
 <h2>Description</h2>
 

@@ -10,7 +10,7 @@ description: "mha-dbedit – make database edits to a MHonArc archive"
 
 <p> mha-dbedit &#8211; make database edits to a MHonArc archive </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mha-dbedit</code>&nbsp;<wbr>[<i>options</i>]</p>
+<p> <code>mha-dbedit</code>&nbsp;[<i>options</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>mha-dbedit</code> is a utility program that is part of the <code>MHonArc</code> software package. The program allows archive database edits to be made without causing HTML pages to be touched. </p>
 <p> The documentation for <code>MHonArc</code> is distributed in HTML format. Due to its size and organization, it is not suited for manpage format. Consult your system administrator for where the documentation has been installed, or see &#8220;AVAILABILITY&#8221; on where you can access the documentation on the web.</p>

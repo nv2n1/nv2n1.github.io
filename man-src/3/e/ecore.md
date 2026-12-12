@@ -452,7 +452,7 @@ description: "Ecore.h – The file that provides the program utility, main loop 
  ecore_main_loop_begin();
  ecore_shutdown();
  }</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>EAPI <code>Ecore_Poller</code>* ecore_poller_add (Ecore_Poller_Type type, int interval, int(*)(void *data) func, const void * data)</h3>
 <p>Creates a poller to call the given function at a particular tick interval. </p>
 <p> <code>Parameters:</code></p>

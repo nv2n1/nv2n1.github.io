@@ -10,9 +10,9 @@ description: "python – an interpreted, interactive, object-oriented programmin
 <p>python &#8211; an interpreted, interactive, object-oriented programming language </p>
 <h2>Synopsis</h2>
 <p><code>python</code> [ <code>-B</code> ] [ <code>-b</code> ] [ <code>-d</code> ] [ <code>-E</code> ] [ <code>-h</code> ] [ <code>-i</code> ] [ <code>-I</code> ] </p>
-<p>&nbsp;<wbr>[ <code>-m</code> <i>module-name</i> ] [ <code>-q</code> ] [ <code>-O</code> ] [ <code>-OO</code> ] [ <code>-s</code> ] [ <code>-S</code> ] [ <code>-u</code> ] </p>
-<p>&nbsp;<wbr>[ <code>-v</code> ] [ <code>-V</code> ] [ <code>-W</code> <i>argument</i> ] [ <code>-x</code> ] [ [ <code>-X</code> <i>option</i> ] <code>-?</code> ] </p>
-<p>&nbsp;<wbr>[ <code>-c</code> <i>command</i> | <i>script</i> | &#8211; ] [ <i>arguments</i> ]</p>
+<p>&nbsp;[ <code>-m</code> <i>module-name</i> ] [ <code>-q</code> ] [ <code>-O</code> ] [ <code>-OO</code> ] [ <code>-s</code> ] [ <code>-S</code> ] [ <code>-u</code> ] </p>
+<p>&nbsp;[ <code>-v</code> ] [ <code>-V</code> ] [ <code>-W</code> <i>argument</i> ] [ <code>-x</code> ] [ [ <code>-X</code> <i>option</i> ] <code>-?</code> ] </p>
+<p>&nbsp;[ <code>-c</code> <i>command</i> | <i>script</i> | &#8211; ] [ <i>arguments</i> ]</p>
 <h2>Description</h2>
 <p>Python is an interpreted, interactive, object-oriented programming language that combines remarkable power with very clear syntax. For an introduction to programming in Python, see the Python Tutorial. The Python Library Reference documents built-in and standard types, constants, functions and modules. Finally, the Python Reference Manual describes the syntax and semantics of the core language in (perhaps too) much detail. (These documents may be located via the <code>INTERNET RESOURCES</code> below; they may be installed on your system as well.) </p>
 <p> Python&#8217;s basic power can be extended with your own modules written in C or C++. On most systems such modules may be dynamically loaded. Python is also adaptable as an extension language for existing applications. See the internal documentation for hints. </p>
@@ -29,7 +29,7 @@ description: "python – an interpreted, interactive, object-oriented programmin
 <dd>Turn on parser debugging output (for wizards only, depending on compilation options).</dd>
 <dt><code>-E</code></dt>
 <dd>Ignore environment variables like PYTHONPATH and PYTHONHOME that modify the behavior of the interpreter.</dd>
-<dt><code>-h , -? , &#8211;help</code></dt>
+<dt><code>-h , -? , --help</code></dt>
 <dd>Prints the usage for the interpreter executable and exits.</dd>
 <dt><code>-i</code></dt>
 <dd>When a script is passed as first argument or the <code>-c</code> option is used, enter interactive mode after executing the script or the command. It does not read the $PYTHONSTARTUP file. This can be useful to inspect global variables or a stack trace when a script raises an exception.</dd>
@@ -51,7 +51,7 @@ description: "python – an interpreted, interactive, object-oriented programmin
 <dd>Force the binary I/O layers of stdout and stderr to be unbuffered. stdin is always buffered. The text I/O layer will still be line-buffered.</dd>
 <dt><code>-v</code></dt>
 <dd>Print a message each time a module is initialized, showing the place (filename or built-in module) from which it is loaded. When given twice, print a message for each file that is checked for when searching for a module. Also provides information on module cleanup at exit.</dd>
-<dt><code>-V , &#8211;version</code></dt>
+<dt><code>-V , --version</code></dt>
 <dd>Prints the Python version number of the executable and exits.</dd>
 <dt><code>-W </code><i>argument</i></dt>
 <dd>Warning control. Python sometimes prints warning message to <i>sys.stderr</i>. A typical warning message has the following form: <i>file</i><code>:</code><i>line</i><code>: </code><i>category</i><code>: </code><i>message.</i> By default, each warning is printed once for each source line where it occurs. This option controls how often warnings are printed. Multiple <code>-W</code> options may be given; when a warning matches more than one option, the action for the last matching option is performed. Invalid <code>-W</code> options are ignored (a warning message is printed about invalid options when the first warning is issued). Warnings can also be controlled from within a Python program using the <i>warnings</i> module. </dd>
@@ -96,7 +96,7 @@ description: "python – an interpreted, interactive, object-oriented programmin
 <dd>If this is set to a non-empty string it is equivalent to specifying the <code>-i</code> option.</dd>
 <dt>PYTHONIOENCODING</dt>
 <dd>If this is set before running the interpreter, it overrides the encoding used for stdin/stdout/stderr, in the syntax <i>encodingname</i><code>:</code><i>errorhandler</i> The <i>errorhandler</i> part is optional and has the same meaning as in str.encode. For stderr, the <i>errorhandler</i><br/>
-&nbsp;<wbr>part is ignored;&nbsp;<wbr>the handler will always be&nbsp;<wbr>&#8216;backslashreplace&#8217;.</dd>
+&nbsp;part is ignored;&nbsp;the handler will always be&nbsp;&#8216;backslashreplace&#8217;.</dd>
 <dt>PYTHONNOUSERSITE</dt>
 <dd>If this is set to a non-empty string it is equivalent to specifying the <code>-s</code> option (Don&#8217;t add the user site directory to sys.path).</dd>
 <dt>PYTHONUNBUFFERED</dt>

@@ -15,12 +15,11 @@ description: "intltool-extract – generate header files which can be read by ge
 <h2>Options</h2>
 <dl>
 <dt><code>-l</code></dt>
-<dd>
-</dd><dt><code>&#8211;local</code></dt>
-<dd>Creates a subdirectory under current working directory (named &quot;<code>tmp/</code>&quot;) and writes files there. This option can&#8217;t be used with <code>&#8211;update</code> option.</dd>
-<dt><code>&#8211;update</code></dt>
-<dd>Writes header file into the same directory the source file is in. New file name is the source file name appending &quot;.h&quot; extension. This option can&#8217;t be used with <code>-l</code>/<code>&#8211;local</code> option. Besides, this option is the default option if neither <code>&#8211;local</code> nor <code>&#8211;update</code> is specified.</dd>
-<dt><code>&#8211;type</code>=<i>TYPE</i></dt>
+<dt><code>--local</code></dt>
+<dd>Creates a subdirectory under current working directory (named &quot;<code>tmp/</code>&quot;) and writes files there. This option can&#8217;t be used with <code>--update</code> option.</dd>
+<dt><code>--update</code></dt>
+<dd>Writes header file into the same directory the source file is in. New file name is the source file name appending &quot;.h&quot; extension. This option can&#8217;t be used with <code>-l</code>/<code>--local</code> option. Besides, this option is the default option if neither <code>--local</code> nor <code>--update</code> is specified.</dd>
+<dt><code>--type</code>=<i>TYPE</i></dt>
 <dd>Specify the type of source file. Currently supported types are:<br/>
  &quot;gettext/glade&quot; (.glade, .glade2)<br/>
  &quot;gettext/gsettings&quot; (.gschema.xml)<br/>
@@ -33,16 +32,13 @@ description: "intltool-extract – generate header files which can be read by ge
  &quot;gettext/xml&quot; (Generic XML file)<br/>
  &quot;gettext/qtdesigner&quot; (Qt Designer .ui files)</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Show version information.</dd>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Show usage and basic help information.</dd>
 <dt><code>-q</code></dt>
-<dd>
-</dd><dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd>Be quiet while running. </dd>
 </dl>
 <h2>Reporting Bugs</h2>

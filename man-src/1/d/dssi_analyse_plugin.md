@@ -15,10 +15,8 @@ description: "dssi_analyse_plugin – describe a DSSI plugin"
 <p> <code>dssi_analyse_plugin</code> lists information about DSSI plugins within a specified DSSI shared library <i>libname</i>. If <i>label</i> is given, only information for the plugin labeled <i>label</i> will be listed, otherwise, all plugins in the shared library will be listed. If <i>path</i> is not given, the shared library is searched for in the colon-separated list of directories specified in the environment variable <code>DSSI_PATH</code>.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>
-</dt><dd> <code>-v</code></dd>
-<dt>
-</dt><dd> <code>&#8211;verbose</code> Causes <code>dssi_analyse_plugin</code> to be more verbose in its reporting. In particular, it will list the default program names for each plugin, if any.</dd></dl>
+<dd> <code>-v</code></dd>
+<dd> <code>--verbose</code> Causes <code>dssi_analyse_plugin</code> to be more verbose in its reporting. In particular, it will list the default program names for each plugin, if any.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> The following command will show information about all of the plugins in the shared library /usr/local/lib/dssi/calf.so, including default program names: $ dssi_analyse_plugin -v /usr/local/lib/dssi/calf.so The following command will look for the shared library trivial_sampler.so using <code>DSSI_PATH</code>, and display information about the mono_sampler plugin: $ dssi_analyse_plugin trivial_sampler.so:mono_sampler</p>
 <h2>ENVIRONMENT</h2>

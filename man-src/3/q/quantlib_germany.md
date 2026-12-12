@@ -116,8 +116,7 @@ description: "QuantLib::Germany – German calendars."
 <dd> New Year&#8217;s Eve, December 31st</dd></dl>
 <p> <code>Tests</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> the correctness of the returned results is tested against a list of known holidays.</dd></dl>
+<dd> the correctness of the returned results is tested against a list of known holidays.</dd></dl>
 <h2>Member Enumeration Documentation</h2>
 <h3>enum <code>Market</code></h3>
 <p> German calendars. </p>

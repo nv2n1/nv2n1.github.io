@@ -17,17 +17,17 @@ description: "Gigolo — a simple frontend to easily connect to remote filesyste
 <h2>OPTIONS</h2>
 <p> If called without any arguments, the Gigolo main window is shown.</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;auto-connect</code></dt>
+<dt><code>-a</code>, <code>--auto-connect</code></dt>
 <dd> Connect all bookmarks which are marked as &#8216;auto connect&#8217; and exit.</dd>
-<dt><code>-i</code>, <code>&#8211;new-instance</code></dt>
+<dt><code>-i</code>, <code>--new-instance</code></dt>
 <dd> Don&#8217;t find and show an already running instance of Gigolo, instead force opening a new instance.</dd>
-<dt><code>-l</code>, <code>&#8211;list-schemes</code></dt>
+<dt><code>-l</code>, <code>--list-schemes</code></dt>
 <dd> Print a list of supported URI schemes and exit.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Be verbose and print some more information to stdout.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Show version information.</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Show help information and exit.</dd></dl>
 <p> Gigolo supports all generic GTK options, a list is available on the help screen.</p>
 <h2>AUTHOR</h2>

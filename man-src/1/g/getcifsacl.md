@@ -11,8 +11,7 @@ description: "getcifsacl – Userspace helper to display an ACL in a security de
 <p> getcifsacl &#8211; Userspace helper to display an ACL in a security descriptor for Common Internet File System (CIFS) </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt>
-</dt><dd>getcifsacl [-v|-r] {file system object}</dd></dl>
+<dd>getcifsacl [-v|-r] {file system object}</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This tool is part of the cifs-utils suite. </p>
 <p> getcifsacl is a userspace helper program for the Linux CIFS client file system. It is intended to display a security descriptor including ACL for a file system object. </p>
@@ -21,12 +20,10 @@ description: "getcifsacl – Userspace helper to display an ACL in a security de
 <h2>OPTIONS</h2>
 <p> -v</p>
 <dl>
-<dt>
-</dt><dd> Print version number and exit.</dd></dl>
+<dd> Print version number and exit.</dd></dl>
 <p> -r</p>
 <dl>
-<dt>
-</dt><dd> Display a security descriptor in raw mode. Values such as type and flags are displayed in hexadecimal format, a SID is not mapped to a name.</dd></dl>
+<dd> Display a security descriptor in raw mode. Values such as type and flags are displayed in hexadecimal format, a SID is not mapped to a name.</dd></dl>
 <h2>NOTES</h2>
 <p> Kernel support for getcifsacl/setcifsacl utilities was initially introduced in the 2.6.37 kernel.</p>
 <h2>SEE ALSO</h2>

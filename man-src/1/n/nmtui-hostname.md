@@ -20,16 +20,13 @@ description: "nmtui – Text User Interface for controlling NetworkManager"
 <p> The supported activities are: </p>
 <p> <code>edit</code></p>
 <dl>
-<dt>
-</dt><dd> Show a connection editor that supports adding, modifying, viewing and deleting connections. It provides similar functionality as <code>nm-connection-editor</code>.</dd></dl>
+<dd> Show a connection editor that supports adding, modifying, viewing and deleting connections. It provides similar functionality as <code>nm-connection-editor</code>.</dd></dl>
 <p> <code>connect</code></p>
 <dl>
-<dt>
-</dt><dd> Show a list of available connections, with the option to activate or deactivate them. It provides similar functionality as <code>nm-applet</code>.</dd></dl>
+<dd> Show a list of available connections, with the option to activate or deactivate them. It provides similar functionality as <code>nm-applet</code>.</dd></dl>
 <p> <code>hostname</code></p>
 <dl>
-<dt>
-</dt><dd> Set the system hostname.</dd></dl>
+<dd> Set the system hostname.</dd></dl>
 <p> Corresponding to above activities, <code>nmtui</code> also comes with binaries named <code>nmtui-edit</code>, <code>nmtui-connect</code>, and <code>nmtui-hostname</code> to skip the selection of the activities.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-nmcli/">nmcli</a></code>(1), <code><a href="/docs/linux/man/1-nm-applet/">nm-applet</a></code>(1), <code><a href="/docs/linux/man/1-nm-connection-editor/">nm-connection-editor</a></code>(1), <code><a href="/docs/linux/man/8-networkmanager/">NetworkManager</a></code>(8). </p>

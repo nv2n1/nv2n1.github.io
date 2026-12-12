@@ -26,24 +26,21 @@ description: "tiffset – set a field in a TIFF header"
 <h2>EXAMPLES</h2>
 <p> The following example sets the image description tag (270) of a.tif to the contents of the file descrip:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 tiffset -sf 270 descrip a.tif
 </pre>
 </dd></dl>
 <p> The following example sets the artist tag (315) of a.tif to the string &#8220;Anonymous&#8221;:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 tiffset -s 315 Anonymous a.tif
 </pre>
 </dd></dl>
 <p> This example sets the resolution of the file a.tif to 300 dpi:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 tiffset -s 296 2 a.tif
 tiffset -s 282 300.0 a.tif
@@ -52,8 +49,7 @@ tiffset -s 283 300.0 a.tif
 </dd></dl>
 <p> Set the photometric interpretation of the third page of a.tif to min-is-black (ie. inverts it):</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 tiffset -d 2 -s 262 1 a.tif
 </pre>

@@ -4,6 +4,7 @@ name: "stdcollatehashstdcollatedo_hash"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcollatehashstdcollatedo_hash/"
+description: "std::collate<CharT>::hash,std::collate<CharT>::do_hash - std::collate<CharT>::hash,std::collate<CharT>::do_hash"
 ---
 
 std::collate&lt;CharT&gt;::hash,std::collate&lt;CharT&gt;::do_hash - std::collate&lt;CharT&gt;::hash,std::collate&lt;CharT&gt;::do_hash
@@ -67,7 +68,7 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Bar Foo
+&nbsp;&nbsp;Bar Foo
 
 <h2>See also</h2>
 
@@ -81,7 +82,7 @@ std::hash&lt;std::pmr::u8string&gt;
 std::hash&lt;std::pmr::u16string&gt; 
 std::hash&lt;std::pmr::u32string&gt; 
 std::hash&lt;std::pmr::wstring&gt; hash support for strings 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template specialization)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template specialization)</i> 
 <i>(C++11)</i> 
 (C++20) 
 <i>(C++11)</i> 

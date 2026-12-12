@@ -4,6 +4,7 @@ name: "xprt_release_rqst_cong"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xprt_release_rqst_cong/"
+description: "xprt_release_rqst_cong - housekeeping when request is complete"
 ---
 
 xprt_release_rqst_cong - housekeeping when request is complete
@@ -15,7 +16,7 @@ xprt_release_rqst_cong - housekeeping when request is complete
 <h2>Arguments</h2>
 
 <i>task</i>
-<dl><dd></dd><dd>RPC request that recently completed</dd></dl>
+<dl><dd>RPC request that recently completed</dd></dl>
 
 <h2>Description</h2>
 

@@ -11,30 +11,30 @@ description: "tbl-dctrl – generate tabular representations of data in dctrl fo
 <p> tbl-dctrl &#8211; generate tabular representations of data in dctrl format </p>
 <h2>SYNOPSIS</h2>
 <p> <code>tbl-dctrl</code> [ <i>options</i> ] [ <code>-c</code> <i>column-specification</i> &#8230; ] [ <i>filename</i> ] &#8230; </p>
-<p> <code>tbl-dctrl</code> <code>&#8211;version</code> </p>
-<p> <code>tbl-dctrl</code> <code>&#8211;help</code></p>
+<p> <code>tbl-dctrl</code> <code>--version</code> </p>
+<p> <code>tbl-dctrl</code> <code>--help</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>tbl-dctrl</code> creates tabular representations of data given to it in Debian control file format. </p>
 <p> By default, <code>tbl-dctrl</code> reads the whole database, looking for the longest entry in each requested column; it then outputs a table, with borders and column titles, where each column is just wide enough to fit the longest entry. Most of this behaviour can be customized as described below. </p>
-<p> A column is requested by specifying the <code>-c</code> (<code>&#8211;column</code>) switch with a column specification. The simplest kind of a column specification consists solely of the name of a field. In such a case, <code>tbl-dctrl</code> will include in the output a column whose title is the literal column specification and whose data is drawn from fields with that name. If no <code>-c</code> options are given, <code>tbl-dctrl</code> will use all fields in the input in the order in which they first appear. </p>
+<p> A column is requested by specifying the <code>-c</code> (<code>--column</code>) switch with a column specification. The simplest kind of a column specification consists solely of the name of a field. In such a case, <code>tbl-dctrl</code> will include in the output a column whose title is the literal column specification and whose data is drawn from fields with that name. If no <code>-c</code> options are given, <code>tbl-dctrl</code> will use all fields in the input in the order in which they first appear. </p>
 <p> There are two optional additions one can make to a column specification. Prefixing the field name with some text followed by an equality sign (for example, <code>-c &#8216;Package name=Package&#8217;</code>) modifies the column in such a way that the text before the equality sign is used as the column title, while the text after the equality sign is used as the name of the field from which data is drawn. One can also append a colon followed by a positive whole number to the field name. In such a case, the number after the colon specifies the width of the column. These two additions can be used separately or together. If there are more than one colon, the last one is significant. If there are more than one equals sign, the first one is significant. Other colons and equals signs are used simply as data. Note that the whole column specification must be given to <code>tbl-dctrl</code> as one argument, so if it contains spaces, it must be quoted for the shell. </p>
 <p> If all requested columns have a specified width, <code>tbl-dctrl</code> will produce output immediately, not waiting for the whole input to be read in.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d </code><i>delimiter</i>, <code>&#8211;delimiter=</code><i>delimiter</dt>
+<dt><code>-d </code><i>delimiter</i>, <code>--delimiter=</code><i>delimiter</dt>
 <dd> Instead of drawing nice borders to the table, use the specified delimiter</i> string to delimit columns in a row.</dd>
-<dt><code>-H</code>, <code>&#8211;no-heading</dt>
+<dt><code>-H</code>, <code>--no-heading</dt>
 <dd> Do not print a table heading (column titles).</dd>
-<dt>-l </code><i>level</i>, <code>&#8211;errorlevel=</code><i>level</dt>
+<dt>-l </code><i>level</i>, <code>--errorlevel=</code><i>level</dt>
 <dd> Set log level to level</i>. <i>level</i> is one of <code>fatal</code>, <code>important</code>, <code>informational</code> and <code>debug</code>, but the last may not be available, depending on the compile-time options. These categories are given here in order; every message that is emitted when <code>fatal</code> is in effect, will be emitted in the <code>important</code> error level, and so on. The default is <code>important</code>.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print out version information.</dd>
-<dt><code>-C</code>, <code>&#8211;copying</code></dt>
+<dt><code>-C</code>, <code>--copying</code></dt>
 <dd> Print out the copyright license. This produces much output; be sure to redirect or pipe it somewhere (such as your favourite pager).</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print out a help summary.</dd></dl>
 <h2>OPERANDS</h2>
-<p> <code>tbl-dctrl</code> will read its input from the files named on the command line, in the specified order. A file called <code>&#8211;</code> represents the program&#8217;s standard input stream. If no files are named, the program behaves as if <code>&#8211;</code> alone had been named, that is, input is read from the standard input stream.</p>
+<p> <code>tbl-dctrl</code> will read its input from the files named on the command line, in the specified order. A file called <code>--</code> represents the program&#8217;s standard input stream. If no files are named, the program behaves as if <code>--</code> alone had been named, that is, input is read from the standard input stream.</p>
 <h2>STDIN</h2>
 <p> The standard input stream may be used as input as specified above in the <code>OPERANDS</code> section.</p>
 <h2>INPUT FILES</h2>

@@ -12,15 +12,12 @@ description: "jconsole – Java Monitoring and Management Console"
 <pre><code>jconsole</code> [ <i>options</i> ] [ connection ... ]</pre>
 <h2>Parameters</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>options</dt>
 <dd>Options, if used, should follow immediately after the command name.</dd>
 <dt>connection = pid | host:port | jmxUrl</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>o</dt>
 <dd><i>pid</i> Process ID of a local Java VM. The Java VM must be running with the same user ID as the user ID running jconsole. See <i>JMX Monitoring and Management</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/management/agent.html">http://docs.oracle.com/javase/7/docs/technotes/guides/management/agent.html</a> for details.</dd>
 <dt>o</dt>
@@ -35,8 +32,7 @@ description: "jconsole – Java Monitoring and Management Console"
 <p> On Windows, <code>jconsole</code> does not associate with a console window. It will, however, display a dialog box with error information if the <code>jconsole</code> command fails for some reason. </p>
 <h2>Options</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>-interval=n</dt>
 <dd>Set the update interval to <i>n</i> seconds (default is 4 seconds).</dd>
 <dt>-notile</dt>
@@ -54,11 +50,10 @@ description: "jconsole – Java Monitoring and Management Console"
 </dl>
 <h2>See Also</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd><i>Using JConsole</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/management/jconsole.html">http://docs.oracle.com/javase/7/docs/technotes/guides/management/jconsole.html</a></dd>
 <dt>o</dt>
 <dd><i>Monitoring and Management for Java Platform</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/management/index.html">http://docs.oracle.com/javase/7/docs/technotes/guides/management/index.html</a></dd></dl>
 </dl>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

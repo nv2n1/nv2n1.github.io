@@ -10,12 +10,11 @@ description: "phy_interrupt – PHY interrupt handler"
 <p>phy_interrupt &#8211; PHY interrupt handler</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>irqreturn_t phy_interrupt(int&nbsp;<wbr></code><i>irq</i><code>, void&nbsp;<wbr>*&nbsp;<wbr></code><i>phy_dat</i><code>);</code></dt></dl>
+<dt> <code>irqreturn_t phy_interrupt(int&nbsp;</code><i>irq</i><code>, void&nbsp;*&nbsp;</code><i>phy_dat</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>irq</i></p>
 <dl>
-<dd>
-</dd><dd>interrupt line</dd></dl>
+<dd>interrupt line</dd></dl>
 <p> <i>phy_dat</i></p>
 <dl>
 <dd>phy_device pointer</dd></dl>

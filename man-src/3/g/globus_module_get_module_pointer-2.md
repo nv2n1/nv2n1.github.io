@@ -52,8 +52,7 @@ description: "globus_module.h –"
  <i>version</i> pointer to storage for a globus_version_t. The version will be copied into this</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_SUCCESS</dd>
 <dt>&bull;</dt>
@@ -70,8 +69,7 @@ description: "globus_module.h –"
  <i>verbose</i> If GLOBUS_TRUE, then all available version info is printed (ex: globus_module: 1.1 (1013708618-5)) else, only the major.minor is printed (ex: globus_module: 1.1)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>void</dd></dl>
 </dl>
@@ -85,8 +83,7 @@ description: "globus_module.h –"
  <i>verbose</i> If GLOBUS_TRUE, then all available version info is printed (ex: globus_module: 1.1 (1013708618-5)) else, only the major.minor is printed (ex: globus_module: 1.1)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>void</dd></dl>
 </dl>
@@ -104,8 +101,7 @@ description: "globus_module.h –"
  <i>verbose</i> If GLOBUS_TRUE, then all available version info is printed (ex: globus_module: 1.1 (1013708618-5)) else, only the major.minor is printed (ex: globus_module: 1.1)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>void</dd></dl>
 </dl>

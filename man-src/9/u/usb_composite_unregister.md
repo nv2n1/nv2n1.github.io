@@ -13,8 +13,7 @@ description: "usb_composite_unregister – unregister a composite driver"
 <h2>Arguments</h2>
 <p><i>driver</i></p>
 <dl>
-<dd>
-</dd><dd>the driver to unregister</dd></dl>
+<dd>the driver to unregister</dd></dl>
 <h2>Description</h2>
 <p>This function is used to unregister drivers using the composite driver framework.</p>
 <h2>Author</h2>

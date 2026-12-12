@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystempathassign"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystempathassign/"
+description: "std::experimental::filesystem::path::assign - std::experimental::filesystem::path::assign"
 ---
 
 std::experimental::filesystem::path::assign - std::experimental::filesystem::path::assign

@@ -20,6 +20,6 @@ description: "opaxmlindent"
 <dt>-i <i>indent</i></dt>
 <dd>Sets indentation to use per level. Default is 4. </dd>
 <dt>
-&nbsp;<wbr><i>input_file</i>&nbsp;<wbr></dt>
+&nbsp;<i>input_file</i>&nbsp;</dt>
 <dd>XML file to read. Default is stdin. </dd>
 </dl>

@@ -10,7 +10,7 @@ description: "pswiggle – Plot z = f(x,y) anomalies along tracks"
 
 <p> pswiggle &#8211; Plot z = f(x,y) anomalies along tracks</p>
 <h2>SYNOPSIS</h2>
-<p> <code>pswiggle</code> [ <i>table</i> ] <i>parameters</i> <i>west</i>/<i>east</i>/<i>south</i>/<i>north</i>[/<i>zmin</i>/<i>zmax</i>][<code>r</code>] <i>scale</i> [ <i>azimuth</i> ] [ [<code>p</code>|<code>s</code>]<i>parameters</i> ] [ <i>center</i> ] [ [<code>+</code>|<code>&#8211;</code>|<code>=</code>]<i>fill</i> ] [ <code>z</code>|<code>Z</code><i>parameters</i> ] [ <i>fix_az</i> ] [ ] [ ] [ <code>-P</code> ] [ [<code>x</code>]<i>lon0</i>/<i>lat0</i>/<i>length</i>[/<i>units</i>] ] [ <i>pen</i> ] [ [<i>just</i>/<i>dx</i>/<i>dy</i>/][<code>c</code>|<i>label</i>] ] [ [<i>level</i>] ] [ <i>pen</i> ] [ <i>x_offset</i> ] [ <i>y_offset</i> ] [ <code>-bi</code><i>&lt;binary&gt;</i> ] [ <code>-c</code><i>copies</i> ] [ <code>-di</code><i>&lt;nodata&gt;</i> ] [ <code>-f</code><i>&lt;flags&gt;</i> ] [ <code>-g</code><i>&lt;gaps&gt;</i> ] [ <code>-h</code><i>&lt;headers&gt;</i> ] [ <code>-i</code><i>&lt;flags&gt;</i> ] [ <code>-p</code><i>&lt;flags&gt;</i> ] [ <code>-t</code><i>&lt;transp&gt;</i> ] [ <code>-:</code>[<code>i</code>|<code>o</code>] ] </p>
+<p> <code>pswiggle</code> [ <i>table</i> ] <i>parameters</i> <i>west</i>/<i>east</i>/<i>south</i>/<i>north</i>[/<i>zmin</i>/<i>zmax</i>][<code>r</code>] <i>scale</i> [ <i>azimuth</i> ] [ [<code>p</code>|<code>s</code>]<i>parameters</i> ] [ <i>center</i> ] [ [<code>+</code>|<code>--</code>|<code>=</code>]<i>fill</i> ] [ <code>z</code>|<code>Z</code><i>parameters</i> ] [ <i>fix_az</i> ] [ ] [ ] [ <code>-P</code> ] [ [<code>x</code>]<i>lon0</i>/<i>lat0</i>/<i>length</i>[/<i>units</i>] ] [ <i>pen</i> ] [ [<i>just</i>/<i>dx</i>/<i>dy</i>/][<code>c</code>|<i>label</i>] ] [ [<i>level</i>] ] [ <i>pen</i> ] [ <i>x_offset</i> ] [ <i>y_offset</i> ] [ <code>-bi</code><i>&lt;binary&gt;</i> ] [ <code>-c</code><i>copies</i> ] [ <code>-di</code><i>&lt;nodata&gt;</i> ] [ <code>-f</code><i>&lt;flags&gt;</i> ] [ <code>-g</code><i>&lt;gaps&gt;</i> ] [ <code>-h</code><i>&lt;headers&gt;</i> ] [ <code>-i</code><i>&lt;flags&gt;</i> ] [ <code>-p</code><i>&lt;flags&gt;</i> ] [ <code>-t</code><i>&lt;transp&gt;</i> ] [ <code>-:</code>[<code>i</code>|<code>o</code>] ] </p>
 <p> <code>Note:</code> No space is allowed between the option flag and the associated arguments.</p>
 <h2>DESCRIPTION</h2>
 <p> <code>pswiggle</code> reads (<i>x</i>,<i>y</i>,<i>z</i>) triplets from files [or standard input] and plots z as a function of distance along track. This means that two consecutive (<i>x</i>,<i>y</i>) points define the local distance axis, and the local <i>z</i> axis is then perpendicular to the distance axis. The user may set a preferred positive anomaly plot direction, and if the positive normal is outside the plus/minus 90 degree window around the preferred direction, then 180 degrees are added to the direction. Either the positive or the negative wiggle may be shaded. The resulting PostScript code is written to standard output.</p>
@@ -33,8 +33,8 @@ description: "pswiggle – Plot z = f(x,y) anomalies along tracks"
 <dd> Set map boundary intervals.</dd>
 <dt><code>-C</code><i>center</i></dt>
 <dd> Subtract <i>center</i> from the data set before plotting [0].</dd>
-<dt><code>-G</code>[<code>+</code>|<code>&#8211;</code>|<code>=</code>]<i>fill</i></dt>
-<dd> Set fill shade, color or pattern for positive and/or negative wiggles [Default is no fill]. Optionally, prepend <code>+</code> to fill positive areas (this is the default behavior). Prepend <code>&#8211;</code> to fill negative areas. Prepend <code>=</code> to fill both positive and negative areas with the same fill.</dd>
+<dt><code>-G</code>[<code>+</code>|<code>--</code>|<code>=</code>]<i>fill</i></dt>
+<dd> Set fill shade, color or pattern for positive and/or negative wiggles [Default is no fill]. Optionally, prepend <code>+</code> to fill positive areas (this is the default behavior). Prepend <code>--</code> to fill negative areas. Prepend <code>=</code> to fill both positive and negative areas with the same fill.</dd>
 <dt><code>-I</code><i>fix_az</i></dt>
 <dd> Set a fixed azimuth projection for wiggles [Default uses track azimuth, but see <code>-A</code>].</dd>
 <dt><code>-Jz</code>|<code>Z</code><i>parameters</i> <i>(more &#8230;)</i></dt>
@@ -74,15 +74,15 @@ description: "pswiggle – Plot z = f(x,y) anomalies along tracks"
 <dd> Set PDF transparency level in percent.</dd>
 <dt><code>-:</code>[<code>i</code>|<code>o</code>] <i>(more &#8230;)</i></dt>
 <dd> Swap 1st and 2nd column on input and/or output.</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To plot the magnetic anomaly stored in the file track.xym along track @ 1000 nTesla/cm (after removing a mean value of 32000 nTesla), using a 15-cm-wide Polar Stereographic map ticked every 5 degrees in Portrait mode, with positive anomalies in red on a blue track of width 0.25 points, use </p>

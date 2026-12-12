@@ -4,6 +4,7 @@ name: "stdstrstreambufpcount"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstrstreambufpcount/"
+description: "std::strstreambuf::pcount - std::strstreambuf::pcount"
 ---
 
 std::strstreambuf::pcount - std::strstreambuf::pcount
@@ -52,13 +53,13 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;The size of the output is 11 and it holds &quot;Test: 1.23&quot; 
-&nbsp;<wbr>&nbsp;1.23 
-&nbsp;<wbr>&nbsp;Input-only pcount() = 0
+&nbsp;&nbsp;The size of the output is 11 and it holds &quot;Test: 1.23&quot; 
+&nbsp;&nbsp;1.23 
+&nbsp;&nbsp;Input-only pcount() = 0
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains the number of characters written 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains the number of characters written 
 pcount <i>(public member function of std::strstream)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains the number of characters written 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains the number of characters written 
 pcount <i>(public member function of std::ostrstream)</i> 

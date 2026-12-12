@@ -4,6 +4,7 @@ name: "stddeque"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddeque/"
+description: "std::deque<T,Allocator>::~deque - std::deque<T,Allocator>::~deque"
 ---
 
 std::deque&lt;T,Allocator&gt;::~deque - std::deque&lt;T,Allocator&gt;::~deque

@@ -41,17 +41,17 @@ description: "dbfilepivot – pivot a table, converting multiple rows into singl
 <p> Memory usage is proportional to the number of unique pivot values.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-k</code> or <code>&#8211;key</code> KeyField</dt>
+<dt><code>-k</code> or <code>--key</code> KeyField</dt>
 <dd> specify which column is the key for grouping. Required (no default).</dd>
-<dt><code>-p</code> or <code>&#8211;pivot</code> PivotField</dt>
+<dt><code>-p</code> or <code>--pivot</code> PivotField</dt>
 <dd> specify which column is the key to indicate which column in the output is relevant. Required (no default).</dd>
-<dt><code>-v</code> or <code>&#8211;value</code> ValueField</dt>
+<dt><code>-v</code> or <code>--value</code> ValueField</dt>
 <dd> Specify which column is the value in the output. If none is given, 1 is used for the value.</dd>
-<dt><code>-C S</code> or <code>&#8211;element-separator S</code></dt>
+<dt><code>-C S</code> or <code>--element-separator S</code></dt>
 <dd> Specify the separator <i>S</i> used to join the input&#8217;s key column with its contents. (Defaults to a single underscore.)</dd>
-<dt><code>-e E</code> or <code>&#8211;empty E</code></dt>
+<dt><code>-e E</code> or <code>--empty E</code></dt>
 <dd> give value E as the value for empty (null) records</dd>
-<dt><code>-S</code> or <code>&#8211;pre-sorted</code></dt>
+<dt><code>-S</code> or <code>--pre-sorted</code></dt>
 <dd> Assume data is already grouped by key. Provided twice, it removes the validation of this assertion. By default, we sort by key.</dd>
 <dt><code>-T TmpDir</code></dt>
 <dd> where to put tmp files. Also uses environment variable TMPDIR, if -T is not specified. Default is /tmp.</dd></dl>
@@ -59,15 +59,15 @@ description: "dbfilepivot – pivot a table, converting multiple rows into singl
 <dl>
 <dt><code>-d</code></dt>
 <dd> Enable debugging output.</dd>
-<dt><code>-i</code> or <code>&#8211;input</code> InputSource</dt>
+<dt><code>-i</code> or <code>--input</code> InputSource</dt>
 <dd> Read from InputSource, typically a file name, or <tt>&quot;-&quot;</tt> for standard input, or (if in Perl) a IO::Handle, Fsdb::IO or Fsdb::BoundedQueue objects.</dd>
-<dt><code>-o</code> or <code>&#8211;output</code> OutputDestination</dt>
+<dt><code>-o</code> or <code>--output</code> OutputDestination</dt>
 <dd> Write to OutputDestination, typically a file name, or <tt>&quot;-&quot;</tt> for standard output, or (if in Perl) a IO::Handle, Fsdb::IO or Fsdb::BoundedQueue objects.</dd>
-<dt><code>&#8211;autorun</code> or <code>&#8211;noautorun</code></dt>
+<dt><code>--autorun</code> or <code>--noautorun</code></dt>
 <dd> By default, programs process automatically, but Fsdb::Filter objects in Perl do not run until you invoke the <i>run()</i> method. The <tt>&quot;--(no)autorun&quot;</tt> option controls that behavior within Perl.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show help.</dd>
-<dt><code>&#8211;man</code></dt>
+<dt><code>--man</code></dt>
 <dd> Show full manual.</dd></dl>
 <h2>SAMPLE USAGE</h2>
 <h3>Input:</h3>

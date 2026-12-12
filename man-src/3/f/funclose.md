@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-funclose/"
 description: "FunClose – close a Funtools data file"
 ---
 
-<p> <code>FunClose &#8211; close a Funtools data file</code></p>
+<p> <code>FunClose -- close a Funtools data file</code></p>
 <h2>SYNOPSIS</h2>
 <pre><code>
 #include &lt;funtools.h&gt;

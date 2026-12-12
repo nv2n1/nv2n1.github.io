@@ -4,6 +4,7 @@ name: "stdatomic_flagatomic_flag"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomic_flagatomic_flag/"
+description: "std::atomic_flag::atomic_flag - std::atomic_flag::atomic_flag"
 ---
 
 std::atomic_flag::atomic_flag - std::atomic_flag::atomic_flag
@@ -23,5 +24,5 @@ In addition, std::atomic_flag can be value-initialized to clear state with the e
 <h2>See also</h2>
 
 ATOMIC_FLAG_INIT initializes an std::atomic_flag to false 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(macro constant) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(macro constant) 
 <i>(C++11)</i> 

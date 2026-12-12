@@ -4,6 +4,7 @@ name: "xtcreatemanagedwidget"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xtcreatemanagedwidget/"
+description: "XtCreateWidget, XtVaCreateWidget, XtCreateManagedWidget, XtVaCreateManagedWidget, XtDestroyWidget - create and destroy widgets"
 ---
 
 XtCreateWidget, XtVaCreateWidget, XtCreateManagedWidget, XtVaCreateManagedWidget, XtDestroyWidget - create and destroy widgets 

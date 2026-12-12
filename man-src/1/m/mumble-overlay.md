@@ -21,8 +21,7 @@ description: "mumble-overlay – load OpenGL overlay for Mumble."
 <h2>EXAMPLE</h2>
 <p> To run glxgears with the mumble-overlay active:</p>
 <dl>
-<dt>
-</dt><dd> mumble-overlay glxgears</dd></dl>
+<dd> mumble-overlay glxgears</dd></dl>
 <h2>NOTES</h2>
 <p> This will only work with OpenGL drivers which support the full OpenGL and GLX specifications.</p>
 <h2>SEE ALSO</h2>

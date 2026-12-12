@@ -16,8 +16,7 @@ description: "stapvirt – prepare libvirt domains for systemtap probing"
 <p> Ports are added to the definition of the domain using the <code>port-add</code> command. These ports can later be removed using the <code>port-remove</code> command. Note that there can only be as many simultaneous <i>stap</i> sessions as there are ports. </p>
 <p> Starting from libvirt v1.1.1 and QEMU v0.10.0, SystemTap ports can be hotplugged and thus do not need to be added first using the <code>port-add</code> command. However, you need to ensure that there is a virtio-serial controller in place so that hotplugged ports can be connected. If creating a domain using virt-install, you can do this by adding this option: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>$</code> virt-install [...] --controller=virtio-serial
 </pre>
@@ -52,8 +51,7 @@ description: "stapvirt – prepare libvirt domains for systemtap probing"
 <h2>TUTORIAL</h2>
 <p> This tutorial will help you get started with stapvirt. Let&#8217;s start by listing all the privileged domains on the machine with the <code>list</code> command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>$</code> stapvirt -c '<a href="qemu:///system'">qemu:///system'</a> list
 Available domains on URI '<a href="qemu:///system':">qemu:///system':</a>
@@ -65,8 +63,7 @@ ID      State     Type        Name
 <p> Rather than typing the URI everytime, it might be easier to instead set the LIBVIRT_DEFAULT_URI environment variable and omit the -c switch. Note that this is a libvirt functionality (see &lt;libvirt.org/uri.html&gt; for more details). </p>
 <p> The <code>list</code> command indicates that we have a running domain named &#8216;TestVM&#8217; with ID 2. Let&#8217;s use the <code>query</code> command to retrieve more information: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>$</code> stapvirt query TestVM # by name
 <code>$</code> stapvirt query 2      # by ID
@@ -82,8 +79,7 @@ ID      State     Type        Name
 <p> The <code>query</code> command gives us some basic information about the domain, such as its name, UUID, and state. More importantly, it gives us two pieces of information: the number of permanent ports installed, and whether hotplugging is supported. Technically, hotplugging support depends on libvirt and qemu, and is not related to the domain in itself. </p>
 <p> If hotplugging were supported, we could stop here and run <i>stap</i> directly (assuming we have a virtio-serial controller already in place, see <code>DESCRIPTION</code>). Since in our case hotplugging is not supported, we need to add SystemTap ports. To do this, we use the <code>port-add</code> command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>$</code> stapvirt port-add TestVM
 Added new port org.systemtap.stapsh.0
@@ -92,8 +88,7 @@ The domain must be powered off before changes take effect.
 </dd></dl>
 <p> We can confirm that a port was added by running the <code>query</code> command again: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>$</code> stapvirt query TestVM
 <code>...</code>
@@ -103,8 +98,7 @@ The domain must be powered off before changes take effect.
 </dd></dl>
 <p> It now indicates that there is 1 permanent port. We can also use the <code>port-list</code> command to know exactly where the port will be created: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>$</code> stapvirt port-list TestVM
 /var/lib/libvirt/qemu/TestVM.org.systemtap.stapsh.0.sock
@@ -112,8 +106,7 @@ The domain must be powered off before changes take effect.
 </dd></dl>
 <p> After powering off and restarting the domain, we are now ready to use the port with <i>stap</i>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ stap - e 'probe begin { printf("Hello from TestVM!
 "); exit() }' --remote = libvirt : // TestVM
@@ -122,8 +115,7 @@ $ stap - e 'probe begin { printf("Hello from TestVM!
 </dd></dl>
 <p> Finally, if we&#8217;d like to remove the port, we can use the <code>port-remove</code> command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>$</code> stapvirt port-remove TestVM
 Removed port org.systemtap.stapsh.0

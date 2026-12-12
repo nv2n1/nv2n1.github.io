@@ -5,6 +5,7 @@ name: "vdcomp"
 section: "1"
 letter: "v"
 url: "/docs/linux/man/1-vdcomp/"
+description: "vdcomp - decompress a compressed PDS image"
 ---
 
 <i>vdcomp</i> - decompress a compressed PDS image
@@ -26,25 +27,21 @@ url: "/docs/linux/man/1-vdcomp/"
  <i>infile</i> 
 
 <dl>
-<dt>
-</dt><dd> The name of compressed image file.</dd></dl>
+<dd> The name of compressed image file.</dd></dl>
  
 
  <i>outfile</i> 
 
 <dl>
-<dt>
-</dt><dd> The name of uncompressed image file.</dd></dl>
+<dd> The name of uncompressed image file.</dd></dl>
  
 
  <i>format-code</i> 
 
 <dl>
-<dt>
-</dt><dd> Select from the following list: 
+<dd> Select from the following list: 
 </dd><dl>
-<dt>
-</dt><dd> <i>1</i> - SFDU/PDS format [default] 
+<dd> <i>1</i> - SFDU/PDS format [default] 
  <i>2</i> - FITS format 
  <i>3</i> - VICAR format 
  <i>4</i> - unlabelled binary array</dd></dl>

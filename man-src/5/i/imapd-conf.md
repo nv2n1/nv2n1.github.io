@@ -376,13 +376,10 @@ description: "imapd.conf – IMAP configuration file"
 <p> The external program will be called with the following command line options:</p>
 <dl>
 <dt><code>-c</code><i> class</i></dt>
-<dd>
-</dd><dt><code>-p</code><i> priority</i></dt>
-<dd>
-</dd><dt><code>-u</code><i> user</i></dt>
-<dd>
-</dd><dt><code>-m</code><i> mailbox</i></dt>
-<dd></dd></dl>
+<dt><code>-p</code><i> priority</i></dt>
+<dt><code>-u</code><i> user</i></dt>
+<dt><code>-m</code><i> mailbox</i></dt>
+</dl>
 <p> And the notification message will be available on <i>stdin</i>. </p>
 <dl>
 <dt><code>partition-name:</code> &lt;none&gt;</dt>

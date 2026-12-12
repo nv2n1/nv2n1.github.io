@@ -4,6 +4,7 @@ name: "remctl_close"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-remctl_close/"
+description: "remctl_close - Close a remctl connection and free the client object"
 ---
 
 remctl_close - Close a remctl connection and free the client object

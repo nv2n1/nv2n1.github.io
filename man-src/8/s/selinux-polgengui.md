@@ -21,7 +21,7 @@ description: "selinux-polgengui – SELinux Policy Generation Tool"
 <h2>See Also</h2>
 <dl>
 <dt>selinux(1), <a href="/docs/linux/man/8-sepolicy/">sepolicy</a>(8), <a href="/docs/linux/man/8-sepolicy-generate/">sepolicy-generate</a>(8)</dt>
-<dd></dd></dl>
+</dl>
 <h2>Reporting Bugs</h2>
 <p>Report bugs to &lt;<a rel="nofollow" href="http://bugzilla.redhat.com">http://bugzilla.redhat.com</a>&gt;.</p>
 <h2>License And Authors</h2>

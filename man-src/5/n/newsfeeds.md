@@ -70,8 +70,7 @@ description: "newsfeeds – Determine where Usenet articles are sent"
 <dt><code>A</code> <i>checks</i></dt>
 <dd>An article will only be sent to this site if it meets the requirements specified in <i>checks</i>, which should be chosen from the following set. <i>checks</i> can be multiple letters if appropriate. Note that this flag is not effective on funnel targets; it has to be used on every funnel entry (for instance, <code>Af</code> is not effective on the <i>innfeed!</i> funnel target and therefore has to be specified on every funnelled news site).</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>c</dt>
 <dd>Exclude all kinds of control messages.</dd>
 <dt>C</dt>
@@ -105,7 +104,7 @@ description: "newsfeeds – Determine where Usenet articles are sent"
 <dt><code>H</code> <i>count</i></dt>
 <dd>If this flag is specified, an article will only be sent to this site if it has <i>count</i> or fewer sites in its Path: line. This flag should only be used as a rough guide because of the loose interpretation of the Path: header; some sites put the poster&#8217;s name in the header, and some sites that might logically be considered to be one hop become two because they put the posting workstation&#8217;s name in the header. The default value for <i>count</i> if not specified is one. (Also see the <code>O</code> flag, which is sometimes more appropriate for some uses of this flag.)</dd>
 <dt><code>I</code> <i>size</i></dt>
-<dd>The flag specifies the size of the internal buffer for a file feed. If there are more file feeds than allowed by the system, they will be buffered internally in least-recently-used order. If the internal buffer grows bigger then <i>size</i> bytes, however, the data will be written out to the appropriate file. The default value is <tt>16</tt>&nbsp;<wbr>KB.</dd>
+<dd>The flag specifies the size of the internal buffer for a file feed. If there are more file feeds than allowed by the system, they will be buffered internally in least-recently-used order. If the internal buffer grows bigger then <i>size</i> bytes, however, the data will be written out to the appropriate file. The default value is <tt>16</tt>&nbsp;KB.</dd>
 <dt><code>N</code> <i>status</i></dt>
 <dd>Restricts the articles sent to this site to those in newsgroups with the moderation status given by <i>status</i>. If <i>status</i> is <tt>&quot;m&quot;</tt>, only articles in moderated groups are sent; if <i>status</i> is <tt>&quot;u&quot;</tt>, only articles in unmoderated groups are sent.</dd>
 <dt><code>O</code> <i>originator</i></dt>
@@ -141,8 +140,7 @@ description: "newsfeeds – Determine where Usenet articles are sent"
 <dt><code>W</code> <i>items</i></dt>
 <dd>For a file, channel, or exploder feed, this flag controls what information will be sent to this site. For a program feed, only the asterisk (<tt>&quot;*&quot;</tt>) has any effect. <i>items</i> should be chosen from the following set:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>b</dt>
 <dd>Size of the article (in wire format, meaning with CRLF at the end of each line, periods doubled at the beginning of lines, and ending in a line with a single period) in bytes.</dd>
 <dt>e</dt>

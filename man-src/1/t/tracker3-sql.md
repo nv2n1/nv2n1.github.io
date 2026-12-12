@@ -18,20 +18,17 @@ tracker3 sql -q &lt;sql&gt; | -f &lt;file&gt;
 <p> The caller can run a query two ways, either by providing a <i>file</i> with the query or by providing a string with the <i>sql</i> query. </p>
 <p> The <i>file</i> argument can be either a local path or a URI. It also does not have to be an absolute path.</p>
 <h2>OPTIONS</h2>
-<p> <code>-f, &#8211;file=&lt;</code><i>file</i><code>&gt;</code></p>
+<p> <code>-f, --file=&lt;</code><i>file</i><code>&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> Use a <i>file</i> with SPARQL content to query. Don&#8217;t forget to end all queries with a semicolon (;) and also to use quotes around table names. The quotes are important because most tables are named after ontology classes like &quot;nfo:Document&quot; and queries will fail without the quotes.</dd></dl>
-<p> <code>-q, &#8211;query=&lt;</code><i>sql</i><code>&gt;</code></p>
+<dd> Use a <i>file</i> with SPARQL content to query. Don&#8217;t forget to end all queries with a semicolon (;) and also to use quotes around table names. The quotes are important because most tables are named after ontology classes like &quot;nfo:Document&quot; and queries will fail without the quotes.</dd></dl>
+<p> <code>-q, --query=&lt;</code><i>sql</i><code>&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> Use a <i>sql</i> string to query the database with.</dd></dl>
+<dd> Use a <i>sql</i> string to query the database with.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Show first 10 &quot;nfo:Document&quot; entries where the TOC is not NULL</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ tracker3 sql -q 'SELECT * FROM &quot;nfo:Document&quot; WHERE &quot;nfo:tableOfContents&quot; NOT NULL LIMIT 10;'
 </pre>

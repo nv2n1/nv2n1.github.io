@@ -10,7 +10,7 @@ description: "ccrewrite – Rewrite CLR assemblies for runtime code contract ver
 
 <p> ccrewrite &#8211; Rewrite CLR assemblies for runtime code contract verification.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>ccrewrite &#8211;assembly=&lt;assembly&gt; [options]</code></p>
+<p> <code>ccrewrite --assembly=&lt;assembly&gt; [options]</code></p>
 <h2>DESCRIPTION</h2>
 <p> Rewrite CLR assemblies to convert calls into the System.Diagnostics.Contracts namespace to perform runtime contract verification. This includes contract inheritance for virtual methods. </p>
 <p> The assembly must have been built with the symbol CONTRACTS_FULL defined, otherwise the calls to the contract methods will have been removed by the compiler. </p>

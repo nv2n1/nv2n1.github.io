@@ -23,7 +23,7 @@ description: "libpnm – libnetpbm functions to read and write PNM image files"
 <p> <code>void pnm_writepnmrow( </code> <code>FILE *</code><i>fp</i><code>,</code> <code>xel *</code><i>xelrow</i><code>,</code> <code>int cols</code><i>,</i> <code>xelval </code><i>maxval</i><code>,</code> <code>int </code><i>format</i><code>,</code> <code>int </code><i>forceplain</i><code> );</code> </p>
 <p> <code>void pnm_writepnm( </code> <code>FILE *</code><i>fp</i><code>,</code> <code>xel ** </code><i>xels</i><code>,</code> <code>int </code><i>cols</i><code>,</code> <code>int </code><i>rows</i><code>,</code> <code>xelval </code><i>maxval</i><code>,</code> <code>int </code><i>format</i><code>,</code> <code>int </code><i>forceplain</i><code> );</code> </p>
 <p> <code>void pnm_nextimage(</code><code>FILE *</code> <i>file</i><code>,</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>int&nbsp;<wbr>*&nbsp;<wbr>const</code>&nbsp;<wbr><i>eofP</i><code>);</code> </p>
+&nbsp;&nbsp;<code>int&nbsp;*&nbsp;const</code>&nbsp;<i>eofP</i><code>);</code> </p>
 <p> <code>void pnm_check(</code> <code>FILE * </code><i>file</i><code>,</code> <code>const enum pm_check_type </code><i>check_type</i><code>,</code> <code>const int </code><i>format</i><code>,</code> <code>const int </code><i>cols</i><code>,</code> <code>const int </code><i>rows</i><code>,</code> <code>const xelval </code><i>maxval</i><code>,</code> <code>enum pm_check_code *</code><i>retvalP</i><code>);</code> </p>
 <p> <code>void pnm_promoteformatrow( </code> <code>xel *</code><i>xelrow</i><code>,</code> <code>int </code><i>cols</i><code>,</code> <code>xelval </code><i>maxval</i><code>,</code> <code>int </code><i>format</i><code>,</code> <code>xelval </code><i>newmaxval</i><code>,</code> <code>int </code><i>newformat</i><code>);</code> </p>
 <p> <code>void pnm_promoteformat( </code> <code>xel **</code><i>xels</i><code>,</code> <code>int </code><i>cols</i><code>,</code> <code>xelval </code><i>maxval</i><code>,</code> <code>int </code><i>format</i><code>,</code> <code>xelval </code><i>newmaxval</i><code>,</code> <code>int </code><i>newformat</i><code>);</code> </p>
@@ -69,7 +69,7 @@ description: "libpnm – libnetpbm functions to read and write PNM image files"
 <h3>MISCELLANEOUS</h3>
 <p> <code>pnm_nextimage()</code> positions a PNM input file to the next image in it (so that a subsequent <code>pnm_readpnminit()</code> reads its header). </p>
 <p> <code>pnm_nextimage()</code> is analogous to <code>pbm_nextimage()</code>, but works on PPM, PGM, and PBM files. </p>
-<p>&nbsp;<wbr><code>pnm_check()</code>&nbsp;<wbr>is similar to&nbsp;<wbr><code>pnm_checkpam()</code>&nbsp;<wbr>except it works only on PNM images. </p>
+<p>&nbsp;<code>pnm_check()</code>&nbsp;is similar to&nbsp;<code>pnm_checkpam()</code>&nbsp;except it works only on PNM images. </p>
 <p> <code>pnm_check()</code> is identical to <code>ppm_check()</code>. </p>
 <p> <code>pnm_backgroundxelrow()</code> figures out an appropriate background xel based on the row of xels <i>xelrow</i>, which is <i>cols</i> xels wide, has maxval <i>maxval</i>, and represents an image with format <i>format</i>. </p>
 <p> This estimate works best when the row is the top or bottom row of the image. </p>

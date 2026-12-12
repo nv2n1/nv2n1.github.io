@@ -4,6 +4,7 @@ name: "stdisgraphstdlocale"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdisgraphstdlocale/"
+description: "std::isgraph(std::locale) - std::isgraph(std::locale)"
 ---
 
 std::isgraph(std::locale) - std::isgraph(std::locale)
@@ -26,10 +27,10 @@ Returns true if the character is classified as graphic, false otherwise.
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class charT &gt; 
-&nbsp;<wbr>&nbsp;bool isgraph( charT ch, const std::locale&amp; loc ) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::use_facet&lt;std::ctype&lt;charT&gt;&gt;(loc).is(std::ctype_base::graph, ch); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt; class charT &gt; 
+&nbsp;&nbsp;bool isgraph( charT ch, const std::locale&amp; loc ) { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::use_facet&lt;std::ctype&lt;charT&gt;&gt;(loc).is(std::ctype_base::graph, ch); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -50,12 +51,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;isgraph('⨌', C locale) returned false 
-&nbsp;<wbr>&nbsp;isgraph('⨌', Unicode locale) returned true
+&nbsp;&nbsp;isgraph('⨌', C locale) returned false 
+&nbsp;&nbsp;isgraph('⨌', Unicode locale) returned true
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if a character is a graphical character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if a character is a graphical character 
 isgraph <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if a wide character is a graphical character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if a wide character is a graphical character 
 iswgraph <i>(function)</i> 

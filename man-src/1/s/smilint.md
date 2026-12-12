@@ -16,25 +16,25 @@ description: "smilint – syntax and semantic checks of SMIv1/v2 and SPPI module
 <p> The rules that <code>smilint</code> is based on are taken from RFC 1155, RFC 1212 and RFC 1215 for SMIv1, RFCs 2578-2580 for SMIv2, RFC 3159 for SPPI.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Show the smilint version and exit.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show a help text and exit.</dd>
-<dt><code>-e, &#8211;error-list</code></dt>
+<dt><code>-e, --error-list</code></dt>
 <dd> Show a list of all known error messages and exit. Error messages can have associated tags, shown in braces at the end of each line. The tags can be used with the -i option to ignore certain error messages.</dd>
-<dt><code>-r, &#8211;recursive</code></dt>
+<dt><code>-r, --recursive</code></dt>
 <dd> Report errors and warnings also for recursively imported modules.</dd>
-<dt><code>-s, &#8211;severity</code></dt>
+<dt><code>-s, --severity</code></dt>
 <dd> Show the error severity in brackets before error messages.</dd>
-<dt><code>-m, &#8211;error-names</code></dt>
+<dt><code>-m, --error-names</code></dt>
 <dd> Show the error names in braces before error messages.</dd>
-<dt><code>-c </code><i>file</i><code>, &#8211;config=</code><i>file</i></dt>
+<dt><code>-c </code><i>file</i><code>, --config=</code><i>file</i></dt>
 <dd> Read <i>file</i> instead of any other (global and user) configuration file.</dd>
-<dt><code>-p </code><i>module</i><code>, &#8211;preload=</code><i>module</i></dt>
+<dt><code>-p </code><i>module</i><code>, --preload=</code><i>module</i></dt>
 <dd> Preload the module <i>module</i> before reading the main module(s). This may be helpful if an incomplete main module misses to import some definitions.</dd>
-<dt><code>-l </code><i>level</i><code>, &#8211;level=</code><i>level</i></dt>
+<dt><code>-l </code><i>level</i><code>, --level=</code><i>level</i></dt>
 <dd> Report errors and warnings up to the given severity <i>level</i>. See below for a description of the error levels. The default error level is 3.</dd>
-<dt><code>-i </code><i>prefix</i><code>, &#8211;ignore=</code><i>prefix</i></dt>
+<dt><code>-i </code><i>prefix</i><code>, --ignore=</code><i>prefix</i></dt>
 <dd> Ignore all errors that have a tag which matches <i>prefix</i>. A list of error tags can be retrieved by calling smilint with the -e option.</dd>
 <dt><i>module(s)</i></dt>
 <dd> These are the modules to be checked. If a module argument represents a path name (identified by containing at least one dot or slash character), this is assumed to be the exact file to read. Otherwise, if a module is identified by its plain module name, it is searched according to libsmi internal rules. See <code>smi_config(3)</code> for more details.</dd></dl>

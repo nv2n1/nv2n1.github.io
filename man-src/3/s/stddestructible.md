@@ -4,6 +4,7 @@ name: "stddestructible"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddestructible/"
+description: "std::Destructible - std::Destructible"
 ---
 
 std::Destructible - std::Destructible
@@ -24,7 +25,7 @@ Unlike the Destructible named requirement, std::Destructible requires the destru
 is_destructible 
 is_trivially_destructible 
 is_nothrow_destructible checks if a type has a non-deleted destructor 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

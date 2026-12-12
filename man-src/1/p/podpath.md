@@ -5,6 +5,7 @@ name: "podpath"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-podpath/"
+description: "podpath - print the path to the Pod"
 ---
 
 podpath - print the path to the Pod 

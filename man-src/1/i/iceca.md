@@ -5,6 +5,7 @@ name: "iceca"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-iceca/"
+description: "iceca - Ice helper script for SSL certificate creation."
 ---
 
 iceca - Ice helper script for SSL certificate creation.

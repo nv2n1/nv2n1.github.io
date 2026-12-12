@@ -43,7 +43,7 @@ description: "groff_char – groff glyph names"
 <dd>the ISO latin1 &#8216;Grave Accent&#8217; (code 96) prints as &#8216;, a left single quotation mark (Unicode u2018). The same output glyph can be requested explicitly with &#8216;<tt>\(oq</tt>&#8216;. The original character can be obtained with &#8216;<tt>\`</tt>&#8216; (Unicode u0060).</dd>
 <dt><code>&#8216;</code></dt>
 <dd>the ISO latin1 &#8216;Apostrophe&#8217; (code 39) prints as &#8216;, a right single quotation mark (Unicode u2019). The same output glyph is commonly used in typography to represent a punctation apostrophe, for example in contractions. It can be requested explicitly with &#8216;<tt>\(cq</tt>&#8216;. The original character can be obtained with &#8216;<tt>\(aq</tt>&#8216; (Unicode u0027).</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd>the ISO latin1 &#8216;Hyphen, Minus Sign&#8217; (code 45) prints as a hyphen (Unicode u2010). The same output glyph can be requested explicitly with &#8216;<tt>\(hy</tt>&#8216;. A minus sign can be obtained with &#8216;<tt>\-</tt>&#8216; (Unicode u2212).</dd>
 <dt><code>~</code></dt>
 <dd>the ISO latin1 &#8216;Tilde&#8217; (code 126) is reduced in size to be usable as a diacritic (Unicode u02DC). A larger glyph can be obtained with &#8216;<tt>\(ti</tt>&#8216; (Unicode u007E).</dd>
@@ -2294,7 +2294,7 @@ description: "groff_char – groff glyph names"
 <p> <i>Brackets</i> </p>
 <p> The extensible bracket pieces are font-invariant glyphs. In classical troff only one glyph was available to vertically extend brackets, braces, and parentheses: &#8216;bv&#8217;. We map it rather arbitrarily to u23AA. </p>
 <p> Note that not all devices contain extensible bracket pieces which can be piled up with &#8216;<tt></tt>&#8216; due to the restrictions of the escape&#8217;s piling algorithm. A general solution to build brackets out of pieces is the following macro: </p>
-<pre><dl><dt></dt><dd>.\&quot; Make a pile centered vertically 0.5em
+<pre><dl><dd>.\&quot; Make a pile centered vertically 0.5em
 .\&quot; above the baseline.
 .\&quot; The first argument is placed at the top.
 .\&quot; The pile is returned in string 'pile'

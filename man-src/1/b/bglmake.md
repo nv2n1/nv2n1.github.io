@@ -15,10 +15,8 @@ description: "bglmake – create or update Bigloo makefiles"
 <p> <code>bglmake</code> reads <i>sourcefile</i>, computes the transitive closure of the import relationship and generates a <i>makefile</i> file that can be used by the <code>glmake(1)</code> program to compile the application or the library. If no <i>sourcefile</i> is provided, then bglmake display the template file for generating Makefile. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>
-</dt><dt><code>-v</code></dt>
-<dd>
-</dd><dd> Verbose mode </dd>
+<dt><code>-v</code></dt>
+<dd> Verbose mode </dd>
 <dt><code>-q</code></dt>
 <dd> Prevent loading the <i>~/.bglmakerc</i> user configuration file. </dd>
 <dt><code>-suffix &lt;suf&gt;</code></dt>
@@ -49,10 +47,8 @@ description: "bglmake – create or update Bigloo makefiles"
 <h2>TEMPLATES</h2>
 <p> When bglmake generates a <i>makefile</i>, it uses templates. Theses templates may be specified with some option or they be printed out. For that it is enough to call bglmake without any parameter. Template files uses some extra &quot;macro&quot;. They are: </p>
 <dl>
-<dt>
-</dt><dt>$[PROJECT]</dt>
-<dd>
-</dd><dd> this macro is replaced with the project name (option -p). If no <i>-p</i> option is used the default project name is the name of the current directory that contains the <i>sourcefile</i>. </dd>
+<dt>$[PROJECT]</dt>
+<dd> this macro is replaced with the project name (option -p). If no <i>-p</i> option is used the default project name is the name of the current directory that contains the <i>sourcefile</i>. </dd>
 <dt>$[TARGET_NAME]</dt>
 <dd> this macro is replaced with the target name (option -t). If no <i>-t</i> option is used the default target name is the name of the current directory that contains the <i>sourcefile</i>. </dd>
 <dt>$[MAKEFILE]</dt>

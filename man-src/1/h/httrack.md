@@ -10,26 +10,26 @@ description: "httrack – offline browser : copy websites to a local directory"
 
 <p> httrack &#8211; offline browser : copy websites to a local directory</p>
 <h2>SYNOPSIS</h2>
-<p> <code>httrack [ url ]&#8230; [ -filter ]&#8230; [ +filter ]&#8230; [ </code> <code>-O, &#8211;path </code> ] [ <code>-w, &#8211;mirror </code> ] [ <code>-W, &#8211;mirror-wizard </code> ] [ <code>-g, &#8211;get-files </code> ] [ <code>-i, &#8211;continue </code> ] [ <code>-Y, &#8211;mirrorlinks </code> ] [ <code>-P, &#8211;proxy </code> ] [ <code>-%f, &#8211;httpproxy-ftp[=N] </code> ] [ <code>-%b, &#8211;bind </code> ] [ <code>-rN, &#8211;depth[=N] </code> ] [ <code>-%eN, &#8211;ext-depth[=N] </code> ] [ <code>-mN, &#8211;max-files[=N] </code> ] [ <code>-MN, &#8211;max-size[=N] </code> ] [ <code>-EN, &#8211;max-time[=N] </code> ] [ <code>-AN, &#8211;max-rate[=N] </code> ] [ <code>-%cN, &#8211;connection-per-second[=N] </code> ] [ <code>-GN, &#8211;max-pause[=N] </code> ] [ <code>-cN, &#8211;sockets[=N] </code> ] [ <code>-TN, &#8211;timeout[=N] </code> ] [ <code>-RN, &#8211;retries[=N] </code> ] [ <code>-JN, &#8211;min-rate[=N] </code> ] [ <code>-HN, &#8211;host-control[=N] </code> ] [ <code>-%P, &#8211;extended-parsing[=N] </code> ] [ <code>-n, &#8211;near </code> ] [ <code>-t, &#8211;test </code> ] [ <code>-%L, &#8211;list </code> ] [ <code>-%S, &#8211;urllist </code> ] [ <code>-NN, &#8211;structure[=N] </code> ] [ <code>-%D, &#8211;cached-delayed-type-check </code> ] [ <code>-%M, &#8211;mime-html </code> ] [ <code>-LN, &#8211;long-names[=N] </code> ] [ <code>-KN, &#8211;keep-links[=N] </code> ] [ <code>-x, &#8211;replace-external </code> ] [ <code>-%x, &#8211;disable-passwords </code> ] [ <code>-%q, &#8211;include-query-string </code> ] [ <code>-o, &#8211;generate-errors </code> ] [ <code>-X, &#8211;purge-old[=N] </code> ] [ <code>-%p, &#8211;preserve </code> ] [ <code>-%T, &#8211;utf8-conversion </code> ] [ <code>-bN, &#8211;cookies[=N] </code> ] [ <code>-u, &#8211;check-type[=N] </code> ] [ <code>-j, &#8211;parse-java[=N] </code> ] [ <code>-sN, &#8211;robots[=N] </code> ] [ <code>-%h, &#8211;http-10 </code> ] [ <code>-%k, &#8211;keep-alive </code> ] [ <code>-%B, &#8211;tolerant </code> ] [ <code>-%s, &#8211;updatehack </code> ] [ <code>-%u, &#8211;urlhack </code> ] [ <code>-%A, &#8211;assume </code> ] [ <code>-@iN, &#8211;protocol[=N] </code> ] [ <code>-%w, &#8211;disable-module </code> ] [ <code>-F, &#8211;user-agent </code> ] [ <code>-%R, &#8211;referer </code> ] [ <code>-%E, &#8211;from </code> ] [ <code>-%F, &#8211;footer </code> ] [ <code>-%l, &#8211;language </code> ] [ <code>-%a, &#8211;accept </code> ] [ <code>-%X, &#8211;headers </code> ] [ <code>-C, &#8211;cache[=N] </code> ] [ <code>-k, &#8211;store-all-in-cache </code> ] [ <code>-%n, &#8211;do-not-recatch </code> ] [ <code>-%v, &#8211;display </code> ] [ <code>-Q, &#8211;do-not-log </code> ] [ <code>-q, &#8211;quiet </code> ] [ <code>-z, &#8211;extra-log </code> ] [ <code>-Z, &#8211;debug-log </code> ] [ <code>-v, &#8211;verbose </code> ] [ <code>-f, &#8211;file-log </code> ] [ <code>-f2, &#8211;single-log </code> ] [ <code>-I, &#8211;index </code> ] [ <code>-%i, &#8211;build-top-index </code> ] [ <code>-%I, &#8211;search-index </code> ] [ <code>-pN, &#8211;priority[=N] </code> ] [ <code>-S, &#8211;stay-on-same-dir </code> ] [ <code>-D, &#8211;can-go-down </code> ] [ <code>-U, &#8211;can-go-up </code> ] [ <code>-B, &#8211;can-go-up-and-down </code> ] [ <code>-a, &#8211;stay-on-same-address </code> ] [ <code>-d, &#8211;stay-on-same-domain </code> ] [ <code>-l, &#8211;stay-on-same-tld </code> ] [ <code>-e, &#8211;go-everywhere </code> ] [ <code>-%H, &#8211;debug-headers </code> ] [ <code>-%!, &#8211;disable-security-limits </code> ] [ <code>-V, &#8211;userdef-cmd </code> ] [ <code>-%W, &#8211;callback </code> ] [ <code>-K, &#8211;keep-links[=N] </code> ] [</p>
+<p> <code>httrack [ url ]&#8230; [ -filter ]&#8230; [ +filter ]&#8230; [ </code> <code>-O, --path </code> ] [ <code>-w, --mirror </code> ] [ <code>-W, --mirror-wizard </code> ] [ <code>-g, --get-files </code> ] [ <code>-i, --continue </code> ] [ <code>-Y, --mirrorlinks </code> ] [ <code>-P, --proxy </code> ] [ <code>-%f, --httpproxy-ftp[=N] </code> ] [ <code>-%b, --bind </code> ] [ <code>-rN, --depth[=N] </code> ] [ <code>-%eN, --ext-depth[=N] </code> ] [ <code>-mN, --max-files[=N] </code> ] [ <code>-MN, --max-size[=N] </code> ] [ <code>-EN, --max-time[=N] </code> ] [ <code>-AN, --max-rate[=N] </code> ] [ <code>-%cN, --connection-per-second[=N] </code> ] [ <code>-GN, --max-pause[=N] </code> ] [ <code>-cN, --sockets[=N] </code> ] [ <code>-TN, --timeout[=N] </code> ] [ <code>-RN, --retries[=N] </code> ] [ <code>-JN, --min-rate[=N] </code> ] [ <code>-HN, --host-control[=N] </code> ] [ <code>-%P, --extended-parsing[=N] </code> ] [ <code>-n, --near </code> ] [ <code>-t, --test </code> ] [ <code>-%L, --list </code> ] [ <code>-%S, --urllist </code> ] [ <code>-NN, --structure[=N] </code> ] [ <code>-%D, --cached-delayed-type-check </code> ] [ <code>-%M, --mime-html </code> ] [ <code>-LN, --long-names[=N] </code> ] [ <code>-KN, --keep-links[=N] </code> ] [ <code>-x, --replace-external </code> ] [ <code>-%x, --disable-passwords </code> ] [ <code>-%q, --include-query-string </code> ] [ <code>-o, --generate-errors </code> ] [ <code>-X, --purge-old[=N] </code> ] [ <code>-%p, --preserve </code> ] [ <code>-%T, --utf8-conversion </code> ] [ <code>-bN, --cookies[=N] </code> ] [ <code>-u, --check-type[=N] </code> ] [ <code>-j, --parse-java[=N] </code> ] [ <code>-sN, --robots[=N] </code> ] [ <code>-%h, --http-10 </code> ] [ <code>-%k, --keep-alive </code> ] [ <code>-%B, --tolerant </code> ] [ <code>-%s, --updatehack </code> ] [ <code>-%u, --urlhack </code> ] [ <code>-%A, --assume </code> ] [ <code>-@iN, --protocol[=N] </code> ] [ <code>-%w, --disable-module </code> ] [ <code>-F, --user-agent </code> ] [ <code>-%R, --referer </code> ] [ <code>-%E, --from </code> ] [ <code>-%F, --footer </code> ] [ <code>-%l, --language </code> ] [ <code>-%a, --accept </code> ] [ <code>-%X, --headers </code> ] [ <code>-C, --cache[=N] </code> ] [ <code>-k, --store-all-in-cache </code> ] [ <code>-%n, --do-not-recatch </code> ] [ <code>-%v, --display </code> ] [ <code>-Q, --do-not-log </code> ] [ <code>-q, --quiet </code> ] [ <code>-z, --extra-log </code> ] [ <code>-Z, --debug-log </code> ] [ <code>-v, --verbose </code> ] [ <code>-f, --file-log </code> ] [ <code>-f2, --single-log </code> ] [ <code>-I, --index </code> ] [ <code>-%i, --build-top-index </code> ] [ <code>-%I, --search-index </code> ] [ <code>-pN, --priority[=N] </code> ] [ <code>-S, --stay-on-same-dir </code> ] [ <code>-D, --can-go-down </code> ] [ <code>-U, --can-go-up </code> ] [ <code>-B, --can-go-up-and-down </code> ] [ <code>-a, --stay-on-same-address </code> ] [ <code>-d, --stay-on-same-domain </code> ] [ <code>-l, --stay-on-same-tld </code> ] [ <code>-e, --go-everywhere </code> ] [ <code>-%H, --debug-headers </code> ] [ <code>-%!, --disable-security-limits </code> ] [ <code>-V, --userdef-cmd </code> ] [ <code>-%W, --callback </code> ] [ <code>-K, --keep-links[=N] </code> ] [</p>
 <h2>DESCRIPTION</h2>
 <p> <code>httrack</code> allows you to download a World Wide Web site from the Internet to a local directory, building recursively all directories, getting HTML, images, and other files from the server to your computer. HTTrack arranges the original site&#8217;s relative link-structure. Simply open a page of the &quot;mirrored&quot; website in your browser, and you can browse the site from link to link, as if you were viewing it online. HTTrack can also update an existing mirrored site, and resume interrupted downloads.</p>
 <h2>EXAMPLES</h2>
 <dl>
 <dt><code>httrack <a rel="nofollow" href="http://www.someweb.com">www.someweb.com</a>/bob/</code></dt>
 <dd>
-&nbsp;<wbr>mirror site&nbsp;<wbr><a rel="nofollow" href="http://www.someweb.com">www.someweb.com</a>/bob/&nbsp;<wbr>and only this site</dd>
+&nbsp;mirror site&nbsp;<a rel="nofollow" href="http://www.someweb.com">www.someweb.com</a>/bob/&nbsp;and only this site</dd>
 <dt><code>httrack <a rel="nofollow" href="http://www.someweb.com">www.someweb.com</a>/bob/ <a href="http://www.anothertest.com">www.anothertest.com</a>/mike/ +*.com/*.jpg -mime:application/*</code></dt>
 <dd>
-&nbsp;<wbr>mirror the two sites together&nbsp;<wbr>(with shared links)&nbsp;<wbr>and accept any .jpg files on .com sites</dd>
+&nbsp;mirror the two sites together&nbsp;(with shared links)&nbsp;and accept any .jpg files on .com sites</dd>
 <dt><code>httrack <a rel="nofollow" href="http://www.someweb.com">www.someweb.com</a>/bob/bobby.html +* -r6</code></dt>
 <dd> means get all files starting from bobby.html, with 6 link-depth, and possibility of going everywhere on the web</dd>
-<dt><code>httrack <a rel="nofollow" href="http://www.someweb.com">www.someweb.com</a>/bob/bobby.html &#8211;spider -P proxy.myhost.com:8080</code></dt>
+<dt><code>httrack <a rel="nofollow" href="http://www.someweb.com">www.someweb.com</a>/bob/bobby.html --spider -P proxy.myhost.com:8080</code></dt>
 <dd> runs the spider on <a rel="nofollow" href="http://www.someweb.com">www.someweb.com</a>/bob/bobby.html using a proxy</dd>
-<dt><code>httrack &#8211;update</code></dt>
+<dt><code>httrack --update</code></dt>
 <dd> updates a mirror in the current folder</dd>
 <dt><code>httrack</code></dt>
 <dd> will bring you to the interactive mode</dd>
-<dt><code>httrack &#8211;continue</code></dt>
+<dt><code>httrack --continue</code></dt>
 <dd> continues a mirror in the current folder</dd></dl>
 <h2>OPTIONS</h2>
 <h3>General options:</h3>
@@ -347,19 +347,19 @@ description: "httrack – offline browser : copy websites to a local directory"
 <dt>-N1099</dt>
 <dd> Identical to N99 exept that there is no &quot;web&quot; directory</dd></dl>
 <h3>Details: User-defined option N</h3>
-<p>%n&nbsp;<wbr>&nbsp;<wbr>Name of file without file type&nbsp;<wbr>(ex: image)<br/>
-%N&nbsp;<wbr>&nbsp;<wbr>Name of file, including file type&nbsp;<wbr>(ex: image.gif)<br/>
-%t&nbsp;<wbr>&nbsp;<wbr>File type&nbsp;<wbr>(ex: gif)<br/>
-%p&nbsp;<wbr>&nbsp;<wbr>Path&nbsp;<wbr>[without ending&nbsp;<wbr>/]&nbsp;<wbr>(ex:&nbsp;<wbr>/someimages)<br/>
-%h&nbsp;<wbr>&nbsp;<wbr>Host name&nbsp;<wbr>(ex:&nbsp;<wbr><a rel="nofollow" href="http://www.someweb.com">www.someweb.com</a>)<br/>
-%M&nbsp;<wbr>&nbsp;<wbr>URL MD5&nbsp;<wbr>(128 bits, 32 ascii bytes)<br/>
-%Q&nbsp;<wbr>&nbsp;<wbr>query string MD5&nbsp;<wbr>(128 bits, 32 ascii bytes)<br/>
-%k&nbsp;<wbr>&nbsp;<wbr>full query string<br/>
-%r&nbsp;<wbr>&nbsp;<wbr>protocol name&nbsp;<wbr>(ex: http)<br/>
-%q&nbsp;<wbr>&nbsp;<wbr>small query string MD5&nbsp;<wbr>(16 bits, 4 ascii bytes)<br/>
-%s?&nbsp;<wbr>&nbsp;<wbr>Short name version&nbsp;<wbr>(ex:&nbsp;<wbr>%sN)<br/>
-%[param]&nbsp;<wbr>&nbsp;<wbr>param variable in query string<br/>
-%[param:before:after:empty:notfound]&nbsp;<wbr>&nbsp;<wbr>advanced variable extraction</p>
+<p>%n&nbsp;&nbsp;Name of file without file type&nbsp;(ex: image)<br/>
+%N&nbsp;&nbsp;Name of file, including file type&nbsp;(ex: image.gif)<br/>
+%t&nbsp;&nbsp;File type&nbsp;(ex: gif)<br/>
+%p&nbsp;&nbsp;Path&nbsp;[without ending&nbsp;/]&nbsp;(ex:&nbsp;/someimages)<br/>
+%h&nbsp;&nbsp;Host name&nbsp;(ex:&nbsp;<a rel="nofollow" href="http://www.someweb.com">www.someweb.com</a>)<br/>
+%M&nbsp;&nbsp;URL MD5&nbsp;(128 bits, 32 ascii bytes)<br/>
+%Q&nbsp;&nbsp;query string MD5&nbsp;(128 bits, 32 ascii bytes)<br/>
+%k&nbsp;&nbsp;full query string<br/>
+%r&nbsp;&nbsp;protocol name&nbsp;(ex: http)<br/>
+%q&nbsp;&nbsp;small query string MD5&nbsp;(16 bits, 4 ascii bytes)<br/>
+%s?&nbsp;&nbsp;Short name version&nbsp;(ex:&nbsp;%sN)<br/>
+%[param]&nbsp;&nbsp;param variable in query string<br/>
+%[param:before:after:empty:notfound]&nbsp;&nbsp;advanced variable extraction</p>
 <h3>Details: User-defined option N and advanced variable extraction</h3>
 <p>%[param:before:after:empty:notfound]</p>
 <dl>
@@ -393,50 +393,49 @@ description: "httrack – offline browser : copy websites to a local directory"
 <dl>
 <dt>&#8211;mirror</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&lt;URLs&gt;&nbsp;<wbr>*make a mirror of site(s)&nbsp;<wbr>(default)</dd>
+&nbsp;&nbsp;&lt;URLs&gt;&nbsp;*make a mirror of site(s)&nbsp;(default)</dd>
 <dt>&#8211;get</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&lt;URLs&gt;&nbsp;<wbr>&nbsp;<wbr>get the files indicated, do not seek other URLs&nbsp;<wbr>(-qg)</dd>
+&nbsp;&nbsp;&lt;URLs&gt;&nbsp;&nbsp;get the files indicated, do not seek other URLs&nbsp;(-qg)</dd>
 <dt>&#8211;list</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&lt;text file&gt;&nbsp;<wbr>&nbsp;<wbr>add all URL located in this text file&nbsp;<wbr>(-%L)</dd>
+&nbsp;&nbsp;&lt;text file&gt;&nbsp;&nbsp;add all URL located in this text file&nbsp;(-%L)</dd>
 <dt>&#8211;mirrorlinks</dt>
 <dd> &lt;URLs&gt; mirror all links in 1st level pages (-Y)</dd>
 <dt>&#8211;testlinks</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&lt;URLs&gt;&nbsp;<wbr>&nbsp;<wbr>test links in pages&nbsp;<wbr>(-r1p0C0I0t)</dd>
+&nbsp;&nbsp;&lt;URLs&gt;&nbsp;&nbsp;test links in pages&nbsp;(-r1p0C0I0t)</dd>
 <dt>&#8211;spider</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&lt;URLs&gt;&nbsp;<wbr>&nbsp;<wbr>spider site(s), to test links: reports Errors&nbsp;<wbr>&amp;&nbsp;<wbr>Warnings&nbsp;<wbr>(-p0C0I0t)</dd>
+&nbsp;&nbsp;&lt;URLs&gt;&nbsp;&nbsp;spider site(s), to test links: reports Errors&nbsp;&amp;&nbsp;Warnings&nbsp;(-p0C0I0t)</dd>
 <dt>&#8211;testsite</dt>
 <dd>
-&lt;URLs&gt;&nbsp;<wbr>&nbsp;<wbr>identical to &#8211;spider</dd>
+&lt;URLs&gt;&nbsp;&nbsp;identical to &#8211;spider</dd>
 <dt>&#8211;skeleton</dt>
 <dd>
-&lt;URLs&gt;&nbsp;<wbr>&nbsp;<wbr>make a mirror, but gets only html files&nbsp;<wbr>(-p1)</dd>
+&lt;URLs&gt;&nbsp;&nbsp;make a mirror, but gets only html files&nbsp;(-p1)</dd>
 <dt>&#8211;update</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>update a mirror, without confirmation&nbsp;<wbr>(-iC2)</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;update a mirror, without confirmation&nbsp;(-iC2)</dd>
 <dt>&#8211;continue</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>continue a mirror, without confirmation&nbsp;<wbr>(-iC1) </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;continue a mirror, without confirmation&nbsp;(-iC1) </dd>
 <dt>&#8211;catchurl</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>create a temporary proxy to capture an URL or a form post URL</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;create a temporary proxy to capture an URL or a form post URL</dd>
 <dt>&#8211;clean</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>erase cache&nbsp;<wbr>&amp;&nbsp;<wbr>log files </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erase cache&nbsp;&amp;&nbsp;log files </dd>
 <dt>&#8211;http10</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>force http/1.0 requests&nbsp;<wbr>(-%h) </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;force http/1.0 requests&nbsp;(-%h) </dd>
 </dl>
 <h3>Details: Option %W: External callbacks prototypes</h3>
 <h3>see htsdefines.h</h3>
 <h2>FILES</h2>
 <p> <i>/etc/httrack.conf</i></p>
 <dl>
-<dt>
-</dt><dd> The system wide configuration file.</dd></dl>
+<dd> The system wide configuration file.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt>HOME</dt>

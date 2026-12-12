@@ -4,6 +4,7 @@ name: "xgetselectedextensionevents"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xgetselectedextensionevents/"
+description: "XSelectExtensionEvent, XGetSelectedExtensionEvents - select extension events, get the list of currently selected extension events"
 ---
 
 XSelectExtensionEvent, XGetSelectedExtensionEvents - select extension events, get the list of currently selected extension events 

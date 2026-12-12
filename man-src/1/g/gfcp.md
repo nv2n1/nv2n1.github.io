@@ -14,36 +14,26 @@ description: "gfcp – manual page for gfcp (glusterfs-coreutils) 0.2.0"
 <h2>DESCRIPTION</h2>
 <p> Copy SOURCE to DEST; one of local to remote, remote to local, or remote to remote.</p>
 <dl>
-<dt><code>-o</code>, <code>&#8211;xlator-option</code>=<i>OPTION</i></dt>
+<dt><code>-o</code>, <code>--xlator-option</code>=<i>OPTION</i></dt>
 <dd> specify a translator option for the connection. Multiple options are supported and take the form xlator.key=value. In the case of both the source and the destination being Gluster URLs, the options will be applied to both connections.</dd>
-<dt><code>-p</code>, <code>&#8211;port</code>=<i>PORT</i></dt>
+<dt><code>-p</code>, <code>--port</code>=<i>PORT</i></dt>
 <dd> specify the port on which to connect</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd> gfcp ./file <a href="glfs://localhost/groot/remote_file">glfs://localhost/groot/remote_file</a></dd>
-<dt>
-</dt><dd> Copies the local file &#8216;file&#8217; to the destination file &#8216;remote_file&#8217; on the remote Gluster volume of groot on the host localhost.</dd>
-<dt>
-</dt><dd> gfcp <a href="glfs://localhost/groot/remote_file">glfs://localhost/groot/remote_file</a> ./file</dd>
-<dt>
-</dt><dd> Copies the file &#8216;remote_file&#8217; on the remote Gluster gluster volume of groot on the host localhost to the local file &#8216;file&#8217;.</dd>
-<dt>
-</dt><dd> gfcp <a href="glfs://localhost/groot/remote_file">glfs://localhost/groot/remote_file</a> <a href="glfs://remote_host/groot/file">glfs://remote_host/groot/file</a></dd>
-<dt>
-</dt><dd> Copies the file &#8216;remote_file&#8217; on the remote Gluster gluster volume of groot on the host localhost to a second remote Gluster volume of groot on the host remote_host to the file &#8216;file&#8217;.</dd>
-<dt>
-</dt><dd> gfcli (localhost/groot)&gt; cp /example file://example</dd>
-<dt>
-</dt><dd> Copy the file example relative to the root of the connected Gluster volume to a local file called example.</dd>
-<dt>
-</dt><dd> gfcli (localhost/groot)&gt; cp file://example <a href="glfs://host/volume/example">glfs://host/volume/example</a></dd>
-<dt>
-</dt><dd> Copy the local file example to a remote Gluster volume on the host &#8216;host&#8217;.</dd></dl>
+<dd> gfcp ./file <a href="glfs://localhost/groot/remote_file">glfs://localhost/groot/remote_file</a></dd>
+<dd> Copies the local file &#8216;file&#8217; to the destination file &#8216;remote_file&#8217; on the remote Gluster volume of groot on the host localhost.</dd>
+<dd> gfcp <a href="glfs://localhost/groot/remote_file">glfs://localhost/groot/remote_file</a> ./file</dd>
+<dd> Copies the file &#8216;remote_file&#8217; on the remote Gluster gluster volume of groot on the host localhost to the local file &#8216;file&#8217;.</dd>
+<dd> gfcp <a href="glfs://localhost/groot/remote_file">glfs://localhost/groot/remote_file</a> <a href="glfs://remote_host/groot/file">glfs://remote_host/groot/file</a></dd>
+<dd> Copies the file &#8216;remote_file&#8217; on the remote Gluster gluster volume of groot on the host localhost to a second remote Gluster volume of groot on the host remote_host to the file &#8216;file&#8217;.</dd>
+<dd> gfcli (localhost/groot)&gt; cp /example file://example</dd>
+<dd> Copy the file example relative to the root of the connected Gluster volume to a local file called example.</dd>
+<dd> gfcli (localhost/groot)&gt; cp file://example <a href="glfs://host/volume/example">glfs://host/volume/example</a></dd>
+<dd> Copy the local file example to a remote Gluster volume on the host &#8216;host&#8217;.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Craig Cabrey.</p>
 <h2>COPYRIGHT</h2>

@@ -17,7 +17,7 @@ description: "PAPI_num_cmp_hwctrs –"
 <p> <code>C Interface:</code></p>
 <dl COMPACT>
 <dd>#include &lt;<code>papi.h</code>&gt; </dd>
-<p>&nbsp;<wbr>int&nbsp;<wbr><code>PAPI_num_cmp_hwctrs(int&nbsp;<wbr>&nbsp;<wbr>cidx&nbsp;<wbr>)</code>;</dl>
+<p>&nbsp;int&nbsp;<code>PAPI_num_cmp_hwctrs(int&nbsp;&nbsp;cidx&nbsp;)</code>;</dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>cidx</i> &#8212; An integer identifier for a component. By convention, component 0 is always the cpu component.</dd></dl>
@@ -30,7 +30,7 @@ description: "PAPI_num_cmp_hwctrs –"
 <p> <code>Returns:</code></p>
 <dl COMPACT>
 <dd>On success, this function returns a value greater than zero. </dd>
-<p>&nbsp;<wbr>A zero result usually means the library has not been initialized.</dl>
+<p>&nbsp;A zero result usually means the library has not been initialized.</dl>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for PAPI from the source code.</p>
 </p>

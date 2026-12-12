@@ -11,11 +11,9 @@ description: "vboxrc – user config file for vbox"
 <h2>Description</h2>
 <p>Every user can save settings in ~/.vboxrc. Everything after &quot;#&quot; is ignored, as are empty lines. All arguments must be separated by whitespace (spaces, tabs). Arguments may not contain whitespace. These keywords are allowed:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>USERNAME</code></dt>
-<dd>
-</dd><dt><code>PASSWORD</code></dt>
+<dt><code>PASSWORD</code></dt>
 <dd>Username and password for vboxd login. These settings are used by vbox and vboxctrl. If they are missing, you have to enter them at runtime.</dd>
 <dt><code>VOLUME</code></dt>
 <dd>Default volume for vbox.</dd>

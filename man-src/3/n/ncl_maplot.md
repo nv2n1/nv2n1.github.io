@@ -4,6 +4,7 @@ name: "ncl_maplot"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_maplot/"
+description: "MAPLOT - Draws geographical outlines. Note that this routine uses whichever old outline dataset is selected by the value of the internal parameter 'OU'; to..."
 ---
 
 MAPLOT - Draws geographical outlines. Note that this routine uses whichever old outline dataset is selected by the value of the internal parameter 'OU'; to access the new map database &quot;Earth..1&quot;, which was created in 1998, one must call instead the EZMAPB routine MPLNDR. 

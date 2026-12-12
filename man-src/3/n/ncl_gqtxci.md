@@ -4,6 +4,7 @@ name: "ncl_gqtxci"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqtxci/"
+description: "GQTXCI (Inquire text color index) - retrieves the current text color index."
 ---
 
 GQTXCI (Inquire text color index) - retrieves the current text color index.

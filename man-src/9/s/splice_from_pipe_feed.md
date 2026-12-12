@@ -13,8 +13,7 @@ description: "splice_from_pipe_feed – feed available data from a pipe to a fil
 <h2>Arguments</h2>
 <p><i>pipe</i></p>
 <dl>
-<dd>
-</dd><dd>pipe to splice from</dd></dl>
+<dd>pipe to splice from</dd></dl>
 <p> <i>sd</i></p>
 <dl>
 <dd>information to <i>actor</i></dd></dl>

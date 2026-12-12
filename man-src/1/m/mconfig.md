@@ -16,13 +16,13 @@ description: "mconfig, – Utility for modifying .NET configuration files"
 <p> To see the list of recognized commands, default configuration files and features, run mconfig without passing any parameters.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c &lt;config_file&gt;, &#8211;config=&lt;config_file&gt;</code></dt>
+<dt><code>-c &lt;config_file&gt;, --config=&lt;config_file&gt;</code></dt>
 <dd> Read the specified config file after reading the other, preconfigured, config files for the utility. Settings in the specified file override those found in the other configuration locations.</dd>
-<dt><code>-t {any | web | application}, &#8211;target={any | web | application}</code></dt>
+<dt><code>-t {any | web | application}, --target={any | web | application}</code></dt>
 <dd> Features and default configuration files defined in the mconfig config file(s) can be assigned to one of the three targets &#8211; <i>web</i> (for ASP.NET features/config files), <i>application</i> &#8211; for .NET applications, <i>any</i> &#8211; applicable in both of the previous targets. Defaults to <i>any</i>.</dd>
-<dt><code>-?, -h, &#8211;help</code></dt>
+<dt><code>-?, -h, --help</code></dt>
 <dd> Show a summary usage screen.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Show the mconfig version</dd></dl>
 <h2>COMMANDS</h2>
 <dl>
@@ -39,7 +39,7 @@ description: "mconfig, – Utility for modifying .NET configuration files"
 <dd> The default configuration file, distributed with mconfig. <i>$prefix</i> is the mconfig installation prefix specified on the compilation time.</dd>
 <dt><code>$config_dir/mconfig/config.xml</code></dt>
 <dd> $config_dir is the directory specified in the <i>XDG_CONFIG_HOME</i> environment variable or,<br/>
-&nbsp;<wbr>if it is empty, in the&nbsp;<wbr><i>.config</i>&nbsp;<wbr>directory located in the user&#8217;s home directory. This file is not distributed with Mono.</dd>
+&nbsp;if it is empty, in the&nbsp;<i>.config</i>&nbsp;directory located in the user&#8217;s home directory. This file is not distributed with Mono.</dd>
 <dt><code>./mconfig.xml</code></dt>
 <dd> Local configuration file which can contain per-application settings.</dd></dl>
 <h2>SEE ALSO</h2>

@@ -50,18 +50,18 @@ description: "grdmask – Create mask grid from polygons or point coverage"
 <dd> Set pixel node registration [gridline].</dd>
 <dt><code>-x</code>[[-]<i>n</i>] <i>(more &#8230;)</i></dt>
 <dd> Limit number of cores used in multi-threaded algorithms (OpenMP required).</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>UNITS</h2>
-<p> For map distance unit, append <i>unit</i> <code>d</code> for arc degree, <code>m</code> for arc minute, and <code>s</code> for arc second, or <code>e</code> for meter [Default], <code>f</code> for foot, <code>k</code> for km, <code>M</code> for statute mile, <code>n</code> for nautical mile, and <code>u</code> for US survey foot. By default we compute such distances using a spherical approximation with great circles. Prepend <code>&#8211;</code> to a distance (or the unit is no distance is given) to perform &quot;Flat Earth&quot; calculations (quicker but less accurate) or prepend <code>+</code> to perform exact geodesic calculations (slower but more accurate).</p>
+<p> For map distance unit, append <i>unit</i> <code>d</code> for arc degree, <code>m</code> for arc minute, and <code>s</code> for arc second, or <code>e</code> for meter [Default], <code>f</code> for foot, <code>k</code> for km, <code>M</code> for statute mile, <code>n</code> for nautical mile, and <code>u</code> for US survey foot. By default we compute such distances using a spherical approximation with great circles. Prepend <code>--</code> to a distance (or the unit is no distance is given) to perform &quot;Flat Earth&quot; calculations (quicker but less accurate) or prepend <code>+</code> to perform exact geodesic calculations (slower but more accurate).</p>
 <h2>GRID FILE FORMATS</h2>
 <p> By default GMT writes out grid as single precision floats in a COARDS-complaint netCDF file format. However, GMT is able to produce grid files in many other commonly used grid file formats and also facilitates so called &quot;packing&quot; of grids, writing out floating point data as 1- or 2-byte integers. To specify the precision, scale and offset, the user should add the suffix <code>=</code><i>id</i>[<code>/</code><i>scale</i><code>/</code><i>offset</i>[<code>/</code><i>nan</i>]], where <i>id</i> is a two-letter identifier of the grid type and precision, and <i>scale</i> and <i>offset</i> are optional scale factor and offset to be applied to all grid values, and <i>nan</i> is the value used to indicate missing data. See <code>grdconvert</code> and Section <i>grid-file-format</i> of the GMT Technical Reference and Cookbook for more information. </p>
 <p> When writing a netCDF file, the grid is stored by default with the variable name &quot;z&quot;. To specify another variable name <i>varname</i>, append <code>?</code><i>varname</i> to the file name. Note that you may need to escape the special meaning of <code>?</code> in your shell program by putting a backslash in front of it, or by placing the filename and suffix between quotes or double quotes.</p>

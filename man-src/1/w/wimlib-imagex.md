@@ -33,62 +33,62 @@ description: "wimlib-imagex – Extract, create, modify, or mount a WIM (Windows
 <p> The Windows Imaging Format (WIM) was designed by Microsoft primarily for archiving Windows filesystems, such as NTFS. However, it can be used on other platforms as well, with some limitations. A WIM archive contains one or more images, each of which is a logically independent directory tree. Images are indexed starting from 1, and each may also have a name. File data is stored as content-addressable &quot;blobs&quot; that are deduplicated across the entire archive. Data may be compressed using one of several compression algorithms. </p>
 <p> An update of the WIM format released with Windows 8 features solid compression using the LZMS compression algorithm. Such files are also called &quot;ESD files&quot; and may carry the extension .esd instead of .wim. <code>wimlib-imagex</code> v1.6.0 and later supports these new files, unless they are encrypted.</p>
 <h2>COMMANDS</h2>
-<p> <code>wimlib-imagex</code> accepts one of a number of commands (listed above in <code>SYNOPSYS</code>), and additional arguments depending on the specific command. Although <code>wimlib-imagex</code> will print usage information with <code>&#8211;help</code> or if you invoke it incorrectly, the full documentation for each <code>wimlib-imagex</code> command can be found in the appropriate manual page. </p>
+<p> <code>wimlib-imagex</code> accepts one of a number of commands (listed above in <code>SYNOPSYS</code>), and additional arguments depending on the specific command. Although <code>wimlib-imagex</code> will print usage information with <code>--help</code> or if you invoke it incorrectly, the full documentation for each <code>wimlib-imagex</code> command can be found in the appropriate manual page. </p>
 <p> Note: to save typing, if appropriate hard links or batch files have been installed, a command <code>wimlib-imagex </code><i>COMMAND</i> can also be accessed as simply <code>wim</code><i>COMMAND</i>; for example, <code>wimapply</code> for <code>wimlib-imagex apply</code>.</p>
 <h2>GENERAL FEATURES</h2>
 <p> The following are some of the general features, or use cases, currently supported by <code>wimlib-imagex</code>, and pointers to the relevant commands:</p>
 <dl>
 <dt>&bull;</dt>
 <dd> Display information about a WIM file<br/>
-&nbsp;<wbr>(<code>wimlib-imagex info</code>)</dd>
+&nbsp;(<code>wimlib-imagex info</code>)</dd>
 <dt>&bull;</dt>
 <dd> List the files in a WIM image<br/>
-&nbsp;<wbr>(<code>wimlib-imagex dir</code>)</dd>
+&nbsp;(<code>wimlib-imagex dir</code>)</dd>
 <dt>&bull;</dt>
 <dd> Extract, or &quot;apply&quot;, a full WIM image<br/>
-&nbsp;<wbr>(<code>wimlib-imagex apply</code>)</dd>
+&nbsp;(<code>wimlib-imagex apply</code>)</dd>
 <dt>&bull;</dt>
 <dd> Extract files or directories from a WIM image<br/>
-&nbsp;<wbr>(<code>wimlib-imagex extract</code>)</dd>
+&nbsp;(<code>wimlib-imagex extract</code>)</dd>
 <dt>&bull;</dt>
 <dd> Capture a WIM image and save it to a new WIM file<br/>
-&nbsp;<wbr>(<code>wimlib-imagex capture</code>)</dd>
+&nbsp;(<code>wimlib-imagex capture</code>)</dd>
 <dt>&bull;</dt>
 <dd> Capture a WIM image and append it to an existing WIM file<br/>
-&nbsp;<wbr>(<code>wimlib-imagex append</code>)</dd>
+&nbsp;(<code>wimlib-imagex append</code>)</dd>
 <dt>&bull;</dt>
 <dd> Modify a WIM image by adding, deleting, or renaming files<br/>
-&nbsp;<wbr>(<code>wimlib-imagex update</code>)</dd>
+&nbsp;(<code>wimlib-imagex update</code>)</dd>
 <dt>&bull;</dt>
 <dd> (Linux only) Mount a WIM image read-only<br/>
-&nbsp;<wbr>(<code>wimlib-imagex mount</code>)</dd>
+&nbsp;(<code>wimlib-imagex mount</code>)</dd>
 <dt>&bull;</dt>
 <dd> (Linux only) Mount a WIM image read-write<br/>
-&nbsp;<wbr>(<code>wimlib-imagex mountrw</code>)</dd>
+&nbsp;(<code>wimlib-imagex mountrw</code>)</dd>
 <dt>&bull;</dt>
 <dd> Delete an image from a WIM file<br/>
-&nbsp;<wbr>(<code>wimlib-imagex delete</code>)</dd>
+&nbsp;(<code>wimlib-imagex delete</code>)</dd>
 <dt>&bull;</dt>
 <dd> Export image(s) from a WIM file<br/>
-&nbsp;<wbr>(<code>wimlib-imagex export</code>)</dd>
+&nbsp;(<code>wimlib-imagex export</code>)</dd>
 <dt>&bull;</dt>
 <dd> Change the name or description of a WIM image<br/>
-&nbsp;<wbr>(<code>wimlib-imagex info</code>)</dd>
+&nbsp;(<code>wimlib-imagex info</code>)</dd>
 <dt>&bull;</dt>
 <dd> Change the bootable image index of a WIM file<br/>
-&nbsp;<wbr>(<code>wimlib-imagex info</code>)</dd>
+&nbsp;(<code>wimlib-imagex info</code>)</dd>
 <dt>&bull;</dt>
 <dd> Rebuild, and optionally recompress, a WIM file<br/>
-&nbsp;<wbr>(<code>wimlib-imagex optimize</code>)</dd>
+&nbsp;(<code>wimlib-imagex optimize</code>)</dd>
 <dt>&bull;</dt>
 <dd> Split a WIM file into multiple parts<br/>
-&nbsp;<wbr>(<code>wimlib-imagex split</code>)</dd>
+&nbsp;(<code>wimlib-imagex split</code>)</dd>
 <dt>&bull;</dt>
 <dd> Join a split WIM<br/>
-&nbsp;<wbr>(<code>wimlib-imagex join</code>)</dd>
+&nbsp;(<code>wimlib-imagex join</code>)</dd>
 <dt>&bull;</dt>
 <dd> Verify a WIM file<br/>
-&nbsp;<wbr>(<code>wimlib-imagex verify</code>)</dd></dl>
+&nbsp;(<code>wimlib-imagex verify</code>)</dd></dl>
 <h2>DETAILED FEATURES</h2>
 <p> This section presents some of the interesting features of <code>wimlib-imagex</code> in more detail.</p>
 <dl>
@@ -101,7 +101,7 @@ description: "wimlib-imagex – Extract, create, modify, or mount a WIM (Windows
 <dt>&bull;</dt>
 <dd> Non-Administrator support on Windows. You can run <code>wimlib-imagex</code> without Administrator rights, subject to some limitations.</dd>
 <dt>&bull;</dt>
-<dd> Support for WIM integrity tables. An integrity table is a list of SHA-1 message digests appended to the end of a WIM file which gives checksums over the WIM file itself. The <code>&#8211;check</code> option to several <code>wimlib-imagex</code> commands can be used to verify or add integrity tables.</dd>
+<dd> Support for WIM integrity tables. An integrity table is a list of SHA-1 message digests appended to the end of a WIM file which gives checksums over the WIM file itself. The <code>--check</code> option to several <code>wimlib-imagex</code> commands can be used to verify or add integrity tables.</dd>
 <dt>&bull;</dt>
 <dd> On UNIX-like systems, support for saving and restoring UNIX uids (user IDs), gids (group IDs), and modes to/from WIM images. This is a wimlib extension, but the Microsoft implementation ignores this extra metadata.</dd>
 <dt>&bull;</dt>
@@ -113,19 +113,19 @@ description: "wimlib-imagex – Extract, create, modify, or mount a WIM (Windows
 <dt>&bull;</dt>
 <dd> On Linux, support for mounting WIM images with FUSE (Filesystem in UserSpacE).</dd>
 <dt>&bull;</dt>
-<dd> &quot;Pipable&quot; WIMs. This is a wimlib extension and is not compatible with the Microsoft implementation. A pipable WIM, created with <code>wimcapture</code> with the <code>&#8211;pipable</code> option, can be written to standard output or read from standard input. This can be used to pipe images to or from a server over the network to implement fast filesystem imaging and restore.</dd>
+<dd> &quot;Pipable&quot; WIMs. This is a wimlib extension and is not compatible with the Microsoft implementation. A pipable WIM, created with <code>wimcapture</code> with the <code>--pipable</code> option, can be written to standard output or read from standard input. This can be used to pipe images to or from a server over the network to implement fast filesystem imaging and restore.</dd>
 <dt>&bull;</dt>
 <dd> Split WIMs. A split WIM is a WIM archive split into multiple parts. <code>wimsplit</code> can create a split WIM from a standalone WIM, and <code>wimjoin</code> can create a standalone WIM from a split WIM.</dd>
 <dt>&bull;</dt>
-<dd> Delta WIMs. A delta WIM contains image metadata but excludes file data already present in another WIM file. A delta WIM can be created using <code>wimcapture</code> with the <code>&#8211;delta-from</code> option.</dd>
+<dd> Delta WIMs. A delta WIM contains image metadata but excludes file data already present in another WIM file. A delta WIM can be created using <code>wimcapture</code> with the <code>--delta-from</code> option.</dd>
 <dt>&bull;</dt>
-<dd> Fast incremental backups. Using the <code>&#8211;update-of</code> option of <code>wimcapture</code> or <code>wimappend</code>, you can optimize an image capture so that files that are unmodified based on timestamps are not be read from disk. But even without this option, since the WIM format features single-instance files, a file identical to any already present in the WIM archive (in any image) will not be written, but rather a reference to the stored file will be used.</dd>
+<dd> Fast incremental backups. Using the <code>--update-of</code> option of <code>wimcapture</code> or <code>wimappend</code>, you can optimize an image capture so that files that are unmodified based on timestamps are not be read from disk. But even without this option, since the WIM format features single-instance files, a file identical to any already present in the WIM archive (in any image) will not be written, but rather a reference to the stored file will be used.</dd>
 <dt>&bull;</dt>
 <dd> Windows-specific image metadata support. When capturing an image of a Windows operating system, wimlib will automatically populate XML metadata fields such as the Windows OS version details by scanning well-known system files.</dd>
 <dt>&bull;</dt>
-<dd> WIMBoot support. On Windows 8.1 and later, files can be &quot;externally backed&quot; by a WIM archive with the help of Microsoft&#8217;s Windows Overlay Filesystem filter driver (WOF). With the <code>&#8211;wimboot</code> option, <code>wimapply</code> will extract &quot;pointer files&quot; to the WIM archive rather than the files themselves.</dd>
+<dd> WIMBoot support. On Windows 8.1 and later, files can be &quot;externally backed&quot; by a WIM archive with the help of Microsoft&#8217;s Windows Overlay Filesystem filter driver (WOF). With the <code>--wimboot</code> option, <code>wimapply</code> will extract &quot;pointer files&quot; to the WIM archive rather than the files themselves.</dd>
 <dt>&bull;</dt>
-<dd> VSS snapshot support. On Windows, <code>wimcapture</code> or <code>wimappend</code> with the <code>&#8211;snapshot</code> option will automatically create a temporary VSS snapshot and capture the image from it. This can be used to image a &quot;live&quot; Windows system.</dd></dl>
+<dd> VSS snapshot support. On Windows, <code>wimcapture</code> or <code>wimappend</code> with the <code>--snapshot</code> option will automatically create a temporary VSS snapshot and capture the image from it. This can be used to image a &quot;live&quot; Windows system.</dd></dl>
 <h2>LOCALES AND CHARACTER ENCODINGS</h2>
 <p> WIM files themselves store file and stream names using Windows native &quot;wide character strings&quot;, which are UTF-16. On Windows, wimlib works using these same strings, so conversions are usually not necessary and there should be no problems with character encodings. </p>
 <p> On UNIX-like systems, wimlib works primarily in the locale-dependent multibyte encoding, which you are strongly recommended to set to UTF-8 to avoid any problems. You can alternatively set the environmental variable <code>WIMLIB_IMAGEX_USE_UTF8</code> to force <code>wimlib-imagex</code> to use UTF-8 internally, even if the current locale is not UTF-8 compatible.</p>

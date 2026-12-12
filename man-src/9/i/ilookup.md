@@ -4,6 +4,7 @@ name: "ilookup"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ilookup/"
+description: "ilookup - search for an inode in the inode cache"
 ---
 
 ilookup - search for an inode in the inode cache
@@ -15,7 +16,7 @@ ilookup - search for an inode in the inode cache
 <h2>Arguments</h2>
 
 <i>sb</i>
-<dl><dd></dd><dd>super block of file system to search</dd></dl>
+<dl><dd>super block of file system to search</dd></dl>
  
 
  <i>ino</i>

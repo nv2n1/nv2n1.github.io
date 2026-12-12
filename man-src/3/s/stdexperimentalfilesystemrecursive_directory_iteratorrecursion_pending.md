@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemrecursive_directory_iteratorrecursion_pending"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemrecursive_directory_iteratorrecursion_pending/"
+description: "std::experimental::filesystem::recursive_directory_iterator::recursion_pending - std::experimental::filesystem::recursive_directory_iterator::recursion_pending"
 ---
 
 std::experimental::filesystem::recursive_directory_iterator::recursion_pending - std::experimental::filesystem::recursive_directory_iterator::recursion_pending

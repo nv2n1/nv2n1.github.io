@@ -13,13 +13,12 @@ description: "keyctl_*() – Key management function wrappers"
 <p> The <code>keyctl</code>() system call is a multiplexor for a number of key management functions. These should be called via the wrappers in the libkeyutils library. </p>
 <p> The functions can be compiled in by including the keyutils header file: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>#include &lt;keyutils.h&gt;</code>
 </dd></dl>
 and then telling the linker it should link in the library:
-<dl><dt></dt><dd><code>-lkeyutils</code>
+<dl><dd><code>-lkeyutils</code>
 </dd></dl>
 </pre>
 <h2>KEYCTL FUNCTIONS</h2>

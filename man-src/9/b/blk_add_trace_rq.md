@@ -4,6 +4,7 @@ name: "blk_add_trace_rq"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_add_trace_rq/"
+description: "blk_add_trace_rq - Add a trace for a request oriented action"
 ---
 
 blk_add_trace_rq - Add a trace for a request oriented action
@@ -15,7 +16,7 @@ blk_add_trace_rq - Add a trace for a request oriented action
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>queue the io is for</dd></dl>
+<dl><dd>queue the io is for</dd></dl>
  
 
  <i>rq</i>

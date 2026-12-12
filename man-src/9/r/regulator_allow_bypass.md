@@ -12,8 +12,7 @@ description: "regulator_allow_bypass – allow the regulator to go into bypass m
 <h2>Arguments</h2>
 <p><i>regulator</i></p>
 <dl>
-<dd>
-</dd><dd>Regulator to configure</dd></dl>
+<dd>Regulator to configure</dd></dl>
 <p> <i>enable</i></p>
 <dl>
 <dd>enable or disable bypass mode</dd></dl>
@@ -25,7 +24,7 @@ description: "regulator_allow_bypass – allow the regulator to go into bypass m
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

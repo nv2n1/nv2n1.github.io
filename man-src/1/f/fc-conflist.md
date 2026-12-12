@@ -11,7 +11,7 @@ description: "fc-conflist – Show the ruleset files information on the system"
 <p> fc-conflist &#8211; Show the ruleset files information on the system </p>
 <h2>SYNOPSIS</h2>
 <p> <code>fc-conflist</code> [ <code>-Vh</code> ] </p>
-<p>&nbsp;[&nbsp;<code>&#8211;version</code>&nbsp;]&nbsp;<wbr>&nbsp;[&nbsp;<code>&#8211;help</code>&nbsp;]&nbsp;</p>
+<p>&nbsp;[&nbsp;<code>--version</code>&nbsp;]&nbsp;&nbsp;[&nbsp;<code>--help</code>&nbsp;]&nbsp;</p>
 <h2>DESCRIPTION</h2>
 <p> <code>fc-conflist</code> shows the ruleset files&#8217; information being installed on the system.</p>
 <h2>OPTIONS</h2>

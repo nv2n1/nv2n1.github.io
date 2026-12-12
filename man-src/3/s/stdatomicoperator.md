@@ -4,6 +4,7 @@ name: "stdatomicoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomicoperator/"
+description: "std::atomic<T>::operator= - std::atomic<T>::operator="
 ---
 
 std::atomic&lt;T&gt;::operator= - std::atomic&lt;T&gt;::operator=
@@ -35,5 +36,5 @@ Unlike most assignment operators, the assignment operators for atomic types do n
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs an atomic object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs an atomic object 
 constructor <i>(public member function)</i> 

@@ -11,8 +11,7 @@ description: "vtep – hardware_vtep database schema"
 <p> This schema specifies relations that a VTEP can use to integrate physical ports into logical switches maintained by a network virtualization controller such as NSX46 </p>
 <p> Glossary:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>VTEP</dt>
 <dd>VXLAN Tunnel End Point, an entity which originates and/or terminates VXLAN tunnels46</dd>
 <dt>HSC</dt>
@@ -71,8 +70,7 @@ description: "vtep – hardware_vtep database schema"
 <dd>set of <code>Physical_Switch</code>s </dd>
 <dt> <i>Database Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>managers</code></dt>
 <dd>set of <code>Manager</code>s</dd></dl>
 </dl>
@@ -93,15 +91,13 @@ description: "vtep – hardware_vtep database schema"
 <dl>
 <dt> <i>Core Features:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>target</code></dt>
 <dd>string (must be unique within table)</dd></dl>
 </dl>
 <dt> <i>Client Failure Detection and Handling:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>max_backoff</code></dt>
 <dd>optional integer, at least 1,000 </dd>
 <dt> <code>inactivity_probe</code></dt>
@@ -109,8 +105,7 @@ description: "vtep – hardware_vtep database schema"
 </dl>
 <dt> <i>Status:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>is_connected</code></dt>
 <dd>boolean </dd>
 <dt> <code>status : last_error</code></dt>
@@ -132,8 +127,7 @@ description: "vtep – hardware_vtep database schema"
 </dl>
 <dt> <i>Connection Parameters:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>other_config : dscp</code></dt>
 <dd>optional string, containing an integer</dd></dl>
 </dl>
@@ -145,8 +139,7 @@ description: "vtep – hardware_vtep database schema"
 <dd>Connection method for managers46</dd>
 <dd>The following connection methods are currently supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ssl:</code><i>ip</i>[<code>:</code><i>port</i>]</dt>
 <dd>The specified SSL <i>port</i> (default: 6640) on the host at the given <i>ip</i>, which must be expressed as an IP address (not a DNS name)46</dd>
 <dd>SSL key and certificate configuration happens outside the database46</dd>
@@ -173,8 +166,7 @@ description: "vtep – hardware_vtep database schema"
 <dt><code>status : state</code>: optional string, one of <code>ACTIVE</code>, <code>VOID</code>, <code>CONNECTING</code>, <code>IDLE</code>, or <code>BACKOFF</code></dt>
 <dd>The state of the connection to the manager:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>VOID</code></dt>
 <dd>Connection is disabled46</dd>
 <dt><code>BACKOFF</code></dt>
@@ -214,8 +206,7 @@ description: "vtep – hardware_vtep database schema"
 <dd>set of <code>Tunnel</code>s </dd>
 <dt> <i>Network Status:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>management_ips</code></dt>
 <dd>set of strings </dd>
 <dt> <code>tunnel_ips</code></dt>
@@ -223,8 +214,7 @@ description: "vtep – hardware_vtep database schema"
 </dl>
 <dt> <i>Identification:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>name</code></dt>
 <dd>string (must be unique within table) </dd>
 <dt> <code>description</code></dt>
@@ -232,8 +222,7 @@ description: "vtep – hardware_vtep database schema"
 </dl>
 <dt> <i>Error Notification:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>switch_fault_status : mac_table_exhaustion</code></dt>
 <dd>none </dd>
 <dt> <code>switch_fault_status : tunnel_exhaustion</code></dt>
@@ -275,16 +264,12 @@ description: "vtep – hardware_vtep database schema"
 <dl>
 <dt> <code>local</code> <code>Physical_Locator</code> </dt>
 <dt> <code>remote</code> <code>Physical_Locator</code></dt>
-<dd>
-</dd><dt> <i>Bidirectional Forwarding Detection (BFD):</i></dt>
+<dt> <i>Bidirectional Forwarding Detection (BFD):</i></dt>
 <dl>
-<dd>
-</dd><dd>
-</dd><dl>
+<dl>
 <dt> <i>BFD Local Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>bfd_config_local : bfd_dst_mac</code></dt>
 <dd>optional string </dd>
 <dt> <code>bfd_config_local : bfd_dst_ip</code></dt>
@@ -292,8 +277,7 @@ description: "vtep – hardware_vtep database schema"
 </dl>
 <dt> <i>BFD Remote Configuration:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>bfd_config_remote : bfd_dst_mac</code></dt>
 <dd>optional string </dd>
 <dt> <code>bfd_config_remote : bfd_dst_ip</code></dt>
@@ -301,8 +285,7 @@ description: "vtep – hardware_vtep database schema"
 </dl>
 <dt> <i>BFD Parameters:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>bfd_params : enable</code></dt>
 <dd>optional string, either <code>true</code> or <code>false</code> </dd>
 <dt> <code>bfd_params : min_rx</code></dt>
@@ -320,8 +303,7 @@ description: "vtep – hardware_vtep database schema"
 </dl>
 <dt> <i>BFD Status:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>bfd_status : enabled</code></dt>
 <dd>optional string, either <code>true</code> or <code>false</code> </dd>
 <dt> <code>bfd_status : state</code></dt>
@@ -406,8 +388,7 @@ description: "vtep – hardware_vtep database schema"
 <dd>map of integer-<code>Logical_Binding_Stats</code> pairs, key in range 0 to 4,095 </dd>
 <dt> <i>Identification:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>name</code></dt>
 <dd>string </dd>
 <dt> <code>description</code></dt>
@@ -415,8 +396,7 @@ description: "vtep – hardware_vtep database schema"
 </dl>
 <dt> <i>Error Notification:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>port_fault_status : invalid_vlan_map</code></dt>
 <dd>none </dd>
 <dt> <code>port_fault_status : invalid_ACL_binding</code></dt>
@@ -453,8 +433,7 @@ description: "vtep – hardware_vtep database schema"
 <dl>
 <dt> <i>Statistics:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>packets_from_local</code></dt>
 <dd>integer </dd>
 <dt> <code>bytes_from_local</code></dt>
@@ -482,15 +461,13 @@ description: "vtep – hardware_vtep database schema"
 <dl>
 <dt> <i>Per Logical-Switch Tunnel Key:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>tunnel_key</code></dt>
 <dd>optional integer</dd></dl>
 </dl>
 <dt> <i>Identification:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>name</code></dt>
 <dd>string (must be unique within table) </dd>
 <dt> <code>description</code></dt>
@@ -500,8 +477,7 @@ description: "vtep – hardware_vtep database schema"
 <h3>Details:</h3>
 <p><i>Per Logical-Switch Tunnel Key:</i> Tunnel protocols tend to have a field that allows the tunnel to be partitioned into sub-tunnels: VXLAN has a VNI, GRE and STT have a key, CAPWAP has a WSI, and so on46 We call these generically &#8220;tunnel keys46&#8221; Given that one needs to use a tunnel key at all, there are at least two reasonable ways to assign their values:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Per <code>Logical_Switch</code>+<code>Physical_Locator</code> pair46 That is, each logical switch may be assigned a different tunnel key on every <code>Physical_Locator</code>46 This model is especially flexible46</dd>
 <dd>In this model, <code>Physical_Locator</code> carries the tunnel key46 Therefore, one <code>Physical_Locator</code> record will exist for each logical switch carried at a given IP destination46</dd>
@@ -614,8 +590,7 @@ description: "vtep – hardware_vtep database schema"
 <dd>map of string-<code>ACL</code> pairs </dd>
 <dt> <i>Identification:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>name</code></dt>
 <dd>string (must be unique within table) </dd>
 <dt> <code>description</code></dt>
@@ -623,8 +598,7 @@ description: "vtep – hardware_vtep database schema"
 </dl>
 <dt> <i>Error Notification:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>LR_fault_status : invalid_ACL_binding</code></dt>
 <dd>none </dd>
 <dt> <code>LR_fault_status : unspecified_fault</code></dt>
@@ -662,8 +636,7 @@ description: "vtep – hardware_vtep database schema"
 <h3>Details:</h3>
 <dl>
 <dt><code>src_mac</code>: string</dt>
-<dd>
-</dd><dd>The source MAC to be used by a given VTEP46</dd>
+<dd>The source MAC to be used by a given VTEP46</dd>
 <dt><code>locator</code>: <code>Physical_Locator</code></dt>
 <dd>The <code>Physical_Locator</code> to use for replies to ARP requests from this MAC address46</dd></dl>
 <h2>Arp_Sources_Remote TABLE</h2>
@@ -677,8 +650,7 @@ description: "vtep – hardware_vtep database schema"
 <h3>Details:</h3>
 <dl>
 <dt><code>src_mac</code>: string</dt>
-<dd>
-</dd><dd>The source MAC to be used by a given VTEP46</dd>
+<dd>The source MAC to be used by a given VTEP46</dd>
 <dt><code>locator</code>: <code>Physical_Locator</code></dt>
 <dd>The <code>Physical_Locator</code> to use for replies to ARP requests from this MAC address46</dd></dl>
 <h2>Physical_Locator_Set TABLE</h2>
@@ -691,7 +663,7 @@ description: "vtep – hardware_vtep database schema"
 <h3>Details:</h3>
 <dl>
 <dt><code>locators</code>: immutable set of 1 or more <code>Physical_Locator</code>s</dt>
-<dd></dd></dl>
+</dl>
 <h2>Physical_Locator TABLE</h2>
 <p>Identifies an endpoint to which logical switch traffic may be encapsulated and forwarded46 </p>
 <p> For the <code>vxlan_over_ipv4</code> encapsulation, the only encapsulation defined so far, all endpoints associated with a given <code>Logical_Switch</code> must use a common tunnel key, which is carried in the <code>tunnel_key</code> column of <code>Logical_Switch</code>46 </p>
@@ -719,8 +691,7 @@ description: "vtep – hardware_vtep database schema"
 <dd>integer </dd>
 <dt> <i>L2 fields:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>source_mac</code></dt>
 <dd>optional string </dd>
 <dt> <code>dest_mac</code></dt>
@@ -730,8 +701,7 @@ description: "vtep – hardware_vtep database schema"
 </dl>
 <dt> <i>L3/L4 fields:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>source_ip</code></dt>
 <dd>optional string </dd>
 <dt> <code>source_mask</code></dt>
@@ -765,8 +735,7 @@ description: "vtep – hardware_vtep database schema"
 <dd>string, either <code>deny</code> or <code>permit</code> </dd>
 <dt> <i>Error Notification:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>acle_fault_status : invalid_acl_entry</code></dt>
 <dd>none </dd>
 <dt> <code>acle_fault_status : unspecified_fault</code></dt>
@@ -833,8 +802,7 @@ description: "vtep – hardware_vtep database schema"
 <dd>string (must be unique within table) </dd>
 <dt> <i>Error Notification:</i></dt>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>acl_fault_status : invalid_acl</code></dt>
 <dd>none </dd>
 <dt> <code>acl_fault_status : resource_shortage</code></dt>

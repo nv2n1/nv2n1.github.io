@@ -4,6 +4,7 @@ name: "ncl_dssetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dssetc/"
+description: "DSSETC - Sets the value of an internal parameter of type CHARACTER."
 ---
 
 DSSETC - Sets the value of an internal parameter of type CHARACTER. 

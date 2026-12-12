@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-cyr_synclog/"
 description: "cyr_synclog – add entries to the replication log"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>cyr_synclog &#8211; add entries to the replication log</p>
 <h2>Synopsis</h2>
@@ -39,6 +39,6 @@ description: "cyr_synclog – add entries to the replication log"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/5-imapd-conf/">imapd.conf</a>(5)</code> </p>

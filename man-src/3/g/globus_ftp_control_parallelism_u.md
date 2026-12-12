@@ -5,6 +5,7 @@ name: "globus_ftp_control_parallelism_u"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_ftp_control_parallelism_u/"
+description: "globus_ftp_control_parallelism_u - Control parallelism attribute structure."
 ---
 
 globus_ftp_control_parallelism_u - 

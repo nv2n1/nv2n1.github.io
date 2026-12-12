@@ -24,21 +24,16 @@ description: "gresource – GResource tool"
 <h2>COMMANDS</h2>
 <p> <code>list</code></p>
 <dl>
-<dt>
-</dt><dd> Lists resources. If <i>SECTION</i> is given, only list resources in this section. If <i>PATH</i> is given, only list matching resources.</dd></dl>
+<dd> Lists resources. If <i>SECTION</i> is given, only list resources in this section. If <i>PATH</i> is given, only list matching resources.</dd></dl>
 <p> <code>details</code></p>
 <dl>
-<dt>
-</dt><dd> Lists resources with details. If <i>SECTION</i> is given, only list resources in this section. If <i>PATH</i> is given, only list matching resources. Details include the section, size and compression of each resource.</dd></dl>
+<dd> Lists resources with details. If <i>SECTION</i> is given, only list resources in this section. If <i>PATH</i> is given, only list matching resources. Details include the section, size and compression of each resource.</dd></dl>
 <p> <code>extract</code></p>
 <dl>
-<dt>
-</dt><dd> Extracts the resource named by <i>PATH</i> to stdout. Note that resources may contain binary data.</dd></dl>
+<dd> Extracts the resource named by <i>PATH</i> to stdout. Note that resources may contain binary data.</dd></dl>
 <p> <code>sections</code></p>
 <dl>
-<dt>
-</dt><dd> Lists sections containing resources. This is only interesting if <i>FILE</i> is an elf file.</dd></dl>
+<dd> Lists sections containing resources. This is only interesting if <i>FILE</i> is an elf file.</dd></dl>
 <p> <code>help</code></p>
 <dl>
-<dt>
-</dt><dd> Prints help and exits.</dd></dl>
+<dd> Prints help and exits.</dd></dl>

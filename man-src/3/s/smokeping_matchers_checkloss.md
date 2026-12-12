@@ -4,6 +4,7 @@ name: "smokeping_matchers_checkloss"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_matchers_checkloss/"
+description: "Smokeping::matchers::CheckLoss - Edge triggered alert to check loss is under a value for x number of samples"
 ---
 
 Smokeping::matchers::CheckLoss - Edge triggered alert to check loss is under a value for x number of samples 

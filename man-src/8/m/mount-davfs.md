@@ -9,7 +9,7 @@ description: "mount.davfs – Mount a WebDAV resource in a directory"
 
 <p>mount.davfs &#8211; Mount a WebDAV resource in a directory </p>
 <h2>Synopsis</h2>
-<p><code>mount.davfs [-h | &#8211;help] [-V | &#8211;version]</code><br/>
+<p><code>mount.davfs [-h | --help] [-V | --version]</code><br/>
  <code>mount {</code><i>dir</i><code> | </code><i>webdavserver</i><code>}</code> </p>
 <h2>SYNOPSIS (root only)</h2>
 <p><code>mount -t davfs [-o </code><i>option</i><code>[,&#8230;]]</code><i> webdavserver dir</i><br/>
@@ -18,15 +18,14 @@ description: "mount.davfs – Mount a WebDAV resource in a directory"
 <p><code>mount.davfs</code> allows you to mount the WebDAV resource identified by <i>webdavserver</i> into the local filesystem at <i>dir.</i> WebDAV is an extension to HTTP that allows remote, collaborative authoring of Web resources, defined in RFC 4918. <code>mount.davfs</code> is part of <code>davfs2</code>. <code>davfs2</code> allows documents on a remote Web server to be edited using standard applications. For example, a remote Web site could be updated in-place using the same development tools that initially created the site. Or you may use a WebDAV resource for documents you want to access and edited from different locations. <code>davfs2</code> supports <code>TLS/SSL</code> (if the neon library supports it) and proxies. <code>mount.davfs</code> runs as a daemon in userspace. It integrates into the virtual file system by either the coda or the fuse kernel files system. Currently CODA_KERNEL_VERSION 3 and FUSE_KERNEL_VERSION 7 are supported. <code>mount.davfs</code> is usually invoked by the <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8) command when using the <i>-t davfs</i> option. After mounting it runs as a daemon. To unmount the <code><a href="/docs/linux/man/8-umount/">umount</a></code>(8) command is used. <i>webdavserver</i> is the URL of the server. It must at least contain the host name. It may additionally contain the scheme, the port and the path. Missing components are set to sensible default values. The path component must <code>not</code> be %-encoded, but when entering the URL at the command line or in /etc/fstab the escaping rules of the shell or fstab must be obeyed. <i>dir</i> is the mountpoint where the WebDAV resource is mounted on. It may be an absolute or relative path. <i>fstab</i> may be used to define mounts and mount options as usual. In place of the device the url of the WebDAV server must be given. There must not be more than one entry in <i>fstab</i> for every mountpoint. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-V &#8211;version</code></dt>
+<dt><code>-V --version</code></dt>
 <dd>Output version. </dd>
-<dt><code>-h &#8211;help</code></dt>
+<dt><code>-h --help</code></dt>
 <dd>Print a help message. </dd>
 <dt><code>-o</code></dt>
 <dd>A comma-separated list defines mount options to be used. Available options are: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>[no]auto</code></dt>
 <dd>Can (not) be mounted with <code>mount -a</code>.<br/>
  Default: <code>auto</code>. </dd>

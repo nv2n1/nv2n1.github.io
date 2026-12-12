@@ -31,8 +31,7 @@ int connect(int sockfd, const struct sockaddr *addr,
 <dd> For UNIX domain sockets, which are identified by pathname: Write permission is denied on the socket file, or search permission is denied for one of the directories in the path prefix. (See also <code><a href="/docs/linux/man/7-path_resolution/">path_resolution</a></code>(7).)</dd>
 <dt><code>EACCES</code>, <code>EPERM</code></dt>
 <dd> The user tried to connect to a broadcast address without having the socket broadcast flag enabled or the connection request failed because of a local firewall rule.</dd>
-<dt>
-</dt><dd> <code>EACCES</code> can also be returned if an SELinux policy denied a connection (for example, if there is a policy saying that an HTTP proxy can only connect to ports associated with HTTP servers, and the proxy tries to connect to a different port). dd</dd>
+<dd> <code>EACCES</code> can also be returned if an SELinux policy denied a connection (for example, if there is a policy saying that an HTTP proxy can only connect to ports associated with HTTP servers, and the proxy tries to connect to a different port). dd</dd>
 <dt><code>EADDRINUSE</code></dt>
 <dd> Local address is already in use.</dd>
 <dt><code>EADDRNOTAVAIL</code></dt>

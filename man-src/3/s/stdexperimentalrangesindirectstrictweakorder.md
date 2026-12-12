@@ -4,6 +4,7 @@ name: "stdexperimentalrangesindirectstrictweakorder"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesindirectstrictweakorder/"
+description: "std::experimental::ranges::IndirectStrictWeakOrder - std::experimental::ranges::IndirectStrictWeakOrder"
 ---
 
 std::experimental::ranges::IndirectStrictWeakOrder - std::experimental::ranges::IndirectStrictWeakOrder

@@ -20,7 +20,7 @@ description: "dgeqrt2.f –"
 <dd>
 <pre> DGEQRT2 computes a QR factorization of a real M-by-N matrix A, 
  using the compact WY representation of Q. </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>M</i> </dd>
@@ -51,7 +51,7 @@ description: "dgeqrt2.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -76,7 +76,7 @@ description: "dgeqrt2.f –"
  block reflector H is then given by
  H = I - V * T * V**T
  where V**T is the transpose of V.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 128 of file dgeqrt2.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

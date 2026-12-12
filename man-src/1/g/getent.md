@@ -51,17 +51,17 @@ description: "getent – get entries from Name Service Switch libraries"
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-s&nbsp;</code><i>service</i>, <code>&#8211;service&nbsp;</code><i>service</i></dt>
+<dt><code>-s&nbsp;</code><i>service</i>, <code>--service&nbsp;</code><i>service</i></dt>
 <dd> Override all databases with the specified service. (Since glibc 2.2.5.)</dd>
 <dt><code>-s&nbsp;</code><i>database</i>:<i>service</i>, &#8211;service&nbsp;<i>database</i>:<i>service</i></dt>
 <dd> Override only specified databases with the specified service. The option may be used multiple times, but only the last service for each database will be used. (Since glibc 2.4.)</dd>
-<dt><code>-i</code>, <code>&#8211;no-idn</code></dt>
+<dt><code>-i</code>, <code>--no-idn</code></dt>
 <dd> Disables IDN encoding in lookups for <code>ahosts</code>/<code><a href="/docs/linux/man/3-getaddrinfo/">getaddrinfo</a></code>(3) (Since glibc-2.13.)</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Print a usage summary and exit.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Print a short usage summary and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print the version number, license, and disclaimer of warranty for <code>getent</code>.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> One of the following exit values can be returned by <code>getent</code>:</p>

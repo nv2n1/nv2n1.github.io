@@ -23,11 +23,9 @@ stg commit
 <h2>OPTIONS</h2>
 <p> -n NUMBER, &#8211;number NUMBER</p>
 <dl>
-<dt>
-</dt><dd> Commit the specified number of patches.</dd></dl>
+<dd> Commit the specified number of patches.</dd></dl>
 <p> -a, &#8211;all</p>
 <dl>
-<dt>
-</dt><dd> Commit all applied patches.</dd></dl>
+<dd> Commit all applied patches.</dd></dl>
 <h2>STGIT</h2>
 <p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>

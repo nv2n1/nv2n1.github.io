@@ -14,23 +14,19 @@ description: "vpStoreRawVolume, vpStoreMinMaxOctree, vpStoreClassifiedVolume, vp
 <p> vpResult</p>
 <dl>
 <dt> <code>vpStoreRawVolume(</code><i>vpc, fd</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>fd;</i>  vpResult</dd>
 <dl>
 <dt> <code>vpStoreMinMaxOctree(</code><i>vpc, fd</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>fd;</i>  vpResult</dd>
 <dl>
 <dt> <code>vpStoreClassifiedVolume(</code><i>vpc, fd</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>fd;</i>  vpResult</dd>
 <dl>
 <dt> <code>vpStoreContext(</code><i>vpc, fd</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>fd;</i></dd></dl>
 <h2>Arguments</h2>
 <dl>

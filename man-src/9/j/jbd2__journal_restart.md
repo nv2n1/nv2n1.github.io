@@ -13,8 +13,7 @@ description: "jbd2__journal_restart – restart a handle ."
 <h2>Arguments</h2>
 <p><i>handle</i></p>
 <dl>
-<dd>
-</dd><dd>handle to restart</dd></dl>
+<dd>handle to restart</dd></dl>
 <p> <i>nblocks</i></p>
 <dl>
 <dd>nr credits requested</dd></dl>

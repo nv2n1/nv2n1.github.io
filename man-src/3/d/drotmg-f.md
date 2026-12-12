@@ -30,7 +30,7 @@ description: "drotmg.f –"
  THE VALUES OF GAMSQ AND RGAMSQ SET IN THE DATA STATEMENT MAY BE
  INEXACT. THIS IS OK AS THEY ARE ONLY USED FOR TESTING THE SIZE
  OF DD1 AND DD2. ALL ACTUAL SCALING OF DATA IS DONE USING GAM.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>DD1</i> </dd>
@@ -48,7 +48,7 @@ description: "drotmg.f –"
  DPARAM(3)=DH21
  DPARAM(4)=DH12
  DPARAM(5)=DH22</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

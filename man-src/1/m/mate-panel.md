@@ -17,17 +17,17 @@ description: "mate-panel – The Panel for the MATE Desktop Environment"
 <p> This manual page documents the <code>mate-panel</code> command.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;replace</code></dt>
+<dt><code>--replace</code></dt>
 <dd> Replace a currently running instance of <code>mate-panel</code>.</dd>
-<dt><code>&#8211;reset</code></dt>
+<dt><code>--reset</code></dt>
 <dd> Reset the panel configuration to the default setting.</dd>
-<dt><code>&#8211;run-dialog</code></dt>
+<dt><code>--run-dialog</code></dt>
 <dd> Open the &quot;Run Application&quot; dialog, also accessible by pressing ALT+F2.</dd>
-<dt><code>&#8211;display=DISPLAY</code></dt>
+<dt><code>--display=DISPLAY</code></dt>
 <dd> X display to use.</dd>
-<dt><code>-?, -h, &#8211;help</code></dt>
+<dt><code>-?, -h, --help</code></dt>
 <dd> Print standard command line options.</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Print all command line options.</dd></dl>
 <p> This program also accepts the standard GTK options.</p>
 <h2>BUGS</h2>

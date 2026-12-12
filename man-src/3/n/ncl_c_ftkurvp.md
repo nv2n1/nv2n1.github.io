@@ -4,6 +4,7 @@ name: "ncl_c_ftkurvp"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_ftkurvp/"
+description: "c_ftkurvp - interpolation for closed parametric curves"
 ---
 
 c_ftkurvp - interpolation for closed parametric curves

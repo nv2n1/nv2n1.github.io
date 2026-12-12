@@ -4,6 +4,7 @@ name: "pcie_get_minimum_link"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pcie_get_minimum_link/"
+description: "pcie_get_minimum_link - determine minimum link settings of a PCI device"
 ---
 
 pcie_get_minimum_link - determine minimum link settings of a PCI device
@@ -15,7 +16,7 @@ pcie_get_minimum_link - determine minimum link settings of a PCI device
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>PCI device to query</dd></dl>
+<dl><dd>PCI device to query</dd></dl>
  
 
  <i>speed</i>

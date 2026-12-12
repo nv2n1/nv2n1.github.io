@@ -144,7 +144,7 @@ _________ __________ | | | |
 <dl>
 <dt><code>-L</code></dt>
 <dd> Show license.</dd>
-<dt><code>-h, -?, -help, &#8211;help [</code><i>arg</i><code>]</code></dt>
+<dt><code>-h, -?, -help, --help [</code><i>arg</i><code>]</code></dt>
 <dd> Show help. An optional parameter may be specified to print help about a specific item. If no argument is specified, only basic (non advanced) tool options are shown. </dd>
 <p> Possible values of <i>arg</i> are:</p>
 <dl>
@@ -228,11 +228,10 @@ _________ __________ | | | |
 <dt><code>debug, 48</code></dt>
 <dd> Show everything, including debugging information.</dd>
 <dt><code>trace, 56</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> By default the program logs to stderr. If coloring is supported by the terminal, colors are used to mark errors and warnings. Log coloring can be disabled setting the environment variable <code>AV_LOG_FORCE_NOCOLOR</code> or <code>NO_COLOR</code>, or can be forced setting the environment variable <code>AV_LOG_FORCE_COLOR</code>. The use of the environment variable <code>NO_COLOR</code> is deprecated and will be dropped in a future FFmpeg version.</dd></dl>
 <dt><code>-report</code></dt>
 <dd> Dump full command line and console output to a file named <tt>&quot;</tt>program<tt>-</tt>YYYYMMDD<tt>-</tt>HHMMSS<tt>.log&quot;</tt> in the current directory. This file can be useful for bug reports. It also implies <tt>&quot;-loglevel verbose&quot;</tt>. </dd>
@@ -246,8 +245,7 @@ _________ __________ | | | |
 <dd> set the log verbosity level using a numerical value (see <tt>&quot;-loglevel&quot;</tt>).</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example, to output a report to a file named <i>ffreport.log</i> using a log level of <tt>32</tt> (alias for log level <tt>&quot;info&quot;</tt>): </p>
 <pre>
         FFREPORT=file=ffreport.log:level=32 ffmpeg -i input output
@@ -267,117 +265,77 @@ _________ __________ | | | |
 <dl>
 <dl>
 <dt><code>x86</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>mmx</code></dt>
-<dd>
-</dd><dt><code>mmxext</code></dt>
-<dd>
-</dd><dt><code>sse</code></dt>
-<dd>
-</dd><dt><code>sse2</code></dt>
-<dd>
-</dd><dt><code>sse2slow</code></dt>
-<dd>
-</dd><dt><code>sse3</code></dt>
-<dd>
-</dd><dt><code>sse3slow</code></dt>
-<dd>
-</dd><dt><code>ssse3</code></dt>
-<dd>
-</dd><dt><code>atom</code></dt>
-<dd>
-</dd><dt><code>sse4.1</code></dt>
-<dd>
-</dd><dt><code>sse4.2</code></dt>
-<dd>
-</dd><dt><code>avx</code></dt>
-<dd>
-</dd><dt><code>avx2</code></dt>
-<dd>
-</dd><dt><code>xop</code></dt>
-<dd>
-</dd><dt><code>fma3</code></dt>
-<dd>
-</dd><dt><code>fma4</code></dt>
-<dd>
-</dd><dt><code>3dnow</code></dt>
-<dd>
-</dd><dt><code>3dnowext</code></dt>
-<dd>
-</dd><dt><code>bmi1</code></dt>
-<dd>
-</dd><dt><code>bmi2</code></dt>
-<dd>
-</dd><dt><code>cmov</code></dt>
-<dd></dd></dl>
+<dt><code>mmxext</code></dt>
+<dt><code>sse</code></dt>
+<dt><code>sse2</code></dt>
+<dt><code>sse2slow</code></dt>
+<dt><code>sse3</code></dt>
+<dt><code>sse3slow</code></dt>
+<dt><code>ssse3</code></dt>
+<dt><code>atom</code></dt>
+<dt><code>sse4.1</code></dt>
+<dt><code>sse4.2</code></dt>
+<dt><code>avx</code></dt>
+<dt><code>avx2</code></dt>
+<dt><code>xop</code></dt>
+<dt><code>fma3</code></dt>
+<dt><code>fma4</code></dt>
+<dt><code>3dnow</code></dt>
+<dt><code>3dnowext</code></dt>
+<dt><code>bmi1</code></dt>
+<dt><code>bmi2</code></dt>
+<dt><code>cmov</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>ARM</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>armv5te</code></dt>
-<dd>
-</dd><dt><code>armv6</code></dt>
-<dd>
-</dd><dt><code>armv6t2</code></dt>
-<dd>
-</dd><dt><code>vfp</code></dt>
-<dd>
-</dd><dt><code>vfpv3</code></dt>
-<dd>
-</dd><dt><code>neon</code></dt>
-<dd>
-</dd><dt><code>setend</code></dt>
-<dd></dd></dl>
+<dt><code>armv6</code></dt>
+<dt><code>armv6t2</code></dt>
+<dt><code>vfp</code></dt>
+<dt><code>vfpv3</code></dt>
+<dt><code>neon</code></dt>
+<dt><code>setend</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>AArch64</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>armv8</code></dt>
-<dd>
-</dd><dt><code>vfp</code></dt>
-<dd>
-</dd><dt><code>neon</code></dt>
-<dd></dd></dl>
+<dt><code>vfp</code></dt>
+<dt><code>neon</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>PowerPC</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>altivec</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>Specific Processors</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>pentium2</code></dt>
-<dd>
-</dd><dt><code>pentium3</code></dt>
-<dd>
-</dd><dt><code>pentium4</code></dt>
-<dd>
-</dd><dt><code>k6</code></dt>
-<dd>
-</dd><dt><code>k62</code></dt>
-<dd>
-</dd><dt><code>athlon</code></dt>
-<dd>
-</dd><dt><code>athlonxp</code></dt>
-<dd>
-</dd><dt><code>k8</code></dt>
-<dd></dd></dl>
+<dt><code>pentium3</code></dt>
+<dt><code>pentium4</code></dt>
+<dt><code>k6</code></dt>
+<dt><code>k62</code></dt>
+<dt><code>athlon</code></dt>
+<dt><code>athlonxp</code></dt>
+<dt><code>k8</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -451,19 +409,15 @@ _________ __________ | | | |
 <h3>Global options</h3>
 <dl>
 <dt><code>HTTPPort</code> <i>port_number</i></dt>
-<dd>
-</dd><dt><code>Port</code> <i>port_number</i></dt>
-<dd>
-</dd><dt><code>RTSPPort</code> <i>port_number</i></dt>
+<dt><code>Port</code> <i>port_number</i></dt>
+<dt><code>RTSPPort</code> <i>port_number</i></dt>
 <dd> <i>HTTPPort</i> sets the HTTP server listening TCP port number, <i>RTSPPort</i> sets the RTSP server listening TCP port number. </dd>
 <p> <i>Port</i> is the equivalent of <i>HTTPPort</i> and is deprecated. </p>
 <p> You must select a different port from your standard HTTP web server if it is running on the same computer. </p>
 <p> If not specified, no corresponding server will be created.</p>
 <dt><code>HTTPBindAddress</code> <i>ip_address</i></dt>
-<dd>
-</dd><dt><code>BindAddress</code> <i>ip_address</i></dt>
-<dd>
-</dd><dt><code>RTSPBindAddress</code> <i>ip_address</i></dt>
+<dt><code>BindAddress</code> <i>ip_address</i></dt>
+<dt><code>RTSPBindAddress</code> <i>ip_address</i></dt>
 <dd> Set address on which the HTTP/RTSP server is bound. Only useful if you have several network interfaces. </dd>
 <p> <i>BindAddress</i> is the equivalent of <i>HTTPBindAddress</i> and is deprecated.</p>
 <dt><code>MaxHTTPConnections</code> <i>n</i></dt>
@@ -482,8 +436,7 @@ _________ __________ | | | |
 <dt><code>NoDaemon</code></dt>
 <dd> Set no-daemon mode. This option is currently ignored since now <code>ffserver</code> will always work in no-daemon mode, and is deprecated.</dd>
 <dt><code>UseDefaults</code></dt>
-<dd>
-</dd><dt><code>NoDefaults</code></dt>
+<dt><code>NoDefaults</code></dt>
 <dd> Control whether default codec options are used for the all streams or not. Each stream may overwrite this setting for its own. Default is <i>UseDefaults</i>. The last occurrence overrides the previous if multiple definitions exist.</dd></dl>
 <h3>Feed section</h3>
 <p> A Feed section defines a feed provided to <code>ffserver</code>. </p>
@@ -496,8 +449,7 @@ _________ __________ | | | |
 <p> The following options are recognized within a Feed section.</p>
 <dl>
 <dt><code>File</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>ReadOnlyFile</code> <i>filename</i></dt>
+<dt><code>ReadOnlyFile</code> <i>filename</i></dt>
 <dd> Set the path where the feed file is stored on disk. </dd>
 <p> If not specified, the <i>/tmp/FEED.ffm</i> is assumed, where <i></i><i>FEED</i><i></i> is the feed name. </p>
 <p> If <code>ReadOnlyFile</code> is used the file is marked as read-only and it will not be deleted or updated.</p>
@@ -548,36 +500,25 @@ _________ __________ | | | |
 <dt><code>ACL</code> <i>spec</i></dt>
 <dd> Set ACL for the stream.</dd>
 <dt><code>DynamicACL</code> <i>spec</i></dt>
-<dd>
-</dd><dt><code>RTSPOption</code> <i>option</i></dt>
-<dd>
-</dd><dt><code>MulticastAddress</code> <i>address</i></dt>
-<dd>
-</dd><dt><code>MulticastPort</code> <i>port</i></dt>
-<dd>
-</dd><dt><code>MulticastTTL</code> <i>integer</i></dt>
-<dd>
-</dd><dt><code>NoLoop</code></dt>
-<dd>
-</dd><dt><code>FaviconURL</code> <i>url</i></dt>
+<dt><code>RTSPOption</code> <i>option</i></dt>
+<dt><code>MulticastAddress</code> <i>address</i></dt>
+<dt><code>MulticastPort</code> <i>port</i></dt>
+<dt><code>MulticastTTL</code> <i>integer</i></dt>
+<dt><code>NoLoop</code></dt>
+<dt><code>FaviconURL</code> <i>url</i></dt>
 <dd> Set favicon (favourite icon) for the server status page. It is ignored for regular streams.</dd>
 <dt><code>Author</code> <i>value</i></dt>
-<dd>
-</dd><dt><code>Comment</code> <i>value</i></dt>
-<dd>
-</dd><dt><code>Copyright</code> <i>value</i></dt>
-<dd>
-</dd><dt><code>Title</code> <i>value</i></dt>
+<dt><code>Comment</code> <i>value</i></dt>
+<dt><code>Copyright</code> <i>value</i></dt>
+<dt><code>Title</code> <i>value</i></dt>
 <dd> Set metadata corresponding to the option. All these options are deprecated in favor of <code>Metadata</code>.</dd>
 <dt><code>Metadata</code> <i>key</i><i>value</i></dt>
 <dd> Set metadata value on the output stream.</dd>
 <dt><code>UseDefaults</code></dt>
-<dd>
-</dd><dt><code>NoDefaults</code></dt>
+<dt><code>NoDefaults</code></dt>
 <dd> Control whether default codec options are used for the stream or not. Default is <i>UseDefaults</i> unless disabled globally.</dd>
 <dt><code>NoAudio</code></dt>
-<dd>
-</dd><dt><code>NoVideo</code></dt>
+<dt><code>NoVideo</code></dt>
 <dd> Suppress audio/video.</dd>
 <dt><code>AudioCodec</code> <i>codec_name</i> <code>(</code><i>encoding,audio</i><code>)</code></dt>
 <dd> Set audio codec.</dd>
@@ -620,24 +561,20 @@ _________ __________ | | | |
 <dt><code>VideoTag</code> <i>tag</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Set video tag.</dd>
 <dt><code>VideoHighQuality (</code><i>encoding,video</i><code>)</code></dt>
-<dd>
-</dd><dt><code>Video4MotionVector (</code><i>encoding,video</i><code>)</code></dt>
-<dd>
-</dd><dt><code>BitExact (</code><i>encoding,video</i><code>)</code></dt>
+<dt><code>Video4MotionVector (</code><i>encoding,video</i><code>)</code></dt>
+<dt><code>BitExact (</code><i>encoding,video</i><code>)</code></dt>
 <dd> Set bitexact encoding flag.</dd>
 <dt><code>IdctSimple (</code><i>encoding,video</i><code>)</code></dt>
 <dd> Set simple IDCT algorithm.</dd>
 <dt><code>Qscale</code> <i>n</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Enable constant quality encoding, and set video qscale (quantization scale) value, expressed in <i>n</i> QP units.</dd>
 <dt><code>VideoQMin</code> <i>n</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
-<dd>
-</dd><dt><code>VideoQMax</code> <i>n</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
+<dt><code>VideoQMax</code> <i>n</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Set video qmin/qmax.</dd>
 <dt><code>VideoQDiff</code> <i>integer</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Set video <code>qdiff</code> encoding option.</dd>
 <dt><code>LumiMask</code> <i>float</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
-<dd>
-</dd><dt><code>DarkMask</code> <i>float</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
+<dt><code>DarkMask</code> <i>float</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Set <code>lumi_mask</code>/<code>dark_mask</code> encoding options.</dd>
 <dt><code>AVOptionVideo [</code><i>codec</i><code>:]</code><i>option</i><i>value</i> <code>(</code><i>encoding,video</i><code>)</code></dt>
 <dd> Set generic or private option for video stream. Private option must be prefixed with codec name or codec must be defined before.</dd>

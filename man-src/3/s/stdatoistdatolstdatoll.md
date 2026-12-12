@@ -4,6 +4,7 @@ name: "stdatoistdatolstdatoll"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatoistdatolstdatoll/"
+description: "std::atoi,std::atol,std::atoll - std::atoi,std::atol,std::atoll"
 ---
 
 std::atoi,std::atol,std::atoll - std::atoi,std::atol,std::atoll
@@ -50,23 +51,23 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;std::atoi(&quot;42&quot;) is 42 
-&nbsp;<wbr>&nbsp;std::atoi(&quot;3.14159&quot;) is 3 
-&nbsp;<wbr>&nbsp;std::atoi(&quot;31337 with words&quot;) is 31337 
-&nbsp;<wbr>&nbsp;std::atoi(&quot;words and 2&quot;) is 0
+&nbsp;&nbsp;std::atoi(&quot;42&quot;) is 42 
+&nbsp;&nbsp;std::atoi(&quot;3.14159&quot;) is 3 
+&nbsp;&nbsp;std::atoi(&quot;31337 with words&quot;) is 31337 
+&nbsp;&nbsp;std::atoi(&quot;words and 2&quot;) is 0
 
 <h2>See also</h2>
 
 stoi 
 stol 
 stoll converts a string to a signed integer 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a byte string to an integer value 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a byte string to an integer value 
 strtol <i>(function)</i> 
 strtoll 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a byte string to an unsigned integer value 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a byte string to an unsigned integer value 
 strtoul <i>(function)</i> 
 strtoull 

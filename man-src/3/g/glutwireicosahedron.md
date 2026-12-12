@@ -14,11 +14,11 @@ description: "glutWireIcosahedron – Draw a wireframe icosahedron."
 <p>In openglut.h Ft void Fn glutWireIcosahedron void</p>
 <h2>Description</h2>
 <p>This function draws a regular, solid 20-sided polyhedron centered at the origin. The distance from the origin to the vertices is 1. No facet is normal to any of the Bf Sy<br/>
-&nbsp;<wbr>x, Ef<br/>
-&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>y, Ef<br/>
-&nbsp;<wbr>or&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>z Ef<br/>
-&nbsp;<wbr> axes. </p>
+&nbsp;x, Ef<br/>
+&nbsp; Bf Sy<br/>
+&nbsp;y, Ef<br/>
+&nbsp;or&nbsp; Bf Sy<br/>
+&nbsp;z Ef<br/>
+&nbsp; axes. </p>
 <h2>See Also</h2>
 <p><a href="/docs/linux/man/3-glutsolidicosahedron/">glutSolidIcosahedron</a>(3)</p>

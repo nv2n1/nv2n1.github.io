@@ -22,7 +22,7 @@ description: "doveadm-penalty – Show current penalties"
 <dd> Enables verbosity, including progress counter.</dd></dl>
 <p> Command specific <i>options</i>:</p>
 <dl>
-<dt><code>-a&nbsp;<wbr></code><i>anvil_socket_path</i></dt>
+<dt><code>-a&nbsp;</code><i>anvil_socket_path</i></dt>
 <dd> This option is used to specify an alternative socket. The option&#8217;s argument is either an absolute path to a local UNIX domain socket, or a hostname and port (<i>hostname</i>:<i>port</i>), in order to connect a remote host via a TCP socket. </dd>
 <p> By default <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will use the socket <i>/var/run/dovecot/anvil</i>. The socket may be located in another directory, when the default <i>base_dir</i> setting was overridden in <i>/etc/dovecot/dovecot.conf</i>.</dl>
 <h2>ARGUMENTS</h2>

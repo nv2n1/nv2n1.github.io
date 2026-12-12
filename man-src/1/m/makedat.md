@@ -20,8 +20,7 @@ description: "makedat – create GDBM/DB files for maildrop"
 <p> To see whether GDBM or DB support is being used, run the command &quot;<code>maildrop -v</code>&quot;. </p>
 <p> The <i>textfile</i> argument to <code>makedat</code> is a plain text file containing key/value pairs. Each line in the text file contains a key value, followed by a tab and a data value. The data value may be omitted, which defaults to &quot;1&quot;. For example, the following three lines: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 example.com
 domain.com&lt;tab&gt;ok
@@ -39,8 +38,7 @@ foo.domain.com&lt;tab&gt;bad
 <p> There are historical reasons why database functions in maildrop are called gdbm functions. The initial implementation used GDBM functions exclusively. The ability to use the DB library instead of the GDBM library has been added later.</p>
 <h2>EXAMPLE</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 makedat blacklist /etc/mail/blacklist.tmp /etc/mail/blacklist.dat
 </pre>
@@ -51,18 +49,15 @@ makedat blacklist /etc/mail/blacklist.tmp /etc/mail/blacklist.dat
 <h2>AUTHOR</h2>
 <p> <code>Sam Varshavchik</code></p>
 <dl>
-<dt>
-</dt><dd> Author</dd></dl>
+<dd> Author</dd></dl>
 <h2>NOTES</h2>
 <dl>
 <dt> 1.</dt>
 <dd> <code><a href="/docs/linux/man/1-maildrop/">maildrop</a></code>(1)</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.courier-mta.org/maildrop/maildrop.html">http://www.courier-mta.org/maildrop/maildrop.html</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.courier-mta.org/maildrop/maildrop.html">http://www.courier-mta.org/maildrop/maildrop.html</a></dd></dl>
 <dt> 2.</dt>
 <dd> <code>maildropgdbm</code>(5)</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.courier-mta.org/maildrop/maildropgdbm.html">http://www.courier-mta.org/maildrop/maildropgdbm.html</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.courier-mta.org/maildrop/maildropgdbm.html">http://www.courier-mta.org/maildrop/maildropgdbm.html</a></dd></dl>
 </dl>

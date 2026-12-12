@@ -76,23 +76,23 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;Given the number 123.45 or 0x1.edccccccccccdp+6 in hex,<br/>
-&nbsp;<wbr>&nbsp;modf() makes 123 + 0.45<br/>
-&nbsp;<wbr>&nbsp;frexp() makes 0.964453 * 2^7<br/>
-&nbsp;<wbr>&nbsp;logb()/ilogb() make 1.92891 * 2^6<br/>
-&nbsp;<wbr>&nbsp;logb<code>(0)</code> = -Inf<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FE_DIVBYZERO raised</p>
+<p>&nbsp;&nbsp;Given the number 123.45 or 0x1.edccccccccccdp+6 in hex,<br/>
+&nbsp;&nbsp;modf() makes 123 + 0.45<br/>
+&nbsp;&nbsp;frexp() makes 0.964453 * 2^7<br/>
+&nbsp;&nbsp;logb()/ilogb() make 1.92891 * 2^6<br/>
+&nbsp;&nbsp;logb<code>(0)</code> = -Inf<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FE_DIVBYZERO raised</p>
 <h2>See also</h2>
 <p>frexp<br/>
 frexpf<br/>
 frexpl decomposes a number into significand and a power of 2<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 ilogb<br/>
 ilogbf<br/>
 ilogbl extracts exponent of the number<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
@@ -102,7 +102,7 @@ scalbnl<br/>
 scalbln<br/>
 scalblnf<br/>
 scalblnl multiplies a number by FLT_RADIX raised to a power<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>

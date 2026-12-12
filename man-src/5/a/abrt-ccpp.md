@@ -4,6 +4,7 @@ name: "abrt-ccpp"
 section: "5"
 letter: "a"
 url: "/docs/linux/man/5-abrt-ccpp/"
+description: "abrt-CCpp.conf - Configuration file for ABRT's core dump crash hook"
 ---
 
 abrt-CCpp.conf - Configuration file for ABRT's core dump crash hook

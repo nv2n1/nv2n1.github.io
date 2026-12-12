@@ -5,6 +5,7 @@ name: "mimeencode"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mimeencode/"
+description: "mimeencode - encode a file"
 ---
 
 mimeencode - encode a file 

@@ -5,6 +5,7 @@ name: "sg_referrals"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-sg_referrals/"
+description: "sg_referrals – send SCSI REPORT REFERRALS command"
 ---
 
 <p> sg_referrals &#8211; send SCSI REPORT REFERRALS command  </p>

@@ -20,10 +20,9 @@ char *setstate(char *state);
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>random</code>(), <code>srandom</code>(), <code>initstate</code>(), <code>setstate</code>():</p>
 <dl>
-<dt>
-</dt><dd> _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Glibc since 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_SVID_SOURCE ||&nbsp;_BSD_SOURCE</dd></dl>
+<dd> _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc since 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_SVID_SOURCE ||&nbsp;_BSD_SOURCE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> The <code>random</code>() function uses a nonlinear additive feedback random number generator employing a default table of size 31 long integers to return successive pseudo-random numbers in the range from 0 to 2^31 &#8211; 1. The period of this random number generator is very large, approximately <i>16&nbsp;*&nbsp;((2^31)&nbsp;&#8211; 1)</i>. </p>
 <p> The <code>srandom</code>() function sets its argument as the seed for a new sequence of pseudo-random integers to be returned by <code>random</code>(). These sequences are repeatable by calling <code>srandom</code>() with the same seed value. If no seed value is provided, the <code>random</code>() function is automatically seeded with a value of 1. </p>

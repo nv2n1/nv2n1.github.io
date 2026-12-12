@@ -13,8 +13,7 @@ description: "usb_hub_find_child – Get the pointer of child device attached to
 <h2>Arguments</h2>
 <p><i>hdev</i></p>
 <dl>
-<dd>
-</dd><dd>USB device belonging to the usb hub</dd></dl>
+<dd>USB device belonging to the usb hub</dd></dl>
 <p> <i>port1</i></p>
 <dl>
 <dd>port num to indicate which port the child device is attached to.</dd></dl>

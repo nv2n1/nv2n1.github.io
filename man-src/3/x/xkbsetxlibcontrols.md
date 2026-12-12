@@ -11,12 +11,11 @@ description: "XkbSetXlibControls – Changes the state of the Library Controls"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>unsigned int XkbSetXlibControls</code> <code>(Display *</code><i>display</i><code>,</code> <code>unsigned long </code><i>bits_to_change</i><code>,</code> <code>unsigned long </code><i>values_for_bits</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; display</i></dt>
-<dd>
-</dd><dd>connection to X server</dd>
+<dd>connection to X server</dd>
 <dt><i>&#8211; bits_to_change</i></dt>
 <dd>selects controls to be modified</dd>
 <dt><i>&#8211; values_for_bits</i></dt>

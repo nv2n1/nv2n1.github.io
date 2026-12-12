@@ -29,33 +29,33 @@ description: "hardening-check – check binaries for security hardening features
 <dd> This indicates that the executable was built with <code>-Wl,-z,now</code> to have ELF markings (BIND_NOW) that ask the runtime linker to resolve all relocations before starting program execution. When combined with RELRO above, this further reduces the regions of memory available to memory corruption attacks.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;nopie</code>, <code>-p</code></dt>
+<dt><code>--nopie</code>, <code>-p</code></dt>
 <dd> No not require that the checked binaries be built as PIE.</dd>
-<dt><code>&#8211;nostackprotector</code>, <code>-s</code></dt>
+<dt><code>--nostackprotector</code>, <code>-s</code></dt>
 <dd> No not require that the checked binaries be built with the stack protector.</dd>
-<dt><code>&#8211;nofortify</code>, <code>-f</code></dt>
+<dt><code>--nofortify</code>, <code>-f</code></dt>
 <dd> No not require that the checked binaries be built with Fority Source.</dd>
-<dt><code>&#8211;norelro</code>, <code>-r</code></dt>
+<dt><code>--norelro</code>, <code>-r</code></dt>
 <dd> No not require that the checked binaries be built with RELRO.</dd>
-<dt><code>&#8211;nobindnow</code>, <code>-b</code></dt>
+<dt><code>--nobindnow</code>, <code>-b</code></dt>
 <dd> No not require that the checked binaries be built with BIND_NOW.</dd>
-<dt><code>&#8211;quiet</code>, <code>-q</code></dt>
+<dt><code>--quiet</code>, <code>-q</code></dt>
 <dd> Only report failures.</dd>
-<dt><code>&#8211;verbose</code>, <code>-v</code></dt>
+<dt><code>--verbose</code>, <code>-v</code></dt>
 <dd> Report verbosely on failures.</dd>
-<dt><code>&#8211;report-functions</code>, <code>-R</code></dt>
+<dt><code>--report-functions</code>, <code>-R</code></dt>
 <dd> After the report, display all external functions needed by the ELF.</dd>
-<dt><code>&#8211;find-libc-functions</code>, <code>-F</code></dt>
+<dt><code>--find-libc-functions</code>, <code>-F</code></dt>
 <dd> Instead of the regular report, locate the libc for the first ELF on the command line and report all the known &#8220;fortified&#8221; functions exported by libc.</dd>
-<dt><code>&#8211;color</code>, <code>-c</code></dt>
+<dt><code>--color</code>, <code>-c</code></dt>
 <dd> Enable colorized status output.</dd>
-<dt><code>&#8211;lintian</code>, <code>-l</code></dt>
+<dt><code>--lintian</code>, <code>-l</code></dt>
 <dd> Switch reporting to lintian-check-parsable output.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Report some debugging during processing.</dd>
-<dt><code>&#8211;help</code>, <code>-h</code>, <code>-?</code></dt>
+<dt><code>--help</code>, <code>-h</code>, <code>-?</code></dt>
 <dd> Print a brief help message and exit.</dd>
-<dt><code>&#8211;man</code>, <code>-H</code></dt>
+<dt><code>--man</code>, <code>-H</code></dt>
 <dd> Print the manual page and exit.</dd></dl>
 <h2>RETURN VALUE</h2>
 <p> When all checked binaries have all checkable hardening features detected, this program will finish with an exit code of 0. If any check fails, the exit code with be 1. Individual checks can be disabled via command line options.</p>

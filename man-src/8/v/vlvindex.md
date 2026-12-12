@@ -30,7 +30,7 @@ description: "vlvindex – Directory Server script for VLV indexing"
 <h2>Example</h2>
 <dl>
 <dt>vlvindex -n userRoot -T myVLVIndex -Z instance2</dt>
-<dd></dd></dl>
+</dl>
 <h2>Diagnostics</h2>
 <p>Exit status is zero if no errors occur. Errors result in a non-zero exit status and a diagnostic message being written to standard error.</p>
 <h2>Author</h2>

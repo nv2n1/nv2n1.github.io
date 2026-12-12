@@ -91,7 +91,7 @@ int ub_ctx_data_remove(struct ub_ctx *ctx, char *data);</code></pre>
 <dt><code>ub_resolve_async</code></dt>
 <dd>Perform asynchronous resolution and validation of the target name. Arguments mean the same as for <code>ub_resolve</code> except no data is returned immediately, instead a callback is called later. The callback receives a copy of the mydata pointer, that you can use to pass information to the callback. The callback type is a function pointer to a function declared as</dd>
 <dd>void my_callback_function(void* my_arg, int err, </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>struct ub_result*&nbsp;<wbr>result);</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct ub_result*&nbsp;result);</p>
 <dd>The async_id is returned so you can (at your option) decide to track it and cancel the request if needed. If you pass a NULL pointer the async_id is not returned.</dd>
 <dt><code>ub_cancel</code></dt>
 <dd>Cancel an async query in progress. This may return an error if the query does not exist, or the query is already being delivered, in that case you may still get a callback for the query.</dd>

@@ -18,8 +18,7 @@ description: "dlarrd.f –"
 <p> <code>DLARRD</code> computes the eigenvalues of a symmetric tridiagonal matrix to suitable accuracy. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DLARRD computes the eigenvalues of a symmetric tridiagonal
  matrix T to suitable accuracy. This is an auxiliary code to be
@@ -34,11 +33,10 @@ description: "dlarrd.f –"
  Matrix&quot;, Report CS41, Computer Science Dept., Stanford
  University, July 21, 1966.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>RANGE</i> </dd>
+<dd> <i>RANGE</i> </dd>
 <pre>
           RANGE is CHARACTER*1
           = 'A': (&quot;All&quot;)   all eigenvalues will be found.
@@ -237,11 +235,10 @@ INDEXW is INTEGER array, dimension(N)
                         Cure: Increase the PARAMETER &quot;FUDGE&quot;,
                               recompile, and try again.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Internal Parameters: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   FUDGE   DOUBLE PRECISION, default = 2
           A &quot;fudge factor&quot; to widen the Gershgorin intervals.  Ideally,
@@ -254,25 +251,22 @@ INDEXW is INTEGER array, dimension(N)
 </dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> W. Kahan, University of California, Berkeley, USA </dd>
-<p>&nbsp;<wbr>Beresford Parlett, University of California, Berkeley, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Jim Demmel, University of California, Berkeley, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Inderjit Dhillon, University of Texas, Austin, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Osni Marques, LBNL/NERSC, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Christof Voemel, University of California, Berkeley, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr></dl>
+<dd> W. Kahan, University of California, Berkeley, USA </dd>
+<p>&nbsp;Beresford Parlett, University of California, Berkeley, USA&nbsp; </p>
+<p>&nbsp;Jim Demmel, University of California, Berkeley, USA&nbsp; </p>
+<p>&nbsp;Inderjit Dhillon, University of Texas, Austin, USA&nbsp; </p>
+<p>&nbsp;Osni Marques, LBNL/NERSC, USA&nbsp; </p>
+<p>&nbsp;Christof Voemel, University of California, Berkeley, USA&nbsp; </p>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 319 of file dlarrd.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

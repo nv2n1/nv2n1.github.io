@@ -13,8 +13,7 @@ description: "nand_wait_ready – [GENERIC] Wait for the ready pin after command
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <h2>Description</h2>
 <p>Wait for the ready pin after a command, and warn if a timeout occurs.</p>
 <h2>Author</h2>

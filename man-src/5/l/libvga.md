@@ -58,7 +58,7 @@ description: "libvga.config, svgalibrc – the svgalib configuration file"
 <dd>forces the driver to set 80&#215;25 text mode, before any standard vga mode setting. Fixes text mode restoring with many cards, as well as standard VGA modes.</dd>
 <dt><code>VesaSave</code></dt>
 <dd>selects the bitmap to save and restore, using VESA functions. see VESA documentation for bits&#8217; meanings. The default is 1110 (=14) which is good for most cards, but some give better results with other numbers.<br/>
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
 <h2>General Options (Handled By The Main Module)</h2>
 <h3>Mouse configuration</h3>
 <dl>
@@ -107,8 +107,7 @@ description: "libvga.config, svgalibrc – the svgalib configuration file"
 <h3>Mouse acceleration</h3>
 <p>Svgalib versions 1.3.0 and later use the following commands to control the logarithmic mouse acceleration:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>mouse_force</code></dt>
 <dd>If given, force use of input parameters even if they seem strange.</dd>
 <dt><code>mouse_maxdelta</code><i> &lt;integer&gt;</i></dt>
@@ -124,8 +123,7 @@ description: "libvga.config, svgalibrc – the svgalib configuration file"
 <dt><code>mouse_accel_type</code> {<code>0</code>|<code>off</code>|<code>normal</code>|<code>power</code>|<code>linear</code>}</dt>
 <dd>Set the type of acceleration. The following strings are valid values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0</code> or <code>off</code></dt>
 <dd>No acceleration.</dd>
 <dt><code>normal</code></dt>
@@ -136,21 +134,21 @@ description: "libvga.config, svgalibrc – the svgalib configuration file"
 <p> Threshold has the same meaning as in normal mode. The one I use for *uaking&#8230; :) </p>
 <p> It is calculated like this: </p>
 <p> if (abs(dx) &gt; 1) /* to prevent losing resolution */ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>dx&nbsp;<wbr>=&nbsp;<wbr>(abs(dx)&nbsp;<wbr>&gt;=<br/>
+<p>&nbsp;&nbsp;dx&nbsp;=&nbsp;(abs(dx)&nbsp;&gt;=<br/>
  <code> mouse_accel_thresh</code> ) ? </p>
-<p>&nbsp;<wbr>(float)dx&nbsp;<wbr>*<br/>
+<p>&nbsp;(float)dx&nbsp;*<br/>
  <code> mouse_accel_mult</code> : </p>
-<p>&nbsp;<wbr>(float)dx&nbsp;<wbr>* </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>m_accel_powertable[abs(dx)];</p>
+<p>&nbsp;(float)dx&nbsp;* </p>
+<p>&nbsp;&nbsp;m_accel_powertable[abs(dx)];</p>
 <dt><code>linear</code></dt>
 <dd>The acceleration factor grows linear with the delta until it reaches <code>mouse_accel_thresh</code>. After that it is a simple multiplication. (I know that it can be done with setting <code>mouse_accel_power</code> to 1, but it was one minute to implement&#8230; and uses no memory&#8230; and&#8230;) </dd>
 <p> It is calculated like this: </p>
 <p> if (abs(dx) &gt; 1) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>dx&nbsp;<wbr>=&nbsp;<wbr>(abs(dx)&nbsp;<wbr>&gt;=<br/>
+<p>&nbsp;&nbsp;dx&nbsp;=&nbsp;(abs(dx)&nbsp;&gt;=<br/>
  <code> mouse_accel_thresh</code> ) ? </p>
-<p>&nbsp;<wbr>(float)dx&nbsp;<wbr>*<br/>
+<p>&nbsp;(float)dx&nbsp;*<br/>
  <code> mouse_accel_mult</code> : </p>
-<p>&nbsp;<wbr>(float)dx&nbsp;<wbr>*&nbsp;<wbr>abs(dx)&nbsp;<wbr>*<br/>
+<p>&nbsp;(float)dx&nbsp;*&nbsp;abs(dx)&nbsp;*<br/>
  <code> mouse_accel_mult</code> /<br/>
  <code> mouse_accel_thresh</code> ;</dl>
 </dl>
@@ -168,8 +166,7 @@ description: "libvga.config, svgalibrc – the svgalib configuration file"
 <dd>, as it says, sends a fake mouse event to the program. <i>Scancode</i> is a raw scancode as you can find them in <i>&lt;keyboard/vgakeyboard.h&gt;</i>. </dd>
 <dd>Supported <i>flag(s)</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>down</code></dt>
 <dd>trigger event when the key is pressed (default).</dd>
 <dt><code>up</code></dt>
@@ -181,8 +178,7 @@ description: "libvga.config, svgalibrc – the svgalib configuration file"
 </dl>
 <dd>Supported commands are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>delta</code>[<code>xyz</code>]</dt>
 <dd>send a fake delta event as if you have moved your mouse. If the <i>parameter</i> is <code>off</code> or <code>on</code> it will turn off/on the respective mouse axis (requires a <i>parameter</i>, of course)</dd>
 <dt><code>button</code>[<code>123</code>]</dt>
@@ -211,8 +207,7 @@ description: "libvga.config, svgalibrc – the svgalib configuration file"
 <h3>Monitor configuration</h3>
 <dl>
 <dt><code>HorizSync </code><i>min_kHz max_kHz</i></dt>
-<dd>
-</dd><dt><code>VertRefresh </code><i>min_Hz max_Hz</i></dt>
+<dt><code>VertRefresh </code><i>min_Hz max_Hz</i></dt>
 <dd>specifies the range of frequencies acceptable to your monitor. They obsolete the <code>monitor</code> settings below, and this shouldn&#8217;t be used if <code>HorizSync</code> and <code>VertRefresh</code> are defined. Examples: </dd>
 <p> <code>HorizSync 31.5 35.5</code><br/>
  <code>VertRefresh 50 70</code> </p>
@@ -233,29 +228,23 @@ description: "libvga.config, svgalibrc – the svgalib configuration file"
 <p>It is now possible to define modetimings for some cards (see the info on your card in <code><a href="/docs/linux/man/7-svgalib/">svgalib</a></code>(7)). The syntax is: </p>
 <dl>
 <dt><code>modeline </code><i>label pxcl HDsp HSS HSE HTot VDsp VSS VSE VTot flags</i></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>label </i>string</dt>
 <dd>(ignored by svgalib) mainly there to be compatible with XF86Config. I use the format &quot;Width x Height @ Vert.Refresh&quot;, but that&#8217;s just personal taste&#8230;</dd>
 <dt><i>pxcl </i>float</dt>
 <dd>the pixel clock in MHz </dd>
 <dt><i>HDsp</i></dt>
-<dd>
-</dd><dt><i>VDsp </i>integer</dt>
+<dt><i>VDsp </i>integer</dt>
 <dd>size of the visible area (horizontal/vertical) </dd>
 <dt><i>HSS</i></dt>
-<dd>
-</dd><dt><i>VSS </i>integer</dt>
+<dt><i>VSS </i>integer</dt>
 <dd>Sync start (horizontal/vertical) </dd>
 <dt><i>HSE</i></dt>
-<dd>
-</dd><dt><i>VSE </i>integer</dt>
+<dt><i>VSE </i>integer</dt>
 <dd>Sync end (horizontal/vertical) </dd>
 <dt><i>HTot</i></dt>
-<dd>
-</dd><dt><i>VTot </i>integer</dt>
+<dt><i>VTot </i>integer</dt>
 <dd>Total width/height (end of back porch) </dd>
 <dt><i>flags </i><code>+hsync -hsync +vsync -vsync interlace interlaced</code></dt>
 <dd><code>doublescan</code> Sync polarity, interlace mode</dd></dl>
@@ -275,7 +264,7 @@ description: "libvga.config, svgalibrc – the svgalib configuration file"
 <dl>
 <dt><code>chipset </code><i>type</i></dt>
 <dd>where <i>type</i> is (currently) one of: <code>VGA</code>, <code>ET4000</code>, <code>Cirrus</code>, <code>TVGA</code>, <code>Oak</code>, <code>EGA</code>, <code>S3</code>, <code>ET3000</code>, <code>Mach32</code>, <code>GVGA6400</code>, <code>ARK</code>, <code>ATI</code>, <code>ALI</code>, <code>Mach64</code>, <code>C&amp;T</code>, <code>APM</code>, <code>NV3</code>, <code>ET6000</code>, <code>VESA</code>, <code>MX</code>, <code>PARADISE</code>, and <code>RAGE</code>. </dd>
-<p> You can also specify a number in range <code>1 &#8211; 22</code> to specify the <i>type</i><code>-th</code> chipset type or <code>0</code> to enforce autodetection. </p>
+<p> You can also specify a number in range <code>1 -- 22</code> to specify the <i>type</i><code>-th</code> chipset type or <code>0</code> to enforce autodetection. </p>
 <p> Warning, incorrect settings may damage your hardware. This command is <code>privileged</code>. </p>
 <dt><code>chipset </code><i>type param1 param2</i></dt>
 <dd>use this form if the size of memory or an additional configuration option is misdetected. For example: </dd>
@@ -296,10 +285,8 @@ description: "libvga.config, svgalibrc – the svgalib configuration file"
 <p>Some chipsets (e.g. S3 and ARK) allow specifying a RAMDAC type. If your RAMDAC is not autodetected, you can try specifying it: </p>
 <dl>
 <dt><code>Ramdac Sierra32K</code></dt>
-<dd>
-</dd><dt><code>Ramdac SC15025</code></dt>
-<dd>
-</dd><dt><code>Ramdac SDAC</code></dt>
+<dt><code>Ramdac SC15025</code></dt>
+<dt><code>Ramdac SDAC</code></dt>
 <dd>S3 SDAC</dd>
 <dt><code>Ramdac GenDAC</code></dt>
 <dd>S3 GenDAC</dd>
@@ -361,8 +348,7 @@ description: "libvga.config, svgalibrc – the svgalib configuration file"
 <p> This line is mandatory for Mach32. If it is not there it will be auto detected and added at the beginning of the config file. The program will then exit and when you start it next, everything should be ok. </p>
 <p> Common clock values for Mach32:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Clock chip 18811-0:</dt>
 <dd><code>clocks 43 49 92 36 50 56 0 45</code><br/>
  <code> 30 32 110 80 40 45 75 65</code> </dd>
@@ -432,8 +418,7 @@ description: "libvga.config, svgalibrc – the svgalib configuration file"
 <p> As the Mach32 now has also new style <code>vga_accel</code>(3) support there are now also the <i>subcommand</i>s: <code>settrans</code>, <code>setrop</code>, <code>fillbox</code>, <code>screencopy</code>, <code>drawline</code>, <code>putimage</code>, <code>drawhlinelist</code>, <code>putbitmap</code>, <code>screencopymono</code>, <code>setmode</code>, <code>polyline</code>, <code>polyhline</code>, and <code>polyfillmode</code>. Which are also supported with a leading <code>no</code>. They allow to control support for the subfunctions of <code>vga_accel</code>(3). In addition, <code>memimage</code> emulation applies to <code>putimage</code> as well. </p>
 <p> Some examples: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>blit image nomemimage</code></dt>
 <dd>Use IO-style imageblt where possible. Don&#8217;t emulate it in any resolution.</dd>
 <dt><code>blit image memimage</code></dt>

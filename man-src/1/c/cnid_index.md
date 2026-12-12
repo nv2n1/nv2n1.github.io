@@ -17,8 +17,7 @@ description: "cnid_index – check and repair Netatalk CNID database indexes"
 <dd>is a utility to check CNID databases for consistency. If needed, the indexes are repaired. It works for databases created by the cdb and dbd backends. </dd>
 <p> Volumes usind the dbd CNID scheme can also be checked automatically, for further information please see the <code><a href="/docs/linux/man/8-cnid_dbd/">cnid_dbd</a></code>(8) man page. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
   <code>Warning</code>  </dd>
 <p> When using <code>cnid_index</code> on cdb handled databases, <code>cnid_index</code> cannot check if another process (afpd) accesses the CNID databases. In this case, you have to manually ensure no other process accesses the database when running <code>cnid_index</code>. </p>
 </dl>

@@ -24,11 +24,11 @@ int sigaction(int signum, const struct sigaction *act,
 <p> If <i>act</i> is non-NULL, the new action for signal <i>signum</i> is installed from <i>act</i>. If <i>oldact</i> is non-NULL, the previous action is saved in <i>oldact</i>. </p>
 <p> The <i>sigaction</i> structure is defined as something like: </p>
 <p> struct sigaction {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(*sa_handler)(int);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(*sa_sigaction)(int, siginfo_t&nbsp;*, void&nbsp;*);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sigset_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;sa_mask;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sa_flags;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(*sa_restorer)(void); }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(*sa_handler)(int);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(*sa_sigaction)(int, siginfo_t&nbsp;*, void&nbsp;*);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sigset_t&nbsp;&nbsp;&nbsp;sa_mask;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sa_flags;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(*sa_restorer)(void); }; </p>
 <p> On some architectures a union is involved: do not assign to both <i>sa_handler</i> and <i>sa_sigaction</i>. </p>
 <p> The <i>sa_restorer</i> field is not intended for application use. (POSIX does not specify a <i>sa_restorer</i> field.) Some further details of the purpose of this field can be found in <code><a href="/docs/linux/man/2-sigreturn/">sigreturn</a></code>(2). </p>
 <p> <i>sa_handler</i> specifies the action to be associated with <i>signum</i> and is be one of the following:</p>
@@ -47,18 +47,15 @@ int sigaction(int signum, const struct sigaction *act,
 <dd> If <i>signum</i> is <code>SIGCHLD</code>, do not receive notification when child processes stop (i.e., when they receive one of <code>SIGSTOP</code>, <code>SIGTSTP</code>, <code>SIGTTIN</code>, or <code>SIGTTOU</code>) or resume (i.e., they receive <code>SIGCONT</code>) (see <code><a href="/docs/linux/man/2-wait/">wait</a></code>(2)). This flag is meaningful only when establishing a handler for <code>SIGCHLD</code>.</dd>
 <dt><code>SA_NOCLDWAIT</code> (since Linux 2.6)</dt>
 <dd> If <i>signum</i> is <code>SIGCHLD</code>, do not transform children into zombies when they terminate. See also <code><a href="/docs/linux/man/2-waitpid/">waitpid</a></code>(2). This flag is meaningful only when establishing a handler for <code>SIGCHLD</code>, or when setting that signal&#8217;s disposition to <code>SIG_DFL</code>.</dd>
-<dt>
-</dt><dd> If the <code>SA_NOCLDWAIT</code> flag is set when establishing a handler for <code>SIGCHLD</code>, POSIX.1 leaves it unspecified whether a <code>SIGCHLD</code> signal is generated when a child process terminates. On Linux, a <code>SIGCHLD</code> signal is generated in this case; on some other implementations, it is not.</dd>
+<dd> If the <code>SA_NOCLDWAIT</code> flag is set when establishing a handler for <code>SIGCHLD</code>, POSIX.1 leaves it unspecified whether a <code>SIGCHLD</code> signal is generated when a child process terminates. On Linux, a <code>SIGCHLD</code> signal is generated in this case; on some other implementations, it is not.</dd>
 <dt><code>SA_NODEFER</code></dt>
 <dd> Do not add the signal to the thread&#8217;s signal mask while the handler is executing, unless the signal is specified in <i>act.sa_mask</i>. Consequently, a further instance of the signal may be delivered to the thread while it is executing the handler. This flag is meaningful only when establishing a signal handler.</dd>
-<dt>
-</dt><dd> <code>SA_NOMASK</code> is an obsolete, nonstandard synonym for this flag.</dd>
+<dd> <code>SA_NOMASK</code> is an obsolete, nonstandard synonym for this flag.</dd>
 <dt><code>SA_ONSTACK</code></dt>
 <dd> Call the signal handler on an alternate signal stack provided by <code><a href="/docs/linux/man/2-sigaltstack/">sigaltstack</a></code>(2). If an alternate stack is not available, the default stack will be used. This flag is meaningful only when establishing a signal handler.</dd>
 <dt><code>SA_RESETHAND</code></dt>
 <dd> Restore the signal action to the default upon entry to the signal handler. This flag is meaningful only when establishing a signal handler.</dd>
-<dt>
-</dt><dd> <code>SA_ONESHOT</code> is an obsolete, nonstandard synonym for this flag.</dd>
+<dd> <code>SA_ONESHOT</code> is an obsolete, nonstandard synonym for this flag.</dd>
 <dt><code>SA_RESTART</code></dt>
 <dd> Provide behavior compatible with BSD signal semantics by making certain system calls restartable across signals. This flag is meaningful only when establishing a signal handler. See <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7) for a discussion of system call restarting.</dd>
 <dt><code>SA_RESTORER</code></dt>
@@ -68,7 +65,7 @@ int sigaction(int signum, const struct sigaction *act,
 <h3>The siginfo_t argument to a SA_SIGINFO handler</h3>
 <p> When the <code>SA_SIGINFO</code> flag is specified in <i>act.sa_flags</i>, the signal handler address is passed via the <i>act.sa_sigaction</i> field. This handler takes three arguments, as follows: </p>
 <p> void handler(int sig, siginfo_t *info, void *ucontext) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8230; } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&#8230; } </p>
 <p> These three arguments are as follows</p>
 <dl>
 <dt><i>sig</i></dt>
@@ -79,41 +76,41 @@ int sigaction(int signum, const struct sigaction *act,
 <dd> This is a pointer to a <i>ucontext_t</i> structure, cast to <i>void&nbsp;*</i>. The structure pointed to by this field contains signal context information that was saved on the user-space stack by the kernel; for details, see <code><a href="/docs/linux/man/2-sigreturn/">sigreturn</a></code>(2). Further information about the <i>ucontext_t</i> structure can be found in <code><a href="/docs/linux/man/3-getcontext/">getcontext</a></code>(3) and <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7). Commonly, the handler function doesn&#8217;t make any use of the third argument.</dd></dl>
 <p> The <i>siginfo_t</i> data type is a structure with the following fields: </p>
 <p> siginfo_t {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;si_signo;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Signal number&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;si_errno;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;An errno value&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;si_code;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Signal code&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;si_trapno;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Trap number that caused<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;hardware-generated signal<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(unused on most architectures)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pid_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;si_pid;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Sending process ID&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uid_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;si_uid;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Real user ID of sending process&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;si_status;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Exit value or signal&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;clock_t&nbsp;<wbr>&nbsp;si_utime;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;User time consumed&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;clock_t&nbsp;<wbr>&nbsp;si_stime;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;System time consumed&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;union sigval si_value;&nbsp;/*&nbsp;Signal value&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;si_int;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;POSIX.1b signal&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*si_ptr;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;POSIX.1b signal&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;si_overrun;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Timer overrun count;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;POSIX.1b timers&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;si_timerid;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Timer ID;&nbsp;POSIX.1b timers&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*si_addr;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Memory location which caused fault&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;long&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;si_band;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Band event&nbsp;(was&nbsp;<i>int</i>&nbsp;in<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;glibc 2.3.2 and earlier)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;si_fd;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;File descriptor&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;short&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;si_addr_lsb;&nbsp;<wbr>&nbsp;/*&nbsp;Least significant bit of address<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 2.6.32)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*si_lower;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Lower bound when address violation<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;occurred&nbsp;(since Linux 3.19)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*si_upper;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Upper bound when address violation<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;occurred&nbsp;(since Linux 3.19)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;si_pkey;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Protection key on PTE that caused<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fault&nbsp;(since Linux 4.6)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*si_call_addr;&nbsp;/*&nbsp;Address of system call instruction<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 3.5)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;si_syscall;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of attempted system call<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 3.5)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int si_arch;&nbsp;<wbr>&nbsp;/*&nbsp;Architecture of attempted system call<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 3.5)&nbsp;*/ } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;si_signo;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Signal number&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;si_errno;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;An errno value&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;si_code;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Signal code&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;si_trapno;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Trap number that caused<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hardware-generated signal<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(unused on most architectures)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;pid_t&nbsp;&nbsp;&nbsp;&nbsp;si_pid;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Sending process ID&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uid_t&nbsp;&nbsp;&nbsp;&nbsp;si_uid;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Real user ID of sending process&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;si_status;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Exit value or signal&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;clock_t&nbsp;&nbsp;si_utime;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;User time consumed&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;clock_t&nbsp;&nbsp;si_stime;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;System time consumed&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;union sigval si_value;&nbsp;/*&nbsp;Signal value&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;si_int;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;POSIX.1b signal&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;&nbsp;&nbsp;&nbsp;*si_ptr;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;POSIX.1b signal&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;si_overrun;&nbsp;&nbsp;&nbsp;/*&nbsp;Timer overrun count;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;POSIX.1b timers&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;si_timerid;&nbsp;&nbsp;&nbsp;/*&nbsp;Timer ID;&nbsp;POSIX.1b timers&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;&nbsp;&nbsp;&nbsp;*si_addr;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Memory location which caused fault&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;long&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;si_band;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Band event&nbsp;(was&nbsp;<i>int</i>&nbsp;in<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;glibc 2.3.2 and earlier)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;si_fd;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;File descriptor&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;short&nbsp;&nbsp;&nbsp;&nbsp;si_addr_lsb;&nbsp;&nbsp;/*&nbsp;Least significant bit of address<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 2.6.32)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;&nbsp;&nbsp;&nbsp;*si_lower;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Lower bound when address violation<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;occurred&nbsp;(since Linux 3.19)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;&nbsp;&nbsp;&nbsp;*si_upper;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Upper bound when address violation<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;occurred&nbsp;(since Linux 3.19)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;si_pkey;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Protection key on PTE that caused<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fault&nbsp;(since Linux 4.6)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;&nbsp;&nbsp;&nbsp;*si_call_addr;&nbsp;/*&nbsp;Address of system call instruction<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 3.5)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;si_syscall;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of attempted system call<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 3.5)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned int si_arch;&nbsp;&nbsp;/*&nbsp;Architecture of attempted system call<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 3.5)&nbsp;*/ } </p>
 <p> <i>si_signo</i>, <i>si_errno</i> and <i>si_code</i> are defined for all signals. (<i>si_errno</i> is generally unused on Linux.) The rest of the struct may be a union, so that one should read only the fields that are meaningful for the given signal:</p>
 <dl>
 <dt>*</dt>
@@ -126,12 +123,9 @@ int sigaction(int signum, const struct sigaction *act,
 <dd> <code>SIGCHLD</code> fills in <i>si_pid</i>, <i>si_uid</i>, <i>si_status</i>, <i>si_utime</i>, and <i>si_stime</i>, providing information about the child. The <i>si_pid</i> field is the process ID of the child; <i>si_uid</i> is the child&#8217;s real user ID. The <i>si_status</i> field contains the exit status of the child (if <i>si_code</i> is <code>CLD_EXITED</code>), or the signal number that caused the process to change state. The <i>si_utime</i> and <i>si_stime</i> contain the user and system CPU time used by the child process; these fields do not include the times used by waited-for children (unlike <code><a href="/docs/linux/man/2-getrusage/">getrusage</a></code>(2) and <code><a href="/docs/linux/man/2-times/">times</a></code>(2)). In kernels up to 2.6, and since 2.6.27, these fields report CPU time in units of <i>sysconf(_SC_CLK_TCK)</i>. In 2.6 kernels before 2.6.27, a bug meant that these fields reported time in units of the (configurable) system jiffy (see <code><a href="/docs/linux/man/7-time/">time</a></code>(7)).</dd>
 <dt>*</dt>
 <dd> <code>SIGILL</code>, <code>SIGFPE</code>, <code>SIGSEGV</code>, <code>SIGBUS</code>, and <code>SIGTRAP</code> fill in <i>si_addr</i> with the address of the fault. On some architectures, these signals also fill in the <i>si_trapno</i> field.</dd>
-<dt>
-</dt><dd> Some suberrors of <code>SIGBUS</code>, in particular <code>BUS_MCEERR_AO</code> and <code>BUS_MCEERR_AR</code>, also fill in <i>si_addr_lsb</i>. This field indicates the least significant bit of the reported address and therefore the extent of the corruption. For example, if a full page was corrupted, <i>si_addr_lsb</i> contains <i>log2(sysconf(_SC_PAGESIZE))</i>. When <code>SIGTRAP</code> is delivered in response to a <code><a href="/docs/linux/man/2-ptrace/">ptrace</a></code>(2) event (PTRACE_EVENT_foo), <i>si_addr</i> is not populated, but <i>si_pid</i> and <i>si_uid</i> are populated with the respective process ID and user ID responsible for delivering the trap. In the case of <code><a href="/docs/linux/man/2-seccomp/">seccomp</a></code>(2), the tracee will be shown as delivering the event. <code>BUS_MCEERR_*</code> and <i>si_addr_lsb</i> are Linux-specific extensions.</dd>
-<dt>
-</dt><dd> The <code>SEGV_BNDERR</code> suberror of <code>SIGSEGV</code> populates <i>si_lower</i> and <i>si_upper</i>.</dd>
-<dt>
-</dt><dd> The <code>SEGV_PKUERR</code> suberror of <code>SIGSEGV</code> populates <i>si_pkey</i>.</dd>
+<dd> Some suberrors of <code>SIGBUS</code>, in particular <code>BUS_MCEERR_AO</code> and <code>BUS_MCEERR_AR</code>, also fill in <i>si_addr_lsb</i>. This field indicates the least significant bit of the reported address and therefore the extent of the corruption. For example, if a full page was corrupted, <i>si_addr_lsb</i> contains <i>log2(sysconf(_SC_PAGESIZE))</i>. When <code>SIGTRAP</code> is delivered in response to a <code><a href="/docs/linux/man/2-ptrace/">ptrace</a></code>(2) event (PTRACE_EVENT_foo), <i>si_addr</i> is not populated, but <i>si_pid</i> and <i>si_uid</i> are populated with the respective process ID and user ID responsible for delivering the trap. In the case of <code><a href="/docs/linux/man/2-seccomp/">seccomp</a></code>(2), the tracee will be shown as delivering the event. <code>BUS_MCEERR_*</code> and <i>si_addr_lsb</i> are Linux-specific extensions.</dd>
+<dd> The <code>SEGV_BNDERR</code> suberror of <code>SIGSEGV</code> populates <i>si_lower</i> and <i>si_upper</i>.</dd>
+<dd> The <code>SEGV_PKUERR</code> suberror of <code>SIGSEGV</code> populates <i>si_pkey</i>.</dd>
 <dt>*</dt>
 <dd> <code>SIGIO</code>/<code>SIGPOLL</code> (the two names are synonyms on Linux) fills in <i>si_band</i> and <i>si_fd</i>. The <i>si_band</i> event is a bit mask containing the same values as are filled in the <i>revents</i> field by <code><a href="/docs/linux/man/2-poll/">poll</a></code>(2). The <i>si_fd</i> field indicates the file descriptor for which the I/O event occurred; for further details, see the description of <code>F_SETSIG</code> in <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2).</dd>
 <dt>*</dt>

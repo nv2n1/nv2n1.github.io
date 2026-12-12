@@ -12,47 +12,43 @@ description: "zshoptions – zsh options"
 <h2>SPECIFYING OPTIONS</h2>
 <p> Options are primarily referred to by name. These names are case insensitive and underscores are ignored. For example, `<code>allexport</code>&#8216; is equivalent to `<code>A__lleXP_ort</code>&#8216;. </p>
 <p> The sense of an option name may be inverted by preceding it with `<code>no</code>&#8216;, so `<code>setopt No_Beep</code>&#8216; is equivalent to `<code>unsetopt beep</code>&#8216;. This inversion can only be done once, so `<code>nonobeep</code>&#8216; is <i>not</i> a synonym for `<code>beep</code>&#8216;. Similarly, `<code>tify</code>&#8216; is not a synonym for `<code>nonotify</code>&#8216; (the inversion of `<code>notify</code>&#8216;). </p>
-<p> Some options also have one or more single letter names. There are two sets of single letter options: one used by default, and another used to emulate <code>sh</code>/<code>ksh</code> (used when the <code>SH_OPTION_LETTERS</code> option is set). The single letter options can be used on the shell command line, or with the <code>set</code>, <code>setopt</code> and <code>unsetopt</code> builtins, as normal Unix options preceded by `<code>&#8211;</code>&#8216;. </p>
-<p> The sense of the single letter options may be inverted by using `<code>+</code>&#8216; instead of `<code>&#8211;</code>&#8216;. Some of the single letter option names refer to an option being off, in which case the inversion of that name refers to the option being on. For example, `<code>+n</code>&#8216; is the short name of `<code>exec</code>&#8216;, and `<code>-n</code>&#8216; is the short name of its inversion, `<code>noexec</code>&#8216;. </p>
+<p> Some options also have one or more single letter names. There are two sets of single letter options: one used by default, and another used to emulate <code>sh</code>/<code>ksh</code> (used when the <code>SH_OPTION_LETTERS</code> option is set). The single letter options can be used on the shell command line, or with the <code>set</code>, <code>setopt</code> and <code>unsetopt</code> builtins, as normal Unix options preceded by `<code>--</code>&#8216;. </p>
+<p> The sense of the single letter options may be inverted by using `<code>+</code>&#8216; instead of `<code>--</code>&#8216;. Some of the single letter option names refer to an option being off, in which case the inversion of that name refers to the option being on. For example, `<code>+n</code>&#8216; is the short name of `<code>exec</code>&#8216;, and `<code>-n</code>&#8216; is the short name of its inversion, `<code>noexec</code>&#8216;. </p>
 <p> In strings of single letter options supplied to the shell at startup, trailing whitespace will be ignored; for example the string `<code>-f </code>&#8216; will be treated just as `<code>-f</code>&#8216;, but the string `<code>-f i</code>&#8216; is an error. This is because many systems which implement the `<code>#!</code>&#8216; mechanism for calling scripts do not strip trailing whitespace. </p>
 <h2>DESCRIPTION OF OPTIONS</h2>
 <p> In the following list, options set by default in all emulations are marked &lt;D&gt;; those set by default only in csh, ksh, sh, or zsh emulations are marked &lt;C&gt;, &lt;K&gt;, &lt;S&gt;, &lt;Z&gt; as appropriate. When listing options (by `<code>setopt</code>&#8216;, `<code>unsetopt</code>&#8216;, `<code>set -o</code>&#8216; or `<code>set +o</code>&#8216;), those turned on by default appear in the list prefixed with `<code>no</code>&#8216;. Hence (unless <code>KSH_OPTION_PRINT</code> is set), `<code>setopt</code>&#8216; shows all options whose settings are changed from the default. </p>
 <h3>Changing Directories</h3>
 <dl>
-<dt>
-</dt><dd> <code>AUTO_CD</code> (<code>-J</code>) If a command is issued that can&#8217;t be executed as a normal command, and the command is the name of a directory, perform the <code>cd</code> command to that directory. This option is only applicable if the option <code>SHIN_STDIN</code> is set, i.e. if commands are being read from standard input. The option is designed for interactive use; it is recommended that <code>cd</code> be used explicitly in scripts to avoid ambiguity.</dd>
+<dd> <code>AUTO_CD</code> (<code>-J</code>) If a command is issued that can&#8217;t be executed as a normal command, and the command is the name of a directory, perform the <code>cd</code> command to that directory. This option is only applicable if the option <code>SHIN_STDIN</code> is set, i.e. if commands are being read from standard input. The option is designed for interactive use; it is recommended that <code>cd</code> be used explicitly in scripts to avoid ambiguity.</dd>
 <dt><code>AUTO_PUSHD</code> (<code>-N</code>)</dt>
 <dd> Make <code>cd</code> push the old directory onto the directory stack.</dd>
 <dt><code>CDABLE_VARS</code> (<code>-T</code>)</dt>
 <dd> If the argument to a <code>cd</code> command (or an implied <code>cd</code> with the <code>AUTO_CD</code> option set) is not a directory, and does not begin with a slash, try to expand the expression as if it were preceded by a `<code>~</code>&#8216; (see the section `Filename Expansion&#8217;).</dd>
 <dt><code>CD_SILENT</code></dt>
-<dd> Never print the working directory after a <code>cd</code> (whether explicit or implied with the <code>AUTO_CD</code> option set). <code>cd</code> normally prints the working directory when the argument given to it was <code>&#8211;</code>, a stack entry, or the name of a directory found under <code>CDPATH</code>. Note that this is distinct from <code>pushd</code>&#8216;s stack-printing behaviour, which is controlled by <code>PUSHD_SILENT</code>. This option overrides the printing-related effects of <code>POSIX_CD</code>.</dd>
+<dd> Never print the working directory after a <code>cd</code> (whether explicit or implied with the <code>AUTO_CD</code> option set). <code>cd</code> normally prints the working directory when the argument given to it was <code>--</code>, a stack entry, or the name of a directory found under <code>CDPATH</code>. Note that this is distinct from <code>pushd</code>&#8216;s stack-printing behaviour, which is controlled by <code>PUSHD_SILENT</code>. This option overrides the printing-related effects of <code>POSIX_CD</code>.</dd>
 <dt><code>CHASE_DOTS</code></dt>
 <dd> When changing to a directory containing a path segment `<code>..</code>&#8216; which would otherwise be treated as canceling the previous segment in the path (in other words, `<code>foo/..</code>&#8216; would be removed from the path, or if `<code>..</code>&#8216; is the first part of the path, the last part of the current working directory would be removed), instead resolve the path to the physical directory. This option is overridden by <code>CHASE_LINKS</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example, suppose <code>/foo/bar</code> is a link to the directory <code>/alt/rod</code>. Without this option set, `<code>cd /foo/bar/..</code>&#8216; changes to <code>/foo</code>; with it set, it changes to <code>/alt</code>. The same applies if the current directory is <code>/foo/bar</code> and `<code>cd ..</code>&#8216; is used. Note that all other symbolic links in the path will also be resolved.</dd></dl>
 <dt><code>CHASE_LINKS</code> (<code>-w</code>)</dt>
 <dd> Resolve symbolic links to their true values when changing directory. This also has the effect of <code>CHASE_DOTS</code>, i.e. a `<code>..</code>&#8216; path segment will be treated as referring to the physical parent, even if the preceding path segment is a symbolic link.</dd>
 <dt><code>POSIX_CD</code> &lt;K&gt; &lt;S&gt;</dt>
-<dd> Modifies the behaviour of <code>cd</code>, <code>chdir</code> and <code>pushd</code> commands to make them more compatible with the POSIX standard. The behaviour with the option unset is described in the documentation for the <code>cd</code> builtin in <i><a href="/docs/linux/man/1-zshbuiltins/">zshbuiltins</a></i>(1). If the option is set, the shell does not test for directories beneath the local directory (`<code>.</code>&#8216;) until after all directories in <code>cdpath</code> have been tested, and the <code>cd</code> and <code>chdir</code> commands do not recognise arguments of the form `{<code>+</code>|<code>&#8211;</code>}<i>n</i>&#8216; as directory stack entries.</dd>
+<dd> Modifies the behaviour of <code>cd</code>, <code>chdir</code> and <code>pushd</code> commands to make them more compatible with the POSIX standard. The behaviour with the option unset is described in the documentation for the <code>cd</code> builtin in <i><a href="/docs/linux/man/1-zshbuiltins/">zshbuiltins</a></i>(1). If the option is set, the shell does not test for directories beneath the local directory (`<code>.</code>&#8216;) until after all directories in <code>cdpath</code> have been tested, and the <code>cd</code> and <code>chdir</code> commands do not recognise arguments of the form `{<code>+</code>|<code>--</code>}<i>n</i>&#8216; as directory stack entries.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Also, if the option is set, the conditions under which the shell prints the new directory after changing to it are modified. It is no longer restricted to interactive shells (although printing of the directory stack with <code>pushd</code> is still limited to interactive shells); and any use of a component of <code>CDPATH</code>, including a `<code>.</code>&#8216; but excluding an empty component that is otherwise treated as `<code>.</code>&#8216;, causes the directory to be printed.</dd></dl>
 <dt><code>PUSHD_IGNORE_DUPS</code></dt>
 <dd> Don&#8217;t push multiple copies of the same directory onto the directory stack.</dd>
 <dt><code>PUSHD_MINUS</code></dt>
-<dd> Exchanges the meanings of `<code>+</code>&#8216; and `<code>&#8211;</code>&#8216; when used with a number to specify a directory in the stack.</dd>
+<dd> Exchanges the meanings of `<code>+</code>&#8216; and `<code>--</code>&#8216; when used with a number to specify a directory in the stack.</dd>
 <dt><code>PUSHD_SILENT</code> (<code>-E</code>)</dt>
 <dd> Do not print the directory stack after <code>pushd</code> or <code>popd</code>.</dd>
 <dt><code>PUSHD_TO_HOME</code> (<code>-D</code>)</dt>
 <dd> Have <code>pushd</code> with no arguments act like `<code>pushd $HOME</code>&#8216;.</dd></dl>
 <h3>Completion</h3>
 <dl>
-<dt>
-</dt><dd> <code>ALWAYS_LAST_PROMPT</code> &lt;D&gt; If unset, key functions that list completions try to return to the last prompt if given a numeric argument. If set these functions try to return to the last prompt if given <i>no</i> numeric argument.</dd>
+<dd> <code>ALWAYS_LAST_PROMPT</code> &lt;D&gt; If unset, key functions that list completions try to return to the last prompt if given a numeric argument. If set these functions try to return to the last prompt if given <i>no</i> numeric argument.</dd>
 <dt><code>ALWAYS_TO_END</code></dt>
 <dd> If a completion is performed with the cursor within a word, and a full completion is inserted, the cursor is moved to the end of the word. That is, the cursor is moved to the end of the word if either a single match is inserted or menu completion is performed.</dd>
 <dt><code>AUTO_LIST</code> (<code>-9</code>) &lt;D&gt;</dt>
@@ -76,8 +72,7 @@ description: "zshoptions – zsh options"
 <dt><code>GLOB_COMPLETE</code></dt>
 <dd> When the current word has a glob pattern, do not insert all the words resulting from the expansion but generate matches as for completion and cycle through them like <code>MENU_COMPLETE</code>. The matches are generated as if a `<code>*</code>&#8216; was added to the end of the word, or inserted at the cursor when <code>COMPLETE_IN_WORD</code> is set. This actually uses pattern matching, not globbing, so it works not only for files but for any completion, such as options, user names, etc.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that when the pattern matcher is used, matching control (for example, case-insensitive or anchored matching) cannot be used. This limitation only applies when the current word contains a pattern; simply turning on the <code>GLOB_COMPLETE</code> option does not have this effect.</dd></dl>
 <dt><code>HASH_LIST_ALL</code> &lt;D&gt;</dt>
 <dd> Whenever a command completion or spelling correction is attempted, make sure the entire command path is hashed first. This makes the first completion slower but avoids false reports of spelling errors.</dd>
@@ -97,8 +92,7 @@ description: "zshoptions – zsh options"
 <dd> If the string on the command line exactly matches one of the possible completions, it is accepted, even if there is another completion (i.e. that string with something else added) that also matches.</dd></dl>
 <h3>Expansion and Globbing</h3>
 <dl>
-<dt>
-</dt><dd> <code>BAD_PATTERN</code> (<code>+2</code>) &lt;C&gt; &lt;Z&gt; If a pattern for filename generation is badly formed, print an error message. (If this option is unset, the pattern will be left unchanged.)</dd>
+<dd> <code>BAD_PATTERN</code> (<code>+2</code>) &lt;C&gt; &lt;Z&gt; If a pattern for filename generation is badly formed, print an error message. (If this option is unset, the pattern will be left unchanged.)</dd>
 <dt><code>BARE_GLOB_QUAL</code> &lt;Z&gt;</dt>
 <dd> In a glob pattern, treat a trailing set of parentheses as a qualifier list, if it contains no `<code>|</code>&#8216;, `<code>(</code>&#8216; or (if special) `<code>~</code>&#8216; characters. See the section `Filename Generation&#8217;.</dd>
 <dt><code>BRACE_CCL</code></dt>
@@ -132,20 +126,17 @@ description: "zshoptions – zsh options"
 <dt><code>IGNORE_CLOSE_BRACES</code></dt>
 <dd> When neither this option nor <code>IGNORE_BRACES</code> is set, a sole close brace character `<code>}</code>&#8216; is syntactically significant at any point on a command line. This has the effect that no semicolon or newline is necessary before the brace terminating a function or current shell construct. When either option is set, a closing brace is syntactically significant only in command position. Unlike <code>IGNORE_BRACES</code>, this option does not disable brace expansion.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example, with both options unset a function may be defined in the following fashion: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>args() { echo $# }</code>
 </pre>
 </dd></dl>
 <p> while if either option is set, this does not work and something equivalent to the following is required: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>args() { echo $#; }</code>
 </pre>
@@ -156,16 +147,14 @@ description: "zshoptions – zsh options"
 <dt><code>MAGIC_EQUAL_SUBST</code></dt>
 <dd> All unquoted arguments of the form `<i>anything</i><code>=</code><i>expression</i>&#8216; appearing after the command name have filename expansion (that is, where <i>expression</i> has a leading `<code>~</code>&#8216; or `<code>=</code>&#8216;) performed on <i>expression</i> as if it were a parameter assignment. The argument is not otherwise treated specially; it is passed to the command as a single argument, and not used as an actual parameter assignment. For example, in <code>echo foo=~/bar:~/rod</code>, both occurrences of <code>~</code> would be replaced. Note that this happens anyway with <code>typeset</code> and similar statements.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This option respects the setting of the <code>KSH_TYPESET</code> option. In other words, if both options are in effect, arguments looking like assignments will not undergo word splitting.</dd></dl>
 <dt><code>MARK_DIRS</code> (<code>-8</code>, ksh: <code>-X</code>)</dt>
 <dd> Append a trailing `<code>/</code>&#8216; to all directory names resulting from filename generation (globbing).</dd>
 <dt><code>MULTIBYTE</code> &lt;D&gt;</dt>
 <dd> Respect multibyte characters when found in strings. When this option is set, strings are examined using the system library to determine how many bytes form a character, depending on the current locale. This affects the way characters are counted in pattern matching, parameter values and various delimiters.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The option is on by default if the shell was compiled with <code>MULTIBYTE_SUPPORT</code>; otherwise it is off by default and has no effect if turned on. </p>
 <p> If the option is off a single byte is always treated as a single character. This setting is designed purely for examining strings known to contain raw bytes or other values that may not be characters in the current locale. It is not necessary to unset the option merely because the character set for the current locale does not contain multibyte characters. </p>
 <p> The option does not affect the shell&#8217;s editor, which always uses the locale to determine multibyte characters. This is because the character set displayed by the terminal emulator is independent of shell settings.</dd></dl>
@@ -188,12 +177,10 @@ description: "zshoptions – zsh options"
 <dt><code>WARN_NESTED_VAR</code></dt>
 <dd> Print a warning message when an existing parameter from an enclosing function scope, or global, is set in a function by an assignment or in math context. Assignment to shell special parameters does not cause a warning. This is the companion to <code>WARN_CREATE_GLOBAL</code> as in this case the warning is only printed when a parameter is <i>not</i> created. Where possible, use of <code>typeset -g</code> to set the parameter suppresses the error, but note that this needs to be used every time the parameter is set. To restrict the effect of this option to a single function scope, use `<code>functions -W</code>&#8216;.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example, the following code produces a warning for the assignment inside the function <code>nested</code> as that overrides the value within <code>toplevel</code> </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 toplevel(){
     local foo = "in fn" nested} nested(){
@@ -205,15 +192,13 @@ toplevel(){
 </dl>
 <h3>History</h3>
 <dl>
-<dt>
-</dt><dd> <code>APPEND_HISTORY</code> &lt;D&gt; If this is set, zsh sessions will append their history list to the history file, rather than replace it. Thus, multiple parallel zsh sessions will all have the new entries from their history lists added to the history file, in the order that they exit. The file will still be periodically re-written to trim it when the number of lines grows 20% beyond the value specified by <code>$SAVEHIST</code> (see also the <code>HIST_SAVE_BY_COPY</code> option).</dd>
+<dd> <code>APPEND_HISTORY</code> &lt;D&gt; If this is set, zsh sessions will append their history list to the history file, rather than replace it. Thus, multiple parallel zsh sessions will all have the new entries from their history lists added to the history file, in the order that they exit. The file will still be periodically re-written to trim it when the number of lines grows 20% beyond the value specified by <code>$SAVEHIST</code> (see also the <code>HIST_SAVE_BY_COPY</code> option).</dd>
 <dt><code>BANG_HIST</code> (<code>+K</code>) &lt;C&gt; &lt;Z&gt;</dt>
 <dd> Perform textual history expansion, <code>csh</code>-style, treating the character `<code>!</code>&#8216; specially.</dd>
 <dt><code>EXTENDED_HISTORY</code> &lt;C&gt;</dt>
 <dd> Save each command&#8217;s beginning timestamp (in seconds since the epoch) and the duration (in seconds) to the history file. The format of this prefixed data is:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> `<code>: </code><i>&lt;beginning time&gt;</i><code>:</code><i>&lt;elapsed seconds&gt;</i><code>;</code><i>&lt;command&gt;</i>&#8216;.</dd></dl>
 <dt><code>HIST_ALLOW_CLOBBER</code></dt>
 <dd> Add `<code>|</code>&#8216; to output redirections in the history. This allows history references to clobber files even when <code>CLOBBER</code> is unset.</dd>
@@ -242,8 +227,7 @@ toplevel(){
 <dt><code>HIST_SAVE_BY_COPY</code> &lt;D&gt;</dt>
 <dd> When the history file is re-written, we normally write out a copy of the file named <code>$HISTFILE.new</code> and then rename it over the old one. However, if this option is unset, we instead truncate the old history file and write out the new version in-place. If one of the history-appending options is enabled, this option only has an effect when the enlarged history file needs to be re-written to trim it down to size. Disable this only if you have special needs, as doing so makes it possible to lose history entries if zsh gets interrupted during the save.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> When writing out a copy of the history file, zsh preserves the old file&#8217;s permissions and group information, but will refuse to write out a new file if it would change the history file&#8217;s owner.</dd></dl>
 <dt><code>HIST_SAVE_NO_DUPS</code></dt>
 <dd> When writing out the history file, older commands that duplicate newer ones are omitted.</dd>
@@ -254,27 +238,22 @@ toplevel(){
 <dt><code>INC_APPEND_HISTORY_TIME</code></dt>
 <dd> This option is a variant of <code>INC_APPEND_HISTORY</code> in which, where possible, the history entry is written out to the file after the command is finished, so that the time taken by the command is recorded correctly in the history file in <code>EXTENDED_HISTORY</code> format. This means that the history entry will not be available immediately from other instances of the shell that are using the same history file.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This option is only useful if <code>INC_APPEND_HISTORY</code> and <code>SHARE_HISTORY</code> are turned off. The three options should be considered mutually exclusive.</dd></dl>
 <dt><code>SHARE_HISTORY</code> &lt;K&gt;</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> This option both imports new commands from the history file, and also causes your typed commands to be appended to the history file (the latter is like specifying <code>INC_APPEND_HISTORY</code>, which should be turned off if this option is in effect). The history lines are also output with timestamps ala <code>EXTENDED_HISTORY</code> (which makes it easier to find the spot where we left off reading the file after it gets re-written). </p>
 <p> By default, history movement commands visit the imported lines as well as the local lines, but you can toggle this on and off with the set-local-history zle binding. It is also possible to create a zle widget that will make some commands ignore imported commands, and some include them. </p>
 <p> If you find that you want more control over when commands get imported, you may wish to turn <code>SHARE_HISTORY</code> off, <code>INC_APPEND_HISTORY</code> or <code>INC_APPEND_HISTORY_TIME</code> (see above) on, and then manually import commands whenever you need them using `<code>fc -RI</code>&#8216;.</dd></dl>
 </dl>
 <h3>Initialisation</h3>
 <dl>
-<dt>
-</dt><dd> <code>ALL_EXPORT</code> (<code>-a</code>, ksh: <code>-a</code>) All parameters subsequently defined are automatically exported.</dd>
+<dd> <code>ALL_EXPORT</code> (<code>-a</code>, ksh: <code>-a</code>) All parameters subsequently defined are automatically exported.</dd>
 <dt><code>GLOBAL_EXPORT</code> &lt;Z&gt;</dt>
 <dd> If this option is set, passing the <code>-x</code> flag to the builtins <code>declare</code>, <code>float</code>, <code>integer</code>, <code>readonly</code> and <code>typeset</code> (but not <code>local</code>) will also set the <code>-g</code> flag; hence parameters exported to the environment will not be made local to the enclosing function, unless they were already or the flag <code>+g</code> is given explicitly. If the option is unset, exported parameters will be made local in just the same way as any other parameter.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This option is set by default for backward compatibility; it is not recommended that its behaviour be relied upon. Note that the builtin <code>export</code> always sets both the <code>-x</code> and <code>-g</code> flags, and hence its effect extends beyond the scope of the enclosing function; this is the most portable way to achieve this behaviour.</dd></dl>
 <dt><code>GLOBAL_RCS</code> (<code>-d</code>) &lt;D&gt;</dt>
 <dd> If this option is unset, the startup files <code>/etc/zsh/zprofile</code>, <code>/etc/zsh/zshrc</code>, <code>/etc/zsh/zlogin</code> and <code>/etc/zsh/zlogout</code> will not be run. It can be disabled and re-enabled at any time, including inside local startup files (<code>.zshrc</code>, etc.).</dd>
@@ -282,25 +261,21 @@ toplevel(){
 <dd> After <code>/etc/zsh/zshenv</code> is sourced on startup, source the <code>.zshenv</code>, <code>/etc/zsh/zprofile</code>, <code>.zprofile</code>, <code>/etc/zsh/zshrc</code>, <code>.zshrc</code>, <code>/etc/zsh/zlogin</code>, <code>.zlogin</code>, and <code>.zlogout</code> files, as described in the section `Files&#8217;. If this option is unset, the <code>/etc/zsh/zshenv</code> file is still sourced, but any of the others will not be; it can be set at any time to prevent the remaining startup files after the currently executing one from being sourced.</dd></dl>
 <h3>Input/Output</h3>
 <dl>
-<dt>
-</dt><dd> <code>ALIASES</code> &lt;D&gt; Expand aliases.</dd>
+<dd> <code>ALIASES</code> &lt;D&gt; Expand aliases.</dd>
 <dt><code>CLOBBER</code> (<code>+C</code>, ksh: <code>+C</code>) &lt;D&gt;</dt>
 <dd> Allows `<code>&gt;</code>&#8216; redirection to truncate existing files. Otherwise `<code>&gt;!</code>&#8216; or `<code>&gt;|</code>&#8216; must be used to truncate a file.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the option is not set, and the option <code>APPEND_CREATE</code> is also not set, `<code>&gt;&gt;!</code>&#8216; or `<code>&gt;&gt;|</code>&#8216; must be used to create a file. If either option is set, `<code>&gt;&gt;</code>&#8216; may be used.</dd></dl>
 <dt><code>CORRECT</code> (<code>-0</code>)</dt>
 <dd> Try to correct the spelling of commands. Note that, when the <code>HASH_LIST_ALL</code> option is not set or when some directories in the path are not readable, this may falsely report spelling errors the first time some commands are used.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The shell variable <code>CORRECT_IGNORE</code> may be set to a pattern to match words that will never be offered as corrections.</dd></dl>
 <dt><code>CORRECT_ALL</code> (<code>-O</code>)</dt>
 <dd> Try to correct the spelling of all arguments in a line.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The shell variable <code>CORRECT_IGNORE_FILE</code> may be set to a pattern to match file names that will never be offered as corrections.</dd></dl>
 <dt><code>DVORAK</code></dt>
 <dd> Use the Dvorak keyboard instead of the standard qwerty keyboard as a basis for examining spelling mistakes for the <code>CORRECT</code> and <code>CORRECT_ALL</code> options and the <code>spell-word</code> editor command.</dd>
@@ -309,8 +284,7 @@ toplevel(){
 <dt><code>IGNORE_EOF</code> (<code>-7</code>)</dt>
 <dd> Do not exit on end-of-file. Require the use of <code>exit</code> or <code>logout</code> instead. However, ten consecutive EOFs will cause the shell to exit anyway, to avoid the shell hanging if its tty goes away.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Also, if this option is set and the Zsh Line Editor is used, widgets implemented by shell functions can be bound to EOF (normally Control-D) without printing the normal warning message. This works only for normal widgets, not for completion widgets.</dd></dl>
 <dt><code>INTERACTIVE_COMMENTS</code> (<code>-k</code>) &lt;K&gt; &lt;S&gt;</dt>
 <dd> Allow comments even in interactive shells.</dd>
@@ -325,8 +299,7 @@ toplevel(){
 <dt><code>PATH_DIRS</code> (<code>-Q</code>)</dt>
 <dd> Perform a path search even on command names with slashes in them. Thus if `<code>/usr/local/bin</code>&#8216; is in the user&#8217;s path, and he or she types `<code>X11/xinit</code>&#8216;, the command `<code>/usr/local/bin/X11/xinit</code>&#8216; will be executed (assuming it exists). Commands explicitly beginning with `<code>/</code>&#8216;, `<code>./</code>&#8216; or `<code>../</code>&#8216; are not subject to the path search. This also applies to the `<code>.</code>&#8216; and <code>source</code> builtins.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that subdirectories of the current directory are always searched for executables specified in this form. This takes place before any search indicated by this option, and regardless of whether `<code>.</code>&#8216; or the current directory appear in the command search path.</dd></dl>
 <dt><code>PATH_SCRIPT</code> &lt;K&gt; &lt;S&gt;</dt>
 <dd> If this option is not set, a script passed as the first non-option argument to the shell must contain the name of the file to open. If this option is set, and the script does not specify a directory path, the script is looked for first in the current directory, then in the command path. See the section INVOCATION in <i><a href="/docs/linux/man/1-zsh/">zsh</a></i>(1).</dd>
@@ -346,8 +319,7 @@ toplevel(){
 <dd> If a line ends with a backquote, and there are an odd number of backquotes on the line, ignore the trailing backquote. This is useful on some keyboards where the return key is too small, and the backquote key lies annoyingly close to it. As an alternative the variable <code>KEYBOARD_HACK</code> lets you choose the character to be removed.</dd></dl>
 <h3>Job Control</h3>
 <dl>
-<dt>
-</dt><dd> <code>AUTO_CONTINUE</code> With this option set, stopped jobs that are removed from the job table with the <code>disown</code> builtin command are automatically sent a <code>CONT</code> signal to make them running.</dd>
+<dd> <code>AUTO_CONTINUE</code> With this option set, stopped jobs that are removed from the job table with the <code>disown</code> builtin command are automatically sent a <code>CONT</code> signal to make them running.</dd>
 <dt><code>AUTO_RESUME</code> (<code>-W</code>)</dt>
 <dd> Treat single word simple commands without redirection as candidates for resumption of an existing job.</dd>
 <dt><code>BG_NICE</code> (<code>-6</code>) &lt;C&gt; &lt;Z&gt;</dt>
@@ -355,14 +327,12 @@ toplevel(){
 <dt><code>CHECK_JOBS</code> &lt;Z&gt;</dt>
 <dd> Report the status of background and suspended jobs before exiting a shell with job control; a second attempt to exit the shell will succeed. <code>NO_CHECK_JOBS</code> is best used only in combination with <code>NO_HUP</code>, else such jobs will be killed automatically.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The check is omitted if the commands run from the previous command line included a `<code>jobs</code>&#8216; command, since it is assumed the user is aware that there are background or suspended jobs. A `<code>jobs</code>&#8216; command run from one of the hook functions defined in the section SPECIAL FUNCTIONS in <i><a href="/docs/linux/man/1-zshmisc/">zshmisc</a></i>(1) is not counted for this purpose.</dd></dl>
 <dt><code>CHECK_RUNNING_JOBS</code> &lt;Z&gt;</dt>
 <dd> Check for both running and suspended jobs when <code>CHECK_JOBS</code> is enabled. When this option is disabled, zsh checks only for suspended jobs, which matches the default behavior of bash.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This option has no effect unless <code>CHECK_JOBS</code> is set.</dd></dl>
 <dt><code>HUP</code> &lt;Z&gt;</dt>
 <dd> Send the <code>HUP</code> signal to running jobs when the shell exits.</dd>
@@ -375,8 +345,7 @@ toplevel(){
 <dt><code>POSIX_JOBS</code> &lt;K&gt; &lt;S&gt;</dt>
 <dd> This option makes job control more compliant with the POSIX standard.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> When the option is not set, the <code>MONITOR</code> option is unset on entry to subshells, so that job control is no longer active. When the option is set, the <code>MONITOR</code> option and job control remain active in the subshell, but note that the subshell has no access to jobs in the parent shell. </p>
 <p> When the option is not set, jobs put in the background or foreground with <code>bg</code> or <code>fg</code> are displayed with the same information that would be reported by <code>jobs</code>. When the option is set, only the text is printed. The output from <code>jobs</code> itself is not affected by the option. </p>
 <p> When the option is not set, job information from the parent shell is saved for output within a subshell (for example, within a pipeline). When the option is set, the output of <code>jobs</code> is empty until a job is started within the subshell. </p>
@@ -384,15 +353,13 @@ toplevel(){
 </dl>
 <h3>Prompting</h3>
 <dl>
-<dt>
-</dt><dd> <code>PROMPT_BANG</code> &lt;K&gt; If set, `<code>!</code>&#8216; is treated specially in prompt expansion. See EXPANSION OF PROMPT SEQUENCES in <i><a href="/docs/linux/man/1-zshmisc/">zshmisc</a></i>(1).</dd>
+<dd> <code>PROMPT_BANG</code> &lt;K&gt; If set, `<code>!</code>&#8216; is treated specially in prompt expansion. See EXPANSION OF PROMPT SEQUENCES in <i><a href="/docs/linux/man/1-zshmisc/">zshmisc</a></i>(1).</dd>
 <dt><code>PROMPT_CR</code> (<code>+V</code>) &lt;D&gt;</dt>
 <dd> Print a carriage return just before printing a prompt in the line editor. This is on by default as multi-line editing is only possible if the editor knows where the start of the line appears.</dd>
 <dt><code>PROMPT_SP</code> &lt;D&gt;</dt>
 <dd> Attempt to preserve a partial line (i.e. a line that did not end with a newline) that would otherwise be covered up by the command prompt due to the <code>PROMPT_CR</code> option. This works by outputting some cursor-control characters, including a series of spaces, that should make the terminal wrap to the next line when a partial line is present (note that this is only successful if your terminal has automatic margins, which is typical).</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> When a partial line is preserved, by default you will see an inverse+bold character at the end of the partial line: a `<code>%</code>&#8216; for a normal user or a `<code>#</code>&#8216; for root. If set, the shell parameter <code>PROMPT_EOL_MARK</code> can be used to customize how the end of partial lines are shown. </p>
 <p> NOTE: if the <code>PROMPT_CR</code> option is not set, enabling this option will have no effect. This option is on by default.</dd></dl>
 <dt><code>PROMPT_PERCENT</code> &lt;C&gt; &lt;Z&gt;</dt>
@@ -403,16 +370,13 @@ toplevel(){
 <dd> Remove any right prompt from display when accepting a command line. This may be useful with terminals with other cut/paste methods.</dd></dl>
 <h3>Scripts and Functions</h3>
 <dl>
-<dt>
-</dt><dd> <code>ALIAS_FUNC_DEF</code> &lt;S&gt; By default, zsh does not allow the definition of functions using the `<i>name</i> <code>()</code>&#8216; syntax if <i>name</i> was expanded as an alias: this causes an error. This is usually the desired behaviour, as otherwise the combination of an alias and a function based on the same definition can easily cause problems.</dd>
+<dd> <code>ALIAS_FUNC_DEF</code> &lt;S&gt; By default, zsh does not allow the definition of functions using the `<i>name</i> <code>()</code>&#8216; syntax if <i>name</i> was expanded as an alias: this causes an error. This is usually the desired behaviour, as otherwise the combination of an alias and a function based on the same definition can easily cause problems.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> When this option is set, aliases can be used for defining functions. </p>
 <p> For example, consider the following definitions as they might occur in a startup file. </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>alias foo=bar
 foo() {
@@ -430,13 +394,11 @@ foo() {
 <dt><code>ERR_EXIT</code> (<code>-e</code>, ksh: <code>-e</code>)</dt>
 <dd> If a command has a non-zero exit status, execute the <code>ZERR</code> trap, if set, and exit. This is disabled while running initialization scripts.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The behaviour is also disabled inside <code>DEBUG</code> traps. In this case the option is handled specially: it is unset on entry to the trap. If the option <code>DEBUG_BEFORE_CMD</code> is set, as it is by default, and the option <code>ERR_EXIT</code> is found to have been set on exit, then the command for which the <code>DEBUG</code> trap is being executed is skipped. The option is restored after the trap exits. </p>
 <p> Non-zero status in a command list containing <code>&amp;&amp;</code> or <code>||</code> is ignored for commands not at the end of the list. Hence </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>false &amp;&amp; true</code>
 </pre>
@@ -446,12 +408,10 @@ foo() {
 <dt><code>ERR_RETURN</code></dt>
 <dd> If a command has a non-zero exit status, return immediately from the enclosing function. The logic is similar to that for <code>ERR_EXIT</code>, except that an implicit <code>return</code> statement is executed instead of an <code>exit</code>. This will trigger an exit at the outermost level of a non-interactive script.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Normally this option inherits the behaviour of <code>ERR_EXIT</code> that code followed by `<code>&amp;&amp;</code>&#8216; `<code>||</code>&#8216; does not trigger a return. Hence in the following: </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>summit || true</code>
 </pre>
@@ -474,8 +434,7 @@ foo() {
 <dd> If this option is set when a signal trap is set inside a function, then the previous status of the trap for that signal will be restored when the function exits. Note that this option must be set <i>prior</i> to altering the trap behaviour in a function; unlike <code>LOCAL_OPTIONS</code>, the value on exit from the function is irrelevant. However, it does not need to be set before any global trap for that to be correctly restored by a function. For example,</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 unsetopt localtraps
         trap -
@@ -496,8 +455,7 @@ unsetopt localtraps
 <dt><code>OCTAL_ZEROES</code> &lt;S&gt;</dt>
 <dd> Interpret any integer constant beginning with a 0 as octal, per IEEE Std 1003.2-1992 (ISO 9945-2:1993). This is not enabled by default as it causes problems with parsing of, for example, date and time strings with leading zeroes.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Sequences of digits indicating a numeric base such as the `<code>08</code>&#8216; component in `<code>08#77</code>&#8216; are always interpreted as decimal, regardless of leading zeroes.</dd></dl>
 <dt><code>PIPE_FAIL</code></dt>
 <dd> By default, when a pipeline exits the exit status recorded by the shell and returned by the shell variable <code>$?</code> reflects that of the rightmost element of a pipeline. If this option is set, the exit status instead reflects the status of the rightmost element of the pipeline that was non-zero, or zero if all elements exited with zero status.</dd>
@@ -511,11 +469,9 @@ unsetopt localtraps
 <dd> Print commands and their arguments as they are executed. The output is preceded by the value of <code>$PS4</code>, formatted as described in the section EXPANSION OF PROMPT SEQUENCES in <i><a href="/docs/linux/man/1-zshmisc/">zshmisc</a></i>(1).</dd></dl>
 <h3>Shell Emulation</h3>
 <dl>
-<dt>
-</dt><dd> <code>APPEND_CREATE</code> &lt;K&gt; &lt;S&gt; This option only applies when <code>NO_CLOBBER</code> (-<code>C</code>) is in effect.</dd>
+<dd> <code>APPEND_CREATE</code> &lt;K&gt; &lt;S&gt; This option only applies when <code>NO_CLOBBER</code> (-<code>C</code>) is in effect.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If this option is not set, the shell will report an error when a append redirection (<code>&gt;&gt;</code>) is used on a file that does not already exists (the traditional zsh behaviour of <code>NO_CLOBBER</code>). If the option is set, no error is reported (POSIX behaviour).</dd></dl>
 <dt><code>BASH_REMATCH</code></dt>
 <dd> When set, matches performed with the <code>=~</code> operator will set the <code>BASH_REMATCH</code> array variable, instead of the default <code>MATCH</code> and <code>match</code> variables. The first element of the <code>BASH_REMATCH</code> array will contain the entire matched text and subsequent elements will contain extracted substrings. This option makes more sense when <code>KSH_ARRAYS</code> is also set, so that the entire matched portion is stored at index 0 and the first substring is at index 1. Without this option, the <code>MATCH</code> variable contains the entire matched text and the <code>match</code> array variable contains substrings.</dd>
@@ -540,26 +496,22 @@ unsetopt localtraps
 <dt><code>KSH_TYPESET</code></dt>
 <dd> This option is now obsolete: a better appropximation to the behaviour of other shells is obtained with the reserved word interface to <code>declare</code>, <code>export</code>, <code>float</code>, <code>integer</code>, <code>local</code>, <code>readonly</code> and <code>typeset</code>. Note that the option is only applied when the reserved word interface is <i>not</i> in use.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Alters the way arguments to the <code>typeset</code> family of commands, including <code>declare</code>, <code>export</code>, <code>float</code>, <code>integer</code>, <code>local</code> and <code>readonly</code>, are processed. Without this option, zsh will perform normal word splitting after command and parameter expansion in arguments of an assignment; with it, word splitting does not take place in those cases.</dd></dl>
 <dt><code>KSH_ZERO_SUBSCRIPT</code></dt>
 <dd> Treat use of a subscript of value zero in array or string expressions as a reference to the first element, i.e. the element that usually has the subscript 1. Ignored if <code>KSH_ARRAYS</code> is also set.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If neither this option nor <code>KSH_ARRAYS</code> is set, accesses to an element of an array or string with subscript zero return an empty element or string, while attempts to set element zero of an array or string are treated as an error. However, attempts to set an otherwise valid subscript range that includes zero will succeed. For example, if <code>KSH_ZERO_SUBSCRIPT</code> is not set, </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>array[0]=(element)</code>
 </pre>
 </dd></dl>
 <p> is an error, while </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>array[0,1]=(element)</code>
 </pre>
@@ -569,15 +521,13 @@ unsetopt localtraps
 <dt><code>POSIX_ALIASES</code> &lt;K&gt; &lt;S&gt;</dt>
 <dd> When this option is set, reserved words are not candidates for alias expansion: it is still possible to declare any of them as an alias, but the alias will never be expanded. Reserved words are described in the section RESERVED WORDS in <i><a href="/docs/linux/man/1-zshmisc/">zshmisc</a></i>(1).</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Alias expansion takes place while text is being read; hence when this option is set it does not take effect until the end of any function or other piece of shell code parsed as one unit. Note this may cause differences from other shells even when the option is in effect. For example, when running a command with `<code>zsh -c</code>&#8216;, or even `<code>zsh -o posixaliases -c</code>&#8216;, the entire command argument is parsed as one unit, so aliases defined within the argument are not available even in later lines. If in doubt, avoid use of aliases in non-interactive code.</dd></dl>
 <dt><code>POSIX_ARGZERO</code></dt>
 <dd> This option may be used to temporarily disable <code>FUNCTION_ARGZERO</code> and thereby restore the value of <code>$0</code> to the name used to invoke the shell (or as set by the <code>-c</code> command line option). For compatibility with previous versions of the shell, emulations use <code>NO_FUNCTION_ARGZERO</code> instead of <code>POSIX_ARGZERO</code>, which may result in unexpected scoping of <code>$0</code> if the emulation mode is changed inside a function or script. To avoid this, explicitly enable <code>POSIX_ARGZERO</code> in the <code>emulate</code> command:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>emulate sh -o POSIX_ARGZERO</code>
 </pre>
@@ -586,8 +536,7 @@ unsetopt localtraps
 <dt><code>POSIX_BUILTINS</code> &lt;K&gt; &lt;S&gt;</dt>
 <dd> When this option is set the <code>command</code> builtin can be used to execute shell builtin commands. Parameter assignments specified before shell functions and special builtins are kept after the command completes unless the special builtin is prefixed with the <code>command</code> builtin. Special builtins are <code>.</code>, <code>:</code>, <code>break</code>, <code>continue</code>, <code>declare</code>, <code>eval</code>, <code>exit</code>, <code>export</code>, <code>integer</code>, <code>local</code>, <code>readonly</code>, <code>return</code>, <code>set</code>, <code>shift</code>, <code>source</code>, <code>times</code>, <code>trap</code> and <code>unset</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> In addition, various error conditions associated with the above builtins or <code>exec</code> cause a non-interactive shell to exit and an interactive shell to return to its top-level processing. </p>
 <p> Furthermore, functions and shell builtins are not executed after an <code>exec</code> prefix; the command to be executed must be an external command found in the path. </p>
 <p> Furthermore, the <code>getopts</code> builtin behaves in a POSIX-compatible fashion in that the associated variable <code>OPTIND</code> is not made local to functions. </p>
@@ -595,8 +544,7 @@ unsetopt localtraps
 <dt><code>POSIX_IDENTIFIERS</code> &lt;K&gt; &lt;S&gt;</dt>
 <dd> When this option is set, only the ASCII characters <code>a</code> to <code>z</code>, <code>A</code> to <code>Z</code>, <code>0</code> to <code>9</code> and <code>_</code> may be used in identifiers (names of shell parameters and modules).</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> In addition, setting this option limits the effect of parameter substitution with no braces, so that the expression <code>$#</code> is treated as the parameter <code>$#</code> even if followed by a valid parameter name. When it is unset, zsh allows expressions of the form <code>$#</code><i>name</i> to refer to the length of <code>$</code><i>name</i>, even for special variables, for example in expressions such as <code>$#-</code> and <code>$#*</code>. </p>
 <p> Another difference is that with the option set assignment to an unset variable in arithmetic context causes the variable to be created as a scalar rather than a numeric type. So after `<code>unset t; (( t = 3 ))</code>&#8216;. without <code>POSIX_IDENTIFIERS</code> set <code>t</code> has integer type, while with it set it has scalar type. </p>
 <p> When the option is unset and multibyte character support is enabled (i.e. it is compiled in and the option <code>MULTIBYTE</code> is set), then additionally any alphanumeric characters in the local character set may be used in identifiers. Note that scripts and functions written with this feature are not portable, and also that both options must be set before the script or function is parsed; setting them during execution is not sufficient as the syntax <i>variable</i><code>=</code><i>value</i> has already been parsed as a command rather than an assignment. </p>
@@ -604,8 +552,7 @@ unsetopt localtraps
 <dt><code>POSIX_STRINGS</code> &lt;K&gt; &lt;S&gt;</dt>
 <dd> This option affects processing of quoted strings. Currently it only affects the behaviour of null characters, i.e. character 0 in the portable character set corresponding to US ASCII.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> When this option is not set, null characters embedded within strings of the form <code>$&#8217;</code><i>&#8230;</i><code>&#8216;</code> are treated as ordinary characters. The entire string is maintained within the shell and output to files where necessary, although owing to restrictions of the library interface the string is truncated at the null character in file names, environment variables, or in arguments to external programs. </p>
 <p> When this option is set, the <code>$&#8217;</code><i>&#8230;</i><code>&#8216;</code> expression is truncated at the null character. Note that remaining parts of the same string beyond the termination of the quotes are not truncated. </p>
 <p> For example, the command line argument <code>a$&#8217;b</code>\0c&#8217;d</code> is treated with the option off as the characters <code>a</code>, <code>b</code>, null, <code>c</code>, <code>d</code>, and with the option on as the characters <code>a</code>, <code>b</code>, <code>d</code>. </dl>
@@ -639,7 +586,7 @@ unsetopt localtraps
 <dd> <p> Turn on privileged mode. Typically this is used when script is to be run with elevated privileges. This should be done as follows directly with the <code>-p</code> option to zsh so that it takes effect during startup. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>
  #!/bin/zsh -p 

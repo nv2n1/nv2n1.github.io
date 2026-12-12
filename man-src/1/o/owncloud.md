@@ -17,20 +17,20 @@ description: "owncloud – File synchronisation desktop utility."
 <h2>OPTIONS</h2>
 <p> You have the option of starting your ownCloud desktop client with the <code>owncloud</code> command. The following options are supported:</p>
 <dl>
-<dt><code>owncloud -h</code> or <code>owncloud &#8211;help</code></dt>
+<dt><code>owncloud -h</code> or <code>owncloud --help</code></dt>
 <dd> Displays all command options. </dd>
 <p> The other options are:</p>
-<dt><code>&#8211;logwindow</code></dt>
+<dt><code>--logwindow</code></dt>
 <dd> Opens a window displaying log output.</dd>
-<dt><code>&#8211;logfile</code> <i>&lt;filename&gt;</i></dt>
+<dt><code>--logfile</code> <i>&lt;filename&gt;</i></dt>
 <dd> Write log output to the file specified. To write to stdout, specify <i>&#8211;</i> as the filename.</dd>
-<dt><code>&#8211;logdir</code> <i>&lt;name&gt;</i></dt>
+<dt><code>--logdir</code> <i>&lt;name&gt;</i></dt>
 <dd> Writes each synchronization log output in a new file in the specified directory.</dd>
-<dt><code>&#8211;logexpire</code> <i>&lt;hours&gt;</i></dt>
-<dd> Removes logs older than the value specified (in hours). This command is used with <code>&#8211;logdir</code>.</dd>
-<dt><code>&#8211;logflush</code></dt>
+<dt><code>--logexpire</code> <i>&lt;hours&gt;</i></dt>
+<dd> Removes logs older than the value specified (in hours). This command is used with <code>--logdir</code>.</dd>
+<dt><code>--logflush</code></dt>
 <dd> Clears (flushes) the log file after each write action.</dd>
-<dt><code>&#8211;confdir</code> <i>&lt;dirname&gt;</i></dt>
+<dt><code>--confdir</code> <i>&lt;dirname&gt;</i></dt>
 <dd> Uses the specified configuration directory.</dd></dl>
 <h2>CONFIG FILE</h2>
 <p> The ownCloud Client reads a configuration file. You can locate this configuration file as follows:</p>

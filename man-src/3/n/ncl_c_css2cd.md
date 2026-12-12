@@ -4,6 +4,7 @@ name: "ncl_c_css2cd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_css2cd/"
+description: "c_css2cd - convert from lat/lon coordinates to Cartesian coordinates."
 ---
 
 c_css2cd - convert from lat/lon coordinates to Cartesian coordinates.

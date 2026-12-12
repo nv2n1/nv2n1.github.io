@@ -65,23 +65,19 @@ description: "mdoc – Mono documentation management tool"
 <h2>MDOC COMMANDS</h2>
 <p> <code>mdoc assemble</code></p>
 <dl>
-<dt>
-</dt><dd> Compiles documentation for use within the <code>monodoc</code>(1) browser. </dd>
+<dd> Compiles documentation for use within the <code>monodoc</code>(1) browser. </dd>
 <p> See the <code><a href="/docs/linux/man/1-mdoc-assemble/">mdoc-assemble</a></code>(1) man page for details.</dl>
 <p> <code>mdoc export-html</code></p>
 <dl>
-<dt>
-</dt><dd> Exports documentation into a directory structure of HTML files. </dd>
+<dd> Exports documentation into a directory structure of HTML files. </dd>
 <p> See the <code><a href="/docs/linux/man/1-mdoc-export-html/">mdoc-export-html</a></code>(1) man page for details.</dl>
 <p> <code>mdoc export-msxdoc</code></p>
 <dl>
-<dt>
-</dt><dd> Exports documentation into the single-file <i>Microsoft XML Documentation</i> format. </dd>
+<dd> Exports documentation into the single-file <i>Microsoft XML Documentation</i> format. </dd>
 <p> See the <code><a href="/docs/linux/man/1-mdoc-export-msxdoc/">mdoc-export-msxdoc</a></code>(1) man page for details.</dl>
 <p> <code>mdoc help</code></p>
 <dl>
-<dt>
-</dt><dd> View internal help for a given command. </dd>
+<dd> View internal help for a given command. </dd>
 <pre>
     mdoc help assemble
 </pre>
@@ -96,19 +92,17 @@ description: "mdoc – Mono documentation management tool"
 </dl>
 <p> <code>mdoc update</code></p>
 <dl>
-<dt>
-</dt><dd> Updates documentation, adding and removing members based upon a reference assembly. </dd>
+<dd> Updates documentation, adding and removing members based upon a reference assembly. </dd>
 <p> See the <code><a href="/docs/linux/man/1-mdoc-update/">mdoc-update</a></code>(1) man page for details.</dl>
 <p> <code>mdoc validate</code></p>
 <dl>
-<dt>
-</dt><dd> Validates the documentation against the Mono documentation schema. </dd>
+<dd> Validates the documentation against the Mono documentation schema. </dd>
 <p> See the <code><a href="/docs/linux/man/1-mdoc-validate/">mdoc-validate</a></code>(1) man page for details.</dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/5-mdoc/">mdoc</a>(5), <a href="/docs/linux/man/1-mdoc-assemble/">mdoc-assemble</a>(1), <a href="/docs/linux/man/1-mdoc-export-html/">mdoc-export-html</a>(1), <a href="/docs/linux/man/1-mdoc-update/">mdoc-update</a>(1), <a href="/docs/linux/man/1-mdoc-validate/">mdoc-validate</a>(1)</p>
 <h2>MAILING LISTS</h2>
 <dl>
 <dt>Visit <a rel="nofollow" href="http://lists.ximian.com/mailman/listinfo/mono-docs-list">http://lists.ximian.com/mailman/listinfo/mono-docs-list</a> for details.</dt>
-<dd></dd></dl>
+</dl>
 <h2>WEB SITE</h2>
 <p> Visit <a rel="nofollow" href="http://www.mono-project.com/docs/tools+libraries/tools/mdoc/">http://www.mono-project.com/docs/tools+libraries/tools/mdoc/</a> for details </p>

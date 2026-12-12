@@ -5,6 +5,7 @@ name: "websockify"
 section: "1"
 letter: "w"
 url: "/docs/linux/man/1-websockify/"
+description: "websockify - WebSockets to TCP socket bridge"
 ---
 
 websockify - WebSockets to TCP socket bridge
@@ -14,26 +15,26 @@ websockify - WebSockets to TCP socket bridge
  
 
  
-&nbsp;<wbr>websockify&nbsp;<wbr>[options]&nbsp;<wbr>[source_addr:]source_port target_addr:target_port 
-&nbsp;<wbr>websockify&nbsp;<wbr>[options]&nbsp;<wbr>[source_addr:]source_port -- WRAP_COMMAND_LINE 
+&nbsp;websockify&nbsp;[options]&nbsp;[source_addr:]source_port target_addr:target_port 
+&nbsp;websockify&nbsp;[options]&nbsp;[source_addr:]source_port -- WRAP_COMMAND_LINE 
 
 <h2>OPTIONS</h2>
 
  
 
  
-&nbsp;<wbr>-h, --help&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>show this help message and exit 
-&nbsp;<wbr>-v, --verbose&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>verbose messages and per frame traffic 
-&nbsp;<wbr>--record=FILE&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>record sessions to FILE.[session_number] 
-&nbsp;<wbr>-D, --daemon&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>become a daemon&nbsp;<wbr>(background process) 
-&nbsp;<wbr>--run-once&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>handle a single WebSocket connection and exit 
-&nbsp;<wbr>--timeout=TIMEOUT&nbsp;<wbr>&nbsp;<wbr>after TIMEOUT seconds exit when not connected 
-&nbsp;<wbr>--cert=CERT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SSL certificate file 
-&nbsp;<wbr>--key=KEY&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SSL key file&nbsp;<wbr>(if separate from cert) 
-&nbsp;<wbr>--ssl-only&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>disallow non-encrypted connections 
-&nbsp;<wbr>--web=DIR&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>run webserver on same port. Serve files from DIR. 
-&nbsp;<wbr>--wrap-mode=MODE&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>action to take when the wrapped program exits or 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>daemonizes: exit&nbsp;<wbr>(default), ignore, respawn 
+&nbsp;-h, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show this help message and exit 
+&nbsp;-v, --verbose&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;verbose messages and per frame traffic 
+&nbsp;--record=FILE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;record sessions to FILE.[session_number] 
+&nbsp;-D, --daemon&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;become a daemon&nbsp;(background process) 
+&nbsp;--run-once&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;handle a single WebSocket connection and exit 
+&nbsp;--timeout=TIMEOUT&nbsp;&nbsp;after TIMEOUT seconds exit when not connected 
+&nbsp;--cert=CERT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SSL certificate file 
+&nbsp;--key=KEY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SSL key file&nbsp;(if separate from cert) 
+&nbsp;--ssl-only&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;disallow non-encrypted connections 
+&nbsp;--web=DIR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;run webserver on same port. Serve files from DIR. 
+&nbsp;--wrap-mode=MODE&nbsp;&nbsp;&nbsp;action to take when the wrapped program exits or 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;daemonizes: exit&nbsp;(default), ignore, respawn 
 
 <h2>DESCRIPTION</h2>
 

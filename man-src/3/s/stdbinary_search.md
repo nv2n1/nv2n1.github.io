@@ -4,6 +4,7 @@ name: "stdbinary_search"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbinary_search/"
+description: "std::binary_search - std::binary_search"
 ---
 
 std::binary_search - std::binary_search
@@ -37,13 +38,13 @@ The first version uses operator&lt; to compare the elements, the second version 
 
 first, last - the range of elements to examine 
 value - value to compare the elements to 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;binary predicate which returns true if the first argument is less than (i.e. is ordered before) the second. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;The signature of the predicate function should be equivalent to the following: 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool pred(const Type1 &amp;a, const Type2 &amp;b); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;binary predicate which returns true if the first argument is less than (i.e. is ordered before) the second. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The signature of the predicate function should be equivalent to the following: 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bool pred(const Type1 &amp;a, const Type2 &amp;b); 
 comp - While the signature does not need to have const &amp;, the function must not modify the objects passed to it and must be able to accept all values of type (possibly const) Type1 and Type2 regardless of value_category (thus, Type1 &amp; is not allowed 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;, nor is Type1 unless for Type1 a move is equivalent to a copy 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(since C++11)</i>). 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;The types Type1 and Type2 must be such that an object of type T can be implicitly converted to both Type1 and Type2, and an object of type ForwardIt can be dereferenced and then implicitly converted to both Type1 and Type2.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;, nor is Type1 unless for Type1 a move is equivalent to a copy 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(since C++11)</i>). 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The types Type1 and Type2 must be such that an object of type T can be implicitly converted to both Type1 and Type2, and an object of type ForwardIt can be dereferenced and then implicitly converted to both Type1 and Type2.
 
 <h2>Type requirements</h2>
 
@@ -65,21 +66,21 @@ The number of comparisons performed is logarithmic in the distance between first
 
 <h2>First version</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;class ForwardIt, class T&gt; 
-&nbsp;<wbr>&nbsp;bool binary_search(ForwardIt first, ForwardIt last, const T&amp; value) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;first = std::lower_bound(first, last, value); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return (!(first == last) &amp;&amp; !(value &lt; *first)); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt;class ForwardIt, class T&gt; 
+&nbsp;&nbsp;bool binary_search(ForwardIt first, ForwardIt last, const T&amp; value) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;first = std::lower_bound(first, last, value); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return (!(first == last) &amp;&amp; !(value &lt; *first)); 
+&nbsp;&nbsp;}
 
 <h2>Second version</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;class ForwardIt, class T, class Compare&gt; 
-&nbsp;<wbr>&nbsp;bool binary_search(ForwardIt first, ForwardIt last, const T&amp; value, Compare comp) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;first = std::lower_bound(first, last, value, comp); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return (!(first == last) &amp;&amp; !(comp(value, *first))); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt;class ForwardIt, class T, class Compare&gt; 
+&nbsp;&nbsp;bool binary_search(ForwardIt first, ForwardIt last, const T&amp; value, Compare comp) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;first = std::lower_bound(first, last, value, comp); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return (!(first == last) &amp;&amp; !(comp(value, *first))); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -103,12 +104,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Searching for 1 
-&nbsp;<wbr>&nbsp;Found 1 
-&nbsp;<wbr>&nbsp;Searching for 2 
-&nbsp;<wbr>&nbsp;no dice! 
-&nbsp;<wbr>&nbsp;Searching for 3 
-&nbsp;<wbr>&nbsp;Found 3 
+&nbsp;&nbsp;Searching for 1 
+&nbsp;&nbsp;Found 1 
+&nbsp;&nbsp;Searching for 2 
+&nbsp;&nbsp;no dice! 
+&nbsp;&nbsp;Searching for 3 
+&nbsp;&nbsp;Found 3 
 
  
 
@@ -124,5 +125,5 @@ LWG_270 C++98 Compare was required to be a strict weak ordering only a partition
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns range of elements matching a specific key 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns range of elements matching a specific key 
 equal_range <i>(function template)</i> 

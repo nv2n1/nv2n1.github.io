@@ -18,8 +18,7 @@ description: "ssyequb.f –"
 <p> <code>SSYEQUB</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SSYEQUB computes row and column scalings intended to equilibrate a
  symmetric matrix A and reduce its condition number
@@ -30,11 +29,10 @@ description: "ssyequb.f –"
  smallest possible condition number over all possible diagonal
  scalings.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>UPLO</i> </dd>
+<dd> <i>UPLO</i> </dd>
 <pre>
           UPLO is CHARACTER*1
           Specifies whether the details of the factorization are stored
@@ -89,25 +87,22 @@ description: "ssyequb.f –"
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value
           &gt; 0:  if INFO = i, the i-th diagonal element is nonpositive.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>References: </code></p>
 <dl>
-<dt>
-</dt><dd> Livne, O.E. and Golub, G.H., &#8216;Scaling by Binormalization&#8217;, </dd>
-<p>&nbsp;<wbr>Numerical Algorithms, vol. 35, no. 1, pp. 97-120, January 2004.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>DOI 10.1023/B:NUMA.0000016606.32820.69&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Tech report version:&nbsp;<wbr><a rel="nofollow" href="http://ruready.utah.edu/archive/papers/bin.pdf">http://ruready.utah.edu/archive/papers/bin.pdf</a>&nbsp;<wbr></dl>
+<dd> Livne, O.E. and Golub, G.H., &#8216;Scaling by Binormalization&#8217;, </dd>
+<p>&nbsp;Numerical Algorithms, vol. 35, no. 1, pp. 97-120, January 2004.&nbsp; </p>
+<p>&nbsp;DOI 10.1023/B:NUMA.0000016606.32820.69&nbsp; </p>
+<p>&nbsp;Tech report version:&nbsp;<a rel="nofollow" href="http://ruready.utah.edu/archive/papers/bin.pdf">http://ruready.utah.edu/archive/papers/bin.pdf</a>&nbsp;</dl>
 <p> Definition at line 136 of file ssyequb.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

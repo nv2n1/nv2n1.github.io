@@ -4,6 +4,7 @@ name: "sock_poll_wait"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sock_poll_wait/"
+description: "sock_poll_wait - place memory barrier behind the poll_wait call."
 ---
 
 sock_poll_wait - place memory barrier behind the poll_wait call.
@@ -15,7 +16,7 @@ sock_poll_wait - place memory barrier behind the poll_wait call.
 <h2>Arguments</h2>
 
 <i>filp</i>
-<dl><dd></dd><dd>file</dd></dl>
+<dl><dd>file</dd></dl>
  
 
  <i>wait_address</i>

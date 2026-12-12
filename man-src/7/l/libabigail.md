@@ -37,109 +37,109 @@ description: "libabigail – Library to analyze and compare ELF ABIs"
 <h3>Options</h3>
 <dl>
 <dt>&bull;</dt>
-<dd><code>&#8211;help | -h</code> </dd>
+<dd><code>--help | -h</code> </dd>
 <p> Display a short help about the command and exit.</p>
 <dt>&bull;</dt>
 <dd><i>&#8211;version | -v</i> </dd>
 <p> Display the version of the program and exit.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;debug-info-dir1 | &#8211;d1</code> &lt;<i>di-path1</i>&gt; </dd>
+<dd><code>--debug-info-dir1 | --d1</code> &lt;<i>di-path1</i>&gt; </dd>
 <p> For cases where the debug information for <i>first-shared-library</i> is split out into a separate file, tells <code>abidiff</code> where to find that separate debug information file. </p>
 <p> Note that <i>di-path</i> must point to the root directory under which the debug information is arranged in a tree-like manner. Under Red Hat based systems, that directory is usually <code>&lt;root&gt;/usr/lib/debug</code>. </p>
 <p> Note also that this option is not mandatory for split debug information installed by your system&#8217;s package manager because then <code>abidiff</code> knows where to find it.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;debug-info-dir2 | &#8211;d2</code> &lt;<i>di-path2</i>&gt; </dd>
-<p> Like <code>&#8211;debug-info-dir1</code>, this options tells <code>abidiff</code> where to find the split debug information for the <i>second-shared-library</i> file.</p>
+<dd><code>--debug-info-dir2 | --d2</code> &lt;<i>di-path2</i>&gt; </dd>
+<p> Like <code>--debug-info-dir1</code>, this options tells <code>abidiff</code> where to find the split debug information for the <i>second-shared-library</i> file.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;headers-dir1 | &#8211;hd1</code> &lt;headers-directory-path-1&gt; </dd>
+<dd><code>--headers-dir1 | --hd1</code> &lt;headers-directory-path-1&gt; </dd>
 <p> Specifies where to find the public headers of the first shared library that the tool has to consider. The tool will thus filter out ABI changes on types that are not defined in public headers.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;headers-dir2 | &#8211;hd2</code> &lt;headers-directory-path-1&gt; </dd>
+<dd><code>--headers-dir2 | --hd2</code> &lt;headers-directory-path-1&gt; </dd>
 <p> Specifies where to find the public headers of the second shared library that the tool has to consider. The tool will thus filter out ABI changes on types that are not defined in public headers.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;dont-drop-private-types</code> </dd>
-<p> This option is to be used with the <code>&#8211;headers-dir1</code> and <code>&#8211;headers-dir2</code> options. Without this option, types that are <i>NOT</i> defined in the headers are entirely dropped from the internal representation build by Libabigail to represent the ABI. They thus don&#8217;t have to be filtered out from the final ABI change report because they are not even present in Libabigail&#8217;s representation. </p>
+<dd><code>--dont-drop-private-types</code> </dd>
+<p> This option is to be used with the <code>--headers-dir1</code> and <code>--headers-dir2</code> options. Without this option, types that are <i>NOT</i> defined in the headers are entirely dropped from the internal representation build by Libabigail to represent the ABI. They thus don&#8217;t have to be filtered out from the final ABI change report because they are not even present in Libabigail&#8217;s representation. </p>
 <p> With this option however, those private types are kept in the internal representation and later filtered out from the report. </p>
 <p> This options thus potentially makes Libabigail to potentially consume more memory. It&#8217;s meant to be mainly used for debugging purposes.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;stat</code> </dd>
+<dd><code>--stat</code> </dd>
 <p> Rather than displaying the detailed ABI differences between <i>first-shared-library</i> and <i>second-shared-library</i>, just display some summary statistics about these differences.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;symtabs</code> </dd>
+<dd><code>--symtabs</code> </dd>
 <p> Only display the symbol tables of the <i>first-shared-library</i> and <i>second-shared-library</i>.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;deleted-fns</code> </dd>
+<dd><code>--deleted-fns</code> </dd>
 <p> In the resulting report about the differences between <i>first-shared-library</i> and <i>second-shared-library</i>, only display the globally defined functions that got deleted from <i>first-shared-library</i>.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;changed-fns</code> </dd>
+<dd><code>--changed-fns</code> </dd>
 <p> In the resulting report about the differences between <i>first-shared-library</i> and <i>second-shared-library</i>, only display the changes in sub-types of the global functions defined in <i>first-shared-library</i>.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;added-fns</code> </dd>
+<dd><code>--added-fns</code> </dd>
 <p> In the resulting report about the differences between <i>first-shared-library</i> and <i>second-shared-library</i>, only display the globally defined functions that were added to <i>second-shared-library</i>.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;deleted-vars</code> </dd>
+<dd><code>--deleted-vars</code> </dd>
 <p> In the resulting report about the differences between <i>first-shared-library</i> and <i>second-shared-library</i>, only display the globally defined variables that were deleted from <i>first-shared-library</i>.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;changed-vars</code> </dd>
+<dd><code>--changed-vars</code> </dd>
 <p> In the resulting report about the differences between <i>first-shared-library</i> and <i>second-shared-library</i>, only display the changes in the sub-types of the global variables defined in <i>first-shared-library</i></p>
 <dt>&bull;</dt>
-<dd><code>&#8211;added-vars</code> </dd>
+<dd><code>--added-vars</code> </dd>
 <p> In the resulting report about the differences between <i>first-shared-library</i> and <i>second-shared-library</i>, only display the global variables that were added (defined) to <i>second-shared-library</i>.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-linkage-name</code> </dd>
+<dd><code>--no-linkage-name</code> </dd>
 <p> In the resulting report, do not display the linkage names of the added, removed, or changed functions or variables.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-show-locs</code> Do not show information about where in the <i>second shared library</i> the respective type was changed.</dd>
+<dd><code>--no-show-locs</code> Do not show information about where in the <i>second shared library</i> the respective type was changed.</dd>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-unreferenced-symbols</code> </dd>
+<dd><code>--no-unreferenced-symbols</code> </dd>
 <p> In the resulting report, do not display change information about function and variable symbols that are not referenced by any debug information. Note that for these symbols not referenced by any debug information, the change information displayed is either added or removed symbols.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-default-suppression</code> </dd>
+<dd><code>--no-default-suppression</code> </dd>
 <p> Do not load the <i>default suppression specification files</i>.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;suppressions | &#8211;suppr</code> &lt;<i>path-to-suppressions</i>&gt; </dd>
+<dd><code>--suppressions | --suppr</code> &lt;<i>path-to-suppressions</i>&gt; </dd>
 <p> Use a <i>suppression specification</i> file located at <i>path-to-suppressions</i>. Note that this option can appear multiple times on the command line. In that case, all of the provided suppression specification files are taken into account. </p>
 <p> Please note that, by default, if this option is not provided, then the <i>default suppression specification files</i> are loaded .</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;drop</code> &lt;<i>regex</i>&gt; </dd>
+<dd><code>--drop</code> &lt;<i>regex</i>&gt; </dd>
 <p> When reading the <i>first-shared-library</i> and <i>second-shared-library</i> ELF input files, drop the globally defined functions and variables which name match the regular expression <i>regex</i>. As a result, no change involving these functions or variables will be emitted in the diff report.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;drop-fn</code> &lt;<i>regex</i>&gt; </dd>
+<dd><code>--drop-fn</code> &lt;<i>regex</i>&gt; </dd>
 <p> When reading the <i>first-shared-library</i> and <i>second-shared-library</i> ELF input files, drop the globally defined functions which name match the regular expression <i>regex</i>. As a result, no change involving these functions will be emitted in the diff report.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;drop-var</code> &lt;<i>regex</i>&gt; </dd>
+<dd><code>--drop-var</code> &lt;<i>regex</i>&gt; </dd>
 <p> When reading the <i>first-shared-library</i> and <i>second-shared-library</i> ELF input files, drop the globally defined variables matching a the regular expression <i>regex</i>.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;keep</code> &lt;<i>regex</i>&gt; </dd>
+<dd><code>--keep</code> &lt;<i>regex</i>&gt; </dd>
 <p> When reading the <i>first-shared-library</i> and <i>second-shared-library</i> ELF input files, keep the globally defined functions and variables which names match the regular expression <i>regex</i>. All other functions and variables are dropped on the floor and will thus not appear in the resulting diff report.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;keep-fn</code> &lt;<i>regex</i>&gt; </dd>
+<dd><code>--keep-fn</code> &lt;<i>regex</i>&gt; </dd>
 <p> When reading the <i>first-shared-library</i> and <i>second-shared-library</i> ELF input files, keep the globally defined functions which name match the regular expression <i>regex</i>. All other functions are dropped on the floor and will thus not appear in the resulting diff report.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;keep-var</code> &lt;<i>regex</i>&gt; </dd>
+<dd><code>--keep-var</code> &lt;<i>regex</i>&gt; </dd>
 <p> When reading the <i>first-shared-library</i> and <i>second-shared-library</i> ELF input files, keep the globally defined which names match the regular expression <i>regex</i>. All other variables are dropped on the floor and will thus not appear in the resulting diff report.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;harmless</code> </dd>
+<dd><code>--harmless</code> </dd>
 <p> In the diff report, display only the <i>harmless</i> changes. By default, the harmless changes are filtered out of the diff report keep the clutter to a minimum and have a greater change to spot real ABI issues.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-harmful</code> </dd>
+<dd><code>--no-harmful</code> </dd>
 <p> In the diff report, do not display the <i>harmful</i> changes. By default, only the harmful changes are displayed in diff report.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;redundant</code> </dd>
+<dd><code>--redundant</code> </dd>
 <p> In the diff report, do display redundant changes. A redundant change is a change that has been displayed elsewhere in the report.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-redundant</code> </dd>
+<dd><code>--no-redundant</code> </dd>
 <p> In the diff report, do <i>NOT</i> display redundant changes. A redundant change is a change that has been displayed elsewhere in the report. This option is switched on by default.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-architecture</code> </dd>
+<dd><code>--no-architecture</code> </dd>
 <p> Do not take architecture in account when comparing ABIs.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;dump-diff-tree</code> After the diff report, emit a textual representation of the diff nodes tree used by the comparison engine to represent the changed functions and variables. That representation is emitted to the error output for debugging purposes. Note that this diff tree is relevant only to functions and variables that have some sub-type changes. Added or removed functions and variables do not have any diff nodes tree associated to them.</dd>
+<dd><code>--dump-diff-tree</code> After the diff report, emit a textual representation of the diff nodes tree used by the comparison engine to represent the changed functions and variables. That representation is emitted to the error output for debugging purposes. Note that this diff tree is relevant only to functions and variables that have some sub-type changes. Added or removed functions and variables do not have any diff nodes tree associated to them.</dd>
 <dt>&bull;</dt>
-<dd><code>&#8211;stats</code> </dd>
+<dd><code>--stats</code> </dd>
 <p> Emit statistics about various internal things.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;verbose</code> </dd>
+<dd><code>--verbose</code> </dd>
 <p> Emit verbose logs about the progress of miscellaneous internal things.</dl>
 <h3>Return values</h3>
 <p>The exit code of the <code>abidiff</code> command is either 0 if the ABI of the binaries being compared are equal, or non-zero if they differ or if the tool encountered an error. </p>
@@ -323,64 +323,64 @@ $</pre>
 <h3>Options</h3>
 <dl>
 <dt>&bull;</dt>
-<dd><code>&#8211;help | -h</code> </dd>
+<dd><code>--help | -h</code> </dd>
 <p> Display a short help about the command and exit.</p>
 <dt>&bull;</dt>
 <dd><i>&#8211;version | -v</i> </dd>
 <p> Display the version of the program and exit.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;debug-info-pkg1 | &#8211;d1</code> &lt;path&gt; </dd>
+<dd><code>--debug-info-pkg1 | --d1</code> &lt;path&gt; </dd>
 <p> For cases where the debug information for <i>package1</i> is split out into a separate file, tells <code>abipkgdiff</code> where to find that separate debug information package.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;debug-info-pkg2 | &#8211;d2</code> &lt;path&gt; </dd>
+<dd><code>--debug-info-pkg2 | --d2</code> &lt;path&gt; </dd>
 <p> For cases where the debug information for <i>package2</i> is split out into a separate file, tells <code>abipkgdiff</code> where to find that separate debug information package.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;devel-pkg1 | &#8211;devel1</code> &lt;path&gt; </dd>
+<dd><code>--devel-pkg1 | --devel1</code> &lt;path&gt; </dd>
 <p> Specifies where to find the <i>Development Package</i> associated with the first package to be compared. That <i>Development Package</i> at <code>path</code> should at least contain header files in which public types exposed by the libraries (of the first package to be compared) are defined. When this option is provided, the tool filters out reports about ABI changes to types that are <i>NOT</i> defined in these header files.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;devel-pkg2 | &#8211;devel2</code> &lt;path&gt; </dd>
+<dd><code>--devel-pkg2 | --devel2</code> &lt;path&gt; </dd>
 <p> Specifies where to find the <i>Development Package</i> associated with the second package to be compared. That <i>Development Package</i> at <code>path</code> should at least contains header files in which public types exposed by the libraries (of the second package to be compared) are defined. When this option is provided, the tool filters out reports about ABI changes to types that are <i>NOT</i> defined in these header files.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;dso-only</code> </dd>
+<dd><code>--dso-only</code> </dd>
 <p> Compare ELF files that are shared libraries, only. Do not compare executable files, for instance.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;redundant</code> In the diff reports, do display redundant changes. A redundant change is a change that has been displayed elsewhere in a given report.</dd>
+<dd><code>--redundant</code> In the diff reports, do display redundant changes. A redundant change is a change that has been displayed elsewhere in a given report.</dd>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-linkage-name</code> </dd>
+<dd><code>--no-linkage-name</code> </dd>
 <p> In the resulting report, do not display the linkage names of the added, removed, or changed functions or variables.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-added-syms</code> </dd>
+<dd><code>--no-added-syms</code> </dd>
 <p> Do not show the list of functions, variables, or any symbol that was added.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-added-binaries</code> </dd>
+<dd><code>--no-added-binaries</code> </dd>
 <p> Do not show the list of binaries that got added to the second package. </p>
 <p> Please note that the presence of such added binaries is not considered like an ABI change by this tool; as such, it doesn&#8217;t have any impact on the exit code of the tool. It does only have an informational value. Removed binaries are, however, considered as an ABI change.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-abignore</code> </dd>
+<dd><code>--no-abignore</code> </dd>
 <p> Do not search the <i>package2</i> for the presence of suppression files.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-parallel</code> </dd>
+<dd><code>--no-parallel</code> </dd>
 <p> By default, <code>abipkgdiff</code> will use all the processors it has available to execute concurrently. This option tells it not to extract packages or run comparisons in parallel.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-default-suppression</code> </dd>
+<dd><code>--no-default-suppression</code> </dd>
 <p> Do not load the <i>default suppression specification files</i>.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;suppressions | &#8211;suppr</code> &lt;<i>path-to-suppressions</i>&gt; </dd>
+<dd><code>--suppressions | --suppr</code> &lt;<i>path-to-suppressions</i>&gt; </dd>
 <p> Use a <i>suppression specification</i> file located at <i>path-to-suppressions</i>. Note that this option can appear multiple times on the command line. In that case, all of the suppression specification files are taken into account. </p>
 <p> Please note that, by default, if this option is not provided, then the <i>default suppression specification files</i> are loaded .</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-show-locs</code> Do not show information about where in the <i>second shared library</i> the respective type was changed.</dd>
+<dd><code>--no-show-locs</code> Do not show information about where in the <i>second shared library</i> the respective type was changed.</dd>
 <dt>&bull;</dt>
-<dd><code>&#8211;show-identical-binaries</code> Show the names of the all binaries compared, including the binaries whose ABI compare equal. By default, when this option is not provided, only binaries with ABI changes are mentionned in the output.</dd>
+<dd><code>--show-identical-binaries</code> Show the names of the all binaries compared, including the binaries whose ABI compare equal. By default, when this option is not provided, only binaries with ABI changes are mentionned in the output.</dd>
 <dt>&bull;</dt>
-<dd><code>&#8211;fail-no-dbg</code> </dd>
+<dd><code>--fail-no-dbg</code> </dd>
 <p> Make the program fail and return a non-zero exit code if couldn&#8217;t read any of the debug information that comes from the debug info packages that were given on the command line. If no debug info package were provided on the command line then this option is not active. </p>
 <p> Note that the non-zero exit code returned by the program as a result of this option is the constant <code>ABIDIFF_ERROR</code>. To know the numerical value of that constant, please refer to the <i>exit code documentation</i>.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;keep-tmp-files</code> </dd>
+<dd><code>--keep-tmp-files</code> </dd>
 <p> Do not erase the temporary directory files that are created during the execution of the tool.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;verbose</code> </dd>
+<dd><code>--verbose</code> </dd>
 <p> Emit verbose progress messages.</dl>
 <h3>Return value</h3>
 <p>The exit code of the <code>abipkgdiff</code> command is either 0 if the ABI of the binaries compared are equal, or non-zero if they differ or if the tool encountered an error. </p>
@@ -392,36 +392,36 @@ $</pre>
 <h3>Options</h3>
 <dl>
 <dt>&bull;</dt>
-<dd><code>&#8211;help</code> </dd>
+<dd><code>--help</code> </dd>
 <p> Display a short help about the command and exit.</p>
 <dt>&bull;</dt>
 <dd><i>&#8211;version | -v</i> </dd>
 <p> Display the version of the program and exit.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;list-undefined-symbols | -u</code> </dd>
+<dd><code>--list-undefined-symbols | -u</code> </dd>
 <p> Display the list of undefined symbols of the application and exit.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;show-base-names | -b</code> </dd>
+<dd><code>--show-base-names | -b</code> </dd>
 <p> In the resulting report emitted by the tool, this option makes the application and libraries be referred to by their base names only; not by a full absolute name. This can be useful for use in scripts that wants to compare names of the application and libraries independently of what their directory names are.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;app-debug-info-dir | &#8211;appd</code> &lt;path-to-app-debug-info-directory&gt; </dd>
+<dd><code>--app-debug-info-dir | --appd</code> &lt;path-to-app-debug-info-directory&gt; </dd>
 <p> Set the path to the directory under which the debug information of the application is supposed to be laid out. This is useful for application binaries for which the debug info is in a separate set of files.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;lib-debug-info-dir1 | &#8211;libd1</code> &lt;path-to-lib1-debug-info&gt; </dd>
+<dd><code>--lib-debug-info-dir1 | --libd1</code> &lt;path-to-lib1-debug-info&gt; </dd>
 <p> Set the path to the directory under which the debug information of the first version of the shared library is supposed to be laid out. This is useful for shared library binaries for which the debug info is in a separate set of files.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;lib-debug-info-dir2 | &#8211;libd2</code> &lt;path-to-lib1-debug-info&gt; </dd>
+<dd><code>--lib-debug-info-dir2 | --libd2</code> &lt;path-to-lib1-debug-info&gt; </dd>
 <p> Set the path to the directory under which the debug information of the second version of the shared library is supposed to be laid out. This is useful for shared library binaries for which the debug info is in a separate set of files.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;suppressions | &#8211;suppr</code> &lt;<i>path-to-suppressions</i>&gt; </dd>
+<dd><code>--suppressions | --suppr</code> &lt;<i>path-to-suppressions</i>&gt; </dd>
 <p> Use a <i>suppression specification</i> file located at <i>path-to-suppressions</i>. Note that this option can appear multiple times on the command line; all the suppression specification files are then taken into account.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-show-locs</code> Do not show information about where in the <i>second shared library</i> the respective type was changed.</dd>
+<dd><code>--no-show-locs</code> Do not show information about where in the <i>second shared library</i> the respective type was changed.</dd>
 <dt>&bull;</dt>
-<dd><code>&#8211;weak-mode</code> </dd>
+<dd><code>--weak-mode</code> </dd>
 <p> This triggers the weak mode of <code>abicompat</code>. In this mode, only one version of the library is required. That is, abicompat is invoked like this: </p>
 <pre>abicompat --weak-mode &lt;the-application&gt; &lt;the-library&gt;</pre>
-<p>Note that the <code>&#8211;weak-mode</code> option can even be omitted if only one version of the library is given, along with the application; in that case, <code>abicompat</code> automatically switches to operate in weak mode: </p>
+<p>Note that the <code>--weak-mode</code> option can even be omitted if only one version of the library is given, along with the application; in that case, <code>abicompat</code> automatically switches to operate in weak mode: </p>
 <pre>abicompat &lt;the-application&gt; &lt;the-library&gt;</pre>
 <p>In this weak mode, the types of functions and variables exported by the library and consumed by the application (as in, the symbols of the these functions and variables are undefined in the application and are defined and exported by the library) are compared to the version of these types as expected by the application. And if these two versions of types are different, <code>abicompat</code> tells the user what the differences are. </p>
 <p> In other words, in this mode, <code>abicompat</code> checks that the types of the functions and variables exported by the library mean the same thing as what the application expects, as far as the ABI is concerned. </p>
@@ -587,47 +587,47 @@ $</pre>
 <h3>Options</h3>
 <dl>
 <dt>&bull;</dt>
-<dd><code>&#8211;help | -h</code> </dd>
+<dd><code>--help | -h</code> </dd>
 <p> Display a short help about the command and exit.</p>
 <dt>&bull;</dt>
 <dd><i>&#8211;version | -v</i> </dd>
 <p> Display the version of the program and exit.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;debug-info-dir | -d</code> &lt;<i>dir-path</i>&gt; </dd>
+<dd><code>--debug-info-dir | -d</code> &lt;<i>dir-path</i>&gt; </dd>
 <p> In cases where the debug info for <i>path-to-elf-file</i> is in a separate file that is located in a non-standard place, this tells <code>abidw</code> where to look for that debug info file. </p>
 <p> Note that <i>dir-path</i> must point to the root directory under which the debug information is arranged in a tree-like manner. Under Red Hat based systems, that directory is usually <code>&lt;root&gt;/usr/lib/debug</code>. </p>
 <p> Note that this option is not mandatory for split debug information installed by your system&#8217;s package manager because then <code>abidw</code> knows where to find it.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;out-file</code> &lt;<i>file-path</i>&gt; </dd>
+<dd><code>--out-file</code> &lt;<i>file-path</i>&gt; </dd>
 <p> This option instructs <code>abidw</code> to emit the XML representation of <i>path-to-elf-file</i> into the file <i>file-path</i>, rather than emitting it to its standard output.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;noout</code> </dd>
+<dd><code>--noout</code> </dd>
 <p> This option instructs <code>abidw</code> to not emit the XML representation of the ABI. So it only reads the ELF and debug information, builds the internal representation of the ABI and exits. This option is usually useful for debugging purposes.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;suppressions | suppr</code> &lt;<i>path-to-suppression-specifications-file</i>&gt; </dd>
+<dd><code>--suppressions | suppr</code> &lt;<i>path-to-suppression-specifications-file</i>&gt; </dd>
 <p> Use a <i>suppression specification</i> file located at <i>path-to-suppression-specifications-file</i>. Note that this option can appear multiple times on the command line. In that case, all of the provided suppression specification files are taken into account. ABI artifacts matched by the suppression specifications are suppressed from the output of this tool.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;headers-dir | &#8211;hd</code> &lt;headers-directory-path-1&gt; </dd>
+<dd><code>--headers-dir | --hd</code> &lt;headers-directory-path-1&gt; </dd>
 <p> Specifies where to find the public headers of the first shared library that the tool has to consider. The tool will thus filter out types that are not defined in public headers.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;check-alternate-debug-info</code> &lt;<i>elf-path</i>&gt; </dd>
+<dd><code>--check-alternate-debug-info</code> &lt;<i>elf-path</i>&gt; </dd>
 <p> If the debug info for the file <i>elf-path</i> contains a reference to an <i>alternate debug info</i> file, <code>abidw</code> checks that it can find that alternate debug info file. In that case, it emits a meaningful success message mentioning the full path to the alternate debug info file found. Otherwise, it emits an error code.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-show-locs</code> Do not show information about where in the <i>second shared library</i> the respective type was changed.</dd>
+<dd><code>--no-show-locs</code> Do not show information about where in the <i>second shared library</i> the respective type was changed.</dd>
 <dt>&bull;</dt>
-<dd><code>&#8211;check-alternate-debug-info-base-name</code> &lt;<i>elf-path</i>&gt; </dd>
-<p> Like <code>&#8211;check-alternate-debug-info</code>, but in the success message, only mention the base name of the debug info file; not its full path.</p>
+<dd><code>--check-alternate-debug-info-base-name</code> &lt;<i>elf-path</i>&gt; </dd>
+<p> Like <code>--check-alternate-debug-info</code>, but in the success message, only mention the base name of the debug info file; not its full path.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;load-all-types</code> </dd>
+<dd><code>--load-all-types</code> </dd>
 <p> By default, <code>libabigail</code> (and thus <code>abidw</code>) only loads types that are reachable from functions and variables declarations that are publicly defined and exported by the binary. So only those types are present in the output of <code>abidw</code>. This option however makes <code>abidw</code> load <i>all</i> the types defined in the binaries, even those that are not reachable from public declarations.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;abidiff</code> Load the ABI of the ELF binary given in argument, save it in libabigail&#8217;s XML format in a temporary file; read the ABI from the temporary XML file and compare the ABI that has been read back against the ABI of the ELF binary given in argument. The ABIs should compare equal. If they don&#8217;t, the program emits a diagnostic and exits with a non-zero code. </dd>
+<dd><code>--abidiff</code> Load the ABI of the ELF binary given in argument, save it in libabigail&#8217;s XML format in a temporary file; read the ABI from the temporary XML file and compare the ABI that has been read back against the ABI of the ELF binary given in argument. The ABIs should compare equal. If they don&#8217;t, the program emits a diagnostic and exits with a non-zero code. </dd>
 <p> This is a debugging and sanity check option.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;stats</code> </dd>
+<dd><code>--stats</code> </dd>
 <p> Emit statistics about various internal things.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;verbose</code> </dd>
+<dd><code>--verbose</code> </dd>
 <p> Emit verbose logs about the progress of miscellaneous internal things.</dl>
 <h3>Notes</h3>
 <h3>Alternate debug info files</h3>
@@ -641,33 +641,33 @@ $</pre>
 <h3>Options</h3>
 <dl>
 <dt>&bull;</dt>
-<dd><code>&#8211;help</code> </dd>
+<dd><code>--help</code> </dd>
 <p> Display a short help message and exits.</p>
 <dt>&bull;</dt>
 <dd><i>&#8211;version | -v</i> </dd>
 <p> Display the version of the program and exit.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;debug-info-dir</code> &lt;<i>path</i>&gt; </dd>
+<dd><code>--debug-info-dir</code> &lt;<i>path</i>&gt; </dd>
 <p> When reading an <i>ELF</i> input file which debug information is split out into a separate file, this options tells <code>abilint</code> where to find that separate debug information file. </p>
 <p> Note that <i>path</i> must point to the root directory under which the debug information is arranged in a tree-like manner. Under Red Hat based systems, that directory is usually <code>&lt;root&gt;/usr/lib/debug</code>. </p>
 <p> Note also that this option is not mandatory for split debug information installed by your system&#8217;s package manager because then <code>abidiff</code> knows where to find it.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;diff</code> </dd>
+<dd><code>--diff</code> </dd>
 <p> For XML inputs, perform a text diff between the input and the memory model saved back to disk. This can help to spot issues in the handling of the XML format by the underlying Libabigail library.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;noout</code> </dd>
+<dd><code>--noout</code> </dd>
 <p> Do not display anything on standard output. The return code of the command is the only way to know if the command succeeded.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;suppressions | suppr</code> &lt;<i>path-to-suppression-specifications-file</i>&gt; </dd>
+<dd><code>--suppressions | suppr</code> &lt;<i>path-to-suppression-specifications-file</i>&gt; </dd>
 <p> Use a <i>suppression specification</i> file located at <i>path-to-suppression-specifications-file</i>. Note that this option can appear multiple times on the command line. In that case, all of the provided suppression specification files are taken into account. ABI artifacts matched by the suppression specifications are suppressed from the output of this tool.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;headers-dir | &#8211;hd</code> &lt;headers-directory-path-1&gt; </dd>
+<dd><code>--headers-dir | --hd</code> &lt;headers-directory-path-1&gt; </dd>
 <p> Specifies where to find the public headers of the first shared library that the tool has to consider. The tool will thus filter out types that are not defined in public headers.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;stdin | &#8212;</code> </dd>
+<dd><code>--stdin | &#8212;</code> </dd>
 <p> Read the input content from standard input.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;tu</code> </dd>
+<dd><code>--tu</code> </dd>
 <p> Expect the input XML to represent a single translation unit.</dl>
 <h3>fedabipkgdiff</h3>
 <p><code>fedabipkgdiff</code> compares the ABI of shared libraries in <i>Fedora</i> packages. It&#8217;s a convenient way to do so without having to manually download packages from the <i>Fedora Build System</i>. </p>
@@ -687,45 +687,45 @@ $</pre>
 <h3>Options</h3>
 <dl>
 <dt>&bull;</dt>
-<dd><code>&#8211;help | -h</code> </dd>
+<dd><code>--help | -h</code> </dd>
 <p> Display a short help about the command and exit.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;dry-run</code> </dd>
+<dd><code>--dry-run</code> </dd>
 <p> Don&#8217;t actually perform the ABI comparison. Details about what is going to be done are emitted on standard output.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;debug</code> </dd>
+<dd><code>--debug</code> </dd>
 <p> Emit debugging messages about the execution of the program. Details about each method invocation, including input parameters and returned values, are emitted.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;traceback</code> </dd>
+<dd><code>--traceback</code> </dd>
 <p> Show traceback when an exception raised. This is useful for developers of the tool itself to know more exceptional errors.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;server</code> &lt;URL&gt; </dd>
+<dd><code>--server</code> &lt;URL&gt; </dd>
 <p> Specifies the URL of the <i>Koji</i> XMLRPC service the tool talks to. The default value of this option is <i><a rel="nofollow" href="http://koji.fedoraproject.org/kojihub">http://koji.fedoraproject.org/kojihub</a></i>.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;topdir</code> &lt;URL&gt; </dd>
+<dd><code>--topdir</code> &lt;URL&gt; </dd>
 <p> Specifies the URL of the package store the tool downloads RPMs from. The default value of this option is <i><a rel="nofollow" href="https://kojipkgs.fedoraproject.org">https://kojipkgs.fedoraproject.org</a></i>.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;from</code> &lt;distro&gt; </dd>
+<dd><code>--from</code> &lt;distro&gt; </dd>
 <p> Specifies the name of the baseline <i>Fedora</i> distribution in which to find the first <i>build</i> that is used for comparison. The <code>distro</code> value can be any valid value of the RPM macro <code>%{?dist}</code> for <i>Fedora</i>, for example, <code>fc4</code>, <code>fc23</code>, <code>fc25</code>.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;to</code> &lt;distro&gt; </dd>
-<p> Specifies the name of the <i>Fedora</i> distribution in which to find the <i>build</i> that is compared against the baseline specified by option <code>&#8211;from</code>. The <code>distro</code> value could be any valid value of the RPM macro <code>%{?dist}</code> for <i>Fedora</i>, for example, <code>fc4</code>, <code>fc23</code>.</p>
+<dd><code>--to</code> &lt;distro&gt; </dd>
+<p> Specifies the name of the <i>Fedora</i> distribution in which to find the <i>build</i> that is compared against the baseline specified by option <code>--from</code>. The <code>distro</code> value could be any valid value of the RPM macro <code>%{?dist}</code> for <i>Fedora</i>, for example, <code>fc4</code>, <code>fc23</code>.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;all-subpackages</code> </dd>
+<dd><code>--all-subpackages</code> </dd>
 <p> Instructs the tool to also compare the ABI of the binaries in the sub-packages of the packages specified.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;dso-only</code> </dd>
+<dd><code>--dso-only</code> </dd>
 <p> Compares the ABI of shared libraries only. If this option is not provided, the tool compares the ABI of all ELF binaries found in the packages.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-default-suppression</code> </dd>
+<dd><code>--no-default-suppression</code> </dd>
 <p> Do not load the <i>default suppression specification files</i>.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;no-devel-pkg</code> </dd>
+<dd><code>--no-devel-pkg</code> </dd>
 <p> Do not take associated development packages into account when performing the ABI comparison. This makes the tool report ABI changes about all types that are reachable from functions and global variables which symbols are defined and publicly exported in the binaries being compared, even if those types are not defined in public header files available from the packages being compared.</p>
 <dt>&bull;</dt>
-<dd><code>&#8211;show-identical-binaries</code> Show the names of the all binaries compared, including the binaries whose ABI compare equal. By default, when this option is not provided, only binaries with ABI changes are mentionned in the output.</dd>
+<dd><code>--show-identical-binaries</code> Show the names of the all binaries compared, including the binaries whose ABI compare equal. By default, when this option is not provided, only binaries with ABI changes are mentionned in the output.</dd>
 <dt>&bull;</dt>
-<dd><code>&#8211;abipkgdiff</code> &lt;path/to/abipkgdiff&gt; </dd>
+<dd><code>--abipkgdiff</code> &lt;path/to/abipkgdiff&gt; </dd>
 <p> Specify an alternative abipkgdiff instead of the one installed in system. </p>
 <p> Note that a build is a specific version and release of an RPM package. It&#8217;s specified by its the package name, version and release. These are specified by the <i>Fedora Naming Guidelines</i></dl>
 <h3>Return value</h3>
@@ -856,12 +856,10 @@ property2_name = property2_value</pre>
 <dd><code>array</code> | <code>typedef</code> | <code>builtin</code> </dd>
 <p> Suppresses change reports involving a certain kind of type. The kind of type to suppress change reports for is specified by the possible values listed above:</p>
 <dt>&bull;</dt>
-<dd>
-</dd><dt><code>class</code>: suppress change reports for class types. Note that</dt>
+<dt><code>class</code>: suppress change reports for class types. Note that</dt>
 <dd>even if class types don&#8217;t exist for C, this value still triggers the suppression of change reports for struct types, in C. In C++ however, it should do what it suggests.</dd>
 <dt>&bull;</dt>
-<dd>
-</dd><dt><code>struct</code>: suppress change reports for struct types in C or C++.</dt>
+<dt><code>struct</code>: suppress change reports for struct types in C or C++.</dt>
 <dd>Note that the value <code>class</code> above is a super-set of this one.</dd>
 <dt>&bull;</dt>
 <dd><code>union</code>: suppress change reports for union types.</dd>

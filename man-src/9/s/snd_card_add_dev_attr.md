@@ -4,6 +4,7 @@ name: "snd_card_add_dev_attr"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_card_add_dev_attr/"
+description: "snd_card_add_dev_attr - Append a new sysfs attribute group to card"
 ---
 
 snd_card_add_dev_attr - Append a new sysfs attribute group to card
@@ -15,7 +16,7 @@ snd_card_add_dev_attr - Append a new sysfs attribute group to card
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>card instance</dd></dl>
+<dl><dd>card instance</dd></dl>
  
 
  <i>group</i>

@@ -21,9 +21,9 @@ description: "gnutls_certificate_set_retrieve_function – API function"
 <h2>DESCRIPTION</h2>
 <p> This function sets a callback to be called in order to retrieve the certificate to be used in the handshake. You are advised to use <code>gnutls_certificate_set_retrieve_function2()</code> because it is much more efficient in the processing it requires from gnutls. </p>
 <p> The callback&#8217;s function prototype is: int (*callback)(gnutls_session_t, const gnutls_datum_t* req_ca_dn, int nreqs, const gnutls_pk_algorithm_t* pk_algos, int pk_algos_length, gnutls_retr2_st* st); </p>
-<p>&nbsp;<wbr><i>req_ca_dn</i>&nbsp;<wbr>is only used in X.509 certificates. Contains a list with the CA names that the server considers trusted. Normally we should send a certificate that is signed by one of these CAs. These names are DER encoded. To get a more meaningful value use the function <code>gnutls_x509_rdn_get()</code>. </p>
-<p>&nbsp;<wbr><i>pk_algos</i>&nbsp;<wbr>contains a list with server&#8217;s acceptable signature algorithms. The certificate returned should support the server&#8217;s given algorithms. </p>
-<p>&nbsp;<wbr><i>st</i>&nbsp;<wbr>should contain the certificates and private keys. </p>
+<p>&nbsp;<i>req_ca_dn</i>&nbsp;is only used in X.509 certificates. Contains a list with the CA names that the server considers trusted. Normally we should send a certificate that is signed by one of these CAs. These names are DER encoded. To get a more meaningful value use the function <code>gnutls_x509_rdn_get()</code>. </p>
+<p>&nbsp;<i>pk_algos</i>&nbsp;contains a list with server&#8217;s acceptable signature algorithms. The certificate returned should support the server&#8217;s given algorithms. </p>
+<p>&nbsp;<i>st</i>&nbsp;should contain the certificates and private keys. </p>
 <p> If the callback function is provided then gnutls will call it, in the handshake, after the certificate request message has been received. </p>
 <p> In server side pk_algos and req_ca_dn are NULL. </p>
 <p> The callback function should set the certificate list to be sent, and return 0 on success. If no certificate was selected then the number of certificates should be set to zero. The value (-1) indicates error and the handshake will be terminated.</p>

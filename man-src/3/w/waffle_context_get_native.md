@@ -17,8 +17,7 @@ union waffle_native_context *waffle_context_get_native(struct waffle_context *se
 <h2>Description</h2>
 <p><code>struct waffle_context</code></p>
 <dl>
-<dd>
-</dd><dd>An opaque type.</dd></dl>
+<dd>An opaque type.</dd></dl>
 <p> <code>waffle_context_create()</code></p>
 <dl>
 <dd>Create a context for OpenGL rendering with the properties specified by <i>config</i>. </dd>

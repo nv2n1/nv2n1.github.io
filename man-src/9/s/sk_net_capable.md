@@ -10,12 +10,11 @@ description: "sk_net_capable – Network namespace socket capability test"
 <p>sk_net_capable &#8211; Network namespace socket capability test</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool sk_net_capable(const struct sock&nbsp;<wbr>*&nbsp;<wbr></code><i>sk</i><code>, int&nbsp;<wbr></code><i>cap</i><code>);</code></dt></dl>
+<dt> <code>bool sk_net_capable(const struct sock&nbsp;*&nbsp;</code><i>sk</i><code>, int&nbsp;</code><i>cap</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>sk</i></p>
 <dl>
-<dd>
-</dd><dd>Socket to use a capability on or through</dd></dl>
+<dd>Socket to use a capability on or through</dd></dl>
 <p> <i>cap</i></p>
 <dl>
 <dd>The capability to use</dd></dl>

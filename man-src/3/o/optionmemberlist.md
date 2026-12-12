@@ -4,6 +4,7 @@ name: "optionmemberlist"
 section: "3"
 letter: "o"
 url: "/docs/linux/man/3-optionmemberlist/"
+description: "optionMemberList - Get the list of members of a bit mask set"
 ---
 
 optionMemberList - Get the list of members of a bit mask set

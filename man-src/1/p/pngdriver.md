@@ -16,14 +16,13 @@ description: "PNG driver – driver to create PNG and PPM images (drivers)"
 <h3>Environment variables</h3>
 <p> Several environment variables effect the operation of the PNG driver.</p>
 <dl>
-<dt>
-</dt><dd> <code>GRASS_WIDTH=xxx</code><br/>
+<dd> <code>GRASS_WIDTH=xxx</code><br/>
  the width of the image map (default is 640).<br/>
  <code>GRASS_HEIGHT=yyy</code><br/>
  the height of the image map (default is 480).<br/>
  <code>GRASS_PNGFILE=filename</code><br/>
  the filename to put the resulting image in, default is <code>map.png</code>. If you set GRASS_PNGFILE to a filename which ends in &quot;.ppm&quot;, a PPM file will be created. </dd>
-<p>&nbsp;<wbr> <code>GRASS_BACKGROUNDCOLOR=RRGGBB</code><br/>
+<p>&nbsp; <code>GRASS_BACKGROUNDCOLOR=RRGGBB</code><br/>
  specifies the background color to use in RGB notation (hex values). Default is <code>000000</code> (black).<br/>
  <code>GRASS_TRANSPARENT=[TRUE|FALSE]</code><br/>
  sets transparent background on (TRUE) or off (FALSE, default).<br/>
@@ -40,14 +39,14 @@ description: "PNG driver – driver to create PNG and PPM images (drivers)"
  <code>GRASS_RENDER_IMMEDIATE=[TRUE|FALSE]</code><br/>
  tells the raster library to use its built-in PNG driver rather than connecting to an external monitor process using sockets. If dqTRUE&quot;, there is no need to run &quot;d.mon start=PNG&quot;</dl>
 <h3>Example</h3>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>export GRASS_RENDER_IMMEDIATE=TRUE </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>export GRASS_TRUECOLOR=TRUE </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>d.mon start=PNG<br/>
+<p>&nbsp;&nbsp;&nbsp;export GRASS_RENDER_IMMEDIATE=TRUE </p>
+<p>&nbsp;&nbsp;&nbsp;export GRASS_TRUECOLOR=TRUE </p>
+<p>&nbsp;&nbsp;&nbsp;d.mon start=PNG<br/>
  Display raster map and vector polygons </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>d.rast&nbsp;<wbr><i>somerastermap</i> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>d.vect&nbsp;<wbr><i>somevectormap</i>&nbsp;<wbr>color=red<br/>
+<p>&nbsp;&nbsp;&nbsp;d.rast&nbsp;<i>somerastermap</i> </p>
+<p>&nbsp;&nbsp;&nbsp;d.vect&nbsp;<i>somevectormap</i>&nbsp;color=red<br/>
  Stop the driver subsequently. This will write a file named <i>map.png</i> to be created in your current directory: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>d.mon stop=PNG </p>
+<p>&nbsp;&nbsp;&nbsp;d.mon stop=PNG </p>
 <h2>NOTES</h2>
 <p> The PNG driver uses the libpng (see the libpng home page) and zlib (see the info-zip home page), all which needs to be installed for the PNG driver to work (it&#8217;s worth it). </p>
 <p> The resolution of the <i>PNG</i> raster map is defined by the map extents. Use <i>g.region -p</i> to get the number of rows and cols and use the environment variables to set the PNG size. If you would like a larger image, multiply both rows and cols by the same whole number to preserve the aspect ratio. </p>
@@ -58,7 +57,7 @@ description: "PNG driver – driver to create PNG and PPM images (drivers)"
 <h2>AUTHOR</h2>
 <p> Original version:<br/>
  Per Henrik Johansen </p>
-<p>&nbsp;<wbr> <i>NORGIT AS</i> </p>
+<p>&nbsp; <i>NORGIT AS</i> </p>
 <p> Rewritten by Glynn Clements, 2003 </p>
 <p> <i>Last changed: $Date: 2007-09-01 19:40:57 +0200 (Sat, 01 Sep 2007) $</i> </p>
 <p> Full index </p>

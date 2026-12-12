@@ -24,5 +24,5 @@ The behavior of operator* is undefined if get() == nullptr. </p>
 <p>&nbsp;This section is incomplete<br/>
 &nbsp;Reason: no example </p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns a pointer to the watched object<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;returns a pointer to the watched object<br/>
 get <i>(public member function)</i> </p>

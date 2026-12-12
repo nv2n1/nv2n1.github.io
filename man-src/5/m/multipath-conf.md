@@ -15,10 +15,10 @@ description: "multipath.conf – multipath daemon configuration file"
 <dl>
 <dd>
 <pre><code>&lt;section&gt; {
-</dd><dl><dt></dt><dd>&lt;attribute&gt; &lt;value&gt;
+</dd><dl><dd>&lt;attribute&gt; &lt;value&gt;
 </code><i>...</i>
 <code>&lt;subsection&gt; {
-</dd><dl><dt></dt><dd>&lt;attribute&gt; &lt;value&gt;
+</dd><dl><dd>&lt;attribute&gt; &lt;value&gt;
 </code><i>...</i>
 </dd></dl>
 }
@@ -56,8 +56,7 @@ description: "multipath.conf – multipath daemon configuration file"
 <dt><code>path_selector</code></dt>
 <dd>The default path selector algorithm to use; they are offered by the kernel multipath target. There are three selector algorithms.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>round-robin 0</code></dt>
 <dd>Loop through every path in the path group, sending the same amount of IO to each.</dd>
 <dt><code>queue-length 0</code></dt>
@@ -68,8 +67,7 @@ description: "multipath.conf – multipath daemon configuration file"
 <dt><code>path_grouping_policy</code></dt>
 <dd>The default path grouping policy to apply to unspecified multipaths. Possible values are</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>failover</code></dt>
 <dd>1 path per priority group</dd>
 <dt><code>multibus</code></dt>
@@ -81,15 +79,14 @@ description: "multipath.conf – multipath daemon configuration file"
 <dt><code>group_by_node_name</code></dt>
 <dd>1 priority group per target node name. Target node names are fetched in /sys/class/fc_transport/target*/node_name.</dd>
 <dt>Default value is <i>failover</i>.</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dt><code>uid_attribute</code></dt>
 <dd>The udev attribute providing a unique path identifier. Default value is <i>ID_SERIAL</i></dd>
 <dt><code>prio</code></dt>
 <dd>The name of the path priority routine. The specified routine should return a numeric value specifying the relative priority of this path. Higher number have a higher priority. <i>none</i> is a valid value. Currently the following path priority routines are implemented:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>const</code></dt>
 <dd>Return a constant priority of <i>1</i>.</dd>
 <dt><code>emc</code></dt>
@@ -109,13 +106,12 @@ description: "multipath.conf – multipath daemon configuration file"
 <dt><code>weightedpath</code></dt>
 <dd>Generate the path priority based on the regular expression and the priority provided as argument. requires prio_args keyword.</dd>
 <dt>Default value is <code>const</code>.</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dt><code>prio_args</code></dt>
 <dd>Arguments to pass to to the prio function. This only applies to certain prioritizers</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>weighted</code></dt>
 <dd>Needs a value of the form <i>&lt;hbtl|devname|wwn&gt; &lt;regex1&gt; &lt;prio1&gt; &lt;regex2&gt; &lt;prio2&gt; &#8230;</i> <i>hbtl</i> regex can be of SCSI H:B:T:L format Ex: 1:0:.:. , *:0:0:. <i>devname</i> regex can be of device name format Ex: sda , sd.e <i>wwn</i> regex can be of the form <i>host_wwnn:host_wwpn:target_wwnn:target_wwpn</i> these values can be looked up through sysfs or by running <i>mulitpathd show paths format %N:%R:%n:%r</i> Ex: 0x200100e08ba0aea0:0x210100e08ba0aea0:.*:.* , .*:.*:iqn.2009-10.com.redhat.msp.lab.ask-06:.*</dd>
 <dt><code>alua</code></dt>
@@ -124,8 +120,7 @@ description: "multipath.conf – multipath daemon configuration file"
 <dt><code>features</code></dt>
 <dd>Specify any device-mapper features to be used. Syntax is <i>num list</i> where <i>num</i> is the number, between 0 and 6, of features in <i>list.</i> Possible values for the feature list are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>queue_if_no_path</i></dt>
 <dd>Queue IO if no path is active; identical to the <i>no_path_retry</i> keyword.</dd>
 <dt><i>pg_init_retries</i></dt>
@@ -136,8 +131,7 @@ description: "multipath.conf – multipath daemon configuration file"
 <dt><code>path_checker</code></dt>
 <dd>The default method used to determine the paths state. Possible values are</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>readsector0</code></dt>
 <dd>(Deprecated) Read the first sector of the device. This checker is being deprecated, please use <i>directio</i> instead</dd>
 <dt><code>tur</code></dt>
@@ -153,13 +147,12 @@ description: "multipath.conf – multipath daemon configuration file"
 <dt><code>rbd</code></dt>
 <dd>Check if the path is in the Ceph blacklist.</dd>
 <dt>Default value is <i>directio</i>.</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dt><code>failback</code></dt>
 <dd>Tell multipathd how to manage path group failback.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>immediate</code></dt>
 <dd>Immediately failback to the highest priority pathgroup that contains active paths.</dd>
 <dt><code>manual</code></dt>
@@ -169,7 +162,7 @@ description: "multipath.conf – multipath daemon configuration file"
 <dt><code>values &gt; 0</code></dt>
 <dd>deferred failback (time to defer in seconds)</dd>
 <dt>Default value is <i>manual</i>.</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dt><code>rr_min_io</code></dt>
 <dd>The number of IO to route to a path before switching to the next in the same path group. This is only for BIO based multipath. Default is <i>1000</i></dd>
@@ -265,44 +258,26 @@ description: "multipath.conf – multipath daemon configuration file"
 <dd>(Optional) symbolic name for the multipath map.</dd></dl>
 <p> The following attributes are optional; if not set the default values are taken from the <i>defaults</i> or <i>devices</i> section: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>path_grouping_policy</code></dt>
-<dd>
-</dd><dt><code>path_selector</code></dt>
-<dd>
-</dd><dt><code>prio</code></dt>
-<dd>
-</dd><dt><code>prio_args</code></dt>
-<dd>
-</dd><dt><code>failback</code></dt>
-<dd>
-</dd><dt><code>rr_weight</code></dt>
-<dd>
-</dd><dt><code>flush_on_last_del</code></dt>
-<dd>
-</dd><dt><code>user_friendly_names</code></dt>
-<dd>
-</dd><dt><code>no_path_retry</code></dt>
-<dd>
-</dd><dt><code>rr_min_io</code></dt>
-<dd>
-</dd><dt><code>rr_min_io_q</code></dt>
-<dd>
-</dd><dt><code>features</code></dt>
-<dd>
-</dd><dt><code>reservation_key</code></dt>
-<dd>
-</dd><dt><code>deferred_remove</code></dt>
-<dd>
-</dd><dt><code>delay_watch_checks</code></dt>
-<dd>
-</dd><dt><code>delay_wait_checks</code></dt>
-<dd>
-</dd><dt><code>skip_kpartx</code></dt>
-<dd>
-</dd><dt><code>max_sectors_kb</code></dt>
-<dd></dd></dl>
+<dt><code>path_selector</code></dt>
+<dt><code>prio</code></dt>
+<dt><code>prio_args</code></dt>
+<dt><code>failback</code></dt>
+<dt><code>rr_weight</code></dt>
+<dt><code>flush_on_last_del</code></dt>
+<dt><code>user_friendly_names</code></dt>
+<dt><code>no_path_retry</code></dt>
+<dt><code>rr_min_io</code></dt>
+<dt><code>rr_min_io_q</code></dt>
+<dt><code>features</code></dt>
+<dt><code>reservation_key</code></dt>
+<dt><code>deferred_remove</code></dt>
+<dt><code>delay_watch_checks</code></dt>
+<dt><code>delay_wait_checks</code></dt>
+<dt><code>skip_kpartx</code></dt>
+<dt><code>max_sectors_kb</code></dt>
+</dl>
 </dl>
 <h2>devices section</h2>
 <p>The only recognized attribute for the <code>devices</code> section is the <i>device</i> subsection. </p>
@@ -321,8 +296,7 @@ description: "multipath.conf – multipath daemon configuration file"
 <dt><code>hardware_handler</code></dt>
 <dd>(Optional) The hardware handler to use for this device type. The following hardware handler are implemented:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>1 emc</code></dt>
 <dd>Hardware handler for EMC storage arrays.</dd>
 <dt><code>1 rdac</code></dt>
@@ -335,54 +309,31 @@ description: "multipath.conf – multipath daemon configuration file"
 </dl>
 <p> The following attributes are optional; if not set the default values are taken from the <i>defaults</i> section: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>path_grouping_policy</code></dt>
-<dd>
-</dd><dt><code>uid_attribute</code></dt>
-<dd>
-</dd><dt><code>path_selector</code></dt>
-<dd>
-</dd><dt><code>path_checker</code></dt>
-<dd>
-</dd><dt><code>prio</code></dt>
-<dd>
-</dd><dt><code>prio_args</code></dt>
-<dd>
-</dd><dt><code>features</code></dt>
-<dd>
-</dd><dt><code>failback</code></dt>
-<dd>
-</dd><dt><code>rr_weight</code></dt>
-<dd>
-</dd><dt><code>no_path_retry</code></dt>
-<dd>
-</dd><dt><code>user_friendly_names</code></dt>
-<dd>
-</dd><dt><code>rr_min_io</code></dt>
-<dd>
-</dd><dt><code>rr_min_io_rq</code></dt>
-<dd>
-</dd><dt><code>fast_io_fail_tmo</code></dt>
-<dd>
-</dd><dt><code>dev_loss_tmo</code></dt>
-<dd>
-</dd><dt><code>flush_on_last_del</code></dt>
-<dd>
-</dd><dt><code>retain_attached_hw_handler</code></dt>
-<dd>
-</dd><dt><code>detect_prio</code></dt>
-<dd>
-</dd><dt><code>deferred_remove</code></dt>
-<dd>
-</dd><dt><code>delay_watch_checks</code></dt>
-<dd>
-</dd><dt><code>delay_wait_checks</code></dt>
-<dd>
-</dd><dt><code>skip_kpartx</code></dt>
-<dd>
-</dd><dt><code>max_sectors_kb</code></dt>
-<dd></dd></dl>
+<dt><code>uid_attribute</code></dt>
+<dt><code>path_selector</code></dt>
+<dt><code>path_checker</code></dt>
+<dt><code>prio</code></dt>
+<dt><code>prio_args</code></dt>
+<dt><code>features</code></dt>
+<dt><code>failback</code></dt>
+<dt><code>rr_weight</code></dt>
+<dt><code>no_path_retry</code></dt>
+<dt><code>user_friendly_names</code></dt>
+<dt><code>rr_min_io</code></dt>
+<dt><code>rr_min_io_rq</code></dt>
+<dt><code>fast_io_fail_tmo</code></dt>
+<dt><code>dev_loss_tmo</code></dt>
+<dt><code>flush_on_last_del</code></dt>
+<dt><code>retain_attached_hw_handler</code></dt>
+<dt><code>detect_prio</code></dt>
+<dt><code>deferred_remove</code></dt>
+<dt><code>delay_watch_checks</code></dt>
+<dt><code>delay_wait_checks</code></dt>
+<dt><code>skip_kpartx</code></dt>
+<dt><code>max_sectors_kb</code></dt>
+</dl>
 </dl>
 <h2>Known Issues</h2>
 <p>The usage of <code>queue_if_no_path</code> option can lead to <code>D state</code> processes being hung and not killable in situations where all the paths to the LUN go offline. It is advisable to use the <code>no_path_retry</code> option instead. </p>

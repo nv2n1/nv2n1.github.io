@@ -4,6 +4,7 @@ name: "stdrename"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrename/"
+description: "std::rename - std::rename"
 ---
 
 std::rename - std::rename
@@ -50,12 +51,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;a
+&nbsp;&nbsp;a
 
 <h2>See also</h2>
 
 rename moves or renames a file or directory 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;erases a file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;erases a file 
 remove <i>(function)</i> 

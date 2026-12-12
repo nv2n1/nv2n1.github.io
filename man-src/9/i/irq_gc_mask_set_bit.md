@@ -13,8 +13,7 @@ description: "irq_gc_mask_set_bit – Mask chip via setting bit in mask register
 <h2>Arguments</h2>
 <p><i>d</i></p>
 <dl>
-<dd>
-</dd><dd>irq_data</dd></dl>
+<dd>irq_data</dd></dl>
 <h2>Description</h2>
 <p>Chip has a single mask register. Values of this register are cached and protected by gc-&gt;lock</p>
 <h2>Authors</h2>

@@ -16,10 +16,10 @@ description: "dmidecode – DMI table decoder"
 <p> SMBIOS stands for System Management BIOS, while DMI stands for Desktop Management Interface. Both standards are tightly related and developed by the DMTF (Desktop Management Task Force). </p>
 <p> As you run it, <code>dmidecode</code> will try to locate the DMI table. It will first try to read the DMI table from sysfs, and next try reading directly from memory if sysfs access failed. If <code>dmidecode</code> succeeds in locating a valid DMI table, it will then parse this table and display a list of records like this one: </p>
 <p> Handle 0x0002, DMI type 2, 8 bytes. Base Board Information<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Manufacturer: Intel<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Product Name: C440GX+<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Version: 727281-001<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Serial Number: INCY92700942 </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Manufacturer: Intel<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Product Name: C440GX+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Version: 727281-001<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Serial Number: INCY92700942 </p>
 <p> Each record has:</p>
 <dl>
 <dt>&bull;</dt>
@@ -32,30 +32,30 @@ description: "dmidecode – DMI table decoder"
 <dd>Decoded values. The information presented of course depends on the type of record. Here, we learn about the board&#8217;s manufacturer, model, version and serial number.</dd></dl>
 <h2>Options</h2>
 <dl>
-<dt><code>-d</code>, <code>&#8211;dev-mem FILE</code></dt>
+<dt><code>-d</code>, <code>--dev-mem FILE</code></dt>
 <dd>Read memory from device <code>FILE</code> (default: <code>/dev/mem</code>)</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd>Be less verbose. Unknown, inactive and OEM-specific entries are not displayed. Meta-data and handle references are hidden.</dd>
-<dt><code>-s</code>, <code>&#8211;string KEYWORD</code></dt>
+<dt><code>-s</code>, <code>--string KEYWORD</code></dt>
 <dd>Only display the value of the DMI string identified by <code>KEYWORD</code>. <code>KEYWORD</code> must be a keyword from the following list: <code>bios-vendor</code>, <code>bios-version</code>, <code>bios-release-date</code>, <code>bios-revision</code>, <code>firmware-revision</code>, <code>system-manufacturer</code>, <code>system-product-name</code>, <code>system-version</code>, <code>system-serial-number</code>, <code>system-uuid</code>, <code>system-sku-number</code>, <code>system-family</code>, <code>baseboard-manufacturer</code>, <code>baseboard-product-name</code>, <code>baseboard-version</code>, <code>baseboard-serial-number</code>, <code>baseboard-asset-tag</code>, <code>chassis-manufacturer</code>, <code>chassis-type</code>, <code>chassis-version</code>, <code>chassis-serial-number</code>, <code>chassis-asset-tag</code>, <code>processor-family</code>, <code>processor-manufacturer</code>, <code>processor-version</code>, <code>processor-frequency</code>. Each keyword corresponds to a given DMI type and a given offset within this entry type. Not all strings may be meaningful or even defined on all systems. Some keywords may return more than one result on some systems (e.g. <code>processor-version</code> on a multi-processor system). If <code>KEYWORD</code> is not provided or not valid, a list of all valid keywords is printed and <code>dmidecode</code> exits with an error. This option cannot be used more than once. </dd>
 <p> Note: on Linux, most of these strings can alternatively be read directly from <code>sysfs</code>, typically from files under <i>/sys/devices/virtual/dmi/id</i>. Most of these files are even readable by regular users.</p>
-<dt><code>-t</code>, <code>&#8211;type TYPE</code></dt>
+<dt><code>-t</code>, <code>--type TYPE</code></dt>
 <dd>Only display the entries of type <code>TYPE</code>. <code>TYPE</code> can be either a DMI type number, or a comma-separated list of type numbers, or a keyword from the following list: <code>bios</code>, <code>system</code>, <code>baseboard</code>, <code>chassis</code>, <code>processor</code>, <code>memory</code>, <code>cache</code>, <code>connector</code>, <code>slot</code>. Refer to the DMI TYPES section below for details. If this option is used more than once, the set of displayed entries will be the union of all the given types. If <code>TYPE</code> is not provided or not valid, a list of all valid keywords is printed and <code>dmidecode</code> exits with an error.</dd>
-<dt><code>-H</code>, <code>&#8211;handle HANDLE</code></dt>
+<dt><code>-H</code>, <code>--handle HANDLE</code></dt>
 <dd>Only display the entry whose handle matches <code>HANDLE</code>. <code>HANDLE</code> is a 16-bit integer.</dd>
-<dt><code>-u</code>, <code>&#8211;dump</code></dt>
+<dt><code>-u</code>, <code>--dump</code></dt>
 <dd>Do not decode the entries, dump their contents as hexadecimal instead. Note that this is still a text output, no binary data will be thrown upon you. The strings attached to each entry are displayed as both hexadecimal and ASCII. This option is mainly useful for debugging.</dd>
-<dt> <code>&#8211;dump-bin FILE</code></dt>
-<dd>Do not decode the entries, instead dump the DMI data to a file in binary form. The generated file is suitable to pass to <code>&#8211;from-dump</code> later.</dd>
-<dt> <code>&#8211;from-dump FILE</code></dt>
-<dd>Read the DMI data from a binary file previously generated using <code>&#8211;dump-bin</code>.</dd>
-<dt> <code>&#8211;no-sysfs</code></dt>
+<dt> <code>--dump-bin FILE</code></dt>
+<dd>Do not decode the entries, instead dump the DMI data to a file in binary form. The generated file is suitable to pass to <code>--from-dump</code> later.</dd>
+<dt> <code>--from-dump FILE</code></dt>
+<dd>Read the DMI data from a binary file previously generated using <code>--dump-bin</code>.</dd>
+<dt> <code>--no-sysfs</code></dt>
 <dd>Do not attempt to read DMI data from sysfs files. This is mainly useful for debugging.</dd>
-<dt> <code>&#8211;oem-string N</code></dt>
+<dt> <code>--oem-string N</code></dt>
 <dd>Only display the value of the OEM string number <code>N</code>. The first OEM string has number 1. With special value &quot;count&quot;, return the number of OEM strings instead.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Display usage information and exit</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Display the version and exit</dd></dl>
 <p> Options &#8211;string, &#8211;type, &#8211;dump-bin and &#8211;oem-string determine the output format and are mutually exclusive. </p>
 <p> Please note in case of <code>dmidecode</code> is run on a system with BIOS that boasts new SMBIOS specification, which is not supported by the tool yet, it will print out relevant message in addition to requested data on the very top of the output. Thus informs the output data is not reliable.</p>
@@ -287,7 +287,7 @@ description: "dmidecode – DMI table decoder"
 </tr>
 </table>
 <p> Additionally, type 126 is used for disabled entries and type 127 is an end-of-table marker. Types 128 to 255 are for OEM-specific data. <code>dmidecode</code> will display these entries by default, but it can only decode them when the vendors have contributed documentation or code for them. </p>
-<p> Keywords can be used instead of type numbers with <code>&#8211;type</code>. Each keyword is equivalent to a list of type numbers: </p>
+<p> Keywords can be used instead of type numbers with <code>--type</code>. Each keyword is equivalent to a list of type numbers: </p>
 <table>
 <tr VALIGN=top>
 <td>Keyword</td>

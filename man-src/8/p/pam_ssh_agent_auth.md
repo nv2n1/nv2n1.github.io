@@ -4,6 +4,7 @@ name: "pam_ssh_agent_auth"
 section: "8"
 letter: "p"
 url: "/docs/linux/man/8-pam_ssh_agent_auth/"
+description: "pam_ssh_agent_auth - PAM module for granting permissions based on SSH agent requests"
 ---
 
 pam_ssh_agent_auth - PAM module for granting permissions based on SSH agent requests
@@ -14,10 +15,10 @@ This module provides authentication via ssh-agent. If an ssh-agent listening at 
 
 <h2>Configuration</h2>
 
-<dl><dt>/etc/pam.d/sudo: auth<tt>&nbsp;<wbr></tt>sufficient<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>pam_ssh_agent_auth.so file=/etc/security/authorized_keys
-</dt><dd></dd><dt>/etc/sudoers:
+<dl><dt>/etc/pam.d/sudo: auth<tt>&nbsp;</tt>sufficient<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>pam_ssh_agent_auth.so file=/etc/security/authorized_keys
+</dt><dt>/etc/sudoers:
 </dt><dd>In older versions of sudo (&lt; 1.8.5) it was necessary to set: 
-&nbsp;<wbr>Defaults&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>env_keep&nbsp;<wbr>+=&nbsp;<wbr>``SSH_AUTH_SOCK''</dd></dl>
+&nbsp;Defaults&nbsp;&nbsp;&nbsp;&nbsp;env_keep&nbsp;+=&nbsp;``SSH_AUTH_SOCK''</dd></dl>
  
 
  This configuration would permit anyone who has an SSH_AUTH_SOCK that manages the private key matching a public key in /etc/security/authorized_keys to execute sudo without having to enter a password. Note that the ssh-agent listening to SSH_AUTH_SOCK can either be local, or forwarded. 
@@ -48,9 +49,9 @@ This module provides authentication via ssh-agent. If an ssh-agent listening at 
 </dd><dt>%h --- User's Home directory
 </dt><dd>Automatically enables allow_user_owned_authorized_keys_file
 </dd><dt>%H --- The short-hostname
-</dt><dd></dd><dt>%u --- Username
-</dt><dd></dd><dt>%f --- FQDN
-</dt><dd></dd></dl>
+</dt><dt>%u --- Username
+</dt><dt>%f --- FQDN
+</dt></dl>
 
 <h2>Examples</h2>
 

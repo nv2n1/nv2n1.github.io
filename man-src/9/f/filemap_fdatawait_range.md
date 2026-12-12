@@ -4,6 +4,7 @@ name: "filemap_fdatawait_range"
 section: "9"
 letter: "f"
 url: "/docs/linux/man/9-filemap_fdatawait_range/"
+description: "filemap_fdatawait_range - wait for writeback to complete"
 ---
 
 filemap_fdatawait_range - wait for writeback to complete
@@ -15,7 +16,7 @@ filemap_fdatawait_range - wait for writeback to complete
 <h2>Arguments</h2>
 
 <i>mapping</i>
-<dl><dd></dd><dd>address space structure to wait for</dd></dl>
+<dl><dd>address space structure to wait for</dd></dl>
  
 
  <i>start_byte</i>

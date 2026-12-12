@@ -26,16 +26,15 @@ int setitimer(int which, const struct itimerval *new_value,
 <dd> This timer counts down against the user-mode CPU time consumed by the process. (The measurement includes CPU time consumed by all threads in the process.) At each expiration, a <code>SIGVTALRM</code> signal is generated.</dd>
 <dt><code>ITIMER_PROF</code></dt>
 <dd> This timer counts down against the total (i.e., both user and system) CPU time consumed by the process. (The measurement includes CPU time consumed by all threads in the process.) At each expiration, a <code>SIGPROF</code> signal is generated.</dd>
-<dt>
-</dt><dd> In conjunction with <code>ITIMER_VIRTUAL</code>, this timer can be used to profile user and system CPU time consumed by the process.</dd></dl>
+<dd> In conjunction with <code>ITIMER_VIRTUAL</code>, this timer can be used to profile user and system CPU time consumed by the process.</dd></dl>
 <p> A process has only one of each of the three types of timers. </p>
 <p> Timer values are defined by the following structures: </p>
 <p> struct itimerval {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct timeval it_interval;&nbsp;/*&nbsp;Interval for periodic timer&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct timeval it_value;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Time until next expiration&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;struct timeval it_interval;&nbsp;/*&nbsp;Interval for periodic timer&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct timeval it_value;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Time until next expiration&nbsp;*/ }; </p>
 <p> struct timeval {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tv_sec;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;seconds&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;suseconds_t tv_usec;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;microseconds&nbsp;*/ };</p>
+&nbsp;&nbsp;&nbsp;&nbsp;time_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tv_sec;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;seconds&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;suseconds_t tv_usec;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;microseconds&nbsp;*/ };</p>
 <h3>getitimer()</h3>
 <p> The function <code>getitimer</code>() places the current value of the timer specified by <i>which</i> in the buffer pointed to by <i>curr_value</i>. </p>
 <p> The <i>it_value</i> substructure is populated with the amount of time remaining until the next expiration of the specified timer. This value changes as the timer counts down, and will be reset to <i>it_interval</i> when the timer expires. If both fields of <i>it_value</i> are zero, then this timer is currently disarmed (inactive). </p>
@@ -59,9 +58,9 @@ int setitimer(int which, const struct itimerval *new_value,
 <p> A child created via <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) does not inherit its parent&#8217;s interval timers. Interval timers are preserved across an <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2). </p>
 <p> POSIX.1 leaves the interaction between <code>setitimer</code>() and the three interfaces <code><a href="/docs/linux/man/2-alarm/">alarm</a></code>(2), <code><a href="/docs/linux/man/3-sleep/">sleep</a></code>(3), and <code><a href="/docs/linux/man/3-usleep/">usleep</a></code>(3) unspecified. </p>
 <p> The standards are silent on the meaning of the call: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;setitimer(which, NULL,&nbsp;&amp;old_value); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;setitimer(which, NULL,&nbsp;&amp;old_value); </p>
 <p> Many systems (Solaris, the BSDs, and perhaps others) treat this as equivalent to: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;getitimer(which,&nbsp;&amp;old_value); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;getitimer(which,&nbsp;&amp;old_value); </p>
 <p> In Linux, this is treated as being equivalent to a call in which the <i>new_value</i> fields are zero; that is, the timer is disabled. <i>Don&#8217;t use this Linux misfeature</i>: it is nonportable and unnecessary.</p>
 <h2>BUGS</h2>
 <p> The generation and delivery of a signal are distinct, and only one instance of each of the signals listed above may be pending for a process. Under very heavy loading, an <code>ITIMER_REAL</code> timer may expire before the signal from a previous expiration has been delivered. The second signal in such an event will be lost. </p>

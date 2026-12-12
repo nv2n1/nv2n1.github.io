@@ -30,7 +30,6 @@ description: "QuantLib::FaureRsg – Faure low-discrepancy sequence generator."
 <dd> Algorithms 659, 647. <a rel="nofollow" href="http://www.netlib.org/toms/647,">http://www.netlib.org/toms/647,</a> <a href="http://www.netlib.org/toms/659">http://www.netlib.org/toms/659</a></dd></dl>
 <p> <code>Tests</code></p>
 <dl>
-<dt>
-</dt><dd> the correctness of the returned values is tested by reproducing known good values.</dd></dl>
+<dd> the correctness of the returned values is tested by reproducing known good values.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for QuantLib from the source code. </p>

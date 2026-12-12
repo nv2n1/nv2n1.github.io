@@ -4,6 +4,7 @@ name: "ncl_srface"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_srface/"
+description: "SRFACE - Draws a perspective picture of a function of two variables with hidden lines removed. The function is approximated by a two-dimensional array of..."
 ---
 
 SRFACE - Draws a perspective picture of a function of two variables with hidden lines removed. The function is approximated by a two-dimensional array of heights.

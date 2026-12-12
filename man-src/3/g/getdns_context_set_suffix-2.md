@@ -103,8 +103,7 @@ description: "getdns_context_set_append_name, getdns_context_set_context_update_
 <dt> <i>when_to_append</i></dt>
 <dd>The value is</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GETDNS_APPEND_NAME_ALWAYS,</dd>
 <dt>&bull;</dt>
@@ -114,7 +113,7 @@ description: "getdns_context_set_append_name, getdns_context_set_context_update_
 <dt>&bull;</dt>
 <dd>GETDNS_APPEND_NAME_NEVER.</dd></dl>
 </dl>
-<dt></dt></dl>
+</dl>
 <h2>Return Values</h2>
 <dd>Upon successful completion the functions return <code>GETDNS_RETURN_GOOD</code> , otherwise the following error values are returned: </dd>
 <p> <code>GETDNS_RETURN_BAD_CONTEXT </code> if the context pointer is invalid </p>

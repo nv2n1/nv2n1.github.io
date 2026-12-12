@@ -32,8 +32,7 @@ description: "git-ignore-io – Get sample gitignore file"
 <h2>EXAMPLES</h2>
 <p> Show sample gitignore file for vim</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ git ignore - io vim
 #Created by https: // www.gitignore.io/api/vim
@@ -48,16 +47,14 @@ $ git ignore - io vim
 </dd></dl>
 <p> Append sample gitignore for vim and python to .gitignore in current directory.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git ignore-io -a vim python
 </pre>
 </dd></dl>
 <p> Show all available types</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git ignore-io -l
     actionscript             ada                      agda                     android                  anjuta
@@ -69,8 +66,7 @@ $ git ignore-io -l
 </dd></dl>
 <p> Search ja in all available types</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git ignore-io -s ja
     django

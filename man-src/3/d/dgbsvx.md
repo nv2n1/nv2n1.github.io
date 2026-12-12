@@ -18,8 +18,7 @@ description: "dgbsvx.f –"
 <p> <code> DGBSVX computes the solution to system of linear equations A * X = B for GB matrices</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DGBSVX uses the LU factorization to compute the solution to a real
  system of linear equations A * X = B, A**T * X = B, or A**H * X = B,
@@ -28,11 +27,10 @@ description: "dgbsvx.f –"
  Error bounds on the solution and a condition estimate are also
  provided.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Description: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  The following steps are performed by this subroutine:
  1. If FACT = 'E', real scaling factors are computed to equilibrate
@@ -65,11 +63,10 @@ description: "dgbsvx.f –"
     diag(C) (if TRANS = 'N') or diag(R) (if TRANS = 'T' or 'C') so
     that it solves the original system before equilibration.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>FACT</i> </dd>
+<dd> <i>FACT</i> </dd>
 <pre>
           FACT is CHARACTER*1
           Specifies whether or not the factored form of the matrix A is
@@ -295,18 +292,16 @@ if TRANS
                        computed solution can be more accurate than the
                        value of RCOND would suggest.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> April 2012</dd></dl>
+<dd> April 2012</dd></dl>
 <p> Definition at line 368 of file dgbsvx.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -4,6 +4,7 @@ name: "vfs_unlink"
 section: "9"
 letter: "v"
 url: "/docs/linux/man/9-vfs_unlink/"
+description: "vfs_unlink - unlink a filesystem object"
 ---
 
 vfs_unlink - unlink a filesystem object
@@ -15,7 +16,7 @@ vfs_unlink - unlink a filesystem object
 <h2>Arguments</h2>
 
 <i>dir</i>
-<dl><dd></dd><dd>parent directory</dd></dl>
+<dl><dd>parent directory</dd></dl>
  
 
  <i>dentry</i>

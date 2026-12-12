@@ -20,7 +20,7 @@ description: "gpg-connect-agent – Communicate with a running agent"
 <dd> <p> <code>--verbose</code> Output additional information while running. </p>
  </dd>
 <dt><code>-q</code></dt>
-<dd>  </dd>
+
 <dt><code>--quiet</code></dt>
 <dd> <p> Try to be as quiet as possible. </p>
  </dd>
@@ -79,13 +79,13 @@ description: "gpg-connect-agent – Communicate with a running agent"
 <p> Variable functions are available: The name of the function must be followed by at least one space and the at least one argument. The following functions are available: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>get</code></dt>
 <dd> <p> Return a value described by the argument. Available arguments are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>cwd</code></dt>
 <dd> <p> The current working directory. </p>

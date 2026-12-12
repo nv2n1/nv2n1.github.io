@@ -14,20 +14,16 @@ description: "guilt-push – Push patches onto the tree"
 <h2>OPTIONS</h2>
 <p> -f</p>
 <dl>
-<dt>
-</dt><dd> Force the push if the patch doesncqt apply cleanly</dd></dl>
+<dd> Force the push if the patch doesncqt apply cleanly</dd></dl>
 <p> &#8211;all, -a</p>
 <dl>
-<dt>
-</dt><dd> Push all patches on the tree</dd></dl>
+<dd> Push all patches on the tree</dd></dl>
 <p> -n &lt;num&gt;</p>
 <dl>
-<dt>
-</dt><dd> Push specified number of patches</dd></dl>
+<dd> Push specified number of patches</dd></dl>
 <p> &lt;patchname&gt;</p>
 <dl>
-<dt>
-</dt><dd> Push all patches up to and including this patch on the tree</dd></dl>
+<dd> Push all patches up to and including this patch on the tree</dd></dl>
 <p> If no patchname is given, push the next patch in the series onto the tree.</p>
 <h2>AUTHOR</h2>
 <p> Written by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[][1]&gt;</p>
@@ -40,11 +36,9 @@ description: "guilt-push – Push patches onto the tree"
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 <dt> 2.</dt>
 <dd> brandon [at] ifup.org</dd>
 <dl>
-<dt>
-</dt><dd> mailto:brandon [at] ifup.org</dd></dl>
+<dd> mailto:brandon [at] ifup.org</dd></dl>
 </dl>

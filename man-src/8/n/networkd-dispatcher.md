@@ -15,19 +15,19 @@ description: "networkd-dispatcher – Dispatcher service for systemd-networkd co
 <p> Desired actions (scripts) are placed into directories that reflect systemd-networkd operational states under <i>SCRIPT_DIR</i> and are executed when the daemon receives the relevant event from systemd-networkd. </p>
 <p> The daemon listens for signals from systemd-networkd over dbus, so it should be very light on resources (e.g. no polling). It is meant to be run as a system-wide daemon (as root). This allows it to be used for tasks such as starting a VPN after a connection is established.</p>
 <h2>Options</h2>
-<p><code>-h, &#8211;help</code></p>
+<p><code>-h, --help</code></p>
 <dl>
 <dd>Print command-line syntax and program options to stdout.</dd></dl>
-<p> <code>-S, &#8211;script-dir=</code><i>SCRIPT_DIR</i></p>
+<p> <code>-S, --script-dir=</code><i>SCRIPT_DIR</i></p>
 <dl>
 <dd>Location under which to look for scripts. Like the <i>PATH</i> environment variable, this may contain multiple directories separated by : and in case multiple directories have scripts with the same name, the earliest directory wins. Defaults to /etc/networkd-dispatcher:/usr/lib/networkd-dispatcher.</dd></dl>
-<p> <code>-T, &#8211;run-startup-triggers</code></p>
+<p> <code>-T, --run-startup-triggers</code></p>
 <dl>
 <dd>Generate events reflecting preexisting state and behavior on startup. This can be used to ensure that triggers are belatedly run even if networkd-dispatcher is invoked after systemd-networkd has already started an interface.</dd></dl>
-<p> <code>-v, &#8211;verbose</code></p>
+<p> <code>-v, --verbose</code></p>
 <dl>
 <dd>Increase verbosity by one level. The default level is <i>WARNING</i>. Each use of <i>-v</i> will increment the log level (towards <i>INFO</i> or <i>DEBUG</i>), and each use of <i>-q</i> will decrement it (towards <i>ERROR</i> or <i>CRITICAL</i>).</dd></dl>
-<p> <code>-q, &#8211;quiet</code></p>
+<p> <code>-q, --quiet</code></p>
 <dl>
 <dd>Decrease verbosity by one level.</dd></dl>
 <h2>Configuration Files</h2>

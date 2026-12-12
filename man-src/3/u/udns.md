@@ -189,7 +189,7 @@ void *<code>dns_resolve_p</code>(<i>ctx</i>,
  unsigned <code>dnsn_ttl</code>; /* Time-To-Live (TTL) value */
  int <code>dnsn_nrr</code>; /* number of records in the set */
 };</pre>
-<p>NULL RR set, used as a base for all other RR type structures. Every RR structure as used by the library have four standard fields as in struct&nbsp;<wbr><code>dns_rr_null</code>.</p>
+<p>NULL RR set, used as a base for all other RR type structures. Every RR structure as used by the library have four standard fields as in struct&nbsp;<code>dns_rr_null</code>.</p>
 <h3>IN A Queries</h3>
 <pre>struct <code>dns_rr_a4</code> { /* IN A RRset */
  char *<code>dnsa4_qname</code>; /* original query name */

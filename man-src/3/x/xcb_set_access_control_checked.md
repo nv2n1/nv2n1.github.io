@@ -19,8 +19,7 @@ xcb_void_cookie_t xcb_set_access_control(xcb_connection_t *conn, uint8_t mode);<
 <dt><i>mode</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_ACCESS_CONTROL_DISABLE</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_ACCESS_CONTROL_ENABLE</i></dt>

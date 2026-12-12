@@ -18,8 +18,7 @@ description: "sgeesx.f –"
 <p> <code> SGEESX computes the eigenvalues, the Schur form, and, optionally, the matrix of Schur vectors for GE matrices</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  SGEESX computes for an N-by-N real nonsymmetric matrix A, the
  eigenvalues, the real Schur form T, and, optionally, the matrix of
@@ -41,11 +40,10 @@ description: "sgeesx.f –"
            [  c  a  ]
  where b*c &lt; 0. The eigenvalues of such a block are a +- sqrt(bc).
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOBVS</i> </dd>
+<dd> <i>JOBVS</i> </dd>
 <pre>
           JOBVS is CHARACTER*1
           = 'N': Schur vectors are not computed;
@@ -198,18 +196,16 @@ if JOBVS
                                     the Schur form no longer satisfy SELECT =.TRUE.This
                                                                                  could also be caused by underflow due to scaling.
 </code></pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 280 of file sgeesx.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

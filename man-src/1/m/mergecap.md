@@ -10,7 +10,7 @@ description: "mergecap – Merges two or more capture files into one"
 
 <p> mergecap &#8211; Merges two or more capture files into one </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mergecap</code> [&nbsp;<wbr><code>-a</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-F</code>&nbsp;<wbr>&lt;<i>file format</i>&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-h</code>&nbsp;<wbr>] [&nbsp;<wbr><code>-s</code>&nbsp;<wbr>&lt;<i>snaplen</i>&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-T</code>&nbsp;<wbr>&lt;<i>encapsulation type</i>&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-v</code>&nbsp;<wbr>] <code>-w</code>&nbsp;<wbr>&lt;<i>outfile</i>&gt;|- &lt;<i>infile</i>&gt; [&lt;<i>infile</i>&gt; <i>&#8230;</i>]</p>
+<p> <code>mergecap</code> [&nbsp;<code>-a</code>&nbsp;] [&nbsp;<code>-F</code>&nbsp;&lt;<i>file format</i>&gt;&nbsp;] [&nbsp;<code>-h</code>&nbsp;] [&nbsp;<code>-s</code>&nbsp;&lt;<i>snaplen</i>&gt;&nbsp;] [&nbsp;<code>-T</code>&nbsp;&lt;<i>encapsulation type</i>&gt;&nbsp;] [&nbsp;<code>-v</code>&nbsp;] <code>-w</code>&nbsp;&lt;<i>outfile</i>&gt;|- &lt;<i>infile</i>&gt; [&lt;<i>infile</i>&gt; <i>&#8230;</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>Mergecap</code> is a program that combines multiple saved capture files into a single output file specified by the <code>-w</code> argument. <code>Mergecap</code> knows how to read <code>pcap</code> capture files, including those of <code>tcpdump</code>, <code>Wireshark</code>, and other tools that write captures in that format. </p>
 <p> By default, <code>Mergecap</code> writes the capture file in <code>pcap</code> format, and writes all of the packets from the input capture files to the output file. </p>
@@ -35,7 +35,7 @@ description: "mergecap – Merges two or more capture files into one"
 <dt>-v</dt>
 <dd> Causes <code>mergecap</code> to print a number of messages while it&#8217;s working.</dd>
 <dt>-w &lt;outfile&gt;|-</dt>
-<dd> Sets the output filename. If the name is &#8216;<code>&#8211;</code>&#8216;, stdout will be used. This setting is mandatory.</dd></dl>
+<dd> Sets the output filename. If the name is &#8216;<code>--</code>&#8216;, stdout will be used. This setting is mandatory.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To merge two capture files together, 100 seconds apart use: </p>
 <pre>

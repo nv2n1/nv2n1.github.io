@@ -17,7 +17,7 @@ description: "cjdnslog — display cjdroute log messages"
 <p> With no options, cjdnslog logs everything.</p>
 <dl>
 <dt>&bull;</dt>
-<dd> <code>&#8211;help</code> Print usage summary.</dd>
+<dd> <code>--help</code> Print usage summary.</dd>
 <dt>&bull;</dt>
 <dd> <code>-f source_file.c</code> Restrict output to log messages generated in source_file.c.</dd>
 <dt>&bull;</dt>
@@ -39,7 +39,7 @@ description: "cjdnslog — display cjdroute log messages"
 <p> With no options, cjdnslog logs everything.</p>
 <dl>
 <dt>&bull;</dt>
-<dd> <code>&#8211;help</code> Print usage summary.</dd>
+<dd> <code>--help</code> Print usage summary.</dd>
 <dt>&bull;</dt>
 <dd> <code>-f source_file.c</code> Restrict output to log messages generated in source_file.c.</dd>
 <dt>&bull;</dt>

@@ -4,6 +4,7 @@ name: "ncl_ppdipo"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ppdipo/"
+description: "PPDIPO - generates and returns the boundary of the \"difference\" polygon, which consists of all points that are inside the subject polygon but not inside the..."
 ---
 
 PPDIPO - generates and returns the boundary of the &quot;difference&quot; polygon, which consists of all points that are inside the subject polygon but not inside the clip polygon.

@@ -4,6 +4,7 @@ name: "pbs_get_server_list"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-pbs_get_server_list/"
+description: "pbs_get_server_list - get a list of pbs server names"
 ---
 
 pbs_get_server_list - get a list of pbs server names

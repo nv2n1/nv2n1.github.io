@@ -18,11 +18,9 @@ description: "git-relink – Hardlink common objects in local repositories"
 <h2>OPTIONS</h2>
 <p> &#8211;safe</p>
 <dl>
-<dt>
-</dt><dd> Stops if two objects with the same hash exist but have different sizes. Default is to warn and continue.</dd></dl>
+<dd> Stops if two objects with the same hash exist but have different sizes. Default is to warn and continue.</dd></dl>
 <p> &lt;dir&gt;</p>
 <dl>
-<dt>
-</dt><dd> Directories containing a .git/objects/ subdirectory.</dd></dl>
+<dd> Directories containing a .git/objects/ subdirectory.</dd></dl>
 <h2>GIT</h2>
 <p> Part of the <code><a href="/docs/linux/man/1-git/">git</a></code>(1) suite </p>

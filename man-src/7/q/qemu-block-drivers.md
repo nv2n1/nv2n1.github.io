@@ -16,18 +16,16 @@ description: "qemu-block-drivers – QEMU block drivers reference"
 <dt><code>raw</code></dt>
 <dd>Raw disk image format. This format has the advantage of being simple and easily exportable to all other emulators. If your file system supports <i>holes</i> (for example in ext2 or ext3 on Linux or NTFS on Windows), then only the written sectors will reserve space. Use <tt>&quot;qemu-img info&quot;</tt> to know the real size used by the image or <tt>&quot;ls -ls&quot;</tt> on Unix/Linux. Supported options:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&quot;preallocation&quot;</dt>
 <dd>Preallocation mode (allowed values: <tt>&quot;off&quot;</tt>, <tt>&quot;falloc&quot;</tt>, <tt>&quot;full&quot;</tt>). <tt>&quot;falloc&quot;</tt> mode preallocates space for image by calling <code>posix_fallocate()</code>. <tt>&quot;full&quot;</tt> mode preallocates space for image by writing data to underlying storage. This data may or may not be zero, depending on the storage location.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>qcow2</code></dt>
 <dd>QEMU image format, the most versatile format. Use it to have smaller images (useful if your filesystem does not supports holes, for example on Windows), zlib based compression and support of multiple VM snapshots. Supported options:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&quot;compat&quot;</dt>
 <dd>Determines the qcow2 version to use. <tt>&quot;compat=0.10&quot;</tt> uses the traditional image format that can be read by any QEMU since 0.10. <tt>&quot;compat=1.1&quot;</tt> enables image format extensions that only QEMU 1.1 and newer understand (this is the default). Amongst others, this includes zero clusters, which allow efficient copy-on-read for sparse images.</dd>
 <dt>&quot;backing_file&quot;</dt>
@@ -39,8 +37,7 @@ description: "qemu-block-drivers – QEMU block drivers reference"
 <dt>&quot;encrypt.format&quot;</dt>
 <dd>If this is set to <tt>&quot;luks&quot;</tt>, it requests that the qcow2 payload (not qcow2 header) be encrypted using the LUKS format. The passphrase to use to unlock the LUKS key slot is given by the <tt>&quot;encrypt.key-secret&quot;</tt> parameter. LUKS encryption parameters can be tuned with the other <tt>&quot;encrypt.*&quot;</tt> parameters. If this is set to <tt>&quot;aes&quot;</tt>, the image is encrypted with 128-bit AES-CBC. The encryption key is given by the <tt>&quot;encrypt.key-secret&quot;</tt> parameter. This encryption format is considered to be flawed by modern cryptography standards, suffering from a number of design problems:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>-&lt;The AES-CBC cipher is used with predictable initialization vectors based&gt;</dt>
 <dd>on the sector number. This makes it vulnerable to chosen plaintext attacks which can reveal the existence of encrypted data.</dd>
 <dt>-&lt;The user passphrase is directly used as the encryption key. A poorly&gt;</dt>
@@ -74,12 +71,11 @@ description: "qemu-block-drivers – QEMU block drivers reference"
 <dd>If this option is set to <tt>&quot;on&quot;</tt>, it will turn off COW of the file. It&#8217;s only valid on btrfs, no effect on other file systems. Btrfs has low performance when hosting a VM image file, even more when the guest on the VM also using btrfs as file system. Turning off COW is a way to mitigate this bad performance. Generally there are two ways to turn off COW on btrfs: a) Disable it by mounting with nodatacow, then all newly created files will be NOCOW. b) For an empty file, add the NOCOW file attribute. That&#8217;s what this option does. Note: this option is only valid to new or empty files. If there is an existing file which is COW and has data blocks already, it couldn&#8217;t be changed to NOCOW by setting <tt>&quot;nocow=on&quot;</tt>. One can issue <tt>&quot;lsattr filename&quot;</tt> to check if the NOCOW flag is set or not (Capital &#8216;C&#8217; is NOCOW flag).</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>qed</code></dt>
 <dd>Old QEMU image format with support for backing files and compact image files (when your filesystem or transport medium does not support holes). When converting QED images to qcow2, you might want to consider using the <tt>&quot;lazy_refcounts=on&quot;</tt> option to get a more QED-like behaviour. Supported options:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&quot;backing_file&quot;</dt>
 <dd>File name of a base image (see <code>create</code> subcommand).</dd>
 <dt>&quot;backing_fmt&quot;</dt>
@@ -90,12 +86,11 @@ description: "qemu-block-drivers – QEMU block drivers reference"
 <dd>Changes the number of clusters per L1/L2 table (must be power-of-2 between 1 and 16). There is normally no need to change this value but this option can be used for performance benchmarking.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>qcow</code></dt>
 <dd>Old QEMU image format with support for backing files, compact image files, encryption and compression. Supported options:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&quot;backing_file&quot;</dt>
 <dd>File name of a base image (see <code>create</code> subcommand)</dd>
 <dt>&quot;encryption&quot;</dt>
@@ -106,12 +101,11 @@ description: "qemu-block-drivers – QEMU block drivers reference"
 <dd>Provides the ID of a <tt>&quot;secret&quot;</tt> object that contains the encryption key (<tt>&quot;encrypt.format=aes&quot;</tt>).</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>luks</code></dt>
 <dd>LUKS v1 encryption format, compatible with Linux dm-crypt/cryptsetup Supported options:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&quot;key-secret&quot;</dt>
 <dd>Provides the ID of a <tt>&quot;secret&quot;</tt> object that contains the passphrase.</dd>
 <dt>&quot;cipher-alg&quot;</dt>
@@ -128,17 +122,16 @@ description: "qemu-block-drivers – QEMU block drivers reference"
 <dd>Amount of time, in milliseconds, to use for PBKDF algorithm per key slot. Defaults to <tt>2000</tt>.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>vdi</code></dt>
 <dd>VirtualBox 1.1 compatible image format. Supported options:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&quot;static&quot;</dt>
 <dd>If this option is set to <tt>&quot;on&quot;</tt>, the image is created with metadata preallocation.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>vmdk</code></dt>
 <dd>VMware 3 and 4 compatible image format. </dd>
 <pre><code>Supported options:
@@ -212,13 +205,10 @@ min 1 MB.</code></pre>
 <p>What you should <i>never</i> do:</p>
 <dl>
 <dt>*&lt;use non-ASCII filenames ;&gt;</dt>
-<dd>
-</dd><dt>*&lt;use &quot;-snapshot&quot; together with &quot;:rw:&quot; ;&gt;</dt>
-<dd>
-</dd><dt>*&lt;expect it to work when loadvm&#8217;ing ;&gt;</dt>
-<dd>
-</dd><dt>*&lt;write to the FAT directory on the host system while accessing it with the guest system.&gt;</dt>
-<dd></dd></dl>
+<dt>*&lt;use &quot;-snapshot&quot; together with &quot;:rw:&quot; ;&gt;</dt>
+<dt>*&lt;expect it to work when loadvm&#8217;ing ;&gt;</dt>
+<dt>*&lt;write to the FAT directory on the host system while accessing it with the guest system.&gt;</dt>
+</dl>
 <p> <i></i><i>NBD</i><i> access</i> QEMU can access directly to block device exported using the Network Block Device protocol. </p>
 <pre> qemu-system-x86_64 linux.img -hdb <a href="nbd://my_nbd_server.mydomain.org:1024/">nbd://my_nbd_server.mydomain.org:1024/</a></pre>
 <p>If the NBD server is located on the same host, you can use an unix socket instead of an inet socket: </p>

@@ -4,6 +4,7 @@ name: "ncl_c_nnsetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_nnsetc/"
+description: "c_nnsetc - Set char valued parameters"
 ---
 
 c_nnsetc - Set char valued parameters

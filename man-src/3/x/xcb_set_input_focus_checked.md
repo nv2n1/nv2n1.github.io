@@ -19,8 +19,7 @@ xcb_void_cookie_t xcb_set_input_focus(xcb_connection_t *conn, uint8_t revert_to,
 <dt><i>revert_to</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_INPUT_FOCUS_NONE</i></dt>
 <dd>The focus reverts to <i>XCB_NONE</i>, so no window will have the input focus.</dd>
 <dt><i>XCB_INPUT_FOCUS_POINTER_ROOT</i></dt>

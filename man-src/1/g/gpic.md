@@ -15,7 +15,7 @@ description: "pic – compile pictures for troff or TeX"
 <p> This manual page describes the GNU version of <code>pic</code>, which is part of the groff document formatting system. <code>pic</code> compiles descriptions of pictures embedded within <code>troff</code> or TeX input files into commands that are understood by TeX or <code>troff</code>. Each picture starts with a line beginning with <code>.PS</code> and ends with a line beginning with <code>.PE</code>. Anything outside of <code>.PS</code> and <code>.PE</code> is passed through without change. </p>
 <p> It is the user&#8217;s responsibility to provide appropriate definitions of the <code>PS</code> and <code>PE</code> macros. When the macro package being used does not supply such definitions (for example, old versions of -ms), appropriate definitions can be obtained with <code>-mpic</code>: These will center each picture.</p>
 <h2>OPTIONS</h2>
-<p> Options that do not take arguments may be grouped behind a single <code>&#8211;</code>. The special option <code>&#8212;</code> can be used to mark the end of the options. A filename of <code>&#8211;</code> refers to the standard input.</p>
+<p> Options that do not take arguments may be grouped behind a single <code>--</code>. The special option <code>&#8212;</code> can be used to mark the end of the options. A filename of <code>--</code> refers to the standard input.</p>
 <dl>
 <dt><code>-C</code></dt>
 <dd> Recognize <code>.PS</code> and <code>.PE</code> even when followed by a character other than space or newline.</dd>
@@ -42,13 +42,11 @@ description: "pic – compile pictures for troff or TeX"
 <h2>USAGE</h2>
 <p> This section describes only the differences between GNU <code>pic</code> and the original version of <code>pic</code>. Many of these differences also apply to newer versions of Unix <code>pic</code>. A complete documentation is available in the file </p>
 <dl>
-<dt>
-</dt><dd> <i>/usr/share/doc/groff-base/pic.ms.gz</i></dd></dl>
+<dd> <i>/usr/share/doc/groff-base/pic.ms.gz</i></dd></dl>
 <h3>TeX mode</h3>
 <p> TeX mode is enabled by the <code>-t</code> option. In TeX mode, <code>pic</code> will define a vbox called <code>\graph</code> for each picture. Use the <code>figname</code> command to change the name of the vbox. You must yourself print that vbox using, for example, the command</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code></code> </p>
 <dl>
 <dd> <p> <code>\centerline{\box\graph}</code> </p>
@@ -81,7 +79,7 @@ description: "pic – compile pictures for troff or TeX"
 <dd> <p> Concatenate the arguments and pass them through as a line to troff or TeX. Each <i>arg</i> must be an expression, a position, or text. This has a similar effect to a line beginning with <code>.</code> or <code>\</code>, but allows the values of variables to be passed through. For example, </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>.PS
 x = 14
@@ -94,7 +92,7 @@ command &quot;.ds string x is &quot; x &quot;.&quot;
 <dd> <p> prints </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>x is 14.</code> </p>
  </dd></dl>
@@ -106,12 +104,12 @@ command &quot;.ds string x is &quot; x &quot;.&quot;
 <dd> <p> Include <i>filename</i> at this point in the file. </p>
  </dd>
 <dt><code>copy</code> [<code>&quot;,</code><i>filename/</i><code>&quot;</code>] <code>thru</code><i>X</i><i>body</i><i>X</i> [<code>until</code><code>&quot;,</code><i>word</i><code>&quot;</code>]</dt>
-<dd>  </dd>
+
 <dt><code>copy</code> [<code>&quot;,</code><i>filename/</i><code>&quot;</code>] <code>thru</code><i>macro</i> [<code>until</code><code>&quot;,</code><i>word</i><code>&quot;</code>]</dt>
 <dd> <p> This construct does <i>body</i> once for each line of <i>filename</i>; the line is split into blank-delimited words, and occurrences of <code>$</code><i>i</i> in <i>body</i>, for <i>i</i> between 1 and 9, are replaced by the <i>i</i>-th word of the line. If <i>filename</i> is not given, lines are taken from the current input up to <code>.PE</code>. If an <code>until</code> clause is specified, lines will be read only until a line the first word of which is <i>word</i>; that line will then be discarded. <i>X</i> can be any character not occurring in <i>body</i>. For example, </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>.PS
 copy thru % circle at ($1,$2) % until &quot;END&quot;
@@ -127,7 +125,7 @@ box
 <dd> <p> is equivalent to </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>.PS
 circle at (1,2)
@@ -153,7 +151,7 @@ box
 <dd> <p> This is similar to <code>=</code> except <i>variable</i> must already be defined, and <i>expr</i> will be assigned to <i>variable</i> without creating a variable local to the current block. (By contrast, <code>=</code> defines the variable in the current block if it is not already defined there, and then changes the value in the current block only.) For example, the following: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>.PS
 x = 3
@@ -170,7 +168,7 @@ print x &quot; &quot; y
 <dd> <p> prints </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>5 3</code> </p>
  </dd></dl>

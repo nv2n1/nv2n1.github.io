@@ -24,9 +24,9 @@ description: "gammu-smsd-files – gammu-smsd(1) backend using filesystem as a m
  &#8211; OUT&lt;priority&gt;&lt;date&gt;_&lt;time&gt;_&lt;serialno&gt;_&lt;phone_number&gt;_&lt;anything&gt;.&lt;ext&gt;&lt;options&gt; Explanation of fields: <code>&lt;priority&gt;</code> &#8211; an alphabetic character (A-Z) A = highest priority<br/>
  <code>&lt;ext&gt;</code> &#8211; txt for normal text SMS<br/>
  <code>&lt;options&gt;</code> &#8211; Options appended to the extension applying to text SMS:<br/>
-&nbsp;<wbr><code>d</code>&nbsp;<wbr>&#8211; delivery report requested<br/>
-&nbsp;<wbr><code>f</code>&nbsp;<wbr>&#8211; flash SMS<br/>
-&nbsp;<wbr><code>b</code>&nbsp;<wbr>&#8211; WAP bookmark as name,URL For example OUTG20040620_193810_123_+4512345678_xpq.txtdf is a flash text SMS requesting delivery reports. Other fields are same as for received messages. SMSes will be transmitted sequentially based on the file name. The contents of the file is the SMS to be transmitted (in Unicode or standard character set). The contents of the file is the SMS to be transmitted (in Unicode or standard character set), for WAP bookmarks it is split on as Name,URL, for text messages whole file content is used. Please note that if file is not in Unicode, encoding is detected based on locales, which do not have to be configured if SMSD is running from init script. If this is your case, please add locales definition to init script. </p>
+&nbsp;<code>d</code>&nbsp;&#8211; delivery report requested<br/>
+&nbsp;<code>f</code>&nbsp;&#8211; flash SMS<br/>
+&nbsp;<code>b</code>&nbsp;&#8211; WAP bookmark as name,URL For example OUTG20040620_193810_123_+4512345678_xpq.txtdf is a flash text SMS requesting delivery reports. Other fields are same as for received messages. SMSes will be transmitted sequentially based on the file name. The contents of the file is the SMS to be transmitted (in Unicode or standard character set). The contents of the file is the SMS to be transmitted (in Unicode or standard character set), for WAP bookmarks it is split on as Name,URL, for text messages whole file content is used. Please note that if file is not in Unicode, encoding is detected based on locales, which do not have to be configured if SMSD is running from init script. If this is your case, please add locales definition to init script. </p>
 <h2>Example</h2>
 <p>Example of the &#8216;detail&#8217; inbox format:  </p>
 <pre>[SMSBackup000]

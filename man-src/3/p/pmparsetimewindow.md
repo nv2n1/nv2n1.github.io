@@ -10,7 +10,7 @@ description: "pmParseTimeWindow – parse time window command line arguments"
 <p><code>pmParseTimeWindow</code> &#8211; parse time window command line arguments</p>
 <h2>C Synopsis</h2>
 <p><code> #include &lt;pcp/pmapi.h&gt; </p>
-<p> int pmParseTimeWindow(const char *</code><i>swStart</i>, const char&nbsp;<wbr>*<i>swEnd</i>, const char&nbsp;<wbr>*<i>swAlign</i>, const char&nbsp;<wbr>*<i>swOffset</i>, const struct timeval&nbsp;<wbr>*<i>logStart</i>, const struct timeval&nbsp;<wbr>*<i>logEnd</i>, struct timeval&nbsp;<wbr>*<i>rsltStart</i>, struct timeval&nbsp;<wbr>*<i>rsltEnd</i>, struct timeval&nbsp;<wbr>*<i>rsltOffset</i>, char&nbsp;<wbr>**<i>errMsg</i>); </p>
+<p> int pmParseTimeWindow(const char *</code><i>swStart</i>, const char&nbsp;*<i>swEnd</i>, const char&nbsp;*<i>swAlign</i>, const char&nbsp;*<i>swOffset</i>, const struct timeval&nbsp;*<i>logStart</i>, const struct timeval&nbsp;*<i>logEnd</i>, struct timeval&nbsp;*<i>rsltStart</i>, struct timeval&nbsp;*<i>rsltEnd</i>, struct timeval&nbsp;*<i>rsltOffset</i>, char&nbsp;**<i>errMsg</i>); </p>
 <p> cc &#8230; -lpcp</p>
 <h2>Description</h2>
 <p><code>pmParseTimeWindow</code> is designed to encapsulate the interpretation of the <code>-S</code>, <code>-T</code>, <code>-A</code> and <code>-O</code> command line options used by Performance Co-Pilot (PCP) applications to define a time window of interest. The time window is defined by a start time and an end time that constrains the time interval during which the PCP application will retrieve and display performance metrics. In the absence of the <code>-O</code> and <code>-A</code> options to specify an initial sample time origin and time alignment (see below), the PCP application will retrieve the first sample at the start of the time window. </p>

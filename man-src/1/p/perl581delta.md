@@ -98,14 +98,14 @@ description: "perl581delta – what is new for perl v5.8.1"
 <p> The following modules and pragmata have been updated since Perl 5.8.0: </p>
 <dl>
 <dt>base</dt>
-<dd>  </dd>
+
 <dt>B::Bytecode</dt>
 <dd> <p> In much better shape than it used to be. Still far from perfect, but maybe worth a try. </p>
  </dd>
 <dt>B::Concise</dt>
-<dd>  </dd>
+
 <dt>B::Deparse</dt>
-<dd>  </dd>
+
 <dt>Benchmark</dt>
 <dd> <p> An optional feature, <code>&quot;:hireswallclock&quot;</code>, now allows for high resolution wall clock times (uses Time::HiRes). </p>
  </dd>
@@ -116,7 +116,7 @@ description: "perl581delta – what is new for perl v5.8.1"
 <dd> <p> Now has bytes::substr. </p>
  </dd>
 <dt>CGI</dt>
-<dd>  </dd>
+
 <dt>charnames</dt>
 <dd> <p> One can now have custom character name aliases. </p>
  </dd>
@@ -127,41 +127,41 @@ description: "perl581delta – what is new for perl v5.8.1"
 <dd> <p> A new option, Pair, allows choosing the separator between hash keys and values. </p>
  </dd>
 <dt>DB_File</dt>
-<dd>  </dd>
+
 <dt>Devel::PPPort</dt>
-<dd>  </dd>
+
 <dt>Digest::MD5</dt>
-<dd>  </dd>
+
 <dt>Encode</dt>
 <dd> <p> Significant updates on the encoding pragma functionality (tr/// and the DATA filehandle, formats). </p>
 <p> If a filehandle has been marked as to have an encoding, unmappable characters are detected already during input, not later (when the corrupted data is being used). </p>
 <p> The ISO 8859-6 conversion table has been corrected (the 0x30..0x39 erroneously mapped to U+0660..U+0669, instead of U+0030..U+0039). The GSM 03.38 conversion did not handle escape sequences correctly. The UTF-7 encoding has been added (making Encode feature-complete with Unicode::String). </p>
  </dd>
 <dt>fields</dt>
-<dd>  </dd>
+
 <dt>libnet</dt>
-<dd>  </dd>
+
 <dt>Math::BigInt</dt>
 <dd> <p> A lot of bugs have been fixed since v1.60, the version included in Perl v5.8.0. Especially noteworthy are the bug in Calc that caused div and mod to fail for some large values, and the fixes to the handling of bad inputs. </p>
 <p> Some new features were added, e.g. the <code>broot()</code> method, you can now pass parameters to <code>config()</code> to change some settings at runtime, and it is now possible to trap the creation of NaN and infinity. </p>
 <p> As usual, some optimizations took place and made the math overall a tad faster. In some cases, quite a lot faster, actually. Especially alternative libraries like Math::BigInt::GMP benefit from this. In addition, a lot of the quite clunky routines like <code>fsqrt()</code> and <code>flog()</code> are now much much faster. </p>
  </dd>
 <dt>MIME::Base64</dt>
-<dd>  </dd>
+
 <dt>NEXT</dt>
 <dd> <p> Diamond inheritance now works. </p>
  </dd>
 <dt>Net::Ping</dt>
-<dd>  </dd>
+
 <dt>PerlIO::scalar</dt>
 <dd> <p> Reading from non-string scalars (like the special variables, see perlvar) now works. </p>
  </dd>
 <dt>podlators</dt>
-<dd>  </dd>
+
 <dt>Pod::LaTeX</dt>
-<dd>  </dd>
+
 <dt>PodParsers</dt>
-<dd>  </dd>
+
 <dt>Pod::Perldoc</dt>
 <dd> <p> Complete rewrite. As a side-effect, no longer refuses to startup when run by root. </p>
  </dd>
@@ -190,16 +190,16 @@ description: "perl581delta – what is new for perl v5.8.1"
 </code></pre>
  </dd>
 <dt>Term::ANSIcolor</dt>
-<dd>  </dd>
+
 <dt>Test::Harness</dt>
 <dd> <p> Now much more picky about extra or missing output from test scripts. </p>
  </dd>
 <dt>Test::More</dt>
-<dd>  </dd>
+
 <dt>Test::Simple</dt>
-<dd>  </dd>
+
 <dt>Text::Balanced</dt>
-<dd>  </dd>
+
 <dt>Time::HiRes</dt>
 <dd> <p> Use of <code>nanosleep()</code>, if available, allows mixing subsecond sleeps with alarms. </p>
  </dd>
@@ -210,11 +210,11 @@ description: "perl581delta – what is new for perl v5.8.1"
 <dd> <p> Many memory leaks have been fixed. </p>
  </dd>
 <dt>Unicode::Collate</dt>
-<dd>  </dd>
+
 <dt>Unicode::Normalize</dt>
-<dd>  </dd>
+
 <dt>Win32::GetFolderPath</dt>
-<dd>  </dd>
+
 <dt>Win32::GetOSVersion</dt>
 <dd> <p> Now returns extra information. </p>
  </dd></dl>

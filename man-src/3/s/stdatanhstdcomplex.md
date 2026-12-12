@@ -4,6 +4,7 @@ name: "stdatanhstdcomplex"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatanhstdcomplex/"
+description: "std::atanh(std::complex) - std::atanh(std::complex)"
 ---
 
 std::atanh(std::complex) - std::atanh(std::complex)
@@ -74,25 +75,25 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;atanh(2.000000,0.000000) = (0.549306,1.570796) 
-&nbsp;<wbr>&nbsp;atanh(2.000000,-0.000000) (the other side of the cut) = (0.549306,-1.570796) 
-&nbsp;<wbr>&nbsp;atanh(1.000000,2.000000) = (0.173287,1.178097) 
-&nbsp;<wbr>&nbsp;atan(-2.000000,1.000000)/i = (0.173287,1.178097)
+&nbsp;&nbsp;atanh(2.000000,0.000000) = (0.549306,1.570796) 
+&nbsp;&nbsp;atanh(2.000000,-0.000000) (the other side of the cut) = (0.549306,-1.570796) 
+&nbsp;&nbsp;atanh(1.000000,2.000000) = (0.173287,1.178097) 
+&nbsp;&nbsp;atan(-2.000000,1.000000)/i = (0.173287,1.178097)
 
 <h2>See also</h2>
 
 asinh(std::complex) computes area hyperbolic sine of a complex number 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 acosh(std::complex) computes area hyperbolic cosine of a complex number 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;computes hyperbolic tangent of a complex number 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;computes hyperbolic tangent of a complex number 
 tanh(std::complex) <i>(function template)</i> 
 atanh 
 atanhf 
 atanhl computes the inverse hyperbolic tangent (artanh(x)) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

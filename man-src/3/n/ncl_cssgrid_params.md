@@ -4,6 +4,7 @@ name: "ncl_cssgrid_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cssgrid_params/"
+description: "cssgrid_params - This document briefly describes all the internal parameters of Cssgrid."
 ---
 
 cssgrid_params - This document briefly describes all the internal parameters of Cssgrid. 

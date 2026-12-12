@@ -4,6 +4,7 @@ name: "ncl_ezisos"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ezisos/"
+description: "EZISOS - Draws an isosurface."
 ---
 
 EZISOS - Draws an isosurface. 

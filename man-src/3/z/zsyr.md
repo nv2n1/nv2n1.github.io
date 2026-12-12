@@ -22,7 +22,7 @@ description: "zsyr.f –"
  A := alpha*x*x**H + A,
  where alpha is a complex scalar, x is an n element vector and A is an
  n by n symmetric matrix.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -75,7 +75,7 @@ description: "zsyr.f –"
  in the calling (sub) program. LDA must be at least
  max( 1, N ).
  Unchanged on exit.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -52,7 +52,7 @@ description: "mupdf – MuPDF is a lightweight PDF viewer written in portable C"
 <dd> Rotate page left (counter-clockwise) or right (clockwise).</dd>
 <dt><code>h, j, k, l</code></dt>
 <dd> Pan page left, down, up, or right.</dd>
-<dt><code>+, &#8211;</code></dt>
+<dt><code>+, --</code></dt>
 <dd> Zoom in or out.</dd>
 <dt><code>W, H</code></dt>
 <dd> Zoom page to exactly fit width or height of window.</dd>

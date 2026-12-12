@@ -62,8 +62,7 @@ description: "FvwmWinList – the fvwm window list module"
 <dt>*FvwmWinList: LeftJustify</dt>
 <dd>By default, FvwmWinList will center the icon text in the icon. This option causes it to be justified flush with the left edge of the icon. This option is turned on when MiniIcons are used. </dd>
 <dt>*FvwmWinList: MinWidth <i>width</i></dt>
-<dd>
-</dd><dt>*FvwmWinList: MaxWidth <i>width</i></dt>
+<dt>*FvwmWinList: MaxWidth <i>width</i></dt>
 <dd>Specify the minimum and maximum widths that the buttons will shrink or grow to. The buttons will normally size to fit the longest name, but certain applications produce icon titles that can easily fill the screen. Setting these parameters constrains the size of the buttons to be between the two values. Setting them identically will fix the size of the buttons. Setting Max &lt; Min will have unpredictable results. </dd>
 <dt>*FvwmWinList: TruncateLeft</dt>
 <dd>If names get truncated because of the setting of <code>FvwmWinList: MaxWidth</code>, they will normally get truncated on the right, so only the start of the names are visible. Setting this resource will cause them to get truncated on the left, so that the end of names are visible. This is useful when the window title contains a directory and file name, for example. </dd>
@@ -103,8 +102,8 @@ AddToFunc DeiconifyAndRaise
 *FvwmWinList: NoIconAction SendToModule FvwmAnimate animate</pre>
 <h2>Author</h2>
 <p>Mike Finger (mfinger [at] mermaid.micro.umn.edu)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(Mike_Finger [at] atk.com)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(doodman on IRC, check the&nbsp;<wbr>#linux channel) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Mike_Finger [at] atk.com)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(doodman on IRC, check the&nbsp;#linux channel) </p>
 <p> Various Patches by<br/>
-John Heidemann&nbsp;<wbr>&lt;johnh [at] ficus.CS.UCLA.EDU&gt;&nbsp;<wbr>and<br/>
-Jason L Tibbitts&nbsp;<wbr>&lt;tibbs [at] tcamc.uh.edu&gt;.</p>
+John Heidemann&nbsp;&lt;johnh [at] ficus.CS.UCLA.EDU&gt;&nbsp;and<br/>
+Jason L Tibbitts&nbsp;&lt;tibbs [at] tcamc.uh.edu&gt;.</p>

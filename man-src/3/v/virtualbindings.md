@@ -22,8 +22,7 @@ description: "VirtualBindings — Bindings for virtual mouse and key events"
 <dt> &bull;</dt>
 <dd>A set of bindings based on the vendor string and optionally the vendor release of the X server. Motif searches for these bindings in the following steps:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> 0.</dt>
 <dd>If the file <code>xmbind.alias</code> exists in the user&#8217;s home directory, Motif searches this file for a pathname associated with the vendor string or with the vendor string and vendor release. If it finds such a pathname and if that file exists, Motif loads the bindings contained in that file.</dd>
 <dt> 1.</dt>
@@ -577,9 +576,9 @@ params = string { &quot;,&quot; string }</tt></pre>
 <dl COMPACT>
 <dt>s</dt>
 <dd>Shift</dd>
-<dt>c or&nbsp;<wbr>^</dt>
+<dt>c or&nbsp;^</dt>
 <dd>Ctrl (Control)</dd>
-<dt>m or&nbsp;<wbr>$</dt>
+<dt>m or&nbsp;$</dt>
 <dd>Meta</dd>
 <dt>a</dt>
 <dd>Alt</dd></dl>

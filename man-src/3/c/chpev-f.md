@@ -20,7 +20,7 @@ description: "chpev.f –"
 <dd>
 <pre> CHPEV computes all the eigenvalues and, optionally, eigenvectors of a
  complex Hermitian matrix in packed storage.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>JOBZ</i> </dd>
@@ -71,7 +71,7 @@ description: "chpev.f –"
  &gt; 0: if INFO = i, the algorithm failed to converge; i
  off-diagonal elements of an intermediate tridiagonal
  form did not converge to zero.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

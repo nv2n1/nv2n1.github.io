@@ -10,13 +10,13 @@ description: "users – print the user names of users currently logged in to the
 
 <p> users &#8211; print the user names of users currently logged in to the current host </p>
 <h2>SYNOPSIS</h2>
-<p> <code>users</code> [<i>,OPTION/</i>]&#8230; [<i>,FILE/</i>]</p>
+<p> <code>users</code> [<i>OPTION</i>]&#8230; [<i>FILE</i>]</p>
 <h2>DESCRIPTION</h2>
-<p> Output who is currently logged in according to FILE. If FILE is not specified, use <i>,/var/run/utmp/</i>. <i>,/var/log/wtmp/</i> as FILE is common.</p>
+<p> Output who is currently logged in according to FILE. If FILE is not specified, use <i>/var/run/utmp</i>. <i>/var/log/wtmp</i> as FILE is common.</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Joseph Arceneaux and David MacKenzie.</p>

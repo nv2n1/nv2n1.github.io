@@ -4,6 +4,7 @@ name: "stdmake_reverse_iterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmake_reverse_iterator/"
+description: "std::make_reverse_iterator - std::make_reverse_iterator"
 ---
 
 std::make_reverse_iterator - std::make_reverse_iterator
@@ -27,11 +28,11 @@ A std::reverse_iterator constructed from i
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class Iter &gt; 
-&nbsp;<wbr>&nbsp;constexpr std::reverse_iterator&lt;Iter&gt; make_reverse_iterator( Iter i ) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::reverse_iterator&lt;Iter&gt;(i); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt; class Iter &gt; 
+&nbsp;&nbsp;constexpr std::reverse_iterator&lt;Iter&gt; make_reverse_iterator( Iter i ) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::reverse_iterator&lt;Iter&gt;(i); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -54,12 +55,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;1, 3, 8, 10, 22, 
-&nbsp;<wbr>&nbsp;22, 10, 8, 3, 1,
+&nbsp;&nbsp;1, 3, 8, 10, 22, 
+&nbsp;&nbsp;22, 10, 8, 3, 1,
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;iterator adaptor for reverse-order traversal 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iterator adaptor for reverse-order traversal 
 reverse_iterator <i>(class template)</i> 
 rbegin returns a reverse iterator to a container or array 
 crbegin <i>(function template)</i> 

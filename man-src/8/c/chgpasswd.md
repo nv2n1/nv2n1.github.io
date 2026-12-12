@@ -19,23 +19,23 @@ description: "chgpasswd – update group passwords in batch mode"
 <p> This command is intended to be used in a large system environment where many accounts are created at a single time.</p>
 <h2>Options</h2>
 <p>The options which apply to the <code>chgpasswd</code> command are: </p>
-<p> <code>-c</code>, <code>&#8211;crypt-method</code></p>
+<p> <code>-c</code>, <code>--crypt-method</code></p>
 <dl>
 <dd>Use the specified method to encrypt the passwords. </dd>
 <p> The available methods are DES, MD5, NONE, and SHA256 or SHA512 if your libc support these methods.</dl>
-<p> <code>-e</code>, <code>&#8211;encrypted</code></p>
+<p> <code>-e</code>, <code>--encrypted</code></p>
 <dl>
 <dd>Supplied passwords are in encrypted form.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help message and exit.</dd></dl>
-<p> <code>-m</code>, <code>&#8211;md5</code></p>
+<p> <code>-m</code>, <code>--md5</code></p>
 <dl>
 <dd>Use MD5 encryption instead of DES when the supplied passwords are not encrypted.</dd></dl>
-<p> <code>-R</code>, <code>&#8211;root</code>&nbsp;<i>CHROOT_DIR</i></p>
+<p> <code>-R</code>, <code>--root</code>&nbsp;<i>CHROOT_DIR</i></p>
 <dl>
 <dd>Apply changes in the <i>CHROOT_DIR</i> directory and use the configuration files from the <i>CHROOT_DIR</i> directory.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;sha-rounds</code></p>
+<p> <code>-s</code>, <code>--sha-rounds</code></p>
 <dl>
 <dd>Use the specified number of rounds to encrypt the passwords. </dd>
 <p> The value 0 means that the system will choose the default number of rounds for the crypt method (5000). </p>

@@ -126,7 +126,7 @@ description: "collectd-java – Documentation of collectd's \"java plugin\""
 <h3>config callback</h3>
 <p>Interface: <code>org.collectd.api.CollectdConfigInterface</code> </p>
 <p> Signature: <i>int</i> <code>config</code> (<i>OConfigItem</i> ci) </p>
-<p> This method is passed a <code>OConfigItem</code> object, if both, method and configuration, are available. <code>OConfigItem</code> is the root of a tree representing the configuration for this plugin. The root itself is the representation of the <code>&lt;Plugin&nbsp;<wbr>/&gt;</code> block, so in next to all cases the children of the root are the first interesting objects. </p>
+<p> This method is passed a <code>OConfigItem</code> object, if both, method and configuration, are available. <code>OConfigItem</code> is the root of a tree representing the configuration for this plugin. The root itself is the representation of the <code>&lt;Plugin&nbsp;/&gt;</code> block, so in next to all cases the children of the root are the first interesting objects. </p>
 <p> To signal success, this method has to return zero. Anything else will be considered an error condition and the plugin will be disabled entirely. </p>
 <p> See &#8220;registerConfig&#8221; above.</p>
 <h3>init callback</h3>
@@ -260,8 +260,7 @@ description: "collectd-java – Documentation of collectd's \"java plugin\""
 <dt><code>&lt;value /&gt;</code> blocks</dt>
 <dd>The <i>value</i> blocks map one or more attributes of an <i>MBean</i> to a value list in <i>collectd</i>. There must be at least one Value block within each <i>MBean</i> block.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Type</code> type</dt>
 <dd>Sets the data set used within <i>collectd</i> to handle the values of the <i>MBean</i> attribute.</dd>
 <dt><code>InstancePrefix</code> <i>prefix</i></dt>
@@ -276,7 +275,7 @@ description: "collectd-java – Documentation of collectd's \"java plugin\""
 <dd>Sets the name of the attribute from which to read the value. You can access the keys of composite types by using a dot to concatenate the key name to the attribute name. For example: Xattrib0.key42X. If <code>Table</code> is set to <code>true</code> <i>path</i> must point to a <i>composite type</i>, otherwise it must point to a numeric type.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> <i>Connection blocks</i> </p>
 <p> Connection blocks specify <i>how</i> to connect to an <i>MBeanServer</i> and what data to retrieve. The following configuration options are available:</p>

@@ -63,11 +63,11 @@ debug()
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Turn debugging on.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show the usage message and die.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version number and exit.</dd></dl>
 <h2>AVAILABILITY</h2>
 <p> The code is licensed under the GNU GPL.  Check <a rel="nofollow" href="http://www.argon.org/~roderick/">http://www.argon.org/~roderick/</a> or CPAN for updated versions.</p>

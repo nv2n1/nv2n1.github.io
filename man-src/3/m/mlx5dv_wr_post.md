@@ -4,6 +4,7 @@ name: "mlx5dv_wr_post"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_wr_post/"
+description: "mlx5dv_wr_set_dc_addr - Attach a DC info to the last work request"
 ---
 
 mlx5dv_wr_set_dc_addr - Attach a DC info to the last work request 

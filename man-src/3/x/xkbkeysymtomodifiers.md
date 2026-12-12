@@ -11,12 +11,11 @@ description: "XkbKeysymToModifiers – Finds the set of modifiers bound to a par
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>unsigned int XkbKeysymToModifiers</code> <code>(Display *</code><i>dpy</i><code>,</code> <code>KeySym </code><i>ks</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; dpy</i></dt>
-<dd>
-</dd><dd>connection to X server</dd>
+<dd>connection to X server</dd>
 <dt><i>&#8211; ks</i></dt>
 <dd>keysym of interest</dd></dl>
 <h2>Description</h2>

@@ -115,44 +115,26 @@ enewenvironemnt<br/>
 </pre>
 <h3>Options</h3>
 <dl>
-<dt><code>-h</code> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Print this help text</dt>
-<dd>
-</dd><dt><code>-H</code> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Print extended help</dt>
-<dd>
-</dd><dt><code>-V</code> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Print version and copyright</dt>
-<dd>
-</dd><dt><code>-v</code> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Be verbose</dt>
-<dd>
-</dd><dt><code>-o</code> <i>output</i> &nbsp;<wbr>&nbsp;<wbr>&nbsp;Use given file as output</dt>
-<dd>
-</dd><dt><code>-O</code> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Overwrite already existing output file(s)</dt>
-<dd>
-</dd><dt><code>-B</code> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Use basename of single input file for output file</dt>
-<dd>
-</dd><dt><code>-I</code> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Also create .ins (install) file</dt>
-<dd>
-</dd><dt><code>-c</code> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Only use code section (like v1.0)</dt>
-<dd>
-</dd><dt><code>-r</code> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Remove existing &#8216;macro&#8217;, &#8216;macrocode&#8217;, etc. environments.</dt>
-<dd>
-</dd><dt><code>-R</code> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Do not remove existing &#8216;macro&#8217;, &#8216;macrocode&#8217;, etc. environments.</dt>
-<dd>
-</dd><dt><code>-i</code> <i>ins-file</i> &nbsp;Create .ins file with given name</dt>
-<dd>
-</dd><dt><code>-t</code> <i>template</i> &nbsp;Use this file as template instead of the default one</dt>
-<dd>
-</dd><dt><code>-T</code> <i>template</i> &nbsp;Use this file as template for the .ins file</dt>
-<dd>
-</dd><dt><code>-e</code> <i>file</i> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Export default .dtx template to file and exit</dt>
-<dd>
-</dd><dt><code>-E</code> <i>file</i> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Export default .ins template to file and exit</dt>
-<dd>
-</dd><dt><code>-D</code> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Use current date as file date</dt>
-<dd>
-</dd><dt><code>-F</code> <i>file</i> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Read more options and variables from file.</dt>
-<dd>
-</dd><dt><code>-N</code> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Do not read default config file; must be the first option</dt>
-<dd></dd></dl>
+<dt><code>-h</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print this help text</dt>
+<dt><code>-H</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print extended help</dt>
+<dt><code>-V</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print version and copyright</dt>
+<dt><code>-v</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Be verbose</dt>
+<dt><code>-o</code> <i>output</i> &nbsp;&nbsp;&nbsp;Use given file as output</dt>
+<dt><code>-O</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Overwrite already existing output file(s)</dt>
+<dt><code>-B</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use basename of single input file for output file</dt>
+<dt><code>-I</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Also create .ins (install) file</dt>
+<dt><code>-c</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Only use code section (like v1.0)</dt>
+<dt><code>-r</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Remove existing &#8216;macro&#8217;, &#8216;macrocode&#8217;, etc. environments.</dt>
+<dt><code>-R</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do not remove existing &#8216;macro&#8217;, &#8216;macrocode&#8217;, etc. environments.</dt>
+<dt><code>-i</code> <i>ins-file</i> &nbsp;Create .ins file with given name</dt>
+<dt><code>-t</code> <i>template</i> &nbsp;Use this file as template instead of the default one</dt>
+<dt><code>-T</code> <i>template</i> &nbsp;Use this file as template for the .ins file</dt>
+<dt><code>-e</code> <i>file</i> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Export default .dtx template to file and exit</dt>
+<dt><code>-E</code> <i>file</i> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Export default .ins template to file and exit</dt>
+<dt><code>-D</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use current date as file date</dt>
+<dt><code>-F</code> <i>file</i> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Read more options and variables from file.</dt>
+<dt><code>-N</code> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Do not read default config file; must be the first option</dt>
+</dl>
 <h3>Config files</h3>
 <p> A default config file either named &#8216;sty2dtx.cfg&#8217; or &#8216;.sty2dtx.cfg&#8217; is searched in the current directory, the users home directory and the directory of this script, in this order. The first one found is loaded. If none is found the &#8216;texmf&#8217; tree is searched for a &#8216;sty2dtx.cfg&#8217; config file. As with -F files the config file should contain one option or variable per line. Lines starting with &#8216;<tt>&quot;%&quot;</tt>&#8216; or &#8216;<tt>&quot;#&quot;</tt>&#8216; are ignored.</p>
 <h2>Examples</h2>

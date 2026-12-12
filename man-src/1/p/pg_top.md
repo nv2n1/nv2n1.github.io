@@ -16,45 +16,45 @@ description: "pg_top – display and update information about the top cpu Postgr
 <p> <i>pg_top</i> makes a distinction between terminals that support advanced capabilities and those that do not. This distinction affects the choice of defaults for certain options. In the remainder of this document, an &quot;intelligent&quot; terminal is one that supports cursor addressing, clear screen, and clear to end of line. Conversely, a &quot;dumb&quot; terminal is one that does not support such features. If the output of <i>pg_top</i> is redirected to a file, it acts as if it were being run on a dumb terminal.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-C, &#8211;color-mode</code></dt>
+<dt><code>-C, --color-mode</code></dt>
 <dd> Turn off the use of color in the display.</dd>
-<dt><code>-I, &#8211;hide-idle</code></dt>
+<dt><code>-I, --hide-idle</code></dt>
 <dd> Do not display idle processes. By default, pg_top displays both active and idle processes.</dd>
-<dt><code>-T, &#8211;show-tags</code></dt>
+<dt><code>-T, --show-tags</code></dt>
 <dd> List all available color tags and the current set of tests used for color highlighting, then exit.</dd>
-<dt><code>-W, &#8211;password</code></dt>
+<dt><code>-W, --password</code></dt>
 <dd> Forces pg_top to prompt for a password before connecting to a database.</dd>
-<dt><code>-b, &#8211;batch</code></dt>
+<dt><code>-b, --batch</code></dt>
 <dd> Use &quot;batch&quot; mode. In this mode, all input from the terminal is ignored. Interrupt characters (such as ^C and ^\) still have an effect. This is the default on a dumb terminal, or when the output is not a terminal.</dd>
-<dt><code>-c, &#8211;show-command</code></dt>
+<dt><code>-c, --show-command</code></dt>
 <dd> Show the command name for each process. Default is to show the full command line. This option is not supported on all platforms.</dd>
-<dt><code>-i, &#8211;interactive</code></dt>
+<dt><code>-i, --interactive</code></dt>
 <dd> Use &quot;interactive&quot; mode. In this mode, any input is immediately read for processing. See the section on &quot;Interactive Mode&quot; for an explanation of which keys perform what functions. After the command is processed, the screen will immediately be updated, even if the command was not understood. This mode is the default when standard output is an intelligent terminal.</dd>
-<dt><code>-n, &#8211;non-interactive</code></dt>
+<dt><code>-n, --non-interactive</code></dt>
 <dd> Use &quot;non-interactive&quot; mode. This is indentical to &quot;batch&quot; mode.</dd>
-<dt><code>-q, &#8211;quick-mode</code></dt>
+<dt><code>-q, --quick-mode</code></dt>
 <dd> Renice <i>pg_top</i> to -20 so that it will run faster. This can be used when the system is being very sluggish to improve the possibility of discovering the problem. This option can only be used by root.</dd>
-<dt><code>-r, &#8211;remote-mode</code></dt>
+<dt><code>-r, --remote-mode</code></dt>
 <dd> Monitor a remote database where the database is on a system other than where pg_top is running from. <i>pg_top</i> will monitor a remote database if it has the pg_proctab extension installed.</dd>
-<dt><code>-u, &#8211;show-uid</code></dt>
+<dt><code>-u, --show-uid</code></dt>
 <dd> Do not take the time to map uid numbers to usernames. Normally, <i>pg_top</i> will read as much of the file &quot;/etc/passwd&quot; as is necessary to map all the user id numbers it encounters into login names. This option disables all that, while possibly decreasing execution time. The uid numbers are displayed instead of the names.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Write version number information to stderr then exit immediately. No other processing takes place when this option is used. To see current revision information while pg_top is running, use the help command &quot;?&quot;.</dd>
-<dt><code>-s </code><i>TIME</i>, <code>&#8211;set-delay=</code><i>TIME</i></dt>
+<dt><code>-s </code><i>TIME</i>, <code>--set-delay=</code><i>TIME</i></dt>
 <dd> <i>TIME</i> Set the delay between screen updates to <i>TIME</i> seconds. The default delay between updates is seconds.</dd>
-<dt><code>-o </code><i>FIELD</i>, <code>&#8211;order-field=</code><i>FIELD</i></dt>
+<dt><code>-o </code><i>FIELD</i>, <code>--order-field=</code><i>FIELD</i></dt>
 <dd> Sort the process display area on the specified field. The field name is the name of the column as seen in the output, but in lower case. Likely values are &quot;cpu&quot;, &quot;size&quot;, &quot;res&quot;, and &quot;time&quot;, but may vary on different operating systems. Note that not all operating systems support this option.</dd>
-<dt><code>-x </code><i>COUNT</i>, <code>&#8211;set-display=</code><i>COUNT</i></dt>
+<dt><code>-x </code><i>COUNT</i>, <code>--set-display=</code><i>COUNT</i></dt>
 <dd> Show only <i>count</i> displays, then exit. A display is considered to be one update of the screen. This option allows the user to select the number of displays he wants to see before <i>pg_top</i> automatically exits. For intelligent terminals, no upper limit is set. The default is 1 for dumb terminals.</dd>
-<dt><code>-z </code><i>USERNAME</i>, <code>&#8211;show-username=</code><i>USERNAME</i></dt>
+<dt><code>-z </code><i>USERNAME</i>, <code>--show-username=</code><i>USERNAME</i></dt>
 <dd> Show only those processes owned by <i>USERNAME</i>. This option currently only accepts usernames and will not understand uid numbers.</dd>
-<dt><code>-h </code><i>HOST</i>, <code>&#8211;host=</code><i>HOST</i></dt>
+<dt><code>-h </code><i>HOST</i>, <code>--host=</code><i>HOST</i></dt>
 <dd> Specifies the host name of the machine on which the server is running. If the value begins with a slash, it is used as the directory for the Unix domain socket. The default is taken from the PGHOST environment variable, if set.</dd>
-<dt><code>-p </code><i>PORT</i>, <code>&#8211;port=</code><i>PORT</i></dt>
+<dt><code>-p </code><i>PORT</i>, <code>--port=</code><i>PORT</i></dt>
 <dd> Specifies the TCP port or local Unix domain socket file extension on which the server is listening for connections. Defaults to the PGPORT environment variable, if set.</dd>
-<dt><code>-U </code><i>USERNAME</i>, <code>&#8211;username=</code><i>USERNAME</i></dt>
+<dt><code>-U </code><i>USERNAME</i>, <code>--username=</code><i>USERNAME</i></dt>
 <dd> User name to connect as.</dd>
-<dt><code>-W, &#8211;password</code></dt>
+<dt><code>-W, --password</code></dt>
 <dd> Force pg_top to prompt for a password before connecting to a database.</dd></dl>
 <p> Both <i>COUNT</i> and <i>NUMBER</i> fields can be specified as &quot;infinite&quot;, indicating that they can stretch as far as possible. This is accomplished by using any proper prefix of the keywords &quot;infinity&quot;, &quot;maximum&quot;, or &quot;all&quot;. The default for <i>count</i> on an intelligent terminal is, in fact, <code>infinity</code><i>.</i> </p>
 <p> The environment variable <code>PG_TOP</code> is examined for options before the command line is scanned. This enables a user to set his or her own defaults. The number of processes to display can also be specified in the environment variable <code>PG_TOP</code>. The options <code>-C</code>, <code>-I</code>, and <code>-u</code> are actually toggles. A second specification of any of these options will negate the first. Thus a user who has the environment variable <code>PG_TOP</code> set to &quot;-I&quot; may use the command &quot;top -I&quot; to see idle processes.</p>
@@ -72,7 +72,7 @@ description: "pg_top – display and update information about the top cpu Postgr
 <dd> Toggle the display of the full command line.</dd>
 <dt><code>d</code></dt>
 <dd> Change the number of displays to show (prompt for new number). Remember that the next display counts as one, so typing <code>d1</code> will make <i>pg_top</i> show one final display and then immediately exit.</dd>
-<dt><code>h</code>&nbsp;<wbr>or&nbsp;<wbr><code>?</code></dt>
+<dt><code>h</code>&nbsp;or&nbsp;<code>?</code></dt>
 <dd> Display a summary of the commands (help screen). Version information is included in this display.</dd>
 <dt><code>E</code></dt>
 <dd> Display re-determined execution plan (EXPLAIN) of the SQL statement by a backend process (prompt for process id.)</dd>
@@ -144,8 +144,8 @@ description: "pg_top – display and update information about the top cpu Postgr
 <h2>AUTHOR</h2>
 <p> William LeFebvre Mark Wong</p>
 <h2>ENVIRONMENT</h2>
-<p> PG_TOP<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>user-configurable defaults for options.<br/>
- PG_TOPCOLORS<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>color specification</p>
+<p> PG_TOP<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>user-configurable defaults for options.<br/>
+ PG_TOPCOLORS<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>color specification</p>
 <h2>BUGS</h2>
 <p> As with <i><a href="/docs/linux/man/1-ps/">ps</a></i>(1), things can change while <i>pg_top</i> is collecting information for an update. The picture it gives is only a close approximation to reality.</p>
 <h2>SEE ALSO</h2>

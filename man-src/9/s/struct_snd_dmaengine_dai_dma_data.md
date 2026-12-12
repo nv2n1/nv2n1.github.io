@@ -4,6 +4,7 @@ name: "struct_snd_dmaengine_dai_dma_data"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_snd_dmaengine_dai_dma_data/"
+description: "struct_snd_dmaengine_dai_dma_data - DAI DMA configuration data"
 ---
 
 struct_snd_dmaengine_dai_dma_data - DAI DMA configuration data

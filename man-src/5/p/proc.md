@@ -18,8 +18,7 @@ description: "proc – process information pseudo-filesystem"
 <dt><code>hidepid</code>=<i>n</i> (since Linux 3.3)</dt>
 <dd>This option controls who can access the information in <i>/proc/[pid]</i> directories. The argument, <i>n</i>, is one of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>0</dt>
 <dd>Everybody may access all <i>/proc/[pid]</i> directories. This is the traditional behavior, and the default if this mount option is not specified.</dd>
 <dt>1</dt>
@@ -55,8 +54,7 @@ description: "proc – process information pseudo-filesystem"
 <dd>Before Linux 4.11, <i>root:root</i> meant the &quot;global&quot; root user ID and group ID (i.e., UID 0 and GID 0 in the initial user namespace). Since Linux 4.11, if the process is in a noninitial user namespace that has a valid mapping for user (group) ID 0 inside the namespace, then the user (group) ownership of the files under <i>/proc/[pid]</i> is instead made the same as the root user (group) ID of the namespace. This means that inside a container, things work as expected for the container &quot;root&quot; user.</dd>
 <dd>The process&#8217;s &quot;dumpable&quot; attribute may change for the following reasons:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>The attribute was explicitly set via the <code><a href="/docs/linux/man/2-prctl/">prctl</a></code>(2) <code>PR_SET_DUMPABLE</code> operation.</dd>
 <dt>*</dt>
@@ -91,12 +89,10 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/[pid]/cgroup</i> (since Linux 2.6.24)</dt>
 <dd>See <code><a href="/docs/linux/man/7-cgroups/">cgroups</a></code>(7).</dd>
 <dt><i>/proc/[pid]/clear_refs</i> (since Linux 2.6.22)</dt>
-<dd>
-</dd><dd>This is a write-only file, writable only by owner of the process.</dd>
+<dd>This is a write-only file, writable only by owner of the process.</dd>
 <dd>The following values may be written to the file:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1 (since Linux 2.6.22)</dt>
 <dd>Reset the PG_Referenced and ACCESSED/YOUNG bits for all the pages associated with the process. (Before kernel 2.6.32, writing any nonzero value to this file had this effect.)</dd>
 <dt>2 (since Linux 2.6.32)</dt>
@@ -107,8 +103,7 @@ description: "proc – process information pseudo-filesystem"
 <dd>Clearing the PG_Referenced and ACCESSED/YOUNG bits provides a method to measure approximately how much memory a process is using. One first inspects the values in the &quot;Referenced&quot; fields for the VMAs shown in <i>/proc/[pid]/smaps</i> to get an idea of the memory footprint of the process. One then clears the PG_Referenced and ACCESSED/YOUNG bits and, after some measured time interval, once again inspects the values in the &quot;Referenced&quot; fields to get an idea of the change in memory footprint of the process during the measured interval. If one is interested only in inspecting the selected mapping types, then the value 2 or 3 can be used instead of 1.</dd>
 <dd>Further values can be written to affect different properties:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>4 (since Linux 3.11)</dt>
 <dd>Clear the soft-dirty bit for all the pages associated with the process. This is used (in conjunction with <i>/proc/[pid]/pagemap</i>) by the check-point restore system to discover which pages of a process have been dirtied since the file <i>/proc/[pid]/clear_refs</i> was written to.</dd>
 <dt>5 (since Linux 4.0)</dt>
@@ -144,18 +139,18 @@ description: "proc – process information pseudo-filesystem"
 <dd>  Permission to dereference or read (<code><a href="/docs/linux/man/2-readlink/">readlink</a></code>(2)) this symbolic link is governed by a ptrace access mode <code>PTRACE_MODE_READ_FSCREDS</code> check; see <code><a href="/docs/linux/man/2-ptrace/">ptrace</a></code>(2).  </dd>
 <dd>  Under Linux 2.0 and earlier, <i>/proc/[pid]/exe</i> is a pointer to the binary which was executed, and appears as a symbolic link. A <code><a href="/docs/linux/man/2-readlink/">readlink</a></code>(2) call on this file under Linux 2.0 returns a string in the format:  </dd>
 <dd>  <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[device]:inode  </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;[device]:inode  </dd>
 <dd>  For example, [0301]:1502 would be inode 1502 on device major 03 (IDE, MFM, etc. drives) minor 01 (first partition on the first drive).  </dd>
 <dd>  <code><a href="/docs/linux/man/1-find/">find</a></code>(1) with the <i>-inum</i> option can be used to locate the file.  </dd>
 <dt><i>/proc/[pid]/fd/</i> </dt>
 <dd>  This is a subdirectory containing one entry for each file which the process has open, named by its file descriptor, and which is a symbolic link to the actual file. Thus, 0 is standard input, 1 standard output, 2 standard error, and so on.  </dd>
 <dd>  For file descriptors for pipes and sockets, the entries will be symbolic links whose content is the file type with the inode. A <code><a href="/docs/linux/man/2-readlink/">readlink</a></code>(2) call on this file returns a string in the format:  </dd>
 <dd>  <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;type:[inode]  </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;type:[inode]  </dd>
 <dd>  For example, <i>socket:[2248868]</i> will be a socket and its inode is 2248868. For sockets, that inode can be used to find more information in one of the files under <i>/proc/net/</i>.  </dd>
 <dd>  For file descriptors that have no corresponding inode (e.g., file descriptors produced by <code><a href="/docs/linux/man/2-bpf/">bpf</a></code>(2), <code><a href="/docs/linux/man/2-epoll_create/">epoll_create</a></code>(2), <code><a href="/docs/linux/man/2-eventfd/">eventfd</a></code>(2), <code><a href="/docs/linux/man/2-inotify_init/">inotify_init</a></code>(2), <code><a href="/docs/linux/man/2-perf_event_open/">perf_event_open</a></code>(2), <code><a href="/docs/linux/man/2-signalfd/">signalfd</a></code>(2), <code><a href="/docs/linux/man/2-timerfd_create/">timerfd_create</a></code>(2), and <code><a href="/docs/linux/man/2-userfaultfd/">userfaultfd</a></code>(2)), the entry will be a symbolic link with contents of the form  </dd>
 <dd>  <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;anon_inode:&lt;file-type&gt;  </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;anon_inode:&lt;file-type&gt;  </dd>
 <dd>  In many cases (but not all), the <i>file-type</i> is surrounded by square brackets.  </dd>
 <dd>  For example, an epoll file descriptor will have a symbolic link whose content is the string <i>anon_inode:[eventpoll]</i>.  </dd>
 <dd>  In a multithreaded process, the contents of this directory are not available if the main thread has already terminated (typically by calling <code><a href="/docs/linux/man/3-pthread_exit/">pthread_exit</a></code>(3)).  </dd>
@@ -175,7 +170,7 @@ description: "proc – process information pseudo-filesystem"
 <dd>  $<code> cat /proc/12015/fdinfo/4</code> pos: 1000 flags: 01002002 mnt_id: 21  </dd>
 <dd>  The fields are as follows:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><i>pos</i> </dt>
 <dd>  This is a decimal number showing the file offset.  </dd>
@@ -187,31 +182,31 @@ description: "proc – process information pseudo-filesystem"
  </dl>
  <dd>  For eventfd file descriptors (see <code><a href="/docs/linux/man/2-eventfd/">eventfd</a></code>(2)), we see (since Linux 3.8) the following fields:  </dd>
 <dd>  pos:<code>&nbsp;</code>0<br/>
- flags:<code>&nbsp;<wbr>&nbsp;</code>02<br/>
+ flags:<code>&nbsp;&nbsp;</code>02<br/>
  mnt_id:<code>&nbsp;</code>10<br/>
  eventfd-count: 40  </dd>
 <dd>  <i>eventfd-count</i> is the current value of the eventfd counter, in hexadecimal.  </dd>
 <dd>  For epoll file descriptors (see <code><a href="/docs/linux/man/7-epoll/">epoll</a></code>(7)), we see (since Linux 3.8) the following fields:  </dd>
 <dd>  pos:<code>&nbsp;</code>0<br/>
- flags:<code>&nbsp;<wbr>&nbsp;</code>02<br/>
+ flags:<code>&nbsp;&nbsp;</code>02<br/>
  mnt_id:<code>&nbsp;</code>10<br/>
  tfd: 9 events: 19 data: 74253d2500000009 tfd: 7 events: 19 data: 74253d2500000007  </dd>
 <dd>  Each of the lines beginning <i>tfd</i> describes one of the file descriptors being monitored via the epoll file descriptor (see <code><a href="/docs/linux/man/2-epoll_ctl/">epoll_ctl</a></code>(2) for some details). The <i>tfd</i> field is the number of the file descriptor. The <i>events</i> field is a hexadecimal mask of the events being monitored for this file descriptor. The <i>data</i> field is the data value associated with this file descriptor.  </dd>
 <dd>  For signalfd file descriptors (see <code><a href="/docs/linux/man/2-signalfd/">signalfd</a></code>(2)), we see (since Linux 3.8) the following fields:  </dd>
 <dd>  pos:<code>&nbsp;</code>0<br/>
- flags:<code>&nbsp;<wbr>&nbsp;</code>02<br/>
+ flags:<code>&nbsp;&nbsp;</code>02<br/>
  mnt_id:<code>&nbsp;</code>10<br/>
- sigmask:<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code>0000000000000006<br/>
+ sigmask:<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>0000000000000006<br/>
   </dd>
 <dd>  <i>sigmask</i> is the hexadecimal mask of signals that are accepted via this signalfd file descriptor. (In this example, bits 2 and 3 are set, corresponding to the signals <code>SIGINT</code> and <code>SIGQUIT</code>; see <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7).)  </dd>
 <dd>  For inotify file descriptors (see <code><a href="/docs/linux/man/7-inotify/">inotify</a></code>(7)), we see (since Linux 3.8) the following fields:  </dd>
 <dd>  pos:<code>&nbsp;</code>0<br/>
- flags:<code>&nbsp;<wbr>&nbsp;</code>00<br/>
+ flags:<code>&nbsp;&nbsp;</code>00<br/>
  mnt_id:<code>&nbsp;</code>11<br/>
  inotify wd:2 ino:7ef82a sdev:800001 mask:800afff ignored_mask:0 fhandle-bytes:8 fhandle-type:1 f_handle:2af87e00220ffd73 inotify wd:1 ino:192627 sdev:800001 mask:800afff ignored_mask:0 fhandle-bytes:8 fhandle-type:1 f_handle:27261900802dfd73  </dd>
 <dd>  Each of the lines beginning with &quot;inotify&quot; displays information about one file or directory that is being monitored. The fields in this line are as follows:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><i>wd</i> </dt>
 <dd>  A watch descriptor number (in decimal).  </dd>
@@ -225,12 +220,12 @@ description: "proc – process information pseudo-filesystem"
  <dd>  If the kernel was built with exportfs support, the path to the target file is exposed as a file handle, via three hexadecimal fields: <i>fhandle-bytes</i>, <i>fhandle-type</i>, and <i>f_handle</i>.  </dd>
 <dd>  For fanotify file descriptors (see <code><a href="/docs/linux/man/7-fanotify/">fanotify</a></code>(7)), we see (since Linux 3.8) the following fields:  </dd>
 <dd>  pos:<code>&nbsp;</code>0<br/>
- flags:<code>&nbsp;<wbr>&nbsp;</code>02<br/>
+ flags:<code>&nbsp;&nbsp;</code>02<br/>
  mnt_id:<code>&nbsp;</code>11<br/>
  fanotify flags:0 event-flags:88002 fanotify ino:19264f sdev:800001 mflags:0 mask:1 ignored_mask:0 fhandle-bytes:8 fhandle-type:1 f_handle:4f261900a82dfd73  </dd>
 <dd>  The fourth line displays information defined when the fanotify group was created via <code><a href="/docs/linux/man/2-fanotify_init/">fanotify_init</a></code>(2):  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><i>flags</i> </dt>
 <dd>  The <i>flags</i> argument given to <code><a href="/docs/linux/man/2-fanotify_init/">fanotify_init</a></code>(2) (expressed in hexadecimal).  </dd>
@@ -239,7 +234,7 @@ description: "proc – process information pseudo-filesystem"
  </dl>
  <dd>  Each additional line shown in the file contains information about one of the marks in the fanotify group. Most of these fields are as for inotify, except:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><i>mflags</i> </dt>
 <dd>  The flags associated with the mark (expressed in hexadecimal).  </dd>
@@ -252,7 +247,7 @@ description: "proc – process information pseudo-filesystem"
 <dd>  For timerfd file descriptors (see <code><a href="/docs/linux/man/2-timerfd/">timerfd</a></code>(2)), we see (since Linux 3.17) the following fields:  </dd>
 <dd>  pos: 0 flags: 02004002 mnt_id: 13 clockid: 0 ticks: 0 settime flags: 03 it_value: (7695568592, 640020877) it_interval: (0, 0)  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><i>clockid</i> </dt>
 <dd>  This is the numeric value of the clock ID (corresponding to one of the <code>CLOCK_*</code> constants defined via <i>&lt;time.h&gt;</i>) that is used to mark the progress of the timer (in this example, 0 is <code>CLOCK_REALTIME</code>).  </dd>
@@ -272,7 +267,7 @@ description: "proc – process information pseudo-filesystem"
 <dd>  #<code> cat /proc/3828/io</code> rchar: 323934931 wchar: 323929600 syscr: 632687 syscw: 632675 read_bytes: 0 write_bytes: 323932160 cancelled_write_bytes: 0  </dd>
 <dd>  The fields are as follows:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><i>rchar</i>: characters read </dt>
 <dd>  The number of bytes which this task has caused to be read from storage. This is simply the sum of bytes which this process passed to <code><a href="/docs/linux/man/2-read/">read</a></code>(2) and similar system calls. It includes things such as terminal I/O and is unaffected by whether or not actual physical disk I/O was required (the read might have been satisfied from pagecache).  </dd>
@@ -296,10 +291,10 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/[pid]/map_files/</i> (since kernel 3.3) </dt>
 <dd>  This subdirectory contains entries corresponding to memory-mapped files (see <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2)). Entries are named by memory region start and end address pair (expressed as hexadecimal numbers), and are symbolic links to the mapped files themselves. Here is an example, with the output wrapped and reformatted to fit on an 80-column display:  </dd>
 <dd>  #<code> ls -l /proc/self/map_files/</code> lr--------. 1 root root 64 Apr 16 21:31 <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;3252e00000-3252e20000 -&gt;&nbsp;/usr/lib64/ld-2.15.so ...  </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3252e00000-3252e20000 -&gt;&nbsp;/usr/lib64/ld-2.15.so ...  </dd>
 <dd>  Although these entries are present for memory regions that were mapped with the <code>MAP_FILE</code> flag, the way anonymous shared memory (regions created with the <code>MAP_ANON | MAP_SHARED</code> flags) is implemented in Linux means that such regions also appear on this directory. Here is an example where the target file is the deleted <i>/dev/zero</i> one:  </dd>
 <dd>  lrw-------. 1 root root 64 Apr 16 21:33 <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;7fc075d2f000-7fc075e6f000 -&gt;&nbsp;/dev/zero&nbsp;(deleted)  </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7fc075d2f000-7fc075e6f000 -&gt;&nbsp;/dev/zero&nbsp;(deleted)  </dd>
 <dd>  Permission to access this file is governed by a ptrace access mode <code>PTRACE_MODE_READ_FSCREDS</code> check; see <code><a href="/docs/linux/man/2-ptrace/">ptrace</a></code>(2).  </dd>
 <dd>  Until kernel version 4.3, this directory appeared only if the <code>CONFIG_CHECKPOINT_RESTORE</code> kernel configuration option was enabled.  </dd>
 <dd>  Capabilities are required to read the contents of the symbolic links in this directory: before Linux 5.9, the reading process requires <code>CAP_SYS_ADMIN</code> in the initial user namespace; since Linux 5.9, the reading process must have either <code>CAP_SYS_ADMIN</code> or <code>CAP_CHECKPOINT_RESTORE</code> in the user namespace where it resides.  </dd>
@@ -314,7 +309,7 @@ description: "proc – process information pseudo-filesystem"
 <dd>  The <i>pathname</i> field will usually be the file that is backing the mapping. For ELF files, you can easily coordinate with the <i>offset</i> field by looking at the Offset field in the ELF program headers (<i>readelf -l</i>).  </dd>
 <dd>  There are additional helpful pseudo-paths:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><i>[stack]</i> </dt>
 <dd>  The initial process&#8217;s (also known as the main thread&#8217;s) stack.  </dd>
@@ -338,7 +333,7 @@ description: "proc – process information pseudo-filesystem"
 <dd>  36 35 98:0 /mnt1 /mnt2 rw,noatime master:1 &#8211; ext3 /dev/root rw,errors=continue (1)(2)(3) (4) (5) (6) (7) (8) (9) (10) (11)  </dd>
 <dd>  The numbers in parentheses are labels for the descriptions below:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>(1)</dt>
 <dd>  mount ID: a unique ID for the mount (may be reused after <code><a href="/docs/linux/man/2-umount/">umount</a></code>(2)).  </dd>
@@ -375,7 +370,7 @@ description: "proc – process information pseudo-filesystem"
 <dd>  device /dev/sda7 mounted on /home with fstype ext3 [stats] ( 1 ) ( 2 ) (3 ) ( 4 )  </dd>
 <dd>  The fields in each line are:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>(1)</dt>
 <dd>  The name of the mounted device (or &quot;nodevice&quot; if there is no corresponding device).  </dd>
@@ -400,14 +395,14 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/[pid]/oom_score</i> (since Linux 2.6.11) </dt>
 <dd>  This file displays the current score that the kernel gives to this process for the purpose of selecting a process for the OOM-killer. A higher score means that the process is more likely to be selected by the OOM-killer. The basis for this score is the amount of memory used by the process, with increases (+) or decreases (-) for factors including:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>*</dt>
 <dd>  whether the process is privileged (-).  </dd></dl>
  </dl>
  <dd>  Before kernel 2.6.36 the following factors were also used in the calculation of oom_score:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>*</dt>
 <dd>  whether the process creates a lot of children using <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) (+);  </dd>
@@ -432,7 +427,7 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/[pid]/pagemap</i> (since Linux 2.6.25) </dt>
 <dd>  This file shows the mapping of each of the process&#8217;s virtual pages into physical page frames or swap area. It contains one 64-bit value for each virtual page, with the bits set as follows:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>63</dt>
 <dd>  If set, the page is present in RAM.  </dd>
@@ -462,7 +457,7 @@ description: "proc – process information pseudo-filesystem"
 <dd>  $ <code>PS1=&#8216;sh1# &#8216; unshare -Urnm</code> sh1# <code>mount -t tmpfs tmpfs /etc</code> # Mount empty tmpfs at /etc sh1# <code>mount --bind /usr /dev</code> # Mount /usr at /dev sh1# <code>echo $$</code> 27123  </dd>
 <dd>  In a second terminal window, in the initial mount namespace, we look at the contents of the corresponding mounts in the initial and new namespaces:  </dd>
 <dd>  $ <code>PS1=&#8216;sh2# &#8216; sudo sh</code> sh2# <code>ls /etc | wc -l</code> # In initial NS 309 sh2# <code>ls /proc/27123/root/etc | wc -l</code> # /etc in other NS 0 # The empty tmpfs dir sh2# <code>ls /dev | wc -l</code> # In initial NS 205 sh2# <code>ls /proc/27123/root/dev | wc -l</code> # /dev in other NS 11 # Actually bind <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;#&nbsp;mounted to&nbsp;/usr sh2# <code>ls /usr | wc -l</code> # /usr in initial NS 11  </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#&nbsp;mounted to&nbsp;/usr sh2# <code>ls /usr | wc -l</code> # /usr in initial NS 11  </dd>
 <dd>  In a multithreaded process, the contents of the <i>/proc/[pid]/root</i> symbolic link are not available if the main thread has already terminated (typically by calling <code><a href="/docs/linux/man/3-pthread_exit/">pthread_exit</a></code>(3)).  </dd>
 <dd>  Permission to dereference or read (<code><a href="/docs/linux/man/2-readlink/">readlink</a></code>(2)) this symbolic link is governed by a ptrace access mode <code>PTRACE_MODE_READ_FSCREDS</code> check; see <code><a href="/docs/linux/man/2-ptrace/">ptrace</a></code>(2).  </dd>
 <dt><i>/proc/[pid]/seccomp</i> (Linux 2.6.12 to 2.6.22) </dt>
@@ -479,38 +474,38 @@ description: "proc – process information pseudo-filesystem"
 <dd>  The &quot;ProtectionKey&quot; line (available since Linux 4.9, on x86 only) contains the memory protection key (see <code><a href="/docs/linux/man/7-pkeys/">pkeys</a></code>(7)) associated with the virtual memory area. This entry is present only if the kernel was built with the <code>CONFIG_X86_INTEL_MEMORY_PROTECTION_KEYS</code> configuration option (since Linux 4.6).  </dd>
 <dd>  The &quot;VmFlags&quot; line (available since Linux 3.8) represents the kernel flags associated with the virtual memory area, encoded using the following two-letter codes:  </dd>
 <dd>  <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rd&nbsp;<wbr>&nbsp;- readable <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;wr&nbsp;<wbr>&nbsp;- writable <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ex&nbsp;<wbr>&nbsp;- executable <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sh&nbsp;<wbr>&nbsp;- shared <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mr&nbsp;<wbr>&nbsp;- may read <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mw&nbsp;<wbr>&nbsp;- may write <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;me&nbsp;<wbr>&nbsp;- may execute <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ms&nbsp;<wbr>&nbsp;- may share <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gd&nbsp;<wbr>&nbsp;- stack segment grows down <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pf&nbsp;<wbr>&nbsp;- pure PFN range <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;dw&nbsp;<wbr>&nbsp;- disabled write to the mapped file <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;lo&nbsp;<wbr>&nbsp;- pages are locked in memory <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;io&nbsp;<wbr>&nbsp;- memory mapped I/O area <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sr&nbsp;<wbr>&nbsp;- sequential read advise provided <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rr&nbsp;<wbr>&nbsp;- random read advise provided <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;dc&nbsp;<wbr>&nbsp;- do not copy area on fork <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;de&nbsp;<wbr>&nbsp;- do not expand area on remapping <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ac&nbsp;<wbr>&nbsp;- area is accountable <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nr&nbsp;<wbr>&nbsp;- swap space is not reserved for the area <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ht&nbsp;<wbr>&nbsp;- area uses huge tlb pages <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sf&nbsp;<wbr>&nbsp;- perform synchronous page faults&nbsp;(since Linux 4.15) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nl&nbsp;<wbr>&nbsp;- non-linear mapping&nbsp;(removed in Linux 4.0) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ar&nbsp;<wbr>&nbsp;- architecture specific flag <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;wf&nbsp;<wbr>&nbsp;- wipe on fork&nbsp;(since Linux 4.14) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;dd&nbsp;<wbr>&nbsp;- do not include area into core dump <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sd&nbsp;<wbr>&nbsp;- soft-dirty flag&nbsp;(since Linux 3.13) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mm&nbsp;<wbr>&nbsp;- mixed map area <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;hg&nbsp;<wbr>&nbsp;- huge page advise flag <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nh&nbsp;<wbr>&nbsp;- no-huge page advise flag <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mg&nbsp;<wbr>&nbsp;- mergeable advise flag <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;um&nbsp;<wbr>&nbsp;- userfaultfd missing pages tracking&nbsp;(since Linux 4.3) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uw&nbsp;<wbr>&nbsp;- userfaultfd wprotect pages tracking&nbsp;(since Linux 4.3)  </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;rd&nbsp;&nbsp;- readable <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;wr&nbsp;&nbsp;- writable <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;ex&nbsp;&nbsp;- executable <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sh&nbsp;&nbsp;- shared <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;mr&nbsp;&nbsp;- may read <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;mw&nbsp;&nbsp;- may write <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;me&nbsp;&nbsp;- may execute <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;ms&nbsp;&nbsp;- may share <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;gd&nbsp;&nbsp;- stack segment grows down <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;pf&nbsp;&nbsp;- pure PFN range <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;dw&nbsp;&nbsp;- disabled write to the mapped file <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;lo&nbsp;&nbsp;- pages are locked in memory <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;io&nbsp;&nbsp;- memory mapped I/O area <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sr&nbsp;&nbsp;- sequential read advise provided <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;rr&nbsp;&nbsp;- random read advise provided <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;dc&nbsp;&nbsp;- do not copy area on fork <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;de&nbsp;&nbsp;- do not expand area on remapping <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;ac&nbsp;&nbsp;- area is accountable <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;nr&nbsp;&nbsp;- swap space is not reserved for the area <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;ht&nbsp;&nbsp;- area uses huge tlb pages <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sf&nbsp;&nbsp;- perform synchronous page faults&nbsp;(since Linux 4.15) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;nl&nbsp;&nbsp;- non-linear mapping&nbsp;(removed in Linux 4.0) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;ar&nbsp;&nbsp;- architecture specific flag <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;wf&nbsp;&nbsp;- wipe on fork&nbsp;(since Linux 4.14) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;dd&nbsp;&nbsp;- do not include area into core dump <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sd&nbsp;&nbsp;- soft-dirty flag&nbsp;(since Linux 3.13) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;mm&nbsp;&nbsp;- mixed map area <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;hg&nbsp;&nbsp;- huge page advise flag <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;nh&nbsp;&nbsp;- no-huge page advise flag <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;mg&nbsp;&nbsp;- mergeable advise flag <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;um&nbsp;&nbsp;- userfaultfd missing pages tracking&nbsp;(since Linux 4.3) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uw&nbsp;&nbsp;- userfaultfd wprotect pages tracking&nbsp;(since Linux 4.3)  </dd>
 <dd>  The <i>/proc/[pid]/smaps</i> file is present only if the <code>CONFIG_PROC_PAGE_MONITOR</code> kernel configuration option is enabled.  </dd>
 <dt><i>/proc/[pid]/stack</i> (since Linux 2.6.29) </dt>
 <dd>  This file provides a symbolic trace of the function calls in this process&#8217;s kernel stack. This file is provided only if the kernel was built with the <code>CONFIG_STACKTRACE</code> configuration option.  </dd>
@@ -519,7 +514,7 @@ description: "proc – process information pseudo-filesystem"
 <dd>  Status information about the process. This is used by <code><a href="/docs/linux/man/1-ps/">ps</a></code>(1). It is defined in the kernel source file <i>fs/proc/array.c</i>.  </dd>
 <dd>  The fields, in order, with their proper <code><a href="/docs/linux/man/3-scanf/">scanf</a></code>(3) format specifiers, are listed below. Whether or not certain of these fields display valid information is governed by a ptrace access mode <code>PTRACE_MODE_READ_FSCREDS</code>&nbsp;|&nbsp;<code>PTRACE_MODE_NOAUDIT</code> check (refer to <code><a href="/docs/linux/man/2-ptrace/">ptrace</a></code>(2)). If the check denies access, then the field value is displayed as 0. The affected fields are indicated with the marking [PT].  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>(1) <i>pid</i> &nbsp;%d</dt>
 <dd>  <br/>
@@ -529,7 +524,7 @@ description: "proc – process information pseudo-filesystem"
 <dt>(3) <i>state</i> &nbsp;%c</dt>
 <dd>  One of the following characters, indicating process state:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>R</dt>
 <dd>  Running  </dd>
@@ -662,37 +657,37 @@ description: "proc – process information pseudo-filesystem"
  <dt><i>/proc/[pid]/statm</i> </dt>
 <dd>  Provides information about memory usage, measured in pages. The columns are:  </dd>
 <dd>  size (1) total program size <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(same as VmSize in&nbsp;<i>/proc/[pid]/status</i>) resident (2) resident set size <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(inaccurate;&nbsp;same as VmRSS in&nbsp;<i>/proc/[pid]/status</i>) shared (3) number of resident shared pages <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(i.e., backed by a file) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(inaccurate;&nbsp;same as RssFile+RssShmem in <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>/proc/[pid]/status</i>) text (4) text (code) lib (5) library (unused since Linux 2.6; always 0) data (6) data + stack dt (7) dirty pages (unused since Linux 2.6; always 0)  </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(same as VmSize in&nbsp;<i>/proc/[pid]/status</i>) resident (2) resident set size <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(inaccurate;&nbsp;same as VmRSS in&nbsp;<i>/proc/[pid]/status</i>) shared (3) number of resident shared pages <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(i.e., backed by a file) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(inaccurate;&nbsp;same as RssFile+RssShmem in <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>/proc/[pid]/status</i>) text (4) text (code) lib (5) library (unused since Linux 2.6; always 0) data (6) data + stack dt (7) dirty pages (unused since Linux 2.6; always 0)  </dd>
 <dd>  Some of these values are inaccurate because of a kernel-internal scalability optimization. If accurate values are required, use <i>/proc/[pid]/smaps</i> or <i>/proc/[pid]/smaps_rollup</i> instead, which are much slower but provide accurate, detailed information.  </dd>
 <dt><i>/proc/[pid]/status</i> </dt>
 <dd>  Provides much of the information in <i>/proc/[pid]/stat</i> and <i>/proc/[pid]/statm</i> in a format that&#8217;s easier for humans to parse. Here&#8217;s an example:  </dd>
 <dd>  $<code> cat /proc/$$/status</code> Name: bash Umask: 0022 State: S (sleeping) Tgid: 17248 Ngid: 0 Pid: 17248 PPid: 17200 TracerPid: 0 Uid: 1000 1000 1000 1000 Gid: 100 100 100 100 FDSize: 256 Groups: 16 33 100 NStgid: 17248 NSpid: 17248 NSpgid: 17248 NSsid: 17200 VmPeak:<code>&nbsp;</code> 131168 kB<br/>
  VmSize:<code>&nbsp;</code> 131168 kB<br/>
- VmLck:<code>&nbsp;<wbr>&nbsp;</code> 0 kB<br/>
- VmPin:<code>&nbsp;<wbr>&nbsp;</code> 0 kB<br/>
- VmHWM:<code>&nbsp;<wbr>&nbsp;</code> 13484 kB<br/>
- VmRSS:<code>&nbsp;<wbr>&nbsp;</code> 13484 kB<br/>
- RssAnon:<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code> 10264 kB<br/>
- RssFile:<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code> 3220 kB<br/>
- RssShmem:<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code> 0 kB<br/>
+ VmLck:<code>&nbsp;&nbsp;</code> 0 kB<br/>
+ VmPin:<code>&nbsp;&nbsp;</code> 0 kB<br/>
+ VmHWM:<code>&nbsp;&nbsp;</code> 13484 kB<br/>
+ VmRSS:<code>&nbsp;&nbsp;</code> 13484 kB<br/>
+ RssAnon:<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code> 10264 kB<br/>
+ RssFile:<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code> 3220 kB<br/>
+ RssShmem:<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code> 0 kB<br/>
  VmData:<code>&nbsp;</code> 10332 kB<br/>
- VmStk:<code>&nbsp;<wbr>&nbsp;</code> 136 kB<br/>
- VmExe:<code>&nbsp;<wbr>&nbsp;</code> 992 kB<br/>
- VmLib:<code>&nbsp;<wbr>&nbsp;</code> 2104 kB<br/>
- VmPTE:<code>&nbsp;<wbr>&nbsp;</code> 76 kB<br/>
- VmPMD:<code>&nbsp;<wbr>&nbsp;</code> 12 kB<br/>
+ VmStk:<code>&nbsp;&nbsp;</code> 136 kB<br/>
+ VmExe:<code>&nbsp;&nbsp;</code> 992 kB<br/>
+ VmLib:<code>&nbsp;&nbsp;</code> 2104 kB<br/>
+ VmPTE:<code>&nbsp;&nbsp;</code> 76 kB<br/>
+ VmPMD:<code>&nbsp;&nbsp;</code> 12 kB<br/>
  VmSwap:<code>&nbsp;</code> 0 kB<br/>
- HugetlbPages: 0 kB <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code><code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code># 4.4<br/>
- CoreDumping:<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code>0 # 4.15<br/>
+ HugetlbPages: 0 kB <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code># 4.4<br/>
+ CoreDumping:<code>&nbsp;&nbsp;&nbsp;&nbsp;</code>0 # 4.15<br/>
  Threads: 1 SigQ: 0/3067 SigPnd: 0000000000000000 ShdPnd: 0000000000000000 SigBlk: 0000000000010000 SigIgn: 0000000000384004 SigCgt: 000000004b813efb CapInh: 0000000000000000 CapPrm: 0000000000000000 CapEff: 0000000000000000 CapBnd: ffffffffffffffff CapAmb:<code>&nbsp;</code>0000000000000000<br/>
  NoNewPrivs: 0 Seccomp: 0 Speculation_Store_Bypass: vulnerable Cpus_allowed: 00000001 Cpus_allowed_list: 0 Mems_allowed: 1 Mems_allowed_list: 0 voluntary_ctxt_switches: 150 nonvoluntary_ctxt_switches: 545  </dd>
 <dd>  The fields are as follows:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><i>Name</i> </dt>
 <dd>  Command run by this process. Strings longer than <code>TASK_COMM_LEN</code> (16) characters (including the terminating null byte) are silently truncated.  </dd>
@@ -805,7 +800,7 @@ description: "proc – process information pseudo-filesystem"
 <dd>  ID: 1 signal: 60/00007fff86e452a8 notify: signal/pid.2634 ClockID: 0 ID: 0 signal: 60/00007fff86e452a8 notify: signal/pid.2634 ClockID: 1  </dd>
 <dd>  The lines shown for each timer have the following meanings:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><i>ID</i> </dt>
 <dd>  The ID for this timer. This is not the same as the timer ID returned by <code><a href="/docs/linux/man/2-timer_create/">timer_create</a></code>(2); rather, it is the same kernel-internal ID that is available via the <i>si_timerid</i> field of the <i>siginfo_t</i> structure (see <code><a href="/docs/linux/man/2-sigaction/">sigaction</a></code>(2)).  </dd>
@@ -833,7 +828,7 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/buddyinfo</i> </dt>
 <dd>  This file contains information which is used for diagnosing memory fragmentation issues. Each line starts with the identification of the node and the name of the zone which together identify a memory region. This is then followed by the count of available chunks of a certain order in which these zones are split. The size in bytes of a certain order is given by the formula:  </dd>
 <dd>  <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(2^order)&nbsp;*&nbsp;PAGE_SIZE  </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;(2^order)&nbsp;*&nbsp;PAGE_SIZE  </dd>
 <dd>  The binary buddy allocator algorithm inside the kernel will split one chunk into two chunks of a smaller order (thus with half the size) or combine two contiguous chunks into one larger chunk of a higher order (thus with double the size) to satisfy allocation requests and to counter memory fragmentation. The order matches the column number, when starting to count at zero.  </dd>
 <dd>  For example on an x86-64 system: Node 0, zone DMA 1 1 1 0 2 1 1 0 1 1 3 Node 0, zone DMA32 65 47 4 81 52 28 13 10 5 1 404 Node 0, zone Normal 216 55 189 101 84 38 37 27 5 3 587  </dd>
 <dd>  In this example, there is one node containing three zones and there are 11 different chunk sizes. If the page size is 4 kilobytes, then the first zone called <i>DMA</i> (on x86 the first 16 megabyte of memory) has 1 chunk of 4 kilobytes (order 0) available and has 3 chunks of 4 megabytes (order 10) available.  </dd>
@@ -844,7 +839,7 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/bus/pccard</i> </dt>
 <dd>  Subdirectory for PCMCIA devices when <code>CONFIG_PCMCIA</code> is set at kernel compilation time.  </dd>
 <dt><i>/proc/bus/pccard/drivers</i> </dt>
-<dd>   </dd>
+
 <dt><i>/proc/bus/pci</i> </dt>
 <dd>  Contains various bus subdirectories and pseudo-files containing information about PCI busses, installed devices, and device drivers. Some of these files are not ASCII.  </dd>
 <dt><i>/proc/bus/pci/devices</i> </dt>
@@ -909,32 +904,32 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/kpageflags</i> (since Linux 2.6.25) </dt>
 <dd>  This file contains 64-bit masks corresponding to each physical page frame; it is indexed by page frame number (see the discussion of <i>/proc/[pid]/pagemap</i>). The bits are as follows:  </dd>
 <dd>  <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0 &#8211; KPF_LOCKED <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;1 &#8211; KPF_ERROR <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;2 &#8211; KPF_REFERENCED <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;3 &#8211; KPF_UPTODATE <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;4 &#8211; KPF_DIRTY <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;5 &#8211; KPF_LRU <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;6 &#8211; KPF_ACTIVE <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;7 &#8211; KPF_SLAB <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;8 &#8211; KPF_WRITEBACK <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;9 &#8211; KPF_RECLAIM <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;10 &#8211; KPF_BUDDY <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;11 &#8211; KPF_MMAP&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 2.6.31) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;12 &#8211; KPF_ANON&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 2.6.31) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;13 &#8211; KPF_SWAPCACHE&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 2.6.31) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;14 &#8211; KPF_SWAPBACKED&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 2.6.31) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;15 &#8211; KPF_COMPOUND_HEAD&nbsp;<wbr>&nbsp;(since Linux 2.6.31) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;16 &#8211; KPF_COMPOUND_TAIL&nbsp;<wbr>&nbsp;(since Linux 2.6.31) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;17 &#8211; KPF_HUGE&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 2.6.31) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;18 &#8211; KPF_UNEVICTABLE&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 2.6.31) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;19 &#8211; KPF_HWPOISON&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 2.6.31) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;20 &#8211; KPF_NOPAGE&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 2.6.31) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;21 &#8211; KPF_KSM&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 2.6.32) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;22 &#8211; KPF_THP&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 3.4) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;23 &#8211; KPF_BALLOON&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 3.18) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;24 &#8211; KPF_ZERO_PAGE&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 4.0) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;25 &#8211; KPF_IDLE&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(since Linux 4.3)  </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 &#8211; KPF_LOCKED <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1 &#8211; KPF_ERROR <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2 &#8211; KPF_REFERENCED <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3 &#8211; KPF_UPTODATE <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4 &#8211; KPF_DIRTY <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5 &#8211; KPF_LRU <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6 &#8211; KPF_ACTIVE <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7 &#8211; KPF_SLAB <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;8 &#8211; KPF_WRITEBACK <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;9 &#8211; KPF_RECLAIM <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;10 &#8211; KPF_BUDDY <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;11 &#8211; KPF_MMAP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 2.6.31) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;12 &#8211; KPF_ANON&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 2.6.31) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;13 &#8211; KPF_SWAPCACHE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 2.6.31) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;14 &#8211; KPF_SWAPBACKED&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 2.6.31) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;15 &#8211; KPF_COMPOUND_HEAD&nbsp;&nbsp;(since Linux 2.6.31) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;16 &#8211; KPF_COMPOUND_TAIL&nbsp;&nbsp;(since Linux 2.6.31) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;17 &#8211; KPF_HUGE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 2.6.31) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;18 &#8211; KPF_UNEVICTABLE&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 2.6.31) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;19 &#8211; KPF_HWPOISON&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 2.6.31) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;20 &#8211; KPF_NOPAGE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 2.6.31) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;21 &#8211; KPF_KSM&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 2.6.32) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;22 &#8211; KPF_THP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 3.4) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;23 &#8211; KPF_BALLOON&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 3.18) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;24 &#8211; KPF_ZERO_PAGE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 4.0) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;25 &#8211; KPF_IDLE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(since Linux 4.3)  </dd>
 <dd>  For further details on the meanings of these bits, see the kernel source file <i>Documentation/admin-guide/mm/pagemap.rst</i>. Before kernel 2.6.29, <code>KPF_WRITEBACK</code>, <code>KPF_RECLAIM</code>, <code>KPF_BUDDY</code>, and <code>KPF_LOCKED</code> did not report correctly.  </dd>
 <dd>  The <i>/proc/kpageflags</i> file is present only if the <code>CONFIG_PROC_PAGE_MONITOR</code> kernel configuration option is enabled.  </dd>
 <dt><i>/proc/ksyms</i> (Linux 1.1.23-2.5.47) </dt>
@@ -947,14 +942,14 @@ description: "proc – process information pseudo-filesystem"
 <dd>  1: POSIX ADVISORY READ 5433 08:01:7864448 128 128 2: FLOCK ADVISORY WRITE 2001 08:01:7864554 0 EOF 3: FLOCK ADVISORY WRITE 1568 00:2f:32388 0 EOF 4: POSIX ADVISORY WRITE 699 00:16:28457 0 EOF 5: POSIX ADVISORY WRITE 764 00:16:21448 0 0 6: POSIX ADVISORY READ 3548 08:01:7867240 1 1 7: POSIX ADVISORY READ 3548 08:01:7865567 1826 2335 8: OFDLCK ADVISORY WRITE -1 08:01:8713209 128 191  </dd>
 <dd>  The fields shown in each line are as follows:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>(1)</dt>
 <dd>  The ordinal position of the lock in the list.  </dd>
 <dt>(2)</dt>
 <dd>  The lock type. Values that may appear here include:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><code>FLOCK</code> </dt>
 <dd>  This is a BSD file lock created using <code><a href="/docs/linux/man/2-flock/">flock</a></code>(2).  </dd>
@@ -966,7 +961,7 @@ description: "proc – process information pseudo-filesystem"
  <dt>(3)</dt>
 <dd>  Among the strings that can appear here are the following:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><code>ADVISORY</code> </dt>
 <dd>  This is an advisory lock.  </dd>
@@ -976,7 +971,7 @@ description: "proc – process information pseudo-filesystem"
  <dt>(4)</dt>
 <dd>  The type of lock. Values that can appear here are:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><code>READ</code> </dt>
 <dd>  This is a POSIX or OFD read lock, or a BSD shared lock.  </dd>
@@ -1000,7 +995,7 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/meminfo</i> </dt>
 <dd>  This file reports statistics about memory usage on the system. It is used by <code><a href="/docs/linux/man/1-free/">free</a></code>(1) to report the amount of free and used memory (both physical and swap) on the system as well as the shared memory and buffers used by the kernel. Each line of the file consists of a parameter name, followed by a colon, the value of the parameter, and an option unit of measurement (e.g., &quot;kB&quot;). The list below describes the parameter names and the format specifier required to read the field value. Except as noted below, all of the fields have been present since at least Linux 2.6.0. Some fields are displayed only if the kernel was configured with various options; those dependencies are noted in the list.  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><i>MemTotal</i> %lu </dt>
 <dd>  Total usable RAM (i.e., physical RAM minus a few reserved bits and the kernel binary code).  </dd>
@@ -1134,11 +1129,11 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/net/dev</i> </dt>
 <dd>  The dev pseudo-file contains network device status information. This gives the number of received and sent packets, the number of errors and collisions and other basic statistics. These are used by the <code><a href="/docs/linux/man/8-ifconfig/">ifconfig</a></code>(8) program to report device status. The format is:  </dd>
 <dd>  Inter-| Receive | Transmit <br/>
-&nbsp;face |bytes&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;packets errs drop fifo frame compressed multicast|bytes&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;packets errs drop fifo colls carrier compressed <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;lo: 2776770&nbsp;<wbr>&nbsp;<wbr>&nbsp;11307&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;2776770&nbsp;<wbr>&nbsp;<wbr>&nbsp;11307&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0 <br/>
-&nbsp;<wbr>&nbsp;eth0: 1215645&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;2751&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;1782404&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;4324&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;427&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0 <br/>
-&nbsp;<wbr>&nbsp;ppp0: 1622270&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;5552&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;354130&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;5669&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0 <br/>
-&nbsp;<wbr>&nbsp;tap0:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;7714&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;81&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;7714&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;81&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0  </dd>
+&nbsp;face |bytes&nbsp;&nbsp;&nbsp;&nbsp;packets errs drop fifo frame compressed multicast|bytes&nbsp;&nbsp;&nbsp;&nbsp;packets errs drop fifo colls carrier compressed <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;lo: 2776770&nbsp;&nbsp;&nbsp;11307&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;2776770&nbsp;&nbsp;&nbsp;11307&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 <br/>
+&nbsp;&nbsp;eth0: 1215645&nbsp;&nbsp;&nbsp;&nbsp;2751&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;1782404&nbsp;&nbsp;&nbsp;&nbsp;4324&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;427&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 <br/>
+&nbsp;&nbsp;ppp0: 1622270&nbsp;&nbsp;&nbsp;&nbsp;5552&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;354130&nbsp;&nbsp;&nbsp;&nbsp;5669&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 <br/>
+&nbsp;&nbsp;tap0:&nbsp;&nbsp;&nbsp;&nbsp;7714&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;81&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7714&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;81&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0  </dd>
 <dt><i>/proc/net/dev_mcast</i> </dt>
 <dd>  Defined in <i>/usr/src/linux/net/core/dev_mcast.c</i>:  </dd>
 <dd>  indx interface_name dmi_u dmi_g dmi_address 2 eth0 1 0 01005e000001 3 eth1 1 0 01005e000001 4 eth2 1 0 01005e000001  </dd>
@@ -1161,11 +1156,11 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/net/unix</i> </dt>
 <dd>  Lists the UNIX domain sockets present within the system and their status. The format is:  </dd>
 <dd>  Num RefCount Protocol Flags Type St Inode Path <br/>
-&nbsp;0: 00000002 00000000 00000000 0001 03&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;42 <br/>
-&nbsp;1: 00000001 00000000 00010000 0001 01&nbsp;<wbr>&nbsp;1948&nbsp;/dev/printer  </dd>
+&nbsp;0: 00000002 00000000 00000000 0001 03&nbsp;&nbsp;&nbsp;&nbsp;42 <br/>
+&nbsp;1: 00000001 00000000 00010000 0001 01&nbsp;&nbsp;1948&nbsp;/dev/printer  </dd>
 <dd>  The fields are as follows:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><i>Num</i>: </dt>
 <dd>  the kernel table slot number.  </dd>
@@ -1187,11 +1182,11 @@ description: "proc – process information pseudo-filesystem"
  <dt><i>/proc/net/netfilter/nfnetlink_queue</i> </dt>
 <dd>  This file contains information about netfilter user-space queueing, if used. Each line represents a queue. Queues that have not been subscribed to by user space are not shown.  </dd>
 <dd>  <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;1&nbsp;<wbr>&nbsp;<wbr>&nbsp;4207&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;2 65535&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0&nbsp;<wbr>&nbsp;1 <br/>
-&nbsp;<wbr>&nbsp;(1)&nbsp;<wbr>&nbsp;<wbr>&nbsp;(2)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(3)(4)&nbsp;<wbr>&nbsp;(5)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(6)&nbsp;<wbr>&nbsp;<wbr>&nbsp;(7)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(8)  </dd>
+&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;4207&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;2 65535&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;1 <br/>
+&nbsp;&nbsp;(1)&nbsp;&nbsp;&nbsp;(2)&nbsp;&nbsp;&nbsp;&nbsp;(3)(4)&nbsp;&nbsp;(5)&nbsp;&nbsp;&nbsp;&nbsp;(6)&nbsp;&nbsp;&nbsp;(7)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(8)  </dd>
 <dd>  The fields in each line are:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>(1)</dt>
 <dd>  The ID of the queue. This matches what is specified in the <code>--queue-num</code> or <code>--queue-balance</code> options to the <code><a href="/docs/linux/man/8-iptables/">iptables</a></code>(8) NFQUEUE target. See <code><a href="/docs/linux/man/8-iptables-extensions/">iptables-extensions</a></code>(8) for more information.  </dd>
@@ -1237,12 +1232,12 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/stat</i> </dt>
 <dd>  kernel/system statistics. Varies with architecture. Common entries include:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><i>cpu 10132153 290696 3084719 46828483 16683 0 25195 0 175628 0</i> </dt>
 <dd>  <i>cpu0 1393280 32966 572056 13343292 6130 0 17875 0 23933 0</i> The amount of time, measured in units of USER_HZ (1/100ths of a second on most architectures, use <i>sysconf(_SC_CLK_TCK)</i> to obtain the right value), that the system (&quot;cpu&quot; line) or the specific CPU (&quot;cpu <i>N</i>&quot; line) spent in various states:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><i>user</i> </dt>
 <dd>  (1) Time spent in user mode.  </dd>
@@ -1255,7 +1250,7 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>iowait</i> (since Linux 2.5.41) </dt>
 <dd>  (5) Time waiting for I/O to complete. This value is not reliable, for the following reasons:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>1.</dt>
 <dd>  The CPU will not wait for I/O to complete; iowait is the time that a task is waiting for I/O to complete. When a CPU goes into idle state for outstanding task I/O, another task will be scheduled on this CPU.  </dd>
@@ -1317,7 +1312,7 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/sys/fs/dentry-state</i> (since Linux 2.2) </dt>
 <dd>  This file contains information about the status of the directory cache (dcache). The file contains six numbers, <i>nr_dentry</i>, <i>nr_unused</i>, <i>age_limit</i> (age in seconds), <i>want_pages</i> (pages requested by system) and two dummy values.  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>*</dt>
 <dd>  <i>nr_dentry</i> is the number of allocated dentries (dcache entries). This field is unused in Linux 2.2.  </dd>
@@ -1374,7 +1369,7 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/sys/fs/protected_fifos</i> (since Linux 4.19) </dt>
 <dd>  The value in this file is/can be set to one of the following:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>0</dt>
 <dd>  Writing to FIFOs is unrestricted.  </dd>
@@ -1387,7 +1382,7 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/sys/fs/protected_hardlinks</i> (since Linux 3.6) </dt>
 <dd>  When the value in this file is 0, no restrictions are placed on the creation of hard links (i.e., this is the historical behavior before Linux 3.6). When the value in this file is 1, a hard link can be created to a target file only if one of the following conditions is true:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>*</dt>
 <dd>  The calling process has the <code>CAP_FOWNER</code> capability in its user namespace and the file UID has a mapping in the namespace.  </dd>
@@ -1396,7 +1391,7 @@ description: "proc – process information pseudo-filesystem"
 <dt>*</dt>
 <dd>  All of the following conditions are true:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>&bull;</dt>
 <dd>  the target is a regular file;  </dd>
@@ -1413,7 +1408,7 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/sys/fs/protected_regular</i> (since Linux 4.19) </dt>
 <dd>  The value in this file is/can be set to one of the following:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>0</dt>
 <dd>  Writing to regular files is unrestricted.  </dd>
@@ -1426,7 +1421,7 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/sys/fs/protected_symlinks</i> (since Linux 3.6) </dt>
 <dd>  When the value in this file is 0, no restrictions are placed on following symbolic links (i.e., this is the historical behavior before Linux 3.6). When the value in this file is 1, symbolic links are followed only in the following circumstances:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>*</dt>
 <dd>  the filesystem UID of the process following the link matches the owner (UID) of the symbolic link (as described in <code><a href="/docs/linux/man/7-credentials/">credentials</a></code>(7), a process&#8217;s filesystem UID is normally the same as its effective UID);  </dd>
@@ -1441,7 +1436,7 @@ description: "proc – process information pseudo-filesystem"
 <dd>  The value in this file is assigned to a process&#8217;s &quot;dumpable&quot; flag in the circumstances described in <code><a href="/docs/linux/man/2-prctl/">prctl</a></code>(2). In effect, the value in this file determines whether core dump files are produced for set-user-ID or otherwise protected/tainted binaries. The &quot;dumpable&quot; setting also affects the ownership of files in a process&#8217;s <i>/proc/[pid]</i> directory, as described above.  </dd>
 <dd>  Three different integer values can be specified:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><i>0&nbsp;(default)</i></dt>
 <dd>  This provides the traditional (pre-Linux 2.6.13) behavior. A core dump will not be produced for a process which has changed credentials (by calling <code><a href="/docs/linux/man/2-seteuid/">seteuid</a></code>(2), <code><a href="/docs/linux/man/2-setgid/">setgid</a></code>(2), or similar, or by executing a set-user-ID or set-group-ID program) or whose binary does not have read permission enabled.  </dd>
@@ -1533,7 +1528,7 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/sys/kernel/randomize_va_space</i> (since Linux 2.6.12) </dt>
 <dd>  Select the address space layout randomization (ASLR) policy for the system (on architectures that support ASLR). Three values are supported for this file:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>0</dt>
 <dd>  Turn ASLR off. This is the default for architectures that don&#8217;t support ASLR, and when the kernel is booted with the <i>norandmaps</i> parameter.  </dd>
@@ -1565,7 +1560,7 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/sys/kernel/sem</i> (since Linux 2.4) </dt>
 <dd>  This file contains 4 numbers defining limits for System V IPC semaphores. These fields are, in order:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>SEMMSL</dt>
 <dd>  The maximum semaphores per semaphore set.  </dd>
@@ -1592,7 +1587,7 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/sys/kernel/sysctl_writes_strict</i> (since Linux 3.16) </dt>
 <dd>  The value in this file determines how the file offset affects the behavior of updating entries in files under <i>/proc/sys</i>. The file has three possible values:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>-1</dt>
 <dd>  This provides legacy handling, with no printk warnings. Each <code><a href="/docs/linux/man/2-write/">write</a></code>(2) must fully contain the value to be written, and multiple writes on the same file descriptor will overwrite the entire value, regardless of the file position.  </dd>
@@ -1604,7 +1599,7 @@ description: "proc – process information pseudo-filesystem"
  <dt><i>/proc/sys/kernel/sysrq</i> </dt>
 <dd>  This file controls the functions allowed to be invoked by the SysRq key. By default, the file contains 1 meaning that every possible SysRq request is allowed (in older kernel versions, SysRq was disabled by default, and you were required to specifically enable it at run-time, but this is not the case any more). Possible values in this file are:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>0</dt>
 <dd>  Disable sysrq completely  </dd>
@@ -1613,13 +1608,13 @@ description: "proc – process information pseudo-filesystem"
 <dt>&gt; 1</dt>
 <dd>  Bit mask of allowed sysrq functions, as follows:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
- <dt>&nbsp;<wbr>&nbsp;2</dt>
+ <dt>&nbsp;&nbsp;2</dt>
 <dd>  Enable control of console logging level  </dd>
-<dt>&nbsp;<wbr>&nbsp;4</dt>
+<dt>&nbsp;&nbsp;4</dt>
 <dd>  Enable control of keyboard (SAK, unraw)  </dd>
-<dt>&nbsp;<wbr>&nbsp;8</dt>
+<dt>&nbsp;&nbsp;8</dt>
 <dd>  Enable debugging dumps of processes etc.  </dd>
 <dt>&nbsp;16</dt>
 <dd>  Enable sync command  </dd>
@@ -1638,7 +1633,7 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/sys/kernel/version</i> </dt>
 <dd>  This file contains a string such as:  </dd>
 <dd>  <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;#5 Wed Feb 25 21:49:24 MET 1998  </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;#5 Wed Feb 25 21:49:24 MET 1998  </dd>
 <dd>  The &quot;#5&quot; means that this is the fifth kernel built from this source base and the date following it indicates the time the kernel was built.  </dd>
 <dt><i>/proc/sys/kernel/threads-max</i> (since Linux 2.3.11) </dt>
 <dd>  This file specifies the system-wide limit on the number of threads (tasks) that can be created on the system.  </dd>
@@ -1674,13 +1669,13 @@ description: "proc – process information pseudo-filesystem"
 <dd>  Writing to this file causes the kernel to drop clean caches, dentries, and inodes from memory, causing that memory to become free. This can be useful for memory management testing and performing reproducible filesystem benchmarks. Because writing to this file causes the benefits of caching to be lost, it can degrade overall system performance.  </dd>
 <dd>  To free pagecache, use:  </dd>
 <dd>  <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;echo 1&nbsp;&gt;&nbsp;/proc/sys/vm/drop_caches  </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;echo 1&nbsp;&gt;&nbsp;/proc/sys/vm/drop_caches  </dd>
 <dd>  To free dentries and inodes, use:  </dd>
 <dd>  <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;echo 2&nbsp;&gt;&nbsp;/proc/sys/vm/drop_caches  </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;echo 2&nbsp;&gt;&nbsp;/proc/sys/vm/drop_caches  </dd>
 <dd>  To free pagecache, dentries and inodes, use:  </dd>
 <dd>  <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;echo 3&nbsp;&gt;&nbsp;/proc/sys/vm/drop_caches  </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;echo 3&nbsp;&gt;&nbsp;/proc/sys/vm/drop_caches  </dd>
 <dd>  Because writing to this file is a nondestructive operation and dirty objects are not freeable, the user should run <code><a href="/docs/linux/man/1-sync/">sync</a></code>(1) first.  </dd>
 <dt><i>/proc/sys/vm/legacy_va_layout</i> (since Linux 2.6.9) </dt>
 <dd>  If nonzero, this disables the new 32-bit memory-mapping layout; the kernel will use the legacy (2.4) layout for all processes.  </dd>
@@ -1688,7 +1683,7 @@ description: "proc – process information pseudo-filesystem"
 <dd>  Control how to kill processes when an uncorrected memory error (typically a 2-bit error in a memory module) that cannot be handled by the kernel is detected in the background by hardware. In some cases (like the page still having a valid copy on disk), the kernel will handle the failure transparently without affecting any applications. But if there is no other up-to-date copy of the data, it will kill processes to prevent any data corruptions from propagating.  </dd>
 <dd>  The file has one of the following values:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>1:</dt>
 <dd>  Kill all processes that have the corrupted-and-not-reloadable page mapped as soon as the corruption is detected. Note that this is not supported for a few types of pages, such as kernel internally allocated data or the swap cache, but works for the majority of user pages.  </dd>
@@ -1702,7 +1697,7 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/sys/vm/memory_failure_recovery</i> (since Linux 2.6.32) </dt>
 <dd>  Enable memory failure recovery (when supported by the platform).  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>1:</dt>
 <dd>  Attempt recovery.  </dd>
@@ -1727,7 +1722,7 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/sys/vm/overcommit_memory</i> </dt>
 <dd>  This file contains the kernel virtual memory accounting mode. Values are:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dd>  0: heuristic overcommit (this is the default) <br/>
  1: always overcommit, never check <br/>
@@ -1737,11 +1732,11 @@ description: "proc – process information pseudo-filesystem"
 <dd>  In mode 1, the kernel pretends there is always enough memory, until memory actually runs out. One use case for this mode is scientific computing applications that employ large sparse arrays. In Linux kernel versions before 2.6.0, any nonzero value implies mode 1.  </dd>
 <dd>  In mode 2 (available since Linux 2.6), the total virtual address space that can be allocated (<i>CommitLimit</i> in <i>/proc/meminfo</i>) is calculated as  </dd>
 <dd>  <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;CommitLimit&nbsp;=&nbsp;(total_RAM &#8211; total_huge_TLB)&nbsp;* <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;overcommit_ratio&nbsp;/&nbsp;100&nbsp;+&nbsp;total_swap  </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;CommitLimit&nbsp;=&nbsp;(total_RAM &#8211; total_huge_TLB)&nbsp;* <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;overcommit_ratio&nbsp;/&nbsp;100&nbsp;+&nbsp;total_swap  </dd>
 <dd>  where:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>*</dt>
 <dd>  <i>total_RAM</i> is the total amount of RAM on the system;  </dd>
@@ -1755,7 +1750,7 @@ description: "proc – process information pseudo-filesystem"
  <dd>  For example, on a system with 16 GB of physical RAM, 16 GB of swap, no space dedicated to huge pages, and an <i>overcommit_ratio</i> of 50, this formula yields a <i>CommitLimit</i> of 24 GB.  </dd>
 <dd>  Since Linux 3.14, if the value in <i>/proc/sys/vm/overcommit_kbytes</i> is nonzero, then <i>CommitLimit</i> is instead calculated as:  </dd>
 <dd>  <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;CommitLimit&nbsp;=&nbsp;overcommit_kbytes&nbsp;+&nbsp;total_swap  </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;CommitLimit&nbsp;=&nbsp;overcommit_kbytes&nbsp;+&nbsp;total_swap  </dd>
 <dd>  See also the description of <i>/proc/sys/vm/admin_reserve_kbytes</i> and <i>/proc/sys/vm/user_reserve_kbytes</i>.  </dd>
 <dt><i>/proc/sys/vm/overcommit_ratio</i> (since Linux 2.6.0) </dt>
 <dd>  This writable file defines a percentage by which memory can be overcommitted. The default value in the file is 50. See the description of <i>/proc/sys/vm/overcommit_memory</i>.  </dd>
@@ -1795,16 +1790,16 @@ description: "proc – process information pseudo-filesystem"
 <dd>  While sampling is enabled, each readout from <i>/proc/timer_stats</i> will see newly updated statistics. Once sampling is disabled, the sampled information is kept until a new sample period is started. This allows multiple readouts.  </dd>
 <dd>  Sample output from <i>/proc/timer_stats</i>:  </dd>
 <dd>  $<code> cat /proc/timer_stats</code> Timer Stats Version: v0.3 Sample period: 1.764 s Collection: active <br/>
-&nbsp;<wbr>&nbsp;255,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0 swapper/3&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;hrtimer_start_range_ns&nbsp;(tick_sched_timer) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;71,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0 swapper/1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;hrtimer_start_range_ns&nbsp;(tick_sched_timer) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;58,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0 swapper/0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;hrtimer_start_range_ns&nbsp;(tick_sched_timer) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;4,&nbsp;<wbr>&nbsp;1694 gnome-shell&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mod_delayed_work_on&nbsp;(delayed_work_timer_fn) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;17,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;7 rcu_sched&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rcu_gp_kthread&nbsp;(process_timeout) ... <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;1,&nbsp;<wbr>&nbsp;4911 kworker/u16:0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mod_delayed_work_on&nbsp;(delayed_work_timer_fn) <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;1D,&nbsp;<wbr>&nbsp;2522 kworker/0:0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;queue_delayed_work_on&nbsp;(delayed_work_timer_fn) 1029 total events, 583.333 events/sec  </dd>
+&nbsp;&nbsp;255,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 swapper/3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hrtimer_start_range_ns&nbsp;(tick_sched_timer) <br/>
+&nbsp;&nbsp;&nbsp;71,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 swapper/1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hrtimer_start_range_ns&nbsp;(tick_sched_timer) <br/>
+&nbsp;&nbsp;&nbsp;58,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 swapper/0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hrtimer_start_range_ns&nbsp;(tick_sched_timer) <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;4,&nbsp;&nbsp;1694 gnome-shell&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mod_delayed_work_on&nbsp;(delayed_work_timer_fn) <br/>
+&nbsp;&nbsp;&nbsp;17,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7 rcu_sched&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rcu_gp_kthread&nbsp;(process_timeout) ... <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;1,&nbsp;&nbsp;4911 kworker/u16:0&nbsp;&nbsp;&nbsp;&nbsp;mod_delayed_work_on&nbsp;(delayed_work_timer_fn) <br/>
+&nbsp;&nbsp;&nbsp;1D,&nbsp;&nbsp;2522 kworker/0:0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;queue_delayed_work_on&nbsp;(delayed_work_timer_fn) 1029 total events, 583.333 events/sec  </dd>
 <dd>  The output columns are:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt>*</dt>
 <dd>  a count of the number of events, optionally (since Linux 2.6.23) followed by the letter &#8216;D&#8217; if this is a deferrable timer;  </dd>
@@ -1828,212 +1823,212 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>/proc/vmstat</i> (since Linux 2.6.0) </dt>
 <dd>  This file displays various virtual memory statistics. Each line of this file contains a single name-value pair, delimited by white space. Some lines are present only if the kernel was configured with suitable options. (In some cases, the options required for particular files have changed across kernel versions, so they are not listed here. Details can be found by consulting the kernel source code.) The following fields may be present:  </dd>
 <dl>
-<dd>   </dd>
+
 <dl>
  <dt><i>nr_free_pages</i> (since Linux 2.6.31) </dt>
-<dd>   </dd>
+
 <dt><i>nr_alloc_batch</i> (since Linux 3.12) </dt>
-<dd>   </dd>
+
 <dt><i>nr_inactive_anon</i> (since Linux 2.6.28) </dt>
-<dd>   </dd>
+
 <dt><i>nr_active_anon</i> (since Linux 2.6.28) </dt>
-<dd>   </dd>
+
 <dt><i>nr_inactive_file</i> (since Linux 2.6.28) </dt>
-<dd>   </dd>
+
 <dt><i>nr_active_file</i> (since Linux 2.6.28) </dt>
-<dd>   </dd>
+
 <dt><i>nr_unevictable</i> (since Linux 2.6.28) </dt>
-<dd>   </dd>
+
 <dt><i>nr_mlock</i> (since Linux 2.6.28) </dt>
-<dd>   </dd>
+
 <dt><i>nr_anon_pages</i> (since Linux 2.6.18) </dt>
-<dd>   </dd>
+
 <dt><i>nr_mapped</i> (since Linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>nr_file_pages</i> (since Linux 2.6.18) </dt>
-<dd>   </dd>
+
 <dt><i>nr_dirty</i> (since Linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>nr_writeback</i> (since Linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>nr_slab_reclaimable</i> (since Linux 2.6.19) </dt>
-<dd>   </dd>
+
 <dt><i>nr_slab_unreclaimable</i> (since Linux 2.6.19) </dt>
-<dd>   </dd>
+
 <dt><i>nr_page_table_pages</i> (since Linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>nr_kernel_stack</i> (since Linux 2.6.32) </dt>
 <dd>  Amount of memory allocated to kernel stacks.  </dd>
 <dt><i>nr_unstable</i> (since Linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>nr_bounce</i> (since Linux 2.6.12) </dt>
-<dd>   </dd>
+
 <dt><i>nr_vmscan_write</i> (since Linux 2.6.19) </dt>
-<dd>   </dd>
+
 <dt><i>nr_vmscan_immediate_reclaim</i> (since Linux 3.2) </dt>
-<dd>   </dd>
+
 <dt><i>nr_writeback_temp</i> (since Linux 2.6.26) </dt>
-<dd>   </dd>
+
 <dt><i>nr_isolated_anon</i> (since Linux 2.6.32) </dt>
-<dd>   </dd>
+
 <dt><i>nr_isolated_file</i> (since Linux 2.6.32) </dt>
-<dd>   </dd>
+
 <dt><i>nr_shmem</i> (since Linux 2.6.32) </dt>
 <dd>  Pages used by shmem and <code><a href="/docs/linux/man/5-tmpfs/">tmpfs</a></code>(5).  </dd>
 <dt><i>nr_dirtied</i> (since Linux 2.6.37) </dt>
-<dd>   </dd>
+
 <dt><i>nr_written</i> (since Linux 2.6.37) </dt>
-<dd>   </dd>
+
 <dt><i>nr_pages_scanned</i> (since Linux 3.17) </dt>
-<dd>   </dd>
+
 <dt><i>numa_hit</i> (since Linux 2.6.18) </dt>
-<dd>   </dd>
+
 <dt><i>numa_miss</i> (since Linux 2.6.18) </dt>
-<dd>   </dd>
+
 <dt><i>numa_foreign</i> (since Linux 2.6.18) </dt>
-<dd>   </dd>
+
 <dt><i>numa_interleave</i> (since Linux 2.6.18) </dt>
-<dd>   </dd>
+
 <dt><i>numa_local</i> (since Linux 2.6.18) </dt>
-<dd>   </dd>
+
 <dt><i>numa_other</i> (since Linux 2.6.18) </dt>
-<dd>   </dd>
+
 <dt><i>workingset_refault</i> (since Linux 3.15) </dt>
-<dd>   </dd>
+
 <dt><i>workingset_activate</i> (since Linux 3.15) </dt>
-<dd>   </dd>
+
 <dt><i>workingset_nodereclaim</i> (since Linux 3.15) </dt>
-<dd>   </dd>
+
 <dt><i>nr_anon_transparent_hugepages</i> (since Linux 2.6.38) </dt>
-<dd>   </dd>
+
 <dt><i>nr_free_cma</i> (since Linux 3.7) </dt>
 <dd>  Number of free CMA (Contiguous Memory Allocator) pages.  </dd>
 <dt><i>nr_dirty_threshold</i> (since Linux 2.6.37) </dt>
-<dd>   </dd>
+
 <dt><i>nr_dirty_background_threshold</i> (since Linux 2.6.37) </dt>
-<dd>   </dd>
+
 <dt><i>pgpgin</i> (since Linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>pgpgout</i> (since Linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>pswpin</i> (since Linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>pswpout</i> (since Linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>pgalloc_dma</i> (since Linux 2.6.5) </dt>
-<dd>   </dd>
+
 <dt><i>pgalloc_dma32</i> (since Linux 2.6.16) </dt>
-<dd>   </dd>
+
 <dt><i>pgalloc_normal</i> (since Linux 2.6.5) </dt>
-<dd>   </dd>
+
 <dt><i>pgalloc_high</i> (since Linux 2.6.5) </dt>
-<dd>   </dd>
+
 <dt><i>pgalloc_movable</i> (since Linux 2.6.23) </dt>
-<dd>   </dd>
+
 <dt><i>pgfree</i> (since Linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>pgactivate</i> (since Linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>pgdeactivate</i> (since Linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>pgfault</i> (since Linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>pgmajfault</i> (since Linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>pgrefill_dma</i> (since Linux 2.6.5) </dt>
-<dd>   </dd>
+
 <dt><i>pgrefill_dma32</i> (since Linux 2.6.16) </dt>
-<dd>   </dd>
+
 <dt><i>pgrefill_normal</i> (since Linux 2.6.5) </dt>
-<dd>   </dd>
+
 <dt><i>pgrefill_high</i> (since Linux 2.6.5) </dt>
-<dd>   </dd>
+
 <dt><i>pgrefill_movable</i> (since Linux 2.6.23) </dt>
-<dd>   </dd>
+
 <dt><i>pgsteal_kswapd_dma</i> (since Linux 3.4) </dt>
-<dd>   </dd>
+
 <dt><i>pgsteal_kswapd_dma32</i> (since Linux 3.4) </dt>
-<dd>   </dd>
+
 <dt><i>pgsteal_kswapd_normal</i> (since Linux 3.4) </dt>
-<dd>   </dd>
+
 <dt><i>pgsteal_kswapd_high</i> (since Linux 3.4) </dt>
-<dd>   </dd>
+
 <dt><i>pgsteal_kswapd_movable</i> (since Linux 3.4) </dt>
-<dd>   </dd>
+
 <dt><i>pgsteal_direct_dma</i> </dt>
-<dd>   </dd>
+
 <dt><i>pgsteal_direct_dma32</i> (since Linux 3.4) </dt>
-<dd>   </dd>
+
 <dt><i>pgsteal_direct_normal</i> (since Linux 3.4) </dt>
-<dd>   </dd>
+
 <dt><i>pgsteal_direct_high</i> (since Linux 3.4) </dt>
-<dd>   </dd>
+
 <dt><i>pgsteal_direct_movable</i> (since Linux 2.6.23) </dt>
-<dd>   </dd>
+
 <dt><i>pgscan_kswapd_dma</i> </dt>
-<dd>   </dd>
+
 <dt><i>pgscan_kswapd_dma32</i> (since Linux 2.6.16) </dt>
-<dd>   </dd>
+
 <dt><i>pgscan_kswapd_normal</i> (since Linux 2.6.5) </dt>
-<dd>   </dd>
+
 <dt><i>pgscan_kswapd_high</i> </dt>
-<dd>   </dd>
+
 <dt><i>pgscan_kswapd_movable</i> (since Linux 2.6.23) </dt>
-<dd>   </dd>
+
 <dt><i>pgscan_direct_dma</i> </dt>
-<dd>   </dd>
+
 <dt><i>pgscan_direct_dma32</i> (since Linux 2.6.16) </dt>
-<dd>   </dd>
+
 <dt><i>pgscan_direct_normal</i> </dt>
-<dd>   </dd>
+
 <dt><i>pgscan_direct_high</i> </dt>
-<dd>   </dd>
+
 <dt><i>pgscan_direct_movable</i> (since Linux 2.6.23) </dt>
-<dd>   </dd>
+
 <dt><i>pgscan_direct_throttle</i> (since Linux 3.6) </dt>
-<dd>   </dd>
+
 <dt><i>zone_reclaim_failed</i> (since linux 2.6.31) </dt>
-<dd>   </dd>
+
 <dt><i>pginodesteal</i> (since linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>slabs_scanned</i> (since linux 2.6.5) </dt>
-<dd>   </dd>
+
 <dt><i>kswapd_inodesteal</i> (since linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>kswapd_low_wmark_hit_quickly</i> (since 2.6.33) </dt>
-<dd>   </dd>
+
 <dt><i>kswapd_high_wmark_hit_quickly</i> (since 2.6.33) </dt>
-<dd>   </dd>
+
 <dt><i>pageoutrun</i> (since Linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>allocstall</i> (since Linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>pgrotated</i> (since Linux 2.6.0) </dt>
-<dd>   </dd>
+
 <dt><i>drop_pagecache</i> (since Linux 3.15) </dt>
-<dd>   </dd>
+
 <dt><i>drop_slab</i> (since Linux 3.15) </dt>
-<dd>   </dd>
+
 <dt><i>numa_pte_updates</i> (since Linux 3.8) </dt>
-<dd>   </dd>
+
 <dt><i>numa_huge_pte_updates</i> (since Linux 3.13) </dt>
-<dd>   </dd>
+
 <dt><i>numa_hint_faults</i> (since Linux 3.8) </dt>
-<dd>   </dd>
+
 <dt><i>numa_hint_faults_local</i> (since Linux 3.8) </dt>
-<dd>   </dd>
+
 <dt><i>numa_pages_migrated</i> (since Linux 3.8) </dt>
-<dd>   </dd>
+
 <dt><i>pgmigrate_success</i> (since Linux 3.8) </dt>
-<dd>   </dd>
+
 <dt><i>pgmigrate_fail</i> (since Linux 3.8) </dt>
-<dd>   </dd>
+
 <dt><i>compact_migrate_scanned</i> (since Linux 3.8) </dt>
-<dd>   </dd>
+
 <dt><i>compact_free_scanned</i> (since Linux 3.8) </dt>
-<dd>   </dd>
+
 <dt><i>compact_isolated</i> (since Linux 3.8) </dt>
-<dd>   </dd>
+
 <dt><i>compact_stall</i> (since Linux 2.6.35) </dt>
 <dd>  See the kernel source file <i>Documentation/admin-guide/mm/transhuge.rst</i>.  </dd>
 <dt><i>compact_fail</i> (since Linux 2.6.35) </dt>
@@ -2041,23 +2036,23 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>compact_success</i> (since Linux 2.6.35) </dt>
 <dd>  See the kernel source file <i>Documentation/admin-guide/mm/transhuge.rst</i>.  </dd>
 <dt><i>htlb_buddy_alloc_success</i> (since Linux 2.6.26) </dt>
-<dd>   </dd>
+
 <dt><i>htlb_buddy_alloc_fail</i> (since Linux 2.6.26) </dt>
-<dd>   </dd>
+
 <dt><i>unevictable_pgs_culled</i> (since Linux 2.6.28) </dt>
-<dd>   </dd>
+
 <dt><i>unevictable_pgs_scanned</i> (since Linux 2.6.28) </dt>
-<dd>   </dd>
+
 <dt><i>unevictable_pgs_rescued</i> (since Linux 2.6.28) </dt>
-<dd>   </dd>
+
 <dt><i>unevictable_pgs_mlocked</i> (since Linux 2.6.28) </dt>
-<dd>   </dd>
+
 <dt><i>unevictable_pgs_munlocked</i> (since Linux 2.6.28) </dt>
-<dd>   </dd>
+
 <dt><i>unevictable_pgs_cleared</i> (since Linux 2.6.28) </dt>
-<dd>   </dd>
+
 <dt><i>unevictable_pgs_stranded</i> (since Linux 2.6.28) </dt>
-<dd>   </dd>
+
 <dt><i>thp_fault_alloc</i> (since Linux 2.6.39) </dt>
 <dd>  See the kernel source file <i>Documentation/admin-guide/mm/transhuge.rst</i>.  </dd>
 <dt><i>thp_fault_fallback</i> (since Linux 2.6.39) </dt>
@@ -2073,25 +2068,25 @@ description: "proc – process information pseudo-filesystem"
 <dt><i>thp_zero_page_alloc_failed</i> (since Linux 3.8) </dt>
 <dd>  See the kernel source file <i>Documentation/admin-guide/mm/transhuge.rst</i>.  </dd>
 <dt><i>balloon_inflate</i> (since Linux 3.18) </dt>
-<dd>   </dd>
+
 <dt><i>balloon_deflate</i> (since Linux 3.18) </dt>
-<dd>   </dd>
+
 <dt><i>balloon_migrate</i> (since Linux 3.18) </dt>
-<dd>   </dd>
+
 <dt><i>nr_tlb_remote_flush</i> (since Linux 3.12) </dt>
-<dd>   </dd>
+
 <dt><i>nr_tlb_remote_flush_received</i> (since Linux 3.12) </dt>
-<dd>   </dd>
+
 <dt><i>nr_tlb_local_flush_all</i> (since Linux 3.12) </dt>
-<dd>   </dd>
+
 <dt><i>nr_tlb_local_flush_one</i> (since Linux 3.12) </dt>
-<dd>   </dd>
+
 <dt><i>vmacache_find_calls</i> (since Linux 3.16) </dt>
-<dd>   </dd>
+
 <dt><i>vmacache_find_hits</i> (since Linux 3.16) </dt>
-<dd>   </dd>
+
 <dt><i>vmacache_full_flushes</i> (since Linux 3.19) </dt>
-<dd>   </dd></dl>
+</dl>
  </dl>
  <dt><i>/proc/zoneinfo</i> (since Linux 2.6.13) </dt>
 <dd>  This file displays information about memory zones. This is useful for analyzing virtual memory behavior.  </dd></dl>

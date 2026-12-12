@@ -10,19 +10,19 @@ description: "gtkpod – GTK2 based software for managing songs and playlists on
 
 <p> gtkpod &#8211; GTK2 based software for managing songs and playlists on an Apple iPod </p>
 <h2>SYNOPSIS</h2>
-<p> <code>gtkpod</code> [<code>-h</code>] [<code>-m</code> <i>path</i>] [<code>-p</code> <i>filename</i>] [<code>&#8211;hash</code> <i>filename</i>]</p>
+<p> <code>gtkpod</code> [<code>-h</code>] [<code>-m</code> <i>path</i>] [<code>-p</code> <i>filename</i>] [<code>--hash</code> <i>filename</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> This manual page briefly describes the gtkpod command.</p>
 <h2>OPTIONS</h2>
 <p> <code>gtkpod</code> supports the following options:</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Displays the help message.</dd>
-<dt><code>-m</code>, <code>&#8211;mountpoint</code> <i>path</i></dt>
+<dt><code>-m</code>, <code>--mountpoint</code> <i>path</i></dt>
 <dd> Define the mountpoint of your iPod.</dd>
 <dt><code>-p</code> <i>filename</i></dt>
 <dd> Increment playcount for file <i>filename</i> by one.</dd>
-<dt><code>&#8211;hash</code> <i>filename</i></dt>
+<dt><code>--hash</code> <i>filename</i></dt>
 <dd> Print gtkpod hash for file <i>filename</i>.</dd></dl>
 <h2>FILES</h2>
 <dl>

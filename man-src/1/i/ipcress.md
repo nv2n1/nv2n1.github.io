@@ -76,41 +76,39 @@ ID0001 CATGCATGCATGC CGATGCANGCATGCT 900 1100
 <h2>GENERAL OPTIONS</h2>
 <p> Most arguments have short and long forms. The long forms are more likely to be stable over time, and hence should be used in scripts which call ipcress.</p>
 <dl>
-<dt><code>-h | &#8211;shorthelp &lt;boolean&gt;</code></dt>
+<dt><code>-h | --shorthelp &lt;boolean&gt;</code></dt>
 <dd> Show help. This will display a concise summary of the available options, defaults and values currently set.</dd>
-<dt><code>&#8211;help &lt;boolean&gt;</code></dt>
+<dt><code>--help &lt;boolean&gt;</code></dt>
 <dd> This shows all the help options including the defaults, the value currently set, and the environment variable which may be used to set each parameter. There will be an indication of which options are mandatory. Mandatory options have no default, and must have a value supplied for ipcress to run. If mandatory options are used in order, their flags may be skipped from the command line (see examples below). Unlike this man page, the information from this option will always be up to date with the latest version of the program.</dd>
-<dt><code>-v | &#8211;version &lt;boolean&gt;</code></dt>
+<dt><code>-v | --version &lt;boolean&gt;</code></dt>
 <dd> Display the version number. Also displays other information such as the build date and glib version used.</dd></dl>
 <h2>FILE INPUT OPTIONS</h2>
 <dl>
-<dt><code>-i | &#8211;input &lt;path&gt;</code></dt>
+<dt><code>-i | --input &lt;path&gt;</code></dt>
 <dd> PCR experiment data in the ipcress file format described above.</dd>
-<dt><code>-s | &#8211;sequence &lt;paths&gt;</code></dt>
+<dt><code>-s | --sequence &lt;paths&gt;</code></dt>
 <dd> Specify the sequences. Multiple files may be specified here, which reduces the FSM building overhead, and makes ipcress run faster than running the process separately.</dd></dl>
 <h2>IPCRESS PARAMETERS</h2>
 <dl>
-<dt><code>-m | &#8211;mismatch &lt;mismatches&gt;</code></dt>
+<dt><code>-m | --mismatch &lt;mismatches&gt;</code></dt>
 <dd> Specify the number of mismatches allowed per primer. Allowing mismatches reduces the speed of the program as a large primer neighbourhood must be constructed, and fewer experiments can be fitted in memory prior to each scan of the sequence databases.</dd>
-<dt><code>-M | &#8211;memory &lt;Mb&gt;</code></dt>
+<dt><code>-M | --memory &lt;Mb&gt;</code></dt>
 <dd> Specify the amount of memory the program should use. The more memory made available ipcress, the faster it will run, as more PCR experiments can be conducted in each scan of the sequence databases. This does not include memory used during the scan (for storing partial results and sequences), so the actual amount of memory used will be slightly higher.</dd>
-<dt><code>-p | &#8211;pretty &lt;boolean&gt;</code></dt>
+<dt><code>-p | --pretty &lt;boolean&gt;</code></dt>
 <dd> Display results in a human-readable format, not designed for parsing.</dd>
-<dt><code>-P | &#8211;products &lt;boolean&gt;</code></dt>
+<dt><code>-P | --products &lt;boolean&gt;</code></dt>
 <dd> Display PCR products as a FASTA format sequence.</dd>
-<dt><code>-S | &#8211;seed &lt;length&gt;</code></dt>
+<dt><code>-S | --seed &lt;length&gt;</code></dt>
 <dd> Specifiy the seed length for the wordneighbourhood for the FSM. If set to zero, the full primer is used. Shorter words reduce the size of the neighbourhood, but increase the time taken by ipcress to filter false positive matches.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> Not documented yet.</p>
 <h2>EXAMPLES</h2>
 <p> <code>ipcress test.ipcress sequence.fasta</code></p>
 <dl>
-<dt>
-</dt><dd> This is the simplest way that ipcress can be used.</dd></dl>
-<p> <code>ipcress dbsts_human.ipcress &#8211;sequence ncbi30/*.fasta &#8211;mismatch 1</code></p>
+<dd> This is the simplest way that ipcress can be used.</dd></dl>
+<p> <code>ipcress dbsts_human.ipcress --sequence ncbi30/*.fasta --mismatch 1</code></p>
 <dl>
-<dt>
-</dt><dd> Compare a input file against a set of fasta files, allowing one mismatch in each primer.</dd></dl>
+<dd> Compare a input file against a set of fasta files, allowing one mismatch in each primer.</dd></dl>
 <h2>VERSION</h2>
 <p> This documentation accompanies version 2.2.0 of the exonerate package.</p>
 <h2>AUTHOR</h2>

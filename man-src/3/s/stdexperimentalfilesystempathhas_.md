@@ -33,5 +33,5 @@ Checks whether the path contains the corresponding path element.<br/>
 <h2>Exceptions</h2>
 <p><i>(none)</i></p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if the path is empty<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if the path is empty<br/>
 empty <i>(public member function)</i> </p>

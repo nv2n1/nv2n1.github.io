@@ -5,6 +5,7 @@ name: "fusioninventory-netinventory"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fusioninventory-netinventory/"
+description: "fusioninventory-netinventory - Standalone network inventory"
 ---
 
 fusioninventory-netinventory - Standalone network inventory 

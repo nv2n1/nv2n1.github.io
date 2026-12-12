@@ -36,8 +36,7 @@ description: "ft2nfdump – flow-tools data converter program"
 <h2>RETURN VALUE</h2>
 <p> Returns</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 0 No error. </p>
 <p> 255 Conversion failed.</dd></dl>
 <h2>EXAMPLES</h2>

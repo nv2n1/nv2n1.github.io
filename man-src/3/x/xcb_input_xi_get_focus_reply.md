@@ -23,7 +23,7 @@ xcb_input_xi_get_focus_cookie_t xcb_input_xi_get_focus(xcb_connection_t *conn, x
 } <code>xcb_input_xi_get_focus_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_input_xi_get_focus_reply_t *<code>xcb_input_xi_get_focus_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_input_xi_get_focus_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);
+<dd>xcb_input_xi_get_focus_reply_t *<code>xcb_input_xi_get_focus_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_input_xi_get_focus_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);
 </dd></dl>
 <h2>Request Arguments</h2>
 <dl>

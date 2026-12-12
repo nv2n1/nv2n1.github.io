@@ -21,7 +21,7 @@ description: "dsptri.f –"
 <pre> DSPTRI computes the inverse of a real symmetric indefinite matrix
  A in packed storage using the factorization A = U*D*U**T or
  A = L*D*L**T computed by DSPTRF.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -56,7 +56,7 @@ description: "dsptri.f –"
  &lt; 0: if INFO = -i, the i-th argument had an illegal value
  &gt; 0: if INFO = i, D(i,i) = 0; the matrix is singular and its
  inverse could not be computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

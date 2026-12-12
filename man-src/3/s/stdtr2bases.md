@@ -4,6 +4,7 @@ name: "stdtr2bases"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtr2bases/"
+description: "std::tr2::bases< _Tp > -"
 ---
 
 std::tr2::bases&lt; _Tp &gt; -

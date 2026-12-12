@@ -4,6 +4,7 @@ name: "sockfd_lookup"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sockfd_lookup/"
+description: "sockfd_lookup - Go from a file number to its socket slot"
 ---
 
 sockfd_lookup - Go from a file number to its socket slot
@@ -15,7 +16,7 @@ sockfd_lookup - Go from a file number to its socket slot
 <h2>Arguments</h2>
 
 <i>fd</i>
-<dl><dd></dd><dd>file handle</dd></dl>
+<dl><dd>file handle</dd></dl>
  
 
  <i>err</i>

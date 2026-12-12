@@ -25,16 +25,14 @@ description: "git-alias – Define, search and show aliases"
 <h2>EXAMPLES</h2>
 <p> Defining a new alias:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git alias last &quot;cat-file commit HEAD&quot;
 </pre>
 </dd></dl>
 <p> Providing only one argument, <code>git-alias</code> searchs for aliases matching the given value:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git alias ^la
 last = cat-file commit HEAD
@@ -42,8 +40,7 @@ last = cat-file commit HEAD
 </dd></dl>
 <p> <code>git-alias</code> will show all aliases if no argument is given:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ git alias
     s = status

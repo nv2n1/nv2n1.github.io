@@ -4,6 +4,7 @@ name: "ncl_mpsetl"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mpsetl/"
+description: "MAPSTL - Sets the values of certain EZMAP parameters of type LOGICAL. MPSETL is an alternate name for the routine MAPSTL."
 ---
 
 MAPSTL - Sets the values of certain EZMAP parameters of type LOGICAL. <pre><code>MPSETL is an alternate name for the routine MAPSTL.</code></pre>

@@ -4,6 +4,7 @@ name: "stdbasic_stringstreamoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbasic_stringstreamoperator/"
+description: "std::basic_stringstream::operator= - std::basic_stringstream::operator="
 ---
 
 std::basic_stringstream::operator= - std::basic_stringstream::operator=
@@ -30,7 +31,7 @@ other - string stream to move from
 <h2>See also</h2>
 
 swap swaps two string streams 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i> 
 <i>(C++11)</i> <pre><code>operator= assigns a basic_stringbuf object
 (public member function of std::basic_stringbuf&lt;CharT,Traits,Allocator&gt;)
 (C++11)

@@ -5,6 +5,7 @@ name: "gssapi_services_intro"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-gssapi_services_intro/"
+description: "gssapi_services_intro - Introduction to GSS-API services"
 ---
 
 gssapi_services_intro - Introduction to GSS-API services

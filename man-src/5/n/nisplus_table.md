@@ -17,7 +17,7 @@ description: "nisplus_table – Postfix NIS+ client"
 <p> To test Postfix NIS+ lookup tables, use the &quot;<code>postmap -q</code>&quot; command as described in the SYNOPSIS above.</p>
 <h2>Query Syntax</h2>
 <p>Most of the NIS+ query is specified via the NIS+ map name. The general format of a Postfix NIS+ map name is as follows: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>nisplus:[</code><i>name</i><code>=%s];</code><i>name.name.name</i><code>.:</code><i>column</i> </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<code>nisplus:[</code><i>name</i><code>=%s];</code><i>name.name.name</i><code>.:</code><i>column</i> </p>
 <p> Postfix NIS+ map names differ from what one normally would use with commands such as <code>niscat</code>:</p>
 <dl>
 <dt>&bull;</dt>

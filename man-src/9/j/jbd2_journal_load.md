@@ -13,8 +13,7 @@ description: "jbd2_journal_load – Read journal from disk."
 <h2>Arguments</h2>
 <p><i>journal</i></p>
 <dl>
-<dd>
-</dd><dd>Journal to act on.</dd></dl>
+<dd>Journal to act on.</dd></dl>
 <h2>Description</h2>
 <p>Given a journal_t structure which tells us which disk blocks contain a journal, read the journal from disk to initialise the in-memory structures.</p>
 <h2>Authors</h2>

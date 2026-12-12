@@ -4,6 +4,7 @@ name: "dpkgcontroltypes"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgcontroltypes/"
+description: "Dpkg::Control::Types - export CTRL_* constants"
 ---
 
 Dpkg::Control::Types - export CTRL_* constants 

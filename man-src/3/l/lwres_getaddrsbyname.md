@@ -14,18 +14,17 @@ description: "lwres_string_parse, lwres_addr_parse, lwres_getaddrsbyname, lwres_
 #include &lt;lwres/lwres.h&gt;
 </code></pre>
 <dl>
-<dt> <code>lwres_result_t lwres_string_parse(lwres_buffer_t&nbsp;<wbr>*</code><i>b</i><code>, char&nbsp;<wbr>**</code><i>c</i><code>, lwres_uint16_t&nbsp;<wbr>*</code><i>len</i><code>);</code></dt>
-<dt> <code>lwres_result_t lwres_addr_parse(lwres_buffer_t&nbsp;<wbr>*</code><i>b</i><code>, lwres_addr_t&nbsp;<wbr>*</code><i>addr</i><code>);</code></dt>
-<dt> <code>lwres_result_t lwres_getaddrsbyname(lwres_context_t&nbsp;<wbr>*</code><i>ctx</i><code>, const char&nbsp;<wbr>*</code><i>name</i><code>, lwres_uint32_t&nbsp;<wbr></code><i>addrtypes</i><code>, lwres_gabnresponse_t&nbsp;<wbr>**</code><i>structp</i><code>);</code></dt>
-<dt> <code>lwres_result_t lwres_getnamebyaddr(lwres_context_t&nbsp;<wbr>*</code><i>ctx</i><code>, lwres_uint32_t&nbsp;<wbr></code><i>addrtype</i><code>, lwres_uint16_t&nbsp;<wbr></code><i>addrlen</i><code>, const unsigned char&nbsp;<wbr>*</code><i>addr</i><code>, lwres_gnbaresponse_t&nbsp;<wbr>**</code><i>structp</i><code>);</code></dt></dl>
+<dt> <code>lwres_result_t lwres_string_parse(lwres_buffer_t&nbsp;*</code><i>b</i><code>, char&nbsp;**</code><i>c</i><code>, lwres_uint16_t&nbsp;*</code><i>len</i><code>);</code></dt>
+<dt> <code>lwres_result_t lwres_addr_parse(lwres_buffer_t&nbsp;*</code><i>b</i><code>, lwres_addr_t&nbsp;*</code><i>addr</i><code>);</code></dt>
+<dt> <code>lwres_result_t lwres_getaddrsbyname(lwres_context_t&nbsp;*</code><i>ctx</i><code>, const char&nbsp;*</code><i>name</i><code>, lwres_uint32_t&nbsp;</code><i>addrtypes</i><code>, lwres_gabnresponse_t&nbsp;**</code><i>structp</i><code>);</code></dt>
+<dt> <code>lwres_result_t lwres_getnamebyaddr(lwres_context_t&nbsp;*</code><i>ctx</i><code>, lwres_uint32_t&nbsp;</code><i>addrtype</i><code>, lwres_uint16_t&nbsp;</code><i>addrlen</i><code>, const unsigned char&nbsp;*</code><i>addr</i><code>, lwres_gnbaresponse_t&nbsp;**</code><i>structp</i><code>);</code></dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>lwres_string_parse()</code></p>
 <dd>retrieves a DNS-encoded string starting the current pointer of lightweight resolver buffer <i>b</i>: i.e. <code>b-&gt;current</code>. When the function returns, the address of the first byte of the encoded string is returned via <i>*c</i> and the length of that string is given by <i>*len</i>. The buffer&#8217;s current pointer is advanced to point at the character following the string length, the encoded string, and the trailing <code>NULL</code> character. </dd>
 <p> <code>lwres_addr_parse()</code> extracts an address from the buffer <i>b</i>. The buffer&#8217;s current pointer <code>b-&gt;current</code> is presumed to point at an encoded address: the address preceded by a 32-bit protocol family identifier and a 16-bit length field. The encoded address is copied to <code>addr-&gt;address</code> and <code>addr-&gt;length</code> indicates the size in bytes of the address that was copied. <code>b-&gt;current</code> is advanced to point at the next byte of available data in the buffer following the encoded address. </p>
 <p> <code>lwres_getaddrsbyname()</code> and <code>lwres_getnamebyaddr()</code> use the <code>lwres_gnbaresponse_t</code> structure defined below: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 typedef struct {
     lwres_uint32_t flags;

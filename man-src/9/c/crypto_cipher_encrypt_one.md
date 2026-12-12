@@ -13,8 +13,7 @@ description: "crypto_cipher_encrypt_one – encrypt one block of plaintext"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>cipher handle</dd></dl>
+<dd>cipher handle</dd></dl>
 <p> <i>dst</i></p>
 <dl>
 <dd>points to the buffer that will be filled with the ciphertext</dd></dl>

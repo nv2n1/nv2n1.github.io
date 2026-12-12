@@ -4,6 +4,7 @@ name: "ipc_init"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ipc_init/"
+description: "ipc_init - initialise ipc subsystem"
 ---
 
 ipc_init - initialise ipc subsystem
@@ -15,7 +16,7 @@ ipc_init - initialise ipc subsystem
 <h2>Arguments</h2>
 
 <i>void</i>
-<dl><dd></dd><dd>no arguments</dd></dl>
+<dl><dd>no arguments</dd></dl>
 
 <h2>Description</h2>
 

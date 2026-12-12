@@ -18,8 +18,7 @@ description: "dlahrd.f –"
 <p> <code>DLAHRD</code> reduces the first nb columns of a general rectangular matrix A so that elements below the k-th subdiagonal are zero, and returns auxiliary matrices which are needed to apply the transformation to the unreduced part of A. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DLAHRD reduces the first NB columns of a real general n-by-(n-k+1)
  matrix A so that elements below the k-th subdiagonal are zero. The
@@ -30,11 +29,10 @@ description: "dlahrd.f –"
  This routine will be 'deprecated' in a  future release.
  Please use the new routine DLAHR2 instead.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
           The order of the matrix A.
@@ -92,22 +90,19 @@ description: "dlahrd.f –"
           LDY is INTEGER
           The leading dimension of the array Y. LDY &gt;= N.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   The matrix Q is represented as a product of nb elementary reflectors
      Q = H(1) H(2) . . . H(nb).
@@ -133,7 +128,7 @@ description: "dlahrd.f –"
   modified element of the upper Hessenberg matrix H, and vi denotes an
   element of the vector defining H(i).
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 170 of file dlahrd.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

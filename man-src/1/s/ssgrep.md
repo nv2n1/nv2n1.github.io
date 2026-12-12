@@ -18,57 +18,57 @@ description: "ssgrep – search spreadsheets for strings"
 <p> This program follows the usual GNU command line syntax, with single letter options starting with a single dash (`-&#8216;) and longer options starting with two dashes (`&#8211;&#8216;). </p>
 <h3>Options controlling input file handling</h3>
 <dl>
-<dt><code>&#8211;recalc</code></dt>
+<dt><code>--recalc</code></dt>
 <dd> Recalculate all cells </dd>
 </dl>
 <h3>Options controlling patterns and pattern matching</h3>
 <dl>
-<dt><code>-f, &#8211;keyword-file=</code><i>FILE</i></dt>
+<dt><code>-f, --keyword-file=</code><i>FILE</i></dt>
 <dd> The path to a text file containing one key per line</dd>
-<dt><code>-i, &#8211;ignore-case</code></dt>
+<dt><code>-i, --ignore-case</code></dt>
 <dd> Ignore differences in letter case</dd>
-<dt><code>-w, &#8211;word-regexp</code></dt>
+<dt><code>-w, --word-regexp</code></dt>
 <dd> Match only whole words</dd>
-<dt><code>-F, &#8211;fixed-strings</code></dt>
+<dt><code>-F, --fixed-strings</code></dt>
 <dd> Pattern is a set of fixed strings</dd>
-<dt><code>-R, &#8211;search-results</code></dt>
+<dt><code>-R, --search-results</code></dt>
 <dd> Search results of expressions too</dd>
-<dt><code>-v, &#8211;invert-match</code></dt>
+<dt><code>-v, --invert-match</code></dt>
 <dd> Search for cells that do not match </dd>
 </dl>
 <h3>Options controlling output in general</h3>
 <dl>
-<dt><code>-c, &#8211;count</code></dt>
+<dt><code>-c, --count</code></dt>
 <dd> Only print a count of matches per file</dd>
-<dt><code>-L, &#8211;files-without-matches</code></dt>
+<dt><code>-L, --files-without-matches</code></dt>
 <dd> Print filenames without matches</dd>
-<dt><code>-l, &#8211;files-with-matches</code></dt>
+<dt><code>-l, --files-with-matches</code></dt>
 <dd> Print filenames with matches</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Suppress all normal output</dd>
-<dt><code>-H, &#8211;with-filename</code></dt>
+<dt><code>-H, --with-filename</code></dt>
 <dd> Print the filename for each match</dd>
-<dt><code>-h, &#8211;without-filename</code></dt>
+<dt><code>-h, --without-filename</code></dt>
 <dd> Do not print the filename for each match</dd>
-<dt><code>-n, &#8211;print-locus</code></dt>
+<dt><code>-n, --print-locus</code></dt>
 <dd> Print the location of each match</dd>
-<dt><code>-T, &#8211;print-type</code></dt>
+<dt><code>-T, --print-type</code></dt>
 <dd> Print the location type of each match </dd>
 </dl>
 <h3>Help options</h3>
 <dl>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Display ssgrep&#8217;s version</dd>
-<dt><code>-?, &#8211;help</code></dt>
+<dt><code>-?, --help</code></dt>
 <dd> Display the supported options</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Display a brief usage message </dd>
 </dl>
 <h2>EXAMPLE</h2>
 <p> To search for the string &quot;SUM&quot; in the file <i>foo.gnumeric</i> : </p>
 <p> <code>ssgrep</code> <i>SUM</i> <i>foo.gnumeric</i> </p>
 <p> To search for the strings from the file <i>keywords</i> in the spreadsheet <i>foo.xls</i> : </p>
-<p> <code>ssgrep</code> <code>&#8211;keyword-file=</code><i>keywords</i> <i>foo.xls</i> </p>
+<p> <code>ssgrep</code> <code>--keyword-file=</code><i>keywords</i> <i>foo.xls</i> </p>
 <h2>LICENSE</h2>
 <p> <code>ssgrep</code> is licensed under the terms of the General Public License (GPL), version 2 or 3. For information on this license look at the source code that came with the software or see the GNU project page &lt;URL: <a rel="nofollow" href="http://www.gnu.org">http://www.gnu.org</a> &gt;. </p>
 <h2>COPYRIGHT</h2>

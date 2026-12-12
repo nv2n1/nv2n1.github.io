@@ -52,10 +52,10 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;..(450 ms)&#8230;.(902 ms)&#8230;.(1352 ms)&#8230;.(1802 ms)&#8230;.(2252 ms)..</p>
+<p>&nbsp;&nbsp;..(450 ms)&#8230;.(902 ms)&#8230;.(1352 ms)&#8230;.(1802 ms)&#8230;.(2252 ms)..</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;flushes the output stream<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;flushes the output stream<br/>
 flush <i>(function template)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;outputs &#8216;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;outputs &#8216;
 &#8217; and flushes the output stream<br/>
 endl <i>(function template)</i> </p>

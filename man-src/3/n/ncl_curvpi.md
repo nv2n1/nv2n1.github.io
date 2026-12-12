@@ -4,6 +4,7 @@ name: "ncl_curvpi"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_curvpi/"
+description: "CURVPI - integrate a periodic spline curve"
 ---
 
 CURVPI - integrate a periodic spline curve

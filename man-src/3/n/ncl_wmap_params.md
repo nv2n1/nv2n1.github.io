@@ -4,6 +4,7 @@ name: "ncl_wmap_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_wmap_params/"
+description: "Wmap_params - This document briefly describes all the internal parameters of Wmap."
 ---
 
 Wmap_params - This document briefly describes all the internal parameters of Wmap.
@@ -62,7 +63,7 @@ The following shows all of the internal parameters that affect the behavior of W
 </dd><dt>'END' - Real - 0.015
 </dt><dd>Space, expressed in world coordinates, to leave along a front line after the last symbol has been drawn.
 </dd><dt>'FRO' - Character - 'WARM'
-</dt><dd>&nbsp;<wbr>Front type&nbsp;<wbr>(one of&nbsp;<wbr>`WARM',&nbsp;<wbr>`COLD',&nbsp;<wbr>`OCCLUDED',&nbsp;<wbr> `STATIONARY', `SQUALL', `TROPICAL', or `CONVERGENCE').
+</dt><dd>&nbsp;Front type&nbsp;(one of&nbsp;`WARM',&nbsp;`COLD',&nbsp;`OCCLUDED',&nbsp; `STATIONARY', `SQUALL', `TROPICAL', or `CONVERGENCE').
 </dd><dt>'HIB' - Integer - 0
 </dt><dd>Background color index for the &quot;H&quot; drawn for the high pressure symbols.
 </dd><dt>'HIC' - Integer - 1

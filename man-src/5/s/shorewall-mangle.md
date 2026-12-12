@@ -169,21 +169,21 @@ INLINE eth0 - ; -p tcp -j MARK --set-mark 2</pre>
 <p> <code>src</code> and <code>dst</code> specify whether the mark is to be based on the source or destination address respectively. The selected address is first shifted right by <i>shift</i>, then LANDed with <i>mask1</i> and then LORed with <i>mask2</i>. The <i>shift</i> argument is intended to be used primarily with IPv6 addresses. Example: IPMARK(src,0xff,0x10100)</p>
 <dl>
 <dd>Suppose that the source IP address is 192.168.4.3<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>0xc0a80403;&nbsp;<wbr>then</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;0xc0a80403;&nbsp;then</dd></dl>
 <dl>
 <dd>0xc0a80403 &gt;&gt; 0 = 0xc0a80403</dd></dl>
 <dl>
 <dd>0xc0a80403 LAND 0xFF = 0x03</dd></dl>
 <dl>
 <dd>0x03 LOR 0x10100 = 0x10103 or class ID<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1:103</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1:103</dd></dl>
 <p> It is important to realize that, while class IDs are composed of a <i>major</i> and a <i>minor</i> value, the set of values must be unique. That is, the same numeric value cannot be used as both a <i>major</i> and a <i>minor</i> number for the same interface unless class nesting occurs (which is not currently possible with Shorewall). You should keep this in mind when deciding how to map IP addresses to class IDs. For example, suppose that your internal network is 192.168.1.0/29 (host IP addresses 192.168.1.1 &#8211; 192.168.1.6). Your first notion might be to use IPMARK(src,0xFF,0x10000) so as to produce class IDs 1:1 through 1:6. But 1:1 is an invalid class ID since the <i>major</i> and <i>minor</i> classes are equal. So you might choose instead to use IPMARK(src,0xFF,0x10100) as in the example above so that all of your <i>minor</i> classes will have a value &gt; 256.</dl>
 <p> <code>IPTABLES({</code><i>target</i><code> [</code><i>option</i><code> &#8230;])</code></p>
 <dl>
 <dd>This action allows you to specify an iptables target with options (e.g., &#8216;IPTABLES(MARK &#8211;set-xmark 0x01/0xff)&#8217;. If the target is not one recognized by Shorewall, the following error message will be issued:</dd>
 <dl>
 <dd>ERROR: Unknown target<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(<i>target</i>)</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<i>target</i>)</dd></dl>
 <p> This error message may be eliminated by adding the <i>target</i> as a builtin action in m[blue]<code><a href="/docs/linux/man/5-shorewall-actions/">shorewall-actions</a>(5)</code>m[][11].</dl>
 <p> <code>MARK({</code><i>mark</i><code>|</code><i>range</i><code>})</code></p>
 <dl>
@@ -239,11 +239,11 @@ Normal-Service =&gt; 0x00</pre>
 <dl>
 <dd>&bull; <i>address</i> &#8211; a local (to the firewall) IP address on which the proxy server is listening. If omitted, the IP address of the interface on which the request arrives.</dd></dl>
 </dl>
-<p> <code>TTL</code>([<code>&#8211;</code>|<code>+</code>]<i>number</i>)</p>
+<p> <code>TTL</code>([<code>--</code>|<code>+</code>]<i>number</i>)</p>
 <dl>
-<dd>If <code>+</code> is included, packets matching the rule will have their TTL incremented by <i>number</i>. Similarly, if <code>&#8211;</code> is included, matching packets have their TTL decremented by <i>number</i>. If neither <code>+</code> nor <code>&#8211;</code> is given, the TTL of matching packets is set to <i>number</i>. The valid range of values for <i>number</i> is 1-255.</dd></dl>
+<dd>If <code>+</code> is included, packets matching the rule will have their TTL incremented by <i>number</i>. Similarly, if <code>--</code> is included, matching packets have their TTL decremented by <i>number</i>. If neither <code>+</code> nor <code>--</code> is given, the TTL of matching packets is set to <i>number</i>. The valid range of values for <i>number</i> is 1-255.</dd></dl>
 </dl>
-<p> <code>SOURCE</code> &#8211; {<code>&#8211;</code>|{<i>interface</i>|<code>$FW</code>}|[{<i>interface</i>|<code>$FW</code>}:]<i>address-or-range</i>[<code>,</code><i>address-or-range</i>]&#8230;}[<i>exclusion</i>]</p>
+<p> <code>SOURCE</code> &#8211; {<code>--</code>|{<i>interface</i>|<code>$FW</code>}|[{<i>interface</i>|<code>$FW</code>}:]<i>address-or-range</i>[<code>,</code><i>address-or-range</i>]&#8230;}[<i>exclusion</i>]</p>
 <dl>
 <dd>May be:</dd>
 <dl>
@@ -257,7 +257,7 @@ Normal-Service =&gt; 0x00</pre>
 <dd>3. An interface name followed by a colon (&quot;:&quot;) followed by a comma-separated list of host or network IP addresses or MAC addresses. May not be used in classify rules or in rules using the :T chain qualifier.</dd></dl>
 <dl>
 <dd>4. $FW optionally followed by a colon (&quot;:&quot;) and a comma-separated list of host or network IP addresses. Matches packets originating on the firewall. May not be used with a chain qualifier (:P, :F, etc.) in the ACTION column.</dd></dl>
-<p> MAC addresses must be prefixed with &quot;~&quot; and use &quot;-&quot; as a separator. Example: ~00-A0-C9-15-39-78 You may exclude certain hosts from the set already defined through use of an <i>exclusion</i> (see m[blue]<code>shorewall-exclusion</code>m[][13](5)). <code>DEST</code> &#8211; {<code>&#8211;</code>|{<i>interface</i>|$FW}|[<i>{interface</i>|$FW}:]<i>address-or-range</i>[<code>,</code><i>address-or-range</i>]&#8230;}[<i>exclusion</i>]</p>
+<p> MAC addresses must be prefixed with &quot;~&quot; and use &quot;-&quot; as a separator. Example: ~00-A0-C9-15-39-78 You may exclude certain hosts from the set already defined through use of an <i>exclusion</i> (see m[blue]<code>shorewall-exclusion</code>m[][13](5)). <code>DEST</code> &#8211; {<code>--</code>|{<i>interface</i>|$FW}|[<i>{interface</i>|$FW}:]<i>address-or-range</i>[<code>,</code><i>address-or-range</i>]&#8230;}[<i>exclusion</i>]</p>
 <dl>
 <dd>May be:</dd>
 <dl>
@@ -267,13 +267,13 @@ Normal-Service =&gt; 0x00</pre>
 <dl>
 <dd>3. Beginning with Shorewall 4.4.13, $FW may be specified by itself or qualified by an address list. This causes marking to occur in the INPUT chain.</dd></dl>
 <p> You may exclude certain hosts from the set already defined through use of an <i>exclusion</i> (see m[blue]<code>shorewall-exclusion</code>m[][13](5)).</dl>
-<p> <code>PROTO</code> &#8211; {<code>&#8211;</code>|<code>{tcp:syn</code>|<code>ipp2p</code>|<code>ipp2p:udp</code>|<code>ipp2p:all</code>|<i>protocol-number</i>|<i>protocol-name</i>|<code>all}[,&#8230;]}</code></p>
+<p> <code>PROTO</code> &#8211; {<code>--</code>|<code>{tcp:syn</code>|<code>ipp2p</code>|<code>ipp2p:udp</code>|<code>ipp2p:all</code>|<i>protocol-number</i>|<i>protocol-name</i>|<code>all}[,&#8230;]}</code></p>
 <dl>
 <dd>Protocol &#8211; <code>ipp2p</code> requires ipp2p match support in your kernel and iptables. Beginning with Shorewall 4.5.12, this column can accept a comma-separated list of protocols.</dd></dl>
-<p> <code>DPORT</code>&#8211; {<code>&#8211;</code>|<i>port-name-number-or-range</i>[<code>,</code><i>port-name-number-or-range</i>]&#8230;|+<i>ipset</i>}</p>
+<p> <code>DPORT</code>&#8211; {<code>--</code>|<i>port-name-number-or-range</i>[<code>,</code><i>port-name-number-or-range</i>]&#8230;|+<i>ipset</i>}</p>
 <dl>
 <dd>Optional destination Ports. A comma-separated list of Port names (from <a href="/docs/linux/man/5-services/">services</a>(5)), <i>port number</i>s or <i>port range</i>s; if the protocol is <code>icmp</code>, this column is interpreted as the destination icmp-type(s). ICMP types may be specified as a numeric type, a numeric type and code separated by a slash (e.g., 3/4), or a typename. See m[blue]<code><a rel="nofollow" href="http://www.shorewall.net/configuration_file_basics.htm#ICMP">http://www.shorewall.net/configuration_file_basics.htm#ICMP</a></code>m[][15]. If the protocol is <code>ipp2p</code>, this column is interpreted as an ipp2p option without the leading &quot;&#8211;&quot; (example <code>bit</code> for bit-torrent). If no PORT is given, <code>ipp2p</code> is assumed. An entry in this field requires that the PROTO column specify icmp (1), tcp (6), udp (17), sctp (132) or udplite (136). Use &#8216;-&#8216; if any of the following field is supplied. Beginning with Shorewall 4.6.0, an <i>ipset</i> name can be specified in this column. This is intended to be used with bitmap:port ipsets. This column was formerly named DEST PORT(S).</dd></dl>
-<p> <code>SPORT</code> &#8211; {<code>&#8211;</code>|<i>port-name-number-or-range</i>[<code>,</code><i>port-name-number-or-range</i>]&#8230;|+<i>ipset</i>}</p>
+<p> <code>SPORT</code> &#8211; {<code>--</code>|<i>port-name-number-or-range</i>[<code>,</code><i>port-name-number-or-range</i>]&#8230;|+<i>ipset</i>}</p>
 <dl>
 <dd>Optional source port(s). If omitted, any source port is acceptable. Specified as a comma-separated list of port names, port numbers or port ranges. An entry in this field requires that the PROTO column specify tcp (6), udp (17), sctp (132) or udplite (136). Use &#8216;-&#8216; if any of the following fields is supplied. Beginning with Shorewall 4.5.15, you may place &#8216;=&#8217; in this column, provided that the DPORT column is non-empty. This causes the rule to match when either the source port or the destination port in a packet matches one of the ports specified in DEST PORTS(S). Use of &#8216;=&#8217; requires multi-port match in your iptables and kernel. Beginning with Shorewall 4.6.0, an <i>ipset</i> name can be specified in this column. This is intended to be used with bitmap:port ipsets. This column was formerly labelled SOURCE PORT(S).</dd></dl>
 <p> <code>USER</code> &#8211; [<code>!</code>][<i>user-name-or-number</i>][<code>:</code><i>group-name-or-number</i>][<code>+</code><i>program-name</i>]</p>
@@ -325,7 +325,7 @@ Normal-Service =&gt; 0x00</pre>
 <p> <code>CONNBYTES</code> &#8211; [!]<i>min</i>:[<i>max</i>[:{<code>O</code>|<code>R</code>|<code>B</code>}[:{<code>B</code>|<code>P</code>|<code>A</code>}]]]</p>
 <dl>
 <dd>Optional connection Bytes; defines a byte or packet range that the connection must fall within in order for the rule to match. A packet matches if the the packet/byte count is within the range defined by <i>min</i> and <i>max</i> (unless ! is given in which case, a packet matches if the packet/byte count is not within the range). <i>min</i> is an integer which defines the beginning of the byte/packet range. <i>max</i> is an integer which defines the end of the byte/packet range; if omitted, only the beginning of the range is checked. The first letter gives the direction which the range refers to:<code>O</code> &#8211; The original direction of the connection. .sp &#8211; The opposite direction from the original connection. .sp <code>B</code> &#8211; The total of both directions. If omitted, <code>B</code> is assumed. The second letter determines what the range refers to.<code>B</code> &#8211; Bytes .sp <code>P</code> &#8211; Packets .sp <code>A</code> &#8211; Average packet size.If omitted, <code>B</code> is assumed.</dd></dl>
-<p> <code>HELPER &#8211; </code><i>helper</i></p>
+<p> <code>HELPER -- </code><i>helper</i></p>
 <dl>
 <dd>Names a Netfilter protocol helper module such as <code>ftp</code>, <code>sip</code>, <code>amanda</code>, etc. A packet will match if it was accepted by the named helper module. Example: Mark all FTP data connections with mark 4:</dd>
 <dl>
@@ -337,7 +337,7 @@ Normal-Service =&gt; 0x00</pre>
 <p> <code>PROBABILITY</code> &#8211; [<i>probability</i>]</p>
 <dl>
 <dd>Added in Shorewall 4.5.0. When non-empty, requires the Statistics Match capability in your kernel and ip6tables and causes the rule to match randomly but with the given <i>probability</i>. The <i>probability</i> is a number 0 &lt; <i>probability</i> &lt;= 1 and may be expressed at up to 8 decimal points of precision.</dd></dl>
-<p> <code>DSCP &#8211;</code> [[!]<i>dscp</i>]</p>
+<p> <code>DSCP --</code> [[!]<i>dscp</i>]</p>
 <dl>
 <dd>Added in Shorewall 4.5.1. When non-empty, match packets whose Differentiated Service Code Point field matches the supplied value (when &#8216;!&#8217; is given, the rule matches packets whose DSCP field does not match the supplied value). The <i>dscp</i> value may be given as an even number (hex or decimal) or as the name of a DSCP class. Valid class names and their associated hex numeric values are:</dd>
 <dl>

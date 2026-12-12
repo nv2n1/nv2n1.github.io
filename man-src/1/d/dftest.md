@@ -10,7 +10,7 @@ description: "dftest – Shows display filter byte-code, for debugging dfilter r
 
 <p> dftest &#8211; Shows display filter byte-code, for debugging dfilter routines. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dftest</code> [&nbsp;<wbr>&lt;filter&gt;&nbsp;<wbr>]</p>
+<p> <code>dftest</code> [&nbsp;&lt;filter&gt;&nbsp;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dftest</code> is a simple tool which compiles a display filter and shows its bytecode.</p>
 <h2>OPTIONS</h2>

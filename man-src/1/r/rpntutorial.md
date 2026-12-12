@@ -5,6 +5,7 @@ name: "rpntutorial"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rpntutorial/"
+description: "rpntutorial - Reading RRDtool RPN Expressions by Steve Rader"
 ---
 
 rpntutorial - Reading RRDtool RPN Expressions by Steve Rader 

@@ -4,6 +4,7 @@ name: "rdma_get_cm_event"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_get_cm_event/"
+description: "rdma_get_cm_event - Retrieves the next pending communication event."
 ---
 
 rdma_get_cm_event - Retrieves the next pending communication event.

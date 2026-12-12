@@ -11,11 +11,11 @@ description: "doveadm-search – Show a list of mailbox GUIDs and message UIDs m
 <p> doveadm-search &#8211; Show a list of mailbox GUIDs and message UIDs matching given search query.</p>
 <h2>SYNOPSIS</h2>
 <p> <code>doveadm</code> [<code>-Dv</code>] [<code>-f</code> <i>formatter</i>] <code>search</code> [<code>-S</code> <i>socket_path</i>] <i>search_query</i><br/>
- <code>doveadm</code> [<code>-Dv</code>] [<code>-f</code> <i>formatter</i>] <code>search</code> [<code>-S</code> <i>socket_path</i>] <code>-A</code><i>&nbsp;<wbr>search_query</i><br/>
+ <code>doveadm</code> [<code>-Dv</code>] [<code>-f</code> <i>formatter</i>] <code>search</code> [<code>-S</code> <i>socket_path</i>] <code>-A</code><i>&nbsp;search_query</i><br/>
  <code>doveadm</code> [<code>-Dv</code>] [<code>-f</code> <i>formatter</i>] <code>search</code> [<code>-S</code> <i>socket_path</i>] <code>-u</code><i> user search_query</i></p>
 <h2>DESCRIPTION</h2>
 <p> The <code>search</code> command is used to find matching messages. <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will print the mailbox&#8217;s guid and the message&#8217;s uid for each match.<br/>
- When used with the <code>-A</code> or <code>-u</code><i>&nbsp;<wbr>wildcard</i> options, <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will print the fields <code>username</code>, <code>mailbox-guid</code>&nbsp;<wbr>and <code>uid</code> for each matching message. </p>
+ When used with the <code>-A</code> or <code>-u</code><i>&nbsp;wildcard</i> options, <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will print the fields <code>username</code>, <code>mailbox-guid</code>&nbsp;and <code>uid</code> for each matching message. </p>
 <p> In the first form, <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will executed the <code>search</code> action with the environment of the logged in system user. </p>
 <p> In the second form, the command will be performed for all users. </p>
 <p> In the third form, only matching mails of the given <i>user</i>(s) will be searched.</p>
@@ -24,14 +24,14 @@ description: "doveadm-search – Show a list of mailbox GUIDs and message UIDs m
 <dl>
 <dt><code>-D</code></dt>
 <dd> Enables verbosity and debug messages.</dd>
-<dt><code>-f&nbsp;<wbr></code><i>formatter</i></dt>
+<dt><code>-f&nbsp;</code><i>formatter</i></dt>
 <dd> Specifies the <i>formatter</i> for formatting the output. Supported formatters are:</dd>
 <dl>
 <dl>
 <dt><code>flow</code></dt>
 <dd> prints each line with <i>key</i><code>=</code><i>value</i> pairs.</dd>
 <dt><code>pager</code></dt>
-<dd> prints each <i>key</i>:&nbsp;<wbr><i>value</i> pair on its own line and separates records with form feed character (<code>^L</code>).</dd>
+<dd> prints each <i>key</i>:&nbsp;<i>value</i> pair on its own line and separates records with form feed character (<code>^L</code>).</dd>
 <dt><code>tab</code></dt>
 <dd> prints a table header followed by tab separated value lines.</dd>
 <dt><code>table</code></dt>
@@ -45,12 +45,12 @@ description: "doveadm-search – Show a list of mailbox GUIDs and message UIDs m
 <dt><code>-A</code></dt>
 <dd> If the <code>-A</code> option is present, the <i>command</i> will be performed for all users. Using this option in combination with system users from <code>userdb { driver = passwd }</code> is not recommended, because it contains also users with a lower UID than the one configured with the <i>first_valid_uid</i> setting. </dd>
 <p> When the SQL userdb module is used make sure that the <i>iterate_query</i> setting in <i>/etc/dovecot/dovecot-sql.conf.ext</i> matches your database layout. When using the LDAP userdb module, make sure that the <i>iterate_attrs</i> and <i>iterate_filter</i> settings in <i>/etc/dovecot/dovecot-ldap.conf.ext</i> match your LDAP schema. Otherwise <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will be unable to iterate over all users.</p>
-<dt><code>-S&nbsp;<wbr></code><i>socket_path</i></dt>
+<dt><code>-S&nbsp;</code><i>socket_path</i></dt>
 <dd> The option&#8217;s argument is either an absolute path to a local UNIX domain socket, or a hostname and port (<i>hostname</i>:<i>port</i>), in order to connect a remote host via a TCP socket. </dd>
 <p> This allows an administrator to execute <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) mail commands through the given socket.</p>
-<dt><code>-u&nbsp;<wbr></code><i>user/mask</i></dt>
+<dt><code>-u&nbsp;</code><i>user/mask</i></dt>
 <dd> Run the <i>command</i> only for the given <i>user</i>. It&#8217;s also possible to use &#8216;<code>*</code>&#8216; and &#8216;<code>?</code>&#8216; wildcards (e.g. -u *@example.org).<br/>
- When neither the <code>-A</code> option nor <code>-u&nbsp;<wbr></code><i>user</i> was specified, the <i>command</i> will be executed with the environment of the currently logged in user.</dd></dl>
+ When neither the <code>-A</code> option nor <code>-u&nbsp;</code><i>user</i> was specified, the <i>command</i> will be executed with the environment of the currently logged in user.</dd></dl>
 <h2>ARGUMENTS</h2>
 <dl>
 <dt><i>search_query</i></dt>

@@ -4,6 +4,7 @@ name: "struct_snd_soc_jack_pin"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_snd_soc_jack_pin/"
+description: "struct_snd_soc_jack_pin - Describes a pin to update based on jack detection"
 ---
 
 struct_snd_soc_jack_pin - Describes a pin to update based on jack detection

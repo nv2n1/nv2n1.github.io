@@ -4,6 +4,7 @@ name: "ncl_cpcltr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpcltr/"
+description: "CPCLTR - Traces the contour lines at a given level and retrieves them for some sort of user-defined processing."
 ---
 
 CPCLTR - Traces the contour lines at a given level and retrieves them for some sort of user-defined processing. 
@@ -33,15 +34,15 @@ CPCLTR - Traces the contour lines at a given level and retrieves them for some s
 <h2>Usage</h2>The routine CPCLTR may be called at any time after the initialization call to CPRECT, CPSPS1, or CPSPS2. It is called using code like the following: 
 
  <pre> IJMP=0
-<br>
+<br/>
  101 CALL CPCLTR (ZDAT,RWRK,IWRK,CLEV,IJMP,IRW1,IRW2,NRWK)
-<br>
+<br/>
  IF (IJMP.NE.0) THEN
-<br>
+<br/>
  (PROCESS SEGMENT OF CONTOUR LINE FROM RWRK)
-<br>
+<br/>
  GO TO 101
-<br>
+<br/>
  END IF</pre>CPCLTR is called repeatedly. Initially, IJMP is zeroed. Upon each return from CPCLTR, if the value of IJMP is non-zero, X and Y coordinates have been placed in the real workspace array RWRK and the values of IRW1, IRW2, and NRWK have been set to indicate where the coordinates were put. After the coordinates have been processed, CPCLTR is called again. If, upon return from CPCLTR, the value of IJMP is zero, all contour lines at the specified level have been processed. 
 
  If the parameter 'T2D' has a non-zero value, the contour lines are smoothed, using cubic splines under tension.

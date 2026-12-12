@@ -13,8 +13,7 @@ description: "kgdb_arch_set_pc – Generic call back to the program counter"
 <h2>Arguments</h2>
 <p><i>regs</i></p>
 <dl>
-<dd>
-</dd><dd>Current struct pt_regs.</dd></dl>
+<dd>Current struct pt_regs.</dd></dl>
 <p> <i>pc</i></p>
 <dl>
 <dd>The new value for the program counter</dd></dl>

@@ -18,18 +18,16 @@ description: "dsytrs_rook.f –"
 <p> <code>DSYTRS_ROOK</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DSYTRS_ROOK solves a system of linear equations A*X = B with
  a real symmetric matrix A using the factorization A = U*D*U**T or
  A = L*D*L**T computed by DSYTRF_ROOK.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>UPLO</i> </dd>
+<dd> <i>UPLO</i> </dd>
 <pre>
           UPLO is CHARACTER*1
           Specifies whether the details of the factorization are stored
@@ -82,22 +80,19 @@ description: "dsytrs_rook.f –"
           = 0:  successful exit
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> April 2012</dd></dl>
+<dd> April 2012</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
    April 2012, Igor Kozachenko,
                   Computer Science Division,
@@ -106,7 +101,7 @@ description: "dsytrs_rook.f –"
                   School of Mathematics,
                   University of Manchester
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 136 of file dsytrs_rook.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

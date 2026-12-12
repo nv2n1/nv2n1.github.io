@@ -63,7 +63,7 @@ $ echo &quot;Silly example&quot; &gt;example</pre>
 <dd>&bull; fill in the <i>index</i> file (aka <i>cache</i>) with the information about your working tree state.</dd></dl>
 <dl>
 <dd>&bull; commit that index file as an object.</dd></dl>
-<p> The first step is trivial: when you want to tell Git about any changes to your working tree, you use the <i>git update-index</i> program. That program normally just takes a list of filenames you want to update, but to avoid trivial mistakes, it refuses to add new entries to the index (or remove existing ones) unless you explicitly tell it that you&#8217;re adding a new entry with the <code>&#8211;add</code> flag (or removing an entry with the <code>&#8211;remove</code>) flag. </p>
+<p> The first step is trivial: when you want to tell Git about any changes to your working tree, you use the <i>git update-index</i> program. That program normally just takes a list of filenames you want to update, but to avoid trivial mistakes, it refuses to add new entries to the index (or remove existing ones) unless you explicitly tell it that you&#8217;re adding a new entry with the <code>--add</code> flag (or removing an entry with the <code>--remove</code>) flag. </p>
 <p> So to populate the index with the two files you just created, you can do </p>
 <dl>
 <dd>
@@ -182,10 +182,10 @@ $ git update-ref HEAD $commit</pre>
 <pre>$ git diff HEAD</pre>
 </dd></dl>
 <p> which ends up doing the above for you. </p>
-<p> In other words, <i>git diff-index</i> normally compares a tree against the working tree, but when given the <code>&#8211;cached</code> flag, it is told to instead compare against just the index cache contents, and ignore the current working tree state entirely. Since we just wrote the index file to HEAD, doing <code>git diff-index &#8211;cached -p HEAD</code> should thus return an empty set of differences, and that&#8217;s exactly what it does. </p>
+<p> In other words, <i>git diff-index</i> normally compares a tree against the working tree, but when given the <code>--cached</code> flag, it is told to instead compare against just the index cache contents, and ignore the current working tree state entirely. Since we just wrote the index file to HEAD, doing <code>git diff-index --cached -p HEAD</code> should thus return an empty set of differences, and that&#8217;s exactly what it does. </p>
 <dl>
 <dd> <code>Note</code>  </dd>
-<p> <i>git diff-index</i> really always uses the index for its comparisons, and saying that it compares a tree against the working tree is thus not strictly accurate. In particular, the list of files to compare (the &quot;meta-data&quot;) <code>always</code> comes from the index file, regardless of whether the <code>&#8211;cached</code> flag is used or not. The <code>&#8211;cached</code> flag really only determines whether the file <code>contents</code> to be compared come from the working tree or not. </p>
+<p> <i>git diff-index</i> really always uses the index for its comparisons, and saying that it compares a tree against the working tree is thus not strictly accurate. In particular, the list of files to compare (the &quot;meta-data&quot;) <code>always</code> comes from the index file, regardless of whether the <code>--cached</code> flag is used or not. The <code>--cached</code> flag really only determines whether the file <code>contents</code> to be compared come from the working tree or not. </p>
 <p> This is not hard to understand, as soon as you realize that Git simply never knows (or cares) about files that it is not told about explicitly. Git will never go <code>looking</code> for files to compare, it expects you to tell it what the files are, and that&#8217;s what the index is there for. </p>
 </dl>
 <p> However, our next step is to commit the <code>change</code> we did, and again, to understand what&#8217;s going on, keep in mind the difference between &quot;working tree contents&quot;, &quot;index file&quot; and &quot;committed tree&quot;. We have changes in the working tree that we want to commit, and we always have to work through the index file, so the first thing we need to do is to update the index cache: </p>
@@ -193,8 +193,8 @@ $ git update-ref HEAD $commit</pre>
 <dd>
 <pre>$ git update-index hello</pre>
 </dd></dl>
-<p> (note how we didn&#8217;t need the <code>&#8211;add</code> flag this time, since Git knew about the file already). </p>
-<p> Note what happens to the different <i>git diff-*</i> versions here. After we&#8217;ve updated <code>hello</code> in the index, <code>git diff-files -p</code> now shows no differences, but <code>git diff-index -p HEAD</code> still <code>does</code> show that the current state is different from the state we committed. In fact, now <i>git diff-index</i> shows the same difference whether we use the <code>&#8211;cached</code> flag or not, since now the index is coherent with the working tree. </p>
+<p> (note how we didn&#8217;t need the <code>--add</code> flag this time, since Git knew about the file already). </p>
+<p> Note what happens to the different <i>git diff-*</i> versions here. After we&#8217;ve updated <code>hello</code> in the index, <code>git diff-files -p</code> now shows no differences, but <code>git diff-index -p HEAD</code> still <code>does</code> show that the current state is different from the state we committed. In fact, now <i>git diff-index</i> shows the same difference whether we use the <code>--cached</code> flag or not, since now the index is coherent with the working tree. </p>
 <p> Now, since we&#8217;ve updated <code>hello</code> in the index, we can commit the new version. We could do it by writing the tree by hand again, and committing the tree (this time we&#8217;d have to use the <code>-p HEAD</code> flag to tell commit that the HEAD was the <code>parent</code> of the new commit, and that this wasn&#8217;t an initial commit any more), but you&#8217;ve done that once already, so let&#8217;s just use the helpful script this time: </p>
 <dl>
 <dd>
@@ -246,8 +246,8 @@ diff-index | V
  +-----------+</pre>
 </dd></dl>
 </dl>
-<p> More interestingly, you can also give <i>git diff-tree</i> the <code>&#8211;pretty</code> flag, which tells it to also show the commit message and author and date of the commit, and you can tell it to show a whole series of diffs. Alternatively, you can tell it to be &quot;silent&quot;, and not show the diffs at all, but just show the actual commit message. </p>
-<p> In fact, together with the <i>git rev-list</i> program (which generates a list of revisions), <i>git diff-tree</i> ends up being a veritable fount of changes. You can emulate <code>git log</code>, <code>git log -p</code>, etc. with a trivial script that pipes the output of <code>git rev-list</code> to <code>git diff-tree &#8211;stdin</code>, which was exactly how early versions of <code>git log</code> were implemented.</p>
+<p> More interestingly, you can also give <i>git diff-tree</i> the <code>--pretty</code> flag, which tells it to also show the commit message and author and date of the commit, and you can tell it to show a whole series of diffs. Alternatively, you can tell it to be &quot;silent&quot;, and not show the diffs at all, but just show the actual commit message. </p>
+<p> In fact, together with the <i>git rev-list</i> program (which generates a list of revisions), <i>git diff-tree</i> ends up being a veritable fount of changes. You can emulate <code>git log</code>, <code>git log -p</code>, etc. with a trivial script that pipes the output of <code>git rev-list</code> to <code>git diff-tree --stdin</code>, which was exactly how early versions of <code>git log</code> were implemented.</p>
 <h2>Tagging A Version</h2>
 <p>In Git, there are two kinds of tags, a &quot;light&quot; one, and an &quot;annotated tag&quot;. </p>
 <p> A &quot;light&quot; tag is technically nothing more than a branch, except we put it in the <code>.git/refs/tags/</code> subdirectory instead of calling it a <code>head</code>. So the simplest form of tag involves nothing more than </p>
@@ -297,7 +297,7 @@ diff-index | V
 <pre>$ git read-tree --reset HEAD
 $ git update-index --refresh</pre>
 </dd></dl>
-<p> which will force a total index re-build from the tree pointed to by <code>HEAD</code>. It resets the index contents to <code>HEAD</code>, and then the <i>git update-index</i> makes sure to match up all index entries with the checked-out files. If the original repository had uncommitted changes in its working tree, <code>git update-index &#8211;refresh</code> notices them and tells you they need to be updated. </p>
+<p> which will force a total index re-build from the tree pointed to by <code>HEAD</code>. It resets the index contents to <code>HEAD</code>, and then the <i>git update-index</i> makes sure to match up all index entries with the checked-out files. If the original repository had uncommitted changes in its working tree, <code>git update-index --refresh</code> notices them and tells you they need to be updated. </p>
 <p> The above can also be written as simply </p>
 <dl>
 <dd>
@@ -399,7 +399,7 @@ $ git commit -m &quot;Some fun.&quot; -i hello example</pre>
 <dd>
 <pre>$ gitk --all</pre>
 </dd></dl>
-<p> will show you graphically both of your branches (that&#8217;s what the <code>&#8211;all</code> means: normally it will just show you your current <code>HEAD</code>) and their histories. You can also see exactly how they came to be from a common source. </p>
+<p> will show you graphically both of your branches (that&#8217;s what the <code>--all</code> means: normally it will just show you your current <code>HEAD</code>) and their histories. You can also see exactly how they came to be from a common source. </p>
 <p> Anyway, let&#8217;s exit <i>gitk</i> (<code>^Q</code> or the File menu), and decide that we want to merge the work we did on the <code>mybranch</code> branch into the <code>master</code> branch (which is currently our <code>HEAD</code> too). To do that, there&#8217;s a nice script called <i>git merge</i>, which wants to know which branches you want to resolve and what the merge is all about: </p>
 <dl>
 <dd>
@@ -428,7 +428,7 @@ Work, work, work</pre>
 <pre>$ git commit -i hello</pre>
 </dd></dl>
 <p> which will very loudly warn you that you&#8217;re now committing a merge (which is correct, so never mind), and you can write a small merge message about your adventures in <i>git merge</i>-land. </p>
-<p> After you&#8217;re done, start up <code>gitk &#8211;all</code> to see graphically what the history looks like. Notice that <code>mybranch</code> still exists, and you can switch to it, and continue to work with it if you want to. The <code>mybranch</code> branch will not contain the merge, but next time you merge it from the <code>master</code> branch, Git will know how you merged it, so you&#8217;ll not have to do <i>that</i> merge again. </p>
+<p> After you&#8217;re done, start up <code>gitk --all</code> to see graphically what the history looks like. Notice that <code>mybranch</code> still exists, and you can switch to it, and continue to work with it if you want to. The <code>mybranch</code> branch will not contain the merge, but next time you merge it from the <code>master</code> branch, Git will know how you merged it, so you&#8217;ll not have to do <i>that</i> merge again. </p>
 <p> Another useful tool, especially if you do not always work in X-Window environment, is <code>git show-branch</code>. </p>
 <dl>
 <dd>
@@ -440,14 +440,14 @@ Work, work, work</pre>
 *+ [mybranch] Some work.
 * [master^] Some fun.</pre>
 </dd></dl>
-<p> The first two lines indicate that it is showing the two branches with the titles of their top-of-the-tree commits, you are currently on <code>master</code> branch (notice the asterisk <code>*</code> character), and the first column for the later output lines is used to show commits contained in the <code>master</code> branch, and the second column for the <code>mybranch</code> branch. Three commits are shown along with their titles. All of them have non blank characters in the first column (<code>*</code> shows an ordinary commit on the current branch, <code>&#8211;</code> is a merge commit), which means they are now part of the <code>master</code> branch. Only the &quot;Some work&quot; commit has the plus <code>+</code> character in the second column, because <code>mybranch</code> has not been merged to incorporate these commits from the master branch. The string inside brackets before the commit log message is a short name you can use to name the commit. In the above example, <i>master</i> and <i>mybranch</i> are branch heads. <i>master^</i> is the first parent of <i>master</i> branch head. Please see <code><a href="/docs/linux/man/7-gitrevisions/">gitrevisions</a></code>(7) if you want to see more complex cases. </p>
+<p> The first two lines indicate that it is showing the two branches with the titles of their top-of-the-tree commits, you are currently on <code>master</code> branch (notice the asterisk <code>*</code> character), and the first column for the later output lines is used to show commits contained in the <code>master</code> branch, and the second column for the <code>mybranch</code> branch. Three commits are shown along with their titles. All of them have non blank characters in the first column (<code>*</code> shows an ordinary commit on the current branch, <code>--</code> is a merge commit), which means they are now part of the <code>master</code> branch. Only the &quot;Some work&quot; commit has the plus <code>+</code> character in the second column, because <code>mybranch</code> has not been merged to incorporate these commits from the master branch. The string inside brackets before the commit log message is a short name you can use to name the commit. In the above example, <i>master</i> and <i>mybranch</i> are branch heads. <i>master^</i> is the first parent of <i>master</i> branch head. Please see <code><a href="/docs/linux/man/7-gitrevisions/">gitrevisions</a></code>(7) if you want to see more complex cases. </p>
 <dl>
 <dd> <code>Note</code>  </dd>
 <p> Without the <i>&#8211;more=1</i> option, <i>git show-branch</i> would not output the <i>[master^]</i> commit, as <i>[mybranch]</i> commit is a common ancestor of both <i>master</i> and <i>mybranch</i> tips. Please see <code><a href="/docs/linux/man/1-git-show-branch/">git-show-branch</a></code>(1) for details. </p>
 </dl>
 <dl>
 <dd> <code>Note</code>  </dd>
-<p> If there were more commits on the <i>master</i> branch after the merge, the merge commit itself would not be shown by <i>git show-branch</i> by default. You would need to provide <code>&#8211;sparse</code> option to make the merge commit visible in this case. </p>
+<p> If there were more commits on the <i>master</i> branch after the merge, the merge commit itself would not be shown by <i>git show-branch</i> by default. You would need to provide <code>--sparse</code> option to make the merge commit visible in this case. </p>
 </dl>
 <p> Now, let&#8217;s pretend you are the one who did all the work in <code>mybranch</code>, and the fruit of your hard work has finally been merged to the <code>master</code> branch. Let&#8217;s go back to <code>mybranch</code>, and run <i>git merge</i> to get the &quot;upstream changes&quot; back to your branch. </p>
 <dl>
@@ -465,7 +465,7 @@ Fast-forward (no commit created; -m option ignored)
  2 files changed, 2 insertions(+)</pre>
 </dd></dl>
 <p> Because your branch did not contain anything more than what had already been merged into the <code>master</code> branch, the merge operation did not actually do a merge. Instead, it just updated the top of the tree of your branch to that of the <code>master</code> branch. This is often called <i>fast-forward</i> merge. </p>
-<p> You can run <code>gitk &#8211;all</code> again to see how the commit ancestry looks like, or run <i>show-branch</i>, which tells you this. </p>
+<p> You can run <code>gitk --all</code> again to see how the commit ancestry looks like, or run <i>show-branch</i>, which tells you this. </p>
 <dl>
 <dd>
 <pre>$ git show-branch master mybranch
@@ -586,7 +586,7 @@ my-first-tag</pre>
 100644 cc44c73eb783565da5831b4d820c962954019b69 3 hello</pre>
 </dd></dl>
 <p> In our example of only two files, we did not have unchanged files so only <i>example</i> resulted in collapsing. But in real-life large projects, when only a small number of files change in one commit, this <i>collapsing</i> tends to trivially merge most of the paths fairly quickly, leaving only a handful of real changes in non-zero stages. </p>
-<p> To look at only non-zero stages, use <code>&#8211;unmerged</code> flag: </p>
+<p> To look at only non-zero stages, use <code>--unmerged</code> flag: </p>
 <dl>
 <dd>
 <pre>$ git ls-files --unmerged
@@ -602,7 +602,7 @@ Auto-merging hello
 ERROR: Merge conflict in hello
 fatal: merge program failed</pre>
 </dd></dl>
-<p> <i>git merge-one-file</i> script is called with parameters to describe those three versions, and is responsible to leave the merge results in the working tree. It is a fairly straightforward shell script, and eventually calls <i>merge</i> program from RCS suite to perform a file-level 3-way merge. In this case, <i>merge</i> detects conflicts, and the merge result with conflict marks is left in the working tree.. This can be seen if you run <code>ls-files &#8211;stage</code> again at this point: </p>
+<p> <i>git merge-one-file</i> script is called with parameters to describe those three versions, and is responsible to leave the merge results in the working tree. It is a fairly straightforward shell script, and eventually calls <i>merge</i> program from RCS suite to perform a file-level 3-way merge. In this case, <i>merge</i> detects conflicts, and the merge result with conflict marks is left in the working tree.. This can be seen if you run <code>ls-files --stage</code> again at this point: </p>
 <dl>
 <dd>
 <pre>$ git ls-files --stage

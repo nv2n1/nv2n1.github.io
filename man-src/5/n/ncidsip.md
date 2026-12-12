@@ -17,7 +17,7 @@ description: "ncidsip.conf – ncidsip configuration file"
 <dt><code>comment line, beginning with &#8216;#&#8217;</code></dt>
 <dd>skip it</dd>
 <dt><code>Variable=Argument</code></dt>
-<dd></dd></dl>
+</dl>
 <p> There is only one variable to set: args. Args is expected to contain the command line options. You should not set the &quot;-v|&#8211;verbose&quot;, &quot;-V|&#8211;version&quot;, &quot;&#8211;debug&quot;, or the &quot;-h|&#8211;help&quot; options See ncidsip.8 for a complete list of variables to set and what the default values are.</p>
 <h2>Examples</h2>
 <pre><code>Set the SIP port to 5061

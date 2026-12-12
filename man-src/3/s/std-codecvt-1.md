@@ -48,7 +48,7 @@ int main() {
 <pre><code>Only the first 3 bytes out of 10 would be consumed to produce the first 2 characters</code></pre>
 <h2>See also</h2>
 <p>do_in converts a string from externT to internT, such as when reading from file<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function)</i><br/>
 <b>[virtual]</b> </p>
 
 

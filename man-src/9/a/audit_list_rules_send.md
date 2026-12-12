@@ -4,6 +4,7 @@ name: "audit_list_rules_send"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-audit_list_rules_send/"
+description: "audit_list_rules_send - list the audit rules"
 ---
 
 audit_list_rules_send - list the audit rules
@@ -15,7 +16,7 @@ audit_list_rules_send - list the audit rules
 <h2>Arguments</h2>
 
 <i>request_skb</i>
-<dl><dd></dd><dd>skb of request we are replying to (used to target the reply)</dd></dl>
+<dl><dd>skb of request we are replying to (used to target the reply)</dd></dl>
  
 
  <i>seq</i>

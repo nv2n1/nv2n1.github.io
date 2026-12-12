@@ -4,6 +4,7 @@ name: "xgrabdevicekey"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xgrabdevicekey/"
+description: "XGrabDeviceKey, XUngrabDeviceKey - grab/ungrab extension input device Keys"
 ---
 
 XGrabDeviceKey, XUngrabDeviceKey - grab/ungrab extension input device Keys 

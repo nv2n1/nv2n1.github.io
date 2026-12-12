@@ -26,8 +26,7 @@ set(CMAKE_MODULE_PATH ${ECM_MODULE_DIR})</pre>
 <p> <code>&lt;size&gt;</code> is a numeric pixel size (typically 16, 32, 48, 64, 128 or 256). <code>&lt;other_text&gt;</code> can be any other text. See the platform notes below for any recommendations about icon sizes.</p>
 <dl>
 <dt><code>Windows notes</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd>Icons are compiled into the executable using a resource file.</dd>
 <dt>&bull;</dt>
 <dd>Icons may not show up in Windows Explorer if the executable target does not have the <code>WIN32_EXECUTABLE</code> property set.</dd>
@@ -36,8 +35,7 @@ set(CMAKE_MODULE_PATH ${ECM_MODULE_DIR})</pre>
 <dt>&bull;</dt>
 <dd>Supported sizes: 16, 32, 48, 64, 128.</dd>
 <dt><code>Mac OS X notes</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd>The executable target must have the <code>MACOSX_BUNDLE</code> property set.</dd>
 <dt>&bull;</dt>
 <dd>Icons are added to the bundle.</dd>

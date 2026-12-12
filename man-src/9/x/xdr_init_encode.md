@@ -13,8 +13,7 @@ description: "xdr_init_encode – Initialize a struct xdr_stream for sending dat
 <h2>Arguments</h2>
 <p><i>xdr</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to xdr_stream struct</dd></dl>
+<dd>pointer to xdr_stream struct</dd></dl>
 <p> <i>buf</i></p>
 <dl>
 <dd>pointer to XDR buffer in which to encode data</dd></dl>

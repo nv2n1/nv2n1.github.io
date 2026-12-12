@@ -5,6 +5,7 @@ name: "urxvt256c-ml-remote-clipboard"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt256c-ml-remote-clipboard/"
+description: "remote-clipboard - manage a shared and possibly remote clipboard"
 ---
 
 remote-clipboard - manage a shared and possibly remote clipboard 

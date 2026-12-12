@@ -91,8 +91,7 @@ description: "getutent, getutid, getutline, pututline, setutent, endutent, utmpn
 <p> In XPG2 and SVID 2 the function <code>pututline</code>() is documented to return void, and that is what it does on many systems (AIX, HP-UX). HP-UX introduces a new function <code>_pututline</code>() with the prototype given above for <code>pututline</code>(). </p>
 <p> All these functions are obsolete now on non-Linux systems. POSIX.1-2001 and POSIX.1-2008, following SUSv1, does not have any of these functions, but instead uses </p>
 <dl>
-<dt>
-</dt><dd> <code>#include &lt;utmpx.h&gt;</code> </dd>
+<dd> <code>#include &lt;utmpx.h&gt;</code> </dd>
 <p> <code>struct utmpx *getutxent(void);</code> <code>struct utmpx *getutxid(const struct utmpx *);</code> <code>struct utmpx *getutxline(const struct utmpx *);</code> <code>struct utmpx *pututxline(const struct utmpx *);</code> <code>void setutxent(void);</code> <code>void endutxent(void);</code></dl>
 <p> These functions are provided by glibc, and perform the same task as their equivalents without the &quot;x&quot;, but use <i>struct utmpx</i>, defined on Linux to be the same as <i>struct utmp</i>. For completeness, glibc also provides <code>utmpxname</code>(), although this function is not specified by POSIX.1. </p>
 <p> On some other systems, the <i>utmpx</i> structure is a superset of the <i>utmp</i> structure, with additional fields, and larger versions of the existing fields, and parallel files are maintained, often <i>/var/*/utmpx</i> and <i>/var/*/wtmpx</i>. </p>
@@ -119,29 +118,29 @@ _GNU_SOURCE
 <p> The following example adds and removes a utmp record, assuming it is run from within a pseudo terminal. For usage in a real application, you should check the return values of <code><a href="/docs/linux/man/3-getpwuid/">getpwuid</a></code>(3) and <code><a href="/docs/linux/man/3-ttyname/">ttyname</a></code>(3). </p>
 <p> #include &lt;string.h&gt; #include &lt;stdlib.h&gt; #include &lt;pwd.h&gt; #include &lt;unistd.h&gt; #include &lt;utmp.h&gt; #include &lt;time.h&gt; </p>
 <p> int main(int argc, char *argv[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct utmp entry; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;system(&quot;echo before adding entry:;who&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;entry.ut_type&nbsp;=&nbsp;USER_PROCESS;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;entry.ut_pid&nbsp;=&nbsp;getpid();<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;strcpy(entry.ut_line, ttyname(STDIN_FILENO)&nbsp;+&nbsp;strlen(&quot;/dev/&quot;));<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;only correct for ptys named&nbsp;/dev/tty[pqr][0-9a-z]&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;strcpy(entry.ut_id, ttyname(STDIN_FILENO)&nbsp;+&nbsp;strlen(&quot;/dev/tty&quot;));<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time(&amp;entry.ut_time);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;strcpy(entry.ut_user, getpwuid(getuid())-&gt;pw_name);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;memset(entry.ut_host, 0, UT_HOSTSIZE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;entry.ut_addr&nbsp;=&nbsp;0;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;setutent();<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pututline(&amp;entry); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;system(&quot;echo after adding entry:;who&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;entry.ut_type&nbsp;=&nbsp;DEAD_PROCESS;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;memset(entry.ut_line, 0, UT_LINESIZE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;entry.ut_time&nbsp;=&nbsp;0;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;memset(entry.ut_user, 0, UT_NAMESIZE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;setutent();<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pututline(&amp;entry); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;system(&quot;echo after removing entry:;who&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;endutent();<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+&nbsp;&nbsp;&nbsp;&nbsp;struct utmp entry; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;system(&quot;echo before adding entry:;who&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;entry.ut_type&nbsp;=&nbsp;USER_PROCESS;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;entry.ut_pid&nbsp;=&nbsp;getpid();<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;strcpy(entry.ut_line, ttyname(STDIN_FILENO)&nbsp;+&nbsp;strlen(&quot;/dev/&quot;));<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;only correct for ptys named&nbsp;/dev/tty[pqr][0-9a-z]&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;strcpy(entry.ut_id, ttyname(STDIN_FILENO)&nbsp;+&nbsp;strlen(&quot;/dev/tty&quot;));<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;time(&amp;entry.ut_time);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;strcpy(entry.ut_user, getpwuid(getuid())-&gt;pw_name);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;memset(entry.ut_host, 0, UT_HOSTSIZE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;entry.ut_addr&nbsp;=&nbsp;0;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;setutent();<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;pututline(&amp;entry); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;system(&quot;echo after adding entry:;who&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;entry.ut_type&nbsp;=&nbsp;DEAD_PROCESS;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;memset(entry.ut_line, 0, UT_LINESIZE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;entry.ut_time&nbsp;=&nbsp;0;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;memset(entry.ut_user, 0, UT_NAMESIZE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;setutent();<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;pututline(&amp;entry); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;system(&quot;echo after removing entry:;who&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;endutent();<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-getutmp/">getutmp</a></code>(3), <code><a href="/docs/linux/man/5-utmp/">utmp</a></code>(5)</p>
 <h2>COLOPHON</h2>

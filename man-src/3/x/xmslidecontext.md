@@ -24,7 +24,7 @@ description: "XmSlideContext – The SlideContext widget class"
 <table>
 <tr VALIGN=top>
 <td ALIGN=center COLSPAN=5><code><br/>
-&nbsp;<wbr>XmSlideContext Resource Set</code>
+&nbsp;XmSlideContext Resource Set</code>
 </td>
 </tr>
 <tr VALIGN=top>
@@ -130,7 +130,7 @@ description: "XmSlideContext – The SlideContext widget class"
 <table>
 <tr VALIGN=top>
 <td ALIGN=center COLSPAN=5><code><br/>
-&nbsp;<wbr>Object Resource Set</code>
+&nbsp;Object Resource Set</code>
 </td>
 </tr>
 <tr VALIGN=top>

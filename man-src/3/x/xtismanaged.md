@@ -50,8 +50,7 @@ description: "XtManageChildren, XtManageChild, XtUnmanageChildren, XtUnmanageChi
 <dt>&bull;</dt>
 <dd>If the parent is realized and after all children have been marked, it makes some of the newly managed children viewable:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&#8211;</dt>
 <dd>Calls the change_managed routine of the widgets&#8217; parent.</dd>
 <dt>&#8211;</dt>
@@ -70,8 +69,7 @@ description: "XtManageChildren, XtManageChild, XtUnmanageChildren, XtUnmanageChi
 <dt>&bull;</dt>
 <dd>Returns immediately if the common parent is being destroyed; otherwise, for each unique child on the list, <code>XtUnmanageChildren</code> performs the following:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&#8211;</dt>
 <dd>Ignores the child if it already is unmanaged or is being destroyed and marks it if not.</dd>
 <dt>&#8211;</dt>
@@ -90,8 +88,7 @@ description: "XtManageChildren, XtManageChild, XtUnmanageChildren, XtUnmanageChi
 <dt>&bull;</dt>
 <dd>If no <code>CompositeClassExtension</code> is defined, or a <code>CompositeClassExtension</code> is defined but with an <i>allows_change_managed_set</i> field with a value of <code>False</code>, and <code>XtChangeManagedSet</code> was invoked with a non-NULL <i>do_change_proc</i> procedure then <code>XtChangeManagedSet</code> performs the following:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&#8211;</dt>
 <dd>Calls <code>XtUnmanageChildren</code> (<i>unmanage_children</i>, <i>num_unmanage_children</i>).</dd>
 <dt>&#8211;</dt>
@@ -102,8 +99,7 @@ description: "XtManageChildren, XtManageChild, XtUnmanageChildren, XtUnmanageChi
 <dt>&bull;</dt>
 <dd>Otherwise, if a <code>CompositeClassExtension</code> is defined with an <i>allows_change_managed_set</i> field with a value of <code>True</code>, or if no <code>CompositeClassExtension</code> is defined, and <code>XtChangeManagedSet </code> was invoked with a NULL <i>do_change_proc</i> procedure, then the following is performed:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&#8211;</dt>
 <dd>For each child on the <i>unmanage_children</i> list; if the child is already unmanaged or is being destroyed it is ignored, otherwise it is marked as being unmanaged and if it is realized it is made nonvisible by being unmapped.</dd>
 <dt>&#8211;</dt>
@@ -114,8 +110,7 @@ description: "XtManageChildren, XtManageChild, XtUnmanageChildren, XtUnmanageChi
 <dt>&bull;</dt>
 <dd>If the parent is realized and after all children have been marked, the change_managed method of the parent is invoked and subsequently some of the newly managed children are made viewable by:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&#8211;</dt>
 <dd>Calling <code>XtRealizeWidget</code> on each of the previously unmanaged child that is unrealized.</dd>
 <dt>&#8211;</dt>

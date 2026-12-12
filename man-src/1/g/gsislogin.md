@@ -39,8 +39,7 @@ description: "ssh – OpenSSH SSH client (remote login program)"
 <p> Protocol version 1 allows specification of a single cipher. The supported values are &#8220;3des&#8221; &#8220;blowfish&#8221; and &#8220;des&#8221; <i>3des</i> (triple-des) is an encrypt-decrypt-encrypt triple with three different keys. It is believed to be secure. <i>blowfish</i> is a fast block cipher; it appears very secure and is much faster than <i>3des</i> <i>des</i> is only supported in the <code>ssh</code> client for interoperability with legacy protocol 1 implementations that do not support the <i>3des</i> cipher. Its use is strongly discouraged due to cryptographic weaknesses. The default is &#8220;3des&#8221; </p>
 <p> For protocol version 2, <i>cipher_spec</i> is a comma-separated list of ciphers listed in order of preference. See the <code>Ciphers</code> keyword in ssh_config5 for more information.</p>
 <dt><code>-D </code> [<i>bind_address : </i>] <i>port</i></dt>
-<dd>
-</dd><dd>Specifies a local &#8220;dynamic&#8221; application-level port forwarding. This works by allocating a socket to listen to <i>port</i> on the local side, optionally bound to the specified <i>bind_address</i> Whenever a connection is made to this port, the connection is forwarded over the secure channel, and the application protocol is then used to determine where to connect to from the remote machine. Currently the SOCKS4 and SOCKS5 protocols are supported, and <code>ssh</code> will act as a SOCKS server. Only root can forward privileged ports. Dynamic port forwardings can also be specified in the configuration file. </dd>
+<dd>Specifies a local &#8220;dynamic&#8221; application-level port forwarding. This works by allocating a socket to listen to <i>port</i> on the local side, optionally bound to the specified <i>bind_address</i> Whenever a connection is made to this port, the connection is forwarded over the secure channel, and the application protocol is then used to determine where to connect to from the remote machine. Currently the SOCKS4 and SOCKS5 protocols are supported, and <code>ssh</code> will act as a SOCKS server. Only root can forward privileged ports. Dynamic port forwardings can also be specified in the configuration file. </dd>
 <p> IPv6 addresses can be specified by enclosing the address in square brackets. Only the superuser can forward privileged ports. By default, the local port is bound in accordance with the <code>GatewayPorts</code> setting. However, an explicit <i>bind_address</i> may be used to bind the connection to a specific address. The <i>bind_address</i> of &#8220;localhost&#8221; indicates that the listening port be bound for local use only, while an empty address or `*&#8217; indicates that the port should be available from all interfaces.</p>
 <dt><code>-E </code><i>log_file</i></dt>
 <dd> Append debug logs to <i>log_file</i> instead of standard error.</dd>
@@ -62,8 +61,7 @@ description: "ssh – OpenSSH SSH client (remote login program)"
 <dt><code>-k</code></dt>
 <dd> Disables forwarding (delegation) of GSSAPI credentials to the server.</dd>
 <dt><code>-L </code> [<i>bind_address : </i>] <i>port : host : hostport</i></dt>
-<dd>
-</dd><dd>Specifies that the given port on the local (client) host is to be forwarded to the given host and port on the remote side. This works by allocating a socket to listen to <i>port</i> on the local side, optionally bound to the specified <i>bind_address</i> Whenever a connection is made to this port, the connection is forwarded over the secure channel, and a connection is made to <i>host</i> port <i>hostport</i> from the remote machine. Port forwardings can also be specified in the configuration file. IPv6 addresses can be specified by enclosing the address in square brackets. Only the superuser can forward privileged ports. By default, the local port is bound in accordance with the <code>GatewayPorts</code> setting. However, an explicit <i>bind_address</i> may be used to bind the connection to a specific address. The <i>bind_address</i> of &#8220;localhost&#8221; indicates that the listening port be bound for local use only, while an empty address or `*&#8217; indicates that the port should be available from all interfaces.</dd>
+<dd>Specifies that the given port on the local (client) host is to be forwarded to the given host and port on the remote side. This works by allocating a socket to listen to <i>port</i> on the local side, optionally bound to the specified <i>bind_address</i> Whenever a connection is made to this port, the connection is forwarded over the secure channel, and a connection is made to <i>host</i> port <i>hostport</i> from the remote machine. Port forwardings can also be specified in the configuration file. IPv6 addresses can be specified by enclosing the address in square brackets. Only the superuser can forward privileged ports. By default, the local port is bound in accordance with the <code>GatewayPorts</code> setting. However, an explicit <i>bind_address</i> may be used to bind the connection to a specific address. The <i>bind_address</i> of &#8220;localhost&#8221; indicates that the listening port be bound for local use only, while an empty address or `*&#8217; indicates that the port should be available from all interfaces.</dd>
 <dt><code>-l </code><i>login_name</i></dt>
 <dd> Specifies the user to log in as on the remote machine. This also may be specified on a per-host basis in the configuration file.</dd>
 <dt><code>-M</code></dt>
@@ -80,169 +78,88 @@ description: "ssh – OpenSSH SSH client (remote login program)"
 <dd> Can be used to give options in the format used in the configuration file. This is useful for specifying options for which there is no separate command-line flag. For full details of the options listed below, and their possible values, see ssh_config5. </dd>
 <dl>
 <dt><code>AddressFamily</code></dt>
-<dd>
-</dd><dt><code>BatchMode</code></dt>
-<dd>
-</dd><dt><code>BindAddress</code></dt>
-<dd>
-</dd><dt><code>CanonicalDomains</code></dt>
-<dd>
-</dd><dt><code>CanonicalizeFallbackLocal</code></dt>
-<dd>
-</dd><dt><code>CanonicalizeHostname</code></dt>
-<dd>
-</dd><dt><code>CanonicalizeMaxDots</code></dt>
-<dd>
-</dd><dt><code>CanonicalizePermittedCNAMEs </code></dt>
+<dt><code>BatchMode</code></dt>
+<dt><code>BindAddress</code></dt>
+<dt><code>CanonicalDomains</code></dt>
+<dt><code>CanonicalizeFallbackLocal</code></dt>
+<dt><code>CanonicalizeHostname</code></dt>
+<dt><code>CanonicalizeMaxDots</code></dt>
+<dt><code>CanonicalizePermittedCNAMEs </code></dt>
 <dt><code>ChallengeResponseAuthentication</code></dt>
-<dd>
-</dd><dd>
-</dd><dt><code>CheckHostIP</code></dt>
-<dd>
-</dd><dt><code>Cipher</code></dt>
-<dd>
-</dd><dt><code>Ciphers</code></dt>
-<dd>
-</dd><dt><code>ClearAllForwardings</code></dt>
-<dd>
-</dd><dt><code>Compression</code></dt>
-<dd>
-</dd><dt><code>CompressionLevel</code></dt>
-<dd>
-</dd><dt><code>ConnectionAttempts</code></dt>
-<dd>
-</dd><dt><code>ConnectTimeout</code></dt>
-<dd>
-</dd><dt><code>ControlMaster</code></dt>
-<dd>
-</dd><dt><code>ControlPath</code></dt>
-<dd>
-</dd><dt><code>ControlPersist</code></dt>
-<dd>
-</dd><dt><code>DynamicForward</code></dt>
-<dd>
-</dd><dt><code>EscapeChar</code></dt>
-<dd>
-</dd><dt><code>ExitOnForwardFailure</code></dt>
-<dd>
-</dd><dt><code>ForwardAgent</code></dt>
-<dd>
-</dd><dt><code>ForwardX11</code></dt>
-<dd>
-</dd><dt><code>ForwardX11Timeout</code></dt>
-<dd>
-</dd><dt><code>ForwardX11Trusted</code></dt>
-<dd>
-</dd><dt><code>GatewayPorts</code></dt>
-<dd>
-</dd><dt><code>GlobalKnownHostsFile</code></dt>
-<dd>
-</dd><dt><code>GSSAPIAuthentication</code></dt>
-<dd>
-</dd><dt><code>GSSAPIKeyExchange</code></dt>
-<dd>
-</dd><dt><code>GSSAPIClientIdentity</code></dt>
-<dd>
-</dd><dt><code>GSSAPIDelegateCredentials</code></dt>
-<dd>
-</dd><dt><code>GSSAPIRenewalForcesRekey</code></dt>
-<dd>
-</dd><dt><code>GSSAPITrustDns</code></dt>
-<dd>
-</dd><dt><code>GSSAPIKexAlgorithms</code></dt>
-<dd>
-</dd><dt><code>HashKnownHosts</code></dt>
-<dd>
-</dd><dt><code>Host</code></dt>
-<dd>
-</dd><dt><code>HostbasedAuthentication</code></dt>
-<dd>
-</dd><dt><code>HostKeyAlgorithms</code></dt>
-<dd>
-</dd><dt><code>HostKeyAlias</code></dt>
-<dd>
-</dd><dt><code>HostName</code></dt>
-<dd>
-</dd><dt><code>IdentityFile</code></dt>
-<dd>
-</dd><dt><code>IdentitiesOnly</code></dt>
-<dd>
-</dd><dt><code>IPQoS</code></dt>
-<dd>
-</dd><dt><code>KbdInteractiveAuthentication</code></dt>
-<dd>
-</dd><dt><code>KbdInteractiveDevices</code></dt>
-<dd>
-</dd><dt><code>KexAlgorithms</code></dt>
-<dd>
-</dd><dt><code>LocalCommand</code></dt>
-<dd>
-</dd><dt><code>LocalForward</code></dt>
-<dd>
-</dd><dt><code>LogLevel</code></dt>
-<dd>
-</dd><dt><code>MACs </code></dt>
+<dt><code>CheckHostIP</code></dt>
+<dt><code>Cipher</code></dt>
+<dt><code>Ciphers</code></dt>
+<dt><code>ClearAllForwardings</code></dt>
+<dt><code>Compression</code></dt>
+<dt><code>CompressionLevel</code></dt>
+<dt><code>ConnectionAttempts</code></dt>
+<dt><code>ConnectTimeout</code></dt>
+<dt><code>ControlMaster</code></dt>
+<dt><code>ControlPath</code></dt>
+<dt><code>ControlPersist</code></dt>
+<dt><code>DynamicForward</code></dt>
+<dt><code>EscapeChar</code></dt>
+<dt><code>ExitOnForwardFailure</code></dt>
+<dt><code>ForwardAgent</code></dt>
+<dt><code>ForwardX11</code></dt>
+<dt><code>ForwardX11Timeout</code></dt>
+<dt><code>ForwardX11Trusted</code></dt>
+<dt><code>GatewayPorts</code></dt>
+<dt><code>GlobalKnownHostsFile</code></dt>
+<dt><code>GSSAPIAuthentication</code></dt>
+<dt><code>GSSAPIKeyExchange</code></dt>
+<dt><code>GSSAPIClientIdentity</code></dt>
+<dt><code>GSSAPIDelegateCredentials</code></dt>
+<dt><code>GSSAPIRenewalForcesRekey</code></dt>
+<dt><code>GSSAPITrustDns</code></dt>
+<dt><code>GSSAPIKexAlgorithms</code></dt>
+<dt><code>HashKnownHosts</code></dt>
+<dt><code>Host</code></dt>
+<dt><code>HostbasedAuthentication</code></dt>
+<dt><code>HostKeyAlgorithms</code></dt>
+<dt><code>HostKeyAlias</code></dt>
+<dt><code>HostName</code></dt>
+<dt><code>IdentityFile</code></dt>
+<dt><code>IdentitiesOnly</code></dt>
+<dt><code>IPQoS</code></dt>
+<dt><code>KbdInteractiveAuthentication</code></dt>
+<dt><code>KbdInteractiveDevices</code></dt>
+<dt><code>KexAlgorithms</code></dt>
+<dt><code>LocalCommand</code></dt>
+<dt><code>LocalForward</code></dt>
+<dt><code>LogLevel</code></dt>
+<dt><code>MACs </code></dt>
 <dt><code>Match</code></dt>
-<dd>
-</dd><dd>
-</dd><dt><code>NoHostAuthenticationForLocalhost</code></dt>
-<dd>
-</dd><dt><code>NumberOfPasswordPrompts</code></dt>
-<dd>
-</dd><dt><code>PasswordAuthentication</code></dt>
-<dd>
-</dd><dt><code>PermitLocalCommand</code></dt>
-<dd>
-</dd><dt><code>PKCS11Provider</code></dt>
-<dd>
-</dd><dt><code>Port</code></dt>
-<dd>
-</dd><dt><code>PreferredAuthentications</code></dt>
-<dd>
-</dd><dt><code>Protocol</code></dt>
-<dd>
-</dd><dt><code>ProxyCommand</code></dt>
-<dd>
-</dd><dt><code>ProxyUseFdpass</code></dt>
-<dd>
-</dd><dt><code>PubkeyAuthentication</code></dt>
-<dd>
-</dd><dt><code>RekeyLimit</code></dt>
-<dd>
-</dd><dt><code>RemoteForward</code></dt>
-<dd>
-</dd><dt><code>RequestTTY</code></dt>
-<dd>
-</dd><dt><code>RhostsRSAAuthentication</code></dt>
-<dd>
-</dd><dt><code>RSAAuthentication</code></dt>
-<dd>
-</dd><dt><code>SendEnv</code></dt>
-<dd>
-</dd><dt><code>ServerAliveInterval</code></dt>
-<dd>
-</dd><dt><code>ServerAliveCountMax</code></dt>
-<dd>
-</dd><dt><code>StrictHostKeyChecking</code></dt>
-<dd>
-</dd><dt><code>TCPKeepAlive</code></dt>
-<dd>
-</dd><dt><code>Tunnel</code></dt>
-<dd>
-</dd><dt><code>TunnelDevice</code></dt>
-<dd>
-</dd><dt><code>UsePrivilegedPort</code></dt>
-<dd>
-</dd><dt><code>User</code></dt>
-<dd>
-</dd><dt><code>UserKnownHostsFile</code></dt>
-<dd>
-</dd><dt><code>VerifyHostKeyDNS</code></dt>
-<dd>
-</dd><dt><code>VisualHostKey</code></dt>
-<dd>
-</dd><dt><code>XAuthLocation</code></dt>
-<dd></dd></dl>
+<dt><code>NoHostAuthenticationForLocalhost</code></dt>
+<dt><code>NumberOfPasswordPrompts</code></dt>
+<dt><code>PasswordAuthentication</code></dt>
+<dt><code>PermitLocalCommand</code></dt>
+<dt><code>PKCS11Provider</code></dt>
+<dt><code>Port</code></dt>
+<dt><code>PreferredAuthentications</code></dt>
+<dt><code>Protocol</code></dt>
+<dt><code>ProxyCommand</code></dt>
+<dt><code>ProxyUseFdpass</code></dt>
+<dt><code>PubkeyAuthentication</code></dt>
+<dt><code>RekeyLimit</code></dt>
+<dt><code>RemoteForward</code></dt>
+<dt><code>RequestTTY</code></dt>
+<dt><code>RhostsRSAAuthentication</code></dt>
+<dt><code>RSAAuthentication</code></dt>
+<dt><code>SendEnv</code></dt>
+<dt><code>ServerAliveInterval</code></dt>
+<dt><code>ServerAliveCountMax</code></dt>
+<dt><code>StrictHostKeyChecking</code></dt>
+<dt><code>TCPKeepAlive</code></dt>
+<dt><code>Tunnel</code></dt>
+<dt><code>TunnelDevice</code></dt>
+<dt><code>UsePrivilegedPort</code></dt>
+<dt><code>User</code></dt>
+<dt><code>UserKnownHostsFile</code></dt>
+<dt><code>VerifyHostKeyDNS</code></dt>
+<dt><code>VisualHostKey</code></dt>
+<dt><code>XAuthLocation</code></dt>
+</dl>
 <dt><code>-p </code><i>port</i></dt>
 <dd> Port to connect to on the remote host. This can be specified on a per-host basis in the configuration file.</dd>
 <dt><code>-Q cipher | cipher-auth | mac | kex | key</code></dt>
@@ -250,8 +167,7 @@ description: "ssh – OpenSSH SSH client (remote login program)"
 <dt><code>-q</code></dt>
 <dd> Quiet mode. Causes most warning and diagnostic messages to be suppressed.</dd>
 <dt><code>-R </code> [<i>bind_address : </i>] <i>port : host : hostport</i></dt>
-<dd>
-</dd><dd>Specifies that the given port on the remote (server) host is to be forwarded to the given host and port on the local side. This works by allocating a socket to listen to <i>port</i> on the remote side, and whenever a connection is made to this port, the connection is forwarded over the secure channel, and a connection is made to <i>host</i> port <i>hostport</i> from the local machine. </dd>
+<dd>Specifies that the given port on the remote (server) host is to be forwarded to the given host and port on the local side. This works by allocating a socket to listen to <i>port</i> on the remote side, and whenever a connection is made to this port, the connection is forwarded over the secure channel, and a connection is made to <i>host</i> port <i>hostport</i> from the local machine. </dd>
 <p> Port forwardings can also be specified in the configuration file. Privileged ports can be forwarded only when logging in as root on the remote machine. IPv6 addresses can be specified by enclosing the address in square brackets. </p>
 <p> By default, the listening socket on the server will be bound to the loopback interface only. This may be overridden by specifying a <i>bind_address</i> An empty <i>bind_address</i> or the address `*&#8217; , indicates that the remote socket should listen on all interfaces. Specifying a remote <i>bind_address</i> will only succeed if the server&#8217;s <code>GatewayPorts</code> option is enabled (see sshd_config5). </p>
 <p> If the <i>port</i> argument is `0&#8242; , the listen port will be dynamically allocated on the server and reported to the client at run time. When used together with <code>-O forward</code> the allocated port will be printed to the standard output.</p>
@@ -270,8 +186,7 @@ description: "ssh – OpenSSH SSH client (remote login program)"
 <dt><code>-W </code><i>host : </i><i>port</i></dt>
 <dd> Requests that standard input and output on the client be forwarded to <i>host</i> on <i>port</i> over the secure channel. Implies &#8211;<code>N</code> &#8211;<code>T</code> <code>ExitOnForwardFailure</code> and <code>ClearAllForwardings</code> Works with Protocol version 2 only.</dd>
 <dt><code>-w </code> <i>local_tun </i>[: <i>remote_tun</i> ]</dt>
-<dd>
-</dd><dd>Requests tunnel device forwarding with the specified tun(4) devices between the client (<i>local_tun</i> ) and the server (<i>remote_tun</i> ) </dd>
+<dd>Requests tunnel device forwarding with the specified tun(4) devices between the client (<i>local_tun</i> ) and the server (<i>remote_tun</i> ) </dd>
 <p> The devices may be specified by numerical ID or the keyword &#8220;any&#8221; which uses the next available tunnel device. If <i>remote_tun</i> is not specified, it defaults to &#8220;any&#8221; See also the <code>Tunnel</code> and <code>TunnelDevice</code> directives in ssh_config5. If the <code>Tunnel</code> directive is unset, it is set to the default tunnel mode, which is &#8220;point-to-point&#8221;</p>
 <dt><code>-X</code></dt>
 <dd> Enables X11 forwarding. This can also be specified on a per-host basis in a configuration file. </dd>
@@ -446,24 +361,16 @@ tunnel=&quot;2&quot;,command=&quot;sh /etc/netstart tun2&quot; ssh-rsa ... john
 <dt><code>~/.ssh/environment </code></dt>
 <dd> Contains additional definitions for environment variables; see Sx ENVIRONMENT , above. </dd>
 <dt><code>~/.ssh/identity </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_dsa </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ecdsa </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ed25519 </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_rsa </code></dt>
+<dt><code>~/.ssh/id_dsa </code></dt>
+<dt><code>~/.ssh/id_ecdsa </code></dt>
+<dt><code>~/.ssh/id_ed25519 </code></dt>
+<dt><code>~/.ssh/id_rsa </code></dt>
 <dd> Contains the private key for authentication. These files contain sensitive data and should be readable by the user but not accessible by others (read/write/execute). <code>ssh</code> will simply ignore a private key file if it is accessible by others. It is possible to specify a passphrase when generating the key which will be used to encrypt the sensitive part of this file using 3DES. </dd>
 <dt><code>~/.ssh/identity.pub </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_dsa.pub </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ecdsa.pub </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ed25519.pub </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_rsa.pub </code></dt>
+<dt><code>~/.ssh/id_dsa.pub </code></dt>
+<dt><code>~/.ssh/id_ecdsa.pub </code></dt>
+<dt><code>~/.ssh/id_ed25519.pub </code></dt>
+<dt><code>~/.ssh/id_rsa.pub </code></dt>
 <dd> Contains the public key for authentication. These files are not sensitive and can (but need not) be readable by anyone. </dd>
 <dt><code>~/.ssh/known_hosts </code></dt>
 <dd> Contains a list of host keys for all hosts the user has logged into that are not already in the systemwide list of known host keys. See <a href="/docs/linux/man/8-sshd/">sshd</a>(8) for further details of the format of this file. </dd>
@@ -476,14 +383,10 @@ tunnel=&quot;2&quot;,command=&quot;sh /etc/netstart tun2&quot; ssh-rsa ... john
 <dt><code>/etc/gsissh/ssh_config </code></dt>
 <dd> Systemwide configuration file. The file format and configuration options are described in ssh_config5. </dd>
 <dt><code>/etc/gsissh/ssh_host_key </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_dsa_key </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_ecdsa_key </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_ed25519_key </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_rsa_key </code></dt>
+<dt><code>/etc/gsissh/ssh_host_dsa_key </code></dt>
+<dt><code>/etc/gsissh/ssh_host_ecdsa_key </code></dt>
+<dt><code>/etc/gsissh/ssh_host_ed25519_key </code></dt>
+<dt><code>/etc/gsissh/ssh_host_rsa_key </code></dt>
 <dd> These files contain the private parts of the host keys and are used for host-based authentication. If protocol version 1 is used, <code>ssh</code> must be setuid root, since the host key is readable only by root. For protocol version 2, <code>ssh</code> uses ssh-keysign8 to access the host keys, eliminating the requirement that <code>ssh</code> be setuid root when host-based authentication is used. By default <code>ssh</code> is not setuid root. </dd>
 <dt><code>/etc/gsissh/ssh_known_hosts </code></dt>
 <dd> Systemwide list of known host keys. This file should be prepared by the system administrator to contain the public host keys of all machines in the organization. It should be world-readable. See <a href="/docs/linux/man/8-sshd/">sshd</a>(8) for further details of the format of this file. </dd>
@@ -497,46 +400,32 @@ tunnel=&quot;2&quot;,command=&quot;sh /etc/netstart tun2&quot; ssh-rsa ... john
 <p> <a href="/docs/linux/man/1-scp/">scp</a>(1), <a href="/docs/linux/man/1-sftp/">sftp</a>(1), ssh-add1, ssh-agent1, ssh-keygen1, ssh-keyscan1, tun(4), hosts.equiv5, ssh_config5, ssh-keysign8, <a href="/docs/linux/man/8-sshd/">sshd</a>(8)</p>
 <h2>STANDARDS</h2>
 <dl>
-<dt>
-</dt><dd> S. Lehtinen C. Lonvick January 2006 <i>RFC 4250</i> <i>The Secure Shell (SSH) Protocol Assigned Numbers</i></dd></dl>
+<dd> S. Lehtinen C. Lonvick January 2006 <i>RFC 4250</i> <i>The Secure Shell (SSH) Protocol Assigned Numbers</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> T. Ylonen C. Lonvick January 2006 <i>RFC 4251</i> <i>The Secure Shell (SSH) Protocol Architecture</i></dd></dl>
+<dd> T. Ylonen C. Lonvick January 2006 <i>RFC 4251</i> <i>The Secure Shell (SSH) Protocol Architecture</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> T. Ylonen C. Lonvick January 2006 <i>RFC 4252</i> <i>The Secure Shell (SSH) Authentication Protocol</i></dd></dl>
+<dd> T. Ylonen C. Lonvick January 2006 <i>RFC 4252</i> <i>The Secure Shell (SSH) Authentication Protocol</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> T. Ylonen C. Lonvick January 2006 <i>RFC 4253</i> <i>The Secure Shell (SSH) Transport Layer Protocol</i></dd></dl>
+<dd> T. Ylonen C. Lonvick January 2006 <i>RFC 4253</i> <i>The Secure Shell (SSH) Transport Layer Protocol</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> T. Ylonen C. Lonvick January 2006 <i>RFC 4254</i> <i>The Secure Shell (SSH) Connection Protocol</i></dd></dl>
+<dd> T. Ylonen C. Lonvick January 2006 <i>RFC 4254</i> <i>The Secure Shell (SSH) Connection Protocol</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> J. Schlyter W. Griffin January 2006 <i>RFC 4255</i> <i>Using DNS to Securely Publish Secure Shell (SSH) Key Fingerprints</i></dd></dl>
+<dd> J. Schlyter W. Griffin January 2006 <i>RFC 4255</i> <i>Using DNS to Securely Publish Secure Shell (SSH) Key Fingerprints</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> F. Cusack M. Forssen January 2006 <i>RFC 4256</i> <i>Generic Message Exchange Authentication for the Secure Shell Protocol (SSH)</i></dd></dl>
+<dd> F. Cusack M. Forssen January 2006 <i>RFC 4256</i> <i>Generic Message Exchange Authentication for the Secure Shell Protocol (SSH)</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> J. Galbraith P. Remaker January 2006 <i>RFC 4335</i> <i>The Secure Shell (SSH) Session Channel Break Extension</i></dd></dl>
+<dd> J. Galbraith P. Remaker January 2006 <i>RFC 4335</i> <i>The Secure Shell (SSH) Session Channel Break Extension</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> M. Bellare T. Kohno C. Namprempre January 2006 <i>RFC 4344</i> <i>The Secure Shell (SSH) Transport Layer Encryption Modes</i></dd></dl>
+<dd> M. Bellare T. Kohno C. Namprempre January 2006 <i>RFC 4344</i> <i>The Secure Shell (SSH) Transport Layer Encryption Modes</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> B. Harris January 2006 <i>RFC 4345</i> <i>Improved Arcfour Modes for the Secure Shell (SSH) Transport Layer Protocol</i></dd></dl>
+<dd> B. Harris January 2006 <i>RFC 4345</i> <i>Improved Arcfour Modes for the Secure Shell (SSH) Transport Layer Protocol</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> M. Friedl N. Provos W. Simpson March 2006 <i>RFC 4419</i> <i>Diffie-Hellman Group Exchange for the Secure Shell (SSH) Transport Layer Protocol</i></dd></dl>
+<dd> M. Friedl N. Provos W. Simpson March 2006 <i>RFC 4419</i> <i>Diffie-Hellman Group Exchange for the Secure Shell (SSH) Transport Layer Protocol</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> J. Galbraith R. Thayer November 2006 <i>RFC 4716</i> <i>The Secure Shell (SSH) Public Key File Format</i></dd></dl>
+<dd> J. Galbraith R. Thayer November 2006 <i>RFC 4716</i> <i>The Secure Shell (SSH) Public Key File Format</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> D. Stebila J. Green December 2009 <i>RFC 5656</i> <i>Elliptic Curve Algorithm Integration in the Secure Shell Transport Layer</i></dd></dl>
+<dd> D. Stebila J. Green December 2009 <i>RFC 5656</i> <i>Elliptic Curve Algorithm Integration in the Secure Shell Transport Layer</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> A. Perrig D. Song 1999 International Workshop on Cryptographic Techniques and E-Commerce (CrypTEC &#8217;99) <i>Hash Visualization: a New Technique to improve Real-World Security</i></dd></dl>
+<dd> A. Perrig D. Song 1999 International Workshop on Cryptographic Techniques and E-Commerce (CrypTEC &#8217;99) <i>Hash Visualization: a New Technique to improve Real-World Security</i></dd></dl>
 <h2>AUTHORS</h2>
 <p> OpenSSH is a derivative of the original and free ssh 1.2.12 release by Tatu Ylonen. Aaron Campbell, Bob Beck, Markus Friedl, Niels Provos, Theo de Raadt and Dug Song removed many bugs, re-added newer features and created OpenSSH. Markus Friedl contributed the support for SSH protocol versions 1.5 and 2.0. </p>

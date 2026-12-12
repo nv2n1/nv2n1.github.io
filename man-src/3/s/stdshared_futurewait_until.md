@@ -4,6 +4,7 @@ name: "stdshared_futurewait_until"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_futurewait_until/"
+description: "std::shared_future<T>::wait_until - std::shared_future<T>::wait_until"
 ---
 
 std::shared_future&lt;T&gt;::wait_until - std::shared_future&lt;T&gt;::wait_until
@@ -43,7 +44,7 @@ The clock tied to timeout_time is used, which is not required to be a monotonic 
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;waits for the result to become available 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;waits for the result to become available 
 wait <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;waits for the result, returns if it is not available for the specified timeout duration 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;waits for the result, returns if it is not available for the specified timeout duration 
 wait_for <i>(public member function)</i> 

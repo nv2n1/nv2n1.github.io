@@ -19,15 +19,13 @@ description: "Types –"
 <h3>#define GLOBUS_XIO_FILE_INVALID_HANDLE</h3>
 <p> Invalid handle type. <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>GLOBUS_XIO_FILE_SET_HANDLE</code></dd></dl>
+<dd> <code>GLOBUS_XIO_FILE_SET_HANDLE</code></dd></dl>
 <h2>Enumeration Type Documentation</h2>
 <h3>enum <code>globus_xio_file_flag_t</code></h3>
 <p> File driver open flags </p>
 <p> OR together all the flags you want. <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>GLOBUS_XIO_FILE_SET_FLAGS</code></dd></dl>
+<dd> <code>GLOBUS_XIO_FILE_SET_FLAGS</code></dd></dl>
 <p> <code>Enumerator: </code></p>
 <dl>
 <dt><i>GLOBUS_XIO_FILE_CREAT </i></dt>
@@ -43,8 +41,7 @@ description: "Types –"
 <dt><i>GLOBUS_XIO_FILE_TRUNC </i></dt>
 <dd> Truncate file. <code>See also:</code></dd>
 <dl>
-<dt>
-</dt><dd> <code>GLOBUS_XIO_FILE_SET_TRUNC_OFFSET</code></dd></dl>
+<dd> <code>GLOBUS_XIO_FILE_SET_TRUNC_OFFSET</code></dd></dl>
 </dl>
 <dl>
 <dt><i>GLOBUS_XIO_FILE_APPEND </i></dt>
@@ -57,8 +54,7 @@ description: "Types –"
 <p> File driver create mode </p>
 <p> OR these modes together to get the mode you want. <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>GLOBUS_XIO_FILE_SET_MODE</code></dd></dl>
+<dd> <code>GLOBUS_XIO_FILE_SET_MODE</code></dd></dl>
 <p> NOTE: for Win32, you only have a choice between read-only and read-write. If the chosen mode does not specify writability, the file will be read only </p>
 <p> <code>Enumerator: </code></p>
 <dl>
@@ -89,8 +85,7 @@ description: "Types –"
 <h3>enum <code>globus_xio_file_whence_t</code></h3>
 <p> File driver seek options. <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>GLOBUS_XIO_FILE_SEEK</code></dd></dl>
+<dd> <code>GLOBUS_XIO_FILE_SEEK</code></dd></dl>
 <p> <code>Enumerator: </code></p>
 <dl>
 <dt><i>GLOBUS_XIO_FILE_SEEK_SET </i></dt>

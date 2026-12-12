@@ -4,6 +4,7 @@ name: "fabtests"
 section: "7"
 letter: "f"
 url: "/docs/linux/man/7-fabtests/"
+description: "fabtests - libfabric test programs fi_pingpong - simple message pingpong test fi_info - simple query test of fabric providers"
 ---
 
 fabtests - libfabric test programs 

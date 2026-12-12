@@ -18,25 +18,25 @@ description: "sealert – setroubleshoot client tool"
 <p> The audit records in the log file must be valid syntactically correct audit messages or the parser will ignore them.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-b &#8211;browser </code></dt>
+<dt><code>-b --browser </code></dt>
 <dd>Launch the browser</dd>
-<dt><code>-f &#8211;fix</code></dt>
+<dt><code>-f --fix</code></dt>
 <dd>Execute the fix command for the avc with the given uuid and plugin, requires &#8211;plugin option.</dd>
-<dt><code>-h &#8211;help </code></dt>
+<dt><code>-h --help </code></dt>
 <dd>Show this message</dd>
-<dt><code>-s &#8211;service </code></dt>
+<dt><code>-s --service </code></dt>
 <dd>Start sealert service, Usually used by dbus.</dd>
-<dt><code>-S &#8211;noservice </code></dt>
+<dt><code>-S --noservice </code></dt>
 <dd>Start sealert without dbus service as stand alone app</dd>
-<dt><code>-l &#8211;lookupid id </code></dt>
+<dt><code>-l --lookupid id </code></dt>
 <dd>Lookup alert by id, if id is wildcard * then return all alerts</dd>
-<dt><code>-a &#8211;analyze file </code></dt>
+<dt><code>-a --analyze file </code></dt>
 <dd>Scan a log file, analyze its AVC&#8217;s</dd>
-<dt><code>-u &#8211;user </code></dt>
+<dt><code>-u --user </code></dt>
 <dd>logon as user</dd>
-<dt><code>-p &#8211;password </code></dt>
+<dt><code>-p --password </code></dt>
 <dd>set user password</dd>
-<dt><code>-P &#8211;plugin</code></dt>
+<dt><code>-P --plugin</code></dt>
 <dd>Set plugin name associated with the &#8211;fix option </dd>
 </dl>
 <h2>Author</h2>

@@ -4,11 +4,12 @@ name: "ncl_c_csa1s"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_csa1s/"
+description: "c_csa1s - cubic spline approximation, simple entry for one-dimensional input"
 ---
 
 c_csa1s - cubic spline approximation, simple entry for one-dimensional input
 <h2>Function Prototype</h2><pre>float *c_csa1s(int, float [], float [], int, int, float [], int *);</pre><h2>Synopsis</h2><pre>float *c_csa1s(int n, float xi[], float yi[], int knots,
-<br>
+<br/>
  int m, float xo[], int *ier);</pre><h2>Description</h2><dl COMPACT><dt>n
 </dt><dd>(integer,input) The number of input data points. It must be that n is greater than 3 and, depending on the size of knots below, n may have to be larger.
 </dd><dt>xi

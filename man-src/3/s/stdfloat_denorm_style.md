@@ -23,5 +23,5 @@ std::denorm_absent The type does not support subnormal values<br/>
 std::denorm_present The type allows subnormal values </p>
 <h2>See also</h2>
 <p>has_denorm identifies the denormalization style used by the floating-point type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member constant)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member constant)</i><br/>
 <code>[static]</code> </p>

@@ -11,8 +11,7 @@ description: "npm-dist-tag – Modify package distribution tags"
 <p> <code>npm-dist-tag</code> &#8211; Modify package distribution tags </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm dist - tag add&lt;pkg&gt; @&lt;version&gt;[&lt;tag&gt;] npm dist - tag rm&lt;pkg&gt;&lt;tag&gt; npm dist - tag ls[&lt;pkg&gt;] aliases : dist - tags
 </code></pre>
@@ -22,7 +21,7 @@ npm dist - tag add&lt;pkg&gt; @&lt;version&gt;[&lt;tag&gt;] npm dist - tag rm&lt
 <dl>
 <dl>
 <dt>&bull;</dt>
-<dd> add: Tags the specified version of the package with the specified tag, or the <code>&#8211;tag</code> config if not specified. If you have two-factor authentication on auth-and-writes then you'll need to include a one-time password on the command line with <code>&#8211;otp &lt;one-time password&gt;</code>.</dd>
+<dd> add: Tags the specified version of the package with the specified tag, or the <code>--tag</code> config if not specified. If you have two-factor authentication on auth-and-writes then you'll need to include a one-time password on the command line with <code>--otp &lt;one-time password&gt;</code>.</dd>
 <dt>&bull;</dt>
 <dd> rm: Clear a tag that is no longer in use from the package.</dd>
 <dt>&bull;</dt>
@@ -31,22 +30,20 @@ npm dist - tag add&lt;pkg&gt; @&lt;version&gt;[&lt;tag&gt;] npm dist - tag rm&lt
 </dl>
 <p> A tag can be used when installing packages as a reference to a version instead of using a specific version number: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm install &lt;name&gt;@&lt;tag&gt;
 </pre>
 </dd></dl>
 <p> When installing dependencies, a preferred tagged version may be specified: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm install --tag &lt;tag&gt;
 </pre>
 </dd></dl>
 <p> This also applies to <code>npm dedupe</code>. </p>
-<p> Publishing a package sets the <code>latest</code> tag to the published version unless the <code>&#8211;tag</code> option is used. For example, <code>npm publish &#8211;tag=beta</code>. </p>
+<p> Publishing a package sets the <code>latest</code> tag to the published version unless the <code>--tag</code> option is used. For example, <code>npm publish --tag=beta</code>. </p>
 <p> By default, <code>npm install &lt;pkg&gt;</code> (without any <code>@&lt;version&gt;</code> or <code>@&lt;tag&gt;</code> specifier) installs the <code>latest</code> tag.</p>
 <h3>Purpose</h3>
 <p> Tags can be used to provide an alias instead of version numbers. </p>

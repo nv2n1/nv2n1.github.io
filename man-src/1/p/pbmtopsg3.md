@@ -10,7 +10,7 @@ description: "pbmtopsg3 – convert PBM images to Postscript with G3 fax compres
 
 <p> pbmtopsg3 &#8211; convert PBM images to Postscript with G3 fax compression</p>
 <h2>SYNOPSIS</h2>
-<p> <code>pbmtopsg3</code> [<code>&#8211;title=</code><i>title</i>] [<code>&#8211;dpi=</code><i>dpi</i>] [<i>filespec</i>] </p>
+<p> <code>pbmtopsg3</code> [<code>--title=</code><i>title</i>] [<code>--dpi=</code><i>dpi</i>] [<i>filespec</i>] </p>
 <h2>DESCRIPTION</h2>
 <p> Converts the PBM images in the input PBM file to pages in a Postscript file encoded with G3 fax compression. </p>
 <p> If you don&#8217;t specify <i>filespec</i>, the input is from Standard Input. </p>

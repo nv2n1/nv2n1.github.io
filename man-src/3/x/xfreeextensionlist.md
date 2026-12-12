@@ -4,6 +4,7 @@ name: "xfreeextensionlist"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xfreeextensionlist/"
+description: "XQueryExtension, XListExtensions, XFreeExtensionList - list available extensions"
 ---
 
 XQueryExtension, XListExtensions, XFreeExtensionList - list available extensions 

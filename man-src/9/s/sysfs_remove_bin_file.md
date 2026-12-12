@@ -4,6 +4,7 @@ name: "sysfs_remove_bin_file"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sysfs_remove_bin_file/"
+description: "sysfs_remove_bin_file - remove binary file for object."
 ---
 
 sysfs_remove_bin_file - remove binary file for object.
@@ -15,7 +16,7 @@ sysfs_remove_bin_file - remove binary file for object.
 <h2>Arguments</h2>
 
 <i>kobj</i>
-<dl><dd></dd><dd>object.</dd></dl>
+<dl><dd>object.</dd></dl>
  
 
  <i>attr</i>

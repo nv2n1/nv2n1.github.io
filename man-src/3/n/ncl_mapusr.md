@@ -4,6 +4,7 @@ name: "ncl_mapusr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapusr/"
+description: "MAPUSR - Called by EZMAP routines that draw the various parts of the map. The default version does nothing. A user-written version may be supplied to change..."
 ---
 
 MAPUSR - Called by EZMAP routines that draw the various parts of the map. The default version does nothing. A user-written version may be supplied to change the appearance of the map. Note that this routine is not called by any of the EZMAPB routines; they call MPCHLN instead. 

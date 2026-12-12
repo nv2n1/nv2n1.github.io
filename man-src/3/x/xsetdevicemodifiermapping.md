@@ -4,6 +4,7 @@ name: "xsetdevicemodifiermapping"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xsetdevicemodifiermapping/"
+description: "XGetDeviceModifierMapping, XSetDeviceModifierMapping - query or change device modifier mappings"
 ---
 
 XGetDeviceModifierMapping, XSetDeviceModifierMapping - query or change device modifier mappings 

@@ -77,19 +77,19 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;ldexp(7, -4) = 0.4375<br/>
-&nbsp;<wbr>&nbsp;ldexp(1, -1074) = 4.94066e-324 (minimum positive subnormal double)<br/>
-&nbsp;<wbr>&nbsp;ldexp(nextafter(1,0), 1024) = 1.79769e+308 (largest finite double)<br/>
-&nbsp;<wbr>&nbsp;ldexp(-0, 10) = -0<br/>
-&nbsp;<wbr>&nbsp;ldexp(-Inf, -1) = -inf<br/>
-&nbsp;<wbr>&nbsp;ldexp(1, 1024) = inf<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errno == ERANGE: Numerical result out of range<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FE_OVERFLOW raised</p>
+<p>&nbsp;&nbsp;ldexp(7, -4) = 0.4375<br/>
+&nbsp;&nbsp;ldexp(1, -1074) = 4.94066e-324 (minimum positive subnormal double)<br/>
+&nbsp;&nbsp;ldexp(nextafter(1,0), 1024) = 1.79769e+308 (largest finite double)<br/>
+&nbsp;&nbsp;ldexp(-0, 10) = -0<br/>
+&nbsp;&nbsp;ldexp(-Inf, -1) = -inf<br/>
+&nbsp;&nbsp;ldexp(1, 1024) = inf<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errno == ERANGE: Numerical result out of range<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FE_OVERFLOW raised</p>
 <h2>See also</h2>
 <p>frexp<br/>
 frexpf<br/>
 frexpl decomposes a number into significand and a power of 2<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 scalbn<br/>
@@ -98,7 +98,7 @@ scalbnl<br/>
 scalbln<br/>
 scalblnf<br/>
 scalblnl multiplies a number by FLT_RADIX raised to a power<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>

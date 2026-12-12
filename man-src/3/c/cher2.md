@@ -17,19 +17,17 @@ description: "cher2.f –"
 <h3>subroutine cher2 (characterUPLO, integerN, complexALPHA, complex, dimension(*)X, integerINCX, complex, dimension(*)Y, integerINCY, complex, dimension(lda,*)A, integerLDA)</h3>
 <p> <code>CHER2</code> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CHER2  performs the hermitian rank 2 operation
     A := alpha*x*y**H + conjg( alpha )*y*x**H + A,
  where alpha is a scalar, x and y are n element vectors and A is an n
  by n hermitian matrix.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>UPLO</i> </dd>
+<dd> <i>UPLO</i> </dd>
 <pre>
           UPLO is CHARACTER*1
            On entry, UPLO specifies whether the upper or lower
@@ -103,22 +101,19 @@ description: "cher2.f –"
            in the calling (sub) program. LDA must be at least
            max( 1, n ).
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   Level 2 Blas routine.
   -- Written on 22-October-1986.
@@ -127,7 +122,7 @@ description: "cher2.f –"
      Sven Hammarling, Nag Central Office.
      Richard Hanson, Sandia National Labs.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 151 of file cher2.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

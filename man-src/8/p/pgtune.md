@@ -4,6 +4,7 @@ name: "pgtune"
 section: "8"
 letter: "p"
 url: "/docs/linux/man/8-pgtune/"
+description: "pgtune - PostgreSQL Config Tuner"
 ---
 
 pgtune - PostgreSQL Config Tuner

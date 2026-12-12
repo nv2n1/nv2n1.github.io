@@ -19,7 +19,7 @@ description: "Small_Page – Brief Introduction to Small This section describes 
 <dt>*</dt>
 <dd>A local variable is normally declared with the new keyword. E.g.</dd></dl>
 <pre> new variable </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dl COMPACT>
 <dt>*</dt>
 <dd>A static function variable is defined within a function with the static keyword.</dd>
@@ -31,7 +31,7 @@ description: "Small_Page – Brief Introduction to Small This section describes 
 <dd>A public variable is one that can be read by the host program using <code>embryo_program_variable_find</code>. It is declared using public keyword.</dd></dl>
 <p> Remember that the keywords above are to be used on their own. That is, for example: </p>
 <pre> public testvar </pre>
-<p>&nbsp;<wbr>not:&nbsp;<wbr> </p>
+<p>&nbsp;not:&nbsp; </p>
 <pre> new public testvar </pre>
 <h3>Constants</h3>
 <p>You can declare constants in two ways: </p>
@@ -41,7 +41,7 @@ description: "Small_Page – Brief Introduction to Small This section describes 
 <dt>*</dt>
 <dd>By inserting const between the keyword and variable name of a variable declaration. For example, to declare the variable var1 constant, you type</dd></dl>
 <pre> new const var1 = 2 </pre>
-<p>&nbsp;<wbr>Now var1 cannot be changed. </p>
+<p>&nbsp;Now var1 cannot be changed. </p>
 <h3>Arrays</h3>
 <p>To declare an array, append square brackets to the end of the variable name. The following examples show how to declare arrays. Note the use of the ellipsis operator, which bases the array based on the last two declared values: </p>
 <pre>new msg[] = 'A message.'
@@ -76,12 +76,12 @@ new ints5[3][3] = &#123;&#123;1, 2, 3}, {4, 5, 6}, {7, 8, 9}}</pre>
 <p>Small has the following control structures, which similar to their C counterparts: </p>
 <dl COMPACT>
 <dt>*</dt>
-<dd></dd></dl>
+</dl>
 <pre> if (expression) statement1 else statement2 </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dl COMPACT>
 <dt>*</dt>
-<dd></dd></dl>
+</dl>
 <pre> switch (expression) {
  case 0:
  statement1 // Can only be one statement. Look Ma, no breaks!
@@ -90,54 +90,54 @@ new ints5[3][3] = &#123;&#123;1, 2, 3}, {4, 5, 6}, {7, 8, 9}}</pre>
  default: // Optional
  statement3
 }</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dl COMPACT>
 <dt>*</dt>
-<dd></dd></dl>
+</dl>
 <pre> while(expression) statement </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dl COMPACT>
 <dt>*</dt>
-<dd></dd></dl>
+</dl>
 <pre> do statement while (expression) </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dl COMPACT>
 <dt>*</dt>
-<dd></dd></dl>
+</dl>
 <pre> for (init_expression; before_iter_test_expression; after_iter_expression) statement </pre>
 <h2>Preprocessor</h2>
 <p>The following preprocessor directives are available: </p>
 <dl COMPACT>
 <dt>*</dt>
-<dd></dd></dl>
+</dl>
 <pre> #assert constant_expression </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dl COMPACT>
 <dt>*</dt>
-<dd></dd></dl>
+</dl>
 <pre> #define pattern replacement </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dl COMPACT>
 <dt>*</dt>
-<dd></dd></dl>
+</dl>
 <pre> #define pattern(%1,%2,...) replacement </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dl COMPACT>
 <dt>*</dt>
-<dd></dd></dl>
+</dl>
 <pre> #include filename </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dl COMPACT>
 <dt>*</dt>
-<dd></dd></dl>
+</dl>
 <pre> #if constant_expression
  // Various bits of code
 #else
  // Other bits of code
 #endif </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <dl COMPACT>
 <dt>*</dt>
-<dd></dd></dl>
+</dl>
 <pre> #undef pattern </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

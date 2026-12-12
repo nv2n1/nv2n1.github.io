@@ -4,6 +4,7 @@ name: "stdshared_ptrunique"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_ptrunique/"
+description: "std::shared_ptr<T>::unique - std::shared_ptr<T>::unique"
 ---
 
 std::shared_ptr&lt;T&gt;::unique - std::shared_ptr&lt;T&gt;::unique
@@ -11,7 +12,7 @@ std::shared_ptr&lt;T&gt;::unique - std::shared_ptr&lt;T&gt;::unique
 <h2>Synopsis</h2>
 
 bool unique() const noexcept; (deprecated in C++17) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(removed in C++20) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(removed in C++20) 
 Checks if *this is the only shared_ptr instance managing the current object, i.e. whether use_count() == 1. 
 
 <h2>Parameters</h2>
@@ -42,10 +43,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;sp1.unique() == true 
-&nbsp;<wbr>&nbsp;sp1.unique() == false
+&nbsp;&nbsp;sp1.unique() == true 
+&nbsp;&nbsp;sp1.unique() == false
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the number of shared_ptr objects referring to the same managed object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the number of shared_ptr objects referring to the same managed object 
 use_count <i>(public member function)</i> 

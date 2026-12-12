@@ -4,6 +4,7 @@ name: "snd_soc_limit_volume"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_limit_volume/"
+description: "snd_soc_limit_volume - Set new limit to an existing volume control."
 ---
 
 snd_soc_limit_volume - Set new limit to an existing volume control.
@@ -15,7 +16,7 @@ snd_soc_limit_volume - Set new limit to an existing volume control.
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>where to look for the control</dd></dl>
+<dl><dd>where to look for the control</dd></dl>
  
 
  <i>name</i>

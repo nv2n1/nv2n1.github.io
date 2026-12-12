@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemdirectory_options"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemdirectory_options/"
+description: "std::experimental::filesystem::directory_options - std::experimental::filesystem::directory_options"
 ---
 
 std::experimental::filesystem::directory_options - std::experimental::filesystem::directory_options
@@ -27,7 +28,7 @@ skip_permission_denied 2 Skip directories that would otherwise result in permiss
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a directory iterator 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a directory iterator 
 constructor <i>(public member function of std::experimental::filesystem::directory_iterator)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a recursive directory iterator 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a recursive directory iterator 
 constructor <i>(public member function of std::experimental::filesystem::recursive_directory_iterator)</i> 

@@ -30,7 +30,7 @@ description: "jpeg2ktopam – convert JPEG-2000 code stream to PAM/PNM"
 <dd> This option causes <code>jpeg2ktopam</code> to issue informational messages about the conversion process. </dd>
 <dt><code>-debuglevel</code>=<i>number</i></dt>
 <dd> This option controls debug messages from the Jasper library. <code>jpeg2ktopam</code> passes <i>number</i> as the debug level to the Jasper JPEG-2000 decoder. </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr></dl>
+<p>&nbsp;&nbsp;</dl>
 <h2>EXAMPLES</h2>
 <pre>
   jpeg2ktopam myimg.jpc &gt;myimg.ppm

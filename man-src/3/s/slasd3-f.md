@@ -29,7 +29,7 @@ description: "slasd3.f –"
  It could conceivably fail on hexadecimal or decimal machines
  without guard digits, but we know of none.
  SLASD3 is called from SLASD1.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>NL</i> </dd>
@@ -115,7 +115,7 @@ description: "slasd3.f –"
  = 0: successful exit.
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.
  &gt; 0: if INFO = 1, a singular value did not converge</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

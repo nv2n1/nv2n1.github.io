@@ -4,6 +4,7 @@ name: "rdma_post_sendv"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_post_sendv/"
+description: "rdma_post_sendv - post a work request to send a message."
 ---
 
 rdma_post_sendv - post a work request to send a message.

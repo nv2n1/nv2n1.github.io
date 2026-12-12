@@ -18,8 +18,7 @@ description: "devdump, isoinfo, isovfy, isodump – Utility programs for dumping
 <p> <code>devdump</code> is a crude utility to interactively display the contents of device or filesystem images. The initial screen is a display of the first 256 bytes of the first 2048 byte sector. The commands are the same as with <code>isodump</code>. </p>
 <p> <code>isodump</code> is a crude utility to interactively display the contents of iso9660 images in order to verify directory integrity. The initial screen is a display of the first part of the root directory, and the prompt shows you the extent number and offset in the extent.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> You can use the &#8216;a&#8217; and &#8216;b&#8217; commands to move backwards and forwards within the image. The &#8216;g&#8217; command allows you to goto an arbitrary extent, and the &#8216;f&#8217; command specifies a search string to be used. The &#8216;+&#8217; command searches forward for the next instance of the search string, and the &#8216;q&#8217; command exits <code>devdump</code> or <code>isodump</code>.</dd></dl>
 <p> <code>isoinfo</code> is a utility to perform directory like listings of iso9660 images. </p>
 <p> <code>isovfy</code> is a utility to verify the integrity of an iso9660 image. Most of the tests in <code>isovfy</code> were added after bugs were discovered in early versions of <code>genisoimage.</code> It isn&#8217;t all that clear how useful this is anymore, but it doesn&#8217;t hurt to have this around. </p>
@@ -27,8 +26,7 @@ description: "devdump, isoinfo, isovfy, isodump – Utility programs for dumping
 <p> The options common to all programs are <code>-help</code>,<code>-h</code>,<code>-version</code>, <code>i</code><i>=name,</i><code>dev</code><i>=name.</i> The <code>isoinfo</code> program has additional command line options. The options are:</p>
 <dl>
 <dt><code>-help</code></dt>
-<dd>
-</dd><dt><code>-h</code></dt>
+<dt><code>-h</code></dt>
 <dd> print a summary of all options.</dd>
 <dt><code>-d</code></dt>
 <dd> Print information from the primary volume descriptor (PVD) of the iso9660 image. This includes information about Rock Ridge, Joliet extensions and Eltorito boot information if present.</dd>
@@ -94,8 +92,8 @@ description: "devdump, isoinfo, isovfy, isodump – Utility programs for dumping
 <dt>Any other label</dt>
 <dd> is an identifier for a specific drive on the system. Such an identifier may not contain the characters &#8216;,&#8217;, &#8216;/&#8217;, &#8216;@&#8217; or &#8216;:&#8217;. </dd>
 <p> Each line that follows a label contains a TAB separated list of items. Currently, four items are recognized: the SCSI ID of the drive, the default speed that should be used for this drive, the default FIFO size that should be used for this drive and drive specific options. The values for <i>speed</i> and <i>fifosize</i> may be set to -1 to tell the program to use the global defaults. The value for driveropts may be set to &quot;&quot; if no driveropts are used. A typical line may look this way: </p>
-<p> teac1= 0,5,0<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>4<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>8m<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>&quot;&quot;</p>
-<p> yamaha= 1,6,0<tt>&nbsp;<wbr>&nbsp;</tt>-1<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>-1<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>burnfree</p>
+<p> teac1= 0,5,0<tt>&nbsp;&nbsp;&nbsp;</tt>4<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>8m<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&quot;&quot;</p>
+<p> yamaha= 1,6,0<tt>&nbsp;&nbsp;</tt>-1<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-1<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>burnfree</p>
 <p> This tells the program that a drive named <i>teac1</i> is at scsibus 0, target 5, lun 0 and should be used with speed 4 and a FIFO size of 8 MB. A second drive may be found at scsibus 1, target 6, lun 0 and uses the default speed and the default FIFO size.</dl>
 </dl>
 </dl>

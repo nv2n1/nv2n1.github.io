@@ -118,8 +118,7 @@ psed[-an] script[file...] psed[-an][-e script][-f script - file][file...] s2p[-a
 <dt>[0addr]<code>:</code> [<i>label</i>]</dt>
 <dd> The command specifies the position of the <i>label</i>. It has no other effect.</dd>
 <dt>[2addr]<code>{</code> [<i>command</i>]</dt>
-<dd>
-</dd><dt>[0addr]<code>}</code></dt>
+<dt>[0addr]<code>}</code></dt>
 <dd> These two commands begin and end a command list. The first command may be given on the same line as the opening <code>{</code> command. The commands within the list are jointly selected by the address(es) given on the <code>{</code> command (but may still have individual addresses).</dd>
 <dt>[0addr]<code>#</code> [<i>comment</i>]</dt>
 <dd> The entire line is ignored (treated as a comment). If, however, the first two characters in the script are &#8216;<tt>&quot;#n&quot;</tt>&#8216;, automatic printing of output is suppressed, as if the <code>-n</code> option were given on the command line.</dd></dl>
@@ -134,7 +133,7 @@ psed[-an] script[file...] psed[-an][-e script][-f script - file][file...] s2p[-a
 <p> A bound appearing as the first item in a BRE is taken literally.</p>
 <h3>Bracket Expressions</h3>
 <p> A <i>bracket expression</i> is a list of characters, character ranges and character classes enclosed in <code>[</code> and <code>]</code> and matches any single character from the represented set of characters. </p>
-<p> A character range is written as two characters separated by <code>&#8211;</code> and represents all characters (according to the character collating sequence) that are not less than the first and not greater than the second. (Ranges are very collating-sequence-dependent, and portable programs should avoid relying on them.) </p>
+<p> A character range is written as two characters separated by <code>--</code> and represents all characters (according to the character collating sequence) that are not less than the first and not greater than the second. (Ranges are very collating-sequence-dependent, and portable programs should avoid relying on them.) </p>
 <p> A character class is one of the class names </p>
 <pre>
    alnum     digit     punct
@@ -150,17 +149,12 @@ psed[-an] script[file...] psed[-an][-e script][-f script - file][file...] s2p[-a
 <p> Since some sed implementations provide additional regular expression atoms (not defined in POSIX 1003.2), <code>psed</code> is capable of translating the following backslash escapes:</p>
 <dl>
 <dt><code>\&lt;</code> This is the same as &quot;[[:&gt;:]]&quot;.</dt>
-<dd>
-</dd><dt><code>\&gt;</code> This is the same as &quot;[[:&lt;:]]&quot;.</dt>
-<dd>
-</dd><dt><code>\w</code> This is an abbreviation for &quot;[[:alnum:]_]&quot;.</dt>
-<dd>
-</dd><dt><code>\W</code> This is an abbreviation for &quot;[^[:alnum:]_]&quot;.</dt>
-<dd>
-</dd><dt><code>\y</code> Match the empty string at a word boundary.</dt>
-<dd>
-</dd><dt><code>\B</code> Match the empty string between any two either word or non-word characters.</dt>
-<dd></dd></dl>
+<dt><code>\&gt;</code> This is the same as &quot;[[:&lt;:]]&quot;.</dt>
+<dt><code>\w</code> This is an abbreviation for &quot;[[:alnum:]_]&quot;.</dt>
+<dt><code>\W</code> This is an abbreviation for &quot;[^[:alnum:]_]&quot;.</dt>
+<dt><code>\y</code> Match the empty string at a word boundary.</dt>
+<dt><code>\B</code> Match the empty string between any two either word or non-word characters.</dt>
+</dl>
 <p> To enable this feature, the environment variable PSEDEXTBRE must be set to a string containing the requested characters, e.g.: <tt>&quot;PSEDEXTBRE='&lt;&gt;wW'&quot;</tt>.</p>
 <h2>ENVIRONMENT</h2>
 <p> The environment variable <tt>&quot;PSEDEXTBRE&quot;</tt> may be set to extend BREs. See &#8220;Additional Atoms&#8221;.</p>
@@ -177,65 +171,48 @@ psed[-an] script[file...] psed[-an][-e script][-f script - file][file...] s2p[-a
 <dt>conflicting flags &#8216;%s&#8217;</dt>
 <dd> In an <code>s</code> command, either the &#8216;g&#8217; flag and an n-th occurrence flag, or multiple n-th occurrence flags are specified. Note that only the digits ^&#8217;1&#8242; through &#8216;9&#8217; are permitted.</dd>
 <dt>duplicate label %s (first defined at %s)</dt>
-<dd>
-</dd><dt>excess address(es)</dt>
+<dt>excess address(es)</dt>
 <dd> The command has more than the permitted number of addresses.</dd>
 <dt>extra characters after command (%s)</dt>
-<dd>
-</dd><dt>illegal option &#8216;%s&#8217;</dt>
-<dd>
-</dd><dt>improper delimiter in s command</dt>
+<dt>illegal option &#8216;%s&#8217;</dt>
+<dt>improper delimiter in s command</dt>
 <dd> The BRE and substitution may not be delimited with &#8216;\&#8217; or newline.</dd>
 <dt>invalid address after &#8216;,&#8217;</dt>
-<dd>
-</dd><dt>invalid backreference (%s)</dt>
+<dt>invalid backreference (%s)</dt>
 <dd> The specified backreference number exceeds the number of backreferences in the BRE.</dd>
 <dt>invalid repeat clause &#8216;\{%s\}&#8217;</dt>
 <dd> The repeat clause does not contain a valid integer value, or pair of values.</dd>
 <dt>malformed regex, 1st address</dt>
-<dd>
-</dd><dt>malformed regex, 2nd address</dt>
-<dd>
-</dd><dt>malformed regular expression</dt>
-<dd>
-</dd><dt>malformed substitution expression</dt>
-<dd>
-</dd><dt>malformed &#8216;y&#8217; command argument</dt>
+<dt>malformed regex, 2nd address</dt>
+<dt>malformed regular expression</dt>
+<dt>malformed substitution expression</dt>
+<dt>malformed &#8216;y&#8217; command argument</dt>
 <dd> The first or second string of a <code>y</code> command is syntactically incorrect.</dd>
 <dt>maximum less than minimum in &#8216;\{%s\}&#8217;</dt>
-<dd>
-</dd><dt>no script command given</dt>
+<dt>no script command given</dt>
 <dd> There must be at least one <code>-e</code> or one <code>-f</code> option specifying a script or script file.</dd>
 <dt>&#8216;\&#8217; not valid as delimiter in &#8216;y&#8217; command</dt>
-<dd>
-</dd><dt>option -e requires an argument</dt>
-<dd>
-</dd><dt>option -f requires an argument</dt>
-<dd>
-</dd><dt>&#8216;s&#8217; command requires argument</dt>
-<dd>
-</dd><dt>start of unterminated &#8216;{&#8216;</dt>
-<dd>
-</dd><dt>string lengths in &#8216;y&#8217; command differ</dt>
+<dt>option -e requires an argument</dt>
+<dt>option -f requires an argument</dt>
+<dt>&#8216;s&#8217; command requires argument</dt>
+<dt>start of unterminated &#8216;{&#8216;</dt>
+<dt>string lengths in &#8216;y&#8217; command differ</dt>
 <dd> The translation table strings in a <code>y</code> command must have equal lengths.</dd>
 <dt>undefined label &#8216;%s&#8217;</dt>
-<dd>
-</dd><dt>unexpected &#8216;}&#8217;</dt>
+<dt>unexpected &#8216;}&#8217;</dt>
 <dd> A <code>}</code> command without a preceding <code>{</code> command was encountered.</dd>
 <dt>unexpected end of script</dt>
 <dd> The end of the script was reached although a text line after a <code>a</code>, <code>c</code> or <code>i</code> command indicated another line.</dd>
 <dt>unknown command &#8216;%s&#8217;</dt>
-<dd>
-</dd><dt>unterminated &#8216;[&#8216;</dt>
+<dt>unterminated &#8216;[&#8216;</dt>
 <dd> A BRE contains an unterminated bracket expression.</dd>
 <dt>unterminated &#8216;\(&#8216;</dt>
 <dd> A BRE contains an unterminated backreference.</dd>
 <dt>&#8216;\{&#8216; without closing &#8216;\}&#8217;</dt>
 <dd> A BRE contains an unterminated bounds specification.</dd>
 <dt>&#8216;\)&#8217; without preceding &#8216;\(&#8216;</dt>
-<dd>
-</dd><dt>&#8216;y&#8217; command requires argument</dt>
-<dd></dd></dl>
+<dt>&#8216;y&#8217; command requires argument</dt>
+</dl>
 <h2>EXAMPLE</h2>
 <p> The basic material for the preceding section was generated by running the sed script </p>
 <pre><code>

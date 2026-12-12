@@ -31,14 +31,10 @@ description: "pnmcolormap – create quantization color map for a portable anyma
 <dt><code>-verbose</code></dt>
 <dd> This option causes <code>pnmcolormap</code> to display messages to Standard Error about the quantization.</dd>
 <dt><code>-center</code></dt>
-<dd>
-</dd><dt><code>-meancolor</code></dt>
-<dd>
-</dd><dt><code>-meanpixel</code></dt>
-<dd>
-</dd><dt><code>-spreadbrightness</code></dt>
-<dd>
-</dd><dt><code>-spreadluminosity</code></dt>
+<dt><code>-meancolor</code></dt>
+<dt><code>-meanpixel</code></dt>
+<dt><code>-spreadbrightness</code></dt>
+<dt><code>-spreadluminosity</code></dt>
 <dd> These options control the quantization algorithm. See QUANTIZATION METHOD below. </dd>
 </dl>
 <h2>QUANTIZATION METHOD</h2>

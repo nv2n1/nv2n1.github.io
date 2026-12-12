@@ -4,16 +4,17 @@ name: "sd_journal_foreach_data"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sd_journal_foreach_data/"
+description: "sd_journal_get_data, sd_journal_enumerate_data, sd_journal_restart_data, SD_JOURNAL_FOREACH_DATA, sd_journal_set_data_threshold,..."
 ---
 
 sd_journal_get_data, sd_journal_enumerate_data, sd_journal_restart_data, SD_JOURNAL_FOREACH_DATA, sd_journal_set_data_threshold, sd_journal_get_data_threshold - Read data fields from the current journal entry 
 
-<h2>Synopsis</h2><pre>#include &lt;systemd/sd-journal.h&gt;</pre><dl COMPACT><dt> <b>int sd_journal_get_data(sd_journal&nbsp;<wbr>*</b><i>j</i><b>, const char&nbsp;<wbr>*</b><i>field</i><b>, const void&nbsp;<wbr>**</b><i>data</i><b>, size_t&nbsp;<wbr>*</b><i>length</i><b>);</b>
-</dt><dt> <b>int sd_journal_enumerate_data(sd_journal&nbsp;<wbr>*</b><i>j</i><b>, const void&nbsp;<wbr>**</b><i>data</i><b>, size_t&nbsp;<wbr>*</b><i>length</i><b>);</b>
-</dt><dt> <b>void sd_journal_restart_data(sd_journal&nbsp;<wbr>*</b><i>j</i><b>);</b>
-</dt><dt> <b>SD_JOURNAL_FOREACH_DATA(sd_journal&nbsp;<wbr>*</b><i>j</i><b>, const void&nbsp;<wbr>*</b><i>data</i><b>, size_t&nbsp;<wbr></b><i>length</i><b>);</b>
-</dt><dt> <b>int sd_journal_set_data_threshold(sd_journal&nbsp;<wbr>*</b><i>j</i><b>, size_t&nbsp;<wbr></b><i>sz</i><b>);</b>
-</dt><dt> <b>int sd_journal_get_data_threshold(sd_journal&nbsp;<wbr>*</b><i>j</i><b>, size_t&nbsp;<wbr>*</b><i>sz</i><b>);</b></dt></dl><h2>Description</h2><b>sd_journal_get_data()</b>
+<h2>Synopsis</h2><pre>#include &lt;systemd/sd-journal.h&gt;</pre><dl COMPACT><dt> <b>int sd_journal_get_data(sd_journal&nbsp;*</b><i>j</i><b>, const char&nbsp;*</b><i>field</i><b>, const void&nbsp;**</b><i>data</i><b>, size_t&nbsp;*</b><i>length</i><b>);</b>
+</dt><dt> <b>int sd_journal_enumerate_data(sd_journal&nbsp;*</b><i>j</i><b>, const void&nbsp;**</b><i>data</i><b>, size_t&nbsp;*</b><i>length</i><b>);</b>
+</dt><dt> <b>void sd_journal_restart_data(sd_journal&nbsp;*</b><i>j</i><b>);</b>
+</dt><dt> <b>SD_JOURNAL_FOREACH_DATA(sd_journal&nbsp;*</b><i>j</i><b>, const void&nbsp;*</b><i>data</i><b>, size_t&nbsp;</b><i>length</i><b>);</b>
+</dt><dt> <b>int sd_journal_set_data_threshold(sd_journal&nbsp;*</b><i>j</i><b>, size_t&nbsp;</b><i>sz</i><b>);</b>
+</dt><dt> <b>int sd_journal_get_data_threshold(sd_journal&nbsp;*</b><i>j</i><b>, size_t&nbsp;*</b><i>sz</i><b>);</b></dt></dl><h2>Description</h2><b>sd_journal_get_data()</b>
 <dd>gets the data object associated with a specific field from the current journal entry. It takes four arguments: the journal context object, a string with the field name to request, plus a pair of pointers to pointer/size variables where the data object and its size shall be stored in. The field name should be an entry field name. Well-known field names are listed in <b><a HREF="/docs/linux/man/7-systemd-journal-fields/">systemd.journal-fields</a></b>(7). The returned data is in a read-only memory map and is only valid until the next invocation of <b>sd_journal_get_data()</b> or <b>sd_journal_enumerate_data()</b>, or the read pointer is altered. Note that the data returned will be prefixed with the field name and '='. Also note that by default data fields larger than 64K might get truncated to 64K. This threshold may be changed and turned off with <b>sd_journal_set_data_threshold()</b> (see below). 
 
  <b>sd_journal_enumerate_data()</b> may be used to iterate through all fields of the current entry. On each invocation the data for the next field is returned. The order of these fields is not defined. The data returned is in the same format as with <b>sd_journal_get_data()</b> and also follows the same life-time semantics. 
@@ -28,7 +29,7 @@ sd_journal_get_data, sd_journal_enumerate_data, sd_journal_restart_data, SD_JOUR
 
  <b>sd_journal_get_data_threshold()</b> returns the currently configured data field size threshold.
 <h2>Return Value</h2><b>sd_journal_get_data()</b> returns 0 on success or a negative errno-style error code. If the current entry does not include the specified field, -ENOENT is returned. If <b><a HREF="/docs/linux/man/3-sd_journal_next/">sd_journal_next</a></b>(3) has not been called at least once, -EADDRNOTAVAIL is returned. <b>sd_journal_enumerate_data()</b> returns a positive integer if the next field has been read, 0 when no more fields are known, or a negative errno-style error code. <b>sd_journal_restart_data()</b> returns nothing. <b>sd_journal_set_data_threshold()</b> and <b>sd_journal_get_threshold()</b> return 0 on success or a negative errno-style error code.
-<h2>Notes</h2>The <b>sd_journal_get_data()</b>, <b>sd_journal_enumerate_data()</b>, <b>sd_journal_restart_data()</b>, <b>sd_journal_set_data_threshold()</b> and <b>sd_journal_get_data_threshold()</b> interfaces are available as a shared library, which can be compiled and linked to with the <b>libsystemd</b>&nbsp;<wbr><b><a HREF="/docs/linux/man/1-pkg-config/">pkg-config</a></b>(1) file.
+<h2>Notes</h2>The <b>sd_journal_get_data()</b>, <b>sd_journal_enumerate_data()</b>, <b>sd_journal_restart_data()</b>, <b>sd_journal_set_data_threshold()</b> and <b>sd_journal_get_data_threshold()</b> interfaces are available as a shared library, which can be compiled and linked to with the <b>libsystemd</b>&nbsp;<b><a HREF="/docs/linux/man/1-pkg-config/">pkg-config</a></b>(1) file.
 <h2>Examples</h2>See <b><a HREF="/docs/linux/man/3-sd_journal_next/">sd_journal_next</a></b>(3) for a complete example how to use <b>sd_journal_get_data()</b>. 
 
  Use the <b>SD_JOURNAL_FOREACH_DATA</b> macro to iterate through all fields of the current journal entry: 

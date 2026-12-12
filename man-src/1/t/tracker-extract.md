@@ -18,16 +18,15 @@ description: "tracker-extract – Extract metadata from a file."
 <p> For more information see the libtracker-extract reference documentation. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-v, &#8211;verbosity</code>=&lt;<i>LEVEL</i>&gt;</dt>
+<dt><code>-v, --verbosity</code>=&lt;<i>LEVEL</i>&gt;</dt>
 <dd> This sets the log verbosity for the extractor process. </dd>
 <p> The possible <i>LEVEL</i> options are: </p>
 <dl>
-<dt>
-</dt><dd> &bull; <i>debug</i> &#8211; Show EVERYTHING, from debug messages to errors. </dd>
+<dd> &bull; <i>debug</i> &#8211; Show EVERYTHING, from debug messages to errors. </dd>
 <p> &bull; <i>detailed</i> &#8211; Show enough detail to understand what is happening. </p>
 <p> &bull; <i>minimal</i> &#8211; Show an overview of what is going on </p>
 <p> &bull; <i>errors</i> &#8211; Show only warnings, criticals, errors or fatal events.</dl>
-<dt><code>-o, &#8211;output-format</code>=&lt;<i>FORMAT</i>&gt;</dt>
+<dt><code>-o, --output-format</code>=&lt;<i>FORMAT</i>&gt;</dt>
 <dd> Choose which format to use to output results. Supported formats are <i>sparql</i>, <i>turtle</i> and <i>json-ld</i>. </dd>
 </dl>
 <h2>EXAMPLES</h2>
@@ -49,7 +48,5 @@ description: "tracker-extract – Extract metadata from a file."
 <p> <code><a href="/docs/linux/man/1-tracker-store/">tracker-store</a></code>(1), <code><a href="/docs/linux/man/1-tracker-sparql/">tracker-sparql</a></code>(1), <code><a href="/docs/linux/man/1-tracker-stats/">tracker-stats</a></code>(1), <code><a href="/docs/linux/man/1-tracker-info/">tracker-info</a></code>(1).</p>
 <dl>
 <dt><code>/usr/lib/tracker-1.0/extract-modules/</code></dt>
-<dd>
-</dd><dt><code>/usr/share/tracker/extract-rules/</code></dt>
-<dd>
-</dd></dl>
+<dt><code>/usr/share/tracker/extract-rules/</code></dt>
+</dl>

@@ -5,6 +5,7 @@ name: "shorewall6-hosts"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-shorewall6-hosts/"
+description: "hosts – shorewall6 file"
 ---
 
 <p> hosts &#8211; shorewall6 file </p>

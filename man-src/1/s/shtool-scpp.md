@@ -10,7 +10,7 @@ description: "shtool scpp – GNU shtool C source file pre-processor"
 
 <p> shtool scpp &#8211; GNU shtool C source file pre-processor </p>
 <h2>SYNOPSIS</h2>
-<p> <code>shtool scpp</code> [<code>-v</code>|<code>&#8211;verbose</code>] [<code>-p</code>|<code>&#8211;preserve</code>] [<code>-f</code>|<code>&#8211;filter</code> <i>filter</i>] [<code>-o</code>|<code>&#8211;output</code> <i>ofile</i>] [<code>-t</code>|<code>&#8211;template</code> <i>tfile</i>] [<code>-M</code>|<code>&#8211;mark</code> <i>mark</i>] [<code>-D</code>|<code>&#8211;define</code> <i>dname</i>] [<code>-C</code>|<code>&#8211;class</code> <i>cname</i>] <i>file</i> [<i>file</i> &#8230;]</p>
+<p> <code>shtool scpp</code> [<code>-v</code>|<code>--verbose</code>] [<code>-p</code>|<code>--preserve</code>] [<code>-f</code>|<code>--filter</code> <i>filter</i>] [<code>-o</code>|<code>--output</code> <i>ofile</i>] [<code>-t</code>|<code>--template</code> <i>tfile</i>] [<code>-M</code>|<code>--mark</code> <i>mark</i>] [<code>-D</code>|<code>--define</code> <i>dname</i>] [<code>-C</code>|<code>--class</code> <i>cname</i>] <i>file</i> [<i>file</i> &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> This command is an additional ANSI C source file pre-processor for sharing <i><a href="/docs/linux/man/1-cpp/">cpp</a></i>(1) code segments, internal variables and internal functions. The intention for this comes from writing libraries in ANSI C. Here a common shared internal header file is usually used for sharing information between the library source files. </p>
 <p> The operation is to parse special constructs in <i>file</i>s, generate a few things out of these constructs and insert them at position <i>mark</i> in <i>tfile</i> by writing the output to <i>ofile</i>. Additionally the <i>file</i>s are never touched or modified. Instead the constructs are removed later by the <i><a href="/docs/linux/man/1-cpp/">cpp</a></i>(1) phase of the build process. The only prerequisite is that every <i>file</i> has a &#8220;<tt>&quot;#include &quot;&quot;</tt><i>ofile</i><tt>&quot;&quot;&quot;</tt>&#8221; at the top. </p>
@@ -19,21 +19,21 @@ description: "shtool scpp – GNU shtool C source file pre-processor"
 <h2>OPTIONS</h2>
 <p> The following command line options are available.</p>
 <dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Display some processing information.</dd>
-<dt><code>-p</code>, <code>&#8211;preserve</code></dt>
+<dt><code>-p</code>, <code>--preserve</code></dt>
 <dd> Preserves <i>ofile</i> independent of the generated &#8220;#line&#8221; lines. This is useful for Makefiles if the real contents of <i>ofile</i> will not change, just line numbers. Default is to overwrite.</dd>
-<dt><code>-f</code>, <code>&#8211;filter</code> <i>filter</i></dt>
+<dt><code>-f</code>, <code>--filter</code> <i>filter</i></dt>
 <dd> Apply one or more pre-processing <i><a href="/docs/linux/man/1-sed/">sed</a></i>(1) <i>filter</i> commands (usually of type &#8220;<tt>&quot;s/.../.../&quot;</tt>&#8221;) to each input file before their input is parsed. This option can occur multiple times.</dd>
-<dt><code>-o</code>, <code>&#8211;output</code> <i>ofile</i></dt>
+<dt><code>-o</code>, <code>--output</code> <i>ofile</i></dt>
 <dd> Output file name. Default is <tt>&quot;lib.h&quot;</tt>.</dd>
-<dt><code>-t</code>, <code>&#8211;template</code> <i>tfile</i></dt>
+<dt><code>-t</code>, <code>--template</code> <i>tfile</i></dt>
 <dd> Template file name. Default is <tt>&quot;lib.h.in&quot;</tt>.</dd>
-<dt><code>-M</code>, <code>&#8211;mark</code> <i>mark</i></dt>
+<dt><code>-M</code>, <code>--mark</code> <i>mark</i></dt>
 <dd> Mark to be replaced by generated constructs. Default is <tt>&quot;%%MARK%%&quot;</tt>.</dd>
-<dt><code>-D</code>, <code>&#8211;define</code> <i>dname</i></dt>
+<dt><code>-D</code>, <code>--define</code> <i>dname</i></dt>
 <dd> FIXME. Default is <tt>&quot;cpp&quot;</tt>.</dd>
-<dt><code>-C</code>, <code>&#8211;class</code> <i>cname</i></dt>
+<dt><code>-C</code>, <code>--class</code> <i>cname</i></dt>
 <dd> FIXME. Default is <tt>&quot;intern&quot;</tt>.</dd></dl>
 <h2>EXAMPLE</h2>
 <pre><code>

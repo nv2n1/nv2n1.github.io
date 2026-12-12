@@ -30,7 +30,5 @@ int ibv_dealloc_mw(struct ibv_mw *mw);
 <h2>AUTHORS</h2>
 <dl>
 <dt>Majd Dibbiny &lt;majd [at] mellanox.com&gt;</dt>
-<dd>
-</dd><dt>Yishai Hadas &lt;yishaih [at] mellanox.com&gt;</dt>
-<dd>
-</dd></dl>
+<dt>Yishai Hadas &lt;yishaih [at] mellanox.com&gt;</dt>
+</dl>

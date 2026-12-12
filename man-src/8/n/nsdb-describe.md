@@ -22,19 +22,19 @@ description: "nsdb-describe – modify an fedfsDescr attribute"
 <p> Each value of the <code>fedfsDescr</code> attribute has no meaning to FedFS and is ignored. Adding a description allows free-form documentation of a FedFS record to be stored with it without requiring changes to the NSDB&#8217;s FedFS schema.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-a, &#8211;description=</code><i>description-text</i></dt>
-<dd>Specifies a single <code>fedfsDescr</code> string to be added to or deleted from the attribute&#8217;s value. The form of the string is not checked by the nsdb-describe (8) command. If the <code>&#8211;delete</code> option is specified and this string exists as a value of the target record&#8217;s <code>fedfsDescr</code> attribute, it is removed. Otherwise the value is added.</dd>
-<dt><code>-d, &#8211;debug</dt>
+<dt><code>-a, --description=</code><i>description-text</i></dt>
+<dd>Specifies a single <code>fedfsDescr</code> string to be added to or deleted from the attribute&#8217;s value. The form of the string is not checked by the nsdb-describe (8) command. If the <code>--delete</code> option is specified and this string exists as a value of the target record&#8217;s <code>fedfsDescr</code> attribute, it is removed. Otherwise the value is added.</dd>
+<dt><code>-d, --debug</dt>
 <dd>Enables debugging messages during operation.</dd>
-<dt>-?, &#8211;help</dt>
+<dt>-?, --help</dt>
 <dd>Displays <a href="/docs/linux/man/8-nsdb-describe/">nsdb-describe</a></code>(8) version information and a usage message on <i>stderr</i>.</dd>
-<dt><code>-D, &#8211;binddn=</code><i>bind-distinguished-name</i></dt>
-<dd>Specifies a distinguished name of an entity used to bind to the LDAP server where the NSDB resides. If the <code>&#8211;binddn</code> option is not specified, the value of the FEDFS_NSDB_ADMIN environment variable is consulted. If this variable is not set, the NSDB connection parameter database is searched for this DN. If none of these is specified, or if this entity does not have permission to modify this area of the server&#8217;s DIT, the <code><a href="/docs/linux/man/8-nsdb-describe/">nsdb-describe</a></code>(8) command fails.</dd>
-<dt><code>-l, &#8211;nsdbname=</code><i>NSDB-hostname</i></dt>
-<dd>Specifies the hostname of the NSDB where the target record resides. If the <code>&#8211;nsdbname</code> option is not specified, the value of the FEDFS_NSDB_HOST environment variable is consulted. If the variable is not set and the <code>&#8211;nsdbname</code> option is not specified, the <code><a href="/docs/linux/man/8-nsdb-describe/">nsdb-describe</a></code>(8) command fails.</dd>
-<dt><code>-r, &#8211;nsdbport=</code><i>NSDB-port</i></dt>
-<dd>Specifies the IP port of the NSDB where the target record resides. If the <code>&#8211;nsdbport</code> option is not specified, the value of the FEDFS_NSDB_PORT environment variable is consulted. The default value if the variable is not set is 389.</dd>
-<dt><code>-y, &#8211;delete</code></dt>
+<dt><code>-D, --binddn=</code><i>bind-distinguished-name</i></dt>
+<dd>Specifies a distinguished name of an entity used to bind to the LDAP server where the NSDB resides. If the <code>--binddn</code> option is not specified, the value of the FEDFS_NSDB_ADMIN environment variable is consulted. If this variable is not set, the NSDB connection parameter database is searched for this DN. If none of these is specified, or if this entity does not have permission to modify this area of the server&#8217;s DIT, the <code><a href="/docs/linux/man/8-nsdb-describe/">nsdb-describe</a></code>(8) command fails.</dd>
+<dt><code>-l, --nsdbname=</code><i>NSDB-hostname</i></dt>
+<dd>Specifies the hostname of the NSDB where the target record resides. If the <code>--nsdbname</code> option is not specified, the value of the FEDFS_NSDB_HOST environment variable is consulted. If the variable is not set and the <code>--nsdbname</code> option is not specified, the <code><a href="/docs/linux/man/8-nsdb-describe/">nsdb-describe</a></code>(8) command fails.</dd>
+<dt><code>-r, --nsdbport=</code><i>NSDB-port</i></dt>
+<dd>Specifies the IP port of the NSDB where the target record resides. If the <code>--nsdbport</code> option is not specified, the value of the FEDFS_NSDB_PORT environment variable is consulted. The default value if the variable is not set is 389.</dd>
+<dt><code>-y, --delete</code></dt>
 <dd>Specifies that the specified value string is deleted rather than added.</dd></dl>
 <h2>Exit Codes</h2>
 <p>The NSDB returns a value that reflects the success of the requested operation.</p>
@@ -83,12 +83,12 @@ description: "nsdb-describe – modify an fedfsDescr attribute"
 <p>Suppose you are the FedFS administrator of the <i>example.net</i> FedFS domain, and you want to modify the record for FSN UUID dc25a644-06e4-11e0-ae55-000c29dc7f8a on the NSDB <i>nsdb.example.net</i>. You might use:</p>
 <dl>
 <dd>$ nsdb-describe -l nsdb.example.net \<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-a &quot;Hello, world\!&quot; -D cn=Manager \</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>fedfsFsnUuid=dc25a644-06e4-\</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>11e0-ae55-000c29dc7f8a,o=fedfs</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-a &quot;Hello, world\!&quot; -D cn=Manager \</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fedfsFsnUuid=dc25a644-06e4-\</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>11e0-ae55-000c29dc7f8a,o=fedfs</p>
 <p> Enter NSDB password:<br/>
  Successfully updated description value for </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>fedfsFsnUuid=dc25a644-06e4-11e0-ae55-000c29dc7f8a,o=fedfs </p>
+<p>&nbsp;&nbsp;fedfsFsnUuid=dc25a644-06e4-11e0-ae55-000c29dc7f8a,o=fedfs </p>
 </dl>
 <p> To see the new description, use <code><a href="/docs/linux/man/8-nsdb-resolve-fsn/">nsdb-resolve-fsn</a></code>(8).</p>
 <h2>Security</h2>

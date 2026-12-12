@@ -24,63 +24,63 @@ description: "dnsdist – tool to balance DNS queries over downstream servers"
 <p> The goal for dnsdist is to remain simple. If more powerful loadbalancing is required, dedicated hardware or software is recommended. Linux Virtual Server for example is often mentioned.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a,&#8211;acl </code>NETMASK</dt>
+<dt><code>-a,--acl </code>NETMASK</dt>
 <dd> Add NETMASK to the ACL.</dd>
 <dl>
 </dl>
-<dt><code>-C,&#8211;config </code>FILE</dt>
+<dt><code>-C,--config </code>FILE</dt>
 <dd> Load configuration from FILE.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;check-config</code></dt>
+<dt><code>--check-config</code></dt>
 <dd> Test the configuration file (which may be set with &#8211;config or -C) for errors. dnsdist will show the errors and exit with a non-zero exit-code when errors are found.</dd>
 <dl>
 </dl>
-<dt><code>-c,&#8211;client [</code>ADDRESS[:PORT]]</dt>
+<dt><code>-c,--client [</code>ADDRESS[:PORT]]</dt>
 <dd> Operate as a client, connect to dnsdist. This will read the dnsdist configuration for the controlSocket statement and connect to it. When ADDRESS (with optional PORT) is set, dnsdist will connect to that instead.</dd>
 <dl>
 </dl>
-<dt><code>-k,&#8211;setkey </code>KEY</dt>
+<dt><code>-k,--setkey </code>KEY</dt>
 <dd> When operating as a client(-c, &#8211;client), use KEY as shared secret to connect to dnsdist. This should be the same key that is used on the server (set with setKey()). Note that this will leak the key into your shell&#8217;s history. Only available when dnsdist is compiled with libsodium support.</dd>
 <dl>
 </dl>
-<dt><code>-d,&#8211;daemon</code></dt>
+<dt><code>-d,--daemon</code></dt>
 <dd> Operate as a daemon.</dd>
 <dl>
 </dl>
-<dt><code>-e,&#8211;execute </code>CMD</dt>
+<dt><code>-e,--execute </code>CMD</dt>
 <dd> Connect to dnsdist and execute CMD.</dd>
 <dl>
 </dl>
-<dt><code>-h,&#8211;help</code></dt>
+<dt><code>-h,--help</code></dt>
 <dd> Display a helpful message and exit.</dd>
 <dl>
 </dl>
-<dt><code>-l,&#8211;local </code>ADDRESS</dt>
+<dt><code>-l,--local </code>ADDRESS</dt>
 <dd> Bind to ADDRESS, Supply as many addresses (using multiple &#8211;local statements) to listen on as required. Specify IPv4 as 0.0.0.0:53 and IPv6 as [::]:53.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;supervised</code></dt>
+<dt><code>--supervised</code></dt>
 <dd> Run in foreground, but do not spawn a console. Use this switch to run dnsdist inside a supervisor (use with e.g. systemd and daemontools).</dd>
 <dl>
 </dl>
-<dt><code>&#8211;disable-syslog</code></dt>
+<dt><code>--disable-syslog</code></dt>
 <dd> Disable logging to syslog. Use this when running inside a supervisor that handles logging (like systemd). Do not use in combination with &#8211;daemon.</dd>
 <dl>
 </dl>
-<dt><code>-p,&#8211;pidfile </code>FILE</dt>
+<dt><code>-p,--pidfile </code>FILE</dt>
 <dd> Write a pidfile to FILE, works only with &#8211;daemon.</dd>
 <dl>
 </dl>
-<dt><code>-u,&#8211;uid </code>UID</dt>
+<dt><code>-u,--uid </code>UID</dt>
 <dd> Change the process user to UID after binding sockets. UID can be a name or number.</dd>
 <dl>
 </dl>
-<dt><code>-g,&#8211;gid </code>GID</dt>
+<dt><code>-g,--gid </code>GID</dt>
 <dd> Change the process group to GID after binding sockets. GID Can be a name or number.</dd>
 <dl>
 </dl>
-<dt><code>-V,&#8211;version</code></dt>
+<dt><code>-V,--version</code></dt>
 <dd> Show the dnsdist version and exit.</dd>
 <dl>
 </dl>

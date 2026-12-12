@@ -4,6 +4,7 @@ name: "stdsizestdssize"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdsizestdssize/"
+description: "std::size,std::ssize - std::size,std::ssize"
 ---
 
 std::size,std::ssize - std::size,std::ssize
@@ -48,42 +49,42 @@ In addition to being included in &lt;iterator&gt;, std::size and std::ssize are 
 
 <h2>First version</h2>
 
-&nbsp;<wbr>&nbsp;template &lt;class C&gt; 
-&nbsp;<wbr>&nbsp;constexpr auto size(const C&amp; c) -&gt; decltype(c.size()) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return c.size(); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template &lt;class C&gt; 
+&nbsp;&nbsp;constexpr auto size(const C&amp; c) -&gt; decltype(c.size()) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return c.size(); 
+&nbsp;&nbsp;}
 
 <h2>Second version</h2>
 
-&nbsp;<wbr>&nbsp;template &lt;class C&gt; 
-&nbsp;<wbr>&nbsp;constexpr auto ssize(const C&amp; c) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-&gt; std::common_type_t&lt;std::ptrdiff_t, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::make_signed_t&lt;decltype(c.size())&gt;&gt; { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using R = std::common_type_t&lt;std::ptrdiff_t, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::make_signed_t&lt;decltype(c.size())&gt;&gt;; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return static_cast&lt;R&gt;(c.size()); 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;template &lt;class C&gt; 
+&nbsp;&nbsp;constexpr auto ssize(const C&amp; c) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; std::common_type_t&lt;std::ptrdiff_t, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::make_signed_t&lt;decltype(c.size())&gt;&gt; { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;using R = std::common_type_t&lt;std::ptrdiff_t, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::make_signed_t&lt;decltype(c.size())&gt;&gt;; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return static_cast&lt;R&gt;(c.size()); 
+&nbsp;&nbsp;} 
 
  
 Third version 
 
  
-&nbsp;<wbr>&nbsp;template &lt;class T, std::size_t N&gt; 
-&nbsp;<wbr>&nbsp;constexpr std::size_t size(const T (&amp;array)[N]) noexcept 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return N; 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;template &lt;class T, std::size_t N&gt; 
+&nbsp;&nbsp;constexpr std::size_t size(const T (&amp;array)[N]) noexcept 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return N; 
+&nbsp;&nbsp;} 
 
  
 Fourth version 
 
  
-&nbsp;<wbr>&nbsp;template &lt;class T, std::ptrdiff_t N&gt; 
-&nbsp;<wbr>&nbsp;constexpr std::ptrdiff_t ssize(const T (&amp;array)[N]) noexcept 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return N; 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template &lt;class T, std::ptrdiff_t N&gt; 
+&nbsp;&nbsp;constexpr std::ptrdiff_t ssize(const T (&amp;array)[N]) noexcept 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return N; 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -101,5 +102,5 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;3 
-&nbsp;<wbr>&nbsp;3
+&nbsp;&nbsp;3 
+&nbsp;&nbsp;3

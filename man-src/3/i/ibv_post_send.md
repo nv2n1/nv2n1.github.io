@@ -92,12 +92,9 @@ OPCODE | IBV_QPT_UD | IBV_QPT_UC | IBV_QPT_RC | IBV_QPT_XRC_SEND | IBV_QPT_RAW_P
 <p> The attribute send_flags describes the properties of the WR. It is either 0 or the bitwise OR of one or more of the following flags: </p>
 <dl>
 <dt><code>IBV_SEND_FENCE </code> Set the fence indicator. Valid only for QPs with Transport Service Type <code>IBV_QPT_RC</code></dt>
-<dd>
-</dd><dt><code>IBV_SEND_SIGNALED </code> Set the completion notification indicator. Relevant only if QP was created with sq_sig_all=0</dt>
-<dd>
-</dd><dt><code>IBV_SEND_SOLICITED </code> Set the solicited event indicator. Valid only for Send and RDMA Write with immediate</dt>
-<dd>
-</dd><dt><code>IBV_SEND_INLINE </code> Send data in given gather list as inline data</dt>
+<dt><code>IBV_SEND_SIGNALED </code> Set the completion notification indicator. Relevant only if QP was created with sq_sig_all=0</dt>
+<dt><code>IBV_SEND_SOLICITED </code> Set the solicited event indicator. Valid only for Send and RDMA Write with immediate</dt>
+<dt><code>IBV_SEND_INLINE </code> Send data in given gather list as inline data</dt>
 <dd> in a send WQE. Valid only for Send and RDMA Write. The L_Key will not be checked.</dd>
 <dt><code>IBV_SEND_IP_CSUM </code> Offload the IPv4 and TCP/UDP checksum calculation.</dt>
 <dd> Valid only when <code>device_cap_flags</code> in device_attr indicates current QP is supported by checksum offload.</dd></dl>
@@ -112,9 +109,6 @@ OPCODE | IBV_QPT_UD | IBV_QPT_UC | IBV_QPT_RC | IBV_QPT_XRC_SEND | IBV_QPT_RAW_P
 <h2>AUTHORS</h2>
 <dl>
 <dt>Dotan Barak &lt;dotanba [at] gmail.com&gt;</dt>
-<dd>
-</dd><dt>Majd Dibbiny &lt;majd [at] mellanox.com&gt;</dt>
-<dd>
-</dd><dt>Yishai Hadas &lt;yishaih [at] mellanox.com&gt;</dt>
-<dd>
-</dd></dl>
+<dt>Majd Dibbiny &lt;majd [at] mellanox.com&gt;</dt>
+<dt>Yishai Hadas &lt;yishaih [at] mellanox.com&gt;</dt>
+</dl>

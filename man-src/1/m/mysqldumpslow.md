@@ -17,16 +17,14 @@ description: "mysqldumpslow – Summarize slow query log files"
 <p> Normally, <code>mysqldumpslow</code> groups queries that are similar except for the particular values of number and string data values. It &#8220;abstracts&#8221; these values to N and &#8216;S&#8217; when displaying summary output. To modify value abstracting behavior, use the <code>-a</code> and <code>-n</code> options. </p>
 <p> Invoke <code>mysqldumpslow</code> like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 shell &gt; mysqldumpslow[options][log_file...]
 </code></pre>
 </dd></dl>
 <p> Example of usage: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 shell &gt; mysqldumpslow
                     Reading mysql slow query log from /
@@ -45,66 +43,50 @@ shell &gt; mysqldumpslow
 </dd></dl>
 <p> <code>mysqldumpslow</code> supports the following options. </p>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;help</code> </dd>
+<dd> &bull; <code>--help</code> </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-a</code> </dd>
+<dd> &bull; <code>-a</code> </dd>
 <p> Do not abstract all numbers to N and strings to &#8216;S&#8217;.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;debug</code>, <code>-d</code> </dd>
+<dd> &bull; <code>--debug</code>, <code>-d</code> </dd>
 <p> Run in debug mode. </p>
 <p> This option is available only if MySQL was built using <code>WITH_DEBUG</code>. MySQL release binaries provided by Oracle are <i>not</i> built using this option.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-g </code><i>pattern</i> </dd>
+<dd> &bull; <code>-g </code><i>pattern</i> </dd>
 <p> Consider only queries that match the (<code>grep</code>-style) pattern.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-h </code><i>host_name</i> </dd>
+<dd> &bull; <code>-h </code><i>host_name</i> </dd>
 <p> Host name of MySQL server for *-slow.log file name. The value can contain a wildcard. The default is * (match all).</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-i </code><i>name</i> </dd>
+<dd> &bull; <code>-i </code><i>name</i> </dd>
 <p> Name of server instance (if using <code>mysql.server</code> startup script).</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-l</code> </dd>
+<dd> &bull; <code>-l</code> </dd>
 <p> Do not subtract lock time from total time.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-n </code><i>N</i> </dd>
+<dd> &bull; <code>-n </code><i>N</i> </dd>
 <p> Abstract numbers with at least <i>N</i> digits within names.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-r</code> </dd>
+<dd> &bull; <code>-r</code> </dd>
 <p> Reverse the sort order.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-s </code><i>sort_type</i> </dd>
+<dd> &bull; <code>-s </code><i>sort_type</i> </dd>
 <p> How to sort the output. The value of <i>sort_type</i> should be chosen from the following list: </p>
 <dl>
-<dt>
-</dt><dd> &bull; t, at: Sort by query time or average query time</dd></dl>
+<dd> &bull; t, at: Sort by query time or average query time</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; l, al: Sort by lock time or average lock time</dd></dl>
+<dd> &bull; l, al: Sort by lock time or average lock time</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; r, ar: Sort by rows sent or average rows sent</dd></dl>
+<dd> &bull; r, ar: Sort by rows sent or average rows sent</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; c: Sort by count</dd></dl>
+<dd> &bull; c: Sort by count</dd></dl>
 <p> By default, <code>mysqldumpslow</code> sorts by average query time (equivalent to <code>-s at</code>).</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-t </code><i>N</i> </dd>
+<dd> &bull; <code>-t </code><i>N</i> </dd>
 <p> Display only the first <i>N</i> queries in the output.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;verbose</code>, <code>-v</code> </dd>
+<dd> &bull; <code>--verbose</code>, <code>-v</code> </dd>
 <p> Verbose mode. Print more information about what the program does.</dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 1997, 2020, Oracle and/or its affiliates. All rights reserved. </p>

@@ -4,6 +4,7 @@ name: "stdchronotzdbcurrent_zone"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronotzdbcurrent_zone/"
+description: "std::chrono::tzdb::current_zone - std::chrono::tzdb::current_zone"
 ---
 
 std::chrono::tzdb::current_zone - std::chrono::tzdb::current_zone

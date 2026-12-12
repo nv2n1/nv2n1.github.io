@@ -64,7 +64,7 @@ int XRRUpdateConfiguration(XEvent *<i>event</i>);
  * the following are always safe to call, even if RandR is
  * not implemented on a screen
  */
-<br>
+<br/>
 Rotation XRRRotations(
  Display *<i>dpy</i>, int <i>screen</i>,
  Rotation *<i>current_rotation</i>);

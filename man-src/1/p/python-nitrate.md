@@ -5,6 +5,7 @@ name: "python-nitrate"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-python-nitrate/"
+description: "python-nitrate - Python API for the Nitrate test case management system"
 ---
 
 python-nitrate - Python API for the Nitrate test case management system

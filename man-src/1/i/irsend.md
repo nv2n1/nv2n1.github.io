@@ -22,7 +22,7 @@ SEND_ONCE - send CODE[CODE...] once SEND_START - start repeating CODE SEND_STOP 
 <p> <i>NUM</i> is the transmitter number of the hardware device. </p>
 <p> For the <code>LIST</code> <i>DIRECTIVE</i>, <i>REMOTE</i> and/or <i>CODE</i> can be empty: </p>
 <pre>
-<dl><dt></dt><dd><code>LIST</code>   &quot;&quot;    &quot;&quot;   - list all configured remote names
+<dl><dd><code>LIST</code>   &quot;&quot;    &quot;&quot;   - list all configured remote names
 <code>LIST</code> <i>REMOTE</i>  &quot;&quot;   - list all codes of <i>REMOTE</i>
 <code>LIST</code> <i>REMOTE</i> <i>CODE</i>  - list only <i>CODE</i> of <i>REMOTE</i>
 </dd></dl>
@@ -30,15 +30,15 @@ SEND_ONCE - send CODE[CODE...] once SEND_START - start repeating CODE SEND_STOP 
 <p> The <code>SIMULATE</code> command only works if it has been explicitly enabled in lircd.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code> <code>&#8211;help</code></dt>
+<dt><code>-h</code> <code>--help</code></dt>
 <dd> display usage summary</dd>
-<dt><code>-v</code> <code>&#8211;version</code></dt>
+<dt><code>-v</code> <code>--version</code></dt>
 <dd> display version</dd>
-<dt><code>-d</code> <code>&#8211;device</code></dt>
+<dt><code>-d</code> <code>--device</code></dt>
 <dd> use given lircd socket [/var/run/lirc/lircd]</dd>
-<dt><code>-a</code> <code>&#8211;address</code>=<i>host[</i>:port]</dt>
+<dt><code>-a</code> <code>--address</code>=<i>host[</i>:port]</dt>
 <dd> connect to lircd at this address</dd>
-<dt>-# <code>&#8211;count</code>=<i>n</i></dt>
+<dt>-# <code>--count</code>=<i>n</i></dt>
 <dd> send command n times </dd>
 </dl>
 <h2>ENVIRONMENT</h2>
@@ -58,7 +58,7 @@ SEND_ONCE - send CODE[CODE...] once SEND_START - start repeating CODE SEND_STOP 
 </pre>
 <h2>EXAMPLES</h2>
 <pre>
-<dl><dt></dt><dd>irsend LIST DenonTuner &quot;&quot;
+<dl><dd>irsend LIST DenonTuner &quot;&quot;
 irsend SEND_ONCE  DenonTuner PROG-SCAN
 irsend SEND_ONCE  OnkyoAmpli VOL-UP VOL-UP VOL-UP VOL-UP
 irsend SEND_START OnkyoAmpli VOL-DOWN ; sleep 3

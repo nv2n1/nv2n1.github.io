@@ -232,7 +232,7 @@ description: "globus_ftp_control.h – GridFTP Control Connection API."
  <i>auth_result</i> A globus_ftp_control_auth_result_t containing the values the client sent for gss authentication, user name, password and account. If any of the values were not sent by the client they will be NULL. Based on that information the user can decide if the client will be authorized for use of the server.<br/>
  <i>callback_arg</i> The user argument passed to the callback.</dd></dl>
 <h3>typedef struct <code>globus_ftp_control_auth_info_s</code></h3>
-<p>&nbsp;<wbr><code>globus_ftp_control_auth_info_t</code>&quot; </p>
+<p>&nbsp;<code>globus_ftp_control_auth_info_t</code>&quot; </p>
 <p> Authentication Values. This structure is populated and passed back to the user via the <code>globus_ftp_control_auth_callback_t()</code>. It contains the information needed to decide if a client may use the server.</p>
 <h3>typedef unsigned long <code>globus_ftp_control_auth_requirements_t</code></h3>
 <p>Authentication requirements. </p>

@@ -54,12 +54,9 @@ description: "unsquashfs – tool to uncompress squashfs filesystems"
 <h3>Decompressors available</h3>
 <dl>
 <dt>gzip</dt>
-<dd>
-</dd><dt>lzo</dt>
-<dd>
-</dd><dt>xz</dt>
-<dd>
-</dd></dl>
+<dt>lzo</dt>
+<dt>xz</dt>
+</dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-mksquashfs/">mksquashfs</a>(1) </p>
 <h2>HOMEPAGE</h2>

@@ -45,9 +45,9 @@ description: "dvipng – A DVI-to-PNG translator"
 <dd> <p> Print the version number and exit. </p>
  </dd>
 <dt><code>-bd</code><i>num</i></dt>
-<dd>  </dd>
+
 <dt><code>-bd</code><i>color_spec</i></dt>
-<dd>  </dd>
+
 <dt><code>-bd &#8216;</code><i>num</i><i>color_spec</i><code>&#8216;</code></dt>
 <dd> <p> Set the pixel width of the transparent border (default 0). Using this option will make the image edges transparent, but it only affects pixels with the background color. Giving a <i>color_spec</i> will set the fallback color, to be used in viewers that cannot handle transparency (the default is the background color). The color spec should be in TeX color \special syntax, e.g., &#8216;rgb 1.0 0.0 0.0&#8217;. Setting the fallback color makes the default border width 1 px. </p>
  </dd>

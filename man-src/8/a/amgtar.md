@@ -93,7 +93,7 @@ description: "amgtar – Amanda Application to interface with GNU Tar"
 <dl>
 <dd>Default: &quot;NO&quot;. If &quot;YES&quot;, amgtar print more verbose debugging message and can leave temporary files in AMANDA_TMPDIR.</dd></dl>
 <h2>Include And Exclude Lists</h2>
-<p>This application supplies exclude lists via the <code>GNU-tar</code> <code>&#8211;exclude-from</code> option. This option accepts normal shell-style wildcard expressions, using <code>*</code> to match any number of characters and <code>?</code> to match a single character. Character classes are represented with <code>[..]</code>, which will match any of the characters in the brackets. Expressions can be &quot;anchored&quot; to the base directory of the DLE by prefixing them with &quot;./&quot;. Without this prefix, they will match at any directory level. Expressions that begin or end with a &quot;/&quot; will not match anything: to completely exclude a directory, do not include the trailing slash. Example expressions: </p>
+<p>This application supplies exclude lists via the <code>GNU-tar</code> <code>--exclude-from</code> option. This option accepts normal shell-style wildcard expressions, using <code>*</code> to match any number of characters and <code>?</code> to match a single character. Character classes are represented with <code>[..]</code>, which will match any of the characters in the brackets. Expressions can be &quot;anchored&quot; to the base directory of the DLE by prefixing them with &quot;./&quot;. Without this prefix, they will match at any directory level. Expressions that begin or end with a &quot;/&quot; will not match anything: to completely exclude a directory, do not include the trailing slash. Example expressions: </p>
 <pre> ./temp-files # exclude top-level directory entirely
  ./temp-files/ # BAD: does nothing
  /temp-files # BAD: does nothing
@@ -102,7 +102,7 @@ description: "amgtar – Amanda Application to interface with GNU Tar"
  generated-* # exclude anything beginning with &quot;generated-&quot;
  *.iso # exclude ISO files
  proxy/local/cache # exclude &quot;cache&quot; in dir &quot;local&quot; in &quot;proxy&quot;</pre>
-<p>Similarly, include expressions are supplied to <code>GNU-tar</code>&#8216;s <code>&#8211;files-from</code> option. This option ordinarily does not accept any sort of wildcards, but amgtar &quot;manually&quot; applies glob pattern matching to include expressions with only one slash. The expressions must still begin with &quot;./&quot;, so this effectively only allows expressions like &quot;./[abc]*&quot; or &quot;./*.txt&quot;.</p>
+<p>Similarly, include expressions are supplied to <code>GNU-tar</code>&#8216;s <code>--files-from</code> option. This option ordinarily does not accept any sort of wildcards, but amgtar &quot;manually&quot; applies glob pattern matching to include expressions with only one slash. The expressions must still begin with &quot;./&quot;, so this effectively only allows expressions like &quot;./[abc]*&quot; or &quot;./*.txt&quot;.</p>
 <h2>Example</h2>
 <pre> define application-tool app_amgtar {
  plugin &quot;amgtar&quot;

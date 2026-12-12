@@ -4,6 +4,7 @@ name: "stdfunctiontarget_type"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfunctiontarget_type/"
+description: "std::function<R(Args...)>::target_type - std::function<R(Args...)>::target_type"
 ---
 
 std::function&lt;R(Args...)&gt;::target_type - std::function&lt;R(Args...)&gt;::target_type
@@ -42,10 +43,10 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;int (*)(int) 
-&nbsp;<wbr>&nbsp;main::$_0
+&nbsp;&nbsp;int (*)(int) 
+&nbsp;&nbsp;main::$_0
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains a pointer to the stored target 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains a pointer to the stored target 
 target <i>(public member function)</i> 

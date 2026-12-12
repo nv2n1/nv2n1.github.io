@@ -24,7 +24,7 @@ description: "iladiag.f –"
  ILADIAG returns an INTEGER. If ILADIAG &lt; 0, then the input is not a
  character indicating a unit or non-unit diagonal. Otherwise ILADIAG
  returns the constant value corresponding to DIAG.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

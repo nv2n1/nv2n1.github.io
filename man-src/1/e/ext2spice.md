@@ -16,7 +16,7 @@ description: "ext2spice – convert hierarchical"
 <p> Ext2spice will convert an extracted circuit from the hierarchical <i><a href="/docs/linux/man/5-ext/">ext</a></i>(5) representation produced by Magic to a flat spice file which can be accepted by spice2, spice3, hspice and other simulation tools. The root of the tree to be extracted is the file <i>root</i><code>.ext</code>; it and all the files it references are recursively flattened. The result is a single, flat representation of the circuit that is written to the file <i>root</i><code>.spice</code> . </p>
 <p> The following options are recognized:</p>
 <dl>
-<dt><code>-o&nbsp;<wbr></code><i>outfile</i></dt>
+<dt><code>-o&nbsp;</code><i>outfile</i></dt>
 <dd> Instead of leaving output in the file <i>root</i><code>.spice</code>, leave it in <i>outfile</i>.</dd>
 <dt><code>-B</code></dt>
 <dd> Don&#8217;t output transistor or node attributes in the spice file. Usually the attributes of a node or a device are output as special comments **fetattr and **nodeatrr which can be processed further to create things such a initial conditions etc.</dd>
@@ -24,7 +24,7 @@ description: "ext2spice – convert hierarchical"
 <dd> Don&#8217;t output nodes that aren&#8217;t connected to fets (floating nodes). Normally capacitance from these nodes is output with the comment **FLOATING attached on the same line.</dd>
 <dt><code>-t</code><i>char</i></dt>
 <dd> Trim characters from node names when writing the output file. <i>Char</i> should be either &quot;#&quot; or &quot;!&quot;. The option may be used twice if both characters are desired. Trimming &quot;#&quot; and &quot;!&quot; is enabled by default when the format is hspice.</dd>
-<dt><code>&#8211;</code><i>M|m</i></dt>
+<dt><code>--</code><i>M|m</i></dt>
 <dd> Merge parallel fets. <i>-m</i> means conservative merging of fets that have equal widths only (usefull with hspice format multiplier if delta W effects need to be taken care of). -M means aggresive merging: the fets are merged if they have the same terminals and the same length.</dd>
 <dt><code>-y </code><i>num</i></dt>
 <dd> Select the precision for outputing capacitors. The default is 1 which means that the capacitors will be printed to a precision of .1 fF.</dd>

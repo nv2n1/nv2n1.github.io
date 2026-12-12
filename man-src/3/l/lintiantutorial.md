@@ -4,6 +4,7 @@ name: "lintiantutorial"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintiantutorial/"
+description: "Lintian::Tutorial -- The newcomer's guide to Lintian"
 ---
 
 Lintian::Tutorial -- The newcomer's guide to Lintian 

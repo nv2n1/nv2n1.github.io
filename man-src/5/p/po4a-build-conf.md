@@ -4,6 +4,7 @@ name: "po4a-build-conf"
 section: "5"
 letter: "p"
 url: "/docs/linux/man/5-po4a-build-conf/"
+description: "po4a-build.conf - configuration file for building translated content"
 ---
 
 po4a-build.conf - configuration file for building translated content

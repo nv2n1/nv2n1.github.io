@@ -20,10 +20,10 @@ description: "ift-extract.info – ift-extract.info"
 <p> There is several version of this driver depending on driver version or host architecture (PowerPC or x86). Thus, ift-extract must determine know the variant of the driver in order to properly extract the firmware. </p>
 <p> Any AppleUSBVideoSupport file starting with those shipped with iMac G5 iSight must work. If not, please report unknown AppleUSBVideoSupport at bugreport mail address with machine type and OS X version.</p>
 <h2>2 Command line options</h2>
-<p> `<code>-a</code>&#8216; `<code>&#8211;apple-driver</code>&#8216; Apple driver filename where to extract the firmware. </p>
-<p> `<code>-d</code>&#8216; `<code>&#8211;output-directory</code>&#8216; The directory where to output the firmware. Defaults to /lib/firmware. </p>
-<p> `<code>-f</code>&#8216; `<code>&#8211;output-filename</code>&#8216; The output firmware name. Defaults to isight.fw </p>
-<p> `<code>-?</code>&#8216; `<code>&#8211;help</code>&#8216; Shows option help and quit. </p>
+<p> `<code>-a</code>&#8216; `<code>--apple-driver</code>&#8216; Apple driver filename where to extract the firmware. </p>
+<p> `<code>-d</code>&#8216; `<code>--output-directory</code>&#8216; The directory where to output the firmware. Defaults to /lib/firmware. </p>
+<p> `<code>-f</code>&#8216; `<code>--output-filename</code>&#8216; The output firmware name. Defaults to isight.fw </p>
+<p> `<code>-?</code>&#8216; `<code>--help</code>&#8216; Shows option help and quit. </p>
 <p> Since ift-extract defaults to output the firmware to /lib/firmware/isight.fw, ensure you have the right to do so.</p>
 <h2>3 Copying</h2>
 <p> isight-firmware-tools is a project developped by Étienne Bersac based on the work of Ronald S. Bultje, Johannes Berg and Ivan N. Zlatev. </p>

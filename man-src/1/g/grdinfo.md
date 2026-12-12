@@ -27,8 +27,7 @@ description: "grdinfo – Extract information from grids"
 <dt><code>-I</code>[<i>dx</i>[/<i>dy</i>]|<code>r</code>|<code>b</code>]</dt>
 <dd> Report the min/max of the region to the nearest multiple of <i>dx</i> and <i>dy</i>, and output this in the form <code>-R</code><i>w/e/s/n</i> (unless <code>-C</code> is set). To report the actual grid region, select <code>-Ir</code>. If no argument is given then we report the grid increment in the form <code>-I</code><i>xinc/yinc</i>. If <code>-Ib</code> is given we write each grid&#8217;s bounding box polygon instead.</dd>
 <dt><code>-L</code>[<code>0</code> | <code>1</code> | <code>2</code>]</dt>
-<dd>
-</dd><dt><code>-L0</code></dt>
+<dt><code>-L0</code></dt>
 <dd> Report range of z after actually scanning the data, not just reporting what the header says.</dd>
 <dt><code>-L1</code></dt>
 <dd> Report median and L1 scale of z (L1 scale = 1.4826 * Median Absolute Deviation (MAD)).</dd>
@@ -44,15 +43,15 @@ description: "grdinfo – Extract information from grids"
 <dd> Select verbosity level [c].</dd>
 <dt><code>-f</code>[<code>i</code>|<code>o</code>]<i>colinfo</i> <i>(more &#8230;)</i></dt>
 <dd> Specify data types of input and/or output columns.</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>GRID FILE FORMATS</h2>
 <p> By default GMT writes out grid as single precision floats in a COARDS-complaint netCDF file format. However, GMT is able to produce grid files in many other commonly used grid file formats and also facilitates so called &quot;packing&quot; of grids, writing out floating point data as 1- or 2-byte integers. To specify the precision, scale and offset, the user should add the suffix <code>=</code><i>id</i>[<code>/</code><i>scale</i><code>/</code><i>offset</i>[<code>/</code><i>nan</i>]], where <i>id</i> is a two-letter identifier of the grid type and precision, and <i>scale</i> and <i>offset</i> are optional scale factor and offset to be applied to all grid values, and <i>nan</i> is the value used to indicate missing data. In case the two characters <i>id</i> is not provided, as in <code>=/</code><i>scale</i> than a <i>id</i><code>=</code><i>nf</i> is assumed. When reading grids, the format is generally automatically recognized. If not, the same suffix can be added to input grid file names. See <code>grdconvert</code> and Section <i>grid-file-format</i> of the GMT Technical Reference and Cookbook for more information. </p>

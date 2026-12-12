@@ -23,16 +23,16 @@ type pointer to T or to the type referenced by T</p>
 <p>template&lt; class T &gt; <i>(since C++14)</i><br/>
 using add_pointer_t = typename add_pointer&lt;T&gt;::type;</p>
 <h2>Possible implementation</h2>
-<p>&nbsp;<wbr>&nbsp;namespace detail { </p>
-<p>&nbsp;<wbr>&nbsp;template &lt;class T&gt;<br/>
-&nbsp;<wbr>&nbsp;struct type_identity { using type = T; }; // or use std::type_identity <i>(since C++20)</i> </p>
-<p>&nbsp;<wbr>&nbsp;template &lt;class T&gt;<br/>
-&nbsp;<wbr>&nbsp;auto try_add_pointer(int) -&gt; type_identity&lt;typename std::remove_reference&lt;T&gt;::type*&gt;;<br/>
-&nbsp;<wbr>&nbsp;template &lt;class T&gt;<br/>
-&nbsp;<wbr>&nbsp;auto try_add_pointer(&#8230;) -&gt; type_identity&lt;T&gt;; </p>
-<p>&nbsp;<wbr>&nbsp;} // namespace detail </p>
-<p>&nbsp;<wbr>&nbsp;template &lt;class T&gt;<br/>
-&nbsp;<wbr>&nbsp;struct add_pointer : decltype(detail::try_add_pointer&lt;T&gt;<code>(0)</code>) {};</p>
+<p>&nbsp;&nbsp;namespace detail { </p>
+<p>&nbsp;&nbsp;template &lt;class T&gt;<br/>
+&nbsp;&nbsp;struct type_identity { using type = T; }; // or use std::type_identity <i>(since C++20)</i> </p>
+<p>&nbsp;&nbsp;template &lt;class T&gt;<br/>
+&nbsp;&nbsp;auto try_add_pointer(int) -&gt; type_identity&lt;typename std::remove_reference&lt;T&gt;::type*&gt;;<br/>
+&nbsp;&nbsp;template &lt;class T&gt;<br/>
+&nbsp;&nbsp;auto try_add_pointer(&#8230;) -&gt; type_identity&lt;T&gt;; </p>
+<p>&nbsp;&nbsp;} // namespace detail </p>
+<p>&nbsp;&nbsp;template &lt;class T&gt;<br/>
+&nbsp;&nbsp;struct add_pointer : decltype(detail::try_add_pointer&lt;T&gt;<code>(0)</code>) {};</p>
 <h2>Example</h2>
 <p>// Run this code </p>
 <pre><code>#include &lt;iostream&gt;
@@ -60,18 +60,18 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;i = 123<br/>
-&nbsp;<wbr>&nbsp;*pi = 123<br/>
-&nbsp;<wbr>&nbsp;j = 123 </p>
+<p>&nbsp;&nbsp;i = 123<br/>
+&nbsp;&nbsp;*pi = 123<br/>
+&nbsp;&nbsp;j = 123 </p>
 <p>Defect reports </p>
 <p>The following behavior-changing defect reports were applied retroactively to previously published C++ standards. </p>
 <p>DR Applied to Behavior as published Correct behavior<br/>
 LWG_2101 C++11 std::add_pointer was required to produce Produces cv-/ref-qualified function types themselves.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pointer to cv-/ref-qualified function types.</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pointer to cv-/ref-qualified function types.</p>
 <h2>See also</h2>
 <p>is_pointer checks if a type is a pointer type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i><br/>
 remove_pointer removes a pointer from the given type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i> </p>

@@ -30,7 +30,7 @@ description: "zgglse.f –"
  which is obtained using a generalized RQ factorization of the
  matrices (B, A) given by
  B = (0 R)*Q, A = Z*T*Q.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>M</i> </dd>
@@ -100,7 +100,7 @@ description: "zgglse.f –"
  rank( (A) ) &lt; N; the least squares solution could not
  ( (B) )
  be computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

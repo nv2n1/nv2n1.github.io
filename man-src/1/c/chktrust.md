@@ -15,8 +15,7 @@ description: "chktrust – Check the trust of a PE executable."
 <p> Verify if an PE executable (CLR assembly, Win32 EXE or DLL) has a valid Authenticode(r) signature that can be traced back to a trusted certificate authority (CA). This means that</p>
 <dl>
 <dt>(a) the signature is valid (i.e. file integrity) and,</dt>
-<dd>
-</dd><dt>(b) the code-signing certificate can be chained back to one of the</dt>
+<dt>(b) the code-signing certificate can be chained back to one of the</dt>
 <dd> certificates in the Trust store.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>

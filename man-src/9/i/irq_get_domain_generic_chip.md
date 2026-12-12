@@ -13,8 +13,7 @@ description: "irq_get_domain_generic_chip – Get a pointer to the generic chip 
 <h2>Arguments</h2>
 <p><i>d</i></p>
 <dl>
-<dd>
-</dd><dd>irq domain pointer</dd></dl>
+<dd>irq domain pointer</dd></dl>
 <p> <i>hw_irq</i></p>
 <dl>
 <dd>Hardware interrupt number</dd></dl>

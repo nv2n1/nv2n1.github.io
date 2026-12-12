@@ -16,10 +16,10 @@ description: "slice2java – The Slice to Java compiler."
  &quot;<a rel="nofollow" href="http://doc.zeroc.com/display/Ice/Using+the+Slice+Compiler+for+Java">http://doc.zeroc.com/display/Ice/Using+the+Slice+Compiler+for+Java</a>&quot;. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>
  Displays a help message. </dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Displays the compiler version. </dd>
 <dt><code>-DNAME</code></dt>
 <dd>
@@ -36,34 +36,34 @@ description: "slice2java – The Slice to Java compiler."
 <dt><code>-E</code></dt>
 <dd>
  Print the preprocessor output on stdout. </dd>
-<dt><code>&#8211;output-dir</code> <code>DIR</code></dt>
+<dt><code>--output-dir</code> <code>DIR</code></dt>
 <dd>
  Place the generated files into directory DIR. </dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd>
  Print debug information showing the operation of the Slice parser. </dd>
-<dt><code>&#8211;ice</code></dt>
+<dt><code>--ice</code></dt>
 <dd>
  Permit use of the normally reserved prefix Ice for identifiers. Use this option only when compiling the source code for the Ice run time. </dd>
-<dt><code>&#8211;underscore</code></dt>
+<dt><code>--underscore</code></dt>
 <dd>
  Permit use of underscores in Slice identifiers. </dd>
-<dt><code>&#8211;tie</code></dt>
+<dt><code>--tie</code></dt>
 <dd>
  Generate tie classes. </dd>
-<dt><code>&#8211;impl</code></dt>
+<dt><code>--impl</code></dt>
 <dd>
  Generate sample implementation files. This option will not overwrite an existing file. </dd>
-<dt><code>&#8211;impl-tie</code></dt>
+<dt><code>--impl-tie</code></dt>
 <dd>
  Generate sample implementation files using tie classes. This option will not overwrite an existing file. </dd>
-<dt><code>&#8211;checksum</code> <code>CLASS</code></dt>
+<dt><code>--checksum</code> <code>CLASS</code></dt>
 <dd>
  Generate checksums for Slice definitions into the class CLASS. The given class name may optionally contain a package specifier. The generated class contains checksums for all of the Slice files being translated by this invocation of the compiler. </dd>
-<dt><code>&#8211;stream</code></dt>
+<dt><code>--stream</code></dt>
 <dd>
  Generate streaming helper functions for Slice types. </dd>
-<dt><code>&#8211;meta</code> <code>META</code></dt>
+<dt><code>--meta</code> <code>META</code></dt>
 <dd>
  Define the global metadata directive META. Using this option is equivalent to defining the global metadata META in each named Slice file, as well as in any file included by a named Slice file. Global metadata specified with &#8211;meta overrides any corresponding global metadata directive in the files being compiled. </dd>
 </dl>

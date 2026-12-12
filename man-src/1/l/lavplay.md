@@ -17,49 +17,49 @@ description: "lavplay – Playback and edit MJPEG video"
 <h2>OPTIONS</h2>
 <p> <code>lavplay</code> accepts the following options:</p>
 <dl>
-<dt><code>-p/&#8211;playback</code> [<code>S</code>|<code>C</code>|<code>H</code>]</dt>
+<dt><code>-p/--playback</code> [<code>S</code>|<code>C</code>|<code>H</code>]</dt>
 <dd> The playback mode to be used. &#8216;S&#8217; means software-playback using SDL.<br/>
-&nbsp;<wbr>&#8216;H&#8217;&nbsp;<wbr>means hardware-playback on the monitor&nbsp;<wbr>(on-screen).&nbsp;<wbr>&#8216;C&#8217;&nbsp;<wbr>means hardware-playback to the video-out of the zoran video-capture device. Obviously, &#8216;C&#8217; and &#8216;H&#8217; only work on computers with zoran video-capture devices.</dd>
-<dt><code>-Z/&#8211;full-screen</code></dt>
+&nbsp;&#8216;H&#8217;&nbsp;means hardware-playback on the monitor&nbsp;(on-screen).&nbsp;&#8216;C&#8217;&nbsp;means hardware-playback to the video-out of the zoran video-capture device. Obviously, &#8216;C&#8217; and &#8216;H&#8217; only work on computers with zoran video-capture devices.</dd>
+<dt><code>-Z/--full-screen</code></dt>
 <dd> Full-screen playback. This works if SDL- or onscreen-playback is chosen.</dd>
-<dt><code>&#8211;size</code><i> NxN</i></dt>
+<dt><code>--size</code><i> NxN</i></dt>
 <dd> Size of the video window (default: size of the input video) when using software (SDL) or hardware onscreen playback</dd>
-<dt><code>-a/&#8211;audio</code><i> num</i></dt>
+<dt><code>-a/--audio</code><i> num</i></dt>
 <dd> When play audio, 0 means never, or sum of<br/>
-&nbsp;<wbr>&nbsp;<wbr>1: while playing forward,<br/>
-&nbsp;<wbr>&nbsp;<wbr>2: while playing reverse,<br/>
-&nbsp;<wbr>&nbsp;<wbr>4: even fast playing,<br/>
-&nbsp;<wbr>&nbsp;<wbr>8: while pausing<br/>
+&nbsp;&nbsp;1: while playing forward,<br/>
+&nbsp;&nbsp;2: while playing reverse,<br/>
+&nbsp;&nbsp;4: even fast playing,<br/>
+&nbsp;&nbsp;8: while pausing<br/>
  (default: 7: forward/reverse/fast). If 8(pausing) was contained, lavplay will be very noisy, but useful when you want to edit by sound.</dd>
-<dt><code>-z/&#8211;zoom</code></dt>
+<dt><code>-z/--zoom</code></dt>
 <dd> Zooms the video to fit the screen as good as possible.</dd>
 <dt><code>-x</code></dt>
 <dd> Exchange fields of an interlaced video. Try this if the video looks weird. It shouldn&#8217;t be necessary with stuff captured using <a href="/docs/linux/man/1-lavrec/">lavrec</a>(1) but could be needed for other sources.</dd>
-<dt><code>-s/&#8211;skip</code><i> num</i></dt>
+<dt><code>-s/--skip</code><i> num</i></dt>
 <dd> Skip &lt;num&gt; seconds of video at the beginning.</dd>
-<dt><code>-x/&#8211;exchange-fields</code></dt>
+<dt><code>-x/--exchange-fields</code></dt>
 <dd> Invert field order (for videos which are recorded with wrong field order interlacing settings)</dd>
-<dt><code>-F/&#8211;flicker</code></dt>
+<dt><code>-F/--flicker</code></dt>
 <dd> Disable stills flicker reduction. This is useful if you want to see stills exactly as they were recorded rather than flicker-free!</dd>
-<dt><code>-c/&#8211;synchronization</code> [<code>0</code>|<code>1</code>]</dt>
+<dt><code>-c/--synchronization</code> [<code>0</code>|<code>1</code>]</dt>
 <dd> Enables (1) or disables (0) the use of sync corrections. Basically, you almost certainly want this. Disabling is really there for diagnostic purposes and not much else.</dd>
-<dt><code>-H/&#8211;H-offset</code><i> num, </i><code>-V/&#8211;V-offset</code><i> num</i></dt>
+<dt><code>-H/--H-offset</code><i> num, </i><code>-V/--V-offset</code><i> num</i></dt>
 <dd> Horizontal (-H) and vertical (-V) offset when using hardware-playback. Offset plus width or height should be smaller than or equal to the playback device&#8217;s maximum allowed size (DC10+: 640&#215;480 or 768&#215;576, LML33/Marvel/Buz: 720&#215;480/576).</dd>
-<dt><code>&#8211;s-x-offset</code><i> num, </i><code>&#8211;s-y-offset</code><i> num</i></dt>
+<dt><code>--s-x-offset</code><i> num, </i><code>--s-y-offset</code><i> num</i></dt>
 <dd> Offset for the video window (from top left screen corner) when using hardware onscreen playback in non-fullscreen mode.</dd>
-<dt><code>&#8211;display</code><i> :x.x</i></dt>
+<dt><code>--display</code><i> :x.x</i></dt>
 <dd> When using hardware fullsreen video playback (-pH), this setting can be used to specify the video display (default: :0.0) to use for video display.</dd>
-<dt><code>-q/&#8211;no-quit</code></dt>
+<dt><code>-q/--no-quit</code></dt>
 <dd> Makes lavplay stay alive at the end of the video (lavplay won&#8217;t quit). Use &#8216;q&lt;enter&gt;&#8217; on the command line to quit (see below, <code>SEARCHING AND EDITING</code>).</dd>
-<dt><code>-g/&#8211;gui-mode</code></dt>
+<dt><code>-g/--gui-mode</code></dt>
 <dd> Enables GUI-mode. This is used by glav and Linux Video Studio. It will output the current position in the video each frame, so that the glav or LVS can keep track of where we are in the video which is being played back.</dd>
-<dt><code>-P/&#8211;preserve-pathnames</code></dt>
+<dt><code>-P/--preserve-pathnames</code></dt>
 <dd> This is used by glav and Linux Video Studio. When editlists are created the original pathnames for files are used and not the canonicalised pathnames from the root directory. Useful if you&#8217;ve got things like automounters active that make directories with the same non-canonical name have different canonical names on different machines.</dd>
-<dt><code>-U/&#8211;use-write</code></dt>
+<dt><code>-U/--use-write</code></dt>
 <dd> Use the write() system call rather than the mmap() system call for audio writing to the sound device. This may fix some audio playback problems.</dd>
-<dt><code>-n/&#8211;mjpeg-buffers</code><i> num</i></dt>
+<dt><code>-n/--mjpeg-buffers</code><i> num</i></dt>
 <dd> Number of MJPEG-buffers. Default is 32. Try changing this number if you have many lost frames.</dd>
-<dt><code>-v/&#8211;verbose</code><i> num</i></dt>
+<dt><code>-v/--verbose</code><i> num</i></dt>
 <dd> Verbosity level (0, 1 or 2) </dd>
 </dl>
 <h2>ENVIRONMENT VARIABLES</h2>
@@ -76,7 +76,7 @@ description: "lavplay – Playback and edit MJPEG video"
 <h2>STDIN COMMANDS</h2>
 <p> The commands accepted on standard input sre as follows (and can of course be entered directly by command-line junkies): </p>
 <dl>
-<dt><code>+, &#8211;</code></dt>
+<dt><code>+, --</code></dt>
 <dd> Goes to next/previous frame. Only makes sense when the video is paused.</dd>
 <dt><code>pN</code></dt>
 <dd> Sets playback speed to N (N=&#8230;, -1, 0, 1, &#8230;)</dd>
@@ -109,8 +109,8 @@ description: "lavplay – Playback and edit MJPEG video"
 <h2>AUTHOR</h2>
 <p> This man page was written by Ronald Bultje.<br/>
  If you have questions, remarks, problems or you just want to contact the developers, the main mailing list for the MJPEG-tools is: </p>
-<p>&nbsp;<wbr><i>mjpeg-users [at] lists.sourceforge.net</i> </p>
+<p>&nbsp;<i>mjpeg-users [at] lists.sourceforge.net</i> </p>
 <p> For more info, see our website at </p>
-<p>&nbsp;<wbr><i><a rel="nofollow" href="http://mjpeg.sourceforge.net/">http://mjpeg.sourceforge.net/</a></i> </p>
+<p>&nbsp;<i><a rel="nofollow" href="http://mjpeg.sourceforge.net/">http://mjpeg.sourceforge.net/</a></i> </p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-mjpegtools/">mjpegtools</a></code>(1), <code><a href="/docs/linux/man/1-lavrec/">lavrec</a></code>(1), <code>glav</code>(1) </p>

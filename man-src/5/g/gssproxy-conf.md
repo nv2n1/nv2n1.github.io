@@ -153,5 +153,5 @@ description: "gssproxy.conf – GssProxy Daemon Configuration file"
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-gssproxy/">gssproxy</a></code>(8) and <code><a href="/docs/linux/man/8-gssproxy-mech/">gssproxy-mech</a></code>(8).</p>
 <h2>Authors</h2>
-<p><code>GSS-Proxy &#8211; <a rel="nofollow" href="http://fedorahosted.org/gss-proxy">http://fedorahosted.org/gss-proxy</a></code></p>
+<p><code>GSS-Proxy -- <a rel="nofollow" href="http://fedorahosted.org/gss-proxy">http://fedorahosted.org/gss-proxy</a></code></p>
 </p>

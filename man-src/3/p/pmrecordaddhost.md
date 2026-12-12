@@ -10,9 +10,9 @@ description: "pmafm, pmRecordSetup, pmRecordAddHost, pmRecordControl – record 
 <p><code>pmafm</code>, <code>pmRecordSetup</code>, <code>pmRecordAddHost</code>, <code>pmRecordControl</code> &#8211; record mode support for PMAPI clients</p>
 <h2>C Synopsis</h2>
 <p><code> #include &lt;pcp/pmafm.h&gt; </p>
-<p> FILE *pmRecordSetup(const char *</code><i>folio</i>, const char *<i>creator</i>, int&nbsp;<wbr><i>replay</i>); </p>
-<p> int pmRecordAddHost(const char *<i>host</i>, int <i>isdefault</i>, pmRecordHost&nbsp;<wbr>**<i>rhp</i>); </p>
-<p> int pmRecordControl(pmRecordHost *<i>rhp</i>, int <i>request</i>, const char&nbsp;<wbr>*<i>options</i>); </p>
+<p> FILE *pmRecordSetup(const char *</code><i>folio</i>, const char *<i>creator</i>, int&nbsp;<i>replay</i>); </p>
+<p> int pmRecordAddHost(const char *<i>host</i>, int <i>isdefault</i>, pmRecordHost&nbsp;**<i>rhp</i>); </p>
+<p> int pmRecordControl(pmRecordHost *<i>rhp</i>, int <i>request</i>, const char&nbsp;*<i>options</i>); </p>
 <p> cc &#8230; -lpcp_gui</p>
 <h2>Description</h2>
 <p>These routines may be used to create a Performance Co-Pilot (PCP) archive &#8220;on the fly&#8221; to support &#8220;record mode&#8221; services for PMAPI client applications. </p>

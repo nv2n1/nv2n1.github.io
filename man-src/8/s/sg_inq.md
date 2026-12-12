@@ -20,41 +20,41 @@ description: "sg_inq – issue SCSI INQUIRY command, output and decode response"
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well. The options are arranged in alphabetical order based on the long option name.</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;ata</code></dt>
+<dt><code>-a</code>, <code>--ata</code></dt>
 <dd>Assume given <i>DEVICE</i> is an ATA or ATAPI device which can receive ATA commands from the host operating system. Skip the SCSI INQUIRY command and use either the ATA IDENTIFY DEVICE command (for non-packet devices) or the ATA IDENTIFY PACKET DEVICE command. To show the response in hex, add a &#8216;&#8211;verbose&#8217; option. This option is only available in Linux.</dd>
-<dt><code>-c</code>, <code>&#8211;cmddt</code></dt>
+<dt><code>-c</code>, <code>--cmddt</code></dt>
 <dd>set the Command Support Data (CmdDt) bit (defaults to clear(0)). Used in conjunction with the <i>&#8211;page=PG</i> option where <i>PG</i> specifies the SCSI command opcode to query. When used twice (e.g. &#8216;-cc&#8217;) this utility forms a list by looping over all 256 opcodes (0 to 255 inclusive) only outputting a line for found commands. The CmdDt bit is now obsolete. It has been replaced by the REPORT SUPPORTED OPERATION CODES command, see the <a href="/docs/linux/man/8-sg_opcodes/">sg_opcodes</a>(8) utility.</dd>
-<dt><code>-d</code>, <code>&#8211;descriptors</code></dt>
+<dt><code>-d</code>, <code>--descriptors</code></dt>
 <dd>decodes and prints the version descriptors found in a standard INQUIRY response. There are up to 8 of them. Version descriptors indicate which versions of standards and/or drafts the <i>DEVICE</i> complies with. The normal components of a standard INQUIRY are output (typically from the first 36 bytes of the response) followed by the version descriptors if any.</dd>
 <dt><code>-e</code></dt>
 <dd>see entry below for <i>&#8211;vpd</i>.</dd>
-<dt><code>-u</code>, <code>&#8211;export</code></dt>
+<dt><code>-u</code>, <code>--export</code></dt>
 <dd>prints out information obtained from the device. The output can be modified by selecting a VPD page with <i>PG</i> (from <i>&#8211;page=PG</i>). If the device identification VPD page 0x83 is given it prints out information in the form: &quot;SCSI_IDENT_&lt;assoc&gt;_&lt;type&gt;=&lt;ident&gt;&quot; to stdout. If the device serial number VPD page 0x80 is given it prints out information in the form: &quot;SCSI_SERIAL=&lt;ident&gt;&quot;. Other VPD pages are not supported. If no VPD page is given it prints out information in the form: &quot;SCSI_VENDOR=&lt;vendor&gt;&quot;, &quot;SCSI_MODEL=&lt;model&gt;&quot;, and &quot;SCSI_REVISION=&lt;rev&gt;&quot;, taken from the standard inquiry. This may be useful for tools like <a href="/docs/linux/man/7-udev/">udev</a>(7) in Linux.</dd>
-<dt><code>-E</code>, <code>-x</code>, <code>&#8211;extended</code></dt>
+<dt><code>-E</code>, <code>-x</code>, <code>--extended</code></dt>
 <dd>prints the extended INQUIRY VPD page [0x86].</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>print out the usage message then exit. When used twice, after the usage message, there is a list of available abbreviations than can be given to the <i>&#8211;page=PG</i> option.</dd>
-<dt><code>-H</code>, <code>&#8211;hex</code></dt>
+<dt><code>-H</code>, <code>--hex</code></dt>
 <dd>rather than decode a standard INQUIRY response, a VPD page or command support data; print out the response in hex to stdout. Error messages and warnings are typically output to stderr. When used twice with the ATA Information VPD page [0x89] decodes the start of the response then outputs the ATA IDENTIFY (PACKET) DEVICE response in hexadecimal bytes (not 16 bit words). When used three times with the ATA Information VPD page [0x89] or the <i>&#8211;ata</i> option, this utility outputs the ATA IDENTIFY (PACKET) DEVICE response in hexadecimal words suitable for input to &#8216;hdparm &#8211;Istdin&#8217;. See note below.</dd>
-<dt><code>-i</code>, <code>&#8211;id</code></dt>
+<dt><code>-i</code>, <code>--id</code></dt>
 <dd>prints the device identification VPD page [0x83].</dd>
-<dt><code>-l</code>, <code>&#8211;len</code>=<i>LEN</i></dt>
+<dt><code>-l</code>, <code>--len</code>=<i>LEN</i></dt>
 <dd>the number <i>LEN</i> is the &quot;allocation length&quot; field in the INQUIRY cdb. This is the (maximum) length of the response to be sent by the device. The default value of <i>LEN</i> is 0 which is interpreted as: first request is for 36 bytes and if necessary execute another INQUIRY if the &quot;additional length&quot; field in the response indicates that more than 36 bytes is available. If <i>LEN</i> is greater than 0 then only one INQUIRY command is performed. See paragraph below about &quot;36 byte INQUIRYs&quot;.</dd>
-<dt><code>-m</code>, <code>&#8211;maxlen</code>=<i>LEN</i></dt>
+<dt><code>-m</code>, <code>--maxlen</code>=<i>LEN</i></dt>
 <dd>this option has the same action as the <i>&#8211;len=LEN</i> option. It has been added for compatibility with the sg_vpd, sg_modes and sg_logs utilities.</dd>
-<dt><code>-O</code>, <code>&#8211;old</code></dt>
+<dt><code>-O</code>, <code>--old</code></dt>
 <dd>switch to older style options.</dd>
-<dt><code>-p</code>, <code>&#8211;page</code>=<i>PG</i></dt>
+<dt><code>-p</code>, <code>--page</code>=<i>PG</i></dt>
 <dd>the <i>PG</i> argument can be either a number of an abbreviation for a VPD page. To enumerate the available abbreviations for VPD pages use &#8216;-hh&#8217; or a bad abbreviation (e.g, &#8216;&#8211;page=xxx&#8217;). When the <i>&#8211;cmddt</i> option is given (once) then <i>PG</i> is interpreted as an opcode number (so VPD page abbreviations make little sense).</dd>
-<dt><code>-r</code>, <code>&#8211;raw</code></dt>
+<dt><code>-r</code>, <code>--raw</code></dt>
 <dd>output the response in binary to stdout. Error messages and warnings, if any, are sent to stderr.</dd>
-<dt><code>-s</code>, <code>&#8211;vendor</code></dt>
+<dt><code>-s</code>, <code>--vendor</code></dt>
 <dd>output a standard INQUIRY response&#8217;s vendor specific field from offset 36 to 55 in ASCII. When used twice (i.e. &#8216;-ss&#8217;) also output the vendor specific field from offset 96 in ASCII. This is only done if the data passes some simple sanity checks.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase level of verbosity. Can be used multiple times.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print out version string then exit.</dd>
-<dt><code>-e</code>, <code>&#8211;vpd</code></dt>
+<dt><code>-e</code>, <code>--vpd</code></dt>
 <dd>set the Enable Vital Product Data (EVPD) bit (defaults to clear(0)). Used in conjunction with the <i>&#8211;page=PG</i> option where <i>PG</i> specifies the VPD page number to query. If the <i>&#8211;page=PG</i> is not given then <i>PG</i> defaults to zero which is the &quot;Supported VPD pages&quot; VPD page.</dd></dl>
 <h2>Notes</h2>
 <p>Some devices with weak SCSI command set implementations lock up when they receive commands they don&#8217;t understand (or even response lengths that they don&#8217;t expect). Such devices need to be treated carefully, use the &#8216;&#8211;len=36&#8217; option. Without this option this utility will issue an initial standard INQUIRY requesting 36 bytes of response data. If the device indicates it could have supplied more data then a second INQUIRY is issued to fetch the longer response. That second command may lock up faulty devices. </p>
@@ -82,7 +82,7 @@ description: "sg_inq – issue SCSI INQUIRY command, output and decode response"
 <dd>decodes the Block Limits VPD page [0xb0]. Equivalent to &#8216;&#8211;page=bl&#8217; in the main description. This page is defined in SBC-2 (see <a rel="nofollow" href="http://www.t10.org">www.t10.org</a>).</dd>
 <dt><code>-c</code></dt>
 <dd>set the Command Support Data (CmdDt) bit (defaults to clear(0)). Used in<br/>
-&nbsp;<wbr>conjunction with the&nbsp;<wbr><i>-o=OPCODE_PG</i>&nbsp;<wbr>option to specify the SCSI command opcode to query. Equivalent to <i>&#8211;cmddt</i> in the main description.</dd>
+&nbsp;conjunction with the&nbsp;<i>-o=OPCODE_PG</i>&nbsp;option to specify the SCSI command opcode to query. Equivalent to <i>&#8211;cmddt</i> in the main description.</dd>
 <dt><code>-cl</code></dt>
 <dd>lists the command data for all supported commands (followed by the command name) by looping through all 256 opcodes. This option uses the CmdDt bit which is now obsolete. See the <a href="/docs/linux/man/8-sg_opcodes/">sg_opcodes</a>(8) utility. Equivalent to &#8216;&#8211;cmddt &#8211;cmddt&#8217; in the main description.</dd>
 <dt><code>-d</code></dt>
@@ -124,11 +124,11 @@ description: "sg_inq – issue SCSI INQUIRY command, output and decode response"
 <h2>Examples</h2>
 <p>The examples in this page use Linux device names. For suitable device names in other supported Operating Systems see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page. </p>
 <p> To view the standard inquiry response use without options: </p>
-<p>sg_inq&nbsp;<wbr>/dev/sda </p>
+<p>sg_inq&nbsp;/dev/sda </p>
 <p> Some SCSI devices include version descriptors indicating the various SCSI standards and drafts they support. They can be viewed with: </p>
-<p>sg_inq -d&nbsp;<wbr>/dev/sda </p>
+<p>sg_inq -d&nbsp;/dev/sda </p>
 <p> Modern SCSI devices include Vital Product Data (VPD)pages which can be viewed with the SCSI INQUIRY command. To list the supported VPD pages (but not their contents) try: </p>
-<p>sg_inq -e&nbsp;<wbr>/dev/sda </p>
+<p>sg_inq -e&nbsp;/dev/sda </p>
 <p> Some VPD pages can be read with the sg_inq utility but a newer utility called sg_vpd specializes in showing their contents. The sdparm utility can also be used to show the contents of VPD pages. </p>
 <p> Further examples of sg_inq together with some typical output can be found on <a rel="nofollow" href="http://sg.danny.cz/sg/sg3_utils.html">http://sg.danny.cz/sg/sg3_utils.html</a> web page.</p>
 <h2>Author</h2>

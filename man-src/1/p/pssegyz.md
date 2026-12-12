@@ -52,8 +52,7 @@ description: "pssegyz – Create imagemasked postscript from SEGY file"
 <dt><code>-P</code> <i>(more &#8230;)</i></dt>
 <dd> Select &quot;Portrait&quot; plot orientation.</dd>
 <dt><code>-Q</code><i>&lt;mode&gt;&lt;value&gt;</i></dt>
-<dd>
-</dd><dt><code>Can be used to change 5 different settings depending on </code><i>mode</i>:</dt>
+<dt><code>Can be used to change 5 different settings depending on </code><i>mode</i>:</dt>
 <dd> <code>-Qb</code><i>bias</i> to bias scaled traces (-Qb-0.1 subtracts 0.1 from values). </dd>
 <p> <code>-Qi</code><i>dpi</i> sets the dots-per-inch resolution of the image [300]. </p>
 <p> <code>-Qu</code><i>redvel</i> to apply reduction velocity (-ve removes reduction already present). </p>
@@ -74,15 +73,15 @@ description: "pssegyz – Create imagemasked postscript from SEGY file"
 <dd> Select perspective view.</dd>
 <dt><code>-t</code>[<i>transp</i>] <i>(more &#8230;)</i></dt>
 <dd> Set PDF transparency level in percent.</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To plot the SEGY file wa1.segy with normalized traces plotted at true offset locations, clipped at +/-3 and with wiggle trace and positive variable area shading in black, use </p>

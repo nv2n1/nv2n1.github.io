@@ -13,8 +13,7 @@ description: "regulator_set_drvdata – set regulator driver data"
 <h2>Arguments</h2>
 <p><i>regulator</i></p>
 <dl>
-<dd>
-</dd><dd>regulator</dd></dl>
+<dd>regulator</dd></dl>
 <p> <i>data</i></p>
 <dl>
 <dd>data</dd></dl>
@@ -24,7 +23,7 @@ description: "regulator_set_drvdata – set regulator driver data"
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

@@ -72,7 +72,7 @@ description: "ffmpeg-utils – FFmpeg utilities"
 [-]&lt;S&gt; + [.&lt;m&gt;...][s | ms | us]
 </code></pre>
 <p> <i>S</i> expresses the number of seconds, with the optional decimal part <i>m</i>. The optional literal suffixes <code>s</code>, <code>ms</code> or <code>us</code> indicate to interpret the value as seconds, milliseconds or microseconds, respectively. </p>
-<p> In both expressions, the optional <code>&#8211;</code> indicates negative duration. </p>
+<p> In both expressions, the optional <code>--</code> indicates negative duration. </p>
 <p> <i>Examples</i> </p>
 <p> The following examples are all valid time duration:</p>
 <dl>
@@ -655,8 +655,7 @@ description: "ffmpeg-utils – FFmpeg utilities"
 <dt><code>between(x, min, max)</code></dt>
 <dd> Return 1 if <i>x</i> is greater than or equal to <i>min</i> and lesser than or equal to <i>max</i>, 0 otherwise.</dd>
 <dt><code>bitand(x, y)</code></dt>
-<dd>
-</dd><dt><code>bitor(x, y)</code></dt>
+<dt><code>bitor(x, y)</code></dt>
 <dd> Compute bitwise and/or operation on <i>x</i> and <i>y</i>. </dd>
 <p> The results of the evaluation of <i>x</i> and <i>y</i> are converted to integers before executing the bitwise operation. </p>
 <p> Note that both the conversion to integer and the conversion back to floating point can lose precision. Beware of unexpected results for large numbers (usually 2^53 and larger).</p>
@@ -717,8 +716,7 @@ description: "ffmpeg-utils – FFmpeg utilities"
 <dt><code>pow(x, y)</code></dt>
 <dd> Compute the power of <i>x</i> elevated <i>y</i>, it is equivalent to &quot;(<i>x</i>)^(<i>y</i>)&quot;.</dd>
 <dt><code>print(t)</code></dt>
-<dd>
-</dd><dt><code>print(t, l)</code></dt>
+<dt><code>print(t, l)</code></dt>
 <dd> Print the value of expression <i>t</i> with loglevel <i>l</i>. If <i>l</i> is not specified then a default log level is used. Returns the value of the expression printed. </dd>
 <p> Prints t with loglevel l</p>
 <dt><code>random(x)</code></dt>
@@ -746,8 +744,7 @@ description: "ffmpeg-utils – FFmpeg utilities"
 <dt><code>tanh(x)</code></dt>
 <dd> Compute hyperbolic tangent of <i>x</i>.</dd>
 <dt><code>taylor(expr, x)</code></dt>
-<dd>
-</dd><dt><code>taylor(expr, x, id)</code></dt>
+<dt><code>taylor(expr, x, id)</code></dt>
 <dd> Evaluate a Taylor series at <i>x</i>, given an expression representing the <tt>&quot;ld(id)&quot;</tt>-th derivative of a function at 0. </dd>
 <p> When the series does not converge the result is undefined. </p>
 <p> <i>ld(id)</i> is used to represent the derivative order in <i>expr</i>, which means that the given expression will be evaluated multiple times with various input values that the expression can access through <tt>&quot;ld(id)&quot;</tt>. If <i>id</i> is not specified then 0 is assumed. </p>

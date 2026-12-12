@@ -5,6 +5,7 @@ name: "pmcheck"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pmcheck/"
+description: "pmcheck - check that Perl is set up correctly for Perl modules"
 ---
 
 pmcheck - check that Perl is set up correctly for Perl modules 

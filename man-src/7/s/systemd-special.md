@@ -82,7 +82,7 @@ description: "systemd.special – Special systemd units"
 <p> halt.target</p>
 <dl>
 <dd>A special target unit for shutting down and halting the system. Note that this target is distinct from poweroff.target in that it generally really just halts the system rather than powering it down. </dd>
-<p> Applications wanting to halt the system should not start this unit directly, but should instead execute <code>systemctl halt</code> (possibly with the <code>&#8211;no-block</code> option) or call <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1)&#8217;s <code>org.freedesktop.systemd1.Manager.Halt</code> D-Bus method directly.</dl>
+<p> Applications wanting to halt the system should not start this unit directly, but should instead execute <code>systemctl halt</code> (possibly with the <code>--no-block</code> option) or call <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1)&#8217;s <code>org.freedesktop.systemd1.Manager.Halt</code> D-Bus method directly.</dl>
 <p> init.scope</p>
 <dl>
 <dd>This scope unit is where the system and service manager (PID 1) itself resides. It is active as long as the system is running.</dd></dl>
@@ -107,7 +107,7 @@ description: "systemd.special – Special systemd units"
 <p> kexec.target</p>
 <dl>
 <dd>A special target unit for shutting down and rebooting the system via kexec. </dd>
-<p> Applications wanting to reboot the system should not start this unit directly, but should instead execute <code>systemctl kexec</code> (possibly with the <code>&#8211;no-block</code> option) or call <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1)&#8217;s <code>org.freedesktop.systemd1.Manager.KExec</code> D-Bus method directly.</dl>
+<p> Applications wanting to reboot the system should not start this unit directly, but should instead execute <code>systemctl kexec</code> (possibly with the <code>--no-block</code> option) or call <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1)&#8217;s <code>org.freedesktop.systemd1.Manager.KExec</code> D-Bus method directly.</dl>
 <p> local-fs.target</p>
 <dl>
 <dd><code>systemd-fstab-generator</code>(3) automatically adds dependencies of type <i>Before=</i> to all mount units that refer to local mount points for this target unit. In addition, it adds dependencies of type <i>Wants=</i> to this target unit for those mounts listed in /etc/fstab that have the <code>auto</code> mount option set.</dd></dl>
@@ -132,12 +132,12 @@ description: "systemd.special – Special systemd units"
 <p> poweroff.target</p>
 <dl>
 <dd>A special target unit for shutting down and powering off the system. </dd>
-<p> Applications wanting to power off the system should not start this unit directly, but should instead execute <code>systemctl poweroff</code> (possibly with the <code>&#8211;no-block</code> option) or call <code><a href="/docs/linux/man/8-systemd-logind/">systemd-logind</a></code>(8)&#8217;s <code>org.freedesktop.login1.Manager.PowerOff</code> D-Bus method directly. </p>
+<p> Applications wanting to power off the system should not start this unit directly, but should instead execute <code>systemctl poweroff</code> (possibly with the <code>--no-block</code> option) or call <code><a href="/docs/linux/man/8-systemd-logind/">systemd-logind</a></code>(8)&#8217;s <code>org.freedesktop.login1.Manager.PowerOff</code> D-Bus method directly. </p>
 <p> runlevel0.target is an alias for this target unit, for compatibility with SysV.</dl>
 <p> reboot.target</p>
 <dl>
 <dd>A special target unit for shutting down and rebooting the system. </dd>
-<p> Applications wanting to reboot the system should not start this unit directly, but should instead execute <code>systemctl reboot</code> (possibly with the <code>&#8211;no-block</code> option) or call <code><a href="/docs/linux/man/8-systemd-logind/">systemd-logind</a></code>(8)&#8217;s <code>org.freedesktop.login1.Manager.Reboot</code> D-Bus method directly. </p>
+<p> Applications wanting to reboot the system should not start this unit directly, but should instead execute <code>systemctl reboot</code> (possibly with the <code>--no-block</code> option) or call <code><a href="/docs/linux/man/8-systemd-logind/">systemd-logind</a></code>(8)&#8217;s <code>org.freedesktop.login1.Manager.Reboot</code> D-Bus method directly. </p>
 <p> runlevel6.target is an alias for this target unit, for compatibility with SysV.</dl>
 <p> remote-cryptsetup.target</p>
 <dl>

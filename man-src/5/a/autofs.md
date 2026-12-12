@@ -13,7 +13,7 @@ description: "autofs – Format of the automounter maps"
 <p> Indirect maps, except for the internal hosts map, can be changed on the fly and the automouter will recognize those changes on the next operation it performs on that map. Direct maps require a HUP signal be sent to the daemon to refresh their contents as does the master map.</p>
 <h2>Sun Format</h2>
 <p>This is a description of the text file format. Other methods of specifying these files may exist. All empty lines or lines beginning with # are ignored. The basic format of one line in such maps is: </p>
-<p> <code>key&nbsp;<wbr></code>[<code>-options</code>]&nbsp;<wbr><code>location</code></p>
+<p> <code>key&nbsp;</code>[<code>-options</code>]&nbsp;<code>location</code></p>
 <dl>
 <dt><code>key</code></dt>
 <dd>For indirect mounts this is the part of the path name between the mount point and the path into the filesystem when it is mounted. Usually you can think about the key as a sub-directory name below the autofs managed mount point. </dd>
@@ -22,8 +22,7 @@ description: "autofs – Format of the automounter maps"
 <dd>Zero or more options may be given. Options can also be given in the <code>auto.master</code> file in which case both values are cumulative (this is a difference from SunOS). The options are a list of comma separated options as customary for the <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8) command. </dd>
 <p> There are several special options</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-fstype=</code></dt>
 <dd>is used to specify a filesystem type if the filesystem is not of the default NFS type. This option is processed by the automounter and not by the mount command.</dd>
 <dt><code>-strict</code></dt>
@@ -132,9 +131,8 @@ Anything else is questionable and unsupported, but these variations will also wo
 <dt><code>location-list</code></dt>
 <dd>Following the <code>key</code> is a mount <code>location-list</code>.</dd>
 <dt>A <code>location-list</code> list has the following syntax:</dt>
-<dd>
-</dd><dt><code>location[&nbsp;<wbr>location[&nbsp;<wbr>&#8230;&nbsp;<wbr>]]&nbsp;<wbr>[|| location[&nbsp;<wbr>location[&nbsp;<wbr>&#8230;&nbsp;<wbr>]]</code></dt>
-<dd></dd></dl>
+<dt><code>location[&nbsp;location[&nbsp;&#8230;&nbsp;]]&nbsp;[|| location[&nbsp;location[&nbsp;&#8230;&nbsp;]]</code></dt>
+</dl>
 <p> A mount <code>location-list</code> can use the cut operator, <code>||</code>, to specify locations that should be tried if none of the locations to the left of it where selected for a mount attempt. </p>
 <p> A mount <code>location</code> consists of an optional colon seperated list of <code>selectors</code>, followed by a colon seperated list of <code>option:=value</code> pairs. </p>
 <p> The <code>selectors</code> that may be used return a value or boolean result. Those that return a value may be to used with the comparison operators <code>==</code> and <code>!=</code> and those that return a boolean result may be negated with the <code>!</code>. </p>
@@ -142,8 +140,7 @@ Anything else is questionable and unsupported, but these variations will also wo
 <p> In addition some <code>selectors</code> take no argumenets, some one argument and others optionally take two arguments. </p>
 <p> The <code>selectors</code> that take no arguments are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>arch</code></dt>
 <dd>The machine architecture which, if not set in the confugration, is obtained using <a href="/docs/linux/man/2-uname/">uname</a>(2).</dd>
 <dt><code>karch</code></dt>
@@ -183,10 +180,8 @@ Anything else is questionable and unsupported, but these variations will also wo
 </dl>
 <dl>
 <dt>The <code>selectors</code> that take one argument are:</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>in_network(network) , network(network) , netnumber(network) , wire(network)</code></dt>
 <dd>These <code>selectors</code> are all the same. <code>in_network()</code> is the preferred usage. The <code>network</code> argument is an address (which may include a subnet mask) or network name. The function compares <code>network</code> against each interface and returns true if <code>network</code> belongs to the network the interface is connected to.</dd>
 <dt><code>xhost(hostname)</code></dt>
@@ -199,20 +194,16 @@ Anything else is questionable and unsupported, but these variations will also wo
 <dd>Evaluates to false, the argument is ignored and may be empty.</dd></dl>
 </dl>
 <dt>The <code>selectors</code> that take up to two arguments are:</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>netgrp(netgroup[,hostname])</code></dt>
 <dd>The <code>netgrp()</code> selector returns true if hostname is a member of the netgroup <code>netgroup</code>. If <code>hostname</code> is not given <code>${host}</code> is used for the comparison.</dd>
 <dt><code>netgrpd(netgroup[,hostname])</code></dt>
 <dd>The <code>netgrpd()i</code> selector behaves the same as <code>netgrp()</code> except that if <code>hostname</code> is not given <code>${hostd}</code>, the fully qualified hostname, is used instead of <code>${host}</code>.</dd></dl>
 </dl>
 <dt>The <code>options</code> that may be used are:</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>type</code></dt>
 <dd>This is the mount filesystem <code>type</code>. It can have a value of <code>auto</code>, <code>link</code>, <code>linkx</code>, <code>host</code>, <code>lofs</code>, <code>ext2-4</code>, <code>xfs</code>, <code>nfs</code>, <code>nfsl</code> or <code>cdfs</code>. Other types that are not yet implemented or are not available iin autofs are <code>nfsx</code>, <code>lustre</code>, <code>jfs</code>, <code>program</code>, <code>cachefs</code> and <code>direct</code>.</dd>
 <dt><code>maptype</code></dt>
@@ -230,7 +221,7 @@ Anything else is questionable and unsupported, but these variations will also wo
 <dt><code>pref</code></dt>
 <dd>The <code>pref</code> option is used to specify a prefix that is prepended to the lookup key before looking up the map entry key.</dd>
 <dt><code>opts</code></dt>
-<dd>The <code>opts</code> option is used to specify mount options to be used for the mount. If a &quot;<code>&#8211;</code>&quot; is given it is ignored. Options that may be used are dependend on the mount filesystem.</dd>
+<dd>The <code>opts</code> option is used to specify mount options to be used for the mount. If a &quot;<code>--</code>&quot; is given it is ignored. Options that may be used are dependend on the mount filesystem.</dd>
 <dt><code>addopts</code></dt>
 <dd>The <code>addopts</code> option is used to specify additional mount options used in addition to the default mount options for the mount location.</dd>
 <dt><code>remopts</code></dt>
@@ -239,8 +230,7 @@ Anything else is questionable and unsupported, but these variations will also wo
 <dt>A number of <code>options</code> aren&#8217;t available or aren&#8217;t yet implemented</dt>
 <dd>within autofs, these are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>cache</code></dt>
 <dd>The <code>cache option</code> isn&#8217;t used by autofs. The map entry cache is continually updated and stale entries cleaned on re-load when map changes are detected so these configuration entries are not used. The <code>regex</code> map key matching is not implemented and may not be due to the potential overhead of the full map scans needed on every key lookup.</dd>
 <dt><code>cachedir</code></dt>

@@ -4,6 +4,7 @@ name: "bpf_prog_create"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bpf_prog_create/"
+description: "bpf_prog_create - create an unattached filter"
 ---
 
 bpf_prog_create - create an unattached filter
@@ -15,7 +16,7 @@ bpf_prog_create - create an unattached filter
 <h2>Arguments</h2>
 
 <i>pfp</i>
-<dl><dd></dd><dd>the unattached filter that is created</dd></dl>
+<dl><dd>the unattached filter that is created</dd></dl>
  
 
  <i>fprog</i>

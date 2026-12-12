@@ -4,6 +4,7 @@ name: "rpc_free"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_free/"
+description: "rpc_free - free RPC buffer resources allocated via rpc_malloc"
 ---
 
 rpc_free - free RPC buffer resources allocated via rpc_malloc
@@ -15,7 +16,7 @@ rpc_free - free RPC buffer resources allocated via rpc_malloc
 <h2>Arguments</h2>
 
 <i>task</i>
-<dl><dd></dd><dd>RPC task</dd></dl>
+<dl><dd>RPC task</dd></dl>
 
 <h2>Copyright</h2>
 

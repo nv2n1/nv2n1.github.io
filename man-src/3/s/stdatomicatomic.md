@@ -4,6 +4,7 @@ name: "stdatomicatomic"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomicatomic/"
+description: "std::atomic<T>::atomic - std::atomic<T>::atomic"
 ---
 
 std::atomic&lt;T&gt;::atomic - std::atomic&lt;T&gt;::atomic

@@ -4,6 +4,7 @@ name: "ncl_pwrzt"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_pwrzt/"
+description: "PWRZT - Draws the projections of character strings that are positioned in a plane parallel to one of the three coordinate planes."
 ---
 
 PWRZT - Draws the projections of character strings that are positioned in a plane parallel to one of the three coordinate planes.
@@ -29,17 +30,17 @@ CALL PWRZT (U,V,W,CHRS,LCHRS,ISIZE,IDIR,ITOP,ICEN)
 </dt><dd>(an input expression of type INTEGER) is the number of characters in CHRS.
 </dd><dt>ISIZE
 </dt><dd>(an input expression of type INTEGER) specifies the character width to be used, defined in terms of the width of the plotter frame. Because projected characters vary in width depending on just where they are placed within the box being viewed and the position from which that box is viewed, ISIZE is interpreted as specifying the width of a character when that character is positioned and viewed in such a way as to make it as large as it could possibly be - when the character is on the near side of the box and in a plane perpendicular to the line of sight. Specifically,
-</dd><dl><dd></dd><dl><dd>If between 0 and 3, ISIZE is 1., 1.5, 2., or 3. times a standard width equal to 1/128th of the screen width.
+</dd><dl><dl><dd>If between 0 and 3, ISIZE is 1., 1.5, 2., or 3. times a standard width equal to 1/128th of the screen width.
 </dd><dd>If greater than 3, ISIZE is the character width in units of 1/1024th of the plotter frame.</dd></dl></dl><dd>One third of the &quot;width&quot; referred to here is white space. What ISIZE really specifies is the distance between the centers of adjacent characters in a string. Characters are digitized to be 7/6 * ISIZE units high and 4/6 * ISIZE units wide, excluding white space.
 </dd><dt>IDIR
 </dt><dd>(an input expression of type INTEGER) is the direction in which the character string is to be written, as follows:
-</dd><dl><dd></dd><dl><dd>1 = +U -1 = -U
+</dd><dl><dl><dd>1 = +U -1 = -U
 </dd><dd>2 = +V -2 = -V
 </dd><dd>3 = +W -3 = -W</dd></dl></dl><dt>ITOP
 </dt><dd>(an input expression of type INTEGER) is the direction from the center of the first character to the top of the first character; possible values of ITOP are the same as those of IDIR, above. ABS(ITOP) must not be equal to ABS(IDIR).
 </dd><dt>ICEN
 </dt><dd>(an input expression of type INTEGER) is the centering option, specifying where (U,V,W) is relative to the string written, as follows:
-</dd><dl><dd></dd><dl><dt>-1
+</dd><dl><dl><dt>-1
 </dt><dd>(U,V,W) is the center of the left edge of the first character.
 </dd><dt> 0
 </dt><dd>(U,V,W) is the center of the entire string.

@@ -14,16 +14,15 @@ description: "VBoxClient – x86 virtualization solution"
 <p>Start the VirtualBox X Window System guest services.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;clipboard</code></dt>
+<dt><code>--clipboard</code></dt>
 <dd>start the shared clipboard service</dd>
-<dt><code>&#8211;draganddrop</code></dt>
+<dt><code>--draganddrop</code></dt>
 <dd>start the drag and drop service</dd>
-<dt><code>&#8211;display</code></dt>
+<dt><code>--display</code></dt>
 <dd>start the display management service</dd>
-<dt> <code>&#8211;checkhostversion</code> start the host version notifier service</dt>
-<dt><code>&#8211;seamless</code></dt>
-<dd>
-</dd><dd>start the seamless windows service</dd>
-<dt><code>-d</code>, <code>&#8211;nodaemon</code></dt>
+<dt> <code>--checkhostversion</code> start the host version notifier service</dt>
+<dt><code>--seamless</code></dt>
+<dd>start the seamless windows service</dd>
+<dt><code>-d</code>, <code>--nodaemon</code></dt>
 <dd>continue running as a system service </dd>
 </dl>

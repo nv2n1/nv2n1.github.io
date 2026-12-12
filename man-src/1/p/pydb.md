@@ -17,14 +17,12 @@ description: "pydb — enhanced Python debugger"
 <p> We follow gdb&#8217;s command set unless there&#8217;s good reason not to. </p>
 <p> pydb can do four main kinds of things (plus other things in support of these) to help you catch bugs in the act: </p>
 <dl>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>* Start or restart your Python script, specifying arguments that might affect its behavior.</dt>
-<dd>
-</dd><dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>* Make your program stop at various points possibly determined by</dt>
+<dt>&nbsp;&nbsp;&nbsp;* Start or restart your Python script, specifying arguments that might affect its behavior.</dt>
+<dt>&nbsp;&nbsp;&nbsp;* Make your program stop at various points possibly determined by</dt>
 <dd> specified conditions. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>* Examine what has happened when your program has stopped.</dt>
-<dd>
-</dd><dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>* Change things in your program, so you can experiment with correcting the effects of one bug and go on to learn about another.</dt>
-<dd></dd></dl>
+<dt>&nbsp;&nbsp;&nbsp;* Examine what has happened when your program has stopped.</dt>
+<dt>&nbsp;&nbsp;&nbsp;* Change things in your program, so you can experiment with correcting the effects of one bug and go on to learn about another.</dt>
+</dl>
 <p> Here are some of the most frequently-needed commands: </p>
 <dl>
 <dt><code>break </code>[<i>file</i><code>:</code><i>line</i>|<i>function</i>]</dt>
@@ -44,7 +42,7 @@ description: "pydb — enhanced Python debugger"
 <dl>
 <dt><code>examine</code><i> expr</i></dt>
 <dd> Give type/object and value information about expression.</dd>
-<dt></dt></dl>
+</dl>
 <dd> <code>finish</code> Run until the completion of the current function or method. </dd>
 <dl>
 <dt><code>frame</code><i> frame-number</i></dt>
@@ -94,37 +92,35 @@ description: "pydb — enhanced Python debugger"
 <p> For full details on pydb, see <a rel="nofollow" href="http://bashdb.sourceforge.net/pydb/pydb/index.html">http://bashdb.sourceforge.net/pydb/pydb/index.html</a></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show the version number and exit</dd>
-<dt><code>-h | &#8211;help</code></dt>
+<dt><code>-h | --help</code></dt>
 <dd> show invocation help and exit</dd>
-<dt><code>-X | &#8211;trace</code></dt>
-<dd> Show lines before executing them. This option also sets <code>&#8211;batch.</code></dd>
-<dt><code>-X | &#8211;fntrace</code></dt>
-<dd> Show functions before executing them. This option also sets <code>&#8211;batch</code></dd>
-<dt><code>&#8211;batch</code></dt>
+<dt><code>-X | --trace</code></dt>
+<dd> Show lines before executing them. This option also sets <code>--batch.</code></dd>
+<dt><code>-X | --fntrace</code></dt>
+<dd> Show functions before executing them. This option also sets <code>--batch</code></dd>
+<dt><code>--batch</code></dt>
 <dd> Don&#8217;t run interactive commands on debugger entry</dd>
-<dt><code>&#8211;basename</code></dt>
+<dt><code>--basename</code></dt>
 <dd> Report file locations as only the base filename, and omit the directory name. This is useful in running regression tests.</dd>
-<dt><code>-x | &#8211;command=FILE</code></dt>
+<dt><code>-x | --command=FILE</code></dt>
 <dd> Execute commands from FILE.</dd>
-<dt><code>&#8211;cd=DIR</code></dt>
+<dt><code>--cd=DIR</code></dt>
 <dd> Change current directory to DIR.</dd>
-<dt><code>&#8211;error=FILE</code></dt>
+<dt><code>--error=FILE</code></dt>
 <dd> Write debugger&#8217;s error output (stderr) to FILE</dd>
-<dt>
-</dt><dt><code>-e | &#8211;exec</code></dt>
-<dd>
-</dd><dd> Run debugger commands command-list. Commands should be separated by &quot;;;&quot;-the same as you would do inside the debugger. You may need to quote this option to prevent command shell interpretation, e.g. <code>&#8211;exec</code> &quot;break 20;; continue&quot;</dd>
-<dt><code>-n | &#8211;nx</code></dt>
+<dt><code>-e | --exec</code></dt>
+<dd> Run debugger commands command-list. Commands should be separated by &quot;;;&quot;-the same as you would do inside the debugger. You may need to quote this option to prevent command shell interpretation, e.g. <code>--exec</code> &quot;break 20;; continue&quot;</dd>
+<dt><code>-n | --nx</code></dt>
 <dd> Don&#8217;t execute commands found in any initialization files</dd>
-<dt><code>-o FILE | &#8211;output=FILE</code></dt>
+<dt><code>-o FILE | --output=FILE</code></dt>
 <dd> Write debugger&#8217;s output (stdout) to FILE</dd>
-<dt><code>&#8211;sigcheck</code></dt>
+<dt><code>--sigcheck</code></dt>
 <dd> Set to watch for signal handler changes.</dd>
-<dt><code>-T, &#8211;threading</code></dt>
+<dt><code>-T, --threading</code></dt>
 <dd> Start off with threading debug support.</dd>
-<dt><code>-A LEVEL | &#8211;annotate=LEVEL</code></dt>
+<dt><code>-A LEVEL | --annotate=LEVEL</code></dt>
 <dd> Set gdb-like annotation_level. The annotation level is used by front-ends to get posted about program information when things change without having to poll for the information.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a rel="nofollow" href="http://bashdb.sourceforge.net/pydb/">http://bashdb.sourceforge.net/pydb/</a> </p>

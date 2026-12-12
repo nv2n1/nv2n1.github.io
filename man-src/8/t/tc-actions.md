@@ -53,8 +53,7 @@ hw_stats {
 <dt><code>hw_stats</code><i> HW_STATS</i></dt>
 <dd>Specifies the type of HW stats of new action. If omitted, any stats counter type is going to be used, according to driver and its resources. The <i>HW_STATS</i> indicates the type. Any of the following are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>immediate</code></dt>
 <dd>Means that in dump, user gets the current HW stats state from the device queried at the dump time.</dd>
 <dt><code>delayed</code></dt>
@@ -67,8 +66,7 @@ hw_stats {
 <dt><i>CONTROL</i></dt>
 <dd>The <i>CONTROL</i> indicates how <code>tc</code> should proceed after executing the action. Any of the following are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>reclassify</code></dt>
 <dd>Restart the classifiction by jumping back to the first filter attached to the action&#8217;s parent.</dd>
 <dt><code>pipe</code></dt>

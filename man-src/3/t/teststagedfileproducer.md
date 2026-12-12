@@ -4,6 +4,7 @@ name: "teststagedfileproducer"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-teststagedfileproducer/"
+description: "Test::StagedFileProducer -- mtime-based file production engine"
 ---
 
 Test::StagedFileProducer -- mtime-based file production engine 

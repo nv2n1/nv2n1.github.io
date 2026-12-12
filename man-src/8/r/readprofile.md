@@ -15,37 +15,37 @@ description: "readprofile – read kernel profiling information"
 <h2>Description</h2>
 <p>The <code>readprofile</code> command uses the <i>/proc/profile</i> information to print ascii data on standard output. The output is organized in three columns: the first is the number of clock ticks, the second is the name of the C function in the kernel where those many ticks occurred, and the third is the normalized `load&#8217; of the procedure, calculated as a ratio between the number of ticks and the length of the procedure. The output is filled with blanks to ease readability.</p>
 <h2>Options</h2>
-<p><code>-a</code>, <code>&#8211;all</code></p>
+<p><code>-a</code>, <code>--all</code></p>
 <dl>
 <dd>Print all symbols in the mapfile. By default the procedures with reported ticks are not printed.</dd></dl>
-<p> <code>-b</code>, <code>&#8211;histbin</code></p>
+<p> <code>-b</code>, <code>--histbin</code></p>
 <dl>
 <dd>Print individual histogram-bin counts.</dd></dl>
-<p> <code>-i</code>, <code>&#8211;info</code></p>
+<p> <code>-i</code>, <code>--info</code></p>
 <dl>
 <dd>Info. This makes <code>readprofile</code> only print the profiling step used by the kernel. The profiling step is the resolution of the profiling buffer, and is chosen during kernel configuration (through <code>make config</code>), or in the kernel&#8217;s command line. If the <code>-t</code> (terse) switch is used together with <code>-i</code> only the decimal number is printed.</dd></dl>
-<p> <code>-m</code>, <code>&#8211;mapfile</code> <i>mapfile</i></p>
+<p> <code>-m</code>, <code>--mapfile</code> <i>mapfile</i></p>
 <dl>
 <dd>Specify a mapfile, which by default is <i>/usr/src/linux/System.map</i>. You should specify the map file on cmdline if your current kernel isn&#8217;t the last one you compiled, or if you keep System.map elsewhere. If the name of the map file ends with <i>.gz</i> it is decompressed on the fly.</dd></dl>
-<p> <code>-M</code>, <code>&#8211;multiplier</code> <i>multiplier</i></p>
+<p> <code>-M</code>, <code>--multiplier</code> <i>multiplier</i></p>
 <dl>
 <dd>On some architectures it is possible to alter the frequency at which the kernel delivers profiling interrupts to each CPU. This option allows you to set the frequency, as a multiplier of the system clock frequency, HZ. Linux 2.6.16 dropped multiplier support for most systems. This option also resets the profiling buffer, and requires superuser privileges.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;profile</code> <i>pro-file</i></p>
+<p> <code>-p</code>, <code>--profile</code> <i>pro-file</i></p>
 <dl>
 <dd>Specify a different profiling buffer, which by default is <i>/proc/profile</i>. Using a different pro-file is useful if you want to `freeze&#8217; the kernel profiling at some time and read it later. The <i>/proc/profile</i> file can be copied using <code><a href="/docs/linux/man/1-cat/">cat</a></code>(1) or <code><a href="/docs/linux/man/1-cp/">cp</a></code>(1). There is no more support for compressed profile buffers, like in <code>readprofile-1.1</code>, because the program needs to know the size of the buffer in advance.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;reset</code></p>
+<p> <code>-r</code>, <code>--reset</code></p>
 <dl>
 <dd>Reset the profiling buffer. This can only be invoked by root, because <i>/proc/profile</i> is readable by everybody but writable only by the superuser. However, you can make <code>readprofile</code> set-user-ID 0, in order to reset the buffer without gaining privileges.</dd></dl>
-<p> <code>-s, &#8211;counters</code></p>
+<p> <code>-s, --counters</code></p>
 <dl>
 <dd>Print individual counters within functions.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;verbose</code></p>
+<p> <code>-v</code>, <code>--verbose</code></p>
 <dl>
 <dd>Verbose. The output is organized in four columns and filled with blanks. The first column is the RAM address of a kernel function, the second is the name of the function, the third is the number of clock ticks and the last is the normalized load.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
 <dd>Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help text and exit.</dd></dl>
 <h2>Files</h2>

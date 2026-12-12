@@ -21,7 +21,7 @@ int sd_journal_get_catalog_for_message_id(sd_id128_t id, char **ret);</code></pr
 <p><code>sd_journal_get_catalog()</code> and <code>sd_journal_get_catalog_for_message_id()</code> return 0 on success or a negative errno-style error code. If no matching message catalog entry is found, -ENOENT is returned. </p>
 <p> On successful return, <i>ret</i> points to a new string, which must be freed with <code><a href="/docs/linux/man/3-free/">free</a></code>(3).</p>
 <h2>Notes</h2>
-<p>The <code>sd_journal_get_catalog()</code> and <code>sd_journal_get_catalog_for_message_id()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<wbr><code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
+<p>The <code>sd_journal_get_catalog()</code> and <code>sd_journal_get_catalog_for_message_id()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1), <code><a href="/docs/linux/man/7-systemd-journal-fields/">systemd.journal-fields</a></code>(7), <code><a href="/docs/linux/man/3-sd-journal/">sd-journal</a></code>(3), <code><a href="/docs/linux/man/3-sd_journal_open/">sd_journal_open</a></code>(3), <code><a href="/docs/linux/man/3-sd_journal_next/">sd_journal_next</a></code>(3), <code><a href="/docs/linux/man/3-sd_journal_get_data/">sd_journal_get_data</a></code>(3), <code><a href="/docs/linux/man/3-malloc/">malloc</a></code>(3)</p>
 <h2>Notes</h2>

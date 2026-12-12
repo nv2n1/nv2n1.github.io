@@ -58,4 +58,4 @@ javah_g [ </code><code>options</code><code> ] fully-qualified-classname. . .</co
 </dl>
 <h2>See Also</h2>
 <p>javac, java, jdb, javap, javadoc </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

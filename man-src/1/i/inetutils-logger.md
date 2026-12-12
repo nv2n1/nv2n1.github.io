@@ -37,7 +37,7 @@ description: "logger – make entries in the system log"
 <dd> Enter the message with the specified priority. The priority may be specified numerically or as a &quot;facility.level&quot; pair. For example, &quot;-p local3.info&quot; logs the message(s) as <i>info </i><code>rmational</code> level in the <i>local3</i> facility. The default is &quot;user.notice.&quot;</dd>
 <dt><code>-t , -tag </code><i>tag</i></dt>
 <dd> Mark every line in the log with the specified <i>tag </i></dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Display a short usage message.</dd>
 <dt><code>-?, -help</code></dt>
 <dd> Display a help list.</dd>

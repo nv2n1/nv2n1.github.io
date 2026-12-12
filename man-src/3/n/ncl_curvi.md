@@ -4,6 +4,7 @@ name: "ncl_curvi"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_curvi/"
+description: "CURVI - integrate a spline curve"
 ---
 
 CURVI - integrate a spline curve

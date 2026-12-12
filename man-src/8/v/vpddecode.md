@@ -30,15 +30,15 @@ description: "vpddecode – VPD structure decoder"
 <p> Note that these additional items are not documented by IBM, so this is guess work, and as such should not be blindly trusted. Feedback about the accuracy of these labels is welcome.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-d</code>, <code>&#8211;dev-mem FILE</code></dt>
+<dt><code>-d</code>, <code>--dev-mem FILE</code></dt>
 <dd>Read memory from device <code>FILE</code> (default: <code>/dev/mem</code>)</dd>
-<dt><code>-s</code>, <code>&#8211;string KEYWORD</code></dt>
-<dd>Only display the value of the VPD string identified by <code>KEYWORD</code>. <code>KEYWORD</code> must be a keyword from the following list: <code>bios-build-id</code>, <code>box-serial-number</code>, <code>motherboard-serial-number</code>, <code>machine-type-model</code>, <code>bios-release-date</code>. Each keyword corresponds to an offset and a length within the VPD record. Not all strings may be defined on all VPD-enabled systems. If <code>KEYWORD</code> is not provided or not valid, a list of all valid keywords is printed and <code>vpddecode</code> exits with an error. This option cannot be used more than once. Mutually exclusive with <code>&#8211;dump</code>.</dd>
-<dt><code>-u</code>, <code>&#8211;dump</code></dt>
-<dd>Do not decode the VPD records, dump their contents as hexadecimal instead. Note that this is still a text output, no binary data will be thrown upon you. ASCII equivalent is displayed when possible. This option is mainly useful for debugging. Mutually exclusive with <code>&#8211;string</code>.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-s</code>, <code>--string KEYWORD</code></dt>
+<dd>Only display the value of the VPD string identified by <code>KEYWORD</code>. <code>KEYWORD</code> must be a keyword from the following list: <code>bios-build-id</code>, <code>box-serial-number</code>, <code>motherboard-serial-number</code>, <code>machine-type-model</code>, <code>bios-release-date</code>. Each keyword corresponds to an offset and a length within the VPD record. Not all strings may be defined on all VPD-enabled systems. If <code>KEYWORD</code> is not provided or not valid, a list of all valid keywords is printed and <code>vpddecode</code> exits with an error. This option cannot be used more than once. Mutually exclusive with <code>--dump</code>.</dd>
+<dt><code>-u</code>, <code>--dump</code></dt>
+<dd>Do not decode the VPD records, dump their contents as hexadecimal instead. Note that this is still a text output, no binary data will be thrown upon you. ASCII equivalent is displayed when possible. This option is mainly useful for debugging. Mutually exclusive with <code>--string</code>.</dd>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Display usage information and exit</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Display the version and exit</dd></dl>
 <h2>Files</h2>
 <p><i>/dev/mem</i></p>

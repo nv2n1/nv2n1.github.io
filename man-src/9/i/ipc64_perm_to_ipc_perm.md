@@ -4,6 +4,7 @@ name: "ipc64_perm_to_ipc_perm"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ipc64_perm_to_ipc_perm/"
+description: "ipc64_perm_to_ipc_perm - convert new ipc permissions to old"
 ---
 
 ipc64_perm_to_ipc_perm - convert new ipc permissions to old
@@ -15,7 +16,7 @@ ipc64_perm_to_ipc_perm - convert new ipc permissions to old
 <h2>Arguments</h2>
 
 <i>in</i>
-<dl><dd></dd><dd>new style ipc permissions</dd></dl>
+<dl><dd>new style ipc permissions</dd></dl>
  
 
  <i>out</i>

@@ -13,8 +13,7 @@ description: "relay_remove_buf – remove a channel buffer"
 <h2>Arguments</h2>
 <p><i>kref</i></p>
 <dl>
-<dd>
-</dd><dd>target kernel reference that contains the relay buffer</dd></dl>
+<dd>target kernel reference that contains the relay buffer</dd></dl>
 <h2>Description</h2>
 <p>Removes the file from the filesystem, which also frees the rchan_buf_struct and the channel buffer. Should only be called from <code>kref_put</code>.</p>
 <h2>Copyright</h2>

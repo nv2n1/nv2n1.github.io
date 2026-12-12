@@ -33,4 +33,4 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;0</p>
+<p>&nbsp;&nbsp;0</p>

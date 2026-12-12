@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystempathgeneric_stringgeneric_wstringgeneric_u8strin
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystempathgeneric_stringgeneric_wstringgeneric_u8string/"
+description: "std::experimental::filesystem::path::generic_string,generic_wstring,generic_u8string,... -..."
 ---
 
 std::experimental::filesystem::path::generic_string,generic_wstring,generic_u8string,... - std::experimental::filesystem::path::generic_string,generic_wstring,generic_u8string,...

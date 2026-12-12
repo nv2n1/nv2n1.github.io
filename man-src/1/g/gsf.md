@@ -17,9 +17,9 @@ description: "gsf – archiving utility using the G Structured File library"
 <h2>OPTIONS</h2>
 <h3>Options</h3>
 <dl>
-<dt><code>-?, &#8211;help</code></dt>
+<dt><code>-?, --help</code></dt>
 <dd> Show help options</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Display gsf&#8217;s version </dd>
 </dl>
 <h3>Subcommands</h3>

@@ -4,6 +4,7 @@ name: "ncl_frstd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_frstd/"
+description: "FRSTD - Defines the first of a sequence of points through which a curve is to be drawn."
 ---
 
 FRSTD - Defines the first of a sequence of points through which a curve is to be drawn. 

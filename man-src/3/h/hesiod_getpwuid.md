@@ -5,6 +5,7 @@ name: "hesiod_getpwuid"
 section: "3"
 letter: "h"
 url: "/docs/linux/man/3-hesiod_getpwuid/"
+description: "hesiod_getpwnam, hesiod_getpwuid, hesiod_free_passwd - Hesiod functions for retrieving passwd information"
 ---
 
 hesiod_getpwnam, hesiod_getpwuid, hesiod_free_passwd - Hesiod functions for retrieving passwd information

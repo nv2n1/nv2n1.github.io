@@ -52,16 +52,16 @@ description: "QwtDoubleInterval – A class representing an interval."
 <dl COMPACT>
 <dt>*</dt>
 <dd>IncludeBorders </dd>
-<p>&nbsp;<wbr>min/max values are inside the interval</p>
+<p>&nbsp;min/max values are inside the interval</p>
 <dt>*</dt>
 <dd>ExcludeMinimum </dd>
-<p>&nbsp;<wbr>min value is not included in the interval</p>
+<p>&nbsp;min value is not included in the interval</p>
 <dt>*</dt>
 <dd>ExcludeMaximum </dd>
-<p>&nbsp;<wbr>max value is not included in the interval</p>
+<p>&nbsp;max value is not included in the interval</p>
 <dt>*</dt>
 <dd>ExcludeBorders </dd>
-<p>&nbsp;<wbr>min/max values are not included in the interval</dl>
+<p>&nbsp;min/max values are not included in the interval</dl>
 <p> <code>See also:</code></p>
 <dl COMPACT>
 <dd>setBorderMode(), testBorderMode()</dd></dl>

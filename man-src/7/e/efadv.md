@@ -4,6 +4,7 @@ name: "efadv"
 section: "7"
 letter: "e"
 url: "/docs/linux/man/7-efadv/"
+description: "efadv - Direct verbs for efa devices This provides low level access to efa devices to perform direct operations, without general branching performed by..."
 ---
 
 efadv - Direct verbs for efa devices 

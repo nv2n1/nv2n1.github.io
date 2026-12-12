@@ -18,8 +18,7 @@ description: "clarfg.f –"
 <p> <code>CLARFG</code> generates an elementary reflector (Householder matrix). </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CLARFG generates a complex elementary reflector H of order n, such
  that
@@ -35,11 +34,10 @@ description: "clarfg.f –"
  and H is taken to be the unit matrix.
  Otherwise  1 &lt;= real(tau) &lt;= 2  and  abs(tau-1) &lt;= 1 .
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
           The order of the elementary reflector.
@@ -67,18 +65,16 @@ description: "clarfg.f –"
           TAU is COMPLEX
           The value tau.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 107 of file clarfg.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

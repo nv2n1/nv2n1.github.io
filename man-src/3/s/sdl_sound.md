@@ -4,6 +4,7 @@ name: "sdl_sound"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_sound/"
+description: "SDL_sound.h -"
 ---
 
 SDL_sound.h - 

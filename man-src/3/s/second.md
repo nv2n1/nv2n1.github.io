@@ -5,6 +5,7 @@ name: "second"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-second/"
+description: "second_EXT_ETIME.f -"
 ---
 
 second_EXT_ETIME.f - 
@@ -34,19 +35,17 @@ second_EXT_ETIME.f -
 
  <b>SECOND</b> Using ETIME <b>Purpose: </b>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <pre>
   SECOND returns the user time for a process in seconds.
   This version gets the time from the EXTERNAL system function ETIME.
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Author:</b>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee 
+<dd> Univ. of Tennessee 
  Univ. of California Berkeley 
  Univ. of Colorado Denver 
  NAG Ltd.</dd></dl>
@@ -54,8 +53,7 @@ second_EXT_ETIME.f -
 
  <b>Date:</b>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
  
 
  

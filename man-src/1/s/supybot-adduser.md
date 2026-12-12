@@ -15,9 +15,9 @@ description: "supybot-adduser – Adds a user to a Supybot users.conf file"
 <p> <code>supybot-adduser</code> adds a user to the specified users.conf file.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version of program.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show summary of options.</dd>
 <dt><code>-u</code> NAME, &#8211;username=NAME</dt>
 <dd> Specifies the username to use for the new user.</dd>

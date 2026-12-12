@@ -4,6 +4,7 @@ name: "skb_trim"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_trim/"
+description: "skb_trim - remove end from a buffer"
 ---
 
 skb_trim - remove end from a buffer
@@ -15,7 +16,7 @@ skb_trim - remove end from a buffer
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to alter</dd></dl>
+<dl><dd>buffer to alter</dd></dl>
  
 
  <i>len</i>

@@ -5,6 +5,7 @@ name: "gnutls_ocsp_status_request_enable_client"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-gnutls_ocsp_status_request_enable_client/"
+description: "gnutls_ocsp_status_request_enable_client - API function"
 ---
 
 gnutls_ocsp_status_request_enable_client - API function

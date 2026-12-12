@@ -13,8 +13,7 @@ description: "nand_read – [MTD Interface] MTD compatibility function for nand_
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>from</i></p>
 <dl>
 <dd>offset to read from</dd></dl>

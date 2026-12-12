@@ -16,8 +16,7 @@ description: "guilt-next – Output the name of next patch to be pushed"
 <h2>OPTIONS</h2>
 <p> -p, &#8211;path</p>
 <dl>
-<dt>
-</dt><dd> Output full path instead of just patch name.</dd></dl>
+<dd> Output full path instead of just patch name.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[]<span class="smallcaps">[1]</span>&gt;</p>
 <h2>DOCUMENTATION</h2>
@@ -29,6 +28,5 @@ description: "guilt-next – Output the name of next patch to be pushed"
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 </dl>

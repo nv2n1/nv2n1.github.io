@@ -10,12 +10,11 @@ description: "proc_scsi_write – handle writes to /proc/scsi/scsi"
 <p>proc_scsi_write &#8211; handle writes to /proc/scsi/scsi</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ssize_t proc_scsi_write(struct file&nbsp;<wbr>*&nbsp;<wbr></code><i>file</i><code>, const char&nbsp;<wbr>__user&nbsp;<wbr>*&nbsp;<wbr></code><i>buf</i><code>, size_t&nbsp;<wbr></code><i>length</i><code>, loff_t&nbsp;<wbr>*&nbsp;<wbr></code><i>ppos</i><code>);</code></dt></dl>
+<dt> <code>ssize_t proc_scsi_write(struct file&nbsp;*&nbsp;</code><i>file</i><code>, const char&nbsp;__user&nbsp;*&nbsp;</code><i>buf</i><code>, size_t&nbsp;</code><i>length</i><code>, loff_t&nbsp;*&nbsp;</code><i>ppos</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>file</i></p>
 <dl>
-<dd>
-</dd><dd>not used</dd></dl>
+<dd>not used</dd></dl>
 <p> <i>buf</i></p>
 <dl>
 <dd>buffer to write</dd></dl>

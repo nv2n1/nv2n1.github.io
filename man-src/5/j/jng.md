@@ -4,6 +4,7 @@ name: "jng"
 section: "5"
 letter: "j"
 url: "/docs/linux/man/5-jng/"
+description: "jng - JPEG Network Graphics (JNG) sub-format"
 ---
 
 jng - JPEG Network Graphics (JNG) sub-format

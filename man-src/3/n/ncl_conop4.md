@@ -4,6 +4,7 @@ name: "ncl_conop4"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_conop4/"
+description: "CONOP4 - sets option switches and specifys various CHARACTER parameters to be used by the Conran_family utility."
 ---
 
 CONOP4 - sets option switches and specifys various CHARACTER parameters to be used by the Conran_family utility. 
@@ -11,9 +12,9 @@ CONOP4 - sets option switches and specifys various CHARACTER parameters to be us
 <h2>Synopsis</h2>CONOP4 (IOPT,CHARS,NUMC,IFMT)
 <h2>Description</h2><dl COMPACT><dt>IOPT
 </dt><dd>Character, input -- Selects an internal parameter and sets an option switch. The possibilities are: 
-&nbsp;<wbr>&nbsp;<wbr>'DAS=ON',&nbsp;<wbr>'DAS=OFF',&nbsp;<wbr>'DAS=GTR',&nbsp;<wbr>'DAS=EQU',&nbsp;<wbr>'DAS=LSS', and&nbsp;<wbr>'DAS=ALL' 
-&nbsp;<wbr>&nbsp;<wbr>'FMT=ON'&nbsp;<wbr>or&nbsp;<wbr>'FMT=OFF' 
-&nbsp;<wbr>&nbsp;<wbr>'TLE=ON'&nbsp;<wbr>or&nbsp;<wbr>'TLE=OFF' 
+&nbsp;&nbsp;'DAS=ON',&nbsp;'DAS=OFF',&nbsp;'DAS=GTR',&nbsp;'DAS=EQU',&nbsp;'DAS=LSS', and&nbsp;'DAS=ALL' 
+&nbsp;&nbsp;'FMT=ON'&nbsp;or&nbsp;'FMT=OFF' 
+&nbsp;&nbsp;'TLE=ON'&nbsp;or&nbsp;'TLE=OFF' 
  If the value of an IOPT option is 'OFF', then the next three arguments of the CONOP4 call, CHARS, NUMC, and IFMT can be given any dummy value. Option settings will be returned to their default values. 
  If an option is other than 'OFF', then the CHARS, NUMC, and IFMT arguments can be used to override the default settings of that option.
 </dd><dt>CHARS

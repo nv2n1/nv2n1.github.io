@@ -39,32 +39,32 @@ description: "QwtDateScaleDraw –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>Millisecond </dd>
-<p>&nbsp;<wbr>&#8216;hh:mm:ss:zzz
+<p>&nbsp;&#8216;hh:mm:ss:zzz
 ddd dd MMM yyyy&#8217;</p>
 <dt>&bull;</dt>
 <dd>Second </dd>
-<p>&nbsp;<wbr>&#8216;hh:mm:ss
+<p>&nbsp;&#8216;hh:mm:ss
 ddd dd MMM yyyy&#8217;</p>
 <dt>&bull;</dt>
 <dd>Minute </dd>
-<p>&nbsp;<wbr>&#8216;hh:mm
+<p>&nbsp;&#8216;hh:mm
 ddd dd MMM yyyy&#8217;</p>
 <dt>&bull;</dt>
 <dd>Hour </dd>
-<p>&nbsp;<wbr>&#8216;hh:mm
+<p>&nbsp;&#8216;hh:mm
 ddd dd MMM yyyy&#8217;</p>
 <dt>&bull;</dt>
 <dd>Day </dd>
-<p>&nbsp;<wbr>&#8216;ddd dd MMM yyyy&#8217;</p>
+<p>&nbsp;&#8216;ddd dd MMM yyyy&#8217;</p>
 <dt>&bull;</dt>
 <dd>Week </dd>
-<p>&nbsp;<wbr>&#8216;Www yyyy&#8217;</p>
+<p>&nbsp;&#8216;Www yyyy&#8217;</p>
 <dt>&bull;</dt>
 <dd>Month </dd>
-<p>&nbsp;<wbr>&#8216;MMM yyyy&#8217;</p>
+<p>&nbsp;&#8216;MMM yyyy&#8217;</p>
 <dt>&bull;</dt>
 <dd>Year </dd>
-<p>&nbsp;<wbr>&#8216;yyyy&#8217;</dl>
+<p>&nbsp;&#8216;yyyy&#8217;</dl>
 <p> The format strings can be modified using <code>setDateFormat()</code> or individually for each tick label by overloading <code>dateFormatOfDate()</code>, </p>
 <p> Usually <code>QwtDateScaleDraw</code> is used in combination with <code>QwtDateScaleEngine</code>, that calculates scales for datetime intervals. </p>
 <p> <code>See Also:</code></p>

@@ -14,8 +14,7 @@ description: "kfifo_in_spinlocked – put data into the fifo using a spinlock fo
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>address of the fifo to be used</dd></dl>
+<dd>address of the fifo to be used</dd></dl>
 <p> <i>buf</i></p>
 <dl>
 <dd>the data to be added</dd></dl>

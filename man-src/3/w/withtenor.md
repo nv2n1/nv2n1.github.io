@@ -4,6 +4,7 @@ name: "withtenor"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-withtenor/"
+description: "QuantLib::MakeCapFloor - helper class"
 ---
 
 QuantLib::MakeCapFloor - helper class 

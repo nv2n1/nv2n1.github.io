@@ -4,6 +4,7 @@ name: "ncl_gqops"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqops/"
+description: "GQOPS (Inquire operating state value) - returns the operating state of GKS."
 ---
 
 GQOPS (Inquire operating state value) - returns the operating state of GKS.
@@ -13,7 +14,7 @@ GQOPS (Inquire operating state value) - returns the operating state of GKS.
  void ginq_op_st(Gop_st *op_st);
 <h2>Description</h2><dl COMPACT><dt>OPSTA
 </dt><dd>(Integer, Output) - Returns the GKS operating state:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>0
+</dd><dl COMPACT><dl COMPACT><dt>0
 </dt><dd>GKS is closed
 </dd><dt>1
 </dt><dd>GKS is open

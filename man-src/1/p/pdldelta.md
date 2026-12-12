@@ -4,6 +4,7 @@ name: "pdldelta"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pdldelta/"
+description: "PDL::Delta - PDL changes between V1.0 and V2.0"
 ---
 
 PDL::Delta - PDL changes between V1.0 and V2.0 

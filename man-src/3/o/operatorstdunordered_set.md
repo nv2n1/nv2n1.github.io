@@ -4,6 +4,7 @@ name: "operatorstdunordered_set"
 section: "3"
 letter: "o"
 url: "/docs/linux/man/3-operatorstdunordered_set/"
+description: "operator==,!=(std::unordered_set) - operator==,!=(std::unordered_set)"
 ---
 
 operator==,!=(std::unordered_set) - operator==,!=(std::unordered_set)
@@ -20,8 +21,8 @@ Compares the contents of two unordered containers.
 The contents of two unordered containers lhs and rhs are equal if the following conditions hold: 
 * lhs.size() == rhs.size() 
 * each group of equivalent elements [lhs_eq1, lhs_eq2) obtained from lhs.equal_range(lhs_eq1) has a corresponding group of equivalent elements in the other container [rhs_eq1, rhs_eq2) obtained from rhs.equal_range(rhs_eq1), that has the following properties: 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* std::distance(lhs_eq1, lhs_eq2) == std::distance(rhs_eq1, rhs_eq2). 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* std::is_permutation(lhs_eq1, lhs_eq2, rhs_eq1) == true. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* std::distance(lhs_eq1, lhs_eq2) == std::distance(rhs_eq1, rhs_eq2). 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* std::is_permutation(lhs_eq1, lhs_eq2, rhs_eq1) == true. 
 The behavior is undefined if Key is not EqualityComparable. 
 The behavior is also undefined if 
 hash_function() and key_eq() do 

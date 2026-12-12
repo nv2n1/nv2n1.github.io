@@ -72,8 +72,7 @@ description: "cpuid – Dump CPUID information for each CPU"
 <h2>INFORMATION SOURCES</h2>
 <p> Information on the CPUID instruction and on specific CPUs is available from the following documents from Intel Corporation &lt;<a rel="nofollow" href="http://www.intel.com/support/processors/index.htm">http://www.intel.com/support/processors/index.htm</a>&gt;, with the specified Document Numbers: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  241618: Intel Processor Identification and the CPUID Instruction, Application Note 485<br/>
  242480: Pentium Processor Specification Update<br/>
  242689: Pentium Pro Processor Specification Update<br/>
@@ -192,8 +191,7 @@ description: "cpuid – Dump CPUID information for each CPU"
  332381: Mobile/Desktop 5th Generation Intel Core Processor Family Specification Update</dd></dl>
 <p> Information on the CPUID instruction and on specific CPUs is available from the following documents from Advanced Micro Devices, Inc. &lt;<a rel="nofollow" href="http://www.amd.com/us-en/Processors/TechnicalResources">http://www.amd.com/us-en/Processors/TechnicalResources</a>&gt;, with the specified Publication Numbers: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  20734: AMD Processor Recognition Application Note<br/>
  21266: AMD-K6 Processor Revision Guide Model 6<br/>
  21641: AMD-K6-2 Processor Revision Guide Model 8<br/>
@@ -220,16 +218,14 @@ description: "cpuid – Dump CPUID information for each CPU"
  51810: Revision Guide for AMD Family 16h Models 00h-0Fh Processors</dd></dl>
 <p> Information on the CPUID instruction and on specific CPUs is available from the following documents from Transmeta Corporation &lt;<a rel="nofollow" href="http://www.transmeta.com/crusoe_docs/Crusoe_CPUID_5-7-02.pdf">http://www.transmeta.com/crusoe_docs/Crusoe_CPUID_5-7-02.pdf</a>&gt;: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  Processor Recognition, 2002/05/07</dd></dl>
 <p> Information on generic hypervisor CPUID levels is available from this proposal: &lt;<a rel="nofollow" href="http://lwn.net/Articles/301888/">http://lwn.net/Articles/301888/</a>&gt;. </p>
 <p> Information on KVM hypervisor CPUID levels is available from the Linux kernel under Documentation/kvm/cpuid.txt. </p>
 <p> Information on Microsoft hypervisor CPUID levels is available from the following document from Microsoft: &lt;<a rel="nofollow" href="http://msdn.microsoft.com/en-us/library/windows/hardware/ff542428%28v=vs.85%29.aspx">http://msdn.microsoft.com/en-us/library/windows/hardware/ff542428%28v=vs.85%29.aspx</a>&gt;. </p>
 <p> Also, information is available from the following web sites: </p>
 <dl>
-<dt>
-</dt><dd> &lt;<a rel="nofollow" href="http://www.sandpile.org/ia32/cpuid.htm">http://www.sandpile.org/ia32/cpuid.htm</a>&gt;<br/>
+<dd> &lt;<a rel="nofollow" href="http://www.sandpile.org/ia32/cpuid.htm">http://www.sandpile.org/ia32/cpuid.htm</a>&gt;<br/>
  &lt;<a rel="nofollow" href="http://en.wikipedia.org/wiki/List_of_Intel_microprocessors">http://en.wikipedia.org/wiki/List_of_Intel_microprocessors</a>&gt;<br/>
  &lt;<a rel="nofollow" href="http://en.wikipedia.org/wiki/List_of_AMD_microprocessors">http://en.wikipedia.org/wiki/List_of_AMD_microprocessors</a>&gt;<br/>
  &lt;<a rel="nofollow" href="http://en.wikipedia.org/wiki/Category:X86_microprocessors">http://en.wikipedia.org/wiki/Category:X86_microprocessors</a>&gt;</dd></dl>

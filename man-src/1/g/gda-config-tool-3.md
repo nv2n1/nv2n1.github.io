@@ -16,37 +16,35 @@ description: "gda-config-tool-3.0 – Tool for managing libgda configuration fil
 <h2>OPTIONS</h2>
 <p> The following options are supported:</p>
 <dl>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Displays command line options.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Display brief usage message.</dd>
-<dt><code>&#8211;l</code>, <code>&#8211;list-providers</code></dt>
+<dt><code>--l</code>, <code>--list-providers</code></dt>
 <dd> Lists installed providers.</dd>
-<dt><code>&#8211;L</code>, <code>&#8211;list-datasources</code></dt>
+<dt><code>--L</code>, <code>--list-datasources</code></dt>
 <dd> Lists configured data sources.</dd>
-<dt><code>&#8211;n</code>, <code>&#8211;name=NAME</code></dt>
+<dt><code>--n</code>, <code>--name=NAME</code></dt>
 <dd> User-assigned name for the provider and connection settings.</dd>
-<dt><code>&#8211;u</code>, <code>&#8211;user=NAME</code></dt>
+<dt><code>--u</code>, <code>--user=NAME</code></dt>
 <dd> User name to pass to the provider when connecting.</dd>
-<dt><code>&#8211;p</code>, <code>&#8211;password=NAME</code></dt>
+<dt><code>--p</code>, <code>--password=NAME</code></dt>
 <dd> Password for the given user to pass to the DB backend.</dd>
-<dt><code>&#8211;P</code>, <code>&#8211;provider=NAME</code></dt>
+<dt><code>--P</code>, <code>--provider=NAME</code></dt>
 <dd> Provider name.</dd>
-<dt><code>&#8211;d</code>, <code>&#8211;DSN=&quot;NAME=VALUE;&#8230;&quot;</code></dt>
+<dt><code>--d</code>, <code>--DSN=&quot;NAME=VALUE;&#8230;&quot;</code></dt>
 <dd> Semi-colon separated list of parameter=value option to pass to the provider.</dd></dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>
 <dt>NONE</dt>
-<dd></dd></dl>
+</dl>
 <h2>FILES</h2>
 <p> $(sysconfdir)/libgda/config</p>
 <dl>
-<dt>
-</dt><dd> Global configurations settings read for every user.</dd></dl>
+<dd> Global configurations settings read for every user.</dd></dl>
 <p> ${HOME}/.libgda/config</p>
 <dl>
-<dt>
-</dt><dd> User settings. Override global settings.</dd></dl>
+<dd> User settings. Override global settings.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code>mergeant(1),</code> <code>gda-config-3.0(5)</code> </p>
 <h2 class="name">NAME</h2>
@@ -58,36 +56,34 @@ description: "gda-config-tool-3.0 – Tool for managing libgda configuration fil
 <h2>OPTIONS</h2>
 <p> The following options are supported:</p>
 <dl>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Displays command line options.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Display brief usage message.</dd>
-<dt><code>&#8211;l</code>, <code>&#8211;list-providers</code></dt>
+<dt><code>--l</code>, <code>--list-providers</code></dt>
 <dd> Lists installed providers.</dd>
-<dt><code>&#8211;L</code>, <code>&#8211;list-datasources</code></dt>
+<dt><code>--L</code>, <code>--list-datasources</code></dt>
 <dd> Lists configured data sources.</dd>
-<dt><code>&#8211;n</code>, <code>&#8211;name=NAME</code></dt>
+<dt><code>--n</code>, <code>--name=NAME</code></dt>
 <dd> User-assigned name for the provider and connection settings.</dd>
-<dt><code>&#8211;u</code>, <code>&#8211;user=NAME</code></dt>
+<dt><code>--u</code>, <code>--user=NAME</code></dt>
 <dd> User name to pass to the provider when connecting.</dd>
-<dt><code>&#8211;p</code>, <code>&#8211;password=NAME</code></dt>
+<dt><code>--p</code>, <code>--password=NAME</code></dt>
 <dd> Password for the given user to pass to the DB backend.</dd>
-<dt><code>&#8211;P</code>, <code>&#8211;provider=NAME</code></dt>
+<dt><code>--P</code>, <code>--provider=NAME</code></dt>
 <dd> Provider name.</dd>
-<dt><code>&#8211;d</code>, <code>&#8211;DSN=&quot;NAME=VALUE;&#8230;&quot;</code></dt>
+<dt><code>--d</code>, <code>--DSN=&quot;NAME=VALUE;&#8230;&quot;</code></dt>
 <dd> Semi-colon separated list of parameter=value option to pass to the provider.</dd></dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>
 <dt>NONE</dt>
-<dd></dd></dl>
+</dl>
 <h2>FILES</h2>
 <p> $(sysconfdir)/libgda/config</p>
 <dl>
-<dt>
-</dt><dd> Global configurations settings read for every user.</dd></dl>
+<dd> Global configurations settings read for every user.</dd></dl>
 <p> ${HOME}/.libgda/config</p>
 <dl>
-<dt>
-</dt><dd> User settings. Override global settings.</dd></dl>
+<dd> User settings. Override global settings.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code>mergeant(1),</code> <code>gda-config-3.0(5)</code> </p>

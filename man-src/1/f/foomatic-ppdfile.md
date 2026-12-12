@@ -29,7 +29,7 @@ description: "foomatic-ppdfile – Generate a PPD file for a given printer/drive
 <dd> Return all printer entries in the database. </dd>
 <dt><code>-P</code><i>pattern</i></dt>
 <dd> Return all printer entries in the database which match the regular expression. </dd>
-<dt></dt></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <dd> <i><a href="/docs/linux/man/1-foomatic-rip/">foomatic-rip</a></i>(1) </dd>
 <h2>EXIT STATUS</h2>

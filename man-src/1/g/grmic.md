@@ -14,12 +14,11 @@ description: "grmic – Generate stubs for Remote Method Invocation"
 <h2>DESCRIPTION</h2>
 <p> <code>grmic</code> is a utility included with <tt>&quot;libgcj&quot;</tt> which generates stubs for remote objects. </p>
 <p> Note that this program isn&#8217;t yet fully compatible with the JDK <code>grmic</code>. Some options, such as <code>-classpath</code>, are recognized but currently ignored. We have left these options undocumented for now. </p>
-<p> Long options can also be given with a GNU-style leading <code>&#8212;</code>. For instance, <code>&#8211;help</code> is accepted.</p>
+<p> Long options can also be given with a GNU-style leading <code>&#8212;</code>. For instance, <code>--help</code> is accepted.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-keep</code></dt>
-<dd>
-</dd><dt><code>-keepgenerated</code></dt>
+<dt><code>-keepgenerated</code></dt>
 <dd> By default, <code>grmic</code> deletes intermediate files. Either of these options causes it not to delete such files.</dd>
 <dt><code>-v1.1</code></dt>
 <dd> Cause <code>grmic</code> to create stubs and skeletons for the 1.1 protocol version.</dd>

@@ -10,7 +10,7 @@ description: "basenc – Encode/decode data and print to standard output"
 
 <p> basenc - Encode/decode data and print to standard output </p>
 <h2>SYNOPSIS</h2>
-<p> <code>basenc</code> [<i>,OPTION/</i>]... [<i>,FILE/</i>]  </p>
+<p> <code>basenc</code> [<i>OPTION</i>]... [<i>FILE</i>]  </p>
 <h2>DESCRIPTION</h2>
 <p> basenc encode or decode FILE, or standard input, to standard output. </p>
 <p> With no FILE, or when FILE is -, read standard input. </p>
@@ -43,7 +43,7 @@ description: "basenc – Encode/decode data and print to standard output"
 <dt><code>-i</code>, <code>--ignore-garbage</code></dt>
 <dd> <p> when decoding, ignore non-alphabet characters </p>
  </dd>
-<dt><code>-w</code>, <code>--wrap</code>=<i>,COLS/</i></dt>
+<dt><code>-w</code>, <code>--wrap</code>=<i>COLS</i></dt>
 <dd> <p> wrap encoded lines after COLS character (default 76). Use 0 to disable line wrapping </p>
  </dd>
 <dt><code>--z85</code></dt>

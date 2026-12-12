@@ -13,8 +13,7 @@ description: "usb_find_alt_setting – Given a configuration, find the alternate
 <h2>Arguments</h2>
 <p><i>config</i></p>
 <dl>
-<dd>
-</dd><dd>the configuration to search (not necessarily the current config).</dd></dl>
+<dd>the configuration to search (not necessarily the current config).</dd></dl>
 <p> <i>iface_num</i></p>
 <dl>
 <dd>interface number to search in</dd></dl>

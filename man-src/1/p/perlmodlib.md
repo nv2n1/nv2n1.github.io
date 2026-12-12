@@ -5,6 +5,7 @@ name: "perlmodlib"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlmodlib/"
+description: "perlmodlib - constructing new Perl modules and finding existing ones"
 ---
 
 perlmodlib - constructing new Perl modules and finding existing ones 
@@ -1272,14 +1273,14 @@ perlmodlib - constructing new Perl modules and finding existing ones
  The list of the registered CPAN sites follows. Please note that the sorting order is alphabetical on fields: 
 
  Continent 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;| 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;|--&gt;Country 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;| 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;|--&gt;[state/province] 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;| 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;|--&gt;ftp 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;| 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;|--&gt;[http] 
+&nbsp;&nbsp;&nbsp;| 
+&nbsp;&nbsp;&nbsp;|--&gt;Country 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|--&gt;[state/province] 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|--&gt;ftp 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|--&gt;[http] 
 
  and thus the North American servers happen to be listed between the European and the South American sites. 
 
@@ -1734,8 +1735,7 @@ perlmodlib - constructing new Perl modules and finding existing ones
   <a HREF="ftp://ftp.msg.com.mx/pub/CPAN/">ftp://ftp.msg.com.mx/pub/CPAN/</a>
 </pre>
 </dd><dt>United States
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt>Alabama
 </dt><dd> <pre>
@@ -2133,8 +2133,7 @@ sub new
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  If the README file seems to be getting too large you may wish to split out some of the sections into separate files: INSTALL, Copying, ToDo etc.
 </dd><dl>
 <dt>&bull;
@@ -2201,8 +2200,7 @@ sub new
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Being a mechanical process pl2pm is not bullet proof. The converted code will need careful checking, especially any package statements. Don't delete the original .pl file till the new .pm one works!</dd></dl>
 </dl>
 
@@ -2236,8 +2234,5 @@ or
 
 
 <dt><a HREF="#lbAO">Modules: Creation, Use, and Abuse</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAS">NOTE</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAS">NOTE</a>
+</dt></dl>

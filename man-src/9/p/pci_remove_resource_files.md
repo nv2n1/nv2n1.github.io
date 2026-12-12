@@ -4,6 +4,7 @@ name: "pci_remove_resource_files"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_remove_resource_files/"
+description: "pci_remove_resource_files - cleanup resource files"
 ---
 
 pci_remove_resource_files - cleanup resource files
@@ -15,7 +16,7 @@ pci_remove_resource_files - cleanup resource files
 <h2>Arguments</h2>
 
 <i>pdev</i>
-<dl><dd></dd><dd>dev to cleanup</dd></dl>
+<dl><dd>dev to cleanup</dd></dl>
 
 <h2>Description</h2>
 

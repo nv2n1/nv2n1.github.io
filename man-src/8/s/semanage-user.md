@@ -7,9 +7,9 @@ url: "/docs/linux/man/8-semanage-user/"
 description: "semanage-user – SELinux Policy Management SELinux User mapping tool"
 ---
 
-<p><code>semanage-user &#8211; SELinux Policy Management SELinux User mapping tool</code></p>
+<p><code>semanage-user -- SELinux Policy Management SELinux User mapping tool</code></p>
 <h2>Synopsis</h2>
-<p><code>semanage user [-h] [-n] [-N] [-S STORE] [ &#8211;add ( -L LEVEL -R ROLES -r RANGE -s SEUSER selinux_name) | &#8211;delete selinux_name | &#8211;deleteall | &#8211;extract | &#8211;list [-C] | &#8211;modify ( -L LEVEL -R ROLES -r RANGE -s SEUSER selinux_name ) ]</code> </p>
+<p><code>semanage user [-h] [-n] [-N] [-S STORE] [ --add ( -L LEVEL -R ROLES -r RANGE -s SEUSER selinux_name) | --delete selinux_name | --deleteall | --extract | --list [-C] | --modify ( -L LEVEL -R ROLES -r RANGE -s SEUSER selinux_name ) ]</code> </p>
 <h2>Description</h2>
 <p>semanage is used to configure certain elements of SELinux policy without requiring modification to or recompilation from policy sources. semanage user controls the mapping between an SELinux User and the roles and MLS/MCS levels. </p>
 <h2>Options</h2>

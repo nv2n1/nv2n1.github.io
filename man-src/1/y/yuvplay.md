@@ -16,7 +16,7 @@ description: "yuvplay – Display YUV4MPEG2 streams (using SDL)"
 <h2>OPTIONS</h2>
 <p> <code>yuvplay</code> accepts the following options:</p>
 <dl>
-<dt><code>-s</code><i>&nbsp;<wbr>WxH</i></dt>
+<dt><code>-s</code><i>&nbsp;WxH</i></dt>
 <dd> The size of the SDL window. By default, it uses the size of the input video stream scaled to yield 1:1 pixels (using the sample aspect ratio encoded in the stream header). However, you can specify any size you want. WxH is the width x height of the scaled window. </dd>
 <dt><code>-t</code><i>title</i></dt>
 <dd> Set the window title. </dd>
@@ -24,13 +24,13 @@ description: "yuvplay – Display YUV4MPEG2 streams (using SDL)"
 <dd> Override the framerate specified in the input stream header. </dd>
 <dt><code>-c</code></dt>
 <dd> By default, yuvplay will try to play at the framerate of the input movie. With this option, yuvplay will just play all the frames as fast as it can. </dd>
-<dt><code>-v</code><i>&nbsp;<wbr>[0,</i><code>1,</code><i>2]</i></dt>
+<dt><code>-v</code><i>&nbsp;[0,</i><code>1,</code><i>2]</i></dt>
 <dd> Set the verbosity of user feedback. Default is &quot;1&quot;: errors, warnings, and info messages. </dd>
 </dl>
 <h2>AUTHOR</h2>
 <p> This man page was originally written by Ronald Bultje (and since edited by Matt Marjanovic).<br/>
  If you have questions, remarks, problems or you just want to contact the developers, the main mailing list for the MJPEG-tools is:<br/>
-&nbsp;<wbr>&nbsp;<wbr><i>mjpeg-users [at] lists.sourceforge.net</i> </p>
+&nbsp;&nbsp;<i>mjpeg-users [at] lists.sourceforge.net</i> </p>
 <dl>
 <dt>For more info, see our website at</dt>
 <dd> <i><a rel="nofollow" href="http://mjpeg.sourceforge.net/">http://mjpeg.sourceforge.net/</a></i> </dd>

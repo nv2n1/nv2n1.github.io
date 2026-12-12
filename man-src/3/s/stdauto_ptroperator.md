@@ -4,6 +4,7 @@ name: "stdauto_ptroperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdauto_ptroperator/"
+description: "std::auto_ptr<T>::operator= - std::auto_ptr<T>::operator="
 ---
 
 std::auto_ptr&lt;T&gt;::operator= - std::auto_ptr&lt;T&gt;::operator=

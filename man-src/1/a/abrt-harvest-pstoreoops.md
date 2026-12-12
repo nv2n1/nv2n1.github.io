@@ -5,6 +5,7 @@ name: "abrt-harvest-pstoreoops"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-harvest-pstoreoops/"
+description: "abrt-harvest-pstoreoops - Reconstruct oops from /sys/fs/pstore/* files, create ABRT problems and remove the files"
 ---
 
 abrt-harvest-pstoreoops - Reconstruct oops from /sys/fs/pstore/* files, create ABRT problems and remove the files 
@@ -32,5 +33,4 @@ abrt-harvest-pstoreoops - Reconstruct oops from /sys/fs/pstore/* files, create A
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

@@ -4,6 +4,7 @@ name: "stdback_insert_iteratorback_insert_iterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdback_insert_iteratorback_insert_iterator/"
+description: "std::back_insert_iterator<Container>::back_insert_iterator - std::back_insert_iterator<Container>::back_insert_iterator"
 ---
 
 std::back_insert_iterator&lt;Container&gt;::back_insert_iterator - std::back_insert_iterator&lt;Container&gt;::back_insert_iterator

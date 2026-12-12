@@ -14,53 +14,52 @@ description: "pygettext – Python equivalent of"
 <h2>Description</h2>
 <p>pygettext is deprecated. The current version of xgettext supports many languages, including Python. </p>
 <p> pygettext uses Python&#8217;s standard tokenize module to scan Python source code, generating .pot files identical to what GNU xgettext generates for C and C++ code. From there, the standard GNU tools can be used. </p>
-<p> pygettext searches only for _() by default, even though GNU xgettext recognizes the following keywords: gettext, dgettext, dcgettext, and gettext_noop. See the <code>-k</code>/<code>&#8211;keyword</code> flag below for how to augment this. </p>
+<p> pygettext searches only for _() by default, even though GNU xgettext recognizes the following keywords: gettext, dgettext, dcgettext, and gettext_noop. See the <code>-k</code>/<code>--keyword</code> flag below for how to augment this. </p>
 <h2>Options</h2>
 <dl COMPACT>
-<dt><code>-a</code>, <code>&#8211;extract-all</code></dt>
+<dt><code>-a</code>, <code>--extract-all</code></dt>
 <dd>Extract all strings.</dd>
-<dt><code>-d</code>, <code>&#8211;default-domain</code>=<i>NAME</i></dt>
+<dt><code>-d</code>, <code>--default-domain</code>=<i>NAME</i></dt>
 <dd>Rename the default output file from messages.pot to name.pot.</dd>
-<dt><code>-E</code>, <code>&#8211;escape</code></dt>
+<dt><code>-E</code>, <code>--escape</code></dt>
 <dd>Replace non-ASCII characters with octal escape sequences.</dd>
-<dt><code>-D</code>, <code>&#8211;docstrings</code></dt>
+<dt><code>-D</code>, <code>--docstrings</code></dt>
 <dd>Extract module, class, method, and function docstrings. These do not need to be wrapped in _() markers, and in fact cannot be for Python to consider them docstrings. (See also the <code>-X</code> option).</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Print this help message and exit.</dd>
-<dt><code>-k</code>, <code>&#8211;keyword</code>=<i>WORD</i></dt>
+<dt><code>-k</code>, <code>--keyword</code>=<i>WORD</i></dt>
 <dd>Keywords to look for in addition to the default set, which are: _</dd>
 <dd>You can have multiple <code>-k</code> flags on the command line.</dd>
-<dt><code>-K</code>, <code>&#8211;no-default-keywords</code></dt>
-<dd>Disable the default set of keywords (see above). Any keywords explicitly added with the <code>-k</code>/<code>&#8211;keyword</code> option are still recognized.</dd>
-<dt><code>&#8211;no-location</code></dt>
+<dt><code>-K</code>, <code>--no-default-keywords</code></dt>
+<dd>Disable the default set of keywords (see above). Any keywords explicitly added with the <code>-k</code>/<code>--keyword</code> option are still recognized.</dd>
+<dt><code>--no-location</code></dt>
 <dd>Do not write filename/lineno location comments.</dd>
-<dt><code>-n</code>, <code>&#8211;add-location</code></dt>
-<dd>Write filename/lineno location comments indicating where each extracted string is found in the source. These lines appear before each msgid. The style of comments is controlled by the <code>-S</code>/<code>&#8211;style</code> option. This is the default.</dd>
-<dt><code>-o</code>, <code>&#8211;output</code>=<i>FILENAME</i></dt>
+<dt><code>-n</code>, <code>--add-location</code></dt>
+<dd>Write filename/lineno location comments indicating where each extracted string is found in the source. These lines appear before each msgid. The style of comments is controlled by the <code>-S</code>/<code>--style</code> option. This is the default.</dd>
+<dt><code>-o</code>, <code>--output</code>=<i>FILENAME</i></dt>
 <dd>Rename the default output file from messages.pot to FILENAME. If FILENAME is `-&#8216; then the output is sent to standard out.</dd>
-<dt><code>-p</code>, <code>&#8211;output-dir</code>=<i>DIR</i></dt>
+<dt><code>-p</code>, <code>--output-dir</code>=<i>DIR</i></dt>
 <dd>Output files will be placed in directory DIR.</dd>
-<dt><code>-S</code>, <code>&#8211;style</code>=<i>STYLENAME</i></dt>
+<dt><code>-S</code>, <code>--style</code>=<i>STYLENAME</i></dt>
 <dd>Specify which style to use for location comments. Two styles are supported:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
-<dd>Solaris<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt># File: filename, line: line-number</dd>
+<dd>Solaris<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt># File: filename, line: line-number</dd>
 <dt>&bull;</dt>
-<dd>GNU<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>#: filename:line
+<dd>GNU<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>#: filename:line
 </dd></dl>
 </dl>
 <dd>The style name is case insensitive. GNU style is the default.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Print the names of the files being processed.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Print the version of pygettext and exit.</dd>
-<dt><code>-w</code>, <code>&#8211;width</code>=<i>COLUMNS</i></dt>
+<dt><code>-w</code>, <code>--width</code>=<i>COLUMNS</i></dt>
 <dd>Set width of output to columns.</dd>
-<dt><code>-x</code>, <code>&#8211;exclude-file</code>=<i>FILENAME</i></dt>
+<dt><code>-x</code>, <code>--exclude-file</code>=<i>FILENAME</i></dt>
 <dd>Specify a file that contains a list of strings that are not be extracted from the input files. Each string to be excluded must appear on a line by itself in the file.</dd>
-<dt><code>-X</code>, <code>&#8211;no-docstrings</code>=<i>FILENAME</i></dt>
+<dt><code>-X</code>, <code>--no-docstrings</code>=<i>FILENAME</i></dt>
 <dd>Specify a file that contains a list of files (one per line) that should not have their docstrings extracted. This is only useful in conjunction with the <code>-D</code> option above.</dd></dl>
 <p> If `INPUTFILE&#8217; is -, standard input is read.</p>
 <h2>Bugs</h2>

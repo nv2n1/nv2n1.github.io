@@ -4,6 +4,7 @@ name: "truncate_pagecache_range"
 section: "9"
 letter: "t"
 url: "/docs/linux/man/9-truncate_pagecache_range/"
+description: "truncate_pagecache_range - unmap and remove pagecache that is hole-punched"
 ---
 
 truncate_pagecache_range - unmap and remove pagecache that is hole-punched
@@ -15,7 +16,7 @@ truncate_pagecache_range - unmap and remove pagecache that is hole-punched
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>inode</dd></dl>
+<dl><dd>inode</dd></dl>
  
 
  <i>lstart</i>

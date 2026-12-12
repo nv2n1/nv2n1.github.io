@@ -16,16 +16,14 @@ description: "git-delta – Lists changed files"
 <h2>EXAMPLES</h2>
 <p> Lists all modified and renamed files vs. <code>master</code>:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git delta master MR
 </pre>
 </dd></dl>
 <p> Lists all deleted files vs. <code>example</code>:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git delta example D
 </pre>

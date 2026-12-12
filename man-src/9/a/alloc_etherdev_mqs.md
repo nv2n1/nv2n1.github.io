@@ -4,6 +4,7 @@ name: "alloc_etherdev_mqs"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-alloc_etherdev_mqs/"
+description: "alloc_etherdev_mqs - Allocates and sets up an Ethernet device"
 ---
 
 alloc_etherdev_mqs - Allocates and sets up an Ethernet device
@@ -15,7 +16,7 @@ alloc_etherdev_mqs - Allocates and sets up an Ethernet device
 <h2>Arguments</h2>
 
 <i>sizeof_priv</i>
-<dl><dd></dd><dd>Size of additional driver-private structure to be allocated for this Ethernet device</dd></dl>
+<dl><dd>Size of additional driver-private structure to be allocated for this Ethernet device</dd></dl>
  
 
  <i>txqs</i>

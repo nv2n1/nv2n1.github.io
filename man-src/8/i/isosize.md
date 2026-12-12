@@ -13,10 +13,10 @@ description: "isosize – output the length of an iso9660 filesystem"
 <h2>Description</h2>
 <p>This command outputs the length of an iso9660 filesystem that is contained in the specified file. This file may be a normal file or a block device (e.g. <i>/dev/hdd</i> or <i>/dev/sr0</i>). In the absence of any options (and errors), it will output the size of the iso9660 filesystem in bytes. This can now be a large number (&gt;&gt; 4 GB).</p>
 <h2>Options</h2>
-<p><code>-x</code>, <code>&#8211;sectors</code></p>
+<p><code>-x</code>, <code>--sectors</code></p>
 <dl>
 <dd>Show the block count and block size in human-readable form. The output uses the term &quot;sectors&quot; for &quot;blocks&quot;.</dd></dl>
-<p> <code>-d</code>, <code>&#8211;divisor</code> <i>number</i></p>
+<p> <code>-d</code>, <code>--divisor</code> <i>number</i></p>
 <dl>
 <dd>Only has an effect when <code>-x</code> is not given. The value shown (if no errors) is the iso9660 file size in bytes divided by <i>number</i>. So if <i>number</i> is the block size then the shown value will be the block count. </dd>
 <p> The size of the file (or block device) holding an iso9660 filesystem can be marginally larger than the actual size of the iso9660 filesystem. One reason for this is that cd writers are allowed to add &quot;run out&quot; sectors at the end of an iso9660 image.</dl>

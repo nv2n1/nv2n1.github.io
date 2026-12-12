@@ -24,8 +24,7 @@ description: "XmDropSiteConfigureStackingOrder — A Drag and Drop function that
 <dt><i>stack_mode</i></dt>
 <dd>Specifies the new stack position for the specified widget. The values are <code>XmABOVE</code> and <code>XmBELOW</code>. If a sibling is specified, then <i>widget</i> is restacked as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmABOVE</code></dt>
 <dd>The widget is placed just above the sibling.</dd>
 <dt><code>XmBELOW</code></dt>
@@ -33,8 +32,7 @@ description: "XmDropSiteConfigureStackingOrder — A Drag and Drop function that
 </dl>
 <dd>If the <i>sibling</i> parameter is not specified, then <i>widget</i> is restacked as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmABOVE</code></dt>
 <dd>The widget is placed at the top of the stack.</dd>
 <dt><code>XmBELOW</code></dt>

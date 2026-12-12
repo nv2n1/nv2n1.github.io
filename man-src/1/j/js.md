@@ -18,112 +18,112 @@ description: "node – server-side JavaScript runtime"
 <p> Execute <code>node</code> without arguments to start a REPL.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Alias for stdin, analogous to the use of &#8211; in other command-line utilities. The executed script is read from stdin, and remaining arguments are passed to the script.</dd>
-<dt><code>&#8211; </code></dt>
+<dt><code>-- </code></dt>
 <dd> Indicate the end of command-line options. Pass the rest of the arguments to the script. </dd>
 <p> If no script filename or eval/print script is supplied prior to this, then the next argument will be used as a script filename.</p>
-<dt><code>&#8211;abort-on-uncaught-exception</code></dt>
+<dt><code>--abort-on-uncaught-exception</code></dt>
 <dd> Aborting instead of exiting causes a core file to be generated for analysis.</dd>
-<dt><code>&#8211;completion-bash</code></dt>
+<dt><code>--completion-bash</code></dt>
 <dd> Print source-able bash completion script for Node.js.</dd>
-<dt><code>&#8211;enable-fips</code></dt>
-<dd> Enable FIPS-compliant crypto at startup. Requires Node.js to be built with <code>./configure &#8211;openssl-fips</code></dd>
-<dt><code>&#8211;experimental-modules</code></dt>
+<dt><code>--enable-fips</code></dt>
+<dd> Enable FIPS-compliant crypto at startup. Requires Node.js to be built with <code>./configure --openssl-fips</code></dd>
+<dt><code>--experimental-modules</code></dt>
 <dd> Enable experimental ES module support and caching modules.</dd>
-<dt><code>&#8211;experimental-repl-await</code></dt>
+<dt><code>--experimental-repl-await</code></dt>
 <dd> Enable experimental top-level <code>await</code> keyword support in REPL.</dd>
-<dt><code>&#8211;experimental-vm-modules</code></dt>
+<dt><code>--experimental-vm-modules</code></dt>
 <dd> Enable experimental ES module support in VM module.</dd>
-<dt><code>&#8211;experimental-worker</code></dt>
+<dt><code>--experimental-worker</code></dt>
 <dd> Enable experimental worker threads using worker_threads module.</dd>
-<dt><code>&#8211;force-fips</code></dt>
+<dt><code>--force-fips</code></dt>
 <dd> Force FIPS-compliant crypto on startup (Cannot be disabled from script code). Same requirements as &#8211;<code>-enable-fips</code></dd>
-<dt><code>&#8211;http-parser = </code><i>library</i></dt>
+<dt><code>--http-parser = </code><i>library</i></dt>
 <dd> Chooses an HTTP parser library. Available values are <code>llhttp</code> or <code>legacy</code></dd>
-<dt><code>&#8211;icu-data-dir = </code><i>file</i></dt>
+<dt><code>--icu-data-dir = </code><i>file</i></dt>
 <dd> Specify ICU data load path. Overrides <code>NODE_ICU_DATA</code></dd>
-<dt><code>&#8211;inspect-brk = </code><i>[host:]port</i></dt>
+<dt><code>--inspect-brk = </code><i>[host:]port</i></dt>
 <dd> Activate inspector on <i>host:port</i> and break at start of user script.</dd>
-<dt><code>&#8211;inspect-port = </code><i>[host:]port</i></dt>
+<dt><code>--inspect-port = </code><i>[host:]port</i></dt>
 <dd> Set the <i>host:port</i> to be used when the inspector is activated.</dd>
-<dt><code>&#8211;inspect = </code><i>[host:]port</i></dt>
+<dt><code>--inspect = </code><i>[host:]port</i></dt>
 <dd> Activate inspector on <i>host:port</i> Default is <code>127.0.0.1:9229</code> </dd>
 <p> V8 Inspector integration allows attaching Chrome DevTools and IDEs to Node.js instances for debugging and profiling. It uses the Chrome DevTools Protocol.</p>
-<dt><code>&#8211;loader = </code><i>file</i></dt>
+<dt><code>--loader = </code><i>file</i></dt>
 <dd> Specify the <i>file</i> as a custom loader, to load &#8211;<code>-experimental-modules</code></dd>
-<dt><code>&#8211;insecure-http-parser</code></dt>
+<dt><code>--insecure-http-parser</code></dt>
 <dd> Use an insecure HTTP parser that accepts invalid HTTP headers. This may allow interoperability with non-conformant HTTP implementations. It may also allow request smuggling and other HTTP attacks that rely on invalid headers being accepted. Avoid using this option.</dd>
-<dt><code>&#8211;max-http-header-size = </code><i>size</i></dt>
+<dt><code>--max-http-header-size = </code><i>size</i></dt>
 <dd> Specify the maximum size of HTTP headers in bytes. Defaults to 8KB.</dd>
-<dt><code>&#8211;napi-modules</code></dt>
+<dt><code>--napi-modules</code></dt>
 <dd> This option is a no-op. It is kept for compatibility.</dd>
-<dt><code>&#8211;no-deprecation</code></dt>
+<dt><code>--no-deprecation</code></dt>
 <dd> Silence deprecation warnings.</dd>
-<dt><code>&#8211;no-force-async-hooks-checks</code></dt>
+<dt><code>--no-force-async-hooks-checks</code></dt>
 <dd> Disable runtime checks for `async_hooks`. These will still be enabled dynamically when `async_hooks` is enabled.</dd>
-<dt><code>&#8211;no-warnings</code></dt>
+<dt><code>--no-warnings</code></dt>
 <dd> Silence all process warnings (including deprecations).</dd>
-<dt><code>&#8211;openssl-config = </code><i>file</i></dt>
-<dd> Load an OpenSSL configuration file on startup. Among other uses, this can be used to enable FIPS-compliant crypto if Node.js is built with <code>./configure &#8211;openssl-fips</code></dd>
-<dt><code>&#8211;pending-deprecation</code></dt>
+<dt><code>--openssl-config = </code><i>file</i></dt>
+<dd> Load an OpenSSL configuration file on startup. Among other uses, this can be used to enable FIPS-compliant crypto if Node.js is built with <code>./configure --openssl-fips</code></dd>
+<dt><code>--pending-deprecation</code></dt>
 <dd> Emit pending deprecation warnings.</dd>
-<dt><code>&#8211;preserve-symlinks</code></dt>
+<dt><code>--preserve-symlinks</code></dt>
 <dd> Instructs the module loader to preserve symbolic links when resolving and caching modules other than the main module.</dd>
-<dt><code>&#8211;preserve-symlinks-main</code></dt>
+<dt><code>--preserve-symlinks-main</code></dt>
 <dd> Instructs the module loader to preserve symbolic links when resolving and caching the main module.</dd>
-<dt><code>&#8211;prof</code></dt>
+<dt><code>--prof</code></dt>
 <dd> Generate V8 profiler output.</dd>
-<dt><code>&#8211;prof-process</code></dt>
+<dt><code>--prof-process</code></dt>
 <dd> Process V8 profiler output generated using the V8 option &#8211;<code>-prof</code></dd>
-<dt><code>&#8211;redirect-warnings = </code><i>file</i></dt>
+<dt><code>--redirect-warnings = </code><i>file</i></dt>
 <dd> Write process warnings to the given <i>file</i> instead of printing to stderr.</dd>
-<dt><code>&#8211;throw-deprecation</code></dt>
+<dt><code>--throw-deprecation</code></dt>
 <dd> Throw errors for deprecations.</dd>
-<dt><code>&#8211;title = </code><i>title</i></dt>
+<dt><code>--title = </code><i>title</i></dt>
 <dd> Specify process.title on startup.</dd>
-<dt><code>&#8211;tls-cipher-list = </code><i>list</i></dt>
+<dt><code>--tls-cipher-list = </code><i>list</i></dt>
 <dd> Specify an alternative default TLS cipher list. Requires Node.js to be built with crypto support. (Default)</dd>
-<dt><code>&#8211;trace-deprecation</code></dt>
+<dt><code>--trace-deprecation</code></dt>
 <dd> Print stack traces for deprecations.</dd>
-<dt><code>&#8211;trace-event-categories </code><i>categories</i></dt>
+<dt><code>--trace-event-categories </code><i>categories</i></dt>
 <dd> A comma-separated list of categories that should be traced when trace event tracing is enabled using &#8211;<code>-trace-events-enabled</code></dd>
-<dt><code>&#8211;trace-event-file-pattern </code><i>pattern</i></dt>
+<dt><code>--trace-event-file-pattern </code><i>pattern</i></dt>
 <dd> Template string specifying the filepath for the trace event data, it supports <code>${rotation}</code> and <code>${pid}</code></dd>
-<dt><code>&#8211;trace-events-enabled</code></dt>
+<dt><code>--trace-events-enabled</code></dt>
 <dd> Enable the collection of trace event tracing information.</dd>
-<dt><code>&#8211;trace-sync-io</code></dt>
+<dt><code>--trace-sync-io</code></dt>
 <dd> Print a stack trace whenever synchronous I/O is detected after the first turn of the event loop.</dd>
-<dt><code>&#8211;trace-warnings</code></dt>
+<dt><code>--trace-warnings</code></dt>
 <dd> Print stack traces for process warnings (including deprecations).</dd>
-<dt><code>&#8211;track-heap-objects</code></dt>
+<dt><code>--track-heap-objects</code></dt>
 <dd> Track heap object allocations for heap snapshots.</dd>
 <dt><code>&#8212;unhandled-rejections=mode</code></dt>
 <dd> Define the behavior for unhandled rejections. Can be one of `strict` (raise an error), `warn` (enforce warnings) or `none` (silence warnings).</dd>
-<dt><code>&#8211;use-bundled-ca , &#8211;use-openssl-ca</code></dt>
+<dt><code>--use-bundled-ca , --use-openssl-ca</code></dt>
 <dd> Use bundled Mozilla CA store as supplied by current Node.js version or use OpenSSL&#8217;s default CA store. The default store is selectable at build-time. </dd>
 <p> The bundled CA store, as supplied by Node.js, is a snapshot of Mozilla CA store that is fixed at release time. It is identical on all supported platforms. </p>
 <p> Using OpenSSL store allows for external modifications of the store. For most Linux and BSD distributions, this store is maintained by the distribution maintainers and system administrators. OpenSSL CA store location is dependent on configuration of the OpenSSL library but this can be altered at runtime using environment variables. </p>
 <p> See <code>SSL_CERT_DIR</code> and <code>SSL_CERT_FILE</code></p>
-<dt><code>&#8211;v8-options</code></dt>
+<dt><code>--v8-options</code></dt>
 <dd> Print V8 command-line options.</dd>
-<dt><code>&#8211;v8-pool-size = </code><i>num</i></dt>
+<dt><code>--v8-pool-size = </code><i>num</i></dt>
 <dd> Set V8&#8217;s thread pool size which will be used to allocate background jobs. If set to 0 then V8 will choose an appropriate size of the thread pool based on the number of online processors. If the value provided is larger than V8&#8217;s maximum, then the largest value will be chosen.</dd>
-<dt><code>&#8211;zero-fill-buffers</code></dt>
+<dt><code>--zero-fill-buffers</code></dt>
 <dd> Automatically zero-fills all newly allocated Buffer and SlowBuffer instances.</dd>
-<dt><code>-c , &#8211;check</code></dt>
+<dt><code>-c , --check</code></dt>
 <dd> Check the script&#8217;s syntax without executing it. Exits with an error code if script is invalid.</dd>
-<dt><code>-e , &#8211;eval </code><i>string</i></dt>
+<dt><code>-e , --eval </code><i>string</i></dt>
 <dd> Evaluate <i>string</i> as JavaScript.</dd>
-<dt><code>-h , &#8211;help</code></dt>
+<dt><code>-h , --help</code></dt>
 <dd> Print command-line options. The output of this option is less detailed than this document.</dd>
-<dt><code>-i , &#8211;interactive</code></dt>
+<dt><code>-i , --interactive</code></dt>
 <dd> Open the REPL even if stdin does not appear to be a terminal.</dd>
-<dt><code>-p , &#8211;print </code><i>string</i></dt>
+<dt><code>-p , --print </code><i>string</i></dt>
 <dd> Identical to &#8211;<code>e</code> but prints the result.</dd>
-<dt><code>-r , &#8211;require </code><i>module</i></dt>
+<dt><code>-r , --require </code><i>module</i></dt>
 <dd> Preload the specified <i>module</i> at startup. Follows `require()`&#8217;s module resolution rules. <i>module</i> may be either a path to a file, or a Node.js module name.</dd>
-<dt><code>-v , &#8211;version</code></dt>
+<dt><code>-v , --version</code></dt>
 <dd> Print node&#8217;s version.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
@@ -158,7 +158,7 @@ description: "node – server-side JavaScript runtime"
 <dt><code>NODE_V8_COVERAGE </code><i>dir</i></dt>
 <dd> When set, Node.js writes JavaScript code coverage information to <i>dir</i></dd>
 <dt><code>OPENSSL_CONF </code><i>file</i></dt>
-<dd> Load an OpenSSL configuration file on startup. Among other uses, this can be used to enable FIPS-compliant crypto if Node.js is built with <code>./configure &#8211;openssl-fips</code> </dd>
+<dd> Load an OpenSSL configuration file on startup. Among other uses, this can be used to enable FIPS-compliant crypto if Node.js is built with <code>./configure --openssl-fips</code> </dd>
 <p> If the &#8211;<code>-openssl-config</code> command-line option is used, this environment variable is ignored.</p>
 <dt><code>SSL_CERT_DIR </code><i>dir</i></dt>
 <dd> If &#8211;<code>-use-openssl-ca</code> is enabled, this overrides and sets OpenSSL&#8217;s directory containing trusted certificates.</dd>

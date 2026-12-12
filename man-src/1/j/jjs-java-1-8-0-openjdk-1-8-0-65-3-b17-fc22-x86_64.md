@@ -80,16 +80,14 @@ description: "jjs – Invokes the Nashorn engine."
 <h2>Examples</h2>
 <p><code>Example 1 </code>Running a Script with Nashorn</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre><code>jjs script.js</code></pre>
 </dd></dl>
 </dl>
 <p> <code>Example 2 </code>Running Nashorn in Interactive Mode</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre><code>&gt;&gt; </code><code>jjs</code>
 <code>jjs&gt; </code><code>println(&quot;Hello, World!&quot;)</code>
@@ -100,8 +98,7 @@ description: "jjs – Invokes the Nashorn engine."
 </dl>
 <p> <code>Example 3 </code>Passing Arguments to Nashorn</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre><code>&gt;&gt; </code><code>jjs -- a b c</code>
 <code>jjs&gt; </code><code>arguments.join(&quot;, &quot;)</code>

@@ -14,8 +14,7 @@ description: "for_each_dtlb_entry – Iterate over free (non-wired) DTLB entries
 <h2>Arguments</h2>
 <p><i>tlb</i></p>
 <dl>
-<dd>
-</dd><dd>TLB entry</dd></dl>
+<dd>TLB entry</dd></dl>
 <h2>Author</h2>
 <p><code>Paul Mundt</code> &lt;lethal [at] linux-sh.org&gt;</p>
 <dl>

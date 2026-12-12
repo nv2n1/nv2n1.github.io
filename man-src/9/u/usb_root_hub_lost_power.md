@@ -4,6 +4,7 @@ name: "usb_root_hub_lost_power"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_root_hub_lost_power/"
+description: "usb_root_hub_lost_power - called by HCD if the root hub lost Vbus power"
 ---
 
 usb_root_hub_lost_power - called by HCD if the root hub lost Vbus power
@@ -15,7 +16,7 @@ usb_root_hub_lost_power - called by HCD if the root hub lost Vbus power
 <h2>Arguments</h2>
 
 <i>rhdev</i>
-<dl><dd></dd><dd>struct usb_device for the root hub</dd></dl>
+<dl><dd>struct usb_device for the root hub</dd></dl>
 
 <h2>Description</h2>
 

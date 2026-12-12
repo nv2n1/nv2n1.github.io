@@ -4,6 +4,7 @@ name: "ncl_nngetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_nngetc/"
+description: "NNGETC - Retrieves the value of an internal parameter of type CHARACTER."
 ---
 
 NNGETC - Retrieves the value of an internal parameter of type CHARACTER.

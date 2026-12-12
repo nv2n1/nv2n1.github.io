@@ -10,7 +10,7 @@ description: "doveadm-user – Perform a user lookup in Dovecot's userdbs"
 
 <p> doveadm-user &#8211; Perform a user lookup in Dovecot&#8217;s userdbs</p>
 <h2>SYNOPSIS</h2>
-<p> <code>doveadm</code> [<code>-Dv</code>] <code>user</code> [<code>-a</code> <i>userdb_socket_path</i>] [<code>-f</code> <i>field</i>] [<code>-u</code>] [<code>-x</code> <i>auth_info</i>] <i>user&nbsp;<wbr></i>&#8230;</p>
+<p> <code>doveadm</code> [<code>-Dv</code>] <code>user</code> [<code>-a</code> <i>userdb_socket_path</i>] [<code>-f</code> <i>field</i>] [<code>-u</code>] [<code>-x</code> <i>auth_info</i>] <i>user&nbsp;</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>user</code> command is used to perform a user lookup &#8211; to show what information Dovecot sees about the <i>user</i>(s), or if it exists at all in the configured <i>userdb</i>(s). </p>
 <p> The <i>auth_info</i> may be useful when the userdb is for example a SQL database and you are using %variables, like <code>%s</code> or <code>%l</code>, in the <i>user_query</i> setting. Or when you have configured the userdb in a way like this: </p>
@@ -29,20 +29,20 @@ userdb {
 <dd> Enables verbosity, including progress counter.</dd></dl>
 <p> Command specific <i>options</i>:</p>
 <dl>
-<dt><code>-a&nbsp;<wbr></code><i>userdb_socket_path</i></dt>
+<dt><code>-a&nbsp;</code><i>userdb_socket_path</i></dt>
 <dd> This option is used to specify an absolute path to an alternative UNIX domain socket. </dd>
 <p> By default <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will use the socket <i>/var/run/dovecot/auth-userdb</i>. The socket may be located in another directory, when the default <i>base_dir</i> setting was overridden in <i>/etc/dovecot/dovecot.conf</i>.</p>
-<dt><code>-f&nbsp;<wbr></code><i>field</i></dt>
+<dt><code>-f&nbsp;</code><i>field</i></dt>
 <dd> When this option and the name of a userdb field is given, <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will show only the value of the specified field.</dd>
 <dt><code>-u</code></dt>
 <dd> When this option is given, <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) will only show values from the <i>userdb</i>. Without -u parameter if any of the <i>uid</i>, <i>gid</i>, <i>home</i> or <i>mail</i> fields are missing, their defaults are taken from configuration file.</dd>
-<dt><code>-x&nbsp;<wbr></code><i>auth_info</i></dt>
+<dt><code>-x&nbsp;</code><i>auth_info</i></dt>
 <dd> <i>auth_info</i> specifies additional conditions for the <code>user</code> command. The <i>auth_info</i> option string has to be given as <i>name</i><code>=</code><i>value</i> pair. For multiple conditions the <code>-x</code> option could be supplied multiple times.<br/>
  Possible names for the <i>auth_info</i> are:</dd>
 <dl>
 <dl>
 <dt><code>service</code></dt>
-<dd> The service for which the userdb lookup should be tested. The value may be the name of a service, commonly used with Dovecot. For example: <code>imap</code>, <code>pop3&nbsp;<wbr></code>or <code>smtp</code>.</dd>
+<dd> The service for which the userdb lookup should be tested. The value may be the name of a service, commonly used with Dovecot. For example: <code>imap</code>, <code>pop3&nbsp;</code>or <code>smtp</code>.</dd>
 <dt><code>lip</code></dt>
 <dd> The local IP address (server) for the test.</dd>
 <dt><code>rip</code></dt>

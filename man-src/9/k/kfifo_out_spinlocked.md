@@ -14,8 +14,7 @@ description: "kfifo_out_spinlocked – get data from the fifo using a spinlock f
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>address of the fifo to be used</dd></dl>
+<dd>address of the fifo to be used</dd></dl>
 <p> <i>buf</i></p>
 <dl>
 <dd>pointer to the storage buffer</dd></dl>

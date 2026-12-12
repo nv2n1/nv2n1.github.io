@@ -4,6 +4,7 @@ name: "abrt-configuration"
 section: "8"
 letter: "a"
 url: "/docs/linux/man/8-abrt-configuration/"
+description: "abrt-configuration - dbus server for reading/writing ABRT configuration"
 ---
 
 abrt-configuration - dbus server for reading/writing ABRT configuration

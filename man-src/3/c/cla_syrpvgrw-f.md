@@ -24,7 +24,7 @@ description: "cla_syrpvgrw.f –"
  (equilibrated) matrix A could be poor. This also means that the
  solution X, estimated condition numbers, and error bounds could be
  unreliable.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -58,7 +58,7 @@ description: "cla_syrpvgrw.f –"
  as determined by CSYTRF.</pre>
 <p><i>WORK</i> </p>
 <pre> WORK is COMPLEX array, dimension (2*N)</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

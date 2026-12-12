@@ -118,7 +118,7 @@ description: "clamd.conf – Configuration file for Clam AntiVirus Daemon"
  Default: 500</dd>
 <dt><code>MaxQueue NUMBER</code></dt>
 <dd>Maximum number of queued items (including those being processed by MaxThreads threads). It is recommended to have this value at least twice MaxThreads if possible.<br/>
- <code>WARNING: you shouldn&#8217;t increase this too much to avoid running out of file descriptors, the following condition should hold: MaxThreads*MaxRecursion + MaxQueue &#8211; MaxThreads + 6 &lt; RLIMIT_NOFILE.</code> RLIMIT_NOFILE is the maximum number of open file descriptors (usually 1024), set by <code>ulimit -n</code>.<br/>
+ <code>WARNING: you shouldn&#8217;t increase this too much to avoid running out of file descriptors, the following condition should hold: MaxThreads*MaxRecursion + MaxQueue -- MaxThreads + 6 &lt; RLIMIT_NOFILE.</code> RLIMIT_NOFILE is the maximum number of open file descriptors (usually 1024), set by <code>ulimit -n</code>.<br/>
  Default: 100</dd>
 <dt><code>IdleTimeout NUMBER</code></dt>
 <dd>This option specifies how long (in seconds) the process should wait for a new job.<br/>
@@ -171,8 +171,7 @@ description: "clamd.conf – Configuration file for Clam AntiVirus Daemon"
 <dt><code>BytecodeSecurity STRING</code></dt>
 <dd>Set bytecode security level.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>Possible values:<br/>
  <code>TrustSigned</code> &#8211; trust bytecode loaded from signed .c[lv]d files and insert runtime safety checks for bytecode loaded from other sources,<br/>
  <code>Paranoid</code> &#8211; don&#8217;t trust any bytecode, insert runtime checks for all.</dd></dl>
@@ -189,8 +188,7 @@ description: "clamd.conf – Configuration file for Clam AntiVirus Daemon"
 <dt><code>BytecodeMode STRING</code></dt>
 <dd>Set bytecode execution mode.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>Possible values:<br/>
  <code>Auto</code> &#8211; automatically choose JIT if possible, fallback to interpreter<br/>
  <code>ForceJIT</code> &#8211; always choose JIT, fail if not possible<br/>

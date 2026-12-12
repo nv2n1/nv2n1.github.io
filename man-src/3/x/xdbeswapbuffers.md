@@ -4,6 +4,7 @@ name: "xdbeswapbuffers"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xdbeswapbuffers/"
+description: "XdbeSwapBuffers - swaps front and back DBE buffers."
 ---
 
 XdbeSwapBuffers - swaps front and back DBE buffers. 
@@ -11,16 +12,16 @@ XdbeSwapBuffers - swaps front and back DBE buffers.
 <h2>Synopsis</h2>#include &lt;X11/extensions/Xdbe.h&gt; 
 
  Status XdbeSwapBuffers( 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Display&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*dpy, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;XdbeSwapInfo&nbsp;*swap_info, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;num_windows)
+&nbsp;&nbsp;&nbsp;&nbsp;Display&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*dpy, 
+&nbsp;&nbsp;&nbsp;&nbsp;XdbeSwapInfo&nbsp;*swap_info, 
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;num_windows)
 <h2>Description</h2>This function swaps the front and back buffers for a list of windows. The argument <i>num_windows</i> specifies how many windows are to have their buffers swapped; it is the number of elements in the <i>swap_info</i> array. The argument <i>swap_info</i> specifies the information needed per window to do the swap. 
 
  The <i>XdbeSwapInfo</i> structure has the following fields: 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Window&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swap_window 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;XdbeSwapAction&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swap_action 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Window&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swap_window 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XdbeSwapAction&nbsp;&nbsp;&nbsp;&nbsp;swap_action 
 
  <i>swap_window</i> specifies the window for which to swap buffers. <i>swap_action</i> specifies the swap action to use for this <i>swap_window.</i> 
 

@@ -14,11 +14,11 @@ description: "nfsstat – list NFS statistics"
 <p>The <code>nfsstat</code> displays statistics kept about NFS client and server activity.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-s, &#8211;server</code></dt>
+<dt><code>-s, --server</code></dt>
 <dd>Print only server-side statistics. The default is to print both server and client statistics.</dd>
-<dt><code>-c, &#8211;client</code></dt>
+<dt><code>-c, --client</code></dt>
 <dd>Print only client-side statistics.</dd>
-<dt><code>-n, &#8211;nfs</code></dt>
+<dt><code>-n, --nfs</code></dt>
 <dd>Print only NFS statistics. The default is to print both NFS and RPC information.</dd>
 <dt><code>-2</code></dt>
 <dd>Print only NFS v2 statistics. The default is to only print information about the versions of <code>NFS</code> that have non-zero counts.</dd>
@@ -26,16 +26,15 @@ description: "nfsstat – list NFS statistics"
 <dd>Print only NFS v3 statistics. The default is to only print information about the versions of <code>NFS</code> that have non-zero counts.</dd>
 <dt><code>-4</code></dt>
 <dd>Print only NFS v4 statistics. The default is to only print information about the versions of <code>NFS</code> that have non-zero counts.</dd>
-<dt><code>-m, &#8211;mounts</code></dt>
+<dt><code>-m, --mounts</code></dt>
 <dd>Print information about each of the mounted <code>NFS</code> file systems. </dd>
 <p> If this option is used, all other options are ignored.</p>
-<dt><code>-r, &#8211;rpc</code></dt>
+<dt><code>-r, --rpc</code></dt>
 <dd>Print only RPC statistics.</dd>
 <dt><code>-o</code><i> facility</i></dt>
 <dd>Display statistics for the specified facility, which must be one of:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>nfs</code></dt>
 <dd>NFS protocol information, split up by RPC call.</dd>
 <dt><code>rpc</code></dt>
@@ -49,23 +48,23 @@ description: "nfsstat – list NFS statistics"
 <dt><code>all</code></dt>
 <dd>Display all of the above facilities.</dd></dl>
 </dl>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>This is equivalent to <code>-o all</code>.</dd>
-<dt><code>-l, &#8211;list</code></dt>
+<dt><code>-l, --list</code></dt>
 <dd>Print information in list form.</dd>
-<dt><code>-S, &#8211;since </code><i>file</i></dt>
+<dt><code>-S, --since </code><i>file</i></dt>
 <dd>Instead of printing current statistics, <code>nfsstat</code> imports statistics from <i>file</i> and displays the difference between those and the current statistics. Valid input <i>file</i>s may be in the form of <code>/proc/net/rpc/nfs</code> (raw client stats), <code>/proc/net/rpc/nfsd</code> (raw server stats), or saved output from <code>nfsstat</code> itself (client and/or server stats). Any statistics missing from a saved <code>nfsstat</code> output <i>file</i> are treated as zeroes.</dd>
-<dt><code>-Z[interval], &#8211;sleep=[interval]</code></dt>
+<dt><code>-Z[interval], --sleep=[interval]</code></dt>
 <dd>Instead of printing current statistics and immediately exiting, <code>nfsstat</code> takes a snapshot of the current statistics and pauses until it receives <code>SIGINT</code> (typically from <code>Ctrl-C</code>), at which point it takes another snapshot and displays the difference between the two. If <i>interval</i> is specified, <code>nfsstat</code> will print the number of <code>NFS</code> calls made since the previous report. Stats will be printed repeatedly every <i>interval</i> seconds.</dd></dl>
 <h2>Examples</h2>
 <dl>
 <dt><code>nfsstat -o all -234</code></dt>
 <dd>Show all information about all versions of <code>NFS</code>.</dd>
-<dt><code>nfsstat &#8211;verbose -234</code></dt>
+<dt><code>nfsstat --verbose -234</code></dt>
 <dd>Same as above.</dd>
 <dt><code>nfsstat -o all</code></dt>
 <dd>Show all information about active versions of <code>NFS</code>.</dd>
-<dt><code>nfsstat &#8211;nfs &#8211;server -3</code></dt>
+<dt><code>nfsstat --nfs --server -3</code></dt>
 <dd>Show statistics for <code>NFS</code> version 3 server.</dd>
 <dt><code>nfsstat -m</code></dt>
 <dd>Show information about mounted <code>NFS</code> filesystems.</dd></dl>
@@ -82,7 +81,7 @@ description: "nfsstat – list NFS statistics"
 <h2>See Also</h2>
 <p><code>rpc.nfsd</code>(8). <code><a href="/docs/linux/man/5-nfs/">nfs</a></code>(5).</p>
 <h2>Bugs</h2>
-<p>The default output has been changed. To get the old default output you must run <code>nfsstat &#8211;auto -2</code>. </p>
+<p>The default output has been changed. To get the old default output you must run <code>nfsstat --auto -2</code>. </p>
 <p> The function of the <code>-v</code> and <code>-a</code> options have changed. The <code>-a</code> option is now reserved for future use. The <code>-v</code> does what the <code>-a</code> option used to do, and the new <code>-[234]</code> options replace the <code>-v</code> option. </p>
 <p> The <code>Display</code> section should be more complete. </p>
 <p> Further bugs can be found or reported at <code><a rel="nofollow" href="http://nfs.sf.net/">http://nfs.sf.net/</a></code>.</p>

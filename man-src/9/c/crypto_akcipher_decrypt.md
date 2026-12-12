@@ -13,8 +13,7 @@ description: "crypto_akcipher_decrypt – Invoke public key decrypt operation"
 <h2>Arguments</h2>
 <p><i>req</i></p>
 <dl>
-<dd>
-</dd><dd>asymmetric key request</dd></dl>
+<dd>asymmetric key request</dd></dl>
 <h2>Description</h2>
 <p>Function invokes the specific public key decrypt operation for a given public key algorithm</p>
 <h2>Return</h2>

@@ -4,6 +4,7 @@ name: "mdiobus_free"
 section: "9"
 letter: "m"
 url: "/docs/linux/man/9-mdiobus_free/"
+description: "mdiobus_free - free a struct mii_bus"
 ---
 
 mdiobus_free - free a struct mii_bus
@@ -15,7 +16,7 @@ mdiobus_free - free a struct mii_bus
 <h2>Arguments</h2>
 
 <i>bus</i>
-<dl><dd></dd><dd>mii_bus to free</dd></dl>
+<dl><dd>mii_bus to free</dd></dl>
 
 <h2>Description</h2>
 

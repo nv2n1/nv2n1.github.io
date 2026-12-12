@@ -10,7 +10,7 @@ description: "dh_gconf – install GConf defaults files and register schemas"
 
 <p> dh_gconf &#8211; install GConf defaults files and register schemas </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh_gconf</code> [<i>debhelper options</i>] [<code>&#8211;priority=</code><i>priority</i>]</p>
+<p> <code>dh_gconf</code> [<i>debhelper options</i>] [<code>--priority=</code><i>priority</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh_gconf</code> is a debhelper program that is responsible for installing GConf defaults files and registering GConf schemas. </p>
 <p> An appropriate dependency on gconf2 will be generated in <code>${misc:Depends}</code>.</p>
@@ -22,7 +22,7 @@ description: "dh_gconf – install GConf defaults files and register schemas"
 <dd> Installed into <i>usr/share/gconf/mandatory/10_package</i> in the package build directory, with <i>package</i> replaced by the package name.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;priority</code> <i>priority</i></dt>
+<dt><code>--priority</code> <i>priority</i></dt>
 <dd> Use <i>priority</i> (which should be a 2-digit number) as the defaults priority instead of <code>10</code>. Higher values than ten can be used by derived distributions (<code>20</code>), CDD distributions (<code>50</code>), or site-specific packages (<code>90</code>).</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/7-debhelper/">debhelper</a></i>(7) </p>

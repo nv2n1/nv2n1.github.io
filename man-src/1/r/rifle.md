@@ -10,7 +10,7 @@ description: "rifle – ranger's file opener"
 
 <p> rifle &#8211; ranger&#8217;s file opener </p>
 <h2>SYNOPSIS</h2>
-<p> <code>rifle</code> [<code>&#8211;help</code>] [<code>-f</code> <i></i><i>FLAGS</i><i></i>] [<code>-l</code>] [<code>-p</code> <i></i><i>KEYWORD</i><i></i>] [<code>-w</code> <i></i><i>PROGRAM</i><i></i>] [<code>-c</code> <i></i><i>CONFIG_FILE</i><i></i>] <i>files</i></p>
+<p> <code>rifle</code> [<code>--help</code>] [<code>-f</code> <i></i><i>FLAGS</i><i></i>] [<code>-l</code>] [<code>-p</code> <i></i><i>KEYWORD</i><i></i>] [<code>-w</code> <i></i><i>PROGRAM</i><i></i>] [<code>-c</code> <i></i><i>CONFIG_FILE</i><i></i>] <i>files</i></p>
 <h2>DESCRIPTION</h2>
 <p> rifle is a powerful file executor that allows for complex file type checking, written to meet the needs of the file manager <i>ranger</i>. rifle&#8217;s strength lies in automatically determining file types, depending on which programs are installed on the system, even without any user interaction.</p>
 <h2>OPTIONS</h2>
@@ -18,9 +18,9 @@ description: "rifle – ranger's file opener"
 <dt><code>-f</code> <i></i><i>FLAGS</i><i></i></dt>
 <dd> Specify flags for opening the files. Flags are letters that changes how the program is executed. Any combination of flags will work. Writing uppercase flags will negate the effect of all previously used lowercase flags of the same letter. </dd>
 <p> Table of all flags:<br/>
-&nbsp;f&nbsp;<wbr>&nbsp;<wbr>&nbsp;fork program to background<br/>
-&nbsp;r&nbsp;<wbr>&nbsp;<wbr>&nbsp;run program as root, using sudo<br/>
-&nbsp;t&nbsp;<wbr>&nbsp;<wbr>&nbsp;run program in a separate terminal, as specified by&nbsp;<tt>$TERMCMD</tt></p>
+&nbsp;f&nbsp;&nbsp;&nbsp;fork program to background<br/>
+&nbsp;r&nbsp;&nbsp;&nbsp;run program as root, using sudo<br/>
+&nbsp;t&nbsp;&nbsp;&nbsp;run program in a separate terminal, as specified by&nbsp;<tt>$TERMCMD</tt></p>
 <dt><code>-l</code></dt>
 <dd> List all possible ways to open the specified files. Each line will contain information in the format of <i>id:label:flags:command</i>. <i>id</i> is the identification number. <i>label</i> is an arbitrary string that was specified for this command, <i>flags</i> are the flags that are used by default, and <i>command</i> is the command that is going to be executed.</dd>
 <dt><code>-p</code> <i></i><i>KEYWORD</i><i></i></dt>
@@ -30,7 +30,7 @@ description: "rifle – ranger's file opener"
 <dd> Open the files with the program <i></i><i>PROGRAM</i><i></i></dd>
 <dt><code>-c</code> <i></i><i>CONFIG_FILE</i><i></i></dt>
 <dd> Read configuration from <i></i><i>CONFIG_FILE</i><i></i>, instead of the default.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print a list of options and exit.</dd></dl>
 <h2>FILES</h2>
 <p> rifle shares configuration files with ranger, though ranger is not required in order to use rifle. The default configuration file <i>rifle.conf</i> is expected to be at <i>~/.config/ranger/rifle.conf</i>. However, this can be overridden with the <code>-c</code> option. </p>

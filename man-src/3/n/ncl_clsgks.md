@@ -4,6 +4,7 @@ name: "ncl_clsgks"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_clsgks/"
+description: "CLSGKS - Deactivates workstation 1, closes workstation 1, and closes GKS."
 ---
 
 CLSGKS - Deactivates workstation 1, closes workstation 1, and closes GKS. 

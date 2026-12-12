@@ -19,11 +19,10 @@ description: "erb – Ruby Templating"
 <p> <code>erb</code> is a part of <code>Ruby</code> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Prints the version of <code>erb.</code> </dd>
 <dt><code>-E </code><i>external </i>[: <i>internal</i> ]</dt>
-<dd>
-</dd><dt><code>&#8211;encoding </code><i>external </i>[: <i>internal</i> ]</dt>
+<dt><code>--encoding </code><i>external </i>[: <i>internal</i> ]</dt>
 <dd> Specifies the default value(s) for external encodings and internal encoding. Values should be separated with colon (:). </dd>
 <p> You can omit the one for internal encodings, then the value ( <code>Encoding.default_internal ) will be nil.</code> </p>
 <dt><code>-P</code></dt>
@@ -39,7 +38,7 @@ description: "erb – Ruby Templating"
 <dd> EOL is removed if the line ends with <code>%&gt;</code> </dd>
 <dt><code>2</code></dt>
 <dd> EOL is removed if the line starts with <code>&lt;%</code> and ends with <code>%&gt;</code> </dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> EOL is removed if the line ends with <code>-%&gt;</code> And leading whitespaces are removed if the erb directive starts with <code>&lt;%-</code> </dd>
 </dl>
 <dt><code>-r</code></dt>
@@ -47,12 +46,10 @@ description: "erb – Ruby Templating"
 <dt><code>-U</code></dt>
 <dd> can be one of Sets the default value for internal encodings ( <code>Encoding.default_internal ) to UTF-8.</code> </dd>
 <dt><code>-d</code></dt>
-<dd>
-</dd><dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Turns on debug mode. <code>$DEBUG</code> will be set to true. </dd>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Prints a summary of the options. </dd>
 <dt><code>-n</code></dt>
 <dd> Used with &#8211;<code>x</code> Prepends the line number to each line in the output. </dd>

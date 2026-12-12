@@ -31,7 +31,7 @@ description: "sorbdb3.f –"
  B11 and B12 are (M-P)-by-(M-P) bidiagonal matrices represented
  implicitly by angles THETA, PHI..fi
 <code>Parameters:</code>
-<dl><dt></dt><dd><i>M</i> 
+<dl><dd><i>M</i> 
  M is INTEGER
  The number of rows X11 plus the number of rows in X21.</pre>
 <p><i>P</i> </p>
@@ -108,7 +108,7 @@ description: "sorbdb3.f –"
  P1, P2, and Q1 are represented as products of elementary reflectors.
  See SORCSD2BY1 for details on generating P1, P2, and Q1 using SORGQR
  and SORGLQ.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>References: </code></p>
 <dl>
 <dd>[1] Brian D. Sutton. Computing the complete CS decomposition. Numer. Algorithms, 50(1):33-65, 2009.</dd></dl>

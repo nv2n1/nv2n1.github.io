@@ -13,8 +13,7 @@ description: "pci_alloc_irq_vectors – allocate multiple IRQs for a device"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>PCI device to operate on</dd></dl>
+<dd>PCI device to operate on</dd></dl>
 <p> <i>min_vecs</i></p>
 <dl>
 <dd>minimum number of vectors required (must be &gt;= 1)</dd></dl>

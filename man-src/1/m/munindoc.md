@@ -5,6 +5,7 @@ name: "munindoc"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-munindoc/"
+description: "munindoc - Munin documentation"
 ---
 
 munindoc - Munin documentation 

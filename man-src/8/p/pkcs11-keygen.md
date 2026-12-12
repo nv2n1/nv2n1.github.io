@@ -10,7 +10,7 @@ description: "pkcs11-keygen – generate keys on a PKCS#11 device"
 <p>pkcs11-keygen &#8211; generate keys on a PKCS#11 device</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>pkcs11-keygen</code> {-a&nbsp;<wbr><i>algorithm</i>} [<code>-b&nbsp;<wbr></code><i>keysize</i>] [<code>-e</code>] [<code>-i&nbsp;<wbr></code><i>id</i>] [<code>-m&nbsp;<wbr></code><i>module</i>] [<code>-P</code>] [<code>-p&nbsp;<wbr></code><i>PIN</i>] [<code>-q</code>] [<code>-S</code>] [<code>-s&nbsp;<wbr></code><i>slot</i>] {label}</dt></dl>
+<dt> <code>pkcs11-keygen</code> {-a&nbsp;<i>algorithm</i>} [<code>-b&nbsp;</code><i>keysize</i>] [<code>-e</code>] [<code>-i&nbsp;</code><i>id</i>] [<code>-m&nbsp;</code><i>module</i>] [<code>-P</code>] [<code>-p&nbsp;</code><i>PIN</i>] [<code>-q</code>] [<code>-S</code>] [<code>-s&nbsp;</code><i>slot</i>] {label}</dt></dl>
 <h2>Description</h2>
 <p><code>pkcs11-keygen</code></p>
 <dd>causes a PKCS#11 device to generate a new key pair with the given <code>label</code> (which must be unique) and with <code>keysize</code> bits of prime.</dd>

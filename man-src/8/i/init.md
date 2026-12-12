@@ -26,13 +26,13 @@ description: "init – Upstart process management daemon"
 <table>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center COLSPAN=2>Goal
 </td>
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td COLSPAN=2>
 <hr>
 </td>
@@ -112,13 +112,12 @@ description: "init – Upstart process management daemon"
 </table>
 </table>
 <p> Key:<br/>
-&nbsp;<wbr>&nbsp;<wbr>(*)&nbsp;<wbr>If there is a&nbsp;<wbr><code>script</code>&nbsp;<wbr>or&nbsp;<wbr><code>exec</code>&nbsp;<wbr>section and this process is running,<br/>
-&nbsp;<wbr>&nbsp;<wbr>state will be&nbsp;<wbr>&#8216;pre-stop&#8217;, else it will be&nbsp;<wbr>&#8216;stopping&#8217;.</p>
+&nbsp;&nbsp;(*)&nbsp;If there is a&nbsp;<code>script</code>&nbsp;or&nbsp;<code>exec</code>&nbsp;section and this process is running,<br/>
+&nbsp;&nbsp;state will be&nbsp;&#8216;pre-stop&#8217;, else it will be&nbsp;&#8216;stopping&#8217;.</p>
 <h3>Job Lifecycle</h3>
 <dl>
 <dt>Starting a Job</dt>
-<dd>
-</dd><dt>step]</dt>
+<dt>step]</dt>
 <dd>Initially the job is &quot;at rest&quot; with a goal of &#8216;stop&#8217; and a state of &#8216;waiting&#8217; (shown as &#8216;stop/waiting&#8217; by the <code><a href="/docs/linux/man/8-initctl/">initctl</a></code>(8) <code>list</code> and <code>status</code> commands).</dd>
 <dt>step]</dt>
 <dd>The goal is changed from &#8216;stop&#8217; to &#8216;start&#8217; indicating the job is attempting to start.</dd>
@@ -154,8 +153,7 @@ description: "init – Upstart process management daemon"
 <dt>step]</dt>
 <dd>Any jobs whose &#8216;start on&#8217; (or &#8216;stop on&#8217;) condition would be satisfied by this job being started are started (or stopped respectively).</dd>
 <dt>Stopping a Job</dt>
-<dd>
-</dd><dt>step]</dt>
+<dt>step]</dt>
 <dd>Assuming the job is fully running, it will have a goal of &#8216;start&#8217; and a state of &#8216;running&#8217; (shown as &#8216;start/running&#8217; by the <code><a href="/docs/linux/man/8-initctl/">initctl</a></code>(8) <code>list</code> and <code>status</code> commands).</dd>
 <dt>step]</dt>
 <dd>The goal is changed from &#8216;start&#8217; to &#8216;stop&#8217; indicating the job is attempting to stop.</dd>
@@ -172,8 +170,7 @@ description: "init – Upstart process management daemon"
 <dt>step]</dt>
 <dd>The main process is stopped:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>step2]</dt>
 <dd>The signal specified by the <code>kill signal</code> stanza is sent to the process group of the main process (such that all processes belonging to the jobs main process are killed). By default this signal is <code>SIGTERM</code>. </dd>
 <p> See <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7) and <code><a href="/docs/linux/man/5-init/">init</a></code>(5).</p>
@@ -198,40 +195,40 @@ description: "init – Upstart process management daemon"
 <h2>Options</h2>
 <p>Options are passed to <code><a href="/docs/linux/man/8-init/">init</a></code>(8) by placing them on the kernel command-line.</p>
 <dl>
-<dt><code>&#8211;chroot-sessions</code></dt>
+<dt><code>--chroot-sessions</code></dt>
 <dd>Enable chroot session support. See <code>Chroot Support</code> in <code><a href="/docs/linux/man/5-init/">init</a></code>(5).</dd>
-<dt><code>&#8211;confdir </code><i>directory</i></dt>
+<dt><code>--confdir </code><i>directory</i></dt>
 <dd>Read job configuration files from a directory other than the default (<i>/etc/init</i> for process ID 1). </dd>
 <p> When running as process ID 1, the last directory specified will be used. </p>
 <p> In user session mode, multiple directories will be honoured and job configuration files loaded from the directories in the order specified.</p>
-<dt><code>&#8211;default-console </code><i>value</i></dt>
+<dt><code>--default-console </code><i>value</i></dt>
 <dd>Default value for jobs that do not specify a &#8216;<code>console</code>&#8216; stanza. This could be used for example to set the default to &#8216;<code>none</code>&#8216; but still honour jobs that specify explicitly &#8216;<code>console log</code>&#8216;. See <code><a href="/docs/linux/man/5-init/">init</a></code>(5) for all possible values of <code>console</code>.</dd>
-<dt><code>&#8211;no-dbus</code></dt>
+<dt><code>--no-dbus</code></dt>
 <dd>Do not connect to a D-Bus bus.</dd>
-<dt><code>&#8211;no-inherit-env</code></dt>
+<dt><code>--no-inherit-env</code></dt>
 <dd>Stop jobs from inheriting the initial environment. Only meaningful when running in user mode.</dd>
-<dt><code>&#8211;logdir </code><i>directory</i></dt>
+<dt><code>--logdir </code><i>directory</i></dt>
 <dd>Write job output log files to a directory other than <i>/var/log/upstart</i> (system mode) or <i>$XDG_CACHE_HOME/upstart</i> (user session mode).</dd>
-<dt><code>&#8211;no-log</code></dt>
+<dt><code>--no-log</code></dt>
 <dd>Disable logging of job output. Note that jobs specifying &#8216;<code>console log</code>&#8216; will be treated as if they had specified &#8216;<code>console none</code>&#8216;. See <code><a href="/docs/linux/man/5-init/">init</a></code>(5) for further details.</dd>
-<dt><code>&#8211;no-sessions</code></dt>
+<dt><code>--no-sessions</code></dt>
 <dd>Disable chroot sessions (default).</dd>
-<dt><code>&#8211;no-startup-event</code></dt>
+<dt><code>--no-startup-event</code></dt>
 <dd>Suppress emission of the initial startup event. This option should only be used for testing since it will stop the <code><a href="/docs/linux/man/8-init/">init</a></code>(8) daemon from starting <code>any</code> jobs automatically.</dd>
-<dt><code>&#8211;session</code></dt>
+<dt><code>--session</code></dt>
 <dd>Connect to the D-Bus session bus. This should only be used for testing.</dd>
-<dt><code>&#8211;startup-event </code><i>event</i></dt>
+<dt><code>--startup-event </code><i>event</i></dt>
 <dd>Specify a different initial startup event from the standard <code><a href="/docs/linux/man/7-startup/">startup</a></code>(7)<code>.</code></dd>
-<dt><code>&#8211;user</code></dt>
+<dt><code>--user</code></dt>
 <dd>Starts in user mode, as used for user sessions. Upstart will be run as an unprivileged user, reading configuration files from configuration locations as per roughly XDG Base Directory Specification. See <code><a href="/docs/linux/man/5-init/">init</a></code>(5) for further details.</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd>Reduces output messages to errors only.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Outputs verbose messages about job state changes and event emissions to the system console or log, useful for debugging boot.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Outputs version information and exits.</dd></dl>
 <h2>Notes</h2>
-<p><code>init</code> is not normally executed by a user process, and expects to have a process id of 1. If this is not the case, it will actually execute <code><a href="/docs/linux/man/8-telinit/">telinit</a></code>(8) and pass all arguments to that. See that manual page for further details. However, if the <code>&#8211;user</code> option is specified, it will run as a <code>Session Init</code> and read alternative configuration files and manage the individual user session in a similar fashion. </p>
+<p><code>init</code> is not normally executed by a user process, and expects to have a process id of 1. If this is not the case, it will actually execute <code><a href="/docs/linux/man/8-telinit/">telinit</a></code>(8) and pass all arguments to that. See that manual page for further details. However, if the <code>--user</code> option is specified, it will run as a <code>Session Init</code> and read alternative configuration files and manage the individual user session in a similar fashion. </p>
 <p> Sending a Session Init a <i>SIGTERM</i> signal is taken as a request to shutdown due to an impending system shutdown. In this scenario, the Session Init will emit the <code>session-end</code> event and request all running jobs stop. It will attempt to honour jobs <code>kill timeout</code> values (see <code><a href="/docs/linux/man/5-init/">init</a></code>(5) for further details). Note however that system policy will prevail: if jobs request timeout values longer than the system policy allows for complete system shutdown, it will not be possible to honour them before the Session Init is killed by the system.</p>
 <h2>Environment Variables</h2>
 <p>When run as a user process, the following variables may be used to find job configuration files: </p>

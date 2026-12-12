@@ -5,6 +5,7 @@ name: "abrt-action-install-debuginfo"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-action-install-debuginfo/"
+description: "abrt-action-install-debuginfo - Install debuginfos for build-ids"
 ---
 
 abrt-action-install-debuginfo - Install debuginfos for build-ids 
@@ -27,49 +28,41 @@ abrt-action-install-debuginfo - Install debuginfos for build-ids
 
  -v
 <dl>
-<dt>
-</dt><dd> Be more verbose. Can be given multiple times.</dd></dl>
+<dd> Be more verbose. Can be given multiple times.</dd></dl>
  
 
  -y
 <dl>
-<dt>
-</dt><dd> Noninteractive, assume <i>Yes</i> to all questions</dd></dl>
+<dd> Noninteractive, assume <i>Yes</i> to all questions</dd></dl>
  
 
  --ids
 <dl>
-<dt>
-</dt><dd> Path to file with list of build ids. Default: build_ids</dd></dl>
+<dd> Path to file with list of build ids. Default: build_ids</dd></dl>
  
 
  --tmpdir
 <dl>
-<dt>
-</dt><dd> Path to tmp directory. Default: /tmp/abrt-tmp-debuginfo-RANDOM_SUFFIX</dd></dl>
+<dd> Path to tmp directory. Default: /tmp/abrt-tmp-debuginfo-RANDOM_SUFFIX</dd></dl>
  
 
  --cache
 <dl>
-<dt>
-</dt><dd> Path to cache directory. Default: /var/cache/abrt-di</dd></dl>
+<dd> Path to cache directory. Default: /var/cache/abrt-di</dd></dl>
  
 
  --size_mb
 <dl>
-<dt>
-</dt><dd> Default: 4096</dd></dl>
+<dd> Default: 4096</dd></dl>
  
 
  -e,--exact
 <dl>
-<dt>
-</dt><dd> Download only specified files</dd></dl>
+<dd> Download only specified files</dd></dl>
 
 <h2>AUTHORS</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

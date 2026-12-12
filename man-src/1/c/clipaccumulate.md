@@ -5,6 +5,7 @@ name: "clipaccumulate"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-clipaccumulate/"
+description: "clipaccumulate - Make a bunch of little clipboards into one big one."
 ---
 
 clipaccumulate - Make a bunch of little clipboards into one big one. 

@@ -5,6 +5,7 @@ name: "perl5142delta"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perl5142delta/"
+description: "perl5142delta - what is new for perl v5.14.2"
 ---
 
 perl5142delta - what is new for perl v5.14.2 
@@ -142,24 +143,12 @@ perl5142delta - what is new for perl v5.14.2
 
 
 <dt><a HREF="#lbAH">Incompatible Changes</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAI">Deprecations</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAJ">Modules and Pragmata</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAN">Platform Support</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAR">Bug Fixes</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAS">Known Problems</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAT">Acknowledgements</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAU">Reporting Bugs</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAV">SEE ALSO</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAI">Deprecations</a>
+</dt><dt><a HREF="#lbAJ">Modules and Pragmata</a>
+</dt><dt><a HREF="#lbAN">Platform Support</a>
+</dt><dt><a HREF="#lbAR">Bug Fixes</a>
+</dt><dt><a HREF="#lbAS">Known Problems</a>
+</dt><dt><a HREF="#lbAT">Acknowledgements</a>
+</dt><dt><a HREF="#lbAU">Reporting Bugs</a>
+</dt><dt><a HREF="#lbAV">SEE ALSO</a>
+</dt></dl>

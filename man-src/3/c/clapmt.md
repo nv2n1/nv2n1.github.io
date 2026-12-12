@@ -18,8 +18,7 @@ description: "clapmt.f –"
 <p> <code>CLAPMT</code> performs a forward or backward permutation of the columns of a matrix. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CLAPMT rearranges the columns of the M by N matrix X as specified
  by the permutation K(1),K(2),...,K(N) of the integers 1,...,N.
@@ -28,11 +27,10 @@ description: "clapmt.f –"
  If FORWRD = .FALSE., backward permutation:
       X(*,J) is moved to X(*,K(J)) for J = 1,2,...,N.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>FORWRD</i> </dd>
+<dd> <i>FORWRD</i> </dd>
 <pre>
           FORWRD is LOGICAL
           = .TRUE., forward permutation
@@ -66,18 +64,16 @@ description: "clapmt.f –"
           internal workspace, but reset to its original value on
           output.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 105 of file clapmt.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -18,8 +18,7 @@ description: "db5.3_stat – Display statistics for Berkeley DB environments"
 <dt><code>-C</code></dt>
 <dd>Display internal information about the locking subsystem. (The output from this option is often both voluminous and meaningless, and is intended only for debugging.)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>A</dt>
 <dd>Display all information.</dd>
 <dt>c</dt>
@@ -49,8 +48,7 @@ description: "db5.3_stat – Display statistics for Berkeley DB environments"
 <dt><code>-M</code></dt>
 <dd>Display internal information about the cache. (The output from this option is often both voluminous and meaningless, and is intended only for debugging.)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>A</dt>
 <dd>Display all information.</dd>
 <dt>h</dt>
@@ -65,8 +63,7 @@ description: "db5.3_stat – Display statistics for Berkeley DB environments"
 <dt><code>-R</code></dt>
 <dd>Display internal information about the replication subsystem. (The output from this option is often both voluminous and meaningless, and is intended only for debugging.)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>A</dt>
 <dd>Display all information.</dd></dl>
 </dl>

@@ -564,21 +564,21 @@ my $motto = &#8221;  &#8220;;<br/>
 <p> Finally, see the published Unicode Standard (page numbers are from version 6.0.0), including these specific annexes and technical reports: </p>
 <dl>
 <dt>§3.13 Default Case Algorithms, page 113; §4.2 Case, pages 120–122; Case Mappings, page 166–172, especially Caseless Matching starting on page 170.</dt>
-<dd>  </dd>
+
 <dt>UAX #44: Unicode Character Database</dt>
-<dd>  </dd>
+
 <dt>UTS #18: Unicode Regular Expressions</dt>
-<dd>  </dd>
+
 <dt>UAX #15: Unicode Normalization Forms</dt>
-<dd>  </dd>
+
 <dt>UTS #10: Unicode Collation Algorithm</dt>
-<dd>  </dd>
+
 <dt>UAX #29: Unicode Text Segmentation</dt>
-<dd>  </dd>
+
 <dt>UAX #14: Unicode Line Breaking Algorithm</dt>
-<dd>  </dd>
+
 <dt>UAX #11: East Asian Width</dt>
-<dd>  </dd></dl>
+</dl>
 <h2>AUTHOR</h2>
 <p> Tom Christiansen &lt;tchrist [at] perl.com&gt; wrote this, with occasional kibbitzing from Larry Wall and Jeffrey Friedl in the background.  </p>
 <h2>COPYRIGHT AND LICENCE</h2>

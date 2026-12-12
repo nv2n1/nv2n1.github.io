@@ -11,12 +11,11 @@ description: "XkbIgnoreExtension – Prevents core X library keyboard functions 
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Bool XkbIgnoreExtension</code> <code>(Bool *</code><i>ignore</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>ignore</i></dt>
-<dd>
-</dd><dd>True means ignore the extension</dd></dl>
+<dd>True means ignore the extension</dd></dl>
 <h2>Description</h2>
 <p>If a server supports the Xkb extension, the X library normally implements preXkb keyboard functions using the Xkb keyboard description and state. The server Xkb keyboard state may differ from the preXkb keyboard state. This difference does not affect most clients, but there are exceptions. To allow these clients to work properly, you may instruct the extension not to use Xkb functionality. </p>
 <p> Call <i>XkbIgnoreExtension </i> to prevent core X library keyboard functions from using the X Keyboard Extension. You must call <i>XkbIgnoreExtension </i> before you open a server connection; Xkb does not provide a way to enable or disable use of the extension once a connection is established. </p>

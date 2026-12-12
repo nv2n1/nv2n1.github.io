@@ -61,12 +61,12 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;example<br/>
-&nbsp;<wbr>&nbsp;elpmaxe<br/>
-&nbsp;<wbr>&nbsp;example</p>
+<p>&nbsp;&nbsp;example<br/>
+&nbsp;&nbsp;elpmaxe<br/>
+&nbsp;&nbsp;example</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;resizes the private storage if necessary and access to the void* element at the given index<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;resizes the private storage if necessary and access to the void* element at the given index<br/>
 pword <i>(public member function)</i><br/>
 xalloc returns a program-wide unique integer that is safe to use as index to pword() and iword()<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member function)</i><br/>
 <code>[static]</code> </p>

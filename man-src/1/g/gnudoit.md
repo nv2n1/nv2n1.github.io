@@ -25,7 +25,7 @@ description: "gnuserv, gnuclient – Server and Clients for XEmacs"
 <dl>
 <dt><code>-nw</code></dt>
 <dd> This option makes <i>gnuclient</i> act as a frontend such that XEmacs can attach to the current TTY. XEmacs will then open a new TTY frame. The effect is similar to having started a new XEmacs on this TTY with the &#8220;-nw&#8221; option. It currently only works if XEmacs is running on the same machine as gnuclient. This is the default if the `DISPLAY&#8217; environment variable is not set.</dd>
-<dt><code>&#8211;display</code><i> display, </i><code>-display</code><i> display</i></dt>
+<dt><code>--display</code><i> display, </i><code>-display</code><i> display</i></dt>
 <dd> If this option is given or the `DISPLAY&#8217; environment variable is set then gnuclient will tell XEmacs to edit files in a frame on the specified X device.</dd>
 <dt><code>-q</code></dt>
 <dd> This option informs <i>gnuclient</i> to exit once connection has been made with the XEmacs process. Normally <i>gnuclient</i> waits until all of the files on the command line have been finished with (their buffers killed) by the XEmacs process, and all the forms have been evaluated. Note that this is <i>different</i> from XEmacs itself, where this option means to inhibit loading of the user init file.</dd>
@@ -37,7 +37,7 @@ description: "gnuserv, gnuclient – Server and Clients for XEmacs"
 <dd> Tell Emacs not to open any frames. Just load libraries and evaluate lisp code. If no files to execute, functions to call or forms to eval are given using the <code>-l</code>, <code>-f</code>, or <code>-eval</code> options, then forms to eval are read from STDIN.</dd>
 <dt><code>-f</code><i> function,</i></dt>
 <dd> Make Emacs execute the lisp function.</dd>
-<dt><code>&#8211;eval</code><i> form, </i><code>-eval</code><i> form</i></dt>
+<dt><code>--eval</code><i> form, </i><code>-eval</code><i> form</i></dt>
 <dd> Make Emacs execute the Lisp form.</dd>
 <dt><code>-h</code><i> hostname</i></dt>
 <dd> Used only with Internet-domain sockets, this option specifies the host machine which should be running <i>gnuserv</i>. If this option is not specified then the value of the environment variable GNU_HOST is used if set. If no hostname is specified, and the GNU_HOST variable is not set, an Internet connection will not be attempted. N.B.: <i>gnuserv</i> does NOT allow Internet connections unless XAUTH authentication is used or the GNU_SECURE variable has been specified and points at a file listing all trusted hosts. (See SECURITY below.) </dd>
@@ -57,8 +57,7 @@ description: "gnuserv, gnuclient – Server and Clients for XEmacs"
 <p> The behavior of this suite of programs can be customized to a large extent. Type `M-x customize-group RET gnuserv RET&#8217;. More documentation can be found in the file `gnuserv.el&#8217; </p>
 <h2>EXAMPLE</h2>
 <dl>
-<dt>
-</dt><dd> gnuclient -q -f mh-smail<br/>
+<dd> gnuclient -q -f mh-smail<br/>
  gnuclient -h cuckoo -r /ange [at] otter: /tmp/*<br/>
  gnuclient -nw ../src/listproc.c</dd></dl>
 <p> More examples and sample wrapper scripts are provided in the etc/gnuserv directory of the XEmacs installation. </p>
@@ -76,17 +75,14 @@ description: "gnuserv, gnuclient – Server and Clients for XEmacs"
 <dt><i>Using MIT-MAGIC-COOKIE-1 authentication</i></dt>
 <dd> When the <i>gnuserv</i> server is started, it looks for a cookie defined for display 999 on the machine where it is running. If the cookie is found, it will be stored for use as the authentication cookie. These cookies are defined in an authorization file (usually ~/.Xauthority) that is manipulated by the X11 <a href="/docs/linux/man/1-xauth/">xauth</a>(1) program. For example, a machine &quot;kali&quot; which runs an emacs that invokes <i>gnuserv</i> should respond as follows (at the shell prompt) when set up correctly.</dd></dl>
 <dl>
-<dt>
-</dt><dd> kali% xauth list<br/>
+<dd> kali% xauth list<br/>
  GS65.SP.CS.CMU.EDU:0 MIT-MAGIC-COOKIE-1 11223344<br/>
  KALI.FTM.CS.CMU.EDU:999 MIT-MAGIC-COOKIE-1 1234</dd></dl>
 <dl>
-<dt>
-</dt><dd> In the above case, the authorization file defines two cookies. The second one, defined for screen 999 on the server machine, is used for gnuserv authentication. </dd>
+<dd> In the above case, the authorization file defines two cookies. The second one, defined for screen 999 on the server machine, is used for gnuserv authentication. </dd>
 <p> On the client machine&#8217;s side, the authorization file must contain an identical line, specifying the <i>server&#8217;s </i> cookie. In other words, on a machine &quot;foobar&quot; which wishes to connect to &quot;kali,&quot; the `xauth list&#8217; output should contain the line: </p>
 <dl>
-<dt>
-</dt><dd> KALI.FTM.CS.CMU.EDU:999 MIT-MAGIC-COOKIE-1 1234</dd></dl>
+<dd> KALI.FTM.CS.CMU.EDU:999 MIT-MAGIC-COOKIE-1 1234</dd></dl>
 <p> For more information on authorization files, take a look at the xauth(1X11) man page, or invoke xauth interactively (without any arguments) and type &quot;help&quot; at the prompt. Remember that case in the name of the authorization protocol (i.e.`MIT-MAGIC-COOKIE-1&#8242;) <i>is</i> significant!</dl>
 <h2>ENVIRONMENT</h2>
 <dl>
@@ -104,7 +100,7 @@ description: "gnuserv, gnuclient – Server and Clients for XEmacs"
 <h2>SEE ALSO</h2>
 <dl>
 <dt>xauth(1X11), Xsecurity(1X11), gnuserv.el</dt>
-<dd></dd></dl>
+</dl>
 <h2>BUGS</h2>
 <p> NULs occurring in result strings don&#8217;t get passed back to gnudoit properly. </p>
 <h2>AUTHOR.</h2>

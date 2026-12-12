@@ -16,18 +16,14 @@ description: "XWarpPointer – move pointer"
 <dt><i>dest_w</i></dt>
 <dd>Specifies the destination window or <code>None</code>.</dd>
 <dt><i>dest_x</i></dt>
-<dd>
-</dd><dt><i>dest_y</i></dt>
+<dt><i>dest_y</i></dt>
 <dd>Specify the x and y coordinates within the destination window.</dd>
 <dt><i>display</i></dt>
 <dd>Specifies the connection to the X server.</dd>
 <dt><i>src_x</i></dt>
-<dd>
-</dd><dt><i>src_y</i></dt>
-<dd>
-</dd><dt><i>src_width</i></dt>
-<dd>
-</dd><dt><i>src_height</i></dt>
+<dt><i>src_y</i></dt>
+<dt><i>src_width</i></dt>
+<dt><i>src_height</i></dt>
 <dd>Specify a rectangle in the source window.</dd>
 <dt><i>src_w</i></dt>
 <dd>Specifies the source window or <code>None</code>.</dd></dl>

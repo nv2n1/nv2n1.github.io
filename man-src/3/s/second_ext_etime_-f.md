@@ -19,7 +19,7 @@ description: "second_EXT_ETIME_.f –"
 <dd>
 <pre> SECOND returns the user time for a process in seconds.
  This version gets the time from the system function ETIME_.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

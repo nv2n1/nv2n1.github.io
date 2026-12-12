@@ -4,6 +4,7 @@ name: "ncl_gca"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gca/"
+description: "GCA (Cell array) - draws a cell array starting with a rectangle specified by two corner points; this initial rectangle is subdivided into subrectangles by..."
 ---
 
 GCA (Cell array) - draws a cell array starting with a rectangle specified by two corner points; this initial rectangle is subdivided into subrectangles by specifying an arbitrary number of divisions in the X and Y directions; each subrectangle (or cell) is assigned a color and drawn with that color.

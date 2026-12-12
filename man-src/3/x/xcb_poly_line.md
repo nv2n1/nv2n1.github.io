@@ -20,15 +20,14 @@ Request function
 <dt><i>coordinate_mode</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_COORD_MODE_ORIGIN</i></dt>
 <dd>Treats all coordinates as relative to the origin.</dd>
 <dt><i>XCB_COORD_MODE_PREVIOUS</i></dt>
 <dd>Treats all coordinates after the first as relative to the previous coordinate.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>drawable</i></dt>
 <dd>The drawable to draw the line(s) on.</dd>
 <dt><i>gc</i></dt>

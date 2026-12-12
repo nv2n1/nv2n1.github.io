@@ -10,7 +10,7 @@ description: "eventfd_ctx_read – Reads the eventfd counter or wait if it is ze
 <p>eventfd_ctx_read &#8211; Reads the eventfd counter or wait if it is zero.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ssize_t eventfd_ctx_read(struct eventfd_ctx&nbsp;<wbr>*&nbsp;<wbr></code><i>ctx</i><code>, int&nbsp;<wbr></code><i>no_wait</i><code>, __u64&nbsp;<wbr>*&nbsp;<wbr></code><i>cnt</i><code>);</code></dt></dl>
+<dt> <code>ssize_t eventfd_ctx_read(struct eventfd_ctx&nbsp;*&nbsp;</code><i>ctx</i><code>, int&nbsp;</code><i>no_wait</i><code>, __u64&nbsp;*&nbsp;</code><i>cnt</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>ctx</i></p>
 <dl>

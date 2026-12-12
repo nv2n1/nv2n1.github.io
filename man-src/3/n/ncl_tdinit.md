@@ -4,6 +4,7 @@ name: "ncl_tdinit"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdinit/"
+description: "TDINIT - Initialization routine for TDPACK, called to define the position of the eye, the position of the point looked at, which way is up, and whether or..."
 ---
 
 TDINIT - Initialization routine for TDPACK, called to define the position of the eye, the position of the point looked at, which way is up, and whether or not a stereo view is to be done. 

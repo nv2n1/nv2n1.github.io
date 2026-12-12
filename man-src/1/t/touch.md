@@ -10,7 +10,7 @@ description: "touch – change file timestamps"
 
 <p> touch &#8211; change file timestamps </p>
 <h2>SYNOPSIS</h2>
-<p> <code>touch</code> [<i>,OPTION/</i>]&#8230; <i>,FILE/</i>&#8230;</p>
+<p> <code>touch</code> [<i>OPTION</i>]&#8230; <i>FILE</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Update the access and modification times of each FILE to the current time. </p>
 <p> A FILE argument that does not exist is created empty, unless <code>-c</code> or <code>-h</code> is supplied. </p>
@@ -19,25 +19,25 @@ description: "touch – change file timestamps"
 <dl>
 <dt><code>-a</code></dt>
 <dd> change only the access time</dd>
-<dt><code>-c</code>, <code>&#8211;no-create</code></dt>
+<dt><code>-c</code>, <code>--no-create</code></dt>
 <dd> do not create any files</dd>
-<dt><code>-d</code>, <code>&#8211;date</code>=<i>,STRING/</i></dt>
+<dt><code>-d</code>, <code>--date</code>=<i>STRING</i></dt>
 <dd> parse STRING and use it instead of current time</dd>
 <dt><code>-f</code></dt>
 <dd> (ignored)</dd>
-<dt><code>-h</code>, <code>&#8211;no-dereference</code></dt>
+<dt><code>-h</code>, <code>--no-dereference</code></dt>
 <dd> affect each symbolic link instead of any referenced file (useful only on systems that can change the timestamps of a symlink)</dd>
 <dt><code>-m</code></dt>
 <dd> change only the modification time</dd>
-<dt><code>-r</code>, <code>&#8211;reference</code>=<i>,FILE/</i></dt>
+<dt><code>-r</code>, <code>--reference</code>=<i>FILE</i></dt>
 <dd> use this file&#8217;s times instead of current time</dd>
 <dt><code>-t</code> STAMP</dt>
 <dd> use [[CC]YY]MMDDhhmm[.ss] instead of current time</dd>
-<dt><code>&#8211;time</code>=<i>,WORD/</i></dt>
+<dt><code>--time</code>=<i>WORD</i></dt>
 <dd> change the specified time: WORD is access, atime, or use: equivalent to <code>-a</code> WORD is modify or mtime: equivalent to <code>-m</code></dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> Note that the <code>-d</code> and <code>-t</code> options accept different time-date formats.</p>
 <h2>DATE STRING</h2>

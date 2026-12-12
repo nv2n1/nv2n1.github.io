@@ -33,7 +33,7 @@ description: "ld.so, ld-linux.so* – dynamic linker/loader"
 <dl>
 <dt><i>$ORIGIN</i> (or equivalently <i>${ORIGIN}</i>)</dt>
 <dd>This expands to the directory containing the application executable. Thus, an application located in <i>somedir/app</i> could be compiled with </dd>
-<p>&nbsp;<wbr>gcc -Wl,-rpath,&#8217;$ORIGIN/../lib&#8217; </p>
+<p>&nbsp;gcc -Wl,-rpath,&#8217;$ORIGIN/../lib&#8217; </p>
 <p> so that it finds an associated shared library in <i>somedir/lib</i> no matter where <i>somedir</i> is located in the directory hierarchy. This facilitates the creation of &quot;turn-key&quot; applications that do not need to be installed into special directories, but can instead be unpacked into any directory and still find their own shared libraries.</p>
 <dt><i>$LIB</i> (or equivalently <i>${LIB}</i>)</dt>
 <dd>This expands to <i>lib</i> or <i>lib64</i> depending on the architecture (e.g., on x86-64, it expands to <i>lib64</i> and on x86-32, it expands to <i>lib</i>).</dd>
@@ -41,15 +41,15 @@ description: "ld.so, ld-linux.so* – dynamic linker/loader"
 <dd>This expands to a string corresponding to the processor type of the host system (e.g., &quot;x86_64&quot;). On some architectures, the Linux kernel doesn&#8217;t provide a platform string to the dynamic linker. The value of this string is taken from the <code>AT_PLATFORM</code> value in the auxiliary vector (see <code><a href="/docs/linux/man/3-getauxval/">getauxval</a></code>(3)).</dd></dl>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;list</code></dt>
+<dt><code>--list</code></dt>
 <dd>List all dependencies and how they are resolved.</dd>
-<dt><code>&#8211;verify</code></dt>
+<dt><code>--verify</code></dt>
 <dd>Verify that program is dynamically linked and this dynamic linker can handle it.</dd>
-<dt><code>&#8211;library-path PATH</code></dt>
+<dt><code>--library-path PATH</code></dt>
 <dd>Use PATH instead of <code>LD_LIBRARY_PATH</code> environment variable setting (see below).</dd>
-<dt><code>&#8211;inhibit-rpath LIST</code></dt>
+<dt><code>--inhibit-rpath LIST</code></dt>
 <dd>Ignore RPATH and RUNPATH information in object names in LIST. This option is ignored if <code>ld.so</code> is set-user-ID or set-group-ID.</dd>
-<dt><code>&#8211;audit LIST</code></dt>
+<dt><code>--audit LIST</code></dt>
 <dd>Use objects named in LIST as auditors.</dd></dl>
 <h2>Hardware Capabilities</h2>
 <p>Some libraries are compiled using hardware-specific instructions which do not exist on every CPU. Such libraries should be installed in directories whose names define the required hardware capabilities, such as <i>/usr/lib/sse2/</i>. The dynamic linker checks these directories against the hardware of the machine and selects the most suitable version of a given library. Hardware capability directories can be cascaded to combine CPU features. The list of supported hardware capability names depends on the CPU. The following names are currently recognized:</p>

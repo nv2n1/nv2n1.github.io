@@ -4,6 +4,7 @@ name: "ncl_pcmpxy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_pcmpxy/"
+description: "PCMPXY - This routine is normally not called directly by the user (though it can be). It is called by each of the routines PCHIQU, PCMEQU, and PCLOQU when..."
 ---
 
 PCMPXY - This routine is normally not called directly by the user (though it can be). It is called by each of the routines PCHIQU, PCMEQU, and PCLOQU when the user has set the mapping flag 'MA' nonzero to request mapping of characters from one X/Y coordinate system to another.
@@ -21,50 +22,50 @@ CALL PCMPXY (IMAP,XINP,YINP,XOTP,YOTP)
 
 <dl><dt>IMAP
 </dt><dd>(an input expression of type INTEGER) specifies which mapping is to be done. Whenever Plotchar routines call PCMPXY, IMAP = 'MA'. The default version of PCMPXY recognizes the following values of IMAP:
-</dd><dl><dd></dd><dl><dt>IMAP = 0
-</dt><dd></dd><dl><dd></dd><dl><dt>Type of mapping
+</dd><dl><dl><dt>IMAP = 0
+</dt><dl><dl><dt>Type of mapping
 </dt><dd>None. When IMAP is zero, the routine PCMPXY is being asked for information about its capabilities with respect to a particular mapping.
 </dd><dt>XINP
 </dt><dd>Input: the real equivalent of a possible value of IMAP about which information is desired.
 </dd><dt>YINP
 </dt><dd>Output (real): 0. says that the mapping specified by XINP is not available, 1. that it is available, 2. that its inverse is available, and 3. that both it and its inverse are available.</dd></dl></dl><dt>IMAP = 1
-</dt><dd></dd><dl><dd></dd><dl><dt>Type of mapping
+</dt><dl><dl><dt>Type of mapping
 </dt><dd>Ezmap projection.
 </dd><dt>XINP
 </dt><dd>Longitude, in degrees.
 </dd><dt>YINP
 </dt><dd>Latitude, in degrees.</dd></dl></dl><dt>IMAP = 2
-</dt><dd></dd><dl><dd></dd><dl><dt>Type of mapping
+</dt><dl><dl><dt>Type of mapping
 </dt><dd>Rho/theta mapping.
 </dd><dt>XINP
 </dt><dd>Rho, in user units.
 </dd><dt>YINP
 </dt><dd>Theta, in degrees.</dd></dl></dl><dt>IMAP = 3
-</dt><dd></dd><dl><dd></dd><dl><dt>Type of mapping
+</dt><dl><dl><dt>Type of mapping
 </dt><dd>Projection from an arbitrary parallelogram in 3-space to an image plane. This is implemented using a package which is currently under development and is not yet generally available.
 </dd><dt>XINP
 </dt><dd>A multiplier for a unit vector along one edge of the parallelogram.
 </dd><dt>YINP
 </dt><dd>A multiplier for a unit vector along an intersecting edge of the parallelogram.</dd></dl></dl><dt>IMAP = 4
-</dt><dd></dd><dl><dd></dd><dl><dt>Type of mapping
+</dt><dl><dl><dt>Type of mapping
 </dt><dd>A version of the EZMAP projection that is intended to be used to label specific points on the surface of the globe. When 'MA' = 4, use &quot;0.&quot; for each of the arguments XPOS, YPOS, and ANGD in calls to PCHIQU and PCMEQU. Initially, each label is assumed to be placed at the point on the globe with latitude zero and longitude zero and to be written along the equator. Three rotations are then performed to move the label to the point (PLAT,PLON) in such a way that it makes an angle PANG with the local eastward-pointing vector. Finally, the EZMAP routine MAPTRA is called to project the label as specified by the current state of EZMAP. The desired values of PANG, PLAT, and PLON (in degrees) are passed to PCMPXY in the labelled common block PCMP04, which contains just those three variables, in that order. Use the ncargex command to see the following relevant example: cpex10.
 </dd><dt>XINP
 </dt><dd>Longitude, in degrees.
 </dd><dt>YINP
 </dt><dd>Latitude, in degrees.</dd></dl></dl><dt>IMAP = 100
-</dt><dd></dd><dl><dd></dd><dl><dt>Type of mapping
+</dt><dl><dl><dt>Type of mapping
 </dt><dd>The identity mapping, but returns 1.E12 outside a specified viewport. Used by the utility Scrolled_title to do clipping at the edges of the viewport.
 </dd><dt>XINP
 </dt><dd>X coordinate, in the fractional system.
 </dd><dt>YINP
 </dt><dd>Y coordinate, in the fractional system.</dd></dl></dl><dt>other &gt; 0
-</dt><dd></dd><dl><dd></dd><dl><dt>Type of mapping
+</dt><dl><dl><dt>Type of mapping
 </dt><dd>The identity mapping.
 </dd><dt>XINP
 </dt><dd>Any real value.
 </dd><dt>YINP
 </dt><dd>Any real value.</dd></dl></dl><dt>other &lt; 0
-</dt><dd></dd><dl><dd></dd><dl><dt>Type of mapping
+</dt><dl><dl><dt>Type of mapping
 </dt><dd>An inverse mapping.
 </dd><dt>XINP
 </dt><dd>A mapped X coordinate.

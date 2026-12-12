@@ -91,13 +91,13 @@ description: "dstat – versatile tool for generating system resource statistics
 <dt>&#8211;bits</dt>
 <dd> force bits for values expressed in bytes</dd>
 <dt>&#8211;float</dt>
-<dd> force float values on screen (mutual exclusive with <code>&#8211;integer</code>)</dd>
+<dd> force float values on screen (mutual exclusive with <code>--integer</code>)</dd>
 <dt>&#8211;integer</dt>
-<dd> force integer values on screen (mutual exclusive with <code>&#8211;float</code>)</dd>
+<dd> force integer values on screen (mutual exclusive with <code>--float</code>)</dd>
 <dt>&#8211;bw, &#8211;blackonwhite</dt>
 <dd> change colors for white background terminal</dd>
 <dt>&#8211;nocolor</dt>
-<dd> disable colors (implies <code>&#8211;noupdate</code>)</dd>
+<dd> disable colors (implies <code>--noupdate</code>)</dd>
 <dt>&#8211;noheaders</dt>
 <dd> disable repetitive headers</dd>
 <dt>&#8211;noupdate</dt>
@@ -246,7 +246,7 @@ description: "dstat – versatile tool for generating system resource statistics
 <p> <code>count</code> is the number of updates to display before exiting </p>
 <p> The default delay is 1 and count is unspecified (unlimited) </p>
 <h2>INTERMEDIATE UPDATES</h2>
-<p> When invoking dstat with a <code>delay</code> greater than 1 and without the <code>&#8211;noupdate</code> option, it will show intermediate updates, ie. the first time a 1 sec average, the second update a 2 second average, etc. until the delay has been reached. </p>
+<p> When invoking dstat with a <code>delay</code> greater than 1 and without the <code>--noupdate</code> option, it will show intermediate updates, ie. the first time a 1 sec average, the second update a 2 second average, etc. until the delay has been reached. </p>
 <p> So in case you specified a delay of 10, <code>the 9 intermediate updates are NOT snapshots</code>, they are averages over the time that passed since the last final update. The end result is that you get a 10 second average on a new line, just like with vmstat. </p>
 <h2>EXAMPLES</h2>
 <p> Using dstat to relate disk-throughput with network-usage (eth0), total CPU-usage and system counters: </p>
@@ -329,7 +329,7 @@ dmidecode, ifinfo(1), lsdev(1), <a href="//www.systutorials.com/docs/linux/man/1
 <dl>
 <dt>1. dag [at] wieers.com</dt>
 <dd> mailto:dag [at] wieers.com</dd>
-<dt>2.&nbsp;<wbr><a rel="nofollow" href="http://dag.wieers.com/home-made/dstat/">http://dag.wieers.com/home-made/dstat/</a></dt>
+<dt>2.&nbsp;<a rel="nofollow" href="http://dag.wieers.com/home-made/dstat/">http://dag.wieers.com/home-made/dstat/</a></dt>
 <dd> <a rel="nofollow" href="http://dag.wieers.com/home-made/dstat/">http://dag.wieers.com/home-made/dstat/</a></dd>
 <dt>3. apollock [at] debian.org</dt>
 <dd> mailto:apollock [at] debian.org </dd>

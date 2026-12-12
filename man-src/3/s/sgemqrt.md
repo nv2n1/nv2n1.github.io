@@ -18,8 +18,7 @@ description: "sgemqrt.f –"
 <p> <code>SGEMQRT</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SGEMQRT overwrites the general real M-by-N matrix C with
                  SIDE = 'L'     SIDE = 'R'
@@ -31,11 +30,10 @@ description: "sgemqrt.f –"
  generated using the compact WY representation as returned by SGEQRT. 
  Q is of order M if SIDE = 'L' and of order N  if SIDE = 'R'.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>SIDE</i> </dd>
+<dd> <i>SIDE</i> </dd>
 <pre>
           SIDE is CHARACTER*1
           = 'L': apply Q or Q**T from the Left;
@@ -121,18 +119,16 @@ if SIDE
           = 0:  successful exit
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2013</dd></dl>
+<dd> November 2013</dd></dl>
 <p> Definition at line 168 of file sgemqrt.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

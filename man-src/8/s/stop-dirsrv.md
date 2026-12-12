@@ -21,7 +21,7 @@ description: "stop-dirsrv – stop script for Directory Server"
 <p>Sample usage:</p>
 <dl>
 <dt><code>stop-dirsrv example</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p>stop-dirsrv was written by the 389 Project.</p>
 <h2>Reporting Bugs</h2>

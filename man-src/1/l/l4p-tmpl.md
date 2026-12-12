@@ -5,6 +5,7 @@ name: "l4p-tmpl"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-l4p-tmpl/"
+description: "l4p-tmpl - Print out a Log4perl template configuration"
 ---
 
 <pre>

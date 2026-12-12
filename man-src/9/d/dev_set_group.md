@@ -4,6 +4,7 @@ name: "dev_set_group"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_set_group/"
+description: "dev_set_group - Change group this device belongs to"
 ---
 
 dev_set_group - Change group this device belongs to
@@ -15,7 +16,7 @@ dev_set_group - Change group this device belongs to
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
  
 
  <i>new_group</i>

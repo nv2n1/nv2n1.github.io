@@ -114,7 +114,7 @@ description: "esmtp – libESMTP to Sendmail compatibility interface"
 <h2>FILES</h2>
 <dl>
 <dt>
-&nbsp;<wbr>~/.esmtprc</dt>
+&nbsp;~/.esmtprc</dt>
 <dd> User configuration file. Only read if no configuration file is specified on the command line. </dd>
 <dt>/etc/esmtprc</dt>
 <dd> System configuration file. Only read if no configuration file is specified on the command line and there is no user configuration file. </dd>

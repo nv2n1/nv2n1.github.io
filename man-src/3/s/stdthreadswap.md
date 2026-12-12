@@ -4,6 +4,7 @@ name: "stdthreadswap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdthreadswap/"
+description: "std::thread::swap - std::thread::swap"
 ---
 
 std::thread::swap - std::thread::swap
@@ -56,17 +57,17 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;thread 1 id: 1892 
-&nbsp;<wbr>&nbsp;thread 2 id: 2584 
-&nbsp;<wbr>&nbsp;after std::swap(t1, t2): 
-&nbsp;<wbr>&nbsp;thread 1 id: 2584 
-&nbsp;<wbr>&nbsp;thread 2 id: 1892 
-&nbsp;<wbr>&nbsp;after t1.swap(t2): 
-&nbsp;<wbr>&nbsp;thread 1 id: 1892 
-&nbsp;<wbr>&nbsp;thread 2 id: 2584
+&nbsp;&nbsp;thread 1 id: 1892 
+&nbsp;&nbsp;thread 2 id: 2584 
+&nbsp;&nbsp;after std::swap(t1, t2): 
+&nbsp;&nbsp;thread 1 id: 2584 
+&nbsp;&nbsp;thread 2 id: 1892 
+&nbsp;&nbsp;after t1.swap(t2): 
+&nbsp;&nbsp;thread 1 id: 1892 
+&nbsp;&nbsp;thread 2 id: 2584
 
 <h2>See also</h2>
 
 std::swap(std::thread) specializes the std::swap algorithm 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

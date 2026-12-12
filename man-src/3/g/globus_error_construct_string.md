@@ -22,8 +22,7 @@ description: "globus_error_string.h –"
 <p> Allocate and initialize an error of type GLOBUS_ERROR_TYPE_STRING </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>base_source</i><br/>
+<dd> <i>base_source</i><br/>
  <i>base_cause</i><br/>
  <i>fmt</i><br/>
  <i>&#8230;</i></dd></dl>

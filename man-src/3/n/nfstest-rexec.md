@@ -125,8 +125,7 @@ an infinite timeout is used
 <h3>proc_requests(fd, conn)</h3>
 <p>Main remote procedure server </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>fd:</code></dt>
 <dd>File descriptor for logfile</dd>
 <dt><code>conn:</code></dt>

@@ -25,6 +25,5 @@ description: "mwaw2svg – convert Mac drawing into SVG"
 <dd> Outputs mwaw2svg version.</dd></dl>
 <h3>Note:</h3>
 <dl>
-<dt>
-</dt><dd> the content of the first drawing/slide is sent to stdout if neither <code>-b</code> nor <code>-o</code> options are given. </dd>
+<dd> the content of the first drawing/slide is sent to stdout if neither <code>-b</code> nor <code>-o</code> options are given. </dd>
 </dl>

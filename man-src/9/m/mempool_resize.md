@@ -13,8 +13,7 @@ description: "mempool_resize – resize an existing memory pool"
 <h2>Arguments</h2>
 <p><i>pool</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to the memory pool which was allocated via <code>mempool_create</code>.</dd></dl>
+<dd>pointer to the memory pool which was allocated via <code>mempool_create</code>.</dd></dl>
 <p> <i>new_min_nr</i></p>
 <dl>
 <dd>the new minimum number of elements guaranteed to be allocated for this pool.</dd></dl>

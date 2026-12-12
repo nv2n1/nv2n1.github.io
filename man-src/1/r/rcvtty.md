@@ -20,8 +20,7 @@ description: "rcvtty – report new mail"
 <p> The switch <code>-width</code> <i>columns</i> may be given to specify the width of the scan line. The default is to use the width of the terminal. </p>
 <p> In addition to the standard format escapes described in <i><a href="/docs/linux/man/5-mh-format/">mh-format</a></i>(5), <code>rcvtty</code> also recognizes the following additional <i>component</i> escapes: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Escape    Returns  Description
 body      string   the (compressed) first part of the body

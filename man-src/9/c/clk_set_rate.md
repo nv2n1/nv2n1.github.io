@@ -4,6 +4,7 @@ name: "clk_set_rate"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-clk_set_rate/"
+description: "clk_set_rate - set the clock rate for a clock source"
 ---
 
 clk_set_rate - set the clock rate for a clock source
@@ -15,7 +16,7 @@ clk_set_rate - set the clock rate for a clock source
 <h2>Arguments</h2>
 
 <i>clk</i>
-<dl><dd></dd><dd>clock source</dd></dl>
+<dl><dd>clock source</dd></dl>
  
 
  <i>rate</i>

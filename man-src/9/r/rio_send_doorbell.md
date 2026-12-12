@@ -13,8 +13,7 @@ description: "rio_send_doorbell – Send a doorbell message to a device"
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device</dd></dl>
+<dd>RIO device</dd></dl>
 <p> <i>data</i></p>
 <dl>
 <dd>Doorbell message data</dd></dl>

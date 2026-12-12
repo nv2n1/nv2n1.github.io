@@ -16,13 +16,13 @@ description: "fusecompress – mounts an compressed virtual filesystem"
 <p> Compression type (or uncompressed state) of files in the rootDir is not changed during work. Use fusecompress_offline if you want to decompress file(s) or change compression type of the file(s). </p>
 <p> <code>Examples:</code> </p>
 <p> Storage directory is /tmp/fc and mount point is /mnt/fc in all following examples. </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>o Mount directory</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>fusecompress /tmp/fc /mnt/fc</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>o Unmount directory</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>fusermount -u /mnt/fc</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>o Mount directory</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fusecompress /tmp/fc /mnt/fc</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>o Unmount directory</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fusermount -u /mnt/fc</p>
 <p> <code>Tips and tricks:</code> </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>How to obtain compression ratio?</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>o<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Run this command in the mountPoint directory when mounted with FuseCompress:</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>How to obtain compression ratio?</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>o<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Run this command in the mountPoint directory when mounted with FuseCompress:</p>
 <pre>
                         du -sh # actual size on disk
                         du -sh --apparent-size # actual size of files
@@ -34,11 +34,11 @@ description: "fusecompress – mounts an compressed virtual filesystem"
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Prints help.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Prints version.</dd>
-<dt><code>-o, &#8211;options</code></dt>
+<dt><code>-o, --options</code></dt>
 <dd>
 <p> <code>fc_c:arg</code> set compression method (lzo/bzip2/zlib/lzma) (default:zlib) </p>
 <p> <code>fc_b:arg</code> set size of the blocks in kilobytes (default:100) </p>
@@ -54,7 +54,7 @@ description: "fusecompress – mounts an compressed virtual filesystem"
 <p> This option is similar to &#8216;allow_other&#8217; but file access is limited to the user mounting the filesystem and root. This option and &#8216;allow_other&#8217; are mutually exclusive. </p>
 <p> <code>nonempty</code> </p>
 <p> This option allows you to use the same directory for rootDir and mountPoint.<br/>
-&nbsp;<wbr> Lzo is the fastest, bzip2 has high compression ratio, but it is the slowest, zlib is somewhere between them in terms of speed and compression ratio and lzma has highest compression ratio, it&#8217;s compression speed is better than bzip2 and decompression is fast. The none compression method is there for testing only as it doesn&#8217;t compress data, it copies the data without any modification (fusecompress&#8217; header is added). </p>
+&nbsp; Lzo is the fastest, bzip2 has high compression ratio, but it is the slowest, zlib is somewhere between them in terms of speed and compression ratio and lzma has highest compression ratio, it&#8217;s compression speed is better than bzip2 and decompression is fast. The none compression method is there for testing only as it doesn&#8217;t compress data, it copies the data without any modification (fusecompress&#8217; header is added). </p>
 <p> Block size influences compression ratio. Bigger block size allows better compression ratio, but random access to data will be slower and memory requirements will be bigger. </p>
 </dd></dl>
 <h2>DISCLAIMER</h2>

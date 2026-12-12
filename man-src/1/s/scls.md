@@ -5,6 +5,7 @@ name: "scls"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-scls/"
+description: "scls - The scls program is used to list objects in checkpoint files."
 ---
 
 scls - The scls program is used to list objects in checkpoint files.

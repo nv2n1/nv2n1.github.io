@@ -16,31 +16,31 @@ description: "jnettop – View hosts/ports taking up the most network traffic"
 <h2>Options</h2>
 <p>These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show summary of options.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd>Show version of program.</dd>
-<dt><code>-b, &#8211;bit-units</code></dt>
+<dt><code>-b, --bit-units</code></dt>
 <dd>show BPS In bits per second, not bytes per second</dd>
-<dt><code>-c, &#8211;content-filter</code></dt>
+<dt><code>-c, --content-filter</code></dt>
 <dd>disable content filtering</dd>
-<dt><code>-d, &#8211;debug filename</code></dt>
+<dt><code>-d, --debug filename</code></dt>
 <dd>write debug information into file</dd>
-<dt><code>-f, &#8211;config-file filename</code></dt>
+<dt><code>-f, --config-file filename</code></dt>
 <dd>reads configuration from filename. defaults to ~/.jnettop. an example can be found at /usr/share/doc/jnettop/dot.jnettop. or in .jnettop file from original distribution package.</dd>
-<dt><code>-i, &#8211;interface name</code></dt>
+<dt><code>-i, --interface name</code></dt>
 <dd>capture packets on specified interface</dd>
-<dt><code>&#8211;local-aggr [none|host|port]</code></dt>
+<dt><code>--local-aggr [none|host|port]</code></dt>
 <dd>set local aggregation to specified value</dd>
-<dt><code>-n, &#8211;no-resolver</code></dt>
+<dt><code>-n, --no-resolver</code></dt>
 <dd>disable resolving of ip addresses</dd>
-<dt><code>-p, &#8211;promiscuous</code></dt>
+<dt><code>-p, --promiscuous</code></dt>
 <dd>enables promiscuous mode on the sniffed interface</dd>
-<dt><code>&#8211;remote-aggr [none|host|port]</code></dt>
+<dt><code>--remote-aggr [none|host|port]</code></dt>
 <dd>set remote aggregation to specified value</dd>
-<dt><code>-s, &#8211;select-rule name</code></dt>
+<dt><code>-s, --select-rule name</code></dt>
 <dd>selects one of the rules defined in .jnettop configuration file (by it&#8217;s name)</dd>
-<dt><code>-x, &#8211;filter rule</code></dt>
+<dt><code>-x, --filter rule</code></dt>
 <dd>allows for specification of custom filtering rule. this allows for <code>tcpdump(1)</code> style syntax. don&#8217;t forget to enclolse the filter into quotes when running from a shell.</dd></dl>
 <h2>Configuration</h2>
 <p>Program looks for settings in the file specified by parameter <code>-f</code>, which defaults to ~/.jnettop. Configuration file is an ordinary text file with keywords and their arguments. You HAVE to enclose arguments into double quotes. Available keywords are:</p>
@@ -83,6 +83,6 @@ description: "jnettop – View hosts/ports taking up the most network traffic"
 <dl>
 <dd>variable &quot;intranet&quot; &quot;net 192.168.0.0/16 or 10.0.0.0/8 or 172.16.0.0/12&quot;</dd></dl>
 <dt>For more information, see README file or .jnettop example configuration file included in distribution.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p>This manual page was originally written by Ari Pollak &lt;ari [at] debian.org&gt;, for the Debian GNU/Linux system. Small changes were introduced by Jakub Skopal &lt;j@kubs.cz&gt;</p>

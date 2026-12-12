@@ -26,7 +26,7 @@ description: "csyequb.f –"
  choice of S puts the condition number of B within a factor N of the
  smallest possible condition number over all possible diagonal
  scalings.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -66,7 +66,7 @@ description: "csyequb.f –"
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value
  &gt; 0: if INFO = i, the i-th diagonal element is nonpositive.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -79,9 +79,9 @@ description: "csyequb.f –"
 <p> <code>References: </code></p>
 <dl COMPACT>
 <dd>Livne, O.E. and Golub, G.H., &#8216;Scaling by Binormalization&#8217;, </dd>
-<p>&nbsp;<wbr>Numerical Algorithms, vol. 35, no. 1, pp. 97-120, January 2004.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>DOI 10.1023/B:NUMA.0000016606.32820.69&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Tech report version:&nbsp;<wbr><a rel="nofollow" href="http://ruready.utah.edu/archive/papers/bin.pdf">http://ruready.utah.edu/archive/papers/bin.pdf</a>&nbsp;<wbr></dl>
+<p>&nbsp;Numerical Algorithms, vol. 35, no. 1, pp. 97-120, January 2004.&nbsp; </p>
+<p>&nbsp;DOI 10.1023/B:NUMA.0000016606.32820.69&nbsp; </p>
+<p>&nbsp;Tech report version:&nbsp;<a rel="nofollow" href="http://ruready.utah.edu/archive/papers/bin.pdf">http://ruready.utah.edu/archive/papers/bin.pdf</a>&nbsp;</dl>
 <p> Definition at line 137 of file csyequb.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

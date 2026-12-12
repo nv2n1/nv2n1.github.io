@@ -4,14 +4,15 @@ name: "ncl_c_ftcurvs1"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_ftcurvs1/"
+description: "c_ftcurvs1 - calculate values for a smoothing spline for data in the plane."
 ---
 
 c_ftcurvs1 - calculate values for a smoothing spline for data in the plane.
 <h2>Function Prototype</h2>int c_ftcurvs1(int, float [], float [], int, float [], 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int, float, float, float&nbsp;<wbr>[], float&nbsp;<wbr>[]);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int, float, float, float&nbsp;[], float&nbsp;[]);
 <h2>Synopsis</h2>int c_ftcurvs1(int n, float xi[], float yi[], int dflg, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>float d[], int m, float xl, float xr,&nbsp;<wbr> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>float xo[], float yo[])
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float d[], int m, float xl, float xr,&nbsp; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float xo[], float yo[])
 <h2>Description</h2><dl COMPACT><dt>n
 </dt><dd>The number of input data points. (n &gt; 1)
 </dd><dt>xi

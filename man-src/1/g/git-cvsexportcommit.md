@@ -23,63 +23,49 @@ git cvsexportcommit[-h][-u][-v][-c][-P][-p][-a][-d cvsroot]
 <h2>OPTIONS</h2>
 <p> -c</p>
 <dl>
-<dt>
-</dt><dd> Commit automatically if the patch applied cleanly. It will not commit if any hunks fail to apply or there were other problems.</dd></dl>
+<dd> Commit automatically if the patch applied cleanly. It will not commit if any hunks fail to apply or there were other problems.</dd></dl>
 <p> -p</p>
 <dl>
-<dt>
-</dt><dd> Be pedantic (paranoid) when applying patches. Invokes patch with &#8211;fuzz=0</dd></dl>
+<dd> Be pedantic (paranoid) when applying patches. Invokes patch with &#8211;fuzz=0</dd></dl>
 <p> -a</p>
 <dl>
-<dt>
-</dt><dd> Add authorship information. Adds Author line, and Committer (if different from Author) to the message.</dd></dl>
+<dd> Add authorship information. Adds Author line, and Committer (if different from Author) to the message.</dd></dl>
 <p> -d</p>
 <dl>
-<dt>
-</dt><dd> Set an alternative CVSROOT to use. This corresponds to the CVS -d parameter. Usually users will not want to set this, except if using CVS in an asymmetric fashion.</dd></dl>
+<dd> Set an alternative CVSROOT to use. This corresponds to the CVS -d parameter. Usually users will not want to set this, except if using CVS in an asymmetric fashion.</dd></dl>
 <p> -f</p>
 <dl>
-<dt>
-</dt><dd> Force the merge even if the files are not up to date.</dd></dl>
+<dd> Force the merge even if the files are not up to date.</dd></dl>
 <p> -P</p>
 <dl>
-<dt>
-</dt><dd> Force the parent commit, even if it is not a direct parent.</dd></dl>
+<dd> Force the parent commit, even if it is not a direct parent.</dd></dl>
 <p> -m</p>
 <dl>
-<dt>
-</dt><dd> Prepend the commit message with the provided prefix. Useful for patch series and the like.</dd></dl>
+<dd> Prepend the commit message with the provided prefix. Useful for patch series and the like.</dd></dl>
 <p> -u</p>
 <dl>
-<dt>
-</dt><dd> Update affected files from CVS repository before attempting export.</dd></dl>
+<dd> Update affected files from CVS repository before attempting export.</dd></dl>
 <p> -k</p>
 <dl>
-<dt>
-</dt><dd> Reverse CVS keyword expansion (e.g. $Revision: 1.2.3.4$ becomes $Revision$) in working CVS checkout before applying patch.</dd></dl>
+<dd> Reverse CVS keyword expansion (e.g. $Revision: 1.2.3.4$ becomes $Revision$) in working CVS checkout before applying patch.</dd></dl>
 <p> -w</p>
 <dl>
-<dt>
-</dt><dd> Specify the location of the CVS checkout to use for the export. This option does not require GIT_DIR to be set before execution if the current directory is within a Git repository. The default is the value of <i>cvsexportcommit.cvsdir</i>.</dd></dl>
+<dd> Specify the location of the CVS checkout to use for the export. This option does not require GIT_DIR to be set before execution if the current directory is within a Git repository. The default is the value of <i>cvsexportcommit.cvsdir</i>.</dd></dl>
 <p> -W</p>
 <dl>
-<dt>
-</dt><dd> Tell cvsexportcommit that the current working directory is not only a Git checkout, but also the CVS checkout. Therefore, Git will reset the working directory to the parent commit before proceeding.</dd></dl>
+<dd> Tell cvsexportcommit that the current working directory is not only a Git checkout, but also the CVS checkout. Therefore, Git will reset the working directory to the parent commit before proceeding.</dd></dl>
 <p> -v</p>
 <dl>
-<dt>
-</dt><dd> Verbose.</dd></dl>
+<dd> Verbose.</dd></dl>
 <h2>CONFIGURATION</h2>
 <p> cvsexportcommit.cvsdir</p>
 <dl>
-<dt>
-</dt><dd> The default location of the CVS checkout to use for the export.</dd></dl>
+<dd> The default location of the CVS checkout to use for the export.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Merge one patch into CVS</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ export GIT_DIR=~/project/.git
 $ cd ~/project_cvs_checkout
@@ -91,8 +77,7 @@ $ cvs commit -F .msg &lt;files&gt;
 <p> Merge one patch into CVS (-c and -w options). The working directory is within the Git Repo</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         $ git cvsexportcommit -v -c -w ~/project_cvs_checkout &lt;commit-sha1&gt;
 </pre>
@@ -101,8 +86,7 @@ $ cvs commit -F .msg &lt;files&gt;
 <p> Merge pending patches into CVS automatically &#8212; only if you really know what you are doing</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ export GIT_DIR=~/project/.git
 $ cd ~/project_cvs_checkout

@@ -13,8 +13,7 @@ description: "proc_print_scsidevice – return data about this host"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>A scsi device</dd></dl>
+<dd>A scsi device</dd></dl>
 <p> <i>data</i></p>
 <dl>
 <dd>struct seq_file to output to.</dd></dl>

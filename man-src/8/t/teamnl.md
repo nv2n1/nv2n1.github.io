@@ -15,7 +15,7 @@ description: "teamnl — team network device Netlink interface tool"
 <p>teamnl is a tool enabling interaction with a team device via the team driver Netlink interface. This tools serves mainly for debugging purposes. Note that it makes no sense to use this tool to change options on team device controlled by a teamd instance.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Print help text to console and exit.</dd>
 <dt><code>-p ifname</code><i>, &#8211;port_name ifname</i></dt>
 <dd>Select per-port option of provided interface name.</dd>

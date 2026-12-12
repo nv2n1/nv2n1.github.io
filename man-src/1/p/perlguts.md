@@ -162,7 +162,7 @@ s[len + newlen] = &#8216;\0&#8217;; SvCUR_set(sv, len + newlen); SvUTF8_off(sv);
 <p> To free an SV that you&#8217;ve created, call <code>&quot;SvREFCNT_dec(SV*)&quot;</code>. Normally this call is not necessary (see ``Reference Counts and Mortality&#8217;&#8216;).  </p>
 <h3>Offsets</h3>
 <p> Perl provides the function <code>&quot;sv_chop&quot;</code> to efficiently remove characters from the beginning of a string; you give it an SV and a pointer to somewhere inside the PV, and it discards everything before the pointer. The efficiency comes by means of a little hack: instead of actually removing the characters, <code>&quot;sv_chop&quot;</code> sets the flag <code>&quot;OOK&quot;</code> (offset OK) to signal to other functions that the offset hack is in effect, and it moves the PV pointer (called <code>&quot;SvPVX&quot;</code>) forward by the number of bytes chopped off, and adjusts <code>&quot;SvCUR&quot;</code> and <code>&quot;SvLEN&quot;</code> accordingly. (A portion of the space between the old and new PV pointers is used to store the count of chopped bytes.) </p>
-<p> Hence, at this point, the start of the buffer that we allocated lives at <code>&quot;SvPVX(sv) &#8211; SvIV(sv)&quot;</code> in memory and the PV pointer is pointing into the middle of this allocated storage. </p>
+<p> Hence, at this point, the start of the buffer that we allocated lives at <code>&quot;SvPVX(sv) -- SvIV(sv)&quot;</code> in memory and the PV pointer is pointing into the middle of this allocated storage. </p>
 <p> This is best demonstrated by example. Normally copy-on-write will prevent the substitution from operator from using this hack, but if you can craft a string for which copy-on-write is not possible, you can see it in play. In the current implementation, the final byte of a string buffer is used as a copy-on-write reference count. If the buffer is not big enough, then copy-on-write is skipped. First have a look at an empty string: </p>
 <pre><code>  % ./perl -Ilib -MDevel::Peek -le '$a=&quot;&quot;; $a .= &quot;&quot;; Dump $a'
   SV = PV(0x7ffb7c008a70) at 0x7ffb7c030390
@@ -721,16 +721,16 @@ s[len + newlen] = &#8216;\0&#8217;; SvCUR_set(sv, len + newlen); SvUTF8_off(sv);
 <p> Inside such a <i>pseudo-block</i> the following service is available: </p>
 <dl>
 <dt>&quot;SAVEINT(int i)&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;SAVEIV(IV i)&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;SAVEI32(I32 i)&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;SAVELONG(long i)&quot;</dt>
 <dd> <p> These macros arrange things to restore the value of integer variable <code>&quot;i&quot;</code> at the end of enclosing <i>pseudo-block</i>. </p>
  </dd>
 <dt>SAVESPTR(s)</dt>
-<dd>  </dd>
+
 <dt>SAVEPPTR(p)</dt>
 <dd> <p> These macros arrange things to restore the value of pointers <code>&quot;s&quot;</code> and <code>&quot;p&quot;</code>. <code>&quot;s&quot;</code> must be a pointer of a type which survives conversion to <code>&quot;SV*&quot;</code> and back, <code>&quot;p&quot;</code> should be able to survive conversion to <code>&quot;char*&quot;</code> and back. </p>
  </dd>
@@ -770,7 +770,7 @@ s[len + newlen] = &#8216;\0&#8217;; SvCUR_set(sv, len + newlen); SvUTF8_off(sv);
 <dd> <p> Equivalent to Perl code <code>&quot;local $gv&quot;</code>. </p>
  </dd>
 <dt>&quot;AV* save_ary(GV *gv)&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;HV* save_hash(GV *gv)&quot;</dt>
 <dd> <p> Similar to <code>&quot;save_scalar&quot;</code>, but localize <code>@gv</code> and <code>%gv</code>. </p>
  </dd>
@@ -784,7 +784,7 @@ s[len + newlen] = &#8216;\0&#8217;; SvCUR_set(sv, len + newlen); SvUTF8_off(sv);
 <dd> <p> Similar to <code>&quot;save_scalar&quot;</code>, but will reinstate an <code>&quot;SV *&quot;</code>. </p>
  </dd>
 <dt>&quot;void save_aptr(AV **aptr)&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;void save_hptr(HV **hptr)&quot;</dt>
 <dd> <p> Similar to <code>&quot;save_svref&quot;</code>, but localize <code>&quot;AV *&quot;</code> and <code>&quot;HV *&quot;</code>. </p>
  </dd></dl>
@@ -1416,31 +1416,31 @@ s[len + newlen] = &#8216;\0&#8217;; SvCUR_set(sv, len + newlen); SvUTF8_off(sv);
 <dd> <p> Which of the various <code>*OP</code> structures this op uses. This should be one of the <code>&quot;OA_*&quot;</code> constants from <i>op.h</i>, namely </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>OA_BASEOP</dt>
-<dd>  </dd>
+
 <dt>OA_UNOP</dt>
-<dd>  </dd>
+
 <dt>OA_BINOP</dt>
-<dd>  </dd>
+
 <dt>OA_LOGOP</dt>
-<dd>  </dd>
+
 <dt>OA_LISTOP</dt>
-<dd>  </dd>
+
 <dt>OA_PMOP</dt>
-<dd>  </dd>
+
 <dt>OA_SVOP</dt>
-<dd>  </dd>
+
 <dt>OA_PADOP</dt>
-<dd>  </dd>
+
 <dt>OA_PVOP_OR_SVOP</dt>
 <dd> <p> This should be interpreted as &#8216;<code>&quot;PVOP&quot;</code>&#8216; only. The <code>&quot;_OR_SVOP&quot;</code> is because the only core <code>&quot;PVOP&quot;</code>, <code>&quot;OP_TRANS&quot;</code>, can sometimes be a <code>&quot;SVOP&quot;</code> instead. </p>
  </dd>
 <dt>OA_LOOP</dt>
-<dd>  </dd>
+
 <dt>OA_COP</dt>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <dl>
 <dd> <p> The other <code>&quot;OA_*&quot;</code> constants should not be used. </p>

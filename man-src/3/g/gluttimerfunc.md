@@ -14,29 +14,29 @@ description: "glutTimerFunc – Sets the Timer callback for the current window."
 <p>In openglut.h Ft void Fn glutTimerFunc unsigned int msec void( *callback )( int data ) int data</p>
 <h2>Parameters</h2>
 <p>Bf Em<br/>
-&nbsp;<wbr>msec Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Milliseconds till invocation. </p>
+&nbsp;msec Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Milliseconds till invocation. </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>callback Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Client function for timer event. </p>
+&nbsp;callback Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Client function for timer event. </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>data Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Arbitrary data;&nbsp;<wbr>passed to&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>callback Ef<br/>
-&nbsp;<wbr>.</p>
+&nbsp;data Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Arbitrary data;&nbsp;passed to&nbsp; Bf Sy<br/>
+&nbsp;callback Ef<br/>
+&nbsp;.</p>
 <h2>Description</h2>
 <p>After Bf Em<br/>
-&nbsp;<wbr>at least Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>msec Ef<br/>
-&nbsp;<wbr>milliseconds, OpenGLUT will call Bf Sy<br/>
-&nbsp;<wbr>callback Ef<br/>
-&nbsp;<wbr>, passing in your user-supplied Bf Sy<br/>
-&nbsp;<wbr>data Ef<br/>
-&nbsp;<wbr>parameter.&nbsp;<wbr>&nbsp;<wbr>OpenGLUT will call your function only once. </p>
+&nbsp;at least Ef<br/>
+&nbsp;&nbsp; Bf Sy<br/>
+&nbsp;msec Ef<br/>
+&nbsp;milliseconds, OpenGLUT will call Bf Sy<br/>
+&nbsp;callback Ef<br/>
+&nbsp;, passing in your user-supplied Bf Sy<br/>
+&nbsp;data Ef<br/>
+&nbsp;parameter.&nbsp;&nbsp;OpenGLUT will call your function only once. </p>
 <p> This callback is Bf Em<br/>
-&nbsp;<wbr>not Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>bound to any window. </p>
+&nbsp;not Ef<br/>
+&nbsp;&nbsp;bound to any window. </p>
 <h2>Caveats</h2>
 <p>Unlike most other callbacks, timers only occur once. </p>
 <p> Unlike most other callbacks, you cannot deregister a timer callback. </p>

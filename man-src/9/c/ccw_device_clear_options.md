@@ -13,8 +13,7 @@ description: "ccw_device_clear_options – clear some options"
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>device for which the options are to be cleared</dd></dl>
+<dd>device for which the options are to be cleared</dd></dl>
 <p> <i>flags</i></p>
 <dl>
 <dd>options to be cleared</dd></dl>

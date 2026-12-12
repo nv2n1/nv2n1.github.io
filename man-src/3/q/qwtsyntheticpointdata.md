@@ -32,7 +32,7 @@ description: "QwtSyntheticPointData –"
 <p> If the interval is invalid, the points are calculated for the &#8216;rectangle of interest&#8217;, what normally is the displayed area on the plot canvas. In this mode you get different levels of detail, when zooming in/out. </p>
 <p> <code>Example</code></p>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <p> The following example shows how to implement a sinus curve. </p>
 <pre>#include &lt;cmath&gt;
 #include &lt;qwt_series_data.h&gt;
@@ -63,7 +63,7 @@ int main(int argc, char **argv)
  plot.show();
  return a.exec();
 }</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Constructor &amp; Destructor Documentation</h2>
 <h3>QwtSyntheticPointData::QwtSyntheticPointData (size_tsize, const <code>QwtInterval</code> &amp;interval = <code>QwtInterval</code>())</h3>
 <p>Constructor </p>
@@ -91,7 +91,7 @@ int main(int argc, char **argv)
 <h3>QRectF QwtSyntheticPointData::rectOfInterest () const</h3>
 <p><code>Returns:</code></p>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>setRectOfInterest()</code></dd></dl>

@@ -10,7 +10,7 @@ description: "fakechroot – gives a fake chroot environment"
 
 <p> fakechroot &#8211; gives a fake chroot environment </p>
 <h2>SYNOPSIS</h2>
-<p> <code>fakechroot</code> [<code>-s</code>|<code>&#8211;use-system-libs</code>] [<code>-l</code>|<code>&#8211;lib</code>&nbsp;<wbr><i>library</i>] [<code>&#8212;</code>] [<i>command</i>]</p>
+<p> <code>fakechroot</code> [<code>-s</code>|<code>--use-system-libs</code>] [<code>-l</code>|<code>--lib</code>&nbsp;<i>library</i>] [<code>&#8212;</code>] [<i>command</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> fakechroot runs a command in an environment were is additional possibility to use <i><a href="/docs/linux/man/8-chroot/">chroot</a></i>(8) command without root privileges. This is useful for allowing users to create own chrooted environment with possibility to install another packages without need for root privileges. </p>
 <p> fakechroot replaces more library functions (<i><a href="/docs/linux/man/2-chroot/">chroot</a></i>(2), <i><a href="/docs/linux/man/2-open/">open</a></i>(2), etc.) by ones that simulate the effect the real library functions would have had, had the user really been in chroot. These wrapper functions are in a shared library <i>/usr/lib/fakechroot/libfakechroot.so</i> which is loaded through the <code>LD_PRELOAD</code> mechanism of the dynamic loader. (See <i><a href="/docs/linux/man/8-ld-so/">ld.so</a></i>(8)) </p>
@@ -23,9 +23,9 @@ description: "fakechroot – gives a fake chroot environment"
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-l</code> <i>library</i>|<code>&#8211;lib</code> <i>library</i></dt>
+<dt><code>-l</code> <i>library</i>|<code>--lib</code> <i>library</i></dt>
 <dd> Specify an alternative wrapper library.</dd>
-<dt><code>-s</code>|<code>&#8211;use-system-libs</code></dt>
+<dt><code>-s</code>|<code>--use-system-libs</code></dt>
 <dd> Use system libraries before chroot&#8217;s libraries. This might be a workaround if system dynamic linker (<i>/lib/ld-linux.so.2</i> for Linux) can not load <i>libc.so</i> from fake chroot. </dd>
 <p> Try this setting if you noticed following errors: </p>
 <pre>
@@ -96,7 +96,7 @@ description: "fakechroot – gives a fake chroot environment"
 <dt>o</dt>
 <dd> <i>/lib/ld-linux.so.2</i> is always loaded from real environment. This path is hardcoded by linker for all binaries.</dd>
 <dt>o</dt>
-<dd> Every command executed within fakechroot needs to be linked to the same version of the C library as fakechroot itself. If the libraries in chroot are not compatible, try to use <code>&#8211;use-system-libs</code> option.</dd>
+<dd> Every command executed within fakechroot needs to be linked to the same version of the C library as fakechroot itself. If the libraries in chroot are not compatible, try to use <code>--use-system-libs</code> option.</dd>
 <dt>o</dt>
 <dd> You can provide symlinks to the outside. The symlink have to be created before chroot is called. It can be useful for accessing the real <i>/proc</i> and <i>/dev</i> directory. You can also set the <code>FAKECHROOT_EXCLUDE_PATH</code> environment variable: </dd>
 <pre>

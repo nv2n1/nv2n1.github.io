@@ -54,21 +54,21 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;trunc(+2.7) = 2.000000<br/>
-&nbsp;<wbr>&nbsp;trunc(-2.9) = -2.000000<br/>
-&nbsp;<wbr>&nbsp;trunc(-0.0) = -0.000000<br/>
-&nbsp;<wbr>&nbsp;trunc(-Inf) = -inf</p>
+<p>&nbsp;&nbsp;trunc(+2.7) = 2.000000<br/>
+&nbsp;&nbsp;trunc(-2.9) = -2.000000<br/>
+&nbsp;&nbsp;trunc(-0.0) = -0.000000<br/>
+&nbsp;&nbsp;trunc(-Inf) = -inf</p>
 <h2>See also</h2>
 <p>floor<br/>
 floorf<br/>
 floorl nearest integer not greater than the given value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 ceil<br/>
 ceilf<br/>
 ceill nearest integer not less than the given value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 round<br/>
@@ -80,7 +80,7 @@ lroundl<br/>
 llround<br/>
 llroundf<br/>
 llroundl nearest integer, rounding away from zero in halfway cases<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>

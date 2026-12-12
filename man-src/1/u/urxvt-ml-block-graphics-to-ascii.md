@@ -5,6 +5,7 @@ name: "urxvt-ml-block-graphics-to-ascii"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt-ml-block-graphics-to-ascii/"
+description: "block-graphics-to-ascii - map block graphics to ascii characters"
 ---
 
 block-graphics-to-ascii - map block graphics to ascii characters 

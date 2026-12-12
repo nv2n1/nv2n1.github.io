@@ -4,6 +4,7 @@ name: "snd_pcm_limit_isa_dma_size"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_limit_isa_dma_size/"
+description: "snd_pcm_limit_isa_dma_size - Get the max size fitting with ISA DMA transfer"
 ---
 
 snd_pcm_limit_isa_dma_size - Get the max size fitting with ISA DMA transfer
@@ -15,7 +16,7 @@ snd_pcm_limit_isa_dma_size - Get the max size fitting with ISA DMA transfer
 <h2>Arguments</h2>
 
 <i>dma</i>
-<dl><dd></dd><dd>DMA number</dd></dl>
+<dl><dd>DMA number</dd></dl>
  
 
  <i>max</i>

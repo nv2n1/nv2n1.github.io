@@ -5,6 +5,7 @@ name: "geoipupdate"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-geoipupdate/"
+description: "geoipupdate - a program for updating the MaxMind GeoIP databases"
 ---
 
 geoipupdate - a program for updating the MaxMind GeoIP databases 
@@ -38,15 +39,13 @@ geoipupdate - a program for updating the MaxMind GeoIP databases
  Typically you'll want to write a weekly crontab that will run geoipupdate. Below is a sample crontab that runs geoipupdate on each Wednesday at noon: 
 
 <dl>
-<dt>
-</dt><dd> # top of crontab 
+<dd> # top of crontab 
  MAILTO=your [at] email.com 
  0 12 * * 3 BIN_DIR/geoipupdate 
  # end of crontab</dd></dl>
  To use with a proxy server, set the http_proxy environment variable. E.g.
 <dl>
-<dt>
-</dt><dd> export http_proxy=&quot;<a rel="nofollow" HREF="http://proxy-hostname:port">http://proxy-hostname:port</a>&quot;</dd></dl>
+<dd> export http_proxy=&quot;<a rel="nofollow" HREF="http://proxy-hostname:port">http://proxy-hostname:port</a>&quot;</dd></dl>
 
 <h2>RETURN CODES</h2>
 

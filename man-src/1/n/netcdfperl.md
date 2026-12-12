@@ -17,8 +17,7 @@ NetCDF::create(&quot;foo.nc&quot;, NetCDF::CLOBBER);
 <p> The functions in the netCDF version 2 library can be accessed by a Perl 5 script by replacing the `<code>nc</code>&#8216; prefix of the regular netCDF version 2 C function names with <code>NetCDF::</code>. For example, the C function <code>nccreate()</code> is available to a perl script as <code>NetCDF::create</code>. </p>
 <p> Each perl function matches, as closely as possible and necessary, its C counterpart:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>The number, order, and semantics of the arguments are identical. Note, however, that it is not necessary to specify the number of elements in an array because perl arrays carry that information.</dd>
 <dt>*</dt>

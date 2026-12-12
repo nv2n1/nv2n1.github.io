@@ -10,21 +10,21 @@ description: "tee – read from standard input and write to standard output and 
 
 <p> tee &#8211; read from standard input and write to standard output and files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>tee</code> [<i>,OPTION/</i>]&#8230; [<i>,FILE/</i>]&#8230;</p>
+<p> <code>tee</code> [<i>OPTION</i>]&#8230; [<i>FILE</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Copy standard input to each FILE, and also to standard output.</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;append</code></dt>
+<dt><code>-a</code>, <code>--append</code></dt>
 <dd> append to the given FILEs, do not overwrite</dd>
-<dt><code>-i</code>, <code>&#8211;ignore-interrupts</code></dt>
+<dt><code>-i</code>, <code>--ignore-interrupts</code></dt>
 <dd> ignore interrupt signals</dd>
 <dt><code>-p</code></dt>
 <dd> diagnose errors writing to non pipes</dd>
-<dt><code>&#8211;output-error</code>[=<i>,MODE/</i>]</dt>
+<dt><code>--output-error</code>[=<i>MODE</i>]</dt>
 <dd> set behavior on write error. See MODE below</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h3>MODE determines behavior with write errors on the outputs:</h3>
 <dl>
@@ -36,7 +36,7 @@ description: "tee – read from standard input and write to standard output and 
 <dd> exit on error writing to any output</dd>
 <dt>&#8216;exit-nopipe&#8217;</dt>
 <dd> exit on error writing to any output not a pipe</dd></dl>
-<p> The default MODE for the <code>-p</code> option is &#8216;warn-nopipe&#8217;. The default operation when <code>&#8211;output-error</code> is not specified, is to exit immediately on error writing to a pipe, and diagnose errors writing to non pipe outputs.</p>
+<p> The default MODE for the <code>-p</code> option is &#8216;warn-nopipe&#8217;. The default operation when <code>--output-error</code> is not specified, is to exit immediately on error writing to a pipe, and diagnose errors writing to non pipe outputs.</p>
 <h2>AUTHOR</h2>
 <p> Written by Mike Parker, Richard M. Stallman, and David MacKenzie.</p>
 <h2>REPORTING BUGS</h2>

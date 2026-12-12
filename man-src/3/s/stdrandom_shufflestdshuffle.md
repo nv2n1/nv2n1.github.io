@@ -4,6 +4,7 @@ name: "stdrandom_shufflestdshuffle"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrandom_shufflestdshuffle/"
+description: "std::random_shuffle,std::shuffle - std::random_shuffle,std::shuffle"
 ---
 
 std::random_shuffle,std::shuffle - std::random_shuffle,std::shuffle
@@ -59,53 +60,53 @@ Note that the implementation is not dictated by the standard, so even if you use
 
 <h2>First version</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class RandomIt &gt; 
-&nbsp;<wbr>&nbsp;void random_shuffle( RandomIt first, RandomIt last ) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typename std::iterator_traits&lt;RandomIt&gt;::difference_type i, n; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;n = last - first; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for (i = n-1; i &gt; 0; --i) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using std::swap; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swap(first[i], first[std::rand() % (i+1)]); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// rand() % (i+1) isn't actually correct, because the generated number 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// is not uniformly distributed for most values of i. A correct implementation 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// will need to essentially reimplement C++11 std::uniform_int_distribution, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// which is beyond the scope of this example. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt; class RandomIt &gt; 
+&nbsp;&nbsp;void random_shuffle( RandomIt first, RandomIt last ) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typename std::iterator_traits&lt;RandomIt&gt;::difference_type i, n; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n = last - first; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (i = n-1; i &gt; 0; --i) { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;using std::swap; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swap(first[i], first[std::rand() % (i+1)]); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// rand() % (i+1) isn't actually correct, because the generated number 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// is not uniformly distributed for most values of i. A correct implementation 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// will need to essentially reimplement C++11 std::uniform_int_distribution, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// which is beyond the scope of this example. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} 
+&nbsp;&nbsp;}
 
 <h2>Second version</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;class RandomIt, class RandomFunc&gt; 
-&nbsp;<wbr>&nbsp;void random_shuffle(RandomIt first, RandomIt last, RandomFunc&amp;&amp; r) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typename std::iterator_traits&lt;RandomIt&gt;::difference_type i, n; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;n = last - first; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for (i = n-1; i &gt; 0; --i) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using std::swap; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swap(first[i], first[r(i+1)]); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;template&lt;class RandomIt, class RandomFunc&gt; 
+&nbsp;&nbsp;void random_shuffle(RandomIt first, RandomIt last, RandomFunc&amp;&amp; r) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typename std::iterator_traits&lt;RandomIt&gt;::difference_type i, n; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n = last - first; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (i = n-1; i &gt; 0; --i) { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;using std::swap; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swap(first[i], first[r(i+1)]); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} 
+&nbsp;&nbsp;} 
 
  
 Third version 
 
  
-&nbsp;<wbr>&nbsp;template&lt;class RandomIt, class URBG&gt; 
-&nbsp;<wbr>&nbsp;void shuffle(RandomIt first, RandomIt last, URBG&amp;&amp; g) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typedef typename std::iterator_traits&lt;RandomIt&gt;::difference_type diff_t; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typedef std::uniform_int_distribution&lt;diff_t&gt; distr_t; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typedef typename distr_t::param_type param_t; 
+&nbsp;&nbsp;template&lt;class RandomIt, class URBG&gt; 
+&nbsp;&nbsp;void shuffle(RandomIt first, RandomIt last, URBG&amp;&amp; g) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef typename std::iterator_traits&lt;RandomIt&gt;::difference_type diff_t; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef std::uniform_int_distribution&lt;diff_t&gt; distr_t; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef typename distr_t::param_type param_t; 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;distr_t D; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;diff_t n = last - first; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for (diff_t i = n-1; i &gt; 0; --i) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using std::swap; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swap(first[i], first[D(g, param_t(0, i))]); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;distr_t D; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;diff_t n = last - first; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for (diff_t i = n-1; i &gt; 0; --i) { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;using std::swap; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swap(first[i], first[D(g, param_t(0, i))]); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -127,11 +128,11 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;8 6 10 4 2 3 7 1 9 5
+&nbsp;&nbsp;8 6 10 4 2 3 7 1 9 5
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;generates the next greater lexicographic permutation of a range of elements 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;generates the next greater lexicographic permutation of a range of elements 
 next_permutation <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;generates the next smaller lexicographic permutation of a range of elements 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;generates the next smaller lexicographic permutation of a range of elements 
 prev_permutation <i>(function template)</i> 

@@ -13,8 +13,7 @@ description: "trace_irq_handler_entry – called immediately before the irq acti
 <h2>Arguments</h2>
 <p><i>irq</i></p>
 <dl>
-<dd>
-</dd><dd>irq number</dd></dl>
+<dd>irq number</dd></dl>
 <p> <i>action</i></p>
 <dl>
 <dd>pointer to struct irqaction</dd></dl>

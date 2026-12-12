@@ -45,7 +45,7 @@ ZCGESV computes the solution to system of linear equations A * X = B for GE matr
  o EPS is the machine epsilon returned by DLAMCH('Epsilon')
  The value ITERMAX and BWDMAX are fixed to 30 and 1.0D+00
  respectively.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -118,7 +118,7 @@ ZCGESV computes the solution to system of linear equations A * X = B for GE matr
  zero. The factorization has been completed, but the
  factor U is exactly singular, so the solution
  could not be computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

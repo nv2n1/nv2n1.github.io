@@ -4,6 +4,7 @@ name: "stdlog2p1"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlog2p1/"
+description: "std::log2p1 - std::log2p1"
 ---
 
 std::log2p1 - std::log2p1

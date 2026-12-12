@@ -18,8 +18,7 @@ description: "gclear_ws (Clear workstation) – clears a workstation."
 <dt>ctrl_flag</dt>
 <dd>(Input) &#8211; Clear the workstation display surface. Options are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>GFLAG_COND</dt>
 <dd>Check to see if the display surface is empty. If so, do not issue a clear surface command.</dd>
 <dt>GFLAG_ALWAYS</dt>

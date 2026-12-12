@@ -4,6 +4,7 @@ name: "dpkgvendor"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgvendor/"
+description: "Dpkg::Vendor - get access to some vendor specific information"
 ---
 
 Dpkg::Vendor - get access to some vendor specific information 

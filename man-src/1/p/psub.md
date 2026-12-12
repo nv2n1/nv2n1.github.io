@@ -5,6 +5,7 @@ name: "psub"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-psub/"
+description: "psub - perform process substitution Synopsis COMMAND1 (COMMAND2|psub [-f]) Description Posix shells feature a syntax that is a mix between command..."
 ---
 
 psub - perform process substitution

@@ -14,7 +14,7 @@ description: "gst-xmllaunch – build and run a GStreamer pipeline from an XML s
 <h2>DESCRIPTION</h2>
 <p> <i>gst-xmllaunch</i> is a tool that is used to build and run a basic <i>GStreamer</i> pipeline, loading it from an XML description. You can produce the XML description using <a href="/docs/linux/man/1-gst-launch-0-10/">gst-launch-0.10</a>(1) with the -o option or by calling gst_xml_write_file() in your own app. </p>
 <p> A simple commandline looks like: </p>
-<p>&nbsp;<wbr>gst-xmllaunch my-pipeline.xml filesrc0.location=music.mp3 </p>
+<p>&nbsp;gst-xmllaunch my-pipeline.xml filesrc0.location=music.mp3 </p>
 <p> This sets the location property of the element named filesrc0 to the value &quot;music.mp3&quot;. See gst-launch(1) for syntax on setting element names, and gst-inspect to see what properties various elements have. </p>
 <p> You can pass &quot;-&quot; as the XML-FILE to read from stdin. </p>
 <p> XML-FILE can be a URI as well, thanks to the wizardry of libxml. I&#8217;m not really sure what all is supported, it seems http works just fine though. </p>
@@ -23,23 +23,23 @@ description: "gst-xmllaunch – build and run a GStreamer pipeline from an XML s
 <h2>OPTIONS</h2>
 <p> <i>gst-xmllaunch</i> accepts the following options:</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help synopsis and available FLAGS</dd>
-<dt><code>&#8211;silent</code></dt>
+<dt><code>--silent</code></dt>
 <dd> Do not output status information</dd>
-<dt><code>&#8211;exclude=TYPE, -XTYPE</code></dt>
+<dt><code>--exclude=TYPE, -XTYPE</code></dt>
 <dd> Do not output status information of TYPE</dd>
-<dt><code>&#8211;output=FILE, -oFILE</code></dt>
+<dt><code>--output=FILE, -oFILE</code></dt>
 <dd> Save XML representation of pipeline to FILE and exit</dd>
-<dt><code>&#8211;gst-info-mask=FLAGS</code></dt>
+<dt><code>--gst-info-mask=FLAGS</code></dt>
 <dd> <i>GStreamer</i> info flags to set (list with &#8211;help)</dd>
-<dt><code>&#8211;gst-debug-mask=FLAGS</code></dt>
+<dt><code>--gst-debug-mask=FLAGS</code></dt>
 <dd> <i>GStreamer</i> debugging flags to set (list with &#8211;help)</dd>
-<dt><code>&#8211;gst-mask=FLAGS</code></dt>
+<dt><code>--gst-mask=FLAGS</code></dt>
 <dd> <i>GStreamer</i> info and debugging flags to set (list with &#8211;help)</dd>
-<dt><code>&#8211;gst-plugin-spew</code></dt>
+<dt><code>--gst-plugin-spew</code></dt>
 <dd> <i>GStreamer</i> info flags to set Enable printout of errors while loading <i>GStreamer</i> plugins</dd>
-<dt><code>&#8211;gst-plugin-path=PATH</code></dt>
+<dt><code>--gst-plugin-path=PATH</code></dt>
 <dd> Add directories separated with &#8216;:&#8217; to the plugin search path</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code>gst-feedback</code>(1), <code>gst-inspect</code>(1), <code>gst-launch</code>(1), <code>gst-typefind</code>(1)</p>

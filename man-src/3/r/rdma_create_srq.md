@@ -4,6 +4,7 @@ name: "rdma_create_srq"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_create_srq/"
+description: "rdma_create_srq - Allocate a shared receive queue."
 ---
 
 rdma_create_srq - Allocate a shared receive queue.

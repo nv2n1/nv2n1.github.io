@@ -4,6 +4,7 @@ name: "curlopt_sslengine_default"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-curlopt_sslengine_default/"
+description: "CURLOPT_SSLENGINE_DEFAULT - make SSL engine default"
 ---
 
 CURLOPT_SSLENGINE_DEFAULT - make SSL engine default

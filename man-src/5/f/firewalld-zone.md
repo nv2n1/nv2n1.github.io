@@ -88,7 +88,7 @@ description: "firewalld.zone – firewalld zone configuration files"
 <p>Is an optional empty-element tag and can be used several times to have more than one service entry enabled. A service entry has exactly one attribute: </p>
 <p> name=&quot;<i>string</i>&quot;</p>
 <dl>
-<dd>The name of the service to be enabled. To get a list of valid service names <code>firewall-cmd &#8211;list=services</code> can be used.</dd></dl>
+<dd>The name of the service to be enabled. To get a list of valid service names <code>firewall-cmd --list=services</code> can be used.</dd></dl>
 <h3>port</h3>
 <p>Is an optional empty-element tag and can be used several times to have more than one port entry. All attributes of a port entry are mandatory: </p>
 <p> port=&quot;<i>portid</i>[-<i>portid</i>]&quot;</p>
@@ -106,7 +106,7 @@ description: "firewalld.zone – firewalld zone configuration files"
 <p>Is an optional empty-element tag and can be used several times to have more than one icmp-block entry. Each icmp-block tag has exactly one mandatory attribute: </p>
 <p> name=&quot;<i>string</i>&quot;</p>
 <dl>
-<dd>The name of the Internet Control Message Protocol (ICMP) type to be blocked. To get a list of valid ICMP types <code>firewall-cmd &#8211;list=icmptypes</code> can be used.</dd></dl>
+<dd>The name of the Internet Control Message Protocol (ICMP) type to be blocked. To get a list of valid ICMP types <code>firewall-cmd --list=icmptypes</code> can be used.</dd></dl>
 <h3>icmp-block-inversion</h3>
 <p>Is an optional empty-element tag and can be used only once in a zone configuration. This flag inverts the icmp block handling. Only enabled ICMP types are accepted and all others are rejected in the zone.</p>
 <h3>masquerade</h3>

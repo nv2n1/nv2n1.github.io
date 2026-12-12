@@ -16,28 +16,28 @@ description: "PS driver – driver to create PostScript files (drivers)"
 <h3>Environment variables</h3>
 <p> Several environment variables effect the operation of the PS driver: </p>
 <p> GRASS_PSFILE </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>name of output file. If it ends with&nbsp;<wbr>&quot;.eps&quot;&nbsp;<wbr>an EPS file will be created. </p>
+<p>&nbsp;&nbsp;name of output file. If it ends with&nbsp;&quot;.eps&quot;&nbsp;an EPS file will be created. </p>
 <p> GRASS_PAPER </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>sets the screen dimensions and margins to fit a standard paper size, see also GRASS_WIDTH, GRASS_HEIGHT. </p>
+<p>&nbsp;&nbsp;sets the screen dimensions and margins to fit a standard paper size, see also GRASS_WIDTH, GRASS_HEIGHT. </p>
 <p> GRASS_WIDTH </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>defines the width of the screen, see also GRASS_HEIGHT </p>
+<p>&nbsp;&nbsp;defines the width of the screen, see also GRASS_HEIGHT </p>
 <p> GRASS_HEIGHT </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>defines the height of the screen, see also GRASS_WIDTH </p>
+<p>&nbsp;&nbsp;defines the height of the screen, see also GRASS_WIDTH </p>
 <p> GRASS_TRUECOLOR </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>if&nbsp;<wbr>&quot;TRUE&quot;, the PS driver generates color output, otherwise monochrome. </p>
+<p>&nbsp;&nbsp;if&nbsp;&quot;TRUE&quot;, the PS driver generates color output, otherwise monochrome. </p>
 <p> GRASS_LANDSCAPE </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>if&nbsp;<wbr>&quot;TRUE&quot;, the screen is rotated 90 degrees counter-clockwise so that a &quot;landscape&quot; screen fits better on dqportrait&quot; paper. </p>
+<p>&nbsp;&nbsp;if&nbsp;&quot;TRUE&quot;, the screen is rotated 90 degrees counter-clockwise so that a &quot;landscape&quot; screen fits better on dqportrait&quot; paper. </p>
 <p> GRASS_PS_HEADER </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>if&nbsp;<wbr>&quot;FALSE&quot;, the output is appended to any existing file, and no prolog or setup sections are generated. </p>
+<p>&nbsp;&nbsp;if&nbsp;&quot;FALSE&quot;, the output is appended to any existing file, and no prolog or setup sections are generated. </p>
 <p> GRASS_PS_TRAILER </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>if&nbsp;<wbr>&quot;FALSE&quot;, no trailer section is generated.</p>
+<p>&nbsp;&nbsp;if&nbsp;&quot;FALSE&quot;, no trailer section is generated.</p>
 <h3>Example</h3>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>d.mon start=PS<br/>
+<p>&nbsp;&nbsp;&nbsp;d.mon start=PS<br/>
  Display raster map and vector polygons </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>d.rast&nbsp;<wbr><i>somerastermap</i> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>d.vect map=<i>somevectormap</i>&nbsp;<wbr>color=red<br/>
+<p>&nbsp;&nbsp;&nbsp;d.rast&nbsp;<i>somerastermap</i> </p>
+<p>&nbsp;&nbsp;&nbsp;d.vect map=<i>somevectormap</i>&nbsp;color=red<br/>
  Stop the driver subsequently. This will write a file named <i>map.ps</i> to be created in your current directory: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>d.mon stop=PS </p>
+<p>&nbsp;&nbsp;&nbsp;d.mon stop=PS </p>
 <h2>NOTES</h2>
 <p> The resolution of the <i>PS</i> raster map is defined by the map extents. Use <i>g.region -p</i> to get the number of rows and cols and use the environment variables to set the PS size. If you would like a larger image, multiply both rows and cols by the same whole number to preserve the aspect ratio. </p>
 <p> GRASS_TRUECOLOR requires either PostScript level 2 or level 1 plus the colorimage and setrgbcolor operators (this is the case for colour printers which pre-date level 2 PostScript). </p>

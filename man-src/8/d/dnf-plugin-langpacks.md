@@ -17,7 +17,7 @@ This command allows user to find if language support is available for the given 
  <i></i><code> * langinfo [language1] [language2] [&#8230;]</code><br/>
 This command will show the user what packages will get installed by a given input languages.<br/>
  <i></i><code> * langlist</code><br/>
-This command will show the user what languages are already installed(enabled)&nbsp;<wbr>on the system.<br/>
+This command will show the user what languages are already installed(enabled)&nbsp;on the system.<br/>
  <i></i><code> * langinstall [language1] [language2] [&#8230;]</code><br/>
 This command will install the given input languages. If no input language is given then this<br/>
 command will try to add any missing language packages for all enabled languages on the system.<br/>
@@ -25,24 +25,24 @@ command will try to add any missing language packages for all enabled languages 
 This command will remove the given input languages.<br/>
  This plugin also provide option to enable additional languages. Just add locale code to langpacks_locale config item in /etc/dnf/plugins/langpacks.conf </p>
 <h2>Examples</h2>
-<p><code>To check if langpacks are available for language codes de, hi and language names Japanese and Portuguese&nbsp;<wbr>(Brazil).</code><br/>
-dnf langavailable de&nbsp;<wbr>&quot;Japanese&quot;&nbsp;<wbr>hi&nbsp;<wbr>&quot;Portuguese&nbsp;<wbr>(Brazil)&quot;<br/>
-<code>To check what packages will get installed for language codes de, hi and language names Japanese and Portuguese&nbsp;<wbr>(Brazil).</code><br/>
-dnf langinfo de&nbsp;<wbr>&quot;Japanese&quot;&nbsp;<wbr>hi&nbsp;<wbr>&quot;Portuguese&nbsp;<wbr>(Brazil)&quot;<br/>
+<p><code>To check if langpacks are available for language codes de, hi and language names Japanese and Portuguese&nbsp;(Brazil).</code><br/>
+dnf langavailable de&nbsp;&quot;Japanese&quot;&nbsp;hi&nbsp;&quot;Portuguese&nbsp;(Brazil)&quot;<br/>
+<code>To check what packages will get installed for language codes de, hi and language names Japanese and Portuguese&nbsp;(Brazil).</code><br/>
+dnf langinfo de&nbsp;&quot;Japanese&quot;&nbsp;hi&nbsp;&quot;Portuguese&nbsp;(Brazil)&quot;<br/>
 <code>To check what languages are already installed on your system.</code><br/>
 dnf langlist<br/>
-<code>To install the languages for language codes de, hi and language names Japanese and Portuguese&nbsp;<wbr>(Brazil).</code><br/>
-dnf langinstall de&nbsp;<wbr>&quot;Japanese&quot;&nbsp;<wbr>hi&nbsp;<wbr>&quot;Portuguese&nbsp;<wbr>(Brazil)&quot;<br/>
-<code>To remove the languages for language codes de, hi and language names Japanese and Portuguese&nbsp;<wbr>(Brazil).</code><br/>
-dnf langremove de&nbsp;<wbr>&quot;Japanese&quot;&nbsp;<wbr>hi&nbsp;<wbr>&quot;Portuguese&nbsp;<wbr>(Brazil)&quot; </p>
+<code>To install the languages for language codes de, hi and language names Japanese and Portuguese&nbsp;(Brazil).</code><br/>
+dnf langinstall de&nbsp;&quot;Japanese&quot;&nbsp;hi&nbsp;&quot;Portuguese&nbsp;(Brazil)&quot;<br/>
+<code>To remove the languages for language codes de, hi and language names Japanese and Portuguese&nbsp;(Brazil).</code><br/>
+dnf langremove de&nbsp;&quot;Japanese&quot;&nbsp;hi&nbsp;&quot;Portuguese&nbsp;(Brazil)&quot; </p>
 <h2>Notes</h2>
 <p>These commands accept language codes or language names or mix of them as a input.<br/>
 General usage for end users is like this:<br/>
-1)&nbsp;<wbr>Use langavailable command to see if required language support is available.<br/>
-2)&nbsp;<wbr>Use langinfo command to know what packages will get installed.<br/>
-3)&nbsp;<wbr>Use langlist to know if you have required language already installed or not.<br/>
-4)&nbsp;<wbr>Use langinstall to install any new available language.<br/>
-5)&nbsp;<wbr>Or Use langremove to remove any installed language. </p>
+1)&nbsp;Use langavailable command to see if required language support is available.<br/>
+2)&nbsp;Use langinfo command to know what packages will get installed.<br/>
+3)&nbsp;Use langlist to know if you have required language already installed or not.<br/>
+4)&nbsp;Use langinstall to install any new available language.<br/>
+5)&nbsp;Or Use langremove to remove any installed language. </p>
 <h2>Author</h2>
 <p>Parag Nemade</p>
 <h2>See Also</h2>

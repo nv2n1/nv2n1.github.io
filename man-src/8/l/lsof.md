@@ -4,6 +4,7 @@ name: "lsof"
 section: "8"
 letter: "l"
 url: "/docs/linux/man/8-lsof/"
+description: "lsof - list open files"
 ---
 
 lsof - list open files
@@ -71,11 +72,11 @@ In the absence of any options, <i>lsof</i> lists all open files belonging to all
 </dd><dd>If <i>c</i> begins with a `^', then the following characters specify a command name whose processes are to be ignored (excluded.)
 </dd><dd>If <i>c</i> begins and ends with a slash ('/'), the characters between the slashes are interpreted as a regular expression. Shell meta-characters in the regular expression must be quoted to prevent their interpretation by the shell. The closing slash may be followed by these modifiers:
 </dd><dd><pre> b the regular expression is a basic one.
-<br>
+<br/>
  i ignore the case of letters.
-<br>
+<br/>
  x the regular expression is an extended one
-<br>
+<br/>
  (default).</pre></dd><dd>See the <i>lsof</i> FAQ (The <b>FAQ</b> section gives its location.) for more information on basic and extended regular expressions.
 </dd><dd>The simple command specification is tested first. If that test fails, the command regular expression is applied. If the simple command test succeeds, the command regular expression test isn't made. This may result in ``no command found for regex:'' messages when lsof's <b>-V</b> option is specified.
 </dd><dt><b>+c</b><i> w</i>
@@ -159,68 +160,68 @@ In the absence of any options, <i>lsof</i> lists all open files belonging to all
 </dd><dd>Multiple addresses (up to a limit of 100) may be specified with multiple <b>-i</b> options. (A port number or service name range is counted as one address.) They are joined in a single ORed set before participating in AND option selection.
 </dd><dd>An Internet address is specified in the form (Items in square brackets are optional.):
 </dd><dd>[<i>46</i>][<i>protocol</i>][@<i>hostname</i>|<i>hostaddr</i>][:<i>service</i>|<i>port</i>]
-</dd><dd>where: <pre><br>
+</dd><dd>where: <pre><br/>
  <i>46</i> specifies the IP version, IPv4 or IPv6
-<br>
+<br/>
  that applies to the following address.
-<br>
+<br/>
  '6' may be be specified only if the UNIX
-<br>
+<br/>
  dialect supports IPv6. If neither '4' nor
-<br>
+<br/>
  '6' is specified, the following address
-<br>
+<br/>
  applies to all IP versions.
-<br>
+<br/>
  <i>protocol</i> is a protocol name - <b>TCP</b>, <b>UDP</b>
-<br>
-<br>
+<br/>
+<br/>
  <i>hostname</i> is an Internet host name. Unless a
-<br>
+<br/>
  specific IP version is specified, open
-<br>
+<br/>
  network files associated with host names
-<br>
+<br/>
  of all versions will be selected.
-<br>
+<br/>
  <i>hostaddr</i> is a numeric Internet IPv4 address in
-<br>
+<br/>
  dot form; or an IPv6 numeric address in
-<br>
+<br/>
  colon form, enclosed in brackets, if the
-<br>
+<br/>
  UNIX dialect supports IPv6. When an IP
-<br>
+<br/>
  version is selected, only its numeric
-<br>
+<br/>
  addresses may be specified.
-<br>
+<br/>
  <i>service</i> is an <i>/etc/services</i> name - e.g., <b>smtp</b> -
  or a list of them.
-<br>
+<br/>
  <i>port</i> is a port number, or a list of them.</pre></dd><dd>IPv6 options may be used only if the UNIX dialect supports IPv6. To see if the dialect supports IPv6, run <i>lsof</i> and specify the <b>-h</b> or <b>-?</b> (help) option. If the displayed description of the <b>-i</b> option contains ``[46]'' and ``IPv[46]'', IPv6 is supported.
 </dd><dd>IPv4 host names and addresses may not be specified if network file selection is limited to IPv6 with <b>-i</b> 6. IPv6 host names and addresses may not be specified if network file selection is limited to IPv4 with <b>-i</b> 4. When an open IPv4 network file's address is mapped in an IPv6 address, the open file's type will be IPv6, not IPv4, and its display will be selected by '6', not '4'.
 </dd><dd>At least one address component - <b>4,</b> <b>6,</b> <i>protocol</i>, <i>hostname</i>, <i>hostaddr</i>, or <i>service</i> - must be supplied. The `@' character, leading the host specification, is always required; as is the `:', leading the port specification. Specify either <i>hostname</i> or <i>hostaddr</i>. Specify either <i>service</i> name list or <i>port</i> number list. If a <i>service</i> name list is specified, the <i>protocol</i> may also need to be specified if the TCP, UDP and UDPLITE port numbers for the service name are different. Use any case - lower or upper - for <i>protocol</i>.
 </dd><dd><i>Service</i> names and <i>port</i> numbers may be combined in a list whose entries are separated by commas and whose numeric range entries are separated by minus signs. There may be no embedded spaces, and all service names must belong to the specified <i>protocol</i>. Since service names may contain embedded minus signs, the starting entry of a range can't be a service name; it can be a port number, however.
-</dd><dd>Here are some sample addresses: <pre><br>
+</dd><dd>Here are some sample addresses: <pre><br/>
  -i6 - IPv6 only
-<br>
+<br/>
  TCP:25 - TCP and port 25
-<br>
+<br/>
  @1.2.3.4 - Internet IPv4 host address 1.2.3.4
-<br>
+<br/>
  @[3ffe:1ebc::1]:1234 - Internet IPv6 host address
  3ffe:1ebc::1, port 1234
-<br>
+<br/>
  UDP:who - UDP who service port
-<br>
+<br/>
  TCP [at] lsof.itap:513 - TCP, port 513 and host name lsof.itap
-<br>
+<br/>
  tcp@foo:1-10,smtp,99 - TCP, ports 1 through 10,
  service name <i>smtp</i>, port 99, host name foo
-<br>
+<br/>
  tcp@bar:1-smtp - TCP, ports 1 through <i>smtp</i>, host bar
-<br>
+<br/>
  :time - either TCP, UDP or UDPLITE time service port</pre></dd><dt><b>-K</b><i> k</i>
 </dt><dd>selects the listing of tasks (threads) of processes, on dialects where task (thread) reporting is supported. (If help output - i.e., the output of the <b>-h</b> or <b>-?</b> options - shows this option, then task (thread) reporting is supported by the dialect.)
 </dd><dd>If <b>-K</b> is followed by a value, <i>k</i>, it must be ``i''. That causes <i>lsof</i> to ignore tasks, particularly in the default, list-everything case when no other options are specified.
@@ -359,20 +360,20 @@ or
 </dd><dd>The <b>-x</b> option may not be supplied without also supplying a <b>+d</b> or <b>+D</b> option.
 </dd><dt><b>-X</b>
 </dt><dd>This is a dialect-specific option.
-</dd><dt> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;AIX:
-</dt><dd></dd><dd>This IBM AIX RISC/System 6000 option requests the reporting of executed text file and shared library references.
+</dd><dt> &nbsp;&nbsp;&nbsp;&nbsp;AIX:
+</dt><dd>This IBM AIX RISC/System 6000 option requests the reporting of executed text file and shared library references.
 </dd><dd><b>WARNING:</b> because this option uses the kernel readx() function, its use on a busy AIX system might cause an application process to hang so completely that it can neither be killed nor stopped. I have never seen this happen or had a report of its happening, but I think there is a remote possibility it could happen.
 </dd><dd>By default use of readx() is disabled. On AIX 5L and above <i>lsof</i> may need setuid-root permission to perform the actions this option requests.
 </dd><dd>The <i>lsof</i> builder may specify that the <b>-X</b> option be restricted to processes whose real UID is root. If that has been done, the <b>-X</b> option will not appear in the <b>-h</b> or <b>-?</b> help output unless the real UID of the <i>lsof</i> process is root. The default <i>lsof</i> distribution allows any UID to specify <b>-X,</b> so by default it will appear in the help output.
 </dd><dd>When AIX readx() use is disabled, <i>lsof</i> may not be able to report information for all text and loader file references, but it may also avoid exacerbating an AIX kernel directory search kernel error, known as the Stale Segment ID bug.
 </dd><dd>The readx() function, used by <i>lsof</i> or any other program to access some sections of kernel virtual memory, can trigger the Stale Segment ID bug. It can cause the kernel's dir_search() function to believe erroneously that part of an in-memory copy of a file system directory has been zeroed. Another application process, distinct from <i>lsof</i>, asking the kernel to search the directory - e.g., by using <i><a HREF="/docs/linux/man/2-open/">open</a></i>(2) - can cause dir_search() to loop forever, thus hanging the application process.
 </dd><dd>Consult the <i>lsof</i> FAQ (The <b>FAQ</b> section gives its location.) and the <i>00README</i> file of the <i>lsof</i> distribution for a more complete description of the Stale Segment ID bug, its APAR, and methods for defining readx() use when compiling <i>lsof</i>.
-</dd><dt> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Linux:
-</dt><dd></dd><dd>This Linux option requests that <i>lsof</i> skip the reporting of information on all open TCP, UDP and UDPLITE IPv4 and IPv6 files.
+</dd><dt> &nbsp;&nbsp;&nbsp;&nbsp;Linux:
+</dt><dd>This Linux option requests that <i>lsof</i> skip the reporting of information on all open TCP, UDP and UDPLITE IPv4 and IPv6 files.
 </dd><dd>This Linux option is most useful when the system has an extremely large number of open TCP, UDP and UDPLITE files, the processing of whose information in the <i>/proc/net/tcp*</i> and <i>/proc/net/udp*</i> files would take <i>lsof</i> a long time, and whose reporting is not of interest.
 </dd><dd>Use this option with care and only when you are sure that the information you want <i>lsof</i> to display isn't associated with open TCP, UDP or UDPLITE socket files.
-</dd><dt> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Solaris 10 and above:
-</dt><dd></dd><dd>This Solaris 10 and above option requests the reporting of cached paths for files that have been deleted - i.e., removed with <i><a HREF="/docs/linux/man/1-rm/">rm</a></i>(1) or <i><a HREF="/docs/linux/man/2-unlink/">unlink</a></i>(2).
+</dd><dt> &nbsp;&nbsp;&nbsp;&nbsp;Solaris 10 and above:
+</dt><dd>This Solaris 10 and above option requests the reporting of cached paths for files that have been deleted - i.e., removed with <i><a HREF="/docs/linux/man/1-rm/">rm</a></i>(1) or <i><a HREF="/docs/linux/man/2-unlink/">unlink</a></i>(2).
 </dd><dd>The cached path is followed by the string ``&nbsp;(deleted)'' to indicate that the path by which the file was opened has been deleted.
 </dd><dd>Because intervening changes made to the path - i.e., renames with <i><a HREF="/docs/linux/man/1-mv/">mv</a></i>(1) or <i><a HREF="/docs/linux/man/2-rename/">rename</a></i>(2) - are not recorded in the cached path, what <i>lsof</i> reports is only the path by which the file was opened, not its possibly different final path.
 </dd><dt><b>-z</b><i> [z]</i>
@@ -476,51 +477,51 @@ This section describes the information <i>lsof</i> lists for each open file. See
 </dd><dt>FD
 </dt><dd>is the File Descriptor number of the file or:
 </dd><dd><pre> <b>cwd</b> current working directory;
-<br>
+<br/>
  <b>L</b><i>nn</i> library references (AIX);
-<br>
+<br/>
  <b>err</b> FD information error (see NAME column);
-<br>
+<br/>
  <b>jld</b> jail directory (FreeBSD);
-<br>
+<br/>
  <b>ltx</b> shared library text (code and data);
-<br>
+<br/>
  <b>Mxx</b> hex memory-mapped type number xx.
-<br>
+<br/>
  <b>m86</b> DOS Merge mapped file;
-<br>
+<br/>
  <b>mem</b> memory-mapped file;
-<br>
+<br/>
  <b>mmap</b> memory-mapped device;
-<br>
+<br/>
  <b>pd</b> parent directory;
-<br>
+<br/>
  <b>rtd</b> root directory;
-<br>
+<br/>
  <b>tr</b> kernel trace file (OpenBSD);
-<br>
+<br/>
  <b>txt</b> program text (code and data);
-<br>
+<br/>
  <b>v86</b> VP/ix mapped file;</pre></dd><dd>FD is followed by one of these characters, describing the mode under which the file is open:
-</dd><dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><b>r</b> for read access;
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><b>w</b> for write access;
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><b>u</b> for read and write access;
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>space if mode unknown and no lock
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>character follows;
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>`-' if mode unknown and lock
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>character follows.
+</dd><dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><b>r</b> for read access;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><b>w</b> for write access;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><b>u</b> for read and write access;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>space if mode unknown and no lock
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>character follows;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>`-' if mode unknown and lock
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>character follows.
 </dd><dd>The mode character is followed by one of these lock characters, describing the type of lock applied to the file:
-</dd><dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><b>N</b> for a Solaris NFS lock of unknown type;
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><b>r</b> for read lock on part of the file;
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><b>R</b> for a read lock on the entire file;
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><b>w</b> for a write lock on part of the file;
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><b>W</b> for a write lock on the entire file;
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><b>u</b> for a read and write lock of any length;
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><b>U</b> for a lock of unknown type;
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><b>x</b> for an SCO OpenServer Xenix lock on part
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>of the file;
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><b>X</b> for an SCO OpenServer Xenix lock on the entire file;
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>space if there is no lock.
+</dd><dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><b>N</b> for a Solaris NFS lock of unknown type;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><b>r</b> for read lock on part of the file;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><b>R</b> for a read lock on the entire file;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><b>w</b> for a write lock on part of the file;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><b>W</b> for a write lock on the entire file;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><b>u</b> for a read and write lock of any length;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><b>U</b> for a lock of unknown type;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><b>x</b> for an SCO OpenServer Xenix lock on part
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>of the file;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><b>X</b> for an SCO OpenServer Xenix lock on the entire file;
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>space if there is no lock.
 </dd><dd>See the <b>LOCKS</b> section for more information on the lock information character.
 </dd><dd>The FD column contents constitutes a single field for parsing in post-processing scripts.
 </dd><dt>TYPE

@@ -5,6 +5,7 @@ name: "front"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-front/"
+description: "QuantLib::Array - 1-D array used in linear algebra."
 ---
 
 QuantLib::Array - 1-D array used in linear algebra. 
@@ -69,8 +70,7 @@ QuantLib::Array - 1-D array used in linear algebra.
 
  <b>Precondition:</b>
 <dl>
-<dt>
-</dt><dd> all arrays involved in an algebraic expression must have the same size.</dd></dl>
+<dd> all arrays involved in an algebraic expression must have the same size.</dd></dl>
  
 
  
@@ -207,8 +207,7 @@ QuantLib::Array - 1-D array used in linear algebra.
 
  <b>Tests</b>
 <dl>
-<dt>
-</dt><dd> construction of arrays is checked in a number of cases</dd></dl>
+<dd> construction of arrays is checked in a number of cases</dd></dl>
  
 
  
@@ -358,4 +357,4 @@ QuantLib::Array - 1-D array used in linear algebra.
 
 
 <dt><a HREF="#lbBD">Author</a>
-</dt><dd></dd></dl>
+</dt></dl>

@@ -73,7 +73,7 @@ description: "ntfsclone – Efficiently clone, image, restore or rescue an NTFS"
 <dd> <p> Include the Windows log file in the copy. This is only useful for extracting metadata, saving or cloning a file system which was not properly unmounted from Windows. </p>
  </dd>
 <dt><code>--new-serial</code>, or</dt>
-<dd>  </dd>
+
 <dt><code>--new-half-serial</code></dt>
 <dd> <p> Set a new random serial number to the clone. The serial number is a 64 bit number used to identify the device during the mounting process, so it has to be changed to enable the original file system and the clone to be mounted at the same time on the same computer. </p>
 <p>The option <code>--new-half-serial</code> only changes the upper part of the serial number, keeping the lower part which is used by Windows unchanged. </p>

@@ -5,6 +5,7 @@ name: "clipbrowse"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-clipbrowse/"
+description: "clipbrowse - Load a URL from the clipboard into your browser."
 ---
 
 clipbrowse - Load a URL from the clipboard into your browser. 

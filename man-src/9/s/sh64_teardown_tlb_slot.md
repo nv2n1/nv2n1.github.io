@@ -13,8 +13,7 @@ description: "sh64_teardown_tlb_slot – Teardown a translation."
 <h2>Arguments</h2>
 <p><i>config_addr</i></p>
 <dl>
-<dd>
-</dd><dd>Address of TLB slot.</dd></dl>
+<dd>Address of TLB slot.</dd></dl>
 <h2>Description</h2>
 <p>Teardown any existing mapping in the TLB slot <i>config_addr</i>.</p>
 <h2>Author</h2>

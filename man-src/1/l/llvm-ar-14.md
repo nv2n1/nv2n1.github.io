@@ -67,7 +67,7 @@ description: "llvm-ar – LLVM archiver"
 <dt><code>O</code></dt>
 <dd> Display member offsets inside the archive.</dd>
 <dt><code>T</code></dt>
-<dd> Alias for <code>&#8211;thin</code>. In many ar implementations <code>T</code> has a different meaning, as specified by X/Open System interface.</dd>
+<dd> Alias for <code>--thin</code>. In many ar implementations <code>T</code> has a different meaning, as specified by X/Open System interface.</dd>
 <dt><code>v</code></dt>
 <dd> When printing <i>files</i> or the <code>archive</code> table of contents, this modifier instructs <code>llvm-ar</code> to include additional information in the output.</dd></dl>
 <h3>Modifiers (generic)</h3>
@@ -89,23 +89,19 @@ description: "llvm-ar – LLVM archiver"
 <dd> Use actual timestamps and UIDs/GIDs.</dd></dl>
 <h3>Other</h3>
 <dl>
-<dt><code>&#8211;format=&lt;type&gt;</code></dt>
+<dt><code>--format=&lt;type&gt;</code></dt>
 <dd> This option allows for default, gnu, darwin or bsd <code>&lt;type&gt;</code> to be selected. When creating an <code>archive</code>, <code>&lt;type&gt;</code> will default to that of the host machine.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print a summary of command-line options and their meanings.</dd>
 <dt><code>-M</code></dt>
 <dd> This option allows for MRI scripts to be read through the standard input stream. No other options are compatible with this option.</dd>
-<dt><code>&#8211;rsp-quoting=&lt;type&gt;</code></dt>
-<dd>
-</dd><dt><code>This option selects the quoting style &#8220;&lt;type&gt;&#8220; for response files, either</code></dt>
-<dd>
-</dd><dt><code>&#8220;posix&#8220; or &#8220;windows&#8220;. The default when on Windows is &#8220;windows&#8220;, otherwise the</code></dt>
-<dd>
-</dd><dt><code>default is &#8220;posix&#8220;.</code></dt>
-<dd>
-</dd><dt><code>&#8211;thin</code></dt>
+<dt><code>--rsp-quoting=&lt;type&gt;</code></dt>
+<dt><code>This option selects the quoting style &#8220;&lt;type&gt;&#8220; for response files, either</code></dt>
+<dt><code>&#8220;posix&#8220; or &#8220;windows&#8220;. The default when on Windows is &#8220;windows&#8220;, otherwise the</code></dt>
+<dt><code>default is &#8220;posix&#8220;.</code></dt>
+<dt><code>--thin</code></dt>
 <dd> When creating or modifying an archive, this option specifies that the <code>archive</code> will be thin. By default, archives are not created as thin archives and when modifying a thin archive, it will be converted to a regular archive.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display the version of the <code>llvm-ar</code> executable.</dd>
 <dt><code>@&lt;FILE&gt;</code></dt>
 <dd> Read command-line options and commands from response file <code>&lt;FILE&gt;</code>.</dd></dl>

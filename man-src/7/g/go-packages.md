@@ -4,6 +4,7 @@ name: "go-packages"
 section: "7"
 letter: "g"
 url: "/docs/linux/man/7-go-packages/"
+description: "go - tool for managing Go source code"
 ---
 
 go - tool for managing Go source code

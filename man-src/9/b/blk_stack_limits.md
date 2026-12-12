@@ -4,6 +4,7 @@ name: "blk_stack_limits"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_stack_limits/"
+description: "blk_stack_limits - adjust queue_limits for stacked devices"
 ---
 
 blk_stack_limits - adjust queue_limits for stacked devices
@@ -15,7 +16,7 @@ blk_stack_limits - adjust queue_limits for stacked devices
 <h2>Arguments</h2>
 
 <i>t</i>
-<dl><dd></dd><dd>the stacking driver limits (top device)</dd></dl>
+<dl><dd>the stacking driver limits (top device)</dd></dl>
  
 
  <i>b</i>

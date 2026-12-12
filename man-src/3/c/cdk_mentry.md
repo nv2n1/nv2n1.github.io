@@ -280,8 +280,7 @@ void setCDKMentryVerticalChar(
 <p></center></p>
 <dl>
 <dt><code>fieldRows</code> and</dt>
-<dd>
-</dd><dt><code>fieldWidth</code></dt>
+<dt><code>fieldWidth</code></dt>
 <dd> control the height and width of the field of the widget. If you provide a value of zero for either of the values, the field in the widget will be made as large as it can both in width and in height. If you provide a negative value, the field will be created the full height or width minus the value provided.</dd>
 <dt><code>logicalRows</code></dt>
 <dd> is the number of rows for the mentry field.</dd>
@@ -294,8 +293,7 @@ void setCDKMentryVerticalChar(
 <dt><code>shadow</code></dt>
 <dd> turns the shadow on or off around this widget.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
+<dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
 <dt><code>positionCDKMentry</code></dt>
 <dd> allows the user to move the widget around the screen via the cursor/keypad keys. See <code>cdk_position (3)</code> for key bindings.</dd>
 <dt><code>setCDKMentry</code></dt>

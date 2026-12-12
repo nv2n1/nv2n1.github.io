@@ -17,17 +17,17 @@ description: "MPD – A daemon for playing music"
 <p> Read more about MPD at &lt;<code><a rel="nofollow" href="http://www.musicpd.org/">http://www.musicpd.org/</a></code>&gt;.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Output a brief help message.</dd>
-<dt><code>&#8211;kill</code></dt>
+<dt><code>--kill</code></dt>
 <dd> Kill the currently running mpd session. The pid_file parameter must be specified in the config file for this to work.</dd>
-<dt><code>&#8211;no-daemon</code></dt>
+<dt><code>--no-daemon</code></dt>
 <dd> Don&#8217;t detach from console.</dd>
-<dt><code>&#8211;stderr</code></dt>
+<dt><code>--stderr</code></dt>
 <dd> Print messages stderr.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Verbose logging.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version information.</dd></dl>
 <h2>FILES</h2>
 <dl>

@@ -23,8 +23,7 @@ description: "Xdmx – Distributed Multi-head X server"
 <dt><code>-input </code><i>input-source</i></dt>
 <dd>This specifies the source to use for the core input devices. The choices are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>dummy</code></dt>
 <dd>A set of dummy core input drivers are used. These never generate any input events. </dd>
 <dt><code>local</code></dt>
@@ -87,8 +86,7 @@ description: "Xdmx – Distributed Multi-head X server"
 <dt><code>-param</code></dt>
 <dd>This option specifies parameters on the command line. Currently, only parameters dealing with XKEYBOARD configuration are supported. These parameters apply only to the core keyboard. Parameter values are installation-dependent. Please see <i>/usr/share/X11/xkb</i> or a similar directory for complete information.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>XkbRules</code></dt>
 <dd>Defaults to &quot;evdev&quot;. Other values may include &quot;sgi&quot; and &quot;sun&quot;. </dd>
 <dt><code>XkbModel</code></dt>

@@ -4,6 +4,7 @@ name: "ncl_tdlbla"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdlbla/"
+description: "TDLBLA - This routine is called to put labels on a particular edge of a box."
 ---
 
 TDLBLA - This routine is called to put labels on a particular edge of a box.

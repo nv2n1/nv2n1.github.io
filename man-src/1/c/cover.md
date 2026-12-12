@@ -5,6 +5,7 @@ name: "cover"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cover/"
+description: "cover - report coverage statistics"
 ---
 
 cover - report coverage statistics 

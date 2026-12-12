@@ -10,14 +10,14 @@ description: "mtx-texworks – TeXworks Startup Script"
 
 <p>&nbsp;mtx-texworks &#8211; TeXworks Startup Script </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script texworks [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script texworks [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>TeXworks Startup Script</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;start</code></dt>
+<dt><code>--start</code></dt>
 <dd> [&#8211;verbose] start texworks</dd>
-<dt><code>&#8211;test</code></dt>
+<dt><code>--test</code></dt>
 <dd> report what will happen</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

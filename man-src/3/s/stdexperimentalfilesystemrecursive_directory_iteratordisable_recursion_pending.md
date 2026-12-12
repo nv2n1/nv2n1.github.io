@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemrecursive_directory_iteratordisable_recursion_pe
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemrecursive_directory_iteratordisable_recursion_pending/"
+description: "std::experimental::filesystem::recursive_directory_iterator::disable_recursion_pending -..."
 ---
 
 std::experimental::filesystem::recursive_directory_iterator::disable_recursion_pending - std::experimental::filesystem::recursive_directory_iterator::disable_recursion_pending
@@ -59,14 +60,14 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;&quot;sandbox/a&quot; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;sandbox/a/b&quot; 
-&nbsp;<wbr>&nbsp;&quot;sandbox/syma&quot; -&gt; &quot;a&quot;
+&nbsp;&nbsp;&quot;sandbox/a&quot; 
+&nbsp;&nbsp;&nbsp;&quot;sandbox/a/b&quot; 
+&nbsp;&nbsp;&quot;sandbox/syma&quot; -&gt; &quot;a&quot;
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether the recursion is disabled for the current directory 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether the recursion is disabled for the current directory 
 recursion_pending <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;advances to the next entry 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;advances to the next entry 
 increment <i>(public member function)</i> 
 operator++ 

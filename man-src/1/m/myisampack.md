@@ -18,18 +18,14 @@ description: "myisampack – generate compressed, read-only MyISAM tables"
 <p> MySQL uses mmap() when possible to perform memory mapping on compressed tables. If mmap() does not work, MySQL falls back to normal read/write file operations. </p>
 <p> Please note the following: </p>
 <dl>
-<dt>
-</dt><dd> &bull; If the <code>mysqld</code> server was invoked with external locking disabled, it is not a good idea to invoke <code>myisampack</code> if the table might be updated by the server during the packing process. It is safest to compress tables with the server stopped.</dd></dl>
+<dd> &bull; If the <code>mysqld</code> server was invoked with external locking disabled, it is not a good idea to invoke <code>myisampack</code> if the table might be updated by the server during the packing process. It is safest to compress tables with the server stopped.</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; After packing a table, it becomes read only. This is generally intended (such as when accessing packed tables on a CD).</dd></dl>
+<dd> &bull; After packing a table, it becomes read only. This is generally intended (such as when accessing packed tables on a CD).</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>myisampack</code> does not support partitioned tables.</dd></dl>
+<dd> &bull; <code>myisampack</code> does not support partitioned tables.</dd></dl>
 <p> Invoke <code>myisampack</code> like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>myisampack [</code><i>options</i><code>] </code><i>file_name</i><code> ...</code>
 </pre>
@@ -38,59 +34,46 @@ shell&gt; <code>myisampack [</code><i>options</i><code>] </code><i>file_name</i>
 <p> After you compress a table with <code>myisampack</code>, use <code>myisamchk -rq</code> to rebuild its indexes. <code><a href="/docs/linux/man/1-myisamchk/">myisamchk</a></code>(1). </p>
 <p> <code>myisampack</code> supports the following options. It also reads option files and supports the options for processing them described at Section 4.2.2.3, &#8220;Command-Line Options that Affect Option-File Handling&#8221;. </p>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;help</code>, <code>-?</code> </dd>
+<dd> &bull; <code>--help</code>, <code>-?</code> </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;backup</code>, <code>-b</code> </dd>
+<dd> &bull; <code>--backup</code>, <code>-b</code> </dd>
 <p> Make a backup of each table&#8217;s data file using the name <i>tbl_name</i>.OLD.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;character-sets-dir=</code><i>dir_name</i> </dd>
+<dd> &bull; <code>--character-sets-dir=</code><i>dir_name</i> </dd>
 <p> The directory where character sets are installed. See Section 10.15, &#8220;Character Set Configuration&#8221;.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;debug[=</code><i>debug_options</i><code>]</code>, <code>-# [</code><i>debug_options</i><code>]</code> </dd>
+<dd> &bull; <code>--debug[=</code><i>debug_options</i><code>]</code>, <code>-# [</code><i>debug_options</i><code>]</code> </dd>
 <p> Write a debugging log. A typical <i>debug_options</i> string is d:t:o,<i>file_name</i>. The default is d:t:o. </p>
 <p> This option is available only if MySQL was built using <code>WITH_DEBUG</code>. MySQL release binaries provided by Oracle are <i>not</i> built using this option.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;force</code>, <code>-f</code> </dd>
-<p> Produce a packed table even if it becomes larger than the original or if the intermediate file from an earlier invocation of <code>myisampack</code> exists. (<code>myisampack</code> creates an intermediate file named <i>tbl_name</i>.TMD in the database directory while it compresses the table. If you kill <code>myisampack</code>, the .TMD file might not be deleted.) Normally, <code>myisampack</code> exits with an error if it finds that <i>tbl_name</i>.TMD exists. With <code>&#8211;force</code>, <code>myisampack</code> packs the table anyway.</dl>
+<dd> &bull; <code>--force</code>, <code>-f</code> </dd>
+<p> Produce a packed table even if it becomes larger than the original or if the intermediate file from an earlier invocation of <code>myisampack</code> exists. (<code>myisampack</code> creates an intermediate file named <i>tbl_name</i>.TMD in the database directory while it compresses the table. If you kill <code>myisampack</code>, the .TMD file might not be deleted.) Normally, <code>myisampack</code> exits with an error if it finds that <i>tbl_name</i>.TMD exists. With <code>--force</code>, <code>myisampack</code> packs the table anyway.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;join=</code><i>big_tbl_name</i>, <code>-j </code><i>big_tbl_name</i> </dd>
+<dd> &bull; <code>--join=</code><i>big_tbl_name</i>, <code>-j </code><i>big_tbl_name</i> </dd>
 <p> Join all tables named on the command line into a single packed table <i>big_tbl_name</i>. All tables that are to be combined <i>must</i> have identical structure (same column names and types, same indexes, and so forth). </p>
 <p> <i>big_tbl_name</i> must not exist prior to the join operation. All source tables named on the command line to be merged into <i>big_tbl_name</i> must exist. The source tables are read for the join operation but not modified.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;silent</code>, <code>-s</code> </dd>
+<dd> &bull; <code>--silent</code>, <code>-s</code> </dd>
 <p> Silent mode. Write output only when errors occur.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;test</code>, <code>-t</code> </dd>
+<dd> &bull; <code>--test</code>, <code>-t</code> </dd>
 <p> Do not actually pack the table, just test packing it.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;tmpdir=</code><i>dir_name</i>, <code>-T </code><i>dir_name</i> </dd>
+<dd> &bull; <code>--tmpdir=</code><i>dir_name</i>, <code>-T </code><i>dir_name</i> </dd>
 <p> Use the named directory as the location where <code>myisampack</code> creates temporary files.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;verbose</code>, <code>-v</code> </dd>
+<dd> &bull; <code>--verbose</code>, <code>-v</code> </dd>
 <p> Verbose mode. Write information about the progress of the packing operation and its result.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;version</code>, <code>-V</code> </dd>
+<dd> &bull; <code>--version</code>, <code>-V</code> </dd>
 <p> Display version information and exit.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;wait</code>, <code>-w</code> </dd>
+<dd> &bull; <code>--wait</code>, <code>-w</code> </dd>
 <p> Wait and retry if the table is in use. If the <code>mysqld</code> server was invoked with external locking disabled, it is not a good idea to invoke <code>myisampack</code> if the table might be updated by the server during the packing process.</dl>
 <p> The following sequence of commands illustrates a typical table compression session: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 shell &gt; ls - l station.*-rw - rw - r-- 1 jones my 994128 Apr 17 19 : 00 station.MYD - rw - rw - r-- 1 jones my 53248 Apr 17 19 : 00 station.MYI shell &gt; myisamchk - dvv station MyISAM file : station Isam - version : 2 Creation time : 1996 - 03 - 13 10 : 08 : 58 Recover time : 1997 - 02 - 02 3 : 06 : 43 Data records : 1192 Deleted blocks : 0 Datafile parts : 1192 Deleted data : 0 Datafile pointer(bytes) : 2 Keyfile pointer(bytes) : 2 Max datafile length : 54657023 Max keyfile length : 33554431 Recordlength : 834 Record format : Fixed length table description : Key Start Len Index Type Root Blocksize Rec / key 1 2 4 unique unsigned long 1024 1024 1 2 32 30 multip.text 10240 1024 1 Field Start Length Type 1 1 1 2 2 4 3 6 4 4 10 1 5 11 20 6 31 1 7 32 30 8 62 35 9 97 35 10 132 35 11 167 4 12 171 16 13 187 35 14 222 4 15 226 16 16 242 20 17 262 20 18 282 20 19 302 30 20 332 4 21 336 4 22 340 1 23 341 8 24 349 8 25 357 8 26 365 2 27 367 2 28 369 4 29 373 4 30 377 1 31 378 2 32 380 8 33 388 4 34 392 4 35 396 4 36 400 4 37 404 1 38 405 4 39 409 4 40 413 4 41 417 4 42 421 4 43 425 4 44 429 20 45 449 30 46 479 1 47 480 1 48 481 79 49 560 79 50 639 79 51 718 79 52 797 8 53 805 1 54 806 1 55 807 20 56 827 4 57 831 4 shell &gt; myisampack station.MYI
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   Compressing station.MYI : (1192 records) -
@@ -108,101 +91,79 @@ shell &gt; ls - l station.*-rw - rw - r-- 1 jones my 994128 Apr 17 19 : 00 stati
 </dd></dl>
 <p> <code>myisampack</code> displays the following kinds of information: </p>
 <dl>
-<dt>
-</dt><dd> &bull; normal </dd>
+<dd> &bull; normal </dd>
 <p> The number of columns for which no extra packing is used.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; empty-space </dd>
+<dd> &bull; empty-space </dd>
 <p> The number of columns containing values that are only spaces. These occupy one bit.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; empty-zero </dd>
+<dd> &bull; empty-zero </dd>
 <p> The number of columns containing values that are only binary zeros. These occupy one bit.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; empty-fill </dd>
+<dd> &bull; empty-fill </dd>
 <p> The number of integer columns that do not occupy the full byte range of their type. These are changed to a smaller type. For example, a BIGINT column (eight bytes) can be stored as a TINYINT column (one byte) if all its values are in the range from -128 to 127.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; pre-space </dd>
+<dd> &bull; pre-space </dd>
 <p> The number of decimal columns that are stored with leading spaces. In this case, each value contains a count for the number of leading spaces.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; end-space </dd>
+<dd> &bull; end-space </dd>
 <p> The number of columns that have a lot of trailing spaces. In this case, each value contains a count for the number of trailing spaces.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; table-lookup </dd>
+<dd> &bull; table-lookup </dd>
 <p> The column had only a small number of different values, which were converted to an ENUM before Huffman compression.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; zero </dd>
+<dd> &bull; zero </dd>
 <p> The number of columns for which all values are zero.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; Original trees </dd>
+<dd> &bull; Original trees </dd>
 <p> The initial number of Huffman trees.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; After join </dd>
+<dd> &bull; After join </dd>
 <p> The number of distinct Huffman trees left after joining trees to save some header space.</dl>
 <p> After a table has been compressed, the Field lines displayed by <code>myisamchk -dvv</code> include additional information about each column: </p>
 <dl>
-<dt>
-</dt><dd> &bull; Type </dd>
+<dd> &bull; Type </dd>
 <p> The data type. The value may contain any of the following descriptors: </p>
 <dl>
-<dt>
-</dt><dd> &bull; constant </dd>
+<dd> &bull; constant </dd>
 <p> All rows have the same value.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; no endspace </dd>
+<dd> &bull; no endspace </dd>
 <p> Do not store endspace.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; no endspace, not_always </dd>
+<dd> &bull; no endspace, not_always </dd>
 <p> Do not store endspace and do not do endspace compression for all values.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; no endspace, no empty </dd>
+<dd> &bull; no endspace, no empty </dd>
 <p> Do not store endspace. Do not store empty values.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; table-lookup </dd>
+<dd> &bull; table-lookup </dd>
 <p> The column was converted to an ENUM.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; zerofill(<i>N</i>) </dd>
+<dd> &bull; zerofill(<i>N</i>) </dd>
 <p> The most significant <i>N</i> bytes in the value are always 0 and are not stored.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; no zeros </dd>
+<dd> &bull; no zeros </dd>
 <p> Do not store zeros.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; always zero </dd>
+<dd> &bull; always zero </dd>
 <p> Zero values are stored using one bit.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> &bull; Huff tree </dd>
+<dd> &bull; Huff tree </dd>
 <p> The number of the Huffman tree associated with the column.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; Bits </dd>
+<dd> &bull; Bits </dd>
 <p> The number of bits used in the Huffman tree.</dl>
 <p> After you run <code>myisampack</code>, use <code>myisamchk</code> to re-create any indexes. At this time, you can also sort the index blocks and create statistics needed for the MySQL optimizer to work more efficiently: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>myisamchk -rq --sort-index --analyze </code><i>tbl_name</i><code>.MYI</code>
 </pre>
 </dd></dl>
 <p> After you have installed the packed table into the MySQL database directory, you should execute <code>mysqladmin flush-tables</code> to force <code>mysqld</code> to start using the new table. </p>
-<p> To unpack a packed table, use the <code>&#8211;unpack</code> option to <code>myisamchk</code>.</p>
+<p> To unpack a packed table, use the <code>--unpack</code> option to <code>myisamchk</code>.</p>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 1997, 2020, Oracle and/or its affiliates. All rights reserved. </p>
 <p> This documentation is free software; you can redistribute it and/or modify it only under the terms of the GNU General Public License as published by the Free Software Foundation; version 2 of the License. </p>

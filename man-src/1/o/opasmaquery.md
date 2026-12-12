@@ -32,236 +32,186 @@ description: "opasmaquery"
 <dd> SM management key to access remote ports. </dd>
 <dt>-o <i>otype</i></dt>
 <dd> Output type. Default is nodeinfo. </dd>
-<dt>
-</dt><dd> Valid output types are:</dd>
+<dd> Valid output types are:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> bfrctrl Buffer control tables. </p>
-</dd><dt>
-</dt><dd> [-m dest_port] [-m port1,port2]</dd></dl>
+</dd><dd> [-m dest_port] [-m port1,port2]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> cableinfo Cable information. </p>
-</dd><dt>
-</dt><dd> [-d detail] [-m dest_port] [-b block[,count]]</dd></dl>
+</dd><dd> [-d detail] [-m dest_port] [-b block[,count]]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> conginfo Congestion information. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> desc or nodedesc Node descriptions/names. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> hficongcon HFI congestion control settings. </p>
-</dd><dt>
-</dt><dd> [-b block[,count]] [-f flid]</dd></dl>
+</dd><dd> [-b block[,count]] [-f flid]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> hficonglog HFI congestion logs. </p>
-</dd><dt>
-</dt><dd> [-b block[,count]]</dd></dl>
+</dd><dd> [-b block[,count]]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> hficongset HFI congestion settings. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> linfdb Switch linear forwarding database (FDB) tables. </p>
-</dd><dt>
-</dt><dd> [-b block[,count]] [-f flid]</dd></dl>
+</dd><dd> [-b block[,count]] [-f flid]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> mcfdb Switch multicast FDB tables. </p>
-</dd><dt>
-</dt><dd> [-m dest_port] [-b block[,count]] [-f flid]</dd></dl>
+</dd><dd> [-m dest_port] [-b block[,count]] [-f flid]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> portgroup Adaptive Routing port groups. </p>
-</dd><dt>
-</dt><dd> [-b block[,count]]</dd></dl>
+</dd><dd> [-b block[,count]]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> portgroupfdb Adaptive Routing port group FWD tables. </p>
-</dd><dt>
-</dt><dd> [-b block[,count]] [-f flid]</dd></dl>
+</dd><dd> [-b block[,count]] [-f flid]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> nodeaggr Node information and node descriptions. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> node or nodeinfo Node information. </p>
-</dd><dt>
-</dt><dd> [-m dest_port]</dd></dl>
+</dd><dd> [-m dest_port]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> portinfo Port information. </p>
-</dd><dt>
-</dt><dd> [-m dest_port]</dd></dl>
+</dd><dd> [-m dest_port]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> pstateinfo Switch port state information. </p>
-</dd><dt>
-</dt><dd> [-m dest_port] [-m port1,port2]</dd></dl>
+</dd><dd> [-m dest_port] [-m port1,port2]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> pkey P-Key tables. </p>
-</dd><dt>
-</dt><dd> [-m dest_port] [-b block[,count]]</dd></dl>
+</dd><dd> [-m dest_port] [-b block[,count]]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> slsc SL to SC mapping tables. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> scsl SC to SL mapping tables. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> scsc SC to SC mapping tables. </p>
-</dd><dt>
-</dt><dd> [-m dest_port] [-m port1,port2]</dd></dl>
+</dd><dd> [-m dest_port] [-m port1,port2]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> scvlt SC to VLt tables. </p>
-</dd><dt>
-</dt><dd> [-m dest_port] [-m port1,port2]</dd></dl>
+</dd><dd> [-m dest_port] [-m port1,port2]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> scvlnt SC to VLnt tables. </p>
-</dd><dt>
-</dt><dd> [-m dest_port] [-m port1,port2]</dd></dl>
+</dd><dd> [-m dest_port] [-m port1,port2]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> sminfo SM information. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> swaggr Node information and switch information. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> swconglog Switch congestion logs. </p>
-</dd><dt>
-</dt><dd> [-b block[,count]]</dd></dl>
+</dd><dd> [-b block[,count]]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> swcongset Switch congestion settings. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> swinfo Switch information. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> swportcong Switch congestion settings. </p>
-</dd><dt>
-</dt><dd> [-b block[,count]]</dd></dl>
+</dd><dd> [-b block[,count]]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> vlarb VL arbitration tables. </p>
-</dd><dt>
-</dt><dd> [-m dest_port]</dd></dl>
+</dd><dd> [-m dest_port]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> ibnodeinfo IB node information. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> ledinfo LED information. </p>
-</dd><dt>
-</dt><dd> [-m dest_port]</dd></dl>
+</dd><dd> [-m dest_port]</dd></dl>
 </dl>
 </dl>
 <h2>-h and -p options permit a variety of selections:</h2>
@@ -289,26 +239,22 @@ description: "opasmaquery"
 <dd> LID to look up in forwarding table to select which LFT or MFT block to display. Default is to show entire table. </dd>
 <dt>-b <i>block[,count]</i></dt>
 <dd> Block number of either GUIDs or pkey, and the number of blocks to display. Default is to show entire table. </dd>
-<dt>
-</dt><dd> For example:</dd>
+<dd> For example:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -b <i>block</i> Displays all of block <i>block</i> of a larger table. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -b <i>block,count</i> Displays <i>count</i> blocks of data starting with block <i>block</i>. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -b, <i>count</i> Displays <i>count</i> blocks of data starting with block 0. </p>
 </dd></dl>
 </dl>

@@ -11,19 +11,19 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <p> snapraid &#8211; SnapRAID Backup For Disk Arrays</p>
 <h2>SYNOPSIS</h2>
 <p> snapraid [-c, &#8211;conf CONFIG] </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[-f, &#8211;filter PATTERN] [-d, &#8211;filter-disk NAME]</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[-m, &#8211;filter-missing] [-e, &#8211;filter-error]</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[-a, &#8211;audit-only] [-h, &#8211;pre-hash] [-i, &#8211;import DIR]</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[-p, &#8211;plan PERC|bad|new|full]</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[-o, &#8211;older-than DAYS] [-l, &#8211;log FILE]</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[-Z, &#8211;force-zero] [-E, &#8211;force-empty]</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[-U, &#8211;force-uuid] [-D, &#8211;force-device]</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[-N, &#8211;force-nocopy] [-F, &#8211;force-full]</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[-S, &#8211;start BLKSTART] [-B, &#8211;count BLKCOUNT]</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[-L, &#8211;error-limit NUMBER]</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[-v, &#8211;verbose] [-q, &#8211;quiet]</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>status|smart|up|down|diff|sync|scrub|fix|check|list|dup</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>|up|down|pool|devices|touch|rehash</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-f, &#8211;filter PATTERN] [-d, &#8211;filter-disk NAME]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-m, &#8211;filter-missing] [-e, &#8211;filter-error]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-a, &#8211;audit-only] [-h, &#8211;pre-hash] [-i, &#8211;import DIR]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-p, &#8211;plan PERC|bad|new|full]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-o, &#8211;older-than DAYS] [-l, &#8211;log FILE]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-Z, &#8211;force-zero] [-E, &#8211;force-empty]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-U, &#8211;force-uuid] [-D, &#8211;force-device]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-N, &#8211;force-nocopy] [-F, &#8211;force-full]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-S, &#8211;start BLKSTART] [-B, &#8211;count BLKCOUNT]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-L, &#8211;error-limit NUMBER]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-v, &#8211;verbose] [-q, &#8211;quiet]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>status|smart|up|down|diff|sync|scrub|fix|check|list|dup</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>|up|down|pool|devices|touch|rehash</p>
 <p> snapraid [-V, &#8211;version] [-H, &#8211;help] [-C, &#8211;gen-conf CONTENT] </p>
 <h2>DESCRIPTION</h2>
 <p> SnapRAID is a backup program for disk arrays. It stores parity information of your data and it recovers from up to six disk failures. </p>
@@ -48,8 +48,7 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <dd> To access a file, a single disk needs to spin, saving power and producing less noise.</dd></dl>
 <p> The official site of SnapRAID is: </p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.snapraid.it/">http://www.snapraid.it/</a> </dd>
+<dd> <a rel="nofollow" href="http://www.snapraid.it/">http://www.snapraid.it/</a> </dd>
 </dl>
 <h2>LIMITATIONS</h2>
 <p> SnapRAID is in between a RAID and a Backup program trying to get the best benefits of them. Although it also has some limitations that you should consider before using it. </p>
@@ -76,16 +75,14 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <p> The list of files is saved in the &quot;content&quot; files, usually stored in the data, parity or boot disks. These files contain the details of your backup, with all the check-sums to verify its integrity. The &quot;content&quot; file is stored in multiple copies, and each one must be in a different disk, to ensure that in even in case of multiple disk failures at least one copy is available. </p>
 <p> For example, suppose that you are interested only at one parity level of protection, and that your disks are present in: </p>
 <dl>
-<dt>
-</dt><dd> /mnt/diskp &lt;- selected disk for parity </dd>
+<dd> /mnt/diskp &lt;- selected disk for parity </dd>
 <p> /mnt/disk1 &lt;- first disk to protect </p>
 <p> /mnt/disk2 &lt;- second disk to protect </p>
 <p> /mnt/disk3 &lt;- third disk to protect </p>
 </dl>
 <p> you have to create the configuration file /etc/snapraid.conf with the following options: </p>
 <dl>
-<dt>
-</dt><dd> parity /mnt/diskp/snapraid.parity </dd>
+<dd> parity /mnt/diskp/snapraid.parity </dd>
 <p> content /var/snapraid/snapraid.content </p>
 <p> content /mnt/disk1/snapraid.content </p>
 <p> content /mnt/disk2/snapraid.content </p>
@@ -95,8 +92,7 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 </dl>
 <p> If you are in Windows, you should use the Windows path format, with drive letters and backslashes instead of slashes. </p>
 <dl>
-<dt>
-</dt><dd> parity E:\snapraid.parity </dd>
+<dd> parity E:\snapraid.parity </dd>
 <p> content C:\snapraid\snapraid.content </p>
 <p> content F:rray\snapraid.content </p>
 <p> content G:rray\snapraid.content </p>
@@ -106,13 +102,11 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 </dl>
 <p> If you have many disks, and you run out of drive letters, you can mount disks directly in sub folders. See: </p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="https://www.google.com/search?q=Windows+mount+point">https://www.google.com/search?q=Windows+mount+point</a> </dd>
+<dd> <a rel="nofollow" href="https://www.google.com/search?q=Windows+mount+point">https://www.google.com/search?q=Windows+mount+point</a> </dd>
 </dl>
 <p> At this point you are ready to start the &quot;sync&quot; command to build the parity information. </p>
 <dl>
-<dt>
-</dt><dd> snapraid sync </dd>
+<dd> snapraid sync </dd>
 </dl>
 <p> This process may take some hours the first time, depending on the size of the data already present in the disks. If the disks are empty the process is immediate. </p>
 <p> You can stop it at any time pressing Ctrl+C, and at the next run it will start where interrupted. </p>
@@ -121,57 +115,47 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <h3>Scrubbing</h3>
 <p> To periodically check the data and parity for errors, you can run the &quot;scrub&quot; command. </p>
 <dl>
-<dt>
-</dt><dd> snapraid scrub </dd>
+<dd> snapraid scrub </dd>
 </dl>
 <p> This command verifies the data in your array comparing it with the hash computed in the &quot;sync&quot; command. </p>
 <p> Every run of the command checks about the 8% of the array, but not data already scrubbed in the previous 10 days. You can use the -p, &#8211;plan option to specify a different amount, and the -o, &#8211;older-than option to specify a different age in days. For example, to check 5% of the array older than 20 days use: </p>
 <dl>
-<dt>
-</dt><dd> snapraid -p 5 -o 20 scrub </dd>
+<dd> snapraid -p 5 -o 20 scrub </dd>
 </dl>
 <p> If during the process, silent or input/output errors are found, the corresponding blocks are marked as bad in the &quot;content&quot; file, and listed in the &quot;status&quot; command. </p>
 <dl>
-<dt>
-</dt><dd> snapraid status </dd>
+<dd> snapraid status </dd>
 </dl>
 <p> To fix them, you can use the &quot;fix&quot; command filtering for bad blocks with the -e, &#8211;filter-error options: </p>
 <dl>
-<dt>
-</dt><dd> snapraid -e fix </dd>
+<dd> snapraid -e fix </dd>
 </dl>
 <p> At the next &quot;scrub&quot; the errors will disappear from the &quot;status&quot; report if really fixed. To make it fast, you can use -p bad to scrub only blocks marked as bad. </p>
 <dl>
-<dt>
-</dt><dd> snapraid -p bad scrub </dd>
+<dd> snapraid -p bad scrub </dd>
 </dl>
 <p> Take care that running &quot;scrub&quot; on a not synced array may result in errors caused by removed or modified files. These errors are reported in the &quot;scrub&quot; result, but related blocks are not marked as bad.</p>
 <h3>Pooling</h3>
 <p> To have all the files in your array shown in the same directory tree, you can enable the &quot;pooling&quot; feature. It consists in creating a read-only virtual view of all the files in your array using symbolic links. </p>
 <p> You can configure the &quot;pooling&quot; directory in the configuration file with: </p>
 <dl>
-<dt>
-</dt><dd> pool /pool </dd>
+<dd> pool /pool </dd>
 </dl>
 <p> or, if you are in Windows, with: </p>
 <dl>
-<dt>
-</dt><dd> pool C:\pool </dd>
+<dd> pool C:\pool </dd>
 </dl>
 <p> and then run the &quot;pool&quot; command to create or update the virtual view. </p>
 <dl>
-<dt>
-</dt><dd> snapraid pool </dd>
+<dd> snapraid pool </dd>
 </dl>
 <p> If you are using a Unix platform and you want to share such directory in the network to either Windows or Unix machines, you should add to your /etc/samba/smb.conf the following options: </p>
 <dl>
-<dt>
-</dt><dd> # In the global section of smb.conf </dd>
+<dd> # In the global section of smb.conf </dd>
 <p> unix extensions = no </p>
 </dl>
 <dl>
-<dt>
-</dt><dd> # In the share section of smb.conf </dd>
+<dd> # In the share section of smb.conf </dd>
 <p> [pool] </p>
 <p> comment = Pool </p>
 <p> path = /pool </p>
@@ -184,8 +168,7 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <p> To make it working, besides sharing in the network the pool directory, you must also share all the disks independently, using as share points the disk names as defined in the configuration file. You must also specify in the &quot;share&quot; option of the configure file, the Windows UNC path that remote clients needs to use to access such shared disks. </p>
 <p> For example, operating from a server named &quot;darkstar&quot;, you can use the options: </p>
 <dl>
-<dt>
-</dt><dd> data d1 F:rray\ </dd>
+<dd> data d1 F:rray\ </dd>
 <p> data d2 G:rray\ </p>
 <p> data d3 H:rray\ </p>
 <p> pool C:\pool </p>
@@ -193,8 +176,7 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 </dl>
 <p> and share the following dirs in the network: </p>
 <dl>
-<dt>
-</dt><dd> \darkstar\pool -&gt; C:\pool </dd>
+<dd> \darkstar\pool -&gt; C:\pool </dd>
 <p> \darkstar\d1 -&gt; F:rray </p>
 <p> \darkstar\d2 -&gt; G:rray </p>
 <p> \darkstar\d3 -&gt; H:rray </p>
@@ -202,29 +184,24 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <p> to allow remote clients to access all the files at \darkstar\pool. </p>
 <p> You may also need to configure remote clients enablinh access at remote symlinks with the command: </p>
 <dl>
-<dt>
-</dt><dd> fsutil behavior set SymlinkEvaluation L2L:1 R2R:1 L2R:1 R2L:1 </dd>
+<dd> fsutil behavior set SymlinkEvaluation L2L:1 R2R:1 L2R:1 R2L:1 </dd>
 </dl>
 <h3>Undeleting</h3>
 <p> SnapRAID is more like a backup program than a RAID system, and it can be used to restore or undelete files to their previous state using the -f, &#8211;filter option : </p>
 <dl>
-<dt>
-</dt><dd> snapraid fix -f FILE </dd>
+<dd> snapraid fix -f FILE </dd>
 </dl>
 <p> or for a directory: </p>
 <dl>
-<dt>
-</dt><dd> snapraid fix -f DIR/ </dd>
+<dd> snapraid fix -f DIR/ </dd>
 </dl>
 <p> You can also use it to recover only accidentally deleted files inside a directory using the -m, &#8211;filter-missing option, that restores only missing files, leaving untouched all the others. </p>
 <dl>
-<dt>
-</dt><dd> snapraid fix -m -f DIR/ </dd>
+<dd> snapraid fix -m -f DIR/ </dd>
 </dl>
 <p> Or to recover all the deleted files in all the drives with: </p>
 <dl>
-<dt>
-</dt><dd> snapraid fix -m </dd>
+<dd> snapraid fix -m </dd>
 </dl>
 <h3>Recovering</h3>
 <p> The worst happened, and you lost a disk! </p>
@@ -236,19 +213,16 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <p> Change the SnapRAID configuration file to make the &quot;disk&quot; option of the failed disk to point to the place where you have enough empty space to recover the files. </p>
 <p> For example, if you have that disk &quot;d1&quot; failed, you can change from: </p>
 <dl>
-<dt>
-</dt><dd> data d1 /mnt/disk1/ </dd>
+<dd> data d1 /mnt/disk1/ </dd>
 </dl>
 <p> to: </p>
 <dl>
-<dt>
-</dt><dd> data d1 /mnt/new_spare_disk/ </dd>
+<dd> data d1 /mnt/new_spare_disk/ </dd>
 </dl>
 <h3>STEP 2 -&gt; Fix</h3>
 <p> Run the fix command, storing the log in an external file with: </p>
 <dl>
-<dt>
-</dt><dd> snapraid -d NAME -l fix.log fix </dd>
+<dd> snapraid -d NAME -l fix.log fix </dd>
 </dl>
 <p> Where NAME is the name of the disk, like &quot;d1&quot; as in our previous example. </p>
 <p> This command will take a long time. </p>
@@ -261,8 +235,7 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <h3>STEP 3 -&gt; Check</h3>
 <p> As paranoid check, you can now run a &quot;check&quot; command to ensure that everything is OK on the recovered disk. </p>
 <dl>
-<dt>
-</dt><dd> snapraid -d NAME -a check </dd>
+<dd> snapraid -d NAME -a check </dd>
 </dl>
 <p> Where NAME is the name of the disk, like &quot;d1&quot; as in our previous example. </p>
 <p> The options -d and -a tell SnapRAID to check only the specified disk, and ignore all the parity data. </p>
@@ -270,8 +243,7 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <h3>STEP 4 -&gt; Sync</h3>
 <p> Run the &quot;sync&quot; command to resynchronize the array with the new disk. </p>
 <dl>
-<dt>
-</dt><dd> snapraid sync </dd>
+<dd> snapraid sync </dd>
 </dl>
 <p> If everything is recovered, this command is immediate.</p>
 <h2>COMMANDS</h2>
@@ -300,8 +272,7 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <p> It includes an estimation of the probability of failure in the next year allowing to plan maintenance replacements of the disks that show suspicious attributes. </p>
 <p> This probability estimation obtained correlating the SMART attributes of the disks, with the Backblaze data available at: </p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="https://www.backblaze.com/hard-drive-test-data.html">https://www.backblaze.com/hard-drive-test-data.html</a> </dd>
+<dd> <a rel="nofollow" href="https://www.backblaze.com/hard-drive-test-data.html">https://www.backblaze.com/hard-drive-test-data.html</a> </dd>
 </dl>
 <p> If SMART reports that a disk is failing, &quot;FAIL&quot; or &quot;PREFAIL&quot; is printed for that disk, and SnapRAID returns with an error. In this case an immediate replacement of the disk is highly recommended. </p>
 <p> Other possible strings are:</p>
@@ -421,55 +392,55 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <h2>OPTIONS</h2>
 <p> SnapRAID provides the following options:</p>
 <dl>
-<dt><code>-c, &#8211;conf CONFIG</code></dt>
+<dt><code>-c, --conf CONFIG</code></dt>
 <dd> Selects the configuration file. If not specified it&#8217;s assumed the file &quot;/etc/snapraid.conf&quot; in Unix, and &quot;snapraid.conf&quot; in the current directory in Windows.</dd>
-<dt><code>-f, &#8211;filter PATTERN</code></dt>
+<dt><code>-f, --filter PATTERN</code></dt>
 <dd> Filters the files to process in &quot;check&quot; and &quot;fix&quot;. Only the files matching the entered pattern are processed. This option can be used many times. See the PATTERN section for more details in the pattern specifications. In Unix, ensure to quote globbing chars if used. This option can be used only with &quot;check&quot; and &quot;fix&quot;. Note that it cannot be used with &quot;sync&quot; and &quot;scrub&quot;, because they always process the whole array.</dd>
-<dt><code>-d, &#8211;filter-disk NAME</code></dt>
+<dt><code>-d, --filter-disk NAME</code></dt>
 <dd> Filters the disks to process in &quot;check&quot;, &quot;fix&quot;, &quot;up&quot; and &quot;down&quot;. You must specify a disk name as named in the configuration file. You can also specify parity disks with the names: &quot;parity&quot;, &quot;2-parity&quot;, &quot;3-parity&quot;, &#8230; to limit the operations a specific parity disk. If you combine more &#8211;filter, &#8211;filter-disk and &#8211;filter-missing options, only files matching all the set of filters are selected. This option can be used many times. This option can be used only with &quot;check&quot;, &quot;fix&quot;, &quot;up&quot; and &quot;down&quot;. Note that it cannot be used with &quot;sync&quot; and &quot;scrub&quot;, because they always process the whole array.</dd>
-<dt><code>-m, &#8211;filter-missing</code></dt>
+<dt><code>-m, --filter-missing</code></dt>
 <dd> Filters the files to process in &quot;check&quot; and &quot;fix&quot;. Only the files missing/deleted from the array are processed. When used with &quot;fix&quot;, this is a kind of &quot;undelete&quot; command. If you combine more &#8211;filter, &#8211;filter-disk and &#8211;filter-missing options, only files matching all the set of filters are selected. This option can be used only with &quot;check&quot; and &quot;fix&quot;. Note that it cannot be used with &quot;sync&quot; and &quot;scrub&quot;, because they always process the whole array.</dd>
-<dt><code>-e, &#8211;filter-error</code></dt>
+<dt><code>-e, --filter-error</code></dt>
 <dd> Filters the blocks to process in &quot;check&quot; and &quot;fix&quot;. It processes only the blocks marked with silent or input/output errors during &quot;sync&quot; and &quot;scrub&quot;, and listed in &quot;status&quot;. This option can be used only with &quot;check&quot; and &quot;fix&quot;.</dd>
-<dt><code>-p, &#8211;plan PERC|bad|new|full</code></dt>
+<dt><code>-p, --plan PERC|bad|new|full</code></dt>
 <dd> Selects the scrub plan. If PERC is a numeric value from 0 to 100, it&#8217;s interpreted as the percentage of blocks to scrub. Instead of a percentage, you can also specify a plan: &quot;bad&quot; scrubs bad blocks, &quot;new&quot; the blocks not yet scrubbed, and &quot;full&quot; for everything. This option can be used only with &quot;scrub&quot;.</dd>
-<dt><code>-o, &#8211;older-than DAYS</code></dt>
+<dt><code>-o, --older-than DAYS</code></dt>
 <dd> Selects the older the part of the array to process in &quot;scrub&quot;. DAYS is the minimum age in days for a block to be scrubbed, default is 10. Blocks marked as bad are always scrubbed despite this option. This option can be used only with &quot;scrub&quot;.</dd>
-<dt><code>-a, &#8211;audit-only</code></dt>
+<dt><code>-a, --audit-only</code></dt>
 <dd> In &quot;check&quot; verifies the hash of the files without doing any kind of check on the parity data. If you are interested in checking only the file data this option can speedup a lot the checking process. This option can be used only with &quot;check&quot;.</dd>
-<dt><code>-h, &#8211;pre-hash</code></dt>
+<dt><code>-h, --pre-hash</code></dt>
 <dd> In &quot;sync&quot; runs a preliminary hashing phase of all the new data to have an additional verification before the parity computation. Usually in &quot;sync&quot; no preliminary hashing is done, and the new data is hashed just before the parity computation when it&#8217;s read for the first time. Unfortunately, this process happens when the system is under heavy load, with all disks spinning and with a busy CPU. This is an extreme condition for the machine, and if it has a latent hardware problem, it&#8217;s possible to encounter silent errors what cannot be detected because the data is not yet hashed. To avoid this risk, you can enable the &quot;pre-hash&quot; mode and have all the data read two times to ensure its integrity. This option also verifies the files moved inside the array, to ensure that the move operation went successfully, and in case to block the sync and to allow to run a fix operation. This option can be used only with &quot;sync&quot;.</dd>
-<dt><code>-i, &#8211;import DIR</code></dt>
+<dt><code>-i, --import DIR</code></dt>
 <dd> Imports from the specified directory any file that you deleted from the array after the last &quot;sync&quot;. If you still have such files, they could be used by &quot;check&quot; and &quot;fix&quot; to improve the recover process. The files are read also in subdirectories and they are identified regardless of their name. This option can be used only with &quot;check&quot; and &quot;fix&quot;.</dd>
-<dt><code>-Z, &#8211;force-zero</code></dt>
+<dt><code>-Z, --force-zero</code></dt>
 <dd> Forces the insecure operation of syncing a file with zero size that before was not. If SnapRAID detects a such condition, it stops proceeding unless you specify this option. This allows to easily detect when after a system crash, some accessed files were truncated. This is a possible condition in Linux with the ext3/ext4 file-systems. This option can be used only with &quot;sync&quot;.</dd>
-<dt><code>-E, &#8211;force-empty</code></dt>
+<dt><code>-E, --force-empty</code></dt>
 <dd> Forces the insecure operation of syncing a disk with all the original files missing. If SnapRAID detects that all the files originally present in the disk are missing or rewritten, it stops proceeding unless you specify this option. This allows to easily detect when a data file-system is not mounted. This option can be used only with &quot;sync&quot;.</dd>
-<dt><code>-U, &#8211;force-uuid</code></dt>
+<dt><code>-U, --force-uuid</code></dt>
 <dd> Forces the insecure operation of syncing, checking and fixing with disks that have changed their UUID. If SnapRAID detects that some disks have changed UUID, it stops proceeding unless you specify this option. This allows to detect when your disks are mounted in the wrong mount points. It&#8217;s anyway allowed to have a single UUID change with single parity, and more with multiple parity, because it&#8217;s the normal case of replacing disks after a recovery. This option can be used only with &quot;sync&quot;, &quot;check&quot; or &quot;fix&quot;.</dd>
-<dt><code>-D, &#8211;force-device</code></dt>
+<dt><code>-D, --force-device</code></dt>
 <dd> Forces the insecure operation of fixing with inaccessible disks, or with disks on the same physical device. Like if you lost two data disks, and you have a spare disk to recover only the first one, and you want to ignore the second inaccessible disk. Or if you want to recover a disk in the free space left in an already used disk, sharing the same physical device. This option can be used only with &quot;fix&quot;.</dd>
-<dt><code>-N, &#8211;force-nocopy</code></dt>
+<dt><code>-N, --force-nocopy</code></dt>
 <dd> In &quot;sync&quot;, &quot;check and &quot;fix&quot;, disables the copy detection heuristic. Without this option SnapRAID assumes that files with same attributes, like name, size and time-stamp are copies with the same data. This allows to identify copied or moved files from one disk to another, and to reuse the already computed hash information to detect silent errors or to recover missing files. This behavior, in some rare cases, may result in false positives, or in a slow process due the many hash verifications, and this option allows to resolve them. This option can be used only with &quot;sync&quot;, &quot;check&quot; and &quot;fix&quot;.</dd>
-<dt><code>-F, &#8211;force-full</code></dt>
+<dt><code>-F, --force-full</code></dt>
 <dd> In &quot;sync&quot; forces a full rebuild of the parity. This option can be used when you reverted back to an old content file, but using a more recent parity data. Instead of recomputing the parity from scratch, this allows to reuse the hashes present in the content file to validate data, and to maintain data protection during the &quot;sync&quot; process using the old content file and the parity data you have. This option can be used only with &quot;sync&quot;.</dd>
-<dt><code>-l, &#8211;log FILE</code></dt>
+<dt><code>-l, --log FILE</code></dt>
 <dd> Write a detailed log in the specified file. If this option is not specified, unexpected errors are printed on the screen, likely resulting in too much output in case of many errors. When -l, &#8211;log is specified, on the screen, go only fatal errors that makes SnapRAID to stop progress. If the path starts with &#8216;&gt;&gt;&#8217; the file is opened in append mode. Occurrences of &#8216;%D&#8217; and &#8216;%T&#8217; in the name are replaced with the date and time in the format YYYYMMDD and HHMMSS. Note that in Windows batch files, you&#8217;ll have to double the &#8216;%&#8217; char, like result-%%D.log. And to use &#8216;&gt;&gt;&#8217; you&#8217;ll have to enclose the name in &quot;, like &quot;&gt;&gt;result.log&quot;. To output the log to standard output or standard error, you can use respectively &quot;&gt;&amp;1&quot; and &quot;&gt;&amp;2&quot;.</dd>
-<dt><code>-L, &#8211;error-limit</code></dt>
+<dt><code>-L, --error-limit</code></dt>
 <dd> Sets a new error limit before stopping execution. By default SnapRAID stops if it encounters more than 100 Input/Output errors, meaning that likely a disk is going to die. This options affects &quot;sync&quot; and &quot;scrub&quot;, that are allowed to continue after the first bunch of disk errors, to try to complete at most their operations. Instead, &quot;check&quot; and &quot;fix&quot; always stop at the first error.</dd>
-<dt><code>-S, &#8211;start BLKSTART</code></dt>
+<dt><code>-S, --start BLKSTART</code></dt>
 <dd> Starts the processing from the specified block number. It could be useful to retry to check or fix some specific block, in case of a damaged disk. It&#8217;s present mainly for advanced manual recovering.</dd>
-<dt><code>-B, &#8211;count BLKCOUNT</code></dt>
+<dt><code>-B, --count BLKCOUNT</code></dt>
 <dd> Processes only the specified number of blocks. It&#8217;s present mainly for advanced manual recovering.</dd>
-<dt><code>-C, &#8211;gen-conf CONTENT_FILE</code></dt>
+<dt><code>-C, --gen-conf CONTENT_FILE</code></dt>
 <dd> Generates a dummy configuration file from an existing content file. The configuration file is written in the standard output, and it doesn&#8217;t overwrite an existing one. This configuration file also contains the information needed to reconstruct the disk mount points, in case you lose the entire system.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Prints more information on the screen. If specified one time, it prints excluded files and more stats. This option has no effect on the log files.</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Prints less information on the screen. If specified one time, removes the progress bar, if two times, the running operations, three times, the info messages, four times the status messages. Fatal errors are always printed on the screen. This option has no effect on the log files.</dd>
-<dt><code>-H, &#8211;help</code></dt>
+<dt><code>-H, --help</code></dt>
 <dd> Prints a short help screen.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Prints the program version.</dd></dl>
 <h2>CONFIGURATION</h2>
 <p> SnapRAID requires a configuration file to know where your disk array is located, and where storing the parity information. </p>
@@ -531,8 +502,7 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <p> To avoid the problem, you can use a bigger partition for parity. For example, if you have the parity partition bigger than 13 GB than data disks, you have enough extra space to handle up to 100000 files in each data disk. </p>
 <p> A trick to get a bigger parity partition in Linux, is to format it with the command: </p>
 <dl>
-<dt>
-</dt><dd> mkfs.ext4 -m 0 -T largefile4 DEVICE </dd>
+<dd> mkfs.ext4 -m 0 -T largefile4 DEVICE </dd>
 </dl>
 <p> This results in about 1.5% of extra space. Meaning about 60 GB for a 4 TB disk, that allows about 460000 files in each data disk without any wasted space.</p>
 <h3>autosave SIZE_IN_GIGABYTES</h3>
@@ -551,15 +521,13 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <p> In the specified OPTIONS, the &quot;%s&quot; string is replaced by the device name. Note that in case of RAID controllers the device is likely fixed, and you don&#8217;t have to use &quot;%s&quot;. </p>
 <p> Refers at the smartmontools documentation about the possible options: </p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="https://www.smartmontools.org/wiki/Supported_RAID-Controllers">https://www.smartmontools.org/wiki/Supported_RAID-Controllers</a> </dd>
+<dd> <a rel="nofollow" href="https://www.smartmontools.org/wiki/Supported_RAID-Controllers">https://www.smartmontools.org/wiki/Supported_RAID-Controllers</a> </dd>
 <p> <a rel="nofollow" href="https://www.smartmontools.org/wiki/Supported_USB-Devices">https://www.smartmontools.org/wiki/Supported_USB-Devices</a> </p>
 </dl>
 <h3>Examples</h3>
 <p> An example of a typical configuration for Unix is: </p>
 <dl>
-<dt>
-</dt><dd> parity /mnt/diskp/snapraid.parity </dd>
+<dd> parity /mnt/diskp/snapraid.parity </dd>
 <p> content /mnt/diskp/snapraid.content </p>
 <p> content /var/snapraid/snapraid.content </p>
 <p> data d1 /mnt/disk1/ </p>
@@ -574,8 +542,7 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 </dl>
 <p> An example of a typical configuration for Windows is: </p>
 <dl>
-<dt>
-</dt><dd> parity E:\snapraid.parity </dd>
+<dd> parity E:\snapraid.parity </dd>
 <p> content E:\snapraid.content </p>
 <p> content C:\snapraid\snapraid.content </p>
 <p> data d1 G:rray\ </p>
@@ -605,8 +572,7 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 <p> In Windows you can use the backslash \ instead of the forward slash /. Note that Windows system directories, junctions, mount points, and any other Windows special directory are treated just as files, meaning that to exclude them you must use a file rule, and not a directory one. </p>
 <p> In the configuration file, you can use different strategies to filter the files to process. The simplest one is to use only &quot;exclude&quot; rules to remove all the files and directories you do not want to process. For example: </p>
 <dl>
-<dt>
-</dt><dd> # Excludes any file named &quot;*.unrecoverable&quot; </dd>
+<dd> # Excludes any file named &quot;*.unrecoverable&quot; </dd>
 <p> exclude *.unrecoverable </p>
 <p> # Excludes the root directory &quot;/lost+found&quot; </p>
 <p> exclude /lost+found/ </p>
@@ -615,16 +581,14 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 </dl>
 <p> The opposite way is to define only the file you want to process, using only &quot;include&quot; rules. For example: </p>
 <dl>
-<dt>
-</dt><dd> # Includes only some directories </dd>
+<dd> # Includes only some directories </dd>
 <p> include /movies/ </p>
 <p> include /musics/ </p>
 <p> include /pictures/ </p>
 </dl>
 <p> The final way, is to mix &quot;exclude&quot; and &quot;include&quot; rules. In this case take care that the order of rules is important. Previous rules have the precedence over the later ones. To get things simpler you can first have all the &quot;exclude&quot; rules and then all the &quot;include&quot; ones. For example: </p>
 <dl>
-<dt>
-</dt><dd> # Excludes any file named &quot;*.unrecoverable&quot; </dd>
+<dd> # Excludes any file named &quot;*.unrecoverable&quot; </dd>
 <p> exclude *.unrecoverable </p>
 <p> # Excludes any sub-directory named &quot;tmp&quot; </p>
 <p> exclude tmp/ </p>
@@ -635,8 +599,7 @@ description: "snapraid – SnapRAID Backup For Disk Arrays"
 </dl>
 <p> On the command line, using the -f option, you can only use &quot;include&quot; patterns. For example: </p>
 <dl>
-<dt>
-</dt><dd> # Checks only the .mp3 files. </dd>
+<dd> # Checks only the .mp3 files. </dd>
 <p> # Note the &quot;&quot; use to avoid globbing expansion by the shell in Unix. </p>
 <p> snapraid -f &quot;*.mp3&quot; check </p>
 </dl>

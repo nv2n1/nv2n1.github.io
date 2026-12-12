@@ -20,5 +20,4 @@ description: "npm-restart — Start a package"
 <dd>npm apihelp start</dd>
 <dt>&bull;</dt>
 <dd>npm apihelp stop</dd>
-<dd>
-</dd></dl>
+</dl>

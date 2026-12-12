@@ -4,6 +4,7 @@ name: "ncl_tick4"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tick4/"
+description: "TICK4 - Allows for program control of tick mark length and direction."
 ---
 
 TICK4 - Allows for program control of tick mark length and direction.

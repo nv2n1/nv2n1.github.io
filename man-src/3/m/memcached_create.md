@@ -13,14 +13,10 @@ description: "memcached_create – libmemcached Documentation"
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
 <dt><code>memcached_st</code></dt>
-<dd>
-</dd><dt><i>memcached_st</i>* memcached_create(<i>memcached_st</i><i>&nbsp;<wbr>*ptr</i>)</dt>
-<dd>
-</dd><dt><code>void memcached_free(</code><i>memcached_st</i><i>&nbsp;<wbr>*ptr</i>)</dt>
-<dd>
-</dd><dt><i>memcached_st</i>* memcached_clone(<i>memcached_st</i><i>&nbsp;<wbr>*destination</i>, <i>memcached_st</i><i>&nbsp;<wbr>*source</i>)</dt>
-<dd>
-</dd><dt><code>void memcached_servers_reset(</code><i>memcached_st</i>)</dt>
+<dt><i>memcached_st</i>* memcached_create(<i>memcached_st</i><i>&nbsp;*ptr</i>)</dt>
+<dt><code>void memcached_free(</code><i>memcached_st</i><i>&nbsp;*ptr</i>)</dt>
+<dt><i>memcached_st</i>* memcached_clone(<i>memcached_st</i><i>&nbsp;*destination</i>, <i>memcached_st</i><i>&nbsp;*source</i>)</dt>
+<dt><code>void memcached_servers_reset(</code><i>memcached_st</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

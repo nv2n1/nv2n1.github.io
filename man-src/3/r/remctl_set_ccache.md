@@ -4,6 +4,7 @@ name: "remctl_set_ccache"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-remctl_set_ccache/"
+description: "remctl_set_ccache - Set credential cache for remctl client connections"
 ---
 
 remctl_set_ccache - Set credential cache for remctl client connections

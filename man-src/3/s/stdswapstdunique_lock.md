@@ -4,6 +4,7 @@ name: "stdswapstdunique_lock"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdswapstdunique_lock/"
+description: "std::swap(std::unique_lock) - std::swap(std::unique_lock)"
 ---
 
 std::swap(std::unique_lock) - std::swap(std::unique_lock)
@@ -30,5 +31,5 @@ lhs, rhs - lock wrappers whose states to swap
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps state with another std::unique_lock 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps state with another std::unique_lock 
 swap <i>(public member function)</i> 

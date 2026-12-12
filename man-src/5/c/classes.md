@@ -4,6 +4,7 @@ name: "classes"
 section: "5"
 letter: "c"
 url: "/docs/linux/man/5-classes/"
+description: "classes.conf - class configuration file for cups"
 ---
 
 classes.conf - class configuration file for cups
@@ -21,7 +22,7 @@ The <i>classes.conf</i> file defines the local printer classes that are availabl
 </dd><dt>&lt;DefaultClass name&gt; ... &lt;/Class&gt;
 </dt><dd>Defines a default printer class.
 </dd><dt>Accepting Yes
-</dt><dd></dd><dt>Accepting No
+</dt><dt>Accepting No
 </dt><dd>Specifies whether the printer is accepting new jobs.
 </dd><dt>AllowUser [ user @group ... ]
 </dt><dd>Allows specific users and groups to print to the printer.
@@ -44,10 +45,10 @@ The <i>classes.conf</i> file defines the local printer classes that are availabl
 </dd><dt>QuotaPeriod seconds
 </dt><dd>Specifies the job-quota-period value for the printer.
 </dd><dt>Shared Yes
-</dt><dd></dd><dt>Shared No
+</dt><dt>Shared No
 </dt><dd>Specifies whether the printer is shared.
 </dd><dt>State idle
-</dt><dd></dd><dt>State stopped
+</dt><dt>State stopped
 </dt><dd>Specifies the initial state of the printer (Idle or Stopped)
 </dd><dt>StateMessage text
 </dt><dd>Specifies the message associated with the state.

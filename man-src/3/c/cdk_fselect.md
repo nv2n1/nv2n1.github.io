@@ -212,8 +212,7 @@ void setCDKFselectVerticalChar(
 <dt><code>ypos</code></dt>
 <dd> controls the placement of the object along the vertical axis. It may be an integer value or one of the pre-defined values <i>TOP</i>, <i>BOTTOM</i>, and <i>CENTER</i>.</dd>
 <dt><code>height</code> and</dt>
-<dd>
-</dd><dt><code>width</code></dt>
+<dt><code>width</code></dt>
 <dd> control the height and width of the widget. If you provide a value of zero for either of the height or the width, the widget will be created with the full width and height of the screen. If you provide a negative value, the widget will be created the full height or width minus the value provided.</dd>
 <dt><code>title</code></dt>
 <dd> is the string which will be displayed at the top of the widget. The title can be more than one line; just provide a carriage return character at the line break.</dd>
@@ -226,20 +225,16 @@ void setCDKFselectVerticalChar(
 <dt><code>highlight</code></dt>
 <dd> is the highlight attribute on the scrolling list.</dd>
 <dt><code>dirAttribute</code>,</dt>
-<dd>
-</dd><dt><code>fileAttribute</code>,</dt>
-<dd>
-</dd><dt><code>linkAttribute</code> and</dt>
-<dd>
-</dd><dt><code>sockAttribute</code></dt>
+<dt><code>fileAttribute</code>,</dt>
+<dt><code>linkAttribute</code> and</dt>
+<dt><code>sockAttribute</code></dt>
 <dd> are the attributes of directories, files, links, and sockets found in the directory list.</dd>
 <dt><code>box</code></dt>
 <dd> is true if the widget should be drawn with a box around it.</dd>
 <dt><code>shadow</code></dt>
 <dd> turns the shadow on or off around this widget.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
+<dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
 <dt><code>positionCDKFselect</code></dt>
 <dd> allows the user to move the widget around the screen via the cursor/keypad keys. See <code>cdk_position (3)</code> for key bindings.</dd>
 <dt><code>setCDKFselect</code></dt>
@@ -354,6 +349,5 @@ void setCDKFselectVerticalChar(
 <h2>NOTES</h2>
 <p> This widget is created from the scrolling list widget and the entry field widget. This is a good example on how to build your own widgets using the base widgets provided in this distribution. In order for you to delete files using the file selector, you must add the following call into your program. (the character X is the character you wish to use to tell the file selector you want to delete a file.)</p>
 <dl>
-<dt>
-</dt><dd> <code>bindCDKObject (vSCROLL, fselect-&gt;filelist, X, deleteFile, fselect);</code></dd></dl>
+<dd> <code>bindCDKObject (vSCROLL, fselect-&gt;filelist, X, deleteFile, fselect);</code></dd></dl>
 <p> where <code>fselect</code> is a pointer to the object. This was originally turned on, but I thought it better to put the control of file deletion on an &#8216;as-need&#8217; basis. </p>

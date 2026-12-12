@@ -16,13 +16,13 @@ description: "ogminfo – Print information about streams in OGG/OGM files"
 <dl>
 <dt>inname</dt>
 <dd> Use &#8216;<i>inname</i>&#8216; as the source.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Be verbose and show each OGG packet. See the section &#8216;<code>VERBOSITY LEVELS</code>&#8216; for details.</dd>
-<dt><code>-s</code>, <code>&#8211;summary</code></dt>
+<dt><code>-s</code>, <code>--summary</code></dt>
 <dd> Will print a short summary for each stream including the total size in bytes, the bitrate, the number of packets/frames and the length in seconds. This requires the parsing of the complete file.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show usage information.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Show version information.</dd></dl>
 <h2>VERBOSITY LEVELS</h2>
 <p> The <code>-v</code> option can be used to increase <code>ogminfo</code>&#8216;s verbosity level and print more information about the current file.</p>
@@ -33,7 +33,7 @@ description: "ogminfo – Print information about streams in OGG/OGM files"
 <dd> will also print each stream&#8217;s header and comment packets&#8217; contents. These two modes will not process the whole file (as opposed to all other modes) if the comment packets are placed correctly.</dd>
 <dt>level 2</dt>
 <dd> will print a line for each OGG packet it encounters containing the stream the packet belongs to, the payload size, the packet&#8217;s granulepos, the packet&#8217;s number, its start time, its end time and several flags. The flags may include &#8216;sync_ok&#8217; or &#8216;OUT_OF_SYNC&#8217; which indicates whether the packet&#8217;s placement in the file is correct according to its granulepos. Other flags are &#8216;IS_SYNCPOINT&#8217; or &#8216;EOS&#8217;.<br/>
- level 2 and above automatically imply <code>&#8211;summary</code>.</dd>
+ level 2 and above automatically imply <code>--summary</code>.</dd>
 <dt>level 3</dt>
 <dd> also prints a line whenever a new OGG page was read completely along with the page&#8217;s exact position in the file it was read from.</dd>
 <dt>level 4</dt>

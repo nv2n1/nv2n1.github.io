@@ -13,8 +13,7 @@ description: "dma_pool_alloc – get a block of consistent memory"
 <h2>Arguments</h2>
 <p><i>pool</i></p>
 <dl>
-<dd>
-</dd><dd>dma pool that will produce the block</dd></dl>
+<dd>dma pool that will produce the block</dd></dl>
 <p> <i>mem_flags</i></p>
 <dl>
 <dd>GFP_* bitmask</dd></dl>

@@ -19,20 +19,20 @@ description: "barrybackup – Barry Project's backup program for the BlackBerry 
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-d</code></dt>
-<dd> <code>&#8211;debug-output</code> Enables low level protocol debug output written to stdout/stderr.</dd>
-<dt><code>&#8211;display=DISPLAY</code></dt>
+<dd> <code>--debug-output</code> Enables low level protocol debug output written to stdout/stderr.</dd>
+<dt><code>--display=DISPLAY</code></dt>
 <dd> Specify which X display to use.</dd>
 <dt><code>-?</code></dt>
-<dd> <code>&#8211;help</code> Show summary of options.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dd> <code>--help</code> Show summary of options.</dd>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options. </dd>
 </dl>
 <h2>TAR FORMAT</h2>
 <p> Backups are stored in tar format, compressed with gzip. Backup files are named with the following pattern: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>PIN-YYYYMMDD-HHMMSS[-tag_name].tar.gz</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>PIN-YYYYMMDD-HHMMSS[-tag_name].tar.gz</p>
 <p> The tag name is optional and is used to name a particular backup. </p>
 <p> Each record is appended to the tar file using the following pattern for the filename: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>DBname/RecordID RecordTypeID</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>DBname/RecordID RecordTypeID</p>
 <p> That is, the database name is used as the directory name, and the filename contains the record ID and record type ID separated by a space. </p>
 <p> Database names can contain spaces. </p>
 <p> Record IDs are generally unique, but not all Blackberry devices mandate this, so it is possible, but rare, to have two records in the tar file with the same filename. This is ok. The only problem you&#8217;d see is if you expanded such a tar file to a filesystem. The restore process just reads in the filename sequentially and writes them to the device, so duplicate record IDs are not a problem. </p>

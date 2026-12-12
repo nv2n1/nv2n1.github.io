@@ -4,6 +4,7 @@ name: "dev_get_stats"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_get_stats/"
+description: "dev_get_stats - get network device statistics"
 ---
 
 dev_get_stats - get network device statistics
@@ -15,7 +16,7 @@ dev_get_stats - get network device statistics
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device to get statistics from</dd></dl>
+<dl><dd>device to get statistics from</dd></dl>
  
 
  <i>storage</i>

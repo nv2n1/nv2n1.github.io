@@ -5,6 +5,7 @@ name: "foomatic-searchprinter"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-foomatic-searchprinter/"
+description: "foomatic-searchprinter – Search Foomatic database"
 ---
 
 <p> foomatic-searchprinter &#8211; Search Foomatic database  </p>

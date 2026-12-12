@@ -22,8 +22,7 @@ description: "cmap_track_add – Set tracking function for values in CMAP"
 <p> Callback function is defined as:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 typedef void (*cmap_notify_fn_t)(
     cmap_handle_t cmap_handle,
@@ -39,8 +38,7 @@ typedef void (*cmap_notify_fn_t)(
 <p> where <i>cmap_handle</i> is handle used in registration of track function. <i>cmap_track_handle</i> is handle returned by <code>cmap_track_add</code> function. <i>event</i> is one of <code>CMAP_TRACK_ADD</code>, <code>CMAP_TRACK_DELETE</code> or <code>CMAP_TRACK_MODIFY</code>. <i>key_name</i> is name of changed key. <i>new_value</i> is new value of key, or unset if <i>event</i> is <code>CMAP_TRACK_DELETE</code>. <i>old_value</i> is previous value of key or unset if <i>event</i> is <code>CMAP_TRACK_ADD</code> or for some special keys set directly by Corosync due to speed optimalizations. Both <i>new_value</i> and <i>old_value</i> are structures defined as:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 struct cmap_notify_value {
     cmap_value_types_t type;

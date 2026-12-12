@@ -10,14 +10,14 @@ description: "ar – create, modify, and extract from archives"
 
 <p> ar &#8211; create, modify, and extract from archives </p>
 <h2>SYNOPSIS</h2>
-<p> ar [<code>-X32_64</code>] [<code>&#8211;</code>]<i>p</i>[<i>mod</i>] [<code>&#8211;plugin</code> <i>name</i>] [<code>&#8211;target</code> <i>bfdname</i>] [<code>&#8211;output</code> <i>dirname</i>] [<code>&#8211;record-libdeps</code> <i>libdeps</i>] [<code>&#8211;thin</code>] [<i>relpos</i>] [<i>count</i>] <i>archive</i> [<i>member</i>&#8230;]</p>
+<p> ar [<code>-X32_64</code>] [<code>--</code>]<i>p</i>[<i>mod</i>] [<code>--plugin</code> <i>name</i>] [<code>--target</code> <i>bfdname</i>] [<code>--output</code> <i>dirname</i>] [<code>--record-libdeps</code> <i>libdeps</i>] [<code>--thin</code>] [<i>relpos</i>] [<i>count</i>] <i>archive</i> [<i>member</i>&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> The GNU <code>ar</code> program creates, modifies, and extracts from archives. An <i>archive</i> is a single file holding a collection of other files in a structure that makes it possible to retrieve the original individual files (called <i>members</i> of the archive). </p>
 <p> The original files&#8217; contents, mode (permissions), timestamp, owner, and group are preserved in the archive, and can be restored on extraction. </p>
 <p> GNU <code>ar</code> can maintain archives whose members have names of any length; however, depending on how <code>ar</code> is configured on your system, a limit on member-name length may be imposed for compatibility with archive formats maintained with other tools. If it exists, the limit is often 15 characters (typical of formats related to a.out) or 16 characters (typical of formats related to coff). </p>
-<p> <code>ar</code> is considered a binary utility because archives of this sort are most often used as <i>libraries</i> holding commonly needed subroutines. Since libraries often will depend on other libraries, <code>ar</code> can also record the dependencies of a library when the <code>&#8211;record-libdeps</code> option is specified. </p>
+<p> <code>ar</code> is considered a binary utility because archives of this sort are most often used as <i>libraries</i> holding commonly needed subroutines. Since libraries often will depend on other libraries, <code>ar</code> can also record the dependencies of a library when the <code>--record-libdeps</code> option is specified. </p>
 <p> <code>ar</code> creates an index to the symbols defined in relocatable object modules in the archive when you specify the modifier <code>s</code>. Once created, this index is updated in the archive whenever <code>ar</code> makes a change to its contents (save for the <code>q</code> update operation). An archive with such an index speeds up linking to the library, and allows routines in the library to call each other without regard to their placement in the archive. </p>
-<p> You may use <code>nm -s</code> or <code>nm &#8211;print-armap</code> to list this index table. If an archive lacks the table, another form of <code>ar</code> called <code>ranlib</code> can be used to add just the table. </p>
+<p> You may use <code>nm -s</code> or <code>nm --print-armap</code> to list this index table. If an archive lacks the table, another form of <code>ar</code> called <code>ranlib</code> can be used to add just the table. </p>
 <p> GNU <code>ar</code> can optionally create a <i>thin</i> archive, which contains a symbol index and references to the original copies of the member files of the archive. This is useful for building libraries for use within a local build tree, where the relocatable objects are expected to remain available, and copying the contents of each object would only waste time and space. </p>
 <p> An archive can either be <i>thin</i> or it can be normal. It cannot be both at the same time. Once an archive is created its format cannot be changed without first deleting it and then creating a new archive in its place. </p>
 <p> Thin archives are also <i>flattened</i>, so that adding one thin archive to another thin archive does not nest it, as would happen with a normal archive. Instead the elements of the first archive are added individually to the second archive. </p>
@@ -58,7 +58,7 @@ description: "ar – create, modify, and extract from archives"
 <dt><code>x</code></dt>
 <dd> <i>Extract</i> members (named <i>member</i>) from the archive. You can use the <code>v</code> modifier with this operation, to request that <code>ar</code> list each name as it extracts it. </dd>
 <p> If you do not specify a <i>member</i>, all files in the archive are extracted. </p>
-<p> Files cannot be extracted from a thin archive, and there are restrictions on extracting from archives created with <code>P</code>: The paths must not be absolute, may not contain <tt>&quot;..&quot;</tt>, and any subdirectories in the paths must exist. If it is desired to avoid these restrictions then used the <code>&#8211;output</code> option to specify an output directory.</dl>
+<p> Files cannot be extracted from a thin archive, and there are restrictions on extracting from archives created with <code>P</code>: The paths must not be absolute, may not contain <tt>&quot;..&quot;</tt>, and any subdirectories in the paths must exist. If it is desired to avoid these restrictions then used the <code>--output</code> option to specify an output directory.</dl>
 <p> A number of modifiers (<i>mod</i>) may immediately follow the <i>p</i> keyletter, to specify variations on an operation&#8217;s behavior:</p>
 <dl>
 <dt><code>a</code></dt>
@@ -69,7 +69,7 @@ description: "ar – create, modify, and extract from archives"
 <dd> <i>Create</i> the archive. The specified <i>archive</i> is always created if it did not exist, when you request an update. But a warning is issued unless you specify in advance that you expect to create it, by using this modifier.</dd>
 <dt><code>D</code></dt>
 <dd> Operate in <i>deterministic</i> mode. When adding files and the archive index use zero for UIDs, GIDs, timestamps, and use consistent file modes for all files. When this option is used, if <code>ar</code> is used with identical options and identical input files, multiple runs will create identical output files regardless of the input files&#8217; owners, groups, file modes, or modification times. </dd>
-<p> If <i>binutils</i> was configured with <code>&#8211;enable-deterministic-archives</code>, then this mode is on by default. It can be disabled with the <code>U</code> modifier, below.</p>
+<p> If <i>binutils</i> was configured with <code>--enable-deterministic-archives</code>, then this mode is on by default. It can be disabled with the <code>U</code> modifier, below.</p>
 <dt><code>f</code></dt>
 <dd> Truncate names in the archive. GNU <code>ar</code> will normally permit file names of any length. This will cause it to create archives which are not compatible with the native <code>ar</code> program on some systems. If this is a concern, the <code>f</code> modifier may be used to truncate file names when putting them in the archive.</dd>
 <dt><code>i</code></dt>
@@ -93,37 +93,37 @@ description: "ar – create, modify, and extract from archives"
 <dt><code>S</code></dt>
 <dd> Do not generate an archive symbol table. This can speed up building a large library in several steps. The resulting archive can not be used with the linker. In order to build a symbol table, you must omit the <code>S</code> modifier on the last execution of <code>ar</code>, or you must run <code>ranlib</code> on the archive.</dd>
 <dt><code>T</code></dt>
-<dd> Deprecated alias for <code>&#8211;thin</code>. <code>T</code> is not recommended because in many ar implementations <code>T</code> has a different meaning, as specified by X/Open System Interface.</dd>
+<dd> Deprecated alias for <code>--thin</code>. <code>T</code> is not recommended because in many ar implementations <code>T</code> has a different meaning, as specified by X/Open System Interface.</dd>
 <dt><code>u</code></dt>
 <dd> Normally, <code>ar r</code>&#8230; inserts all files listed into the archive. If you would like to insert <i>only</i> those of the files you list that are newer than existing members of the same names, use this modifier. The <code>u</code> modifier is allowed only for the operation <code>r</code> (replace). In particular, the combination <code>qu</code> is not allowed, since checking the timestamps would lose any speed advantage from the operation <code>q</code>.</dd>
 <dt><code>U</code></dt>
 <dd> Do <i>not</i> operate in <i>deterministic</i> mode. This is the inverse of the <code>D</code> modifier, above: added files and the archive index will get their actual UID, GID, timestamp, and file mode values. </dd>
-<p> This is the default unless <i>binutils</i> was configured with <code>&#8211;enable-deterministic-archives</code>.</p>
+<p> This is the default unless <i>binutils</i> was configured with <code>--enable-deterministic-archives</code>.</p>
 <dt><code>v</code></dt>
 <dd> This modifier requests the <i>verbose</i> version of an operation. Many operations display additional information, such as filenames processed, when the modifier <code>v</code> is appended.</dd>
 <dt><code>V</code></dt>
 <dd> This modifier shows the version number of <code>ar</code>.</dd></dl>
 <p> The <code>ar</code> program also supports some command-line options which are neither modifiers nor actions, but which do change its behaviour in specific ways:</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Displays the list of command-line options supported by <code>ar</code> and then exits.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Displays the version information of <code>ar</code> and then exits.</dd>
 <dt><code>-X32_64</code></dt>
 <dd> <code>ar</code> ignores an initial option spelled <code>-X32_64</code>, for compatibility with AIX. The behaviour produced by this option is the default for GNU <code>ar</code>. <code>ar</code> does not support any of the other <code>-X</code> options; in particular, it does not support <code>-X32</code> which is the default for AIX <code>ar</code>.</dd>
-<dt><code>&#8211;plugin</code> <i>name</i></dt>
-<dd> The optional command-line switch <code>&#8211;plugin</code> <i>name</i> causes <code>ar</code> to load the plugin called <i>name</i> which adds support for more file formats, including object files with link-time optimization information. </dd>
+<dt><code>--plugin</code> <i>name</i></dt>
+<dd> The optional command-line switch <code>--plugin</code> <i>name</i> causes <code>ar</code> to load the plugin called <i>name</i> which adds support for more file formats, including object files with link-time optimization information. </dd>
 <p> This option is only available if the toolchain has been built with plugin support enabled. </p>
-<p> If <code>&#8211;plugin</code> is not provided, but plugin support has been enabled then <code>ar</code> iterates over the files in <i>${libdir}/bfd-plugins</i> in alphabetic order and the first plugin that claims the object in question is used. </p>
+<p> If <code>--plugin</code> is not provided, but plugin support has been enabled then <code>ar</code> iterates over the files in <i>${libdir}/bfd-plugins</i> in alphabetic order and the first plugin that claims the object in question is used. </p>
 <p> Please note that this plugin search directory is <i>not</i> the one used by <code>ld</code>&#8216;s <code>-plugin</code> option. In order to make <code>ar</code> use the linker plugin it must be copied into the <i>${libdir}/bfd-plugins</i> directory. For GCC based compilations the linker plugin is called <i>liblto_plugin.so.0.0.0</i>. For Clang based compilations it is called <i>LLVMgold.so</i>. The GCC plugin is always backwards compatible with earlier versions, so it is sufficient to just copy the newest one.</p>
-<dt><code>&#8211;target</code> <i>target</i></dt>
-<dd> The optional command-line switch <code>&#8211;target</code> <i>bfdname</i> specifies that the archive members are in an object code format different from your system&#8217;s default format. See</dd>
-<dt><code>&#8211;output</code> <i>dirname</i></dt>
-<dd> The <code>&#8211;output</code> option can be used to specify a path to a directory into which archive members should be extracted. If this option is not specified then the current directory will be used. </dd>
+<dt><code>--target</code> <i>target</i></dt>
+<dd> The optional command-line switch <code>--target</code> <i>bfdname</i> specifies that the archive members are in an object code format different from your system&#8217;s default format. See</dd>
+<dt><code>--output</code> <i>dirname</i></dt>
+<dd> The <code>--output</code> option can be used to specify a path to a directory into which archive members should be extracted. If this option is not specified then the current directory will be used. </dd>
 <p> Note &#8211; although the presence of this option does imply a <code>x</code> extraction operation that option must still be included on the command line.</p>
-<dt><code>&#8211;record-libdeps</code> <i>libdeps</i></dt>
-<dd> The <code>&#8211;record-libdeps</code> option is identical to the <code>l</code> modifier, just handled in long form.</dd>
-<dt><code>&#8211;thin</code></dt>
+<dt><code>--record-libdeps</code> <i>libdeps</i></dt>
+<dd> The <code>--record-libdeps</code> option is identical to the <code>l</code> modifier, just handled in long form.</dd>
+<dt><code>--thin</code></dt>
 <dd> Make the specified <i>archive</i> a <i>thin</i> archive. If it already exists and is a regular archive, the existing members must be present in the same directory as <i>archive</i>.</dd>
 <dt><code>@</code><i>file</i></dt>
 <dd> Read command-line options from <i>file</i>. The options read are inserted in place of the original @<i>file</i> option. If <i>file</i> does not exist, or cannot be read, then the option will be treated literally, and not removed. </dd>

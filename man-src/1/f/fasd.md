@@ -5,6 +5,7 @@ name: "fasd"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fasd/"
+description: "fasd - quick access to files and directories"
 ---
 
 fasd - quick access to files and directories
@@ -22,8 +23,7 @@ fasd - quick access to files and directories
 <h2>OPTIONS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 - s &amp;nbsp;
 &amp;nbsp;
 &amp;nbsp;
@@ -148,14 +148,13 @@ select the nth entry
 <h2>EXAMPLES</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 z bundle
 f -e vim nginx conf
 f -i rc$
-vi&nbsp;<wbr>`f nginx conf`
-cp update.html&nbsp;<wbr>`d www`
-open&nbsp;<wbr>`sf pdf`
+vi&nbsp;`f nginx conf`
+cp update.html&nbsp;`d www`
+open&nbsp;`sf pdf`
 </pre></dd></dl>
 
 <h2>SHELL INITIALIZATION</h2>
@@ -164,9 +163,8 @@ open&nbsp;<wbr>`sf pdf`
 
  To get fasd working in a shell, some initialization code must be run. Put lines below in your POSIX compatible shell rc.
 <dl>
-<dt>
-</dt><dd> <pre>
-eval&nbsp;<wbr>&quot;$(fasd --init auto)&quot;
+<dd> <pre>
+eval&nbsp;&quot;$(fasd --init auto)&quot;
 </pre></dd></dl>
  
 
@@ -174,8 +172,7 @@ eval&nbsp;<wbr>&quot;$(fasd --init auto)&quot;
 
  If you want more control over what gets into your shell environment, you can pass customized set of arguments to fasd --init.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 zsh - hook &amp;nbsp;
 &amp;nbsp;
 &amp;nbsp;
@@ -323,16 +320,14 @@ setup tcsh precmd alias
 
  Example for a minimal zsh setup (no tab completion):
 <dl>
-<dt>
-</dt><dd> <pre>
-eval&nbsp;<wbr>&quot;$(fasd --init posix-alias zsh-hook)&quot;
+<dd> <pre>
+eval&nbsp;&quot;$(fasd --init posix-alias zsh-hook)&quot;
 </pre></dd></dl>
  
 
  Note that this method will slightly increase your shell start-up time, since calling binaries has overhead. You can cache fasd init code if you want minimal overhead. Example code for bash (to be put into .bashrc):
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 fasd_cache = "$HOME/.fasd-init-bash" if &amp; nbsp;
 [&amp;nbsp; "$(command -v fasd)" &amp; nbsp; - nt &amp; nbsp; "$fasd_cache" &amp; nbsp; - o &amp; nbsp; !&amp;nbsp; - s &amp; nbsp; "$fasd_cache" &amp; nbsp;];
 &amp;nbsp;
@@ -351,8 +346,7 @@ fasd-- init posix - alias bash - hook bash - ccomp bash - ccomp - install &amp;n
 
  You can tweak initialization code. For instance, if you want to use &quot;c&quot; instead of &quot;z&quot; to do directory jumping, you can use the alias below:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 alias c = 'fasd_cd -d'
 #&amp; nbsp;`- d'&amp;nbsp;option present for bash completion
 #&amp; nbsp; function fasd_cd is defined in posix - alias
@@ -397,8 +391,7 @@ alias c = 'fasd_cd -d'
 
  Word mode completion can be triggered on any command. Word completion is triggered by any command line argument that starts with &quot;,&quot; (all), &quot;f,&quot; (files), or &quot;d,&quot; (directories), or that ends with &quot;,,&quot; (all), &quot;,,f&quot; (files), or &quot;,,d&quot; (directories). Examples:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 $ &amp;nbsp;
 vim, rc, lo&lt;Tab&gt; $ &amp;nbsp;
 vim &amp;nbsp;
@@ -412,8 +405,7 @@ mv index.html &amp;nbsp;
 
  There are also three zle widgets: &quot;fasd-complete&quot;, &quot;fasd-complete-f&quot;, &quot;fasd-complete-d&quot;. You can bind them to keybindings you like:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 bindkey &amp;nbsp;
 '^X^A' &amp; nbsp;
 fasd - complete &amp;nbsp;
@@ -451,8 +443,7 @@ C - x C - d to do fasd - complete - d &amp;nbsp;
 
  Upon every execution, fasd will source &quot;/etc/fasdrc&quot; and &quot;$HOME/.fasdrc&quot; if they are present. Below are some variables you can set:
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 $_FASD_DATA
 Path to the fasd data file, default &amp;nbsp;
 "$HOME/.fasd".$_FASD_BLACKLIST
@@ -494,8 +485,7 @@ Path to XDG recently-used.xbel file for recently-used backend, defaults to
 
  You can set _FASD_SINK in your .fasdrc to obtain a log.
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 _FASD_SINK=&quot;$HOME/.fasd.log&quot;
 </pre></dd></dl>
 

@@ -26,10 +26,8 @@ description: "iscsiuio – iSCSI UserSpace I/O driver"
 <p> WARN 2 &#8211; Print warning messages </p>
 <p> ERROR 1 &#8211; Only print critical errors</dl>
 <dl>
-<dt>
-</dt><dt><code>-f</code></dt>
-<dd>
-</dd><dd>This is to enable foreground mode so that this application doesn&#8217;t get sent into the background.</dd></dl>
+<dt><code>-f</code></dt>
+<dd>This is to enable foreground mode so that this application doesn&#8217;t get sent into the background.</dd></dl>
 <dl>
 <dt><code>-v</code></dt>
 <dd>This is to print the version.</dd></dl>

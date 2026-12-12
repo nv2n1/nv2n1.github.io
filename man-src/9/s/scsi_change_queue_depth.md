@@ -13,8 +13,7 @@ description: "scsi_change_queue_depth – change a device's queue depth"
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI Device in question</dd></dl>
+<dd>SCSI Device in question</dd></dl>
 <p> <i>depth</i></p>
 <dl>
 <dd>number of commands allowed to be queued to the driver</dd></dl>

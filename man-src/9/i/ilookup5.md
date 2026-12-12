@@ -13,8 +13,7 @@ description: "ilookup5 – search for an inode in the inode cache"
 <h2>Arguments</h2>
 <p><i>sb</i></p>
 <dl>
-<dd>
-</dd><dd>super block of file system to search</dd></dl>
+<dd>super block of file system to search</dd></dl>
 <p> <i>hashval</i></p>
 <dl>
 <dd>hash value (usually inode number) to search for</dd></dl>

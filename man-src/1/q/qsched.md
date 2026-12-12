@@ -10,7 +10,7 @@ description: "qsched, process-scheduler-log – show scheduling information on r
 
 <p> qsched, process-scheduler-log &#8211; show scheduling information on resource reservation </p>
 <h2>SYNTAX</h2>
-<p> <code>qsched</code> [<code>-u&nbsp;</code><i>user</i>|<code>&#8211;user=</code><i>user</i>] [<code>-a</code>|<code>&#8211;all</code>] [<code>-j&nbsp;</code><i>jid_list</i>|<code>&#8211;jid=</code><i>jid_list</i>] [<code>-f</code>|<code>&#8211;full</code>] [<code>-s</code> <code>j</code>|<code>&#8211;sort=j</code>] [<code>-q</code>|<code>&#8211;queues</code>] [<code>-d</code>|<code>&#8211;debug</code>] [<code>-h</code>|<code>&#8211;help</code>]<br/>
+<p> <code>qsched</code> [<code>-u&nbsp;</code><i>user</i>|<code>--user=</code><i>user</i>] [<code>-a</code>|<code>--all</code>] [<code>-j&nbsp;</code><i>jid_list</i>|<code>--jid=</code><i>jid_list</i>] [<code>-f</code>|<code>--full</code>] [<code>-s</code> <code>j</code>|<code>--sort=j</code>] [<code>-q</code>|<code>--queues</code>] [<code>-d</code>|<code>--debug</code>] [<code>-h</code>|<code>--help</code>]<br/>
  <code>process-scheduler-log</code> [<code>-v</code>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>qsched</code> reports resources being reserved for jobs on the basis of the <i>schedule</i> file, which is processed by <code>process-scheduler-log</code>, which runs continuously. Generating <i>schedule</i> requires setting <code>MONITOR=1</code> in the <code>params</code> parameter of the scheduler (see </p>
@@ -18,17 +18,17 @@ description: "qsched, process-scheduler-log – show scheduling information on r
 <p> <code>qsched</code> and <code>process-scheduler-log</code> both potentially need editing to configure for the local installation, particularly the definition of <code>$trim_string</code> in <code>qsched</code>.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a&nbsp;</code>|&nbsp;<code>&#8211;all</code></dt>
+<dt><code>-a&nbsp;</code>|&nbsp;<code>--all</code></dt>
 <dd> View jobs belonging to all users (synonym for <code>-u user</code><i>)</i> View jobs belonging to <i>user</i>.</dd>
-<dt><code>-d&nbsp;</code>|&nbsp;<code>&#8211;debug</code></dt>
+<dt><code>-d&nbsp;</code>|&nbsp;<code>--debug</code></dt>
 <dd> Print debugging information.</dd>
-<dt><code>-f&nbsp;</code>|&nbsp;<code>&#8211;full</code></dt>
+<dt><code>-f&nbsp;</code>|&nbsp;<code>--full</code></dt>
 <dd> Print all available data for each job.</dd>
-<dt><code>-h&nbsp;</code>|&nbsp;<code>&#8211;help</code></dt>
+<dt><code>-h&nbsp;</code>|&nbsp;<code>--help</code></dt>
 <dd> Print help information.</dd>
 <dt><code>-j&nbsp;</code><i>jid_list&nbsp;</i>| &#8211;jid=<i>jid_list</i></dt>
 <dd> <i>jid_list</i> is a comma-separated list of job ids to view.</dd>
-<dt><code>-q | &#8211;queues</code></dt>
+<dt><code>-q | --queues</code></dt>
 <dd> Sort output by queue.</dd>
 <dt><code>-s j&nbsp;</code>| &#8211;sort=j</dt>
 <dd> Sort output by job id.</dd>

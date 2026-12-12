@@ -13,8 +13,7 @@ description: "regulator_mode_to_status – convert a regulator mode into a statu
 <h2>Arguments</h2>
 <p><i>mode</i></p>
 <dl>
-<dd>
-</dd><dd>Mode to convert</dd></dl>
+<dd>Mode to convert</dd></dl>
 <h2>Description</h2>
 <p>Convert a regulator mode into a status.</p>
 <h2>Authors</h2>
@@ -23,7 +22,7 @@ description: "regulator_mode_to_status – convert a regulator mode into a statu
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

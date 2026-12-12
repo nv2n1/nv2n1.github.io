@@ -10,28 +10,28 @@ description: "amarchiver – Create, extract or list amanda archive"
 <p>amarchiver &#8211; Create, extract or list amanda archive</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amarchiver</code> &#8211;version|&#8211;create|&#8211;extract|&#8211;list [&#8211;verbose] [&#8211;file&nbsp;<wbr><i>file</i>] [<i>filename</i>]&#8230;</dt></dl>
+<dt> <code>amarchiver</code> &#8211;version|&#8211;create|&#8211;extract|&#8211;list [&#8211;verbose] [&#8211;file&nbsp;<i>file</i>] [<i>filename</i>]&#8230;</dt></dl>
 <h2>Description</h2>
 <p><code>Amarchiver</code></p>
 <dd>manipulates amanda archive file. On creation, amarchiver doesn&#8217;t recurse into directories. If a filename specifies a directory, it will be ignored. If it specifies a character device, amarchiver reads the device and archives the data. If a filename specifies a named pipe, amarchiver reads the named pipe and archives the data. </dd>
 <p> Note that this tool is more limited than the Amanda archive library, and may not be appropriate for some archive files &#8212; particularly those which use non-strings in their filenames.</p>
 <h2>Options</h2>
-<p><code>&#8211;version</code></p>
+<p><code>--version</code></p>
 <dl>
 <dd>print the amarchiver version</dd></dl>
-<p> <code>&#8211;create</code></p>
+<p> <code>--create</code></p>
 <dl>
-<dd>Create an amanda archive. Only the supplied filenames are included. With one <code>&#8211;verbose</code>, lists the filenames. With two, lists the filenames and sizes.</dd></dl>
-<p> <code>&#8211;list</code></p>
+<dd>Create an amanda archive. Only the supplied filenames are included. With one <code>--verbose</code>, lists the filenames. With two, lists the filenames and sizes.</dd></dl>
+<p> <code>--list</code></p>
 <dl>
 <dd>List the filenames in an amanda archive. No additional filenames are allowed on the command line.</dd></dl>
-<p> <code>&#8211;extract</code></p>
+<p> <code>--extract</code></p>
 <dl>
 <dd>Extract an amanda archive. If filenames are supplied, only those files are extracted. Files are created in the current directory, suffixed with a dot (&#8216;.&#8217;) and the attribute ID.</dd></dl>
-<p> <code>&#8211;verbose</code></p>
+<p> <code>--verbose</code></p>
 <dl>
 <dd>Give more information.</dd></dl>
-<p> <code>&#8211;file</code> file</p>
+<p> <code>--file</code> file</p>
 <dl>
 <dd>Create, list or extract from the given file instead of stdin/stdout.</dd></dl>
 <h2>See Also</h2>

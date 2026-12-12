@@ -13,27 +13,27 @@ description: "iso-read – reads portions of an ISO 9660 image"
 <p> <code>iso-read</code> [<i>OPTION</i>&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <dl>
-<dt><code>-d</code>, <code>&#8211;debug</code>=<i>INT</i></dt>
+<dt><code>-d</code>, <code>--debug</code>=<i>INT</i></dt>
 <dd> Set debugging to LEVEL.</dd>
-<dt><code>-i</code>, <code>&#8211;image</code>=<i>FILE</i></dt>
+<dt><code>-i</code>, <code>--image</code>=<i>FILE</i></dt>
 <dd> Read from ISO-9660 image. This option is mandatory</dd>
-<dt><code>-e</code>, <code>&#8211;extract</code>=<i>FILE</i></dt>
+<dt><code>-e</code>, <code>--extract</code>=<i>FILE</i></dt>
 <dd> Extract FILE from ISO-9660 image. This option is mandatory.</dd>
-<dt><code>-k</code>, <code>&#8211;ignore</code></dt>
+<dt><code>-k</code>, <code>--ignore</code></dt>
 <dd> Ignore read error(s), i.e. keep going</dd>
-<dt><code>&#8211;no-header</code></dt>
+<dt><code>--no-header</code></dt>
 <dd> Don&#8217;t display header and copyright (for regression testing)</dd>
-<dt><code>-o</code>, <code>&#8211;output-file</code>=<i>FILE</i></dt>
+<dt><code>-o</code>, <code>--output-file</code>=<i>FILE</i></dt>
 <dd> Output file. This option is mandatory.</dd>
-<dt><code>-U</code> <code>&#8211;udf</code></dt>
+<dt><code>-U</code> <code>--udf</code></dt>
 <dd> Contents are in UDF format</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> display version and copyright information and exit</dd></dl>
 <h3>Help options:</h3>
 <dl>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd> Show this help message</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Display brief usage message</dd></dl>
 <h2>AUTHOR</h2>
 <p> Rocky Bernstein &lt;rocky [at] gnu.org&gt;</p>

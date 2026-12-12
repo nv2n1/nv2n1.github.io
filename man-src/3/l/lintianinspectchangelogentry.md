@@ -4,6 +4,7 @@ name: "lintianinspectchangelogentry"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintianinspectchangelogentry/"
+description: "Lintian::Inspect::Changelog::Entry - represents one entry in a Debian changelog"
 ---
 
 Lintian::Inspect::Changelog::Entry - represents one entry in a Debian changelog 
@@ -21,12 +22,12 @@ Lintian::Inspect::Changelog::Entry - represents one entry in a Debian changelog
  Checks if the object is actually initialized with data. Due to limitations in Parse::DebianChangelog this currently simply checks if one of the fields Source, Version, Maintainer, Date, or Changes is initialized.
 <h3>Accessors</h3>The following fields are available via accessor functions (all fields are string values unless otherwise noted):
 <dl COMPACT><dt>Source
-</dt><dd></dd><dt>Version
-</dt><dd></dd><dt>Distribution
-</dt><dd></dd><dt>Urgency
-</dt><dd></dd><dt>Urgency_Comment
-</dt><dd></dd><dt>&quot;Urgency_LC&quot;
-</dt><dd></dd><dt>&quot;ExtraFields&quot;
+</dt><dt>Version
+</dt><dt>Distribution
+</dt><dt>Urgency
+</dt><dt>Urgency_Comment
+</dt><dt>&quot;Urgency_LC&quot;
+</dt><dt>&quot;ExtraFields&quot;
 </dt><dd>Extra_Fields (all fields except for urgency as hash; POD spelling forces the underscore)
 </dd><dt>Header
 </dt><dd>Header (the whole header in verbatim form)
@@ -37,9 +38,9 @@ Lintian::Inspect::Changelog::Entry - represents one entry in a Debian changelog
 </dd><dt>Closes
 </dt><dd>Closes (Array of bug numbers)
 </dd><dt>Maintainer
-</dt><dd></dd><dt>&quot;MaintainerEmail&quot;
-</dt><dd></dd><dt>Date
-</dt><dd></dd><dt>Timestamp
+</dt><dt>&quot;MaintainerEmail&quot;
+</dt><dt>Date
+</dt><dt>Timestamp
 </dt><dd>Timestamp (Date expressed in seconds since the epoch)
 </dd><dt>ERROR
 </dt><dd>ERROR (last parse error related to this entry in the format described at Parse::DebianChangelog::get_parse_errors.</dd></dl><h2>See Also</h2>Originally based on Parse::DebianChangelog by Frank Lichtenheld, &lt;frank [at] lichtenheld.de&gt;

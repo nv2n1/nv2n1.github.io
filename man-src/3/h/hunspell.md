@@ -5,6 +5,7 @@ name: "hunspell"
 section: "3"
 letter: "h"
 url: "/docs/linux/man/3-hunspell/"
+description: "hunspell - spell checking, stemming, morphological generation and analysis"
 ---
 
 <b>hunspell</b> - spell checking, stemming, morphological generation and analysis 
@@ -90,8 +91,7 @@ url: "/docs/linux/man/3-hunspell/"
  The extended stem() and generate() use the results of a morphological analysis: 
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 char **result, result2;
 int n1 = analyze(&amp;result, "words");
 int n2 = stem(&amp;result2, result, n1);
@@ -101,8 +101,7 @@ int n2 = stem(&amp;result2, result, n1);
  The morphological annotation of the Hunspell library has fixed (two letter and a colon) field identifiers, see the <b><a HREF="/docs/linux/man/4-hunspell/">hunspell</a></b>(4) manual page. 
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 char **result;
 char *affix = "is:plural"; // description depends from dictionaries, too
 int n = generate(&amp;result, "word", &amp;affix, 1);
@@ -133,8 +132,7 @@ for (int i = 0; i &lt; n; i++) printf("%s, result[i]);
  The suggest() function stems, analyzes and generates the forms of the input word, if it was added by one of the following &quot;SPELLML&quot; syntaxes: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;?xml?&gt;
 &lt;query type=&quot;analyze&quot;&gt;
 &lt;word&gt;dogs&lt;/word&gt;
@@ -147,8 +145,7 @@ for (int i = 0; i &lt; n; i++) printf("%s, result[i]);
  
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;?xml?&gt;
 &lt;query type=&quot;stem&quot;&gt;
 &lt;word&gt;dogs&lt;/word&gt;
@@ -161,8 +158,7 @@ for (int i = 0; i &lt; n; i++) printf("%s, result[i]);
  
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;?xml?&gt;
 &lt;query type=&quot;generate&quot;&gt;
 &lt;word&gt;dog&lt;/word&gt;
@@ -176,8 +172,7 @@ for (int i = 0; i &lt; n; i++) printf("%s, result[i]);
  
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;?xml?&gt;
 &lt;query type=&quot;generate&quot;&gt;
 &lt;word&gt;dog&lt;/word&gt;

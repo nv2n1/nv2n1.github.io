@@ -4,6 +4,7 @@ name: "stdfilesystempathconcatstdfilesystempathoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystempathconcatstdfilesystempathoperator/"
+description: "std::filesystem::path::concat,std::filesystem::path::operator+= - std::filesystem::path::concat,std::filesystem::path::operator+="
 ---
 
 std::filesystem::path::concat,std::filesystem::path::operator+= - std::filesystem::path::concat,std::filesystem::path::operator+=
@@ -91,8 +92,8 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;&quot;&quot; + &quot;var&quot; == &quot;var&quot; 
-&nbsp;<wbr>&nbsp;&quot;&quot; + &quot;var&quot; + &quot;lib&quot; == &quot;varlib&quot;
+&nbsp;&nbsp;&quot;&quot; + &quot;var&quot; == &quot;var&quot; 
+&nbsp;&nbsp;&quot;&quot; + &quot;var&quot; + &quot;lib&quot; == &quot;varlib&quot;
 
 <h2>See also</h2>
 

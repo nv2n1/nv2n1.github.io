@@ -4,6 +4,7 @@ name: "ibacm"
 section: "7"
 letter: "i"
 url: "/docs/linux/man/7-ibacm/"
+description: "ibacm - InfiniBand communication management assistant"
 ---
 
 ibacm - InfiniBand communication management assistant

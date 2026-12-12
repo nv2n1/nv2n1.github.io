@@ -11,8 +11,7 @@ description: "npm-stars – View packages marked as favorites"
 <p> <code>npm-stars</code> &#8211; View packages marked as favorites </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm stars [&lt;user&gt;]
 </pre>

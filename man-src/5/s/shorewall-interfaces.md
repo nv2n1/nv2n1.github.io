@@ -56,9 +56,9 @@ loc eth2 -</pre>
 <dl>
 <dd>wait</dd></dl>
 <p> Beginning with Shorewall 4.5.17, if you specify a zone for the &#8216;lo&#8217; interface, then that zone must be defined as type <code>local</code> in m[blue]<code>shorewall6-zones</code>m[][4](5).</dl>
-<p> <code>BROADCAST</code> (Optional) &#8211; {<code>&#8211;</code>|<code>detect</code>|<i>address</i>[,<i>address</i>]&#8230;}</p>
+<p> <code>BROADCAST</code> (Optional) &#8211; {<code>--</code>|<code>detect</code>|<i>address</i>[,<i>address</i>]&#8230;}</p>
 <dl>
-<dd>Only available if FORMAT 1. If you use the special value <code>detect</code>, Shorewall will detect the broadcast address(es) for you if your iptables and kernel include Address Type Match support. If your iptables and/or kernel lack Address Type Match support then you may list the broadcast address(es) for the network(s) to which the interface belongs. For P-T-P interfaces, this column is left blank. If the interface has multiple addresses on multiple subnets then list the broadcast addresses as a comma-separated list. If you don&#8217;t want to give a value for this column but you want to enter a value in the OPTIONS column, enter <code>&#8211;</code> in this column.</dd></dl>
+<dd>Only available if FORMAT 1. If you use the special value <code>detect</code>, Shorewall will detect the broadcast address(es) for you if your iptables and kernel include Address Type Match support. If your iptables and/or kernel lack Address Type Match support then you may list the broadcast address(es) for the network(s) to which the interface belongs. For P-T-P interfaces, this column is left blank. If the interface has multiple addresses on multiple subnets then list the broadcast addresses as a comma-separated list. If you don&#8217;t want to give a value for this column but you want to enter a value in the OPTIONS column, enter <code>--</code> in this column.</dd></dl>
 <p> <code>OPTIONS</code> (Optional) &#8211; [<i>option</i>[<code>,</code><i>option</i>]&#8230;]</p>
 <dl>
 <dd>A comma-separated list of options from the following list. The order in which you list the options is not significant but the list should have no embedded white-space. <code>arp_filter[={0|1}]</code></dd>

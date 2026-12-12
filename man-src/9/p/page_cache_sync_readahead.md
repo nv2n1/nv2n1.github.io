@@ -13,8 +13,7 @@ description: "page_cache_sync_readahead – generic file readahead"
 <h2>Arguments</h2>
 <p><i>mapping</i></p>
 <dl>
-<dd>
-</dd><dd>address_space which holds the pagecache and I/O vectors</dd></dl>
+<dd>address_space which holds the pagecache and I/O vectors</dd></dl>
 <p> <i>ra</i></p>
 <dl>
 <dd>file_ra_state which holds the readahead state</dd></dl>

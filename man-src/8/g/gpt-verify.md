@@ -15,8 +15,7 @@ description: "gpt-verify – Verify dependencies needed for Globus are avaliable
 <h2>Options</h2>
 <dl>
 <dt><code>-sdk</code>: Verify build dependencies.</dt>
-<dd>
-</dd><dt><code>-bundle</code></dt>
+<dt><code>-bundle</code></dt>
 <dd>Verify installed bundles only.</dd>
 <dt><code>-help</code></dt>
 <dd>Print a brief help message and exits.</dd>

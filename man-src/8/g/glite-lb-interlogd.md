@@ -16,7 +16,7 @@ description: "glite-lb-interlogd – interlogger daemon"
 <dl>
 <dt><code>-b</code>, &#8211;book</dt>
 <dd>Send events only to bookkeeping server. This option has effect only if the logging server address is specified through the -l option. There is no implementation of logging server currently.<br/>
-&nbsp;<wbr></dd>
+&nbsp;</dd>
 <dt><code>-c</code><i> FILE</i>, &#8211;cert <i>FILE</i></dt>
 <dd>Get certificate from <i>FILE</i>. This option overrides the $X509_USER_CERT environment variable. </dd>
 <dt><code>-k</code><i> FILE</i>, &#8211;key <i>FILE</i></dt>
@@ -55,7 +55,7 @@ description: "glite-lb-interlogd – interlogger daemon"
 <dt><i>/var/spool/glite/lb-*/dglogd.log*.ctl</i></dt>
 <dd>Interlogger&#8217;s control files keeping the information on status of the corresponding event file wrt. delivery to the target server. </dd>
 <dt>No configuration files needed.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Environment</h2>
 <dl>
 <dt><code>X509_USER_KEY</code></dt>

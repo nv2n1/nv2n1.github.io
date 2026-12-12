@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-mbpath/"
 description: "mbpath – translate mailbox names to filesystem paths"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>mbpath &#8211; translate mailbox names to filesystem paths</p>
 <h2>Synopsis</h2>
@@ -26,4 +26,4 @@ description: "mbpath – translate mailbox names to filesystem paths"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>

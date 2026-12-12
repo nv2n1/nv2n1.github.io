@@ -15,25 +15,25 @@ description: "drawtiming – generate timing diagram from signal description"
 <p> This application provides a command line tool for documenting hardware and software designs through ideal timing diagrams. It reads signal descriptions from a text file with an intuitive syntax, and outputs an ideal timing diagram to an image file. Notation typical of timing diagrams found in the Electrical Engineering discipline is used, including arrows indicating causal relationships between signal transitions. </p>
 <p> The options are as follows:</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show usage reminder.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Increase diagnostic output.</dd>
-<dt><code>&#8211;scale </code><i>factor</i></dt>
+<dt><code>--scale </code><i>factor</i></dt>
 <dd> Scale the diagram by the given <i>factor</i> The default scaling factor is 1.0.</dd>
-<dt><code>&#8211;pagesize </code><i>WidthxHeight</i></dt>
+<dt><code>--pagesize </code><i>WidthxHeight</i></dt>
 <dd> Scale the diagram to fit given image size.</dd>
-<dt><code>&#8211;aspect</code></dt>
+<dt><code>--aspect</code></dt>
 <dd> Maintain fixed aspect ratio if &#8211;pagesize given.</dd>
-<dt><code>&#8211;cell-height </code><i>H</i></dt>
+<dt><code>--cell-height </code><i>H</i></dt>
 <dd> Height of the each signal in pixels. Default is 32.</dd>
-<dt><code>&#8211;cell-width </code><i>W</i></dt>
+<dt><code>--cell-width </code><i>W</i></dt>
 <dd> Width for the time unit in pixels. Defaults is 64.</dd>
-<dt><code>&#8211;font-size </code><i>pts</i></dt>
+<dt><code>--font-size </code><i>pts</i></dt>
 <dd> Font size in pts. Default is 18.</dd>
-<dt><code>&#8211;line-width </code><i>W</i></dt>
+<dt><code>--line-width </code><i>W</i></dt>
 <dd> Line width for drawings in pixels. Default is 1.</dd>
-<dt><code>&#8211;output </code><i>target</i></dt>
+<dt><code>--output </code><i>target</i></dt>
 <dd> The name and format of the output image is determined by <i>target</i></dd>
 <dt><i>file &#8230;</i></dt>
 <dd> The input files describe the signals to be diagrammed. See the Sx FILES and Sx EXAMPLES sections for a description of their format.</dd></dl>

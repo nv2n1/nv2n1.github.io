@@ -4,6 +4,7 @@ name: "stdbit_not"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbit_not/"
+description: "std::bit_not<void> - std::bit_not<void>"
 ---
 
 std::bit_not&lt;void&gt; - std::bit_not&lt;void&gt;
@@ -23,7 +24,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;applies operator~ to its argument 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applies operator~ to its argument 
 operator() <i>(public member function)</i> 
 
  

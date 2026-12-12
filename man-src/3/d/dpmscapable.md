@@ -12,13 +12,12 @@ description: "DPMSCapable – returns the DPMS capability of the X server"
 <pre><code>cc</code> [ <i>flag</i> ... ] <i>file</i> ... -<code>lXext</code> [ <i>library</i> ... ]
 #include &lt;X11/extensions/dpms.h&gt;
 <dl COMPACT><dt><code>Bool DPMSCapable</code> ( Display *<i>display</i> );
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl></pre>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl></pre>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>display</i></dt>
-<dd>
-</dd><dd>Specifies the connection to the X server</dd></dl>
+<dd>Specifies the connection to the X server</dd></dl>
 <h2>Description</h2>
 <p>The <i>DPMSCapable</i> function returns the Display Power Management Signaling (DPMS) capability of the X server, either TRUE (capable of DPMS) or FALSE (incapable of DPMS).</p>
 <h2>Return Values</h2>

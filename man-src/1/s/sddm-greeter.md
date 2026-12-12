@@ -18,13 +18,13 @@ description: "sddm-greeter – sddm display manager greeter"
 <p> It is launched by the sddm daemon, end users are not meant to run it.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;theme </code><i>PATH</i></dt>
+<dt><code>--theme </code><i>PATH</i></dt>
 <dd> Specify theme full path.</dd>
-<dt><code>&#8211;socket </code><i>NAME</i></dt>
+<dt><code>--socket </code><i>NAME</i></dt>
 <dd> Specify the socket used to communicate with sddm daemon.</dd>
-<dt><code>&#8211;test-mode</code></dt>
+<dt><code>--test-mode</code></dt>
 <dd> Start greeter in test mode.</dd>
-<dt><code>&#8211;help</code>,<code> -h</code></dt>
+<dt><code>--help</code>,<code> -h</code></dt>
 <dd> Show help message and exit.</dd></dl>
 <h2>FILES</h2>
 <dl>

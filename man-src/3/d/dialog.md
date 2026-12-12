@@ -11,8 +11,8 @@ description: "dialog – widgets and utilities for the dialog program"
 <p> dialog &#8211; widgets and utilities for the dialog program</p>
 <h2>SYNOPSIS</h2>
 <p> <code>cc [ flag &#8230; ] file &#8230; -ldialog [ library &#8230; ]</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>or<br/>
- <code>cc `dialog-config &#8211;cflags` file &#8230; `dialog-config &#8211;libs` ]</code> </p>
+ &nbsp;&nbsp;&nbsp;or<br/>
+ <code>cc `dialog-config --cflags` file &#8230; `dialog-config --libs` ]</code> </p>
 <p> <code>#include &lt;dialog.h&gt;</code> </p>
 <p> <code>Dialog</code> is a program that will let you to present a variety of questions or display messages using dialog boxes from a shell script. It is built from the <code>dialog</code> library, which consists of several widgets as well as utility functions that are used by the widgets or the main program.</p>
 <h2>DESCRIPTION</h2>
@@ -21,7 +21,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <p> Exit codes (passed back to the main program for its use) are defined with a &quot;<i>DLG_EXIT_</i> prefix. The defined constants can be mapped using environment variables as described in <code><a href="/docs/linux/man/1-dialog/">dialog</a></code>(1), e.g., <i>DLG_EXIT_OK</i> corresponds to <i>$DIALOG_OK</i>. </p>
 <p> Useful character constants which correspond to user input are named with the &quot;<i>CHR_</i>&quot; prefix, e.g., <i>CHR_BACKSPACE</i>. </p>
 <p> Colors and video attributes are categorized and associated with settings in the configuration file (see the discussion of <i>$DIALOGRC</i> in <code><a href="/docs/linux/man/1-dialog/">dialog</a></code>(1)). The <i>DIALOG_ATR(n)</i> macro is used for defining the references to the combined color and attribute table <code>dlg_color_table[]</code>. </p>
-<p> The <code>dialog</code> application passes its command-line parameters to the widget functions. Some of those parameters are single values, but some of the widgets accept data as an array of values. Those include checklist/radiobox, menubox and formbox. When the <code>&#8211;item-help</code> option is given, an extra column of data is expected. The USE_ITEM_HELP(), CHECKBOX_TAGS, MENUBOX_TAGS and FORMBOX_TAGS macros are used to hide this difference from the calling application. </p>
+<p> The <code>dialog</code> application passes its command-line parameters to the widget functions. Some of those parameters are single values, but some of the widgets accept data as an array of values. Those include checklist/radiobox, menubox and formbox. When the <code>--item-help</code> option is given, an extra column of data is expected. The USE_ITEM_HELP(), CHECKBOX_TAGS, MENUBOX_TAGS and FORMBOX_TAGS macros are used to hide this difference from the calling application. </p>
 <p> Most of the other definitions found in <i>&lt;dialog.h&gt;</i> are used for convenience in building the library or main program. These include definitions based on the generated <i>&lt;dlg_config.h&gt;</i> header. </p>
 <h2>DATA STRUCTURES</h2>
 <p> All of the global data for the <code>dialog</code> library is stored in a few structures: <i>DIALOG_STATE</i>, <i>DIALOG_VARS</i> and <i>DIALOG_COLORS</i>. The corresponding <code>dialog_state</code>, <code>dialog_vars</code> and <code>dlg_color_table</code> global variables should be initialized to zeros, and then populated with the data to use. A few of these must be nonzero for the corresponding widgets to function. As as the case with function names, variables beginning with &quot;<i>dialog_</i>&quot; are designed for use by the calling application while variables beginning with &quot;<i>dlg_</i>&quot; are intended for lower levels, e.g., by the <code>dialog</code> library.</p>
@@ -31,91 +31,91 @@ description: "dialog – widgets and utilities for the dialog program"
 <dt><i>DIALOG_STATE.all_windows</dt>
 <dd> This is a linked list of all windows created by the library. The </i><code>dlg_del_window</code> function uses this to locate windows which may be redrawn after deleting a window.</dd>
 <dt><i>DIALOG_STATE.aspect_ratio</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;aspect-ratio</code>&quot;. The value gives the application some control over the box dimensions when using auto sizing (specifying 0 for height and width). It represents width / height. The default is 9, which means 9 characters wide to every 1 line high.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--aspect-ratio</code>&quot;. The value gives the application some control over the box dimensions when using auto sizing (specifying 0 for height and width). It represents width / height. The default is 9, which means 9 characters wide to every 1 line high.</dd>
 <dt><i>DIALOG_STATE.getc_callbacks</dt>
 <dd> This is setup in ui_getc.c</i> to record windows which must be polled for input, e.g,. to handle the background tailbox widget. One window is designated as the foreground or control window.</dd>
 <dt><i>DIALOG_STATE.getc_redirect</dt>
 <dd> If the control window for DIALOG_STATE.getc_callbacks</i> is closed, the list is transferred to this variable. Closing all windows causes the application to exit.</dd>
 <dt><i>DIALOG_STATE.no_mouse</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;no-mouse</code>&quot;. If true, <code>dialog</code> will not initialize (and enable) the mouse in <i>init_dialog</i>.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--no-mouse</code>&quot;. If true, <code>dialog</code> will not initialize (and enable) the mouse in <i>init_dialog</i>.</dd>
 <dt><i>DIALOG_STATE.output</dt>
-<dd> This is set in the </i><code>dialog</code> application to the stream on which the application and library functions may write text results. Normally that is the standard error, since the curses library prefers to write its data to the standard output. Some scripts, trading portability for convenience, prefer to write results to the standard output, e.g., by using the &quot;<code>&#8211;stdout</code>&quot; option.</dd>
+<dd> This is set in the </i><code>dialog</code> application to the stream on which the application and library functions may write text results. Normally that is the standard error, since the curses library prefers to write its data to the standard output. Some scripts, trading portability for convenience, prefer to write results to the standard output, e.g., by using the &quot;<code>--stdout</code>&quot; option.</dd>
 <dt><i>DIALOG_STATE.output_count</dt>
 <dd> This is incremented by </i><code>dlg_does_output</code>, which is called by each widget that writes text to the output. The <code>dialog</code> application uses that to decide if it should also write a separator, i.e., <i>DIALOG_STATE.separate_str</i>, between calls to each widget.</dd>
 <dt><i>DIALOG_STATE.pipe_input</dt>
-<dd> This is set in init_dialog</i> to a stream which can be used by the <code>gauge</code> widget, which must be the application&#8217;s standard input. The <code>dialog</code> application calls <i>init_dialog</i> normally with <i>input</i> set to the standard input, but optionally based on the &quot;<code>&#8211;input-fd</code>&quot; option. Since the application cannot read from a pipe (standard input) and at the same time read the curses input from the standard input, it must allow for reopening the latter from either a specific file descriptor, or directly from the terminal. The adjusted pipe stream value is stored in this variable.</dd>
+<dd> This is set in init_dialog</i> to a stream which can be used by the <code>gauge</code> widget, which must be the application&#8217;s standard input. The <code>dialog</code> application calls <i>init_dialog</i> normally with <i>input</i> set to the standard input, but optionally based on the &quot;<code>--input-fd</code>&quot; option. Since the application cannot read from a pipe (standard input) and at the same time read the curses input from the standard input, it must allow for reopening the latter from either a specific file descriptor, or directly from the terminal. The adjusted pipe stream value is stored in this variable.</dd>
 <dt><i>DIALOG_STATE.screen_initialized</dt>
 <dd> This is set in init_dialog</i> and reset in <i>end_dialog</i>. It is used to check if curses has been initialized, and if the <i>endwin</i> function must be called on exit.</dd>
 <dt><i>DIALOG_STATE.screen_output</dt>
 <dd> This is set in init_dialog</i> to the output stream used by the curses library. Normally that is the standard output, unless that happens to not be a terminal (and if <i>init_dialog</i> can successfully open the terminal directly).</dd>
 <dt><i>DIALOG_STATE.separate_str</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;separate-widget</code>&quot;. The given string specifies a string that will separate the output on <code>dialog</code>&#8216;s output from each widget. This is used to simplify parsing the result of a dialog with several widgets. If this option is not given, the default separator string is a tab character.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--separate-widget</code>&quot;. The given string specifies a string that will separate the output on <code>dialog</code>&#8216;s output from each widget. This is used to simplify parsing the result of a dialog with several widgets. If this option is not given, the default separator string is a tab character.</dd>
 <dt><i>DIALOG_STATE.tab_len</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;tab-len</code> <i>number</i>&quot;. Specify the number of spaces that a tab character occupies if the &quot;<code>&#8211;tab-correct</code>&quot; option is given. The default is 8.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--tab-len</code> <i>number</i>&quot;. Specify the number of spaces that a tab character occupies if the &quot;<code>--tab-correct</code>&quot; option is given. The default is 8.</dd>
 <dt><i>DIALOG_STATE.trace_output</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;trace</code> <i>file</i>&quot;. It is the file pointer to which trace messages are written.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--trace</code> <i>file</i>&quot;. It is the file pointer to which trace messages are written.</dd>
 <dt><i>DIALOG_STATE.use_colors</dt>
 <dd> This is set in init_dialog</i> if the curses implementation supports color.</dd>
 <dt><i>DIALOG_STATE.use_scrollbar</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;scrollbar</code>&quot;. If true, draw a scrollbar to make windows holding scrolled data more readable.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--scrollbar</code>&quot;. If true, draw a scrollbar to make windows holding scrolled data more readable.</dd>
 <dt><i>DIALOG_STATE.use_shadow</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;no-shadow</code>&quot;. This is set in <i>init_dialog</i> if the curses implementation supports color. If true, suppress shadows that would be drawn to the right and bottom of each dialog box.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--no-shadow</code>&quot;. This is set in <i>init_dialog</i> if the curses implementation supports color. If true, suppress shadows that would be drawn to the right and bottom of each dialog box.</dd>
 <dt><i>DIALOG_STATE.visit_items</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;visit-items</code>&quot;.</dd></dl>
+<dd> This corresponds to the command-line option &quot;</i><code>--visit-items</code>&quot;.</dd></dl>
 <p> The <code>dialog</code> application resets the <code>dialog_vars</code> data before accepting options to invoke each widget. Most of the <i>DIALOG_VARS</i> members are set directly from <code>dialog</code>&#8216;s command-line options:</p>
 <dl>
 <dt><i>DIALOG_VARS.ascii_lines</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;ascii-lines</code>. It causes line-drawing to be done with ASCII characters, e.g., &quot;+&quot; and &quot;-&quot;. See <i>DIALOG_VARS.no_lines</i>.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--ascii-lines</code>. It causes line-drawing to be done with ASCII characters, e.g., &quot;+&quot; and &quot;-&quot;. See <i>DIALOG_VARS.no_lines</i>.</dd>
 <dt><i>DIALOG_VARS.backtitle</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;backtitle</code> <i>backtitle</i>&quot;. It specifies a <i>backtitle</i> string to be displayed on the backdrop, at the top of the screen.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--backtitle</code> <i>backtitle</i>&quot;. It specifies a <i>backtitle</i> string to be displayed on the backdrop, at the top of the screen.</dd>
 <dt><i>DIALOG_VARS.beep_after_signal</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;beep-after</code>&quot;. If true, beep after a user has completed a widget by pressing one of the buttons.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--beep-after</code>&quot;. If true, beep after a user has completed a widget by pressing one of the buttons.</dd>
 <dt><i>DIALOG_VARS.beep_signal</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;beep</code>&quot;. It is obsolete.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--beep</code>&quot;. It is obsolete.</dd>
 <dt><i>DIALOG_VARS.begin_set</dt>
-<dd> This is true if the command-line option &quot;</i><code>&#8211;begin y x</code>&quot; was used. It specifies the position of the upper left corner of a dialog box on the screen.</dd>
+<dd> This is true if the command-line option &quot;</i><code>--begin y x</code>&quot; was used. It specifies the position of the upper left corner of a dialog box on the screen.</dd>
 <dt><i>DIALOG_VARS.begin_x</dt>
-<dd> This corresponds to the x</i> value from the command-line option &quot;<code>&#8211;begin</code> <i>y x</i>&quot; (second value).</dd>
+<dd> This corresponds to the x</i> value from the command-line option &quot;<code>--begin</code> <i>y x</i>&quot; (second value).</dd>
 <dt><i>DIALOG_VARS.begin_y</dt>
-<dd> This corresponds to the y</i> value from the command-line option &quot;<code>&#8211;begin</code> <i>y x</i>&quot; (first value).</dd>
+<dd> This corresponds to the y</i> value from the command-line option &quot;<code>--begin</code> <i>y x</i>&quot; (first value).</dd>
 <dt><i>DIALOG_VARS.cancel_label</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;cancel-label</code> <i>string</i>&quot;. The given <i>string</i> overrides the label used for &quot;Cancel&quot; buttons.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--cancel-label</code> <i>string</i>&quot;. The given <i>string</i> overrides the label used for &quot;Cancel&quot; buttons.</dd>
 <dt><i>DIALOG_VARS.cant_kill</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;no-kill</code>&quot;. If true, this tells <code>dialog</code> to put the <code>tailboxbg</code> box in the background, printing its process id to <code>dialog</code>&#8216;s output. SIGHUP is disabled for the background process.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--no-kill</code>&quot;. If true, this tells <code>dialog</code> to put the <code>tailboxbg</code> box in the background, printing its process id to <code>dialog</code>&#8216;s output. SIGHUP is disabled for the background process.</dd>
 <dt><i>DIALOG_VARS.colors</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;colors</code>&quot;. If true, interpret embedded &quot;\Z&quot; sequences in the dialog text by the following character, which tells <code>dialog</code> to set colors or video attributes: 0 through 7 are the ANSI codes used in curses: black, red, green, yellow, blue, magenta, cyan and white respectively. Bold is set by &#8216;b&#8217;, reset by &#8216;B&#8217;. Reverse is set by &#8216;r&#8217;, reset by &#8216;R&#8217;. Underline is set by &#8216;u&#8217;, reset by &#8216;U&#8217;. The settings are cumulative, e.g., &quot;\Zb\Z1&quot; makes the following text bright red. Restore normal settings with &quot;\Zn&quot;.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--colors</code>&quot;. If true, interpret embedded &quot;\Z&quot; sequences in the dialog text by the following character, which tells <code>dialog</code> to set colors or video attributes: 0 through 7 are the ANSI codes used in curses: black, red, green, yellow, blue, magenta, cyan and white respectively. Bold is set by &#8216;b&#8217;, reset by &#8216;B&#8217;. Reverse is set by &#8216;r&#8217;, reset by &#8216;R&#8217;. Underline is set by &#8216;u&#8217;, reset by &#8216;U&#8217;. The settings are cumulative, e.g., &quot;\Zb\Z1&quot; makes the following text bright red. Restore normal settings with &quot;\Zn&quot;.</dd>
 <dt><i>DIALOG_VARS.column_separator</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;column-separator</code>&quot;. <code>Dialog</code> splits data for radio/checkboxes and menus on the occurrences of the given string, and aligns the split data into columns.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--column-separator</code>&quot;. <code>Dialog</code> splits data for radio/checkboxes and menus on the occurrences of the given string, and aligns the split data into columns.</dd>
 <dt><i>DIALOG_VARS.cr_wrap</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;cr-wrap</code>&quot;. If true, interpret embedded newlines in the dialog text as a newline on the screen. Otherwise, <code>dialog</code> will only wrap lines where needed to fit inside the text box. Even though you can control line breaks with this, <code>dialog</code> will still wrap any lines that are too long for the width of the box. Without cr-wrap, the layout of your text may be formatted to look nice in the source code of your script without affecting the way it will look in the dialog.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--cr-wrap</code>&quot;. If true, interpret embedded newlines in the dialog text as a newline on the screen. Otherwise, <code>dialog</code> will only wrap lines where needed to fit inside the text box. Even though you can control line breaks with this, <code>dialog</code> will still wrap any lines that are too long for the width of the box. Without cr-wrap, the layout of your text may be formatted to look nice in the source code of your script without affecting the way it will look in the dialog.</dd>
 <dt><i>DIALOG_VARS.date_format</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;date-format</code> <i>string</i>&quot;. If the host provides <code>strftime</code>, and the value is nonnull, the calendar widget uses this to format its output.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--date-format</code> <i>string</i>&quot;. If the host provides <code>strftime</code>, and the value is nonnull, the calendar widget uses this to format its output.</dd>
 <dt><i>DIALOG_VARS.default_button</dt>
-<dd> This is set by the command-line option &quot;</i><code>&#8211;default-button</code>. It is used by <code>dlg_default_button</code>.</dd>
+<dd> This is set by the command-line option &quot;</i><code>--default-button</code>. It is used by <code>dlg_default_button</code>.</dd>
 <dt><i>DIALOG_VARS.default_item</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;default-item</code> <i>string</i>&quot;. The given string is used as the default item in a checklist, form or menu box. Normally the first item in the box is the default.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--default-item</code> <i>string</i>&quot;. The given string is used as the default item in a checklist, form or menu box. Normally the first item in the box is the default.</dd>
 <dt><i>DIALOG_VARS.defaultno</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;defaultno</code>&quot;. If true, make the default value of the <code>yes/no</code> box a <code>No</code>. Likewise, make the default button of widgets that provide &quot;OK&quot; and &quot;Cancel&quot; a <code>Cancel</code>. If <code>&#8211;nocancel</code> was given that option overrides this, making the default button always &quot;Yes&quot; (internally the same as &quot;OK&quot;).</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--defaultno</code>&quot;. If true, make the default value of the <code>yes/no</code> box a <code>No</code>. Likewise, make the default button of widgets that provide &quot;OK&quot; and &quot;Cancel&quot; a <code>Cancel</code>. If <code>--nocancel</code> was given that option overrides this, making the default button always &quot;Yes&quot; (internally the same as &quot;OK&quot;).</dd>
 <dt><i>DIALOG_VARS.dlg_clear_screen</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;clear</code>&quot;. This option is implemented in the main program, not the library. If true, the screen will be cleared on exit. This may be used alone, without other options.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--clear</code>&quot;. This option is implemented in the main program, not the library. If true, the screen will be cleared on exit. This may be used alone, without other options.</dd>
 <dt><i>DIALOG_VARS.exit_label</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;exit-label string</code>&quot;. The given string overrides the label used for &quot;EXIT&quot; buttons.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--exit-label string</code>&quot;. The given string overrides the label used for &quot;EXIT&quot; buttons.</dd>
 <dt><i>DIALOG_VARS.extra_button</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;extra-button</code>&quot;. If true, some widgets show an extra button, between &quot;OK&quot; and &quot;Cancel&quot; buttons.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--extra-button</code>&quot;. If true, some widgets show an extra button, between &quot;OK&quot; and &quot;Cancel&quot; buttons.</dd>
 <dt><i>DIALOG_VARS.extra_label</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;extra-label</code> <i>string</i>&quot;. The given string overrides the label used for &quot;Extra&quot; buttons. Note: for inputmenu widgets, this defaults to &quot;Rename&quot;.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--extra-label</code> <i>string</i>&quot;. The given string overrides the label used for &quot;Extra&quot; buttons. Note: for inputmenu widgets, this defaults to &quot;Rename&quot;.</dd>
 <dt><i>DIALOG_VARS.formitem_type</dt>
-<dd> This is set by the command-line option &quot;</i><code>&#8211;passwordform</code>&quot; to tell the form widget that its text fields should be treated like password widgets.</dd>
+<dd> This is set by the command-line option &quot;</i><code>--passwordform</code>&quot; to tell the form widget that its text fields should be treated like password widgets.</dd>
 <dt><i>DIALOG_VARS.help_button</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;help-button</code>&quot;. If true, some widgets show a help-button after &quot;OK&quot; and &quot;Cancel&quot; buttons, i.e., in checklist, radiolist and menu boxes. If <code>&#8211;item-help</code> is also given, on exit the return status will be the same as for the &quot;OK&quot; button, and the item-help text will be written to <code>dialog</code>&#8216;s output after the token &quot;HELP&quot;. Otherwise, the return status will indicate that the Help button was pressed, and no message printed.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--help-button</code>&quot;. If true, some widgets show a help-button after &quot;OK&quot; and &quot;Cancel&quot; buttons, i.e., in checklist, radiolist and menu boxes. If <code>--item-help</code> is also given, on exit the return status will be the same as for the &quot;OK&quot; button, and the item-help text will be written to <code>dialog</code>&#8216;s output after the token &quot;HELP&quot;. Otherwise, the return status will indicate that the Help button was pressed, and no message printed.</dd>
 <dt><i>DIALOG_VARS.help_file</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;hfile</code> <i>string</i>&quot;. The given filename is passed to <code>dialog_helpfile</code> when the user presses F1.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--hfile</code> <i>string</i>&quot;. The given filename is passed to <code>dialog_helpfile</code> when the user presses F1.</dd>
 <dt><i>DIALOG_VARS.help_label</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;help-label</code> <i>string</i>&quot;. The given string overrides the label used for &quot;Help&quot; buttons.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--help-label</code> <i>string</i>&quot;. The given string overrides the label used for &quot;Help&quot; buttons.</dd>
 <dt><i>DIALOG_VARS.help_line</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;hline</code> <i>string</i>&quot;. The given string is displayed in the bottom of dialog windows, like a subtitle.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--hline</code> <i>string</i>&quot;. The given string is displayed in the bottom of dialog windows, like a subtitle.</dd>
 <dt><i>DIALOG_VARS.help_status</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;help-status</code>&quot;. If true, and the the help-button is selected, writes the checklist or radiolist information after the item-help &quot;HELP&quot; information. This can be used to reconstruct the state of a checklist after processing the help request.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--help-status</code>&quot;. If true, and the the help-button is selected, writes the checklist or radiolist information after the item-help &quot;HELP&quot; information. This can be used to reconstruct the state of a checklist after processing the help request.</dd>
 <dt><i>DIALOG_VARS.input_length</dt>
 <dd> This is nonzero if DIALOG_VARS.input_result</i> is allocated, versus being a pointer to the user&#8217;s local variables.</dd>
 <dt><i>DIALOG_VARS.input_menu</dt>
@@ -129,37 +129,34 @@ description: "dialog – widgets and utilities for the dialog program"
 <dt>&bull;</dt>
 <dd> When <i>DIALOG_VARS.input_length</i> is nonzero, this is a dynamically-allocated buffer used by the widgets to return printable results to the calling application.</dd></dl>
 </dl>
-<dt>
-</dt><dd> Certain widgets copy a result to this buffer. If the pointer is NULL, or if the length is insufficient for the result, then the <code>dialog</code> library allocates a buffer which is large enough, and sets <i>DIALOG_VARS.input_length</i>. Callers should check for this case if they have supplied their own buffer.</dd>
+<dd> Certain widgets copy a result to this buffer. If the pointer is NULL, or if the length is insufficient for the result, then the <code>dialog</code> library allocates a buffer which is large enough, and sets <i>DIALOG_VARS.input_length</i>. Callers should check for this case if they have supplied their own buffer.</dd>
 <dt><i>DIALOG_VARS.insecure</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;insecure</code>&quot;. If true, make the password widget friendlier but less secure, by echoing asterisks for each character.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--insecure</code>&quot;. If true, make the password widget friendlier but less secure, by echoing asterisks for each character.</dd>
 <dt><i>DIALOG_VARS.in_helpfile</dt>
 <dd> This variable is used to prevent </i><code>dialog_helpfile</code> from showing anything, e.g., if F1 were pressed within a help-file display.</dd>
 <dt><i>DIALOG_VARS.item_help</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;item-help</code>&quot;. If true, interpret the tags data for checklist, radiolist and menu boxes adding a column whose text is displayed in the bottom line of the screen, for the currently selected item.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--item-help</code>&quot;. If true, interpret the tags data for checklist, radiolist and menu boxes adding a column whose text is displayed in the bottom line of the screen, for the currently selected item.</dd>
 <dt><i>DIALOG_VARS.keep_tite</dt>
-<dd> This is set by the command-line option &quot;</i><code>&#8211;keep-tite</code>&quot; to tell <code>dialog</code> to not attempt to cancel the terminal initialization (termcap <i>ti</i>/<i>te</i>) sequences which correspond to xterm&#8217;s alternate-screen switching. Normally <code>dialog</code> does this to avoid flickering when run several times in a script.</dd>
+<dd> This is set by the command-line option &quot;</i><code>--keep-tite</code>&quot; to tell <code>dialog</code> to not attempt to cancel the terminal initialization (termcap <i>ti</i>/<i>te</i>) sequences which correspond to xterm&#8217;s alternate-screen switching. Normally <code>dialog</code> does this to avoid flickering when run several times in a script.</dd>
 <dt><i>DIALOG_VARS.keep_window</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;keep-window</code>&quot;. If true, do not remove/repaint the window on exit. This is useful for keeping the window contents visible when several widgets are run in the same process. Note that curses will clear the screen when starting a new process.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--keep-window</code>&quot;. If true, do not remove/repaint the window on exit. This is useful for keeping the window contents visible when several widgets are run in the same process. Note that curses will clear the screen when starting a new process.</dd>
 <dt><i>DIALOG_VARS.last_key</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;last-key</code>&quot;.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--last-key</code>&quot;.</dd>
 <dt><i>DIALOG_VARS.max_input</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;max-input</code> <i>size</i>&quot;. Limit input strings to the given size. If not specified, the limit is 2048.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--max-input</code> <i>size</i>&quot;. Limit input strings to the given size. If not specified, the limit is 2048.</dd>
 <dt><i>DIALOG_VARS.no_items</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;no-items</code>&quot;. Some widgets (checklist, inputmenu, radiolist, menu) display a list with two columns (a &quot;tag&quot; and &quot;item&quot;, i.e., &quot;description&quot;). This tells <code>dialog</code> to read shorter rows from data, omitting the &quot;list&quot;.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--no-items</code>&quot;. Some widgets (checklist, inputmenu, radiolist, menu) display a list with two columns (a &quot;tag&quot; and &quot;item&quot;, i.e., &quot;description&quot;). This tells <code>dialog</code> to read shorter rows from data, omitting the &quot;list&quot;.</dd>
 <dt><i>DIALOG_VARS.no_label</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;no-label</code> <i>string</i>&quot;. The given string overrides the label used for &quot;No&quot; buttons.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--no-label</code> <i>string</i>&quot;. The given string overrides the label used for &quot;No&quot; buttons.</dd>
 <dt><i>DIALOG_VARS.no_lines</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;no-lines</code>. It suppresses line-drawing. See <i>DIALOG_VARS.ascii_lines</i>.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--no-lines</code>. It suppresses line-drawing. See <i>DIALOG_VARS.ascii_lines</i>.</dd>
 <dt><i>DIALOG_VARS.no_nl_expand</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;no-nl-expand</code>&quot;. If false, <code>dlg_trim_string</code> converts literal &quot;
+<dd> This corresponds to the command-line option &quot;</i><code>--no-nl-expand</code>&quot;. If false, <code>dlg_trim_string</code> converts literal &quot;
 &quot; substrings in a message into newlines.</dd>
 <dt><i>DIALOG_VARS.no_tags</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;no-tags</code>&quot;. Some widgets (checklist, inputmenu, radiolist, menu) display a list with two columns (a &quot;tag&quot; and &quot;item&quot;, also known as &quot;description&quot;). The tag is useful for scripting, but may not help the user. The <code>&#8211;no-tags</code> option (from Xdialog) may be used to suppress the column of tags from the display.</dd>
-<dt>
-</dt><dd> Normally <code>dialog</code> allows you to quickly move to entries on the displayed list, by matching a single character to the first character of the tag. When the <code>&#8211;no-tags</code> option is given, <code>dialog</code> matches against the first character of the description. In either case, the matchable character is highlighted.</dd>
-<dt>
-</dt><dd> Here is a table showing how the no_tags and no_items values interact: </dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--no-tags</code>&quot;. Some widgets (checklist, inputmenu, radiolist, menu) display a list with two columns (a &quot;tag&quot; and &quot;item&quot;, also known as &quot;description&quot;). The tag is useful for scripting, but may not help the user. The <code>--no-tags</code> option (from Xdialog) may be used to suppress the column of tags from the display.</dd>
+<dd> Normally <code>dialog</code> allows you to quickly move to entries on the displayed list, by matching a single character to the first character of the tag. When the <code>--no-tags</code> option is given, <code>dialog</code> matches against the first character of the description. In either case, the matchable character is highlighted.</dd>
+<dd> Here is a table showing how the no_tags and no_items values interact: </dd>
 <table>
 <tr VALIGN=top>
 <td>Widget</td>
@@ -382,39 +379,39 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> Xdialog does not display the tag column for the analogous buildlist and treeview widgets. <code>Dialog</code> does the same on the command-line. However the library interface defaults to displaying the tag column. Your application can enable or disable the tag column as needed for each widget.</dd></dl>
 </dl>
 <dt><i>DIALOG_VARS.nocancel</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;no-cancel</code>&quot;. If true, suppress the &quot;Cancel&quot; button in checklist, inputbox and menu box modes. A script can still test if the user pressed the ESC key to cancel to quit.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--no-cancel</code>&quot;. If true, suppress the &quot;Cancel&quot; button in checklist, inputbox and menu box modes. A script can still test if the user pressed the ESC key to cancel to quit.</dd>
 <dt><i>DIALOG_VARS.nocollapse</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;no-collapse</code>&quot;. Normally <code>dialog</code> converts tabs to spaces and reduces multiple spaces to a single space for text which is displayed in a message boxes, etc. It true, that feature is disabled. Note that <code>dialog</code> will still wrap text, subject to the <code>&#8211;cr-wrap</code> option.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--no-collapse</code>&quot;. Normally <code>dialog</code> converts tabs to spaces and reduces multiple spaces to a single space for text which is displayed in a message boxes, etc. It true, that feature is disabled. Note that <code>dialog</code> will still wrap text, subject to the <code>--cr-wrap</code> option.</dd>
 <dt><i>DIALOG_VARS.nook</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;nook</code>. <code>Dialog</code> will suppress the &quot;ok&quot; (or &quot;yes&quot;) button from the widget.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--nook</code>. <code>Dialog</code> will suppress the &quot;ok&quot; (or &quot;yes&quot;) button from the widget.</dd>
 <dt><i>DIALOG_VARS.ok_label</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;ok-label</code> <i>string</i>&quot;. The given string overrides the label used for &quot;OK&quot; buttons.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--ok-label</code> <i>string</i>&quot;. The given string overrides the label used for &quot;OK&quot; buttons.</dd>
 <dt><i>DIALOG_VARS.print_siz</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;print-size</code>&quot;. If true, each widget prints its size to <code>dialog</code>&#8216;s output when it is invoked.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--print-size</code>&quot;. If true, each widget prints its size to <code>dialog</code>&#8216;s output when it is invoked.</dd>
 <dt><i>DIALOG_VARS.quoted</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;quoted</code>.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--quoted</code>.</dd>
 <dt><i>DIALOG_VARS.separate_output</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;separate-output</code>&quot;. If true, checklist widgets output result one line at a time, with no quoting. This facilitates parsing by another program.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--separate-output</code>&quot;. If true, checklist widgets output result one line at a time, with no quoting. This facilitates parsing by another program.</dd>
 <dt><i>DIALOG_VARS.single_quoted</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;single-quoted</code>&quot;. If true, Use single-quoting as needed (and no quotes if unneeded) for the output of checklist&#8217;s as well as the item-help text. If this option is not set, <code>dialog</code> uses double quotes around each item. The latter requires occasional use of backslashes to make the output useful in shell scripts.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--single-quoted</code>&quot;. If true, Use single-quoting as needed (and no quotes if unneeded) for the output of checklist&#8217;s as well as the item-help text. If this option is not set, <code>dialog</code> uses double quotes around each item. The latter requires occasional use of backslashes to make the output useful in shell scripts.</dd>
 <dt><i>DIALOG_VARS.size_err</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;size-err</code>&quot;. If true, check the resulting size of a dialog box before trying to use it, printing the resulting size if it is larger than the screen. (This option is obsolete, since all new-window calls are checked).</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--size-err</code>&quot;. If true, check the resulting size of a dialog box before trying to use it, printing the resulting size if it is larger than the screen. (This option is obsolete, since all new-window calls are checked).</dd>
 <dt><i>DIALOG_VARS.sleep_secs</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;sleep</code> <i>secs</i>&quot;. This option is implemented in the main program, not the library. If nonzero, this is the number of seconds after to delay after processing a dialog box.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--sleep</code> <i>secs</i>&quot;. This option is implemented in the main program, not the library. If nonzero, this is the number of seconds after to delay after processing a dialog box.</dd>
 <dt><i>DIALOG_VARS.tab_correct</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;tab-correct</code>&quot;. If true, convert each tab character of the text to one or more spaces. Otherwise, tabs are rendered according to the curses library&#8217;s interpretation.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--tab-correct</code>&quot;. If true, convert each tab character of the text to one or more spaces. Otherwise, tabs are rendered according to the curses library&#8217;s interpretation.</dd>
 <dt><i>DIALOG_VARS.time_format</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;time-format</code> <i>string</i>&quot;. If the host provides <code>strftime</code>, and the value is nonnull, the timebox widget uses this to format its output.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--time-format</code> <i>string</i>&quot;. If the host provides <code>strftime</code>, and the value is nonnull, the timebox widget uses this to format its output.</dd>
 <dt><i>DIALOG_VARS.timeout_secs</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;timeout</code> <i>secs</i>&quot;. If nonzero, timeout input requests (exit with error code) if no user response within the given number of seconds.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--timeout</code> <i>secs</i>&quot;. If nonzero, timeout input requests (exit with error code) if no user response within the given number of seconds.</dd>
 <dt><i>DIALOG_VARS.title</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;title</code> <i>title</i>&quot;. Specifies a <i>title</i> string to be displayed at the top of the dialog box.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--title</code> <i>title</i>&quot;. Specifies a <i>title</i> string to be displayed at the top of the dialog box.</dd>
 <dt><i>DIALOG_VARS.trim_whitespace</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;trim</code>&quot;. If true, eliminate leading blanks, trim literal newlines and repeated blanks from message text.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--trim</code>&quot;. If true, eliminate leading blanks, trim literal newlines and repeated blanks from message text.</dd>
 <dt><i>DIALOG_VARS.visit_items</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;visit-items</code>&quot;. Modify the tab-traversal of the list-oriented widgets (buildlist, checklist, radiobox, menubox, inputmenu, and treeview) to include the list of items as one of the states. This is useful as a visual aid, i.e., the cursor position helps some users.</dd>
+<dd> This corresponds to the command-line option &quot;</i><code>--visit-items</code>&quot;. Modify the tab-traversal of the list-oriented widgets (buildlist, checklist, radiobox, menubox, inputmenu, and treeview) to include the list of items as one of the states. This is useful as a visual aid, i.e., the cursor position helps some users.</dd>
 <dt><i>DIALOG_VARS.yes_label</dt>
-<dd> This corresponds to the command-line option &quot;</i><code>&#8211;yes-label</code> <i>string</i>&quot;. The given string overrides the label used for &quot;Yes&quot; buttons.</dd></dl>
+<dd> This corresponds to the command-line option &quot;</i><code>--yes-label</code> <i>string</i>&quot;. The given string overrides the label used for &quot;Yes&quot; buttons.</dd></dl>
 <h2>WIDGETS</h2>
 <p> Functions that implement major functionality for the command-line <code>dialog</code> program, e.g., widgets, have names beginning &quot;<i>dialog_</i>&quot;. </p>
 <p> All dialog boxes have at least three parameters:</p>
@@ -428,7 +425,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <p> Other parameters depend on the box type.</p>
 <dl>
 <dt><code>dialog_buildlist</dt>
-<dd> implements the &quot;&#8211;buildlist</code>&quot; option.</dd>
+<dd> implements the &quot;--buildlist</code>&quot; option.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -446,20 +443,16 @@ description: "dialog – widgets and utilities for the dialog program"
 <dt><code>char ** </code><i>items</i></dt>
 <dd> is an array of strings which is viewed either as a list of rows</dd>
 <dl>
-<dt>
-</dt><dd> <i>tag item status </i></dd></dl>
-<dt>
-</dt><dd> or</dd>
+<dd> <i>tag item status </i></dd></dl>
+<dd> or</dd>
 <dl>
-<dt>
-</dt><dd> <i>tag item status help</i></dd></dl>
-<dt>
-</dt><dd> depending on whether <code>dialog_vars.item_help</code> is set.</dd>
+<dd> <i>tag item status help</i></dd></dl>
+<dd> depending on whether <code>dialog_vars.item_help</code> is set.</dd>
 <dt><code>int </code><i>order_mode</i></dt>
 <dd> is reserved for future enhancements</dd></dl>
 </dl>
 <dt><code>dialog_calendar</dt>
-<dd> implements the &quot;&#8211;calendar</code>&quot; option.</dd>
+<dd> implements the &quot;--calendar</code>&quot; option.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -478,7 +471,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> is the initial year shown. If the value is negative, the current year is used.</dd></dl>
 </dl>
 <dt><code>dialog_checklist</dt>
-<dd> implements the &quot;&#8211;checklist</code>&quot; and &quot;<code>&#8211;radiolist</code>&quot; options depending on the <i>flag</i> parameter.</dd>
+<dd> implements the &quot;--checklist</code>&quot; and &quot;<code>--radiolist</code>&quot; options depending on the <i>flag</i> parameter.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -496,20 +489,16 @@ description: "dialog – widgets and utilities for the dialog program"
 <dt><code>int </code><i>items</i></dt>
 <dd> is an array of strings which is viewed either as a list of rows</dd>
 <dl>
-<dt>
-</dt><dd> <i>tag item status </i></dd></dl>
-<dt>
-</dt><dd> or</dd>
+<dd> <i>tag item status </i></dd></dl>
+<dd> or</dd>
 <dl>
-<dt>
-</dt><dd> <i>tag item status help</i></dd></dl>
-<dt>
-</dt><dd> depending on whether <code>dialog_vars.item_help</code> is set.</dd>
+<dd> <i>tag item status help</i></dd></dl>
+<dd> depending on whether <code>dialog_vars.item_help</code> is set.</dd>
 <dt>flag</dt>
 <dd> is either <i>FLAG_CHECK</i>, for checklists, or <i>FLAG_RADIO</i> for radiolists.</dd></dl>
 </dl>
 <dt><code>dialog_dselect</dt>
-<dd> implements the &quot;&#8211;dselect</code>&quot; option.</dd>
+<dd> implements the &quot;--dselect</code>&quot; option.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -522,7 +511,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> is the desired width of the box. If zero, the height is based on the screen size.</dd></dl>
 </dl>
 <dt><code>dialog_editbox</dt>
-<dd> implements the &quot;&#8211;editbox</code>&quot; option.</dd>
+<dd> implements the &quot;--editbox</code>&quot; option.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -535,7 +524,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> is the desired width of the box. If zero, the height is adjusted to use the available screen size.</dd></dl>
 </dl>
 <dt><code>dialog_form</dt>
-<dd> implements the &quot;&#8211;form</code>&quot; option.</dd>
+<dd> implements the &quot;--form</code>&quot; option.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -553,18 +542,14 @@ description: "dialog – widgets and utilities for the dialog program"
 <dt><code>int </code><i>items</i></dt>
 <dd> is an array of strings which is viewed either as a list of rows</dd>
 <dl>
-<dt>
-</dt><dd> <i>Name NameY NameX Text TextY TextX FLen ILen</i></dd></dl>
-<dt>
-</dt><dd> or</dd>
+<dd> <i>Name NameY NameX Text TextY TextX FLen ILen</i></dd></dl>
+<dd> or</dd>
 <dl>
-<dt>
-</dt><dd> <i>Name NameY NameX Text TextY TextX FLen ILen Help</i></dd></dl>
-<dt>
-</dt><dd> depending on whether <code>dialog_vars.item_help</code> is set.</dd></dl>
+<dd> <i>Name NameY NameX Text TextY TextX FLen ILen Help</i></dd></dl>
+<dd> depending on whether <code>dialog_vars.item_help</code> is set.</dd></dl>
 </dl>
 <dt><code>dialog_fselect</dt>
-<dd> implements the &quot;&#8211;fselect</code>&quot; option.</dd>
+<dd> implements the &quot;--fselect</code>&quot; option.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -577,7 +562,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> is the desired width of the box. If zero, the height is based on the screen size.</dd></dl>
 </dl>
 <dt><code>dialog_gauge</dt>
-<dd> implements the &quot;&#8211;gauge</code>&quot; option. Alternatively, a simpler or customized gauge widget can be setup using <code>dlg_allocate_gauge</code>, <code>dlg_update_gauge</code> and <code>dlg_free_gauge</code>.</dd>
+<dd> implements the &quot;--gauge</code>&quot; option. Alternatively, a simpler or customized gauge widget can be setup using <code>dlg_allocate_gauge</code>, <code>dlg_update_gauge</code> and <code>dlg_free_gauge</code>.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -592,7 +577,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> is the percentage to show in the progress bar.</dd></dl>
 </dl>
 <dt><code>dialog_inputbox</dt>
-<dd> implements the &quot;&#8211;inputbox</code>&quot; or &quot;<code>&#8211;password</code>&quot; option, depending on the value of <i>password</i>.</dd>
+<dd> implements the &quot;--inputbox</code>&quot; or &quot;<code>--password</code>&quot; option, depending on the value of <i>password</i>.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -609,20 +594,20 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> if true, causes typed input to be echoed as asterisks.</dd></dl>
 </dl>
 <dt><code>dialog_helpfile</dt>
-<dd> implements the &quot;&#8211;hfile</code>&quot; option.</dd>
+<dd> implements the &quot;--hfile</code>&quot; option.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
 <dd> is the title on the top of the widget.</dd>
 <dt><code>const char * </code><i>file</i></dt>
-<dd> is the name of a file containing the text to display. This function is internally bound to F1 (function key &quot;1&quot;), passing <code>dialog_vars.help_file</code> as a parameter. The <code>dialog</code> program sets that variable when the <code>&#8211;hfile</code> option is given.</dd>
+<dd> is the name of a file containing the text to display. This function is internally bound to F1 (function key &quot;1&quot;), passing <code>dialog_vars.help_file</code> as a parameter. The <code>dialog</code> program sets that variable when the <code>--hfile</code> option is given.</dd>
 <dt><code>int </code><i>height</i></dt>
 <dd> is the desired height of the box. If zero, the height is based on the screen size.</dd>
 <dt><code>int </code><i>width</i></dt>
 <dd> is the desired width of the box. If zero, the height is based on the screen size.</dd></dl>
 </dl>
 <dt><code>dialog_menu</dt>
-<dd> implements the &quot;&#8211;menu</code>&quot; or &quot;<code>&#8211;inputmenu</code>&quot; option depending on whether <code>dialog_vars.input_menu</code> is set.</dd>
+<dd> implements the &quot;--menu</code>&quot; or &quot;<code>--inputmenu</code>&quot; option depending on whether <code>dialog_vars.input_menu</code> is set.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -640,18 +625,14 @@ description: "dialog – widgets and utilities for the dialog program"
 <dt><code>int </code><i>items</i></dt>
 <dd> is an array of strings which is viewed either as a list of rows</dd>
 <dl>
-<dt>
-</dt><dd> <i>tag item</i></dd></dl>
-<dt>
-</dt><dd> or</dd>
+<dd> <i>tag item</i></dd></dl>
+<dd> or</dd>
 <dl>
-<dt>
-</dt><dd> <i>tag item help</i></dd></dl>
-<dt>
-</dt><dd> depending on whether <code>dialog_vars.item_help</code> is set.</dd></dl>
+<dd> <i>tag item help</i></dd></dl>
+<dd> depending on whether <code>dialog_vars.item_help</code> is set.</dd></dl>
 </dl>
 <dt><code>dialog_mixedform</dt>
-<dd> implements the &quot;&#8211;mixedform</code>&quot; option.</dd>
+<dd> implements the &quot;--mixedform</code>&quot; option.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -669,18 +650,14 @@ description: "dialog – widgets and utilities for the dialog program"
 <dt><code>int </code><i>items</i></dt>
 <dd> is an array of strings which is viewed either as a list of rows</dd>
 <dl>
-<dt>
-</dt><dd> <i>Name NameY NameX Text TextY TextX FLen ILen Ityp</i></dd></dl>
-<dt>
-</dt><dd> or</dd>
+<dd> <i>Name NameY NameX Text TextY TextX FLen ILen Ityp</i></dd></dl>
+<dd> or</dd>
 <dl>
-<dt>
-</dt><dd> <i>Name NameY NameX Text TextY TextX FLen ILen Ityp Help</i></dd></dl>
-<dt>
-</dt><dd> depending on whether <code>dialog_vars.item_help</code> is set.</dd></dl>
+<dd> <i>Name NameY NameX Text TextY TextX FLen ILen Ityp Help</i></dd></dl>
+<dd> depending on whether <code>dialog_vars.item_help</code> is set.</dd></dl>
 </dl>
 <dt><code>dialog_mixedgauge</dt>
-<dd> implements the &quot;&#8211;mixedgauge</code>&quot; option</dd>
+<dd> implements the &quot;--mixedgauge</code>&quot; option</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -697,8 +674,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> is the number of rows in <i>items</i>.</dd>
 <dt><code>int </code><i>items</i></dt>
 <dd> is an array of strings which is viewed as a list of <i>tag</i> and <i>item</i> values. The <i>tag</i> values are listed, one per row, in the list at the top of the widget.</dd>
-<dt>
-</dt><dd> The <i>item</i> values are decoded: digits 0-9 are the following strings</dd>
+<dd> The <i>item</i> values are decoded: digits 0-9 are the following strings</dd>
 <dl>
 <dl>
 <dt>0</dt>
@@ -722,11 +698,10 @@ description: "dialog – widgets and utilities for the dialog program"
 <dt>9</dt>
 <dd> N/A</dd></dl>
 </dl>
-<dt>
-</dt><dd> A string with a leading &quot;-&quot; character is centered, marked with &quot;%&quot;. For example, &quot;-75&quot; is displayed as &quot;75%&quot;. Other strings are displayed as is.</dd></dl>
+<dd> A string with a leading &quot;-&quot; character is centered, marked with &quot;%&quot;. For example, &quot;-75&quot; is displayed as &quot;75%&quot;. Other strings are displayed as is.</dd></dl>
 </dl>
 <dt><code>dialog_msgbox</dt>
-<dd> implements the &quot;&#8211;msgbox</code>&quot; or &quot;<code>&#8211;infobox</code>&quot; option depending on whether <i>pauseopt</i> is set.</dd>
+<dd> implements the &quot;--msgbox</code>&quot; or &quot;<code>--infobox</code>&quot; option depending on whether <i>pauseopt</i> is set.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -741,7 +716,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> if true, an &quot;OK&quot; button will be shown, and the dialog will wait for it to complete. With an &quot;OK&quot; button, it is denoted a &quot;msgbox&quot;, without an &quot;OK&quot; button, it is denoted an &quot;infobox&quot;.</dd></dl>
 </dl>
 <dt><code>dialog_pause</dt>
-<dd> implements the &quot;&#8211;pause</code>&quot; option.</dd>
+<dd> implements the &quot;--pause</code>&quot; option.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -754,7 +729,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> is the timeout to use for the progress bar.</dd></dl>
 </dl>
 <dt><code>dialog_prgbox</dt>
-<dd> implements the &quot;&#8211;prgbox</code>&quot; option.</dd>
+<dd> implements the &quot;--prgbox</code>&quot; option.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -771,7 +746,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> if true, an &quot;OK&quot; button will be shown, and the dialog will wait for it to complete.</dd></dl>
 </dl>
 <dt><code>dialog_progressbox</dt>
-<dd> implements the &quot;&#8211;progressbox</code>&quot; option.</dd>
+<dd> implements the &quot;--progressbox</code>&quot; option.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -784,7 +759,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> is the desired width of the box. If zero, the height is based on the screen size.</dd></dl>
 </dl>
 <dt><code>dialog_rangebox</dt>
-<dd> implements the &quot;&#8211;rangebox</code>&quot; option.</dd>
+<dd> implements the &quot;--rangebox</code>&quot; option.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -803,7 +778,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> is the default value, if no change is made.</dd></dl>
 </dl>
 <dt><code>dialog_tailbox</dt>
-<dd> implements the &quot;&#8211;tailbox</code>&quot; or &quot;<code>&#8211;tailboxbg</code>&quot; option depending on whether <i>bg_task</i> is set.</dd>
+<dd> implements the &quot;--tailbox</code>&quot; or &quot;<code>--tailboxbg</code>&quot; option depending on whether <i>bg_task</i> is set.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -818,7 +793,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> if true, the window is added to the callback list in <code>dialog_state</code>, and the application will poll for the window to be updated. Otherwise an &quot;OK&quot; button is added to the window, and it will be closed when the button is activated.</dd></dl>
 </dl>
 <dt><code>dialog_textbox</dt>
-<dd> implements the &quot;&#8211;textbox</code>&quot; option.</dd>
+<dd> implements the &quot;--textbox</code>&quot; option.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -831,7 +806,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> is the desired width of the box. If zero, the height is based on the screen size.</dd></dl>
 </dl>
 <dt><code>dialog_timebox</dt>
-<dd> implements the &quot;&#8211;timebox</code>&quot; option.</dd>
+<dd> implements the &quot;--timebox</code>&quot; option.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -850,7 +825,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> is the initial second shown. If the value is negative, the current second is used. Returns DLG_EXIT_ERROR if the value specified is greater than or equal to 60.</dd></dl>
 </dl>
 <dt><code>dialog_treeview</dt>
-<dd> implements the &quot;&#8211;treeview</code>&quot; option.</dd>
+<dd> implements the &quot;--treeview</code>&quot; option.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -868,12 +843,11 @@ description: "dialog – widgets and utilities for the dialog program"
 <dt><code>char ** </code><i>items</i></dt>
 <dd> is the list of items, contain tag, name, and optionally help strings (if <code>dialog_vars.item_help</code> is set). The initial selection state for each item is also in this list.</dd>
 <dt><code>int </code><i>flag</i></dt>
-<dd>
-</dd><dt>flag</dt>
+<dt>flag</dt>
 <dd> is either <i>FLAG_CHECK</i>, for checklists (multiple selections), or <i>FLAG_RADIO</i> for radiolists (a single selection).</dd></dl>
 </dl>
 <dt><code>dialog_yesno</dt>
-<dd> implements the &quot;&#8211;yesno</code>&quot; option.</dd>
+<dd> implements the &quot;--yesno</code>&quot; option.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -908,7 +882,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> function to call when input ends, e.g., to free caller&#8217;s additional data.</dd></dl>
 </dl>
 <dt><code>dlg_add_last_key</code></dt>
-<dd> Report the last key entered by the user. This implements the <code>&#8211;last-key</code> command-line option, using <code>dialog_vars.last_key</code>.</dd>
+<dd> Report the last key entered by the user. This implements the <code>--last-key</code> command-line option, using <code>dialog_vars.last_key</code>.</dd>
 <dl>
 <dl>
 <dt><code>int </code><i>mode</i></dt>
@@ -951,8 +925,7 @@ description: "dialog – widgets and utilities for the dialog program"
 </dl>
 <dt><code>dlg_align_columns</code></dt>
 <dd> Copy and reformat an array of pointers to strings, aligning according to the column separator <code>dialog_vars.column_separator</code>. If no column separator is set, the array will be unmodified; otherwise it is copied and reformatted.</dd>
-<dt>
-</dt><dd> Caveat: This function is only implemented for 8-bit characters.</dd>
+<dd> Caveat: This function is only implemented for 8-bit characters.</dd>
 <dl>
 <dl>
 <dt><code>char **</code><i>target</i></dt>
@@ -1131,8 +1104,7 @@ description: "dialog – widgets and utilities for the dialog program"
 </dl>
 <dt><code>dlg_button_to_char</code></dt>
 <dd> Find the first uppercase character in the label, which we may use for an abbreviation. If the label is empty, return -1. If no uppercase character is found, return 0. Otherwise return the uppercase character.</dd>
-<dt>
-</dt><dd> Normally <code>dlg_draw_buttons</code> and <code>dlg_char_to_button</code> use the first uppercase character. However, they keep track of all of the labels and if the first has already been used in another label, they will continue looking for another uppercase character. This function does not have enough information to make that check.</dd>
+<dd> Normally <code>dlg_draw_buttons</code> and <code>dlg_char_to_button</code> use the first uppercase character. However, they keep track of all of the labels and if the first has already been used in another label, they will continue looking for another uppercase character. This function does not have enough information to make that check.</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>label</i></dt>
@@ -1146,8 +1118,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> is the number of <i>items</i>.</dd>
 <dt><code>DIALOG_LISTITEM * </code><i>items</i></dt>
 <dd> contains a <i>name</i> and <i>text</i> field, e.g., for checklists or radiobox lists. The function returns the sum of the widest columns needed for of each of these fields.</dd>
-<dt>
-</dt><dd> If <code>dialog_vars.no_items</code> is set, the <i>text</i> fields in the list are ignored.</dd></dl>
+<dd> If <code>dialog_vars.no_items</code> is set, the <i>text</i> fields in the list are ignored.</dd></dl>
 </dl>
 <dt><code>dlg_calc_listh</code></dt>
 <dd> Calculate new height and list_height values.</dd>
@@ -1181,7 +1152,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> is a list of (pointers to) button labels terminated by a null pointer.</dd></dl>
 </dl>
 <dt><code>dlg_checklist</code></dt>
-<dd> This entrypoint provides the <code>&#8211;checklist</code> or &#8211;radiolist functionality without the limitations of <code>dialog</code>&#8216;s command-line syntax (compare to <code>dialog_checklist</code>).</dd>
+<dd> This entrypoint provides the <code>--checklist</code> or &#8211;radiolist functionality without the limitations of <code>dialog</code>&#8216;s command-line syntax (compare to <code>dialog_checklist</code>).</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -1208,18 +1179,15 @@ description: "dialog – widgets and utilities for the dialog program"
 <dt><code>dlg_check_scrolled</code></dt>
 <dd> given a function key (or other key that was mapped to a function key), check if it is one of the up/down scrolling functions: </dd>
 <dl>
-<dt>
-</dt><dd> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>DLGK_PAGE_FIRST,</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>DLGK_PAGE_LAST,</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>DLGK_GRID_UP,</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>DLGK_GRID_DOWN,</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>DLGK_PAGE_PREV or</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>DLGK_PAGE_NEXT.
+<dd> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>DLGK_PAGE_FIRST,</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>DLGK_PAGE_LAST,</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>DLGK_GRID_UP,</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>DLGK_GRID_DOWN,</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>DLGK_PAGE_PREV or</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>DLGK_PAGE_NEXT.
 </dl>
-<dt>
-</dt><dd> Some widgets use these key bindings for scrolling the prompt-text up and down, to allow for display in very small windows.</dd>
-<dt>
-</dt><dd> The function returns 0 (zero) if it finds one of these keys, and -1 if not.</dd>
+<dd> Some widgets use these key bindings for scrolling the prompt-text up and down, to allow for display in very small windows.</dd>
+<dd> The function returns 0 (zero) if it finds one of these keys, and -1 if not.</dd>
 <dl>
 <dl>
 <dt><code>int </code><i>key</i></dt>
@@ -1486,9 +1454,8 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> is the title string to display at the top of the widget.</dd></dl>
 </dl>
 <dt><code>dlg_dummy_menutext</code></dt>
-<dd> This is a utility function which supports the <code>&#8211;inputmenu</code> option of the <code>dialog</code> program. If <code>dialog_vars.input_menu</code> is set, <code>dialog_menu</code> passes this pointer to <code>dlg_menu</code> as the <i>rename_menutext</i> parameter. Otherwise, it passes <code>dlg_dummy_menutext</code>.</dd>
-<dt>
-</dt><dd> The function should only return <code>DLG_EXIT_ERROR</code>.</dd>
+<dd> This is a utility function which supports the <code>--inputmenu</code> option of the <code>dialog</code> program. If <code>dialog_vars.input_menu</code> is set, <code>dialog_menu</code> passes this pointer to <code>dlg_menu</code> as the <i>rename_menutext</i> parameter. Otherwise, it passes <code>dlg_dummy_menutext</code>.</dd>
+<dd> The function should only return <code>DLG_EXIT_ERROR</code>.</dd>
 <dl>
 <dl>
 <dt><code>DIALOG_LISTITEM * </code><i>items</i></dt>
@@ -1554,8 +1521,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dt><code>int </code><i>code</i></dt>
 <dd> is the internal exit code, e.g., <code>DLG_EXIT_OK</code>, which may be remapped.</dd></dl>
 </dl>
-<dt>
-</dt><dd> The <code>dialog</code> program uses this function to allow shell scripts to remap the exit codes so they can distinguish ESC from ERROR.</dd>
+<dd> The <code>dialog</code> program uses this function to allow shell scripts to remap the exit codes so they can distinguish ESC from ERROR.</dd>
 <dt><code>dlg_exit_buttoncode</code></dt>
 <dd> Map the given button index for <code>dlg_exit_label</code> into <code>dialog</code>&#8216;s exit-code.</dd>
 <dl>
@@ -1589,13 +1555,13 @@ description: "dialog – widgets and utilities for the dialog program"
 <dt><code>dlg_flush_getc</code></dt>
 <dd> Cancel the local data saved by <code>dlg_last_getc</code>.</dd>
 <dt>dlg_editbox</dt>
-<dd> This entrypoint provides the <code>&#8211;editbox</code> functionality without the limitations of <code>dialog</code>&#8216;s command-line syntax (compare to <code>dialog_editbox</code>).</dd>
+<dd> This entrypoint provides the <code>--editbox</code> functionality without the limitations of <code>dialog</code>&#8216;s command-line syntax (compare to <code>dialog_editbox</code>).</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
 <dd> is the title string to display at the top of the widget.</dd>
 <dt><code>char *** </code><i>list</i></dt>
-<dd> is a pointer to an array of <code>char&nbsp;<wbr>*</code> pointers. The array is allocated by the caller, and so are the strings to which it points. The <code>dlg_editbox</code> function may reallocate the array and the strings.</dd>
+<dd> is a pointer to an array of <code>char&nbsp;*</code> pointers. The array is allocated by the caller, and so are the strings to which it points. The <code>dlg_editbox</code> function may reallocate the array and the strings.</dd>
 <dt><code>int * </code><i>rows</i></dt>
 <dd> points to the nominal length of <i>list</i>. The referenced value is updated if<i>list</i> is reallocated.</dd>
 <dt><code>int </code><i>height</i></dt>
@@ -1604,7 +1570,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> is the desired width of the box. If zero, the height is adjusted to use the available screen size.</dd></dl>
 </dl>
 <dt><code>dlg_form</code></dt>
-<dd> This entrypoint provides the <code>&#8211;form</code> functionality without the limitations of <code>dialog</code>&#8216;s command-line syntax (compare to <code>dialog_form</code>).</dd>
+<dd> This entrypoint provides the <code>--form</code> functionality without the limitations of <code>dialog</code>&#8216;s command-line syntax (compare to <code>dialog_form</code>).</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -1745,7 +1711,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> is the string to search</dd></dl>
 </dl>
 <dt><code>dlg_menu</code></dt>
-<dd> This entrypoint provides the <code>&#8211;menu</code> functionality without the limitations of <code>dialog</code>&#8216;s command-line syntax (compare to <code>dialog_menu</code>).</dd>
+<dd> This entrypoint provides the <code>--menu</code> functionality without the limitations of <code>dialog</code>&#8216;s command-line syntax (compare to <code>dialog_menu</code>).</dd>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -1825,8 +1791,7 @@ description: "dialog – widgets and utilities for the dialog program"
 </dl>
 </dl>
 <dt><code>dlg_mouse_mkregion</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>int </code><i>y</i></dt>
 <dd> is the top-row of the region.</dd>
@@ -1978,8 +1943,7 @@ description: "dialog – widgets and utilities for the dialog program"
 </dl>
 <dt><code>dlg_print_scrolled</code></dt>
 <dd> This is a wrapper for <code>dlg_print_autowrap</code> which allows the user to scroll too-long prompt text up/down.</dd>
-<dt>
-</dt><dd> See <code>dlg_check_scrolled</code> for a function which updates the <i>offset</i> variable used as a parameter here. It complements this function; you need both. If <i>pauseopt</i> is set, this function returns an updated <i>last</i> parameter, needed for <code>dlg_check_scrolled</code> calls.</dd>
+<dd> See <code>dlg_check_scrolled</code> for a function which updates the <i>offset</i> variable used as a parameter here. It complements this function; you need both. If <i>pauseopt</i> is set, this function returns an updated <i>last</i> parameter, needed for <code>dlg_check_scrolled</code> calls.</dd>
 <dl>
 <dl>
 <dt><code>WINDOW * </code><i>win</i></dt>
@@ -2056,7 +2020,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dt><code>chtype * </code><i>attr</i></dt>
 <dd> holds the starting attributes, and is updated to reflect the final attributes applied to the string.</dd></dl>
 </dl>
-<p> <code>dlg_progressbox</code> implements the &quot;<code>&#8211;prgbox</code>&quot; and &quot;<code>&#8211;progressbox</code>&quot; options.</p>
+<p> <code>dlg_progressbox</code> implements the &quot;<code>--prgbox</code>&quot; and &quot;<code>--progressbox</code>&quot; options.</p>
 <dl>
 <dl>
 <dt><code>const char * </code><i>title</i></dt>
@@ -2104,9 +2068,8 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd> contains the callback information.</dd></dl>
 </dl>
 <dt><code>dlg_renamed_menutext</code></dt>
-<dd> This is a utility function which supports the <code>&#8211;inputmenu</code> option of the <code>dialog</code> program. If <code>dialog_vars.input_menu</code> is set, <code>dialog_menu</code> passes this pointer to <code>dlg_menu</code> as the <i>rename_menutext</i> parameter. Otherwise, it passes <code>dlg_dummy_menutext</code>.</dd>
-<dt>
-</dt><dd> The function should add &quot;RENAMED&quot; to <code>dialog_vars.input_result</code> , followed by the menu item&#8217;s name and the <i>newtext</i> value (with a space separating the three items), and return <code>DLG_EXIT_EXTRA</code>.</dd>
+<dd> This is a utility function which supports the <code>--inputmenu</code> option of the <code>dialog</code> program. If <code>dialog_vars.input_menu</code> is set, <code>dialog_menu</code> passes this pointer to <code>dlg_menu</code> as the <i>rename_menutext</i> parameter. Otherwise, it passes <code>dlg_dummy_menutext</code>.</dd>
+<dd> The function should add &quot;RENAMED&quot; to <code>dialog_vars.input_result</code> , followed by the menu item&#8217;s name and the <i>newtext</i> value (with a space separating the three items), and return <code>DLG_EXIT_EXTRA</code>.</dd>
 <dl>
 <dl>
 <dt><code>DIALOG_LISTITEM * </code><i>items</i></dt>
@@ -2123,8 +2086,7 @@ description: "dialog – widgets and utilities for the dialog program"
 <dt><code>DIALOG_VARS * </code><i>save</i></dt>
 <dd> is the variable from which to restore.</dd></dl>
 </dl>
-<dt>
-</dt><dd> The <i>DIALOG_VARS.input_length</i> and <i>DIALOG_VARS.input_result</i> members are treated specially, since these are used by a widget to pass data to the caller. They are not modified by this function.</dd>
+<dd> The <i>DIALOG_VARS.input_length</i> and <i>DIALOG_VARS.input_result</i> members are treated specially, since these are used by a widget to pass data to the caller. They are not modified by this function.</dd>
 <dt><code>dlg_result_key</code></dt>
 <dd> Test a <code>dialog</code> internal keycode to see if it corresponds to one of the push buttons on the widget such as &quot;OK&quot;. This is only useful if there are user-defined key bindings, since there are no built-in bindings that map directly to <code>DLGK_OK</code>, etc. Return true if a mapping was done.</dd>
 <dl>
@@ -2248,11 +2210,9 @@ description: "dialog – widgets and utilities for the dialog program"
 <dd>
  are the variables to apply to the <i>fmt</i> format.</dd></dl>
 </dl>
-<dt>
-</dt><dd> Use the DLG_TRACE macro for portability, in case the trace feature is not compiled into the library. It uses an extra level of parentheses to work with a variable number of parameters, e.g.,</dd>
+<dd> Use the DLG_TRACE macro for portability, in case the trace feature is not compiled into the library. It uses an extra level of parentheses to work with a variable number of parameters, e.g.,</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 DLG_TRACE((&quot;this is dialog version %s
 &quot;, dialog_version()));
@@ -2291,8 +2251,7 @@ DLG_TRACE((&quot;this is dialog version %s
 <dd> The <code>dialog</code> program uses this in each widget to adjust the message string, which may contain the newline character (referred to as &#8216;
 &#8217;) and/or the special substring &quot;
 &quot; (which can be translated into a newline character).</dd>
-<dt>
-</dt><dd> There are several optional features:</dd>
+<dd> There are several optional features:</dd>
 <dl>
 <dl>
 <dt>&bull;</dt>

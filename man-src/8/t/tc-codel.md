@@ -35,18 +35,18 @@ description: "CoDel – Controlled-Delay Active Queue Management algorithm"
 <h2>Examples</h2>
 <p>&nbsp;#&nbsp;tc qdisc add dev eth0 root codel<br/>
 &nbsp;#&nbsp;tc -s qdisc show<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;qdisc codel 801b: dev eth0 root refcnt 2 limit 1000p target 5.0ms interval 100.0ms<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Sent 245801662 bytes 275853 pkt&nbsp;(dropped 0, overlimits 0 requeues 24)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;backlog 0b 0p requeues 24<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;count 0 lastcount 0 ldelay 2us drop_next 0us<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;maxpacket 7306 ecn_mark 0 drop_overlimit 0<br/>
+&nbsp;&nbsp;&nbsp;qdisc codel 801b: dev eth0 root refcnt 2 limit 1000p target 5.0ms interval 100.0ms<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Sent 245801662 bytes 275853 pkt&nbsp;(dropped 0, overlimits 0 requeues 24)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;backlog 0b 0p requeues 24<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;count 0 lastcount 0 ldelay 2us drop_next 0us<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maxpacket 7306 ecn_mark 0 drop_overlimit 0<br/>
 &nbsp;#&nbsp;tc qdisc add dev eth0 root codel limit 100 target 4ms interval 30ms ecn<br/>
 &nbsp;#&nbsp;tc -s qdisc show<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;qdisc codel 801c: dev eth0 root refcnt 2 limit 100p target 4.0ms interval 30.0ms ecn<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Sent 237573074 bytes 268561 pkt&nbsp;(dropped 0, overlimits 0 requeues 5)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;backlog 0b 0p requeues 5<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;count 0 lastcount 0 ldelay 76us drop_next 0us<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;maxpacket 2962 ecn_mark 0 drop_overlimit 0 </p>
+&nbsp;&nbsp;&nbsp;qdisc codel 801c: dev eth0 root refcnt 2 limit 100p target 4.0ms interval 30.0ms ecn<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Sent 237573074 bytes 268561 pkt&nbsp;(dropped 0, overlimits 0 requeues 5)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;backlog 0b 0p requeues 5<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;count 0 lastcount 0 ldelay 76us drop_next 0us<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maxpacket 2962 ecn_mark 0 drop_overlimit 0 </p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-tc/">tc</a></code>(8), <code><a href="/docs/linux/man/8-tc-red/">tc-red</a></code>(8) </p>
 <h2>Sources</h2>

@@ -15,7 +15,7 @@ description: "gnutls_compression_list – API function"
 <h2>ARGUMENTS</h2>
 <dl>
 <dt> void</dt>
-<dd></dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> Get a list of compression methods.</p>
 <h2>RETURNS</h2>

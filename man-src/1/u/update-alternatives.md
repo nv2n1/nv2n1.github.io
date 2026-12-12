@@ -21,8 +21,8 @@ description: "update-alternatives – maintain symbolic links determining defaul
 <p> Each link group is, at any given time, in one of two modes: automatic or manual. When a group is in automatic mode, the alternatives system will automatically decide, as packages are installed and removed, whether and how to update the links. In manual mode, the alternatives system will retain the choice of the administrator and avoid changing the links (except when something is broken). </p>
 <p> Link groups are in automatic mode when they are first introduced to the system. If the system administrator makes changes to the system&#8217;s automatic settings, this will be noticed the next time <code>update-alternatives</code> is run on the changed link&#8217;s group, and the group will automatically be switched to manual mode. </p>
 <p> Each alternative has a <i>priority</i> associated with it. When a link group is in automatic mode, the alternatives pointed to by members of the group will be those which have the highest priority. </p>
-<p> When using the <code>&#8211;config</code> option, <code>update-alternatives</code> will list all of the choices for the link group of which given <i>name</i> is the master alternative name. The current choice is marked with a &#8216;*&#8217;. You will then be prompted for your choice regarding this link group. Depending on the choice made, the link group might no longer be in <i>auto</i> mode. You will need to use the <code>&#8211;auto</code> option in order to return to the automatic mode (or you can rerun <code>&#8211;config</code> and select the entry marked as automatic). </p>
-<p> If you want to configure non-interactively you can use the <code>&#8211;set</code> option instead (see below). </p>
+<p> When using the <code>--config</code> option, <code>update-alternatives</code> will list all of the choices for the link group of which given <i>name</i> is the master alternative name. The current choice is marked with a &#8216;*&#8217;. You will then be prompted for your choice regarding this link group. Depending on the choice made, the link group might no longer be in <i>auto</i> mode. You will need to use the <code>--auto</code> option in order to return to the automatic mode (or you can rerun <code>--config</code> and select the entry marked as automatic). </p>
+<p> If you want to configure non-interactively you can use the <code>--set</code> option instead (see below). </p>
 <p> Different packages providing the same file need to do so <code>cooperatively</code>. In other words, the usage of <code>update-alternatives</code> is <code>mandatory</code> for all involved packages in such case. It is not possible to override some file in a package that does not employ the <code>update-alternatives</code> mechanism.</p>
 <h2>TERMINOLOGY</h2>
 <p> Since the activities of <code>update-alternatives</code> are quite involved, some specific terms will help to explain its operation.</p>
@@ -49,56 +49,56 @@ description: "update-alternatives – maintain symbolic links determining defaul
 <dd> When a link group is in manual mode, the alternatives system will not make any changes to the system administrator&#8217;s settings.</dd></dl>
 <h2>COMMANDS</h2>
 <dl>
-<dt><code>&#8211;install</code> <i>link name path priority</i> [<code>&#8211;slave</code> <i>link name path</i>]&#8230;</dt>
-<dd> Add a group of alternatives to the system. <i>link</i> is the generic name for the master link, <i>name</i> is the name of its symlink in the alternatives directory, and <i>path</i> is the alternative being introduced for the master link. The arguments after <code>&#8211;slave</code> are the generic name, symlink name in the alternatives directory and the alternative path for a slave link. Zero or more <code>&#8211;slave</code> options, each followed by three arguments, may be specified. Note that the master alternative must exist or the call will fail. However if a slave alternative doesn&#8217;t exist, the corresponding slave alternative link will simply not be installed (a warning will still be displayed). If some real file is installed where an alternative link has to be installed, it is kept unless <code>&#8211;force</code> is used. </dd>
+<dt><code>--install</code> <i>link name path priority</i> [<code>--slave</code> <i>link name path</i>]&#8230;</dt>
+<dd> Add a group of alternatives to the system. <i>link</i> is the generic name for the master link, <i>name</i> is the name of its symlink in the alternatives directory, and <i>path</i> is the alternative being introduced for the master link. The arguments after <code>--slave</code> are the generic name, symlink name in the alternatives directory and the alternative path for a slave link. Zero or more <code>--slave</code> options, each followed by three arguments, may be specified. Note that the master alternative must exist or the call will fail. However if a slave alternative doesn&#8217;t exist, the corresponding slave alternative link will simply not be installed (a warning will still be displayed). If some real file is installed where an alternative link has to be installed, it is kept unless <code>--force</code> is used. </dd>
 <p> If the alternative name specified exists already in the alternatives system&#8217;s records, the information supplied will be added as a new set of alternatives for the group. Otherwise, a new group, set to automatic mode, will be added with this information. If the group is in automatic mode, and the newly added alternatives&#8217; priority is higher than any other installed alternatives for this group, the symlinks will be updated to point to the newly added alternatives.</p>
-<dt><code>&#8211;set</code> <i>name path</i></dt>
-<dd> Set the program <i>path</i> as alternative for <i>name</i>. This is equivalent to <code>&#8211;config</code> but is non-interactive and thus scriptable.</dd>
-<dt><code>&#8211;remove</code> <i>name path</i></dt>
+<dt><code>--set</code> <i>name path</i></dt>
+<dd> Set the program <i>path</i> as alternative for <i>name</i>. This is equivalent to <code>--config</code> but is non-interactive and thus scriptable.</dd>
+<dt><code>--remove</code> <i>name path</i></dt>
 <dd> Remove an alternative and all of its associated slave links. <i>name</i> is a name in the alternatives directory, and <i>path</i> is an absolute filename to which <i>name</i> could be linked. If <i>name</i> is indeed linked to <i>path</i>, <i>name</i> will be updated to point to another appropriate alternative (and the group is put back in automatic mode), or removed if there is no such alternative left. Associated slave links will be updated or removed, correspondingly. If the link is not currently pointing to <i>path</i>, no links are changed; only the information about the alternative is removed.</dd>
-<dt><code>&#8211;remove-all</code> <i>name</i></dt>
+<dt><code>--remove-all</code> <i>name</i></dt>
 <dd> Remove all alternatives and all of their associated slave links. <i>name</i> is a name in the alternatives directory.</dd>
-<dt><code>&#8211;all</code></dt>
-<dd> Call <code>&#8211;config</code> on all alternatives. It can be usefully combined with <code>&#8211;skip-auto</code> to review and configure all alternatives which are not configured in automatic mode. Broken alternatives are also displayed. Thus a simple way to fix all broken alternatives is to call <code>yes &#8221; | update-alternatives &#8211;force &#8211;all</code>.</dd>
-<dt><code>&#8211;auto</code> <i>name</i></dt>
+<dt><code>--all</code></dt>
+<dd> Call <code>--config</code> on all alternatives. It can be usefully combined with <code>--skip-auto</code> to review and configure all alternatives which are not configured in automatic mode. Broken alternatives are also displayed. Thus a simple way to fix all broken alternatives is to call <code>yes &#8221; | update-alternatives --force --all</code>.</dd>
+<dt><code>--auto</code> <i>name</i></dt>
 <dd> Switch the link group behind the alternative for <i>name</i> to automatic mode. In the process, the master symlink and its slaves are updated to point to the highest priority installed alternatives.</dd>
-<dt><code>&#8211;display</code> <i>name</i></dt>
+<dt><code>--display</code> <i>name</i></dt>
 <dd> Display information about the link group. Information displayed includes the group&#8217;s mode (auto or manual), the master and slave links, which alternative the master link currently points to, what other alternatives are available (and their corresponding slave alternatives), and the highest priority alternative currently installed.</dd>
-<dt><code>&#8211;get-selections</code></dt>
+<dt><code>--get-selections</code></dt>
 <dd> List all master alternative names (those controlling a link group) and their status (since version 1.15.0). Each line contains up to 3 fields (separated by one or more spaces). The first field is the alternative name, the second one is the status (either <code>auto</code> or <code>manual</code>), and the last one contains the current choice in the alternative (beware: it&#8217;s a filename and thus might contain spaces).</dd>
-<dt><code>&#8211;set-selections</code></dt>
-<dd> Read configuration of alternatives on standard input in the format generated by <code>&#8211;get-selections</code> and reconfigure them accordingly (since version 1.15.0).</dd>
-<dt><code>&#8211;query</code> <i>name</i></dt>
-<dd> Display information about the link group like <code>&#8211;display</code> does, but in a machine parseable way (since version 1.15.0, see section <code>QUERY FORMAT</code> below).</dd>
-<dt><code>&#8211;list</code> <i>name</i></dt>
+<dt><code>--set-selections</code></dt>
+<dd> Read configuration of alternatives on standard input in the format generated by <code>--get-selections</code> and reconfigure them accordingly (since version 1.15.0).</dd>
+<dt><code>--query</code> <i>name</i></dt>
+<dd> Display information about the link group like <code>--display</code> does, but in a machine parseable way (since version 1.15.0, see section <code>QUERY FORMAT</code> below).</dd>
+<dt><code>--list</code> <i>name</i></dt>
 <dd> Display all targets of the link group.</dd>
-<dt><code>&#8211;config</code> <i>name</i></dt>
+<dt><code>--config</code> <i>name</i></dt>
 <dd> Show available alternatives for a link group and allow the user to interactively select which one to use. The link group is updated.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show the usage message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version and exit.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;altdir</code> <i>directory</i></dt>
+<dt><code>--altdir</code> <i>directory</i></dt>
 <dd> Specifies the alternatives directory, when this is to be different from the default. Defaults to &laquo;<i>/etc/alternatives</i>&raquo;.</dd>
-<dt><code>&#8211;admindir</code> <i>directory</i></dt>
+<dt><code>--admindir</code> <i>directory</i></dt>
 <dd> Specifies the administrative directory, when this is to be different from the default. Defaults to &laquo;<i>/var/lib/dpkg/alternatives</i>&raquo;</dd>
-<dt><code>&#8211;instdir</code> <i>directory</i></dt>
+<dt><code>--instdir</code> <i>directory</i></dt>
 <dd> Specifies the installation directory where alternatives links will be created (since version 1.20.1). Defaults to &laquo;&raquo;.</dd>
-<dt><code>&#8211;root</code> <i>directory</i></dt>
+<dt><code>--root</code> <i>directory</i></dt>
 <dd> Specifies the root directory (since version 1.20.1). This also sets the alternatives, installation and administrative directories to match. Defaults to &laquo;&raquo;.</dd>
-<dt><code>&#8211;log</code> <i>file</i></dt>
+<dt><code>--log</code> <i>file</i></dt>
 <dd> Specifies the log file (since version 1.15.0), when this is to be different from the default (/var/log/alternatives.log).</dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd> Allow replacing or dropping any real file that is installed where an alternative link has to be installed or removed.</dd>
-<dt><code>&#8211;skip-auto</code></dt>
-<dd> Skip configuration prompt for alternatives which are properly configured in automatic mode. This option is only relevant with <code>&#8211;config</code> or <code>&#8211;all</code>.</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--skip-auto</code></dt>
+<dd> Skip configuration prompt for alternatives which are properly configured in automatic mode. This option is only relevant with <code>--config</code> or <code>--all</code>.</dd>
+<dt><code>--quiet</code></dt>
 <dd> Do not generate any comments unless errors occur.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Generate more comments about what is being done.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Generate even more comments, helpful for debugging, about what is being done (since version 1.19.3).</dd></dl>
 <h2>EXIT STATUS</h2>
 <dl>
@@ -109,15 +109,15 @@ description: "update-alternatives – maintain symbolic links determining defaul
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><code>DPKG_ADMINDIR</code></dt>
-<dd> If set and the <code>&#8211;admindir</code> option has not been specified, it will be used as the base administrative directory.</dd></dl>
+<dd> If set and the <code>--admindir</code> option has not been specified, it will be used as the base administrative directory.</dd></dl>
 <h2>FILES</h2>
 <dl>
 <dt><i>/etc/alternatives/</i></dt>
-<dd> The default alternatives directory. Can be overridden by the <code>&#8211;altdir</code> option.</dd>
+<dd> The default alternatives directory. Can be overridden by the <code>--altdir</code> option.</dd>
 <dt><i>/var/lib/dpkg/alternatives/</i></dt>
-<dd> The default administration directory. Can be overridden by the <code>&#8211;admindir</code> option.</dd></dl>
+<dd> The default administration directory. Can be overridden by the <code>--admindir</code> option.</dd></dl>
 <h2>QUERY FORMAT</h2>
-<p> The <code>&#8211;query</code> format is using an RFC822-like flat format. It&#8217;s made of <i>n</i> + 1 blocks where <i>n</i> is the number of alternatives available in the queried link group. The first block contains the following fields:</p>
+<p> The <code>--query</code> format is using an RFC822-like flat format. It&#8217;s made of <i>n</i> + 1 blocks where <i>n</i> is the number of alternatives available in the queried link group. The first block contains the following fields:</p>
 <dl>
 <dt><code>Name:</code> <i>name</i></dt>
 <dd> The alternative name in the alternative directory.</dd>
@@ -167,10 +167,10 @@ description: "update-alternatives – maintain symbolic links determining defaul
   editor.ru.1.gz /usr/share/man/ru/man1/vim.1.gz
 </pre>
 <h2>DIAGNOSTICS</h2>
-<p> With <code>&#8211;verbose</code> <code>update-alternatives</code> chatters incessantly about its activities on its standard output channel. If problems occur, <code>update-alternatives</code> outputs error messages on its standard error channel and returns an exit status of 2. These diagnostics should be self-explanatory; if you do not find them so, please report this as a bug.</p>
+<p> With <code>--verbose</code> <code>update-alternatives</code> chatters incessantly about its activities on its standard output channel. If problems occur, <code>update-alternatives</code> outputs error messages on its standard error channel and returns an exit status of 2. These diagnostics should be self-explanatory; if you do not find them so, please report this as a bug.</p>
 <h2>EXAMPLES</h2>
 <p> There are several packages which provide a text editor compatible with <code>vi</code>, for example <code>nvi</code> and <code>vim</code>. Which one is used is controlled by the link group <code>vi</code>, which includes links for the program itself and the associated manpage. </p>
-<p> To display the available packages which provide <code>vi</code> and the current setting for it, use the <code>&#8211;display</code> action: </p>
+<p> To display the available packages which provide <code>vi</code> and the current setting for it, use the <code>--display</code> action: </p>
 <pre>
  update-alternatives --display vi
 </pre>

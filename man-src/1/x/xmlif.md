@@ -21,8 +21,7 @@ description: "xmlif – conditional processing instructions for XML"
 <p> Value matching is by string equality, except that &quot;|&quot; in an attribute value is interpreted as an alternation character. Thus, saying foo=&#8217;red|blue&#8217; on the command line enables conditions red and blue. Saying color=&#8217;black|white&#8217; in a tag matches command-line conditions color=&#8217;black&#8217; and color=&#8217;white&#8217;. </p>
 <p> Here is an example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Always issue this text.&lt; ? xmlif if condition = 'html' ? &gt;
                                                              Issue this text if 'condition=html' is given on the command line.&lt;
@@ -40,5 +39,4 @@ Always issue this text.&lt; ? xmlif if condition = 'html' ? &gt;
 <h2>AUTHOR</h2>
 <p> <code>Eric S. Raymond</code> &lt;esr [at] snark.thyrsus.com&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author of xmlif program</dd></dl>
+<dd> Author of xmlif program</dd></dl>

@@ -21,17 +21,17 @@ Microtek ScanMaker 4800 All modes OK</pre>
 <h2>Frontend Options</h2>
 <p>The following options are supported by the <code>sane-sm3840</code> driver:</p>
 <dl>
-<dt><code>&#8211;mode color|gray|lineart|halftone</code></dt>
+<dt><code>--mode color|gray|lineart|halftone</code></dt>
 <dd>Color or grayscale mode. </dd>
-<dt><code>&#8211;resolution 150|300|600|1200</code></dt>
+<dt><code>--resolution 150|300|600|1200</code></dt>
 <dd>Pixels per inch for scans. </dd>
-<dt><code>&#8211;depth 8|16</code></dt>
+<dt><code>--depth 8|16</code></dt>
 <dd>Note that the least significant bits of 16bpp mode may be noise. </dd>
-<dt><code>&#8211;brightness 1..4096</code></dt>
+<dt><code>--brightness 1..4096</code></dt>
 <dd>Higher numbers increase brightness of returned image. </dd>
-<dt><code>&#8211;contrast 0.1..9.9</code></dt>
+<dt><code>--contrast 0.1..9.9</code></dt>
 <dd>Larger numbers decrease contrast of returned image. </dd>
-<dt><code>&#8211;lamp-timeout 1..15</code></dt>
+<dt><code>--lamp-timeout 1..15</code></dt>
 <dd>Time in minutes until the lamp is turned off after a scan. </dd>
 </dl>
 <h2>Configuration</h2>

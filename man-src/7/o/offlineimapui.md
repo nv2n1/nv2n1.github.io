@@ -4,6 +4,7 @@ name: "offlineimapui"
 section: "7"
 letter: "o"
 url: "/docs/linux/man/7-offlineimapui/"
+description: "offlineimapui - The User Interfaces"
 ---
 
 offlineimapui - The User Interfaces

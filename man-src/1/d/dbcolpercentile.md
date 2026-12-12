@@ -18,43 +18,43 @@ description: "dbcolpercentile – compute percentiles or ranks for an existing c
 <p> If the data is pre-sorted and only a rank is requested, no extra storage is required. In all other cases, a full copy of data is buffered on disk.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-p</code> or <code>&#8211;percentile</code></dt>
+<dt><code>-p</code> or <code>--percentile</code></dt>
 <dd> Show percentile (default).</dd>
-<dt><code>-P</code> or <code>&#8211;rank</code> or <code>&#8211;nopercentile</code></dt>
+<dt><code>-P</code> or <code>--rank</code> or <code>--nopercentile</code></dt>
 <dd> Compute ranks instead of percentiles.</dd>
-<dt><code>&#8211;fraction</code></dt>
+<dt><code>--fraction</code></dt>
 <dd> Show fraction (percentage, except between 0 and 1, not cumulative fraction).</dd>
-<dt><code>-a</code> or <code>&#8211;include-non-numeric</code></dt>
+<dt><code>-a</code> or <code>--include-non-numeric</code></dt>
 <dd> Compute stats over all records (treat non-numeric records as zero rather than just ignoring them).</dd>
-<dt><code>-S</code> or <code>&#8211;pre-sorted</code></dt>
+<dt><code>-S</code> or <code>--pre-sorted</code></dt>
 <dd> Assume data is already sorted. With one -S, we check and confirm this precondition. When repeated, we skip the check.</dd>
-<dt><code>-f </code><code>FORMAT</code> or <code>&#8211;format </code><code>FORMAT</code></dt>
+<dt><code>-f </code><code>FORMAT</code> or <code>--format </code><code>FORMAT</code></dt>
 <dd> Specify a <i><a href="/docs/linux/man/3-printf/">printf</a></i>(3)-style format for output statistics. Defaults to <tt>&quot;%.5g&quot;</tt>.</dd>
 <dt><code>-T TmpDir</code></dt>
 <dd> where to put tmp files. Also uses environment variable TMPDIR, if -T is not specified. Default is /tmp.</dd></dl>
 <p> Sort specification options (can be interspersed with column names):</p>
 <dl>
-<dt><code>-r</code> or <code>&#8211;descending</code></dt>
+<dt><code>-r</code> or <code>--descending</code></dt>
 <dd> sort in reverse order (high to low)</dd>
-<dt><code>-R</code> or <code>&#8211;ascending</code></dt>
+<dt><code>-R</code> or <code>--ascending</code></dt>
 <dd> sort in normal order (low to high)</dd>
-<dt><code>-n</code> or <code>&#8211;numeric</code></dt>
+<dt><code>-n</code> or <code>--numeric</code></dt>
 <dd> sort numerically (default)</dd>
-<dt><code>-N</code> or <code>&#8211;lexical</code></dt>
+<dt><code>-N</code> or <code>--lexical</code></dt>
 <dd> sort lexicographically</dd></dl>
 <p> This module also supports the standard fsdb options:</p>
 <dl>
 <dt><code>-d</code></dt>
 <dd> Enable debugging output.</dd>
-<dt><code>-i</code> or <code>&#8211;input</code> InputSource</dt>
+<dt><code>-i</code> or <code>--input</code> InputSource</dt>
 <dd> Read from InputSource, typically a file name, or <tt>&quot;-&quot;</tt> for standard input, or (if in Perl) a IO::Handle, Fsdb::IO or Fsdb::BoundedQueue objects.</dd>
-<dt><code>-o</code> or <code>&#8211;output</code> OutputDestination</dt>
+<dt><code>-o</code> or <code>--output</code> OutputDestination</dt>
 <dd> Write to OutputDestination, typically a file name, or <tt>&quot;-&quot;</tt> for standard output, or (if in Perl) a IO::Handle, Fsdb::IO or Fsdb::BoundedQueue objects.</dd>
-<dt><code>&#8211;autorun</code> or <code>&#8211;noautorun</code></dt>
+<dt><code>--autorun</code> or <code>--noautorun</code></dt>
 <dd> By default, programs process automatically, but Fsdb::Filter objects in Perl do not run until you invoke the <i>run()</i> method. The <tt>&quot;--(no)autorun&quot;</tt> option controls that behavior within Perl.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show help.</dd>
-<dt><code>&#8211;man</code></dt>
+<dt><code>--man</code></dt>
 <dd> Show full manual.</dd></dl>
 <h2>SAMPLE USAGE</h2>
 <h3>Input:</h3>

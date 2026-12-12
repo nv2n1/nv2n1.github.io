@@ -10,18 +10,18 @@ description: "mtx-modules – ConTeXt Module Documentation Generators"
 
 <p>&nbsp;mtx-modules &#8211; ConTeXt Module Documentation Generators </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script modules [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script modules [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>ConTeXt Module Documentation Generators</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;convert</code></dt>
+<dt><code>--convert</code></dt>
 <dd> convert source files (tex, mkii, mkiv, mp, etc.) to &#8216;ted&#8217; files</dd>
-<dt><code>&#8211;process</code></dt>
+<dt><code>--process</code></dt>
 <dd> process source files (tex, mkii, mkiv, mp, etc.) to &#8216;pdf&#8217; files</dd>
-<dt><code>&#8211;prep</code></dt>
+<dt><code>--prep</code></dt>
 <dd> use original name with suffix &#8216;prep&#8217; appended</dd>
-<dt><code>&#8211;direct</code></dt>
+<dt><code>--direct</code></dt>
 <dd> use old method instead of extra</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

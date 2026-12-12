@@ -5,6 +5,7 @@ name: "sormbr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sormbr/"
+description: "sormbr(3) Linux manual page"
 ---
 
 <p> sormbr.f &#8211; </p>
@@ -44,7 +45,7 @@ url: "/docs/linux/man/3-sormbr/"
  if k &gt;= nq, P =G(1)G(2) . . . G(nq-1).
 </code></pre>
 <p> <br/>
-&nbsp;<wbr> </p>
+&nbsp; </p>
  </dd></dl>
 <p> <code>Parameters:</code> </p>
 <dl>
@@ -145,7 +146,7 @@ url: "/docs/linux/man/3-sormbr/"
           &lt; 0: if INFO = -i, the i-th argument had an illegal value
 </code></pre>
 <p> <br/>
-&nbsp;<wbr> </p>
+&nbsp; </p>
  </dd></dl>
 <p> <code>Author:</code> </p>
 <dl>

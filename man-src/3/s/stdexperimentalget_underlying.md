@@ -4,6 +4,7 @@ name: "stdexperimentalget_underlying"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalget_underlying/"
+description: "std::experimental::get_underlying - std::experimental::get_underlying"
 ---
 
 std::experimental::get_underlying - std::experimental::get_underlying

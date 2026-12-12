@@ -4,6 +4,7 @@ name: "ncl_tdmtri"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdmtri/"
+description: "TDMTRI - Add triangles defining a 3D marker to the triangles in a triangle list."
 ---
 
 TDMTRI - Add triangles defining a 3D marker to the triangles in a triangle list.

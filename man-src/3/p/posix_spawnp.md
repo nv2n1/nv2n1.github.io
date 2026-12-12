@@ -66,8 +66,7 @@ int posix_spawnp(pid_t *pid, const char *file,
 <dt><code>POSIX_SPAWN_SETSCHEDULER</code></dt>
 <dd>Set the scheduling policy algorithm and parameters of the child, as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>The scheduling policy is set to the value specified in the <i>spawn-schedpolicy</i> attribute of the object pointed to by <i>attrp</i>.</dd>
 <dt>*</dt>

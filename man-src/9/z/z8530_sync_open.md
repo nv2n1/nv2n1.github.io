@@ -13,8 +13,7 @@ description: "z8530_sync_open – Open a Z8530 channel for PIO"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>The network interface we are using</dd></dl>
+<dd>The network interface we are using</dd></dl>
 <p> <i>c</i></p>
 <dl>
 <dd>The Z8530 channel to open in synchronous PIO mode</dd></dl>

@@ -13,8 +13,7 @@ description: "nand_wait_status_ready – [GENERIC] Wait for the ready status aft
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>timeo</i></p>
 <dl>
 <dd>Timeout in ms</dd></dl>

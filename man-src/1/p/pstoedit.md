@@ -226,21 +226,21 @@ description: "pstoedit – a tool converting PostScript and PDF files into vario
 <p> Each font name found in the document is checked against this mapping and if there is a corresponding entry, the new name is used for the output. </p>
 <p> If the <code>-fontmap</code> option is not specified, pstoedit automatically looks for the file <i>drivername</i>.fmp in the installation directory and uses that file as a default fontmap file if available. The installation directory is: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dl>
 <dt><code>*</code></dt>
 <dd> <p> MS Windows: The same directory where the pstoedit executable is located </p>
  </dd>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt><code>*</code></dt>
 <dd> <p> Unix: <br/>
  The default installation directory. If it fails, then &lt;<i>The directory where the pstoedit executable is located</i>&gt; /../lib/ </p>
  </dd>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 </dl>
 <dl>

@@ -5,6 +5,7 @@ name: "perlpragma"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlpragma/"
+description: "perlpragma - how to write a user pragma"
 ---
 
 perlpragma - how to write a user pragma 

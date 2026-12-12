@@ -18,7 +18,7 @@ description: "PAPI_get_hardware_info –"
 <pre>@note The C structure contains detailed information about cache and TLB sizes. 
  This information is not available from Fortran.
 @par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre> const PAPI_hw_info_t *hwinfo = NULL;
  if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT) 
  <a href="//www.systutorials.com/docs/linux/man/1-exit/">exit</a>(1);

@@ -14,20 +14,20 @@ description: "growpart – extend a partition in a partition table to fill avail
 <p> growpart partition<br/>
 rewrite partition table so that partition takes up all the space it can<br/>
 options:<br/>
-&nbsp;<wbr>-h | &#8211;help&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>print Usage an exit<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211;fudge F&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>if part could be resized, but change would be<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>less than&nbsp;<wbr>&#8216;F&#8217;, do not resize&nbsp;<wbr>(default: 20480)<br/>
-&nbsp;<wbr>-N | &#8211;dry-run&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>only report what would be done, show new&nbsp;<wbr>&#8216;sfdisk -d&#8217;<br/>
-&nbsp;<wbr>-v | &#8211;verbose&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>increase verbosity&nbsp;<wbr>/&nbsp;<wbr>debug </p>
+&nbsp;-h | &#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print Usage an exit<br/>
+&nbsp;&nbsp;&nbsp;&#8211;fudge F&nbsp;&nbsp;&nbsp;if part could be resized, but change would be<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;less than&nbsp;&#8216;F&#8217;, do not resize&nbsp;(default: 20480)<br/>
+&nbsp;-N | &#8211;dry-run&nbsp;&nbsp;&nbsp;only report what would be done, show new&nbsp;&#8216;sfdisk -d&#8217;<br/>
+&nbsp;-v | &#8211;verbose&nbsp;&nbsp;&nbsp;increase verbosity&nbsp;/&nbsp;debug </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h | &#8211;help</code></dt>
+<dt><code>-h | --help</code></dt>
 <dd> Show usage and exit</dd>
-<dt><code>-N | &#8211;dry-run</code></dt>
+<dt><code>-N | --dry-run</code></dt>
 <dd> Only report what would be done</dd>
-<dt><code>&#8211;fudge COUNT</code></dt>
+<dt><code>--fudge COUNT</code></dt>
 <dd> Only modify partition table if the given partition would grow more than COUNT sectors (512 bytes). The default value is 20480 indicating that no change will be made unless more than 10M of space would be gained.</dd>
-<dt><code>-v | &#8211;verbose</code></dt>
+<dt><code>-v | --verbose</code></dt>
 <dd> Give more information to stderr. </dd>
 </dl>
 <h2>ARGUMENTS</h2>
@@ -43,7 +43,7 @@ options:<br/>
 <dl>
 <dt>Extend partition 1 in /dev/sda to fill empty space until end of disk or next partitiong</dt>
 <dd>
-growpart&nbsp;<wbr>/dev/sda 1</dd>
+growpart&nbsp;/dev/sda 1</dd>
 <dt>Extend partition 2 in disk image my.image.</dt>
 <dd>
 growpart my.image 2 </dd>

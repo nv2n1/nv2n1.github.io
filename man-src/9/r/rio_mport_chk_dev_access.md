@@ -13,8 +13,7 @@ description: "rio_mport_chk_dev_access – Validate access to the specified devi
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>Master port to send transactions</dd></dl>
+<dd>Master port to send transactions</dd></dl>
 <p> <i>destid</i></p>
 <dl>
 <dd>Device destination ID in network</dd></dl>

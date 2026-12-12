@@ -4,6 +4,7 @@ name: "skb_queue_splice"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_queue_splice/"
+description: "skb_queue_splice - join two skb lists, this is designed for stacks"
 ---
 
 skb_queue_splice - join two skb lists, this is designed for stacks
@@ -15,7 +16,7 @@ skb_queue_splice - join two skb lists, this is designed for stacks
 <h2>Arguments</h2>
 
 <i>list</i>
-<dl><dd></dd><dd>the new list to add</dd></dl>
+<dl><dd>the new list to add</dd></dl>
  
 
  <i>head</i>

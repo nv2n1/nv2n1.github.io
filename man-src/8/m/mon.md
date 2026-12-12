@@ -14,15 +14,15 @@ description: "mon – monitor services for availability, sending alarms upon fai
 <p><code>mon</code> is a general-purpose scheduler for monitoring service availability and triggering alerts upon detecting failures. <code>mon</code> was designed to be open in the sense that it supports arbitrary monitoring facilities and alert methods via a common interface, which are easily implemented through programs (in C, Perl, shell, etc.), SNMP traps, and special Mon (UDP packet) traps. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-a&nbsp;<wbr></code><i>dir</i></dt>
+<dt><code>-a&nbsp;</code><i>dir</i></dt>
 <dd>Path to alert scripts. Default is <i>/usr/local/lib/mon/alert.d:alert.d</i>. Multiple alert paths may be specified by separating them with a colon. Non-absolute paths are taken to be relative to the base directory (<i>/usr/lib/mon</i> by default).</dd>
-<dt><code>-b&nbsp;<wbr></code><i>dir</i></dt>
+<dt><code>-b&nbsp;</code><i>dir</i></dt>
 <dd>Base directory for mon. scriptdir, alertdir, and statedir are all relative to this directory unless specified from /. Default is <i>/usr/lib/mon</i>.</dd>
-<dt><code>-B&nbsp;<wbr></code><i>dir</i></dt>
+<dt><code>-B&nbsp;</code><i>dir</i></dt>
 <dd>Configuration file base directory. All config files are located here, including mon.cf, monusers.cf, and auth.cf.</dd>
-<dt><code>-A&nbsp;<wbr></code><i>authfile</i></dt>
+<dt><code>-A&nbsp;</code><i>authfile</i></dt>
 <dd>Authentication configuration file. By default this is <i>/etc/mon/auth.cf</i> if the <i>/etc/mon</i> directory exists, or <i>/usr/lib/mon/auth.cf</i> otherwise.</dd>
-<dt><code>-c&nbsp;<wbr></code><i>file</i></dt>
+<dt><code>-c&nbsp;</code><i>file</i></dt>
 <dd>Read configuration from <i>file</i>. This defaults to IR /etc/mon/mon.cf &quot; if the &quot; /etc/mon directory exists, otherwise to <i>/etc/mon.cf</i>.</dd>
 <dt><code>-d</code></dt>
 <dd>Enable debugging mode.</dd>
@@ -32,9 +32,9 @@ description: "mon – monitor services for availability, sending alarms upon fai
 <dd>Fork and run as a daemon process. This is the preferred way to run <code>mon</code>.</dd>
 <dt><code>-h</code></dt>
 <dd>Print help information.</dd>
-<dt><code>-i&nbsp;<wbr></code><i>secs</i></dt>
+<dt><code>-i&nbsp;</code><i>secs</i></dt>
 <dd>Sleep interval, in seconds. Defaults to 1. This shouldn&#8217;t need to be adjusted for any reason.</dd>
-<dt><code>-k&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-k&nbsp;</code><i>num</i></dt>
 <dd>Set log history to a maximum of <i>num</i> entries. Defaults to 100.</dd>
 <dt><code>-l statetype</code></dt>
 <dd>Load state from the last saved state file. The supported saved state types are <code>disabled</code> for disabled watches, services, and hosts, <code>opstatus</code> for failure/alert/ack status of all services, and <code>all </code> for both. If no statetype is provided, <code>disabled</code> is assumed.</dd>
@@ -42,17 +42,17 @@ description: "mon – monitor services for availability, sending alarms upon fai
 <dd>Sets the log dir. See also <code>logdir</code> in the configuration file. The default is <code>/var/log/mon</code> if that directory exists, otherwise <code>log.d</code> in the base directory.</dd>
 <dt><code>-M</code></dt>
 <dd>Pre-process the configuration file with the macro expansion package <i>m4</i>.</dd>
-<dt><code>-m&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-m&nbsp;</code><i>num</i></dt>
 <dd>Set the throttle for the maximum number of processes to <i>num</i>.</dd>
-<dt><code>-p&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-p&nbsp;</code><i>num</i></dt>
 <dd>Make server listen on port <i>num</i>. This defaults to 2583.</dd>
 <dt><code>-S</code></dt>
 <dd>Start with the scheduler stopped.</dd>
-<dt><code>-P&nbsp;<wbr></code><i>pidfile</i></dt>
+<dt><code>-P&nbsp;</code><i>pidfile</i></dt>
 <dd>Store the server&#8217;s pid in <i>pidfile</i>, the default is the first of <i>/var/run/mon/mon.pid</i>, <i>/var/run/mon.pid</i>, and <i>/etc/mon.pid</i> whose directory exists. An empty value tells <code>mon</code> not to use a pid file.</dd>
-<dt><code>-r&nbsp;<wbr></code><i>delay</i></dt>
+<dt><code>-r&nbsp;</code><i>delay</i></dt>
 <dd>Sets the number of seconds used to randomize the startup delay before each service is scheduled. Refer to the global <i>randstart</i> variable in the configuration file.</dd>
-<dt><code>-s&nbsp;<wbr></code><i>dir</i></dt>
+<dt><code>-s&nbsp;</code><i>dir</i></dt>
 <dd>Path to monitor scripts. Default is <i>/usr/local/lib/mon/mon.d:mon.d</i>. Multiple alert paths may be specified by separating them with a colon. Non-absolute paths are taken to be relative to the base directory (<i>/usr/lib/mon</i> by default).</dd>
 <dt><code>-v</code></dt>
 <dd>Print version information. </dd>
@@ -112,17 +112,17 @@ description: "mon – monitor services for availability, sending alarms upon fai
 <h2>Alert Programs</h2>
 <p>Alert programs are found in the path supplied with the <code>-a</code> parameter, or in the <i>/usr/local/lib/mon/alert.d</i> and directories if not specified. They are invoked with the following command-line parameters: </p>
 <dl>
-<dt><code>-s&nbsp;<wbr></code><i>service</i></dt>
+<dt><code>-s&nbsp;</code><i>service</i></dt>
 <dd>Service tag from the configuration file.</dd>
-<dt><code>-g&nbsp;<wbr></code><i>group</i></dt>
+<dt><code>-g&nbsp;</code><i>group</i></dt>
 <dd>Host group name from the configuration file.</dd>
-<dt><code>-h&nbsp;<wbr></code><i>hosts</i></dt>
+<dt><code>-h&nbsp;</code><i>hosts</i></dt>
 <dd>The expanded version of the host group, space delimited, but contained in one shell &quot;word&quot;.</dd>
-<dt><code>-l&nbsp;<wbr></code><i>alertevery</i></dt>
+<dt><code>-l&nbsp;</code><i>alertevery</i></dt>
 <dd>The number of seconds until the next alarm will be sent.</dd>
 <dt><code>-O</code></dt>
 <dd>This option is supplied to an alert only if the alert is being generated as a result of an expected traap timing out</dd>
-<dt><code>-t&nbsp;<wbr></code><i>time</i></dt>
+<dt><code>-t&nbsp;</code><i>time</i></dt>
 <dd>The time (in <code><a href="/docs/linux/man/2-time/">time</a></code>(2) format) of when this failure condition was detected.</dd>
 <dt><code>-T</code></dt>
 <dd>This option is supplied to an alert only if the alert was triggered by a trap</dd>
@@ -203,8 +203,7 @@ description: "mon – monitor services for availability, sending alarms upon fai
 <dt><code>pamservice = </code><i>service</i></dt>
 <dd>The PAM service used for authentication. This is applicable only if &quot;pam&quot; is specified as a parameter to the <code>authtype</code> setting. If this global is not defined, it defaults to <code>passwd</code>. </dd>
 <dt><code>serverbind = </code><i>addr</i></dt>
-<dd>
-</dd><dt><code>trapbind = </code><i>addr</i></dt>
+<dt><code>trapbind = </code><i>addr</i></dt>
 <dd><code>serverbind</code> and <code>trapbind</code> specify which address to bind the server and trap ports to, respectively. If these are not defined, the default address is INADDR_ANY, which allows connections on all interfaces. For security reasons, it could be a good idea to bind only to the loopback interface. </dd>
 <dt><code>dtlogfile = </code><i>file</i></dt>
 <dd><i>file</i> is a file which will be used to record the downtime log. Whenever a service fails for some amount of time and then stop failing, this event is written to the log. If this parameter is not set, no logging is done. The format of the file is as follows (# is a comment and may be ignored): </dd>
@@ -312,10 +311,8 @@ view network-services routers switches vpn-servers</pre>
 <p> <code>Monitor suppression</code>. If it is set to &quot;m&quot;, then the dependency expression will be evaulated before the monitor for the service is about to run. If the evaulation succeeds, then the monitor will be run. Otherwise, the monitor will not be run and the status of the service will remain the same. </p>
 <p> <code>Host suppression</code>. If it is set to &quot;hm&quot; then Mon will extract the list of &quot;parent&quot; services from the dependency expression. (In fact the expression can be just a list of services.) Then when the monitor for the service is about to be run, for each host in the current hostgroup Mon will search all the parent services which are currently failing and look for the hostname in the current summary output. If the hostname is found, this host will be excluded from this run of the monitor. This can be used to e.g. allow an SMTP test on a group of hosts to still be run even when a single host is not ping-reachable. If all the rest of the hosts are working fine, the service will be in an OK state, but if another host fails the SMTP test Mon can still alert about that host even though the parent dependency was failing. The dependency expression will <code>not</code> be used recursively in this case. </p>
 <dt><code>alertdepend</code><i> dependexpression</i></dt>
-<dd>
-</dd><dt><code>monitordepend</code><i> dependexpression</i></dt>
-<dd>
-</dd><dt><code>hostdepend</code><i> dependexpression</i></dt>
+<dt><code>monitordepend</code><i> dependexpression</i></dt>
+<dt><code>hostdepend</code><i> dependexpression</i></dt>
 <dd>These keywords allow you to specify multiple dependency expressions of different types. Each one corresponds to the different <code>dep_behavior</code> settings listed above. They will be evaluated independently in the different contexts as listed above. If <code>depend</code> is present, it takes precedence over the matching keyword, depending on the <code>dep_behavior</code> setting. </dd>
 <dt><code>dep_memory </code><i>timeval</i></dt>
 <dd>If set, dep_memory will cause dependencies to continue to prevent alerts/monitoring for a period of time after the service returns to a normal state. This can be used to prevent over-eager alerting when a machine is rebooting, for example. See the explanation of <i>interval</i> in the &quot;Service Definitions&quot; section for a description of <i>timeval</i>. </dd>
@@ -334,10 +331,8 @@ view network-services routers switches vpn-servers</pre>
 <dt><code>alertevery</code><i> timeval [observe_detail | strict]</i></dt>
 <dd>The <code>alertevery</code> keyword (within a <code>period</code> definition) takes the same type of argument as the <code>interval</code> variable, and limits the number of times an alert is sent when the service continues to fail. For example, if the interval is &quot;1h&quot;, then only the alerts in the period section will only be triggered once every hour. If the <code>alertevery</code> keyword is omitted in a period entry, an alert will be sent out every time a failure is detected. By default, if the summary output of two successive failures changes, then the alertevery interval is overridden, and an alert will be sent. If the string &quot;observe_detail&quot; is the last argument, then both the summary and detail output lines will be considered when comparing the output of successive failures. If the string &quot;strict&quot; is the last argument, then the output of the monitor or the state change of the service will have no effect on when alerts are sent. That is, &quot;alertevery 24h strict&quot; will send only one alert every 24 hours, no matter what. Please refer to the <code>ALERT DECISION LOGIC</code> section for a detailed explanation of how alerts are suppressed. </dd>
 <dt><code>alertafter</code><i> num</i></dt>
-<dd>
-</dd><dt><code>alertafter</code><i> num timeval</i></dt>
-<dd>
-</dd><dt><code>alertafter</code><i> timeval</i></dt>
+<dt><code>alertafter</code><i> num timeval</i></dt>
+<dt><code>alertafter</code><i> timeval</i></dt>
 <dd>The <code>alertafter</code> keyword (within a <code>period</code> section) has three forms: only with the &quot;num&quot; argument, or with the &quot;num timeval&quot; arguments, or only with the &quot;timeval&quot; argument. In the first form, an alert will only be invoked after &quot;num&quot; consecutive failures. </dd>
 <p> In the second form, the arguments are a positive integer followed by an interval, as described by the <code>interval</code> variable above. If these parameters are specified, then the alerts for that period will only be called after that many failures happen within that interval. For example, if <code>alertafter</code> is given the arguments &quot;3 30m&quot;, then the alert will be called if 3 failures happen within 30 minutes. </p>
 <p> In the third form, the argument is an interval, as described by the <code>interval</code> variable above. Alerts for that period will only be called if the service has been in a failure state for more than the length of time desribed by the interval, regardless of the number of failures noticed within that interval. </p>
@@ -383,7 +378,7 @@ trap section
 </dd></dl>
 <p> This means that all clients are able to perform the <code>list</code> command, &quot;root&quot; is able to perform &quot;reset&quot;, &quot;loadstate&quot;, &quot;savestate&quot;, and &quot;admin&quot; is able to execute the &quot;reset&quot; command.</p>
 <h2>Client-Server Interface</h2>
-<p>The server listens on TCP port 2583, which may be overridden using the <code>-p&nbsp;<wbr></code><i>port</i> option. Commands are a single line each, terminated by a newline. The server can handle any number of simultaneous client connections.</p>
+<p>The server listens on TCP port 2583, which may be overridden using the <code>-p&nbsp;</code><i>port</i> option. Commands are a single line each, terminated by a newline. The server can handle any number of simultaneous client connections.</p>
 <h2>Client Interface Commands</h2>
 <p>See manual page for <code>moncmd</code>.</p>
 <h2>Mon Trapping</h2>

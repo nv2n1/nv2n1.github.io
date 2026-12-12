@@ -13,8 +13,7 @@ description: "irq_set_vcpu_affinity – Set vcpu affinity for the interrupt"
 <h2>Arguments</h2>
 <p><i>irq</i></p>
 <dl>
-<dd>
-</dd><dd>interrupt number to set affinity</dd></dl>
+<dd>interrupt number to set affinity</dd></dl>
 <p> <i>vcpu_info</i></p>
 <dl>
 <dd>vCPU specific data</dd></dl>

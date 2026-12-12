@@ -10,7 +10,7 @@ description: "pkcs11-destroy – destroy PKCS#11 objects"
 <p>pkcs11-destroy &#8211; destroy PKCS#11 objects</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>pkcs11-destroy</code> [<code>-m&nbsp;<wbr></code><i>module</i>] [<code>-s&nbsp;<wbr></code><i>slot</i>] {-i&nbsp;<wbr><i>ID</i> | -l&nbsp;<wbr><i>label</i>} [<code>-p&nbsp;<wbr></code><i>PIN</i>] [<code>-w&nbsp;<wbr></code><i>seconds</i>]</dt></dl>
+<dt> <code>pkcs11-destroy</code> [<code>-m&nbsp;</code><i>module</i>] [<code>-s&nbsp;</code><i>slot</i>] {-i&nbsp;<i>ID</i> | -l&nbsp;<i>label</i>} [<code>-p&nbsp;</code><i>PIN</i>] [<code>-w&nbsp;</code><i>seconds</i>]</dt></dl>
 <h2>Description</h2>
 <p><code>pkcs11-destroy</code></p>
 <dd>destroys keys stored in a PKCS#11 device, identified by their <code>ID</code> or <code>label</code>. </dd>

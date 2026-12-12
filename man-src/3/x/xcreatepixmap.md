@@ -23,8 +23,7 @@ description: "XCreatePixmap, XFreePixmap – create or destroy pixmaps"
 <dt><i>pixmap</i></dt>
 <dd>Specifies the pixmap.</dd>
 <dt><i>width</i></dt>
-<dd>
-</dd><dt><i>height</i></dt>
+<dt><i>height</i></dt>
 <dd>Specify the width and height, which define the dimensions of the pixmap.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XCreatePixmap</code> function creates a pixmap of the width, height, and depth you specified and returns a pixmap ID that identifies it. It is valid to pass an <code>InputOnly</code> window to the drawable argument. The width and height arguments must be nonzero, or a <code>BadValue</code> error results. The depth argument must be one of the depths supported by the screen of the specified drawable, or a <code>BadValue</code> error results. </p>

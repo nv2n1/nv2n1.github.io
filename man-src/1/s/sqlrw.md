@@ -5,6 +5,7 @@ name: "sqlrw"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sqlrw/"
+description: "sqlrw -- Reserved SQL words by standard and vendors."
 ---
 
 sqlrw -- Reserved SQL words by standard and vendors. 

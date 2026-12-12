@@ -4,6 +4,7 @@ name: "stdbitsetto_ulong"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbitsetto_ulong/"
+description: "std::bitset<N>::to_ulong - std::bitset<N>::to_ulong"
 ---
 
 std::bitset&lt;N&gt;::to_ulong - std::bitset&lt;N&gt;::to_ulong
@@ -45,30 +46,30 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;0<tt> </tt>00000<tt> </tt>11111<tt> </tt>31
+&nbsp;&nbsp;0<tt> </tt>00000<tt> </tt>11111<tt> </tt>31
  
-&nbsp;<wbr>&nbsp;1<tt> </tt>00001<tt> </tt>11110<tt> </tt>30
+&nbsp;&nbsp;1<tt> </tt>00001<tt> </tt>11110<tt> </tt>30
  
-&nbsp;<wbr>&nbsp;2<tt> </tt>00010<tt> </tt>11101<tt> </tt>29
+&nbsp;&nbsp;2<tt> </tt>00010<tt> </tt>11101<tt> </tt>29
  
-&nbsp;<wbr>&nbsp;3<tt> </tt>00011<tt> </tt>11100<tt> </tt>28
+&nbsp;&nbsp;3<tt> </tt>00011<tt> </tt>11100<tt> </tt>28
  
-&nbsp;<wbr>&nbsp;4<tt> </tt>00100<tt> </tt>11011<tt> </tt>27
+&nbsp;&nbsp;4<tt> </tt>00100<tt> </tt>11011<tt> </tt>27
  
-&nbsp;<wbr>&nbsp;5<tt> </tt>00101<tt> </tt>11010<tt> </tt>26
+&nbsp;&nbsp;5<tt> </tt>00101<tt> </tt>11010<tt> </tt>26
  
-&nbsp;<wbr>&nbsp;6<tt> </tt>00110<tt> </tt>11001<tt> </tt>25
+&nbsp;&nbsp;6<tt> </tt>00110<tt> </tt>11001<tt> </tt>25
  
-&nbsp;<wbr>&nbsp;7<tt> </tt>00111<tt> </tt>11000<tt> </tt>24
+&nbsp;&nbsp;7<tt> </tt>00111<tt> </tt>11000<tt> </tt>24
  
-&nbsp;<wbr>&nbsp;8<tt> </tt>01000<tt> </tt>10111<tt> </tt>23
+&nbsp;&nbsp;8<tt> </tt>01000<tt> </tt>10111<tt> </tt>23
  
-&nbsp;<wbr>&nbsp;9<tt> </tt>01001<tt> </tt>10110<tt> </tt>22
+&nbsp;&nbsp;9<tt> </tt>01001<tt> </tt>10110<tt> </tt>22
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns a string representation of the data 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns a string representation of the data 
 to_string <i>(public member function)</i> 
 to_ullong returns an unsigned long long integer representation of the data 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i> 
 <i>(C++11)</i> 

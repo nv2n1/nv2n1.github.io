@@ -4,6 +4,7 @@ name: "stdexperimentalatomic_weak_ptrexchange"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalatomic_weak_ptrexchange/"
+description: "std::experimental::atomic_weak_ptr<T>::exchange - std::experimental::atomic_weak_ptr<T>::exchange"
 ---
 
 std::experimental::atomic_weak_ptr&lt;T&gt;::exchange - std::experimental::atomic_weak_ptr&lt;T&gt;::exchange

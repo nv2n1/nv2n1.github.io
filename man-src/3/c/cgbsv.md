@@ -18,8 +18,7 @@ description: "cgbsv.f –"
 <p> <code> CGBSV computes the solution to system of linear equations A * X = B for GB matrices</code> (simple driver) </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CGBSV computes the solution to a complex system of linear equations
  A * X = B, where A is a band matrix of order N with KL subdiagonals
@@ -30,11 +29,10 @@ description: "cgbsv.f –"
  upper triangular with KL+KU superdiagonals.  The factored form of A
  is then used to solve the system of equations A * X = B.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
           The number of linear equations, i.e., the order of the
@@ -99,22 +97,19 @@ AB is COMPLEX array, dimension(LDAB, N) On entry, the matrix A in band storage, 
                 has been completed, but the factor U is exactly
                 singular, and the solution has not been computed.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   The band storage scheme is illustrated by the following example, when
   M = N = 6, KL = 2, KU = 1:
@@ -129,7 +124,7 @@ AB is COMPLEX array, dimension(LDAB, N) On entry, the matrix A in band storage, 
   + need not be set on entry, but are required by the routine to store
   elements of U because of fill-in resulting from the row interchanges.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 163 of file cgbsv.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

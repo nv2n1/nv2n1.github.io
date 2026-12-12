@@ -13,8 +13,7 @@ description: "airq_iv_alloc – allocate irq bits from an interrupt vector"
 <h2>Arguments</h2>
 <p><i>iv</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to an interrupt vector structure</dd></dl>
+<dd>pointer to an interrupt vector structure</dd></dl>
 <p> <i>num</i></p>
 <dl>
 <dd>number of consecutive irq bits to allocate</dd></dl>

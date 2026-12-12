@@ -16,7 +16,7 @@ description: "opaexpandfile"
 <dt>&#8211;help</dt>
 <dd>Produces full help text. </dd>
 <dt>
-&nbsp;<wbr><i>file</i>&nbsp;<wbr></dt>
+&nbsp;<i>file</i>&nbsp;</dt>
 <dd>FastFabric file to be processed. </dd>
 </dl>
 <h2>Example</h2>

@@ -18,16 +18,14 @@ description: "git-sync – Sync local branch with remote branch"
 <h2>EXAMPLES</h2>
 <p> Sync local branch with its upstream</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git sync
 </pre>
 </dd></dl>
 <p> Sync local branch with origin/master</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git sync origin master
 </pre>

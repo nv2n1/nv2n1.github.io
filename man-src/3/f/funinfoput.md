@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-funinfoput/"
 description: "FunInfoPut – put information into a Funtools struct"
 ---
 
-<p> <code>FunInfoPut &#8211; put information into a Funtools struct</code></p>
+<p> <code>FunInfoPut -- put information into a Funtools struct</code></p>
 <h2>SYNOPSIS</h2>
 <pre><code>
 #include &lt;funtools.h&gt;

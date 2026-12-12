@@ -42,6 +42,6 @@ description: "SDL_BlitSurface – This performs a fast blit from the source surf
  -- Write image pixels to image-&gt;pixels --
  SDL_UnlockSurface(image);
  }</tt></pre>
-<p>&nbsp;<wbr>This happens under DirectX 5.0 when the system switches away from your fullscreen application. Locking the surface will also fail until you have access to the video memory again.</p>
+<p>&nbsp;This happens under DirectX 5.0 when the system switches away from your fullscreen application. Locking the surface will also fail until you have access to the video memory again.</p>
 <h2>See Also</h2>
 <p><i></i><code>SDL_LockSurface</code>, <i></i><code>SDL_FillRect</code>, <i></i><code>SDL_Surface</code>, <i></i><code>SDL_Rect</code></p>

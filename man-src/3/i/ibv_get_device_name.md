@@ -5,6 +5,7 @@ name: "ibv_get_device_name"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_get_device_name/"
+description: "ibv_get_device_name - get an RDMA device's name"
 ---
 
 ibv_get_device_name - get an RDMA device's name 
@@ -12,8 +13,7 @@ ibv_get_device_name - get an RDMA device's name
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 const char *ibv_get_device_name(struct ibv_device *device);
 </code></pre></dd></dl>

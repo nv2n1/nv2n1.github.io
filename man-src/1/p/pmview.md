@@ -52,8 +52,7 @@ description: "pmview – performance metrics 3D visualization back-end"
  <code>-title</code> <i>title</i><br/>
  <code>-xrm</code> <code>&quot;</code><i>resourceName: value</i><code>&quot;</code></p>
 <dl>
-<dt>
-</dt><dd> Most standard <code>X</code>(1) command line arguments may be used.</dd></dl>
+<dd> Most standard <code>X</code>(1) command line arguments may be used.</dd></dl>
 <h2>WINDOW</h2>
 <p> The <code>pmview </code> window is comprised of a menu bar, time and scale controls, metric and time values, and an &#8220;examiner&#8221; viewer (see <code>ivview</code>(1)), which displays the 3D scene.</p>
 <h2>EXAMINER VIEWER</h2>

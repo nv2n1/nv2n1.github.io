@@ -10,8 +10,8 @@ description: "echo – display a line of text"
 
 <p> echo - display a line of text </p>
 <h2>SYNOPSIS</h2>
-<p> <code>echo</code> [<i>,SHORT-OPTION/</i>]... [<i>,STRING/</i>]... <br/>
- <code>echo</code> <i>,LONG-OPTION/</i>  </p>
+<p> <code>echo</code> [<i>SHORT-OPTION</i>]... [<i>STRING</i>]... <br/>
+ <code>echo</code> <i>LONG-OPTION</i>  </p>
 <h2>DESCRIPTION</h2>
 <p> Echo the STRING(s) to standard output. </p>
 <dl>

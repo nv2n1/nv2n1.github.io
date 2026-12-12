@@ -4,6 +4,7 @@ name: "stdpmrmemory_resourcedo_deallocate"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpmrmemory_resourcedo_deallocate/"
+description: "std::pmr::memory_resource::do_deallocate - std::pmr::memory_resource::do_deallocate"
 ---
 
 std::pmr::memory_resource::do_deallocate - std::pmr::memory_resource::do_deallocate
@@ -21,5 +22,5 @@ Throws nothing.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;deallocates memory 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;deallocates memory 
 deallocate <i>(public member function)</i> 

@@ -4,6 +4,7 @@ name: "mongoc_version"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_version/"
+description: "Version_Checks - Conditional compilation based on mongoc version"
 ---
 
 Version_Checks - Conditional compilation based on mongoc version 

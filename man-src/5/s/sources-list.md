@@ -263,10 +263,10 @@ Components: main contrib</pre>
 <h2>Authors</h2>
 <p><code>Jason Gunthorpe</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>APT team</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>Notes</h2>
 <dl>
 <dt> 1.</dt>

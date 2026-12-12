@@ -4,6 +4,7 @@ name: "packet-nfs-portmap2_const"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-packet-nfs-portmap2_const/"
+description: "packet.nfs.portmap2_const - PORTMAPv2 constants module"
 ---
 
 packet.nfs.portmap2_const - PORTMAPv2 constants module

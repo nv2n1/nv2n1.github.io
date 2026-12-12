@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-funtablerowget/"
 description: "FunTableRowGet – get Funtools rows"
 ---
 
-<p> <code>FunTableRowGet &#8211; get Funtools rows</code></p>
+<p> <code>FunTableRowGet -- get Funtools rows</code></p>
 <h2>SYNOPSIS</h2>
 <pre><code>
 #include &lt;funtools.h&gt;

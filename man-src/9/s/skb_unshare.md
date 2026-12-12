@@ -13,8 +13,7 @@ description: "skb_unshare – make a copy of a shared buffer"
 <h2>Arguments</h2>
 <p><i>skb</i></p>
 <dl>
-<dd>
-</dd><dd>buffer to check</dd></dl>
+<dd>buffer to check</dd></dl>
 <p> <i>pri</i></p>
 <dl>
 <dd>priority for memory allocation</dd></dl>

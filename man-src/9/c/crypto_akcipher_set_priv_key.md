@@ -13,8 +13,7 @@ description: "crypto_akcipher_set_priv_key – Invoke set private key operation"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>tfm handle</dd></dl>
+<dd>tfm handle</dd></dl>
 <p> <i>key</i></p>
 <dl>
 <dd>BER encoded private key</dd></dl>

@@ -69,9 +69,9 @@ description: "ipmiseld.conf – ipmiseld configuration file"
 <dd>Specify if output should have units abbreviated by default or not.</dd>
 <dt><code>event-state-filter</code> <i>FILTERSTRING</i></dt>
 <dd>Specify event states to be filtered out and not logged.</dd>
-<dt><code>&#8211;warning-threshold</code> <i>PERCENTINT</i></dt>
+<dt><code>--warning-threshold</code> <i>PERCENTINT</i></dt>
 <dd>Specify SEL fullness warning threshold as an integer percentage.</dd>
-<dt><code>&#8211;clear-threshold</code> <i>PERCENTINT</i></dt>
+<dt><code>--clear-threshold</code> <i>PERCENTINT</i></dt>
 <dd>Specify SEL fullness clear threshold as an integer percentage.</dd>
 <dt><code>system-event-format</code> <i>FORMATSTRING</i></dt>
 <dd>Specify the format of the log output when a SEL system event is encountered.</dd>

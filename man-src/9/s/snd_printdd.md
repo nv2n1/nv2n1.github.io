@@ -14,8 +14,7 @@ description: "snd_printdd – debug printk"
 <h2>Arguments</h2>
 <p><i>format</i></p>
 <dl>
-<dd>
-</dd><dd>format string</dd></dl>
+<dd>format string</dd></dl>
 <p> <i>&#8230;</i></p>
 <dl>
 <dd>variable arguments</dd></dl>

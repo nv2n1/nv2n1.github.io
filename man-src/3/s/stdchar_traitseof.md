@@ -21,5 +21,5 @@ Formally, returns a value e such that X::eq_int_type(e, X::to_int_type(c)) is fa
 <p>Constant.</p>
 <h2>See also</h2>
 <p>not_eof checks whether a character is eof value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member function)</i><br/>
 <code>[static]</code> </p>

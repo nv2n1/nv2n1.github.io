@@ -4,6 +4,7 @@ name: "ncl_dashdb"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dashdb/"
+description: "DASHDB - Defines a dash pattern without labels."
 ---
 
 DASHDB - Defines a dash pattern without labels. 

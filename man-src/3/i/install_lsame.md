@@ -19,13 +19,13 @@ description: "lsame.f –"
 <dd>
 <pre> LSAME returns .TRUE. if CA is the same letter as CB regardless of
  case.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>CA</i> </dd>
 <p> <i>CB</i> </p>
 <pre> CA and CB specify the single characters to be compared.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

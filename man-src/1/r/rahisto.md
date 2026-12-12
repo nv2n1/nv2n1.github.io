@@ -21,9 +21,8 @@ description: "rahisto – print histogram of metrics from argus(8) data."
 <dt><code>-M outlayer</code></dt>
 <dd> Print accumulated stats for outlayer values, i.e. the values that are outside the histogram range.</dd>
 <dt><code>-H</code><i> metric bin[L]:range | size</i></dt>
-<dd>
-</dd><dt>Supported metrics are:</dt>
-<dd></dd></dl>
+<dt>Supported metrics are:</dt>
+</dl>
 <dl>
 <dl>
 <dt><code>dur</code></dt>

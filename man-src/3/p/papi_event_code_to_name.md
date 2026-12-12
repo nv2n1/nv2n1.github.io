@@ -29,7 +29,7 @@ Native event codes and names differ from platform to platform.
 @retval PAPI_ENOEVNT 
  The hardware event is not available on the underlying hardware. 
 @par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>* int EventCode, EventSet = PAPI_NULL;
 * int Event, number;
 * char EventCodeStr[PAPI_MAX_STR_LEN];

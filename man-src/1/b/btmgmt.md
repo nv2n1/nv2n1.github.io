@@ -10,16 +10,15 @@ description: "btmgmt: – A command-line interface of BlueZ for management Usage
 
 <p> btmgmt: &#8211; A command-line interface of BlueZ for management Usage:</p>
 <dl>
-<dt>
-</dt><dd> btmgmt [options]</dd></dl>
+<dd> btmgmt [options]</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;index</code></dt>
+<dt><code>--index</code></dt>
 <dd> Specify adapter index</dd>
-<dt><code>&#8211;timeout</code></dt>
+<dt><code>--timeout</code></dt>
 <dd> Timeout in seconds for non-interactive mode</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help </dd>
 </dl>

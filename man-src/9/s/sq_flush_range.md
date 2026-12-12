@@ -13,8 +13,7 @@ description: "sq_flush_range – Flush (prefetch) a specific SQ range"
 <h2>Arguments</h2>
 <p><i>start</i></p>
 <dl>
-<dd>
-</dd><dd>the store queue address to start flushing from</dd></dl>
+<dd>the store queue address to start flushing from</dd></dl>
 <p> <i>len</i></p>
 <dl>
 <dd>the length to flush</dd></dl>

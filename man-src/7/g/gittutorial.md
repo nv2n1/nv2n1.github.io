@@ -11,7 +11,7 @@ description: "gittutorial – A tutorial introduction to Git"
 <h2>Synopsis</h2>
 <pre>git *</pre>
 <h2>Description</h2>
-<p>This tutorial explains how to import a new project into Git, make changes to it, and share changes with other developers. If you are instead primarily interested in using Git to fetch a project, for example, to test the latest version, you may prefer to start with the first two chapters of m[blue]<code>The Git User&#8217;s Manual</code>m[][1]. First, note that you can get documentation for a command such as <code>git log &#8211;graph</code> with:</p>
+<p>This tutorial explains how to import a new project into Git, make changes to it, and share changes with other developers. If you are instead primarily interested in using Git to fetch a project, for example, to test the latest version, you may prefer to start with the first two chapters of m[blue]<code>The Git User&#8217;s Manual</code>m[][1]. First, note that you can get documentation for a command such as <code>git log --graph</code> with:</p>
 <dl>
 <dd>
 <pre>$ man git-log</pre>

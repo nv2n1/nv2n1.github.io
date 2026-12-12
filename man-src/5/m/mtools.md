@@ -12,12 +12,11 @@ description: "mtools.conf – mtools configuration files"
 <p>This manual page describes the configuration files for mtools. They are called <tt>&infin;/etc/mtools.confIntegral</tt> and <tt>&infin;~/.mtoolsrcIntegral</tt>. If the environmental variable <tt>MTOOLSRC</tt> is set, its contents is used as the filename for a third configuration file. These configuration files describe the following items:</p>
 <dl>
 <dt>* &nbsp;Global configuration flags and variables&nbsp;</dt>
-<dd>
-</dd><dt>* &nbsp;Per drive flags and variables&nbsp;</dt>
-<dd></dd></dl>
+<dt>* &nbsp;Per drive flags and variables&nbsp;</dt>
+</dl>
 <h3>Location of the configuration files</h3>
 <p><tt>&infin;/etc/mtools.confIntegral</tt> is the system-wide configuration file, and <tt>&infin;~/.mtoolsrcIntegral</tt> is the user&#8217;s private configuration file. On some systems, the system-wide configuration file is called <tt>&infin;/etc/default/mtools.confIntegral</tt> instead.</p>
-<h3>&nbsp;<wbr>&nbsp;General configuration file syntax</h3>
+<h3>&nbsp;&nbsp;General configuration file syntax</h3>
 <p>The configuration files is made up of sections. Each section starts with a keyword identifying the section followed by a colon. Then follow variable assignments and flags. Variable assignments take the following form: <i> </i></p>
 <pre>name=value</pre>
 <p>&nbsp; Flags are lone keywords without an equal sign and value following them. A section either ends at the end of the file or where the next section begins. Lines starting with a hash (<tt>#</tt>) are comments. Newline characters are equivalent to whitespace (except where ending a comment). The configuration file is case insensitive, except for item enclosed in quotes (such as filenames).</p>
@@ -55,13 +54,13 @@ description: "mtools.conf – mtools configuration files"
 <dt><tt>MTOOLS_DATE_STRING</tt>&nbsp;</dt>
 <dd>The format used for printing dates of files. By default, is dd-mm-yyyy.</dd></dl>
 <h3>Per drive flags and variables</h3>
-<h3>&nbsp;<wbr>&nbsp;General information</h3>
+<h3>&nbsp;&nbsp;General information</h3>
 <p>Per drive flags and values may be described in a drive section. A drive section starts with <tt>drive</tt> &quot;<i>driveletter</i>&quot; : Then follow variable-value pairs and flags. This is a sample drive description:<br/>
 &nbsp; </p>
 <pre><code> drive a:
  file=&quot;/dev/fd0&quot; use_xdf=1
 </code></pre>
-<h3>&nbsp;<wbr>&nbsp;Location information</h3>
+<h3>&nbsp;&nbsp;Location information</h3>
 <p>For each drive, you need to describe where its data is physically stored (image file, physical device, partition, offset).</p>
 <dl>
 <dt><tt>file</tt>&nbsp;</dt>
@@ -70,7 +69,7 @@ description: "mtools.conf – mtools configuration files"
 <dd>Tells mtools to treat the drive as a partitioned device, and to use the given partition. Only primary partitions are accessible using this method, and they are numbered from 1 to 4. For logical partitions, use the more general <tt>offset</tt> variable. The <tt>partition</tt> variable is intended for removable media such as Syquest disks, ZIP drives, and magneto-optical disks. Although traditional DOS sees Syquest disks and magneto-optical disks as <tt>&infin;giant floppy disksIntegral</tt> which are unpartitioned, OS/2 and Windows NT treat them like hard disks, i.e. partitioned devices. The <tt>partition</tt> flag is also useful DOSEMU hdimages. It is not recommended for hard disks for which direct access to partitions is available through mounting.</dd>
 <dt><tt>offset</tt>&nbsp;</dt>
 <dd>Describes where in the file the MS-DOS file system starts. This is useful for logical partitions in DOSEMU hdimages, and for ATARI ram disks. By default, this is zero, meaning that the file system starts right at the beginning of the device or file.</dd></dl>
-<h3>&nbsp;<wbr>&nbsp;Disk Geometry Configuration</h3>
+<h3>&nbsp;&nbsp;Disk Geometry Configuration</h3>
 <p>Geometry information describes the physical characteristics about the disk. Its has three purposes:</p>
 <dl>
 <dt>formatting&nbsp;</dt>
@@ -86,8 +85,7 @@ description: "mtools.conf – mtools configuration files"
 <p> Wrong geometry information may lead to very bizarre errors. That&#8217;s why I strongly recommend that you add the <tt>mformat_only</tt> flag to your drive description, unless you really need filtering or initial geometry. The following geometry related variables are available:</p>
 <dl>
 <dt><tt>cylinders</tt>&nbsp;</dt>
-<dd>
-</dd><dt> <tt>tracks</tt></dt>
+<dt> <tt>tracks</tt></dt>
 <dd>The number of cylinders. (<tt>cylinders</tt> is the preferred form, <tt>tracks</tt> is considered obsolete)</dd>
 <dt><tt>heads</tt>&nbsp;</dt>
 <dd>The number of heads (sides).</dd>
@@ -104,7 +102,7 @@ description: "mtools.conf – mtools configuration files"
 <dt><tt>360k</tt>&nbsp;</dt>
 <dd>double density 5 1/4 disk. Equivalent to: <tt>fat_bits=12 cylinders=40 heads=2 sectors=9</tt></dd></dl>
 <p> The shorthand format descriptions may be amended. For example, <tt>360k sectors=8</tt> describes a 320k disk and is equivalent to: <tt>fat_bits=12 cylinders=40 heads=2 sectors=8</tt></p>
-<h3>&nbsp;<wbr>&nbsp;Open Flags</h3>
+<h3>&nbsp;&nbsp;Open Flags</h3>
 <p>Moreover, the following flags are available:</p>
 <dl>
 <dt><tt>sync</tt>&nbsp;</dt>
@@ -113,7 +111,7 @@ description: "mtools.conf – mtools configuration files"
 <dd>The device or file is opened with the O_NDELAY flag. This is needed on some non-Linux architectures.</dd>
 <dt><tt>exclusive</tt>&nbsp;</dt>
 <dd>The device or file is opened with the O_EXCL flag. On Linux, this ensures exclusive access to the floppy drive. On most other architectures, and for plain files it has no effect at all.</dd></dl>
-<h3>&nbsp;<wbr>&nbsp;General Purpose Drive Variables</h3>
+<h3>&nbsp;&nbsp;General Purpose Drive Variables</h3>
 <p>The following general purpose drive variables are available. Depending to their type, these variables can be set to a string (precmd) or an integer (all others)</p>
 <dl>
 <dt><tt>fat_bits</tt>&nbsp;</dt>
@@ -125,7 +123,7 @@ description: "mtools.conf – mtools configuration files"
 <dt><tt>blocksize</tt>&nbsp;</dt>
 <dd>This parameter represents a default block size to be always used on this device. All I/O is done with multiples of this block size, independently of the sector size registered in the file system&#8217;s boot sector. This is useful for character devices whose sector size is not 512, such as for example CD-ROM drives on Solaris.</dd></dl>
 <p> Only the <tt>file</tt> variable is mandatory. The other parameters may be left out. In that case a default value or an auto-detected value is used.</p>
-<h3>&nbsp;<wbr>&nbsp;General Purpose Drive Flags</h3>
+<h3>&nbsp;&nbsp;General Purpose Drive Flags</h3>
 <p>A flag can either be set to 1 (enabled) or 0 (disabled). If the value is omitted, it is enabled. For example, <tt>scsi</tt> is equivalent to <tt>scsi=1</tt></p>
 <dl>
 <dt><tt>nolock</tt>&nbsp;</dt>
@@ -139,11 +137,9 @@ description: "mtools.conf – mtools configuration files"
 <dd>When set to 1, this instructs mtools to use its setuid and setgid privileges for opening the given drive. This option is only valid for drives described in the system-wide configuration files (such as <tt>&infin;/etc/mtools.confIntegral</tt>, not <tt>&infin;~/.mtoolsrcIntegral</tt> or <tt>&infin;$MTOOLSRCIntegral</tt>). Obviously, this option is also a no op if mtools is not installed setuid or setgid. This option is implied by &#8216;scsi=1&#8217;, but again only for drives defined in system-wide configuration files. Privileged may also be set explicitly to 0, in order to tell mtools not to use its privileges for a given drive even if <tt>scsi=1</tt> is set.</dd>
 <dd>Mtools only needs to be installed setuid if you use the <tt>privileged</tt> or <tt>scsi</tt> drive variables. If you do not use these options, mtools works perfectly well even when not installed setuid root.</dd>
 <dt><tt>vold</tt>&nbsp;</dt>
-<dd>
-</dd><dd>Instructs mtools to interpret the device name as a vold identifier rather than as a filename. The vold identifier is translated into a real filename using the <tt>media_findname()</tt> and <tt>media_oldaliases()</tt> functions of the <tt>volmgt</tt> library. This flag is only available if you configured mtools with the <tt>--enable-new-vold</tt> option before compilation.</dd>
+<dd>Instructs mtools to interpret the device name as a vold identifier rather than as a filename. The vold identifier is translated into a real filename using the <tt>media_findname()</tt> and <tt>media_oldaliases()</tt> functions of the <tt>volmgt</tt> library. This flag is only available if you configured mtools with the <tt>--enable-new-vold</tt> option before compilation.</dd>
 <dt><tt>swap</tt>&nbsp;</dt>
-<dd>
-</dd><dd>Consider the media as a word-swapped Atari disk.</dd>
+<dd>Consider the media as a word-swapped Atari disk.</dd>
 <dt><tt>use_xdf</tt>&nbsp;</dt>
 <dd>If this is set to a non-zero value, mtools also tries to access this disk as an XDF disk. XDF is a high capacity format used by OS/2. This is off by default. See section XDF, for more details.</dd>
 <dt><tt>mformat_only</tt>&nbsp;</dt>
@@ -152,7 +148,7 @@ description: "mtools.conf – mtools configuration files"
 <dd>Tells mtools to use the geometry for this drive both for mformatting and filtering.</dd>
 <dt><tt>remote</tt>&nbsp;</dt>
 <dd>Tells mtools to connect to floppyd (see section floppyd).</dd></dl>
-<h3>&nbsp;<wbr>&nbsp;Supplying multiple descriptions for a drive</h3>
+<h3>&nbsp;&nbsp;Supplying multiple descriptions for a drive</h3>
 <p>It is possible to supply multiple descriptions for a drive. In that case, the descriptions are tried in order until one is found that fits. Descriptions may fail for several reasons:</p>
 <dl>
 <dt>1.&nbsp;</dt>

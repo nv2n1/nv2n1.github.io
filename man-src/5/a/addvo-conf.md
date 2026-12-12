@@ -16,12 +16,10 @@ description: "addvo.conf – pva-addvo host-specific configuration"
 <p>Configuration file set host-specific parameters for <code><a href="/docs/linux/man/1-pva-addvo/">pva-addvo</a></code>(1) script operation. Out of box installation from pacakge set most of variables accordinly to default settings that will works without modifications.</p>
 <dl>
 <dt>The configuration file has the following format:</dt>
-<dd>
-</dd><dt>Lines starting with # are comments. Otherwise a line is of the format</dt>
+<dt>Lines starting with # are comments. Otherwise a line is of the format</dt>
 <dd><code>keyword=argument</code></dd>
 <dt>Several configuration variables might be reviewed:</dt>
-<dd>
-</dd><dt><code>LIBDIR</code></dt>
+<dt><code>LIBDIR</code></dt>
 <dd>specify where to find voms-server shared libraries </dd>
 <p> <i>Example:</i> LIBDIR=&quot;/usr/lib64&quot;</p>
 <dt><code>CONFDIR</code></dt>

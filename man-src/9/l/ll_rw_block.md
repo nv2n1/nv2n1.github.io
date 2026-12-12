@@ -13,8 +13,7 @@ description: "ll_rw_block – level access to block devices (DEPRECATED)"
 <h2>Arguments</h2>
 <p><i>op</i></p>
 <dl>
-<dd>
-</dd><dd>whether to <code>READ</code> or <code>WRITE</code></dd></dl>
+<dd>whether to <code>READ</code> or <code>WRITE</code></dd></dl>
 <p> <i>op_flags</i></p>
 <dl>
 <dd>rq_flag_bits</dd></dl>

@@ -68,9 +68,9 @@ using dm-cache (with cachepool):
  main vg -wi------- linear /dev/slow</pre>
 <h2>Options</h2>
 <h3>option args</h3>
-<p><code>&#8211;cachevol</code> <i>LV</i> </p>
+<p><code>--cachevol</code> <i>LV</i> </p>
 <p> Pass this option a standard LV. With a cachevol, cache data and metadata are contained within the single LV. This is used with dm-writecache or dm-cache. </p>
-<p> <code>&#8211;cachepool</code> <i>CachePoolLV</i>|<i>LV</i> </p>
+<p> <code>--cachepool</code> <i>CachePoolLV</i>|<i>LV</i> </p>
 <p> Pass this option a cache pool object. With a cache pool, lvm places cache data and cache metadata on different LVs. The two LVs together are called a cache pool. This permits specific placement of data and metadata. A cache pool is represented as a special type of LV that cannot be used directly. (If a standard LV is passed to this option, lvm will first convert it to a cache pool by combining it with another LV to use for metadata.) This can be used with dm-cache.</p>
 <h3>dm-cache block size</h3>
 <p>A cache pool will have a logical block size of 4096 bytes if it is created on a device with a logical block size of 4096 bytes. </p>
@@ -141,7 +141,7 @@ $ lvconvert --type cache --cachepool fast --poolmetadata fastmeta vg/main</pre>
 <p> <code><a href="/docs/linux/man/5-lvm-conf/">lvm.conf</a></code>(5) <code>cache_pool_chunk_size</code><br/>
  controls the default chunk size. </p>
 <p> The default value is shown by:<br/>
- <code>lvmconfig &#8211;type default allocation/cache_pool_chunk_size</code></p>
+ <code>lvmconfig --type default allocation/cache_pool_chunk_size</code></p>
 <h3>dm-cache cache policy</h3>
 <p>The dm-cache subsystem has additional per-LV parameters: the cache policy to use, and possibly tunable parameters for the cache policy. Three policies are currently available: &quot;smq&quot; is the default policy, &quot;mq&quot; is an older implementation, and &quot;cleaner&quot; is used to force the cache to write back (flush) all cached writes to the origin LV. </p>
 <p> The older &quot;mq&quot; policy has a number of tunable parameters. The defaults are chosen to be suitable for the majority of systems, but in special circumstances, changing the settings can improve performance. </p>

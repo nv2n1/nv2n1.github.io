@@ -4,6 +4,7 @@ name: "stdchronochoose"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronochoose/"
+description: "std::chrono::choose - std::chrono::choose"
 ---
 
 std::chrono::choose - std::chrono::choose

@@ -4,6 +4,7 @@ name: "ncl_gagetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gagetc/"
+description: "GAGETC - Retrieves the value of a specified internal parameter of type CHARACTER."
 ---
 
 GAGETC - Retrieves the value of a specified internal parameter of type CHARACTER. 

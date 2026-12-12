@@ -13,7 +13,7 @@ description: "globus_net_manager_tutorial – Net Manager Implementation Tutoria
 #include "globus_common.h"
 #include "globus_net_manager.h"
 </code></pre>
-<p>&nbsp;<wbr>To implement a network manager, define a struct&nbsp;<wbr><code>globus_net_manager_s</code>&nbsp;<wbr>containing pointers to the functions in your code that you want invoked during network events, and pass that to&nbsp;<wbr><code>globus_net_manager_register()</code>. Applications which use the&nbsp;<wbr><code>Context</code>&nbsp;<wbr>functions or the&nbsp;<wbr><code>Globus XIO Net Manager Driver</code>&nbsp;<wbr>will invoke your functions as network operations occur. For this example&nbsp;<wbr>(and I would imagine most real implementations), the globus_net_manager_t is statically initialized, like this: </p>
+<p>&nbsp;To implement a network manager, define a struct&nbsp;<code>globus_net_manager_s</code>&nbsp;containing pointers to the functions in your code that you want invoked during network events, and pass that to&nbsp;<code>globus_net_manager_register()</code>. Applications which use the&nbsp;<code>Context</code>&nbsp;functions or the&nbsp;<code>Globus XIO Net Manager Driver</code>&nbsp;will invoke your functions as network operations occur. For this example&nbsp;(and I would imagine most real implementations), the globus_net_manager_t is statically initialized, like this: </p>
 <p>static globus_net_manager_t globus_l_net_manager_logging = {<br/>
     &#8220;logging&#8221;,<br/>
     globus_l_net_manager_logging_pre_listen,<br/>
@@ -25,7 +25,7 @@ description: "globus_net_manager_tutorial – Net Manager Implementation Tutoria
     globus_l_net_manager_logging_post_connect,<br/>
     globus_l_net_manager_logging_pre_close,<br/>
     globus_l_net_manager_logging_post_close};</p>
-<p>&nbsp;<wbr>For the examples provided in this library, the&nbsp;<wbr><code>globus_net_manager_s</code>&nbsp;<wbr>is registered during module activation in a globus_extension module. This method makes it easy to use network managers in a shared library environment. This is also a good place to initialize any state that you need to retain between calls to the network manager. </p>
+<p>&nbsp;For the examples provided in this library, the&nbsp;<code>globus_net_manager_s</code>&nbsp;is registered during module activation in a globus_extension module. This method makes it easy to use network managers in a shared library environment. This is also a good place to initialize any state that you need to retain between calls to the network manager. </p>
 <p> To implement this, do the following: </p>
 <p>static int<br/>
 globus_l_net_manager_logging_activate(void)<br/>

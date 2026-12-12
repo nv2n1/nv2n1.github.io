@@ -4,6 +4,7 @@ name: "stdexperimentalrangesindirect_result_of"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesindirect_result_of/"
+description: "std::experimental::ranges::indirect_result_of - std::experimental::ranges::indirect_result_of"
 ---
 
 std::experimental::ranges::indirect_result_of - std::experimental::ranges::indirect_result_of

@@ -37,25 +37,22 @@ virt - format[--options] - a disk.img[-a disk.img...]
 <p> The format of the disk is normally auto-detected, but you can also force it by using the <i>&#8211;format</i> option (q.v.). In situations where you do not trust the existing content of the disk, then it is advisable to use this option to avoid possible exploits.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display brief help.</dd>
 <dt><code>-a</code> file</dt>
-<dd>
-</dd><dt><code>&#8211;add</code> file</dt>
+<dt><code>--add</code> file</dt>
 <dd> Add <i>file</i>, a disk image, host partition, LV, external USB disk, etc. </dd>
 <p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format=..</i> option. </p>
 <p> <code>Any existing data on the disk is erased.</code></p>
 <dt><code>-a </code><code>URI</code></dt>
-<dd>
-</dd><dt><code>&#8211;add </code><code>URI</code></dt>
+<dt><code>--add </code><code>URI</code></dt>
 <dd> Add a remote disk. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
-<dt><code>&#8211;filesystem=ext3|ntfs|vfat|&#8230;</code></dt>
+<dt><code>--filesystem=ext3|ntfs|vfat|&#8230;</code></dt>
 <dd> Create an empty filesystem of the specified type. Many filesystem types are supported by libguestfs.</dd>
-<dt><code>&#8211;filesystem=none</code></dt>
+<dt><code>--filesystem=none</code></dt>
 <dd> Create no filesystem. This is the default.</dd>
-<dt><code>&#8211;format=raw|qcow2|..</code></dt>
-<dd>
-</dd><dt><code>&#8211;format</code></dt>
+<dt><code>--format=raw|qcow2|..</code></dt>
+<dt><code>--format</code></dt>
 <dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>&#8211;format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
 <p> For example: </p>
 <pre>
@@ -67,32 +64,30 @@ virt - format[--options] - a disk.img[-a disk.img...]
 </pre>
 <p> forces raw format (no auto-detection) for <i>disk.img</i> and reverts to auto-detection for <i>another.img</i>. </p>
 <p> If you have untrusted raw-format guest disk images, you should use this option to specify the disk format. This avoids a possible security problem with malicious guests (CVE-2010-3851).</p>
-<dt><code>&#8211;label=LABEL</code></dt>
+<dt><code>--label=LABEL</code></dt>
 <dd> Set the filesystem label.</dd>
-<dt><code>&#8211;lvm=/dev/</code>VG<code>/</code>LV</dt>
+<dt><code>--lvm=/dev/</code>VG<code>/</code>LV</dt>
 <dd> Create a Linux LVM2 logical volume called <i>/dev/</i><i>VG</i><i>/</i><i>LV</i><i></i>. You can change the name of the volume group and logical volume.</dd>
-<dt><code>&#8211;lvm</code></dt>
+<dt><code>--lvm</code></dt>
 <dd> Create a Linux LVM2 logical volume with the default name (<i>/dev/VG/LV</i>).</dd>
-<dt><code>&#8211;lvm=none</code></dt>
+<dt><code>--lvm=none</code></dt>
 <dd> Create no logical volume. This is the default.</dd>
-<dt><code>&#8211;partition</code></dt>
+<dt><code>--partition</code></dt>
 <dd> Create either an MBR or GPT partition covering the whole disk. MBR is chosen if the disk size is &lt; 2 TB, GPT if ≥ 2 TB. </dd>
 <p> This is the default.</p>
-<dt><code>&#8211;partition=gpt</code></dt>
+<dt><code>--partition=gpt</code></dt>
 <dd> Create a GPT partition.</dd>
-<dt><code>&#8211;partition=mbr</code></dt>
+<dt><code>--partition=mbr</code></dt>
 <dd> Create an MBR partition.</dd>
-<dt><code>&#8211;partition=none</code></dt>
+<dt><code>--partition=none</code></dt>
 <dd> Create no partition table. Note that Windows may not be able to see these disks.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Enable verbose messages for debugging.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version number and exit.</dd>
-<dt><code>&#8211;wipe</code></dt>
+<dt><code>--wipe</code></dt>
 <dd> Normally virt-format does not wipe data from the disk (because that takes a long time). Thus if there is data on the disk, it is only hidden and partially overwritten by virt-format, and it might be recovered by disk editing tools. </dd>
 <p> If you use this option, virt-format writes zeroes over the whole disk so that previous data is not recoverable.</p>
 <dt><code>-x</code></dt>

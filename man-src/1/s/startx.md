@@ -15,16 +15,14 @@ description: "startx – initialize an X session"
 <p> The <code>startx</code> script is a front end to <code><a href="/docs/linux/man/1-xinit/">xinit</a></code>(1) that provides a somewhat nicer user interface for running a single session of the X Window System. It is often run with no arguments. </p>
 <p> Arguments immediately following the <i>startx</i> command are used to start a client in the same manner as <code><a href="/docs/linux/man/1-xinit/">xinit</a></code>(1). The special argument &#8216;&#8211;&#8216; marks the end of client arguments and the beginning of server options. It may be convenient to specify server options with startx to change them on a per-session basis. Some examples of specifying server arguments follow; consult the manual page for your X server to determine which arguments are legal.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> startx &#8212; -depth 16 </p>
 <p> startx &#8212; -dpi 100 </p>
 <p> startx &#8212; -layout Multihead</dd></dl>
 <p> Note that in the Debian system, what many people traditionally put in the <i>.xinitrc</i> file should go in <i>.xsession</i> instead; this permits the same X environment to be presented whether <i>startx</i>, <i>xdm</i>, or <i>xinit</i> is used to start the X session. All discussion of the <i>.xinitrc</i> file in the <i><a href="/docs/linux/man/1-xinit/">xinit</a></i>(1) manual page applies equally well to <i>.xsession.</i> Keep in mind that <i>.xinitrc</i> is used only by <i><a href="/docs/linux/man/1-xinit/">xinit</a></i>(1) and completely ignored by <i><a href="/docs/linux/man/1-xdm/">xdm</a></i>(1). </p>
 <p> To determine the client to run, <code>startx</code> looks for the following files, in order:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <i>$(HOME)/.startxrc</i> </p>
 <p> <i>/usr/lib/x86_64-linux-gnu/sys.startxrc</i> </p>
 <p> <i>$(HOME)/.xinitrc</i> </p>

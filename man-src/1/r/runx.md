@@ -15,8 +15,7 @@ description: "runx – try to overcome problems of Xfree96 restoring textmode us
 <p> If XFree86 corrupts your textmode font, try putting <code><a href="/docs/linux/man/1-restorefont/">restorefont</a></code>(1) in your path and use the shell script <code>runx</code> to run X. <code>runx</code> saves the VGA font data in <i>/tmp/fontdata</i>, and restores it when you exit X. </p>
 <p> The <code>runx</code> script actually is: </p>
 <dl>
-<dt>
-</dt><dd> <code>#!/bin/sh</code><br/>
+<dd> <code>#!/bin/sh</code><br/>
  <code>echo Saving font in /tmp/fontdata</code><br/>
  <code>restorefont -w /tmp/fontdata</code><br/>
  <code>startx</code><br/>
@@ -26,8 +25,7 @@ description: "runx – try to overcome problems of Xfree96 restoring textmode us
 <p> A more rigorous alternative is to run the <code><a href="/docs/linux/man/1-savetextmode/">savetextmode</a></code>(1) script before running X, and <code><a href="/docs/linux/man/1-textmode/">textmode</a></code>(1) after. This will restore the textmode registers and the VGA palette in addition to the VGA font. </p>
 <p> Assuming that <code><a href="/docs/linux/man/1-savetextmode/">savetextmode</a></code>(1) and <code><a href="/docs/linux/man/1-textmode/">textmode</a></code>(1) are in your <code>PATH</code> the <code>runx</code> script would then look like: </p>
 <dl>
-<dt>
-</dt><dd> <code>#!/bin/sh</code><br/>
+<dd> <code>#!/bin/sh</code><br/>
  <code>echo Saving SVGA state</code><br/>
  <code>savetextmode</code><br/>
  <code>startx</code><br/>

@@ -4,6 +4,7 @@ name: "dev_add_pack"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_add_pack/"
+description: "dev_add_pack - add packet handler"
 ---
 
 dev_add_pack - add packet handler
@@ -15,7 +16,7 @@ dev_add_pack - add packet handler
 <h2>Arguments</h2>
 
 <i>pt</i>
-<dl><dd></dd><dd>packet type declaration</dd></dl>
+<dl><dd>packet type declaration</dd></dl>
 
 <h2>Description</h2>
 

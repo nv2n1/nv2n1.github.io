@@ -84,8 +84,7 @@ TABLE { [ ONLY ] <i>table_name</i> [ * ] | <i>with_query_name</i> }</pre>
 <dt><i>join_type</i></dt>
 <dd>One of</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>[ INNER ] JOIN</dd>
 <dt>*</dt>

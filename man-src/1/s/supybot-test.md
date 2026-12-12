@@ -15,19 +15,19 @@ description: "supybot-test – Runs the test suite for a Supybot plugin"
 <p> <code>supybot-test</code> Runs the test suite for a Supybot plugin</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version of program.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>-c</code>, <code>&#8211;clean</code></dt>
+<dt><code>-c</code>, <code>--clean</code></dt>
 <dd> Cleans the various data/conf/logs directories before running tests.</dd>
 <dt><code>-t</code> TIMEOUT, &#8211;timeout=TIMEOUT</dt>
 <dd> Specifies the timeout for tests to return responses.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Sets the verbose flag, logging extra information about each test that runs.</dd>
-<dt><code>&#8211;no-network</code></dt>
+<dt><code>--no-network</code></dt>
 <dd> Prevents the network-based tests from being run.</dd>
-<dt><code>&#8211;trace</code></dt>
+<dt><code>--trace</code></dt>
 <dd> Traces all calls made. Unless you&#8217;re really in a pinch, you probably shouldn&#8217;t do this; it results in copious amounts of output.</dd>
 <dt>, &#8211;plugins-dir=PLUGINSDIR</dt>
 <dd> Looks in the given directory for plugins and loads the tests for all of them.</dd></dl>

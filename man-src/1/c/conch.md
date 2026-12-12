@@ -48,8 +48,7 @@ description: "conch – Conch SSH client"
 <dt><code>-K </code><i>connection_spec</i></dt>
 <dd> Selects methods for connection to the server, as a comma-separated list of methods in order of preference. See <code>Connection sharing</code> for more information.</dd>
 <dt><code>-L </code> <i>port : host : hostport</i></dt>
-<dd>
-</dd><dd>Specifies that the given port on the client host is to be forwarded to the given host and port on the remote side. This allocates a socket to listen to <i>port </i> on the local side, and when connections are made to that socket, they are forwarded over the secure channel and a connection is made to <i>host</i> port <i>hostport</i> from the remote machine. Only root can forward privieged ports.</dd>
+<dd>Specifies that the given port on the client host is to be forwarded to the given host and port on the remote side. This allocates a socket to listen to <i>port </i> on the local side, and when connections are made to that socket, they are forwarded over the secure channel and a connection is made to <i>host</i> port <i>hostport</i> from the remote machine. Only root can forward privieged ports.</dd>
 <dt><code>-l </code><i>user</i></dt>
 <dd> Log in using this username.</dd>
 <dt><code>-m </code><i>mac_spec</i></dt>
@@ -63,8 +62,7 @@ description: "conch – Conch SSH client"
 <dt><code>-p </code><i>port</i></dt>
 <dd> The port to connect to on the server.</dd>
 <dt><code>-R </code> <i>port : host : hostport</i></dt>
-<dd>
-</dd><dd>Specifies that the given port on the remote host is to be forwarded to the given host and port on the local side. This allocates a socket to listen to <i>port </i> on the remote side, and when connections are made to that socket, they are forwarded over the secure channel and a connection is made to <i>host</i> port <i>hostport</i> from the client host. Only root can forward privieged ports.</dd>
+<dd>Specifies that the given port on the remote host is to be forwarded to the given host and port on the local side. This allocates a socket to listen to <i>port </i> on the remote side, and when connections are made to that socket, they are forwarded over the secure channel and a connection is made to <i>host</i> port <i>hostport</i> from the client host. Only root can forward privieged ports.</dd>
 <dt><code>-s</code></dt>
 <dd> Reconnect to the server if the connection is lost.</dd>
 <dt><code>-s</code></dt>

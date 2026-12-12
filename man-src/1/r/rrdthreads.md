@@ -5,6 +5,7 @@ name: "rrdthreads"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rrdthreads/"
+description: "rrdthreads - Provisions for linking the RRD library to use in multi-threaded programs"
 ---
 
 rrdthreads - Provisions for linking the RRD library to use in multi-threaded programs 
@@ -83,4 +84,4 @@ rrdthreads - Provisions for linking the RRD library to use in multi-threaded pro
 
 
 <dt><a HREF="#lbAG">AUTHOR</a>
-</dt><dd></dd></dl>
+</dt></dl>

@@ -20,7 +20,7 @@ ewline) characters. The backslash and the newline are replaced with a space (&qu
 <p> Currently <code>default</code> is the only allowed setting.</p>
 <h3><code>load_formula</code></h3>
 <p>A simple algebraic expression used to derive a single weighted load value from all or part of the load parameters reported by for each host and from all or part of the consumable resources (see being maintained for each host. The load formula expression syntax is that of a summation weighted load values, that is: </p>
-<pre><dl><dt></dt><dd>{w1|load_val1[*w1]}[{+|-}{w2|load_val2[*w2]}[{+|-}...]]
+<pre><dl><dd>{w1|load_val1[*w1]}[{+|-}{w2|load_val2[*w2]}[{+|-}...]]
 </dd></dl></pre>
 <p><code>Note</code>, no blanks are allowed in the load formula.<br/>
  The load values and consumable resources (load_val1, &#8230;) are specified by the name defined in the complex (see<br/>
@@ -48,7 +48,7 @@ ewline) characters. The backslash and the newline are replaced with a space (&qu
  If the value is set to 0, the usage is not decayed.</p>
 <h3><code>usage_weight_list</code></h3>
 <p>Grid Engine accounts for the consumption of the resources CPU-time, memory and IO to determine the usage which is imposed on a system by a job. A single usage value is computed from these three input parameters by multiplying the individual values by weights and adding them up. The weights are defined in the <code>usage_weight_list</code>. The format of the list is </p>
-<pre><dl><dt></dt><dd>cpu=wcpu,mem=wmem,io=wio
+<pre><dl><dd>cpu=wcpu,mem=wmem,io=wio
 </dd></dl></pre>
 <p>where wcpu, wmem and wio are the configurable weights. The weights are real number. The sum of all tree weights should be 1.</p>
 <h3><code>compensation_factor</code></h3>
@@ -113,7 +113,7 @@ ewline) characters. The backslash and the newline are replaced with a space (&qu
 <h3><code>halflife_decay_list</code></h3>
 <p>The halflife_decay_list allows to configure different decay rates for the &quot;finished_jobs usage types, which is used in the pending job ticket calculation to account for jobs which have just ended. This allows the user the pending jobs algorithm to count finished jobs against a user or project for a configurable decayed time period. This feature is turned off by default, and the halftime is used instead.<br/>
  The halflife_decay_list also allows one to configure different decay rates for each usage type being tracked (cpu, io, and mem). The list is specified in the following format: </p>
-<pre><dl><dt></dt><dd><br>
+<pre><dl><dd><br/>
 &lt;USAGE_TYPE&gt;=&lt;TIME&gt;[:&lt;USAGE_TYPE&gt;=&lt;TIME&gt;[:&lt;USAGE_TYPE&gt;=&lt;TIME&gt;]]
 </dd></dl></pre>
 <p>&lt;Usage_TYPE&gt; can be one of the following: cpu, io, or mem.<br/>

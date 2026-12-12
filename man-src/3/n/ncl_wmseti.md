@@ -4,6 +4,7 @@ name: "ncl_wmseti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_wmseti/"
+description: "WMSETI - Sets the value of an internal parameter of type INTEGER."
 ---
 
 WMSETI - Sets the value of an internal parameter of type INTEGER.

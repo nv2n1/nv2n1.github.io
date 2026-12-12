@@ -47,11 +47,11 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;The number 0.01 in fixed: 0.010000<br/>
-&nbsp;<wbr>&nbsp;The number 0.01 in scientific: 1.000000e-02<br/>
-&nbsp;<wbr>&nbsp;The number 0.01 in hexfloat: 0x1.47ae147ae147bp-7<br/>
-&nbsp;<wbr>&nbsp;The number 0.01 in default: 0.01<br/>
-&nbsp;<wbr>&nbsp;Parsing 0x1P-1022 as hex gives 2.22507e-308</p>
+<p>&nbsp;&nbsp;The number 0.01 in fixed: 0.010000<br/>
+&nbsp;&nbsp;The number 0.01 in scientific: 1.000000e-02<br/>
+&nbsp;&nbsp;The number 0.01 in hexfloat: 0x1.47ae147ae147bp-7<br/>
+&nbsp;&nbsp;The number 0.01 in default: 0.01<br/>
+&nbsp;&nbsp;Parsing 0x1P-1022 as hex gives 2.22507e-308</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;changes floating-point precision<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;changes floating-point precision<br/>
 setprecision <i>(function)</i> </p>

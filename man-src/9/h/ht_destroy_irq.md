@@ -4,6 +4,7 @@ name: "ht_destroy_irq"
 section: "9"
 letter: "h"
 url: "/docs/linux/man/9-ht_destroy_irq/"
+description: "ht_destroy_irq - destroy an irq created with ht_create_irq"
 ---
 
 ht_destroy_irq - destroy an irq created with ht_create_irq
@@ -15,7 +16,7 @@ ht_destroy_irq - destroy an irq created with ht_create_irq
 <h2>Arguments</h2>
 
 <i>irq</i>
-<dl><dd></dd><dd>irq to be destroyed</dd></dl>
+<dl><dd>irq to be destroyed</dd></dl>
 
 <h2>Description</h2>
 

@@ -10,109 +10,108 @@ description: "grep-dctrl, grep-status, grep-available, grep-aptavail, grep-debta
 
 <p> grep-dctrl, grep-status, grep-available, grep-aptavail, grep-debtags &#8211; grep Debian control files </p>
 <h2>SYNOPSIS</h2>
-<p> <i>command</i> <code>&#8211;copying</code>|<code>-C</code> | <code>&#8211;help</code>|<code>-h</code> | <code>&#8211;version</code>|<code>-V</code> </p>
+<p> <i>command</i> <code>--copying</code>|<code>-C</code> | <code>--help</code>|<code>-h</code> | <code>--version</code>|<code>-V</code> </p>
 <p> <i>command</i> [<i>options</i>] <i>filter</i> [ <i>file</i>&#8230; ] </p>
 <p> where <i>command</i> is one of <code>grep-dctrl</code>, <code>grep-status</code>, <code>grep-available</code>, <code>grep-aptavail </code> and <code>grep-debtags</code>.</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>grep-dctrl</code> program can answer such questions as <i>What is the Debian package foo?</i>, <i>Which version of the Debian package bar is now current?</i>, <i>Which Debian packages does John Doe maintain?</i>, <i>Which Debian packages are somehow related to the Scheme</i> <i>programming language?</i>, and with some help, <i>Who maintain the essential packages of a Debian system?</i>, given a useful input file. </p>
 <p> The programs <code>grep-available</code>, <code>grep-status</code>, <code>grep-aptavail</code> and <code>grep-debtags</code> are aliases of (actually, symbolic links to) <code>grep-dctrl</code>. These aliases use as their default input the <code><a href="/docs/linux/man/1-dpkg/">dpkg</a></code>(1) <i>available</i> and <i>status</i> files, the <code>apt-cache dumpavail</code> output and the <code>debtags dumpavail</code> output, respectively. </p>
 <p> <code>grep-dctrl</code> is a specialised <code>grep</code> program that is meant for processing any file which has the general format of a Debian package <i>control</i> file, as described in the Debian Policy. These include the <code>dpkg</code> <i>available</i> file, the <code>dpkg</code> <i>status</i> file, and the <i>Packages</i> files on a distribution medium (such as a Debian CD-ROM or an FTP site carrying Debian). </p>
-<p> You must give a <i>filter</i> expression on the command line. The <i>filter</i> defines which kind of paragraphs (aka package records) are output. A simple <i>filter</i> is a search pattern along with any options that modify it. Possible modifiers are <code>&#8211;eregex</code>, <code>&#8211;field</code>, <code>&#8211;ignore-case</code>, <code>&#8211;regex</code> and <code>&#8211;exact-match</code>, along with their single-letter equivalents. By default, the search is a case-sensitive fixed substring match on each paragraph (in other words, package record) in the input. With suitable modifiers, this can be changed: the search can be case-insensitive and the pattern can be seen as an extended POSIX regular expression. </p>
-<p> <i>Filter</i>s can be combined to form more complex <i>filter</i>s using the connectives <code>&#8211;and</code>, <code>&#8211;or</code> and <code>&#8211;not</code>. Parentheses (which usually need to be escaped for the shell) can be used for grouping. </p>
+<p> You must give a <i>filter</i> expression on the command line. The <i>filter</i> defines which kind of paragraphs (aka package records) are output. A simple <i>filter</i> is a search pattern along with any options that modify it. Possible modifiers are <code>--eregex</code>, <code>--field</code>, <code>--ignore-case</code>, <code>--regex</code> and <code>--exact-match</code>, along with their single-letter equivalents. By default, the search is a case-sensitive fixed substring match on each paragraph (in other words, package record) in the input. With suitable modifiers, this can be changed: the search can be case-insensitive and the pattern can be seen as an extended POSIX regular expression. </p>
+<p> <i>Filter</i>s can be combined to form more complex <i>filter</i>s using the connectives <code>--and</code>, <code>--or</code> and <code>--not</code>. Parentheses (which usually need to be escaped for the shell) can be used for grouping. </p>
 <p> By default, the full matching paragraphs are printed on the standard output; specific fields can be selected for output with the <code>-s</code> option. </p>
-<p> After the <i>filter</i> expression comes zero or more <i>file</i> names. The <i>file</i> name <code>&#8211;</code> is taken to mean the standard input stream. The <i>file</i>s are searched in order but separately; they are <code>not</code> concatenated together. In other words, the end of a <i>file</i> always implies the end of the current paragraph. </p>
+<p> After the <i>filter</i> expression comes zero or more <i>file</i> names. The <i>file</i> name <code>--</code> is taken to mean the standard input stream. The <i>file</i>s are searched in order but separately; they are <code>not</code> concatenated together. In other words, the end of a <i>file</i> always implies the end of the current paragraph. </p>
 <p> If no <i>file</i> names are specified, the program name is used to identify a default input file. The program names are matched with the base form of the name of the current program (the 0&#8217;th command line argument, if you will).</p>
 <h2>OPTIONS</h2>
 <h3>Specifying the search pattern</h3>
 <dl>
-<dt><code>&#8211;pattern=</code><i>pattern</dt>
-<dd> Specify a pattern</i> to be searched. This switch is not generally needed, as the <i>pattern</i> can be given by itself. However, <i>pattern</i>s that start with a dash (<code>&#8211;</code>) must be given using this switch, so that they wouldn&#8217;t be mistaken for switches.</dd></dl>
+<dt><code>--pattern=</code><i>pattern</dt>
+<dd> Specify a pattern</i> to be searched. This switch is not generally needed, as the <i>pattern</i> can be given by itself. However, <i>pattern</i>s that start with a dash (<code>--</code>) must be given using this switch, so that they wouldn&#8217;t be mistaken for switches.</dd></dl>
 <h3>Modifiers of simple filters</h3>
 <dl>
-<dt><code>-F </code><i>field</i>,<i>field</i>, &#8230; | <code>&#8211;field=</code><i>field</i>,<i>field</i>, &#8230;</dt>
+<dt><code>-F </code><i>field</i>,<i>field</i>, &#8230; | <code>--field=</code><i>field</i>,<i>field</i>, &#8230;</dt>
 <dd> Restrict pattern matching to the <i>field</i>s given. Multiple <i>field</i> names in one <code>-F</code> option and multiple <code>-F</code> options in one simple <i>filter </i> are allowed. The search named by the filter will be performed among all the <i>field</i>s named, and as soon as any one of them matches, the whole simple <i>filter</i> is considered matching.</dd>
-<dt>
-</dt><dd> A <i>field</i> specification can contain a colon (<code>:</code>). In such a case, the part up to the colon is taken as the name of the field to be searched in, and the part after the colon is taken as the name of the field whose content is to be used if the field to search in is empty.</dd>
+<dd> A <i>field</i> specification can contain a colon (<code>:</code>). In such a case, the part up to the colon is taken as the name of the field to be searched in, and the part after the colon is taken as the name of the field whose content is to be used if the field to search in is empty.</dd>
 <dt><code>-P</dt>
 <dd> Shorthand for -FPackage</code>.</dd>
 <dt><code>-S</dt>
 <dd> Shorthand for -FSource:Package</code>.</dd>
-<dt><code>-e</code>, <code>&#8211;eregex</dt>
+<dt><code>-e</code>, <code>--eregex</dt>
 <dd> Regard the pattern of the current simple filter as an extended POSIX regular expression</dd>
-<dt>-r</code>, <code>&#8211;regex</dt>
+<dt>-r</code>, <code>--regex</dt>
 <dd> Regard the pattern of the current simple filter as a standard POSIX regular expression.</dd>
-<dt>-i</code>, <code>&#8211;ignore-case</dt>
+<dt>-i</code>, <code>--ignore-case</dt>
 <dd> Ignore case when looking for a match in the current simple filter.</dd>
-<dt>-X</code>, <code>&#8211;exact-match</dt>
+<dt>-X</code>, <code>--exact-match</dt>
 <dd> Do an exact match (as opposed to a substring match) in the current simple filter.</dd>
-<dt>-w</code>, <code>&#8211;whole-pkg</dt>
+<dt>-w</code>, <code>--whole-pkg</dt>
 <dd> Do an extended regular expression match on whole package names, assuming the syntax of inter-package relationship fields such as Depends</code>,<code>Recommends</code>, &#8230; When this flag is given you should not worry about sub-package names such as &quot;libpcre3&quot; also matching &quot;libpcre3-dev&quot;. This flag implies (and is incompatible with) <code>-e</code>.</dd>
-<dt><code>&#8211;eq</dt>
+<dt><code>--eq</dt>
 <dd> Do an equality comparison under the Debian version number system. If the pattern or the field to be searched in is not a valid Debian version number, the paragraph is regarded as not matching. As a special case, this is capable of comparing simple nonnegative integers for equality.</dd>
-<dt>&#8211;lt</dt>
+<dt>--lt</dt>
 <dd> Do an strictly-less-than comparison under the Debian version number system. If the pattern or the field to be searched in is not a valid Debian version number, the paragraph is regarded as not matching. As a special case, this is capable of comparing simple nonnegative integers.</dd>
-<dt>&#8211;le</dt>
+<dt>--le</dt>
 <dd> Do an less-than-or-equal comparison under the Debian version number system. If the pattern or the field to be searched in is not a valid Debian version number, the paragraph is regarded as not matching. As a special case, this is capable of comparing simple nonnegative integers.</dd>
-<dt>&#8211;gt</dt>
+<dt>--gt</dt>
 <dd> Do an strictly-greater-than comparison under the Debian version number system. If the pattern or the field to be searched in is not a valid Debian version number, the paragraph is regarded as not matching. As a special case, this is capable of comparing simple nonnegative integers.</dd>
-<dt>&#8211;ge</dt>
+<dt>--ge</dt>
 <dd> Do an greater-than-or-equal comparison under the Debian version number system. If the pattern or the field to be searched in is not a valid Debian version number, the paragraph is regarded as not matching. As a special case, this is capable of comparing simple nonnegative integers.</dd></dl>
 <p> </code></p>
 <h3>Combining filters</h3>
 <dl>
-<dt><code>-!</code>, <code>&#8211;not</code>, <code>!</dt>
+<dt><code>-!</code>, <code>--not</code>, <code>!</dt>
 <dd> Match if the following filter does not</code> match.</dd>
-<dt><code>-o</code>, <code>&#8211;or</dt>
+<dt><code>-o</code>, <code>--or</dt>
 <dd> Match if either one or both of the preceding and following filters matches.</dd>
-<dt>-a</code>, <code>&#8211;and</dt>
+<dt>-a</code>, <code>--and</dt>
 <dd> Match if both the preceding and the following filter match.</dd>
 <dt>(</code> &#8230; <code>)</dt>
 <dd> Parentheses can be used for grouping. Note that they need to be escaped for most shells. Filter modifiers can be given before the opening parentheses; they will be treated as if they had been repeated for each simple filter inside the parentheses.</dd></dl>
 <p> </code></p>
 <h3>Output format modifiers</h3>
 <dl>
-<dt><code>-l</code>, <code>&#8211;files-with-matches</dt>
+<dt><code>-l</code>, <code>--files-with-matches</dt>
 <dd> Output only the file names, each on its own line, of those files that contain at least one matching paragraph. This is incompatible with the -v</code> and <code>-L</code> options, and all other output format modifiers will be ignored.</dd>
-<dt><code>-L</code>, <code>&#8211;files-without-matches</dt>
+<dt><code>-L</code>, <code>--files-without-matches</dt>
 <dd> Output only the file names, each on its own line, of those files that do not contain any matching paragraphs. This is incompatible with the -v</code> and <code>-l</code> options, and all other output format modifiers will be ignored.</dd>
-<dt><code>-s </code><i>field</i>,<i>field</i>, &#8230; | <code>&#8211;show-field=</code><i>field</i>,<i>field</i>, &#8230;</dt>
-<dd> Show only the body of these <i>field</i>s from the matching paragraphs. The <i>field</i> names must not include any colons or commas. Commas are used to delimit <i>field</i> names in the argument to this option. The <i>field</i>s are shown in the order given here. See also the option <code>-I</code>. Note that in the absence of the <code>&#8211;ensure&#8211;dctrl</code> option, if only one field is selected, no paragraph separator is output.</dd>
-<dt><code>-I</code>, <code>&#8211;invert-show</dt>
+<dt><code>-s </code><i>field</i>,<i>field</i>, &#8230; | <code>--show-field=</code><i>field</i>,<i>field</i>, &#8230;</dt>
+<dd> Show only the body of these <i>field</i>s from the matching paragraphs. The <i>field</i> names must not include any colons or commas. Commas are used to delimit <i>field</i> names in the argument to this option. The <i>field</i>s are shown in the order given here. See also the option <code>-I</code>. Note that in the absence of the <code>--ensure--dctrl</code> option, if only one field is selected, no paragraph separator is output.</dd>
+<dt><code>-I</code>, <code>--invert-show</dt>
 <dd> Invert the meaning of option -s</code>: show only the fields that have <code>not</code> been named using a <code>-s</code> option. As an artefact of the implementation, the order of the fields in the original paragraph is not preserved.</dd></dl>
 <p> A <i>field</i> specification can contain a colon. In such a case, the part up to the colon is taken as the name of the field to be shown, and the part after the colon is taken as the name of the field whose content is to be used if the field to be shown is empty.</p>
 <dl>
 <dt><code>-d</dt>
 <dd> Show only the first line of the Description</code> field from the matching paragraphs. If no <code>-s</code> option is specified, this option also effects <code>-s Description;</code> if there is a <code>-s</code> option but it does not include the <code>Description</code> field name, one is appended to the option. Thus the <code>Description</code> field&#8217;s location in the output is determined by the <code>-s</code> option, if any, the last field being the default.</dd>
-<dt><code>-n</code>, <code>&#8211;no-field-names</dt>
+<dt><code>-n</code>, <code>--no-field-names</dt>
 <dd> Suppress field names when showing specified fields, only their bodies are shown. Each field is printed in its original form without the field name, the colon after it and any whitespace preceding the start of the body.</dd>
-<dt>-v</code>, <code>&#8211;invert-match</dt>
+<dt>-v</code>, <code>--invert-match</dt>
 <dd> Instead of showing all the paragraphs that match, show those paragraphs that do not</code> match.</dd>
-<dt><code>-c</code>, <code>&#8211;count</dt>
+<dt><code>-c</code>, <code>--count</dt>
 <dd> Instead of showing the paragraphs that match (or, with -v</code>, that don&#8217;t match), show the count of those paragraphs.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code>, <code>&#8211;silent</dt>
+<dt><code>-q</code>, <code>--quiet</code>, <code>--silent</dt>
 <dd> Output nothing to the standard output stream. Instead, exit immediately after finding the first match.</dd></dl>
 <p> </code></p>
 <h3>Miscellaneous</h3>
 <dl>
-<dt><code>&#8211;ensure-dctrl</dt>
+<dt><code>--ensure-dctrl</dt>
 <dd> Ensure that the output is in dctrl format, specifically that there always is an empty line separating paragraphs. This option is not honored if the -n</code> option has been selected, as that option deliberately requests a non-dctrl format for the output. In a future version, this option may be made the default behaviour.</dd>
-<dt><code>&#8211;compat</dt>
-<dd> Override any &#8211;ensure-dctrl</code> option given earlier on the command line.</dd>
-<dt><code>&#8211;ignore-parse-errors</dt>
+<dt><code>--compat</dt>
+<dd> Override any --ensure-dctrl</code> option given earlier on the command line.</dd>
+<dt><code>--ignore-parse-errors</dt>
 <dd> Ignore errors in parsing input. A paragraph which cannot be parsed is ignored in its entirety, and the next paragraph is assumed to start after the first newline since the location of the error.</dd>
-<dt>&#8211;debug-optparse</dt>
+<dt>--debug-optparse</dt>
 <dd> Show how the current command line has been parsed.</dd>
-<dt>&#8211;errorlevel=</code><i>level</dt>
+<dt>--errorlevel=</code><i>level</dt>
 <dd> Set log level to level</i>. <i>level</i> is one of <code>fatal</code>, <code>important</code>, <code>informational</code> and <code>debug</code>, but the last may not be available, depending on the compile-time options. These categories are given here in order; every message that is emitted when <code>fatal</code> is in effect, will be emitted in the <code>important</code> error level, and so on. The default is <code>important</code>.</dd>
-<dt><code>-V</code>, <code>&#8211;version</dt>
+<dt><code>-V</code>, <code>--version</dt>
 <dd> Print out version information.</dd>
-<dt>-C</code>, <code>&#8211;copying</dt>
+<dt>-C</code>, <code>--copying</dt>
 <dd> Print out the copyright license. This produces much output; be sure to redirect or pipe it somewhere (such as your favourite pager).</dd>
-<dt>-h</code>, <code>&#8211;help</dt>
+<dt>-h</code>, <code>--help</dt>
 <dd> Print out a help summary.</dd></dl>
 <p> </code></p>
 <h2>EXAMPLES</h2>
-<p> The almost simplest use of this program is to print out the status or available record of a package. In this respect, <code>grep-dctrl</code> is like <code>dpkg -s</code> or <code>dpkg &#8211;print-avail.</code> To print out the status record of the package &quot;mixal&quot;, do </p>
+<p> The almost simplest use of this program is to print out the status or available record of a package. In this respect, <code>grep-dctrl</code> is like <code>dpkg -s</code> or <code>dpkg --print-avail.</code> To print out the status record of the package &quot;mixal&quot;, do </p>
 <pre>
 % grep-status -PX mixal
 </pre>
@@ -200,7 +199,7 @@ description: "grep-dctrl, grep-status, grep-available, grep-aptavail, grep-debta
 </pre>
 <p> These examples cover a lot of typical uses of this utility, but not all possible uses. Use your imagination! The building blocks are there, and if something&#8217;s missing, let me know.</p>
 <h2>DIAGNOSTICS</h2>
-<p> In the absence of errors, the exit code <code>0</code> is used if at least one match was found, and the exit code <code>1</code> is used if no matches were found. If there were errors, the exit code is <code>2</code>, with one exception. If the <code>-q</code>, <code>&#8211;quiet</code> or <code>&#8211;silent</code> options are used, the exit code <code>0</code> is used when a match is found regardless of whether there have been non-fatal errors. </p>
+<p> In the absence of errors, the exit code <code>0</code> is used if at least one match was found, and the exit code <code>1</code> is used if no matches were found. If there were errors, the exit code is <code>2</code>, with one exception. If the <code>-q</code>, <code>--quiet</code> or <code>--silent</code> options are used, the exit code <code>0</code> is used when a match is found regardless of whether there have been non-fatal errors. </p>
 <p> These messages are emitted in log levels <code>fatal</code> and <code>important</code>. Additional messages may be provided by the system libraries. <code>This list is incomplete.</code></p>
 <dl>
 <dt><code>A pattern is mandatory</dt>
@@ -216,7 +215,7 @@ description: "grep-dctrl, grep-status, grep-available, grep-aptavail, grep-debta
 <dt><code>missing &#8216;)&#8217; in command line</dt>
 <dd> There were more opening than closing parentheses in the given filter.</dd>
 <dt>no such log level</dt>
-<dd> The argument to &#8211;errorlevel</code> was invalid.</dd>
+<dd> The argument to --errorlevel</code> was invalid.</dd>
 <dt><code>too many file names</dt>
 <dd> The number of file names specified in the command line exceeded a compile-time limit.</dd>
 <dt>too many output fields</dt>

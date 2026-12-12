@@ -4,6 +4,7 @@ name: "stdfisher_f_distributionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfisher_f_distributionoperator/"
+description: "std::fisher_f_distribution<RealType>::operator() - std::fisher_f_distribution<RealType>::operator()"
 ---
 
 std::fisher_f_distribution&lt;RealType&gt;::operator() - std::fisher_f_distribution&lt;RealType&gt;::operator()

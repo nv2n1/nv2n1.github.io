@@ -13,8 +13,7 @@ description: "rio_get_input_status – Sends a Link-Request/Input-Status control
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO devive to issue Input-status command</dd></dl>
+<dd>RIO devive to issue Input-status command</dd></dl>
 <p> <i>pnum</i></p>
 <dl>
 <dd>Device port number to issue the command</dd></dl>

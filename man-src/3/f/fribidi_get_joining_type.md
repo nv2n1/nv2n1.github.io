@@ -5,6 +5,7 @@ name: "fribidi_get_joining_type"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fribidi_get_joining_type/"
+description: "fribidi_get_joining_type - get character joining type"
 ---
 
 fribidi_get_joining_type - get character joining type 

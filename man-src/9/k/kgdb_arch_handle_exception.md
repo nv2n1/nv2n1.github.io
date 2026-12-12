@@ -13,8 +13,7 @@ description: "kgdb_arch_handle_exception – Handle architecture specific GDB pa
 <h2>Arguments</h2>
 <p><i>vector</i></p>
 <dl>
-<dd>
-</dd><dd>The error vector of the exception that happened.</dd></dl>
+<dd>The error vector of the exception that happened.</dd></dl>
 <p> <i>signo</i></p>
 <dl>
 <dd>The signal number of the exception that happened.</dd></dl>

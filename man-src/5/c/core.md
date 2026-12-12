@@ -33,8 +33,7 @@ description: "core – core dump file"
 <h3>Naming of core dump files</h3>
 <p>By default, a core dump file is named <i>core</i>, but the <i>/proc/sys/kernel/core_pattern</i> file (since Linux 2.6 and 2.4.21) can be set to define a template that is used to name core dump files. The template can contain % specifiers which are substituted by the following values when a core file is created:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%%</dt>
 <dd>A single % character.</dd>
 <dt>%c</dt>
@@ -91,8 +90,7 @@ description: "core – core dump file"
 <h3>Controlling which mappings are written to the core dump</h3>
 <p>Since kernel 2.6.23, the Linux-specific <i>/proc/[pid]/coredump_filter</i> file can be used to control which memory segments are written to the core dump file in the event that a core dump is performed for the process with the corresponding process ID. The value in the file is a bit mask of memory mapping types (see <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2)). If a bit is set in the mask, then memory mappings of the corresponding type are dumped; otherwise they are not dumped. The bits in this file have the following meanings:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>bit 0</dt>
 <dd>Dump anonymous private mappings.</dd>
 <dt>bit 1</dt>

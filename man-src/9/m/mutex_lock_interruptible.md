@@ -13,8 +13,7 @@ description: "mutex_lock_interruptible – acquire the mutex, interruptible"
 <h2>Arguments</h2>
 <p><i>lock</i></p>
 <dl>
-<dd>
-</dd><dd>the mutex to be acquired</dd></dl>
+<dd>the mutex to be acquired</dd></dl>
 <h2>Description</h2>
 <p>Lock the mutex like <code>mutex_lock</code>, and return 0 if the mutex has been acquired or sleep until the mutex becomes available. If a signal arrives while waiting for the lock then this function returns -EINTR. </p>
 <p> This function is similar to (but not equivalent to) <code>down_interruptible</code>.</p>

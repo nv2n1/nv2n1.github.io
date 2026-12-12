@@ -4,6 +4,7 @@ name: "blkdev_issue_write_same"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blkdev_issue_write_same/"
+description: "blkdev_issue_write_same - queue a write same operation"
 ---
 
 blkdev_issue_write_same - queue a write same operation
@@ -15,7 +16,7 @@ blkdev_issue_write_same - queue a write same operation
 <h2>Arguments</h2>
 
 <i>bdev</i>
-<dl><dd></dd><dd>target blockdev</dd></dl>
+<dl><dd>target blockdev</dd></dl>
  
 
  <i>sector</i>

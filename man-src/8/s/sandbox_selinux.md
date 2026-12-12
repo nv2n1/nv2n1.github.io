@@ -41,7 +41,7 @@ description: "sandbox_selinux – Security Enhanced Linux Policy for the sandbox
 <p>The SELinux process type sandbox_t can manage files labeled with the following file types. The paths listed are the default paths for these file types. Note the processes UID still need to have DAC permissions. </p>
 <p> <code>sandbox_file_t</code> </p>
 <p> <code>sandbox_tmpfs_type</code> </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>all sandbox content in tmpfs file systems</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>all sandbox content in tmpfs file systems</p>
 <h2>File Contexts</h2>
 <p>SELinux requires files to have an extended attribute to define the file type. </p>
 <p> You can see the context of a file using the <code>-Z</code> option to <code>lsP Policy governs the access confined processes have to these files. SELinux sandbox policy is very flexible allowing users to setup their sandbox processes in as secure a method as possible. </p>

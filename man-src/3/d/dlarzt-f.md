@@ -30,7 +30,7 @@ description: "dlarzt.f –"
  H(i) is stored in the i-th row of the array V, and
  H = I - V**T * T * V
  Currently, only STOREV = 'R' and DIRECT = 'B' are supported.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>DIRECT</i> </dd>
@@ -73,7 +73,7 @@ description: "dlarzt.f –"
 <p><i>LDT</i> </p>
 <pre> LDT is INTEGER
  The leading dimension of the array T. LDT &gt;= K.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -116,7 +116,7 @@ description: "dlarzt.f –"
  V = ( v1 v2 v3 )
  ( v1 v2 v3 )
  ( v1 v2 v3 )</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 186 of file dlarzt.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

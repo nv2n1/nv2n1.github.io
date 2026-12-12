@@ -53,11 +53,11 @@ description: "nfsref – manage NFS referrals"
 <dd>Specifies a distinguished name of an entity used to bind to the LDAP server where new FedFS records should reside. If this variable is not set, the local NSDB connection parameter database is searched for a default bind DN for the hostname specified by <code>FEDFS_NSDB_HOST</code>. If neither of these is specified, or if this entity does not have permission to modify the LDAP server&#8217;s DIT, the <code><a href="/docs/linux/man/8-nfsref/">nfsref</a></code>(8) command fails.</dd></dl>
 <h3>Command line options</h3>
 <dl>
-<dt><code>-d, &#8211;debug</dt>
+<dt><code>-d, --debug</dt>
 <dd>Enables debugging messages during operation.</dd>
-<dt>-t, &#8211;type=</code><i>junction-type</i></dt>
+<dt>-t, --type=</code><i>junction-type</i></dt>
 <dd>Specifies the junction type for the operation. Valid values for <i>junction-type</i> are <code>nfs-basic</code> or <code>nfs-fedfs</code>.</dd>
-<dd>For the <code>add</code> subcommand, the default value if this option is not specified is <code>nfs-basic</code>. For the <code>remove</code> and <code>lookup</code> subcommands, the <code>&#8211;type</code> option is not required. The <code><a href="/docs/linux/man/8-nfsref/">nfsref</a></code>(8) command operates on whatever junction contents are available.</dd></dl>
+<dd>For the <code>add</code> subcommand, the default value if this option is not specified is <code>nfs-basic</code>. For the <code>remove</code> and <code>lookup</code> subcommands, the <code>--type</code> option is not required. The <code><a href="/docs/linux/man/8-nfsref/">nfsref</a></code>(8) command operates on whatever junction contents are available.</dd></dl>
 <h2>Examples</h2>
 <p>Suppose you have two file servers, <i>top.example.net</i> and <i>home.example.net</i>. You want all your clients to mount <i>top.example.net:/</i> and then see the files under <i>home.example.net:/</i> automatically in <i>top:/home</i>. On <i>top.example.net</i>, you might issue this command as root:</p>
 <dl>

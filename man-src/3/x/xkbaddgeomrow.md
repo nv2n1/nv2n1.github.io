@@ -11,12 +11,11 @@ description: "XkbAddGeomRow – Add a row to a section"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>XkbRowPtr XkbAddGeomRow</code> <code>(XkbSectionPtr </code><i>section</i><code>,</code> <code>int </code><i>sz_keys</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; section</i></dt>
-<dd>
-</dd><dd>section to be updated</dd>
+<dd>section to be updated</dd>
 <dt><i>&#8211; sz_keys</i></dt>
 <dd>number of keys to be reserved</dd></dl>
 <h2>Description</h2>

@@ -13,8 +13,7 @@ description: "mempool_free – return an element to the pool."
 <h2>Arguments</h2>
 <p><i>element</i></p>
 <dl>
-<dd>
-</dd><dd>pool element pointer.</dd></dl>
+<dd>pool element pointer.</dd></dl>
 <p> <i>pool</i></p>
 <dl>
 <dd>pointer to the memory pool which was allocated via <code>mempool_create</code>.</dd></dl>

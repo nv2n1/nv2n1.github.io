@@ -4,6 +4,7 @@ name: "stdempty"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdempty/"
+description: "std::empty - std::empty"
 ---
 
 std::empty - std::empty
@@ -58,29 +59,29 @@ In addition to being included in &lt;iterator&gt;, std::empty is guaranteed to b
 
 <h2>First version</h2>
 
-&nbsp;<wbr>&nbsp;template &lt;class C&gt; 
-&nbsp;<wbr>&nbsp;constexpr auto empty(const C&amp; c) -&gt; decltype(c.empty()) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return c.empty(); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template &lt;class C&gt; 
+&nbsp;&nbsp;constexpr auto empty(const C&amp; c) -&gt; decltype(c.empty()) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return c.empty(); 
+&nbsp;&nbsp;}
 
 <h2>Second version</h2>
 
-&nbsp;<wbr>&nbsp;template &lt;class T, std::size_t N&gt; 
-&nbsp;<wbr>&nbsp;constexpr bool empty(const T (&amp;array)[N]) noexcept 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return false; 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;template &lt;class T, std::size_t N&gt; 
+&nbsp;&nbsp;constexpr bool empty(const T (&amp;array)[N]) noexcept 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return false; 
+&nbsp;&nbsp;} 
 
  
 Third version 
 
  
-&nbsp;<wbr>&nbsp;template &lt;class E&gt; 
-&nbsp;<wbr>&nbsp;constexpr bool empty(std::initializer_list&lt;E&gt; il) noexcept 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return il.size() == 0; 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template &lt;class E&gt; 
+&nbsp;&nbsp;constexpr bool empty(std::initializer_list&lt;E&gt; il) noexcept 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return il.size() == 0; 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -112,16 +113,16 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Elements: 
-&nbsp;<wbr>&nbsp;1 
-&nbsp;<wbr>&nbsp;2 
-&nbsp;<wbr>&nbsp;3 
-&nbsp;<wbr>&nbsp;Empty 
-&nbsp;<wbr>&nbsp;Elements: 
-&nbsp;<wbr>&nbsp;4 
-&nbsp;<wbr>&nbsp;5 
-&nbsp;<wbr>&nbsp;6 
-&nbsp;<wbr>&nbsp;Elements: 
-&nbsp;<wbr>&nbsp;7 
-&nbsp;<wbr>&nbsp;8 
-&nbsp;<wbr>&nbsp;9
+&nbsp;&nbsp;Elements: 
+&nbsp;&nbsp;1 
+&nbsp;&nbsp;2 
+&nbsp;&nbsp;3 
+&nbsp;&nbsp;Empty 
+&nbsp;&nbsp;Elements: 
+&nbsp;&nbsp;4 
+&nbsp;&nbsp;5 
+&nbsp;&nbsp;6 
+&nbsp;&nbsp;Elements: 
+&nbsp;&nbsp;7 
+&nbsp;&nbsp;8 
+&nbsp;&nbsp;9

@@ -13,8 +13,7 @@ description: "snd_soc_cache_sync – Sync the register cache with the hardware"
 <h2>Arguments</h2>
 <p><i>codec</i></p>
 <dl>
-<dd>
-</dd><dd>CODEC to sync</dd></dl>
+<dd>CODEC to sync</dd></dl>
 <h2>Note</h2>
 <p>This function will call <code>regcache_sync</code></p>
 <h2>Copyright</h2>

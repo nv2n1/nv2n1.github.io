@@ -22,8 +22,7 @@ description: "DROP CAST – remove a cast"
 <dt><i>targettype</i></dt>
 <dd>The name of the target data type of the cast.</dd>
 <dt><code>CASCADE</code></dt>
-<dd>
-</dd><dt><code>RESTRICT</code></dt>
+<dt><code>RESTRICT</code></dt>
 <dd>These key words do not have any effect, since there are no dependencies on casts.</dd></dl>
 <h2>Examples</h2>
 <p>To drop the cast from type <code>text</code> to type <code>int</code>: </p>

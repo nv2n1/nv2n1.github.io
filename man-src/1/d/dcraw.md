@@ -25,8 +25,7 @@ description: "dcraw – command-line decoder for raw digital photos"
 <dd> Change the access and modification times of an AVI, JPEG, TIFF or raw file to when the photo was taken, assuming that the camera clock was set to Universal Time.</dd>
 <dt><code>-i</code></dt>
 <dd> Identify files but don&#8217;t decode them. Exit status is 0 if <code>dcraw</code> can decode the last file, 1 if it can&#8217;t. <code>-i -v</code> shows metadata.</dd>
-<dt>
-</dt><dd> <code>dcraw</code> cannot decode JPEG files!!</dd></dl>
+<dd> <code>dcraw</code> cannot decode JPEG files!!</dd></dl>
 <h2>REPAIR OPTIONS</h2>
 <dl>
 <dt><code>-I</code></dt>
@@ -39,8 +38,7 @@ description: "dcraw – command-line decoder for raw digital photos"
 <dd> When shadows appear foggy, you need to raise the darkness level. To measure this, apply <code>pamsumm -mean</code> to the dark frame generated above.</dd>
 <dt><code>-S saturation</code></dt>
 <dd> When highlights appear pink, you need to lower the saturation level. To measure this, take a picture of something shiny and do <code>dcraw -D -4 -j -c</code> photo.raw <code>| pamsumm -max</code></dd>
-<dt>
-</dt><dd> The default darkness and saturation are usually correct.</dd>
+<dd> The default darkness and saturation are usually correct.</dd>
 <dt><code>-n noise_threshold</code></dt>
 <dd> Use wavelets to erase noise while preserving real detail. The best threshold should be somewhere between 100 and 1000.</dd>
 <dt><code>-C red_mag blue_mag</code></dt>
@@ -68,13 +66,13 @@ description: "dcraw – command-line decoder for raw digital photos"
 <dd> Use (or don&#8217;t use) any color matrix from the camera metadata. The default is <code>+M</code> if <code>-w</code> is set, <code>-M</code> otherwise. This option only affects Olympus, Leaf, and Phase One cameras.</dd>
 <dt><code>-o [0-5]</code></dt>
 <dd> Select the output colorspace when the <code>-p</code> option is not used: </dd>
-<p> <code> 0</code> &nbsp;<wbr>&nbsp;<wbr>Raw color (unique to each camera)<br/>
- <code> 1</code> &nbsp;<wbr>&nbsp;<wbr>sRGB D65 (default)<br/>
- <code> 2</code> &nbsp;<wbr>&nbsp;<wbr>Adobe RGB (1998) D65<br/>
- <code> 3</code> &nbsp;<wbr>&nbsp;<wbr>Wide Gamut RGB D65<br/>
- <code> 4</code> &nbsp;<wbr>&nbsp;<wbr>Kodak ProPhoto RGB D65<br/>
- <code> 5</code> &nbsp;<wbr>&nbsp;<wbr>XYZ</p>
-<dt><code>-p camera.icm</code>&nbsp;<wbr>[&nbsp;<wbr><code>-o output.icm</code>&nbsp;<wbr>]</dt>
+<p> <code> 0</code> &nbsp;&nbsp;Raw color (unique to each camera)<br/>
+ <code> 1</code> &nbsp;&nbsp;sRGB D65 (default)<br/>
+ <code> 2</code> &nbsp;&nbsp;Adobe RGB (1998) D65<br/>
+ <code> 3</code> &nbsp;&nbsp;Wide Gamut RGB D65<br/>
+ <code> 4</code> &nbsp;&nbsp;Kodak ProPhoto RGB D65<br/>
+ <code> 5</code> &nbsp;&nbsp;XYZ</p>
+<dt><code>-p camera.icm</code>&nbsp;[&nbsp;<code>-o output.icm</code>&nbsp;]</dt>
 <dd> Use ICC profiles to define the camera&#8217;s raw colorspace and the desired output colorspace (sRGB by default).</dd>
 <dt><code>-p embed</code></dt>
 <dd> Use the ICC profile embedded in the raw photo.</dd></dl>

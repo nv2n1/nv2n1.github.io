@@ -4,6 +4,7 @@ name: "ncl_gfa"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gfa/"
+description: "GFA (Fill area) - output primitive for filling polygonal areas."
 ---
 
 GFA (Fill area) - output primitive for filling polygonal areas.

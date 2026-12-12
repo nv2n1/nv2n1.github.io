@@ -20,10 +20,10 @@ description: "r.what.color – Queries colors for a raster map layer."
 <dt><code>-i</code></dt>
 <dd>
  Read values from stdin</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>
  Verbose module output</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd>
  Quiet module output</dd></dl>
 <h3>Parameters:</h3>
@@ -60,10 +60,8 @@ description: "r.what.color – Queries colors for a raster map layer."
 <p> Common formats: </p>
 <dl>
 <dl>
-<dt>
-</dt><dd> Tcl/Tk: format=&quot;#%02x%02x%02x&quot;</dd>
-<dt>
-</dt><dd> WxPython: format=&#8217;&quot;#%02x%02x%02x&quot;&#8217; or format=&#8217;&quot;(%d,%d,%d)&quot;&#8217;</dd></dl>
+<dd> Tcl/Tk: format=&quot;#%02x%02x%02x&quot;</dd>
+<dd> WxPython: format=&#8217;&quot;#%02x%02x%02x&quot;&#8217; or format=&#8217;&quot;(%d,%d,%d)&quot;&#8217;</dd></dl>
 </dl>
 <h2>SEE ALSO</h2>
 <p> <i> r.what </i></p>

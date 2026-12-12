@@ -4,6 +4,7 @@ name: "dev_set_promiscuity"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_set_promiscuity/"
+description: "dev_set_promiscuity - update promiscuity count on a device"
 ---
 
 dev_set_promiscuity - update promiscuity count on a device
@@ -15,7 +16,7 @@ dev_set_promiscuity - update promiscuity count on a device
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
  
 
  <i>inc</i>

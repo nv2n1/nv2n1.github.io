@@ -17,33 +17,26 @@ description: "glade – Create GTK+ user interfaces"
 <dd>is a tool to create or edit user interfaces for GTK+ or GNOME applications. It saves the user interface descriptions in xml files which can be read by the GtkBuilder API that is part of GTK+.</dd>
 <h2>OPTIONS</h2>
 <p> The following options can be specified: </p>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show help options.</dd></dl>
-<p> <code>&#8211;help-all</code></p>
+<dd> Show help options.</dd></dl>
+<p> <code>--help-all</code></p>
 <dl>
-<dt>
-</dt><dd> Show all help options.</dd></dl>
-<p> <code>&#8211;help-debug</code></p>
+<dd> Show all help options.</dd></dl>
+<p> <code>--help-debug</code></p>
 <dl>
-<dt>
-</dt><dd> Show Glade debug options.</dd></dl>
-<p> <code>&#8211;help-gtk</code></p>
+<dd> Show Glade debug options.</dd></dl>
+<p> <code>--help-gtk</code></p>
 <dl>
-<dt>
-</dt><dd> Show GTK+ options.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> Show GTK+ options.</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Output version information and exit.</dd></dl>
-<p> <code>&#8211;without-devhelp</code></p>
+<dd> Output version information and exit.</dd></dl>
+<p> <code>--without-devhelp</code></p>
 <dl>
-<dt>
-</dt><dd> Disable devhelp integration.</dd></dl>
-<p> <code>&#8211;display=DISPLAY</code></p>
+<dd> Disable devhelp integration.</dd></dl>
+<p> <code>--display=DISPLAY</code></p>
 <dl>
-<dt>
-</dt><dd> X display to use.</dd></dl>
+<dd> X display to use.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code>devhelp</code>(1) </p>

@@ -4,6 +4,7 @@ name: "wl_shm_pool"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-wl_shm_pool/"
+description: "wl_shm_pool -"
 ---
 
 wl_shm_pool -

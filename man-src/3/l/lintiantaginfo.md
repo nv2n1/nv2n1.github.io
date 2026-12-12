@@ -15,24 +15,15 @@ description: "Lintian::Tag::Info – Lintian interface to tag metadata"
 <h2>Instance Methods</h2>
 <dl COMPACT>
 <dt>tag</dt>
-<dd>
-</dd><dt>original_severity</dt>
-<dd>
-</dd><dt>effective_severity</dt>
-<dd>
-</dd><dt>check</dt>
-<dd>
-</dd><dt>check_type</dt>
-<dd>
-</dd><dt>experimental</dt>
-<dd>
-</dd><dt>info</dt>
-<dd>
-</dd><dt>references</dt>
-<dd>
-</dd><dt>aliases</dt>
-<dd>
-</dd><dt>load(PATH)</dt>
+<dt>original_severity</dt>
+<dt>effective_severity</dt>
+<dt>check</dt>
+<dt>check_type</dt>
+<dt>experimental</dt>
+<dt>info</dt>
+<dt>references</dt>
+<dt>aliases</dt>
+<dt>load(PATH)</dt>
 <dd>Loads a tag description from PATH.</dd>
 <dt><code>code()</code></dt>
 <dd>Returns the one-letter code for the tag. This will be a letter chosen from <tt>&quot;E&quot;</tt>, <tt>&quot;W&quot;</tt>, <tt>&quot;I&quot;</tt>, or <tt>&quot;P&quot;</tt>, based on the tag severity, and other attributes (such as whether experimental is set). This code will never be <tt>&quot;O&quot;</tt> or <tt>&quot;X&quot;</tt>; overrides and experimental tags are handled separately.</dd>

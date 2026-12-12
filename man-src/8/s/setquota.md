@@ -17,29 +17,29 @@ description: "setquota – set disk quotas"
 <h2>Description</h2>
 <p><code>setquota</code> is a command line quota editor. The filesystem, user/group name and new quotas for this filesystem can be specified on the command line. Note that if a number is given in the place of a user/group name it is treated as an UID/GID.</p>
 <dl>
-<dt><code>-r, &#8211;remote</code></dt>
+<dt><code>-r, --remote</code></dt>
 <dd>Edit also remote quota use rpc.rquotad on remote server to set quota. This option is available only if quota tools were compiled with enabled support for setting quotas over RPC.</dd>
-<dt><code>-m, &#8211;no-mixed-pathnames</code></dt>
+<dt><code>-m, --no-mixed-pathnames</code></dt>
 <dd>Currently, pathnames of NFSv4 mountpoints are sent without leading slash in the path. <code>rpc.rquotad</code> uses this to recognize NFSv4 mounts and properly prepend pseudoroot of NFS filesystem to the path. If you specify this option, <code>setquota</code> will always send paths with a leading slash. This can be useful for legacy reasons but be aware that quota over RPC will stop working if you are using new <code>rpc.rquotad</code>.</dd>
-<dt><code>-F, &#8211;format=</code><i>quotaformat</i></dt>
+<dt><code>-F, --format=</code><i>quotaformat</i></dt>
 <dd>Perform setting for specified format (ie. don&#8217;t perform format autodetection). Possible format names are: <code>vfsold</code> Original quota format with 16-bit UIDs / GIDs, <code>vfsv0</code> Quota format with 32-bit UIDs / GIDs, 64-bit space usage, 32-bit inode usage and limits, <code>vfsv1</code> Quota format with 64-bit quota limits and usage, <code>rpc</code> (quota over NFS), <code>xfs</code> (quota on XFS filesystem)</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd>Set user quotas for named user. This is the default.</dd>
-<dt><code>-g, &#8211;group</code></dt>
+<dt><code>-g, --group</code></dt>
 <dd>Set group quotas for named group.</dd>
-<dt><code>-p, &#8211;prototype=</code><i>protoname</i></dt>
+<dt><code>-p, --prototype=</code><i>protoname</i></dt>
 <dd>Use quota settings of user or group <i>protoname</i> to set the quota for the named user or group.</dd>
-<dt><code>&#8211;always-resolve</code></dt>
+<dt><code>--always-resolve</code></dt>
 <dd>Always try to translate user / group name to uid / gid even if the name is composed of digits only.</dd>
-<dt><code>-b, &#8211;batch</code></dt>
+<dt><code>-b, --batch</code></dt>
 <dd>Read information to set from stdin (input format is <i>name block-softlimit block-hardlimit inode-softlimit inode-hardlimit</i> ). Empty lines and lines starting with # are ignored.</dd>
-<dt><code>-c, &#8211;continue-batch</code></dt>
+<dt><code>-c, --continue-batch</code></dt>
 <dd>If parsing of an input line in batch mode fails, continue with processing the next line.</dd>
-<dt><code>-t, &#8211;edit-period</code></dt>
+<dt><code>-t, --edit-period</code></dt>
 <dd>Set grace times for users/groups. Times <code>block-grace</code> and <code>inode-grace</code> are specified in seconds.</dd>
-<dt><code>-T, &#8211;edit-times</code></dt>
+<dt><code>-T, --edit-times</code></dt>
 <dd>Alter times for individual user/group when softlimit is enforced. Times <code>block-grace</code> and <code>inode-grace</code> are specified in seconds or can be string &#8216;unset&#8217;.</dd>
-<dt><code>-a, &#8211;all</code></dt>
+<dt><code>-a, --all</code></dt>
 <dd>Go through all filesystems with quota in <code>/etc/mtab</code> and perform setting.</dd></dl>
 <p> <i>block-softlimit</i> and <i>block-hardlimit</i> are interpreted as multiples of kibibyte (1024 bytes) blocks by default. Symbols K, M, G, and T can be appended to numeric value to express kibibytes, mebibytes, gibibytes, and tebibytes. </p>
 <p> <i>inode-softlimit</i> and <i>inode-hardlimit</i> are interpreted literally. Symbols k, m, g, and t can be appended to numeric value to express multiples of 10^3, 10^6, 10^9, and 10^12 inodes. </p>

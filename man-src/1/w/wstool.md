@@ -101,7 +101,7 @@ $ wstool set robot_model --detached
 <h3>merge</h3>
 <p> The command merges config with given other rosinstall element sets, from files or web uris. </p>
 <p> The default workspace will be inferred from context, you can specify one using -t. </p>
-<p> By default, when an element in an additional URI has the same local-name as an existing element, the existing element will be replaced. In order to ensure the ordering of elements is as provided in the URI, use the option <code>&#8211;merge-kill-append</code>. </p>
+<p> By default, when an element in an additional URI has the same local-name as an existing element, the existing element will be replaced. In order to ensure the ordering of elements is as provided in the URI, use the option <code>--merge-kill-append</code>. </p>
 <p>Usage: wstool merge [URI] [OPTIONS]<br/>
 Options:<br/>
   -h, &#8211;help            show this help message and exit<br/>
@@ -154,7 +154,7 @@ $ wstool update robot_model geometry
 <p> The &#8216;Version-Spec&#8217; column shows what tag, branch or revision was given in the .rosinstall file. The &#8216;UID&#8217; column shows the unique ID of the current (and specified) version. The &#8216;URI&#8217; column shows the configured URL of the repo. </p>
 <p> If status is V, the difference between what was specified and what is real is shown in the respective column. For SVN entries, the url is split up according to standard layout (trunk/tags/branches). The ROS_PACKAGE_PATH follows the order of the table, earlier entries overlay later entries. </p>
 <p> When given one localname, just show the data of one element in list form. This also has the generic properties element which is usually empty. </p>
-<p> The <code>&#8211;only</code> option accepts keywords: [&#8216;path&#8217;, &#8216;localname&#8217;, &#8216;version&#8217;, &#8216;revision&#8217;, &#8216;cur_revision&#8217;, &#8216;uri&#8217;, &#8216;cur_uri&#8217;, &#8216;scmtype&#8217;] </p>
+<p> The <code>--only</code> option accepts keywords: [&#8216;path&#8217;, &#8216;localname&#8217;, &#8216;version&#8217;, &#8216;revision&#8217;, &#8216;cur_revision&#8217;, &#8216;uri&#8217;, &#8216;cur_uri&#8217;, &#8216;scmtype&#8217;] </p>
 <p>Usage: wstool info [localname]* [OPTIONS]<br/>
 Options:<br/>
   -h, &#8211;help            show this help message and exit<br/>
@@ -248,7 +248,7 @@ easy_install -U wstool vcstools
 <dt>&bull;</dt>
 <dd> Added the Scrape command.</dd>
 <dt>&bull;</dt>
-<dd> Added default git branch and status to <code>wstool fetch &#8211;info</code>.</dd>
+<dd> Added default git branch and status to <code>wstool fetch --info</code>.</dd>
 <dt>&bull;</dt>
 <dd> Added versioned dependency on vcstools <code>0.1.38</code> to make use of new API features.</dd></dl>
 <h3>0.1.10</h3>
@@ -278,9 +278,9 @@ easy_install -U wstool vcstools
 <dt>&bull;</dt>
 <dd> Added a foreach command.</dd>
 <dt>&bull;</dt>
-<dd> Added a <code>&#8211;root</code> option to wstool info.</dd>
+<dd> Added a <code>--root</code> option to wstool info.</dd>
 <dt>&bull;</dt>
-<dd> Enhanced the <code>&#8211;update</code> option for wstool set.</dd>
+<dd> Enhanced the <code>--update</code> option for wstool set.</dd>
 <dt>&bull;</dt>
 <dd> Now uses multiple threads for network operations by default.</dd>
 <dt>&bull;</dt>

@@ -4,6 +4,7 @@ name: "stdexperimentalshared_ptroperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalshared_ptroperator/"
+description: "std::experimental::shared_ptr<T>::operator[] - std::experimental::shared_ptr<T>::operator[]"
 ---
 
 std::experimental::shared_ptr&lt;T&gt;::operator[] - std::experimental::shared_ptr&lt;T&gt;::operator[]
@@ -32,5 +33,5 @@ When T is not an array type, it is unspecified whether this function is declared
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the stored pointer 
+&nbsp;&nbsp;&nbsp;&nbsp;returns the stored pointer 
 get <i>(public member function)</i> 

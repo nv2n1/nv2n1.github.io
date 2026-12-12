@@ -208,8 +208,7 @@ description: "ngircd.conf – configuration file of ngIRCd"
 <dt><code>KeyFile</code> (string)</dt>
 <dd>Path and file name of a &quot;key file&quot; containing individual channel keys for different users. The file consists of plain text lines with the following syntax (without spaces!):</dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><i>user</i> : <i>nick</i> : <i>key</i></dd></dl>
 <p> <i>user</i> and <i>nick</i> can contain the wildcard character &quot;*&quot;.<br/>
  <i>key</i> is an arbitrary password. </p>

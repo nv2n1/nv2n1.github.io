@@ -17,38 +17,38 @@ description: "akmodsbuild – Rebuilds kmod SRPM(s)"
 <p> Rebuilds kmod-SRPMs for kernels</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-k</code>, <code>&#8211;kernels</code> &lt;list&gt;</dt>
-<dd></dd></dl>
+<dt><code>-k</code>, <code>--kernels</code> &lt;list&gt;</dt>
+</dl>
 <pre><code>
    Build the kmod for kernels in list; try to build for the current
    kernel (e.g. output from 'uname -r') if option is not used.
 </code></pre>
-<p> <code>-l</code>, <code>&#8211;logfile</code> &lt;file&gt; </p>
+<p> <code>-l</code>, <code>--logfile</code> &lt;file&gt; </p>
 <pre>
    Write output from rpmbuild to &lt;file&gt;
 </pre>
-<p> <code>-o</code>, <code>&#8211;outputdir</code> &lt;directory&gt; </p>
+<p> <code>-o</code>, <code>--outputdir</code> &lt;directory&gt; </p>
 <pre>
    Save resulting RPMS in &lt;direcotry&gt;. Use current working directory if 
    directory is not specified.
 </pre>
-<p> <code>-t</code>, <code>&#8211;target</code> </p>
+<p> <code>-t</code>, <code>--target</code> </p>
 <pre>
    Target architecture. Default: output from 'uname -m'.
 </pre>
-<p> <code>-v</code>, <code>&#8211;verbose</code> </p>
+<p> <code>-v</code>, <code>--verbose</code> </p>
 <pre>
    Increase verboselevel; option can be given multiple times
 </pre>
-<p> <code>-q</code>, <code>&#8211;quiet</code> </p>
+<p> <code>-q</code>, <code>--quiet</code> </p>
 <pre>
    Decrease verboselevel; option can be given multiple times
 </pre>
-<p> <code>-h</code>, <code>&#8211;help</code> </p>
+<p> <code>-h</code>, <code>--help</code> </p>
 <pre>
    Show usage
 </pre>
-<p> <code>-V</code>, <code>&#8211;version</code> </p>
+<p> <code>-V</code>, <code>--version</code> </p>
 <pre>
    Output program version
 </pre>

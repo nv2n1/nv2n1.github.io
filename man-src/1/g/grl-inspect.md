@@ -17,17 +17,17 @@ description: "grl-inspect – show information about Grilo sources and keys"
 <p> Alternatively, using <code>-k</code> prints out information about the available metadata keys.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of grl-inspect options.</dd>
-<dt><code>&#8211;help-grl</code></dt>
+<dt><code>--help-grl</code></dt>
 <dd> Show summary of Grilo options.</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Show summary of all options.</dd>
 <dt><code>-k</code></dt>
 <dd> Show information about metadata keys</dd>
-<dt><code>-d, &#8211;delay</code><i> seconds</i></dt>
+<dt><code>-d, --delay</code><i> seconds</i></dt>
 <dd> Wait for some seconds before showing results. Useful when plugins may need some time for the source discovery process (example: UPnP). If not specified, by default it waits 1 second.</dd>
-<dt><code>-c, &#8211;config</code><i> config-file</i></dt>
+<dt><code>-c, --config</code><i> config-file</i></dt>
 <dd> Configuration file to use with the plugins.</dd></dl>
 <h2>AUTHOR</h2>
 <p> This manual page was written by Alberto Garcia &lt;agarcia [at] igalia.com&gt;. </p>

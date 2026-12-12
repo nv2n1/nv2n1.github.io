@@ -42,10 +42,8 @@ description: "prosodyctl – Manage a Prosody XMPP server"
 <p> <code>ejabberd</code> is another XMPP server which provides a comparable control tool, <code>ejabberdctl</code>, to control its server&#8217;s operations. <code>prosodyctl</code> implements some commands which are compatible with <code>ejabberdctl</code>. For details of how these commands work you should see <code>ejabberdctl</code>(8). </p>
 <dl>
 <dt><code>register</code> <i>user server password</i></dt>
-<dd>
-</dd><dt><code>unregister</code> <i>user server</i></dt>
-<dd>
-</dd></dl>
+<dt><code>unregister</code> <i>user server</i></dt>
+</dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt><i>&#8211;help</i></dt>

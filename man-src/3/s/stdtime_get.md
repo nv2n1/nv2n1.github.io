@@ -4,6 +4,7 @@ name: "stdtime_get"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtime_get/"
+description: "std::time_get<CharT,InputIt>::~time_get - std::time_get<CharT,InputIt>::~time_get"
 ---
 
 std::time_get&lt;CharT,InputIt&gt;::~time_get - std::time_get&lt;CharT,InputIt&gt;::~time_get

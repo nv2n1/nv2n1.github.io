@@ -44,7 +44,7 @@ ls = dlm_create_lockspace(&#8220;myLS&#8221;, 0660);<br/>
 dlm_ls_pthread_init(ls);<br/>
 &#8230; status = dlm_ls_lock(ls,<br/>
                          &#8230;);</p>
-<p>&nbsp;<wbr>Using&nbsp;<wbr><a href="/docs/linux/man/2-poll/">poll</a>(2)&nbsp;<wbr>to wait for and dispatch ASTs </p>
+<p>&nbsp;Using&nbsp;<a href="/docs/linux/man/2-poll/">poll</a>(2)&nbsp;to wait for and dispatch ASTs </p>
 <pre><code>
 static int poll_for_ast(dlm_lshandle_t ls)
 {

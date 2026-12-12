@@ -23,7 +23,7 @@ xcb_get_image_cookie_t xcb_get_image(xcb_connection_t *conn, uint8_t format, xcb
 } <code>xcb_get_image_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_get_image_reply_t *<code>xcb_get_image_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_get_image_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_get_image_reply_t *<code>xcb_get_image_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_get_image_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>uint8_t *<code>xcb_get_image_data</code>(const xcb_get_image_request_t *<i>reply</i>);</dd>
@@ -37,8 +37,7 @@ xcb_get_image_cookie_t xcb_get_image(xcb_connection_t *conn, uint8_t format, xcb
 <dt><i>format</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_IMAGE_FORMAT_XY_BITMAP</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_IMAGE_FORMAT_XY_PIXMAP</i></dt>

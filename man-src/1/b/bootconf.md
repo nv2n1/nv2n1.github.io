@@ -18,36 +18,28 @@ description: "bootconf – bootconf"
 <p> The following parameters may be specified: </p>
 <p> -titles</p>
 <dl>
-<dt>
-</dt><dd> This parameter must be specified by itself, alone. <code>bootconf</code> displays a formatted list of available boot partitions and kernels.</dd></dl>
+<dd> This parameter must be specified by itself, alone. <code>bootconf</code> displays a formatted list of available boot partitions and kernels.</dd></dl>
 <p> default=<i>n</i></p>
 <dl>
-<dt>
-</dt><dd> The default boot kernel or partition is lqnrq, where lqnrq is the boot partition number from the list produced by the <i>-titles</i> parameter.</dd></dl>
+<dd> The default boot kernel or partition is lqnrq, where lqnrq is the boot partition number from the list produced by the <i>-titles</i> parameter.</dd></dl>
 <p> quiet or quiet=1</p>
 <dl>
-<dt>
-</dt><dd> Suppress most diagnostic messages when the Linux kernel initializes.</dd></dl>
+<dd> Suppress most diagnostic messages when the Linux kernel initializes.</dd></dl>
 <p> noquiet or quiet=0</p>
 <dl>
-<dt>
-</dt><dd> Display diagnostic messages when the Linux kernel initializes.</dd></dl>
+<dd> Display diagnostic messages when the Linux kernel initializes.</dd></dl>
 <p> gui or gui=1</p>
 <dl>
-<dt>
-</dt><dd> Show the status of the system boot process graphically (the lqrhgbrq boot option).</dd></dl>
+<dd> Show the status of the system boot process graphically (the lqrhgbrq boot option).</dd></dl>
 <p> nogui or gui=0</p>
 <dl>
-<dt>
-</dt><dd> Show the status of the system boot process as text.</dd></dl>
+<dd> Show the status of the system boot process as text.</dd></dl>
 <p> vesa=<i>mode</i></p>
 <dl>
-<dt>
-</dt><dd> Use a VESA framebuffer for the system display (see below).</dd></dl>
+<dd> Use a VESA framebuffer for the system display (see below).</dd></dl>
 <p> novesa</p>
 <dl>
-<dt>
-</dt><dd> Do not use the VESA framebuffer for the system display.</dd></dl>
+<dd> Do not use the VESA framebuffer for the system display.</dd></dl>
 <p> Running <code>bootconf</code> without specifying any parameters displays the current settings. Run <code>bootconf</code> from X to show a small window where the individual settings can be adjusted graphically. </p>
 <p> The current settings are parsed from the first kernel listed in GRUB&#8217;s configuration file, but new settings are saved for every configured kernel.</p>
 <h3>VESA framebuffer</h3>
@@ -64,11 +56,9 @@ description: "bootconf – bootconf"
 <dt> 1.</dt>
 <dd> Framebuffer HOWTO</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://tldp.org/HOWTO/Framebuffer-HOWTO.html">http://tldp.org/HOWTO/Framebuffer-HOWTO.html</a></dd></dl>
+<dd> <a rel="nofollow" href="http://tldp.org/HOWTO/Framebuffer-HOWTO.html">http://tldp.org/HOWTO/Framebuffer-HOWTO.html</a></dd></dl>
 <dt> 2.</dt>
 <dd> Latest release of bootconf</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.courier-mta.org/bootconf/download/">http://www.courier-mta.org/bootconf/download/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.courier-mta.org/bootconf/download/">http://www.courier-mta.org/bootconf/download/</a></dd></dl>
 </dl>

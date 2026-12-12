@@ -4,6 +4,7 @@ name: "snd_component_add"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_component_add/"
+description: "snd_component_add - add a component string"
 ---
 
 snd_component_add - add a component string
@@ -15,7 +16,7 @@ snd_component_add - add a component string
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>soundcard structure</dd></dl>
+<dl><dd>soundcard structure</dd></dl>
  
 
  <i>component</i>

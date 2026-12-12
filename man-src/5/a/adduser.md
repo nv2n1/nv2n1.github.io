@@ -42,9 +42,9 @@ description: "/etc/adduser.conf – configuration file for"
 <dt><code>QUOTAUSER</code></dt>
 <dd>If set to a nonempty value, new users will have quotas copied from that user. The default is empty.</dd>
 <dt><code>NAME_REGEX</dt>
-<dd>User and group names are checked against this regular expression. If the name doesn&#8217;t match this regexp, user and group creation in adduser is refused unless &#8211;force-badname is set. With &#8211;force-badname set, only weak checks are performed. The default is the most conservative ^[a-z][-a-z0-9]*$. When &#8211;system is specified, NAME_REGEX_SYSTEM is used instead.</dd>
+<dd>User and group names are checked against this regular expression. If the name doesn&#8217;t match this regexp, user and group creation in adduser is refused unless --force-badname is set. With --force-badname set, only weak checks are performed. The default is the most conservative ^[a-z][-a-z0-9]*$. When --system is specified, NAME_REGEX_SYSTEM is used instead.</dd>
 <dt>NAME_REGEX_SYSTEM</dt>
-<dd>Names of system users are checked against this regular expression. If &#8211;system is supplied and the name doesn&#8217;t match this regexp, user creation in adduser is refused unless &#8211;force-badname is set. With &#8211;force-badname set, only weak checks are performed. The default is as for the default NAME_REGEX but also allowing uppercase letters.</dd>
+<dd>Names of system users are checked against this regular expression. If --system is supplied and the name doesn&#8217;t match this regexp, user creation in adduser is refused unless --force-badname is set. With --force-badname set, only weak checks are performed. The default is as for the default NAME_REGEX but also allowing uppercase letters.</dd>
 <dt>SKEL_IGNORE_REGEX</dt>
 <dd>Files in /etc/skel/ are checked against this regex, and not copied to the newly created home directory if they match. This is by default set to the regular expression matching files left over from unmerged config files (dpkg-(old|new|dist)).</dd>
 <dt>ADD_EXTRA_GROUPS</dt>

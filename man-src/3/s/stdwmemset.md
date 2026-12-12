@@ -4,6 +4,7 @@ name: "stdwmemset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdwmemset/"
+description: "std::wmemset - std::wmemset"
 ---
 
 std::wmemset - std::wmemset
@@ -49,13 +50,13 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;蕉蕉
+&nbsp;&nbsp;蕉蕉
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fills a buffer with a character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fills a buffer with a character 
 memset <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copies a certain amount of wide characters between two non-overlapping arrays 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copies a certain amount of wide characters between two non-overlapping arrays 
 wmemcpy <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copy-assigns the given value to N elements in a range 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copy-assigns the given value to N elements in a range 
 fill_n <i>(function template)</i> 

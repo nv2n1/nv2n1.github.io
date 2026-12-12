@@ -23,9 +23,9 @@ description: "moncmd – send commands to mon daemon and show the results."
 <dd> Read and execute commands from <i>file</i>.</dd>
 <dt><code>-l </code><i>username</i></dt>
 <dd> Supply <i>username</i> as the username while authenticating to the server.</dd>
-<dt><code>-s&nbsp;<wbr></code><i>server</i></dt>
+<dt><code>-s&nbsp;</code><i>server</i></dt>
 <dd> Connect to <i>server</i>.</dd>
-<dt><code>-p&nbsp;<wbr></code><i>port</i></dt>
+<dt><code>-p&nbsp;</code><i>port</i></dt>
 <dd> Use TCP port <i>port</i> when connecting to the server, instead of the default of 32777. </dd>
 </dl>
 <h2>MONITOR HOST</h2>

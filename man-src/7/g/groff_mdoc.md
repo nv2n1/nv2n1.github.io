@@ -19,130 +19,78 @@ description: "' macro is mandatory. If not specified, headers, footers and page 
 <li> <code>TROFF IDIOSYNCRASIES</code>
 <dl>
 <dt><code>&quot;Macro Usage&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Passing Space Characters in an Argument&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Trailing Blank Space Characters&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Escaping Special Characters&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Other Possible Pitfalls&quot;</code></dt>
-<dd></dd></dl>
+<dt><code>&quot;Passing Space Characters in an Argument&quot;</code></dt>
+<dt><code>&quot;Trailing Blank Space Characters&quot;</code></dt>
+<dt><code>&quot;Escaping Special Characters&quot;</code></dt>
+<dt><code>&quot;Other Possible Pitfalls&quot;</code></dt>
+</dl>
 <li> <code>A MANUAL PAGE TEMPLATE</code>
 <li> <code>CONVENTIONS</code>
 <li> <code>TITLE MACROS</code>
 <li> <code>INTRODUCTION OF MANUAL AND GENERAL TEXT DOMAINS</code>
 <dl>
 <dt><code>&quot;What&#8217;s in a Name&quot; &#8230;</code></dt>
-<dd>
-</dd><dt><code>&quot;General Syntax&quot;</code></dt>
-<dd></dd></dl>
+<dt><code>&quot;General Syntax&quot;</code></dt>
+</dl>
 <li> <code>MANUAL DOMAIN</code>
 <dl>
 <dt><code>&quot;Addresses&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Author Name&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Arguments&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Configuration Declarations (Section Four Only)&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Command Modifiers&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Defined Variables&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Errno&#8217;s&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Environment Variables&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Flags&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Function Declarations&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Function Types&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Functions (Library Routines)&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Function Arguments&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Return Values&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Exit Status&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Interactive Commands&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Library Names&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Literals&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Names&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Options&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Pathnames&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Standards&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Variable Types&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Variables&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Manual Page Cross References&quot;</code></dt>
-<dd></dd></dl>
+<dt><code>&quot;Author Name&quot;</code></dt>
+<dt><code>&quot;Arguments&quot;</code></dt>
+<dt><code>&quot;Configuration Declarations (Section Four Only)&quot;</code></dt>
+<dt><code>&quot;Command Modifiers&quot;</code></dt>
+<dt><code>&quot;Defined Variables&quot;</code></dt>
+<dt><code>&quot;Errno&#8217;s&quot;</code></dt>
+<dt><code>&quot;Environment Variables&quot;</code></dt>
+<dt><code>&quot;Flags&quot;</code></dt>
+<dt><code>&quot;Function Declarations&quot;</code></dt>
+<dt><code>&quot;Function Types&quot;</code></dt>
+<dt><code>&quot;Functions (Library Routines)&quot;</code></dt>
+<dt><code>&quot;Function Arguments&quot;</code></dt>
+<dt><code>&quot;Return Values&quot;</code></dt>
+<dt><code>&quot;Exit Status&quot;</code></dt>
+<dt><code>&quot;Interactive Commands&quot;</code></dt>
+<dt><code>&quot;Library Names&quot;</code></dt>
+<dt><code>&quot;Literals&quot;</code></dt>
+<dt><code>&quot;Names&quot;</code></dt>
+<dt><code>&quot;Options&quot;</code></dt>
+<dt><code>&quot;Pathnames&quot;</code></dt>
+<dt><code>&quot;Standards&quot;</code></dt>
+<dt><code>&quot;Variable Types&quot;</code></dt>
+<dt><code>&quot;Variables&quot;</code></dt>
+<dt><code>&quot;Manual Page Cross References&quot;</code></dt>
+</dl>
 <li> <code>GENERAL TEXT DOMAIN</code>
 <dl>
 <dt><code>&quot;AT&amp;T Macro&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;BSD Macro&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;NetBSD Macro&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;FreeBSD Macro&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;DragonFly Macro&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;OpenBSD Macro&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;BSD/OS Macro&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;UNIX Macro&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Emphasis Macro&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Font Mode&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Enclosure and Quoting Macros&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;No-</code>[or Normal Text Macro]</dt>
-<dd>
-</dd><dt><code>&quot;No-Space Macro&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Section Cross References&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Symbolics&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Mathematical Symbols&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;References and Citations&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Trade Names (or Acronyms and Type Names)&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Extended Arguments&quot;</code></dt>
-<dd></dd></dl>
+<dt><code>&quot;BSD Macro&quot;</code></dt>
+<dt><code>&quot;NetBSD Macro&quot;</code></dt>
+<dt><code>&quot;FreeBSD Macro&quot;</code></dt>
+<dt><code>&quot;DragonFly Macro&quot;</code></dt>
+<dt><code>&quot;OpenBSD Macro&quot;</code></dt>
+<dt><code>&quot;BSD/OS Macro&quot;</code></dt>
+<dt><code>&quot;UNIX Macro&quot;</code></dt>
+<dt><code>&quot;Emphasis Macro&quot;</code></dt>
+<dt><code>&quot;Font Mode&quot;</code></dt>
+<dt><code>&quot;Enclosure and Quoting Macros&quot;</code></dt>
+<dt><code>&quot;No-</code>[or Normal Text Macro]</dt>
+<dt><code>&quot;No-Space Macro&quot;</code></dt>
+<dt><code>&quot;Section Cross References&quot;</code></dt>
+<dt><code>&quot;Symbolics&quot;</code></dt>
+<dt><code>&quot;Mathematical Symbols&quot;</code></dt>
+<dt><code>&quot;References and Citations&quot;</code></dt>
+<dt><code>&quot;Trade Names (or Acronyms and Type Names)&quot;</code></dt>
+<dt><code>&quot;Extended Arguments&quot;</code></dt>
+</dl>
 <li> <code>PAGE STRUCTURE DOMAIN</code>
 <dl>
 <dt><code>&quot;Section Headers&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Subsection Headers&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Paragraphs and Line Spacing&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Keeps&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Examples and Displays&quot;</code></dt>
-<dd>
-</dd><dt><code>&quot;Lists and Columns&quot;</code></dt>
-<dd></dd></dl>
+<dt><code>&quot;Subsection Headers&quot;</code></dt>
+<dt><code>&quot;Paragraphs and Line Spacing&quot;</code></dt>
+<dt><code>&quot;Keeps&quot;</code></dt>
+<dt><code>&quot;Examples and Displays&quot;</code></dt>
+<dt><code>&quot;Lists and Columns&quot;</code></dt>
+</dl>
 <li> <code>MISCELLANEOUS MACROS</code>
 <li> <code>PREDEFINED STRINGS</code>
 <li> <code>DIAGNOSTICS</code>
@@ -259,7 +207,7 @@ test</pre>
 <p> Example:</p>
 <dl>
 <dt><code>.Xx </code> Aq foo Br q bar1 | bar2 [-test1 [-test2 | -test3] ] <code>&#8230;</code></dt>
-<dd></dd></dl>
+</dl>
 <dd>Except stated explicitly, all macros are parsed and callable. </dd>
 <p> Note that a macro takes effect up to the next nested macro. For example, `.<code>foo</code> &#8216; Aq bar doesn&#8217;t produce `<code>foo &lt;bar&gt;</code> &#8216; but `<code>foo Aq </code>bar &#8216; Consequently, a warning message is emitted for most commands if the first argument is a macro itself since it cancels the effect of the calling command completely. Another consequence is that quoting macros never insert literal quotes; `<code>foo &lt;bar&gt;</code> &#8216; has been produced by `.<code>&quot;foo</code> &#8216; &lt;bar&gt;&quot; . </p>
 <p> Most macros have a default width value which can be used to specify a label width ( &#8211;<code>width</code> or offset ( &#8211;<code>offset</code> for the `.</p>
@@ -399,8 +347,7 @@ test</pre>
 <p> Local, OS-specific additions might be found in the file mdoc.local look for strings named `volume-ds-XXX&#8217; (for the former type) and `volume-as-XXX&#8217; (for the latter type); `XXX&#8217; then denotes the keyword to be used with the `. &#8216; macro. </p>
 <p> This macro is neither callable nor parsed.</p>
 <dt><code>. </code> [Aq operating system ] [Aq release ]</dt>
-<dd>
-</dd><dd>If the first parameter is empty, the default ` &#8216; is used. This may be overridden in the local configuration file, mdoc.local In general, the name of the operating system should be the common acronym, e.g. <code>BSD</code> or <code>ATT</code> The release should be the standard release nomenclature for the system specified. In the following table, the possible second arguments for some predefined operating systems are listed. Similar to `. &#8216; local additions might be defined in mdoc.local look for strings named `operating-system-XXX-YYY&#8217; , where `XXX&#8217; is the acronym for the operating system and `YYY&#8217; the release ID.</dd>
+<dd>If the first parameter is empty, the default ` &#8216; is used. This may be overridden in the local configuration file, mdoc.local In general, the name of the operating system should be the common acronym, e.g. <code>BSD</code> or <code>ATT</code> The release should be the standard release nomenclature for the system specified. In the following table, the possible second arguments for some predefined operating systems are listed. Similar to `. &#8216; local additions might be defined in mdoc.local look for strings named `operating-system-XXX-YYY&#8217; , where `XXX&#8217; is the acronym for the operating system and `YYY&#8217; the release ID.</dd>
 <dl>
 <dt><code>ATT</code></dt>
 <dd>7th, 7, III, 3, V, V.2, V.3, V.4</dd>
@@ -477,9 +424,8 @@ test</pre>
 <p> The following punctuation characters are recognized by <code>-mdoc</code></p>
 <dl>
 <dt><code>. Ta </code><code>, Ta </code><code>: Ta </code><code>; Ta </code><code>(</code></dt>
-<dd>
-</dd><dt><code>) Ta </code><code>[ Ta </code><code>] Ta </code><code>? Ta </code><code>!</code></dt>
-<dd></dd></dl>
+<dt><code>) Ta </code><code>[ Ta </code><code>] Ta </code><code>? Ta </code><code>!</code></dt>
+</dl>
 <p> Troff is limited as a macro language, and has difficulty when presented with a string containing a member of the mathematical, logical or quotation set: </p>
 <blockquote>
 <pre>{+,-,/,*,%,&lt;,&gt;,&lt;=,&gt;=,=,==,&amp;,`,',&quot;}</pre>
@@ -595,8 +541,8 @@ test</pre>
 <dd><code>cfv</code></dd>
 <dt><code>.-s v t</code></dt>
 <dd>&#8211;<code>s v t</code></dd>
-<dt><code>.&#8211; ,</code></dt>
-<dd>&#8211;<code>&#8211;</code></dd>
+<dt><code>.-- ,</code></dt>
+<dd>&#8211;<code>--</code></dd>
 <dt><code>.-xyz ) ,</code></dt>
 <dd>&#8211;<code>xyz )</code></dd>
 <dt><code>.-|</code></dt>
@@ -902,8 +848,7 @@ test</pre>
 <dl>
 <dt><code>.</dt>
 <dt>./usr/share </code></dt>
-<dd>
-</dd><dd>/usr/share</dd>
+<dd>/usr/share</dd>
 <dt><code>./tmp/fooXXXXX ) . </code></dt>
 <dd>/tmp/fooXXXXX )</dd></dl>
 <p> The default width is 32n.</p>
@@ -1047,8 +992,7 @@ test</pre>
 <dl>
 <dt><code>.BSD BSD</dt>
 <dt>.BSD 4.3 . </code></dt>
-<dd>
-</dd><dd>BSD 4.3</dd>
+<dd>BSD 4.3</dd>
 <dt><code>.BSD -devel </code></dt>
 <dd>BSD -devel</dd></dl>
 <p> Ao version Ac will be prepended to the string `BSD &#8216; The following values for Ao release Ac are possible: </p>
@@ -1058,24 +1002,21 @@ test</pre>
 <dl>
 <dt><code>.Nx </code>Nx</dt>
 <dt><code>.Nx </code>1.4 .</dt>
-<dd>
-</dd><dd>Nx 1.4 .</dd></dl>
+<dd>Nx 1.4 .</dd></dl>
 <p> For possible values of Ao version Ac see the description of the `.command &#8216; above in section Sx TITLE MACROS .</p>
 <h3>FreeBSD Macro</h3>
 <blockquote><p><tt>Usage: .Fx </tt>[Ao version Ac &#8230;] </p></blockquote>
 <dl>
 <dt><code>.Fx </code>Fx</dt>
 <dt><code>.Fx </code>2.2 .</dt>
-<dd>
-</dd><dd>Fx 2.2 .</dd></dl>
+<dd>Fx 2.2 .</dd></dl>
 <p> For possible values of Ao version Ac see the description of the `.command &#8216; above in section Sx TITLE MACROS .</p>
 <h3>DragonFly Macro</h3>
 <blockquote><p><tt>Usage: .Dx </tt>[Ao version Ac &#8230;] </p></blockquote>
 <dl>
 <dt><code>.Dx </code>Dx</dt>
 <dt><code>.Dx </code>1.4 .</dt>
-<dd>
-</dd><dd>Dx 1.4 .</dd></dl>
+<dd>Dx 1.4 .</dd></dl>
 <p> For possible values of Ao version Ac see the description of the `.command &#8216; above in section Sx TITLE MACROS .</p>
 <h3>OpenBSD Macro</h3>
 <blockquote><p><tt>Usage: .Ox </tt>[Ao version Ac &#8230;] </p></blockquote>
@@ -1226,12 +1167,10 @@ test</pre>
 <dl>
 <dt><code>.Aq </code>Aq</dt>
 <dt><code>.Aq </code>ctype.h ) ,</dt>
-<dd>
-</dd><dd>Aq Pa ctype.h ) ,</dd>
+<dd>Aq Pa ctype.h ) ,</dd>
 <dt><code>.Bq </code>Bq</dt>
 <dt><code>.Bq </code><i>Greek , French .</i></dt>
-<dd>
-</dd><dd>Bq Em Greek , French .</dd>
+<dd>Bq Em Greek , French .</dd>
 <dt><code>.&#8220;&#8220;</dt>
 <dt>.&#8220;string abc .&#8221; </code></dt>
 <dd>&#8221; &#8221;</dd>
@@ -1242,8 +1181,7 @@ test</pre>
 <dd>mdoc `man&#8217; mdoc</dd>
 <dt><code>.Qq </code>Qq</dt>
 <dt><code>.Qq </code>string ) ,</dt>
-<dd>
-</dd><dd>Qq string ) ,</dd>
+<dd>Qq string ) ,</dd>
 <dt><code>.Qq </code>string <code>),</code></dt>
 <dd>Qq string Ns ),</dd>
 <dt><code>.&#8220;</dt>
@@ -1341,7 +1279,7 @@ test</pre>
 <dt><code> I </code><i>operation</i> <code>
  </code><i>count </i><code>
 </code></dt>
-<dd></dd></dl>
+</dl>
 </blockquote>
 <dd>Another one: </dd>
 <blockquote>
@@ -1356,7 +1294,7 @@ test</pre>
 <blockquote>
 <dl>
 <dt><code>S / </code><i>old_pattern </i> <code>/ </code><i>new_pattern</i> <code>/ </code>[<code>g</code> ]</dt>
-<dd></dd></dl>
+</dl>
 </blockquote>
 <dd>Another example of `. &#8216; and enclosure macros: Test the value of a variable. </dd>
 <blockquote>
@@ -1552,9 +1490,8 @@ Dash two here.
 <p> Produces: </p>
 <dl>
 <dt><code>Dash one goes here.</code></dt>
-<dd>
-</dd><dt><code>Dash two here.</code></dt>
-<dd></dd></dl>
+<dt><code>Dash two here.</code></dt>
+</dl>
 <dt><code>-enum</code></dt>
 <dd>An enumerated list. </dd>
 <blockquote>
@@ -1741,11 +1678,9 @@ manuals to other formats.
 <p> The table:</p>
 <dl>
 <dt><code>String Ta </code><code>Nroff Ta </code><code>Troff</code></dt>
-<dd>
-</dd><dt><code>&lt;= Ta </code>&lt;= Ta &lt;=</dt>
-<dd>
-</dd><dt><code>&gt;= Ta </code>&gt;= Ta &#038;gt=;</dt>
-<dd></dd></dl>
+<dt><code>&lt;= Ta </code>&lt;= Ta &lt;=</dt>
+<dt><code>&gt;= Ta </code>&gt;= Ta &#038;gt=;</dt>
+</dl>
 <p> was produced by: </p>
 <pre>.Bl -column -offset indent &quot;.Sy String&quot; &quot;.Sy Nroff&quot; &quot;.Sy Troff&quot;
 .It Sy String Ta Sy Nroff Ta Sy Troff
@@ -1803,13 +1738,11 @@ flag works in combination with a tag list.
 </blockquote>
 <p> It is neither callable nor parsed.</p>
 <dt><code>.Lk </code>To be written.</dt>
-<dd>
-</dd><dt><code>.Me </code>Exact usage unknown.</dt>
+<dt><code>.Me </code>Exact usage unknown.</dt>
 <dd>The documentation in the <code>-mdoc</code> source file describes it as a macro for &#8220;menu entries&#8221; </dd>
 <p> Its default width is 6n.</p>
 <dt><code>.Mt </code>To be written.</dt>
-<dd>
-</dd><dt><code>.Ot </code>Exact usage unknown.</dt>
+<dt><code>.Ot </code>Exact usage unknown.</dt>
 <dd>The documentation in the <code>-mdoc</code> source file describes it as &#8220;old function type (fortran)&#8221;</dd>
 <dt><code>. </code></dt>
 <dd>Activate (toggle) space mode. </dd>
@@ -1963,7 +1896,7 @@ flag works in combination with a tag list.
 </td>
 </tr>
 </table>
-<p> The names of the columns <code>Nroff</code> and <code>Troff</code> are a bit misleading; <code>Nroff</code> shows the <code>ASCII</code> representation, while <code>Troff</code> gives the best glyph form available. For example, a Unicode enabled <code>TTY &#8211; device will have proper glyph representations for all strings, whereas the</code> enhancement for a Latin1 <code>TTY &#8211; device is only the plus-minus sign.</code> </p>
+<p> The names of the columns <code>Nroff</code> and <code>Troff</code> are a bit misleading; <code>Nroff</code> shows the <code>ASCII</code> representation, while <code>Troff</code> gives the best glyph form available. For example, a Unicode enabled <code>TTY -- device will have proper glyph representations for all strings, whereas the</code> enhancement for a Latin1 <code>TTY -- device is only the plus-minus sign.</code> </p>
 <p> String names which consist of two characters can be written as `\*(xx&#8217; ; string names which consist of one character can be written as `\*x&#8217; A generic syntax for a string name of any length is `\*[xxx]&#8217; (this is a <code>GNU</code> <a href="/docs/linux/man/1-troff/">troff</a>(1) extension). # #===================================================================== #</p>
 <h2>Diagnostics</h2>
 <p>The debugging macro `.Db available &#8216; in previous versions of <code>-mdoc</code> has been removed since <code>GNU</code> <a href="/docs/linux/man/1-troff/">troff</a>(1) provides better facilities to check parameters; additionally, many error and warning messages have been added to this macro package, making it both more robust and verbose. </p>

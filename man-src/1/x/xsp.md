@@ -40,8 +40,7 @@ description: "XSP – Mono ASP.NET Web Server (xsp and xsp2)"
 <dt><i>&#8211;applications APPS</i></dt>
 <dd> A comma separated list of virtual directory and real directory for all the applications we want to manage with this server. The virtual and real dirs. are separated by a colon. The default value is &#8216;/:.&#8217;.</dd>
 <dt>Some examples:</dt>
-<dd>
-</dd><dt><code>&#8216;/:.&#8217;</code></dt>
+<dt><code>&#8216;/:.&#8217;</code></dt>
 <dd> The virtual / is mapped to the current directory.</dd>
 <dt><code>&#8216;/blog:../myblog&#8217;</code></dt>
 <dd> The virtual /blog is mapped to ../myblog</dd>
@@ -50,8 +49,7 @@ description: "XSP – Mono ASP.NET Web Server (xsp and xsp2)"
 <dt><code>myhost.someprovider.net:/blog:../myblog</code></dt>
 <dd> The virtual /blog at myhost.someprovider.net is mapped to ../myblog.</dd>
 <dt><i>&#8211;master</i></dt>
-<dd>
-</dd><dt>This instance will be used to by mod_mono to create ASP.NET</dt>
+<dt>This instance will be used to by mod_mono to create ASP.NET</dt>
 <dd> applications on demand. If this option is provided, there is no need to provide a list of applications to start. This applies only to mod-mono-server.exe. <i>&#8211;nonstop</i> By default xsp/mod-mono-server will stop processing requests when the return key is pressed. Use this to avoid this behavior.</dd>
 <dt><i>&#8211;no-hidden</i></dt>
 <dd> Do not protect hidden files/directories from being accessed by clients. Hidden files/directories are those with Hidden attribute on Windows and whose name starts with a dot on Unix. Any file/directory below a hidden directory is inacessible. This option turns the default behavior of protecting such locations off. If your application does not contain any hidden files/directories, you might want to use this option as the checking process has a per-request cost. AppSettings key name: MonoServerCheckHiddenFiles (a boolean accepting &#8216;true&#8217; or &#8216;false&#8217;)</dd>
@@ -71,36 +69,28 @@ description: "XSP – Mono ASP.NET Web Server (xsp and xsp2)"
 <pre>
         $ xsp --https --p12file server.p12 --pkpwd s3kr3t
 </pre>
-</dd><dt>
-</dt><dd>This option is only valid for XSP. For mod_mono you should configure Apache for SSL/TLS.</dd>
+</dd><dd>This option is only valid for XSP. For mod_mono you should configure Apache for SSL/TLS.</dd>
 <dt><i>&#8211;https-client-accept</i></dt>
 <dd> Like &#8211;https this enables HTTPS support on the server. However this option also send an &quot;invitation&quot; to clients to provide client-certificates to authenticate themselves. Client are free to provide, or not, a client certificate. Web application can detect if a client certificate is used and react accordingly. Most web browser will not send a client certificate unless they have been explicitly requested to do so.</dd>
-<dt>
-</dt><dd>This option is only valid for XSP. For mod_mono you should configure Apache for SSL/TLS.</dd>
+<dd>This option is only valid for XSP. For mod_mono you should configure Apache for SSL/TLS.</dd>
 <dt><i>&#8211;https-client-require</i></dt>
 <dd> Like &#8211;https this enables HTTPS support on the server. However this option also <code>requires </code> clients to use client-certificates to authenticate themselves. Client who do not provide client certificates will receive an error. Note that client may send an empty certificate structure so web application should check the certificate content.</dd>
-<dt>
-</dt><dd>This option is only valid for XSP. For mod_mono you should configure Apache for SSL/TLS.</dd>
+<dd>This option is only valid for XSP. For mod_mono you should configure Apache for SSL/TLS.</dd>
 <dt><i>&#8211;p12file FILENAME</i></dt>
 <dd> Used to specify the PKCS#12 file to use. This file includes both the X.509 certificate and the private key required to encrypt the HTTP traffic.</dd>
-<dt>
-</dt><dd>This option is only valid for XSP. For mod_mono you should configure Apache for SSL/TLS.</dd>
+<dd>This option is only valid for XSP. For mod_mono you should configure Apache for SSL/TLS.</dd>
 <dt><i>&#8211;cert FILENAME</i></dt>
 <dd> Used to specify the server X.509 certificate file. This is normally used with the &#8211;pkfile.</dd>
-<dt>
-</dt><dd>This option is only valid for XSP. For mod_mono you should configure Apache for SSL/TLS.</dd>
+<dd>This option is only valid for XSP. For mod_mono you should configure Apache for SSL/TLS.</dd>
 <dt><i>&#8211;pkfile FILENAME</i></dt>
 <dd> Used to specify the path to the private keyfile. The PVK format isn&#8217;t very secure and you should use the PKCS#12 format (&#8211;p12file option) to store new private keys.</dd>
-<dt>
-</dt><dd>This option is only valid for XSP. For mod_mono you should configure Apache for SSL/TLS.</dd>
+<dd>This option is only valid for XSP. For mod_mono you should configure Apache for SSL/TLS.</dd>
 <dt><i>&#8211;pkpwd PASSWORD</i></dt>
 <dd> If your private key is password protected, PASSWORD is the password used to decote the private key. This option works for both PVK and PKCS#12 formats.</dd>
-<dt>
-</dt><dd>This option is only valid for XSP. For mod_mono you should configure Apache for SSL/TLS.</dd>
+<dd>This option is only valid for XSP. For mod_mono you should configure Apache for SSL/TLS.</dd>
 <dt><i>&#8211;protocol PROTOCOL</i></dt>
 <dd> Specifies which protocols are available for encrypting the communications. The possible values are Default, Tls and Ssl3. <code>Ssl2 isn&#8217;t supported.</code> The default value is &quot;Default&quot; which auto-detect the client protocol and adjust the server protocol accordingly.</dd>
-<dt>
-</dt><dd>This option is only valid for XSP. For mod_mono you should configure Apache for SSL/TLS.</dd>
+<dd>This option is only valid for XSP. For mod_mono you should configure Apache for SSL/TLS.</dd>
 <dt><i>&#8211;terminate (mod-mono-server only)</i></dt>
 <dd> Gracefully terminates a running mod-mono-server instance. All other options but &#8211;filename or &#8211;address and &#8211;port are ignored if this option is provided.</dd>
 <dt><i>&#8211;version</i></dt>

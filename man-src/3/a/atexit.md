@@ -50,21 +50,21 @@ int atexit(void (*function)(void));
 <h2>EXAMPLES</h2>
 <p> #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;unistd.h&gt; </p>
 <p> void bye(void) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;That was all, folks
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;That was all, folks
 &quot;); } </p>
 <p> int main(void) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;long a;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int i; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;a&nbsp;=&nbsp;sysconf(_SC_ATEXIT_MAX);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;ATEXIT_MAX&nbsp;=&nbsp;%ld
+&nbsp;&nbsp;&nbsp;&nbsp;long a;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int i; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;a&nbsp;=&nbsp;sysconf(_SC_ATEXIT_MAX);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;ATEXIT_MAX&nbsp;=&nbsp;%ld
 &quot;, a); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;i&nbsp;=&nbsp;atexit(bye);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(i&nbsp;!=&nbsp;0)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;cannot set exit function
+<p>&nbsp;&nbsp;&nbsp;&nbsp;i&nbsp;=&nbsp;atexit(bye);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(i&nbsp;!=&nbsp;0)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;cannot set exit function
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code>_exit</code>(2), <code><a href="/docs/linux/man/3-dlopen/">dlopen</a></code>(3), <code><a href="/docs/linux/man/3-exit/">exit</a></code>(3), <code>on_exit</code>(3)</p>
 <h2>COLOPHON</h2>

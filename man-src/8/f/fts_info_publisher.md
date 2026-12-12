@@ -4,6 +4,7 @@ name: "fts_info_publisher"
 section: "8"
 letter: "f"
 url: "/docs/linux/man/8-fts_info_publisher/"
+description: "fts_info_publisher"
 ---
 
 fts_info_publisher

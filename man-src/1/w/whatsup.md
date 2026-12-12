@@ -17,74 +17,74 @@ description: "whatsup – list up and/or down nodes in a cluster"
 <p> The exit value of <code>whatsup</code> depends on the options performed on the command line. If the default &#8211;updown option is used, the exit value will be 0 if the command succeeds without error. If the &#8211;up option is used and no nodes are specified via the command line or standard input, the exit value will be 0 if all cluster nodes are up. If nodes are specified via the command line or standard input, the exit value wil be 0 if all the specified nodes are up. The behavior is similar for the &#8211;down option. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print help and exit</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Print version and exit</dd>
-<dt><code>-o </code><i>STRING</i>, <code>&#8211;hostname</code>=<i>STRING</i></dt>
+<dt><code>-o </code><i>STRING</i>, <code>--hostname</code>=<i>STRING</i></dt>
 <dd> server hostname (default=localhost)</dd>
-<dt><code>-p </code><i>INT</i>, <code>&#8211;port</code>=<i>INT</i></dt>
+<dt><code>-p </code><i>INT</i>, <code>--port</code>=<i>INT</i></dt>
 <dd> server port (default=8649)</dd>
-<dt><code>-b, &#8211;updown</code></dt>
+<dt><code>-b, --updown</code></dt>
 <dd> List both up and down nodes (default)</dd>
-<dt><code>-u, &#8211;up</code></dt>
+<dt><code>-u, --up</code></dt>
 <dd> List only up nodes</dd>
-<dt><code>-d, &#8211;down</code></dt>
+<dt><code>-d, --down</code></dt>
 <dd> List only down nodes</dd>
-<dt><code>-t, &#8211;count</code></dt>
+<dt><code>-t, --count</code></dt>
 <dd> List only node counts</dd>
-<dt><code>-q, &#8211;hostrange</code></dt>
+<dt><code>-q, --hostrange</code></dt>
 <dd> List nodes in hostrange format (default)</dd>
-<dt><code>-c, &#8211;comma</code></dt>
+<dt><code>-c, --comma</code></dt>
 <dd> List nodes in comma separated list</dd>
-<dt><code>-n, &#8211;newline</code></dt>
+<dt><code>-n, --newline</code></dt>
 <dd> List nodes in newline separated list</dd>
-<dt><code>-s, &#8211;space</code></dt>
+<dt><code>-s, --space</code></dt>
 <dd> List nodes in space separated list</dd>
-<dt><code>-m, &#8211;module</code></dt>
+<dt><code>-m, --module</code></dt>
 <dd> Use a specific backend module for up-down calculations.</dd>
-<dt><code>-r, &#8211;last-up-time</code></dt>
+<dt><code>-r, --last-up-time</code></dt>
 <dd> Output last known up time of nodes and their current up or down state. This option may not be available on some configurations.</dd>
-<dt><code>-l, &#8211;log</code></dt>
+<dt><code>-l, --log</code></dt>
 <dd> Enter <code>whatsup</code> logging mode. <code>Whatsup </code> will regularly poll the backend tool to calculate up-down state changes and output them to the appropriate output.</dd>
-<dt><code>-f, &#8211;log-file</code></dt>
+<dt><code>-f, --log-file</code></dt>
 <dd> Specify the log file <code>Whatsup</code> should output logging information to. If not specified, defaults to stdout.</dd>
-<dt><code>-e, &#8211;log-poll</code></dt>
+<dt><code>-e, --log-poll</code></dt>
 <dd> Specify the length in seconds the log mode of <code>whatsup</code> should regularly poll. Default is 30 seconds.</dd>
-<dt><code>-M, &#8211;monitor</code></dt>
+<dt><code>-M, --monitor</code></dt>
 <dd> Monitor up-down state changes through event monitoring.</dd></dl>
 <h2>HOST RANGES</h2>
 <p> As noted in sections above, <code>whatsup</code> accepts ranges of hostnames in the general form: prefix[n-m,l-k,&#8230;], where n &lt; m and l &lt; k, etc., as an alternative to explicit lists of hosts. This form should not be confused with regular expression character classes (also denoted by &#8220;[]&#8221;). For example, foo[19] does not represent foo1 or foo9, but rather represents a degenerate range: foo19. </p>
 <p> This range syntax is meant only as a convenience on clusters with a prefixNN naming convention and specification of ranges should not be considered necessary &#8212; the list foo1,foo9 could be specified as such, or by the range foo[1,9]. </p>
 <p> Some examples of range usage follow: </p>
 <p> List all nodes among foo01,foo02,&#8230;,foo05 that are up and down<br/>
-&nbsp;<wbr>whatsup foo[01-05] </p>
+&nbsp;whatsup foo[01-05] </p>
 <p> List all nodes among foo7,foo9,foo10 that are up and down<br/>
-&nbsp;<wbr>whatsup foo[7,9-10] </p>
+&nbsp;whatsup foo[7,9-10] </p>
 <p> As a reminder to the reader, some shells will interpret brackets (&#8216;[&#8216; and &#8216;]&#8217;) for pattern matching. Depending on your shell, it may be necessary to enclose ranged lists within quotes. For example, in tcsh, the above two examples should be executed as: </p>
-<p>&nbsp;<wbr>whatsup&nbsp;<wbr>&quot;foo[01-05]&quot;<br/>
-&nbsp;<wbr>whatsup&nbsp;<wbr>&quot;foo[7,9-10]&quot; </p>
+<p>&nbsp;whatsup&nbsp;&quot;foo[01-05]&quot;<br/>
+&nbsp;whatsup&nbsp;&quot;foo[7,9-10]&quot; </p>
 <h2>EXAMPLES</h2>
 <p> List all nodes that are up and down.<br/>
-&nbsp;<wbr>&nbsp;<wbr>whatsup </p>
+&nbsp;&nbsp;whatsup </p>
 <p> List all nodes that are down<br/>
-&nbsp;<wbr>&nbsp;<wbr>whatsup -d </p>
+&nbsp;&nbsp;whatsup -d </p>
 <p> List all nodes among foo[0-20] that are down<br/>
-&nbsp;<wbr>&nbsp;<wbr>whatsup -d foo[0-20] </p>
+&nbsp;&nbsp;whatsup -d foo[0-20] </p>
 <p> List all nodes that are up and down by their alternate names<br/>
-&nbsp;<wbr>&nbsp;<wbr>whatsup -a </p>
+&nbsp;&nbsp;whatsup -a </p>
 <p> List all nodes among foo[5-25] that are up by their alternate names<br/>
-&nbsp;<wbr>&nbsp;<wbr>whatsup -u -a foo[5-25] </p>
-<p> List all nodes that are up in comma separated lists.<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></p>
-<p>&nbsp;<wbr>&nbsp;<wbr>whatsup -u -c </p>
+&nbsp;&nbsp;whatsup -u -a foo[5-25] </p>
+<p> List all nodes that are up in comma separated lists.<tt>&nbsp;&nbsp;&nbsp;</tt></p>
+<p>&nbsp;&nbsp;whatsup -u -c </p>
 <p> List all nodes that are up among the nodes foo2, foo4, and foo8<br/>
-&nbsp;<wbr>&nbsp;<wbr>whatsup -u foo2,foo4,foo8 </p>
+&nbsp;&nbsp;whatsup -u foo2,foo4,foo8 </p>
 <p> Only output the number of nodes that are up and down<br/>
-&nbsp;<wbr>&nbsp;<wbr>whatsup -t </p>
+&nbsp;&nbsp;whatsup -t </p>
 <p> Only output the number of up nodes<br/>
-&nbsp;<wbr>&nbsp;<wbr>whatsup -u -t </p>
+&nbsp;&nbsp;whatsup -u -t </p>
 <p> Only output the number of up nodes among foo[5-25]<br/>
-&nbsp;<wbr>&nbsp;<wbr>whatsup -u -t foo[5-25]</p>
+&nbsp;&nbsp;whatsup -u -t foo[5-25]</p>
 <h2>FILES</h2>
 <p> /usr/bin/whatsup</p>
 <h2>SEE ALSO</h2>

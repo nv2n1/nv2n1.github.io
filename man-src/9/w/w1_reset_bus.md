@@ -13,8 +13,7 @@ description: "w1_reset_bus – Issues a reset bus sequence."
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the master device</dd></dl>
+<dd>the master device</dd></dl>
 <h2>Return</h2>
 <p>0=Device present, 1=No device present or error</p>
 <h2>Author</h2>

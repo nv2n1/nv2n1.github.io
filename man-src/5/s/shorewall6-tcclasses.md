@@ -94,10 +94,10 @@ description: "tcclasses – Shorewall6 file to define HTB and HFSC classes"
 <dd>Shorewall attaches an SFQ queuing discipline to each leaf HTB class. SFQ ensures that each flow gets equal access to the interface. The default definition of a flow corresponds roughly to a Netfilter connection. So if one internal system is running BitTorrent, for example, it can have lots of &#8216;flows&#8217; and can thus take up a larger share of the bandwidth than a system having only a single active connection. The <code>flow</code> classifier (module cls_flow) works around this by letting you define what a &#8216;flow&#8217; is. The classifier must be used carefully or it can block off all traffic on an interface! The flow option can be specified for an HTB leaf class (one that has no sub-classes). We recommend that you use the following:</dd>
 <dl>
 <dd>Shaping internet-bound traffic:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>flow=nfct-src</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;flow=nfct-src</dd></dl>
 <dl>
 <dd>Shaping traffic bound for your local net:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>flow=dst</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;flow=dst</dd></dl>
 <p> These will cause a &#8216;flow&#8217; to consists of the traffic to/from each internal system. When more than one key is give, they must be enclosed in parenthesis and separated by commas. To see a list of the possible flow keys, run this command: <code>tc filter add flow help</code> Those that begin with &quot;nfct-&quot; are Netfilter connection tracking fields. As shown above, we recommend flow=nfct-src; that means that we want to use the source IP address <i>before NAT</i> as the key.</dl>
 <p> pfifo</p>
 <dl>

@@ -79,7 +79,7 @@ machine example.net login apt password debian</pre>
 <h2>Author</h2>
 <p><code>APT team</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>Notes</h2>
 <dl>
 <dt> 1.</dt>

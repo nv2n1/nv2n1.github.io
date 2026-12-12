@@ -4,6 +4,7 @@ name: "ncl_wmsetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_wmsetr/"
+description: "WMSETR - Sets the value of an internal parameter of type REAL."
 ---
 
 WMSETR - Sets the value of an internal parameter of type REAL.

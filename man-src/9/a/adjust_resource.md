@@ -4,6 +4,7 @@ name: "adjust_resource"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-adjust_resource/"
+description: "adjust_resource - modify a resource's start and size"
 ---
 
 adjust_resource - modify a resource's start and size
@@ -15,7 +16,7 @@ adjust_resource - modify a resource's start and size
 <h2>Arguments</h2>
 
 <i>res</i>
-<dl><dd></dd><dd>resource to modify</dd></dl>
+<dl><dd>resource to modify</dd></dl>
  
 
  <i>start</i>

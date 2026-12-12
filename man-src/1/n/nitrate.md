@@ -5,6 +5,7 @@ name: "nitrate"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nitrate/"
+description: "nitrate - Command line interpreter for the Nitrate Python API"
 ---
 
 nitrate - Command line interpreter for the Nitrate Python API

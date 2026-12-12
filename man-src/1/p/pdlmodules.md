@@ -4,6 +4,7 @@ name: "pdlmodules"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pdlmodules/"
+description: "PDL::Modules - A guide to PDL's module reference."
 ---
 
 PDL::Modules - A guide to PDL's module reference. 
@@ -118,34 +119,34 @@ PDL::Modules - A guide to PDL's module reference.
 </dt><dd>Multidimensional root-finding.
 </dd><dt>PDL::GSL::RNG
 </dt><dd>RNG and randist.</dd></dl><h3>Special Functions</h3><dl><dt>PDL::GSL::AIRY
-</dt><dd></dd><dt>PDL::GSL::BESSEL
-</dt><dd></dd><dt>PDL::GSL::CLAUSEN
-</dt><dd></dd><dt>PDL::GSL::COULOMB
-</dt><dd></dd><dt>PDL::GSL::COUPLING
-</dt><dd></dd><dt>PDL::GSL::DAWSON
-</dt><dd></dd><dt>PDL::GSL::DEBYE
-</dt><dd></dd><dt>PDL::GSL::DILOG
-</dt><dd></dd><dt>PDL::GSL::ELEMENTARY
-</dt><dd></dd><dt>PDL::GSL::ELLINT
-</dt><dd></dd><dt>PDL::GSL::ELLJAC
-</dt><dd></dd><dt>PDL::GSL::ERF
-</dt><dd></dd><dt>PDL::GSL::EXP
-</dt><dd></dd><dt>PDL::GSL::EXPINT
-</dt><dd></dd><dt>PDL::GSL::FERMI_DIRAC
-</dt><dd></dd><dt>PDL::GSL::GAMMA
-</dt><dd></dd><dt>PDL::GSL::GEGENBAUER
-</dt><dd></dd><dt>PDL::GSL::HYPERG
-</dt><dd></dd><dt>PDL::GSL::LAGUERRE
-</dt><dd></dd><dt>PDL::GSL::LEGENDRE
-</dt><dd></dd><dt>PDL::GSL::LOG
-</dt><dd></dd><dt>PDL::GSL::POLY
-</dt><dd></dd><dt>PDL::GSL::POW_INT
-</dt><dd></dd><dt>PDL::GSL::PSI
-</dt><dd></dd><dt>PDL::GSL::SYNCHROTRON
-</dt><dd></dd><dt>PDL::GSL::TRANSPORT
-</dt><dd></dd><dt>PDL::GSL::TRIG
-</dt><dd></dd><dt>PDL::GSL::ZETA
-</dt><dd></dd></dl><h2>Fitting Functions</h2><dl><dt>PDL::Fit::Gaussian
+</dt><dt>PDL::GSL::BESSEL
+</dt><dt>PDL::GSL::CLAUSEN
+</dt><dt>PDL::GSL::COULOMB
+</dt><dt>PDL::GSL::COUPLING
+</dt><dt>PDL::GSL::DAWSON
+</dt><dt>PDL::GSL::DEBYE
+</dt><dt>PDL::GSL::DILOG
+</dt><dt>PDL::GSL::ELEMENTARY
+</dt><dt>PDL::GSL::ELLINT
+</dt><dt>PDL::GSL::ELLJAC
+</dt><dt>PDL::GSL::ERF
+</dt><dt>PDL::GSL::EXP
+</dt><dt>PDL::GSL::EXPINT
+</dt><dt>PDL::GSL::FERMI_DIRAC
+</dt><dt>PDL::GSL::GAMMA
+</dt><dt>PDL::GSL::GEGENBAUER
+</dt><dt>PDL::GSL::HYPERG
+</dt><dt>PDL::GSL::LAGUERRE
+</dt><dt>PDL::GSL::LEGENDRE
+</dt><dt>PDL::GSL::LOG
+</dt><dt>PDL::GSL::POLY
+</dt><dt>PDL::GSL::POW_INT
+</dt><dt>PDL::GSL::PSI
+</dt><dt>PDL::GSL::SYNCHROTRON
+</dt><dt>PDL::GSL::TRANSPORT
+</dt><dt>PDL::GSL::TRIG
+</dt><dt>PDL::GSL::ZETA
+</dt></dl><h2>Fitting Functions</h2><dl><dt>PDL::Fit::Gaussian
 </dt><dd>Fit gaussian curves.
 </dd><dt>PDL::Fit::Polynomial
 </dt><dd>Fit polynomials.

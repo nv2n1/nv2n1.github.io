@@ -33,7 +33,7 @@ RPP_STDIN force read of passphrase from stdin</pre>
 <h2>Files</h2>
 <dl>
 <dt><code>/dev/tty </code></dt>
-<dd></dd></dl>
+</dl>
 <h2>Examples</h2>
 <p>The following code fragment will read a passphrase from /dev/tty into the buffer Fa passbuf . </p>
 <blockquote>

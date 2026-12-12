@@ -4,6 +4,7 @@ name: "std__detail_stateseq"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std__detail_stateseq/"
+description: "std::__detail::_StateSeq -"
 ---
 
 std::__detail::_StateSeq -

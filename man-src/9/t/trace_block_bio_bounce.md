@@ -13,8 +13,7 @@ description: "trace_block_bio_bounce – used bounce buffer when processing bloc
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>queue holding the block operation</dd></dl>
+<dd>queue holding the block operation</dd></dl>
 <p> <i>bio</i></p>
 <dl>
 <dd>block operation</dd></dl>

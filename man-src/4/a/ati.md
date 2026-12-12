@@ -12,7 +12,7 @@ description: "ati – ATI video driver"
 <pre><code>Section &#34;Device&#34;</code>
 <code> Identifier &#34;</code><i>devname</i><code>&#34;</code>
 <code> Driver &#34;ati&#34;</code>
-&nbsp;<wbr>&nbsp;...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>ati</code> is an Xorg wrapper driver for ATI video cards. It autodetects whether your hardware has a Radeon, Rage 128, or Mach64 or earlier class of chipset, and loads the <a href="/docs/linux/man/4-radeon/">radeon</a>(4), <a href="/docs/linux/man/4-r128/">r128</a>(4), or mach64 driver as appropriate.</p>

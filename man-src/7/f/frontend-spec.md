@@ -17,8 +17,7 @@ description: "frontend-spec – interface between jw and its frontends"
 <dt><code> $1 </code></dt>
 <dd>The command line parameter, specifying which information to return. It can take the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>centralized-catalog</code></dt>
 <dd>The frontend must return the DTD-specific centralized catalog name. Centralized catalogs normally reside in <i>/etc/sgml</i> and provide the location of all the catalog files useful for handling this input type (the catalog for the DTD, the catalog for the stylesheets, the catalog for the entities,</dd>
 <dt><code>style-sheet</code></dt>

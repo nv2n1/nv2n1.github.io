@@ -78,10 +78,8 @@ description: "svgalib.mach32 – Information on the Mach32 chipset driver"
 <p> Finally, for your convenience there exist: </p>
 <dl>
 <dt><code>vendor ati</code></dt>
-<dd>
-</dd><dt><code>vendor dell</code></dt>
-<dd>
-</dd><dt><code>vendor ast</code></dt>
+<dt><code>vendor dell</code></dt>
+<dt><code>vendor ast</code></dt>
 <dd>These are macros that expand to settings for <code>svgaclocks</code>, <code>ramdac</code>, <code>misc_ctl</code>, and <code>mach32eeprom</code> that are usually correct for ATI, Dell, AST cards. Be aware that they really work like macros. That is, they override any setting of <code>svgaclocks</code>, <code>ramdac</code>, <code>misc_ctl</code>, and <code>mach32eeprom</code> made before them and individual aspects will be changed by a following <code>svgaclocks</code>, <code>ramdac</code>, <code>misc_ctl</code>, and <code>mach32eeprom</code> command. </dd>
 <p> Note that the <code>mach32eeprom ignore</code> required for some Dell cards requires you to include explicit timings for Mach32 modes other than 640x480x256. The <i>mach32/mach32.std-modes</i> file in the svgalib distribution contains recommendations for modes from ATI. </p>
 <p> I heard about a bug in some ATI chipsets returning wrong memory amounts configs. (But cannot confirm that) </p>
@@ -89,8 +87,7 @@ description: "svgalib.mach32 – Information on the Mach32 chipset driver"
 <dt><code>chipset Mach32 </code><i>chiptype memory</i></dt>
 <dd>where <i>chiptype</i> is the sum of at exactly one value from each of the following two groups </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>128</code></dt>
 <dd>use no memory aperture.</dd>
 <dt><code>160</code></dt>
@@ -140,8 +137,7 @@ description: "svgalib.mach32 – Information on the Mach32 chipset driver"
 <dt><code>latch </code><i>number</i></dt>
 <dd>where <i>number</i> is the sum of zero or more of the following numbers:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>128</code></dt>
 <dd>VRAM serial delay latch enable, DRAM latch bits 63 &#8211; 0 enable.</dd>
 <dt><code>4096</code></dt>
@@ -189,8 +185,7 @@ description: "svgalib.mach32 – Information on the Mach32 chipset driver"
 <dt><code>mach32eeprom </code><i>subcommand1</i><code> [</code><i>subcommand2</i><code>&#8230;]</code></dt>
 <dd>At least one <i>subcommand</i> is needed. Valid <i>subcommands</i> are: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ignore</code></dt>
 <dd>Don&#8217;t complain about checksum and don&#8217;t use any EEPROM contents.</dd>
 <dt><code>useaperture</code></dt>

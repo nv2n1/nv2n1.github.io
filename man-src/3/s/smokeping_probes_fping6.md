@@ -4,6 +4,7 @@ name: "smokeping_probes_fping6"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_fping6/"
+description: "Smokeping::probes::FPing6 - FPing6 Probe for SmokePing"
 ---
 
 Smokeping::probes::FPing6 - FPing6 Probe for SmokePing 

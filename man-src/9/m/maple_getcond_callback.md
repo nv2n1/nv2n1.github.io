@@ -13,8 +13,7 @@ description: "maple_getcond_callback – setup handling MAPLE_COMMAND_GETCOND"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device responding</dd></dl>
+<dd>device responding</dd></dl>
 <p> <i>callback</i></p>
 <dl>
 <dd>handler callback</dd></dl>

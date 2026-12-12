@@ -14,32 +14,19 @@ description: "memcached_generate_hash – Generating hash values directly"
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
 <dt><code>memcached_hash_t</code></dt>
-<dd>
-</dd><dt><code>uint32_t memcached_generate_hash_value(const char</code><i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, <i>memcached_hash_t</i><i>&nbsp;<wbr>hash_algorithm</i>)</dt>
-<dd>
-</dd><dt><code>uint32_t memcached_generate_hash(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>)</dt>
-<dd>
-</dd><dt><code>MEMCACHED_HASH_DEFAULT</code></dt>
-<dd>
-</dd><dt><code>MEMCACHED_HASH_MD5</code></dt>
-<dd>
-</dd><dt><code>MEMCACHED_HASH_CRC</code></dt>
-<dd>
-</dd><dt><code>MEMCACHED_HASH_FNV1_64</code></dt>
-<dd>
-</dd><dt><code>MEMCACHED_HASH_FNV1A_64</code></dt>
-<dd>
-</dd><dt><code>MEMCACHED_HASH_FNV1_32</code></dt>
-<dd>
-</dd><dt><code>MEMCACHED_HASH_FNV1A_32</code></dt>
-<dd>
-</dd><dt><code>MEMCACHED_HASH_JENKINS</code></dt>
-<dd>
-</dd><dt><code>MEMCACHED_HASH_MURMUR</code></dt>
-<dd>
-</dd><dt><code>MEMCACHED_HASH_HSIEH</code></dt>
-<dd>
-</dd><dt><code>MEMCACHED_HASH_MURMUR3</code></dt>
+<dt><code>uint32_t memcached_generate_hash_value(const char</code><i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, <i>memcached_hash_t</i><i>&nbsp;hash_algorithm</i>)</dt>
+<dt><code>uint32_t memcached_generate_hash(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>)</dt>
+<dt><code>MEMCACHED_HASH_DEFAULT</code></dt>
+<dt><code>MEMCACHED_HASH_MD5</code></dt>
+<dt><code>MEMCACHED_HASH_CRC</code></dt>
+<dt><code>MEMCACHED_HASH_FNV1_64</code></dt>
+<dt><code>MEMCACHED_HASH_FNV1A_64</code></dt>
+<dt><code>MEMCACHED_HASH_FNV1_32</code></dt>
+<dt><code>MEMCACHED_HASH_FNV1A_32</code></dt>
+<dt><code>MEMCACHED_HASH_JENKINS</code></dt>
+<dt><code>MEMCACHED_HASH_MURMUR</code></dt>
+<dt><code>MEMCACHED_HASH_HSIEH</code></dt>
+<dt><code>MEMCACHED_HASH_MURMUR3</code></dt>
 <dd>
 <p> Compile and link with -lmemcachedutil -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

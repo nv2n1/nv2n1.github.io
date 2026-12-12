@@ -13,8 +13,7 @@ description: "ata_exec_internal – execute libata internal command"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>Device to which the command is sent</dd></dl>
+<dd>Device to which the command is sent</dd></dl>
 <p> <i>tf</i></p>
 <dl>
 <dd>Taskfile registers for the command and the result</dd></dl>

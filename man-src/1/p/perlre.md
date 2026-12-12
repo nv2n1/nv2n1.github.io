@@ -5,6 +5,7 @@ name: "perlre"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlre/"
+description: "perlre - Perl regular expressions"
 ---
 
 perlre - Perl regular expressions 
@@ -624,10 +625,10 @@ pos = 6;
 &nbsp; 
 &nbsp; 
 &nbsp; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; 
+&nbsp;&nbsp;&nbsp;&nbsp; 
 &nbsp; 
 &nbsp; 
-&nbsp;<wbr>&nbsp; There is no limit to the number of captured substrings that you may use. Groups are numbered with the leftmost open parenthesis being number 1, <i>etc</i>. If a group did not match, the associated backreference won't match either. (This can happen if the group is optional, or in a different branch of an alternation.) You can omit the <tt>&quot;g&quot;</tt>, and write <tt>&quot;\1&quot;</tt>, <i>etc</i>, but there are some issues with this form, described below. 
+&nbsp;&nbsp; There is no limit to the number of captured substrings that you may use. Groups are numbered with the leftmost open parenthesis being number 1, <i>etc</i>. If a group did not match, the associated backreference won't match either. (This can happen if the group is optional, or in a different branch of an alternation.) You can omit the <tt>&quot;g&quot;</tt>, and write <tt>&quot;\1&quot;</tt>, <i>etc</i>, but there are some issues with this form, described below. 
 
  You can also refer to capture groups relatively, by using a negative number, so that <tt>&quot;\g-1&quot;</tt> and <tt>&quot;\g{-1}&quot;</tt> both refer to the immediately preceding capture group, and <tt>&quot;\g-2&quot;</tt> and <tt>&quot;\g{-2}&quot;</tt> both refer to the group before it. For example: 
 
@@ -757,8 +758,7 @@ s / ^([^] *)*([^] *) / $2 $1 / ;
  qr/First part of a long regex(?#
    )remaining part/
 </dd><dt>&quot;(?adlupimnsx-imnsx)&quot;
-</dt><dd>
-</dd><dt>&quot;(?^alupimnsx)&quot;
+</dt><dt>&quot;(?^alupimnsx)&quot;
 </dt><dd> Zero or more embedded pattern-match modifiers, to be turned on (or turned off if preceded by <tt>&quot;-&quot;</tt>) for the remainder of the pattern or the remainder of the enclosing pattern group (if any). 
  This is particularly useful for dynamically-generated patterns, such as those read in from a configuration file, taken from an argument, or specified in a table somewhere. Consider the case where some patterns want to be case-sensitive and some do not: The case-insensitive ones merely need to include <tt>&quot;(?i)&quot;</tt> at the front of the pattern. For example: 
 $pattern = "foobar";
@@ -793,10 +793,8 @@ if (/ $pattern /) {
  Note also that the <tt>&quot;p&quot;</tt> modifier is special in that its presence anywhere in a pattern has a global effect. 
  Having zero modifiers makes this a no-op (so why did you specify it, unless it's generated code), and starting in v5.30, warns under <tt>&quot;use re 'strict'&quot;</tt>.
 </dd><dt>&quot;(?:<i>pattern</i>)&quot;
-</dt><dd>
-</dd><dt>&quot;(?adluimnsx-imnsx:<i>pattern</i>)&quot;
-</dt><dd>
-</dd><dt>&quot;(?^aluimnsx:<i>pattern</i>)&quot;
+</dt><dt>&quot;(?adluimnsx-imnsx:<i>pattern</i>)&quot;
+</dt><dt>&quot;(?^aluimnsx:<i>pattern</i>)&quot;
 </dt><dd> This is for clustering, not capturing; it groups subexpressions like <tt>&quot;()&quot;</tt>, but doesn't make backreferences as <tt>&quot;()&quot;</tt> does. So 
  <pre>
     @fields = split(/\b(?:a|b|c)\b/)
@@ -857,27 +855,20 @@ if (/ $pattern /) {
 </dd><dl>
 <dl>
 <dt>&quot;(?=<i>pattern</i>)&quot;
-</dt><dd>
-</dd><dt>&quot;(*pla:<i>pattern</i>)&quot;
-</dt><dd>
-</dd><dt>&quot;(*positive_lookahead:<i>pattern</i>)&quot;
+</dt><dt>&quot;(*pla:<i>pattern</i>)&quot;
+</dt><dt>&quot;(*positive_lookahead:<i>pattern</i>)&quot;
 </dt><dd> A zero-width positive lookahead assertion. For example, <tt>&quot;/\w+(?=\t)/&quot;</tt> matches a word followed by a tab, without including the tab in <tt>$&amp;</tt>. 
  The alphabetic forms are experimental; using them yields a warning in the <tt>&quot;experimental::alpha_assertions&quot;</tt> category.
 </dd><dt>&quot;(?!<i>pattern</i>)&quot;
-</dt><dd>
-</dd><dt>&quot;(*nla:<i>pattern</i>)&quot;
-</dt><dd>
-</dd><dt>&quot;(*negative_lookahead:<i>pattern</i>)&quot;
+</dt><dt>&quot;(*nla:<i>pattern</i>)&quot;
+</dt><dt>&quot;(*negative_lookahead:<i>pattern</i>)&quot;
 </dt><dd> A zero-width negative lookahead assertion. For example <tt>&quot;/foo(?!bar)/&quot;</tt> matches any occurrence of ``foo'' that isn't followed by ``bar''. Note however that lookahead and lookbehind are NOT the same thing. You cannot use this for lookbehind. 
  If you are looking for a ``bar'' that isn't preceded by a ``foo'', <tt>&quot;/(?!foo)bar/&quot;</tt> will not do what you want. That's because the <tt>&quot;(?!foo)&quot;</tt> is just saying that the next thing cannot be ``foo''--and it's not, it's a ``bar'', so ``foobar'' will match. Use lookbehind instead (see below). 
  The alphabetic forms are experimental; using them yields a warning in the <tt>&quot;experimental::alpha_assertions&quot;</tt> category.
 </dd><dt>&quot;(?&lt;=<i>pattern</i>)&quot;
-</dt><dd>
-</dd><dt>&quot;\K&quot;
-</dt><dd>
-</dd><dt>&quot;(*plb:<i>pattern</i>)&quot;
-</dt><dd>
-</dd><dt>&quot;(*positive_lookbehind:<i>pattern</i>)&quot;
+</dt><dt>&quot;\K&quot;
+</dt><dt>&quot;(*plb:<i>pattern</i>)&quot;
+</dt><dt>&quot;(*positive_lookbehind:<i>pattern</i>)&quot;
 </dt><dd> A zero-width positive lookbehind assertion. For example, <tt>&quot;/(?&lt;=\t)\w+/&quot;</tt> matches a word that follows a tab, without including the tab in <tt>$&amp;</tt>. 
  Prior to Perl 5.30, it worked only for fixed-width lookbehind, but starting in that release, it can handle variable lengths from 1 to 255 characters as an experimental feature. The feature is enabled automatically if you use a variable length lookbehind assertion, but will raise a warning at pattern compilation time, unless turned off, in the <tt>&quot;experimental::vlb&quot;</tt> category. This is to warn you that the exact behavior is subject to change should feedback from actual use in the field indicate to do so; or even complete removal if the problems found are not practically surmountable. You can achieve close to pre-5.30 behavior by fatalizing warnings in this category. 
  There is a special form of this construct, called <tt>&quot;\K&quot;</tt> (available since Perl 5.10.0), which causes the regex engine to ``keep'' everything it had matched prior to the <tt>&quot;\K&quot;</tt> and not include it in <tt>$&amp;</tt>. This effectively provides non-experimental variable-length lookbehind of any length. 
@@ -895,10 +886,8 @@ if (/ $pattern /) {
  Use of the non-greedy modifier <tt>&quot;?&quot;</tt> may not give you the expected results if it is within a capturing group within the construct. 
  The alphabetic forms (not including <tt>&quot;\K&quot;</tt> are experimental; using them yields a warning in the <tt>&quot;experimental::alpha_assertions&quot;</tt> category.
 </dd><dt>&quot;(?&lt;!<i>pattern</i>)&quot;
-</dt><dd>
-</dd><dt>&quot;(*nlb:<i>pattern</i>)&quot;
-</dt><dd>
-</dd><dt>&quot;(*negative_lookbehind:<i>pattern</i>)&quot;
+</dt><dt>&quot;(*nlb:<i>pattern</i>)&quot;
+</dt><dt>&quot;(*negative_lookbehind:<i>pattern</i>)&quot;
 </dt><dd> A zero-width negative lookbehind assertion. For example <tt>&quot;/(?&lt;!bar)foo/&quot;</tt> matches any occurrence of ``foo'' that does not follow ``bar''. 
  Prior to Perl 5.30, it worked only for fixed-width lookbehind, but starting in that release, it can handle variable lengths from 1 to 255 characters as an experimental feature. The feature is enabled automatically if you use a variable length lookbehind assertion, but will raise a warning at pattern compilation time, unless turned off, in the <tt>&quot;experimental::vlb&quot;</tt> category. This is to warn you that the exact behavior is subject to change should feedback from actual use in the field indicate to do so; or even complete removal if the problems found are not practically surmountable. You can achieve close to pre-5.30 behavior by fatalizing warnings in this category. 
  There is a technique that can be used to handle variable length lookbehinds on earlier releases, and longer than 255 characters. It is described in &lt;<a rel="nofollow" HREF="http://www.drregex.com/2019/02/variable-length-lookbehinds-actually.html">http://www.drregex.com/2019/02/variable-length-lookbehinds-actually.html</a>&gt;. 
@@ -911,8 +900,7 @@ if (/ $pattern /) {
 </dl>
 
 <dt>&quot;(?&lt;<i>NAME</i>&gt;<i>pattern</i>)&quot;
-</dt><dd>
-</dd><dt>&quot;(?'<i>NAME</i>'<i>pattern</i>)&quot;
+</dt><dt>&quot;(?'<i>NAME</i>'<i>pattern</i>)&quot;
 </dt><dd> A named capture group. Identical in every respect to normal capturing parentheses <tt>&quot;()&quot;</tt> but for the additional fact that the group can be referred to by name in various regular expression constructs (like <tt>&quot;\g{</tt>NAME<tt>}&quot;</tt>) and can be accessed by name after a successful match via <tt>&quot;%+&quot;</tt> or <tt>&quot;%-&quot;</tt>. See perlvar for more details on the <tt>&quot;%+&quot;</tt> and <tt>&quot;%-&quot;</tt> hashes. 
 
  If multiple distinct capture groups have the same name, then <tt>$+{</tt>NAME<tt>}</tt> will refer to the leftmost defined group in the match. 
@@ -931,8 +919,7 @@ if (/ $pattern /) {
 
  <b>NOTE:</b> In order to make things easier for programmers with experience with the Python or PCRE regex engines, the pattern <tt>&quot;(?P&lt;</tt>NAME<tt>&gt;</tt>pattern<tt>)&quot;</tt> may be used instead of <tt>&quot;(?&lt;</tt>NAME<tt>&gt;</tt>pattern<tt>)&quot;</tt>; however this form does not support the use of single quotes as a delimiter for the name.
 </dd><dt>&quot;\k&lt;<i>NAME</i>&gt;&quot;
-</dt><dd>
-</dd><dt>&quot;\k'<i>NAME</i>'&quot;
+</dt><dt>&quot;\k'<i>NAME</i>'&quot;
 </dt><dd> Named backreference. Similar to numeric backreferences, except that the group is designated by name and not number. If multiple groups have the same name then it refers to the leftmost defined group in the current match. 
 
  It is an error to refer to a name not defined by a <tt>&quot;(?&lt;</tt>NAME<tt>&gt;)&quot;</tt> earlier in the pattern. 
@@ -1156,8 +1143,7 @@ my $inner = '(.)\1';
 
  <b>NOTE:</b> In order to make things easier for programmers with experience with the Python or PCRE regex engines the pattern <tt>&quot;(?P&gt;</tt>NAME<tt>)&quot;</tt> may be used instead of <tt>&quot;(?&amp;</tt>NAME<tt>)&quot;</tt>.
 </dd><dt>&quot;(?(<i>condition</i>)<i>yes-pattern</i>|<i>no-pattern</i>)&quot;
-</dt><dd>
-</dd><dt>&quot;(?(<i>condition</i>)<i>yes-pattern</i>)&quot;
+</dt><dt>&quot;(?(<i>condition</i>)<i>yes-pattern</i>)&quot;
 </dt><dd> Conditional expression. Matches <i>yes-pattern</i> if <i>condition</i> yields a true value, matches <i>no-pattern</i> otherwise. A missing pattern always matches. 
 
  <tt>&quot;(</tt>condition<tt>)&quot;</tt> should be one of:
@@ -1166,16 +1152,14 @@ my $inner = '(.)\1';
 <dt>an integer in parentheses
 </dt><dd> (which is valid if the corresponding pair of parentheses matched);
 </dd><dt>a lookahead/lookbehind/evaluate zero-width assertion;
-</dt><dd>
-</dd><dt>a name in angle brackets or single quotes
+</dt><dt>a name in angle brackets or single quotes
 </dt><dd> (which is valid if a group with the given name matched);
 </dd><dt>the special symbol &quot;(R)&quot;
 </dt><dd> (true when evaluated inside of recursion or eval). Additionally the <tt>&quot;R&quot;</tt> may be followed by a number, (which will be true when evaluated when recursing inside of the appropriate group), or by <tt>&quot;&amp;</tt>NAME<tt>&quot;</tt>, in which case it will be true only when evaluated during recursion in the named group.</dd></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Here's a summary of the possible predicates:
 </dd><dl>
 <dt>&quot;(1)&quot; &quot;(2)&quot; ...
@@ -1202,8 +1186,7 @@ if ((caller(0))[3] eq 'subname') {
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  For example: 
     m{ ( \( )?
        [^()]+
@@ -1233,8 +1216,7 @@ if ((caller(0))[3] eq 'subname') {
  Will output 2, not 1. This is particularly important if you intend to compile the definitions with the <tt>&quot;qr//&quot;</tt> operator, and later interpolate them in another pattern.</dd></dl>
 
 <dt>&quot;(?&gt;<i>pattern</i>)&quot;
-</dt><dd>
-</dd><dt>&quot;(*atomic:<i>pattern</i>)&quot;
+</dt><dt>&quot;(*atomic:<i>pattern</i>)&quot;
 </dt><dd> An ``independent'' subexpression, one which matches the substring that a standalone <i>pattern</i> would match if anchored at the given position, and it matches <i>nothing other than this substring</i>. This construct is useful for optimizations of what would otherwise be ``eternal'' matches, because it will not backtrack (see ``Backtracking''). It may also be useful in places where the ``grab all you can, and do not give anything back'' semantic is desirable. 
 
  For example: <tt>&quot;^(?&gt;a*)ab&quot;</tt> will never match, since <tt>&quot;(?&gt;a*)&quot;</tt> (anchored at the beginning of string, as above) will match <i>all</i> characters <tt>&quot;a&quot;</tt> at the beginning of string, leaving no <tt>&quot;a&quot;</tt> for <tt>&quot;ab&quot;</tt> to match. In contrast, <tt>&quot;a*ab&quot;</tt> will match the same as <tt>&quot;a+b&quot;</tt>, since the match of the subgroup <tt>&quot;a*&quot;</tt> is influenced by the following group <tt>&quot;ab&quot;</tt> (see ``Backtracking''). In particular, <tt>&quot;a*&quot;</tt> inside <tt>&quot;a*ab&quot;</tt> will match fewer characters than a standalone <tt>&quot;a*&quot;</tt>, since this makes the tail match. 
@@ -1564,8 +1546,7 @@ $y = 'ABC445';
  If a pattern does not contain a special backtracking verb that allows an argument, then <tt>$REGERROR</tt> and <tt>$REGMARK</tt> are not touched at all.
 <dl>
 <dt>Verbs
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt>&quot;(*PRUNE)&quot; &quot;(*PRUNE:<i>NAME</i>)&quot;
 </dt><dd> This zero-width pattern prunes the backtracking tree at the current point when backtracked into on failure. Consider the pattern <tt>&quot;/</tt>A<tt> (*PRUNE) </tt>B<tt>/&quot;</tt>, where <i>A</i> and <i>B</i> are complex patterns. Until the <tt>&quot;(*PRUNE)&quot;</tt> verb is reached, <i>A</i> may backtrack as necessary to match. Once it is reached, matching continues in <i>B</i>, which may also backtrack as necessary; however, should B not match, then no further backtracking will take place, and the pattern will fail outright at the current starting position. 
@@ -1933,6 +1914,5 @@ $re = customre::convert $re;
 
 
 <dt><a HREF="#lbAR">BUGS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAS">SEE ALSO</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAS">SEE ALSO</a>
+</dt></dl>

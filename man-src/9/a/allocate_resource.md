@@ -4,6 +4,7 @@ name: "allocate_resource"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-allocate_resource/"
+description: "allocate_resource - allocate empty slot in the resource tree given range & alignment. The resource will be reallocated with a new size if it was already..."
 ---
 
 allocate_resource - allocate empty slot in the resource tree given range &amp; alignment. The resource will be reallocated with a new size if it was already allocated
@@ -15,7 +16,7 @@ allocate_resource - allocate empty slot in the resource tree given range &amp; a
 <h2>Arguments</h2>
 
 <i>root</i>
-<dl><dd></dd><dd>root resource descriptor</dd></dl>
+<dl><dd>root resource descriptor</dd></dl>
  
 
  <i>new</i>

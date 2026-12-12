@@ -22,7 +22,7 @@ description: "spprfs.f –"
  equations when the coefficient matrix is symmetric positive definite
  and packed, and provides error bounds and backward error estimates
  for the solution.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -85,12 +85,12 @@ description: "spprfs.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Internal Parameters: </code></p>
 <dl>
 <dd>
 <pre> ITMAX is the maximum number of steps of iterative refinement.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

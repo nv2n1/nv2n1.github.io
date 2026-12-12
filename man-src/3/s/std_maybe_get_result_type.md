@@ -4,6 +4,7 @@ name: "std_maybe_get_result_type"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std_maybe_get_result_type/"
+description: "std::_Maybe_get_result_type< _Has_result_type, _Functor > -"
 ---
 
 std::_Maybe_get_result_type&lt; _Has_result_type, _Functor &gt; -

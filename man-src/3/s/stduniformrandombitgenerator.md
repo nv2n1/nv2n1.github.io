@@ -4,6 +4,7 @@ name: "stduniformrandombitgenerator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stduniformrandombitgenerator/"
+description: "std::UniformRandomBitGenerator - std::UniformRandomBitGenerator"
 ---
 
 std::UniformRandomBitGenerator - std::UniformRandomBitGenerator

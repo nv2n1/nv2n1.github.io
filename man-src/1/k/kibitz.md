@@ -25,12 +25,12 @@ description: "kibitz – allow two people to interact with one shell"
 </dl>
 <h2>USAGE</h2>
 <p> To start <code>kibitz</code>, user1 runs kibitz with the argument of the user to kibitz. For example: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>kibitz user2</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>kibitz user2</p>
 <p> <code>kibitz</code> starts a new shell (or another program, if given on the command line), while prompting user2 to run <code>kibitz</code>. If user2 runs <code>kibitz</code> as directed, the keystrokes of both users become the input of the shell. Similarly, both users receive the output from the shell. </p>
 <p> To terminate <code>kibitz</code> it suffices to terminate the shell itself. For example, if either user types ^D (and the shell accepts this to be EOF), the shell terminates followed by <code>kibitz</code>. </p>
 <p> Normally, all characters are passed uninterpreted. However, if the escape character (described when <code>kibitz</code> starts) is issued, the user may talk directly to the <code>kibitz</code> interpreter. Any <code><a href="/docs/linux/man/1-expect/">Expect</a></code>(1) or <code>Tcl</code>(3) commands may be given. Also, job control may be used while in the interpreter, to, for example, suspend or restart <code>kibitz</code>. </p>
 <p> Various processes can provide various effects. For example, you can emulate a two-way <a href="/docs/linux/man/1-write/">write</a>(1) session with the command: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>kibitz user2 sleep 1000000</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>kibitz user2 sleep 1000000</p>
 <h2>ARGUMENTS</h2>
 <p> <code>kibitz</code> takes arguments, these should also be separated by whitespace. </p>
 <p> The <code>-noproc</code> flag runs <code>kibitz</code> with no process underneath. Characters are passed to the other <code>kibitz</code>. This is particularly useful for connecting multiple interactive processes together. In this mode, characters are not echoed back to the typist. </p>
@@ -42,7 +42,7 @@ description: "kibitz – allow two people to interact with one shell"
 <p> The arguments <code>-noescape</code> and <code>-escape</code> can also be given by user2 when prompted to run <code>kibitz</code>. </p>
 <h2>MORE THAN TWO USERS</h2>
 <p> The current implementation of kibitz explicitly understands only two users, however, it is nonetheless possible to have a three (or more) -way kibitz, by kibitzing another <code>kibitz</code>. For example, the following command runs <code>kibitz</code> with the current user, user2, and user3: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>% kibitz user2 kibitz user3</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>% kibitz user2 kibitz user3</p>
 <p> Additional users may be added by simply appending more &quot;kibitz user&quot; commands. </p>
 <p> The <code>xkibitz</code> script is similar to <code>kibitz</code> but supports the ability to add additional users (and drop them) dynamically.</p>
 <h2>CAVEATS</h2>

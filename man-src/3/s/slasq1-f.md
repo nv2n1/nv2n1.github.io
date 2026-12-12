@@ -28,7 +28,7 @@ description: "slasq1.f –"
  1994,
  and the present implementation is described in &quot;An implementation of
  the dqds Algorithm (Positive Case)&quot;, LAPACK Working Note.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -59,7 +59,7 @@ description: "slasq1.f –"
  computation, or even feed back into SLASQ1
  = 3, termination criterion of outer while loop not met 
  (program created more than N unreduced blocks)</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

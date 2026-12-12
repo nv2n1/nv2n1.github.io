@@ -5,6 +5,7 @@ name: "case"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-case/"
+description: "case - conditionally execute a block of commands Synopsis switch VALUE; [case [WILDCARD...]; [COMMANDS...]; ...] end Description The switch statement is..."
 ---
 
 case - conditionally execute a block of commands

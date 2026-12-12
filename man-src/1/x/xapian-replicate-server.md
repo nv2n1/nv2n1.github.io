@@ -15,14 +15,14 @@ description: "xapian-replicate-server – Service database replication requests 
 <p> xapian-replicate-server &#8211; Service database replication requests from clients</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-I</code>, <code>&#8211;interface</code>=<i>ADDR</i></dt>
+<dt><code>-I</code>, <code>--interface</code>=<i>ADDR</i></dt>
 <dd> listen on interface ADDR</dd>
-<dt><code>-p</code>, <code>&#8211;port</code>=<i>PORT</i></dt>
+<dt><code>-p</code>, <code>--port</code>=<i>PORT</i></dt>
 <dd> port to listen on</dd>
-<dt><code>-o</code>, <code>&#8211;one-shot</code></dt>
+<dt><code>-o</code>, <code>--one-shot</code></dt>
 <dd> serve a single connection and exit</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit </dd>
 </dl>

@@ -15,26 +15,20 @@ description: "redis-server, redis-sentinel – Redis server"
 <h2>DESCRIPTION</h2>
 <p> <code>Redis</code> is an open source (BSD licensed), in-memory data structure store, used as database, cache and message broker, found at <code><a rel="nofollow" href="http://redis.io/">http://redis.io/</a></code> </p>
 <p> The <code>redis-server</code> command is a command line to launch a Redis server. </p>
-<p> The <code>redis-sentinel</code> command is a symbolic link to the <code>redis-server</code> command which imply the <code>&#8211;sentionel</code> option. </p>
+<p> The <code>redis-sentinel</code> command is a symbolic link to the <code>redis-server</code> command which imply the <code>--sentionel</code> option. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Read configuration from stdin.</dd>
-<dt>
-</dt><dt><code>&#8211;sentinel</code></dt>
-<dd>
-</dd><dd> Run in sentinel mode</dd>
-<dt><code>&#8211;test-memory </code><i>megabytes</i></dt>
+<dt><code>--sentinel</code></dt>
+<dd> Run in sentinel mode</dd>
+<dt><code>--test-memory </code><i>megabytes</i></dt>
 <dd> Run a memory check and exit.</dd>
-<dt>
-</dt><dd> <code>&#8211;help</code></dd>
-<dt>
-</dt><dd> <code>-h</code> Output this help and exit.</dd>
-<dt>
-</dt><dd> <code>&#8211;version</code></dd>
-<dt>
-</dt><dd> <code>-v</code> Output version and exit.</dd></dl>
-<p> All parameters described in <code>redis.conf</code> file can be passed as command line option, e.g. <code>&#8211;port</code> <i>port</i> </p>
+<dd> <code>--help</code></dd>
+<dd> <code>-h</code> Output this help and exit.</dd>
+<dd> <code>--version</code></dd>
+<dd> <code>-v</code> Output version and exit.</dd></dl>
+<p> All parameters described in <code>redis.conf</code> file can be passed as command line option, e.g. <code>--port</code> <i>port</i> </p>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>Run the server with default conf</dt>

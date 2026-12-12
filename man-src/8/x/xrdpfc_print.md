@@ -14,15 +14,15 @@ description: "xrdpfc_print – print content of ProxyFileCache meta data"
 <h2>Description</h2>
 <p>The <code>xrdpfc_print</code> prints status of downloaded file blocks and access statistics of cached files</p>
 <h2>Options</h2>
-<p><code>-c</code> | <code>&#8211;config</code></p>
+<p><code>-c</code> | <code>--config</code></p>
 <dl>
 <dd>xrootd configuration file. Used to load non-default file system (directive ofs.osslib) and prefix for the location of cached files (directive oss.localroot) </dd>
 </dl>
-<p> <code>-v</code> | <code>&#8211;verbose</code></p>
+<p> <code>-v</code> | <code>--verbose</code></p>
 <dl>
 <dd>prints additional info for each downloaded file block </dd>
 </dl>
-<p> <code>-h</code> | <code>&#8211;help</code></p>
+<p> <code>-h</code> | <code>--help</code></p>
 <dl>
 <dd>displays usage information. </dd>
 </dl>

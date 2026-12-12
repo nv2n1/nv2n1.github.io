@@ -50,12 +50,12 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;showbase: 0x2a<br/>
-&nbsp;<wbr>&nbsp;noshowbase: 2a<br/>
-&nbsp;<wbr>&nbsp;With showbase, parsing 3.14 as money gives 0<br/>
-&nbsp;<wbr>&nbsp;Without showbase, parsing 3.14 as money gives 314</p>
+<p>&nbsp;&nbsp;showbase: 0x2a<br/>
+&nbsp;&nbsp;noshowbase: 2a<br/>
+&nbsp;&nbsp;With showbase, parsing 3.14 as money gives 0<br/>
+&nbsp;&nbsp;Without showbase, parsing 3.14 as money gives 314</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;clears the specified ios_base flags<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clears the specified ios_base flags<br/>
 resetiosflags <i>(function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets the specified ios_base flags<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets the specified ios_base flags<br/>
 setiosflags <i>(function)</i> </p>

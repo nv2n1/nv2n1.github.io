@@ -4,6 +4,7 @@ name: "kzalloc_node"
 section: "9"
 letter: "k"
 url: "/docs/linux/man/9-kzalloc_node/"
+description: "kzalloc_node - allocate zeroed memory from a particular memory node."
 ---
 
 kzalloc_node - allocate zeroed memory from a particular memory node.
@@ -15,7 +16,7 @@ kzalloc_node - allocate zeroed memory from a particular memory node.
 <h2>Arguments</h2>
 
 <i>size</i>
-<dl><dd></dd><dd>how many bytes of memory are required.</dd></dl>
+<dl><dd>how many bytes of memory are required.</dd></dl>
  
 
  <i>flags</i>

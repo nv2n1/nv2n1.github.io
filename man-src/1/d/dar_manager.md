@@ -63,12 +63,10 @@ description: "dar_manager – compiles several archives contents in a database t
 <dd> pass some more options to dar. While the -o options takes all that follows on the command line as argument to pass to dar and write these in the database, the -e option does not alter the database and has only one argument. In other words, if you need to pass several options to dar through the use of the -e option, you need to use quotes (simple quotes &#8216; or double quotes &quot;) to enclose these options. Example:</dd></dl>
 <dl>
 <dl>
-<dt>
-</dt><dd> dar_manager -B database.dmd -e &quot;-w -v -p -b -r -H 1&quot; -r some/files</dd></dl>
+<dd> dar_manager -B database.dmd -e &quot;-w -v -p -b -r -H 1&quot; -r some/files</dd></dl>
 <p> while using -o option you must not use quotes: </p>
 <dl>
-<dt>
-</dt><dd> dar_manager -B database.dmd -o -w -v -p -b -r -H 1</dd></dl>
+<dd> dar_manager -B database.dmd -o -w -v -p -b -r -H 1</dd></dl>
 </dl>
 <dl>
 <dt>-u, &#8211;used &lt;number&gt;</dt>
@@ -118,7 +116,7 @@ description: "dar_manager – compiles several archives contents in a database t
 <dd> see dar manual page for signification</dd>
 <dt>11 and above</dt>
 <dd> <code>dar</code><br/>
-&nbsp;<wbr>called from dar_manager has exited with non zero status. Subtract 10 to this exit code to get dar&#8217;s exit code. </dd>
+&nbsp;called from dar_manager has exited with non zero status. Subtract 10 to this exit code to get dar&#8217;s exit code. </dd>
 </dl>
 <h2>SIGNALS</h2>
 <p> dar_manager acts like dar (see dar man page for list of signals), upon certain signal reception dar aborts cleanly </p>

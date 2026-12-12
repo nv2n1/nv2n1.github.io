@@ -4,6 +4,7 @@ name: "stdswappablestdswappablewith"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdswappablestdswappablewith/"
+description: "std::Swappable,std::SwappableWith - std::Swappable,std::SwappableWith"
 ---
 
 std::Swappable,std::SwappableWith - std::Swappable,std::SwappableWith

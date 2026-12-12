@@ -10,12 +10,11 @@ description: "rps_may_expire_flow – check whether an RFS hardware filter may b
 <p>rps_may_expire_flow &#8211; check whether an RFS hardware filter may be removed</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool rps_may_expire_flow(struct net_device&nbsp;<wbr>*&nbsp;<wbr></code><i>dev</i><code>, u16&nbsp;<wbr></code><i>rxq_index</i><code>, u32&nbsp;<wbr></code><i>flow_id</i><code>, u16&nbsp;<wbr></code><i>filter_id</i><code>);</code></dt></dl>
+<dt> <code>bool rps_may_expire_flow(struct net_device&nbsp;*&nbsp;</code><i>dev</i><code>, u16&nbsp;</code><i>rxq_index</i><code>, u32&nbsp;</code><i>flow_id</i><code>, u16&nbsp;</code><i>filter_id</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>Device on which the filter was set</dd></dl>
+<dd>Device on which the filter was set</dd></dl>
 <p> <i>rxq_index</i></p>
 <dl>
 <dd>RX queue index</dd></dl>

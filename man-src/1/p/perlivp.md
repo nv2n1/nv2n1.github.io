@@ -5,6 +5,7 @@ name: "perlivp"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlivp/"
+description: "perlivp - Perl Installation Verification Procedure"
 ---
 
 perlivp - Perl Installation Verification Procedure 

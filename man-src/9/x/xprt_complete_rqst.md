@@ -4,6 +4,7 @@ name: "xprt_complete_rqst"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xprt_complete_rqst/"
+description: "xprt_complete_rqst - called when reply processing is complete"
 ---
 
 xprt_complete_rqst - called when reply processing is complete
@@ -15,7 +16,7 @@ xprt_complete_rqst - called when reply processing is complete
 <h2>Arguments</h2>
 
 <i>task</i>
-<dl><dd></dd><dd>RPC request that recently completed</dd></dl>
+<dl><dd>RPC request that recently completed</dd></dl>
  
 
  <i>copied</i>

@@ -5,6 +5,7 @@ name: "sorm2r"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sorm2r/"
+description: "sorm2r(3) Linux manual page"
 ---
 
 sorm2r.f - 
@@ -36,8 +37,7 @@ sorm2r.f -
 
  <b>Purpose: </b>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <pre><code>
 SORM2R overwrites the general real m by n matrix C with
     Q *C if SIDE = 'L' and TRANS = 'N',
@@ -52,13 +52,12 @@ SORM2R overwrites the general real m by n matrix C with
                     Q = H(1) H(2)...H(k)
                             as returned by SGEQRF.Q is of order m if SIDE = 'L' and of order n if SIDE = 'R'.
 </code></pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>SIDE</i> 
+<dd> <i>SIDE</i> 
  <pre>
           SIDE is CHARACTER*1
           = 'L': apply Q or Q**T from the Left
@@ -132,13 +131,12 @@ if SIDE
           = 0: successful exit
           &lt; 0: if INFO = -i, the i-th argument had an illegal value
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Author:</b>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee 
+<dd> Univ. of Tennessee 
  Univ. of California Berkeley 
  Univ. of Colorado Denver 
  NAG Ltd.</dd></dl>
@@ -146,8 +144,7 @@ if SIDE
 
  <b>Date:</b>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
  
 
  

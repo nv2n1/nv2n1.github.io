@@ -15,10 +15,8 @@ description: "snmp.conf – snmp configuration file for cups (deprecated)"
 <p>The following directives are understood by the CUPS network backends:</p>
 <dl>
 <dt><code>Address @IF(</code><i>name</i><code>)</code></dt>
-<dd>
-</dd><dt><code>Address @LOCAL</code></dt>
-<dd>
-</dd><dt><code>Address </code><i>address</i></dt>
+<dt><code>Address @LOCAL</code></dt>
+<dt><code>Address </code><i>address</i></dt>
 <dd>Sends SNMP broadcast queries (for discovery) to the specified address(es). There is no default for the broadcast address.</dd>
 <dt><code>Community </code><i>name</i></dt>
 <dd>Specifies the community name to use. Only a single community name may be specified. The default community name is &quot;public&quot;. If no name is specified, all SNMP functions are disabled.</dd>
@@ -27,8 +25,7 @@ description: "snmp.conf – snmp configuration file for cups (deprecated)"
 <dt><code>DeviceURI &quot;</code><i>regular expression</i><code>&quot; </code><i>device-uri </i>[&#8230; <i>device-uri</i>]</dt>
 <dd>Specifies one or more device URIs that should be used for a given make and model string. The regular expression is used to match the detected make and model, and the device URI strings must be of the form &quot;<a href="scheme://%s[:port]/[path]">scheme://%s[:port]/[path]</a>&quot;, where &quot;%s&quot; represents the detected address or hostname. There are no default device URI matching rules.</dd>
 <dt><code>HostNameLookups on</code></dt>
-<dd>
-</dd><dt><code>HostNameLookups off</code></dt>
+<dt><code>HostNameLookups off</code></dt>
 <dd>Specifies whether the addresses of printers should be converted to hostnames or left as numeric IP addresses. The default is &quot;off&quot;.</dd>
 <dt><code>MaxRunTime </code><i>seconds</i></dt>
 <dd>Specifies the maximum number of seconds that the SNMP backend will scan the network for printers. The default is 120 seconds (2 minutes).</dd></dl>

@@ -18,8 +18,7 @@ description: "dlasr.f –"
 <p> <code>DLASR</code> applies a sequence of plane rotations to a general rectangular matrix. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DLASR applies a sequence of plane rotations to a real matrix A,
  from either the left or the right.
@@ -73,11 +72,10 @@ description: "dlasr.f –"
  where R(k) appears in rows and columns k and z.  The rotations are
  performed without ever forming P(k) explicitly.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>SIDE</i> </dd>
+<dd> <i>SIDE</i> </dd>
 <pre>
           SIDE is CHARACTER*1
           Specifies whether the plane rotation matrix P is applied to
@@ -142,18 +140,16 @@ description: "dlasr.f –"
           LDA is INTEGER
           The leading dimension of the array A.  LDA &gt;= max(1,M).
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 200 of file dlasr.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

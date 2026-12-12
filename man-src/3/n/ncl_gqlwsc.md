@@ -4,6 +4,7 @@ name: "ncl_gqlwsc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqlwsc/"
+description: "GQLWSC (Inquire linewidth scale factor) - retrieves the current setting of the linewidth scale factor."
 ---
 
 GQLWSC (Inquire linewidth scale factor) - retrieves the current setting of the linewidth scale factor.

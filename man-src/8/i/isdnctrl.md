@@ -144,7 +144,7 @@ description: "isdnctrl – get/set ISDN device information"
 <dd>zero or arbitrary number of digits</dd>
 <dt><code>[</code><i>list</i><code>]</code></dt>
 <dd>one of the digits in <i>list</i></dd>
-<dt><code>[</code><i>1</i><code>&#8211;</code><i>5</i><code>]</code></dt>
+<dt><code>[</code><i>1</i><code>--</code><i>5</i><code>]</code></dt>
 <dd>one digit in the range of (including) <i>1</i> and <i>5</i>.</dd>
 <dt><code>^</code></dt>
 <dd>if this appears as the first character in a list, inverts the list.</dd></dl>

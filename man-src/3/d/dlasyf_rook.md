@@ -18,8 +18,7 @@ description: "dlasyf_rook.f –"
 <p> <code>DLASYF_ROOK</code> *&gt; DLASYF_ROOK computes a partial factorization of a real symmetric matrix using the bounded Bunch-Kaufman (&#8216;rook&#8217;) diagonal pivoting method. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 DLASYF_ROOK computes a partial factorization of a real symmetric
         matrix A using the bounded Bunch -
@@ -31,11 +30,10 @@ DLASYF_ROOK computes a partial factorization of a real symmetric
                                                                                                                     the argument KB,
                                                              and is either NB or NB - 1, or N if N &lt;= NB.DLASYF_ROOK is an auxiliary routine called by DSYTRF_ROOK.It uses blocked code(calling Level 3 BLAS) to update the submatrix A11(if UPLO = 'U') or A22(if UPLO = 'L').
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>UPLO</i> </dd>
+<dd> <i>UPLO</i> </dd>
 <pre>
           UPLO is CHARACTER*1
           Specifies whether the upper or lower triangular part of the
@@ -116,22 +114,19 @@ DLASYF_ROOK computes a partial factorization of a real symmetric
                has been completed, but the block diagonal matrix D is
                exactly singular.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2013</dd></dl>
+<dd> November 2013</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   November 2013,     Igor Kozachenko,
                   Computer Science Division,
@@ -140,7 +135,7 @@ DLASYF_ROOK computes a partial factorization of a real symmetric
                   School of Mathematics,
                   University of Manchester
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 184 of file dlasyf_rook.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -4,6 +4,7 @@ name: "rclone"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rclone/"
+description: "Rclone - syncs your files to cloud storage"
 ---
 
 Rclone - syncs your files to cloud storage 
@@ -54,7 +55,7 @@ Rclone - syncs your files to cloud storage
 </dd><dt>&bull;
 </dt><dd>Union (<a rel="nofollow" HREF="https://rclone.org/union/)">https://rclone.org/union/)</a> file systems together to present multiple local and/or cloud file systems as one</dd></dl><h3>Features</h3><dl COMPACT><dt>&bull;
 </dt><dd>Transfers
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>MD5, SHA1 hashes are checked at all times for file integrity
 </dd><dt>&bull;
 </dt><dd>Timestamps are preserved on files
@@ -3981,7 +3982,7 @@ mys3:</pre></dd></dl>
 </dt><dd>RCLONE_CONFIG_PASS set to contain your config file password (see Configuration Encryption section)
 </dd><dt>&bull;
 </dt><dd>HTTP_PROXY, HTTPS_PROXY and NO_PROXY (or the lowercase versions thereof).
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>HTTPS_PROXY takes precedence over HTTP_PROXY for https requests.
 </dd><dt>&bull;
 </dt><dd>The environment values may be either a complete URL or a "host[:port]" for, in which case the "http" scheme is assumed.</dd></dl></dl><dt>&bull;
@@ -4852,7 +4853,7 @@ OR
 </dt><dd>HeapSys: This is the amount of memory rclone has obtained from the OS
 </dd><dt>&bull;
 </dt><dd>Sys: this is the total amount of memory requested from the OS
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>It is virtual memory so may include unused memory</dd></dl></dl>
 </dl><h3>core/obscure: Obscures a string passed in.</h3>Pass a clear string and rclone will obscure it for the config file: - clear - string 
 
@@ -5200,7 +5201,7 @@ rclone rc mount/mount fs=TestDrive: mountPoint=/mnt/tmp vfsOpt='{&quot;CacheMode
 </dt><dd>remote - a path within that remote eg "dir"
 </dd><dt>&bull;
 </dt><dd>opt - a dictionary of options to control the listing (optional)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>recurse - If set recurse directories
 </dd><dt>&bull;
 </dt><dd>noModTime - If set return modification time
@@ -5216,7 +5217,7 @@ rclone rc mount/mount fs=TestDrive: mountPoint=/mnt/tmp vfsOpt='{&quot;CacheMode
  The result is
 <dl COMPACT><dt>&bull;
 </dt><dd>list
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>This is an array of objects as described in the lsjson command</dd></dl></dl>
 </dl>
  
@@ -5329,7 +5330,7 @@ rclone rc mount/mount fs=TestDrive: mountPoint=/mnt/tmp vfsOpt='{&quot;CacheMode
 <h3>options/set: Set an option</h3>Parameters
 <dl COMPACT><dt>&bull;
 </dt><dd>option block name containing an object with
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>key: value</dd></dl></dl>
 </dl>
  
@@ -5635,12 +5636,12 @@ Showing nodes accounting for 1537.03kB, 100% of 1537.03kB total
 </dt><dd>5-second execution trace: wget <a rel="nofollow" HREF="http://localhost:5572/debug/pprof/trace?seconds=5">http://localhost:5572/debug/pprof/trace?seconds=5</a>
 </dd><dt>&bull;
 </dt><dd>Goroutine blocking profile
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Enable first with: rclone rc debug/set-block-profile-rate rate=1 (docs)
 </dd><dt>&bull;
 </dt><dd>go tool pprof <a rel="nofollow" HREF="http://localhost:5572/debug/pprof/block">http://localhost:5572/debug/pprof/block</a></dd></dl></dl><dt>&bull;
 </dt><dd>Contended mutexes:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Enable first with: rclone rc debug/set-mutex-profile-fraction rate=1 (docs)
 </dd><dt>&bull;
 </dt><dd>go tool pprof <a rel="nofollow" HREF="http://localhost:5572/debug/pprof/mutex">http://localhost:5572/debug/pprof/mutex</a></dd></dl></dl>
@@ -7095,25 +7096,25 @@ y/e/d&gt; </pre></dd></dl>
  The different authentication methods are tried in this order:
 <dl COMPACT><dt>&bull;
 </dt><dd>Directly in the rclone configuration file (env_auth = false in the config file):
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>access_key_id and secret_access_key are required.
 </dd><dt>&bull;
 </dt><dd>session_token can be optionally set when using AWS STS.</dd></dl></dl><dt>&bull;
 </dt><dd>Runtime configuration (env_auth = true in the config file):
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Export the following environment variables before running rclone:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Access Key ID: AWS_ACCESS_KEY_ID or AWS_ACCESS_KEY
 </dd><dt>&bull;
 </dt><dd>Secret Access Key: AWS_SECRET_ACCESS_KEY or AWS_SECRET_KEY
 </dd><dt>&bull;
 </dt><dd>Session Token: AWS_SESSION_TOKEN (optional)</dd></dl></dl><dt>&bull;
 </dt><dd>Or, use a named profile (<a rel="nofollow" HREF="https://docs.aws.amazon.com/cli/latest/userguide/cli-multiple-profiles.html">https://docs.aws.amazon.com/cli/latest/userguide/cli-multiple-profiles.html</a>):
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Profile files are standard files used by AWS CLI tools
 </dd><dt>&bull;
 </dt><dd>By default it will use the profile in your home directory (eg ~/.aws/credentials on unix based systems) file and the "default" profile, to change set these environment variables:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>AWS_SHARED_CREDENTIALS_FILE to control which file.
 </dd><dt>&bull;
 </dt><dd>AWS_PROFILE to control which profile to use.</dd></dl></dl>
@@ -7202,45 +7203,45 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"AWS"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Amazon Web Services (AWS) S3</dd></dl></dl><dt>&bull;
 </dt><dd>"Alibaba"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Alibaba Cloud Object Storage System (OSS) formerly Aliyun</dd></dl></dl><dt>&bull;
 </dt><dd>"Ceph"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Ceph Object Storage</dd></dl></dl><dt>&bull;
 </dt><dd>"DigitalOcean"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Digital Ocean Spaces</dd></dl></dl><dt>&bull;
 </dt><dd>"Dreamhost"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Dreamhost DreamObjects</dd></dl></dl><dt>&bull;
 </dt><dd>"IBMCOS"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>IBM COS S3</dd></dl></dl><dt>&bull;
 </dt><dd>"Minio"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Minio Object Storage</dd></dl></dl><dt>&bull;
 </dt><dd>"Netease"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Netease Object Storage (NOS)</dd></dl></dl><dt>&bull;
 </dt><dd>"Scaleway"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Scaleway Object Storage</dd></dl></dl><dt>&bull;
 </dt><dd>"StackPath"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>StackPath Object Storage</dd></dl></dl><dt>&bull;
 </dt><dd>"TencentCOS"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Tencent Cloud Object Storage (COS)</dd></dl></dl><dt>&bull;
 </dt><dd>"Wasabi"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Wasabi Object Storage</dd></dl></dl><dt>&bull;
 </dt><dd>"Other"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Any other S3 compatible provider</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -7256,12 +7257,12 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: false
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"false"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Enter AWS credentials in the next step</dd></dl></dl><dt>&bull;
 </dt><dd>"true"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Get AWS credentials from the environment (env vars or IAM)</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -7297,131 +7298,131 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"us-east-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The default endpoint - a good choice if you are unsure.
 </dd><dt>&bull;
 </dt><dd>US Region, Northern Virginia or Pacific Northwest.
 </dd><dt>&bull;
 </dt><dd>Leave location constraint empty.</dd></dl></dl><dt>&bull;
 </dt><dd>"us-east-2"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US East (Ohio) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint us-east-2.</dd></dl></dl><dt>&bull;
 </dt><dd>"us-west-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US West (Northern California) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint us-west-1.</dd></dl></dl><dt>&bull;
 </dt><dd>"us-west-2"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US West (Oregon) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint us-west-2.</dd></dl></dl><dt>&bull;
 </dt><dd>"ca-central-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Canada (Central) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint ca-central-1.</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-west-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU (Ireland) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint EU or eu-west-1.</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-west-2"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU (London) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint eu-west-2.</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-west-3"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU (Paris) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint eu-west-3.</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-north-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU (Stockholm) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint eu-north-1.</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-south-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU (Milan) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint eu-south-1.</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-central-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU (Frankfurt) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint eu-central-1.</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-southeast-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific (Singapore) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint ap-southeast-1.</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-southeast-2"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific (Sydney) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint ap-southeast-2.</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-northeast-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific (Tokyo) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint ap-northeast-1.</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-northeast-2"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific (Seoul)
 </dd><dt>&bull;
 </dt><dd>Needs location constraint ap-northeast-2.</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-northeast-3"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific (Osaka-Local)
 </dd><dt>&bull;
 </dt><dd>Needs location constraint ap-northeast-3.</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-south-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific (Mumbai)
 </dd><dt>&bull;
 </dt><dd>Needs location constraint ap-south-1.</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-east-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific (Hong Kong) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint ap-east-1.</dd></dl></dl><dt>&bull;
 </dt><dd>"sa-east-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>South America (Sao Paulo) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint sa-east-1.</dd></dl></dl><dt>&bull;
 </dt><dd>"me-south-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Middle East (Bahrain) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint me-south-1.</dd></dl></dl><dt>&bull;
 </dt><dd>"af-south-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Africa (Cape Town) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint af-south-1.</dd></dl></dl><dt>&bull;
 </dt><dd>"cn-north-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>China (Beijing) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint cn-north-1.</dd></dl></dl><dt>&bull;
 </dt><dd>"cn-northwest-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>China (Ningxia) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint cn-northwest-1.</dd></dl></dl><dt>&bull;
 </dt><dd>"us-gov-east-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>AWS GovCloud (US-East) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint us-gov-east-1.</dd></dl></dl><dt>&bull;
 </dt><dd>"us-gov-west-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>AWS GovCloud (US) Region
 </dd><dt>&bull;
 </dt><dd>Needs location constraint us-gov-west-1.</dd></dl></dl>
@@ -7439,12 +7440,12 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"nl-ams"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Amsterdam, The Netherlands</dd></dl></dl><dt>&bull;
 </dt><dd>"fr-par"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Paris, France</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -7460,12 +7461,12 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>&quot;&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use this if unsure. Will use v4 signatures and an empty region.</dd></dl></dl><dt>&bull;
 </dt><dd>"other-v2-signature"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use this only if v4 signatures don't work, eg pre Jewel/v10 CEPH.</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -7491,192 +7492,192 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"s3.us.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US Cross Region Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.dal.us.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US Cross Region Dallas Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.wdc.us.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US Cross Region Washington DC Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.sjc.us.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US Cross Region San Jose Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.us.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US Cross Region Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.dal.us.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US Cross Region Dallas Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.wdc.us.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US Cross Region Washington DC Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.sjc.us.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US Cross Region San Jose Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.us-east.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US Region East Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.us-east.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US Region East Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.us-south.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US Region South Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.us-south.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US Region South Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.eu.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU Cross Region Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.fra.eu.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU Cross Region Frankfurt Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.mil.eu.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU Cross Region Milan Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.ams.eu.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU Cross Region Amsterdam Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.eu.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU Cross Region Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.fra.eu.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU Cross Region Frankfurt Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.mil.eu.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU Cross Region Milan Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.ams.eu.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU Cross Region Amsterdam Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.eu-gb.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Great Britain Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.eu-gb.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Great Britain Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.eu-de.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU Region DE Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.eu-de.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU Region DE Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.ap.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>APAC Cross Regional Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.tok.ap.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>APAC Cross Regional Tokyo Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.hkg.ap.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>APAC Cross Regional HongKong Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.seo.ap.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>APAC Cross Regional Seoul Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.ap.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>APAC Cross Regional Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.tok.ap.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>APAC Cross Regional Tokyo Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.hkg.ap.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>APAC Cross Regional HongKong Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.seo.ap.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>APAC Cross Regional Seoul Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.jp-tok.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>APAC Region Japan Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.jp-tok.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>APAC Region Japan Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.au-syd.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>APAC Region Australia Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.au-syd.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>APAC Region Australia Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.ams03.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Amsterdam Single Site Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.ams03.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Amsterdam Single Site Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.che01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Chennai Single Site Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.che01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Chennai Single Site Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.mel01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Melbourne Single Site Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.mel01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Melbourne Single Site Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.osl01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Oslo Single Site Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.osl01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Oslo Single Site Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.tor01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Toronto Single Site Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.tor01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Toronto Single Site Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.seo01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Seoul Single Site Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.seo01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Seoul Single Site Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.mon01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Montreal Single Site Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.mon01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Montreal Single Site Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.mex01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Mexico Single Site Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.mex01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Mexico Single Site Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.sjc04.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>San Jose Single Site Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.sjc04.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>San Jose Single Site Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.mil01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Milan Single Site Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.mil01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Milan Single Site Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.hkg02.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Hong Kong Single Site Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.hkg02.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Hong Kong Single Site Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.par01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Paris Single Site Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.par01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Paris Single Site Private Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.sng01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Singapore Single Site Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.private.sng01.cloud-object-storage.appdomain.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Singapore Single Site Private Endpoint</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -7692,63 +7693,63 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"oss-cn-hangzhou.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>East China 1 (Hangzhou)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-cn-shanghai.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>East China 2 (Shanghai)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-cn-qingdao.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>North China 1 (Qingdao)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-cn-beijing.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>North China 2 (Beijing)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-cn-zhangjiakou.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>North China 3 (Zhangjiakou)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-cn-huhehaote.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>North China 5 (Huhehaote)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-cn-shenzhen.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>South China 1 (Shenzhen)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-cn-hongkong.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Hong Kong (Hong Kong)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-us-west-1.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US West 1 (Silicon Valley)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-us-east-1.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US East 1 (Virginia)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-ap-southeast-1.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Southeast Asia Southeast 1 (Singapore)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-ap-southeast-2.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific Southeast 2 (Sydney)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-ap-southeast-3.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Southeast Asia Southeast 3 (Kuala Lumpur)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-ap-southeast-5.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific Southeast 5 (Jakarta)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-ap-northeast-1.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific Northeast 1 (Japan)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-ap-south-1.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific South 1 (Mumbai)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-eu-central-1.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Central Europe 1 (Frankfurt)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-eu-west-1.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>West Europe (London)</dd></dl></dl><dt>&bull;
 </dt><dd>"oss-me-east-1.aliyuncs.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Middle East 1 (Dubai)</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -7764,12 +7765,12 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"s3.nl-ams.scw.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Amsterdam Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.fr-par.scw.cloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Paris Endpoint</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -7785,15 +7786,15 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"s3.us-east-2.stackpathstorage.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US East Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.us-west-1.stackpathstorage.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US West Endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.eu-central-1.stackpathstorage.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU Endpoint</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -7809,63 +7810,63 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"cos.ap-beijing.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Beijing Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.ap-nanjing.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Nanjing Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.ap-shanghai.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Shanghai Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.ap-guangzhou.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Guangzhou Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.ap-nanjing.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Nanjing Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.ap-chengdu.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Chengdu Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.ap-chongqing.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Chongqing Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.ap-hongkong.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Hong Kong (China) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.ap-singapore.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Singapore Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.ap-mumbai.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Mumbai Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.ap-seoul.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Seoul Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.ap-bangkok.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Bangkok Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.ap-tokyo.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Tokyo Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.na-siliconvalley.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Silicon Valley Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.na-ashburn.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Virginia Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.na-toronto.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Toronto Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.eu-frankfurt.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Frankfurt Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.eu-moscow.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Moscow Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cos.accelerate.myqcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use Tencent COS Accelerate Endpoint.</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -7881,27 +7882,27 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"objects-us-east-1.dream.io"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Dream Objects endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"nyc3.digitaloceanspaces.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Digital Ocean Spaces New York 3</dd></dl></dl><dt>&bull;
 </dt><dd>"ams3.digitaloceanspaces.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Digital Ocean Spaces Amsterdam 3</dd></dl></dl><dt>&bull;
 </dt><dd>"sgp1.digitaloceanspaces.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Digital Ocean Spaces Singapore 1</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.wasabisys.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Wasabi US East endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.us-west-1.wasabisys.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Wasabi US West endpoint</dd></dl></dl><dt>&bull;
 </dt><dd>"s3.eu-central-1.wasabisys.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Wasabi EU Central endpoint</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -7917,81 +7918,81 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>&quot;&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Empty for US Region, Northern Virginia or Pacific Northwest.</dd></dl></dl><dt>&bull;
 </dt><dd>"us-east-2"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US East (Ohio) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"us-west-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US West (Northern California) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"us-west-2"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US West (Oregon) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"ca-central-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Canada (Central) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-west-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU (Ireland) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-west-2"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU (London) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-west-3"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU (Paris) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-north-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU (Stockholm) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-south-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU (Milan) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"EU"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-southeast-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific (Singapore) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-southeast-2"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific (Sydney) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-northeast-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific (Tokyo) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-northeast-2"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific (Seoul) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-northeast-3"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific (Osaka-Local) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-south-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific (Mumbai) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-east-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia Pacific (Hong Kong) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"sa-east-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>South America (Sao Paulo) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"me-south-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Middle East (Bahrain) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"af-south-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Africa (Cape Town) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"cn-north-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>China (Beijing) Region</dd></dl></dl><dt>&bull;
 </dt><dd>"cn-northwest-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>China (Ningxia) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"us-gov-east-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>AWS GovCloud (US-East) Region.</dd></dl></dl><dt>&bull;
 </dt><dd>"us-gov-west-1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>AWS GovCloud (US) Region.</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -8007,102 +8008,102 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"us-standard"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US Cross Region Standard</dd></dl></dl><dt>&bull;
 </dt><dd>"us-vault"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US Cross Region Vault</dd></dl></dl><dt>&bull;
 </dt><dd>"us-cold"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US Cross Region Cold</dd></dl></dl><dt>&bull;
 </dt><dd>"us-flex"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US Cross Region Flex</dd></dl></dl><dt>&bull;
 </dt><dd>"us-east-standard"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US East Region Standard</dd></dl></dl><dt>&bull;
 </dt><dd>"us-east-vault"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US East Region Vault</dd></dl></dl><dt>&bull;
 </dt><dd>"us-east-cold"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US East Region Cold</dd></dl></dl><dt>&bull;
 </dt><dd>"us-east-flex"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US East Region Flex</dd></dl></dl><dt>&bull;
 </dt><dd>"us-south-standard"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US South Region Standard</dd></dl></dl><dt>&bull;
 </dt><dd>"us-south-vault"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US South Region Vault</dd></dl></dl><dt>&bull;
 </dt><dd>"us-south-cold"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US South Region Cold</dd></dl></dl><dt>&bull;
 </dt><dd>"us-south-flex"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US South Region Flex</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-standard"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU Cross Region Standard</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-vault"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU Cross Region Vault</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-cold"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU Cross Region Cold</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-flex"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU Cross Region Flex</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-gb-standard"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Great Britain Standard</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-gb-vault"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Great Britain Vault</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-gb-cold"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Great Britain Cold</dd></dl></dl><dt>&bull;
 </dt><dd>"eu-gb-flex"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Great Britain Flex</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-standard"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>APAC Standard</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-vault"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>APAC Vault</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-cold"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>APAC Cold</dd></dl></dl><dt>&bull;
 </dt><dd>"ap-flex"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>APAC Flex</dd></dl></dl><dt>&bull;
 </dt><dd>"mel01-standard"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Melbourne Standard</dd></dl></dl><dt>&bull;
 </dt><dd>"mel01-vault"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Melbourne Vault</dd></dl></dl><dt>&bull;
 </dt><dd>"mel01-cold"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Melbourne Cold</dd></dl></dl><dt>&bull;
 </dt><dd>"mel01-flex"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Melbourne Flex</dd></dl></dl><dt>&bull;
 </dt><dd>"tor01-standard"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Toronto Standard</dd></dl></dl><dt>&bull;
 </dt><dd>"tor01-vault"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Toronto Vault</dd></dl></dl><dt>&bull;
 </dt><dd>"tor01-cold"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Toronto Cold</dd></dl></dl><dt>&bull;
 </dt><dd>"tor01-flex"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Toronto Flex</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -8134,45 +8135,45 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"default"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Owner gets Full_CONTROL. No one else has access rights (default).</dd></dl></dl><dt>&bull;
 </dt><dd>"private"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Owner gets FULL_CONTROL. No one else has access rights (default).</dd></dl></dl><dt>&bull;
 </dt><dd>"public-read"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Owner gets FULL_CONTROL. The AllUsers group gets READ access.</dd></dl></dl><dt>&bull;
 </dt><dd>"public-read-write"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Owner gets FULL_CONTROL. The AllUsers group gets READ and WRITE access.
 </dd><dt>&bull;
 </dt><dd>Granting this on a bucket is generally not recommended.</dd></dl></dl><dt>&bull;
 </dt><dd>"authenticated-read"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Owner gets FULL_CONTROL. The AuthenticatedUsers group gets READ access.</dd></dl></dl><dt>&bull;
 </dt><dd>"bucket-owner-read"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Object owner gets FULL_CONTROL. Bucket owner gets READ access.
 </dd><dt>&bull;
 </dt><dd>If you specify this canned ACL when creating a bucket, Amazon S3 ignores it.</dd></dl></dl><dt>&bull;
 </dt><dd>"bucket-owner-full-control"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Both the object owner and the bucket owner get FULL_CONTROL over the object.
 </dd><dt>&bull;
 </dt><dd>If you specify this canned ACL when creating a bucket, Amazon S3 ignores it.</dd></dl></dl><dt>&bull;
 </dt><dd>"private"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Owner gets FULL_CONTROL. No one else has access rights (default). This acl is available on IBM Cloud (Infra), IBM Cloud (Storage), On-Premise COS</dd></dl></dl><dt>&bull;
 </dt><dd>"public-read"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Owner gets FULL_CONTROL. The AllUsers group gets READ access. This acl is available on IBM Cloud (Infra), IBM Cloud (Storage), On-Premise IBM COS</dd></dl></dl><dt>&bull;
 </dt><dd>"public-read-write"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Owner gets FULL_CONTROL. The AllUsers group gets READ and WRITE access. This acl is available on IBM Cloud (Infra), On-Premise IBM COS</dd></dl></dl><dt>&bull;
 </dt><dd>"authenticated-read"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Owner gets FULL_CONTROL. The AuthenticatedUsers group gets READ access. Not supported on Buckets. This acl is available on IBM Cloud (Infra) and On-Premise IBM COS</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -8188,15 +8189,15 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>&quot;&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>None</dd></dl></dl><dt>&bull;
 </dt><dd>"AES256"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>AES256</dd></dl></dl><dt>&bull;
 </dt><dd>"aws:kms"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>aws:kms</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -8212,12 +8213,12 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>&quot;&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>None</dd></dl></dl><dt>&bull;
 </dt><dd>&quot;arn:aws:kms:us-east-1:*&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>arn:aws:kms:*</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -8233,30 +8234,30 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>&quot;&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Default</dd></dl></dl><dt>&bull;
 </dt><dd>"STANDARD"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Standard storage class</dd></dl></dl><dt>&bull;
 </dt><dd>"REDUCED_REDUNDANCY"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Reduced redundancy storage class</dd></dl></dl><dt>&bull;
 </dt><dd>"STANDARD_IA"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Standard Infrequent Access storage class</dd></dl></dl><dt>&bull;
 </dt><dd>"ONEZONE_IA"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>One Zone Infrequent Access storage class</dd></dl></dl><dt>&bull;
 </dt><dd>"GLACIER"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Glacier storage class</dd></dl></dl><dt>&bull;
 </dt><dd>"DEEP_ARCHIVE"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Glacier Deep Archive storage class</dd></dl></dl><dt>&bull;
 </dt><dd>"INTELLIGENT_TIERING"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Intelligent-Tiering storage class</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -8272,18 +8273,18 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>&quot;&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Default</dd></dl></dl><dt>&bull;
 </dt><dd>"STANDARD"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Standard storage class</dd></dl></dl><dt>&bull;
 </dt><dd>"GLACIER"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Archive storage mode.</dd></dl></dl><dt>&bull;
 </dt><dd>"STANDARD_IA"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Infrequent access storage mode.</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -8299,18 +8300,18 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>&quot;&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Default</dd></dl></dl><dt>&bull;
 </dt><dd>"STANDARD"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Standard storage class</dd></dl></dl><dt>&bull;
 </dt><dd>"ARCHIVE"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Archive storage mode.</dd></dl></dl><dt>&bull;
 </dt><dd>"STANDARD_IA"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Infrequent access storage mode.</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -8326,15 +8327,15 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>&quot;&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Default</dd></dl></dl><dt>&bull;
 </dt><dd>"STANDARD"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The Standard class for any upload; suitable for on-demand content like streaming or CDN.</dd></dl></dl><dt>&bull;
 </dt><dd>"GLACIER"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Archived storage; prices are lower, but it needs to be restored first to be accessed.</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -8355,20 +8356,20 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"private"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Owner gets FULL_CONTROL. No one else has access rights (default).</dd></dl></dl><dt>&bull;
 </dt><dd>"public-read"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Owner gets FULL_CONTROL. The AllUsers group gets READ access.</dd></dl></dl><dt>&bull;
 </dt><dd>"public-read-write"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Owner gets FULL_CONTROL. The AllUsers group gets READ and WRITE access.
 </dd><dt>&bull;
 </dt><dd>Granting this on a bucket is generally not recommended.</dd></dl></dl><dt>&bull;
 </dt><dd>"authenticated-read"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Owner gets FULL_CONTROL. The AuthenticatedUsers group gets READ access.</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -8384,12 +8385,12 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>&quot;&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>None</dd></dl></dl><dt>&bull;
 </dt><dd>"AES256"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>AES256</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -8405,9 +8406,9 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>&quot;&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>None</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -8423,9 +8424,9 @@ y/e/d&gt; </pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>&quot;&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>None</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -9999,12 +10000,12 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: "user"
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"user"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Rclone should act on behalf of a user</dd></dl></dl><dt>&bull;
 </dt><dd>"enterprise"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Rclone should act on behalf of a service account</dd></dl></dl>
 </dl></dl>
 </dl>
@@ -10322,15 +10323,15 @@ chunk_total_size = 10G</pre></dd></dl>
 </dt><dd>Default: 5M
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"1m"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>1MB</dd></dl></dl><dt>&bull;
 </dt><dd>"5M"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>5 MB</dd></dl></dl><dt>&bull;
 </dt><dd>"10M"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>10 MB</dd></dl></dl>
 </dl></dl>
 </dl><h3>-cache-info-age</h3>How long to cache file structure information (directory listings, file size, times etc). If all write operations are done through the cache then you can safely make this value very large as the cache store will also be updated in real time.
@@ -10344,15 +10345,15 @@ chunk_total_size = 10G</pre></dd></dl>
 </dt><dd>Default: 6h0m0s
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"1h"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>1 hour</dd></dl></dl><dt>&bull;
 </dt><dd>"24h"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>24 hours</dd></dl></dl><dt>&bull;
 </dt><dd>"48h"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>48 hours</dd></dl></dl>
 </dl></dl>
 </dl><h3>-cache-chunk-total-size</h3>The total size that the chunks can take up on the local disk. 
@@ -10368,15 +10369,15 @@ chunk_total_size = 10G</pre></dd></dl>
 </dt><dd>Default: 10G
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"500M"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>500 MB</dd></dl></dl><dt>&bull;
 </dt><dd>"1G"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>1 GB</dd></dl></dl><dt>&bull;
 </dt><dd>"10G"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>10 GB</dd></dl></dl>
 </dl></dl>
 </dl><h3>Advanced Options</h3>Here are the advanced options specific to cache (Cache a remote).
@@ -10695,27 +10696,27 @@ y/e/d&gt; y</pre></dd></dl><h3>Specifying the remote</h3>In normal use, make sur
 </dt><dd>Default: "md5"
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"none"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Pass any hash supported by wrapped remote for non-chunked files, return nothing otherwise</dd></dl></dl><dt>&bull;
 </dt><dd>"md5"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>MD5 for composite files</dd></dl></dl><dt>&bull;
 </dt><dd>"sha1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>SHA1 for composite files</dd></dl></dl><dt>&bull;
 </dt><dd>"md5all"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>MD5 for all files</dd></dl></dl><dt>&bull;
 </dt><dd>"sha1all"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>SHA1 for all files</dd></dl></dl><dt>&bull;
 </dt><dd>"md5quick"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Copying a file to chunker will request MD5 from the source falling back to SHA1 if unsupported</dd></dl></dl><dt>&bull;
 </dt><dd>"sha1quick"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Similar to "md5quick" but prefers SHA1 over MD5</dd></dl></dl>
 </dl></dl>
 </dl><h3>Advanced Options</h3>Here are the advanced options specific to chunker (Transparently chunk/split large files).
@@ -10746,12 +10747,12 @@ y/e/d&gt; y</pre></dd></dl><h3>Specifying the remote</h3>In normal use, make sur
 </dt><dd>Default: "simplejson"
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"none"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Do not use metadata files at all. Requires hash type "none".</dd></dl></dl><dt>&bull;
 </dt><dd>"simplejson"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Simple JSON supports hash sums and chunk validation.
 </dd><dt>&bull;
 </dt><dd>It has the following fields: ver, size, nchunks, md5, sha1.</dd></dl></dl>
@@ -10767,12 +10768,12 @@ y/e/d&gt; y</pre></dd></dl><h3>Specifying the remote</h3>In normal use, make sur
 </dt><dd>Default: false
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"true"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Report errors and abort current command.</dd></dl></dl><dt>&bull;
 </dt><dd>"false"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Warn user, skip incomplete file and proceed.</dd></dl></dl>
 </dl></dl>
 </dl><h3>Citrix ShareFile</h3>Citrix ShareFile (<a rel="nofollow" HREF="https://sharefile.com)">https://sharefile.com)</a> is a secure file sharing and transfer service aimed as business. 
@@ -10901,21 +10902,21 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>&quot;&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Access the Personal Folders. (Default)</dd></dl></dl><dt>&bull;
 </dt><dd>"favorites"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Access the Favorites folder.</dd></dl></dl><dt>&bull;
 </dt><dd>"allshared"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Access all the shared folders.</dd></dl></dl><dt>&bull;
 </dt><dd>"connectors"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Access all the individual connectors.</dd></dl></dl><dt>&bull;
 </dt><dd>"top"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Access the home, favorites, and shared folders as well as the connectors.</dd></dl></dl>
 </dl></dl>
 </dl><h3>Advanced Options</h3>Here are the advanced options specific to sharefile (Citrix Sharefile).
@@ -11179,15 +11180,15 @@ $ rclone -q ls secret:
 </dt><dd>Default: "standard"
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"standard"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Encrypt the filenames see the docs for the details.</dd></dl></dl><dt>&bull;
 </dt><dd>"obfuscate"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Very simple filename obfuscation.</dd></dl></dl><dt>&bull;
 </dt><dd>"off"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Don't encrypt the file names. Adds a ".bin" extension only.</dd></dl></dl>
 </dl></dl>
 </dl><h3>-crypt-directory-name-encryption</h3>Option to either encrypt directory names or leave them intact. 
@@ -11203,12 +11204,12 @@ $ rclone -q ls secret:
 </dt><dd>Default: true
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"true"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Encrypt directory names.</dd></dl></dl><dt>&bull;
 </dt><dd>"false"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Don't encrypt directory names, leave them intact.</dd></dl></dl>
 </dl></dl>
 </dl><h3>-crypt-password</h3>Password or pass phrase for encryption. 
@@ -11652,9 +11653,9 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"<a HREF="ftp://ftp.example.com">ftp.example.com</a>"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Connect to <a HREF="ftp://ftp.example.com">ftp.example.com</a></dd></dl></dl>
 </dl></dl>
 </dl><h3>-ftp-user</h3>FTP username, leave blank for current username, $USER
@@ -11989,24 +11990,24 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"authenticatedRead"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Object owner gets OWNER access, and all Authenticated Users get READER access.</dd></dl></dl><dt>&bull;
 </dt><dd>"bucketOwnerFullControl"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Object owner gets OWNER access, and project team owners get OWNER access.</dd></dl></dl><dt>&bull;
 </dt><dd>"bucketOwnerRead"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Object owner gets OWNER access, and project team owners get READER access.</dd></dl></dl><dt>&bull;
 </dt><dd>"private"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Object owner gets OWNER access [default if left blank].</dd></dl></dl><dt>&bull;
 </dt><dd>"projectPrivate"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Object owner gets OWNER access, and project team members get access according to their roles.</dd></dl></dl><dt>&bull;
 </dt><dd>"publicRead"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Object owner gets OWNER access, and all Users get READER access.</dd></dl></dl>
 </dl></dl>
 </dl><h3>-gcs-bucket-acl</h3>Access Control List for new buckets.
@@ -12020,21 +12021,21 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"authenticatedRead"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Project team owners get OWNER access, and all Authenticated Users get READER access.</dd></dl></dl><dt>&bull;
 </dt><dd>"private"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Project team owners get OWNER access [default if left blank].</dd></dl></dl><dt>&bull;
 </dt><dd>"projectPrivate"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Project team members get access according to their roles.</dd></dl></dl><dt>&bull;
 </dt><dd>"publicRead"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Project team owners get OWNER access, and all Users get READER access.</dd></dl></dl><dt>&bull;
 </dt><dd>"publicReadWrite"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Project team owners get OWNER access, and all Users get WRITER access.</dd></dl></dl>
 </dl></dl>
 </dl><h3>-gcs-bucket-policy-only</h3>Access checks should use bucket-level IAM policies. 
@@ -12069,66 +12070,66 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>&quot;&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Empty for default location (US).</dd></dl></dl><dt>&bull;
 </dt><dd>"asia"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Multi-regional location for Asia.</dd></dl></dl><dt>&bull;
 </dt><dd>"eu"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Multi-regional location for Europe.</dd></dl></dl><dt>&bull;
 </dt><dd>"us"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Multi-regional location for United States.</dd></dl></dl><dt>&bull;
 </dt><dd>"asia-east1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Taiwan.</dd></dl></dl><dt>&bull;
 </dt><dd>"asia-east2"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Hong Kong.</dd></dl></dl><dt>&bull;
 </dt><dd>"asia-northeast1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Tokyo.</dd></dl></dl><dt>&bull;
 </dt><dd>"asia-south1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Mumbai.</dd></dl></dl><dt>&bull;
 </dt><dd>"asia-southeast1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Singapore.</dd></dl></dl><dt>&bull;
 </dt><dd>"australia-southeast1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Sydney.</dd></dl></dl><dt>&bull;
 </dt><dd>"europe-north1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Finland.</dd></dl></dl><dt>&bull;
 </dt><dd>"europe-west1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Belgium.</dd></dl></dl><dt>&bull;
 </dt><dd>"europe-west2"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>London.</dd></dl></dl><dt>&bull;
 </dt><dd>"europe-west3"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Frankfurt.</dd></dl></dl><dt>&bull;
 </dt><dd>"europe-west4"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Netherlands.</dd></dl></dl><dt>&bull;
 </dt><dd>"us-central1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Iowa.</dd></dl></dl><dt>&bull;
 </dt><dd>"us-east1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>South Carolina.</dd></dl></dl><dt>&bull;
 </dt><dd>"us-east4"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Northern Virginia.</dd></dl></dl><dt>&bull;
 </dt><dd>"us-west1"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Oregon.</dd></dl></dl><dt>&bull;
 </dt><dd>"us-west2"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>California.</dd></dl></dl>
 </dl></dl>
 </dl><h3>-gcs-storage-class</h3>The storage class to use when storing objects in Google Cloud Storage.
@@ -12142,27 +12143,27 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>&quot;&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Default</dd></dl></dl><dt>&bull;
 </dt><dd>"MULTI_REGIONAL"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Multi-regional storage class</dd></dl></dl><dt>&bull;
 </dt><dd>"REGIONAL"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Regional storage class</dd></dl></dl><dt>&bull;
 </dt><dd>"NEARLINE"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Nearline storage class</dd></dl></dl><dt>&bull;
 </dt><dd>"COLDLINE"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Coldline storage class</dd></dl></dl><dt>&bull;
 </dt><dd>"ARCHIVE"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Archive storage class</dd></dl></dl><dt>&bull;
 </dt><dd>"DURABLE_REDUCED_AVAILABILITY"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Durable reduced availability storage class</dd></dl></dl>
 </dl></dl>
 </dl><h3>Advanced Options</h3>Here are the advanced options specific to google cloud storage (Google Cloud Storage (this is not Google Drive)).
@@ -12368,7 +12369,7 @@ y/n&gt; # Auto config, y</pre></dd></dl><h3>4. Verify that it's working</h3><dl 
 </dt><dd>rclone -v --drive-impersonate foo [at] example.com lsf gdrive:backup
 </dd><dt>&bull;
 </dt><dd>The arguments do:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>-v - verbose logging
 </dd><dt>&bull;
 </dt><dd>--drive-impersonate foo [at] example.com - this is what does the magic, pretending to be user foo.
@@ -12586,27 +12587,27 @@ trashed=false and 'c' in parents</pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"drive"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Full access all files, excluding Application Data Folder.</dd></dl></dl><dt>&bull;
 </dt><dd>"drive.readonly"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Read-only access to file metadata and file contents.</dd></dl></dl><dt>&bull;
 </dt><dd>"drive.file"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Access to files created by rclone only.
 </dd><dt>&bull;
 </dt><dd>These are visible in the drive website.
 </dd><dt>&bull;
 </dt><dd>File authorization is revoked when the user deauthorizes the app.</dd></dl></dl><dt>&bull;
 </dt><dd>"drive.appfolder"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Allows read and write access to the Application Data folder.
 </dd><dt>&bull;
 </dt><dd>This is not visible in the drive website.</dd></dl></dl><dt>&bull;
 </dt><dd>"drive.metadata.readonly"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Allows read-only access to file metadata but
 </dd><dt>&bull;
 </dt><dd>does not allow any access to read or download file content.</dd></dl></dl>
@@ -13268,13 +13269,13 @@ y/e/d&gt; y</pre></dd></dl>
  Then rclone will create the following albums with the following files in
 <dl COMPACT><dt>&bull;
 </dt><dd>images
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>file1.jpg</dd></dl></dl><dt>&bull;
 </dt><dd>images/dir
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>file2.jpg</dd></dl></dl><dt>&bull;
 </dt><dd>images/dir2/dir3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>file3.jpg</dd></dl></dl>
 </dl>
  
@@ -13454,12 +13455,12 @@ e/n/d/r/c/s/q&gt; q</pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"<a rel="nofollow" HREF="https://example.com">https://example.com</a>"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Connect to example.com</dd></dl></dl><dt>&bull;
 </dt><dd>"<a rel="nofollow" HREF="https://user:pass@example.com">https://user:pass@example.com</a>"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Connect to example.com using a username and password</dd></dl></dl>
 </dl></dl>
 </dl><h3>Advanced Options</h3>Here are the advanced options specific to http (http Connection).
@@ -14103,12 +14104,12 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: true
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"true"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Enable</dd></dl></dl><dt>&bull;
 </dt><dd>"false"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Disable</dd></dl></dl>
 </dl></dl>
 </dl><h3>Advanced Options</h3>Here are the advanced options specific to mailru (Mail.ru Cloud).
@@ -14123,18 +14124,18 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: ".mkv,.avi,.mp4,.mp3,.zip,.gz,.rar,.pdf"
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>&quot;&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Empty list completely disables speedup (put by hash).</dd></dl></dl><dt>&bull;
 </dt><dd>&quot;*&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>All files will be attempted for speedup.</dd></dl></dl><dt>&bull;
 </dt><dd>".mkv,.avi,.mp4,.mp3"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Only common audio/video files will be tried for put by hash.</dd></dl></dl><dt>&bull;
 </dt><dd>".zip,.gz,.rar,.pdf"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Only common archives or PDF books will be tried for speedup.</dd></dl></dl>
 </dl></dl>
 </dl><h3>-mailru-speedup-max-disk</h3>This option allows you to disable speedup (put by hash) for large files (because preliminary hashing can exhaust you RAM or disk space)
@@ -14148,15 +14149,15 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: 3G
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"0"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Completely disable speedup (put by hash).</dd></dl></dl><dt>&bull;
 </dt><dd>"1G"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Files larger than 1Gb will be uploaded directly.</dd></dl></dl><dt>&bull;
 </dt><dd>"3G"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Choose this option if you have less than 3Gb free on local disk.</dd></dl></dl>
 </dl></dl>
 </dl><h3>-mailru-speedup-max-memory</h3>Files larger than the size given below will always be hashed on disk.
@@ -14170,15 +14171,15 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: 32M
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"0"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Preliminary hashing will always be done in a temporary disk location.</dd></dl></dl><dt>&bull;
 </dt><dd>"32M"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Do not dedicate more than 32Mb RAM for preliminary hashing.</dd></dl></dl><dt>&bull;
 </dt><dd>"256M"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>You have at most 256Mb RAM free for hash calculations.</dd></dl></dl>
 </dl></dl>
 </dl><h3>-mailru-check-hash</h3>What should copy do if file checksum is mismatched or invalid
@@ -14192,12 +14193,12 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: true
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"true"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fail with error.</dd></dl></dl><dt>&bull;
 </dt><dd>"false"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Ignore and continue.</dd></dl></dl>
 </dl></dl>
 </dl><h3>-mailru-user-agent</h3>HTTP user agent used internally by client. Defaults to "rclone/VERSION" or "-user-agent" provided on command line.
@@ -15175,14 +15176,14 @@ y/e/d&gt; y</pre></dd></dl>
 <h3>Authentication</h3>There are two ways to supply rclone with a set of QingStor credentials. In order of precedence:
 <dl COMPACT><dt>&bull;
 </dt><dd>Directly in the rclone configuration file (as configured by rclone config)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>set access_key_id and secret_access_key</dd></dl></dl><dt>&bull;
 </dt><dd>Runtime configuration:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>set env_auth to true in the config file
 </dd><dt>&bull;
 </dt><dd>Exporting the following environment variables before running rclone
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Access Key ID: QS_ACCESS_KEY_ID or QS_ACCESS_KEY
 </dd><dt>&bull;
 </dt><dd>Secret Access Key: QS_SECRET_ACCESS_KEY or QS_SECRET_KEY</dd></dl></dl>
@@ -15202,12 +15203,12 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: false
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"false"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Enter QingStor credentials in the next step</dd></dl></dl><dt>&bull;
 </dt><dd>"true"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Get QingStor credentials from the environment (env vars or IAM)</dd></dl></dl>
 </dl></dl>
 </dl><h3>-qingstor-access-key-id</h3>QingStor Access Key ID Leave blank for anonymous access or runtime credentials.
@@ -15245,19 +15246,19 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"pek3a"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The Beijing (China) Three Zone
 </dd><dt>&bull;
 </dt><dd>Needs location constraint pek3a.</dd></dl></dl><dt>&bull;
 </dt><dd>"sh1a"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The Shanghai (China) First Zone
 </dd><dt>&bull;
 </dt><dd>Needs location constraint sh1a.</dd></dl></dl><dt>&bull;
 </dt><dd>"gd2a"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The Guangdong (China) Second Zone
 </dd><dt>&bull;
 </dt><dd>Needs location constraint gd2a.</dd></dl></dl>
@@ -15492,12 +15493,12 @@ rclone lsd myremote:</pre></dd></dl><h3>-fast-list</h3>This remote supports --fa
 </dt><dd>Default: false
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"false"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Enter swift credentials in the next step</dd></dl></dl><dt>&bull;
 </dt><dd>"true"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Get swift credentials from environment vars. Leave other fields blank if using this.</dd></dl></dl>
 </dl></dl>
 </dl><h3>-swift-user</h3>User name to log in (OS_USERNAME).
@@ -15527,24 +15528,24 @@ rclone lsd myremote:</pre></dd></dl><h3>-fast-list</h3>This remote supports --fa
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"<a rel="nofollow" HREF="https://auth.api.rackspacecloud.com/v1.0">https://auth.api.rackspacecloud.com/v1.0</a>"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Rackspace US</dd></dl></dl><dt>&bull;
 </dt><dd>"<a rel="nofollow" HREF="https://lon.auth.api.rackspacecloud.com/v1.0">https://lon.auth.api.rackspacecloud.com/v1.0</a>"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Rackspace UK</dd></dl></dl><dt>&bull;
 </dt><dd>"<a rel="nofollow" HREF="https://identity.api.rackspacecloud.com/v2.0">https://identity.api.rackspacecloud.com/v2.0</a>"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Rackspace v2</dd></dl></dl><dt>&bull;
 </dt><dd>"<a rel="nofollow" HREF="https://auth.storage.memset.com/v1.0">https://auth.storage.memset.com/v1.0</a>"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Memset Memstore UK</dd></dl></dl><dt>&bull;
 </dt><dd>"<a rel="nofollow" HREF="https://auth.storage.memset.com/v2.0">https://auth.storage.memset.com/v2.0</a>"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Memset Memstore UK v2</dd></dl></dl><dt>&bull;
 </dt><dd>"<a rel="nofollow" HREF="https://auth.cloud.ovh.net/v3">https://auth.cloud.ovh.net/v3</a>"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>OVH</dd></dl></dl>
 </dl></dl>
 </dl><h3>-swift-user-id</h3>User ID to log in - optional - most swift systems use user and leave this blank (v3 auth) (OS_USER_ID).
@@ -15654,15 +15655,15 @@ rclone lsd myremote:</pre></dd></dl><h3>-fast-list</h3>This remote supports --fa
 </dt><dd>Default: "public"
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"public"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Public (default, choose this if not sure)</dd></dl></dl><dt>&bull;
 </dt><dd>"internal"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Internal (use internal service net)</dd></dl></dl><dt>&bull;
 </dt><dd>"admin"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Admin</dd></dl></dl>
 </dl></dl>
 </dl><h3>-swift-storage-policy</h3>The storage policy to use when creating a new container 
@@ -15678,15 +15679,15 @@ rclone lsd myremote:</pre></dd></dl><h3>-fast-list</h3>This remote supports --fa
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>&quot;&quot;
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Default</dd></dl></dl><dt>&bull;
 </dt><dd>"pcs"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>OVH Public Cloud Storage</dd></dl></dl><dt>&bull;
 </dt><dd>"pca"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>OVH Public Cloud Archive</dd></dl></dl>
 </dl></dl>
 </dl><h3>Advanced Options</h3>Here are the advanced options specific to swift (OpenStack Swift (Rackspace Cloud Files, Memset Memstore, OVH)).
@@ -15899,12 +15900,12 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: "api.pcloud.com"
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"api.pcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Original/US region</dd></dl></dl><dt>&bull;
 </dt><dd>"eapi.pcloud.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>EU region</dd></dl></dl>
 </dl></dl>
 </dl><h3>premiumize.me</h3>Paths are specified as remote:path 
@@ -16305,9 +16306,9 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"<a rel="nofollow" HREF="https://cloud.seafile.com/">https://cloud.seafile.com/</a>"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Connect to cloud.seafile.com</dd></dl></dl>
 </dl></dl>
 </dl><h3>-seafile-user</h3>User name (usually email address)
@@ -16512,9 +16513,9 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"example.com"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Connect to example.com</dd></dl></dl>
 </dl></dl>
 </dl><h3>-sftp-user</h3>SSH username, leave blank for current username, ncw
@@ -16611,12 +16612,12 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: false
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"false"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use default Cipher list.</dd></dl></dl><dt>&bull;
 </dt><dd>"true"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Enables the use of the aes128-cbc cipher and diffie-hellman-group-exchange-sha256, diffie-hellman-group-exchange-sha1 key exchange.</dd></dl></dl>
 </dl></dl>
 </dl><h3>-sftp-disable-hashcheck</h3>Disable the execution of SSH commands to determine if remote file hashing is available. Leave blank or set to false to enable hashing (recommended), set to true to disable hashing.
@@ -17092,12 +17093,12 @@ y/e/d&gt; y</pre></dd></dl><h3>Usage</h3>Paths are specified as remote:bucket (o
 </dt><dd>Default: "existing"
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"existing"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use an existing access grant.</dd></dl></dl><dt>&bull;
 </dt><dd>"new"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Create a new access grant from satellite address, API key, and passphrase.</dd></dl></dl>
 </dl></dl>
 </dl><h3>-tardigrade-access-grant</h3>Access Grant.
@@ -17119,15 +17120,15 @@ y/e/d&gt; y</pre></dd></dl><h3>Usage</h3>Paths are specified as remote:bucket (o
 </dt><dd>Default: "us-central-1.tardigrade.io"
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"us-central-1.tardigrade.io"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>US Central 1</dd></dl></dl><dt>&bull;
 </dt><dd>"europe-west-1.tardigrade.io"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Europe West 1</dd></dl></dl><dt>&bull;
 </dt><dd>"asia-east-1.tardigrade.io"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Asia East 1</dd></dl></dl>
 </dl></dl>
 </dl><h3>-tardigrade-api-key</h3>API Key.
@@ -17413,9 +17414,9 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"<a rel="nofollow" HREF="https://example.com">https://example.com</a>"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Connect to example.com</dd></dl></dl>
 </dl></dl>
 </dl><h3>-webdav-vendor</h3>Name of the Webdav site/service/software you are using
@@ -17429,18 +17430,18 @@ y/e/d&gt; y</pre></dd></dl>
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"nextcloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Nextcloud</dd></dl></dl><dt>&bull;
 </dt><dd>"owncloud"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Owncloud</dd></dl></dl><dt>&bull;
 </dt><dd>"sharepoint"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Sharepoint</dd></dl></dl><dt>&bull;
 </dt><dd>"other"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Other site/service or software</dd></dl></dl>
 </dl></dl>
 </dl><h3>-webdav-user</h3>User name
@@ -17850,9 +17851,9 @@ $ tree /tmp/b
  For example if you have a directory hierarchy like this
 <dl COMPACT><dd><pre>root
 1C0000 disk1 - disk1 mounted on the root
-|&nbsp;<wbr>&nbsp; 140000 file3 - stored on disk1
+|&nbsp;&nbsp; 140000 file3 - stored on disk1
 1C0000 disk2 - disk2 mounted on the root
-|&nbsp;<wbr>&nbsp; 140000 file4 - stored on disk12
+|&nbsp;&nbsp; 140000 file4 - stored on disk12
 1C0000 file1 - stored on the root disk
 140000 file2 - stored on the root disk</pre></dd></dl>
  
@@ -17882,9 +17883,9 @@ $ tree /tmp/b
 </dt><dd>Default: &quot;&quot;
 </dd><dt>&bull;
 </dt><dd>Examples:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>"true"
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Disables long file names</dd></dl></dl>
 </dl></dl>
 </dl><h3>Advanced Options</h3>Here are the advanced options specific to local (Local Disk).
@@ -18028,44 +18029,44 @@ $ tree /tmp/b
 </dt><dd>"error": return an error based on option value</dd></dl><h2>Changelog</h2><h3>v1.53.3 - 2020-11-19</h3>See commits (<a rel="nofollow" HREF="https://github.com/rclone/rclone/compare/v1.53.2...v1.53.3)">https://github.com/rclone/rclone/compare/v1.53.2...v1.53.3)</a>
 <dl COMPACT><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>random: Fix incorrect use of math/rand instead of crypto/rand CVE-2020-28924 (Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Passwords you have generated with rclone config may be insecure
 </dd><dt>&bull;
 </dt><dd>See issue #4783 (<a rel="nofollow" HREF="https://github.com/rclone/rclone/issues/4783)">https://github.com/rclone/rclone/issues/4783)</a> for more details and a checking tool</dd></dl></dl><dt>&bull;
 </dt><dd>random: Seed math/rand in one place with crypto strong seed (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>VFS
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix vfs/refresh calls with fs= parameter (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Sharefile
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix backend due to API swapping integers for strings (Nick Craig-Wood)</dd></dl></dl>
 </dl><h3>v1.53.2 - 2020-10-26</h3>See commits (<a rel="nofollow" HREF="https://github.com/rclone/rclone/compare/v1.53.1...v1.53.2)">https://github.com/rclone/rclone/compare/v1.53.1...v1.53.2)</a>
 <dl COMPACT><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>acounting
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix incorrect speed and transferTime in core/stats (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Stabilize display order of transfers on Windows (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>operations
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix use of -suffix without -backup-dir (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix spurious "-checksum is in use but the source and destination have no hashes in common" (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>build
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Work around GitHub actions brew problem (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Stop using set-env and set-path in the GitHub actions (Nick Craig-Wood)</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>mount2: Fix the swapped UID / GID values (Russell Cattelan)</dd></dl></dl><dt>&bull;
 </dt><dd>VFS
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Detect and recover from a file being removed externally from the cache (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix a deadlock vulnerability in downloaders.Close (Leo Luan)
@@ -18080,58 +18081,58 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix -no-modtime to not attempt to set modtimes (as documented) (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix sizes and syncing with -links option on Windows (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Chunker
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Disable ListR to fix missing files on GDrive (workaround) (Ivan Andreev)
 </dd><dt>&bull;
 </dt><dd>Fix upload over crypt (Ivan Andreev)</dd></dl></dl><dt>&bull;
 </dt><dd>Fichier
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Increase maximum file size from 100GB to 300GB (gyutw)</dd></dl></dl><dt>&bull;
 </dt><dd>Jottacloud
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Remove clientSecret from config when upgrading to token based authentication (buengese)
 </dd><dt>&bull;
 </dt><dd>Avoid double url escaping of device/mountpoint (albertony)
 </dd><dt>&bull;
 </dt><dd>Remove DirMove workaround as it's not required anymore - also (buengese)</dd></dl></dl><dt>&bull;
 </dt><dd>Mailru
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix uploads after recent changes on server (Ivan Andreev)
 </dd><dt>&bull;
 </dt><dd>Fix range requests after june changes on server (Ivan Andreev)
 </dd><dt>&bull;
 </dt><dd>Fix invalid timestamp on corrupted files (fixes) (Ivan Andreev)</dd></dl></dl><dt>&bull;
 </dt><dd>Onedrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix disk usage for sharepoint (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add missing regions for AWS (Anagh Kumar Baranwal)</dd></dl></dl><dt>&bull;
 </dt><dd>Seafile
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix accessing libraries &gt; 2GB on 32 bit systems (Muffin King)</dd></dl></dl><dt>&bull;
 </dt><dd>SFTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Always convert the checksum to lower case (buengese)</dd></dl></dl><dt>&bull;
 </dt><dd>Union
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Create root directories if none exist (Nick Craig-Wood)</dd></dl></dl>
 </dl><h3>v1.53.1 - 2020-09-13</h3>See commits (<a rel="nofollow" HREF="https://github.com/rclone/rclone/compare/v1.53.0...v1.53.1)">https://github.com/rclone/rclone/compare/v1.53.0...v1.53.1)</a>
 <dl COMPACT><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>accounting: Remove new line from end of -stats-one-line display (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>check
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add back missing -download flag (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix docs (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>docs
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Note -log-file does append (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add full stops for consistency in rclone -help (edwardxml)
@@ -18144,7 +18145,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix formatting of rc docs page (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>build
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Include vendor tar ball in release and fix startdev (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix "Illegal instruction" error for ARMv6 builds (Nick Craig-Wood)
@@ -18152,23 +18153,23 @@ $ tree /tmp/b
 </dt><dd>Fix architecture name in ARMv7 build (Nick Craig-Wood)</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>VFS
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix spurious error &quot;vfs cache: failed to _ensure cache EOF&quot; (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Log an ERROR if we fail to set the file to be sparse (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Log an ERROR if we fail to set the file to be sparse (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Re-adds special oauth help text (Tim Gallant)</dd></dl></dl><dt>&bull;
 </dt><dd>Opendrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Do not retry 400 errors (Evan Harris)</dd></dl></dl>
 </dl><h3>v1.53.0 - 2020-09-02</h3>See commits (<a rel="nofollow" HREF="https://github.com/rclone/rclone/compare/v1.52.0...v1.53.0)">https://github.com/rclone/rclone/compare/v1.52.0...v1.53.0)</a>
 <dl COMPACT><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The VFS layer (<a rel="nofollow" HREF="https://rclone.org/commands/rclone_mount/#vfs-virtual-file-system)">https://rclone.org/commands/rclone_mount/#vfs-virtual-file-system)</a> was heavily reworked for this release - see below for more details
 </dd><dt>&bull;
 </dt><dd>Interactive mode -i/-interactive (<a rel="nofollow" HREF="https://rclone.org/docs/#interactive)">https://rclone.org/docs/#interactive)</a> for destructive operations (fishbullet)
@@ -18182,7 +18183,7 @@ $ tree /tmp/b
 </dt><dd>Add -refresh-times (<a rel="nofollow" HREF="https://rclone.org/docs/#refresh-times)">https://rclone.org/docs/#refresh-times)</a> flag to set modtimes on hashless backends (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>build
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Remove vendor directory in favour of Go modules (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Build with go1.15.x by default (Nick Craig-Wood)
@@ -18205,7 +18206,7 @@ $ tree /tmp/b
 </dt><dd>lib: Add file name compression (Klaus Post)
 </dd><dt>&bull;
 </dt><dd>rc
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Allow installation and use of plugins and test plugins with rclone-webui (Chaitanya Bankanhal)
 </dd><dt>&bull;
 </dt><dd>Add reverse proxy pluginsHandler for serving plugins (Chaitanya Bankanhal)
@@ -18216,7 +18217,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Add core/copmmand to execute rclone terminal commands. (Chaitanya Bankanhal)</dd></dl></dl><dt>&bull;
 </dt><dd>rclone check
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add reporting of filenames for same/missing/changed (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Make check command obey --dry-run/-i/--interactive (Nick Craig-Wood)
@@ -18229,7 +18230,7 @@ $ tree /tmp/b
 </dt><dd>rclone obscure: Allow obscure command to accept password on STDIN (David Ibarra)
 </dd><dt>&bull;
 </dt><dd>rclone config
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Set RCLONE_CONFIG_DIR for use in config files and subprocesses (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Reject remote names starting with a dash. (jtagcat)</dd></dl></dl><dt>&bull;
@@ -18244,7 +18245,7 @@ $ tree /tmp/b
 </dt><dd>rclone rc: Allow JSON parameters to simplify command line usage (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>rclone serve ftp
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Don't compile on &lt; go1.13 after dependency update (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add error message if auth proxy fails (Nick Craig-Wood)
@@ -18258,29 +18259,29 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>rclone tree: Remove -i shorthand for --noindent as it conflicts with -i/--interactive (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>accounting
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix documentation for speed/speedAvg (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix elapsed time not show actual time since beginning (Chaitanya Bankanhal)
 </dd><dt>&bull;
 </dt><dd>Fix deadlock in stats printing (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>build
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix file handle leak in GitHub release tool (Garrett Squire)</dd></dl></dl><dt>&bull;
 </dt><dd>rclone check: Fix successful retries with --download counting errors (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>rclone dedupe: Fix logging to be easier to understand (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Warn macOS users that mount implementation is changing (Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>to test the new implementation use rclone cmount instead of rclone mount
 </dd><dt>&bull;
 </dt><dd>this is because the library rclone uses has dropped macOS support</dd></dl></dl><dt>&bull;
 </dt><dd>rc interface
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add call for unmount all (Chaitanya Bankanhal)
 </dd><dt>&bull;
 </dt><dd>Make mount/mount remote control take vfsOpt option (Nick Craig-Wood)
@@ -18300,7 +18301,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix volume name broken in recent refactor (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>VFS
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement partial reads for --vfs-cache-mode full (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add --vfs-writeback option to delay writes back to cloud storage (Nick Craig-Wood)
@@ -18331,30 +18332,30 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix saving from chrome without --vfs-cache-mode writes (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --local-no-updated to provide a consistent view of changing objects (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add --local-no-set-modtime option to prevent modtime changes (tyhuber1)
 </dd><dt>&bull;
 </dt><dd>Fix race conditions updating and reading Object metadata (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Cache
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make any created backends be cached to fix rc problems (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix dedupe on caches wrapping drives (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Crypt
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --crypt-server-side-across-configs flag (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Make any created backends be cached to fix rc problems (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Alias
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make any created backends be cached to fix rc problems (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Azure Blob
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Don't compile on &lt; go1.13 after dependency update (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement server side copy for files &gt; 5GB (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Cancel in progress multipart uploads and copies on rclone exit (Nick Craig-Wood)
@@ -18363,17 +18364,17 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix transfers when using download_url (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Box
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement rclone cleanup (buengese)
 </dd><dt>&bull;
 </dt><dd>Cancel in progress multipart uploads and copies on rclone exit (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Allow authentication with access token (David)</dd></dl></dl><dt>&bull;
 </dt><dd>Chunker
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make any created backends be cached to fix rc problems (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add rclone backend drives to list shared drives (teamdrives) (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Implement rclone backend untrash (Nick Craig-Wood)
@@ -18388,43 +18389,43 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix "panic: send on closed channel" when recycling dir entries (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add copyright detector info in limitations section in the docs (Alex Guerrero)
 </dd><dt>&bull;
 </dt><dd>Fix rclone link by removing expires parameter (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Fichier
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Detect Flood detected: IP Locked error and sleep for 30s (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>FTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add explicit TLS support (Heiko Bornholdt)
 </dd><dt>&bull;
 </dt><dd>Add support for --dump bodies and --dump auth for debugging (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix interoperation with pure-ftpd (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Google Cloud Storage
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for anonymous access (Kai L&uuml;ke)</dd></dl></dl><dt>&bull;
 </dt><dd>Jottacloud
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Bring back legacy authentification for use with whitelabel versions (buengese)
 </dd><dt>&bull;
 </dt><dd>Switch to new api root - also implement a very ugly workaround for the DirMove failures (buengese)</dd></dl></dl><dt>&bull;
 </dt><dd>Onedrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Rework cancel of multipart uploads on rclone exit (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Implement rclone cleanup (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add --onedrive-no-versions flag to remove old versions (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Pcloud
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement rclone link for public link creation (buengese)</dd></dl></dl><dt>&bull;
 </dt><dd>Qingstor
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Cancel in progress multipart uploads on rclone exit (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Preserve metadata when doing multipart copy (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Cancel in progress multipart uploads and copies on rclone exit (Nick Craig-Wood)
@@ -18453,12 +18454,12 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix detection of bucket existing (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>SFTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use the absolute path instead of the relative path for listing for improved compatibility (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add --sftp-subsystem and --sftp-server-command options (aus)</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix dangling large objects breaking the listing (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix purge not deleting directory markers (Nick Craig-Wood)
@@ -18467,20 +18468,20 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix missing hash from object returned from upload (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Tardigrade
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Upgrade to uplink v1.2.0 (Kaloyan Raev)</dd></dl></dl><dt>&bull;
 </dt><dd>Union
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix writing with the all policy (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>WebDAV
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix directory creation with 4shared (Nick Craig-Wood)</dd></dl></dl>
 </dl><h3>v1.52.3 - 2020-08-07</h3>See commits (<a rel="nofollow" HREF="https://github.com/rclone/rclone/compare/v1.52.2...v1.52.3)">https://github.com/rclone/rclone/compare/v1.52.2...v1.52.3)</a>
 <dl COMPACT><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>docs
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Disable smart typography (eg en-dash) in MANUAL.* and man page (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Update install.md to reflect minimum Go version (Evan Harris)
@@ -18494,10 +18495,10 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>sync: Fix deadlock with -track-renames-strategy modtime (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Cache
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix moveto/copyto remote:file remote:file2 (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Stop using root_folder_id as a cache (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Make dangling shortcuts appear in listings (Nick Craig-Wood)
@@ -18506,25 +18507,25 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Workaround and policy for Google Drive API (Dmitry Ustalov)</dd></dl></dl><dt>&bull;
 </dt><dd>FTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add note to docs about home vs root directory selection (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Onedrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix reverting to Copy when Move would have worked (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Avoid comma rendered in URL in onedrive.md (Kevin)</dd></dl></dl><dt>&bull;
 </dt><dd>Pcloud
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix oauth on European region "eapi.pcloud.com" (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix bucket Region auto detection when Region unset in config (Nick Craig-Wood)</dd></dl></dl>
 </dl><h3>v1.52.2 - 2020-06-24</h3>See commits (<a rel="nofollow" HREF="https://github.com/rclone/rclone/compare/v1.52.1...v1.52.2)">https://github.com/rclone/rclone/compare/v1.52.1...v1.52.2)</a>
 <dl COMPACT><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>build
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix docker release build action (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix custom timezone in Docker image (NoLooseEnds)</dd></dl></dl><dt>&bull;
@@ -18540,32 +18541,32 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>sync: Fix -track-renames-strategy modtime (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix not being able to delete a directory with a trashed shortcut (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix creating a directory inside a shortcut (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix -drive-impersonate with cached root_folder_id (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>SFTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix SSH key PEM loading (Zac Rubin)</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Speed up deletes by not retrying segment container deletes (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Tardigrade
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Upgrade to uplink v1.1.1 (Caleb Case)</dd></dl></dl><dt>&bull;
 </dt><dd>WebDAV
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix free/used display for rclone about/df for certain backends (Nick Craig-Wood)</dd></dl></dl>
 </dl><h3>v1.52.1 - 2020-06-10</h3>See commits (<a rel="nofollow" HREF="https://github.com/rclone/rclone/compare/v1.52.0...v1.52.1)">https://github.com/rclone/rclone/compare/v1.52.0...v1.52.1)</a>
 <dl COMPACT><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>lib/file: Fix SetSparse on Windows 7 which fixes downloads of files &gt; 250MB (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>build
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Update go.mod to go1.14 to enable -mod=vendor build (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Remove quicktest from Dockerfile (Nick Craig-Wood)
@@ -18578,7 +18579,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix xgo build after go1.14 go.mod update (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>docs
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add link to source and modified time to footer of every page (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Remove manually set dates and use git dates instead (Nick Craig-Wood)
@@ -18592,21 +18593,21 @@ $ tree /tmp/b
 </dt><dd>obscure: Write more help as we are referencing it elsewhere (Nick Craig-Wood)</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>VFS
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix OS vs Unix path confusion - fixes ChangeNotify on Windows (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix missing items when listing using -fast-list / ListR (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Putio
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix panic on Object.Open (Cenk Alti)</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix upload of single files into buckets without create permission (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix -header-upload (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Tardigrade
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix listing bug by upgrading to v1.0.7
 </dd><dt>&bull;
 </dt><dd>Set UserAgent to rclone (Caleb Case)</dd></dl></dl>
@@ -18615,21 +18616,21 @@ $ tree /tmp/b
  See commits (<a rel="nofollow" HREF="https://github.com/rclone/rclone/compare/v1.51.0...v1.52.0)">https://github.com/rclone/rclone/compare/v1.51.0...v1.52.0)</a>
 <dl COMPACT><dt>&bull;
 </dt><dd>New backends
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Tardigrade (<a rel="nofollow" HREF="https://rclone.org/tardigrade/)">https://rclone.org/tardigrade/)</a> backend for use with storj.io (Caleb Case)
 </dd><dt>&bull;
 </dt><dd>Union (<a rel="nofollow" HREF="https://rclone.org/union/)">https://rclone.org/union/)</a> re-write to have multiple writable remotes (Max Sum)
 </dd><dt>&bull;
 </dt><dd>Seafile for Seafile server (Fred @creativeprojects)</dd></dl></dl><dt>&bull;
 </dt><dd>New commands
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>backend: command for backend specific commands (see backends) (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>cachestats: Deprecate in favour of rclone backend stats cache: (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>dbhashsum: Deprecate in favour of rclone hashsum DropboxHash (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --header-download and --header-upload flags for setting HTTP headers when uploading/downloading (Tim Gallant)
 </dd><dt>&bull;
 </dt><dd>Add --header flag to add HTTP headers to every HTTP transaction (Nick Craig-Wood)
@@ -18665,14 +18666,14 @@ $ tree /tmp/b
 </dt><dd>accounting: support WriterTo for less memory copying (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>build
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Update to use go1.14 for the build (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add -trimpath to release build for reproduceable builds (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Remove GOOS and GOARCH from Dockerfile (Brandon Philips)</dd></dl></dl><dt>&bull;
 </dt><dd>config
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fsync the config file after writing to save more reliably (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add --obscure and --no-obscure flags to config create/update (Nick Craig-Wood)
@@ -18691,7 +18692,7 @@ $ tree /tmp/b
 </dt><dd>lsjson: Add --hash-type parameter and use it in lsf to speed up hashing (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>rc
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add -o/--opt and -a/--arg for more structured input (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Implement backend/command for running backend specific commands remotely (Nick Craig-Wood)
@@ -18700,7 +18701,7 @@ $ tree /tmp/b
 </dt><dd>rcd: Add Prometheus metrics support (Gary Kim)
 </dd><dt>&bull;
 </dt><dd>serve http
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Added a --template flag for user defined markup (calistri)
 </dd><dt>&bull;
 </dt><dd>Add Last-Modified headers to files and directories (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
@@ -18708,9 +18709,9 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>touch: Add --localtime flag to make --timestamp localtime not UTC (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>accounting
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Restore "Max number of stats groups reached" log line (Micha&#x142; Matczuk)
 </dd><dt>&bull;
 </dt><dd>Correct exitcode on Transfer Limit Exceeded flag. (Anuar Serdaliyev)
@@ -18723,39 +18724,39 @@ $ tree /tmp/b
 </dt><dd>dedupe: Stop dedupe deleting files with identical IDs (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>oauth
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use custom http client so that --no-check-certificate is honored by oauth token fetch (Mark Spieth)
 </dd><dt>&bull;
 </dt><dd>Replace deprecated oauth2.NoContext (Lars Lehtonen)</dd></dl></dl><dt>&bull;
 </dt><dd>operations
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix setting the timestamp on Windows for multithread copy (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Make rcat obey --ignore-checksum (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Make --max-transfer more accurate (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>rc
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix dropped error (Lars Lehtonen)
 </dd><dt>&bull;
 </dt><dd>Fix misplaced http server config (Xiaoxing Ye)
 </dd><dt>&bull;
 </dt><dd>Disable duplicate log (ElonH)</dd></dl></dl><dt>&bull;
 </dt><dd>serve dlna
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Cds: don't specify childCount at all when unknown (Dan Walters)
 </dd><dt>&bull;
 </dt><dd>Cds: use modification time as date in dlna metadata (Dan Walters)</dd></dl></dl><dt>&bull;
 </dt><dd>serve restic: Fix tests after restic project removed vendoring (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>sync
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix incorrect "nothing to transfer" message using --delete-before (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Only create empty directories when they don't exist on the remote (Ishuah Kariuki)</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --async-read flag to disable asynchronous reads (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Ignore --allow-root flag with a warning as it has been removed upstream (Nick Craig-Wood)
@@ -18780,7 +18781,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Change maximum leaf name length to 1024 bytes (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>VFS
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --vfs-read-wait and --vfs-write-wait flags to control time waiting for a sequential read/write (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Change default --vfs-read-wait to 20ms (it was 5ms and not configurable) (Nick Craig-Wood)
@@ -18805,7 +18806,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix hang in read wait code (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Speed up multi thread downloads by using sparse files on Windows (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Implement --local-no-sparse flag for disabling sparse files (Nick Craig-Wood)
@@ -18814,7 +18815,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix "file not found" errors on post transfer Hash calculation (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Cache
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement rclone backend stats command (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix Server Side Copy with Temp Upload (Brandon McNama)
@@ -18829,9 +18830,9 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Use proper import path go.etcd.io/bbolt (Robert-Andr&eacute; Mauchin)</dd></dl></dl><dt>&bull;
 </dt><dd>Crypt
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Calculate hashes for uploads from local disk (Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>This allows crypted Jottacloud uploads without using local disk
 </dd><dt>&bull;
 </dt><dd>This means crypted s3/b2 uploads will now have hashes</dd></dl></dl><dt>&bull;
@@ -18839,7 +18840,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Get rid of the unused Cipher interface as it obfuscated the code (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Azure Blob
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement streaming of unknown sized files so rcat is now supported (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Implement memory pooling to control memory use (Nick Craig-Wood)
@@ -18852,7 +18853,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix permission error on SAS URL limited to container (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for --header-upload and --header-download (Tim Gallant)
 </dd><dt>&bull;
 </dt><dd>Ignore directory markers at the root also (Nick Craig-Wood)
@@ -18861,7 +18862,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Remove unused largeUpload.clearUploadURL() (Lars Lehtonen)</dd></dl></dl><dt>&bull;
 </dt><dd>Box
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for --header-upload and --header-download (Tim Gallant)
 </dd><dt>&bull;
 </dt><dd>Implement About to read size used (Nick Craig-Wood)
@@ -18872,7 +18873,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Remove unnecessary iat from jws claims (David)</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Follow shortcuts by default, skip with --drive-skip-shortcuts (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Implement rclone backend shortcut command for creating shortcuts (Nick Craig-Wood)
@@ -18889,17 +18890,17 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Server side copy docs use default description if empty (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make error insufficient space to be fatal (harry)
 </dd><dt>&bull;
 </dt><dd>Add info about required redirect url (Elan Ruusam&auml;e)</dd></dl></dl><dt>&bull;
 </dt><dd>Fichier
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for --header-upload and --header-download (Tim Gallant)
 </dd><dt>&bull;
 </dt><dd>Implement custom pacer to deal with the new rate limiting (buengese)</dd></dl></dl><dt>&bull;
 </dt><dd>FTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix lockup when using concurrency limit on failed connections (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix lockup on failed upload when using concurrency limit (Nick Craig-Wood)
@@ -18908,14 +18909,14 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Work around pureftp sending spurious 150 messages (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Google Cloud Storage
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for --header-upload and --header-download (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add ARCHIVE storage class to help (Adam Stroud)
 </dd><dt>&bull;
 </dt><dd>Ignore directory markers at the root (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Googlephotos
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make the start year configurable (Daven)
 </dd><dt>&bull;
 </dt><dd>Add support for --header-upload and --header-download (Tim Gallant)
@@ -18926,10 +18927,10 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Don't put an image in error message (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>HTTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Improved directory listing with new template from Caddy project (calisro)</dd></dl></dl><dt>&bull;
 </dt><dd>Jottacloud
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement --jottacloud-trashed-only (buengese)
 </dd><dt>&bull;
 </dt><dd>Add support for --header-upload and --header-download (Tim Gallant)
@@ -18940,10 +18941,10 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Update docs regarding cleanup, removed remains from old auth, and added warning about special mountpoints. (albertony)</dd></dl></dl><dt>&bull;
 </dt><dd>Mailru
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Describe 2FA requirements (valery1707)</dd></dl></dl><dt>&bull;
 </dt><dd>Onedrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement --onedrive-server-side-across-configs (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add support for --header-upload and --header-download (Tim Gallant)
@@ -18956,29 +18957,29 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Make error quotaLimitReached to be fatal (harry)</dd></dl></dl><dt>&bull;
 </dt><dd>Opendrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for --header-upload and --header-download (Tim Gallant)</dd></dl></dl><dt>&bull;
 </dt><dd>Pcloud
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Added support for interchangeable root folder for pCloud backend (Sunil Patra)
 </dd><dt>&bull;
 </dt><dd>Add support for --header-upload and --header-download (Tim Gallant)
 </dd><dt>&bull;
 </dt><dd>Fix initial config "Auth state doesn't match" message (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Premiumizeme
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for --header-upload and --header-download (Tim Gallant)
 </dd><dt>&bull;
 </dt><dd>Prune unused functions (Lars Lehtonen)</dd></dl></dl><dt>&bull;
 </dt><dd>Putio
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for --header-upload and --header-download (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Make downloading files use the rclone http Client (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix parsing of remotes with leading and trailing / (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Qingstor
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make rclone cleanup remove pending multipart uploads older than 24h (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Try harder to cancel failed multipart uploads (Nick Craig-Wood)
@@ -18987,7 +18988,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Lint fix (Lars Lehtonen)</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for --header-upload and --header-download (Tim Gallant)
 </dd><dt>&bull;
 </dt><dd>Use memory pool for buffer allocations (Maciej Zimnoch)
@@ -19022,26 +19023,26 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Don't leak memory or tokens in edge cases for multipart upload (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Seafile
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement 2FA (Fred)</dd></dl></dl><dt>&bull;
 </dt><dd>SFTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Added --sftp-pem-key to support inline key files (calisro)
 </dd><dt>&bull;
 </dt><dd>Fix post transfer copies failing with 0 size when using set_modtime=false (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Sharefile
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for --header-upload and --header-download (Tim Gallant)</dd></dl></dl><dt>&bull;
 </dt><dd>Sugarsync
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for --header-upload and --header-download (Tim Gallant)</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for --header-upload and --header-download (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix cosmetic issue in error message (Martin Michlmayr)</dd></dl></dl><dt>&bull;
 </dt><dd>Union
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement multiple writable remotes (Max Sum)
 </dd><dt>&bull;
 </dt><dd>Fix server-side copy (Max Sum)
@@ -19050,25 +19051,25 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Enable ListR when upstreams contain local (Max Sum)</dd></dl></dl><dt>&bull;
 </dt><dd>WebDAV
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for --header-upload and --header-download (Tim Gallant)
 </dd><dt>&bull;
 </dt><dd>Fix X-OC-Mtime header for Transip compatibility (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Report full and consistent usage with about (Yves G)</dd></dl></dl><dt>&bull;
 </dt><dd>Yandex
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for --header-upload and --header-download (Tim Gallant)</dd></dl></dl>
 </dl><h3>v1.51.0 - 2020-02-01</h3><dl COMPACT><dt>&bull;
 </dt><dd>New backends
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Memory (<a rel="nofollow" HREF="https://rclone.org/memory/)">https://rclone.org/memory/)</a> (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Sugarsync (<a rel="nofollow" HREF="https://rclone.org/sugarsync/)">https://rclone.org/sugarsync/)</a> (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Adjust all backends to have --backend-encoding parameter (Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this enables the encoding for special characters to be adjusted or disabled</dd></dl></dl><dt>&bull;
 </dt><dd>Add --max-duration flag to control the maximum duration of a transfer session (boosh)
 </dd><dt>&bull;
@@ -19079,19 +19080,19 @@ $ tree /tmp/b
 </dt><dd>Implement --order-by flag to order transfers (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>accounting
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Don't show entries in both transferring and checking (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add option to delete stats (Aleksandar Jankovic)</dd></dl></dl><dt>&bull;
 </dt><dd>build
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Compress the test builds with gzip (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Implement a framework for starting test servers during tests (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>cmd: Always print elapsed time to tenth place seconds in progress (Gary Kim)
 </dd><dt>&bull;
 </dt><dd>config
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --password-command to allow dynamic config password (Damon Permezel)
 </dd><dt>&bull;
 </dt><dd>Give config questions default values (Nick Craig-Wood)
@@ -19110,7 +19111,7 @@ $ tree /tmp/b
 </dt><dd>rc: Add methods to turn on blocking and mutex profiling (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>rcd
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Adding group parameter to stats (Chaitanya)
 </dd><dt>&bull;
 </dt><dd>Move webgui apart; option to disable browser (Xiaoxing Ye)</dd></dl></dl><dt>&bull;
@@ -19118,9 +19119,9 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>stats: Show deletes in stats and hide zero stats (anuar45)</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>accounting
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix error counter counting multiple times (Ankur Gupta)
 </dd><dt>&bull;
 </dt><dd>Fix error count shown as checks (Cnly)
@@ -19135,7 +19136,7 @@ $ tree /tmp/b
 </dt><dd>chunkedreader: Disable hash calculation for first segment (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>config
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Do not open browser on headless on drive/gcs/google photos (Xiaoxing Ye)
 </dd><dt>&bull;
 </dt><dd>SetValueAndSave ignore error if config section does not exist yet (buengese)</dd></dl></dl><dt>&bull;
@@ -19146,7 +19147,7 @@ $ tree /tmp/b
 </dt><dd>dedupe: Add missing modes to help string (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>operations
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix dedupe continuing on errors like insufficientFilePermisson (SezalAgrawal)
 </dd><dt>&bull;
 </dt><dd>Clear accounting before low level retry (Maciej Zimnoch)
@@ -19159,7 +19160,7 @@ $ tree /tmp/b
 </dt><dd>proxy: Replace use of bcrypt with sha256 (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>vendor
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Update bazil.org/fuse to fix FreeBSD 12.1 (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Update github.com/t3rm1n4l/go-mega to fix mega "illegal base64 data at input byte 22" (Nick Craig-Wood)
@@ -19169,7 +19170,7 @@ $ tree /tmp/b
 </dt><dd>Update t3rm1n4l/go-mega - fixes mega: couldn't login: crypto/aes: invalid key size 0 (Nick Craig-Wood)</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Enable async reads for a 20% speedup (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Replace use of WriteAt with Write for cache mode &gt;= writes and O_APPEND (Brett Dutro)
@@ -19180,7 +19181,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>When setting dates discard out of range dates (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>VFS
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add a newly created file straight into the directory (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Only calculate one hash for reads for a speedup (Nick Craig-Wood)
@@ -19203,25 +19204,25 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>On rename, rename in cache too if the file exists (Anagh Kumar Baranwal)</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make source file being updated errors be NoLowLevelRetry errors (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix update of hidden files on Windows (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Cache
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Follow move of upstream library github.com/coreos/bbolt github.com/etcd-io/bbolt (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix fatal error: concurrent map writes (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Crypt
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Reorder the filename encryption options (Thomas Eales)
 </dd><dt>&bull;
 </dt><dd>Correctly handle trailing dot (buengese)</dd></dl></dl><dt>&bull;
 </dt><dd>Chunker
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Reduce length of temporary suffix (Ivan Andreev)</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --drive-stop-on-upload-limit flag to stop syncs when upload limit reached (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add --drive-use-shared-date to use date file was shared instead of modified date (Garry McNulty)
@@ -19236,28 +19237,28 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Hide dangerous config from the configurator (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Treat insufficient_space errors as non retriable errors (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Jottacloud
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use new auth method used by official client (buengese)
 </dd><dt>&bull;
 </dt><dd>Add URL to generate Login Token to config wizard (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add support whitelabel versions (buengese)</dd></dl></dl><dt>&bull;
 </dt><dd>Koofr
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use rclone HTTP client. (jaKa)</dd></dl></dl><dt>&bull;
 </dt><dd>Onedrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add Sites.Read.All permission (Benjamin Richter)
 </dd><dt>&bull;
 </dt><dd>Add support "Retry-After" header (Motonori IWAMURO)</dd></dl></dl><dt>&bull;
 </dt><dd>Opendrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement --opendrive-chunk-size (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Re-implement multipart upload to fix memory issues (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add --s3-copy-cutoff for size to switch to multipart copy (Nick Craig-Wood)
@@ -19280,7 +19281,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix URL decoding of NextMarker (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>SFTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --sftp-skip-links to skip symlinks and non regular files (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Retry Creation of Connection (Sebastian Brandt)
@@ -19289,14 +19290,14 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Open files for update write only to fix AWS SFTP interop (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Reserve segments of dynamic large object when delete objects in container what was enabled versioning. (NguyC5n HEFu Lu&acirc;n)
 </dd><dt>&bull;
 </dt><dd>Fix parsing of X-Object-Manifest (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Update OVH API endpoint (unbelauscht)</dd></dl></dl><dt>&bull;
 </dt><dd>WebDAV
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make nextcloud only upload SHA1 checksums (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix case of "Bearer" in Authorization: header to agree with RFC (Nick Craig-Wood)
@@ -19304,46 +19305,46 @@ $ tree /tmp/b
 </dt><dd>Add Referer header to fix problems with WAFs (Nick Craig-Wood)</dd></dl></dl>
 </dl><h3>v1.50.2 - 2019-11-19</h3><dl COMPACT><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>accounting: Fix memory leak on retries operations (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix listing of the root directory with drive.files scope (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix -drive-root-folder-id with team/shared drives (Nick Craig-Wood)</dd></dl></dl>
 </dl><h3>v1.50.1 - 2019-11-02</h3><dl COMPACT><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>hash: Fix accidentally changed hash names for DropboxHash and CRC-32 (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>fshttp: Fix error reporting on tpslimit token bucket errors (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>fshttp: Don't print token bucket errors on context cancelled (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix listings of . on Windows (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Onedrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix DirMove/Move after Onedrive change (Xiaoxing Ye)</dd></dl></dl>
 </dl><h3>v1.50.0 - 2019-10-26</h3><dl COMPACT><dt>&bull;
 </dt><dd>New backends
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Citrix Sharefile (<a rel="nofollow" HREF="https://rclone.org/sharefile/)">https://rclone.org/sharefile/)</a> (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Chunker (<a rel="nofollow" HREF="https://rclone.org/chunker/)">https://rclone.org/chunker/)</a> - an overlay backend to split files into smaller parts (Ivan Andreev)
 </dd><dt>&bull;
 </dt><dd>Mail.ru Cloud (<a rel="nofollow" HREF="https://rclone.org/mailru/)">https://rclone.org/mailru/)</a> (Ivan Andreev)</dd></dl></dl><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>encodings (Fabian M&ouml;ller &amp; Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>All backends now use file name encoding to ensure any file name can be written to any backend.
 </dd><dt>&bull;
 </dt><dd>See the restricted file name docs (<a rel="nofollow" HREF="https://rclone.org/overview/#restricted-filenames)">https://rclone.org/overview/#restricted-filenames)</a> for more info and the local backend docs.
 </dd><dt>&bull;
 </dt><dd>Some file names may look different in rclone if you are using any control characters in names or unicode FULLWIDTH symbols (<a rel="nofollow" HREF="https://en.wikipedia.org/wiki/Halfwidth_and_Fullwidth_Forms_(Unicode_block)">https://en.wikipedia.org/wiki/Halfwidth_and_Fullwidth_Forms_(Unicode_block)</a>).</dd></dl></dl><dt>&bull;
 </dt><dd>build
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Update to use go1.13 for the build (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Drop support for go1.9 (Nick Craig-Wood)
@@ -19358,43 +19359,43 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Add plugin support (<a rel="nofollow" HREF="https://github.com/rclone/rclone/blob/master/CONTRIBUTING.md#writing-a-plugin)">https://github.com/rclone/rclone/blob/master/CONTRIBUTING.md#writing-a-plugin)</a> for backends and commands (Richard Patel)</dd></dl></dl><dt>&bull;
 </dt><dd>config
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use alternating Red/Green in config to make more obvious (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>contrib
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add sample DLNA server Docker Compose manifest. (pataquets)
 </dd><dt>&bull;
 </dt><dd>Add sample WebDAV server Docker Compose manifest. (pataquets)</dd></dl></dl><dt>&bull;
 </dt><dd>copyurl
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --auto-filename flag for using file name from URL in destination path (Denis)</dd></dl></dl><dt>&bull;
 </dt><dd>serve dlna:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Many compatibility improvements (Dan Walters)
 </dd><dt>&bull;
 </dt><dd>Support for external srt subtitles (Dan Walters)</dd></dl></dl><dt>&bull;
 </dt><dd>rc
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Added command core/quit (Saksham Khanna)</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>sync
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make --update/-u not transfer files that haven't changed (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Free objects after they come out of the transfer pipe to save memory (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix --files-from without --no-traverse doing a recursive scan (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>operations
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix accounting for server side copies (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Display `All duplicates removed' only if dedupe successful (Sezal Agrawal)
 </dd><dt>&bull;
 </dt><dd>Display `Deleted X extra copies' only if dedupe successful (Sezal Agrawal)</dd></dl></dl><dt>&bull;
 </dt><dd>accounting
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Only allow up to 100 completed transfers in the accounting list to save memory (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Cull the old time ranges when possible to save memory (Nick Craig-Wood)
@@ -19405,7 +19406,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix total duration calculation (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>cmd
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix environment variables not setting command line flags (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Make autocomplete compatible with bash's posix mode for macOS (Danil Semelenov)
@@ -19414,7 +19415,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix `compopt: command not found' on autocomplete on macOS (Danil Semelenov)</dd></dl></dl><dt>&bull;
 </dt><dd>config
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix setting of non top level flags from environment variables (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Check config names more carefully and report errors (Nick Craig-Wood)
@@ -19424,7 +19425,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>serve sftp: Fix crash on unsupported operations (eg Readlink) (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Allow files of unknown size to be read properly (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Skip tests on &lt;= 2 CPUs to avoid lockup (Nick Craig-Wood)
@@ -19435,7 +19436,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Don't pass huge filenames (&gt;4k) to FUSE as it can't cope (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>VFS
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add flag --vfs-case-insensitive for windows/macOS mounts (Ivan Andreev)
 </dd><dt>&bull;
 </dt><dd>Make objects of unknown size readable through the VFS (Nick Craig-Wood)
@@ -19446,16 +19447,16 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Stop change notify polling clearing so much of the directory cache (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Azure Blob
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Disable logging to the Windows event log (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Remove unverified: prefix on sha1 to improve interop (eg with CyberDuck) (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Box
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add options to get access token via JWT auth (David)</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Disable HTTP/2 by default to work around INTERNAL_ERROR problems (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Make sure that drive root ID is always canonical (Nick Craig-Wood)
@@ -19466,26 +19467,26 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix change notify polling when using appDataFolder (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make disallowed filenames errors not retry (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix nil pointer exception on restricted files (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Fichier
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix accessing files &gt; 2GB on 32 bit systems (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>FTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Allow disabling EPSV mode (Jon Fautley)</dd></dl></dl><dt>&bull;
 </dt><dd>HTTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>HEAD directory entries in parallel to speedup (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add --http-no-head to stop rclone doing HEAD in listings (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Putio
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add ability to resume uploads (Cenk Alti)</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix signature v2_auth headers (Anthony Rusdi)
 </dd><dt>&bull;
 </dt><dd>Fix encoding for control characters (Nick Craig-Wood)
@@ -19498,18 +19499,18 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix nil pointer reference if no metadata returned for object (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>SFTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix --sftp-ask-password trying to contact the ssh agent (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix hashes of files with backslashes (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Include more ciphers with --sftp-use-insecure-cipher (Carlos Ferreyra)</dd></dl></dl><dt>&bull;
 </dt><dd>WebDAV
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Parse and return Sharepoint error response (Henning Surmeier)</dd></dl></dl>
 </dl><h3>v1.49.5 - 2019-10-05</h3><dl COMPACT><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Revert back to go1.12.x for the v1.49.x builds as go1.13.x was causing issues (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix rpm packages by using master builds of nfpm (Nick Craig-Wood)
@@ -19517,33 +19518,33 @@ $ tree /tmp/b
 </dt><dd>Fix macOS build after brew changes (Nick Craig-Wood)</dd></dl></dl>
 </dl><h3>v1.49.4 - 2019-09-29</h3><dl COMPACT><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>cmd/rcd: Address ZipSlip vulnerability (Richard Patel)
 </dd><dt>&bull;
 </dt><dd>accounting: Fix file handle leak on errors (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>oauthutil: Fix security problem when running with two users on the same machine (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>FTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix listing of an empty root returning: error dir not found (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix SetModTime on GLACIER/ARCHIVE objects and implement set/get tier (Nick Craig-Wood)</dd></dl></dl>
 </dl><h3>v1.49.3 - 2019-09-15</h3><dl COMPACT><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>accounting
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix total duration calculation (Aleksandar Jankovic)
 </dd><dt>&bull;
 </dt><dd>Fix "file already closed" on transfer retries (Nick Craig-Wood)</dd></dl></dl>
 </dl></dl>
 </dl><h3>v1.49.2 - 2019-09-08</h3><dl COMPACT><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>build: Add Docker workflow support (Alfonso Montero)</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>accounting: Fix locking in Transfer to avoid deadlock with --progress (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>docs: Fix template argument for mktemp in install.sh (Cnly)
@@ -19552,23 +19553,23 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>rc: Fix docs for config/create /update /password (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Google Cloud Storage
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix need for elevated permissions on SetModTime (Nick Craig-Wood)</dd></dl></dl>
 </dl><h3>v1.49.1 - 2019-08-28</h3><dl COMPACT><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>config: Fix generated passwords being stored as empty password (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>rcd: Added missing parameter for web-gui info logs. (Chaitanya)</dd></dl></dl><dt>&bull;
 </dt><dd>Googlephotos
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix crash on error response (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Onedrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix crash on error response (Nick Craig-Wood)</dd></dl></dl>
 </dl><h3>v1.49.0 - 2019-08-26</h3><dl COMPACT><dt>&bull;
 </dt><dd>New backends
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>1fichier (<a rel="nofollow" HREF="https://rclone.org/fichier/)">https://rclone.org/fichier/)</a> (Laura Hausmann)
 </dd><dt>&bull;
 </dt><dd>Google Photos (<a rel="nofollow" HREF="https://rclone.org/googlephotos/)">https://rclone.org/googlephotos/)</a> (Nick Craig-Wood)
@@ -19577,7 +19578,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>premiumize.me (<a rel="nofollow" HREF="https://rclone.org/premiumizeme/)">https://rclone.org/premiumizeme/)</a> (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Experimental web GUI (<a rel="nofollow" HREF="https://rclone.org/gui/)">https://rclone.org/gui/)</a> (Chaitanya Bankanhal)
 </dd><dt>&bull;
 </dt><dd>Implement --compare-dest &amp; --copy-dest (yparitcher)
@@ -19607,7 +19608,7 @@ $ tree /tmp/b
 </dt><dd>ncdu: Display/Copy to Clipboard Current Path (Gary Kim)
 </dd><dt>&bull;
 </dt><dd>operations:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Run hashing operations in parallel (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Don't calculate checksums when using --ignore-checksum (Nick Craig-Wood)
@@ -19618,7 +19619,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Debug successful hashes as well as failures (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>rc
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add ability to stop async jobs (Aleksandar Jankovic)
 </dd><dt>&bull;
 </dt><dd>Return current settings if core/bwlimit called without parameters (Nick Craig-Wood)
@@ -19633,19 +19634,19 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Add call to clear stats (Aleksandar Jankovic)</dd></dl></dl><dt>&bull;
 </dt><dd>rcd
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Auto-login for web-gui (Chaitanya Bankanhal)
 </dd><dt>&bull;
 </dt><dd>Implement --baseurl for rcd and web-gui (Chaitanya Bankanhal)</dd></dl></dl><dt>&bull;
 </dt><dd>serve dlna
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Only select interfaces which can multicast for SSDP (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add more builtin mime types to cover standard audio/video (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix missing mime types on Android causing missing videos (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>serve ftp
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Refactor to bring into line with other serve commands (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Implement --auth-proxy (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
@@ -19654,18 +19655,18 @@ $ tree /tmp/b
 </dt><dd>serve restic: Implement --baseurl (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>serve sftp
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement auth proxy (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix detection of whether server is authorized (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>serve webdav
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement --baseurl (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Support --auth-proxy (Nick Craig-Wood)</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make "bad record MAC" a retriable error (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>copyurl: Fix copying files that return HTTP errors (Nick Craig-Wood)
@@ -19673,7 +19674,7 @@ $ tree /tmp/b
 </dt><dd>march: Fix checking sub-directories when using --no-traverse (buengese)
 </dd><dt>&bull;
 </dt><dd>rc
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix unmarshalable http.AuthFn in options and put in test for marshalability (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Move job expire flags to rc to fix initialization problem (Nick Craig-Wood)
@@ -19683,19 +19684,19 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>rcd: Fix permissions problems on cache directory with web gui download (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Default --deamon-timout to 15 minutes on macOS and FreeBSD (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Update docs to show mounting from root OK for bucket based (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Remove nonseekable flag from write files (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>VFS
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make write without cache more efficient (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix --vfs-cache-mode minimal and writes ignoring cached files (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --local-case-sensitive and --local-case-insensitive (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Avoid polluting page cache when uploading local files to remote backends (Micha&#x142; Matczuk)
@@ -19704,60 +19705,60 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fadvise run syscall on a dedicated go routine (Micha&#x142; Matczuk)</dd></dl></dl><dt>&bull;
 </dt><dd>Azure Blob
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Azure Storage Emulator support (Sandeep)
 </dd><dt>&bull;
 </dt><dd>Updated config help details to remove connection string references (Sandeep)
 </dd><dt>&bull;
 </dt><dd>Make all operations work from the root (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement link sharing (yparitcher)
 </dd><dt>&bull;
 </dt><dd>Enable server side copy to copy between buckets (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Make all operations work from the root (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix server side copy of big files (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Update API for teamdrive use (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add error for purge with --drive-trashed-only (ginvine)</dd></dl></dl><dt>&bull;
 </dt><dd>Fichier
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make FolderID int and adjust related code (buengese)</dd></dl></dl><dt>&bull;
 </dt><dd>Google Cloud Storage
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Reduce oauth scope requested as suggested by Google (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Make all operations work from the root (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>HTTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --http-headers flag for setting arbitrary headers (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Jottacloud
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use new api for retrieving internal username (buengese)
 </dd><dt>&bull;
 </dt><dd>Refactor configuration and minor cleanup (buengese)</dd></dl></dl><dt>&bull;
 </dt><dd>Koofr
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Support setting modification times on Koofr backend. (jaKa)</dd></dl></dl><dt>&bull;
 </dt><dd>Opendrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Refactor to use existing lib/rest facilities for uploads (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Qingstor
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Upgrade to v3 SDK and fix listing loop (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Make all operations work from the root (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add INTELLIGENT_TIERING storage class (Matti Niemenmaa)
 </dd><dt>&bull;
 </dt><dd>Make all operations work from the root (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>SFTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add missing interface check and fix About (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Completely ignore all modtime checks if SetModTime=false (Jon Fautley)
@@ -19768,7 +19769,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Opt-in support for diffie-hellman-group-exchange-sha256 diffie-hellman-group-exchange-sha1 (Yi FU)</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use FixRangeOption to fix 0 length files via the VFS (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix upload when using no_chunk to return the correct size (Nick Craig-Wood)
@@ -19777,7 +19778,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix segments leak during failed large file uploads. (nguyenhuuluan434)</dd></dl></dl><dt>&bull;
 </dt><dd>WebDAV
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --webdav-bearer-token-command (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Refresh token when it expires with --webdav-bearer-token-command (Nick Craig-Wood)
@@ -19785,17 +19786,17 @@ $ tree /tmp/b
 </dt><dd>Add docs for using bearer_token_command with oidc-agent (Paul Millar)</dd></dl></dl>
 </dl><h3>v1.48.0 - 2019-06-15</h3><dl COMPACT><dt>&bull;
 </dt><dd>New commands
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>serve sftp: Serve an rclone remote over SFTP (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Multi threaded downloads to local storage (Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>controlled with --multi-thread-cutoff and --multi-thread-streams</dd></dl></dl><dt>&bull;
 </dt><dd>Use rclone.conf from rclone executable directory to enable portable use (albertony)
 </dd><dt>&bull;
 </dt><dd>Allow sync of a file and a directory with the same name (forgems)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this is common on bucket based remotes, eg s3, gcs</dd></dl></dl><dt>&bull;
 </dt><dd>Add --ignore-case-sync for forced case insensitivity (garry415)
 </dd><dt>&bull;
@@ -19818,14 +19819,14 @@ $ tree /tmp/b
 </dt><dd>lsf: Support showing the Tier of the object (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>lsjson
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Added EncryptedPath to output (calisro)
 </dd><dt>&bull;
 </dt><dd>Support showing the Tier of the object (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add IsBucket field for bucket based remote listing of the root (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>rc
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --loopback flag to run commands directly without a server (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add operations/fsinfo: Return information about the remote (Nick Craig-Wood)
@@ -19845,7 +19846,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>size: Ignore negative sizes when calculating total (Garry McNulty)</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make move and copy individual files obey --backup-dir (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>If --ignore-checksum is in effect, don't calculate checksum (Nick Craig-Wood)
@@ -19856,20 +19857,20 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>serve webdav: Fix serveDir not being updated with changes from webdav (Gary Kim)</dd></dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix poll interval documentation (Animosity022)</dd></dl></dl><dt>&bull;
 </dt><dd>VFS
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make WriteAt for non cached files work with non-sequential writes (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Only calculate the required hashes for big speedup (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Log errors when listing instead of returning an error (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix preallocate warning on Linux with ZFS (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Crypt
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make rclone dedupe work through crypt (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix wrapping of ChangeNotify to decrypt directories properly (Nick Craig-Wood)
@@ -19878,12 +19879,12 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Implement Optional methods SetTier, GetTier (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement server side copy (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Implement SetModTime (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix move and copy from TeamDrive to GDrive (Fionera)
 </dd><dt>&bull;
 </dt><dd>Add notes that cleanup works in the background on drive (Nick Craig-Wood)
@@ -19892,61 +19893,61 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Add --drive-size-as-quota to show storage quota usage for file size (Garry McNulty)</dd></dl></dl><dt>&bull;
 </dt><dd>FTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add FTP List timeout (Jeff Quinn)
 </dd><dt>&bull;
 </dt><dd>Add FTP over TLS support (Gary Kim)
 </dd><dt>&bull;
 </dt><dd>Add --ftp-no-check-certificate option for FTPS (Gary Kim)</dd></dl></dl><dt>&bull;
 </dt><dd>Google Cloud Storage
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix upload errors when uploading pre 1970 files (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Jottacloud
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for selecting device and mountpoint. (buengese)</dd></dl></dl><dt>&bull;
 </dt><dd>Mega
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add cleanup support (Gary Kim)</dd></dl></dl><dt>&bull;
 </dt><dd>Onedrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>More accurately check if root is found (Cnly)</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Support S3 Accelerated endpoints with --s3-use-accelerate-endpoint (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add config info for Wasabi's EU Central endpoint (Robert Marko)
 </dd><dt>&bull;
 </dt><dd>Make SetModTime work for GLACIER while syncing (Philip Harvey)</dd></dl></dl><dt>&bull;
 </dt><dd>SFTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add About support (Gary Kim)
 </dd><dt>&bull;
 </dt><dd>Fix about parsing of df results so it can cope with -ve results (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Send custom client version and debug server version (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>WebDAV
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Retry on 423 Locked errors (Nick Craig-Wood)</dd></dl></dl>
 </dl><h3>v1.47.0 - 2019-04-13</h3><dl COMPACT><dt>&bull;
 </dt><dd>New backends
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Backend for Koofr cloud storage service. (jaKa)</dd></dl></dl><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Resume downloads if the reader fails in copy (Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this means rclone will restart transfers if the source has an error
 </dd><dt>&bull;
 </dt><dd>this is most useful for downloads or cloud to cloud copies</dd></dl></dl><dt>&bull;
 </dt><dd>Use --fast-list for listing operations where it won't use more memory (Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this should speed up the following operations on remotes which support ListR
 </dd><dt>&bull;
 </dt><dd>dedupe, serve restic lsf, ls, lsl, lsjson, lsd, md5sum, sha1sum, hashsum, size, delete, cat, settier
 </dd><dt>&bull;
 </dt><dd>use --disable ListR to get old behaviour if required</dd></dl></dl><dt>&bull;
 </dt><dd>Make --files-from traverse the destination unless --no-traverse is set (Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this fixes --files-from with Google drive and excessive API use in general.</dd></dl></dl><dt>&bull;
 </dt><dd>Make server side copy account bytes and obey --max-transfer (Nick Craig-Wood)
 </dd><dt>&bull;
@@ -19957,7 +19958,7 @@ $ tree /tmp/b
 </dt><dd>Implement --suffix-keep-extension for use with --suffix (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>build:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Switch to semvar compliant version tags to be go modules compliant (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Update to use go1.12.x for the build (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
@@ -19969,11 +19970,11 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>rc: Implement operations/publiclink the equivalent of rclone link (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>accounting: Fix total ETA when --stats-unit bits is in effect (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Bash TAB completion
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use private custom func to fix clash between rclone and kubectl (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix for remotes with underscores in their names (Six)
@@ -19989,26 +19990,26 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>rc: Reload filter when the options are set via the rc (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>VFS / Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix FreeBSD: Ignore Truncate if called with no readers and already the correct size (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Read directory and check for a file before mkdir (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Shorten the locking window for vfs/refresh (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Azure Blob
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Enable MD5 checksums when uploading files bigger than the "Cutoff" (Dr.Rx)
 </dd><dt>&bull;
 </dt><dd>Fix SAS URL support (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Allow manual configuration of backblaze downloadUrl (Vince)
 </dd><dt>&bull;
 </dt><dd>Ignore already_hidden error on remove (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Ignore malformed src_last_modified_millis (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --skip-checksum-gphotos to ignore incorrect checksums on Google Photos (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Allow server side move/copy between different remotes. (Fionera)
@@ -20021,52 +20022,52 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix creation of duplicates with server side copy (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Retry blank errors to fix long listings (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>FTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --ftp-concurrency to limit maximum number of connections (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Google Cloud Storage
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fall back to default application credentials (marcintustin)
 </dd><dt>&bull;
 </dt><dd>Allow bucket policy only buckets (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>HTTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --http-no-slash for websites with directories with no slashes (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Remove duplicates from listings (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix socket leak on 404 errors (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Jottacloud
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix token refresh (Sebastian B&uuml;nger)
 </dd><dt>&bull;
 </dt><dd>Add device registration (Oliver Heyme)</dd></dl></dl><dt>&bull;
 </dt><dd>Onedrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement graceful cancel of multipart uploads if rclone is interrupted (Cnly)
 </dd><dt>&bull;
 </dt><dd>Always add trailing colon to path when addressing items, (Cnly)
 </dd><dt>&bull;
 </dt><dd>Return errors instead of panic for invalid uploads (Fabian M&ouml;ller)</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for "Glacier Deep Archive" storage class (Manu)
 </dd><dt>&bull;
 </dt><dd>Update Dreamhost endpoint (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Note incompatibility with CEPH Jewel (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>SFTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Allow custom ssh client config (Alexandru Bumbacea)</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Obey Retry-After to enable OVH restore from cold storage (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Work around token expiry on CEPH (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>WebDAV
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Allow IsCollection property to be integer or boolean (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix race when creating directories (Nick Craig-Wood)
@@ -20074,20 +20075,20 @@ $ tree /tmp/b
 </dt><dd>Fix About/df when reading the available/total returns 0 (Nick Craig-Wood)</dd></dl></dl>
 </dl><h3>v1.46 - 2019-02-09</h3><dl COMPACT><dt>&bull;
 </dt><dd>New backends
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Support Alibaba Cloud (Aliyun) OSS via the s3 backend (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>New commands
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>serve dlna: serves a remove via DLNA for the local network (nicolov)</dd></dl></dl><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>copy, move: Restore deprecated --no-traverse flag (Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>This is useful for when transferring a small number of files into a large destination</dd></dl></dl><dt>&bull;
 </dt><dd>genautocomplete: Add remote path completion for bash completion (Christopher Peterson &amp; Danil Semelenov)
 </dd><dt>&bull;
 </dt><dd>Buffer memory handling reworked to return memory to the OS better (Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Buffer recycling library to replace sync.Pool
 </dd><dt>&bull;
 </dt><dd>Optionally use memory mapped memory for better memory shrinking
@@ -20113,7 +20114,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Make http serving with auth generate INFO messages on auth fail (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix layout of stats (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix --progress crash under Windows Jenkins (Nick Craig-Wood)
@@ -20122,14 +20123,14 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>copyurl: Fix checking of --dry-run (Denis Skovpen)</dd></dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Check that mountpoint and local directory to mount don't overlap (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix mount size under 32 bit Windows (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>VFS
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement renaming of directories for backends without DirMove (Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>now all backends except b2 support renaming directories</dd></dl></dl><dt>&bull;
 </dt><dd>Implement --vfs-cache-max-size to limit the total size of the cache (Nick Craig-Wood)
 </dd><dt>&bull;
@@ -20145,18 +20146,18 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix vfs/refresh with recurse=true needing the --fast-list flag</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for -l/--links (symbolic link translation) (yair [at] unicorn)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this works by showing links as link.rclonelink - see local backend docs for more info
 </dd><dt>&bull;
 </dt><dd>this errors if used with -L/--copy-links</dd></dl></dl><dt>&bull;
 </dt><dd>Fix renaming/deleting open files on Windows (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Crypt
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Check for maximum length before decrypting filename to fix panic (Garry McNulty)</dd></dl></dl><dt>&bull;
 </dt><dd>Azure Blob
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Allow building azureblob backend on *BSD (themylogin)
 </dd><dt>&bull;
 </dt><dd>Use the rclone HTTP client to support --dump headers, --tpslimit etc (Nick Craig-Wood)
@@ -20167,20 +20168,20 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Stop Mkdir attempting to create existing containers (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>cleanup: will remove unfinished large files &gt;24hrs old (Garry McNulty)
 </dd><dt>&bull;
 </dt><dd>For a bucket limited application key check the bucket name (Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>before this, rclone would use the authorised bucket regardless of what you put on the command line</dd></dl></dl><dt>&bull;
 </dt><dd>Added --b2-disable-checksum flag (Wojciech Smigielski)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this enables large files to be uploaded without a SHA-1 hash for speed reasons</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Set default pacer to 100ms for 10 tps (Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>This fits the Google defaults much better and reduces the 403 errors massively
 </dd><dt>&bull;
 </dt><dd>Add --drive-pacer-min-sleep and --drive-pacer-burst to control the pacer</dd></dl></dl><dt>&bull;
@@ -20192,55 +20193,55 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix google docs in rclone mount for some (not all) applications (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Retry-After support for Dropbox backend (Mathieu Carbou)</dd></dl></dl><dt>&bull;
 </dt><dd>FTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Wait for 60 seconds for a connection to Close then declare it dead (Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>helps with indefinite hangs on some FTP servers</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Google Cloud Storage
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Update google cloud storage endpoints (weetmuts)</dd></dl></dl><dt>&bull;
 </dt><dd>HTTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add an example with username and password which is supported but wasn't documented (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix backend with --files-from and non-existent files (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Hubic
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make error message more informative if authentication fails (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Jottacloud
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Resume and deduplication support (Oliver Heyme)
 </dd><dt>&bull;
 </dt><dd>Use token auth for all API requests Don't store password anymore (Sebastian B&uuml;nger)
 </dd><dt>&bull;
 </dt><dd>Add support for 2-factor authentication (Sebastian B&uuml;nger)</dd></dl></dl><dt>&bull;
 </dt><dd>Mega
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement v2 account login which fixes logins for newer Mega accounts (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Return error if an unknown length file is attempted to be uploaded (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add new error codes for better error reporting (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Onedrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix broken support for "shared with me" folders (Alex Chen)
 </dd><dt>&bull;
 </dt><dd>Fix root ID not normalised (Cnly)
 </dd><dt>&bull;
 </dt><dd>Return err instead of panic on unknown-sized uploads (Cnly)</dd></dl></dl><dt>&bull;
 </dt><dd>Qingstor
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix go routine leak on multipart upload errors (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add upload chunk size/concurrency/cutoff control (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Default --qingstor-upload-concurrency to 1 to work around bug (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement --s3-upload-cutoff for single part uploads below this (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Change --s3-upload-concurrency default to 4 to increase performance (Nick Craig-Wood)
@@ -20255,7 +20256,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Add AWS endpoint eu-north-1 (weetmuts)</dd></dl></dl><dt>&bull;
 </dt><dd>SFTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for PEM encrypted private keys (Fabian M&ouml;ller)
 </dd><dt>&bull;
 </dt><dd>Add option to force the usage of an ssh-agent (Fabian M&ouml;ller)
@@ -20268,7 +20269,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix error on dangling symlinks (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --swift-no-chunk to disable segmented uploads in rcat/mount (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Introduce application credential auth support (kayrus)
@@ -20279,10 +20280,10 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix reauth on big files (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Union
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix poll-interval not working (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>WebDAV
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Support About which means rclone mount will show the correct disk size (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Support MD5 and SHA1 hashes with Owncloud and Nextcloud (Nick Craig-Wood)
@@ -20298,15 +20299,15 @@ $ tree /tmp/b
 </dt><dd>Fix if MKCOL fails with 423 Locked assume the directory exists (Nick Craig-Wood)</dd></dl></dl>
 </dl><h3>v1.45 - 2018-11-24</h3><dl COMPACT><dt>&bull;
 </dt><dd>New backends
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The Yandex backend was re-written - see below for details (Sebastian B&uuml;nger)</dd></dl></dl><dt>&bull;
 </dt><dd>New commands
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>rcd: New command just to serve the remote control API (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The remote control API (rc) was greatly expanded to allow full control over rclone (Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>sensitive operations require authorization or the --rc-no-auth flag
 </dd><dt>&bull;
 </dt><dd>config/* operations to configure rclone
@@ -20318,7 +20319,7 @@ $ tree /tmp/b
 </dt><dd>sync/* for sync, copy and move
 </dd><dt>&bull;
 </dt><dd>--rc-files flag to serve files on the rc http server
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this is for building web native GUIs for rclone</dd></dl></dl><dt>&bull;
 </dt><dd>Optionally serving objects on the rc http server
 </dd><dt>&bull;
@@ -20326,9 +20327,9 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>See the rc docs (<a rel="nofollow" HREF="https://rclone.org/rc/)">https://rclone.org/rc/)</a> for more info</dd></dl></dl><dt>&bull;
 </dt><dd>sync/copy/move
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make --files-from only read the objects specified and don't scan directories (Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>This is a huge speed improvement for destinations with lots of files</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>filter: Add --ignore-case flag (Nick Craig-Wood)
@@ -20336,12 +20337,12 @@ $ tree /tmp/b
 </dt><dd>ncdu: Add remove function (`d' key) (Henning Surmeier)
 </dd><dt>&bull;
 </dt><dd>rc command
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --json flag for structured JSON input (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add --user and --pass flags and interpret --rc-user, --rc-pass, --rc-addr (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>build
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Require go1.8 or later for compilation (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Enable softfloat on MIPS arch (Scott Edlund)
@@ -20349,7 +20350,7 @@ $ tree /tmp/b
 </dt><dd>Integration test framework revamped with a better report and better retries (Nick Craig-Wood)</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>cmd: Make --progress update the stats correctly at the end (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>config: Create config directory on save if it is missing (Nick Craig-Wood)
@@ -20362,50 +20363,50 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>serve http/webdav/restic: Ensure rclone exits if the port is in use (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make --volname work for Windows and macOS (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Azure Blob
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Avoid context deadline exceeded error by setting a large TryTimeout value (brused27)
 </dd><dt>&bull;
 </dt><dd>Fix erroneous Rmdir error "directory not empty" (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Wait for up to 60s to create a just deleted container (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add dropbox impersonate support (Jake Coggiano)</dd></dl></dl><dt>&bull;
 </dt><dd>Jottacloud
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix bug in --fast-list handing of empty folders (albertony)</dd></dl></dl><dt>&bull;
 </dt><dd>Opendrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix transfer of files with + and &amp; in (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix retries of upload chunks (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Set ACL for server side copies to that provided by the user (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix role_arn, credential_source, ... (Erik Swanson)
 </dd><dt>&bull;
 </dt><dd>Add config info for Wasabi's US-West endpoint (Henry Ptasinski)</dd></dl></dl><dt>&bull;
 </dt><dd>SFTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Ensure file hash checking is really disabled (Jon Fautley)</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add pacer for retries to make swift more reliable (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>WebDAV
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add Content-Type to PUT requests (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix config parsing so --webdav-user and --webdav-pass flags work (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add RFC3339 date format (Ralf Hemberger)</dd></dl></dl><dt>&bull;
 </dt><dd>Yandex
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The yandex backend was re-written (Sebastian B&uuml;nger)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>This implements low level retries (Sebastian B&uuml;nger)
 </dd><dt>&bull;
 </dt><dd>Copy, Move, DirMove, PublicLink and About optional interfaces (Sebastian B&uuml;nger)
@@ -20416,14 +20417,14 @@ $ tree /tmp/b
 </dl></dl>
 </dl><h3>v1.44 - 2018-10-15</h3><dl COMPACT><dt>&bull;
 </dt><dd>New commands
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>serve ftp: Add ftp server (Antoine GIRARD)
 </dd><dt>&bull;
 </dt><dd>settier: perform storage tier changes on supported remotes (sandeepkru)</dd></dl></dl><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Reworked command line help
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make default help less verbose (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Split flags up into global and backend flags (Nick Craig-Wood)
@@ -20439,7 +20440,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>stats: show FatalErrors and NoRetryErrors in stats (C&eacute;dric Connes)</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix -P not ending with a new line (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>config: don't create default config dir when user supplies --config (albertony)
@@ -20448,10 +20449,10 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Correct logs for excluded items (ssaqua)</dd></dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Remove EXPERIMENTAL tags (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>VFS
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix race condition detected by serve ftp tests (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add vfs/poll-interval rc command (Fabian M&ouml;ller)
@@ -20462,14 +20463,14 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Remove EXPERIMENTAL tags (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Skip bad symlinks in dir listing with -L enabled (C&eacute;dric Connes)
 </dd><dt>&bull;
 </dt><dd>Preallocate files on Windows to reduce fragmentation (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Preallocate files on linux with <a HREF="/docs/linux/man/2-fallocate/">fallocate</a>(2) (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Cache
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add cache/fetch rc function (Fabian M&ouml;ller)
 </dd><dt>&bull;
 </dt><dd>Fix worker scale down (Fabian M&ouml;ller)
@@ -20486,25 +20487,25 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Remove entries that no longer exist in the source (dcpu)</dd></dl></dl><dt>&bull;
 </dt><dd>Crypt
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Preserve leading / in wrapped remote path (Fabian M&ouml;ller)</dd></dl></dl><dt>&bull;
 </dt><dd>Alias
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix handling of Windows network paths (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Azure Blob
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --azureblob-list-chunk parameter (Santiago Rodr&iacute;guez)
 </dd><dt>&bull;
 </dt><dd>Implemented settier command support on azureblob remote. (sandeepkru)
 </dd><dt>&bull;
 </dt><dd>Work around SDK bug which causes errors for chunk-sized files (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Box
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement link sharing. (Sebastian B&uuml;nger)</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --drive-import-formats - google docs can now be imported (Fabian M&ouml;ller)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Rewrite mime type and extension handling (Fabian M&ouml;ller)
 </dd><dt>&bull;
 </dt><dd>Add document links (Fabian M&ouml;ller)
@@ -20520,13 +20521,13 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>When listing team drives in config, continue on failure (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>FTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add a small pause after failed upload before deleting file (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Google Cloud Storage
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix service_account_file being ignored (Fabian M&ouml;ller)</dd></dl></dl><dt>&bull;
 </dt><dd>Jottacloud
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Minor improvement in quota info (omit if unlimited) (albertony)
 </dd><dt>&bull;
 </dt><dd>Add --fast-list support (albertony)
@@ -20539,9 +20540,9 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix socket leak on Object.Remove (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Onedrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Rework to support Microsoft Graph (Cnly)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>NB this will require re-authenticating the remote</dd></dl></dl><dt>&bull;
 </dt><dd>Removed upload cutoff and always do session uploads (Oliver Heyme)
 </dd><dt>&bull;
@@ -20555,7 +20556,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Add link sharing support (jackyzy823)</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use custom pacer, to retry operations when reasonable (Craig Miskell)
 </dd><dt>&bull;
 </dt><dd>Use configured server-side-encryption and storage class options when calling CopyObject() (Paul Kohout)
@@ -20564,7 +20565,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix v2 auth on files with spaces (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Union
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement union backend which reads from multiple backends (Felix Brucker)
 </dd><dt>&bull;
 </dt><dd>Implement optional interfaces (Move, DirMove, Copy etc) (Nick Craig-Wood)
@@ -20573,7 +20574,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix --backup-dir on union backend (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>WebDAV
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add another time format (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add a small pause after failed upload before deleting file (Nick Craig-Wood)
@@ -20582,36 +20583,36 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Sharepoint: Renew cookies after 12hrs (Henning Surmeier)</dd></dl></dl><dt>&bull;
 </dt><dd>Yandex
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Remove redundant nil checks (teresy)</dd></dl></dl>
 </dl><h3>v1.43.1 - 2018-09-07</h3>Point release to fix hubic and azureblob backends.
 <dl COMPACT><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>ncdu: Return error instead of log.Fatal in Show (Fabian M&ouml;ller)
 </dd><dt>&bull;
 </dt><dd>cmd: Fix crash with --progress and --stats 0 (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>docs: Tidy website display (Anagh Kumar Baranwal)</dd></dl></dl><dt>&bull;
 </dt><dd>Azure Blob:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix multi-part uploads. (sandeepkru)</dd></dl></dl><dt>&bull;
 </dt><dd>Hubic
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix uploads (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Retry auth fetching if it fails to make hubic more reliable (Nick Craig-Wood)</dd></dl></dl>
 </dl><h3>v1.43 - 2018-09-01</h3><dl COMPACT><dt>&bull;
 </dt><dd>New backends
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Jottacloud (Sebastian B&uuml;nger)</dd></dl></dl><dt>&bull;
 </dt><dd>New commands
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>copyurl: copies a URL to a remote (Denis)</dd></dl></dl><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Reworked config for backends (Nick Craig-Wood)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>All backend config can now be supplied by command line, env var or config file
 </dd><dt>&bull;
 </dt><dd>Advanced section in the config wizard for the optional items
@@ -20620,7 +20621,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Allow on the fly remotes with :backend: syntax</dd></dl></dl><dt>&bull;
 </dt><dd>Stats revamp
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --progress/-P flag to show interactive progress (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Show the total progress of the sync in the stats (Nick Craig-Wood)
@@ -20633,18 +20634,18 @@ $ tree /tmp/b
 </dt><dd>serve webdav: Make Content-Type without reading the file and add --etag-hash (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>build
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Build macOS with native compiler (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Update to use go1.11 for the build (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>rc
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Added core/stats to return the stats (reddi1)</dd></dl></dl><dt>&bull;
 </dt><dd>version --check: Prints the current release and beta versions (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>accounting
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix time to completion estimates (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix moving average speed for file stats (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
@@ -20652,14 +20653,14 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>move: Fix --delete-empty-src-dirs flag to delete all empty dirs on move (ishuah)</dd></dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement --daemon-timeout flag for OSXFUSE (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix mount --daemon not working with encrypted config (Alex Chen)
 </dd><dt>&bull;
 </dt><dd>Clip the number of blocks to 2ha32-1 on macOS - fixes borg backup (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>VFS
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Enable vfs-read-chunk-size by default (Fabian M&ouml;ller)
 </dd><dt>&bull;
 </dt><dd>Add the vfs/refresh rc command (Fabian M&ouml;ller)
@@ -20668,23 +20669,23 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Try to seek buffer on read only files (Fabian M&ouml;ller)</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix crash when deprecated --local-no-unicode-normalization is supplied (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix mkdir error when trying to copy files to the root of a drive on windows (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Cache
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix nil pointer deref when using lsjson on cached directory (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix nil pointer deref for occasional crash on playback (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Crypt
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix accounting when checking hashes on upload (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Amazon Cloud Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make very clear in the docs that rclone has no ACD keys (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Azure Blob
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add connection string and SAS URL auth (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>List the container to see if it exists (Nick Craig-Wood)
@@ -20695,30 +20696,30 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Remove leading / from paths (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Support Application Keys (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Remove leading / from paths (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Box
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix upload of &gt; 2GB files on 32 bit platforms (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Make --box-commit-retries flag defaulting to 100 to fix large uploads (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --drive-keep-revision-forever flag (lewapm)
 </dd><dt>&bull;
 </dt><dd>Handle gdocs when filtering file names in list (Fabian M&ouml;ller)
 </dd><dt>&bull;
 </dt><dd>Support using --fast-list for large speedups (Fabian M&ouml;ller)</dd></dl></dl><dt>&bull;
 </dt><dd>FTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix Put mkParentDir failed: 521 for BunnyCDN (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Google Cloud Storage
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix index out of range error with --fast-list (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Jottacloud
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix MD5 error check (Oliver Heyme)
 </dd><dt>&bull;
 </dt><dd>Handle empty time values (Martin Polden)
@@ -20731,27 +20732,27 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Implement optional About interface (for df support). (Sebastian B&uuml;nger)</dd></dl></dl><dt>&bull;
 </dt><dd>Mega
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Wait for events instead of arbitrary sleeping (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add --mega-hard-delete flag (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Fix failed logins with upper case chars in email (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Onedrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Shared folder support (Yoni Jah)
 </dd><dt>&bull;
 </dt><dd>Implement DirMove (Cnly)
 </dd><dt>&bull;
 </dt><dd>Fix rmdir sometimes deleting directories with contents (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Pcloud
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Delete half uploaded files on upload error (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Qingstor
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Remove leading / from paths (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix index out of range error with --fast-list (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>Add --s3-force-path-style (Nick Craig-Wood)
@@ -20760,7 +20761,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Remove leading / from paths (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add storage_policy (Ruben Vandamme)
 </dd><dt>&bull;
 </dt><dd>Make it so just storage_url or auth_token can be overridden (Nick Craig-Wood)
@@ -20769,7 +20770,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Remove leading / from paths (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>WebDAV
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Ensure we call MKCOL with a URL with a trailing / for QNAP interop (Nick Craig-Wood)
 </dd><dt>&bull;
 </dt><dd>If root ends with / then don't check if it is a file (Nick Craig-Wood)
@@ -20784,22 +20785,22 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Attempt to remove failed uploads (Nick Craig-Wood)</dd></dl></dl><dt>&bull;
 </dt><dd>Yandex
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix listing/deleting files in the root (Nick Craig-Wood)</dd></dl></dl>
 </dl><h3>v1.42 - 2018-06-16</h3><dl COMPACT><dt>&bull;
 </dt><dd>New backends
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>OpenDrive (Oliver Heyme, Jakub Karlicek, ncw)</dd></dl></dl><dt>&bull;
 </dt><dd>New commands
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>deletefile command (Filip Bartodziej)</dd></dl></dl><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>copy, move: Copy single files directly, don't use --files-from work-around
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this makes them much more efficient</dd></dl></dl><dt>&bull;
 </dt><dd>Implement --max-transfer flag to quit transferring at a limit
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>make exit code 8 for --max-transfer exceeded</dd></dl></dl><dt>&bull;
 </dt><dd>copy: copy empty source directories to destination (Ishuah Kariuki)
 </dd><dt>&bull;
@@ -20808,14 +20809,14 @@ $ tree /tmp/b
 </dt><dd>Add siginfo handler for macOS for ctrl-T stats (kubatasiemski)
 </dd><dt>&bull;
 </dt><dd>rc
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>add core/gc to run a garbage collection on demand
 </dd><dt>&bull;
 </dt><dd>enable go profiling by default on the --rc port
 </dd><dt>&bull;
 </dt><dd>return error from remote on failure</dd></dl></dl><dt>&bull;
 </dt><dd>lsf
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --absolute flag to add a leading / onto path names
 </dd><dt>&bull;
 </dt><dd>Add --csv flag for compliant CSV output
@@ -20824,7 +20825,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Implement `i' format for showing object ID</dd></dl></dl><dt>&bull;
 </dt><dd>lsjson
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add MimeType to the output
 </dd><dt>&bull;
 </dt><dd>Add ID field to output to show Object ID</dd></dl></dl><dt>&bull;
@@ -20832,12 +20833,12 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Oauth tidy up web page and error handling (Henning Surmeier)</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Password prompt output with --log-file fixed for unix (Filip Bartodziej)
 </dd><dt>&bull;
 </dt><dd>Calculate ModifyWindow each time on the fly to fix various problems (Stefan Breunig)</dd></dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Only print "File.rename error" if there actually is an error (Stefan Breunig)
 </dd><dt>&bull;
 </dt><dd>Delay rename if file has open writers instead of failing outright (Stefan Breunig)
@@ -20845,7 +20846,7 @@ $ tree /tmp/b
 </dt><dd>Ensure atexit gets run on interrupt
 </dd><dt>&bull;
 </dt><dd>macOS enhancements
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make --noappledouble --noapplexattr
 </dd><dt>&bull;
 </dt><dd>Add --volname flag and remove special chars from it
@@ -20855,18 +20856,18 @@ $ tree /tmp/b
 </dt><dd>Make --daemon work for macOS without CGO</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>VFS
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --vfs-read-chunk-size and --vfs-read-chunk-size-limit (Fabian M&ouml;ller)
 </dd><dt>&bull;
 </dt><dd>Fix ChangeNotify for new or changed folders (Fabian M&ouml;ller)</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix symlink/junction point directory handling under Windows
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>NB you will need to add -L to your command line to copy files with reparse points</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Cache
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add non cached dirs on notifications (Remus Bunduc)
 </dd><dt>&bull;
 </dt><dd>Allow root to be expired from rc (Remus Bunduc)
@@ -20883,16 +20884,16 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix root folder caching (Remus Bunduc)</dd></dl></dl><dt>&bull;
 </dt><dd>Crypt
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Check the crypted hash of files when uploading for extra data security</dd></dl></dl><dt>&bull;
 </dt><dd>Dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make Dropbox for business folders accessible using an initial / in the path</dd></dl></dl><dt>&bull;
 </dt><dd>Google Cloud Storage
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Low level retry all operations if necessary</dd></dl></dl><dt>&bull;
 </dt><dd>Google Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --drive-acknowledge-abuse to download flagged files
 </dd><dt>&bull;
 </dt><dd>Add --drive-alternate-export to fix large doc export
@@ -20905,20 +20906,20 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix about (and df on a mount) for team drives</dd></dl></dl><dt>&bull;
 </dt><dd>Onedrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Errorhandler for onedrive for business requests (Henning Surmeier)</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Adjust upload concurrency with --s3-upload-concurrency (themylogin)
 </dd><dt>&bull;
 </dt><dd>Fix --s3-chunk-size which was always using the minimum</dd></dl></dl><dt>&bull;
 </dt><dd>SFTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --ssh-path-override flag (Piotr Oleszczyk)
 </dd><dt>&bull;
 </dt><dd>Fix slow downloads for long latency connections</dd></dl></dl><dt>&bull;
 </dt><dd>Webdav
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add workarounds for biz.mail.ru
 </dd><dt>&bull;
 </dt><dd>Ignore Reason-Phrase in status line to fix 4shared (Rodrigo)
@@ -20926,19 +20927,19 @@ $ tree /tmp/b
 </dt><dd>Better error message generation</dd></dl></dl>
 </dl><h3>v1.41 - 2018-04-28</h3><dl COMPACT><dt>&bull;
 </dt><dd>New backends
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Mega support added
 </dd><dt>&bull;
 </dt><dd>Webdav now supports SharePoint cookie authentication (hensur)</dd></dl></dl><dt>&bull;
 </dt><dd>New commands
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>link: create public link to files and folders (Stefan Breunig)
 </dd><dt>&bull;
 </dt><dd>about: gets quota info from a remote (a-roussos, ncw)
 </dd><dt>&bull;
 </dt><dd>hashsum: a generic tool for any hash to produce md5sum like output</dd></dl></dl><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>lsd: Add -R flag and fix and update docs for all ls commands
 </dd><dt>&bull;
 </dt><dd>ncdu: added a "refresh" key - CTRL-L (Keith Goldfarb)
@@ -20963,13 +20964,13 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>rc: new call rc/pid (Michael P. Dubner)</dd></dl></dl><dt>&bull;
 </dt><dd>Compile
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Drop support for go1.6</dd></dl></dl><dt>&bull;
 </dt><dd>Release
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix make tarball (Chih-Hsuan Yen)</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>filter: fix -min-age and -max-age together check
 </dd><dt>&bull;
 </dt><dd>fs: limit MaxIdleConns and MaxIdleConnsPerHost in transport
@@ -20980,11 +20981,11 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>rc: take note of the -rc-addr flag too as per the docs</dd></dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use About to return the correct disk total/used/free (eg in df)
 </dd><dt>&bull;
 </dt><dd>Set --attr-timeout default to 1s - fixes:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>rclone using too much memory
 </dd><dt>&bull;
 </dt><dd>rclone not serving files to samba
@@ -20992,17 +20993,17 @@ $ tree /tmp/b
 </dt><dd>excessive time listing directories</dd></dl></dl><dt>&bull;
 </dt><dd>Fix df -i (upstream fix)</dd></dl></dl><dt>&bull;
 </dt><dd>VFS
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Filter files . and .. from directory listing
 </dd><dt>&bull;
 </dt><dd>Only make the VFS cache if -vfs-cache-mode &gt; Off</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add -local-no-check-updated to disable updated file checks
 </dd><dt>&bull;
 </dt><dd>Retry remove on Windows sharing violation error</dd></dl></dl><dt>&bull;
 </dt><dd>Cache
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Flush the memory cache after close
 </dd><dt>&bull;
 </dt><dd>Purge file data on notification
@@ -21015,29 +21016,29 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Add info log on notification</dd></dl></dl><dt>&bull;
 </dt><dd>Box
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix failure reading large directories - parse file/directory size as float</dd></dl></dl><dt>&bull;
 </dt><dd>Dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix crypt+obfuscate on dropbox
 </dd><dt>&bull;
 </dt><dd>Fix repeatedly uploading the same files</dd></dl></dl><dt>&bull;
 </dt><dd>FTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Work around strange response from box FTP server
 </dd><dt>&bull;
 </dt><dd>More workarounds for FTP servers to fix mkParentDir error
 </dd><dt>&bull;
 </dt><dd>Fix no error on listing non-existent directory</dd></dl></dl><dt>&bull;
 </dt><dd>Google Cloud Storage
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add service_account_credentials (Matt Holt)
 </dd><dt>&bull;
 </dt><dd>Detect bucket presence by listing it - minimises permissions needed
 </dd><dt>&bull;
 </dt><dd>Ignore zero length directory markers</dd></dl></dl><dt>&bull;
 </dt><dd>Google Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add service_account_credentials (Matt Holt)
 </dd><dt>&bull;
 </dt><dd>Fix directory move leaving a hardlinked directory behind
@@ -21046,15 +21047,15 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>When initialized with a filepath, optional features used incorrect root path (Stefan Breunig)</dd></dl></dl><dt>&bull;
 </dt><dd>HTTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix sync for servers which don't return Content-Length in HEAD</dd></dl></dl><dt>&bull;
 </dt><dd>Onedrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add QuickXorHash support for OneDrive for business
 </dd><dt>&bull;
 </dt><dd>Fix socket leak in multipart session upload</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Look in S3 named profile files for credentials
 </dd><dt>&bull;
 </dt><dd>Add --s3-disable-checksum to disable checksum uploading (Chris Redekop)
@@ -21071,53 +21072,53 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Ignore zero length directory markers</dd></dl></dl><dt>&bull;
 </dt><dd>SFTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Update docs to match code, fix typos and clarify disable_hashcheck prompt (Michael G. Noll)
 </dd><dt>&bull;
 </dt><dd>Update docs with Synology quirks
 </dd><dt>&bull;
 </dt><dd>Fail soft with a debug on hash failure</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add -use-server-modtime support (Peter Baumgartner)</dd></dl></dl><dt>&bull;
 </dt><dd>Webdav
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Support SharePoint cookie authentication (hensur)
 </dd><dt>&bull;
 </dt><dd>Strip leading and trailing / off root</dd></dl></dl>
 </dl><h3>v1.40 - 2018-03-19</h3><dl COMPACT><dt>&bull;
 </dt><dd>New backends
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Alias backend to create aliases for existing remote names (Fabian M&ouml;ller)</dd></dl></dl><dt>&bull;
 </dt><dd>New commands
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>lsf: list for parsing purposes (Jakub Tasiemski)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>by default this is a simple non recursive list of files and directories
 </dd><dt>&bull;
 </dt><dd>it can be configured to add more info in an easy to parse way</dd></dl></dl><dt>&bull;
 </dt><dd>serve restic: for serving a remote as a Restic REST endpoint
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>This enables restic to use any backends that rclone can access
 </dd><dt>&bull;
 </dt><dd>Thanks Alexander Neumann for help, patches and review</dd></dl></dl><dt>&bull;
 </dt><dd>rc: enable the remote control of a running rclone
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The running rclone must be started with -rc and related flags.
 </dd><dt>&bull;
 </dt><dd>Currently there is support for bwlimit, and flushing for mount and cache.</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>--max-delete flag to add a delete threshold (Bj&oslash;rn Erik Pedersen)
 </dd><dt>&bull;
 </dt><dd>All backends now support RangeOption for ranged Open
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>cat: Use RangeOption for limited fetches to make more efficient
 </dd><dt>&bull;
 </dt><dd>cryptcheck: make reading of nonce more efficient with RangeOption</dd></dl></dl><dt>&bull;
 </dt><dd>serve http/webdav/restic
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>support SSL/TLS
 </dd><dt>&bull;
 </dt><dd>add --user --pass and --htpasswd for authentication</dd></dl></dl><dt>&bull;
@@ -21129,9 +21130,9 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Add --stats-file-name-length to specify the printed file name length for stats (Will Gunn)</dd></dl></dl><dt>&bull;
 </dt><dd>Compile
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Code base was shuffled and factored
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>backends moved into a backend directory
 </dd><dt>&bull;
 </dt><dd>large packages split up
@@ -21141,7 +21142,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Implement daily full integration tests (<a rel="nofollow" HREF="https://pub.rclone.org/integration-tests/)">https://pub.rclone.org/integration-tests/)</a></dd></dl></dl><dt>&bull;
 </dt><dd>Release
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Include a source tarball and sign it and the binaries
 </dd><dt>&bull;
 </dt><dd>Sign the git tags as part of the release process
@@ -21150,13 +21151,13 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Make a beta release for all branches on the main repo (but not pull requests)</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>config: fixes errors on non existing config by loading config file only on first access
 </dd><dt>&bull;
 </dt><dd>config: retry saving the config after failure (Mateusz)
 </dd><dt>&bull;
 </dt><dd>sync: when using --backup-dir don't delete files if we can't set their modtime
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this fixes odd behaviour with Dropbox and --backup-dir</dd></dl></dl><dt>&bull;
 </dt><dd>fshttp: fix idle timeouts for HTTP connections
 </dd><dt>&bull;
@@ -21168,16 +21169,16 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>remove --no-traverse flag because it is obsolete</dd></dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --attr-timeout flag to control attribute caching in kernel
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this now defaults to 0 which is correct but less efficient
 </dd><dt>&bull;
 </dt><dd>see the mount docs (<a rel="nofollow" HREF="https://rclone.org/commands/rclone_mount/#attribute-caching)">https://rclone.org/commands/rclone_mount/#attribute-caching)</a> for more info</dd></dl></dl><dt>&bull;
 </dt><dd>Add --daemon flag to allow mount to run in the background (ishuah)
 </dd><dt>&bull;
 </dt><dd>Fix: Return ENOSYS rather than EIO on attempted link
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>This fixes FileZilla accessing an rclone mount served over sftp.</dd></dl></dl><dt>&bull;
 </dt><dd>Fix setting modtime twice
 </dd><dt>&bull;
@@ -21185,9 +21186,9 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Many bugs fixed in the VFS layer - see below</dd></dl></dl><dt>&bull;
 </dt><dd>VFS
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Many fixes for --vfs-cache-mode writes and above
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Update cached copy if we know it has changed (fixes stale data)
 </dd><dt>&bull;
 </dt><dd>Clean path names before using them in the cache
@@ -21207,14 +21208,14 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Make OpenFile and friends return EINVAL if O_RDONLY and O_TRUNC</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Downgrade "invalid cross-device link: trying copy" to debug
 </dd><dt>&bull;
 </dt><dd>Make DirMove return fs.ErrorCantDirMove to allow fallback to Copy for cross device
 </dd><dt>&bull;
 </dt><dd>Fix race conditions updating the hashes</dd></dl></dl><dt>&bull;
 </dt><dd>Cache
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for polling - cache will update when remote changes on supported backends
 </dd><dt>&bull;
 </dt><dd>Reduce log level for Plex api
@@ -21233,47 +21234,47 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Remote control support for path flushing</dd></dl></dl><dt>&bull;
 </dt><dd>Amazon cloud drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Rclone no longer has any working keys - disable integration tests
 </dd><dt>&bull;
 </dt><dd>Implement DirChangeNotify to notify cache/vfs/mount of changes</dd></dl></dl><dt>&bull;
 </dt><dd>Azureblob
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Don't check for bucket/container presence if listing was OK
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this makes rclone do one less request per invocation</dd></dl></dl><dt>&bull;
 </dt><dd>Improve accounting for chunked uploads</dd></dl></dl><dt>&bull;
 </dt><dd>Backblaze B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Don't check for bucket/container presence if listing was OK
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this makes rclone do one less request per invocation</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Box
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Improve accounting for chunked uploads</dd></dl></dl><dt>&bull;
 </dt><dd>Dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix custom oauth client parameters</dd></dl></dl><dt>&bull;
 </dt><dd>Google Cloud Storage
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Don't check for bucket/container presence if listing was OK
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this makes rclone do one less request per invocation</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Google Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Migrate to api v3 (Fabian M&ouml;ller)
 </dd><dt>&bull;
 </dt><dd>Add scope configuration and root folder selection
 </dd><dt>&bull;
 </dt><dd>Add --drive-impersonate for service accounts
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>thanks to everyone who tested, explored and contributed docs</dd></dl></dl><dt>&bull;
 </dt><dd>Add --drive-use-created-date to use created date as modified date (nbuchanan)
 </dd><dt>&bull;
 </dt><dd>Request the export formats only when required
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>This makes rclone quicker when there are no google docs</dd></dl></dl><dt>&bull;
 </dt><dd>Fix finding paths with latin1 chars (a workaround for a drive bug)
 </dd><dt>&bull;
@@ -21281,28 +21282,28 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix --drive-auth-owner-only to look in all directories</dd></dl></dl><dt>&bull;
 </dt><dd>HTTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix handling of directories with &amp; in</dd></dl></dl><dt>&bull;
 </dt><dd>Onedrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Removed upload cutoff and always do session uploads
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this stops the creation of multiple versions on business onedrive</dd></dl></dl><dt>&bull;
 </dt><dd>Overwrite object size value with real size when reading file. (Victor)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this fixes oddities when onedrive misreports the size of images</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Pcloud
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Remove unused chunked upload flag and code</dd></dl></dl><dt>&bull;
 </dt><dd>Qingstor
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Don't check for bucket/container presence if listing was OK
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this makes rclone do one less request per invocation</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Support hashes for multipart files (Chris Redekop)
 </dd><dt>&bull;
 </dt><dd>Initial support for IBM COS (S3) (Giri Badanahatti)
@@ -21310,11 +21311,11 @@ $ tree /tmp/b
 </dt><dd>Update docs to discourage use of v2 auth with CEPH and others
 </dd><dt>&bull;
 </dt><dd>Don't check for bucket/container presence if listing was OK
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this makes rclone do one less request per invocation</dd></dl></dl><dt>&bull;
 </dt><dd>Fix server side copy and set modtime on files with + in</dd></dl></dl><dt>&bull;
 </dt><dd>SFTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add option to disable remote hash check command execution (Jon Fautley)
 </dd><dt>&bull;
 </dt><dd>Add --sftp-ask-password flag to prompt for password when needed (Leo R. Lundgren)
@@ -21329,46 +21330,46 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix running under crontab - Use correct OS way of reading username</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix refresh of authentication token
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>in v1.39 a bug was introduced which ignored new tokens - this fixes it</dd></dl></dl><dt>&bull;
 </dt><dd>Fix extra HEAD transaction when uploading a new file
 </dd><dt>&bull;
 </dt><dd>Don't check for bucket/container presence if listing was OK
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this makes rclone do one less request per invocation</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Webdav
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add new time formats to support mydrive.ch and others</dd></dl></dl>
 </dl><h3>v1.39 - 2017-12-23</h3><dl COMPACT><dt>&bull;
 </dt><dd>New backends
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>WebDAV
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>tested with nextcloud, owncloud, put.io and others!</dd></dl></dl><dt>&bull;
 </dt><dd>Pcloud
 </dd><dt>&bull;
 </dt><dd>cache - wraps a cache around other backends (Remus Bunduc)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>useful in combination with mount
 </dd><dt>&bull;
 </dt><dd>NB this feature is in beta so use with care</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>New commands
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>serve command with subcommands:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>serve webdav: this implements a webdav server for any rclone remote.
 </dd><dt>&bull;
 </dt><dd>serve http: command to serve a remote over HTTP</dd></dl></dl><dt>&bull;
 </dt><dd>config: add sub commands for full config file management
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>create/delete/dump/edit/file/password/providers/show/update</dd></dl></dl><dt>&bull;
 </dt><dd>touch: to create or update the timestamp of a file (Jakub Tasiemski)</dd></dl></dl><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>curl install for rclone (Filip Bartodziej)
 </dd><dt>&bull;
 </dt><dd>-stats now shows percentage, size, rate and ETA in condensed form (Ishuah Kariuki)
@@ -21380,13 +21381,13 @@ $ tree /tmp/b
 </dt><dd>move: add -delete-empty-src-dirs flag to remove dirs after move (Ishuah Kariuki)
 </dd><dt>&bull;
 </dt><dd>Add -dump flag, introduce -dump requests, responses and remove -dump-auth, -dump-filters
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Obscure X-Auth-Token: from headers when dumping too</dd></dl></dl><dt>&bull;
 </dt><dd>Document and implement exit codes for different failure modes (Ishuah Kariuki)</dd></dl></dl><dt>&bull;
 </dt><dd>Compile
 </dd><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Retry lots more different types of errors to make multipart transfers more reliable
 </dd><dt>&bull;
 </dt><dd>Save the config before asking for a token, fixes disappearing oauth config
@@ -21403,9 +21404,9 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>moveto/copyto: Fix to allow copying to the same name</dd></dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>-vfs-cache mode to make writes into mounts more reliable.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this requires caching files on the disk (see -cache-dir)
 </dd><dt>&bull;
 </dt><dd>As this is a new feature, use with care</dd></dl></dl><dt>&bull;
@@ -21413,14 +21414,14 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Check if directory is not empty before mounting (Ernest Borowski)</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add error message for cross file system moves
 </dd><dt>&bull;
 </dt><dd>Fix equality check for times</dd></dl></dl><dt>&bull;
 </dt><dd>Dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Rework multipart upload
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>buffer the chunks when uploading large files so they can be retried
 </dd><dt>&bull;
 </dt><dd>change default chunk size to 48MB now we are buffering them in memory
@@ -21428,25 +21429,25 @@ $ tree /tmp/b
 </dt><dd>retry every error after the first chunk is done successfully</dd></dl></dl><dt>&bull;
 </dt><dd>Fix error when renaming directories</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix crash on bad authentication</dd></dl></dl><dt>&bull;
 </dt><dd>Google Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add service account support (Tim Cooijmans)</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make it work properly with Digital Ocean Spaces (Andrew Starr-Bochicchio)
 </dd><dt>&bull;
 </dt><dd>Fix crash if a bad listing is received
 </dd><dt>&bull;
 </dt><dd>Add support for ECS task IAM roles (David Minor)</dd></dl></dl><dt>&bull;
 </dt><dd>Backblaze B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix multipart upload retries
 </dd><dt>&bull;
 </dt><dd>Fix -hard-delete to make it work 100% of the time</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Allow authentication with storage URL and auth key (Giovanni Pizzi)
 </dd><dt>&bull;
 </dt><dd>Add new fields for swift configuration to support IBM Bluemix Swift (Pierre Carlson)
@@ -21459,22 +21460,22 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix memory leak in swift transfers (upstream fix)</dd></dl></dl><dt>&bull;
 </dt><dd>SFTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add option to enable the use of aes128-cbc cipher (Jon Fautley)</dd></dl></dl><dt>&bull;
 </dt><dd>Amazon cloud drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix download of large files failing with "Only one auth mechanism allowed"</dd></dl></dl><dt>&bull;
 </dt><dd>crypt
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Option to encrypt directory names or leave them intact
 </dd><dt>&bull;
 </dt><dd>Implement DirChangeNotify (Fabian M&ouml;ller)</dd></dl></dl><dt>&bull;
 </dt><dd>onedrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add option to choose resourceURL during setup of OneDrive Business account if more than one is available for user</dd></dl></dl>
 </dl><h3>v1.38 - 2017-09-30</h3><dl COMPACT><dt>&bull;
 </dt><dd>New backends
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Azure Blob Storage (thanks Andrei Dragomir)
 </dd><dt>&bull;
 </dt><dd>Box
@@ -21483,7 +21484,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>QingStor from QingCloud (thanks wuyu)</dd></dl></dl><dt>&bull;
 </dt><dd>New commands
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>rcat - read from standard input and stream upload
 </dd><dt>&bull;
 </dt><dd>tree - shows a nicely formatted recursive listing
@@ -21494,7 +21495,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>config file - print the config file location</dd></dl></dl><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Empty directories are deleted on sync
 </dd><dt>&bull;
 </dt><dd>dedupe - implement merging of duplicate directories
@@ -21515,12 +21516,12 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Stop normalizing file names but do a normalized compare in sync</dd></dl></dl><dt>&bull;
 </dt><dd>Compile
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Update to using go1.9 as the default go version
 </dd><dt>&bull;
 </dt><dd>Remove snapd build due to maintenance problems</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Improve retriable error detection which makes multipart uploads better
 </dd><dt>&bull;
 </dt><dd>Make check obey --ignore-size
@@ -21529,58 +21530,58 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>config ensures newly written config is on the same mount</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Revert to copy when moving file across file system boundaries
 </dd><dt>&bull;
 </dt><dd>--skip-links to suppress symlink warnings (thanks Zhiming Wang)</dd></dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Re-use rcat internals to support uploads from all remotes</dd></dl></dl><dt>&bull;
 </dt><dd>Dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix "entry doesn't belong in directory" error
 </dd><dt>&bull;
 </dt><dd>Stop using deprecated API methods</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix server side copy to empty container with --fast-list</dd></dl></dl><dt>&bull;
 </dt><dd>Google Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Change the default for --drive-use-trash to true</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Set session token when using STS (thanks Girish Ramakrishnan)
 </dd><dt>&bull;
 </dt><dd>Glacier docs and error messages (thanks Jan Varho)
 </dd><dt>&bull;
 </dt><dd>Read 1000 (not 1024) items in dir listings to fix Wasabi</dd></dl></dl><dt>&bull;
 </dt><dd>Backblaze B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix SHA1 mismatch when downloading files with no SHA1
 </dd><dt>&bull;
 </dt><dd>Calculate missing hashes on the fly instead of spooling
 </dd><dt>&bull;
 </dt><dd>--b2-hard-delete to permanently delete (not hide) files (thanks John Papandriopoulos)</dd></dl></dl><dt>&bull;
 </dt><dd>Hubic
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix creating containers - no longer have to use the default container</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Optionally configure from a standard set of OpenStack environment vars
 </dd><dt>&bull;
 </dt><dd>Add endpoint_type config</dd></dl></dl><dt>&bull;
 </dt><dd>Google Cloud Storage
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix bucket creation to work with limited permission users</dd></dl></dl><dt>&bull;
 </dt><dd>SFTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement connection pooling for multiple ssh connections
 </dd><dt>&bull;
 </dt><dd>Limit new connections per second
 </dd><dt>&bull;
 </dt><dd>Add support for MD5 and SHA1 hashes where available (thanks Christian Br&uuml;ggemann)</dd></dl></dl><dt>&bull;
 </dt><dd>HTTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix URL encoding issues
 </dd><dt>&bull;
 </dt><dd>Fix directories with : in
@@ -21588,21 +21589,21 @@ $ tree /tmp/b
 </dt><dd>Fix panic with URL encoded content</dd></dl></dl>
 </dl><h3>v1.37 - 2017-07-22</h3><dl COMPACT><dt>&bull;
 </dt><dd>New backends
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>FTP - thanks to Antonio Messina
 </dd><dt>&bull;
 </dt><dd>HTTP - thanks to Vasiliy Tolstov</dd></dl></dl><dt>&bull;
 </dt><dd>New commands
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>rclone ncdu - for exploring a remote with a text based user interface.
 </dd><dt>&bull;
 </dt><dd>rclone lsjson - for listing with a machine readable output
 </dd><dt>&bull;
 </dt><dd>rclone dbhashsum - to show Dropbox style hashes of files (local or Dropbox)</dd></dl></dl><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement -fast-list flag
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>This allows remotes to list recursively if they can
 </dd><dt>&bull;
 </dt><dd>This uses less transactions (important if you pay for them)
@@ -21615,7 +21616,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>This involved a major re-write of all the listing code</dd></dl></dl><dt>&bull;
 </dt><dd>Add -tpslimit and -tpslimit-burst to limit transactions per second
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this is useful in conjunction with rclone mount to limit external apps</dd></dl></dl><dt>&bull;
 </dt><dd>Add -stats-log-level so can see -stats without -v
 </dd><dt>&bull;
@@ -21624,20 +21625,20 @@ $ tree /tmp/b
 </dt><dd>Warn about duplicate files when syncing
 </dd><dt>&bull;
 </dt><dd>Oauth improvements
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>allow auth_url and token_url to be set in the config file
 </dd><dt>&bull;
 </dt><dd>Print redirection URI if using own credentials.</dd></dl></dl><dt>&bull;
 </dt><dd>Don't Mkdir at the start of sync to save transactions</dd></dl></dl><dt>&bull;
 </dt><dd>Compile
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Update build to go1.8.3
 </dd><dt>&bull;
 </dt><dd>Require go1.6 for building rclone
 </dd><dt>&bull;
 </dt><dd>Compile 386 builds with "GO386=387" for maximum compatibility</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix menu selection when no remotes
 </dd><dt>&bull;
 </dt><dd>Config saving reworked to not kill the file if disk gets full
@@ -21646,10 +21647,10 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>moveto, copyto: report transfers and checks as per move and copy</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add -local-no-unicode-normalization flag - Bob Potter</dd></dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Now supported on Windows using cgofuse and WinFsp - thanks to Bill Zissimopoulos for much help
 </dd><dt>&bull;
 </dt><dd>Compare checksums on upload/download via FUSE
@@ -21668,20 +21669,20 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix hang on errored upload</dd></dl></dl><dt>&bull;
 </dt><dd>Crypt
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Report the name:root as specified by the user
 </dd><dt>&bull;
 </dt><dd>Add an "obfuscate" option for filename encryption - Stephen Harris</dd></dl></dl><dt>&bull;
 </dt><dd>Amazon Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix initialization order for token renewer
 </dd><dt>&bull;
 </dt><dd>Remove revoked credentials, allow oauth proxy config and update docs</dd></dl></dl><dt>&bull;
 </dt><dd>B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Reduce minimum chunk size to 5MB</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add team drive support
 </dd><dt>&bull;
 </dt><dd>Reduce bandwidth by adding fields for partial responses - Martin Kristensen
@@ -21700,7 +21701,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Poll for Google Drive changes when mounted</dd></dl></dl><dt>&bull;
 </dt><dd>OneDrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix the uploading of files with spaces
 </dd><dt>&bull;
 </dt><dd>Fix initialization order for token renewer
@@ -21711,7 +21712,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Retry on token expired error, reset upload body on retry - Yoni Jah</dd></dl></dl><dt>&bull;
 </dt><dd>Google Cloud Storage
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add ability to specify location and storage class via config and command line - thanks gdm85
 </dd><dt>&bull;
 </dt><dd>Create container if necessary on server side copy
@@ -21720,16 +21721,16 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Obtain a refresh token for GCS - Steven Lu</dd></dl></dl><dt>&bull;
 </dt><dd>Yandex
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix the name reported in log messages (was empty)
 </dd><dt>&bull;
 </dt><dd>Correct error return for listing empty directory</dd></dl></dl><dt>&bull;
 </dt><dd>Dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Rewritten to use the v2 API
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Now supports ModTime
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Can only set by uploading the file again
 </dd><dt>&bull;
 </dt><dd>If you uploaded with an old rclone, rclone may upload everything again
@@ -21740,19 +21741,19 @@ $ tree /tmp/b
 </dt><dd>Now supports low level retries</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Work around eventual consistency in bucket creation
 </dd><dt>&bull;
 </dt><dd>Create container if necessary on server side copy
 </dd><dt>&bull;
 </dt><dd>Add us-east-2 (Ohio) and eu-west-2 (London) S3 regions - Zahiar Ahmed</dd></dl></dl><dt>&bull;
 </dt><dd>Swift, Hubic
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix zero length directory markers showing in the subdirectory listing
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this caused lots of duplicate transfers</dd></dl></dl><dt>&bull;
 </dt><dd>Fix paged directory listings
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this caused duplicate directory errors</dd></dl></dl><dt>&bull;
 </dt><dd>Create container if necessary on server side copy
 </dd><dt>&bull;
@@ -21760,7 +21761,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Make sensible error if the user forgets the container</dd></dl></dl><dt>&bull;
 </dt><dd>SFTP
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for using ssh key files
 </dd><dt>&bull;
 </dt><dd>Fix under Windows
@@ -21770,7 +21771,7 @@ $ tree /tmp/b
 </dt><dd>Adapt to latest version of library - Igor Kharin</dd></dl></dl>
 </dl><h3>v1.36 - 2017-03-18</h3><dl COMPACT><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>SFTP remote (Jack Schmidt)
 </dd><dt>&bull;
 </dt><dd>Re-implement sync routine to work a directory at a time reducing memory usage
@@ -21804,10 +21805,10 @@ $ tree /tmp/b
 </dt><dd>rclone obscure: for generating encrypted passwords for rclone's config (T.C. Ferguson)
 </dd><dt>&bull;
 </dt><dd>Comply with XDG Base Directory specification (Dario Giovannetti)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>this moves the default location of the config file in a backwards compatible way</dd></dl></dl><dt>&bull;
 </dt><dd>Release changes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Ubuntu snap support (Dedsec1)
 </dd><dt>&bull;
 </dt><dd>Compile with go 1.8
@@ -21815,7 +21816,7 @@ $ tree /tmp/b
 </dt><dd>MIPS/Linux big and little endian support</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix copyto copying things to the wrong place if the destination dir didn't exist
 </dd><dt>&bull;
 </dt><dd>Fix parsing of remotes in moveto and copyto
@@ -21830,7 +21831,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix filters to add ** rules to directory rules</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement -L, -copy-links flag to allow rclone to follow symlinks
 </dd><dt>&bull;
 </dt><dd>Open files in write only mode so rclone can write to an rclone mount
@@ -21839,7 +21840,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix interaction between -x flag and -max-depth</dd></dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement proper directory handling (mkdir, rmdir, renaming)
 </dd><dt>&bull;
 </dt><dd>Make include and exclude filters apply to mount
@@ -21850,13 +21851,13 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix retry on network failure when reading off crypt</dd></dl></dl><dt>&bull;
 </dt><dd>Crypt
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add -crypt-show-mapping to show encrypted file mapping
 </dd><dt>&bull;
 </dt><dd>Fix crypt writer getting stuck in a loop
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>IMPORTANT this bug had the potential to cause data corruption when
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>reading data from a network based remote and
 </dd><dt>&bull;
 </dt><dd>writing to a crypt on Google Drive</dd></dl></dl><dt>&bull;
@@ -21865,12 +21866,12 @@ $ tree /tmp/b
 </dt><dd>If syncing two crypt remotes, sync the unencrypted remote</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Amazon Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix panics on Move (rename)
 </dd><dt>&bull;
 </dt><dd>Fix panic on token expiry</dd></dl></dl><dt>&bull;
 </dt><dd>B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix inconsistent listings and rclone check
 </dd><dt>&bull;
 </dt><dd>Fix uploading empty files with go1.8
@@ -21879,7 +21880,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix upload url not being refreshed properly</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix Rmdir on directories with trashed files
 </dd><dt>&bull;
 </dt><dd>Fix "Ignoring unknown object" when downloading
@@ -21888,11 +21889,11 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Add -drive-skip-gdocs (K&aacute;roly Ol&aacute;h)</dd></dl></dl><dt>&bull;
 </dt><dd>OneDrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement Move
 </dd><dt>&bull;
 </dt><dd>Fix Copy
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix overwrite detection in Copy
 </dd><dt>&bull;
 </dt><dd>Fix waitForJob to parse errors correctly</dd></dl></dl><dt>&bull;
@@ -21900,22 +21901,22 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix uploading empty files with go1.8</dd></dl></dl><dt>&bull;
 </dt><dd>Google Cloud Storage
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix depth 1 directory listings</dd></dl></dl><dt>&bull;
 </dt><dd>Yandex
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix single level directory listing</dd></dl></dl><dt>&bull;
 </dt><dd>Dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Normalise the case for single level directory listings
 </dd><dt>&bull;
 </dt><dd>Fix depth 1 listing</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Added ca-central-1 region (Jon Yergatian)</dd></dl></dl>
 </dl><h3>v1.35 - 2017-01-02</h3><dl COMPACT><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>moveto and copyto commands for choosing a destination name on copy/move
 </dd><dt>&bull;
 </dt><dd>rmdirs command to recursively delete empty directories
@@ -21923,13 +21924,13 @@ $ tree /tmp/b
 </dt><dd>Allow repeated -include/-exclude/-filter options
 </dd><dt>&bull;
 </dt><dd>Only show transfer stats on commands which transfer stuff
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>show stats on any command using the --stats flag</dd></dl></dl><dt>&bull;
 </dt><dd>Allow overlapping directories in move when server side dir move is supported
 </dd><dt>&bull;
 </dt><dd>Add -stats-unit option - thanks Scott McGillivray</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix the config file being overwritten when two rclone instances are running
 </dd><dt>&bull;
 </dt><dd>Make rclone lsd obey the filters properly
@@ -21940,7 +21941,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix panic on nil retry/fatal error</dd></dl></dl><dt>&bull;
 </dt><dd>Mount
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Retry reads on error - should help with reliability a lot
 </dd><dt>&bull;
 </dt><dd>Report the modification times for directories from the remote
@@ -21957,32 +21958,32 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Report number of blocks in a file - thanks Stefan Breunig</dd></dl></dl><dt>&bull;
 </dt><dd>Crypt
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Prevent the user pointing crypt at itself
 </dd><dt>&bull;
 </dt><dd>Fix failed to authenticate decrypted block errors
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>these will now return the underlying unexpected EOF instead</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Amazon Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for server side move and directory move - thanks Stefan Breunig
 </dd><dt>&bull;
 </dt><dd>Fix nil pointer deref on size attribute</dd></dl></dl><dt>&bull;
 </dt><dd>B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use new prefix and delimiter parameters in directory listings
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>This makes -max-depth 1 dir listings as used in mount much faster</dd></dl></dl><dt>&bull;
 </dt><dd>Reauth the account while doing uploads too - should help with token expiry</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make DirMove more efficient and complain about moving the root
 </dd><dt>&bull;
 </dt><dd>Create destination directory on Move()</dd></dl></dl>
 </dl><h3>v1.34 - 2016-11-06</h3><dl COMPACT><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Stop single file and --files-from operations iterating through the source bucket.
 </dd><dt>&bull;
 </dt><dd>Stop removing failed upload to cloud storage remotes
@@ -21999,11 +22000,11 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Remove Authorization: lines from --dump-headers output</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Ignore files with control characters in the names
 </dd><dt>&bull;
 </dt><dd>Fix rclone move command
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Delete src files which already existed in dst
 </dd><dt>&bull;
 </dt><dd>Fix deletion of src file when dst file older</dd></dl></dl><dt>&bull;
@@ -22015,27 +22016,27 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Use a vendor directory with godep for repeatable builds</dd></dl></dl><dt>&bull;
 </dt><dd>rclone mount - FUSE
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement FUSE mount options
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>--no-modtime, --debug-fuse, --read-only, --allow-non-empty, --allow-root, --allow-other
 </dd><dt>&bull;
 </dt><dd>--default-permissions, --write-back-cache, --max-read-ahead, --umask, --uid, --gid</dd></dl></dl><dt>&bull;
 </dt><dd>Add --dir-cache-time to control caching of directory entries
 </dd><dt>&bull;
 </dt><dd>Implement seek for files opened for read (useful for video players)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>with -no-seek flag to disable</dd></dl></dl><dt>&bull;
 </dt><dd>Fix crash on 32 bit ARM (alignment of 64 bit counter)
 </dd><dt>&bull;
 </dt><dd>...and many more internal fixes and improvements!</dd></dl></dl><dt>&bull;
 </dt><dd>Crypt
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Don't show encrypted password in configurator to stop confusion</dd></dl></dl><dt>&bull;
 </dt><dd>Amazon Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>New wait for upload option --acd-upload-wait-per-gb
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>upload timeouts scale by file size and can be disabled</dd></dl></dl><dt>&bull;
 </dt><dd>Add 502 Bad Gateway to list of errors we retry
 </dd><dt>&bull;
@@ -22043,15 +22044,15 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix ACD file size warning limit - thanks Felix B&uuml;nemann</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Unix: implement -x/--one-file-system to stay on a single file system
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>thanks Durval Menezes and Luiz Carlos Rumbelsperger Viana</dd></dl></dl><dt>&bull;
 </dt><dd>Windows: ignore the symlink bit on files
 </dd><dt>&bull;
 </dt><dd>Windows: Ignore directory based junction points</dd></dl></dl><dt>&bull;
 </dt><dd>B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make sure each upload has at least one upload slot - fixes strange upload stats
 </dd><dt>&bull;
 </dt><dd>Fix uploads when using crypt
@@ -22062,33 +22063,33 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Update B2 docs with Data usage, and Crypt section - thanks Tomasz Mazur</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Command line and config file support for
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Setting/overriding ACL - thanks Radek Senfeld
 </dd><dt>&bull;
 </dt><dd>Setting storage class - thanks Asko Tamm</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make exponential backoff work exactly as per Google specification
 </dd><dt>&bull;
 </dt><dd>add .epub, .odp and .tsv as export formats.</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Don't read metadata for directory marker objects</dd></dl></dl>
 </dl><h3>v1.33 - 2016-08-24</h3><dl COMPACT><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement encryption
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>data encrypted in NACL secretbox format
 </dd><dt>&bull;
 </dt><dd>with optional file name encryption</dd></dl></dl><dt>&bull;
 </dt><dd>New commands
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>rclone mount - implements FUSE mounting of remotes (EXPERIMENTAL)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>works on Linux, FreeBSD and OS X (need testers for the last 2!)</dd></dl></dl><dt>&bull;
 </dt><dd>rclone cat - outputs remote file or files to the terminal
 </dd><dt>&bull;
@@ -22099,13 +22100,13 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Use cobra for sub commands and docs generation</dd></dl></dl><dt>&bull;
 </dt><dd>drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Document how to make your own client_id</dd></dl></dl><dt>&bull;
 </dt><dd>s3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>User-configurable Amazon S3 ACL (thanks Radek vSenfeld)</dd></dl></dl><dt>&bull;
 </dt><dd>b2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix stats accounting for upload - no more jumping to 100% done
 </dd><dt>&bull;
 </dt><dd>On cleanup delete hide marker if it is the current file
@@ -22114,15 +22115,15 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Set maximum backoff to 5 Minutes</dd></dl></dl><dt>&bull;
 </dt><dd>onedrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix URL escaping in file names - eg uploading files with + in them.</dd></dl></dl><dt>&bull;
 </dt><dd>amazon cloud drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix token expiry during large uploads
 </dd><dt>&bull;
 </dt><dd>Work around 408 REQUEST_TIMEOUT and 504 GATEWAY_TIMEOUT errors</dd></dl></dl><dt>&bull;
 </dt><dd>local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix filenames with invalid UTF-8 not being uploaded
 </dd><dt>&bull;
 </dt><dd>Fix problem with some UTF-8 characters on OS X</dd></dl></dl>
@@ -22130,25 +22131,25 @@ $ tree /tmp/b
  <a NAME="lb{A">&nbsp;</a>
 <h3>v1.32 - 2016-07-13</h3><dl COMPACT><dt>&bull;
 </dt><dd>Backblaze B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix upload of files large files not in root</dd></dl></dl>
 </dl>
  <a NAME="lb{B">&nbsp;</a>
 <h3>v1.31 - 2016-07-13</h3><dl COMPACT><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Reduce memory on sync by about 50%
 </dd><dt>&bull;
 </dt><dd>Implement -no-traverse flag to stop copy traversing the destination remote.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>This can be used to reduce memory usage down to the smallest possible.
 </dd><dt>&bull;
 </dt><dd>Useful to copy a small number of files into a large destination folder.</dd></dl></dl><dt>&bull;
 </dt><dd>Implement cleanup command for emptying trash / removing old versions of files
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Currently B2 only</dd></dl></dl><dt>&bull;
 </dt><dd>Single file handling improved
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Now copied with -files-from
 </dd><dt>&bull;
 </dt><dd>Automatically sets -no-traverse when copying a single file</dd></dl></dl><dt>&bull;
@@ -22156,26 +22157,26 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Implement -no-update-modtime flag to stop rclone fixing the remote modified times.</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix move command - stop it running for overlapping Fses - this was causing data loss.</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix incomplete hashes - this was causing problems for B2.</dd></dl></dl><dt>&bull;
 </dt><dd>Amazon Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Rename Amazon Cloud Drive to Amazon Drive - no changes to config file needed.</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for non-default project domain - thanks Antonio Messina.</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add instructions on how to use rclone with minio.
 </dd><dt>&bull;
 </dt><dd>Add ap-northeast-2 (Seoul) and ap-south-1 (Mumbai) regions.
 </dd><dt>&bull;
 </dt><dd>Skip setting the modified time for objects &gt; 5GB as it isn't possible.</dd></dl></dl><dt>&bull;
 </dt><dd>Backblaze B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add -b2-versions flag so old versions can be listed and retrieved.
 </dd><dt>&bull;
 </dt><dd>Treat 403 errors (eg cap exceeded) as fatal.
@@ -22192,15 +22193,15 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Make upload multi-threaded.</dd></dl></dl><dt>&bull;
 </dt><dd>Dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Don't retry 461 errors.</dd></dl></dl>
 </dl>
  <a NAME="lb{C">&nbsp;</a>
 <h3>v1.30 - 2016-06-18</h3><dl COMPACT><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Directory listing code reworked for more features and better error reporting (thanks to Klaus Post for help). This enables
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Directory include filtering for efficiency
 </dd><dt>&bull;
 </dt><dd>-max-depth parameter
@@ -22222,13 +22223,13 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Use "password:" instead of "password&gt;" prompt - thanks Klaus Post and Leigh Klotz</dd></dl></dl><dt>&bull;
 </dt><dd>Bug Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix retry doing one too many retries</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix problems with OS X and UTF-8 characters</dd></dl></dl><dt>&bull;
 </dt><dd>Amazon Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Check a file exists before uploading to help with 408 Conflict errors
 </dd><dt>&bull;
 </dt><dd>Reauth on 401 errors - this has been causing a lot of problems
@@ -22237,23 +22238,23 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Restart directory listings on error</dd></dl></dl><dt>&bull;
 </dt><dd>Google Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Check a file exists before uploading to help with duplicates
 </dd><dt>&bull;
 </dt><dd>Fix retry of multipart uploads</dd></dl></dl><dt>&bull;
 </dt><dd>Backblaze B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement large file uploading</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add AES256 server-side encryption for - thanks Justin R. Wilson</dd></dl></dl><dt>&bull;
 </dt><dd>Google Cloud Storage
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make sure we don't use conflicting content types on upload
 </dd><dt>&bull;
 </dt><dd>Add service account support - thanks Michal Witkowski</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add auth version parameter
 </dd><dt>&bull;
 </dt><dd>Add domain option for openstack (v3 auth) - thanks Fabian Ruff</dd></dl></dl>
@@ -22261,17 +22262,17 @@ $ tree /tmp/b
  <a NAME="lb{D">&nbsp;</a>
 <h3>v1.29 - 2016-04-18</h3><dl COMPACT><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement -I, --ignore-times for unconditional upload
 </dd><dt>&bull;
 </dt><dd>Improve dedupecommand
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Now removes identical copies without asking
 </dd><dt>&bull;
 </dt><dd>Now obeys --dry-run
 </dd><dt>&bull;
 </dt><dd>Implement --dedupe-mode for non interactive running
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>--dedupe-mode interactive - interactive the default.
 </dd><dt>&bull;
 </dt><dd>--dedupe-mode skip - removes identical files then skips anything left.
@@ -22286,14 +22287,14 @@ $ tree /tmp/b
 </dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Bug fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make rclone check obey the --size-only flag.
 </dd><dt>&bull;
 </dt><dd>Use "application/octet-stream" if discovered mime type is invalid.
 </dd><dt>&bull;
 </dt><dd>Fix missing "quit" option when there are no remotes.</dd></dl></dl><dt>&bull;
 </dt><dd>Google Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Increase default chunk size to 8 MB - increases upload speed of big files
 </dd><dt>&bull;
 </dt><dd>Speed up directory listings and make more reliable
@@ -22302,9 +22303,9 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Preserve mime type on file update</dd></dl></dl><dt>&bull;
 </dt><dd>Backblaze B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Enable mod time syncing
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>This means that B2 will now check modification times
 </dd><dt>&bull;
 </dt><dd>It will upload new files to update the modification times
@@ -22316,16 +22317,16 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix parsing of mod time when not in metadata</dd></dl></dl><dt>&bull;
 </dt><dd>Swift/Hubic
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Don't return an MD5SUM for static large objects</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix uploading files bigger than 50GB</dd></dl></dl>
 </dl>
  <a NAME="lb{E">&nbsp;</a>
 <h3>v1.28 - 2016-03-01</h3><dl COMPACT><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Configuration file encryption - thanks Klaus Post
 </dd><dt>&bull;
 </dt><dd>Improve rclone config adding more help and making it easier to understand
@@ -22336,7 +22337,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Optionally disable gzip compression on downloads with --no-gzip-encoding</dd></dl></dl><dt>&bull;
 </dt><dd>Bug fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Don't make directories if --dry-run set
 </dd><dt>&bull;
 </dt><dd>Fix and document the move command
@@ -22345,7 +22346,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix delete command to wait until all finished - fixes missing deletes.</dd></dl></dl><dt>&bull;
 </dt><dd>Backblaze B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use one upload URL per go routine fixes more than one upload using auth token
 </dd><dt>&bull;
 </dt><dd>Add pacing, retries and reauthentication - fixes token expiry problems
@@ -22354,28 +22355,28 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Fix reading metadata for all files when it shouldn't have been</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix listing drive documents at root
 </dd><dt>&bull;
 </dt><dd>Disable copy and move for Google docs</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix uploading of chunked files with non ASCII characters
 </dd><dt>&bull;
 </dt><dd>Allow setting of storage_url in the config - thanks Xavier Lucas</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Allow IAM role and credentials from environment variables - thanks Brian Stengaard
 </dd><dt>&bull;
 </dt><dd>Allow low privilege users to use S3 (check if directory exists during Mkdir) - thanks Jakub Gedeon</dd></dl></dl><dt>&bull;
 </dt><dd>Amazon Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Retry on more things to make directory listings more reliable</dd></dl></dl>
 </dl>
  <a NAME="lb{F">&nbsp;</a>
 <h3>v1.27 - 2016-01-31</h3><dl COMPACT><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Easier headless configuration with rclone authorize
 </dd><dt>&bull;
 </dt><dd>Add support for multiple hash types - we now check SHA1 as well as MD5 hashes.
@@ -22396,37 +22397,37 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Deprecate compiling with go1.3</dd></dl></dl><dt>&bull;
 </dt><dd>Amazon Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix download of files &gt; 10 GB
 </dd><dt>&bull;
 </dt><dd>Fix directory traversal ("Next token is expired") for large directory listings
 </dd><dt>&bull;
 </dt><dd>Remove 409 conflict from error codes we will retry - stops very long pauses</dd></dl></dl><dt>&bull;
 </dt><dd>Backblaze B2
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>SHA1 hashes now checked by rclone core</dd></dl></dl><dt>&bull;
 </dt><dd>Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --drive-auth-owner-only to only consider files owned by the user - thanks Bj&ouml;rn Harrtell
 </dd><dt>&bull;
 </dt><dd>Export Google documents</dd></dl></dl><dt>&bull;
 </dt><dd>Dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make file exclusion error controllable with -q</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix upload from unprivileged user.</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix updating of mod times of files with + in.</dd></dl></dl><dt>&bull;
 </dt><dd>Local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add local file system option to disable UNC on Windows.</dd></dl></dl>
 </dl>
  <a NAME="lb{G">&nbsp;</a>
 <h3>v1.26 - 2016-01-02</h3><dl COMPACT><dt>&bull;
 </dt><dd>New Features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Yandex storage backend - thank you Dmitry Burdeev ("dibu")
 </dd><dt>&bull;
 </dt><dd>Implement Backblaze B2 storage backend
@@ -22435,88 +22436,88 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Make ls/lsl/md5sum/size/check obey includes and excludes</dd></dl></dl><dt>&bull;
 </dt><dd>Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix crash in http logging
 </dd><dt>&bull;
 </dt><dd>Upload releases to github too</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix sync for chunked files</dd></dl></dl><dt>&bull;
 </dt><dd>OneDrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Re-enable server side copy
 </dd><dt>&bull;
 </dt><dd>Don't mask HTTP error codes with JSON decode error</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix corrupting Content-Type on mod time update (thanks Joseph Spurrier)</dd></dl></dl>
 </dl>
  <a NAME="lb{H">&nbsp;</a>
 <h3>v1.25 - 2015-11-14</h3><dl COMPACT><dt>&bull;
 </dt><dd>New features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement Hubic storage system</dd></dl></dl><dt>&bull;
 </dt><dd>Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix deletion of some excluded files without -delete-excluded
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>This could have deleted files unexpectedly on sync
 </dd><dt>&bull;
 </dt><dd>Always check first with --dry-run!</dd></dl></dl>
 </dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Stop SetModTime losing metadata (eg X-Object-Manifest)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>This could have caused data loss for files &gt; 5GB in size</dd></dl></dl><dt>&bull;
 </dt><dd>Use ContentType from Object to avoid lookups in listings</dd></dl></dl><dt>&bull;
 </dt><dd>OneDrive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>disable server side copy as it seems to be broken at Microsoft</dd></dl></dl>
 </dl>
  <a NAME="lb{I">&nbsp;</a>
 <h3>v1.24 - 2015-11-07</h3><dl COMPACT><dt>&bull;
 </dt><dd>New features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add support for Microsoft OneDrive
 </dd><dt>&bull;
 </dt><dd>Add --no-check-certificate option to disable server certificate verification
 </dd><dt>&bull;
 </dt><dd>Add async readahead buffer for faster transfer of big files</dd></dl></dl><dt>&bull;
 </dt><dd>Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Allow spaces in remotes and check remote names for validity at creation time
 </dd><dt>&bull;
 </dt><dd>Allow `&amp;' and disallow `:' in Windows filenames.</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Ignore directory marker objects where appropriate - allows working with Hubic
 </dd><dt>&bull;
 </dt><dd>Don't delete the container if fs wasn't at root</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Don't delete the bucket if fs wasn't at root</dd></dl></dl><dt>&bull;
 </dt><dd>Google Cloud Storage
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Don't delete the bucket if fs wasn't at root</dd></dl></dl>
 </dl>
  <a NAME="lb{J">&nbsp;</a>
 <h3>v1.23 - 2015-10-03</h3><dl COMPACT><dt>&bull;
 </dt><dd>New features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement rclone size for measuring remotes</dd></dl></dl><dt>&bull;
 </dt><dd>Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix headless config for drive and gcs
 </dd><dt>&bull;
 </dt><dd>Tell the user they should try again if the webserver method failed
 </dd><dt>&bull;
 </dt><dd>Improve output of --dump-headers</dd></dl></dl><dt>&bull;
 </dt><dd>S3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Allow anonymous access to public buckets</dd></dl></dl><dt>&bull;
 </dt><dd>Swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Stop chunked operations logging "Failed to read info: Object Not Found"
 </dd><dt>&bull;
 </dt><dd>Use Content-Length on uploads for extra reliability</dd></dl></dl>
@@ -22526,34 +22527,34 @@ $ tree /tmp/b
 </dt><dd>Implement rsync like include and exclude flags
 </dd><dt>&bull;
 </dt><dd>swift
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Support files &gt; 5GB - thanks Sergey Tolmachev</dd></dl></dl>
 </dl>
  <a NAME="lb{L">&nbsp;</a>
 <h3>v1.21 - 2015-09-22</h3><dl COMPACT><dt>&bull;
 </dt><dd>New features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Display individual transfer progress
 </dd><dt>&bull;
 </dt><dd>Make lsl output times in localtime</dd></dl></dl><dt>&bull;
 </dt><dd>Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Fix allowing user to override credentials again in Drive, GCS and ACD</dd></dl></dl><dt>&bull;
 </dt><dd>Amazon Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Implement compliant pacing scheme</dd></dl></dl><dt>&bull;
 </dt><dd>Google Drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make directory reads concurrent for increased speed.</dd></dl></dl>
 </dl>
  <a NAME="lb{M">&nbsp;</a>
 <h3>v1.20 - 2015-09-15</h3><dl COMPACT><dt>&bull;
 </dt><dd>New features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Amazon Drive support
 </dd><dt>&bull;
 </dt><dd>Oauth support redone - fix many bugs and improve usability
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Use "golang.org/x/oauth2" as oauth library of choice
 </dd><dt>&bull;
 </dt><dd>Improve oauth usability for smoother initial signup
@@ -22565,16 +22566,16 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Implement server side move where possible</dd></dl></dl><dt>&bull;
 </dt><dd>local
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Always use UNC paths internally on Windows - fixes a lot of bugs</dd></dl></dl><dt>&bull;
 </dt><dd>dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>force use of our custom transport which makes timeouts work</dd></dl></dl><dt>&bull;
 </dt><dd>Thanks to Klaus Post for lots of help with this release</dd></dl>
  <a NAME="lb{N">&nbsp;</a>
 <h3>v1.19 - 2015-08-28</h3><dl COMPACT><dt>&bull;
 </dt><dd>New features
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Server side copies for s3/swift/drive/dropbox/gcs
 </dd><dt>&bull;
 </dt><dd>Move command - uses server side copies if it can
@@ -22583,12 +22584,12 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>Build for plan9/amd64 and solaris/amd64 too</dd></dl></dl><dt>&bull;
 </dt><dd>Fixes
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Make a current version download with a fixed URL for scripting
 </dd><dt>&bull;
 </dt><dd>Ignore rmdir in limited fs rather than throwing error</dd></dl></dl><dt>&bull;
 </dt><dd>dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Increase chunk size to improve upload speeds massively
 </dd><dt>&bull;
 </dt><dd>Issue an error message when trying to upload bad file name</dd></dl></dl>
@@ -22596,20 +22597,20 @@ $ tree /tmp/b
  <a NAME="lb{O">&nbsp;</a>
 <h3>v1.18 - 2015-08-17</h3><dl COMPACT><dt>&bull;
 </dt><dd>drive
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Add --drive-use-trash flag so rclone trashes instead of deletes
 </dd><dt>&bull;
 </dt><dd>Add "Forbidden to download" message for files with no downloadURL</dd></dl></dl><dt>&bull;
 </dt><dd>dropbox
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Remove datastore
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>This was deprecated and it caused a lot of problems
 </dd><dt>&bull;
 </dt><dd>Modification times and MD5SUMs no longer stored</dd></dl></dl><dt>&bull;
 </dt><dd>Fix uploading files &gt; 2GB</dd></dl></dl><dt>&bull;
 </dt><dd>s3
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>use official AWS SDK from github.com/aws/aws-sdk-go
 </dd><dt>&bull;
 </dt><dd>NB will most likely require you to delete and recreate remote
@@ -22620,7 +22621,7 @@ $ tree /tmp/b
 </dd><dt>&bull;
 </dt><dd>many thanks to Sam Liston and Brian Haymore at the Utah Center for High Performance Computing (<a rel="nofollow" HREF="https://www.chpc.utah.edu/)">https://www.chpc.utah.edu/)</a> for a Ceph test account</dd></dl></dl><dt>&bull;
 </dt><dd>misc
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>Show errors when reading the config file
 </dd><dt>&bull;
 </dt><dd>Do not print stats in quiet mode - thanks Leonid Shalupov

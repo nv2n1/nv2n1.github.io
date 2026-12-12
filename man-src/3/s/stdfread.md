@@ -4,6 +4,7 @@ name: "stdfread"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfread/"
+description: "std::fread - std::fread"
 ---
 
 std::fread - std::fread
@@ -51,14 +52,14 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;1 2
+&nbsp;&nbsp;1 2
 
 <h2>See also</h2>
 
 scanf reads formatted input from stdin, a file stream or a buffer 
 fscanf <i>(function)</i> 
 sscanf 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets a character string from a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets a character string from a file stream 
 fgets <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes to a file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes to a file 
 fwrite <i>(function)</i> 

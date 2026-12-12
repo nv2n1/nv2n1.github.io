@@ -4,6 +4,7 @@ name: "stdpromiseset_exception"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpromiseset_exception/"
+description: "std::promise<R>::set_exception - std::promise<R>::set_exception"
 ---
 
 std::promise&lt;R&gt;::set_exception - std::promise&lt;R&gt;::set_exception
@@ -69,9 +70,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Exception from the thread: Example
+&nbsp;&nbsp;Exception from the thread: Example
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets the result to indicate an exception while delivering the notification only at thread exit 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets the result to indicate an exception while delivering the notification only at thread exit 
 set_exception_at_thread_exit <i>(public member function)</i> 

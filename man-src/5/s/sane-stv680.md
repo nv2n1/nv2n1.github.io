@@ -29,24 +29,22 @@ scanimage -B -d stv680:libusb:001:002 --batch=out%d.ppm --batch-count 5 --mode &
 <dd>scanimage &#8211;help -d stv680</dd></dl>
 <dl>
 <dt><code>Scan Mode</code></dt>
-<dd>
-</dd><dt><code>&#8211;mode</code></dt>
+<dt><code>--mode</code></dt>
 <dd>selects the basic mode of operation of the webcams valid choices. The read resolution mode is 8 bits, output resolution is 24 bits. Selects the resolution for a scan. The camera can do only the resolutions listed.</dd>
-<dt><code>&#8211;Raw</code></dt>
+<dt><code>--Raw</code></dt>
 <dd>In this mode raw data is displayed</dd>
-<dt><code>&#8211;Color</code></dt>
+<dt><code>--Color</code></dt>
 <dd>In this mode the bayer unshuffle is done but no color correction</dd>
-<dt><code>&#8211;Color_RGB</code></dt>
+<dt><code>--Color_RGB</code></dt>
 <dd>Bayer unshuffle, color correction</dd>
-<dt><code>&#8211;Color_RGB_TXT</code></dt>
+<dt><code>--Color_RGB_TXT</code></dt>
 <dd>Bayer unshuffle, color correction, textline with date and time is added</dd>
 <dt><code>Enhancement options</code></dt>
-<dd>
-</dd><dt><code>&#8211;white-level-r -32..+32</code></dt>
+<dt><code>--white-level-r -32..+32</code></dt>
 <dd>Selects what red radiance level should be considered &quot;white&quot;, when scanning some sheets by changing the calibration value loaded into the scanner. Scale -32 .. 0 .. +32 in steps of 1.</dd>
-<dt><code>&#8211;white-level-g -32..+32</code></dt>
+<dt><code>--white-level-g -32..+32</code></dt>
 <dd>Selects what green radiance level should be considered &quot;white&quot;, when scanning some sheets by changing the calibration i value loaded into the scanner. Scale -32 .. 0 .. +32 in steps of 1.</dd>
-<dt><code>&#8211;white-level-b -32..+32</code></dt>
+<dt><code>--white-level-b -32..+32</code></dt>
 <dd>Selects what blue radiance level should be considered &quot;white&quot;, when scanning some sheets by changing the calibration value loaded into the scanner. Scale -32 .. 0 .. +32 in steps of 1. </dd>
 <h2>Configuration File</h2>
 <p>The configuration file <i>/etc/sane.d/stv680.conf</i> supports only one item: the device name to use (eg usb 0x&#8230;. 0x&#8230;.).</p>

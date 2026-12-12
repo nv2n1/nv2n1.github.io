@@ -28,6 +28,6 @@ description: "QuantLib::InverseCumulativeRng – Inverse cumulative random numbe
 <p> Class IC must implement the following interface: </p>
 <pre> IC::IC();
  Real IC::operator() const;</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for QuantLib from the source code.</p>

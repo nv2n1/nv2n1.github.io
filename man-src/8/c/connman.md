@@ -9,8 +9,8 @@ description: "ConnMan – network management daemon"
 
 <p>ConnMan &#8211; network management daemon</p>
 <h2>Synopsis</h2>
-<p><code>connmand [&#8211;version] | [&#8211;help]</code> </p>
-<p> <code>connmand [&#8211;config=&lt;filename&gt;] [&#8211;debug=&lt;file1&gt;:&lt;file2&gt;:&#8230;] [&#8211;device=&lt;interface1&gt;,&lt;interface2&gt;,&#8230;] [&#8211;nodevice=&lt;interface1&gt;,&lt;interface2&gt;,..] [&#8211;wifi=&lt;driver1&gt;,&lt;driver2&gt;,&#8230;] [&#8211;plugin=&lt;plugin1&gt;,&lt;plugin2&gt;,&#8230;] [&#8211;noplugin=&lt;plugin1&gt;,&lt;plugin2&gt;,&#8230;] [&#8211;nodaemon] [&#8211;nodnsproxy]</code></p>
+<p><code>connmand [--version] | [--help]</code> </p>
+<p> <code>connmand [--config=&lt;filename&gt;] [--debug=&lt;file1&gt;:&lt;file2&gt;:&#8230;] [--device=&lt;interface1&gt;,&lt;interface2&gt;,&#8230;] [--nodevice=&lt;interface1&gt;,&lt;interface2&gt;,..] [--wifi=&lt;driver1&gt;,&lt;driver2&gt;,&#8230;] [--plugin=&lt;plugin1&gt;,&lt;plugin2&gt;,&#8230;] [--noplugin=&lt;plugin1&gt;,&lt;plugin2&gt;,&#8230;] [--nodaemon] [--nodnsproxy]</code></p>
 <h2>Description</h2>
 <p>The <i>ConnMan</i> provides a daemon for managing internet connections within devices running the Linux operating system. The Connection Manager is designed to be slim and to use as few resources as possible. It is a fully modular system that can be extended, through plug-ins, to support all kinds of wired or wireless technologies. Also, configuration methods, like DHCP and domain name resolving, are implemented using plug-ins. The plug-in approach allows for easy adaption and modification for various use cases. </p>
 <h2>Options</h2>

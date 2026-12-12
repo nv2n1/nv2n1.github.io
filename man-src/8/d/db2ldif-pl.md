@@ -21,7 +21,7 @@ description: "db2ldif.pl – Directory Server perl script for exporting a databa
 <dd>The Directory Manager DN, or root DN. If not specified, the script will search the server instance configuration for the value.</dd>
 <dt><code>-w</code> <i>password</i></dt>
 <dd>The rootdn password.</dd>
-<dt><code>-w &#8211;</code></dt>
+<dt><code>-w --</code></dt>
 <dd>Prompt for the rootdn password.</dd>
 <dt><code>-j</code> <i>password filename</i></dt>
 <dd>The name of the file that contains the root DN password.</dd>
@@ -63,7 +63,7 @@ description: "db2ldif.pl – Directory Server perl script for exporting a databa
 <dt>db2ldif.pl -Z instance3 -n userRoot -a /LDAP/ldif/export.ldif -P STARTTLS</dt>
 <dd>Note: security must be enabled to use protocol STARTTLS. If STARTTLS is not available it will default to next strongest/available protocol automatically.</dd>
 <dt>db2ldif.pl -s &#8216;dc=example,dc=com&#8217; -a /LDAP/ldif/export.ldif -m -E -q</dt>
-<dd></dd></dl>
+</dl>
 <h2>Diagnostics</h2>
 <p>Exit status is zero if no errors occur. Errors result in a non-zero exit status and a diagnostic message being written to standard error.</p>
 <h2>Author</h2>

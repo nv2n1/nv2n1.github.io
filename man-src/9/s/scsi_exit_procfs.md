@@ -13,8 +13,7 @@ description: "scsi_exit_procfs – Remove scsi/scsi and scsi from procfs"
 <h2>Arguments</h2>
 <p><i>void</i></p>
 <dl>
-<dd>
-</dd><dd>no arguments</dd></dl>
+<dd>no arguments</dd></dl>
 <h2>Authors</h2>
 <p><code>James Bottomley</code> &lt;James.Bottomley [at] hansenpartnership.com&gt;</p>
 <dl>

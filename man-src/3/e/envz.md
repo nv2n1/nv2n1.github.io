@@ -56,17 +56,17 @@ void envz_strip(char **envz, size_t *envz_len);
 <h2>EXAMPLES</h2>
 <p> #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;envz.h&gt; </p>
 <p> int main(int argc, char *argv[], char *envp[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int e_len&nbsp;=&nbsp;0;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;*str; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for&nbsp;(int i&nbsp;=&nbsp;0;&nbsp;envp[i]&nbsp;!=&nbsp;NULL;&nbsp;i++)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;e_len&nbsp;+=&nbsp;strlen(envp[i])&nbsp;+&nbsp;1; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;str&nbsp;=&nbsp;envz_entry(*envp, e_len,&nbsp;&quot;HOME&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;%s
+&nbsp;&nbsp;&nbsp;&nbsp;int e_len&nbsp;=&nbsp;0;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*str; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(int i&nbsp;=&nbsp;0;&nbsp;envp[i]&nbsp;!=&nbsp;NULL;&nbsp;i++)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_len&nbsp;+=&nbsp;strlen(envp[i])&nbsp;+&nbsp;1; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;str&nbsp;=&nbsp;envz_entry(*envp, e_len,&nbsp;&quot;HOME&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%s
 &quot;, str);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;str&nbsp;=&nbsp;envz_get(*envp, e_len,&nbsp;&quot;HOME&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;%s
+&nbsp;&nbsp;&nbsp;&nbsp;str&nbsp;=&nbsp;envz_get(*envp, e_len,&nbsp;&quot;HOME&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%s
 &quot;, str);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-argz_add/">argz_add</a></code>(3)</p>
 <h2>COLOPHON</h2>

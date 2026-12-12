@@ -5,6 +5,7 @@ name: "fdmblackscholessolver"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fdmblackscholessolver/"
+description: "ql/experimental/finitedifferences/fdmblackscholessolver.hpp -"
 ---
 
 ql/experimental/finitedifferences/fdmblackscholessolver.hpp - 

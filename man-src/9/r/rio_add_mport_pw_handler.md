@@ -13,8 +13,7 @@ description: "rio_add_mport_pw_handler – add port-write message handler into t
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>RIO master port to bind the portwrite callback</dd></dl>
+<dd>RIO master port to bind the portwrite callback</dd></dl>
 <p> <i>context</i></p>
 <dl>
 <dd>Handler specific context to pass on event</dd></dl>

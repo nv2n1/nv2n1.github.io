@@ -9,7 +9,7 @@ description: "deb-version – Debian package version number format"
 
 <p>deb-version &#8211; Debian package version number format</p>
 <h2>Synopsis</h2>
-<p>[<i>epoch</i><code>:</code>]<i>upstream-version</i>[<code>&#8211;</code><i>debian-revision</i>]</p>
+<p>[<i>epoch</i><code>:</code>]<i>upstream-version</i>[<code>--</code><i>debian-revision</i>]</p>
 <h2>Description</h2>
 <p>Version numbers as used for Debian binary and source packages consist of three components. These are:</p>
 <dl>
@@ -19,7 +19,7 @@ description: "deb-version – Debian package version number format"
 <dt><i>upstream-version</i></dt>
 <dd>This is the main part of the version number. It is usually the version number of the original (&quot;upstream&quot;) package from which the <i>.deb</i> file has been made, if this is applicable. Usually this will be in the same format as that specified by the upstream author(s); however, it may need to be reformatted to fit into the package management system&#8217;s format and comparison scheme.</dd>
 <dd>The comparison behavior of the package management system with respect to the <i>upstream-version</i> is described below. The <i>upstream-version</i> portion of the version number is mandatory.</dd>
-<dd>The <i>upstream-version</i> may contain only alphanumerics (&quot;A-Za-z0-9&quot;) and the characters <code>.</code> <code>+</code> <code>&#8211;</code> <code>:</code> <code>~</code> (full stop, plus, hyphen, colon, tilde) and should start with a digit. If there is no <i>debian-revision</i> then hyphens are not allowed; if there is no <i>epoch</i> then colons are not allowed.</dd>
+<dd>The <i>upstream-version</i> may contain only alphanumerics (&quot;A-Za-z0-9&quot;) and the characters <code>.</code> <code>+</code> <code>--</code> <code>:</code> <code>~</code> (full stop, plus, hyphen, colon, tilde) and should start with a digit. If there is no <i>debian-revision</i> then hyphens are not allowed; if there is no <i>epoch</i> then colons are not allowed.</dd>
 <dt><i>debian-revision</i></dt>
 <dd>This part of the version number specifies the version of the Debian package based on the upstream version. It may contain only alphanumerics and the characters <code>+</code> <code>.</code> <code>~</code> (plus, full stop, tilde) and is compared in the same way as the <i>upstream-version</i> is.</dd>
 <dd>It is optional; if it isn&#8217;t present then the <i>upstream-version</i> may not contain a hyphen. This format represents the case where a piece of software was written specifically to be turned into a Debian package, and so there is only one &quot;debianisation&quot; of it and therefore no revision indication is required.</dd>

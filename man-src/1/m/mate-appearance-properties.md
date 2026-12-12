@@ -16,10 +16,10 @@ description: "mate-appearance-properties — is a control center applet."
 <p> It allows one to change: GTK theme, window manager theme, icon theme, cursor theme, desktop background and font settings. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-i,</code> <code>&#8211;install-theme=</code><i>FILENAME</i></dt>
+<dt><code>-i,</code> <code>--install-theme=</code><i>FILENAME</i></dt>
 <dd> Specify the filename of a theme to install</dd></dl>
 <dl>
-<dt><code>-p,</code> <code>&#8211;show-page=</code><i>PAGE</i></dt>
+<dt><code>-p,</code> <code>--show-page=</code><i>PAGE</i></dt>
 <dd> Specify the name of the page to show (theme|background|fonts|interface) </dd>
 </dl>
 <h2>AUTHOR</h2>

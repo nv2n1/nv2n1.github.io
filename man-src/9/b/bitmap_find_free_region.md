@@ -4,6 +4,7 @@ name: "bitmap_find_free_region"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bitmap_find_free_region/"
+description: "bitmap_find_free_region - find a contiguous aligned mem region"
 ---
 
 bitmap_find_free_region - find a contiguous aligned mem region
@@ -15,7 +16,7 @@ bitmap_find_free_region - find a contiguous aligned mem region
 <h2>Arguments</h2>
 
 <i>bitmap</i>
-<dl><dd></dd><dd>array of unsigned longs corresponding to the bitmap</dd></dl>
+<dl><dd>array of unsigned longs corresponding to the bitmap</dd></dl>
  
 
  <i>bits</i>

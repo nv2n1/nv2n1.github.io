@@ -24,7 +24,7 @@ xcb_glx_query_server_string_cookie_t xcb_glx_query_server_string(xcb_connection_
 } <code>xcb_glx_query_server_string_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_glx_query_server_string_reply_t *<code>xcb_glx_query_server_string_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_glx_query_server_string_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_glx_query_server_string_reply_t *<code>xcb_glx_query_server_string_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_glx_query_server_string_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>char *<code>xcb_glx_query_server_string_string</code>(const xcb_glx_query_server_string_request_t *<i>reply</i>);</dd>

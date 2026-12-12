@@ -9,29 +9,29 @@ description: "cfetool check – Check a new value against the averages currently
 
 <p>cfetool check &#8211; Check a new value against the averages currently in the database</p>
 <h2>Synopsis</h2>
-<p><code>cfetool</code> <code>check</code> <i>name</i> <code>&#8211;value</code>|<code>-V</code>&nbsp;<wbr><i>value</i> [<code>&#8211;path</code>|<code>-p</code>&nbsp;<wbr><i>directory name</i>] [<code>&#8211;time</code>|<code>-t</code>&nbsp;<wbr><i>seconds</i>] [<code>&#8211;daily</code>|<code>-d</code>] [<code>&#8211;weekly</code>|<code>-w</code>] [<code>&#8211;yearly</code>|<code>-y</code>] [<code>&#8211;histograms</code>|<code>-H</code>] [<code>&#8211;verbose</code>|<code>-v</code>] [<code>&#8211;help</code>|<code>-h</code>]</p>
+<p><code>cfetool</code> <code>check</code> <i>name</i> <code>--value</code>|<code>-V</code>&nbsp;<i>value</i> [<code>--path</code>|<code>-p</code>&nbsp;<i>directory name</i>] [<code>--time</code>|<code>-t</code>&nbsp;<i>seconds</i>] [<code>--daily</code>|<code>-d</code>] [<code>--weekly</code>|<code>-w</code>] [<code>--yearly</code>|<code>-y</code>] [<code>--histograms</code>|<code>-H</code>] [<code>--verbose</code>|<code>-v</code>] [<code>--help</code>|<code>-h</code>]</p>
 <h2>Description</h2>
 <p>Takes a new value and checks it against the averages currently in the database specified by <i>name</i>, located at the path specified by the <code>-p</code> argument, or the current working directory if the <code>-p</code> argument is ommitted. The value will be associated with the current time, unless the <code>-t</code> option is given. The output indicates how much higher or lower the new value is compared to the averages in the database, in terms of the number of standard deviations. </p>
 <p> The <code>-d</code>, <code>-w</code> and <code>-y</code> options specify the databases to check the new value against. If all three options are omitted, only the weekly database will be accessed.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;value</code>|<code>-v</code> <i>value</i></dt>
+<dt><code>--value</code>|<code>-v</code> <i>value</i></dt>
 <dd>Specifies the new value to check against the database averages.</dd>
-<dt><code>&#8211;path</code>|<code>-p</code> <i>directory name</i></dt>
+<dt><code>--path</code>|<code>-p</code> <i>directory name</i></dt>
 <dd>The directory in which the database specified by <i>name</i> can be found.</dd>
-<dt><code>&#8211;time</code>|<code>-t</code></dt>
+<dt><code>--time</code>|<code>-t</code></dt>
 <dd>The time the value was collected, in seconds since epoch (January 1st, 1970). If this argument is omitted, the current time will be used.</dd>
-<dt><code>&#8211;daily</code>|<code>-d</code></dt>
+<dt><code>--daily</code>|<code>-d</code></dt>
 <dd>Check the new value against the daily averages database.</dd>
-<dt><code>&#8211;weekly</code>|<code>-w</code></dt>
+<dt><code>--weekly</code>|<code>-w</code></dt>
 <dd>Check the new value against the weekly averages database.</dd>
-<dt><code>&#8211;yearly</code>|<code>-y</code></dt>
+<dt><code>--yearly</code>|<code>-y</code></dt>
 <dd>Check the new value against the yearly averages database.</dd>
-<dt><code>&#8211;histograms</code>|<code>-H</code></dt>
+<dt><code>--histograms</code>|<code>-H</code></dt>
 <dd>Check which histogram bucket the new value would fall into. The histogram is divided into 64 buckets, which represent distances from the mean value. Bucket 64 represents two standard deviations above the expected value, and bucket 0 represents two standard deviations below the expected value.</dd>
-<dt><code>&#8211;verbose</code>|<code>-v</code></dt>
+<dt><code>--verbose</code>|<code>-v</code></dt>
 <dd>Print details of the command&#8217;s execution to the standard output stream.</dd>
-<dt><code>&#8211;help</code>|<code>-h</code></dt>
+<dt><code>--help</code>|<code>-h</code></dt>
 <dd>Print a short help message and then exit.</dd></dl>
 <h2>Output</h2>
 <p>Before exiting, <tt>&quot;cfetool check&quot;</tt> will print one line to the standard output stream, in the following format: </p>
@@ -75,9 +75,8 @@ description: "cfetool check – Check a new value against the averages currently
 <p>The code and documentation were contributed by Stanford Linear Accelerator Center, a department of Stanford University. This documentation was written by</p>
 <dl>
 <dt>Elizabeth Cassell &lt;e_a_c [at] mailsnare.net&gt; and</dt>
-<dd>
-</dd><dt>Alf Wachsmann &lt;alfw [at] slac.stanford.edu&gt;</dt>
-<dd></dd></dl>
+<dt>Alf Wachsmann &lt;alfw [at] slac.stanford.edu&gt;</dt>
+</dl>
 <h2>Copyright And Disclaimer</h2>
 <pre> Copyright 2004 Alf Wachsmann &lt;alfw [at] slac.stanford.edu&gt; and
  Elizabeth Cassell &lt;e_a_c [at] mailsnare.net&gt;

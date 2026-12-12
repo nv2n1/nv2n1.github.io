@@ -15,11 +15,11 @@ description: "cache_dump – dump cache metadata from device or file to standard
 <p> This tool cannot be run on live metadata.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Print help and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Print version information and exit.</dd>
-<dt><code>-r</code>, <code>&#8211;repair</code></dt>
+<dt><code>-r</code>, <code>--repair</code></dt>
 <dd>Repair the metadata whilst dumping it.</dd>
 <dt><code>-o</code> {xml file}</dt>
 <dd>Specify an output file for the xml, rather than printing to stdout.</dd></dl>

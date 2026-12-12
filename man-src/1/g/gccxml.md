@@ -5,6 +5,7 @@ name: "gccxml"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gccxml/"
+description: "gccxml – Create an XML representation of C++ declarations."
 ---
 
 <dl>
@@ -17,41 +18,41 @@ url: "/docs/linux/man/1-gccxml/"
 <h2>OPTIONS</h2>
 <p> The following options are available for running GCC-XML:</p>
 <dl>
-<dt><code>&#8211;copyright</code></dt>
+<dt><code>--copyright</code></dt>
 <dd> Print the GCC-XML copyright and exit.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Print extra debugging information. This option causes GCC-XML to print the executable name and command-line arguments used to execute the patched GCC C++ parser. This is useful when attempting to simulate an unsupported compiler.</dd>
 <dt><code>-fxml=&lt;output-file&gt;</code></dt>
 <dd> Specify the XML output file. This option is passed directly on to the patched GCC C++ parser. It enables the XML dump and specifies the output file name.</dd>
 <dt><code>-fxml-start=&lt;xxx&gt;[,&#8230;]</code></dt>
 <dd> Specify a list of starting declarations. This option is passed directly on to the patched GCC C++ parser. It is meaningful only if -fxml= is also specified. This specifies a comma-separated list of named starting declarations. GCC-XML will dump only the subset of the declarations in the translation unit that is reachable through a sequence of source references from one of the specified starting declarations.</dd>
-<dt><code>&#8211;gccxml-compiler &lt;xxx&gt;</code></dt>
+<dt><code>--gccxml-compiler &lt;xxx&gt;</code></dt>
 <dd> Set GCCXML_COMPILER to &quot;xxx&quot;.</dd>
-<dt><code>&#8211;gccxml-cxxflags &lt;xxx&gt;</code></dt>
+<dt><code>--gccxml-cxxflags &lt;xxx&gt;</code></dt>
 <dd> Set GCCXML_CXXFLAGS to &quot;xxx&quot;.</dd>
-<dt><code>&#8211;gccxml-executable &lt;xxx&gt;</code></dt>
+<dt><code>--gccxml-executable &lt;xxx&gt;</code></dt>
 <dd> Set GCCXML_EXECUTABLE to &quot;xxx&quot;.</dd>
-<dt><code>&#8211;gccxml-cpp &lt;xxx&gt;</code></dt>
+<dt><code>--gccxml-cpp &lt;xxx&gt;</code></dt>
 <dd> Set GCCXML_CPP to &quot;xxx&quot;.</dd>
-<dt><code>&#8211;gccxml-config &lt;xxx&gt;</code></dt>
+<dt><code>--gccxml-config &lt;xxx&gt;</code></dt>
 <dd> Set GCCXML_CONFIG to &quot;xxx&quot;.</dd>
-<dt><code>&#8211;gccxml-root &lt;xxx&gt;</code></dt>
+<dt><code>--gccxml-root &lt;xxx&gt;</code></dt>
 <dd> Set GCCXML_ROOT to &quot;xxx&quot;.</dd>
-<dt><code>&#8211;gccxml-gcc-options &lt;xxx&gt;</code></dt>
+<dt><code>--gccxml-gcc-options &lt;xxx&gt;</code></dt>
 <dd> Read GCC options from file &quot;xxx&quot;. This option specifies a file from which to read options to pass to the patched GCC C++ parser. This is useful for specifying a long list of include directories. Each line in the file becomes one option. Empty lines and lines beginning in &#8216;#&#8217; are ignored.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print full help and exit. Full help displays most of the documentation provided by the UNIX man page. It is provided for use on non-UNIX platforms, but is also convenient if the man page is not installed.</dd>
-<dt><code>&#8211;help-html</code></dt>
+<dt><code>--help-html</code></dt>
 <dd> Print full help in HTML format. This option is used by GCC-XML authors to help produce web pages.</dd>
-<dt><code>&#8211;man</code></dt>
+<dt><code>--man</code></dt>
 <dd> Print a UNIX man page and exit. This option is used by GCC-XML authors to generate the UNIX man page.</dd>
-<dt><code>&#8211;print</code></dt>
+<dt><code>--print</code></dt>
 <dd> Print configuration settings and exit. GCC-XML has many configuration options to help it simulate another compiler. Using this option will cause GCC-XML to configure itself as if it were going to parse the C++ source, but stop and print the configuration found. This is useful for checking the configuration.</dd>
-<dt><code>&#8211;preprocess</code></dt>
+<dt><code>--preprocess</code></dt>
 <dd> Preprocess the input and exit. GCC-XML simulates the proprocessor of another compiler. Using this option will cause GCC-XML to configure itself as if it were going to parse the C++ source, but stop after preprocessing. This is useful for debugging problems related to simulation of the other compiler.</dd>
 <dt><code>-E</code></dt>
 <dd> Alias for &#8211;preprocess.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show program name/version banner and exit.</dd></dl>
 <p> Other flags, such as -I and -D, are passed on to the patched GCC C++ parser executable.</p>
 <h2>SETTINGS</h2>
@@ -142,8 +143,8 @@ url: "/docs/linux/man/1-gccxml/"
 <p> This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. </p>
 <p> This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. </p>
 <p> You should have received a copy of the GNU General Public License along with this program; if not, write to the<br/>
-&nbsp;<wbr>&nbsp;<wbr>Free Software Foundation, Inc.<br/>
-&nbsp;<wbr>&nbsp;<wbr>51 Franklin Street, Fifth Floor<br/>
-&nbsp;<wbr>&nbsp;<wbr>Boston, MA&nbsp;<wbr>&nbsp;<wbr>02110-1301&nbsp;<wbr>&nbsp;<wbr>USA </p>
+&nbsp;&nbsp;Free Software Foundation, Inc.<br/>
+&nbsp;&nbsp;51 Franklin Street, Fifth Floor<br/>
+&nbsp;&nbsp;Boston, MA&nbsp;&nbsp;02110-1301&nbsp;&nbsp;USA </p>
 <h2>AUTHOR</h2>
 <p> This manual page was generated by &quot;gccxml &#8211;man&quot;. </p>

@@ -4,6 +4,7 @@ name: "stdfilesystemcanonicalstdfilesystemweakly_canonical"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemcanonicalstdfilesystemweakly_canonical/"
+description: "std::filesystem::canonical,std::filesystem::weakly_canonical - std::filesystem::canonical,std::filesystem::weakly_canonical"
 ---
 
 std::filesystem::canonical,std::filesystem::weakly_canonical - std::filesystem::canonical,std::filesystem::weakly_canonical
@@ -61,16 +62,16 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Current path is &quot;C:\Users\abcdef\AppData\Local\Temp&quot; 
-&nbsp;<wbr>&nbsp;Canonical path for &quot;..\..\AppData&quot; is &quot;C:\Users\abcdef\AppData&quot;
+&nbsp;&nbsp;Current path is &quot;C:\Users\abcdef\AppData\Local\Temp&quot; 
+&nbsp;&nbsp;Canonical path for &quot;..\..\AppData&quot; is &quot;C:\Users\abcdef\AppData&quot;
 
 <h2>See also</h2>
 
 path represents a path 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i> 
 <i>(C++17)</i> 
 absolute composes an absolute path 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 
 relative composes a relative path 
 proximate <i>(function)</i> 

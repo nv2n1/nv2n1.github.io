@@ -13,7 +13,7 @@ description: "cytune – tune driver parameters for Cyclades-Z multiport serial 
 <h2>Description</h2>
 <p><code>cytune</code> queries and modifies the interruption threshold for the Cyclades driver. Each serial line on a Cyclades card has a 12-byte FIFO for input (and another 12-byte FIFO for output). The &quot;threshold&quot; specifies how many input characters must be present in the FIFO before an interruption is raised. When a Cyclades tty is opened, this threshold is set to a default value based on baud rate:</p>
 <dl>
-<dd>&nbsp;<wbr>Baud&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Threshold 50-4800 10<br/>
+<dd>&nbsp;Baud&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Threshold 50-4800 10<br/>
  9600 8<br/>
  19200 4<br/>
  38400 2<br/>

@@ -40,28 +40,25 @@ description: "sane-teco1 – SANE backend for TECO / RELISYS scanners"
 <dd>scanimage &#8211;help -d teco1</dd></dl>
 <dl>
 <dt><code>Scan Mode</code></dt>
-<dd>
-</dd><dt><code>&#8211;mode Black &amp; White|Grayscale|Color</code></dt>
+<dt><code>--mode Black &amp; White|Grayscale|Color</code></dt>
 <dd>Selects the basic mode of operation of the scanner. Valid choices are <i>Black &amp; White</i>, <i>Grayscale</i> and <i>Color</i>. The <i>Black &amp; White</i> mode is for black and white only (1 bit). <i>Grayscale</i> will produce 256 levels of gray (8 bits). <i>Color</i> will produce a 24 bit color image.</dd>
-<dt><code>&#8211;resolution 1..600</code></dt>
+<dt><code>--resolution 1..600</code></dt>
 <dd>Selects the resolution for a scan. The scanner can do all resolutions between 1 and 600, in increments of 1.</dd>
 <dt><code>Geometry options</code></dt>
-<dd>
-</dd><dt><code>-l -t -x -y</code></dt>
+<dt><code>-l -t -x -y</code></dt>
 <dd>Controls the scan area: <code>-l</code> sets the top left x coordinate, <code>-t</code> the top left y coordinate, <code>-x</code> selects the width and <code>-y</code> the height of the scan area. All parameters are specified in millimeters by default.</dd>
 <dt><code>Enhancement options</code></dt>
-<dd>
-</dd><dt><code>&#8211;custom-gamma</code></dt>
+<dt><code>--custom-gamma</code></dt>
 <dd>(color mode only) allows the user to specify a gamma table (see the next 3 parameters).</dd>
-<dt><code>&#8211;red-gamma-table</code></dt>
+<dt><code>--red-gamma-table</code></dt>
 <dd>Can be used to download a user defined gamma table for the red channel. The table must be 256 bytes long. Color mode only.</dd>
-<dt><code>&#8211;green-gamma-table</code></dt>
+<dt><code>--green-gamma-table</code></dt>
 <dd>Can be used to download a user defined gamma table for the green channel. The table must be 256 bytes long. Color mode only.</dd>
-<dt><code>&#8211;blue-gamma-table</code></dt>
+<dt><code>--blue-gamma-table</code></dt>
 <dd>Can be used to download a user defined gamma table for the blue channel. The table must be 256 bytes long. Color mode only.</dd>
-<dt><code>&#8211;dither Line art|2&#215;2|3&#215;3|4&#215;4 bayer|4&#215;4 smooth|8&#215;8 bayer|8&#215;8 smooth|8&#215;8 horizontal|8&#215;8 vertical</code></dt>
+<dt><code>--dither Line art|2&#215;2|3&#215;3|4&#215;4 bayer|4&#215;4 smooth|8&#215;8 bayer|8&#215;8 smooth|8&#215;8 horizontal|8&#215;8 vertical</code></dt>
 <dd>Select the dither mask to use. Black &amp; White only.</dd>
-<dt><code>&#8211;preview</code></dt>
+<dt><code>--preview</code></dt>
 <dd>Requests a preview scan. The resolution used is 22 dpi and the scan area is the maximum allowed. The scan mode is user selected. The default is &quot;no&quot;. </dd>
 <h2>Configuration File</h2>
 <p>The configuration file <i>/etc/sane.d/teco1.conf</i> supports only one item: the device name to use (eg <i>/dev/scanner</i>).</p>

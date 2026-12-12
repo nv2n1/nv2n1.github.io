@@ -15,17 +15,17 @@ description: "mergerepo – Merge multiple repositories together"
 <p> <code>mergerepo</code> is a program that allows you merge multiple repositories into a single repository while referring to the remote location for all packages. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-r &#8211;repo</code> &lt;url&gt;</dt>
+<dt><code>-r --repo</code> &lt;url&gt;</dt>
 <dd> Url to a repository to be merged. </dd>
-<dt><code>-o &#8211;outputdir &lt;directory&gt;</code></dt>
+<dt><code>-o --outputdir &lt;directory&gt;</code></dt>
 <dd> Path where merged repository metadata should be written to. If not specified repository metadata will be written to `pwd`/merged_repo/. </dd>
-<dt><code>-d &#8211;database</code></dt>
+<dt><code>-d --database</code></dt>
 <dd> Generate sqlite databases of the merged repository metadata. </dd>
-<dt><code>-a &#8211;archlist</code></dt>
+<dt><code>-a --archlist</code></dt>
 <dd> Specify a comma-separated list of architectures to use. Defaults to ALL. </dd>
-<dt><code>&#8211;nogroups</code></dt>
+<dt><code>--nogroups</code></dt>
 <dd> Do not merge/include groups metadata in the repository. </dd>
-<dt><code>&#8211;noupdateinfo</code></dt>
+<dt><code>--noupdateinfo</code></dt>
 <dd> Do not merge/include updateinfo metadata in the repository. </dd>
 </dl>
 <h2>EXAMPLES</h2>

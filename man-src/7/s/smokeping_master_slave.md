@@ -4,6 +4,7 @@ name: "smokeping_master_slave"
 section: "7"
 letter: "s"
 url: "/docs/linux/man/7-smokeping_master_slave/"
+description: "smokeping_master_slave - How to run multiple distributed instances of SmokePing"
 ---
 
 smokeping_master_slave - How to run multiple distributed instances of SmokePing

@@ -30,7 +30,7 @@ description: "cgelss.f –"
  The effective rank of A is determined by treating as zero those
  singular values which are less than RCOND times the largest singular
  value.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>M</i> </dd>
@@ -95,7 +95,7 @@ description: "cgelss.f –"
  &gt; 0: the algorithm for computing the SVD failed to converge;
  if INFO = i, i off-diagonal elements of an intermediate
  bidiagonal form did not converge to zero.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

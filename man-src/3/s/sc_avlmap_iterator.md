@@ -4,6 +4,7 @@ name: "sc_avlmap_iterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_avlmap_iterator/"
+description: "sc::AVLMap::iterator -"
 ---
 
 sc::AVLMap::iterator -

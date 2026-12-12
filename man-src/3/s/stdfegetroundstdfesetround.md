@@ -69,27 +69,27 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;rounding using FE_DOWNWARD:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;12.0 -&gt; 12.000000<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;12.1 -&gt; 12.000000<br/>
-&nbsp;<wbr>&nbsp;-12.1 -&gt; -13.000000<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;12.5 -&gt; 12.000000<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;12.9 -&gt; 12.000000<br/>
-&nbsp;<wbr>&nbsp;-12.9 -&gt; -13.000000<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;13.0 -&gt; 13.000000<br/>
-&nbsp;<wbr>&nbsp;rounding using FE_TONEAREST:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;12.0 -&gt; 12.000000<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;12.1 -&gt; 12.000000<br/>
-&nbsp;<wbr>&nbsp;-12.1 -&gt; -12.000000<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;12.5 -&gt; 12.000000<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;12.9 -&gt; 13.000000<br/>
-&nbsp;<wbr>&nbsp;-12.9 -&gt; -13.000000<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;13.0 -&gt; 13.000000</p>
+<p>&nbsp;&nbsp;rounding using FE_DOWNWARD:<br/>
+&nbsp;&nbsp;&nbsp;12.0 -&gt; 12.000000<br/>
+&nbsp;&nbsp;&nbsp;12.1 -&gt; 12.000000<br/>
+&nbsp;&nbsp;-12.1 -&gt; -13.000000<br/>
+&nbsp;&nbsp;&nbsp;12.5 -&gt; 12.000000<br/>
+&nbsp;&nbsp;&nbsp;12.9 -&gt; 12.000000<br/>
+&nbsp;&nbsp;-12.9 -&gt; -13.000000<br/>
+&nbsp;&nbsp;&nbsp;13.0 -&gt; 13.000000<br/>
+&nbsp;&nbsp;rounding using FE_TONEAREST:<br/>
+&nbsp;&nbsp;&nbsp;12.0 -&gt; 12.000000<br/>
+&nbsp;&nbsp;&nbsp;12.1 -&gt; 12.000000<br/>
+&nbsp;&nbsp;-12.1 -&gt; -12.000000<br/>
+&nbsp;&nbsp;&nbsp;12.5 -&gt; 12.000000<br/>
+&nbsp;&nbsp;&nbsp;12.9 -&gt; 13.000000<br/>
+&nbsp;&nbsp;-12.9 -&gt; -13.000000<br/>
+&nbsp;&nbsp;&nbsp;13.0 -&gt; 13.000000</p>
 <h2>See also</h2>
 <p>nearbyint<br/>
 nearbyintf<br/>
 nearbyintl nearest integer using current rounding mode<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
@@ -102,7 +102,7 @@ lrintl<br/>
 llrint<br/>
 llrintf nearest integer using current rounding mode with<br/>
 llrintl exception if the result differs<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>

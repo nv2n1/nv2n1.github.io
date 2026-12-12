@@ -13,8 +13,7 @@ description: "usb_driver_claim_interface – bind a driver to an interface"
 <h2>Arguments</h2>
 <p><i>driver</i></p>
 <dl>
-<dd>
-</dd><dd>the driver to be bound</dd></dl>
+<dd>the driver to be bound</dd></dl>
 <p> <i>iface</i></p>
 <dl>
 <dd>the interface to which it will be bound; must be in the usb device&#8217;s active configuration</dd></dl>

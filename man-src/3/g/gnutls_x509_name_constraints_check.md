@@ -22,7 +22,7 @@ description: "gnutls_x509_name_constraints_check – API function"
 <dd> the name to be checked</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This function will check the provided name against the constraints in<br/>
-&nbsp;<wbr><i>nc</i>&nbsp;<wbr>using the RFC5280 rules. Currently this function is limited to DNS names and emails (of type <code>GNUTLS_SAN_DNSNAME</code> and <code>GNUTLS_SAN_RFC822NAME</code>).</p>
+&nbsp;<i>nc</i>&nbsp;using the RFC5280 rules. Currently this function is limited to DNS names and emails (of type <code>GNUTLS_SAN_DNSNAME</code> and <code>GNUTLS_SAN_RFC822NAME</code>).</p>
 <h2>RETURNS</h2>
 <p> zero if the provided name is not acceptable, and non-zero otherwise.</p>
 <h2>SINCE</h2>

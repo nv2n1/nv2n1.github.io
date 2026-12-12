@@ -16,8 +16,7 @@ description: "nfanon – netflow anonymisation"
 <p> <code>nfanon</code></p>
 <dd>is used to anonymise all IP addresses ( src, dst, next hop, router IP etc. ) in the netflow records using the CryptoPAn (Cryptography-based Prefix-preserving Anonymization) module. The key <i>-K</i> is used to initialize the Rijndael cipher. The key is either a 32 character string, or a 64 hex digit string starting with 0x. </dd>
 <dl>
-<dt>
-</dt><dd> See <a rel="nofollow" href="http://www.cc.gatech.edu/computing/Telecomm/cryptopan/">http://www.cc.gatech.edu/computing/Telecomm/cryptopan/</a> for more information about CryptoPAn.</dd></dl>
+<dd> See <a rel="nofollow" href="http://www.cc.gatech.edu/computing/Telecomm/cryptopan/">http://www.cc.gatech.edu/computing/Telecomm/cryptopan/</a> for more information about CryptoPAn.</dd></dl>
 <p> nfanon has several modes of operation. </p>
 <p> <code>o</code> nfanon reads a sequence of input files, specified by -r, -R and -M and anonymises the flows in the given files. The input file arguments have the same syntax and meaning as <a href="/docs/linux/man/1-nfdump/">nfdump</a>(1). </p>
 <p> <code>o</code> nfanon reads a sequence of input files, specified by -r, -R and -M. All anonymised flows are written to a single file specified by -w. </p>
@@ -29,8 +28,7 @@ description: "nfanon – netflow anonymisation"
 <dt><code>-R </code><i>expr</i></dt>
 <dd> Read input from a sequence of files in the same directory. <i>expr</i> may be one of:</dd>
 <dl>
-<dt>
-</dt><dd> /any/<i>dir</i> Read recursively all files in directory <i>dir</i>. </dd>
+<dd> /any/<i>dir</i> Read recursively all files in directory <i>dir</i>. </dd>
 <p> /dir/<i>file</i> Read all files beginning with <i>file</i>. </p>
 <p> /dir/<i>file1:file2</i> Read all files from <i>file1</i> to <i>file2</i>. </p>
 <p> Note: files are read in alphabetical sequence.</dl>
@@ -43,8 +41,7 @@ description: "nfanon – netflow anonymisation"
 <h2>RETURN VALUE</h2>
 <p> Returns</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 0 No error. </p>
 <p> 255 Initialization failed. </p>
 <p> 250 Internal error.</dd></dl>

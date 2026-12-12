@@ -5,6 +5,7 @@ name: "qsrotate"
 section: "1"
 letter: "q"
 url: "/docs/linux/man/1-qsrotate/"
+description: "qsrotate - a log rotation tool (similar to Apache's rotatelogs)."
 ---
 
 qsrotate - a log rotation tool (similar to Apache's rotatelogs). 
@@ -42,7 +43,7 @@ qsrotate - a log rotation tool (similar to Apache's rotatelogs).
 <h2>EXAMPLE</h2>
 
  
-&nbsp;<wbr>&nbsp;<wbr>TransferLog&nbsp;<wbr>&quot;|qsrotate -f -z -g 3 -o&nbsp;<wbr>/dest/file -s 86400&quot; 
+&nbsp;&nbsp;TransferLog&nbsp;&quot;|qsrotate -f -z -g 3 -o&nbsp;/dest/file -s 86400&quot; 
 
  The name of the rotated file will be /dest/filee.YYYYmmddHHMMSS where YYYYmmddHHMMSS is the system time at which the data has been rotated.
 

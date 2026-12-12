@@ -5,6 +5,7 @@ name: "pmls"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pmls/"
+description: "pmls - long list the module path"
 ---
 
 pmls - long list the module path 

@@ -4,6 +4,7 @@ name: "snd_soc_dai_digital_mute"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_dai_digital_mute/"
+description: "snd_soc_dai_digital_mute - configure DAI system or master clock."
 ---
 
 snd_soc_dai_digital_mute - configure DAI system or master clock.
@@ -15,7 +16,7 @@ snd_soc_dai_digital_mute - configure DAI system or master clock.
 <h2>Arguments</h2>
 
 <i>dai</i>
-<dl><dd></dd><dd>DAI</dd></dl>
+<dl><dd>DAI</dd></dl>
  
 
  <i>mute</i>

@@ -4,6 +4,7 @@ name: "ocspd"
 section: "3"
 letter: "o"
 url: "/docs/linux/man/3-ocspd/"
+description: "ocspd.conf - OCSP Daemon configuration file"
 ---
 
 <pre>
@@ -169,16 +170,15 @@ url: "/docs/linux/man/3-ocspd/"
 <dl COMPACT>
 </dl>
 <dt><code>ENGINE</code><code> section</code></dt>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dl COMPACT>
 <dt><code>engine_id</code></dt>
 <dd> Specifies the ENGINE id to be used &#8211; check OpenSSL and your HSM vendor to get more info about this parameter.</dd>
 <dt><code>engine_pre</code></dt>
 <dd> Some HSM need initialisation before access to the crypto accelerated functions is granted. It is possible, by using the &#8216;engine_pre&#8217; options to issue needed commands directly to the HSM. </dd>
 <p> The format is as follows:<br/>
-0.engine_pre&nbsp;<wbr>=&nbsp;<wbr>cmd:values<br/>
-1.engine_pre&nbsp;<wbr>=&nbsp;<wbr>cmd2:values<br/>
+0.engine_pre&nbsp;=&nbsp;cmd:values<br/>
+1.engine_pre&nbsp;=&nbsp;cmd2:values<br/>
 &#8230; It is possible to have as many commands as needed.</p>
 <dt><code>engine_post</code></dt>
 <dd> Some HSMs need to perform commands after the ENGINE initialisation which are taken from the &#8216;engine_post&#8217; option. Usage and format is exactly the same as &#8216;engine_pre&#8217;, the difference is that commands are sent to the HSM after the <i>ENGINE_init()</i> function. Refer to your HSM documentation for more informations</dd></dl>

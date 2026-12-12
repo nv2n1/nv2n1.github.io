@@ -147,15 +147,13 @@ description: "sslsplit — transparent SSL/TLS interception"
 <dt><code>pf</code></dt>
 <dd> OpenBSD packet filter (pf) <code>rdr</code>/<code>rdr-to</code> NAT redirects, also available on FreeBSD, NetBSD and Mac OS X. Fully supported, including IPv6. Note that SSLsplit needs permission to open <code>/dev/pf</code> for reading, which by default means that it needs to run under <code>root</code> privileges. Assuming inbound interface <code>em0</code>, first in old (FreeBSD, Mac OS X), then in new (OpenBSD 4.7+) syntax:</dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 rdr pass on em0 proto tcp from 2001 : db8:: / 64 to any port 80-&gt;::1 port 10080 rdr pass on em0 proto tcp from 2001 : db8:: / 64 to any port 443-&gt;::1 port 10443 rdr pass on em0 proto tcp from 192.0.2.0 / 24 to any port 80-&gt;127.0.0.1 port 10080 rdr pass on em0 proto tcp from 192.0.2.0 / 24 to any port 443-&gt;127.0.0.1 port 10443
 </code></pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>pass in quick on em0 proto tcp from 2001:db8::/64 to any \
          port  80 rdr-to       ::1 port 10080</code>
@@ -171,8 +169,7 @@ rdr pass on em0 proto tcp from 2001 : db8:: / 64 to any port 80-&gt;::1 port 100
 <dt><code>ipfw</code></dt>
 <dd> FreeBSD IP firewall (IPFW) divert sockets, also available on Mac OS X. Available on FreeBSD and OpenBSD using pf <code>divert-to</code>. Fully supported on FreeBSD and OpenBSD, including IPv6. Only supports IPv4 on Mac OS X due to the ancient version of IPFW included. First in IPFW, then in pf <code>divert-to</code> syntax:</dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>ipfw add fwd       ::1,10080 tcp from 2001:db8::/64 to any  80</code>
 <code>ipfw add fwd       ::1,10443 tcp from 2001:db8::/64 to any 443</code>
@@ -181,8 +178,7 @@ rdr pass on em0 proto tcp from 2001 : db8:: / 64 to any port 80-&gt;::1 port 100
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>pass in quick on em0 proto tcp from 2001:db8::/64 to any \
          port  80 divert-to       ::1 port 10080</code>
@@ -198,8 +194,7 @@ rdr pass on em0 proto tcp from 2001 : db8:: / 64 to any port 80-&gt;::1 port 100
 <dt><code>ipfilter</code></dt>
 <dd> IPFilter (ipfilter, ipf), available on many systems, including FreeBSD, NetBSD, Linux and Solaris. Note that SSLsplit needs permission to open <code>/dev/ipnat</code> for reading, which by default means that it needs to run under <code>root</code> privileges. Only supports IPv4 due to limitations in the SIOCGNATL <a href="/docs/linux/man/2-ioctl/">ioctl</a>(2) interface. Assuming inbound interface <code>bge0</code>:</dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>rdr bge0 0.0.0.0/0 port  80 -&gt; 127.0.0.1 port 10080</code>
 <code>rdr bge0 0.0.0.0/0 port 443 -&gt; 127.0.0.1 port 10443</code>
@@ -209,16 +204,14 @@ rdr pass on em0 proto tcp from 2001 : db8:: / 64 to any port 80-&gt;::1 port 100
 <dt><code>netfilter</code></dt>
 <dd> Linux netfilter using the iptables REDIRECT target. Only supports IPv4 due to limitations in the SO_ORIGINAL_DST <a href="/docs/linux/man/2-getsockopt/">getsockopt</a>(2) interface.</dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 iptables &#8211; t nat &#8211; A PREROUTING &#8211; s 192.0.2.0 / 24 &#8211; p tcp&#8211; dport 80 &#8211; j REDIRECT&#8211; to &#8211; ports 10080 iptables &#8211; t nat &#8211; A PREROUTING &#8211; s 192.0.2.0 / 24 &#8211; p tcp&#8211; dport 443 &#8211; j REDIRECT&#8211; to &#8211; ports 10443</dd>
 <p> Note that SSLsplit is only able to accept incoming connections if it binds to the correct IP address (e.g. 192.0.2.1) or on all interfaces (0.0.0.0). REDIRECT uses the local interface address of the incoming interface as target IP address, or 127.0.0.1 for locally generated packets.</dl>
 <dl>
 <dt><code>tproxy</code></dt>
 <dd> Linux netfilter using the iptables TPROXY target together with routing table magic to allow non-local traffic to originate on local sockets. Fully supported, including IPv6.</dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 ip &#8211; f inet6 rule add fwmark 1 lookup 100 ip &#8211; f inet6 route add local default dev lo table 100 ip6tables &#8211; t mangle &#8211; N DIVERT ip6tables &#8211; t mangle &#8211; A DIVERT &#8211; j MARK&#8211; set &#8211; mark 1 ip6tables &#8211; t mangle &#8211; A DIVERT &#8211; j ACCEPT ip6tables &#8211; t mangle &#8211; A PREROUTING &#8211; p tcp &#8211; m socket &#8211; j DIVERT ip6tables &#8211; t mangle &#8211; A PREROUTING &#8211; s 2001 : db8:: / 64 &#8211; p tcp&#8211; dport 80 &#8211; j TPROXY&#8211; tproxy &#8211; mark 0x1 / 0x1 &#8211;on &#8211; port 10080 ip6tables &#8211; t mangle &#8211; A PREROUTING &#8211; s 2001 : db8:: / 64 &#8211; p tcp&#8211; dport 443 &#8211; j TPROXY&#8211; tproxy &#8211; mark 0x1 / 0x1 &#8211;on &#8211; port 10443 ip &#8211; f inet rule add fwmark 1 lookup 100 ip &#8211; f inet route add local default dev lo table 100 iptables &#8211; t mangle &#8211; N DIVERT iptables &#8211; t mangle &#8211; A DIVERT &#8211; j MARK&#8211; set &#8211; mark 1 iptables &#8211; t mangle &#8211; A DIVERT &#8211; j ACCEPT iptables &#8211; t mangle &#8211; A PREROUTING &#8211; p tcp &#8211; m socket &#8211; j DIVERT iptables &#8211; t mangle &#8211; A PREROUTING &#8211; s 192.0.2.0 / 24 &#8211; p tcp&#8211; dport 80 &#8211; j TPROXY&#8211; tproxy &#8211; mark 0x1 / 0x1 &#8211;on &#8211; port 10080 iptables &#8211; t mangle &#8211; A PREROUTING &#8211; s 192.0.2.0 / 24 &#8211; p tcp&#8211; dport 443 &#8211; j TPROXY&#8211; tproxy &#8211; mark 0x1 / 0x1 &#8211;on &#8211; port 10443</dd>
 <p> Note that return path filtering (rp_filter) also needs to be disabled on interfaces which handle TPROXY redirected traffic.</dl>
 <h2>EXAMPLES</h2>
@@ -279,5 +272,4 @@ cat &gt; x509v3ca.cnf &lt;&lt; 'EOF'
 <h2>BUGS</h2>
 <p> Use Github for submission of bug reports or patches: </p>
 <dl>
-<dt>
-</dt><dd> <i><a rel="nofollow" href="https://github.com/droe/sslsplit">https://github.com/droe/sslsplit</a></i></dd></dl>
+<dd> <i><a rel="nofollow" href="https://github.com/droe/sslsplit">https://github.com/droe/sslsplit</a></i></dd></dl>

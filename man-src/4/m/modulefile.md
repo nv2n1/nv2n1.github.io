@@ -72,8 +72,7 @@ break</pre>
 <dd>Provide information about the <code>modulecmd</code> program&#8217;s state. Some of the information is specific to the internals of <code>modulecmd</code>. <i>option</i> is the type of information to be provided, and <i>info-args</i> are any arguments needed.</dd>
 <dl>
 <dt><code>module-info type</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Returns either &quot;C&quot; or &quot;Tcl&quot; to indicate which module command is being executed, either the &quot;C&quot; version or the Tcl-only version, to allow the modulefile writer to handle any differences between the two.</dd></dl>
 <p> <code>module-info flags</code></p>
 <dl>
@@ -83,28 +82,22 @@ break</pre>
 <dd>Returns the current <code>modulecmd&#8217;s</code> mode as a string if no <i>modetype</i> is given. </dd>
 <p> Returns 1 if <code>modulecmd&#8217;s</code> mode is <i>modetype</i>. <i>modetype</i> can be: <i>load, remove, display, help, whatis, switch, switch1, switch2,</i> or <code>switch3.</code></dl>
 <dt><code>module-info name</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Return the name of the <i>modulefile</i>. This is not the full pathname for <i>modulefile</i>. See the Modules Variables section for information on the full pathname.</dd></dl>
 <dt><code>module-info specified</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Return the name of the <i>modulefile</i> specified on the command line.</dd></dl>
 <dt><code>module-info shell</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Return the current shell under which <i>modulecmd</i> was invoked. This is the first parameter of <i>modulecmd</i>, which is normally hidden by the <i>module</i> alias.</dd></dl>
 <dt><code>module-info shelltype</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Return the family of the shell under which <i>modulefile</i> was invoked. As of <i>module-info shell</i> this depends on the first parameter of <i>modulecmd</i>. The output reflects a shell type determining the shell syntax of the commands produced by <i>modulecmd</i>.</dd></dl>
 <dt><code>module-info alias </code><i>name</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Returns the full module file name to which the module file alias <i>name</i> is assigned</dd></dl>
 <dt><code>module-info version </code><i>module-file</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Returns a list of all symbolic versions assigned to the passed <i>module-file</i>. The paremeter <i>module-file</i> might either be a full qualified module file with name and version, another symbolic module file name or a module file alias.</dd></dl>
 </dl>
 </dl>
@@ -258,16 +251,13 @@ break</pre>
 <p> Examples:</p>
 <dl>
 <dt><code>x-resource /u2/staff/leif/.xres/Ileaf</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>The file <i>Ileaf</i> is preprocessed by <code><a href="/docs/linux/man/1-cpp/">cpp</a></code>(1) and the result is merged into the <i>X11</i> resource database.</dd></dl>
 <dt><code>x-resource [glob ~/.xres/ileaf]</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>The Tcl <i>glob</i> function is used to have the <i>modulefile</i> read different resource files for different users.</dd></dl>
 <dt><code>x-resource {Ileaf.popup.saveUnder: True}</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Merge the <i>Ileaf</i> resource into the <i>X11</i> resource database.</dd></dl>
 </dl>
 </dl>

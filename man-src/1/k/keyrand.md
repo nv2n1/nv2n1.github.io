@@ -19,8 +19,7 @@ description: "keyrand – utility for collecting random data"
 <h2>EXAMPLES</h2>
 <p> The following example will collect 1024 bits of random data and append them to the file data: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # keyrand 1024 data
 </pre>

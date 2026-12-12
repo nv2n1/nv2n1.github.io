@@ -4,11 +4,12 @@ name: "ncl_cpcica"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpcica/"
+description: "CPCICA - Incorporates into a user's cell array color indices determined by examining where the user's contours lie relative to the cell array."
 ---
 
 CPCICA - Incorporates into a user's cell array color indices determined by examining where the user's contours lie relative to the cell array. 
 
-<h2>Synopsis</h2>&nbsp;<wbr>CALL CPCICA&nbsp;<wbr>(ZDAT, RWRK, IWRK, ICRA, ICA1, ICAM, ICAN,&nbsp;<wbr> 
+<h2>Synopsis</h2>&nbsp;CALL CPCICA&nbsp;(ZDAT, RWRK, IWRK, ICRA, ICA1, ICAM, ICAN,&nbsp; 
  + XCPF, YCPF, XCQF, YCQF)
 <h2>C-Binding Synopsis</h2>#include &lt;ncarg/ncargC.h&gt; 
 

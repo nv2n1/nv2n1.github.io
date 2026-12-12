@@ -4,6 +4,7 @@ name: "pci_enable_sriov"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_enable_sriov/"
+description: "pci_enable_sriov - enable the SR-IOV capability"
 ---
 
 pci_enable_sriov - enable the SR-IOV capability
@@ -15,7 +16,7 @@ pci_enable_sriov - enable the SR-IOV capability
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>the PCI device</dd></dl>
+<dl><dd>the PCI device</dd></dl>
  
 
  <i>nr_virtfn</i>

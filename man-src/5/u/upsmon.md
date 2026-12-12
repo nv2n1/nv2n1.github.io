@@ -36,18 +36,18 @@ description: "upsmon.conf – Configuration for Network UPS Tools upsmon"
 <dd>Each UPS that you need to be monitor should have a MONITOR line. Not all of these need supply power to the system that is running upsmon. You may monitor other systems if you want to be able to send notifications about status changes on them. </dd>
 <p> You must have at least one MONITOR directive in this file. </p>
 <p> <i>system</i> is a UPS identifier. It is in this form: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;upsname&gt;[@&lt;hostname&gt;[:&lt;port&gt;]]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;upsname&gt;[@&lt;hostname&gt;[:&lt;port&gt;]]</p>
 <p> The default hostname is &quot;localhost&quot;. Some examples: </p>
-<p>&nbsp;<wbr>&#8211;&nbsp;<wbr>&quot;su700 [at] mybox&quot;&nbsp;<wbr>means a UPS called&nbsp;<wbr>&quot;su700&quot;&nbsp;<wbr>on a system called&nbsp;<wbr>&quot;mybox&quot;. This is the normal form. </p>
-<p>&nbsp;<wbr>&#8211;&nbsp;<wbr>&quot;fenton [at] bigbox:5678&quot;&nbsp;<wbr>is a UPS called&nbsp;<wbr>&quot;fenton&quot;&nbsp;<wbr>on a system called &quot;bigbox&quot; which runs <code><a href="/docs/linux/man/8-upsd/">upsd</a></code>(8) on port &quot;5678&quot;. </p>
+<p>&nbsp;&#8211;&nbsp;&quot;su700 [at] mybox&quot;&nbsp;means a UPS called&nbsp;&quot;su700&quot;&nbsp;on a system called&nbsp;&quot;mybox&quot;. This is the normal form. </p>
+<p>&nbsp;&#8211;&nbsp;&quot;fenton [at] bigbox:5678&quot;&nbsp;is a UPS called&nbsp;&quot;fenton&quot;&nbsp;on a system called &quot;bigbox&quot; which runs <code><a href="/docs/linux/man/8-upsd/">upsd</a></code>(8) on port &quot;5678&quot;. </p>
 <p> <i>powervalue</i> is an integer representing the number of power supplies that the UPS feeds on this system. Most normal computers have one power supply, and the UPS feeds it, so this value will be 1. You need a very large or special system to have anything higher here. </p>
 <p> You can set the <i>powervalue</i> to 0 if you want to monitor a UPS that doesn&#8217;t actually supply power to this system. This is useful when you want to have upsmon do notifications about status changes on a UPS without shutting down when it goes critical. </p>
 <p> The <i>username</i> and <i>password</i> on this line must match an entry in that system&#8217;s <code><a href="/docs/linux/man/5-upsd-users/">upsd.users</a></code>(5). If your username is &quot;monmaster&quot; and your password is &quot;blah&quot;, the MONITOR line might look like this: </p>
 <p> MONITOR myups [at] bigserver 1 monmaster blah master </p>
 <p> Meanwhile, the upsd.users on &#8216;bigserver&#8217; would look like this: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[monmaster]</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>password = blah</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>upsmon master (or slave)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[monmaster]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>password = blah</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>upsmon master (or slave)</p>
 <p> The <i>type</i> refers to the relationship with <code><a href="/docs/linux/man/8-upsd/">upsd</a></code>(8). It can be either &quot;master&quot; or &quot;slave&quot;. See <code><a href="/docs/linux/man/8-upsmon/">upsmon</a></code>(8) for more information on the meaning of these modes. The mode you pick here also goes in the upsd.users file, as seen in the example above. </p>
 <dt>NOCOMMWARNTIME <i>seconds</i></dt>
 <dd>upsmon will trigger a NOTIFY_NOCOMM after this many seconds if it can&#8217;t reach any of the UPS entries in this configuration file. It keeps warning you until the situation is fixed. By default this is 300 seconds. </dd>
@@ -58,35 +58,35 @@ description: "upsmon.conf – Configuration for Network UPS Tools upsmon"
 <p> Note that this is only called for NOTIFY events that have EXEC set with NOTIFYFLAG. See NOTIFYFLAG below for more details. </p>
 <p> Making this some sort of shell script might not be a bad idea. For more information and ideas, see pager.txt in the docs directory. </p>
 <p> Remember, this also needs to be one element in the configuration file, so if your command has spaces, then wrap it in quotes. </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>NOTIFYCMD &quot;/path/to/script &#8211;foo &#8211;bar&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>NOTIFYCMD &quot;/path/to/script &#8211;foo &#8211;bar&quot;</p>
 <p> This script is run in the background &#8211; that is, upsmon forks before it calls out to start it. This means that your NOTIFYCMD may have multiple instances running simultaneously if a lot of stuff happens all at once. Keep this in mind when designing complicated notifiers. </p>
 <dt>NOTIFYMSG <i>type</i> <i>message</i></dt>
 <dd>upsmon comes with a set of stock messages for various events. You can change them if you like. </dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>NOTIFYMSG ONLINE &quot;UPS %s is getting line power&quot;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>NOTIFYMSG ONBATT &quot;Someone pulled the plug on %s&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>NOTIFYMSG ONLINE &quot;UPS %s is getting line power&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>NOTIFYMSG ONBATT &quot;Someone pulled the plug on %s&quot;</p>
 <p> Note that %s is replaced with the identifier of the UPS in question. </p>
 <p> Possible values for <i>type</i>: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ONLINE &#8211; UPS is back online</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ONBATT &#8211; UPS is on battery</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>LOWBATT &#8211; UPS is on battery and has a low battery (is critical)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>FSD &#8211; UPS is being shutdown by the master (FSD = &quot;Forced Shutdown&quot;)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>COMMOK &#8211; Communications established with the UPS</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>COMMBAD &#8211; Communications lost to the UPS</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>SHUTDOWN &#8211; The system is being shutdown</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>REPLBATT &#8211; The UPS battery is bad and needs to be replaced</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>NOCOMM &#8211; A UPS is unavailable (can&#8217;t be contacted for monitoring) </p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ONLINE &#8211; UPS is back online</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ONBATT &#8211; UPS is on battery</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>LOWBATT &#8211; UPS is on battery and has a low battery (is critical)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>FSD &#8211; UPS is being shutdown by the master (FSD = &quot;Forced Shutdown&quot;)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>COMMOK &#8211; Communications established with the UPS</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>COMMBAD &#8211; Communications lost to the UPS</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SHUTDOWN &#8211; The system is being shutdown</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>REPLBATT &#8211; The UPS battery is bad and needs to be replaced</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>NOCOMM &#8211; A UPS is unavailable (can&#8217;t be contacted for monitoring) </p>
 <p> The message must be one element in the configuration file, so if it contains spaces, you must wrap it in quotes. </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>NOTIFYMSG NOCOMM &quot;Someone stole UPS %s&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>NOTIFYMSG NOCOMM &quot;Someone stole UPS %s&quot;</p>
 <dt>NOTIFYFLAG <i>type</i> <i>flag</i>[+<i>flag</i>][+<i>flag</i>]&#8230;</dt>
 <dd>By default, upsmon sends walls global messages to all logged in users) via /bin/wall and writes to the syslog when things happen. You can change this. </dd>
 <p> Examples: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>NOTIFYFLAG ONLINE SYSLOG</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>NOTIFYFLAG ONBATT SYSLOG+WALL+EXEC</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>NOTIFYFLAG ONLINE SYSLOG</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>NOTIFYFLAG ONBATT SYSLOG+WALL+EXEC</p>
 <p> Possible values for the flags: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>SYSLOG &#8211; Write the message to the syslog</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>WALL &#8211; Write the message to all users with /bin/wall</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>EXEC &#8211; Execute NOTIFYCMD (see above) with the message</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>IGNORE &#8211; Don&#8217;t do anything</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SYSLOG &#8211; Write the message to the syslog</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>WALL &#8211; Write the message to all users with /bin/wall</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>EXEC &#8211; Execute NOTIFYCMD (see above) with the message</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>IGNORE &#8211; Don&#8217;t do anything</p>
 <p> If you use IGNORE, don&#8217;t use any other flags on the same line. </p>
 <dt>POLLFREQ <i>seconds</i></dt>
 <dd>Normally upsmon polls the <code><a href="/docs/linux/man/8-upsd/">upsd</a></code>(8) server every 5 seconds. If this is flooding your network with activity, you can make it higher. You can also make it lower to get faster updates in some cases. </dd>
@@ -113,7 +113,7 @@ description: "upsmon.conf – Configuration for Network UPS Tools upsmon"
 <dd>upsmon runs this command when the system needs to be brought down. If it is a slave, it will do that immediately whenever the current overall power value drops below the MINSUPPLIES value above. </dd>
 <p> When upsmon is a master, it will allow any slaves to log out before starting the local shutdown procedure. </p>
 <p> Note that the command needs to be one element in the config file. If your shutdown command includes spaces, then put it in quotes to keep it together, i.e.: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>SHUTDOWNCMD &quot;/sbin/shutdown -h +0&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SHUTDOWNCMD &quot;/sbin/shutdown -h +0&quot;</p>
 </dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-upsmon/">upsmon</a></code>(8), <code><a href="/docs/linux/man/8-upsd/">upsd</a></code>(8), <code><a href="/docs/linux/man/8-nutupsdrv/">nutupsdrv</a></code>(8).</p>

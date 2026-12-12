@@ -10,7 +10,7 @@ description: "gnome-session – Start the GNOME desktop environment"
 
 <p> gnome-session &#8211; Start the GNOME desktop environment </p>
 <h2>SYNOPSIS</h2>
-<p> <code>gnome-session [-a|&#8211;autostart=DIR] [&#8211;session=SESSION] [&#8211;failsafe|-f] [&#8211;debug] [&#8211;whale]</code></p>
+<p> <code>gnome-session [-a|--autostart=DIR] [--session=SESSION] [--failsafe|-f] [--debug] [--whale]</code></p>
 <h2>DESCRIPTION</h2>
 <p> The <i>gnome-session</i> program starts up the GNOME desktop environment. This command is typically executed by your login manager (either gdm, xdm, or from your X startup scripts). It will load either your saved session, or it will provide a default session for the user as defined by the system administrator (or the default GNOME installation on your system). Note that <i>gnome-session</i> is a wrapper script for <i>gnome-session-binary</i>. </p>
 <p> The default session is defined in <code>gnome.session</code>, a .desktop-like file that is looked for in <code>$XDG_CONFIG_HOME/gnome-session/sessions</code>, <code>$XDG_CONFIG_DIRS/gnome-session/sessions</code> and <code>$XDG_DATA_DIRS/gnome-session/sessions</code>. </p>
@@ -71,30 +71,24 @@ gnome - settings - daemon;
 <p> <i>gnome-session</i> sets several environment variables for the use of its child processes: </p>
 <p> <code>SESSION_MANAGER</code></p>
 <dl>
-<dt>
-</dt><dd> This variable is used by session-manager aware clients to contact gnome-session.</dd></dl>
+<dd> This variable is used by session-manager aware clients to contact gnome-session.</dd></dl>
 <p> <code>DISPLAY</code></p>
 <dl>
-<dt>
-</dt><dd> This variable is set to the X display being used by <i>gnome-session</i>. Note that if the <i>&#8211;display</i> option is used this might be different from the setting of the environment variable when gnome-session is invoked.</dd></dl>
+<dd> This variable is set to the X display being used by <i>gnome-session</i>. Note that if the <i>&#8211;display</i> option is used this might be different from the setting of the environment variable when gnome-session is invoked.</dd></dl>
 <p> Behavior of <i>gnome-session</i> ifself can be modified via the following environment variable: </p>
 <p> <code>GNOME_SESSION_AUTOSTART_DIR</code></p>
 <dl>
-<dt>
-</dt><dd> This variable specifies a list of directories to the searched for autostart files. This variable overrides all directories specified via the <i>&#8211;autostart</i> option, as well as all default autostart directories.</dd></dl>
+<dd> This variable specifies a list of directories to the searched for autostart files. This variable overrides all directories specified via the <i>&#8211;autostart</i> option, as well as all default autostart directories.</dd></dl>
 <h2>FILES</h2>
 <p> <code>$XDG_CONFIG_HOME/autostart</code> <code>$XDG_CONFIG_DIRS/autostart</code> <code>/usr/share/gnome/autostart</code></p>
 <dl>
-<dt>
-</dt><dd> Applications defined via .desktop files in those directories will be started on login. <i><a href="/docs/linux/man/1-gnome-session-properties/">gnome-session-properties</a>(1)</i> can be used to easily configure them.</dd></dl>
+<dd> Applications defined via .desktop files in those directories will be started on login. <i><a href="/docs/linux/man/1-gnome-session-properties/">gnome-session-properties</a>(1)</i> can be used to easily configure them.</dd></dl>
 <p> <code>$XDG_CONFIG_HOME/gnome-session/sessions</code> <code>$XDG_CONFIG_DIRS/gnome-session/sessions</code> <code>$XDG_DATA_DIRS/gnome-session/sessions</code></p>
 <dl>
-<dt>
-</dt><dd> These directories contain the <code>.session</code> files that can be used with the <i>&#8211;session</i> option.</dd></dl>
+<dd> These directories contain the <code>.session</code> files that can be used with the <i>&#8211;session</i> option.</dd></dl>
 <p> <code>$XDG_CONFIG_HOME/gnome-session/saved-session</code></p>
 <dl>
-<dt>
-</dt><dd> This directory contains the list of applications of the saved session.</dd></dl>
+<dd> This directory contains the list of applications of the saved session.</dd></dl>
 <h2>BUGS</h2>
 <p> If you find bugs in the <i>gnome-session</i> program, please report these on <a rel="nofollow" href="https://gitlab.gnome.org/GNOME/gnome-session/issues.">https://gitlab.gnome.org/GNOME/gnome-session/issues.</a></p>
 <h2>SEE ALSO</h2>

@@ -11,12 +11,12 @@ description: "synce-registry – read or modify the registry on a PDA"
 <p> synce-registry &#8211; read or modify the registry on a PDA </p>
 <h2>SYNOPSIS</h2>
 <p> <code>synce-registry</code> [-d <i>LEVEL</i>] [-p <i>DEVNAME</i>] [-h]<br/>
-[-r]&nbsp;<wbr><i>PARENTKEY</i>&nbsp;<wbr><i>KEY</i>&nbsp;<wbr><i>VALUE</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>-w&nbsp;<wbr>[-t TYPE]&nbsp;<wbr><i>PARENTKEY</i>&nbsp;<wbr><i>KEY</i>&nbsp;<wbr><i>VALUE</i>&nbsp;<wbr><i>NEWVALUE</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>-l&nbsp;<wbr><i>PARENTKEY</i>&nbsp;<wbr><i>KEY</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>-n&nbsp;<wbr><i>PARENTKEY</i>&nbsp;<wbr><i>NEWKEY</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>-x&nbsp;<wbr><i>PARENTKEY</i>&nbsp;<wbr><i>KEY</i>&nbsp;<wbr><i>VALUE</i>&nbsp;<wbr>(<code>not supported</code>)<br/>
-&nbsp;<wbr>&nbsp;<wbr>-X&nbsp;<wbr><i>PARENTKEY</i>&nbsp;<wbr><i>KEY</i>&nbsp;<wbr>(<code>not supported</code>) </p>
+[-r]&nbsp;<i>PARENTKEY</i>&nbsp;<i>KEY</i>&nbsp;<i>VALUE</i><br/>
+&nbsp;&nbsp;-w&nbsp;[-t TYPE]&nbsp;<i>PARENTKEY</i>&nbsp;<i>KEY</i>&nbsp;<i>VALUE</i>&nbsp;<i>NEWVALUE</i><br/>
+&nbsp;&nbsp;-l&nbsp;<i>PARENTKEY</i>&nbsp;<i>KEY</i><br/>
+&nbsp;&nbsp;-n&nbsp;<i>PARENTKEY</i>&nbsp;<i>NEWKEY</i><br/>
+&nbsp;&nbsp;-x&nbsp;<i>PARENTKEY</i>&nbsp;<i>KEY</i>&nbsp;<i>VALUE</i>&nbsp;(<code>not supported</code>)<br/>
+&nbsp;&nbsp;-X&nbsp;<i>PARENTKEY</i>&nbsp;<i>KEY</i>&nbsp;(<code>not supported</code>) </p>
 <h2>DESCRIPTION</h2>
 <p> <code>synce-registry</code> manipulates the registry on a device connected through SynCE. It can read and write values, add new keys and values, and list the values of a key. </p>
 <p> Forward slashes (&#8216;/&#8217;) in key names specified on the command line are converted to backward slashes (&#8216;\&#8217;). </p>
@@ -25,14 +25,10 @@ description: "synce-registry – read or modify the registry on a PDA"
 <dl>
 <dt>-d <i>LEVEL</i></dt>
 <dd> Set debug log level:</dd>
-<dt>
-</dt><dd> 0 &#8211; No logging (default)</dd>
-<dt>
-</dt><dd> 1 &#8211; Errors only</dd>
-<dt>
-</dt><dd> 2 &#8211; Errors and warnings</dd>
-<dt>
-</dt><dd> 3 &#8211; Everything </dd>
+<dd> 0 &#8211; No logging (default)</dd>
+<dd> 1 &#8211; Errors only</dd>
+<dd> 2 &#8211; Errors and warnings</dd>
+<dd> 3 &#8211; Everything </dd>
 <dt>-p <i>DEVNAME</i></dt>
 <dd> Use the device with the given name, instead of the default. </dd>
 <dt>-h</dt>
@@ -43,18 +39,12 @@ description: "synce-registry – read or modify the registry on a PDA"
 </dd><dt>-w [-t TYPE] <i>PARENTKEY</i> <i>KEY</i> <i>VALUE</i> <i>NEWVALUE</i></dt>
 <dd>
 <p> Write a value. If <i>TYPE</i> is supplied, that type of value will be written; otherwise a string. The following options are valid for <i>TYPE</i>: </p>
-</dd><dt>
-</dt><dd> <i>sz</i> &#8211; String</dd>
-<dt>
-</dt><dd> <i>dword</i> &#8211; Double-word (4 bytes)</dd>
-<dt>
-</dt><dd> <i>dword_bige</i> &#8211; Double word (4 bytes), big-endian</dd>
-<dt>
-</dt><dd> <i>expand_sz</i> &#8211; String with path expansion</dd>
-<dt>
-</dt><dd> <i>multi_sz</i> &#8211; Multiple strings (<code>not supported</code>)</dd>
-<dt>
-</dt><dd> <i>binary</i> &#8211; Binary data (<code>not supported</code>) </dd>
+</dd><dd> <i>sz</i> &#8211; String</dd>
+<dd> <i>dword</i> &#8211; Double-word (4 bytes)</dd>
+<dd> <i>dword_bige</i> &#8211; Double word (4 bytes), big-endian</dd>
+<dd> <i>expand_sz</i> &#8211; String with path expansion</dd>
+<dd> <i>multi_sz</i> &#8211; Multiple strings (<code>not supported</code>)</dd>
+<dd> <i>binary</i> &#8211; Binary data (<code>not supported</code>) </dd>
 <dt>-l <i>PARENTKEY</i> <i>KEY</i></dt>
 <dd> List the names of values and subkeys in the given <i>KEY</i>. </dd>
 <dt>-n <i>PARENTKEY</i> <i>KEY</i></dt>

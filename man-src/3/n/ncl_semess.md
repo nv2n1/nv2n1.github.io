@@ -4,6 +4,7 @@ name: "ncl_semess"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_semess/"
+description: "SEMESS - Called by a user to get a specified portion of the current error message."
 ---
 
 SEMESS - Called by a user to get a specified portion of the current error message.

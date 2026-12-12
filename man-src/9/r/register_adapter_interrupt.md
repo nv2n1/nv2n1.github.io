@@ -13,8 +13,7 @@ description: "register_adapter_interrupt – register adapter interrupt handler"
 <h2>Arguments</h2>
 <p><i>airq</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to adapter interrupt descriptor</dd></dl>
+<dd>pointer to adapter interrupt descriptor</dd></dl>
 <h2>Description</h2>
 <p>Returns 0 on success, or -EINVAL.</p>
 <h2>Author</h2>

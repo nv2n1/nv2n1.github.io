@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-gpac/"
 description: "GPAC – MPEG-4 Systems Framework and Software Development Kit"
 ---
 
-<p> GPAC<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&#8211; MPEG-4 Systems Framework and Software Development Kit</p>
+<p> GPAC<tt>&nbsp;&nbsp;&nbsp;</tt>&#8211; MPEG-4 Systems Framework and Software Development Kit</p>
 <h2>DESCRIPTION</h2>
 <p> GPAC stands (does it ?) for GPAC Project on Advanced Content. It is an implementation of the MPEG-4 Systems standard written in ANSI C. GPAC provides tools for media playback, vector graphics and 3D rendering, MPEG-4 authoring and distribution. This man page is about configuration of the GPAC framework version 0.5.0.</p>
 <h2>INTRODUCTION</h2>
@@ -165,7 +165,7 @@ description: "GPAC – MPEG-4 Systems Framework and Software Development Kit"
 <h2>SECTION Video</h2>
 <p> The &quot;Video&quot; section holds all configuration options for the video renderer and hardware. The following options are defined:</p>
 <dl>
-<dt><code>DisableYUV (value: yes, no) &#8211; used by 2D renderer only</code></dt>
+<dt><code>DisableYUV (value: yes, no) -- used by 2D renderer only</code></dt>
 <dd> disables YUV hardware support (YUV hardware support may not be available for the current plugin).</dd>
 <dt><code>SwitchResolution (value: yes, no)</code></dt>
 <dd> if enabled, selects smallest video resolution larger than scene size, otherwise use current video resolution.</dd>
@@ -252,7 +252,7 @@ description: "GPAC – MPEG-4 Systems Framework and Software Development Kit"
 <h2>SECTION SAXLoader</h2>
 <p> The &quot;SAXLoader&quot; section holds all configuration options for XML SAX parsing of SVG, XMT and X3D files.</p>
 <dl>
-<dt></dt></dl>
+</dl>
 <h2>Progressive (value: string)</h2>
 <dd> specifies XML parsing mode used by the loader. Supported modes are:<br/>
  yes: SAX parsing is used with progressive loading of the document.<br/>
@@ -264,7 +264,7 @@ description: "GPAC – MPEG-4 Systems Framework and Software Development Kit"
 <h2>SECTION XviD</h2>
 <p> The &quot;XviD&quot; section holds all configuration options for the XviD codec.</p>
 <dl>
-<dt></dt></dl>
+</dl>
 <h2>PostProc (value: string)</h2>
 <dd> specifies filters to apply when decoding video. The string is a list of filters separated with a space character. Filters supported are:<br/>
  FilmEffect: xvid 1.0.0 filmEffect.<br/>
@@ -276,19 +276,19 @@ description: "GPAC – MPEG-4 Systems Framework and Software Development Kit"
 <h2>Section FFMPEG</h2>
 <p> The &quot;FFMPEG&quot; section holds all configuration options for the FFMPEG demuxer and codec.</p>
 <dl>
-<dt></dt></dl>
+</dl>
 <h2>DataBufferMS (value: unsigned int)</h2>
 <dd> specifies the amount of video/audio data (in milliseconds) to be bufferer before starting decoding. For developpers only.</dd>
 <h2>Section ISOReader</h2>
 <p> The &quot;ISOReader&quot; section holds all configuration options for the ISO Media file demuxer.</p>
 <dl>
-<dt></dt></dl>
+</dl>
 <h2>IgnoreMPEG-4ForBrands (value: Full 4CC or 4CC pattern (abc* ab*))</h2>
 <dd> ignores all MPEG-4 systems tracks and IOD for files showing the listed brands in their compatible brand list.</dd>
 <h2>CREATING THE CONFIGURATION FILE</h2>
 <dl>
 <dt>If not found, a default configuration file is created when launching MP4Client or Osmo4. In this process the font directory and the cache directory must be entered at prompt. The file is located in the user home directory and called &quot;.gpacrc&quot;</dt>
-<dd></dd></dl>
+</dl>
 <h2>FILES</h2>
 <p> <code>GPAC Configuration File:</code> ~/.gpacrc</p>
 <h2>AUTHORS</h2>

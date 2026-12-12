@@ -4,6 +4,7 @@ name: "snd_pcm_chmap_substream"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_chmap_substream/"
+description: "snd_pcm_chmap_substream - get the PCM substream assigned to the given chmap info"
 ---
 
 snd_pcm_chmap_substream - get the PCM substream assigned to the given chmap info
@@ -15,7 +16,7 @@ snd_pcm_chmap_substream - get the PCM substream assigned to the given chmap info
 <h2>Arguments</h2>
 
 <i>info</i>
-<dl><dd></dd><dd>chmap information</dd></dl>
+<dl><dd>chmap information</dd></dl>
  
 
  <i>idx</i>

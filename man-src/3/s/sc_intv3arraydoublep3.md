@@ -4,6 +4,7 @@ name: "sc_intv3arraydoublep3"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_intv3arraydoublep3/"
+description: "sc::IntV3Arraydoublep3 -"
 ---
 
 sc::IntV3Arraydoublep3 -

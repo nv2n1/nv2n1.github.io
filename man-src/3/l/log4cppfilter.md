@@ -45,11 +45,9 @@ description: "log4cpp::Filter –"
 <p><code>Enumerator</code></p>
 <dl COMPACT>
 <dt><i>DENY </i></dt>
-<dd>
-</dd><dt><i>NEUTRAL </i></dt>
-<dd>
-</dd><dt><i>ACCEPT </i></dt>
-<dd></dd></dl>
+<dt><i>NEUTRAL </i></dt>
+<dt><i>ACCEPT </i></dt>
+</dl>
 <h2>Constructor &amp; Destructor Documentation</h2>
 <h3>log4cpp::Filter::Filter ()</h3>
 <p>Default Constructor for <code>Filter</code>.</p>

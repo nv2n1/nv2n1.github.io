@@ -102,41 +102,30 @@ Error codes.
 <p><code>Enumerator</code></p>
 <dl>
 <dt><i>RECURSE_CHAIN </i></dt>
-<dd>
-</dd><dt><i>RECURSE_NONE </i></dt>
-<dd>
-</dd><dt><i>RECURSE_DEEP </i></dt>
-<dd></dd></dl>
+<dt><i>RECURSE_NONE </i></dt>
+<dt><i>RECURSE_DEEP </i></dt>
+</dl>
 <p> Definition at line 143 of file voms_api.h.</p>
 <h3>enum <code>verify_type</code></h3>
 <p><code>Enumerator</code></p>
 <dl>
 <dt><i>VERIFY_FULL </i></dt>
-<dd>
-</dd><dt><i>VERIFY_NONE </i></dt>
-<dd>
-</dd><dt><i>VERIFY_DATE </i></dt>
-<dd>
-</dd><dt><i>VERIFY_TARGET </i></dt>
-<dd>
-</dd><dt><i>VERIFY_KEY </i></dt>
-<dd>
-</dd><dt><i>VERIFY_SIGN </i></dt>
-<dd>
-</dd><dt><i>VERIFY_ORDER </i></dt>
-<dd>
-</dd><dt><i>VERIFY_ID </i></dt>
-<dd>
-</dd><dt><i>VERIFY_CERTLIST </i></dt>
-<dd></dd></dl>
+<dt><i>VERIFY_NONE </i></dt>
+<dt><i>VERIFY_DATE </i></dt>
+<dt><i>VERIFY_TARGET </i></dt>
+<dt><i>VERIFY_KEY </i></dt>
+<dt><i>VERIFY_SIGN </i></dt>
+<dt><i>VERIFY_ORDER </i></dt>
+<dt><i>VERIFY_ID </i></dt>
+<dt><i>VERIFY_CERTLIST </i></dt>
+</dl>
 <p> Definition at line 149 of file voms_api.h.</p>
 <h3>enum <code>verror_type</code></h3>
 <p>Error codes. </p>
 <p> <code>Enumerator</code></p>
 <dl>
 <dt><i>VERR_NONE </i></dt>
-<dd>
-</dd><dt><i>VERR_NOSOCKET </i></dt>
+<dt><i>VERR_NOSOCKET </i></dt>
 <dd>Socket problem</dd>
 <dt><i>VERR_NOIDENT </i></dt>
 <dd>Cannot identify itself (certificate problem)</dd>

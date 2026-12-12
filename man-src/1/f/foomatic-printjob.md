@@ -12,7 +12,7 @@ description: "foomatic-printjob – manage printer jobs in a spooler-independent
 <h2>SYNOPSIS</h2>
 <p> <code>foomatic-printjob [ -s spooler ] [ -P queuename ] </code> <code>[ -o option1=value1 -o option2 &#8230; ] [ -i ] </code> <code>[ file1 file2 &#8230; ]</code> </p>
 <p> <code>foomatic-printjob -Q [ -s spooler ] [ -P queuename ] [ -i ] [ -a ]</code> <code>[ user1 user2 &#8230; ]</code> </p>
-<p> <code>foomatic-printjob -R [ -s spooler ] [ -P queuename ] [ -i ] </code> <code>[ &#8211; | jobid1 jobid2 &#8230; ]</code> </p>
+<p> <code>foomatic-printjob -R [ -s spooler ] [ -P queuename ] [ -i ] </code> <code>[ -- | jobid1 jobid2 &#8230; ]</code> </p>
 <p> <code>foomatic-printjob -C [ -s spooler ] [ -i ] command [ arguments ]</code> </p>
 <p> <code>foomatic-printjob -S [ -s spooler ] [ -i ]</code> </p>
 <p> <code>foomatic-printjob -h [ -s spooler ] [ -P queuename ] [ -i ]</code> </p>
@@ -30,15 +30,15 @@ description: "foomatic-printjob – manage printer jobs in a spooler-independent
 <dd> Set the switch option </dd>
 <dt><code>-#</code><i>n</i></dt>
 <dd> Print n copies </dd>
-<dt><code>file1&nbsp;<wbr>&nbsp;<wbr>file2&nbsp;<wbr>&nbsp;<wbr>&#8230;</code></dt>
+<dt><code>file1&nbsp;&nbsp;file2&nbsp;&nbsp;&#8230;</code></dt>
 <dd> Files to be printed, when no file is given, standard input will be printed </dd>
 <dt><code>-Q</code></dt>
 <dd> Query the jobs in a queue. If a list of users is specified, only those users&#8217; jobs will be queried. </dd>
 <dt><code>-Q -a</code></dt>
 <dd> Query the jobs in all queues. If a list of users is specified, only those users&#8217; jobs will be queried. </dd>
-<dt><code>-R&nbsp;<wbr>[&nbsp;<wbr>&#8211; | jobid1 jobid2 &#8230;&nbsp;<wbr>]</code></dt>
+<dt><code>-R&nbsp;[&nbsp;-- | jobid1 jobid2 &#8230;&nbsp;]</code></dt>
 <dd> Remove a job from a queue. Using <i>&#8211;</i> will remove all jobs. </dd>
-<dt><code>-C command&nbsp;<wbr>[&nbsp;<wbr>arguments&nbsp;<wbr>]</code></dt>
+<dt><code>-C command&nbsp;[&nbsp;arguments&nbsp;]</code></dt>
 <dd> Execute control commands for queue/job manipulation. The commands are the ones of the BSD &quot;lpc&quot; utility. Use the control command &quot;help&quot; to get a list of supported commands. Note: the amount of commands varies with the spooler, but the same commands given under different spoolers do the same thing. </dd>
 <dt><code>-i</code></dt>
 <dd> Interactive mode: You will be asked if foomatic-printjob is in doubt about something. Otherwise foomatic-printjob uses auto-detection or quits with an error. </dd>

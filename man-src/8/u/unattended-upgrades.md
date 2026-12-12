@@ -16,19 +16,19 @@ description: "unattended-upgrade – automatic installation of security (and oth
 <h2>Options</h2>
 <p>unattended-upgrade accepts the following options:</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>help output</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd>extra debug output into /var/log/unattended-upgrades/unattended-upgrades.log</dd>
-<dt><code>&#8211;apt-debug</code></dt>
+<dt><code>--apt-debug</code></dt>
 <dd>detailed APT/LibAPT output for debugging</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>show verbose output</dd>
-<dt><code>&#8211;dry-run</code></dt>
+<dt><code>--dry-run</code></dt>
 <dd>Just simulate installing updates, do not actually do it</dd>
-<dt><code>&#8211;minimal-upgrade-steps</code></dt>
+<dt><code>--minimal-upgrade-steps</code></dt>
 <dd>perform upgrade in minimal steps (cancel with SIGINT). This is the default now.</dd>
-<dt><code>&#8211;no-minimal-upgrade-steps</code></dt>
+<dt><code>--no-minimal-upgrade-steps</code></dt>
 <dd>do not perform upgrade in minimal steps </dd>
 </dl>
 <h2>Configuration</h2>

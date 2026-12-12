@@ -25,22 +25,19 @@ long double dreml(long double x, long double y);
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>remainder</code>():</p>
 <dl>
-<dt>
-</dt><dd> _ISOC99_SOURCE || _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;_XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Since glibc 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</dd></dl>
+<dd> _ISOC99_SOURCE || _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;_XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Since glibc 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</dd></dl>
 <p> <code>remainderf</code>(), <code>remainderl</code>():</p>
 <dl>
-<dt>
-</dt><dd> _ISOC99_SOURCE || _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Since glibc 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</dd></dl>
+<dd> _ISOC99_SOURCE || _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Since glibc 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</dd></dl>
 <p> <code>drem</code>(), <code>dremf</code>(), <code>dreml</code>():</p>
 <dl>
-<dt>
-</dt><dd> /* Since glibc 2.19: */ _DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</dd></dl>
+<dd> /* Since glibc 2.19: */ _DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> These functions compute the remainder of dividing <i>x</i> by <i>y</i>. The return value is <i>x</i>&#8211;<i>n</i>*<i>y</i>, where <i>n</i> is the value <i>x&nbsp;/&nbsp;y</i>, rounded to the nearest integer. If the absolute value of <i>x</i>&#8211;<i>n</i>*<i>y</i> is 0.5, <i>n</i> is chosen to be even. </p>
 <p> These functions are unaffected by the current rounding mode (see <code><a href="/docs/linux/man/3-fenv/">fenv</a></code>(3)). </p>
@@ -56,8 +53,7 @@ long double dreml(long double x, long double y);
 <dl>
 <dt>Domain error: <i>x</i> is an infinity and <i>y</i> is not a NaN</dt>
 <dd> <i>errno</i> is set to <code>EDOM</code> (but see BUGS). An invalid floating-point exception (<code>FE_INVALID</code>) is raised.</dd>
-<dt>
-</dt><dd> These functions do not set <i>errno</i> for this case.</dd>
+<dd> These functions do not set <i>errno</i> for this case.</dd>
 <dt>Domain error: <i>y</i> is zero<i>errno</i></dt>
 <dd> is set to <code>EDOM</code>. An invalid floating-point exception (<code>FE_INVALID</code>) is raised.</dd></dl>
 <h2>ATTRIBUTES</h2>
@@ -83,7 +79,7 @@ long double dreml(long double x, long double y);
 <p> The function <code>drem</code>() is from 4.3BSD. The <i>float</i> and <i>long double</i> variants <code>dremf</code>() and <code>dreml</code>() exist on some systems, such as Tru64 and glibc2. Avoid the use of these functions in favor of <code>remainder</code>() etc.</p>
 <h2>BUGS</h2>
 <p> Before glibc 2.15, the call </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;remainder(nan(&quot;&quot;), 0); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;remainder(nan(&quot;&quot;), 0); </p>
 <p> returned a NaN, as expected, but wrongly caused a domain error. Since glibc 2.15, a silent NaN (i.e., no domain error) is returned. </p>
 <p> Before glibc 2.15, <i>errno</i> was not set to <code>EDOM</code> for the domain error that occurs when <i>x</i> is an infinity and <i>y</i> is not a NaN.</p>
 <h2>EXAMPLES</h2>

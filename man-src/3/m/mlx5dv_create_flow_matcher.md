@@ -5,6 +5,7 @@ name: "mlx5dv_create_flow_matcher"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_create_flow_matcher/"
+description: "mlx5dv_create_flow_matcher - creates a matcher to be used with mlx5dv_create_flow (3)"
 ---
 
 mlx5dv_create_flow_matcher - creates a matcher to be used with 
@@ -14,8 +15,7 @@ mlx5dv_create_flow_matcher - creates a matcher to be used with
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 struct mlx5dv_flow_matcher *
 mlx5dv_create_flow_matcher(struct ibv_context *context,
@@ -37,8 +37,7 @@ mlx5dv_create_flow_matcher(struct ibv_context *context,
 <h3>attr</h3>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 struct mlx5dv_flow_matcher_attr {
     enum ibv_flow_attr_type type;
     uint32_t flags; /* From enum ibv_flow_flags */
@@ -60,8 +59,7 @@ struct mlx5dv_flow_matcher_attr {
 <h3>match_mask</h3>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 struct mlx5dv_flow_match_parameters {
     size_t match_sz;
     uint64_t match_buf[]; /* Device spec format */

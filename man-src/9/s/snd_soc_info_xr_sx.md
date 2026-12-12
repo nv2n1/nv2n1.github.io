@@ -4,6 +4,7 @@ name: "snd_soc_info_xr_sx"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_info_xr_sx/"
+description: "snd_soc_info_xr_sx - signed multi register info callback"
 ---
 
 snd_soc_info_xr_sx - signed multi register info callback
@@ -15,7 +16,7 @@ snd_soc_info_xr_sx - signed multi register info callback
 <h2>Arguments</h2>
 
 <i>kcontrol</i>
-<dl><dd></dd><dd>mreg control</dd></dl>
+<dl><dd>mreg control</dd></dl>
  
 
  <i>uinfo</i>

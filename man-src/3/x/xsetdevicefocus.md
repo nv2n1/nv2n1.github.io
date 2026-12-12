@@ -4,6 +4,7 @@ name: "xsetdevicefocus"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xsetdevicefocus/"
+description: "XSetDeviceFocus, XGetDeviceFocus - control extension input device focus"
 ---
 
 XSetDeviceFocus, XGetDeviceFocus - control extension input device focus 

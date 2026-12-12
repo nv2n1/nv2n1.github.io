@@ -4,6 +4,7 @@ name: "ipc_get_maxid"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ipc_get_maxid/"
+description: "ipc_get_maxid - get the last assigned id"
 ---
 
 ipc_get_maxid - get the last assigned id
@@ -15,7 +16,7 @@ ipc_get_maxid - get the last assigned id
 <h2>Arguments</h2>
 
 <i>ids</i>
-<dl><dd></dd><dd>ipc identifier set</dd></dl>
+<dl><dd>ipc identifier set</dd></dl>
 
 <h2>Description</h2>
 

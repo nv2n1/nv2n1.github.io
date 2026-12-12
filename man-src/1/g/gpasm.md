@@ -24,27 +24,27 @@ description: "gpasm – GNU PIC assembler"
 <dd> Output a relocatable object (new COFF format).</dd>
 <dt><code>-C</code>, &#8211;old-coff</dt>
 <dd> Output a relocatable object (old COFF format).</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Output debug messages.</dd>
 <dt><code>-D SYM=VAL,</code> &#8211;define SYM=VAL</dt>
 <dd> Define SYM with value VAL. This is equivalent to placing &quot;#define SYM VAL&quot; in the source.</dd>
 <dt><code>-e [ON|OFF],</code> &#8211;expand [ON|OFF]</dt>
 <dd> Macro expansion in the listing file is controlled using the EXPAND and NOEXPAND directives. This option can force either directive to be ignored. When &quot;ON&quot; is selected the macros are always expanded regardless of the presence of NOEXPAND. Likewise, &quot;OFF&quot; will force macros not to be expanded.</dd>
-<dt><code>-g</code>, <code>&#8211;debug-info</code></dt>
+<dt><code>-g</code>, <code>--debug-info</code></dt>
 <dd> Use debug directives for COFF.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show the usage message and exit.</dd>
-<dt><code>-i</code>, <code>&#8211;ignore-case</code></dt>
+<dt><code>-i</code>, <code>--ignore-case</code></dt>
 <dd> All user defined symbols and macros are case sensitive. This option makes them case insensitive.</dd>
 <dt><code>-I DIR,</code> &#8211;include DIR</dt>
 <dd> The top level assembly file is passed to gpasm as an argument. This file can contain INCLUDE directives. These directives open the specified file and then its contents are assembled. GPASM searches for these files in the local directory. If the file is not located, the default header path is checked. Finally, all paths specified using this argument are searched.</dd>
-<dt><code>-l[12[ce]|14[ce]|16[ce]]</code>, <code>&#8211;list-chips[=([12[ce]|14[ce]|16[ce]])]</code></dt>
+<dt><code>-l[12[ce]|14[ce]|16[ce]]</code>, <code>--list-chips[=([12[ce]|14[ce]|16[ce]])]</code></dt>
 <dd> List supported processors based on various aspects.</dd>
 <dt><code>-L</code>, &#8211;force-list</dt>
 <dd> Ignore NOLIST directives. This forces gpasm to print every line assembled in the list file output.</dd>
 <dt><code>-m</code>, &#8211;dump</dt>
 <dd> Upon completion of the final pass of assembly, display the contents of instruction memory.</dd>
-<dt><code>&#8211;mpasm-compatible</code></dt>
+<dt><code>--mpasm-compatible</code></dt>
 <dd> This option sets the MPASM compatibility mode.</dd>
 <dt><code>-M</code>, &#8211;deps</dt>
 <dd> Output a dependency file.</dd>

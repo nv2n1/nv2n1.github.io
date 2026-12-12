@@ -10,14 +10,14 @@ description: "gnome-desktop-item-edit — tool to edit .desktop file"
 
 <p> gnome-desktop-item-edit &#8212; tool to edit .desktop file</p>
 <h2>SYNOPSIS</h2>
-<p> <code>gnome-desktop-item-edit</code> [<code>&#8211;create-new </code>] [<code>&#8211;help </code>]</p>
+<p> <code>gnome-desktop-item-edit</code> [<code>--create-new </code>] [<code>--help </code>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>gnome-desktop-item-edit</code> allows you to edit .desktop file.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;create-new</code></dt>
+<dt><code>--create-new</code></dt>
 <dd> Create new file in the given directory.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/7-gnome-options/">gnome-options</a>(7)</p>

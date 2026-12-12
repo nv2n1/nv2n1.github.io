@@ -15,8 +15,7 @@ description: "axports – AX.25 port configuration file."
 <dd>name callsign speed paclen window description</dd></dl>
 <p> The field descriptions are: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>name</code></dt>
 <dd>is the unique identifier of the port. This is the name given as the port argument of many of the AX.25 support programs.</dd>
 <dt><code>callsign</code></dt>

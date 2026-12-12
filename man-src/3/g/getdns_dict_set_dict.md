@@ -16,32 +16,27 @@ description: "getdns_dict_set, getdns_dict_set_bindata, getdns_dict_set_dict, ge
 <p> getdns_return_t<br/>
  <code>getdns_dict_set_bindata</code> (getdns_dict *this_dict,</p>
 <dl>
-<dt>
-</dt><dd> char *name,<br/>
+<dd> char *name,<br/>
  getdns_bindata *child_bindata)</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_dict_set_dict</code> (getdns_dict *this_dict,</p>
 <dl>
-<dt>
-</dt><dd> char *name,<br/>
+<dd> char *name,<br/>
  getdns_dict *child_dict)</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_dict_set_int</code> (getdns_dict *this_dict,</p>
 <dl>
-<dt>
-</dt><dd> char *name,<br/>
+<dd> char *name,<br/>
  uint32_t child_uint32_t)</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_dict_set_list</code> (getdns_dict *this_dict,</p>
 <dl>
-<dt>
-</dt><dd> char *name,<br/>
+<dd> char *name,<br/>
  getdns_list *child_list)</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> The getdns_dict type is used to manage name/value pairs in which the names are strings and the data types of the values are heterogeneous and include</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  getdns_bindata<br/>
  getdns_dict<br/>
  getdns_list<br/>

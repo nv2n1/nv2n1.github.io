@@ -4,6 +4,7 @@ name: "stdstrncmp"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstrncmp/"
+description: "std::strncmp - std::strncmp"
 ---
 
 std::strncmp - std::strncmp
@@ -56,18 +57,18 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;First 13 chars of [Hello, world!] follow [Hello, everybody!] 
-&nbsp;<wbr>&nbsp;First 13 chars of [Hello, everybody!] precede [Hello, world!] 
-&nbsp;<wbr>&nbsp;First 7 chars of [Hello, everybody!] equal [Hello, world!] 
-&nbsp;<wbr>&nbsp;First 5 chars of [body!] equal [body!]
+&nbsp;&nbsp;First 13 chars of [Hello, world!] follow [Hello, everybody!] 
+&nbsp;&nbsp;First 13 chars of [Hello, everybody!] precede [Hello, world!] 
+&nbsp;&nbsp;First 7 chars of [Hello, everybody!] equal [Hello, world!] 
+&nbsp;&nbsp;First 5 chars of [body!] equal [body!]
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares two strings 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares two strings 
 strcmp <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares a certain amount of characters from two wide strings 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares a certain amount of characters from two wide strings 
 wcsncmp <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares two buffers 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares two buffers 
 memcmp <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares two strings in accordance to the current locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares two strings in accordance to the current locale 
 strcoll <i>(function)</i> 

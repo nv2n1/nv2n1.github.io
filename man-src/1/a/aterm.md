@@ -52,20 +52,20 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 <dd> <p> Turn on/off pseudo transparent scrollbar. Works the same as -tr; resource <code>transpscrollbar</code>. </p>
  </dd>
 <dt><code>-tint</code><i>color</i></dt>
-<dd> <p> Turn on pseudo transparency background tinting. Tinting can be done fast and slow way. In fast way it will be done by combining of background color with tinting color using logical function. This function defaults to AND, and it can be changed using <code>-tinttype</code> option - see below. In general solid colors like Blue, Red, Green, Cyan, Magenta, Yellow are good, but you should experiment with it for each background you have. True tinting is more memory and CPU hungry - tinted copy of background image will be created every time you move/resize window. It alows for more smooth tinting thou. You need to build it with <code>--enable-transparency=yes</code> or <code>--enable-background-imageyes</code> option, to be able to use this feature. resource <code>tinting</code>.<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><br/>
+<dd> <p> Turn on pseudo transparency background tinting. Tinting can be done fast and slow way. In fast way it will be done by combining of background color with tinting color using logical function. This function defaults to AND, and it can be changed using <code>-tinttype</code> option - see below. In general solid colors like Blue, Red, Green, Cyan, Magenta, Yellow are good, but you should experiment with it for each background you have. True tinting is more memory and CPU hungry - tinted copy of background image will be created every time you move/resize window. It alows for more smooth tinting thou. You need to build it with <code>--enable-transparency=yes</code> or <code>--enable-background-imageyes</code> option, to be able to use this feature. resource <code>tinting</code>.<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><br/>
  </p>
  </dd>
 <dt><code>-sh</code><i>amount</i></dt>
-<dd> <p> This option allows for darkening/lightening of the background image <i>amount</i> is the %value of the desired brightness, where 100 is the original. if <i>amount</i> is less then 100 - image will be darkened. if <i>amount</i> is less then 0 or more then 100 - image will be lightened. Lightening can cause some strange looking effects if applied on bright image. This option causes aterm to create shaded/lightened copy of the background - it&#8217;s more memory cosuming as the result. It does not make much difference, though, if applied on non transparent background image. resource <code>shading</code>.<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><br/>
+<dd> <p> This option allows for darkening/lightening of the background image <i>amount</i> is the %value of the desired brightness, where 100 is the original. if <i>amount</i> is less then 100 - image will be darkened. if <i>amount</i> is less then 0 or more then 100 - image will be lightened. Lightening can cause some strange looking effects if applied on bright image. This option causes aterm to create shaded/lightened copy of the background - it&#8217;s more memory cosuming as the result. It does not make much difference, though, if applied on non transparent background image. resource <code>shading</code>.<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><br/>
  </p>
  </dd>
 <dt><code>-fade</code><i>amount</i></dt>
-<dd> <p> This option allows for darkening/lightening of colors when aterm is loosing focus. <i>amount</i> is the %value of the desired brightness, where 100 is the original. if <i>amount</i> is less then 100 - colors will be darkened. if <i>amount</i> is less then 0 or more then 100 - colors will be lightened. Lightening can cause some strange looking effects if applied on bright colors. This option causes aterm to use more colors, as the result it is disabled by default. Use --enable-fading ./configure option to enable it. resource <code>fading</code>.<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><br/>
+<dd> <p> This option allows for darkening/lightening of colors when aterm is loosing focus. <i>amount</i> is the %value of the desired brightness, where 100 is the original. if <i>amount</i> is less then 100 - colors will be darkened. if <i>amount</i> is less then 0 or more then 100 - colors will be lightened. Lightening can cause some strange looking effects if applied on bright colors. This option causes aterm to use more colors, as the result it is disabled by default. Use --enable-fading ./configure option to enable it. resource <code>fading</code>.<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><br/>
  </p>
  </dd>
 <dt><code>-bgtype</code><i>type</i></dt>
-<dd> <p> Specify type of the transformation to be performed on background image. Possible types are : <code>tile</code> - plain vanilla tiling of the image. <code>scale</code> - original image will be scaled to the aterm&#8217;s size, every time you resize window. <code>scalev</code> - original image will be scaled to the aterm&#8217;s height only, every time you resize window. <code>scaleh</code> - original image will be scaled to the aterm&#8217;s width only, every time you resize window. <code>center</code> - original image will be centered in aterm&#8217;s window. <code>notile</code> - background color will be padded to image&#8217;s right/bottom to make it the same size as window is. <code>notileh</code> - background color will be padded to image&#8217;s right to make it the same width as window is. <code>notilev</code> - background color will be padded to image&#8217;s bottom to make it the same height as window is. <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><br/>
- <code>cut</code> - aterm background will be cut out of the source image, as if this source image was tiled across the root window. The portion of the image that lies underneath of window will be used. <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><br/>
+<dd> <p> Specify type of the transformation to be performed on background image. Possible types are : <code>tile</code> - plain vanilla tiling of the image. <code>scale</code> - original image will be scaled to the aterm&#8217;s size, every time you resize window. <code>scalev</code> - original image will be scaled to the aterm&#8217;s height only, every time you resize window. <code>scaleh</code> - original image will be scaled to the aterm&#8217;s width only, every time you resize window. <code>center</code> - original image will be centered in aterm&#8217;s window. <code>notile</code> - background color will be padded to image&#8217;s right/bottom to make it the same size as window is. <code>notileh</code> - background color will be padded to image&#8217;s right to make it the same width as window is. <code>notilev</code> - background color will be padded to image&#8217;s bottom to make it the same height as window is. <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><br/>
+ <code>cut</code> - aterm background will be cut out of the source image, as if this source image was tiled across the root window. The portion of the image that lies underneath of window will be used. <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><br/>
  If AfterStep Pager, asetroot or Esetroot where used to set the root image, then this option can be used in conjunction with -tr option. In this case it will do mentioned transformations to the root pixmap. and use it as aterm&#8217;s background. resource <code>backgroundType</code>. </p>
  </dd>
 <dt><code>-txttype</code><i>type</i></dt>
@@ -159,7 +159,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 <dt><code>-C</code></dt>
 <dd> <p> Capture system console messages. </p>
  </dd>
-<dd>  </dd></dl>
+</dl>
 <h2>RESOURCES (available also as long-options)</h2>
 <p> <code>aterm</code> accepts application defaults set in XAPPLOADDIR/aterm (compile-time defined: usually <code>/etc/X11/Xresources/aterm</code>) and resources set in <code>~/.Xdefaults</code> or <code>~/.Xresources</code>. Note that when reading X resources, <code>aterm</code> recognizes two class names: <code>XTerm</code> and <code>Aterm</code>. The class name <code>XTerm</code> allows resources common to both <code>aterm</code> and <i>xterm</i> to be easily configured, while the class name <code>Aterm</code> allows resources unique to <code>aterm</code>, notably colours and key-handling, to be shared between different <code>aterm</code> configurations. If no resources are specified, suitable defaults will be used. Command-line arguments can be used to override resource settings. The following resources are allowed: </p>
 <dl>
@@ -208,13 +208,13 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 <dt><code>tinting:</code><i>color</i></dt>
 <dd> <p> Turn on pseudo transparency background tinting. Tinting can be done fast and slow way. In fast way it will be done by combining of background color with tinting color using logical function. This function defaults to AND, and it can be changed using <code>-tinttype</code> option - see below. In general solid colors like Blue, Red, Green, Cyan, Magenta, Yellow are good, but you should experiment with it for each background you have. True tinting is more memory and CPU hungry - tinted copy of background image will be created every time you move/resize window. It alows for more smooth tinting thou. You need to build it with <code>--enable-transparency=yes</code> or <code>--enable-background-image=yes</code> option, to be able to use this feature. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>-shading:</code><i>amount</i></dt>
 <dd> <p> This option allows for darkening/lightening of the background image <i>amount</i> is the %value of the desired brightness, where 100 is the original. if <i>amount</i> is less then 100 - image will be darkened. if <i>amount</i> is less then 0 or more then 100 - image will be lightened. Lightening can cause some strange looking effects if applied on bright image. This option causes aterm to create shaded/lightened copy of the background - it&#8217;s more memory cosuming as the result. It does not make much difference, though, if applied on non transparent background image. </p>
  </dd>
 <dt><code>backgroundType:</code><i>type</i></dt>
-<dd> <p> Specify type of the transformation to be performed on background image. Possible types are : <code>tile</code> - plain vanilla tiling of the image. <code>scale</code> - original image will be scaled to the aterm&#8217;s size, every time you resize window. <code>scalev</code> - original image will be scaled to the aterm&#8217;s height only, every time you resize window. <code>scaleh</code> - original image will be scaled to the aterm&#8217;s width only, every time you resize window. <code>center</code> - original image will be centered in aterm&#8217;s window. <code>notile</code> - background color will be padded to image&#8217;s right/bottom to make it the same size as window is. <code>notileh</code> - background color will be padded to image&#8217;s right to make it the same width as window is. <code>notilev</code> - background color will be padded to image&#8217;s bottom to make it the same height as window is. <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><br/>
- <code>cut</code> - aterm background will be cut out of the source image, as if this source image was tiled across the root window. The portion of the image that lies underneath of window will be used. <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code><br/>
+<dd> <p> Specify type of the transformation to be performed on background image. Possible types are : <code>tile</code> - plain vanilla tiling of the image. <code>scale</code> - original image will be scaled to the aterm&#8217;s size, every time you resize window. <code>scalev</code> - original image will be scaled to the aterm&#8217;s height only, every time you resize window. <code>scaleh</code> - original image will be scaled to the aterm&#8217;s width only, every time you resize window. <code>center</code> - original image will be centered in aterm&#8217;s window. <code>notile</code> - background color will be padded to image&#8217;s right/bottom to make it the same size as window is. <code>notileh</code> - background color will be padded to image&#8217;s right to make it the same width as window is. <code>notilev</code> - background color will be padded to image&#8217;s bottom to make it the same height as window is. <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><br/>
+ <code>cut</code> - aterm background will be cut out of the source image, as if this source image was tiled across the root window. The portion of the image that lies underneath of window will be used. <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code><br/>
  If AfterStep Pager, asetroot or Esetroot where used to set the root image, then this option can be used in conjunction with -tr option. In this case it will do mentioned transformations to the root pixmap. and use it as aterm&#8217;s background. </p>
  </dd>
 <dt><code>textType:</code><i>type</i></dt>
@@ -227,7 +227,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
  </dd>
 <dd> <p> Slow tinting: <i>true</i> - will do &quot;true&quot; tinting - that means that background pixel&#8217;s RGB components will be decreased proportionaly to the RGB components of specified tinting color. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>menu:</code><i>file[;tag]</i></dt>
 <dd> <p> Read in the specified menu file (note the `.menu&#8217; extension is optional) and also optionally specify a starting tag to find. See the reference documentation for details on the syntax for the menuBar. </p>
  </dd>
@@ -242,33 +242,33 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
  </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <table>
 <tr VALIGN=top>
-<td><code><code>font</code>: `&nbsp;<wbr>7x14 </code>
+<td><code><code>font</code>: `&nbsp;7x14 </code>
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>font1</code>: `&nbsp;<wbr>6x10 
+<td><code>font1</code>: `&nbsp;6x10 
 </td>
 <td>
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>font2</code>: `&nbsp;<wbr>6x13 
+<td><code>font2</code>: `&nbsp;6x13 
 </td>
 <td>
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>font3</code>: `&nbsp;<wbr>8x13 
+<td><code>font3</code>: `&nbsp;8x13 
 </td>
 <td>
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>font4</code>: `&nbsp;<wbr>9x15 
+<td><code>font4</code>: `&nbsp;9x15 
 </td>
 <td>
 </td>
@@ -276,7 +276,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 </table>
  </dd></dl>
 </dl>
-<dd>  </dd>
+
 <dt><code>boldFont:</code><i>fontname</i></dt>
 <dd> <p> Specify the name of the bold font to use if <code>colorBD</code> has not been specified and it is not possible to map the default foreground colour to colour 8-15 [default NONE]. This font must be the same height and width as the normal font; option <code>-fb</code>. </p>
  </dd>
@@ -359,7 +359,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 <dt><code>Selection</code>:</dt>
 <dd> <p> Left click at the beginning of the region, drag to the end of the region and release; Right click to extend the marked region; Left double-click to select a word; Left triple-click to select the entire line. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>Insertion</code>:</dt>
 <dd> <p> Pressing and releasing the Middle mouse button (or <code>Shift-Insert</code>) in an <code>aterm</code> window causes the current text selection to be inserted as if it had been typed on the keyboard. </p>
  </dd></dl>
@@ -372,19 +372,11 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 <p> In addition to the default foreground and background colours, <code>aterm</code> can display up to 16 colours (8 ANSI colours plus high-intensity bold/blink versions of the same). Here is a list of the colours with their <code>rgb.txt</code> names. </p>
 <table>
 <tr VALIGN=top>
-<td><code><code>color0</code> `&nbsp;<wbr>(black) `&nbsp;<wbr>= Black </code>
+<td><code><code>color0</code> `&nbsp;(black) `&nbsp;= Black </code>
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>color1</code> `&nbsp;<wbr>(red) `&nbsp;<wbr>= Red3 
-</td>
-<td>
-</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>color2</code> `&nbsp;<wbr>(green) `&nbsp;<wbr>= Green3 
+<td><code>color1</code> `&nbsp;(red) `&nbsp;= Red3 
 </td>
 <td>
 </td>
@@ -392,7 +384,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>color3</code> `&nbsp;<wbr>(yellow) `&nbsp;<wbr>= Yellow3 
+<td><code>color2</code> `&nbsp;(green) `&nbsp;= Green3 
 </td>
 <td>
 </td>
@@ -400,7 +392,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>color4</code> `&nbsp;<wbr>(blue) `&nbsp;<wbr>= Blue3 
+<td><code>color3</code> `&nbsp;(yellow) `&nbsp;= Yellow3 
 </td>
 <td>
 </td>
@@ -408,7 +400,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>color5</code> `&nbsp;<wbr>(magenta) `&nbsp;<wbr>= Magenta3 
+<td><code>color4</code> `&nbsp;(blue) `&nbsp;= Blue3 
 </td>
 <td>
 </td>
@@ -416,7 +408,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>color6</code> `&nbsp;<wbr>(cyan) `&nbsp;<wbr>= Cyan3 
+<td><code>color5</code> `&nbsp;(magenta) `&nbsp;= Magenta3 
 </td>
 <td>
 </td>
@@ -424,7 +416,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>color7</code> `&nbsp;<wbr>(white) `&nbsp;<wbr>= AntiqueWhite 
+<td><code>color6</code> `&nbsp;(cyan) `&nbsp;= Cyan3 
 </td>
 <td>
 </td>
@@ -432,7 +424,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>color8</code> `&nbsp;<wbr>(bright black) `&nbsp;<wbr>= Grey25 
+<td><code>color7</code> `&nbsp;(white) `&nbsp;= AntiqueWhite 
 </td>
 <td>
 </td>
@@ -440,7 +432,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>color9</code> `&nbsp;<wbr>(bright red) `&nbsp;<wbr>= Red 
+<td><code>color8</code> `&nbsp;(bright black) `&nbsp;= Grey25 
 </td>
 <td>
 </td>
@@ -448,7 +440,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>color10</code> `&nbsp;<wbr>(bright green) `&nbsp;<wbr>= Green 
+<td><code>color9</code> `&nbsp;(bright red) `&nbsp;= Red 
 </td>
 <td>
 </td>
@@ -456,7 +448,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>color11</code> `&nbsp;<wbr>(bright yellow) `&nbsp;<wbr>= Yellow 
+<td><code>color10</code> `&nbsp;(bright green) `&nbsp;= Green 
 </td>
 <td>
 </td>
@@ -464,7 +456,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>color12</code> `&nbsp;<wbr>(bright blue) `&nbsp;<wbr>= Blue 
+<td><code>color11</code> `&nbsp;(bright yellow) `&nbsp;= Yellow 
 </td>
 <td>
 </td>
@@ -472,7 +464,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>color13</code> `&nbsp;<wbr>(bright magenta) `&nbsp;<wbr>= Magenta 
+<td><code>color12</code> `&nbsp;(bright blue) `&nbsp;= Blue 
 </td>
 <td>
 </td>
@@ -480,7 +472,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>color14</code> `&nbsp;<wbr>(bright cyan) `&nbsp;<wbr>= Cyan 
+<td><code>color13</code> `&nbsp;(bright magenta) `&nbsp;= Magenta 
 </td>
 <td>
 </td>
@@ -488,7 +480,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>color15</code> `&nbsp;<wbr>(bright white) `&nbsp;<wbr>= White 
+<td><code>color14</code> `&nbsp;(bright cyan) `&nbsp;= Cyan 
 </td>
 <td>
 </td>
@@ -496,7 +488,7 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>foreground</code> `&nbsp;<wbr> `&nbsp;<wbr>= Black 
+<td><code>color15</code> `&nbsp;(bright white) `&nbsp;= White 
 </td>
 <td>
 </td>
@@ -504,7 +496,15 @@ description: "aterm (Afterstep XVT) – a VT102 emulator for the X window system
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>background</code> `&nbsp;<wbr> `&nbsp;<wbr>= White 
+<td><code>foreground</code> `&nbsp; `&nbsp;= Black 
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr VALIGN=top>
+<td><code>background</code> `&nbsp; `&nbsp;= White 
 </td>
 <td>
 </td>

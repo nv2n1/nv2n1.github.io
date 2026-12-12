@@ -10,7 +10,7 @@ description: "ddns-confgen – ddns key generation tool"
 <p>ddns-confgen &#8211; ddns key generation tool</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ddns-confgen</code> [<code>-a&nbsp;<wbr></code><i>algorithm</i>] [<code>-h</code>] [<code>-k&nbsp;<wbr></code><i>keyname</i>] [<code>-r&nbsp;<wbr></code><i>randomfile</i>] [-s&nbsp;<wbr><i>name</i> | -z&nbsp;<wbr><i>zone</i>] [<code>-q</code>] [name]</dt></dl>
+<dt> <code>ddns-confgen</code> [<code>-a&nbsp;</code><i>algorithm</i>] [<code>-h</code>] [<code>-k&nbsp;</code><i>keyname</i>] [<code>-r&nbsp;</code><i>randomfile</i>] [-s&nbsp;<i>name</i> | -z&nbsp;<i>zone</i>] [<code>-q</code>] [name]</dt></dl>
 <h2>Description</h2>
 <p><code>ddns-confgen</code></p>
 <dd>generates a key for use by <code>nsupdate</code> and <code>named</code>. It simplifies configuration of dynamic zones by generating a key and providing the <code>nsupdate</code> and <code>named.conf</code> syntax that will be needed to use it, including an example <code>update-policy</code> statement. </dd>

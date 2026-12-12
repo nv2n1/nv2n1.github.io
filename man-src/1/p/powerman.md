@@ -64,11 +64,11 @@ description: "powerman – power on/off nodes"
 <p> This range syntax is meant only as a convenience on clusters with a prefixNN naming convention and specification of ranges should not be considered necessary &#8212; the list foo1,foo9 could be specified as such, or by the range foo[1,9]. </p>
 <p> Some examples of powerman targets follows: </p>
 <p> Power on hosts bar,baz,foo01,foo02,&#8230;,foo05<br/>
-&nbsp;<wbr>powerman &#8211;on bar baz foo[01-05] </p>
+&nbsp;powerman &#8211;on bar baz foo[01-05] </p>
 <p> Power on hosts bar,foo7,foo9,foo10<br/>
-&nbsp;<wbr>powerman &#8211;on bar,foo[7,9-10] </p>
+&nbsp;powerman &#8211;on bar,foo[7,9-10] </p>
 <p> Power on foo0,foo4,foo5<br/>
-&nbsp;<wbr>powerman &#8211;on foo[0,4-5] </p>
+&nbsp;powerman &#8211;on foo[0,4-5] </p>
 <p> As a reminder to the reader, some shells will interpret brackets ([ and ]) for pattern matching. Depending on your shell, it may be necessary to enclose ranged lists within quotes. For example, in tcsh, the last example above should be executed as: </p>
 <pre>
     powerman --on &quot;foo[0,4-5]&quot;

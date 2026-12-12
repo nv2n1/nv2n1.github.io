@@ -4,6 +4,7 @@ name: "kerberos_selinux"
 section: "8"
 letter: "k"
 url: "/docs/linux/man/8-kerberos_selinux/"
+description: "kerberos_selinux - Security Enhanced Linux Policy for Kerberos."
 ---
 
 kerberos_selinux - Security Enhanced Linux Policy for Kerberos.
@@ -16,7 +17,7 @@ Security-Enhanced Linux secures the system via flexible mandatory access control
 
 You must set the allow_kerberos boolean to allow your system to work properly in a Kerberos environment. <pre>setsebool -P allow_kerberos 1</pre>system-config-selinux is a GUI tool available to customize SELinux policy settings.
 
-<h2>AUTHOR<tt>&nbsp;<wbr>&nbsp;<wbr></tt></h2>
+<h2>AUTHOR<tt>&nbsp;&nbsp;</tt></h2>
 
 This manual page was written by Dan Walsh &lt;dwalsh [at] redhat.com&gt;.
 

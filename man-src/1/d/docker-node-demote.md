@@ -14,6 +14,6 @@ description: "docker-node-demote – Demote one or more nodes from manager in th
 <h2>DESCRIPTION</h2>
 <p> Demote one or more nodes from manager in the swarm </p>
 <h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>&#8211;help</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>help for demote</p>
+<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for demote</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-docker-node/">docker-node</a>(1)</code> </p>

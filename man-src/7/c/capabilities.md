@@ -26,10 +26,8 @@ description: "capabilities – overview of Linux capabilities"
 <dd>Employ privileged BPF operations; see <code><a href="/docs/linux/man/2-bpf/">bpf</a></code>(2) and <code><a href="/docs/linux/man/7-bpf-helpers/">bpf-helpers</a></code>(7).</dd>
 <dd>This capability was added in Linux 5.8 to separate out BPF functionality from the overloaded <code>CAP_SYS_ADMIN</code> capability.</dd>
 <dt><code>CAP_CHECKPOINT_RESTORE</code> (since Linux 5.9)</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>*</dt>
 <dd>Update <i>/proc/sys/kernel/ns_last_pid</i> (see <code><a href="/docs/linux/man/7-pid_namespaces/">pid_namespaces</a></code>(7));</dd>
 <dt>*</dt>
@@ -43,10 +41,8 @@ description: "capabilities – overview of Linux capabilities"
 <dt><code>CAP_DAC_OVERRIDE</code></dt>
 <dd>Bypass file read, write, and execute permission checks. (DAC is an abbreviation of &quot;discretionary access control&quot;.)</dd>
 <dt><code>CAP_DAC_READ_SEARCH</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>*</dt>
 <dd>Bypass file read permission checks and directory read and execute permission checks;</dd>
 <dt>*</dt>
@@ -55,10 +51,8 @@ description: "capabilities – overview of Linux capabilities"
 <dd>use the <code><a href="/docs/linux/man/2-linkat/">linkat</a></code>(2) <code>AT_EMPTY_PATH</code> flag to create a link to a file referred to by a file descriptor.</dd></dl>
 </dl>
 <dt><code>CAP_FOWNER</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>*</dt>
 <dd>Bypass permission checks on operations that normally require the filesystem UID of the process to match the UID of the file (e.g., <code><a href="/docs/linux/man/2-chmod/">chmod</a></code>(2), <code><a href="/docs/linux/man/2-utime/">utime</a></code>(2)), excluding those operations covered by <code>CAP_DAC_OVERRIDE</code> and <code>CAP_DAC_READ_SEARCH</code>;</dd>
 <dt>*</dt>
@@ -73,10 +67,8 @@ description: "capabilities – overview of Linux capabilities"
 <dd>specify <code>O_NOATIME</code> for arbitrary files in <code><a href="/docs/linux/man/2-open/">open</a></code>(2) and <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2).</dd></dl>
 </dl>
 <dt><code>CAP_FSETID</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>*</dt>
 <dd>Don&#8217;t clear set-user-ID and set-group-ID mode bits when a file is modified;</dd>
 <dt>*</dt>
@@ -101,8 +93,7 @@ description: "capabilities – overview of Linux capabilities"
 <dt><code>CAP_NET_ADMIN</code></dt>
 <dd>Perform various network-related operations:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>interface configuration;</dd>
 <dt>*</dt>
@@ -127,10 +118,8 @@ description: "capabilities – overview of Linux capabilities"
 <dt><code>CAP_NET_BROADCAST</code></dt>
 <dd>(Unused) Make socket broadcasts, and listen to multicasts.</dd>
 <dt><code>CAP_NET_RAW</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>*</dt>
 <dd>Use RAW and PACKET sockets;</dd>
 <dt>*</dt>
@@ -139,8 +128,7 @@ description: "capabilities – overview of Linux capabilities"
 <dt><code>CAP_PERFMON</code> (since Linux 5.8)</dt>
 <dd>Employ various performance-monitoring mechanisms, including:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>call <code><a href="/docs/linux/man/2-perf_event_open/">perf_event_open</a></code>(2);</dd>
 <dt>*</dt>
@@ -148,10 +136,8 @@ description: "capabilities – overview of Linux capabilities"
 </dl>
 <dd>This capability was added in Linux 5.8 to separate out performance monitoring functionality from the overloaded <code>CAP_SYS_ADMIN</code> capability. See also the kernel source file <i>Documentation/admin-guide/perf-security.rst</i>.</dd>
 <dt><code>CAP_SETGID</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>*</dt>
 <dd>Make arbitrary manipulations of process GIDs and supplementary GID list;</dd>
 <dt>*</dt>
@@ -165,10 +151,8 @@ description: "capabilities – overview of Linux capabilities"
 <dd>If file capabilities are supported (i.e., since Linux 2.6.24): add any capability from the calling thread&#8217;s bounding set to its inheritable set; drop capabilities from the bounding set (via <code><a href="/docs/linux/man/2-prctl/">prctl</a></code>(2) <code>PR_CAPBSET_DROP</code>); make changes to the <i>securebits</i> flags.</dd>
 <dd>If file capabilities are not supported (i.e., kernels before Linux 2.6.24): grant or remove any capability in the caller&#8217;s permitted capability set to or from any other process. (This property of <code>CAP_SETPCAP</code> is not available when the kernel is configured to support file capabilities, since <code>CAP_SETPCAP</code> has entirely different semantics for such kernels.)</dd>
 <dt><code>CAP_SETUID</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>*</dt>
 <dd>Make arbitrary manipulations of process UIDs (<code><a href="/docs/linux/man/2-setuid/">setuid</a></code>(2), <code><a href="/docs/linux/man/2-setreuid/">setreuid</a></code>(2), <code><a href="/docs/linux/man/2-setresuid/">setresuid</a></code>(2), <code><a href="/docs/linux/man/2-setfsuid/">setfsuid</a></code>(2));</dd>
 <dt>*</dt>
@@ -178,10 +162,8 @@ description: "capabilities – overview of Linux capabilities"
 </dl>
 <dt><code>CAP_SYS_ADMIN</code></dt>
 <dd><i>Note</i>: this capability is overloaded; see <i>Notes to kernel developers</i>, below.</dd>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>*</dt>
 <dd>Perform a range of system administration operations including: <code><a href="/docs/linux/man/2-quotactl/">quotactl</a></code>(2), <code><a href="/docs/linux/man/2-mount/">mount</a></code>(2), <code><a href="/docs/linux/man/2-umount/">umount</a></code>(2), <code><a href="/docs/linux/man/2-pivot_root/">pivot_root</a></code>(2), <code><a href="/docs/linux/man/2-swapon/">swapon</a></code>(2), <code><a href="/docs/linux/man/2-swapoff/">swapoff</a></code>(2), <code><a href="/docs/linux/man/2-sethostname/">sethostname</a></code>(2), and <code><a href="/docs/linux/man/2-setdomainname/">setdomainname</a></code>(2);</dd>
 <dt>*</dt>
@@ -248,30 +230,24 @@ description: "capabilities – overview of Linux capabilities"
 <dt><code>CAP_SYS_BOOT</code></dt>
 <dd>Use <code><a href="/docs/linux/man/2-reboot/">reboot</a></code>(2) and <code><a href="/docs/linux/man/2-kexec_load/">kexec_load</a></code>(2).</dd>
 <dt><code>CAP_SYS_CHROOT</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>*</dt>
 <dd>Use <code><a href="/docs/linux/man/2-chroot/">chroot</a></code>(2);</dd>
 <dt>*</dt>
 <dd>change mount namespaces using <code><a href="/docs/linux/man/2-setns/">setns</a></code>(2).</dd></dl>
 </dl>
 <dt><code>CAP_SYS_MODULE</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>*</dt>
 <dd>Load and unload kernel modules (see <code><a href="/docs/linux/man/2-init_module/">init_module</a></code>(2) and <code><a href="/docs/linux/man/2-delete_module/">delete_module</a></code>(2));</dd>
 <dt>*</dt>
 <dd>in kernels before 2.6.25: drop capabilities from the system-wide capability bounding set.</dd></dl>
 </dl>
 <dt><code>CAP_SYS_NICE</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>*</dt>
 <dd>Lower the process nice value (<code><a href="/docs/linux/man/2-nice/">nice</a></code>(2), <code><a href="/docs/linux/man/2-setpriority/">setpriority</a></code>(2)) and change the nice value for arbitrary processes;</dd>
 <dt>*</dt>
@@ -290,10 +266,8 @@ description: "capabilities – overview of Linux capabilities"
 <dt><code>CAP_SYS_PACCT</code></dt>
 <dd>Use <code><a href="/docs/linux/man/2-acct/">acct</a></code>(2).</dd>
 <dt><code>CAP_SYS_PTRACE</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>*</dt>
 <dd>Trace arbitrary processes using <code><a href="/docs/linux/man/2-ptrace/">ptrace</a></code>(2);</dd>
 <dt>*</dt>
@@ -304,10 +278,8 @@ description: "capabilities – overview of Linux capabilities"
 <dd>inspect processes using <code><a href="/docs/linux/man/2-kcmp/">kcmp</a></code>(2).</dd></dl>
 </dl>
 <dt><code>CAP_SYS_RAWIO</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>*</dt>
 <dd>Perform I/O port operations (<code><a href="/docs/linux/man/2-iopl/">iopl</a></code>(2) and <code><a href="/docs/linux/man/2-ioperm/">ioperm</a></code>(2));</dd>
 <dt>*</dt>
@@ -332,10 +304,8 @@ description: "capabilities – overview of Linux capabilities"
 <dd>perform a range of device-specific operations on other devices.</dd></dl>
 </dl>
 <dt><code>CAP_SYS_RESOURCE</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>*</dt>
 <dd>Use reserved space on ext2 filesystems;</dd>
 <dt>*</dt>
@@ -372,10 +342,8 @@ description: "capabilities – overview of Linux capabilities"
 <dt><code>CAP_SYS_TTY_CONFIG</code></dt>
 <dd>Use <code><a href="/docs/linux/man/2-vhangup/">vhangup</a></code>(2); employ various privileged <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) operations on virtual terminals.</dd>
 <dt><code>CAP_SYSLOG</code> (since Linux 2.6.37)</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>*</dt>
 <dd>Perform privileged <code><a href="/docs/linux/man/2-syslog/">syslog</a></code>(2) operations. See <code><a href="/docs/linux/man/2-syslog/">syslog</a></code>(2) for information on which operations require privilege.</dd>
 <dt>*</dt>
@@ -465,14 +433,13 @@ description: "capabilities – overview of Linux capabilities"
 <p>During an <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2), the kernel calculates the new capabilities of the process using the following algorithm: </p>
 <p> P'(ambient) = (file is privileged) ? 0 : P(ambient) </p>
 <p> P'(permitted) = (P(inheritable) &amp; F(inheritable)) |<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(F(permitted)&nbsp;&amp;&nbsp;P(bounding))&nbsp;| P'(ambient) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(F(permitted)&nbsp;&amp;&nbsp;P(bounding))&nbsp;| P'(ambient) </p>
 <p> P'(effective) = F(effective) ? P'(permitted) : P'(ambient) </p>
 <p> P'(inheritable) = P(inheritable) [i.e., unchanged] </p>
 <p> P'(bounding) = P(bounding) [i.e., unchanged] </p>
 <p> where:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>P()</dt>
 <dd>denotes the value of a thread capability set before the <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2)</dd>
 <dt>P'()</dt>
@@ -570,14 +537,14 @@ description: "capabilities – overview of Linux capabilities"
 <p> The <i>securebits</i> flags are inherited by child processes. During an <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2), all of the flags are preserved, except <code>SECBIT_KEEP_CAPS</code> which is always cleared. </p>
 <p> An application can use the following call to lock itself, and all of its descendants, into an environment where the only way of gaining capabilities is by executing a program with associated file capabilities: </p>
 <p> prctl(PR_SET_SECUREBITS,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;SECBIT_KEEP_CAPS off&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SECBIT_KEEP_CAPS_LOCKED |<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SECBIT_NO_SETUID_FIXUP |<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SECBIT_NO_SETUID_FIXUP_LOCKED |<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SECBIT_NOROOT |<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SECBIT_NOROOT_LOCKED);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Setting/locking SECBIT_NO_CAP_AMBIENT_RAISE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;is not required&nbsp;*/</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;SECBIT_KEEP_CAPS off&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SECBIT_KEEP_CAPS_LOCKED |<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SECBIT_NO_SETUID_FIXUP |<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SECBIT_NO_SETUID_FIXUP_LOCKED |<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SECBIT_NOROOT |<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SECBIT_NOROOT_LOCKED);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Setting/locking SECBIT_NO_CAP_AMBIENT_RAISE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;is not required&nbsp;*/</p>
 <h3>Per-user-namespace set-user-ID-root programs</h3>
 <p>A set-user-ID program whose UID matches the UID that created a user namespace will confer capabilities in the process&#8217;s permitted and effective sets when executed by any process inside that namespace or any descendant user namespace. </p>
 <p> The rules about the transformation of the process&#8217;s capabilities during the <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2) are exactly as described in the subsections <i>Transformation of capabilities during execve()</i> and <i>Capabilities and execution of programs by root</i>, with the difference that, in the latter subsection, &quot;root&quot; is the UID of the creator of the user namespace.</p>

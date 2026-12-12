@@ -4,6 +4,7 @@ name: "bio_map_kern"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bio_map_kern/"
+description: "bio_map_kern - map kernel address into bio"
 ---
 
 bio_map_kern - map kernel address into bio
@@ -15,7 +16,7 @@ bio_map_kern - map kernel address into bio
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>the struct request_queue for the bio</dd></dl>
+<dl><dd>the struct request_queue for the bio</dd></dl>
  
 
  <i>data</i>

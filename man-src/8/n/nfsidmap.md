@@ -44,16 +44,16 @@ description: "nfsidmap – The NFS idmapper upcall program"
 <dd>Increases the verbosity of the output to syslog (can be specified multiple times).</dd></dl>
 <h2>Configuring</h2>
 <p>The file <i>/etc/request-key.conf</i> will need to be modified so <i>/sbin/request-key</i> can properly direct the upcall. The following line should be added before a call to keyctl negate: </p>
-<p> create<tt>&nbsp;<wbr></tt>id_resolver<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>*<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>*<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/usr/sbin/nfsidmap -t 600 %k %d </p>
+<p> create<tt>&nbsp;</tt>id_resolver<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>*<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>*<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/usr/sbin/nfsidmap -t 600 %k %d </p>
 <p> This will direct all id_resolver requests to the program <i>/usr/sbin/nfsidmap.</i> The <code>-t 600 </code> defines how many seconds into the future the key will expire. This is an optional parameter for <i>/usr/sbin/nfsidmap</i> and will default to 600 seconds when not specified. </p>
 <p> The idmapper system uses four key descriptions: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> uid: Find the UID for the given user</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> gid: Find the GID for the given group</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> user: Find the user name for the given UID</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>group: Find the group name for the given GID</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> uid: Find the UID for the given user</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> gid: Find the GID for the given group</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> user: Find the user name for the given UID</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>group: Find the group name for the given GID</p>
 <p> You can choose to handle any of these individually, rather than using the generic upcall program. If you would like to use your own program for a uid lookup then you would edit your request-key.conf so it looks similar to this: </p>
-<p> create<tt>&nbsp;<wbr></tt>id_resolver<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>uid:*<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>*<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/some/other/program %k %d</p>
-<p> create<tt>&nbsp;<wbr></tt>id_resolver<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>*<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>*<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/usr/sbin/nfsidmap %k %d</p>
+<p> create<tt>&nbsp;</tt>id_resolver<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>uid:*<tt>&nbsp;&nbsp;&nbsp;</tt>*<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/some/other/program %k %d</p>
+<p> create<tt>&nbsp;</tt>id_resolver<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>*<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>*<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/usr/sbin/nfsidmap %k %d</p>
 <p> Notice that the new line was added above the line for the generic program. request-key will find the first matching line and run the corresponding program. In this case, /some/other/program will handle all uid lookups, and /usr/sbin/nfsidmap will handle gid, user, and group lookups.</p>
 <h2>Files</h2>
 <dl>

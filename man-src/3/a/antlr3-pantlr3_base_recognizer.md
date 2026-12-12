@@ -129,7 +129,7 @@ description: "pANTLR3_BASE_RECOGNIZER Base Recognizer Implementation –"
 <p> ANTLR&#8217;s error recovery mechanism is based upon original ideas: </p>
 <p> and </p>
 <p> Later, Josef Grosch had some good ideas: </p>
-<p>&nbsp;<wbr>Parsers&#8217;:&nbsp;<wbr><a href="ftp://www.cocolab.com/products/cocktail/doca4.ps/ell.ps.zip">ftp://www.cocolab.com/products/cocktail/doca4.ps/ell.ps.zip</a> </p>
+<p>&nbsp;Parsers&#8217;:&nbsp;<a href="ftp://www.cocolab.com/products/cocktail/doca4.ps/ell.ps.zip">ftp://www.cocolab.com/products/cocktail/doca4.ps/ell.ps.zip</a> </p>
 <p> Like Grosch I implemented local FOLLOW sets that are combined at run-time upon error to avoid overhead during parsing. </p>
 <p> References ANTLR3_FALSE, and ANTLR3_BASE_RECOGNIZER_struct::combineFollows. </p>
 <p> Referenced by antlr3BaseRecognizerNew().</p>

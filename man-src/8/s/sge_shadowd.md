@@ -22,8 +22,7 @@ description: "xxqs_name_sxx_shadowd – xxQS_NAMExx shadow master daemon"
 <dt><code>xxQS_NAME_Sxx_CELL</code></dt>
 <dd>If set, specifies the default xxQS_NAMExx cell. To address a xxQS_NAMExx cell <i>xxqs_name_sxx_shadowd</i> uses (in order of precedence): </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
 <p> The name of the default cell, i.e. <code>default</code>. </p>
 </dl>

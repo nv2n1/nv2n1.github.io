@@ -16,9 +16,9 @@ description: "ipsec – invoke IPsec utilities"
 <h2>Description</h2>
 <p><i>ipsec</i></p>
 <dd>invokes any of several utilities involved in controlling the IPsec encryption/authentication system, running the specified <i>command</i> with the specified <i>argument</i>s as if it had been invoked directly. This largely eliminates possible name collisions with other software, and also permits some centralized services. </dd>
-<p> <code>ipsec &#8211;help</code> lists the available commands. Most have their own manual pages, e.g. <code><a href="/docs/linux/man/8-ipsec_auto/">ipsec_auto</a></code>(8) for <i>auto</i>. </p>
-<p> <code>ipsec &#8211;version</code> outputs the software version. A version code of the form &#8220;U<i>xxx</i>/K<i>yyy</i>&#8221; indicates that the user-level utilities are version <i>xxx</i> but the kernel portion appears to be version <i>yyy</i> (this form is used only if the two disagree). For the NETKEY/XFRM stack, the kernel version is used, always displaying the U/K split. </p>
-<p> <code>ipsec &#8211;directory</code> reports where <code>ipsec</code> thinks the IPsec commands are stored.</p>
+<p> <code>ipsec --help</code> lists the available commands. Most have their own manual pages, e.g. <code><a href="/docs/linux/man/8-ipsec_auto/">ipsec_auto</a></code>(8) for <i>auto</i>. </p>
+<p> <code>ipsec --version</code> outputs the software version. A version code of the form &#8220;U<i>xxx</i>/K<i>yyy</i>&#8221; indicates that the user-level utilities are version <i>xxx</i> but the kernel portion appears to be version <i>yyy</i> (this form is used only if the two disagree). For the NETKEY/XFRM stack, the kernel version is used, always displaying the U/K split. </p>
+<p> <code>ipsec --directory</code> reports where <code>ipsec</code> thinks the IPsec commands are stored.</p>
 <h2>Commands</h2>
 <p>To get a list of supported commands, use ipsec &#8211;help. A few of the commonly used commands are described below </p>
 <p> <code>ipsec setup start|stop|restart</code> maps to the host init system. Supported init systems are sysv, systemd, upstart and openrc. </p>
@@ -39,4 +39,4 @@ description: "ipsec – invoke IPsec utilities"
 <h2>Author</h2>
 <p><code>Henry Spencer</code></p>
 <dl>
-<dd></dd></dl>
+</dl>

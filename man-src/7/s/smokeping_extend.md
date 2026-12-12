@@ -42,22 +42,18 @@ description: "smokeping_extend – Notes on extending Smokeping"
 <p> For reference, here are the keys the hash should have. Much of this is taken straight from the <tt>&quot;Config::Grammar&quot;</tt> manual.</p>
 <dl>
 <dt>Keys you <code>must</code> provide</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>_doc</dt>
 <dd>Description of the variable.</dd>
 <dt>_example</dt>
 <dd>An example value. This will be used in the SYNOPSIS section in the probe manual.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>Optional keys</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>_default</dt>
 <dd>A default value that will be assigned to the variable if none is specified or inherited.</dd>
 <dt>_re</dt>
@@ -68,7 +64,7 @@ description: "smokeping_extend – Notes on extending Smokeping"
 <dd>A function pointer. It is called for every value, with the value passed as its first argument. If the function returns a defined value it is assumed that the test was not successful and an error is generated with the returned string as content.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> The <tt>&quot;probevars&quot;</tt> and <tt>&quot;targetvars&quot;</tt> methods should return hash references that contain the variable names as keys and the hashes described above as values. In addition the <tt>&quot;Config::Grammar&quot;</tt> special section key <tt>&quot;_mandatory&quot;</tt> is supported and should contain a reference to a list of mandatory variables. The <tt>&quot;_makevars&quot;</tt> method is aware of this special key and merges the mandatory lists in its arguments. Note that no other <tt>&quot;Config::Grammar&quot;</tt> special section keys are supported.</p>
 <h2>Initialization</h2>

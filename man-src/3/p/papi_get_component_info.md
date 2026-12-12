@@ -19,7 +19,7 @@ This includes versioning information, preset and native event
 information, and more. 
 For full details, see @ref PAPI_component_info_t. 
 @par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre> const PAPI_component_info_t *cmpinfo = NULL;
  if (PAPI_library_init(PAPI_VER_CURRENT) != PAPI_VER_CURRENT)
  <a href="//www.systutorials.com/docs/linux/man/1-exit/">exit</a>(1);

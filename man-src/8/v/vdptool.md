@@ -37,8 +37,7 @@ description: "vdptool – manage the VSI associations and status of lldpad"
 <dt><code>mode (Command Mode):</code></dt>
 <dd>The command mode determines the type of the VSI association to be established. It is an ascii string can be one of:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>assoc:</dt>
 <dd>Create an VSI association.</dd>
 <dt>preassoc:</dt>
@@ -60,8 +59,7 @@ description: "vdptool – manage the VSI associations and status of lldpad"
 <dt><code>hints (Migration Hints):</code></dt>
 <dd>The migration hints is a string aiding in migration of virtual machines:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>none:</dt>
 <dd>No hints available.</dd>
 <dt>from:</dt>
@@ -72,8 +70,7 @@ description: "vdptool – manage the VSI associations and status of lldpad"
 <dt><code>fid (Filter Information Data):</code></dt>
 <dd>The filter information data can be supplied in four different formats identified by numbers in parathesis. Multiple filter information fields can be supplied, but all have to be of the same format.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>vlan (1)</dt>
 <dd>A vlan number only, also known as filter information format 1. The vlan identifier is a number in the range of 1 to 2^16 &#8211; 1. The high order 4 bits are used as quality of service bits. The vlan identifier can be zero, a vlan identifier is then selected by the switch. Refer to IEEE 802.1 Qbg ratified standard for details.</dd>
 <dt>vlan-mac (2)</dt>
@@ -85,18 +82,16 @@ description: "vdptool – manage the VSI associations and status of lldpad"
 </dl>
 <dt><code>oui (Organizationally Unique Identifier):</code></dt>
 <dd>This defines the optional Organizationally defined information field. This contains the specific sets of values for this entry. There can be multiple organizational specific fields, in which case there will be multiple keywords <i>oui=</i> followed by the values. The value is of the following format: oui=OUI,[Organization specific values ] The OUI specifies the name of the Organization that is responsible for defining this content. A comma is mandatory after the OUI field. The fields following this<br/>
-&nbsp;<wbr>is specified by the organization and hence will be decoded based on the value of this OUI field. Currently, the following values for OUI are supported.</dd>
+&nbsp;is specified by the organization and hence will be decoded based on the value of this OUI field. Currently, the following values for OUI are supported.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>cisco</dt>
 <dd>Specifies Cisco defined OUI.</dd>
-<dt></dt></dl>
+</dl>
 </dl>
 </dl>
 <h2>Commands</h2>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>license</code></dt>
 <dd>show license information</dd>
 <dt><code>-h, help</code></dt>
@@ -143,8 +138,8 @@ description: "vdptool – manage the VSI associations and status of lldpad"
 <dt>Query VSI association on interface eth2 that matches specific</dt>
 <dd>VSI parameters. Any of the VSI parameters below can be omitted.<br/>
  vdptool -i eth2 -t -V assoc -t -V assoc -c mode=assoc \<br/>
-&nbsp;<wbr>&nbsp;<wbr>-c mgrid2=blabla -c typeid=5 -c uuid=1122&nbsp;<wbr>\<br/>
-&nbsp;<wbr>&nbsp;<wbr>-c typeidver=4 -c hints=none</dd></dl>
+&nbsp;&nbsp;-c mgrid2=blabla -c typeid=5 -c uuid=1122&nbsp;\<br/>
+&nbsp;&nbsp;-c typeidver=4 -c hints=none</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-lldptool-dcbx/">lldptool-dcbx</a></code>(8), <code><a href="/docs/linux/man/8-lldptool-ets/">lldptool-ets</a></code>(8), <code><a href="/docs/linux/man/8-lldptool-pfc/">lldptool-pfc</a></code>(8), <code><a href="/docs/linux/man/8-lldptool-app/">lldptool-app</a></code>(8), <code><a href="/docs/linux/man/8-lldptool-med/">lldptool-med</a></code>(8), <code><a href="/docs/linux/man/8-lldptool-vdp/">lldptool-vdp</a></code>(8), <code><a href="/docs/linux/man/8-lldptool-evb/">lldptool-evb</a></code>(8), <code><a href="/docs/linux/man/8-lldptool-evb22/">lldptool-evb22</a></code>(8), <code><a href="/docs/linux/man/8-dcbtool/">dcbtool</a></code>(8), <code><a href="/docs/linux/man/8-lldpad/">lldpad</a></code>(8)</p>
 <h2>Copyright</h2>
@@ -153,14 +148,11 @@ description: "vdptool – manage the VSI associations and status of lldpad"
 <dt>Copyright(c)</dt>
 <dd>(c) 2014 IBM Corporation. Portions of vdptool are based on:</dd>
 <dt>open-lldp-0.96</dt>
-<dd>
-</dd><dt>lldptool &#8211; LLDP agent configuration utility</dt>
-<dd>
-</dd><dt>Copyright(c)</dt>
+<dt>lldptool &#8211; LLDP agent configuration utility</dt>
+<dt>Copyright(c)</dt>
 <dd>2007-2012 Intel Corporation. Portions of lldptool are based on:</dd>
 <dt>hostapd-0.5.7</dt>
-<dd>
-</dd><dt>Copyright</dt>
+<dt>Copyright</dt>
 <dd>(c) 2004-2008, Jouni Malinen &lt;j@w1.fi&gt; </dd>
 </dl>
 <h2>License</h2>

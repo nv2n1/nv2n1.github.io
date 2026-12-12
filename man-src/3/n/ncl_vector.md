@@ -4,6 +4,7 @@ name: "ncl_vector"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_vector/"
+description: "VECTOR - generates a \"pen-down\" move to a specified point in the user coordinate system. VECTOR is used in conjunction with the routine FRSTPT to draw lines."
 ---
 
 VECTOR - generates a &quot;pen-down&quot; move to a specified point in the user coordinate system. VECTOR is used in conjunction with the routine FRSTPT to draw lines.

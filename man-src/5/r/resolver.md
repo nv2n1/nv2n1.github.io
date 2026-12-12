@@ -29,8 +29,7 @@ description: "resolv.conf – resolver configuration file"
 <dt><code>options</code></dt>
 <dd>Options allows certain internal resolver variables to be modified. The syntax is</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>options</code> <i>option</i> <i>&#8230;</i></dd></dl>
 <p> where <i>option</i> is one of the following:</p>
 <dl>

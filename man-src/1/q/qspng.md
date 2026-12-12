@@ -5,6 +5,7 @@ name: "qspng"
 section: "1"
 letter: "q"
 url: "/docs/linux/man/1-qspng/"
+description: "qspng - an utility to draw a png graph from qslog (1) output data."
 ---
 
 qspng - an utility to draw a png graph from 

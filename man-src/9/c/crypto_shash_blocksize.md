@@ -13,8 +13,7 @@ description: "crypto_shash_blocksize – obtain block size for cipher"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>cipher handle</dd></dl>
+<dd>cipher handle</dd></dl>
 <h2>Description</h2>
 <p>The block size for the message digest cipher referenced with the cipher handle is returned.</p>
 <h2>Return</h2>

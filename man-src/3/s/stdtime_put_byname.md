@@ -22,9 +22,9 @@ std::time_put_byname&lt;wchar_t, OutputIterator&gt; wide string time formatting 
 char_type CharT<br/>
 iter_type OutputIterator</p>
 <h2>Member functions</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a new time_put_byname facet<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a new time_put_byname facet<br/>
 constructor <i>(public member function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;destroys a time_put_byname facet<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;destroys a time_put_byname facet<br/>
 destructor <i>(protected member function)</i> </p>
 <p>&nbsp;std::time_put_byname::time_put_byname </p>
 <p>explicit time_put_byname( const char* name, std::size_t refs = 0 );<br/>
@@ -43,11 +43,11 @@ refs &#8211; the number of references that link to the facet </p>
 <p>Member name Type<br/>
 id (static) std::locale::id</p>
 <h2>Member functions</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;invokes do_put<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;invokes do_put<br/>
 put <i>(public member function of std::time_put&lt;CharT,OutputIt&gt;)</i></p>
 <h2>Protected member functions</h2>
 <p>do_put formats date/time and writes to output stream<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::time_put&lt;CharT,OutputIt&gt;)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::time_put&lt;CharT,OutputIt&gt;)</i><br/>
 <code>[virtual]</code></p>
 <h2>Example</h2>
 <p>This example prints current time using the &quot;C&quot; locale with the time_put facet replaced by various time_put_byname facets<br/>
@@ -76,9 +76,9 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;木曜日 2012年08月09日 21時41分02秒<br/>
-&nbsp;<wbr>&nbsp;Четверг Чт. 09 авг. 2012 21:41:02<br/>
-&nbsp;<wbr>&nbsp;torsdag tor 9 aug 2012 21:41:02</p>
+<p>&nbsp;&nbsp;木曜日 2012年08月09日 21時41分02秒<br/>
+&nbsp;&nbsp;Четверг Чт. 09 авг. 2012 21:41:02<br/>
+&nbsp;&nbsp;torsdag tor 9 aug 2012 21:41:02</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;formats contents of struct std::tm for output as character sequence<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;formats contents of struct std::tm for output as character sequence<br/>
 time_put <i>(class template)</i> </p>

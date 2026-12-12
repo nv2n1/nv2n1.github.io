@@ -4,6 +4,7 @@ name: "poolset"
 section: "5"
 letter: "p"
 url: "/docs/linux/man/5-poolset/"
+description: "poolset - persistent memory pool configuration file format"
 ---
 
 poolset - persistent memory pool configuration file format

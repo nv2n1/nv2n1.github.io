@@ -4,6 +4,7 @@ name: "ncl_issetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_issetr/"
+description: "ISSETR - Resets the current values of internal parameters of type REAL."
 ---
 
 ISSETR - Resets the current values of internal parameters of type REAL. 

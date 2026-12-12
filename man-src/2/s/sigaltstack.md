@@ -15,10 +15,9 @@ description: "sigaltstack – set and/or get signal stack context"
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>sigaltstack</code>():</p>
 <dl>
-<dt>
-</dt><dd> _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Since glibc 2.12:&nbsp;*/&nbsp;_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE</dd></dl>
+<dd> _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Since glibc 2.12:&nbsp;*/&nbsp;_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>sigaltstack</code>() allows a thread to define a new alternate signal stack and/or retrieve the state of an existing alternate signal stack. An alternate signal stack is used during the execution of a signal handler if the establishment of that handler (see <code><a href="/docs/linux/man/2-sigaction/">sigaction</a></code>(2)) requested it. </p>
 <p> The normal sequence of events for using an alternate signal stack is the following:</p>
@@ -32,9 +31,9 @@ description: "sigaltstack – set and/or get signal stack context"
 <p> The <i>ss</i> argument is used to specify a new alternate signal stack, while the <i>old_ss</i> argument is used to retrieve information about the currently established signal stack. If we are interested in performing just one of these tasks, then the other argument can be specified as NULL. </p>
 <p> The <i>stack_t</i> type used to type the arguments of this function is defined as follows: </p>
 <p> typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void&nbsp;<wbr>&nbsp;*ss_sp;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Base address of stack&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ss_flags;&nbsp;<wbr>&nbsp;/*&nbsp;Flags&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size_t ss_size;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of bytes in stack&nbsp;*/ } stack_t; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;&nbsp;*ss_sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Base address of stack&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;ss_flags;&nbsp;&nbsp;/*&nbsp;Flags&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;size_t ss_size;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of bytes in stack&nbsp;*/ } stack_t; </p>
 <p> To establish a new alternate signal stack, the fields of this structure are set as follows:</p>
 <dl>
 <dt><i>ss.ss_flags</i></dt>
@@ -43,8 +42,7 @@ description: "sigaltstack – set and/or get signal stack context"
 <dl>
 <dt><code>SS_AUTODISARM</code> (since Linux 4.7)</dt>
 <dd> Clear the alternate signal stack settings on entry to the signal handler. When the signal handler returns, the previous alternate signal stack settings are restored.</dd>
-<dt>
-</dt><dd> This flag was added in order make it safe to switch away from the signal handler with <code><a href="/docs/linux/man/3-swapcontext/">swapcontext</a></code>(3). Without this flag, a subsequently handled signal will corrupt the state of the switched-away signal handler. On kernels where this flag is not supported, <code>sigaltstack</code>() fails with the error <code>EINVAL</code> when this flag is supplied.</dd></dl>
+<dd> This flag was added in order make it safe to switch away from the signal handler with <code><a href="/docs/linux/man/3-swapcontext/">swapcontext</a></code>(3). Without this flag, a subsequently handled signal will corrupt the state of the switched-away signal handler. On kernels where this flag is not supported, <code>sigaltstack</code>() fails with the error <code>EINVAL</code> when this flag is supplied.</dd></dl>
 </dl>
 <dt><i>ss.ss_sp</i></dt>
 <dd> This field specifies the starting address of the stack. When a signal handler is invoked on the alternate stack, the kernel automatically aligns the address given in <i>ss.ss_sp</i> to a suitable address boundary for the underlying hardware architecture.</dd>
@@ -57,8 +55,7 @@ description: "sigaltstack – set and/or get signal stack context"
 <dd> The thread is currently executing on the alternate signal stack. (Note that it is not possible to change the alternate signal stack if the thread is currently executing on it.)</dd>
 <dt><code>SS_DISABLE</code></dt>
 <dd> The alternate signal stack is currently disabled.</dd>
-<dt>
-</dt><dd> Alternatively, this value is returned if the thread is currently executing on an alternate signal stack that was established using the <code>SS_AUTODISARM</code> flag. In this case, it is safe to switch away from the signal handler with <code><a href="/docs/linux/man/3-swapcontext/">swapcontext</a></code>(3). It is also possible to set up a different alternative signal stack using a further call to <code>sigaltstack</code>().</dd>
+<dd> Alternatively, this value is returned if the thread is currently executing on an alternate signal stack that was established using the <code>SS_AUTODISARM</code> flag. In this case, it is safe to switch away from the signal handler with <code><a href="/docs/linux/man/3-swapcontext/">swapcontext</a></code>(3). It is also possible to set up a different alternative signal stack using a further call to <code>sigaltstack</code>().</dd>
 <dt><code>SS_AUTODISARM</code></dt>
 <dd> The alternate signal stack has been marked to be autodisarmed as described above.</dd></dl>
 <p> By specifying <i>ss</i> as NULL, and <i>old_ss</i> as a non-NULL value, one can obtain the current settings for the alternate signal stack without changing them.</p>
@@ -108,14 +105,14 @@ description: "sigaltstack – set and/or get signal stack context"
 <p> The following code segment demonstrates the use of <code>sigaltstack</code>() (and <code><a href="/docs/linux/man/2-sigaction/">sigaction</a></code>(2)) to install an alternate signal stack that is employed by a handler for the <code>SIGSEGV</code> signal: </p>
 <p> stack_t ss; </p>
 <p> ss.ss_sp = malloc(SIGSTKSZ); if (ss.ss_sp == NULL) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;malloc&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;malloc&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); } </p>
 <p> ss.ss_size = SIGSTKSZ; ss.ss_flags = 0; if (sigaltstack(&amp;ss, NULL) == -1) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;sigaltstack&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;sigaltstack&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); } </p>
 <p> sa.sa_flags = SA_ONSTACK; sa.sa_handler = handler(); /* Address of a signal handler */ sigemptyset(&amp;sa.sa_mask); if (sigaction(SIGSEGV, &amp;sa, NULL) == -1) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;sigaction&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); }</p>
+&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;sigaction&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2), <code><a href="/docs/linux/man/2-setrlimit/">setrlimit</a></code>(2), <code><a href="/docs/linux/man/2-sigaction/">sigaction</a></code>(2), <code><a href="/docs/linux/man/3-siglongjmp/">siglongjmp</a></code>(3), <code><a href="/docs/linux/man/3-sigsetjmp/">sigsetjmp</a></code>(3), <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7)</p>
 <h2>COLOPHON</h2>

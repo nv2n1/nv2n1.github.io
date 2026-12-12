@@ -17,9 +17,8 @@ description: "seteuid, setegid – set effective user or group ID"
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>seteuid</code>(), <code>setegid</code>():</p>
 <dl>
-<dt>
-</dt><dd> _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE</dd></dl>
+<dd> _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>seteuid</code>() sets the effective user ID of the calling process. Unprivileged processes may only set the effective user ID to the real user ID, the effective user ID or the saved set-user-ID. </p>
 <p> Precisely the same holds for <code>setegid</code>() with &quot;group&quot; instead of &quot;user&quot;.</p>
@@ -32,8 +31,7 @@ description: "seteuid, setegid – set effective user or group ID"
 <dd> The target user or group ID is not valid in this user namespace.</dd>
 <dt><code>EPERM</code></dt>
 <dd> In the case of <code>seteuid</code>(): the calling process is not privileged (does not have the <code>CAP_SETUID</code> capability in its user namespace) and <i>euid</i> does not match the current real user ID, current effective user ID, or current saved set-user-ID.</dd>
-<dt>
-</dt><dd> In the case of <code>setegid</code>(): the calling process is not privileged (does not have the <code>CAP_SETGID</code> capability in its user namespace) and <i>egid</i> does not match the current real group ID, current effective group ID, or current saved set-group-ID.</dd></dl>
+<dd> In the case of <code>setegid</code>(): the calling process is not privileged (does not have the <code>CAP_SETGID</code> capability in its user namespace) and <i>egid</i> does not match the current real group ID, current effective group ID, or current saved set-group-ID.</dd></dl>
 <h2>CONFORMING TO</h2>
 <p> POSIX.1-2001, POSIX.1-2008, 4.3BSD.</p>
 <h2>NOTES</h2>

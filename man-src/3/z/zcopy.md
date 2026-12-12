@@ -18,7 +18,7 @@ description: "zcopy.f –"
 <dl>
 <dd>
 <pre> ZCOPY copies a vector, x, to a vector, y.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -33,7 +33,7 @@ description: "zcopy.f –"
 <dd>
 <pre> jack dongarra, linpack, 4/11/78.
  modified 12/3/93, array(1) declarations changed to array(*)</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 51 of file zcopy.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

@@ -4,6 +4,7 @@ name: "wl_object"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-wl_object/"
+description: "wl_object(3) Linux manual page"
 ---
 
 wl_object -

@@ -36,8 +36,8 @@ description: "XAllocClassHint, XSetClassHint, XGetClassHint, XClassHint – allo
 <h2>Structures</h2>
 <p>The <code>XClassHint</code> structure contains: </p>
 <p> typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;*res_name;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;*res_class; } XClassHint; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*res_name;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*res_class; } XClassHint; </p>
 <p> The res_name member contains the application name, and the res_class member contains the application class. Note that the name set in this property may differ from the name set as WM_NAME. That is, WM_NAME specifies what should be displayed in the title bar and, therefore, can contain temporal information (for example, the name of a file currently in an editor&#8217;s buffer). On the other hand, the name specified as part of WM_CLASS is the formal name of the application that should be used when retrieving the application&#8217;s resources from the resource database.</p>
 <h2>Diagnostics</h2>
 <dl COMPACT>

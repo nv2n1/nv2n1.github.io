@@ -21,25 +21,25 @@ description: "gnote – A simple note-taking application for Gnome"
 <h2>OPTIONS</h2>
 <p> The program follows the usual GNU command line syntax, with options starting with two dashes (`&#8211;&#8216;). A summary of options are included below.</p>
 <dl>
-<dt><code>&#8211;background</code></dt>
+<dt><code>--background</code></dt>
 <dd> Run Gnote in background.</dd>
-<dt><code>&#8211;note-path PATH</code></dt>
+<dt><code>--note-path PATH</code></dt>
 <dd> Specify the path of the directory containing the notes.</dd>
-<dt><code>&#8211;new-note</code></dt>
+<dt><code>--new-note</code></dt>
 <dd> Create and display a new note.</dd>
-<dt><code>&#8211;new-note TITLE</code></dt>
+<dt><code>--new-note TITLE</code></dt>
 <dd> Create and display a new note with the title given.</dd>
-<dt><code>&#8211;open-note TITLE/URL</code></dt>
+<dt><code>--open-note TITLE/URL</code></dt>
 <dd> Display the existing note matching TITLE or URL.</dd>
-<dt><code>&#8211;search</code></dt>
+<dt><code>--search</code></dt>
 <dd> Open the search all notes window with the search text.</dd>
-<dt><code>&#8211;start-here</code></dt>
+<dt><code>--start-here</code></dt>
 <dd> Display the &quot;Start Here&quot; note.</dd>
-<dt><code>&#8211;highlight-search TEXT</code></dt>
+<dt><code>--highlight-search TEXT</code></dt>
 <dd> Search and highlight TEXT in the opened note.</dd>
-<dt><code>&#8211;help<tt>&nbsp;<wbr>&nbsp;<wbr></tt></code></dt>
+<dt><code>--help<tt>&nbsp;&nbsp;</tt></code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version of program. </dd>
 </dl>
 <h2>GSETTINGS SETTINGS</h2>
@@ -66,8 +66,7 @@ description: "gnote – A simple note-taking application for Gnome"
 <p> Hubert Figuiere &lt;hub [at] figuiere.net&gt;</p>
 <dl>
 <dt>Debarshi Ray &lt;debarshir [at] src.gnome.org&gt;</dt>
-<dd>
-</dd><dt>Aurimas Cernius &lt;aurisc4 [at] gmail.com&gt;</dt>
+<dt>Aurimas Cernius &lt;aurisc4 [at] gmail.com&gt;</dt>
 <dd>
 <p> This manual page was originally written by Luca Capello &lt;luca [at] pca.it&gt;. Adapted to Gnote by Hubert Figuiere and Aurimas Cernius </p>
 </dd></dl>

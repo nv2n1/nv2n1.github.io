@@ -13,7 +13,7 @@ description: "sd_journal_stream_fd – Create log stream file descriptor to the 
 #include &lt;systemd/sd-journal.h&gt;
 </pre>
 <dl COMPACT>
-<dt> <code>int sd_journal_stream_fd(const char&nbsp;<wbr>*</code><i>identifier</i><code>, int&nbsp;<wbr></code><i>priority</i><code>, int&nbsp;<wbr></code><i>level_prefix</i><code>);</code></dt></dl>
+<dt> <code>int sd_journal_stream_fd(const char&nbsp;*</code><i>identifier</i><code>, int&nbsp;</code><i>priority</i><code>, int&nbsp;</code><i>level_prefix</i><code>);</code></dt></dl>
 <h2>Description</h2>
 <p> <code>sd_journal_stream_fd()</code></p>
 <dd>may be used to create a log stream file descriptor. Log messages written to this file descriptor as simple newline-separated text strings are written to the journal. This file descriptor can be used internally by applications or be made standard output or standard error of other processes executed. </dd>
@@ -22,12 +22,11 @@ description: "sd_journal_stream_fd – Create log stream file descriptor to the 
 <h2>Return Value</h2>
 <p> The call returns a valid write-only file descriptor on success or a negative errno-style error code.</p>
 <h2>Notes</h2>
-<p> The <code>sd_journal_stream_fd()</code> interface is available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<wbr><code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
+<p> The <code>sd_journal_stream_fd()</code> interface is available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
 <h2>Examples</h2>
 <p> Creating a log stream suitable for <code><a href="/docs/linux/man/3-fprintf/">fprintf</a></code>(3): </p>
 <dl COMPACT>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 #include &lt;syslog.h&gt;
 #include &lt;stdio.h&gt;

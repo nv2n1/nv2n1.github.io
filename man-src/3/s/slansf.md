@@ -18,8 +18,7 @@ description: "slansf.f –"
 <p> <code>SLANSF</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SLANSF returns the value of the one norm, or the Frobenius norm, or
  the infinity norm, or the element of largest absolute value of a
@@ -28,8 +27,7 @@ description: "slansf.f –"
 </dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> SLANSF </dd>
+<dd> SLANSF </dd>
 <pre>
     SLANSF = ( max(abs(A(i,j))), NORM = 'M' or 'm'
              (
@@ -43,11 +41,10 @@ description: "slansf.f –"
  normF  denotes the  Frobenius norm of a matrix (square root of sum of
  squares).  Note that  max(abs(A(i,j)))  is not a  matrix norm.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>NORM</i> </dd>
+<dd> <i>NORM</i> </dd>
 <pre>
           NORM is CHARACTER*1
           Specifies the value to be returned in SLANSF as described
@@ -89,22 +86,19 @@ A is REAL array, dimension(N *(N + 1) / 2);
           where LWORK &gt;= N when NORM = 'I' or '1' or 'O'; otherwise,
           WORK is not referenced.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   We first consider Rectangular Full Packed (RFP) Format when N is
   even. We give an example where N = 6.
@@ -166,7 +160,7 @@ A is REAL array, dimension(N *(N + 1) / 2);
      03 13 23 33 11             33 11 21 31 41 51
      04 14 24 34 44             43 44 22 32 42 52
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 210 of file slansf.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

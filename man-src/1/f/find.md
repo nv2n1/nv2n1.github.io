@@ -38,7 +38,7 @@ description: "find – search for files in a directory hierarchy"
 <dd> <p> Print diagnostic information; this can be helpful to diagnose problems with why <code>find</code> is not doing what you want. The list of debug options should be comma separated. Compatibility of the debug options is not guaranteed between releases of findutils. For a complete list of valid debug options, see the output of <code>find -D help</code>. Valid debug options include </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>exec</dt>
 <dd> <p> Show diagnostic information relating to -exec, -execdir, -ok and -okdir </p>
@@ -69,7 +69,7 @@ description: "find – search for files in a directory hierarchy"
 <dd> <p> Enables query optimisation. The <code>find</code> program reorders tests to speed up execution while preserving the overall effect; that is, predicates with side effects are not reordered relative to each other. The optimisations performed at each optimisation level are as follows. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>0</dt>
 <dd> <p> Equivalent to optimisation level 1. </p>
@@ -318,7 +318,7 @@ description: "find – search for files in a directory hierarchy"
 <dd> <p> File uses less than, more than or exactly <i>n</i> units of space, rounding up. The following suffixes can be used: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>`b&#8217;</dt>
 <dd> <p> for 512-byte blocks (this is the default if no suffix is used) </p>
@@ -350,7 +350,7 @@ description: "find – search for files in a directory hierarchy"
 <dd> <p> File is of type <i>c</i>: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>b</dt>
 <dd> <p> block (buffered) special </p>
@@ -414,7 +414,7 @@ description: "find – search for files in a directory hierarchy"
 <dd> <p> This variant of the <code>-exec</code> action runs the specified command on the selected files, but the command line is built by appending each selected file name at the end; the total number of invocations of the command will be much less than the number of matched files. The command line is built in much the same way that <code>xargs</code> builds its command lines. Only one instance of `{}&#8216; is allowed within the command, and it must appear at the end, immediately before the `+&#8216;; it needs to be escaped (with a `\&#8216;) or quoted to protect it from interpretation by the shell. The command is executed in the starting directory. If any invocation with the `+&#8216; form returns a non-zero value as exit status, then <code>find</code> returns a non-zero exit status. If <code>find</code> encounters an error, this can sometimes cause an immediate exit, so some pending commands may not be run at all. For this reason <code>-exec&nbsp;</code><i>my-command</i>&nbsp;...&nbsp;{}&nbsp;+&nbsp;-quit may not result in <i>my-command</i> actually being run. This variant of <code>-exec</code> always returns true. </p>
  </dd>
 <dt>-execdir <i>command</i> ;</dt>
-<dd>  </dd>
+
 <dt>-execdir <i>command</i> {} +</dt>
 <dd> <p> Like <code>-exec</code>, but the specified command is run from the subdirectory containing the matched file, which is not normally the directory in which you started <code>find</code>. As with -exec, the {} should be quoted if find is being invoked from a shell. This a much more secure method for invoking commands, as it avoids race conditions during resolution of the paths to the matched files. As with the <code>-exec</code> action, the `+&#8216; form of <code>-execdir</code> will build a command line to process more than one matched file, but any given invocation of <i>command</i> will only list files that exist in the same subdirectory. If you use this option, you must ensure that your <code>$PATH</code> environment variable does not reference `.&#8216;; otherwise, an attacker can run any commands they like by leaving an appropriately-named file in a directory in which you will run <code>-execdir</code>. The same applies to having entries in <code>$PATH</code> which are empty or which are not absolute directory names. If any invocation with the `+&#8216; form returns a non-zero value as exit status, then <code>find</code> returns a non-zero exit status. If <code>find</code> encounters an error, this can sometimes cause an immediate exit, so some pending commands may not be run at all. The result of the action depends on whether the <code>+</code> or the <code>;</code> variant is being used; <code>-execdir&nbsp;</code><i>command</i>&nbsp;{}&nbsp;+ always returns true, while <code>-execdir&nbsp;</code><i>command</i>&nbsp;{}&nbsp;; returns true only if <i>command</i> returns 0. </p>
  </dd>
@@ -451,7 +451,7 @@ description: "find – search for files in a directory hierarchy"
 <dd> <p> True; print <i>format</i> on the standard output, interpreting `\&#8216; escapes and `%&#8216; directives. Field widths and precisions can be specified as with the <code><a href="/docs/linux/man/3-printf/">printf</a></code>(3) C function. Please note that many of the fields are printed as %s rather than %d, and this may mean that flags don&#8217;t work as you might expect. This also means that the `-&#8216; flag does work (it forces fields to be left-aligned). Unlike <code>-print</code>, <code>-printf</code> does not add a newline at the end of the string. The escapes and directives are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>\a</dt>
 <dd> <p> Alarm bell. </p>
@@ -498,7 +498,7 @@ description: "find – search for files in a directory hierarchy"
 <dd> <p> File&#8217;s last access time in the format specified by <i>k</i>, which is either `@&#8216; or a directive for the C <code><a href="/docs/linux/man/3-strftime/">strftime</a></code>(3) function. The following shows an incomplete list of possible values for <i>k</i>. Please refer to the documentation of <code><a href="/docs/linux/man/3-strftime/">strftime</a></code>(3) for the full list. Some of the conversion specification characters might not be available on all systems, due to differences in the implementation of the <code><a href="/docs/linux/man/3-strftime/">strftime</a></code>(3) library function. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>@</dt>
 <dd> <p> seconds since Jan. 1, 1970, 00:00 GMT, with fractional part. </p>

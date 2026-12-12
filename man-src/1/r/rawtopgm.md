@@ -16,7 +16,7 @@ description: "rawtopgm – convert raw grayscale bytes into a portable graymap"
 <p> Arguments to <code>rawtopgm</code> tell how to interpret the pixels (a function that is served by a header in a regular graphics format). </p>
 <p> The <i>width</i> and <i>height</i> parameters tell the dimensions of the image. If you omit these parameters, <code>rawtopgm</code> assumes it is a quadratic image and bases the dimensions on the size of the input stream. If this size is not a perfect square, <code>rawtopgm</code> fails. </p>
 <p> When you don&#8217;t specify <i>width</i> and <i>height</i>, <code>rawtopgm</code> reads the entire input stream into storage at once, which may take a lot of storage. Otherwise, <code>rawtopgm</code> ordinarily stores only one row at a time. </p>
-<p> If you don&#8217;t specify <i>imagefile</i>, or specify <code>&#8211;</code>, the input is from Standard Input. </p>
+<p> If you don&#8217;t specify <i>imagefile</i>, or specify <code>--</code>, the input is from Standard Input. </p>
 <p> The PGM output is to Standard Output. </p>
 <h2>OPTIONS</h2>
 <dl>

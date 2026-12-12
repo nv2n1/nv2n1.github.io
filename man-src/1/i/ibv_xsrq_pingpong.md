@@ -16,23 +16,23 @@ description: "ibv_xsrq_pingpong – simple InfiniBand shared receive queue test"
 <p> Run a simple ping-pong test over InfiniBand via the extended reliable connected (XRC) transport service, using a shared receive queue (SRQ). </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-p</code>, <code>&#8211;port</code>=<i>PORT</i></dt>
+<dt><code>-p</code>, <code>--port</code>=<i>PORT</i></dt>
 <dd> use TCP port <i>PORT</i> for initial synchronization (default 18515)</dd>
-<dt><code>-d</code>, <code>&#8211;ib-dev</code>=<i>DEVICE</i></dt>
+<dt><code>-d</code>, <code>--ib-dev</code>=<i>DEVICE</i></dt>
 <dd> use IB device <i>DEVICE</i> (default first device found)</dd>
-<dt><code>-i</code>, <code>&#8211;ib-port</code>=<i>PORT</i></dt>
+<dt><code>-i</code>, <code>--ib-port</code>=<i>PORT</i></dt>
 <dd> use IB port <i>PORT</i> (default port 1)</dd>
-<dt><code>-s</code>, <code>&#8211;size</code>=<i>SIZE</i></dt>
+<dt><code>-s</code>, <code>--size</code>=<i>SIZE</i></dt>
 <dd> ping-pong messages of size <i>SIZE</i> (default 4096)</dd>
-<dt><code>-m</code>, <code>&#8211;mtu</code>=<i>MTU</i></dt>
+<dt><code>-m</code>, <code>--mtu</code>=<i>MTU</i></dt>
 <dd> use path mtu of size <i>MTU</i> (default 2048)</dd>
-<dt><code>-c</code>, <code>&#8211;clients</code>=<i>CLIENTS</i></dt>
+<dt><code>-c</code>, <code>--clients</code>=<i>CLIENTS</i></dt>
 <dd> number of clients <i>CLIENTS</i> (on server only, default 1)</dd>
-<dt><code>-n</code>, <code>&#8211;num-tests</code>=<i>NUM_TESTS</i></dt>
+<dt><code>-n</code>, <code>--num-tests</code>=<i>NUM_TESTS</i></dt>
 <dd> perform <i>NUM_TESTS</i> tests per client (default 5)</dd>
-<dt><code>-l</code>, <code>&#8211;sl</code>=<i>SL</i></dt>
+<dt><code>-l</code>, <code>--sl</code>=<i>SL</i></dt>
 <dd> use <i>SL</i> as the service level value (default 0)</dd>
-<dt><code>-e</code>, <code>&#8211;events</code></dt>
+<dt><code>-e</code>, <code>--events</code></dt>
 <dd> sleep while waiting for work completion events (default is to poll for completions) </dd>
 </dl>
 <h2>SEE ALSO</h2>

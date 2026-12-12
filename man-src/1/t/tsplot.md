@@ -16,16 +16,13 @@ description: "tsplot – Plot several tsung logs on the same charts, for compari
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-c</code></dt>
-<dd>
-</dd><dt><code>&#8211;config</code></dt>
+<dt><code>--config</code></dt>
 <dd> specifies the configuration file to use. Default is <i>http.en.plots.conf</i>.</dd>
 <dt><code>-d</code></dt>
-<dd>
-</dd><dt><code>&#8211;outdir</code></dt>
+<dt><code>--outdir</code></dt>
 <dd> directory where <code>tsplot</code> saves the images it produces, defaults to <i>/tmp/tsung</i>.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> makes <code>tsplot</code> very verbose about what it does.</dd></dl>
 <h2>CONFIGURATION</h2>
 <p> The configuration file of <code>tsplot</code> allows one to define the plots you want to obtain, from their label to the data they will show. The configuration file adopts a <i>.ini</i> file syntax, each section defining a chart. </p>

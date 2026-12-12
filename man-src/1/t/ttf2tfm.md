@@ -11,7 +11,7 @@ description: "ttf2tfm – build TeX metric files from a TrueType font"
 <p> ttf2tfm &#8211; build TeX metric files from a TrueType font </p>
 <h2>SYNOPSIS</h2>
 <p> <code>ttf2tfm</code> <i>ttffile</i>[<code>.ttf</code>|<code>.ttc</code>] [<code>-c</code><i>&nbsp;caps-height-factor</i>] [<code>-e</code><i>&nbsp;extension-factor</i>] [<code>-E</code><i>&nbsp;encoding-id</i>] [<code>-f</code><i>&nbsp;font-index</i>] [<code>-l</code>] [<code>-L&nbsp;</code><i>ligature-file</i>[<i>.sfd</i>]] [<code>-n</code>] [<code>-N</code>] [<code>-O</code>] [<code>-p&nbsp;</code><i>inencfile</i>[<i>.enc</i>]] [<code>-P</code><i>&nbsp;platform-id</i>] [<code>-q</code>] [<code>-r</code><i>&nbsp;old-glyphname new-glyphname</i>] [<code>-R&nbsp;</code><i>replacement-file</i>[<i>.rpl</i>]] [<code>-s</code><i>&nbsp;slant-factor</i>] [<code>-t&nbsp;</code><i>outencfile</i>[<i>.enc</i>]] [<code>-T&nbsp;</code><i>inoutencfile</i>[<i>.enc</i>]] [<code>-u</code>] [<code>-v&nbsp;</code><i>vplfile</i>[<i>.vpl</i>]] [<code>-V&nbsp;</code><i>scvplfile</i>[<i>.vpl</i>]] [<code>-w</code>] [<code>-x</code>] [<code>-y</code><i>&nbsp;vertical-shift-factor</i>] [<i>tfmfile</i>[<i>.tfm</i>]]<br/>
- <code>ttf2tfm &#8211;version</code> | <code>&#8211;help</code></p>
+ <code>ttf2tfm --version</code> | <code>--help</code></p>
 <h2>DESCRIPTION</h2>
 <p> This program extracts the metric and kerning information of a TrueType font and converts it into metric files usable by TeX (quite similar to <code>afm2tfm</code> which is part of the <code>dvips</code> package; please consult its info files for more details on the various parameters (especially encoding files). </p>
 <p> Since a TrueType font often contains more than 256 glyphs, some means are necessary to map a subset of the TrueType glyphs onto a TeX font. To do this, two mapping tables are needed: the first (called `input&#8217; or `raw&#8217; encoding) maps the TrueType font to a raw TeX font (this mapping table is used by both <code>ttf2tfm</code> and <code>ttf2pk</code>), and the second (called `output&#8217; or `virtual&#8217; encoding) maps the raw TeX font to another (virtual) TeX font, providing all kerning and ligature information needed by TeX. </p>
@@ -22,91 +22,72 @@ description: "ttf2tfm – build TeX metric files from a TrueType font"
 <dl>
 <dt><code>-c</code><i>&nbsp;caps-height-factor</i></dt>
 <dd> The height of small caps made with the <code>-V</code> switch. Default value of this real number is 0.8 times the height of uppercase glyphs.</dd>
-<dt>
-</dt><dd> Will be ignored in subfont mode.</dd>
+<dd> Will be ignored in subfont mode.</dd>
 <dt><code>-e</code><i>&nbsp;extension-factor</i></dt>
 <dd> The extension factor to stretch the characters horizontally. Default value of this real number is 1.0; if less than 1.0, you get a condensed font.</dd>
 <dt><code>-E</code><i>&nbsp;encoding-id</i></dt>
 <dd> The TrueType encoding ID. Default value of this non-negative integer is 1.</dd>
-<dt>
-</dt><dd> Will be ignored if <code>-N</code> is used.</dd>
+<dd> Will be ignored if <code>-N</code> is used.</dd>
 <dt><code>-f</code><i>&nbsp;font-index</i></dt>
 <dd> The font index in a TrueType Collection. Default is the first font (index 0). [TrueType collections are usually found in some CJK fonts; e.g. the first font index specifies glyphs and metrics for horizontal writing, and the second font index does the same for vertical writing. TrueType collections usually have the extension `</dd>
-<dt>
-</dt><dd> Will be ignored for ordinary TrueType fonts.</dd>
+<dd> Will be ignored for ordinary TrueType fonts.</dd>
 <dt><code>-l</code></dt>
 <dd> Create ligatures in subfonts between first and second bytes of all the original character codes. Example: Character code 0xABCD maps to character position 123 in subfont 45. Then a ligature in subfont 45 between position 0xAB and 0xCD pointing to character 123 will be produced. The fonts of the Korean HLaTeX package use this feature. Note that this option generates correct ligatures only for TrueType fonts where the input cmap is identical to the output encoding. In case of HLaTeX, TTFs must have platform ID 3 and encoding ID 5.</dd>
-<dt>
-</dt><dd> Will be ignored if not in subfont mode.</dd>
+<dd> Will be ignored if not in subfont mode.</dd>
 <dt><code>-L</code><i>&nbsp;ligature-file</i></dt>
 <dd> Same as <code>-l</code>, but character codes for ligatures are specified in <i>ligature-file</i>. For example, ` generates correct ligatures for the Korean HLaTeX package regardless of the platform and encoding ID of the used TrueType font (the file is part of the ttf2pk package).</dd>
-<dt>
-</dt><dd> Ligature files have the same format and extension as files. This option will be ignored if not in subfont mode.</dd>
+<dd> Ligature files have the same format and extension as files. This option will be ignored if not in subfont mode.</dd>
 <dt><code>-n</code></dt>
 <dd> Use PS names (of glyphs) of the TrueType font. Only glyphs with a valid entry in the selected cmap are used.</dd>
-<dt>
-</dt><dd> Will be ignored in subfont mode.</dd>
+<dd> Will be ignored in subfont mode.</dd>
 <dt><code>-N</code></dt>
 <dd> Use only PS names of the TrueType font. No cmap is used, thus the switches <code>-E</code> and <code>-P</code> have no effect, causing a warning message.</dd>
-<dt>
-</dt><dd> Will be ignored in subfont mode.</dd>
+<dd> Will be ignored in subfont mode.</dd>
 <dt><code>-O</code></dt>
 <dd> Use octal values for all character codes in the file rather than names; this is useful for symbol or CJK fonts where character names such as `A&#8217; are meaningless.</dd>
 <dt><code>-p</code><i>&nbsp;inencfile</i></dt>
 <dd> The input encoding file name for the TTF&rarr;raw TeX mapping. This parameter has to be specified in a map file (default: recorded in for successive <code>ttf2pk</code> calls.</dd>
-<dt>
-</dt><dd> Will be ignored in subfont mode.</dd>
+<dd> Will be ignored in subfont mode.</dd>
 <dt><code>-P</code><i>&nbsp;platform-id</i></dt>
 <dd> The TrueType platform ID. Default value of this non-negative integer is 3.</dd>
-<dt>
-</dt><dd> Will be ignored if <code>-N</code> is used.</dd>
+<dd> Will be ignored if <code>-N</code> is used.</dd>
 <dt><code>-q</code></dt>
 <dd> Make <code>ttf2tfm</code> quiet. It suppresses any informational output except warning and error messages. For CJK fonts, the output can get quite large if you don&#8217;t specify this switch.</dd>
 <dt><code>-r</code><i>&nbsp;old-glyphname new-glyphname</i></dt>
 <dd> Replaces <i>old-glyphname</i> with <i>new-glyphname</i>. This switch is useful if you want to give an unnamed glyph (i.e., a glyph which can be represented with `.gXXX&#8217; or `.cXXX&#8217; only) a name or if you want to rename an already existing glyph name. You can&#8217;t use the `.gXXX&#8217; or `.cXXX&#8217; glyph name constructs for <i>new-glyphname</i>; multiple occurrences of <code>-r</code> are possible.</dd>
-<dt>
-</dt><dd> If in subfont mode or if no encoding file is specified, this switch is ignored.</dd>
+<dd> If in subfont mode or if no encoding file is specified, this switch is ignored.</dd>
 <dt><code>-R</code><i>&nbsp;replacement-file</i></dt>
 <dd> Use this switch if you have many replacement pairs; they can be collected in a file which should have ` as extension. The syntax used in such replacement files is simple: Each non-empty line must contain a pair `<i>old-glyphname new-glyphname</i>&#8216; separated by whitespace (without the quotation marks). A percent sign starts a line comment; you can continue a line on the next line with a backslash as the last character.</dd>
-<dt>
-</dt><dd> If in subfont mode or if no encoding file is specified, this switch is ignored.</dd>
+<dd> If in subfont mode or if no encoding file is specified, this switch is ignored.</dd>
 <dt><code>-s</code><i>&nbsp;slant-factor</i></dt>
 <dd> The obliqueness factor to slant the font, usually much smaller than 1. Default of this real number is 0.0; if the value is larger than zero, the characters slope to the right, otherwise to the left.</dd>
 <dt><code>-t</code><i>&nbsp;outencfile</i></dt>
 <dd> The output encoding file name for the virtual font(s). Only characters in the raw TeX font are used.</dd>
-<dt>
-</dt><dd> Will be ignored in subfont mode.</dd>
+<dd> Will be ignored in subfont mode.</dd>
 <dt><code>-T</code><i>&nbsp;inoutencfile</i></dt>
 <dd> This is equivalent to `<code>-p</code> <i>inoutencfile</i> <code>-t</code> <i>inoutencfile</i>&#8216;.</dd>
-<dt>
-</dt><dd> Will be ignored in subfont mode.</dd>
+<dd> Will be ignored in subfont mode.</dd>
 <dt><code>-u</code></dt>
 <dd> Use only those characters specified in the output encoding, and no others. By default, <code>ttf2tfm</code> tries to include all characters in the virtual font, even those not present in the encoding for the virtual font (it puts them into otherwise-unused positions, rather arbitrarily).</dd>
-<dt>
-</dt><dd> Will be ignored in subfont mode.</dd>
+<dd> Will be ignored in subfont mode.</dd>
 <dt><code>-v</code><i>&nbsp;vplfile</i></dt>
 <dd> Output a file in addition to the file. If no output encoding file is specified, <code>ttf2tfm</code> uses a default font encoding (cmtt10). <code>Note:</code> Be careful to use different names for the virtual font and the raw font!</dd>
-<dt>
-</dt><dd> Will be ignored in subfont mode.</dd>
+<dd> Will be ignored in subfont mode.</dd>
 <dt><code>-V</code><i>&nbsp;scvplfile</i></dt>
 <dd> Same as <code>-v</code>, but the virtual font generated is a pseudo small caps font obtained by scaling uppercase letters by 0.8 (resp. the value specified with <code>-c</code>) to typeset lowercase. This font handles accented letters and retains proper kerning.</dd>
-<dt>
-</dt><dd> Will be ignored in subfont mode.</dd>
+<dd> Will be ignored in subfont mode.</dd>
 <dt><code>-w</code></dt>
 <dd> Generate PostScript encoding vectors containing glyph indices, primarily used to embed TrueType fonts in pdfTeX. <code>ttf2tfm</code> takes the names and replaces the suffix with that is, for files it creates at the same place.</dd>
-<dt>
-</dt><dd> Will be ignored if not in subfont mode.</dd>
+<dd> Will be ignored if not in subfont mode.</dd>
 <dt><code>-x</code></dt>
 <dd> Rotate all glyphs by 90 degrees counter-clockwise. If no <code>-y</code> parameter is given, the rotated glyphs are shifted down vertically by 0.25em.</dd>
-<dt>
-</dt><dd> Will be ignored if not in subfont mode.</dd>
+<dd> Will be ignored if not in subfont mode.</dd>
 <dt><code>-y</code><i>&nbsp;vertical-shift-factor</i></dt>
 <dd> Shift down rotated glyphs by the given amount (the unit is <i>em</i>).</dd>
-<dt>
-</dt><dd> Ignored if not in subfont mode or glyphs are not rotated.</dd>
-<dt><code>&#8211;version</code></dt>
+<dd> Ignored if not in subfont mode or glyphs are not rotated.</dd>
+<dt><code>--version</code></dt>
 <dd> Shows the current version of <code>ttf2tfm</code> and the used file search library (e.g. <code>kpathsea</code>).</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Shows usage information.</dd></dl>
 <p> If no file name is given, the name of the file is used, including the full path and replacing the extension with `</p>
 <h2>CMAPS</h2>
@@ -146,8 +127,7 @@ description: "ttf2tfm – build TeX metric files from a TrueType font"
 </table>
 <p> The encoding ID depends on the platform. For pid=0, we ignore the <code>-E</code> parameter (setting it to zero) since the mapping table is always Unicode version 2.0. For pid=1, the following table lists the defined values: </p>
 <dl>
-<dt>
-</dt><dd> platform ID = 1</dd></dl>
+<dd> platform ID = 1</dd></dl>
 <table>
 <tr VALIGN=top>
 <td><i>script</i></td>
@@ -327,8 +307,7 @@ description: "ttf2tfm – build TeX metric files from a TrueType font"
 </table>
 <p> Here are the ISO encoding IDs: </p>
 <dl>
-<dt>
-</dt><dd> platform ID = 2</dd></dl>
+<dd> platform ID = 2</dd></dl>
 <table>
 <tr VALIGN=top>
 <td><i>encoding</i></td>
@@ -353,8 +332,7 @@ description: "ttf2tfm – build TeX metric files from a TrueType font"
 </table>
 <p> And finally, the Microsoft encoding IDs: </p>
 <dl>
-<dt>
-</dt><dd> platform ID = 3</dd></dl>
+<dd> platform ID = 3</dd></dl>
 <table>
 <tr VALIGN=top>
 <td><i>encoding</i></td>
@@ -426,8 +404,7 @@ description: "ttf2tfm – build TeX metric files from a TrueType font"
 <p> Here the syntax of a line in an file, describing one subfont:</p>
 <dl>
 <dt><i>&lt;whitespace&gt; &lt;infix&gt; &lt;whitespace&gt; &lt;ranges&gt; &lt;whitespace&gt;</i></dt>
-<dd>
-</dd><dt><i>&lt;infix&gt;</i>&nbsp;:=</dt>
+<dt><i>&lt;infix&gt;</i>&nbsp;:=</dt>
 <dd> anything except whitespace. It is best to use only alphanumerical characters.</dd>
 <dt><i>&lt;whitespace&gt;</i>&nbsp;:=</dt>
 <dd> space, formfeed, carriage return, horizontal and vertical tabs &#8212; no newline characters.</dd>
@@ -461,11 +438,10 @@ description: "ttf2tfm – build TeX metric files from a TrueType font"
 <p> Both <code>ttf2pk</code> and <code>ttf2tfm</code> use either the <code>kpathsea</code>, <code>emtexdir</code>, or <code>MiKTeX</code> library for searching files (<code>emtexdir</code> will work only on operating systems which have an MS-DOSish background, i.e. MS-DOS, OS/2, Windows; <code>MikTeX</code> is specific to MS Windows). </p>
 <p> As a last resort, both programs can be compiled without a search library; the searched files must be then in the current directory or specified with a path. Default extensions will be appended also (with the exception that only ` is appended and not `</p>
 <h3>kpathsea</h3>
-<p> The actual version of kpathsea is displayed on screen if you call either <code>ttf2pk</code> or <code>ttf2tfm</code> with the <code>&#8211;version</code> command line switch. </p>
+<p> The actual version of kpathsea is displayed on screen if you call either <code>ttf2pk</code> or <code>ttf2tfm</code> with the <code>--version</code> command line switch. </p>
 <p> Here is a table of the file type and the corresponding <code>kpathsea</code> variables. and are program specific environment variables introduced in <code>kpathsea</code> version 3.2: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <table>
 <tr VALIGN=top>
 <td>.ttf and .ttc</td>
@@ -515,8 +491,7 @@ description: "ttf2tfm – build TeX metric files from a TrueType font"
 <h3>emtexdir</h3>
 <p> Here the list of suffixes and their related environment variables to be set in (resp. in for OS/2): </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <table>
 <tr VALIGN=top>
 <td>.ttf and .ttc</td>

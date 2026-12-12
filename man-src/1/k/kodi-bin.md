@@ -16,13 +16,13 @@ description: "kodi.bin – Kodi main executable"
 <dl>
 <dt><code>-fs</code></dt>
 <dd>Runs Kodi in full screen</dd>
-<dt><code>&#8211;standalone</code></dt>
+<dt><code>--standalone</code></dt>
 <dd>Kodi runs in a stand alone environment without a window manager and supporting applications. For example, that enables network settings.</dd>
-<dt><code>-p</code> or <code>&#8211;portable</code></dt>
+<dt><code>-p</code> or <code>--portable</code></dt>
 <dd>Kodi will look for configurations in install folder instead of ~/.kodi</dd>
-<dt><code>&#8211;legacy-res</code></dt>
+<dt><code>--legacy-res</code></dt>
 <dd>Enables screen resolutions such as PAL, NTSC, etc.</dd>
-<dt><code>-l</code> or <code>&#8211;lircdev</code></dt>
+<dt><code>-l</code> or <code>--lircdev</code></dt>
 <dd>LircDevice to use. See &#8211;help output for the default.</dd>
-<dt><code>-n</code> or <code>&#8211;nolirc</code></dt>
+<dt><code>-n</code> or <code>--nolirc</code></dt>
 <dd>do not use Lirc, aka no remote input.</dd></dl>

@@ -4,6 +4,7 @@ name: "xorgfoundation"
 section: "7"
 letter: "x"
 url: "/docs/linux/man/7-xorgfoundation/"
+description: "XOrgFoundation - X.Org Foundation information"
 ---
 
 XOrgFoundation - X.Org Foundation information

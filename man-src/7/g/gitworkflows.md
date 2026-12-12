@@ -15,7 +15,7 @@ description: "gitworkflows – An overview of recommended workflows with Git"
 <p> We formulate a set of <i>rules</i> for quick reference, while the prose tries to motivate each of them. Do not always take them literally; you should value good reasons for your actions higher than manpages such as this one.</p>
 <h2>Separate Changes</h2>
 <p>As a general rule, you should try to split your changes into small logical steps, and commit each of them. They should be consistent, working independently of any later commits, pass the test suite, etc. This makes the review process much easier, and the history much more useful for later inspection and analysis, for example with <code><a href="/docs/linux/man/1-git-blame/">git-blame</a></code>(1) and <code><a href="/docs/linux/man/1-git-bisect/">git-bisect</a></code>(1). </p>
-<p> To achieve this, try to split your work into small steps from the very beginning. It is always easier to squash a few commits together than to split one big commit into several. Don&#8217;t be afraid of making too small or imperfect steps along the way. You can always go back later and edit the commits with <code>git rebase &#8211;interactive</code> before you publish them. You can use <code>git stash push &#8211;keep-index</code> to run the test suite independent of other uncommitted changes; see the EXAMPLES section of <code><a href="/docs/linux/man/1-git-stash/">git-stash</a></code>(1).</p>
+<p> To achieve this, try to split your work into small steps from the very beginning. It is always easier to squash a few commits together than to split one big commit into several. Don&#8217;t be afraid of making too small or imperfect steps along the way. You can always go back later and edit the commits with <code>git rebase --interactive</code> before you publish them. You can use <code>git stash push --keep-index</code> to run the test suite independent of other uncommitted changes; see the EXAMPLES section of <code><a href="/docs/linux/man/1-git-stash/">git-stash</a></code>(1).</p>
 <h2>Managing Branches</h2>
 <p>There are two main tools that can be used to include changes from one branch on another: <code><a href="/docs/linux/man/1-git-merge/">git-merge</a></code>(1) and <code><a href="/docs/linux/man/1-git-cherry-pick/">git-cherry-pick</a></code>(1). </p>
 <p> Merges have many advantages, so we try to solve as many problems as possible with merges alone. Cherry-picking is still occasionally useful; see &quot;Merging upwards&quot; below for an example. </p>
@@ -87,7 +87,7 @@ description: "gitworkflows – An overview of recommended workflows with Git"
 <dl>
 <dd>&bull; <code>git checkout maint</code></dd></dl>
 <dl>
-<dd>&bull; <code>git merge &#8211;ff-only master</code></dd></dl>
+<dd>&bull; <code>git merge --ff-only master</code></dd></dl>
 <p> If the merge fails because it is not a fast-forward, then it is possible some fixes on <i>maint</i> were missed in the feature release. This will not happen if the content of the branches was verified as described in the previous section.</p>
 <h3>Branch management for next and seen after a feature release</h3>
 <p>After a feature release, the integration branch <i>next</i> may optionally be rewound and rebuilt from the tip of <i>master</i> using the surviving topics on <i>next</i>: </p>
@@ -141,11 +141,11 @@ description: "gitworkflows – An overview of recommended workflows with Git"
 <dl>
 <dd>&bull; <code>git format-patch -M upstream..topic</code> to turn them into preformatted patch files</dd></dl>
 <dl>
-<dd>&bull; <code>git send-email &#8211;to=&lt;recipient&gt; &lt;patches&gt;</code></dd></dl>
+<dd>&bull; <code>git send-email --to=&lt;recipient&gt; &lt;patches&gt;</code></dd></dl>
 <p> See the <code><a href="/docs/linux/man/1-git-format-patch/">git-format-patch</a></code>(1) and <code><a href="/docs/linux/man/1-git-send-email/">git-send-email</a></code>(1) manpages for further usage notes. </p>
 <p> If the maintainer tells you that your patch no longer applies to the current upstream, you will have to rebase your topic (you cannot use a merge because you cannot format-patch merges): </p>
 <p> <code>Example 14. format-patch/am: Keeping topics up to date</code> </p>
-<p> <code>git pull &#8211;rebase &lt;url&gt; &lt;branch&gt;</code> </p>
+<p> <code>git pull --rebase &lt;url&gt; &lt;branch&gt;</code> </p>
 <p> You can then fix the conflicts during the rebase. Presumably you have not published your topic other than by mail, so rebasing it is not a problem. </p>
 <p> If you receive such a patch series (as maintainer, or perhaps as a reader of the mailing list it was sent to), save the mails to files, create a new topic branch and use <i>git am</i> to import the commits: </p>
 <p> <code>Example 15. format-patch/am: Importing patches</code> </p>

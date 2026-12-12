@@ -10,8 +10,8 @@ description: "resperf – test the resolution performance of a caching DNS serve
 
 <p> resperf &#8211; test the resolution performance of a caching DNS server</p>
 <h2>SYNOPSIS</h2>
-<p> <code>resperf-report</code>&nbsp;<wbr>[<code>-a&nbsp;<wbr></code><i>local_addr</i>] [<code>-d&nbsp;<wbr></code><i>datafile</i>] [<code>-s&nbsp;<wbr></code><i>server_addr</i>] [<code>-p&nbsp;<wbr></code><i>port</i>] [<code>-x&nbsp;<wbr></code><i>local_port</i>] [<code>-t&nbsp;<wbr></code><i>timeout</i>] [<code>-b&nbsp;<wbr></code><i>bufsize</i>] [<code>-f&nbsp;<wbr></code><i>family</i>] [<code>-e</code>] [<code>-D</code>] [<code>-y&nbsp;<wbr></code><i>[alg:]name:secret</i>] [<code>-h</code>] [<code>-i&nbsp;<wbr></code><i>interval</i>] [<code>-m&nbsp;<wbr></code><i>max_qps</i>] [<code>-r&nbsp;<wbr></code><i>rampup_time</i>] [<code>-c&nbsp;<wbr></code><i>constant_traffic_time</i>] [<code>-L&nbsp;<wbr></code><i>max_loss</i>] [<code>-C&nbsp;<wbr></code><i>clients</i>] [<code>-q&nbsp;<wbr></code><i>max_outstanding</i>] </p>
-<p> <code>resperf</code>&nbsp;<wbr>[<code>-a&nbsp;<wbr></code><i>local_addr</i>] [<code>-d&nbsp;<wbr></code><i>datafile</i>] [<code>-s&nbsp;<wbr></code><i>server_addr</i>] [<code>-p&nbsp;<wbr></code><i>port</i>] [<code>-x&nbsp;<wbr></code><i>local_port</i>] [<code>-t&nbsp;<wbr></code><i>timeout</i>] [<code>-b&nbsp;<wbr></code><i>bufsize</i>] [<code>-f&nbsp;<wbr></code><i>family</i>] [<code>-e</code>] [<code>-D</code>] [<code>-y&nbsp;<wbr></code><i>[alg:]name:secret</i>] [<code>-h</code>] [<code>-i&nbsp;<wbr></code><i>interval</i>] [<code>-m&nbsp;<wbr></code><i>max_qps</i>] [<code>-P&nbsp;<wbr></code><i>plot_data_file</i>] [<code>-r&nbsp;<wbr></code><i>rampup_time</i>] [<code>-c&nbsp;<wbr></code><i>constant_traffic_time</i>] [<code>-L&nbsp;<wbr></code><i>max_loss</i>] [<code>-C&nbsp;<wbr></code><i>clients</i>] [<code>-q&nbsp;<wbr></code><i>max_outstanding</i>]</p>
+<p> <code>resperf-report</code>&nbsp;[<code>-a&nbsp;</code><i>local_addr</i>] [<code>-d&nbsp;</code><i>datafile</i>] [<code>-s&nbsp;</code><i>server_addr</i>] [<code>-p&nbsp;</code><i>port</i>] [<code>-x&nbsp;</code><i>local_port</i>] [<code>-t&nbsp;</code><i>timeout</i>] [<code>-b&nbsp;</code><i>bufsize</i>] [<code>-f&nbsp;</code><i>family</i>] [<code>-e</code>] [<code>-D</code>] [<code>-y&nbsp;</code><i>[alg:]name:secret</i>] [<code>-h</code>] [<code>-i&nbsp;</code><i>interval</i>] [<code>-m&nbsp;</code><i>max_qps</i>] [<code>-r&nbsp;</code><i>rampup_time</i>] [<code>-c&nbsp;</code><i>constant_traffic_time</i>] [<code>-L&nbsp;</code><i>max_loss</i>] [<code>-C&nbsp;</code><i>clients</i>] [<code>-q&nbsp;</code><i>max_outstanding</i>] </p>
+<p> <code>resperf</code>&nbsp;[<code>-a&nbsp;</code><i>local_addr</i>] [<code>-d&nbsp;</code><i>datafile</i>] [<code>-s&nbsp;</code><i>server_addr</i>] [<code>-p&nbsp;</code><i>port</i>] [<code>-x&nbsp;</code><i>local_port</i>] [<code>-t&nbsp;</code><i>timeout</i>] [<code>-b&nbsp;</code><i>bufsize</i>] [<code>-f&nbsp;</code><i>family</i>] [<code>-e</code>] [<code>-D</code>] [<code>-y&nbsp;</code><i>[alg:]name:secret</i>] [<code>-h</code>] [<code>-i&nbsp;</code><i>interval</i>] [<code>-m&nbsp;</code><i>max_qps</i>] [<code>-P&nbsp;</code><i>plot_data_file</i>] [<code>-r&nbsp;</code><i>rampup_time</i>] [<code>-c&nbsp;</code><i>constant_traffic_time</i>] [<code>-L&nbsp;</code><i>max_loss</i>] [<code>-C&nbsp;</code><i>clients</i>] [<code>-q&nbsp;</code><i>max_outstanding</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>resperf</code> is a companion tool to <code>dnsperf</code>. <code>dnsperf</code> was primarily designed for benchmarking authoritative servers, and it does not work well with caching servers that are talking to the live Internet. One reason for this is that dnsperf uses a &quot;self-pacing&quot; approach, which is based on the assumption that you can keep the server 100% busy simply by sending it a small burst of back-to-back queries to fill up network buffers, and then send a new query whenever you get a response back. This approach works well for authoritative servers that process queries in order and one at a time; it also works pretty well for a caching server in a closed laboratory environment talking to a simulated Internet that&#8217;s all on the same LAN. Unfortunately, it does not work well with a caching server talking to the actual Internet, which may need to work on thousands of queries in parallel to achieve its maximum throughput. There have been numerous attempts to use dnsperf (or its predecessor, queryperf) for benchmarking live caching servers, usually with poor results. Therefore, a separate tool designed specifically for caching servers is needed.</p>
 <h3>How resperf works</h3>
@@ -33,8 +33,7 @@ description: "resperf – test the resolution performance of a caching DNS serve
 <p> Resperf is typically invoked via the <code>resperf-report</code> script, which will run <code>resperf</code> with its output redirected to a file and then automatically generate an illustrated report in HTML format. Command line arguments given to resperf-report will be passed on unchanged to resperf. </p>
 <p> When running resperf-report, you will need to specify at least the server IP address and the query data file. A typical invocation will look like</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 resperf-report -s 10.0.0.2 -d queryfile
 </pre>
@@ -76,116 +75,90 @@ resperf-report -s 10.0.0.2 -d queryfile
 <p> Because the <code>resperf-report</code> script passes its command line options directly to the <code>resperf</code> programs, they both accept the same set of options, with one exception: <code>resperf-report</code> automatically adds an appropriate <code>-P</code> to the <code>resperf</code> command line, and therefore does not itself take a <code>-P</code> option. </p>
 <p> <code>-d </code><i>datafile</i> </p>
 <dl>
-<dt>
-</dt><dd> Specifies the input data file. If not specified, <code>resperf</code> will read from standard input.</dd></dl>
+<dd> Specifies the input data file. If not specified, <code>resperf</code> will read from standard input.</dd></dl>
 <p> <code>-s </code><i>server_addr</i> </p>
 <dl>
-<dt>
-</dt><dd> Specifies the name or address of the server to which requests will be sent. The default is the loopback address, 127.0.0.1.</dd></dl>
+<dd> Specifies the name or address of the server to which requests will be sent. The default is the loopback address, 127.0.0.1.</dd></dl>
 <p> <code>-p </code><i>port</i> </p>
 <dl>
-<dt>
-</dt><dd> Sets the port on which the DNS packets are sent. If not specified, the standard DNS port (53) is used.</dd></dl>
+<dd> Sets the port on which the DNS packets are sent. If not specified, the standard DNS port (53) is used.</dd></dl>
 <p> <code>-a </code><i>local_addr</i> </p>
 <dl>
-<dt>
-</dt><dd> Specifies the local address from which to send requests. The default is the wildcard address.</dd></dl>
+<dd> Specifies the local address from which to send requests. The default is the wildcard address.</dd></dl>
 <p> <code>-x </code><i>local_port</i> </p>
 <dl>
-<dt>
-</dt><dd> Specifies the local port from which to send requests. The default is the wildcard port (0). </dd>
+<dd> Specifies the local port from which to send requests. The default is the wildcard port (0). </dd>
 <p> If acting as multiple clients and the wildcard port is used, each client will use a different random port. If a port is specified, the clients will use a range of ports starting with the specified one.</dl>
 <p> <code>-t </code><i>timeout</i> </p>
 <dl>
-<dt>
-</dt><dd> Specifies the request timeout value, in seconds. <code>resperf</code> will no longer wait for a response to a particular request after this many seconds have elapsed. The default is 45 seconds. </dd>
+<dd> Specifies the request timeout value, in seconds. <code>resperf</code> will no longer wait for a response to a particular request after this many seconds have elapsed. The default is 45 seconds. </dd>
 <p> <code>resperf</code> times out unanswered requests in order to reclaim query IDs so that the query ID space will not be exhausted in a long-running test, such as when &quot;soak testing&quot; a server for an day with <code>-m 10000 -c 86400</code>. The timeouts and the ability to tune them are of little use in the more typical use case of a performance test lasting only a minute or two. </p>
 <p> The default timeout of 45 seconds was chosen to be longer than the query timeout of current caching servers. Note that this is longer than the corresponding default in <code>dnsperf</code>, because caching servers can take many orders of magnitude longer to answer a query than authoritative servers do. </p>
 <p> If a short timeout is used, there is a possibility that <code>resperf</code> will receive a response after the corresponding request has timed out; in this case, a message like Warning: Received a response with an unexpected id: 141 will be printed.</dl>
 <p> <code>-b </code><i>bufsize</i> </p>
 <dl>
-<dt>
-</dt><dd> Sets the size of the socket&#8217;s send and receive buffers, in kilobytes. If not specified, the operating system&#8217;s default is used.</dd></dl>
+<dd> Sets the size of the socket&#8217;s send and receive buffers, in kilobytes. If not specified, the operating system&#8217;s default is used.</dd></dl>
 <p> <code>-f </code><i>family</i> </p>
 <dl>
-<dt>
-</dt><dd> Specifies the address family used for sending DNS packets. The possible values are &quot;inet&quot;, &quot;inet6&quot;, or &quot;any&quot;. If &quot;any&quot; (the default value) is specified, <code>resperf</code> will use whichever address family is appropriate for the server it is sending packets to.</dd></dl>
+<dd> Specifies the address family used for sending DNS packets. The possible values are &quot;inet&quot;, &quot;inet6&quot;, or &quot;any&quot;. If &quot;any&quot; (the default value) is specified, <code>resperf</code> will use whichever address family is appropriate for the server it is sending packets to.</dd></dl>
 <p> <code>-e</code> </p>
 <dl>
-<dt>
-</dt><dd> Enables EDNS0 [RFC2671], by adding an OPT record to all packets sent.</dd></dl>
+<dd> Enables EDNS0 [RFC2671], by adding an OPT record to all packets sent.</dd></dl>
 <p> <code>-D</code> </p>
 <dl>
-<dt>
-</dt><dd> Sets the DO (DNSSEC OK) bit [RFC3225] in all packets sent. This also enables EDNS0, which is required for DNSSEC.</dd></dl>
+<dd> Sets the DO (DNSSEC OK) bit [RFC3225] in all packets sent. This also enables EDNS0, which is required for DNSSEC.</dd></dl>
 <p> <code>-y </code><i>[alg:]name:secret</i> </p>
 <dl>
-<dt>
-</dt><dd> Add a TSIG record [RFC2845] to all packets sent, using the specified TSIG key algorithm, name and secret, where the algorithm defaults to hmac-md5 and the secret is expressed as a base-64 encoded string.</dd></dl>
+<dd> Add a TSIG record [RFC2845] to all packets sent, using the specified TSIG key algorithm, name and secret, where the algorithm defaults to hmac-md5 and the secret is expressed as a base-64 encoded string.</dd></dl>
 <p> <code>-h</code> </p>
 <dl>
-<dt>
-</dt><dd> Print a usage statement and exit.</dd></dl>
+<dd> Print a usage statement and exit.</dd></dl>
 <p> <code>-i </code><i>interval</i> </p>
 <dl>
-<dt>
-</dt><dd> Specifies the time interval between data points in the plot file. The default is 0.5 seconds.</dd></dl>
+<dd> Specifies the time interval between data points in the plot file. The default is 0.5 seconds.</dd></dl>
 <p> <code>-m </code><i>max_qps</i> </p>
 <dl>
-<dt>
-</dt><dd> Specifies the target maximum query rate (in queries per second). This should be higher than the expected maximum throughput of the server being tested. Traffic will be ramped up at a linearly increasing rate until this value is reached, or until one of the other conditions described in the section &quot;Running the test&quot; occurs. The default is 100000 queries per second.</dd></dl>
+<dd> Specifies the target maximum query rate (in queries per second). This should be higher than the expected maximum throughput of the server being tested. Traffic will be ramped up at a linearly increasing rate until this value is reached, or until one of the other conditions described in the section &quot;Running the test&quot; occurs. The default is 100000 queries per second.</dd></dl>
 <p> <code>-P </code><i>plot_data_file</i> </p>
 <dl>
-<dt>
-</dt><dd> Specifies the name of the plot data file. The default is <i>resperf.gnuplot</i>.</dd></dl>
+<dd> Specifies the name of the plot data file. The default is <i>resperf.gnuplot</i>.</dd></dl>
 <p> <code>-r </code><i>rampup_time</i> </p>
 <dl>
-<dt>
-</dt><dd> Specifies the length of time over which traffic will be ramped up. The default is 60 seconds.</dd></dl>
+<dd> Specifies the length of time over which traffic will be ramped up. The default is 60 seconds.</dd></dl>
 <p> <code>-c </code><i>constant_traffic_time</i> </p>
 <dl>
-<dt>
-</dt><dd> Specifies the length of time for which traffic will be sent at a constant rate following the initial ramp-up. The default is 0 seconds, meaning no sending of traffic at a constant rate will be done.</dd></dl>
+<dd> Specifies the length of time for which traffic will be sent at a constant rate following the initial ramp-up. The default is 0 seconds, meaning no sending of traffic at a constant rate will be done.</dd></dl>
 <p> <code>-L </code><i>max_loss</i> </p>
 <dl>
-<dt>
-</dt><dd> Specifies the maximum acceptable query loss percentage for purposes of determining the maximum throughput value. The default is 100%, meaning that <code>resperf</code> will measure the maximum throughput without regard to query loss.</dd></dl>
+<dd> Specifies the maximum acceptable query loss percentage for purposes of determining the maximum throughput value. The default is 100%, meaning that <code>resperf</code> will measure the maximum throughput without regard to query loss.</dd></dl>
 <p> <code>-C </code><i>clients</i> </p>
 <dl>
-<dt>
-</dt><dd> Act as multiple clients. Requests are sent from multiple sockets. The default is to act as 1 client.</dd></dl>
+<dd> Act as multiple clients. Requests are sent from multiple sockets. The default is to act as 1 client.</dd></dl>
 <p> <code>-q </code><i>max_outstanding</i> </p>
 <dl>
-<dt>
-</dt><dd> Sets the maximum number of outstanding requests. <code>resperf</code> will stop ramping up traffic when this many queries are outstanding. The default is 64k, and the limit is 64k per client.</dd></dl>
+<dd> Sets the maximum number of outstanding requests. <code>resperf</code> will stop ramping up traffic when this many queries are outstanding. The default is 64k, and the limit is 64k per client.</dd></dl>
 <h2>THE PLOT DATA FILE</h2>
 <p> The plot data file is written by the <code>resperf</code> program and contains the data to be plotted using <code>gnuplot</code>. When running <code>resperf</code> via the <code>resperf-report</code> script, there is no need for the user to deal with this file directly, but its format and contents are documented here for completeness and in case you wish to run <code>resperf</code> directly and use its output for purposes other than viewing it with <code>gnuplot</code>. </p>
 <p> The first line of the file is a comment identifying the fields. It may be recognized as a comment by its leading hash sign (#). </p>
 <p> Subsequent lines contain the actual plot data. For purposes of generating the plot data file, the test run is divided into time intervals of 0.5 seconds (or some other length of time specified with the <code>-i</code> command line option). Each line corresponds to one such interval, and contains the following values as floating-point numbers: </p>
 <p> <code>Time</code> </p>
 <dl>
-<dt>
-</dt><dd> The midpoint of this time interval, in seconds since the beginning of the run</dd></dl>
+<dd> The midpoint of this time interval, in seconds since the beginning of the run</dd></dl>
 <p> <code>Target queries per second</code> </p>
 <dl>
-<dt>
-</dt><dd> The number of queries per second scheduled to be sent in this time interval</dd></dl>
+<dd> The number of queries per second scheduled to be sent in this time interval</dd></dl>
 <p> <code>Actual queries per second</code> </p>
 <dl>
-<dt>
-</dt><dd> The number of queries per second actually sent in this time interval</dd></dl>
+<dd> The number of queries per second actually sent in this time interval</dd></dl>
 <p> <code>Responses per second</code> </p>
 <dl>
-<dt>
-</dt><dd> The number of responses received corresponding to queries sent in this time interval, divided by the length of the interval</dd></dl>
+<dd> The number of responses received corresponding to queries sent in this time interval, divided by the length of the interval</dd></dl>
 <p> <code>Failures per second</code> </p>
 <dl>
-<dt>
-</dt><dd> The number of responses received corresponding to queries sent in this time interval and having an RCODE other than NOERROR or NXDOMAIN, divided by the length of the interval</dd></dl>
+<dd> The number of responses received corresponding to queries sent in this time interval and having an RCODE other than NOERROR or NXDOMAIN, divided by the length of the interval</dd></dl>
 <p> <code>Average latency</code> </p>
 <dl>
-<dt>
-</dt><dd> The average time between sending the query and receiving a response, for queries sent in this time interval</dd></dl>
+<dd> The average time between sending the query and receiving a response, for queries sent in this time interval</dd></dl>
 <h2>AUTHOR</h2>
 <p> Nominum, Inc.</p>
 <h2>SEE ALSO</h2>

@@ -24,8 +24,7 @@ description: "user_caps – user-defined terminfo capabilities"
 &nbsp;.IP&nbsp;&bull;&nbsp;4 In SVr4 curses and ncurses, the terminal database is defined at compile-time using a text file which lists the different terminal capabilities.</dd>
 <dd>In principle, the text-file can be extended, but doing this requires recompiling and reinstalling the library. The text-file used in ncurses for terminal capabilities includes details for various systems past the documented X/Open Curses features. For example, ncurses supports these capabilities in each configuration:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>memory_lock</dt>
 <dd>(meml) lock memory above cursor</dd>
 <dt>memory_unlock</dt>
@@ -46,8 +45,7 @@ description: "user_caps – user-defined terminfo capabilities"
 <h3>Recognized capabilities</h3>
 <p>The ncurses library uses the user-definable capabilities. While the terminfo database may have other extensions, ncurses makes explicit checks for these:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>AX</dt>
 <dd><i>boolean</i>, asserts that the terminal interprets SGR 39 and SGR 49 by resetting the foreground and background color, respectively, to the default.</dd>
 <dd>This is a feature recognized by the <code>screen</code> program as well.</dd>
@@ -58,8 +56,7 @@ description: "user_caps – user-defined terminfo capabilities"
 <dd><i>boolean</i>, <i>number</i> <code>or</code> <i>string</i>, to assert that the <code>set_a_foreground</code> and <code>set_a_background</code> capabilities correspond to <i>direct colors</i>, using an RGB (red/green/blue) convention. This capability allows the <code>color_content</code> function to return appropriate values without requiring the application to initialize colors using <code>init_color</code>.</dd>
 <dd>The capability type determines the values which ncurses sees:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>boolean</i></dt>
 <dd>implies that the number of bits for red, green and blue are the same. Using the maximum number of colors, ncurses adds two, divides that sum by three, and assigns the result to red, green and blue in that order.</dd>
 <dd>If the number of bits needed for the number of colors is not a multiple of three, the blue (and green) components lose in comparison to red.</dd>
@@ -81,8 +78,7 @@ description: "user_caps – user-defined terminfo capabilities"
 <dd>The terminal database building blocks for this mouse feature also have an experimental capability <i>xm</i>. The &#8220;xm&#8221; capability describes the mouse response. Currently there is no interpreter which would use this information to make the mouse support completely data-driven.</dd>
 <dd><i>xm</i> shows the format of the mouse responses. In this experimental capability, the parameters are</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>p1</i></dt>
 <dd>y-ordinate</dd>
 <dt><i>p2</i></dt>

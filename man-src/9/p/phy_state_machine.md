@@ -4,6 +4,7 @@ name: "phy_state_machine"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_state_machine/"
+description: "phy_state_machine - Handle the state machine"
 ---
 
 phy_state_machine - Handle the state machine
@@ -15,7 +16,7 @@ phy_state_machine - Handle the state machine
 <h2>Arguments</h2>
 
 <i>work</i>
-<dl><dd></dd><dd>work_struct that describes the work to be done</dd></dl>
+<dl><dd>work_struct that describes the work to be done</dd></dl>
 
 <h2>Copyright</h2>
 

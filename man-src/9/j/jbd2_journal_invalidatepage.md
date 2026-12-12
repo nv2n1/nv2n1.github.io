@@ -13,8 +13,7 @@ description: "jbd2_journal_invalidatepage –"
 <h2>Arguments</h2>
 <p><i>journal</i></p>
 <dl>
-<dd>
-</dd><dd>journal to use for flush&#8230;</dd></dl>
+<dd>journal to use for flush&#8230;</dd></dl>
 <p> <i>page</i></p>
 <dl>
 <dd>page to flush</dd></dl>

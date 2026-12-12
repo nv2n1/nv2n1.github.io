@@ -4,6 +4,7 @@ name: "std_mu"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std_mu/"
+description: "std::_Mu< _Arg, _IsBindExp, _IsPlaceholder > -"
 ---
 
 std::_Mu&lt; _Arg, _IsBindExp, _IsPlaceholder &gt; -

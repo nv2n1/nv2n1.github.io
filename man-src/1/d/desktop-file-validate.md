@@ -10,7 +10,7 @@ description: "desktop-file-validate – Validate desktop entry files"
 
 <p> desktop-file-validate &#8211; Validate desktop entry files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>desktop-file-validate [&#8211;no-hints] [&#8211;no-warn-deprecated] [&#8211;warn-kde] FILE&#8230;</code></p>
+<p> <code>desktop-file-validate [--no-hints] [--no-warn-deprecated] [--warn-kde] FILE&#8230;</code></p>
 <h2>DESCRIPTION</h2>
 <p> The <i>desktop-file-validate</i> program is a tool to validate desktop entry files according to the Desktop Entry specification 1.4. </p>
 <p> The specification describes a file format to provide information such as name, icon and description for an application. Such a file can then be used as an application launcher and to display the application in the applications menu. </p>

@@ -4,6 +4,7 @@ name: "ncl_cssgrid"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cssgrid/"
+description: "CSSGRID - tension spline interpolation on a sphere."
 ---
 
 CSSGRID - tension spline interpolation on a sphere.

@@ -20,7 +20,7 @@ description: "nmbscan – NMB/SMB network scanner"
 <p> It can discover all the NMB/SMB/NetBIOS/Windows hosts on a local area network by using the hosts lists maintained by master browsers.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>
  Show summary of options.</dd>
 <dt><code>-L</code></dt>

@@ -4,6 +4,7 @@ name: "xgetfeedbackcontrol"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xgetfeedbackcontrol/"
+description: "XGetFeedbackControl, XChangeFeedbackControl - query and change input device feedbacks"
 ---
 
 XGetFeedbackControl, XChangeFeedbackControl - query and change input device feedbacks 

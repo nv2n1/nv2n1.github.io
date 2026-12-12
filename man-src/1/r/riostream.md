@@ -5,6 +5,7 @@ name: "riostream"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-riostream/"
+description: "riostream - zero-copy streaming over RDMA ping-pong test."
 ---
 
 riostream - zero-copy streaming over RDMA ping-pong test.

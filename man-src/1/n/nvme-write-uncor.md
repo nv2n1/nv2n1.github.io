@@ -5,6 +5,7 @@ name: "nvme-write-uncor"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-write-uncor/"
+description: "nvme-write-uncor - Send an NVMe write uncorrectable command, return results"
 ---
 
 nvme-write-uncor - Send an NVMe write uncorrectable command, return results 
@@ -29,8 +30,7 @@ nvme - write - zeroes&lt;device&gt;[--start - block = &lt;slba&gt; | -s&lt;slba&
 
  --start-block=&lt;slba&gt;, -s &lt;slba&gt;
 <dl>
-<dt>
-</dt><dd> Start block.</dd></dl>
+<dd> Start block.</dd></dl>
 
 <h2>EXAMPLES</h2>
 

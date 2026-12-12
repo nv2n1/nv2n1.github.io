@@ -12,8 +12,7 @@ description: "serialver – The Serial Version Command"
 <h2>Synopsis</h2>
 <pre><code>serialver</code> [ options ] [ classnames ]</pre>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>options</dt>
 <dd>Command-line options, as specified in this document.</dd>
 <dt>classnames</dt>
@@ -41,4 +40,4 @@ description: "serialver – The Serial Version Command"
 </dl>
 <h2>See Also</h2>
 <p><i>java.io.ObjectStreamClass</i> @ <a rel="nofollow" href="http://java.sun.com/javase/6/docs/api/java/io/objectstreamclass.html">http://java.sun.com/javase/6/docs/api/java/io/objectstreamclass.html</a> </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

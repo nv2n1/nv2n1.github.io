@@ -63,12 +63,12 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;0 deg = 0 rad (using binder) 0 rad (using lambda)<br/>
-&nbsp;<wbr>&nbsp;30 deg = 0.523599 rad (using binder) 0.523599 rad (using lambda)<br/>
-&nbsp;<wbr>&nbsp;45 deg = 0.785398 rad (using binder) 0.785398 rad (using lambda)<br/>
-&nbsp;<wbr>&nbsp;60 deg = 1.0472 rad (using binder) 1.0472 rad (using lambda)<br/>
-&nbsp;<wbr>&nbsp;90 deg = 1.5708 rad (using binder) 1.5708 rad (using lambda)<br/>
-&nbsp;<wbr>&nbsp;180 deg = 3.14159 rad (using binder) 3.14159 rad (using lambda)</p>
+<p>&nbsp;&nbsp;0 deg = 0 rad (using binder) 0 rad (using lambda)<br/>
+&nbsp;&nbsp;30 deg = 0.523599 rad (using binder) 0.523599 rad (using lambda)<br/>
+&nbsp;&nbsp;45 deg = 0.785398 rad (using binder) 0.785398 rad (using lambda)<br/>
+&nbsp;&nbsp;60 deg = 1.0472 rad (using binder) 1.0472 rad (using lambda)<br/>
+&nbsp;&nbsp;90 deg = 1.5708 rad (using binder) 1.5708 rad (using lambda)<br/>
+&nbsp;&nbsp;180 deg = 3.14159 rad (using binder) 3.14159 rad (using lambda)</p>
 <h2>See also</h2>
 <p>bind1st binds one argument to a binary function<br/>
 bind2nd <i>(function template)</i><br/>

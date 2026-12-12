@@ -5,6 +5,7 @@ name: "nvme-help"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-help/"
+description: "nvme-help - Help information."
 ---
 
 nvme-help - Help information. 
@@ -34,11 +35,9 @@ nvme-help - Help information.
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Show help for nvme smart log: 
+<dd> &bull; Show help for nvme smart log: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme help smart-log
 </pre></dd></dl>
  

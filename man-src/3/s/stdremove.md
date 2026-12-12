@@ -4,6 +4,7 @@ name: "stdremove"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdremove/"
+description: "std::remove - std::remove"
 ---
 
 std::remove - std::remove
@@ -52,15 +53,15 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;a 
-&nbsp;<wbr>&nbsp;Error opening deleted file: No such file or directory
+&nbsp;&nbsp;a 
+&nbsp;&nbsp;Error opening deleted file: No such file or directory
 
 <h2>See also</h2>
 
 remove removes a file or empty directory 
 remove_all removes a file or directory and all its contents, recursively 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 
 <i>(C++17)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;renames a file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;renames a file 
 rename <i>(function)</i> 

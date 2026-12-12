@@ -10,7 +10,7 @@ description: "dnssec-coverage – checks future DNSKEY coverage for a zone"
 <p>dnssec-coverage &#8211; checks future DNSKEY coverage for a zone</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>dnssec-coverage</code> [<code>-K&nbsp;<wbr></code><i>directory</i>] [<code>-f&nbsp;<wbr></code><i>file</i>] [<code>-d&nbsp;<wbr></code><i>DNSKEY TTL</i>] [<code>-m&nbsp;<wbr></code><i>max TTL</i>] [<code>-r&nbsp;<wbr></code><i>interval</i>] [<code>-c&nbsp;<wbr></code><i>compilezone path</i>] [zone]</dt></dl>
+<dt> <code>dnssec-coverage</code> [<code>-K&nbsp;</code><i>directory</i>] [<code>-f&nbsp;</code><i>file</i>] [<code>-d&nbsp;</code><i>DNSKEY TTL</i>] [<code>-m&nbsp;</code><i>max TTL</i>] [<code>-r&nbsp;</code><i>interval</i>] [<code>-c&nbsp;</code><i>compilezone path</i>] [zone]</dt></dl>
 <h2>Description</h2>
 <p><code>dnssec-coverage</code></p>
 <dd>verifies that the DNSSEC keys for a given zone or a set of zones have timing metadata set properly to ensure no future lapses in DNSSEC coverage. </dd>

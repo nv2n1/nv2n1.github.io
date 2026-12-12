@@ -24,7 +24,7 @@ description: "chptrf.f –"
  where U (or L) is a product of permutation and unit upper (lower)
  triangular matrices, and D is Hermitian and block diagonal with
  1-by-1 and 2-by-2 diagonal blocks.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -62,7 +62,7 @@ description: "chptrf.f –"
  has been completed, but the block diagonal matrix D is
  exactly singular, and division by zero will occur if it
  is used to solve a system of equations.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -103,7 +103,7 @@ description: "chptrf.f –"
  If s = 1, D(k) overwrites A(k,k), and v overwrites A(k+1:n,k).
  If s = 2, the lower triangle of D(k) overwrites A(k,k), A(k+1,k),
  and A(k+1,k+1), and v overwrites A(k+2:n,k:k+1).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl COMPACT>
 <dd>J. Lewis, Boeing Computer Services Company</dd></dl>

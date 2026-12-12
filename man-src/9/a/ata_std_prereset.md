@@ -13,8 +13,7 @@ description: "ata_std_prereset – prepare for reset"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>ATA link to be reset</dd></dl>
+<dd>ATA link to be reset</dd></dl>
 <p> <i>deadline</i></p>
 <dl>
 <dd>deadline jiffies for the operation</dd></dl>

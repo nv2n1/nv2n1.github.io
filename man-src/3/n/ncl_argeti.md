@@ -4,6 +4,7 @@ name: "ncl_argeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_argeti/"
+description: "ARGETI - Retrieves the integer value of an Areas parameter."
 ---
 
 ARGETI - Retrieves the integer value of an Areas parameter. 

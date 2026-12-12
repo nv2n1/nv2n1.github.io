@@ -4,6 +4,7 @@ name: "residualnorm"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-residualnorm/"
+description: "QuantLib::NonLinearLeastSquare - Non-linear least-square method."
 ---
 
 QuantLib::NonLinearLeastSquare - Non-linear least-square method. 

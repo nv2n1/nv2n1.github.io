@@ -10,32 +10,32 @@ description: "chown – change file owner and group"
 
 <p> chown &#8211; change file owner and group </p>
 <h2>SYNOPSIS</h2>
-<p> <code>chown</code> [<i>,OPTION/</i>]&#8230; [<i>,OWNER/</i>][<i>,:/</i>[<i>,GROUP/</i>]] <i>,FILE/</i>&#8230;<br/>
- <code>chown</code> [<i>,OPTION/</i>]&#8230; <i>,&#8211;reference=RFILE FILE/</i>&#8230;</p>
+<p> <code>chown</code> [<i>OPTION</i>]&#8230; [<i>OWNER</i>][<i>:</i>[<i>GROUP</i>]] <i>FILE</i>&#8230;<br/>
+ <code>chown</code> [<i>OPTION</i>]&#8230; <i>&#8211;reference=RFILE FILE</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> This manual page documents the GNU version of <code>chown</code>. <code>chown</code> changes the user and/or group ownership of each given file. If only an owner (a user name or numeric user ID) is given, that user is made the owner of each given file, and the files&#8217; group is not changed. If the owner is followed by a colon and a group name (or numeric group ID), with no spaces between them, the group ownership of the files is changed as well. If a colon but no group name follows the user name, that user is made the owner of the files and the group of the files is changed to that user&#8217;s login group. If the colon and group are given, but the owner is omitted, only the group of the files is changed; in this case, <code>chown</code> performs the same function as <code>chgrp</code>. If only a colon is given, or if the entire operand is empty, neither the owner nor the group is changed.</p>
 <h2>OPTIONS</h2>
-<p> Change the owner and/or group of each FILE to OWNER and/or GROUP. With <code>&#8211;reference</code>, change the owner and group of each FILE to those of RFILE.</p>
+<p> Change the owner and/or group of each FILE to OWNER and/or GROUP. With <code>--reference</code>, change the owner and group of each FILE to those of RFILE.</p>
 <dl>
-<dt><code>-c</code>, <code>&#8211;changes</code></dt>
+<dt><code>-c</code>, <code>--changes</code></dt>
 <dd> like verbose but report only when a change is made</dd>
-<dt><code>-f</code>, <code>&#8211;silent</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-f</code>, <code>--silent</code>, <code>--quiet</code></dt>
 <dd> suppress most error messages</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> output a diagnostic for every file processed</dd>
-<dt><code>&#8211;dereference</code></dt>
+<dt><code>--dereference</code></dt>
 <dd> affect the referent of each symbolic link (this is the default), rather than the symbolic link itself</dd>
-<dt><code>-h</code>, <code>&#8211;no-dereference</code></dt>
+<dt><code>-h</code>, <code>--no-dereference</code></dt>
 <dd> affect symbolic links instead of any referenced file (useful only on systems that can change the ownership of a symlink)</dd>
-<dt><code>&#8211;from</code>=<i>,CURRENT_OWNER/</i>:CURRENT_GROUP</dt>
+<dt><code>--from</code>=<i>CURRENT_OWNER</i>:CURRENT_GROUP</dt>
 <dd> change the owner and/or group of each file only if its current owner and/or group match those specified here. Either may be omitted, in which case a match is not required for the omitted attribute</dd>
-<dt><code>&#8211;no-preserve-root</code></dt>
+<dt><code>--no-preserve-root</code></dt>
 <dd> do not treat &#8216;/&#8217; specially (the default)</dd>
-<dt><code>&#8211;preserve-root</code></dt>
+<dt><code>--preserve-root</code></dt>
 <dd> fail to operate recursively on &#8216;/&#8217;</dd>
-<dt><code>&#8211;reference</code>=<i>,RFILE/</i></dt>
+<dt><code>--reference</code>=<i>RFILE</i></dt>
 <dd> use RFILE&#8217;s owner and group rather than specifying OWNER:GROUP values</dd>
-<dt><code>-R</code>, <code>&#8211;recursive</code></dt>
+<dt><code>-R</code>, <code>--recursive</code></dt>
 <dd> operate on files and directories recursively</dd></dl>
 <p> The following options modify how a hierarchy is traversed when the <code>-R</code> option is also specified. If more than one is specified, only the final one takes effect.</p>
 <dl>
@@ -45,9 +45,9 @@ description: "chown – change file owner and group"
 <dd> traverse every symbolic link to a directory encountered</dd>
 <dt><code>-P</code></dt>
 <dd> do not traverse any symbolic links (default)</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> Owner is unchanged if missing. Group is unchanged if missing, but changed to login group if implied by a &#8216;:&#8217; following a symbolic OWNER. OWNER and GROUP may be numeric as well as symbolic.</p>
 <h2>EXAMPLES</h2>

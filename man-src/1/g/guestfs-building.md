@@ -66,26 +66,21 @@ description: "guestfs-building – How to build libguestfs from source"
 <dt>Perl</dt>
 <dd> <i>Required</i>. Various build steps and tests are written in Perl. Perl is not needed at runtime except if you need to run a small number of virt tools which are still written in Perl.</dd>
 <dt>Perl &quot;Pod::Man&quot;</dt>
-<dd>
-</dd><dt>Perl &quot;Pod::Simple&quot;</dt>
+<dt>Perl &quot;Pod::Simple&quot;</dt>
 <dd> <i>Required</i>. Part of Perl core.</dd>
 <dt>OCaml ≥ 4.01</dt>
-<dd>
-</dd><dt>OCaml findlib</dt>
+<dt>OCaml findlib</dt>
 <dd> <i>Required</i>.</dd>
 <dt>autoconf</dt>
-<dd>
-</dd><dt>automake</dt>
-<dd>
-</dd><dt>gettext</dt>
+<dt>automake</dt>
+<dt>gettext</dt>
 <dd> <i>Required</i> if compiling from git. Optional if compiling from tarball.</dd>
 <dt>cpio</dt>
 <dd> <i>Required</i>.</dd>
 <dt>gperf</dt>
 <dd> <i>Required</i>.</dd>
 <dt>flex</dt>
-<dd>
-</dd><dt>bison</dt>
+<dt>bison</dt>
 <dd> <i>Required</i>.</dd>
 <dt>Perl-compatible Regular Expressions (PCRE) library</dt>
 <dd> <i>Required</i>.</dd>
@@ -104,8 +99,7 @@ description: "guestfs-building – How to build libguestfs from source"
 <dt>po4a</dt>
 <dd> <i>Required</i> if compiling from git. Optional if compiling from tarball.</dd>
 <dt>hivex ≥ 1.2.7</dt>
-<dd>
-</dd><dt>ocaml-hivex</dt>
+<dt>ocaml-hivex</dt>
 <dd> <i>Required</i>. ocaml-hivex is the OCaml binding for hivex, which is required when building the daemon.</dd>
 <dt>libmagic</dt>
 <dd> <i>Required</i>. This is the library used by the <code><a href="/docs/linux/man/1-file/">file</a></code>(1) command.</dd>
@@ -144,8 +138,7 @@ description: "guestfs-building – How to build libguestfs from source"
 <dt>static glibc</dt>
 <dd> Optional. Used only for testing.</dd>
 <dt>qemu-nbd</dt>
-<dd>
-</dd><dt>nbdkit</dt>
+<dt>nbdkit</dt>
 <dd> Optional. qemu-nbd is used for testing. </dd>
 <p> <code><a href="/docs/linux/man/1-virt-p2v/">virt-p2v</a></code>(1) requires either qemu-nbd or nbdkit, but these only need to be present on the virt-p2v ISO, they do not need to be installed at compile time.</p>
 <dt>uml_mkcow</dt>
@@ -165,8 +158,7 @@ description: "guestfs-building – How to build libguestfs from source"
 <p> If the D-Bus low level C API is available, virt-p2v can send a D-Bus message to logind to inhibit power saving (sleep, suspend, etc) during P2V conversions. </p>
 <p> If this API is not available at build time, then very long conversions might be interrupted if the physical machine goes to sleep.</p>
 <dt>zip</dt>
-<dd>
-</dd><dt>unzip</dt>
+<dt>unzip</dt>
 <dd> Optional. Used by virt-v2v to handle OVA files.</dd>
 <dt>python-evtx</dt>
 <dd> Optional. Used by <code><a href="/docs/linux/man/1-virt-log/">virt-log</a></code>(1) to parse Windows Event Log files.</dd>
@@ -177,40 +169,32 @@ description: "guestfs-building – How to build libguestfs from source"
 <dt>ocaml-libvirt ≥ 0.6.1.5</dt>
 <dd> Optional. For building the optional virt-v2v test harness.</dd>
 <dt>Perl &quot;Module::Build&quot; ≥ 0.19</dt>
-<dd>
-</dd><dt>Perl &quot;Test::More&quot;</dt>
+<dt>Perl &quot;Test::More&quot;</dt>
 <dd> Optional. Used to build and test the Perl bindings.</dd>
 <dt>Python ≥ 2.2</dt>
 <dd> Optional. Used to build the Python bindings. For building Python 2 or Python 3 bindings, see &#8220;BUILDING PYTHON 2 AND PYTHON 3 BINDINGS&#8221; below.</dd>
 <dt>Python &quot;unittest&quot;</dt>
 <dd> Optional. Used to run the Python testsuite.</dd>
 <dt>Ruby</dt>
-<dd>
-</dd><dt>rake</dt>
-<dd>
-</dd><dt>rubygem-minitest</dt>
-<dd>
-</dd><dt>rubygem-rdoc</dt>
+<dt>rake</dt>
+<dt>rubygem-minitest</dt>
+<dt>rubygem-rdoc</dt>
 <dd> Optional. Used to build the Ruby bindings.</dd>
 <dt>Java ≥ 1.6</dt>
 <dd> Optional. Java, JNI and jpackage-utils are needed for building Java bindings.</dd>
 <dt>GHC</dt>
 <dd> Optional. Used to build the Haskell bindings.</dd>
 <dt>PHP</dt>
-<dd>
-</dd><dt>phpize</dt>
+<dt>phpize</dt>
 <dd> Optional. Used to build the PHP bindings.</dd>
 <dt>glib2</dt>
-<dd>
-</dd><dt>gobject-introspection</dt>
-<dd>
-</dd><dt>gjs</dt>
+<dt>gobject-introspection</dt>
+<dt>gjs</dt>
 <dd> Optional. Used to build and test the GObject bindings.</dd>
 <dt>LUA</dt>
 <dd> Optional. Used to build the LUA bindings.</dd>
 <dt>Erlang</dt>
-<dd>
-</dd><dt>erl_interface</dt>
+<dt>erl_interface</dt>
 <dd> Optional. Used to build the Erlang bindings.</dd>
 <dt>golang ≥ 1.1.1</dt>
 <dd> Optional. Used to build the Go bindings.</dd>
@@ -325,63 +309,53 @@ description: "guestfs-building – How to build libguestfs from source"
 </pre>
 <p> to list them all. This section covers some of the more important ones.</p>
 <dl>
-<dt><code>&#8211;disable-appliance &#8211;disable-daemon</code></dt>
+<dt><code>--disable-appliance --disable-daemon</code></dt>
 <dd> See &#8220;USING A PREBUILT BINARY APPLIANCE&#8221; below.</dd>
-<dt><code>&#8211;disable-erlang</code></dt>
-<dd>
-</dd><dt><code>&#8211;disable-gobject</code></dt>
-<dd>
-</dd><dt><code>&#8211;disable-golang</code></dt>
-<dd>
-</dd><dt><code>&#8211;disable-haskell</code></dt>
-<dd>
-</dd><dt><code>&#8211;disable-lua</code></dt>
-<dd>
-</dd><dt><code>&#8211;disable-ocaml</code></dt>
-<dd>
-</dd><dt><code>&#8211;disable-perl</code></dt>
-<dd>
-</dd><dt><code>&#8211;disable-php</code></dt>
-<dd>
-</dd><dt><code>&#8211;disable-python</code></dt>
-<dd>
-</dd><dt><code>&#8211;disable-ruby</code></dt>
+<dt><code>--disable-erlang</code></dt>
+<dt><code>--disable-gobject</code></dt>
+<dt><code>--disable-golang</code></dt>
+<dt><code>--disable-haskell</code></dt>
+<dt><code>--disable-lua</code></dt>
+<dt><code>--disable-ocaml</code></dt>
+<dt><code>--disable-perl</code></dt>
+<dt><code>--disable-php</code></dt>
+<dt><code>--disable-python</code></dt>
+<dt><code>--disable-ruby</code></dt>
 <dd> Disable specific language bindings, even if <tt>&quot;./configure&quot;</tt> finds all the necessary libraries are installed so that they could be compiled. </dd>
 <p> Note that disabling OCaml (bindings) or Perl will have the knock-on effect of disabling parts of the test suite and some tools. </p>
 <p> OCaml is required to build libguestfs and this requirement cannot be removed. Using <i>&#8211;disable-ocaml</i> only disables the bindings and OCaml tools.</p>
-<dt><code>&#8211;disable-fuse</code></dt>
+<dt><code>--disable-fuse</code></dt>
 <dd> Disable FUSE support in the API and the <code><a href="/docs/linux/man/1-guestmount/">guestmount</a></code>(1) tool.</dd>
-<dt><code>&#8211;disable-gnulib-tests</code></dt>
+<dt><code>--disable-gnulib-tests</code></dt>
 <dd> On some platforms the GNUlib test suite can be flaky. This disables it, since errors in the GNUlib test suite are often not important.</dd>
-<dt><code>&#8211;disable-static</code></dt>
+<dt><code>--disable-static</code></dt>
 <dd> Don't build a static linked version of the libguestfs library.</dd>
-<dt><code>&#8211;enable-install-daemon</code></dt>
+<dt><code>--enable-install-daemon</code></dt>
 <dd> Normally <code>guestfsd</code>(8) is not installed by <tt>&quot;make install&quot;</tt>, since that wouldn&#8217;t be useful (instead it is &#8220;installed&#8221; inside the supermin appliance). However if packagers are building &#8220;libguestfs live&#8221; then they should use this option.</dd>
-<dt><code>&#8211;enable-werror</code></dt>
+<dt><code>--enable-werror</code></dt>
 <dd> This turns compiler warnings into errors (ie. <tt>&quot;-Werror&quot;</tt>). Use this for development, especially when submitting patches. It should generally <i>not</i> be used for production or distro builds.</dd>
-<dt><code>&#8211;with-default-backend=libvirt</code></dt>
+<dt><code>--with-default-backend=libvirt</code></dt>
 <dd> This controls the default method that libguestfs uses to run qemu (see &#8220;BACKEND&#8221; in <code>guestfs</code>(3)). If not specified, the default backend is <tt>&quot;direct&quot;</tt>, which means libguestfs runs qemu directly. </dd>
 <p> Fedora and Red Hat Enterprise Linux (RHEL) ≥ 7 use this flag to change the default backend to <tt>&quot;libvirt&quot;</tt>, because (especially in RHEL) the policy is not to allow any program to run qemu except via libvirt. </p>
 <p> Note that despite this setting, all backends are built into libguestfs, and you can override the backend at runtime by setting the <tt>$LIBGUESTFS_BACKEND</tt> environment variable (or using API methods).</p>
-<dt><code>&#8211;with-distro=REDHAT|DEBIAN|&#8230;</code></dt>
+<dt><code>--with-distro=REDHAT|DEBIAN|&#8230;</code></dt>
 <dd> Libguestfs needs to know which Linux distro is in use so it can choose package names for the appliance correctly (see for example <i>appliance/packagelist.in</i>). It normally does this automatically. </dd>
 <p> However if you can building or packaging libguestfs on a new distro then you can use <i>&#8211;with-distro</i> to specify that the distro is similar to an existing one (eg. <i>&#8211;with-distro=REDHAT</i> if the distro is a new Red Hat or CentOS derivative). </p>
 <p> Note that if your distro is completely new then it may still require upstream modifications.</p>
-<dt><code>&#8211;with-extra=&quot;</code><i>distroname</i>=<i>version</i>,libvirt,&#8230;<code>&quot;</code></dt>
-<dd>
-</dd><dt><code>&#8211;with-extra=&quot;local&quot;</code></dt>
+<dt><code>--with-extra=&quot;</code><i>distroname</i>=<i>version</i>,libvirt,&#8230;<code>&quot;</code></dt>
+<dt><code>--with-extra=&quot;local&quot;</code></dt>
 <dd> This option controls the &#8220;extra&#8221; field returned by &#8220;guestfs_version&#8221; in <code>guestfs</code>(3) and also printed by virt tools&#8217; <i>&#8211;version</i> option. It is a free text field, but a good idea is to encode a comma-separated list of facts such as the distro name and version, whether libvirt is the default backend, and anything else that may help with debugging problems raised by users. </dd>
 <p> For custom and/or local builds, this can be set to <tt>&quot;local&quot;</tt> to indicate this is <i>not</i> a distro build.</p>
-<dt><code>&#8211;without-libvirt</code></dt>
+<dt><code>--without-libvirt</code></dt>
 <dd> Compile libguestfs without libvirt support, even if libvirt development libraries are installed.</dd>
-<dt><code>&#8211;with-gtk=2</code></dt>
+<dt><code>--with-gtk=2</code></dt>
 <dd> This option forces virt-p2v to be built against Gtk 2, which is currently the most widely tested configuration.</dd>
-<dt><code>&#8211;with-qemu=&quot;</code>bin1 bin2 &#8230;<code>&quot;</code></dt>
+<dt><code>--with-qemu=&quot;</code>bin1 bin2 &#8230;<code>&quot;</code></dt>
 <dd> Provide an alternate qemu binary (or list of binaries). This can be overridden at runtime by setting the <tt>&quot;LIBGUESTFS_HV&quot;</tt> environment variable.</dd>
-<dt><code>&#8211;with-supermin-packager-config=</code><i>yum.conf</i></dt>
+<dt><code>--with-supermin-packager-config=</code><i>yum.conf</i></dt>
 <dd> This passes the <i>&#8211;packager-config</i> option to <code><a href="/docs/linux/man/1-supermin/">supermin</a></code>(1). </dd>
 <p> The most common use for this is to build the appliance using an alternate repository (instead of using the installed yum/dnf/apt/etc configuration to find and download packages). You might need to use this if you want to build libguestfs without having a network connection. Examples of using this can be found in the Fedora <tt>&quot;libguestfs.spec&quot;</tt> file (see &#8220;BUILDING A PACKAGE FOR FEDORA&#8221; below for resources).</p>
-<dt><code>&#8211;with-supermin-extra-options=&quot;</code>&#8211;opt1 &#8211;opt2 &#8230;<code>&quot;</code></dt>
+<dt><code>--with-supermin-extra-options=&quot;</code>&#8211;opt1 &#8211;opt2 &#8230;<code>&quot;</code></dt>
 <dd> Pass additional options to <code><a href="/docs/linux/man/1-supermin/">supermin</a></code>(1). See <i>appliance/make.sh.in</i> to understand precisely what this does.</dd>
 <dt><code>PYTHON</code></dt>
 <dd> This environment variable may be set to point to a python binary (eg. <tt>&quot;python3&quot;</tt>). When <tt>&quot;./configure&quot;</tt> runs, it inspects this python binary to find the version of Python, the location of Python libraries and so on. See &#8220;BUILDING PYTHON 2 AND PYTHON 3 BINDINGS&#8221; below.</dd>

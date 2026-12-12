@@ -36,7 +36,7 @@ description: "camlp5 – Pre-Precessor-Pretty-Printer for OCaml mkcamlp5 – Cre
 <p> The load options select parsing and printing actions recorded in OCaml object files (ending with .cmo or .cma). Several usage of these options are authorized. They must precede the other options. </p>
 <p> An optionnal <code>&#8212;</code> may end the load options. </p>
 <dl>
-<dt><code>-I&nbsp;<wbr></code><i>directory</i></dt>
+<dt><code>-I&nbsp;</code><i>directory</i></dt>
 <dd> Add <i>directory</i> in the search path for files loaded. Unless the option -nolib is used, the camlp5 library directory is appended to the path. Warning: there is no automatic search in the current directory: add &quot;-I .&quot; for this.</dd>
 <dt><code>-where</code></dt>
 <dd> Print camlp5 library directory name and exit.</dd>
@@ -50,9 +50,9 @@ description: "camlp5 – Pre-Precessor-Pretty-Printer for OCaml mkcamlp5 – Cre
 <dl>
 <dt><i>file</i></dt>
 <dd> Treat <i>file</i> as an interface file if it ends with .mli and as an implementation file if it ends with .ml. </dd>
-<dt><code>-intf&nbsp;<wbr></code><i>file</i></dt>
+<dt><code>-intf&nbsp;</code><i>file</i></dt>
 <dd> Treat <i>file</i> as an interface file, whatever its extension.</dd>
-<dt><code>-impl&nbsp;<wbr></code><i>file</i></dt>
+<dt><code>-impl&nbsp;</code><i>file</i></dt>
 <dd> Treat <i>file</i> as an implementation file, whatever its extension.</dd>
 <dt><code>-unsafe</code></dt>
 <dd> Generate unsafe accesses to arrays and strings.</dd>
@@ -60,9 +60,9 @@ description: "camlp5 – Pre-Precessor-Pretty-Printer for OCaml mkcamlp5 – Cre
 <dd> Do not compile assertion checks.</dd>
 <dt><code>-verbose</code></dt>
 <dd> More verbose in parsing errors.</dd>
-<dt><code>-QD&nbsp;<wbr></code><i>file</i></dt>
+<dt><code>-QD&nbsp;</code><i>file</i></dt>
 <dd> Dump in <i>file</i> in case of syntax error in the result of a quotation expansion.</dd>
-<dt><code>-o&nbsp;<wbr></code><i>out-file</i></dt>
+<dt><code>-o&nbsp;</code><i>out-file</i></dt>
 <dd> Print the result on out-file instead of standard output. File is opened with open_out_bin (see OCaml library Pervasives).</dd>
 <dt><code>-v</code></dt>
 <dd> Print the version number and exit.</dd>
@@ -71,15 +71,15 @@ description: "camlp5 – Pre-Precessor-Pretty-Printer for OCaml mkcamlp5 – Cre
 </dl>
 <p> The others options can be extended by loaded object files. The provided files add the following options: </p>
 <dl>
-<dt><code>-l&nbsp;<wbr></code><i>line-length</i></dt>
+<dt><code>-l&nbsp;</code><i>line-length</i></dt>
 <dd> Added by pr_o.cmo and pr_r.cmo: set the line length (default 78).</dd>
-<dt><code>-sep&nbsp;<wbr></code><i>string</i></dt>
+<dt><code>-sep&nbsp;</code><i>string</i></dt>
 <dd> Added by pr_o.cmo and pr_r.cmo: print this string between phrases instead of comments.</dd>
 <dt><code>-no_ss</code></dt>
 <dd> Added by pr_o.cmo: do not print double semicolons</dd>
-<dt><code>-D&nbsp;<wbr></code><i>ident</i></dt>
+<dt><code>-D&nbsp;</code><i>ident</i></dt>
 <dd> Added by pa_macro.cmo: define the ident.</dd>
-<dt><code>-U&nbsp;<wbr></code><i>ident</i></dt>
+<dt><code>-U&nbsp;</code><i>ident</i></dt>
 <dd> Added by pa_macro.cmo: undefine the ident. </dd>
 </dl>
 <h2>PROVIDED FILES</h2>
@@ -152,13 +152,13 @@ description: "camlp5 – Pre-Precessor-Pretty-Printer for OCaml mkcamlp5 – Cre
 <dl>
 <dt><code>CAMLP5PARAM</code></dt>
 <dd> Set the grammars parsing algorithm parameters. This variable must be a sequence of parameter specifications. A parameter specification is a letter optionally followed by an = and a value. There are four possible parameters: </dd>
-<dt><code>b</code>&nbsp;<wbr>(backtrack)</dt>
+<dt><code>b</code>&nbsp;(backtrack)</dt>
 <dd> Set the backtrack algorithm as default.</dd>
-<dt><code>t</code>&nbsp;<wbr>(trace)</dt>
+<dt><code>t</code>&nbsp;(trace)</dt>
 <dd> Trace symbols (terminals and non-terminals) while parsing with backtracking.</dd>
-<dt><code>y</code>&nbsp;<wbr>(trace-stalling)</dt>
+<dt><code>y</code>&nbsp;(trace-stalling)</dt>
 <dd> In backtracking, trace the advance in the input stream (number of unfrozen tokens) and the possible stalling (number of tokens tests).</dd>
-<dt><code>l</code>&nbsp;<wbr>(maximum-stalling)</dt>
+<dt><code>l</code>&nbsp;(maximum-stalling)</dt>
 <dd> Set the maximum stalling value. </dd>
 </dl>
 <h2>FILES</h2>

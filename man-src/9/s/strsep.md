@@ -13,8 +13,7 @@ description: "strsep – Split a string into tokens"
 <h2>Arguments</h2>
 <p><i>s</i></p>
 <dl>
-<dd>
-</dd><dd>The string to be searched</dd></dl>
+<dd>The string to be searched</dd></dl>
 <p> <i>ct</i></p>
 <dl>
 <dd>The characters to search for</dd></dl>

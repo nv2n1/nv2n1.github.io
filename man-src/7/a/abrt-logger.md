@@ -4,6 +4,7 @@ name: "abrt-logger"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-abrt-logger/"
+description: "Logger plugin for abrt(8)"
 ---
 
 Logger plugin for abrt(8)

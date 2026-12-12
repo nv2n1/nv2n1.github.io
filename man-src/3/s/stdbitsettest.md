@@ -4,6 +4,7 @@ name: "stdbitsettest"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbitsettest/"
+description: "std::bitset<N>::test - std::bitset<N>::test"
 ---
 
 std::bitset&lt;N&gt;::test - std::bitset&lt;N&gt;::test
@@ -47,9 +48,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;first set bit at index 4
+&nbsp;&nbsp;first set bit at index 4
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;accesses specific bit 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;accesses specific bit 
 operator[] <i>(public member function)</i> 

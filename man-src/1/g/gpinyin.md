@@ -10,27 +10,23 @@ description: "gpinyin – use Hanyu Pinyin Chinese in roff"
 
 <p> gpinyin &#8211; use Hanyu Pinyin Chinese in roff </p>
 <h2>SYNOPSIS</h2>
-<p> [<i>input-file</i> &#8230;] <code>-h</code> <code>&#8211;help</code> <code>-v</code> <code>&#8211;version</code></p>
+<p> [<i>input-file</i> &#8230;] <code>-h</code> <code>--help</code> <code>-v</code> <code>--version</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>gpinyin</code> is a preprocessor for <code><a href="/docs/linux/man/1-groff/">groff</a></code>(1) that facilitates use of the Hanyu Pinyin <code><a href="/docs/linux/man/7-groff/">groff</a></code>(7) files. Pinyin is a method for writing the Chinese language with the Latin alphabet. The Chinese language consists of more than four hundred syllables, each with one of five different tones. In Pinyin, a syllable is written in the Latin alphabet and a numeric tone indicator can be appended to each syllable. </p>
 <p> Each <i>input-file</i> is a file name or the hyphen-minus character &#8220;-&#8221; to indicate that standard input should be read. As usual, the argument &#8220;&#8211;&#8221; can be used in order to force interpretation of all remaining arguments as file names, even if an <i>input-file</i> argument begins with the hyphen-minus character.</p>
 <h3>Pinyin Sections</h3>
 <p> Pinyin sections in <i>groff</i> files are enclosed by two <code>.pinyin</code> requests with different arguments. The starting request is</p>
 <dl>
-<dt>
-</dt><dd> .pinyin start</dd></dl>
+<dd> .pinyin start</dd></dl>
 <p> or</p>
 <dl>
-<dt>
-</dt><dd> .pinyin begin</dd></dl>
+<dd> .pinyin begin</dd></dl>
 <p> and the ending request is</p>
 <dl>
-<dt>
-</dt><dd> .pinyin stop</dd></dl>
+<dd> .pinyin stop</dd></dl>
 <p> or</p>
 <dl>
-<dt>
-</dt><dd> .pinyin end</dd></dl>
+<dd> .pinyin end</dd></dl>
 <p> .</p>
 <h3>Syllables</h3>
 <p> The spoken Chinese language is based on about 411 <i>syllables</i>; see </p>
@@ -102,16 +98,15 @@ description: "gpinyin – use Hanyu Pinyin Chinese in roff"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h</code></dt>
-<dd> <code>&#8211;help</code> Print usage information and exit.</dd>
+<dd> <code>--help</code> Print usage information and exit.</dd>
 <dt><code>-v</code></dt>
-<dd> <code>&#8211;version</code> Print version information and exit.</dd></dl>
+<dd> <code>--version</code> Print version information and exit.</dd></dl>
 <h2>AUTHORS</h2>
 <p> <code>gpinyin</code> was written by Bernd Warken</p>
 <h2>SEE ALSO</h2>
 <p> Useful documents on the World Wide Web related to Pinyin include</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  &#8220;Pinyin&#8221; (Wikipedia)<br/>
  &#8220;Pinyin table&#8221; (Wikipedia)<br/>
  <i>Pinyin to Unicode</i><br/>

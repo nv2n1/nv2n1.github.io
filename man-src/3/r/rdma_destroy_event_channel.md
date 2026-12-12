@@ -4,6 +4,7 @@ name: "rdma_destroy_event_channel"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_destroy_event_channel/"
+description: "rdma_destroy_event_channel - Close an event communication channel."
 ---
 
 rdma_destroy_event_channel - Close an event communication channel.

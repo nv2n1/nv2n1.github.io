@@ -17,13 +17,13 @@ description: "irexec – run programs with one button press"
 <p> The config string consists of the command to be run. Potential uses are shutting down the computer, starting a dial-up connection etc.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display usage summary</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Display version</dd>
-<dt><code>-d, &#8211;daemon</code></dt>
+<dt><code>-d, --daemon</code></dt>
 <dd> Make irexec fork to background. That way you can easily start irexec from an init script. In this case you should specify a config file on the command line as irexec won&#8217;t be able to find your home directory.</dd>
-<dt><code>-n, &#8211;name &lt;name&gt;</code></dt>
+<dt><code>-n, --name &lt;name&gt;</code></dt>
 <dd> Use this program name instead of the default &#8216;irexec&#8217; as identifier in the lircd.conf file.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>

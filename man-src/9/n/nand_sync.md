@@ -13,8 +13,7 @@ description: "nand_sync – [MTD Interface] sync"
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <h2>Description</h2>
 <p>Sync is actually a wait for chip ready function.</p>
 <h2>Author</h2>

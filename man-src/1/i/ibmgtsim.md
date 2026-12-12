@@ -10,7 +10,7 @@ description: "IBMgtSim – Infiniband Management Simulator"
 <p><code>IBMgtSim</code> &#8211; Infiniband Management Simulator</p>
 <h2>Synopsys</h2>
 <p>IBMgtSim [-h] [-V mod-verb-pair-list] [-l log-file] [-p server-port]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[-w num-threads]&nbsp;<wbr>[-f flow-tcl-file]&nbsp;<wbr>[-s seed]&nbsp;<wbr>-t topology</p>
+&nbsp;&nbsp;[-w num-threads]&nbsp;[-f flow-tcl-file]&nbsp;[-s seed]&nbsp;-t topology</p>
 <h2>Description</h2>
 <p>Simulates the Fabric as defined by the given topology file and start a server to handle MAD requests from clients like OpenSM.</p>
 <h2>Arguments</h2>

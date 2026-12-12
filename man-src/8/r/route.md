@@ -16,13 +16,13 @@ description: "route – show / manipulate the IP routing table"
 <dt><code>route </code></dt>
 <dd>[<code>-v</code>] [<code>-A</code> <i>family</i> |<code>-4</code>|<code>-6</code>] <code>del </code> [<code>-net</code>|<code>-host</code>] <i>target </i> [<code>gw</code> <i>Gw</i>] [<code>netmask</code> <i>Nm</i>] [<code>metric</code> <i>M</i>] [[<code>dev</code>] <i>If</i>]</dd>
 <dt><code>route </code></dt>
-<dd>[<code>-V</code>] [<code>&#8211;version</code>] [<code>-h</code>] [<code>&#8211;help</code>]</dd></dl>
+<dd>[<code>-V</code>] [<code>--version</code>] [<code>-h</code>] [<code>--help</code>]</dd></dl>
 <h2>Description</h2>
 <p><code>Route</code> manipulates the kernel&#8217;s IP routing tables. Its primary use is to set up static routes to specific hosts or networks via an interface after it has been configured with the <code><a href="/docs/linux/man/8-ifconfig/">ifconfig</a></code>(8) program. When the <code>add</code> or <code>del</code> options are used, <code>route</code> modifies the routing tables. Without these options, <code>route</code> displays the current contents of the routing tables. </p>
 <h2>Options</h2>
 <dl>
 <dt><code>-A </code><i>family</i></dt>
-<dd>use the specified address family (eg `inet&#8217;). Use <code>route &#8211;help</code> for a full list. You can use <code>-6 </code> as an alias for <code>&#8211;inet6 </code> and <code>-4 </code> as an alias for <code>-A inet</code> </dd>
+<dd>use the specified address family (eg `inet&#8217;). Use <code>route --help</code> for a full list. You can use <code>-6 </code> as an alias for <code>--inet6 </code> and <code>-4 </code> as an alias for <code>-A inet</code> </dd>
 <dt><code>-F</code></dt>
 <dd>operate on the kernel&#8217;s FIB (Forwarding Information Base) routing table. This is the default.</dd>
 <dt><code>-C</code></dt>

@@ -4,6 +4,7 @@ name: "audit_log_start"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-audit_log_start/"
+description: "audit_log_start - obtain an audit buffer"
 ---
 
 audit_log_start - obtain an audit buffer
@@ -15,7 +16,7 @@ audit_log_start - obtain an audit buffer
 <h2>Arguments</h2>
 
 <i>ctx</i>
-<dl><dd></dd><dd>audit_context (may be NULL)</dd></dl>
+<dl><dd>audit_context (may be NULL)</dd></dl>
  
 
  <i>gfp_mask</i>

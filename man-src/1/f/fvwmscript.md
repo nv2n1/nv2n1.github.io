@@ -174,7 +174,7 @@ Property
 <p> <code>Value</code>: if Value is equal to 1, the box is checked else it is not. </p>
 <p> The size property is ignored </p>
 <dt><code>Rectangle</code>: Display a rectangle.</dt>
-<dd>&nbsp;<wbr>This type of widget can be used to decorate window. </dd>
+<dd>&nbsp;This type of widget can be used to decorate window. </dd>
 <dt><code>SwallowExec</code></dt>
 <dd>This type of widget causes FvwmScript to spawn an process, and capture the first window whose name or resource is equal to Title, and display it in the script window. </dd>
 <p> <code>Title</code>: specify the window name which be captured and displayed in the script window. </p>
@@ -203,10 +203,8 @@ Property
 <p>Here is the description of all instructions. </p>
 <dl>
 <dt>HideWidget <i>id</i> : hide the widget numbered <i>id</i>.</dt>
-<dd>
-</dd><dt>ShowWidget <i>id</i>: show the widget numbered <i>id</i>.</dt>
-<dd>
-</dd><dt>ChangeValue <i>id1 id2</i></dt>
+<dt>ShowWidget <i>id</i>: show the widget numbered <i>id</i>.</dt>
+<dt>ChangeValue <i>id1 id2</i></dt>
 <dd>Set the value of the widget numbered <i>id1</i> to <i>id2</i>. </dd>
 <dt>ChangeMaxValue <i>id1 id2</i></dt>
 <dd>Set the maximum value of the widget numbered <i>id1</i> to <i>id2</i>. </dd>
@@ -243,8 +241,7 @@ Property
 <dt>Set $<i>var</i>={<i>str</i>1} {<i>str2</i>} etc</dt>
 <dd>Concatenate all arguments to a string and set the variable $<i>var</i> to this string. </dd>
 <dt>Quit: quit the program.</dt>
-<dd>
-</dd><dt>SendSignal <i>id1 id2</i></dt>
+<dt>SendSignal <i>id1 id2</i></dt>
 <dd>Send a message numbered <i>id2</i> to widget <i>id1</i>. </dd>
 <dt>SendToScript <i>id_script</i> {<i>str1</i>1} {<i>str2</i>} etc</dt>
 <dd>Send a message to the script identified by id_script. The message is the concatenation of str1, str2&#8230; </dd>
@@ -387,6 +384,6 @@ End</pre>
 <h2>Bugs</h2>
 <p>FvwmScript crashes if widgets are accessed that have not been defined. </p>
 <h2>Author</h2>
-<p>&nbsp;<wbr>Frederic Cordier&nbsp;<wbr>(cordie97 [at] cui.unige.ch or f-cord96 [at] univ-lyon1.fr). </p>
+<p>&nbsp;Frederic Cordier&nbsp;(cordie97 [at] cui.unige.ch or f-cord96 [at] univ-lyon1.fr). </p>
 <h2>Contributor</h2>
-<p>&nbsp;<wbr>Eddy J. Gurney&nbsp;<wbr>(eddy [at] gizmo.aa.ans.net).</p>
+<p>&nbsp;Eddy J. Gurney&nbsp;(eddy [at] gizmo.aa.ans.net).</p>

@@ -4,6 +4,7 @@ name: "ncl_nglogo"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_nglogo/"
+description: "NGLOGO - Draws various NCAR and UCAR logos on a specified workstation."
 ---
 
 NGLOGO - Draws various NCAR and UCAR logos on a specified workstation. 

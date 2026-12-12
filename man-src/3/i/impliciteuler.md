@@ -38,6 +38,6 @@ description: "QuantLib::ImplicitEuler – Backward Euler scheme for finite diffe
  // operator algebra
  Operator operator*(Real, const Operator&amp;);
  Operator operator+(const Operator&amp;, const Operator&amp;);</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for QuantLib from the source code.</p>

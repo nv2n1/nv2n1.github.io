@@ -23,7 +23,7 @@ description: "zlascl.f –"
  result CTO*A(I,J)/CFROM does not over/underflow. TYPE specifies that
  A may be full, upper triangular, lower triangular, upper Hessenberg,
  or banded.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>TYPE</i> </dd>
@@ -74,7 +74,7 @@ description: "zlascl.f –"
 <pre> INFO is INTEGER
  0 - successful exit
  &lt;0 - if INFO = -i, the i-th argument had an illegal value.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

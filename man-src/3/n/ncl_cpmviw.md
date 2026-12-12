@@ -4,6 +4,7 @@ name: "ncl_cpmviw"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpmviw/"
+description: "CPMVIW - Moves the contents of an old integer workspace to a new one."
 ---
 
 CPMVIW - Moves the contents of an old integer workspace to a new one. 

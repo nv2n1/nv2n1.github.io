@@ -10,7 +10,7 @@ description: "sloccount – count source lines of code (SLOC)"
 
 <p> sloccount &#8211; count source lines of code (SLOC)</p>
 <h2>SYNOPSIS</h2>
-<p> <code>sloccount</code> [<code>&#8211;version</code>] [<code>&#8211;cached</code>] [<code>&#8211;append</code>] [ <code>&#8211;datadir</code> <i>directory</i> ] [<code>&#8211;follow</code>] [<code>&#8211;duplicates</code>] [<code>&#8211;crossdups</code>] [<code>&#8211;autogen</code>] [<code>&#8211;multiproject</code>] [<code>&#8211;filecount</code>] [<code>&#8211;wide</code>] [<code>&#8211;details</code>] [ <code>&#8211;effort</code> <i>F</i> <i>E</i> ] [ <code>&#8211;schedule</code> <i>F</i> <i>E</i> ] [ <code>&#8211;personcost</code> <i>cost</i> ] [ <code>&#8211;overhead</code> <i>overhead</i> ] [ <code>&#8211;addlang</code> <i>language</i> ] [ <code>&#8211;addlangall</code> ] [<code>&#8212;</code>] <i>directories</i></p>
+<p> <code>sloccount</code> [<code>--version</code>] [<code>--cached</code>] [<code>--append</code>] [ <code>--datadir</code> <i>directory</i> ] [<code>--follow</code>] [<code>--duplicates</code>] [<code>--crossdups</code>] [<code>--autogen</code>] [<code>--multiproject</code>] [<code>--filecount</code>] [<code>--wide</code>] [<code>--details</code>] [ <code>--effort</code> <i>F</i> <i>E</i> ] [ <code>--schedule</code> <i>F</i> <i>E</i> ] [ <code>--personcost</code> <i>cost</i> ] [ <code>--overhead</code> <i>overhead</i> ] [ <code>--addlang</code> <i>language</i> ] [ <code>--addlangall</code> ] [<code>&#8212;</code>] <i>directories</i></p>
 <h2>DESCRIPTION</h2>
 <p> sloccount counts the physical source lines of code (SLOC) contained in descendants of the specified set of directories. It automatically determines which files are source code files, and it automatically determines the computer language used in each file. By default it summarizes the SLOC results and presents various estimates (such as effort and cost to develop), but its output can be controlled by various options. </p>
 <p> If you give sloccount a list of two or more directories, the counts will be broken up according to that list. There is one important limitation: the basenames of the directories given as parameters must be different, because those names are used to group summary information. Thus, you can&#8217;t run &quot;sloccount /usr/src/hello /usr/local/src/hello&quot;. This limitation only applies to parameters of sloccount &#8211; subdirectories descended from the top directories can have the same basename. </p>
@@ -20,41 +20,41 @@ description: "sloccount – count source lines of code (SLOC)"
 <p> sloccount will normally report estimates of schedule time, effort, and cost, and for single projects it also estimates the average number of active developers. These are merely estimates, not etched in stone; you can modify the parameters used to improve the estimates. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Report the version number of SLOCCount and immediately exit. This option can&#8217;t be usefully combined with any other option. </dd>
-<dt><code>&#8211;cached</code></dt>
+<dt><code>--cached</code></dt>
 <dd> Do not recalculate; instead, use cached results from a previous execution. Without the &#8211;cached or &#8211;append option, sloccount automatically removes the data directory and recreates it. </dd>
-<dt><code>&#8211;append</code></dt>
+<dt><code>--append</code></dt>
 <dd> Do not remove previous calculations from the data directory; instead, add the analysis to the current contents of the data directory. </dd>
-<dt><code>&#8211;datadir</code><i> directory</i></dt>
+<dt><code>--datadir</code><i> directory</i></dt>
 <dd> Store or use cached data in the given data directory; default value is &quot;~/.slocdata&quot;. </dd>
-<dt><code>&#8211;follow</code></dt>
+<dt><code>--follow</code></dt>
 <dd> Follow symbolic links. </dd>
-<dt><code>&#8211;duplicates</code></dt>
+<dt><code>--duplicates</code></dt>
 <dd> Count all duplicates. Normally, if files have equal content (as determined using MD5 hash values), only one is counted. </dd>
-<dt><code>&#8211;crossdups</code></dt>
+<dt><code>--crossdups</code></dt>
 <dd> Count duplicates if they occur in different portions of the breakdown. Thus, if the top directory contains many different projects, and you want the duplicates in different projects to count in each project, choose this option. </dd>
-<dt><code>&#8211;autogen</code></dt>
+<dt><code>--autogen</code></dt>
 <dd> Count source code files that appear to be automatically generated. Normally these are excluded. </dd>
-<dt><code>&#8211;multiproject</code></dt>
+<dt><code>--multiproject</code></dt>
 <dd> The different directories represent different projects; otherwise, it&#8217;s assumed that all of the source code belongs to a single project. This doesn&#8217;t change the total number of files or SLOC values, but it does affect the effort and schedule estimates. Given this option, effort is computed separately for each project (and then summed), and the schedule is the estimated schedule of the largest project. </dd>
-<dt><code>&#8211;filecount</code></dt>
+<dt><code>--filecount</code></dt>
 <dd> Display counts of files instead of SLOC. </dd>
-<dt><code>&#8211;wide</code></dt>
+<dt><code>--wide</code></dt>
 <dd> Display in the &quot;wide&quot; (tab-separated) format. </dd>
-<dt><code>&#8211;details</code></dt>
+<dt><code>--details</code></dt>
 <dd> Display details, that is, results for every source code file. </dd>
-<dt><code>&#8211;effort</code><i> F E</i></dt>
+<dt><code>--effort</code><i> F E</i></dt>
 <dd> Change the factor and exponent for the effort model. Effort (in person-months) is computed as F*(SLOC/1000)^E. </dd>
-<dt><code>&#8211;schedule</code><i> F E</i></dt>
+<dt><code>--schedule</code><i> F E</i></dt>
 <dd> Change the factor and exponent for the schedule model. Schedule (in months) is computed as F*(effort)^E. </dd>
-<dt><code>&#8211;personcost</code><i> cost</i></dt>
+<dt><code>--personcost</code><i> cost</i></dt>
 <dd> Change the average annual salary to <i>cost</i>. </dd>
-<dt><code>&#8211;overhead</code><i> overhead</i></dt>
+<dt><code>--overhead</code><i> overhead</i></dt>
 <dd> Change the overhead value to <i>overhead</i>. Estimated cost is computed as effort * personcost * overhead. </dd>
-<dt><code>&#8211;addlang</code><i> language</i></dt>
+<dt><code>--addlang</code><i> language</i></dt>
 <dd> Add a language not considered by default to be a &#8220;language&#8221; to be reported. Currently the only legal values for language are &quot;makefile&quot;, &quot;sql&quot;, and &quot;html&quot;. These files are not normally included in the SLOC counts, although their SLOCs are internally calculated and they are shown in the file counts. If you want to include more than one such language, do it by passing &#8211;addlang more than once, e.g., &#8211;addlang makefile &#8211;addlang sql. </dd>
-<dt><code>&#8211;addlangall</code></dt>
+<dt><code>--addlangall</code></dt>
 <dd> Add all languages not normally included in final reports. </dd>
 </dl>
 <h2>NOTES</h2>

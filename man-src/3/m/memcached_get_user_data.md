@@ -15,9 +15,8 @@ description: "memcached_get_user_data – libmemcached Documentation"
 <h2>SYNOPSIS</h2>
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
-<dt><code>void *memcached_get_user_data(memcached_st</code><i>&nbsp;<wbr>*ptr</i>)</dt>
-<dd>
-</dd><dt><code>void *memcached_set_user_data(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, void<i>&nbsp;<wbr>*data</i>)</dt>
+<dt><code>void *memcached_get_user_data(memcached_st</code><i>&nbsp;*ptr</i>)</dt>
+<dt><code>void *memcached_set_user_data(memcached_st</code><i>&nbsp;*ptr</i>, void<i>&nbsp;*data</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

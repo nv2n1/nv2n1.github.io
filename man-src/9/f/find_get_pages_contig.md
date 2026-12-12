@@ -13,8 +13,7 @@ description: "find_get_pages_contig – gang contiguous pagecache lookup"
 <h2>Arguments</h2>
 <p><i>mapping</i></p>
 <dl>
-<dd>
-</dd><dd>The address_space to search</dd></dl>
+<dd>The address_space to search</dd></dl>
 <p> <i>index</i></p>
 <dl>
 <dd>The starting page index</dd></dl>

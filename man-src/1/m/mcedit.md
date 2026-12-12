@@ -252,28 +252,22 @@ apples %d oranges %d
 <h2>FILES</h2>
 <p> <i>/usr/share/mc/mc.hlp</i></p>
 <dl>
-<dt>
-</dt><dd> The help file for the program.</dd></dl>
+<dd> The help file for the program.</dd></dl>
 <p> <i>/usr/share/mc/mc.ini</i></p>
 <dl>
-<dt>
-</dt><dd> The default system-wide setup for GNU Midnight Commander, used only if the user&#8217;s own ~/.config/mc/ini file is missing.</dd></dl>
+<dd> The default system-wide setup for GNU Midnight Commander, used only if the user&#8217;s own ~/.config/mc/ini file is missing.</dd></dl>
 <p> <i>/usr/share/mc/mc.lib</i></p>
 <dl>
-<dt>
-</dt><dd> Global settings for the Midnight Commander. Settings in this file affect all users, whether they have ~/.config/mc/ini or not.</dd></dl>
+<dd> Global settings for the Midnight Commander. Settings in this file affect all users, whether they have ~/.config/mc/ini or not.</dd></dl>
 <p> <i>/usr/share/mc/syntax/*</i></p>
 <dl>
-<dt>
-</dt><dd> The default system-wide syntax files for mcedit, used only if the corresponding user&#8217;s own ~/.local/share/mc/mcedit/ file is missing.</dd></dl>
+<dd> The default system-wide syntax files for mcedit, used only if the corresponding user&#8217;s own ~/.local/share/mc/mcedit/ file is missing.</dd></dl>
 <p> <i>~/.config/mc/ini</i></p>
 <dl>
-<dt>
-</dt><dd> User&#8217;s own setup. If this file is present then the setup is loaded from here instead of the system-wide setup file.</dd></dl>
+<dd> User&#8217;s own setup. If this file is present then the setup is loaded from here instead of the system-wide setup file.</dd></dl>
 <p> <i>~/.local/share/mc/mcedit/</i></p>
 <dl>
-<dt>
-</dt><dd> User&#8217;s own directory where block commands are processed and saved and user&#8217;s own syntax files are located.</dd></dl>
+<dd> User&#8217;s own directory where block commands are processed and saved and user&#8217;s own syntax files are located.</dd></dl>
 <h2>LICENSE</h2>
 <p> This program is distributed under the terms of the GNU General Public License as published by the Free Software Foundation. See the built-in help of the Midnight Commander for details on the License and the lack of warranty.</p>
 <h2>AVAILABILITY</h2>

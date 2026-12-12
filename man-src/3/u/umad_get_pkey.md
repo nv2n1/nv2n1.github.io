@@ -18,4 +18,4 @@ int umad_get_pkey(void *umad);</code></pre>
 <h2>Author</h2>
 <dl>
 <dt>Sasha Khapyorsky &lt;sashak [at] voltaire.com&gt;</dt>
-<dd></dd></dl>
+</dl>

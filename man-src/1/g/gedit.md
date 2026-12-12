@@ -17,27 +17,27 @@ description: "gedit – text editor for the GNOME Desktop"
 <p> While aiming at simplicity and ease of use, <code>gedit</code> is a powerful general purpose text editor. It can be used to create and edit all kinds of text files. </p>
 <p> <code>gedit</code> features a flexible plugin system which can be used to dynamically add new advanced features to <code>gedit</code> itself. </p>
 <h2>OPTIONS</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
 <dl>
-<dt><code>&#8211;encoding</code></dt>
+<dt><code>--encoding</code></dt>
 <dd> Set the character encoding to be used for opening the files listed on the command line.</dd>
-<dt><code>&#8211;list-encodings</code></dt>
+<dt><code>--list-encodings</code></dt>
 <dd> Display list of possible values for the encoding option and exit.</dd>
-<dt><code>&#8211;new-window</code></dt>
+<dt><code>--new-window</code></dt>
 <dd> Create a new toplevel window in an existing instance of <code>gedit.</code></dd>
-<dt><code>&#8211;new-document</code></dt>
+<dt><code>--new-document</code></dt>
 <dd> Create a new document in an existing instance of <code>gedit.</code></dd>
-<dt><code>-s, &#8211;standalone</code></dt>
+<dt><code>-s, --standalone</code></dt>
 <dd> Run <code>gedit</code> in standalone mode.</dd>
-<dt><code>-w, &#8211;wait</code></dt>
+<dt><code>-w, --wait</code></dt>
 <dd> Open files and block the <code>gedit</code> process.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Prints the command line options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Output version information and exit.</dd>
 <dt><code>FILE</code></dt>
 <dd> Specifies the file to open when <code>gedit</code> starts. If this is not specified, <code>gedit</code> will load a blank file with an &quot;Unsaved Document&quot; label. Multiple files can be loaded if they are separated by spaces. <code>gedit</code> also supports handling of remote files. For example, you can pass the location of a webpage to <code>gedit</code> , like &quot;<a rel="nofollow" href="http://www.gnome.org">http://www.gnome.org</a>&quot;, or load a file from a FTP server, like &quot;<a href="ftp://ftp.gnome.org/robots.txt">ftp://ftp.gnome.org/robots.txt</a>&quot;.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> <code>gedit will read from stdin</code></dd>
 <dt><code>+LINE</code></dt>
 <dd> For all the files specified on command line, go to the line specified by LINE (do not insert a space between the &quot;+&quot; sign and the number). If LINE is missing, go to the last line.</dd>
@@ -50,17 +50,10 @@ description: "gedit – text editor for the GNOME Desktop"
 <p> Paolo Maggi (paolo [at] gnome.org)</p>
 <dl>
 <dt>Paolo Borelli (pborelli [at] gnome.org)</dt>
-<dd>
-</dd><dt>Steve Frécinaux (code [at] istique.net)</dt>
-<dd>
-</dd><dt>Jesse van den Kieboom (jessevdk [at] gnome.org)</dt>
-<dd>
-</dd><dt>Ignacio Casal Quinteiro &lt;icq [at] gnome.org&gt;</dt>
-<dd>
-</dd><dt>James Willcox (jwillcox [at] gnome.org)</dt>
-<dd>
-</dd><dt>Federico Mena Quintero (federico [at] novell.com)</dt>
-<dd>
-</dd><dt>Chema Celorio</dt>
-<dd>
-</dd></dl>
+<dt>Steve Frécinaux (code [at] istique.net)</dt>
+<dt>Jesse van den Kieboom (jessevdk [at] gnome.org)</dt>
+<dt>Ignacio Casal Quinteiro &lt;icq [at] gnome.org&gt;</dt>
+<dt>James Willcox (jwillcox [at] gnome.org)</dt>
+<dt>Federico Mena Quintero (federico [at] novell.com)</dt>
+<dt>Chema Celorio</dt>
+</dl>

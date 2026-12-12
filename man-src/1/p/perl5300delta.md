@@ -520,9 +520,9 @@ qr ! \p
 <dd> <p> C99 math functions are now available. </p>
  </dd>
 <dt>Windows</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> The <code>&quot;USE_CPLUSPLUS&quot;</code> build option which has long been available in <i>win32/Makefile</i> (for <code>nmake</code>) and <i>win32/makefile.mk</i> (for <code>dmake</code>) is now also available in <i>win32/GNUmakefile</i> (for <code>gmake</code>). </p>
@@ -545,7 +545,7 @@ qr ! \p
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h2>Internal Changes</h2>
 <dl>
@@ -640,7 +640,7 @@ qr ! \p
 <dd> <p> The handling of user-defined <code>&quot;\p{}&quot;</code> properties (see ``User-Defined Character Properties&#8217;&#8216; in perlunicode) has been rewritten to be in C (instead of Perl). This speeds things up, but in the process several inconsistencies and bug fixes are made. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>1.</dt>
 <dd> <p> A few error messages have minor wording changes. This is essentially because the new way is integrated into the regex error handling mechanism that marks the position in the input at which the error occurred. That was not possible previously. The messages now also contain additional back-trace-like information in case the error occurs deep in nested calls. </p>
@@ -665,7 +665,7 @@ qr ! \p
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> Fixed a failure to match properly. </p>
 <p> An EXACTFish regnode has a finite length it can hold for the string being matched. If that length is exceeded, a second node is used for the next segment of the string, for as many regnodes as are needed. Care has to be taken where to break the string, in order to deal multi-character folds in Unicode correctly. If we want to break a string at a place which could potentially be in the middle of a multi-character fold, we back off one (or more) characters, leaving a shorter EXACTFish regnode. This backing off mechanism contained an off-by-one error. [perl #133756] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=133756">https://rt.perl.org/Ticket/Display.html?id=133756</a>&gt;. </p>

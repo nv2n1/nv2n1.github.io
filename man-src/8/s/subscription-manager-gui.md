@@ -14,7 +14,7 @@ description: "subscription-manager-gui – Launches the UI client of the Subscri
 <p><code>subscription-manager-gui</code> opens the local client tool to manage subscriptions and installed products on Red Hat Enterprise Linux systems. The same tasks that can be performed by invoking <code>subscription-manager</code> can be performed in the GUI, including registering systems with a subscription management service, applying and removing subscriptions, and viewing the subscription status of installed products. The Subscription Manager UI can also be opened by selecting the <code>Red Hat Subscription Manager</code> item from the <code>Applications &gt; System Tools</code> menu in RHEL 5.x and RHEL 7.x, or the <code>System &gt; Administration</code> menu in RHEL 6.x. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;register</code></dt>
+<dt><code>--register</code></dt>
 <dd>If a system has not yet been registered, then the GUI registration page can be opened immediately, as the Subscription Manager GUI comes up. This is only relevant for unregistered systems; if this is used after a system is registered, the option is ignored. </dd>
 </dl>
 <h2>References</h2>

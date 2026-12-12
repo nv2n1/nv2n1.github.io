@@ -13,8 +13,7 @@ description: "nand_default_bbt – [NAND Interface] Select a default bad block t
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <h2>Description</h2>
 <p>This function selects the default bad block table support for the device and calls the nand_scan_bbt function.</p>
 <h2>Author</h2>

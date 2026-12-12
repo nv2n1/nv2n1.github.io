@@ -18,27 +18,27 @@ description: "usbmuxd – Expose a socket to multiplex connections from and to i
 <p> Due to iOS 7 the daemon now also manages pairing records with iOS devices and the host in &quot;/var/lib/lockdown&quot; (Linux) or &quot;/var/db/lockdown&quot; (Mac OS X). Ensure proper permissions are setup for the daemon to access the directory. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-U, &#8211;user USER</code></dt>
+<dt><code>-U, --user USER</code></dt>
 <dd> Change to this user after startup (needs USB privileges).</dd>
-<dt><code>-f, &#8211;foreground</code></dt>
+<dt><code>-f, --foreground</code></dt>
 <dd> Do not daemonize (implies one -v).</dd>
-<dt><code>-n, &#8211;disable-hotplug</code></dt>
+<dt><code>-n, --disable-hotplug</code></dt>
 <dd> Disables automatic discovery of devices on hotplug. Starting another instance will trigger discovery instead.</dd>
-<dt><code>-z, &#8211;enable-exit</code></dt>
+<dt><code>-z, --enable-exit</code></dt>
 <dd> Enable &quot;&#8211;exit&quot; request from other instances and exit automatically if no device is attached.</dd>
-<dt><code>-u, &#8211;udev</code></dt>
+<dt><code>-u, --udev</code></dt>
 <dd> Run in udev operation mode (implies -n and -z).</dd>
-<dt><code>-s, &#8211;systemd</code></dt>
+<dt><code>-s, --systemd</code></dt>
 <dd> Run in systemd operation mode (implies -z and -f).</dd>
-<dt><code>-x, &#8211;exit</code></dt>
+<dt><code>-x, --exit</code></dt>
 <dd> Notify a running instance to exit if there are no devices connected (sends SIGUSR1 to running instance) and exit.</dd>
-<dt><code>-X, &#8211;force-exit</code></dt>
+<dt><code>-X, --force-exit</code></dt>
 <dd> Notify a running instance to exit even if there are still devices connected (always works) and exit.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> be verbose (use twice or more to increase verbose level).</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> print version information and exit.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> prints usage information. </dd>
 </dl>
 <h2>AUTHOR</h2>

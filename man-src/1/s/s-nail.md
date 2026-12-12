@@ -32,7 +32,7 @@ description: "S-nail [v14.9.23] – send and receive Internet mail"
  </dd>
 <dt><code>-a </code><i>file </i>[<i>=input-charset </i>[<i>#output-charset </i>] ] </dt>
 <dd> <p> <br/>
-&nbsp;<wbr>&nbsp;Fl Fl attach Ns&nbsp;=.. (Send mode) Attach <i>file</i> For (Compose mode) opportunities refer to <code>~@</code> and <code>~^</code> <i>file</i> is subject to tilde expansion (see Sx Filename transformations and <code>folder )</code> if it is not accessible but contains a `=&#8216; character, anything before the last `=&#8216; will be used as the filename, anything thereafter as a character set specification, as shown. </p>
+&nbsp;&nbsp;Fl Fl attach Ns&nbsp;=.. (Send mode) Attach <i>file</i> For (Compose mode) opportunities refer to <code>~@</code> and <code>~^</code> <i>file</i> is subject to tilde expansion (see Sx Filename transformations and <code>folder )</code> if it is not accessible but contains a `=&#8216; character, anything before the last `=&#8216; will be used as the filename, anything thereafter as a character set specification, as shown. </p>
 <p> If only an input character set is specified, the input side is fixed, and no character set conversion will be applied; an empty or the special string hyphen-minus `-&#8216; is taken for <i>ttycharset</i> (the default). If an output character set has also been specified the desired conversion is performed immediately, not considering file type and content, except for an empty string or hyphen-minus `-&#8216; , which select the default conversion algorithm (see Sx Character sets ) : no immediate conversion is performed, <i>file</i> and its contents will be MIME-classified ( Sx HTML mail and MIME attachments , The mime.types files) first --- only the latter mode is available unless <i>features</i> includes `,+iconv,&#8216; </p>
  </dd>
 <dt><code>-B</code></dt>
@@ -419,7 +419,7 @@ set mta=smtps://smtp.exam.ple:465set mta=smtp://smtp.exam.ple smtp-use-starttls
 <dd> <p> All messages that contain <i>string</i> in the subject field (case ignored according to locale). See also the <i>searchheaders</i> variable. If <i>string</i> is empty, the string from the previous specification of that type is used again. </p>
  </dd>
 <dt>[<i>@ </i><i>name-list </i><i>@ </i><i>expr</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> All messages that contain the given case-insensitive search <i>expr </i><code>ession; If </code>the [Option]al regular expression support is available <i>expr</i> will be interpreted as (an extended) one if any of the Sx magic regular expression characters is seen. If the optional <i>@ </i><i>name-list</i> part is missing the search is restricted to the subject field body, but otherwise <i>name-list</i> specifies a comma-separated list of header fields to search, for example </p>
 <blockquote><p> <code>&#8216;@to,from,cc [at] Someone i ought to know&#8217;</code> </p>
 </blockquote>
@@ -721,7 +721,7 @@ set folder-hook-SOMEFOLDER=spamdelhook
 </code></pre>
 </blockquote>
 <p> See also the documentation for the variables <i>spam-interface , spam-maxsize</i> <i>spamc-command , spamc-arguments , spamc-user</i> <i>spamfilter-ham , spamfilter-noham , spamfilter-nospam ,</i> <br/>
-&nbsp;<wbr>&nbsp;spamfilter-rate and <i>spamfilter-rate-scanscore</i>  </p>
+&nbsp;&nbsp;spamfilter-rate and <i>spamfilter-rate-scanscore</i>  </p>
 <h2>COMMANDS</h2>
 <p> S-nail reads input in lines. An unquoted reverse solidus `\&#8216; at the end of a command line ``escapes&#8217;&#8216; the newline character: it is discarded and the next line of input is used as a follow-up line, with all leading whitespace removed; once an entire line is completed, the whitespace characters <code>space , tabulator , newline</code> as well as those defined by the variable <i>ifs</i> are removed from the beginning and end. Placing any whitespace characters at the beginning of a line will prevent a possible addition of the command line to the [Option]al <code>history</code> </p>
 <p> The beginning of such input lines is then scanned for the name of a known command: command names may be abbreviated, in which case the first command that matches the given prefix will be used. Sx Command modifiers may prefix a command in order to modify its behaviour. A name may also be a <code>commandalias</code> which will become expanded until no more expansion is possible. Once the command that shall be executed is known, the remains of the input line will be interpreted according to command-specific rules, documented in the following. </p>
@@ -2090,20 +2090,20 @@ hey, you
 <dd> <p> The name of the command that generates the message, one of `forward&#8217; , `Lreply&#8217; , `mail&#8217; , `Reply&#8217; , `reply&#8217; , `resend&#8217; This pseudo header always exists (in compose-mode). </p>
  </dd>
 <dt><code>`Mailx-Raw-To:&#8216; </code></dt>
-<dd>  </dd>
+
 <dt><code>`Mailx-Raw-Cc:&#8216; </code></dt>
-<dd>  </dd>
+
 <dt><code>`Mailx-Raw-Bcc:&#8216; </code></dt>
 <dd> <p> Represent the frozen initial state of these headers before any transformation ( <code>alias</code> <code>alternates</code> <i>recipients-in-cc</i> etc.) took place. </p>
  </dd>
 <dt><code>`Mailx-Orig-Sender:&#8216; </code></dt>
-<dd>  </dd>
+
 <dt><code>`Mailx-Orig-From:&#8216; </code></dt>
-<dd>  </dd>
+
 <dt><code>`Mailx-Orig-To:&#8216; </code></dt>
-<dd>  </dd>
+
 <dt><code>`Mailx-Orig-Cc:&#8216; </code></dt>
-<dd>  </dd>
+
 <dt><code>`Mailx-Orig-Bcc:&#8216; </code></dt>
 <dd> <p> The values of said headers of the original message which has been addressed by any of <code>reply , forward , resend</code> The sender field is special as it is filled in with the sole sender according to RFC 5322 rules, it may thus be equal to the from field. </p>
  </dd></dl>
@@ -2407,7 +2407,7 @@ call work 0
  </dd>
 <dt><i>content-description-forwarded-message</i></dt>
 <dd> <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;content-description-quote-attachment ,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;content-description-smime-message ,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;content-description-smime-signature [Option](partially) Strings which will be placed in according `Content-Description:&#8216; headers if non-empty. They all have default values, for example `Forwarded&#8217; message . </p>
+&nbsp;&nbsp;&nbsp;&nbsp;content-description-quote-attachment ,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;content-description-smime-message ,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;content-description-smime-signature [Option](partially) Strings which will be placed in according `Content-Description:&#8216; headers if non-empty. They all have default values, for example `Forwarded&#8217; message . </p>
  </dd>
 <dt><i>crt</i></dt>
 <dd> <p> In a(n interactive) terminal session, then if this valued variable is set it will be used as a threshold to determine how many lines the given output has to span before it will be displayed via the configured <code>PAGER</code> Usage of the <code>PAGER</code> can be forced by setting this to the value `0&#8217; , setting it without a value will deduce the current height of the terminal screen to compute the threshold (see <code>LINES</code> <i>screen</i> and <a href="/docs/linux/man/1-stty/">stty</a>(1)). [v15 behaviour may differ] At the moment this uses the count of lines of the message in wire format, which, dependent on the <i>mime-encoding</i> of the message, is unrelated to the number of display lines. (The software is old and historically the relation was a given thing.) </p>
@@ -2570,7 +2570,7 @@ call work 0
 <dt><code>`%U&#8217; </code></dt>
 <dd> <p> The value 0 except in an IMAP mailbox, where it expands to the UID of the message. </p>
  </dd></dl>
-<p> The default is `%&gt;%a%m%-18f&nbsp;%16d&nbsp;%4l/%-5o&nbsp;%i%-s ,&#8216; or `%&gt;%a%m%20-f&nbsp;<wbr>&nbsp;%16d&nbsp;%3l/%-5o&nbsp;%i%-S&#8217; if <i>bsdcompat</i> is set. Also see <i>attrlist</i> <i>headline-plain</i> and <i>headline-bidi</i> </p>
+<p> The default is `%&gt;%a%m%-18f&nbsp;%16d&nbsp;%4l/%-5o&nbsp;%i%-s ,&#8216; or `%&gt;%a%m%20-f&nbsp;&nbsp;%16d&nbsp;%3l/%-5o&nbsp;%i%-S&#8217; if <i>bsdcompat</i> is set. Also see <i>attrlist</i> <i>headline-plain</i> and <i>headline-bidi</i> </p>
 <dt><i>headline-bidi</i></dt>
 <dd> <p> Bidirectional text requires special treatment when displaying headers, because numbers (in dates or for file sizes etc.) will not affect the current text direction, in effect resulting in ugly line layouts when arabic or other right-to-left text is to be displayed. On the other hand only a minority of terminals is capable to correctly handle direction changes, so that user interaction is necessary for acceptable results. Note that extended host system support is required nonetheless, e.g., detection of the terminal character set is one precondition; and this feature only works in an Unicode (i.e., UTF-8) locale. </p>
 <p> In general setting this variable will cause S-nail to encapsulate text fields that may occur when displaying <i>headline</i> (and some other fields, like dynamic expansions in <i>prompt</i> with special Unicode control sequences; it is possible to fine-tune the terminal support level by assigning a value: no value (or any value other than `1&#8217; , `2&#8217; and `3&#8217; ) will make S-nail assume that the terminal is capable to properly deal with Unicode version 6.3, in which case text is embedded in a pair of U+2068 (FIRST STRONG ISOLATE) and U+2069 (POP DIRECTIONAL ISOLATE) characters. In addition no space on the line is reserved for these characters. </p>
@@ -3213,7 +3213,7 @@ $ s-nail -Ssocks-proxy=[socks5://]localhost:10000
  </dd>
 <dt><code>`filter&#8217; </code></dt>
 <dd> <p> generic spam filter support via freely configurable hooks. This interface is meant for programs like <a href="/docs/linux/man/1-bogofilter/">bogofilter</a>(1) and requires according behaviour in respect to the hooks&#8217; exit status for at least the command <code>spamrate</code> ( `0&#8217; meaning a message is spam, `1&#8217; for non-spam, `2&#8217; for unsure and any other return value indicating a hard error); since the hooks can include shell code snippets diverting behaviour can be intercepted as necessary. The hooks are <i>spamfilter-ham , spamfilter-noham , spamfilter-nospam ,</i> <br/>
-&nbsp;<wbr>&nbsp;spamfilter-rate and <i>spamfilter-spam</i> the manual section Sx Handling spam contains examples for some programs. The process environment of the hooks will have the variable <code>MAILX_FILENAME_GENERATED</code> set. Note that spam score support for <code>spamrate</code> is not supported unless the [Option]tional regular expression support is available and the <i>spamfilter-rate-scanscore</i> variable is set. </p>
+&nbsp;&nbsp;spamfilter-rate and <i>spamfilter-spam</i> the manual section Sx Handling spam contains examples for some programs. The process environment of the hooks will have the variable <code>MAILX_FILENAME_GENERATED</code> set. Note that spam score support for <code>spamrate</code> is not supported unless the [Option]tional regular expression support is available and the <i>spamfilter-rate-scanscore</i> variable is set. </p>
  </dd></dl>
 <dt><i>spam-maxsize</i></dt>
 <dd> <p> [Option] Messages that exceed this size will not be passed through to the configured <i>spam-interface</i> If unset or 0, the default of 420000 bytes is used. </p>
@@ -3229,20 +3229,20 @@ $ s-nail -Ssocks-proxy=[socks5://]localhost:10000
  </dd>
 <dt><i>spamfilter-ham , spamfilter-noham</i></dt>
 <dd> <p> <br/>
-&nbsp;<wbr>&nbsp;spamfilter-nospam , spamfilter-rate , spamfilter-spam [Option] Command and argument hooks for the `filter&#8217; <i>spam-interface</i> The manual section Sx Handling spam contains examples for some programs. </p>
+&nbsp;&nbsp;spamfilter-nospam , spamfilter-rate , spamfilter-spam [Option] Command and argument hooks for the `filter&#8217; <i>spam-interface</i> The manual section Sx Handling spam contains examples for some programs. </p>
  </dd>
 <dt><i>spamfilter-rate-scanscore</i></dt>
 <dd> <p> [Option] Because of the generic nature of the `filter&#8217; <i>spam-interface</i> spam scores are not supported for it by default, but if the [Option]nal regular expression support is available then setting this variable can be used to overcome this restriction. It is interpreted as follows: first a number (digits) is parsed that must be followed by a semicolon `;&#8216; and an extended regular expression. Then the latter is used to parse the first output line of the <i>spamfilter-rate</i> hook, and, in case the evaluation is successful, the group that has been specified via the number is interpreted as a floating point scan score. </p>
  </dd>
 <dt><i>ssl-ca-dir-USER [at] HOST , ssl-ca-dir-HOST , ssl-ca-dir ,<br/>
-&nbsp;<wbr>&nbsp;ssl-ca-file-USER [at] HOST , ssl-ca-file-HOST , ssl-ca-file</i></dt>
+&nbsp;&nbsp;ssl-ca-file-USER [at] HOST , ssl-ca-file-HOST , ssl-ca-file</i></dt>
 <dd> <p> [Obsolete][Option] Predecessors of <i>tls-ca-file</i> <i>tls-ca-dir</i> </p>
  </dd>
 <dt><i>ssl-ca-flags-USER [at] HOST , ssl-ca-flags-HOST , ssl-ca-flags</i></dt>
 <dd> <p> [Obsolete][Option] Predecessor of <i>tls-ca-flags</i> </p>
  </dd>
 <dt><i>ssl-ca-no-defaults-USER [at] HOST , ssl-ca-no-defaults-HOST ,<br/>
-&nbsp;<wbr>&nbsp;ssl-ca-no-defaults</i></dt>
+&nbsp;&nbsp;ssl-ca-no-defaults</i></dt>
 <dd> <p> [Obsolete](Boolean)[Option] Predecessor of <i>tls-ca-no-defaults</i> </p>
  </dd>
 <dt><i>ssl-cert-USER [at] HOST , ssl-cert-HOST , ssl-cert</i></dt>
@@ -3255,7 +3255,7 @@ $ s-nail -Ssocks-proxy=[socks5://]localhost:10000
 <dd> <p> [Obsolete][Option] Predecessor of <i>tls-config-file</i> </p>
  </dd>
 <dt><i>ssl-config-module-USER [at] HOST , ssl-config-module-HOST ,<br/>
-&nbsp;<wbr>&nbsp;ssl-config-module</i></dt>
+&nbsp;&nbsp;ssl-config-module</i></dt>
 <dd> <p> [Obsolete][Option] Predecessor of <i>tls-config-module</i> </p>
  </dd>
 <dt><i>ssl-config-pairs-USER [at] HOST , ssl-config-pairs-HOST , ssl-config-pairs</i></dt>
@@ -3347,7 +3347,7 @@ $ s-nail -Ssocks-proxy=[socks5://]localhost:10000
 <dd> <p> [Option] Disable any interaction with a terminal control library. If set only some generic fallback built-ins and possibly the content of <i>termcap</i> describe the terminal to S-nail. <code>Note</code> this variable will only be queried once at program startup and can thus only be specified in resource files or on the command line. </p>
  </dd>
 <dt><i>tls-ca-dir-USER [at] HOST , tls-ca-dir-HOST , tls-ca-dir ,<br/>
-&nbsp;<wbr>&nbsp;tls-ca-file-USER [at] HOST , tls-ca-file-HOST , tls-ca-file</i></dt>
+&nbsp;&nbsp;tls-ca-file-USER [at] HOST , tls-ca-file-HOST , tls-ca-file</i></dt>
 <dd> <p> [Option] Directory and file, respectively, for pools of trusted CA certificates in PEM (Privacy Enhanced Mail) format, for the purpose of verification of TLS server certificates. Concurrent use is possible, the file is loaded once needed first, the directory lookup is performed anew as a last resort whenever necessary. The CA certificate pool built into the TLS library can be disabled via <i>tls-ca-no-defaults</i> further fine-tuning is possible via <i>tls-ca-flags</i> The directory search requires special filename conventions, please see SSL_CTX_load_verify_locations3 and verify(1) (or c_rehash1). </p>
  </dd>
 <dt><i>tls-ca-flags-USER [at] HOST , tls-ca-flags-HOST , tls-ca-flags</i></dt>
@@ -3370,14 +3370,14 @@ $ s-nail -Ssocks-proxy=[socks5://]localhost:10000
 <dd> <p> Try building a chain using issuers in the trusted store first to avoid problems with server-sent legacy intermediate certificates. Newer versions of OpenSSL support alternative chain checking and enable it by default, resulting in the same behaviour; also see <code>no-alt-chains</code> </p>
  </dd></dl>
 <dt><i>tls-ca-no-defaults-USER [at] HOST , tls-ca-no-defaults-HOST ,<br/>
-&nbsp;<wbr>&nbsp;tls-ca-no-defaults</i></dt>
+&nbsp;&nbsp;tls-ca-no-defaults</i></dt>
 <dd> <p> (Boolean)[Option] Do not load the default CA locations that are built into the used to TLS library to verify TLS server certificates. </p>
  </dd>
 <dt><i>tls-config-file</i></dt>
 <dd> <p> [Option] If this variable is set CONF_modules_load_file3 (if announced via `,+modules-load-file,&#8216; in <i>tls-features</i> is used to allow resource file based configuration of the TLS library. This happens once the library is used first, which may also be early during startup (logged with <i>verbose )</i> If a non-empty value is given then the given file, after performing Sx Filename transformations , will be used instead of the TLS libraries global default, and it is an error if the file cannot be loaded. The application name will always be passed as `s-nail&#8217; Some TLS libraries support application-specific configuration via resource files loaded like this, please see <i>tls-config-module</i> </p>
  </dd>
 <dt><i>tls-config-module-USER [at] HOST , tls-config-module-HOST ,<br/>
-&nbsp;<wbr>&nbsp;tls-config-module</i></dt>
+&nbsp;&nbsp;tls-config-module</i></dt>
 <dd> <p> [Option] If file based application-specific configuration via <i>tls-config-file</i> is available, announced as `,+ctx-config,&#8216; by <i>tls-features</i> indicating availability of SSL_CTX_config3, then, it becomes possible to use a central TLS configuration file for all programs, including s-nail, for example </p>
 <blockquote><pre><code># Register a configuration section for s-nail
 s-nail = mailx_master
@@ -3442,7 +3442,7 @@ Options = Bugs
  </dd>
 <dt><i>tls-fingerprint-digest-USER [at] HOST , tls-fingerprint-digest-HOST</i></dt>
 <dd> <p> <br/>
-&nbsp;<wbr>&nbsp;tls-fingerprint-digest [Option] The message digest to be used when creating TLS certificate fingerprints, the defaults, if available, in test order, being `BLAKE2s256&#8217; , `SHA256&#8217; For the complete list of digest algorithms refer to <i>smime-sign-digest</i> </p>
+&nbsp;&nbsp;tls-fingerprint-digest [Option] The message digest to be used when creating TLS certificate fingerprints, the defaults, if available, in test order, being `BLAKE2s256&#8217; , `SHA256&#8217; For the complete list of digest algorithms refer to <i>smime-sign-digest</i> </p>
  </dd>
 <dt><i>tls-rand-file</i></dt>
 <dd> <p> [Option] If <i>tls-features</i> announces `,+tls-rand-file,&#8216; then this will be queried to find a file with random entropy data which can be used to seed the P(seudo)R(andom)N(umber)G(enerator), see RAND_load_file3. The default filename ( RAND_file_name3 normally ~/.rnd will be used if this variable is not set or empty, or if the Sx Filename transformations fail. Shall seeding the PRNG have been successful, RAND_write_file3 will be called to update the entropy. Remarks: libraries which do not announce this feature seed the PRNG by other means. </p>
@@ -3476,7 +3476,7 @@ Options = Bugs
  </dd>
 <dt><i>version , version-date</i></dt>
 <dd> <p> <br/>
-&nbsp;<wbr>&nbsp;version-hexnum , version-major , version-minor , version-update (Read-only) S-nail version information: the first variable is a string with the complete version identification, the second the release date in ISO 8601 notation without time. The third is a 32-bit hexadecimal number with the upper 8 bits storing the major, followed by the minor and update version numbers which occupy 12 bits each. The latter three variables contain only decimal digits: the major, minor and update version numbers. The output of the command <code>version</code> will include this information. </p>
+&nbsp;&nbsp;version-hexnum , version-major , version-minor , version-update (Read-only) S-nail version information: the first variable is a string with the complete version identification, the second the release date in ISO 8601 notation without time. The third is a 32-bit hexadecimal number with the upper 8 bits storing the major, followed by the minor and update version numbers which occupy 12 bits each. The latter three variables contain only decimal digits: the major, minor and update version numbers. The output of the command <code>version</code> will include this information. </p>
  </dd>
 <dt><i>writebackedited</i></dt>
 <dd> <p> If this variable is set messages modified using the <code>edit</code> or <code>visual</code> commands are written back to the current folder when it is quit; it is only honoured for writable folders in MBOX format, though. Note that the editor will be pointed to the raw message content in that case, i.e., neither MIME decoding nor decryption will have been performed, and proper <i>mbox-rfc4155</i> `From_&#8216; quoting of newly added or edited content is also left as an exercise to the user. </p>
@@ -3668,7 +3668,7 @@ set debug \
  </dd>
 <dt><code>nametemplate</code></dt>
 <dd> <p> This field specifies a filename format for the `%s&#8217; format used in the shell command fields, in which `%s&#8217; will be replaced by a random string. (The filename is also stored in and passed to subprocesses via <code>MAILX_FILENAME_TEMPORARY .</code> The standard says this is ``only expected to be relevant in environments&#8217;&#8216; <br/>
-&nbsp;<wbr>&nbsp;where filename extensions are meaningful , and so this field is ignored unless the `%s&#8217; is a prefix, optionally followed by (ASCII) alphabetic and numeric characters, the underscore and the period. For example, to specify that a JPG file is to be passed to an image viewer with a name ending in `.jpg&#8217; , `nametemplate=%s.jpg&#8217; can be used. </p>
+&nbsp;&nbsp;where filename extensions are meaningful , and so this field is ignored unless the `%s&#8217; is a prefix, optionally followed by (ASCII) alphabetic and numeric characters, the underscore and the period. For example, to specify that a JPG file is to be passed to an image viewer with a name ending in `.jpg&#8217; , `nametemplate=%s.jpg&#8217; can be used. </p>
  </dd>
 <dt><code>needsterminal</code></dt>
 <dd> <p> This flag field indicates that the given shell command must be run on an interactive terminal. S-nail will temporarily release the terminal to the given command in interactive mode, in non-interactive mode this entry will be entirely ignored; this flag implies <code>x-mailx-noquote</code> </p>

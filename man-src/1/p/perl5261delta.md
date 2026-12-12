@@ -35,8 +35,7 @@ description: "perl5261delta – what is new for perl v5.26.1"
 <h3>Platform-Specific Notes</h3>
 <dl>
 <dt>FreeBSD</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&bull;</dt>
 <dd> Building with <code>g++</code> on FreeBSD-11.0 has been fixed. [perl #131337] &lt;<a rel="nofollow" href="https://rt.perl.org/Public/Bug/Display.html?id=131337">https://rt.perl.org/Public/Bug/Display.html?id=131337</a>&gt;</dd></dl>
@@ -44,8 +43,7 @@ description: "perl5261delta – what is new for perl v5.26.1"
 <dl>
 </dl>
 <dt>Windows</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&bull;</dt>
 <dd> Support for compiling perl on Windows using Microsoft Visual Studio 2017 (containing Visual C++ 14.1) has been added.</dd>

@@ -4,6 +4,7 @@ name: "abrt-bugzilla"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-abrt-bugzilla/"
+description: "Bugzilla plugin for abrt(8)"
 ---
 
 Bugzilla plugin for abrt(8)

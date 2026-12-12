@@ -4,6 +4,7 @@ name: "xdr_buf_subsegment"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xdr_buf_subsegment/"
+description: "xdr_buf_subsegment - set subbuf to a portion of buf"
 ---
 
 xdr_buf_subsegment - set subbuf to a portion of buf
@@ -15,7 +16,7 @@ xdr_buf_subsegment - set subbuf to a portion of buf
 <h2>Arguments</h2>
 
 <i>buf</i>
-<dl><dd></dd><dd>an xdr buffer</dd></dl>
+<dl><dd>an xdr buffer</dd></dl>
  
 
  <i>subbuf</i>

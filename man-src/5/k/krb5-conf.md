@@ -148,9 +148,9 @@ includedir DIRNAME</pre>
 <dt><code>k5login_directory</code></dt>
 <dd>If set, the library will look for a local user&#8217;s k5login file within the named directory, with a filename corresponding to the local username. If not set, the library will look for k5login files in the user&#8217;s home directory, with the filename .k5login. For security reasons, .k5login files must be owned by the local user or by root.</dd>
 <dt><code>kcm_mach_service</code></dt>
-<dd>On OS X only, determines the name of the bootstrap service used to contact the KCM daemon for the KCM credential cache type. If the value is <code>&#8211;</code>, Mach RPC will not be used to contact the KCM daemon. The default value is <code>org.h5l.kcm</code>.</dd>
+<dd>On OS X only, determines the name of the bootstrap service used to contact the KCM daemon for the KCM credential cache type. If the value is <code>--</code>, Mach RPC will not be used to contact the KCM daemon. The default value is <code>org.h5l.kcm</code>.</dd>
 <dt><code>kcm_socket</code></dt>
-<dd>Determines the path to the Unix domain socket used to access the KCM daemon for the KCM credential cache type. If the value is <code>&#8211;</code>, Unix domain sockets will not be used to contact the KCM daemon. The default value is <code>/var/run/.heim_org.h5l.kcm-socket</code>.</dd>
+<dd>Determines the path to the Unix domain socket used to access the KCM daemon for the KCM credential cache type. If the value is <code>--</code>, Unix domain sockets will not be used to contact the KCM daemon. The default value is <code>/var/run/.heim_org.h5l.kcm-socket</code>.</dd>
 <dt><code>kdc_default_options</code></dt>
 <dd>Default KDC options (Xored for multiple values) when requesting initial tickets. By default it is set to 0x00000010 (KDC_OPT_RENEWABLE_OK).</dd>
 <dt><code>kdc_timesync</code></dt>

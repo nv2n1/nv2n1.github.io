@@ -73,7 +73,7 @@ description: "mkimage – Generate image for U-Boot"
 <p> Create legacy image with compressed PowerPC Linux kernel: </p>
 <pre>
 <code>mkimage -A powerpc -O linux -T kernel -C gzip \</code>
-<br>
+<br/>
 <code>-a 0 -e 0 -n Linux -d vmlinux.gz uImage</code>
 </pre>
 <p> Create FIT image with compressed PowerPC Linux kernel: </p>
@@ -83,13 +83,13 @@ description: "mkimage – Generate image for U-Boot"
 <p> Create FIT image with compressed kernel and sign it with keys in the /public/signing-keys directory. Add corresponding public keys into u-boot.dtb, skipping those for which keys cannot be found. Also add a comment. </p>
 <pre>
 <code>mkimage -f kernel.its -k /public/signing-keys -K u-boot.dtb \</code>
-<br>
+<br/>
 <code>-c Kernel 3.8 image for production devices kernel.itb</code>
 </pre>
 <p> Update an existing FIT image, signing it with additional keys. Add corresponding public keys into u-boot.dtb. This will resign all images with keys that are available in the new directory. Images that request signing with unavailable keys are skipped. </p>
 <pre>
 <code>mkimage -F -k /secret/signing-keys -K u-boot.dtb \</code>
-<br>
+<br/>
 <code>-c Kernel 3.8 image for production devices kernel.itb</code>
 </pre>
 <h2>HOMEPAGE</h2>

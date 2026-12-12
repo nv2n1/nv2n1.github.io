@@ -18,65 +18,65 @@ description: "lttng-sessiond — LTTng 2.x central tracing registry session daem
 <h2>Options</h2>
 <p>This program follow the usual GNU command line syntax with long options starting with two dashes. Below is a summary of the available options. </p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show summary of possible options and commands</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Increase verbosity </dd>
 <p> There is three debugging level which will print on stderr. Maximum verbosity is <code>-vvv</code>.</p>
-<dt><code> &#8211;verbose-consumer</code></dt>
+<dt><code> --verbose-consumer</code></dt>
 <dd>Verbose mode for consumer. Activate DBG() macro.</dd>
-<dt><code>-d, &#8211;daemonize</code></dt>
+<dt><code>-d, --daemonize</code></dt>
 <dd>Start as a daemon</dd>
-<dt><code>-b, &#8211;background</code></dt>
+<dt><code>-b, --background</code></dt>
 <dd>Start as a daemon, keeping console open</dd>
-<dt><code>-g, &#8211;group=NAME</code></dt>
+<dt><code>-g, --group=NAME</code></dt>
 <dd>Specify the tracing group name. (default: tracing)</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd>Show version number</dd>
-<dt><code>-S, &#8211;sig-parent</code></dt>
+<dt><code>-S, --sig-parent</code></dt>
 <dd>Send SIGUSR1 to parent pid to notify readiness. </dd>
 <p> This is used by <code><a href="/docs/linux/man/1-lttng/">lttng</a>(1)</code> to get notified when the session daemon is ready to accept command. When building a third party tool over liblttng-ctl, this option can be very handy to synchronize the control tool and the session daemon.</p>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd>No output at all.</dd>
-<dt><code> &#8211;no-kernel</code></dt>
+<dt><code> --no-kernel</code></dt>
 <dd>No kernel tracer support</dd>
-<dt><code> &#8211;jul-tcp-port</code></dt>
+<dt><code> --jul-tcp-port</code></dt>
 <dd>JUL application registration TCP port (default: 5345)</dd>
-<dt><code>-c, &#8211;client-sock=PATH</code></dt>
+<dt><code>-c, --client-sock=PATH</code></dt>
 <dd>Specify path for the client unix socket</dd>
-<dt><code>-a, &#8211;apps-sock PATH</code></dt>
+<dt><code>-a, --apps-sock PATH</code></dt>
 <dd>Specify path for apps unix socket</dd>
-<dt><code> &#8211;kconsumerd-err-sock=PATH</code></dt>
+<dt><code> --kconsumerd-err-sock=PATH</code></dt>
 <dd>Specify path for the kernel consumer error socket</dd>
-<dt><code> &#8211;kconsumerd-cmd-sock=PATH</code></dt>
+<dt><code> --kconsumerd-cmd-sock=PATH</code></dt>
 <dd>Specify path for the kernel consumer command socket</dd>
-<dt><code> &#8211;ustconsumerd32-err-sock=PATH</code></dt>
+<dt><code> --ustconsumerd32-err-sock=PATH</code></dt>
 <dd>Specify path for the 32-bit UST consumer error socket</dd>
-<dt><code> &#8211;ustconsumerd64-err-sock=PATH</code></dt>
+<dt><code> --ustconsumerd64-err-sock=PATH</code></dt>
 <dd>Specify path for the 64-bit UST consumer error socket</dd>
-<dt><code> &#8211;ustconsumerd32-cmd-sock=PATH</code></dt>
+<dt><code> --ustconsumerd32-cmd-sock=PATH</code></dt>
 <dd>Specify path for the 32-bit UST consumer command socket</dd>
-<dt><code> &#8211;ustconsumerd64-cmd-sock=PATH</code></dt>
+<dt><code> --ustconsumerd64-cmd-sock=PATH</code></dt>
 <dd>Specify path for the 64-bit UST consumer command socket</dd>
-<dt><code> &#8211;consumerd32-path=PATH</code></dt>
+<dt><code> --consumerd32-path=PATH</code></dt>
 <dd>Specify path for the 32-bit UST consumer daemon binary</dd>
-<dt><code> &#8211;consumerd32-libdir=PATH</code></dt>
+<dt><code> --consumerd32-libdir=PATH</code></dt>
 <dd>Specify path for the 32-bit UST consumer daemon libraries</dd>
-<dt><code> &#8211;consumerd64-path=PATH</code></dt>
+<dt><code> --consumerd64-path=PATH</code></dt>
 <dd>Specify path for the 64-bit UST consumer daemon binary</dd>
-<dt><code> &#8211;consumerd64-libdir=PATH</code></dt>
+<dt><code> --consumerd64-libdir=PATH</code></dt>
 <dd>Specify path for the 64-bit UST consumer daemon libraries</dd></dl>
 <h2>Environment Variables</h2>
 <p>Note that all command line options will override environment variables. </p>
 <dl>
 <dt>LTTNG_CONSUMERD32_BIN</dt>
-<dd>Specify the 32-bit consumer binary path. <code>&#8211;consumerd32-path</code> override this variable.</dd>
+<dd>Specify the 32-bit consumer binary path. <code>--consumerd32-path</code> override this variable.</dd>
 <dt>LTTNG_CONSUMERD64_BIN</dt>
-<dd>Specify the 64-bit consumer binary path. <code>&#8211;consumerd64-path</code> override this variable.</dd>
+<dd>Specify the 64-bit consumer binary path. <code>--consumerd64-path</code> override this variable.</dd>
 <dt>LTTNG_CONSUMERD32_LIBDIR</dt>
-<dd>Specifiy the 64-bit library path containing libconsumer.so. <code>&#8211;consumerd32-libdir</code> override this variable.</dd>
+<dd>Specifiy the 64-bit library path containing libconsumer.so. <code>--consumerd32-libdir</code> override this variable.</dd>
 <dt>LTTNG_CONSUMERD64_LIBDIR</dt>
-<dd>Specifiy the 32-bit library path containing libconsumer.so. <code>&#8211;consumerd64-libdir</code> override this variable.</dd>
+<dd>Specifiy the 32-bit library path containing libconsumer.so. <code>--consumerd64-libdir</code> override this variable.</dd>
 <dt>LTTNG_DEBUG_NOCLONE</dt>
 <dd>Debug-mode disabling use of clone/fork. Insecure, but required to allow debuggers to work with sessiond on some operating systems.</dd>
 <dt>LTTNG_APP_SOCKET_TIMEOUT</dt>

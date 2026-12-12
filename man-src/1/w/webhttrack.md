@@ -17,12 +17,11 @@ description: "webhttrack – offline browser : copy websites to a local director
 <dl>
 <dt><code>webhttrack lang 1</code></dt>
 <dd>
-&nbsp;<wbr>will launch the webhttrack server frontend, and the default system browser, with&nbsp;<wbr>&quot;lang&quot;&nbsp;<wbr>set to&nbsp;<wbr>&quot;english&quot;&nbsp;<wbr>(language&nbsp;<wbr>#1)</dd></dl>
+&nbsp;will launch the webhttrack server frontend, and the default system browser, with&nbsp;&quot;lang&quot;&nbsp;set to&nbsp;&quot;english&quot;&nbsp;(language&nbsp;#1)</dd></dl>
 <h2>FILES</h2>
 <p> <i>/etc/httrack.conf</i></p>
 <dl>
-<dt>
-</dt><dd> The system wide configuration file.</dd></dl>
+<dd> The system wide configuration file.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt>HOME</dt>

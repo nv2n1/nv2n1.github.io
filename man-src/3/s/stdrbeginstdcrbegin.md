@@ -4,6 +4,7 @@ name: "stdrbeginstdcrbegin"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrbeginstdcrbegin/"
+description: "std::rbegin,std::crbegin - std::rbegin,std::crbegin"
 ---
 
 std::rbegin,std::crbegin - std::rbegin,std::crbegin
@@ -66,7 +67,7 @@ In addition to being included in &lt;iterator&gt;, std::rbegin and std::crbegin 
 Overloads 
 Custom overloads of rbegin may be provided for classes that do not expose a suitable rbegin() member function, yet can be iterated. The following overload is already provided by the standard library: 
 rbegin(std::initializer_list) specializes std::rbegin 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++14)</i> 
 
 <h2>Example</h2>
@@ -87,19 +88,19 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;4 
-&nbsp;<wbr>&nbsp;15
+&nbsp;&nbsp;4 
+&nbsp;&nbsp;15
 
 <h2>See also</h2>
 
 begin 
 cbegin returns an iterator to the beginning of a container or array 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 <i>(C++14)</i> 
 end 
 cend returns an iterator to the end of a container or array 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 <i>(C++14)</i> 
 rend returns a reverse end iterator for a container or array 

@@ -42,7 +42,7 @@ Nping done: 2 IP addresses pinged in 4.01 seconds
  </dd></dl>
 <p> The newest version of Nping can be obtained with Nmap at m[blue]<code><a rel="nofollow" href="https://nmap.org">https://nmap.org</a></code>m[]. The newest version of this man page is available at m[blue]<code><a rel="nofollow" href="https://nmap.org/book/nping-man.html">https://nmap.org/book/nping-man.html</a></code>m[]. </p>
 <p> --&gt; <br/>
-&nbsp;<wbr>&nbsp;.SH&nbsp;&quot;OPTIONS SUMMARY&quot; </p>
+&nbsp;&nbsp;.SH&nbsp;&quot;OPTIONS SUMMARY&quot; </p>
 <p> This options summary is printed when Nping is run with no arguments. It helps people remember the most common options, but is no substitute for the in-depth documentation in the rest of this manual. Some obscure options aren&#8217;t even included here. </p>
 <dl>
 <dd> <pre><code>Nping 0.5.59BETA1 (https://nmap.org/nping )
@@ -179,7 +179,7 @@ SEE THE MAN PAGE FOR MANY MORE OPTIONS, DESCRIPTIONS, AND EXAMPLES
 <p> When multiple target hosts are specified, Nping rotates among them in round-robin fashion. This gives slow hosts more time to send their responses before another probe is sent to them. Ports are also scheduled using round robin. So, unless only one port is specified, Nping never sends two probes to the same target host and port consecutively. </p>
 <p> The loop around targets is the "inner loop" and the loop around ports is the "outer loop". All targets will be sent a probe for a given port before moving on to the next port. Between probes, Nping waits a configurable amount of time called the "inter-probe delay", which is controlled by the <code>--delay</code> option. These examples show how it works. </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code># nping --tcp -c 2 1.1.1.1 -p 100-102 Starting Nping (https://nmap.org/nping )
 SENT (0.0210s) TCP 192.168.1.77 &gt; 1.1.1.1:100
@@ -192,7 +192,7 @@ SENT (5.0320s) TCP 192.168.1.77 &gt; 1.1.1.1:102
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code># nping --tcp -c 2 1.1.1.1 2.2.2.2 3.3.3.3 -p 8080 Starting Nping (https://nmap.org/nping )
 SENT (0.0230s) TCP 192.168.0.21 &gt; 1.1.1.1:8080
@@ -205,7 +205,7 @@ SENT (5.0310s) TCP 192.168.0.21 &gt; 3.3.3.3:8080
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code># nping --tcp -c 1 --delay 500ms 1.1.1.1 2.2.2.2 3.3.3.3 -p 137-139 Starting Nping (https://nmap.org/nping )
 SENT (0.0230s) TCP 192.168.0.21 &gt; 1.1.1.1:137

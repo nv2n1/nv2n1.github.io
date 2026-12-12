@@ -4,6 +4,7 @@ name: "optionloadline"
 section: "3"
 letter: "o"
 url: "/docs/linux/man/3-optionloadline/"
+description: "optionLoadLine - process a string for an option name and value"
 ---
 
 optionLoadLine - process a string for an option name and value

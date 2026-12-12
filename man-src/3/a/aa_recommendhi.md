@@ -13,8 +13,8 @@ description: "aa_recommendhi – insert the given driver on beggining of the lis
 <p> <code> #include &lt;aalib.h&gt; </p>
 <p> void aa_recommendhi<br/>
  (<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>aa_linkedlist **l,</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>const char *name</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>aa_linkedlist **l,</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>const char *name</p>
 <p> ); </code></p>
 <h2>PARAMETERS</h2>
 <dl>

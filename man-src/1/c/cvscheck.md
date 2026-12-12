@@ -19,36 +19,28 @@ description: "cvscheck – Offline status report for files in a checked-out CVS 
 <p> Each file with an interesting status will be printed with a status character in front of its name. The status characters are as follows. </p>
 <p> ? foobar.c</p>
 <dl>
-<dt>
-</dt><dd> The file is not known to CVS</dd></dl>
+<dd> The file is not known to CVS</dd></dl>
 <p> M foobar.c</p>
 <dl>
-<dt>
-</dt><dd> The file is definitely locally modified</dd></dl>
+<dd> The file is definitely locally modified</dd></dl>
 <p> m foobar.c</p>
 <dl>
-<dt>
-</dt><dd> The file <i>might</i> have local changes. You should <code>diff</code> with the server to make sure.</dd></dl>
+<dd> The file <i>might</i> have local changes. You should <code>diff</code> with the server to make sure.</dd></dl>
 <p> C foobar.c</p>
 <dl>
-<dt>
-</dt><dd> The file has a CVS conflict and therefore cannot be committed.</dd></dl>
+<dd> The file has a CVS conflict and therefore cannot be committed.</dd></dl>
 <p> U foobar.c</p>
 <dl>
-<dt>
-</dt><dd> This file is in CVS but is missing in your local checkout.</dd></dl>
+<dd> This file is in CVS but is missing in your local checkout.</dd></dl>
 <p> T foobar.c</p>
 <dl>
-<dt>
-</dt><dd> This file has an unusual sticky CVS tag.</dd></dl>
+<dd> This file has an unusual sticky CVS tag.</dd></dl>
 <p> A foobar.c</p>
 <dl>
-<dt>
-</dt><dd> You have done a <code>cvs</code><code>add</code> for this file, but have not yet committed it.</dd></dl>
+<dd> You have done a <code>cvs</code><code>add</code> for this file, but have not yet committed it.</dd></dl>
 <p> R foobar.c</p>
 <dl>
-<dt>
-</dt><dd> You have done a <code>cvs</code><code>rm</code> for this file, but have not yet committed it.</dd></dl>
+<dd> You have done a <code>cvs</code><code>rm</code> for this file, but have not yet committed it.</dd></dl>
 <p> This utility is part of the KDE Software Development Kit.</p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-cvs/">cvs</a>(1)</p>

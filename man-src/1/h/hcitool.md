@@ -41,10 +41,10 @@ description: "hcitool – Configure Bluetooth connections"
 <dd> Submit an arbitrary HCI command to local device. <i>ogf</i>, <i>ocf</i> and parameters are hexadecimal bytes.</dd>
 <dt><code>con</code></dt>
 <dd> Display active baseband connections</dd>
-<dt><code>cc [&#8211;</code><i>role</i>=c|p] [&#8211;<i>pkt-type</i>=&lt;<i>ptype</i>&gt;] &lt;<i>bdaddr</i>&gt;</dt>
+<dt><code>cc [--</code><i>role</i>=c|p] [&#8211;<i>pkt-type</i>=&lt;<i>ptype</i>&gt;] &lt;<i>bdaddr</i>&gt;</dt>
 <dd> Create baseband connection to remote device with Bluetooth address <i>bdaddr</i>. </dd>
-<p> Option <code>&#8211;pkt-type</code> specifies a list of allowed packet types. &lt;<i>ptype</i>&gt; is a comma-separated list of packet types, where the possible packet types are <code>DM1</code>, <code>DM3</code>, <code>DM5</code>, <code>DH1</code>, <code>DH3</code>, <code>DH5</code>, <code>HV1</code>, <code>HV2</code>, <code>HV3</code>. Default is to allow all packet types. </p>
-<p> Option <code>&#8211;role</code> can have value <code>c</code> (do not allow role switch, stay central) or <code>p</code> (allow role switch, become peripheral if the peer asks to become central). Default is <code>c</code>.</p>
+<p> Option <code>--pkt-type</code> specifies a list of allowed packet types. &lt;<i>ptype</i>&gt; is a comma-separated list of packet types, where the possible packet types are <code>DM1</code>, <code>DM3</code>, <code>DM5</code>, <code>DH1</code>, <code>DH3</code>, <code>DH5</code>, <code>HV1</code>, <code>HV2</code>, <code>HV3</code>. Default is to allow all packet types. </p>
+<p> Option <code>--role</code> can have value <code>c</code> (do not allow role switch, stay central) or <code>p</code> (allow role switch, become peripheral if the peer asks to become central). Default is <code>c</code>.</p>
 <dt><code>dc &lt;</code><i>bdaddr</i>&gt; [<i>reason</i>]</dt>
 <dd> Delete baseband connection from remote device with Bluetooth address <i>bdaddr</i>. </dd>
 <p> The reason can be one of the Bluetooth HCI error codes. Default is <code>19</code> for user ended connections. The value must be given in decimal.</p>
@@ -78,11 +78,11 @@ description: "hcitool – Configure Bluetooth connections"
 <dt><code>clock [</code><i>bdaddr</i>] [<i>clock</i>]</dt>
 <dd> Read the clock for the device with Bluetooth address <i>bdaddr</i>. </dd>
 <p> The <i>clock</i> can be <code>0</code> for the local clock or <code>1</code> for the piconet clock (which is default).</p>
-<dt><code>lescan [&#8211;</code><i>privacy</i>] [&#8211;<i>passive</i>] [&#8211;<i>acceptlist</i>] [&#8211;<i>discovery</i>=g|l] [&#8211;<i>duplicates</i>]</dt>
+<dt><code>lescan [--</code><i>privacy</i>] [&#8211;<i>passive</i>] [&#8211;<i>acceptlist</i>] [&#8211;<i>discovery</i>=g|l] [&#8211;<i>duplicates</i>]</dt>
 <dd> Start LE scan</dd>
-<dt><code>leinfo [&#8211;</code><i>static</i>] [&#8211;<i>random</i>] &lt;<i>bdaddr</i>&gt;</dt>
+<dt><code>leinfo [--</code><i>static</i>] [&#8211;<i>random</i>] &lt;<i>bdaddr</i>&gt;</dt>
 <dd> Get LE remote information</dd>
-<dt><code>lealadd [&#8211;</code><i>random</i>] &lt;<i>bdaddr</i>&gt;</dt>
+<dt><code>lealadd [--</code><i>random</i>] &lt;<i>bdaddr</i>&gt;</dt>
 <dd> Add device to LE Accept List</dd>
 <dt><code>lealrm &lt;</code><i>bdaddr</i>&gt;</dt>
 <dd> Remove device from LE Accept List</dd>
@@ -90,7 +90,7 @@ description: "hcitool – Configure Bluetooth connections"
 <dd> Read size of LE Accept List</dd>
 <dt><code>lealclr</code></dt>
 <dd> Clear LE Accept List</dd>
-<dt><code>lerladd [&#8211;</code><i>local_irk</i>] [&#8211;<i>peer_irk</i>] [&#8211;<i>random</i>] &lt;<i>bdaddr</i>&gt;</dt>
+<dt><code>lerladd [--</code><i>local_irk</i>] [&#8211;<i>peer_irk</i>] [&#8211;<i>random</i>] &lt;<i>bdaddr</i>&gt;</dt>
 <dd> Add device to LE Resolving List</dd>
 <dt><code>lerlrm &lt;</code><i>bdaddr</i>&gt;</dt>
 <dd> Remove device from LE Resolving List</dd>
@@ -102,7 +102,7 @@ description: "hcitool – Configure Bluetooth connections"
 <dd> Enable LE Address Resolution</dd>
 <dt><code>lerloff</code></dt>
 <dd> Disable LE Address Resolution</dd>
-<dt><code>lecc [&#8211;</code><i>static</i>] [&#8211;<i>random</i>] &lt;<i>bdaddr</i>&gt; | [&#8211;<i>acceptlist</i>]</dt>
+<dt><code>lecc [--</code><i>static</i>] [&#8211;<i>random</i>] &lt;<i>bdaddr</i>&gt; | [&#8211;<i>acceptlist</i>]</dt>
 <dd> Create a LE Connection</dd>
 <dt><code>ledc &lt;</code><i>handle</i>&gt; [<i>reason</i>]</dt>
 <dd> Disconnect a LE Connection</dd>

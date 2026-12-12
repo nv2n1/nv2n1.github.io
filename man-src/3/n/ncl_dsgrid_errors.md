@@ -4,6 +4,7 @@ name: "ncl_dsgrid_errors"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dsgrid_errors/"
+description: "dsgrid_errors - This document briefly describes all the errors reported from Dsgrid."
 ---
 
 dsgrid_errors - This document briefly describes all the errors reported from Dsgrid. 

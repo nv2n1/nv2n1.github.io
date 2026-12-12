@@ -13,10 +13,10 @@ description: "sd_journal_query_unique, sd_journal_enumerate_unique, sd_journal_r
 #include &lt;systemd/sd-journal.h&gt;
 </pre>
 <dl COMPACT>
-<dt> <code>int sd_journal_query_unique(sd_journal&nbsp;<wbr>*</code><i>j</i><code>, const char&nbsp;<wbr>*</code><i>field</i><code>);</code></dt>
-<dt> <code>int sd_journal_enumerate_unique(sd_journal&nbsp;<wbr>*</code><i>j</i><code>, const void&nbsp;<wbr>**</code><i>data</i><code>, size_t&nbsp;<wbr>*</code><i>length</i><code>);</code></dt>
-<dt> <code>void sd_journal_restart_unique(sd_journal&nbsp;<wbr>*</code><i>j</i><code>);</code></dt>
-<dt> <code>SD_JOURNAL_FOREACH_UNIQUE(sd_journal&nbsp;<wbr>*</code><i>j</i><code>, const void&nbsp;<wbr>*</code><i>data</i><code>, size_t&nbsp;<wbr></code><i>length</i><code>);</code></dt></dl>
+<dt> <code>int sd_journal_query_unique(sd_journal&nbsp;*</code><i>j</i><code>, const char&nbsp;*</code><i>field</i><code>);</code></dt>
+<dt> <code>int sd_journal_enumerate_unique(sd_journal&nbsp;*</code><i>j</i><code>, const void&nbsp;**</code><i>data</i><code>, size_t&nbsp;*</code><i>length</i><code>);</code></dt>
+<dt> <code>void sd_journal_restart_unique(sd_journal&nbsp;*</code><i>j</i><code>);</code></dt>
+<dt> <code>SD_JOURNAL_FOREACH_UNIQUE(sd_journal&nbsp;*</code><i>j</i><code>, const void&nbsp;*</code><i>data</i><code>, size_t&nbsp;</code><i>length</i><code>);</code></dt></dl>
 <h2>Description</h2>
 <p> <code>sd_journal_query_unique()</code></p>
 <dd>queries the journal for all unique values the specified field can take. It takes two arguments: the journal to query and the field name to look for. Well-known field names are listed on <code><a href="/docs/linux/man/7-systemd-journal-fields/">systemd.journal-fields</a></code>(7). Field names must be specified without a trailing &#8216;=&#8217;. After this function has been executed successfully the field values may be queried using <code>sd_journal_enumerate_unique()</code>. Invoking this call a second time will change the field name being queried and reset the enumeration index to the first field value that matches. </dd>
@@ -27,12 +27,11 @@ description: "sd_journal_query_unique, sd_journal_enumerate_unique, sd_journal_r
 <h2>Return Value</h2>
 <p> <code>sd_journal_query_unique()</code> returns 0 on success or a negative errno-style error code. <code>sd_journal_enumerate_unique()</code> returns a positive integer if the next field data has been read, 0 when no more fields are known, or a negative errno-style error code. <code>sd_journal_restart_unique()</code> returns nothing.</p>
 <h2>Notes</h2>
-<p> The <code>sd_journal_query_unique()</code>, <code>sd_journal_enumerate_unique()</code> and <code>sd_journal_restart_unique()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<wbr><code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
+<p> The <code>sd_journal_query_unique()</code>, <code>sd_journal_enumerate_unique()</code> and <code>sd_journal_restart_unique()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
 <h2>Examples</h2>
 <p> Use the <code>SD_JOURNAL_FOREACH_UNIQUE</code> macro to iterate through all values a field of the journal can take. The following example lists all unit names referenced in the journal: </p>
 <dl COMPACT>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 #include &lt;stdio.h&gt;
 #include &lt;string.h&gt;

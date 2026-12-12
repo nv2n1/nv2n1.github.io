@@ -4,6 +4,7 @@ name: "stdexperimentalrangesindirectrelation"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesindirectrelation/"
+description: "std::experimental::ranges::IndirectRelation - std::experimental::ranges::IndirectRelation"
 ---
 
 std::experimental::ranges::IndirectRelation - std::experimental::ranges::IndirectRelation

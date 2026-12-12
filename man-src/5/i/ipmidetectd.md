@@ -12,10 +12,8 @@ description: "ipmidetectd.conf – ipmidetectd configuration file"
 <p>The <code>ipmidetectd</code> configuration file configures the <code>ipmidetectd</code> daemon. The default configuration file loaded is /etc/ipmidetectd.conf. The configuration options that can be specified in the configuration file are listed below. Each configuration option must be listed on a separate line. Arguments for an option are separated by any amount of whitespace. Multiple arguments are also separated by whitespace. Comments can be marked by using the pound sign (&quot;#&quot;) character, and lines can be continued on the next using backslash (&quot;\&quot;). </p>
 <h2>Ipmidetectd Configuration Options</h2>
 <dl>
-<dt>
-</dt><dt><i>ipmiping_period num</i></dt>
-<dd>
-</dd><dd>Specify the period time in milliseconds that IPMI pings should be regularly sent out. Default is 15000.</dd>
+<dt><i>ipmiping_period num</i></dt>
+<dd>Specify the period time in milliseconds that IPMI pings should be regularly sent out. Default is 15000.</dd>
 <dt><i>ipmidetectd_server_port port</i></dt>
 <dd>Specify the alternate default port the ipmidetectd server should listen for requests off of. Default is 9225.</dd>
 <dt><i>host string</i></dt>

@@ -19,7 +19,7 @@ description: "dh_gencontrol – generate and install control file"
 <dl>
 <dt><code>&#8212;</code> <i>params</i></dt>
 <dd> Pass <i>params</i> to <i><a href="/docs/linux/man/1-dpkg-gencontrol/">dpkg-gencontrol</a></i>(1).</dd>
-<dt><code>-u</code><i>params</i>, <code>&#8211;dpkg-gencontrol-params=</code><i>params</i></dt>
+<dt><code>-u</code><i>params</i>, <code>--dpkg-gencontrol-params=</code><i>params</i></dt>
 <dd> This is another way to pass <i>params</i> to <i><a href="/docs/linux/man/1-dpkg-gencontrol/">dpkg-gencontrol</a></i>(1). It is deprecated; use <code>&#8212;</code> instead.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/7-debhelper/">debhelper</a></i>(7) </p>

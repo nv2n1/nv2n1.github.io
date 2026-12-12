@@ -17,31 +17,27 @@ description: "innupgrade – Upgrade INN configuration files"
 <p> Currently, <code>innupgrade</code> knows how to apply the following updates:</p>
 <dl>
 <dt><i>inn.conf</i></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>&bull;</dt>
-<dd>Quote values with whitespace and comment out keys with no values, required for the change in configuration parsers introduced in INN&nbsp;<wbr>2.4. The new format is not backward compatible with the previous parser, since the previous parser will include the double-quotes in the value of the parameter.</dd>
+<dd>Quote values with whitespace and comment out keys with no values, required for the change in configuration parsers introduced in INN&nbsp;2.4. The new format is not backward compatible with the previous parser, since the previous parser will include the double-quotes in the value of the parameter.</dd>
 <dt>&bull;</dt>
-<dd>Add the <i>hismethod</i> parameter if not found (introduced in INN&nbsp;<wbr>2.4, with the default value <tt>&quot;hisv6&quot;</tt>) and rename <i>nntpactsync</i> to <i>incominglogfrequency</i> (since INN&nbsp;<wbr>2.5).</dd>
+<dd>Add the <i>hismethod</i> parameter if not found (introduced in INN&nbsp;2.4, with the default value <tt>&quot;hisv6&quot;</tt>) and rename <i>nntpactsync</i> to <i>incominglogfrequency</i> (since INN&nbsp;2.5).</dd>
 <dt>&bull;</dt>
-<dd>If the <i>overview.fmt</i> file exists, its content is merged in the <i>extraoverviewadvertised</i> and <i>extraoverviewhidden</i> parameters introduced in INN&nbsp;<wbr>2.5. The file is then renamed to <i>overview.fmt.OLD</i>.</dd>
+<dd>If the <i>overview.fmt</i> file exists, its content is merged in the <i>extraoverviewadvertised</i> and <i>extraoverviewhidden</i> parameters introduced in INN&nbsp;2.5. The file is then renamed to <i>overview.fmt.OLD</i>.</dd>
 <dt>&bull;</dt>
-<dd>If the <i>sasl.conf</i> file exists, its content is merged in the <i>tlscapath</i>, <i>tlscafile</i>, <i>tlscertfile</i> and <i>tlskeyfile</i> parameters introduced in INN&nbsp;<wbr>2.5. The file is then renamed to <i>sasl.conf.OLD</i>.</dd></dl>
+<dd>If the <i>sasl.conf</i> file exists, its content is merged in the <i>tlscapath</i>, <i>tlscafile</i>, <i>tlscertfile</i> and <i>tlskeyfile</i> parameters introduced in INN&nbsp;2.5. The file is then renamed to <i>sasl.conf.OLD</i>.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>newsfeeds</i></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Replace the use of <code>startinnfeed</code> with the appropriate direct invocation of <code>innfeed</code> or <code>imapfeed</code>.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> A few obsolete programs or configuration files are renamed with a <tt>&quot;.OLD&quot;</tt> extension by <code>innupgrade</code>. Obsolete man pages are directly removed. </p>
 <p> Normally, <code>innupgrade</code> should be run at least on the <i>pathetc</i> directory after any upgrade of INN other than a patch release (any upgrade that changes the first or second version numbers). This may occur automatically during the upgrade process.</p>

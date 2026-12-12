@@ -11,7 +11,6 @@ description: "Error Types – The File driver is very close to the system code, 
 <p> Error Types &#8211; The File driver is very close to the system code, so most errors reported by it are converted from the system errno. A few of the exceptions are GLOBUS_XIO_ERROR_EOF, GLOBUS_XIO_ERROR_COMMAND, GLOBUS_XIO_ERROR_CONTACT_STRING, and GLOBUS_XIO_ERROR_CANCELED </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> globus_error_errno_match()</dd></dl>
+<dd> globus_error_errno_match()</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for globus_xio from the source code. </p>

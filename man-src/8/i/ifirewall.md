@@ -45,14 +45,12 @@ description: "ipmiutil_firewall – configure the IPMI firmware firewall functio
 <p> &quot;channel <code>H</code>&quot; is an optional and standalone parameter. If not specified, the requested operation will be performed on the current channel. Note that command support may vary from channel to channel. </p>
 <p> Firmware firewall commands:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>info</i> [<code>(Parms as described above)</code>]</dt>
 <dd>List firmware firewall information for the specified LUN, NetFn, and Command (if supplied) on the current or specified channel. Listed information includes the support, configurable, and enabled bits for the specified command or commands. </dd>
 <p> Some usage examples:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>info</i> [<code>channel H</code>] [<code>lun L</code>]</dt>
 <dd>This command will list firmware firewall information for all NetFns for the specified LUN on either the current or the specified channel.</dd>
 <dt><i>info</i> [<code>channel H</code>] [<code>lun L</code> [ <code>netfn N</code> ]</dt>

@@ -4,6 +4,7 @@ name: "stdall_ofstdany_ofstdnone_of"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdall_ofstdany_ofstdnone_of/"
+description: "std::all_of,std::any_of,std::none_of - std::all_of,std::any_of,std::none_of"
 ---
 
 std::all_of,std::any_of,std::none_of - std::all_of,std::any_of,std::none_of
@@ -38,10 +39,10 @@ bool none_of( ExecutionPolicy&amp;&amp; policy, ForwardIt first, ForwardIt last,
 
 first, last - the range of elements to examine 
 policy - the execution policy to use. See execution_policy for details. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unary predicate . 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unary predicate . 
 p - The expression p(v) must be convertible to bool for every argument v of type (possibly const) VT, where VT is the value type of InputIt, regardless of value_category, and must not modify v. Thus, a parameter type of VT&amp;is not allowed 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;, nor is VT unless for VT a move is equivalent to a copy 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(since C++11)</i>.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;, nor is VT unless for VT a move is equivalent to a copy 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(since C++11)</i>.
 
 <h2>Type requirements</h2>
 
@@ -75,29 +76,29 @@ The overloads with a template parameter named ExecutionPolicy report errors as f
 
 <h2>First version</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class InputIt, class UnaryPredicate &gt; 
-&nbsp;<wbr>&nbsp;constexpr bool all_of(InputIt first, InputIt last, UnaryPredicate p) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::find_if_not(first, last, p) == last; 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt; class InputIt, class UnaryPredicate &gt; 
+&nbsp;&nbsp;constexpr bool all_of(InputIt first, InputIt last, UnaryPredicate p) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::find_if_not(first, last, p) == last; 
+&nbsp;&nbsp;}
 
 <h2>Second version</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class InputIt, class UnaryPredicate &gt; 
-&nbsp;<wbr>&nbsp;constexpr bool any_of(InputIt first, InputIt last, UnaryPredicate p) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::find_if(first, last, p) != last; 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;template&lt; class InputIt, class UnaryPredicate &gt; 
+&nbsp;&nbsp;constexpr bool any_of(InputIt first, InputIt last, UnaryPredicate p) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::find_if(first, last, p) != last; 
+&nbsp;&nbsp;} 
 
  
 Third version 
 
  
-&nbsp;<wbr>&nbsp;template&lt; class InputIt, class UnaryPredicate &gt; 
-&nbsp;<wbr>&nbsp;constexpr bool none_of(InputIt first, InputIt last, UnaryPredicate p) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::find_if(first, last, p) == last; 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt; class InputIt, class UnaryPredicate &gt; 
+&nbsp;&nbsp;constexpr bool none_of(InputIt first, InputIt last, UnaryPredicate p) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::find_if(first, last, p) == last; 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -139,10 +140,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Among the numbers: 2 4 6 8 10 12 14 16 18 20 
-&nbsp;<wbr>&nbsp;All numbers are even 
-&nbsp;<wbr>&nbsp;None of them are odd 
-&nbsp;<wbr>&nbsp;At least one number is divisible by 7
+&nbsp;&nbsp;Among the numbers: 2 4 6 8 10 12 14 16 18 20 
+&nbsp;&nbsp;All numbers are even 
+&nbsp;&nbsp;None of them are odd 
+&nbsp;&nbsp;At least one number is divisible by 7
 
 <h2>See also</h2>
 

@@ -7,7 +7,7 @@ url: "/docs/linux/man/8-boa/"
 description: "boa – a single-tasking high performance http server"
 ---
 
-<p><code>boa &#8211; a single-tasking high performance http server</code></p>
+<p><code>boa -- a single-tasking high performance http server</code></p>
 <h2>Synopsis</h2>
 <p><code>boa</code> [<code>-c</code> <i>server_root</i>] [<code>-r</code> <i>chroot</i>] [<code>-d</code>]</p>
 <h2>Description</h2>

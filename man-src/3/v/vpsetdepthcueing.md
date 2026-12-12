@@ -14,8 +14,7 @@ description: "vpSetDepthCueing – set depth cueing parameters"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpSetDepthCueing(</code><i>vpc, front_factor, density</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>double <i>front_factor;</i></dd>
 <dd>double <i>density;</i></dd></dl>
 <h2>Arguments</h2>

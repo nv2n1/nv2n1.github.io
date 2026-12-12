@@ -1409,8 +1409,7 @@ description: "XmDrawingArea — The DrawingArea widget class"
 <dt><i>flags</i></dt>
 <dd>Indicates the status of the conversion. Following are the possible values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCONVERTING_NONE</code></dt>
 <dd>This flag is currently unused.</dd>
 <dt><code>XmCONVERTING_PARTIAL</code></dt>
@@ -1430,8 +1429,7 @@ description: "XmDrawingArea — The DrawingArea widget class"
 <dt><i>status</i></dt>
 <dd>An IN/OUT member that specifies the status of the conversion. The initial value is <code>XmCONVERT_DEFAULT</code>. The callback procedure can set this member to one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCONVERT_DEFAULT</code></dt>
 <dd>This value means that the widget class conversion procedure, if any, is called after the callback procedures return. If the widget class conversion procedure produces any data, it overwrites the data provided by the callback procedures in the <i>value</i> member.</dd>
 <dt><code>XmCONVERT_MERGE</code></dt>
@@ -1472,8 +1470,7 @@ description: "XmDrawingArea — The DrawingArea widget class"
 <dt><i>operation</i></dt>
 <dd>Indicates the type of transfer operation requested.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>When the selection is <code>PRIMARY</code>, possible values are <code>XmMOVE</code>, <code>XmCOPY</code>, and <code>XmLINK</code>.</dd>
 <dt> &bull;</dt>
@@ -1484,8 +1481,7 @@ description: "XmDrawingArea — The DrawingArea widget class"
 <dt><i>flags</i></dt>
 <dd>Indicates whether or not the destination widget is also the source of the data to be transferred. Following are the possible values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCONVERTING_NONE</code></dt>
 <dd>The destination widget is not the source of the data to be transferred.</dd>
 <dt><code>XmCONVERTING_SAME</code></dt>

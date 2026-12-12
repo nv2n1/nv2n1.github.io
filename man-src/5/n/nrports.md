@@ -15,8 +15,7 @@ description: "nrports – NET/ROM port configuration file."
 <dd>name callsign alias paclen description</dd></dl>
 <p> The field descriptions are: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>name</code></dt>
 <dd>this is the unique NET/ROM port identifier.</dd>
 <dt><code>callsign</code></dt>

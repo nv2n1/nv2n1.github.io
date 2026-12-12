@@ -21,7 +21,7 @@ description: "gnutls_psk_set_client_credentials_function – API function"
 <h2>DESCRIPTION</h2>
 <p> This function can be used to set a callback to retrieve the username and password for client PSK authentication. The callback&#8217;s function form is: int (*callback)(gnutls_session_t, char** username, gnutls_datum_t* key); </p>
 <p> The <i>username</i> and <i>key</i> -&gt;data must be allocated using <code>gnutls_malloc()</code>.<br/>
-&nbsp;<wbr><i>username</i>&nbsp;<wbr>should be ASCII strings or UTF-8 strings prepared using the &quot;SASLprep&quot; profile of &quot;stringprep&quot;. </p>
+&nbsp;<i>username</i>&nbsp;should be ASCII strings or UTF-8 strings prepared using the &quot;SASLprep&quot; profile of &quot;stringprep&quot;. </p>
 <p> The callback function will be called once per handshake. </p>
 <p> The callback function should return 0 on success. -1 indicates an error.</p>
 <h2>REPORTING BUGS</h2>

@@ -44,9 +44,9 @@ The following behavior-changing defect reports were applied retroactively to pre
 DR Applied to Behavior as published Correct behavior<br/>
 P0558R1 C++11 arithmetic permitted on pointers to cv void or function made ill-formed </p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;atomically adds the argument to the value stored in the atomic object and obtains the value held previously<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;atomically adds the argument to the value stored in the atomic object and obtains the value held previously<br/>
 fetch_add <i>(public member function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;atomically subtracts the argument from the value stored in the atomic object and obtains the value held previously<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;atomically subtracts the argument from the value stored in the atomic object and obtains the value held previously<br/>
 fetch_sub <i>(public member function)</i> </p>
 <pre><code>operator+=
 operator-= adds, subtracts, or performs bitwise AND, OR, XOR with the atomic value

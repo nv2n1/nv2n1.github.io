@@ -10,7 +10,7 @@ description: "cccheck – Perform static code contracts verification for CLR ass
 
 <p> cccheck &#8211; Perform static code contracts verification for CLR assemblies.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>cccheck &#8211;assembly=&lt;assembly&gt; [options]</code></p>
+<p> <code>cccheck --assembly=&lt;assembly&gt; [options]</code></p>
 <h2>DESCRIPTION</h2>
 <p> Perform static code contracts verification to find bugs and inconsistences between code and specification. This includes non-null, integer analyses. </p>
 <p> The assembly must have been built with the symbol CONTRACTS_FULL defined, otherwise the calls to the contract methods will have been removed by the compiler. </p>
@@ -30,16 +30,16 @@ description: "cccheck – Perform static code contracts verification for CLR ass
 <dl>
 <dt>Suppose you have a method:</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>void Method()&nbsp;<wbr>{<br/>
-&nbsp;<wbr>object x&nbsp;<wbr>=&nbsp;<wbr>null;<br/>
-&nbsp;<wbr>int y&nbsp;<wbr>=&nbsp;<wbr>1;<br/>
-&nbsp;<wbr>if&nbsp;<wbr>(y&nbsp;<wbr>%&nbsp;<wbr>2&nbsp;<wbr>==&nbsp;<wbr>1)<br/>
-x&nbsp;<wbr>=&nbsp;<wbr>new object();<br/>
-&nbsp;<wbr>else<br/>
-x&nbsp;<wbr>=&nbsp;<wbr>new string(); </dd>
-<p>Contract.Assert(x&nbsp;<wbr>!=&nbsp;<wbr>null); } </p>
+&nbsp;&nbsp;void Method()&nbsp;{<br/>
+&nbsp;object x&nbsp;=&nbsp;null;<br/>
+&nbsp;int y&nbsp;=&nbsp;1;<br/>
+&nbsp;if&nbsp;(y&nbsp;%&nbsp;2&nbsp;==&nbsp;1)<br/>
+x&nbsp;=&nbsp;new object();<br/>
+&nbsp;else<br/>
+x&nbsp;=&nbsp;new string(); </dd>
+<p>Contract.Assert(x&nbsp;!=&nbsp;null); } </p>
 <p> After the verification the tool will have results in following format: &quot;Assertion at : [Subroutine: &lt;id&gt; Block &lt;blockId&gt; PC &lt;id&gt;] :<br/>
-&nbsp;<wbr>is&nbsp;<wbr>(true|false|unproven|unreachable)&quot;. (PC is a program counter) </p>
+&nbsp;is&nbsp;(true|false|unproven|unreachable)&quot;. (PC is a program counter) </p>
 </dl>
 <h2>AUTHOR</h2>
 <p> Written by Alexander Chebaturkin</p>

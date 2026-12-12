@@ -13,8 +13,7 @@ description: "jbd2_journal_destroy – Release a journal_t structure."
 <h2>Arguments</h2>
 <p><i>journal</i></p>
 <dl>
-<dd>
-</dd><dd>Journal to act on.</dd></dl>
+<dd>Journal to act on.</dd></dl>
 <h2>Description</h2>
 <p>Release a journal_t structure once it is no longer in use by the journaled object. Return &lt;0 if we couldn&#8217;t clean up the journal.</p>
 <h2>Authors</h2>

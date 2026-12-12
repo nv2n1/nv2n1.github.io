@@ -18,25 +18,25 @@ description: "thumbpdf – generate thumbnail images for a PDF file created with
 <p> <code>thumbpdf</code> calls <code><a href="/docs/linux/man/1-gs/">gs</a></code>(1) to generate PNG images of the pages within <i>PDF_FILE</i>, and <code><a href="/docs/linux/man/1-pdftex/">pdftex</a></code>(1) to create a PDF file containing the thumbnail images. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> print usage</dd>
-<dt><code>&#8211;(no)makepng</code></dt>
+<dt><code>--(no)makepng</code></dt>
 <dd> make PNG thumbnail images (default: true)</dd>
-<dt><code>&#8211;(no)makepdf</code></dt>
+<dt><code>--(no)makepdf</code></dt>
 <dd> generate new PDF file containing the thumbnails (default: true)</dd>
-<dt><code>&#8211;(no)makedef</code></dt>
+<dt><code>--(no)makedef</code></dt>
 <dd> create a TeX file for <code><a href="/docs/linux/man/1-pdftex/">pdftex</a></code>(1) to read in (default: true)</dd>
-<dt><code>&#8211;(no)quiet</code></dt>
+<dt><code>--(no)quiet</code></dt>
 <dd> suppress messages (default: false)</dd>
-<dt><code>&#8211;(no)verbose</code></dt>
+<dt><code>--(no)verbose</code></dt>
 <dd> verbose messages (default: false)</dd>
-<dt><code>&#8211;(no)debug</code></dt>
+<dt><code>--(no)debug</code></dt>
 <dd> print debugging information while parsing (default: false)</dd>
-<dt><code>&#8211;resolution</code> <i>res</i></dt>
+<dt><code>--resolution</code> <i>res</i></dt>
 <dd> resolution for GhostScript step (default: 9)</dd>
-<dt><code>&#8211;compress</code> <i>n</i></dt>
+<dt><code>--compress</code> <i>n</i></dt>
 <dd> \pdfcompresslevel for <code>thumbpdf.pdf</code> (0-9; default: 9)</dd>
-<dt><code>&#8211;device</code> | <code>png</code><i>dev</i></dt>
+<dt><code>--device</code> | <code>png</code><i>dev</i></dt>
 <dd> GhostScript PNG device; <i>dev</i> = `mono&#8217;, `gray&#8217;, `16&#8242;, `256&#8242;, `16m&#8217; (default: `png16m&#8217;)</dd></dl>
 <h2>FILES</h2>
 <dl>

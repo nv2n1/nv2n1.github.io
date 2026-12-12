@@ -4,6 +4,7 @@ name: "stdexperimentalpromiseget_memory_resource"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpromiseget_memory_resource/"
+description: "std::experimental::promise<R>::get_memory_resource - std::experimental::promise<R>::get_memory_resource"
 ---
 
 std::experimental::promise&lt;R&gt;::get_memory_resource - std::experimental::promise&lt;R&gt;::get_memory_resource
@@ -23,5 +24,5 @@ A pointer to the memory resource used by this object to allocate memory.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs the promise object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs the promise object 
 constructor <i>(public member function)</i> 

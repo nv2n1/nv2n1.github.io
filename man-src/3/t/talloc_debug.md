@@ -54,7 +54,7 @@ description: "The talloc debugging support functions –"
 * iconv(UTF8,UTF-16LE) contains 45 bytes in 2 blocks
 * iconv(UTF-16LE,UTF8) contains 45 bytes in 2 blocks
 * </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>void talloc_enable_leak_report_full (void)</h3>
 <p>Enable full leak report when a program exits. This enables calling of talloc_report_full(NULL, stderr) when the program exits. In Samba4 this is enabled by using the &#8211;leak-report-full command line option. </p>
 <p> For it to be useful, this function must be called before any other talloc function as it establishes a &#8216;null context&#8217; that acts as the top of the tree. If you don&#8217;t call this function first then passing NULL to <code>talloc_report()</code> or <code>talloc_report_full()</code> won&#8217;t give you the full tree printout. </p>
@@ -68,7 +68,7 @@ description: "The talloc debugging support functions –"
 * x2 contains 1 bytes in 1 blocks (ref 0)
 * x1 contains 1 bytes in 1 blocks (ref 0)
 * </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>void talloc_enable_null_tracking (void)</h3>
 <p>Enable tracking the use of NULL memory contexts. This enables tracking of the NULL memory context without enabling leak reporting on exit. Useful for when you want to do your own leak reporting call via talloc_report_null_full();</p>
 <h3>void talloc_enable_null_tracking_no_autofree (void)</h3>

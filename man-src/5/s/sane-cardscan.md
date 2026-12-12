@@ -13,7 +13,7 @@ description: "sane-cardscan – SANE backend for Corex CardScan usb scanners"
 <h2>Options</h2>
 <p>The cardscan backend supports the following options: </p>
 <dl>
-<dt><code>&#8211;mode Gray|Color</code></dt>
+<dt><code>--mode Gray|Color</code></dt>
 <dd>Selects the mode for the scan. </dd>
 </dl>
 <h2>Configuration File</h2>

@@ -15,39 +15,39 @@ description: "ykneomgr – YubiKey NEO management tool"
 <p> ykneomgr 0.1.8 </p>
 <p> YubiKey NEO management tool.</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print help and exit</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print version and exit</dd>
-<dt><code>-m</code>, <code>&#8211;get-mode</code></dt>
+<dt><code>-m</code>, <code>--get-mode</code></dt>
 <dd> Output mode of YubiKey NEO (default=off)</dd>
-<dt><code>-w</code>, <code>&#8211;get-version</code></dt>
+<dt><code>-w</code>, <code>--get-version</code></dt>
 <dd> Output firmware version for YubiKey NEO (default=off)</dd>
-<dt><code>-s</code>, <code>&#8211;get-serialno</code></dt>
+<dt><code>-s</code>, <code>--get-serialno</code></dt>
 <dd> Output serial number (default=off)</dd>
-<dt><code>-l</code>, <code>&#8211;list-readers</code></dt>
+<dt><code>-l</code>, <code>--list-readers</code></dt>
 <dd> List all connected PCSC devices (default=off)</dd>
-<dt><code>-a</code>, <code>&#8211;applet-list</code></dt>
+<dt><code>-a</code>, <code>--applet-list</code></dt>
 <dd> List applets on device (default=off)</dd>
-<dt><code>-D</code>, <code>&#8211;applet-delete</code>=<i>STRING</i></dt>
+<dt><code>-D</code>, <code>--applet-delete</code>=<i>STRING</i></dt>
 <dd> Delete given applet AID from device</dd>
-<dt><code>-i</code>, <code>&#8211;applet-install</code>=<i>FILE</i></dt>
+<dt><code>-i</code>, <code>--applet-install</code>=<i>FILE</i></dt>
 <dd> Install applets on device from CAP file</dd>
-<dt><code>-M</code>, <code>&#8211;set-mode</code>=<i>STRING</i></dt>
+<dt><code>-M</code>, <code>--set-mode</code>=<i>STRING</i></dt>
 <dd> Set the USB operation mode of the YubiKey NEO. The possible MODE arguments are: 0 for HID device only, 1 for CCID device only, 81 for CCID device with touch eject, 2 for HID/CCID composite device, 3 for U2F device only, 4 for OTP/U2F composite device, 5 for U2F/CCID composite device, 6 for OTP/U2F/CCID composite device.</dd>
-<dt><code>-S</code>, <code>&#8211;send-apdu</code>=<i>STRING</i></dt>
+<dt><code>-S</code>, <code>--send-apdu</code>=<i>STRING</i></dt>
 <dd> Send an arbitrary APDU to the device</dd>
-<dt><code>-r</code>, <code>&#8211;reader</code>=<i>STRING</i></dt>
+<dt><code>-r</code>, <code>--reader</code>=<i>STRING</i></dt>
 <dd> Use only a matching card reader</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Print debug information to standard error (default=off)</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To display the firmware version of a connected YubiKey NEO you use the &#8211;get-version or -w parameter. Typical output would be the string &quot;3.0.4&quot;. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>ykneomgr &#8211;get-version </p>
+<p>&nbsp;&nbsp;ykneomgr &#8211;get-version </p>
 <p> To display the serial number you would use the &#8211;get-serialno or -s parameter. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>ykneomgr &#8211;get-serialno </p>
+<p>&nbsp;&nbsp;ykneomgr &#8211;get-serialno </p>
 <p> To display the device mode you use the &#8211;get-mode or -m parameter. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>ykneomgr &#8211;get-mode </p>
+<p>&nbsp;&nbsp;ykneomgr &#8211;get-mode </p>
 <p> The possible modes are 0 for HID device only, 1 for CCID device only, 2 for HID/CCID composite device. For the CCID modes (i.e., 1 and 2), you can add 80 to enable MODE_FLAG_EJECT which means that touching the YubiKey button will trigger eject/insert of the smartcard. That is, 81 means CCID device only with touch eject/insert, and 82 means HID/CCID composite device with touch eject/insert. </p>
 <p> To mode switch the NEO into OTP-only mode, you use the &#8211;set-mode or -M parameter with mode 0. Note that you have to eject the YubiKey NEO and re-insert it before it changes mode. </p>
 <p>ykneomgr &#8211;set-mode 0 </p>

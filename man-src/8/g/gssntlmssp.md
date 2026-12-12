@@ -16,4 +16,4 @@ description: "gssntlmssp – GSSAPI NTLM Security Service Provider mechanism"
 <h2>See Also</h2>
 <p><code>gssapi</code>(8).</p>
 <h2>Authors</h2>
-<p><code>GSS-NTLMSSP &#8211; <a rel="nofollow" href="http://ssimo.org/gss-ntlmssp">http://ssimo.org/gss-ntlmssp</a></code></p>
+<p><code>GSS-NTLMSSP -- <a rel="nofollow" href="http://ssimo.org/gss-ntlmssp">http://ssimo.org/gss-ntlmssp</a></code></p>

@@ -27,90 +27,90 @@ description: "g_energy – writes energies to xvg files and displays averages"
 <p> When a second energy file is specified (<code> -f2</code>), a free energy difference is calculated dF = -kT ln e -(EB-EA)/kT A , where EA and EB are the energies from the first and second energy files, and the average is over the ensemble A. <code> NOTE</code> that the energies must both be calculated from the same trajectory.</p>
 <h2>FILES</h2>
 <p> <code>-f</code><i> ener.edr</i> <code>Input</code><br/>
-&nbsp;<wbr>Energy file: edr ene&nbsp;<wbr> </p>
+&nbsp;Energy file: edr ene&nbsp; </p>
 <p> <code>-f2</code><i> ener.edr</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Energy file: edr ene&nbsp;<wbr> </p>
+&nbsp;Energy file: edr ene&nbsp; </p>
 <p> <code>-s</code><i> topol.tpr</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Run input file: tpr tpb tpa&nbsp;<wbr> </p>
+&nbsp;Run input file: tpr tpb tpa&nbsp; </p>
 <p> <code>-o</code><i> energy.xvg</i> <code>Output</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-viol</code><i> violaver.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-pairs</code><i> pairs.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-ora</code><i> orienta.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-ort</code><i> orientt.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-oda</code><i> orideva.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-odr</code><i> oridevr.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-odt</code><i> oridevt.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-oten</code><i> oriten.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-corr</code><i> enecorr.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-vis</code><i> visco.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-ravg</code><i> runavgdf.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-b</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>First frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;First frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-e</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Last frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;Last frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-[no]w</code><i>no </i><br/>
-&nbsp;<wbr>View output xvg, xpm, eps and pdb files </p>
+&nbsp;View output xvg, xpm, eps and pdb files </p>
 <p> <code>-[no]xvgr</code><i>yes </i><br/>
-&nbsp;<wbr>Add specific codes&nbsp;<wbr>(legends etc.)&nbsp;<wbr>in the output xvg files for the xmgrace program </p>
+&nbsp;Add specific codes&nbsp;(legends etc.)&nbsp;in the output xvg files for the xmgrace program </p>
 <p> <code>-[no]fee</code><i>no </i><br/>
-&nbsp;<wbr>Do a free energy estimate </p>
+&nbsp;Do a free energy estimate </p>
 <p> <code>-fetemp</code><i> real</i><code> 300 </code><br/>
-&nbsp;<wbr>Reference temperature for free energy calculation </p>
+&nbsp;Reference temperature for free energy calculation </p>
 <p> <code>-zero</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Subtract a zero-point energy </p>
+&nbsp;Subtract a zero-point energy </p>
 <p> <code>-[no]sum</code><i>no </i><br/>
-&nbsp;<wbr>Sum the energy terms selected rather than display them all </p>
+&nbsp;Sum the energy terms selected rather than display them all </p>
 <p> <code>-[no]dp</code><i>no </i><br/>
-&nbsp;<wbr>Print energies in high precision </p>
+&nbsp;Print energies in high precision </p>
 <p> <code>-[no]mutot</code><i>no </i><br/>
-&nbsp;<wbr>Compute the total dipole moment from the components </p>
+&nbsp;Compute the total dipole moment from the components </p>
 <p> <code>-[no]uni</code><i>yes </i><br/>
-&nbsp;<wbr>Skip non-uniformly spaced frames </p>
+&nbsp;Skip non-uniformly spaced frames </p>
 <p> <code>-skip</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>Skip number of frames between data points </p>
+&nbsp;Skip number of frames between data points </p>
 <p> <code>-[no]aver</code><i>no </i><br/>
-&nbsp;<wbr>Print also the X1,t and sigma1,t, only if only 1 energy is requested </p>
+&nbsp;Print also the X1,t and sigma1,t, only if only 1 energy is requested </p>
 <p> <code>-nmol</code><i> int</i><code> 1</code><br/>
-&nbsp;<wbr>Number of molecules in your sample: the energies are divided by this number </p>
+&nbsp;Number of molecules in your sample: the energies are divided by this number </p>
 <p> <code>-ndf</code><i> int</i><code> 3</code><br/>
-&nbsp;<wbr>Number of degrees of freedom per molecule. Necessary for calculating the heat capacity </p>
+&nbsp;Number of degrees of freedom per molecule. Necessary for calculating the heat capacity </p>
 <p> <code>-[no]fluc</code><i>no </i><br/>
-&nbsp;<wbr>Calculate autocorrelation of energy fluctuations rather than energy itself </p>
+&nbsp;Calculate autocorrelation of energy fluctuations rather than energy itself </p>
 <p> <code>-[no]orinst</code><i>no </i><br/>
-&nbsp;<wbr>Analyse instantaneous orientation data </p>
+&nbsp;Analyse instantaneous orientation data </p>
 <p> <code>-[no]ovec</code><i>no </i><br/>
-&nbsp;<wbr>Also plot the eigenvectors with -oten </p>
+&nbsp;Also plot the eigenvectors with -oten </p>
 <p> <code>-acflen</code><i> int</i><code> -1</code><br/>
-&nbsp;<wbr>Length of the ACF, default is half the number of frames </p>
+&nbsp;Length of the ACF, default is half the number of frames </p>
 <p> <code>-[no]normalize</code><i>yes </i><br/>
-&nbsp;<wbr>Normalize ACF </p>
+&nbsp;Normalize ACF </p>
 <p> <code>-P</code><i> enum</i><code> 0</code><br/>
-&nbsp;<wbr>Order of Legendre polynomial for ACF&nbsp;<wbr>(0 indicates none):&nbsp;<wbr><code>&nbsp;<wbr>0</code>,&nbsp;<wbr><code>&nbsp;<wbr>1</code>,&nbsp;<wbr><code>&nbsp;<wbr>2</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>3</code> </p>
+&nbsp;Order of Legendre polynomial for ACF&nbsp;(0 indicates none):&nbsp;<code>&nbsp;0</code>,&nbsp;<code>&nbsp;1</code>,&nbsp;<code>&nbsp;2</code>&nbsp;or&nbsp;<code>&nbsp;3</code> </p>
 <p> <code>-fitfn</code><i> enum</i><code> none</code><br/>
-&nbsp;<wbr>Fit function:&nbsp;<wbr><code>&nbsp;<wbr>none</code>,&nbsp;<wbr><code>&nbsp;<wbr>exp</code>,&nbsp;<wbr><code>&nbsp;<wbr>aexp</code>,&nbsp;<wbr><code>&nbsp;<wbr>exp_exp</code>,&nbsp;<wbr><code>&nbsp;<wbr>vac</code>,&nbsp;<wbr><code>&nbsp;<wbr>exp5</code>,&nbsp;<wbr><code>&nbsp;<wbr>exp7</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>exp9</code> </p>
+&nbsp;Fit function:&nbsp;<code>&nbsp;none</code>,&nbsp;<code>&nbsp;exp</code>,&nbsp;<code>&nbsp;aexp</code>,&nbsp;<code>&nbsp;exp_exp</code>,&nbsp;<code>&nbsp;vac</code>,&nbsp;<code>&nbsp;exp5</code>,&nbsp;<code>&nbsp;exp7</code>&nbsp;or&nbsp;<code>&nbsp;exp9</code> </p>
 <p> <code>-ncskip</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>Skip N points in the output file of correlation functions </p>
+&nbsp;Skip N points in the output file of correlation functions </p>
 <p> <code>-beginfit</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Time where to begin the exponential fit of the correlation function </p>
+&nbsp;Time where to begin the exponential fit of the correlation function </p>
 <p> <code>-endfit</code><i> real</i><code> -1 </code><br/>
-&nbsp;<wbr>Time where to end the exponential fit of the correlation function, -1 is till the end </p>
+&nbsp;Time where to end the exponential fit of the correlation function, -1 is till the end </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

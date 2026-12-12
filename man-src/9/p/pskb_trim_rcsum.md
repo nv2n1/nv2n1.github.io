@@ -4,6 +4,7 @@ name: "pskb_trim_rcsum"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pskb_trim_rcsum/"
+description: "pskb_trim_rcsum - trim received skb and update checksum"
 ---
 
 pskb_trim_rcsum - trim received skb and update checksum
@@ -15,7 +16,7 @@ pskb_trim_rcsum - trim received skb and update checksum
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to trim</dd></dl>
+<dl><dd>buffer to trim</dd></dl>
  
 
  <i>len</i>

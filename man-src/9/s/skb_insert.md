@@ -4,6 +4,7 @@ name: "skb_insert"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_insert/"
+description: "skb_insert - insert a buffer"
 ---
 
 skb_insert - insert a buffer
@@ -15,7 +16,7 @@ skb_insert - insert a buffer
 <h2>Arguments</h2>
 
 <i>old</i>
-<dl><dd></dd><dd>buffer to insert before</dd></dl>
+<dl><dd>buffer to insert before</dd></dl>
  
 
  <i>newsk</i>

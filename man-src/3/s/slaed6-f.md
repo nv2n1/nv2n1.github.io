@@ -29,7 +29,7 @@ description: "slaed6.f –"
  This routine will be called by SLAED4 when necessary. In most cases,
  the root sought is the smallest in magnitude, though it might not be
  in some extremely rare situations.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>KNITER</i> </dd>
@@ -61,7 +61,7 @@ description: "slaed6.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &gt; 0: if INFO = 1, failure to converge</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -78,7 +78,7 @@ description: "slaed6.f –"
  safety (machine parameters are computed on each entry). SJH.
  05/10/06: Modified from a new version of Ren-Cang Li, use
  Gragg-Thornton-Warner cubic convergent scheme for better stability.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
 <dd>Ren-Cang Li, Computer Science Division, University of California at Berkeley, USA</dd></dl>

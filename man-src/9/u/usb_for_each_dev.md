@@ -4,6 +4,7 @@ name: "usb_for_each_dev"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_for_each_dev/"
+description: "usb_for_each_dev - iterate over all USB devices in the system"
 ---
 
 usb_for_each_dev - iterate over all USB devices in the system
@@ -15,7 +16,7 @@ usb_for_each_dev - iterate over all USB devices in the system
 <h2>Arguments</h2>
 
 <i>data</i>
-<dl><dd></dd><dd>data pointer that will be handed to the callback function</dd></dl>
+<dl><dd>data pointer that will be handed to the callback function</dd></dl>
  
 
  <i>fn</i>

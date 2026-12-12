@@ -222,9 +222,9 @@ description: "uberftp – GridFTP-enabled client"
  <i>-P port</i> Connect to port (Default 2811 for GSI, 21 for password).<br/>
  <i>-u user</i> Connect as alternate user.<br/>
  <i>-p pass</i> | <i>X</i> </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Use password&nbsp;<wbr><i>pass</i>&nbsp;<wbr>when authenticating with&nbsp;<wbr><i>host</i>. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>If&nbsp;<wbr><i>pass</i>&nbsp;<wbr>equals&nbsp;<wbr><i>X</i>, read the password from STDIN with </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>character echoing turned off.<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;Use password&nbsp;<i>pass</i>&nbsp;when authenticating with&nbsp;<i>host</i>. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;If&nbsp;<i>pass</i>&nbsp;equals&nbsp;<i>X</i>, read the password from STDIN with </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;character echoing turned off.<br/>
  <i>host</i> Connect to <i>host</i>.</p>
 <dt><code>lpwd</code></dt>
 <dd> Prints the current local working directory.</dd>
@@ -270,17 +270,17 @@ description: "uberftp – GridFTP-enabled client"
  <i>-P port</i> Connect to <i>port</i> (Default 2811 for GSI, 21 for password).<br/>
  <i>-u user</i> Connect as <i>user</i>.<br/>
  <i>-p pass</i> | <i>X</i> </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Use password&nbsp;<wbr><i>pass</i>&nbsp;<wbr>when authenticating with&nbsp;<wbr><i>host</i>. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>If&nbsp;<wbr><i>pass</i>&nbsp;<wbr>equals&nbsp;<wbr><i>X</i>, read the password from STDIN with </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>character echoing turned off.<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;Use password&nbsp;<i>pass</i>&nbsp;when authenticating with&nbsp;<i>host</i>. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;If&nbsp;<i>pass</i>&nbsp;equals&nbsp;<i>X</i>, read the password from STDIN with </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;character echoing turned off.<br/>
  <i>host</i> Connect to <i>host</i>.</p>
 <dt><code>order [</code><i>type</i>]</dt>
 <dd> Changes the order of lists returned from ls and lls to the given scheme. If <i>type</i> is not given, the current order is displayed.<br/>
  <i>type</i> Ordering scheme to use. Value options are: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>none&nbsp;<wbr>&nbsp;<wbr>Do not order listings </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>name&nbsp;<wbr>&nbsp;<wbr>Order listings by name </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>size&nbsp;<wbr>&nbsp;<wbr>Order listings by size </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>type&nbsp;<wbr>&nbsp;<wbr>Order listings by type</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;none&nbsp;&nbsp;Do not order listings </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name&nbsp;&nbsp;Order listings by name </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;size&nbsp;&nbsp;Order listings by size </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type&nbsp;&nbsp;Order listings by type</p>
 <dt><code>parallel [</code><i>number</i>]</dt>
 <dd> Set the number of parallel data connections to <i>number</i>. This is only useful for extended block mode transfers. The default number of data connections is one. If no number is given, the current setting for the number of parallel connects is printed.</dd>
 <dt><code>passive</code></dt>
@@ -301,7 +301,7 @@ description: "uberftp – GridFTP-enabled client"
  <i>size</i> Amount of data to retrieve<br/>
  <i>srcfile</i> Name of local file<br/>
  <i>destfile</i> Name of remote file. srcfile is used if destfile </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>is not specified</p>
+<p>&nbsp;&nbsp;&nbsp;is not specified</p>
 <dt><code>prot [</code><i>C</i>|<i>S</i>|<i>E</i>|<i>P</i>]</dt>
 <dd> This command configures the level of security on the data channel after data channel authentication has completed. Clear means that the data will not be protected. Safe means that the data will be integrity protected meaning that altered data will be detected. Confidential means that the data will be unreadable to third parties. Private mode means the data will be confidential and safe.<br/>
  <i>C</i> Set protection level to clear.<br/>
@@ -325,7 +325,7 @@ description: "uberftp – GridFTP-enabled client"
 <dt><code>resume [</code><i>-d</i>] <i>path</i></dt>
 <dd> Sets a restart point for recursive transfers. If a long recursive transfer fails, you can set resume to the path that failed and UberFTP will skip all file and directory creations up to the given path.<br/>
  <i>path</i> Path to resume transfer at. If <i>path</i> is not given, print the current </dd>
-<p>&nbsp;<wbr>resume target.<br/>
+<p>&nbsp;resume target.<br/>
  <i>-d</i> Remove the current resume path.</p>
 <dt><code>rm [</code><i>-r</i>] <i>object1</i> [<i>object1</i>&#8230;<i>objectn</i>]</dt>
 <dd> Removes the remote file system object(s).<br/>
@@ -356,41 +356,41 @@ description: "uberftp – GridFTP-enabled client"
 <h2>THIRD-PARTY TRANSFERS</h2>
 <p> In order to perform a third-party transfer, you must log into two <code>FTP</code> servers. Typically, you connect to a single <code>FTP</code> service to &quot;get&quot; files to the local machine and &quot;put&quot; files to the remote service. For third-party transfers, you must connect to a second service thereby replacing the former local machine. In <code>UberFTP</code> terminology, it is referred to as &quot;opening a new local service&quot; since, from the perspective of the user, the new local service will appear as though the user initiated the FTP session from that machine. </p>
 <p> All remote service commands have &quot;l*&quot; counterparts that allow you to specify that the command is to be performed on the local service, whether that service is the local machine or a new local service. So to open a new local service, use the &quot;l*&quot; version of the open command: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>UberFTP&gt;&nbsp;<wbr>lopen mss.ncsa.teragrid.org<br/>
-&nbsp;<wbr>&nbsp;<wbr>UberFTP&gt;&nbsp;<wbr>lclose<br/>
+<p>&nbsp;&nbsp;UberFTP&gt;&nbsp;lopen mss.ncsa.teragrid.org<br/>
+&nbsp;&nbsp;UberFTP&gt;&nbsp;lclose<br/>
  Once you have connected to both services, files can be transferred as before with the change that files you &quot;get&quot; go to the new local service and files you &quot;put&quot; are sent from the new local service.</p>
 <h2>CONTROLLING EPHEMERAL PORT SELECTION</h2>
 <p> By default, local port selection is managed by the operating system. However, you may wish to specify which ports UberFTP should use for incoming and out going connections. This is useful when dealing with firewalls. </p>
 <p> Setting UBERFTP_TCP_PORT_RANGE in your environment will cause all inbound connections to use the specified port range. Likewise, setting UBERFTP_TCP_SOURCE_RANGE in your environment will cause all outbound connections to use the specified port range. </p>
 <p> The environment variables GLOBUS_TCP_PORT_RANGE and GLOBUS_TCP_SOURCE_RANGE will also control the ephemeral port selection. These variables behave exactly as their UBERFTP counterparts and are available for backwards compatibility with older versions. The UBERFTP variables take precedence over the GLOBUS variables. </p>
 <p> The values of the variables specify a port range, a minimum port number and a maximum port number, separated by either a comma or a space. For example, to set the inbound port range, you would set: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>UBERFTP_TCP_PORT_RANGE=40000,50000 </p>
+<p>&nbsp;&nbsp;UBERFTP_TCP_PORT_RANGE=40000,50000 </p>
 <p> Using the space delimiter, this format is also acceptable: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>UBERFTP_TCP_PORT_RANGE=&quot;40000 50000&quot; </p>
+<p>&nbsp;&nbsp;UBERFTP_TCP_PORT_RANGE=&quot;40000 50000&quot; </p>
 <p> See your shell documentation for the proper syntax for settings variables within your environment. </p>
 <p> Setting the ephemeral port range to an unusable range will cause UberFTP connections to fail. For instance, setting a port range from 10 to 100 with a non root process will fail on most operating systems. </p>
 <h2>EXIT VALUES</h2>
 <p> UberFTP will exit with a value of 0 if no errors occurred during the session, otherwise it will exit with a value of 1. In non interactive, commandline mode, it will exit after the first error occurs.</p>
 <h2>EXAMPLES</h2>
 <p> Set the environment variable to set <i>active</i> mode FTP (improves file transfer performance to the mass storage system). Connect to NCSA&#8217;s UniTree mass storage system interactively from NCSA&#8217;s TeraGrid cluster: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>setenv UBERFTP_ACTIVE_MODE on<br/>
-&nbsp;<wbr>&nbsp;<wbr>%&nbsp;<wbr>uberftp mss.ncsa.teragrid.org<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8230;<br/>
-&nbsp;<wbr>&nbsp;<wbr>220 UNIX Archive FTP server ready.<br/>
-&nbsp;<wbr>&nbsp;<wbr>230 User consult logged in.<br/>
-&nbsp;<wbr>&nbsp;<wbr>UberFTP&gt; </p>
+<p>&nbsp;&nbsp;setenv UBERFTP_ACTIVE_MODE on<br/>
+&nbsp;&nbsp;%&nbsp;uberftp mss.ncsa.teragrid.org<br/>
+&nbsp;&nbsp;&#8230;<br/>
+&nbsp;&nbsp;220 UNIX Archive FTP server ready.<br/>
+&nbsp;&nbsp;230 User consult logged in.<br/>
+&nbsp;&nbsp;UberFTP&gt; </p>
 <p> Use the command-line interface to copy a file from NCSA&#8217;s TeraGrid cluster to the UniTree mass storage system. (There is no need to set <code>tcpbuf</code> since it is over a LAN but <i>active</i> mode is turned on to improve file transfer performance to the mass storage system.): </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>uberftp mss.ncsa.teragrid.org&nbsp;<wbr>\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;active;&nbsp;<wbr>cd work;&nbsp;<wbr>get file.tar&quot; </p>
+<p>&nbsp;&nbsp;uberftp mss.ncsa.teragrid.org&nbsp;\<br/>
+&nbsp;&nbsp;&quot;active;&nbsp;cd work;&nbsp;get file.tar&quot; </p>
 <p> Copy a file from SDSC&#8217;s TeraGrid cluster to NCSA&#8217;s TeraGrid cluster. (Note that <code>tcpbuf</code> is set to 16777216 since there is a long network latency between NCSA and SDSC): </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>uberftp tg-grid<a href="ftp://ftp.sdsc.teragrid.org">ftp.sdsc.teragrid.org</a>&nbsp;<wbr>\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;tcpbuf 16777216;&nbsp;<wbr>cd scr;&nbsp;<wbr>put file.tar&quot;</p>
+<p>&nbsp;&nbsp;uberftp tg-grid<a href="ftp://ftp.sdsc.teragrid.org">ftp.sdsc.teragrid.org</a>&nbsp;\<br/>
+&nbsp;&nbsp;&quot;tcpbuf 16777216;&nbsp;cd scr;&nbsp;put file.tar&quot;</p>
 <h2>SEE ALSO</h2>
 <p> <code>mssftp</code>(1), <code>msscmd</code>(1), <code><a href="/docs/linux/man/1-ftp/">ftp</a></code>(1),<br/>
  GridFTP: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://www.globus.org/datagrid/gridftp.html">http://www.globus.org/datagrid/gridftp.html</a><br/>
+<p>&nbsp;&nbsp;<a rel="nofollow" href="http://www.globus.org/datagrid/gridftp.html">http://www.globus.org/datagrid/gridftp.html</a><br/>
  TCP Window Size: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://dast.nlanr.net/Articles/GettingStarted/TCP_window_size.html">http://dast.nlanr.net/Articles/GettingStarted/TCP_window_size.html</a><br/>
+<p>&nbsp;&nbsp;<a rel="nofollow" href="http://dast.nlanr.net/Articles/GettingStarted/TCP_window_size.html">http://dast.nlanr.net/Articles/GettingStarted/TCP_window_size.html</a><br/>
  Active vs. Passive FTP: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://slacksite.com/other/ftp.html">http://slacksite.com/other/ftp.html</a> </p>
+<p>&nbsp;&nbsp;<a rel="nofollow" href="http://slacksite.com/other/ftp.html">http://slacksite.com/other/ftp.html</a> </p>
 <p> <code>Note: The links above are not under NCSA&#8217;s control so they may become obsolete.</code> </p>

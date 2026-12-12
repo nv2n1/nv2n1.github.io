@@ -18,5 +18,5 @@ description: "gtk4-encode-symbolic-svg – Symbolic icon conversion utility"
 <p> <code>PATH</code> is the name of a symbolic SVG file, <code>WIDTH</code> x <code>HEIGHT</code> are the desired dimensions for the generated PNG file. </p>
 <p> To distinguish them from ordinary PNGs, the generated files have the extension <code>.symbolic.png</code>.</p>
 <h2>OPTIONS</h2>
-<p> <code>-o, &#8211;output DIRECTORY</code> Write png files to <code>DIRECTORY</code> instead of the current working directory. </p>
-<p> <code>&#8211;debug</code> Generate PNG files of the various channels during the conversion. If these files are not monochrome green, they are often helpful in pinpointing the problematic parts of the source SVG. </p>
+<p> <code>-o, --output DIRECTORY</code> Write png files to <code>DIRECTORY</code> instead of the current working directory. </p>
+<p> <code>--debug</code> Generate PNG files of the various channels during the conversion. If these files are not monochrome green, they are often helpful in pinpointing the problematic parts of the source SVG. </p>

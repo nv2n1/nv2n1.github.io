@@ -16,12 +16,12 @@ description: "icepatch2client – The IcePatch2 client."
  &quot;<a rel="nofollow" href="http://doc.zeroc.com/display/Ice/Running+the+IcePatch2+Client">http://doc.zeroc.com/display/Ice/Running+the+IcePatch2+Client</a>&quot;. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>
  Displays help message. </dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Displays the Ice version. </dd>
-<dt><code>-t</code>, <code>&#8211;thorough</code></dt>
+<dt><code>-t</code>, <code>--thorough</code></dt>
 <dd>
  Do a thorough patch, recomputing all checksums. </dd>
 </dl>

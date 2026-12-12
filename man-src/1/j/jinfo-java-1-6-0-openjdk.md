@@ -30,7 +30,7 @@ description: "jinfo – Configuration Info"
 <p><code>jinfo</code> prints Java configuration information for a given Java process or core file or a remote debug server. Configuration information includes Java System properties and Java virtual machine command line flags. If the given process is running on a 64-bit VM, you may need to specify the <i>-J-d64</i> option, e.g.: </p>
 <dl>
 <dd>jinfo -J-d64 -sysprops pid</dd></dl>
-<p> <code>NOTE &#8211; This utility is unsupported and may or may not be available in future versions of the JDK. On Windows, jinfo only supports the -flag option of a running process.</code> </p>
+<p> <code>NOTE -- This utility is unsupported and may or may not be available in future versions of the JDK. On Windows, jinfo only supports the -flag option of a running process.</code> </p>
 <h2>Options</h2>
 <dl>
 <dt>&lt;no option&gt;</dt>
@@ -51,11 +51,10 @@ description: "jinfo – Configuration Info"
 <dd>prints a help message</dd></dl>
 <h2>See Also</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>jps</dd>
 <dt>*</dt>
 <dd>jsadebugd</dd></dl>
 </dl>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

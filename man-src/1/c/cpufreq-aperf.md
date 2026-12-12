@@ -13,20 +13,20 @@ description: "cpufreq-aperf – Calculates the average frequency over a time per
 <p> cpufreq-aperf [<i>options</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> On latest processors exist two MSR registers refered to as:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; MPERF increasing with maxium&nbsp;<wbr>(P0)&nbsp;<wbr>frequency in C0<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211; APERF increasing with current/actual frequency in C0 </p>
+&nbsp;&nbsp;&#8211; MPERF increasing with maxium&nbsp;(P0)&nbsp;frequency in C0<br/>
+&nbsp;&nbsp;&#8211; APERF increasing with current/actual frequency in C0 </p>
 <p> From this information the average frequency over a time period can be calculated and this is what this tool does. </p>
 <p> A nice falloff feature beside the average frequency is the time a processor core remained in C0 (working state) or any CX (sleep state) processor sleep state during the measured time period. This information can be determined from the fact that MPERF only increases in C0 state.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c</code> <code>&#8211;cpu</code> &lt;<i>CPU</i>&gt;</dt>
+<dt><code>-c</code> <code>--cpu</code> &lt;<i>CPU</i>&gt;</dt>
 <dd>
-&nbsp;<wbr>The&nbsp;<wbr>&lt;<i>CPU</i>&gt;&nbsp;<wbr>core to measure &#8211; default all cores.</dd>
-<dt><code>-i</code> <code>&#8211;interval</code> &lt;<i>seconds</i>&gt;</dt>
+&nbsp;The&nbsp;&lt;<i>CPU</i>&gt;&nbsp;core to measure &#8211; default all cores.</dd>
+<dt><code>-i</code> <code>--interval</code> &lt;<i>seconds</i>&gt;</dt>
 <dd> Refresh rate &#8211; default 1 second.</dd>
-<dt><code>-o</code> <code>&#8211;once</code></dt>
+<dt><code>-o</code> <code>--once</code></dt>
 <dd> Exit after one interval.</dd>
-<dt><code>-h</code> <code>&#8211;help</code></dt>
+<dt><code>-h</code> <code>--help</code></dt>
 <dd> Prints the available options.</dd></dl>
 <h2>REMARKS</h2>
 <p> The msr driver must be loaded for this command to work.</p>

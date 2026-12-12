@@ -25,7 +25,6 @@ description: "oprof_start – A GUI interface for OProfile"
 <h2>VERSION</h2>
 <dl>
 <dt>This man page is current for oprofile-0.9.9.</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <p> <code>/usr/share/doc/oprofile/,</code> <code><a href="/docs/linux/man/1-oprofile/">oprofile</a>(1)</code> </p>

@@ -4,6 +4,7 @@ name: "stdexperimentalmake_array"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalmake_array/"
+description: "std::experimental::make_array - std::experimental::make_array"
 ---
 
 std::experimental::make_array - std::experimental::make_array
@@ -20,33 +21,33 @@ If D is void and any of std::decay_t&lt;Types&gt;... is a specialization of std:
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;namespace details { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt;class&gt; struct is_ref_wrapper : std::false_type {}; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt;class T&gt; struct is_ref_wrapper&lt;std::reference_wrapper&lt;T&gt;&gt; : std::true_type {}; 
+&nbsp;&nbsp;namespace details { 
+&nbsp;&nbsp;&nbsp;&nbsp;template&lt;class&gt; struct is_ref_wrapper : std::false_type {}; 
+&nbsp;&nbsp;&nbsp;&nbsp;template&lt;class T&gt; struct is_ref_wrapper&lt;std::reference_wrapper&lt;T&gt;&gt; : std::true_type {}; 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt;class T&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using not_ref_wrapper = std::negation&lt;is_ref_wrapper&lt;std::decay_t&lt;T&gt;&gt;&gt;; 
+&nbsp;&nbsp;&nbsp;&nbsp;template&lt;class T&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;using not_ref_wrapper = std::negation&lt;is_ref_wrapper&lt;std::decay_t&lt;T&gt;&gt;&gt;; 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template &lt;class D, class...&gt; struct return_type_helper { using type = D; }; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template &lt;class... Types&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct return_type_helper&lt;void, Types...&gt; : std::common_type&lt;Types...&gt; { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;static_assert(std::conjunction_v&lt;not_ref_wrapper&lt;Types&gt;...&gt;, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;Types cannot contain reference_wrappers when D is void&quot;); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}; 
+&nbsp;&nbsp;&nbsp;&nbsp;template &lt;class D, class...&gt; struct return_type_helper { using type = D; }; 
+&nbsp;&nbsp;&nbsp;&nbsp;template &lt;class... Types&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;struct return_type_helper&lt;void, Types...&gt; : std::common_type&lt;Types...&gt; { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;static_assert(std::conjunction_v&lt;not_ref_wrapper&lt;Types&gt;...&gt;, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;Types cannot contain reference_wrappers when D is void&quot;); 
+&nbsp;&nbsp;&nbsp;&nbsp;}; 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template &lt;class D, class... Types&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using return_type = std::array&lt;typename return_type_helper&lt;D, Types...&gt;::type, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sizeof...(Types)&gt;; 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;&nbsp;&nbsp;template &lt;class D, class... Types&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;using return_type = std::array&lt;typename return_type_helper&lt;D, Types...&gt;::type, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sizeof...(Types)&gt;; 
+&nbsp;&nbsp;} 
 
  
-&nbsp;<wbr>&nbsp;template &lt; class D = void, class... Types&gt; 
-&nbsp;<wbr>&nbsp;constexpr details::return_type&lt;D, Types...&gt; make_array(Types&amp;&amp;... t) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return {std::forward&lt;Types&gt;(t)... }; 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template &lt; class D = void, class... Types&gt; 
+&nbsp;&nbsp;constexpr details::return_type&lt;D, Types...&gt; make_array(Types&amp;&amp;... t) { 
+&nbsp;&nbsp;&nbsp;&nbsp;return {std::forward&lt;Types&gt;(t)... }; 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -64,9 +65,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Returns an array of five ints? true
+&nbsp;&nbsp;Returns an array of five ints? true
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Creates a std::array object from a built-in array 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Creates a std::array object from a built-in array 
 to_array <i>(function template)</i> 

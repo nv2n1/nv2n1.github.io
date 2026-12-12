@@ -13,8 +13,7 @@ description: "snd_ctl_find_id – find the control instance with the given id"
 <h2>Arguments</h2>
 <p><i>card</i></p>
 <dl>
-<dd>
-</dd><dd>the card instance</dd></dl>
+<dd>the card instance</dd></dl>
 <p> <i>id</i></p>
 <dl>
 <dd>the id to search</dd></dl>

@@ -23,8 +23,7 @@ description: "gpsman – a (graphical) manager of GPS data"
 <p> Apart from the <code>-dev</code> option all other options are only for use in non-graphical mode.</p>
 <dl>
 <dt><code>-dev</code> <i>DEVICE</i> gives the device path.</dt>
-<dd>
-</dd><dt><code>-log</code> creates a log file of the serial communication</dt>
+<dt><code>-log</code> creates a log file of the serial communication</dt>
 <dd> under the name <code>logfile</code> in the GPSMan user directory.</dd>
 <dt><code>-rec Garmin | Lowrance | Magellan</code></dt>
 <dd> changes the brand of the receiver (NOTE: at present will only work with <code>Garmin</code>); this option can be useful to override the options in the preferences file; cannot be used with the <code>readput</code> command, nor with the <code>-prefs</code> option, and cannot occur after the <code>-prot</code> option.</dd>
@@ -39,39 +38,25 @@ description: "gpsman – a (graphical) manager of GPS data"
 <p> There is no room in a manual page to describe in detail the available commands. The following list gives a synopsis for all of them:</p>
 <dl>
 <dt><code>is available</code> exits with 0.</dt>
-<dd>
-</dd><dt><code>is connected</code></dt>
+<dt><code>is connected</code></dt>
 <dd> exits with 0 if a connection check with the receiver succeeds.</dd>
 <dt><code>show </code><i>WHAT</i> writes help information to the standard output; <i>WHAT</i> is one of: <code>datums</code>, <code>formats</code> (data file formats), <code>help</code>, <code>projections</code>, <code>protocols</code>, <code>symbols</code> (waypoint symbols), <code>transfs</code></dt>
 <dd> (coordinates transformations).</dd>
 <dt><code>haslib</code> <i>LIBRARY</i> checks availability of library</dt>
-<dd>
-</dd><dt><code>getwrite</code> <i>INTYPES</i> <i>FORMAT</i> [<i>OUTTYPES</i>] [<i>OUTPARAMS</i>] <i>PATH</i> transfers data from the receiver to a file.</dt>
-<dd>
-</dd><dt><code>readput</code> <i>FORMAT</i> [<i>INPARAMS</i>] [<i>INTYPES</i>] <i>PATH</i> [<i>OUTTYPES</i>] transfers data from a file to the receiver.</dt>
-<dd>
-</dd><dt><code>getrtimelog</code> <i>PATH</i> [<i>INTERVAL</i>] gets the real-time log from the receiver and saves it to a file.</dt>
-<dd>
-</dd><dt><code>getfix</code> <i>PATH</i> [<i>TIMEOUT</i>] gets the current fix data from the receiver and saves it to a file.</dt>
-<dd>
-</dd><dt><code>getalmanac</code> <i>PATH</i> gets the current almanac data from the receiver and saves it to a file.</dt>
-<dd>
-</dd><dt><code>read</code> <i>IN-FORMAT</i> [<i>PARAMS</i>] [<i>TYPES</i>] <i>PATH</i> reads a data file and launches the graphical interface (in GPSMan scripts the behaviour is different; see the <code>exec</code> command in the user manual).</dt>
-<dd>
-</dd><dt><code>start travel</code> [<i>INTERVAL</i>] launches the graphical interface and starts real-time logging, animation and travelling.</dt>
-<dd>
-</dd><dt><code>translate</code> <i>FORMAT</i> [<i>INPARAMS</i>] [<i>INTYPES</i>] <i>PATH</i> [<i>HOWPARAMS</i>] <i>FORMAT</i> [<i>OUTPARAMS</i>] [<i>OUTTYPES</i>] <i>PATH</i> translates from a file format to another.</dt>
-<dd>
-</dd><dt><code>project</code> <i>LATD</i> <i>LONGD</i> <i>DATUM</i> <i>PROJECTION</i> <i>[PARAMS]</i> writes to the standard output the projection of a point.</dt>
-<dd>
-</dd><dt><code>georef</code> <i>IMGPATH</i> <i>TRANSF</i> <i>LATD</i> <i>LONGD</i> <i>LATD</i> <i>LONGD</i> <i>[LATD LONGD]</i> <i>DATUM</i> <i>X</i> <i>Y</i> <i>X</i> <i>Y</i> <i>[X Y]</i> <i>PROJECTION</i> <i>[PARAMS]</i> writes to the standard output a map information file.</dt>
-<dd>
-</dd><dt><code>geopicts</code> <i>FORMAT</i> [<i>INPARAMS</i>] <i>INTYPE</i> <i>PATH</i> [<i>PROCPARAMS</i>] [<i>FORMAT</i>] [<i>OUTPARAMS</i>] <i>PATH</i> <i>PICTPATHS</i> geo-references files either based on their time-stamps and a given track, or by using the sequence of waypoints in a group.</dt>
-<dd>
-</dd><dt><code>source</code> <i>PATH</i> executes a Tcl/Tk script.</dt>
-<dd>
-</dd><dt><code>exec</code> <i>PATH</i> executes a GPSMan script.</dt>
-<dd></dd></dl>
+<dt><code>getwrite</code> <i>INTYPES</i> <i>FORMAT</i> [<i>OUTTYPES</i>] [<i>OUTPARAMS</i>] <i>PATH</i> transfers data from the receiver to a file.</dt>
+<dt><code>readput</code> <i>FORMAT</i> [<i>INPARAMS</i>] [<i>INTYPES</i>] <i>PATH</i> [<i>OUTTYPES</i>] transfers data from a file to the receiver.</dt>
+<dt><code>getrtimelog</code> <i>PATH</i> [<i>INTERVAL</i>] gets the real-time log from the receiver and saves it to a file.</dt>
+<dt><code>getfix</code> <i>PATH</i> [<i>TIMEOUT</i>] gets the current fix data from the receiver and saves it to a file.</dt>
+<dt><code>getalmanac</code> <i>PATH</i> gets the current almanac data from the receiver and saves it to a file.</dt>
+<dt><code>read</code> <i>IN-FORMAT</i> [<i>PARAMS</i>] [<i>TYPES</i>] <i>PATH</i> reads a data file and launches the graphical interface (in GPSMan scripts the behaviour is different; see the <code>exec</code> command in the user manual).</dt>
+<dt><code>start travel</code> [<i>INTERVAL</i>] launches the graphical interface and starts real-time logging, animation and travelling.</dt>
+<dt><code>translate</code> <i>FORMAT</i> [<i>INPARAMS</i>] [<i>INTYPES</i>] <i>PATH</i> [<i>HOWPARAMS</i>] <i>FORMAT</i> [<i>OUTPARAMS</i>] [<i>OUTTYPES</i>] <i>PATH</i> translates from a file format to another.</dt>
+<dt><code>project</code> <i>LATD</i> <i>LONGD</i> <i>DATUM</i> <i>PROJECTION</i> <i>[PARAMS]</i> writes to the standard output the projection of a point.</dt>
+<dt><code>georef</code> <i>IMGPATH</i> <i>TRANSF</i> <i>LATD</i> <i>LONGD</i> <i>LATD</i> <i>LONGD</i> <i>[LATD LONGD]</i> <i>DATUM</i> <i>X</i> <i>Y</i> <i>X</i> <i>Y</i> <i>[X Y]</i> <i>PROJECTION</i> <i>[PARAMS]</i> writes to the standard output a map information file.</dt>
+<dt><code>geopicts</code> <i>FORMAT</i> [<i>INPARAMS</i>] <i>INTYPE</i> <i>PATH</i> [<i>PROCPARAMS</i>] [<i>FORMAT</i>] [<i>OUTPARAMS</i>] <i>PATH</i> <i>PICTPATHS</i> geo-references files either based on their time-stamps and a given track, or by using the sequence of waypoints in a group.</dt>
+<dt><code>source</code> <i>PATH</i> executes a Tcl/Tk script.</dt>
+<dt><code>exec</code> <i>PATH</i> executes a GPSMan script.</dt>
+</dl>
 <h2>AUTHORS</h2>
 <p> This manual page was written by Miguel Filgueiras &lt;mig [at] ncc.up.pt&gt; using a previous version by Rogerio Reis &lt;rvr [at] ncc.up.pt&gt;. </p>
 <p> GPSMan: developed and maintained by Miguel Filgueiras, with contributions by Brian Baulch, Rogerio Reis, Andreas Lange, Alessandro Palmas, Niki Hammler, Martin Ostermann, Valere Robin, David Wolfskill, Rob Buitenhuis, Frank Kujawski, Tri Agus Prayitno, Matt Martin, Stefan Heinen, Heiko Thede, Sabine Broda, Alberto Morales, Martin Buck, David Kaplan, Jean H. Theoret, Paul Scorer, Nigel Orr, David Gardner, Nikolai Kosyakoff, Benoit Steiner.</p>

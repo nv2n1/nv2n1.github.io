@@ -15,8 +15,7 @@ description: "ghwdump – Dumps info contained in GHW files"
 <p> Dumps information contained in GHW files for debugging purposes.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>
-</dt><dd> <code>-t</code> Display types</dd>
+<dd> <code>-t</code> Display types</dd>
 <dt><code>-h</code></dt>
 <dd> Display hierarchy</dd>
 <dt><code>-T</code></dt>

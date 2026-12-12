@@ -10,16 +10,16 @@ description: "fvwm-perllib – shows the documentation of the Fvwm Perl library"
 
 <p> fvwm-perllib &#8211; shows the documentation of the Fvwm Perl library </p>
 <h2>SYNOPSIS</h2>
-<p> <code>fvwm-perllib</code> [ <code>&#8211;help</code>|<code>-h</code>|<code>-?</code> ] [ <code>&#8211;version</code>|<code>-v</code>|<code>-V</code> ] [ <code>man</code> [ <i>Perl::Class</i> ] ] [ <code>cat</code> [ <i>Perl::Class</i> ] ] [ <code>raw</code> [ <i>Perl::Class</i> ] ] [ <code>dir</code> ]</p>
+<p> <code>fvwm-perllib</code> [ <code>--help</code>|<code>-h</code>|<code>-?</code> ] [ <code>--version</code>|<code>-v</code>|<code>-V</code> ] [ <code>man</code> [ <i>Perl::Class</i> ] ] [ <code>cat</code> [ <i>Perl::Class</i> ] ] [ <code>raw</code> [ <i>Perl::Class</i> ] ] [ <code>dir</code> ]</p>
 <h2>DESCRIPTION</h2>
 <p> Starting from fvwm-2.5.x versions there is a built-in support for creating fvwm modules in Perl. This <code>fvwm-perllib</code> utility provides help services for the Fvwm Perl library.</p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code> show the help and exit </p>
-<p> <code>&#8211;version</code> show the version and exit </p>
-<p> <code>&#8211;man</code> or <code>man</code> [ <i>Perl::Class</i> ] show manual page just like <i><a href="/docs/linux/man/1-man/">man</a></i>(1) </p>
-<p> <code>&#8211;cat</code> or <code>cat</code> [ <i>Perl::Class</i> ] show manual page in plain text </p>
-<p> <code>&#8211;raw</code> or <code>raw</code> [ <i>Perl::Class</i> ] generate output in man format (not human readable) </p>
-<p> <code>&#8211;dir</code> or <code>dir</code> print perllib directory without a trailing end of line</p>
+<p> <code>--help</code> show the help and exit </p>
+<p> <code>--version</code> show the version and exit </p>
+<p> <code>--man</code> or <code>man</code> [ <i>Perl::Class</i> ] show manual page just like <i><a href="/docs/linux/man/1-man/">man</a></i>(1) </p>
+<p> <code>--cat</code> or <code>cat</code> [ <i>Perl::Class</i> ] show manual page in plain text </p>
+<p> <code>--raw</code> or <code>raw</code> [ <i>Perl::Class</i> ] generate output in man format (not human readable) </p>
+<p> <code>--dir</code> or <code>dir</code> print perllib directory without a trailing end of line</p>
 <h2>USAGE</h2>
 <p> Use this in the fvwm modules written in Perl: </p>
 <pre>

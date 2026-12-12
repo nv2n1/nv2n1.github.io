@@ -16,8 +16,7 @@ description: "guilt-graph – Create a patch dependency graph"
 <h2>OPTIONS</h2>
 <p> &lt;patchname&gt;</p>
 <dl>
-<dt>
-</dt><dd> Instead of starting with the topmost applied patch, start with &lt;patchname&gt;.</dd></dl>
+<dd> Instead of starting with the topmost applied patch, start with &lt;patchname&gt;.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[][1]&gt;</p>
 <h2>DOCUMENTATION</h2>
@@ -29,6 +28,5 @@ description: "guilt-graph – Create a patch dependency graph"
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 </dl>

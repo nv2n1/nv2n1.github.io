@@ -4,6 +4,7 @@ name: "ncl_cpezct"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpezct/"
+description: "CPEZCT - Draws black and white contours with a single call. Simulates the behavior of the old subroutine EZCNTR in Conrec_family; it has the same arguments..."
 ---
 
 CPEZCT - Draws black and white contours with a single call. Simulates the behavior of the old subroutine EZCNTR in Conrec_family; it has the same arguments and will produce similar output. 

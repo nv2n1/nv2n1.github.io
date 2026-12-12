@@ -5,6 +5,7 @@ name: "arduino"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-arduino/"
+description: "arduino - An IDE for Arduino-compatible electronics prototyping platforms"
 ---
 
 arduino - An IDE for Arduino-compatible electronics prototyping platforms

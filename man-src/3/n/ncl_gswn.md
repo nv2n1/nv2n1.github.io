@@ -4,6 +4,7 @@ name: "ncl_gswn"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gswn/"
+description: "GSWN (Set window) - establishes a window, or rectangular subspace, of world coordinates to be plotted. Calls to GSWN are discouraged with NCAR Graphics...."
 ---
 
 GSWN (Set window) - establishes a window, or rectangular subspace, of world coordinates to be plotted. Calls to GSWN are discouraged with NCAR Graphics. Instead, use the SET subroutine because SET also supports mirror imaging and log scaling of axes.
@@ -13,7 +14,7 @@ GSWN (Set window) - establishes a window, or rectangular subspace, of world coor
  void gset_win(Gint tran_num, const Glimit *win_limits);
 <h2>Description</h2><dl COMPACT><dt>TRNUM
 </dt><dd>(Integer, Input) - A normalization transformation number. The number of available transformations is implementation specific. In the case of NCAR GKS-0A, two normalization transformations are provided:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>0
+</dd><dl COMPACT><dl COMPACT><dt>0
 </dt><dd>Selects the identity transformation in which both the window and viewport have the range of 0. to 1. in both coordinate directions. This is the default normalization transformation for GKS. It is also fixed within GKS; that is, it is illegal to call GSWN with TRNUM = 0.
 </dd><dt>1
 </dt><dd>A normalization transformation in which the window is defined by XMIN to XMAX and YMIN to YMAX.</dd></dl></dl><dt>XMIN

@@ -29,7 +29,7 @@ description: "cdda2ogg — extract audio CD audio tracks and encode them"
 <dd> The encoder program. </dd>
 <dt>MP_OPTIONS</dt>
 <dd> Additional options passed to <i>$MP_CODER</i>.<br/>
-&nbsp;<wbr></dd>
+&nbsp;</dd>
 <dt>FILEPREFIX</dt>
 <dd> The base part of the filename of resulting audio files. This can also be specified as the first argument to the script. </dd>
 </dl>

@@ -4,6 +4,7 @@ name: "blk_queue_find_tag"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_queue_find_tag/"
+description: "blk_queue_find_tag - find a request by its tag and queue"
 ---
 
 blk_queue_find_tag - find a request by its tag and queue
@@ -15,7 +16,7 @@ blk_queue_find_tag - find a request by its tag and queue
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>The request queue for the device</dd></dl>
+<dl><dd>The request queue for the device</dd></dl>
  
 
  <i>tag</i>

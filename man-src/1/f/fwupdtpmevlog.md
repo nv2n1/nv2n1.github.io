@@ -12,16 +12,15 @@ description: "fwupdtpmevlog – Debugging utility for the TPM event log"
 <h2>DESCRIPTION</h2>
 <h3>Usage:</h3>
 <dl>
-<dt>
-</dt><dd> fwupdtpmevlog [OPTION?]</dd></dl>
+<dd> fwupdtpmevlog [OPTION?]</dd></dl>
 <h3>Help Options:</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show help options</dd></dl>
 <h3>Application Options:</h3>
 <dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Show extra debugging information</dd>
-<dt><code>-p</code>, <code>&#8211;pcr</code></dt>
+<dt><code>-p</code>, <code>--pcr</code></dt>
 <dd> Only show single PCR value</dd></dl>
 <p> This tool will read and parse the TPM event log from the system firwmare. </p>

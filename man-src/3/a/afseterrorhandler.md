@@ -4,6 +4,7 @@ name: "afseterrorhandler"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-afseterrorhandler/"
+description: "afSetErrorHandler - install a custom error handling routine"
 ---
 
 afSetErrorHandler - install a custom error handling routine 

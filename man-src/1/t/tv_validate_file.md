@@ -14,7 +14,7 @@ description: "tv_validate_file – Validate that a file contains valid xmltv dat
 <p> tv_validate_grabber [&#8211;dtd-file &lt;dtdfile&gt;] &lt;file&gt;</p>
 <h2>DESCRIPTION</h2>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;dtd &lt;dtdfile</code>&gt; Use the specified file as the xmltv dtd instead of downloading it from the web.</p>
+<p> <code>--dtd &lt;dtdfile</code>&gt; Use the specified file as the xmltv dtd instead of downloading it from the web.</p>
 <h2>AUTHOR</h2>
 <p> Mattias Holmlund, mattias -at- holmlund -dot- se.</p>
 <h2>COPYRIGHT</h2>

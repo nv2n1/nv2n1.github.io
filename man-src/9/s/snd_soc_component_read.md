@@ -4,6 +4,7 @@ name: "snd_soc_component_read"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_component_read/"
+description: "snd_soc_component_read - Read register value"
 ---
 
 snd_soc_component_read - Read register value
@@ -15,7 +16,7 @@ snd_soc_component_read - Read register value
 <h2>Arguments</h2>
 
 <i>component</i>
-<dl><dd></dd><dd>Component to read from</dd></dl>
+<dl><dd>Component to read from</dd></dl>
  
 
  <i>reg</i>

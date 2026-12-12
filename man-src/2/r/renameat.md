@@ -33,7 +33,7 @@ int renameat2(int olddirfd, const char *oldpath,
 <dl>
 <dl>
 <dt>_GNU_SOURCE</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>rename</code>() renames a file, moving it between directories if required. Any other hard links to the file (as created using <code><a href="/docs/linux/man/2-link/">link</a></code>(2)) are unaffected. Open file descriptors for <i>oldpath</i> are also unaffected. </p>
@@ -58,10 +58,8 @@ int renameat2(int olddirfd, const char *oldpath,
 <dd> Atomically exchange <i>oldpath</i> and <i>newpath</i>. Both pathnames must exist but may be of different types (e.g., one could be a non-empty directory and the other a symbolic link).</dd>
 <dt><code>RENAME_NOREPLACE</code></dt>
 <dd> Don&#8217;t overwrite <i>newpath</i> of the rename. Return an error if <i>newpath</i> already exists.</dd>
-<dt>
-</dt><dd> <code>RENAME_NOREPLACE</code> can&#8217;t be employed together with <code>RENAME_EXCHANGE</code>.</dd>
-<dt>
-</dt><dd> <code>RENAME_NOREPLACE</code> requires support from the underlying filesystem. Support for various filesystems was added as follows:</dd>
+<dd> <code>RENAME_NOREPLACE</code> can&#8217;t be employed together with <code>RENAME_EXCHANGE</code>.</dd>
+<dd> <code>RENAME_NOREPLACE</code> requires support from the underlying filesystem. Support for various filesystems was added as follows:</dd>
 <dl>
 <dl>
 <dt>*</dt>
@@ -75,20 +73,13 @@ int renameat2(int olddirfd, const char *oldpath,
 </dl>
 <dt><code>RENAME_WHITEOUT</code> (since Linux 3.18)</dt>
 <dd> This operation makes sense only for overlay/union filesystem implementations.</dd>
-<dt>
-</dt><dd> Specifying <code>RENAME_WHITEOUT</code> creates a &quot;whiteout&quot; object at the source of the rename at the same time as performing the rename. The whole operation is atomic, so that if the rename succeeds then the whiteout will also have been created.</dd>
-<dt>
-</dt><dd> A &quot;whiteout&quot; is an object that has special meaning in union/overlay filesystem constructs. In these constructs, multiple layers exist and only the top one is ever modified. A whiteout on an upper layer will effectively hide a matching file in the lower layer, making it appear as if the file didn&#8217;t exist.</dd>
-<dt>
-</dt><dd> When a file that exists on the lower layer is renamed, the file is first copied up (if not already on the upper layer) and then renamed on the upper, read-write layer. At the same time, the source file needs to be &quot;whiteouted&quot; (so that the version of the source file in the lower layer is rendered invisible). The whole operation needs to be done atomically.</dd>
-<dt>
-</dt><dd> When not part of a union/overlay, the whiteout appears as a character device with a {0,0} device number. (Note that other union/overlay implementations may employ different methods for storing whiteout entries; specifically, BSD union mount employs a separate inode type, <code>DT_WHT</code>, which, while supported by some filesystems available in Linux, such as CODA and XFS, is ignored by the kernel&#8217;s whiteout support code, as of Linux 4.19, at least.)</dd>
-<dt>
-</dt><dd> <code>RENAME_WHITEOUT</code> requires the same privileges as creating a device node (i.e., the <code>CAP_MKNOD</code> capability).</dd>
-<dt>
-</dt><dd> <code>RENAME_WHITEOUT</code> can&#8217;t be employed together with <code>RENAME_EXCHANGE</code>.</dd>
-<dt>
-</dt><dd> <code>RENAME_WHITEOUT</code> requires support from the underlying filesystem. Among the filesystems that provide that support are tmpfs (since Linux 3.18), ext4 (since Linux 3.18), XFS (since Linux 4.1), f2fs (since Linux 4.2), btrfs (since Linux 4.7), and ubifs (since Linux 4.9).</dd></dl>
+<dd> Specifying <code>RENAME_WHITEOUT</code> creates a &quot;whiteout&quot; object at the source of the rename at the same time as performing the rename. The whole operation is atomic, so that if the rename succeeds then the whiteout will also have been created.</dd>
+<dd> A &quot;whiteout&quot; is an object that has special meaning in union/overlay filesystem constructs. In these constructs, multiple layers exist and only the top one is ever modified. A whiteout on an upper layer will effectively hide a matching file in the lower layer, making it appear as if the file didn&#8217;t exist.</dd>
+<dd> When a file that exists on the lower layer is renamed, the file is first copied up (if not already on the upper layer) and then renamed on the upper, read-write layer. At the same time, the source file needs to be &quot;whiteouted&quot; (so that the version of the source file in the lower layer is rendered invisible). The whole operation needs to be done atomically.</dd>
+<dd> When not part of a union/overlay, the whiteout appears as a character device with a {0,0} device number. (Note that other union/overlay implementations may employ different methods for storing whiteout entries; specifically, BSD union mount employs a separate inode type, <code>DT_WHT</code>, which, while supported by some filesystems available in Linux, such as CODA and XFS, is ignored by the kernel&#8217;s whiteout support code, as of Linux 4.19, at least.)</dd>
+<dd> <code>RENAME_WHITEOUT</code> requires the same privileges as creating a device node (i.e., the <code>CAP_MKNOD</code> capability).</dd>
+<dd> <code>RENAME_WHITEOUT</code> can&#8217;t be employed together with <code>RENAME_EXCHANGE</code>.</dd>
+<dd> <code>RENAME_WHITEOUT</code> requires support from the underlying filesystem. Among the filesystems that provide that support are tmpfs (since Linux 3.18), ext4 (since Linux 3.18), XFS (since Linux 4.1), f2fs (since Linux 4.2), btrfs (since Linux 4.7), and ubifs (since Linux 4.9).</dd></dl>
 <h2>RETURN VALUE</h2>
 <p> On success, zero is returned. On error, -1 is returned, and <i>errno</i> is set appropriately.</p>
 <h2>ERRORS</h2>

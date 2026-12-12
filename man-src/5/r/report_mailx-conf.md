@@ -4,6 +4,7 @@ name: "report_mailx-conf"
 section: "5"
 letter: "r"
 url: "/docs/linux/man/5-report_mailx-conf/"
+description: "report_mailx.conf - configuration file for libreport."
 ---
 
 report_mailx.conf - configuration file for libreport.

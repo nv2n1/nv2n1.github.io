@@ -624,8 +624,7 @@ description: "XmBulletinBoard — The BulletinBoard widget class"
 <dt><code>XmNdialogStyle</code></dt>
 <dd>Indicates the dialog style associated with the BulletinBoard. If the parent of the BulletinBoard is a DialogShell, the parent&#8217;s <code>XmNmwmInputMode</code> is set according to the value of this resource. This resource can be set only if the BulletinBoard is unmanaged. Possible values for this resource include the following:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmDIALOG_SYSTEM_MODAL</code></dt>
 <dd>Used for dialogs that must be responded to before any other interaction in any application.</dd>
 <dt><code>XmDIALOG_PRIMARY_APPLICATION_MODAL</code></dt>
@@ -659,8 +658,7 @@ description: "XmBulletinBoard — The BulletinBoard widget class"
 <dt><code>XmNresizePolicy</code></dt>
 <dd>Controls the policy for resizing BulletinBoard widgets. Possible values include</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmRESIZE_NONE</code></dt>
 <dd>Fixed size</dd>
 <dt><code>XmRESIZE_ANY</code></dt>
@@ -671,8 +669,7 @@ description: "XmBulletinBoard — The BulletinBoard widget class"
 <dt><code>XmNshadowType</code></dt>
 <dd>Describes the shadow drawing style for BulletinBoard. This resource can have the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmSHADOW_IN</code></dt>
 <dd>Draws the BulletinBoard shadow so that it appears inset. This means that the bottom shadow visuals and top shadow visuals are reversed.</dd>
 <dt><code>XmSHADOW_OUT</code></dt>

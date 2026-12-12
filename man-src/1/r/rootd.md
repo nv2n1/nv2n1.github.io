@@ -18,16 +18,14 @@ description: "rootd – The ROOT file server daemon"
 <h2>STARTING VIA (X)INETD</h2>
 <p> To run <i>rootd</i> via <i>inetd</i>(8) or <i><a href="/docs/linux/man/8-xinetd/">xinetd</a></i>(8) the port 1094 must be assigned to <i>rootd</i> in <i>/etc/services</i>; the following line should be added, if not present: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 rootd     1094/tcp
 </pre>
 </dd></dl>
 <p> If the system uses inetd, add the following line to <i>/etc/inetd.conf</i>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 rootd stream tcp nowait root &lt;<i>bindir</i>&gt;/rootd rootd -i
 </pre>
@@ -35,24 +33,21 @@ rootd stream tcp nowait root &lt;<i>bindir</i>&gt;/rootd rootd -i
 <p> where &lt;<i>bindir</i>&gt; is the directory you have installed <i>rootd</i> in. </p>
 <p> The <i>inetd</i>(8) daemon must re-read its configuration file to become aware of the new service. This can be done either by killing and restarting it manually </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 kill -HUP &lt;pid inetd&gt;
 </pre>
 </dd></dl>
 <p> or, if <code>SYSV</code> <i><a href="/docs/linux/man/8-init/">init</a></i>(8) scripts are used, by restarting it, e.g. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 /etc/init.d/inetd restart
 </pre>
 </dd></dl>
 <p> If the system uses <i><a href="/docs/linux/man/8-xinetd/">xinetd</a></i>(8) instead, a file named &#8216;rootd&#8217; should be created under <i>/etc/xinetd.d</i> with content: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # default: off
 # description: The rootd daemon
@@ -72,8 +67,7 @@ service rootd
 <p> where, again, &lt;<i>bindir</i>&gt; is the directory you have installed <i>rootd</i> in. </p>
 <p> The <i><a href="/docs/linux/man/8-xinetd/">xinetd</a></i>(8) daemon must be restarted: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 /sbin/service xinetd restart
 </pre>
@@ -83,8 +77,7 @@ service rootd
 <h2>STARTING BY HAND</h2>
 <p> You can also start <i>rootd</i> by hand running directly under your private account (no root system privileges needed). For example to start <i>rootd</i> listening on port 5151 just type: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 rootd -p 5151
 </pre>
@@ -96,51 +89,43 @@ rootd -p 5151
 <dt>1</dt>
 <dd> Add the following line to /etc/passwd: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 rootd:*:71:72:Anonymous rootd:/var/spool/rootd:/bin/false
 </pre>
 </dd></dl>
-<dt>
-</dt><dd> where you may modify the uid, gid (71, 72) and the home directory to suite your system.</dd>
+<dd> where you may modify the uid, gid (71, 72) and the home directory to suite your system.</dd>
 <dt>2</dt>
 <dd> Add the following line to /etc/group: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 rootd:*:72:rootd
 </pre>
 </dd></dl>
-<dt>
-</dt><dd> where the gid must match the gid in <i>/etc/passwd</i></dd>
+<dd> where the gid must match the gid in <i>/etc/passwd</i></dd>
 <dt>3</dt>
 <dd>
-&nbsp;<wbr>Create the directories: </dd>
+&nbsp;Create the directories: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 /var/spool/rootd
 mkdir /var/spool/rootd/tmp
 chmod 777 /var/spool/rootd/tmp
 </pre>
 </dd></dl>
-<dt>
-</dt><dd> Where <i>/var/spool/rootd</i> must match the <code>rootd</code> home directory as specified in the <code>rootd</code> <i>/etc/passwd</i> entry.</dd>
+<dd> Where <i>/var/spool/rootd</i> must match the <code>rootd</code> home directory as specified in the <code>rootd</code> <i>/etc/passwd</i> entry.</dd>
 <dt>4</dt>
 <dd> To make writable directories for anonymous do, for example: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 mkdir /var/spool/rootd/pub
 chown rootd:rootd /var/spool/rootd/pub
 </pre>
 </dd></dl>
-<dt>
-</dt><dd> That&#8217;s all.</dd></dl>
+<dd> That&#8217;s all.</dd></dl>
 <p> If you installed <code>ROOT</code> using some pre-compiled package (for example a <code>Redhat Linux</code> or a <code>Debian GNU/Linux</code> package), this may already be done for you. </p>
 <p> Several remarks:</p>
 <dl>
@@ -155,8 +140,7 @@ chown rootd:rootd /var/spool/rootd/pub
 <h2>ABOUT PASSWORD AUTHENTICATION</h2>
 <p> In system using shadow passwords, full access to the password field of the user information structure requires special privileges; this is typically granted if rootd is started by <i>inetd(8)</i> or <i><a href="/docs/linux/man/8-xinetd/">xinetd</a>(8)</i>, as the in above examples. If the daemon is started in unprivileged mode, either from a regular account or by (x)inetd with reduced privileges, password-based authentication require users to create a file $HOME/.rootdpass containing an encrypted password (using <i><a href="/docs/linux/man/3-crypt/">crypt</a></i>(3)). The system tests the existence of this file before checking the system password files. An encrypted password can be created in the following way: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 perl -e '$pw = crypt(&quot;&lt;secretpasswd&gt;&quot;,&quot;salt&quot;); print &quot;$pw'
 </pre>
@@ -193,8 +177,7 @@ perl -e '$pw = crypt(&quot;&lt;secretpasswd&gt;&quot;,&quot;salt&quot;); print &
 <h2>ORIGINAL AUTHORS</h2>
 <p> The ROOT team (see web page above):</p>
 <dl>
-<dt>
-</dt><dd> <code>Rene Brun</code> and <code>Fons Rademakers</code></dd></dl>
+<dd> <code>Rene Brun</code> and <code>Fons Rademakers</code></dd></dl>
 <h2>COPYRIGHT</h2>
 <p> This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version. </p>
 <p> This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details. </p>

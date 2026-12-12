@@ -44,7 +44,7 @@ description: "apt – command-line interface"
 <dd>Show information about the given package(s) including its dependencies, installation and download size, sources the package is available from, the description of the packages content and much more. It can e.g. be helpful to look at this information before allowing <code><a href="/docs/linux/man/8-apt/">apt</a></code>(8) to remove a package or while searching for new packages to install.</dd></dl>
 <p> <code>list</code></p>
 <dl>
-<dd><code>list</code> is somewhat similar to <code>dpkg-query &#8211;list</code> in that it can display a list of packages satisfying certain criteria. It supports <code><a href="/docs/linux/man/7-glob/">glob</a></code>(7) patterns for matching package names as well as options to list installed (<code>&#8211;installed</code>), upgradeable (<code>&#8211;upgradeable</code>) or all available (<code>&#8211;all-versions</code>) versions.</dd></dl>
+<dd><code>list</code> is somewhat similar to <code>dpkg-query --list</code> in that it can display a list of packages satisfying certain criteria. It supports <code><a href="/docs/linux/man/7-glob/">glob</a></code>(7) patterns for matching package names as well as options to list installed (<code>--installed</code>), upgradeable (<code>--upgradeable</code>) or all available (<code>--all-versions</code>) versions.</dd></dl>
 <p> <code>edit-sources</code> (work-in-progress)</p>
 <dl>
 <dd>edit-sources lets you edit your <code><a href="/docs/linux/man/5-sources-list/">sources.list</a></code>(5) files in your preferred text editor while also providing basic sanity checks.</dd></dl>
@@ -60,7 +60,7 @@ description: "apt – command-line interface"
 <h2>Author</h2>
 <p><code>APT team</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>Notes</h2>
 <dl>
 <dt> 1.</dt>

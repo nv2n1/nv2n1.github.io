@@ -79,8 +79,7 @@ description: "dave – DAV Explorer"
 </pre>
 <p> Note: you cannot cat a directory (collection).</p>
 <dt><code>cp</code></dt>
-<dd>
-</dd><dt><code>copy </code><code>SOURCE_URL DEST_URL</code></dt>
+<dt><code>copy </code><code>SOURCE_URL DEST_URL</code></dt>
 <dd> copies one remote resource to another </dd>
 <pre>
   dave&gt; open host.org/dav_dir/
@@ -100,10 +99,8 @@ description: "dave – DAV Explorer"
 </pre>
 <p> Aliases: cp</p>
 <dt><code>rmdir </code><code>URL</code></dt>
-<dd>
-</dd><dt><code>rm </code><code>URL</code></dt>
-<dd>
-</dd><dt><code>delete </code><code>URL</code></dt>
+<dt><code>rm </code><code>URL</code></dt>
+<dt><code>delete </code><code>URL</code></dt>
 <dd> deletes a remote resource </dd>
 <pre>
    dave&gt; open host.org/dav_dir/
@@ -164,10 +161,8 @@ description: "dave – DAV Explorer"
   dave&gt; get index[12].htm?                # Gets file1 and file2, .htm and .html
 </pre>
 <dt><code>? [</code><code>CMD</code><code>]</code></dt>
-<dd>
-</dd><dt><code>h [</code><code>CMD</code><code>]</code></dt>
-<dd>
-</dd><dt><code>help [</code><code>CMD</code><code>]</code></dt>
+<dt><code>h [</code><code>CMD</code><code>]</code></dt>
+<dt><code>help [</code><code>CMD</code><code>]</code></dt>
 <dd> prints list of commands or help for CMD </dd>
 <pre>
   dave&gt; ?
@@ -188,8 +183,7 @@ description: "dave – DAV Explorer"
 </pre>
 <p> This command simply execs the local ls command and is equivalent to &#8220;!ls&#8221;</p>
 <dt><code>dir [</code><code>URL</code><code>]</code></dt>
-<dd>
-</dd><dt><code>ls [</code><code>URL</code><code>]</code></dt>
+<dt><code>ls [</code><code>URL</code><code>]</code></dt>
 <dd> lists remote directory contents or file props </dd>
 <pre>
   dave&gt; ls
@@ -214,21 +208,20 @@ description: "dave – DAV Explorer"
 <dd> locks a resource </dd>
 <p> Without a URL you will lock the current remote collection. </p>
 <p> TIMEOUT can be any of the following formats:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>30s&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>30 seconds from now<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>10m&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>ten minutes from now<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1h&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>one hour from now<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1d&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>tomorrow<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>3M&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>in three months<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>10y&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>in ten years time<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>2000-02-31 00:40:33<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>2000-02-31 </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;30s&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;30 seconds from now<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;10m&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ten minutes from now<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1h&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;one hour from now<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1d&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tomorrow<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3M&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in three months<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;10y&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in ten years time<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2000-02-31 00:40:33<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2000-02-31 </p>
 <p> Default is an infinite timeout </p>
 <p> See perldoc <tt>&quot;HTTP::DAV::Resource&quot;</tt> for more information about timeouts. </p>
 <p> DEPTH can be either &#8220;0&#8221; or &#8220;infinity&#8221; (default) </p>
 <p> Seeting the lock Scope and Type is not currently implemented. Let me know if you need it as it shouldn&#8217;t be too much effort.</p>
 <dt><code>mkdir </code><code>URL</code></dt>
-<dd>
-</dd><dt><code>mkcol </code><code>URL</code></dt>
+<dt><code>mkcol </code><code>URL</code></dt>
 <dd> make a remote collection (directory) </dd>
 <pre>
   dave&gt; open host.org/dav_dir/
@@ -237,8 +230,7 @@ description: "dave – DAV Explorer"
 </pre>
 <p> Aliases: mkdir</p>
 <dt><code>mv</code></dt>
-<dd>
-</dd><dt><code>move </code><code>SOURCE_URL DEST_URL</code></dt>
+<dt><code>move </code><code>SOURCE_URL DEST_URL</code></dt>
 <dd> moves a remote resource to another </dd>
 <pre>
   dave&gt; open host.org/dav_dir/
@@ -321,10 +313,8 @@ description: "dave – DAV Explorer"
  <a rel="nofollow" href="http://host.org/dav_dir/new_dir/">http://host.org/dav_dir/new_dir/</a>
 </pre>
 <dt><code>q</code></dt>
-<dd>
-</dd><dt><code>bye</code></dt>
-<dd>
-</dd><dt><code>quit</code></dt>
+<dt><code>bye</code></dt>
+<dt><code>quit</code></dt>
 <dd> exits dave </dd>
 <p> Note that dave does not unlock any locks created during your session. </p>
 <p> Aliases: q, quit</p>
@@ -336,8 +326,7 @@ description: "dave – DAV Explorer"
 </pre>
 <p> The NAMESPACE by default is &#8220;DAV:&#8221;.</p>
 <dt><code>!</code></dt>
-<dd>
-</dd><dt><code>sh</code></dt>
+<dt><code>sh</code></dt>
 <dd> executes a local command (alias !) </dd>
 <pre>
    dave&gt; sh cat localfile

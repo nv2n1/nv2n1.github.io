@@ -4,6 +4,7 @@ name: "stdfilesystempathassign"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystempathassign/"
+description: "std::filesystem::path::assign - std::filesystem::path::assign"
 ---
 
 std::filesystem::path::assign - std::filesystem::path::assign

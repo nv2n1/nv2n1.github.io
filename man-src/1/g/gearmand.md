@@ -5,6 +5,7 @@ name: "gearmand"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gearmand/"
+description: "gearmand - Gearman client/worker connector."
 ---
 
 gearmand - Gearman client/worker connector. 

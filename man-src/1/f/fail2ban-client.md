@@ -10,7 +10,7 @@ description: "fail2ban-client – configure and control the server"
 
 <p> fail2ban-client &#8211; configure and control the server</p>
 <h2>SYNOPSIS</h2>
-<p> <code>fail2ban-client</code> [<i>,OPTIONS/</i>] <i>,&lt;COMMAND&gt;/</i></p>
+<p> <code>fail2ban-client</code> [<i>OPTIONS</i>] <i>&lt;COMMAND&gt;</i></p>
 <h2>DESCRIPTION</h2>
 <p> Fail2Ban v0.9.6 reads log file that contains password failure report and bans the corresponding IP addresses using firewall rules.</p>
 <h2>OPTIONS</h2>
@@ -35,14 +35,13 @@ description: "fail2ban-client – configure and control the server"
 <dd> start server in background (default)</dd>
 <dt><code>-f</code></dt>
 <dd> start server in foreground (note that the client forks once itself)</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> display this help message</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> print the version</dd></dl>
 <h2>COMMAND</h2>
 <dl>
-<dt>
-</dt><dd> BASIC</dd>
+<dd> BASIC</dd>
 <dt><code>start</code></dt>
 <dd> starts the server and the jails</dd>
 <dt><code>reload</code></dt>
@@ -59,8 +58,7 @@ description: "fail2ban-client – configure and control the server"
 <dd> return this output</dd>
 <dt><code>version</code></dt>
 <dd> return the server version</dd>
-<dt>
-</dt><dd> LOGGING</dd>
+<dd> LOGGING</dd>
 <dt><code>set loglevel &lt;LEVEL&gt;</code></dt>
 <dd> sets logging level to &lt;LEVEL&gt;. Levels: CRITICAL, ERROR, WARNING, NOTICE, INFO, DEBUG</dd>
 <dt><code>get loglevel</code></dt>
@@ -75,8 +73,7 @@ description: "fail2ban-client – configure and control the server"
 <dd> gets syslog socket path</dd>
 <dt><code>flushlogs</code></dt>
 <dd> flushes the logtarget if a file and reopens it. For log rotation.</dd>
-<dt>
-</dt><dd> DATABASE</dd>
+<dd> DATABASE</dd>
 <dt><code>set dbfile &lt;FILE&gt;</code></dt>
 <dd> set the location of fail2ban persistent datastore. Set to &quot;None&quot; to disable</dd>
 <dt><code>get dbfile</code></dt>
@@ -85,8 +82,7 @@ description: "fail2ban-client – configure and control the server"
 <dd> sets the max age in &lt;SECONDS&gt; that history of bans will be kept</dd>
 <dt><code>get dbpurgeage</code></dt>
 <dd> gets the max age in seconds that history of bans will be kept</dd>
-<dt>
-</dt><dd> JAIL CONTROL</dd>
+<dd> JAIL CONTROL</dd>
 <dt><code>add &lt;JAIL&gt; &lt;BACKEND&gt;</code></dt>
 <dd> creates &lt;JAIL&gt; using &lt;BACKEND&gt;</dd>
 <dt><code>start &lt;JAIL&gt;</code></dt>
@@ -95,8 +91,7 @@ description: "fail2ban-client – configure and control the server"
 <dd> stops the jail &lt;JAIL&gt;. The jail is removed</dd>
 <dt><code>status &lt;JAIL&gt; [FLAVOR]</code></dt>
 <dd> gets the current status of &lt;JAIL&gt;, with optional flavor or extended info</dd>
-<dt>
-</dt><dd> JAIL CONFIGURATION</dd>
+<dd> JAIL CONFIGURATION</dd>
 <dt><code>set &lt;JAIL&gt; idle on|off</code></dt>
 <dd> sets the idle state of &lt;JAIL&gt;</dd>
 <dt><code>set &lt;JAIL&gt; addignoreip &lt;IP&gt;</code></dt>
@@ -143,8 +138,7 @@ description: "fail2ban-client – configure and control the server"
 <dd> adds a new action named &lt;ACT&gt; for &lt;JAIL&gt;. Optionally for a Python based action, a &lt;PYTHONFILE&gt; and &lt;JSONKWARGS&gt; can be specified, else will be a Command Action</dd>
 <dt><code>set &lt;JAIL&gt; delaction &lt;ACT&gt;</code></dt>
 <dd> removes the action &lt;ACT&gt; from &lt;JAIL&gt;</dd>
-<dt>
-</dt><dd> COMMAND ACTION CONFIGURATION</dd>
+<dd> COMMAND ACTION CONFIGURATION</dd>
 <dt><code>set &lt;JAIL&gt; action &lt;ACT&gt; actionstart &lt;CMD&gt;</code></dt>
 <dd> sets the start command &lt;CMD&gt; of the action &lt;ACT&gt; for &lt;JAIL&gt;</dd>
 <dt><code>set &lt;JAIL&gt; action &lt;ACT&gt; actionstop &lt;CMD&gt; sets the stop command &lt;CMD&gt; of the</code></dt>
@@ -157,14 +151,12 @@ description: "fail2ban-client – configure and control the server"
 <dd> sets the unban command &lt;CMD&gt; of the action &lt;ACT&gt; for &lt;JAIL&gt;</dd>
 <dt><code>set &lt;JAIL&gt; action &lt;ACT&gt; timeout &lt;TIMEOUT&gt;</code></dt>
 <dd> sets &lt;TIMEOUT&gt; as the command timeout in seconds for the action &lt;ACT&gt; for &lt;JAIL&gt;</dd>
-<dt>
-</dt><dd> GENERAL ACTION CONFIGURATION</dd>
+<dd> GENERAL ACTION CONFIGURATION</dd>
 <dt><code>set &lt;JAIL&gt; action &lt;ACT&gt; &lt;PROPERTY&gt; &lt;VALUE&gt;</code></dt>
 <dd> sets the &lt;VALUE&gt; of &lt;PROPERTY&gt; for the action &lt;ACT&gt; for &lt;JAIL&gt;</dd>
 <dt><code>set &lt;JAIL&gt; action &lt;ACT&gt; &lt;METHOD&gt;[ &lt;JSONKWARGS&gt;]</code></dt>
 <dd> calls the &lt;METHOD&gt; with &lt;JSONKWARGS&gt; for the action &lt;ACT&gt; for &lt;JAIL&gt;</dd>
-<dt>
-</dt><dd> JAIL INFORMATION</dd>
+<dd> JAIL INFORMATION</dd>
 <dt><code>get &lt;JAIL&gt; logpath</code></dt>
 <dd> gets the list of the monitored files for &lt;JAIL&gt;</dd>
 <dt><code>get &lt;JAIL&gt; logencoding</code></dt>
@@ -193,8 +185,7 @@ description: "fail2ban-client – configure and control the server"
 <dd> gets the number of lines to buffer for &lt;JAIL&gt;</dd>
 <dt><code>get &lt;JAIL&gt; actions</code></dt>
 <dd> gets a list of actions for &lt;JAIL&gt;</dd>
-<dt>
-</dt><dd> COMMAND ACTION INFORMATION</dd>
+<dd> COMMAND ACTION INFORMATION</dd>
 <dt><code>get &lt;JAIL&gt; action &lt;ACT&gt; actionstart</code></dt>
 <dd> gets the start command for the action &lt;ACT&gt; for &lt;JAIL&gt;</dd>
 <dt><code>get &lt;JAIL&gt; action &lt;ACT&gt; actionstop</code></dt>
@@ -207,8 +198,7 @@ description: "fail2ban-client – configure and control the server"
 <dd> gets the unban command for the action &lt;ACT&gt; for &lt;JAIL&gt;</dd>
 <dt><code>get &lt;JAIL&gt; action &lt;ACT&gt; timeout</code></dt>
 <dd> gets the command timeout in seconds for the action &lt;ACT&gt; for &lt;JAIL&gt;</dd>
-<dt>
-</dt><dd> GENERAL ACTION INFORMATION</dd>
+<dd> GENERAL ACTION INFORMATION</dd>
 <dt><code>get &lt;JAIL&gt; actionproperties &lt;ACT&gt;</code></dt>
 <dd> gets a list of properties for the action &lt;ACT&gt; for &lt;JAIL&gt;</dd>
 <dt><code>get &lt;JAIL&gt; actionmethods &lt;ACT&gt;</code></dt>

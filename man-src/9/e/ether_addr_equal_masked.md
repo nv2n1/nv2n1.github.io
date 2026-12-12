@@ -10,12 +10,11 @@ description: "ether_addr_equal_masked – Compare two Ethernet addresses with a 
 <p>ether_addr_equal_masked &#8211; Compare two Ethernet addresses with a mask</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool ether_addr_equal_masked(const u8&nbsp;<wbr>*&nbsp;<wbr></code><i>addr1</i><code>, const u8&nbsp;<wbr>*&nbsp;<wbr></code><i>addr2</i><code>, const u8&nbsp;<wbr>*&nbsp;<wbr></code><i>mask</i><code>);</code></dt></dl>
+<dt> <code>bool ether_addr_equal_masked(const u8&nbsp;*&nbsp;</code><i>addr1</i><code>, const u8&nbsp;*&nbsp;</code><i>addr2</i><code>, const u8&nbsp;*&nbsp;</code><i>mask</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>addr1</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to a six-byte array containing the 1st Ethernet address</dd></dl>
+<dd>Pointer to a six-byte array containing the 1st Ethernet address</dd></dl>
 <p> <i>addr2</i></p>
 <dl>
 <dd>Pointer to a six-byte array containing the 2nd Ethernet address</dd></dl>

@@ -43,10 +43,10 @@ description: "sample – packet sampling tc action"
 <p>Sample one of every 100 packets flowing into interface eth0 to psample group 12:</p>
 <dl>
 <dd>tc qdisc add dev eth0 handle ffff: ingress tc filter add dev eth0 parent ffff: matchall \<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;action sample rate 100 group 12 index 19</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;action sample rate 100 group 12 index 19</dd></dl>
 <p> Use the same action instance to sample eth1 too:</p>
 <dl>
 <dd>tc qdisc add dev eth1 handle ffff: ingress tc filter add dev eth1 parent ffff: matchall \<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;action sample index 19</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;action sample index 19</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-tc/">tc</a></code>(8), <code><a href="/docs/linux/man/8-tc-matchall/">tc-matchall</a></code>(8) <code>psample</code>(1) </p>

@@ -4,6 +4,7 @@ name: "mailx_event-conf"
 section: "5"
 letter: "m"
 url: "/docs/linux/man/5-mailx_event-conf/"
+description: "mailx_event.conf - configuration file for libreport."
 ---
 
 mailx_event.conf - configuration file for libreport.

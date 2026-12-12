@@ -4,6 +4,7 @@ name: "stdios_basegetloc"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdios_basegetloc/"
+description: "std::ios_base::getloc - std::ios_base::getloc"
 ---
 
 std::ios_base::getloc - std::ios_base::getloc
@@ -40,9 +41,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;土曜日 2013年09月14日 11時31分15秒
+&nbsp;&nbsp;土曜日 2013年09月14日 11時31分15秒
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets locale 
 imbue <i>(public member function)</i> 

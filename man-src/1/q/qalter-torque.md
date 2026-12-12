@@ -18,18 +18,14 @@ description: "qalter – alter pbs batch job"
 <dl>
 <dt>-a date_time</dt>
 <dd> Replaces the time at which the job becomes eligible for execution. The <i> argument syntax is: </i><code></dd>
-<dt>
-</dt><dd> If the month, is not specified, it will default to the current month if the specified day is in the future. Otherwise, the month will be set to next month. Likewise, if the day, is not specified, it will default to today if the time is in the future. Otherwise, the day will be set to tomorrow.</dd>
-<dt>
-</dt><dd> This attribute can be altered once the job has begun execution, but it will not take affect until the job is rerun.</dd>
+<dd> If the month, is not specified, it will default to the current month if the specified day is in the future. Otherwise, the month will be set to next month. Likewise, if the day, is not specified, it will default to today if the time is in the future. Otherwise, the day will be set to tomorrow.</dd>
+<dd> This attribute can be altered once the job has begun execution, but it will not take affect until the job is rerun.</dd>
 <dt>-A account_string</dt>
 <dd> Replaces the account string associated with the job.</dd>
-<dt>
-</dt><dd> This attribute cannot be altered once the job has begun execution.</dd>
+<dd> This attribute cannot be altered once the job has begun execution.</dd>
 <dt>-c interval</dt>
 <dd> Replaces the the interval at which the job will be checkpointed. If the job executes upon a host which does not support checkpoint, this option will be ignored.</dd>
-<dt>
-</dt><dd> The </code><i> argument is specified as:</dd>
+<dd> The </code><i> argument is specified as:</dd>
 <dl>
 <dl>
 <dt>n</dt>
@@ -41,8 +37,7 @@ description: "qalter – alter pbs batch job"
 <dt>c=minutes</dt>
 <dd> Checkpointing is to be performed at an interval of which is the integer number of minutes of CPU time used by the job. This value must be greater than zero. If the number is less than the default checkpoint time, the default time will be used.</dd></dl>
 </dl>
-<dt>
-</dt><dd> This attribute can be altered once the job has begun execution, but the new value does not take affect until the job is rerun.</dd>
+<dd> This attribute can be altered once the job has begun execution, but the new value does not take affect until the job is rerun.</dd>
 <dt>-e path</dt>
 <dd> Replaces the path to be used for the standard error stream of the batch job. The argument is of the form:<br/>
  </i><code><br/>
@@ -58,8 +53,7 @@ description: "qalter – alter pbs batch job"
 <dt></i><code>hostname:path_name</code></dt>
 <dd> Where path_name specifies an absolute path name, the path will be used as specified.</dd></dl>
 </dl>
-<dt>
-</dt><dd> This attribute can be altered once the job has begun execution, but it will not take affect until the job is rerun.</dd>
+<dd> This attribute can be altered once the job has begun execution, but it will not take affect until the job is rerun.</dd>
 <dt>-h hold_list</dt>
 <dd> Updates the types of holds on the job. The <i> argument is a string of one or more of the following characters:</dd>
 <dl>
@@ -73,18 +67,14 @@ description: "qalter – alter pbs batch job"
 <dt>n</dt>
 <dd> Set to none; that is clear the hold types which could be applied with the users level of privilege.</dd></dl>
 </dl>
-<dt>
-</dt><dd> Repetition of characters is permitted, but &quot;n&quot; may not appear in the same option argument with the other three characters. This attribute can be altered once the job has begun execution, but the hold will not take affect until the job is rerun.</dd>
+<dd> Repetition of characters is permitted, but &quot;n&quot; may not appear in the same option argument with the other three characters. This attribute can be altered once the job has begun execution, but the hold will not take affect until the job is rerun.</dd>
 <dt>-j join</dt>
 <dd> Declares which standard streams of the job will be merged together. The argument value may be the characters &quot;oe&quot; and &quot;eo&quot;, or the single character &quot;n&quot;.</dd>
-<dt>
-</dt><dd> A argument value of </i><code> directs that the standard output and standard error streams of the job will be merged, intermixed, and returned as the standard output. A argument value of directs that the standard output and standard error streams of the job will be merged, intermixed, and returned as the standard error.</dd>
-<dt>
-</dt><dd> A value of directs that the two streams will be two separate files. This attribute can be altered once the job has begun execution, but it will not take affect until the job is rerun.</dd>
+<dd> A argument value of </i><code> directs that the standard output and standard error streams of the job will be merged, intermixed, and returned as the standard output. A argument value of directs that the standard output and standard error streams of the job will be merged, intermixed, and returned as the standard error.</dd>
+<dd> A value of directs that the two streams will be two separate files. This attribute can be altered once the job has begun execution, but it will not take affect until the job is rerun.</dd>
 <dt>-k keep</dt>
 <dd> Defines which if either of standard output or standard error of the job will be retained on the execution host. If set for a stream, this option overrides the path name for that stream.</dd>
-<dt>
-</dt><dd> The argument is either the single letter &quot;e</code>&quot;, &quot;<code>o</code>&quot;, or &quot;<code>n</code>&quot;, or one or more of the letters &quot;<code>e</code>&quot; and &quot;<code>o</code>&quot; combined in either order.</dd>
+<dd> The argument is either the single letter &quot;e</code>&quot;, &quot;<code>o</code>&quot;, or &quot;<code>n</code>&quot;, or one or more of the letters &quot;<code>e</code>&quot; and &quot;<code>o</code>&quot; combined in either order.</dd>
 <dl>
 <dl>
 <dt>n</dt>
@@ -98,21 +88,16 @@ description: "qalter – alter pbs batch job"
 <dt>oe</dt>
 <dd> Both the standard output and standard error streams will be retained.</dd></dl>
 </dl>
-<dt>
-</dt><dd> This attribute cannot be altered once the job has begun execution.</dd>
+<dd> This attribute cannot be altered once the job has begun execution.</dd>
 <dt>-l resource_list</dt>
 <dd> Modifies the list of resources that are required by the job. The <i> argument is in the following syntax:<br/>
  </i><code></dd>
-<dt>
-</dt><dd> If a requested modification to a resource would exceed the resource limits for jobs in the current queue, the server will reject the request.</dd>
-<dt>
-</dt><dd> If the job is running, only certain, resources can be altered. Which resources can be altered in the run state is system dependent. A user may only lower the limit for those resources.</dd>
+<dd> If a requested modification to a resource would exceed the resource limits for jobs in the current queue, the server will reject the request.</dd>
+<dd> If the job is running, only certain, resources can be altered. Which resources can be altered in the run state is system dependent. A user may only lower the limit for those resources.</dd>
 <dt>-m mail_options</dt>
 <dd> Replaces the set of conditions under which the execution server will send a mail message about the job. The </code><i> argument is a string which consists of the single character &quot;</i><code>n</code>&quot;, or one or more of the characters &quot;<code>a</code>&quot;, &quot;<code>b</code>&quot;, and &quot;<code>e</code>&quot;.</dd>
-<dt>
-</dt><dd> If the character &quot;<code>n</code>&quot; is specified, no mail will be sent.</dd>
-<dt>
-</dt><dd> For the letters &quot;<code>a</code>&quot;, &quot;<code>b</code>&quot;, and &quot;<code>e</code>&quot;:</dd>
+<dd> If the character &quot;<code>n</code>&quot; is specified, no mail will be sent.</dd>
+<dd> For the letters &quot;<code>a</code>&quot;, &quot;<code>b</code>&quot;, and &quot;<code>e</code>&quot;:</dd>
 <dl>
 <dl>
 <dt>a</dt>
@@ -124,8 +109,7 @@ description: "qalter – alter pbs batch job"
 </dl>
 <dt>-M user_list</dt>
 <dd> Replaces the list of users to whom mail is sent by the execution server when it sends mail about the job.</dd>
-<dt>
-</dt><dd> The <i> argument is of the form:<br/>
+<dd> The <i> argument is of the form:<br/>
  </i><code></dd>
 <dt>-n node exclusive</dt>
 <dd> Sets whether or not the job has node exclusive access. To specify node exclusive access, just use the single character &#8216;y&#8217;. To specify that the job should not have node exclusive access, just use the single character &#8216;n&#8217;.</dd>
@@ -146,54 +130,39 @@ description: "qalter – alter pbs batch job"
 <dt></i><code>hostname:path_name</code></dt>
 <dd> Where path_name specifies an absolute path name, the path will be used as specified.</dd></dl>
 </dl>
-<dt>
-</dt><dd> This attribute can be altered once the job has begun execution, but it will not take affect until the job is rerun.</dd>
+<dd> This attribute can be altered once the job has begun execution, but it will not take affect until the job is rerun.</dd>
 <dt>-p priority</dt>
 <dd> Replaces the priority of the job. The <i> argument must be a integer between -1024 and +1023 inclusive.</dd>
-<dt>
-</dt><dd> This attribute can be altered once the job has begun execution, but it will not take affect until the job is rerun.</dd>
+<dd> This attribute can be altered once the job has begun execution, but it will not take affect until the job is rerun.</dd>
 <dt>-r c</dt>
 <dd> Declares whether the job is rerunable. See the </i><code>qrerun </code> command. The option argument <i> is a single character. PBS recognizes the following characters: </i><code> and</dd>
-<dt>
-</dt><dd> If the argument is &quot;y</code>&quot;, the job is marked rerunable. If the argument is &quot;<code>n</code>&quot;, the job is marked as not rerunable.</dd>
+<dd> If the argument is &quot;y</code>&quot;, the job is marked rerunable. If the argument is &quot;<code>n</code>&quot;, the job is marked as not rerunable.</dd>
 <dt>-S path</dt>
 <dd> Declares the shell that interprets the job script.</dd>
-<dt>
-</dt><dd> The option argument <i> is in the form:<br/>
+<dd> The option argument <i> is in the form:<br/>
  </i><code><br/>
  Only one path may be specified for any host named. Only one path may be specified without the corresponding host name. The path selected will be the one with the host name that matched the name of the execution host. If no matching host is found, then if present the path specified without a host will be selected.</dd>
-<dt>
-</dt><dd> If the </code><i> option is not specified, the option argument is the null string, or no entry from the is selected, the execution will use the login shell of the user on the execution host.</dd>
-<dt>
-</dt><dd> This attribute can be altered once the job has begun execution, but it will not take affect until the job is rerun.</dd>
+<dd> If the </code><i> option is not specified, the option argument is the null string, or no entry from the is selected, the execution will use the login shell of the user on the execution host.</dd>
+<dd> This attribute can be altered once the job has begun execution, but it will not take affect until the job is rerun.</dd>
 <dt>-t array_range</dt>
 <dd> The argument is an integer id or a range of integers. Multiple ids or id ranges can be combined in a comma delimted list. Examples : -t 1-100 or -t 1,10,50-100</dd>
-<dt>
-</dt><dd> If an array range isn&#8217;t specified, the command tries to operate on the entire array. The command acts on the array (or specified range of the array) just as it would on an individual job.</dd>
-<dt>
-</dt><dd> An optional slot limit can be specified to limit the amount of jobs that can run concurrently in the job array. The default value is unlimited. The slot limit must be the last thing specified in the array_request and is delimited from the array by a percent sign (%).</dd>
-<dt>
-</dt><dd> qalter weatherSimulationArray[] -t %20</dd>
-<dt>
-</dt><dd> Here, the array weatherSimulationArray[] is configured to allow a maximum of 20 concurrently running jobs.</dd>
-<dt>
-</dt><dd> Note: Slot limits can be applied at job submit time with qsub, or can be set in a global server parameter policy with max_slot_limit.</dd>
+<dd> If an array range isn&#8217;t specified, the command tries to operate on the entire array. The command acts on the array (or specified range of the array) just as it would on an individual job.</dd>
+<dd> An optional slot limit can be specified to limit the amount of jobs that can run concurrently in the job array. The default value is unlimited. The slot limit must be the last thing specified in the array_request and is delimited from the array by a percent sign (%).</dd>
+<dd> qalter weatherSimulationArray[] -t %20</dd>
+<dd> Here, the array weatherSimulationArray[] is configured to allow a maximum of 20 concurrently running jobs.</dd>
+<dd> Note: Slot limits can be applied at job submit time with qsub, or can be set in a global server parameter policy with max_slot_limit.</dd>
 <dt>-u user_list</dt>
 <dd> Replaces the user name under which the job is to run on the execution system.</dd>
-<dt>
-</dt><dd> The argument is of the form:<br/>
+<dd> The argument is of the form:<br/>
  </i><code><br/>
  Only one user name may be given for per specified host. Only one of the specifications may be supplied without the corresponding specification. That user name will be used for execution on any host not named in the argument list.</dd>
-<dt>
-</dt><dd> This attribute cannot be altered once the job has begun execution.</dd>
+<dd> This attribute cannot be altered once the job has begun execution.</dd>
 <dt>-W additional_attributes</dt>
 <dd> The -W option allows for the modification of additional job attributes. The general syntax of the -W is in the form:<br/>
- </code> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-W attr_name=value[,attr_name=value&#8230;]<br/>
+ </code> &nbsp;&nbsp;&nbsp;&nbsp;-W attr_name=value[,attr_name=value&#8230;]<br/>
  Note if white space occurs anywhere within the option argument string or the equal sign, &quot;=&quot;, occurs within an <i> string, then the string must be enclosed with either single or double quote marks.</dd>
-<dt>
-</dt><dd> PBS currently supports the following attributes within the -W option.</dd>
-<dt>
-</dt><dd> </i><code><br/>
+<dd> PBS currently supports the following attributes within the -W option.</dd>
+<dd> </i><code><br/>
  Redefines the dependencies between this and other jobs. The </code><i> is in the form: </i><code><br/>
  The </code><i>argument</i> is either a numeric count or a PBS job id according to <i>type .</i> If argument is a count, it must be greater than 0. If it is a job id and is not fully specified in the form: <code> it will be expanded according to the default server rules. If </code><i>argument</i> is null (the preceding colon need not be specified), the dependency of the corresponding type is cleared (unset).</dd>
 <dl>
@@ -220,19 +189,14 @@ description: "qalter – alter pbs batch job"
 <dd> If this job terminates execution with errors, then jobs <code>jobid&#8230;</code> may begin.</dd>
 <dt><code>beforeany:jobid[:jobid&#8230;]</code></dt>
 <dd> When this job terminates execution, jobs <code>jobid&#8230;</code> may begin.</dd>
-<dt>
-</dt><dd> If any of the <code>before</code> forms are used, the job referenced by <code>jobid</code> must have been submitted with a dependency type of <code>on</code>.</dd>
-<dt>
-</dt><dd> The job specified in any of the <code>before</code> forms must have the same owner as the job being altered.. Otherwise, the dependency will not take effect.</dd></dl>
+<dd> If any of the <code>before</code> forms are used, the job referenced by <code>jobid</code> must have been submitted with a dependency type of <code>on</code>.</dd>
+<dd> The job specified in any of the <code>before</code> forms must have the same owner as the job being altered.. Otherwise, the dependency will not take effect.</dd></dl>
 <p> Error processing of the existence, state, or condition of the job on which the newly submitted job is a deferred service, i.e. the check is performed after the job is queued. If an error is detected, the new job will be deleted by the server. Mail will be sent to the job submitter stating the error.</dl>
-<dt>
-</dt><dd> <code><br/>
+<dd> <code><br/>
  Alters the group name under which the job is to run on the execution system.</dd>
-<dt>
-</dt><dd> The </code><i> argument is of the form: </i><code><br/>
+<dd> The </code><i> argument is of the form: </i><code><br/>
  Only one group name may be given per specified host. Only one of the specifications may be supplied without the corresponding specification. That group name will used for execution on any host not named in the argument list.</dd>
-<dt>
-</dt><dd>
+<dd>
 <p> Alters which files are staged (copied) in before job start or staged out after the job completes execution. The </code><i> is in the form: </i><code><br/>
  The name is the name on the system where the job executes. It may be an absolute path or a path relative to the home directory of the user. The name is the destination name on the host specified by The name may be absolute or relative to the user&#8217;s home directory on the destination host.</dd></dl>
 <p> </code></p>

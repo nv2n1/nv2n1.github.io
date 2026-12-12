@@ -71,8 +71,7 @@ description: "Globus XIO API –"
 <p> When a registered accept operation completes the users function of this signature is called. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>server</i> The server object on which the accept was registered.<br/>
+<dd> <i>server</i> The server object on which the accept was registered.<br/>
  <i>handle</i> The newly created handle that was created by the accept operation.<br/>
  <i>result</i> A result code indicating the success of the accept operation. GLOBUS_SUCCESS indicates a successful accept.<br/>
  <i>user_arg</i> A user argument that is threaded from the registration to the callback.</dd></dl>
@@ -97,8 +96,7 @@ description: "Globus XIO API –"
 <p> The timeout callback function signature. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle the handle on which the timeout operation was requested.<br/>
+<dd> <i>handle</i> The handle the handle on which the timeout operation was requested.<br/>
  <i>type</i> The type of operation that timed out: GLOBUS_XIO_OPERATION_OPEN GLOBUS_XIO_OPERATION_CLOSE GLOBUS_XIO_OPERATION_READ GLOBUS_XIO_OPERATION_WRITE<br/>
  <i>arg</i> A user arg threaded through to the callback.</dd></dl>
 <h2>Enumeration Type Documentation</h2>
@@ -131,8 +129,7 @@ description: "Globus XIO API –"
 <p> This function provides a means to access the attr structure. What exactly this function does is determined by the value in the parameter cmd and the value of the parameter driver. When the driver parameter is NULL it indicates that this function applies to general Globus XIO values. If it is not NULL it indicates that the function will effect driver specific values. Each driver is responsible for defining its own enumeration of values for cmd and the var args associated with that command. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attr</i> the attribute structure to be manipulated.<br/>
+<dd> <i>attr</i> the attribute structure to be manipulated.<br/>
  <i>driver</i> This parameter indicates which driver the user would like to perform the requested operation. If this parameter is NULL this request will be scoped to general attribute functions.<br/>
  <i>cmd</i> an enum that determines what specific operation the user is requesting. Each driver will determine the value for this enumeration.</dd></dl>
 <h3>globus_result_t globus_xio_attr_copy (globus_xio_attr_t *dst, globus_xio_attr_tsrc)</h3>
@@ -141,14 +138,12 @@ description: "Globus XIO API –"
 <p> Clean up resources associated with an attribute. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attr</i> Upon completion of this function all resources associated with this structure will returned to the system and the attr will no longer be valid.</dd></dl>
+<dd> <i>attr</i> Upon completion of this function all resources associated with this structure will returned to the system and the attr will no longer be valid.</dd></dl>
 <h3>globus_result_t globus_xio_attr_init (globus_xio_attr_t *attr)</h3>
 <p> Initialize a Globus XIO attribute. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attr</i> upon return from this function this out parameter will be initialized. Once the user is finished with the attribute they should make sure they destroy it in order to free resources associated with it.</dd></dl>
+<dd> <i>attr</i> upon return from this function this out parameter will be initialized. Once the user is finished with the attribute they should make sure they destroy it in order to free resources associated with it.</dd></dl>
 <h3>globus_result_t globus_xio_close (globus_xio_handle_thandle, globus_xio_attr_tattr)</h3>
 <p> Blocking close</p>
 <h3>globus_result_t globus_xio_data_descriptor_cntl (globus_xio_data_descriptor_tdata_desc, globus_xio_driver_tdriver, intcmd, &#8230;)</h3>
@@ -160,77 +155,65 @@ description: "Globus XIO API –"
 <p> Initialize a data descriptor </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>data_desc</i> An out parameter. The data descriptor to be initialized.<br/>
+<dd> <i>data_desc</i> An out parameter. The data descriptor to be initialized.<br/>
  <i>handle</i> The handle this data descriptor will be used with. This parameter is require in order to optimize the code handling the data descriptors use.</dd></dl>
 <h3>globus_result_t globus_xio_driver_list_to_stack_attr (globus_list_t *driver_list, globus_xio_stack_tstack, globus_xio_attr_tattr)</h3>
 <p> Add a list of driver entries to a stack. This function walks a list of globus_xio_driver_list_ent_t * values passed as the driver_list parameter, and pushes them onto the XIO stack passed as the stack parameter and sets attributes for those drivers in the attr passed as the attr parameter to this function. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>driver_list</i> A list of driver list entries in stack order (transport, followed by transform). Each entry may contain a option string for attributes to set for this driver.<br/>
+<dd> <i>driver_list</i> A list of driver list entries in stack order (transport, followed by transform). Each entry may contain a option string for attributes to set for this driver.<br/>
  <i>stack</i> A pointer to an XIO stack which will have the drivers pushed onto. It must be previously initialized by calling <code>globus_xio_stack_init()</code>. This function does not overwrite the stack, so the drivers passed in the driver list will be pushed on top of any existing drivers in the stack.<br/>
  <i>attr</i> A pointer to an XIO attribute which will have the driver-specific string options set on it, after the drivers are pushed onto the stack. The opts field of the list entries are passed to the GLOBUS_XIO_SET_STRING_OPTIONS attr control function. This value must be previously initialized by calling <code>globus_xio_attr_init()</code>. Errors from the attr control function are ignored.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> If the driver can not be pushed onto the stack, an error result is returned; otherwise, GLOBUS_SUCCESS. If an error occurs, some of the entries MAY be pushed on to the stack and some attributes may have been set in the attr. Both should be destroyed by the caller.</dd></dl>
+<dd> If the driver can not be pushed onto the stack, an error result is returned; otherwise, GLOBUS_SUCCESS. If an error occurs, some of the entries MAY be pushed on to the stack and some attributes may have been set in the attr. Both should be destroyed by the caller.</dd></dl>
 <h3>globus_result_t globus_xio_handle_cntl (handle, driver, <code>GLOBUS_XIO_GET_LOCAL_CONTACT</code>, char **contact_string_out)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get local connection info. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>contact_string_out</i> A pointer to a contact string for the local end of a connected handle. Where possible, it will be in symbolic form (FQDN).</dd></dl>
+<dd> <i>contact_string_out</i> A pointer to a contact string for the local end of a connected handle. Where possible, it will be in symbolic form (FQDN).</dd></dl>
 <p> The user must free the returned string. </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>globus_xio_server_get_contact_string()</code></dd></dl>
+<dd> <code>globus_xio_server_get_contact_string()</code></dd></dl>
 <h3>globus_result_t globus_xio_handle_cntl (handle, driver, <code>GLOBUS_XIO_GET_LOCAL_NUMERIC_CONTACT</code>, char **contact_string_out)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get local connection info. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>contact_string_out</i> A pointer to a contact string for the local end of a connected handle. Where possible, it will be in numeric form. (IP)</dd></dl>
+<dd> <i>contact_string_out</i> A pointer to a contact string for the local end of a connected handle. Where possible, it will be in numeric form. (IP)</dd></dl>
 <p> The user must free the returned string.</p>
 <h3>globus_result_t globus_xio_handle_cntl (handle, driver, <code>GLOBUS_XIO_GET_REMOTE_CONTACT</code>, char **contact_string_out)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get remote connection info. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>contact_string_out</i> A pointer to a contact string for the remote end of a connected handle. Where possible, it will be in symbolic form (FQDN).</dd></dl>
+<dd> <i>contact_string_out</i> A pointer to a contact string for the remote end of a connected handle. Where possible, it will be in symbolic form (FQDN).</dd></dl>
 <p> The user must free the returned string.</p>
 <h3>globus_result_t globus_xio_handle_cntl (handle, driver, <code>GLOBUS_XIO_GET_REMOTE_NUMERIC_CONTACT</code>, char **contact_string_out)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Get remote connection info. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>contact_string_out</i> A pointer to a contact string for the remote end of a connected handle. Where possible, it will be in numeric form. (IP)</dd></dl>
+<dd> <i>contact_string_out</i> A pointer to a contact string for the remote end of a connected handle. Where possible, it will be in numeric form. (IP)</dd></dl>
 <p> The user must free the returned string.</p>
 <h3>globus_result_t globus_xio_handle_cntl (handle, driver, <code>GLOBUS_XIO_SEEK</code>, globus_off_toffset)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Reposition read/write offset. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>offset</i> Specify the desired offset.</dd></dl>
+<dd> <i>offset</i> Specify the desired offset.</dd></dl>
 <h3>globus_result_t globus_xio_handle_cntl (handle, driver, <code>GLOBUS_XIO_SET_STRING_OPTIONS</code>, char *config_string)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Set the driver specific configuration string. The format of the string is defined by the driver. It is typically a set of key=value pairs </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>config_string</i> The driver specific parameter string.</dd></dl>
+<dd> <i>config_string</i> The driver specific parameter string.</dd></dl>
 <h3>globus_result_t globus_xio_handle_cntl (handle, driver, <code>GLOBUS_XIO_GET_STRING_OPTIONS</code>, char **config_string)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Set the driver specific configuration string. The format of the string is defined by the driver. It is typically a set of key=value pairs </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>config_string</i> The driver specific parameter string.</dd></dl>
+<dd> <i>config_string</i> The driver specific parameter string.</dd></dl>
 <h3>globus_result_t globus_xio_handle_cntl (handle, driver, <code>GLOBUS_XIO_GET_DRIVER_NAME</code>, const char **driver_name)</h3>
 <p> This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. Set the driver specific configuration string. The format of the string is defined by the driver. It is typically a set of key=value pairs </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>driver_name</i> The driver name.</dd></dl>
+<dd> <i>driver_name</i> The driver name.</dd></dl>
 <h3>globus_result_t globus_xio_handle_cntl (globus_xio_handle_thandle, globus_xio_driver_tdriver, intcmd, &#8230;)</h3>
 <p> Touch driver specific information in a handle object. </p>
 <p> This function allows the user to communicate directly with a driver in association with a handle object. The driver defines what operations can be preformed. </p>
@@ -242,12 +225,11 @@ description: "Globus XIO API –"
 <p> Initializes a handle based on the scheme given. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>out_h</i> An uninitialized handle that will be initialized in the function to correspond to the scheme given. This handle should be used for any I/O operations.<br/>
+<dd> <i>out_h</i> An uninitialized handle that will be initialized in the function to correspond to the scheme given. This handle should be used for any I/O operations.<br/>
  <i>scheme</i> A string containing the protocol which the handle should be initialized to. The string can either be a protocol by itself, for example, &#8216;http&#8217;, or a complete scheme such as &#8216;<a rel="nofollow" href="http://www.example.com'.">http://www.example.com&#8217;.</a><br/>
  <i>attr</i> Attribute to be used for setting parameter string. It is initialized by the function. Can be NULL if attributes are not being used.<br/>
  <i>param_string</i> A string containing attributes to be set for the drivers associated with the scheme. This should be in the form &#8216;protocol1:option1=value1;option2=value2,protocol2:option1=value1;<br/>
-&nbsp;<wbr>option2=value2&#8242;&nbsp;<wbr>Can be NULL if attributes are not being used.&nbsp;<wbr></dd></dl>
+&nbsp;option2=value2&#8242;&nbsp;Can be NULL if attributes are not being used.&nbsp;</dd></dl>
 <h3>globus_result_t globus_xio_open (globus_xio_handle_thandle, const char *contact_string, globus_xio_attr_tattr)</h3>
 <p> blocking open</p>
 <h3>globus_result_t globus_xio_read (globus_xio_handle_thandle, globus_byte_t *buffer, globus_size_tbuffer_length, globus_size_twaitforbytes, globus_size_t *nbytes, globus_xio_data_descriptor_tdata_desc)</h3>
@@ -259,8 +241,7 @@ description: "Globus XIO API –"
 <p> This functions servers as a destroy for the handle. As soon as the operations completes (the callback is called). The handle is destroyed. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> the handle to be closed.<br/>
+<dd> <i>handle</i> the handle to be closed.<br/>
  <i>attr</i> how to close attribute<br/>
  <i>cb</i> The function to be called when the close operation completes.<br/>
  <i>user_arg</i> A user pointer that will be threaded through to the callback.</dd></dl>
@@ -270,8 +251,7 @@ description: "Globus XIO API –"
 <p> No operation can be preformed on a handle until it is initialized and then opened. If an already open handle used the information contained in that handle will be destroyed. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle created with <code>globus_xio_handle_create()</code> or <code>globus_xio_server_register_accept()</code> that is to be opened.<br/>
+<dd> <i>handle</i> The handle created with <code>globus_xio_handle_create()</code> or <code>globus_xio_server_register_accept()</code> that is to be opened.<br/>
  <i>attr</i> how to open attribute. can be NULL<br/>
  <i>cb</i> The function to be called when the open operation completes.<br/>
  <i>user_arg</i> A user pointer that will be threaded through to the callback.<br/>
@@ -299,7 +279,7 @@ description: "Globus XIO API –"
    ':' everywhere except ipv6 address and subject
    '%' everywhere (can be encoded with %HH or %%)
 </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>globus_result_t globus_xio_register_read (globus_xio_handle_thandle, globus_byte_t *buffer, globus_size_tbuffer_length, globus_size_twaitforbytes, globus_xio_data_descriptor_tdata_desc, <code>globus_xio_data_callback_t</code>cb, void *user_arg)</h3>
 <p> Read data from a handle</p>
 <h3>globus_result_t globus_xio_register_readv (globus_xio_handle_thandle, globus_xio_iovec_t *iovec, intiovec_count, globus_size_twaitforbytes, globus_xio_data_descriptor_tdata_desc, <code>globus_xio_iovec_callback_t</code>cb, void *user_arg)</h3>
@@ -321,8 +301,7 @@ description: "Globus XIO API –"
 <p> This function allows the user to create a server object which can then be used to accept connections. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>server</i> An out parameter. Once the function successfully returns this will point to a valid server object.<br/>
+<dd> <i>server</i> An out parameter. Once the function successfully returns this will point to a valid server object.<br/>
  <i>server_attr</i> an attribute structure used to alter the default server initialization. This will mostly be used in a driver specific manner. can be NULL.<br/>
  <i>stack</i></dd></dl>
 <h3>globus_result_t globus_xio_server_get_contact_string (globus_xio_server_tserver, char **contact_string)</h3>
@@ -330,8 +309,7 @@ description: "Globus XIO API –"
 <p> This function allows the user to get the contact string for a server. this string could be used as the contact string for the client side. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>server</i> An initialized server handle created with <code>globus_xio_server_create()</code><br/>
+<dd> <i>server</i> An initialized server handle created with <code>globus_xio_server_create()</code><br/>
  <i>contact_string</i> an out variable. Will point to a newly allocated string on success. must be freed by the caller.</dd></dl>
 <h3>globus_result_t globus_xio_server_register_accept (globus_xio_server_tserver, <code>globus_xio_accept_callback_t</code>cb, void *user_arg)</h3>
 <p> Asynchronous accept. </p>

@@ -10,14 +10,14 @@ description: "set_show_service – enable or disable a service for the current u
 
 <p> set_show_service &#8211; enable or disable a service for the current user</p>
 <h2>SYNOPSIS</h2>
-<p> <code>set_show_service [&#8211;enable &lt;service&gt;] [&#8211;disable &lt;service&gt;]</code></p>
+<p> <code>set_show_service [--enable &lt;service&gt;] [--disable &lt;service&gt;]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>set_show_service</code> enables or disables the display of a specified service item.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;enable</code> <code>&lt;service&gt;</code></dt>
+<dt><code>--enable</code> <code>&lt;service&gt;</code></dt>
 <dd> enable the given service for the user running this command. </dd>
-<dt><code>&#8211;disable</code></dt>
+<dt><code>--disable</code></dt>
 <dd> disables the given service for the user running this command. </dd>
 </dl>
 <h2>BUGS</h2>

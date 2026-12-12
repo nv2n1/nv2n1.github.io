@@ -14,30 +14,26 @@ description: "gfput – manual page for gfput (glusterfs-coreutils) 0.2.0"
 <h2>DESCRIPTION</h2>
 <p> Put data from standard input on a remote Gluster volume.</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;append</code></dt>
+<dt><code>-a</code>, <code>--append</code></dt>
 <dd> append data to the end of the file</dd>
-<dt><code>-f</code>, <code>&#8211;overwrite</code></dt>
+<dt><code>-f</code>, <code>--overwrite</code></dt>
 <dd> overwrite the existing file</dd>
-<dt><code>-o</code>, <code>&#8211;xlator-option</code>=<i>OPTION</i></dt>
+<dt><code>-o</code>, <code>--xlator-option</code>=<i>OPTION</i></dt>
 <dd> specify a translator option for the connection. Multiple options are supported and take the form xlator.key=value.</dd>
-<dt><code>-p</code>, <code>&#8211;port</code>=<i>PORT</i></dt>
+<dt><code>-p</code>, <code>--port</code>=<i>PORT</i></dt>
 <dd> specify the port on which to connect</dd>
-<dt><code>-r</code>, <code>&#8211;parents</code></dt>
+<dt><code>-r</code>, <code>--parents</code></dt>
 <dd> no error if existing, make parent directories as needed</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd> gfput <a href="glfs://localhost/groot/file">glfs://localhost/groot/file</a></dd>
-<dt>
-</dt><dd> Write the contents of standard input to /file on the Gluster volume of groot on host localhost.</dd>
-<dt>
-</dt><dd> gfput -r <a href="glfs://localhost/groot/path/to/file">glfs://localhost/groot/path/to/file</a></dd>
-<dt>
-</dt><dd> Write the contents of standard input to /file on the Gluster volume of groot on host localhost, creating the parent directories as necessary.</dd></dl>
+<dd> gfput <a href="glfs://localhost/groot/file">glfs://localhost/groot/file</a></dd>
+<dd> Write the contents of standard input to /file on the Gluster volume of groot on host localhost.</dd>
+<dd> gfput -r <a href="glfs://localhost/groot/path/to/file">glfs://localhost/groot/path/to/file</a></dd>
+<dd> Write the contents of standard input to /file on the Gluster volume of groot on host localhost, creating the parent directories as necessary.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Craig Cabrey.</p>
 <h2>COPYRIGHT</h2>

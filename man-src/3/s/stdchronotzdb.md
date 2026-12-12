@@ -4,6 +4,7 @@ name: "stdchronotzdb"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronotzdb/"
+description: "std::chrono::tzdb - std::chrono::tzdb"
 ---
 
 std::chrono::tzdb - std::chrono::tzdb
@@ -24,7 +25,7 @@ leaps A sorted std::vector&lt;std::chrono::leaps&gt; containing description of l
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;locate a time zone with the given name 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;locate a time zone with the given name 
 locate_zone <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return the local time zone 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return the local time zone 
 current_zone <i>(public member function)</i>

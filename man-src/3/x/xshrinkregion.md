@@ -24,16 +24,14 @@ description: "XIntersectRegion, XUnionRegion, XUnionRectWithRegion, XSubtractReg
 <dt><i>dr_return</i></dt>
 <dd>Returns the result of the computation.</dd>
 <dt><i>dx</i></dt>
-<dd>
-</dd><dt><i>dy</i></dt>
+<dt><i>dy</i></dt>
 <dd>Specify the x and y coordinates, which define the amount you want to move or shrink the specified region.</dd>
 <dt><i>r</i></dt>
 <dd>Specifies the region.</dd>
 <dt><i>rectangle</i></dt>
 <dd>Specifies the rectangle.</dd>
 <dt><i>sra</i></dt>
-<dd>
-</dd><dt><i>srb</i></dt>
+<dt><i>srb</i></dt>
 <dd>Specify the two regions with which you want to perform the computation.</dd>
 <dt><i>src_region</i></dt>
 <dd>Specifies the source region to be used.</dd></dl>

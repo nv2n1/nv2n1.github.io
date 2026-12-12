@@ -23,7 +23,7 @@ evemu - event / dev / input / eventX[--sync]-- type&lt;type&gt; --code&lt;code&g
 <h2>DESCRIPTION</h2>
 <p> evemu-device creates a virtual input device based on the description-file. This description is usually created by <a href="/docs/linux/man/1-evemu-describe/">evemu-describe</a>(1). evemu-device then creates a new input device with uinput and prints the name and the device file to stdout. </p>
 <p> evemu-play replays the event sequence given on stdin through the input device. The event sequence must be in the form created by <a href="/docs/linux/man/1-evemu-record/">evemu-record</a>(1). If the argument is a file containing a recording, evemu-play creates the device and prompts the user for an interactive replay of the events. </p>
-<p> evemu-event plays exactly one event with the current time. If <code>&#8211;sync</code> is given, evemu-event generates an <code>EV_SYN</code> event after the event. The event type and code may be specified as the numerical value or the symbolic name from linux/input.h. </p>
+<p> evemu-event plays exactly one event with the current time. If <code>--sync</code> is given, evemu-event generates an <code>EV_SYN</code> event after the event. The event type and code may be specified as the numerical value or the symbolic name from linux/input.h. </p>
 <p> evemu-device must be able to write to the uinput device node, and evemu-play must be able to write to the device node specified; in most cases this means it must be run as root.</p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-evemu-describe/">evemu-describe</a>(1) <a href="/docs/linux/man/1-evemu-record/">evemu-record</a>(1)</p>
@@ -34,6 +34,5 @@ evemu - event / dev / input / eventX[--sync]-- type&lt;type&gt; --code&lt;code&g
 <dt> 1.</dt>
 <dd> rydberg [at] euromail.se</dd>
 <dl>
-<dt>
-</dt><dd> mailto:rydberg [at] euromail.se</dd></dl>
+<dd> mailto:rydberg [at] euromail.se</dd></dl>
 </dl>

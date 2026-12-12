@@ -4,6 +4,7 @@ name: "bitmap_pos_to_ord"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bitmap_pos_to_ord/"
+description: "bitmap_pos_to_ord - find ordinal of set bit at given position in bitmap"
 ---
 
 bitmap_pos_to_ord - find ordinal of set bit at given position in bitmap
@@ -15,7 +16,7 @@ bitmap_pos_to_ord - find ordinal of set bit at given position in bitmap
 <h2>Arguments</h2>
 
 <i>buf</i>
-<dl><dd></dd><dd>pointer to a bitmap</dd></dl>
+<dl><dd>pointer to a bitmap</dd></dl>
  
 
  <i>pos</i>

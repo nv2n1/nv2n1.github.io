@@ -4,6 +4,7 @@ name: "vb"
 section: "1"
 letter: "v"
 url: "/docs/linux/man/1-vb/"
+description: "VB - Visual Builder for the Prima toolkit"
 ---
 
 VB - Visual Builder for the Prima toolkit 
@@ -22,7 +23,7 @@ VB - Visual Builder for the Prima toolkit
 
  The menu bar contains the following commands:
 <dl><dt>File
-</dt><dd></dd><dl><dd></dd><dl><dt>New
+</dt><dl><dl><dt>New
 </dt><dd>Closes the current form and opens a new, empty form. If the old form was not saved, the user is asked if the changes made have to be saved. 
  This command is an alias to a 'new file' icon on the panel.
 </dd><dt>Open
@@ -35,8 +36,8 @@ VB - Visual Builder for the Prima toolkit
 </dd><dt>Save as
 </dt><dd>Same as Save, except that a new name or type of file are asked every time the command is invoked.
 </dd><dt>Close
-</dt><dd>Closes the form and removes the form window. If the form window was changed, the user is asked if the changes made have to be saved.</dd></dl></dl><dl><dd></dd></dl><dt>Edit
-</dt><dd></dd><dl><dd></dd><dl><dt>Copy
+</dt><dd>Closes the form and removes the form window. If the form window was changed, the user is asked if the changes made have to be saved.</dd></dl></dl><dl></dl><dt>Edit
+</dt><dl><dl><dt>Copy
 </dt><dd>Copies the selected widgets into the clipboard, so they can be inserted later by using Paste command. The form window can not be copied.
 </dd><dt>Paste
 </dt><dd>Reads the information, put by the builder Copy command into the clipboard, and inserts the widgets into the form window. The child-parent relation is kept by names of the widgets; if the widget with the name of the parent of the clipboard-read widgets is not found, the widgets are inserted into the form window. The form window is not affected by this command.
@@ -48,7 +49,7 @@ VB - Visual Builder for the Prima toolkit
 </dt><dd>Duplicates the selected widgets. The form window is not affected by this command.
 </dd><dt>Align
 </dt><dd>This menu item contains z-ordering actions, that are performed on selected widgets. These are: 
- Bring to front Send to back Step forward Step backward Restore order</dd></dl></dl><dl><dd></dd></dl><dt>Change class
+ Bring to front Send to back Step forward Step backward Restore order</dd></dl></dl><dl></dl><dt>Change class
 </dt><dd>Changes the class of an inserted widget. This is an advanced option, and can lead to confusions or errors, if the default widget class and the supplied class differ too much. It is used when the widget that has to be inserted is not present in the builder installation. Also, it is called implicitly when a loaded form does not contain a valid widget class; in such case <i>Prima::Widget</i> class is assigned.
 </dd><dt>Creation order
 </dt><dd>Opens the dialog, that manages the creation order of the widgets. It is not that important for the widget child-parent relation, since the builder tracks these, and does not allow a child to be created before its parent. However, the explicit order might be helpful in a case, when, for example, <tt>&quot;tabOrder&quot;</tt> property is left to its default value, so it is assigned according to the order of widget creation.
@@ -57,7 +58,7 @@ VB - Visual Builder for the Prima toolkit
 
  Ctrl+mouse click locks and unlocks a widget.
 </dd><dt>View
-</dt><dd></dd><dl><dd></dd><dl><dt>Object inspector
+</dt><dl><dl><dt>Object inspector
 </dt><dd>Brings the object inspector window, if it was hidden or closed.
 </dd><dt>Add widgets
 </dt><dd>Opens a file dialog, where the additional VB modules can be located. The modules are used for providing custom widgets and properties for the builder. As an example, the <i>Prima/VB/examples/Widgety.pm</i> module is provided with the builder and the toolkit. Look inside this file for the implementation details.
@@ -71,13 +72,13 @@ VB - Visual Builder for the Prima toolkit
 </dt><dd>This command hides the form and object inspector windows and 'executes' the form, as if it would be run by <tt>&quot;fmview.pl&quot;</tt>. The execution session ends either by closing the form window or by calling Break command. 
  This command is an alias to a 'run' icon on the panel.
 </dd><dt>Break
-</dt><dd>Explicitly terminates the execution session, initiated by Run command.</dd></dl></dl><dl><dd></dd></dl><dt>Help
-</dt><dd></dd><dl><dd></dd><dl><dt>About
+</dt><dd>Explicitly terminates the execution session, initiated by Run command.</dd></dl></dl><dl></dl><dt>Help
+</dt><dl><dl><dt>About
 </dt><dd>Displays the information about the visual builder.
 </dd><dt>Help
 </dt><dd>Displays the information about the usage of the visual builder.
 </dd><dt>Widget property
-</dt><dd>Invokes a help viewer on Prima::Widget manpage and tries to open a topic, corresponding to the current selection of the object inspector property or event list. While this manpage covers far not all ( but still many ) properties and events, it is still a little bit more convenient than nothing.</dd></dl></dl><dl><dd></dd></dl></dl><h3>Form window</h3>The form widget is a common parent for all widgets, created by the builder. The form window provides the following basic navigation functionality.
+</dt><dd>Invokes a help viewer on Prima::Widget manpage and tries to open a topic, corresponding to the current selection of the object inspector property or event list. While this manpage covers far not all ( but still many ) properties and events, it is still a little bit more convenient than nothing.</dd></dl></dl><dl></dl></dl><h3>Form window</h3>The form widget is a common parent for all widgets, created by the builder. The form window provides the following basic navigation functionality.
 <dl><dt>Guidelines
 </dt><dd>The form window contains two guidelines, the horizontal and the vertical, drawn as blue dashed lines. Dragging with the mouse can move these lines. If menu option ``Snap to guidelines'' is on, the widgets moving and sizing operations treat the guidelines as the snapping areas.
 </dd><dt>Selection

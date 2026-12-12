@@ -15,71 +15,71 @@ description: "cclive – command line video download tool"
 <p> cclive is a command line video download tool for Youtube and similar websites. It is a rewrite of the clive software in C++.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print help and exit.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Print version and exit.</dd>
-<dt><code>&#8211;hosts</code></dt>
+<dt><code>--hosts</code></dt>
 <dd> Print supported hosts and exit.</dd>
-<dt><code>&#8211;background</code></dt>
-<dd> Go to background immediately after startup. Output will be written to <i>cclive.log</i> unless <code>&#8211;logfile</code> is used.</dd></dl>
+<dt><code>--background</code></dt>
+<dd> Go to background immediately after startup. Output will be written to <i>cclive.log</i> unless <code>--logfile</code> is used.</dd></dl>
 <p> <code>Output</code></p>
 <dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Turn off all output.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Turn on libcurl verbose mode.</dd>
-<dt><code>&#8211;emit-csv</code></dt>
+<dt><code>--emit-csv</code></dt>
 <dd> Print video details in CSV format and exit. Prepends &#8220;csv:&#8221; for each video. Ignores <tt>&quot;--quiet&quot;</tt> for CSV.</dd>
-<dt><code>&#8211;print-fname</code></dt>
+<dt><code>--print-fname</code></dt>
 <dd> Print filename on a separate line before each download starts. Prepends &#8220;file:&#8221; for each video.</dd>
-<dt><code>-o, &#8211;logfile</code>=<i>file</i></dt>
+<dt><code>-o, --logfile</code>=<i>file</i></dt>
 <dd> Write output to <i>file</i> while in the background. Defaults to <i>cclive.log</i>.</dd>
-<dt><code>-i, &#8211;logfile-interval</code>=<i>seconds</i></dt>
+<dt><code>-i, --logfile-interval</code>=<i>seconds</i></dt>
 <dd> Update logfile every <i>seconds</i> while in the background. Defines how frequently the download progress information is written to the log. Defaults to <i>10</i>.</dd></dl>
 <p> <code>HTTP</code></p>
 <dl>
-<dt><code>&#8211;agent</code>=<i>agentstring</i></dt>
+<dt><code>--agent</code>=<i>agentstring</i></dt>
 <dd> Identify cclive as <i>agentstring</i> to the HTTP servers.</dd>
-<dt><code>&#8211;proxy</code>=<i>proxyhost[:port]</i></dt>
+<dt><code>--proxy</code>=<i>proxyhost[:port]</i></dt>
 <dd> Use the specified HTTP proxy. Overrides http_proxy definition.</dd>
-<dt><code>&#8211;no-proxy</code></dt>
+<dt><code>--no-proxy</code></dt>
 <dd> Do not use HTTP proxy, even if http_proxy environment variable is defined.</dd>
-<dt><code>&#8211;connect-timeout</code>=<i>seconds</i></dt>
+<dt><code>--connect-timeout</code>=<i>seconds</i></dt>
 <dd> Maximum time in <i>seconds</i> allowed for connection to take. Defaults to 30.</dd>
-<dt><code>&#8211;connect-timeout-socks</code>=<i>seconds</i></dt>
+<dt><code>--connect-timeout-socks</code>=<i>seconds</i></dt>
 <dd> Otherwise identical to the above option but works around the known &#8220;SOCKS proxy connect timeout&#8221; bug in libcurl. Defaults to 30.</dd>
-<dt><code>-t, &#8211;retry</code>=<i>number</i></dt>
+<dt><code>-t, --retry</code>=<i>number</i></dt>
 <dd> <i>number</i> of retries. Specify 0 for infinite. Default is 5 times, with the exception of errors such as &#8220;forbidden&#8221; (403) or &#8220;not found&#8221; (404).</dd>
-<dt><code>&#8211;retry-wait</code>=<i>seconds</i></dt>
+<dt><code>--retry-wait</code>=<i>seconds</i></dt>
 <dd> Wait 1..seconds between the retries. Default is 1.</dd></dl>
 <p> <code>Download</code></p>
 <dl>
-<dt><code>-O, &#8211;output-video</code>=<i>file</i></dt>
+<dt><code>-O, --output-video</code>=<i>file</i></dt>
 <dd> Write the video to <i>file</i>. Overrides <tt>&quot;--filename-format&quot;</tt>.</dd>
-<dt><code>-c, &#8211;continue</code></dt>
+<dt><code>-c, --continue</code></dt>
 <dd> Resume a partially downloaded video file. Affects the file transfers prior to this invocation of cclive. You do not need to specify this option if you want the current invocation of cclive to retry downloading should the connection be lost midway through. This is the default behaviour.</dd>
-<dt><code>-W, &#8211;overwrite</code></dt>
+<dt><code>-W, --overwrite</code></dt>
 <dd> Overwrite the existing file. Negates <tt>&quot;--continue&quot;</tt>.</dd>
-<dt><code>-n, &#8211;no-extract</code></dt>
+<dt><code>-n, --no-extract</code></dt>
 <dd> Do not actually extract any videos, simulate only. cclive parses, verifies the video link and exits without downloading it.</dd>
-<dt><code>l, &#8211;limit-rate</code>=<i>amount</i></dt>
+<dt><code>l, --limit-rate</code>=<i>amount</i></dt>
 <dd> Limit download speed to <i>amount</i> (KB/s). Ignored for video page fetches.</dd>
-<dt><code>-f, &#8211;format</code>=<i>formatid</i></dt>
+<dt><code>-f, --format</code>=<i>formatid</i></dt>
 <dd> Download <i>formatid</i> of the video. If set to <tt>&quot;best&quot;</tt>, cclive attempts to download the best quality of the video. See also &#8220;FORMATS&#8221;.</dd>
-<dt><code>-M, &#8211;format-map</code>=<i>hostid:formatid|hostid:formatid&#8230;</i></dt>
+<dt><code>-M, --format-map</code>=<i>hostid:formatid|hostid:formatid&#8230;</i></dt>
 <dd> Like <tt>&quot;--format&quot;</tt> but allows specifying the format for multiple hosts. Note that <tt>&quot;--format&quot;</tt> setting overrides this setting. See also &#8220;EXAMPLES&#8221;.</dd></dl>
 <p> <code>Filename formatting</code></p>
 <dl>
-<dt><code>-N, &#8211;number-videos</code></dt>
+<dt><code>-N, --number-videos</code></dt>
 <dd> Prepend a numeric prefix (e.g. &#8220;001_&#8221;) to the output filenames.</dd>
-<dt><code>-r, &#8211;regexp</code>=<i>regexp</i></dt>
+<dt><code>-r, --regexp</code>=<i>regexp</i></dt>
 <dd> Regular expression used to clean up video titles before they are used for output filenames. Supports (and mimics) Perl&#8217;s /g (global, find all) and /i (case-insensitive). See also &#8220;EXAMPLES&#8221;.</dd>
-<dt><code>-S, &#8211;substitute</code>=<i>regexps</i></dt>
+<dt><code>-S, --substitute</code>=<i>regexps</i></dt>
 <dd> Mimics Perl&#8217;s s/old/new/(gi) substitution. This option can be used to replace occurences in output filenames. Supports /g (global, find all occurences) and /i (case-insensitive). </dd>
 <p> Use of multiple regular expressions is also supported. You can separate each with with a whitespace. The number of regular expressions is currently unlimited. </p>
 <p> See also &#8220;EXAMPLES&#8221;.</p>
-<dt><code>-F, &#8211;filename-format</code>=<i>formatstring</i></dt>
+<dt><code>-F, --filename-format</code>=<i>formatstring</i></dt>
 <dd> Use the specified <i>formatstring</i> to format the output filenames. cclive defaults to &#8220;%h_%i.%s&#8221;. Any of the following specifiers appearing in the format string will be replaced accordingly: </dd>
 <pre>
   %t = video title
@@ -90,19 +90,19 @@ description: "cclive – command line video download tool"
 <p> See also &#8220;EXAMPLES&#8221;.</dl>
 <p> <code>Subsequent</code></p>
 <dl>
-<dt><code>&#8211;exec</code>=<i>expression</i><code>;</code></dt>
+<dt><code>--exec</code>=<i>expression</i><code>;</code></dt>
 <dd> Execute <i>expression</i> after each file transfer. Optional arguments may be passed to the command. The expression must be terminated by a semicolon (&#8220;;&#8221;). </dd>
 <p> If the specifier &#8220;%i&#8221; appears anywhere in <i>expression</i> it will be replaced with the pathname of the extracted video file.</p>
-<dt><code>&#8211;exec</code>=<i>expression</i><code>+</code></dt>
+<dt><code>--exec</code>=<i>expression</i><code>+</code></dt>
 <dd> Same as <tt>&quot;--exec&quot;</tt>, except that &#8220;%i&#8221; will be replaced with as many pathnames as possible for the invocation of <i>expression</i>.</dd>
-<dt><code>-e, &#8211;exec-run</code></dt>
+<dt><code>-e, --exec-run</code></dt>
 <dd> Invokes the expression specified with <tt>&quot;--exec&quot;</tt> when download finishes.</dd></dl>
 <p> <code>Streaming</code></p>
 <dl>
-<dt><code>&#8211;stream-exec</code>=<i>expression</i></dt>
+<dt><code>--stream-exec</code>=<i>expression</i></dt>
 <dd> Expression to be invoked with <tt>&quot;--stream&quot;</tt> and <tt>&quot;--stream-pass&quot;</tt>. </dd>
 <p> If a &#8220;%i&#8221; specifier is used in the <i>expression</i>, it will be replaced with either the video pathname (<tt>&quot;--stream&quot;</tt>) or the parsed video link (<tt>&quot;--stream-pass&quot;</tt>).</p>
-<dt><code>-s, &#8211;stream-pass</code></dt>
+<dt><code>-s, --stream-pass</code></dt>
 <dd> In addition to the &#8220;%i&#8221; specifier, if the specifier &#8220;%f&#8221; appears anywhere in <tt>&quot;--stream-exec&quot;</tt> <i>expression</i> it will be replaced with the pathname of the extracted video file. </dd>
 <p> See also &#8220;EXAMPLES&#8221;. This feature is based on clive wrapper script contributed by Bill Squire.</dl>
 <h2>EXAMPLES</h2>
@@ -190,8 +190,7 @@ agent = JBond / 1.0 #--agent
 <dt>cclive -n URL</dt>
 <dd> Simulate only. Fetch, parse but skip get.</dd>
 <dt>$prefix/share/quvi/lua/README</dt>
-<dd>
-</dd><dt>$prefix/share/quvi/lua/website/README</dt>
+<dt>$prefix/share/quvi/lua/website/README</dt>
 <dd> cclive relies on libquvi for parsing the video download links. If the parsing ever breaks, the above two files cover some of the essential details. </dd>
 <p> The latter directory also contains the website specific Lua scripts that libquvi calls to parse the video links.</p>
 <dt>$prefix/share/doc/quvi</dt>

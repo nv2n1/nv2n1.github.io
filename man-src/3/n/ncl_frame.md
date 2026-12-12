@@ -4,6 +4,7 @@ name: "ncl_frame"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_frame/"
+description: "FRAME - advances to the next picture (in the case of CGM output), or pauses in the window of most recent creation (for X11 output). A mouse or key click in..."
 ---
 
 FRAME - advances to the next picture (in the case of CGM output), or pauses in the window of most recent creation (for X11 output). A mouse or key click in the window on pause will cause all active workstations to be cleared. 

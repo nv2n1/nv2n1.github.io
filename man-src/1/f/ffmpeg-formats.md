@@ -47,8 +47,7 @@ description: "ffmpeg-formats – FFmpeg formats"
 <dt><code>ignidx</code></dt>
 <dd> Ignore index.</dd>
 <dt><code>keepside (</code><i>deprecated</i><code>,</code><i>inert</i><code>)</code></dt>
-<dd>
-</dd><dt><code>nobuffer</code></dt>
+<dt><code>nobuffer</code></dt>
 <dd> Reduce the latency introduced by buffering during initial input streams analysis.</dd>
 <dt><code>nofillin</code></dt>
 <dd> Do not fill in missing values in packet fields that can be exactly calculated.</dd>
@@ -58,8 +57,7 @@ description: "ffmpeg-formats – FFmpeg formats"
 <dd> Try to interleave output packets by DTS. At present, available only for AVIs with an index.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Possible values for output files:</p>
 </dd><dl>
 <dt><code>autobsf</code></dt>
@@ -69,8 +67,7 @@ description: "ffmpeg-formats – FFmpeg formats"
 <dt><code>flush_packets</code></dt>
 <dd> Write out packets immediately.</dd>
 <dt><code>latm (</code><i>deprecated</i><code>,</code><i>inert</i><code>)</code></dt>
-<dd>
-</dd><dt><code>shortest</code></dt>
+<dt><code>shortest</code></dt>
 <dd> Stop muxing at the end of the shortest stream. It may be needed to increase max_interleave_delta to avoid flushing the longer streams before EOF.</dd></dl>
 </dl>
 <dl>
@@ -91,7 +88,7 @@ description: "ffmpeg-formats – FFmpeg formats"
 <dl>
 <dl>
 <dt><code>ts</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -148,8 +145,7 @@ description: "ffmpeg-formats – FFmpeg formats"
 <dd> Disables shifting of timestamp.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> When shifting is enabled, all output timestamps are shifted by the same amount. Audio, video, and subtitles desynching and relative timestamp differences are preserved compared to how they would have been without shifting.</dd></dl>
 <dt><code>skip_initial_bytes</code> <i>integer</i> <code>(</code><i>input</i><code>)</code></dt>
 <dd> Set number of bytes to skip before reading header and frames if set to 1. Default is 0.</dd>
@@ -184,8 +180,7 @@ description: "ffmpeg-formats – FFmpeg formats"
 <dt><code>strict</code></dt>
 <dd> strictly conform to all the things in the spec no matter what consequences</dd>
 <dt><code>normal</code></dt>
-<dd>
-</dd><dt><code>unofficial</code></dt>
+<dt><code>unofficial</code></dt>
 <dd> allow unofficial extensions</dd>
 <dt><code>experimental</code></dt>
 <dd> allow non standardized experimental things, experimental (unfinished/work in progress/not well tested) decoders and encoders. Note: experimental decoders can pose a security risk, do not use this for decoding untrusted input.</dd></dl>
@@ -381,8 +376,7 @@ description: "ffmpeg-formats – FFmpeg formats"
 <p> This pattern type is deprecated in favor of <i>glob</i> and <i>sequence</i>.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <i>glob_sequence</i>.</dd></dl>
 <dt><code>pixel_format</code></dt>
 <dd> Set the pixel format of the images to read. If not specified the pixel format is guessed from the first image file in the sequence.</dd>
@@ -990,7 +984,7 @@ description: "ffmpeg-formats – FFmpeg formats"
         ffmpeg -i in.nut -strftime 1 -hls_segment_filename 'file-%Y%m%d-%s.ts' out.m3u8
 </pre>
 <p> This example will produce the playlist, <i>out.m3u8</i>, and segment files: <i>file-20160215-1455569023.ts</i>, <i>file-20160215-1455569024.ts</i>, etc. Note: On some systems/environments, the <tt>%s</tt> specifier is not available. See<br/>
-&nbsp;<wbr>&nbsp;<tt>&quot;strftime()&quot;</tt>&nbsp;documentation. </p>
+&nbsp;&nbsp;<tt>&quot;strftime()&quot;</tt>&nbsp;documentation. </p>
 <pre>
         ffmpeg -i in.nut -strftime 1 -hls_flags second_level_segment_index -hls_segment_filename 'file-%Y%m%d-%%04d.ts' out.m3u8
 </pre>
@@ -1599,8 +1593,7 @@ description: "ffmpeg-formats – FFmpeg formats"
 <dl>
 <dl>
 <dt><i>default</i> <code>use the normal low-overhead seeking aids.</code></dt>
-<dd>
-</dd><dt><i>none</i> <code>do not use the syncpoints at all, reducing the overhead but making the stream non-seekable;</code></dt>
+<dt><i>none</i> <code>do not use the syncpoints at all, reducing the overhead but making the stream non-seekable;</code></dt>
 <dd>
 <pre>
     Use of this option is not recommended, as the resulting files are very damage
@@ -1610,11 +1603,10 @@ description: "ffmpeg-formats – FFmpeg formats"
     and without these disadvantages.
 </pre>
 </dd><dt><i>timestamped</i> <code>extend the syncpoint with a wallclock field.</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <i>none</i> and <i>timestamped</i> flags are experimental.</dd></dl>
 <dt><code>-write_index</code> <i>bool</i></dt>
 <dd> Write index at the end, the default is to write an index.</dd></dl>
@@ -1690,8 +1682,7 @@ description: "ffmpeg-formats – FFmpeg formats"
 <p> A list file with the suffix <tt>&quot;.m3u8&quot;</tt> will auto-select this format.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If not specified the type is guessed from the list file name suffix.</dd></dl>
 <dt><code>segment_time</code> <i>time</i></dt>
 <dd> Set segment duration to <i>time</i>, the value must be a duration specification. Default value is &#8220;2&#8221;. See also the <code>segment_times</code> option. </dd>

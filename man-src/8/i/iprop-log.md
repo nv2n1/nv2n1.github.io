@@ -9,7 +9,7 @@ description: "iprop-log – maintain the iprop log file"
 
 <p><code>iprop-log</code> &#8211; maintain the iprop log file</p>
 <h2>Synopsis</h2>
-<p>[-<code>-version</code> ] [-<code>h | &#8211;help</code> ] <i>command</i> </p>
+<p>[-<code>-version</code> ] [-<code>h | --help</code> ] <i>command</i> </p>
 <pre><code>iprop-log truncate
 [-c file |
 --config-file= file
@@ -44,45 +44,38 @@ iprop-log replay
 <h2>Description</h2>
 <p>Supported options:</p>
 <dl>
-<dt><code>&#8211;version</code></dt>
-<dd>
-</dd><dt><code>-h , &#8211;help</code></dt>
-<dd></dd></dl>
+<dt><code>--version</code></dt>
+<dt><code>-h , --help</code></dt>
+</dl>
 <p> command can be one of the following:</p>
 <dl>
 <dt><code>truncate</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-c </code><i>file , &#8211;</i><code>-config-file= </code><i>file</i></dt>
 <dd>configuration file</dd>
 <dt><code>-r </code><i>string , &#8211;</i><code>-realm= </code><i>string</i></dt>
 <dd>realm</dd></dl>
 <p> Truncates the log. Sets the new logs version number for the to the last entry of the old log. If the log is truncted by emptying the file, the log will start over at the first version (0).</p>
 <dt><code>dump</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-c </code><i>file , &#8211;</i><code>-config-file= </code><i>file</i></dt>
 <dd>configuration file</dd>
 <dt> &#8211;<code>r </code><i>string</i> &#8211;<code>-realm= </code><i>string</i></dt>
-<dd>
-</dd><dd>realm</dd></dl>
+<dd>realm</dd></dl>
 <p> Print out all entries in the log to standard output.</p>
 <dt><code>replay</code></dt>
-<dd>
-</dd><dl>
-<dt><code>&#8211;start-version= </code><i>version-number</i></dt>
+<dl>
+<dt><code>--start-version= </code><i>version-number</i></dt>
 <dd>start replay with this version</dd>
 <dt> &#8211;<code>-end-version= </code><i>version-number</i></dt>
-<dd>
-</dd><dd>end replay with this version</dd>
+<dd>end replay with this version</dd>
 <dt><code>-c </code><i>file , &#8211;</i><code>-config-file= </code><i>file</i></dt>
 <dd>configuration file</dd>
 <dt><code>-r </code><i>string , &#8211;</i><code>-realm= </code><i>string</i></dt>
 <dd>realm</dd></dl>
 <p> Replay the changes from specified entries (or all if none is specified) in the transaction log to the database.</p>
 <dt><code>last-version</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-c </code><i>file , &#8211;</i><code>-config-file= </code><i>file</i></dt>
 <dd>configuration file</dd>
 <dt><code>-r </code><i>string , &#8211;</i><code>-realm= </code><i>string</i></dt>

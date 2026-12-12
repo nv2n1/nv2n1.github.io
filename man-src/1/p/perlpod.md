@@ -5,6 +5,7 @@ name: "perlpod"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlpod/"
+description: "perlpod - the Plain Old Documentation format"
 ---
 
 perlpod - the Plain Old Documentation format 
@@ -54,12 +55,9 @@ perlpod - the Plain Old Documentation format
  To explain them each in detail:
 <dl>
 <dt>&quot;=head1 <i>Heading Text</i>&quot;
-</dt><dd>
-</dd><dt>&quot;=head2 <i>Heading Text</i>&quot;
-</dt><dd>
-</dd><dt>&quot;=head3 <i>Heading Text</i>&quot;
-</dt><dd>
-</dd><dt>&quot;=head4 <i>Heading Text</i>&quot;
+</dt><dt>&quot;=head2 <i>Heading Text</i>&quot;
+</dt><dt>&quot;=head3 <i>Heading Text</i>&quot;
+</dt><dt>&quot;=head4 <i>Heading Text</i>&quot;
 </dt><dd> Head1 through head4 produce headings, head1 being the highest level. The text in the rest of this paragraph is the content of the heading. For example: 
  <pre>
   =head2 Object Attributes
@@ -70,10 +68,8 @@ perlpod - the Plain Old Documentation format
 </pre> 
  Such commands are explained in the &quot;Formatting Codes&quot; section, below.
 </dd><dt>&quot;=over <i>indentlevel</i>&quot;
-</dt><dd>
-</dd><dt>&quot;=item <i>stuff...</i>&quot;
-</dt><dd>
-</dd><dt>&quot;=back&quot;
+</dt><dt>&quot;=item <i>stuff...</i>&quot;
+</dt><dt>&quot;=back&quot;
 </dt><dd> Item, over, and back require a little more explanation: ``=over'' starts a region specifically for the generation of a list using ``=item'' commands, or for indenting (groups of) normal paragraphs. At the end of your list, use ``=back'' to end it. The <i>indentlevel</i> option to ``=over'' indicates how far over to indent, generally in ems (where one em is the width of an ``M'' in the document's base font) or roughly comparable units; if there is no <i>indentlevel</i> option, it defaults to four. (And some formatters may just ignore whatever <i>indentlevel</i> you provide.) In the <i>stuff</i> in <tt>&quot;=item </tt>stuff...<tt>&quot;</tt>, you may use formatting codes, as seen here: 
  <pre>
   =item Using C&lt;$|&gt; to Control Buffering
@@ -110,10 +106,8 @@ perlpod - the Plain Old Documentation format
 = cut
 </code></pre>
 </dd><dt>&quot;=begin <i>formatname</i>&quot;
-</dt><dd>
-</dd><dt>&quot;=end <i>formatname</i>&quot;
-</dt><dd>
-</dd><dt>&quot;=for <i>formatname</i> <i>text...</i>&quot;
+</dt><dt>&quot;=end <i>formatname</i>&quot;
+</dt><dt>&quot;=for <i>formatname</i> <i>text...</i>&quot;
 </dt><dd> For, begin, and end will let you have regions of text/code/data that are not generally interpreted as normal Pod text, but are passed directly to particular formatters, or are otherwise special. A formatter that can use that format will use the region, otherwise it will be completely ignored. 
 
  A command &quot;=begin <i>formatname</i>``, some paragraphs, and a command ''=end <i>formatname</i>&quot;, mean that the text/data in between is meant for formatters that understand the special format called <i>formatname</i>. For example, 
@@ -213,8 +207,7 @@ perlpod - the Plain Old Documentation format
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  A section is started by the named heading or item. For example, <tt>&quot;L&lt;perlvar/$.&gt;&quot;</tt> or <tt>&quot;L&lt;perlvar/&quot;$.&quot;&gt;&quot;</tt> both link to the section started by &quot;<tt>&quot;=item $.&quot;</tt>&quot; in perlvar. And <tt>&quot;L&lt;perlsyn/For Loops&gt;&quot;</tt> or <tt>&quot;L&lt;perlsyn/&quot;For Loops&quot;&gt;&quot;</tt> both link to the section started by &quot;<tt>&quot;=head2 For Loops&quot;</tt>&quot; in perlsyn. 
  To control what text is used for display, you use &quot;<tt>&quot;L&lt;text|...&gt;&quot;</tt>&quot;, as in:
 </dd><dl>
@@ -230,8 +223,7 @@ perlpod - the Plain Old Documentation format
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Or you can link to a web page:
 </dd><dl>
 <dt>&bull;

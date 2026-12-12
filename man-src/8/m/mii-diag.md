@@ -16,42 +16,42 @@ description: "mii-diag – Network adapter control and monitoring"
 <p>The <code>mii-diag</code> command supports both single character and long option names. Short options use a single dash (´-´) in front of the option character. For options without parameters, multiple options may be concatenated after a single dash. Long options are prefixed by two dashes (´&#8211;´), and may be abbreviated with a unique prefix. A long option may take a parameter of the form &#8211;arg=param or &#8211;arg param. </p>
 <p> A summary of options is as follows. </p>
 <dl>
-<dt><code>-A, &#8211;advertise &lt;speed|setting&gt;</code></dt>
-<dd><code>-F, &#8211;fixed-speed &lt;speed|setting&gt;</code> </dd>
+<dt><code>-A, --advertise &lt;speed|setting&gt;</code></dt>
+<dd><code>-F, --fixed-speed &lt;speed|setting&gt;</code> </dd>
 <p> Speed is one of: 100baseT4, 100baseTx, 100baseTx-FD, 100baseTx-HD, 10baseT, 10baseT-FD, 10baseT-HD. For more precise control an explicit numeric register setting is also allowed. </p>
-<dt><code>-a, &#8211;all-interfaces</code></dt>
+<dt><code>-a, --all-interfaces</code></dt>
 <dd>Show the status of all interfaces. This option is not recommended with any other option, especially ones that change settings. </dd>
-<dt><code>-s,&#8211;status</code></dt>
+<dt><code>-s,--status</code></dt>
 <dd>Return exit status 2 if there is no link beat. </dd>
 <dt><code>-D</code></dt>
 <dd>Increase the debugging level. This may be used to understand the actions the command is taking. </dd>
-<dt><code>-g, &#8211;read-parameters</code></dt>
+<dt><code>-g, --read-parameters</code></dt>
 <dd>Show driver-specific parameters. </dd>
-<dt><code>-G, &#8211;set-parameters value[,value&#8230;]</code></dt>
+<dt><code>-G, --set-parameters value[,value&#8230;]</code></dt>
 <dd>Set driver-specific parameters. Set a adapter-specific parameters. Parameters are comma separated, with missing elements retaining the existing value. </dd>
 <dt><code>-v</code></dt>
 <dd>Increase the verbosity level. Additional &quot;-v&quot; options increase the level further. </dd>
 <dt><code>-V</code></dt>
 <dd>Show the program version information. </dd>
-<dt><code>-w, &#8211;watch</code></dt>
+<dt><code>-w, --watch</code></dt>
 <dd>Continuously monitor the transceiver and report changes. </dd>
 <dt><code>-?</code></dt>
 <dd>Emit usage information. </dd>
 </dl>
 <h2>Description</h2>
 <p>Calling the command with just the interface name produces extensive output describing the transceiver capabilities, configuration and current status. The &#8216;&#8211;monitor&#8217; option allows scripting link beat changes. This option is similar to &#8211;watch, but with lower overhead and simplified output. It polls the interface only once a second and the output format is a single line per link change with three fixed words<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;unknown|down||negotiating|up&gt;&nbsp;<wbr>&lt;STATUS&gt;&nbsp;<wbr>&lt;PARTNER-CAP&gt; Example output: mii-diag &#8211;monitor eth0<br/>
-down&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0x7809 0x0000<br/>
-negotiating&nbsp;<wbr>&nbsp;<wbr>0x7829 0x45e1<br/>
-up&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0x782d 0x45e1<br/>
-down&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0x7809 0x0000 This may be used as<br/>
-&nbsp;<wbr>&nbsp;<wbr>mii-diag &#8211;monitor eth0 |<br/>
-&nbsp;<wbr>while read linkstatus bmsr linkpar;&nbsp;<wbr>do<br/>
-&nbsp;<wbr>&nbsp;<wbr>case&nbsp;<wbr>$linkstatus in<br/>
-&nbsp;<wbr>&nbsp;<wbr>up)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>ifup eth0&nbsp;<wbr>;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>down)&nbsp;<wbr>ifdown eth0&nbsp;<wbr>;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>esac<br/>
-&nbsp;<wbr>done It may be useful to shorten the DHCP client daemon timeout if it does not receive an address by adding the following setting to /etc/sysconfig/network: DHCPCDARGS=&quot;-t 3&quot; </p>
+&nbsp;&nbsp;&lt;unknown|down||negotiating|up&gt;&nbsp;&lt;STATUS&gt;&nbsp;&lt;PARTNER-CAP&gt; Example output: mii-diag &#8211;monitor eth0<br/>
+down&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0x7809 0x0000<br/>
+negotiating&nbsp;&nbsp;0x7829 0x45e1<br/>
+up&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0x782d 0x45e1<br/>
+down&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0x7809 0x0000 This may be used as<br/>
+&nbsp;&nbsp;mii-diag &#8211;monitor eth0 |<br/>
+&nbsp;while read linkstatus bmsr linkpar;&nbsp;do<br/>
+&nbsp;&nbsp;case&nbsp;$linkstatus in<br/>
+&nbsp;&nbsp;up)&nbsp;&nbsp;&nbsp;ifup eth0&nbsp;;;<br/>
+&nbsp;&nbsp;down)&nbsp;ifdown eth0&nbsp;;;<br/>
+&nbsp;&nbsp;esac<br/>
+&nbsp;done It may be useful to shorten the DHCP client daemon timeout if it does not receive an address by adding the following setting to /etc/sysconfig/network: DHCPCDARGS=&quot;-t 3&quot; </p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-ether-wake/">ether-wake</a></code>(8),<code>net-diag</code>(8),<code><a href="/docs/linux/man/8-mii-tool/">mii-tool</a></code>(8).<br/>
  Addition documentation is available from <a rel="nofollow" href="http://scyld.com/diag/index.html.">http://scyld.com/diag/index.html.</a> </p>

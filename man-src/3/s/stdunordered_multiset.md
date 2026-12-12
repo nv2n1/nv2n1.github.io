@@ -4,6 +4,7 @@ name: "stdunordered_multiset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdunordered_multiset/"
+description: "std::unordered_multiset<Key,Hash,KeyEqual,Allocator>::~unordered_multiset - std::unordered_multiset<Key,Hash,KeyEqual,Allocator>::~unordered_multiset"
 ---
 
 std::unordered_multiset&lt;Key,Hash,KeyEqual,Allocator&gt;::~unordered_multiset - std::unordered_multiset&lt;Key,Hash,KeyEqual,Allocator&gt;::~unordered_multiset

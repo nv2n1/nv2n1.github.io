@@ -4,6 +4,7 @@ name: "netdev_state_change"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netdev_state_change/"
+description: "netdev_state_change - device changes state"
 ---
 
 netdev_state_change - device changes state
@@ -15,7 +16,7 @@ netdev_state_change - device changes state
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device to cause notification</dd></dl>
+<dl><dd>device to cause notification</dd></dl>
 
 <h2>Description</h2>
 

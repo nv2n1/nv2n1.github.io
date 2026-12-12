@@ -5,6 +5,7 @@ name: "gnutls_ocsp_resp_get_version"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-gnutls_ocsp_resp_get_version/"
+description: "gnutls_ocsp_resp_get_version - API function"
 ---
 
 gnutls_ocsp_resp_get_version - API function

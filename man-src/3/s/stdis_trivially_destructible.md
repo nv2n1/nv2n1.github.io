@@ -4,6 +4,7 @@ name: "stdis_trivially_destructible"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdis_trivially_destructible/"
+description: "std::is_trivially_destructible< _Tp > -"
 ---
 
 std::is_trivially_destructible&lt; _Tp &gt; -

@@ -4,6 +4,7 @@ name: "opafmconfigdiff"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-opafmconfigdiff/"
+description: "opafmconfigdiff Performs a file difference between two configuration files corresponding to two FM instances described by file1 and file2 ."
 ---
 
 opafmconfigdiff 
@@ -29,7 +30,7 @@ opafmconfigdiff [-f] [-l] [-d '<i>diff_args</i>'] <i>file1 file2</i>
 </dd><dt>-d '<i>diff_args</i>'
 </dt><dd>Specifies additional arguments to add to diff command. For example, enter uw for unified format ignoring whitespace. 
 </dd><dt>
-&nbsp;<wbr><i>file1 file2</i>&nbsp;<wbr>
+&nbsp;<i>file1 file2</i>&nbsp;
 </dt><dd>Names of the configuration files to be compared. 
 </dd></dl>
 

@@ -18,8 +18,7 @@ description: "ctgevc.f –"
 <p> <code>CTGEVC</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CTGEVC computes some or all of the right and/or left eigenvectors of
  a pair of complex matrices (S,P), where S and P are upper triangular.
@@ -40,11 +39,10 @@ description: "ctgevc.f –"
  factorization of a matrix pair (A,B), then Z*X and Q*Y
  are the matrices of right and left eigenvectors of (A,B).
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>SIDE</i> </dd>
+<dd> <i>SIDE</i> </dd>
 <pre>
           SIDE is CHARACTER*1
           = 'R': compute right eigenvectors only;
@@ -150,18 +148,16 @@ if HOWMNY
           = 0:  successful exit.
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 219 of file ctgevc.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

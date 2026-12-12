@@ -21,19 +21,19 @@ description: "ifuse – Mount directories of an iOS device locally using fuse."
 <dl>
 <dt><code>-o opt,[opt&#8230;] </code></dt>
 <dd> mount options.</dd>
-<dt><code>-u, &#8211;uuid UUID</code></dt>
+<dt><code>-u, --uuid UUID</code></dt>
 <dd> mount specific device by its 40-digit device UUID.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> prints usage information.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> print version.</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> enable libimobiledevice communication debugging.</dd>
-<dt><code>&#8211;documents APPID</code></dt>
+<dt><code>--documents APPID</code></dt>
 <dd> mount &#8216;Documents&#8217; folder of app identified by APPID.</dd>
-<dt><code>&#8211;container APPID</code></dt>
+<dt><code>--container APPID</code></dt>
 <dd> mount sandbox root of an app identified by APPID.</dd>
-<dt><code>&#8211;root </code></dt>
+<dt><code>--root </code></dt>
 <dd> mount root file system (jailbroken device required). </dd>
 </dl>
 <h2>AUTHOR</h2>

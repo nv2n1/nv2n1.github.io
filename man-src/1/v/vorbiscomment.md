@@ -49,21 +49,21 @@ description: "vorbiscomment – List or edit comments in Ogg Vorbis files"
 <h2>EXAMPLES</h2>
 <p> To just see what comment tags are in a file: </p>
 <p> <br/>
-&nbsp;<wbr>vorbiscomment -l file.ogg </p>
+&nbsp;vorbiscomment -l file.ogg </p>
 <p> To edit those comments: </p>
 <p> <br/>
-&nbsp;<wbr>vorbiscomment -l file.ogg&nbsp;<wbr>&gt;&nbsp;<wbr>file.txt <br/>
-&nbsp;<wbr>[edit the comments in file.txt to your satisfaction] <br/>
-&nbsp;<wbr>vorbiscomment -w -c file.txt file.ogg newfile.ogg </p>
+&nbsp;vorbiscomment -l file.ogg&nbsp;&gt;&nbsp;file.txt <br/>
+&nbsp;[edit the comments in file.txt to your satisfaction] <br/>
+&nbsp;vorbiscomment -w -c file.txt file.ogg newfile.ogg </p>
 <p> To simply add a comment: </p>
 <p> <br/>
-&nbsp;<wbr>vorbiscomment -a -t&nbsp;<wbr>&#8216;ARTIST=No One You Know&#8217;&nbsp;<wbr>file.ogg newfile.ogg </p>
+&nbsp;vorbiscomment -a -t&nbsp;&#8216;ARTIST=No One You Know&#8217;&nbsp;file.ogg newfile.ogg </p>
 <p> To add a set of comments from the standard input: </p>
 <p> <br/>
-&nbsp;<wbr>vorbiscomment -a file.ogg <br/>
-&nbsp;<wbr>ARTIST=No One You Know <br/>
-&nbsp;<wbr>ALBUM=The Famous Album <br/>
-&nbsp;<wbr>&lt;ctrl-d&gt; </p>
+&nbsp;vorbiscomment -a file.ogg <br/>
+&nbsp;ARTIST=No One You Know <br/>
+&nbsp;ALBUM=The Famous Album <br/>
+&nbsp;&lt;ctrl-d&gt; </p>
 <h2>TAG FORMAT</h2>
 <p> See <a rel="nofollow" href="http://xiph.org/vorbis/doc/v-comment.html">http://xiph.org/vorbis/doc/v-comment.html</a> for documentation on the Ogg Vorbis tag format, including a suggested list of canonical tag names. </p>
 <h2>AUTHORS</h2>

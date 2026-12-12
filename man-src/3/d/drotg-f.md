@@ -18,7 +18,7 @@ description: "drotg.f –"
 <dl COMPACT>
 <dd>
 <pre> DROTG construct givens plane rotation.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -32,7 +32,7 @@ description: "drotg.f –"
 <dl COMPACT>
 <dd>
 <pre> jack dongarra, linpack, 3/11/78.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 47 of file drotg.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

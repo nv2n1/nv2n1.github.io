@@ -23,7 +23,7 @@ description: "dlae2.f –"
  [ B C ].
  On return, RT1 is the eigenvalue of larger absolute value, and RT2
  is the eigenvalue of smaller absolute value.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>A</i> </dd>
@@ -41,7 +41,7 @@ description: "dlae2.f –"
 <p><i>RT2</i> </p>
 <pre> RT2 is DOUBLE PRECISION
  The eigenvalue of smaller absolute value.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -62,7 +62,7 @@ description: "dlae2.f –"
  Overflow is possible only if RT1 is within a factor of 5 of overflow.
  Underflow is harmless if the input data is 0 or exceeds
  underflow_threshold / macheps.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 103 of file dlae2.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

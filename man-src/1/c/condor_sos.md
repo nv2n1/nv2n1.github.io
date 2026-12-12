@@ -19,27 +19,23 @@ description: "condor_sos Issue a command that will be service with a higher prio
 <h2>Options</h2>
 <p> <code>-help</code></p>
 <dl>
-<dt>
-</dt><dd> Display usage information</dd>
+<dd> Display usage information</dd>
 </dl>
 <p> <code>-version</code></p>
 <dl>
-<dt>
-</dt><dd> Display version information</dd>
+<dd> Display version information</dd>
 </dl>
 <p> <code>-debug</code></p>
 <dl>
-<dt>
-</dt><dd> Print extra debugging information as the command executes.</dd>
+<dd> Print extra debugging information as the command executes.</dd>
 </dl>
 <p> <code>-timeoutmult </code> <i>value</i></p>
 <dl>
-<dt>
-</dt><dd> Multiply any timeouts set for the command by the integer <i>value</i> .</dd>
+<dd> Multiply any timeouts set for the command by the integer <i>value</i> .</dd>
 </dl>
 <h2>Examples</h2>
 <p> The example command </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>condor_sos -timeoutmult 5 condor_hold -all </p>
+<p>&nbsp;&nbsp;condor_sos -timeoutmult 5 condor_hold -all </p>
 <p> causes the condor_hold -all command to be handled by the <i>condor_schedd</i> with priority over any other commands that the <i>condor_schedd</i> has waiting to be serviced. It also extends any set timeouts by a factor of 5. </p>
 <h2>Exit Status</h2>
 <p> <i>condor_sos</i> will exit with the value 1 on error and with the exit value of the invoked command when the command is successfully invoked. </p>

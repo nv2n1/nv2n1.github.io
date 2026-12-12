@@ -4,6 +4,7 @@ name: "ncl_c_ftgetfa_size"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_ftgetfa_size/"
+description: "c_ftgetfa_size - retrieve the size of an array"
 ---
 
 c_ftgetfa_size - retrieve the size of an array

@@ -15,28 +15,28 @@ description: "min12xxw – Convert pbmraw streams to Minolta PagePro 12xxW langu
 <p> <code>Min12xxw</code> is a filter which converts pbmraw streams (produced by ghostscript, for example) to the printer language of Minolta PagePro 1[234]xxW printers. </p>
 <h2>COMMAND-LINE OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Gives usage information (help) </dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Displays the version number and exit </dd>
-<dt><code>-e, &#8211;ecomode</code></dt>
+<dt><code>-e, --ecomode</code></dt>
 <dd> Enables economic mode which saves toner by leaving every other scanline blank. This degrades the printout&#8217;s resolution a little, the effect is most easily seen (and looks particularly bad) when printing in 300 dpi mode. </dd>
-<dt><code>-s, &#8211;status</code></dt>
+<dt><code>-s, --status</code></dt>
 <dd> Query the printer status, page counter and whatever information can be retrieved. The printer status is basically an unprocessed dump of what the printer sends, so unexpected things may happen if the printer sends funny data because it got confused somehow&#8230; This might however still be useful. The page counter and other information is heavily processed and should be more reliable. Note that for queries to be made, the printer must (of course) be switched on, with all cables connected, and not be busy printing (or your print job may be truncated). See the <code>-d</code> option below which sets the device file to use. This has so far only been tested on 1200W, 1350W and 1400W printers. Send mail if it works for others as well. </dd>
-<dt><code>-d dev, &#8211;device dev</code></dt>
+<dt><code>-d dev, --device dev</code></dt>
 <dd> Sets the device file to use for queries. The default is /dev/lp0. </dd>
 <p> Please note that this option is only meaningful with the &quot;-s&quot; or &quot;&#8211;status&quot; option. If you intend to send a document to the printer, you have to redirect min12xxw&#8217;s standard output to the device file in question. See the documentation that came with your shell on how to do that. </p>
-<dt><code>-n, &#8211;nomargins</code></dt>
+<dt><code>-n, --nomargins</code></dt>
 <dd> Disables the enforcement of the 0.17 inch margins on all sides of the paper. The converter discards the equivalent of this length of its input because ghostscript outputs a full page with margins. If you arranged in some way for the input to be marginless, or have slightly larger paper, you can give this option to include the full input with margins. Please note that for very small page dimensions, min12xxw might need to disable enforcing the page margins for all pages following the offending page to make the job printable. In that case, a warning message will be printed on the standard error stream to inform the user. </dd>
-<dt><code>-m model, &#8211;model model</code></dt>
+<dt><code>-m model, --model model</code></dt>
 <dd> Sets which printer model to produce output for. Currently, no checks for features only available to specific models are made (available paper trays differ from model to model, for example). Let me know if this causes problems. Available models are: 1200W, 1250W, 1300W, 1350W, 1400W. 1200W is the default. As an alternative, you can also symlink, link or rename your executable to min1200w, min1250w, min1300w, min1350w or min1400w, thus making the model specified in the filename the default model. This saves you from typing the model selection option again and again and again&#8230; Please note that you <code>must</code> supply the model option correctly if you drive any other model than what is the default. If you fail to do so, your printer will not produce any output or react to status queries from the host. </dd>
-<dt><code>-r resolution, &#8211;res resolution</code></dt>
+<dt><code>-r resolution, --res resolution</code></dt>
 <dd> Sets the resolution to either 300, 600 or 1200 dpi (600 dpi is the default). Keep in mind that you need to produce your output accordingly. It is also possible to specify the resolution as (horizontal)x(vertical) resolution (e.g. -r 1200&#215;600) where horizontal resolution may be once or twice the vertical resolution. The maximum resolution is 1200 dpi in both vertical and horizontal direction. The minimum vertical resolution for mixed resolution printing seems to be 600 dpi. 300 dpi printing has only been tested on 1200W, 1350W and 1400W models. Mixed resolution printing was seen for 13xxW and 1400W models only, but tests show that the 1200W is capable of handling it as well, so chances are that 1250W printers won&#8217;t have trouble, either. </dd>
-<dt><code>-t tray, &#8211;tray tray</code></dt>
+<dt><code>-t tray, --tray tray</code></dt>
 <dd> Sets the paper tray to be used. Valid values for tray are &quot;auto&quot;, &quot;tray1&quot;, &quot;tray2&quot; and &quot;manual&quot;, with &quot;auto&quot; being the default. Not all printer models have all sorts of paper trays. &quot;auto&quot; should be safe on all of them, I think. In fact, the PagePro 1400W seems to have only this kind of paper tray. </dd>
-<dt><code>-p type, &#8211;papertype type</code></dt>
+<dt><code>-p type, --papertype type</code></dt>
 <dd> Sets the type of paper used. Type can be one of &quot;normal&quot;, &quot;thick&quot;, &quot;transparency&quot;, &quot;envelope&quot; or &quot;postcard&quot;. &quot;normal&quot; is the default. </dd>
-<dt><code>-f fmt, &#8211;paperformat fmt</code></dt>
+<dt><code>-f fmt, --paperformat fmt</code></dt>
 <dd> This sets the paper format to be used for the print job. The default value for fmt is &quot;a4&quot;. Valid values are given below. </dd>
 <dt><code>a4</code></dt>
 <dd> A4 paper (210 mm x 297 mm) </dd>
@@ -99,7 +99,7 @@ description: "min12xxw – Convert pbmraw streams to Minolta PagePro 12xxW langu
 </dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt><code>gs -q -dBATCH -dSAFER -dQUIET -dNOPAUSE -sPAPERSIZE=a4 -r1200 -sDEVICE=pbmraw -sOutputFile=- &#8211; &lt; test.ps | min12xxw -r 1200 &gt; test.min</code></dt>
+<dt><code>gs -q -dBATCH -dSAFER -dQUIET -dNOPAUSE -sPAPERSIZE=a4 -r1200 -sDEVICE=pbmraw -sOutputFile=- -- &lt; test.ps | min12xxw -r 1200 &gt; test.min</code></dt>
 <dd> This would convert a postscript file test.ps to a file test.min which could be sent directly to the printer, a 1200W to be exact. The output is rendered at 1200 dpi. If you have to drive some other model, see the model selection option (-m) above. </dd>
 </dl>
 <h2>PORTABILITY</h2>

@@ -20,7 +20,7 @@ description: "dnsdomainname – show DNS domain name"
 <dl>
 <dt><code>-? , -help</code></dt>
 <dd> Give this help list.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Give a short usage message.</dd>
 <dt><code>-V , -version</code></dt>
 <dd> Print program version.</dd></dl>

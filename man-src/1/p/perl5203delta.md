@@ -59,8 +59,7 @@ description: "perl5203delta – what is new for perl v5.20.3"
 <h3>Platform-Specific Notes</h3>
 <dl>
 <dt>Win32</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&bull;</dt>
 <dd> Previously, when compiling with a 64-bit Visual C++, every Perl XS module (including CPAN ones) and Perl aware C file would unconditionally have around a dozen warnings from <i>hv_func.h</i>. These warnings have been silenced. GCC (all bitness) and 32-bit Visual C++ were not affected.</dd>

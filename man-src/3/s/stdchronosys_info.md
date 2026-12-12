@@ -4,6 +4,7 @@ name: "stdchronosys_info"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronosys_info/"
+description: "std::chrono::sys_info - std::chrono::sys_info"
 ---
 
 std::chrono::sys_info - std::chrono::sys_info
@@ -33,5 +34,5 @@ Nonmember functions
  
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;outputs a sys_info into a stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;outputs a sys_info into a stream 
 operator&lt;&lt; <i>(function template)</i>

@@ -13,8 +13,8 @@ description: "aa_resizehandler – Set user handler to be called on resize event
 <p> <code> #include &lt;aalib.h&gt; </p>
 <p> void aa_resizehandler<br/>
  (<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>aa_context *c,</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>void (*handler)(aa_context *)</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>aa_context *c,</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>void (*handler)(aa_context *)</p>
 <p> ); </code></p>
 <h2>PARAMETERS</h2>
 <dl>

@@ -15,8 +15,7 @@ description: "makemap – create database maps for smtpd"
 <p> <code>makemap</code> reads input from <i>file</i> and writes data to a file whose name is made by adding a &#8220;.db&#8221; suffix to <i>file</i>. The current line can be extended over multiple lines using a backslash (Sq \.) Comments can be put anywhere in the file using a hash mark (Sq #,) and extend to the end of the current line. Care should be taken when commenting out multi-line text: the comment is effective until the end of the entire block. In all cases, <code>makemap</code> reads lines consisting of words separated by whitespace. The first word of a line is the database key; the remainder represents the mapped value. The database key and value may optionally be separated by the colon character. </p>
 <p> The options are as follows:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-d</code> <i>dbtype</i></dt>
 <dd>Specify the format of the database. Available formats are <i>hash</i> and <i>btree</i>. The default value is <i>hash</i>.</dd>
 <dt><code>-o</code> <i>dbfile</i></dt>
@@ -24,8 +23,7 @@ description: "makemap – create database maps for smtpd"
 <dt><code>-t</code> <i>type</i></dt>
 <dd>Specify the format of the resulting map file. The default map format is suitable for storing simple, unstructured, key-to-value string associations. However, if the mapped value has special meaning, as in the case of the virtual domains file, a suitable <i>type</i> must be provided. The available output types are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>aliases</code></dt>
 <dd>The mapped value is a comma-separated list of mail destinations. This format can be used for building user aliases and user mappings for virtual domain files.</dd>
 <dt><code>set</code></dt>
@@ -56,8 +54,7 @@ accept for domain example.org virtual &lt;vusers&gt; deliver to mbox
 </dd></dl></pre>
 <h2>Files</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>/etc/opensmtpd/aliases</code></dt>
 <dd>List of user mail aliases.</dd>
 <dt><code>/etc/opensmtpd/secrets</code></dt>

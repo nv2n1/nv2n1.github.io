@@ -5,6 +5,7 @@ name: "mogstored"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mogstored/"
+description: "mogstored -- MogileFS storage daemon"
 ---
 
 mogstored -- MogileFS storage daemon 

@@ -16,8 +16,7 @@ description: "git-clear-soft – Soft clean up a repository"
 <h2>EXAMPLES</h2>
 <p> Clears the repo.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git clear-soft
 </pre>

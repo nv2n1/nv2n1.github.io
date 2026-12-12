@@ -103,12 +103,12 @@ m[n].second the end of the sequence that matched marked_sub-expression n, or las
 m[n].matched true if sub-expression n participated in the match, false otherwise </p>
 <h2>Notes</h2>
 <p>Because regex_match only considers full matches, the same regex may give different matches between regex_match and std::regex_search:<br/>
-&nbsp;<wbr>&nbsp;std::regex re(&quot;Get|GetValue&quot;);<br/>
-&nbsp;<wbr>&nbsp;std::cmatch m;<br/>
-&nbsp;<wbr>&nbsp;std::regex_search(&quot;GetValue&quot;, m, re); // returns true, and m[0] contains &quot;Get&quot;<br/>
-&nbsp;<wbr>&nbsp;std::regex_match (&quot;GetValue&quot;, m, re); // returns true, and m[0] contains &quot;GetValue&quot;<br/>
-&nbsp;<wbr>&nbsp;std::regex_search(&quot;GetValues&quot;, m, re); // returns true, and m[0] contains &quot;Get&quot;<br/>
-&nbsp;<wbr>&nbsp;std::regex_match (&quot;GetValues&quot;, m, re); // returns false </p>
+&nbsp;&nbsp;std::regex re(&quot;Get|GetValue&quot;);<br/>
+&nbsp;&nbsp;std::cmatch m;<br/>
+&nbsp;&nbsp;std::regex_search(&quot;GetValue&quot;, m, re); // returns true, and m[0] contains &quot;Get&quot;<br/>
+&nbsp;&nbsp;std::regex_match (&quot;GetValue&quot;, m, re); // returns true, and m[0] contains &quot;GetValue&quot;<br/>
+&nbsp;&nbsp;std::regex_search(&quot;GetValues&quot;, m, re); // returns true, and m[0] contains &quot;Get&quot;<br/>
+&nbsp;&nbsp;std::regex_match (&quot;GetValues&quot;, m, re); // returns false </p>
 <h2>Example</h2>
 <p>// Run this code </p>
 <pre><code>#include &lt;iostream&gt;
@@ -156,31 +156,31 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;foo.txt: 1<br/>
-&nbsp;<wbr>&nbsp;bar.txt: 1<br/>
-&nbsp;<wbr>&nbsp;baz.dat: 0<br/>
-&nbsp;<wbr>&nbsp;zoidberg: 0<br/>
-&nbsp;<wbr>&nbsp;foo.txt has a base of foo<br/>
-&nbsp;<wbr>&nbsp;bar.txt has a base of bar<br/>
-&nbsp;<wbr>&nbsp;foo.txt<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;submatch 0: foo.txt<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;submatch 1: foo<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;submatch 2: txt<br/>
-&nbsp;<wbr>&nbsp;bar.txt<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;submatch 0: bar.txt<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;submatch 1: bar<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;submatch 2: txt<br/>
-&nbsp;<wbr>&nbsp;baz.dat<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;submatch 0: baz.dat<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;submatch 1: baz<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;submatch 2: dat</p>
+<p>&nbsp;&nbsp;foo.txt: 1<br/>
+&nbsp;&nbsp;bar.txt: 1<br/>
+&nbsp;&nbsp;baz.dat: 0<br/>
+&nbsp;&nbsp;zoidberg: 0<br/>
+&nbsp;&nbsp;foo.txt has a base of foo<br/>
+&nbsp;&nbsp;bar.txt has a base of bar<br/>
+&nbsp;&nbsp;foo.txt<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;submatch 0: foo.txt<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;submatch 1: foo<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;submatch 2: txt<br/>
+&nbsp;&nbsp;bar.txt<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;submatch 0: bar.txt<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;submatch 1: bar<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;submatch 2: txt<br/>
+&nbsp;&nbsp;baz.dat<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;submatch 0: baz.dat<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;submatch 1: baz<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;submatch 2: dat</p>
 <h2>See also</h2>
 <p>basic_regex regular expression object<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i><br/>
 match_results identifies one regular expression match, including all sub-expression matches<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i><br/>
 regex_search attempts to match a regular expression to any part of a character sequence<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i><br/>
 <i>(C++11)</i> </p>

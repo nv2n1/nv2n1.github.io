@@ -20,10 +20,8 @@ description: "bootparamd – boot parameter server"
 <dd>3) See if our default route can be used by the client.</dd></dl>
 <h2>Options</h2>
 <dl>
-<dt>
-</dt><dt><code>-d</code></dt>
-<dd>
-</dd><dd>Display debugging information.</dd>
+<dt><code>-d</code></dt>
+<dd>Display debugging information.</dd>
 <dt><code>-s</code></dt>
 <dd>Log the debugging information to syslog.</dd>
 <dt><code>-r </code><i>router</i></dt>

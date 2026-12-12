@@ -4,6 +4,7 @@ name: "snd_ac97_tune_hardware"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_ac97_tune_hardware/"
+description: "snd_ac97_tune_hardware - tune up the hardware"
 ---
 
 snd_ac97_tune_hardware - tune up the hardware
@@ -15,7 +16,7 @@ snd_ac97_tune_hardware - tune up the hardware
 <h2>Arguments</h2>
 
 <i>ac97</i>
-<dl><dd></dd><dd>the ac97 instance</dd></dl>
+<dl><dd>the ac97 instance</dd></dl>
  
 
  <i>quirk</i>

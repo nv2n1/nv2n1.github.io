@@ -4,6 +4,7 @@ name: "phy_attach_direct"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_attach_direct/"
+description: "phy_attach_direct - attach a network device to a given PHY device pointer"
 ---
 
 phy_attach_direct - attach a network device to a given PHY device pointer
@@ -15,7 +16,7 @@ phy_attach_direct - attach a network device to a given PHY device pointer
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device to attach</dd></dl>
+<dl><dd>network device to attach</dd></dl>
  
 
  <i>phydev</i>

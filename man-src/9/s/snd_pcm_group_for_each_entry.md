@@ -14,8 +14,7 @@ description: "snd_pcm_group_for_each_entry – iterate over the linked substream
 <h2>Arguments</h2>
 <p><i>s</i></p>
 <dl>
-<dd>
-</dd><dd>the iterator</dd></dl>
+<dd>the iterator</dd></dl>
 <p> <i>substream</i></p>
 <dl>
 <dd>the substream</dd></dl>

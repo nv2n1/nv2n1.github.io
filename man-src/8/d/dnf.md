@@ -63,65 +63,65 @@ description: "dnf – DNF Command Reference"
 <dd>Resolve to IPv4 addresses only.</dd>
 <dt><code>-6</code></dt>
 <dd>Resolve to IPv6 addresses only.</dd>
-<dt><code>&#8211;allowerasing</code></dt>
+<dt><code>--allowerasing</code></dt>
 <dd>Allow erasing of installed packages to resolve dependencies. This option could be used as an alternative to <code>yum swap</code> command where packages to remove are not explicitly defined.</dd>
-<dt><code>&#8211;assumeno</code></dt>
+<dt><code>--assumeno</code></dt>
 <dd>answer no for all questions</dd>
-<dt><code>&#8211;best</code></dt>
+<dt><code>--best</code></dt>
 <dd>Try the best available package versions in transactions. Specifically during <code>dnf upgrade</code>, which by default skips over updates that can not be installed for dependency reasons, the switch forces DNF to only consider the latest packages and possibly fail giving a reason why the latest version can not be installed.</dd>
-<dt><code>-C, &#8211;cacheonly</code></dt>
+<dt><code>-C, --cacheonly</code></dt>
 <dd>Run entirely from system cache, don&#8217;t update the cache and use it even in case it is expired. </dd>
 <p> DNF uses a separate cache for each user under which it executes. The cache for the root user is called the system cache. This switch allows a regular user read-only access to the system cache which usually is more fresh then the user&#8217;s and thus he does not have to wait for metadata sync.</p>
-<dt><code>-c &lt;config file&gt;, &#8211;config=&lt;config file&gt;</code></dt>
+<dt><code>-c &lt;config file&gt;, --config=&lt;config file&gt;</code></dt>
 <dd>config file location</dd>
-<dt><code>-d &lt;debug level&gt;, &#8211;debuglevel=&lt;debug level&gt;</code></dt>
+<dt><code>-d &lt;debug level&gt;, --debuglevel=&lt;debug level&gt;</code></dt>
 <dd>Debugging output level. This is an integer value between 0 (no additional information strings) and 10 (shows all debugging information, even that not understandable to the user), default is 2. Deprecated, use <code>-v</code> instead.</dd>
-<dt><code>&#8211;debugsolver</code></dt>
+<dt><code>--debugsolver</code></dt>
 <dd>Dump data aiding in dependency solver debugging into <code>./debugdata</code>. </dd>
-<p> <code>&#8211;disableexcludes=[all|main|&lt;repoid&gt;]</code> Disable the config file excludes. Takes one of three options:</p>
+<p> <code>--disableexcludes=[all|main|&lt;repoid&gt;]</code> Disable the config file excludes. Takes one of three options:</p>
 <dt>&bull;</dt>
 <dd><code>all</code>, disables all config file excludes</dd>
 <dt>&bull;</dt>
 <dd><code>main</code>, disables excludes defined in the <code>[main]</code> section</dd>
 <dt>&bull;</dt>
 <dd><code>repoid</code>, disables excludes defined for the given repo</dd>
-<dt><code>&#8211;disableplugin=&lt;plugin names&gt;</code></dt>
+<dt><code>--disableplugin=&lt;plugin names&gt;</code></dt>
 <dd>Disable the listed plugins specified by names or globs.</dd>
-<dt><code>&#8211;disablerepo=&lt;repoid&gt;</code></dt>
+<dt><code>--disablerepo=&lt;repoid&gt;</code></dt>
 <dd>Disable specific repositories by an id or a glob.</dd>
-<dt><code>-e &lt;error level&gt;, &#8211;errorlevel=&lt;error level&gt;</code></dt>
+<dt><code>-e &lt;error level&gt;, --errorlevel=&lt;error level&gt;</code></dt>
 <dd>Error output level. This is an integer value between 0 (no error output) and 10 (shows all error messages), default is 2. Deprecated, use <code>-v</code> instead.</dd>
-<dt><code>&#8211;enablerepo=&lt;repoid&gt;</code></dt>
+<dt><code>--enablerepo=&lt;repoid&gt;</code></dt>
 <dd>Enable specific repositories by an id or a glob.</dd>
-<dt><code>-x &lt;package-spec&gt;, &#8211;exclude=&lt;package-spec&gt;</code></dt>
+<dt><code>-x &lt;package-spec&gt;, --exclude=&lt;package-spec&gt;</code></dt>
 <dd>Exclude packages specified by <code>&lt;package-spec&gt;</code> from the operation.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show the help.</dd>
-<dt><code>&#8211;installroot=&lt;path&gt;</code></dt>
+<dt><code>--installroot=&lt;path&gt;</code></dt>
 <dd>set install root</dd>
-<dt><code>&#8211;refresh</code></dt>
+<dt><code>--refresh</code></dt>
 <dd>set metadata as expired before running the command</dd>
-<dt><code>&#8211;nogpgcheck</code></dt>
+<dt><code>--nogpgcheck</code></dt>
 <dd>skip checking GPG signatures on packages</dd>
-<dt><code>&#8211;noplugins</code></dt>
+<dt><code>--noplugins</code></dt>
 <dd>Disable all plugins.</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd>quiet operation</dd>
-<dt><code>-R &lt;minutes&gt;, &#8211;randomwait=&lt;minutes&gt;</code></dt>
+<dt><code>-R &lt;minutes&gt;, --randomwait=&lt;minutes&gt;</code></dt>
 <dd>maximum command wait time</dd>
-<dt><code>&#8211;releasever=&lt;release&gt;</code></dt>
+<dt><code>--releasever=&lt;release&gt;</code></dt>
 <dd>configure DNF as if the distribution release was <code>&lt;release&gt;</code>. This can affect cache paths, values in configuration files and mirrorlist URLs. Using &#8216;/&#8217; for this value makes DNF detect the release number from the running system.</dd>
-<dt><code>&#8211;rpmverbosity=&lt;debug level name&gt;</code></dt>
+<dt><code>--rpmverbosity=&lt;debug level name&gt;</code></dt>
 <dd>debugging output level for rpm</dd>
-<dt><code>&#8211;setopt=&lt;option&gt;=&lt;value&gt;</code></dt>
+<dt><code>--setopt=&lt;option&gt;=&lt;value&gt;</code></dt>
 <dd>override a config option from the config file. To override config options from repo files, use <code>repoid.option</code> for the <code>&lt;option&gt;</code>.</dd>
-<dt><code>&#8211;showduplicates</code></dt>
+<dt><code>--showduplicates</code></dt>
 <dd>show duplicates, in repos, in list/search commands</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>verbose operation, show debug messages.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>show DNF version and exit</dd>
-<dt><code>-y, &#8211;assumeyes</code></dt>
+<dt><code>-y, --assumeyes</code></dt>
 <dd>answer yes for all questions </dd>
 <p> List options are comma separated. Command-line options override respective settings from configuration files.</dl>
 <h2>Commands</h2>
@@ -369,7 +369,7 @@ description: "dnf – DNF Command Reference"
 <p><code>&lt;transaction-spec&gt;</code> can be in one of several forms. If it is an integer, it specifies a transaction ID. Specifying <code>last</code> is the same as specifying the ID of the most recent transaction. The last form is <code>last-&lt;offset&gt;</code>, where <code>&lt;offset&gt;</code> is a positive integer. It specifies offset-th transaction preceding the most recent transaction.</p>
 <h2>Metadata Synchronization</h2>
 <p>Correct operation of DNF depends on having access to up-to-date data from all enabled repositories but contacting remote mirrors on every operation considerably slows it down and costs bandwidth for both the client and the repository provider. The <i>metadata_expire</i> (see <i>dnf.conf(8)</i>) repo config option is used by DNF to determine whether particular local copy of repository data is due to be re-synced. It is crucial that the repository providers set the option well, namely to a value where it is guaranteed that if particular metadata was available in time <code>T</code> on the server, then all packages it references will still be available for download from the server in time <code>T + metadata_expire</code>. </p>
-<p> To further reduce the bandwidth load, some of the commands where having up-to-date metadata is not critical (e.g. the <code>list</code> command) do not look at whether a repository is expired and whenever any version of it is locally available, it will be used. Note that in all situations the user can force synchronization of all enabled repositories with the <code>&#8211;refresh</code> switch.</p>
+<p> To further reduce the bandwidth load, some of the commands where having up-to-date metadata is not critical (e.g. the <code>list</code> command) do not look at whether a repository is expired and whenever any version of it is locally available, it will be used. Note that in all situations the user can force synchronization of all enabled repositories with the <code>--refresh</code> switch.</p>
 <h2>See Also</h2>
 <dl>
 <dt>&bull;</dt>

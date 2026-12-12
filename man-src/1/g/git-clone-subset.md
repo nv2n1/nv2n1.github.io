@@ -13,14 +13,14 @@ description: "git-clone-subset – Clones a subset of a git repository"
 <p> <code>git-clone-subset</code> [<i>options</i>] <i>repository destination-dir pattern</i></p>
 <h2>DESCRIPTION</h2>
 <p> Clones a <i>repository</i> into a <i>destination-dir</i> and runs on the clone<br/>
- <code>git filter-branch &#8211;prune-empty &#8211;tree-filter &#8216;git rm &#8230;&#8217; &#8212; &#8211;all</code><br/>
+ <code>git filter-branch --prune-empty --tree-filter &#8216;git rm &#8230;&#8217; &#8212; --all</code><br/>
  to prune from history all files except the ones matching <i>pattern</i>, effectively creating a clone with a subset of files (and history) of the original repository. </p>
 <p> Useful for creating a new repository out of a set of files from another repository, migrating (only) their associated history. Very similar to what<br/>
- <code>git filter-branch &#8211;subdirectory-filter</code><br/>
+ <code>git filter-branch --subdirectory-filter</code><br/>
  does, but for a file pattern instead of just a single directory.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>,<code>&nbsp;<wbr>&#8211;help</code></dt>
+<dt><code>-h</code>,<code>&nbsp;--help</code></dt>
 <dd> show usage information.</dd>
 <dt><i>repository</i></dt>
 <dd> URL or local path to the git repository to be cloned.</dd>

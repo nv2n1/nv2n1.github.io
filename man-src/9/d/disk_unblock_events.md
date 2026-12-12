@@ -13,8 +13,7 @@ description: "disk_unblock_events – unblock disk event checking"
 <h2>Arguments</h2>
 <p><i>disk</i></p>
 <dl>
-<dd>
-</dd><dd>disk to unblock events for</dd></dl>
+<dd>disk to unblock events for</dd></dl>
 <h2>Description</h2>
 <p>Undo <code>disk_block_events</code>. When the block count reaches zero, it starts events polling if configured.</p>
 <h2>Context</h2>

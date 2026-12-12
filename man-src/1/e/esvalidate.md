@@ -12,12 +12,11 @@ description: "esvalidate – ECMAScript Validator using Esprima"
 <h2>DESCRIPTION</h2>
 <h3>Usage:</h3>
 <dl>
-<dt>
-</dt><dd> esvalidate [options] file.js</dd></dl>
+<dd> esvalidate [options] file.js</dd></dl>
 <p> Available options:</p>
 <dl>
-<dt><code>&#8211;format</code>=<i>,type/</i></dt>
+<dt><code>--format</code>=<i>type</i></dt>
 <dd> Set the report format, plain (default) or junit</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Print program version </dd>
 </dl>

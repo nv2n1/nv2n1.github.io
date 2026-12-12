@@ -13,8 +13,7 @@ description: "requeue_futex – Requeue a futex_q from one hb to another"
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>the futex_q to requeue</dd></dl>
+<dd>the futex_q to requeue</dd></dl>
 <p> <i>hb1</i></p>
 <dl>
 <dd>the source hash_bucket</dd></dl>

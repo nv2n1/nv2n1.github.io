@@ -16,21 +16,16 @@ description: "dmfilemapd — device-mapper filemap monitoring daemon"
 <h2>Options</h2>
 <dl>
 <dt> <code>file_descriptor</code></dt>
-<dd>
-</dd><dd>Specify the file descriptor number for the file to be monitored. The file descriptor must reference a regular file, open for reading, in a local file system that supports the FIEMAP ioctl, and that returns data describing the physical location of extents. </dd>
+<dd>Specify the file descriptor number for the file to be monitored. The file descriptor must reference a regular file, open for reading, in a local file system that supports the FIEMAP ioctl, and that returns data describing the physical location of extents. </dd>
 <p> The process that executes <code>dmfilemapd</code> is responsible for opening the file descriptor that is handed to the daemon.</p>
 <dt> <code>group_id</code></dt>
-<dd>
-</dd><dd>The <code>dmstats</code> group identifier of the group that <code>dmfilemapd</code> should update. The group must exist and it should correspond to a set of regions created by a previous filemap operation.</dd>
+<dd>The <code>dmstats</code> group identifier of the group that <code>dmfilemapd</code> should update. The group must exist and it should correspond to a set of regions created by a previous filemap operation.</dd>
 <dt> <code>abs_path</code></dt>
-<dd>
-</dd><dd>The absolute path to the file being monitored, at the time that it was opened. The use of <code>path</code> by the daemon differs, depending on the filemap following mode in use; see <code>MODES</code> and the <code>mode</code> option for more information. </dd>
+<dd>The absolute path to the file being monitored, at the time that it was opened. The use of <code>path</code> by the daemon differs, depending on the filemap following mode in use; see <code>MODES</code> and the <code>mode</code> option for more information. </dd>
 <dt> <code>mode</code></dt>
-<dd>
-</dd><dd>The filemap monitoring mode the daemon should use: either &quot;inode&quot; (<code>DM_FILEMAP_FOLLOW_INODE</code>), or &quot;path&quot; (<code>DM_FILEMAP_FOLLOW_PATH</code>), to enable follow-inode or follow-path mode respectively.</dd>
+<dd>The filemap monitoring mode the daemon should use: either &quot;inode&quot; (<code>DM_FILEMAP_FOLLOW_INODE</code>), or &quot;path&quot; (<code>DM_FILEMAP_FOLLOW_PATH</code>), to enable follow-inode or follow-path mode respectively.</dd>
 <dt> <code>[foreground]</code></dt>
-<dd>
-</dd><dd>If set to 1, disable forking and allow the daemon to run in the foreground.</dd>
+<dd>If set to 1, disable forking and allow the daemon to run in the foreground.</dd>
 <dt> <code>[verbose]</code></dt>
 <dd>Control daemon logging. If set to zero, the daemon will close all stdio streams and run silently. If <code>verbose</code> is a number between 1 and 3, stdio will be retained and the daemon will log messages to stdout and stderr that match the specified verbosity level.</dd></dl>
 <h2>Modes</h2>

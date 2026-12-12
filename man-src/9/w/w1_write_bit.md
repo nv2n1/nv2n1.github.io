@@ -13,8 +13,7 @@ description: "w1_write_bit – Generates a write-0 or write-1 cycle."
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the master device</dd></dl>
+<dd>the master device</dd></dl>
 <p> <i>bit</i></p>
 <dl>
 <dd>bit to write</dd></dl>

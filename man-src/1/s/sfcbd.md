@@ -14,8 +14,7 @@ description: "sfcbd – Small-Footprint CIM Broker (sfcb)"
 <h2>DESCRIPTION</h2>
 <p> sfcb is a lightweight CIM daemon (aka CIMOM) that responds to CIM client requests for system management data and/or performs system management tasks. sfcb supports most of the standard CIM XML over http/https protocol. It is highly modular, allowing functionality to be easily added, removed or customized for different management applications. sfcb is specifically targetted for small embedded system that do not have the available CPU, memory or disk resources to support a full-blown enterprise-level CIMOM. That said, sfcb runs very well on a regular Linux/Unix system and supports most of the functions required by CIM clients to manage such the system. Supported CIM operations include:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <table>
 <tr VALIGN=top>
 <td>GetClass</td>
@@ -98,19 +97,19 @@ description: "sfcbd – Small-Footprint CIM Broker (sfcb)"
 <h2>OPTIONS</h2>
 <p> Supported command line options are:</p>
 <dl>
-<dt><code>-c</code>, <code>&#8211;config-file</code>=<i>FILE</i></dt>
+<dt><code>-c</code>, <code>--config-file</code>=<i>FILE</i></dt>
 <dd> Specify an alternative configuration file. Default=<i>/etc/sfcb/sfcb.cfg</i></dd>
-<dt><code>-d</code>, <code>&#8211;daemon</code></dt>
+<dt><code>-d</code>, <code>--daemon</code></dt>
 <dd> Run sfcbd (and child processes) in the background.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print help message and exit.</dd>
-<dt><code>-k</code>, <code>&#8211;color-trace</code></dt>
+<dt><code>-k</code>, <code>--color-trace</code></dt>
 <dd> -k, &#8211;color-trace Color the trace output of each process</dd>
-<dt><code>-s</code>, <code>&#8211;collect-stats</code></dt>
+<dt><code>-s</code>, <code>--collect-stats</code></dt>
 <dd> Turn on runtime statistics collecting. If enabled then various sfcbd runtime statistics will be written to <i>./sfcbStat</i>. Default is no statistics are collected.</dd>
-<dt><code>-t</code>, <code>&#8211;trace-components</code>=<i>NUM</i></dt>
+<dt><code>-t</code>, <code>--trace-components</code>=<i>NUM</i></dt>
 <dd> Activate component-level tracing messages, where <i>NUM</i> is an OR-ed bitmask integer defining which component to trace. Specifying &quot;-t ?&quot; will list all the components and their associated integer bitmask.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Prints version information and exits.</dd></dl>
 <h2>CONFIGURATION FILE</h2>
 <p> sfcbd reads the configuration file <i>/etc/sfcb/sfcb.cfg</i> (or the file specified with the -c option) at start up. The configuration file contains <i>option : value</i> pairs, one per line. For a complete list of options, see the default configuration file included with the sfcb package.</p>
@@ -144,7 +143,7 @@ description: "sfcbd – Small-Footprint CIM Broker (sfcb)"
 <dt><code>registrationDir</code></dt>
 <dd> Specify the registration directory, which contains the provider registration data, the staging area and the static repository. Default=<i>/var/lib/sfcb/registration</i></dd>
 <dt><code>providerDirs</code></dt>
-<dd> A space separated list of directories where sfcb is looking for provider libraries. Default=<i>/usr/lib&nbsp;<wbr>/usr/lib/cmpi /usr/lib64&nbsp;<wbr>/usr/lib64/cmpi</i></dd>
+<dd> A space separated list of directories where sfcb is looking for provider libraries. Default=<i>/usr/lib&nbsp;/usr/lib/cmpi /usr/lib64&nbsp;/usr/lib64/cmpi</i></dd>
 <dt><code>providerSampleInterval</code></dt>
 <dd> The interval in seconds at which the provider manager is checking for idle providers. Default: <i>30</i></dd>
 <dt><code>providerTimeoutInterval</code></dt>
@@ -228,18 +227,15 @@ description: "sfcbd – Small-Footprint CIM Broker (sfcb)"
 <h2>BUGS</h2>
 <p> The SBLIM project maintains a mailing list to which you should direct all questions regarding sfcb, sfcc, wbemcli, or any of the SBLIM providers. To subscribe to this mailing list visit</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://lists.sourceforge.net/lists/listinfo/sblim-devel">http://lists.sourceforge.net/lists/listinfo/sblim-devel</a></dd></dl>
+<dd> <a rel="nofollow" href="http://lists.sourceforge.net/lists/listinfo/sblim-devel">http://lists.sourceforge.net/lists/listinfo/sblim-devel</a></dd></dl>
 <p> The SBLIM Project Bug tracking page can be found at</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://sourceforge.net/tracker/?group_id=128809">http://sourceforge.net/tracker/?group_id=128809</a>&amp;atid=712784</dd></dl>
+<dd> <a rel="nofollow" href="http://sourceforge.net/tracker/?group_id=128809">http://sourceforge.net/tracker/?group_id=128809</a>&amp;atid=712784</dd></dl>
 <h2>COPYRIGHT</h2>
 <p> (C) Copyright IBM Corp. 2004, 2005, 2009</p>
 <h2>AVAILABILITY</h2>
 <p> The Small-Footprint CIM Broker (sfcb) is a part of the SBLIM project. The most recent version is available on the web at</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://sblim.sourceforge.net/">http://sblim.sourceforge.net/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://sblim.sourceforge.net/">http://sblim.sourceforge.net/</a></dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-sfcbmof/">sfcbmof</a></code>(1), <code><a href="/docs/linux/man/1-sfcbstage/">sfcbstage</a></code>(1), <code><a href="/docs/linux/man/1-sfcbunstage/">sfcbunstage</a></code>(1), <code>sfcbrebos</code>(1), <code>genSslCert.sh</code>(1), <code>getSchema.sh</code>(1), <code><a href="/docs/linux/man/1-wbemcli/">wbemcli</a></code>(1) </p>

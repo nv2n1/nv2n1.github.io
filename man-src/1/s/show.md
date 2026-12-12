@@ -54,13 +54,10 @@ description: "show – show (display) messages"
 <p> If your <i>showproc</i> is <code>mhl</code> (the default), then <code>show</code> uses a built-in <code>mhl</code>: it does not actually run the <code>mhl</code> program. Hence, if you define your own <code>showproc ,</code> don&#8217;t call it <code>mhl</code> since <code>show</code> won&#8217;t run it. </p>
 <p> If your <i>showproc</i> is the pager <code>more</code>, then avoid running <code>show</code> in the background with only its standard output piped to another process, as in </p>
 <dl>
-<dt>
-</dt><dd> show | imprint &amp;</dd></dl>
+<dd> show | imprint &amp;</dd></dl>
 <p> Due to a bug in <code>more</code>, show will go into a &#8220;tty input&#8221; state. To avoid this problem, re-direct <code>show</code>&#8216;s diagnostic output as well. For users of <code>csh</code>: </p>
 <dl>
-<dt>
-</dt><dd> show |&amp; imprint &amp;</dd></dl>
+<dd> show |&amp; imprint &amp;</dd></dl>
 <p> For users of <code>sh</code>: </p>
 <dl>
-<dt>
-</dt><dd> show 2&gt;&amp;1 | imprint &amp;</dd></dl>
+<dd> show 2&gt;&amp;1 | imprint &amp;</dd></dl>

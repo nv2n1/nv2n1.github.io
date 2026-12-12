@@ -146,22 +146,22 @@ description: "QwtWheel –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>Qt::Key_Home </dd>
-<p>&nbsp;<wbr>Step to&nbsp;<wbr><code>minimum()</code></p>
+<p>&nbsp;Step to&nbsp;<code>minimum()</code></p>
 <dt>&bull;</dt>
 <dd>Qt::Key_End </dd>
-<p>&nbsp;<wbr>Step to&nbsp;<wbr><code>maximum()</code></p>
+<p>&nbsp;Step to&nbsp;<code>maximum()</code></p>
 <dt>&bull;</dt>
 <dd>Qt::Key_Up </dd>
-<p>&nbsp;<wbr>In case of a horizontal or not inverted vertical wheel the value will be incremented by the step size. For an inverted vertical wheel the value will be decremented by the step size.</p>
+<p>&nbsp;In case of a horizontal or not inverted vertical wheel the value will be incremented by the step size. For an inverted vertical wheel the value will be decremented by the step size.</p>
 <dt>&bull;</dt>
 <dd>Qt::Key_Down </dd>
-<p>&nbsp;<wbr>In case of a horizontal or not inverted vertical wheel the value will be decremented by the step size. For an inverted vertical wheel the value will be incremented by the step size.</p>
+<p>&nbsp;In case of a horizontal or not inverted vertical wheel the value will be decremented by the step size. For an inverted vertical wheel the value will be incremented by the step size.</p>
 <dt>&bull;</dt>
 <dd>Qt::Key_PageUp </dd>
-<p>&nbsp;<wbr>The value will be incremented by pageStepSize()&nbsp;<wbr>*&nbsp;<wbr>singleStepSize().</p>
+<p>&nbsp;The value will be incremented by pageStepSize()&nbsp;*&nbsp;singleStepSize().</p>
 <dt>&bull;</dt>
 <dd>Qt::Key_PageDown </dd>
-<p>&nbsp;<wbr>The value will be decremented by pageStepSize()&nbsp;<wbr>*&nbsp;<wbr>singleStepSize().</dl>
+<p>&nbsp;The value will be decremented by pageStepSize()&nbsp;*&nbsp;singleStepSize().</dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>event</i> Key event</dd></dl>

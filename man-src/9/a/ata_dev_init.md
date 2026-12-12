@@ -13,8 +13,7 @@ description: "ata_dev_init – Initialize an ata_device structure"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>Device structure to initialize</dd></dl>
+<dd>Device structure to initialize</dd></dl>
 <h2>Description</h2>
 <p>Initialize <i>dev</i> in preparation for probing. </p>
 <p> LOCKING: Inherited from caller.</p>

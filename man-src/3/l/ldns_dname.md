@@ -13,7 +13,7 @@ description: "ldns_dname"
 <p> #include &lt;stdint.h&gt;<br/>
  #include &lt;stdbool.h&gt; </p>
 <p> #include &lt;ldns/ldns.h&gt; </p>
-<p>&nbsp;<wbr>ldns_dname(); </p>
+<p>&nbsp;ldns_dname(); </p>
 <h2>DESCRIPTION</h2>
 <dl>
 <dt> <i>ldns_dname</i>()</dt></dl>

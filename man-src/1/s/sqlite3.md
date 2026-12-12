@@ -30,7 +30,7 @@ description: "sqlite3 – A command line interface for SQLite version 3"
 <p> Optionally, a SQL statement or set of SQL statements can be supplied as a single argument. Multiple statements should be separated by semi-colons. </p>
 <p> For example: </p>
 <p> $ <code>sqlite3 -line mydata.db &#8216;select * from memos where priority &gt; 20;&#8217;</code> </p>
-<p>&nbsp;<wbr>text&nbsp;<wbr>=&nbsp;<wbr>lunch with Christine<br/>
+<p>&nbsp;text&nbsp;=&nbsp;lunch with Christine<br/>
  priority = 100 </p>
 <h3>SQLITE META-COMMANDS</h3>
 <p> The interactive interpreter offers a set of meta-commands that can be used to control the output format, examine the currently attached database files, or perform administrative operations upon the attached databases (such as rebuilding indices). Meta-commands are always prefixed with a dot (.). </p>
@@ -60,7 +60,7 @@ description: "sqlite3 – A command line interface for SQLite version 3"
 <h2>OPTIONS</h2>
 <p> <code>sqlite3</code> has the following options:</p>
 <dl>
-<dt><code>-init&nbsp;<wbr></code><i>file</i></dt>
+<dt><code>-init&nbsp;</code><i>file</i></dt>
 <dd> Read and execute commands from <i>file</i> , which can contain a mix of SQL statements and meta-commands.</dd>
 <dt><code>-echo</code></dt>
 <dd> Print commands before execution.</dd>
@@ -74,7 +74,7 @@ description: "sqlite3 – A command line interface for SQLite version 3"
 <dd> Force batch I/O.</dd>
 <dt><code>-column</code></dt>
 <dd> Query results will be displayed in a table like form, using whitespace characters to separate the columns and align the output.</dd>
-<dt><code>-cmd&nbsp;<wbr></code><i>command</i></dt>
+<dt><code>-cmd&nbsp;</code><i>command</i></dt>
 <dd> Run <i>command</i> before reading stdin.</dd>
 <dt><code>-csv</code></dt>
 <dd> Set output mode to CSV (comma separated values).</dd>
@@ -84,15 +84,15 @@ description: "sqlite3 – A command line interface for SQLite version 3"
 <dd> Query results will be displayed with one value per line, rows separated by a blank line. Designed to be easily parsed by scripts or other programs</dd>
 <dt><code>-list</code></dt>
 <dd> Query results will be displayed with the separator (|, by default) character between each field value. The default.</dd>
-<dt><code>-separator&nbsp;<wbr></code><i>separator</i></dt>
+<dt><code>-separator&nbsp;</code><i>separator</i></dt>
 <dd> Set output field separator. Default is &#8216;|&#8217;.</dd>
-<dt><code>-nullvalue&nbsp;<wbr></code><i>string</i></dt>
+<dt><code>-nullvalue&nbsp;</code><i>string</i></dt>
 <dd> Set string used to represent NULL values. Default is &#8221; (empty string).</dd>
 <dt><code>-stats</code></dt>
 <dd> Print memory stats before each finalize.</dd>
 <dt><code>-version</code></dt>
 <dd> Show SQLite version.</dd>
-<dt><code>-vfs&nbsp;<wbr></code><i>name</i></dt>
+<dt><code>-vfs&nbsp;</code><i>name</i></dt>
 <dd> Use <i>name</i> as the default VFS.</dd>
 <dt><code>-help</code></dt>
 <dd> Show help on options and exit. </dd>

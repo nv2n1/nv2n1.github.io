@@ -10,37 +10,37 @@ description: "meinproc4 – KDE translator for XML"
 <p>meinproc4 &#8211; KDE translator for XML</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>meinproc4</code> [&#8211;help] [Generic-options] [Qt-options] [KDE-options] [&#8211;cache<i>&nbsp;<wbr>file</i>] [&#8211;check] [&#8211;htdig] [&#8211;srcdir] [&#8211;param&nbsp;<wbr><i>key</i>=<i>value</i>] [[[-o] | [&#8211;output]]<i> file</i>] [&#8211;stdout] [&#8211;stylesheet<i>&nbsp;<wbr>xsl</i>] docbook_file</dt></dl>
+<dt> <code>meinproc4</code> [&#8211;help] [Generic-options] [Qt-options] [KDE-options] [&#8211;cache<i>&nbsp;file</i>] [&#8211;check] [&#8211;htdig] [&#8211;srcdir] [&#8211;param&nbsp;<i>key</i>=<i>value</i>] [[[-o] | [&#8211;output]]<i> file</i>] [&#8211;stdout] [&#8211;stylesheet<i>&nbsp;xsl</i>] docbook_file</dt></dl>
 <h2>Description</h2>
 <p><code>meinproc4</code></p>
 <dd>converts DocBook files to HTML.</dd>
 <h2>Generic Options</h2>
-<p><code>&#8211;author</code></p>
+<p><code>--author</code></p>
 <dl>
 <dd>Show author information.</dd></dl>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
 <dd>Show help about options.</dd></dl>
-<p> <code>&#8211;help-all</code></p>
+<p> <code>--help-all</code></p>
 <dl>
 <dd>Show all options.</dd></dl>
-<p> <code>&#8211;help-kde</code></p>
+<p> <code>--help-kde</code></p>
 <dl>
 <dd>Show KDE specific options.</dd></dl>
-<p> <code>&#8211;help-qt</code></p>
+<p> <code>--help-qt</code></p>
 <dl>
 <dd>Show Qt specific options.</dd></dl>
-<p> <code>&#8211;license</code></p>
+<p> <code>--license</code></p>
 <dl>
 <dd>Show license information.</dd></dl>
-<p> <code>-v</code><code>&#8211;version</code></p>
+<p> <code>-v</code><code>--version</code></p>
 <dl>
 <dd>Show version information</dd></dl>
 <h2>Application Options</h2>
-<p><code>&#8211;cache</code> <i>file</i></p>
+<p><code>--cache</code> <i>file</i></p>
 <dl>
 <dd>Create a cache file for the document</dd></dl>
-<p> <code>&#8211;check</code></p>
+<p> <code>--check</code></p>
 <dl>
 <dd>Check the document for validity </dd>
 <dl>
@@ -49,22 +49,22 @@ description: "meinproc4 – KDE translator for XML"
 The trick is to look at the first error, fix that error, save the file, and run <code>meinproc4</code> again.</pre>
 </dd></dl>
 </dl>
-<p> <code>&#8211;htdig</code></p>
+<p> <code>--htdig</code></p>
 <dl>
 <dd>Create a ht://dig compatible index</dd></dl>
-<p> <code>-o</code>, <code>&#8211;output</code><i> file</i></p>
+<p> <code>-o</code>, <code>--output</code><i> file</i></p>
 <dl>
 <dd>Output whole document to <i>file</i>.</dd></dl>
-<p> <code>&#8211;stdout</code></p>
+<p> <code>--stdout</code></p>
 <dl>
 <dd>Output whole document to stdout.</dd></dl>
-<p> <code>&#8211;stylesheet</code> <i>xsl</i></p>
+<p> <code>--stylesheet</code> <i>xsl</i></p>
 <dl>
 <dd>Stylesheet to use</dd></dl>
-<p> <code>&#8211;srcdir</code> <i>dir</i></p>
+<p> <code>--srcdir</code> <i>dir</i></p>
 <dl>
 <dd>Set the root directory to look for kdelibs</dd></dl>
-<p> <code>&#8211;param</code> key=value</p>
+<p> <code>--param</code> key=value</p>
 <dl>
 <dd>Set parameters to pass to the stylesheet.</dd></dl>
 <h2>Usage</h2>

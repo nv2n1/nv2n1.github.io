@@ -5,6 +5,7 @@ name: "abrt-auto-reporting"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-auto-reporting/"
+description: "abrt-auto-reporting - Get or modify the auto reporting option values"
 ---
 
 abrt-auto-reporting - Get or modify the auto reporting option values 
@@ -25,14 +26,12 @@ abrt-auto-reporting - Get or modify the auto reporting option values
 
  <i>disabled</i>
 <dl>
-<dt>
-</dt><dd> User have to report the detect problems manually</dd></dl>
+<dd> User have to report the detect problems manually</dd></dl>
  
 
  <i>enabled</i>
 <dl>
-<dt>
-</dt><dd> ABRT uploads an uReport which was generated for a detected problem immediately after the detection phase.</dd></dl>
+<dd> ABRT uploads an uReport which was generated for a detected problem immediately after the detection phase.</dd></dl>
 
 <h3>uReport description</h3>
 
@@ -48,20 +47,17 @@ abrt-auto-reporting - Get or modify the auto reporting option values
 
  C/C++ crashes
 <dl>
-<dt>
-</dt><dd> these are path to the executable and signal delivered to the program,</dd></dl>
+<dd> these are path to the executable and signal delivered to the program,</dd></dl>
  
 
  Python exceptions
 <dl>
-<dt>
-</dt><dd> there is the type of the exception (without the error message, which may contain sensitive data),</dd></dl>
+<dd> there is the type of the exception (without the error message, which may contain sensitive data),</dd></dl>
  
 
  for kernel oopses
 <dl>
-<dt>
-</dt><dd> these are list of loaded kernel modules, list of taint flags, and full text of the kernel oops.</dd></dl>
+<dd> these are list of loaded kernel modules, list of taint flags, and full text of the kernel oops.</dd></dl>
  
 
  <i>Warning</i>: The full text of a kernel oops might contain information like the identification of the host hardware type. You should disable the autoreporting feature if you do not want to share this information with Red Hat.
@@ -72,8 +68,7 @@ abrt-auto-reporting - Get or modify the auto reporting option values
 
  -v, --verbose
 <dl>
-<dt>
-</dt><dd> Be more verbose. Can be given multiple times.</dd></dl>
+<dd> Be more verbose. Can be given multiple times.</dd></dl>
 
 <h2>SEE ALSO</h2>
 
@@ -86,5 +81,4 @@ abrt-auto-reporting - Get or modify the auto reporting option values
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

@@ -4,6 +4,7 @@ name: "ncl_guwk"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_guwk/"
+description: "GUWK (Update workstation) - Insures that the workstation is current and reflects all requests that have been made."
 ---
 
 GUWK (Update workstation) - Insures that the workstation is current and reflects all requests that have been made.

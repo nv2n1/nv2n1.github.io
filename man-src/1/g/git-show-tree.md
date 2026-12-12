@@ -16,8 +16,7 @@ description: "git-show-tree – show branch tree of commit history"
 <h2>EXAMPLES</h2>
 <p> Output the commit history log for all branches as tree view:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 *   4b57684 (HEAD, develop) Merge branch upstream master.
 |\

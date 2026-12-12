@@ -99,18 +99,18 @@ description: "faidx – an index enabling random access to FASTA and FASTQ files
 <table>
 <tr VALIGN=top>
 <td>one</td>
-<td ALIGN=right>66&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>5&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>30&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>31&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;
+<td ALIGN=right>66&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>5&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>30&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>31&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>two</td>
-<td ALIGN=right>28&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>98&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>14&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>15&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;
+<td ALIGN=right>28&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>98&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>14&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>15&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 </table>
@@ -121,18 +121,18 @@ description: "faidx – an index enabling random access to FASTA and FASTQ files
 <table>
 <tr VALIGN=top>
 <td>one</td>
-<td ALIGN=right>66&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>6&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>30&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;
+<td ALIGN=right>66&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>6&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>30&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>32&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>two</td>
-<td ALIGN=right>28&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>103&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>14&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>16&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;
+<td ALIGN=right>28&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>103&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>14&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>16&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 </table>
@@ -160,20 +160,20 @@ description: "faidx – an index enabling random access to FASTA and FASTQ files
 <table>
 <tr VALIGN=top>
 <td>fastq1</td>
-<td ALIGN=right>66&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>30&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>31&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>79&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;
+<td ALIGN=right>66&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>30&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>31&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>79&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td>fastq2</td>
-<td ALIGN=right>28&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>156&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>14&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>15&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>188&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;
+<td ALIGN=right>28&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>156&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>14&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>15&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>188&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 </table>
@@ -182,7 +182,6 @@ description: "faidx – an index enabling random access to FASTA and FASTQ files
 <p><i><a href="/docs/linux/man/1-samtools/">samtools</a></i>(1)</p>
 <dl>
 <dt><a rel="nofollow" href="https://en.wikipedia.org/wiki/FASTA_format">https://en.wikipedia.org/wiki/FASTA_format</a></dt>
-<dd>
-</dd><dt><a rel="nofollow" href="https://en.wikipedia.org/wiki/FASTQ_format">https://en.wikipedia.org/wiki/FASTQ_format</a></dt>
+<dt><a rel="nofollow" href="https://en.wikipedia.org/wiki/FASTQ_format">https://en.wikipedia.org/wiki/FASTQ_format</a></dt>
 <dd>Further description of the FASTA and FASTQ formats </dd>
 </dl>

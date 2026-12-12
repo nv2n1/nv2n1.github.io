@@ -116,8 +116,7 @@ description: "actsync, actsyncd – Synchronize newsgroups"
 <dt><code>-l</code> <i>hostid</i></dt>
 <dd>This flag causes problem newsgroups of type <tt>&quot;=&quot;</tt> to be considered as errors. Newsgroups of type <tt>&quot;=&quot;</tt> are newsgroups <i>active</i> entries that have a fourth field that begins with <tt>&quot;=&quot;</tt>; i.e., newsgroups that are aliased to other newsgroups. A problem newsgroup is one for which one of the following is true:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Aliased to itself.</dd>
 <dt>&bull;</dt>
@@ -139,8 +138,7 @@ description: "actsync, actsyncd – Synchronize newsgroups"
 <dt><code>-o</code> <i>format</i></dt>
 <dd>Determine the output or action format of this utility. <i>format</i> may be one of:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>a</dt>
 <dd>Output in <i><a href="/docs/linux/man/5-active/">active</a></i>(5) format.</dd>
 <dt>a1</dt>
@@ -201,8 +199,7 @@ description: "actsync, actsyncd – Synchronize newsgroups"
 <dt><code>-v</code> <i>verbosity</i></dt>
 <dd>By default, <code>actsync</code> is not verbose. This flag controls the verbosity level as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>0</dt>
 <dd>No debug or status reports (default).</dd>
 <dt>1</dt>
@@ -215,7 +212,7 @@ description: "actsync, actsyncd – Synchronize newsgroups"
 <dd>Full debug output.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-w</code> <i>seconds</i></dt>
 <dd>If <tt>&quot;-o x&quot;</tt> or <tt>&quot;-o xi&quot;</tt> is selected, <code>ctlinnd</code> will wait <i>seconds</i> seconds before timing out. The default value is <tt>&quot;-w 30&quot;</tt>.</dd>
 <dt><code>-z</code> <i>seconds</i></dt>

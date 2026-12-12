@@ -11,12 +11,11 @@ description: "XkbApplyCompatMapToKey – Apply the new compatibility mapping to 
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Bool XkbApplyCompatMapToKey</code> <code>(XkbDescPtr </code><i>xkb</i><code>,</code> <code>KeyCode </code><i>key</i><code>,</code> <code>XkbChangesPtr </code><i>changes</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; xkb</i></dt>
-<dd>
-</dd><dd>keyboard description to be updated</dd>
+<dd>keyboard description to be updated</dd>
 <dt><i>&#8211; key</i></dt>
 <dd>key to be updated</dd>
 <dt><i>&#8211; changes</i></dt>
@@ -124,7 +123,7 @@ description: "XkbApplyCompatMapToKey – Apply the new compatibility mapping to 
 <dt>2b.</dt>
 <dd>When a match is found in step 2a, apply the symbol interpretation to change the semantics associated with the symbol in the Xkb key map. If no match is found, apply a default interpretation.</dd></dl>
 <p> The symbol interpretations used in step 2 are configurable and may be specified using XkbSymInterpretRec structures referenced by the sym_interpret field of an XkbCompatMapRec. </p>
-<p> <code>Symbol Interpretations &#8211; the XkbSymInterpretRec Structure</code> </p>
+<p> <code>Symbol Interpretations -- the XkbSymInterpretRec Structure</code> </p>
 <p> Symbol interpretations are used to guide the X server when it modifies the Xkb keymap in step 2. An initial set of symbol interpretations is loaded by the server when it starts. A client may add new ones using XkbSetCompatMap. </p>
 <p> Symbol interpretations result in key semantics being set. When a symbol interpretation is applied, the following components of server key event processing may be modified for the particular key involved: </p>
 <pre> Virtual modifier map

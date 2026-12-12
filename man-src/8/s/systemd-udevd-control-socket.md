@@ -13,37 +13,37 @@ description: "systemd-udevd.service, systemd-udevd-control.socket, systemd-udevd
 <p> systemd-udevd-control.socket </p>
 <p> systemd-udevd-kernel.socket</p>
 <dl>
-<dt> <code>/lib/systemd/systemd-udevd</code> [<code>&#8211;daemon</code>] [<code>&#8211;debug</code>] [<code>&#8211;children-max=</code>] [<code>&#8211;exec-delay=</code>] [<code>&#8211;event-timeout=</code>] [<code>&#8211;resolve-names=early|late|never</code>] [<code>&#8211;version</code>] [<code>&#8211;help</code>]</dt></dl>
+<dt> <code>/lib/systemd/systemd-udevd</code> [<code>--daemon</code>] [<code>--debug</code>] [<code>--children-max=</code>] [<code>--exec-delay=</code>] [<code>--event-timeout=</code>] [<code>--resolve-names=early|late|never</code>] [<code>--version</code>] [<code>--help</code>]</dt></dl>
 <h2>Description</h2>
 <p><code>systemd-udevd</code></p>
 <dd>listens to kernel uevents. For every event, systemd-udevd executes matching instructions specified in udev rules. See <code><a href="/docs/linux/man/7-udev/">udev</a></code>(7). </dd>
 <p> The behavior of the daemon can be configured using <code><a href="/docs/linux/man/5-udev-conf/">udev.conf</a></code>(5), its command line options, environment variables, and on the kernel command line, or changed dynamically with <code>udevadm control</code>.</p>
 <h2>Options</h2>
-<p><code>-d</code>, <code>&#8211;daemon</code></p>
+<p><code>-d</code>, <code>--daemon</code></p>
 <dl>
 <dd>Detach and run in the background.</dd></dl>
-<p> <code>-D</code>, <code>&#8211;debug</code></p>
+<p> <code>-D</code>, <code>--debug</code></p>
 <dl>
 <dd>Print debug messages to standard error.</dd></dl>
-<p> <code>-c</code>, <code>&#8211;children-max=</code></p>
+<p> <code>-c</code>, <code>--children-max=</code></p>
 <dl>
 <dd>Limit the number of events executed in parallel.</dd></dl>
-<p> <code>-e</code>, <code>&#8211;exec-delay=</code></p>
+<p> <code>-e</code>, <code>--exec-delay=</code></p>
 <dl>
 <dd>Delay the execution of each <i>RUN{</i><i>program</i><i>}</i> parameter by the given number of seconds. This option might be useful when debugging system crashes during coldplug caused by loading non-working kernel modules.</dd></dl>
-<p> <code>-t</code>, <code>&#8211;event-timeout=</code></p>
+<p> <code>-t</code>, <code>--event-timeout=</code></p>
 <dl>
 <dd>Set the number of seconds to wait for events to finish. After this time, the event will be terminated. The default is 180 seconds.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;timeout-signal=</code></p>
+<p> <code>-s</code>, <code>--timeout-signal=</code></p>
 <dl>
 <dd>Set the signal which systemd-udevd will send to forked off processes after reaching event timeout. The setting can be overridden at boot time with the kernel command line option <i>udev.timeout_signal=</i>. Setting to <code>SIGABRT</code> may be helpful in order to debug worker timeouts. Defaults to <code>SIGKILL</code>. Note that setting the option on the command line overrides the setting from the configuration file.</dd></dl>
-<p> <code>-N</code>, <code>&#8211;resolve-names=</code></p>
+<p> <code>-N</code>, <code>--resolve-names=</code></p>
 <dl>
 <dd>Specify when systemd-udevd should resolve names of users and groups. When set to <code>early</code> (the default), names will be resolved when the rules are parsed. When set to <code>late</code>, names will be resolved for every event. When set to <code>never</code>, names will never be resolved and all devices will be owned by root.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Print a short help text and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Print a short version string and exit.</dd></dl>
 <h2>Kernel Command Line</h2>
@@ -66,7 +66,7 @@ description: "systemd-udevd.service, systemd-udevd-control.socket, systemd-udevd
 <p> <i>udev.blockdev_read_only</i>, <i>rd.udev.blockdev_read_only</i></p>
 <dl>
 <dd>If specified, mark all physical block devices read-only as they appear. Synthetic block devices (such as loopback block devices or device mapper devices) are left as they are. This is useful to guarantee that the contents of physical block devices remains unmodified during runtime, for example to implement fully stateless systems, for testing or for recovery situations where corrupted file systems shall not be corrupted further through accidental modification. </dd>
-<p> A block device may be marked writable again by issuing the <code>blockdev &#8211;setrw</code> command, see <code><a href="/docs/linux/man/8-blockdev/">blockdev</a></code>(8) for details.</dl>
+<p> A block device may be marked writable again by issuing the <code>blockdev --setrw</code> command, see <code><a href="/docs/linux/man/8-blockdev/">blockdev</a></code>(8) for details.</dl>
 <p> <i>net.ifnames=</i></p>
 <dl>
 <dd>Network interfaces are renamed to give them predictable names when possible. It is enabled by default; specifying 0 disables it.</dd></dl>

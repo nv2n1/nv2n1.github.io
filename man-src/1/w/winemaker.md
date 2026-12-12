@@ -10,14 +10,14 @@ description: "winemaker – generate a build infrastructure for compiling Window
 
 <p> winemaker &#8211; generate a build infrastructure for compiling Windows programs on Unix</p>
 <h2>SYNOPSIS</h2>
-<p> <code>winemaker </code> [ <code>&#8211;nobanner </code>] [ <code>&#8211;backup </code>| <code>&#8211;nobackup </code>] [ &#8211;nosource-fix ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>[ <code>&#8211;lower-none </code>| <code>&#8211;lower-all </code>| <code>&#8211;lower-uppercase </code> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>[ <code>&#8211;lower-include </code>| <code>&#8211;nolower-include </code>]&nbsp;<wbr>[<code> &#8211;mfc </code>| <code>&#8211;nomfc </code> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>[ <code>&#8211;guiexe </code>| <code>&#8211;windows </code>| <code>&#8211;cuiexe </code>| <code>&#8211;console </code>| <code>&#8211;dll </code>| <code>&#8211;lib </code> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>[ <code>-D</code><i>macro</i>[=<i>defn</i>] ] [<i>&nbsp;<wbr></i><code>-I</code><i>dir</i> ]&nbsp;<wbr>[ <code>-P</code><i>dir</i> ] [ <code>-i</code><i>dll</i> ] [ <code>-L</code><i>dir</i> ] [ <code>-l</code><i>library </i> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>[ <code>&#8211;nodlls </code>] [ <code>&#8211;nomsvcrt </code>] [ <code>&#8211;interactive </code>] [ <code>&#8211;single-target </code><i>name</i> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>[ <code>&#8211;generated-files </code>] [ <code>&#8211;nogenerated-files </code>] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>[ <code>&#8211;wine32 </code>]<br/>
+<p> <code>winemaker </code> [ <code>--nobanner </code>] [ <code>--backup </code>| <code>--nobackup </code>] [ &#8211;nosource-fix ] </p>
+<p>&nbsp;&nbsp;[ <code>--lower-none </code>| <code>--lower-all </code>| <code>--lower-uppercase </code> ] </p>
+<p>&nbsp;&nbsp;[ <code>--lower-include </code>| <code>--nolower-include </code>]&nbsp;[<code> --mfc </code>| <code>--nomfc </code> ] </p>
+<p>&nbsp;&nbsp;[ <code>--guiexe </code>| <code>--windows </code>| <code>--cuiexe </code>| <code>--console </code>| <code>--dll </code>| <code>--lib </code> ] </p>
+<p>&nbsp;&nbsp;[ <code>-D</code><i>macro</i>[=<i>defn</i>] ] [<i>&nbsp;</i><code>-I</code><i>dir</i> ]&nbsp;[ <code>-P</code><i>dir</i> ] [ <code>-i</code><i>dll</i> ] [ <code>-L</code><i>dir</i> ] [ <code>-l</code><i>library </i> ] </p>
+<p>&nbsp;&nbsp;[ <code>--nodlls </code>] [ <code>--nomsvcrt </code>] [ <code>--interactive </code>] [ <code>--single-target </code><i>name</i> ] </p>
+<p>&nbsp;&nbsp;[ <code>--generated-files </code>] [ <code>--nogenerated-files </code>] </p>
+<p>&nbsp;&nbsp;[ <code>--wine32 </code>]<br/>
  <i> work_directory</i> | <i>project_file</i> | <i>workspace_file</i> </p>
 <h2>DESCRIPTION</h2>
 <p> <code>winemaker</code> is a perl script designed to help you bootstrap the process of converting your Windows sources to Winelib programs. </p>
@@ -33,36 +33,36 @@ description: "winemaker – generate a build infrastructure for compiling Window
 <p> &#8211; <code>winemaker</code> can read existing project files. It supports dsp, dsw, vcproj and sln files. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;nobanner</code></dt>
+<dt><code>--nobanner</code></dt>
 <dd> Disable the printing of the banner.</dd>
-<dt><code>&#8211;backup</code></dt>
+<dt><code>--backup</code></dt>
 <dd> Perform a backup of all the modified source files. This is the default.</dd>
-<dt><code>&#8211;nobackup</code></dt>
+<dt><code>--nobackup</code></dt>
 <dd> Do not backup modified source files.</dd>
-<dt><code>&#8211;nosource-fix</code></dt>
+<dt><code>--nosource-fix</code></dt>
 <dd> Do no try to fix the source files (e.g. DOS to Unix conversion). This prevents complaints if the files are readonly.</dd>
-<dt><code>&#8211;lower-all</code></dt>
+<dt><code>--lower-all</code></dt>
 <dd> Rename all files and directories to lowercase.</dd>
-<dt><code>&#8211;lower-uppercase</code></dt>
+<dt><code>--lower-uppercase</code></dt>
 <dd> Only rename files and directories that have an all uppercase name. So <i>HELLO.C</i> would be renamed but not <i>World.c</i>.</dd>
-<dt><code>&#8211;lower-none</code></dt>
+<dt><code>--lower-none</code></dt>
 <dd> Do not rename files and directories to lower case. Note that this does not prevent the renaming of a file if its extension cannot be handled as is, e.g. &quot;.Cxx&quot;. This is the default.</dd>
-<dt><code>&#8211;lower-include</code></dt>
+<dt><code>--lower-include</code></dt>
 <dd> When the file corresponding to an include statement (or other form of file reference for resource files) cannot be found, convert that filename to lowercase. This is the default.</dd>
-<dt><code>&#8211;nolower-include</code></dt>
+<dt><code>--nolower-include</code></dt>
 <dd> Do not modify the include statement if the referenced file cannot be found.</dd>
-<dt><code>&#8211;guiexe </code>| <code>&#8211;windows</code></dt>
+<dt><code>--guiexe </code>| <code>--windows</code></dt>
 <dd> Assume a graphical application when an executable target or a target of unknown type is found. This is the default.</dd>
-<dt><code>&#8211;cuiexe </code>| <code>&#8211;console</code></dt>
+<dt><code>--cuiexe </code>| <code>--console</code></dt>
 <dd> Assume a console application when an executable target or a target of unknown type is found.</dd>
-<dt><code>&#8211;dll</code></dt>
+<dt><code>--dll</code></dt>
 <dd> Assume a dll when a target of unknown type is found, i.e. when <code>winemaker</code> is unable to determine whether it is an executable, a dll, or a static library,</dd>
-<dt><code>&#8211;lib</code></dt>
+<dt><code>--lib</code></dt>
 <dd> Assume a static library when a target of unknown type is found, i.e. when <code>winemaker</code> is unable to determine whether it is an executable, a dll, or a static library,</dd>
-<dt><code>&#8211;mfc</code></dt>
+<dt><code>--mfc</code></dt>
 <dd> Specify that the targets are MFC based. In such a case <code>winemaker</code> adapts the include and library paths accordingly, and links the target with the MFC library.</dd>
-<dt><code>&#8211;nomfc</code></dt>
-<dd> Specify that targets are not MFC-based. This option disables use of MFC libraries even if <code>winemaker</code> encounters files <i>stdafx.cpp</i> or <i>stdafx.h</i> that would cause it to enable MFC automatically if neither <code>&#8211;nomfc</code> nor <code>&#8211;mfc</code> was specified.</dd>
+<dt><code>--nomfc</code></dt>
+<dd> Specify that targets are not MFC-based. This option disables use of MFC libraries even if <code>winemaker</code> encounters files <i>stdafx.cpp</i> or <i>stdafx.h</i> that would cause it to enable MFC automatically if neither <code>--nomfc</code> nor <code>--mfc</code> was specified.</dd>
 <dt><code>-D</code><i>macro</i>[<code>=</code><i>defn</i>]</dt>
 <dd> Add the specified macro definition to the global list of macro definitions.</dd>
 <dt><code>-I</code><i>dir</i></dt>
@@ -75,19 +75,19 @@ description: "winemaker – generate a build infrastructure for compiling Window
 <dd> Append the specified directory to the global library path.</dd>
 <dt><code>-l</code><i>library</i></dt>
 <dd> Add the specified library to the global list of libraries to link with.</dd>
-<dt><code>&#8211;nodlls</code></dt>
+<dt><code>--nodlls</code></dt>
 <dd> Do not use the standard set of Winelib libraries for imports. That is, any DLL your code uses must be explicitly passed with <code>-i</code> options. The standard set of libraries is: <i>odbc32.dll</i>, <i>odbccp32.dll</i>, <i>ole32.dll</i>, <i>oleaut32.dll</i> and <i>winspool.drv</i>.</dd>
-<dt><code>&#8211;nomsvcrt</code></dt>
+<dt><code>--nomsvcrt</code></dt>
 <dd> Set some options to tell <code>winegcc</code> not to compile against msvcrt. Use this option if you have cpp-files that include <i>&lt;string&gt;</i>.</dd>
-<dt><code>&#8211;interactive</code></dt>
+<dt><code>--interactive</code></dt>
 <dd> Use interactive mode. In this mode <code>winemaker</code> will ask you to confirm the list of targets for each directory, and then to provide directory and target specific options.</dd>
-<dt><code>&#8211;single-target</code><i> name</i></dt>
+<dt><code>--single-target</code><i> name</i></dt>
 <dd> Specify that there is only one target, called <i>name</i>.</dd>
-<dt><code>&#8211;generated-files</code></dt>
+<dt><code>--generated-files</code></dt>
 <dd> Generate the <i>Makefile</i>. This is the default.</dd>
-<dt><code>&#8211;nogenerated-files</code></dt>
+<dt><code>--nogenerated-files</code></dt>
 <dd> Do not generate the <i>Makefile</i>.</dd>
-<dt><code>&#8211;wine32</code></dt>
+<dt><code>--wine32</code></dt>
 <dd> Generate a 32-bit target. This is useful on wow64 systems. Without that option the default architecture is used. </dd>
 </dl>
 <h2>EXAMPLES</h2>

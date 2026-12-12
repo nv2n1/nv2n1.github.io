@@ -4,6 +4,7 @@ name: "stddiscrete_distributionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddiscrete_distributionoperator/"
+description: "std::discrete_distribution<IntType>::operator() - std::discrete_distribution<IntType>::operator()"
 ---
 
 std::discrete_distribution&lt;IntType&gt;::operator() - std::discrete_distribution&lt;IntType&gt;::operator()

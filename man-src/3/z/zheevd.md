@@ -4,6 +4,7 @@ name: "zheevd"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zheevd/"
+description: "zheevd(3) Linux manual page"
 ---
 
 zheevd.f -
@@ -32,7 +33,7 @@ subroutine <b>zheevd</b> (JOBZ, UPLO, N, A, LDA, W, WORK, LWORK, RWORK, LRWORK, 
  digit in add/subtract, or on those binary machines without guard
  digits which subtract like the Cray X-MP, Cray Y-MP, Cray C-90, or
  Cray-2. It could conceivably fail on hexadecimal or decimal machines
- without guard digits, but we know of none.</pre>&nbsp;<wbr></dd></dl>
+ without guard digits, but we know of none.</pre>&nbsp;</dd></dl>
  
 
  <b>Parameters:</b>
@@ -107,7 +108,7 @@ subroutine <b>zheevd</b> (JOBZ, UPLO, N, A, LDA, W, WORK, LWORK, RWORK, LRWORK, 
  if INFO = i and JOBZ = 'V', then the algorithm failed
  to compute an eigenvalue while working on the submatrix
  lying in rows and columns INFO/(N+1) through
- mod(INFO,N+1).</pre>&nbsp;<wbr></dd></dl>
+ mod(INFO,N+1).</pre>&nbsp;</dd></dl>
  
 
  <b>Author:</b>

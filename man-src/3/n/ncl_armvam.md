@@ -4,6 +4,7 @@ name: "ncl_armvam"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_armvam/"
+description: "ARMVAM - Moves an area map from one integer array to another."
 ---
 
 ARMVAM - Moves an area map from one integer array to another. 

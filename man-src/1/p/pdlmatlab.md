@@ -182,8 +182,7 @@ description: "PDL::MATLAB – A guide for MATLAB users."
  7 8 [7 8]
  ]</pre>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Warning</code></dt>
 <dd>When you write a stand-alone PDL program you have to include the PDL::NiceSlice module. See the previous section &quot;<code>MODULES FOR MATLAB USERS</code>&quot; for more information. </dd>
 <pre> use PDL; # Import main PDL module.
@@ -194,7 +193,7 @@ description: "PDL::MATLAB – A guide for MATLAB users."
 </dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>Matrix Operations</h3>
 <dl>

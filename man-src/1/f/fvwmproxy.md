@@ -4,6 +4,7 @@ name: "fvwmproxy"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fvwmproxy/"
+description: "FvwmProxy - the fvwm proxy module"
 ---
 
 FvwmProxy - the fvwm proxy module 

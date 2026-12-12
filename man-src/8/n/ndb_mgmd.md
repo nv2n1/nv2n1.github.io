@@ -15,7 +15,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 <dd>The management server is the process that reads the cluster configuration file and distributes this information to all nodes in the cluster that request it. It also maintains a log of cluster activities. Management clients can connect to the management server and check the cluster&#8217;s status. </dd>
 <p> The following table includes options that are specific to the MySQL Cluster management server program <code>ndb_mgmd</code>. Additional descriptions follow the table. For options common to all MySQL Cluster programs, see Section 17.4.2, lqOptions Common to MySQL Cluster Programsrq. </p>
 <dl>
-<dd>* <code>&#8211;bind-address=</code><i>host</i><code>[:</code><i>port</i><code>]</code> </dd>
+<dd>* <code>--bind-address=</code><i>host</i><code>[:</code><i>port</i><code>]</code> </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Version Introduced</code> </td>
@@ -28,7 +28,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -45,7 +45,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 <p> If the <i>port</i> is not specified, the management client attempts to use port 1186. </p>
 <p> This option was added in MySQL Cluster NDB 6.2.5 and MySQL Cluster NDB 6.3.2.</dl>
 <dl>
-<dd>* <code>&#8211;configdir=</code><i>directory</i> </dd>
+<dd>* <code>--configdir=</code><i>directory</i> </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Version Introduced</code> </td>
@@ -58,7 +58,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -72,11 +72,11 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </tr>
 </table>
 <p> Beginning with MySQL Cluster NDB 6.4.0, configuration data is cached internally rather than being read from the cluster global configuration file each time the management server is started (see Section 17.3.2, lqMySQL Cluster Configuration Filesrq). This option instructs the management server to its configuration cache in the <i>directory</i> indicated. By default, this is a directory named mysql-cluster in the MySQL installation directory &#8212; for example, if you compile and install MySQL Cluster on a Unix system using the default location, this is /usr/local/mysql-cluster. </p>
-<p> This behavior can be overridden using the <code>&#8211;initial</code> or <code>&#8211;reload</code> option for <code>ndb_mgmd</code>. Each of these options is described elsewhere in this section. </p>
+<p> This behavior can be overridden using the <code>--initial</code> or <code>--reload</code> option for <code>ndb_mgmd</code>. Each of these options is described elsewhere in this section. </p>
 <p> This option is available beginning with MySQL Cluster NDB 6.4.0. </p>
-<p> Beginning with MySQL Cluster NDB 7.0.8, <code>&#8211;config-dir</code> is accepted as an alias for <code>&#8211;configdir</code>.</dl>
+<p> Beginning with MySQL Cluster NDB 7.0.8, <code>--config-dir</code> is accepted as an alias for <code>--configdir</code>.</dl>
 <dl>
-<dd>* <code>&#8211;config-file=</code><i>filename</i>, <code>-f </code><i>filename</i> </dd>
+<dd>* <code>--config-file=</code><i>filename</i>, <code>-f </code><i>filename</i> </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
@@ -84,7 +84,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -98,9 +98,9 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </tr>
 </table>
 <p> Instructs the management server as to which file it should use for its configuration file. By default, the management server looks for a file named config.ini in the same directory as the <code>ndb_mgmd</code> executable; otherwise the file name and location must be specified explicitly. </p>
-<p> Beginning with MySQL Cluster NDB 6.4.0, this option is ignored unless the management server is forced to read the configuration file, either because <code>ndb_mgmd</code> was started with the <code>&#8211;reload</code> or <code>&#8211;initial</code> option, or because the management server could not find any configuration cache. See Section 17.3.2, lqMySQL Cluster Configuration Filesrq, for more information.</dl>
+<p> Beginning with MySQL Cluster NDB 6.4.0, this option is ignored unless the management server is forced to read the configuration file, either because <code>ndb_mgmd</code> was started with the <code>--reload</code> or <code>--initial</code> option, or because the management server could not find any configuration cache. See Section 17.3.2, lqMySQL Cluster Configuration Filesrq, for more information.</dl>
 <dl>
-<dd>* <code>&#8211;daemon</code>, <code>-d</code> </dd>
+<dd>* <code>--daemon</code>, <code>-d</code> </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
@@ -108,7 +108,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -124,7 +124,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 <p> Instructs <code>ndb_mgmd</code> to start as a daemon process. This is the default behavior. </p>
 <p> This option has no effect when running <code>ndb_mgmd</code> on Windows platforms.</dl>
 <dl>
-<dd>* <code>&#8211;initial</code> </dd>
+<dd>* <code>--initial</code> </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Version Introduced</code> </td>
@@ -137,7 +137,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -151,11 +151,11 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </tr>
 </table>
 <p> Beginning with MySQL Cluster NDB 6.4.0, configuration data is cached internally rather than being read from the cluster global configuration file each time the management server is started (see Section 17.3.2, lqMySQL Cluster Configuration Filesrq). Using this option overrides this behavior, by forcing the management server to delete any existing cache files, and then to re-read the configuration data from the cluster configuration file and to build a new cache. </p>
-<p> This differs in two ways from the <code>&#8211;reload</code> option. First, <code>&#8211;reload</code> forces the server to check the configuration file against the cache and reload its data only if the contents of the file are different from the cache. Second, <code>&#8211;reload</code> does not delete any existing cache files. </p>
-<p> If <code>ndb_mgmd</code> is invoked with <code>&#8211;initial</code> but cannot find a global configuration file, the management server cannot start. </p>
+<p> This differs in two ways from the <code>--reload</code> option. First, <code>--reload</code> forces the server to check the configuration file against the cache and reload its data only if the contents of the file are different from the cache. Second, <code>--reload</code> does not delete any existing cache files. </p>
+<p> If <code>ndb_mgmd</code> is invoked with <code>--initial</code> but cannot find a global configuration file, the management server cannot start. </p>
 <p> This option was introduced in MySQL Cluster NDB 6.4.0.</dl>
 <dl>
-<dd>* <code>&#8211;log-name=</code><i>name</i> </dd>
+<dd>* <code>--log-name=</code><i>name</i> </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Version Introduced</code> </td>
@@ -168,7 +168,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -184,7 +184,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 <p> Provides a name to be used for this node in the cluster log. </p>
 <p> This option was added in MySQL Cluster NDB 7.0.8.</dl>
 <dl>
-<dd>* <code>&#8211;nodaemon</code> </dd>
+<dd>* <code>--nodaemon</code> </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
@@ -192,7 +192,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -205,7 +205,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 <td> FALSE </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -221,7 +221,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 <p> Instructs <code>ndb_mgmd</code> not to start as a daemon process. </p>
 <p> As of MySQL Cluster NDB 7.0.8, the default behavior for <code>ndb_mgmd</code> on Windows is to run in the foreground, making this option unnecessary on Windows platforms. (m[blue]<code>Bug#45588</code>m[][1])</dl>
 <dl>
-<dd>* <code>&#8211;print-full-config</code>, <code>-P</code> </dd>
+<dd>* <code>--print-full-config</code>, <code>-P</code> </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
@@ -229,7 +229,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -242,9 +242,9 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 <td> FALSE </td>
 </tr>
 </table>
-<p> Shows extended information regarding the configuration of the cluster. With this option on the command line the <code>ndb_mgmd</code> process prints information about the cluster setup including an extensive list of the cluster configuration sections as well as parameters and their values. Normally used together with the <code>&#8211;config-file</code> (<code>-f</code>) option.</dl>
+<p> Shows extended information regarding the configuration of the cluster. With this option on the command line the <code>ndb_mgmd</code> process prints information about the cluster setup including an extensive list of the cluster configuration sections as well as parameters and their values. Normally used together with the <code>--config-file</code> (<code>-f</code>) option.</dl>
 <dl>
-<dd>* <code>&#8211;reload</code> </dd>
+<dd>* <code>--reload</code> </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Version Introduced</code> </td>
@@ -257,7 +257,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -271,11 +271,11 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </tr>
 </table>
 <p> Beginning with MySQL Cluster NDB 6.4.0, configuration data is stored internally rather than being read from the cluster global configuration file each time the management server is started (see Section 17.3.2, lqMySQL Cluster Configuration Filesrq). Using this option forces the management server to check its internal data store against the cluster configuration file and to reload the configuration if it finds that the configuration file does not match the cache. Existing configuration cache files are preserved, but not used. </p>
-<p> This differs in two ways from the <code>&#8211;initial</code> option. First, <code>&#8211;initial</code> causes all cache files to be deleted. Second, <code>&#8211;initial</code> forces the management server to re-read the global configuration file and construct a new cache. </p>
-<p> If the management server cannot find a global configuration file, then the <code>&#8211;reload</code> option is ignored. </p>
+<p> This differs in two ways from the <code>--initial</code> option. First, <code>--initial</code> causes all cache files to be deleted. Second, <code>--initial</code> forces the management server to re-read the global configuration file and construct a new cache. </p>
+<p> If the management server cannot find a global configuration file, then the <code>--reload</code> option is ignored. </p>
 <p> This option was introduced in MySQL Cluster NDB 6.4.0.</dl>
 <dl>
-<dd>* <code>&#8211;nowait-nodes</code> </dd>
+<dd>* <code>--nowait-nodes</code> </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Version Introduced</code> </td>
@@ -288,7 +288,7 @@ description: "ndb_mgmd – the MySQL Cluster management server daemon"
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -339,14 +339,14 @@ HostName = 192.168.0.201</pre>
 <dd>
 <pre>shell&gt; <code>ndb_mgmd --ndb-nodeid=10 --nowait-nodes=11</code></pre>
 </dd></dl>
-<p> As shown in the preceding example, when using <code>&#8211;nowait-nodes</code>, you must also use the <code>&#8211;ndb-nodeid</code> option to specify the node ID of this <code>ndb_mgmd</code> process. </p>
+<p> As shown in the preceding example, when using <code>--nowait-nodes</code>, you must also use the <code>--ndb-nodeid</code> option to specify the node ID of this <code>ndb_mgmd</code> process. </p>
 <p> You can then start each of the cluster&#8217;s data nodes in the usual way. If you wish to start and use the second management server in addition to the first management server at a later time without restarting the data nodes, you must start each data node with a connectstring that references both management servers, like this: </p>
 <dl>
 <dd>
 <pre>shell&gt; <code>ndbd -c 192.168.0.150,192.168.0.151</code></pre>
 </dd></dl>
 <p> The same is true with regard to the connectstring used with any <code>mysqld</code> processes that you wish to start as MySQL Cluster SQL nodes connected to this cluster. See Section 17.3.2.3, lqThe MySQL Cluster Connectstringrq, for more information. </p>
-<p> When used with <code>ndb_mgmd</code>, this option affects the behavior of the management node with regard to other management nodes only. Do not confuse it with the <code>&#8211;nowait-nodes</code> option used with <code>ndbd</code> (or <code>ndbmtd</code> in MySQL Cluster NDB 7.0 and later) to allow a cluster to start with fewer than its full complement of data nodes; when used with data nodes, this option affects their behavior only with regard to other data nodes. </p>
+<p> When used with <code>ndb_mgmd</code>, this option affects the behavior of the management node with regard to other management nodes only. Do not confuse it with the <code>--nowait-nodes</code> option used with <code>ndbd</code> (or <code>ndbmtd</code> in MySQL Cluster NDB 7.0 and later) to allow a cluster to start with fewer than its full complement of data nodes; when used with data nodes, this option affects their behavior only with regard to other data nodes. </p>
 <p> Multiple management node IDs may be passed to this option as a comma-separated list. Each node ID must be no less than 1 and no greater than 255. In practice, it is quite rare to use more than two management servers for the same MySQL Cluster (or to have any need for doing so); in most cases you need to pass to this option only the single node ID for the one management server that you do not wish to use when starting the cluster. </p>
 <dl>
 <dd> <code>Note</code> <br/>

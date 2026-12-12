@@ -4,6 +4,7 @@ name: "ncl_mapiqd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapiqd/"
+description: "MAPIQD - Terminates a string of calls to MAPITD."
 ---
 
 MAPIQD - Terminates a string of calls to MAPITD. 

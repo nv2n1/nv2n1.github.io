@@ -4,6 +4,7 @@ name: "go-testfunc"
 section: "7"
 letter: "g"
 url: "/docs/linux/man/7-go-testfunc/"
+description: "go - tool for managing Go source code"
 ---
 
 go - tool for managing Go source code

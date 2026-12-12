@@ -24,8 +24,7 @@ int delete_module(const char *name, int flags);
 <dd> Otherwise, if the reference count for the module (i.e., the number of processes currently using the module) is zero, then the module is immediately unloaded.</dd>
 <dt>3.</dt>
 <dd> If a module has a nonzero reference count, then the behavior depends on the bits set in <i>flags</i>. In normal usage (see NOTES), the <code>O_NONBLOCK</code> flag is always specified, and the <code>O_TRUNC</code> flag may additionally be specified.</dd>
-<dt>
-</dt><dd> The various combinations for <i>flags</i> have the following effect:</dd>
+<dd> The various combinations for <i>flags</i> have the following effect:</dd>
 <dl>
 <dl>
 <dt><code>flags == O_NONBLOCK</code></dt>

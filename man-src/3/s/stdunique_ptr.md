@@ -4,6 +4,7 @@ name: "stdunique_ptr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdunique_ptr/"
+description: "std::unique_ptr<T,Deleter>::~unique_ptr - std::unique_ptr<T,Deleter>::~unique_ptr"
 ---
 
 std::unique_ptr&lt;T,Deleter&gt;::~unique_ptr - std::unique_ptr&lt;T,Deleter&gt;::~unique_ptr
@@ -38,6 +39,6 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;not empty 
-&nbsp;<wbr>&nbsp;[deleter called] 
-&nbsp;<wbr>&nbsp;empty
+&nbsp;&nbsp;not empty 
+&nbsp;&nbsp;[deleter called] 
+&nbsp;&nbsp;empty

@@ -15,17 +15,17 @@ description: "ideviceimagemounter – Mount disk images on the device."
 <p> Mounts the specified disk image on the device. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> enable communication debugging.</dd>
-<dt><code>-u, &#8211;udid UDID</code></dt>
+<dt><code>-u, --udid UDID</code></dt>
 <dd> target specific device by its 40-digit device UDID.</dd>
-<dt><code>-l, &#8211;list</code></dt>
+<dt><code>-l, --list</code></dt>
 <dd> list mount information</dd>
-<dt><code>-t, &#8211;imagetype NAME</code></dt>
+<dt><code>-t, --imagetype NAME</code></dt>
 <dd> the image type to use, default is &#8216;Developer&#8217;</dd>
-<dt><code>-x, &#8211;xml</code></dt>
+<dt><code>-x, --xml</code></dt>
 <dd> use XML output</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> prints usage information</dd>
 <dt><code>IMAGE_FILE</code></dt>
 <dd> the image filename to mount</dd>

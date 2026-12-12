@@ -4,6 +4,7 @@ name: "ncl_pcsetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_pcsetc/"
+description: "PCSETC - Gives a new character value to a specified internal parameter."
 ---
 
 PCSETC - Gives a new character value to a specified internal parameter.

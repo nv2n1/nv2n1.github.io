@@ -16,8 +16,7 @@ description: "gethostid, sethostid – get or set the unique identifier of the c
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>gethostid</code>():</p>
 <dl>
-<dt>
-</dt><dd> _BSD_SOURCE || _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500</dd></dl>
+<dd> _BSD_SOURCE || _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500</dd></dl>
 <p> <code>sethostid</code>(): </p>
 <pre><code>
 Since glibc 2.21 : _DEFAULT_SOURCE

@@ -20,8 +20,7 @@ description: "ginq_colr_rep (Inquire color representation) – retrieves the col
 <dt>type</dt>
 <dd>(Input) &#8211; Specifies whether the returned color values are the ones that were specified by a call to gset_colr_rep or whether they are the color values that are actually being used on the specified workstation (frequently a workstation will not be able to represent a requested color value precisely).</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>GINQ_SET</dt>
 <dd>Returns the color value set for index colr_ind either by default or by a call to gset_colr_rep.</dd>
 <dt>GINQ_REALIZED</dt>

@@ -246,8 +246,7 @@ description: "PDL::QuickStart – Quick introduction to PDL features."
  log( inplace($bigarray) ); # $bigarray changed in situ</pre>
 <p>WARNINGS:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>The usual caveats about duplicate references apply.</dd>
 <dt>2.</dt>
@@ -256,7 +255,7 @@ description: "PDL::QuickStart – Quick introduction to PDL features."
 <dd>Type conversions, such as<tt>&quot;float()&quot;</tt>, may cause hidden copying.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>Ensuring piddleness</h3>
 <p>If you have written a simple function and you don&#8217;t want it to blow up in your face if you pass it a simple number rather than a PDL variable. Simply call the function <i>topdl()</i> first to make it safe. e.g.: </p>

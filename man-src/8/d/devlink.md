@@ -16,21 +16,21 @@ description: "devlink – Devlink tool"
 <p> <code>devlink</code> [ <code>-force</code> ] <code>-batch </code><i>filename</i> </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-V</code>,<code> &#8211;Version</code></dt>
+<dt><code>-V</code>,<code> --Version</code></dt>
 <dd>Print the version of the <code>devlink</code> utility and exit. </dd>
 <dt><code>-b,</code> -batch <code>&lt;FILENAME&gt;</code></dt>
 <dd>Read commands from provided file or standard input and invoke them. First failure will cause termination of devlink. </dd>
 <dt><code>-force</code></dt>
 <dd>Don&#8217;t terminate devlink on errors in batch mode. If there were any errors during execution of the commands, the application return code will be non zero. </dd>
-<dt><code>-n</code>,<code> &#8211;no-nice-names</code></dt>
+<dt><code>-n</code>,<code> --no-nice-names</code></dt>
 <dd>Turn off printing out nice names, for example netdevice ifnames instead of devlink port identification. </dd>
-<dt><code>-j</code>,<code> &#8211;json</code></dt>
+<dt><code>-j</code>,<code> --json</code></dt>
 <dd>Generate JSON output. </dd>
-<dt><code>-p</code>,<code> &#8211;pretty</code></dt>
+<dt><code>-p</code>,<code> --pretty</code></dt>
 <dd>When combined with -j generate a pretty JSON output. </dd>
-<dt><code>-v</code>,<code> &#8211;verbose</code></dt>
+<dt><code>-v</code>,<code> --verbose</code></dt>
 <dd>Turn on verbose output. </dd>
-<dt><code>-s</code>,<code> &#8211;statistics</code></dt>
+<dt><code>-s</code>,<code> --statistics</code></dt>
 <dd>Output statistics. </dd>
 <dt><code>-N,</code> -Netns <code>&lt;NETNSNAME&gt;</code></dt>
 <dd>Switches to the specified network namespace. </dd>

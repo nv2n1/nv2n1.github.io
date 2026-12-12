@@ -13,8 +13,7 @@ description: "sys_flock – flock system call."
 <h2>Arguments</h2>
 <p><i>fd</i></p>
 <dl>
-<dd>
-</dd><dd>the file descriptor to lock.</dd></dl>
+<dd>the file descriptor to lock.</dd></dl>
 <p> <i>cmd</i></p>
 <dl>
 <dd>the type of lock to apply.</dd></dl>

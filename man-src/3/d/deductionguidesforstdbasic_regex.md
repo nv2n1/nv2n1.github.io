@@ -4,6 +4,7 @@ name: "deductionguidesforstdbasic_regex"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-deductionguidesforstdbasic_regex/"
+description: "deductionguidesforstd::basic_regex - deductionguidesforstd::basic_regex"
 ---
 
 deductionguidesforstd::basic_regex - deductionguidesforstd::basic_regex
@@ -19,9 +20,9 @@ This deduction_guide is provided for std::basic_regex to allow deduction from an
 <h2>Example</h2>// Run this code 
 
  
-&nbsp;<wbr>&nbsp;#include &lt;regex&gt; 
-&nbsp;<wbr>&nbsp;#include &lt;vector&gt; 
-&nbsp;<wbr>&nbsp;int main() { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::vector&lt;char&gt; v = {'a', 'b', 'c'}; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::basic_regex re{v.begin(), v.end()}; // uses explicit deduction guide 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;#include &lt;regex&gt; 
+&nbsp;&nbsp;#include &lt;vector&gt; 
+&nbsp;&nbsp;int main() { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::vector&lt;char&gt; v = {'a', 'b', 'c'}; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::basic_regex re{v.begin(), v.end()}; // uses explicit deduction guide 
+&nbsp;&nbsp;}

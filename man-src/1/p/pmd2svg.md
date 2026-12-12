@@ -15,9 +15,9 @@ description: "pmd2svg – manual page for pmd2svg 0.0.3"
 <p> `pmd2svg&#8217; converts Adobe PageMaker documents to SVG.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> show this help message</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show version information and exit</dd></dl>
 <h2>REPORTING BUGS</h2>
 <p> Report bugs to &lt;<a rel="nofollow" href="https://bugs.documentfoundation.org/">https://bugs.documentfoundation.org/</a>&gt;. </p>

@@ -25,8 +25,7 @@ description: "Dpkg::Changelog – base class to implement a changelog parser"
 <dt>$c-&gt;<i>get_parse_errors()</i></dt>
 <dd>Returns all error messages from the last parse run. If called in scalar context returns a human readable string representation. If called in list context returns an array of arrays. Each of these arrays contains</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>1.</dt>
 <dd>a string describing the origin of the data (a filename usually). If the reportfile configuration option was given, its value will be used instead.</dd>
 <dt>2.</dt>
@@ -37,7 +36,7 @@ description: "Dpkg::Changelog – base class to implement a changelog parser"
 <dd>the original line</dd></dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <dt>$c-&gt;set_unparsed_tail($tail)</dt>
 <dd>Add a string representing unparsed lines after the changelog entries. Use undef as <tt>$tail</tt> to remove the unparsed lines currently set.</dd>
 <dt>$c-&gt;<i>get_unparsed_tail()</i></dt>
@@ -51,8 +50,7 @@ description: "Dpkg::Changelog – base class to implement a changelog parser"
 <dt>$c-&gt;save($filename)</dt>
 <dd>Save the changelog in the given file.</dd>
 <dt>$c-&gt;<i>output()</i></dt>
-<dd>
-</dd><dt>&quot;$c&quot;</dt>
+<dt>&quot;$c&quot;</dt>
 <dd>Returns a string representation of the changelog (it&#8217;s a concatenation of the string representation of the individual changelog entries).</dd>
 <dt>$c-&gt;output($fh)</dt>
 <dd>Output the changelog to the given filehandle.</dd>
@@ -60,8 +58,7 @@ description: "Dpkg::Changelog – base class to implement a changelog parser"
 <dd>Returns a Dpkg::Control::Changelog object representing the entries selected by the optional range specifier (see &#8220;RANGE SELECTION&#8221; for details). Returns undef in no entries are matched. </dd>
 <p> The following fields are contained in the object:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>Source</dt>
 <dd>package name (in the first entry)</dd>
 <dt>Version</dt>
@@ -80,7 +77,7 @@ description: "Dpkg::Changelog – base class to implement a changelog parser"
 <dd>content of the the entry/entries</dd></dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <dt>my @controls = $c-&gt;rfc822($range)</dt>
 <dd>Returns a Dpkg::Index containing Dpkg::Control::Changelog objects where each object represents one entry in the changelog that is part of the range requested (see &#8220;RANGE SELECTION&#8221; for details). For the format of such an object see the description of the &#8220;dpkg&#8221; method (while ignoring the remarks about which values are taken from the first entry).</dd></dl>
 <h2>Range Selection</h2>

@@ -15,15 +15,11 @@ description: "edg-mkgridmap.conf – edg-mkgridmap configuration file"
 <p> The file essentially consists of a list of directives composed by a keyword and one or more arguments. Optional arguments are put in square brackets.</p>
 <dl>
 <dt>* <code>group</code> <i></i><i>URI</i><i></i> <i>[lcluser]</i></dt>
-<dd>
-</dd><dt>* <code>default_lcluser</code> <i>default_lcluser</i></dt>
-<dd>
-</dd><dt>* <code>auth</code> <i></i><i>URI</i><i></i></dt>
-<dd>
-</dd><dt>* <code>allow</code>|<code>deny</code> <i>pattern_to_match</i></dt>
-<dd>
-</dd><dt>* <code>gmf_local</code> <i>grid-mapfile-local</i></dt>
-<dd></dd></dl>
+<dt>* <code>default_lcluser</code> <i>default_lcluser</i></dt>
+<dt>* <code>auth</code> <i></i><i>URI</i><i></i></dt>
+<dt>* <code>allow</code>|<code>deny</code> <i>pattern_to_match</i></dt>
+<dt>* <code>gmf_local</code> <i>grid-mapfile-local</i></dt>
+</dl>
 <h2>Example</h2>
 <pre> #### GROUP: group URI [lcluser]
  group <a href="ldaps://grid-vo.infn.it/ou=testbed1,o=infn,c=it">ldaps://grid-vo.infn.it/ou=testbed1,o=infn,c=it</a> .infngrid

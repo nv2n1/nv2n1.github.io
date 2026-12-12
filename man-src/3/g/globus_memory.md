@@ -28,8 +28,7 @@ description: "Memory Pool –"
 <p> Before using any functions associate with a memory structure this function must be called. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>mem_info</i> The memory management datatype<br/>
+<dd> <i>mem_info</i> The memory management datatype<br/>
  <i>node_size</i> The size of the memory to allocated with each pop.<br/>
  <i>node_count</i> The initial number of nodes allocated with the memory management structure. If it is exceeded more will be allocated.</dd></dl>
 <h3>void* globus_memory_pop_node (globus_memory_t *mem_info)</h3>

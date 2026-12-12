@@ -27,38 +27,38 @@ description: "pki-server-upgrade – Tool for upgrading Certificate System serve
 <h2>Options</h2>
 <h3>General options</h3>
 <dl>
-<dt><code>&#8211;silent</code></dt>
+<dt><code>--silent</code></dt>
 <dd>Upgrade in silent mode.</dd>
-<dt><code>&#8211;status</code></dt>
+<dt><code>--status</code></dt>
 <dd>Show upgrade status only <code>without</code> performing the upgrade.</dd>
-<dt><code>&#8211;revert</code></dt>
+<dt><code>--revert</code></dt>
 <dd>Revert the last version.</dd>
-<dt><code>-i, &#8211;instance &lt;instance&gt;</code></dt>
+<dt><code>-i, --instance &lt;instance&gt;</code></dt>
 <dd>Upgrade a specific instance only.</dd>
-<dt><code>-s, &#8211;subsystem &lt;subsystem&gt;</code></dt>
+<dt><code>-s, --subsystem &lt;subsystem&gt;</code></dt>
 <dd>Upgrade a specific subsystem in an instance only.</dd>
-<dt><code>-t, &#8211;instance-type &lt;type&gt;</code></dt>
+<dt><code>-t, --instance-type &lt;type&gt;</code></dt>
 <dd>Upgrade a specific instance type, by the major version number of the Dogtag instance. For example, use 9 for Dogtag 9 instances and 10 for Dogtag 10.</dd>
 <dt><code>-X</code></dt>
 <dd>Show advanced options.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Run in verbose mode.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show this help message. </dd>
 </dl>
 <h3>Advanced options</h3>
 <p>The advanced options circumvent the normal component tracking process by changing the scriptlet order or changing the tracker information. </p>
 <p> <code>WARNING:</code> These options may render the system unusable. </p>
 <dl>
-<dt><code>&#8211;scriptlet-version &lt;version&gt;</code></dt>
+<dt><code>--scriptlet-version &lt;version&gt;</code></dt>
 <dd>Run scriptlets for a specific version only.</dd>
-<dt><code>&#8211;scriptlet-index &lt;index&gt;</code></dt>
+<dt><code>--scriptlet-index &lt;index&gt;</code></dt>
 <dd>Run a specific scriptlet only.</dd>
-<dt><code>&#8211;remove-tracker</code></dt>
+<dt><code>--remove-tracker</code></dt>
 <dd>Remove the tracker.</dd>
-<dt><code>&#8211;reset-tracker</code></dt>
+<dt><code>--reset-tracker</code></dt>
 <dd>Reset the tracker to match the package version.</dd>
-<dt><code>&#8211;set-tracker &lt;version&gt;</code></dt>
+<dt><code>--set-tracker &lt;version&gt;</code></dt>
 <dd>Set the tracker to a specific version. </dd>
 </dl>
 <h2>Operations</h2>
@@ -68,20 +68,20 @@ description: "pki-server-upgrade – Tool for upgrading Certificate System serve
 <p> If there is an error, it will stop and show the error.</p>
 <h3>Silent mode</h3>
 <p>The upgrade process can also be done silently without user interaction: </p>
-<p> <code>% pki-server-upgrade &#8211;silent</code> </p>
+<p> <code>% pki-server-upgrade --silent</code> </p>
 <p> If there is an error, the upgrade process will stop for that particular instance/subsystem. Other instances/subsystems will continue to be upgraded.</p>
 <h3>Checking upgrade status</h3>
 <p>It is possible to check the status of a running upgrade process. </p>
-<p> <code>% pki-server-upgrade &#8211;status</code></p>
+<p> <code>% pki-server-upgrade --status</code></p>
 <h3>Troubleshooting</h3>
 <p>Check the scriptlet to see which operations are being executed. Once the error is identified and corrected, the upgrade can be resumed by re-running <code>pki-server-upgrade</code>. </p>
 <p> If necessary, the upgrade can be run in verbose mode: </p>
-<p> <code>% pki-server-upgrade &#8211;verbose</code> </p>
+<p> <code>% pki-server-upgrade --verbose</code> </p>
 <p> It is possible to rerun a failed script by itself, specifying the instance and subsystem, version, and scriptlet index: </p>
-<p> <code>% pki-server-upgrade &#8211;instance pki-tomcat &#8211;subsystem ca &#8211;scriptlet-version 10.0.1 &#8211;scriptlet-index 1</code></p>
+<p> <code>% pki-server-upgrade --instance pki-tomcat --subsystem ca --scriptlet-version 10.0.1 --scriptlet-index 1</code></p>
 <h3>Reverting an upgrade</h3>
 <p>If necessary, the upgrade can be reverted: </p>
-<p> <code>% pki-server-upgrade &#8211;revert</code> </p>
+<p> <code>% pki-server-upgrade --revert</code> </p>
 <p> Files and folders that were created by the scriptlet will be removed. Files and folders that were modified or removed by the scriptlet will be restored.</p>
 <h2>Files</h2>
 <p><i>/usr/sbin/pki-server-upgrade</i></p>

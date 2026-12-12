@@ -23,10 +23,8 @@ description: "lpr – print files"
 <dt><code>-H </code><i>server</i>[<code>:</code><i>port</i>]</dt>
 <dd> Specifies an alternate server.</dd>
 <dt><code>-C &quot;</code><i>name</i><code>&quot;</code></dt>
-<dd>
-</dd><dt><code>-J &quot;</code><i>name</i><code>&quot;</code></dt>
-<dd>
-</dd><dt><code>-T &quot;</code><i>name</i><code>&quot;</code></dt>
+<dt><code>-J &quot;</code><i>name</i><code>&quot;</code></dt>
+<dt><code>-T &quot;</code><i>name</i><code>&quot;</code></dt>
 <dd> Sets the job name/title.</dd>
 <dt><code>-P </code><i>destination</i>[<code>/</code><i>instance</i>]</dt>
 <dd> Prints files to the named printer.</dd>
@@ -64,10 +62,8 @@ description: "lpr – print files"
 <dt><code>-o orientation-requested=6</code></dt>
 <dd> Prints the job in reverse portrait (rotated 180 degrees).</dd>
 <dt><code>-o print-quality=3</code></dt>
-<dd>
-</dd><dt><code>-o print-quality=4</code></dt>
-<dd>
-</dd><dt><code>-o print-quality=5</code></dt>
+<dt><code>-o print-quality=4</code></dt>
+<dt><code>-o print-quality=5</code></dt>
 <dd> Specifies the output quality &#8211; draft (3), normal (4), or best (5).</dd>
 <dt><code>-o sides=one-sided</code></dt>
 <dd> Prints on one side of the paper.</dd>

@@ -17,27 +17,24 @@ description: "xine-config – script to get information about the installed vers
 <h2>OPTIONS</h2>
 <p> <i>xine-config</i> accepts the following options, passing them on (possibly modified) to <i>pkg-config libxine</i>:</p>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> &#8211;modversion<br/>
  Print the currently installed version of <i>libxine</i> on the standard output.</dd>
-<dt><code>&#8211;libs</code></dt>
-<dd>
-</dd><dt> <code>&#8211;cflags</code> </dt>
-<dt> <code>&#8211;objcflags</code></dt>
+<dt><code>--libs</code></dt>
+<dt> <code>--cflags</code> </dt>
+<dt> <code>--objcflags</code></dt>
 <dd>Passed on unmodified.<br/>
  Print the compiler flags (for C and Objective C, respectively) that are necessary to compile a program that uses <i>libxine</i>.</dd>
-<dt><code>&#8211;bindir</code></dt>
-<dd>
-</dd><dt> <code>&#8211;plugindir</code> </dt>
-<dt> <code>&#8211;datadir</code> </dt>
-<dt> <code>&#8211;scriptdir</code> </dt>
-<dt> <code>&#8211;localedir</code> &#8211;variable=&#8230;</dt>
-<dd>
-</dd><dd>Print the directory where, respectively, <i>libxine</i> binaries, plugins, data files, scripts and locale data are stored/expected.</dd>
-<dt><code>&#8211;prefix=PREFIX</code></dt>
+<dt><code>--bindir</code></dt>
+<dt> <code>--plugindir</code> </dt>
+<dt> <code>--datadir</code> </dt>
+<dt> <code>--scriptdir</code> </dt>
+<dt> <code>--localedir</code> &#8211;variable=&#8230;</dt>
+<dd>Print the directory where, respectively, <i>libxine</i> binaries, plugins, data files, scripts and locale data are stored/expected.</dd>
+<dt><code>--prefix=PREFIX</code></dt>
 <dd> &#8211;define-variable=prefix=PREFIX<br/>
  If specified, use PREFIX instead of the installation prefix that <i>xine-lib</i> was built with. This option is also used for the exec prefix if &#8211;exec-prefix was not specified. </dd>
-<dt><code>&#8211;exec-prefix=PREFIX</code></dt>
+<dt><code>--exec-prefix=PREFIX</code></dt>
 <dd> &#8211;define-variable=exec_prefix=PREFIX<br/>
  If specified, use PREFIX instead of the installation exec prefix that <i>xine-lib</i> was built with.</dd></dl>
 <h2>SEE ALSO</h2>

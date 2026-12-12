@@ -5,6 +5,7 @@ name: "cpanel_json_xs"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cpanel_json_xs/"
+description: "cpanel_json_xs - Cpanel::JSON::XS commandline utility"
 ---
 
 cpanel_json_xs - Cpanel::JSON::XS commandline utility 
@@ -32,23 +33,15 @@ cpanel_json_xs[-v][-f inputformat][-t outputformat]
 </dd><dl>
 <dl>
 <dt>json - a json text encoded, either utf-8, utf16-be/le, utf32-be/le
-</dt><dd>
-</dd><dt>storable - a Storable frozen value
-</dt><dd>
-</dd><dt>storable-file - a Storable file (Storable has two incompatible formats)
-</dt><dd>
-</dd><dt>bencode - use Convert::Bencode, if available (used by torrent files, among others)
-</dt><dd>
-</dd><dt>clzf - Compress::LZF format (requires that module to be installed)
-</dt><dd>
-</dd><dt>eval - evaluate the given code as (non-utf-8) Perl, basically the reverse of &quot;-t dump&quot;
-</dt><dd>
-</dd><dt>yaml - YAML (avoid at all costs, requires the YAML module :)
-</dt><dd>
-</dd><dt>string - do not attempt to decode the file data
-</dt><dd>
-</dd><dt>none - nothing is read, creates an &quot;undef&quot; scalar - mainly useful with &quot;-e&quot;
-</dt><dd></dd></dl>
+</dt><dt>storable - a Storable frozen value
+</dt><dt>storable-file - a Storable file (Storable has two incompatible formats)
+</dt><dt>bencode - use Convert::Bencode, if available (used by torrent files, among others)
+</dt><dt>clzf - Compress::LZF format (requires that module to be installed)
+</dt><dt>eval - evaluate the given code as (non-utf-8) Perl, basically the reverse of &quot;-t dump&quot;
+</dt><dt>yaml - YAML (avoid at all costs, requires the YAML module :)
+</dt><dt>string - do not attempt to decode the file data
+</dt><dt>none - nothing is read, creates an &quot;undef&quot; scalar - mainly useful with &quot;-e&quot;
+</dt></dl>
 </dl>
 
 <dl>
@@ -61,30 +54,18 @@ cpanel_json_xs[-v][-f inputformat][-t outputformat]
 </dd><dl>
 <dl>
 <dt>json, json-utf-8 - json, utf-8 encoded
-</dt><dd>
-</dd><dt>json-pretty - as above, but pretty-printed
-</dt><dd>
-</dd><dt>json-utf-16le, json-utf-16be - little endian/big endian utf-16
-</dt><dd>
-</dd><dt>json-utf-32le, json-utf-32be - little endian/big endian utf-32
-</dt><dd>
-</dd><dt>storable - a Storable frozen value in network format
-</dt><dd>
-</dd><dt>storable-file - a Storable file in network format (Storable has two incompatible formats)
-</dt><dd>
-</dd><dt>bencode - use Convert::Bencode, if available (used by torrent files, among others)
-</dt><dd>
-</dd><dt>clzf - Compress::LZF format
-</dt><dd>
-</dd><dt>yaml - YAML
-</dt><dd>
-</dd><dt>dump - Data::Dump
-</dt><dd>
-</dd><dt>dumper - Data::Dumper
-</dt><dd>
-</dd><dt>string - writes the data out as if it were a string
-</dt><dd>
-</dd><dt>none - nothing gets written, mainly useful together with &quot;-e&quot;
+</dt><dt>json-pretty - as above, but pretty-printed
+</dt><dt>json-utf-16le, json-utf-16be - little endian/big endian utf-16
+</dt><dt>json-utf-32le, json-utf-32be - little endian/big endian utf-32
+</dt><dt>storable - a Storable frozen value in network format
+</dt><dt>storable-file - a Storable file in network format (Storable has two incompatible formats)
+</dt><dt>bencode - use Convert::Bencode, if available (used by torrent files, among others)
+</dt><dt>clzf - Compress::LZF format
+</dt><dt>yaml - YAML
+</dt><dt>dump - Data::Dump
+</dt><dt>dumper - Data::Dumper
+</dt><dt>string - writes the data out as if it were a string
+</dt><dt>none - nothing gets written, mainly useful together with &quot;-e&quot;
 </dt><dd> Note that Data::Dumper doesn't handle self-referential data structures correctly - use ``dump'' instead.</dd></dl>
 </dl>
 

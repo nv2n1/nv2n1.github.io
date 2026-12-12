@@ -12,4 +12,4 @@ description: "VirtualBox – x86 virtualization solution"
 <h2>DESCRIPTION</h2>
 <p> Oracle VM VirtualBox VM Selector v6.0.2_Ubuntu (C) 2005-2019 Oracle Corporation All rights reserved. </p>
 <p> No special options. </p>
-<p> If you are looking for <code>&#8211;startvm</code> and related options, you need to use VirtualBoxVM. </p>
+<p> If you are looking for <code>--startvm</code> and related options, you need to use VirtualBoxVM. </p>

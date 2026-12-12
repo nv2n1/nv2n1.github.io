@@ -29,8 +29,7 @@ evtest --query /dev/input/eventX &lt;type&gt; &lt;value&gt;
 <p> If evtest does not show any events even though the device is being used, the device may be grabbed by a process (EVIOCGRAB). This is usually the case when debugging a synaptics device from within X. VT switching to a TTY or shutting down the X server terminates this grab and synaptics devices can be debugged. </p>
 <p> The following command shows the processes with an open file descriptor on the device: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 fuser -v /dev/input/eventX
 </pre>
@@ -48,11 +47,9 @@ fuser -v /dev/input/eventX
 <dt> 1.</dt>
 <dd> vojtech [at] suse.cz</dd>
 <dl>
-<dt>
-</dt><dd> mailto:vojtech [at] suse.cz</dd></dl>
+<dd> mailto:vojtech [at] suse.cz</dd></dl>
 <dt> 2.</dt>
 <dd> steve [at] sk2.org</dd>
 <dl>
-<dt>
-</dt><dd> mailto:steve [at] sk2.org</dd></dl>
+<dd> mailto:steve [at] sk2.org</dd></dl>
 </dl>

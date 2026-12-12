@@ -17,10 +17,8 @@ description: "toe – table of (terminfo) entries"
 <dl>
 <dt><code>-a</code></dt>
 <dd> report on all of the terminal databases which ncurses would search, rather than only the first one that it finds.</dd>
-<dt>
-</dt><dd> If the <code>-s</code> is also given, <code>toe</code> adds a column to the report, showing (like <code>conflict</code>(1)) which entries which belong to a given terminal database. An &quot;*&quot; marks entries which differ, and &quot;+&quot; marks equivalent entries.</dd>
-<dt>
-</dt><dd> Without the <code>-s</code> option, <code>toe</code> does not attempt to merge duplicates in its report</dd>
+<dd> If the <code>-s</code> is also given, <code>toe</code> adds a column to the report, showing (like <code>conflict</code>(1)) which entries which belong to a given terminal database. An &quot;*&quot; marks entries which differ, and &quot;+&quot; marks equivalent entries.</dd>
+<dd> Without the <code>-s</code> option, <code>toe</code> does not attempt to merge duplicates in its report</dd>
 <dt><code>-s</code></dt>
 <dd> sort the output by the entry names.</dd>
 <dt><code>-u</code> <i>file</i></dt>
@@ -29,8 +27,7 @@ description: "toe – table of (terminfo) entries"
 <dd> says to write a report to the standard output, listing reverse dependencies in the given terminfo/termcap source file. The report reverses the &#8220;use&#8221; relation: each line consists of the primary name of a terminal that occurs in use capabilities, followed by a colon, followed by the whitespace-separated primary names of all terminals which depend on it, followed by a newline.</dd>
 <dt><code>-v</code><i>n</i></dt>
 <dd> specifies that (verbose) output be written to standard error, showing <code>toe</code>&#8216;s progress.</dd>
-<dt>
-</dt><dd> The optional parameter <i>n</i> is a number from 1 to 10, interpreted as for <code><a href="/docs/linux/man/1-tic/">tic</a></code>(1). If ncurses is built without tracing support, the optional parameter is ignored.</dd>
+<dd> The optional parameter <i>n</i> is a number from 1 to 10, interpreted as for <code><a href="/docs/linux/man/1-tic/">tic</a></code>(1). If ncurses is built without tracing support, the optional parameter is ignored.</dd>
 <dt><code>-V</code></dt>
 <dd> reports the version of ncurses which was used in this program, and exits.</dd></dl>
 <h2>EXAMPLES</h2>

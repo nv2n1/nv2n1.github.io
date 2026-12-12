@@ -13,8 +13,7 @@ description: "ata_scsi_rbuf_get – Map response buffer."
 <h2>Arguments</h2>
 <p><i>cmd</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI command containing buffer to be mapped.</dd></dl>
+<dd>SCSI command containing buffer to be mapped.</dd></dl>
 <p> <i>copy_in</i></p>
 <dl>
 <dd>copy in from user buffer</dd></dl>

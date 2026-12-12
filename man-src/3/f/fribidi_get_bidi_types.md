@@ -5,6 +5,7 @@ name: "fribidi_get_bidi_types"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fribidi_get_bidi_types/"
+description: "fribidi_get_bidi_types - get bidi types for an string of characters"
 ---
 
 fribidi_get_bidi_types - get bidi types for an string of characters 
@@ -15,11 +16,11 @@ fribidi_get_bidi_types - get bidi types for an string of characters
 
  extern void fribidi_get_bidi_types 
  ( 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>const FriBidiChar *str,
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>const FriBidiChar *str,
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>const FriBidiStrIndex len,
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>const FriBidiStrIndex len,
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>FriBidiCharType *btypes
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>FriBidiCharType *btypes
  
  ); </b>
 

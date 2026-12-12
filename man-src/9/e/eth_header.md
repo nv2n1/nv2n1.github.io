@@ -4,6 +4,7 @@ name: "eth_header"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-eth_header/"
+description: "eth_header - create the Ethernet header"
 ---
 
 eth_header - create the Ethernet header
@@ -15,7 +16,7 @@ eth_header - create the Ethernet header
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to alter</dd></dl>
+<dl><dd>buffer to alter</dd></dl>
  
 
  <i>dev</i>

@@ -4,6 +4,7 @@ name: "snd_pcm_sgbuf_get_ptr"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_sgbuf_get_ptr/"
+description: "snd_pcm_sgbuf_get_ptr - Get the virtual address at the corresponding offset"
 ---
 
 snd_pcm_sgbuf_get_ptr - Get the virtual address at the corresponding offset
@@ -15,7 +16,7 @@ snd_pcm_sgbuf_get_ptr - Get the virtual address at the corresponding offset
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>PCM substream</dd></dl>
+<dl><dd>PCM substream</dd></dl>
  
 
  <i>ofs</i>

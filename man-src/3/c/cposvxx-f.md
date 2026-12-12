@@ -35,7 +35,7 @@ description: "cposvxx.f –"
  errors or warnings, but we cannot make that claim for general
  user-provided factorizations and equilibration factors if they
  differ from what CPOSVXX would itself produce.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Description: </code></p>
 <dl COMPACT>
 <dd>
@@ -67,7 +67,7 @@ description: "cposvxx.f –"
  6. If equilibration was used, the matrix X is premultiplied by
  diag(S) so that it solves the original system before
  equilibration.</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre> Some optional parameters are bundled in the PARAMS array. These
  settings determine how refinement is performed, but often the
  defaults are acceptable. If the defaults are acceptable, users
@@ -341,7 +341,7 @@ description: "cposvxx.f –"
  ERR_BNDS_NORM(:,1) and ERR_BNDS_COMP(:,1). To get information
  about all of the right-hand sides check ERR_BNDS_NORM or
  ERR_BNDS_COMP.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

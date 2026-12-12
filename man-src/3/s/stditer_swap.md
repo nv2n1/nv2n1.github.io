@@ -4,6 +4,7 @@ name: "stditer_swap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stditer_swap/"
+description: "std::iter_swap - std::iter_swap"
 ---
 
 std::iter_swap - std::iter_swap
@@ -40,12 +41,12 @@ constant
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;class ForwardIt1, class ForwardIt2&gt; 
-&nbsp;<wbr>&nbsp;constexpr void iter_swap(ForwardIt1 a, ForwardIt2 b) // constexpr since C++20 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using std::swap; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swap(*a, *b); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt;class ForwardIt1, class ForwardIt2&gt; 
+&nbsp;&nbsp;constexpr void iter_swap(ForwardIt1 a, ForwardIt2 b) // constexpr since C++20 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;using std::swap; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swap(*a, *b); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -81,12 +82,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Before sort: -7 6 2 4 -1 6 -9 -1 2 -5 10 -9 -5 -3 -5 -3 6 6 1 8 
-&nbsp;<wbr>&nbsp;After sort: -9 -9 -7 -5 -5 -5 -3 -3 -1 -1 1 2 2 4 6 6 6 6 8 10
+&nbsp;&nbsp;Before sort: -7 6 2 4 -1 6 -9 -1 2 -5 10 -9 -5 -3 -5 -3 6 6 1 8 
+&nbsp;&nbsp;After sort: -9 -9 -7 -5 -5 -5 -3 -3 -1 -1 1 2 2 4 6 6 6 6 8 10
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps the values of two objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps the values of two objects 
 swap <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps two ranges of elements 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps two ranges of elements 
 swap_ranges <i>(function template)</i> 

@@ -5,6 +5,7 @@ name: "lrztar"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-lrztar/"
+description: "lrztar - Directory wrapper for lrzip"
 ---
 
 lrztar - Directory wrapper for lrzip 

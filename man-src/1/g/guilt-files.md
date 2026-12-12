@@ -16,16 +16,13 @@ description: "guilt-files – Print the list of files that the topmost patch cha
 <h2>OPTIONS</h2>
 <p> -v</p>
 <dl>
-<dt>
-</dt><dd> Verbose output</dd></dl>
+<dd> Verbose output</dd></dl>
 <p> -a</p>
 <dl>
-<dt>
-</dt><dd> List all files in all applied patches</dd></dl>
+<dd> List all files in all applied patches</dd></dl>
 <p> -l</p>
 <dl>
-<dt>
-</dt><dd> Add patch name to the output</dd></dl>
+<dd> Add patch name to the output</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[][1]&gt;</p>
 <h2>DOCUMENTATION</h2>
@@ -37,6 +34,5 @@ description: "guilt-files – Print the list of files that the topmost patch cha
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 </dl>

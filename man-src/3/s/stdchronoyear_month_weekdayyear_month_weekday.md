@@ -4,6 +4,7 @@ name: "stdchronoyear_month_weekdayyear_month_weekday"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoyear_month_weekdayyear_month_weekday/"
+description: "std::chrono::year_month_weekday::year_month_weekday - std::chrono::year_month_weekday::year_month_weekday"
 ---
 
 std::chrono::year_month_weekday::year_month_weekday - std::chrono::year_month_weekday::year_month_weekday
@@ -31,5 +32,5 @@ A year_month_weekday can also be created by combining one of the partial-date ty
 <h2>See also</h2>
 
 operator/ conventional syntax for Gregorian calendar date creation 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 (C++20) 

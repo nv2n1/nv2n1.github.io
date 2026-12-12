@@ -16,14 +16,12 @@ description: "getdns_context, getdns_context_create, getdns_context_create_with_
 <p> getdns_return_t<br/>
  <code>getdns_context_create</code> (getdns_context ** context,</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  int set_from_os)</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_context_create_with_memory_functions</code> (getdns_context ** context,</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  int set_from_os,<br/>
  void *(*malloc) (size_t),<br/>
  void *(*realloc) (void *, size_t),<br/>
@@ -31,8 +29,7 @@ description: "getdns_context, getdns_context_create, getdns_context_create_with_
 <p> getdns_return_t<br/>
  <code>getdns_context_create_with_extended_memory_functions</code> (getdns_context **context,</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  int set_from_os,<br/>
  void *userarg,<br/>
  void *(*malloc) (void *userarg, size_t),<br/>
@@ -46,14 +43,12 @@ description: "getdns_context, getdns_context_create, getdns_context_create_with_
 <p> Calls to getdns functions require a DNS context, which is a group of API settings that affect how DNS calls are made. For most applications, a default context is sufficient. </p>
 <p> To create a new DNS context, use the function:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  getdns_return_t <code>getdns_context_create</code> (getdns_context_t *context, bool set_from_os)</dd></dl>
 <p> The call to getdns_context_create immediately returns a context that can be used with other API calls; that context contains the API&#8217;s default values. Most applications will want set_from_os set to true. </p>
 <p> To clean up the context, including cleaning up all outstanding transactions that were called using this context, use the function:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  void <code>getdns_context_destroy</code> (getdns_context_t context)</dd></dl>
 <p> When getdns_context_destroy() returns, the application knows that all outstanding transactions associated with this context will have been called; callbacks that had not been called before getdns_context_destroy() was called will be called with a callback_type of GETDNS_CALLBACK_CANCEL. getdns_context_destroy() returns after all of the needed cleanup is done and callbacks are made. </p>
 <dl>
@@ -76,7 +71,7 @@ description: "getdns_context, getdns_context_create, getdns_context_create_with_
 <p> It is expected that contexts in implementations of the API will not necessarily be thread-safe, but they will not be thread-hostile. A context should not be used by multiple threads: create a new context for use on a different thread. It is just fine for an application to have many contexts, and some DNS-heavy applications will certainly want to have many even if the application uses a single thread. </p>
 <p> When the context is used in the API for the first time and set_from_os is 1, the API starts replacing some of the values with values from the OS, such as those that would be found in <a href="/docs/linux/man/3-res_query/">res_query</a>(3), /etc/resolv.conf, and so on, then proceeds with the new function. Some advanced users will not want the API to change the values to the OS&#8217;s defaults; if set_from_os is 0, the API will not do any updates to the initial values based on changes in the OS. For example, this might be useful if the API is acting as a stub resolver that is using a specific upstream recursive resolver chosen by the application, not the one that might come back from DHCP. </p>
 <dl>
-<dt></dt></dl>
+</dl>
 <h2>RETURN VALUES</h2>
 <dd>Upon successful completion each of these functions return <code>GETDNS_RETURN_GOOD</code> , otherwise the following error values are returned: </dd>
 <p> <code>GETDNS_RETURN_GENERIC_ERROR</code> memory allocation failed or some other untoward thing happened while initializing the context </p>

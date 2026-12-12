@@ -5,6 +5,7 @@ name: "ibv_rate_to_mbps"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_rate_to_mbps/"
+description: "ibv_rate_to_mbps - convert IB rate enumeration to Mbit/sec mbps_to_ibv_rate - convert Mbit/sec to an IB rate enumeration"
 ---
 
 ibv_rate_to_mbps - convert IB rate enumeration to Mbit/sec 
@@ -14,8 +15,7 @@ ibv_rate_to_mbps - convert IB rate enumeration to Mbit/sec
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 int ibv_rate_to_mbps(enum ibv_rate rate);
 enum ibv_rate mbps_to_ibv_rate(int mbps);

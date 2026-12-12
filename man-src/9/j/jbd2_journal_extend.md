@@ -13,8 +13,7 @@ description: "jbd2_journal_extend – extend buffer credits."
 <h2>Arguments</h2>
 <p><i>handle</i></p>
 <dl>
-<dd>
-</dd><dd>handle to &#8216;extend&#8217;</dd></dl>
+<dd>handle to &#8216;extend&#8217;</dd></dl>
 <p> <i>nblocks</i></p>
 <dl>
 <dd>nr blocks to try to extend by.</dd></dl>

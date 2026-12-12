@@ -34,7 +34,7 @@ ZHESV_ROOK computes the solution to a system of linear equations A * X = B for H
  pivoting method.
  The factored form of A is then used to solve the system
  of equations A * X = B by calling ZHETRS_ROOK (uses BLAS 2).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -112,7 +112,7 @@ ZHESV_ROOK computes the solution to a system of linear equations A * X = B for H
  &gt; 0: if INFO = i, D(i,i) is exactly zero. The factorization
  has been completed, but the block diagonal matrix D is
  exactly singular, so the solution could not be computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

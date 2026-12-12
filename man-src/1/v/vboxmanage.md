@@ -13,8 +13,7 @@ description: "VBoxManage – x86 virtualization solution"
 <p> Oracle VM VirtualBox Command Line Management Interface (C) 2005-2019 Oracle Corporation All rights reserved. </p>
 <p> Usage:</p>
 <dl>
-<dt>
-</dt><dd> VBoxManage [&lt;general option&gt;] &lt;command&gt;</dd></dl>
+<dd> VBoxManage [&lt;general option&gt;] &lt;command&gt;</dd></dl>
 <p> General Options:</p>
 <dl>
 <dt>[-v|&#8211;version]</dt>
@@ -23,8 +22,7 @@ description: "VBoxManage – x86 virtualization solution"
 <dd> suppress the logo</dd>
 <dt>[&#8211;settingspw &lt;pw&gt;]</dt>
 <dd> provide the settings password</dd>
-<dt>
-</dt><dd> [&#8211;settingspwfile &lt;file&gt;] provide a file containing the settings password [@&lt;response-file&gt;] load arguments from the given response file (bourne style)</dd></dl>
+<dd> [&#8211;settingspwfile &lt;file&gt;] provide a file containing the settings password [@&lt;response-file&gt;] load arguments from the given response file (bourne style)</dd></dl>
 <p> Commands:</p>
 <dl>
 <dt>list [&#8211;long|-l] [&#8211;sorted|-s]</dt>
@@ -34,13 +32,13 @@ description: "VBoxManage – x86 virtualization solution"
 <dt>showvminfo</dt>
 <dd> &lt;uuid|vmname&gt; [&#8211;details] [&#8211;machinereadable]</dd>
 <dt>showvminfo</dt>
-<dd> &lt;uuid|vmname&gt; <code>&#8211;log</code> &lt;idx&gt;</dd>
+<dd> &lt;uuid|vmname&gt; <code>--log</code> &lt;idx&gt;</dd>
 <dt>registervm</dt>
 <dd> &lt;filename&gt;</dd>
 <dt>unregistervm</dt>
 <dd> &lt;uuid|vmname&gt; [&#8211;delete]</dd>
 <dt>createvm</dt>
-<dd> <code>&#8211;name</code> &lt;name&gt; [&#8211;groups &lt;group&gt;, &#8230;] [&#8211;ostype &lt;ostype&gt;] [&#8211;register] [&#8211;basefolder &lt;path&gt;] [&#8211;uuid &lt;uuid&gt;] [&#8211;default]</dd>
+<dd> <code>--name</code> &lt;name&gt; [&#8211;groups &lt;group&gt;, &#8230;] [&#8211;ostype &lt;ostype&gt;] [&#8211;register] [&#8211;basefolder &lt;path&gt;] [&#8211;uuid &lt;uuid&gt;] [&#8211;default]</dd>
 <dt>modifyvm</dt>
 <dd> &lt;uuid|vmname&gt; [&#8211;name &lt;name&gt;] [&#8211;groups &lt;group&gt;, &#8230;] [&#8211;description &lt;desc&gt;] [&#8211;ostype &lt;ostype&gt;] [&#8211;iconfile &lt;filename&gt;] [&#8211;memory &lt;memorysize in MB&gt;] [&#8211;pagefusion on|off] [&#8211;vram &lt;vramsize in MB&gt;] [&#8211;acpi on|off] [&#8211;pciattach 03:04.0] [&#8211;pciattach 03:04.0@02:01.0] [&#8211;pcidetach 03:04.0] [&#8211;ioapic on|off] [&#8211;hpet on|off] [&#8211;triplefaultreset on|off] [&#8211;apic on|off] [&#8211;x2apic on|off] [&#8211;paravirtprovider none|default|legacy|minimal|</dd>
 <dt>hyperv|kvm]</dt>
@@ -72,13 +70,12 @@ description: "VBoxManage – x86 virtualization solution"
 <dt>keepdisknames|keephwuuids]</dt>
 <dd> [&#8211;name &lt;name&gt;] [&#8211;groups &lt;group&gt;, &#8230;] [&#8211;basefolder &lt;basefolder&gt;] [&#8211;uuid &lt;uuid&gt;] [&#8211;register]</dd>
 <dt>movevm</dt>
-<dd> &lt;uuid|vmname&gt; <code>&#8211;type</code> basic [&#8211;folder &lt;path&gt;]</dd>
+<dd> &lt;uuid|vmname&gt; <code>--type</code> basic [&#8211;folder &lt;path&gt;]</dd>
 <dt>import</dt>
 <dd> &lt;ovfname/ovaname&gt; [&#8211;dry-run|-n] [&#8211;options keepallmacs|keepnatmacs|importtovdi] [more options] (run with <code>-n</code> to have options displayed</dd>
-<dt>
-</dt><dd> for a particular OVF)</dd>
+<dd> for a particular OVF)</dd>
 <dt>export</dt>
-<dd> &lt;machines&gt; <code>&#8211;output</code>|-o &lt;name&gt;.&lt;ovf/ova/tar.gz&gt; [&#8211;legacy09|&#8211;ovf09|&#8211;ovf10|&#8211;ovf20|&#8211;opc10] [&#8211;manifest] [&#8211;iso] [&#8211;options manifest|iso|nomacs|nomacsbutnat] [&#8211;vsys &lt;number of virtual system&gt;]</dd>
+<dd> &lt;machines&gt; <code>--output</code>|-o &lt;name&gt;.&lt;ovf/ova/tar.gz&gt; [&#8211;legacy09|&#8211;ovf09|&#8211;ovf10|&#8211;ovf20|&#8211;opc10] [&#8211;manifest] [&#8211;iso] [&#8211;options manifest|iso|nomacs|nomacsbutnat] [&#8211;vsys &lt;number of virtual system&gt;]</dd>
 <dt>[&#8211;vmname &lt;name&gt;]</dt>
 <dd> [&#8211;product &lt;product name&gt;] [&#8211;producturl &lt;product url&gt;] [&#8211;vendor &lt;vendor name&gt;] [&#8211;vendorurl &lt;vendor url&gt;] [&#8211;version &lt;version info&gt;] [&#8211;description &lt;description info&gt;] [&#8211;eula &lt;license text&gt;] [&#8211;eulafile &lt;filename&gt;]</dd>
 <dt>[&#8211;cloud &lt;number of virtual system&gt;]</dt>
@@ -101,11 +98,11 @@ description: "VBoxManage – x86 virtualization solution"
 <dd> [&lt;xorigin&gt; &lt;yorigin&gt;]]] |</dd>
 <dt>setscreenlayout &lt;display&gt; on|primary &lt;xorigin&gt; &lt;yorigin&gt; &lt;xres&gt; &lt;yres&gt; &lt;bpp&gt; | off</dt>
 <dd> screenshotpng &lt;file&gt; [display] | recording on|off | recording screens all|none|&lt;screen&gt;,[&lt;screen&gt;&#8230;] | recording filename &lt;file&gt; | recording videores &lt;width&gt;x&lt;height&gt; | recording videorate &lt;rate&gt; | recording videofps &lt;fps&gt; | recording maxtime &lt;s&gt; | recording maxfilesize &lt;MB&gt; | setcredentials &lt;username&gt;</dd>
-<dt><code>&#8211;passwordfile</code> &lt;file&gt; | &lt;password&gt;</dt>
+<dt><code>--passwordfile</code> &lt;file&gt; | &lt;password&gt;</dt>
 <dd> &lt;domain&gt; [&#8211;allowlocallogon &lt;yes|no&gt;] |</dd>
-<dt>teleport <code>&#8211;host</code> &lt;name&gt; <code>&#8211;port</code> &lt;port&gt;</dt>
+<dt>teleport <code>--host</code> &lt;name&gt; <code>--port</code> &lt;port&gt;</dt>
 <dd> [&#8211;maxdowntime &lt;msec&gt;] [&#8211;passwordfile &lt;file&gt; |</dd>
-<dt><code>&#8211;password</code> &lt;password&gt;] |</dt>
+<dt><code>--password</code> &lt;password&gt;] |</dt>
 <dd> plugcpu &lt;id&gt; | unplugcpu &lt;id&gt; | cpuexecutioncap &lt;1-100&gt; webcam &lt;attach [path [settings]]&gt; | &lt;detach [path]&gt; | &lt;list&gt; addencpassword &lt;id&gt;</dd>
 <dt>&lt;password file&gt;|-</dt>
 <dd> [&#8211;removeonsuspend &lt;yes|no&gt;]</dd>
@@ -128,29 +125,27 @@ description: "VBoxManage – x86 virtualization solution"
 <dt>closemedium</dt>
 <dd> [disk|dvd|floppy] &lt;uuid|filename&gt; [&#8211;delete]</dd>
 <dt>storageattach</dt>
-<dd> &lt;uuid|vmname&gt; <code>&#8211;storagectl</code> &lt;name&gt; [&#8211;port &lt;number&gt;] [&#8211;device &lt;number&gt;] [&#8211;type dvddrive|hdd|fdd] [&#8211;medium none|emptydrive|additions|</dd>
+<dd> &lt;uuid|vmname&gt; <code>--storagectl</code> &lt;name&gt; [&#8211;port &lt;number&gt;] [&#8211;device &lt;number&gt;] [&#8211;type dvddrive|hdd|fdd] [&#8211;medium none|emptydrive|additions|</dd>
 <dt>&lt;uuid|filename&gt;|host:&lt;drive&gt;|iscsi]</dt>
 <dd> [&#8211;mtype normal|writethrough|immutable|shareable|</dd>
 <dt>readonly|multiattach]</dt>
 <dd> [&#8211;comment &lt;text&gt;] [&#8211;setuuid &lt;uuid&gt;] [&#8211;setparentuuid &lt;uuid&gt;] [&#8211;passthrough on|off] [&#8211;tempeject on|off] [&#8211;nonrotational on|off] [&#8211;discard on|off] [&#8211;hotpluggable on|off] [&#8211;bandwidthgroup &lt;name&gt;] [&#8211;forceunmount] [&#8211;server &lt;name&gt;|&lt;ip&gt;] [&#8211;target &lt;target&gt;] [&#8211;tport &lt;port&gt;] [&#8211;lun &lt;lun&gt;] [&#8211;encodedlun &lt;lun&gt;] [&#8211;username &lt;username&gt;] [&#8211;password &lt;password&gt;] [&#8211;passwordfile &lt;file&gt;] [&#8211;initiator &lt;initiator&gt;] [&#8211;intnet]</dd>
 <dt>storagectl</dt>
-<dd> &lt;uuid|vmname&gt; <code>&#8211;name</code> &lt;name&gt; [&#8211;add ide|sata|scsi|floppy|sas|usb|pcie] [&#8211;controller LSILogic|LSILogicSAS|BusLogic|</dd>
+<dd> &lt;uuid|vmname&gt; <code>--name</code> &lt;name&gt; [&#8211;add ide|sata|scsi|floppy|sas|usb|pcie] [&#8211;controller LSILogic|LSILogicSAS|BusLogic|</dd>
 <dt>IntelAHCI|PIIX3|PIIX4|ICH6|I82078|</dt>
 <dd> [ USB|NVMe] [&#8211;portcount &lt;1-n&gt;] [&#8211;hostiocache on|off] [&#8211;bootable on|off] [&#8211;rename &lt;name&gt;] [&#8211;remove]</dd>
 <dt>bandwidthctl</dt>
-<dd> &lt;uuid|vmname&gt; add &lt;name&gt; <code>&#8211;type</code> disk|network</dd>
-<dt><code>&#8211;limit</code> &lt;megabytes per second&gt;[k|m|g|K|M|G] |</dt>
+<dd> &lt;uuid|vmname&gt; add &lt;name&gt; <code>--type</code> disk|network</dd>
+<dt><code>--limit</code> &lt;megabytes per second&gt;[k|m|g|K|M|G] |</dt>
 <dd> set &lt;name&gt;</dd>
-<dt><code>&#8211;limit</code> &lt;megabytes per second&gt;[k|m|g|K|M|G] |</dt>
+<dt><code>--limit</code> &lt;megabytes per second&gt;[k|m|g|K|M|G] |</dt>
 <dd> remove &lt;name&gt; | list [&#8211;machinereadable] (limit units: k=kilobit, m=megabit, g=gigabit,</dd>
-<dt>
-</dt><dd> K=kilobyte, M=megabyte, G=gigabyte)</dd>
+<dd> K=kilobyte, M=megabyte, G=gigabyte)</dd>
 <dt>showmediuminfo</dt>
 <dd> [disk|dvd|floppy] &lt;uuid|filename&gt;</dd>
 <dt>createmedium</dt>
-<dd> [disk|dvd|floppy] <code>&#8211;filename</code> &lt;filename&gt; [&#8211;size &lt;megabytes&gt;|&#8211;sizebyte &lt;bytes&gt;] [&#8211;diffparent &lt;uuid&gt;|&lt;filename&gt; [&#8211;format VDI|VMDK|VHD] (default: VDI) [&#8211;variant Standard,Fixed,Split2G,Stream,ESX,</dd>
-<dt>
-</dt><dd> Formatted]</dd>
+<dd> [disk|dvd|floppy] <code>--filename</code> &lt;filename&gt; [&#8211;size &lt;megabytes&gt;|&#8211;sizebyte &lt;bytes&gt;] [&#8211;diffparent &lt;uuid&gt;|&lt;filename&gt; [&#8211;format VDI|VMDK|VHD] (default: VDI) [&#8211;variant Standard,Fixed,Split2G,Stream,ESX,</dd>
+<dd> Formatted]</dd>
 <dt>modifymedium</dt>
 <dd> [disk|dvd|floppy] &lt;uuid|filename&gt; [&#8211;type normal|writethrough|immutable|shareable|</dd>
 <dt>readonly|multiattach]</dt>
@@ -178,15 +173,15 @@ description: "VBoxManage – x86 virtualization solution"
 <dt>setproperty</dt>
 <dd> machinefolder default|&lt;folder&gt; | hwvirtexclusive on|off | vrdeauthlibrary default|&lt;library&gt; | websrvauthlibrary default|null|&lt;library&gt; | vrdeextpack null|&lt;library&gt; | autostartdbpath null|&lt;folder&gt; | loghistorycount &lt;value&gt; defaultfrontend default|&lt;name&gt; logginglevel &lt;log setting&gt; proxymode system|noproxy|manual proxyurl &lt;url&gt;</dd>
 <dt>usbfilter</dt>
-<dd> add &lt;index,0-N&gt; <code>&#8211;target</code> &lt;uuid|vmname&gt;|global <code>&#8211;name</code> &lt;string&gt; <code>&#8211;action</code> ignore|hold (global filters only) [&#8211;active yes|no] (yes) [&#8211;vendorid &lt;XXXX&gt;] (null) [&#8211;productid &lt;XXXX&gt;] (null) [&#8211;revision &lt;IIFF&gt;] (null) [&#8211;manufacturer &lt;string&gt;] (null) [&#8211;product &lt;string&gt;] (null) [&#8211;remote yes|no] (null, VM filters only) [&#8211;serialnumber &lt;string&gt;] (null) [&#8211;maskedinterfaces &lt;XXXXXXXX&gt;]</dd>
+<dd> add &lt;index,0-N&gt; <code>--target</code> &lt;uuid|vmname&gt;|global <code>--name</code> &lt;string&gt; <code>--action</code> ignore|hold (global filters only) [&#8211;active yes|no] (yes) [&#8211;vendorid &lt;XXXX&gt;] (null) [&#8211;productid &lt;XXXX&gt;] (null) [&#8211;revision &lt;IIFF&gt;] (null) [&#8211;manufacturer &lt;string&gt;] (null) [&#8211;product &lt;string&gt;] (null) [&#8211;remote yes|no] (null, VM filters only) [&#8211;serialnumber &lt;string&gt;] (null) [&#8211;maskedinterfaces &lt;XXXXXXXX&gt;]</dd>
 <dt>usbfilter</dt>
-<dd> modify &lt;index,0-N&gt; <code>&#8211;target</code> &lt;uuid|vmname&gt;|global [&#8211;name &lt;string&gt;] [&#8211;action ignore|hold] (global filters only) [&#8211;active yes|no] [&#8211;vendorid &lt;XXXX&gt;|&quot;&quot;] [&#8211;productid &lt;XXXX&gt;|&quot;&quot;] [&#8211;revision &lt;IIFF&gt;|&quot;&quot;] [&#8211;manufacturer &lt;string&gt;|&quot;&quot;] [&#8211;product &lt;string&gt;|&quot;&quot;] [&#8211;remote yes|no] (null, VM filters only) [&#8211;serialnumber &lt;string&gt;|&quot;&quot;] [&#8211;maskedinterfaces &lt;XXXXXXXX&gt;]</dd>
+<dd> modify &lt;index,0-N&gt; <code>--target</code> &lt;uuid|vmname&gt;|global [&#8211;name &lt;string&gt;] [&#8211;action ignore|hold] (global filters only) [&#8211;active yes|no] [&#8211;vendorid &lt;XXXX&gt;|&quot;&quot;] [&#8211;productid &lt;XXXX&gt;|&quot;&quot;] [&#8211;revision &lt;IIFF&gt;|&quot;&quot;] [&#8211;manufacturer &lt;string&gt;|&quot;&quot;] [&#8211;product &lt;string&gt;|&quot;&quot;] [&#8211;remote yes|no] (null, VM filters only) [&#8211;serialnumber &lt;string&gt;|&quot;&quot;] [&#8211;maskedinterfaces &lt;XXXXXXXX&gt;]</dd>
 <dt>usbfilter</dt>
-<dd> remove &lt;index,0-N&gt; <code>&#8211;target</code> &lt;uuid|vmname&gt;|global</dd>
+<dd> remove &lt;index,0-N&gt; <code>--target</code> &lt;uuid|vmname&gt;|global</dd>
 <dt>sharedfolder</dt>
-<dd> add &lt;uuid|vmname&gt; <code>&#8211;name</code> &lt;name&gt; <code>&#8211;hostpath</code> &lt;hostpath&gt; [&#8211;transient] [&#8211;readonly] [&#8211;automount]</dd>
+<dd> add &lt;uuid|vmname&gt; <code>--name</code> &lt;name&gt; <code>--hostpath</code> &lt;hostpath&gt; [&#8211;transient] [&#8211;readonly] [&#8211;automount]</dd>
 <dt>sharedfolder</dt>
-<dd> remove &lt;uuid|vmname&gt; <code>&#8211;name</code> &lt;name&gt; [&#8211;transient]</dd>
+<dd> remove &lt;uuid|vmname&gt; <code>--name</code> &lt;name&gt; [&#8211;transient]</dd>
 <dt>guestproperty</dt>
 <dd> get &lt;uuid|vmname&gt; &lt;property&gt; [&#8211;verbose]</dd>
 <dt>guestproperty</dt>
@@ -200,7 +195,7 @@ description: "VBoxManage – x86 virtualization solution"
 <dt>guestcontrol</dt>
 <dd> &lt;uuid|vmname&gt; [&#8211;verbose|-v] [&#8211;quiet|-q]</dd>
 <dt>[&#8211;username &lt;name&gt;] [&#8211;domain &lt;domain&gt;]</dt>
-<dd> [&#8211;passwordfile &lt;file&gt; | <code>&#8211;password</code> &lt;password&gt;]</dd>
+<dd> [&#8211;passwordfile &lt;file&gt; | <code>--password</code> &lt;password&gt;]</dd>
 <dt>run [common-options]</dt>
 <dd> [&#8211;exe &lt;path to executable&gt;] [&#8211;timeout &lt;msec&gt;] [-E|&#8211;putenv &lt;NAME&gt;[=&lt;VALUE&gt;]] [&#8211;unquoted-args] [&#8211;ignore-operhaned-processes] [&#8211;profile] [&#8211;no-wait-stdout|&#8211;wait-stdout] [&#8211;no-wait-stderr|&#8211;wait-stderr] [&#8211;dos2unix] [&#8211;unix2dos] <code>&#8212;</code> &lt;program/arg0&gt; [argument1] &#8230; [argumentN]]</dd>
 <dt>start [common-options]</dt>
@@ -227,24 +222,20 @@ description: "VBoxManage – x86 virtualization solution"
 <dd> &lt;file&gt; [&#8230;]</dd>
 <dt>guestcontrol</dt>
 <dd> &lt;uuid|vmname&gt; [&#8211;verbose|-v] [&#8211;quiet|-q]</dd>
-<dt>
-</dt><dd> list &lt;all|sessions|processes|files&gt; [common-opts]</dd>
+<dd> list &lt;all|sessions|processes|files&gt; [common-opts]</dd>
 <dt>closeprocess [common-options]</dt>
-<dd> &lt; <code>&#8211;session-id</code> &lt;ID&gt;</dd>
-<dt>| <code>&#8211;session-name</code> &lt;name or pattern&gt;</dt>
+<dd> &lt; <code>--session-id</code> &lt;ID&gt;</dd>
+<dt>| <code>--session-name</code> &lt;name or pattern&gt;</dt>
 <dd> &lt;PID1&gt; [PID1 [&#8230;]]</dd>
 <dt>closesession [common-options]</dt>
-<dd> &lt; <code>&#8211;all</code> | <code>&#8211;session-id</code> &lt;ID&gt;</dd>
-<dt>
-</dt><dd> | <code>&#8211;session-name</code> &lt;name or pattern&gt; &gt;</dd>
+<dd> &lt; <code>--all</code> | <code>--session-id</code> &lt;ID&gt;</dd>
+<dd> | <code>--session-name</code> &lt;name or pattern&gt; &gt;</dd>
 <dt>updatega|updateguestadditions|updateadditions</dt>
 <dd> [&#8211;source &lt;guest additions .ISO&gt;] [&#8211;wait-start] [common-options] [&#8211; [&lt;argument1&gt;] &#8230; [&lt;argumentN&gt;]]</dd>
-<dt>
-</dt><dd> watch [common-options]</dd>
+<dd> watch [common-options]</dd>
 <dt>metrics</dt>
 <dd> list [*|host|&lt;vmname&gt; [&lt;metric_list&gt;]]</dd>
-<dt>
-</dt><dd> (comma-separated)</dd>
+<dd> (comma-separated)</dd>
 <dt>metrics</dt>
 <dd> setup [&#8211;period &lt;seconds&gt;] (default: 1) [&#8211;samples &lt;count&gt;] (default: 1) [&#8211;list] [*|host|&lt;vmname&gt; [&lt;metric_list&gt;]]</dd>
 <dt>metrics</dt>
@@ -256,85 +247,57 @@ description: "VBoxManage – x86 virtualization solution"
 <dt>metrics</dt>
 <dd> collect [&#8211;period &lt;seconds&gt;] (default: 1) [&#8211;samples &lt;count&gt;] (default: 1) [&#8211;list] [&#8211;detach] [*|host|&lt;vmname&gt; [&lt;metric_list&gt;]]</dd>
 <dt>natnetwork</dt>
-<dd> add <code>&#8211;netname</code> &lt;name&gt; <code>&#8211;network</code> &lt;network&gt; [&#8211;enable|&#8211;disable] [&#8211;dhcp on|off] [&#8211;port-forward-4 &lt;rule&gt;] [&#8211;loopback-4 &lt;rule&gt;] [&#8211;ipv6 on|off] [&#8211;port-forward-6 &lt;rule&gt;] [&#8211;loopback-6 &lt;rule&gt;]</dd>
+<dd> add <code>--netname</code> &lt;name&gt; <code>--network</code> &lt;network&gt; [&#8211;enable|&#8211;disable] [&#8211;dhcp on|off] [&#8211;port-forward-4 &lt;rule&gt;] [&#8211;loopback-4 &lt;rule&gt;] [&#8211;ipv6 on|off] [&#8211;port-forward-6 &lt;rule&gt;] [&#8211;loopback-6 &lt;rule&gt;]</dd>
 <dt>natnetwork</dt>
-<dd> remove <code>&#8211;netname</code> &lt;name&gt;</dd>
+<dd> remove <code>--netname</code> &lt;name&gt;</dd>
 <dt>natnetwork</dt>
-<dd> modify <code>&#8211;netname</code> &lt;name&gt; [&#8211;network &lt;network&gt;] [&#8211;enable|&#8211;disable] [&#8211;dhcp on|off] [&#8211;port-forward-4 &lt;rule&gt;] [&#8211;loopback-4 &lt;rule&gt;] [&#8211;ipv6 on|off] [&#8211;port-forward-6 &lt;rule&gt;] [&#8211;loopback-6 &lt;rule&gt;]</dd>
+<dd> modify <code>--netname</code> &lt;name&gt; [&#8211;network &lt;network&gt;] [&#8211;enable|&#8211;disable] [&#8211;dhcp on|off] [&#8211;port-forward-4 &lt;rule&gt;] [&#8211;loopback-4 &lt;rule&gt;] [&#8211;ipv6 on|off] [&#8211;port-forward-6 &lt;rule&gt;] [&#8211;loopback-6 &lt;rule&gt;]</dd>
 <dt>natnetwork</dt>
-<dd> start <code>&#8211;netname</code> &lt;name&gt;</dd>
+<dd> start <code>--netname</code> &lt;name&gt;</dd>
 <dt>natnetwork</dt>
-<dd> stop <code>&#8211;netname</code> &lt;name&gt;</dd>
+<dd> stop <code>--netname</code> &lt;name&gt;</dd>
 <dt>natnetwork</dt>
 <dd> list [&lt;pattern&gt;]</dd>
 <dt>hostonlyif</dt>
-<dd> ipconfig &lt;name&gt; [&#8211;dhcp | <code>&#8211;ip</code>&lt;ipv4&gt; [&#8211;netmask&lt;ipv4&gt; (def: 255.255.255.0)] | <code>&#8211;ipv6</code>&lt;ipv6&gt; [&#8211;netmasklengthv6&lt;length&gt; (def: 64)]] create | remove &lt;name&gt;</dd>
+<dd> ipconfig &lt;name&gt; [&#8211;dhcp | <code>--ip</code>&lt;ipv4&gt; [&#8211;netmask&lt;ipv4&gt; (def: 255.255.255.0)] | <code>--ipv6</code>&lt;ipv6&gt; [&#8211;netmasklengthv6&lt;length&gt; (def: 64)]] create | remove &lt;name&gt;</dd>
 <dt>dhcpserver</dt>
-<dd> add|modify <code>&#8211;netname</code> &lt;network_name&gt; |</dd>
-<dt><code>&#8211;ifname</code> &lt;hostonly_if_name&gt;</dt>
-<dd> [&#8211;ip &lt;ip_address&gt; <code>&#8211;netmask</code> &lt;network_mask&gt; <code>&#8211;lowerip</code> &lt;lower_ip&gt; <code>&#8211;upperip</code> &lt;upper_ip&gt;] [&#8211;enable | <code>&#8211;disable]</code> [&#8211;options [&#8211;vm &lt;name&gt; <code>&#8211;nic</code> &lt;1-N&gt;]</dd>
-<dt><code>&#8211;id</code> &lt;number&gt; [&#8211;value &lt;string&gt; | <code>&#8211;remove]]</code></dt>
-<dd> (multiple options allowed after <code>&#8211;options</code>)</dd>
+<dd> add|modify <code>--netname</code> &lt;network_name&gt; |</dd>
+<dt><code>--ifname</code> &lt;hostonly_if_name&gt;</dt>
+<dd> [&#8211;ip &lt;ip_address&gt; <code>--netmask</code> &lt;network_mask&gt; <code>--lowerip</code> &lt;lower_ip&gt; <code>--upperip</code> &lt;upper_ip&gt;] [&#8211;enable | <code>--disable]</code> [&#8211;options [&#8211;vm &lt;name&gt; <code>--nic</code> &lt;1-N&gt;]</dd>
+<dt><code>--id</code> &lt;number&gt; [&#8211;value &lt;string&gt; | <code>--remove]]</code></dt>
+<dd> (multiple options allowed after <code>--options</code>)</dd>
 <dt>dhcpserver</dt>
-<dd> remove <code>&#8211;netname</code> &lt;network_name&gt; |</dd>
-<dt>
-</dt><dd> <code>&#8211;ifname</code> &lt;hostonly_if_name&gt;</dd>
+<dd> remove <code>--netname</code> &lt;network_name&gt; |</dd>
+<dd> <code>--ifname</code> &lt;hostonly_if_name&gt;</dd>
 <dt>usbdevsource</dt>
-<dd> add &lt;source name&gt; <code>&#8211;backend</code> &lt;backend&gt; <code>&#8211;address</code> &lt;address&gt;</dd>
+<dd> add &lt;source name&gt; <code>--backend</code> &lt;backend&gt; <code>--address</code> &lt;address&gt;</dd>
 <dt>usbdevsource</dt>
 <dd> remove &lt;source name&gt;</dd>
-<dt>
-</dt><dd> Medium content access:</dd>
-<dt>
-</dt><dd> VBoxManage mediumio &lt;[&#8211;disk=uuid|filename] | [&#8211;dvd=uuid|filename] | [&#8211;floppy=uuid|filename]&gt; [&#8211;password-file-|filename] formatfat [&#8211;quick]</dd>
-<dt>
-</dt><dd> VBoxManage mediumio &lt;[&#8211;disk=uuid|filename] | [&#8211;dvd=uuid|filename] | [&#8211;floppy=uuid|filename]&gt; [&#8211;password-file-|filename] cat [&#8211;hex] [&#8211;offset=byte-offset] [&#8211;size=bytes] [&#8211;output=-|filename]</dd>
-<dt>
-</dt><dd> VBoxManage mediumio &lt;[&#8211;disk=uuid|filename] | [&#8211;dvd=uuid|filename] | [&#8211;floppy=uuid|filename]&gt; [&#8211;password-file-|filename] stream [&#8211;format=image-format] [&#8211;variant=image-variant] [&#8211;output=-|filename]</dd>
-<dt>
-</dt><dd> Introspection and guest debugging:</dd>
-<dt>
-</dt><dd> VBoxManage debugvm &lt;uuid|vmname&gt; dumpvmcore [&#8211;filename=name]</dd>
-<dt>
-</dt><dd> VBoxManage debugvm &lt;uuid|vmname&gt; info &lt;item&gt; [args&#8230;]</dd>
-<dt>
-</dt><dd> VBoxManage debugvm &lt;uuid|vmname&gt; injectnmi</dd>
-<dt>
-</dt><dd> VBoxManage debugvm &lt;uuid|vmname&gt; log [[&#8211;release] | [&#8211;debug]] [group-settings&#8230;]</dd>
-<dt>
-</dt><dd> VBoxManage debugvm &lt;uuid|vmname&gt; logdest [[&#8211;release] | [&#8211;debug]] [destinations&#8230;]</dd>
-<dt>
-</dt><dd> VBoxManage debugvm &lt;uuid|vmname&gt; logflags [[&#8211;release] | [&#8211;debug]] [flags&#8230;]</dd>
-<dt>
-</dt><dd> VBoxManage debugvm &lt;uuid|vmname&gt; osdetect</dd>
-<dt>
-</dt><dd> VBoxManage debugvm &lt;uuid|vmname&gt; osinfo</dd>
-<dt>
-</dt><dd> VBoxManage debugvm &lt;uuid|vmname&gt; osdmesg [&#8211;lines=lines]</dd>
-<dt>
-</dt><dd> VBoxManage debugvm &lt;uuid|vmname&gt; getregisters [&#8211;cpu=id] [reg-set.reg-name&#8230;]</dd>
-<dt>
-</dt><dd> VBoxManage debugvm &lt;uuid|vmname&gt; setregisters [&#8211;cpu=id] [reg-set.reg-name=value&#8230;]</dd>
-<dt>
-</dt><dd> VBoxManage debugvm &lt;uuid|vmname&gt; show [[&#8211;human-readable] | [&#8211;sh-export] | [&#8211;sh-eval] | [&#8211;cmd-set]] [settings-item&#8230;]</dd>
-<dt>
-</dt><dd> VBoxManage debugvm &lt;uuid|vmname&gt; stack [&#8211;cpu=id]</dd>
-<dt>
-</dt><dd> VBoxManage debugvm &lt;uuid|vmname&gt; statistics [&#8211;reset] [&#8211;descriptions] [&#8211;pattern=pattern]</dd>
-<dt>
-</dt><dd> Extension package management:</dd>
-<dt>
-</dt><dd> VBoxManage extpack install [&#8211;replace] &lt;tarball&gt;</dd>
-<dt>
-</dt><dd> VBoxManage extpack uninstall [&#8211;force] &lt;name&gt;</dd>
-<dt>
-</dt><dd> VBoxManage extpack cleanup</dd>
-<dt>
-</dt><dd> Unattended guest OS installation:</dd>
-<dt>
-</dt><dd> VBoxManage unattended detect &lt;&#8211;iso=install-iso&gt; [&#8211;machine-readable]</dd>
-<dt>
-</dt><dd> VBoxManage unattended install &lt;uuid|vmname&gt; &lt;&#8211;iso=install-iso&gt; [&#8211;user=login] [&#8211;password=password] [&#8211;password-file=file] [&#8211;full-user-name=name] [&#8211;key=product-key] [&#8211;install-additions]</dd>
-<dt>
-</dt><dd> [&#8211;no-install-additions] [&#8211;additions-iso=add-iso] [&#8211;install-txs] [&#8211;no-install-txs] [&#8211;validation-kit-iso=testing-iso] [&#8211;locale=ll_CC] [&#8211;country=CC] [&#8211;time-zone=tz] [&#8211;hostname=fqdn] [&#8211;package-selection-adjustment=keyword] [&#8211;dry-run] [&#8211;auxiliary-base-path=path] [&#8211;image-index=number] [&#8211;script-template=file] [&#8211;post-install-template=file] [&#8211;post-install-command=command] [&#8211;extra-install-kernel-parameters=params] [&#8211;language=lang] [&#8211;start-vm=session-type] </dd>
+<dd> Medium content access:</dd>
+<dd> VBoxManage mediumio &lt;[&#8211;disk=uuid|filename] | [&#8211;dvd=uuid|filename] | [&#8211;floppy=uuid|filename]&gt; [&#8211;password-file-|filename] formatfat [&#8211;quick]</dd>
+<dd> VBoxManage mediumio &lt;[&#8211;disk=uuid|filename] | [&#8211;dvd=uuid|filename] | [&#8211;floppy=uuid|filename]&gt; [&#8211;password-file-|filename] cat [&#8211;hex] [&#8211;offset=byte-offset] [&#8211;size=bytes] [&#8211;output=-|filename]</dd>
+<dd> VBoxManage mediumio &lt;[&#8211;disk=uuid|filename] | [&#8211;dvd=uuid|filename] | [&#8211;floppy=uuid|filename]&gt; [&#8211;password-file-|filename] stream [&#8211;format=image-format] [&#8211;variant=image-variant] [&#8211;output=-|filename]</dd>
+<dd> Introspection and guest debugging:</dd>
+<dd> VBoxManage debugvm &lt;uuid|vmname&gt; dumpvmcore [&#8211;filename=name]</dd>
+<dd> VBoxManage debugvm &lt;uuid|vmname&gt; info &lt;item&gt; [args&#8230;]</dd>
+<dd> VBoxManage debugvm &lt;uuid|vmname&gt; injectnmi</dd>
+<dd> VBoxManage debugvm &lt;uuid|vmname&gt; log [[&#8211;release] | [&#8211;debug]] [group-settings&#8230;]</dd>
+<dd> VBoxManage debugvm &lt;uuid|vmname&gt; logdest [[&#8211;release] | [&#8211;debug]] [destinations&#8230;]</dd>
+<dd> VBoxManage debugvm &lt;uuid|vmname&gt; logflags [[&#8211;release] | [&#8211;debug]] [flags&#8230;]</dd>
+<dd> VBoxManage debugvm &lt;uuid|vmname&gt; osdetect</dd>
+<dd> VBoxManage debugvm &lt;uuid|vmname&gt; osinfo</dd>
+<dd> VBoxManage debugvm &lt;uuid|vmname&gt; osdmesg [&#8211;lines=lines]</dd>
+<dd> VBoxManage debugvm &lt;uuid|vmname&gt; getregisters [&#8211;cpu=id] [reg-set.reg-name&#8230;]</dd>
+<dd> VBoxManage debugvm &lt;uuid|vmname&gt; setregisters [&#8211;cpu=id] [reg-set.reg-name=value&#8230;]</dd>
+<dd> VBoxManage debugvm &lt;uuid|vmname&gt; show [[&#8211;human-readable] | [&#8211;sh-export] | [&#8211;sh-eval] | [&#8211;cmd-set]] [settings-item&#8230;]</dd>
+<dd> VBoxManage debugvm &lt;uuid|vmname&gt; stack [&#8211;cpu=id]</dd>
+<dd> VBoxManage debugvm &lt;uuid|vmname&gt; statistics [&#8211;reset] [&#8211;descriptions] [&#8211;pattern=pattern]</dd>
+<dd> Extension package management:</dd>
+<dd> VBoxManage extpack install [&#8211;replace] &lt;tarball&gt;</dd>
+<dd> VBoxManage extpack uninstall [&#8211;force] &lt;name&gt;</dd>
+<dd> VBoxManage extpack cleanup</dd>
+<dd> Unattended guest OS installation:</dd>
+<dd> VBoxManage unattended detect &lt;&#8211;iso=install-iso&gt; [&#8211;machine-readable]</dd>
+<dd> VBoxManage unattended install &lt;uuid|vmname&gt; &lt;&#8211;iso=install-iso&gt; [&#8211;user=login] [&#8211;password=password] [&#8211;password-file=file] [&#8211;full-user-name=name] [&#8211;key=product-key] [&#8211;install-additions]</dd>
+<dd> [&#8211;no-install-additions] [&#8211;additions-iso=add-iso] [&#8211;install-txs] [&#8211;no-install-txs] [&#8211;validation-kit-iso=testing-iso] [&#8211;locale=ll_CC] [&#8211;country=CC] [&#8211;time-zone=tz] [&#8211;hostname=fqdn] [&#8211;package-selection-adjustment=keyword] [&#8211;dry-run] [&#8211;auxiliary-base-path=path] [&#8211;image-index=number] [&#8211;script-template=file] [&#8211;post-install-template=file] [&#8211;post-install-command=command] [&#8211;extra-install-kernel-parameters=params] [&#8211;language=lang] [&#8211;start-vm=session-type] </dd>
 </dl>

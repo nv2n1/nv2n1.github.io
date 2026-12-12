@@ -13,8 +13,7 @@ description: "usb_ep_align – returns len aligned to ep's maxpacketsize."
 <h2>Arguments</h2>
 <p><i>ep</i></p>
 <dl>
-<dd>
-</dd><dd>the endpoint whose maxpacketsize is used to align <i>len</i></dd></dl>
+<dd>the endpoint whose maxpacketsize is used to align <i>len</i></dd></dl>
 <p> <i>len</i></p>
 <dl>
 <dd>buffer size&#8217;s length to align to <i>ep</i>&#8216;s maxpacketsize</dd></dl>

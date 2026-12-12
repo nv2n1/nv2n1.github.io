@@ -35,8 +35,7 @@ description: "faldissass – The Falcon disassembler"
 <h2>FILES</h2>
 <p> <i>/usr/lib/libfalcon_engine.so</i></p>
 <dl>
-<dt>
-</dt><dd> Default location of the Falcon Engine loadable module.</dd></dl>
+<dd> Default location of the Falcon Engine loadable module.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Giancarlo Niccolai &lt;gc [at] falconpl.org&gt; </p>
 <h2>SEE ALSO</h2>

@@ -13,8 +13,7 @@ description: "verify_bbt_descr – verify the bad block description"
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>bd</i></p>
 <dl>
 <dd>the table to verify</dd></dl>

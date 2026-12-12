@@ -18,56 +18,43 @@ description: "fbrun – display run dialog window"
 <h2>OPTIONS</h2>
 <p> <code>-title</code> <i>title</i></p>
 <dl>
-<dt>
-</dt><dd> Set title</dd></dl>
+<dd> Set title</dd></dl>
 <p> <code>-text</code> <i>text</i></p>
 <dl>
-<dt>
-</dt><dd> Text input</dd></dl>
+<dd> Text input</dd></dl>
 <p> <code>-w</code> <i>width</i></p>
 <dl>
-<dt>
-</dt><dd> Window width in pixels</dd></dl>
+<dd> Window width in pixels</dd></dl>
 <p> <code>-h</code> <i>height</i></p>
 <dl>
-<dt>
-</dt><dd> Window height in pixels</dd></dl>
+<dd> Window height in pixels</dd></dl>
 <p> <code>-display</code> <i>display</i></p>
 <dl>
-<dt>
-</dt><dd> Display name, defaults to <code>$DISPLAY</code></dd></dl>
+<dd> Display name, defaults to <code>$DISPLAY</code></dd></dl>
 <p> <code>-pos</code> <i>x</i> <i>y</i></p>
 <dl>
-<dt>
-</dt><dd> Window position in pixels</dd></dl>
+<dd> Window position in pixels</dd></dl>
 <p> <code>-nearmouse</code></p>
 <dl>
-<dt>
-</dt><dd> Position the window under the mouse cursor</dd></dl>
+<dd> Position the window under the mouse cursor</dd></dl>
 <p> <code>-fg</code> <i>color</i></p>
 <dl>
-<dt>
-</dt><dd> Foreground text color. The default is <code>black</code></dd></dl>
+<dd> Foreground text color. The default is <code>black</code></dd></dl>
 <p> <code>-bg</code> <i>color</i></p>
 <dl>
-<dt>
-</dt><dd> Background color. The default is <code>white</code></dd></dl>
+<dd> Background color. The default is <code>white</code></dd></dl>
 <p> <code>-font</code> <i>name</i></p>
 <dl>
-<dt>
-</dt><dd> Text font name</dd></dl>
+<dd> Text font name</dd></dl>
 <p> <code>-hf</code> <i>filename</i></p>
 <dl>
-<dt>
-</dt><dd> History file to load. The default is <code>~/.fluxbox/fbrun_history</code>.</dd></dl>
+<dd> History file to load. The default is <code>~/.fluxbox/fbrun_history</code>.</dd></dl>
 <p> <code>-help</code></p>
 <dl>
-<dt>
-</dt><dd> Show this help</dd></dl>
+<dd> Show this help</dd></dl>
 <h2>EXAMPLE</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 fbrun -fg black -bg white -text xterm -title &quot;run xterm&quot;
 </pre>
@@ -80,5 +67,4 @@ fbrun -fg black -bg white -text xterm -title &quot;run xterm&quot;
 <h2>AUTHOR</h2>
 <p> <code>Jim Ramsay</code> &lt;i.am [at] jimramsay.com&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>

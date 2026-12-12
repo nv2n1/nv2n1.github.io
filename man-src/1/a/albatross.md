@@ -23,19 +23,19 @@ description: "albatross – a tool for finding fonts that contain a given (Unico
 <dd> The glyph as a Unicode code point using the multiset union notation, e.g, <code>U+DF</code>. The <code>U+</code> prefix is mandatory. Be mindful that this notation expects an uppercase <code>U</code>.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;show-styles</code></dt>
+<dt><code>--show-styles</code></dt>
 <dd> Show available font styles</dd>
-<dt><code>&#8211;detailed</code></dt>
+<dt><code>--detailed</code></dt>
 <dd> Show a detailed font list</dd>
-<dt><code>&#8211;ansi-level</code> [n|a16|a256|tc]</dt>
+<dt><code>--ansi-level</code> [n|a16|a256|tc]</dt>
 <dd> Set the default ANSI level</dd>
-<dt><code>&#8211;border-style</code> [1|2|3|4|5|6]</dt>
+<dt><code>--border-style</code> [1|2|3|4|5|6]</dt>
 <dd> Set the border style</dd>
-<dt><code>&#8211;or</code></dt>
+<dt><code>--or</code></dt>
 <dd> Look for each glyph separately</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version and exit</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show a help message and exit</dd></dl>
 <h2>BUGS</h2>
 <p> Issue tracker at </p>

@@ -18,14 +18,12 @@ description: "genpmda – Performance Co-Pilot PMDA Generator"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>Required options:</code></dt>
-<dd>
-</dd><dt><code>-c</code><i> config</i></dt>
+<dt><code>-c</code><i> config</i></dt>
 <dd> input <i>config</i> file, see example below</dd>
 <dt><code>-i</code><i> IAM</i></dt>
 <dd> pmda name <i>IAM</i>, should appear in <i>stdpmid</i> or the <code>-D</code> option must be used to specify a <i>domain</i>.</dd>
 <dt><code>Other options:</code></dt>
-<dd>
-</dd><dt><code>-d</code></dt>
+<dt><code>-d</code></dt>
 <dd> generate an Install script for a daemon PMDA (default is DSO)</dd>
 <dt><code>-t</code><i> topdir</i></dt>
 <dd> use <i>topdir</i> in generated GNUmakefile, default <code>../../..</code></dd>
@@ -40,8 +38,8 @@ description: "genpmda – Performance Co-Pilot PMDA Generator"
 <dt><code>-v</code></dt>
 <dd> print verbose messages about what <code>genpmda</code> is doing.</dd></dl>
 <p> Example:<br/>
-&nbsp;<wbr>Generate an&nbsp;<wbr>&quot;example&quot;&nbsp;<wbr>pmda using domain 99: </p>
-<p>&nbsp;<wbr><code>genpmda -D 99 -v -i EXAMPLE -c example.conf</code> </p>
+&nbsp;Generate an&nbsp;&quot;example&quot;&nbsp;pmda using domain 99: </p>
+<p>&nbsp;<code>genpmda -D 99 -v -i EXAMPLE -c example.conf</code> </p>
 <p> Here is <i>example.conf</i> config file (for the required <code>-c</code> option): </p>
 <pre><code>
 example{

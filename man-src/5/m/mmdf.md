@@ -13,34 +13,33 @@ description: "MMDF – Multi-channel Memorandum Distribution Facility mailbox fo
 <p> An <code>MMDF</code> mailbox is a text file containing an arbitrary number of e-mail messages. Each message consists of a postmark, followed by an e-mail message formatted according to <code>RFC822</code> / <code>RFC2822</code>, followed by a postmark. The file format is line-oriented. Lines are separated by line feed characters (ASCII 10). A postmark line consists of the four characters &quot;^A^A^A^A&quot; (Control-A; ASCII 1).</p>
 <dl>
 <dt>Example of a <code>MMDF</code> mailbox holding two mails:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>^A^A^A^A
-<br>
+<br/>
 From: example [at] example.com
-<br>
+<br/>
 To: example [at] example.org
-<br>
+<br/>
 Subject: test
-<br>
-<br>
+<br/>
+<br/>
 &gt;From what I learned about the MMDF-format:
-<br>
-<br>
+<br/>
+<br/>
 ^A^A^A^A
-<br>
+<br/>
 ^A^A^A^A
-<br>
+<br/>
 From: example [at] example.com
-<br>
+<br/>
 To: example [at] example.org
-<br>
+<br/>
 Subject: test 2
-<br>
-<br>
+<br/>
+<br/>
 bar
-<br>
+<br/>
 ^A^A^A^A</pre>
 </dd></dl>
 </dl>

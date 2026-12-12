@@ -4,6 +4,7 @@ name: "stdexperimentalobserver_ptrswap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalobserver_ptrswap/"
+description: "std::experimental::observer_ptr<W>::swap - std::experimental::observer_ptr<W>::swap"
 ---
 
 std::experimental::observer_ptr&lt;W&gt;::swap - std::experimental::observer_ptr&lt;W&gt;::swap

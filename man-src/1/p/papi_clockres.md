@@ -5,6 +5,7 @@ name: "papi_clockres"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-papi_clockres/"
+description: "papi_clockres - The papi_clockres utility. file clockres.c"
 ---
 
 papi_clockres - The papi_clockres utility. 

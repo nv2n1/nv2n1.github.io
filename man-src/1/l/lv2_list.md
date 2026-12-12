@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-lv2_list/"
 description: "lv2_list – List all installed LV2 plugins."
 ---
 
-<p> <code>lv2_list &#8211; List all installed LV2 plugins.</code></p>
+<p> <code>lv2_list -- List all installed LV2 plugins.</code></p>
 <h2>SYNOPSIS</h2>
 <p> <code>lv2_list</code> </p>
 <h2>SEE ALSO</h2>

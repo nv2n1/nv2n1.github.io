@@ -4,6 +4,7 @@ name: "xdr_commit_encode"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xdr_commit_encode/"
+description: "xdr_commit_encode - Ensure all data is written to buffer"
 ---
 
 xdr_commit_encode - Ensure all data is written to buffer
@@ -15,7 +16,7 @@ xdr_commit_encode - Ensure all data is written to buffer
 <h2>Arguments</h2>
 
 <i>xdr</i>
-<dl><dd></dd><dd>pointer to xdr_stream</dd></dl>
+<dl><dd>pointer to xdr_stream</dd></dl>
 
 <h2>Description</h2>
 

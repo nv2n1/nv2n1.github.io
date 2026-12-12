@@ -24,7 +24,7 @@ description: "dlapmr.f –"
  X(K(I),*) is moved X(I,*) for I = 1,2,...,M.
  If FORWRD = .FALSE., backward permutation:
  X(I,*) is moved to X(K(I),*) for I = 1,2,...,M.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>FORWRD</i> </dd>
@@ -49,7 +49,7 @@ description: "dlapmr.f –"
  On entry, K contains the permutation vector. K is used as
  internal workspace, but reset to its original value on
  output.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

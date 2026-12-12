@@ -15,59 +15,58 @@ description: "fts-rest-snapshot"
 <p> This command can be used to retrieve the internal status FTS3 has on all pairs with ACTIVE transfers. It allows to filter by VO, source SE and destination SE</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h/&#8211;help</code></dt>
+<dt><code>-h/--help</code></dt>
 <dd> Show this help message and exit</dd>
 <dl>
 </dl>
-<dt><code>-v/&#8211;verbose</code></dt>
+<dt><code>-v/--verbose</code></dt>
 <dd> Verbose output.</dd>
 <dl>
 </dl>
-<dt><code>-s/&#8211;endpoint</code></dt>
+<dt><code>-s/--endpoint</code></dt>
 <dd> Fts3 rest endpoint.</dd>
 <dl>
 </dl>
-<dt><code>-j/&#8211;json</code></dt>
+<dt><code>-j/--json</code></dt>
 <dd> Print the output in json format.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;key</code></dt>
+<dt><code>--key</code></dt>
 <dd> The user certificate private key.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;cert</code></dt>
+<dt><code>--cert</code></dt>
 <dd> The user certificate.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;capath</code></dt>
+<dt><code>--capath</code></dt>
 <dd> Use the specified directory to verify the peer</dd>
 <dl>
 </dl>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd> Do not validate the server certificate</dd>
 <dl>
 </dl>
-<dt><code>&#8211;access-token</code></dt>
+<dt><code>--access-token</code></dt>
 <dd> Oauth2 access token (supported only by some endpoints, takes precedence)</dd>
 <dl>
 </dl>
-<dt><code>&#8211;vo</code></dt>
+<dt><code>--vo</code></dt>
 <dd> Filter by vo</dd>
 <dl>
 </dl>
-<dt><code>&#8211;source</code></dt>
+<dt><code>--source</code></dt>
 <dd> Filter by source se</dd>
 <dl>
 </dl>
-<dt><code>&#8211;destination</code></dt>
+<dt><code>--destination</code></dt>
 <dd> Filter by destination se</dd>
 <dl>
 </dl>
 </dl>
 <h2>EXAMPLE</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ &amp;nbsp;
 fts - rest - snapshot - s &amp;nbsp;

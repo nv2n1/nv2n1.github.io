@@ -36,7 +36,7 @@ description: "zggglm.f –"
  minimize || inv(B)*(d-A*x) ||_2
  x
  where inv(B) denotes the inverse of B.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -101,7 +101,7 @@ description: "zggglm.f –"
  factorization of the pair (A, B) is singular, so that
  rank( A B ) &lt; N; the least squares solution could not
  be computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -12,13 +12,13 @@ description: "ipsec_atoaddr, ipsec_addrtoa, ipsec_atosubnet, ipsec_subnettoa –
 <h2>SYNOPSIS</h2>
 <p> <code>#include &lt;libreswan.h&gt;</code> </p>
 <p> <code>const char *atoaddr(const char *src, size_t srclen,</code><br/>
- &nbsp;<wbr> <code>struct in_addr *addr);</code><br/>
+ &nbsp; <code>struct in_addr *addr);</code><br/>
  <code>size_t addrtoa(struct in_addr addr, int format,</code><br/>
- &nbsp;<wbr> <code>char *dst, size_t dstlen);</code> </p>
+ &nbsp; <code>char *dst, size_t dstlen);</code> </p>
 <p> <code>const char *atosubnet(const char *src, size_t srclen,</code><br/>
- &nbsp;<wbr> <code>struct in_addr *addr, struct in_addr *mask);</code><br/>
+ &nbsp; <code>struct in_addr *addr, struct in_addr *mask);</code><br/>
  <code>size_t subnettoa(struct in_addr addr, struct in_addr mask,</code><br/>
- &nbsp;<wbr> <code>int format, char *dst, size_t dstlen);</code></p>
+ &nbsp; <code>int format, char *dst, size_t dstlen);</code></p>
 <h2>DESCRIPTION</h2>
 <p> These functions are obsolete; see <i>ipsec_ttoaddr</i>(3) for their replacements. </p>
 <p> <i>Atoaddr</i> converts an ASCII name or dotted-decimal address into a binary address (in network byte order). <i>Addrtoa</i> does the reverse conversion, back to an ASCII dotted-decimal address. <i>Atosubnet</i> and <i>subnettoa</i> do likewise for the &#8220;address/mask&#8221; ASCII form used to write a specification of a subnet. </p>
@@ -48,8 +48,7 @@ description: "ipsec_atoaddr, ipsec_addrtoa, ipsec_atosubnet, ipsec_subnettoa –
 <p> The restriction of ASCII-to-binary error reports to literal strings (so that callers don&#8217;t need to worry about freeing them or copying them) does limit the precision of error reporting. </p>
 <p> The ASCII-to-binary error-reporting convention lends itself to slightly obscure code, because many readers will not think of NULL as signifying success. A good way to make it clearer is to write something like: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 const char *error;
 error = atoaddr(/* ... */);

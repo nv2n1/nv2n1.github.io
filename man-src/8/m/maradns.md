@@ -35,7 +35,7 @@ Authors</pre>
 <p><code>maradns</code> is a DNS server written with security, simplicity, and performance in mind. </p>
 <p> <code>maradns</code> has two forms of arguments, both of which are optional. </p>
 <p> The first is the location of a <code>mararc</code> file which MaraDNS obtains all configuration information from. The default location of this file is <code>/etc/mararc</code>. This is specified in the form <code>maradns -f mararc_file_location</code>; <i>mararc_file_location</i> is the location of the mararc file. </p>
-<p> It is also possible to have MaraDNS display the version number and exit. This is specified by invoking maradns in the form <code>maradns -v</code> or <code>maradns &#8211;version</code></p>
+<p> It is also possible to have MaraDNS display the version number and exit. This is specified by invoking maradns in the form <code>maradns -v</code> or <code>maradns --version</code></p>
 <h2>Usage</h2>
 <p>If MaraDNS is functioning only as a recursive nameserver, just one file needs to be set up: The mararc file. </p>
 <p> In order for MaraDNS to function as an authoritative nameserver, two or more files need to be set up: the mararc file and one or more &quot;csv1&quot; zone files. </p>

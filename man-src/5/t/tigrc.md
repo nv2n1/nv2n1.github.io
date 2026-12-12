@@ -272,8 +272,7 @@ set commit-order = default</pre>
 <p> Supported column types and their respective column options: </p>
 <p> author</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>display</i> (mixed) [full|abbreviated|email|email-user|&lt;bool&gt;]: How to display author names. If set to &quot;abbreviated&quot; author initials will be shown.</dd></dl>
 <dl>
 <dd>&bull; <i>width</i> (int): Fixed width for the column. When set to a value between 1 and 10, the author name will be abbreviated to the author&#8217;s initials. When set to zero, the width is automatically sized to fit the content.</dd></dl>
@@ -282,8 +281,7 @@ set commit-order = default</pre>
 </dl>
 <p> commit-title</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>graph</i> (mixed) [no|v2|v1]: Whether to show the revision graph in the main view on start-up. &quot;v1&quot; refers to the old graph rendering, which is less accurate but faster and thus recommended in large repositories. See also the <i>line-graphics</i> options.</dd></dl>
 <dl>
 <dd>&bull; <i>refs</i> (bool): Whether to show references (branches, tags, and remotes) in the main view. Can be toggled.</dd></dl>
@@ -292,8 +290,7 @@ set commit-order = default</pre>
 </dl>
 <p> date</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>display</i> (mixed) [relative|relative-compact|custom|default|&lt;bool&gt;]: How to display dates. If set to &quot;relative&quot; or &quot;relative-compact&quot; a relative date will be used, e.g. &quot;2 minutes ago&quot; or &quot;2m&quot;. If set to &quot;custom&quot;, the <a href="/docs/linux/man/3-strftime/">strftime</a>(3) string format specified in the &quot;format&quot; option is used.</dd></dl>
 <dl>
 <dd>&bull; <i>local</i> (bool): If true, use <a href="/docs/linux/man/3-localtime/">localtime</a>(3) to convert to local timezone. Note that relative dates always use local offsets.</dd></dl>
@@ -304,8 +301,7 @@ set commit-order = default</pre>
 </dl>
 <p> file-name</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>display</i> (mixed) [auto|always|&lt;bool&gt;]: When to display file names. If set to &quot;auto&quot; file names are shown only when needed, e.g. when running: tig blame -C &lt;file&gt;.</dd></dl>
 <dl>
 <dd>&bull; <i>width</i> (int): Width of the column. When set to zero, the width is automatically sized to fit the content.</dd></dl>
@@ -314,24 +310,21 @@ set commit-order = default</pre>
 </dl>
 <p> file-size</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>display</i> (mixed) [default|units|&lt;bool&gt;]: How to display file sizes. When set to &quot;units&quot;, sizes are shown using binary prefixes, e.g. 12524 bytes is shown as &quot;12.2K&quot;.</dd></dl>
 <dl>
 <dd>&bull; <i>width</i> (int): Fixed width for the filename column. When set to zero, the width is automatically sized to fit the content.</dd></dl>
 </dl>
 <p> id</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>display</i> (bool): Whether to show commit IDs in the main view.</dd></dl>
 <dl>
 <dd>&bull; <i>width</i> (int) : Fixed width for the commit ID column. When unset Tig will use the value of <i>core.abbrev</i> if found. See <a href="/docs/linux/man/1-git-config/">git-config</a>(1) on how to set <i>core.abbrev</i>. When set to zero the width is automatically sized to fit the content of reflog (e.g. ref/stash@{4}) IDs and otherwise default to 7.</dd></dl>
 </dl>
 <p> line-number</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>display</i> (bool): Whether to show line numbers.</dd></dl>
 <dl>
 <dd>&bull; <i>interval</i> (int): Interval between line numbers.</dd></dl>
@@ -340,16 +333,14 @@ set commit-order = default</pre>
 </dl>
 <p> mode</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>display</i> (bool): Whether to show file modes.</dd></dl>
 <dl>
 <dd>&bull; <i>width</i> (int): Fixed width for the column. When set to zero, the width is automatically sized to fit the content.</dd></dl>
 </dl>
 <p> ref</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>display</i> (bool): Whether to show the reference name.</dd></dl>
 <dl>
 <dd>&bull; <i>width</i> (int): Fixed width for the column. When set to zero, the width is automatically sized to fit the content.</dd></dl>
@@ -358,14 +349,12 @@ set commit-order = default</pre>
 </dl>
 <p> status</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>display</i> (mixed) [no|short|long|&lt;bool&gt;]: How to display the status label.</dd></dl>
 </dl>
 <p> text</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; <i>commit-title-overflow</i> (bool or int): Whether to highlight commit titles exceeding a given width in the diff view. When set to a boolean, it enables or disables the highlighting using the default width of 50 character. When set to an int, the assigned value is used as the maximum character width.</dd></dl>
 </dl>
 <p> All column options can be toggled. For <i>display</i> options, use the option name as the prefix followed by a dash and the column name. E.g. :toggle author-display will toggle the <i>display</i> option in the <i>author</i> column. For all other options use the column name followed by a dash and then the option name as the suffix. E.g. :toggle commit-title-graph will toggle the <i>graph</i> option in the <i>commit-title</i> column. Alternatively, use the option menu to manipulate options.</p>
@@ -692,7 +681,7 @@ bind main &lt;ShiftTab&gt; parent</pre>
 <p>  </p>
 <p> Examples: </p>
 <dl>
-<dd></dd>
+
 <pre># Save the current commit as a patch file when the user selects a commit
 # in the main view and presses 'S'.
 bind main S !git format-patch -1 %(commit)
@@ -707,7 +696,7 @@ bind main U +sh -c 'git --no-pager shortlog -s --author=&quot;$(git show -s --fo
 <dd>If your command requires use of dynamic features, such as subshells, expansion of environment variables and process control, this can be achieved by using a shell command: </dd>
 <p> <code>Example 1. Configure a binding to copy the current commit ID to the clipboard.</code> </p>
 <dl>
-<dd></dd>
+
 <pre>bind generic I @sh -c &quot;echo -n %(commit) | xclip -selection c&quot;</pre>
 </dl>
 <p> Or by using a combination of Git aliases and Tig external commands. The following example entries can be put in either the .gitconfig or .git/config file: </p>
@@ -747,7 +736,7 @@ bind generic V :toggle split-view-height -10% # Decrease split height</pre>
 <p>Valid action names are described below. Note, all action names are case-insensitive, and you may use <i>&#8211;</i>, <i>_</i>, and <i>.</i> interchangeably, e.g. &quot;view-main&quot;, &quot;View.Main&quot;, and &quot;VIEW_MAIN&quot; are the same. </p>
 <p>  <code>View switching</code></p>
 <dl>
-<dd></dd>
+
 <table>
 <tr VALIGN=top>
 <td>
@@ -852,7 +841,7 @@ bind generic V :toggle split-view-height -10% # Decrease split height</pre>
 </dl>
 <p>  <code>View manipulation</code></p>
 <dl>
-<dd></dd>
+
 <table>
 <tr VALIGN=top>
 <td>
@@ -936,7 +925,7 @@ bind generic V :toggle split-view-height -10% # Decrease split height</pre>
 </dl>
 <p>  <code>View-specific actions</code></p>
 <dl>
-<dd></dd>
+
 <table>
 <tr VALIGN=top>
 <td>
@@ -978,7 +967,7 @@ bind generic V :toggle split-view-height -10% # Decrease split height</pre>
 </dl>
 <p>  <code>Cursor navigation</code></p>
 <dl>
-<dd></dd>
+
 <table>
 <tr VALIGN=top>
 <td>
@@ -1055,7 +1044,7 @@ bind generic V :toggle split-view-height -10% # Decrease split height</pre>
 </dl>
 <p>  <code>Scrolling</code></p>
 <dl>
-<dd></dd>
+
 <table>
 <tr VALIGN=top>
 <td>
@@ -1111,7 +1100,7 @@ bind generic V :toggle split-view-height -10% # Decrease split height</pre>
 </dl>
 <p>  <code>Searching</code></p>
 <dl>
-<dd></dd>
+
 <table>
 <tr VALIGN=top>
 <td>
@@ -1146,7 +1135,7 @@ bind generic V :toggle split-view-height -10% # Decrease split height</pre>
 </dl>
 <p>  <code>Misc</code></p>
 <dl>
-<dd></dd>
+
 <table>
 <tr VALIGN=top>
 <td>

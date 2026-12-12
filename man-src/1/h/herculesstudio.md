@@ -9,7 +9,7 @@ description: "HerculesStudio – Hercules GUI Interface"
 
 <p>HerculesStudio &#8211; Hercules GUI Interface </p>
 <h2>Synopsis</h2>
-<p><code>HerculesStudio</code> [<i>-f&nbsp;<wbr>&lt;hercules-config-file&gt;</i>] [<i>-r&nbsp;<wbr>&lt;hercules-run-commands-file&gt;</i>] [<i>-h</i>]</p>
+<p><code>HerculesStudio</code> [<i>-f&nbsp;&lt;hercules-config-file&gt;</i>] [<i>-r&nbsp;&lt;hercules-run-commands-file&gt;</i>] [<i>-h</i>]</p>
 <h2>Description</h2>
 <p>Hercules Studio is a GUI front-end to the Hercules mainframe Emulator</p>
 <h2>Options</h2>

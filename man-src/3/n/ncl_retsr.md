@@ -4,6 +4,7 @@ name: "ncl_retsr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_retsr/"
+description: "RETSR - Called by a user to return to a saved state of the recovery mode in NCAR Graphics."
 ---
 
 RETSR - Called by a user to return to a saved state of the recovery mode in NCAR Graphics.

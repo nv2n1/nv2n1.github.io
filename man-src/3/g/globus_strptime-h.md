@@ -4,6 +4,7 @@ name: "globus_strptime-h"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_strptime-h/"
+description: "globus_strptime.h - strptime"
 ---
 
 globus_strptime.h - 

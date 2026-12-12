@@ -4,6 +4,7 @@ name: "stdatomic_refexchange"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomic_refexchange/"
+description: "std::atomic_ref<T>::exchange - std::atomic_ref<T>::exchange"
 ---
 
 std::atomic_ref&lt;T&gt;::exchange - std::atomic_ref&lt;T&gt;::exchange

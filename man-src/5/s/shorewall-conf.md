@@ -48,16 +48,16 @@ description: "shorewall.conf – Shorewall global configuration file"
 <p> The following options may be set in shorewall.conf. </p>
 <p> <code>ACCEPT_DEFAULT=</code>{<i>action</i>[(<i>parameters</i>)][:<i>level</i>]|<code>none</code>}</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>DROP_DEFAULT=</code>{<i>action</i>[(<i>parameters</i>)][:<i>level</i>]|<code>none</code>}</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>NFQUEUE_DEFAULT=</code>{<i>action</i>[(<i>parameters</i>)][:<i>level</i>]|<code>none</code>}</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>QUEUE_DEFAULT=</code>{<i>action</i>[(<i>parameters</i>)][:<i>level</i>]|<code>none</code>}</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>REJECT_DEFAULT=</code>{<i>action</i>[(<i>parameters</i>)][:<i>level</i>]|<code>none</code>}</p>
 <dl>
 <dd>In earlier Shorewall versions, a &quot;default action&quot; for DROP and REJECT policies was specified in the file /usr/share/shorewall/actions.std. </dd>
@@ -488,25 +488,25 @@ LOG:info:,bar net fw</pre>
 <tr VALIGN=top>
 <td> WIDE_TC_MARKS=No, HIGH_ROUTE_MARKS=No </td>
 <td> TC_BITS=8, PROVIDER_BITS=8, PROVIDER_OFFSET=0,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>MASK_BITS=8
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MASK_BITS=8
 </td>
 </tr>
 <tr VALIGN=top>
 <td> WIDE_TC_MARKS=No, HIGH_ROUTE_MARKS=Yes </td>
 <td> TC_BITS=8, PROVIDER_BITS=8, PROVIDER_OFFSET=8,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>MASK_BITS=8
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MASK_BITS=8
 </td>
 </tr>
 <tr VALIGN=top>
 <td> WIDE_TC_MARKS=Yes, HIGH_ROUTE_MARKS=No </td>
 <td> TC_BITS=14, PROVIDER_BITS=8, PROVIDER_OFFSET=0,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>MASK_BITS=16
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MASK_BITS=16
 </td>
 </tr>
 <tr VALIGN=top>
 <td> WIDE_TC_MARKS=Yes, HIGH_ROUTE_MARKS=Yes </td>
 <td> TC_BITS=14, PROVIDER_BITS=8, PROVIDER_OFFSET=16,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>MASK_BITS=16
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MASK_BITS=16
 </td>
 </tr>
 </table>
@@ -628,7 +628,7 @@ LOG:info:,bar net fw</pre>
 <dd>Added in Shorewall 4.4.26. The offset from the right (low-order end) of the provider number field in the 32-bit packet mark. If non-zero, must be &gt;= TC_BITS (Shorewall automatically adjusts PROVIDER_OFFSET&#8217;s value). PROVIDER_OFFSET + PROVIDER_BITS + ZONE_BITS must be &lt; 32. See MASK_BITS above for default value.</dd></dl>
 <p> <code>RCP_COMMAND=&quot;</code><i>command</i><code>&quot;</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>RSH_COMMAND=&quot;</code><i>command</i><code>&quot;</code></p>
 <dl>
 <dd>Earlier generations of Shorewall Lite required that remote root login via ssh be enabled in order to use the <code>load</code> and <code>reload</code> commands. Beginning with release 3.9.5, you may define an alternative means for accessing the remote firewall system. In that release, two new options were added to shorewall.conf:.RS 4 RSH_COMMAND</dd></dl>
@@ -637,24 +637,24 @@ LOG:info:,bar net fw</pre>
 <p> The default values for these are as follows:.RS 4 RSH_COMMAND: ssh ${root}@${system} ${command}</p>
 <dl>
 <dd>RCP_COMMAND: scp ${files}<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>${root}@${system}:${destination}</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${root}@${system}:${destination}</dd></dl>
 <p> Shell variables that will be set when the commands are invoked are as follows:.RS 4 <i>root</i> &#8211; root user. Normally<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>root</code>&nbsp;<wbr>but may be overridden using the&nbsp;<wbr>&#8216;-r&#8217;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>option.</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>root</code>&nbsp;but may be overridden using the&nbsp;&#8216;-r&#8217;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;option.</p>
 <dl>
 <dd><i>system</i> &#8211; The name/IP address<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>of the remote firewall system.</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of the remote firewall system.</dd></dl>
 <dl>
 <dd><i>command</i> &#8211; For RSH_COMMAND,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>the command to be executed on the firewall system.</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the command to be executed on the firewall system.</dd></dl>
 <dl>
 <dd><i>files</i> &#8211; For RCP_COMMAND, a<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>space-separated list of files to be copied to the remote<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>firewall system.</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;space-separated list of files to be copied to the remote<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;firewall system.</dd></dl>
 <dl>
 <dd><i>destination</i> &#8211; The directory<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>on the remote system that the files are to be copied<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>into.</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;on the remote system that the files are to be copied<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;into.</dd></dl>
 <p> <code>RELATED_DISPOSITION=[ACCEPT|A_ACCEPT|A_DROP|A_REJECT|DROP|REJECT|CONTINUE]</code></p>
 <dl>
 <dd>Added in Shorewall 4.4.27. Shorewall has traditionally ACCEPTed RELATED packets that don&#8217;t match any rule in the RELATED section of m[blue]<code>shorewall-rules</code>m[][8] (5). Concern about the safety of this practice resulted in the addition of this option. When a packet in RELATED state fails to match any rule in the RELATED section, the packet is disposed of based on this setting. The default value is ACCEPT for compatibility with earlier versions.</dd></dl>
@@ -866,12 +866,12 @@ INLINE - - - ;; -j REJECT
 <p> Values are:</p>
 <dl>
 <dd>0 &#8211; Silent. You may make it more verbose using the -v<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>option</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;option</dd></dl>
 <dl>
 <dd>1 &#8211; Major progress messages displayed</dd></dl>
 <dl>
 <dd>2 &#8211; All progress messages displayed (pre Shorewall-3.2.0<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>behavior)</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;behavior)</dd></dl>
 <p> If not specified, then 2 is assumed.</dl>
 <p> <code>WARNOLDCAPVERSION=</code>[<code>Yes</code>|<code>No</code>]</p>
 <dl>
@@ -895,7 +895,7 @@ INLINE - - - ;; -j REJECT
 <p> <code>ZONE_BITS</code>=[<i>number</i>]</p>
 <dl>
 <dd>Added in Shorewall 4.4.26. When non-zero, enables automatic packet marking by source zone and determines the number of bits in the 32-bit packet mark to be used for the zone mark. Default value is 0.</dd></dl>
-<p> <code>ZONE2ZONE</code>=[<code>2</code>|<code>&#8211;</code>]</p>
+<p> <code>ZONE2ZONE</code>=[<code>2</code>|<code>--</code>]</p>
 <dl>
 <dd>Added in Shorewall 4.4.4. This option determines how Shorewall constructs chain names involving zone names and/or &#8216;all&#8217;. Beginning with Shorewall 4.6.0, the default is &#8216;-&#8216; (e.g., fw-net); prior to that release, the default was &#8216;2&#8217; (e.g., fw2net).</dd></dl>
 <h2>Files</h2>

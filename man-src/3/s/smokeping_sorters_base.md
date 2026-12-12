@@ -4,6 +4,7 @@ name: "smokeping_sorters_base"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_sorters_base/"
+description: "Smokeping::sorters::base - Base Class for implementing SmokePing Sorters"
 ---
 
 Smokeping::sorters::base - Base Class for implementing SmokePing Sorters 

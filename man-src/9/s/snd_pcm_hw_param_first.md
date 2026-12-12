@@ -13,8 +13,7 @@ description: "snd_pcm_hw_param_first – refine config space and return minimum 
 <h2>Arguments</h2>
 <p><i>pcm</i></p>
 <dl>
-<dd>
-</dd><dd>PCM instance</dd></dl>
+<dd>PCM instance</dd></dl>
 <p> <i>params</i></p>
 <dl>
 <dd>the hw_params instance</dd></dl>

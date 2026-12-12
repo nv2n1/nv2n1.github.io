@@ -27,21 +27,21 @@ int fts_close(FTS *ftsp);
 <p> Two structures (and associated types) are defined in the include file <i>&lt;fts.h&gt;</i>. The first type is <i>FTS</i>, the structure that represents the file hierarchy itself. The second type is <i>FTSENT</i>, the structure that represents a file in the file hierarchy. Normally, an <i>FTSENT</i> structure is returned for every file in the file hierarchy. In this manual page, &quot;file&quot; and &quot;FTSENT structure&quot; are generally interchangeable. </p>
 <p> The <i>FTSENT</i> structure contains fields describing a file. The structure contains at least the following fields (there are additional fields that should be considered private to the implementation): </p>
 <p> typedef struct _ftsent {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned short&nbsp;<wbr>&nbsp;fts_info;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;flags for FTSENT structure&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*fts_accpath;&nbsp;<wbr>&nbsp;/*&nbsp;access path&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*fts_path;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;root path&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;short&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fts_pathlen;&nbsp;<wbr>&nbsp;/*&nbsp;strlen(fts_path)&nbsp;+<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;strlen(fts_name)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*fts_name;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;filename&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;short&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fts_namelen;&nbsp;<wbr>&nbsp;/*&nbsp;strlen(fts_name)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;short&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fts_level;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;depth&nbsp;(-1 to N)&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fts_errno;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;file errno&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;long&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fts_number;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;local numeric value&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*fts_pointer;&nbsp;<wbr>&nbsp;/*&nbsp;local address value&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct&nbsp;_ftsent&nbsp;*fts_parent;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;parent directory&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct&nbsp;_ftsent&nbsp;*fts_link;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;next file structure&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct&nbsp;_ftsent&nbsp;*fts_cycle;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;cycle structure&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct stat&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*fts_statp;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;<a href="/docs/linux/man/2-stat/">stat</a>(2)&nbsp;information&nbsp;*/ } FTSENT; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned short&nbsp;&nbsp;fts_info;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;flags for FTSENT structure&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*fts_accpath;&nbsp;&nbsp;/*&nbsp;access path&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*fts_path;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;root path&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;short&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fts_pathlen;&nbsp;&nbsp;/*&nbsp;strlen(fts_path)&nbsp;+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;strlen(fts_name)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*fts_name;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;filename&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;short&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fts_namelen;&nbsp;&nbsp;/*&nbsp;strlen(fts_name)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;short&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fts_level;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;depth&nbsp;(-1 to N)&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fts_errno;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;file errno&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;long&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fts_number;&nbsp;&nbsp;&nbsp;/*&nbsp;local numeric value&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*fts_pointer;&nbsp;&nbsp;/*&nbsp;local address value&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;_ftsent&nbsp;*fts_parent;&nbsp;&nbsp;&nbsp;/*&nbsp;parent directory&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;_ftsent&nbsp;*fts_link;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;next file structure&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct&nbsp;_ftsent&nbsp;*fts_cycle;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;cycle structure&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct stat&nbsp;&nbsp;&nbsp;&nbsp;*fts_statp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;<a href="/docs/linux/man/2-stat/">stat</a>(2)&nbsp;information&nbsp;*/ } FTSENT; </p>
 <p> These fields are defined as follows:</p>
 <dl>
 <dt><i>fts_info</i></dt>
@@ -139,8 +139,7 @@ int fts_close(FTS *ftsp);
 <dd> Revisit the file; any file type may be revisited. The next call to <code>fts_read</code>() will return the referenced file. The <i>fts_stat</i> and <i>fts_info</i> fields of the structure will be reinitialized at that time, but no other fields will have been changed. This option is meaningful only for the most recently returned file from <code>fts_read</code>(). Normal use is for postorder directory visits, where it causes the directory to be revisited (in both preorder and postorder) as well as all of its descendants.</dd>
 <dt><code>FTS_FOLLOW</code></dt>
 <dd> The referenced file must be a symbolic link. If the referenced file is the one most recently returned by <code>fts_read</code>(), the next call to <code>fts_read</code>() returns the file with the <i>fts_info</i> and <i>fts_statp</i> fields reinitialized to reflect the target of the symbolic link instead of the symbolic link itself. If the file is one of those most recently returned by <code>fts_children</code>(), the <i>fts_info</i> and <i>fts_statp</i> fields of the structure, when returned by <code>fts_read</code>(), will reflect the target of the symbolic link instead of the symbolic link itself. In either case, if the target of the symbolic link does not exist, the fields of the returned structure will be unchanged and the <i>fts_info</i> field will be set to <code>FTS_SLNONE</code>.</dd>
-<dt>
-</dt><dd> If the target of the link is a directory, the preorder return, followed by the return of all of its descendants, followed by a postorder return, is done.</dd>
+<dd> If the target of the link is a directory, the preorder return, followed by the return of all of its descendants, followed by a postorder return, is done.</dd>
 <dt><code>FTS_SKIP</code></dt>
 <dd> No descendants of this file are visited. The file may be one of those most recently returned by either <code>fts_children</code>() or <code>fts_read</code>().</dd></dl>
 <h3>fts_close()</h3>

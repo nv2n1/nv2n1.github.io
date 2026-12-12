@@ -15,22 +15,18 @@ description: "libpinyin – Library to deal with pinyin"
 <p> gen_binary_files &#8211; generate initially binary pinyin libraries import_interpolation &#8211; import libpinyin textual format model data gen_unigram &#8211; increase the unigram frequency for all phrases </p>
 <h2>USAGE</h2>
 <dl>
-<dt>
-</dt><dd>gen_binary_files &#8211;table-dir &lt;DIRNAME&gt;</dd>
+<dd>gen_binary_files &#8211;table-dir &lt;DIRNAME&gt;</dd>
 <dl>
 <dl>
-<dt> <code>&#8211;table-dir</code></dt>
+<dt> <code>--table-dir</code></dt>
 <dd>Read textual format files from the &lt;DIRNAME&gt; directory.</dd></dl>
 </dl>
-<dt>
-</dt><dd>import_interpolation &lt; &lt;MODELFILE&gt;</dd>
-<dt>
-</dt><dd>gen_unigram </dd>
+<dd>import_interpolation &lt; &lt;MODELFILE&gt;</dd>
+<dd>gen_unigram </dd>
 </dl>
 <h2>EXAMPLE</h2>
 <p> Download the model.text.tar.gz, and extracts all files into the data sub-directory, then run the commands below to generate the binary model data. </p>
 <dl>
-<dt>
-</dt><dd> gen_binary_files &#8211;table-dir ../data </dd>
+<dd> gen_binary_files &#8211;table-dir ../data </dd>
 <p> import_interpolation &lt; ../data/interpolation.text </p>
 <p> gen_unigram</dl>

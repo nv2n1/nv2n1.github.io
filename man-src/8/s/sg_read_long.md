@@ -15,25 +15,25 @@ description: "sg_read_long – send a SCSI READ LONG command"
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
 <dl>
-<dt><code>-S</code>, <code>&#8211;16</code></dt>
+<dt><code>-S</code>, <code>--16</code></dt>
 <dd>uses a SCSI READ LONG(16) command. The default action is to use a SCSI READ LONG(10) command. The READ LONG(10) command has a 32 bit field for the lba while READ LONG(16) has a 64 bit field.</dd>
-<dt><code>-c</code>, <code>&#8211;correct</code></dt>
+<dt><code>-c</code>, <code>--correct</code></dt>
 <dd>sets the &#8216;CORRCT&#8217; bit in the SCSI READ LONG command. When set the data is corrected by the ECC before being transferred back to this utility. The default is to leave the &#8216;CORRCT&#8217; bit clear in which case the data is not corrected.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>output the usage message then exit.</dd>
-<dt><code>-l</code>, <code>&#8211;lba</code>=<i>LBA</i></dt>
+<dt><code>-l</code>, <code>--lba</code>=<i>LBA</i></dt>
 <dd>where <i>LBA</i> is the logical block address of the sector to read. Assumed to be in decimal unless prefixed with &#8216;0x&#8217; (or has a trailing &#8216;h&#8217;). Defaults to lba 0. If the lba is larger than can fit in 32 bits then the <i>&#8211;16</i> option should be used.</dd>
-<dt><code>-o</code>, <code>&#8211;out</code>=<i>OF</i></dt>
+<dt><code>-o</code>, <code>--out</code>=<i>OF</i></dt>
 <dd>instead of outputting ASCII hex to stdout, send it in binary to the file called <i>OF</i>. If &#8216;-&#8216; is given for <i>OF</i> then the (binary) output is sent to stdout. Note that all informative and error output is sent to stderr.</dd>
-<dt><code>-p</code>, <code>&#8211;pblock</code></dt>
+<dt><code>-p</code>, <code>--pblock</code></dt>
 <dd>sets the &#8216;PBLOCK&#8217; bit in the SCSI READ LONG command. When set the physical block (plus ECC data) containing the requested logical block address is read. The default is to leave the &#8216;PBLOCK&#8217; bit clear in which case the logical block (plus any ECC data) is read.</dd>
-<dt><code>-r</code>, <code>&#8211;readonly</code></dt>
+<dt><code>-r</code>, <code>--readonly</code></dt>
 <dd>opens the DEVICE read-only rather than read-write which is the default. The Linux sg driver needs read-write access for the SCSI READ LONG command but other access methods may require read-only access.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase the level of verbosity, (i.e. debug output).</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print the version string and then exit.</dd>
-<dt><code>-x</code>, <code>&#8211;xfer_len</code>=<i>BTL</i></dt>
+<dt><code>-x</code>, <code>--xfer_len</code>=<i>BTL</i></dt>
 <dd>where <i>BTL</i> is the byte transfer length (default to 520). If the given value (or the default) does not match the &quot;long&quot; block size of the device, the appropriate <i>BTL</i> is deduced from the error response and printed (to stderr). The idea is that the user will retry this utility with the correct transfer length.</dd></dl>
 <h2>Notes</h2>
 <p>If a defective block is found and its contents, if any, has been retrieved then &quot;sg_reassign&quot; could be used to map out the defective block. Associated with such an action the number of elements in the &quot;grown&quot; defect list could be monitored (with &quot;sg_reassign &#8211;grown&quot;) as the disk could be nearing the end of its useful lifetime. </p>

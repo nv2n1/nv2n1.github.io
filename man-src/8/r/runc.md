@@ -32,7 +32,7 @@ description: "runc – Open Container Initiative runtime"
 <dt><code>kill</code></dt>
 <dd>Send a specified signal to the container&#8217;s init process. See <code><a href="/docs/linux/man/8-runc-kill/">runc-kill</a></code>(8). </dd>
 <dt><code>list</code></dt>
-<dd>List containers started by runc with the given <code>&#8211;root</code>. See <code><a href="/docs/linux/man/8-runc-list/">runc-list</a></code>(8). </dd>
+<dd>List containers started by runc with the given <code>--root</code>. See <code><a href="/docs/linux/man/8-runc-list/">runc-list</a></code>(8). </dd>
 <dt><code>pause</code></dt>
 <dd>Suspend all processes inside the container. See <code><a href="/docs/linux/man/8-runc-pause/">runc-pause</a></code>(8). </dd>
 <dt><code>ps</code></dt>
@@ -57,23 +57,23 @@ description: "runc – Open Container Initiative runtime"
 <h2>Global Options</h2>
 <p>These options can be used with any command, and must precede the <code>command</code>. </p>
 <dl>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd>Enable debug logging. </dd>
-<dt><code>&#8211;log</code> <i>path</i></dt>
+<dt><code>--log</code> <i>path</i></dt>
 <dd>Set the log destination to <i>path</i>. The default is to log to stderr. </dd>
-<dt><code>&#8211;log-format</code> <code>text</code>|<code>json</code></dt>
+<dt><code>--log-format</code> <code>text</code>|<code>json</code></dt>
 <dd>Set the log format (default is <code>text</code>). </dd>
-<dt><code>&#8211;root</code> <i>path</i></dt>
+<dt><code>--root</code> <i>path</i></dt>
 <dd>Set the root directory to store containers&#8217; state. The <i>path</i> should be located on tmpfs. Default is <i>/run/runc</i>, or <i>$XDG_RUNTIME_DIR/runc</i> for rootless containers. </dd>
-<dt><code>&#8211;criu</code> <i>path</i></dt>
+<dt><code>--criu</code> <i>path</i></dt>
 <dd>Set the path to the <code><a href="/docs/linux/man/8-criu/">criu</a></code>(8) binary used for checkpoint and restore. Default is <code>criu</code>. </dd>
-<dt><code>&#8211;systemd-cgroup</code></dt>
+<dt><code>--systemd-cgroup</code></dt>
 <dd>Enable systemd cgroup support. If this is set, the container spec (<i>config.json</i>) is expected to have <code>cgroupsPath</code> value in the <i>slice:prefix:name</i> form (e.g. <code>system.slice:runc:434234</code>). </dd>
-<dt><code>&#8211;rootless</code> <code>true</code>|<code>false</code>|<code>auto</code></dt>
+<dt><code>--rootless</code> <code>true</code>|<code>false</code>|<code>auto</code></dt>
 <dd>Enable or disable rootless mode. Default is <code>auto</code>, meaning to auto-detect whether rootless should be enabled. </dd>
-<dt><code>&#8211;help</code>|<code>-h</code></dt>
+<dt><code>--help</code>|<code>-h</code></dt>
 <dd>Show help. </dd>
-<dt><code>&#8211;version</code>|<code>-v</code></dt>
+<dt><code>--version</code>|<code>-v</code></dt>
 <dd>Show version. </dd>
 </dl>
 <h2>See Also</h2>

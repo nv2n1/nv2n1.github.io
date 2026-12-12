@@ -13,8 +13,7 @@ description: "crypto_ablkcipher_reqtfm – obtain cipher handle from request"
 <h2>Arguments</h2>
 <p><i>req</i></p>
 <dl>
-<dd>
-</dd><dd>ablkcipher_request out of which the cipher handle is to be obtained</dd></dl>
+<dd>ablkcipher_request out of which the cipher handle is to be obtained</dd></dl>
 <h2>Description</h2>
 <p>Return the crypto_ablkcipher handle when furnishing an ablkcipher_request data structure.</p>
 <h2>Return</h2>

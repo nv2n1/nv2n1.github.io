@@ -4,6 +4,7 @@ name: "std__detail_hashtable_ebo_helper"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std__detail_hashtable_ebo_helper/"
+description: "std::__detail::_Hashtable_ebo_helper< _Nm, _Tp, __use_ebo > -"
 ---
 
 std::__detail::_Hashtable_ebo_helper&lt; _Nm, _Tp, __use_ebo &gt; -

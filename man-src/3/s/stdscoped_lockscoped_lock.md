@@ -4,6 +4,7 @@ name: "stdscoped_lockscoped_lock"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdscoped_lockscoped_lock/"
+description: "std::scoped_lock<MutexTypes...>::~scoped_lock - std::scoped_lock<MutexTypes...>::~scoped_lock"
 ---
 
 std::scoped_lock&lt;MutexTypes...&gt;::~scoped_lock - std::scoped_lock&lt;MutexTypes...&gt;::~scoped_lock

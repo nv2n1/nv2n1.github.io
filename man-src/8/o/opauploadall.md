@@ -27,10 +27,10 @@ description: "opauploadall (Linux) Copies one or more files from a group of host
 <dt>-d <i>upload_dir</i></dt>
 <dd>Directory to upload to. Default is uploads. If not specified, the environment variable <code>UPLOADS_DIR</code> is used. If that is not exported, the default, /uploads, is used.</dd>
 <dt>
-&nbsp;<wbr><i>source_file</i>&nbsp;<wbr></dt>
+&nbsp;<i>source_file</i>&nbsp;</dt>
 <dd>Name of files to copy to this system, relative to the current directory. Multiple files may be listed.</dd>
 <dt>
-&nbsp;<wbr><i>dest_file</i>&nbsp;<wbr></dt>
+&nbsp;<i>dest_file</i>&nbsp;</dt>
 <dd>Name of the file or directory on this system to copy to. It is relative to <i>upload_dir</i>/<i>HOSTNAME</i> .A local directory within <i>upload_dir</i>/ is created for each host. Each uploaded file is copied to upload_dir/<i>HOSTNAME</i>/<i>dest_file</i> within the local system. If more than one source file is specified, dest_file is treated as a directory name.</dd></dl>
 <h2>Example</h2>
 <p># upload two files from 2 hosts<br/>

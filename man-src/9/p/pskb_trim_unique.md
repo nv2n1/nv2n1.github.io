@@ -4,6 +4,7 @@ name: "pskb_trim_unique"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pskb_trim_unique/"
+description: "pskb_trim_unique - remove end from a paged unique (not cloned) buffer"
 ---
 
 pskb_trim_unique - remove end from a paged unique (not cloned) buffer
@@ -15,7 +16,7 @@ pskb_trim_unique - remove end from a paged unique (not cloned) buffer
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to alter</dd></dl>
+<dl><dd>buffer to alter</dd></dl>
  
 
  <i>len</i>

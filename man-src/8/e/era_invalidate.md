@@ -12,18 +12,18 @@ description: "era_invalidate – Provide a list of blocks that have changed sinc
 <pre><code>era_invalidate</code> [<i>options</i>] {device|file}</pre>
 <h2>Description</h2>
 <p><code>era_invalidate</code> examines era metadata and lists blocks that may have changed since a given era. </p>
-<p> This tool cannot be run on live metadata unless the <code>&#8211;metadata-snap</code> option is used.</p>
+<p> This tool cannot be run on live metadata unless the <code>--metadata-snap</code> option is used.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Print help and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Print version information and exit.</dd>
 <dt><code>-o</code> {output file}</dt>
 <dd>Write output to a file rather than stdout.</dd>
-<dt><code>&#8211;metadata-snapshot</code></dt>
+<dt><code>--metadata-snapshot</code></dt>
 <dd>Use the metadata snapshot rather than the current superblock.</dd>
-<dt><code>&#8211;written-since</code> {era nr}</dt>
+<dt><code>--written-since</code> {era nr}</dt>
 <dd>Blocks written since the given era will be listed.</dd></dl>
 <h2>Example</h2>
 <p>List the blocks that may have been written since the beginning of era 13 on the metadata device /dev/vg/metadata: </p>

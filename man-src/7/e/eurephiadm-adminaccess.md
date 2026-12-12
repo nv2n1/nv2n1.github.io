@@ -12,41 +12,41 @@ description: "eurephiadm adminaccess – Access control for eurephia administrat
 <p>The <code>eurephiadm adminaccess</code> is used to grant eurephia users access to the different administration modules in eurephia. </p>
 <p> Available modes for the <code>adminaccess</code> command are:</p>
 <dl>
-<dt><code>-G</code> | <code>&#8211;grant</code></dt>
+<dt><code>-G</code> | <code>--grant</code></dt>
 <dd>Grant a specific access level to a user</dd>
-<dt><code>-R</code> | <code>&#8211;revoke</code></dt>
+<dt><code>-R</code> | <code>--revoke</code></dt>
 <dd>Revoke access levels</dd>
-<dt><code>-l</code> | <code>&#8211;list</code></dt>
+<dt><code>-l</code> | <code>--list</code></dt>
 <dd>List all granted accesses</dd>
-<dt> <code>-h</code> | <code>&#8211;help</code> &lt;mode&gt; Help about a specific mode</dt></dl>
+<dt> <code>-h</code> | <code>--help</code> &lt;mode&gt; Help about a specific mode</dt></dl>
 <h2>List Mode</h2>
 <dd>The list mode will show the granted user access levels</dd>
 <dl>
-<dt><code>-i</code> | <code>&#8211;uid</code></dt>
+<dt><code>-i</code> | <code>--uid</code></dt>
 <dd>User account ID</dd>
-<dt><code>-u</code> | <code>&#8211;username</code></dt>
+<dt><code>-u</code> | <code>--username</code></dt>
 <dd>User name</dd>
-<dt><code>-I</code> | <code>&#8211;interface</code></dt>
+<dt><code>-I</code> | <code>--interface</code></dt>
 <dd>Which interfaces to show (default &quot;C&quot;)</dd>
-<dt> <code>-a</code> | <code>&#8211;access-level</code></dt>
+<dt> <code>-a</code> | <code>--access-level</code></dt>
 <dd>Which access level to show</dd></dl>
 <h2>Grant Mode</h2>
 <p>The grant mode will grant a user access to a specified access level.</p>
 <dl>
-<dt><code>-i</code> | <code>&#8211;uid</code></dt>
+<dt><code>-i</code> | <code>--uid</code></dt>
 <dd>User account ID</dd>
-<dt><code>-I</code> | <code>&#8211;interface</code></dt>
+<dt><code>-I</code> | <code>--interface</code></dt>
 <dd>Grant access through which interface (default &quot;C&quot;)</dd>
-<dt> <code>-a</code> | <code>&#8211;access-level</code></dt>
+<dt> <code>-a</code> | <code>--access-level</code></dt>
 <dd>Which access level to grant access to</dd></dl>
 <h2>Revoke Mode</h2>
 <p>The revoke mode will remove an access from the desired user accounts.</p>
 <dl>
-<dt><code>-i</code> | <code>&#8211;uid</code></dt>
+<dt><code>-i</code> | <code>--uid</code></dt>
 <dd>User account ID</dd>
-<dt><code>-I</code> | <code>&#8211;interface</code></dt>
+<dt><code>-I</code> | <code>--interface</code></dt>
 <dd>Revoke access from interface (default &quot;C&quot;)</dd>
-<dt> <code>-a</code> | <code>&#8211;access-level</code></dt>
+<dt> <code>-a</code> | <code>--access-level</code></dt>
 <dd>Which access level to revoke access from</dd></dl>
 <h2>Access Levels</h2>
 <dl>

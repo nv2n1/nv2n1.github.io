@@ -4,6 +4,7 @@ name: "snd_soc_set_runtime_hwparams"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_set_runtime_hwparams/"
+description: "snd_soc_set_runtime_hwparams - set the runtime hardware parameters"
 ---
 
 snd_soc_set_runtime_hwparams - set the runtime hardware parameters
@@ -15,7 +16,7 @@ snd_soc_set_runtime_hwparams - set the runtime hardware parameters
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>the pcm substream</dd></dl>
+<dl><dd>the pcm substream</dd></dl>
  
 
  <i>hw</i>

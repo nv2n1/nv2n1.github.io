@@ -16,8 +16,7 @@ description: "guilt-rm – Remove a file from the git tree and guilt"
 <h2>OPTIONS</h2>
 <p> &lt;files&gt;</p>
 <dl>
-<dt>
-</dt><dd> Files to add</dd></dl>
+<dd> Files to add</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[][1]&gt;</p>
 <h2>DOCUMENTATION</h2>
@@ -29,11 +28,9 @@ description: "guilt-rm – Remove a file from the git tree and guilt"
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 <dt> 2.</dt>
 <dd> brandon [at] ifup.org</dd>
 <dl>
-<dt>
-</dt><dd> mailto:brandon [at] ifup.org</dd></dl>
+<dd> mailto:brandon [at] ifup.org</dd></dl>
 </dl>

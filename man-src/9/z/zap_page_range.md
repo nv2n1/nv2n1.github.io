@@ -13,8 +13,7 @@ description: "zap_page_range – remove user pages in a given range"
 <h2>Arguments</h2>
 <p><i>vma</i></p>
 <dl>
-<dd>
-</dd><dd>vm_area_struct holding the applicable pages</dd></dl>
+<dd>vm_area_struct holding the applicable pages</dd></dl>
 <p> <i>start</i></p>
 <dl>
 <dd>starting address of pages to zap</dd></dl>

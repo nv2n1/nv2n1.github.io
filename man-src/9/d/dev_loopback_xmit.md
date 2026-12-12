@@ -4,6 +4,7 @@ name: "dev_loopback_xmit"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_loopback_xmit/"
+description: "dev_loopback_xmit - loop back skb"
 ---
 
 dev_loopback_xmit - loop back <i>skb</i>
@@ -15,7 +16,7 @@ dev_loopback_xmit - loop back <i>skb</i>
 <h2>Arguments</h2>
 
 <i>net</i>
-<dl><dd></dd><dd>network namespace this loopback is happening in</dd></dl>
+<dl><dd>network namespace this loopback is happening in</dd></dl>
  
 
  <i>sk</i>

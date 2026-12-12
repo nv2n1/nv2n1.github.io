@@ -12,11 +12,11 @@ description: "XeviQueryExtension, XeviQueryVersion, XeviGetVisualInfo – X Exte
 <p>#include &lt;X11/extensions/XEVI.h&gt; </p>
 <p> Bool XeviQueryExtension (Display *dpy); </p>
 <p> Bool XeviQueryVersion (Display *dpy,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;*major_version_return,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;*minor_version_return); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;*major_version_return,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;*minor_version_return); </p>
 <p> int XeviGetVisualInfo (Display *dpy, VisualID *visual,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int n_visual, ExtendedVisualInfo&nbsp;**&nbsp;evi_return,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;*&nbsp;n_info_return);</p>
+&nbsp;&nbsp;&nbsp;&nbsp;int n_visual, ExtendedVisualInfo&nbsp;**&nbsp;evi_return,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;*&nbsp;n_info_return);</p>
 <h2>Description</h2>
 <p>The X11 Extended Visual Information extension (EVI) allows a client to determine information about core X visuals beyond what the core protocol provides. </p>
 <p> The EVI application programming library contains the interfaces described below. With the exception of <code>XeviQueryExtension,</code> if any of these routines are called with a display that does not support the extension, the ExtensionErrorHandler (which can be set with <code>XSetExtensionErrorHandler</code> and functions the same way as <code>XSetErrorHandler</code>) will be called and the function will then return. </p>

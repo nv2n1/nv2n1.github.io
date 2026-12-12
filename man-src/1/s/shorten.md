@@ -5,6 +5,7 @@ name: "shorten"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-shorten/"
+description: "shorten - CLI program to demonstrate use of WWW::Shorten"
 ---
 
 shorten - CLI program to demonstrate use of WWW::Shorten 

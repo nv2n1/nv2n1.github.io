@@ -292,84 +292,84 @@ description: "pure-ftpd – simple File Transfer Protocol server"
 <p> Pure-FTPd is (C)opyleft 2001-2015 by Frank DENIS &lt;j at pureftpd dot org&gt; and the Pure-FTPd team. </p>
 <p> This software is covered by the BSD license. </p>
 <p> Contributors: </p>
-<p>&nbsp;<wbr>Arnt Gulbrandsen,<br/>
-&nbsp;<wbr>Troll Tech AS,<br/>
-&nbsp;<wbr>Janos Farkas,<br/>
-&nbsp;<wbr>August Fullford,<br/>
-&nbsp;<wbr>Ximenes Zalteca,<br/>
-&nbsp;<wbr>Patrick Michael Kane,<br/>
-&nbsp;<wbr>Arkadiusz Miskiewicz,<br/>
-&nbsp;<wbr>Michael K. Johnson,<br/>
-&nbsp;<wbr>Kelley Lingerfelt,<br/>
-&nbsp;<wbr>Sebastian Andersson,<br/>
-&nbsp;<wbr>Andreas Westin,<br/>
-&nbsp;<wbr>Jason Lunz,<br/>
-&nbsp;<wbr>Mathias Gumz,<br/>
-&nbsp;<wbr>Claudiu Costin,<br/>
-&nbsp;<wbr>Ping,<br/>
-&nbsp;<wbr>Paul Lasarev,<br/>
-&nbsp;<wbr>Jean-Mathieux Schaffhauser,<br/>
-&nbsp;<wbr>Emmanuel Hocdet,<br/>
-&nbsp;<wbr>Sami Koskinen,<br/>
-&nbsp;<wbr>Sami Farin,<br/>
-&nbsp;<wbr>Luis Llorente Campo,<br/>
-&nbsp;<wbr>Peter Pentchev,<br/>
-&nbsp;<wbr>Darren Casey,<br/>
-&nbsp;<wbr>The Regents of the University of California,<br/>
-&nbsp;<wbr>Theo de Raadt&nbsp;<wbr>(OpenBSD),<br/>
-&nbsp;<wbr>Matthias Andree,<br/>
-&nbsp;<wbr>Isak Lyberth,<br/>
-&nbsp;<wbr>Steve Reid,<br/>
-&nbsp;<wbr>RSA Data Security Inc,<br/>
-&nbsp;<wbr>Trilucid,<br/>
-&nbsp;<wbr>Dmtry Lebkov,<br/>
-&nbsp;<wbr>Johan Huisman,<br/>
-&nbsp;<wbr>Thorsten Kukuk,<br/>
-&nbsp;<wbr>Jan van Veen,<br/>
-&nbsp;<wbr>Roger Constantin Demetrescu,<br/>
-&nbsp;<wbr>Stefano F.,<br/>
-&nbsp;<wbr>Robert Varga,<br/>
-&nbsp;<wbr>Freeman,<br/>
-&nbsp;<wbr>James Metcalf,<br/>
-&nbsp;<wbr>Im Eunjea,<br/>
-&nbsp;<wbr>Philip Gladstone,<br/>
-&nbsp;<wbr>Kenneth Stailey,<br/>
-&nbsp;<wbr>Brad Smith,<br/>
-&nbsp;<wbr>Ulrik Sartipy,&nbsp;<wbr><br/>
-&nbsp;<wbr>Cindy Marasco,<br/>
-&nbsp;<wbr>Nicolas Doye,<br/>
-&nbsp;<wbr>Thomas Briggs,<br/>
-&nbsp;<wbr>Stanton Gallegos,<br/>
-&nbsp;<wbr>Florin Andrei,<br/>
-&nbsp;<wbr>Chan Wilson,<br/>
-&nbsp;<wbr>Bjoern Metzdorf,<br/>
-&nbsp;<wbr>Ben Gertzfield,<br/>
-&nbsp;<wbr>Akhilesch Mritunjai,<br/>
-&nbsp;<wbr>Dawid Szymanski,<br/>
-&nbsp;<wbr>Kurt Inge Smadal,<br/>
-&nbsp;<wbr>Alex Dupre,<br/>
-&nbsp;<wbr>Gabriele Vinci,<br/>
-&nbsp;<wbr>Andrey Ulanov,<br/>
-&nbsp;<wbr>Fygul Hether,<br/>
-&nbsp;<wbr>Jeffrey Lim,<br/>
-&nbsp;<wbr>Ying-Chieh Liao,<br/>
-&nbsp;<wbr>Johannes Erdfelt,<br/>
-&nbsp;<wbr>Martin Sarfy,<br/>
-&nbsp;<wbr>Clive Goodhead,<br/>
-&nbsp;<wbr>Aristoteles Pagaltzis,<br/>
-&nbsp;<wbr>Stefan Hornburg,<br/>
-&nbsp;<wbr>Mehmet Cokcevik,<br/>
-&nbsp;<wbr>Brynjar Eide,<br/>
-&nbsp;<wbr>Torgnt Wernersson,<br/>
-&nbsp;<wbr>Banhalmi Csaba,<br/>
-&nbsp;<wbr>Volodin D,<br/>
-&nbsp;<wbr>Oriol Magran�,<br/>
-&nbsp;<wbr>Jui-Nan Lin,<br/>
-&nbsp;<wbr>Patrick Gosling,<br/>
-&nbsp;<wbr>Marc Balmer,<br/>
-&nbsp;<wbr>Rajat Upadhyaya&nbsp;<wbr>/&nbsp;<wbr>Novell,<br/>
-&nbsp;<wbr>Christian Cier-Zniewski,<br/>
-&nbsp;<wbr>Wilco Baan Hofman,<br/>
-&nbsp;<wbr>Clement Chauplannaz.</p>
+<p>&nbsp;Arnt Gulbrandsen,<br/>
+&nbsp;Troll Tech AS,<br/>
+&nbsp;Janos Farkas,<br/>
+&nbsp;August Fullford,<br/>
+&nbsp;Ximenes Zalteca,<br/>
+&nbsp;Patrick Michael Kane,<br/>
+&nbsp;Arkadiusz Miskiewicz,<br/>
+&nbsp;Michael K. Johnson,<br/>
+&nbsp;Kelley Lingerfelt,<br/>
+&nbsp;Sebastian Andersson,<br/>
+&nbsp;Andreas Westin,<br/>
+&nbsp;Jason Lunz,<br/>
+&nbsp;Mathias Gumz,<br/>
+&nbsp;Claudiu Costin,<br/>
+&nbsp;Ping,<br/>
+&nbsp;Paul Lasarev,<br/>
+&nbsp;Jean-Mathieux Schaffhauser,<br/>
+&nbsp;Emmanuel Hocdet,<br/>
+&nbsp;Sami Koskinen,<br/>
+&nbsp;Sami Farin,<br/>
+&nbsp;Luis Llorente Campo,<br/>
+&nbsp;Peter Pentchev,<br/>
+&nbsp;Darren Casey,<br/>
+&nbsp;The Regents of the University of California,<br/>
+&nbsp;Theo de Raadt&nbsp;(OpenBSD),<br/>
+&nbsp;Matthias Andree,<br/>
+&nbsp;Isak Lyberth,<br/>
+&nbsp;Steve Reid,<br/>
+&nbsp;RSA Data Security Inc,<br/>
+&nbsp;Trilucid,<br/>
+&nbsp;Dmtry Lebkov,<br/>
+&nbsp;Johan Huisman,<br/>
+&nbsp;Thorsten Kukuk,<br/>
+&nbsp;Jan van Veen,<br/>
+&nbsp;Roger Constantin Demetrescu,<br/>
+&nbsp;Stefano F.,<br/>
+&nbsp;Robert Varga,<br/>
+&nbsp;Freeman,<br/>
+&nbsp;James Metcalf,<br/>
+&nbsp;Im Eunjea,<br/>
+&nbsp;Philip Gladstone,<br/>
+&nbsp;Kenneth Stailey,<br/>
+&nbsp;Brad Smith,<br/>
+&nbsp;Ulrik Sartipy,&nbsp;<br/>
+&nbsp;Cindy Marasco,<br/>
+&nbsp;Nicolas Doye,<br/>
+&nbsp;Thomas Briggs,<br/>
+&nbsp;Stanton Gallegos,<br/>
+&nbsp;Florin Andrei,<br/>
+&nbsp;Chan Wilson,<br/>
+&nbsp;Bjoern Metzdorf,<br/>
+&nbsp;Ben Gertzfield,<br/>
+&nbsp;Akhilesch Mritunjai,<br/>
+&nbsp;Dawid Szymanski,<br/>
+&nbsp;Kurt Inge Smadal,<br/>
+&nbsp;Alex Dupre,<br/>
+&nbsp;Gabriele Vinci,<br/>
+&nbsp;Andrey Ulanov,<br/>
+&nbsp;Fygul Hether,<br/>
+&nbsp;Jeffrey Lim,<br/>
+&nbsp;Ying-Chieh Liao,<br/>
+&nbsp;Johannes Erdfelt,<br/>
+&nbsp;Martin Sarfy,<br/>
+&nbsp;Clive Goodhead,<br/>
+&nbsp;Aristoteles Pagaltzis,<br/>
+&nbsp;Stefan Hornburg,<br/>
+&nbsp;Mehmet Cokcevik,<br/>
+&nbsp;Brynjar Eide,<br/>
+&nbsp;Torgnt Wernersson,<br/>
+&nbsp;Banhalmi Csaba,<br/>
+&nbsp;Volodin D,<br/>
+&nbsp;Oriol Magran�,<br/>
+&nbsp;Jui-Nan Lin,<br/>
+&nbsp;Patrick Gosling,<br/>
+&nbsp;Marc Balmer,<br/>
+&nbsp;Rajat Upadhyaya&nbsp;/&nbsp;Novell,<br/>
+&nbsp;Christian Cier-Zniewski,<br/>
+&nbsp;Wilco Baan Hofman,<br/>
+&nbsp;Clement Chauplannaz.</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-ftp/">ftp</a>(1)</code>, <code><a href="/docs/linux/man/8-pure-ftpd/">pure-ftpd</a>(8)</code> <code><a href="/docs/linux/man/8-pure-ftpwho/">pure-ftpwho</a>(8)</code> <code><a href="/docs/linux/man/8-pure-mrtginfo/">pure-mrtginfo</a>(8)</code> <code><a href="/docs/linux/man/8-pure-uploadscript/">pure-uploadscript</a>(8)</code> <code><a href="/docs/linux/man/8-pure-statsdecode/">pure-statsdecode</a>(8)</code> <code><a href="/docs/linux/man/8-pure-pw/">pure-pw</a>(8)</code> <code><a href="/docs/linux/man/8-pure-quotacheck/">pure-quotacheck</a>(8)</code> <code><a href="/docs/linux/man/8-pure-authd/">pure-authd</a>(8)</code> <code>RFC 959</code>, <code>RFC 2228,</code> <code>RFC 2389,</code> <code>RFC 2428</code> and <code>RFC 4217</code>. </p>

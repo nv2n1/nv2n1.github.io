@@ -4,6 +4,7 @@ name: "stdmalloc"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmalloc/"
+description: "std::malloc - std::malloc"
 ---
 
 std::malloc - std::malloc
@@ -19,8 +20,8 @@ The following functions are required to be thread-safe:
 * The library versions of operator_new and operator_delete 
 * User replacement versions of global operator_new and operator_delete 
 * std::calloc, std::malloc, std::realloc <i>(since C++11)</i> 
-&nbsp;<wbr>&nbsp;, std::aligned_alloc 
-&nbsp;<wbr>&nbsp;<i>(since C++17)</i>, std::free 
+&nbsp;&nbsp;, std::aligned_alloc 
+&nbsp;&nbsp;<i>(since C++17)</i>, std::free 
 Calls to these functions that allocate or deallocate a particular unit of storage occur in a single total order, and each such deallocation call happens-before the next allocation (if any) in this order. 
 
 <h2>Parameters</h2>
@@ -62,17 +63,17 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;p[0] == aaaaa 
-&nbsp;<wbr>&nbsp;p[1] == bbbbb 
-&nbsp;<wbr>&nbsp;p[2] == ccccc 
-&nbsp;<wbr>&nbsp;p[3] == ddddd
+&nbsp;&nbsp;p[0] == aaaaa 
+&nbsp;&nbsp;p[1] == bbbbb 
+&nbsp;&nbsp;p[2] == ccccc 
+&nbsp;&nbsp;p[3] == ddddd
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;allocation functions 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;allocation functions 
 operator_new <i>(function)</i> 
 operator_new[] 
 get_temporary_buffer obtains uninitialized storage 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 (deprecated in C++17) 
 (removed in C++20) 

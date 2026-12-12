@@ -23,7 +23,7 @@ description: "cacaview – ASCII image browser"
 <dd> switch to next image, previous image</dd>
 <dt><code>Left, Right, Up, Down or h, l, k, j</code></dt>
 <dd> scroll the image around</dd>
-<dt><code>+, &#8211;</code></dt>
+<dt><code>+, --</code></dt>
 <dd> zoom in and out</dd>
 <dt><code>z</code></dt>
 <dd> reset the zoom level to normal</dd>

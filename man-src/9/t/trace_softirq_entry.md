@@ -13,8 +13,7 @@ description: "trace_softirq_entry – called immediately before the softirq hand
 <h2>Arguments</h2>
 <p><i>vec_nr</i></p>
 <dl>
-<dd>
-</dd><dd>softirq vector number</dd></dl>
+<dd>softirq vector number</dd></dl>
 <h2>Description</h2>
 <p>When used in combination with the softirq_exit tracepoint we can determine the softirq handler routine.</p>
 <h2>Authors</h2>

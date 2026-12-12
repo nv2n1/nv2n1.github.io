@@ -5,6 +5,7 @@ name: "pminclude"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pminclude/"
+description: "pminclude - show the include path for modules (@INC)"
 ---
 
 pminclude - show the include path for modules (@INC) 

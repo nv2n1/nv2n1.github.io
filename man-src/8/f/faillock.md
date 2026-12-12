@@ -15,13 +15,13 @@ description: "faillock – Tool for displaying and modifying the authentication 
 <dd>The <i>pam_faillock.so</i> module maintains a list of failed authentication attempts per user during a specified interval and locks the account in case there were more than <i>deny</i> consecutive failed authentications. It stores the failure records into per-user files in the tally directory. </dd>
 <p> The <code>faillock</code> command is an application which can be used to examine and modify the contents of the tally files. It can display the recent failed authentication attempts of the <i>username</i> or clear the tally files of all or individual <i>usernames</i>.</p>
 <h2>Options</h2>
-<p><code>&#8211;dir </code><i>/path/to/tally-directory</i></p>
+<p><code>--dir </code><i>/path/to/tally-directory</i></p>
 <dl>
 <dd>The directory where the user files with the failure records are kept. The default is /var/run/faillock.</dd></dl>
-<p> <code>&#8211;user </code><i>username</i></p>
+<p> <code>--user </code><i>username</i></p>
 <dl>
 <dd>The user whose failure records should be displayed or cleared.</dd></dl>
-<p> <code>&#8211;reset</code></p>
+<p> <code>--reset</code></p>
 <dl>
 <dd>Instead of displaying the user&#8217;s failure records, clear them.</dd></dl>
 <h2>Files</h2>

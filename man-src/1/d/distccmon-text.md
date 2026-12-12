@@ -32,12 +32,10 @@ description: "distccmon-text – Displays current compilation jobs in text form.
 <h2>EXAMPLES</h2>
 <p> To display currently active jobs (updated every second):</p>
 <dl>
-<dt>
-</dt><dd> distccmon-text 1</dd></dl>
+<dd> distccmon-text 1</dd></dl>
 <p> To display the status once:</p>
 <dl>
-<dt>
-</dt><dd> distccmon-text</dd></dl>
+<dd> distccmon-text</dd></dl>
 <h2>AUTHORS</h2>
 <p> distcc was written by Martin Pool &lt;mbp [at] sourcefrog.net&gt;, with the co-operation of many scholars including Wayne Davison, Frerich Raabe, Dimitri Papadopoulos and others noted in the NEWS file. Please report bugs to &lt;distcc [at] lists.samba.org&gt;.</p>
 <h2>SEE ALSO</h2>

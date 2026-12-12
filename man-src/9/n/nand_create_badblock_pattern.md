@@ -13,8 +13,7 @@ description: "nand_create_badblock_pattern – [INTERN] Creates a BBT descriptor
 <h2>Arguments</h2>
 <p><i>this</i></p>
 <dl>
-<dd>
-</dd><dd>NAND chip to create descriptor for</dd></dl>
+<dd>NAND chip to create descriptor for</dd></dl>
 <h2>Description</h2>
 <p>This function allocates and initializes a nand_bbt_descr for BBM detection based on the properties of <i>this</i>. The new descriptor is stored in this-&gt;badblock_pattern. Thus, this-&gt;badblock_pattern should be NULL when passed to this function.</p>
 <h2>Author</h2>

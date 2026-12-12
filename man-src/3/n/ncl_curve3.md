@@ -4,6 +4,7 @@ name: "ncl_curve3"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_curve3/"
+description: "CURVE3 - Draws the projection of a curve defined by a sequence of points in 3-space."
 ---
 
 CURVE3 - Draws the projection of a curve defined by a sequence of points in 3-space. 

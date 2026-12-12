@@ -21,7 +21,7 @@ description: "tput, reset – initialize a terminal or query terminfo database"
 <h2>DESCRIPTION</h2>
 <p> The <code>tput</code> utility uses the <code>terminfo</code> database to make the values of terminal-dependent capabilities and information available to the shell (see <code><a href="/docs/linux/man/1-sh/">sh</a></code>(1)), to initialize or reset the terminal, or return the long name of the requested terminal type. The result depends upon the capability&#8217;s type: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>string</dt>
 <dd> <p> <code>tput</code> writes the string to the standard output. No trailing newline is supplied. </p>
@@ -64,7 +64,7 @@ description: "tput, reset – initialize a terminal or query terminfo database"
 <dd> <p> If the terminal database is present and an entry for the user&#8217;s terminal exists (see <code>-T</code><i>type</i>, above), the following will occur: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>(1)</dt>
 <dd> <p> first, <code>tput</code> retrieves the current terminal mode settings for your terminal. It does this by successively testing </p>
@@ -103,7 +103,7 @@ description: "tput, reset – initialize a terminal or query terminfo database"
 <dd> <p> This is similar to <code>init</code>, with two differences: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>(1)</dt>
 <dd> <p> before any other initialization, the terminal modes will be reset to a ``sane&#8217;&#8216; state: </p>
@@ -200,7 +200,7 @@ description: "tput, reset – initialize a terminal or query terminfo database"
 <h2>EXIT CODES</h2>
 <p> If the <code>-S</code> option is used, <code>tput</code> checks for errors from each line, and if any errors are found, will set the exit code to 4 plus the number of lines with errors. If no errors are found, the exit code is <code>0</code>. No indication of which line failed can be given so exit code <code>1</code> will never appear. Exit codes <code>2</code>, <code>3</code>, and <code>4</code> retain their usual interpretation. If the <code>-S</code> option is not used, the exit code depends on the type of <i>capname</i>: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>boolean</i></dt>
 <dd> <p> a value of <code>0</code> is set for TRUE and <code>1</code> for FALSE. </p>

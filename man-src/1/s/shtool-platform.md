@@ -10,14 +10,14 @@ description: "shtool platform – GNU shtool Unix platform identification"
 
 <p> shtool platform &#8211; GNU shtool Unix platform identification </p>
 <h2>SYNOPSIS</h2>
-<p> <code>shtool platform</code> [<code>-F</code>|<code>&#8211;format</code> <i>format</i>] [<code>-S</code>|<code>&#8211;sep</code> <i>string</i>] [<code>-C</code>|<code>&#8211;conc</code> <i>string</i>] [<code>-L</code>|<code>&#8211;lower</code>] [<code>-U</code>|<code>&#8211;upper</code>] [<code>-v</code>|<code>&#8211;verbose</code>] [<code>-c</code>|<code>&#8211;concise</code>] [<code>-n</code>|<code>&#8211;newline</code>] [<code>-d</code>|<code>&#8211;debug</code>] [<code>-t</code>|<code>&#8211;type</code> <i>type</i>] [<code>-n</code>|<code>&#8211;newline</code>] [<code>-d</code>|<code>&#8211;debug</code>]</p>
+<p> <code>shtool platform</code> [<code>-F</code>|<code>--format</code> <i>format</i>] [<code>-S</code>|<code>--sep</code> <i>string</i>] [<code>-C</code>|<code>--conc</code> <i>string</i>] [<code>-L</code>|<code>--lower</code>] [<code>-U</code>|<code>--upper</code>] [<code>-v</code>|<code>--verbose</code>] [<code>-c</code>|<code>--concise</code>] [<code>-n</code>|<code>--newline</code>] [<code>-d</code>|<code>--debug</code>] [<code>-t</code>|<code>--type</code> <i>type</i>] [<code>-n</code>|<code>--newline</code>] [<code>-d</code>|<code>--debug</code>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>shtool platform</code> is a flexible Unix platform identification program. It distinguishes a platform according to its <i>hardware architecture</i> and <i>operating system</i>. For both there is a <i>class</i>, <i>product</i> and <i>technology</i> identification. For each of those six identifications, there is a <i>verbose</i>, <i>regular</i> and <i>concise</i> version. </p>
 <p> This leads to eighteen (2x3x3) available identification strings for each platform, from which usually 2 are chosen in a particular situation. This is done by assembling the platform identification string using a <i>format</i> string containing one or more identification constructs of the forms &quot;<tt>&quot;%[xx]&quot;</tt>&#8220; (verbose), &#8221;<tt>&quot;%{xx}&quot;</tt>&#8220; (regular) and &#8221;<tt>&quot;%&lt;xx&gt;&quot;</tt>&quot; (concise).</p>
 <h2>OPTIONS</h2>
 <p> The following command line options are available.</p>
 <dl>
-<dt><code>-F</code>, <code>&#8211;format</code> <i>format</i></dt>
+<dt><code>-F</code>, <code>--format</code> <i>format</i></dt>
 <dd> This option controls the output formatting of this program. It is a plain-text string with the &quot;<tt>&quot;%&quot;</tt><i>xx</i>&#8220; constructs which expand to the various platform information strings. &#8221;<tt>&quot;%{&quot;</tt><i>xx</i><tt>&quot;}&quot;</tt>&#8220; is the canonical regular version of the information. &#8221;<tt>&quot;%[&quot;</tt><i>xx</i><tt>&quot;]&quot;</tt>&#8220; is the verbose version of the information. &#8221;<tt>&quot;%&lt;&quot;</tt><i>xx</i><tt>&quot;&gt;&quot;</tt>&quot; is the concise version of the information. In total, the following constructs are available for expansion: </dd>
 <pre><code>
 % [ac] verbose hardware architecture class
@@ -29,21 +29,21 @@ description: "shtool platform – GNU shtool Unix platform identification"
     % [sp] verbose operating system product % {sp} regular operating system product % &lt;sp&gt; concise operating system product % [st] verbose operating system technology % {st} regular operating system technology % &lt;st&gt; concise operating system technology
 </code></pre>
 <p> The default <i>format</i> string is &quot;<tt>&quot;%{sp} (%{ap})&quot;</tt>&quot;, providing the regular operating system and hardware architecture product information.</p>
-<dt><code>-S</code>, <code>&#8211;sep</code> <i>string</i></dt>
+<dt><code>-S</code>, <code>--sep</code> <i>string</i></dt>
 <dd> This option sets the word <i>separation</i> string for the platform information strings. By default it is &quot;<tt>&quot; &quot;</tt>&quot; (whitespace). It is especially used for separating the operating system name and the operating system version.</dd>
-<dt><code>-C</code>, <code>&#8211;conc</code> <i>string</i></dt>
+<dt><code>-C</code>, <code>--conc</code> <i>string</i></dt>
 <dd> This option sets the word <i>concatenation</i> string for the platform information strings. By default it is &quot;<tt>&quot;/&quot;</tt>&quot;. It is especially used to concatenate multiple parts in operating system name and version parts.</dd>
-<dt><code>-L</code>, <code>&#8211;lower</code></dt>
+<dt><code>-L</code>, <code>--lower</code></dt>
 <dd> This options enforces conversion of the output to all <i>lower</i> case.</dd>
-<dt><code>-U</code>, <code>&#8211;upper</code></dt>
+<dt><code>-U</code>, <code>--upper</code></dt>
 <dd> This options enforces conversion of the output to all <i>upper</i> case.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> This option enforces verbose versions of all expansion constructs in <i>format</i> string of option <code>-F</code>. It is equal to specifying all expansion constructs as &quot;<tt>&quot;%[&quot;</tt><i>xx</i><tt>&quot;]&quot;</tt>&quot;.</dd>
-<dt><code>-c</code>, <code>&#8211;concise</code></dt>
+<dt><code>-c</code>, <code>--concise</code></dt>
 <dd> This option enforces concise versions of all expansion constructs in <i>format</i> string of option <code>-F</code>. It is equal to specifying all expansion constructs as &quot;<tt>&quot;%&lt;&quot;</tt><i>xx</i><tt>&quot;&gt;&quot;</tt>&quot;.</dd>
-<dt><code>-n</code>, <code>&#8211;no-newline</code></dt>
+<dt><code>-n</code>, <code>--no-newline</code></dt>
 <dd> This option omits the usual trailing newline character in the output.</dd>
-<dt><code>-t</code>, <code>&#8211;type</code> <i>type</i></dt>
+<dt><code>-t</code>, <code>--type</code> <i>type</i></dt>
 <dd> This option is a meta option which internally sets options <code>-F</code>, <code>-S</code>, <code>-C</code>, <code>-L</code>, <code>-U</code>, <code>-v</code> or <code>-c</code> according to <i></i><i>TYPE</i><i></i>. It can be used to easily specify various commonly known outputs. The following <i></i><i>TYPE</i><i></i>s are available:</dd>
 <dl>
 <dl>
@@ -75,11 +75,11 @@ Technology: %[st] (%[at])' -S ' ' -C '/'&quot;</tt>&quot; and results in outputs
 </dl>
 <dl>
 </dl>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> This option enables some internal debugging messages.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> This option outputs the version information of <code>shtool platform</code> only.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> This option outputs the usage information of <code>shtool platform</code> only.</dd></dl>
 <h2>EXAMPLE</h2>
 <p> The following real-life use cases are known:</p>

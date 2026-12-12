@@ -22,7 +22,7 @@ xcb_get_input_focus_cookie_t xcb_get_input_focus(xcb_connection_t *conn,</code><
 } <code>xcb_get_input_focus_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_get_input_focus_reply_t *<code>xcb_get_input_focus_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_get_input_focus_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);
+<dd>xcb_get_input_focus_reply_t *<code>xcb_get_input_focus_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_get_input_focus_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);
 </dd></dl>
 <h2>Request Arguments</h2>
 <dl>
@@ -39,8 +39,7 @@ xcb_get_input_focus_cookie_t xcb_get_input_focus(xcb_connection_t *conn,</code><
 <dt><i>revert_to</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_INPUT_FOCUS_NONE</i></dt>
 <dd>The focus reverts to <i>XCB_NONE</i>, so no window will have the input focus.</dd>
 <dt><i>XCB_INPUT_FOCUS_POINTER_ROOT</i></dt>

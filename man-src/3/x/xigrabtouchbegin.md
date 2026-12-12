@@ -4,6 +4,7 @@ name: "xigrabtouchbegin"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xigrabtouchbegin/"
+description: "XIGrabButton, XIUngrabButton, XIGrabKeycode, XIUngrabKeycode, XIGrabTouchBegin, XIUngrabTouchBegin - grab/ungrab buttons or keys"
 ---
 
 XIGrabButton, XIUngrabButton, XIGrabKeycode, XIUngrabKeycode, XIGrabTouchBegin, XIUngrabTouchBegin - grab/ungrab buttons or keys 

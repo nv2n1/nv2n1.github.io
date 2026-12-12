@@ -23,7 +23,7 @@ description: "papd – AppleTalk print server daemon"
 <td ALIGN=center><code> Name </code></td>
 <td ALIGN=center><code> Type </code></td>
 <td ALIGN=center><code> Default </code></td>
-<td ALIGN=right><code> Description &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>
+<td ALIGN=right><code> Description &nbsp;&nbsp;&nbsp;&nbsp;</code>
 </td>
 </tr>
 <tr VALIGN=top>
@@ -38,7 +38,7 @@ description: "papd – AppleTalk print server daemon"
 <td> str </td>
 <td> &#8216;lp&#8217; </td>
 <td> LPD or CUPS printer name (or pipe to a print<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>command)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;command)
 </td>
 </tr>
 <tr VALIGN=top>

@@ -22,7 +22,7 @@ description: "bjdwp – Command line USB Blackberry Java Debug Wire Protocol"
 <dd> Simplistic method to specify device password. In a real application, this would be done using a more secure prompt.</dd>
 <dt><code>-v</code></dt>
 <dd> Dump verbose protocol data during operation.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options. </dd>
 </dl>
 <h2>ARGUMENTS</h2>
@@ -35,9 +35,9 @@ description: "bjdwp – Command line USB Blackberry Java Debug Wire Protocol"
 </dl>
 <h2>EXAMPLES</h2>
 <p> Start the server and the USB connection to the device: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>bjdwp localhost 8000</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>bjdwp localhost 8000</p>
 <p> Then start your java debugger: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>jdb -connect com.sun.jdi.SocketAttach:hostname=localhost,port=8000</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>jdb -connect com.sun.jdi.SocketAttach:hostname=localhost,port=8000</p>
 <h2>AUTHOR</h2>
 <p> <code>bjdwp</code> was initially written for the Barry project by Nicolas VIVIEN. This manual page was written by Chris Frey.</p>
 <h2>SEE ALSO</h2>

@@ -4,6 +4,7 @@ name: "ncl_natgrid"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_natgrid/"
+description: "Natgrid is a package for gridding 2D randomly-spaced data using a natural neighbor algorithm. Single precison and double precision interfaces exist in both..."
 ---
 
 <pre><code>Natgrid is a package for gridding 2D randomly-spaced data using

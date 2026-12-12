@@ -4,6 +4,7 @@ name: "stdtime"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtime/"
+description: "std::time - std::time"
 ---
 
 std::time - std::time
@@ -40,15 +41,15 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Wed Sep 21 10:27:52 2011 
-&nbsp;<wbr>&nbsp;1316615272 seconds since the Epoch
+&nbsp;&nbsp;Wed Sep 21 10:27:52 2011 
+&nbsp;&nbsp;1316615272 seconds since the Epoch
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts time since epoch to calendar time expressed as local time 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts time since epoch to calendar time expressed as local time 
 localtime <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts time since epoch to calendar time expressed as Universal Coordinated Time 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts time since epoch to calendar time expressed as Universal Coordinated Time 
 gmtime <i>(function)</i> 
 system_clock wall clock time from the system-wide realtime clock 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i> 
 <i>(C++11)</i> 

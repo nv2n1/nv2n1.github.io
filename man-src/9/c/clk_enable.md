@@ -4,6 +4,7 @@ name: "clk_enable"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-clk_enable/"
+description: "clk_enable - inform the system when the clock source should be running."
 ---
 
 clk_enable - inform the system when the clock source should be running.
@@ -15,7 +16,7 @@ clk_enable - inform the system when the clock source should be running.
 <h2>Arguments</h2>
 
 <i>clk</i>
-<dl><dd></dd><dd>clock source</dd></dl>
+<dl><dd>clock source</dd></dl>
 
 <h2>Description</h2>
 

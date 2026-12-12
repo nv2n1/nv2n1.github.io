@@ -4,6 +4,7 @@ name: "stdisxdigitstdlocale"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdisxdigitstdlocale/"
+description: "std::isxdigit(std::locale) - std::isxdigit(std::locale)"
 ---
 
 std::isxdigit(std::locale) - std::isxdigit(std::locale)
@@ -26,10 +27,10 @@ Returns true if the character is classified as a hexadecimal digit, false otherw
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class charT &gt; 
-&nbsp;<wbr>&nbsp;bool isxdigit( charT ch, const std::locale&amp; loc ) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::use_facet&lt;std::ctype&lt;charT&gt;&gt;(loc).is(std::ctype_base::xdigit, ch); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt; class charT &gt; 
+&nbsp;&nbsp;bool isxdigit( charT ch, const std::locale&amp; loc ) { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::use_facet&lt;std::ctype&lt;charT&gt;&gt;(loc).is(std::ctype_base::xdigit, ch); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -38,7 +39,7 @@ Returns true if the character is classified as a hexadecimal digit, false otherw
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if a character is a hexadecimal character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if a character is a hexadecimal character 
 isxdigit <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if a character is a hexadecimal character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if a character is a hexadecimal character 
 iswxdigit <i>(function)</i> 

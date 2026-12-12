@@ -11,9 +11,9 @@ description: "nbp, nbplkup, nbprgstr, nbpunrgstr – access NBP database"
 <p> nbp, nbplkup, nbprgstr, nbpunrgstr &#8211; access NBP database </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>nbplkup</code> [-r&nbsp;<wbr><i>maxresponses</i>] [-A&nbsp;<wbr><i>address</i>] [-m&nbsp;<wbr><i>maccodepage</i>] <i>nbpname</i></dt>
-<dt> <code>nbprgstr</code> [-A&nbsp;<wbr><i>address</i>] [-p&nbsp;<wbr><i>port</i>] [-m&nbsp;<wbr><i>maccodepage</i>] <i>nbpname</i></dt>
-<dt> <code>nbpunrgstr</code> [-A&nbsp;<wbr><i>address</i>] [-m&nbsp;<wbr><i>maccodepage</i>] <i>nbpname</i></dt></dl>
+<dt> <code>nbplkup</code> [-r&nbsp;<i>maxresponses</i>] [-A&nbsp;<i>address</i>] [-m&nbsp;<i>maccodepage</i>] <i>nbpname</i></dt>
+<dt> <code>nbprgstr</code> [-A&nbsp;<i>address</i>] [-p&nbsp;<i>port</i>] [-m&nbsp;<i>maccodepage</i>] <i>nbpname</i></dt>
+<dt> <code>nbpunrgstr</code> [-A&nbsp;<i>address</i>] [-m&nbsp;<i>maccodepage</i>] <i>nbpname</i></dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>nbprgstr</code></p>
 <dd>registers <i>nbpname</i> with <code><a href="/docs/linux/man/8-atalkd/">atalkd</a></code>(8), at the given <i>port</i>. <code>nbpunrgstr</code> informs <code>atalkd</code> that <i>nbpname</i> is no longer to be advertised. </dd>
@@ -21,21 +21,17 @@ description: "nbp, nbplkup, nbprgstr, nbpunrgstr – access NBP database"
 <h2>ENVIRONMENT VARIABLES</h2>
 <p> NBPLKUP</p>
 <dl>
-<dt>
-</dt><dd> default nbpname for nbplkup</dd></dl>
+<dd> default nbpname for nbplkup</dd></dl>
 <p> ATALK_MAC_CHARSET</p>
 <dl>
-<dt>
-</dt><dd> the codepage used by the clients on the Appletalk network</dd></dl>
+<dd> the codepage used by the clients on the Appletalk network</dd></dl>
 <p> ATALK_UNIX_CHARSET</p>
 <dl>
-<dt>
-</dt><dd> the codepage used to display extended characters on this shell.</dd></dl>
+<dd> the codepage used to display extended characters on this shell.</dd></dl>
 <h2>EXAMPLE</h2>
 <p> Find all devices of type <code>LaserWriter</code> in the local zone. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 example% <code>nbplkup :LaserWriter</code>
                Petoskey:LaserWriter        7942.129:218

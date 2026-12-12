@@ -4,6 +4,7 @@ name: "stdrecursive_timed_mutexrecursive_timed_mutex"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrecursive_timed_mutexrecursive_timed_mutex/"
+description: "std::recursive_timed_mutex::~recursive_timed_mutex - std::recursive_timed_mutex::~recursive_timed_mutex"
 ---
 
 std::recursive_timed_mutex::~recursive_timed_mutex - std::recursive_timed_mutex::~recursive_timed_mutex

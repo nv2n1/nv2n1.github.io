@@ -49,8 +49,7 @@ neigh
 <dt><code>nud</code><i> STATE</i></dt>
 <dd>the state of the neighbour entry. <code>nud</code> is an abbreviation for &#8216;Neighbour Unreachability Detection&#8217;. The state can take one of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>permanent</code></dt>
 <dd>the neighbour entry is valid forever and can be only be removed administratively.</dd>
 <dt><code>noarp</code></dt>
@@ -79,8 +78,7 @@ neigh
 <dt>ip neighbour show</dt>
 <dd>list neighbour entries</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>to</code><i> ADDRESS </i><code>(default)</code></dt>
 <dd>the prefix selecting the neighbours to list.</dd>
 <dt><code>dev</code><i> NAME</i></dt>
@@ -101,8 +99,7 @@ neigh
 <dt>ip neigh get</dt>
 <dd>lookup a neighbour entry to a destination given a device</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>proxy</code></dt>
 <dd>indicates whether we should lookup a proxy neighbour entry</dd>
 <dt><code>to</code><i> ADDRESS </i><code>(default)</code></dt>

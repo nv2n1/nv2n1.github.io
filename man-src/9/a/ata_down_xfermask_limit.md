@@ -13,8 +13,7 @@ description: "ata_down_xfermask_limit – adjust dev xfer masks downward"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>Device to adjust xfer masks</dd></dl>
+<dd>Device to adjust xfer masks</dd></dl>
 <p> <i>sel</i></p>
 <dl>
 <dd>ATA_DNXFER_* selector</dd></dl>

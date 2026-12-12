@@ -17,6 +17,6 @@ description: "cvs.sh – C shell log-in script for CVS users"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/profile.d/cvs.csh</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-csh/">csh</a></code>(1), <code><a href="/docs/linux/man/1-cvs/">cvs</a></code>(1), <code><a href="/docs/linux/man/1-bash/">bash</a></code>(1). </p>

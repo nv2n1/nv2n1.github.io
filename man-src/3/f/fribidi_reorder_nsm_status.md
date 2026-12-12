@@ -5,6 +5,7 @@ name: "fribidi_reorder_nsm_status"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fribidi_reorder_nsm_status/"
+description: "fribidi_reorder_nsm_status - get current marks reordering status"
 ---
 
 fribidi_reorder_nsm_status - get current marks reordering status 

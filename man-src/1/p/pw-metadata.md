@@ -20,13 +20,13 @@ pw - metadata[options][id[key[value[type]]]]
 <p> When <i>value</i> is given, <code>pw-metadata</code> will set the metadata for <i>id</i> and <i>key</i> to <i>value</i> and an optional <i>type</i>.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-r | &#8211;remote=NAME</code></dt>
+<dt><code>-r | --remote=NAME</code></dt>
 <dd> The name the remote instance to use. If left unspecified, a connection is made to the default PipeWire instance.</dd>
-<dt><code>-h | &#8211;help</code></dt>
+<dt><code>-h | --help</code></dt>
 <dd> Show help.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version information.</dd>
-<dt><code>-m | &#8211;monitor</code></dt>
+<dt><code>-m | --monitor</code></dt>
 <dd> Keeps running and log the changes to the metadata. </dd>
 <p> -d | &#8211;delete Delete all metadata for <i>id</i> or for the specified <i>key</i> of object <i>id</i> </p>
 <p> Without any option, all metadata is removed</dl>

@@ -25,15 +25,15 @@ description: "fbpanel – a NETWM compliant lightweight GTK2-based panel for UNI
 <p> Most updated info about fbpanel can be found on its home page: <a rel="nofollow" href="http://fbpanel.sf.net/">http://fbpanel.sf.net/</a> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> &#8212; print help message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> &#8212; print version and exit.</dd>
-<dt><code>&#8211;log &lt;number&gt;</code></dt>
+<dt><code>--log &lt;number&gt;</code></dt>
 <dd> &#8212; set log level 0-5. 0 &#8211; none 5 &#8211; chatty</dd>
-<dt><code>&#8211;configure</code></dt>
+<dt><code>--configure</code></dt>
 <dd> &#8212; open configuration dialog</dd>
-<dt><code>&#8211;profile &lt;name&gt;</code></dt>
+<dt><code>--profile &lt;name&gt;</code></dt>
 <dd> &#8212; use specified profile. The profile is loaded from the file ~/.fbpanel/&lt;name&gt;. If that fails, fbpanel will load /usr/share/fbpanel/&lt;name&gt;. No -p option is equivalent to -p default</dd>
 <dt><code>-h</code></dt>
 <dd> &#8212; same as &#8211;help</dd>
@@ -46,8 +46,8 @@ description: "fbpanel – a NETWM compliant lightweight GTK2-based panel for UNI
 </dl>
 <h2>CUSTOMIZATION</h2>
 <p> To change default settings, copy profile file to your home directory </p>
-<p>mkdir -p&nbsp;<wbr>~/.fbpanel<br/>
-cp&nbsp;<wbr>/usr/share/fbpanel/default&nbsp;<wbr>~/.fbpanel<br/>
+<p>mkdir -p&nbsp;~/.fbpanel<br/>
+cp&nbsp;/usr/share/fbpanel/default&nbsp;~/.fbpanel<br/>
  and edit it. Default profile file contains comments and explanation inside, so it should be easy. For full list of options please visit fbpanel&#8217;s home page. </p>
 <h2>FILES</h2>
 <dl>

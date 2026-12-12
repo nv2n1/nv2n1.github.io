@@ -30,7 +30,7 @@ It must be called before any low level PAPI functions can be used.
 If your application is making use of threads PAPI_thread_init must also be 
 called prior to making any calls to the library other than PAPI_library_init() . 
 @par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>* int retval;
 * retval = PAPI_library_init(PAPI_VER_CURRENT);
 * if (retval != PAPI_VER_CURRENT &amp;&amp; retval &gt; 0) {
@@ -43,7 +43,7 @@ called prior to making any calls to the library other than PAPI_library_init() .
 * if (retval != PAPI_LOW_LEVEL_INITED)
 * handle_error(retval) 
 * </pre>
-<p>&nbsp;<wbr>&nbsp;<wbr> </p>
+<p>&nbsp;&nbsp; </p>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_thread_init</code> PAPI</dd></dl>

@@ -33,23 +33,23 @@ description: "etext, edata, end – end of program segments"
 <h2>EXAMPLES</h2>
 <p> When run, the program below produces output such as the following: </p>
 <p> $<code> ./a.out</code> First address past:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;program text&nbsp;(etext)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0x8048568<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;initialized data&nbsp;(edata)&nbsp;<wbr>&nbsp;<wbr>&nbsp;0x804a01c<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uninitialized data&nbsp;(end)&nbsp;<wbr>&nbsp;<wbr>&nbsp;0x804a024</p>
+&nbsp;&nbsp;&nbsp;&nbsp;program text&nbsp;(etext)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0x8048568<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;initialized data&nbsp;(edata)&nbsp;&nbsp;&nbsp;0x804a01c<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uninitialized data&nbsp;(end)&nbsp;&nbsp;&nbsp;0x804a024</p>
 <h3>Program source</h3>
 <p> #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; </p>
 <p> extern char etext, edata, end; /* The symbols must have some type,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;or&nbsp;&quot;gcc -Wall&quot;&nbsp;complains&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or&nbsp;&quot;gcc -Wall&quot;&nbsp;complains&nbsp;*/ </p>
 <p> int main(int argc, char *argv[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;First address past:
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;First address past:
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;program text&nbsp;(etext)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;%10p
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;&nbsp;&nbsp;&nbsp;&nbsp;program text&nbsp;(etext)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%10p
 &quot;,&nbsp;&amp;etext);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;initialized data&nbsp;(edata)&nbsp;<wbr>&nbsp;%10p
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;&nbsp;&nbsp;&nbsp;&nbsp;initialized data&nbsp;(edata)&nbsp;&nbsp;%10p
 &quot;,&nbsp;&amp;edata);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uninitialized data&nbsp;(end)&nbsp;<wbr>&nbsp;%10p
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;&nbsp;&nbsp;&nbsp;&nbsp;uninitialized data&nbsp;(end)&nbsp;&nbsp;%10p
 &quot;,&nbsp;&amp;end); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-objdump/">objdump</a></code>(1), <code><a href="/docs/linux/man/1-readelf/">readelf</a></code>(1), <code><a href="/docs/linux/man/2-sbrk/">sbrk</a></code>(2), <code><a href="/docs/linux/man/5-elf/">elf</a></code>(5)</p>
 <h2>COLOPHON</h2>

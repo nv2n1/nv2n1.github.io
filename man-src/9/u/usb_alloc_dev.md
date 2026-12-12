@@ -13,8 +13,7 @@ description: "usb_alloc_dev – usb device constructor (usbcore-internal)"
 <h2>Arguments</h2>
 <p><i>parent</i></p>
 <dl>
-<dd>
-</dd><dd>hub to which device is connected; null to allocate a root hub</dd></dl>
+<dd>hub to which device is connected; null to allocate a root hub</dd></dl>
 <p> <i>bus</i></p>
 <dl>
 <dd>bus used to access the device</dd></dl>

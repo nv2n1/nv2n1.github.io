@@ -57,19 +57,18 @@ description: "y4mtopnm – Convert a YUV4MPEG2 stream to PNM images"
 <p> In this mode, any YUV4MPEG2 chroma format is accepted, but no upsampling or colorspace conversion is performed. This is essentially just a reformatting/permutation of the original data from the input stream into a PGM image container. All the other command-line flags continue to have the same effect on output.</p>
 <dt><code>-v</code><i> [0,1,2]</i></dt>
 <dd> Set verbosity level.<br/>
-&nbsp;<wbr>0&nbsp;<wbr>=&nbsp;<wbr>warnings and errors only.<br/>
-&nbsp;<wbr>1&nbsp;<wbr>=&nbsp;<wbr>add informative messages, too.<br/>
-&nbsp;<wbr>2&nbsp;<wbr>=&nbsp;<wbr>add chatty debugging message, too. </dd>
+&nbsp;0&nbsp;=&nbsp;warnings and errors only.<br/>
+&nbsp;1&nbsp;=&nbsp;add informative messages, too.<br/>
+&nbsp;2&nbsp;=&nbsp;add chatty debugging message, too. </dd>
 </dl>
 <h2>EXAMPLES</h2>
 <p> To turn the first 15 frames of an (MJPEG or DV) AVI file into individual PPM files: </p>
 <dl>
-<dt>
-</dt><dd> lav2yuv -f 15 your-video.avi | y4mscaler -O chromass=444 | y4mtopnm | pnmsplit &#8211; &quot;your-video-%d.ppm&quot;</dd></dl>
+<dd> lav2yuv -f 15 your-video.avi | y4mscaler -O chromass=444 | y4mtopnm | pnmsplit &#8211; &quot;your-video-%d.ppm&quot;</dd></dl>
 <h2>AUTHOR</h2>
 <p> This manual page was written by Matt Marjanovic.<br/>
  If you have questions, remarks, problems or you just want to contact the developers, the main mailing list for the MJPEG-tools is:<br/>
-&nbsp;<wbr>&nbsp;<wbr><i>mjpeg-users [at] lists.sourceforge.net</i> </p>
+&nbsp;&nbsp;<i>mjpeg-users [at] lists.sourceforge.net</i> </p>
 <dl>
 <dt>For more info, see our website at</dt>
 <dd> <i><a rel="nofollow" href="http://mjpeg.sourceforge.net/">http://mjpeg.sourceforge.net/</a></i> </dd>

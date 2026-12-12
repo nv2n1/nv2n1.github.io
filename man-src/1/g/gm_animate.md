@@ -4,6 +4,7 @@ name: "gm_animate"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gm_animate/"
+description: "gm_animate(1) Linux manual page"
 ---
 
 <h2>ANIMATION TOOL (gis.m)</h2>
@@ -25,14 +26,10 @@ url: "/docs/linux/man/1-gm_animate/"
 
 <dl>
 <dl>
-<dt>
-</dt><dd> To enter maps individually, enter each map name separated by a comma (no space) from the previous map name (see the entry for frame 3 in the example image above).
-</dd><dt>
-</dt><dd> For a map series entered in the prefix/suffix format, the suffix can be specified as a range of numbers in side parentheses. In the example image above, &quot;map(1-4)&quot; will specified raster maps map1 through map4.
-</dd><dt>
-</dt><dd> The suffix for a map series also can be specified using Unix-style wildcard matching. In the examle above &quot;rdbuffer[0-1][1-9]&quot; specifies raster maps rdbuffer01 through rdbuffer19.
-</dd><dt>
-</dt><dd> Multiple specification forms can be mixed on a single entry line. For example, you could specify dqrast-a,rast-b,rast-(1-50),rast[0-9][0-9]&quot;. This will specify rast-a, rast-b, rast-1 through rast-50, and rast00 through rast99. 
+<dd> To enter maps individually, enter each map name separated by a comma (no space) from the previous map name (see the entry for frame 3 in the example image above).
+</dd><dd> For a map series entered in the prefix/suffix format, the suffix can be specified as a range of numbers in side parentheses. In the example image above, &quot;map(1-4)&quot; will specified raster maps map1 through map4.
+</dd><dd> The suffix for a map series also can be specified using Unix-style wildcard matching. In the examle above &quot;rdbuffer[0-1][1-9]&quot; specifies raster maps rdbuffer01 through rdbuffer19.
+</dd><dd> Multiple specification forms can be mixed on a single entry line. For example, you could specify dqrast-a,rast-b,rast-(1-50),rast[0-9][0-9]&quot;. This will specify rast-a, rast-b, rast-1 through rast-50, and rast00 through rast99. 
 </dd></dl>
 </dl>
 

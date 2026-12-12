@@ -127,9 +127,9 @@ description: "iverilog – Icarus Verilog compiler"
 <dl>
 <dt><i>file name</i></dt>
 <dd> A simple file name or file path is taken to be the name of a Verilog source file. The path starts with the first non-white-space character. Variables are substituted in file names. </dd>
-<dt><code>-c&nbsp;<wbr></code><i>cmdfile</i> -f&nbsp;<wbr><i>cmdfile</i></dt>
+<dt><code>-c&nbsp;</code><i>cmdfile</i> -f&nbsp;<i>cmdfile</i></dt>
 <dd> A <code>-c</code> or <code>-f</code> token prefixes a command file, exactly like it does on the command line. The cmdfile may be on the same line or the next non-comment line. </dd>
-<dt><code>-y&nbsp;<wbr></code><i>libdir</i></dt>
+<dt><code>-y&nbsp;</code><i>libdir</i></dt>
 <dd> A <code>-y</code> token prefixes a library directory in the command file, exactly like it does on the command line. The parameter to the <code>-y</code> flag may be on the same line or the next non-comment line. </dd>
 <p> Variables in the <i>libdir</i> are substituted. </p>
 <dt><code>+incdir+</code><i>includedir</i></dt>
@@ -166,11 +166,11 @@ description: "iverilog – Icarus Verilog compiler"
 <h2>EXAMPLES</h2>
 <p> These examples assume that you have a Verilog source file called hello.v in the current directory </p>
 <p> To compile hello.v to an executable file called a.out: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>iverilog hello.v</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>iverilog hello.v</p>
 <p> To compile hello.v to an executable file called hello: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>iverilog -o hello hello.v</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>iverilog -o hello hello.v</p>
 <p> To compile and run explicitly using the vvp runtime: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>iverilog -ohello.vvp -tvvp hello.v</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>iverilog -ohello.vvp -tvvp hello.v</p>
 <h2>AUTHOR</h2>
 <pre>
 Steve Williams (steve [at] icarus.com)

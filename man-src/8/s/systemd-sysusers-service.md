@@ -14,16 +14,16 @@ description: "systemd-sysusers, systemd-sysusers.service – Allocate system use
 <dd>systemd-sysusers.service</dd>
 <h2>Description</h2>
 <p><code>systemd-sysusers</code> creates system users and groups, based on the file format and location specified in <code><a href="/docs/linux/man/5-sysusers-d/">sysusers.d</a></code>(5). </p>
-<p> If invoked with no arguments, it applies all directives from all files found in the directories specified by <code><a href="/docs/linux/man/5-sysusers-d/">sysusers.d</a></code>(5). When invoked with positional arguments, if option <code>&#8211;replace=</code><i>PATH</i> is specified, arguments specified on the command line are used instead of the configuration file <i>PATH</i>. Otherwise, just the configuration specified by the command line arguments is executed. The string &quot;-&quot; may be specified instead of a filename to instruct <code>systemd-sysusers</code> to read the configuration from standard input. If only the basename of a file is specified, all configuration directories are searched for a matching file and the file found that has the highest priority is executed.</p>
+<p> If invoked with no arguments, it applies all directives from all files found in the directories specified by <code><a href="/docs/linux/man/5-sysusers-d/">sysusers.d</a></code>(5). When invoked with positional arguments, if option <code>--replace=</code><i>PATH</i> is specified, arguments specified on the command line are used instead of the configuration file <i>PATH</i>. Otherwise, just the configuration specified by the command line arguments is executed. The string &quot;-&quot; may be specified instead of a filename to instruct <code>systemd-sysusers</code> to read the configuration from standard input. If only the basename of a file is specified, all configuration directories are searched for a matching file and the file found that has the highest priority is executed.</p>
 <h2>Options</h2>
 <p>The following options are understood: </p>
-<p> <code>&#8211;root=</code><i>root</i></p>
+<p> <code>--root=</code><i>root</i></p>
 <dl>
 <dd>Takes a directory path as an argument. All paths will be prefixed with the given alternate <i>root</i> path, including config search paths.</dd></dl>
-<p> <code>&#8211;image=</code><i>image</i></p>
+<p> <code>--image=</code><i>image</i></p>
 <dl>
-<dd>Takes a path to a disk image file or block device node. If specified all operations are applied to file system in the indicated disk image. This is similar to <code>&#8211;root=</code> but operates on file systems stored in disk images or block devices. The disk image should either contain just a file system or a set of file systems within a GPT partition table, following the m[blue]<code>Discoverable Partitions Specification</code>m[][1]. For further information on supported disk images, see <code><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></code>(1)&#8217;s switch of the same name.</dd></dl>
-<p> <code>&#8211;replace=</code><i>PATH</i></p>
+<dd>Takes a path to a disk image file or block device node. If specified all operations are applied to file system in the indicated disk image. This is similar to <code>--root=</code> but operates on file systems stored in disk images or block devices. The disk image should either contain just a file system or a set of file systems within a GPT partition table, following the m[blue]<code>Discoverable Partitions Specification</code>m[][1]. For further information on supported disk images, see <code><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></code>(1)&#8217;s switch of the same name.</dd></dl>
+<p> <code>--replace=</code><i>PATH</i></p>
 <dl>
 <dd>When this option is given, one ore more positional arguments must be specified. All configuration files found in the directories listed in <code><a href="/docs/linux/man/5-sysusers-d/">sysusers.d</a></code>(5) will be read, and the configuration given on the command line will be handled instead of and with the same priority as the configuration file <i>PATH</i>. </dd>
 <p> This option is intended to be used when package installation scripts are running and files belonging to that package are not yet available on disk, so their contents must be given on the command line, but the admin configuration might already exist and should be given higher priority. </p>
@@ -35,19 +35,19 @@ description: "systemd-sysusers, systemd-sysusers.service – Allocate system use
 </dd></dl>
 <p> This will create the radvd user as if /usr/lib/sysusers.d/radvd.conf was already on disk. An admin might override the configuration specified on the command line by placing /etc/sysusers.d/radvd.conf or even /etc/sysusers.d/00-overrides.conf. </p>
 <p> Note that this is the expanded form, and when used in a package, this would be written using a macro with &quot;radvd&quot; and a file containing the configuration line as arguments.</dl>
-<p> <code>&#8211;inline</code></p>
+<p> <code>--inline</code></p>
 <dl>
 <dd>Treat each positional argument as a separate configuration line instead of a file name.</dd></dl>
-<p> <code>&#8211;cat-config</code></p>
+<p> <code>--cat-config</code></p>
 <dl>
 <dd>Copy the contents of config files to standard output. Before each file, the filename is printed as a comment.</dd></dl>
-<p> <code>&#8211;no-pager</code></p>
+<p> <code>--no-pager</code></p>
 <dl>
 <dd>Do not pipe output into a pager.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Print a short help text and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Print a short version string and exit.</dd></dl>
 <h2>Credentials</h2>

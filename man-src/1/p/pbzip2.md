@@ -19,39 +19,39 @@ description: "pbzip2 – parallel bzip2 file compressor, v1.1.10"
 <dl>
 <dt><code>-b#</code></dt>
 <dd> Where # is block size in 100k steps (default 9 = 900k)</dd>
-<dt><code>-c, &#8211;stdout</code></dt>
+<dt><code>-c, --stdout</code></dt>
 <dd> Output to standard out (stdout)</dd>
-<dt><code>-d,&#8211;decompress</code></dt>
+<dt><code>-d,--decompress</code></dt>
 <dd> Decompress file</dd>
-<dt><code>-f,&#8211;force</code></dt>
+<dt><code>-f,--force</code></dt>
 <dd> Force, overwrite existing output file</dd>
-<dt><code>-h,&#8211;help</code></dt>
+<dt><code>-h,--help</code></dt>
 <dd> Print this help message</dd>
-<dt><code>-k,&#8211;keep</code></dt>
+<dt><code>-k,--keep</code></dt>
 <dd> Keep input file, do not delete</dd>
-<dt><code>-l,&#8211;loadavg</code></dt>
+<dt><code>-l,--loadavg</code></dt>
 <dd> Load average determines max number processors to use</dd>
 <dt><code>-m#</code></dt>
 <dd> Where # is max memory usage in 1MB steps (default 100 = 100MB)</dd>
 <dt><code>-p#</code></dt>
 <dd> Where # is the number of processors (default: autodetect)</dd>
-<dt><code>-q,&#8211;quiet</code></dt>
+<dt><code>-q,--quiet</code></dt>
 <dd> Quiet mode (default)</dd>
-<dt><code>-r,&#8211;read</code></dt>
+<dt><code>-r,--read</code></dt>
 <dd> Read entire input file into RAM and split between processors</dd>
 <dt><code>-S#</code></dt>
 <dd> Child thread stack size in 1KB steps (default stack size if unspecified)</dd>
-<dt><code>-t,&#8211;test</code></dt>
+<dt><code>-t,--test</code></dt>
 <dd> Test compressed file integrity</dd>
-<dt><code>-v,&#8211;verbose</code></dt>
+<dt><code>-v,--verbose</code></dt>
 <dd> Verbose mode</dd>
 <dt><code>-V</code></dt>
 <dd> Display version info for <i>pbzip2</i> then exit</dd>
-<dt><code>-z,&#8211;compress</code></dt>
+<dt><code>-z,--compress</code></dt>
 <dd> Compress file (default)</dd>
-<dt><code>-1,&#8211;fast &#8230; -9,&#8211;best</code></dt>
+<dt><code>-1,--fast &#8230; -9,--best</code></dt>
 <dd> Set BWT block size to 100k .. 900k (default 900k).</dd>
-<dt><code>&#8211;ignore-trailing-garbage=#</code></dt>
+<dt><code>--ignore-trailing-garbage=#</code></dt>
 <dd> Ignore trailing garbage flag (1 &#8211; ignored; 0 &#8211; forbidden)</dd></dl>
 <p> If no file names are given, pbzip2 compresses or decompresses from standard input to standard output.</p>
 <h2>FILE SIZES</h2>

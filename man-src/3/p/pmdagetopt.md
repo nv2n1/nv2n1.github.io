@@ -12,8 +12,8 @@ description: "pmdaGetOpt, pmdaGetOptions – get options from arguments, parsing
 <p><code> #include &lt;pcp/pmapi.h&gt;<br/>
  #include &lt;pcp/impl.h&gt;<br/>
  #include &lt;pcp/pmda.h&gt; </p>
-<p> int pmdaGetOptions(int </code><i>argc</i>, char *const *<i>argv</i>, pmdaOptions *<i>opts</i>, pmdaInterface&nbsp;<wbr>*<i>dispatch</i>); </p>
-<p> int pmdaGetOpt(int <i>argc</i>, char *const *<i>argv</i>, const char&nbsp;<wbr>*<i>optstring</i>, pmdaInterface&nbsp;<wbr>*<i>dispatch</i>, int&nbsp;<wbr>*<i>err</i>); </p>
+<p> int pmdaGetOptions(int </code><i>argc</i>, char *const *<i>argv</i>, pmdaOptions *<i>opts</i>, pmdaInterface&nbsp;*<i>dispatch</i>); </p>
+<p> int pmdaGetOpt(int <i>argc</i>, char *const *<i>argv</i>, const char&nbsp;*<i>optstring</i>, pmdaInterface&nbsp;*<i>dispatch</i>, int&nbsp;*<i>err</i>); </p>
 <p> cc &#8230; -lpcp_pmda -lpcp</p>
 <h2>Description</h2>
 <p>These functions are wrappers for <code>pmgetopt_r</code>(3). The behavior of each function is that certain options are assumed to have a predefined behavior which initializes several fields in the <code>pmdaInterface</code> structure. The <code>pmdaGetOptions</code> interface allows both short and long options to be given, whereas <code>pmdaGetOpt</code> allows for short form options only. </p>

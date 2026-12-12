@@ -10,16 +10,16 @@ description: "mtx-babel – Babel Input To UTF Conversion"
 
 <p>&nbsp;mtx-babel &#8211; Babel Input To UTF Conversion </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script babel [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script babel [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>Babel Input To UTF Conversion</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;language=string</code></dt>
+<dt><code>--language=string</code></dt>
 <dd> conversion language (e.g. greek)</dd>
-<dt><code>&#8211;structure=string</code></dt>
+<dt><code>--structure=string</code></dt>
 <dd> obey given structure (e.g. &#8216;document&#8217;, default: &#8216;context&#8217;)</dd>
-<dt><code>&#8211;convert</code></dt>
+<dt><code>--convert</code></dt>
 <dd> convert babel codes into utf</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

@@ -5,6 +5,7 @@ name: "git-cpan-import"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-cpan-import/"
+description: "git-cpan-import - Import a module into a git repository"
 ---
 
 git-cpan-import - Import a module into a git repository 

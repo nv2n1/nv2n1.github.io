@@ -4,6 +4,7 @@ name: "dpkgsubstvars"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgsubstvars/"
+description: "Dpkg::Substvars - handle variable substitution in strings"
 ---
 
 Dpkg::Substvars - handle variable substitution in strings 

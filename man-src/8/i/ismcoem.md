@@ -40,21 +40,17 @@ description: "ipmiutil_smcoem – OEM commands for SuperMicro servers"
 <h2>Commands</h2>
 <dl>
 <dt><i>intrusion</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>This command resets any chassis intrusion condition that may have occurred.</dd></dl>
 <dt><i>bmcstatus</i> <code>[enable|disable]</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>This command gets or sets the BMC service status. Alone, without arguments, it gets the BMC status as either enabled or disabled. With an argument of either enable or disable, it will also set the BMC status as specified.</dd></dl>
 <dt><i>firmware</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>This command gets the extra firmware version information, if available. </dd>
 </dl>
 <dt><i>lanport</i> <code>[dedicated|lan1|failover]</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>This command gets or sets the IPMI LAN interface port. If set to dedicated, only the dedicated IPMI NIC can be configured for IPMI LAN. If set to lan1, only the first onboard NIC (LAN1) can be configured for IPMI LAN. If set to failover, both the dedicated and onboard LAN1 port would be configured for IPMI LAN, with the same IP address.</dd></dl>
 </dl>
 <h2>See Also</h2>

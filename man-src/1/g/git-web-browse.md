@@ -77,7 +77,7 @@ description: "git-web–browse – Git helper script to launch a web browser"
  cmd = A_PATH_TO/konqueror</pre>
 </dd></dl>
 <h3>Note about git-config &#8211;global</h3>
-<p>Note that these configuration variables should probably be set using the <code>&#8211;global</code> flag, for example like this: </p>
+<p>Note that these configuration variables should probably be set using the <code>--global</code> flag, for example like this: </p>
 <dl>
 <dd>
 <pre>$ git config --global web.browser firefox</pre>

@@ -16,25 +16,25 @@ description: "nepomukservicestub – KDE wrapper around Nepomuk service plugins.
 <dd>runs a Nepomuk service plugin in its own process. </dd>
 <p> It is used by <code>nepomukserver</code> to run all configured Nepomuk services.</p>
 <h2>Generic Options</h2>
-<p><code>&#8211;author</code></p>
+<p><code>--author</code></p>
 <dl>
 <dd>Show author information.</dd></dl>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
 <dd>Show help about options.</dd></dl>
-<p> <code>&#8211;help-all</code></p>
+<p> <code>--help-all</code></p>
 <dl>
 <dd>Show all options.</dd></dl>
-<p> <code>&#8211;help-kde</code></p>
+<p> <code>--help-kde</code></p>
 <dl>
 <dd>Show KDE specific options.</dd></dl>
-<p> <code>&#8211;help-qt</code></p>
+<p> <code>--help-qt</code></p>
 <dl>
 <dd>Show Qt(TM) specific options.</dd></dl>
-<p> <code>&#8211;license</code></p>
+<p> <code>--license</code></p>
 <dl>
 <dd>Show license information.</dd></dl>
-<p> <code>-v</code> <code>&#8211;version</code></p>
+<p> <code>-v</code> <code>--version</code></p>
 <dl>
 <dd>Show version information</dd></dl>
 <h2>Application Options</h2>

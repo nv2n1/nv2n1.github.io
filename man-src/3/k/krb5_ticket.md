@@ -18,12 +18,10 @@ description: "Heimdal Kerberos 5 ticket functions –"
 <p> Get the flags from the Kerberos ticket </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>context</i> Kerberos context<br/>
+<dd> <i>context</i> Kerberos context<br/>
  <i>ticket</i> Kerberos ticket</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> ticket flags</dd></dl>
+<dd> ticket flags</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for HeimdalKerberos5library from the source code. </p>

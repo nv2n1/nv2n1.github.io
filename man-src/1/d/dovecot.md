@@ -13,10 +13,10 @@ description: "dovecot – a secure and highly configurable IMAP and POP3 server"
 <p> <code>dovecot</code> [<code>-Fp</code>] [<code>-c</code> <i>config-file</i>]<br/>
  <code>dovecot -a</code> [<code>-c</code> <i>config-file</i>]<br/>
  <code>dovecot -n</code> [<code>-c</code> <i>config-file</i>]<br/>
- <code>dovecot &#8211;build-options</code><br/>
- <code>dovecot &#8211;help</code><br/>
- <code>dovecot &#8211;hostdomain</code><br/>
- <code>dovecot &#8211;version</code><br/>
+ <code>dovecot --build-options</code><br/>
+ <code>dovecot --help</code><br/>
+ <code>dovecot --hostdomain</code><br/>
+ <code>dovecot --version</code><br/>
  <code>dovecot reload</code><br/>
  <code>dovecot stop</code></p>
 <h2>DESCRIPTION</h2>
@@ -25,7 +25,7 @@ description: "dovecot – a secure and highly configurable IMAP and POP3 server"
 <dl>
 <dt><code>-a</code></dt>
 <dd> Dump all configuration settings to stdout and exit successfully. The same as <i>doveconf -a</i>.</dd>
-<dt><code>-c&nbsp;<wbr></code><i>config-file</i></dt>
+<dt><code>-c&nbsp;</code><i>config-file</i></dt>
 <dd> Start <code>dovecot</code> with an alternative configuration.</dd>
 <dt><code>-F</code></dt>
 <dd> Run <code>dovecot</code> in foreground, do not daemonize.</dd>
@@ -33,13 +33,13 @@ description: "dovecot – a secure and highly configurable IMAP and POP3 server"
 <dd> Dump non-default settings to stdout and exit successfully. The same as <i>doveconf -n</i>.</dd>
 <dt><code>-p</code></dt>
 <dd> Prompt for the ssl key password for the configured <i>ssl_key</i> on startup.</dd>
-<dt><code>&#8211;build-options</code></dt>
+<dt><code>--build-options</code></dt>
 <dd> Show Dovecot&#8217;s build options and exit successfully.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print a usage message to stdout and exit successfully.</dd>
-<dt><code>&#8211;hostdomain</code></dt>
+<dt><code>--hostdomain</code></dt>
 <dd> Shows the current <i>host</i>.<i>domain</i> name of the system. If the domain lookup should fail for some reason, only the hostname will be shown.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show Dovecot&#8217;s version and exit successfully.</dd></dl>
 <h2>COMMANDS</h2>
 <dl>
@@ -59,8 +59,8 @@ description: "dovecot – a secure and highly configurable IMAP and POP3 server"
 <dt><code>TERM</code></dt>
 <dd> Shutdown <code>dovecot</code> and all its child processes.</dd>
 <dt><code>USR1</code></dt>
-<dd> Force <code>dovecot</code> to reopen all configured log files (<i>log_path</i>, <i>info_log_path&nbsp;<wbr></i>and <i>debug_log_path</i>).</dd></dl>
-<p> The <i>signals</i> <code>ALARM&nbsp;<wbr></code>and <code>PIPE</code> are ignored.</p>
+<dd> Force <code>dovecot</code> to reopen all configured log files (<i>log_path</i>, <i>info_log_path&nbsp;</i>and <i>debug_log_path</i>).</dd></dl>
+<p> The <i>signals</i> <code>ALARM&nbsp;</code>and <code>PIPE</code> are ignored.</p>
 <h2>FILES</h2>
 <dl>
 <dt><i>/etc/dovecot/dovecot.conf</i></dt>

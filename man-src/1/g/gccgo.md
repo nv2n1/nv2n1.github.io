@@ -11,9 +11,9 @@ description: "gccgo – A GCC-based compiler for the Go language"
 <p> gccgo &#8211; A GCC-based compiler for the Go language </p>
 <h2>SYNOPSIS</h2>
 <p> gccgo [<code>-c</code>|<code>-S</code>]<br/>
-[<code>-g</code>]&nbsp;<wbr>[<code>-pg</code>]&nbsp;<wbr>[<code>-O</code><i>level</i>]<br/>
-[<code>-I</code><i>dir</i>&#8230;]&nbsp;<wbr>[<code>-L</code><i>dir</i>&#8230;]<br/>
-[<code>-o</code>&nbsp;<wbr><i>outfile</i>]&nbsp;<wbr><i>infile</i>&#8230; </p>
+[<code>-g</code>]&nbsp;[<code>-pg</code>]&nbsp;[<code>-O</code><i>level</i>]<br/>
+[<code>-I</code><i>dir</i>&#8230;]&nbsp;[<code>-L</code><i>dir</i>&#8230;]<br/>
+[<code>-o</code>&nbsp;<i>outfile</i>]&nbsp;<i>infile</i>&#8230; </p>
 <p> Only the most useful options are listed here; see below for the remainder.</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>gccgo</code> command is a frontend to <code>gcc</code> and supports many of the same options. This manual only documents the options specific to <code>gccgo</code>. </p>
@@ -35,8 +35,7 @@ description: "gccgo – A GCC-based compiler for the Go language"
 <dt><code>-fgo-relative-import-path=</code><i>dir</i></dt>
 <dd> A relative import is an import that starts with <i>./</i> or <i>../</i>. If this option is used, <code>gccgo</code> will use <i>dir</i> as a prefix for the relative import when searching for it.</dd>
 <dt><code>-frequire-return-statement</code></dt>
-<dd>
-</dd><dt><code>-fno-require-return-statement</code></dt>
+<dt><code>-fno-require-return-statement</code></dt>
 <dd> By default <code>gccgo</code> will warn about functions which have one or more return parameters but lack an explicit <tt>&quot;return&quot;</tt> statement. This warning may be disabled using <code>-fno-require-return-statement</code>.</dd>
 <dt><code>-fgo-check-divide-zero</code></dt>
 <dd> Add explicit checks for division by zero. In Go a division (or modulos) by zero causes a panic. On Unix systems this is detected in the runtime by catching the <tt>&quot;SIGFPE&quot;</tt> signal. Some processors, such as PowerPC, do not generate a SIGFPE on division by zero. Some runtimes do not generate a signal that can be caught. On those systems, this option may be used. Or the checks may be removed via <code>-fno-go-check-divide-zero</code>. This option is currently on by default, but in the future may be off by default on systems that do not require it.</dd>

@@ -4,6 +4,7 @@ name: "stdmovable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmovable/"
+description: "std::Movable - std::Movable"
 ---
 
 std::Movable - std::Movable
@@ -22,5 +23,5 @@ The concept Movable&lt;T&gt; specifies that T is an object type that can moved (
 <h2>See also</h2>
 
 Copyable specifies that an object of a type can be copied, moved, and swapped 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(concept) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(concept) 
 (C++20) 

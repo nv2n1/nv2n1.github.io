@@ -10,7 +10,7 @@ description: "iprconfig – IBM Power RAID storage adapter configuration/recover
 <p>iprconfig &#8211; IBM Power RAID storage adapter configuration/recovery utility</p>
 <h2>Synopsis</h2>
 <p><code>iprconfig [-e editor] [-k dir] [-c command]</code> </p>
-<p> <code>iprconfig &#8211;version &#8211;debug &#8211;force</code></p>
+<p> <code>iprconfig --version --debug --force</code></p>
 <h2>Description</h2>
 <p><code>iprconfig</code> is used to configure IBM Power RAID storage adapters, display information about them, and to perform adapter and disk unit recovery. The menu options are: </p>
 <p> <code>1. Display hardware status.</code><br/>
@@ -49,8 +49,7 @@ description: "iprconfig – IBM Power RAID storage adapter configuration/recover
 <dt><code>-c command</code></dt>
 <dd>Command line, non-interactive commands. Currently supported commands include:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>show-config</code></dt>
 <dd>Show ipr configuration.</dd>
 <dt><code>show-alt-config</code></dt>
@@ -182,7 +181,7 @@ description: "iprconfig – IBM Power RAID storage adapter configuration/recover
 <dd>The device specified can be either the device name of a disk or the device name of a single disk RAID 0 array. If the specified device name is a disk, the platform location code will be displayed. If the specified device name is a single device RAID 0 array, the platform location of the disk which is a member of the specified array will be displayed.</dd>
 <dt><code>query-write-cache-policy [device]</code></dt>
 <dd>Show the current write cache policy for [device].</dd>
-<dt><code>raid-create [-r raid_level] [-s stripe_size_in_kb] [-l label] [&#8211;skip-format] [-c cache_policy] [devices&#8230;]</code></dt>
+<dt><code>raid-create [-r raid_level] [-s stripe_size_in_kb] [-l label] [--skip-format] [-c cache_policy] [devices&#8230;]</code></dt>
 <dd>Create a RAID array. RAID level can be any supported RAID level for the given adapter, such as 0, 10, 5, 6. Currently supported stripe sizes in kb include 16, 64, and 256. If raid_level is not specified, it will default to RAID 5. If stripe size is not specified, it will default to the recommended stripe size for the selected RAID level. Available cache policies are the same that can be passed to set-write-cache-policy command. If none is specified, write back is assumed. Devices are specified with their full name, either the /dev/sd name or the /dev/sg name is acceptable. On some RAID adapters, a label can also be specified. Example array creation:<br/>
  <code>iprconfig -c raid-create -r 5 -s 64 /dev/sda /dev/sdb /dev/sdc</code><br/>
  This would create a RAID 5 array with a 64k stripe size using the specified devices.</dd>
@@ -298,16 +297,16 @@ description: "iprconfig – IBM Power RAID storage adapter configuration/recover
  <code>iprconfig -c dump</code>
 </dd></dl>
 </dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Print version number of <code>iprconfig</code></dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd>Enable additional error logging. Enabling this will result in additional errors logging to /var/log/messages.</dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd>Disable safety checks. Use this to disable safety checks in iprconfig. This will allow you to format devices that are not at the appropriate code levels. Only use this option if you really know what you are doing.</dd></dl>
 <h2>Author</h2>
 <p>Brian King &lt;brking [at] us.ibm.com&gt;</p>
 <h2>Notes</h2>
 <dl>
 <dt><code>Notes on using under iSeries 5250 telnet</code></dt>
-<dd></dd></dl>
+</dl>
 <p> Only use this utility across 5250 telnet when there are no other options available to you. Since there may be occasions when 5250 telnet is your only option to access your iSeries Linux console, every attempt has been made to make this utility usable under 5250 telnet. By following a few guidelines, you can make your 5250 telnet experience more productive and much less frustrating. 1. First of all, it will be helpful to know how the keys are mapped under 5250 telnet. From the 5250 telnet window, hit ESC. This will get you to the <code>Send TELNET Control Functions</code> menu. Take option 6 to display the keyboard map. Take note of how TAB, ESC, CTLC, and SENDWOCR are bound. They will be useful in the future. 2. When selecting menu options, enter the menu number, followed by the enter key, same as usual. 3. When typing single character commands (eg. r=Refresh), type the single character followed by the SENDWOCR key (F11 by default). 4. When on a device/array/IOA selection screen (eg. Display Disk Unit Details), do NOT use the arrow keys to navigate. Instead use the TAB key (F7 by default) to navigate these screens. 5. Beware of the backspace and delete keys. As a rule do NOT use them. 6. When editing the root kernel message log directory or the default editor, you may use the arrow keys, but not the backspace and delete keys. Use the space bar to remove already typed characters. </p>

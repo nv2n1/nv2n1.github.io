@@ -10,26 +10,26 @@ description: "mtx-watch – ConTeXt Request Watchdog"
 
 <p>&nbsp;mtx-watch &#8211; ConTeXt Request Watchdog </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script watch [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script watch [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>ConTeXt Request Watchdog</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;logpath</code></dt>
+<dt><code>--logpath</code></dt>
 <dd> optional path for log files</dd>
-<dt><code>&#8211;watch</code></dt>
+<dt><code>--watch</code></dt>
 <dd> watch given path [&#8211;delay]</dd>
-<dt><code>&#8211;pipe</code></dt>
+<dt><code>--pipe</code></dt>
 <dd> use pipe instead of execute</dd>
-<dt><code>&#8211;delay</code></dt>
+<dt><code>--delay</code></dt>
 <dd> delay between sweeps</dd>
-<dt><code>&#8211;automachine</code></dt>
+<dt><code>--automachine</code></dt>
 <dd> replace /machine/ in path /servername/</dd>
-<dt><code>&#8211;collect</code></dt>
+<dt><code>--collect</code></dt>
 <dd> condense log files</dd>
-<dt><code>&#8211;cleanup=delay</code></dt>
+<dt><code>--cleanup=delay</code></dt>
 <dd> remove files in given path [&#8211;force]</dd>
-<dt><code>&#8211;showlog</code></dt>
+<dt><code>--showlog</code></dt>
 <dd> show log data</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

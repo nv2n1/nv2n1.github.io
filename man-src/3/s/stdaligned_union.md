@@ -24,19 +24,19 @@ type the trivial type suitable for storage of any type from Types</p>
 using aligned_union_t = typename aligned_union&lt;Len,Types&#8230;&gt;::type;</p>
 <h2>Member constants</h2>
 <p>alignment_value the strictest alignment requirement of all Types<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member constant)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member constant)</i><br/>
 <code>[static]</code></p>
 <h2>Possible implementation</h2>
-<p>&nbsp;<wbr>&nbsp;#include &lt;algorithm&gt;<br/>
-&nbsp;<wbr>&nbsp;template &lt;std::size_t Len, class&#8230; Types&gt;<br/>
-&nbsp;<wbr>&nbsp;struct aligned_union<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;static constexpr std::size_t alignment_value = std::max({alignof(Types)&#8230;}); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;alignas(alignment_value) char _s[std::max({Len, sizeof(Types)&#8230;})];<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;};<br/>
-&nbsp;<wbr>&nbsp;};</p>
+<p>&nbsp;&nbsp;#include &lt;algorithm&gt;<br/>
+&nbsp;&nbsp;template &lt;std::size_t Len, class&#8230; Types&gt;<br/>
+&nbsp;&nbsp;struct aligned_union<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;static constexpr std::size_t alignment_value = std::max({alignof(Types)&#8230;}); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct type<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alignas(alignment_value) char _s[std::max({Len, sizeof(Types)&#8230;})];<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;};<br/>
+&nbsp;&nbsp;};</p>
 <h2>Example</h2>
 <p>&nbsp;This section is incomplete<br/>
 &nbsp;Reason: no example<br/>
@@ -46,8 +46,8 @@ DR Applied to Behavior as published Correct behavior<br/>
 LWG_2979 C++11 complete type wasn&#8217;t required requires complete types </p>
 <h2>See also</h2>
 <p>alignment_of obtains the type&#8217;s alignment requirements<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i><br/>
 aligned_storage defines the type suitable for use as uninitialized storage for types of given size<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i> </p>

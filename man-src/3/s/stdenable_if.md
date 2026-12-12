@@ -4,6 +4,7 @@ name: "stdenable_if"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdenable_if/"
+description: "std::enable_if - std::enable_if"
 ---
 
 std::enable_if - std::enable_if
@@ -29,12 +30,12 @@ using enable_if_t = typename enable_if&lt;B,T&gt;::type;
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;bool B, class T = void&gt; 
-&nbsp;<wbr>&nbsp;struct enable_if {}; 
+&nbsp;&nbsp;template&lt;bool B, class T = void&gt; 
+&nbsp;&nbsp;struct enable_if {}; 
 
  
-&nbsp;<wbr>&nbsp;template&lt;class T&gt; 
-&nbsp;<wbr>&nbsp;struct enable_if&lt;true, T&gt; { typedef T type; };
+&nbsp;&nbsp;template&lt;class T&gt; 
+&nbsp;&nbsp;struct enable_if&lt;true, T&gt; { typedef T type; };
 
 <h2>Notes</h2>
 
@@ -48,9 +49,9 @@ void func()
 {
 } // #3 
 Care should be taken when using enable_if in the type of a template non-type parameter of a namespace-scope function template. Some ABI specifications like the Itanium ABI do not include the instantiation-dependent portions of non-type template parameters in the mangling, meaning that specializations of two distinct function templates might end up with the same mangled name and be erroneously linked together. For example: 
-&nbsp;<wbr>&nbsp;// first translation unit  
-&nbsp;<wbr>&nbsp;template void func&lt;X&gt;(); // #2 
-&nbsp;<wbr>&nbsp;// second translation unit struct X {
+&nbsp;&nbsp;// first translation unit  
+&nbsp;&nbsp;template void func&lt;X&gt;(); // #2 
+&nbsp;&nbsp;// second translation unit struct X {
     enum { value1 = true,
            value2 = true };
 };
@@ -59,7 +60,7 @@ template &lt;class T, std::enable_if_t&lt;T::value2, int&gt; = 0&gt;
 void func()
 {
 } // #3 
-&nbsp;<wbr>&nbsp;template void func&lt;X&gt;(); //#4 
+&nbsp;&nbsp;template void func&lt;X&gt;(); //#4 
 The function templates #1 and #3 have different signatures and are distinct templates. Nonetheless, #2 and #4, despite being instantiations of different function templates, have the same mangled name in_the_Itanium_C++_ABI (_Z4funcI1XLi0EEvv), meaning that the linker will erroneously consider them to be the same entity. 
 
 <h2>Example</h2>
@@ -150,12 +151,12 @@ template&lt;class T,
 void destroy(T* t){} // error: has the same signature with #5
 
 */ 
-&nbsp;<wbr>&nbsp;// the partial specialization of A is enabled via a template parameter 
-&nbsp;<wbr>&nbsp;template&lt;class T, class Enable = void&gt; 
-&nbsp;<wbr>&nbsp;class A {}; // primary template 
-&nbsp;<wbr>&nbsp;template&lt;class T&gt; 
-&nbsp;<wbr>&nbsp;class A&lt;T, typename std::enable_if&lt;std::is_floating_point&lt;T&gt;::value&gt;::type&gt; { 
-&nbsp;<wbr>&nbsp;}; // specialization for floating point types <pre><code>int main()
+&nbsp;&nbsp;// the partial specialization of A is enabled via a template parameter 
+&nbsp;&nbsp;template&lt;class T, class Enable = void&gt; 
+&nbsp;&nbsp;class A {}; // primary template 
+&nbsp;&nbsp;template&lt;class T&gt; 
+&nbsp;&nbsp;class A&lt;T, typename std::enable_if&lt;std::is_floating_point&lt;T&gt;::value&gt;::type&gt; { 
+&nbsp;&nbsp;}; // specialization for floating point types <pre><code>int main()
 {
     std::aligned_union_t&lt;0, int, std::string&gt; u;
     construct(reinterpret_cast&lt;int *&gt;(&amp;u));
@@ -169,15 +170,15 @@ void destroy(T* t){} // error: has the same signature with #5
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;constructing trivially constructible T 
-&nbsp;<wbr>&nbsp;destroying trivially destructible T 
-&nbsp;<wbr>&nbsp;constructing non-trivially constructible T 
-&nbsp;<wbr>&nbsp;destroying non-trivially destructible T
+&nbsp;&nbsp;constructing trivially constructible T 
+&nbsp;&nbsp;destroying trivially destructible T 
+&nbsp;&nbsp;constructing non-trivially constructible T 
+&nbsp;&nbsp;destroying non-trivially destructible T
 
 <h2>See also</h2>
 
 void_t void variadic alias template 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(alias template) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(alias template) 
 <i>(C++17)</i> 
 * static_assert 
 * SFINAE 

@@ -13,8 +13,7 @@ description: "scsi_device_set_state – Take the given device through the device
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>scsi device to change the state of.</dd></dl>
+<dd>scsi device to change the state of.</dd></dl>
 <p> <i>state</i></p>
 <dl>
 <dd>state to change to.</dd></dl>

@@ -5,6 +5,7 @@ name: "ib_acme"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-ib_acme/"
+description: "ib_acme - test and configuration utility for the IB ACM"
 ---
 
 ib_acme - test and configuration utility for the IB ACM

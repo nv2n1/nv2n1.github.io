@@ -13,8 +13,7 @@ description: "scsi_eh_flush_done_q – finish processed commands or retry them."
 <h2>Arguments</h2>
 <p><i>done_q</i></p>
 <dl>
-<dd>
-</dd><dd>list_head of processed commands.</dd></dl>
+<dd>list_head of processed commands.</dd></dl>
 <h2>Authors</h2>
 <p><code>James Bottomley</code> &lt;James.Bottomley [at] hansenpartnership.com&gt;</p>
 <dl>

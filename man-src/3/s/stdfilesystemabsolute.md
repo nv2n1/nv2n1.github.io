@@ -4,6 +4,7 @@ name: "stdfilesystemabsolute"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemabsolute/"
+description: "std::filesystem::absolute - std::filesystem::absolute"
 ---
 
 std::filesystem::absolute - std::filesystem::absolute
@@ -51,8 +52,8 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Current path is &quot;D:/local/ConsoleApplication1&quot; 
-&nbsp;<wbr>&nbsp;Absolute path for &quot;C:cl.exe&quot; is &quot;C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\bin\cl.exe&quot;
+&nbsp;&nbsp;Current path is &quot;D:/local/ConsoleApplication1&quot; 
+&nbsp;&nbsp;Absolute path for &quot;C:cl.exe&quot; is &quot;C:\Program Files (x86)\Microsoft Visual Studio 12.0\VC\bin\cl.exe&quot;
 
 <h2>See also</h2>
 

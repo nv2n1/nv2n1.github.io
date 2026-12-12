@@ -4,6 +4,7 @@ name: "kernel_recvmsg"
 section: "9"
 letter: "k"
 url: "/docs/linux/man/9-kernel_recvmsg/"
+description: "kernel_recvmsg - Receive a message from a socket (kernel space)"
 ---
 
 kernel_recvmsg - Receive a message from a socket (kernel space)
@@ -15,7 +16,7 @@ kernel_recvmsg - Receive a message from a socket (kernel space)
 <h2>Arguments</h2>
 
 <i>sock</i>
-<dl><dd></dd><dd>The socket to receive the message from</dd></dl>
+<dl><dd>The socket to receive the message from</dd></dl>
  
 
  <i>msg</i>

@@ -17,8 +17,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Threshold_Sensor</code></dt>
 <dd>The following states correspond to threshold sensor events. This normally applies to events that dealing with non-discrete values, such as temperatures, voltages, RPM, etc.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Threshold_Sensor_Lower_Non_Critical_Going_Low</code></dt>
 <dd>Defaults to Warning/Nominal.</dd>
 <dt><code>IPMI_Threshold_Sensor_Lower_Non_Critical_Going_High</code></dt>
@@ -47,8 +46,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Temperature_State</code></dt>
 <dd>The following states correspond to Temperature sensor events that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Temperature_State_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Temperature_State_Asserted</code></dt>
@@ -57,8 +55,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Temperature_Limit</code></dt>
 <dd>The following states correspond to Temperature sensor events that report on limits.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Temperature_Limit_Not_Exceeded</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Temperature_Limit_Exceeded</code></dt>
@@ -67,8 +64,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Temperature_Transition_Severity</code></dt>
 <dd>The following states correspond to Temperature sensor events that report on transition severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Temperature_Transition_Severity_Transition_To_OK</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Temperature_Transition_Severity_Transition_To_Non_Critical_From_OK</code></dt>
@@ -91,8 +87,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Voltage_State</code></dt>
 <dd>The following states correspond to Voltage sensor events that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Voltage_State_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Voltage_State_Asserted</code></dt>
@@ -101,8 +96,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Voltage_Limit</code></dt>
 <dd>The following states correspond to Voltage sensor events that report on limits.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Voltage_Limit_Not_Exceeded</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Voltage_Limit_Exceeded</code></dt>
@@ -111,8 +105,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Voltage_Performance</code></dt>
 <dd>The following states correspond to Voltage sensor events that report on performance.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Voltage_Performance_Met</code></dt>
 <dd>Defaults to Nominal/Nominal.</dd>
 <dt><code>IPMI_Voltage_Performance_Lags</code></dt>
@@ -121,8 +114,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Voltage_Transition_Severity</code></dt>
 <dd>The following states correspond to Voltage sensor events that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Voltage_Transition_Severity_Transition_To_OK</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Voltage_Transition_Severity_Transition_To_Non_Critical_From_OK</code></dt>
@@ -145,8 +137,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Current_Transition_Severity</code></dt>
 <dd>The following states correspond to Current sensor events that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Current_Transition_Severity_Transition_To_OK</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Current_Transition_Severity_Transition_To_Non_Critical_From_OK</code></dt>
@@ -169,8 +160,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Fan_State</code></dt>
 <dd>The following states correspond to Fan sensor events that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Fan_State_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Fan_State_Asserted</code></dt>
@@ -179,8 +169,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Fan_Transition_Severity</code></dt>
 <dd>The following states correspond to Fan sensor events that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Fan_Transition_Severity_Transition_To_OK</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Fan_Transition_Severity_Transition_To_Non_Critical_From_OK</code></dt>
@@ -203,8 +192,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Fan_Device_Present</code></dt>
 <dd>The following states correspond to Fan sensor events that report on device installation.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Fan_Device_Present_Device_Removed_Device_Absent</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Fan_Device_Present_Device_Inserted_Device_Present</code></dt>
@@ -213,8 +201,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Fan_Transition_Availability</code></dt>
 <dd>The following states correspond to Fan sensor events that report on device availability.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Fan_Transition_Availability_To_Running</code></dt>
 <dd>Defaults to Nominal/Nominal.</dd>
 <dt><code>IPMI_Fan_Transition_Availability_To_In_Test</code></dt>
@@ -237,8 +224,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Fan_Redundancy</code></dt>
 <dd>The following states correspond to Fan sensor events that report on redundancy.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Fan_Redundancy_Fully_Redundant</code></dt>
 <dd>Defaults to Nominal/Nominal.</dd>
 <dt><code>IPMI_Fan_Redundancy_Redundancy_Lost</code></dt>
@@ -259,8 +245,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Physical_Security</code></dt>
 <dd>The following states correspond to Physical Security sensor events w/ Physical Security specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Physical_Security_General_Chassis_Intrusion</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Physical_Security_Drive_Bay_Intrusion</code></dt>
@@ -279,8 +264,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Platform_Security_Violation_Attempt</code></dt>
 <dd>The following states correspond to Platform Violation Attempt sensor events w/ Platform Security Violation Attempt specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Platform_Security_Violation_Attempt_Secure_Mode_Violation_Attempt</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Platform_Security_Violation_Attempt_Pre_Boot_Password_Violation_User_Password</code></dt>
@@ -297,8 +281,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Processor</code></dt>
 <dd>The following states correspond to Processor sensor events w/ Processor specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Processor_IERR</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Processor_Thermal_Trip</code></dt>
@@ -329,8 +312,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Processor_State</code></dt>
 <dd>The following states correspond to Processor sensor events that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Processor_State_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Processor_State_Asserted</code></dt>
@@ -339,8 +321,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Power_Supply</code></dt>
 <dd>The following states correspond to Power Supply sensor events w/ Power Supply specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Supply_Presence_Detected</code></dt>
 <dd>Defaults to Nominal/Nominal.</dd>
 <dt><code>IPMI_Power_Supply_Power_Supply_Failure_Detected</code></dt>
@@ -359,8 +340,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Power_Supply_State</code></dt>
 <dd>The following states correspond to Power_Supply sensor events that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Supply_State_Deasserted</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Power_Supply_State_Asserted</code></dt>
@@ -369,8 +349,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Power_Supply_Transition_Severity</code></dt>
 <dd>The following states correspond to Power Supply sensor events that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Supply_Transition_Severity_Transition_To_OK</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Power_Supply_Transition_Severity_Transition_To_Non_Critical_From_OK</code></dt>
@@ -393,8 +372,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Power_Supply_Redundancy</code></dt>
 <dd>The following states correspond to Power Supply sensor events that report on redundancy.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Supply_Redundancy_Fully_Redundant</code></dt>
 <dd>Defaults to Nominal/Nominal.</dd>
 <dt><code>IPMI_Power_Supply_Redundancy_Redundancy_Lost</code></dt>
@@ -415,8 +393,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Power_Unit</code></dt>
 <dd>The following states correspond to Power Unit sensor events w/ Power Unit specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Unit_Power_Off_Power_Down</code></dt>
 <dd>Defaults to Nominal/Nominal.</dd>
 <dt><code>IPMI_Power_Unit_Power_Cycle</code></dt>
@@ -437,8 +414,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Power_Unit_Device_Present</code></dt>
 <dd>The following states correspond to Power Unit sensor events that report on device installation.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Unit_Device_Present_Device_Removed_Device_Absent</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Power_Unit_Device_Present_Device_Inserted_Device_Present</code></dt>
@@ -447,8 +423,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Power_Unit_Redundancy</code></dt>
 <dd>The following states correspond to Power Unit sensor events that report on redundancy.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Power_Unit_Redundancy_Fully_Redundant</code></dt>
 <dd>Defaults to Nominal/Nominal.</dd>
 <dt><code>IPMI_Power_Unit_Redundancy_Redundancy_Lost</code></dt>
@@ -469,8 +444,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Cooling_Device_Redundancy</code></dt>
 <dd>The following states correspond to Cooling Device sensor events that report on redundancy.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Cooling_Device_Redundancy_Fully_Redundant</code></dt>
 <dd>Defaults to Nominal/Nominal.</dd>
 <dt><code>IPMI_Cooling_Device_Redundancy_Redundancy_Lost</code></dt>
@@ -491,8 +465,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Memory</code></dt>
 <dd>The following states correspond to Memory sensor events w/ Memory specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Memory_Correctable_Memory_Error</code></dt>
 <dd>Defaults to Warning.</dd>
 <dt><code>IPMI_Memory_Uncorrectable_Memory_Error</code></dt>
@@ -519,8 +492,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Memory_State</code></dt>
 <dd>The following states correspond to Memory sensor events that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Memory_State_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Memory_State_Asserted</code></dt>
@@ -529,8 +501,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Memory_Transition_Severity</code></dt>
 <dd>The following states correspond to Memory sensor events that report on transition severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Memory_Transition_Severity_Transition_To_OK</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Memory_Transition_Severity_Transition_To_Non_Critical_From_OK</code></dt>
@@ -553,8 +524,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Memory_Redundancy</code></dt>
 <dd>The following states correspond to Memory sensor events that report on redundancy.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Memory_Redundancy_Fully_Redundant</code></dt>
 <dd>Defaults to Nominal/Nominal.</dd>
 <dt><code>IPMI_Memory_Redundancy_Redundancy_Lost</code></dt>
@@ -575,8 +545,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Drive_Slot</code></dt>
 <dd>The following states correspond to Drive Slot sensor events w/ Drive Slot specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Drive_Slot_Drive_Presence</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Drive_Slot_Drive_Fault</code></dt>
@@ -599,8 +568,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Drive_Slot_State</code></dt>
 <dd>The following states correspond to Drive Slot sensor events that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Drive_Slot_State_Deasserted</code></dt>
 <dd>Defaults to Warning.</dd>
 <dt><code>IPMI_Drive_Slot_State_Asserted</code></dt>
@@ -609,8 +577,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Drive_Slot_Predictive_Failure</code></dt>
 <dd>The following states correspond to Drive_Slot sensor events that report a predictive failure assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Drive_Slot_Predictive_Failure_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Drive_Slot_Predictive_Failure_Asserted</code></dt>
@@ -619,8 +586,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Drive_Slot_Device_Present</code></dt>
 <dd>The following states correspond to Drive Slot sensor events that report on device installation.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Drive_Slot_Device_Present_Device_Removed_Device_Absent</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Drive_Slot_Device_Present_Device_Inserted_Device_Present</code></dt>
@@ -629,8 +595,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_POST_Memory_Resize_State</code></dt>
 <dd>The following states correspond to POST Memory Resize sensor events that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_POST_Memory_Resize_State_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_POST_Memory_Resize_State_Asserted</code></dt>
@@ -639,8 +604,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_System_Firmware_Progress</code></dt>
 <dd>The following states correspond to System Firmware Progress sensor events w/ System Firmware Progress specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_System_Firmware_Progress_System_Firmware_Error</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_System_Firmware_Progress_System_Firmware_Hang</code></dt>
@@ -651,8 +615,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_System_Firmware_Progress_Transition_Severity</code></dt>
 <dd>The following states correspond to System Firmware Progress sensor events that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_System_Firmware_Progress_Transition_Severity_Transition_To_OK</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_System_Firmware_Progress_Transition_Severity_Transition_To_Non_Critical_From_OK</code></dt>
@@ -675,8 +638,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Event_Logging_Disabled</code></dt>
 <dd>The following states correspond to Event Logging Disabled sensor events w/</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Event_Logging_Disabled_Correctable_Memory_Error_Logging_Disabled</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Event_Logging_Disabled_Event_Type_Logging_Disabled</code></dt>
@@ -695,8 +657,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_System_Event</code></dt>
 <dd>The following states correspond to System Event sensor events w/ System Event specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_System_Event_System_Reconfigured</code></dt>
 <dd>Defaults to Warning.</dd>
 <dt><code>IPMI_System_Event_OEM_System_Boot_Event</code></dt>
@@ -713,8 +674,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_System_Event_Transition_State</code></dt>
 <dd>The following states correspond to System Event sensor events that report a transition state.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_System_Event_Transition_State_Active</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_System_Event_Transition_State_Idle</code></dt>
@@ -725,8 +685,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_System_Event_State</code></dt>
 <dd>The following states correspond to System Event sensor events that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_System_Event_State_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_System_Event_State_Asserted</code></dt>
@@ -735,8 +694,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Critical_Interrupt</code></dt>
 <dd>The following states correspond to Critical Interrupt sensor events w/ Critical Interrupt specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Critical_Interrupt_Front_Panel_NMI_Diagnostic_Interrupt</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Critical_Interrupt_Bus_Timeout</code></dt>
@@ -763,8 +721,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Button_Switch</code></dt>
 <dd>The following states correspond to Button/Switch sensor events w/ Button/Switch specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Button_Switch_Power_Button_Pressed</code></dt>
 <dd>Defaults to Info.</dd>
 <dt><code>IPMI_Button_Switch_Sleep_Button_Pressed</code></dt>
@@ -779,8 +736,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Button_Switch_State</code></dt>
 <dd>The following states correspond to Button/Switch sensor events that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Button_Switch_State_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Button_Switch_State_Asserted</code></dt>
@@ -789,8 +745,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Button_Switch_Transition_Severity</code></dt>
 <dd>The following states correspond to Button Switch sensor events that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Button_Switch_Transition_Severity_Transition_To_OK</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Button_Switch_Transition_Severity_Transition_To_Non_Critical_From_OK</code></dt>
@@ -813,8 +768,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Module_Board_State</code></dt>
 <dd>The following states correspond to Module/Board sensor events that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Module_Board_State_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Module_Board_State_Asserted</code></dt>
@@ -823,8 +777,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Module_Board_Device_Present</code></dt>
 <dd>The following states correspond to Module/Board sensor events that report on device installation.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Module_Board_Device_Present_Device_Removed_Device_Absent</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Module_Board_Device_Present_Device_Inserted_Device_Present</code></dt>
@@ -833,8 +786,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Chassis_Transition_Severity</code></dt>
 <dd>The following states correspond to Chassis sensor events that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Chassis_Transition_Severity_Transition_To_OK</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Chassis_Transition_Severity_Transition_To_Non_Critical_From_OK</code></dt>
@@ -857,8 +809,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Chip_Set</code></dt>
 <dd>The following states correspond to Chip Set sensor events w/ Chip Set specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Chip_Set_Soft_Power_Control_Failure</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Chip_Set_Thermal_Trip</code></dt>
@@ -867,8 +818,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Chip_Set_Transition_Severity</code></dt>
 <dd>The following states correspond to Chip Set sensor events that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Chip_Set_Transition_Severity_Transition_To_OK</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Chip_Set_Transition_Severity_Transition_To_Non_Critical_From_OK</code></dt>
@@ -891,8 +841,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Cable_Interconnect</code></dt>
 <dd>The following states correspond to Cable/Interconnect sensor events w/ Cable/Interconnect specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Cable_Interconnect_Is_Connected</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Cable_Interconnect_Configuration_Error</code></dt>
@@ -901,8 +850,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Cable_Interconnect_Transition_Severity</code></dt>
 <dd>The following states correspond to Cable/Interconnect sensor events that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Cable_Interconnect_Transition_Severity_Transition_To_OK</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Cable_Interconnect_Transition_Severity_Transition_To_Non_Critical_From_OK</code></dt>
@@ -929,8 +877,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Boot_Error</code></dt>
 <dd>The following states correspond to Boot Error sensor events w/ Boot Error specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Boot_Error_No_Bootable_Media</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Boot_Error_Non_Bootable_Diskette_Left_In_Drive</code></dt>
@@ -945,8 +892,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Boot_Error_State</code></dt>
 <dd>The following states correspond to Boot Error sensor events that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Boot_Error_State_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Boot_Error_State_Asserted</code></dt>
@@ -955,8 +901,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Boot_Error_Transition_Severity</code></dt>
 <dd>The following states correspond to Boot Error sensor events that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Boot_Error_Transition_Severity_Transition_To_OK</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Boot_Error_Transition_Severity_Transition_To_Non_Critical_From_OK</code></dt>
@@ -987,8 +932,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_OS_Critical_Stop_State</code></dt>
 <dd>The following states correspond to OS Critical Stop sensor events that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_OS_Critical_Stop_State_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_OS_Critical_Stop_State_Asserted</code></dt>
@@ -997,8 +941,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Slot_Connector</code></dt>
 <dd>The following states correspond to Slot Connector sensor events w/ Slot Connector specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Slot_Connector_Fault_Status_Asserted</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Slot_Connector_Identify_Status_Asserted</code></dt>
@@ -1023,8 +966,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Slot_Connector_Transition_Severity</code></dt>
 <dd>The following states correspond to Slot Connector sensor events that report on device severity.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Slot_Connector_Transition_Severity_Transition_To_OK</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Slot_Connector_Transition_Severity_Transition_To_Non_Critical_From_OK</code></dt>
@@ -1045,10 +987,8 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dd>Defaults to Nominal.</dd></dl>
 </dl>
 <dt><code>IPMI_System_ACPI_Power_State</code></dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>IPMI_System_ACPI_Power_State_S0_G0</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_System_ACPI_Power_State_S1</code></dt>
@@ -1083,8 +1023,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Watchdog2</code></dt>
 <dd>The following states correspond to Watchdog 2 sensor events w/ Watchdog 2 specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Watchdog2_Timer_Expired</code></dt>
 <dd>Defaults to Warning.</dd>
 <dt><code>IPMI_Watchdog2_Hard_Reset</code></dt>
@@ -1111,8 +1050,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Platform_Alert_State</code></dt>
 <dd>The following states correspond to Platform Alert sensor events that report an assertion or deassertion.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Platform_Alert_State_Deasserted</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Platform_Alert_State_Asserted</code></dt>
@@ -1121,8 +1059,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Entity_Presence</code></dt>
 <dd>The following states correspond to Entity Presence sensor events w/ Entity Presence specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Entity_Presence_Entity_Present</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Entity_Presence_Entity_Absent</code></dt>
@@ -1133,8 +1070,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Entity_Presence_Device_Present</code></dt>
 <dd>The following states correspond to Entity Presence sensor events that report on device installation.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Entity_Presence_Device_Present_Device_Removed_Device_Absent</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Entity_Presence_Device_Present_Device_Inserted_Device_Present</code></dt>
@@ -1147,8 +1083,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Management_Subsystem_Health</code></dt>
 <dd>The following states correspond to Management Subsystem Health sensor events w/ Management Subsystem Health specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Management_Subsystem_Health_Sensor_Access_Degraded_Or_Unavailable</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_Management_Subsystem_Health_Controller_Access_Degraded_Or_Unavailable</code></dt>
@@ -1165,8 +1100,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Battery</code></dt>
 <dd>The following states correspond to Battery sensor events w/ Battery specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Battery_Battery_Low</code></dt>
 <dd>Defaults to Warning.</dd>
 <dt><code>IPMI_Battery_Battery_Failed</code></dt>
@@ -1177,8 +1111,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Session_Audit</code></dt>
 <dd>The following states correspond to Session Audit sensor events w/ Session Audit specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Session_Audit_Session_Activated</code></dt>
 <dd>Defaults to Nominal.</dd>
 <dt><code>IPMI_Session_Audit_Session_Deactivated</code></dt>
@@ -1191,8 +1124,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_Version_Change_Transition_Severity</code></dt>
 <dd>The following states correspond to Version Change sensor events that Version Change specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_Version_Change_Hardware_Change_Detected_With_Associated_Entity</code></dt>
 <dd>Defaults to Warning.</dd>
 <dt><code>IPMI_Version_Change_Firmware_Or_Software_Change_Detected_With_Associated_Entity</code></dt>
@@ -1213,8 +1145,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_FRU_State</code></dt>
 <dd>The following states correspond to FRU State sensor events w/ FRU State specific output events.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_FRU_State_FRU_Not_Installed</code></dt>
 <dd>Defaults to Critical.</dd>
 <dt><code>IPMI_FRU_State_FRU_Inactive</code></dt>
@@ -1235,8 +1166,7 @@ description: "freeipmi_interpret_sel.conf – specify system event log (SEL) int
 <dt><code>IPMI_OEM</code></dt>
 <dd>The following configuration options can be used to configure OEM system event log events. Interpretations rules for a specific combination of <i>Manufacturer-ID</i>, <i>Product-ID</i>, and <i>Record-Type</i>, are iterated through and the worst resulting sensor state is returned (i.e. Warning &lt; Nominal, Critical &lt; Warning). If no match is found, no state is returned for the OEM event. For each of the configuration options below, <i>&lt;Manufacturer-ID&gt;</i> is the numeric IANA manufacturer ID for the manufacturer in question. The <i>&lt;Product-ID&gt;</i> is one or more numeric IDs representing the manufacturer&#8217;s product. The <i>&lt;Product-ID&gt;</i> can be listed as a single numeric number (e.g. 1234), a range of IDs separated by a dash (e.g. 12-20), or a list of specific product IDs separted by a plus (e.g. 12+19+22). Both the <i>Manufacturer-ID</i> and <i>Product-ID</i> can be found using <code><a href="/docs/linux/man/8-bmc-info/">bmc-info</a>(8).</code> Multiple <i>&lt;Manufacturer-ID&gt;</i> and <i>&lt;Product-ID&gt;</i> pairs can be input separated by commas.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>IPMI_OEM_Sensor_System_Event_Record</code> <i>&lt;Manufacturer-ID&gt;</i>:<i>&lt;Product-ID&gt;</i>,&#8230; <i>Event-Reading-Type-Code</i> <i>Sensor-Type</i> <i>Event-Direction</i> <i>EventData1</i> <i>EventData2</i> <i>EventData3</i> <i>State</i></dt>
 <dd><code>IPMI_OEM_System_Event_Record</code> can be used to configure a state interpretation for a specific <i>Manufacturer-ID</i>, <i>Product-ID</i>, <i>Event-Reading-Type-Code</i>, and <i>Sensor-Type</i> combination, and a specific <i>Event-Direction</i>, <i>EventData1</i>, <i>EventData2</i>, and <i>EventData3</i>. The <i>Event-Direction</i> field must specify <i>Assertion</i>, <i>Deassertion</i>, or <i>ANY</i>. Each of the <i>EventData</i> fields must specify a hex byte to match or the keyword <i>ANY</i> to match anything. The <i>Event-Reading-Type-Code</i> and <i>Sensor-Type</i> need not be OEM types. They may be non-OEM types and used to provide interpretation rules for sensors that may be behaving outside the standard of the IPMI specification.</dd>
 <dt><code>IPMI_OEM_Timestamped_Record</code> <i>&lt;Manufacturer-ID&gt;</i>:<i>&lt;Product-ID&gt;</i>,&#8230; <i>Record-Type</i> <i>OEMDATA1</i> <i>OEMDATA2</i> <i>OEMDATA3</i> <i>OEMDATA4</i> <i>OEMDATA5</i> <i>OEMDATA6</i> <i>State</i></dt>

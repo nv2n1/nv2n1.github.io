@@ -14,8 +14,7 @@ description: "kfifo_put – put data into the fifo"
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>address of the fifo to be used</dd></dl>
+<dd>address of the fifo to be used</dd></dl>
 <p> <i>val</i></p>
 <dl>
 <dd>the data to be added</dd></dl>

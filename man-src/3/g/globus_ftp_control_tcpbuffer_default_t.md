@@ -5,6 +5,7 @@ name: "globus_ftp_control_tcpbuffer_default_t"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_ftp_control_tcpbuffer_default_t/"
+description: "globus_ftp_control_tcpbuffer_default_t - Don't change the TCP buffer/window size from the system default."
 ---
 
 globus_ftp_control_tcpbuffer_default_t - 

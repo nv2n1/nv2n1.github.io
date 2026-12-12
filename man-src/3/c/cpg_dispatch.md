@@ -18,8 +18,7 @@ description: "cpg_dispatch – Dispatches callbacks from the CPG service"
 <p> The <i>dispatch_types</i> argument is used to identify the type of dispatch to execute. The possible types are defined by the structure: </p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 typedef enum {
     CS_DISPATCH_ONE,

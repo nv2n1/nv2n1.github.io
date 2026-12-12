@@ -5,6 +5,7 @@ name: "pmdesc"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pmdesc/"
+description: "pmdesc - print out version and whatis description of perl modules"
 ---
 
 pmdesc - print out version and whatis description of perl modules 

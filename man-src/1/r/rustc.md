@@ -15,9 +15,9 @@ description: "rustc – The Rust compiler"
 <p> This program is a compiler for the Rust language, available at <a rel="nofollow" href="https://www.rust-lang.org.">https://www.rust-lang.org.</a> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display the help message.</dd>
-<dt><code>&#8211;cfg</code> <i>SPEC</i></dt>
+<dt><code>--cfg</code> <i>SPEC</i></dt>
 <dd> Configure the compilation environment.</dd>
 <dt><code>-L</code> [<i>KIND</i>=]<i>PATH</i></dt>
 <dd> Add a directory to the library search path. The optional <i>KIND</i> can be one of:</dd>
@@ -36,13 +36,13 @@ description: "rustc – The Rust compiler"
 </dl>
 <dt><code>-l</code> [<i>KIND</i>=]<i>NAME</i></dt>
 <dd> Link the generated crate(s) to the specified library <i>NAME</i>. The optional <i>KIND</i> can be one of <i>static</i>, <i>dylib</i>, or <i>framework</i>. If omitted, <i>dylib</i> is assumed.</dd>
-<dt><code>&#8211;crate-type</code> [bin|lib|rlib|dylib|cdylib|staticlib]</dt>
+<dt><code>--crate-type</code> [bin|lib|rlib|dylib|cdylib|staticlib]</dt>
 <dd> Comma separated list of types of crates for the compiler to emit.</dd>
-<dt><code>&#8211;crate-name</code> <i>NAME</i></dt>
+<dt><code>--crate-name</code> <i>NAME</i></dt>
 <dd> Specify the name of the crate being built.</dd>
-<dt><code>&#8211;emit</code> [asm|llvm-bc|llvm-ir|obj|link|dep-info|mir][=<i>PATH</i>]</dt>
+<dt><code>--emit</code> [asm|llvm-bc|llvm-ir|obj|link|dep-info|mir][=<i>PATH</i>]</dt>
 <dd> Configure the output that <code>rustc</code> will produce. Each emission may also have an optional explicit output <i>PATH</i> specified for that particular emission kind. This path takes precedence over the <code>-o</code> option.</dd>
-<dt><code>&#8211;print</code> [crate-name|file-names|sysroot]</dt>
+<dt><code>--print</code> [crate-name|file-names|sysroot]</dt>
 <dd> Comma separated list of compiler information to print on stdout.</dd>
 <dt><code>-g</code></dt>
 <dd> Equivalent to <i>-C debuginfo=2</i>.</dd>
@@ -50,13 +50,13 @@ description: "rustc – The Rust compiler"
 <dd> Equivalent to <i>-C opt-level=2</i>.</dd>
 <dt><code>-o</code> <i>FILENAME</i></dt>
 <dd> Write output to <i>FILENAME</i>. Ignored if multiple <i>&#8211;emit</i> outputs are specified which don&#8217;t have an explicit path otherwise.</dd>
-<dt><code>&#8211;out-dir</code> <i>DIR</i></dt>
+<dt><code>--out-dir</code> <i>DIR</i></dt>
 <dd> Write output to compiler-chosen filename in <i>DIR</i>. Ignored if <i>-o</i> is specified. Defaults to the current directory.</dd>
-<dt><code>&#8211;explain</code> <i>OPT</i></dt>
+<dt><code>--explain</code> <i>OPT</i></dt>
 <dd> Provide a detailed explanation of an error message.</dd>
-<dt><code>&#8211;test</code></dt>
+<dt><code>--test</code></dt>
 <dd> Build a test harness.</dd>
-<dt><code>&#8211;target</code> <i>TARGET</i></dt>
+<dt><code>--target</code> <i>TARGET</i></dt>
 <dd> Target triple for which the code is compiled. This option defaults to the host's target triple. The target triple has the general format &lt;arch&gt;&lt;sub&gt;-&lt;vendor&gt;-&lt;sys&gt;-&lt;abi&gt;, where:</dd>
 <dl>
 <dl>
@@ -73,27 +73,27 @@ description: "rustc – The Rust compiler"
 </dl>
 <dt><code>-W help</code></dt>
 <dd> Print &#8216;lint&#8217; options and default settings.</dd>
-<dt><code>-W</code> <i>OPT</i>, <code>&#8211;warn</code> <i>OPT</i></dt>
+<dt><code>-W</code> <i>OPT</i>, <code>--warn</code> <i>OPT</i></dt>
 <dd> Set lint warnings.</dd>
-<dt><code>-A</code> <i>OPT</i>, <code>&#8211;allow</code> <i>OPT</i></dt>
+<dt><code>-A</code> <i>OPT</i>, <code>--allow</code> <i>OPT</i></dt>
 <dd> Set lint allowed.</dd>
-<dt><code>-D</code> <i>OPT</i>, <code>&#8211;deny</code> <i>OPT</i></dt>
+<dt><code>-D</code> <i>OPT</i>, <code>--deny</code> <i>OPT</i></dt>
 <dd> Set lint denied.</dd>
-<dt><code>-F</code> <i>OPT</i>, <code>&#8211;forbid</code> <i>OPT</i></dt>
+<dt><code>-F</code> <i>OPT</i>, <code>--forbid</code> <i>OPT</i></dt>
 <dd> Set lint forbidden.</dd>
-<dt><code>-C</code> <i>FLAG</i>[=<i>VAL</i>], <code>&#8211;codegen</code> <i>FLAG</i>[=<i>VAL</i>]</dt>
+<dt><code>-C</code> <i>FLAG</i>[=<i>VAL</i>], <code>--codegen</code> <i>FLAG</i>[=<i>VAL</i>]</dt>
 <dd> Set a codegen-related flag to the value specified. Use <i>-C help</i> to print available flags. See CODEGEN OPTIONS below.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print version info and exit.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Use verbose output.</dd>
-<dt><code>&#8211;extern</code> <i>NAME</i>=<i>PATH</i></dt>
+<dt><code>--extern</code> <i>NAME</i>=<i>PATH</i></dt>
 <dd> Specify where an external rust library is located. These should match <i>extern</i> declarations in the crate&#8217;s source code.</dd>
-<dt><code>&#8211;sysroot</code> <i>PATH</i></dt>
+<dt><code>--sysroot</code> <i>PATH</i></dt>
 <dd> Override the system root.</dd>
 <dt><code>-Z</code> <i>FLAG</i></dt>
 <dd> Set internal debugging options. Use <i>-Z help</i> to print available options.</dd>
-<dt><code>&#8211;color</code> auto|always|never</dt>
+<dt><code>--color</code> auto|always|never</dt>
 <dd> Configure coloring of output:</dd>
 <dl>
 <dl>
@@ -183,13 +183,13 @@ description: "rustc – The Rust compiler"
 </dl>
 <h2>EXAMPLES</h2>
 <p> To build an executable from a source file with a main function:<br/>
-&nbsp;<wbr>$&nbsp;<wbr>rustc -o hello hello.rs </p>
+&nbsp;$&nbsp;rustc -o hello hello.rs </p>
 <p> To build a library from a source file:<br/>
-&nbsp;<wbr>$&nbsp;<wbr>rustc &#8211;crate-type=lib hello-lib.rs </p>
+&nbsp;$&nbsp;rustc &#8211;crate-type=lib hello-lib.rs </p>
 <p> To build either with a crate (.rs) file:<br/>
-&nbsp;<wbr>$&nbsp;<wbr>rustc hello.rs </p>
+&nbsp;$&nbsp;rustc hello.rs </p>
 <p> To build an executable with debug info:<br/>
-&nbsp;<wbr>$&nbsp;<wbr>rustc -g -o hello hello.rs </p>
+&nbsp;$&nbsp;rustc -g -o hello hello.rs </p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-rustdoc/">rustdoc</a></code>(1) </p>
 <h2>BUGS</h2>

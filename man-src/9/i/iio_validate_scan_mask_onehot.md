@@ -10,12 +10,11 @@ description: "iio_validate_scan_mask_onehot – Validates that exactly one chann
 <p>iio_validate_scan_mask_onehot &#8211; Validates that exactly one channel is selected</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool iio_validate_scan_mask_onehot(struct iio_dev&nbsp;<wbr>*&nbsp;<wbr></code><i>indio_dev</i><code>, const unsigned long&nbsp;<wbr>*&nbsp;<wbr></code><i>mask</i><code>);</code></dt></dl>
+<dt> <code>bool iio_validate_scan_mask_onehot(struct iio_dev&nbsp;*&nbsp;</code><i>indio_dev</i><code>, const unsigned long&nbsp;*&nbsp;</code><i>mask</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>indio_dev</i></p>
 <dl>
-<dd>
-</dd><dd>the iio device</dd></dl>
+<dd>the iio device</dd></dl>
 <p> <i>mask</i></p>
 <dl>
 <dd>scan mask to be checked</dd></dl>

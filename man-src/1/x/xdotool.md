@@ -21,17 +21,16 @@ description: "xdotool – command-line X11 automation tool"
 <dd> Options:</dd>
 <dl>
 <dl>
-<dt><code>&#8211;window window</code></dt>
+<dt><code>--window window</code></dt>
 <dd> Send keystrokes to a specific window id. You can use &#8220;WINDOW STACK&#8221; references like &#8220;%1&#8221; and &#8220;%@&#8221; here. If there is a window stack, then &#8220;%1&#8221; is the default, otherwise the current window is used. </dd>
 <p> See also: &#8220;SENDEVENT NOTES&#8221; and &#8220;WINDOW STACK&#8221;</p>
-<dt><code>&#8211;clearmodifiers</code></dt>
+<dt><code>--clearmodifiers</code></dt>
 <dd> Clear modifiers before sending keystrokes. See CLEARMODIFIERS below.</dd>
-<dt><code>&#8211;delay milliseconds</code></dt>
+<dt><code>--delay milliseconds</code></dt>
 <dd> Delay between keystrokes. Default is 12ms.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Type a given keystroke. Examples being &#8220;alt+r&#8221;, &#8220;Control_L+J&#8221;, &#8220;ctrl+alt+n&#8221;, &#8220;BackSpace&#8221;. </p>
 <p> Generally, any valid X Keysym string will work. Multiple keys are separated by &#8216;+&#8217;. Aliases exist for &#8220;alt&#8221;, &#8220;ctrl&#8221;, &#8220;shift&#8221;, &#8220;super&#8221;, and &#8220;meta&#8221; which all map to Foo_L, such as Alt_L and Control_L, etc. </p>
 <p> In cases where your keyboard doesn&#8217;t actually have the key you want to type, xdotool will automatically find an unused keycode and use that to type the key. </p>
@@ -52,17 +51,16 @@ description: "xdotool – command-line X11 automation tool"
 <dd> Options:</dd>
 <dl>
 <dl>
-<dt><code>&#8211;window windowid</code></dt>
+<dt><code>--window windowid</code></dt>
 <dd> Send keystrokes to a specific window id. See &#8220;SENDEVENT NOTES&#8221; below. The default, if no window is given, depends on the window stack. If the window stack is empty the current window is typed at using XTEST. Otherwise, the default is &#8220;%1&#8221; (see &#8220;WINDOW STACK&#8221;).</dd>
-<dt><code>&#8211;delay milliseconds</code></dt>
+<dt><code>--delay milliseconds</code></dt>
 <dd> Delay between keystrokes. Default is 12ms.</dd>
-<dt><code>&#8211;clearmodifiers</code></dt>
+<dt><code>--clearmodifiers</code></dt>
 <dd> Clear modifiers before sending keystrokes. See CLEARMODIFIERS below.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
-<p> Types as if you had typed it. Supports newlines and tabs (ASCII newline and tab). Each keystroke is separated by a delay given by the <code>&#8211;delay</code> option. </p>
+<dd>
+<p> Types as if you had typed it. Supports newlines and tabs (ASCII newline and tab). Each keystroke is separated by a delay given by the <code>--delay</code> option. </p>
 <p> With respect to &#8220;COMMAND CHAINING&#8221;, this command consumes the remainder of the arguments and types them. That is, no commands can chain after &#8216;type&#8217;. </p>
 <p> Example: to type &#8216;Hello world!&#8217; you would do:<br/>
 &nbsp;xdotool type&nbsp;&#8216;Hello world!&#8217;</dd></dl>
@@ -76,19 +74,19 @@ description: "xdotool – command-line X11 automation tool"
 &nbsp;xdotool mousemove 0 0 click 1 mousemove restore</p>
 <dl>
 <dl>
-<dt><code>&#8211;window </code><code>WINDOW</code></dt>
+<dt><code>--window </code><code>WINDOW</code></dt>
 <dd> Specify a window to move relative to. Coordinates 0,0 are at the top left of the window you choose. </dd>
 <p> &#8220;WINDOW STACK&#8221; references are valid here, such as <tt>%1</tt> and %@. Though, using %@ probably doesn&#8217;t make sense.</p>
-<dt><code>&#8211;screen </code><code>SCREEN</code></dt>
+<dt><code>--screen </code><code>SCREEN</code></dt>
 <dd> Move the mouse to the specified screen to move to. This is only useful if you have multiple screens and ARE NOT using Xinerama. </dd>
 <p> The default is the current screen. If you specify &#8211;window, the &#8211;screen flag is ignored.</p>
-<dt><code>&#8211;polar</code></dt>
+<dt><code>--polar</code></dt>
 <dd> Use polar coordinates. This makes &#8216;x&#8217; an angle (in degrees, 0-360, etc) and &#8216;y&#8217; the distance. </dd>
 <p> Rotation starts at &#8216;up&#8217; (0 degrees) and rotates clockwise: 90 = right, 180 = down, 270 = left. </p>
 <p> The origin defaults to the center of the current screen. If you specify a &#8211;window, then the origin is the center of that window.</p>
-<dt><code>&#8211;clearmodifiers</code></dt>
+<dt><code>--clearmodifiers</code></dt>
 <dd> See CLEARMODIFIERS</dd>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd> After sending the mouse move request, wait until the mouse is actually moved. If no movement is necessary, we will not wait. This is useful for scripts that depend on actions being completed before moving on. </dd>
 <p> Note: We wait until the mouse moves at all, not necessarily that it actually reaches your intended destination. Some applications lock the mouse cursor to certain regions of the screen, so waiting for any movement is better in the general case than waiting for a specific target.</dl>
 </dl>
@@ -98,13 +96,13 @@ description: "xdotool – command-line X11 automation tool"
 <dd> Move the mouse x,y pixels relative to the current position of the mouse cursor.</dd>
 <dl>
 <dl>
-<dt><code>&#8211;polar</code></dt>
+<dt><code>--polar</code></dt>
 <dd> Use polar coordinates. This makes &#8216;x&#8217; an angle (in degrees, 0-360, etc) and &#8216;y&#8217; the distance. </dd>
 <p> Rotation starts at &#8216;up&#8217; (0 degrees) and rotates clockwise: 90 = right, 180 = down, 270 = left.</p>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd> After sending the mouse move request, wait until the mouse is actually moved. If no movement is necessary, we will not wait. This is useful for scripts that depend on actions being completed before moving on. </dd>
 <p> Note that we wait until the mouse moves at all, not necessarily that it actually reaches your intended destination. Some applications lock the mouse cursor to certain regions of the screen, so waiting for any movement is better in the general case than waiting for a specific target.</p>
-<dt><code>&#8211;clearmodifiers</code></dt>
+<dt><code>--clearmodifiers</code></dt>
 <dd> See CLEARMODIFIERS</dd></dl>
 </dl>
 <dl>
@@ -114,13 +112,13 @@ description: "xdotool – command-line X11 automation tool"
 <p> Buttons generally map this way: Left mouse is 1, middle is 2, right is 3, wheel up is 4, wheel down is 5.</p>
 <dl>
 <dl>
-<dt><code>&#8211;clearmodifiers</code></dt>
+<dt><code>--clearmodifiers</code></dt>
 <dd> Clear modifiers before clicking. See CLEARMODIFIERS below.</dd>
-<dt><code>&#8211;repeat</code> REPEAT</dt>
+<dt><code>--repeat</code> REPEAT</dt>
 <dd> Specify how many times to click. Default is 1. For a double-click, use &#8216;&#8211;repeat 2&#8217;</dd>
-<dt><code>&#8211;delay</code> MILLISECONDS</dt>
+<dt><code>--delay</code> MILLISECONDS</dt>
 <dd> Specify how long, in milliseconds, to delay between clicks. This option is not used if the <i>&#8211;repeat</i> flag is set to 1 (default).</dd>
-<dt><code>&#8211;window</code> WINDOW</dt>
+<dt><code>--window</code> WINDOW</dt>
 <dd> Specify a window to send a click to. See &#8220;SENDEVENT NOTES&#8221; below for caveats. Uses the current mouse position when generating the event. </dd>
 <p> The default, if no window is given, depends on the window stack. If the window stack is empty the current window is typed at using XTEST. Otherwise, the default is &#8220;%1&#8221; (see &#8220;WINDOW STACK&#8221;).</dl>
 </dl>
@@ -134,7 +132,7 @@ description: "xdotool – command-line X11 automation tool"
 <dd> Outputs the x, y, screen, and window id of the mouse cursor. Screen numbers will be nonzero if you have multiple monitors and are not using Xinerama.</dd>
 <dl>
 <dl>
-<dt><code>&#8211;shell</code></dt>
+<dt><code>--shell</code></dt>
 <dd> This makes getmouselocation output shell data you can eval. Example: </dd>
 <pre>
  % xdotool getmouselocation --shell
@@ -161,8 +159,7 @@ description: "xdotool – command-line X11 automation tool"
 <dd> Delay in milliseconds before the next command will run. This helps prevent accidentally running your command extra times; especially useful if you have a very short &#8211;delay (like the default of 0).</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Event timeline </p>
 <pre>
  * Mouse hits an edge or corner.
@@ -174,29 +171,21 @@ description: "xdotool – command-line X11 automation tool"
 <p> Valid &#8216;where&#8217; values are:</p>
 </dd><dl>
 <dt>left</dt>
-<dd>
-</dd><dt>top-left</dt>
-<dd>
-</dd><dt>top</dt>
-<dd>
-</dd><dt>top-right</dt>
-<dd>
-</dd><dt>right</dt>
-<dd>
-</dd><dt>bottom-left</dt>
-<dd>
-</dd><dt>bottom</dt>
-<dd>
-</dd><dt>bottom-right</dt>
-<dd></dd></dl>
+<dt>top-left</dt>
+<dt>top</dt>
+<dt>top-right</dt>
+<dt>right</dt>
+<dt>bottom-left</dt>
+<dt>bottom</dt>
+<dt>bottom-right</dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Examples:<br/>
 &nbsp;#&nbsp;Activate google-chrome when you move the mouse to the bottom-left corner:<br/>
 &nbsp;xdotool behave_screen_edge bottom-left&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;search &#8211;class google-chrome windowactivate </p>
+&nbsp;&nbsp;&nbsp;search &#8211;class google-chrome windowactivate </p>
 <pre><code>
 #Go to the next workspace(right).Known to work in GNOME(metacity and compiz)
 xdotool behave_screen_edge-- delay 500 bottom - right key XF86Forward
@@ -218,40 +207,40 @@ xdotool behave_screen_edge-- delay 500 bottom - right key XF86Forward
 <p> The options available are:</p>
 <dl>
 <dl>
-<dt><code>&#8211;class</code></dt>
+<dt><code>--class</code></dt>
 <dd> Match against the window class.</dd>
-<dt><code>&#8211;classname</code></dt>
+<dt><code>--classname</code></dt>
 <dd> Match against the window classname.</dd>
-<dt><code>&#8211;maxdepth</code> N</dt>
+<dt><code>--maxdepth</code> N</dt>
 <dd> Set recursion/child search depth. Default is -1, meaning infinite. 0 means no depth, only root windows will be searched. If you only want toplevel windows, set maxdepth of 1 (or 2, depending on how your window manager does decorations).</dd>
-<dt><code>&#8211;name</code></dt>
+<dt><code>--name</code></dt>
 <dd> Match against the window name. This is the same string that is displayed in the window titlebar.</dd>
-<dt><code>&#8211;onlyvisible</code></dt>
+<dt><code>--onlyvisible</code></dt>
 <dd> Show only visible windows in the results. This means ones with map state IsViewable.</dd>
-<dt><code>&#8211;pid </code><code>PID</code></dt>
+<dt><code>--pid </code><code>PID</code></dt>
 <dd> Match windows that belong to a specific process id. This may not work for some X applications that do not set this metadata on its windows.</dd>
-<dt><code>&#8211;screen N</code></dt>
+<dt><code>--screen N</code></dt>
 <dd> Select windows only on a specific screen. Default is to search all screens. Only meaningful if you have multiple displays and are not using Xinerama.</dd>
-<dt><code>&#8211;desktop N</code></dt>
+<dt><code>--desktop N</code></dt>
 <dd> Only match windows on a certain desktop. &#8216;N&#8217; is a number. The default is to search all desktops.</dd>
-<dt><code>&#8211;limit N</code></dt>
+<dt><code>--limit N</code></dt>
 <dd> Stop searching after finding N matching windows. Specifying a limit will help speed up your search if you only want a few results. </dd>
 <p> The default is no search limit (which is equivalent to &#8216;&#8211;limit 0&#8217;)</p>
-<dt><code>&#8211;title</code></dt>
+<dt><code>--title</code></dt>
 <dd> DEPRECATED. See &#8211;name.</dd>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> Require that all conditions be met. For example: </dd>
 <pre>
  xdotool search --all --pid 1424 --name &quot;Hello World&quot;
 </pre>
 <p> This will match only windows that have &#8220;Hello World&#8221; as a name and are owned by pid 1424.</p>
-<dt><code>&#8211;any</code></dt>
+<dt><code>--any</code></dt>
 <dd> Match windows that match any condition (logically, &#8216;or&#8217;). This is on by default. For example: </dd>
 <pre>
  xdotool search --any --pid 1424 --name &quot;Hello World&quot;
 </pre>
 <p> This will match any windows owned by pid 1424 or windows with name &#8220;Hello World&#8221;</p>
-<dt><code>&#8211;sync </code></dt>
+<dt><code>--sync </code></dt>
 <dd> Block until there are results. This is useful when you are launching an application and want to wait until the application window is visible. For example: </dd>
 <pre>
  google-chrome &amp;
@@ -284,8 +273,7 @@ xdotool behave_screen_edge-- delay 500 bottom - right key XF86Forward
 <dd> Fires when the window loses focus.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Examples: </p>
 <pre>
  # Print the cursor location whenever the mouse enters a currently-visible
@@ -309,7 +297,7 @@ xdotool behave_screen_edge-- delay 500 bottom - right key XF86Forward
 <dd> Output the geometry (location and position) of a window. The values include: x, y, width, height, and screen number.</dd>
 <dl>
 <dl>
-<dt><code>&#8211;shell</code></dt>
+<dt><code>--shell</code></dt>
 <dd> Output values suitable for &#8216;eval&#8217; in a shell.</dd></dl>
 </dl>
 <dl>
@@ -328,15 +316,14 @@ xdotool behave_screen_edge-- delay 500 bottom - right key XF86Forward
 <p> The options available are:</p>
 <dl>
 <dl>
-<dt><code>&#8211;usehints</code></dt>
+<dt><code>--usehints</code></dt>
 <dd> Use window sizing hints (when available) to set width and height. This is useful on terminals for setting the size based on row/column of text rather than pixels.</dd>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd> After sending the window size request, wait until the window is actually resized. If no change is necessary, we will not wait. This is useful for scripts that depend on actions being completed before moving on. </dd>
 <p> Note: Because many window managers may ignore or alter the original resize request, we will wait until the size changes from its original size, not necessary to the requested size.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Example: To set a terminal to be 80&#215;24 characters, you would use:<br/>
 &nbsp;xdotool windowsize &#8211;usehints&nbsp;<i>some_windowid</i>&nbsp;80 24</dd></dl>
 <dt><code>windowmove</code> <i>[options]</i> <i>[window]</i> <i>x</i> <i>y</i></dt>
@@ -355,9 +342,9 @@ xdotool behave_screen_edge-- delay 500 bottom - right key XF86Forward
 </pre>
 <dl>
 <dl>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd> After sending the window move request, wait until the window is actually moved. If no movement is necessary, we will not wait. This is useful for scripts that depend on actions being completed before moving on.</dd>
-<dt><code>&#8211;relative</code></dt>
+<dt><code>--relative</code></dt>
 <dd> Make movement relative to the current window position.</dd></dl>
 </dl>
 <dl>
@@ -367,7 +354,7 @@ xdotool behave_screen_edge-- delay 500 bottom - right key XF86Forward
 <p> Uses XSetInputFocus which may be ignored by some window managers or programs.</p>
 <dl>
 <dl>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd> After sending the window focus request, wait until the window is actually focused. This is useful for scripts that depend on actions being completed before moving on.</dd></dl>
 </dl>
 <dl>
@@ -376,7 +363,7 @@ xdotool behave_screen_edge-- delay 500 bottom - right key XF86Forward
 <dd> Map a window. In X11 terminology, mapping a window means making it visible on the screen. If no window is given, <tt>%1</tt> is the default. See &#8220;WINDOW STACK&#8221; and &#8220;COMMAND CHAINING&#8221; for more details.</dd>
 <dl>
 <dl>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd> After requesting the window map, wait until the window is actually mapped (visible). This is useful for scripts that depend on actions being completed before moving on.</dd></dl>
 </dl>
 <dl>
@@ -385,7 +372,7 @@ xdotool behave_screen_edge-- delay 500 bottom - right key XF86Forward
 <dd> Minimize a window. In X11 terminology, this is called &#8216;iconify.&#8217; If no window is given, <tt>%1</tt> is the default. See &#8220;WINDOW STACK&#8221; and &#8220;COMMAND CHAINING&#8221; for more details.</dd>
 <dl>
 <dl>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd> After requesting the window minimize, wait until the window is actually minimized. This is useful for scripts that depend on actions being completed before moving on.</dd></dl>
 </dl>
 <dl>
@@ -402,7 +389,7 @@ xdotool behave_screen_edge-- delay 500 bottom - right key XF86Forward
 <dd> Unmap a window, making it no longer appear on your screen. If no window is given, <tt>%1</tt> is the default. See &#8220;WINDOW STACK&#8221; and &#8220;COMMAND CHAINING&#8221; for more details.</dd>
 <dl>
 <dl>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd> After requesting the window unmap, wait until the window is actually unmapped (hidden). This is useful for scripts that depend on actions being completed before moving on.</dd></dl>
 </dl>
 <dl>
@@ -412,19 +399,19 @@ xdotool behave_screen_edge-- delay 500 bottom - right key XF86Forward
 <p> Options:</p>
 <dl>
 <dl>
-<dt><code>&#8211;name newname</code></dt>
+<dt><code>--name newname</code></dt>
 <dd> Set window WM_NAME (the window title, usually)</dd>
-<dt><code>&#8211;icon-name newiconname</code></dt>
+<dt><code>--icon-name newiconname</code></dt>
 <dd> Set window WM_ICON_NAME (the window title when minimized, usually)</dd>
-<dt><code>&#8211;role newrole</code></dt>
+<dt><code>--role newrole</code></dt>
 <dd> Set window WM_WINDOW_ROLE</dd>
-<dt><code>&#8211;classname newclassname</code></dt>
+<dt><code>--classname newclassname</code></dt>
 <dd> Set window class name (not to be confused with window class)</dd>
-<dt><code>&#8211;class newclass</code></dt>
+<dt><code>--class newclass</code></dt>
 <dd> Set window class (not to be confused with window class name)</dd>
-<dt><code>&#8211;urgency value</code></dt>
+<dt><code>--urgency value</code></dt>
 <dd> Set window urgency hint. If the value is 1, the window will be marked urgent, and the window manager will somehow highlight it for the user&#8217;s attention. If the value is 0, the window will be marked non-urgent.</dd>
-<dt><code>&#8211;overrideredirect value</code></dt>
+<dt><code>--overrideredirect value</code></dt>
 <dd> Set window&#8217;s override_redirect value. This value is a hint to the window manager for whether or not it should be managed. If the redirect value is 0, then the window manager will draw borders and treat this window normally. If the value is 1, the window manager will ignore this window. </dd>
 <p> If you change this value, your window manager may not notice the change until the window is mapped again, so you may want to issue &#8216;windowunmap&#8217; and &#8216;windowmap&#8217; to make the window manager take note.</dl>
 </dl>
@@ -439,7 +426,7 @@ xdotool behave_screen_edge-- delay 500 bottom - right key XF86Forward
 <p> If no window is given, <tt>%1</tt> is the default. See &#8220;WINDOW STACK&#8221; and &#8220;COMMAND CHAINING&#8221; for more details.</p>
 <dl>
 <dl>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd> After sending the window activation, wait until the window is actually activated. This is useful for scripts that depend on actions being completed before moving on.</dd></dl>
 </dl>
 <dl>
@@ -461,7 +448,7 @@ xdotool behave_screen_edge-- delay 500 bottom - right key XF86Forward
 <dd> Change the current view to the specified desktop.</dd>
 <dl>
 <dl>
-<dt><code>&#8211;relative</code></dt>
+<dt><code>--relative</code></dt>
 <dd> Use relative movements instead of absolute. This lets you move relative to the current desktop.</dd></dl>
 </dl>
 <dl>
@@ -479,16 +466,15 @@ xdotool behave_screen_edge-- delay 500 bottom - right key XF86Forward
 <p> Options:</p>
 <dl>
 <dl>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd> Block until the child process exits. The child process exit status is then passed to the parent process (xdotool) which copies it.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Examples:<br/>
 &nbsp;#&nbsp;Lock the screen when the mouse sits in the top-right corner<br/>
 &nbsp;xdotool behave_screen_edge &#8211;delay 1000 top-right&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;exec gnome-screensaver-command &#8211;lock<br/>
+&nbsp;&nbsp;&nbsp;exec gnome-screensaver-command &#8211;lock<br/>
 &nbsp;#&nbsp;Substitute&nbsp;&#8216;xscreensaver-command -lock&#8217;&nbsp;if you use that program. </p>
 <pre>
  # The following will fail to move the mouse because we use '--sync' and
@@ -547,13 +533,10 @@ xdotool behave_screen_edge-- delay 500 bottom - right key XF86Forward
 <p> The order of operations if you hold shift while running &#8216;xdotool key &#8211;clearmodifiers a&#8217; is this:</p>
 <dl>
 <dt>1. Query for all active modifiers (finds shift, in this case)</dt>
-<dd>
-</dd><dt>2. Try to clear shift by sending &#8216;key up&#8217; for the shift key</dt>
-<dd>
-</dd><dt>3. Runs normal &#8216;xdotool key a&#8217;</dt>
-<dd>
-</dd><dt>4. Restore shift key by sending &#8216;key down&#8217; for shift</dt>
-<dd></dd></dl>
+<dt>2. Try to clear shift by sending &#8216;key up&#8217; for the shift key</dt>
+<dt>3. Runs normal &#8216;xdotool key a&#8217;</dt>
+<dt>4. Restore shift key by sending &#8216;key down&#8217; for shift</dt>
+</dl>
 <p> The <i>&#8211;clearmodifiers</i> flag can currently clear of the following:</p>
 <dl>
 <dt>&bull;</dt>

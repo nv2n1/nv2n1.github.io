@@ -10,18 +10,18 @@ description: "httpd – Apache Hypertext Transfer Protocol Server"
 <p>httpd &#8211; Apache Hypertext Transfer Protocol Server</p>
 <h2>Synopsis</h2>
 <p> <code>httpd</code> [ &#8211;<code>d</code> <i>serverroot</i> ] [ &#8211;<code>f</code> <i>config</i> ] [ &#8211;<code>C</code> <i>directive</i> ] [ &#8211;<code>c</code> <i>directive</i> ] [ &#8211;<code>D</code> <i>parameter</i> ] [ &#8211;<code>e</code> <i>level</i> ] [ &#8211;<code>E</code> <i>file</i> ] [ <code>-k</code> start|restart|graceful|stop|graceful-stop ] [ &#8211;<code>R</code> <i>directory</i> ] [ &#8211;<code>h</code> ] [ &#8211;<code>l</code> ] [ &#8211;<code>L</code> ] [ &#8211;<code>S</code> ] [ &#8211;<code>t</code> ] [ &#8211;<code>v</code> ] [ &#8211;<code>V</code> ] [ &#8211;<code>X</code> ] [ &#8211;<code>M</code> ] [ &#8211;<code>T</code> ]<br/>
-&nbsp;<wbr> On Windows systems, the following additional arguments are available:<br/>
-&nbsp;<wbr> <code>httpd</code> [ &#8211;<code>k</code> install|config|uninstall ] [ &#8211;<code>n</code> <i>name</i> ] [ &#8211;<code>w</code> ]<br/>
-&nbsp;<wbr> </p>
+&nbsp; On Windows systems, the following additional arguments are available:<br/>
+&nbsp; <code>httpd</code> [ &#8211;<code>k</code> install|config|uninstall ] [ &#8211;<code>n</code> <i>name</i> ] [ &#8211;<code>w</code> ]<br/>
+&nbsp; </p>
 <h2>Summary</h2>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> httpd is the Apache HyperText Transfer Protocol (HTTP) server program. It is designed to be run as a standalone daemon process. When used like this it will create a pool of child processes or threads to handle requests.<br/>
-&nbsp;<wbr> </p>
+&nbsp; </p>
 <p> In general, httpd should not be invoked directly, but rather should be invoked via apachectl on Unix-based systems or as a service on Windows NT, 2000 and XP and as a console application on Windows 9x and ME.<br/>
-&nbsp;<wbr></p>
+&nbsp;</p>
 <h2>Options</h2>
-<p>&nbsp;<wbr><br/>
-&nbsp;<wbr></p>
+<p>&nbsp;<br/>
+&nbsp;</p>
 <dl>
 <dt>-d <i>serverroot</i></dt>
 <dd>Set the initial value for the ServerRoot directive to <i>serverroot</i>. This can be overridden by the ServerRoot directive in the configuration file. The default is /etc/httpd.</dd>
@@ -59,10 +59,10 @@ description: "httpd – Apache Hypertext Transfer Protocol Server"
 <dd>Print the version and build parameters of httpd, and then exit.</dd>
 <dt>-X</dt>
 <dd>Run httpd in debug mode. Only one worker will be started and the server will not detach from the console.<br/>
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
 <p> The following arguments are available only on the Windows platform:<br/>
-&nbsp;<wbr><br/>
-&nbsp;<wbr></p>
+&nbsp;<br/>
+&nbsp;</p>
 <dl>
 <dt>-k install|config|uninstall</dt>
 <dd>Install Apache httpd as a Windows NT service; change startup options for the Apache httpd service; and uninstall the Apache httpd service.</dd>
@@ -70,5 +70,5 @@ description: "httpd – Apache Hypertext Transfer Protocol Server"
 <dd>The <i>name</i> of the Apache httpd service to signal.</dd>
 <dt>-w</dt>
 <dd>Keep the console window open on error so that the error message can be read.<br/>
-&nbsp;<wbr> </dd>
+&nbsp; </dd>
 </dl>

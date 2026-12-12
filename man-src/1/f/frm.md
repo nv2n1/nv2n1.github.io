@@ -10,59 +10,57 @@ description: "frm.mailutils – display From: lines."
 
 <p> frm.mailutils &#8211; display From: lines. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>frm.mailutils</code> [<i>,OPTION/</i>&#8230;] [<i>,URL /</i>&#8230;]</p>
+<p> <code>frm.mailutils</code> [<i>OPTION</i>&#8230;] [<i>URL </i>&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> GNU frm <code>&#8212;</code> display From: lines.</p>
 <dl>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> enable debugging output</dd>
-<dt><code>-f</code>, <code>&#8211;field</code>=<i>,NAME/</i></dt>
+<dt><code>-f</code>, <code>--field</code>=<i>NAME</i></dt>
 <dd> header field to display</dd>
-<dt><code>-l</code>, <code>&#8211;[no-]to</code></dt>
+<dt><code>-l</code>, <code>--[no-]to</code></dt>
 <dd> include the To: information</dd>
-<dt><code>-n</code>, <code>&#8211;[no-]number</code></dt>
+<dt><code>-n</code>, <code>--[no-]number</code></dt>
 <dd> display message numbers</dd>
-<dt><code>-Q</code>, <code>&#8211;Quiet</code></dt>
+<dt><code>-Q</code>, <code>--Quiet</code></dt>
 <dd> do not display headers</dd>
-<dt><code>-q</code>, <code>&#8211;query</code></dt>
+<dt><code>-q</code>, <code>--query</code></dt>
 <dd> print a message if the mailbox contains some unread mail</dd>
-<dt><code>-S</code>, <code>&#8211;[no-]summary</code></dt>
+<dt><code>-S</code>, <code>--[no-]summary</code></dt>
 <dd> print a summary of messages</dd>
-<dt><code>-s</code>, <code>&#8211;status</code>=<i>,STATUS/</i></dt>
+<dt><code>-s</code>, <code>--status</code>=<i>STATUS</i></dt>
 <dd> select messages with the specific attribute: new, unread, old (same as unread) or read (or any unambiguous abbreviation of these)</dd>
-<dt><code>-t</code>, <code>&#8211;[no-]align</code></dt>
+<dt><code>-t</code>, <code>--[no-]align</code></dt>
 <dd> tidy mode: align subject lines</dd>
-<dt>
-</dt><dd> Global debugging settings</dd>
-<dt><code>&#8211;debug-level</code>=<i>,LEVEL/</i></dt>
+<dd> Global debugging settings</dd>
+<dt><code>--debug-level</code>=<i>LEVEL</i></dt>
 <dd> set Mailutils debugging level</dd>
-<dt> <code>&#8211;[no-]debug-line-info</code> show source info with debugging messages</dt>
+<dt> <code>--[no-]debug-line-info</code> show source info with debugging messages</dt>
 <dd>Configuration handling</dd>
-<dt><code>&#8211;config-file</code>=<i>,FILE/</i></dt>
-<dd> load this configuration file; implies <code>&#8211;no-config</code></dd>
-<dt><code>&#8211;config-lint</code></dt>
+<dt><code>--config-file</code>=<i>FILE</i></dt>
+<dd> load this configuration file; implies <code>--no-config</code></dd>
+<dt><code>--config-lint</code></dt>
 <dd> check configuration file syntax and exit</dd>
-<dt><code>&#8211;config-verbose</code></dt>
+<dt><code>--config-verbose</code></dt>
 <dd> verbosely log parsing of the configuration files</dd>
-<dt><code>&#8211;no-config</code></dt>
+<dt><code>--no-config</code></dt>
 <dd> do not load site and user configuration files</dd>
-<dt><code>&#8211;no-site-config</code></dt>
+<dt><code>--no-site-config</code></dt>
 <dd> do not load site-wide configuration file</dd>
-<dt><code>&#8211;no-user-config</code></dt>
+<dt><code>--no-user-config</code></dt>
 <dd> do not load user configuration file</dd>
-<dt><code>&#8211;set</code>=<i>,PARAM=VALUE/</i></dt>
+<dt><code>--set</code>=<i>PARAM=VALUE</i></dt>
 <dd> set configuration parameter</dd>
-<dt>
-</dt><dd> Informational options</dd>
-<dt><code>&#8211;config-help</code></dt>
+<dd> Informational options</dd>
+<dt><code>--config-help</code></dt>
 <dd> show configuration file summary</dd>
-<dt><code>&#8211;show-config-options</code></dt>
+<dt><code>--show-config-options</code></dt>
 <dd> show compilation options</dd>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd> give this help list</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> give a short usage message</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> print program version</dd></dl>
 <p> Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options.</p>
 <h2>REPORTING BUGS</h2>
@@ -75,8 +73,7 @@ description: "frm.mailutils – display From: lines."
 <h2>SEE ALSO</h2>
 <p> The complete GNU mailutils documentation is maintained as a Texinfo manual. If the <code>mailutils-doc</code> package is installed, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info mailutils</code></dd></dl>
+<dd> <code>info mailutils</code></dd></dl>
 <p> should give you access to the complete manual.<br/>
  You can also find this manual online in the GNU mailutils webpage:<br/>
  <a rel="nofollow" href="https://www.gnu.org/software/mailutils/manual/index.html.">https://www.gnu.org/software/mailutils/manual/index.html.</a><br/>

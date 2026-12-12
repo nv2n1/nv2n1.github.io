@@ -14,12 +14,10 @@ description: "guilt-fold – Fold a specified patch into the topmost applied pat
 <h2>OPTIONS</h2>
 <p> -k</p>
 <dl>
-<dt>
-</dt><dd> Do not remove the patch file.</dd></dl>
+<dd> Do not remove the patch file.</dd></dl>
 <p> &lt;patchname&gt;</p>
 <dl>
-<dt>
-</dt><dd> Fold this patch into the topmost applied patch. <i>patchname</i> is removed from the series, as well as from the patches directory. (A backup file is created.)</dd></dl>
+<dd> Fold this patch into the topmost applied patch. <i>patchname</i> is removed from the series, as well as from the patches directory. (A backup file is created.)</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[][1]&gt;</p>
 <h2>DOCUMENTATION</h2>
@@ -31,6 +29,5 @@ description: "guilt-fold – Fold a specified patch into the topmost applied pat
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 </dl>

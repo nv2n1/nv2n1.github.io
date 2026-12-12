@@ -26,31 +26,31 @@ description: "atmtcp – set up ATM over TCP connections"
 <dd>print version number of <code>atmtcp</code> on standard output and exit.</dd></dl>
 <h2>Commands</h2>
 <dl>
-<dt><code>create</code>&nbsp;<wbr>[<i>itf</i>]</dt>
+<dt><code>create</code>&nbsp;[<i>itf</i>]</dt>
 <dd>create a persistent interface. If no interface number is specified, <code>atmtcp</code> uses the default value 0.</dd>
-<dt><code>remove</code>&nbsp;<wbr>[<i>itf</i>]</dt>
+<dt><code>remove</code>&nbsp;[<i>itf</i>]</dt>
 <dd>remove a persistent interface. If the interface is still in use, it is marked as ephemeral and will be removed as soon as all VCs are closed. If no interface number is specified, <code>atmtcp</code> uses the default value 0.</dd>
-<dt><code>virtual</code>&nbsp;<wbr>[<i>itf</i>]</dt>
+<dt><code>virtual</code>&nbsp;[<i>itf</i>]</dt>
 <dd>link to the corresponding virtual (ATM over TCP) interface. If no interface number is specified, the kernel assigns the first available number.</dd>
-<dt><code>real</code>&nbsp;<wbr>[<i>itf</i>]</dt>
+<dt><code>real</code>&nbsp;[<i>itf</i>]</dt>
 <dd>link to the corresponding ATM interface. If no interface number is specified, <code>atmtcp</code> uses the default value 0. If a link requests that a VC be opened, <code>atmtcp</code> will attempt to open a VC with the specified QoS parameters on that interface. If the operation succeeds, data can be sent or received on that VC. If the operation fails, an error code is returned to the requester. Note that only data arriving on open VCs can be received and that a <i>real</i> ATM interface never initiates a connection. <code>atmtcp</code> can share ATM interfaces with other applications.</dd>
-<dt><code>connect</code>&nbsp;<wbr><i>host</i>&nbsp;<wbr>[<i>port</i>]</dt>
+<dt><code>connect</code>&nbsp;<i>host</i>&nbsp;[<i>port</i>]</dt>
 <dd>connect to an instance of <code>atmtcp</code> running on the specified host. If the port argument is omitted, <code>atmtcp</code> uses the default port 2812.</dd>
-<dt><code>switch</code>&nbsp;<wbr><i>host</i>&nbsp;<wbr><i>line</i>&nbsp;<wbr>[<i>port</i>]</dt>
+<dt><code>switch</code>&nbsp;<i>host</i>&nbsp;<i>line</i>&nbsp;[<i>port</i>]</dt>
 <dd>like <code>connect</code>, but connects to an ATM over TCP &quot;switch&quot; and selects the specified virtual line.</dd>
-<dt><code>listen</code>&nbsp;<wbr>[<i>port</i>]</dt>
+<dt><code>listen</code>&nbsp;[<i>port</i>]</dt>
 <dd>listen for an incoming ATM over TCP connection. If the port argument is omitted, <code>atmtcp</code> uses the default port 2812. <code>atmtcp</code> waits until the connection is established. Only one connection is accepted per <code>listen</code> command.</dd>
-<dt><code>listen-bg</code>&nbsp;<wbr>[<i>port</i>]</dt>
+<dt><code>listen-bg</code>&nbsp;[<i>port</i>]</dt>
 <dd>like <code>listen</code>, but run in background after beginning to listen.</dd>
-<dt><code>read</code>&nbsp;<wbr><i>file</i>&nbsp;<wbr>[<i>stream</i>]</dt>
+<dt><code>read</code>&nbsp;<i>file</i>&nbsp;[<i>stream</i>]</dt>
 <dd>play back all streams from the specified file. If a stream number is specified, only that stream is played back.</dd>
-<dt><code>write</code>&nbsp;<wbr><i>file</i></dt>
+<dt><code>write</code>&nbsp;<i>file</i></dt>
 <dd>record the traffic of all links in the specified file. The PDUs from each link are stored in a stream with the same number as the link.</dd>
 <dt><code>print</code></dt>
 <dd>print a hex dump of the content of all received PDUs on standard output.</dd>
 <dt><code>bg</code></dt>
 <dd>continue to run in background (i.e. in a forked child process).</dd>
-<dt><code>wait</code>&nbsp;<wbr>[<i>seconds</i>]</dt>
+<dt><code>wait</code>&nbsp;[<i>seconds</i>]</dt>
 <dd>wait for the specified number of seconds. If no time is specified, <code>atmtcp</code> waits for a newline on standard input.</dd></dl>
 <h2>Restrictions</h2>
 <p>Due to recent protocol changes, <code>atmtcp</code> is currently not compatible with the ATM over TCP &quot;switch&quot;. </p>

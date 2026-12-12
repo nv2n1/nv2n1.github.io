@@ -4,6 +4,7 @@ name: "ncl_shseti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_shseti/"
+description: "SHSETI - Sets the value of an internal parameter of type INTEGER."
 ---
 
 SHSETI - Sets the value of an internal parameter of type INTEGER.

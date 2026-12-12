@@ -14,6 +14,5 @@ description: "INIT_KFIFO – Initialize a fifo declared by DECLARE_KFIFO"
 <h2>Arguments</h2>
 <p><i>fifo</i></p>
 <dl>
-<dd>
-</dd><dd>name of the declared fifo datatype</dd></dl>
+<dd>name of the declared fifo datatype</dd></dl>
 <h2>Copyright</h2>

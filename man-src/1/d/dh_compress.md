@@ -21,9 +21,9 @@ description: "dh_compress – compress files and fix symlinks in package build d
 <p> If this file exists, the default files are not compressed. Instead, the file is ran as a shell script, and all filenames that the shell script outputs will be compressed. The shell script will be run from inside the package build directory. Note though that using <code>-X</code> is a much better idea in general; you should only use a <i>debian/package.compress</i> file if you really need to.</dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-X</code><i>item</i>, <code>&#8211;exclude=</code><i>item</i></dt>
+<dt><code>-X</code><i>item</i>, <code>--exclude=</code><i>item</i></dt>
 <dd> Exclude files that contain <i>item</i> anywhere in their filename from being compressed. For example, <code>-X.tiff</code> will exclude TIFF files from compression. You may use this option multiple times to build up a list of things to exclude.</dd>
-<dt><code>-A</code>, <code>&#8211;all</code></dt>
+<dt><code>-A</code>, <code>--all</code></dt>
 <dd> Compress all files specified by command line parameters in ALL packages acted on.</dd>
 <dt><i>file</i> &#8230;</dt>
 <dd> Add these files to the list of files to compress.</dd></dl>

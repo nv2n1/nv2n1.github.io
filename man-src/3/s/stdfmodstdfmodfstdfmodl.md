@@ -81,32 +81,32 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;fmod(+5.1, +3.0) = 2.1<br/>
-&nbsp;<wbr>&nbsp;fmod(-5.1, +3.0) = -2.1<br/>
-&nbsp;<wbr>&nbsp;fmod(+5.1, -3.0) = 2.1<br/>
-&nbsp;<wbr>&nbsp;fmod(-5.1, -3.0) = -2.1<br/>
-&nbsp;<wbr>&nbsp;fmod(+0.0, 1.0) = 0<br/>
-&nbsp;<wbr>&nbsp;fmod(-0.0, 1.0) = -0<br/>
-&nbsp;<wbr>&nbsp;fmod(5.1, Inf) = 5.1<br/>
-&nbsp;<wbr>&nbsp;fmod(+5.1, 0) = -nan<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FE_INVALID raised</p>
+<p>&nbsp;&nbsp;fmod(+5.1, +3.0) = 2.1<br/>
+&nbsp;&nbsp;fmod(-5.1, +3.0) = -2.1<br/>
+&nbsp;&nbsp;fmod(+5.1, -3.0) = 2.1<br/>
+&nbsp;&nbsp;fmod(-5.1, -3.0) = -2.1<br/>
+&nbsp;&nbsp;fmod(+0.0, 1.0) = 0<br/>
+&nbsp;&nbsp;fmod(-0.0, 1.0) = -0<br/>
+&nbsp;&nbsp;fmod(5.1, Inf) = 5.1<br/>
+&nbsp;&nbsp;fmod(+5.1, 0) = -nan<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FE_INVALID raised</p>
 <h2>See also</h2>
 <p>div(int)<br/>
 ldiv<br/>
 lldiv computes quotient and remainder of integer division<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 remainder<br/>
 remainderf<br/>
 remainderl signed remainder of the division operation<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 remquo<br/>
 remquof<br/>
 remquol signed remainder as well as the three last bits of the division operation<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

@@ -4,6 +4,7 @@ name: "xmgetcolors"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmgetcolors/"
+description: "XmGetColors --- A function that generates foreground, select, and shadow colors"
 ---
 
 <b>XmGetColors</b> --- A function that generates foreground, select, and shadow colors

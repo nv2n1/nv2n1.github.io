@@ -13,8 +13,7 @@ description: "kgdb_arch_init – Perform any architecture specific initalization
 <h2>Arguments</h2>
 <p><i>void</i></p>
 <dl>
-<dd>
-</dd><dd>no arguments</dd></dl>
+<dd>no arguments</dd></dl>
 <h2>Description</h2>
 <p>This function will handle the initalization of any architecture specific callbacks.</p>
 <h2>Author</h2>

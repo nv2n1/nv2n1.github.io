@@ -4,6 +4,7 @@ name: "ncl_streamlines_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_streamlines_params/"
+description: "Streamlines_params - This document briefly describes all Streamlines internal parameters."
 ---
 
 Streamlines_params - This document briefly describes all Streamlines internal parameters.
@@ -28,7 +29,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>Use this parameter to specify that the data in the vector field arrays is cyclical: that is, it repeats with a period of M-1 (M, the input parameter to STINIT) along the first dimensional axis. If the flag is set on, Streamlines checks to see if the field data meet certain criteria. If they do, an internal cyclical flag is set, causing the normalized vector interpolation routines to consider data from the opposite ends of the dataset when interpolating near the first dimensional dataset boundaries. If the criteria are not met, Streamlines sets an error flag, retrievable by the user through the parameter ERR. Processing, however, continues without interruption, except that Streamlines now interpolates (as it would ordinarily) near the first dimensional end points without consideration of data at the opposite end. The data must pass the following test in order to be deemed cyclical: for each subscript value along the second dimensional axis, the first element and the last element along the first dimensional axis must be identical. A value of 0 for CYK means that the data is to be considered non-cyclical; any other value means that Streamlines should test for the cyclical condition. You must initialize Streamlines with a call to STINIT after modifying this parameter. The default value of CYK is 0.
 </dd><dt>CPM - Compatibility Mode - Integer
 </dt><dd>Controls the degree of compatibility between versions of the Streamlines utility prior to NCAR Graphics 3.2 and the current version. You can independently control three behaviors using the nine settings provided:
-</dd><dl><dd></dd><dl><dt>&bull;
+</dd><dl><dl><dt>&bull;
 </dt><dd>use of STRMLN input parameters;
 </dd><dt>&bull;
 </dt><dd>use of variables contained in the common blocks STR02 and STR03;
@@ -61,7 +62,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>LWD controls the linewidth used to draw the streamlines. Note that since the linewidth in NCAR Graphics is always calculated relative to a unit linewidth that is dependent on the output device, you may need to adjust the linewidth value depending on the output conditions to obtain a pleasing plot. LWD affects the linewidth of the directional arrowheads as well as the streamlines themselves. The arrowhead length also increases somewhat when the linewidth is greater than the default. However, the arrowhead length parameter still affects the length. The default is 1.0, specifying a device-dependent minimum linewidth.
 </dd><dt>MAP - Map Transformation Code - Integer
 </dt><dd>MAP defines the mapping transformation between the data and user coordinate space. For more information on coordinate mapping transformations see the stuixy, stumxy, and stumta man pages, as well as the description of the transformation type parameter, TRT. Three MAP parameter codes are reserved for pre-defined transformations, as follows:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Mapping transformation
 </dd><dt>0 (default)
 </dt><dd>Identity transformation between data and user coordinates: array indices of U and V are linearly related to user coordinates. Note however that a non-linear transformation is still possible from user to NDC coordinates.
@@ -73,7 +74,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
  For all the predefined mappings, the linear relationship between the grid array indices and the data coordinate system is established using the four parameters, XC1, XCM, YC1, and YCN. The X parameters define a mapping for the first and last indices of the first dimension of the data arrays, and the Y parameters do the same for the second dimension. If MAP is set to a value of one, you need to be careful to ensure that the SET parameter is given a value of zero, since the Ezmap routines require a specific user coordinate space for each projection type, and internally call the SET routine to define the user to NDC mapping. Otherwise, you may choose whether or not to issue a SET call prior to calling STINIT, modifying the value of SET as required. See the description of the parameter, TRT, and the man pages, stumxy, stuixy, and stumta for more information.
 </dd><dt>MSK - Mask To Area Map Flag - Integer
 </dt><dd>Use this parameter to control masking of streamlines to an existing area map created by routines in the Areas utility. When MSK is greater than 0, masking is enabled and an area map must be set up before calling STREAM. The area map array and, in addition, the name of a user-definable masked drawing routine, must be passed as input parameters to STREAM. There are two states for the MSK parameter, as follows:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Effect
 </dd><dt>&lt;= 0 (default)
 </dt><dd>No streamline masking.
@@ -81,7 +82,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>The subroutine ARDRLN is called internally to decompose the streamlines into segments contained entirely within a single area group. ARDRLN calls the user-definable masked drawing subroutine.</dd></dl></dl><dd>See the man page, stumsl, for further information on the user-definable masked drawing subroutine.
 </dd><dt>PLR - Polar Input Mode - Integer
 </dt><dd>When PLR is greater than zero, the vector component arrays are considered to contain the field data in polar coordinate form: the U array is treated as containing the vector magnitude and the V array as containing the vector angle. Be careful not to confuse the PLR parameter with the MAP parameter polar coordinate mode. The MAP parameter relates to the location of the vector, not its value. Here is a table of values for PLR:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Meaning
 </dd><dt>0 (default)
 </dt><dd>U and V arrays contain data in cartesian component form.
@@ -100,14 +101,14 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dd><dt>SST - Streamline Statistics Output Flag - Integer
 </dt><dd>If SST is set to one, STREAM writes a summary of its operations to the default logical output unit, including the number of streamlines plotted and the total differential step count. Here is a sample of the output:
 </dd><dl><dd><pre>STREAM Statistics
-<br>
+<br/>
  Streamlines plotted:119
-<br>
+<br/>
  Total differential step count:2903
 </dd></dl></pre><dd>The differential step count actually counts the number of iterations through the main streamline construction loop, and can be used to help gauge the trade-offs between the increased processing time required for smaller differential step sizes and the resulting differences in plot quality.
 </dd><dt>SVF - Special Value Flag - Integer
 </dt><dd>The special value flag controls special value processing for the U and V vector component data arrays. Special values may appear in either the U or V array or in both of them. When any of the four points surrounding the current streamline end contain a special value, the streamline is terminated, and a new one started, if possible. Streamlines allows special value processing to be turned on or off, as follows:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Effect
 </dd><dt>0 (default)
 </dt><dd>Neither the U nor the V array is examined for special values
@@ -115,7 +116,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>Whenever the streamline under construction enters a new grid box, the U and V array values at each corner of the box are examined for special values. The interpolation method parameter, TRP, is overridden, causing Streamlines to use bi-linear interpolation only.</dd></dl></dl><dd>The U and V special values are defined by setting parameters USV and VSV. Streamlines only uses bi-linear interpolation when special value processing is in effect, because the Bessel interpolation method quadruples the requirement for good data points (from 4 to 16) surrounding the current stream end point. You must initialize Streamlines with a call to STINIT after modifying this parameter.
 </dd><dt>TRP - Interpolation Method - Integer
 </dt><dd>Use TRP to control which of two interpolation methods Streamlines should use in determining the normalized flow components for each point in the streamline. The choices are as follows:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Interpolation Method
 </dd><dt>0 (default)
 </dt><dd>Use the 16-point Bessel interpolation method where possible; otherwise, near the data set boundaries use 12, 9 or 4 point interpolation methods, depending on the situation.
@@ -123,7 +124,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>Use 4-point bi-linear interpolation at all points.</dd></dl></dl><dd>Note that Streamlines forces use of the 4-point bi-linear interpolation method if the SVF parameter is set to turn on special value processing.
 </dd><dt>TRT - Transformation Type - Integer
 </dt><dd>The transformation type parameter, TRT, qualifies the mapping transformation specified by the MAP parameters, as follows:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Effect
 </dd><dt>-1
 </dt><dd>Direction, magnitude, and location are all transformed. This option is not currently supported by any of the pre-defined coordinate system mappings.
@@ -153,7 +154,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>The parameter VPR has an effect only when SET is non-zero, specifying that Streamlines should do the call to SET. It defines a maximum boundary value for the right edge of the viewport in NDC space, and is constrained to a value between 0.0 and 1.0. It must be greater than the value of the Viewport Left parameter, VPL. The actual value of the viewport right edge used in the plot may be less than the value of VPR, depending on the setting of the Viewport Shape parameter, VPS. You must initialize Streamlines with a call to STINIT after modifying this parameter. The default value of VPR is 0.95.
 </dd><dt>VPS - Viewport Shape - Real
 </dt><dd>The parameter VPS has an effect only when SET is non-zero, specifying that Streamlines should do the call to SET; it defines the desired viewport shape, as follows:
-</dd><dl><dd></dd><dl><dt>Value
+</dd><dl><dl><dt>Value
 </dt><dd>Effect
 </dd><dt>&lt;0.0
 </dt><dd>The absolute value of VPS specifies the shape to use for the viewport, as the ratio of the viewport width to its height,
@@ -187,7 +188,7 @@ Parameter descriptions follow, in alphabetical order. Each description begins wi
 </dt><dd>If ZFC is greater or equal to zero, it specifies the GKS color index to use to color the Zero Field text block. Otherwise the Zero Field text block is colored using the current GKS text color index. The default value of ZFC is -1.
 </dd><dt>ZFP - Zero Field Text Block Positioning Mode - Integer
 </dt><dd>The ZFP parameter allows you to justify, using any of the 9 standard justification modes, the Zero Field text block unit with respect to the position established by the parameters, ZFX and ZFY The position modes are supported as follows:
-</dd><dl><dd></dd><dl><dt>Mode
+</dd><dl><dl><dt>Mode
 </dt><dd>Justification
 </dd><dt>-4
 </dt><dd>The lower left corner of the text block is positioned at ZFX, ZFY.

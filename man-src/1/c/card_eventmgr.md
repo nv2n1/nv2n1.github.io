@@ -32,16 +32,16 @@ description: "card_eventmgr – PCSC-Lite Event Manager"
 <p> <i>/etc/pam_pkcs11/card_eventmgr.conf</i></p>
 <h2>EXAMPLES</h2>
 <p> To run this program the standard way type: </p>
-<p>&nbsp;<wbr>card_eventmgr&nbsp;<wbr> </p>
+<p>&nbsp;card_eventmgr&nbsp; </p>
 <p> Alternatively you can specify options: </p>
-<p>&nbsp;<wbr>card_eventmgr debug nodaemon timeout=500 config_file=$HOME/.card_eventmgr.conf </p>
+<p>&nbsp;card_eventmgr debug nodaemon timeout=500 config_file=$HOME/.card_eventmgr.conf </p>
 <p> If you want to start and stop card_eventmgr automatically in an X11 session you can create a <i>~/.xsession</i> file containing:<br/>
-&nbsp;<wbr>#&nbsp;<wbr>start the card autolock<br/>
-&nbsp;<wbr>card_eventmgr pidfile=$HOME/.card_eventmgr.pid </p>
-<p>&nbsp;<wbr>#&nbsp;<wbr>start Gnome or something else<br/>
-&nbsp;<wbr>/usr/bin/x-session-manager </p>
-<p>&nbsp;<wbr>#&nbsp;<wbr>kill the card autolock<br/>
-&nbsp;<wbr>card_eventmgr kill pidfile=$HOME/.card_eventmgr.pid</p>
+&nbsp;#&nbsp;start the card autolock<br/>
+&nbsp;card_eventmgr pidfile=$HOME/.card_eventmgr.pid </p>
+<p>&nbsp;#&nbsp;start Gnome or something else<br/>
+&nbsp;/usr/bin/x-session-manager </p>
+<p>&nbsp;#&nbsp;kill the card autolock<br/>
+&nbsp;card_eventmgr kill pidfile=$HOME/.card_eventmgr.pid</p>
 <h2>BUGS</h2>
 <p> Some applications like <code>xscreensaver-command</code> may fail due to external events (eg: try to unlock an unlocked session). In this case, the command incorrectly returns error code.</p>
 <h2>AUTHORS</h2>

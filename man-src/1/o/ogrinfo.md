@@ -44,7 +44,7 @@ ogrinfo[--help - general][-ro][-q][-where restricted_where]
 <dd> (starting with GDAL 1.6.0) If set to NO, the feature dump will not display field values. Default value is YES.</dd>
 <dt><code>-geom</code>={YES/NO/SUMMARY}:</dt>
 <dd> (starting with GDAL 1.6.0) If set to NO, the feature dump will not display the geometry. If set to SUMMARY, only a summary of the geometry will be displayed. If set to YES, the geometry will be reported in full OGC WKT format. Default value is YES.</dd>
-<dt><code>&#8211;formats</code>:</dt>
+<dt><code>--formats</code>:</dt>
 <dd> List the format drivers that are enabled.</dd>
 <dt><i>datasource_name</i>:</dt>
 <dd> The data source to open. May be a filename, directory or other virtual name. See the OGR Vector Formats list for supported datasources.</dd>

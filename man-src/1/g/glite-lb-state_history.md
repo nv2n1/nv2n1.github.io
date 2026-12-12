@@ -18,15 +18,15 @@ description: "glite-lb-state_history – utility to show job state changes store
 <dt><code>-f</code> <i>FIELDS</i></dt>
 <dd> Job status fields to show in the history listing. </dd>
 <p> Basic information always shown:<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>event name</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>jobid</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>job status</code> </p>
+&nbsp;&nbsp;<code>event name</code><br/>
+&nbsp;&nbsp;<code>jobid</code><br/>
+&nbsp;&nbsp;<code>job status</code> </p>
 <p> Fields shown by default:<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>network_server</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>jdl:VirtualOrganisation</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>destination</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>done_code</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>reason</code> </p>
+&nbsp;&nbsp;<code>network_server</code><br/>
+&nbsp;&nbsp;<code>jdl:VirtualOrganisation</code><br/>
+&nbsp;&nbsp;<code>destination</code><br/>
+&nbsp;&nbsp;<code>done_code</code><br/>
+&nbsp;&nbsp;<code>reason</code> </p>
 </dl>
 <h2>BUGS</h2>
 <p> Please report all bugs to CESNET gLite L&amp;B issue tracker available at <i><a rel="nofollow" href="https://github.com/CESNET/glite-lb/issues">https://github.com/CESNET/glite-lb/issues</a></i> </p>

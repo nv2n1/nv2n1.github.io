@@ -90,15 +90,15 @@ description: "util/sgeCA/sge_ca – xxQS_NAMExx CSP Support control command"
 <dt><code>sge_ca -usercert</code> <i>user file</i> [<code>-cadir</code> <i>dir</i>] [<code>-catop</code> <i>dir</i>] [<code>-calocaltop</code> <i>dir</i>] [<code>-adminuser</code> <i>admin</i>] [<code>-days</code> <i>days</i>] [<code>-encryptkey</code>] [<code>-sha1</code>]</dt>
 <dd>Usually <code>sge_ca</code> <code>-usercert</code> <i>user file</i> is run as user root on the master host. The argument <i>user file</i> contains a list of users in the following format: </dd>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;eddy:Eddy Smith:eddy [at] griders.org</dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;eddy:Eddy Smith:eddy [at] griders.org</dd>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sarah:Sarah Miller:sarah [at] griders.org</dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sarah:Sarah Miller:sarah [at] griders.org</dd>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;leo:Leo Lion:leo [at] griders.org</dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;leo:Leo Lion:leo [at] griders.org</dd>
 <dl>
 <dd>where the fields separated by colon are:</dd>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Unix user:Gecos field:email address</dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Unix user:Gecos field:email address</dd>
 <dl>
 <dt><code>sge_ca -renew</code> <i>user</i> [<code>-cadir</code> <i>dir</i>] [<code>-catop</code> <i>dir</i>] [<code>-calocaltop</code> <i>dir</i>] [<code>-adminuser</code> <i>admin</i>] [<code>-days</code> <i>days</i>]</dt>
 <dd>Renew the certificate for <i>user</i>. By default the certificate is extended for 365 days or for <i>days</i> specified with <code>-days</code> <i>days</i>. If the value is negative the certificate becomes invalid. This command is usually run as user root on the qmaster host. $CATOP and $CALOCALTOP may be overruled by <code>-cadir</code>, <code>-catop</code>, and <code>-calocaltop</code>.</dd>

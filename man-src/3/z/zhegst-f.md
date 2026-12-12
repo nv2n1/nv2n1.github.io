@@ -25,7 +25,7 @@ description: "zhegst.f –"
  If ITYPE = 2 or 3, the problem is A*B*x = lambda*x or
  B*A*x = lambda*x, and A is overwritten by U*A*U**H or L**H*A*L.
  B must have been previously factorized as U**H*U or L*L**H by ZPOTRF.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>ITYPE</i> </dd>
@@ -66,7 +66,7 @@ description: "zhegst.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

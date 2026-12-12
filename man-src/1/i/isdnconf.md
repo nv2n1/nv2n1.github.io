@@ -21,8 +21,7 @@ description: "isdnconf – manipulate or read ISDN phone number config files."
 <dt><code>-A</code></dt>
 <dd> Add a new entry, which is read from standard input. The following values are asked for (shown here with examples):</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Alias:          Fred
 Number:         0815/441777
@@ -64,8 +63,7 @@ Alias:          (control-D here indicates end of entries)
 <dt><code>-w</code></dt>
 <dd> word: the parameters for -n and -a must match the <code>whole</code> value, not just a substring.</dd>
 <dl>
-<dt>
-</dt><dd> Examples (here for -n): </dd>
+<dd> Examples (here for -n): </dd>
 <pre>
 &quot;*34*&quot; matches 123456, 345677, 1234
 &quot;34*&quot;  matches 34567, 34111 but not 1234
@@ -83,8 +81,7 @@ Alias:          (control-D here indicates end of entries)
 <dt><code>-d</code></dt>
 <dd> and: by default the values given to options -n, -a and -t will be combined with a logical OR. If these should be combined with a logical AND (which is probably what most people expect!) you must use this -d option. In this case you can only supply each of the -n, -a and -t options exactly once. </dd>
 <dt><code>OTHER OPTIONS:</code></dt>
-<dd>
-</dd><dt><code>-q</code></dt>
+<dt><code>-q</code></dt>
 <dd> quiet: when using the -A or -D commands, the output is suppressed. When not using the -A or -D commands, only the alias of the matching number is shown, or just the number in case the alias is not found. </dd>
 <dt><code>-m</code></dt>
 <dd> MSN: when used in combination with the -A command, instructs <code>isdnconf</code> to create a new MSN entry; the default is to create a new NUMBER entry. Only the values alias, number, SI, zone and interface are applicable to an MSN entry. </dd>

@@ -4,6 +4,7 @@ name: "stdexperimentalrangesconstructible"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesconstructible/"
+description: "std::experimental::ranges::Constructible - std::experimental::ranges::Constructible"
 ---
 
 std::experimental::ranges::Constructible - std::experimental::ranges::Constructible
@@ -22,7 +23,7 @@ There need not be any subsumption relationship between Constructible&lt;T, Args.
 is_constructible 
 is_trivially_constructible 
 is_nothrow_constructible checks if a type has a constructor for specific arguments 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

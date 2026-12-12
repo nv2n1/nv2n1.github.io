@@ -14,8 +14,7 @@ description: "vpGetLight – get lighting properties"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpGetLight(</code><i>vpc, light_num, property, n0_ptr, n1_ptr, n2_ptr</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>light_num;</i></dd>
 <dd>int <i>property;</i></dd>
 <dd>double *<i>n0_ptr,</i> *<i>n1_ptr,</i> *<i>n2_ptr;</i></dd></dl>

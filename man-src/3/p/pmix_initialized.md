@@ -4,6 +4,7 @@ name: "pmix_initialized"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-pmix_initialized/"
+description: "PMIx_Initialized - Check if PMIxInit_ has been called"
 ---
 
 PMIx_Initialized - Check if PMIxInit_ has been called

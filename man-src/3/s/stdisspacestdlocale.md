@@ -4,6 +4,7 @@ name: "stdisspacestdlocale"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdisspacestdlocale/"
+description: "std::isspace(std::locale) - std::isspace(std::locale)"
 ---
 
 std::isspace(std::locale) - std::isspace(std::locale)
@@ -26,10 +27,10 @@ Returns true if the character is classified as a whitespace character, false oth
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class charT &gt; 
-&nbsp;<wbr>&nbsp;bool isspace( charT ch, const std::locale&amp; loc ) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::use_facet&lt;std::ctype&lt;charT&gt;&gt;(loc).is(std::ctype_base::space, ch); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt; class charT &gt; 
+&nbsp;&nbsp;bool isspace( charT ch, const std::locale&amp; loc ) { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::use_facet&lt;std::ctype&lt;charT&gt;&gt;(loc).is(std::ctype_base::space, ch); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -51,12 +52,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;isspace(' ', locale(&quot;C&quot;)) returned false 
-&nbsp;<wbr>&nbsp;isspace(' ', locale(&quot;en_US.UTF8&quot;)) returned true
+&nbsp;&nbsp;isspace(' ', locale(&quot;C&quot;)) returned false 
+&nbsp;&nbsp;isspace(' ', locale(&quot;en_US.UTF8&quot;)) returned true
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if a character is a space character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if a character is a space character 
 isspace <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if a wide character is a space character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if a wide character is a space character 
 iswspace <i>(function)</i> 

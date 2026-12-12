@@ -4,6 +4,7 @@ name: "stdtype_infohash_code"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtype_infohash_code/"
+description: "std::type_info::hash_code - std::type_info::hash_code"
 ---
 
 std::type_info::hash_code - std::type_info::hash_code
@@ -78,16 +79,16 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;i is int 
-&nbsp;<wbr>&nbsp;d is double 
-&nbsp;<wbr>&nbsp;a is A 
-&nbsp;<wbr>&nbsp;b is B 
-&nbsp;<wbr>&nbsp;c is C
+&nbsp;&nbsp;i is int 
+&nbsp;&nbsp;d is double 
+&nbsp;&nbsp;a is A 
+&nbsp;&nbsp;b is B 
+&nbsp;&nbsp;c is C
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether the objects refer to the same type 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether the objects refer to the same type 
 operator== <i>(public member function)</i> 
 operator!= 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;implementation defined name of the type 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;implementation defined name of the type 
 name <i>(public member function)</i> 

@@ -5,6 +5,7 @@ name: "nova"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nova/"
+description: "nova - OpenStack Nova command line client"
 ---
 
 nova - OpenStack Nova command line client

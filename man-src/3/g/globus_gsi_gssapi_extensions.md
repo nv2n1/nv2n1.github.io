@@ -35,8 +35,7 @@ description: "GSSAPI Extensions –"
 <p> Export a GSSAPI credential. Saves the credential so it can be checkpointed and imported by gss_import_cred </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>minor_status</i><br/>
+<dd> <i>minor_status</i><br/>
  <i>cred_handle</i><br/>
  <i>desired_mech</i> Should either be gss_mech_globus_gssapi_openssl or NULL (in which case gss_mech_globus_gssapi_openssl is assumed).<br/>
  <i>option_req</i><br/>
@@ -48,8 +47,7 @@ description: "GSSAPI Extensions –"
 <p> Import a credential. This function will import credentials exported by <code>gss_export_cred()</code>. It is intended to allow a multiple use application to checkpoint delegated credentials. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>minor_status</i> The minor status returned by this function. This parameter will be 0 upon success.<br/>
+<dd> <i>minor_status</i> The minor status returned by this function. This parameter will be 0 upon success.<br/>
  <i>output_cred_handle</i> Upon success, this parameter will contain the imported credential. When no longer needed this credential should be freed using <code>gss_release_cred()</code>.<br/>
  <i>desired_mech</i> This parameter may be used to specify the desired security mechanism. May be GSS_C_NO_OID.<br/>
  <i>option_req</i> This parameter indicates which option_req value was used to produce the import_buffer.<br/>
@@ -58,8 +56,7 @@ description: "GSSAPI Extensions –"
  <i>time_rec</i> This parameter will contain the received period of validity of the imported credential upon success. May be NULL.</dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>GSS_S_COMPLETE</i> Success<br/>
+<dd> <i>GSS_S_COMPLETE</i> Success<br/>
  <i>GSS_S_BAD_MECH</i> Requested security mechanism is unavailable<br/>
  <i>GSS_S_DEFECTIVE_TOKEN</i> import_buffer is defective<br/>
  <i>GSS_S_FAILURE</i> General failure</dd></dl>
@@ -67,8 +64,7 @@ description: "GSSAPI Extensions –"
 <p> Inquire Cred By OID. NOTE: Checks both the cert in the credential and the certs in the cert chain for a valid extension that matches the desired OID. The first one found is used, starting with the endpoint cert, and then searching the cert chain. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>minor_status</i><br/>
+<dd> <i>minor_status</i><br/>
  <i>cred_handle</i><br/>
  <i>desired_object</i><br/>
  <i>data_set</i></dd></dl>
@@ -79,8 +75,7 @@ description: "GSSAPI Extensions –"
 <p> Set Security Context Option. GSSAPI routine to initiate the sending of a security context See: &lt;draft-ietf-cat-gssv2-cbind-04.txt&gt; </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>minor_status</i><br/>
+<dd> <i>minor_status</i><br/>
  <i>context_handle</i><br/>
  <i>option</i><br/>
  <i>value</i></dd></dl>

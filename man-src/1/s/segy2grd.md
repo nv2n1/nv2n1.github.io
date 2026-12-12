@@ -36,8 +36,7 @@ description: "segy2grd – Converting SEGY data to a GMT grid"
 <dt><code>-N</code><i>nodata</i></dt>
 <dd> No data. Set nodes with no input sample to this value [Default is NaN].</dd>
 <dt><code>-Q</code><i>&lt;mode&gt;&lt;value&gt;</i></dt>
-<dd>
-</dd><dt><code>Can be used to change two different settings depending on </code><i>mode</i>:</dt>
+<dt><code>Can be used to change two different settings depending on </code><i>mode</i>:</dt>
 <dd> <code>-Qx</code><i>x-scale</i> applies scalar <i>x-scale</i> to coordinates in trace header to match the coordinates specified in -R. </dd>
 <p> <code>-Qy</code><i>s_int</i> specifies sample interval as <i>s_int</i> if incorrect in the SEGY file.</p>
 <dt><code>-S</code>[<i>header</i>]</dt>
@@ -46,15 +45,15 @@ description: "segy2grd – Converting SEGY data to a GMT grid"
 <dd> Select verbosity level [c].</dd>
 <dt><code>-r</code> <i>(more &#8230;)</i></dt>
 <dd> Set pixel node registration [gridline].</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To create a grid file from an even spaced SEGY file test.segy, try </p>

@@ -31,7 +31,7 @@ description: "zlahef.f –"
  ZLAHEF is an auxiliary routine called by ZHETRF. It uses blocked code
  (calling Level 3 BLAS) to update the submatrix A11 (if UPLO = 'U') or
  A22 (if UPLO = 'L').</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -93,7 +93,7 @@ description: "zlahef.f –"
  &gt; 0: if INFO = k, D(k,k) is exactly zero. The factorization
  has been completed, but the block diagonal matrix D is
  exactly singular.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -109,7 +109,7 @@ description: "zlahef.f –"
 <pre> November 2013, Igor Kozachenko,
  Computer Science Division,
  University of California, Berkeley</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 178 of file zlahef.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

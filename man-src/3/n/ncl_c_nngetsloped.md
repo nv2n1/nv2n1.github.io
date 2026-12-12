@@ -4,6 +4,7 @@ name: "ncl_c_nngetsloped"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_nngetsloped/"
+description: "c_nngetsloped - retrieve a double precision slope at a specified coordinate."
 ---
 
 c_nngetsloped - retrieve a double precision slope at a specified coordinate. 

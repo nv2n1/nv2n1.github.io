@@ -4,6 +4,7 @@ name: "stdchronotime_point"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronotime_point/"
+description: "std::chrono::time_point<Clock,Duration>::time_since_epoch - std::chrono::time_point<Clock,Duration>::time_since_epoch"
 ---
 
 std::chrono::time_point&lt;Clock,Duration&gt;::time_since_epoch - std::chrono::time_point&lt;Clock,Duration&gt;::time_since_epoch
@@ -11,7 +12,7 @@ std::chrono::time_point&lt;Clock,Duration&gt;::time_since_epoch - std::chrono::t
 <h2>Synopsis</h2>
 
 duration time_since_epoch() const; <i>(since C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(until C++14)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(until C++14)</i> 
 constexpr duration time_since_epoch() const; <i>(since C++14)</i> 
 Returns a duration representing the amount of time between *this and the clock's epoch. 
 
@@ -52,7 +53,7 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;epoch: Thu Jan 1 00:00:00 1970 
-&nbsp;<wbr>&nbsp;today: Fri Jun 30 10:44:11 2017 
-&nbsp;<wbr>&nbsp;hours since epoch: 416338 
-&nbsp;<wbr>&nbsp;yesterday, hours since epoch: 416314
+&nbsp;&nbsp;epoch: Thu Jan 1 00:00:00 1970 
+&nbsp;&nbsp;today: Fri Jun 30 10:44:11 2017 
+&nbsp;&nbsp;hours since epoch: 416338 
+&nbsp;&nbsp;yesterday, hours since epoch: 416314

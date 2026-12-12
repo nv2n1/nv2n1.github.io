@@ -14,7 +14,7 @@ description: "idlj – The IDL-to-Java Compiler"
 <pre><code>idlj [ </code><code>options</code><code> ] </code><tt>idl-file</tt></pre>
 <p>where <i>idl-file</i> is the name of a file containing Interface Definition Language (IDL) definitions. <i>Options</i> may appear in any order, but must precede the <i>idl-file</i>. </p>
 <h2>Description</h2>
-<p>The IDL-to-Java Compiler generates the Java bindings for a given IDL file.&nbsp;<wbr> For binding details, see the OMG IDL to Java Language Language Mapping Specification. Some previous releases of the IDL-to-Java compiler were named <i>idltojava</i>.</p>
+<p>The IDL-to-Java Compiler generates the Java bindings for a given IDL file.&nbsp; For binding details, see the OMG IDL to Java Language Language Mapping Specification. Some previous releases of the IDL-to-Java compiler were named <i>idltojava</i>.</p>
 <h3>Emitting Client and Server Bindings</h3>
 <dl>
 <dd>To generate Java bindings for an IDL file named My.idl: <i>idlj My.idl</i> </dd>
@@ -70,7 +70,7 @@ description: "idlj – The IDL-to-Java Compiler"
 <dd>If <i>My.idl</i> included another idl file, <i>MyOther.idl</i>, the compiler assumes that <i>MyOther.idl</i> resides in the local directory. If it resides in <i>/includes</i>, for example, then you would invoke the compiler with the following command: <i>idlj </i><tt>-i /includes</tt><i> My.idl</i> </dd>
 <p> If <i>My.idl</i> also included <i>Another.idl</i> that resided in <i>/moreIncludes</i>, for example, then you would invoke the compiler with the following command: <i>idlj </i><tt>-i /includes -i /moreIncludes</tt><i> My.idl</i> </p>
 <p> Since this form of include can become irritatingly long, another means of indicating to the compiler where to search for included files is provided. This technique is similar to the idea of an environment variable. Create a file named <i>idl.config</i> in a directory that is listed in your CLASSPATH. Inside of <i>idl.config</i>, provide a line with the following form: <i>includes=/includes;/moreIncludes</i> </p>
-<p> The compiler will find this file and read in the includes list. Note that in this example the separator character between the two directories is a semicolon (;). This separator character is platform dependent. On the Windows platform, use a semicolon, on the Unix platform, use a colon, etc. For more information on <i>includes</i>, read the CLASSPATH&nbsp;<wbr>(Solaris) or CLASSPATH&nbsp;<wbr>(Windows) documentation.</dl>
+<p> The compiler will find this file and read in the includes list. Note that in this example the separator character between the two directories is a semicolon (;). This separator character is platform dependent. On the Windows platform, use a semicolon, on the Unix platform, use a colon, etc. For more information on <i>includes</i>, read the CLASSPATH&nbsp;(Solaris) or CLASSPATH&nbsp;(Windows) documentation.</dl>
 <h3>Emitting Bindings for Include Files</h3>
 <dl>
 <dd>By default, only those interfaces, structs, etc, that are defined in the idl file on the command line have Java bindings generated for them. The types defined in included files are not generated. For example, assume the following two idl files: <tt>My.idl</tt> </dd>
@@ -81,19 +81,19 @@ description: "idlj – The IDL-to-Java Compiler"
  <tt>MyOther.idl</tt> </p>
 <p> <i>interface MyOther</i><br/>
  <i>{</i><br/>
- <i>};</i>&nbsp;<wbr> </p>
+ <i>};</i>&nbsp; </p>
 <p> The following command will only generate the java bindings for <i>My</i>: <i>idlj My.idl</i> </p>
 <p> To generate all of the types in <i>My.idl</i> and all of the types in the files that <i>My.idl</i> includes (in this example, <i>MyOther.idl</i>), use the following command: <i>idlj </i><tt>-emitAll</tt><i> My.idl</i> </p>
 <p> There is a caveat to the default rule. <i>#include</i> statements which appear at global scope are treated as described. These <i>#include</i> statements can be thought of as import statements. <i>#include</i> statements which appear within some enclosing scope are treated as true <i>#include</i> statements, meaning that the code within the included file is treated as if it appeared in the original file and, therefore, Java bindings are emitted for it. Here is an example: <tt>My.idl</tt> </p>
 <p> <i>#include &lt;MyOther.idl&gt;</i><br/>
  <i>interface My</i><br/>
  <i>{</i><br/>
- <i>&nbsp;<wbr> #include &lt;Embedded.idl&gt;</i><br/>
- <i>};&nbsp;<wbr></i> <tt>MyOther.idl</tt> </p>
+ <i>&nbsp; #include &lt;Embedded.idl&gt;</i><br/>
+ <i>};&nbsp;</i> <tt>MyOther.idl</tt> </p>
 <p> <i>interface MyOther</i><br/>
  <i>{</i><br/>
- <i>};&nbsp;<wbr></i> <tt>Embedded.idl</tt> </p>
-<p> <i>enum E {one, two, three};</i>&nbsp;<wbr> </p>
+ <i>};&nbsp;</i> <tt>Embedded.idl</tt> </p>
+<p> <i>enum E {one, two, three};</i>&nbsp; </p>
 <p> Running the following command: <i>idlj My.idl</i> </p>
 <p> will generate the following list of Java files: <i>./MyHolder.java</i><br/>
  <i>./MyHelper.java</i><br/>
@@ -112,9 +112,9 @@ description: "idlj – The IDL-to-Java Compiler"
  <tt>Widgets.idl</tt> </dd>
 <p> <i>module Widgets</i><br/>
  <i>{</i><br/>
- <i>&nbsp;<wbr> interface W1 {&#8230;};</i><br/>
- <i>&nbsp;<wbr> interface W2 {&#8230;};</i><br/>
- <i>};</i>&nbsp;<wbr> </p>
+ <i>&nbsp; interface W1 {&#8230;};</i><br/>
+ <i>&nbsp; interface W2 {&#8230;};</i><br/>
+ <i>};</i>&nbsp; </p>
 <p> Running this file through the IDL-to-Java compiler will place the Java bindings for <i>W1</i> and <i>W2</i> within the package <i>Widgets</i>. But there is an industry convention that states that a company&#8217;s packages should reside within a package named <i>com.&lt;company name&gt;</i>. The <i>Widgets</i> package is not good enough. To follow convention, it should be <i>com.abc.Widgets</i>. To place this package prefix onto the <i>Widgets</i> module, execute the following: <i>idlj </i><tt>-pkgPrefix Widgets com.abc</tt><i> Widgets.idl</i> </p>
 <p> If you have an IDL file which includes <i>Widgets.idl</i>, the <i>-pkgPrefix</i> flag must appear in that command also. If it does not, then your IDL file will be looking for a <i>Widgets</i> package rather than a <i>com.abc.Widgets</i> package. </p>
 <p> If you have a number of these packages that require prefixes, it might be easier to place them into the <i>idl.config</i> file described above. Each package prefix line should be of the form: </p>
@@ -142,8 +142,7 @@ description: "idlj – The IDL-to-Java Compiler"
 </dl>
 <h2>Options</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>-d symbol</dt>
 <dd>This is equivalent to the following line in an IDL file:</dd>
 <dl>
@@ -175,8 +174,7 @@ foo.baz =&gt; buzz.fizz
 foo.baz.bar =&gt; buzz.fizz.bar</code></pre>
 <p>The following package names cannot be translated:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd><i>org</i></dd>
 <dt>o</dt>
@@ -187,8 +185,7 @@ foo.baz.bar =&gt; buzz.fizz.bar</code></pre>
 <dt>-skeletonName xxx%yyy</dt>
 <dd>Use <i>xxx%yyy</i> as the pattern for naming the skeleton. The defaults are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>%POA for the <i>POA</i> base class (<i>-fserver</i> or <i>-fall</i>)</dd>
 <dt>o</dt>
@@ -199,8 +196,7 @@ foo.baz.bar =&gt; buzz.fizz.bar</code></pre>
 <dt>-tieName xxx%yyy</dt>
 <dd>Name the tie according to the pattern. The defaults are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>%POATie for the <i>POA</i> tie base class (<i>-fserverTie</i> or <i>-fallTie</i>)</dd>
 <dt>o</dt>
@@ -214,8 +210,7 @@ foo.baz.bar =&gt; buzz.fizz.bar</code></pre>
 <p> See the Description section for more option information.</p>
 <h2>Restrictions:</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>Escaped identifiers in the global scope may not have the same spelling as IDL primitive types, <i>Object</i>, or <i>ValueBase</i>. This is because the symbol table is pre-loaded with these identifiers; allowing them to be redefined would overwrite their original definitions. (Possible permanent restriction).</dd>
 <dt>o</dt>
@@ -223,9 +218,8 @@ foo.baz.bar =&gt; buzz.fizz.bar</code></pre>
 </dl>
 <h2>Known Problems:</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>No import generated for global identifiers. If you invoke on an unexported local impl, you do get an exception, but it seems to be due to a <i>NullPointerException</i> in the <i>ServerDelegate</i> DSI code.</dd></dl>
 </dl>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

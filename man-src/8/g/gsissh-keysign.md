@@ -18,20 +18,14 @@ description: "ssh-keysign – ssh helper program for host-based authentication"
 <dt><code>/etc/gsissh/ssh_config </code></dt>
 <dd>Controls whether is enabled. </dd>
 <dt><code>/etc/gsissh/ssh_host_dsa_key </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_ecdsa_key </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_ed25519_key </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_rsa_key </code></dt>
+<dt><code>/etc/gsissh/ssh_host_ecdsa_key </code></dt>
+<dt><code>/etc/gsissh/ssh_host_ed25519_key </code></dt>
+<dt><code>/etc/gsissh/ssh_host_rsa_key </code></dt>
 <dd>These files contain the private parts of the host keys used to generate the digital signature. They should be owned by root, readable only by root, and not accessible to others. Since they are readable only by root, must be set-uid root if host-based authentication is used. </dd>
 <dt><code>/etc/gsissh/ssh_host_dsa_key-cert.pub </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_ecdsa_key-cert.pub </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_ed25519_key-cert.pub </code></dt>
-<dd>
-</dd><dt><code>/etc/gsissh/ssh_host_rsa_key-cert.pub </code></dt>
+<dt><code>/etc/gsissh/ssh_host_ecdsa_key-cert.pub </code></dt>
+<dt><code>/etc/gsissh/ssh_host_ed25519_key-cert.pub </code></dt>
+<dt><code>/etc/gsissh/ssh_host_rsa_key-cert.pub </code></dt>
 <dd>If these files exist they are assumed to contain public certificate information corresponding with the private keys above.</dd></dl>
 <h2>Environment</h2>
 <dl>

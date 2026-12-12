@@ -18,7 +18,7 @@ description: "ilaver.f –"
 <dl COMPACT>
 <dd>
 <pre> This subroutine returns the LAPACK version.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>VERS_MAJOR</i> return the lapack major version<br/>

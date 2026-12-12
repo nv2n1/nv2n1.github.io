@@ -4,6 +4,7 @@ name: "stdthrow_with_nested"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdthrow_with_nested/"
+description: "std::throw_with_nested - std::throw_with_nested"
 ---
 
 std::throw_with_nested - std::throw_with_nested
@@ -78,15 +79,15 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;exception: run() failed 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;exception: Couldn't open nonexistent.file 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exception: basic_ios::clear
+&nbsp;&nbsp;exception: run() failed 
+&nbsp;&nbsp;&nbsp;exception: Couldn't open nonexistent.file 
+&nbsp;&nbsp;&nbsp;&nbsp;exception: basic_ios::clear
 
 <h2>See also</h2>
 
 nested_exception a mixin type to capture and store current exceptions 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i> 
 <i>(C++11)</i> 
 rethrow_if_nested throws the exception from a std::nested_exception 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

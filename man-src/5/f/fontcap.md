@@ -4,6 +4,7 @@ name: "fontcap"
 section: "5"
 letter: "f"
 url: "/docs/linux/man/5-fontcap/"
+description: "fontcap - A list of supported NCAR Graphics font definition files for use with ctrans and Plotchar."
 ---
 
 fontcap - A list of supported NCAR Graphics font definition files for use with ctrans and Plotchar.

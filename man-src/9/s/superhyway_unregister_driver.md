@@ -13,8 +13,7 @@ description: "superhyway_unregister_driver – Unregister a SuperHyway driver"
 <h2>Arguments</h2>
 <p><i>drv</i></p>
 <dl>
-<dd>
-</dd><dd>SuperHyway driver to unregister.</dd></dl>
+<dd>SuperHyway driver to unregister.</dd></dl>
 <h2>Description</h2>
 <p>This cleans up after <code>superhyway_register_driver</code>, and should be invoked in the exit path of any module drivers.</p>
 <h2>Author</h2>

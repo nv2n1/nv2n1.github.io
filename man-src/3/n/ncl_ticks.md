@@ -4,6 +4,7 @@ name: "ncl_ticks"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ticks/"
+description: "TICKS - Allows for program control of tick mark length and direction. This routine has been superseded by TICK4, which should be used instead."
 ---
 
 TICKS - Allows for program control of tick mark length and direction. This routine has been superseded by TICK4, which should be used instead.

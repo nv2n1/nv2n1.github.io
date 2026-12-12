@@ -13,8 +13,7 @@ description: "ata_to_sense_error – convert ATA error to SCSI error"
 <h2>Arguments</h2>
 <p><i>id</i></p>
 <dl>
-<dd>
-</dd><dd>ATA device number</dd></dl>
+<dd>ATA device number</dd></dl>
 <p> <i>drv_stat</i></p>
 <dl>
 <dd>value contained in ATA status register</dd></dl>

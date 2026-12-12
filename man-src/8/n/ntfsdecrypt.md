@@ -18,23 +18,23 @@ description: "ntfsdecrypt – decrypt or update NTFS files encrypted according t
 <p> When ntfsdecrypt is used to update a file, the keys and the $LOGGED_UTILITY_STREAM are kept unchanged, so a single key file has to be designated. </p>
 <p> Note : the EFS encryption is only available in professional versions of Windows;</p>
 <h2>Options</h2>
-<p>Below is a summary of all the options that <code>ntfsdecrypt</code> accepts. Nearly all options have two equivalent names. The short name is preceded by <code>&#8211;</code> and the long name is preceded by <code>&#8212;</code>. Any single letter options, that don&#8217;t take an argument, can be combined into a single command, e.g. <code>-fv</code> is equivalent to <code>-f -v</code>. Long named options can be abbreviated to any unique prefix of their name.</p>
+<p>Below is a summary of all the options that <code>ntfsdecrypt</code> accepts. Nearly all options have two equivalent names. The short name is preceded by <code>--</code> and the long name is preceded by <code>&#8212;</code>. Any single letter options, that don&#8217;t take an argument, can be combined into a single command, e.g. <code>-fv</code> is equivalent to <code>-f -v</code>. Long named options can be abbreviated to any unique prefix of their name.</p>
 <dl>
-<dt><code>-i</code>, <code>&#8211;inode</code> NUM</dt>
+<dt><code>-i</code>, <code>--inode</code> NUM</dt>
 <dd>Display or update the contents of a file designated through its inode number instead of its name.</dd>
-<dt><code>-e</code>, <code>&#8211;encrypt</code></dt>
+<dt><code>-e</code>, <code>--encrypt</code></dt>
 <dd>Update an existing encrypted file and get the new contents from the standard input. The full public and private key file has to be designated, as the symmetric key is kept unchanged, so the private key is needed to extract it.</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd>This will override some sensible defaults, such as not using a mounted volume. Use this option with caution.</dd>
-<dt><code>-k</code>, <code>&#8211;keyfile-name</code> key.pfx</dt>
+<dt><code>-k</code>, <code>--keyfile-name</code> key.pfx</dt>
 <dd>Define the file which contains the public and private keys in PKCS#12 format. This file obviously contains the keys of one of the users allowed to decrypt or update the file. It has to be extracted from Windows in PKCS#12 format (its usual suffix is .p12 or .pfx), and it is protected by a passphrase which has to be typed in for the keys to be extracted. This can be the key file of any user allowed to read the file, including the one of the recovery manager.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Show a list of options with a brief description of each one.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd>Suppress some debug/warning/error messages.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Show the version number, copyright and license of <code>ntfsdecrypt</code>.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Display more debug/warning/error messages.</dd></dl>
 <h2>Examples</h2>
 <p>Display the contents of the file hamlet.doc in the directory Documents of the root of the NTFS file system on the device /dev/sda1</p>

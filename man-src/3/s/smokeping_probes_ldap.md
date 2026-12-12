@@ -4,6 +4,7 @@ name: "smokeping_probes_ldap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_ldap/"
+description: "Smokeping::probes::LDAP - a LDAP probe for SmokePing"
 ---
 
 Smokeping::probes::LDAP - a LDAP probe for SmokePing 

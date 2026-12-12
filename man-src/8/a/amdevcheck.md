@@ -10,7 +10,7 @@ description: "amdevcheck – Validate an Amanda device and volume."
 <p>amdevcheck &#8211; Validate an Amanda device and volume.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amdevcheck</code> [&#8211;label] [-properties&nbsp;<wbr><i>list</i>] [<code>-o</code>&nbsp;<wbr><i>configoption</i>&#8230;] <i>config</i> [<i>device-name</i>]</dt></dl>
+<dt> <code>amdevcheck</code> [&#8211;label] [-properties&nbsp;<i>list</i>] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>config</i> [<i>device-name</i>]</dt></dl>
 <h2>Description</h2>
 <p><code>Amdevcheck</code></p>
 <dd>provides a way to check that a particular Amanda device is accessible, whether or not it contains a volume, and whether or not that volume is labeled. Some devices can&#8217;t distinguish between all of these cases; a missing volume and an unlabeled volume might generate the same error code, for example. In those cases, this tool reports all possible causes of the error. Optionally this tools lists the properties for the device. </dd>

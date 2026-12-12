@@ -4,6 +4,7 @@ name: "stdexperimentalpropagate_constoperatorbool"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpropagate_constoperatorbool/"
+description: "std::experimental::propagate_const<T>::operatorbool - std::experimental::propagate_const<T>::operatorbool"
 ---
 
 std::experimental::propagate_const&lt;T&gt;::operatorbool - std::experimental::propagate_const&lt;T&gt;::operatorbool
@@ -28,5 +29,5 @@ true if the wrapped object is not null, otherwise false. Equivalent to (bool)t_.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns a pointer to the object pointed to by the wrapped pointer 
+&nbsp;&nbsp;&nbsp;&nbsp;returns a pointer to the object pointed to by the wrapped pointer 
 get <i>(public member function)</i> 

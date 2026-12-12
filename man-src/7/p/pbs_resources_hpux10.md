@@ -34,8 +34,7 @@ description: "pbs_resources_hpux10 – pbs resources on HP UX"
 <dd>Number and/or type of nodes to be reserved for exclusive use by the job. The value is one or more <i>node_specs</i> joined with the &#8216;+&#8217; character, &quot;node_spec[+node_spec&#8230;]. Each node_spec is an <i>number</i> of nodes required of the type declared in the node_spec and a <i>name</i> or one or more <i>properity</i> or properities desired for the nodes. The number, the name, and each properity in the node_spec are separated by a colon &#8216;:&#8217;. If no number is specified, one (1) is assumed. Units: string.</dd>
 <dd>The name of a node is its hostname. The properities of nodes are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>.</dt>
 <dd>ppn=# specifying the number of processors per node requested. Defaults to 1.</dd>
 <dt>.</dt>
@@ -43,8 +42,7 @@ description: "pbs_resources_hpux10 – pbs resources on HP UX"
 </dl>
 <dd>Examples:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>.</dt>
 <dd>To ask for 12 nodes of any type: -l nodes=12</dd>
 <dt>.</dt>
@@ -84,9 +82,8 @@ description: "pbs_resources_hpux10 – pbs resources on HP UX"
 <dt>size</dt>
 <dd>specifies the maximum amount in terms of bytes or words. It is expressed in the form The suffix is a multiplier defined in the following table, The size of a word is the word size on the execution host.</dd>
 <dl>
-<dd>
-</dd><dl>
-<dt>&nbsp;<wbr>b or&nbsp;<wbr>&nbsp;<wbr>w</dt>
+<dl>
+<dt>&nbsp;b or&nbsp;&nbsp;w</dt>
 <dd>bytes or words.</dd>
 <dt>kb or kw</dt>
 <dd>Kilo (1024) bytes or words.</dd>

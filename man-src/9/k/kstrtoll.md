@@ -4,6 +4,7 @@ name: "kstrtoll"
 section: "9"
 letter: "k"
 url: "/docs/linux/man/9-kstrtoll/"
+description: "kstrtoll - convert a string to a long long"
 ---
 
 kstrtoll - convert a string to a long long
@@ -15,7 +16,7 @@ kstrtoll - convert a string to a long long
 <h2>Arguments</h2>
 
 <i>s</i>
-<dl><dd></dd><dd>The start of the string. The string must be null-terminated, and may also include a single newline before its terminating null. The first character may also be a plus sign or a minus sign.</dd></dl>
+<dl><dd>The start of the string. The string must be null-terminated, and may also include a single newline before its terminating null. The first character may also be a plus sign or a minus sign.</dd></dl>
  
 
  <i>base</i>

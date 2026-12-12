@@ -26,34 +26,34 @@ description: "blaze-add – add a blog post or a page to the BlazeBlogger reposi
 <dd> Relative path to the post with given <i>id</i>; to be used inside links.</dd>
 <dt><code>%tag[</code><i>name</i><code>]%</code></dt>
 <dd> Relative path to the tag with given <i>name</i>; to be used inside links.</dd></dl>
-<p> You can also use a special form, <code>&lt;!&#8211; break &#8211;&gt;</code>, to mark the end of a part to be displayed on index page.</p>
+<p> You can also use a special form, <code>&lt;!-- break --&gt;</code>, to mark the end of a part to be displayed on index page.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-b</code>, <code>&#8211;blogdir</code> <i>directory</i></dt>
+<dt><code>-b</code>, <code>--blogdir</code> <i>directory</i></dt>
 <dd> Specify the <i>directory</i> where the BlazeBlogger repository is placed. The default option is the current working directory.</dd>
-<dt><code>-t</code>, <code>&#8211;title</code> <i>title</i></dt>
+<dt><code>-t</code>, <code>--title</code> <i>title</i></dt>
 <dd> Specify the post/page <i>title</i>.</dd>
-<dt><code>-a</code>, <code>&#8211;author</code> <i>author</i></dt>
+<dt><code>-a</code>, <code>--author</code> <i>author</i></dt>
 <dd> Specify the post/page <i>author</i>.</dd>
-<dt><code>-d</code>, <code>&#8211;date</code> <i>date</i></dt>
+<dt><code>-d</code>, <code>--date</code> <i>date</i></dt>
 <dd> Specify the post/page date of publishing; the <i>date</i> has to be in the YYYY-MM-DD form.</dd>
-<dt><code>-T</code>, <code>&#8211;tags</code> <i>tags</i></dt>
+<dt><code>-T</code>, <code>--tags</code> <i>tags</i></dt>
 <dd> Specify the comma separated list of <i>tags</i> attached to the blog post; pages ignore these.</dd>
-<dt><code>-u</code>, <code>&#8211;url</code> <i>url</i></dt>
+<dt><code>-u</code>, <code>--url</code> <i>url</i></dt>
 <dd> Specify the post/page <i>url</i> to be used instead of the one based on the post/page title. It should consist of alphanumeric characters, hyphens and underscores only, and it is especially useful if non-ASCII characters are present in the title.</dd>
-<dt><code>-p</code>, <code>&#8211;page</code>, <code>&#8211;pages</code></dt>
+<dt><code>-p</code>, <code>--page</code>, <code>--pages</code></dt>
 <dd> Add page instead of blog post.</dd>
-<dt><code>-P</code>, <code>&#8211;post</code>, <code>&#8211;posts</code></dt>
+<dt><code>-P</code>, <code>--post</code>, <code>--posts</code></dt>
 <dd> Add blog post; this is the default option.</dd>
-<dt><code>-C</code>, <code>&#8211;no-processor</code></dt>
+<dt><code>-C</code>, <code>--no-processor</code></dt>
 <dd> Disable the use of external processor. Unless the <tt>&quot;core.processor&quot;</tt> is enabled in the configuration, this is the default behaviour.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Avoid displaying messages that are not necessary.</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd> Display all messages. This is the default option.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display usage information and exit.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Display version information and exit.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>

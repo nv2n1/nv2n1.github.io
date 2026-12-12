@@ -4,6 +4,7 @@ name: "skb_checksum_trimmed"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_checksum_trimmed/"
+description: "skb_checksum_trimmed - validate checksum of an skb"
 ---
 
 skb_checksum_trimmed - validate checksum of an skb
@@ -15,7 +16,7 @@ skb_checksum_trimmed - validate checksum of an skb
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>the skb to check</dd></dl>
+<dl><dd>the skb to check</dd></dl>
  
 
  <i>transport_len</i>

@@ -4,6 +4,7 @@ name: "ncl_gqchsp"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqchsp/"
+description: "GQCHSP (Inquire character spacing) - retrieves the current value for character spacing."
 ---
 
 GQCHSP (Inquire character spacing) - retrieves the current value for character spacing.

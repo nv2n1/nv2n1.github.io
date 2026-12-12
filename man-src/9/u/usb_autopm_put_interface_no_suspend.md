@@ -4,6 +4,7 @@ name: "usb_autopm_put_interface_no_suspend"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_autopm_put_interface_no_suspend/"
+description: "usb_autopm_put_interface_no_suspend - decrement a USB interface's PM-usage counter"
 ---
 
 usb_autopm_put_interface_no_suspend - decrement a USB interface's PM-usage counter
@@ -15,7 +16,7 @@ usb_autopm_put_interface_no_suspend - decrement a USB interface's PM-usage count
 <h2>Arguments</h2>
 
 <i>intf</i>
-<dl><dd></dd><dd>the usb_interface whose counter should be decremented</dd></dl>
+<dl><dd>the usb_interface whose counter should be decremented</dd></dl>
 
 <h2>Description</h2>
 

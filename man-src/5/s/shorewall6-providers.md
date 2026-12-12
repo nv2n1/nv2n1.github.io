@@ -34,10 +34,10 @@ description: "providers – Shorewall6 Providers file"
 <p> <code>INTERFACE</code> &#8211; <i>interface</i></p>
 <dl>
 <dd>The name of the network interface to the provider. Must be listed in m[blue]<code>shorewall6-interfaces</code>m[][3](5).</dd></dl>
-<p> <code>GATEWAY</code> &#8211; {<code>&#8211;</code>|<i>address</i>|<code>detect|none</code>}</p>
+<p> <code>GATEWAY</code> &#8211; {<code>--</code>|<i>address</i>|<code>detect|none</code>}</p>
 <dl>
 <dd>The IP address of the provider&#8217;s gateway router. You can enter <code>detect</code> here and Shorewall6 will attempt to detect the gateway automatically. Beginning with Shorewall 5.0.6, you may also enter <code>none</code>. This causes creation of a routing table with no default route in it. For PPP devices, you may omit this column.</dd></dl>
-<p> <code>OPTIONS</code> (Optional) &#8211; [<code>&#8211;</code>|<i>option</i>[<code>,</code><i>option</i>]&#8230;]</p>
+<p> <code>OPTIONS</code> (Optional) &#8211; [<code>--</code>|<i>option</i>[<code>,</code><i>option</i>]&#8230;]</p>
 <dl>
 <dd>A comma-separated list selected from the following. The order of the options is not significant but the list may contain no embedded white-space. autosrc</dd>
 <dl>

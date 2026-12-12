@@ -17,7 +17,7 @@ description: "zgrep – search possibly compressed files for a regular expressio
 <h2>EXIT STATUS</h2>
 <p> Exit status is 0 for a match, 1 for no matches, and 2 if trouble.</p>
 <h2>BUGS</h2>
-<p> The following <i>grep</i> options are not supported: <code>&#8211;dereference-recursive</code> (<code>-R</code>), <code>&#8211;directories</code> (<code>-d</code>), <code>&#8211;exclude</code>, <code>&#8211;exclude-from</code>, <code>&#8211;exclude-dir</code>, <code>&#8211;include</code>, <code>&#8211;null</code> (<code>-Z</code>), <code>&#8211;null-data</code> (<code>-z</code>), and <code>&#8211;recursive</code> (<code>-r</code>).</p>
+<p> The following <i>grep</i> options are not supported: <code>--dereference-recursive</code> (<code>-R</code>), <code>--directories</code> (<code>-d</code>), <code>--exclude</code>, <code>--exclude-from</code>, <code>--exclude-dir</code>, <code>--include</code>, <code>--null</code> (<code>-Z</code>), <code>--null-data</code> (<code>-z</code>), and <code>--recursive</code> (<code>-r</code>).</p>
 <h2>AUTHOR</h2>
 <p> Charles Levert (charles [at] comm.polymtl.ca)</p>
 <h2>SEE ALSO</h2>

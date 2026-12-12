@@ -5,6 +5,7 @@ name: "mrtg-webserver"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mrtg-webserver/"
+description: "mrtg-webserver - hints for web server configuration"
 ---
 
 mrtg-webserver - hints for web server configuration 

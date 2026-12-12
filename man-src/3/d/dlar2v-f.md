@@ -23,7 +23,7 @@ description: "dlar2v.f –"
  of the vectors x, y and z. For i = 1,2,...,n
  ( x(i) z(i) ) := ( c(i) s(i) ) ( x(i) z(i) ) ( c(i) -s(i) )
  ( z(i) y(i) ) ( -s(i) c(i) ) ( z(i) y(i) ) ( s(i) c(i) )</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>N</i> </dd>
@@ -53,7 +53,7 @@ description: "dlar2v.f –"
 <p><i>INCC</i> </p>
 <pre> INCC is INTEGER
  The increment between elements of C and S. INCC &gt; 0.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

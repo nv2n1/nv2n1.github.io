@@ -4,6 +4,7 @@ name: "stdexperimentalrangesequalitycomparable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesequalitycomparable/"
+description: "std::experimental::ranges::EqualityComparable,std::experimental::ranges::EqualityComparableWith -..."
 ---
 
 std::experimental::ranges::EqualityComparable,std::experimental::ranges::EqualityComparableWith - std::experimental::ranges::EqualityComparable,std::experimental::ranges::EqualityComparableWith

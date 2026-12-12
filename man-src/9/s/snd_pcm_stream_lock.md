@@ -4,6 +4,7 @@ name: "snd_pcm_stream_lock"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_stream_lock/"
+description: "snd_pcm_stream_lock - Lock the PCM stream"
 ---
 
 snd_pcm_stream_lock - Lock the PCM stream
@@ -15,7 +16,7 @@ snd_pcm_stream_lock - Lock the PCM stream
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>PCM substream</dd></dl>
+<dl><dd>PCM substream</dd></dl>
 
 <h2>Description</h2>
 

@@ -14,31 +14,31 @@ description: "aclocal – manual page for aclocal 1.13.4"
 <p>Generate &#8216;aclocal.m4&#8217; by scanning &#8216;configure.ac&#8217; or &#8216;configure.in&#8217;</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;automake-acdir</code>=<i>DIR</i></dt>
+<dt><code>--automake-acdir</code>=<i>DIR</i></dt>
 <dd>directory holding automake-provided m4 files</dd>
-<dt><code>&#8211;system-acdir</code>=<i>DIR</i></dt>
+<dt><code>--system-acdir</code>=<i>DIR</i></dt>
 <dd>directory holding third-party system-wide files</dd>
-<dt><code>&#8211;diff</code>[=<i>COMMAND</i>]</dt>
-<dd>run COMMAND [diff <code>-u]</code> on M4 files that would be changed (implies <code>&#8211;install</code> and <code>&#8211;dry-run</code>)</dd>
-<dt><code>&#8211;dry-run</code></dt>
+<dt><code>--diff</code>[=<i>COMMAND</i>]</dt>
+<dd>run COMMAND [diff <code>-u]</code> on M4 files that would be changed (implies <code>--install</code> and <code>--dry-run</code>)</dd>
+<dt><code>--dry-run</code></dt>
 <dd>pretend to, but do not actually update any file</dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd>always update output file</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>print this help, then exit</dd>
 <dt><code>-I</code> DIR</dt>
 <dd>add directory to search list for .m4 files</dd>
-<dt><code>&#8211;install</code></dt>
+<dt><code>--install</code></dt>
 <dd>copy third-party files to the first <code>-I</code> directory</dd>
-<dt><code>&#8211;output</code>=<i>FILE</i></dt>
+<dt><code>--output</code>=<i>FILE</i></dt>
 <dd>put output in FILE (default aclocal.m4)</dd>
-<dt><code>&#8211;print-ac-dir</code></dt>
+<dt><code>--print-ac-dir</code></dt>
 <dd>print name of directory holding system-wide third-party m4 files, then exit</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>don&#8217;t be silent</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>print version number, then exit</dd>
-<dt><code>-W</code>, <code>&#8211;warnings</code>=<i>CATEGORY</i></dt>
+<dt><code>-W</code>, <code>--warnings</code>=<i>CATEGORY</i></dt>
 <dd>report the warnings falling in CATEGORY</dd></dl>
 <h3>Warning categories include:</h3>
 <dl>

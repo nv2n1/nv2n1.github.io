@@ -15,17 +15,17 @@ description: "mid3iconv – convert ID3 tag encodings"
 <p> <code>mid3iconv</code> converts ID3 tags from legacy encodings to Unicode and stores them using the ID3v2 format.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;debug</code>,<code> -d</code></dt>
+<dt><code>--debug</code>,<code> -d</code></dt>
 <dd> Print updated tags</dd>
-<dt><code>&#8211;dry-run</code>,<code> -p</code></dt>
+<dt><code>--dry-run</code>,<code> -p</code></dt>
 <dd> Do not actually modify files</dd>
-<dt><code>&#8211;encoding</code>,<code> -e</code></dt>
+<dt><code>--encoding</code>,<code> -e</code></dt>
 <dd> Convert from this encoding. By default, your locale&#8217;s default encoding is used.</dd>
-<dt><code>&#8211;force-v1</code></dt>
+<dt><code>--force-v1</code></dt>
 <dd> Use an ID3v1 tag even if an ID3v2 tag is present</dd>
-<dt><code>&#8211;quiet</code>,<code> -q</code></dt>
+<dt><code>--quiet</code>,<code> -q</code></dt>
 <dd> Only output errors</dd>
-<dt><code>&#8211;remove-v1</code></dt>
+<dt><code>--remove-v1</code></dt>
 <dd> Remove any ID3v1 tag after processing the files</dd></dl>
 <h2>AUTHOR</h2>
 <p> Emfox Zhou. </p>

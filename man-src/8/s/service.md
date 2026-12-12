@@ -10,13 +10,13 @@ description: "service – run a System V init script"
 <p>service &#8211; run a System V init script</p>
 <h2>Synopsis</h2>
 <p><code>service</code> <i>SCRIPT</i> <i>COMMAND</i> [<i>OPTIONS</i>] </p>
-<p> <code>service</code> <code>&#8211;status-all</code> </p>
-<p> <code>service</code> <code>&#8211;help</code> | <code>-h</code> | <code>&#8211;version</code></p>
+<p> <code>service</code> <code>--status-all</code> </p>
+<p> <code>service</code> <code>--help</code> | <code>-h</code> | <code>--version</code></p>
 <h2>Description</h2>
 <p><code>service</code> runs a System V init script or systemd unit in as predictable an environment as possible, removing most environment variables and with the current working directory set to <code>/</code>. </p>
 <p> The <i>SCRIPT</i> parameter specifies a System V init script, located in <i>/etc/init.d/SCRIPT</i>, or the name of a systemd unit. The existence of a systemd unit of the same name as a script in <code>/etc/init.d</code> will cause the unit to take precedence over the init.d script. The supported values of <i>COMMAND</i> depend on the invoked script. <code>service</code> passes <i>COMMAND</i> and <i>OPTIONS</i> to the init script unmodified. For systemd units, start, stop, status, and reload are passed through to their systemctl/initctl equivalents. </p>
-<p> All scripts should support at least the <code>start</code> and <code>stop</code> commands. As a special case, if <i>COMMAND</i> is <code>&#8211;full-restart</code>, the script is run twice, first with the <code>stop</code> command, then with the <code>start</code> command. Note, that unlike <code><a href="/docs/linux/man/8-update-rc-d/">update-rc.d</a></code>(8), <code>service</code> does not check <code>/usr/sbin/policy-rc.d</code>. </p>
-<p> <code>service &#8211;status-all</code> runs all init scripts, in alphabetical order, with the <code>status</code> command. The status is [ + ] for running services, [ &#8211; ] for stopped services and [ ? ] for services without a <code>status</code> command. This option only calls status for sysvinit jobs.</p>
+<p> All scripts should support at least the <code>start</code> and <code>stop</code> commands. As a special case, if <i>COMMAND</i> is <code>--full-restart</code>, the script is run twice, first with the <code>stop</code> command, then with the <code>start</code> command. Note, that unlike <code><a href="/docs/linux/man/8-update-rc-d/">update-rc.d</a></code>(8), <code>service</code> does not check <code>/usr/sbin/policy-rc.d</code>. </p>
+<p> <code>service --status-all</code> runs all init scripts, in alphabetical order, with the <code>status</code> command. The status is [ + ] for running services, [ &#8211; ] for stopped services and [ ? ] for services without a <code>status</code> command. This option only calls status for sysvinit jobs.</p>
 <h2>Exit Codes</h2>
 <p><code>service</code> calls the init script and returns the status returned by it.</p>
 <h2>Files</h2>

@@ -4,6 +4,7 @@ name: "svc_xprt_names"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-svc_xprt_names/"
+description: "svc_xprt_names - format a buffer with a list of transport names"
 ---
 
 svc_xprt_names - format a buffer with a list of transport names
@@ -15,7 +16,7 @@ svc_xprt_names - format a buffer with a list of transport names
 <h2>Arguments</h2>
 
 <i>serv</i>
-<dl><dd></dd><dd>pointer to an RPC service</dd></dl>
+<dl><dd>pointer to an RPC service</dd></dl>
  
 
  <i>buf</i>

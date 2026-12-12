@@ -4,6 +4,7 @@ name: "ncl_sfgeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_sfgeti/"
+description: "SFGETI - Used to retrieve the current integer value of a specified parameter."
 ---
 
 SFGETI - Used to retrieve the current integer value of a specified parameter.

@@ -41,8 +41,7 @@ include(CPack)</pre>
 <h3>Variables specific to CPack Archive generator</h3>
 <dl>
 <dt><code>CPACK_ARCHIVE_FILE_NAME</code></dt>
-<dd>
-</dd><dt><code>CPACK_ARCHIVE_&lt;component&gt;_FILE_NAME</code></dt>
+<dt><code>CPACK_ARCHIVE_&lt;component&gt;_FILE_NAME</code></dt>
 <dd>Package file name without extension. The extension is determined from the archive format (see list above) and automatically appended to the file name. The default is <code>&lt;CPACK_PACKAGE_FILE_NAME&gt;[-&lt;component&gt;]</code>, with spaces replaced by &#8216;-&#8216;. </dd>
 <p> New in version 3.9: Per-component <code>CPACK_ARCHIVE_&lt;component&gt;_FILE_NAME</code> variables. </p>
 <dt><code>CPACK_ARCHIVE_COMPONENT_INSTALL</code></dt>
@@ -84,7 +83,7 @@ include(CPack)</pre>
 <p> A list of additional files that you wish to be signed. You do not need to list the main application folder, or the main executable. You should list any frameworks and plugins that are included in your app bundle.</p>
 <dt><code>CPACK_BUNDLE_APPLE_CODESIGN_PARAMETER</code></dt>
 <dd>New in version 3.3. </dd>
-<p> Additional parameter that will passed to <code>codesign</code>. Default value: <code>&#8211;deep -f</code></p>
+<p> Additional parameter that will passed to <code>codesign</code>. Default value: <code>--deep -f</code></p>
 <dt><code>CPACK_COMMAND_CODESIGN</code></dt>
 <dd>New in version 3.2. </dd>
 <p> Path to the <code>codesign(1)</code> command used to sign applications with an Apple cert. This variable can be used to override the automatically detected command (or specify its location if the auto-detection fails to find it).</dl>
@@ -126,8 +125,7 @@ include(CPack)</pre>
 <dd>Default : OFF </dd>
 <p> If enabled (ON) multiple packages are generated. By default a single package containing files of all components is generated.</p>
 <dt><code>CPACK_DEBIAN_PACKAGE_NAME</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_NAME</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_NAME</code></dt>
 <dd>Set Package control field (variable is automatically transformed to lower case).</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
@@ -140,8 +138,7 @@ include(CPack)</pre>
 <p> New in version 3.5: Per-component <code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_NAME</code> variables. </p>
 <p> See <i><a rel="nofollow" href="https://www.debian.org/doc/debian-policy/ch-controlfields.html#s-f-Source">https://www.debian.org/doc/debian-policy/ch-controlfields.html#s-f-Source</a></i></p>
 <dt><code>CPACK_DEBIAN_FILE_NAME</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_FILE_NAME</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_FILE_NAME</code></dt>
 <dd>New in version 3.6. </dd>
 <p> Package file name.</p>
 <dt>&bull;</dt>
@@ -179,17 +176,15 @@ include(CPack)</pre>
 <dd>Default : &#8211; </dd>
 <p> This is the numbering of the DEB package itself, i.e. the version of the packaging and not the version of the content (see <i>CPACK_DEBIAN_PACKAGE_VERSION</i>). One may change the default value if the previous packaging was buggy and/or you want to put here a fancy Linux distro specific numbering.</p>
 <dt><code>CPACK_DEBIAN_PACKAGE_ARCHITECTURE</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_ARCHITECTURE</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_ARCHITECTURE</code></dt>
 <dd>The Debian package architecture</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
 <dt>&bull;</dt>
-<dd>Default : Output of <code>dpkg &#8211;print-architecture</code> (or <code>i386</code> if <code>dpkg</code> is not found) </dd>
+<dd>Default : Output of <code>dpkg --print-architecture</code> (or <code>i386</code> if <code>dpkg</code> is not found) </dd>
 <p> New in version 3.6: Per-component <code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_ARCHITECTURE</code> variables. </p>
 <dt><code>CPACK_DEBIAN_PACKAGE_DEPENDS</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_DEPENDS</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_DEPENDS</code></dt>
 <dd>Sets the Debian dependencies of this package.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -217,8 +212,7 @@ include(CPack)</pre>
 <dt>&bull;</dt>
 <dd>Default : <code>CPACK_PACKAGE_CONTACT</code></dd>
 <dt><code>CPACK_DEBIAN_PACKAGE_DESCRIPTION</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_DESCRIPTION</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_DESCRIPTION</code></dt>
 <dd>The Debian package description</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
@@ -235,8 +229,7 @@ include(CPack)</pre>
 <p> New in version 3.16: Per-component <code>CPACK_DEBIAN_&lt;COMPONENT&gt;_DESCRIPTION</code> variables. </p>
 <p> New in version 3.16: The <code>CPACK_PACKAGE_DESCRIPTION_FILE</code> variable. </p>
 <dt><code>CPACK_DEBIAN_PACKAGE_SECTION</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_SECTION</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_SECTION</code></dt>
 <dd>Set Section control field e.g. admin, devel, doc, &#8230;</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
@@ -276,8 +269,7 @@ include(CPack)</pre>
 <dd>New in version 3.22. </dd>
 <p> Zstandard compression</p>
 <dt><code>CPACK_DEBIAN_PACKAGE_PRIORITY</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_PRIORITY</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_PRIORITY</code></dt>
 <dd>Set Priority control field e.g. required, important, standard, optional, extra</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
@@ -294,8 +286,7 @@ include(CPack)</pre>
 <p> New in version 3.12: The <code>CMAKE_PROJECT_HOMEPAGE_URL</code> variable. </p>
 <p> <code>NOTE:</code> The content of this field is a simple URL without any surrounding characters such as &lt;&gt;.</p>
 <dt><code>CPACK_DEBIAN_PACKAGE_SHLIBDEPS</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_SHLIBDEPS</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_SHLIBDEPS</code></dt>
 <dd>May be set to ON in order to use <code>dpkg-shlibdeps</code> to generate better package dependency list.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -324,8 +315,7 @@ include(CPack)</pre>
 <dt>&bull;</dt>
 <dd>Default : &#8211;</dd>
 <dt><code>CPACK_DEBIAN_PACKAGE_PREDEPENDS</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_PREDEPENDS</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_PREDEPENDS</code></dt>
 <dd>Sets the <i>Pre-Depends</i> field of the Debian package. Like <i>Depends</i>, except that it also forces <code>dpkg</code> to complete installation of the packages named before even starting the installation of the package which declares the pre-dependency.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -338,8 +328,7 @@ include(CPack)</pre>
 <p> New in version 3.4: Per-component <code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_PREDEPENDS</code> variables. </p>
 <p> See <i><a rel="nofollow" href="http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps">http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps</a></i></p>
 <dt><code>CPACK_DEBIAN_PACKAGE_ENHANCES</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_ENHANCES</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_ENHANCES</code></dt>
 <dd>Sets the <i>Enhances</i> field of the Debian package. Similar to <i>Suggests</i> but works in the opposite direction: declares that a package can enhance the functionality of another package.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -352,8 +341,7 @@ include(CPack)</pre>
 <p> New in version 3.4: Per-component <code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_ENHANCES</code> variables. </p>
 <p> See <i><a rel="nofollow" href="http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps">http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps</a></i></p>
 <dt><code>CPACK_DEBIAN_PACKAGE_BREAKS</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_BREAKS</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_BREAKS</code></dt>
 <dd>Sets the <i>Breaks</i> field of the Debian package. When a binary package (P) declares that it breaks other packages (B), <code>dpkg</code> will not allow the package (P) which declares <i>Breaks</i> be <code>unpacked</code> unless the packages that will be broken (B) are deconfigured first. As long as the package (P) is configured, the previously deconfigured packages (B) cannot be reconfigured again.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -366,8 +354,7 @@ include(CPack)</pre>
 <p> New in version 3.4: Per-component <code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_BREAKS</code> variables. </p>
 <p> See <i><a rel="nofollow" href="https://www.debian.org/doc/debian-policy/ch-relationships.html#s-breaks">https://www.debian.org/doc/debian-policy/ch-relationships.html#s-breaks</a></i></p>
 <dt><code>CPACK_DEBIAN_PACKAGE_CONFLICTS</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_CONFLICTS</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_CONFLICTS</code></dt>
 <dd>Sets the <i>Conflicts</i> field of the Debian package. When one binary package declares a conflict with another using a <i>Conflicts</i> field, <code>dpkg</code> will not allow them to be unpacked on the system at the same time.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -381,8 +368,7 @@ include(CPack)</pre>
 <p> See <i><a rel="nofollow" href="https://www.debian.org/doc/debian-policy/ch-relationships.html#s-conflicts">https://www.debian.org/doc/debian-policy/ch-relationships.html#s-conflicts</a></i> </p>
 <p> <code>NOTE:</code> This is a stronger restriction than <i>Breaks</i>, which prevents the broken package from being configured while the breaking package is in the &quot;Unpacked&quot; state but allows both packages to be unpacked at the same time.</p>
 <dt><code>CPACK_DEBIAN_PACKAGE_PROVIDES</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_PROVIDES</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_PROVIDES</code></dt>
 <dd>Sets the <i>Provides</i> field of the Debian package. A virtual package is one which appears in the <i>Provides</i> control field of another package.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -395,8 +381,7 @@ include(CPack)</pre>
 <p> New in version 3.4: Per-component <code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_PROVIDES</code> variables. </p>
 <p> See <i><a rel="nofollow" href="https://www.debian.org/doc/debian-policy/ch-relationships.html#s-virtual">https://www.debian.org/doc/debian-policy/ch-relationships.html#s-virtual</a></i></p>
 <dt><code>CPACK_DEBIAN_PACKAGE_REPLACES</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_REPLACES</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_REPLACES</code></dt>
 <dd>Sets the <i>Replaces</i> field of the Debian package. Packages can declare in their control file that they should overwrite files in certain other packages, or completely replace other packages.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -409,8 +394,7 @@ include(CPack)</pre>
 <p> New in version 3.4: Per-component <code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_REPLACES</code> variables. </p>
 <p> See <i><a rel="nofollow" href="http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps">http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps</a></i></p>
 <dt><code>CPACK_DEBIAN_PACKAGE_RECOMMENDS</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_RECOMMENDS</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_RECOMMENDS</code></dt>
 <dd>Sets the <i>Recommends</i> field of the Debian package. Allows packages to declare a strong, but not absolute, dependency on other packages.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -423,8 +407,7 @@ include(CPack)</pre>
 <p> New in version 3.4: Per-component <code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_RECOMMENDS</code> variables. </p>
 <p> See <i><a rel="nofollow" href="http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps">http://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps</a></i></p>
 <dt><code>CPACK_DEBIAN_PACKAGE_SUGGESTS</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_SUGGESTS</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_SUGGESTS</code></dt>
 <dd>Sets the <i>Suggests</i> field of the Debian package. Allows packages to declare a suggested package install grouping.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -454,8 +437,7 @@ include(CPack)</pre>
 <p> Defines compatibility policy for auto-generated shlibs control file. Possible values: &quot;=&quot;, &quot;&gt;=&quot; </p>
 <p> See <i><a rel="nofollow" href="https://www.debian.org/doc/debian-policy/ch-sharedlibs.html#s-sharedlibs-shlibdeps">https://www.debian.org/doc/debian-policy/ch-sharedlibs.html#s-sharedlibs-shlibdeps</a></i></p>
 <dt><code>CPACK_DEBIAN_PACKAGE_CONTROL_EXTRA</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_CONTROL_EXTRA</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_CONTROL_EXTRA</code></dt>
 <dd>This variable allow advanced user to add custom script to the control.tar.gz. Typical usage is for conffiles, postinst, postrm, prerm.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -466,8 +448,7 @@ include(CPack)</pre>
  &quot;${CMAKE_CURRENT_SOURCE_DIR}/prerm;${CMAKE_CURRENT_SOURCE_DIR}/postrm&quot;)</pre>
 <p>New in version 3.4: Per-component <code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_CONTROL_EXTRA</code> variables. </p>
 <dt><code>CPACK_DEBIAN_PACKAGE_CONTROL_STRICT_PERMISSION</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_CONTROL_STRICT_PERMISSION</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_CONTROL_STRICT_PERMISSION</code></dt>
 <dd>New in version 3.4. </dd>
 <p> This variable indicates if the Debian policy on control files should be strictly followed.</p>
 <dt>&bull;</dt>
@@ -479,8 +460,7 @@ include(CPack)</pre>
 <p>This overrides the permissions on the original files, following the rules set by Debian policy <i><a rel="nofollow" href="https://www.debian.org/doc/debian-policy/ch-files.html#s-permissions-owners">https://www.debian.org/doc/debian-policy/ch-files.html#s-permissions-owners</a></i> </p>
 <p> <code>NOTE:</code> The original permissions of the files will be used in the final package unless this variable is set to <code>TRUE</code>. In particular, the scripts should have the proper executable flag prior to the generation of the package.</p>
 <dt><code>CPACK_DEBIAN_PACKAGE_SOURCE</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_SOURCE</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;COMPONENT&gt;_PACKAGE_SOURCE</code></dt>
 <dd>New in version 3.5. </dd>
 <p> Sets the <code>Source</code> field of the binary Debian package. When the binary package name is not the same as the source package name (in particular when several components/binaries are generated from one source) the source from which the binary has been generated should be indicated with the field <code>Source</code>.</p>
 <dt>&bull;</dt>
@@ -499,8 +479,7 @@ include(CPack)</pre>
 <p> Dbgsym packaging has its own set of variables:</p>
 <dl>
 <dt><code>CPACK_DEBIAN_DEBUGINFO_PACKAGE</code></dt>
-<dd>
-</dd><dt><code>CPACK_DEBIAN_&lt;component&gt;_DEBUGINFO_PACKAGE</code></dt>
+<dt><code>CPACK_DEBIAN_&lt;component&gt;_DEBUGINFO_PACKAGE</code></dt>
 <dd>Enable generation of dbgsym .ddeb package(s).</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1058,78 +1037,66 @@ include(CPack)</pre>
 <dt>&bull;</dt>
 <dd>Default : OFF</dd>
 <dt><code>CPACK_NUGET_PACKAGE_NAME</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_NAME</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_NAME</code></dt>
 <dd>The NUGET package name. <code>CPACK_NUGET_PACKAGE_NAME</code> is used as the package <code>id</code> on <i>nuget.org</i></dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
 <dt>&bull;</dt>
 <dd>Default : <code>CPACK_PACKAGE_NAME</code></dd>
 <dt><code>CPACK_NUGET_PACKAGE_VERSION</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_VERSION</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_VERSION</code></dt>
 <dd>The NuGet package version.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
 <dt>&bull;</dt>
 <dd>Default : <code>CPACK_PACKAGE_VERSION</code></dd>
 <dt><code>CPACK_NUGET_PACKAGE_DESCRIPTION</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_DESCRIPTION</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_DESCRIPTION</code></dt>
 <dd>A long description of the package for UI display.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
 <dt>&bull;</dt>
-<dd>
-</dd><dt><code>Default :</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>Default :</code></dt>
+<dt>&bull;</dt>
 <dd><code>CPACK_COMPONENT_&lt;compName&gt;_DESCRIPTION</code>,</dd>
 <dt>&bull;</dt>
 <dd><code>CPACK_COMPONENT_GROUP_&lt;groupName&gt;_DESCRIPTION</code>,</dd>
 <dt>&bull;</dt>
 <dd><code>CPACK_PACKAGE_DESCRIPTION</code></dd>
 <dt><code>CPACK_NUGET_PACKAGE_AUTHORS</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_AUTHORS</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_AUTHORS</code></dt>
 <dd>A comma-separated list of packages authors, matching the profile names on <i>nuget.org</i>. These are displayed in the NuGet Gallery on <i>nuget.org</i> and are used to cross-reference packages by the same authors.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
 <dt>&bull;</dt>
 <dd>Default : <code>CPACK_PACKAGE_VENDOR</code></dd>
 <dt><code>CPACK_NUGET_PACKAGE_TITLE</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_TITLE</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_TITLE</code></dt>
 <dd>A human-friendly title of the package, typically used in UI displays as on <i>nuget.org</i> and the Package Manager in Visual Studio. If not specified, the package ID is used.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
 <dt>&bull;</dt>
-<dd>
-</dd><dt><code>Default :</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>Default :</code></dt>
+<dt>&bull;</dt>
 <dd><code>CPACK_COMPONENT_&lt;compName&gt;_DISPLAY_NAME</code>,</dd>
 <dt>&bull;</dt>
 <dd><code>CPACK_COMPONENT_GROUP_&lt;groupName&gt;_DISPLAY_NAME</code></dd>
 <dt><code>CPACK_NUGET_PACKAGE_OWNERS</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_OWNERS</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_OWNERS</code></dt>
 <dd>A comma-separated list of the package creators using profile names on <i>nuget.org</i>. This is often the same list as in authors, and is ignored when uploading the package to <i>nuget.org</i>.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
 <dt>&bull;</dt>
 <dd>Default : &#8211;</dd>
 <dt><code>CPACK_NUGET_PACKAGE_HOMEPAGE_URL</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_HOMEPAGE_URL</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_HOMEPAGE_URL</code></dt>
 <dd>An URL for the package&#8217;s home page, often shown in UI displays as well as <i>nuget.org</i>.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
 <dt>&bull;</dt>
 <dd>Default : <code>CPACK_PACKAGE_HOMEPAGE_URL</code></dd>
 <dt><code>CPACK_NUGET_PACKAGE_LICENSEURL</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_LICENSEURL</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_LICENSEURL</code></dt>
 <dd>Deprecated since version 3.20: Use a local license file (<i>CPACK_NUGET_PACKAGE_LICENSE_FILE_NAME</i>) or a <i>(SPDX) license identifier</i> (<i>CPACK_NUGET_PACKAGE_LICENSE_EXPRESSION</i>) instead. </dd>
 <p> An URL for the package&#8217;s license, often shown in UI displays as well as on <i>nuget.org</i>.</p>
 <dt>&bull;</dt>
@@ -1137,8 +1104,7 @@ include(CPack)</pre>
 <dt>&bull;</dt>
 <dd>Default : &#8211;</dd>
 <dt><code>CPACK_NUGET_PACKAGE_LICENSE_EXPRESSION</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_LICENSE_EXPRESSION</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_LICENSE_EXPRESSION</code></dt>
 <dd>New in version 3.20. </dd>
 <p> A Software Package Data Exchange <i>(SPDX) license identifier</i> such as <code>MIT</code>, <code>BSD-3-Clause</code>, or <code>LGPL-3.0-or-later</code>. In the case of a choice of licenses or more complex restrictions, compound license expressions may be formed using boolean operators, for example <code>MIT OR BSD-3-Clause</code>. See the <i>SPDX specification</i> for guidance on forming complex license expressions. </p>
 <p> If <code>CPACK_NUGET_PACKAGE_LICENSE_FILE_NAME</code> is specified, <code>CPACK_NUGET_PACKAGE_LICENSE_EXPRESSION</code> is ignored.</p>
@@ -1147,8 +1113,7 @@ include(CPack)</pre>
 <dt>&bull;</dt>
 <dd>Default : &#8211;</dd>
 <dt><code>CPACK_NUGET_PACKAGE_LICENSE_FILE_NAME</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_LICENSE_FILE_NAME</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_LICENSE_FILE_NAME</code></dt>
 <dd>The package&#8217;s license file in <code>.txt</code> or <code>.md</code> format. </dd>
 <p> If <code>CPACK_NUGET_PACKAGE_LICENSE_FILE_NAME</code> is specified, <code>CPACK_NUGET_PACKAGE_LICENSE_EXPRESSION</code> is ignored. </p>
 <p> New in version 3.20. </p>
@@ -1157,8 +1122,7 @@ include(CPack)</pre>
 <dt>&bull;</dt>
 <dd>Default : &#8211;</dd>
 <dt><code>CPACK_NUGET_PACKAGE_ICONURL</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_ICONURL</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_ICONURL</code></dt>
 <dd>Deprecated since version 3.20: Use a local icon file (<i>CPACK_NUGET_PACKAGE_ICON</i>) instead. </dd>
 <p> An URL for a 64&#215;64 image with transparency background to use as the icon for the package in UI display.</p>
 <dt>&bull;</dt>
@@ -1166,8 +1130,7 @@ include(CPack)</pre>
 <dt>&bull;</dt>
 <dd>Default : &#8211;</dd>
 <dt><code>CPACK_NUGET_PACKAGE_ICON</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_ICON</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_ICON</code></dt>
 <dd>New in version 3.20. </dd>
 <p> The filename of a 64&#215;64 image with transparency background to use as the icon for the package in UI display.</p>
 <dt>&bull;</dt>
@@ -1175,32 +1138,28 @@ include(CPack)</pre>
 <dt>&bull;</dt>
 <dd>Default : &#8211;</dd>
 <dt><code>CPACK_NUGET_PACKAGE_DESCRIPTION_SUMMARY</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_DESCRIPTION_SUMMARY</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_DESCRIPTION_SUMMARY</code></dt>
 <dd>A short description of the package for UI display. If omitted, a truncated version of description is used.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
 <dt>&bull;</dt>
 <dd>Default : <code>CPACK_PACKAGE_DESCRIPTION_SUMMARY</code></dd>
 <dt><code>CPACK_NUGET_PACKAGE_RELEASE_NOTES</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_RELEASE_NOTES</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_RELEASE_NOTES</code></dt>
 <dd>A description of the changes made in this release of the package, often used in UI like the Updates tab of the Visual Studio Package Manager in place of the package description.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
 <dt>&bull;</dt>
 <dd>Default : &#8211;</dd>
 <dt><code>CPACK_NUGET_PACKAGE_COPYRIGHT</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_COPYRIGHT</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_COPYRIGHT</code></dt>
 <dd>Copyright details for the package.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
 <dt>&bull;</dt>
 <dd>Default : &#8211;</dd>
 <dt><code>CPACK_NUGET_PACKAGE_LANGUAGE</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_LANGUAGE</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_LANGUAGE</code></dt>
 <dd>New in version 3.20. </dd>
 <p> Locale specifier for the package, for example <code>en_CA</code>.</p>
 <dt>&bull;</dt>
@@ -1208,24 +1167,21 @@ include(CPack)</pre>
 <dt>&bull;</dt>
 <dd>Default : &#8211;</dd>
 <dt><code>CPACK_NUGET_PACKAGE_TAGS</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_TAGS</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_TAGS</code></dt>
 <dd>A space-delimited list of tags and keywords that describe the package and aid discoverability of packages through search and filtering.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
 <dt>&bull;</dt>
 <dd>Default : &#8211;</dd>
 <dt><code>CPACK_NUGET_PACKAGE_DEPENDENCIES</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_DEPENDENCIES</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_DEPENDENCIES</code></dt>
 <dd>A list of package dependencies.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
 <dt>&bull;</dt>
 <dd>Default : &#8211;</dd>
 <dt><code>CPACK_NUGET_PACKAGE_DEPENDENCIES_&lt;dependency&gt;_VERSION</code></dt>
-<dd>
-</dd><dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_DEPENDENCIES_&lt;dependency&gt;_VERSION</code></dt>
+<dt><code>CPACK_NUGET_&lt;compName&gt;_PACKAGE_DEPENDENCIES_&lt;dependency&gt;_VERSION</code></dt>
 <dd>A <i>version specification</i> for the particular dependency, where <code>&lt;dependency&gt;</code> is an item of the dependency list (see above) transformed with <code>MAKE_C_IDENTIFIER</code> function of <code>string()</code> command.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1344,8 +1300,7 @@ include(CPack)</pre>
 <dd>Default : OFF </dd>
 <p> If enabled (<code>ON</code>) multiple packages are generated. By default a single package containing files of all components is generated.</p>
 <dt><code>CPACK_RPM_PACKAGE_SUMMARY</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_SUMMARY</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_SUMMARY</code></dt>
 <dd>The RPM package summary.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
@@ -1353,8 +1308,7 @@ include(CPack)</pre>
 <dd>Default : <code>CPACK_PACKAGE_DESCRIPTION_SUMMARY</code> </dd>
 <p> New in version 3.2: Per-component <code>CPACK_RPM_&lt;component&gt;_PACKAGE_SUMMARY</code> variables. </p>
 <dt><code>CPACK_RPM_PACKAGE_NAME</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_NAME</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_NAME</code></dt>
 <dd>The RPM package name.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
@@ -1362,15 +1316,13 @@ include(CPack)</pre>
 <dd>Default : <code>CPACK_PACKAGE_NAME</code> </dd>
 <p> New in version 3.5: Per-component <code>CPACK_RPM_&lt;component&gt;_PACKAGE_NAME</code> variables. </p>
 <dt><code>CPACK_RPM_FILE_NAME</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_FILE_NAME</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_FILE_NAME</code></dt>
 <dd>New in version 3.6. </dd>
 <p> Package file name.</p>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
 <dt>&bull;</dt>
-<dd>
-</dd><dt><code>Default</code></dt>
+<dt><code>Default</code></dt>
 <dd><code>&lt;CPACK_PACKAGE_FILE_NAME&gt;[-&lt;component&gt;].rpm</code> with spaces replaced by &#8216;-&#8216; </dd>
 <p> This may be set to <code>RPM-DEFAULT</code> to allow <code>rpmbuild</code> tool to generate package file name by itself. Alternatively provided package file name must end with <code>.rpm</code> suffix. </p>
 <p> <code>NOTE:</code> By using user provided spec file, rpm macro extensions such as for generating <code>debuginfo</code> packages or by simply using multiple components more than one rpm file may be generated, either from a single spec file or from multiple spec files (each component execution produces its own spec file). In such cases duplicate file names may occur as a result of this variable setting or spec file content structure. Duplicate files get overwritten and it is up to the packager to set the variables in a manner that will prevent such errors.</p>
@@ -1397,8 +1349,7 @@ include(CPack)</pre>
 <dt>&bull;</dt>
 <dd>Default : <code>CPACK_PACKAGE_VERSION</code></dd>
 <dt><code>CPACK_RPM_PACKAGE_ARCHITECTURE</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_ARCHITECTURE</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_ARCHITECTURE</code></dt>
 <dd>The RPM package architecture.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
@@ -1429,8 +1380,7 @@ include(CPack)</pre>
 <dt>&bull;</dt>
 <dd>Default : &quot;unknown&quot;</dd>
 <dt><code>CPACK_RPM_PACKAGE_GROUP</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_GROUP</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_GROUP</code></dt>
 <dd>The RPM package group.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
@@ -1444,8 +1394,7 @@ include(CPack)</pre>
 <dt>&bull;</dt>
 <dd>Default : CPACK_PACKAGE_VENDOR if set or &quot;unknown&quot;</dd>
 <dt><code>CPACK_RPM_PACKAGE_URL</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_URL</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_URL</code></dt>
 <dd>The projects URL.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1453,8 +1402,7 @@ include(CPack)</pre>
 <dd>Default : <code>CMAKE_PROJECT_HOMEPAGE_URL</code> </dd>
 <p> New in version 3.12: The <code>CMAKE_PROJECT_HOMEPAGE_URL</code> variable. </p>
 <dt><code>CPACK_RPM_PACKAGE_DESCRIPTION</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_DESCRIPTION</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_DESCRIPTION</code></dt>
 <dd>RPM package description.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES</dd>
@@ -1478,8 +1426,7 @@ include(CPack)</pre>
 <dt>&bull;</dt>
 <dd>gzip</dd>
 <dt><code>CPACK_RPM_PACKAGE_AUTOREQ</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_AUTOREQ</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_AUTOREQ</code></dt>
 <dd>RPM spec autoreq field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1488,8 +1435,7 @@ include(CPack)</pre>
 <p> May be used to enable (<code>1</code>, <code>yes</code>) or disable (<code>0</code>, <code>no</code>) automatic shared libraries dependency detection. Dependencies are added to requires list. </p>
 <p> <code>NOTE:</code> By default automatic dependency detection is enabled by rpm generator.</p>
 <dt><code>CPACK_RPM_PACKAGE_AUTOPROV</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_AUTOPROV</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_AUTOPROV</code></dt>
 <dd>RPM spec autoprov field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1498,8 +1444,7 @@ include(CPack)</pre>
 <p> May be used to enable (<code>1</code>, <code>yes</code>) or disable (<code>0</code>, <code>no</code>) automatic listing of shared libraries that are provided by the package. Shared libraries are added to provides list. </p>
 <p> <code>NOTE:</code> By default automatic provides detection is enabled by rpm generator.</p>
 <dt><code>CPACK_RPM_PACKAGE_AUTOREQPROV</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_AUTOREQPROV</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_AUTOREQPROV</code></dt>
 <dd>RPM spec autoreqprov field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1508,8 +1453,7 @@ include(CPack)</pre>
 <p> Variable enables/disables autoreq and autoprov at the same time. See <i>CPACK_RPM_PACKAGE_AUTOREQ</i> and <i>CPACK_RPM_PACKAGE_AUTOPROV</i> for more details. </p>
 <p> <code>NOTE:</code> By default automatic detection feature is enabled by rpm.</p>
 <dt><code>CPACK_RPM_PACKAGE_REQUIRES</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES</code></dt>
 <dd>RPM spec requires field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1520,8 +1464,7 @@ include(CPack)</pre>
 <p>The required package list of an RPM file could be printed with: </p>
 <pre>rpm -qp --requires file.rpm</pre>
 <dt><code>CPACK_RPM_PACKAGE_CONFLICTS</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_CONFLICTS</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_CONFLICTS</code></dt>
 <dd>RPM spec conflicts field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1532,8 +1475,7 @@ include(CPack)</pre>
 <p>The conflicting package list of an RPM file could be printed with: </p>
 <pre>rpm -qp --conflicts file.rpm</pre>
 <dt><code>CPACK_RPM_PACKAGE_REQUIRES_PRE</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES_PRE</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES_PRE</code></dt>
 <dd>New in version 3.2. </dd>
 <p> RPM spec requires(pre) field.</p>
 <dt>&bull;</dt>
@@ -1543,8 +1485,7 @@ include(CPack)</pre>
 <p> May be used to set RPM preinstall dependencies (requires(pre)). Note that you must enclose the complete requires string between quotes, for example: </p>
 <pre>set(CPACK_RPM_PACKAGE_REQUIRES_PRE &quot;shadow-utils, initscripts&quot;)</pre>
 <dt><code>CPACK_RPM_PACKAGE_REQUIRES_POST</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES_POST</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES_POST</code></dt>
 <dd>New in version 3.2. </dd>
 <p> RPM spec requires(post) field.</p>
 <dt>&bull;</dt>
@@ -1554,8 +1495,7 @@ include(CPack)</pre>
 <p> May be used to set RPM postinstall dependencies (requires(post)). Note that you must enclose the complete requires string between quotes, for example: </p>
 <pre>set(CPACK_RPM_PACKAGE_REQUIRES_POST &quot;shadow-utils, initscripts&quot;)</pre>
 <dt><code>CPACK_RPM_PACKAGE_REQUIRES_POSTUN</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES_POSTUN</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES_POSTUN</code></dt>
 <dd>New in version 3.2. </dd>
 <p> RPM spec requires(postun) field.</p>
 <dt>&bull;</dt>
@@ -1565,8 +1505,7 @@ include(CPack)</pre>
 <p> May be used to set RPM postuninstall dependencies (requires(postun)). Note that you must enclose the complete requires string between quotes, for example: </p>
 <pre>set(CPACK_RPM_PACKAGE_REQUIRES_POSTUN &quot;shadow-utils, initscripts&quot;)</pre>
 <dt><code>CPACK_RPM_PACKAGE_REQUIRES_PREUN</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES_PREUN</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_REQUIRES_PREUN</code></dt>
 <dd>New in version 3.2. </dd>
 <p> RPM spec requires(preun) field.</p>
 <dt>&bull;</dt>
@@ -1576,8 +1515,7 @@ include(CPack)</pre>
 <p> May be used to set RPM preuninstall dependencies (requires(preun)). Note that you must enclose the complete requires string between quotes, for example: </p>
 <pre>set(CPACK_RPM_PACKAGE_REQUIRES_PREUN &quot;shadow-utils, initscripts&quot;)</pre>
 <dt><code>CPACK_RPM_PACKAGE_SUGGESTS</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_SUGGESTS</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_SUGGESTS</code></dt>
 <dd>RPM spec suggest field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1585,8 +1523,7 @@ include(CPack)</pre>
 <dd>Default : &#8211; </dd>
 <p> May be used to set weak RPM dependencies (suggests). If <code>rpmbuild</code> doesn&#8217;t support the <code>Suggests</code> tag, CPack will emit a warning and ignore this variable. Note that you must enclose the complete requires string between quotes.</p>
 <dt><code>CPACK_RPM_PACKAGE_PROVIDES</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_PROVIDES</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_PROVIDES</code></dt>
 <dd>RPM spec provides field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1595,8 +1532,7 @@ include(CPack)</pre>
 <p> May be used to set RPM dependencies (provides). The provided package list of an RPM file could be printed with: </p>
 <pre>rpm -qp --provides file.rpm</pre>
 <dt><code>CPACK_RPM_PACKAGE_OBSOLETES</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_OBSOLETES</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_PACKAGE_OBSOLETES</code></dt>
 <dd>RPM spec obsoletes field.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1638,8 +1574,7 @@ include(CPack)</pre>
 <p> May be set when invoking cpack in order to trace debug information during CPack RPM run. For example you may launch CPack like this: </p>
 <pre>cpack -D CPACK_RPM_PACKAGE_DEBUG=1 -G RPM</pre>
 <dt><code>CPACK_RPM_USER_BINARY_SPECFILE</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;componentName&gt;_USER_BINARY_SPECFILE</code></dt>
+<dt><code>CPACK_RPM_&lt;componentName&gt;_USER_BINARY_SPECFILE</code></dt>
 <dd>A user provided spec file.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1656,10 +1591,8 @@ include(CPack)</pre>
 <pre>cpack -D CPACK_RPM_GENERATE_USER_BINARY_SPECFILE_TEMPLATE=1 -G RPM</pre>
 <p>The user may then use this file in order to hand-craft is own binary spec file which may be used with <i>CPACK_RPM_USER_BINARY_SPECFILE</i>.</p>
 <dt><code>CPACK_RPM_PRE_INSTALL_SCRIPT_FILE</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_PRE_UNINSTALL_SCRIPT_FILE</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_PRE_TRANS_SCRIPT_FILE</code></dt>
+<dt><code>CPACK_RPM_PRE_UNINSTALL_SCRIPT_FILE</code></dt>
+<dt><code>CPACK_RPM_PRE_TRANS_SCRIPT_FILE</code></dt>
 <dd>Path to file containing pre install/uninstall/transaction script.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1669,10 +1602,8 @@ include(CPack)</pre>
 <pre>rpm -qp --scripts package.rpm</pre>
 <p>New in version 3.18: The <code>CPACK_RPM_PRE_TRANS_SCRIPT_FILE</code> variable. </p>
 <dt><code>CPACK_RPM_POST_INSTALL_SCRIPT_FILE</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_POST_UNINSTALL_SCRIPT_FILE</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_POST_TRANS_SCRIPT_FILE</code></dt>
+<dt><code>CPACK_RPM_POST_UNINSTALL_SCRIPT_FILE</code></dt>
+<dt><code>CPACK_RPM_POST_TRANS_SCRIPT_FILE</code></dt>
 <dd>Path to file containing post install/uninstall/transaction script.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1682,10 +1613,8 @@ include(CPack)</pre>
 <pre>rpm -qp --scripts package.rpm</pre>
 <p>New in version 3.18: The <code>CPACK_RPM_POST_TRANS_SCRIPT_FILE</code> variable. </p>
 <dt><code>CPACK_RPM_USER_FILELIST</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;COMPONENT&gt;_USER_FILELIST</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>CPACK_RPM_&lt;COMPONENT&gt;_USER_FILELIST</code></dt>
+<dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
 <dt>&bull;</dt>
 <dd>Default : &#8211; </dd>
@@ -1703,8 +1632,7 @@ include(CPack)</pre>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
 <dt>&bull;</dt>
-<dd>
-</dd><dt><code>Default</code></dt>
+<dt><code>Default</code></dt>
 <dd>/etc /etc/init.d /usr /usr/bin /usr/include /usr/lib /usr/libx32 /usr/lib64 /usr/share /usr/share/aclocal /usr/share/doc </dd>
 <p> May be used to exclude path (directories or files) from the auto-generated list of paths discovered by CPack RPM. The default value contains a reasonable set of values if the variable is not defined by the user. If the variable is defined by the user then the CPack RPM generator will NOT any of the default path. If you want to add some path to the default list then you can use <i>CPACK_RPM_EXCLUDE_FROM_AUTO_FILELIST_ADDITION</i> variable. </p>
 <p> New in version 3.10: Added <code>/usr/share/aclocal</code> to the default list of excludes. </p>
@@ -1732,15 +1660,13 @@ include(CPack)</pre>
 <dd>Default : CPACK_PACKAGING_INSTALL_PREFIX </dd>
 <p> May be used to set per component <code>CPACK_PACKAGING_INSTALL_PREFIX</code> for relocatable RPM packages.</p>
 <dt><code>CPACK_RPM_NO_INSTALL_PREFIX_RELOCATION</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_NO_&lt;COMPONENT&gt;_INSTALL_PREFIX_RELOCATION</code></dt>
+<dt><code>CPACK_RPM_NO_&lt;COMPONENT&gt;_INSTALL_PREFIX_RELOCATION</code></dt>
 <dd>New in version 3.3. </dd>
 <p> Removal of default install prefix from relocation paths list.</p>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
 <dt>&bull;</dt>
-<dd>
-</dd><dt><code>Default</code></dt>
+<dt><code>Default</code></dt>
 <dd>CPACK_PACKAGING_INSTALL_PREFIX or CPACK_RPM_&lt;COMPONENT&gt;_PACKAGE_PREFIX are treated as one of relocation paths </dd>
 <p> May be used to remove CPACK_PACKAGING_INSTALL_PREFIX and CPACK_RPM_&lt;COMPONENT&gt;_PACKAGE_PREFIX from relocatable RPM prefix paths.</p>
 <dt><code>CPACK_RPM_ADDITIONAL_MAN_DIRS</code></dt>
@@ -1774,8 +1700,7 @@ include(CPack)</pre>
 <dt>&bull;</dt>
 <dd>/usr/lib/.*/man/man.*</dd>
 <dt><code>CPACK_RPM_DEFAULT_USER</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;compName&gt;_DEFAULT_USER</code></dt>
+<dt><code>CPACK_RPM_&lt;compName&gt;_DEFAULT_USER</code></dt>
 <dd>New in version 3.6. </dd>
 <p> default user ownership of RPM content</p>
 <dt>&bull;</dt>
@@ -1784,8 +1709,7 @@ include(CPack)</pre>
 <dd>Default : root </dd>
 <p> Value should be user name and not UID. Note that &lt;compName&gt; must be in upper-case.</p>
 <dt><code>CPACK_RPM_DEFAULT_GROUP</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;compName&gt;_DEFAULT_GROUP</code></dt>
+<dt><code>CPACK_RPM_&lt;compName&gt;_DEFAULT_GROUP</code></dt>
 <dd>New in version 3.6. </dd>
 <p> default group ownership of RPM content</p>
 <dt>&bull;</dt>
@@ -1794,8 +1718,7 @@ include(CPack)</pre>
 <dd>Default : root </dd>
 <p> Value should be group name and not GID. Note that &lt;compName&gt; must be in upper-case.</p>
 <dt><code>CPACK_RPM_DEFAULT_FILE_PERMISSIONS</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;compName&gt;_DEFAULT_FILE_PERMISSIONS</code></dt>
+<dt><code>CPACK_RPM_&lt;compName&gt;_DEFAULT_FILE_PERMISSIONS</code></dt>
 <dd>New in version 3.6. </dd>
 <p> default permissions used for packaged files</p>
 <dt>&bull;</dt>
@@ -1823,8 +1746,7 @@ include(CPack)</pre>
 <dd>WORLD_EXECUTE </dd>
 <p> Note that &lt;compName&gt; must be in upper-case.</p>
 <dt><code>CPACK_RPM_DEFAULT_DIR_PERMISSIONS</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;compName&gt;_DEFAULT_DIR_PERMISSIONS</code></dt>
+<dt><code>CPACK_RPM_&lt;compName&gt;_DEFAULT_DIR_PERMISSIONS</code></dt>
 <dd>New in version 3.6. </dd>
 <p> default permissions used for packaged directories</p>
 <dt>&bull;</dt>
@@ -1863,8 +1785,7 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/&lt;symlink_name&gt;
 <p> Debuginfo RPM packaging has its own set of variables:</p>
 <dl>
 <dt><code>CPACK_RPM_DEBUGINFO_PACKAGE</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_DEBUGINFO_PACKAGE</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_DEBUGINFO_PACKAGE</code></dt>
 <dd>Enable generation of debuginfo RPM package(s).</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : NO</dd>
@@ -1882,14 +1803,12 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/&lt;symlink_name&gt;
 <p> <code>NOTE:</code> For CMake project <i>CPACK_BUILD_SOURCE_DIRS</i> is set by default to point to <code>CMAKE_SOURCE_DIR</code> and <code>CMAKE_BINARY_DIR</code> paths. </p>
 <p> <code>NOTE:</code> Sources with path prefixes that do not fall under any location provided with <i>CPACK_BUILD_SOURCE_DIRS</i> will not be present in debuginfo package.</p>
 <dt><code>CPACK_RPM_BUILD_SOURCE_DIRS_PREFIX</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_BUILD_SOURCE_DIRS_PREFIX</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_BUILD_SOURCE_DIRS_PREFIX</code></dt>
 <dd>Prefix of location where sources will be placed during package installation.</dd>
 <dt>&bull;</dt>
 <dd>Mandatory : YES if <i>CPACK_RPM_DEBUGINFO_PACKAGE</i> is set</dd>
 <dt>&bull;</dt>
-<dd>
-</dd><dt><code>Default</code></dt>
+<dt><code>Default</code></dt>
 <dd>&quot;/usr/src/debug/&lt;CPACK_PACKAGE_FILE_NAME&gt;&quot; and for component packaging &quot;/usr/src/debug/&lt;CPACK_PACKAGE_FILE_NAME&gt;-&lt;component&gt;&quot; </dd>
 <p> <code>NOTE:</code> Each source path prefix is additionally suffixed by <code>src_&lt;index&gt;</code> where index is index of the path used from <i>CPACK_BUILD_SOURCE_DIRS</i> variable. This produces <code>&lt;CPACK_RPM_BUILD_SOURCE_DIRS_PREFIX&gt;/src_&lt;index&gt;</code> replacement path. Limitation is that replaced path part must be shorter or of equal length than the length of its replacement. If that is not the case either <i>CPACK_RPM_BUILD_SOURCE_DIRS_PREFIX</i> variable has to be set to a shorter path or source directories must be placed on a longer path.</p>
 <dt><code>CPACK_RPM_DEBUGINFO_EXCLUDE_DIRS</code></dt>
@@ -1916,8 +1835,7 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/&lt;symlink_name&gt;
 <p> When using this feature in combination with components packaging and there is more than one component this variable requires <i>CPACK_RPM_MAIN_COMPONENT</i> to be set. </p>
 <p> <code>NOTE:</code> If none of the <i>CPACK_RPM_&lt;component&gt;_DEBUGINFO_PACKAGE</i> variables is set then <i>CPACK_RPM_DEBUGINFO_PACKAGE</i> is automatically set to <code>ON</code> when <i>CPACK_RPM_DEBUGINFO_SINGLE_PACKAGE</i> is set.</p>
 <dt><code>CPACK_RPM_DEBUGINFO_FILE_NAME</code></dt>
-<dd>
-</dd><dt><code>CPACK_RPM_&lt;component&gt;_DEBUGINFO_FILE_NAME</code></dt>
+<dt><code>CPACK_RPM_&lt;component&gt;_DEBUGINFO_FILE_NAME</code></dt>
 <dd>New in version 3.9. </dd>
 <p> Debuginfo package file name.</p>
 <dt>&bull;</dt>

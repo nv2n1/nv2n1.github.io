@@ -16,58 +16,58 @@ description: "myproxy-store – store end-entity credential for later retrieval"
 <p> The hostname where the <code><a href="/docs/linux/man/8-myproxy-server/">myproxy-server</a></code>(8) is running must be specified by either defining the <code>MYPROXY_SERVER</code> environment variable or the <code>-s</code> option.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Displays command usage text and exits.</dd>
-<dt><code>-u, &#8211;usage</code></dt>
+<dt><code>-u, --usage</code></dt>
 <dd> Displays command usage text and exits.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Enables verbose debugging output to the terminal.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Displays version information and exits.</dd>
-<dt><code>-s</code><i> hostname[:port], </i><code>&#8211;pshost</code><i> hostname[:port]</i></dt>
+<dt><code>-s</code><i> hostname[:port], </i><code>--pshost</code><i> hostname[:port]</i></dt>
 <dd> Specifies the hostname(s) of the myproxy-server(s). Multiple hostnames, each hostname optionally followed by a &#8216;:&#8217; and port number, may be specified in a comma-separated list. This option is required if the <code>MYPROXY_SERVER</code> environment variable is not defined. If specified, this option overrides the <code>MYPROXY_SERVER</code> environment variable. If a port number is specified with a hostname, it will override the -p option as well as the <code>MYPROXY_SERVER_PORT</code> environment variable for that host.</dd>
-<dt><code>-p</code><i> port, </i><code>&#8211;psport</code><i> port</i></dt>
+<dt><code>-p</code><i> port, </i><code>--psport</code><i> port</i></dt>
 <dd> Specifies the TCP port number of the <code><a href="/docs/linux/man/8-myproxy-server/">myproxy-server</a></code>(8). Default: 7512 If specified, this option overrides the <code>MYPROXY_SERVER_PORT</code> environment variable.</dd>
-<dt><code>-l</code><i> username, </i><code>&#8211;username</code><i> username</i></dt>
+<dt><code>-l</code><i> username, </i><code>--username</code><i> username</i></dt>
 <dd> Specifies the MyProxy account under which the credential should be stored. By default, the command uses the value of the <code>LOGNAME</code> environment variable. Use this option to specify a different account username on the MyProxy server. The MyProxy username need not correspond to a real Unix username.</dd>
-<dt><code>-c</code><i> filename, </i><code>&#8211;certfile</code><i> filename</i></dt>
+<dt><code>-c</code><i> filename, </i><code>--certfile</code><i> filename</i></dt>
 <dd> Specifies the filename of the source certificate.</dd>
-<dt><code>-y</code><i> filename, </i><code>&#8211;keyfile</code><i> filename</i></dt>
+<dt><code>-y</code><i> filename, </i><code>--keyfile</code><i> filename</i></dt>
 <dd> Specifies the filename of the source private key.</dd>
-<dt><code>-t</code><i> hours, </i><code>&#8211;proxy_lifetime</code><i> hours</i></dt>
+<dt><code>-t</code><i> hours, </i><code>--proxy_lifetime</code><i> hours</i></dt>
 <dd> Specifies the maximum lifetime of credentials retrieved from the <code><a href="/docs/linux/man/8-myproxy-server/">myproxy-server</a></code>(8) using the stored credential. Default: 12 hours</dd>
-<dt><code>-d, &#8211;dn_as_username</code></dt>
+<dt><code>-d, --dn_as_username</code></dt>
 <dd> Use the certificate subject (DN) as the default username, instead of the <code>LOGNAME </code> environment variable.</dd>
-<dt><code>-a, &#8211;allow_anonymous_retrievers</code></dt>
+<dt><code>-a, --allow_anonymous_retrievers</code></dt>
 <dd> Allow credentials to be retrieved with just pass phrase authentication. By default, only entities with credentials that match the <code><a href="/docs/linux/man/5-myproxy-server-config/">myproxy-server.config</a></code>(5) default retriever policy may retrieve credentials. This option allows entities without existing credentials to retrieve a credential using pass phrase authentication by including &quot;anonymous&quot; in the set of allowed retrievers. The <code><a href="/docs/linux/man/5-myproxy-server-config/">myproxy-server.config</a></code>(5) server-wide policy must also allow &quot;anonymous&quot; clients for this option to have an effect.</dd>
-<dt><code>-A, &#8211;allow_anonymous_renewers</code></dt>
+<dt><code>-A, --allow_anonymous_renewers</code></dt>
 <dd> Allow credentials to be renewed by any client. Any client with a valid credential with a subject name that matches the stored credential may retrieve a new credential from the MyProxy repository if this option is given. Since this effectively defeats the purpose of proxy credential lifetimes, it is not recommended. It is included only for sake of completeness.</dd>
-<dt><code>-r</code><i> name, </i><code>&#8211;retrievable_by</code><i> name</i></dt>
+<dt><code>-r</code><i> name, </i><code>--retrievable_by</code><i> name</i></dt>
 <dd> Allow the specified entity to retrieve credentials. See <code>-x</code> and <code>-X</code> options for controlling name matching behavior.</dd>
-<dt><code>-E</code><i> name, </i><code>&#8211;retrieve_key</code><i> name</i></dt>
+<dt><code>-E</code><i> name, </i><code>--retrieve_key</code><i> name</i></dt>
 <dd> Allow the specified entity to retrieve end-entity credentials. See <code>-x</code> and <code>-X</code> options for controlling name matching behavior.</dd>
-<dt><code>-R</code><i> name, </i><code>&#8211;renewable_by</code><i> name</i></dt>
+<dt><code>-R</code><i> name, </i><code>--renewable_by</code><i> name</i></dt>
 <dd> Allow the specified entity to renew credentials. See <code>-x</code> and <code>-X</code> options for controlling name matching behavior.</dd>
-<dt><code>-Z</code><i> name, </i><code>&#8211;retrievable_by_cert</code><i> name</i></dt>
+<dt><code>-Z</code><i> name, </i><code>--retrievable_by_cert</code><i> name</i></dt>
 <dd> Allow the specified entity to retrieve credentials without a passphrase. See <code>-x</code> and <code>-X</code> options for controlling name matching behavior.</dd>
-<dt><code>-x, &#8211;regex_dn_match</code></dt>
+<dt><code>-x, --regex_dn_match</code></dt>
 <dd> Specifies that names used with following options <code>-r</code>, <code>-E</code>, <code>-R</code>, and <code>-Z</code> will be matched against the full certificate subject distinguished name (DN) according to <code>REGULAR EXPRESSIONS</code> in <code><a href="/docs/linux/man/5-myproxy-server-config/">myproxy-server.config</a></code>(5).</dd>
-<dt><code>-X, &#8211;match_cn_only</code></dt>
+<dt><code>-X, --match_cn_only</code></dt>
 <dd> Specifies that names used with following options <code>-r</code>, <code>-E</code>, <code>-R</code>, and <code>-Z</code> will be matched against the certificate subject common name (CN) according to <code>REGULAR EXPRESSIONS</code> in <code><a href="/docs/linux/man/5-myproxy-server-config/">myproxy-server.config</a></code>(5). For example, if an argument of <code>-r </code> &quot;Jim Basney&quot; is specified, then the resulting policy will be &quot;*/CN=Jim Basney&quot;. This is the default behavior.</dd>
-<dt><code>-k</code><i> name, </i><code>&#8211;credname</code><i> name</i></dt>
+<dt><code>-k</code><i> name, </i><code>--credname</code><i> name</i></dt>
 <dd> Specifies the credential name.</dd>
-<dt><code>-K</code><i> description, </i><code>&#8211;creddesc</code><i> description</i></dt>
+<dt><code>-K</code><i> description, </i><code>--creddesc</code><i> description</i></dt>
 <dd> Specifies credential description.</dd>
-<dt></dt></dl>
+</dl>
 <h2>EXIT STATUS</h2>
 <dd> 0 on success, &gt;0 on error</dd>
 <h2>FILES</h2>
 <dl>
 <dt><i>~/.globus/usercert.pem</i></dt>
-<dd> Default location of the certificate to be stored on the <code>myproxy-server</code>. Use the <code>&#8211;certfile</code> option to override.</dd>
+<dd> Default location of the certificate to be stored on the <code>myproxy-server</code>. Use the <code>--certfile</code> option to override.</dd>
 <dt><i>~/.globus/userkey.pem</i></dt>
-<dd> Default location of the private key to be stored on the <code>myproxy-server</code>. Use the <code>&#8211;keyfile</code> option to override.</dd>
-<dt><code>-T, &#8211;trustroots</code></dt>
+<dd> Default location of the private key to be stored on the <code>myproxy-server</code>. Use the <code>--keyfile</code> option to override.</dd>
+<dt><code>-T, --trustroots</code></dt>
 <dd> Retrieve CA certificates directory from server (if available) to store in the location specified by the <code>X509_CERT_DIR</code> environment variable if set or <i>/etc/grid-security/certificates</i> if running as root or <i>~/.globus/certificates</i> if running as non-root.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>

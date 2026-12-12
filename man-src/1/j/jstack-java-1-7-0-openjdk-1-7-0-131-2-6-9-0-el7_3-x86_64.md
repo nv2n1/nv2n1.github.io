@@ -15,14 +15,12 @@ description: "jstack – Stack Trace"
 <h2>Parameters</h2>
 <p>Options are mutually exclusive. Option, if used, should follow immediately after the command name. See OPTIONS. </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>pid</dt>
 <dd>process id for which the stack trace is to be printed. The process must be a Java process. To get a list of Java processes running on a machine, <a href="/docs/linux/man/1-jps/">jps</a>(1) may be used.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>executable</dt>
 <dd>Java executable from which the core dump was produced. </dd>
 <dt>core</dt>

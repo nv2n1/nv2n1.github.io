@@ -4,6 +4,7 @@ name: "stdfunctionoperatorbool"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfunctionoperatorbool/"
+description: "std::function<R(Args...)>::operatorbool - std::function<R(Args...)>::operatorbool"
 ---
 
 std::function&lt;R(Args...)&gt;::operatorbool - std::function&lt;R(Args...)&gt;::operatorbool
@@ -52,6 +53,6 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;f1: Function is empty. Nothing to do. 
-&nbsp;<wbr>&nbsp;f2: Function is not empty! Calling function. 
-&nbsp;<wbr>&nbsp;This is the sample function!
+&nbsp;&nbsp;f1: Function is empty. Nothing to do. 
+&nbsp;&nbsp;f2: Function is not empty! Calling function. 
+&nbsp;&nbsp;This is the sample function!

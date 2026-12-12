@@ -25,7 +25,7 @@ description: "cmake-env-variables – CMake Environment Variables Reference"
 <h3>Cmake_Build_Parallel_Level</h3>
 <p>New in version 3.12. </p>
 <p> This is a CMake Environment Variable. Its initial value is taken from the calling process environment. </p>
-<p> Specifies the maximum number of concurrent processes to use when building using the <code>cmake &#8211;build</code> command line Build Tool Mode. </p>
+<p> Specifies the maximum number of concurrent processes to use when building using the <code>cmake --build</code> command line Build Tool Mode. </p>
 <p> If this variable is defined empty the native build tool&#8217;s default number is used.</p>
 <h3>Cmake_Build_Type</h3>
 <p>New in version 3.22. </p>
@@ -293,7 +293,7 @@ description: "cmake-env-variables – CMake Environment Variables Reference"
 <p>New in version 3.13. </p>
 <p> This is a CMake Environment Variable. Its initial value is taken from the calling process environment. </p>
 <p> Boolean environment variable that affects how <code>ctest</code> command output reports overall progress. When set to <code>1</code>, <code>TRUE</code>, <code>ON</code> or anything else that evaluates to boolean true, progress is reported by repeatedly updating the same line. This greatly reduces the overall verbosity, but is only supported when output is sent directly to a terminal. If the environment variable is not set or has a value that evaluates to false, output is reported normally with each test having its own start and end lines logged to the output. </p>
-<p> The <code>&#8211;progress</code> option to <code>ctest</code> overrides this environment variable if both are given.</p>
+<p> The <code>--progress</code> option to <code>ctest</code> overrides this environment variable if both are given.</p>
 <h3>Ctest_Use_Launchers_Default</h3>
 <p>This is a CMake Environment Variable. Its initial value is taken from the calling process environment. </p>
 <p> Initializes the <code>CTEST_USE_LAUNCHERS</code> variable if not already defined.</p>

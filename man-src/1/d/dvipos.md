@@ -22,27 +22,27 @@ description: "dvipos – compute positions in a DVI file"
 <p> and is suitable for including in a <code><a href="/docs/linux/man/1-tex/">tex</a></code>(1) or <code><a href="/docs/linux/man/1-pdftex/">pdftex</a></code>(1) auxilliary file, such as <i>document.tuo</i>, to be read in by the next run of the <code><a href="/docs/linux/man/1-tex/">tex</a></code>(1) or similar typesetting engine. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> print usage.</dd>
-<dt><code>-W, &#8211;warning</code></dt>
+<dt><code>-W, --warning</code></dt>
 <dd> print warnings.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> print verbose output.</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> print <code><a href="/docs/linux/man/1-dvitype/">dvitype</a></code>(1) debugging data.</dd>
-<dt><code>-s, &#8211;smashchars</code></dt>
+<dt><code>-s, --smashchars</code></dt>
 <dd> regard height and depth as zero.</dd>
-<dt><code>-o, &#8211;output=</code><i>FILE</i></dt>
+<dt><code>-o, --output=</code><i>FILE</i></dt>
 <dd> send all output to FILE. Without this option, output goes to stdout.</dd>
-<dt><code>-b, &#8211;bbox[=</code><i>FILE</i>]</dt>
+<dt><code>-b, --bbox[=</code><i>FILE</i>]</dt>
 <dd> send bounding box to FILE (default FILE is <i>infile.pos</i>).</dd>
-<dt><code>-f, &#8211;framed[=</code><i>BASE</i>]</dt>
-<dd> request copy of DVI file, <i>BASE.dvi</i>, with bounding boxes <code>framed</code> (default FILE is <i>infile_frames.dvi</i>). See the <code>&#8211;framesize</code> option.</dd>
-<dt><code>-m, &#8211;mag=</code><i>INT</i></dt>
+<dt><code>-f, --framed[=</code><i>BASE</i>]</dt>
+<dd> request copy of DVI file, <i>BASE.dvi</i>, with bounding boxes <code>framed</code> (default FILE is <i>infile_frames.dvi</i>). See the <code>--framesize</code> option.</dd>
+<dt><code>-m, --mag=</code><i>INT</i></dt>
 <dd> override <code><a href="/docs/linux/man/1-tex/">tex</a></code>(1) magnification by INT.</dd>
-<dt><code>-w, &#8211;framesize=</code><i>INT</i></dt>
+<dt><code>-w, --framesize=</code><i>INT</i></dt>
 <dd> set frame rule size by INT (default 6554 = .1pt).</dd>
-<dt><code>-p, &#8211;pages=</code><i>X:Y</i></dt>
+<dt><code>-p, --pages=</code><i>X:Y</i></dt>
 <dd> set page ranges from X to Y. </dd>
 </dl>
 <h2>USAGE</h2>

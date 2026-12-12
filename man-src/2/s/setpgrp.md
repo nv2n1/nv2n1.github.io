@@ -21,9 +21,8 @@ description: "setpgid, getpgid, setpgrp, getpgrp – set/get process group"
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>getpgid</code>():</p>
 <dl>
-<dt>
-</dt><dd> _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Since glibc 2.12:&nbsp;*/&nbsp;_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L</dd></dl>
+<dd> _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Since glibc 2.12:&nbsp;*/&nbsp;_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L</dd></dl>
 <p> <code>setpgrp</code>() (POSIX.1): </p>
 <pre><code>
 _XOPEN_SOURCE &amp;nbsp;
@@ -44,10 +43,10 @@ _XOPEN_SOURCE &amp;nbsp;
 <p> <code>getpgid</code>() returns the PGID of the process specified by <i>pid</i>. If <i>pid</i> is zero, the process ID of the calling process is used. (Retrieving the PGID of a process other than the caller is rarely necessary, and the POSIX.1 <code>getpgrp</code>() is preferred for that task.) </p>
 <p> The System V-style <code>setpgrp</code>(), which takes no arguments, is equivalent to <i>setpgid(0, 0)</i>. </p>
 <p> The BSD-specific <code>setpgrp</code>() call, which takes arguments <i>pid</i> and <i>pgid</i>, is a wrapper function that calls </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;setpgid(pid, pgid) </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;setpgid(pid, pgid) </p>
 <p> Since glibc 2.19, the BSD-specific <code>setpgrp</code>() function is no longer exposed by <i>&lt;unistd.h&gt;</i>; calls should be replaced with the <code>setpgid</code>() call shown above. </p>
 <p> The BSD-specific <code>getpgrp</code>() call, which takes a single <i>pid</i> argument, is a wrapper function that calls </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;getpgid(pid) </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;getpgid(pid) </p>
 <p> Since glibc 2.19, the BSD-specific <code>getpgrp</code>() function is no longer exposed by <i>&lt;unistd.h&gt;</i>; calls should be replaced with calls to the POSIX.1 <code>getpgrp</code>() which takes no arguments (if the intent is to obtain the caller&#8217;s PGID), or with the <code>getpgid</code>() call shown above.</p>
 <h2>RETURN VALUE</h2>
 <p> On success, <code>setpgid</code>() and <code>setpgrp</code>() return zero. On error, -1 is returned, and <i>errno</i> is set appropriately. </p>

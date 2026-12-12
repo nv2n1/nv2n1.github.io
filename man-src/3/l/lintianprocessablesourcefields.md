@@ -37,9 +37,8 @@ description: "Lintian::Processable::Source::Fields – Lintian interface to sour
 <p> If FIELD is not given, return a hashref mapping field names to their values (in this case, DEFAULT is ignored). This hashref should not be modified. </p>
 <p> If PACKAGE is not a binary built from this source, this returns DEFAULT.</p>
 <dt>load_debian_control</dt>
-<dd>
-</dd><dt>binaries_data =item binary_names =item binary_fields =item source_fields</dt>
-<dd></dd></dl>
+<dt>binaries_data =item binary_names =item binary_fields =item source_fields</dt>
+</dl>
 <h2>Author</h2>
 <p>Originally written by Russ Allbery &lt;rra [at] debian.org&gt; for Lintian. Amended by Felix Lechner &lt;felix.lechner [at] lease-up.com&gt; for Lintian.</p>
 <h2>See Also</h2>

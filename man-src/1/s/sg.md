@@ -18,24 +18,19 @@ description: "sg – execute command as different group ID"
 <p> The following configuration variables in /etc/login.defs change the behavior of this tool: </p>
 <p> <code>SYSLOG_SG_ENAB</code> (boolean)</p>
 <dl>
-<dt>
-</dt><dd> Enable &quot;syslog&quot; logging of <code>sg</code> activity.</dd></dl>
+<dd> Enable &quot;syslog&quot; logging of <code>sg</code> activity.</dd></dl>
 <h2>FILES</h2>
 <p> /etc/passwd</p>
 <dl>
-<dt>
-</dt><dd> User account information.</dd></dl>
+<dd> User account information.</dd></dl>
 <p> /etc/shadow</p>
 <dl>
-<dt>
-</dt><dd> Secure user account information.</dd></dl>
+<dd> Secure user account information.</dd></dl>
 <p> /etc/group</p>
 <dl>
-<dt>
-</dt><dd> Group account information.</dd></dl>
+<dd> Group account information.</dd></dl>
 <p> /etc/gshadow</p>
 <dl>
-<dt>
-</dt><dd> Secure group account information.</dd></dl>
+<dd> Secure group account information.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-id/">id</a></code>(1), <code><a href="/docs/linux/man/1-login/">login</a></code>(1), <code><a href="/docs/linux/man/1-newgrp/">newgrp</a></code>(1), <code><a href="/docs/linux/man/1-su/">su</a></code>(1), <code><a href="/docs/linux/man/1-gpasswd/">gpasswd</a></code>(1), <code><a href="/docs/linux/man/5-group/">group</a></code>(5), <code><a href="/docs/linux/man/5-gshadow/">gshadow</a></code>(5). </p>

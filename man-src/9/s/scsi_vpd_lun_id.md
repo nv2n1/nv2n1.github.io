@@ -13,8 +13,7 @@ description: "scsi_vpd_lun_id – return a unique device identification"
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI device</dd></dl>
+<dd>SCSI device</dd></dl>
 <p> <i>id</i></p>
 <dl>
 <dd>buffer for the identification</dd></dl>

@@ -33,7 +33,7 @@ description: "QwtColorMap –"
 <dd>QImage::Format_Indexed8 </dd>
 <dt>&bull;</dt>
 <dd>QImage::Format_ARGB32 </dd>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>QwtPlotSpectrogram</code>, <code>QwtScaleWidget</code></dd></dl>

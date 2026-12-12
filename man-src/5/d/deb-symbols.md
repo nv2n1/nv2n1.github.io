@@ -18,7 +18,7 @@ description: "deb-symbols – Debian's extended shared library information file"
 &nbsp;[&#8230;]<br/>
 &nbsp;[*&nbsp;<i>field-name</i>:&nbsp;<i>field-value</i>]<br/>
 &nbsp;[&#8230;]<br/>
-&nbsp;<wbr>&nbsp;<i>symbol</i>&nbsp;<i>minimal-version</i>&nbsp;[<i>id-of-dependency-template</i>] </p>
+&nbsp;&nbsp;<i>symbol</i>&nbsp;<i>minimal-version</i>&nbsp;[<i>id-of-dependency-template</i>] </p>
 <p> The <i>library-soname</i> is exactly the value of the SONAME field as exported by <code><a href="/docs/linux/man/1-objdump/">objdump</a></code>(1). A <i>dependency-template</i> is a dependency where <i>#MINVER#</i> is dynamically replaced either by a version check like &#8220;(&gt;= <i>minimal-version</i>)&#8221; or by nothing (if an unversioned dependency is deemed sufficient). </p>
 <p> Each exported <i>symbol</i> (listed as <i>name</i>@<i>version</i>, with <i>version</i> being &#8220;Base&#8221; if the library is not versioned) is associated to a <i>minimal-version</i> of its dependency template (the main dependency template is always used and will end up being combined with the dependency template referenced by <i>id-of-dependency-template</i> if present). The first alternative dependency template is numbered 1, the second one 2, etc. Each column is separated by exactly a single whitespace. </p>
 <p> Each entry for a library can also have some fields of meta-information. Those fields are stored on lines starting with an asterisk. Currently, the only valid fields are:</p>

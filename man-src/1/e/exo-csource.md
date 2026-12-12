@@ -17,36 +17,29 @@ description: "exo-csource – C code generation utility for arbitrary data"
 <p> <code>exo-csource</code></p>
 <dd>is a small utility that generates C code containing arbitrary data, useful for compiling texts or other data directly into programs.</dd>
 <h2>INVOCATION</h2>
-<p> <code>exo-csource</code> either takes as input one file name to generate code for, or, using the <code>&#8211;build-list</code> option, a list of (<i>name</i>, <i>file</i>) pairs to generate code for a list of images into named variables.</p>
+<p> <code>exo-csource</code> either takes as input one file name to generate code for, or, using the <code>--build-list</code> option, a list of (<i>name</i>, <i>file</i>) pairs to generate code for a list of images into named variables.</p>
 <h3>Options</h3>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Print brief help and exit.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<dd> Print brief help and exit.</dd></dl>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print version information and exit.</dd></dl>
-<p> <code>&#8211;extern</code></p>
+<dd> Print version information and exit.</dd></dl>
+<p> <code>--extern</code></p>
 <dl>
-<dt>
-</dt><dd> Generate extern symbols.</dd></dl>
-<p> <code>&#8211;static</code></p>
+<dd> Generate extern symbols.</dd></dl>
+<p> <code>--static</code></p>
 <dl>
-<dt>
-</dt><dd> Generate static symbols (default).</dd></dl>
-<p> <code>&#8211;name=identifier</code></p>
+<dd> Generate static symbols (default).</dd></dl>
+<p> <code>--name=identifier</code></p>
 <dl>
-<dt>
-</dt><dd> Specifies the <i>identifier</i> name (prefix) for the generated variables (only used if <code>&#8211;build-list</code> was not specified as well).</dd></dl>
-<p> <code>&#8211;build-list</code></p>
+<dd> Specifies the <i>identifier</i> name (prefix) for the generated variables (only used if <code>--build-list</code> was not specified as well).</dd></dl>
+<p> <code>--build-list</code></p>
 <dl>
-<dt>
-</dt><dd> Enables (<i>name</i>, <i>file</i>) pair parsing mode.</dd></dl>
-<p> <code>&#8211;output=identifier</code></p>
+<dd> Enables (<i>name</i>, <i>file</i>) pair parsing mode.</dd></dl>
+<p> <code>--output=identifier</code></p>
 <dl>
-<dt>
-</dt><dd> Prints the output to <i>identifier</i> instead of stdout (only used if <code>&#8211;build-list</code> was not specified as well).</dd></dl>
+<dd> Prints the output to <i>identifier</i> instead of stdout (only used if <code>--build-list</code> was not specified as well).</dd></dl>
 <h2>SEE ALSO</h2>
 <p> The <code>gdk-pixbuf-csource</code> utility which ships with the Gtk+ distribution, available from m[blue]<code><a rel="nofollow" href="http://www.gtk.org">www.gtk.org</a></code>m[][1].</p>
 <h2>AUTHOR</h2>
@@ -57,6 +50,5 @@ description: "exo-csource – C code generation utility for arbitrary data"
 <dt> 1.</dt>
 <dd> <a rel="nofollow" href="http://www.gtk.org">www.gtk.org</a></dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.gtk.org">http://www.gtk.org</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.gtk.org">http://www.gtk.org</a></dd></dl>
 </dl>

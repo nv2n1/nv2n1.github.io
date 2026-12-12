@@ -5,6 +5,7 @@ name: "hivexget"
 section: "1"
 letter: "h"
 url: "/docs/linux/man/1-hivexget/"
+description: "hivexget - Get subkey from a Windows Registry binary \"hive\" file"
 ---
 
 hivexget - Get subkey from a Windows Registry binary &quot;hive&quot; file 

@@ -14,8 +14,7 @@ description: "list_for_each_prev_safe – iterate over a list backwards safe aga
 <h2>Arguments</h2>
 <p><i>pos</i></p>
 <dl>
-<dd>
-</dd><dd>the struct list_head to use as a loop cursor.</dd></dl>
+<dd>the struct list_head to use as a loop cursor.</dd></dl>
 <p> <i>n</i></p>
 <dl>
 <dd>another struct list_head to use as temporary storage</dd></dl>

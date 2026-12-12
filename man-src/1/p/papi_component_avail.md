@@ -5,6 +5,7 @@ name: "papi_component_avail"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-papi_component_avail/"
+description: "papi_component_avail - papi_component_avail utility. file component.c"
 ---
 
 papi_component_avail - papi_component_avail utility. 

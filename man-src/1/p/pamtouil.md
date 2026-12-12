@@ -21,11 +21,11 @@ description: "pamtouil – convert a PNM or PNM/alpha image into a Motif UIL ico
 <dl>
 <dt><code>-name</code></dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr>Allows you to specify the prefix string which is printed in the<br/>
-&nbsp;<wbr>&nbsp;<wbr>resulting UIL output.&nbsp;<wbr>&nbsp;<wbr>If not specified, will default to the filename<br/>
-&nbsp;<wbr>&nbsp;<wbr>(without extension)&nbsp;<wbr>of the ppmfile argument.&nbsp;<wbr>&nbsp;<wbr>If&nbsp;<wbr><code>-name</code>&nbsp;<wbr>is not<br/>
-&nbsp;<wbr>&nbsp;<wbr>specified and no ppmfile is specified&nbsp;<wbr>(i.e. piped input), the<br/>
-&nbsp;<wbr>&nbsp;<wbr>prefix string will default to the string&nbsp;<wbr>&#8216;noname&#8217;. </dd>
+&nbsp;&nbsp;Allows you to specify the prefix string which is printed in the<br/>
+&nbsp;&nbsp;resulting UIL output.&nbsp;&nbsp;If not specified, will default to the filename<br/>
+&nbsp;&nbsp;(without extension)&nbsp;of the ppmfile argument.&nbsp;&nbsp;If&nbsp;<code>-name</code>&nbsp;is not<br/>
+&nbsp;&nbsp;specified and no ppmfile is specified&nbsp;(i.e. piped input), the<br/>
+&nbsp;&nbsp;prefix string will default to the string&nbsp;&#8216;noname&#8217;. </dd>
 </dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-pamstack/">pamstack</a></code>(1) </p>

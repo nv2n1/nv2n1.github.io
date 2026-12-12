@@ -4,6 +4,7 @@ name: "stdswapstdvalarray"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdswapstdvalarray/"
+description: "std::swap(std::valarray) - std::swap(std::valarray)"
 ---
 
 std::swap(std::valarray) - std::swap(std::valarray)
@@ -28,5 +29,5 @@ Constant.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps with another valarray 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps with another valarray 
 swap <i>(public member function)</i> 

@@ -4,6 +4,7 @@ name: "xmltvsupplement"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmltvsupplement/"
+description: "XMLTV::Supplement - Supplementary file loader for XMLTV grabbers"
 ---
 
 XMLTV::Supplement - Supplementary file loader for XMLTV grabbers 
@@ -24,7 +25,7 @@ XMLTV::Supplement - Supplementary file loader for XMLTV grabbers
 </dt><dd>Get the supplement file from a URL
 </dd><dt>GetSupplementDir
 </dt><dd>Get the base directory containing supplementary files. 
-e.g.&nbsp;<wbr><tt>$ENV</tt>{HOME}/.xmltv/supplement
+e.g.&nbsp;<tt>$ENV</tt>{HOME}/.xmltv/supplement
 </dd><dt>SetSupplementRoot
 </dt><dd>Set the root directory for loading supplementary files. 
  <pre> SetSupplementRoot( '/usr/share/xmltv' );

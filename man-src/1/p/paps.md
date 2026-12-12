@@ -16,37 +16,37 @@ description: "paps – UTF-8 to PostScript converter using Pango"
 <h2>OPTIONS</h2>
 <p> These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
 <dl>
-<dt><code>&#8211;landscape</code></dt>
+<dt><code>--landscape</code></dt>
 <dd> Landscape output. Default is portrait.</dd>
-<dt><code>&#8211;columns=cl</code></dt>
+<dt><code>--columns=cl</code></dt>
 <dd> Number of columns output. Default is 1.</dd>
-<dt><code>&#8211;font=desc</code></dt>
+<dt><code>--font=desc</code></dt>
 <dd> Set the font description. Default is Monospace 12.</dd>
-<dt><code>&#8211;rtl</code></dt>
+<dt><code>--rtl</code></dt>
 <dd> Do rtl layout.</dd>
-<dt><code>&#8211;paper ps</code></dt>
+<dt><code>--paper ps</code></dt>
 <dd> Choose paper size. Known paper sizes are legal, letter, a4. Default is A4.</dd>
-<dt><code>&#8211;bottom-margin=bm</code></dt>
+<dt><code>--bottom-margin=bm</code></dt>
 <dd> Set bottom margin in postscript points (1/72 inch). Default is 36.</dd>
-<dt><code>&#8211;top-margin=tm</code></dt>
+<dt><code>--top-margin=tm</code></dt>
 <dd> Set top margin. Default is 36.</dd>
-<dt><code>&#8211;left-margin=lm</code></dt>
+<dt><code>--left-margin=lm</code></dt>
 <dd> Set left margin. Default is 36.</dd>
-<dt><code>&#8211;right-margin=rm</code></dt>
+<dt><code>--right-margin=rm</code></dt>
 <dd> Set right margin. Default is 36.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>&#8211;header</code></dt>
+<dt><code>--header</code></dt>
 <dd> Draw page header for each page.</dd>
-<dt><code>&#8211;markup</code></dt>
+<dt><code>--markup</code></dt>
 <dd> Interpret the text as pango markup.</dd>
-<dt><code>&#8211;encoding=ENCODING</code></dt>
+<dt><code>--encoding=ENCODING</code></dt>
 <dd> Assume the documentation encoding is ENCODING.</dd>
-<dt><code>&#8211;lpi</code></dt>
+<dt><code>--lpi</code></dt>
 <dd> Set the lines per inch. This determines the line spacing.</dd>
-<dt><code>&#8211;cpi</code></dt>
+<dt><code>--cpi</code></dt>
 <dd> Set the characters per inch. This is an alternative method of specifying the font size.</dd>
-<dt><code>&#8211;stretch-chars</code></dt>
+<dt><code>--stretch-chars</code></dt>
 <dd> Indicates that characters should be stretched in the y-direction to fill up their vertical space. This is similar to the texttops behaviour.
 </dd></dl>
 <h2>AUTHOR</h2>

@@ -15,10 +15,8 @@ description: "bglprof – display call graph profile data for Bigloo programs"
 <p> <code>bglprof</code> is a front-end to the <code>gprof</code> program. Any option that applied to <code>gprof</code> suits for <code>bglprof</code>. <code>bglprof</code> reads an extra monitoring file, the <i>bmon.out</i> file. This file is generated when executing a program that has been linked by <code>Bigloo</code> making use of the <i>-p</i> option. See the <code>glprof</code> manual for an detailed documentation. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>
-</dt><dt><code>-v </code></dt>
-<dd>
-</dd><dd> verbose mode. </dd>
+<dt><code>-v </code></dt>
+<dd> verbose mode. </dd>
 </dl>
 <h2>EXAMPLE</h2>
 <p> Here is the sequence of commands to get a Bigloo profile: </p>

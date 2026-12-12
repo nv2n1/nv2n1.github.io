@@ -50,8 +50,7 @@ description: "XInitImage, XCreateImage, XGetPixel, XPutPixel, XSubImage, XAddPix
 <dt><i>ximage</i></dt>
 <dd>Specifies the image.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the x and y coordinates.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XInitImage</code> function initializes the internal image manipulation routines of an image structure, based on the values of the various structure members. All fields other than the manipulation routines must already be initialized. If the bytes_per_line member is zero, <code>XInitImage</code> will assume the image data is contiguous in memory and set the bytes_per_line member to an appropriate value based on the other members; otherwise, the value of bytes_per_line is not changed. All of the manipulation routines are initialized to functions that other Xlib image manipulation functions need to operate on the type of image specified by the rest of the structure. </p>

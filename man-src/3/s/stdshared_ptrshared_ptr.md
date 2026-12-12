@@ -4,6 +4,7 @@ name: "stdshared_ptrshared_ptr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_ptrshared_ptr/"
+description: "std::shared_ptr<T>::~shared_ptr - std::shared_ptr<T>::~shared_ptr"
 ---
 
 std::shared_ptr&lt;T&gt;::~shared_ptr - std::shared_ptr&lt;T&gt;::~shared_ptr
@@ -25,5 +26,5 @@ Unlike std::unique_ptr, the deleter of std::shared_ptr is invoked even if the ma
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;destroys a weak_ptr 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;destroys a weak_ptr 
 destructor <i>(public member function of std::weak_ptr&lt;T&gt;)</i> 

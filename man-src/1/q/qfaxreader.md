@@ -5,6 +5,7 @@ name: "qfaxreader"
 section: "1"
 letter: "q"
 url: "/docs/linux/man/1-qfaxreader/"
+description: "qfaxreader - A multipage TIFF/FAX viewer"
 ---
 
 qfaxreader - A multipage TIFF/FAX viewer
@@ -29,7 +30,7 @@ qfaxreader - A multipage TIFF/FAX viewer
  * AutoRefresh + notification for new facsimiles 
  * Aliases database for replacing faxes id's with real name 
  
-&nbsp;<wbr>&nbsp;<wbr>If you don't have gdbm or db library installed, this feature is disabled. 
+&nbsp;&nbsp;If you don't have gdbm or db library installed, this feature is disabled. 
  * Export in all format which your QT have support 
  * Experimental internationalization support 
  * CID support
@@ -53,15 +54,15 @@ qfaxreader - A multipage TIFF/FAX viewer
 <h2>CONTRIBUTIONS</h2>
 
  * Hans-Peter Jansen &lt;hpj [at] urpla.net&gt; 
-&nbsp;<wbr>some bugfixes and improvements in earlier versions of QFaxReader 
+&nbsp;some bugfixes and improvements in earlier versions of QFaxReader 
  * Aidan Van Dyk &lt;aidan [at] highrise.ca&gt; 
-&nbsp;<wbr>initial patch for CID support 
+&nbsp;initial patch for CID support 
  * Grant Parnell &lt;grant [at] everythinglinux.com.au&gt; 
-&nbsp;<wbr>donate to me a hdd with many Linux distributions 
+&nbsp;donate to me a hdd with many Linux distributions 
  * Ion-Mihai Tetcu &lt;itetcu [at] people.tecnik93.com&gt; 
-&nbsp;<wbr>FreeBSD port maintainer 
+&nbsp;FreeBSD port maintainer 
  * Stan Vasilyev &lt;stan.vasilyev [at] csun.edu&gt; 
-&nbsp;<wbr>Debian package maintainer 
+&nbsp;Debian package maintainer 
 
 <h2>THANKS TO</h2>
 
@@ -71,4 +72,4 @@ qfaxreader - A multipage TIFF/FAX viewer
 <h2>URL</h2>
 
  <a rel="nofollow" HREF="http://qfaxreader.sourceforge.net/">http://qfaxreader.sourceforge.net/</a> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;

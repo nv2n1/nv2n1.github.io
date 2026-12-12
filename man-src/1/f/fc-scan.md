@@ -5,6 +5,7 @@ name: "fc-scan"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fc-scan/"
+description: "fc-scan - scan font files or directories"
 ---
 
 fc-scan - scan font files or directories 
@@ -16,7 +17,7 @@ fc-scan - scan font files or directories
  <b>fc-scan</b> [ <b>-Vh</b> ] 
 
  
-&nbsp;[&nbsp;<b>&nbsp;[&nbsp;-f&nbsp;</b><i>format</i><b>&nbsp;]&nbsp;<wbr>&nbsp;[&nbsp;--format&nbsp;</b><i>format</i><b>&nbsp;]&nbsp;</b>&nbsp;]&nbsp;<wbr>&nbsp;[&nbsp;<b>--version</b>&nbsp;]&nbsp;<wbr>&nbsp;[&nbsp;<b>--help</b>&nbsp;]&nbsp;<wbr>&nbsp;<i>file</i><i>...</i>
+&nbsp;[&nbsp;<b>&nbsp;[&nbsp;-f&nbsp;</b><i>format</i><b>&nbsp;]&nbsp;&nbsp;[&nbsp;--format&nbsp;</b><i>format</i><b>&nbsp;]&nbsp;</b>&nbsp;]&nbsp;&nbsp;[&nbsp;<b>--version</b>&nbsp;]&nbsp;&nbsp;[&nbsp;<b>--help</b>&nbsp;]&nbsp;&nbsp;<i>file</i><i>...</i>
 
 <h2>DESCRIPTION</h2>
 

@@ -51,15 +51,13 @@ description: "hwloc_obj –"
 <p> The CPU set of allowed logical processors. This includes the CPUs contained in this object which are allowed for binding, i.e. passing them to the hwloc binding functions should not return permission errors. This is usually restricted by administration rules. Some of them may however be offline so binding to them may still not be possible, see online_cpuset. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Its value must not be changed, <code>hwloc_bitmap_dup()</code> must be used instead.</dd></dl>
+<dd> Its value must not be changed, <code>hwloc_bitmap_dup()</code> must be used instead.</dd></dl>
 <h3><code>hwloc_nodeset_t</code> hwloc_obj::allowed_nodeset</h3>
 <p> The set of allowed NUMA memory nodes. This includes the NUMA memory nodes contained in this object which are allowed for memory allocation, i.e. passing them to NUMA node-directed memory allocation should not return permission errors. This is usually restricted by administration rules. </p>
 <p> If there are no NUMA nodes in the machine, all the memory is close to this object, so allowed_nodeset is full. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Its value must not be changed, <code>hwloc_bitmap_dup()</code> must be used instead.</dd></dl>
+<dd> Its value must not be changed, <code>hwloc_bitmap_dup()</code> must be used instead.</dd></dl>
 <h3>unsigned hwloc_obj::arity</h3>
 <p> Number of children.</p>
 <h3>union <code>hwloc_obj_attr_u</code>* hwloc_obj::attr</h3>
@@ -70,22 +68,19 @@ description: "hwloc_obj –"
 <p> The complete CPU set of logical processors of this object,. This includes not only the same as the cpuset field, but also the CPUs for which topology information is unknown or incomplete, and the CPUs that are ignored when the <code>HWLOC_TOPOLOGY_FLAG_WHOLE_SYSTEM</code> flag is not set. Thus no corresponding PU object may be found in the topology, because the precise position is undefined. It is however known that it would be somewhere under this object. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Its value must not be changed, <code>hwloc_bitmap_dup()</code> must be used instead.</dd></dl>
+<dd> Its value must not be changed, <code>hwloc_bitmap_dup()</code> must be used instead.</dd></dl>
 <h3><code>hwloc_nodeset_t</code> hwloc_obj::complete_nodeset</h3>
 <p> The complete NUMA node set of this object,. This includes not only the same as the nodeset field, but also the NUMA nodes for which topology information is unknown or incomplete, and the nodes that are ignored when the <code>HWLOC_TOPOLOGY_FLAG_WHOLE_SYSTEM</code> flag is not set. Thus no corresponding NODE object may be found in the topology, because the precise position is undefined. It is however known that it would be somewhere under this object. </p>
 <p> If there are no NUMA nodes in the machine, all the memory is close to this object, so complete_nodeset is full. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Its value must not be changed, <code>hwloc_bitmap_dup()</code> must be used instead.</dd></dl>
+<dd> Its value must not be changed, <code>hwloc_bitmap_dup()</code> must be used instead.</dd></dl>
 <h3><code>hwloc_cpuset_t</code> hwloc_obj::cpuset</h3>
 <p> CPUs covered by this object. This is the set of CPUs for which there are PU objects in the topology under this object, i.e. which are known to be physically contained in this object and known how (the children path between this object and the PU objects). </p>
 <p> If the <code>HWLOC_TOPOLOGY_FLAG_WHOLE_SYSTEM</code> configuration flag is set, some of these CPUs may be offline, or not allowed for binding, see online_cpuset and allowed_cpuset. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Its value must not be changed, <code>hwloc_bitmap_dup()</code> must be used instead.</dd></dl>
+<dd> Its value must not be changed, <code>hwloc_bitmap_dup()</code> must be used instead.</dd></dl>
 <h3>unsigned hwloc_obj::depth</h3>
 <p> Vertical index in the hierarchy. If the topology is symmetric, this is equal to the parent depth plus one, and also equal to the number of parent/child links from the root object to here.</p>
 <h3>struct <code>hwloc_distances_s</code>** hwloc_obj::distances</h3>
@@ -116,14 +111,12 @@ description: "hwloc_obj –"
 <p> If there are no NUMA nodes in the machine, all the memory is close to this object, so nodeset is full. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Its value must not be changed, <code>hwloc_bitmap_dup()</code> must be used instead.</dd></dl>
+<dd> Its value must not be changed, <code>hwloc_bitmap_dup()</code> must be used instead.</dd></dl>
 <h3><code>hwloc_cpuset_t</code> hwloc_obj::online_cpuset</h3>
 <p> The CPU set of online logical processors. This includes the CPUs contained in this object that are online, i.e. draw power and can execute threads. It may however not be allowed to bind to them due to administration rules, see allowed_cpuset. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Its value must not be changed, <code>hwloc_bitmap_dup()</code> must be used instead.</dd></dl>
+<dd> Its value must not be changed, <code>hwloc_bitmap_dup()</code> must be used instead.</dd></dl>
 <h3>unsigned hwloc_obj::os_index</h3>
 <p> OS-provided physical index number. It is not guaranteed unique across the entire machine, except for PUs and NUMA nodes.</p>
 <h3>signed hwloc_obj::os_level</h3>

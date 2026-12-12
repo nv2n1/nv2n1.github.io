@@ -46,11 +46,11 @@ description: "mkfs.fat – create an MS-DOS FAT filesystem"
 <dd>Sets the message the user receives on attempts to boot this filesystem without having properly installed an operating system. The message file must not exceed 418 bytes once line feeds have been converted to carriage return-line feed combinations, and tabs have been expanded. If the filename is a hyphen (-), the text is taken from standard input.</dd>
 <dt><code>-M</code> <i>FAT-MEDIA-TYPE</i></dt>
 <dd>Specify the media type to be stored in the FAT boot sector. This value is usually 0xF8 for hard disks and is 0xF0 or a value from 0xF9 to 0xFF for floppies or partitions to be used for floppy emulation.</dd>
-<dt><code>&#8211;mbr</code>[=<i>y</i>|<i>yes</i>|<i>n</i>|<i>no</i>|<i>a</i>|<i>auto</i>]</dt>
+<dt><code>--mbr</code>[=<i>y</i>|<i>yes</i>|<i>n</i>|<i>no</i>|<i>a</i>|<i>auto</i>]</dt>
 <dd>Fill (fake) MBR table with disk signature one partition which starts at sector 0 (includes MBR itself) and spans whole disk device. It is needed only for non-removable disks used on Microsoft Windows systems and only when formatting whole unpartitioned disk. Location of the disk signature and partition table overlaps with the end of the first FAT sector (boot code location), therefore there is no additional space usage. Default is <i>auto</i> mode in which <code>mkfs.fat</code> put MBR table only for non-removable disks when formatting whole unpartitioned disk.</dd>
 <dt><code>-n</code> <i>VOLUME-NAME</i></dt>
 <dd>Sets the volume name (label) of the filesystem. The volume name can be up to 11 characters long. Supplying an empty string, a string consisting only of white space or the string &quot;NO NAME&quot; as <i>VOLUME-NAME</i> has the same effect as not giving the <code>-n</code> option. The default is no label.</dd>
-<dt><code>&#8211;codepage</code>=<i>PAGE</i></dt>
+<dt><code>--codepage</code>=<i>PAGE</i></dt>
 <dd>Use DOS codepage <i>PAGE</i> to encode label. By default codepage 850 is used.</dd>
 <dt><code>-r</code> <i>ROOT-DIR-ENTRIES</i></dt>
 <dd>Select the minimal number of entries available in the root directory. The default is 112 or 224 for floppies and 512 for hard disks. Note that this is minimal number and it may be increased by <code>mkfs.fat</code> due to alignment of structures. See also <code>mkfs.fat</code> option <code>-a</code>.</dd>
@@ -62,13 +62,13 @@ description: "mkfs.fat – create an MS-DOS FAT filesystem"
 <dd>Specify the number of bytes per logical sector. Must be a power of 2 and greater than or equal to 512, i.e. 512, 1024, 2048, 4096, 8192, 16384, or 32768. Values larger than 4096 are not conforming to the FAT file system specification and may not work everywhere.</dd>
 <dt><code>-v</code></dt>
 <dd>Verbose execution.</dd>
-<dt><code>&#8211;offset</code> <i>SECTOR</i></dt>
+<dt><code>--offset</code> <i>SECTOR</i></dt>
 <dd>Write the filesystem at a specific sector into the device file. This is useful for creating a filesystem in a partitioned disk image without having to set up a loop device.</dd>
-<dt><code>&#8211;variant</code> <i>TYPE</i></dt>
+<dt><code>--variant</code> <i>TYPE</i></dt>
 <dd>Create a filesystem of variant <i>TYPE</i>. Acceptable values are <i>standard</i> and <i>atari</i> (in any combination of upper/lower case). See above under DESCRIPTION for the differences.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Display option summary and exit.</dd>
-<dt><code>&#8211;invariant</code></dt>
+<dt><code>--invariant</code></dt>
 <dd>Use constants for normally randomly generated or time based data such as volume ID and creation time. Multiple runs of <code>mkfs.fat</code> on the same device create identical results with this option. Its main purpose is testing <code>mkfs.fat</code>.</dd></dl>
 <h2>Bugs</h2>
 <p><code>mkfs.fat</code> can not create boot-able filesystems. This isn&#8217;t as easy as you might think at first glance for various reasons and has been discussed a lot already. <code>mkfs.fat</code> simply will not support it ;)</p>

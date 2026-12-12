@@ -7,7 +7,7 @@ url: "/docs/linux/man/8-bls/"
 description: "bls – Bacula's 'Tape LS'"
 ---
 
-<p>&nbsp;<wbr>bls &#8211; Bacula&#8217;s&nbsp;<wbr>&#8216;Tape LS&#8217;</p>
+<p>&nbsp;bls &#8211; Bacula&#8217;s&nbsp;&#8216;Tape LS&#8217;</p>
 <h2>Synopsis</h2>
 <p><code>bls</code> [<i>options</i>] <i>&lt;device-name&gt;</i></p>
 <h2>Description</h2>
@@ -17,17 +17,17 @@ description: "bls – Bacula's 'Tape LS'"
 <dl>
 <dt><code>-?</code></dt>
 <dd>Show version and usage of program.</dd>
-<dt><code>-b&nbsp;<wbr></code><i>bootstrap</i></dt>
+<dt><code>-b&nbsp;</code><i>bootstrap</i></dt>
 <dd>Specify a bootstrap file.</dd>
-<dt><code>-c&nbsp;<wbr></code><i>config</i></dt>
+<dt><code>-c&nbsp;</code><i>config</i></dt>
 <dd>Specify configuration file.</dd>
-<dt><code>-d&nbsp;<wbr></code><i>nn</i></dt>
+<dt><code>-d&nbsp;</code><i>nn</i></dt>
 <dd>Set debug level to <i>nn</i>.</dd>
 <dt><code>-dt</code></dt>
 <dd>Print timestamp in debug output</dd>
-<dt><code>-e&nbsp;<wbr>&lt;file&gt;</code></dt>
+<dt><code>-e&nbsp;&lt;file&gt;</code></dt>
 <dd>Specify exclude list file.</dd>
-<dt><code>-i&nbsp;<wbr></code><i>&lt;file&gt;</i></dt>
+<dt><code>-i&nbsp;</code><i>&lt;file&gt;</i></dt>
 <dd>Specify include list file.</dd>
 <dt><code>-j</code></dt>
 <dd>List jobs.</dd>
@@ -39,7 +39,7 @@ description: "bls – Bacula's 'Tape LS'"
 <dd>Dump label.</dd>
 <dt><code>-p</code></dt>
 <dd>Proceed in spite of errors.</dd>
-<dt><code>-V&nbsp;<wbr></code><i>volumes</i></dt>
+<dt><code>-V&nbsp;</code><i>volumes</i></dt>
 <dd>Specify volume names (separated by &#8216;|&#8217;).</dd>
 <dt><code>-v</code></dt>
 <dd>Set verbose mode.</dd></dl>

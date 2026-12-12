@@ -13,8 +13,7 @@ description: "d_alloc – allocate a dcache entry"
 <h2>Arguments</h2>
 <p><i>parent</i></p>
 <dl>
-<dd>
-</dd><dd>parent of entry to allocate</dd></dl>
+<dd>parent of entry to allocate</dd></dl>
 <p> <i>name</i></p>
 <dl>
 <dd>qstr of the name</dd></dl>

@@ -35,8 +35,7 @@ description: "Throughput Performance Plugin –"
 <p> This callback will be called when a transfer begins </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The client handle associated with this transfer<br/>
+<dd> <i>handle</i> The client handle associated with this transfer<br/>
  <i>user_specific</i> User argument passed to globus_ftp_client_throughput_plugin_init<br/>
  <i>source_url</i> source of the transfer (GLOBUS_NULL if &#8216;put&#8217;)<br/>
  <i>dest_url</i> dest of the transfer (GLOBUS_NULL if &#8216;get&#8217;)</dd></dl>
@@ -51,8 +50,7 @@ description: "Throughput Performance Plugin –"
 <p> This callback will be called upon transfer completion (successful or otherwise) </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The client handle associated with this transfer<br/>
+<dd> <i>handle</i> The client handle associated with this transfer<br/>
  <i>user_specific</i> User argument passed to globus_ftp_client_throughput_plugin_init<br/>
  <i>success</i> indicates whether this transfer completed successfully or was interrupted (by error or abort)</dd></dl>
 <p> <code>Returns:</code></p>
@@ -66,8 +64,7 @@ description: "Throughput Performance Plugin –"
 <p> This callback will be called with every performance callback that is received by the perf plugin. The first callback for each stripe_ndx will have an instantaneous_throughput based from the time the command was sent. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The client handle associated with this transfer<br/>
+<dd> <i>handle</i> The client handle associated with this transfer<br/>
  <i>user_specific</i> User argument passed to globus_ftp_client_throughput_plugin_init<br/>
  <i>bytes</i> The total number of bytes received on this stripe<br/>
  <i>instantaneous_throughput</i> Instanteous throughput on this stripe (bytes / sec)<br/>
@@ -78,8 +75,7 @@ description: "Throughput Performance Plugin –"
 <p> This callback will be called with every performance callback that is received by the perf plugin. The first callback for will have an instantaneous_throughput based from the time the command was sent. This callback will be called after the per_stripe_cb </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The client handle associated with this transfer<br/>
+<dd> <i>handle</i> The client handle associated with this transfer<br/>
  <i>user_specific</i> User argument passed to globus_ftp_client_throughput_plugin_init<br/>
  <i>bytes</i> The total number of bytes received on all stripes<br/>
  <i>instantaneous_throughput</i> Total instanteous throughput on all stripes (bytes / sec)<br/>
@@ -89,8 +85,7 @@ description: "Throughput Performance Plugin –"
 <p> This callback will be called when a copy of this plugin is made, it is intended to allow initialization of a new user_specific data </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>user_specific</i> this is user specific data either created by this copy method, or the value passed to init</dd></dl>
+<dd> <i>user_specific</i> this is user specific data either created by this copy method, or the value passed to init</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
 <dl>
@@ -104,8 +99,7 @@ description: "Throughput Performance Plugin –"
 <p> This callback will be called when a copy of this plugin is destroyed, it is intended to allow the user to free up any memory associated with the user specific data </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>user_specific</i> this is user specific data created by the copy method</dd></dl>
+<dd> <i>user_specific</i> this is user specific data created by the copy method</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
 <dl>
@@ -118,8 +112,7 @@ description: "Throughput Performance Plugin –"
 <p> Frees up memory associated with plugin </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> plugin previously initialized with init (above)</dd></dl>
+<dd> <i>plugin</i> plugin previously initialized with init (above)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
 <dl>
@@ -132,8 +125,7 @@ description: "Throughput Performance Plugin –"
 <p> Retrieve user specific pointer </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> plugin previously initialized with init (above)<br/>
+<dd> <i>plugin</i> plugin previously initialized with init (above)<br/>
  <i>user_specific</i> pointer to storage for user_specific pointer</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
@@ -150,8 +142,7 @@ description: "Throughput Performance Plugin –"
 <p> Use this function to initialize a throughput plugin. The throughput plugin sits on top of the perf_plugin. The only required param is &#8216;plugin&#8217;, all others may be GLOBUS_NULL </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> a pointer to a plugin type to be initialized<br/>
+<dd> <i>plugin</i> a pointer to a plugin type to be initialized<br/>
  <i>begin_cb</i> the callback to be called upon the start of a transfer<br/>
  <i>per_stripe_cb</i> the callback to be called every time updated throughput info is available for a given stripe<br/>
  <i>total_cb</i> the callback to be called every time updated throughput info is available for any stripe<br/>
@@ -172,8 +163,7 @@ description: "Throughput Performance Plugin –"
 <p> Use this to have the plugin make callbacks any time a copy of this plugin is being made. This will allow the user to keep state for different handles. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> plugin previously initialized with init (above)<br/>
+<dd> <i>plugin</i> plugin previously initialized with init (above)<br/>
  <i>copy_cb</i> func to be called when a copy is needed<br/>
  <i>destroy_cb</i> func to be called when a copy is to be destroyed</dd></dl>
 <p> <code>Returns:</code></p>

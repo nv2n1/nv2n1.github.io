@@ -18,18 +18,16 @@ description: "sgerfs.f –"
 <p> <code>SGERFS</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SGERFS improves the computed solution to a system of linear
  equations and provides error bounds and backward error estimates for
  the solution.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>TRANS</i> </dd>
+<dd> <i>TRANS</i> </dd>
 <pre>
           TRANS is CHARACTER*1
           Specifies the form of the system of equations:
@@ -132,26 +130,23 @@ IPIV is INTEGER array, dimension(N)
           = 0:  successful exit
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Internal Parameters: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   ITMAX is the maximum number of steps of iterative refinement.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 185 of file sgerfs.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

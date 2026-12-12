@@ -14,8 +14,7 @@ description: "hlist_for_each_entry_from – iterate over a hlist continuing from
 <h2>Arguments</h2>
 <p><i>pos</i></p>
 <dl>
-<dd>
-</dd><dd>the type * to use as a loop cursor.</dd></dl>
+<dd>the type * to use as a loop cursor.</dd></dl>
 <p> <i>member</i></p>
 <dl>
 <dd>the name of the hlist_node within the struct.</dd></dl>

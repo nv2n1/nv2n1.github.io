@@ -5,6 +5,7 @@ name: "indexdump"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-indexdump/"
+description: "indexdump - Show the content of the index file"
 ---
 
 indexdump - Show the content of the index file 

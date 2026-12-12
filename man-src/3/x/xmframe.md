@@ -139,8 +139,7 @@ description: "XmFrame — The Frame widget class"
 <dt><code>XmNshadowType</code></dt>
 <dd>Describes the drawing style for Frame. This resource can have the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmSHADOW_IN</code></dt>
 <dd>Draws Frame so that it appears inset. This means that the bottom shadow visuals and top shadow visuals are reversed.</dd>
 <dt><code>XmSHADOW_OUT</code></dt>
@@ -317,8 +316,7 @@ description: "XmFrame — The Frame widget class"
 <dt><code>XmNchildHorizontalAlignment</code></dt>
 <dd>Specifies the alignment of the title. This resource has the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmALIGNMENT_BEGINNING</code></dd>
 <dt> &bull;</dt>
@@ -332,8 +330,7 @@ description: "XmFrame — The Frame widget class"
 <dt><code>XmNchildVerticalAlignment</code></dt>
 <dd>Specifies the vertical alignment of the title text, or the title area in relation to the top shadow of the Frame.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmALIGNMENT_BASELINE_BOTTOM</code></dt>
 <dd>Causes the baseline of the title to align vertically with the top shadow of the Frame. In the case of a multi-line title, the baseline of the last line of text aligns vertically with the top shadow of the Frame.</dd>
 <dt><code>XmALIGNMENT_BASELINE_TOP</code></dt>
@@ -348,8 +345,7 @@ description: "XmFrame — The Frame widget class"
 <dt><code>XmNframeChildType</code></dt>
 <dd>Specifies whether a child is a title or work area. Frame supports a single title and/or work area child. The possible values are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmFRAME_TITLE_CHILD</code></dd>
 <dt> &bull;</dt>

@@ -15,8 +15,7 @@ description: "remote_startup – the xxQS_NAMExx remote startup mechanism"
 <p>An interactive <code>qlogin</code> session invoked by will show up in <code>qstat</code> with the default name <code>QLOGIN</code> unless changed by the <code>-N </code><i>name</i> option. The two entries <code>qlogin_daemon</code> and <code>qlogin_command</code> are responsible for establishing the communication to start such a session. </p>
 <p> The default is the value <code>builtin</code>, which will trigger an xxQS_NAME_Sxx internal communication method: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>qlogin_command</code></dt>
 <dd>builtin</dd>
 <dt><code>qlogin_daemon</code></dt>
@@ -25,8 +24,7 @@ description: "remote_startup – the xxQS_NAMExx remote startup mechanism"
 <p> In cases where you want a different communication method, it can also be set up for the formerly-used communication method based on <code>telnet</code>. Despite the fact that <code>telnet</code> is used, there is no need to have <code>telnetd</code> running all the time &#8211; xxQS_NAME_Sxx will start a unique one for each job, even when it&#8217;s from the same user, and telnet can stay disabled as a system service (whether under init or inetd). Only the file /etc/hosts.equiv needs to contain the name of the machines from where a should be allowed. This is often the head node of a cluster, or particular submit machines. Using telnet, the traffic is not encrypted, but that may be reasonable on a private subnet for the cluster, especially if xxQS_NAME_Sxx&#8217;s CSP security isn&#8217;t used to secure the system generally. </p>
 <p> To achieve this: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>qlogin_command</code></dt>
 <dd>/usr/bin/telnet</dd>
 <dt><code>qlogin_daemon</code></dt>
@@ -35,8 +33,7 @@ description: "remote_startup – the xxQS_NAMExx remote startup mechanism"
 <p> must be defined in The defined <code>qlogin_command</code> will then be called with two additional parameters: &#8216;HOST&#8217;, and &#8216;PORT&#8217; in exactly that order, which refer to the machine the <code>qlogin_command</code> should address and the port to be used. </p>
 <p> This can also be used to set up secure communication using <code>SSH</code> (which can also provide X and credential forwarding, as well as compression). In this case a small wrapper must be implemented, whose sole purpose is to swap the two given arguments and prepend <code>-p</code> to the port argument. A suitable one is installed as <i>$SGE_ROOT/util/resources/wrappers/qlogin_wrapper</i>: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>qlogin_command</code></dt>
 <dd>/opt/sge/util/resources/wrappers/qlogin_wrapper</dd>
 <dt><code>qlogin_daemon</code></dt>
@@ -46,8 +43,7 @@ description: "remote_startup – the xxQS_NAMExx remote startup mechanism"
 <p>An interactive <code>qrlogin</code> session invoked by <code>without</code> a command will show up in <code>qstat</code> having the default name <code>QRLOGIN</code> unless changed by the <code>-N </code><i>name</i> option. The two entries <code>rlogin_daemon</code> and <code>rlogin_command</code> are responsible for establishing the command to start such a session. </p>
 <p> The default is the value <code>builtin</code>, which will trigger an xxQS_NAME_Sxx internal communication method: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>rlogin_command</code></dt>
 <dd>builtin</dd>
 <dt><code>rlogin_daemon</code></dt>
@@ -56,8 +52,7 @@ description: "remote_startup – the xxQS_NAMExx remote startup mechanism"
 <p> In cases where you want a different communication method, it can follow the formerly-used communication method based on <code>rlogin</code>. As for telnet, rlogin can stay disabled as a system service (whether under init or inetd). Only the file /etc/hosts.equiv needs to contain the name of the machines from where a should be allowed. This is often the head node of a cluster, or particular submit machines. Using <code>rlogin</code>, the traffic is not encrypted, but that may be reasonable on a private subnet for the cluster, especially if xxQS_NAME_Sxx&#8217;s CSP security isn&#8217;t used to secure the system generally. </p>
 <p> To achieve this: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>rlogin_command</code></dt>
 <dd>$SGE_ROOT/utilbin/<i>$ARC</i>/rlogin</dd>
 <dt><code>rlogin_daemon</code></dt>
@@ -67,8 +62,7 @@ description: "remote_startup – the xxQS_NAMExx remote startup mechanism"
 <p> The defined <code>rlogin_command</code> will then be called with three additional parameters: &#8216;-p&#8217;,&#8217;PORT&#8217;, and &#8216;HOST&#8217; in exactly that order, which refer to the machine the <code>rlogin_command</code> should address, and the port to be used. </p>
 <p> This can also be used to set up a secure communication using <code>SSH</code>: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>rlogin_command</code></dt>
 <dd>/usr/bin/ssh</dd>
 <dt><code>rlogin_daemon</code></dt>
@@ -78,8 +72,7 @@ description: "remote_startup – the xxQS_NAMExx remote startup mechanism"
 <p>An interactive session for a remote command invoked by <code>with</code> a command will show up in <code>qstat</code> by default with name of the command issued, unless changed by the <code>-N </code><i>name</i> option. The two entries <code>rsh_daemon</code> and <code>rsh_command</code> are responsible for establishing the communication to start such a session. This startup method will also be used by the master task of a tightly integrated parallel job to start slave processes on other granted exechosts. </p>
 <p> The default is the value <code>builtin</code>, which will trigger an xxQS_NAME_Sxx internal communication method: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>rsh_command</code></dt>
 <dd>builtin</dd>
 <dt><code>rsh_daemon</code></dt>
@@ -88,8 +81,7 @@ description: "remote_startup – the xxQS_NAMExx remote startup mechanism"
 <p> In cases where you want a different communication method, it can also be set up for the formerly-used communication method based on <code>rsh</code>. As for telnet, rsh can stay disabled as a system service (whether under init or inetd). Only the file /etc/hosts.equiv needs to contain the name of the machines from where a should be allowed. This is often the head node of a cluster, or particular submit machines. Using <code>rsh</code>, the traffic is not encrypted, but that may be reasonable on a private subnet for the cluster, especially if xxQS_NAME_Sxx&#8217;s CSP security isn&#8217;t used to secure the system generally. </p>
 <p> To achieve this: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>rsh_command</code></dt>
 <dd>$SGE_ROOT/utilbin/<i>$ARC</i>/rsh</dd>
 <dt><code>rsh_daemon</code></dt>
@@ -99,8 +91,7 @@ description: "remote_startup – the xxQS_NAMExx remote startup mechanism"
 <p> The defined <code>rsh_command</code> will then be called with four additional parameters: &#8216;-n&#8217;, &#8216;-p&#8217;, &#8216;PORT&#8217;, and &#8216;HOST&#8217; in exactly that order, which refer to the machine the <code>rsh_command</code> should address and the port to be used. </p>
 <p> This can also be used to set up a secure communication using <code>SSH</code>: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>rsh_command</code></dt>
 <dd>/usr/bin/ssh</dd>
 <dt><code>rsh_daemon</code></dt>

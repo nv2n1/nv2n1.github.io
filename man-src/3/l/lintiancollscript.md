@@ -4,6 +4,7 @@ name: "lintiancollscript"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintiancollscript/"
+description: "Lintian::CollScript - Collection script handle"
 ---
 
 Lintian::CollScript - Collection script handle 
@@ -27,18 +28,18 @@ Lintian::CollScript - Collection script handle
 </dt><dd>Returns the absolute path to the collection script.
 </dd><dt>interface
 </dt><dd>The call interface for this collection script.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>exec
+</dd><dl COMPACT><dl COMPACT><dt>exec
 </dt><dd>The collection is run by invoking the script denoted by script_path with the proper arguments. 
  This is the default value.
 </dd><dt>perl-coll
 </dt><dd>The collection is implemented in Perl in such a way that it can be loaded into perl and run via the ``collect (PKG, TASK, DIR)'' method. 
- Collections that have the ``perl-coll'' can also be run as if they had the ``exec'' interface (see above).</dd></dl></dl><dl COMPACT><dd></dd></dl><dt>needs_info ([COND])
+ Collections that have the ``perl-coll'' can also be run as if they had the ``exec'' interface (see above).</dd></dl></dl><dl COMPACT></dl><dt>needs_info ([COND])
 </dt><dd>Returns a list of all items listed in the Needs-Info field. Neither the list nor its contents should be modified. 
 
  COND is optional and used to determine what conditions are true. If omitted, all ``extra'' dependencies are returned. Otherwise, only the dependencies required by COND are included. COND is a hashref and with the following key/values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>type
-</dt><dd>The value is a package type that determines which package type is being unpacked. This is used to determine if the condition for ``&lt;dep&gt; [&lt;type&gt;]'' relations are true or not.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt>is_type (TYPE)
+</dd><dl COMPACT><dl COMPACT><dt>type
+</dt><dd>The value is a package type that determines which package type is being unpacked. This is used to determine if the condition for ``&lt;dep&gt; [&lt;type&gt;]'' relations are true or not.</dd></dl></dl><dl COMPACT></dl><dt>is_type (TYPE)
 </dt><dd>Returns a truth value if this collection can be applied to a TYPE package.
 </dd><dt>collect (PKG, TASK, DIR)
-</dt><dd></dd></dl><h2>Author</h2>Originally written by Niels Thykier &lt;niels [at] thykier.net&gt; for Lintian.
+</dt></dl><h2>Author</h2>Originally written by Niels Thykier &lt;niels [at] thykier.net&gt; for Lintian.
 <h2>See Also</h2><i><a HREF="/docs/linux/man/1-lintian/">lintian</a></i>(1), <i>Lintian::Profile</i>(3), <i>Lintian::Tag::Info</i>(3)

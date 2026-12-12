@@ -4,6 +4,7 @@ name: "stdbad_typeidbad_typeid"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbad_typeidbad_typeid/"
+description: "std::bad_typeid::bad_typeid - std::bad_typeid::bad_typeid"
 ---
 
 std::bad_typeid::bad_typeid - std::bad_typeid::bad_typeid

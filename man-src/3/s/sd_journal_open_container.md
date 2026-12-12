@@ -13,11 +13,11 @@ description: "sd_journal_open, sd_journal_open_directory, sd_journal_open_files,
 #include &lt;systemd/sd-journal.h&gt;
 </pre>
 <dl COMPACT>
-<dt> <code>int sd_journal_open(sd_journal&nbsp;<wbr>**</code><i>ret</i><code>, int&nbsp;<wbr></code><i>flags</i><code>);</code></dt>
-<dt> <code>int sd_journal_open_directory(sd_journal&nbsp;<wbr>**</code><i>ret</i><code>, const char&nbsp;<wbr>*</code><i>path</i><code>, int&nbsp;<wbr></code><i>flags</i><code>);</code></dt>
-<dt> <code>int sd_journal_open_files(sd_journal&nbsp;<wbr>**</code><i>ret</i><code>, const char&nbsp;<wbr>**</code><i>paths</i><code>, int&nbsp;<wbr></code><i>flags</i><code>);</code></dt>
-<dt> <code>int sd_journal_open_container(sd_journal&nbsp;<wbr>**</code><i>ret</i><code>, const char&nbsp;<wbr>*</code><i>machine</i><code>, int&nbsp;<wbr></code><i>flags</i><code>);</code></dt>
-<dt> <code>void sd_journal_close(sd_journal&nbsp;<wbr>*</code><i>j</i><code>);</code></dt></dl>
+<dt> <code>int sd_journal_open(sd_journal&nbsp;**</code><i>ret</i><code>, int&nbsp;</code><i>flags</i><code>);</code></dt>
+<dt> <code>int sd_journal_open_directory(sd_journal&nbsp;**</code><i>ret</i><code>, const char&nbsp;*</code><i>path</i><code>, int&nbsp;</code><i>flags</i><code>);</code></dt>
+<dt> <code>int sd_journal_open_files(sd_journal&nbsp;**</code><i>ret</i><code>, const char&nbsp;**</code><i>paths</i><code>, int&nbsp;</code><i>flags</i><code>);</code></dt>
+<dt> <code>int sd_journal_open_container(sd_journal&nbsp;**</code><i>ret</i><code>, const char&nbsp;*</code><i>machine</i><code>, int&nbsp;</code><i>flags</i><code>);</code></dt>
+<dt> <code>void sd_journal_close(sd_journal&nbsp;*</code><i>j</i><code>);</code></dt></dl>
 <h2>Description</h2>
 <p> <code>sd_journal_open()</code></p>
 <dd>opens the log journal for reading. It will find all journal files automatically and interleave them automatically when reading. As first argument it takes a pointer to a <i>sd_journal</i> pointer, which on success will contain a journal context object. The second argument is a flags field, which may consist of the following flags ORed together: <code>SD_JOURNAL_LOCAL_ONLY</code> makes sure only journal files generated on the local machine will be opened. <code>SD_JOURNAL_RUNTIME_ONLY</code> makes sure only volatile journal files will be opened, excluding those which are stored on persistent storage. <code>SD_JOURNAL_SYSTEM</code> will cause journal files of system services and the kernel (in opposition to user session processes) to be opened. <code>SD_JOURNAL_CURRENT_USER</code> will cause journal files of the current user to be opened. If neither <code>SD_JOURNAL_SYSTEM</code> nor <code>SD_JOURNAL_CURRENT_USER</code> are specified, all journal file types will be opened. </dd>
@@ -33,7 +33,7 @@ description: "sd_journal_open, sd_journal_open_directory, sd_journal_open_files,
 <h2>Return Value</h2>
 <p> The <code>sd_journal_open()</code>, <code>sd_journal_open_directory()</code>, and <code>sd_journal_open_files()</code> calls return 0 on success or a negative errno-style error code. <code>sd_journal_close()</code> returns nothing.</p>
 <h2>Notes</h2>
-<p> The <code>sd_journal_open()</code>, <code>sd_journal_open_directory()</code> and <code>sd_journal_close()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<wbr><code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
+<p> The <code>sd_journal_open()</code>, <code>sd_journal_open_directory()</code> and <code>sd_journal_close()</code> interfaces are available as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
 <h2>History</h2>
 <p> <code>sd_journal_open()</code>, <code>sd_journal_close()</code>, <code>SD_JOURNAL_LOCAL_ONLY</code>, <code>SD_JOURNAL_RUNTIME_ONLY</code>, <code>SD_JOURNAL_SYSTEM_ONLY</code> were added in systemd-38. </p>
 <p> <code>sd_journal_open_directory()</code> was added in systemd-187. </p>

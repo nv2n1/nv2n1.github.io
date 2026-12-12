@@ -15,20 +15,20 @@ description: "mdoc export-html – Convert mdoc(5) XML to HTML."
 <p> <code>mdoc export-html</code> creates HTML files from the <code><a href="/docs/linux/man/5-mdoc/">mdoc</a></code>(5)-formatted documentation XML files within <i>DIRECTORIES</i>.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;default-template</code></dt>
+<dt><code>--default-template</code></dt>
 <dd> Writes the default XSLT used to <i>stdout</i>.</dd>
-<dt><code>&#8211;ext</code>=<i>EXTENSION</i></dt>
+<dt><code>--ext</code>=<i>EXTENSION</i></dt>
 <dd> The file extension to use for created files. </dd>
 <p> This defaults to <i>html</i>.</p>
-<dt><code>&#8211;force-update</code></dt>
+<dt><code>--force-update</code></dt>
 <dd> Always generate new files. If not specified, will only generate a new output file if the source documentation file is newer than the target output file.</dd>
-<dt><code>-o</code>, <code>&#8211;out</code>=<i>DIRECTORY</i></dt>
+<dt><code>-o</code>, <code>--out</code>=<i>DIRECTORY</i></dt>
 <dd> Write the created files within directory <i>DIRECTORY</i>.</dd>
-<dt><code>&#8211;template</code>=<i>FILE</i></dt>
+<dt><code>--template</code>=<i>FILE</i></dt>
 <dd> An XSLT file to use to generate the created files. </dd>
 <p> If not specified, uses the template produced by <i>&#8211;dump-template</i>. </p>
 <p> See the <i>TEMPLATE FORMAT</i> section below for more information.</p>
-<dt><code>&#8211;with-profile</code>=<i>PROFILE</i></dt>
+<dt><code>--with-profile</code>=<i>PROFILE</i></dt>
 <dd> Only process types and members within the .NET profile <i>PROFILE</i>. May be specified multiple times. If not specified, all types and members, regardless of version, are processed. </dd>
 <p> Valid profiles are: </p>
 <pre>
@@ -41,10 +41,10 @@ description: "mdoc export-html – Convert mdoc(5) XML to HTML."
         net_4_0
         silverlight
 </pre>
-<dt><code>&#8211;with-version</code>=<i>VERSION</i></dt>
+<dt><code>--with-version</code>=<i>VERSION</i></dt>
 <dd> Only process types and members within the assembly version <i>VERSION</i>. May be specified multiple times. If not specified, all types and members, regardless of version, are processed. </dd>
 <p> <i>VERSION</i> is an assembly version, e.g. 2.0.5.0.</p>
-<dt><code>-h</code>, <code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>-?</code>, <code>--help</code></dt>
 <dd> Display a help message and exit.</dd></dl>
 <h2>TEMPLATE FORMAT</h2>
 <p> The template file is an XSLT which needs to process the following input XML document: </p>
@@ -63,51 +63,29 @@ description: "mdoc export-html – Convert mdoc(5) XML to HTML."
 <dl>
 <dl>
 <dt><i>.CollectionTitle</i></dt>
-<dd>
-</dd><dt><i>.PageTitle</i></dt>
-<dd>
-</dd><dt><i>.Summary</i></dt>
-<dd>
-</dd><dt><i>.Signature</i></dt>
-<dd>
-</dd><dt><i>.Remarks</i></dt>
-<dd>
-</dd><dt><i>.Members</i></dt>
-<dd>
-</dd><dt><i>.Copyright</i></dt>
-<dd>
-</dd><dt><i>.Section</i></dt>
-<dd>
-</dd><dt><i>.SectionBox</i></dt>
-<dd>
-</dd><dt><i>.NamespaceName</i></dt>
-<dd>
-</dd><dt><i>.NamespaceSummary</i></dt>
-<dd>
-</dd><dt><i>.MemberName</i></dt>
-<dd>
-</dd><dt><i>.MemberSignature</i></dt>
-<dd>
-</dd><dt><i>.MemberBox</i></dt>
-<dd>
-</dd><dt><i>.Subsection</i></dt>
-<dd>
-</dd><dt><i>.SubsectionBox</i></dt>
-<dd>
-</dd><dt><i>.SignatureTable</i></dt>
-<dd>
-</dd><dt><i>.EnumerationsTable</i></dt>
-<dd>
-</dd><dt><i>.CodeExampleTable</i></dt>
-<dd>
-</dd><dt><i>.MembersListing</i></dt>
-<dd>
-</dd><dt><i>.TypesListing</i></dt>
-<dd>
-</dd><dt><i>.InnerSignatureTable</i></dt>
-<dd>
-</dd><dt><i>.TypePermissionsTable</i></dt>
-<dd></dd></dl>
+<dt><i>.PageTitle</i></dt>
+<dt><i>.Summary</i></dt>
+<dt><i>.Signature</i></dt>
+<dt><i>.Remarks</i></dt>
+<dt><i>.Members</i></dt>
+<dt><i>.Copyright</i></dt>
+<dt><i>.Section</i></dt>
+<dt><i>.SectionBox</i></dt>
+<dt><i>.NamespaceName</i></dt>
+<dt><i>.NamespaceSummary</i></dt>
+<dt><i>.MemberName</i></dt>
+<dt><i>.MemberSignature</i></dt>
+<dt><i>.MemberBox</i></dt>
+<dt><i>.Subsection</i></dt>
+<dt><i>.SubsectionBox</i></dt>
+<dt><i>.SignatureTable</i></dt>
+<dt><i>.EnumerationsTable</i></dt>
+<dt><i>.CodeExampleTable</i></dt>
+<dt><i>.MembersListing</i></dt>
+<dt><i>.TypesListing</i></dt>
+<dt><i>.InnerSignatureTable</i></dt>
+<dt><i>.TypePermissionsTable</i></dt>
+</dl>
 </dl>
 <h2>HTML LINKS</h2>
 <p> All members within the HTML file have an <i>id</i> attribute to permit linking to a specific member. The value of the <i>id</i> attribute is the String ID of the specified member. </p>
@@ -115,6 +93,6 @@ description: "mdoc export-html – Convert mdoc(5) XML to HTML."
 <h2>MAILING LISTS</h2>
 <dl>
 <dt>Visit <a rel="nofollow" href="http://lists.ximian.com/mailman/listinfo/mono-docs-list">http://lists.ximian.com/mailman/listinfo/mono-docs-list</a> for details.</dt>
-<dd></dd></dl>
+</dl>
 <h2>WEB SITE</h2>
 <p> Visit <a rel="nofollow" href="http://www.mono-project.com/docs/tools+libraries/tools/mdoc/">http://www.mono-project.com/docs/tools+libraries/tools/mdoc/</a> for details </p>

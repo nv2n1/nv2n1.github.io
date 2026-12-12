@@ -14,8 +14,7 @@ description: "vpSetCallback – define a callback function"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpSetCallback(</code><i>vpc, option, func</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>option;</i></dd>
 <dd>void <i>(*func)();</i></dd></dl>
 <h2>Arguments</h2>
@@ -32,8 +31,7 @@ description: "vpSetCallback – define a callback function"
 <dt>VP_GRAY_SHADE_FUNC</dt>
 <dd>The <i>func</i> argument is a shading callback function that produces a floating point grayscale pixel intensity. The function should be declared:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>void <i>func</i>(void *<i>voxel_ptr,</i> float *<i>i_ptr</i>,<br/>
  void *<i>client_data</i>);</dd></dl>
 <dl>
@@ -47,8 +45,7 @@ description: "vpSetCallback – define a callback function"
 <dt>VP_RGB_SHADE_FUNC</dt>
 <dd>The <i>func</i> argument is a shading callback function that produces a floating point RGB pixel intensity. The function should be declared:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>void <i>func</i>(void *<i>voxel_ptr,</i> float *<i>r_ptr</i>,<br/>
  float *<i>r_ptr</i>, float *<i>r_ptr</i>,<br/>
  void *<i>client_data</i>);</dd></dl>
@@ -67,8 +64,7 @@ description: "vpSetCallback – define a callback function"
 <dt>VP_MMAP_FUNC</dt>
 <dd>The <i>func</i> argument is a callback function that is called to memory map data from a file instead of copying the data into memory (see <a href="/docs/linux/man/3-vploadrawvolume/">vpLoadRawVolume</a>(3)). The function should be declared:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>void *<i>func</i>(int <i>fd,</i> unsigned <i>offset,</i><br/>
  void *<i>client_data</i>);</dd></dl>
 <dl>
@@ -82,8 +78,7 @@ description: "vpSetCallback – define a callback function"
 <dt>VP_STATUS_FUNC</dt>
 <dd>The <i>func</i> argument is a callback function that is called periodically during long-running operations such as during preprocessing of a volume. The function should be declared:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>void <i>func</i>(double <i>frac</i>, void *<i>client_data</i>);</dd></dl>
 <dl>
 <dt><i>frac</i></dt>
@@ -94,8 +89,7 @@ description: "vpSetCallback – define a callback function"
 <dt>VP_LOG_ALLOC_FUNC</dt>
 <dd>The <i>func</i> argument is a callback function that is called whenever VolPack allocates memory. The function should be declared:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>void <i>func</i>(void *<i>ptr,</i> int <i>size</i>, char *<i>use</i>,<br/>
  int <i>line</i>, char *<i>file</i>, void *<i>client_data</i>);</dd></dl>
 <dl>
@@ -115,8 +109,7 @@ description: "vpSetCallback – define a callback function"
 <dt>VP_LOG_FREE_FUNC</dt>
 <dd>The <i>func</i> argument is a callback function that is called whenever VolPack deallocates memory. The function should be declared:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>void <i>func</i>(void *<i>ptr</i>, void *<i>client_data</i>)</dd></dl>
 <dl>
 <dt><i>ptr</i></dt>

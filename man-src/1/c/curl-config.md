@@ -45,14 +45,14 @@ description: "curl-config – Get information about a libcurl installation"
 <dd> Outputs version information about the installed libcurl, in numerical mode. This outputs the version number, in hexadecimal, with 8 bits for each part: major, minor, and patch. So that libcurl 7.7.4 would appear as 070704 and libcurl 12.13.14 would appear as 0c0d0e&#8230; Note that the initial zero might be omitted. (This option was broken in the 7.15.0 release.)</dd></dl>
 <h2>EXAMPLES</h2>
 <p> What linker options do I need when I link with libcurl? </p>
-<p>&nbsp;<wbr>&nbsp;$&nbsp;curl-config &#8211;libs </p>
+<p>&nbsp;&nbsp;$&nbsp;curl-config &#8211;libs </p>
 <p> What compiler options do I need when I compile using libcurl functions? </p>
-<p>&nbsp;<wbr>&nbsp;$&nbsp;curl-config &#8211;cflags </p>
+<p>&nbsp;&nbsp;$&nbsp;curl-config &#8211;cflags </p>
 <p> How do I know if libcurl was built with SSL support? </p>
-<p>&nbsp;<wbr>&nbsp;$&nbsp;curl-config &#8211;feature | grep SSL </p>
+<p>&nbsp;&nbsp;$&nbsp;curl-config &#8211;feature | grep SSL </p>
 <p> What&#8217;s the installed libcurl version? </p>
-<p>&nbsp;<wbr>&nbsp;$&nbsp;curl-config &#8211;version </p>
+<p>&nbsp;&nbsp;$&nbsp;curl-config &#8211;version </p>
 <p> How do I build a single file with a one-line command? </p>
-<p>&nbsp;<wbr>&nbsp;$&nbsp;`curl-config &#8211;cc &#8211;cflags`&nbsp;-o example example.c&nbsp;`curl-config &#8211;libs`</p>
+<p>&nbsp;&nbsp;$&nbsp;`curl-config &#8211;cc &#8211;cflags`&nbsp;-o example example.c&nbsp;`curl-config &#8211;libs`</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-curl/">curl</a></code>(1) </p>

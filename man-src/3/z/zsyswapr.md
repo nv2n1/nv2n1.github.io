@@ -20,7 +20,7 @@ description: "zsyswapr.f –"
 <dd>
 <pre> ZSYSWAPR applies an elementary permutation on the rows and the columns of
  a symmetric matrix.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -51,7 +51,7 @@ description: "zsyswapr.f –"
 <p><i>I2</i> </p>
 <pre> I2 is INTEGER
  Index of the second row to swap</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -10,7 +10,7 @@ description: "pmParseInterval – convert interval string to timeval structure"
 <p><code>pmParseInterval</code> &#8211; convert interval string to <code>timeval</code> structure</p>
 <h2>C Synopsis</h2>
 <p><code> #include &lt;pcp/pmapi.h&gt; </p>
-<p> int pmParseInterval(const char *</code><i>string</i>, struct timeval *<i>rslt</i>, char&nbsp;<wbr>**<i>errmsg</i>); </p>
+<p> int pmParseInterval(const char *</code><i>string</i>, struct timeval *<i>rslt</i>, char&nbsp;**<i>errmsg</i>); </p>
 <p> cc &#8230; -lpcp</p>
 <h2>Description</h2>
 <p><code>pmParseInterval</code> parses the argument <i>string</i> specifying an interval of time and fills in the <code>tv_sec</code> and <code>tv_usec</code> components of the <i>rslt</i> structure to represent that interval. </p>

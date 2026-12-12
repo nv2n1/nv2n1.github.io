@@ -13,8 +13,7 @@ description: "irq_setup_alt_chip – Switch to alternative chip"
 <h2>Arguments</h2>
 <p><i>d</i></p>
 <dl>
-<dd>
-</dd><dd>irq_data for this interrupt</dd></dl>
+<dd>irq_data for this interrupt</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>Flow type to be initialized</dd></dl>

@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystempermissions"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystempermissions/"
+description: "std::experimental::filesystem::permissions - std::experimental::filesystem::permissions"
 ---
 
 std::experimental::filesystem::permissions - std::experimental::filesystem::permissions
@@ -78,13 +79,13 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Created file with permissions: rw-r--r-- 
-&nbsp;<wbr>&nbsp;After adding o+rwx and g+rwx: rwxrwxr--
+&nbsp;&nbsp;Created file with permissions: rw-r--r-- 
+&nbsp;&nbsp;After adding o+rwx and g+rwx: rwxrwxr--
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;identifies file system permissions 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;identifies file system permissions 
 perms <i>(enum)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;determines file attributes 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;determines file attributes 
 status determines file attributes, checking the symlink target 
 symlink_status <i>(function)</i> 

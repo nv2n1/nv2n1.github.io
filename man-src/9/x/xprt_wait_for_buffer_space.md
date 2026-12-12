@@ -13,8 +13,7 @@ description: "xprt_wait_for_buffer_space – wait for transport output buffer to
 <h2>Arguments</h2>
 <p><i>task</i></p>
 <dl>
-<dd>
-</dd><dd>task to be put to sleep</dd></dl>
+<dd>task to be put to sleep</dd></dl>
 <p> <i>action</i></p>
 <dl>
 <dd>function pointer to be executed after wait</dd></dl>

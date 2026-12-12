@@ -23,14 +23,12 @@ description: "hx509 error functions –"
 <p> Resets the error strings the hx509 context. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context.</dd></dl>
+<dd> <i>context</i> A hx509 context.</dd></dl>
 <h3>void hx509_err (hx509_contextcontext, intexit_code, interror_code, const char *fmt, &#8230;)</h3>
 <p> Print error message and fatally exit from error code </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context.<br/>
+<dd> <i>context</i> A hx509 context.<br/>
  <i>exit_code</i> exit() code from process.<br/>
  <i>error_code</i> Error code for the reason to exit.<br/>
  <i>fmt</i> format string with the exit message.<br/>
@@ -39,25 +37,21 @@ description: "hx509 error functions –"
 <p> Free error string returned by <code>hx509_get_error_string()</code>. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>str</i> error string to free.</dd></dl>
+<dd> <i>str</i> error string to free.</dd></dl>
 <h3>char * hx509_get_error_string (hx509_contextcontext, interror_code)</h3>
 <p> Get an error string from context associated with error_code. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context.<br/>
+<dd> <i>context</i> A hx509 context.<br/>
  <i>error_code</i> Get error message for this error code.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> error string, free with <code>hx509_free_error_string()</code>.</dd></dl>
+<dd> error string, free with <code>hx509_free_error_string()</code>.</dd></dl>
 <h3>void hx509_set_error_string (hx509_contextcontext, intflags, intcode, const char *fmt, &#8230;)</h3>
 <p> See <code>hx509_set_error_stringv()</code>. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context.<br/>
+<dd> <i>context</i> A hx509 context.<br/>
  <i>flags</i></dd>
 <dl>
 <dt>&bull;</dt>
@@ -69,8 +63,7 @@ description: "hx509 error functions –"
 <p> Add an error message to the hx509 context. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context.<br/>
+<dd> <i>context</i> A hx509 context.<br/>
  <i>flags</i></dd>
 <dl>
 <dt>&bull;</dt>

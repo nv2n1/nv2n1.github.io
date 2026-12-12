@@ -19,8 +19,7 @@ description: "DROP CONVERSION – remove a conversion"
 <dt><i>name</i></dt>
 <dd>The name of the conversion. The conversion name can be schema-qualified.</dd>
 <dt><code>CASCADE</code></dt>
-<dd>
-</dd><dt><code>RESTRICT</code></dt>
+<dt><code>RESTRICT</code></dt>
 <dd>These key words do not have any effect, since there are no dependencies on conversions.</dd></dl>
 <h2>Examples</h2>
 <p>To drop the conversion named myname: </p>

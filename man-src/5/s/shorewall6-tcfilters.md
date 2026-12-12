@@ -27,25 +27,25 @@ description: "tcfilters – shorewall6 u32/basic classifier rules file"
 <p> <code>CLASS</code> &#8211; <i>interface</i><code>:</code><i>class</i></p>
 <dl>
 <dd>The name or number of an interface defined in m[blue]<code>shorewall6-tcdevices</code>m[][1](5) followed by a <i>class</i> number defined for that interface in m[blue]<code>shorewall6-tcclasses</code>m[][2](5).</dd></dl>
-<p> <code>SOURCE</code> &#8211; {<code>&#8211;</code>|<i>address</i>|+<i>ipset</i>}</p>
+<p> <code>SOURCE</code> &#8211; {<code>--</code>|<i>address</i>|+<i>ipset</i>}</p>
 <dl>
 <dd>Source of the packet. May be a host or network <i>address</i>. DNS names are not allowed. Beginning with Shorewall 4.6.0, an ipset name (prefixed with &#8216;+&#8217;) may be used if your kernel and ip6tables have the Basic Ematchcapability and you set BASIC_FILTERS=Yes in m[blue]<code>shorewall6.conf (5)</code>m[][3]. The ipset name may optionally be followed by a number or a comma separated list of src and/or dst enclosed in square brackets ([&#8230;]). See m[blue]<code><a href="/docs/linux/man/5-shorewall6-ipsets/">shorewall6-ipsets</a>(5)</code>m[][4] for details.</dd></dl>
-<p> <code>DEST</code> &#8211; {<code>&#8211;</code>|<i>address</i>|+<i>ipset</i>}</p>
+<p> <code>DEST</code> &#8211; {<code>--</code>|<i>address</i>|+<i>ipset</i>}</p>
 <dl>
 <dd>Destination of the packet. May be a host or network <i>address</i>. DNS names are not allowed. Beginning with Shorewall 4.6.0, an ipset name (prefixed with &#8216;+&#8217;) may be used if your kernel and ip6tables have the Basic Ematch capability and you set BASIC_FILTERS=Yes in m[blue]<code>shorewall6.conf (5)</code>m[][3]. The ipset name may optionally be followed by a number or a comma separated list of src and/or dst enclosed in square brackets ([&#8230;]). See m[blue]<code><a href="/docs/linux/man/5-shorewall6-ipsets/">shorewall6-ipsets</a>(5)</code>m[][4] for details.</dd></dl>
-<p> <code>PROTO</code> &#8211; {<code>&#8211;</code>|{<i>protocol-number</i>|<i>protocol-name</i>|<code>all}</code>[,&#8230;]}</p>
+<p> <code>PROTO</code> &#8211; {<code>--</code>|{<i>protocol-number</i>|<i>protocol-name</i>|<code>all}</code>[,&#8230;]}</p>
 <dl>
 <dd>Protocol. </dd>
 <p> Beginning with Shorewall 4.5.12, this column can accept a comma-separated list of protocols.</dl>
-<p> <code>DPORT</code> &#8211; [<code>&#8211;</code>|<i>port-name-or-number</i>]</p>
+<p> <code>DPORT</code> &#8211; [<code>--</code>|<i>port-name-or-number</i>]</p>
 <dl>
 <dd>Optional destination Ports. A Port name (from <a href="/docs/linux/man/5-services/">services</a>(5)) or a <i>port number</i>; if the protocol is <code>icmp</code>, this column is interpreted as the destination icmp-type(s). </dd>
 <p> This column was formerly labelled DEST PORT(S).</dl>
-<p> <code>SPORT</code> &#8211; [<code>&#8211;</code>|<i>port-name-or-number</i>]</p>
+<p> <code>SPORT</code> &#8211; [<code>--</code>|<i>port-name-or-number</i>]</p>
 <dl>
 <dd>Optional source port. </dd>
 <p> This column was formerly labelled SOURCE PORT(S).</dl>
-<p> <code>TOS</code> &#8211; [<code>&#8211;</code>|<i>tos</i>]</p>
+<p> <code>TOS</code> &#8211; [<code>--</code>|<i>tos</i>]</p>
 <dl>
 <dd>Optional &#8211; specifies the value of the TOS field. The <i>tos</i> value can be any of the following: </dd>
 <dl>
@@ -63,10 +63,10 @@ description: "tcfilters – shorewall6 u32/basic classifier rules file"
 <dl>
 <dd>&bull; <i>hex-number</i>/<i>hex-number</i></dd></dl>
 <p> The <i>hex-number</i>s must be exactly two digits (e.g., 0x04)x.</dl>
-<p> <code>LENGTH</code> &#8211; [<code>&#8211;</code>|<i>number</i>]</p>
+<p> <code>LENGTH</code> &#8211; [<code>--</code>|<i>number</i>]</p>
 <dl>
 <dd>Optional. Must be a power of 2 between 32 and 8192 inclusive. Packets with a total length that is strictly less than the specified <i>number</i> will match the rule.</dd></dl>
-<p> <code>PRIORITY</code> &#8211; [<code>&#8211;</code>|<i>number</i>]</p>
+<p> <code>PRIORITY</code> &#8211; [<code>--</code>|<i>number</i>]</p>
 <dl>
 <dd>Added in Shorewall 4.5.8. Specifies the rule priority. The priority value must be &gt; 0 and &lt;= 65535. </dd>
 <p> When a <i>priority</i> is not given: </p>

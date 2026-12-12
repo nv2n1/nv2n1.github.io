@@ -4,6 +4,7 @@ name: "snd_dma_program"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_dma_program/"
+description: "snd_dma_program - program an ISA DMA transfer"
 ---
 
 snd_dma_program - program an ISA DMA transfer
@@ -15,7 +16,7 @@ snd_dma_program - program an ISA DMA transfer
 <h2>Arguments</h2>
 
 <i>dma</i>
-<dl><dd></dd><dd>the dma number</dd></dl>
+<dl><dd>the dma number</dd></dl>
  
 
  <i>addr</i>

@@ -13,8 +13,8 @@ description: "aa_getkey – return next keypress event from queue."
 <p> <code> #include &lt;aalib.h&gt; </p>
 <p> int aa_getkey<br/>
  (<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>aa_context *c,</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>int wait</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>aa_context *c,</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>int wait</p>
 <p> ); </code></p>
 <h2>PARAMETERS</h2>
 <dl>

@@ -23,8 +23,7 @@ description: "hx509 CMS/pkcs7 functions –"
 <p> Decode SignedData and verify that the signature is correct. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context.<br/>
+<dd> <i>context</i> A hx509 context.<br/>
  <i>flags</i><br/>
  <i>eContentType</i> the type of the data.<br/>
  <i>data</i> data to sign<br/>
@@ -40,8 +39,7 @@ description: "hx509 CMS/pkcs7 functions –"
 <p> Encrypt and encode EnvelopedData. The data is encrypted with a random key and the the random key is encrypted with the certificates private key. This limits what private key type can be used to RSA. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context.<br/>
+<dd> <i>context</i> A hx509 context.<br/>
  <i>flags</i> flags to control the behavior.</dd>
 <dl>
 <dt>&bull;</dt>
@@ -61,8 +59,7 @@ description: "hx509 CMS/pkcs7 functions –"
 <p> Extract data and parameteres from from the EnvelopedData. Also supports using detached EnvelopedData. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context.<br/>
+<dd> <i>context</i> A hx509 context.<br/>
  <i>certs</i> Certificate that can decrypt the EnvelopedData encryption key.<br/>
  <i>flags</i> HX509_CMS_UE flags to control the behavior.<br/>
  <i>data</i> pointer the structure the contains the DER/BER encoded EnvelopedData stucture.<br/>
@@ -75,21 +72,18 @@ description: "hx509 CMS/pkcs7 functions –"
 <p> Decode an ContentInfo and unwrap data and oid it. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>in</i> the encoded buffer.<br/>
+<dd> <i>in</i> the encoded buffer.<br/>
  <i>oid</i> type of the content.<br/>
  <i>out</i> data to be wrapped.<br/>
  <i>have_data</i> since the data is optional, this flags show dthe diffrence between no data and the zero length data.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> Returns an hx509 error code.</dd></dl>
+<dd> Returns an hx509 error code.</dd></dl>
 <h3>int hx509_cms_verify_signed (hx509_contextcontext, hx509_verify_ctxctx, unsigned intflags, const void *data, size_tlength, const heim_octet_string *signedContent, hx509_certspool, heim_oid *contentType, heim_octet_string *content, hx509_certs *signer_certs)</h3>
 <p> Decode SignedData and verify that the signature is correct. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>context</i> A hx509 context.<br/>
+<dd> <i>context</i> A hx509 context.<br/>
  <i>ctx</i> a hx509 verify context.<br/>
  <i>flags</i> to control the behaivor of the function.</dd>
 <dl>
@@ -114,13 +108,11 @@ description: "hx509 CMS/pkcs7 functions –"
 <p> Wrap data and oid in a ContentInfo and encode it. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>oid</i> type of the content.<br/>
+<dd> <i>oid</i> type of the content.<br/>
  <i>buf</i> data to be wrapped. If a NULL pointer is passed in, the optional content field in the ContentInfo is not going be filled in.<br/>
  <i>res</i> the encoded buffer, the result should be freed with der_free_octet_string().</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> Returns an hx509 error code.</dd></dl>
+<dd> Returns an hx509 error code.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for Heimdalx509library from the source code. </p>

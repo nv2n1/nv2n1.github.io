@@ -238,9 +238,9 @@ description: "perlvms – VMS-specific documentation for Perl"
 <dd> <p> While in principle the <code>&quot;fork&quot;</code> operator could be implemented via (and with the same rather severe limitations as) the CRTL <code>&quot;vfork()&quot;</code> routine, and while some internal support to do just that is in place, the implementation has never been completed, making <code>&quot;fork&quot;</code> currently unavailable. A true kernel <code>&quot;fork()&quot;</code> is expected in a future version of VMS, and the pseudo-fork based on interpreter threads may be available in a future version of Perl on VMS (see perlfork). In the meantime, use <code>&quot;system&quot;</code>, backticks, or piped filehandles to create subprocesses. </p>
  </dd>
 <dt>getpwent</dt>
-<dd>  </dd>
+
 <dt>getpwnam</dt>
-<dd>  </dd>
+
 <dt>getpwuid</dt>
 <dd> <p> These operators obtain the information described in perlfunc, if you have the privileges necessary to retrieve the named user&#8217;s UAF information via <code>&quot;sys$getuai&quot;</code>. If not, then only the <code>$name</code>, <code>$uid</code>, and <code>$gid</code> items are returned. The <code>$dir</code> item contains the login directory in VMS syntax, while the <code>$comment</code> item contains the login directory in Unix syntax. The <code>$gcos</code> item contains the owner field from the UAF record. The <code>$quota</code> item is not used. </p>
  </dd>
@@ -303,7 +303,7 @@ description: "perlvms – VMS-specific documentation for Perl"
 <dd> <p> The operation of the <code>%ENV</code> array depends on the translation of the logical name <i></i><i>PERL_ENV_TABLES</i><i></i>. If defined, it should be a search list, each element of which specifies a location for <code>%ENV</code> elements. If you tell Perl to read or set the element <code>&quot;$ENV{&quot;</code><i>name</i><code>&quot;}&quot;</code>, then Perl uses the translations of <i></i><i>PERL_ENV_TABLES</i><i></i> as follows: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>CRTL_ENV</dt>
 <dd> <p> This string tells Perl to consult the CRTL&#8216;s internal <code>&quot;environ&quot;</code> array of key-value pairs, using <i>name</i> as the key. In most cases, this contains only a few keys, but if Perl was invoked via the C <code>&quot;exec[lv]e()&quot;</code> function, as is the case for some embedded Perl applications or when running under a shell such as GNV bash, the <code>&quot;environ&quot;</code> array may have been populated by the calling program. </p>

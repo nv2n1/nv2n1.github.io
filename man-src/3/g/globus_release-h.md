@@ -4,6 +4,7 @@ name: "globus_release-h"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_release-h/"
+description: "globus_release.h - Relase Information."
 ---
 
 globus_release.h - 

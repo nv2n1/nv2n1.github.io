@@ -21,26 +21,25 @@ memory + sizeof(*note) + ALIGN_UP(note-&gt;n_namesz, 4);<br/>
 next_note = memory + sizeof(*note) +<br/>
 ALIGN_UP(note-&gt;n_namesz, 4) +<br/>
 ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char e_ident[EI_NIDENT];<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint16_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;e_type;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint16_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;e_machine;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;e_version;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ElfN_Addr&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;e_entry;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ElfN_Off&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;e_phoff;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ElfN_Off&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;e_shoff;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;e_flags;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint16_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;e_ehsize;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint16_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;e_phentsize;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint16_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;e_phnum;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint16_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;e_shentsize;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint16_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;e_shnum;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint16_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;e_shstrndx; } ElfN_Ehdr; The fields have the following meanings:</p>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char e_ident[EI_NIDENT];<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint16_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_type;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint16_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_machine;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_version;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;ElfN_Addr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_entry;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;ElfN_Off&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_phoff;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;ElfN_Off&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_shoff;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_flags;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint16_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_ehsize;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint16_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_phentsize;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint16_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_phnum;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint16_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_shentsize;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint16_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_shnum;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint16_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_shstrndx; } ElfN_Ehdr; The fields have the following meanings:</p>
 <dl>
 <dt><i>e_ident</i></dt>
 <dd>This array of bytes specifies how to interpret the file, independent of the processor or the file&#8217;s remaining contents. Within this array everything is named by macros, which start with the prefix <code>EI_</code> and may contain values which start with the prefix <code>ELF</code>. The following macros are defined:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>EI_MAG0</code></dt>
 <dd>The first byte of the magic number. It must be filled with <code>ELFMAG0</code>. (0: 0x7f)</dd>
 <dt><code>EI_MAG1</code></dt>
@@ -52,8 +51,7 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dt><code>EI_CLASS</code></dt>
 <dd>The fifth byte identifies the architecture for this binary:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ELFCLASSNONE</code></dt>
 <dd>This class is invalid.</dd>
 <dt><code>ELFCLASS32</code></dt>
@@ -64,8 +62,7 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dt><code>EI_DATA</code></dt>
 <dd>The sixth byte specifies the data encoding of the processor-specific data in the file. Currently, these encodings are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ELFDATANONE</code></dt>
 <dd>Unknown data format.</dd>
 <dt><code>ELFDATA2LSB</code></dt>
@@ -75,10 +72,8 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 </dl>
 <dt><code>EI_VERSION</code></dt>
 <dd>The seventh byte is the version number of the ELF specification:</dd>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>EV_NONE</code></dt>
 <dd>Invalid version.</dd>
 <dt><code>EV_CURRENT</code></dt>
@@ -87,8 +82,7 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dt><code>EI_OSABI</code></dt>
 <dd>The eighth byte identifies the operating system and ABI to which the object is targeted. Some fields in other ELF structures have flags and values that have platform-specific meanings; the interpretation of those fields is determined by the value of this byte. For example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ELFOSABI_NONE</code></dt>
 <dd>Same as ELFOSABI_SYSV</dd>
 <dt><code>ELFOSABI_SYSV</code></dt>
@@ -122,8 +116,7 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dt><i>e_type</i></dt>
 <dd>This member of the structure identifies the object file type:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ET_NONE</code></dt>
 <dd>An unknown type.</dd>
 <dt><code>ET_REL</code></dt>
@@ -138,8 +131,7 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dt><i>e_machine</i></dt>
 <dd>This member specifies the required architecture for an individual file. For example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>EM_NONE</code></dt>
 <dd>An unknown machine</dd>
 <dt><code>EM_M32</code></dt>
@@ -182,8 +174,7 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dt><i>e_version</i></dt>
 <dd>This member identifies the file version:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>EV_NONE</code></dt>
 <dd>Invalid version</dd>
 <dt><code>EV_CURRENT</code></dt>
@@ -205,8 +196,7 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dd>This member holds the number of entries in the program header table. Thus the product of <i>e_phentsize</i> and <i>e_phnum</i> gives the table&#8217;s size in bytes. If a file has no program header, <i>e_phnum</i> holds the value zero.</dd>
 <dd>If the number of entries in the program header table is larger than or equal to <code>PN_XNUM</code> (0xffff), this member holds <code>PN_XNUM</code> (0xffff) and the real number of entries in the program header table is held in the <i>sh_info</i> member of the initial entry in section header table. Otherwise, the <i>sh_info</i> member of the initial entry contains the value zero.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>PN_XNUM</code></dt>
 <dd>This is defined as 0xffff, the largest number <i>e_phnum</i> can have, specifying where the actual number of program headers is assigned.</dd></dl>
 </dl>
@@ -220,28 +210,27 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dd>If the index of section name string table section is larger than or equal to <code>SHN_LORESERVE</code> (0xff00), this member holds <code>SHN_XINDEX</code> (0xffff) and the real index of the section name string table section is held in the <i>sh_link</i> member of the initial entry in section header table. Otherwise, the <i>sh_link</i> member of the initial entry in section header table contains the value zero.</dd></dl>
 <h3>Program header (Phdr)</h3>
 <p>An executable or shared object file&#8217;s program header table is an array of structures, each describing a segment or other information the system needs to prepare the program for execution. An object file <i>segment</i> contains one or more <i>sections</i>. Program headers are meaningful only for executable and shared object files. A file specifies its own program header size with the ELF header&#8217;s <i>e_phentsize</i> and <i>e_phnum</i> members. The ELF program header is described by the type <i>Elf32_Phdr</i> or <i>Elf64_Phdr</i> depending on the architecture: typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;p_type;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf32_Off&nbsp;<wbr>&nbsp;p_offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf32_Addr p_vaddr;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf32_Addr p_paddr;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;p_filesz;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;p_memsz;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;p_flags;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;p_align; } Elf32_Phdr; typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;p_type;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;p_flags;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf64_Off&nbsp;<wbr>&nbsp;p_offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf64_Addr p_vaddr;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf64_Addr p_paddr;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint64_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;p_filesz;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint64_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;p_memsz;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint64_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;p_align; } Elf64_Phdr; The main difference between the 32-bit and the 64-bit program header lies in the location of the <i>p_flags</i> member in the total struct.</p>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;p_type;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Off&nbsp;&nbsp;p_offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Addr p_vaddr;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Addr p_paddr;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;p_filesz;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;p_memsz;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;p_flags;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;p_align; } Elf32_Phdr; typedef struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;p_type;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;p_flags;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf64_Off&nbsp;&nbsp;p_offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf64_Addr p_vaddr;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf64_Addr p_paddr;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint64_t&nbsp;&nbsp;&nbsp;p_filesz;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint64_t&nbsp;&nbsp;&nbsp;p_memsz;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint64_t&nbsp;&nbsp;&nbsp;p_align; } Elf64_Phdr; The main difference between the 32-bit and the 64-bit program header lies in the location of the <i>p_flags</i> member in the total struct.</p>
 <dl>
 <dt><i>p_type</i></dt>
 <dd>This member of the structure indicates what kind of segment this array element describes or how to interpret the array element&#8217;s information.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>PT_NULL</code></dt>
 <dd>The array element is unused and the other members&#8217; values are undefined. This lets the program header have ignored entries.</dd>
 <dt><code>PT_LOAD</code></dt>
@@ -274,8 +263,7 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dt><i>p_flags</i></dt>
 <dd>This member holds a bit mask of flags relevant to the segment:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>PF_X</code></dt>
 <dd>An executable segment.</dd>
 <dt><code>PF_W</code></dt>
@@ -302,34 +290,33 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dt><code>SHN_HIRESERVE</code></dt>
 <dd>This value specifies the upper bound of the range of reserved indices. The system reserves indices between <code>SHN_LORESERVE</code> and <code>SHN_HIRESERVE</code>, inclusive. The section header table does not contain entries for the reserved indices.</dd></dl>
 <p> The section header has the following structure: typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;sh_name;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;sh_type;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;sh_flags;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf32_Addr sh_addr;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf32_Off&nbsp;<wbr>&nbsp;sh_offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;sh_size;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;sh_link;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;sh_info;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;sh_addralign;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;sh_entsize; } Elf32_Shdr; typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;sh_name;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;sh_type;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint64_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;sh_flags;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf64_Addr sh_addr;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf64_Off&nbsp;<wbr>&nbsp;sh_offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint64_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;sh_size;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;sh_link;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;sh_info;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint64_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;sh_addralign;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint64_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;sh_entsize; } Elf64_Shdr; No real differences exist between the 32-bit and 64-bit section headers.</p>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;sh_name;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;sh_type;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;sh_flags;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Addr sh_addr;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Off&nbsp;&nbsp;sh_offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;sh_size;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;sh_link;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;sh_info;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;sh_addralign;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;sh_entsize; } Elf32_Shdr; typedef struct {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;sh_name;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;sh_type;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint64_t&nbsp;&nbsp;&nbsp;sh_flags;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf64_Addr sh_addr;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf64_Off&nbsp;&nbsp;sh_offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint64_t&nbsp;&nbsp;&nbsp;sh_size;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;sh_link;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;sh_info;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint64_t&nbsp;&nbsp;&nbsp;sh_addralign;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint64_t&nbsp;&nbsp;&nbsp;sh_entsize; } Elf64_Shdr; No real differences exist between the 32-bit and 64-bit section headers.</p>
 <dl>
 <dt><i>sh_name</i></dt>
 <dd>This member specifies the name of the section. Its value is an index into the section header string table section, giving the location of a null-terminated string.</dd>
 <dt><i>sh_type</i></dt>
 <dd>This member categorizes the section&#8217;s contents and semantics.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>SHT_NULL</code></dt>
 <dd>This value marks the section header as inactive. It does not have an associated section. Other members of the section header have undefined values.</dd>
 <dt><code>SHT_PROGBITS</code></dt>
@@ -364,8 +351,7 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dt><i>sh_flags</i></dt>
 <dd>Sections support one-bit flags that describe miscellaneous attributes. If a flag bit is set in <i>sh_flags</i>, the attribute is &quot;on&quot; for the section. Otherwise, the attribute is &quot;off&quot; or does not apply. Undefined attributes are set to zero.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>SHF_WRITE</code></dt>
 <dd>This section contains data that should be writable during process execution.</dd>
 <dt><code>SHF_ALLOC</code></dt>
@@ -434,7 +420,7 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dt><i>.note.ABI-tag</i></dt>
 <dd>This section is used to declare the expected run-time ABI of the ELF image. It may include the operating system name and its run-time versions. This section is of type <code>SHT_NOTE</code>. The only attribute used is <code>SHF_ALLOC</code>.</dd>
 <dt><i>.note.gnu.build-id</i></dt>
-<dd>This section is used to hold an ID that uniquely identifies the contents of the ELF image. Different files with the same build ID should contain the same executable content. See the <code>&#8211;build-id</code> option to the GNU linker (<code>ld</code> (1)) for more details. This section is of type <code>SHT_NOTE</code>. The only attribute used is <code>SHF_ALLOC</code>.</dd>
+<dd>This section is used to hold an ID that uniquely identifies the contents of the ELF image. Different files with the same build ID should contain the same executable content. See the <code>--build-id</code> option to the GNU linker (<code>ld</code> (1)) for more details. This section is of type <code>SHT_NOTE</code>. The only attribute used is <code>SHF_ALLOC</code>.</dd>
 <dt><i>.note.GNU-stack</i></dt>
 <dd>This section is used in Linux object files for declaring stack attributes. This section is of type <code>SHT_PROGBITS</code>. The only attribute used is <code>SHF_EXECINSTR</code>. This indicates to the GNU linker that the object file requires an executable stack.</dd>
 <dt><i>.note.openbsd.ident</i></dt>
@@ -461,19 +447,19 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <p>String table sections hold null-terminated character sequences, commonly called strings. The object file uses these strings to represent symbol and section names. One references a string as an index into the string table section. The first byte, which is index zero, is defined to hold a null byte (&#8216;\0&#8217;). Similarly, a string table&#8217;s last byte is defined to hold a null byte, ensuring null termination for all strings. </p>
 <p> An object file&#8217;s symbol table holds information needed to locate and relocate a program&#8217;s symbolic definitions and references. A symbol table index is a subscript into this array. </p>
 <p> typedef struct { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;st_name; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf32_Addr&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;st_value; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;st_size; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char st_info; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char st_other; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint16_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;st_shndx; } Elf32_Sym; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;st_name; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Addr&nbsp;&nbsp;&nbsp;&nbsp;st_value; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;st_size; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char st_info; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char st_other; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint16_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;st_shndx; } Elf32_Sym; </p>
 <p> typedef struct { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;st_name; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char st_info; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned char st_other; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint16_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;st_shndx; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf64_Addr&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;st_value; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint64_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;st_size; } Elf64_Sym; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;st_name; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char st_info; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned char st_other; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint16_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;st_shndx; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf64_Addr&nbsp;&nbsp;&nbsp;&nbsp;st_value; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint64_t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;st_size; } Elf64_Sym; </p>
 <p> The 32-bit and 64-bit versions have the same members, just in a different order. </p>
 <dl>
 <dt><i>st_name</i></dt>
@@ -489,7 +475,7 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dd> <p> This member specifies the symbol&#8217;s type and binding attributes: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>STT_NOTYPE</code></dt>
 <dd> <p> The symbol&#8217;s type is not defined. </p>
@@ -525,7 +511,7 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dd> <p> There are macros for packing and unpacking the binding and type fields: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>ELF32_ST_BIND(</code><i>info</i><code>)</code>, <code>ELF64_ST_BIND(</code><i>info</i><code>)</code></dt>
 <dd> <p> Extract a binding from an <i>st_info</i> value. </p>
@@ -541,7 +527,7 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dd> <p> This member defines the symbol visibility. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>STV_DEFAULT</code></dt>
 <dd> <p> Default symbol visibility rules. Global and weak symbols are available to other modules; references in the local module can be interposed by definitions in other modules. </p>
@@ -565,20 +551,20 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <p> Relocation is the process of connecting symbolic references with symbolic definitions. Relocatable files must have information that describes how to modify their section contents, thus allowing executable and shared object files to hold the right information for a process&#8217;s program image. Relocation entries are these data. </p>
 <p> Relocation structures that do not need an addend: </p>
 <p> typedef struct { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf32_Addr r_offset; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;r_info; } Elf32_Rel; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Addr r_offset; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;r_info; } Elf32_Rel; </p>
 <p> typedef struct { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf64_Addr r_offset; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint64_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;r_info; } Elf64_Rel; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf64_Addr r_offset; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint64_t&nbsp;&nbsp;&nbsp;r_info; } Elf64_Rel; </p>
 <p> Relocation structures that need an addend: </p>
 <p> typedef struct { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf32_Addr r_offset; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;r_info; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;r_addend; } Elf32_Rela; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Addr r_offset; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;r_info; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int32_t&nbsp;&nbsp;&nbsp;&nbsp;r_addend; } Elf32_Rela; </p>
 <p> typedef struct { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf64_Addr r_offset; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint64_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;r_info; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int64_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;r_addend; } Elf64_Rela; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf64_Addr r_offset; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint64_t&nbsp;&nbsp;&nbsp;r_info; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int64_t&nbsp;&nbsp;&nbsp;&nbsp;r_addend; } Elf64_Rela; </p>
 <dl>
 <dt><i>r_offset</i></dt>
 <dd> <p> This member gives the location at which to apply the relocation action. For a relocatable file, the value is the byte offset from the beginning of the section to the storage unit affected by the relocation. For an executable file or shared object, the value is the virtual address of the storage unit affected by the relocation. </p>
@@ -592,23 +578,23 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <h3>Dynamic tags (Dyn)</h3>
 <p> The <i>.dynamic</i> section contains a series of structures that hold relevant dynamic linking information. The <i>d_tag</i> member controls the interpretation of <i>d_un</i>. </p>
 <p> typedef struct { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf32_Sword&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;d_tag; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;union&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf32_Word d_val; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf32_Addr d_ptr; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;d_un; } Elf32_Dyn; extern Elf32_Dyn _DYNAMIC[]; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Sword&nbsp;&nbsp;&nbsp;&nbsp;d_tag; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;union&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Word d_val; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Addr d_ptr; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;d_un; } Elf32_Dyn; extern Elf32_Dyn _DYNAMIC[]; </p>
 <p> typedef struct { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf64_Sxword&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;d_tag; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;union&nbsp;{ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf64_Xword d_val; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf64_Addr&nbsp;<wbr>&nbsp;d_ptr; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;d_un; } Elf64_Dyn; extern Elf64_Dyn _DYNAMIC[]; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf64_Sxword&nbsp;&nbsp;&nbsp;&nbsp;d_tag; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;union&nbsp;{ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Elf64_Xword d_val; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Elf64_Addr&nbsp;&nbsp;d_ptr; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;d_un; } Elf64_Dyn; extern Elf64_Dyn _DYNAMIC[]; </p>
 <dl>
 <dt><i>d_tag</i></dt>
 <dd> <p> This member may have any of the following values: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>DT_NULL</code></dt>
 <dd> <p> Marks end of dynamic section </p>
@@ -709,21 +695,21 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <p> /* The buffer is pointing to the start of the section/segment */ note = memory; </p>
 <p> /* If the name is defined, it follows the note */ name = note-&gt;n_namesz == 0 ? NULL : memory + sizeof(*note); </p>
 <p> /* If the descriptor is defined, it follows the name <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;(with alignment)&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;(with alignment)&nbsp;*/ </p>
 <p> desc = note-&gt;n_descsz == 0 ? NULL : <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;memory&nbsp;+&nbsp;sizeof(*note)&nbsp;+&nbsp;ALIGN_UP(note-&gt;n_namesz, 4); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;memory&nbsp;+&nbsp;sizeof(*note)&nbsp;+&nbsp;ALIGN_UP(note-&gt;n_namesz, 4); </p>
 <p> /* The next note follows both (with alignment) */ next_note = memory + sizeof(*note) + <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ALIGN_UP(note-&gt;n_namesz, 4)&nbsp;+ <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ALIGN_UP(note-&gt;n_descsz, 4); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ALIGN_UP(note-&gt;n_namesz, 4)&nbsp;+ <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ALIGN_UP(note-&gt;n_descsz, 4); </p>
 <p> Keep in mind that the interpretation of <i>n_type</i> depends on the namespace defined by the <i>n_namesz</i> field. If the <i>n_namesz</i> field is not set (e.g., is 0), then there are two sets of notes: one for core files and one for all other ELF types. If the namespace is unknown, then tools will usually fallback to these sets of notes as well. </p>
 <p> typedef struct { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf32_Word n_namesz; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf32_Word n_descsz; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf32_Word n_type; } Elf32_Nhdr; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Word n_namesz; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Word n_descsz; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf32_Word n_type; } Elf32_Nhdr; </p>
 <p> typedef struct { <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf64_Word n_namesz; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf64_Word n_descsz; <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Elf64_Word n_type; } Elf64_Nhdr; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf64_Word n_namesz; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf64_Word n_descsz; <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Elf64_Word n_type; } Elf64_Nhdr; </p>
 <dl>
 <dt><i>n_namesz</i></dt>
 <dd> <p> The length of the name field in bytes. The contents will immediately follow this note in memory. The name is null terminated. For example, if the name is &quot;GNU&quot;, then <i>n_namesz</i> will be set to 4. </p>
@@ -735,13 +721,13 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dd> <p> Depending on the value of the name field, this member may have any of the following values: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>Core files (e_type = ET_CORE)</code></dt>
 <dd> <p> Notes used by all core files. These are highly operating system or architecture specific and often require close coordination with kernels, C libraries, and debuggers. These are used when the namespace is the default (i.e., <i>n_namesz</i> will be set to 0), or a fallback when the namespace is unknown. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>NT_PRSTATUS</code></dt>
 <dd> <p> prstatus struct </p>
@@ -865,14 +851,14 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dd> <p> Extensions used by the GNU tool chain. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>NT_GNU_ABI_TAG</code></dt>
 <dd> <p> Operating system (OS) ABI information. The desc field will be 4 words: </p>
  </dd>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> word 0: OS descriptor (<code>ELF_NOTE_OS_LINUX</code>, <code>ELF_NOTE_OS_GNU</code>, and so on)` </p>
@@ -890,9 +876,9 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dt><code>NT_GNU_HWCAP</code></dt>
 <dd> <p> Synthetic hwcap information. The desc field begins with two words: </p>
  </dd>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> word 0: number of entries </p>
@@ -914,7 +900,7 @@ ALIGN_UP(note-&gt;n_descsz, 4); typedef struct {<br/>
 <dd> <p> These are used when the namespace is the default (i.e., <i>n_namesz</i> will be set to 0), or a fallback when the namespace is unknown. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>NT_VERSION</code></dt>
 <dd> <p> A version string of some sort. </p>

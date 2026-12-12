@@ -572,28 +572,28 @@ description: "zarafa-server.cfg – The Zarafa configuration file"
 <p>The following options are reloadable by sending the zarafa-server process a HUP signal or reload the process by the initscript </p>
 <p> system_email_address, local_admin_users, allow_local_users, hide_system, hide_everyone, auth_method, pam_service, enable_sso, enable_gab, sync_gab_realtime</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> session_timeout, server_recv_timeout, server_read_timeout, server_send_timeout, sync_lifetime</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> log_level, audit_log_level</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> threads, watchdog_max_age, watchdog_frequency, max_deferred_records, max_deferred_records_folder</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> counter_reset, user_safe_mode, enable_enhanced_ics, report_path, report_ca_path, client_update_log_level, client_update_path, client_update_log_path</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> search_enabled, search_socket, search_timeout, disabled_features, mysql_group_concat_max_len, embedded_attachment_limit, proxy_header</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> quota_warn, quota_soft, quota_hard, companyquota_warn</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> createuser_script, deleteuser_script, creategroup_script, deletegroup_script, createcompany_script, deletecompany_script</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>Files</h2>
 <p>/etc/zarafa/server.cfg</p>
 <dl>

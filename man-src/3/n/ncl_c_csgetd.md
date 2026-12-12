@@ -4,6 +4,7 @@ name: "ncl_c_csgetd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_csgetd/"
+description: "c_csgetd - Retrieves the value of an internal parameter of type double."
 ---
 
 c_csgetd - Retrieves the value of an internal parameter of type double. 

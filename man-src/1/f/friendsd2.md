@@ -15,7 +15,7 @@ description: "friendsd2 – displays GPS position on a map"
 <p> This manual page explain the basic functions of Friendsd2 for GpsDrive and some additional info. </p>
 <h2>DESCRIPTION</h2>
 <p> <code>Friendsd2</code> is a central daemon which takes UDP packets from gpsdrive clients and stores them. Later he sends them back to all the connecte gpsd-client so they can show all the Geo-Locations of all other users connected to this friendsd. One central friendsd is running at friends.gpsdrive.de.<br/>
-&nbsp;<wbr></p>
+&nbsp;</p>
 <h2>BUGS</h2>
 <p> The current friendsd can only hold a limited number of users, since he sends only one UDP packet to the client for response. </p>
 <h2>AUTHOR</h2>

@@ -4,6 +4,7 @@ name: "rdma_destroy_id"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_destroy_id/"
+description: "rdma_destroy_id - Release a communication identifier."
 ---
 
 rdma_destroy_id - Release a communication identifier.

@@ -5,6 +5,7 @@ name: "qhull"
 section: "1"
 letter: "q"
 url: "/docs/linux/man/1-qhull/"
+description: "qhull - convex hull, Delaunay triangulation, Voronoi diagram, halfspace intersection about a point, hull volume, facet area"
 ---
 
 qhull - convex hull, Delaunay triangulation, Voronoi diagram, halfspace intersection about a point, hull volume, facet area
@@ -45,35 +46,35 @@ example:
 </code></pre> 
 
  
-&nbsp;<wbr>- html manual:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>index.htm 
-&nbsp;<wbr>- installation:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>README.txt 
-&nbsp;<wbr>- see also:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>COPYING.txt, REGISTER.txt, Changes.txt 
-&nbsp;<wbr>- WWW:&nbsp;<wbr>&nbsp;<wbr>&lt;<a rel="nofollow" HREF="http://www.qhull.org">http://www.qhull.org</a>&gt; 
-&nbsp;<wbr>- CVS:&nbsp;<wbr>&nbsp;<wbr>&lt;<a rel="nofollow" HREF="http://savannah.nongnu.org/projects/qhull/">http://savannah.nongnu.org/projects/qhull/</a>&gt; 
-&nbsp;<wbr>- mirror:&nbsp;<wbr>&lt;<a rel="nofollow" HREF="http://www6.uniovi.es/ftp/pub/mirrors/geom.umn.edu/software/ghindex.html">http://www6.uniovi.es/ftp/pub/mirrors/geom.umn.edu/software/ghindex.html</a>&gt; 
-&nbsp;<wbr>- news:&nbsp;<wbr>&lt;<a rel="nofollow" HREF="http://www.qhull.org/news">http://www.qhull.org/news</a>&gt; 
-&nbsp;<wbr>- Geomview:&nbsp;<wbr>&nbsp;<wbr>&lt;<a rel="nofollow" HREF="http://www.geomview.org">http://www.geomview.org</a>&gt; 
-&nbsp;<wbr>- news group:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&lt;news:comp.graphics.algorithms&gt; 
-&nbsp;<wbr>- FAQ:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&lt;<a rel="nofollow" HREF="http://exaflop.org/docs/cgafaq/cga6.html">http://exaflop.org/docs/cgafaq/cga6.html</a>&gt; 
-&nbsp;<wbr>- email:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>qhull [at] qhull.org 
-&nbsp;<wbr>- bug reports:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>qhull_bug [at] qhull.org 
-&nbsp;<wbr> The sections are: 
-&nbsp;<wbr>- INTRODUCTION 
-&nbsp;<wbr>- DESCRIPTION, a description of Qhull 
-&nbsp;<wbr>- IMPRECISION, how Qhull handles imprecision 
-&nbsp;<wbr>- OPTIONS 
-&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Input and output options 
-&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Additional input/output formats 
-&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Precision options 
-&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Geomview options 
-&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Print options 
-&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Qhull options 
-&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Trace options 
-&nbsp;<wbr>- BUGS 
-&nbsp;<wbr>- E-MAIL 
-&nbsp;<wbr>- SEE ALSO 
-&nbsp;<wbr>- AUTHORS 
-&nbsp;<wbr>- ACKNOWLEGEMENTS 
+&nbsp;- html manual:&nbsp;&nbsp;&nbsp;&nbsp;index.htm 
+&nbsp;- installation:&nbsp;&nbsp;&nbsp;README.txt 
+&nbsp;- see also:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COPYING.txt, REGISTER.txt, Changes.txt 
+&nbsp;- WWW:&nbsp;&nbsp;&lt;<a rel="nofollow" HREF="http://www.qhull.org">http://www.qhull.org</a>&gt; 
+&nbsp;- CVS:&nbsp;&nbsp;&lt;<a rel="nofollow" HREF="http://savannah.nongnu.org/projects/qhull/">http://savannah.nongnu.org/projects/qhull/</a>&gt; 
+&nbsp;- mirror:&nbsp;&lt;<a rel="nofollow" HREF="http://www6.uniovi.es/ftp/pub/mirrors/geom.umn.edu/software/ghindex.html">http://www6.uniovi.es/ftp/pub/mirrors/geom.umn.edu/software/ghindex.html</a>&gt; 
+&nbsp;- news:&nbsp;&lt;<a rel="nofollow" HREF="http://www.qhull.org/news">http://www.qhull.org/news</a>&gt; 
+&nbsp;- Geomview:&nbsp;&nbsp;&lt;<a rel="nofollow" HREF="http://www.geomview.org">http://www.geomview.org</a>&gt; 
+&nbsp;- news group:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;news:comp.graphics.algorithms&gt; 
+&nbsp;- FAQ:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<a rel="nofollow" HREF="http://exaflop.org/docs/cgafaq/cga6.html">http://exaflop.org/docs/cgafaq/cga6.html</a>&gt; 
+&nbsp;- email:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;qhull [at] qhull.org 
+&nbsp;- bug reports:&nbsp;&nbsp;&nbsp;&nbsp;qhull_bug [at] qhull.org 
+&nbsp; The sections are: 
+&nbsp;- INTRODUCTION 
+&nbsp;- DESCRIPTION, a description of Qhull 
+&nbsp;- IMPRECISION, how Qhull handles imprecision 
+&nbsp;- OPTIONS 
+&nbsp;-&nbsp;&nbsp;&nbsp;&nbsp;Input and output options 
+&nbsp;-&nbsp;&nbsp;&nbsp;&nbsp;Additional input/output formats 
+&nbsp;-&nbsp;&nbsp;&nbsp;&nbsp;Precision options 
+&nbsp;-&nbsp;&nbsp;&nbsp;&nbsp;Geomview options 
+&nbsp;-&nbsp;&nbsp;&nbsp;&nbsp;Print options 
+&nbsp;-&nbsp;&nbsp;&nbsp;&nbsp;Qhull options 
+&nbsp;-&nbsp;&nbsp;&nbsp;&nbsp;Trace options 
+&nbsp;- BUGS 
+&nbsp;- E-MAIL 
+&nbsp;- SEE ALSO 
+&nbsp;- AUTHORS 
+&nbsp;- ACKNOWLEGEMENTS 
 
  This man page briefly describes all Qhull options. Please report any mismatches with Qhull's html manual (index.htm). 
 
@@ -118,8 +119,7 @@ example:
  Options can be in any order. Capitalized options take an argument (except 'PG' and 'F' options). Single letters are used for output formats and precision constants. The other options are grouped into menus for other output formats ('F'), Geomview output ('G'), printing ('P'), Qhull control ('Q'), and tracing ('T').
 <dl>
 <dt>Main options:
-</dt><dd>
-</dd><dt>default
+</dt><dt>default
 </dt><dd> Compute the convex hull of the input points. Report a summary of the result.
 </dd><dt>d
 </dt><dd> Compute the Delaunay triangulation by lifting the input points to a paraboloid. The 'o' option prints the input points and facets. The 'QJ' option guarantees triangular output. The 'Ft' option prints a triangulation. It adds points (the centrums) to non-simplicial facets.
@@ -137,8 +137,7 @@ example:
 
 <dl>
 <dt>Input/Output options:
-</dt><dd>
-</dd><dt>f
+</dt><dt>f
 </dt><dd> Print out all facets and all fields of each facet.
 </dd><dt>G
 </dt><dd> Output the hull in Geomview format. For imprecise hulls, Geomview displays the inner and outer hull. Geomview can also display points, ridges, vertices, coplanar points, and facet intersections. See below for a list of options. 
@@ -162,8 +161,7 @@ example:
 
 <dl>
 <dt>Precision options
-</dt><dd>
-</dd><dt>An
+</dt><dt>An
 </dt><dd> Maximum angle given as a cosine. If the angle between a pair of facet normals is greater than n, Qhull merges one of the facets into a neighbor. If 'n' is negative, Qhull tests angles after adding each point to the hull (pre-merging). If 'n' is positive, Qhull tests angles after constructing the hull (post-merging). Both pre- and post-merging can be defined. 
  Option 'C0' or 'C-0' is set if the corresponding 'Cn' or 'C-n' is not set. If 'Qx' is set, then 'A-n' and 'C-n' are checked after the hull is constructed and before 'An' and 'Cn' are checked.
 </dd><dt>Cn
@@ -184,8 +182,7 @@ example:
 
 <dl>
 <dt>Additional input/output formats
-</dt><dd>
-</dd><dt>Fa
+</dt><dt>Fa
 </dt><dd> Print area for each facet. For Delaunay triangulations, the area is the area of the triangle. For Voronoi diagrams, the area is the area of the dual facet. Use 'PAn' for printing the n largest facets, and option 'PFn' for printing facets larger than 'n'. 
  The area for non-simplicial facets is the sum of the areas for each ridge to the centrum. Vertices far below the facet's hyperplane are ignored. The reported area may be significantly less than the actual area.
 </dd><dt>FA
@@ -248,8 +245,7 @@ example:
 
 <dl>
 <dt>Geomview options
-</dt><dd>
-</dd><dt>G
+</dt><dt>G
 </dt><dd> Produce a file for viewing with Geomview. Without other options, Qhull displays edges in 2-d, outer planes in 3-d, and ridges in 4-d. A ridge can be explicit or implicit. An explicit ridge is a dim-1 dimensional simplex between two facets. In 4-d, the explicit ridges are triangles. When displaying a ridge in 4-d, Qhull projects the ridge's vertices to one of its facets' hyperplanes. Use 'Gh' to project ridges to the intersection of both hyperplanes.
 </dd><dt>Ga
 </dt><dd> Display all input points as dots.
@@ -277,8 +273,7 @@ example:
 
 <dl>
 <dt>Print options
-</dt><dd>
-</dd><dt>PAn
+</dt><dt>PAn
 </dt><dd> Only the n largest facets are marked good for printing. Unless 'PG' is set, 'Pg' is automatically set.
 </dd><dt>Pdk:n
 </dt><dd> Drop facet from output if normal[k] &lt;= n. The option 'Pdk' uses the default value of 0 for n.
@@ -300,8 +295,7 @@ example:
 
 <dl>
 <dt>Qhull control options
-</dt><dd>
-</dd><dt>Qbk:0Bk:0
+</dt><dt>Qbk:0Bk:0
 </dt><dd> Drop dimension k from the input points. This allows the user to take convex hulls of sub-dimensional objects. It happens before the Delaunay and Voronoi transformation.
 </dd><dt>QbB
 </dt><dd> Scale the input points to fit the unit cube. After scaling, the lower bound will be -0.5 and the upper bound +0.5 in all dimensions. For Delaunay and Voronoi diagrams, scaling happens after projection to the paraboloid. Under precise arithmetic, scaling does not change the topology of the convex hull.
@@ -346,8 +340,7 @@ example:
 
 <dl>
 <dt>Qhull experiments and speedups
-</dt><dd>
-</dd><dt>Q0
+</dt><dt>Q0
 </dt><dd> Turn off pre-merging as a default option. With 'Q0'/'Qx' and without explicit pre-merge options, Qhull ignores precision issues while constructing the convex hull. This may lead to precision errors. If so, a descriptive warning is generated.
 </dd><dt>Q1
 </dt><dd> With 'Q1', Qhull sorts merges by type (coplanar, angle coplanar, concave) instead of by angle.
@@ -375,8 +368,7 @@ example:
 
 <dl>
 <dt>Trace options
-</dt><dd>
-</dd><dt>Tn
+</dt><dt>Tn
 </dt><dd> Trace at level n. Qhull includes full execution tracing. 'T-1' traces events. 'T1' traces the overall execution of the program. 'T2' and 'T3' trace overall execution and geometric and topological events. 'T4' traces the algorithm. 'T5' includes information about memory allocation and Gaussian elimination.
 </dd><dt>Tc
 </dt><dd> Check frequently during execution. This will catch most inconsistency errors.

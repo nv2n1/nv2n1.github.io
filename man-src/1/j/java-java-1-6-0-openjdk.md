@@ -12,10 +12,8 @@ description: "java – the Java application launcher"
 <pre><code>java</code> [ options ] class [ argument ... ]
  <code>java</code> [ options ] <code>-jar</code> file.jar [ argument ... ]</pre>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>options</dt>
 <dd>Command-line options.</dd>
 <dt>class</dt>
@@ -37,15 +35,14 @@ description: "java – the Java application launcher"
 <p>The launcher has a set of standard options that are supported on the current runtime environment and will be supported in future releases. In addition, the current implementations of the virtual machines support a set of non-standard options that are subject to change in future releases. </p>
 <h2>Standard Options</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>-client</dt>
-<dd></dd></dl>
+</dl>
 <p> Select the Java HotSpot Client VM. A 64-bit capable jdk currently ignores this option and instead uses the Java Hotspot Server VM. </p>
 <p> For default VM selection, see Server-Class Machine Detection</p>
 <dl>
 <dt>-server</dt>
-<dd></dd></dl>
+</dl>
 <p> Select the Java HotSpot Server VM. On a 64-bit capable jdk only the Java Hotspot Server VM is supported so the -server option is implicit. </p>
 <p> For default VM selection, see Server-Class Machine Detection</p>
 <dl>
@@ -59,8 +56,7 @@ description: "java – the Java application launcher"
 <dt>-agentpath:pathname[=options]</dt>
 <dd>Load a native agent library by full pathname. For more information, see JVMTI Agent Command Line Options.</dd>
 <dt>-classpath classpath</dt>
-<dd>
-</dd><dt>-cp classpath</dt>
+<dt>-cp classpath</dt>
 <dd>Specify a list of directories, JAR archives, and ZIP archives to search for class files. Class path entries are separated by colons (<code>:</code>). Specifying <code>-classpath</code> or <code>-cp</code> overrides any setting of the <code>CLASSPATH</code> environment variable.</dd></dl>
 <p> If <code>-classpath</code> and <code>-cp</code> are not used and <code>CLASSPATH</code> is not set, the user class path consists of the current directory (<tt>.</tt>). </p>
 <p> As a special convenience, a class path element containing a basename of <i>*</i> is considered equivalent to specifying a list of all the files in the directory with the extension <i>.jar</i> or <i>.JAR</i> (a java program cannot tell the difference between the two invocations). </p>
@@ -70,15 +66,13 @@ description: "java – the Java application launcher"
 <dt>-Dproperty=value</dt>
 <dd>Set a system property value.</dd>
 <dt>-d32</dt>
-<dd>
-</dd><dt>-d64</dt>
+<dt>-d64</dt>
 <dd>Request that the program to be run in a 32-bit or 64-bit environment, respectively. If the requested environment is not installed or is not supported, an error is reported.</dd></dl>
 <p> Currently only the Java HotSpot Server VM supports 64-bit operation, and the &quot;-server&quot; option is implicit with the use of -d64. And the &quot;-client&quot; option is ignored with the use of -d64. This is subject to change in a future release. </p>
 <p> If neither <code>-d32</code> nor <code>-d64</code> is specified, the default is to run in a 32-bit environment, except for 64-bit only systems. This is subject to change in a future release.</p>
 <dl>
 <dt>-enableassertions[:&lt;package name&gt;&quot;&#8230;&quot; | :&lt;class name&gt; ]</dt>
-<dd>
-</dd><dt>-ea[:&lt;package name&gt;&quot;&#8230;&quot; | :&lt;class name&gt; ]</dt>
+<dt>-ea[:&lt;package name&gt;&quot;&#8230;&quot; | :&lt;class name&gt; ]</dt>
 <dd>Enable assertions. Assertions are disabled by default.</dd></dl>
 <p> With no arguments, <code>enableassertions</code> or <code>-ea</code> enables assertions. With one argument ending in <i>&quot;&#8230;&quot;</i>, the switch enables assertions in the specified package and any subpackages. If the argument is simply <i>&quot;&#8230;&quot;</i>, the switch enables assertions in the unnamed package in the current working directory. With one argument not ending in <i>&quot;&#8230;&quot;</i>, the switch enables assertions in the specified class. </p>
 <p> If a single command line contains multiple instances of these switches, they are processed in order before loading any classes. So, for example, to run a program with assertions enabled only in package <i>com.wombat.fruitbat</i> (and any subpackages), the following command could be used: </p>
@@ -86,8 +80,7 @@ description: "java – the Java application launcher"
 <p>The <code>-enableassertions</code> and <code>-ea</code> switches apply to <i>all</i> class loaders and to system classes (which do not have a class loader). There is one exception to this rule: in their no-argument form, the switches do <i>not</i> apply to system. This makes it easy to turn on asserts in all classes except for system classes. A separate switch is provided to enable asserts in all system classes; see <code>-enablesystemassertions</code> below.</p>
 <dl>
 <dt>-disableassertions[:&lt;package name&gt;&quot;&#8230;&quot; | :&lt;class name&gt; ]</dt>
-<dd>
-</dd><dt>-da[:&lt;package name&gt;&quot;&#8230;&quot; | :&lt;class name&gt; ]</dt>
+<dt>-da[:&lt;package name&gt;&quot;&#8230;&quot; | :&lt;class name&gt; ]</dt>
 <dd>Disable assertions. This is the default.</dd></dl>
 <p> With no arguments, <code>disableassertions</code> or <code>-da</code> disables assertions. With one argument ending in <i>&quot;&#8230;&quot;</i>, the switch disables assertions in the specified package and any subpackages. If the argument is simply <i>&quot;&#8230;&quot;</i>, the switch disables assertions in the unnamed package in the current working directory. With one argument not ending in <i>&quot;&#8230;&quot;</i>, the switch disables assertions in the specified class. </p>
 <p> To run a program with assertions enabled in package <i>com.wombat.fruitbat</i> but disabled in class <i>com.wombat.fruitbat.Brickbat</i>, the following command could be used: </p>
@@ -95,24 +88,21 @@ description: "java – the Java application launcher"
 <p>The <code>-disableassertions</code> and <code>-da</code> switches apply to <i>all</i> class loaders and to system classes (which do not have a class loader). There is one exception to this rule: in their no-argument form, the switches do <i>not</i> apply to system. This makes it easy to turn on asserts in all classes except for system classes. A separate switch is provided to enable asserts in all system classes; see <code>-disablesystemassertions</code> below.</p>
 <dl>
 <dt>-enablesystemassertions</dt>
-<dd>
-</dd><dt>-esa</dt>
+<dt>-esa</dt>
 <dd>Enable asserts in all system classes (sets the <i>default assertion status</i> for system classes to <i>true</i>).</dd>
 <dt>-disablesystemassertions</dt>
-<dd>
-</dd><dt>-dsa</dt>
+<dt>-dsa</dt>
 <dd>Disables asserts in all system classes.</dd></dl>
 <dl>
 <dt>-jar</dt>
-<dd>Execute a program encapsulated in a JAR file. The first argument is the name of a JAR file instead of a startup class name. In order for this option to work, the manifest of the JAR file must contain a line of the form <code>Main-Class: </code><tt>classname</tt>. Here, <i>classname</i> identifies the class having the <i>public static void main(String[]&nbsp;<wbr>args)</i> method that serves as your application&#8217;s starting point. See the Jar tool reference page and the Jar trail of the <i>Java Tutorial</i> @ <a rel="nofollow" href="http://java.sun.com/docs/books/tutorial/jar">http://java.sun.com/docs/books/tutorial/jar</a> for information about working with Jar files and Jar-file manifests.</dd></dl>
+<dd>Execute a program encapsulated in a JAR file. The first argument is the name of a JAR file instead of a startup class name. In order for this option to work, the manifest of the JAR file must contain a line of the form <code>Main-Class: </code><tt>classname</tt>. Here, <i>classname</i> identifies the class having the <i>public static void main(String[]&nbsp;args)</i> method that serves as your application&#8217;s starting point. See the Jar tool reference page and the Jar trail of the <i>Java Tutorial</i> @ <a rel="nofollow" href="http://java.sun.com/docs/books/tutorial/jar">http://java.sun.com/docs/books/tutorial/jar</a> for information about working with Jar files and Jar-file manifests.</dd></dl>
 <p> When you use this option, the JAR file is the source of all user classes, and other user class path settings are ignored. </p>
 <p> Note that JAR files that can be run with the &quot;java -jar&quot; option can have their execute permissions set so they can be run without using &quot;java -jar&quot;. Refer to Java Archive (JAR) Files.</p>
 <dl>
 <dt>-javaagent:jarpath[=options]</dt>
 <dd>Load a Java programming language agent, see java.lang.instrument.</dd>
 <dt>-verbose</dt>
-<dd>
-</dd><dt>-verbose:class</dt>
+<dt>-verbose:class</dt>
 <dd>Display information about each class loaded.</dd>
 <dt>-verbose:gc</dt>
 <dd>Report on each garbage collection event.</dd>
@@ -131,18 +121,15 @@ description: "java – the Java application launcher"
 <dt>-showversion</dt>
 <dd>Display version information and continue.</dd>
 <dt>-?</dt>
-<dd>
-</dd><dt>-help</dt>
+<dt>-help</dt>
 <dd>Display usage information and exit.</dd>
 <dt>-X</dt>
 <dd>Display information about non-standard options and exit.</dd></dl>
 </dl>
 <h3>Non-Standard Options</h3>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>-Xint</dt>
 <dd>Operate in interpreted-only mode. Compilation to native code is disabled, and all bytecodes are executed by the interpreter. The performance benefits offered by the Java HotSpot VMs&#8217; adaptive compiler will not be present in this mode.</dd>
 <dt>-Xbatch</dt>
@@ -197,8 +184,7 @@ description: "java – the Java application launcher"
 <p> Applications embedding the JVM frequently need to trap signals like SIGINT or SIGTERM, which can lead to interference with the JVM&#8217;s own signal handlers. The <code>-Xrs</code> command-line option is available to address this issue. When <code>-Xrs</code> is used on Sun&#8217;s JVM, the signal masks for SIGINT, SIGTERM, SIGHUP, and SIGQUIT are not changed by the JVM, and signal handlers for these signals are not installed. </p>
 <p> There are two consequences of specifying <code>-Xrs</code>:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>SIGQUIT thread dumps are not available.</dd>
 <dt>o</dt>
@@ -214,8 +200,7 @@ description: "java – the Java application launcher"
 <h2>Notes</h2>
 <p>The <code>-version:</code><i>release</i> command line option places no restrictions on the complexity of the release specification. However, only a restricted subset of the possible release specifications represent sound policy and only these are fully supported. These policies are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Any version, represented by not using this option.</dd>
 <dt>2.</dt>
@@ -234,8 +219,7 @@ description: "java – the Java application launcher"
 </dl>
 <h2>See Also</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>javac &#8211; the Java programming language compiler</dd>
 <dt>o</dt>
@@ -251,4 +235,4 @@ description: "java – the Java application launcher"
 <dt>o</dt>
 <dd><i>HotSpot VM Specific Options</i> @ <a rel="nofollow" href="http://java.sun.com/docs/hotspot/VMOptions.html.">http://java.sun.com/docs/hotspot/VMOptions.html.</a></dd></dl>
 </dl>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

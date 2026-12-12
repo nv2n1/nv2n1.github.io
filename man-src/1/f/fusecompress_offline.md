@@ -19,11 +19,11 @@ description: "fusecompress_offline – decompress or compress data without need 
 <p> $ fusecompress_offline compressed_folder </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Prints help.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Prints version.</dd>
-<dt><code>-o, &#8211;options</code></dt>
+<dt><code>-o, --options</code></dt>
 <dd>
 <p> <code>fc_c:arg</code> set compression method (lzo/bzip2/zlib/lzma) (default:zlib) </p>
 <p> <code>fc_b:arg</code> set size of the blocks in kilobytes (default:100) </p>

@@ -13,8 +13,7 @@ description: "crypto_shash_finup – calculate message digest of buffer"
 <h2>Arguments</h2>
 <p><i>desc</i></p>
 <dl>
-<dd>
-</dd><dd>see <code>crypto_shash_final</code></dd></dl>
+<dd>see <code>crypto_shash_final</code></dd></dl>
 <p> <i>data</i></p>
 <dl>
 <dd>see <code>crypto_shash_update</code></dd></dl>

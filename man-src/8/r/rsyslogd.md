@@ -83,8 +83,7 @@ description: "rsyslogd – reliable and extended syslogd"
 <dt><code>RSYSLOG_DEBUG</code></dt>
 <dd>Controls runtime debug support. It contains an option string with the following options possible (all are case insensitive): </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Debug</dt>
 <dd>Turns on debugging and prevents forking. This is processed earlier in the startup than command line options (i.e. -d) and as such enables earlier debugging output. Mutually exclusive with DebugOnDemand.</dd>
 <dt>DebugOnDemand</dt>
@@ -120,10 +119,7 @@ description: "rsyslogd – reliable and extended syslogd"
 <p><code>rsyslogd</code> is derived from sysklogd sources, which in turn was taken from the BSD sources. Special thanks to Greg Wettstein (greg [at] wind.enjellic.com) and Martin Schulze (joey [at] linux.de) for the fine sysklogd package. </p>
 <dl>
 <dt>Rainer Gerhards</dt>
-<dd>
-</dd><dt>Adiscon GmbH</dt>
-<dd>
-</dd><dt>Grossrinderfeld, Germany</dt>
-<dd>
-</dd><dt>rgerhards [at] adiscon.com</dt>
-<dd></dd></dl>
+<dt>Adiscon GmbH</dt>
+<dt>Grossrinderfeld, Germany</dt>
+<dt>rgerhards [at] adiscon.com</dt>
+</dl>

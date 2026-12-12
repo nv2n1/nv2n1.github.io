@@ -4,6 +4,7 @@ name: "mergerepo_c"
 section: "8"
 letter: "m"
 url: "/docs/linux/man/8-mergerepo_c/"
+description: "mergerepo_c - Merge multiple rpm-md format repositories together"
 ---
 
 mergerepo_c - Merge multiple rpm-md format repositories together

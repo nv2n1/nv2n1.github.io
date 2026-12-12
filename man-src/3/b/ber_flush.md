@@ -74,7 +74,7 @@ description: "ber_alloc_t, ber_flush, ber_flush2, ber_printf, ber_put_int, ber_p
 <p> The <code>ber_put_boolean</code>() routine writes the boolean value given by <i>bool</i> to the BER element. </p>
 <p> The <code>ber_put_bitstring</code>() routine writes <i>blen</i> bits starting at <i>str</i> as a bitstring value to the given BER element. Note that <i>blen</i> is the length <i>in bits</i> of the bitstring. </p>
 <p> The <code>ber_put_ostring</code>() routine writes <i>len</i> bytes starting at <i>str</i> to the BER element as an octet string. </p>
-<p> The <code>ber_put_string</code>() routine writes the null-terminated string (minus the terminating &#8216;&nbsp;<wbr>&#8216;) to the BER element as an octet string. </p>
+<p> The <code>ber_put_string</code>() routine writes the null-terminated string (minus the terminating &#8216;&nbsp;&#8216;) to the BER element as an octet string. </p>
 <p> The <code>ber_put_null</code>() routine writes a NULL element to the BER element. </p>
 <p> The <code>ber_start_seq</code>() routine is used to start a sequence in the BER element. The <code>ber_start_set</code>() routine works similarly. The end of the sequence or set is marked by the nearest matching call to <code>ber_put_seq</code>() or <code>ber_put_set</code>(), respectively.</p>
 <h2>EXAMPLES</h2>

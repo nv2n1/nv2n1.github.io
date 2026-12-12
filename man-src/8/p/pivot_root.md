@@ -22,10 +22,10 @@ exec chroot . command</pre>
 <p> Note that <code>chroot</code> must be available under the old root and under the new root, because <code>pivot_root</code> may or may not have implicitly changed the root directory of the shell. </p>
 <p> Note that <code>exec chroot</code> changes the running executable, which is necessary if the old root directory should be unmounted afterwards. Also note that standard input, output, and error may still point to a device on the old root file system, keeping it busy. They can easily be changed when invoking <code>chroot</code> (see below; note the absence of leading slashes to make it work whether <code>pivot_root</code> has changed the shell&#8217;s root or not).</p>
 <h2>Options</h2>
-<p><code>-V</code>, <code>&#8211;version</code></p>
+<p><code>-V</code>, <code>--version</code></p>
 <dl>
 <dd>Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help text and exit.</dd></dl>
 <h2>Example</h2>

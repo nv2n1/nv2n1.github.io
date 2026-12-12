@@ -176,9 +176,9 @@ description: "pound – HTTP/HTTPS reverse-proxy and load-balancer"
 <dd>This is a special type of back-end. Instead of sending the request to a back-end <code>Pound</code> replies immediately with a redirection to the given URL. You may define multiple redirectors in a service, as well as mixing them with regular back-ends.</dd>
 <dd>The address the client is redirected to is determined by the actual <i>url</i> you specify: if it is a &quot;pure&quot; host (i.e. with no path) then the client will be redirected to the host you specified, with the original request path appended. If your <i>url</i> does contain a path then the request path is ignored.</dd>
 <dd>Examples: if you specified </dd>
-<p>&nbsp;<wbr>Redirect&nbsp;<wbr>&quot;<a rel="nofollow" href="http://abc.example">http://abc.example</a>&quot; </p>
+<p>&nbsp;Redirect&nbsp;&quot;<a rel="nofollow" href="http://abc.example">http://abc.example</a>&quot; </p>
 <p> and the client requested <i><a rel="nofollow" href="http://xyz/a/b/c">http://xyz/a/b/c</a></i> then it will be redirected to <i><a rel="nofollow" href="http://abc.example/a/b/c,">http://abc.example/a/b/c,</a></i> but if you specified </p>
-<p>&nbsp;<wbr>Redirect&nbsp;<wbr>&quot;<a rel="nofollow" href="http://abc.example/index.html">http://abc.example/index.html</a>&quot; </p>
+<p>&nbsp;Redirect&nbsp;&quot;<a rel="nofollow" href="http://abc.example/index.html">http://abc.example/index.html</a>&quot; </p>
 <p> it will be sent to <i><a rel="nofollow" href="http://abc.example/index.html.">http://abc.example/index.html.</a></i></p>
 <dd><i>Technical note:</i> in an ideal world <code>Pound</code> should reply with a &quot;307 Temporary Redirect&quot; status. Unfortunately, that is not yet supported by all clients (in particular HTTP 1.0 ones), so <code>Pound</code> currently replies by default with a &quot;302 Found&quot; instead. You may override this behaviour by specifying the code to be used (301, 302 or 307).</dd>
 <dt><code>Emergency</code></dt>
@@ -259,8 +259,8 @@ description: "pound – HTTP/HTTPS reverse-proxy and load-balancer"
 <p><code>Pound</code> uses the system log for messages (default facility LOG_DAEMON). The format is very similar to other web servers, so that if you want to use a log tool:</p>
 <dl>
 <dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>fgrep pound&nbsp;<wbr>/var/log/messages | your_log_tool</dt>
-<dd></dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;fgrep pound&nbsp;/var/log/messages | your_log_tool</dt>
+</dl>
 <p> Translating HTTPS to HTTP is an iffy proposition: no client information is passed to the server itself (certificates, etc) and the backend server may be misled if it uses absolute URLs. A patch for <i>Zope</i> is included in the distribution to address this issue &#8211; for other Web servers you are on your own. May the source be with you. </p>
 <p> <code>Pound</code> deals with (and sanitizes) HTTP/1.1 requests. Thus even if you have an HTTP/1.0 server, a single connection to an HTTP/1.1 client is kept, while the connection to the back-end server is re-opened as necessary. </p>
 <p> <code>Pound</code> attempts to resolve the names of the hosts that appear in various requests and/or responses. That means it need a functioning resolver of some kind (be it /etc/hosts, DNS or something else).</p>
@@ -268,75 +268,75 @@ description: "pound – HTTP/HTTPS reverse-proxy and load-balancer"
 <p>To translate HTTPS requests to a local HTTP server (assuming your network address is 123.123.123.123):</p>
 <dl>
 <dd>ListenHTTPS </dd>
-<p>&nbsp;<wbr>Address 1.2.3.4 </p>
-<p>&nbsp;<wbr>Port&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>443 </p>
-<p>&nbsp;<wbr>Cert&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;/etc/pound/server.pem&quot; </p>
-<p>&nbsp;<wbr>Service </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>BackEnd </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Address 127.0.0.1 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Port&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>80 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>End </p>
-<p>&nbsp;<wbr>End<br/>
+<p>&nbsp;Address 1.2.3.4 </p>
+<p>&nbsp;Port&nbsp;&nbsp;&nbsp;&nbsp;443 </p>
+<p>&nbsp;Cert&nbsp;&nbsp;&nbsp;&nbsp;&quot;/etc/pound/server.pem&quot; </p>
+<p>&nbsp;Service </p>
+<p>&nbsp;&nbsp;BackEnd </p>
+<p>&nbsp;&nbsp;&nbsp;Address 127.0.0.1 </p>
+<p>&nbsp;&nbsp;&nbsp;Port&nbsp;&nbsp;&nbsp;&nbsp;80 </p>
+<p>&nbsp;&nbsp;End </p>
+<p>&nbsp;End<br/>
  End</dl>
 <p> To distribute the HTTP/HTTPS requests to three Web servers, where the third one is a newer and faster machine:</p>
 <dl>
 <dd>ListenHTTP </dd>
-<p>&nbsp;<wbr>Address 123.123.123.123 </p>
-<p>&nbsp;<wbr>Port&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>80<br/>
+<p>&nbsp;Address 123.123.123.123 </p>
+<p>&nbsp;Port&nbsp;&nbsp;&nbsp;&nbsp;80<br/>
  End<br/>
  ListenHTTPS </p>
-<p>&nbsp;<wbr>Address 1.2.3.4 </p>
-<p>&nbsp;<wbr>Port&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>443 </p>
-<p>&nbsp;<wbr>Cert&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;/etc/pound/server.pem&quot;<br/>
+<p>&nbsp;Address 1.2.3.4 </p>
+<p>&nbsp;Port&nbsp;&nbsp;&nbsp;&nbsp;443 </p>
+<p>&nbsp;Cert&nbsp;&nbsp;&nbsp;&nbsp;&quot;/etc/pound/server.pem&quot;<br/>
  End </p>
 <p> Service </p>
-<p>&nbsp;<wbr>BackEnd </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Address 192.168.0.10 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Port&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>80 </p>
-<p>&nbsp;<wbr>End </p>
-<p>&nbsp;<wbr>BackEnd </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Address 192.168.0.11 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Port&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>80 </p>
-<p>&nbsp;<wbr>End </p>
-<p>&nbsp;<wbr>BackEnd </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Address 192.168.0.12 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Port&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>80 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Priority 3 </p>
-<p>&nbsp;<wbr>End<br/>
+<p>&nbsp;BackEnd </p>
+<p>&nbsp;&nbsp;Address 192.168.0.10 </p>
+<p>&nbsp;&nbsp;Port&nbsp;&nbsp;&nbsp;&nbsp;80 </p>
+<p>&nbsp;End </p>
+<p>&nbsp;BackEnd </p>
+<p>&nbsp;&nbsp;Address 192.168.0.11 </p>
+<p>&nbsp;&nbsp;Port&nbsp;&nbsp;&nbsp;&nbsp;80 </p>
+<p>&nbsp;End </p>
+<p>&nbsp;BackEnd </p>
+<p>&nbsp;&nbsp;Address 192.168.0.12 </p>
+<p>&nbsp;&nbsp;Port&nbsp;&nbsp;&nbsp;&nbsp;80 </p>
+<p>&nbsp;&nbsp;Priority 3 </p>
+<p>&nbsp;End<br/>
  End</dl>
 <p> To separate between image requests and other Web content and send all requests for a specific URL to a secure server:</p>
 <dl>
 <dd>ListenHTTP </dd>
-<p>&nbsp;<wbr>Address 123.123.123.123 </p>
-<p>&nbsp;<wbr>Port&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>80<br/>
+<p>&nbsp;Address 123.123.123.123 </p>
+<p>&nbsp;Port&nbsp;&nbsp;&nbsp;&nbsp;80<br/>
  End </p>
 <p> # Images server(s)<br/>
  Service </p>
-<p>&nbsp;<wbr>URL&nbsp;<wbr>&quot;.*.(jpg|gif)&quot; </p>
-<p>&nbsp;<wbr>BackEnd </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Address 192.168.0.12 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Port&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>80 </p>
-<p>&nbsp;<wbr>End<br/>
+<p>&nbsp;URL&nbsp;&quot;.*.(jpg|gif)&quot; </p>
+<p>&nbsp;BackEnd </p>
+<p>&nbsp;&nbsp;Address 192.168.0.12 </p>
+<p>&nbsp;&nbsp;Port&nbsp;&nbsp;&nbsp;&nbsp;80 </p>
+<p>&nbsp;End<br/>
  End </p>
 <p> # redirect all requests for /forbidden<br/>
  Service </p>
-<p>&nbsp;<wbr>Url&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;/forbidden.*&quot; </p>
-<p>&nbsp;<wbr>Redirect&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;<a rel="nofollow" href="https://xyzzy.com">https://xyzzy.com</a>&quot;<br/>
+<p>&nbsp;Url&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;/forbidden.*&quot; </p>
+<p>&nbsp;Redirect&nbsp;&nbsp;&nbsp;&nbsp;&quot;<a rel="nofollow" href="https://xyzzy.com">https://xyzzy.com</a>&quot;<br/>
  End </p>
 <p> # Catch-all server(s)<br/>
  Service </p>
-<p>&nbsp;<wbr>BackEnd </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Address 192.168.0.10 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Port&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>80 </p>
-<p>&nbsp;<wbr>End </p>
-<p>&nbsp;<wbr>BackEnd </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Address 192.168.0.11 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Port&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>80 </p>
-<p>&nbsp;<wbr>End </p>
-<p>&nbsp;<wbr>Session </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Type&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>BASIC </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>TTL&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>300 </p>
-<p>&nbsp;<wbr>End<br/>
+<p>&nbsp;BackEnd </p>
+<p>&nbsp;&nbsp;Address 192.168.0.10 </p>
+<p>&nbsp;&nbsp;Port&nbsp;&nbsp;&nbsp;&nbsp;80 </p>
+<p>&nbsp;End </p>
+<p>&nbsp;BackEnd </p>
+<p>&nbsp;&nbsp;Address 192.168.0.11 </p>
+<p>&nbsp;&nbsp;Port&nbsp;&nbsp;&nbsp;&nbsp;80 </p>
+<p>&nbsp;End </p>
+<p>&nbsp;Session </p>
+<p>&nbsp;&nbsp;Type&nbsp;&nbsp;&nbsp;&nbsp;BASIC </p>
+<p>&nbsp;&nbsp;TTL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;300 </p>
+<p>&nbsp;End<br/>
  End</dl>
 <p> Here is a more complex example: assume your static images (GIF/JPEG) are to be served from a single back-end 192.168.0.10. In addition, 192.168.0.11 is to do the hosting for <a rel="nofollow" href="http://www.myserver.com">www.myserver.com</a> with URL-based sessions, and 192.168.0.20 (a 1GHz PIII) and 192.168.0.21 (800Mhz Duron) are for all other requests (cookie-based sessions). The logging will be done by the back-end servers. The configuration file may look like this:</p>
 <dl>
@@ -347,23 +347,23 @@ description: "pound – HTTP/HTTPS reverse-proxy and load-balancer"
  LogLevel 0 </dd>
 <p> # Main listening ports<br/>
  ListenHTTP </p>
-<p>&nbsp;<wbr>Address 1.2.3.4 </p>
-<p>&nbsp;<wbr>Port&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>80 </p>
-<p>&nbsp;<wbr>Client&nbsp;<wbr>&nbsp;<wbr>10<br/>
+<p>&nbsp;Address 1.2.3.4 </p>
+<p>&nbsp;Port&nbsp;&nbsp;&nbsp;&nbsp;80 </p>
+<p>&nbsp;Client&nbsp;&nbsp;10<br/>
  End<br/>
  ListenHTTPS </p>
-<p>&nbsp;<wbr>Address 1.2.3.4 </p>
-<p>&nbsp;<wbr>Port&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>443 </p>
-<p>&nbsp;<wbr>Cert&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;/etc/pound/pound.pem&quot; </p>
-<p>&nbsp;<wbr>Client&nbsp;<wbr>&nbsp;<wbr>20<br/>
+<p>&nbsp;Address 1.2.3.4 </p>
+<p>&nbsp;Port&nbsp;&nbsp;&nbsp;&nbsp;443 </p>
+<p>&nbsp;Cert&nbsp;&nbsp;&nbsp;&nbsp;&quot;/etc/pound/pound.pem&quot; </p>
+<p>&nbsp;Client&nbsp;&nbsp;20<br/>
  End </p>
 <p> # Image server<br/>
  Service </p>
-<p>&nbsp;<wbr>URL&nbsp;<wbr>&quot;.*.(jpg|gif)&quot; </p>
-<p>&nbsp;<wbr>BackEnd </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Address 192.168.0.10 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Port&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>80 </p>
-<p>&nbsp;<wbr>End<br/>
+<p>&nbsp;URL&nbsp;&quot;.*.(jpg|gif)&quot; </p>
+<p>&nbsp;BackEnd </p>
+<p>&nbsp;&nbsp;Address 192.168.0.10 </p>
+<p>&nbsp;&nbsp;Port&nbsp;&nbsp;&nbsp;&nbsp;80 </p>
+<p>&nbsp;End<br/>
  End </p>
 <pre><code># Virtual host www.myserver.com
 Service
@@ -381,21 +381,21 @@ End
 End</code></pre>
 <p> # Everybody else<br/>
  Service </p>
-<p>&nbsp;<wbr>BackEnd </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Address 192.168.0.20 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Port&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>80 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Priority 5 </p>
-<p>&nbsp;<wbr>End </p>
-<p>&nbsp;<wbr>BackEnd </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Address 192.168.0.21 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Port&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>80 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Priority 4 </p>
-<p>&nbsp;<wbr>End </p>
-<p>&nbsp;<wbr>Session </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Type&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>COOKIE </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>ID&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;userid&quot; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>TTL&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>180 </p>
-<p>&nbsp;<wbr>End<br/>
+<p>&nbsp;BackEnd </p>
+<p>&nbsp;&nbsp;Address 192.168.0.20 </p>
+<p>&nbsp;&nbsp;Port&nbsp;&nbsp;&nbsp;&nbsp;80 </p>
+<p>&nbsp;&nbsp;Priority 5 </p>
+<p>&nbsp;End </p>
+<p>&nbsp;BackEnd </p>
+<p>&nbsp;&nbsp;Address 192.168.0.21 </p>
+<p>&nbsp;&nbsp;Port&nbsp;&nbsp;&nbsp;&nbsp;80 </p>
+<p>&nbsp;&nbsp;Priority 4 </p>
+<p>&nbsp;End </p>
+<p>&nbsp;Session </p>
+<p>&nbsp;&nbsp;Type&nbsp;&nbsp;&nbsp;&nbsp;COOKIE </p>
+<p>&nbsp;&nbsp;ID&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;userid&quot; </p>
+<p>&nbsp;&nbsp;TTL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;180 </p>
+<p>&nbsp;End<br/>
  End
 </dl>
 <h2>Files</h2>

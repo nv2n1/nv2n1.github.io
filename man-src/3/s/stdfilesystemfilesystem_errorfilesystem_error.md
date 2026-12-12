@@ -4,6 +4,7 @@ name: "stdfilesystemfilesystem_errorfilesystem_error"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemfilesystem_errorfilesystem_error/"
+description: "std::filesystem::filesystem_error::filesystem_error - std::filesystem::filesystem_error::filesystem_error"
 ---
 
 std::filesystem::filesystem_error::filesystem_error - std::filesystem::filesystem_error::filesystem_error

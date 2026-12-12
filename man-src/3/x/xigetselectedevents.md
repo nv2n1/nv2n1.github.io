@@ -4,6 +4,7 @@ name: "xigetselectedevents"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xigetselectedevents/"
+description: "XISelectEvents, XIGetSelectedEvents - select for or get selected XI2 events on the window."
 ---
 
 XISelectEvents, XIGetSelectedEvents - select for or get selected XI2 events on the window. 

@@ -118,7 +118,7 @@ description: "packet.nfs.mount3 – MOUNTv3 decoding module"
 <h2>Functions</h2>
 <h3>dirpath3(unpack)</h3>
 <h3>fhandle3(unpack)</h3>
-<p>&nbsp;<wbr>Basic Data Types</p>
+<p>&nbsp;Basic Data Types</p>
 <h3>name3(unpack)</h3>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/3-baseobj/">baseobj</a>(3),</code> <code><a href="/docs/linux/man/3-packet-unpack/">packet.unpack</a>(3),</code> <code><a href="/docs/linux/man/3-packet-utils/">packet.utils</a>(3)</code> </p>

@@ -70,15 +70,15 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;Processing 10 bytes: [ 0x7a 0xc3 0x9f 0xe6 0xb0 0xb4 0xf0 0x9f 0x8d 0x8c ]<br/>
-&nbsp;<wbr>&nbsp;Next UTF-32 char: 0x7a obtained from 1 bytes [ 0x7a ]<br/>
-&nbsp;<wbr>&nbsp;Next UTF-32 char: 0xdf obtained from 2 bytes [ 0xc3 0x9f ]<br/>
-&nbsp;<wbr>&nbsp;Next UTF-32 char: 0x6c34 obtained from 3 bytes [ 0xe6 0xb0 0xb4 ]<br/>
-&nbsp;<wbr>&nbsp;Next UTF-32 char: 0x1f34c obtained from 4 bytes [ 0xf0 0x9f 0x8d 0x8c ]</p>
+<p>&nbsp;&nbsp;Processing 10 bytes: [ 0x7a 0xc3 0x9f 0xe6 0xb0 0xb4 0xf0 0x9f 0x8d 0x8c ]<br/>
+&nbsp;&nbsp;Next UTF-32 char: 0x7a obtained from 1 bytes [ 0x7a ]<br/>
+&nbsp;&nbsp;Next UTF-32 char: 0xdf obtained from 2 bytes [ 0xc3 0x9f ]<br/>
+&nbsp;&nbsp;Next UTF-32 char: 0x6c34 obtained from 3 bytes [ 0xe6 0xb0 0xb4 ]<br/>
+&nbsp;&nbsp;Next UTF-32 char: 0x1f34c obtained from 4 bytes [ 0xf0 0x9f 0x8d 0x8c ]</p>
 <h2>See also</h2>
 <p>c32rtomb convert a 32-bit wide character to narrow multibyte string<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 do_in converts a string from externT to internT, such as when reading from file<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::codecvt&lt;InternT,ExternT,State&gt;)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::codecvt&lt;InternT,ExternT,State&gt;)</i><br/>
 <code>[virtual]</code> </p>

@@ -174,59 +174,35 @@ description: "XMLTV – Perl extension to read and write TV listings in XMLTV fo
 <h3>Handlers for &lt;channel&gt;</h3>
 <dl COMPACT>
 <dt>display-name, <i>with-lang</i>, <code>+</code></dt>
-<dd>
-</dd><dt>icon, <i>icon</i>, <code>*</code></dt>
-<dd>
-</dd><dt>url, <i>scalar</i>, <code>*</code></dt>
-<dd></dd></dl>
+<dt>icon, <i>icon</i>, <code>*</code></dt>
+<dt>url, <i>scalar</i>, <code>*</code></dt>
+</dl>
 <h3>Handlers for &lt;programme&gt;</h3>
 <dl COMPACT>
 <dt>title, <i>with-lang</i>, <code>+</code></dt>
-<dd>
-</dd><dt>sub-title, <i>with-lang</i>, <code>*</code></dt>
-<dd>
-</dd><dt>desc, <i>with-lang/m</i>, <code>*</code></dt>
-<dd>
-</dd><dt>credits, <i>credits</i>, <code>?</code></dt>
-<dd>
-</dd><dt>date, <i>scalar</i>, <code>?</code></dt>
-<dd>
-</dd><dt>category, <i>with-lang</i>, <code>*</code></dt>
-<dd>
-</dd><dt>keyword, <i>with-lang</i>, <code>*</code></dt>
-<dd>
-</dd><dt>language, <i>with-lang</i>, <code>?</code></dt>
-<dd>
-</dd><dt>orig-language, <i>with-lang</i>, <code>?</code></dt>
-<dd>
-</dd><dt>length, <i>length</i>, <code>?</code></dt>
-<dd>
-</dd><dt>icon, <i>icon</i>, <code>*</code></dt>
-<dd>
-</dd><dt>url, <i>scalar</i>, <code>*</code></dt>
-<dd>
-</dd><dt>country, <i>with-lang</i>, <code>*</code></dt>
-<dd>
-</dd><dt>episode-num, <i>episode-num</i>, <code>*</code></dt>
-<dd>
-</dd><dt>video, <i>video</i>, <code>?</code></dt>
-<dd>
-</dd><dt>audio, <i>audio</i>, <code>?</code></dt>
-<dd>
-</dd><dt>previously-shown, <i>previously-shown</i>, <code>?</code></dt>
-<dd>
-</dd><dt>premiere, <i>with-lang/em</i>, <code>?</code></dt>
-<dd>
-</dd><dt>last-chance, <i>with-lang/em</i>, <code>?</code></dt>
-<dd>
-</dd><dt>new, <i>presence</i>, <code>?</code></dt>
-<dd>
-</dd><dt>subtitles, <i>subtitles</i>, <code>*</code></dt>
-<dd>
-</dd><dt>rating, <i>rating</i>, <code>*</code></dt>
-<dd>
-</dd><dt>star-rating, <i>star-rating</i>, <code>*</code></dt>
-<dd></dd></dl>
+<dt>sub-title, <i>with-lang</i>, <code>*</code></dt>
+<dt>desc, <i>with-lang/m</i>, <code>*</code></dt>
+<dt>credits, <i>credits</i>, <code>?</code></dt>
+<dt>date, <i>scalar</i>, <code>?</code></dt>
+<dt>category, <i>with-lang</i>, <code>*</code></dt>
+<dt>keyword, <i>with-lang</i>, <code>*</code></dt>
+<dt>language, <i>with-lang</i>, <code>?</code></dt>
+<dt>orig-language, <i>with-lang</i>, <code>?</code></dt>
+<dt>length, <i>length</i>, <code>?</code></dt>
+<dt>icon, <i>icon</i>, <code>*</code></dt>
+<dt>url, <i>scalar</i>, <code>*</code></dt>
+<dt>country, <i>with-lang</i>, <code>*</code></dt>
+<dt>episode-num, <i>episode-num</i>, <code>*</code></dt>
+<dt>video, <i>video</i>, <code>?</code></dt>
+<dt>audio, <i>audio</i>, <code>?</code></dt>
+<dt>previously-shown, <i>previously-shown</i>, <code>?</code></dt>
+<dt>premiere, <i>with-lang/em</i>, <code>?</code></dt>
+<dt>last-chance, <i>with-lang/em</i>, <code>?</code></dt>
+<dt>new, <i>presence</i>, <code>?</code></dt>
+<dt>subtitles, <i>subtitles</i>, <code>*</code></dt>
+<dt>rating, <i>rating</i>, <code>*</code></dt>
+<dt>star-rating, <i>star-rating</i>, <code>*</code></dt>
+</dl>
 <p> At present, no parsing or validation on dates is done because dates may be partially specified in XMLTV.  For example &#8216;2001&#8217; means that the year is known but not the month, day or time of day. Maybe in the future dates will be automatically converted to and from <code>Date::Manip</code> objects. For now they just use the <i>scalar</i> handler. Similar remarks apply to URLs.</p>
 <h2>Writing</h2>
 <p>When reading a file you have the choice of using <tt>&quot;parse()&quot;</tt> to gulp the whole file and return a data structure, or using <tt>&quot;parse_callback()&quot;</tt> to get the programmes one at a time, although channels and other data are still read all at once. </p>

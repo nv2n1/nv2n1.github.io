@@ -4,6 +4,7 @@ name: "sc_identifier"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_identifier/"
+description: "sc::Identifier - Identifier's are used to distinguish and order objects."
 ---
 
 sc::Identifier - 

@@ -7,7 +7,7 @@ url: "/docs/linux/man/3-xaw/"
 description: "Xaw – X Athena Widgets"
 ---
 
-<p>&nbsp;<wbr>Xaw &#8211; X Athena Widgets</p>
+<p>&nbsp;Xaw &#8211; X Athena Widgets</p>
 <h2>Description</h2>
 <p><code>Xaw</code> is a widget set based on the X Toolkit Intrinsics (Xt) Library. This release by the X.org Foundation includes additions and modifications originally made for The XFree86 Project, Inc. This manual page describes these changes as well as some of the common interfaces between its version and the previous X Consortium release (Xaw6).</p>
 <h2>Actions</h2>
@@ -52,8 +52,7 @@ description: "Xaw – X Athena Widgets"
 <dd>Sets the arc mode. Accepted <i>mode</i>s are &quot;pieslice&quot; and &quot;chord&quot;, which set the arc to ArcPieSlice or ArcChord, respectively. Example: </dd>
 <pre>arc-mode chord</pre>
 <dt><code>bg </code>color-spec</dt>
-<dd>
-</dd><dt> <code>background </code>color-spec</dt>
+<dt> <code>background </code>color-spec</dt>
 <dd>Sets the background color. <i>color-spec</i> must a valid color specification. Example: </dd>
 <pre>background red</pre>
 <dt><code>cap-style </code>style</dt>
@@ -66,8 +65,7 @@ description: "Xaw – X Athena Widgets"
 <dd>Sets the clip x and y origin. Requires two arguments, the x and y coordinates. Example: </dd>
 <pre>clip-origin 10,10</pre>
 <dt><code>clip-rects </code>x1,y1,x2,y2 [&#8230;,xn,yn]</dt>
-<dd>
-</dd><dt> <code>clip-rectangles </code>x1,y1,x2,y2 [&#8230;,xn,yn]</dt>
+<dt> <code>clip-rectangles </code>x1,y1,x2,y2 [&#8230;,xn,yn]</dt>
 <dd>Sets a list of rectangles to the clip mask. The number of arguments must be a multiple of four. The arguments are coordinates. The parser calculates the width and height of the rectangles. Example: </dd>
 <pre>clip-rects 0,0,10,20, 20,10,30,30</pre>
 <dt><code>coord-mode </code>mode</dt>
@@ -86,8 +84,7 @@ description: "Xaw – X Athena Widgets"
 <dd>Draws an arc. The four first arguments are the rectangle enclosing the arc. The two remaining arguments, if specified, are the start and end angle, in degrees. Example: </dd>
 <pre>draw-arc +0,+0,-1,-1,0,90</pre>
 <dt><code>draw-rect </code>x1,y1,x2,y2</dt>
-<dd>
-</dd><dt> <code>draw-rectangle </code>x1,y1,x2,y2</dt>
+<dt> <code>draw-rectangle </code>x1,y1,x2,y2</dt>
 <dd>Draws a rectangle. Requires four arguments, which are the start and end coordinate pairs. Example: </dd>
 <pre>draw-rect +1,+1,-5,-5</pre>
 <dt><code>draw-string </code>x,y,string</dt>
@@ -100,13 +97,11 @@ description: "Xaw – X Athena Widgets"
 <dd>Like <i>draw-arc</i>, but fills the contents of the arc with the currently selected foreground. Example: </dd>
 <pre>fill-arc +0,+0,-1,-1,0,180</pre>
 <dt><code>fill-poly </code>x1,y1 [&#8230;,xn,yn]</dt>
-<dd>
-</dd><dt> <code>fill-polygon </code>x1,y1 [&#8230;,xn,yn]</dt>
+<dt> <code>fill-polygon </code>x1,y1 [&#8230;,xn,yn]</dt>
 <dd>Like <i>draw-lines</i>, but fills the enclosed polygon and joins the first and last point, if they are not at the same position. Example: </dd>
 <pre>fill-poly +0,+10, +10,+20, +30,+0</pre>
 <dt><code>fill-rect </code>x1,y1,x2,y2</dt>
-<dd>
-</dd><dt> <code>fill-rectangle </code>x1,y1,x2,y2</dt>
+<dt> <code>fill-rectangle </code>x1,y1,x2,y2</dt>
 <dd>Like <i>draw-rect</i>, but fills the contents of the rectangle with the selected foreground color. Example: </dd>
 <pre>fill-rect +10,+10,-20,-20</pre>
 <dt><code>fill-rule </code>rule</dt>
@@ -119,8 +114,7 @@ description: "Xaw – X Athena Widgets"
 <dd>Sets the font for text functions. Example: </dd>
 <pre>font -*-*-*-R-*-*-*-120-*-*-*-*-ISO8859-1</pre>
 <dt><code>fg </code>color-spec</dt>
-<dd>
-</dd><dt> <code>foreground </code>color-spec</dt>
+<dt> <code>foreground </code>color-spec</dt>
 <dd>Like <i>background</i>, but sets the current foreground color. Example: </dd>
 <pre>foreground blue</pre>
 <dt><code>mask</code></dt>
@@ -135,8 +129,7 @@ description: "Xaw – X Athena Widgets"
 <dd>This function is implemented as a way to quickly compose complex decorations in widgets. <i>Pixmap-spec</i> is as defined in the <code>PIXMAPS</code> section below. <i>xs</i> and <i>ys</i> are the coordinates from where to start copying the pixmap; <i>xe</i> and <i>ye</i> are optional (they default to xs + pixmap.width and ys + pixmap.height, respectively). If the pixmap has a mask, the copy is masked accordingly. Example: </dd>
 <pre>image pixmap.xpm,0,0,20,20</pre>
 <dt><code>line </code>x1,y1,x2,y2</dt>
-<dd>
-</dd><dt> <code>draw-line </code>x1,y1,x2,y2</dt>
+<dt> <code>draw-line </code>x1,y1,x2,y2</dt>
 <dd>Draws a line with the current foreground color. Requires four arguments, the starting and ending coordinate pairs. Example: </dd>
 <pre>line +0,+0, -1,-1</pre>
 <dt><code>line-width </code>integer</dt>
@@ -146,29 +139,25 @@ description: "Xaw – X Athena Widgets"
 <dd>Sets the line style. Accepted parameters are &quot;solid&quot;, &quot;onoffdash&quot; and &quot;doubledash&quot;, which set the line style to LineSolid, LineOnOffDash or LineDoubleDash, respectively. Example: </dd>
 <pre>line-style onoffdash</pre>
 <dt><code>lines </code>x1,y1,x2,y2 [&#8230;,xn,yn]</dt>
-<dd>
-</dd><dt> <code>draw-lines </code>x1,y1,x2,y2 [&#8230;,xn,yn]</dt>
+<dt> <code>draw-lines </code>x1,y1,x2,y2 [&#8230;,xn,yn]</dt>
 <dd>Draws a list of lines. Any number of argument pairs may be supplied. Example: </dd>
 <pre>lines +0,-1, -1,-1, -1,+0</pre>
 <dt><code>paint-string </code>x,y,string</dt>
 <dd>Identical to draw-string, but also uses the background color. Example: </dd>
 <pre> paint-string 10,20, &quot;Sample text&quot;</pre>
 <dt><code>point </code>x,y</dt>
-<dd>
-</dd><dt> <code>draw-point </code>x,y</dt>
+<dt> <code>draw-point </code>x,y</dt>
 <dd>Draws a point. Requires two arguments, a coordinate pair. Example: </dd>
 <pre>point +10,+10</pre>
 <dt><code>plane-mask </code>integer</dt>
 <dd>Sets the plane mask. Requires an integer parameter. Example: </dd>
 <pre>plane-mask -1</pre>
 <dt><code>points </code>x1,y1 [&#8230;,xn,yn]</dt>
-<dd>
-</dd><dt> <code>draw-points </code>x1,y1 [&#8230;,xn,yn]</dt>
+<dt> <code>draw-points </code>x1,y1 [&#8230;,xn,yn]</dt>
 <dd>Draws a list of points at the specified coordinates. Example: </dd>
 <pre>points +1,+2, +1,+4, +1,+6</pre>
 <dt><code>segments </code>x1,y1,x2,y2 [&#8230;,xn,yn]</dt>
-<dd>
-</dd><dt> <code>draw-segments </code>x1,y1,x2,y2 [&#8230;,xn,yn]</dt>
+<dt> <code>draw-segments </code>x1,y1,x2,y2 [&#8230;,xn,yn]</dt>
 <dd>Draws a list of segment lines. The number of parameters must be multiple of 4. Example: </dd>
 <pre>segments +1,+2,+1,-3, +2,-2,-3,-2</pre>
 <dt><code>shape-mode </code>mode</dt>
@@ -198,7 +187,7 @@ draw-lines -1,+0,+0,+0,+0,-1</pre>
 <p> <i>[type:]name[?arg=val[{&amp;}&#8230;]]</i> </p>
 <p> <code>Type</code> can be one of <i>bitmap</i>, <i>gradient</i> or <i>xpm</i>. </p>
 <p> <code>Name</code> may be a file name, or, in the case of type <i>gradient</i>, may be either <i>vertical</i> or <i>horizontal</i>. </p>
-<p> <code>Arg=val</code> is a list of arguments to the converter. An argument list is preceded by a question mark, and multiple arguments are separated by ampersands. The most common arguments are <i>foreground</i> and <i>background</i>. Gradients also support the arguments <i>start</i> and <i>end</i> (colors with which to start and end the gradient); the steps argument, to allow using less colors; and the <i>dimension</i> argument to specify the size of the gradient.<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>The <i>xpm</i> converter<br/>
+<p> <code>Arg=val</code> is a list of arguments to the converter. An argument list is preceded by a question mark, and multiple arguments are separated by ampersands. The most common arguments are <i>foreground</i> and <i>background</i>. Gradients also support the arguments <i>start</i> and <i>end</i> (colors with which to start and end the gradient); the steps argument, to allow using less colors; and the <i>dimension</i> argument to specify the size of the gradient.<tt>&nbsp;&nbsp;&nbsp;</tt>The <i>xpm</i> converter<br/>
  understands the <i>closeness</i> argument, which aids in using fewer colors (useful if you have a limited colormap).</p>
 <h2>Text Widget</h2>
 <p>Most of the changes to this version of the Xaw library were done in the TextWidget, TextSrcObject, TextSinkObject and related files. </p>
@@ -240,8 +229,7 @@ draw-lines -1,+0,+0,+0,+0,-1</pre>
 <dt><code>rightColumn (</code>Class<code> Column)</code></dt>
 <dd>Specifies the right column at which to break text. Text lines started with an alphanumeric character will automatically end at this column.</dd>
 <dt><code>scrollHorizontal (</code>Class<code> Scroll)</code></dt>
-<dd>
-</dd><dt> <code>scrollVertical (</code>Class<code> Scroll)</code></dt>
+<dt> <code>scrollVertical (</code>Class<code> Scroll)</code></dt>
 <dd>These resources control the placement of scrollbars on the left and bottom edges of the Text widget. They accept the values <i>XawtextScrollAlways</i> and <i>XawtextScrollNever</i>. A converter is registered for this resource that will convert the following strings: <i>always</i> and <i>never</i>. The value <i>XawtextScrollWhenNeeded</i> (and <i>whenNeeded</i>, recognized by the converter), is accepted for backwards compatibility with resource specifications written for the Xaw6 Text widget, but ignored (effectively treated as <i>XawtextScrollNever</i>).</dd></dl>
 <h2>Text Source Object</h2>
 <p>The textSrcObject allows display of its contents to more than one window, and also stores undo information. The new resources for the textSrcObject are:</p>

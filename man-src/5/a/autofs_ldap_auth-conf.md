@@ -28,8 +28,7 @@ description: "autofs_ldap_auth.conf – autofs LDAP authentication configuration
 <p>This files contains a single XML element, as shown in the example above, with several attributes.</p>
 <dl>
 <dt>The possible attributes are:</dt>
-<dd>
-</dd><dt><code>usetls=&quot;yes&quot;|&quot;no&quot;</code></dt>
+<dt><code>usetls=&quot;yes&quot;|&quot;no&quot;</code></dt>
 <dd>Determines whether an encrypted connection to the ldap server should be attempted.</dd>
 <dt><code>tlsrequired=&quot;yes&quot;|&quot;no&quot;</code></dt>
 <dd>This flag tells whether the ldap connection must be encrypted. If set to &quot;yes&quot;, the automounter will fail to start if an encrypted connection cannot be established.</dd>
@@ -49,10 +48,8 @@ description: "autofs_ldap_auth.conf – autofs LDAP authentication configuration
 <dd>This attribute holds the secret used by authentication mechanisms that require it. Legal values for this attribute include any printable characters that can be used by the selected authentication mechanism.</dd>
 <dt><code>encoded_secret=&quot;&lt;base64 encoded password&gt;&quot;</code></dt>
 <dd>This attribute holds the base64 encoded secret used by authentication mechanisms that require it. If this entry is present as well as the secret entry this value will take precedence.</dd>
-<dt>
-</dt><dt><code>clientprinc=&quot;&lt;GSSAPI client principal&gt;&quot;</code></dt>
-<dd>
-</dd><dd>When using GSSAPI authentication, this attribute is consulted to determine the principal name to use when authenticating to the directory server. By default, this will be set to &quot;autofsclient/&lt;fqdn&gt;@&lt;REALM&gt;.</dd>
+<dt><code>clientprinc=&quot;&lt;GSSAPI client principal&gt;&quot;</code></dt>
+<dd>When using GSSAPI authentication, this attribute is consulted to determine the principal name to use when authenticating to the directory server. By default, this will be set to &quot;autofsclient/&lt;fqdn&gt;@&lt;REALM&gt;.</dd>
 <dt><code>credentialcache=&quot;&lt;external credential cache path&gt;&quot;</code></dt>
 <dd>When using GSSAPI authentication, this attribute can be used to specify an externally configured credential cache that is used during authentication. By default, autofs will setup a memory based credential cache.</dd></dl>
 <h2>See Also</h2>

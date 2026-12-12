@@ -4,6 +4,7 @@ name: "pci_set_cacheline_size"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_set_cacheline_size/"
+description: "pci_set_cacheline_size - ensure the CACHE_LINE_SIZE register is programmed"
 ---
 
 pci_set_cacheline_size - ensure the CACHE_LINE_SIZE register is programmed
@@ -15,7 +16,7 @@ pci_set_cacheline_size - ensure the CACHE_LINE_SIZE register is programmed
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>the PCI device for which MWI is to be enabled</dd></dl>
+<dl><dd>the PCI device for which MWI is to be enabled</dd></dl>
 
 <h2>Description</h2>
 

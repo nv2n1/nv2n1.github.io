@@ -41,6 +41,5 @@ description: "composeglyphs – generate an encoding vector or new font for post
 <p> <code><a href="/docs/linux/man/1-a2ps/">a2ps</a></code>(1), <code><a href="/docs/linux/man/1-ogonkify/">ogonkify</a></code>(1) </p>
 <p> The full documentation for <code>Ogonkify</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>a2ps </code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info Ogonkify</code></dd></dl>
+<dd> <code>info Ogonkify</code></dd></dl>
 <p> should give you access to the complete manual. </p>

@@ -10,13 +10,13 @@ description: "rrdcgi – Create web pages containing RRD graphs based on templat
 
 <p> rrdcgi &#8211; Create web pages containing RRD graphs based on templates </p>
 <h2>SYNOPSIS</h2>
-<p> <tt>&quot;#!/path/to/&quot;</tt><code>rrdcgi</code> [<code>&#8211;filter</code>]</p>
+<p> <tt>&quot;#!/path/to/&quot;</tt><code>rrdcgi</code> [<code>--filter</code>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>rrdcgi</code> is a sort of very limited script interpreter. Its purpose is to run as a cgi-program and parse a web page template containing special &lt;RRD:: tags. <code>rrdcgi</code> will interpret and act according to these tags. In the end it will printout a web page including the necessary CGI headers. </p>
 <p> <code>rrdcgi</code> parses the contents of the template in 3 steps. In each step it looks only for a subset of tags. This allows nesting of tags. </p>
 <p> The argument parser uses the same semantics as you are used from your C-shell.</p>
 <dl>
-<dt><code>&#8211;filter</code></dt>
+<dt><code>--filter</code></dt>
 <dd> Assume that rrdcgi is run as a filter and not as a cgi.</dd></dl>
 <h3>Keywords</h3>
 <dl>
@@ -55,9 +55,9 @@ description: "rrdcgi – Create web pages containing RRD graphs based on templat
 <dd> This gets replaced by a strftime-formatted time using the format <i>strftime-format</i> on either <i>start-spec</i> or <i>end-spec</i> depending on whether <i></i><i>START</i><i></i> or <i></i><i>END</i><i></i> is specified. Both <i>start-spec</i> and <i>end-spec</i> must be supplied as either could be relative to the other. This is intended to allow pretty titles on graphs with times that are easier for non RRDtool folks to figure out than &#8220;-2weeks&#8221;. </dd>
 <p> Note that again, if you return : (colon) from your strftime format, you may have to escape them using \ if the time is to be used as an argument to a GRAPH command.</p>
 <dt>RRD::GRAPH <i>rrdgraph arguments</i></dt>
-<dd> This tag creates the RRD graph defined by its argument and then is replaced by an appropriate &lt;IMG &#8230; &gt; tag referring to the graph. The <code>&#8211;lazy</code> option in RRD graph can be used to make sure that graphs are only regenerated when they are out of date. The arguments to the <code>RRD::GRAPH</code> tag work as described in the <code>rrdgraph</code> manual page. </dd>
-<p> Use the <code>&#8211;lazy</code> option in your RRD::GRAPH tags, to reduce the load on your server. This option makes sure that graphs are only regenerated when the old ones are out of date. </p>
-<p> If you do not specify your own <code>&#8211;imginfo</code> format, the following will be used: </p>
+<dd> This tag creates the RRD graph defined by its argument and then is replaced by an appropriate &lt;IMG &#8230; &gt; tag referring to the graph. The <code>--lazy</code> option in RRD graph can be used to make sure that graphs are only regenerated when they are out of date. The arguments to the <code>RRD::GRAPH</code> tag work as described in the <code>rrdgraph</code> manual page. </dd>
+<p> Use the <code>--lazy</code> option in your RRD::GRAPH tags, to reduce the load on your server. This option makes sure that graphs are only regenerated when the old ones are out of date. </p>
+<p> If you do not specify your own <code>--imginfo</code> format, the following will be used: </p>
 <pre>
  &lt;IMG SRC=&quot;%s&quot; WIDTH=&quot;%lu&quot; HEIGHT=&quot;%lu&quot;&gt;
 </pre>

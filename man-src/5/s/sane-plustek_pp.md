@@ -136,8 +136,7 @@ BrightScan OpticPro OpticPro P12</pre>
 <dd><i>fm</i> specifies port mode which should be used, 0 &#8211;&gt; autodetection, 1 &#8211;&gt; use SPP mode and 2 &#8211;&gt; use EPP mode</dd></dl>
 <p> mov=m</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>m</i> = 0</dt>
 <dd>default: no override</dd>
 <dt><i>m</i> = 1</dt>

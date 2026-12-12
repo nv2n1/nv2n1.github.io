@@ -4,6 +4,7 @@ name: "stdmake_error_conditionstdio_errc"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmake_error_conditionstdio_errc/"
+description: "std::make_error_condition(std::io_errc) - std::make_error_condition(std::io_errc)"
 ---
 
 std::make_error_condition(std::io_errc) - std::make_error_condition(std::io_errc)
@@ -37,14 +38,14 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;error condition for io_errc::stream has value 1 
-&nbsp;<wbr>&nbsp;and message &quot;unspecified iostream_category error&quot;
+&nbsp;&nbsp;error condition for io_errc::stream has value 1 
+&nbsp;&nbsp;and message &quot;unspecified iostream_category error&quot;
 
 <h2>See also</h2>
 
 error_condition holds a portable error code 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i> 
 <i>(C++11)</i> 
 io_errc the IO stream error codes 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(enum)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(enum)</i> 
 <i>(C++11)</i> 

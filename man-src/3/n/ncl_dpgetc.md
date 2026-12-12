@@ -4,6 +4,7 @@ name: "ncl_dpgetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dpgetc/"
+description: "DPGETC - Retrieves the current character value of an internal parameter."
 ---
 
 DPGETC - Retrieves the current character value of an internal parameter. 

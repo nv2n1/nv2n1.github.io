@@ -11,9 +11,9 @@ description: "wbemexec – submit a CIM operation request to a CIM Server"
 <p> wbemexec &#8211; submit a CIM operation request to a CIM Server</p>
 <h2>SYNOPSIS</h2>
 <p> <code>wbemexec</code> [ <code>-h</code> hostname ] [ <code>-p</code> portnumber ] [ <code>-v</code> httpversion ]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr><code>-m</code>&nbsp;<wbr>httpmethod&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr><code>-t</code>&nbsp;<wbr>timeout&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr><code>-u</code>&nbsp;<wbr>username&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr><code>-w</code>&nbsp;<wbr>password&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr><code>-s</code>&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr><code>&#8211;help</code>&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr><code>&#8211;version</code>&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr>inputfilepath&nbsp;<wbr>]</p>
+&nbsp;&nbsp;&nbsp;[&nbsp;<code>-m</code>&nbsp;httpmethod&nbsp;]&nbsp;[&nbsp;<code>-t</code>&nbsp;timeout&nbsp;]&nbsp;[&nbsp;<code>-u</code>&nbsp;username&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[&nbsp;<code>-w</code>&nbsp;password&nbsp;]&nbsp;[&nbsp;<code>-s</code>&nbsp;]&nbsp;[&nbsp;<code>--help</code>&nbsp;]&nbsp;[&nbsp;<code>--version</code>&nbsp;]<br/>
+&nbsp;&nbsp;&nbsp;[&nbsp;inputfilepath&nbsp;]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>wbemexec </code> command provides a command line interface to a CIM Server. The input to the command consists of a CIM request encoded in XML. The request is submitted to the CIM Server for execution. If the HTTP response from the CIM Server contains a status code of 200 (OK), the result returned to stdout is the CIM response encoded in XML. Otherwise, the result returned to stdout is the HTTP response. Some types of invalid XML requests (e.g. missing PROTOCOLVERSION attribute or missing NAME attribute) are detected by <code>wbemexec,</code> and result in an error message from <code>wbemexec.</code> Other invalid XML requests (e.g. invalid CIMVERSION attribute value or missing XML version), are detected by the CIM Server, and result in an HTTP response, containing a non-Success status code, such as 501 (Not Implemented) or 400 (Bad Request). </p>
 <p> By default, the request is sent as an HTTP/1.1 request, using the HTTP M-POST method, and <code>wbemexec </code> waits 20000 milliseconds (20 seconds), then times out if a response hasn&#8217;t been received. Input is read from stdin, if no input file is specified. </p>
@@ -24,7 +24,7 @@ description: "wbemexec – submit a CIM operation request to a CIM Server"
 <dl>
 <dt><code>-h</code> hostname</dt>
 <dd> Connect to the CIM Server on the specified host. If this option is not specified, <code>wbemexec </code> connects to the local host.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display command usage information.</dd>
 <dt><code>-m</code> httpmethod</dt>
 <dd> Use the specified HTTP method for the request. The method must be &quot;POST&quot; or &quot;M-POST&quot;.</dd>
@@ -38,7 +38,7 @@ description: "wbemexec – submit a CIM operation request to a CIM Server"
 <dd> Connect as the specified <i>R username . </i> If <i>username </i> is not specified, the current logged in user is used for authentication. This option is ignored if neither <i>hostname </i> nor <i>portnumber </i> is specified.</dd>
 <dt><code>-v</code> httpversion</dt>
 <dd> Use the specified HTTP version for the request. The version must be &quot;1.0&quot; or &quot;1.1&quot;. The 1.0 version may not be specified if the M-POST method is specified.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display CIM Server version.</dd>
 <dt><code>-w</code> password</dt>
 <dd> Authenticate the connection using the specified <i>password .</i> This option is ignored if neither <i>hostname </i> nor <i>portnumber </i> is specified. WARNING: A password should not be specified on the command line on a multi-user system, since command-line options are typically world-readable for a short window of time. If the remote host requests authentication and this option is not specified, <code>wbemexec</code> will prompt for the password. (See <code>cimconfig (1)</code> for information on configuring the CIM Server.)</dd></dl>
@@ -57,12 +57,10 @@ description: "wbemexec – submit a CIM operation request to a CIM Server"
 <h2>EXAMPLES</h2>
 <p> Submit an XML request contained in the file cimrequest.xml to the CIM Server running on the local host on the default port:</p>
 <dl>
-<dt>
-</dt><dd> <code>wbemexec cimrequest.xml</code></dd></dl>
+<dd> <code>wbemexec cimrequest.xml</code></dd></dl>
 <p> Submit an XML request contained in the file cimrequest.xml to the CIM Server running on the host hpserver on port 49152, using the <i>username </i> guest and <i>password </i> guest for authentication:</p>
 <dl>
-<dt>
-</dt><dd> <code>wbemexec -h hpserver -p 49152 -u guest -w guest cimrequest.xml</code></dd></dl>
+<dd> <code>wbemexec -h hpserver -p 49152 -u guest -w guest cimrequest.xml</code></dd></dl>
 <h2>SEE ALSO</h2>
 <p> cimserver(1), cimconfig(1).</p>
 <h2>STANDARDS CONFORMANCE</h2>

@@ -13,8 +13,7 @@ description: "nand_block_checkbad – [GENERIC] Check if a block is marked bad"
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>ofs</i></p>
 <dl>
 <dd>offset from device start</dd></dl>

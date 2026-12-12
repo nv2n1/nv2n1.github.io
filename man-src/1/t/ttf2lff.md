@@ -5,6 +5,7 @@ name: "ttf2lff"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-ttf2lff/"
+description: "ttf2lff - ttf to lff converter."
 ---
 
 ttf2lff - ttf to lff converter.

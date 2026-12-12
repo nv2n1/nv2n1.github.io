@@ -68,7 +68,7 @@ description: "QwtSlider –"
 <p>The Slider Widget. </p>
 <p> <code>QwtSlider</code> is a slider widget which operates on an interval of type double. Its position is related to a scale showing the current value. </p>
 <p> The slider can be customized by having a through, a groove &#8211; or both. </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Member Enumeration Documentation</h2>
 <h3>enum <code>QwtSlider::ScalePosition</code></h3>
 <p>Position of the scale </p>

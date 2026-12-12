@@ -16,37 +16,36 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <dd>Likely to be replaced by crm_node in the future</dd></dl>
 <h2>Options</h2>
 <dl>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd>This text</dd>
-<dt>-$, <code>&#8211;version</code></dt>
+<dt>-$, <code>--version</code></dt>
 <dd>Version information</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd>Display only the essential query information</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd>Increase debug output</dd></dl>
 <h3>Commands:</h3>
 <dl>
-<dt><code>-i</code>, <code>&#8211;debug_inc</code>=<i>value</i></dt>
+<dt><code>-i</code>, <code>--debug_inc</code>=<i>value</i></dt>
 <dd>Increase the crmd&#8217;s debug level on the specified host</dd>
-<dt><code>-d</code>, <code>&#8211;debug_dec</code>=<i>value</i></dt>
+<dt><code>-d</code>, <code>--debug_dec</code>=<i>value</i></dt>
 <dd>Decrease the crmd&#8217;s debug level on the specified host</dd>
-<dt><code>-S</code>, <code>&#8211;status</code>=<i>value</i></dt>
+<dt><code>-S</code>, <code>--status</code>=<i>value</i></dt>
 <dd>Display the status of the specified node.</dd>
 <dd>Result is the node&#8217;s internal FSM state which can be useful for debugging</dd>
-<dt><code>-D</code>, <code>&#8211;dc_lookup</code></dt>
+<dt><code>-D</code>, <code>--dc_lookup</code></dt>
 <dd>Display the uname of the node co-ordinating the cluster.</dd>
 <dd>This is an internal detail and is rarely useful to administrators except when deciding on which node to examine the logs.</dd>
-<dt><code>-N</code>, <code>&#8211;nodes</code></dt>
+<dt><code>-N</code>, <code>--nodes</code></dt>
 <dd>Display the uname of all member nodes</dd>
-<dt> <code>-E</code>, <code>&#8211;election</code> (Advanced) Start an election for the cluster co-ordinator</dt>
-<dt><code>-K</code>, <code>&#8211;kill</code>=<i>value</i></dt>
+<dt> <code>-E</code>, <code>--election</code> (Advanced) Start an election for the cluster co-ordinator</dt>
+<dt><code>-K</code>, <code>--kill</code>=<i>value</i></dt>
 <dd>(Advanced) Shut down the crmd (not the rest of the clusterstack ) on the specified node</dd></dl>
 <h3>Additional Options:</h3>
 <dl>
-<dt><code>-t</code>, <code>&#8211;timeout</code>=<i>value</i></dt>
-<dd>
-</dd><dd>Time (in milliseconds) to wait before declaring the operation failed</dd>
-<dt><code>-B</code>, <code>&#8211;bash-export</code></dt>
+<dt><code>-t</code>, <code>--timeout</code>=<i>value</i></dt>
+<dd>Time (in milliseconds) to wait before declaring the operation failed</dd>
+<dt><code>-B</code>, <code>--bash-export</code></dt>
 <dd>Create Bash export entries of the form &#8216;export uname=uuid&#8217;</dd></dl>
 <h3>Notes:</h3>
 <dl>

@@ -24,7 +24,7 @@ description: "dsygvx.f –"
  and B are assumed to be symmetric and B is also positive definite.
  Eigenvalues and eigenvectors can be selected by specifying either a
  range of values or a range of indices for the desired eigenvalues.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>ITYPE</i> </dd>
@@ -169,7 +169,7 @@ description: "dsygvx.f –"
  minor of order i of B is not positive definite.
  The factorization of B could not be completed and
  no eigenvalues or eigenvectors were computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

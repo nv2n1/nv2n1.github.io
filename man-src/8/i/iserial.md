@@ -94,33 +94,33 @@ description: "ipmiutil_serial – configure a system for Serial/EMP management f
 <p> For example, Intel TSRLT2 systems would use &quot;ipmiutil serial -s&quot; for Basic Mode shared functions, but Intel TIGPR2U systems could use &quot;ipmiutil serial -c&quot; to configure Terminal Mode functions. On your system, run &quot;ipmiutil serial -r&quot; to check whether Serial Param(29): &quot;Terminal Mode Config&quot; is supported. If not, configure Basic Mode via &quot;ipmiutil serial -s&quot;.</p>
 <h2>Platform Serial Port Configuration Examples</h2>
 <p>First, enter BIOS Setup for Serial Console Redirection parameters: (these vary by platform) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Console Redirection&nbsp;<wbr>=&nbsp;<wbr>Serial Port B </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>ACPI Redirection&nbsp;<wbr>=&nbsp;<wbr>Disabled </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Baud Rate&nbsp;<wbr>=&nbsp;<wbr>115.2K </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Flow Control&nbsp;<wbr>=&nbsp;<wbr>CTS/RTS </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Terminal Type&nbsp;<wbr>=&nbsp;<wbr>VT100 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Legacy Redirection&nbsp;<wbr>=&nbsp;<wbr>Enabled<br/>
+<p>&nbsp;&nbsp;Console Redirection&nbsp;=&nbsp;Serial Port B </p>
+<p>&nbsp;&nbsp;ACPI Redirection&nbsp;=&nbsp;Disabled </p>
+<p>&nbsp;&nbsp;Baud Rate&nbsp;=&nbsp;115.2K </p>
+<p>&nbsp;&nbsp;Flow Control&nbsp;=&nbsp;CTS/RTS </p>
+<p>&nbsp;&nbsp;Terminal Type&nbsp;=&nbsp;VT100 </p>
+<p>&nbsp;&nbsp;Legacy Redirection&nbsp;=&nbsp;Enabled<br/>
  Note that the Baud Rate can vary, but it must match in all locations where it is used (BIOS, IPMI, and Linux).<br/>
  For some non-Intel platforms, the serial console would be COM1 instead of COM2, but should be enabled in BIOS.<br/>
  From Linux, run &quot;ipmiutil serial -c&quot; for Terminal Mode shared configuration.<br/>
  Or, on older Intel TSRLT2 platforms: From Linux, run &quot;ipmiutil serial -s&quot; for Basic Mode Shared configuration.</p>
 <h2>Linux Configuration For Serial Console</h2>
 <p>If using lilo, in /etc/lilo.conf, add </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>append=&quot;console=ttyS1,19200n8 console=tty0&quot;<br/>
+<p>&nbsp;&nbsp;append=&quot;console=ttyS1,19200n8 console=tty0&quot;<br/>
  (and comment out the &quot;message=&quot; line because it includes graphics)<br/>
  Note that the append line can be placed in the global section and removed from each kernel section if there are no other differences. </p>
 <p> Or, if using grub, edit /boot/grub/grub.conf as follows: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#Omit the splashimage or gfxmenu </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>splashimage=(hd0,0)/grub/splash.xpm.gz </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#The serial and terminal lines are not usually needed </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>serial &#8211;unit=1 &#8211;speed=19200 &#8211;word=8 &#8211;parity=no &#8211;stop=1 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>terminal &#8211;timeout=10 serial console </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#Add the console=ttyS*&nbsp;<wbr>parameter to the kernel line </p>
-<p>&nbsp;<wbr>kernel&nbsp;<wbr>(hd0,0)&nbsp;<wbr>/vmlinuz root=/dev/sda2 console=ttyS1,19200n8 </p>
+<p>&nbsp;&nbsp;#Omit the splashimage or gfxmenu </p>
+<p>&nbsp;&nbsp;#&nbsp;splashimage=(hd0,0)/grub/splash.xpm.gz </p>
+<p>&nbsp;&nbsp;#The serial and terminal lines are not usually needed </p>
+<p>&nbsp;&nbsp;#&nbsp;serial &#8211;unit=1 &#8211;speed=19200 &#8211;word=8 &#8211;parity=no &#8211;stop=1 </p>
+<p>&nbsp;&nbsp;#&nbsp;terminal &#8211;timeout=10 serial console </p>
+<p>&nbsp;&nbsp;#Add the console=ttyS*&nbsp;parameter to the kernel line </p>
+<p>&nbsp;kernel&nbsp;(hd0,0)&nbsp;/vmlinuz root=/dev/sda2 console=ttyS1,19200n8 </p>
 <p> Add this line to /etc/initab, if ttyS1 is not already there: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>co:2345:respawn:/sbin/agetty ttyS1 19200 vt100 </p>
+<p>&nbsp;&nbsp;co:2345:respawn:/sbin/agetty ttyS1 19200 vt100 </p>
 <p> Add this line to /etc/securetty, if ttyS1 is not already there: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>ttyS1</p>
+<p>&nbsp;&nbsp;ttyS1</p>
 <h2>See Also</h2>
 <p><a href="/docs/linux/man/8-ipmiutil/">ipmiutil</a>(8) <a href="/docs/linux/man/8-ialarms/">ialarms</a>(8) <a href="/docs/linux/man/8-iconfig/">iconfig</a>(8) <a href="/docs/linux/man/8-icmd/">icmd</a>(8) <a href="/docs/linux/man/8-idiscover/">idiscover</a>(8) <a href="/docs/linux/man/8-ievents/">ievents</a>(8) <a href="/docs/linux/man/8-ifru/">ifru</a>(8) <a href="/docs/linux/man/8-igetevent/">igetevent</a>(8) <a href="/docs/linux/man/8-ihealth/">ihealth</a>(8) <a href="/docs/linux/man/8-ilan/">ilan</a>(8) <a href="/docs/linux/man/8-ireset/">ireset</a>(8) <a href="/docs/linux/man/8-isel/">isel</a>(8) <a href="/docs/linux/man/8-isensor/">isensor</a>(8) <a href="/docs/linux/man/8-isol/">isol</a>(8) <a href="/docs/linux/man/8-iwdt/">iwdt</a>(8) </p>
 <h2>Warnings</h2>

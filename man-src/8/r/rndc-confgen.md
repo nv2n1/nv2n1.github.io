@@ -10,7 +10,7 @@ description: "rndc-confgen – rndc key generation tool"
 <p>rndc-confgen &#8211; rndc key generation tool</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>rndc-confgen</code> [<code>-a</code>] [<code>-b&nbsp;<wbr></code><i>keysize</i>] [<code>-c&nbsp;<wbr></code><i>keyfile</i>] [<code>-h</code>] [<code>-k&nbsp;<wbr></code><i>keyname</i>] [<code>-p&nbsp;<wbr></code><i>port</i>] [<code>-r&nbsp;<wbr></code><i>randomfile</i>] [<code>-s&nbsp;<wbr></code><i>address</i>] [<code>-t&nbsp;<wbr></code><i>chrootdir</i>] [<code>-u&nbsp;<wbr></code><i>user</i>]</dt></dl>
+<dt> <code>rndc-confgen</code> [<code>-a</code>] [<code>-b&nbsp;</code><i>keysize</i>] [<code>-c&nbsp;</code><i>keyfile</i>] [<code>-h</code>] [<code>-k&nbsp;</code><i>keyname</i>] [<code>-p&nbsp;</code><i>port</i>] [<code>-r&nbsp;</code><i>randomfile</i>] [<code>-s&nbsp;</code><i>address</i>] [<code>-t&nbsp;</code><i>chrootdir</i>] [<code>-u&nbsp;</code><i>user</i>]</dt></dl>
 <h2>Description</h2>
 <p><code>rndc-confgen</code></p>
 <dd>generates configuration files for <code>rndc</code>. It can be used as a convenient alternative to writing the <i>rndc.conf</i> file and the corresponding <code>controls</code> and <code>key</code> statements in <i>named.conf</i> by hand. Alternatively, it can be run with the <code>-a</code> option to set up a <i>rndc.key</i> file and avoid the need for a <i>rndc.conf</i> file and a <code>controls</code> statement altogether.</dd>

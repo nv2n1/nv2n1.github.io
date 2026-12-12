@@ -4,6 +4,7 @@ name: "stdcommon_reference"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcommon_reference/"
+description: "std::common_reference - std::common_reference"
 ---
 
 std::common_reference - std::common_reference
@@ -19,11 +20,11 @@ When given reference types, common_reference attempts to find a reference type t
 * If sizeof...(T) is zero, there is no member type. 
 * If sizeof...(T) is one (i.e., T... contains only one type T0), the member type names the same type as T0. 
 * If sizeof...(T) is two (i.e., T... contains two types T1 and T2): 
-&nbsp;<wbr>&nbsp;o If T1 and T2 are both reference types, and the simple common reference type S of T1 and T2 (as defined below) exists, then the member type type names S; 
-&nbsp;<wbr>&nbsp;o Otherwise, if std::basic_common_reference&lt;std::remove_cvref_t&lt;T1&gt;, std::remove_cvref_t&lt;T2&gt;, T1Q, T2Q&gt;::type exists, where TiQ is a unary alias template such that TiQ&lt;U&gt; is U with the addition of Ti's cv- and reference qualifiers, then the member type type names that type; 
-&nbsp;<wbr>&nbsp;o Otherwise, if decltype(false? val&lt;T1&gt;() : val&lt;T2&gt;()), where val is a function template template&lt;class T&gt; T val();, is a valid type, then the member type type names that type; 
-&nbsp;<wbr>&nbsp;o Otherwise, if std::common_type_t&lt;T1, T2&gt; is a valid type, then the member type type names that type; 
-&nbsp;<wbr>&nbsp;o Otherwise, there is no member type. 
+&nbsp;&nbsp;o If T1 and T2 are both reference types, and the simple common reference type S of T1 and T2 (as defined below) exists, then the member type type names S; 
+&nbsp;&nbsp;o Otherwise, if std::basic_common_reference&lt;std::remove_cvref_t&lt;T1&gt;, std::remove_cvref_t&lt;T2&gt;, T1Q, T2Q&gt;::type exists, where TiQ is a unary alias template such that TiQ&lt;U&gt; is U with the addition of Ti's cv- and reference qualifiers, then the member type type names that type; 
+&nbsp;&nbsp;o Otherwise, if decltype(false? val&lt;T1&gt;() : val&lt;T2&gt;()), where val is a function template template&lt;class T&gt; T val();, is a valid type, then the member type type names that type; 
+&nbsp;&nbsp;o Otherwise, if std::common_type_t&lt;T1, T2&gt; is a valid type, then the member type type names that type; 
+&nbsp;&nbsp;o Otherwise, there is no member type. 
 * If sizeof...(T) is greater than two (i.e., T... consists of the types T1, T2, R...), then if std::common_reference_t&lt;T1, T2&gt; exists, the member type denotes std::common_reference_t&lt;std::common_reference_t&lt;T1, T2&gt;, R...&gt; if such a type exists. In all other cases, there is no member type. 
 The simple common reference type of two reference types T1 and T2 is defined as follows: 
 * If T1 is cv1 X &amp; and T2 is cv2 Y &amp; (i.e., both are lvalue reference types): their simple common reference type is decltype(false? std::declval&lt;cv12 X &amp;&gt;() : std::declval&lt;cv12 Y &amp;&gt;()), where cv12 is the union of cv1 and cv2, if that type exists and is a reference type; 
@@ -64,8 +65,8 @@ A program may not specialize basic_common_reference on the third or fourth param
 <h2>See also</h2>
 
 common_type determines the common type of a group of types 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 CommonReference specifies that two types share a common reference type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(concept) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(concept) 
 (C++20) 

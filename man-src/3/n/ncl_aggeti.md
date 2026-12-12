@@ -4,6 +4,7 @@ name: "ncl_aggeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_aggeti/"
+description: "AGGETI - Allows a user program to retrieve the integer equivalent of the real value of a single parameter."
 ---
 
 AGGETI - Allows a user program to retrieve the integer equivalent of the real value of a single parameter. 

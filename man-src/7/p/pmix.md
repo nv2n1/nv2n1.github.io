@@ -4,6 +4,7 @@ name: "pmix"
 section: "7"
 letter: "p"
 url: "/docs/linux/man/7-pmix/"
+description: "Process Management Interface - Exascale"
 ---
 
 Process Management Interface - Exascale

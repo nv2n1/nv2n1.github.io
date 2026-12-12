@@ -15,87 +15,86 @@ description: "fts-rest-delete-submit"
 <p> This command can be used to submit a deletion job to FTS3. It supports simple and bulk submissions.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h/&#8211;help</code></dt>
+<dt><code>-h/--help</code></dt>
 <dd> Show this help message and exit</dd>
 <dl>
 </dl>
-<dt><code>-v/&#8211;verbose</code></dt>
+<dt><code>-v/--verbose</code></dt>
 <dd> Verbose output.</dd>
 <dl>
 </dl>
-<dt><code>-s/&#8211;endpoint</code></dt>
+<dt><code>-s/--endpoint</code></dt>
 <dd> Fts3 rest endpoint.</dd>
 <dl>
 </dl>
-<dt><code>-j/&#8211;json</code></dt>
+<dt><code>-j/--json</code></dt>
 <dd> Print the output in json format.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;key</code></dt>
+<dt><code>--key</code></dt>
 <dd> The user certificate private key.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;cert</code></dt>
+<dt><code>--cert</code></dt>
 <dd> The user certificate.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;capath</code></dt>
+<dt><code>--capath</code></dt>
 <dd> Use the specified directory to verify the peer</dd>
 <dl>
 </dl>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd> Do not validate the server certificate</dd>
 <dl>
 </dl>
-<dt><code>&#8211;access-token</code></dt>
+<dt><code>--access-token</code></dt>
 <dd> Oauth2 access token (supported only by some endpoints, takes precedence)</dd>
 <dl>
 </dl>
-<dt><code>-b/&#8211;blocking</code></dt>
+<dt><code>-b/--blocking</code></dt>
 <dd> Blocking mode. Wait until the operation completes.</dd>
 <dl>
 </dl>
-<dt><code>-i/&#8211;interval</code></dt>
+<dt><code>-i/--interval</code></dt>
 <dd> Interval between two poll operations in blocking mode.</dd>
 <dl>
 </dl>
-<dt><code>-e/&#8211;expire</code></dt>
+<dt><code>-e/--expire</code></dt>
 <dd> Expiration time of the delegation in minutes.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;job-metadata</code></dt>
+<dt><code>--job-metadata</code></dt>
 <dd> Transfer job metadata.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;file-metadata</code></dt>
+<dt><code>--file-metadata</code></dt>
 <dd> File metadata.</dd>
 <dl>
 </dl>
-<dt><code>-S/&#8211;spacetoken</code></dt>
+<dt><code>-S/--spacetoken</code></dt>
 <dd> The space token or its description.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;dry-run</code></dt>
+<dt><code>--dry-run</code></dt>
 <dd> Do not send anything, just print the json message.</dd>
 <dl>
 </dl>
-<dt><code>-f/&#8211;file</code></dt>
+<dt><code>-f/--file</code></dt>
 <dd> Name of configuration file</dd>
 <dl>
 </dl>
-<dt><code>&#8211;retry</code></dt>
+<dt><code>--retry</code></dt>
 <dd> Number of retries. If 0, the server default will be used. If negative, there will be no retries.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;cloud-credentials</code></dt>
+<dt><code>--cloud-credentials</code></dt>
 <dd> Use cloud credentials for the job (i. E. Dropbox).</dd>
 <dl>
 </dl>
 </dl>
 <h2>EXAMPLE</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ &amp;nbsp;
 fts - rest - delete - submit - s &amp;nbsp;

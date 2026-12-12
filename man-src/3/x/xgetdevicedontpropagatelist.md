@@ -4,6 +4,7 @@ name: "xgetdevicedontpropagatelist"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xgetdevicedontpropagatelist/"
+description: "XChangeDeviceDontPropagateList, XGetDeviceDontPropagateList - query or change the dont-propagate-list for extension devices"
 ---
 
 XChangeDeviceDontPropagateList, XGetDeviceDontPropagateList - query or change the dont-propagate-list for extension devices 

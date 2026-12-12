@@ -45,46 +45,35 @@ description: "vorbisgain – calculate the replay gain for Ogg Vorbis files"
 <h2>EXAMPLES</h2>
 <p> Simplest version. Calculate the track gain and peak only. </p>
 <dl>
-<dt>
-</dt><dd> vorbisgain somefile.ogg</dd></dl>
+<dd> vorbisgain somefile.ogg</dd></dl>
 <p> Note that the following examples are only possible if <code>vorbisgain</code> was configured with &#8211;enable-recursive. </p>
 <p> Calculate the album gain and peak, in addition to the track gain and peak, for all .ogg files in the directory &quot;music&quot; (and all subdirectories). All files in one directory are treated as belonging to the same album. Files that already have ReplayGain tags are not re-calculated. Note the quotes, as they cause the shell to not do any filename globbing: </p>
 <dl>
-<dt>
-</dt><dd> vorbisgain -a -f -r &quot;music/*.ogg&quot;</dd></dl>
+<dd> vorbisgain -a -f -r &quot;music/*.ogg&quot;</dd></dl>
 <p> Calculate the album gain. The files specified before the directory &quot;album&quot; are treated as one album, the files in the directory &quot;album&quot; as another album and the remaining files as a third album: </p>
 <dl>
-<dt>
-</dt><dd> vorbisgain -a -r a.ogg b.ogg c.ogg album d.ogg e.ogg f.ogg</dd></dl>
+<dd> vorbisgain -a -r a.ogg b.ogg c.ogg album d.ogg e.ogg f.ogg</dd></dl>
 <p> Remove all replaygain tags from a collection of oggs: </p>
 <dl>
-<dt>
-</dt><dd> vorbisgain -c -r &quot;music/*.ogg&quot;</dd></dl>
+<dd> vorbisgain -c -r &quot;music/*.ogg&quot;</dd></dl>
 <h2>TAG FORMAT</h2>
 <p> <code>vorbisgain</code> creates tags like these (when in <i>-a</i> mode): </p>
 <dl>
-<dt>
-</dt><dd> REPLAYGAIN_TRACK_GAIN=-7.03 dB</dd></dl>
+<dd> REPLAYGAIN_TRACK_GAIN=-7.03 dB</dd></dl>
 <dl>
-<dt>
-</dt><dd> REPLAYGAIN_TRACK_PEAK=1.21822226</dd></dl>
+<dd> REPLAYGAIN_TRACK_PEAK=1.21822226</dd></dl>
 <dl>
-<dt>
-</dt><dd> REPLAYGAIN_ALBUM_GAIN=-6.37 dB</dd></dl>
+<dd> REPLAYGAIN_ALBUM_GAIN=-6.37 dB</dd></dl>
 <dl>
-<dt>
-</dt><dd> REPLAYGAIN_ALBUM_PEAK=1.21822226</dd></dl>
+<dd> REPLAYGAIN_ALBUM_PEAK=1.21822226</dd></dl>
 <p> Gain specifies how much the volume should be changed before playback, in dB. Peak is the maximum sample value of the file before any gain has been applied, where 1.0 means &quot;full sample value&quot; (32,767 when decoding to signed 16 bit samples). </p>
 <p> Earlier versions of <code>vorbisgain</code> (before 0.30) created the following tags: </p>
 <dl>
-<dt>
-</dt><dd> RG_RADIO</dd></dl>
+<dd> RG_RADIO</dd></dl>
 <dl>
-<dt>
-</dt><dd> RG_PEAK</dd></dl>
+<dd> RG_PEAK</dd></dl>
 <dl>
-<dt>
-</dt><dd> RG_AUDIOPHILE</dd></dl>
+<dd> RG_AUDIOPHILE</dd></dl>
 <p> When <i>-c</i> is used, RG_RADIO is converted to REPLAYGAIN_TRACK_GAIN, RG_PEAK to REPLAYGAIN_TRACK_PEAK, RG_AUDIOPHILE to REPLAYGAIN_ALBUM_GAIN and REPLAYGAIN_ALBUM_PEAK is calculated as the maximum of all RG_PEAK tags in the album. </p>
 <h2>AUTHORS</h2>
 <dl>

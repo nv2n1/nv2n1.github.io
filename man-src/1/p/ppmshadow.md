@@ -38,7 +38,7 @@ description: "ppmshadow – add simulated shadows to a portable pixmap image"
 <p> Input is an anymap named by the <i>pnmfile</i> command line argument; if you don&#8217;t specify <i>pnmfile</i>, the input is the Standard Input file. </p>
 <p> Output is a always a PPM file, written to Standard Output. </p>
 <p> <code>pnmfile</code> creates a number of temporary files as it executes. It creates them in the /tmp directory, with names of the form: </p>
-<p> <code>_PPMshadow</code><i>pid</i><code>&#8211;</code><i>N</i><code>.ppm</code> </p>
+<p> <code>_PPMshadow</code><i>pid</i><code>--</code><i>N</i><code>.ppm</code> </p>
 <p> where <i>pid</i> is the process number of the <code>ppmshadow</code> process and <i>N </i> is a number identifying the file as described below. In normal operation, <code>ppmshadow</code> deletes temporary files as soon as it is done with them and leaves no debris around after it completes. To preserve the intermediate files for debugging, use the <code>-k </code> command line option. </p>
 <p> <i>N</i> in the filename means:</p>
 <dl>

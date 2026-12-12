@@ -17,10 +17,8 @@ description: "saxon8 – manual page for saxon8"
 <p> For a schema-aware transformation, specify the option <code>-sa</code>, or (on the Java platform only) use the alternate entry point com.saxonica.Transform. For more details see Schema-Aware Transformations.</p>
 <dl>
 <dt>The options must come first, then the two file names, then the params. The stylesheet is omitted if the <code>-a</code> option is present.</dt>
-<dd>
-</dd><dt>The options are as follows (in any order):</dt>
-<dd>
-</dd><dt><code>-a</code></dt>
+<dt>The options are as follows (in any order):</dt>
+<dt><code>-a</code></dt>
 <dd> Use the xml-stylesheet processing instruction in the source document to identify the stylesheet to be used. The stylesheet argument should be omitted.</dd>
 <dt><code>-c</code></dt>
 <dd> Indicates that the stylesheet argument identifies a compiled stylesheet rather than an XML source stylesheet. The stylesheet must have been previously compiled as described in Compiling a Stylesheet.</dd>
@@ -90,26 +88,18 @@ description: "saxon8 – manual page for saxon8"
 <dd> Identifies the stylesheet. Mandatory unless the <code>-a</code> option is used. If the <code>-c</code> option is used, this argument identifies a compiled stylesheet. The stylesheet argument can be specified as &#8211; to read the stylesheet from standard input. </dd>
 <p> A param takes the form name=value, name being the name of the parameter, and value the value of the parameter. These parameters are accessible within the stylesheet as normal variables, using the syntax, provided they are declared using a top-level xsl:param element. If there is no such declaration, the supplied parameter value is silently ignored. If the xsl:param element has an as attribute indicating the required type, then the string value supplied on the command line is cast to this type: this may result in an error, for example if an integer is required and the supplied value cannot be converted to an integer.</p>
 <dt>A param preceded by a leading exclamation mark (!) is interpreted as an output parameter. For example, !indent=yes requests indented output. This is equivalent to specifying the attribute indent=yes on an xsl:output declaration in the stylesheet. An output parameter specified on the command line overrides one specified within the stylesheet.</dt>
-<dd>
-</dd><dt>A param preceded by a leading plus sign (+) is interpreted as a filename or directory. The content of the file is parsed as XML, and the resulting document node is passed to the stylesheet as the value of the parameter. If the parameter value is a directory, then all the immediately contained files are parsed as XML, and the resulting sequence of document nodes is passed as the value of the parameter. For example, +lookup=lookup.xml sets the value of the stylesheet parameter lookup to the document node at the root of the tree representing the parsed contents of the file lookup.xml.</dt>
-<dd>
-</dd><dt>Under Windows, and some other operating systems, it is possible to supply a value containing spaces by enclosing it in double quotes, for example name=John Smith. This is a feature of the operating system shell, not something Saxon does, so it may not work the same way under every operating system. (In the jEdit console plugin it has to be written as name=John Smith)</dt>
-<dd>
-</dd><dt>If the parameter name is in a non-null namespace, the parameter can be given a value using the syntax {uri}localname=value. Here uri is the namespace URI of the parameter&#8217;s name, and localname is the local part of the name.</dt>
-<dd>
-</dd><dt>This applies also to output parameters. For example, you can set the indentation level to 4 by using the parameter !{<a rel="nofollow" href="http://saxon.sf.net/}indent-spaces=4.">http://saxon.sf.net/}indent-spaces=4.</a> See also Additional attributes for xsl:output.</dt>
-<dd>
-</dd><dt>If the <code>-a</code> option is used, the name of the stylesheet is omitted. The source document must contain a &lt;?xml-stylesheet?&gt; processing instruction before the first element start tag; this processing instruction must have a pseudo-attribute href that identifies the relative or absolute URL of the stylsheet document, and a pseudo-attribute type whose value is text/xml, application/xml, or text/xsl. For example:</dt>
-<dd>
-</dd><dt>&lt;?xml-stylesheet type=text/xsl href=../style3.xsl ?&gt;</dt>
-<dd>
-</dd><dt>It is also possible to refer to a stylesheet embedded within the source document, provided it has an id attribute and the id attribute is declared in the DTD as being of type ID.</dt>
-<dd></dd></dl>
+<dt>A param preceded by a leading plus sign (+) is interpreted as a filename or directory. The content of the file is parsed as XML, and the resulting document node is passed to the stylesheet as the value of the parameter. If the parameter value is a directory, then all the immediately contained files are parsed as XML, and the resulting sequence of document nodes is passed as the value of the parameter. For example, +lookup=lookup.xml sets the value of the stylesheet parameter lookup to the document node at the root of the tree representing the parsed contents of the file lookup.xml.</dt>
+<dt>Under Windows, and some other operating systems, it is possible to supply a value containing spaces by enclosing it in double quotes, for example name=John Smith. This is a feature of the operating system shell, not something Saxon does, so it may not work the same way under every operating system. (In the jEdit console plugin it has to be written as name=John Smith)</dt>
+<dt>If the parameter name is in a non-null namespace, the parameter can be given a value using the syntax {uri}localname=value. Here uri is the namespace URI of the parameter&#8217;s name, and localname is the local part of the name.</dt>
+<dt>This applies also to output parameters. For example, you can set the indentation level to 4 by using the parameter !{<a rel="nofollow" href="http://saxon.sf.net/}indent-spaces=4.">http://saxon.sf.net/}indent-spaces=4.</a> See also Additional attributes for xsl:output.</dt>
+<dt>If the <code>-a</code> option is used, the name of the stylesheet is omitted. The source document must contain a &lt;?xml-stylesheet?&gt; processing instruction before the first element start tag; this processing instruction must have a pseudo-attribute href that identifies the relative or absolute URL of the stylsheet document, and a pseudo-attribute type whose value is text/xml, application/xml, or text/xsl. For example:</dt>
+<dt>&lt;?xml-stylesheet type=text/xsl href=../style3.xsl ?&gt;</dt>
+<dt>It is also possible to refer to a stylesheet embedded within the source document, provided it has an id attribute and the id attribute is declared in the DTD as being of type ID.</dt>
+</dl>
 <h2>FILES</h2>
 <p> <code>/etc/java/resolver/CatalogManager.properties</code></p>
 <dl>
-<dt>
-</dt><dd> The central catalog manager configuration file used by <code>saxon</code> for resolving XML entities and URIs if xml-commons-resolver is available.</dd></dl>
+<dd> The central catalog manager configuration file used by <code>saxon</code> for resolving XML entities and URIs if xml-commons-resolver is available.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-xsltproc/">xsltproc</a></code>(1)</p>
 <h2>AUTHOR</h2>

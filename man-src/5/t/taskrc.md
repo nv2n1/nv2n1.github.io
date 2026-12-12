@@ -145,33 +145,33 @@ description: "taskrc – Configuration details for the"
 <p>The special value &quot;nothing&quot; can be used to eliminate all optional output, which results in only the formatted data being shown, with nothing else. This output is most readily parsed and used by shell scripts. </p>
 <p>Alternatively, you can specify a comma-separated list of verbosity tokens that control specific occasions when output is generated. This list may contain: </p>
 <p> <br/>
-&nbsp;<wbr>blank&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Inserts extra blank lines in output, for clarity <br/>
-&nbsp;<wbr>header&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Messages that appear before report output <br/>
-&nbsp;<wbr>footnote&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Messages that appear after report output <br/>
-&nbsp;<wbr>label&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Column labels on tabular reports <br/>
-&nbsp;<wbr>new-id&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Provides feedback of any new task IDs <br/>
-&nbsp;<wbr>new-uuid&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Provides feedback of any new task UUIDs. Deprecated, to be <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>merged with new-id. <br/>
-&nbsp;<wbr>affected&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Reports&nbsp;<wbr>&#8216;N tasks affected&#8217;&nbsp;<wbr>and similar <br/>
-&nbsp;<wbr>edit&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Used the verbose template for the&nbsp;<wbr>&#8216;edit&#8217;&nbsp;<wbr>command <br/>
-&nbsp;<wbr>special&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Feedback when applying special tags <br/>
-&nbsp;<wbr>project&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Feedback about project status changes <br/>
-&nbsp;<wbr>sync&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Feedback about sync <br/>
-&nbsp;<wbr>filter&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Shows the filter used in the command <br/>
-&nbsp;<wbr>unwait&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Notification when a task leaves the&nbsp;<wbr>&#8216;waiting&#8217;&nbsp;<wbr>state <br/>
-&nbsp;<wbr>recur&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Notification when a new recurring task instance is created </p>
+&nbsp;blank&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Inserts extra blank lines in output, for clarity <br/>
+&nbsp;header&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Messages that appear before report output <br/>
+&nbsp;footnote&nbsp;&nbsp;&nbsp;Messages that appear after report output <br/>
+&nbsp;label&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Column labels on tabular reports <br/>
+&nbsp;new-id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Provides feedback of any new task IDs <br/>
+&nbsp;new-uuid&nbsp;&nbsp;&nbsp;Provides feedback of any new task UUIDs. Deprecated, to be <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;merged with new-id. <br/>
+&nbsp;affected&nbsp;&nbsp;&nbsp;Reports&nbsp;&#8216;N tasks affected&#8217;&nbsp;and similar <br/>
+&nbsp;edit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Used the verbose template for the&nbsp;&#8216;edit&#8217;&nbsp;command <br/>
+&nbsp;special&nbsp;&nbsp;&nbsp;&nbsp;Feedback when applying special tags <br/>
+&nbsp;project&nbsp;&nbsp;&nbsp;&nbsp;Feedback about project status changes <br/>
+&nbsp;sync&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Feedback about sync <br/>
+&nbsp;filter&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Shows the filter used in the command <br/>
+&nbsp;unwait&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Notification when a task leaves the&nbsp;&#8216;waiting&#8217;&nbsp;state <br/>
+&nbsp;recur&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Notification when a new recurring task instance is created </p>
 <p>&quot;affected&quot;, &quot;new-id&quot;, &quot;new-uuid&quot; &quot;project&quot; and &quot;unwait&quot; imply &quot;footnote&quot;. </p>
 <p>Note that the &quot;on&quot; setting is equivalent to all the tokens being specified, and the &quot;nothing&quot; setting is equivalent to none of the tokens being specified. </p>
 <p>Here are the shortcut equivalents: </p>
 <p> <br/>
-&nbsp;<wbr>verbose=on <br/>
-&nbsp;<wbr>verbose=blank,header,footnote,label,new-id,affected,edit,special,project,sync,filter,unwait </p>
+&nbsp;verbose=on <br/>
+&nbsp;verbose=blank,header,footnote,label,new-id,affected,edit,special,project,sync,filter,unwait </p>
 <p> <br/>
-&nbsp;<wbr>verbose=off <br/>
-&nbsp;<wbr>verbose=blank,label,new-id,edit </p>
+&nbsp;verbose=off <br/>
+&nbsp;verbose=blank,label,new-id,edit </p>
 <p> <br/>
-&nbsp;<wbr>verbose=nothing <br/>
-&nbsp;<wbr>verbose= </p>
+&nbsp;verbose=nothing <br/>
+&nbsp;verbose= </p>
 <p>Those additional comments are sent to the standard error for header, footnote and project. The others are sent to standard output. </p>
  </dd>
 <dt><code>confirmation=yes</code></dt>
@@ -236,7 +236,7 @@ description: "taskrc – Configuration details for the"
 <dd> <p> Taskwarrior shuts off color automatically when the output is not sent directly to a TTY. For example, this command: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> $ task list &gt; file </p>
  </dd></dl>
@@ -297,23 +297,23 @@ description: "taskrc – Configuration details for the"
 <h3>DATES</h3>
 <dl>
 <dt><code>dateformat=Y-M-D</code></dt>
-<dd>  </dd>
+
 <dt><code>dateformat.report=</code></dt>
-<dd>  </dd>
+
 <dt><code>dateformat.holiday=YMD</code></dt>
-<dd>  </dd>
+
 <dt><code>dateformat.edit=Y-M-D H:N:S</code></dt>
-<dd>  </dd>
+
 <dt><code>dateformat.info=Y-M-D H:N:S</code></dt>
-<dd>  </dd>
+
 <dt><code>dateformat.annotation=</code></dt>
-<dd>  </dd>
+
 <dt><code>report.X.dateformat=Y-M-D</code></dt>
 <dd> <p> This is a string of characters that defines how Taskwarrior formats date values. The precedence order for the configuration variable is report.X.dateformat then dateformat.report then dateformat for formatting the due dates in reports. If both report.X.dateformat and dateformat.report are not set then dateformat will be applied to the date. Entered dates as well as all other displayed dates in reports are formatted according to dateformat. </p>
 <p>The default value is the ISO-8601 standard: Y-M-D. The string can contain the characters: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> m minimal-digit month, for example 1 or 12 <br/>
  d minimal-digit day, for example 1 or 30 <br/>
@@ -344,7 +344,7 @@ description: "taskrc – Configuration details for the"
 <dd> <p> The string may also contain other characters to act as spacers, or formatting. Examples for other values of dateformat: </p>
  </dd></dl>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <br/>
  d/m/Y would use for input and output 24/7/2009 <br/>
@@ -356,7 +356,7 @@ description: "taskrc – Configuration details for the"
 <dd> <p> Examples for other values of dateformat.report: </p>
  </dd></dl>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <br/>
  a D b Y (V) would emit &quot;Fri 24 Jul 2009 (30)&quot; <br/>
@@ -371,7 +371,7 @@ description: "taskrc – Configuration details for the"
 <dd> <p> Undefined fields are put to their minimal valid values (1 for month and day and 0 for hour, minutes and seconds) when there is at least one more global date field that is set. Otherwise, they are set to the corresponding values of &quot;now&quot;. For example: </p>
  </dd></dl>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <br/>
  8/1/2013 with m/d/Y implies August 1, 2013 at midnight (inferred) <br/>
@@ -425,7 +425,7 @@ description: "taskrc – Configuration details for the"
 <h3>HOLIDAYS</h3>
 <p> Holidays are entered either directly in the .taskrc file or via an include file that is specified in .taskrc. For each holiday the name and the date is required to be given: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <br/>
  holiday.towel.name=Day of the towel <br/>
@@ -441,7 +441,7 @@ description: "taskrc – Configuration details for the"
 <dd> <p> The following holidays are computed automatically: Good Friday (goodfriday), Easter (easter), Easter Monday (eastermonday), Ascension (ascension), Pentecost (pentecost). The date for these holidays is the given keyword: </p>
  </dd></dl>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <br/>
  holiday.eastersunday.name=Easter <br/>
@@ -450,7 +450,7 @@ description: "taskrc – Configuration details for the"
 </dl>
 <p>Note that the Taskwarrior distribution contains example holiday files that can be included like this: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <br/>
  include /usr/share/doc/task/rc/holidays.en-US.rc </p>
@@ -619,7 +619,7 @@ description: "taskrc – Configuration details for the"
 <dd> <p> This setting specifies the precedence of the color rules, from highest to lowest. Note that the prefix &#8216;color.&#8216; is omitted (for brevity), and that any wildcard value (color.tag.XXX) is shortened to &#8216;tag.&#8216;, which places all specific tag rules at the same precedence, again for brevity. </p>
  </dd></dl>
 <dt><code>color.debug=green</code></dt>
-<dd>  </dd>
+
 <dl>
 <dd> <p> Colors all debug output, if enabled. </p>
  </dd></dl>
@@ -627,7 +627,7 @@ description: "taskrc – Configuration details for the"
 <p>The urgency calculation uses a polynomial with several terms, each of which has a configurable coefficient. Those coefficients are: </p>
 <dl>
 <dt><code>urgency.blocking.coefficient=8.0</code></dt>
-<dd>  </dd>
+
 <dl>
 <dd> <p> Urgency coefficient for blocking tasks </p>
  </dd></dl>
@@ -715,7 +715,7 @@ description: "taskrc – Configuration details for the"
 <dd> <p> Provides a default command that is run every time Taskwarrior is invoked with no arguments. For example, if set to: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> default.command=project:foo list </p>
  </dd></dl>
@@ -724,21 +724,21 @@ description: "taskrc – Configuration details for the"
 <dd> <p> then Taskwarrior will run the &quot;project:foo list&quot; command if no command is specified. This means that by merely typing </p>
  </dd></dl>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> $ task <br/>
  [task project:foo list] <br/>
  <br/>
  ID Project Pri Description <br/>
-&nbsp;<wbr>1 foo&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>H&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Design foo <br/>
-&nbsp;<wbr>2 foo&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Build foo </p>
+&nbsp;1 foo&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;H&nbsp;&nbsp;&nbsp;Design foo <br/>
+&nbsp;2 foo&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Build foo </p>
  </dd></dl>
 </dl>
 <h3>REPORTS</h3>
 <p>The reports can be customized by using the following configuration variables. The output columns, their labels and the sort order can be set using the corresponding variables for each report. Each report name is used as a &quot;command&quot; name. For example </p>
 <dl>
 <dt><code>task overdue</code></dt>
-<dd>  </dd>
+
 <dt><code>report.X.description</code></dt>
 <dd> <p> The description for report X when running the &quot;task help&quot; command. </p>
  </dd>
@@ -751,10 +751,10 @@ description: "taskrc – Configuration details for the"
 <dt><code>report.X.sort</code></dt>
 <dd> <p> The sort order of the tasks in the generated report X. The sort order is specified by using the column ids post-fixed by a &quot;+&quot; for ascending sort order or a &quot;-&quot; for descending sort order. The sort IDs are separated by commas. For example: </p>
 <p> <br/>
-&nbsp;<wbr>report.list.sort=due+,priority-,start.active-,project+ </p>
+&nbsp;report.list.sort=due+,priority-,start.active-,project+ </p>
 <p>Additionally, after the &quot;+&quot; or &quot;-&quot;, there can be a solidus &quot;/&quot; which indicates that there are breaks after the column values change. For example: </p>
 <p> <br/>
-&nbsp;<wbr>report.minimal.sort=project+/,description+ </p>
+&nbsp;report.minimal.sort=project+/,description+ </p>
 <p>This sort order now specifies that there is a listing break between each project. A listing break is simply a blank line, which provides a visual grouping. </p>
 <p>A special sort value of &quot;none&quot; indicates that no sorting is required, and tasks will be presented in the order (if any) in which they are selected. </p>
  </dd>
@@ -768,7 +768,7 @@ description: "taskrc – Configuration details for the"
 <dd> <p> This adds the possibility to control the output of annotations for a task in a report. Deprecated. Use the <code>description</code> column with a format (e.g., <code>description.count</code>) instead. </p>
  </dd>
 <dt>Taskwarrior comes with a number of predefined reports, which are:</dt>
-<dd>  </dd>
+
 <dt><code>next</code></dt>
 <dd> <p> Lists the most important tasks. </p>
  </dd>
@@ -817,24 +817,24 @@ description: "taskrc – Configuration details for the"
 <p>One important restriction is that because this is an open system that allows the definition of any new attribute, Taskwarrior cannot understand the meaning of that attribute. So while Taskwarrior will faithfully store, modify, report, sort and filter your UDA, it does not understand anything about it. For example if you define a UDA named &#8216;estimate&#8217;, Taskwarrior will not know that this value is weeks, hours, minutes, money, or some other resource count. </p>
 <dl>
 <dt><code>uda.&lt;name&gt;.type=string|numeric|date|duration</code></dt>
-<dd>  </dd>
+
 <dl>
 <dd> <p> Defines a UDA called &#8216;&lt;name&gt;&#8216;, of the specified type. </p>
  </dd></dl>
 <dt><code>uda.&lt;name&gt;.label=&lt;column heading&gt;</code></dt>
-<dd>  </dd>
+
 <dl>
 <dd> <p> Provides a default report label for the UDA called &#8216;&lt;name&gt;&#8216;. </p>
  </dd></dl>
 <dt><code>uda.&lt;name&gt;.values=A,B,C</code></dt>
-<dd>  </dd>
+
 <dl>
 <dd> <p> For type &#8216;string&#8217; UDAs only, this provides a comma-separated list of acceptable values. In this example, the &#8216;&lt;name&gt;&#8216; UDA may only contain values &#8216;A&#8217;, &#8216;B&#8217;, or &#8216;C&#8217;, but may also contain no value. </p>
 <p>Note that the order of the value is important, and denotes the sort order from highest (&#8216;A&#8217;) to lowest (&#8216;C&#8217;). </p>
 <p>Note that a blank value is permitted. </p>
  </dd></dl>
 <dt><code>uda.&lt;name&gt;.default=...</code></dt>
-<dd>  </dd>
+
 <dl>
 <dd> <p> Provides a default value for the UDA called &#8216;&lt;name&gt;&#8216;. </p>
  </dd></dl>
@@ -849,19 +849,19 @@ description: "taskrc – Configuration details for the"
 <dl>
 <dd> <p> Note that the value are sorted </p>
 <p> <br/>
-&nbsp;<wbr>huge&nbsp;<wbr>&gt;&nbsp;<wbr>large&nbsp;<wbr>&gt;&nbsp;<wbr>medium&nbsp;<wbr>&gt;&nbsp;<wbr>small&nbsp;<wbr>&gt;&nbsp;<wbr>trivial&nbsp;<wbr>&gt;&nbsp;<wbr>&#8216;&#8216; </p>
+&nbsp;huge&nbsp;&gt;&nbsp;large&nbsp;&gt;&nbsp;medium&nbsp;&gt;&nbsp;small&nbsp;&gt;&nbsp;trivial&nbsp;&gt;&nbsp;&#8216;&#8216; </p>
  </dd></dl>
 <h3>CONTEXT</h3>
 <p> Context setting is a mechanism which allows the user to set a permanent filter, thus avoiding the need to specify one filter repeatedly. More details on usage can be found in the <a href="/docs/linux/man/1-task/">task</a>(1) man page. </p>
 <p>The current context is stored in the .taskrc file, along with definitions for all user provided contexts. </p>
 <dl>
 <dt><code>context=&lt;name&gt;</code></dt>
-<dd>  </dd>
+
 <dl>
 <dd> <p> Stores the value of the currently active context. </p>
  </dd></dl>
 <dt><code>context.&lt;name&gt;=&lt;filter&gt;</code></dt>
-<dd>  </dd>
+
 <dl>
 <dd> <p> Stores the definition of the context with the name &lt;name&gt;. </p>
  </dd></dl>
@@ -869,32 +869,32 @@ description: "taskrc – Configuration details for the"
 <p>These configuration settings are used to connect and sync tasks with the task server. </p>
 <dl>
 <dt><code>taskd.server=&lt;host&gt;:&lt;port&gt;</code></dt>
-<dd>  </dd>
+
 <dl>
 <dd> <p> Specifies the hostname and port of the Taskserver. Hostname may be an IPv4 or IPv6 address, or domain. Port is an integer. </p>
  </dd></dl>
 <dt><code>taskd.credentials=&lt;organization&gt;/&lt;user&gt;/&lt;key&gt;</code></dt>
-<dd>  </dd>
+
 <dl>
 <dd> <p> User identification for the Taskserver, which includes a private key. </p>
  </dd></dl>
 <dt><code>taskd.certificate=&lt;path&gt;</code></dt>
-<dd>  </dd>
+
 <dl>
 <dd> <p> Specifies the path to the client certificate used for identification with the Taskserver. </p>
  </dd></dl>
 <dt><code>taskd.key=&lt;path&gt;</code></dt>
-<dd>  </dd>
+
 <dl>
 <dd> <p> Specifies the path to the client key used for encrypted communication with the Taskserver. </p>
  </dd></dl>
 <dt><code>taskd.ca=&lt;path&gt;</code></dt>
-<dd>  </dd>
+
 <dl>
 <dd> <p> Specifies the path to the CA certificate in the event that your Taskserver is using a self-signed certificate. Optional. </p>
  </dd></dl>
 <dt><code>taskd.trust=strict|ignore hostname|allow all</code></dt>
-<dd>  </dd>
+
 <dl>
 <dd> <p> This settings allows you to override the trust level when server certificates are validated. With &quot;allow all&quot;, the server certificate is trusted automatically. With &quot;ignore hostname&quot;, the server certificate is verified but the hostname is ignored. With &quot;strict&quot;, the server certificate is verified. Default is &quot;strict&quot;, which requires full validation. </p>
  </dd></dl>

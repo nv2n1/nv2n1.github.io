@@ -5,6 +5,7 @@ name: "abrt-dump-xorg"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-dump-xorg/"
+description: "abrt-dump-xorg - Extract Xorg crash from FILE (or standard input)"
 ---
 
 abrt-dump-xorg - Extract Xorg crash from FILE (or standard input) 
@@ -27,44 +28,37 @@ abrt-dump-xorg - Extract Xorg crash from FILE (or standard input)
 
  -v, --verbose
 <dl>
-<dt>
-</dt><dd> Be more verbose. Can be given multiple times.</dd></dl>
+<dd> Be more verbose. Can be given multiple times.</dd></dl>
  
 
  -s
 <dl>
-<dt>
-</dt><dd> Log to syslog</dd></dl>
+<dd> Log to syslog</dd></dl>
  
 
  -o
 <dl>
-<dt>
-</dt><dd> Print found crash data on standard output</dd></dl>
+<dd> Print found crash data on standard output</dd></dl>
  
 
  -d DIR
 <dl>
-<dt>
-</dt><dd> Create new problem directory in DIR for every crash found</dd></dl>
+<dd> Create new problem directory in DIR for every crash found</dd></dl>
  
 
  -D
 <dl>
-<dt>
-</dt><dd> Same as -d DumpLocation, DumpLocation is specified in abrt.conf</dd></dl>
+<dd> Same as -d DumpLocation, DumpLocation is specified in abrt.conf</dd></dl>
  
 
  -x
 <dl>
-<dt>
-</dt><dd> Make the problem directory world readable. Usable only with -d/-D</dd></dl>
+<dd> Make the problem directory world readable. Usable only with -d/-D</dd></dl>
  
 
  -m
 <dl>
-<dt>
-</dt><dd> Print search string(s) for <i>abrt-watch-log</i> to stdout and exit</dd></dl>
+<dd> Print search string(s) for <i>abrt-watch-log</i> to stdout and exit</dd></dl>
 
 <h2>SEE ALSO</h2>
 
@@ -77,5 +71,4 @@ abrt-dump-xorg - Extract Xorg crash from FILE (or standard input)
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

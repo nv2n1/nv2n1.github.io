@@ -4,6 +4,7 @@ name: "ncl_seter"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_seter/"
+description: "SETER - Called by NCAR Graphics routines when errors occur."
 ---
 
 SETER - Called by NCAR Graphics routines when errors occur.

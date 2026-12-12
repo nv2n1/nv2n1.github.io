@@ -13,8 +13,7 @@ description: "jbd2_journal_stop – complete a transaction"
 <h2>Arguments</h2>
 <p><i>handle</i></p>
 <dl>
-<dd>
-</dd><dd>transaction to complete.</dd></dl>
+<dd>transaction to complete.</dd></dl>
 <h2>Description</h2>
 <p>All done for a particular handle. </p>
 <p> There is not much action needed here. We just return any remaining buffer credits to the transaction and remove the handle. The only complication is that we need to start a commit operation if the filesystem is marked for synchronous update. </p>

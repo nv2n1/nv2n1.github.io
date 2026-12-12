@@ -24,18 +24,15 @@ description: "vcstools – vcstools Documentation"
 <dt><code>class vcstools.VcsClient(vcs_type, path)</code></dt>
 <dd> API for interacting with source-controlled paths independent of actual version-control implementation.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>vcs_type</code> &#8212; type of VCS to use (e.g. &#8216;svn&#8217;, &#8216;hg&#8217;, &#8216;bzr&#8217;, &#8216;git&#8217;), <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>path</code> &#8212; filesystem path where code is/will be checked out , <code>str</code></dd>
 <dt><code>path_exists() -&gt; bool</code></dt>
-<dd>
-</dd><dt><code>Returns</code></dt>
+<dt><code>Returns</code></dt>
 <dd> True if path exists on disk.</dd>
 <dt><code>get_path() -&gt; str</code></dt>
-<dd>
-</dd><dt><code>Returns</code></dt>
+<dt><code>Returns</code></dt>
 <dd> filesystem path this client is initialized with.</dd>
 <dt><code>url_matches(self, url, url_or_shortcut) -&gt; bool</code></dt>
 <dd> client can decide whether the url and the other url are equivalent. Checks string equality by default</dd>
@@ -44,12 +41,11 @@ description: "vcstools – vcstools Documentation"
 <dt><code>Returns</code></dt>
 <dd> bool if params are equivalent</dd>
 <dt><code>get_version([spec=None]) -&gt; str</code></dt>
-<dd>
-</dd><dt><code>Parameters</code></dt>
+<dt><code>Parameters</code></dt>
 <dd> <code>spec</code> &#8212; </dd>
 <p> token for identifying repository revision desired. Token might be a tagname, branchname, version-id, or SHA-ID depending on the VCS implementation.</p>
 <dt>&bull;</dt>
-<dd> svn: anything accepted by <code>svn info &#8211;help</code>, e.g. a <code>revnumber</code>, <code>{date}</code>, <code>HEAD</code>, <code>BASE</code>, <code>PREV</code>, or <code>COMMITTED</code></dd>
+<dd> svn: anything accepted by <code>svn info --help</code>, e.g. a <code>revnumber</code>, <code>{date}</code>, <code>HEAD</code>, <code>BASE</code>, <code>PREV</code>, or <code>COMMITTED</code></dd>
 <dt>&bull;</dt>
 <dd> git: anything accepted by <code>git log</code>, e.g. a tagname, branchname, or sha-id.</dd>
 <dt>&bull;</dt>
@@ -71,8 +67,7 @@ description: "vcstools – vcstools Documentation"
 <dt><code>checkout(url[, version=&#8221;][, verbose=False][, shallow=False])</code></dt>
 <dd> Checkout the given URL to the path associated with this client.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>url</code> &#8212; URL of source control to check out</dd>
 <dt>&bull;</dt>
 <dd> <code>version</code> &#8212; specific version to check out</dd>
@@ -83,32 +78,27 @@ description: "vcstools – vcstools Documentation"
 <dt><code>update(version)</code></dt>
 <dd> Update the local checkout from upstream source control.</dd>
 <dt><code>detect_presence() -&gt; bool</code></dt>
-<dd>
-</dd><dt><code>Returns</code></dt>
+<dt><code>Returns</code></dt>
 <dd> True if path has a checkout with matching VCS type, e.g. if the type of this client is &#8216;svn&#8217;, the checkout at the path is managed by Subversion.</dd>
 <dt><code>get_vcs_type_name() -&gt; str</code></dt>
-<dd>
-</dd><dt><code>Returns</code></dt>
+<dt><code>Returns</code></dt>
 <dd> type of VCS this client is initialized with.</dd>
 <dt><code>get_url() -&gt; str</code></dt>
-<dd>
-</dd><dt><code>Returns</code></dt>
+<dt><code>Returns</code></dt>
 <dd> Upstream URL that this code was checked out from.</dd>
 <dt><code>get_branch_parent()</code></dt>
 <dd> (Git Only)</dd>
 <dt><code>Returns</code></dt>
 <dd> parent branch.</dd>
 <dt><code>get_diff([basepath=None])</code></dt>
-<dd>
-</dd><dt><code>Parameters</code></dt>
+<dt><code>Parameters</code></dt>
 <dd> <code>basepath</code> &#8212; compute diff relative to this path, if provided</dd>
 <dt><code>Returns</code></dt>
 <dd> A string showing local differences</dd>
 <dt><code>get_status([basepath=None[, untracked=False]])</code></dt>
 <dd> Calls scm status command. semantics of untracked are difficult to generalize. In SVN, this would be new files only. In git, hg, bzr, this would be changes that have not been added for commit.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>basepath</code> &#8212; status path will be relative to this, if provided.</dd>
 <dt>&bull;</dt>
 <dd> <code>untracked</code> &#8212; If True, also show changes that would not commit</dd>
@@ -152,45 +142,30 @@ easy_install vcstools
 <dt><code>class vcstools.bzr.BzrClient(path)</code></dt>
 <dd> Bases: <code>vcstools.vcs_base.VcsClientBase</code></dd>
 <dt><code>__init__(path)</code></dt>
-<dd>
-</dd><dt><code>Raises </code></dt>
+<dt><code>Raises </code></dt>
 <dd> VcsError if bzr not detected</dd>
 <dt><code>checkout(url, version=None, verbose=False, shallow=False, timeout=None)</code></dt>
-<dd>
-</dd><dt><code>export_repository(version, basepath)</code></dt>
-<dd>
-</dd><dt><code>get_branches(local_only=False)</code></dt>
-<dd>
-</dd><dt><code>get_current_version_label()</code></dt>
-<dd>
-</dd><dt><code>get_diff(basepath=None)</code></dt>
-<dd>
-</dd><dt><code>static get_environment_metadata()</code></dt>
-<dd>
-</dd><dt><code>get_log(relpath=None, limit=None)</code></dt>
-<dd>
-</dd><dt><code>get_remote_version(fetch=False)</code></dt>
-<dd>
-</dd><dt><code>get_status(basepath=None, untracked=False)</code></dt>
-<dd>
-</dd><dt><code>get_url()</code></dt>
-<dd>
-</dd><dt><code>Returns</code></dt>
+<dt><code>export_repository(version, basepath)</code></dt>
+<dt><code>get_branches(local_only=False)</code></dt>
+<dt><code>get_current_version_label()</code></dt>
+<dt><code>get_diff(basepath=None)</code></dt>
+<dt><code>static get_environment_metadata()</code></dt>
+<dt><code>get_log(relpath=None, limit=None)</code></dt>
+<dt><code>get_remote_version(fetch=False)</code></dt>
+<dt><code>get_status(basepath=None, untracked=False)</code></dt>
+<dt><code>get_url()</code></dt>
+<dt><code>Returns</code></dt>
 <dd> BZR URL of the branch (output of bzr info command), </dd>
 <p> or None if it cannot be determined</p>
 <dt><code>get_version(spec=None)</code></dt>
-<dd>
-</dd><dt><code>Parameters</code></dt>
+<dt><code>Parameters</code></dt>
 <dd> <code>spec</code> &#8212; (optional) revisionspec of desired version. May be any revisionspec as returned by &#8216;bzr help revisionspec&#8217;, e.g. a tagname or &#8216;revno:&lt;number&gt;&#8217;</dd>
 <dt><code>Returns</code></dt>
 <dd> the current revision number of the repository. Or if spec is provided, the number of a revision specified by some token.</dd>
 <dt><code>static static_detect_presence(path)</code></dt>
-<dd>
-</dd><dt><code>update(version=u&#8221;, verbose=False, timeout=None)</code></dt>
-<dd>
-</dd><dt><code>url_matches(url, url_or_shortcut)</code></dt>
-<dd>
-</dd><dt><code>vcstools.bzr._get_bzr_version()</code></dt>
+<dt><code>update(version=u&#8221;, verbose=False, timeout=None)</code></dt>
+<dt><code>url_matches(url, url_or_shortcut)</code></dt>
+<dt><code>vcstools.bzr._get_bzr_version()</code></dt>
 <dd> Looks up bzr version by calling bzr &#8211;version. :raises: VcsError if bzr is not installed</dd></dl>
 <h3><code>git</code> Module</h3>
 <p> git vcs support. </p>
@@ -203,8 +178,7 @@ easy_install vcstools
 <dt><code>class vcstools.git.GitClient(path)</code></dt>
 <dd> Bases: <code>vcstools.vcs_base.VcsClientBase</code></dd>
 <dt><code>__init__(path)</code></dt>
-<dd>
-</dd><dt><code>Raises </code></dt>
+<dt><code>Raises </code></dt>
 <dd> VcsError if git not detected</dd>
 <dt><code>_do_checkout(refname, fetch=True, verbose=False)</code></dt>
 <dd> meaning git checkout, not vcstools checkout. This works for local branches, remote branches, tagnames, hashes, etc. git will create local branch of same name when no such local branch exists, and also setup tracking. Git decides with own rules whether local changes would cause conflicts, and refuses to checkout else.</dd>
@@ -213,8 +187,7 @@ easy_install vcstools
 <dt><code>_do_fast_forward(branch_parent, fetch=True, verbose=False)</code></dt>
 <dd> Execute git fetch if necessary, and if we can fast-foward, do so to the last fetched version using git rebase.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>branch_parent</code> &#8212; name of branch we track</dd>
 <dt>&bull;</dt>
 <dd> <code>fetch</code> &#8212; whether fetch should be done first for remote refs</dd>
@@ -227,18 +200,14 @@ easy_install vcstools
 <dt><code>_do_update(refname=None, verbose=False, fast_foward=True, timeout=None, update_submodules=True)</code></dt>
 <dd> updates without fetching, thus any necessary fetching must be done before allows arguments to reduce unnecessary steps after checkout</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>fast_foward</code> &#8212; if false, does not perform fast-forward</dd>
 <dt>&bull;</dt>
 <dd> <code>update_submodules</code> &#8212; if false, does not attempt to update submodules</dd>
 <dt><code>_get_branch()</code></dt>
-<dd>
-</dd><dt><code>_get_branch_parent(fetch=False, current_branch=None)</code></dt>
-<dd>
-</dd><dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>_get_branch_parent(fetch=False, current_branch=None)</code></dt>
+<dt><code>Parameters</code></dt>
+<dt>&bull;</dt>
 <dd> <code>fetch</code> &#8212; if true, performs git fetch first</dd>
 <dt>&bull;</dt>
 <dd> <code>current_branch</code> &#8212; if not None, this is used as current branch (else extra shell call)</dd>
@@ -251,8 +220,7 @@ easy_install vcstools
 <dt><code>_is_commit_in_orphaned_subtree(version, mask_self=False, fetch=True)</code></dt>
 <dd> checks git log &#8211;all (the list of all commits reached by references, meaning branches or tags) for version. If it shows up, that means git garbage collection will not remove the commit. Else it would eventually be deleted.</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>version</code> &#8212; SHA IDs (if partial, caller is responsible for mismatch)</dd>
 <dt>&bull;</dt>
 <dd> <code>mask_self</code> &#8212; whether to consider direct references to this commit (rather than only references on descendants) as well</dd>
@@ -263,8 +231,7 @@ easy_install vcstools
 <dt><code>Raises </code></dt>
 <dd> GitError if git fetch fails</dd>
 <dt><code>_is_local_branch(branch_name)</code></dt>
-<dd>
-</dd><dt><code>_is_remote_branch(branch_name, remote_name=None, fetch=True)</code></dt>
+<dt><code>_is_remote_branch(branch_name, remote_name=None, fetch=True)</code></dt>
 <dd> checks list of remote branches for match. Set fetch to False if you just fetched already.</dd>
 <dt><code>Returns</code></dt>
 <dd> True if branch_name exists for remote &lt;remote_name&gt; (or &#8216;origin&#8217; if None)</dd>
@@ -273,8 +240,7 @@ easy_install vcstools
 <dt><code>_rev_list_contains(refname, version, fetch=True)</code></dt>
 <dd> calls git rev-list with refname and returns True if version can be found in rev-list result</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>refname</code> &#8212; a git refname</dd>
 <dt>&bull;</dt>
 <dd> <code>version</code> &#8212; an SHA IDs (if partial, caller is responsible for mismatch)</dd>
@@ -283,36 +249,24 @@ easy_install vcstools
 <dt><code>Raises </code></dt>
 <dd> GitError when call to git fetch fails</dd>
 <dt><code>_update_submodules(verbose=False, timeout=None)</code></dt>
-<dd>
-</dd><dt><code>checkout(url, version=None, verbose=False, shallow=False, timeout=None)</code></dt>
+<dt><code>checkout(url, version=None, verbose=False, shallow=False, timeout=None)</code></dt>
 <dd> calls git clone and then, if version was given, update(version)</dd>
 <dt><code>export_repository(version, basepath)</code></dt>
-<dd>
-</dd><dt><code>get_branches(local_only=False)</code></dt>
-<dd>
-</dd><dt><code>get_current_version_label()</code></dt>
+<dt><code>get_branches(local_only=False)</code></dt>
+<dt><code>get_current_version_label()</code></dt>
 <dd> For git we change the label to clarify when a different remote is configured.</dd>
 <dt><code>get_default_remote_version_label()</code></dt>
-<dd>
-</dd><dt><code>get_diff(basepath=None)</code></dt>
-<dd>
-</dd><dt><code>static get_environment_metadata()</code></dt>
-<dd>
-</dd><dt><code>get_log(relpath=None, limit=None)</code></dt>
-<dd>
-</dd><dt><code>get_remote_version(fetch=False)</code></dt>
-<dd>
-</dd><dt><code>get_status(basepath=None, untracked=False)</code></dt>
-<dd>
-</dd><dt><code>get_url()</code></dt>
-<dd>
-</dd><dt><code>Returns</code></dt>
+<dt><code>get_diff(basepath=None)</code></dt>
+<dt><code>static get_environment_metadata()</code></dt>
+<dt><code>get_log(relpath=None, limit=None)</code></dt>
+<dt><code>get_remote_version(fetch=False)</code></dt>
+<dt><code>get_status(basepath=None, untracked=False)</code></dt>
+<dt><code>get_url()</code></dt>
+<dt><code>Returns</code></dt>
 <dd> git URL of the directory path (output of git info command), or None if it cannot be determined</dd>
 <dt><code>get_version(spec=None)</code></dt>
-<dd>
-</dd><dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>Parameters</code></dt>
+<dt>&bull;</dt>
 <dd> <code>spec</code> &#8212; (optional) token to identify desired version. For git, this may be anything accepted by git log, e.g. a tagname, branchname, or sha-id.</dd>
 <dt>&bull;</dt>
 <dd> <code>fetch</code> &#8212; When spec is given, can be used to suppress git fetch call</dd>
@@ -325,8 +279,7 @@ easy_install vcstools
 <dt><code>Raises </code></dt>
 <dd> GitError when call to git fetch fails</dd>
 <dt><code>static static_detect_presence(path)</code></dt>
-<dd>
-</dd><dt><code>update(version=None, verbose=False, force_fetch=False, timeout=None)</code></dt>
+<dt><code>update(version=None, verbose=False, force_fetch=False, timeout=None)</code></dt>
 <dd> if version is None, attempts fast-forwarding current branch, if any. </dd>
 <p> Else interprets version as a local branch, remote branch, tagname, hash, etc. </p>
 <p> If it is a branch, attempts to move to it unless already on it, and to fast-forward, unless not a tracking branch. Else go untracked on tag or whatever version is. Does not leave if current commit would become dangling.</p>
@@ -350,51 +303,35 @@ easy_install vcstools
 <dt><code>class vcstools.hg.HgClient(path)</code></dt>
 <dd> Bases: <code>vcstools.vcs_base.VcsClientBase</code></dd>
 <dt><code>__init__(path)</code></dt>
-<dd>
-</dd><dt><code>Raises </code></dt>
+<dt><code>Raises </code></dt>
 <dd> VcsError if hg not detected</dd>
 <dt><code>_do_pull(filter=False)</code></dt>
-<dd>
-</dd><dt><code>checkout(url, version=u&#8221;, verbose=False, shallow=False, timeout=None)</code></dt>
-<dd>
-</dd><dt><code>export_repository(version, basepath)</code></dt>
-<dd>
-</dd><dt><code>get_branch()</code></dt>
-<dd>
-</dd><dt><code>get_branches(local_only=False)</code></dt>
-<dd>
-</dd><dt><code>get_current_version_label()</code></dt>
-<dd>
-</dd><dt><code>Parameters</code></dt>
+<dt><code>checkout(url, version=u&#8221;, verbose=False, shallow=False, timeout=None)</code></dt>
+<dt><code>export_repository(version, basepath)</code></dt>
+<dt><code>get_branch()</code></dt>
+<dt><code>get_branches(local_only=False)</code></dt>
+<dt><code>get_current_version_label()</code></dt>
+<dt><code>Parameters</code></dt>
 <dd> <code>spec</code> &#8212; (optional) spec can be what &#8216;svn info &#8211;help&#8217; allows, meaning a revnumber, {date}, HEAD, BASE, PREV, or COMMITTED.</dd>
 <dt><code>Returns</code></dt>
 <dd> current revision number of the repository. Or if spec provided, the number of a revision specified by some token.</dd>
 <dt><code>get_diff(basepath=None)</code></dt>
-<dd>
-</dd><dt><code>static get_environment_metadata()</code></dt>
-<dd>
-</dd><dt><code>get_log(relpath=None, limit=None)</code></dt>
-<dd>
-</dd><dt><code>get_remote_version(fetch=False)</code></dt>
-<dd>
-</dd><dt><code>get_status(basepath=None, untracked=False)</code></dt>
-<dd>
-</dd><dt><code>get_url()</code></dt>
-<dd>
-</dd><dt><code>Returns</code></dt>
+<dt><code>static get_environment_metadata()</code></dt>
+<dt><code>get_log(relpath=None, limit=None)</code></dt>
+<dt><code>get_remote_version(fetch=False)</code></dt>
+<dt><code>get_status(basepath=None, untracked=False)</code></dt>
+<dt><code>get_url()</code></dt>
+<dt><code>Returns</code></dt>
 <dd> HG URL of the directory path. (output of hg paths </dd>
 <p> command), or None if it cannot be determined</p>
 <dt><code>get_version(spec=None)</code></dt>
-<dd>
-</dd><dt><code>Parameters</code></dt>
+<dt><code>Parameters</code></dt>
 <dd> <code>spec</code> &#8212; (optional) token for identifying version. spec can be a whatever is allowed by &#8216;hg log -r&#8217;, e.g. a tagname, sha-ID, revision-number</dd>
 <dt><code>Returns</code></dt>
 <dd> the current SHA-ID of the repository. Or if spec is provided, the SHA-ID of a revision specified by some token.</dd>
 <dt><code>static static_detect_presence(path)</code></dt>
-<dd>
-</dd><dt><code>update(version=u&#8221;, verbose=False, timeout=None)</code></dt>
-<dd>
-</dd><dt><code>vcstools.hg._get_hg_version()</code></dt>
+<dt><code>update(version=u&#8221;, verbose=False, timeout=None)</code></dt>
+<dt><code>vcstools.hg._get_hg_version()</code></dt>
 <dd> Looks up hg version by calling hg &#8211;version. :raises: VcsError if hg is not installed</dd>
 <dt><code>vcstools.hg._hg_diff_path_change(diff, path)</code></dt>
 <dd> Parses hg diff result and changes the filename prefixes.</dd></dl>
@@ -406,57 +343,40 @@ easy_install vcstools
 <dt><code>class vcstools.svn.SvnClient(path)</code></dt>
 <dd> Bases: <code>vcstools.vcs_base.VcsClientBase</code></dd>
 <dt><code>__init__(path)</code></dt>
-<dd>
-</dd><dt><code>Raises </code></dt>
+<dt><code>Raises </code></dt>
 <dd> VcsError if python-svn not detected</dd>
 <dt><code>_get_version_from_path(spec=None, path=None)</code></dt>
-<dd>
-</dd><dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>Parameters</code></dt>
+<dt>&bull;</dt>
 <dd> <code>spec</code> &#8212; (optional) spec can be what &#8216;svn info &#8211;help&#8217; allows, meaning a revnumber, {date}, HEAD, BASE, PREV, or COMMITTED.</dd>
 <dt>&bull;</dt>
 <dd> <code>path</code> &#8212; the url to use, default is for this repo</dd>
 <dt><code>Returns</code></dt>
 <dd> current revision number of the repository. Or if spec provided, the number of a revision specified by some token.</dd>
 <dt><code>checkout(url, version=u&#8221;, verbose=False, shallow=False, timeout=None)</code></dt>
-<dd>
-</dd><dt><code>export_repository(version, basepath)</code></dt>
-<dd>
-</dd><dt><code>get_branches(local_only=False)</code></dt>
-<dd>
-</dd><dt><code>get_current_version_label()</code></dt>
-<dd>
-</dd><dt><code>get_diff(basepath=None)</code></dt>
-<dd>
-</dd><dt><code>static get_environment_metadata()</code></dt>
-<dd>
-</dd><dt><code>get_log(relpath=None, limit=None)</code></dt>
-<dd>
-</dd><dt><code>get_remote_version(fetch=False)</code></dt>
-<dd>
-</dd><dt><code>get_status(basepath=None, untracked=False)</code></dt>
-<dd>
-</dd><dt><code>get_url()</code></dt>
-<dd>
-</dd><dt><code>Returns</code></dt>
+<dt><code>export_repository(version, basepath)</code></dt>
+<dt><code>get_branches(local_only=False)</code></dt>
+<dt><code>get_current_version_label()</code></dt>
+<dt><code>get_diff(basepath=None)</code></dt>
+<dt><code>static get_environment_metadata()</code></dt>
+<dt><code>get_log(relpath=None, limit=None)</code></dt>
+<dt><code>get_remote_version(fetch=False)</code></dt>
+<dt><code>get_status(basepath=None, untracked=False)</code></dt>
+<dt><code>get_url()</code></dt>
+<dt><code>Returns</code></dt>
 <dd> SVN URL of the directory path (output of svn info command), </dd>
 <p> or None if it cannot be determined</p>
 <dt><code>get_version(spec=None)</code></dt>
-<dd>
-</dd><dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>Parameters</code></dt>
+<dt>&bull;</dt>
 <dd> <code>spec</code> &#8212; (optional) spec can be what &#8216;svn info &#8211;help&#8217; allows, meaning a revnumber, {date}, HEAD, BASE, PREV, or COMMITTED.</dd>
 <dt>&bull;</dt>
 <dd> <code>path</code> &#8212; the url to use, default is for this repo</dd>
 <dt><code>Returns</code></dt>
 <dd> current revision number of the repository. Or if spec provided, the number of a revision specified by some token.</dd>
 <dt><code>static static_detect_presence(path)</code></dt>
-<dd>
-</dd><dt><code>update(version=None, verbose=False, timeout=None)</code></dt>
-<dd>
-</dd><dt><code>vcstools.svn._get_svn_version()</code></dt>
+<dt><code>update(version=None, verbose=False, timeout=None)</code></dt>
+<dt><code>vcstools.svn._get_svn_version()</code></dt>
 <dd> Looks up svn version by calling svn &#8211;version. :raises: VcsError if svn is not installed</dd>
 <dt><code>vcstools.svn.canonical_svn_url_split(url)</code></dt>
 <dd> checks url for traces of canonical svn structure, and return root, type, name (of tag or branch), subfolder, query and fragment (see urllib urlparse) This should allow creating a different url for switching to a different tag or branch</dd>
@@ -466,7 +386,7 @@ easy_install vcstools
 <dd> dict {root, type, name, subfolder, query, fragment} </dd>
 <p> with type one of &quot;trunk&quot;, &quot;tags&quot;, &quot;branches&quot;</p>
 <dt><code>vcstools.svn.get_remote_contents(url)</code></dt>
-<dd></dd></dl>
+</dl>
 <h3><code>tar</code> Module</h3>
 <p> tar vcs support. </p>
 <p> The implementation uses the &quot;version&quot; argument to indicate a subfolder within a tarfile. Hence one can organize sources by creating one tarfile with a folder inside for each version.</p>
@@ -484,42 +404,30 @@ easy_install vcstools
 </pre>
 <p> .tar which is a yaml file listing origin url and version arguments.</p>
 <dt><code>export_repository(version, basepath)</code></dt>
-<dd>
-</dd><dt><code>get_current_version_label()</code></dt>
-<dd>
-</dd><dt><code>get_diff(basepath=None)</code></dt>
-<dd>
-</dd><dt><code>static get_environment_metadata()</code></dt>
-<dd>
-</dd><dt><code>get_remote_version(fetch=False)</code></dt>
-<dd>
-</dd><dt><code>get_status(basepath=None, untracked=False)</code></dt>
-<dd>
-</dd><dt><code>get_url()</code></dt>
-<dd>
-</dd><dt><code>Returns</code></dt>
+<dt><code>get_current_version_label()</code></dt>
+<dt><code>get_diff(basepath=None)</code></dt>
+<dt><code>static get_environment_metadata()</code></dt>
+<dt><code>get_remote_version(fetch=False)</code></dt>
+<dt><code>get_status(basepath=None, untracked=False)</code></dt>
+<dt><code>get_url()</code></dt>
+<dt><code>Returns</code></dt>
 <dd> TAR URL of the directory path (output of tar info </dd>
 <p> command), or None if it cannot be determined</p>
 <dt><code>get_version(spec=None)</code></dt>
-<dd>
-</dd><dt><code>static static_detect_presence(path)</code></dt>
-<dd>
-</dd><dt><code>update(version=u&#8221;, verbose=False, timeout=None)</code></dt>
+<dt><code>static static_detect_presence(path)</code></dt>
+<dt><code>update(version=u&#8221;, verbose=False, timeout=None)</code></dt>
 <dd> Does nothing except returning true if tar exists in same &quot;version&quot; as checked out with vcstools.</dd></dl>
 <h3><code>vcs_abstraction</code> Module</h3>
 <dl>
 <dt><code>undoc-members</code></dt>
-<dd>
-</dd><dt><code>show-inheritance</code></dt>
-<dd>
-</dd><dt><code>vcstools.vcs_abstraction.VCSClient</code></dt>
+<dt><code>show-inheritance</code></dt>
+<dt><code>vcstools.vcs_abstraction.VCSClient</code></dt>
 <dd> alias of <code>VcsClient</code></dd>
 <dt><code>class vcstools.vcs_abstraction.VcsClient(vcs_type, path)</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> <i>DEPRECATED</i> API for interacting with source-controlled paths independent of actual version-control implementation.</p>
 <dt><code>vcstools.vcs_abstraction.get_registered_vcs_types()</code></dt>
-<dd>
-</dd><dt><code>Returns</code></dt>
+<dt><code>Returns</code></dt>
 <dd> list of valid key to use as vcs_type</dd>
 <dt><code>vcstools.vcs_abstraction.get_vcs(vcs_type)</code></dt>
 <dd> Returns the class interfacing with vcs of given type</dd>
@@ -538,10 +446,8 @@ easy_install vcstools
 <dt><code>Raises </code></dt>
 <dd> ValueError for unknown vcs_type</dd>
 <dt><code>vcstools.vcs_abstraction.register_vcs(vcs_type, clazz)</code></dt>
-<dd>
-</dd><dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt><code>Parameters</code></dt>
+<dt>&bull;</dt>
 <dd> <code>vcs_type</code> &#8212; id, <code>str</code></dd>
 <dt>&bull;</dt>
 <dd> <code>clazz</code> &#8212; class extending VcsClientBase</dd></dl>
@@ -549,10 +455,8 @@ easy_install vcstools
 <p> vcs support library base class.</p>
 <dl>
 <dt><code>undoc-members</code></dt>
-<dd>
-</dd><dt><code>show-inheritance</code></dt>
-<dd>
-</dd><dt><code>class vcstools.vcs_base.VcsClientBase(vcs_type_name, path)</code></dt>
+<dt><code>show-inheritance</code></dt>
+<dt><code>class vcstools.vcs_base.VcsClientBase(vcs_type_name, path)</code></dt>
 <dd> Bases: <code>object</code> </dd>
 <p> parent class for all vcs clients, provides their public API</p>
 <dt><code>__init__(vcs_type_name, path)</code></dt>
@@ -585,8 +489,7 @@ easy_install vcstools
 <dt><code>Return type</code></dt>
 <dd> str</dd>
 <dt><code>get_diff(basepath=None)</code></dt>
-<dd>
-</dd><dt><code>Parameters</code></dt>
+<dt><code>Parameters</code></dt>
 <dd> <code>basepath</code> &#8212; diff paths will be relative to this, if any</dd>
 <dt><code>Returns</code></dt>
 <dd> A string showing local differences</dd>
@@ -597,8 +500,7 @@ easy_install vcstools
 <dt><code>get_log(relpath=None, limit=None)</code></dt>
 <dd> Calls scm log command.</dd>
 <dt><code>This returns a list of dictionaries with the following fields:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> id: the commit SHA or revision number</dd>
 <dt>&bull;</dt>
 <dd> date: the date the commit was made (python datetime)</dd>
@@ -625,8 +527,7 @@ easy_install vcstools
 <dd> Calls scm status command. Output must be terminated by newline unless empty. </dd>
 <p> Semantics of untracked are difficult to generalize. In SVN, this would be new files only. In git, hg, bzr, this would be changes that have not been added for commit.</p>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>basepath</code> &#8212; status path will be relative to this, if any</dd>
 <dt>&bull;</dt>
 <dd> <code>untracked</code> &#8212; whether to also show changes that would not commit</dd>
@@ -635,8 +536,7 @@ easy_install vcstools
 <dt><code>Return type</code></dt>
 <dd> str</dd>
 <dt><code>get_url()</code></dt>
-<dd>
-</dd><dt><code>Returns</code></dt>
+<dt><code>Returns</code></dt>
 <dd> The source control url for the path or None if not set</dd>
 <dt><code>Return type</code></dt>
 <dd> str</dd>
@@ -657,8 +557,7 @@ easy_install vcstools
 <dt><code>update(version=None, verbose=False, timeout=None)</code></dt>
 <dd> Sets the local copy of the repository to a version matching the version parameter. Fails when there are uncommited changes. On failures (also e.g. network failure) grants the checked out files are in the same state as before the call. If a timeout is specified, any pending operation will fail after the specified amount (in seconds)</dd>
 <dt><code>Parameters</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>version</code> &#8212; token for identifying repository revision desired. Token might be a tagname, branchname, version-id, SHA-ID, &#8230; depending on the VCS implementation.</dd>
 <dt>&bull;</dt>
 <dd> <code>timeout</code> &#8212; maximum allocated time to perform operation</dd>

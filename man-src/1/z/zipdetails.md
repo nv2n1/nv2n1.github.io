@@ -5,6 +5,7 @@ name: "zipdetails"
 section: "1"
 letter: "z"
 url: "/docs/linux/man/1-zipdetails/"
+description: "zipdetails - display the internal structure of zip files"
 ---
 
 zipdetails - display the internal structure of zip files 
@@ -113,14 +114,9 @@ zipdetails[-v][--scan] zipfile.zip
 
 
 <dt><a HREF="#lbAJ">LIMITATIONS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAK">TODO</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAL">SUPPORT</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAM">SEE ALSO</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAN">AUTHOR</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAO">COPYRIGHT</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAK">TODO</a>
+</dt><dt><a HREF="#lbAL">SUPPORT</a>
+</dt><dt><a HREF="#lbAM">SEE ALSO</a>
+</dt><dt><a HREF="#lbAN">AUTHOR</a>
+</dt><dt><a HREF="#lbAO">COPYRIGHT</a>
+</dt></dl>

@@ -13,8 +13,7 @@ description: "usb_interface_claimed – returns true iff an interface is claimed
 <h2>Arguments</h2>
 <p><i>iface</i></p>
 <dl>
-<dd>
-</dd><dd>the interface being checked</dd></dl>
+<dd>the interface being checked</dd></dl>
 <h2>Return</h2>
 <p><code>true</code> (nonzero) iff the interface is claimed, else <code>false</code> (zero).</p>
 <h2>Note</h2>

@@ -13,8 +13,7 @@ description: "wimax_report_rfkill_sw – Reports changes in the software RF swit
 <h2>Arguments</h2>
 <p><i>wimax_dev</i></p>
 <dl>
-<dd>
-</dd><dd>WiMAX device descriptor</dd></dl>
+<dd>WiMAX device descriptor</dd></dl>
 <p> <i>state</i></p>
 <dl>
 <dd>New state of the RF kill switch. <code>WIMAX_RF_ON</code> radio on, <code>WIMAX_RF_OFF</code> radio off.</dd></dl>

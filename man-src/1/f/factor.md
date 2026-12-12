@@ -10,14 +10,14 @@ description: "factor – factor numbers"
 
 <p> factor &#8211; factor numbers </p>
 <h2>SYNOPSIS</h2>
-<p> <code>factor</code> [<i>,NUMBER/</i>]&#8230;<br/>
- <code>factor</code> <i>,OPTION/</i></p>
+<p> <code>factor</code> [<i>NUMBER</i>]&#8230;<br/>
+ <code>factor</code> <i>OPTION</i></p>
 <h2>DESCRIPTION</h2>
 <p> Print the prime factors of each specified integer NUMBER. If none are specified on the command line, read them from standard input.</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Paul Rubin, Torbjorn Granlund, and Niels Moller.</p>

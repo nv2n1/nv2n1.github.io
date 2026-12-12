@@ -223,8 +223,7 @@ acquire | expire | SA | policy | aevent | report
 <dt><i>ALGO-LIST</i></dt>
 <dd>contains one or more algorithms to use. Each algorithm <i>ALGO</i> is specified by:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>the algorithm type: encryption (<code>enc</code>), authentication (<code>auth</code> or <code>auth-trunc</code>), authenticated encryption with associated data (<code>aead</code>), or compression (<code>comp</code>)</dd>
 <dt>&bull;</dt>

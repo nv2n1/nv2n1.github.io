@@ -4,6 +4,7 @@ name: "stdchronodayoperatorunsigned"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronodayoperatorunsigned/"
+description: "std::chrono::day::operatorunsigned - std::chrono::day::operatorunsigned"
 ---
 
 std::chrono::day::operatorunsigned - std::chrono::day::operatorunsigned

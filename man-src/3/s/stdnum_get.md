@@ -4,6 +4,7 @@ name: "stdnum_get"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnum_get/"
+description: "std::num_get<CharT,InputIt>::~num_get - std::num_get<CharT,InputIt>::~num_get"
 ---
 
 std::num_get&lt;CharT,InputIt&gt;::~num_get - std::num_get&lt;CharT,InputIt&gt;::~num_get

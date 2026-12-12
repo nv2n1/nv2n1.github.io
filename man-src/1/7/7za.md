@@ -149,10 +149,10 @@ description: "7za – A file archiver with high compression ratio format"
 <p> DO NOT USE the 7-zip format for backup purpose on Linux/Unix because :<br/>
 &nbsp;&#8211; 7-zip does not store the owner/group of the file. </p>
 <p> On Linux/Unix, in order to backup directories you must use tar :<br/>
-&nbsp;&#8211; to backup a directory&nbsp;<wbr>&nbsp;: tar cf &#8211; directory | 7za a -si directory.tar.7z<br/>
+&nbsp;&#8211; to backup a directory&nbsp;&nbsp;: tar cf &#8211; directory | 7za a -si directory.tar.7z<br/>
 &nbsp;&#8211; to restore your backup : 7za x -so directory.tar.7z | tar xf &#8211; </p>
 <p> If you want to send files and directories (not the owner of file) to others Unix/MacOS/Windows users, you can use the 7-zip format. </p>
-<p>&nbsp;<wbr>&nbsp;example : 7za a directory.7z&nbsp;<wbr>&nbsp;directory </p>
+<p>&nbsp;&nbsp;example : 7za a directory.7z&nbsp;&nbsp;directory </p>
 <p> Do not use &quot;-r&quot; because this flag does not do what you think. </p>
 <p> Do not use directory/* because of &quot;.*&quot; files (example : &quot;directory/*&quot; does not match &quot;directory/.profile&quot;)</p>
 <h2>EXAMPLE 1</h2>
@@ -186,5 +186,4 @@ description: "7za – A file archiver with high compression ratio format"
 <h2>AUTHOR</h2>
 <dl>
 <dt>Written for Debian by Mohammed Adnene Trojette. Updated by Robert Luberda.</dt>
-<dd>
-</dd></dl>
+</dl>

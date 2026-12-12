@@ -14,8 +14,7 @@ description: "vboxd.conf – config file for vboxd (the daemon)"
 <dt><code>Login lines</code></dt>
 <dd>The login lines set who may connect to the vbox daemon. Hosts that are not in this list are not allowed to connect. <code>Format : L:HOSTPATTERN:ACCESS</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>HOSTPATTERN</code></dt>
 <dd>UN*X pattern of a hostname or ip address.</dd>
 <dt><code>ACCESS</code></dt>
@@ -25,8 +24,7 @@ description: "vboxd.conf – config file for vboxd (the daemon)"
 <dd>The access lines set the password for each user and what rights he or she has. </dd>
 <pre><code>Format : A:HOSTPATTERN:MODE:NAME:PASSWORD:SPOOLDIR:INCOMINGDIR</code></pre>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>HOSTPATTERN</code></dt>
 <dd>UN*X pattern of a hostname or ip address.</dd>
 <dt><code>MODE</code></dt>

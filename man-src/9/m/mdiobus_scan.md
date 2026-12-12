@@ -4,6 +4,7 @@ name: "mdiobus_scan"
 section: "9"
 letter: "m"
 url: "/docs/linux/man/9-mdiobus_scan/"
+description: "mdiobus_scan - scan a bus for MDIO devices."
 ---
 
 mdiobus_scan - scan a bus for MDIO devices.
@@ -15,7 +16,7 @@ mdiobus_scan - scan a bus for MDIO devices.
 <h2>Arguments</h2>
 
 <i>bus</i>
-<dl><dd></dd><dd>mii_bus to scan</dd></dl>
+<dl><dd>mii_bus to scan</dd></dl>
  
 
  <i>addr</i>

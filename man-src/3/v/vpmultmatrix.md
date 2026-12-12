@@ -14,8 +14,7 @@ description: "vpMultMatrix – multiply the current transformation matrix by ano
 <p> vpResult</p>
 <dl>
 <dt> <code>vpMultMatrix(</code><i>vpc, m</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>vpMatrix4 <i>m;</i></dd></dl>
 <h2>Arguments</h2>
 <dl>

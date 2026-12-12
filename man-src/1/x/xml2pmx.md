@@ -5,20 +5,21 @@ name: "xml2pmx"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xml2pmx/"
+description: "xml2pmx translates MusicXML files to input suitable for PMX processing"
 ---
 
 <p> xml2pmx translates MusicXML files to input suitable for PMX processing </p>
 <h2>SYNOPSIS</h2>
-<p> <code>xml2pmx </code> [<code>-v | &#8211;version | -h | &#8211;help</code>] </p>
+<p> <code>xml2pmx </code> [<code>-v | --version | -h | --help</code>] </p>
 <p> <code>xml2pmx </code> <i>input</i>.xml <i>output</i>.pmx [ p | d | v | s | l ] .. </p>
 <p> The <code>musixtex.lua</code> script from version 0.23 supports <code>xml2pmx</code> as a pre-preprocessor for MusicXML files. </p>
 <h2>OPTIONS</h2>
 <p> The meanings of the letter options are as follows: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;p&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;XML parser output;&nbsp;not recommended unless the terminal window process has enough storage </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;d&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;information on&nbsp;&quot;directions&quot;&nbsp;(dynamical marks etc)&nbsp;<wbr>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;v&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;distribution of voices over instruments and measures&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;s&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;statistics of MusicXML tags like&nbsp;&lt;note&gt;,&nbsp;&lt;measure&gt;&nbsp;etc&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;l&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for extracting lyrics in a separate file&nbsp;<wbr>&nbsp; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;p&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XML parser output;&nbsp;not recommended unless the terminal window process has enough storage </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;d&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;information on&nbsp;&quot;directions&quot;&nbsp;(dynamical marks etc)&nbsp;&nbsp; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;distribution of voices over instruments and measures&nbsp; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;statistics of MusicXML tags like&nbsp;&lt;note&gt;,&nbsp;&lt;measure&gt;&nbsp;etc&nbsp; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;l&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for extracting lyrics in a separate file&nbsp;&nbsp; </p>
 <h2>BUGS</h2>
 <p> <code>xml2pmx </code> processes input in UTF-8 encoding only. MusicXML files in UTF-16 encoding should be converted using, for example, <code>recode</code> (in Unix-like systems) or by importing into an editor like <code>notepad</code> and saving in UTF-8 encoding. </p>
 <h2>SEE ALSO</h2>

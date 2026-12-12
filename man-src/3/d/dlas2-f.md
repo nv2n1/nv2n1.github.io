@@ -23,7 +23,7 @@ description: "dlas2.f –"
  [ 0 H ].
  On return, SSMIN is the smaller singular value and SSMAX is the
  larger singular value.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>F</i> </dd>
@@ -41,7 +41,7 @@ description: "dlas2.f –"
 <p><i>SSMAX</i> </p>
 <pre> SSMAX is DOUBLE PRECISION
  The larger singular value.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -66,7 +66,7 @@ description: "dlas2.f –"
  Underflow is harmless if underflow is gradual. Otherwise, results
  may correspond to a matrix modified by perturbations of size near
  the underflow threshold.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 108 of file dlas2.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

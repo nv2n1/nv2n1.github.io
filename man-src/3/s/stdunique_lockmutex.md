@@ -4,6 +4,7 @@ name: "stdunique_lockmutex"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdunique_lockmutex/"
+description: "std::unique_lock<Mutex>::mutex - std::unique_lock<Mutex>::mutex"
 ---
 
 std::unique_lock&lt;Mutex&gt;::mutex - std::unique_lock&lt;Mutex&gt;::mutex

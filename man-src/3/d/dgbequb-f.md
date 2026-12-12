@@ -33,7 +33,7 @@ description: "dgbequb.f –"
  these factors introduces no additional rounding errors. However, the
  scaled entries' magnitured are no longer approximately 1 but lie
  between sqrt(radix) and 1/sqrt(radix).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>M</i> </dd>
@@ -87,7 +87,7 @@ description: "dgbequb.f –"
  &gt; 0: if INFO = i, and i is
  &lt;= M: the i-th row of A is exactly zero
  &gt; M: the (i-M)-th column of A is exactly zero</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

@@ -4,6 +4,7 @@ name: "alter_type"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-alter_type/"
+description: "ALTER TYPE - change the definition of a type"
 ---
 
 ALTER TYPE - change the definition of a type 

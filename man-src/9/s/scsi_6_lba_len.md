@@ -13,8 +13,7 @@ description: "scsi_6_lba_len – Get LBA and transfer length"
 <h2>Arguments</h2>
 <p><i>cdb</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI command to translate</dd></dl>
+<dd>SCSI command to translate</dd></dl>
 <p> <i>plba</i></p>
 <dl>
 <dd>the LBA</dd></dl>

@@ -17,8 +17,7 @@ description: "comp – compose a message"
 <dd>is used to create a new message to be mailed. It copies a message form to the draft being composed and then invokes an editor on the draft (unless <code>-noedit</code> is given, in which case the initial edit is suppressed). </dd>
 <p> The default message template &#8220;components&#8221; will direct <code>comp</code> to construct the message draft as follows: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 From:
 {
@@ -53,8 +52,7 @@ or blank-- -- -- --
 <p> Forms that are selected via the <code>-form</code> switch are processed via the <code>nmh</code> template system; see <i><a href="/docs/linux/man/5-mh-format/">mh-format</a></i>(5) for details. Drafts constructed from another message or with the <code>-use</code> or <code>-file</code> switchs will NOT be processed with <i><a href="/docs/linux/man/5-mh-format/">mh-format</a></i>(5). </p>
 <p> In addition to the standard <i><a href="/docs/linux/man/5-mh-format/">mh-format</a></i>(5) escapes, the following <i>component</i> escapes are either new or have an alternate meaning: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>Escape Returns  Description</i>
 fcc     string   Any folders specified with `-fcc folder'
@@ -102,9 +100,8 @@ subject string   Any text specified with `-subject text'
 <dt>msg</dt>
 <dd> The current message.</dd>
 <dt>-nodraftfolder</dt>
-<dd>
-</dd><dt>-nouse</dt>
-<dd></dd></dl>
+<dt>-nouse</dt>
+</dl>
 <h2>CONTEXT</h2>
 <p> None</p>
 <h2>BUGS</h2>

@@ -119,10 +119,8 @@ description: "abcde – Grab an entire CD and compress it to Ogg/Vorbis, MP3, FL
 <dt><code>VARIABLE=value</code></dt>
 <dd> Except when &quot;value&quot; needs to be quoted or otherwise interpreted. If other variables within &quot;value&quot; are to be expanded upon reading the configuration file, then double quotes should be used. If they are only supposed to be expanded upon use (for example OUTPUTFORMAT) then single quotes must be used.</dd>
 <dt>All shell escaping/quoting rules apply.</dt>
-<dd>
-</dd><dt>Here is a list of options <code>abcde</code> recognizes:</dt>
-<dd>
-</dd><dt><code>CDDBMETHOD</code></dt>
+<dt>Here is a list of options <code>abcde</code> recognizes:</dt>
+<dt><code>CDDBMETHOD</code></dt>
 <dd> Specifies the method we want to use to retrieve the track information. Two values are recognized: &quot;cddb&quot; and &quot;musicbrainz&quot;. The &quot;cddb&quot; value needs the CDDBURL and HELLOINFO variables described below. The &quot;musicbrainz&quot; value uses the Perl helper script <code>abcde-musicbrainz-tool</code> to establish a conversation with the Musicbrainz server for information retrieval.</dd>
 <dt><code>CDDBURL</code></dt>
 <dd> Specifies a server to use for CDDB lookups.</dd>
@@ -155,7 +153,7 @@ description: "abcde – Grab an entire CD and compress it to Ogg/Vorbis, MP3, FL
 <dt><code>AACENCODERSYNTAX</code></dt>
 <dd> Specifies the style of encoder to use for M4A (AAC) encoder. At this point we only support &#8216;faac&#8217;, so &#8216;default&#8217; points to it.</dd>
 <dt><code>NORMALIZERSYNTAX</code></dt>
-<dd> Specifies the style of normalizer to use. Valid options are &#8216;default&#8217; and &#8216;normalize&#8217;&nbsp;<wbr>(and both run &#8216;normalize&#8217;), since we only support it, ATM.</dd>
+<dd> Specifies the style of normalizer to use. Valid options are &#8216;default&#8217; and &#8216;normalize&#8217;&nbsp;(and both run &#8216;normalize&#8217;), since we only support it, ATM.</dd>
 <dt><code>CDROMREADERSYNTAX</code></dt>
 <dd> Specifies the style of cdrom reader to use. Valid options are &#8216;cdparanoia&#8217;, &#8216;debug&#8217; and &#8216;flac&#8217;. It is used for querying the CDROM and obtain a list of valid tracks and DATA tracks. The special &#8216;flac&#8217; case is used to &quot;rip&quot; CD tracks from a single-track flac file.</dd>
 <dt><code>CUEREADERSYNTAX</code></dt>

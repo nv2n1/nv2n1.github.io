@@ -12,13 +12,13 @@ description: "pilot-xfer – Backup, sync, and restore databases from a Palm han
 <h2>SECTION</h2>
 <p> pilot-link: Userland conduits </p>
 <h2>SYNOPSIS</h2>
-<p>&nbsp;<wbr><i>pilot-xfer</i>&nbsp;<wbr>[<code>-p</code>&nbsp;<wbr>&lt;<code>port</code>&gt;]&nbsp;<wbr>[<code>-e</code>&nbsp;<wbr>&lt;<i>file</i>&gt;]&nbsp;<wbr>[<code>-b</code>]&nbsp;<wbr>[<code>-u</code>]&nbsp;<wbr>[<code>-s</code>]&nbsp;<wbr>&lt;<i>directory</i>&gt; </p>
+<p>&nbsp;<i>pilot-xfer</i>&nbsp;[<code>-p</code>&nbsp;&lt;<code>port</code>&gt;]&nbsp;[<code>-e</code>&nbsp;&lt;<i>file</i>&gt;]&nbsp;[<code>-b</code>]&nbsp;[<code>-u</code>]&nbsp;[<code>-s</code>]&nbsp;&lt;<i>directory</i>&gt; </p>
 <p> or </p>
-<p>&nbsp;<wbr><i>pilot-xfer</i>&nbsp;<wbr>[<code>-p</code>&nbsp;<wbr>&lt;<code>port</code>&gt;]&nbsp;<wbr>[<code>-r</code>&nbsp;<wbr>&lt;<code>directory</code>&gt;]&nbsp;<wbr>[<code>-l</code>]&nbsp;<wbr>[<code>-L</code>]&nbsp;<wbr>[<code>-P</code>]&nbsp;<wbr>[<code>-f</code>&nbsp;<wbr>&lt;<code>dbname</code>&gt;]&nbsp;<wbr>[<code>-d</code>&nbsp;<wbr>&lt;<code>dbname</code>&gt;]&nbsp;<wbr>[<code>-i</code>&nbsp;<wbr>&lt;<code>dbname</code>&gt;]&nbsp;<wbr>[<code>-m</code>&nbsp;<wbr>&lt;<i>file</i>&gt;]&nbsp;<wbr>&#8230; </p>
+<p>&nbsp;<i>pilot-xfer</i>&nbsp;[<code>-p</code>&nbsp;&lt;<code>port</code>&gt;]&nbsp;[<code>-r</code>&nbsp;&lt;<code>directory</code>&gt;]&nbsp;[<code>-l</code>]&nbsp;[<code>-L</code>]&nbsp;[<code>-P</code>]&nbsp;[<code>-f</code>&nbsp;&lt;<code>dbname</code>&gt;]&nbsp;[<code>-d</code>&nbsp;&lt;<code>dbname</code>&gt;]&nbsp;[<code>-i</code>&nbsp;&lt;<code>dbname</code>&gt;]&nbsp;[<code>-m</code>&nbsp;&lt;<i>file</i>&gt;]&nbsp;&#8230; </p>
 <p> Use exactly one of -brsudfimlI; mix in -aexDPv, &#8211;rom and with-os. </p>
 <h2>DESCRIPTION</h2>
 <p> This is the swiss-army-knife of the entire pilot-link suite. </p>
-<p>&nbsp;<wbr><i>pilot-xfer</i>&nbsp;<wbr>allows the user to install databases contained in the standard .prc&nbsp;<wbr>(Palm Resource Database), .pdb&nbsp;<wbr>(Palm Record Database), and .pqa&nbsp;<wbr>(Palm Query Application)&nbsp;<wbr>formats onto a Palm, retrieve databases from the Palm, list the databases contained in a Palm, backup or restore all of the databases at once as well as many other powerful operations performed on a Palm handheld device. </p>
+<p>&nbsp;<i>pilot-xfer</i>&nbsp;allows the user to install databases contained in the standard .prc&nbsp;(Palm Resource Database), .pdb&nbsp;(Palm Record Database), and .pqa&nbsp;(Palm Query Application)&nbsp;formats onto a Palm, retrieve databases from the Palm, list the databases contained in a Palm, backup or restore all of the databases at once as well as many other powerful operations performed on a Palm handheld device. </p>
 <h2>OPTIONS</h2>
 <h3>pilot-xfer options</h3>
 <p> Archive files which have been removed from the Palm to &lt;<i>dir</i>&gt; instead of just deleting (unlinking) them. </p>
@@ -44,13 +44,13 @@ description: "pilot-xfer – Backup, sync, and restore databases from a Palm han
    <code>-D</code>,
    <code>--vfsdir</code>=<i>dir</i>
 </pre>
-<p> Reads a list of databases from &lt;<i>file</i>&gt; and prevents <code>&#8211;backup</code>, <code>&#8211;sync</code>, or <code>&#8211;update</code> from operating on the listed database(s). A maximum of 100 databases can be excluded. Databases should be specified by name without the extension, as displayed with &#8211;list, in any order. </p>
+<p> Reads a list of databases from &lt;<i>file</i>&gt; and prevents <code>--backup</code>, <code>--sync</code>, or <code>--update</code> from operating on the listed database(s). A maximum of 100 databases can be excluded. Databases should be specified by name without the extension, as displayed with &#8211;list, in any order. </p>
 <pre>
    <code>-e</code>, --exclude=
    <i>&lt;</i><code>file</code>&gt;
 </pre>
 <p> Fetch each specified database out of the Palm into the current directory. </p>
-<p> Obsolete. Replaced by <code>&#8211;rom</code> in v0.12. </p>
+<p> Obsolete. Replaced by <code>--rom</code> in v0.12. </p>
 <pre>
    <code>-F</code>, <code>--Flash</code>
 </pre>
@@ -73,7 +73,7 @@ description: "pilot-xfer – Backup, sync, and restore databases from a Palm han
    <code>-m</code>, <code>--merge</code>
    &lt;<i>file1</i>&gt; &lt;file2&gt; [...]
 </pre>
-<p> Obsolete. Replaced by <code>&#8211;with-os</code> in v0.12 and later </p>
+<p> Obsolete. Replaced by <code>--with-os</code> in v0.12 and later </p>
 <pre>
    <code>-O</code>, --<code>Osflash</code>
 </pre>
@@ -91,7 +91,7 @@ description: "pilot-xfer – Backup, sync, and restore databases from a Palm han
    <code>--rom</code>
 </pre>
 <p> Backs up the Palm into the specified directory (which will be created if it does not already exist). Any Palm databases which have not been modified or created since the versions stored in the specified directory will not be backed up. </p>
-<p>&nbsp;<wbr><i>NOTE</i>: Any Palm databases which have been deleted will have their corresponding backup file removed. </p>
+<p>&nbsp;<i>NOTE</i>: Any Palm databases which have been deleted will have their corresponding backup file removed. </p>
 <pre>
    <code>-s</code>, <code>--sync</code>
    &lt;<i>dir</i>&gt;
@@ -108,8 +108,8 @@ description: "pilot-xfer – Backup, sync, and restore databases from a Palm han
 <pre>
    <code>-u</code>, <code>--update</code>
 </pre>
-<p> This will back up the UnsavedPreferences.prc file from the Palm. Normally this file is not backed up by normal means (Palm recommends that you do not restore this file upon restoration of your device using <code>&#8211;restore</code>. </p>
-<p> This also modifies the behavior of <code>&#8211;backup</code>, <code>&#8211;sync</code>, and <code>&#8211;update</code>. </p>
+<p> This will back up the UnsavedPreferences.prc file from the Palm. Normally this file is not backed up by normal means (Palm recommends that you do not restore this file upon restoration of your device using <code>--restore</code>. </p>
+<p> This also modifies the behavior of <code>--backup</code>, <code>--sync</code>, and <code>--update</code>. </p>
 <pre>
    <code>-I</code>, <code>--Illegal</code>
 </pre>
@@ -141,40 +141,40 @@ description: "pilot-xfer – Backup, sync, and restore databases from a Palm han
 <h2>EXAMPLES</h2>
 <p> To perform a full backup of your Palm handheld: </p>
 <p> # using long options </p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>
    <i>pilot-xfer</i> <code>--port</code> <i>/dev/pilot</i> <code>--backup</code> <i>$HOME/pilot/Backup</i>
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> # or over IrDA, using short options </p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>
    <i>pilot-xfer</i> <code>-p</code> <i>/dev/ircomm0</i> <code>-b</code> <i>$HOME/pilot/Backup</i>
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> To restore that backup to a non-standard serial port (for example, to a xcopilot or POSE session, assuming you have xcopilot or POSE configured properly for this operation, see the appropriate man pages for details on configuring your emulator): </p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>
    <i>pilot-xfer</i> <code>-p</code> <i>/dev/ttyqe</i> <code>--restore</code> <i>$HOME/pilot/Backup</i>
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> To fetch a file that is on your Palm handheld, such as the Palm Address Book database, you could do the following. This will connect to /dev/pilot and retrieve the records found in AddressDB and place them in a local file called AddressDB.pdb (Palm Record Database). </p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>
    <i>pilot-xfer</i> <code>-p</code> <i>/dev/pilot</i> <code>--fetch</code> <code>AddressDB</code> 
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> This will connect to your Palm device and install the application Foo (in Foo.prc) to your external storage card (typically an SD or MMC card) in the directory /Palm/Launcher on that card, using VFS. </p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>
    <i>pilot-xfer</i> <code>-p</code> <i>/dev/pilot</i> <code>-i Foo.prc -D /Palm/Launcher</code>
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h2>AUTHOR</h2>
-<p>&nbsp;<wbr><i>pilot-xfer</i>&nbsp;<wbr>written by Kenneth Albanowski. This manual page was originally written by Kenneth Albanowski and David H. Silber. Completely rewritten by David A. Desrosiers. Updated for 0.12 by Neil Williams&nbsp;<wbr>&lt;&nbsp;<wbr>linux [at] codehelp.co.uk&nbsp;<wbr>&gt;&nbsp;<wbr>. </p>
+<p>&nbsp;<i>pilot-xfer</i>&nbsp;written by Kenneth Albanowski. This manual page was originally written by Kenneth Albanowski and David H. Silber. Completely rewritten by David A. Desrosiers. Updated for 0.12 by Neil Williams&nbsp;&lt;&nbsp;linux [at] codehelp.co.uk&nbsp;&gt;&nbsp;. </p>
 <h2>BUGS</h2>
 <h3>Known Bugs</h3>
-<p>&nbsp;<wbr><code>&#8211;backup</code>&nbsp;<wbr>will currently truncate/corrupt pdb/prc files if the communication to the device is interrupted during sync&nbsp;<wbr>(such as removing the Palm from the cradle, or a temporary network hiccup during a NetSync). Ideally, this should restore the original file, or delete the corrupted version and restore the original version back into place, but presently.. it does not. </p>
+<p>&nbsp;<code>--backup</code>&nbsp;will currently truncate/corrupt pdb/prc files if the communication to the device is interrupted during sync&nbsp;(such as removing the Palm from the cradle, or a temporary network hiccup during a NetSync). Ideally, this should restore the original file, or delete the corrupted version and restore the original version back into place, but presently.. it does not. </p>
 <h3>Reporting Bugs</h3>
 <p> We have an online bug tracker. Using this is the only way to ensure that your bugs are recorded and that we can track them until they are resolved or closed. Reporting bugs via email, while easy, is not very useful in terms of accountability. Please point your browser to <a rel="nofollow" href="http://bugs.pilot-link.org:">http://bugs.pilot-link.org:</a> <i><a href="http://bugs.pilot-link.org">http://bugs.pilot-link.org</a></i> and report your bugs and issues there. </p>
 <h2>COPYRIGHT</h2>
@@ -182,4 +182,4 @@ description: "pilot-xfer – Backup, sync, and restore databases from a Palm han
 <p> This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. </p>
 <p> You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA. </p>
 <h2>SEE ALSO</h2>
-<p>&nbsp;<wbr><i><a href="/docs/linux/man/7-pilot-link/">pilot-link</a></i>(7) </p>
+<p>&nbsp;<i><a href="/docs/linux/man/7-pilot-link/">pilot-link</a></i>(7) </p>

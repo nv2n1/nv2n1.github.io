@@ -13,8 +13,7 @@ description: "rio_basic_attach –"
 <h2>Arguments</h2>
 <p><i>void</i></p>
 <dl>
-<dd>
-</dd><dd>no arguments</dd></dl>
+<dd>no arguments</dd></dl>
 <h2>Description</h2>
 <p>When this enumeration/discovery method is loaded as a module this function registers its specific enumeration and discover routines for all available RapidIO mport devices. The &#8220;scan&#8221; command line parameter controls ability of the module to start RapidIO enumeration/discovery automatically. </p>
 <p> Returns 0 for success or -EIO if unable to register itself. </p>

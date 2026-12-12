@@ -28,15 +28,15 @@ description: "beep – beep the pc speaker any number of ways"
 <dd> specify the number of repetitions (defaults to 1).</dd>
 <dt><code>-d</code> N, <code>-D</code> N</dt>
 <dd> specify a delay of N milliseconds between repetitions. Use of -d specifies that this delay should only occur <i>between</i> beeps, that is, it should not occur after the last repetition. -D indicates that the delay should occur after every repetition, including the last. Normally, -d is what you want, but if, for example, you are stringing several <code>beep</code> commands together to play the star wars anthem, you may want control over every delay.</dd>
-<dt><code>-n</code>, <code>&#8211;new</code></dt>
+<dt><code>-n</code>, <code>--new</code></dt>
 <dd> this option allows you to break the command line up into specifying multiple beeps. Each time this option is used, beep starts treating all further arguments as though they were for a new beep. So for example: </dd>
 <p> <code>beep</code> -f 1000 -n -f 2000 -n -f 1500 </p>
 <p> would produce a sequence of three beeps, the first with a frequency of 1000Hz (and otherwise default values), then a second beep with a frequency of 2000Hz (again, with things like delay and reps being set to their defaults), then a third beep, at 1500Hz. This is different from specifying a -r value, since -r repeats the same beep multiple times, whereas -n allows you to specify different beeps. After a -n, the new beep is created with all the default values, and any of these can be specified without altering values for preceeding (or later) beeps. See the <code>EXAMPLES</code> section if this managed to confuse you.</p>
 <dt><code>-s</code>, <code>-c</code></dt>
 <dd> these options put <code>beep</code> into input-processing mode. -s tells <code>beep</code> to read from stdin, and beep after each newline, and -c tells it to do so after every character. In both cases, the program will also echo the input back out to stdout, which makes it easy to slip <code>beep</code> into a text-processing pipeline, see the <code>EXAMPLES</code> section.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> display usage info and exit</dd>
-<dt><code>-v</code>, <code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>-V</code>, <code>--version</code></dt>
 <dd> display version information and exit</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
@@ -72,7 +72,7 @@ description: "beep – beep the pc speaker any number of ways"
 <p> and then add only beep-worthy users to the &#8216;beep&#8217; group.</p>
 <h2>FREQUENCY TABLE</h2>
 <p> Several people have asked for some basic help translating music notes to frequencies. There are a lot of music notes, and several tables online will give you translations, but here are <i>approximate</i> numbers for the octave of middle C, to get you started. </p>
-<p> Note<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Frequency</p>
+<p> Note<tt>&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Frequency</p>
 <pre>
 C               261.6
 C#              277.2

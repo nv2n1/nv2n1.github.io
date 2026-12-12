@@ -21,48 +21,38 @@ description: "grid-cert-diagnostics – Print diagnostic information about certi
 <p> The full set of command-line options to <code>grid-cert-diagnostics</code> consists of: </p>
 <p> <code>-h, -help</code></p>
 <dl>
-<dt>
-</dt><dd> Display a help message and exit.</dd></dl>
+<dd> Display a help message and exit.</dd></dl>
 <p> <code>-p</code></p>
 <dl>
-<dt>
-</dt><dd> Display information about the personal certificate and key that is the current user&#8217;s default credential.</dd></dl>
+<dd> Display information about the personal certificate and key that is the current user&#8217;s default credential.</dd></dl>
 <p> <code>-n</code></p>
 <dl>
-<dt>
-</dt><dd> Check time synchronization with the ntpdate command.</dd></dl>
+<dd> Check time synchronization with the ntpdate command.</dd></dl>
 <p> <code>-c </code><i>CERTIFICATE</i><code>, -c </code><i>&#8211;</i></p>
 <dl>
-<dt>
-</dt><dd> Check the validity of the certificate in the file named by <i>CERTIFICATE</i> or standard input if the parameter to <i>-c</i> is <i>&#8211;</i>.</dd></dl>
+<dd> Check the validity of the certificate in the file named by <i>CERTIFICATE</i> or standard input if the parameter to <i>-c</i> is <i>&#8211;</i>.</dd></dl>
 <p> <code>-H </code><i>HOSTNAME</i></p>
 <dl>
-<dt>
-</dt><dd> When using the <code>-c</code> option above, check that the certificate&#8217;s identity matches HOSTNAME.</dd></dl>
+<dd> When using the <code>-c</code> option above, check that the certificate&#8217;s identity matches HOSTNAME.</dd></dl>
 <p> <code>-m </code><i>STRICT_GT2 | HYBRID | STRICT_RFC2818</i></p>
 <dl>
-<dt>
-</dt><dd> Use the specified mode when comparing host certificate names.</dd></dl>
+<dd> Use the specified mode when comparing host certificate names.</dd></dl>
 <p> <code>-s </code><i>HOST[:PORT]</i></p>
 <dl>
-<dt>
-</dt><dd> Connect to the service listening on <i>HOST:PORT</i> and initiate the TLS protocol. Diagnostics will be printed containing the TLS / SSL protocol version and available cipher list. The certificate chain will be verified, and certificate subject name, issuer name, and subjectAltName extensions will be printed. If the <i>:PORT</i> is omitted, the default of <i>443</i> is used.</dd></dl>
+<dd> Connect to the service listening on <i>HOST:PORT</i> and initiate the TLS protocol. Diagnostics will be printed containing the TLS / SSL protocol version and available cipher list. The certificate chain will be verified, and certificate subject name, issuer name, and subjectAltName extensions will be printed. If the <i>:PORT</i> is omitted, the default of <i>443</i> is used.</dd></dl>
 <p> <code>-g </code><i>HOST[:PORT]</i></p>
 <dl>
-<dt>
-</dt><dd> Similar to the <i>-s</i> option, but use the GridFTP protocol. The initial GridFTP banner response is included in the diagnostic output. If the <i>:PORT</i> is omitted, the default of <i>2811</i> is used.</dd></dl>
+<dd> Similar to the <i>-s</i> option, but use the GridFTP protocol. The initial GridFTP banner response is included in the diagnostic output. If the <i>:PORT</i> is omitted, the default of <i>2811</i> is used.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> In this example, we see the default mode of checking the default security environment for the system, without processing the user&#8217;s key and certificate. Note the user receives a warning about a cog.properties and about an expired CA certificate. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 % grid-cert-diagnostics
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Checking Environment Variables == == == == == == == == == == == == == == ==
     Checking if X509_CERT_DIR is set... no
@@ -72,8 +62,7 @@ Checking Environment Variables == == == == == == == == == == == == == == ==
 </code></pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 Checking Security Directories<br/>
 =======================<br/>
 Determining trusted cert path&#8230; /etc/grid-security/certificates<br/>
@@ -83,8 +72,7 @@ Checking for cog.properties&#8230; found<br/>
              documentation
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 Checking trusted certificates&#8230;<br/>
 ================================<br/>
 Getting trusted certificate list&#8230;<br/>
@@ -99,15 +87,13 @@ Verifying certificate chain for &#8220;/etc/grid-security/certificates/9d8753eb.
 </dd></dl>
 <p> In this example, we show a user with a mismatched private key and certificate: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 % grid-cert-diagnostics -p
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 Checking Environment Variables == == == == == == == == == == == == == == ==<br/>
     Checking if X509_CERT_DIR is set&#8230; no<br/>
         Checking if X509_USER_CERT is set&#8230; no<br/>
@@ -115,16 +101,14 @@ Checking Environment Variables == == == == == == == == == == == == == == ==<br/>
                 Checking if X509_USER_PROXY is set&#8230; no
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 Checking Security Directories<br/>
 =======================<br/>
 Determining trusted cert path&#8230; /etc/grid-security/certificates<br/>
 Checking for cog.properties&#8230; not found
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Checking Default Credentials == == == == == == == == == == == == == == ==
     Determining certificate and key file names... ok

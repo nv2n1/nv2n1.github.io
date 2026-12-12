@@ -18,17 +18,15 @@ description: "slacn2.f –"
 <p> <code>SLACN2</code> estimates the 1-norm of a square matrix, using reverse communication for evaluating matrix-vector products. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SLACN2 estimates the 1-norm of a square, real matrix A.
  Reverse communication is used for evaluating matrix-vector products.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
          The order of the matrix.  N &gt;= 1.
@@ -72,22 +70,19 @@ description: "slacn2.f –"
           ISAVE is INTEGER array, dimension (3)
          ISAVE is used to save variables between calls to SLACN2
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   Originally named SONEST, dated March 16, 1988.
   This is a thread safe version of SLACON, which uses the array ISAVE
@@ -97,16 +92,14 @@ description: "slacn2.f –"
       J        ISAVE(2)
       ITER     ISAVE(3)
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Nick Higham, University of Manchester</dd></dl>
+<dd> Nick Higham, University of Manchester</dd></dl>
 <p> <code>References: </code></p>
 <dl>
-<dt>
-</dt><dd> N.J. Higham, &#8216;FORTRAN codes for estimating the one-norm of<br/>
-&nbsp;<wbr>&nbsp;<wbr>a real or complex matrix, with applications to condition estimation&#8217;, ACM Trans. Math. Soft., vol. 14, no. 4, pp. 381-396, December 1988.&nbsp;<wbr></dd></dl>
+<dd> N.J. Higham, &#8216;FORTRAN codes for estimating the one-norm of<br/>
+&nbsp;&nbsp;a real or complex matrix, with applications to condition estimation&#8217;, ACM Trans. Math. Soft., vol. 14, no. 4, pp. 381-396, December 1988.&nbsp;</dd></dl>
 <p> Definition at line 137 of file slacn2.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

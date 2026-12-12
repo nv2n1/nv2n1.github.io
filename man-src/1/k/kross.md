@@ -16,39 +16,31 @@ description: "kross – KDE application to run kross scripts."
 <p> <code>kross</code></p>
 <dd>executes kross scripts written in KDE Javascript, Python, Ruby, Java and Falcon.</dd>
 <h2>GENERIC OPTIONS</h2>
-<p> <code>&#8211;author</code></p>
+<p> <code>--author</code></p>
 <dl>
-<dt>
-</dt><dd> Show author information.</dd></dl>
-<p> <code>&#8211;help</code></p>
+<dd> Show author information.</dd></dl>
+<p> <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show help about options.</dd></dl>
-<p> <code>&#8211;help-all</code></p>
+<dd> Show help about options.</dd></dl>
+<p> <code>--help-all</code></p>
 <dl>
-<dt>
-</dt><dd> Show all options.</dd></dl>
-<p> <code>&#8211;help-kde</code></p>
+<dd> Show all options.</dd></dl>
+<p> <code>--help-kde</code></p>
 <dl>
-<dt>
-</dt><dd> Show KDE specific options.</dd></dl>
-<p> <code>&#8211;help-qt</code></p>
+<dd> Show KDE specific options.</dd></dl>
+<p> <code>--help-qt</code></p>
 <dl>
-<dt>
-</dt><dd> Show Qt specific options.</dd></dl>
-<p> <code>&#8211;license</code></p>
+<dd> Show Qt specific options.</dd></dl>
+<p> <code>--license</code></p>
 <dl>
-<dt>
-</dt><dd> Show license information.</dd></dl>
-<p> <code>-v</code><code>&#8211;version</code></p>
+<dd> Show license information.</dd></dl>
+<p> <code>-v</code><code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Show version information</dd></dl>
+<dd> Show version information</dd></dl>
 <h2>APPLICATION OPTIONS</h2>
 <p> <code>file</code>&#8230;</p>
 <dl>
-<dt>
-</dt><dd> The files with the scripts to run.</dd></dl>
+<dd> The files with the scripts to run.</dd></dl>
 <h2>USAGE</h2>
 <p> <code>kross</code><i>file</i> runs the script in <i>file</i> after loading the interpreter plugin for the script language (detected by filename suffix). </p>
 <p> To interpret other languages than KDE Javascript, <i>kdebindings</i> must be installed.</p>
@@ -60,13 +52,11 @@ description: "kross – KDE application to run kross scripts."
 <h2>AUTHOR</h2>
 <p> <code>Sebastian Sauer</code> &lt;mail [at] dipe.org&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>
 <h2>NOTES</h2>
 <dl>
 <dt> 1.</dt>
 <dd> bugs.kde.org</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://bugs.kde.org">http://bugs.kde.org</a></dd></dl>
+<dd> <a rel="nofollow" href="http://bugs.kde.org">http://bugs.kde.org</a></dd></dl>
 </dl>

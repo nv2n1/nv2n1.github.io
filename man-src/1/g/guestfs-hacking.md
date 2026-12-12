@@ -153,28 +153,17 @@ description: "guestfs-hacking – extending and contributing to libguestfs"
 <dt><i>website</i></dt>
 <dd> The <a rel="nofollow" href="http://libguestfs.org">http://libguestfs.org</a> website files.</dd>
 <dt><i>csharp</i></dt>
-<dd>
-</dd><dt><i>erlang</i></dt>
-<dd>
-</dd><dt><i>gobject</i></dt>
-<dd>
-</dd><dt><i>golang</i></dt>
-<dd>
-</dd><dt><i>haskell</i></dt>
-<dd>
-</dd><dt><i>java</i></dt>
-<dd>
-</dd><dt><i>lua</i></dt>
-<dd>
-</dd><dt><i>ocaml</i></dt>
-<dd>
-</dd><dt><i>php</i></dt>
-<dd>
-</dd><dt><i>perl</i></dt>
-<dd>
-</dd><dt><i>python</i></dt>
-<dd>
-</dd><dt><i>ruby</i></dt>
+<dt><i>erlang</i></dt>
+<dt><i>gobject</i></dt>
+<dt><i>golang</i></dt>
+<dt><i>haskell</i></dt>
+<dt><i>java</i></dt>
+<dt><i>lua</i></dt>
+<dt><i>ocaml</i></dt>
+<dt><i>php</i></dt>
+<dt><i>perl</i></dt>
+<dt><i>python</i></dt>
+<dt><i>ruby</i></dt>
 <dd> Language bindings.</dd></dl>
 <h3>THE BUILD SYSTEM</h3>
 <p> Libguestfs uses the GNU autotools build system (autoconf, automake, libtool). </p>
@@ -551,17 +540,12 @@ In libguestfs, indent with spaces everywhere(not TABs).;
 <dl>
 <dl>
 <dt>Fedora (x86-64)</dt>
-<dd>
-</dd><dt>Debian (x86-64)</dt>
-<dd>
-</dd><dt>Ubuntu (x86-64)</dt>
-<dd>
-</dd><dt>Fedora (aarch64)</dt>
-<dd>
-</dd><dt>Fedora (ppc64)</dt>
-<dd>
-</dd><dt>Fedora (ppc64le)</dt>
-<dd></dd></dl>
+<dt>Debian (x86-64)</dt>
+<dt>Ubuntu (x86-64)</dt>
+<dt>Fedora (aarch64)</dt>
+<dt>Fedora (ppc64)</dt>
+<dt>Fedora (ppc64le)</dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -1389,7 +1373,7 @@ if (r == -1)<br/>
 <pre><code> int64_t
  guestfs_int_timeval_diff (const struct timeval *x, const struct timeval *y)
 </code></pre>
-<p> Compute <code>&quot;y &#8211; x&quot;</code> and return the result in milliseconds. </p>
+<p> Compute <code>&quot;y -- x&quot;</code> and return the result in milliseconds. </p>
 <p> Approximately the same as this code: <a rel="nofollow" href="http://www.mpp.mpg.de/~huber/util/timevaldiff.c">http://www.mpp.mpg.de/~huber/util/timevaldiff.c</a> </p>
 <p> Function <code>&quot;lib/launch.c:guestfs_int_unblock_sigterm&quot;</code> </p>
 <pre><code> void

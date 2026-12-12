@@ -51,14 +51,10 @@ description: "xawtv-remote, v4lctl — control video4linux devices"
 <dt><code>volume mute on | off</code></dt>
 <dd> mute / unmute audio.</dd>
 <dt><code>volume &lt;arg&gt;</code></dt>
-<dd>
-</dd><dt><code>color &lt;arg&gt;</code></dt>
-<dd>
-</dd><dt><code>hue &lt;arg&gt;</code></dt>
-<dd>
-</dd><dt><code>bright &lt;arg&gt;</code></dt>
-<dd>
-</dd><dt><code>contrast &lt;arg&gt;</code></dt>
+<dt><code>color &lt;arg&gt;</code></dt>
+<dt><code>hue &lt;arg&gt;</code></dt>
+<dt><code>bright &lt;arg&gt;</code></dt>
+<dt><code>contrast &lt;arg&gt;</code></dt>
 <dd> Set the parameter to the specified value. &lt;arg&gt; can be one of the following: A percent value (&quot;70%&quot; for example). Some absolute value (&quot;32768&quot;), the valid range is hardware specific. Relative values can be specified too by prefixing with &quot;+=&quot; or &quot;-=&quot; (&quot;+=10%&quot; or &quot;-=2000&quot;). The keywords &quot;inc&quot; and &quot;dec&quot; are accepted to and will increase and decrease the given value in small steps.</dd>
 <dt><code>setattr &lt;name&gt; &lt;value&gt;</code></dt>
 <dd> Set set the value of some attribute (color, contrast, &#8230; can be set this way too).</dd>
@@ -71,22 +67,14 @@ description: "xawtv-remote, v4lctl — control video4linux devices"
 <dt><code>webcam &lt;filename&gt;</code></dt>
 <dd> Capture one image. Does basically the same as &quot;snap jpeg win &lt;filename&gt;&quot;. Works also while avi recording is active. It writes to a temporary file and renames it when done, so there is never a invalid file.</dd>
 <dt><code>movie driver [ files | raw | avi | qt ]</code></dt>
-<dd>
-</dd><dt><code>movie video [ ppm | pgm | jpeg | rgb | gray | 422 | 422p | rgb15 | rgb24 | mjpeg | jpeg | raw | mjpa | png ]</code></dt>
-<dd>
-</dd><dt><code>movie fps &lt;frames per second&gt;</code></dt>
-<dd>
-</dd><dt><code>movie audio [ mono8 | mono16 | stereo ]</code></dt>
-<dd>
-</dd><dt><code>movie rate &lt;sample rate&gt;</code></dt>
-<dd>
-</dd><dt><code>movie fvideo &lt;filename&gt;</code></dt>
-<dd>
-</dd><dt><code>movie faudio &lt;filename&gt;</code></dt>
-<dd>
-</dd><dt><code>movie start</code></dt>
-<dd>
-</dd><dt><code>movie stop</code></dt>
+<dt><code>movie video [ ppm | pgm | jpeg | rgb | gray | 422 | 422p | rgb15 | rgb24 | mjpeg | jpeg | raw | mjpa | png ]</code></dt>
+<dt><code>movie fps &lt;frames per second&gt;</code></dt>
+<dt><code>movie audio [ mono8 | mono16 | stereo ]</code></dt>
+<dt><code>movie rate &lt;sample rate&gt;</code></dt>
+<dt><code>movie fvideo &lt;filename&gt;</code></dt>
+<dt><code>movie faudio &lt;filename&gt;</code></dt>
+<dt><code>movie start</code></dt>
+<dt><code>movie stop</code></dt>
 <dd> control xawtv&#8217;s movie recorder.</dd>
 <dt><code>fullscreen</code></dt>
 <dd> Toggle fullscreen mode.</dd>

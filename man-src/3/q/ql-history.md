@@ -7,7 +7,7 @@ url: "/docs/linux/man/3-ql-history/"
 description: "history – Version history Release 0.9.7 – November 2008 PORTABILITY"
 ---
 
-<p>history &#8211; Version history <code>Release 0.9.7 &#8211; November 2008</code> PORTABILITY</p>
+<p>history &#8211; Version history <code>Release 0.9.7 -- November 2008</code> PORTABILITY</p>
 <dl>
 <dt>*</dt>
 <dd>Microsoft Visual C++ configurations have been renamed. The default Debug and Release configurations now link to the DLL version of the common runtime library. The names of other configuration should now be more descriptive.</dd>
@@ -65,7 +65,7 @@ description: "history – Version history Release 0.9.7 – November 2008 PORTAB
 <dd>amortizing bonds (thanks to Simon Ibbotson.)</dd>
 <dt>*</dt>
 <dd>a perturbative engine for barrier options (thanks to Lorella Fatone, Maria Cristina Recchioni, and Francesco Zirilli.)</dd></dl>
-<p> <code>Release 0.9.6 &#8211; August 6th, 2008</code> Bug-fix release for QuantLib 0.9.5. It fixes a bug that would cause bootstrapped term structures to silently switch to linear interpolation when log-linear was requested. <code>Release 0.9.5 &#8211; July 30th, 2008</code> CREDIT FRAMEWORK New credit framework due to the joint efforts of StatPro Italia, Roland Lichters, Chris Kenyon, and Jose Aparicio. The framework currently include:</p>
+<p> <code>Release 0.9.6 -- August 6th, 2008</code> Bug-fix release for QuantLib 0.9.5. It fixes a bug that would cause bootstrapped term structures to silently switch to linear interpolation when log-linear was requested. <code>Release 0.9.5 -- July 30th, 2008</code> CREDIT FRAMEWORK New credit framework due to the joint efforts of StatPro Italia, Roland Lichters, Chris Kenyon, and Jose Aparicio. The framework currently include:</p>
 <dl>
 <dt>*</dt>
 <dd>Interface for default-probability term structure and adapters for hazard-rate and default-density structures.</dd>
@@ -177,7 +177,7 @@ description: "history – Version history Release 0.9.7 – November 2008 PORTAB
 <dd>Added constant cap/floor term volatility structure.</dd>
 <dt>*</dt>
 <dd>Added stripped optionlet.</dd></dl>
-<p> <code>Release 0.9.0 &#8211; December 24th, 2007</code> PORTABILITY</p>
+<p> <code>Release 0.9.0 -- December 24th, 2007</code> PORTABILITY</p>
 <dl>
 <dt>*</dt>
 <dd>Fixes for MSYS and Cygwin build.</dd>
@@ -297,11 +297,11 @@ description: "history – Version history Release 0.9.7 – November 2008 PORTAB
 <dd>Added abstract inflation term structures (thanks to Chris Kenyon.)</dd>
 <dt>*</dt>
 <dd>Added piecewise inflation curves (thanks to Chris Kenyon.)</dd></dl>
-<p> <code>Release 0.8.1 &#8211; June 4th, 2007</code> PORTABILITY</p>
+<p> <code>Release 0.8.1 -- June 4th, 2007</code> PORTABILITY</p>
 <dl>
 <dt>*</dt>
 <dd>Version 0.8.1 adds support for Boost 1.34 on Linux systems. If you are using version 0.8.0 on Windows systems, you do not need this upgrade.</dd></dl>
-<p> <code>Release 0.8.0 &#8211; May 30th, 2007</code> PORTABILITY</p>
+<p> <code>Release 0.8.0 -- May 30th, 2007</code> PORTABILITY</p>
 <dl>
 <dt>*</dt>
 <dd>Version 0.8.0 is the last QuantLib release to support the Metrowerks CodeWarrior compiler (which was discountinued by Metrowerks.) If you use such compiler and want support to continue, you can volunteer for maintaining the necessary patches: contact the QuantLib developers for information.</dd></dl>
@@ -349,7 +349,7 @@ description: "history – Version history Release 0.9.7 – November 2008 PORTAB
 <dl>
 <dt>*</dt>
 <dd>The Handle class was split into RelinkableHandle (behaving like the old Handle class) and Handle (which is notified when its copies are relinked, but cannot itself be relinked.) The former can safely be returned from inspectors.</dd></dl>
-<p> <code>Release 0.4.0 &#8211; February 20th, 2007</code> PORTABILITY</p>
+<p> <code>Release 0.4.0 -- February 20th, 2007</code> PORTABILITY</p>
 <dl>
 <dt>*</dt>
 <dd>Starting with release 0.4.0, the Borland free compiler 5.5 and Microsoft Visual C++ 6.0 are no longer supported. If you use one of these compilers and want support to continue, you can volunteer for maintaining the necessary patches: contact the QuantLib developers for information.</dd></dl>
@@ -383,7 +383,7 @@ description: "history – Version history Release 0.9.7 – November 2008 PORTAB
 <dd>Added stripping of caplet-volatility term structure from cap quotes.</dd>
 <dt>*</dt>
 <dd>Improved SABR interpolation and calibration.</dd></dl>
-<p> <code>Release 0.3.14 &#8211; November 6th, 2006</code> PORTABILITY</p>
+<p> <code>Release 0.3.14 -- November 6th, 2006</code> PORTABILITY</p>
 <dl>
 <dt>*</dt>
 <dd>Version 0.3.14 is the last QuantLib release to support the Borland free compiler 5.5 and Microsoft Visual C++ 6.0. If you use one of these compilers and want support to continue, you can volunteer for maintaining the necessary patches: contact the QuantLib developers for information.</dd></dl>
@@ -427,7 +427,7 @@ description: "history – Version history Release 0.9.7 – November 2008 PORTAB
 <dl>
 <dt>*</dt>
 <dd>Added piecewise-spreaded yield curve (thanks to Roland Lichters.)</dd></dl>
-<p> <code>Release 0.3.13 &#8211; July 31st, 2006</code> CALENDARS</p>
+<p> <code>Release 0.3.13 -- July 31st, 2006</code> CALENDARS</p>
 <dl>
 <dt>*</dt>
 <dd>Added NERC calendar (thanks to Joe Byers.)</dd></dl>
@@ -469,7 +469,7 @@ description: "history – Version history Release 0.9.7 – November 2008 PORTAB
 <dd>Added SABR interpolation for volatilities.</dd>
 <dt>*</dt>
 <dd>Added general linear least-squares regression (thanks to Klaus Spanderen.)</dd></dl>
-<p> <code>Release 0.3.12 &#8211; March 27th, 2006</code> CALENDARS</p>
+<p> <code>Release 0.3.12 -- March 27th, 2006</code> CALENDARS</p>
 <dl>
 <dt>*</dt>
 <dd>Added Brazilian calendar (thanks to Piter Dias.)</dd>
@@ -507,7 +507,7 @@ description: "history – Version history Release 0.9.7 – November 2008 PORTAB
 <dd>Merged American and European option examples; added Bermudan option.</dd>
 <dt>*</dt>
 <dd>Added convertible-bond example (thanks to Theo Boafo.)</dd></dl>
-<p> <code>Release 0.3.11 &#8211; October 20th, 2005</code> GLOBAL FEATURES</p>
+<p> <code>Release 0.3.11 -- October 20th, 2005</code> GLOBAL FEATURES</p>
 <dl>
 <dt>*</dt>
 <dd>Added configuration option for adding current function information to error messages.</dd>
@@ -547,7 +547,7 @@ description: "history – Version history Release 0.9.7 – November 2008 PORTAB
 <dd>Added tabulated Gauss-Legendre quadratures (thanks to Gary Kennedy.)</dd>
 <dt>*</dt>
 <dd>Added more precise implementation of bivariate cumulative normal distribution (thanks to Gary Kennedy.)</dd></dl>
-<p> <code>Release 0.3.10 &#8211; July 14th, 2005</code> GLOBAL FEATURES</p>
+<p> <code>Release 0.3.10 -- July 14th, 2005</code> GLOBAL FEATURES</p>
 <dl>
 <dt>*</dt>
 <dd>The suggested syntax for setting and registering with the global evaluation date is now:</dd></dl>
@@ -596,7 +596,7 @@ registerWith(Settings::instance().evaluationDate());
 <dd>Added Gaussian orthogonal polynomials and Gaussian quadratures; tests provided (thanks to Klaus Spanderen.)</dd>
 <dt>*</dt>
 <dd>Convergence statistics added; tests provided (thanks to Gary Kennedy.)</dd></dl>
-<p> <code>Release 0.3.9 &#8211; May 2nd, 2005</code> GLOBAL FEATURES</p>
+<p> <code>Release 0.3.9 -- May 2nd, 2005</code> GLOBAL FEATURES</p>
 <dl>
 <dt>*</dt>
 <dd>QL_SQRT, QL_MIN etc. deprecated in favor of std::sqrt, std::min&#8230;</dd>
@@ -656,7 +656,7 @@ registerWith(Settings::instance().evaluationDate());
 <dl>
 <dt>*</dt>
 <dd>Added backward- and forward-flat interpolations.</dd></dl>
-<p> <code>Release 0.3.8 &#8211; December 22nd, 2004</code> REQUIRED PACKAGES</p>
+<p> <code>Release 0.3.8 -- December 22nd, 2004</code> REQUIRED PACKAGES</p>
 <dl>
 <dt>*</dt>
 <dd>Boost version 1.31.0 or later is now required.</dd></dl>
@@ -760,7 +760,7 @@ registerWith(Settings::instance().evaluationDate());
 <dd>Support for Dev-C++ IDE added.</dd>
 <dt>*</dt>
 <dd>Fixes for gcc 2.95 added (thanks to Michael Dirkmann.)</dd></dl>
-<p> <code>Release 0.3.7 &#8211; July 23rd, 2004</code> IMPORTANT QuantLib now depends on the Boost library (</p>
+<p> <code>Release 0.3.7 -- July 23rd, 2004</code> IMPORTANT QuantLib now depends on the Boost library (</p>
 <p><a rel="nofollow" href="http://www.boost.org">www.boost.org</a>). You will need a working Boost installation in order to compile and use QuantLib. Instructions for installing Boost from sources are available at &lt;<a rel="nofollow" href="http://www.boost.org/more/getting_started.html">http://www.boost.org/more/getting_started.html</a>&gt;. Pre-packaged binaries might be available from other sources. Google is your friend (or Debian, or Fink&#8230;) DATE, CALENDARS, AND DAY COUNT CONVENTIONS</p>
 <dl>
 <dt>*</dt>
@@ -801,7 +801,7 @@ registerWith(Settings::instance().evaluationDate());
 <dd>Fink package available</dd>
 <dt>*</dt>
 <dd>Visual C++ 7.x project files added</dd></dl>
-<p> <code>Release 0.3.6 &#8211; April 15th, 2004</code> Bug-fix release for QuantLib 0.3.5. A bug was removed where calls to impliedVolatility() would break the state of the option and of all options sharing the same stochastic process. <code>Release 0.3.5 &#8211; March 31th, 2004</code> BOOST SUPPORT</p>
+<p> <code>Release 0.3.6 -- April 15th, 2004</code> Bug-fix release for QuantLib 0.3.5. A bug was removed where calls to impliedVolatility() would break the state of the option and of all options sharing the same stochastic process. <code>Release 0.3.5 -- March 31th, 2004</code> BOOST SUPPORT</p>
 <dl>
 <dt>*</dt>
 <dd>When available, QuantLib 0.3.5 now uses parts of the Boost library. The presence of Boost is detected automatically under Unix/Linux systems; on Windows systems, it must be enabled by uncommenting the relevant line in ql/userconfig.hpp.</dd></dl>
@@ -922,7 +922,7 @@ registerWith(Settings::instance().evaluationDate());
 <dd>Documentation generated with Doxygen 1.3.6.</dd>
 <dt>*</dt>
 <dd>Win32 installer generated with NSIS 2.0.</dd></dl>
-<p> <code>Release 0.3.4 &#8211; November 21th, 2003</code> MONTE CARLO FRAMEWORK</p>
+<p> <code>Release 0.3.4 -- November 21th, 2003</code> MONTE CARLO FRAMEWORK</p>
 <dl>
 <dt>*</dt>
 <dd>MC European in one step with strike-independent vol curve (hopefully)</dd>
@@ -998,7 +998,7 @@ registerWith(Settings::instance().evaluationDate());
 <dd>Added VC++ configurations for static and dynamic Multithread libraries</dd>
 <dt>*</dt>
 <dd>Upgraded to use Doxygen 1.3.4</dd></dl>
-<p> <code>Release 0.3.3 &#8211; September 3rd, 2003</code> MONTE CARLO FRAMEWORK</p>
+<p> <code>Release 0.3.3 -- September 3rd, 2003</code> MONTE CARLO FRAMEWORK</p>
 <dl>
 <dt>*</dt>
 <dd>Re-templatized Monte Carlo model based on traits.</dd>
@@ -1077,8 +1077,7 @@ registerWith(Settings::instance().evaluationDate());
 <dt>*</dt>
 <dd>Tokyo, Stockholm, Johannesburg calendar improved.</dd>
 <dt>*</dt>
-<dd>
-</dd><dt>*</dt>
+<dt>*</dt>
 <dd>Added basic date generation starting from the end.</dd></dl>
 <p> MATH</p>
 <dl>
@@ -1142,7 +1141,7 @@ registerWith(Settings::instance().evaluationDate());
 <dd>Added payoff file for Payoff classes. Added Cash-Or-Nothing and Asset-Or-Nothing payoff classes.</dd>
 <dt>*</dt>
 <dd>Upgraded to use Doxygen 1.3.</dd></dl>
-<p> <code>Release 0.3.1 &#8211; February 4th, 2003</code> FINITE DIFFERENCE FRAMEWORK</p>
+<p> <code>Release 0.3.1 -- February 4th, 2003</code> FINITE DIFFERENCE FRAMEWORK</p>
 <dl>
 <dt>*</dt>
 <dd>partially implemented QuEP 2 (<a rel="nofollow" href="http://quantlib.org/quep.shtml)">http://quantlib.org/quep.shtml)</a></dd></dl>
@@ -1198,7 +1197,7 @@ registerWith(Settings::instance().evaluationDate());
 <dd>Migrated to latest autotools</dd>
 <dt>*</dt>
 <dd>added patches for Darwin and Solaris</dd></dl>
-<p> <code>Release 0.3.0 &#8211; May 6th, 2002</code> MONTE CARLO FRAMEWORK</p>
+<p> <code>Release 0.3.0 -- May 6th, 2002</code> MONTE CARLO FRAMEWORK</p>
 <dl>
 <dt>*</dt>
 <dd>Path and MultiPath are time-aware</dd>
@@ -1293,8 +1292,7 @@ registerWith(Settings::instance().evaluationDate());
 <dt>*</dt>
 <dd>added &#8216;-debug&#8217; to the QL_VERSION version string ifdef QL_DEBUG</dd>
 <dt>*</dt>
-<dd>
-</dd><dt>*</dt>
+<dt>*</dt>
 <dd>fixed compilation with &#8216;g++ -pedantic&#8217;</dd>
 <dt>*</dt>
 <dd>Spread as market element</dd>
@@ -1306,7 +1304,7 @@ registerWith(Settings::instance().evaluationDate());
 <dd>Added optional day count to libor indexes</dd>
 <dt>*</dt>
 <dd>Shortened file names within 31 char limit to support HFS</dd></dl>
-<p> <code>Release 0.2.1 &#8211; December 3rd, 2001</code> MONTE CARLO FRAMEWORK</p>
+<p> <code>Release 0.2.1 -- December 3rd, 2001</code> MONTE CARLO FRAMEWORK</p>
 <dl>
 <dt>*</dt>
 <dd>Path and MultiPath are now classes on their own</dd>
@@ -1396,7 +1394,7 @@ registerWith(Settings::instance().evaluationDate());
 <dd>added info on &#8216;Win32 OnTheEdgeRelease&#8217; and &#8216;Win32 OnTheEdgeDebug&#8217; MS VC++ configurations</dd>
 <dt>*</dt>
 <dd>additional information on how to create a MS VC++ project based on QuantLib</dd></dl>
-<p> <code>Release 0.2.0 &#8211; September 18th, 2001</code></p>
+<p> <code>Release 0.2.0 -- September 18th, 2001</code></p>
 <dl>
 <dt>*</dt>
 <dd>Library:</dd>
@@ -1446,7 +1444,7 @@ registerWith(Settings::instance().evaluationDate());
 <dd>general re-hauling</dd>
 <dt> *</dt>
 <dd>added examples of using QuantLib and of projects based on QL</dd></dl>
-<p> <code>Release 0.1.9 &#8211; May 31st, 2001</code></p>
+<p> <code>Release 0.1.9 -- May 31st, 2001</code></p>
 <dl>
 <dt>*</dt>
 <dd>Library:</dd>
@@ -1502,4 +1500,4 @@ registerWith(Settings::instance().evaluationDate());
 <dd>support for Doxygen 1.2.7</dd>
 <dt> *</dt>
 <dd>Added man documentation</dd></dl>
-<p> <code>Release 0.1.1 &#8211; November 21st, 2000</code> Initial release. </p>
+<p> <code>Release 0.1.1 -- November 21st, 2000</code> Initial release. </p>

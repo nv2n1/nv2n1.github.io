@@ -45,5 +45,5 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;Current path is &quot;C:
+<p>&nbsp;&nbsp;Current path is &quot;C:
 </p>

@@ -4,6 +4,7 @@ name: "stdhashstdstringstdwstringstdu16stringstdu32stringstdpmrstringstdpmrwstri
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdhashstdstringstdwstringstdu16stringstdu32stringstdpmrstringstdpmrwstringstdpmru16stringstdpmru32string/"
+description: "std::hash(std::string,std::wstring,std::u16string,std::u32string,std::pmr::string,std::pmr::wstring,std::pmr::u16string,std::pmr::u32string) -..."
 ---
 
 std::hash(std::string,std::wstring,std::u16string,std::u32string,std::pmr::string,std::pmr::wstring,std::pmr::u16string,std::pmr::u32string) - std::hash(std::string,std::wstring,std::u16string,std::u32string,std::pmr::string,std::pmr::wstring,std::pmr::u16string,std::pmr::u32string)
@@ -52,10 +53,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;325378910
+&nbsp;&nbsp;325378910
 
 <h2>See also</h2>
 
 hash hash function object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

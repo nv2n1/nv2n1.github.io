@@ -13,8 +13,7 @@ description: "blkdev_get_by_path – open a block device by name"
 <h2>Arguments</h2>
 <p><i>path</i></p>
 <dl>
-<dd>
-</dd><dd>path to the block device to open</dd></dl>
+<dd>path to the block device to open</dd></dl>
 <p> <i>mode</i></p>
 <dl>
 <dd>FMODE_* mask</dd></dl>

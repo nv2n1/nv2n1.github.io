@@ -14,13 +14,13 @@ description: "wicd-client – frontend to the WICD daemon"
 <p> If <code>wicd-curses</code> is installed, and you attempt to run wicd-client without an active X server on the current terminal, wicd-client will attempt to run <code>wicd-curses</code> instead. It will warn you the first time this happens.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-t, &#8211;tray</code></dt>
+<dt><code>-t, --tray</code></dt>
 <dd> Run the wicd tray icon only.</dd>
-<dt><code>-n, &#8211;no-tray</code></dt>
+<dt><code>-n, --no-tray</code></dt>
 <dd> Run wicd without the tray icon.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print this help information.</dd>
-<dt><code>-a, &#8211;no-animate</code></dt>
+<dt><code>-a, --no-animate</code></dt>
 <dd> Run the tray without network traffic tray animations.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/8-wicd-curses/">wicd-curses</a></code>(8) <code><a href="/docs/linux/man/8-wicd/">wicd</a></code>(8) </p>

@@ -4,6 +4,7 @@ name: "stdmake_error_codestdio_errc"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmake_error_codestdio_errc/"
+description: "std::make_error_code(std::io_errc) - std::make_error_code(std::io_errc)"
 ---
 
 std::make_error_code(std::io_errc) - std::make_error_code(std::io_errc)
@@ -36,13 +37,13 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Error code from io_errc::stream has category iostream
+&nbsp;&nbsp;Error code from io_errc::stream has category iostream
 
 <h2>See also</h2>
 
 error_code holds a platform-dependent error code 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i> 
 <i>(C++11)</i> 
 io_errc the IO stream error codes 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(enum)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(enum)</i> 
 <i>(C++11)</i> 

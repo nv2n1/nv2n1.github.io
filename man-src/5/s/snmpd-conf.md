@@ -12,10 +12,9 @@ description: "snmpd.conf – configuration file for the Net-SNMP SNMP agent"
 <p>The Net-SNMP agent uses one or more configuration files to control its operation and the management information provided. These files (<code>snmpd.conf</code> and <code>snmpd.local.conf</code>) can be located in one of several locations, as described in the <i><a href="/docs/linux/man/5-snmp_config/">snmp_config</a>(5) </i> manual page. </p>
 <p> The (perl) application <code>snmpconf</code> can be used to generate configuration files for the most common agent requirements. See the <i><a href="/docs/linux/man/1-snmpconf/">snmpconf</a>(1)</i> manual page for more information, or try running the command:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>snmpconf -g basic_setup</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> There are a large number of directives that can be specified, but these mostly fall into four distinct categories:</p>
 <dl>
@@ -29,10 +28,9 @@ description: "snmpd.conf – configuration file for the Net-SNMP SNMP agent"
 <dd>those concerned with extending the functionality of the agent.</dd></dl>
 <p> Some directives don&#8217;t fall naturally into any of these four categories, but this covers the majority of the contents of a typical <code>snmpd.conf</code> file. A full list of recognised directives can be obtained by running the command:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>snmpd -H</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>Agent Behaviour</h2>
 <p>Although most configuration directives are concerned with the MIB information supplied by the agent, there are a handful of directives that control the behaviour of <i>snmpd</i> considered simply as a daemon providing a network service.</p>
@@ -108,8 +106,7 @@ HIGH:!AES128-SHA</pre>
 <p>To use the USM based SNMPv3-specific users, you&#8217;ll need to create them. It is recommended you <code>use the net-snmp-config command</code> to do this, but you can also do it by directly specifying createUser directives yourself instead:</p>
 <dl>
 <dt>createUser [-e ENGINEID] username (MD5|SHA) authpassphrase [DES|AES] [privpassphrase]</dt>
-<dd>
-</dd><dd>MD5 and SHA are the authentication types to use. DES and AES are the privacy protocols to use. If the privacy passphrase is not specified, it is assumed to be the same as the authentication passphrase. Note that the users created will be useless unless they are also added to the VACM access control tables described above.</dd>
+<dd>MD5 and SHA are the authentication types to use. DES and AES are the privacy protocols to use. If the privacy passphrase is not specified, it is assumed to be the same as the authentication passphrase. Note that the users created will be useless unless they are also added to the VACM access control tables described above.</dd>
 <dd>SHA authentication and DES/AES privacy require OpenSSL to be installed and the agent to be built with OpenSSL support. MD5 authentication may be used without OpenSSL.</dd>
 <dd>Warning: the minimum pass phrase length is 8 characters.</dd>
 <dd>SNMPv3 users can be created at runtime using the <i><a href="/docs/linux/man/1-snmpusm/">snmpusm</a>(1)</i> command.</dd>
@@ -117,8 +114,7 @@ HIGH:!AES128-SHA</pre>
 <dd>This directive should be placed into the /var/lib/net-snmp/snmpd.conf file instead of the other normal locations. The reason is that the information is read from the file and then the line is removed (eliminating the storage of the master password for that user) and replaced with the key that is derived from it. This key is a localized key, so that if it is stolen it can not be used to access other agents. If the password is stolen, however, it can be.</dd>
 <dd>If you need to localize the user to a particular EngineID (this is useful mostly in the similar snmptrapd.conf file), you can use the -e argument to specify an EngineID as a hex value (EG, &quot;0x01020304&quot;).</dd>
 <dd>If you want to generate either your master or localized keys directly, replace the given password with a hexstring (preceded by a &quot;0x&quot;) and precede the hex string by a -m or -l token (respectively). EGs:</dd>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>[these keys are *not* secure but are easy to visually parse for
 counting purposes. Please generate random keys instead of using
@@ -133,17 +129,14 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <p>Most simple access control requirements can be specified using the directives <i>rouser</i>/<i>rwuser</i> (for SNMPv3) or <i>rocommunity</i>/<i>rwcommunity</i> (for SNMPv1 or SNMPv2c).</p>
 <dl>
 <dt>rouser [-s SECMODEL] USER [noauth|auth|priv [OID | -V VIEW [CONTEXT]]]</dt>
-<dd>
-</dd><dt>rwuser [-s SECMODEL] USER [noauth|auth|priv [OID | -V VIEW [CONTEXT]]]</dt>
+<dt>rwuser [-s SECMODEL] USER [noauth|auth|priv [OID | -V VIEW [CONTEXT]]]</dt>
 <dd>specify an SNMPv3 user that will be allowed read-only (GET and GETNEXT) or read-write (GET, GETNEXT and SET) access respectively. By default, this will provide access to the full OID tree for authenticated (including encrypted) SNMPv3 requests, using the default context. An alternative minimum security level can be specified using <i>noauth</i> (to allow unauthenticated requests), or <i>priv</i> (to enforce use of encryption). The OID field restricts access for that user to the subtree rooted at the given OID, or the named view. An optional context can also be specified, or &quot;context*&quot; to denote a context prefix. If no context field is specified (or the token &quot;*&quot; is used), the directive will match all possible contexts.</dd>
 <dd>If SECMODEL is specified then it will be the security model required for that user (note that identical user names may come in over different security models and will be appropriately separated via the access control settings). The default security model is &quot;usm&quot; and the other common security models are likely &quot;tsm&quot; when using (D)TLS or SSH support and &quot;ksm&quot; if the Kerberos support has been compiled in.</dd>
 <dt>rocommunity COMMUNITY [SOURCE [OID | -V VIEW [CONTEXT]]]</dt>
-<dd>
-</dd><dt>rwcommunity COMMUNITY [SOURCE [OID | -V VIEW [CONTEXT]]]</dt>
+<dt>rwcommunity COMMUNITY [SOURCE [OID | -V VIEW [CONTEXT]]]</dt>
 <dd>specify an SNMPv1 or SNMPv2c community that will be allowed read-only (GET and GETNEXT) or read-write (GET, GETNEXT and SET) access respectively. By default, this will provide access to the full OID tree for such requests, regardless of where they were sent from. The SOURCE token can be used to restrict access to requests from the specified system(s) &#8211; see <i>com2sec</i> for the full details. The OID field restricts access for that community to the subtree rooted at the given OID, or named view. Contexts are typically less relevant to community-based SNMP versions, but the same behaviour applies here.</dd>
 <dt>rocommunity6 COMMUNITY [SOURCE [OID | -V VIEW [CONTEXT]]]</dt>
-<dd>
-</dd><dt>rwcommunity6 COMMUNITY [SOURCE [OID | -V VIEW [CONTEXT]]]</dt>
+<dt>rwcommunity6 COMMUNITY [SOURCE [OID | -V VIEW [CONTEXT]]]</dt>
 <dd>are directives relating to requests received using IPv6 (if the agent supports such transport domains). The interpretation of the SOURCE, OID, VIEW and CONTEXT tokens are exactly the same as for the IPv4 versions.</dd></dl>
 <p> In each case, only one directive should be specified for a given SNMPv3 user, or community string. It is <code>not</code> appropriate to specify both <i>rouser</i> and <i>rwuser</i> directives referring to the same SNMPv3 user (or equivalent community settings). The <i>rwuser</i> directive provides all the access of <i>rouser</i> (as well as allowing SET support). The same holds true for the community-based directives. </p>
 <p> More complex access requirements (such as access to two or more distinct OID subtrees, or different views for GET and SET requests) should use one of the other access control mechanisms. Note that if several distinct communities or SNMPv3 users need to be granted the same level of access, it would also be more efficient to use the main VACM configuration directives.</p>
@@ -151,8 +144,7 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <p>The full flexibility of the VACM is available using four configuration directives &#8211; <i>com2sec</i>, <i>group</i>, <i>view</i> and <i>access</i>. These provide direct configuration of the underlying VACM tables.</p>
 <dl>
 <dt>com2sec [-Cn CONTEXT] SECNAME SOURCE COMMUNITY</dt>
-<dd>
-</dd><dt>com2sec6 [-Cn CONTEXT] SECNAME SOURCE COMMUNITY</dt>
+<dt>com2sec6 [-Cn CONTEXT] SECNAME SOURCE COMMUNITY</dt>
 <dd>map an SNMPv1 or SNMPv2c community string to a security name &#8211; either from a particular range of source addresses, or globally (<i>&quot;default&quot;</i>). A restricted source can either be a specific hostname (or address), or a subnet &#8211; represented as IP/MASK (e.g. 10.10.10.0/255.255.255.0), or IP/BITS (e.g. 10.10.10.0/24), or the IPv6 equivalents.</dd>
 <dd>The same community string can be specified in several separate directives (presumably with different source tokens), and the first source/community combination that matches the incoming request will be selected. Various source/community combinations can also map to the same security name.</dd>
 <dd>If a CONTEXT is specified (using <i>-Cn</i>), the community string will be mapped to a security name in the named SNMPv3 context. Otherwise the default context (&quot;&quot;) will be used.</dd>
@@ -165,8 +157,7 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dd>defines a named &quot;view&quot; &#8211; a subset of the overall OID tree. This is most commonly a single subtree, but several <i>view</i> directives can be given with the same view name (VNAME), to build up a more complex collection of OIDs. TYPE is either <i>included</i> or <i>excluded</i>, which can again define a more complex view (e.g by excluding certain sensitive objects from an otherwise accessible subtree).</dd>
 <dd>MASK is a list of hex octets (optionally separated by &#8216;.&#8217; or &#8216;:&#8217;) with the set bits indicating which subidentifiers in the view OID to match against. If not specified, this defaults to matching the OID exactly (all bits set), thus defining a simple OID subtree. So:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>view iso1 included .iso 0xf0<br/>
  view iso2 included .iso<br/>
  view iso3 included .iso.org.dod.mgmt 0xf0</dd></dl>
@@ -174,12 +165,10 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dd>would all define the same view, covering the whole of the &#8216;iso(1)&#8217; subtree (with the third example ignoring the subidentifiers not covered by the mask).</dd>
 <dd>More usefully, the mask can be used to define a view covering a particular row (or rows) in a table, by matching against the appropriate table index value, but skipping the column subidentifier:</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>view ifRow4 included .1.3.6.1.2.1.2.2.1.0.4 0xff:a0</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 </dl>
 <dd>Note that a mask longer than 8 bits must use &#8216;:&#8217; to separate the individual octets.</dd>
@@ -205,16 +194,13 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <p>Most of the scalar objects in the &#8216;system&#8217; group can be configured in this way:</p>
 <dl>
 <dt>sysLocation STRING</dt>
-<dd>
-</dd><dt>sysContact STRING</dt>
-<dd>
-</dd><dt>sysName STRING</dt>
+<dt>sysContact STRING</dt>
+<dt>sysName STRING</dt>
 <dd>set the system location, system contact or system name (sysLocation.0, sysContact.0 and sysName.0) for the agent respectively. Ordinarily these objects are writable via suitably authorized SNMP SET requests. However, specifying one of these directives makes the corresponding object read-only, and attempts to SET it will result in a <i>notWritable</i> error response.</dd>
 <dt>sysServices NUMBER</dt>
 <dd>sets the value of the sysServices.0 object. For a host system, a good value is 72 (application + end-to-end layers). If this directive is not specified, then no value will be reported for the sysServices.0 object.</dd>
 <dt>sysDescr STRING</dt>
-<dd>
-</dd><dt>sysObjectID OID</dt>
+<dt>sysObjectID OID</dt>
 <dd>sets the system description or object ID for the agent. Although these MIB objects are not SNMP-writable, these directives can be used by a network administrator to configure suitable values for them.</dd></dl>
 <h3>Interfaces Group</h3>
 <dl>
@@ -230,8 +216,7 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dt>ignoreDisk STRING</dt>
 <dd>controls which disk devices are scanned as part of populating the hrDiskStorageTable (and hrDeviceTable). The HostRes implementation code includes a list of disk device patterns appropriate for the current operating system, some of which may cause the agent to block when trying to open the corresponding disk devices. This might lead to a timeout when walking these tables, possibly resulting in inconsistent behaviour. This directive can be used to specify particular devices (either individually or wildcarded) that should not be checked.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>Please consult the source (<i>host/hr_disk.c</i>) and check for the <i>Add_HR_Disk_entry</i> calls relevant for a particular O/S to determine the list of devices that will be scanned.</dd></dl>
 </dl>
@@ -243,8 +228,7 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dt>realStorageUnits</dt>
 <dd>controlls how the agent reports hrStorageAllocationUnits, hrStorageSize and hrStorageUsed in hrStorageTable. For big storage drives with small allocation units the agent re-calculates these values so they all fit Integer32 and hrStorageAllocationUnits x hrStorageSize gives real size of the storage.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Example:</dt>
 <dd>Linux xfs 16TB filesystem with 4096 bytes large blocks will be reported as hrStorageAllocationUnits = 8192 and hrStorageSize = 2147483647, so 8192 x 2147483647 gives real size of the filesystem (=16 TB).</dd></dl>
 </dl>
@@ -256,8 +240,7 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dd>monitors the number of processes called NAME (as reported by &quot;/usr/bin/ps -e&quot;) running on the local system.</dd>
 <dd>If the number of NAMEd processes is less than MIN or greater than MAX, then the corresponding prErrorFlag instance will be set to 1, and a suitable description message reported via the prErrMessage instance.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>This situation will <code>not</code> automatically trigger a trap to report the problem &#8211; see the DisMan Event MIB section later.</dd></dl>
 </dl>
@@ -265,8 +248,7 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dt>procfix NAME PROG ARGS</dt>
 <dd>registers a command that can be run to fix errors with the given process NAME. This will be invoked when the corresponding prErrFix instance is set to 1.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>This command will <code>not</code> be invoked automatically.</dd></dl>
 </dl>
@@ -279,16 +261,14 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dd>monitors the disk mounted at PATH for available disk space. Disks mounted after the agent has started will not be monitored, unless <i>includeAllDisks</i> option is specified.</dd>
 <dd>The minimum threshold can either be specified in kB (MINSPACE) or as a percentage of the total disk (MINPERCENT% with a &#8216;%&#8217; character), defaulting to 100kB if neither are specified. If the free disk space falls below this threshold, then the corresponding dskErrorFlag instance will be set to 1, and a suitable description message reported via the dskErrorMsg instance.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>This situation will <code>not</code> automatically trigger a trap to report the problem &#8211; see the DisMan Event MIB section later.</dd></dl>
 </dl>
 <dt>includeAllDisks MINPERCENT%</dt>
 <dd>configures monitoring of all disks found on the system, using the specified (percentage) threshold. The dskTable is dynamically updated, unmounted disks disappear from the table and newly mounted disks are added to the table. The threshold for individual disks can be adjusted using suitable <i>disk</i> directives (which can come either before or after the <i>includeAllDisks</i> directive).</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>Whether <i>disk</i> directives appears before or after <i>includeAllDisks</i> may affect the indexing of the dskTable.</dd></dl>
 </dl>
@@ -316,8 +296,7 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dt>load MAX1 [MAX5 [MAX15]]</dt>
 <dd>monitors the load average of the local system, specifying thresholds for the 1-minute, 5-minute and 15-minute averages. If any of these loads exceed the associated maximum value, then the corresponding laErrorFlag instance will be set to 1, and a suitable description message reported via the laErrMessage instance.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>This situation will <code>not</code> automatically trigger a trap to report the problem &#8211; see the DisMan Event MIB section later.</dd></dl>
 </dl>
@@ -328,8 +307,7 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dt>swap MIN</dt>
 <dd>monitors the amount of swap space available on the local system. If this falls below the specified threshold (MIN kB), then the <i>memErrorSwap</i> object will be set to 1, and a suitable description message reported via <i>memSwapErrorMsg</i>.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>This situation will <code>not</code> automatically trigger a trap to report the problem &#8211; see the DisMan Event MIB section later.</dd></dl>
 </dl>
@@ -340,8 +318,7 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dt>file FILE [MAXSIZE]</dt>
 <dd>monitors the size of the specified file (in kB). If MAXSIZE is specified, and the size of the file exceeds this threshold, then the corresponding fileErrorFlag instance will be set to 1, and a suitable description message reported via the fileErrorMsg instance.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>This situation will <code>not</code> automatically trigger a trap to report the problem &#8211; see the DisMan Event MIB section later.</dd></dl>
 </dl>
@@ -350,8 +327,7 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dt>logmatch NAME FILE CYCLETIME REGEX</dt>
 <dd>monitors the specified file for occurances of the specified pattern REGEX. The file position is stored internally so the entire file is only read initially, every subsequent pass will only read the new lines added to the file since the last read.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>NAME</dt>
 <dd>name of the logmatch instance (will appear as logMatchName under logMatch/logMatchTable/logMatchEntry/logMatchName in the ucd-snmp MIB tree)</dd>
 <dt>FILE</dt>
@@ -363,8 +339,7 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 </dl>
 <dd>Example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>logmatch apache-GETs /usr/local/apache/logs/access.log-%Y-%m-%d 60 GET.*HTTP.*</dd>
 <dd>This logmatch instance is named &#8216;apache-GETs&#8217;, uses &#8216;GET.*HTTP.*&#8217; as its regular expression and it will monitor the file named (assuming today is May 6th 2009): &#8216;/usr/local/apache/logs/access.log-2009-05-06&#8217;, tomorrow it will look for &#8216;access.log-2009-05-07&#8217;. The logfile is read every 60 seconds.</dd></dl>
 </dl>
@@ -378,22 +353,18 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dt>trapcommunity STRING</dt>
 <dd>defines the default community string to be used when sending traps. Note that this directive must be used prior to any community-based trap destination directives that need to use it.</dd>
 <dt>trapsink HOST [COMMUNITY [PORT]]</dt>
-<dd>
-</dd><dt>trap2sink HOST [COMMUNITY [PORT]]</dt>
-<dd>
-</dd><dt>informsink HOST [COMMUNITY [PORT]]</dt>
+<dt>trap2sink HOST [COMMUNITY [PORT]]</dt>
+<dt>informsink HOST [COMMUNITY [PORT]]</dt>
 <dd>define the address of a notification receiver that should be sent SNMPv1 TRAPs, SNMPv2c TRAP2s, or SNMPv2 INFORM notifications respectively. See the section <code>LISTENING ADDRESSES</code> in the <i><a href="/docs/linux/man/8-snmpd/">snmpd</a>(8)</i> manual page for more information about the format of listening addresses. If COMMUNITY is not specified, the most recent <i>trapcommunity</i> string will be used.</dd>
 <dd>If the transport address does not include an explicit port specification, then PORT will be used. If this is not specified, the well known SNMP trap port (162) will be used.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>This mechanism is being deprecated, and the listening port should be specified via the transport specification HOST instead.</dd></dl>
 </dl>
 <dd>If several sink directives are specified, multiple copies of each notification (in the appropriate formats) will be generated.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>It is <code>not</code> normally appropriate to list two (or all three) sink directives with the same destination.</dd></dl>
 </dl>
@@ -408,15 +379,13 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <p>The previous directives can be used to configure where traps should be sent, but are not concerned with <i>when</i> to send such traps (or what traps should be generated). This is the domain of the Event MIB &#8211; developed by the Distributed Management (DisMan) working group of the IETF. </p>
 <p> This requires that the agent was built with support for the <i>disman/event</i> module (which is now included as part of the default build configuration for the most recent distribution).</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>The behaviour of the latest implementation differs in some minor respects from the previous code &#8211; nothing too significant, but existing scripts may possibly need some minor adjustments.</dd></dl>
 </dl>
 <dl>
 <dt>iquerySecName NAME</dt>
-<dd>
-</dd><dt>agentSecName NAME</dt>
+<dt>agentSecName NAME</dt>
 <dd>specifies the default SNMPv3 username, to be used when making internal queries to retrieve any necessary information (either for evaluating the monitored expression, or building a notification payload). These internal queries always use SNMPv3, even if normal querying of the agent is done using SNMPv1 or SNMPv2c.</dd>
 <dd>Note that this user must also be explicitly created (<i>createUser</i>) and given appropriate access rights (e.g. <i>rouser</i>). This directive is purely concerned with defining <i>which</i> user should be used &#8211; not with actually setting this user up.</dd>
 <dt>monitor [OPTIONS] NAME EXPRESSION</dt>
@@ -424,8 +393,7 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dt><i>EXPRESSION</i></dt>
 <dd>There are three types of monitor expression supported by the Event MIB &#8211; existence, boolean and threshold tests.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>OID | ! OID | != OID</dt>
 <dd>defines an <i>existence(0)</i> monitor test. A bare OID specifies a <i>present(0)</i> test, which will fire when (an instance of) the monitored OID is created. An expression of the form <i>! OID</i> specifies an <i>absent(1)</i> test, which will fire when the monitored OID is delected. An expression of the form <i>!= OID</i> specifies a <i>changed(2)</i> test, which will fire whenever the monitored value(s) change. Note that there <code>must</code> be whitespace before the OID token.</dd>
 <dt>OID OP VALUE</dt>
@@ -438,13 +406,11 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dt><i>OPTIONS</i></dt>
 <dd>There are various options to control the behaviour of the monitored expression. These include:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>-D</dt>
 <dd>indicates that the expression should be evaluated using delta differences between sample values (rather than the values themselves).</dd>
 <dt>-d OID</dt>
-<dd>
-</dd><dt>-di OID</dt>
+<dt>-di OID</dt>
 <dd>specifies a discontinuity marker for validating delta differences. A <i>-di</i> object instance will be used exactly as given. A <i>-d</i> object will have the instance subidentifiers from the corresponding (wildcarded) expression object appended. If the <i>-I</i> flag is specified, then there is no difference between these two options.</dd>
 <dd>This option also implies <i>-D</i>.</dd>
 <dt>-e EVENT</dt>
@@ -452,8 +418,7 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dt>-I</dt>
 <dd>indicates that the monitored expression should be applied to the specified OID as a single instance. By default, the OID will be treated as a wildcarded object, and the monitor expanded to cover all matching instances.</dd>
 <dt>-i OID</dt>
-<dd>
-</dd><dt>-o OID</dt>
+<dt>-o OID</dt>
 <dd>define additional varbinds to be added to the notification payload when this monitor trigger fires. For a wildcarded expression, the suffix of the matched instance will be added to any OIDs specified using <i>-o</i>, while OIDs specified using <i>-i</i> will be treated as exact instances. If the <i>-I</i> flag is specified, then there is no difference between these two options.</dd>
 <dd>See <i>strictDisman</i> for details of the ordering of notification payloads.</dd>
 <dt>-r FREQUENCY</dt>
@@ -463,8 +428,7 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dt>-s</dt>
 <dd>indicates that the monitor expression <i>should</i> be evaluated when the agent first starts up. This is the default behaviour.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>Notifications triggered by this initial evaluation will be sent <i>before</i> the coldStart trap.</dd></dl>
 </dl>
@@ -482,8 +446,7 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dd>The definition of SNMP notifications states that the varbinds defined in the OBJECT clause should come first (in the order specified), followed by any &quot;extra&quot; varbinds that the notification generator feels might be useful. The most natural approach would be to associate these mandatory varbinds with the <i>notificationEvent</i> entry, and append any varbinds associated with the monitor entry that triggered the notification to the end of this list. This is the default behaviour of the Net-SNMP Event MIB implementation.</dd>
 <dd>Unfortunately, the DisMan Event MIB specifications actually state that the trigger-related varbinds should come <code>first</code>, followed by the event-related ones. This directive can be used to restore this strictly-correct (but inappropriate) behaviour.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>Strict DisMan ordering may result in generating invalid notifications payload lists if the <i>notificationEvent -n</i> flag is used together with <i>monitor -o</i> (or <i>-i</i>) varbind options.</dd></dl>
 </dl>
@@ -492,8 +455,7 @@ createUser myuser SHA -m 0x0001020304050607080900010203040506070809 AES -m 0x000
 <dd>will configure the Event MIB tables to monitor the ifTable for network interfaces being taken up or down, and triggering a <i>linkUp</i> or <i>linkDown</i> notification as appropriate.</dd>
 <dd>This is exactly equivalent to the configuration:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>notificationEvent linkUpTrap linkUp ifIndex ifAdminStatus ifOperStatus
 notificationEvent linkDownTrap linkDown ifIndex ifAdminStatus ifOperStatus
@@ -505,8 +467,7 @@ monitor -r 60 -e linkDownTrap &quot;Generate linkDown&quot; ifOperStatus == 2</p
 <dd>will configure the Event MIB tables to monitor the various UCD-SNMP-MIB tables for problems (as indicated by the appropriate xxErrFlag column objects).</dd>
 <dd>This is exactly equivalent to the configuration:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>monitor -o prNames -o prErrMessage &quot;process table&quot; prErrorFlag != 0
 monitor -o memErrorName -o memSwapErrorMsg &quot;memory&quot; memSwapError != 0
@@ -527,8 +488,7 @@ monitor -o fileName -o fileErrorMsg &quot;fileTable&quot; fileErrorFlag != 0</pr
 <dt>cron MINUTE HOUR DAY MONTH WEEKDAY OID = VALUE</dt>
 <dd>configures a SET assignment of the (integer) VALUE to the MIB instance OID, to be run at the times specified by the fields MINUTE to WEEKDAY. These follow the same pattern as the equivalent <i><a href="/docs/linux/man/5-crontab/">crontab</a>(5)</i> fields.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>These fields should be specified as a (comma-separated) list of numeric values. Named values for the MONTH and WEEKDAY fields are not supported, and neither are value ranges. A wildcard match can be specified as &#8216;*&#8217;.</dd></dl>
 </dl>
@@ -552,12 +512,9 @@ deliverByNotify 7200 system</pre>
 <dt>deliverByNotifyMaxPacketSize SIZEINBYTES</dt>
 <dd>Sets the default notification size limit (see the <i>-s</i> flag above).</dd>
 <dt>deliverByNotifyOid OID</dt>
-<dd>
-</dd><dt>deliverByNotifyFrequencyOid OID</dt>
-<dd>
-</dd><dt>deliverByNotifyMessageNumberOid OID</dt>
-<dd>
-</dd><dt>deliverByNotifyMaxMessageNumberOid OID</dt>
+<dt>deliverByNotifyFrequencyOid OID</dt>
+<dt>deliverByNotifyMessageNumberOid OID</dt>
+<dt>deliverByNotifyMaxMessageNumberOid OID</dt>
 <dd>These set the data OID that the notification will be sent under, the scalar OID, the message number OID, and the maximum message number OID. These default to objects in the NET-SNMP-PERIODIC-NOTIFY-MIB.</dd></dl>
 <h2>Extending Agent Functionality</h2>
 <p>One of the first distinguishing features of the original UCD suite was the ability to extend the functionality of the agent &#8211; not just by recompiling with code for new MIB modules, but also by configuring the running agent to report additional information. There are a number of techniques to support this, including:</p>
@@ -572,20 +529,17 @@ deliverByNotify 7200 system</pre>
 <p>The earliest extension mechanism was the ability to run arbitrary commands or shell scripts. Such commands do not need to be aware of SNMP operations, or conform to any particular behaviour &#8211; the MIB structures are designed to accommodate any form of command output. Use of this mechanism requires that the agent was built with support for the <i>ucd-snmp/extensible</i> and/or <i>agent/extend</i> modules (which are both included as part of the default build configuration).</p>
 <dl>
 <dt>exec [MIBOID] NAME PROG ARGS</dt>
-<dd>
-</dd><dt>sh [MIBOID] NAME PROG ARGS</dt>
+<dt>sh [MIBOID] NAME PROG ARGS</dt>
 <dd>invoke the named PROG with arguments of ARGS. By default the exit status and first line of output from the command will be reported via the extTable, discarding any additional output.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>Entries in this table appear in the order they are read from the configuration file. This means that adding new <i>exec</i> (or <i>sh</i>) directives and restarting the agent, may affect the indexing of other entries.</dd></dl>
 </dl>
 <dd>The PROG argument for <i>exec</i> directives must be a full path to a real binary, as it is executed via the exec() system call. To invoke a shell script, use the <i>sh</i> directive instead.</dd>
 <dd>If MIBOID is specified, then the results will be rooted at this point in the OID tree, returning the exit statement as MIBOID.100.0 and the entire command output in a pseudo-table based at MIBNUM.101 &#8211; with one &#8216;row&#8217; for each line of output.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>The layout of this &quot;relocatable&quot; form of <i>exec</i> (or <i>sh</i>) output does not strictly form a valid MIB structure. This mechanism is being deprecated &#8211; please see the <i>extend</i> directive (described below) instead.</dd></dl>
 </dl>
@@ -593,8 +547,7 @@ deliverByNotify 7200 system</pre>
 <dt>execfix NAME PROG ARGS</dt>
 <dd>registers a command that can be invoked on demand &#8211; typically to respond to or fix errors with the corresponding <i>exec</i> or <i>sh</i> entry. When the <i>extErrFix</i> instance for a given NAMEd entry is set to the integer value of 1, this command will be called.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>This directive can only be used in combination with a corresponding <i>exec</i> or <i>sh</i> directive, which must be defined first. Attempting to define an unaccompanied <i>execfix</i> directive will fail.</dd></dl>
 </dl>
@@ -614,35 +567,29 @@ deliverByNotify 7200 system</pre>
 <dt>pass [-p priority] MIBOID PROG</dt>
 <dd>will pass control of the subtree rooted at MIBOID to the specified PROG command. GET and GETNEXT requests for OIDs within this tree will trigger this command, called as:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>PROG -g OID</dd>
 <dd>PROG -n OID</dd></dl>
 </dl>
 <dd>respectively, where OID is the requested OID. The PROG command should return the response varbind as three separate lines printed to stdout &#8211; the first line should be the OID of the returned value, the second should be its TYPE (one of the text strings <code>integer, gauge, counter, timeticks, ipaddress, objectid,</code> or <code>string</code> ), and the third should be the value itself.</dd>
 <dd>If the command cannot return an appropriate varbind &#8211; e.g the specified OID did not correspond to a valid instance for a GET request, or there were no following instances for a GETNEXT &#8211; then it should exit without producing any output. This will result in an SNMP <i>noSuchName</i> error, or a <i>noSuchInstance</i> exception.</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>Note:</dt>
 <dd>The SMIv2 type <code>counter64</code> and SNMPv2 <i>noSuchObject</i> exception are not supported.</dd></dl>
 </dl>
 </dl>
 <dd>A SET request will result in the command being called as:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>PROG -s OID TYPE VALUE</dd></dl>
 </dl>
 <dd>where TYPE is one of the tokens listed above, indicating the type of the value passed as the third parameter.</dd>
 <dd>If the assignment is successful, the PROG command should exit without producing any output. Errors should be indicated by writing one of the strings <code>not-writable, </code> or <code>wrong-type</code> to stdout, and the agent will generate the appropriate error response.</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>Note:</dt>
 <dd>The other SNMPv2 errors are not supported.</dd></dl>
 </dl>
@@ -673,8 +620,7 @@ deliverByNotify 7200 system</pre>
 <dt>perl EXPRESSION</dt>
 <dd>evaluates the given expression. This would typically register a handler routine to be called when a section of the OID tree was requested:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>perl use Data::Dumper;
 perl sub myroutine { print &quot;got called: &quot;,Dumper(@_),&quot;
@@ -684,8 +630,7 @@ perl $agent-&gt;register('mylink', '.1.3.6.1.8765', \&amp;myroutine);</pre>
 </dl>
 <dd>This expression could also source an external file:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>perl &#8216;do /path/to/file.pl&#8217;;</dd></dl>
 </dl>
 <dd>or perform any other perl-based processing that might be required.</dd></dl>
@@ -695,8 +640,7 @@ perl $agent-&gt;register('mylink', '.1.3.6.1.8765', \&amp;myroutine);</pre>
 <dt>dlmod NAME PATH</dt>
 <dd>will load the shared object module from the file PATH (an absolute filename), and call the initialisation routine <i>init_NAME</i>.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>If the specified PATH is not a fully qualified filename, it will be interpreted relative to /usr/lib(64)/snmp/dlmod, and .so will be appended to the filename.</dd></dl>
 </dl>
@@ -708,8 +652,7 @@ perl $agent-&gt;register('mylink', '.1.3.6.1.8765', \&amp;myroutine);</pre>
 <dt>proxy [-Cn CONTEXTNAME] [SNMPCMD_ARGS] HOST OID [REMOTEOID]</dt>
 <dd>will pass any incoming requests under OID to the agent listening on the port specified by the transport address HOST. See the section <code>LISTENING ADDRESSES</code> in the <i><a href="/docs/linux/man/8-snmpd/">snmpd</a>(8)</i> manual page for more information about the format of listening addresses.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>To proxy the entire MIB tree, use the OID .1.3 (<code>not</code> the top-level .1)</dd></dl>
 </dl>
@@ -723,8 +666,7 @@ perl $agent-&gt;register('mylink', '.1.3.6.1.8765', \&amp;myroutine);</pre>
 <h3>SMUX Sub-Agents</h3>
 <p>The Net-SNMP agent supports the SMUX protocol (RFC 1227) to communicate with SMUX-based subagents (such as <i>gated</i>, <i>zebra</i> or <i>quagga</i>). Use of this mechanism requires that the agent was built with support for the <i>smux</i> module, which is not part of the default build environment, and must be explicitly included by specifying the &#8216;&#8211;with-mib-modules=smux&#8217; option to the configure script when the package is first built.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>This extension protocol has been officially deprecated in favour of AgentX (see below).</dd></dl>
 </dl>
@@ -733,8 +675,7 @@ perl $agent-&gt;register('mylink', '.1.3.6.1.8765', \&amp;myroutine);</pre>
 <dd>will register a subtree for SMUX-based processing, to be authenticated using the password PASS. If a subagent (or &quot;peer&quot;) connects to the agent and registers this subtree then requests for OIDs within it will be passed to that SMUX subagent for processing.</dd>
 <dd>A suitable entry for an OSPF routing daemon (such as <i>gated</i>, <i>zebra</i> or <i>quagga</i>) might be something like</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><i>smuxpeer .1.3.6.1.2.1.14 ospf_pass</i></dd></dl>
 </dl>
 <dt>smuxsocket &lt;IPv4-address&gt;</dt>
@@ -757,8 +698,7 @@ perl $agent-&gt;register('mylink', '.1.3.6.1.8765', \&amp;myroutine);</pre>
 <dt>agentXSocket [&lt;transport-specifier&gt;:]&lt;transport-address&gt;[,&#8230;]</dt>
 <dd>defines the address the master agent listens at, or the subagent should connect to. The default is the Unix Domain socket &quot;/var/agentx/master&quot;. Another common alternative is tcp:localhost:705. See the section <code>LISTENING ADDRESSES</code> in the <i><a href="/docs/linux/man/8-snmpd/">snmpd</a>(8)</i> manual page for more information about the format of addresses.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>Specifying an AgentX socket does <code>not</code> automatically enable AgentX functionality (unlike the &#8216;-x&#8217; command-line option).</dd></dl>
 </dl>
@@ -772,8 +712,7 @@ perl $agent-&gt;register('mylink', '.1.3.6.1.8765', \&amp;myroutine);</pre>
 <dt>override [-rw] OID TYPE VALUE</dt>
 <dd>This directive allows you to override a particular OID with a different value (and possibly a different type of value). The -rw flag will allow snmp SETs to modify it&#8217;s value as well. (note that if you&#8217;re overriding original functionality, that functionality will be entirely lost. Thus SETS will do nothing more than modify the internal overridden value and will not perform any of the original functionality intended to be provided by the MIB object. It&#8217;s an emulation only.) An example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>override sysDescr.0 octet_str &quot;my own sysDescr&quot;</dd></dl>
 </dl>
 <dd>That line will set the sysDescr.0 value to &quot;my own sysDescr&quot; as well as make it modifiable with SNMP SETs as well (which is actually illegal according to the MIB specifications).</dd>
@@ -786,11 +725,10 @@ perl $agent-&gt;register('mylink', '.1.3.6.1.8765', \&amp;myroutine);</pre>
 <dd>This will insert new handlers into the section of the mib tree referenced by &quot;modulename&quot;. If &quot;beforeThis&quot; is specified then the module will be injected before the named module. This is useful for getting a handler into the exact right position in the chain.</dd>
 <dd>The types of handlers available for insertion are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>stash_cache</dt>
 <dd>Caches information returned from the lower level. This greatly help the performance of the agent, at the cost of caching the data such that its no longer &quot;live&quot; for 30 seconds (in this future, this will be configurable). Note that this means snmpd will use more memory as well while the information is cached. Currently this only works for handlers registered using the table_iterator support, which is only a few mib tables. To use it, you need to make sure to install it before the table_iterator point in the chain, so to do this: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>injectHandler stash_cache NAME table_iterator </p>
+<p>&nbsp;&nbsp;injectHandler stash_cache NAME table_iterator </p>
 <p> If you want a table to play with, try walking the nsModuleTable with and without this injected. </p>
 <dt>debug</dt>
 <dd>Prints out lots of debugging information when the -Dhelper:debug flag is passed to the snmpd application. </dd>
@@ -808,9 +746,8 @@ perl $agent-&gt;register('mylink', '.1.3.6.1.8765', \&amp;myroutine);</pre>
 <h3>Internal Data tables</h3>
 <dl>
 <dt>table NAME</dt>
-<dd>
-</dd><dt>add_row NAME INDEX(ES) VALUE(S)</dt>
-<dd></dd></dl>
+<dt>add_row NAME INDEX(ES) VALUE(S)</dt>
+</dl>
 <h2>Notes</h2>
 <dl>
 <dt>o</dt>

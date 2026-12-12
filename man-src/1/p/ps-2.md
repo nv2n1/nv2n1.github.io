@@ -14,8 +14,7 @@ description: "ps – report a snapshot of the current processes."
 <p><code>ps</code> displays information about a selection of the active processes. If you want a repetitive update of the selection and the displayed information, use <code>top</code> instead. </p>
 <p> This version of <code>ps</code> accepts several kinds of options:</p>
 <dl>
-<dd>
-</dd><dt>1</dt>
+<dt>1</dt>
 <dd>UNIX options, which may be grouped and must be preceded by a dash.</dd>
 <dt>2</dt>
 <dd>BSD options, which may be grouped and must not be used with a dash.</dd>
@@ -66,14 +65,14 @@ description: "ps – report a snapshot of the current processes."
 <dd>Select all processes except both session leaders (see <i><a href="/docs/linux/man/2-getsid/">getsid</a></i>(2)) and processes not associated with a terminal.</dd>
 <dt><code>-d</code></dt>
 <dd>Select all processes except session leaders.</dd>
-<dt><code>&#8211;deselect</code></dt>
+<dt><code>--deselect</code></dt>
 <dd>Select all processes except those that fulfill the specified conditions (negates the selection). Identical to <code>-N</code>.</dd>
 <dt><code>-e</code></dt>
 <dd>Select all processes. Identical to <code>-A</code>.</dd>
 <dt><code>g</code></dt>
 <dd>Really all, even session leaders. This flag is obsolete and may be discontinued in a future release. It is normally implied by the <code>a</code> flag, and is only useful when operating in the sunos4 personality.</dd>
 <dt><code>-N</code></dt>
-<dd>Select all processes except those that fulfill the specified conditions (negates the selection). Identical to <code>&#8211;deselect</code>.</dd>
+<dd>Select all processes except those that fulfill the specified conditions (negates the selection). Identical to <code>--deselect</code>.</dd>
 <dt><code>T</code></dt>
 <dd>Select all processes associated with this terminal. Identical to the <code>t</code> option without any argument.</dd>
 <dt><code>r</code></dt>
@@ -84,66 +83,66 @@ description: "ps – report a snapshot of the current processes."
 <p>These options accept a single argument in the form of a blank-separated or comma-separated list. They can be used multiple times. For example: <code>ps -p 1 2 -p 3,4</code></p>
 <dl>
 <dt>&#8211;<i>123</i></dt>
-<dd>Identical to <code>&#8211;pid&nbsp;</code><i>123</i>.</dd>
+<dd>Identical to <code>--pid&nbsp;</code><i>123</i>.</dd>
 <dt><i>123</i></dt>
-<dd>Identical to <code>&#8211;pid&nbsp;</code><i>123</i>.</dd>
+<dd>Identical to <code>--pid&nbsp;</code><i>123</i>.</dd>
 <dt><code>-C</code><i>&nbsp;cmdlist</i></dt>
 <dd>Select by command name. This selects the processes whose executable name is given in <i>cmdlist</i>. NOTE: The command name is not the same as the command line. Previous versions of procps and the kernel truncated this command name to 15 characters. This limitation is no longer present in both. If you depended on matching only 15 characters, you may no longer get a match.</dd>
 <dt><code>-G</code><i>&nbsp;grplist</i></dt>
 <dd>Select by real group ID (RGID) or name. This selects the processes whose real group name or ID is in the <i>grplist</i> list. The real group ID identifies the group of the user who created the process, see <i><a href="/docs/linux/man/2-getgid/">getgid</a></i>(2).</dd>
 <dt><code>-g</code><i>&nbsp;grplist</i></dt>
-<dd>Select by session OR by effective group name. Selection by session is specified by many standards, but selection by effective group is the logical behavior that several other operating systems use. This <code>ps</code> will select by session when the list is completely numeric (as sessions are). Group ID numbers will work only when some group names are also specified. See the <code>-s</code> and <code>&#8211;group</code> options.</dd>
-<dt><code>&#8211;Group</code><i>&nbsp;grplist</i></dt>
+<dd>Select by session OR by effective group name. Selection by session is specified by many standards, but selection by effective group is the logical behavior that several other operating systems use. This <code>ps</code> will select by session when the list is completely numeric (as sessions are). Group ID numbers will work only when some group names are also specified. See the <code>-s</code> and <code>--group</code> options.</dd>
+<dt><code>--Group</code><i>&nbsp;grplist</i></dt>
 <dd>Select by real group ID (RGID) or name. Identical to <code>-G</code>.</dd>
-<dt><code>&#8211;group</code><i>&nbsp;grplist</i></dt>
-<dd>Select by effective group ID (EGID) or name. This selects the processes whose effective group name or ID is in <i>grplist</i>. The effective group ID describes the group whose file access permissions are used by the process (see <i><a href="/docs/linux/man/2-getegid/">getegid</a></i>(2)). The <code>-g</code> option is often an alternative to <code>&#8211;group</code>.</dd>
+<dt><code>--group</code><i>&nbsp;grplist</i></dt>
+<dd>Select by effective group ID (EGID) or name. This selects the processes whose effective group name or ID is in <i>grplist</i>. The effective group ID describes the group whose file access permissions are used by the process (see <i><a href="/docs/linux/man/2-getegid/">getegid</a></i>(2)). The <code>-g</code> option is often an alternative to <code>--group</code>.</dd>
 <dt><code>p</code><i>&nbsp;pidlist</i></dt>
-<dd>Select by process ID. Identical to <code>-p</code> and <code>&#8211;pid</code>.</dd>
+<dd>Select by process ID. Identical to <code>-p</code> and <code>--pid</code>.</dd>
 <dt><code>-p</code><i>&nbsp;pidlist</i></dt>
-<dd>Select by PID. This selects the processes whose process ID numbers appear in <i>pidlist</i>. Identical to <code>p</code> and <code>&#8211;pid</code>.</dd>
-<dt><code>&#8211;pid</code><i>&nbsp;pidlist</i></dt>
+<dd>Select by PID. This selects the processes whose process ID numbers appear in <i>pidlist</i>. Identical to <code>p</code> and <code>--pid</code>.</dd>
+<dt><code>--pid</code><i>&nbsp;pidlist</i></dt>
 <dd>Select by process ID. Identical to <code>-p</code> and <code>p</code>.</dd>
-<dt><code>&#8211;ppid</code><i>&nbsp;pidlist</i></dt>
+<dt><code>--ppid</code><i>&nbsp;pidlist</i></dt>
 <dd>Select by parent process ID. This selects the processes with a parent process ID in <i>pidlist</i>. That is, it selects processes that are children of those listed in <i>pidlist</i>.</dd>
 <dt><code>q</code><i>&nbsp;pidlist</i></dt>
-<dd>Select by process ID (quick mode). Identical to <code>-q</code> and <code>&#8211;quick-pid</code>.</dd>
+<dd>Select by process ID (quick mode). Identical to <code>-q</code> and <code>--quick-pid</code>.</dd>
 <dt><code>-q</code><i>&nbsp;pidlist</i></dt>
-<dd>Select by PID (quick mode). This selects the processes whose process ID numbers appear in <i>pidlist</i>. With this option <code>ps</code> reads the necessary info only for the pids listed in the <i>pidlist</i> and doesn&#8217;t apply additional filtering rules. The order of pids is unsorted and preserved. No additional selection options, sorting and forest type listings are allowed in this mode. Identical to <code>q</code> and <code>&#8211;quick-pid</code>.</dd>
-<dt><code>&#8211;quick-pid</code><i>&nbsp;pidlist</i></dt>
+<dd>Select by PID (quick mode). This selects the processes whose process ID numbers appear in <i>pidlist</i>. With this option <code>ps</code> reads the necessary info only for the pids listed in the <i>pidlist</i> and doesn&#8217;t apply additional filtering rules. The order of pids is unsorted and preserved. No additional selection options, sorting and forest type listings are allowed in this mode. Identical to <code>q</code> and <code>--quick-pid</code>.</dd>
+<dt><code>--quick-pid</code><i>&nbsp;pidlist</i></dt>
 <dd>Select by process ID (quick mode). Identical to <code>-q</code> and <code>q</code>.</dd>
 <dt><code>-s</code><i>&nbsp;sesslist</i></dt>
 <dd>Select by session ID. This selects the processes with a session ID specified in <i>sesslist</i>.</dd>
-<dt><code>&#8211;sid</code><i>&nbsp;sesslist</i></dt>
+<dt><code>--sid</code><i>&nbsp;sesslist</i></dt>
 <dd>Select by session ID. Identical to <code>-s</code>.</dd>
 <dt><code>t</code><i>&nbsp;ttylist</i></dt>
-<dd>Select by tty. Nearly identical to <code>-t</code> and <code>&#8211;tty</code>, but can also be used with an empty <i>ttylist</i> to indicate the terminal associated with <code>ps</code>. Using the <code>T</code> option is considered cleaner than using <code>t</code> with an empty <i>ttylist</i>.</dd>
+<dd>Select by tty. Nearly identical to <code>-t</code> and <code>--tty</code>, but can also be used with an empty <i>ttylist</i> to indicate the terminal associated with <code>ps</code>. Using the <code>T</code> option is considered cleaner than using <code>t</code> with an empty <i>ttylist</i>.</dd>
 <dt><code>-t</code><i>&nbsp;ttylist</i></dt>
 <dd>Select by tty. This selects the processes associated with the terminals given in <i>ttylist</i>. Terminals (ttys, or screens for text output) can be specified in several forms: /dev/ttyS1, ttyS1, S1. A plain &quot;-&quot; may be used to select processes not attached to any terminal.</dd>
-<dt><code>&#8211;tty</code><i>&nbsp;ttylist</i></dt>
+<dt><code>--tty</code><i>&nbsp;ttylist</i></dt>
 <dd>Select by terminal. Identical to <code>-t</code> and <code>t</code>.</dd>
 <dt><code>U</code><i>&nbsp;userlist</i></dt>
-<dd>Select by effective user ID (EUID) or name. This selects the processes whose effective user name or ID is in <i>userlist</i>. The effective user ID describes the user whose file access permissions are used by the process (see <i><a href="/docs/linux/man/2-geteuid/">geteuid</a></i>(2)). Identical to <code>-u</code> and <code>&#8211;user</code>.</dd>
+<dd>Select by effective user ID (EUID) or name. This selects the processes whose effective user name or ID is in <i>userlist</i>. The effective user ID describes the user whose file access permissions are used by the process (see <i><a href="/docs/linux/man/2-geteuid/">geteuid</a></i>(2)). Identical to <code>-u</code> and <code>--user</code>.</dd>
 <dt><code>-U</code><i>&nbsp;userlist</i></dt>
 <dd>Select by real user ID (RUID) or name. It selects the processes whose real user name or ID is in the <i>userlist</i> list. The real user ID identifies the user who created the process, see <i><a href="/docs/linux/man/2-getuid/">getuid</a></i>(2).</dd>
 <dt><code>-u</code><i>&nbsp;userlist</i></dt>
 <dd>Select by effective user ID (EUID) or name. This selects the processes whose effective user name or ID is in <i>userlist</i>. </dd>
-<p> The effective user ID describes the user whose file access permissions are used by the process (see <i><a href="/docs/linux/man/2-geteuid/">geteuid</a></i>(2)). Identical to <code>U</code> and <code>&#8211;user</code>.</p>
-<dt><code>&#8211;User</code><i>&nbsp;userlist</i></dt>
+<p> The effective user ID describes the user whose file access permissions are used by the process (see <i><a href="/docs/linux/man/2-geteuid/">geteuid</a></i>(2)). Identical to <code>U</code> and <code>--user</code>.</p>
+<dt><code>--User</code><i>&nbsp;userlist</i></dt>
 <dd>Select by real user ID (RUID) or name. Identical to <code>-U</code>.</dd>
-<dt><code>&#8211;user</code><i>&nbsp;userlist</i></dt>
+<dt><code>--user</code><i>&nbsp;userlist</i></dt>
 <dd>Select by effective user ID (EUID) or name. Identical to <code>-u</code> and <code>U</code>.</dd></dl>
 <h2>Output Format Control</h2>
 <p>These options are used to choose the information displayed by <code>ps</code>. The output may differ by personality.</p>
 <dl>
 <dt><code>-c</code></dt>
 <dd>Show different scheduler information for the <code>-l</code> option.</dd>
-<dt><code>&#8211;context</code></dt>
+<dt><code>--context</code></dt>
 <dd>Display security context format (for SELinux).</dd>
 <dt><code>-f</code></dt>
 <dd>Do full-format listing. This option can be combined with many other UNIX-style options to add additional columns. It also causes the command arguments to be printed. When used with <code>-L</code>, the NLWP (number of threads) and LWP (thread ID) columns will be added. See the <code>c</code> option, the format keyword <code>args</code>, and the format keyword <code>comm</code>.</dd>
 <dt><code>-F</code></dt>
 <dd>Extra full format. See the <code>-f</code> option, which <code>-F</code> implies.</dd>
-<dt><code>&#8211;format</code><i>&nbsp;format</i></dt>
+<dt><code>--format</code><i>&nbsp;format</i></dt>
 <dd>user-defined format. Identical to <code>-o</code> and <code>o</code>.</dd>
 <dt><code>j</code></dt>
 <dd>BSD job control format.</dd>
@@ -156,11 +155,11 @@ description: "ps – report a snapshot of the current processes."
 <dt><code>-M</code></dt>
 <dd>Add a column of security data. Identical to <code>Z</code> (for SELinux).</dd>
 <dt><code>O</code><i>&nbsp;format</i></dt>
-<dd>is preloaded <code>o</code> (overloaded). The BSD <code>O</code> option can act like <code>-O</code> (user-defined output format with some common fields predefined) or can be used to specify sort order. Heuristics are used to determine the behavior of this option. To ensure that the desired behavior is obtained (sorting or formatting), specify the option in some other way (e.g. with <code>-O</code> or <code>&#8211;sort</code>). When used as a formatting option, it is identical to <code>-O</code>, with the BSD personality.</dd>
+<dd>is preloaded <code>o</code> (overloaded). The BSD <code>O</code> option can act like <code>-O</code> (user-defined output format with some common fields predefined) or can be used to specify sort order. Heuristics are used to determine the behavior of this option. To ensure that the desired behavior is obtained (sorting or formatting), specify the option in some other way (e.g. with <code>-O</code> or <code>--sort</code>). When used as a formatting option, it is identical to <code>-O</code>, with the BSD personality.</dd>
 <dt><code>-O</code><i>&nbsp;format</i></dt>
 <dd>Like <code>-o</code>, but preloaded with some default columns. Identical to <code>-o pid,</code><i>format</i><code>,state,tname,time,command</code> or <code>-o pid,</code><i>format</i><code>,tname,time,cmd</code><i></i>, see <code>-o</code> below.</dd>
 <dt><code>o</code><i>&nbsp;format</i></dt>
-<dd>Specify user-defined format. Identical to <code>-o</code> and <code>&#8211;format</code>.</dd>
+<dd>Specify user-defined format. Identical to <code>-o</code> and <code>--format</code>.</dd>
 <dt><code>-o</code><i>&nbsp;format</i></dt>
 <dd>User-defined format. <i>format</i> is a single argument in the form of a blank-separated or comma-separated list, which offers a way to specify individual output columns. The recognized keywords are described in the <code>STANDARD FORMAT SPECIFIERS</code> section below. Headers may be renamed (<code>ps -o pid,ruser=RealUser -o comm=Command</code>) as desired. If all column headers are empty (<code>ps -o pid= -o comm=</code>) then the header line will not be output. Column width will increase as needed for wide headers; this may be used to widen up columns such as WCHAN (<code>ps -o pid,wchan=WIDE-WCHAN-COLUMN -o comm</code>). Explicit width control (<code>ps opid,wchan:42,cmd</code>) is offered too. The behavior of <code>ps -o pid=X,comm=Y</code> varies with personality; output may be one column named &quot;X,comm=Y&quot; or two columns named &quot;X&quot; and &quot;Y&quot;. Use multiple <code>-o</code> options when in doubt. Use the <code>PS_FORMAT</code> environment variable to specify a default as desired; DefSysV and DefBSD are macros that may be used to choose the default UNIX or BSD columns.</dd>
 <dt><code>s</code></dt>
@@ -179,54 +178,53 @@ description: "ps – report a snapshot of the current processes."
 <dl>
 <dt><code>c</code></dt>
 <dd>Show the true command name. This is derived from the name of the executable file, rather than from the argv value. Command arguments and any modifications to them are thus not shown. This option effectively turns the <code>args</code> format keyword into the <code>comm</code> format keyword; it is useful with the <code>-f</code> format option and with the various BSD-style format options, which all normally display the command arguments. See the <code>-f</code> option, the format keyword <code>args</code>, and the format keyword <code>comm</code>.</dd>
-<dt><code>&#8211;cols</code><i>&nbsp;n</i></dt>
+<dt><code>--cols</code><i>&nbsp;n</i></dt>
 <dd>Set screen width.</dd>
-<dt><code>&#8211;columns</code><i>&nbsp;n</i></dt>
+<dt><code>--columns</code><i>&nbsp;n</i></dt>
 <dd>Set screen width.</dd>
-<dt><code>&#8211;cumulative</code></dt>
+<dt><code>--cumulative</code></dt>
 <dd>Include some dead child process data (as a sum with the parent).</dd>
 <dt><code>e</code></dt>
 <dd>Show the environment after the command.</dd>
 <dt><code>f</code></dt>
 <dd>ASCII art process hierarchy (forest).</dd>
-<dt><code>&#8211;forest</code></dt>
+<dt><code>--forest</code></dt>
 <dd>ASCII art process tree.</dd>
 <dt><code>h</code></dt>
-<dd>No header. (or, one header per screen in the BSD personality). The <code>h</code> option is problematic. Standard BSD <code>ps</code> uses this option to print a header on each page of output, but older Linux <code>ps</code> uses this option to totally disable the header. This version of <code>ps</code> follows the Linux usage of not printing the header unless the BSD personality has been selected, in which case it prints a header on each page of output. Regardless of the current personality, you can use the long options <code>&#8211;headers</code> and <code>&#8211;no-headers</code> to enable printing headers each page or disable headers entirely, respectively.</dd>
+<dd>No header. (or, one header per screen in the BSD personality). The <code>h</code> option is problematic. Standard BSD <code>ps</code> uses this option to print a header on each page of output, but older Linux <code>ps</code> uses this option to totally disable the header. This version of <code>ps</code> follows the Linux usage of not printing the header unless the BSD personality has been selected, in which case it prints a header on each page of output. Regardless of the current personality, you can use the long options <code>--headers</code> and <code>--no-headers</code> to enable printing headers each page or disable headers entirely, respectively.</dd>
 <dt><code>-H</code></dt>
 <dd>Show process hierarchy (forest).</dd>
-<dt><code>&#8211;headers</code></dt>
+<dt><code>--headers</code></dt>
 <dd>Repeat header lines, one per page of output.</dd>
 <dt><code>k</code><i>&nbsp;spec</i></dt>
-<dd>Specify sorting order. Sorting syntax is [<code>+</code>|<code>&#8211;</code>]<i>key/</i>[,[<code>+</code>|<code>&#8211;</code>]<i>key</i>[,&#8230;]]. Choose a multi-letter key from the <code>STANDARD FORMAT SPECIFIERS</code> section. The &quot;+&quot; is optional since default direction is increasing numerical or lexicographic order. Identical to <code>&#8211;sort</code>.</dd>
+<dd>Specify sorting order. Sorting syntax is [<code>+</code>|<code>--</code>]<i>key/</i>[,[<code>+</code>|<code>--</code>]<i>key</i>[,&#8230;]]. Choose a multi-letter key from the <code>STANDARD FORMAT SPECIFIERS</code> section. The &quot;+&quot; is optional since default direction is increasing numerical or lexicographic order. Identical to <code>--sort</code>.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>Examples:<br/>
  <code>ps jaxkuid,-ppid,+pid</code><br/>
  <code>ps axk comm o comm,args</code><br/>
  <code>ps kstart_time -ef</code></dd></dl>
 </dl>
-<dt><code>&#8211;lines</code><i>&nbsp;n</i></dt>
+<dt><code>--lines</code><i>&nbsp;n</i></dt>
 <dd>Set screen height.</dd>
 <dt><code>n</code></dt>
 <dd>Numeric output for WCHAN and USER (including all types of UID and GID).</dd>
-<dt><code>&#8211;no-headers</code></dt>
-<dd>Print no header line at all. <code>&#8211;no-heading</code> is an alias for this option.</dd>
+<dt><code>--no-headers</code></dt>
+<dd>Print no header line at all. <code>--no-heading</code> is an alias for this option.</dd>
 <dt><code>O</code><i>&nbsp;order</i></dt>
-<dd>Sorting order (overloaded). The BSD <code>O</code> option can act like <code>-O</code> (user-defined output format with some common fields predefined) or can be used to specify sort order. Heuristics are used to determine the behavior of this option. To ensure that the desired behavior is obtained (sorting or formatting), specify the option in some other way (e.g. with <code>-O</code> or <code>&#8211;sort</code>).</dd>
-<dd>For sorting, obsolete BSD <code>O</code> option syntax is <code>O</code>[<code>+</code>|<code>&#8211;</code>]<i>k1</i>[,[<code>+</code>|<code>&#8211;</code>]<i>k2</i>[,&#8230;]]. It orders the processes listing according to the multilevel sort specified by the sequence of one-letter short keys <i>k1</i>,<i>k2</i>, &#8230; described in the <code>OBSOLETE SORT KEYS</code> section below. The&nbsp;&quot;+&quot; is currently optional, merely re-iterating the default direction on a key, but may help to distinguish an <code>O</code> sort from an <code>O</code> format. The &quot;-&quot; reverses direction only on the key it precedes.</dd>
-<dt><code>&#8211;rows</code><i>&nbsp;n</i></dt>
+<dd>Sorting order (overloaded). The BSD <code>O</code> option can act like <code>-O</code> (user-defined output format with some common fields predefined) or can be used to specify sort order. Heuristics are used to determine the behavior of this option. To ensure that the desired behavior is obtained (sorting or formatting), specify the option in some other way (e.g. with <code>-O</code> or <code>--sort</code>).</dd>
+<dd>For sorting, obsolete BSD <code>O</code> option syntax is <code>O</code>[<code>+</code>|<code>--</code>]<i>k1</i>[,[<code>+</code>|<code>--</code>]<i>k2</i>[,&#8230;]]. It orders the processes listing according to the multilevel sort specified by the sequence of one-letter short keys <i>k1</i>,<i>k2</i>, &#8230; described in the <code>OBSOLETE SORT KEYS</code> section below. The&nbsp;&quot;+&quot; is currently optional, merely re-iterating the default direction on a key, but may help to distinguish an <code>O</code> sort from an <code>O</code> format. The &quot;-&quot; reverses direction only on the key it precedes.</dd>
+<dt><code>--rows</code><i>&nbsp;n</i></dt>
 <dd>Set screen height.</dd>
 <dt><code>S</code></dt>
 <dd>Sum up some information, such as CPU usage, from dead child processes into their parent. This is useful for examining a system where a parent process repeatedly forks off short-lived children to do work.</dd>
-<dt><code>&#8211;sort</code><i>&nbsp;spec</i></dt>
-<dd>Specify sorting order. Sorting syntax is [<i>+</i>|<i>&#8211;</i>]<i>key</i>[,[<code>+</code>|<code>&#8211;</code>]<i>key</i>[,&#8230;]]. Choose a multi-letter key from the <code>STANDARD FORMAT SPECIFIERS</code> section. The &quot;+&quot; is optional since default direction is increasing numerical or lexicographic order. Identical to <code>k</code>. For example: <code>ps jax &#8211;sort=uid,-ppid,+pid</code></dd>
+<dt><code>--sort</code><i>&nbsp;spec</i></dt>
+<dd>Specify sorting order. Sorting syntax is [<i>+</i>|<i>&#8211;</i>]<i>key</i>[,[<code>+</code>|<code>--</code>]<i>key</i>[,&#8230;]]. Choose a multi-letter key from the <code>STANDARD FORMAT SPECIFIERS</code> section. The &quot;+&quot; is optional since default direction is increasing numerical or lexicographic order. Identical to <code>k</code>. For example: <code>ps jax --sort=uid,-ppid,+pid</code></dd>
 <dt><code>w</code></dt>
 <dd>Wide output. Use this option twice for unlimited width.</dd>
 <dt><code>-w</code></dt>
 <dd>Wide output. Use this option twice for unlimited width.</dd>
-<dt><code>&#8211;width</code><i>&nbsp;n</i></dt>
+<dt><code>--width</code><i>&nbsp;n</i></dt>
 <dd>Set screen width.</dd></dl>
 <h2>Thread Display</h2>
 <dl>
@@ -242,9 +240,9 @@ description: "ps – report a snapshot of the current processes."
 <dd>Show threads, possibly with SPID column.</dd></dl>
 <h2>Other Information</h2>
 <dl>
-<dt><code>&#8211;help</code><i>&nbsp;section</i></dt>
+<dt><code>--help</code><i>&nbsp;section</i></dt>
 <dd>Print a help message. The <i>section</i> argument can be one of <i>s</i>imple, <i>l</i>ist, <i>o</i>utput, <i>t</i>hreads, <i>m</i>isc, or <i>a</i>ll. The argument can be shortened to one of the underlined letters as in: s|l|o|t|m|a.</dd>
-<dt><code>&#8211;info</code></dt>
+<dt><code>--info</code></dt>
 <dd>Print debugging info.</dd>
 <dt><code>L</code></dt>
 <dd>List all format specifiers.</dd>
@@ -252,7 +250,7 @@ description: "ps – report a snapshot of the current processes."
 <dd>Print the procps-ng version.</dd>
 <dt><code>-V</code></dt>
 <dd>Print the procps-ng version.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Print the procps-ng version.</dd></dl>
 <h2>Notes</h2>
 <p>This <code>ps</code> works by reading the virtual files in /proc. This <code>ps</code> does not need to be setuid kmem or have any privileges to run. Do not give this <code>ps</code> any special permissions. </p>
@@ -264,8 +262,7 @@ description: "ps – report a snapshot of the current processes."
 <h2>Process Flags</h2>
 <p>The sum of these values is displayed in the &quot;F&quot; column, which is provided by the <code>flags</code> output specifier: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1</dt>
 <dd>forked but didn&#8217;t exec</dd>
 <dt>4</dt>
@@ -274,8 +271,7 @@ description: "ps – report a snapshot of the current processes."
 <h2>Process State Codes</h2>
 <p>Here are the different values that the <code>s</code>, <code>stat</code> and <code>state</code> output specifiers (header &quot;STAT&quot; or &quot;S&quot;) will display to describe the state of a process: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>D</dt>
 <dd>uninterruptible sleep (usually IO)</dd>
 <dt>I</dt>
@@ -297,8 +293,7 @@ description: "ps – report a snapshot of the current processes."
 </dl>
 <p> For BSD formats and when the <code>stat</code> keyword is used, additional characters may be displayed: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&lt;</dt>
 <dd>high-priority (not nice to other users)</dd>
 <dt>N</dt>
@@ -313,7 +308,7 @@ description: "ps – report a snapshot of the current processes."
 <dd>is in the foreground process group</dd></dl>
 </dl>
 <h2>Obsolete Sort Keys</h2>
-<p>These keys are used by the BSD <code>O</code> option (when it is used for sorting). The GNU <code>&#8211;sort</code> option doesn&#8217;t use these keys, but the specifiers described below in the <code>STANDARD FORMAT SPECIFIERS</code> section. Note that the values used in sorting are the internal values <code>ps</code> uses and not the &quot;cooked&quot; values used in some of the output format fields (e.g. sorting on tty will sort into device number, not according to the terminal name displayed). Pipe <code>ps</code> output into the <code><a href="/docs/linux/man/1-sort/">sort</a></code>(1) command if you want to sort the cooked values. </p>
+<p>These keys are used by the BSD <code>O</code> option (when it is used for sorting). The GNU <code>--sort</code> option doesn&#8217;t use these keys, but the specifiers described below in the <code>STANDARD FORMAT SPECIFIERS</code> section. Note that the values used in sorting are the internal values <code>ps</code> uses and not the &quot;cooked&quot; values used in some of the output format fields (e.g. sorting on tty will sort into device number, not according to the terminal name displayed). Pipe <code>ps</code> output into the <code><a href="/docs/linux/man/1-sort/">sort</a></code>(1) command if you want to sort the cooked values. </p>
 <table>
 <tr VALIGN=top>
 <td><code>KEY</code></td>
@@ -573,8 +568,8 @@ description: "ps – report a snapshot of the current processes."
 </tr>
 </table>
 <h2>Standard Format Specifiers</h2>
-<p>Here are the different keywords that may be used to control the output format (e.g., with option <code>-o</code>) or to sort the selected processes with the GNU-style <code>&#8211;sort</code> option. </p>
-<p> For example: <code>ps -eo pid,user,args &#8211;sort user</code> </p>
+<p>Here are the different keywords that may be used to control the output format (e.g., with option <code>-o</code>) or to sort the selected processes with the GNU-style <code>--sort</code> option. </p>
+<p> For example: <code>ps -eo pid,user,args --sort user</code> </p>
 <p> This version of <code>ps</code> tries to recognize most of the keywords used in other implementations of <code>ps</code>. </p>
 <p> The following user-defined format specifiers may contain spaces: <code>args</code>, <code>cmd</code>, <code>comm</code>, <code>command</code>, <code>fname</code>, <code>ucmd</code>, <code>ucomm</code>, <code>lstart</code>, <code>bsdstart</code>, <code>start</code>. </p>
 <p> Some keywords may not be available for sorting. </p>
@@ -619,7 +614,7 @@ description: "ps – report a snapshot of the current processes."
 <td><code>args&nbsp;</code></td>
 <td>COMMAND&nbsp;</td>
 <td> command with all its arguments as a string. Modifications to the arguments may be shown. The output in this column may contain spaces. A process marked &lt;defunct&gt; is partly dead, waiting to be fully destroyed by its parent. Sometimes the process args will be unavailable; when this happens, <code>ps</code> will instead print the executable name in brackets. (alias <code>cmd</code>, <code>command</code>). See also the <code>comm</code> format keyword, the <code>-f</code> option, and the <code>c</code> option.<br/>
- When specified last, this column will extend to the edge of the display. If <code>ps</code> can not determine display width, as when output is redirected (piped) into a file or another command, the output width is undefined (it may be 80, unlimited, determined by the <code>TERM</code> variable, and so on). The <code>COLUMNS</code> environment variable or <code>&#8211;cols</code> option may be used to exactly determine the width in this case. The <code>w</code> or <code>-w</code> option may be also be used to adjust width.
+ When specified last, this column will extend to the edge of the display. If <code>ps</code> can not determine display width, as when output is redirected (piped) into a file or another command, the output width is undefined (it may be 80, unlimited, determined by the <code>TERM</code> variable, and so on). The <code>COLUMNS</code> environment variable or <code>--cols</code> option may be used to exactly determine the width in this case. The <code>w</code> or <code>-w</code> option may be also be used to adjust width.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -716,15 +711,15 @@ description: "ps – report a snapshot of the current processes."
 <td><code>class&nbsp;</code></td>
 <td>CLS&nbsp;</td>
 <td> scheduling class of the process. (alias <code>policy</code>, <code>cls</code>). Field&#8217;s possible values are: 
-<p> &#8211;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>not reported</p>
-<p> TS<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_OTHER</p>
-<p> FF<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_FIFO</p>
-<p> RR<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_RR</p>
-<p> B<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_BATCH</p>
-<p> ISO<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_ISO</p>
-<p> IDL<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_IDLE</p>
-<p> DLN<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_DEADLINE</p>
-<p> ?<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>unknown value</p>
+<p> &#8211;<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>not reported</p>
+<p> TS<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_OTHER</p>
+<p> FF<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_FIFO</p>
+<p> RR<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_RR</p>
+<p> B<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_BATCH</p>
+<p> ISO<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_ISO</p>
+<p> IDL<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_IDLE</p>
+<p> DLN<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_DEADLINE</p>
+<p> ?<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>unknown value</p>
 </td>
 </tr>
 <tr VALIGN=top>
@@ -737,15 +732,15 @@ description: "ps – report a snapshot of the current processes."
 <td><code>cls&nbsp;</code></td>
 <td>CLS&nbsp;</td>
 <td> scheduling class of the process. (alias <code>policy</code>, <code>cls</code>). Field&#8217;s possible values are: 
-<p> &#8211;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>not reported</p>
-<p> TS<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_OTHER</p>
-<p> FF<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_FIFO</p>
-<p> RR<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_RR</p>
-<p> B<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_BATCH</p>
-<p> ISO<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_ISO</p>
-<p> IDL<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_IDLE</p>
-<p> DLN<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_DEADLINE</p>
-<p> ?<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>unknown value</p>
+<p> &#8211;<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>not reported</p>
+<p> TS<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_OTHER</p>
+<p> FF<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_FIFO</p>
+<p> RR<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_RR</p>
+<p> B<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_BATCH</p>
+<p> ISO<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_ISO</p>
+<p> IDL<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_IDLE</p>
+<p> DLN<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_DEADLINE</p>
+<p> ?<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>unknown value</p>
 </td>
 </tr>
 <tr VALIGN=top>
@@ -770,7 +765,7 @@ description: "ps – report a snapshot of the current processes."
 <td><code>comm&nbsp;</code></td>
 <td>COMMAND&nbsp;</td>
 <td> command name (only the executable name). Modifications to the command name will not be shown. A process marked &lt;defunct&gt; is partly dead, waiting to be fully destroyed by its parent. The output in this column may contain spaces. (alias <code>ucmd</code>, <code>ucomm</code>). See also the <code>args</code> format keyword, the <code>-f</code> option, and the <code>c</code> option.<br/>
- When specified last, this column will extend to the edge of the display. If <code>ps</code> can not determine display width, as when output is redirected (piped) into a file or another command, the output width is undefined (it may be 80, unlimited, determined by the <code>TERM</code> variable, and so on). The <code>COLUMNS</code> environment variable or <code>&#8211;cols</code> option may be used to exactly determine the width in this case. The <code>w</code>&nbsp;or<code>&nbsp;-w</code> option may be also be used to adjust width.
+ When specified last, this column will extend to the edge of the display. If <code>ps</code> can not determine display width, as when output is redirected (piped) into a file or another command, the output width is undefined (it may be 80, unlimited, determined by the <code>TERM</code> variable, and so on). The <code>COLUMNS</code> environment variable or <code>--cols</code> option may be used to exactly determine the width in this case. The <code>w</code>&nbsp;or<code>&nbsp;-w</code> option may be also be used to adjust width.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -1383,15 +1378,15 @@ description: "ps – report a snapshot of the current processes."
 <td><code>policy&nbsp;</code></td>
 <td>POL&nbsp;</td>
 <td> scheduling class of the process. (alias <code>class</code>, <code>cls</code>). Possible values are: 
-<p> &#8211;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>not reported</p>
-<p> TS<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_OTHER</p>
-<p> FF<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_FIFO</p>
-<p> RR<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_RR</p>
-<p> B<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_BATCH</p>
-<p> ISO<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_ISO</p>
-<p> IDL<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_IDLE</p>
-<p> DLN<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>SCHED_DEADLINE</p>
-<p> ?<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>unknown value</p>
+<p> &#8211;<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>not reported</p>
+<p> TS<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_OTHER</p>
+<p> FF<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_FIFO</p>
+<p> RR<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_RR</p>
+<p> B<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_BATCH</p>
+<p> ISO<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_ISO</p>
+<p> IDL<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_IDLE</p>
+<p> DLN<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>SCHED_DEADLINE</p>
+<p> ?<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>unknown value</p>
 </td>
 </tr>
 <tr VALIGN=top>
@@ -1727,7 +1722,7 @@ description: "ps – report a snapshot of the current processes."
 <tr VALIGN=top>
 <td><code>start&nbsp;</code></td>
 <td>STARTED&nbsp;</td>
-<td> time the command started. If the process was started less than 24 hours ago, the output format is &quot;HH:MM:SS&quot;, else it is &quot;&nbsp;<wbr>&nbsp;Mmm dd&quot; (where Mmm is a three-letter month name). See also <code>lstart</code>, <code>bsdstart</code>, <code>start_time</code>, and <code>stime</code>.
+<td> time the command started. If the process was started less than 24 hours ago, the output format is &quot;HH:MM:SS&quot;, else it is &quot;&nbsp;&nbsp;Mmm dd&quot; (where Mmm is a three-letter month name). See also <code>lstart</code>, <code>bsdstart</code>, <code>start_time</code>, and <code>stime</code>.
 </td>
 </tr>
 <tr VALIGN=top>

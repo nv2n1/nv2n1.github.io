@@ -10,7 +10,7 @@ description: "rngtest – Check the randomness of data using FIPS 140-2 tests"
 
 <p> rngtest &#8211; Check the randomness of data using FIPS 140-2 tests</p>
 <h2>SYNOPSIS</h2>
-<p> <code>rngtest</code> [<code>-c</code> <i>n</i> | <code>&#8211;blockcount=</code><i>n</i>] [<code>-b</code> <i>n</i> | <code>&#8211;blockstats=</code><i>n</i>] [<code>-t</code> <i>n</i> | <code>&#8211;timedstats=</code><i>n</i>] [<code>-p</code> | <code>&#8211;pipe</code>] [<code>-?</code>] [<code>&#8211;help</code>] [<code>-V</code>] [<code>&#8211;version</code>] </p>
+<p> <code>rngtest</code> [<code>-c</code> <i>n</i> | <code>--blockcount=</code><i>n</i>] [<code>-b</code> <i>n</i> | <code>--blockstats=</code><i>n</i>] [<code>-t</code> <i>n</i> | <code>--timedstats=</code><i>n</i>] [<code>-p</code> | <code>--pipe</code>] [<code>-?</code>] [<code>--help</code>] [<code>-V</code>] [<code>--version</code>] </p>
 <h2>DESCRIPTION</h2>
 <p> <i>rngtest</i> works on blocks of 20000 bits at a time, using the FIPS 140-2 (errata of 2001-10-10) tests to verify the randomness of the block of data. </p>
 <p> It takes input from <i>stdin</i>, and outputs statistics to <i>stderr</i>, optionally echoing blocks that passed the FIPS tests to <i>stdout</i> (when operating in <i>pipe mode</i>). Errors are sent to <i>stderr</i>. </p>
@@ -18,17 +18,17 @@ description: "rngtest – Check the randomness of data using FIPS 140-2 tests"
 <p> Statistics are dumped to <i>stderr</i> when the program exits. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-p</code>, <code>&#8211;pipe</code></dt>
+<dt><code>-p</code>, <code>--pipe</code></dt>
 <dd> Enable <i>pipe mode</i>. All data blocks that pass the FIPS tests are echoed to <i>stdout</i>, and <i>rngtest</i> operates in silent mode.</dd>
-<dt><code>-c</code> <i>n</i>, <code>&#8211;blockcount=</code><i>n</i> (default: 0)</dt>
+<dt><code>-c</code> <i>n</i>, <code>--blockcount=</code><i>n</i> (default: 0)</dt>
 <dd> Exit after processing n input blocks, if n is not zero.</dd>
-<dt><code>-b</code> <i>n</i>, <code>&#8211;blockstats=</code><i>n</i> (default: 0)</dt>
+<dt><code>-b</code> <i>n</i>, <code>--blockstats=</code><i>n</i> (default: 0)</dt>
 <dd> Dump statistics every n blocks, if n is not zero.</dd>
-<dt><code>-t</code> <i>n</i>, <code>&#8211;timedstats=</code><i>n</i> (default: 0)</dt>
+<dt><code>-t</code> <i>n</i>, <code>--timedstats=</code><i>n</i> (default: 0)</dt>
 <dd> Dump statistics every n seconds, if n is not zero.</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Give a short summary of all program options.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print program version </dd>
 </dl>
 <h2>STATISTICS</h2>
@@ -38,16 +38,11 @@ description: "rngtest – Check the randomness of data using FIPS 140-2 tests"
 <h2>EXIT STATUS</h2>
 <dl>
 <dt><code>0</code> if no errors happen, and no blocks fail the FIPS tests.</dt>
-<dd>
-</dd><dt><code>1</code> if no errors happen, but at least one block fails the FIPS tests.</dt>
-<dd>
-</dd><dt><code>10</code> if there are problems with the parameters.</dt>
-<dd>
-</dd><dt><code>11</code> if an input/output error happens.</dt>
-<dd>
-</dd><dt><code>12</code> if an operating system or resource starvation error happens.</dt>
-<dd>
-</dd></dl>
+<dt><code>1</code> if no errors happen, but at least one block fails the FIPS tests.</dt>
+<dt><code>10</code> if there are problems with the parameters.</dt>
+<dt><code>11</code> if an input/output error happens.</dt>
+<dt><code>12</code> if an operating system or resource starvation error happens.</dt>
+</dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/4-random/">random</a>(4), <a href="/docs/linux/man/8-rngd/">rngd</a>(8)</p>
 <dl>

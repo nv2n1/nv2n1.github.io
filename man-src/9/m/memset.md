@@ -13,8 +13,7 @@ description: "memset – Fill a region of memory with the given value"
 <h2>Arguments</h2>
 <p><i>s</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to the start of the area.</dd></dl>
+<dd>Pointer to the start of the area.</dd></dl>
 <p> <i>c</i></p>
 <dl>
 <dd>The byte to fill the area with</dd></dl>

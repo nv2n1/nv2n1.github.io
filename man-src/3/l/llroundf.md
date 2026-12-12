@@ -23,8 +23,7 @@ long long llroundl(long double x);
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> All functions shown above:</p>
 <dl>
-<dt>
-</dt><dd> _ISOC99_SOURCE || _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L</dd></dl>
+<dd> _ISOC99_SOURCE || _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> These functions round their argument to the nearest integer value, rounding halfway cases away from zero, regardless of the current rounding direction (see <code><a href="/docs/linux/man/3-fenv/">fenv</a></code>(3)). </p>
 <p> Note that unlike the <code><a href="/docs/linux/man/3-round/">round</a></code>(3) and <code><a href="/docs/linux/man/3-ceil/">ceil</a></code>(3), functions, the return type of these functions differs from that of their arguments.</p>

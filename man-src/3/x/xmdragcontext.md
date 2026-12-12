@@ -686,8 +686,7 @@ description: "XmDragContext — The DragContext widget class"
 <dt><code>XmNblendModel</code></dt>
 <dd>Specifies which combination of DragIcons are blended to produce a drag-over visual.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmBLEND_ALL</code></dt>
 <dd>Blends all three DragIcons: the source, state and operation icons. The icons are layered from top to bottom with the operation icon on top and the source icon on the bottom. The hotspot is derived from the state icon.</dd>
 <dt><code>XmBLEND_STATE_SOURCE</code></dt>
@@ -1307,8 +1306,7 @@ description: "XmDragContext — The DragContext widget class"
 <dd>If the toolkit has just called a DropSite&#8217;s <code>XmNdragProc</code>, the toolkit initializes <code>dropSiteStatus</code> to the value of the <code>dropSiteStatus</code> member of the <code>XmDragProcCallbackStruct</code> at the time the DropSite&#8217;s <code>XmNdragProc</code> returns.</dd>
 <dd>If the toolkit has not called an <code>XmNdragProc</code>, it initializes <code>dropSiteStatus</code> as follows: the toolkit initializes <code>dropSiteStatus</code> to <code>XmNO_DROP_SITE</code> if the pointer is over an inactive drop site or is not over a drop site. The toolkit initializes <code>dropSiteStatus</code> to <code>XmDROP_SITE_VALID</code> if all the following conditions are met:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>The pointer is over an active drop site.</dd>
 <dt> &bull;</dt>
@@ -1354,8 +1352,7 @@ description: "XmDragContext — The DragContext widget class"
 <dt><code>completionStatus</code></dt>
 <dd>An IN/OUT member that indicates the status of the drop action. After the last callback procedure has returned, the final value of this member determines what visual transition effects will be applied. There are two values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmDROP_SUCCESS</code></dt>
 <dd>The drop was successful.</dd>
 <dt><code>XmDROP_FAILURE</code></dt>
@@ -1484,8 +1481,7 @@ description: "XmDragContext — The DragContext widget class"
 <dd>If the toolkit has just called a DropSite&#8217;s <code>XmNdragProc</code>, the toolkit initializes <code>dropSiteStatus</code> to the value of the <code>dropSiteStatus</code> member of the <code>XmDragProcCallbackStruct</code> at the time the DropSite&#8217;s <code>XmNdragProc</code> returns.</dd>
 <dd>If the toolkit has not called an <code>XmNdragProc</code> it initializes <code>dropSiteStatus</code> to <code>XmNO_DROP_SITE</code> if the pointer is over an inactive drop site or is not over a drop site. The toolkit initializes <code>dropSiteStatus</code> to <code>XmDROP_SITE_VALID</code> if all the following conditions are met:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>The pointer is over an active drop site</dd>
 <dt> &bull;</dt>

@@ -64,8 +64,7 @@ int
 <dt><code>TK_ARGV_FUNC</code></dt>
 <dd>For this kind of argument, <i>src</i> is treated as the address of a procedure, which is invoked to process the following argument. The procedure should have the following structure:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dd>
 <pre>int
 <i>func</i>(<i>dst</i>, <i>key</i>, <i>nextArg</i>)
@@ -79,8 +78,7 @@ int
 <dt><code>TK_ARGV_GENFUNC</code></dt>
 <dd>This form provides a more general procedural escape. It treats <i>src</i> as the address of a procedure, and passes that procedure all of the remaining arguments. The procedure should have the following form:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dd>
 <pre>int
 <i>genfunc</i>(dst, interp, key, argc, argv)

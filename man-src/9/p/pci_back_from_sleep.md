@@ -4,6 +4,7 @@ name: "pci_back_from_sleep"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_back_from_sleep/"
+description: "pci_back_from_sleep - turn PCI device on during system-wide transition into working state"
 ---
 
 pci_back_from_sleep - turn PCI device on during system-wide transition into working state
@@ -15,7 +16,7 @@ pci_back_from_sleep - turn PCI device on during system-wide transition into work
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>Device to handle.</dd></dl>
+<dl><dd>Device to handle.</dd></dl>
 
 <h2>Description</h2>
 

@@ -4,6 +4,7 @@ name: "dev_put"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_put/"
+description: "dev_put - release reference to device"
 ---
 
 dev_put - release reference to device
@@ -15,7 +16,7 @@ dev_put - release reference to device
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
 
 <h2>Description</h2>
 

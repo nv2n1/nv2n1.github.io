@@ -15,24 +15,24 @@ description: "sg_read_block_limits – send SCSI READ BLOCK LIMITS command"
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>output the usage message then exit.</dd>
-<dt><code>-H</code>, <code>&#8211;hex</code></dt>
+<dt><code>-H</code>, <code>--hex</code></dt>
 <dd>output response in hex (rather than decode it).</dd>
-<dt><code>-r</code>, <code>&#8211;raw</code></dt>
+<dt><code>-r</code>, <code>--raw</code></dt>
 <dd>output response in binary to stdout.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase the level of verbosity, (i.e. debug output).</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print the version string and then exit.</dd></dl>
 <h2>Exit Status</h2>
 <p>The exit status of sg_read_block_limits is 0 when it is successful. Otherwise see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p>
 <h2>Examples</h2>
 <p>It is usually okay to use no options. Here is an invocation (on the first line following the &quot;#&quot; command prompt) followed by some typical output: </p>
-<p>#&nbsp;<wbr>sg_read_block_limits&nbsp;<wbr>/dev/st0<br/>
+<p>#&nbsp;sg_read_block_limits&nbsp;/dev/st0<br/>
  Read Block Limits results: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Minimum block size: 1 byte(s) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Maximum block size: 16777215 byte(s), 16383 KB, 15 MB</p>
+<p>&nbsp;&nbsp;Minimum block size: 1 byte(s) </p>
+<p>&nbsp;&nbsp;Maximum block size: 16777215 byte(s), 16383 KB, 15 MB</p>
 <h2>Authors</h2>
 <p>Written by Douglas Gilbert.</p>
 <h2>Reporting Bugs</h2>

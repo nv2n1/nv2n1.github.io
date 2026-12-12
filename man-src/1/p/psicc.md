@@ -20,10 +20,8 @@ description: "psicc – little cms PostScript converter."
 <dt><code>-i&nbsp;</code><i>profile</i></dt>
 <dd> Input profile: Generates Color Space Array (CSA).</dd>
 <dt><code>-o&nbsp;</code><i>profile</i></dt>
-<dd>
-</dd><dt>Output profile: Generates Color Rendering Dictionary(CRD).</dt>
-<dd>
-</dd><dt><code>-t &lt;0,1,2,3&gt;</code></dt>
+<dt>Output profile: Generates Color Rendering Dictionary(CRD).</dt>
+<dt><code>-t &lt;0,1,2,3&gt;</code></dt>
 <dd> Intent (0=Perceptual, 1=Colorimetric, 2=Saturation, 3=Absolute).</dd>
 <dt><code>-u </code></dt>
 <dd> Do NOT generate resource name on CRD.</dd></dl>

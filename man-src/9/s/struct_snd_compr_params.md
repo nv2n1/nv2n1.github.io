@@ -4,6 +4,7 @@ name: "struct_snd_compr_params"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_snd_compr_params/"
+description: "struct_snd_compr_params - compressed stream params"
 ---
 
 struct_snd_compr_params - compressed stream params

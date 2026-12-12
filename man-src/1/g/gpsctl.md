@@ -11,7 +11,7 @@ description: "gpsctl – control the modes of a GPS"
 <p> gpsctl - control the modes of a GPS </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt><code>gpsctl</code> [-h] [-b | -n] [-x&nbsp;<wbr><i>control</i>] [-e] [-f] [-l] [-s&nbsp;<wbr><i>speed</i>] [-t&nbsp;<wbr><i>devicetype</i>] [-D&nbsp;<wbr><i>debuglevel</i>] [-V] [<i>serial-port</i>] </dt>
+<dt><code>gpsctl</code> [-h] [-b | -n] [-x&nbsp;<i>control</i>] [-e] [-f] [-l] [-s&nbsp;<i>speed</i>] [-t&nbsp;<i>devicetype</i>] [-D&nbsp;<i>debuglevel</i>] [-V] [<i>serial-port</i>] </dt>
 </dl>
 <h2>DESCRIPTION</h2>
 <dd> <p> gpsctl can switch a dual-mode GPS between NMEA and vendor-binary modes. It can also be used to set the device baudrate. Note: Not all devices have these capabilities. </p>

@@ -20,8 +20,7 @@ description: "connmark – netfilter connmark retriever action"
 <dt><i>CONTROL</i></dt>
 <dd>How to continue after executing this action.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>reclassify</code></dt>
 <dd>Restarts classification by jumping back to the first filter attached to this action&#8217;s parent.</dd>
 <dt><code>pipe</code></dt>

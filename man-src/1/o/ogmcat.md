@@ -15,21 +15,21 @@ description: "ogmcat – Concatenate several OGG/OGM files into one big OGG/OGM 
 <p> <code>ogmcat does NOT work at the moment. It is work in progress. I included it just out of laziness (otherwise I&#8217;d have to remove it from the Makefile/configure stuff prior to releasing this version).</code> </p>
 <p> <code>ogmcat</code> can be used to concatenate several OGG/OGM files into one big file if they are of the same type. For a more in-depth description refer to the <code>LIMITATIONS</code> section.</p>
 <dl>
-<dt><code>-o</code>, <code>&#8211;output</code> <i>outname</i></dt>
+<dt><code>-o</code>, <code>--output</code> <i>outname</i></dt>
 <dd> Output to &#8216;<i>outname</i>&#8216;.</dd>
 <dt>inname1</dt>
 <dd> Use &#8216;<i>inname1</i>&#8216;, &#8216;<i>inname2</i>&#8216; etc as the sources.</dd>
-<dt><code>-m</code>, <code>&#8211;manualsync</code> <i>n</i></dt>
+<dt><code>-m</code>, <code>--manualsync</code> <i>n</i></dt>
 <dd> Specifies a manual sync value in ms that will be added to each stream&#8217;s presentation timestamps along with the value calculated by the chosen sync algorithm (see the <code>-s</code> option). This option can be used for each input file although it has no effect if used for the first one as well.</dd>
-<dt><code>-s</code>, <code>&#8211;sync</code> <i>nr</i></dt>
+<dt><code>-s</code>, <code>--sync</code> <i>nr</i></dt>
 <dd> Uses sync mode <i>nr</i>. Valid values are 0 &#8211; 4. The default value is shown on <code>ogmcat</code>&#8216;s help screen.</dd>
-<dt><code>-n</code>, <code>&#8211;nosafetychecks</code></dt>
+<dt><code>-n</code>, <code>--nosafetychecks</code></dt>
 <dd> Disable the safety checks made prior to the concatenating. The resulting file may be unplayable. See the <code>LIMITATIONS</code> section for further details.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Be verbose and show each OGG packet. Can be used twice to increase verbosity.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show this help.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Show version information.</dd></dl>
 <h2>LIMITATIONS</h2>
 <p> Concatenating streams is difficult at the best and might even be impossible. Therefore <code>ogmcat</code> makes very strict comparisons between the streams contained in the input files. The checks done include:</p>

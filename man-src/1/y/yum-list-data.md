@@ -69,20 +69,16 @@ description: "yum list data plugin"
 <h2>EXAMPLES</h2>
 <p> To list all the groups that have an update, along with the number of packages in each group, use:</p>
 <dl>
-<dt>
-</dt><dd> yum list-rpm-groups updates</dd></dl>
+<dd> yum list-rpm-groups updates</dd></dl>
 <p> To list all the committers to packages that have yum in their name, use:</p>
 <dl>
-<dt>
-</dt><dd> yum list-committers &#8216;yum*&#8217;</dd></dl>
+<dd> yum list-committers &#8216;yum*&#8217;</dd></dl>
 <p> To list ranges of the sizes of packages installed or available, use:</p>
 <dl>
-<dt>
-</dt><dd> yum list-package-sizes</dd></dl>
+<dd> yum list-package-sizes</dd></dl>
 <p> To list yum groups that have an update, use:</p>
 <dl>
-<dt>
-</dt><dd> yum list-groups </dd>
+<dd> yum list-groups </dd>
 </dl>
 <h2>SEE ALSO</h2>
 <pre>

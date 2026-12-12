@@ -5,6 +5,7 @@ name: "certmaster-ca"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-certmaster-ca/"
+description: "certmaster-ca -- signs certificate requests gathered by certmaster."
 ---
 
 certmaster-ca -- signs certificate requests gathered by certmaster. 

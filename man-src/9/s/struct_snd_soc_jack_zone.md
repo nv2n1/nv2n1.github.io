@@ -4,6 +4,7 @@ name: "struct_snd_soc_jack_zone"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_snd_soc_jack_zone/"
+description: "struct_snd_soc_jack_zone - Describes voltage zones of jack detection"
 ---
 
 struct_snd_soc_jack_zone - Describes voltage zones of jack detection

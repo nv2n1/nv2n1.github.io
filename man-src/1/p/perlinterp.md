@@ -5,6 +5,7 @@ name: "perlinterp"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlinterp/"
+description: "perlinterp - An overview of the Perl interpreter"
 ---
 
 perlinterp - An overview of the Perl interpreter 
@@ -563,12 +564,7 @@ XPUSHn(value);
 
 
 <dt><a HREF="#lbAK">OP TREES</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAL">STACKS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAP">MILLIONS OF MACROS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAQ">FURTHER READING</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAL">STACKS</a>
+</dt><dt><a HREF="#lbAP">MILLIONS OF MACROS</a>
+</dt><dt><a HREF="#lbAQ">FURTHER READING</a>
+</dt></dl>

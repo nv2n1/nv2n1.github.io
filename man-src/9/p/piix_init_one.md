@@ -13,8 +13,7 @@ description: "piix_init_one – Register PIIX ATA PCI device with kernel service
 <h2>Arguments</h2>
 <p><i>pdev</i></p>
 <dl>
-<dd>
-</dd><dd>PCI device to register</dd></dl>
+<dd>PCI device to register</dd></dl>
 <p> <i>ent</i></p>
 <dl>
 <dd>Entry in piix_pci_tbl matching with <i>pdev</i></dd></dl>

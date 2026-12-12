@@ -20,12 +20,10 @@ description: "NVIDIA – manual page for NVIDIA Texture Tools – Copyright NVID
 <dd> Gamma correction (default = 2.2)</dd>
 <dt><code>-f</code> filter</dt>
 <dd> One of the following: (default = &#8216;box&#8217;)</dd>
-<dt>
-</dt><dd> * box * triangle * quadratic * bspline * mitchell * lanczos * kaiser</dd>
+<dd> * box * triangle * quadratic * bspline * mitchell * lanczos * kaiser</dd>
 <dt><code>-w</code> mode</dt>
 <dd> One of the following: (default = &#8216;mirror&#8217;)</dd>
-<dt>
-</dt><dd> * mirror * repeat * clamp</dd></dl>
+<dd> * mirror * repeat * clamp</dd></dl>
 <p> usage: nvzoom [options] input [output]</p>
 <dl>
 <dt><code>-s</code> scale</dt>
@@ -34,10 +32,8 @@ description: "NVIDIA – manual page for NVIDIA Texture Tools – Copyright NVID
 <dd> Gamma correction (default = 2.2)</dd>
 <dt><code>-f</code> filter</dt>
 <dd> One of the following: (default = &#8216;box&#8217;)</dd>
-<dt>
-</dt><dd> * box * triangle * quadratic * bspline * mitchell * lanczos * kaiser</dd>
+<dd> * box * triangle * quadratic * bspline * mitchell * lanczos * kaiser</dd>
 <dt><code>-w</code> mode</dt>
 <dd> One of the following: (default = &#8216;mirror&#8217;)</dd>
-<dt>
-</dt><dd> * mirror * repeat * clamp </dd>
+<dd> * mirror * repeat * clamp </dd>
 </dl>

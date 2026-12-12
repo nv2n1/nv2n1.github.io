@@ -68,17 +68,17 @@ This is a RandomAccessIterator if W models _Advanceable, a BidirectionalIterator
 <p>&nbsp;std::ranges::iota_view::iterator::operator++ </p>
 <p>constexpr iterator&amp; operator++() </p>
 <p>Equivalent to </p>
-<p>&nbsp;<wbr>&nbsp;++value_;<br/>
-&nbsp;<wbr>&nbsp;return *this; </p>
+<p>&nbsp;&nbsp;++value_;<br/>
+&nbsp;&nbsp;return *this; </p>
 <p>&nbsp;std::ranges::iota_view::iterator::operator&#8211; </p>
 <p>constexpr iterator&amp; operator&#8211;() requires _Decrementable&lt;W&gt;; </p>
 <p>Equivalent to </p>
-<p>&nbsp;<wbr>&nbsp;&#8211;value_;<br/>
-&nbsp;<wbr>&nbsp;return *this; </p>
+<p>&nbsp;&nbsp;&#8211;value_;<br/>
+&nbsp;&nbsp;return *this; </p>
 <p>&nbsp;std::ranges::iota_view::iterator::operator[] </p>
 <p>constexpr W operator[](difference_type n) const requires _Advanceable&lt;W&gt;; </p>
 <p>Equivalent to </p>
-<p>&nbsp;<wbr>&nbsp;return value_­ + n; </p>
+<p>&nbsp;&nbsp;return value_­ + n; </p>
 <p>Other members as expected of an iterator. </p>
 <p>&nbsp;std::ranges::iota_view::sentinel </p>
 <p>template&lt;class W, class Bound&gt;<br/>
@@ -115,5 +115,5 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;1 2 3 4 5 6 7 8 9<br/>
-&nbsp;<wbr>&nbsp;1 2 3 4 5 6 7 8 9</p>
+<p>&nbsp;&nbsp;1 2 3 4 5 6 7 8 9<br/>
+&nbsp;&nbsp;1 2 3 4 5 6 7 8 9</p>

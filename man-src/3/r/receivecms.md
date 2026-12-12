@@ -4,6 +4,7 @@ name: "receivecms"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-receivecms/"
+description: "QuantLib::MakeCms - helper class for instantiating CMS"
 ---
 
 QuantLib::MakeCms - helper class for instantiating CMS 

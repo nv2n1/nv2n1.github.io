@@ -10,12 +10,11 @@ description: "rio_get_host_deviceid_lock – Reads the Host Device ID Lock CSR o
 <p>rio_get_host_deviceid_lock &#8211; Reads the Host Device ID Lock CSR on a device</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>u16 rio_get_host_deviceid_lock(struct rio_mport&nbsp;<wbr>*&nbsp;<wbr></code><i>port</i><code>, u8&nbsp;<wbr></code><i>hopcount</i><code>);</code></dt></dl>
+<dt> <code>u16 rio_get_host_deviceid_lock(struct rio_mport&nbsp;*&nbsp;</code><i>port</i><code>, u8&nbsp;</code><i>hopcount</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>port</i></p>
 <dl>
-<dd>
-</dd><dd>Master port to send transaction</dd></dl>
+<dd>Master port to send transaction</dd></dl>
 <p> <i>hopcount</i></p>
 <dl>
 <dd>Number of hops to the device</dd></dl>

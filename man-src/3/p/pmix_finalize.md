@@ -4,6 +4,7 @@ name: "pmix_finalize"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-pmix_finalize/"
+description: "PMIx_Finalize - Finalize the PMIx Client"
 ---
 
 PMIx_Finalize - Finalize the PMIx Client

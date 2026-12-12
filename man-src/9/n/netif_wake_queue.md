@@ -4,6 +4,7 @@ name: "netif_wake_queue"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netif_wake_queue/"
+description: "netif_wake_queue - restart transmit"
 ---
 
 netif_wake_queue - restart transmit
@@ -15,7 +16,7 @@ netif_wake_queue - restart transmit
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
 
 <h2>Description</h2>
 

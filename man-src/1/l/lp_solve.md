@@ -158,8 +158,7 @@ description: "lp_solve – a mixed integer linear programming (MILP) solver"
 <dt><code>-wbas</code><i> filename</i></dt>
 <dd> After solving the LP model, writes a basis file in MPS format. This file can be read back using <code>-rbas</code>. </dd>
 <dl>
-<dt>
-</dt><dd> Available options:</dd>
+<dd> Available options:</dd>
 <dl>
 <dt><code>0</code></dt>
 <dd> no crash basis (default).</dd>
@@ -198,8 +197,7 @@ description: "lp_solve – a mixed integer linear programming (MILP) solver"
 <dt><code>-B</code><i>rule</i></dt>
 <dd> Sets a branch and bound rule to use. The default rules are: <code>-B5 -Bg -Bd -Bc</code> </dd>
 <dl>
-<dt>
-</dt><dd> These rules are mutually exclusive:</dd>
+<dd> These rules are mutually exclusive:</dd>
 <dl>
 <dt><code>0</code></dt>
 <dd> select lowest indexed non-integer column.</dd>
@@ -291,8 +289,7 @@ description: "lp_solve – a mixed integer linear programming (MILP) solver"
 <dt><code>-piv</code><i>rule</i></dt>
 <dd> Sets a simplex pivot rule or mode to use. The default rules are: <code>-piv2 -piva</code> </dd>
 <dl>
-<dt>
-</dt><dd> These rules are mutually exclusive:</dd>
+<dd> These rules are mutually exclusive:</dd>
 <dl>
 <dt><code>0</code></dt>
 <dd> select first.</dd>
@@ -324,8 +321,7 @@ description: "lp_solve – a mixed integer linear programming (MILP) solver"
 <dt><code>-degen</code><i>option</i></dt>
 <dd> Specifies if special handling must be done to reduce degeneracy/cycling while solving. The default options are: <code>-degenf</code> <code>-degens</code>. </dd>
 <dl>
-<dt>
-</dt><dd> Available options:</dd>
+<dd> Available options:</dd>
 <dl>
 <dt><code>c</code></dt>
 <dd> ColumnCheck</dd>
@@ -354,8 +350,7 @@ description: "lp_solve – a mixed integer linear programming (MILP) solver"
 <dt><code>-presolve</code>[<i>option</i>]</dt>
 <dd> Enables a presolve option. These options attempt to speed up calculations by simplifying the model before solving it. Any of these options can be combined together. If <i>option</i> is not specified, row and column presolving is enabled (as if <code>-presolverow -presolvecol</code> had been used). The default not to presolve. </dd>
 <dl>
-<dt>
-</dt><dd> Available options:</dd>
+<dd> Available options:</dd>
 <dl>
 <dt><code>row</code></dt>
 <dd> Rows &#8211; presolve rows.</dd>
@@ -397,8 +392,7 @@ description: "lp_solve – a mixed integer linear programming (MILP) solver"
 <dt><code>-s</code>[<i>mode</i>] [<i>scalelimit</i>]</dt>
 <dd> Sets the scaling algorithm and/or scaling limit to use. <i>scalelimit</i> can only be specified when using the mutually exclusive integer modes. Omitting <i>mode</i> is the equivalent of using <code>-s4</code>. The default algorithm and limit is: <code>-s1 5 -si -se</code> </dd>
 <dl>
-<dt>
-</dt><dd> These rules are mutually exclusive:</dd>
+<dd> These rules are mutually exclusive:</dd>
 <dl>
 <dt><code>0</code></dt>
 <dd> no scaling.</dd>

@@ -31,7 +31,7 @@ description: "makemime – Create MIME-formatted messages"
 <p> Multiple files are formatted as a single message MIME message in two steps: first, by creating a MIME section for each file; and then creating a single MIME section that contains other MIME sections. A &quot;multipart/mixed&quot; MIME section contains a collection of MIME sections that represent different objects, attached together. A &quot;multipart/alternative&quot; MIME section contains a collection of MIME sections which are alternative representations of the same object, such as an HTML and a plain text version of the same message. Other &quot;multipart&quot; MIME sections also exist, and their usage is defined by their respective RFCs.</p>
 <h3>Creating a single MIME section</h3>
 <dl>
-<dt> <code>makemime</code> {-c&nbsp;<wbr>&quot;<i>type</i>&quot;} [-e&nbsp;<wbr>&quot;<i>encoding</i>&quot;] [-o&nbsp;<wbr><i>outputfile</i>] [-C&nbsp;<wbr>&quot;<i>charset</i>&quot;] [-N&nbsp;<wbr>&quot;<i>name&quot;</i>] [-a&nbsp;<wbr>&quot;<i>header: value&quot;</i>&#8230;] {<i>filename</i>}</dt></dl>
+<dt> <code>makemime</code> {-c&nbsp;&quot;<i>type</i>&quot;} [-e&nbsp;&quot;<i>encoding</i>&quot;] [-o&nbsp;<i>outputfile</i>] [-C&nbsp;&quot;<i>charset</i>&quot;] [-N&nbsp;&quot;<i>name&quot;</i>] [-a&nbsp;&quot;<i>header: value&quot;</i>&#8230;] {<i>filename</i>}</dt></dl>
 <dd>The <code>-c</code> option reads filename, encodes it appropriately, adds the &quot;Content-Type: <i>type</i>&quot; and &quot;Content-Transfer-Encoding:&quot; MIME headers, then writes the result to standard output. type can be any valid MIME type, except for multipart. Setting filename to &quot;-&quot; reads from standard input. Setting filename to &quot;&amp;<i>n</i>&quot; reads from file descriptor #<i>n</i>. </dd>
 <p> The <code>-C</code> option sets the MIME charset attribute for text/plain content. The <code>-N</code> option sets the name attribute for Content-Type:. </p>
 <p> <i>encoding</i> argument should be specified. It&#8217;s more efficient to do so. <i>encoding</i> must be one of the following: 7bit, 8bit, quoted-printable, or base64. </p>
@@ -41,20 +41,19 @@ description: "makemime – Create MIME-formatted messages"
 <p> <code>makemime</code> does not generate any other headers. Particularly, the &quot;Mime-Version:&quot; header is required for MIME-formatted E-mail messages. Additional headers are specified by the <code>-a</code> option, which may be used multiple times to insert multiple headers. <code>makemime</code> doesn&#8217;t do anything with them except to insert the headers into the generated MIME section. </p>
 <p> Note that &quot;Mime-Version:&quot; is only required for the top level MIME section. This header is not required for individual MIME sections that are later combined into a multipart MIME collection. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
   <code>Note</code>  </dd>
 <p> The <code>-c</code> option must occur listed first, the remaining options must follow the <code>-c</code> option. </p>
 </dl>
 <h3>Creating a multipart MIME collection</h3>
 <dl>
-<dt> <code>makemime</code> {-m&nbsp;<wbr>&quot;multipart/<i>type</i>&quot;} [-e&nbsp;<wbr>&quot;<i>encoding</i>&quot;] [-o&nbsp;<wbr><i>outputfile</i>] [-a&nbsp;<wbr>&quot;<i>header: value&quot;</i>&#8230;] {<i>filename</i>}</dt></dl>
+<dt> <code>makemime</code> {-m&nbsp;&quot;multipart/<i>type</i>&quot;} [-e&nbsp;&quot;<i>encoding</i>&quot;] [-o&nbsp;<i>outputfile</i>] [-a&nbsp;&quot;<i>header: value&quot;</i>&#8230;] {<i>filename</i>}</dt></dl>
 <dd>The <code>-m</code> option is identical to the <code>-c</code> option, except for three differences. </dd>
 <p> <i>type</i> must be either &quot;multipart/mixed&quot;, &quot;multipart/alternative&quot;, or some other MIME multipart content type. Additionally, &quot;<i>encoding</i>&quot; can only be &quot;7bit&quot; or &quot;8bit&quot;, and will default to &quot;8bit&quot; if not specified. Finally, filename must be a MIME-formatted section, NOT a regular file. Usually filename is created by a previous invocation of <code>makemime</code> (it can also be a pipe, like the <code>-c</code> option), but it can be created via any other means. </p>
 <p> The <code>-m</code> option creates an initial multipart MIME collection, that contains only one MIME section, taken from filename. The collection is written to standard output, or the pipe or to <i>outputfile</i>.</p>
 <h3>Creating a multipart MIME section</h3>
 <dl>
-<dt> <code>makemime</code> {-j&nbsp;<wbr><i>file1</i>&quot;} [-o&nbsp;<wbr><i>outputfile</i>] {<i>file2</i>}</dt></dl>
+<dt> <code>makemime</code> {-j&nbsp;<i>file1</i>&quot;} [-o&nbsp;<i>outputfile</i>] {<i>file2</i>}</dt></dl>
 <dd>This option adds a MIME section to an existing MIME collection. <i>file1</i> must be a MIME collection that was previously created by the <code>-m</code> option. <i>file2</i> must be a MIME section that was previously created by the <code>-c</code> option. The <code>-j</code> options adds the MIME section in <i>file2</i> to the MIME collection in <i>file1</i>. The result is written to standard output or to <i>outputfile</i>. </dd>
 <p> <i>file1</i> and/or <i>file2</i> may be &quot;@&amp;<i>n</i>&quot; which reads from file descriptor #<i>n</i>. The <i>outputfile</i> may also specify a file descriptor. </p>
 <p> <i>file1</i> and <i>file2</i> should ideally be created by <code>makemime</code> as well. It&#8217;s also possible to use MIME-formatted files created by other software, but with some degree of care. <code>makemime</code> is not intended to be a MIME parser, but a MIME generator. However some amount of MIME parsing is necessary to append a MIME section to an existing MIME collection. <code>makemime</code>&#8216;s parsing is sufficient for appending a new section to a MIME collection, as long as the MIME headers in the MIME collections are straightforward. Very convoluted MIME headers may confuse <code>makemime</code>, and it may not be able to handle them.</p>
@@ -64,8 +63,7 @@ description: "makemime – Create MIME-formatted messages"
 <p> 2. Create a MIME collection consisting of the MIME section generated in step one, plus additional MIME sections containing other attachments. </p>
 <p> For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # Take two files containing the text and the html version of a message, and
 # add MIME headers to them.
@@ -90,8 +88,7 @@ makemime -j tmp.mm1 -o output.msg tmp2.gif
 <p> This can be done manually, by hand. It is also possible to have <code>makemime</code> do this automatically. <code>makemime</code> will set up these pipes and run multiple instances of itself to create a single MIME collection, with multiple attachments of complexity limited only by your system&#8217;s limit on the maximum number of open files and pipes. </p>
 <p> Any file that&#8217;s read by the <code>-c</code>, <code>-m</code>, and <code>-j</code> options ( <code>-o</code> specifies a file to create, and doesn&#8217;t count) may be replaced by a single argument containing a left parenthesis, additional options, then a single argument containing a right parenthesis. A single invocation of <code>makemime</code> can only use one <code>-c</code>, <code>-m</code>, or <code>-j</code> option. However, another <code>-c</code>, <code>-m</code>, or <code>-j</code> option may be specified inside the left and the right parenthesis, and its output is used in place of the file it replaced. In the previous example the third and the fourth invocation of <code>makemime</code> can be replaced with the following command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 makemime -j \(                                           \
                -m &quot;multipart/alternative&quot;                \
@@ -102,8 +99,7 @@ makemime -j \(                                           \
 </dd></dl>
 <p> Note that the parenthesis must be backslashed, to avoid their special meaning to the shell. An equivalent argument file would have the following contents: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 -j
    (
@@ -120,8 +116,7 @@ makemime -j \(                                           \
 </dd></dl>
 <p> These constructs can be arbitrarily nested, and are limited by the amount of available memory and resources. The entire sequence in the previous section is equivalent to the following command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 makemime -j                                                 \
          \(                                                 \
@@ -153,8 +148,7 @@ makemime -j                                                 \
 </dd></dl>
 <p> An equivalent argument file would be: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 -j
 (
@@ -198,53 +192,43 @@ makemime -j                                                 \
 <h2>AUTHOR</h2>
 <p> <code>Sam Varshavchik</code></p>
 <dl>
-<dt>
-</dt><dd> Author</dd></dl>
+<dd> Author</dd></dl>
 <h2>NOTES</h2>
 <dl>
 <dt> 1.</dt>
 <dd> RFC 2045</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.rfc-editor.org/rfc/rfc2045.txt">http://www.rfc-editor.org/rfc/rfc2045.txt</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.rfc-editor.org/rfc/rfc2045.txt">http://www.rfc-editor.org/rfc/rfc2045.txt</a></dd></dl>
 <dt> 2.</dt>
 <dd> RFC 2046</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.rfc-editor.org/rfc/rfc2046.txt">http://www.rfc-editor.org/rfc/rfc2046.txt</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.rfc-editor.org/rfc/rfc2046.txt">http://www.rfc-editor.org/rfc/rfc2046.txt</a></dd></dl>
 <dt> 3.</dt>
 <dd> RFC 2047</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.rfc-editor.org/rfc/rfc2047.txt">http://www.rfc-editor.org/rfc/rfc2047.txt</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.rfc-editor.org/rfc/rfc2047.txt">http://www.rfc-editor.org/rfc/rfc2047.txt</a></dd></dl>
 <dt> 4.</dt>
 <dd> RFC 2048</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.rfc-editor.org/rfc/rfc2048.txt">http://www.rfc-editor.org/rfc/rfc2048.txt</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.rfc-editor.org/rfc/rfc2048.txt">http://www.rfc-editor.org/rfc/rfc2048.txt</a></dd></dl>
 <dt> 5.</dt>
 <dd> <code><a href="/docs/linux/man/1-maildrop/">maildrop</a></code>(1)</dd>
 <dl>
-<dt>
-</dt><dd> [set $man.base.url.for.relative.links]/maildrop.html</dd></dl>
+<dd> [set $man.base.url.for.relative.links]/maildrop.html</dd></dl>
 <dt> 6.</dt>
 <dd> <code>maildropfilter</code>(5)</dd>
 <dl>
-<dt>
-</dt><dd> [set $man.base.url.for.relative.links]/maildropfilter.html</dd></dl>
+<dd> [set $man.base.url.for.relative.links]/maildropfilter.html</dd></dl>
 <dt> 7.</dt>
 <dd> <code><a href="/docs/linux/man/1-reformail/">reformail</a></code>(1)</dd>
 <dl>
-<dt>
-</dt><dd> [set $man.base.url.for.relative.links]/reformail.html</dd></dl>
+<dd> [set $man.base.url.for.relative.links]/reformail.html</dd></dl>
 <dt> 8.</dt>
 <dd> <code><a href="/docs/linux/man/1-reformime/">reformime</a></code>(1)</dd>
 <dl>
-<dt>
-</dt><dd> [set $man.base.url.for.relative.links]/reformime.html</dd></dl>
+<dd> [set $man.base.url.for.relative.links]/reformime.html</dd></dl>
 <dt> 9.</dt>
 <dd> <code>courier</code>(8)</dd>
 <dl>
-<dt>
-</dt><dd> [set $man.base.url.for.relative.links]/courier.html</dd></dl>
+<dd> [set $man.base.url.for.relative.links]/courier.html</dd></dl>
 </dl>

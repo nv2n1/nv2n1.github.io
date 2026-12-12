@@ -13,8 +13,7 @@ description: "pci_get_domain_bus_and_slot – locate PCI device for a given PCI 
 <h2>Arguments</h2>
 <p><i>domain</i></p>
 <dl>
-<dd>
-</dd><dd>PCI domain/segment on which the PCI device resides.</dd></dl>
+<dd>PCI domain/segment on which the PCI device resides.</dd></dl>
 <p> <i>bus</i></p>
 <dl>
 <dd>PCI bus on which desired PCI device resides</dd></dl>

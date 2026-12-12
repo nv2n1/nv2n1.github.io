@@ -13,8 +13,7 @@ description: "trace_workqueue_queue_work – called when a work gets queued"
 <h2>Arguments</h2>
 <p><i>req_cpu</i></p>
 <dl>
-<dd>
-</dd><dd>the requested cpu</dd></dl>
+<dd>the requested cpu</dd></dl>
 <p> <i>pwq</i></p>
 <dl>
 <dd>pointer to struct pool_workqueue</dd></dl>

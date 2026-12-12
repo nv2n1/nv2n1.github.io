@@ -131,7 +131,7 @@ description: "zarafa-ical.cfg – The Zarafa iCal/CalDAV gateway configuration f
 <p>The following options are reloadable by sending the zarafa-ical process a HUP signal: </p>
 <p> log_level</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>Files</h2>
 <p>/etc/zarafa/ical.cfg</p>
 <dl>

@@ -170,8 +170,7 @@ description: "perl51310delta – what is new for perl v5.13.10"
 <h3>New Diagnostics</h3>
 <dl>
 <dt>&quot;{&quot; is deprecated; use &quot;\{&quot; instead</dt>
-<dd>
-</dd><dt>&quot;\B{&quot; is deprecated; use &quot;\B\{&quot; instead</dt>
+<dt>&quot;\B{&quot; is deprecated; use &quot;\B\{&quot; instead</dt>
 <dd> Use of an unescaped &#8220;{&#8221; immediately following a <tt>&quot;&quot;</tt> or <tt>&quot;\B&quot;</tt> is now deprecated so as to reserve its use for Perl itself in a future release.</dd>
 <dt>regcomp: Add warning if \p is used under locale. (fb2e24c)</dt>
 <dd> <tt>&quot;\p&quot;</tt> implies Unicode matching rules, which are likely going to be different than the locale&#8217;s.</dd>
@@ -216,8 +215,7 @@ description: "perl51310delta – what is new for perl v5.13.10"
 <h3>Platform-Specific Notes</h3>
 <dl>
 <dt>Windows</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&bull;</dt>
 <dd> The <tt>&quot;test-prep&quot;</tt> build target now depends on <i>pod/perltoc.pod</i> to allow the <i>t/porting/buildtoc.t</i> test to run successfully.</dd></dl>
@@ -225,8 +223,7 @@ description: "perl51310delta – what is new for perl v5.13.10"
 <dl>
 </dl>
 <dt>MirBSD</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&bull;</dt>
 <dd> [perl #82988] Skip hanging taint.t test on MirBSD 10 (1fb83d0) </dd>

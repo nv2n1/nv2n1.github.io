@@ -18,7 +18,7 @@ description: "dzasum.f –"
 <dl COMPACT>
 <dd>
 <pre> DZASUM takes the sum of the absolute values.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -34,7 +34,7 @@ description: "dzasum.f –"
 <pre> jack dongarra, 3/11/78.
  modified 3/93 to return if incx .le. 0.
  modified 12/3/93, array(1) declarations changed to array(*)</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 52 of file dzasum.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

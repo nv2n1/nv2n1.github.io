@@ -11,7 +11,7 @@ description: "pbs_checkpointjob – checkpoint a pbs batch job"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<p> <code> int pbs_checkpointjob(int connect, char&nbsp;<wbr>*job_id, char&nbsp;<wbr>*extend) </code></p>
+<p> <code> int pbs_checkpointjob(int connect, char&nbsp;*job_id, char&nbsp;*extend) </code></p>
 <h2>Description</h2>
 <p>Issue a batch request to checkpoint a batch job. </p>
 <p> For <i>pbs_checkpointjob()</i> a &quot;Checkpoint Job&quot; batch request is generated and sent to the server over the connection specified by <i> which is the return value of </i><code>pbs_connect</code>(). The server will reply when the job has completed the checkpoint operation. Checkpointing is only allowed for jobs that are marked as checkpointable. </p>

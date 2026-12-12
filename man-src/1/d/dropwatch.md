@@ -17,7 +17,7 @@ description: "dropwatch – kernel dropped packet monitoring utility"
 <dl>
 <dt><code>-l &lt;method&gt; | list</code></dt>
 <dd> Select the translation method to use when a drop alert arrives. By default the raw instruction pointer of a drop location is output, but by the use of the -l option, we can assign a translation method so that the instruction pointer can be translated into function names. Currently supported lookup methods are:</dd></dl>
-<p> <code>kas &#8211; use /proc/kallsyms to lookup instruction pointers to function mappings</code></p>
+<p> <code>kas -- use /proc/kallsyms to lookup instruction pointers to function mappings</code></p>
 <h2>INTERACTIVE COMMANDS</h2>
 <dl>
 <dt><code>start </code></dt>

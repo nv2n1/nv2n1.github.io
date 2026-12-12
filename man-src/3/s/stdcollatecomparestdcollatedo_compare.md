@@ -4,6 +4,7 @@ name: "stdcollatecomparestdcollatedo_compare"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcollatecomparestdcollatedo_compare/"
+description: "std::collate<CharT>::compare,std::collate<CharT>::do_compare - std::collate<CharT>::compare,std::collate<CharT>::do_compare"
 ---
 
 std::collate&lt;CharT&gt;::compare,std::collate&lt;CharT&gt;::do_compare - std::collate&lt;CharT&gt;::compare,std::collate&lt;CharT&gt;::do_compare
@@ -72,16 +73,16 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;In the American locale: chrt before hrnec 
-&nbsp;<wbr>&nbsp;In the Czech locale: hrnec before chrt 
-&nbsp;<wbr>&nbsp;In the American locale: ängel before år 
-&nbsp;<wbr>&nbsp;In the Swedish locale: år before ängel
+&nbsp;&nbsp;In the American locale: chrt before hrnec 
+&nbsp;&nbsp;In the Czech locale: hrnec before chrt 
+&nbsp;&nbsp;In the American locale: ängel before år 
+&nbsp;&nbsp;In the Swedish locale: år before ängel
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares two strings in accordance to the current locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares two strings in accordance to the current locale 
 strcoll <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares two wide strings in accordance to the current locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares two wide strings in accordance to the current locale 
 wcscoll <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;lexicographically compares two strings using this locale's collate facet 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lexicographically compares two strings using this locale's collate facet 
 operator() <i>(public member function of std::locale)</i> 

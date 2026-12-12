@@ -13,8 +13,7 @@ description: "sata_link_debounce – debounce SATA phy status"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>ATA link to debounce SATA phy status for</dd></dl>
+<dd>ATA link to debounce SATA phy status for</dd></dl>
 <p> <i>params</i></p>
 <dl>
 <dd>timing parameters { interval, duration, timeout } in msec</dd></dl>

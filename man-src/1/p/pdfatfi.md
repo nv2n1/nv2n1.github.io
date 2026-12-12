@@ -5,6 +5,7 @@ name: "pdfatfi"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pdfatfi/"
+description: "pdfatfi - Help program for the LaTeX package attachfile2."
 ---
 
 pdfatfi - Help program for the LaTeX package attachfile2. 

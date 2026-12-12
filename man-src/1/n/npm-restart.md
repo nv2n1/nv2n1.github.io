@@ -11,8 +11,7 @@ description: "npm-restart – Restart a package"
 <p> <code>npm-restart</code> &#8211; Restart a package </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm restart [-- &lt;args&gt;]
 </pre>

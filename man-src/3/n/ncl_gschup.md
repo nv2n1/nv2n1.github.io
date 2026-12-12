@@ -4,6 +4,7 @@ name: "ncl_gschup"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gschup/"
+description: "GSCHUP (Set character up vector) - specifies the angle at which subsequent text is to be drawn with GTX."
 ---
 
 GSCHUP (Set character up vector) - specifies the angle at which subsequent text is to be drawn with GTX.

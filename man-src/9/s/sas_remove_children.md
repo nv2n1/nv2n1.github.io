@@ -13,8 +13,7 @@ description: "sas_remove_children – tear down a devices SAS data structures"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device belonging to the sas object</dd></dl>
+<dd>device belonging to the sas object</dd></dl>
 <h2>Description</h2>
 <p>Removes all SAS PHYs and remote PHYs for a given object</p>
 <h2>Authors</h2>

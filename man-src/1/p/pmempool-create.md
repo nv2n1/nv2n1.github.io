@@ -18,42 +18,34 @@ description: "pmempool-create – Create Persistent Memory Pool of specified typ
 <p> In order to set custom size of pool use <code>-s</code> option, or use <code>-M</code> option to create a pool of maximum available size on underlying file system. </p>
 <p> The <i>size</i> argument may be passed in format that permits only the upper-case character for byte &#8211; B as specified in IEC 80000-13, IEEE 1541 and the Metric Interchange Format. Standards accept SI units with obligatory B &#8211; kB, MB, GB &#8230; which means multiplier by 1000 and IEC units with optional &quot;iB&quot; &#8211; KiB, MiB, GiB, &#8230;, K, M, G, &#8230; &#8211; which means multiplier by 1024. </p>
 <h3>Available options:</h3>
-<p> <code>-s, &#8211;size</code> &lt;size&gt;</p>
+<p> <code>-s, --size</code> &lt;size&gt;</p>
 <dl>
-<dt>
-</dt><dd> Size of pool file.</dd></dl>
-<p> <code>-M, &#8211;max-size</code></p>
+<dd> Size of pool file.</dd></dl>
+<p> <code>-M, --max-size</code></p>
 <dl>
-<dt>
-</dt><dd> Set size of pool to available space of underlying file system.</dd></dl>
-<p> <code>-m, &#8211;mode</code> &lt;octal&gt;</p>
+<dd> Set size of pool to available space of underlying file system.</dd></dl>
+<p> <code>-m, --mode</code> &lt;octal&gt;</p>
 <dl>
-<dt>
-</dt><dd> Set permissions to &lt;octal&gt; (the default is 0664).</dd></dl>
-<p> <code>-i, &#8211;inherit</code> &lt;file&gt;</p>
+<dd> Set permissions to &lt;octal&gt; (the default is 0664).</dd></dl>
+<p> <code>-i, --inherit</code> &lt;file&gt;</p>
 <dl>
-<dt>
-</dt><dd> Create a new pool of the same size and other properties as <code>&lt;file&gt;.</code></dd></dl>
-<p> <code>-v, &#8211;verbose</code></p>
+<dd> Create a new pool of the same size and other properties as <code>&lt;file&gt;.</code></dd></dl>
+<p> <code>-v, --verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Increase verbosity level.</dd></dl>
-<p> <code>-h, &#8211;help</code></p>
+<dd> Increase verbosity level.</dd></dl>
+<p> <code>-h, --help</code></p>
 <dl>
-<dt>
-</dt><dd> Display help message and exit.</dd></dl>
+<dd> Display help message and exit.</dd></dl>
 <h3>Options for PMEMBLK:</h3>
 <p> By default when creating a pmem <code>blk</code> pool, the <code>BTT</code> layout is <i>not</i> written until the first <i>write operation</i> of block entry is performed. Using <code>-w</code> option you can force writing the <code>BTT</code> layout. Please refer to <code>libpmemblk</code>(3) for details. </p>
-<p> <code>-w, &#8211;write-layout</code></p>
+<p> <code>-w, --write-layout</code></p>
 <dl>
-<dt>
-</dt><dd> Force writing the <code>BTT</code> layout.</dd></dl>
+<dd> Force writing the <code>BTT</code> layout.</dd></dl>
 <h3>Options for PMEMOBJ:</h3>
 <p> By default when creating a pmem <code>obj</code> pool, the layout name provided to the <code>libpmemobj</code> library is an empty string. Please refer to <code>libpmemobj</code>(3) for details. </p>
-<p> <code>-l, &#8211;layout &lt;layout&gt;</code></p>
+<p> <code>-l, --layout &lt;layout&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> Layout name of the <code>pmemobj</code> pool.</dd></dl>
+<dd> Layout name of the <code>pmemobj</code> pool.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>pmempool create blk 512 pool.blk</dt>

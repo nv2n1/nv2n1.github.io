@@ -28,7 +28,7 @@ SPOSV computes the solution to system of linear equations A * X = B for PO matri
  where U is an upper triangular matrix and L is a lower triangular
  matrix. The factored form of A is then used to solve the system of
  equations A * X = B.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -71,7 +71,7 @@ SPOSV computes the solution to system of linear equations A * X = B for PO matri
  &gt; 0: if INFO = i, the leading minor of order i of A is not
  positive definite, so the factorization could not be
  completed, and the solution has not been computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

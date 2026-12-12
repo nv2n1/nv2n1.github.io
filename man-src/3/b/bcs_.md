@@ -54,8 +54,7 @@ Operator operator+(const Operator &amp;, const Operator &amp;);
 </code></pre>
 <p> <code>Warning</code></p>
 <dl>
-<dt>
-</dt><dd> The differential operator must be linear for this evolver to work.</dd></dl>
+<dd> The differential operator must be linear for this evolver to work.</dd></dl>
 <p> <code>Possible enhancements</code></p>
 <dl>
 <dl>

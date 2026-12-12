@@ -4,6 +4,7 @@ name: "stdtowctrans"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtowctrans/"
+description: "std::towctrans - std::towctrans"
 ---
 
 std::towctrans - std::towctrans
@@ -49,9 +50,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;katakana characters ヒラガナ are ひらがな in hiragana
+&nbsp;&nbsp;katakana characters ヒラガナ are ひらがな in hiragana
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;looks up a character mapping category in the current C locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;looks up a character mapping category in the current C locale 
 wctrans <i>(function)</i> 

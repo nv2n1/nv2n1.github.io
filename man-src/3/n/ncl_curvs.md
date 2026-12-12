@@ -4,6 +4,7 @@ name: "ncl_curvs"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_curvs/"
+description: "CURVS - calculate values for a smoothing spline"
 ---
 
 CURVS - calculate values for a smoothing spline

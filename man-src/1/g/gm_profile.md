@@ -4,6 +4,7 @@ name: "gm_profile"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gm_profile/"
+description: "gm_profile(1) Linux manual page"
 ---
 
 <h2>PROFILE TOOL (gis.m)</h2>

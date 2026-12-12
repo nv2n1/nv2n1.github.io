@@ -144,17 +144,12 @@ hw : &lt;CARD&gt;[, &lt;DEV&gt;[, &lt;SUBDEV&gt;]]
 <dl>
 <dl>
 <dt><code>pal</code></dt>
-<dd>
-</dd><dt><code>ntsc</code></dt>
-<dd>
-</dd><dt><code>secam</code></dt>
-<dd>
-</dd><dt><code>paln</code></dt>
-<dd>
-</dd><dt><code>palm</code></dt>
-<dd>
-</dd><dt><code>ntscj</code></dt>
-<dd></dd></dl>
+<dt><code>ntsc</code></dt>
+<dt><code>secam</code></dt>
+<dt><code>paln</code></dt>
+<dt><code>palm</code></dt>
+<dt><code>ntscj</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -564,19 +559,14 @@ hw : &lt;CARD&gt;[, &lt;DEV&gt;[, &lt;SUBDEV&gt;]]
 <dl>
 <dl>
 <dt><code>disable</code></dt>
-<dd>
-</dd><dt><code>verify</code></dt>
-<dd>
-</dd><dt><code>overlap</code></dt>
-<dd>
-</dd><dt><code>neverskip</code></dt>
-<dd>
-</dd><dt><code>full</code></dt>
-<dd></dd></dl>
+<dt><code>verify</code></dt>
+<dt><code>overlap</code></dt>
+<dt><code>neverskip</code></dt>
+<dt><code>full</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <code>disable</code>. </p>
 <p> For more information about the available recovery modes, consult the paranoia project documentation.</dd></dl>
 </dl>
@@ -767,8 +757,7 @@ hw : &lt;CARD&gt;[, &lt;DEV&gt;[, &lt;SUBDEV&gt;]]
 <dd> Force conversion from monotonic to absolute timestamps.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is <tt>&quot;default&quot;</tt>.</dd></dl>
 <dt><code>use_libv4l2</code></dt>
 <dd> Use libv4l2 (v4l-utils) conversion functions. Default is 0.</dd></dl>
@@ -841,8 +830,7 @@ hw : &lt;CARD&gt;[, &lt;DEV&gt;[, &lt;SUBDEV&gt;]]
 <dt><code>video_size</code></dt>
 <dd> Set the video frame size. Default is the full desktop or window.</dd>
 <dt><code>grab_x</code></dt>
-<dd>
-</dd><dt><code>grab_y</code></dt>
+<dt><code>grab_y</code></dt>
 <dd> Set the grabbing region coordinates. They are expressed as offset from the top left corner of the X11 window and correspond to the <i>x_offset</i> and <i>y_offset</i> parameters in the device name. The default value for both options is 0.</dd></dl>
 <h2>OUTPUT DEVICES</h2>
 <p> Output devices are configured elements in FFmpeg that can write multimedia data to an output device attached to your system. </p>
@@ -982,8 +970,7 @@ hw : &lt;CARD&gt;[, &lt;DEV&gt;[, &lt;SUBDEV&gt;]]
 <p> <i>Options</i></p>
 <dl>
 <dt><code>xoffset</code></dt>
-<dd>
-</dd><dt><code>yoffset</code></dt>
+<dt><code>yoffset</code></dt>
 <dd> Set x/y coordinate of top left corner. Default is 0.</dd></dl>
 <p> <i>Examples</i> </p>
 <p> Play a file on framebuffer device <i>/dev/fb0</i>. Required pixel format depends on current framebuffer settings. </p>
@@ -1028,8 +1015,7 @@ hw : &lt;CARD&gt;[, &lt;DEV&gt;[, &lt;SUBDEV&gt;]]
 <dt><code>device</code></dt>
 <dd> Specify the device to use. Default device is used when not provided. List of output devices can be obtained with command <code>pactl list sinks</code>.</dd>
 <dt><code>buffer_size</code></dt>
-<dd>
-</dd><dt><code>buffer_duration</code></dt>
+<dt><code>buffer_duration</code></dt>
 <dd> Control the size and duration of the PulseAudio buffer. A small buffer gives more control, but requires more frequent updates. </dd>
 <p> <code>buffer_size</code> specifies size in bytes while <code>buffer_duration</code> specifies duration in milliseconds. </p>
 <p> When both options are provided then the highest value is used (duration is recalculated to bytes using stream parameters). If they are set to 0 (which is default), the device will use the default PulseAudio duration value. By default PulseAudio set buffer duration to around 2 seconds.</p>
@@ -1057,8 +1043,7 @@ hw : &lt;CARD&gt;[, &lt;DEV&gt;[, &lt;SUBDEV&gt;]]
 <dt><code>window_size</code></dt>
 <dd> Set the SDL window size, can be a string of the form <i>width</i>x<i>height</i> or a video size abbreviation. If not specified it defaults to the size of the input video, downscaled according to the aspect ratio.</dd>
 <dt><code>window_x</code></dt>
-<dd>
-</dd><dt><code>window_y</code></dt>
+<dt><code>window_y</code></dt>
 <dd> Set the position of the window on the screen.</dd>
 <dt><code>window_fullscreen</code></dt>
 <dd> Set fullscreen mode when non-zero value is provided. Default value is zero.</dd>
@@ -1095,8 +1080,7 @@ hw : &lt;CARD&gt;[, &lt;DEV&gt;[, &lt;SUBDEV&gt;]]
 <dt><code>window_size</code></dt>
 <dd> Set the created window size, can be a string of the form <i>width</i>x<i>height</i> or a video size abbreviation. If not specified it defaults to the size of the input video. Ignored when <i>window_id</i> is set.</dd>
 <dt><code>window_x</code></dt>
-<dd>
-</dd><dt><code>window_y</code></dt>
+<dt><code>window_y</code></dt>
 <dd> Set the X and Y window offsets for the created window. They are both set to 0 by default. The values may be ignored by the window manager. Ignored when <i>window_id</i> is set.</dd>
 <dt><code>window_title</code></dt>
 <dd> Set the window title, if not specified default to the filename specified for the output device. Ignored when <i>window_id</i> is set.</dd></dl>

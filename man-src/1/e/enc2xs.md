@@ -44,7 +44,7 @@ description: "enc2xs — Perl Encode Module Generator"
 </code></pre>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>1.1.</dt>
 <dd> <p> If you want *.ucm installed together with the modules, do as follows; </p>
@@ -55,7 +55,7 @@ description: "enc2xs — Perl Encode Module Generator"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>2.</dt>
 <dd> <p> Edit the files generated. You don&#8217;t have to if you have no time AND no intention to give it to someone else. But it is a good idea to edit the pod and to add more tests. </p>
  </dd>
@@ -145,7 +145,7 @@ description: "enc2xs — Perl Encode Module Generator"
 <p> The format is roughly the same as a header section except for the fallback flag: | followed by 0..3. The meaning of the possible values is as follows: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>|0</dt>
 <dd> <p> Round trip safe. A character decoded to Unicode encodes back to the same byte sequence. Most characters have this flag. </p>
@@ -161,7 +161,7 @@ description: "enc2xs — Perl Encode Module Generator"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> And finally, END OF CHARMAP ends the section. </p>
  </dd></dl>

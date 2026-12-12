@@ -25,7 +25,6 @@ description: "hwlocality_intel_mic – Interoperability with Intel Xeon Phi (MIC
 <p> The topology topology does not necessarily have to match the current machine. For instance the topology may be an XML import of a remote host. I/O devices detection must be enabled in the topology. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The corresponding PCI device object can be obtained by looking at the OS device parent object.</dd></dl>
+<dd> The corresponding PCI device object can be obtained by looking at the OS device parent object.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for Hardware Locality (hwloc) from the source code. </p>

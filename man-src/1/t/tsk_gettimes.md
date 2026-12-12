@@ -36,7 +36,7 @@ description: "tsk_gettimes – Collect MAC times from a disk image into a body f
 </dl>
 <h2>EXAMPLES</h2>
 <p> To collect data about image image.dd: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt># tsk_gettimes ./image.dd &gt; body.txt</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt># tsk_gettimes ./image.dd &gt; body.txt</p>
 <h2>AUTHOR</h2>
 <p> Brian Carrier &lt;carrier at sleuthkit dot org&gt; </p>
 <p> Send documentation updates to &lt;doc-updates at sleuthkit dot org&gt; </p>

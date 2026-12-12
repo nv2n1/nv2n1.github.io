@@ -12,8 +12,7 @@ description: "grub-mkpasswd-pbkdf2 — Generate a PBKDF2 password hash."
 <h2>SYNOPSIS</h2>
 <p> <code>grub-mkpasswd-pbkdf2</code> [-c | &#8211;iteration-count=<i>NUM</i>] [-l | &#8211;buflen=<i>NUM</i>]</p>
 <dl>
-<dt>
-</dt><dd> [-s | &#8211;salt=<i>NUM</i>] </dd>
+<dd> [-s | &#8211;salt=<i>NUM</i>] </dd>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>grub-mkpasswd-pbkdf2</code> generates a PBKDF2 password string suitable for use in a GRUB configuration file. </p>

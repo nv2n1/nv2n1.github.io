@@ -5,6 +5,7 @@ name: "perlfangkuai"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlfangkuai/"
+description: "tetris - A tetris game"
 ---
 
 tetris - A tetris game 
@@ -18,25 +19,25 @@ tetris - A tetris game
  The configuration file should be the file with name ``.tetris'' under HOME directory. Another option is using Tetris/Config.pm in any directory of <tt>@INC</tt>. 
 
  Here is an example of configuration: 
-&nbsp;<wbr>#&nbsp;<wbr>-*- perl -*- 
-&nbsp;<wbr><tt>%Config</tt>&nbsp;<wbr>=&nbsp;<wbr>( 
-&nbsp;<wbr>&nbsp;<wbr><tt>%Config</tt>, 
-&nbsp;<wbr>&nbsp;<wbr>'start_level'&nbsp;<wbr>=&gt;&nbsp;<wbr>3, 
-&nbsp;<wbr>&nbsp;<wbr>'down_step'&nbsp;<wbr>=&gt;&nbsp;<wbr>2, 
-&nbsp;<wbr>&nbsp;<wbr>'keybindings'&nbsp;<wbr>=&gt;&nbsp;<wbr>{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>%{$Config{keybindings}}, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>ord('j')&nbsp;<wbr>=&gt;&nbsp;<wbr>\&amp;move_left, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>ord('l')&nbsp;<wbr>=&gt;&nbsp;<wbr>\&amp;move_right, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>ord('k')&nbsp;<wbr>=&gt;&nbsp;<wbr>\&amp;rotate, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>ord('n')&nbsp;<wbr>=&gt;&nbsp;<wbr>\&amp;new_game, 
-&nbsp;<wbr>&nbsp;<wbr>} 
-&nbsp;<wbr>); 
-&nbsp;<wbr>push&nbsp;<wbr>@$shapes, shape_from_string(&lt;&lt;SHAPE); 
-&nbsp;<wbr>0 0 8 0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0 8 0 0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0 8 8 8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0 0 0 8 
-&nbsp;<wbr>0 0 8 0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0 8 8 8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0 0 8 0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0 8 8 8 
-&nbsp;<wbr>0 8 8 8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0 8 0 0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0 0 8 0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0 0 0 8 
-&nbsp;<wbr>0 0 0 0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0 0 0 0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0 0 0 0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0 0 0 0 
-&nbsp;<wbr>SHAPE 
+&nbsp;#&nbsp;-*- perl -*- 
+&nbsp;<tt>%Config</tt>&nbsp;=&nbsp;( 
+&nbsp;&nbsp;<tt>%Config</tt>, 
+&nbsp;&nbsp;'start_level'&nbsp;=&gt;&nbsp;3, 
+&nbsp;&nbsp;'down_step'&nbsp;=&gt;&nbsp;2, 
+&nbsp;&nbsp;'keybindings'&nbsp;=&gt;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%{$Config{keybindings}}, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ord('j')&nbsp;=&gt;&nbsp;\&amp;move_left, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ord('l')&nbsp;=&gt;&nbsp;\&amp;move_right, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ord('k')&nbsp;=&gt;&nbsp;\&amp;rotate, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ord('n')&nbsp;=&gt;&nbsp;\&amp;new_game, 
+&nbsp;&nbsp;} 
+&nbsp;); 
+&nbsp;push&nbsp;@$shapes, shape_from_string(&lt;&lt;SHAPE); 
+&nbsp;0 0 8 0&nbsp;&nbsp;&nbsp;0 8 0 0&nbsp;&nbsp;&nbsp;0 8 8 8&nbsp;&nbsp;&nbsp;0 0 0 8 
+&nbsp;0 0 8 0&nbsp;&nbsp;&nbsp;0 8 8 8&nbsp;&nbsp;&nbsp;0 0 8 0&nbsp;&nbsp;&nbsp;0 8 8 8 
+&nbsp;0 8 8 8&nbsp;&nbsp;&nbsp;0 8 0 0&nbsp;&nbsp;&nbsp;0 0 8 0&nbsp;&nbsp;&nbsp;0 0 0 8 
+&nbsp;0 0 0 0&nbsp;&nbsp;&nbsp;0 0 0 0&nbsp;&nbsp;&nbsp;0 0 0 0&nbsp;&nbsp;&nbsp;0 0 0 0 
+&nbsp;SHAPE 
 
  <pre>
     push @$shapes, shape_from_string(&lt;&lt;SHAPE);

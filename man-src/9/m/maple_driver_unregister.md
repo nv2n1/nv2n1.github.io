@@ -13,8 +13,7 @@ description: "maple_driver_unregister – unregister a maple driver."
 <h2>Arguments</h2>
 <p><i>drv</i></p>
 <dl>
-<dd>
-</dd><dd>maple driver to unregister.</dd></dl>
+<dd>maple driver to unregister.</dd></dl>
 <h2>Description</h2>
 <p>Cleans up after <code>maple_driver_register</code>. To be invoked in the exit path of any module drivers.</p>
 <h2>Author</h2>

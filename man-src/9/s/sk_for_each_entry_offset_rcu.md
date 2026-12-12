@@ -14,8 +14,7 @@ description: "sk_for_each_entry_offset_rcu – iterate over a list at a given st
 <h2>Arguments</h2>
 <p><i>tpos</i></p>
 <dl>
-<dd>
-</dd><dd>the type * to use as a loop cursor.</dd></dl>
+<dd>the type * to use as a loop cursor.</dd></dl>
 <p> <i>pos</i></p>
 <dl>
 <dd>the struct hlist_node to use as a loop cursor.</dd></dl>

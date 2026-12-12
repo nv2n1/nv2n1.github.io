@@ -4,6 +4,7 @@ name: "witheffectivedate"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-witheffectivedate/"
+description: "QuantLib::MakeCapFloor - helper class"
 ---
 
 QuantLib::MakeCapFloor - helper class 

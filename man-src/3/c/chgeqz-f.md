@@ -51,7 +51,7 @@ description: "chgeqz.f –"
  Ref: C.B. Moler &amp; G.W. Stewart, &quot;An Algorithm for Generalized Matrix
  Eigenvalue Problems&quot;, SIAM J. Numer. Anal., 10(1973),
  pp. 241--256.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>JOB</i> </dd>
@@ -164,7 +164,7 @@ description: "chgeqz.f –"
  = N+1,...,2*N: the shift calculation failed. (H,T) is not
  in Schur form, but ALPHA(i) and BETA(i),
  i=INFO-N+1,...,N should be correct.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -179,7 +179,7 @@ description: "chgeqz.f –"
 <dd>
 <pre> We assume that complex ABS works as long as its value is less than
  overflow.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 283 of file chgeqz.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

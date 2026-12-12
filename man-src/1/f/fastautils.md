@@ -38,8 +38,7 @@ description: "fastautils – FASTA format file manipulation utilities"
 <h2>EXAMPLES</h2>
 <p> <code>fastalength sequence.fasta</code></p>
 <dl>
-<dt>
-</dt><dd> blah blah</dd></dl>
+<dd> blah blah</dd></dl>
 <h2>VERSION</h2>
 <p> This documentation accompanies version 2.2.0 of the exonerate package.</p>
 <h2>AUTHOR</h2>

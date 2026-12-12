@@ -14,13 +14,13 @@ description: "glutSetMenu – Set the current menu ID."
 <p>In openglut.h Ft void Fn glutSetMenu int menuID</p>
 <h2>Parameters</h2>
 <p>Bf Em<br/>
-&nbsp;<wbr>menuID Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Selected menu</p>
+&nbsp;menuID Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Selected menu</p>
 <h2>Description</h2>
 <p>Set the Bf Li<br/>
-&nbsp;<wbr>current menu Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>to the specified&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>menuID. Ef<br/>
-&nbsp;<wbr> </p>
+&nbsp;current menu Ef<br/>
+&nbsp;&nbsp;to the specified&nbsp; Bf Sy<br/>
+&nbsp;menuID. Ef<br/>
+&nbsp; </p>
 <h2>See Also</h2>
 <p><a href="/docs/linux/man/3-glutgetmenu/">glutGetMenu</a>(3)</p>

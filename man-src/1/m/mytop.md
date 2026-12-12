@@ -55,9 +55,9 @@ description: "mytop – display MySQL server performance info like `top'"
 <h3>The Display</h3>
 <p> The <code>mytop</code> display screen is really broken into two parts. The top 4 lines (header) contain summary information about your MySQL server. For example, you might see something like: </p>
 <p> MySQL on localhost (4.0.13-log) up 1+11:13:00 [23:29:11]<br/>
-&nbsp;<wbr>Queries: 19.3M&nbsp;<wbr>&nbsp;<wbr>qps:&nbsp;<wbr>&nbsp;<wbr>160 Slow:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1.0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Se/In/Up/De(%):&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>00/80/03/17<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>qps now:&nbsp;<wbr>&nbsp;<wbr>219 Slow qps: 0.0&nbsp;<wbr>&nbsp;<wbr>Threads:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>(&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1/&nbsp;<wbr>&nbsp;<wbr>16)&nbsp;<wbr>00/74/00/25<br/>
-&nbsp;<wbr>Key Efficiency: 99.3%&nbsp;<wbr>&nbsp;<wbr>Bps in/out: 30.5k/162.8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Now in/out: 32.7k/&nbsp;<wbr>3.3k </p>
+&nbsp;Queries: 19.3M&nbsp;&nbsp;qps:&nbsp;&nbsp;160 Slow:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Se/In/Up/De(%):&nbsp;&nbsp;&nbsp;&nbsp;00/80/03/17<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;qps now:&nbsp;&nbsp;219 Slow qps: 0.0&nbsp;&nbsp;Threads:&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;(&nbsp;&nbsp;&nbsp;1/&nbsp;&nbsp;16)&nbsp;00/74/00/25<br/>
+&nbsp;Key Efficiency: 99.3%&nbsp;&nbsp;Bps in/out: 30.5k/162.8&nbsp;&nbsp;&nbsp;Now in/out: 32.7k/&nbsp;3.3k </p>
 <p> The first line identifies the hostname of the server (localhost) and the version of MySQL it is running. The right had side shows the uptime of the MySQL server process in days+hours:minutes:seconds format (much like FreeBSD&#8217;s top) as well as the current time. </p>
 <p> The second line displays the total number of queries the server has processed, the average number of queries per second, the number of slow queries, and the percentage of Select, Insert, Update, and Delete queries. </p>
 <p> The third real-time values. First is the number of queries per second, then the number of slow queries, followed by query precentages (like on the previous line). </p>

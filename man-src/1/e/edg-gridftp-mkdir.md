@@ -10,25 +10,25 @@ description: "edg-gridftp-mkdir – Create a directory on a GridFTP server."
 
 <p> edg-gridftp-mkdir &#8211; Create a directory on a GridFTP server. </p>
 <h2>SYNOPSIS</h2>
-<p> edg-gridftp-mkdir [<code>&#8211;proxy</code>=<i>proxy</i>] [<code>&#8211;timeout</code>=<i>timeout</i>] [<code>&#8211;parents</code>] <i></i><i>URL</i><i></i> [<i></i><i>URL</i><i></i> &#8230;] </p>
-<p> edg-gridftp-mkdir <code>&#8211;usage</code> </p>
-<p> edg-gridftp-mkdir <code>&#8211;help</code></p>
+<p> edg-gridftp-mkdir [<code>--proxy</code>=<i>proxy</i>] [<code>--timeout</code>=<i>timeout</i>] [<code>--parents</code>] <i></i><i>URL</i><i></i> [<i></i><i>URL</i><i></i> &#8230;] </p>
+<p> edg-gridftp-mkdir <code>--usage</code> </p>
+<p> edg-gridftp-mkdir <code>--help</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>edg-gridftp-mkdir</code> creates a directory on a GridFTP server. This command will return a status of 0 if the directory was created successfully. In all other cases, it will return a non-zero value and print an error message to the standard error. </p>
-<p> If the <code>&#8211;parents</code> option is given any parent directories of the given URL will also be created. </p>
+<p> If the <code>--parents</code> option is given any parent directories of the given URL will also be created. </p>
 <p> If more than one URL is given, then the URLs are processed sequentially. The processing will stop with the first failure. </p>
 <p> NOTE: The creation is only attempted if the URL does not already exist. If the given file is a regular file, this command will return success.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;proxy</code>=<i>proxy</i></dt>
+<dt><code>--proxy</code>=<i>proxy</i></dt>
 <dd> Set the proxy to use for the GridFTP operation. If this is unset, then the underlying GridFTP library will try to find the proxy in the usual locations. This is useful if the proxy is in a non-standard location, or the caller is a daemon which must act on the behalf of a user.</dd>
-<dt><code>&#8211;timeout</code>=<i>timeout</i></dt>
+<dt><code>--timeout</code>=<i>timeout</i></dt>
 <dd> Set the overall time (in seconds) within which all the directory creations must complete. If no timeout is specified a default 120 second timeout will be used. A negative or zero timeout will report a timeout error before attempting to contact any of the FTP servers. If an operation times out some directories may have already been created and will remain.</dd>
-<dt><code>&#8211;parents</code></dt>
+<dt><code>--parents</code></dt>
 <dd> If this option is given, then any parent directories which do not already exist will also be created. Note that internally the URL list is just expanded to include the parent URLs in the processing list. If an error occurs, it is possible that a partial path was created.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Short description of the usage of this command is given.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> A description of the usage of this command and information on all of the options is given.</dd>
 <dt><i></i><i>URL</i><i></i></dt>
 <dd> URLs of the following formats are accepted: </dd>

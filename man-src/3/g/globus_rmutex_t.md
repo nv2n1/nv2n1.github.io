@@ -16,7 +16,6 @@ description: "globus_rmutex_t –"
 <p> Recursive Mutex. </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>globus_rmutex_init()</code>, <code>globus_rmutex_destroy()</code>, <code>globus_rmutex_lock()</code>, <code>globus_rmutex_unlock()</code></dd></dl>
+<dd> <code>globus_rmutex_init()</code>, <code>globus_rmutex_destroy()</code>, <code>globus_rmutex_lock()</code>, <code>globus_rmutex_unlock()</code></dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for globus_common from the source code. </p>

@@ -5,6 +5,7 @@ name: "mvl2lxt"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mvl2lxt/"
+description: "mvl2lxt - Coverts MVLSIM AET files to LXT"
 ---
 
 mvl2lxt - Coverts MVLSIM AET files to LXT

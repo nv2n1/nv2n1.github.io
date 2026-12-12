@@ -4,6 +4,7 @@ name: "opaextractlids"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-opaextractlids/"
+description: "opaextractlids Produces a CSV file listing all or some of the LIDs in the fabric. opaextractlids is a front end to the opareport tool. The output from this..."
 ---
 
 opaextractlids 

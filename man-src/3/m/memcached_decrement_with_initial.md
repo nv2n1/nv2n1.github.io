@@ -12,21 +12,14 @@ description: "memcached_decrement_with_initial – Incrementing and Decrementing
 <h2>SYNOPSIS</h2>
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
-<dt><code>memcached_return_t memcached_increment(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, uint32_t<i>&nbsp;<wbr>offset</i>, uint64_t<i>&nbsp;<wbr>*value</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_decrement(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, uint32_t<i>&nbsp;<wbr>offset</i>, uint64_t<i>&nbsp;<wbr>*value</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_increment_with_initial(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, uint64_t<i>&nbsp;<wbr>offset</i>, uint64_t<i>&nbsp;<wbr>initial</i>, time_t<i>&nbsp;<wbr>expiration</i>, uint64_t<i>&nbsp;<wbr>*value</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_decrement_with_initial(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, uint64_t<i>&nbsp;<wbr>offset</i>, uint64_t<i>&nbsp;<wbr>initial</i>, time_t<i>&nbsp;<wbr>expiration</i>, uint64_t<i>&nbsp;<wbr>*value</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_increment_by_key(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*group_key</i>, size_t<i>&nbsp;<wbr>group_key_length</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, uint32_t<i>&nbsp;<wbr>offset</i>, uint64_t<i>&nbsp;<wbr>*value</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_decrement_by_key(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*group_key</i>, size_t<i>&nbsp;<wbr>group_key_length</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, uint32_t<i>&nbsp;<wbr>offset</i>, uint64_t<i>&nbsp;<wbr>*value</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_increment_with_initial_by_key(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*group_key</i>, size_t<i>&nbsp;<wbr>group_key_length</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, uint64_t<i>&nbsp;<wbr>offset</i>, uint64_t<i>&nbsp;<wbr>initial</i>, time_t<i>&nbsp;<wbr>expiration</i>, uint64_t<i>&nbsp;<wbr>*value</i>)</dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_decrement_with_initial_by_key(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const char<i>&nbsp;<wbr>*group_key</i>, size_t<i>&nbsp;<wbr>group_key_length</i>, const char<i>&nbsp;<wbr>*key</i>, size_t<i>&nbsp;<wbr>key_length</i>, uint64_t<i>&nbsp;<wbr>offset</i>, uint64_t<i>&nbsp;<wbr>initial</i>, time_t<i>&nbsp;<wbr>expiration</i>, uint64_t<i>&nbsp;<wbr>*value</i>)</dt>
+<dt><code>memcached_return_t memcached_increment(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, uint32_t<i>&nbsp;offset</i>, uint64_t<i>&nbsp;*value</i>)</dt>
+<dt><code>memcached_return_t memcached_decrement(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, uint32_t<i>&nbsp;offset</i>, uint64_t<i>&nbsp;*value</i>)</dt>
+<dt><code>memcached_return_t memcached_increment_with_initial(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, uint64_t<i>&nbsp;offset</i>, uint64_t<i>&nbsp;initial</i>, time_t<i>&nbsp;expiration</i>, uint64_t<i>&nbsp;*value</i>)</dt>
+<dt><code>memcached_return_t memcached_decrement_with_initial(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, uint64_t<i>&nbsp;offset</i>, uint64_t<i>&nbsp;initial</i>, time_t<i>&nbsp;expiration</i>, uint64_t<i>&nbsp;*value</i>)</dt>
+<dt><code>memcached_return_t memcached_increment_by_key(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*group_key</i>, size_t<i>&nbsp;group_key_length</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, uint32_t<i>&nbsp;offset</i>, uint64_t<i>&nbsp;*value</i>)</dt>
+<dt><code>memcached_return_t memcached_decrement_by_key(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*group_key</i>, size_t<i>&nbsp;group_key_length</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, uint32_t<i>&nbsp;offset</i>, uint64_t<i>&nbsp;*value</i>)</dt>
+<dt><code>memcached_return_t memcached_increment_with_initial_by_key(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*group_key</i>, size_t<i>&nbsp;group_key_length</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, uint64_t<i>&nbsp;offset</i>, uint64_t<i>&nbsp;initial</i>, time_t<i>&nbsp;expiration</i>, uint64_t<i>&nbsp;*value</i>)</dt>
+<dt><code>memcached_return_t memcached_decrement_with_initial_by_key(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*group_key</i>, size_t<i>&nbsp;group_key_length</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, uint64_t<i>&nbsp;offset</i>, uint64_t<i>&nbsp;initial</i>, time_t<i>&nbsp;expiration</i>, uint64_t<i>&nbsp;*value</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

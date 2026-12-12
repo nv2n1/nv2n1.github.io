@@ -4,6 +4,7 @@ name: "stdrangesswap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrangesswap/"
+description: "std::ranges::swap - std::ranges::swap"
 ---
 
 std::ranges::swap - std::ranges::swap
@@ -62,5 +63,5 @@ std::is_nothrow_move_assignable_v&lt;V&gt;)
 Swappable specifies that a type can be swapped or that two types can be swapped with each other 
 SwappableWith (concept) 
 (C++20) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps the values of two objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps the values of two objects 
 swap <i>(function template)</i> 

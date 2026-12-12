@@ -11,31 +11,26 @@ description: "fdebugrpm – install missing debuginfo packages"
 <p> fdebugrpm &#8211; install missing debuginfo packages </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>fdebugrpm</code> [<i>options</i>] {<i>program</i>&nbsp;<wbr><i>arg</i>&nbsp;<wbr>&#8230; | <i>pid</i>&#8230; | <i>core-file</i>&nbsp;<wbr>[&nbsp;<wbr><i>core-executable</i>&nbsp;<wbr>]&#8230; }</dt></dl>
+<dt> <code>fdebugrpm</code> [<i>options</i>] {<i>program</i>&nbsp;<i>arg</i>&nbsp;&#8230; | <i>pid</i>&#8230; | <i>core-file</i>&nbsp;[&nbsp;<i>core-executable</i>&nbsp;]&#8230; }</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>fdebugrpm</code></p>
 <dd>is a bash script that uses the utility <a href="/docs/linux/man/1-fdebuginfo/">fdebuginfo</a>(1) to determine any missing Debug Information, allowing the user to install the missing debuginfo packages. User needs to be in the <a href="/docs/linux/man/5-sudoers/">sudoers</a>(5) file.</dd>
 <h3>Standard Frysk Options</h3>
 <p> <code>-exe</code></p>
 <dl>
-<dt>
-</dt><dd> The full path of the executable to read.</dd></dl>
+<dd> The full path of the executable to read.</dd></dl>
 <p> <code>-noexe</code></p>
 <dl>
-<dt>
-</dt><dd> Do not attempt to read the corresponding executable when loading a core file.</dd></dl>
+<dd> Do not attempt to read the corresponding executable when loading a core file.</dd></dl>
 <p> <code>-sysroot </code><i>directory</i></p>
 <dl>
-<dt>
-</dt><dd> The system root directory under which all executables, libraries, and source are located.</dd></dl>
+<dd> The system root directory under which all executables, libraries, and source are located.</dd></dl>
 <p> <code>-debug </code><i>class</i><code>=</code><i>level</i><code>&#8230;</code></p>
 <dl>
-<dt>
-</dt><dd> Set internal debug-tracing of the specified Java <i>class</i> to <i>level</i> (level can be NONE, INFO, WARNING, FINE, and FINEST). If the <i>level</i> is absent, FINE is assumed; if the <i>class</i> is absent, the global level is set.</dd></dl>
+<dd> Set internal debug-tracing of the specified Java <i>class</i> to <i>level</i> (level can be NONE, INFO, WARNING, FINE, and FINEST). If the <i>level</i> is absent, FINE is assumed; if the <i>class</i> is absent, the global level is set.</dd></dl>
 <h2>EXAMPLE</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 fdebugrpm 1234
 </pre>

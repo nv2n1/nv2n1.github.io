@@ -14,8 +14,7 @@ description: "vpTracePixel – print a trace of the voxels composited into a pix
 <p> vpResult</p>
 <dl>
 <dt> <code>vpTracePixel(</code><i>vpc, trace_u, trace_v</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>trace_u, trace_v;</i></dd></dl>
 <h2>Arguments</h2>
 <dl>

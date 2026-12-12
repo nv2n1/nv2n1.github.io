@@ -880,8 +880,7 @@ description: "XmList — The List widget class"
 <dt><code>XmNmatchBehavior</code></dt>
 <dd>Specifies the matching behavior followed by XmList. The current values are <code>XmNONE</code> and <code>XmQUICK_NAVIGATE</code>, as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmNONE</code></dt>
 <dd>Specifies that the typed in characters are ignored.</dd>
 <dt><code>XmQUICK_NAVIGATE</code></dt>
@@ -892,8 +891,7 @@ description: "XmList — The List widget class"
 <dt><code>XmNprimaryOwnership</code></dt>
 <dd>Specifies whether XmContainer takes ownership of the Primary selection when a selection is made inside it. This resource can take the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmOWN_NEVER</code></dt>
 <dd>Never takes ownership.</dd>
 <dt><code>XmOWN_ALWAYS</code></dt>
@@ -910,8 +908,7 @@ description: "XmList — The List widget class"
 <dt><code>XmNselectColor</code></dt>
 <dd>Allows the application to specify the color of the background rectangle that indicates selected text. It takes two values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmDEFAULT_SELECT_COLOR</code></dt>
 <dd>Causes the select color to be set to a color between the background and the bottom shadow color.</dd>
 <dt><code>XmREVERSED_GROUND_COLORS</code></dt>
@@ -932,8 +929,7 @@ description: "XmList — The List widget class"
 <dt><code>XmNselectionMode</code></dt>
 <dd>Defines what effect keyboard navigations have on selection. The valid modes are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmADD_MODE</code></dt>
 <dd>Allows no navigation operations to have effect on selection, and <code>&lt;osfSelect&gt;</code> toggles the selection state of the item at the location cursor without deselecting any other selected items, except in Single Select. However, the widget cannot be put into add mode if the <code>XmNselectionPolicy</code> resource is an incompatible mode (<code>XmNselectionPolicy</code> cannot be <code>XmBROWSE_SELECT</code>).</dd>
 <dt><code>XmNORMAL_MODE</code></dt>
@@ -942,8 +938,7 @@ description: "XmList — The List widget class"
 <dt><code>XmNselectionPolicy</code></dt>
 <dd>Defines the interpretation of the selection action. This can be one of the following:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmSINGLE_SELECT</code></dt>
 <dd>Allows only single selections</dd>
 <dt><code>XmMULTIPLE_SELECT</code></dt>
@@ -1995,8 +1990,7 @@ description: "XmList — The List widget class"
 <dt><code>auto_selection_type</code></dt>
 <dd>Indicates the type of automatic selection callback. The types of callbacks include the following:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmAUTO_BEGIN</code></dt>
 <dd>Indicates the beginning of automatic selection.</dd>
 <dt><code>XmAUTO_MOTION</code></dt>
@@ -2117,8 +2111,7 @@ description: "XmList — The List widget class"
 <dt><i>operation</i></dt>
 <dd>Indicates the type of transfer operation requested.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>When the selection is <code>PRIMARY</code>, possible values are <code>XmMOVE</code>, <code>XmCOPY</code>, and <code>XmLINK</code>.</dd>
 <dt> &bull;</dt>
@@ -2129,8 +2122,7 @@ description: "XmList — The List widget class"
 <dt><i>flags</i></dt>
 <dd>Indicates whether or not the destination widget is also the source of the data to be transferred. Following are the possible values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCONVERTING_NONE</code></dt>
 <dd>The destination widget is not the source of the data to be transferred.</dd>
 <dt><code>XmCONVERTING_SAME</code></dt>
@@ -2366,8 +2358,7 @@ description: "XmList — The List widget class"
 <dt>ListProcessBtn1(<i>string</i>)</dt>
 <dd>When Display&#8217;s <code>XmNenableBtn1Transfer</code> resource is not <code>XmOFF</code>, the actions for selection and transfer are integrated on <code>&lt;Btn1&gt;</code>. When the button is not performing a transfer or drag, the action that is performed depends on the value of <i>string</i>, which can be one of the following actions:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>ListButtonMotion</code></dd>
 <dt> &bull;</dt>
@@ -2386,8 +2377,7 @@ description: "XmList — The List widget class"
 <dt><code>ListProcessBtn2</code></dt>
 <dd>When Display&#8217;s <code>XmNenableBtn1Transfer</code> resource has a value of <code>XmBUTTON2_TRANSFER</code>, the actions for extending selection are bound on <code>&lt;Btn2&gt;</code>, and a drag starts immediately. When Display&#8217;s <code>XmNenableBtn1Transfer</code> resource has a value of <code>XmBUTTON2_ADJUST</code>, the action that is performed depends on the value of <i>string</i>, which can be one of the following actions:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>ListBeginExtend</code></dd>
 <dt> &bull;</dt>

@@ -12,7 +12,7 @@ description: "invoke-rc.d – executes System-V style init script actions"
 <p><code>invoke-rc.d</code> [<i>&#8211;quiet</i>] [<i>&#8211;force</i>] [<i>&#8211;try-anyway</i>] [<i>&#8211;disclose-deny</i>] [<i>&#8211;query</i>] [<i>&#8211;no-fallback</i>] <i>name</i> <i>action</i> [<i>init script parameters&#8230;</i>]</p>
 <dl>
 <dt> <code>invoke-rc.d</code> [<i>&#8211;help</i>]</dt>
-<dt></dt></dl>
+</dl>
 <h2>Description</h2>
 <p><code>invoke-rc.d</code></p>
 <dd>is a generic interface to execute System V style init script <code>/etc/init.d/</code><i>name</i> actions, obeying runlevel constraints as well as any local policies set by the system administrator. All access to the init scripts by Debian packages&#8217; maintainer scripts should be done through <code>invoke-rc.d</code>. This manpage documents only the usage and behavior of <code>invoke-rc.d</code>. For a discussion of the System V style init script arrangements please see <code><a href="/docs/linux/man/8-init/">init</a></code>(8). More information on invoke-rc.d can be found in the section on runlevels and init.d scripts of the <i>Debian Policy Manual</i>. </dd>
@@ -41,7 +41,7 @@ description: "invoke-rc.d – executes System-V style init script actions"
 <p>Should an init script be executed, <code>invoke-rc.d </code> always returns the status code returned by the init script. Init scripts should not return status codes in the 100+ range (which is reserved in Debian and by the LSB). The status codes returned by invoke-rc.d proper are:</p>
 <dl>
 <dt>0</dt>
-<dd><i>Success</i>. Either the init script was run and returned exit status 0 (note that a fallback action may have been run instead of the one given in the command line), or it was not run because of runlevel/local policy constrains and <code>&#8211;disclose-deny </code> is not in effect.</dd>
+<dd><i>Success</i>. Either the init script was run and returned exit status 0 (note that a fallback action may have been run instead of the one given in the command line), or it was not run because of runlevel/local policy constrains and <code>--disclose-deny </code> is not in effect.</dd>
 <dt>1 &#8211; 99</dt>
 <dd>Reserved for init.d script, usually indicates a failure.</dd>
 <dt>100</dt>
@@ -53,9 +53,9 @@ description: "invoke-rc.d – executes System-V style init script actions"
 <dt>103</dt>
 <dd><i>Syntax error</i>.</dd>
 <dt>104</dt>
-<dd><i>Action allowed</i>. Init script would be run, but <code>&#8211;query</code> is in effect.</dd>
+<dd><i>Action allowed</i>. Init script would be run, but <code>--query</code> is in effect.</dd>
 <dt>105</dt>
-<dd><i>Behavior uncertain</i>. It cannot be determined if action should be carried out or not, and <code>&#8211;query</code> is in effect.</dd>
+<dd><i>Behavior uncertain</i>. It cannot be determined if action should be carried out or not, and <code>--query</code> is in effect.</dd>
 <dt>106</dt>
 <dd><i>Fallback action requested</i>. The policy layer denied the requested action, and supplied an allowed fallback action to be used instead. </dd>
 </dl>

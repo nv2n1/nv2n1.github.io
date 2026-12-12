@@ -4,6 +4,7 @@ name: "stdrandom_deviceentropy"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrandom_deviceentropy/"
+description: "std::random_device::entropy - std::random_device::entropy"
 ---
 
 std::random_device::entropy - std::random_device::entropy
@@ -45,4 +46,4 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;32
+&nbsp;&nbsp;32

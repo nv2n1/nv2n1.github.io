@@ -5,6 +5,7 @@ name: "nytprofpf"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nytprofpf/"
+description: "nytprofpf - Generate a report for plat_forms (< http://www.plat-forms.org/ >) from Devel::NYTProf data"
 ---
 
 nytprofpf - Generate a report for plat_forms (&lt;

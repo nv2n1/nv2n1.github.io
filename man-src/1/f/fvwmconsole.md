@@ -39,8 +39,7 @@ description: "FvwmConsole – an fvwm command input interface"
 <p> If neither one is installed, a simple input reading function which doesn&#8217;t have editing capabilities is used. </p>
 <p> GNU readline and FvwmConsoleC.pl have some frequent used commands in common as default. These commands are similar to emacs. For more details, refer GNU readline man and info pages, and FvwmConsoleC.pl man page. </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Ctrl-A</dt>
 <dd>&#8211; beginning of line</dd>
 <dt>Ctrl-B</dt>

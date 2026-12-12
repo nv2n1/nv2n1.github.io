@@ -11,12 +11,11 @@ description: "XkbRefreshKeyboardMapping – Update the keyboard description that
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Status XkbRefreshKeyboardMapping</code> <code>(XkbMapNotifyEvent *</code><i>event</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; event</i></dt>
-<dd>
-</dd><dd>event initiating remapping</dd></dl>
+<dd>event initiating remapping</dd></dl>
 <h2>Description</h2>
 <p><i>XkbRefreshKeyboardMapping </i> is the Xkb equivalent of the core <i>XRefreshKeyboardMapping </i> function. It requests that the X server send the current key mapping information to this client. A client usually invokes <i>XkbRefreshKeyboardMapping </i> after receiving an XkbMapNotify event. <i>XkbRefreshKeyboardMapping </i> returns Success if it succeeds and BadMatch if the event is not an Xkb event. </p>
 <p> The XkbMapNotify event can be generated when some client calls <i>XkbSetMap, XkbChangeMap, XkbGetKeyboardByName, </i> or any of the standard X library functions that change the keyboard mapping or modifier mapping.</p>

@@ -51,7 +51,7 @@ description: "execveat – execute program relative to a directory file descript
 <p> For the same reasons described in <code><a href="/docs/linux/man/3-fexecve/">fexecve</a></code>(3), the natural idiom when using <code>execveat</code>() is to set the close-on-exec flag on <i>dirfd</i>. (But see BUGS.)</p>
 <h2>BUGS</h2>
 <p> The <code>ENOENT</code> error described above means that it is not possible to set the close-on-exec flag on the file descriptor given to a call of the form: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;execveat(fd,&nbsp;&quot;&quot;, argv, envp, AT_EMPTY_PATH); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;execveat(fd,&nbsp;&quot;&quot;, argv, envp, AT_EMPTY_PATH); </p>
 <p> However, the inability to set the close-on-exec flag means that a file descriptor referring to the script leaks through to the script itself. As well as wasting a file descriptor, this leakage can lead to file-descriptor exhaustion in scenarios where scripts recursively employ <code>execveat</code>().</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2), <code><a href="/docs/linux/man/2-openat/">openat</a></code>(2), <code><a href="/docs/linux/man/3-fexecve/">fexecve</a></code>(3)</p>

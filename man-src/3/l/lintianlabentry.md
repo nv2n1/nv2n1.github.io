@@ -4,6 +4,7 @@ name: "lintianlabentry"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintianlabentry/"
+description: "Lintian::Lab::Entry - A package inside the Lab"
 ---
 
 Lintian::Lab::Entry - A package inside the Lab 

@@ -4,6 +4,7 @@ name: "reallocate_resource"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-reallocate_resource/"
+description: "reallocate_resource - allocate a slot in the resource tree given range & alignment. The resource will be relocated if the new size cannot be reallocated in..."
 ---
 
 reallocate_resource - allocate a slot in the resource tree given range &amp; alignment. The resource will be relocated if the new size cannot be reallocated in the current location.
@@ -15,7 +16,7 @@ reallocate_resource - allocate a slot in the resource tree given range &amp; ali
 <h2>Arguments</h2>
 
 <i>root</i>
-<dl><dd></dd><dd>root resource descriptor</dd></dl>
+<dl><dd>root resource descriptor</dd></dl>
  
 
  <i>old</i>

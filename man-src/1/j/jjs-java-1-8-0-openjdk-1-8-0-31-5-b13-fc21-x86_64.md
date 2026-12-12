@@ -40,13 +40,13 @@ description: "jjs – Invokes the Nashorn engine."
 <dt>-d=<i>path</i> , &#8211;dump-debug-dir=<i>path</i></dt>
 <dd>Specifies the path to the directory where class files are dumped.</dd>
 <dt>&#8211;debug-lines</dt>
-<dd>Generates a line number table in the class file. By default, this option is enabled. To disable it, specify <code>&#8211;debug-lines=false</code>.</dd>
+<dd>Generates a line number table in the class file. By default, this option is enabled. To disable it, specify <code>--debug-lines=false</code>.</dd>
 <dt>&#8211;debug-locals</dt>
 <dd>Generates a local variable table in the class file.</dd>
 <dt>-doe, &#8211;dump-on-error</dt>
 <dd>Provides a full stack trace when an arror occurs. By default, only a brief error message is printed.</dd>
 <dt>&#8211;early-lvalue-error</dt>
-<dd>Reports invalid lvalue expressions as early errors (that is, when the code is parsed). By default, this option is enabled. To disable it, specify <code>&#8211;early-lvalue-error=false</code>. When disabled, invalid lvalue expressions will not be reported until the code is executed.</dd>
+<dd>Reports invalid lvalue expressions as early errors (that is, when the code is parsed). By default, this option is enabled. To disable it, specify <code>--early-lvalue-error=false</code>. When disabled, invalid lvalue expressions will not be reported until the code is executed.</dd>
 <dt>&#8211;empty-statements</dt>
 <dd>Preserves empty statements in the Java abstract syntax tree.</dd>
 <dt>-fv, &#8211;fullversion</dt>
@@ -69,7 +69,7 @@ description: "jjs – Invokes the Nashorn engine."
 <dt>&#8211;lazy-compilation</dt>
 <dd>Enables lazy code generation strategies (that is, the entire script is not compiled at once). This option is experimental.</dd>
 <dt>&#8211;loader-per-compile</dt>
-<dd>Creates a new class loader per compile. By default, this option is enabled. To disable it, specify <code>&#8211;loader-per-compile=false</code>.</dd>
+<dd>Creates a new class loader per compile. By default, this option is enabled. To disable it, specify <code>--loader-per-compile=false</code>.</dd>
 <dt>&#8211;log=<i>subsystem</i>:<i>level</i></dt>
 <dd>Performs logging at a given level for the specified subsystems. You can specify logging levels for multiple subsystems separating them with commas. For example: </dd>
 <pre><code>--log=fields:finest,codegen:info</code></pre>
@@ -86,7 +86,7 @@ description: "jjs – Invokes the Nashorn engine."
 <dt>&#8211;print-lower-parse</dt>
 <dd>Prints the lowered parse tree.</dd>
 <dt>&#8211;print-no-newline</dt>
-<dd>Forces other <code>&#8211;print*</code> options to print the output on one line.</dd>
+<dd>Forces other <code>--print*</code> options to print the output on one line.</dd>
 <dt>&#8211;print-parse</dt>
 <dd>Prints the parse tree.</dd>
 <dt>&#8211;print-symbols</dt>
@@ -106,8 +106,7 @@ description: "jjs – Invokes the Nashorn engine."
 <dt>-tcs=<i>parameter</i> , &#8211;trace-callsites=<i>parameter</i></dt>
 <dd>Enables callsite trace mode. Possible parameters are the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>miss</dt>
 <dd>Trace callsite misses.</dd>
 <dt>enterexit</dt>

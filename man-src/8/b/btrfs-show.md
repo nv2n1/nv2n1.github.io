@@ -11,7 +11,7 @@ description: "btrfs-show – scan the /dev directory for btrfs partitions and pr
 <h2>Synopsis</h2>
 <p><code>btrfs-show</code></p>
 <h2>Note</h2>
-<p><code>btrfs-show</code> is deprecated. Please consider to switch to the btrfs utility.<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></p>
+<p><code>btrfs-show</code> is deprecated. Please consider to switch to the btrfs utility.<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></p>
 <h2>Description</h2>
 <p><code>btrfs-show</code> is used to scan the /dev directory for btrfs partitions and display brief information such as lable, uuid, etc of each btrfs partition.</p>
 <h2>Options</h2>

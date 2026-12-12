@@ -4,6 +4,7 @@ name: "ncl_gqmntn"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqmntn/"
+description: "GQMNTN (Inquire maximum normalization transformation number) - retrieves the maximum number of supported normalization transformations."
 ---
 
 GQMNTN (Inquire maximum normalization transformation number) - retrieves the maximum number of supported normalization transformations.

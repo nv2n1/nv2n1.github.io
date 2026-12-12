@@ -60,51 +60,42 @@ description: "Key :: Basic Methods –"
 }</p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>dest</i> the key which will be written to<br/>
+<dd> <i>dest</i> the key which will be written to<br/>
  <i>source</i> the key which should be copied or NULL to clean the destination key</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> -1 on failure when a NULL pointer was passed for dest or a dynamic property could not be written. </dd>
+<dd> -1 on failure when a NULL pointer was passed for dest or a dynamic property could not be written. </dd>
 <p> 0 when dest was cleaned </p>
 <p> 1 when source was successfully copied</dl>
 <p> <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>keyDup()</code> to get a duplication of a <code>Key :: Basic Methods</code></dd></dl>
+<dd> <code>keyDup()</code> to get a duplication of a <code>Key :: Basic Methods</code></dd></dl>
 <h3>ssize_t keyDecRef (Key * key)Decrement the viability of a key object.</h3>
 <p> The reference counter can&#8217;t be decremented once it reached 0. In that situation nothing will happen and 0 will be returned. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> the value of the new reference counter </dd>
+<dd> the value of the new reference counter </dd>
 <p> -1 on null pointer </p>
 <p> 0 when the key is ready to be freed</dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>key</i> the key object to work with</dd></dl>
+<dd> <i>key</i> the key object to work with</dd></dl>
 <p> <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>keyGetRef()</code>, <code>keyDel()</code>, <code>keyIncRef()</code></dd></dl>
+<dd> <code>keyGetRef()</code>, <code>keyDel()</code>, <code>keyIncRef()</code></dd></dl>
 <h3>int keyDel (Key * key)A destructor for Key objects.</h3>
 <p> Every key created by <code>keyNew()</code> must be deleted with <code>keyDel()</code>. </p>
 <p> It is save to delete keys which are in a keyset, the number of references will be returned then. </p>
 <p> It is save to delete a nullpointer, -1 will be returned then. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>key</i> the key object to delete</dd></dl>
+<dd> <i>key</i> the key object to delete</dd></dl>
 <p> <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>keyNew()</code>, keyInc(), <code>keyGetRef()</code></dd></dl>
+<dd> <code>keyNew()</code>, keyInc(), <code>keyGetRef()</code></dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> the value of the reference counter if the key is within keyset(s) </dd>
+<dd> the value of the reference counter if the key is within keyset(s) </dd>
 <p> 0 when the key was freed </p>
 <p> -1 on null pointers</dl>
 <h3>Key* keyDup (const Key * source)Return a duplicate of a key.</h3>
@@ -130,17 +121,14 @@ description: "Key :: Basic Methods –"
 <p> Duplication of keys should be preferred to <code>keyNew()</code>, because data like owner can be filled with a copy of the key instead of asking the environment. It can also be optimized in the checks, because the keyname is known to be valid. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>source</i> has to be an initializised source Key</dd></dl>
+<dd> <i>source</i> has to be an initializised source Key</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> 0 failure or on NULL pointer </dd>
+<dd> 0 failure or on NULL pointer </dd>
 <p> a fully copy of source on success</dl>
 <p> <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>ksAppend()</code>, <code>keyDel()</code> </dd>
+<dd> <code>ksAppend()</code>, <code>keyDel()</code> </dd>
 <p> keyClear(), <code>keyNew()</code></dl>
 <h3>ssize_t keyGetRef (const Key * key)Return how many references the key has.</h3>
 <p> The references will be incremented when <code>ksAppendKey()</code> or <code>ksAppend()</code> uses the key and will be decremented when <code>ksPop()</code> is used. </p>
@@ -148,17 +136,14 @@ description: "Key :: Basic Methods –"
 <p> For your own applications you can use <code>keyIncRef()</code> and keyDelRef() for reference counting. Keys with zero references will be deleted when using <code>keyDel()</code>. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>key</i> the key object to work with</dd></dl>
+<dd> <i>key</i> the key object to work with</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> the number of references </dd>
+<dd> the number of references </dd>
 <p> -1 on null pointer</dl>
 <p> <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>keyIncRef()</code> and <code>keyDecRef()</code></dd></dl>
+<dd> <code>keyIncRef()</code> and <code>keyDecRef()</code></dd></dl>
 <h3>ssize_t keyIncRef (Key * key)Increment the viability of a key object.</h3>
 <p> This function is intended for applications using their own reference counter for key objects. With it you can increment the reference and thus avoid destruction of the object in a subsequent <code>keyDel()</code>. </p>
 <p>Key *k;<br/>
@@ -169,18 +154,15 @@ keyDel(k); // now really free it</p>
 <p> The reference counter can&#8217;t be incremented once it reached SSIZE_MAX. In that situation nothing will happen and SSIZE_MAX will be returned. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> the value of the new reference counter </dd>
+<dd> the value of the new reference counter </dd>
 <p> -1 on null pointer </p>
 <p> SSIZE_MAX when maximum exceeded</dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>key</i> the key object to work with</dd></dl>
+<dd> <i>key</i> the key object to work with</dd></dl>
 <p> <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>keyGetRef()</code>, <code>keyDecRef()</code>, <code>keyDel()</code></dd></dl>
+<dd> <code>keyGetRef()</code>, <code>keyDecRef()</code>, <code>keyDel()</code></dd></dl>
 <h3>Key* keyNew (const char * keyName, &#8230;)A practical way to fully create a Key object in one step.</h3>
 <p> This function tries to mimic the C++ way for constructors. </p>
 <p> To just get a key object, simple do: </p>
@@ -190,8 +172,7 @@ keyDel(k);</p>
 <p> If you want the key object to contain a name, value, comment and other meta info read on. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> When you already have a key with similar properties its easier and cheaper to <code>keyDup()</code> the key.</dd></dl>
+<dd> When you already have a key with similar properties its easier and cheaper to <code>keyDup()</code> the key.</dd></dl>
 <p> Due to ABI compatibility, the Key structure is not defined in kdb.h, only declared. So you can only declare pointers to Keys in your program, and allocate and free memory for them with <code>keyNew()</code> and <code>keyDel()</code> respectively. See <a rel="nofollow" href="http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html#AEN135">http://tldp.org/HOWTO/Program-Library-HOWTO/shared-libraries.html#AEN135</a> </p>
 <p> You can call it in many different ways depending on the attribute tags you pass as parameters. Tags are represented as the keyswitch_t values, and tell <code>keyNew()</code> which Key attribute comes next. </p>
 <p> The simplest and minimum way to use it is with no tags, only a key name: </p>
@@ -210,52 +191,52 @@ keyDel(emptyNamedKey);</p>
 <dl>
 <dt>*</dt>
 <dd> keyswitch_t::KEY_TYPE </dd>
-<p>&nbsp;<wbr>Next parameter is a type of the value. Default assumed is KEY_TYPE_UNDEFINED. Set this attribute so that a subsequent KEY_VALUE can toggle to&nbsp;<wbr><code>keySetString()</code>&nbsp;<wbr>or&nbsp;<wbr><code>keySetBinary()</code>&nbsp;<wbr>regarding to&nbsp;<wbr><code>keyIsString()</code>&nbsp;<wbr>or&nbsp;<wbr><code>keyIsBinary()</code>. If you don&#8217;t use KEY_TYPE but a KEY_VALUE follows afterwards, KEY_TYPE_STRING will be used.</p>
+<p>&nbsp;Next parameter is a type of the value. Default assumed is KEY_TYPE_UNDEFINED. Set this attribute so that a subsequent KEY_VALUE can toggle to&nbsp;<code>keySetString()</code>&nbsp;or&nbsp;<code>keySetBinary()</code>&nbsp;regarding to&nbsp;<code>keyIsString()</code>&nbsp;or&nbsp;<code>keyIsBinary()</code>. If you don&#8217;t use KEY_TYPE but a KEY_VALUE follows afterwards, KEY_TYPE_STRING will be used.</p>
 <dt>*</dt>
 <dd> keyswitch_t::KEY_SIZE </dd>
-<p>&nbsp;<wbr>Define a maximum length of the value. This is especially useful for setting a binary key. So make sure you use that before you KEY_VALUE for binary keys.</p>
+<p>&nbsp;Define a maximum length of the value. This is especially useful for setting a binary key. So make sure you use that before you KEY_VALUE for binary keys.</p>
 <dt>*</dt>
 <dd> keyswitch_t::KEY_VALUE </dd>
-<p>&nbsp;<wbr>Next parameter is a pointer to the value that will be set to the key If no keyswitch_t::KEY_TYPE was used before, keyswitch_t::KEY_TYPE_STRING is assumed. If KEY_TYPE was previously passed with a KEY_TYPE_BINARY, you should have passed KEY_SIZE before!&nbsp;<wbr>Otherwise it will be cut of with first&nbsp;<wbr>&nbsp;<wbr>\0 in string! </p>
+<p>&nbsp;Next parameter is a pointer to the value that will be set to the key If no keyswitch_t::KEY_TYPE was used before, keyswitch_t::KEY_TYPE_STRING is assumed. If KEY_TYPE was previously passed with a KEY_TYPE_BINARY, you should have passed KEY_SIZE before!&nbsp;Otherwise it will be cut of with first&nbsp;&nbsp;\0 in string! </p>
 <dt>*</dt>
 <dd> <p> keyswitch_t::KEY_UID, keyswitch_t::KEY_GID <br/>
  <br/>
-&nbsp;<wbr>Next parameter is taken as the UID&nbsp;<wbr>(uid_t)&nbsp;<wbr>or GID&nbsp;<wbr>(gid_t)&nbsp;<wbr>that will be defined on the key. See&nbsp;<wbr><code>keySetUID()</code>&nbsp;<wbr>and&nbsp;<wbr><code>keySetGID()</code>. </p>
+&nbsp;Next parameter is taken as the UID&nbsp;(uid_t)&nbsp;or GID&nbsp;(gid_t)&nbsp;that will be defined on the key. See&nbsp;<code>keySetUID()</code>&nbsp;and&nbsp;<code>keySetGID()</code>. </p>
  </dd>
 <dt>*</dt>
 <dd> <p> keyswitch_t::KEY_MODE <br/>
  <br/>
-&nbsp;<wbr>Next parameter is taken as mode permissions&nbsp;<wbr>(mode_t)&nbsp;<wbr>to the key. See&nbsp;<wbr><code>keySetMode()</code>. </p>
+&nbsp;Next parameter is taken as mode permissions&nbsp;(mode_t)&nbsp;to the key. See&nbsp;<code>keySetMode()</code>. </p>
  </dd>
 <dt>*</dt>
 <dd> <p> keyswitch_t::KEY_DIR <br/>
  <br/>
-&nbsp;<wbr>Define that the key is a directory rather than a ordinary key. This means its executable bits in its mode are set. This option allows the key to have subkeys. See&nbsp;<wbr><code>keySetDir()</code>. </p>
+&nbsp;Define that the key is a directory rather than a ordinary key. This means its executable bits in its mode are set. This option allows the key to have subkeys. See&nbsp;<code>keySetDir()</code>. </p>
  </dd>
 <dt>*</dt>
 <dd> <p> keyswitch_t::KEY_OWNER <br/>
  <br/>
-&nbsp;<wbr>Next parameter is the owner. See&nbsp;<wbr><code>keySetOwner()</code>. </p>
+&nbsp;Next parameter is the owner. See&nbsp;<code>keySetOwner()</code>. </p>
  </dd>
 <dt>*</dt>
 <dd> <p> keyswitch_t::KEY_COMMENT <br/>
  <br/>
-&nbsp;<wbr>Next parameter is a comment. See&nbsp;<wbr><code>keySetComment()</code>. </p>
+&nbsp;Next parameter is a comment. See&nbsp;<code>keySetComment()</code>. </p>
  </dd>
 <dt>*</dt>
 <dd> <p> keyswitch_t::KEY_REMOVE <br/>
  <br/>
-&nbsp;<wbr>Mark the key to be removed instead of set it. See&nbsp;<wbr><code>keyRemove()</code>. </p>
+&nbsp;Mark the key to be removed instead of set it. See&nbsp;<code>keyRemove()</code>. </p>
  </dd>
 <dt>*</dt>
 <dd> <p> keyswitch_t::KEY_STAT <br/>
  <br/>
-&nbsp;<wbr>Mark the key to be stated instead of get it. See&nbsp;<wbr><code>keyStat()</code>. </p>
+&nbsp;Mark the key to be stated instead of get it. See&nbsp;<code>keyStat()</code>. </p>
  </dd>
 <dt>*</dt>
 <dd> <p> keyswitch_t::KEY_END <br/>
  <br/>
-&nbsp;<wbr>Must be the last parameter passed to&nbsp;<wbr><code>keyNew()</code>. It is always required, unless the keyName is 0. </p>
+&nbsp;Must be the last parameter passed to&nbsp;<code>keyNew()</code>. It is always required, unless the keyName is 0. </p>
  </dd></dl>
 <p> <code>Example:</code>.RS 4 </p>
 <pre><code>KeySet *ks=ksNew(0);

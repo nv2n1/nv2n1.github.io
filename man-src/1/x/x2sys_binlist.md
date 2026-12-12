@@ -14,7 +14,7 @@ description: "x2sys_binlist – Create bin index listing from track data files"
 <p> <code>Note:</code> No space is allowed between the option flag and the associated arguments.</p>
 <h2>DESCRIPTION</h2>
 <p> <code>x2sys_binlist</code> reads one or more track data files and produces a multisegment ASCII track bin-index file (tbf) with the track name in the header and one data record per bin crossed; these records contain <i>lon</i>, <i>lat</i>, <i>index</i>, <i>flags</i>[, <i>dist</i>], where <i>lon</i>, <i>lat</i> are the coordinates of the center of the bin, the <i>index</i> is the 1-D number of the bin, and <i>flags</i> is a bitflag that describes which data fields were available in this bin. The optional <i>dist</i> requires . The input files can be of any format, which must be described and passed with the<br/>
-&nbsp;<wbr>option. The bin-index listing is a crude representation of where the track goes and is used by the data archivist to build an x2sys track data base for miscellaneous track queries, such as when needing to determine which tracks should be compared in a crossover analysis. You must run <code>x2sys_init</code> to initialize the tag before you can run the indexing.</p>
+&nbsp;option. The bin-index listing is a crude representation of where the track goes and is used by the data archivist to build an x2sys track data base for miscellaneous track queries, such as when needing to determine which tracks should be compared in a crossover analysis. You must run <code>x2sys_init</code> to initialize the tag before you can run the indexing.</p>
 <h2>REQUIRED ARGUMENTS</h2>
 <dl>
 <dt><i>tracks</i></dt>
@@ -29,15 +29,15 @@ description: "x2sys_binlist – Create bin index listing from track data files"
 <dd> Convert geographic data to a cylindrical equal-area projection prior to binning. Basically, we apply the projection <code>-JY</code><i>lon0</i>/37:04:17.166076/360, where <i>lon0</i> is the mid-longitude of the region. Requires <code>-D</code>, geographical data, and a global region (e.g., <code>-Rg</code> or <code>-Rd</code>). This option is useful for statistics related to track-line density but should not be used when preparing bin-index files for the x2sys track data bases.</dd>
 <dt><code>-V</code>[<i>level</i>] <i>(more &#8230;)</i></dt>
 <dd> Select verbosity level [c].</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To create a bin index file from the MGD77 file 01030061.mgd77 using the settings associated with the tag MGD77, do </p>

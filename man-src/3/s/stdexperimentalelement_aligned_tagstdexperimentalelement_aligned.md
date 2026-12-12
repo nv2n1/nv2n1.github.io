@@ -4,6 +4,7 @@ name: "stdexperimentalelement_aligned_tagstdexperimentalelement_aligned"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalelement_aligned_tagstdexperimentalelement_aligned/"
+description: "std::experimental::element_aligned_tag,std::experimental::element_aligned - std::experimental::element_aligned_tag,std::experimental::element_aligned"
 ---
 
 std::experimental::element_aligned_tag,std::experimental::element_aligned - std::experimental::element_aligned_tag,std::experimental::element_aligned

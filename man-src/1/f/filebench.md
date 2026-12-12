@@ -39,8 +39,7 @@ description: "filebench – interprets WML script and generates appropriate file
 <h2>EXAMPLES</h2>
 <dl>
 <dt>Run filebench interactively:</dt>
-<dd>
-</dd><dt><code>$ filebench</code></dt>
+<dt><code>$ filebench</code></dt>
 <dd> Start filebench interactive shell, filebench prompt will appear after that.</dd>
 <dt><code>filebench&gt; load fileserver</code></dt>
 <dd> Load fileserver personality using load command.</dd>
@@ -49,14 +48,12 @@ description: "filebench – interprets WML script and generates appropriate file
 <dt><code>filebench&gt; run 60</code></dt>
 <dd> Start workload for 60 seconds. After 60 seconds of the run the statistics is printed and Filebench exits.</dd>
 <dt>Run filebench non-interactively:</dt>
-<dd>
-</dd><dt><code>filebench -f /usr/share/filebench/workloads/fileserver.f</code></dt>
+<dt><code>filebench -f /usr/share/filebench/workloads/fileserver.f</code></dt>
 <dd> Run filebench non-interactively, however, you need to add &#8216;run &lt;time&gt;&#8217; to the end of the workload personality file before calling filebench.</dd></dl>
 <h2>EXIT STATUS</h2>
 <dl>
 <dt>0 if OK,</dt>
-<dd>
-</dd><dt>1 if workload file is not found.</dt>
-<dd></dd></dl>
+<dt>1 if workload file is not found.</dt>
+</dl>
 <h2>REPORTING BUGS</h2>
 <p> <a rel="nofollow" href="http://sourceforge.net/tracker/?group_id=133644">http://sourceforge.net/tracker/?group_id=133644</a>&amp;atid=727883 </p>

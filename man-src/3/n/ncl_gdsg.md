@@ -4,6 +4,7 @@ name: "ncl_gdsg"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gdsg/"
+description: "GDSG (Delete segment) - deletes a GKS segment."
 ---
 
 GDSG (Delete segment) - deletes a GKS segment.

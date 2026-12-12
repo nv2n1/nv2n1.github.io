@@ -9,7 +9,7 @@ description: "nordugridmap – ARC grid-mapfile generator"
 
 <p>nordugridmap &#8211; ARC grid-mapfile generator</p>
 <h2>Synopsis</h2>
-<p><code>nordugridmap</code> [<code>-t</code>, <code>&#8211;test</code>] [<code>-c</code>, <code>&#8211;config</code> <i>FILE</i>] [<code>-h</code>, <code>&#8211;help</code>]</p>
+<p><code>nordugridmap</code> [<code>-t</code>, <code>--test</code>] [<code>-c</code>, <code>--config</code> <i>FILE</i>] [<code>-h</code>, <code>--help</code>]</p>
 <h2>Description</h2>
 <p>The nordugridmap utility is usually run as a crontab entry in order to automatically generate grid-mapfile(s). All information about mapfiles to generate, sources of information and other related options are stored in a single configuration file. Common Nordugrid ARC configuration file <code><a href="/docs/linux/man/5-arc-conf/">arc.conf</a></code>(5) used if not redefined via command line option. </p>
 <h2>Extended Description</h2>
@@ -28,11 +28,11 @@ description: "nordugridmap – ARC grid-mapfile generator"
 <p> We are STRONGLY RECOMMEND TO READ tne Nordugruid ARC documentation, <code><a href="/docs/linux/man/5-arc-conf/">arc.conf</a></code>(5) manual page and/or the <code>arc.conf.reference</code> to learn all details about nordugridmap configuration options usage.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-t</code>, <code>&#8211;test</code></dt>
+<dt><code>-t</code>, <code>--test</code></dt>
 <dd>Does not actually create grid-mapfile(s), but perform test run in debug mode.</dd>
-<dt><code>-c</code>, <code>&#8211;config </code><i>FILE</i></dt>
+<dt><code>-c</code>, <code>--config </code><i>FILE</i></dt>
 <dd>Specifies the configuration file to be used. By default the <code><a href="/docs/linux/man/5-arc-conf/">arc.conf</a></code>(5) is used. nordugridmap utilize [nordugridmap] section for general options fine-tunung and processes all the [vo] blocks from the config.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Show help options</dd></dl>
 <h2>Reporting Bugs</h2>
 <p>Report bugs to <a rel="nofollow" href="http://bugzilla.nordugrid.org/">http://bugzilla.nordugrid.org/</a></p>

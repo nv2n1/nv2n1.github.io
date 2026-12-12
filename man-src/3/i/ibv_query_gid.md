@@ -5,6 +5,7 @@ name: "ibv_query_gid"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_query_gid/"
+description: "ibv_query_gid - query an InfiniBand port's GID table"
 ---
 
 ibv_query_gid - query an InfiniBand port's GID table 
@@ -12,8 +13,7 @@ ibv_query_gid - query an InfiniBand port's GID table
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 int ibv_query_gid(struct ibv_context *context,
                   uint8_t port_num,

@@ -4,6 +4,7 @@ name: "dmi_walk"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dmi_walk/"
+description: "dmi_walk - Walk the DMI table and get called back for every record"
 ---
 
 dmi_walk - Walk the DMI table and get called back for every record
@@ -15,7 +16,7 @@ dmi_walk - Walk the DMI table and get called back for every record
 <h2>Arguments</h2>
 
 <i>decode</i>
-<dl><dd></dd><dd>Callback function</dd></dl>
+<dl><dd>Callback function</dd></dl>
  
 
  <i>private_data</i>

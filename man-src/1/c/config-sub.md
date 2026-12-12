@@ -9,16 +9,16 @@ description: "config.sub – validate and canonicalize a configuration triplet"
 
 <p>config.sub &#8211; validate and canonicalize a configuration triplet </p>
 <h2>Synopsis</h2>
-<p><code>config.sub</code> [<i>,OPTION/</i>] <i>,CPU-MFR-OPSYS or ALIAS/</i></p>
+<p><code>config.sub</code> [<i>OPTION</i>] <i>CPU-MFR-OPSYS or ALIAS</i></p>
 <h2>Description</h2>
 <p>Canonicalize a configuration name.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>print this help, then exit</dd>
-<dt><code>-t</code>, <code>&#8211;time-stamp</code></dt>
+<dt><code>-t</code>, <code>--time-stamp</code></dt>
 <dd>print date of last modification, then exit</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd>print version number, then exit</dd></dl>
 <h2>Reporting Bugs</h2>
 <p>Report bugs and patches to &lt;config-patches [at] gnu.org&gt;.</p>

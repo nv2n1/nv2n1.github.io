@@ -18,18 +18,16 @@ description: "dgbtrf.f –"
 <p> <code>DGBTRF</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DGBTRF computes an LU factorization of a real m-by-n band matrix A
  using partial pivoting with row interchanges.
  This is the blocked version of the algorithm, calling Level 3 BLAS.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>M</i> </dd>
+<dd> <i>M</i> </dd>
 <pre>
           M is INTEGER
           The number of rows of the matrix A.  M &gt;= 0.
@@ -84,22 +82,19 @@ IPIV is INTEGER array, dimension(min(M, N))
                singular, and division by zero will occur if it is used
                to solve a system of equations.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   The band storage scheme is illustrated by the following example, when
   M = N = 6, KL = 2, KU = 1:
@@ -114,7 +109,7 @@ IPIV is INTEGER array, dimension(min(M, N))
   + need not be set on entry, but are required by the routine to store
   elements of U because of fill-in resulting from the row interchanges.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 145 of file dgbtrf.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -17,45 +17,38 @@ pki[CLI options] ca - profile pki[CLI options] ca - profile - find[command optio
 <p> The <code>pki ca-profile</code> commands provide command-line interfaces to manage profiles on the CA. </p>
 <p> <code>pki</code> [CLI options] <code>ca-profile-find</code> [command options]</p>
 <dl>
-<dt>
-</dt><dd> This command is to list the profiles.</dd></dl>
+<dd> This command is to list the profiles.</dd></dl>
 <p> <code>pki</code> [CLI options] <code>ca-profile-show &lt;profile ID&gt;</code> [command options]</p>
 <dl>
-<dt>
-</dt><dd> This command is to view the details of a profile.</dd></dl>
+<dd> This command is to view the details of a profile.</dd></dl>
 <p> <code>pki</code> [CLI options] <code>ca-profile-add &lt;input file path&gt;</code> [command options]</p>
 <dl>
-<dt>
-</dt><dd> This command is to create a new profile.</dd></dl>
+<dd> This command is to create a new profile.</dd></dl>
 <p> <code>pki</code> [CLI options] <code>ca-profile-mod &lt;input file path&gt;</code> [command options]</p>
 <dl>
-<dt>
-</dt><dd> This command is to modify an existing profile.</dd></dl>
+<dd> This command is to modify an existing profile.</dd></dl>
 <p> <code>pki</code> [CLI options] <code>ca-profile-del &lt;profile ID&gt;</code> [command options]</p>
 <dl>
-<dt>
-</dt><dd> This command is to delete a profile.</dd></dl>
+<dd> This command is to delete a profile.</dd></dl>
 <p> <code>pki</code> [CLI options] <code>ca-profile-enable &lt;profile ID&gt;</code> [command options]</p>
 <dl>
-<dt>
-</dt><dd> This command is to enable a profile.</dd></dl>
+<dd> This command is to enable a profile.</dd></dl>
 <p> <code>pki</code> [CLI options] <code>ca-profile-disable &lt;profile ID&gt;</code> [command options]</p>
 <dl>
-<dt>
-</dt><dd> This command is to disable a profile.</dd></dl>
+<dd> This command is to disable a profile.</dd></dl>
 <h2>OPTIONS</h2>
 <p> The CLI options are described in <code><a href="/docs/linux/man/1-pki/">pki</a></code>(1). </p>
 <h2>OPERATIONS</h2>
-<p> To view available profile commands, type <code>pki ca-profile</code>. To view each command&#8217;s usage, type <code> pki ca-profile-&lt;command&gt; &#8211;help</code>. </p>
+<p> To view available profile commands, type <code>pki ca-profile</code>. To view each command&#8217;s usage, type <code> pki ca-profile-&lt;command&gt; --help</code>. </p>
 <p> All the ca-profile commands require CA agent authentication. </p>
 <h3>Viewing the profiles</h3>
 <p> <code>pki &lt;CA agent authentication&gt; ca-profile-find</code> </p>
-<p> The results can be paged using the <code>&#8211;start</code> and <code>&#8211;size</code> options described in <code><a href="/docs/linux/man/1-pki/">pki</a></code>(1). </p>
+<p> The results can be paged using the <code>--start</code> and <code>--size</code> options described in <code><a href="/docs/linux/man/1-pki/">pki</a></code>(1). </p>
 <p> To view the contents of a profile: </p>
 <p> A set of profile inputs, profile outputs, authenticators, policies and constraints are defined in a profile. These contents can be viewed using the following command: </p>
 <p> <code>pki &lt;CA agent authentication&gt; ca-profile-show &lt;profile ID&gt;</code> </p>
 <p> To store the output of the above operation, the output option must be specified. </p>
-<p> <code>pki &lt;CA agent authentication&gt; ca-profile-show &lt;profile ID&gt; &#8211;output &lt;file path&gt;</code> </p>
+<p> <code>pki &lt;CA agent authentication&gt; ca-profile-show &lt;profile ID&gt; --output &lt;file path&gt;</code> </p>
 <p> This output file can be used for modifying the profile. It can be used as a template for certificate enrollment as well but, a more suitable template can be fetched using the <code>pki cert-request-profile-show</code> command. The <code>pki cert-request-profile-show</code> command does not require an agent/administrator level authentication and contains only the profile inputs section (which is required for certificate enrollment). </p>
 <h3>Add/Modify/Delete a profile</h3>
 <p> <code>pki &lt;CA admin authentication&gt; ca-profile-add &lt;input file path&gt;</code> </p>

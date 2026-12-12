@@ -10,7 +10,7 @@ description: "deliverquota – deliver to a maildir with a quota"
 <p>deliverquota &#8211; deliver to a maildir with a quota</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>deliverquota</code> [-c] [-w&nbsp;<wbr><i>percent</i>] [-W&nbsp;<wbr><i>filename</i>] {<i>maildir</i>} {<i>quota</i>}</dt></dl>
+<dt> <code>deliverquota</code> [-c] [-w&nbsp;<i>percent</i>] [-W&nbsp;<i>filename</i>] {<i>maildir</i>} {<i>quota</i>}</dt></dl>
 <h2>Description</h2>
 <p><code>deliverquota</code></p>
 <dd>delivers mail to a <i>maildir</i> taking into account any software-imposed quota on the maildir. This manually-enforced quota mechanism is described in the m[blue]<code><a href="/docs/linux/man/7-maildirquota/">maildirquota</a></code>(7)m[][1] and m[blue]<code><a href="/docs/linux/man/1-maildirmake/">maildirmake</a></code>(1)m[][2] manual pages. Instead of setting up your mail server to deliver the message directly to a maildir, configure the mail server to run the <code>deliverquota</code> program in order to deliver the message, and specify the location of the maildir as the argument to <code>deliverquota</code>. </dd>

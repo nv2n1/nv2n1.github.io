@@ -10,7 +10,7 @@ description: "gnome-panel – Display the GNOME panel"
 
 <p> gnome-panel &#8211; Display the GNOME panel </p>
 <h2>SYNOPSIS</h2>
-<p> <code>gnome-about [&#8211;replace]</code></p>
+<p> <code>gnome-about [--replace]</code></p>
 <h2>DESCRIPTION</h2>
 <p> The <i>gnome-panel</i> program provides the panels of the the GNOME desktop. </p>
 <p> The panels are the areas on the desktop that contain, among other items, the applications menu, application launchers, the notification area and the window list. </p>

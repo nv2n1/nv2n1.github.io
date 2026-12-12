@@ -10,9 +10,9 @@ description: "bzz – DjVu general purpose compression utility."
 
 <p> bzz &#8211; DjVu general purpose compression utility.</p>
 <h2>SYNOPSIS</h2>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Encoding:</h2>
+<h2>&nbsp;&nbsp;&nbsp;Encoding:</h2>
 <p> <code>bzz -e</code><i>[blocksize]</i><i>inputfile</i><i>outputfile</i></p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Decoding:</h2>
+<h2>&nbsp;&nbsp;&nbsp;Decoding:</h2>
 <p> <code>bzz -d </code><i>inputfile</i><i>outputfile</i> </p>
 <h2>DESCRIPTION</h2>
 <p> The first form of the command line (option <code>-e</code>) compresses the data from file <i>inputfile </i> and writes the compressed data into <i>outputfile</i>. The second form of the command line (option <code>-d</code>) decompressed file <i>inputfile</i> and writes the output to <i>outputfile</i>. </p>
@@ -61,105 +61,105 @@ description: "bzz – DjVu general purpose compression utility."
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>compress&nbsp;<wbr></td>
-<td ALIGN=right>3.27&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>0.97&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>3.56&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.41&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>4.21&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>3.06&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>3.38&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>3.68&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>3.90&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>4.43&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>3.51&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.55&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>3.31&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;compress&nbsp;</td>
+<td ALIGN=right>3.27&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>0.97&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>3.56&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.41&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>4.21&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>3.06&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>3.38&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>3.68&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>3.90&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>4.43&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>3.51&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.55&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>3.31&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>gzip -9&nbsp;<wbr></td>
-<td ALIGN=right>2.85&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>0.82&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.24&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>1.63&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.67&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.71&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>3.23&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.59&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.65&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>3.31&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>3.12&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.08&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.53&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;gzip -9&nbsp;</td>
+<td ALIGN=right>2.85&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>0.82&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.24&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>1.63&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.67&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.71&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>3.23&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.59&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.65&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>3.31&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>3.12&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.08&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.53&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>bzip2 -9&nbsp;<wbr></td>
-<td ALIGN=right>2.27&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>0.78&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.18&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>1.01&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.70&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.02&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.42&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.48&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.79&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>3.33&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.53&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>1.54&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.23&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;bzip2 -9&nbsp;</td>
+<td ALIGN=right>2.27&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>0.78&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.18&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>1.01&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.70&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.02&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.42&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.48&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.79&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>3.33&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.53&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>1.54&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.23&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>ppmd&nbsp;<wbr></td>
-<td ALIGN=right>2.31&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>0.99&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.11&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>1.08&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.68&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.19&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.48&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.38&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.43&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>3.00&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.53&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>1.65&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.20&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td>&nbsp;ppmd&nbsp;</td>
+<td ALIGN=right>2.31&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>0.99&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.11&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>1.08&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.68&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.19&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.48&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.38&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.43&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>3.00&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.53&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>1.65&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.20&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
-<td>&nbsp;<wbr>fsmx&nbsp;<wbr></td>
-<td ALIGN=right><code>2.10&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
-<td ALIGN=right>0.79&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right><code>1.89&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
-<td ALIGN=right>1.48&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right><code>2.52&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
-<td ALIGN=right><code>1.84&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
-<td ALIGN=right><code>2.21&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
-<td ALIGN=right><code>2.24&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
-<td ALIGN=right><code>2.29&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
-<td ALIGN=right><code>2.91&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
-<td ALIGN=right><code>2.35&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
-<td ALIGN=right>1.63&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right><code>2.06&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>
+<td>&nbsp;fsmx&nbsp;</td>
+<td ALIGN=right><code>2.10&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
+<td ALIGN=right>0.79&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right><code>1.89&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
+<td ALIGN=right>1.48&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right><code>2.52&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
+<td ALIGN=right><code>1.84&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
+<td ALIGN=right><code>2.21&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
+<td ALIGN=right><code>2.24&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
+<td ALIGN=right><code>2.29&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
+<td ALIGN=right><code>2.91&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
+<td ALIGN=right><code>2.35&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
+<td ALIGN=right>1.63&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right><code>2.06&nbsp;&nbsp;&nbsp;&nbsp;</code>
 </td>
 </tr>
 <tr VALIGN=top>
-<td><code>&nbsp;<wbr>bzz&nbsp;<wbr></code></td>
-<td ALIGN=right>2.25&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right><code>0.76&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
-<td ALIGN=right>2.13&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right><code>0.78&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
-<td ALIGN=right>2.67&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.00&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.40&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.52&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.60&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>3.19&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right>2.52&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=right><code>1.44&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code></td>
-<td ALIGN=right>2.16&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>
+<td><code>&nbsp;bzz&nbsp;</code></td>
+<td ALIGN=right>2.25&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right><code>0.76&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
+<td ALIGN=right>2.13&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right><code>0.78&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
+<td ALIGN=right>2.67&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.00&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.40&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.52&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.60&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>3.19&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right>2.52&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=right><code>1.44&nbsp;&nbsp;&nbsp;&nbsp;</code></td>
+<td ALIGN=right>2.16&nbsp;&nbsp;&nbsp;&nbsp;
 </td>
 </tr>
 </table>

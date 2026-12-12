@@ -19,5 +19,4 @@ description: "cvslastlog – Prints the log entry for the last commit for a file
 <h2>AUTHOR</h2>
 <p> <code>Ben Burton</code> &lt;&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>

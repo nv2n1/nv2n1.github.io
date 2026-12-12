@@ -4,6 +4,7 @@ name: "stdpackaged_taskvalid"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpackaged_taskvalid/"
+description: "std::packaged_task<R(Args...)>::valid - std::packaged_task<R(Args...)>::valid"
 ---
 
 std::packaged_task&lt;R(Args...)&gt;::valid - std::packaged_task&lt;R(Args...)&gt;::valid

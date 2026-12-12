@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-fundisp/"
 description: "fundisp – display data in a Funtools data file"
 ---
 
-<p> <code>fundisp &#8211; display data in a Funtools data file</code></p>
+<p> <code>fundisp -- display data in a Funtools data file</code></p>
 <h2>SYNOPSIS</h2>
 <p> fundisp [-f format] [-l] [-n] [-T] &lt;iname&gt; [columns|bitpix=n]</p>
 <h2>OPTIONS</h2>
@@ -50,7 +50,7 @@ description: "fundisp – display data in a Funtools data file"
 <dd> If only include columns are specified, then only the specified columns are activated.</dd>
 <dt>*</dt>
 <dd> If a mixture of include and exclude columns are specified, then all but the exclude columns will be active; this last case is ambiguous and the rule is arbitrary.</dd></dl>
-<p> In addition to specifying columns names explicitly, the special symbols <code>+</code> and <code>&#8211;</code> can be used to activate and de-activate <code>all</code> columns. This is useful if you want to activate the <tt>$REGION</tt> column along with all other columns. According to the rules, the syntax &#8220;$REGION&#8221; only activates the region column and de-activates the rest. Use &#8220;+ <tt>$REGION</tt>&#8221; to activate all columns as well as the region column. </p>
+<p> In addition to specifying columns names explicitly, the special symbols <code>+</code> and <code>--</code> can be used to activate and de-activate <code>all</code> columns. This is useful if you want to activate the <tt>$REGION</tt> column along with all other columns. According to the rules, the syntax &#8220;$REGION&#8221; only activates the region column and de-activates the rest. Use &#8220;+ <tt>$REGION</tt>&#8221; to activate all columns as well as the region column. </p>
 <p> If the data being displayed are image data (either in a FITS primary image, a FITS image extension, or an array file), an mxn pixel display is produced, where m and n are the dimensions of the image. By default, pixel values are displayed using the same data type as in the file. However, for integer data where the BSCALE and BZERO header parameters are present, the data is displayed as floats. In either case, the display data type can be overridden using an optional second argument of the form: </p>
 <pre>
   bitpix=n
@@ -104,21 +104,21 @@ description: "fundisp – display data in a Funtools data file"
 <p> NB: This format is deprecated and will be removed in a future release.] </p>
 <p> The <code>-F[c]</code> switch can be used to specify a (single-character) column separator (where the default is a space). Note that column formatting will almost certainly also add spaces to pad individual columns to the required width. These can be removed with a program such as sed, at the cost of generating unaligned columns. For example: </p>
 <p> fundisp -F&#8217;,&#8217; snr.ev'[cir 512 512 .1]&#8217;<br/>
-&nbsp;<wbr>X,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Y,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PHA,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PI,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>TIME,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>DX,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>DY &#8212;&#8212;&#8211;,&#8212;&#8212;&#8211;,&#8212;&#8212;&#8211;,&#8212;&#8212;&#8211;,&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;,&#8212;&#8212;&#8211;,&#8212;&#8212;&#8211;<br/>
-&nbsp;<wbr>&nbsp;<wbr>512,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>512,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>6,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>7,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>79493997.45854475,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>578,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>574<br/>
-&nbsp;<wbr>&nbsp;<wbr>512,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>512,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>8,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>9,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>79494575.58943175,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>579,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>573<br/>
-&nbsp;<wbr>&nbsp;<wbr>512,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>512,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>5,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>6,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>79493631.03866175,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>578,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>575<br/>
-&nbsp;<wbr>&nbsp;<wbr>512,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>512,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>5,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>5,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>79493290.86521725,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>578,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>575<br/>
-&nbsp;<wbr>&nbsp;<wbr>512,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>512,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>8,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>9,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>79493432.00990875,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>579,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>573 </p>
+&nbsp;X,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Y,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PHA,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PI,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TIME,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DX,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DY &#8212;&#8212;&#8211;,&#8212;&#8212;&#8211;,&#8212;&#8212;&#8211;,&#8212;&#8212;&#8211;,&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;,&#8212;&#8212;&#8211;,&#8212;&#8212;&#8211;<br/>
+&nbsp;&nbsp;512,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;512,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7,&nbsp;&nbsp;&nbsp;&nbsp;79493997.45854475,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;578,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;574<br/>
+&nbsp;&nbsp;512,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;512,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;8,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;9,&nbsp;&nbsp;&nbsp;&nbsp;79494575.58943175,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;579,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;573<br/>
+&nbsp;&nbsp;512,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;512,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6,&nbsp;&nbsp;&nbsp;&nbsp;79493631.03866175,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;578,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;575<br/>
+&nbsp;&nbsp;512,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;512,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5,&nbsp;&nbsp;&nbsp;&nbsp;79493290.86521725,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;578,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;575<br/>
+&nbsp;&nbsp;512,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;512,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;8,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;9,&nbsp;&nbsp;&nbsp;&nbsp;79493432.00990875,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;579,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;573 </p>
 <p> fundisp -F&#8217;,&#8217; snr.ev'[cir 512 512 .1]&#8217; | sed &#8216;s/ *, */,/g&#8217;<br/>
-&nbsp;<wbr>X,Y,PHA,PI,TIME,DX,DY &#8212;&#8212;&#8211;,&#8212;&#8212;&#8211;,&#8212;&#8212;&#8211;,&#8212;&#8212;&#8211;,&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;,&#8212;&#8212;&#8211;,&#8212;&#8212;&#8211;<br/>
-&nbsp;<wbr>&nbsp;<wbr>512,512,6,7,79493997.45854475,578,574<br/>
-&nbsp;<wbr>&nbsp;<wbr>512,512,8,9,79494575.58943175,579,573<br/>
-&nbsp;<wbr>&nbsp;<wbr>512,512,5,6,79493631.03866175,578,575<br/>
-&nbsp;<wbr>&nbsp;<wbr>512,512,5,5,79493290.86521725,578,575<br/>
-&nbsp;<wbr>&nbsp;<wbr>512,512,8,9,79493432.00990875,579,573 </p>
+&nbsp;X,Y,PHA,PI,TIME,DX,DY &#8212;&#8212;&#8211;,&#8212;&#8212;&#8211;,&#8212;&#8212;&#8211;,&#8212;&#8212;&#8211;,&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;,&#8212;&#8212;&#8211;,&#8212;&#8212;&#8211;<br/>
+&nbsp;&nbsp;512,512,6,7,79493997.45854475,578,574<br/>
+&nbsp;&nbsp;512,512,8,9,79494575.58943175,579,573<br/>
+&nbsp;&nbsp;512,512,5,6,79493631.03866175,578,575<br/>
+&nbsp;&nbsp;512,512,5,5,79493290.86521725,578,575<br/>
+&nbsp;&nbsp;512,512,8,9,79493432.00990875,579,573 </p>
 <p> fundisp -f &#8220;x=%3d y=%3d pi=%1d pha=%1d time=%20.11f dx=%3d dy=%3d&#8221; -F&#8217;,&#8217; snr.ev'[cir 512 512 .1]&#8217; | sed &#8216;s/ *, */,/g&#8217;<br/>
-&nbsp;<wbr>&nbsp;<wbr>X,Y,A,I,TIME,DX,DY &#8212;,&#8212;,-,-,&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8211;,&#8212;,&#8212; 512,512,6,7,79493997.45854474604,578,574 512,512,8,9,79494575.58943174779,579,573 512,512,5,6,79493631.03866174817,578,575 512,512,5,5,79493290.86521725357,578,575 512,512,8,9,79493432.00990875065,579,573 </p>
+&nbsp;&nbsp;X,Y,A,I,TIME,DX,DY &#8212;,&#8212;,-,-,&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8211;,&#8212;,&#8212; 512,512,6,7,79493997.45854474604,578,574 512,512,8,9,79494575.58943174779,579,573 512,512,5,6,79493631.03866174817,578,575 512,512,5,5,79493290.86521725357,578,575 512,512,8,9,79493432.00990875065,579,573 </p>
 <p> If the <code>-T</code> (rdb table) switch is used, the output will conform to starbase/rdb data base format: tabs will be inserted between columns rather than spaces. This format is not available when displaying image pixels (except in conjunction with the <code>-l</code> switch). </p>
 <p> Finally, note that <code>fundisp</code> can be used to create column filters from the auxiliary tables in a FITS file. For example, the following shell code will generate a good-time interval (GTI) filter for X-ray data files that contain a standard GTI extension: </p>
 <pre><code>

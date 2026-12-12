@@ -14,11 +14,11 @@ description: "pmdakvm – Linux virtualization performance metrics domain agent 
 <p> Unlike many PMDAs it dynamically enumerates its metric hierarchy, based entirely on the contents of /sys/kernel/debug/kvm.</p>
 <h2>INSTALLATION</h2>
 <p> Install the kvm PMDA by using the Install script as root: </p>
-<p>#&nbsp;<wbr>cd&nbsp;<wbr>$PCP_PMDAS_DIR/kvm </p>
-<p>#&nbsp;<wbr>./Install </p>
+<p>#&nbsp;cd&nbsp;$PCP_PMDAS_DIR/kvm </p>
+<p>#&nbsp;./Install </p>
 <p> To uninstall, do the following as root: </p>
-<p>#&nbsp;<wbr>cd&nbsp;<wbr>$PCP_PMDAS_DIR/kvm </p>
-<p>#&nbsp;<wbr>./Remove </p>
+<p>#&nbsp;cd&nbsp;$PCP_PMDAS_DIR/kvm </p>
+<p>#&nbsp;./Remove </p>
 <p> <code>pmdakvm</code> is launched by <i><a href="/docs/linux/man/1-pmcd/">pmcd</a></i>(1) and should never be executed directly. The Install and Remove scripts notify <i><a href="/docs/linux/man/1-pmcd/">pmcd</a></i>(1) when the agent is installed or removed.</p>
 <h2>FILES</h2>
 <dl>

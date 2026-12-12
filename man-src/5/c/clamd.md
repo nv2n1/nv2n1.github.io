@@ -88,7 +88,7 @@ description: "clamd.conf – Configuration file for Clam AntiVirus Daemon"
  Default: 500</dd>
 <dt><code>MaxQueue NUMBER</code></dt>
 <dd>Maximum number of queued items (including those being processed by MaxThreads threads). It is recommended to have this value at least twice MaxThreads if possible.<br/>
- <code>WARNING: you shouldn&#8217;t increase this too much to avoid running out of file descriptors, the following condition should hold: MaxThreads*MaxRecursion + MaxQueue &#8211; MaxThreads + 6 &lt; RLIMIT_NOFILE.</code> RLIMIT_NOFILE is the maximum number of open file descriptors (usually 1024), set by <code>ulimit -n</code>.<br/>
+ <code>WARNING: you shouldn&#8217;t increase this too much to avoid running out of file descriptors, the following condition should hold: MaxThreads*MaxRecursion + MaxQueue -- MaxThreads + 6 &lt; RLIMIT_NOFILE.</code> RLIMIT_NOFILE is the maximum number of open file descriptors (usually 1024), set by <code>ulimit -n</code>.<br/>
  Default: 100</dd>
 <dt><code>IdleTimeout NUMBER</code></dt>
 <dd>Waiting for a new job will timeout after this time (seconds).<br/>

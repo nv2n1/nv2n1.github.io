@@ -13,8 +13,7 @@ description: "wimax_msg_send – Send a pre-allocated message to user space"
 <h2>Arguments</h2>
 <p><i>wimax_dev</i></p>
 <dl>
-<dd>
-</dd><dd>WiMAX device descriptor</dd></dl>
+<dd>WiMAX device descriptor</dd></dl>
 <p> <i>skb</i></p>
 <dl>
 <dd>struct sk_buff returned by <code>wimax_msg_alloc</code>. Note the ownership of <i>skb</i> is transferred to this function.</dd></dl>

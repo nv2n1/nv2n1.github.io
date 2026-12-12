@@ -4,6 +4,7 @@ name: "ncl_c_ftsetfa"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_ftsetfa/"
+description: "Set float valued array parameters"
 ---
 
 Set float valued array parameters

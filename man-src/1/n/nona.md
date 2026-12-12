@@ -17,11 +17,9 @@ description: "nona – Stitch a panorama image"
 <p> The following output formats (<code>n</code> option of PanoTools <code>p</code> script line) are supported:</p>
 <dl>
 <dt>JPEG, TIFF, PNG : Single image formats without feathered blending</dt>
-<dd>
-</dd><dt>TIFF_m : multiple tiff files</dt>
-<dd>
-</dd><dt>TIFF_multilayer : Multilayer tiff files, readable by The Gimp 2.0</dt>
-<dd></dd></dl>
+<dt>TIFF_m : multiple tiff files</dt>
+<dt>TIFF_multilayer : Multilayer tiff files, readable by The Gimp 2.0</dt>
+</dl>
 <h2>OPTIONS</h2>
 <p> General options:</p>
 <dl>
@@ -42,9 +40,8 @@ description: "nona – Stitch a panorama image"
 <dl>
 <dl>
 <dt>ldr &#8211; keep original bit depth and response</dt>
-<dd>
-</dd><dt>hdr &#8211; merge to hdr</dt>
-<dd></dd></dl>
+<dt>hdr &#8211; merge to hdr</dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -55,17 +52,12 @@ description: "nona – Stitch a panorama image"
 <dl>
 <dl>
 <dt>UINT8 8 bit unsigned integer</dt>
-<dd>
-</dd><dt>UINT16 16 bit unsigned integer</dt>
-<dd>
-</dd><dt>INT16 16 bit signed integer</dt>
-<dd>
-</dd><dt>UINT32 32 bit unsigned integer</dt>
-<dd>
-</dd><dt>INT32 32 bit signed integer</dt>
-<dd>
-</dd><dt>FLOAT 32 bit floating point</dt>
-<dd></dd></dl>
+<dt>UINT16 16 bit unsigned integer</dt>
+<dt>INT16 16 bit signed integer</dt>
+<dt>UINT32 32 bit unsigned integer</dt>
+<dt>INT32 32 bit signed integer</dt>
+<dt>FLOAT 32 bit floating point</dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -74,11 +66,9 @@ description: "nona – Stitch a panorama image"
 <dl>
 <dl>
 <dt>NONE  no compression</dt>
-<dd>
-</dd><dt>LZW LZW compression</dt>
-<dd>
-</dd><dt>DEFLATE  deflate compression</dt>
-<dd></dd></dl>
+<dt>LZW LZW compression</dt>
+<dt>DEFLATE  deflate compression</dt>
+</dl>
 </dl>
 <dl>
 </dl>

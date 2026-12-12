@@ -4,6 +4,7 @@ name: "params_buffer_size"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-params_buffer_size/"
+description: "params_buffer_size - Get the buffer size (in frames) from the hw params"
 ---
 
 params_buffer_size - Get the buffer size (in frames) from the hw params
@@ -15,7 +16,7 @@ params_buffer_size - Get the buffer size (in frames) from the hw params
 <h2>Arguments</h2>
 
 <i>p</i>
-<dl><dd></dd><dd>hw params</dd></dl>
+<dl><dd>hw params</dd></dl>
 
 <h2>Copyright</h2>
 

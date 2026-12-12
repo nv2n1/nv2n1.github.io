@@ -16,9 +16,9 @@ description: "fulla – Correct lens distortion, vignetting and chromatic aberra
 <p> fulla can be used to batch correct a large number of files. Radial distortion coefficients can be read from a PTLens database (only database version 4.2 is supported). </p>
 <p> Vignetting correction is done the same way as described in the nona script file documentation. Vignetting correction can be done based on a flat-field or a radial scaling. </p>
 <p> Vignetting correction by flat-field division:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>I&nbsp;<wbr>=&nbsp;<wbr>I&nbsp;<wbr>/&nbsp;<wbr>c,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>c&nbsp;<wbr>=&nbsp;<wbr>flat-field&nbsp;<wbr>/&nbsp;<wbr>mean(flat-field) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I&nbsp;=&nbsp;I&nbsp;/&nbsp;c,&nbsp;&nbsp;&nbsp;&nbsp;c&nbsp;=&nbsp;flat-field&nbsp;/&nbsp;mean(flat-field) </p>
 <p> Radial vignetting correction:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>I&nbsp;<wbr>=&nbsp;<wbr>I&nbsp;<wbr>/&nbsp;<wbr>c,&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>c&nbsp;<wbr>=&nbsp;<wbr>a&nbsp;<wbr>+&nbsp;<wbr>b*r^2&nbsp;<wbr>+&nbsp;<wbr>c*r^4&nbsp;<wbr>+&nbsp;<wbr>d*r^6 </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;I&nbsp;=&nbsp;I&nbsp;/&nbsp;c,&nbsp;&nbsp;&nbsp;&nbsp;c&nbsp;=&nbsp;a&nbsp;+&nbsp;b*r^2&nbsp;+&nbsp;c*r^4&nbsp;+&nbsp;d*r^6 </p>
 <p> The radial distortion correction is identical to the one implemented by PanoTools: </p>
 <p> r_new = a*r^4 + b*r^3 + c*r^2 + d*r [1] </p>
 <p> Since transversal chromatic aberrations (TCA) leads to differently scaled objects in the red, green and blue channel, it can be corrected by scaling the red and blue channel so that they match the green channel. Most applications, like Photoshop or Picture Window Pro offer TCA correction by linear scaling. This is equal to varying the d parameter in equation [1]. </p>
@@ -66,9 +66,8 @@ description: "fulla – Correct lens distortion, vignetting and chromatic aberra
 <dl>
 <dl>
 <dt>For JPEG output: 0-100</dt>
-<dd>
-</dd><dt>For tiff output: DEFLATE, LZW</dt>
-<dd></dd></dl>
+<dt>For tiff output: DEFLATE, LZW</dt>
+</dl>
 </dl>
 <dl>
 </dl>

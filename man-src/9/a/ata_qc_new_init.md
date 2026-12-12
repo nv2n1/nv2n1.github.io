@@ -13,8 +13,7 @@ description: "ata_qc_new_init – Request an available ATA command, and initiali
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>Device from whom we request an available command structure</dd></dl>
+<dd>Device from whom we request an available command structure</dd></dl>
 <p> <i>tag</i></p>
 <dl>
 <dd>tag</dd></dl>

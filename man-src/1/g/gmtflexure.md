@@ -48,15 +48,15 @@ description: "gmtflexure – Compute flexural deformation of 2-D loads, forces, 
 <dd> Select input columns (0 is first column).</dd>
 <dt><code>-o</code><i>cols</i>[,&#8230;] <i>(more &#8230;)</i></dt>
 <dd> Select output columns (0 is first column).</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>NOTE ON UNITS</h2>
 <p> The <code>-M</code> option controls the units used in all input and output files. However, this option does <i>not</i> control values given on the command line to the <code>-E</code>, <code>-W</code>, and <code>-Z</code> options. These are assumed to be in meters unless an optional <code>k</code> for km is appended.</p>

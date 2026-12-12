@@ -75,33 +75,33 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;float:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;digits10 is 6 digits<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;max_digits10 is 9 digits<br/>
-&nbsp;<wbr>&nbsp;submax_digits10 is 8 digits </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;max_digits10: 10.0000086<br/>
-&nbsp;<wbr>&nbsp;submax_digits10: 10.000009 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;max_digits10: 10.0000095<br/>
-&nbsp;<wbr>&nbsp;submax_digits10: 10.00001 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;max_digits10: 10.0000105<br/>
-&nbsp;<wbr>&nbsp;submax_digits10: 10.00001 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;max_digits10: 10.0000114<br/>
-&nbsp;<wbr>&nbsp;submax_digits10: 10.000011 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;max_digits10: 10.0000124<br/>
-&nbsp;<wbr>&nbsp;submax_digits10: 10.000012</p>
+<p>&nbsp;&nbsp;float:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;digits10 is 6 digits<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;max_digits10 is 9 digits<br/>
+&nbsp;&nbsp;submax_digits10 is 8 digits </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;max_digits10: 10.0000086<br/>
+&nbsp;&nbsp;submax_digits10: 10.000009 </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;max_digits10: 10.0000095<br/>
+&nbsp;&nbsp;submax_digits10: 10.00001 </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;max_digits10: 10.0000105<br/>
+&nbsp;&nbsp;submax_digits10: 10.00001 </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;max_digits10: 10.0000114<br/>
+&nbsp;&nbsp;submax_digits10: 10.000011 </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;max_digits10: 10.0000124<br/>
+&nbsp;&nbsp;submax_digits10: 10.000012</p>
 <h2>See also</h2>
 <p>radix the radix or integer base used by the representation of the given type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member constant)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member constant)</i><br/>
 <code>[static]</code><br/>
 digits number of radix digits that can be represented without change<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member constant)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member constant)</i><br/>
 <code>[static]</code><br/>
 digits10 number of decimal digits that can be represented without change<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member constant)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member constant)</i><br/>
 <code>[static]</code><br/>
 min_exponent one more than the smallest negative power of the radix that is a valid normalized floating-point value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member constant)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member constant)</i><br/>
 <code>[static]</code><br/>
 max_exponent one more than the largest integer power of the radix that is a valid finite floating-point value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member constant)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member constant)</i><br/>
 <code>[static]</code> </p>

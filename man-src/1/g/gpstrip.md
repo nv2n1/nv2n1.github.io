@@ -21,15 +21,15 @@ description: "gpstrip – discard symbols from object file"
 <dd> Strip debug symbols.</dd>
 <dt><code>-h</code>, &#8211;help</dt>
 <dd> Show the usage message and exit.</dd>
-<dt><code>-k SYMBOL</code>,<code> &#8211;keep-symbol SYMBOL</code></dt>
+<dt><code>-k SYMBOL</code>,<code> --keep-symbol SYMBOL</code></dt>
 <dd> Keep symbol.</dd>
-<dt><code>-n SYMBOL</code>,<code> &#8211;strip-symbol SYMBOL</code></dt>
+<dt><code>-n SYMBOL</code>,<code> --strip-symbol SYMBOL</code></dt>
 <dd> Remove symbol.</dd>
-<dt><code>-o FILE</code>,<code> &#8211;output FILE</code></dt>
+<dt><code>-o FILE</code>,<code> --output FILE</code></dt>
 <dd> Alternate name of output file.</dd>
 <dt><code>-p</code>, &#8211;preserve-dates</dt>
 <dd> Preserve dates.</dd>
-<dt><code>-r SECTION</code>,<code> &#8211;remove-section SECTION</code></dt>
+<dt><code>-r SECTION</code>,<code> --remove-section SECTION</code></dt>
 <dd> Remove section.</dd>
 <dt><code>-s</code>, &#8211;strip-all</dt>
 <dd> Remove all symbols.</dd>

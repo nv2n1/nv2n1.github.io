@@ -4,6 +4,7 @@ name: "stdregex_traitstranslate"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdregex_traitstranslate/"
+description: "std::regex_traits<CharT>::translate - std::regex_traits<CharT>::translate"
 ---
 
 std::regex_traits&lt;CharT&gt;::translate - std::regex_traits&lt;CharT&gt;::translate

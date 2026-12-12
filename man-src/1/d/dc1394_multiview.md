@@ -15,13 +15,13 @@ description: "dc1394_multiview – display format0 camera video"
 <p> View format0-only camera video from one or more cameras.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;fps</code></dt>
+<dt><code>--fps</code></dt>
 <dd> frames per second. default is 7. The 30 fps setting is incompatible with the 640&#215;480 RGB8 resolution setting.</dd>
-<dt><code>&#8211;res</code></dt>
+<dt><code>--res</code></dt>
 <dd> resolution. 0 is 320&#215;240 (default), 1 = 640&#215;480 YUV4:1:1, 2 = 640&#215;480 RGB8</dd>
-<dt><code>&#8211;device</code></dt>
+<dt><code>--device</code></dt>
 <dd> specifies video1394 device to use (optional). default is /dev/video1394/&lt;port#&gt;</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> print help message</dd></dl>
 <h2>KEYBOARD CONTROLS</h2>
 <dl>

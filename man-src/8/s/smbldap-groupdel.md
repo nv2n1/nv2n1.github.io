@@ -4,6 +4,7 @@ name: "smbldap-groupdel"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-smbldap-groupdel/"
+description: "smbldap-groupdel - Delete a group"
 ---
 
 smbldap-groupdel - Delete a group

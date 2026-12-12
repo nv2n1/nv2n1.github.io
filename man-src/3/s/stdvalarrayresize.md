@@ -4,6 +4,7 @@ name: "stdvalarrayresize"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdvalarrayresize/"
+description: "std::valarray<T>::resize - std::valarray<T>::resize"
 ---
 
 std::valarray&lt;T&gt;::resize - std::valarray&lt;T&gt;::resize
@@ -39,9 +40,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;0 0 0 0 0 0 0 0 0 0
+&nbsp;&nbsp;0 0 0 0 0 0 0 0 0 0
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the size of valarray 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the size of valarray 
 size <i>(public member function)</i> 

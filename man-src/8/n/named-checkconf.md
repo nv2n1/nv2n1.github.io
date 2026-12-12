@@ -10,7 +10,7 @@ description: "named-checkconf – named configuration file syntax checking tool"
 <p>named-checkconf &#8211; named configuration file syntax checking tool</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>named-checkconf</code> [<code>-h</code>] [<code>-v</code>] [<code>-j</code>] [<code>-t&nbsp;<wbr></code><i>directory</i>] {filename} [<code>-p</code>] [<code>-z</code>]</dt></dl>
+<dt> <code>named-checkconf</code> [<code>-h</code>] [<code>-v</code>] [<code>-j</code>] [<code>-t&nbsp;</code><i>directory</i>] {filename} [<code>-p</code>] [<code>-z</code>]</dt></dl>
 <h2>Description</h2>
 <p><code>named-checkconf</code></p>
 <dd>checks the syntax, but not the semantics, of a <code>named</code> configuration file. The file is parsed and checked for syntax errors, along with all files included by it. If no file is specified, <i>/etc/named.conf</i> is read by default. </dd>

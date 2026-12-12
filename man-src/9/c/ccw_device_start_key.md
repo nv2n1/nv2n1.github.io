@@ -13,8 +13,7 @@ description: "ccw_device_start_key – start a s390 channel program with key"
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>target ccw device</dd></dl>
+<dd>target ccw device</dd></dl>
 <p> <i>cpa</i></p>
 <dl>
 <dd>logical start address of channel program</dd></dl>

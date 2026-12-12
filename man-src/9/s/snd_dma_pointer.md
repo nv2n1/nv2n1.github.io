@@ -4,6 +4,7 @@ name: "snd_dma_pointer"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_dma_pointer/"
+description: "snd_dma_pointer - return the current pointer to DMA transfer buffer in bytes"
 ---
 
 snd_dma_pointer - return the current pointer to DMA transfer buffer in bytes
@@ -15,7 +16,7 @@ snd_dma_pointer - return the current pointer to DMA transfer buffer in bytes
 <h2>Arguments</h2>
 
 <i>dma</i>
-<dl><dd></dd><dd>the dma number</dd></dl>
+<dl><dd>the dma number</dd></dl>
  
 
  <i>size</i>

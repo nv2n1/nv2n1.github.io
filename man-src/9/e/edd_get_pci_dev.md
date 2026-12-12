@@ -4,6 +4,7 @@ name: "edd_get_pci_dev"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-edd_get_pci_dev/"
+description: "edd_get_pci_dev - finds pci_dev that matches edev"
 ---
 
 edd_get_pci_dev - finds pci_dev that matches edev
@@ -15,7 +16,7 @@ edd_get_pci_dev - finds pci_dev that matches edev
 <h2>Arguments</h2>
 
 <i>edev</i>
-<dl><dd></dd><dd>edd_device</dd></dl>
+<dl><dd>edd_device</dd></dl>
 
 <h2>Description</h2>
 

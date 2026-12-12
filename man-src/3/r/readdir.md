@@ -33,8 +33,7 @@ struct dirent *readdir(DIR *dirp);</code></pre>
 <dd>This field contains a value indicating the file type, making it possible to avoid the expense of calling <code><a href="/docs/linux/man/2-lstat/">lstat</a></code>(2) if further actions depend on the type of the file.</dd>
 <dd>When a suitable feature test macro is defined (<code>_DEFAULT_SOURCE</code> on glibc versions since 2.19, or <code>_BSD_SOURCE</code> on glibc versions 2.19 and earlier), glibc defines the following macro constants for the value returned in <i>d_type</i>:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>DT_BLK</code></dt>
 <dd>This is a block device.</dd>
 <dt><code>DT_CHR</code></dt>
@@ -92,7 +91,7 @@ struct dirent *readdir(DIR *dirp);</code></pre>
 <p> POSIX.1 explicitly notes that this field should not be used as an lvalue. The standard also notes that the use of <i>sizeof(d_name)</i> is incorrect; use <i>strlen(d_name)</i> instead. (On some systems, this field is defined as <i>char d_name[1]</i>!) By implication, the use <i>sizeof(struct dirent)</i> to capture the size of the record including the size of <i>d_name</i> is also incorrect. </p>
 <p> Note that while the call </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fpathconf(fd,&nbsp;_PC_NAME_MAX) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;fpathconf(fd,&nbsp;_PC_NAME_MAX) </p>
 <p> returns the value 255 for most filesystems, on some filesystems (e.g., CIFS, Windows SMB servers), the null-terminated filename that is (correctly) returned in <i>d_name</i> can actually exceed this size. In such cases, the <i>d_reclen</i> field will contain a value that exceeds the size of the glibc <i>dirent</i> structure shown above.  </p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/2-getdents/">getdents</a></code>(2), <code><a href="/docs/linux/man/2-read/">read</a></code>(2), <code><a href="/docs/linux/man/3-closedir/">closedir</a></code>(3), <code><a href="/docs/linux/man/3-dirfd/">dirfd</a></code>(3), <code><a href="/docs/linux/man/3-ftw/">ftw</a></code>(3), <code><a href="/docs/linux/man/3-offsetof/">offsetof</a></code>(3), <code><a href="/docs/linux/man/3-opendir/">opendir</a></code>(3), <code><a href="/docs/linux/man/3-readdir_r/">readdir_r</a></code>(3), <code><a href="/docs/linux/man/3-rewinddir/">rewinddir</a></code>(3), <code><a href="/docs/linux/man/3-scandir/">scandir</a></code>(3), <code><a href="/docs/linux/man/3-seekdir/">seekdir</a></code>(3), <code><a href="/docs/linux/man/3-telldir/">telldir</a></code>(3)  </p>

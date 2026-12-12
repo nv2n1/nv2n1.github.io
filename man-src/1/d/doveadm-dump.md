@@ -23,7 +23,7 @@ description: "doveadm-dump – Dump the content of Dovecot's binary mailbox inde
 <dd> Enables verbosity, including progress counter.</dd></dl>
 <p> Command specific <i>options</i>:</p>
 <dl>
-<dt><code>-t&nbsp;<wbr></code><i>type</i></dt>
+<dt><code>-t&nbsp;</code><i>type</i></dt>
 <dd> the file type of the file to be dumped. If the <i>type</i> was omitted, <code><a href="/docs/linux/man/1-doveadm/">doveadm</a></code>(1) tries to detect the type of <i>path</i>. <i>type</i> can be:</dd>
 <dl>
 <dl>

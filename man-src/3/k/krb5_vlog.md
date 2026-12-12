@@ -26,8 +26,7 @@ description: "krb5_initlog krb5_openlog krb5_closelog krb5_addlog_dest krb5_addl
 <dt><code>STDERR</code></dt>
 <dd> This logs to the program&#8217;s stderr.</dd>
 <dt><code>FILE: /file </code></dt>
-<dd>
-</dd><dt><code>FILE= /file </code></dt>
+<dt><code>FILE= /file </code></dt>
 <dd> Log to the specified file. The form using a colon appends to the file, the form with an equal truncates the file. The truncating form keeps the file open, while the appending form closes it after each log message (which makes it possible to rotate logs). The truncating form is mainly for compatibility with the MIT libkrb5.</dd>
 <dt><code>DEVICE= /device </code></dt>
 <dd> This logs to the specified device, at present this is the same as <code>FILE:/device</code></dd>

@@ -26,7 +26,7 @@ xcb_get_screen_saver_cookie_t xcb_get_screen_saver(xcb_connection_t *conn,</code
 } <code>xcb_get_screen_saver_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_get_screen_saver_reply_t *<code>xcb_get_screen_saver_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_get_screen_saver_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);
+<dd>xcb_get_screen_saver_reply_t *<code>xcb_get_screen_saver_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_get_screen_saver_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);
 </dd></dl>
 <h2>Request Arguments</h2>
 <dl>
@@ -47,8 +47,7 @@ xcb_get_screen_saver_cookie_t xcb_get_screen_saver(xcb_connection_t *conn,</code
 <dt><i>prefer_blanking</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_BLANKING_NOT_PREFERRED</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_BLANKING_PREFERRED</i></dt>
@@ -61,8 +60,7 @@ xcb_get_screen_saver_cookie_t xcb_get_screen_saver(xcb_connection_t *conn,</code
 <dt><i>allow_exposures</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_EXPOSURES_NOT_ALLOWED</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_EXPOSURES_ALLOWED</i></dt>

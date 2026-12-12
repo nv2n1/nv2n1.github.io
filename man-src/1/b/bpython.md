@@ -31,27 +31,27 @@ description: "bpython – a fancy {curses, GTK+, urwid} interface to the Python 
 <h2>OPTIONS</h2>
 <p> The long and short forms of options, shown here as alternatives, are equivalent. If <code>bpython</code> sees an argument it does not know, execution falls back to the regular Python interpreter.</p>
 <dl>
-<dt><code>&#8211;config=</code><i>&lt;config&gt;</i></dt>
+<dt><code>--config=</code><i>&lt;config&gt;</i></dt>
 <dd> Use &lt;config&gt; instead of default config file.</dd>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd> Show the help message and exit.</dd>
-<dt><code>-i</code>,<code> &#8211;interactive</code></dt>
+<dt><code>-i</code>,<code> --interactive</code></dt>
 <dd> Drop to bpython shell after running file instead of exiting. The PYTHONSTARTUP file is not read.</dd>
-<dt><code>-q</code>,<code> &#8211;quiet</code></dt>
+<dt><code>-q</code>,<code> --quiet</code></dt>
 <dd> Do not flush the output to stdout.</dd>
-<dt><code>-V</code>,<code> &#8211;version</code></dt>
+<dt><code>-V</code>,<code> --version</code></dt>
 <dd> Print <code>bpython</code>&#8216;s version and exit. </dd>
 <p> In addition to the above options, <code>bpython-urwid</code> also supports the following options if Twisted is available:</p>
-<dt><code>-r</code><i>&nbsp;<wbr>&lt;reactor&gt;</i>,<code>&nbsp;<wbr>&#8211;reactor=</code><i>&lt;reactor&gt;</i></dt>
+<dt><code>-r</code><i>&nbsp;&lt;reactor&gt;</i>,<code>&nbsp;--reactor=</code><i>&lt;reactor&gt;</i></dt>
 <dd> Use Twisted&#8217;s &lt;reactor&gt; instead of urwid&#8217;s event loop.</dd>
-<dt><code>&#8211;help-reactors</code></dt>
+<dt><code>--help-reactors</code></dt>
 <dd> Display a list of available Twisted reactors.</dd>
-<dt><code>-p</code><i>&nbsp;<wbr>&lt;plugin&gt;</i>,<code>&nbsp;<wbr>&#8211;plugin=</code><i>&lt;plugin&gt;</i></dt>
+<dt><code>-p</code><i>&nbsp;&lt;plugin&gt;</i>,<code>&nbsp;--plugin=</code><i>&lt;plugin&gt;</i></dt>
 <dd> Execute a <code>twistd</code> plugin. Use <code>twistd</code> to get a list of available plugins. Use &#8212; to pass options to the plugin.</dd>
-<dt><code>-s</code><i>&nbsp;<wbr>&lt;port&gt;</i>,<code>&nbsp;<wbr>&#8211;server=</code><i>&lt;port&gt;</i></dt>
+<dt><code>-s</code><i>&nbsp;&lt;port&gt;</i>,<code>&nbsp;--server=</code><i>&lt;port&gt;</i></dt>
 <dd> Run an eval server on port &lt;port&gt;. This options forces the use of a Twisted reactor. </dd>
 <p> <code>bpython-gtk</code> also supports the following options:</p>
-<dt><code>&#8211;socket-id=</code><i>&lt;socket-id&gt;</i></dt>
+<dt><code>--socket-id=</code><i>&lt;socket-id&gt;</i></dt>
 <dd> Embed bpython.</dd></dl>
 <h2>KEYS</h2>
 <p> <code>bpython</code>&#8216;s keys are fully configurable. See <i><a rel="nofollow" href="http://docs.bpython-interpreter.org/configuration.html#keyboard">http://docs.bpython-interpreter.org/configuration.html#keyboard</a></i></p>

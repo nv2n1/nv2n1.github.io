@@ -22,7 +22,7 @@ description: "sudo_sendlog – send sudo I/O log to log server"
 <dd>The path to a certificate authority bundle file, in PEM format, to use instead of the system&#8217;s default certificate authority database when authenticating the log server. The default is to use the system&#8217;s default certificate authority database.</dd>
 <dt><code>-c , -cert</code></dt>
 <dd>The path to the client&#8217;s certificate file in PEM format. This setting is required when the connection to the remote log server is secured with TLS.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Display a short help message to the standard output and exit.</dd>
 <dt><code>-h , -host</code></dt>
 <dd>Connect to the specified <i>host</i> instead of localhost.</dd>

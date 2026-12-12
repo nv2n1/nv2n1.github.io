@@ -4,6 +4,7 @@ name: "skb_cow_head"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_cow_head/"
+description: "skb_cow_head - skb_cow but only making the head writable"
 ---
 
 skb_cow_head - skb_cow but only making the head writable
@@ -15,7 +16,7 @@ skb_cow_head - skb_cow but only making the head writable
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to cow</dd></dl>
+<dl><dd>buffer to cow</dd></dl>
  
 
  <i>headroom</i>

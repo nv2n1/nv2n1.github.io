@@ -5,6 +5,7 @@ name: "ibv_port_state_str"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_port_state_str/"
+description: "ibv_event_type_str - Return string describing event_type enum value ibv_node_type_str - Return string describing node_type enum value ibv_port_state_str -..."
 ---
 
 ibv_event_type_str - Return string describing event_type enum value 
@@ -16,8 +17,7 @@ ibv_event_type_str - Return string describing event_type enum value
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 const char *ibv_event_type_str(enum ibv_event_type event_type);
 const char *ibv_node_type_str(enum ibv_node_type node_type);

@@ -66,7 +66,7 @@ description: "ISIC – IP Stack Integrity Checker"
 <dd> The percentage of fragmented packets. Note for *sic6, this is the percentage of IPv6 packets with random fragment extension header.</dd>
 <dt>-I</dt>
 <dd>
-&nbsp;<wbr>For&nbsp;<wbr>*sic6, this is the percentage of IPv6 packets with random destination option header. For isic, this specifies the percentage of packets with random IP header length. For tcpsic, udpsic and icmpsic, this is the percentage of packets with random IP option.</dd>
+&nbsp;For&nbsp;*sic6, this is the percentage of IPv6 packets with random destination option header. For isic, this specifies the percentage of packets with random IP header length. For tcpsic, udpsic and icmpsic, this is the percentage of packets with random IP option.</dd>
 <dt>-T</dt>
 <dd> Available for tcpsic and tcpsic6 only, the percentage of TCP options in the TCP header.</dd>
 <dt>-U</dt>
@@ -77,35 +77,25 @@ description: "ISIC – IP Stack Integrity Checker"
 <h2>EXAMPLES</h2>
 <dl>
 <dt>esic -i eth0 -s 01:02:34:56:07:89 -p rand -m 5000</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This will generate ethernet frames with random protocol number in the ethernet header, and send out through eth0 interface. In the frames, the source MAC address is fixed 01:02:34:56:07:89, destination will be the default broadcast MAC address. There will be a printout line for every 5000 frames.</dd></dl>
+<dl>
+<dd> This will generate ethernet frames with random protocol number in the ethernet header, and send out through eth0 interface. In the frames, the source MAC address is fixed 01:02:34:56:07:89, destination will be the default broadcast MAC address. There will be a printout line for every 5000 frames.</dd></dl>
 <dt>isic -s rand -d 10.11.12.13 -F 50 -p 100 -k 20 -r 10</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This asks isic to generate 100 IP packets with randsom source address and fixed destination address 10.11.12.13. The random seed is set to 10. half of packets will be fragments. When sending out, first 20 packets will be skipped, isic will start from the 21st packet.</dd></dl>
+<dl>
+<dd> This asks isic to generate 100 IP packets with randsom source address and fixed destination address 10.11.12.13. The random seed is set to 10. half of packets will be fragments. When sending out, first 20 packets will be skipped, isic will start from the 21st packet.</dd></dl>
 <dt>tcpsic -s 1.2.3.4,69 -d 21.22.23.24 -x 2 -m 1000 -T 30 -t 50</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This advises tcpsic to generate TCP packets with source address 1.2.3,4 and source TCP port 69, and destination address 21.22.23.24 and random destination TCP port. Each packet will be sent out twice, and the overall maximum speed is 1000kB/s. Of all the TCP packets generated, 30% of packets will have random TCP options, and 50% will have bad TCP checksum.</dd></dl>
+<dl>
+<dd> This advises tcpsic to generate TCP packets with source address 1.2.3,4 and source TCP port 69, and destination address 21.22.23.24 and random destination TCP port. Each packet will be sent out twice, and the overall maximum speed is 1000kB/s. Of all the TCP packets generated, 30% of packets will have random TCP options, and 50% will have bad TCP checksum.</dd></dl>
 <dt>multisic -s rand -d 224.0.0.5 -i eth2 -p 50000 -F 50 -z ff:ff:ff:ff:ff:ff</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This lets multisic to send 50000 UDP packets to multicast address 224.0.0.5 with random source address and source/destination UDP ports. The egress interface is forced to be eth2. 50% of outgoing packets will have fragments. And the source MAC address is set to ff:ff:ff:ff:ff:ff.</dd></dl>
+<dl>
+<dd> This lets multisic to send 50000 UDP packets to multicast address 224.0.0.5 with random source address and source/destination UDP ports. The egress interface is forced to be eth2. 50% of outgoing packets will have fragments. And the source MAC address is set to ff:ff:ff:ff:ff:ff.</dd></dl>
 <dt>udpsic6 -s rand -d 2001:1:2:3:4::2,161 -p 1000000 -I 90 -U 20</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This lets udpsic6 to send 1 million IPv6 UDP packets with random source address and source UDP port, to destination address 2001:1:2:3:4::2 and UDP port 161 (SNMP port). 90% of outgoing packets will have random IPv6 destination option header, and 20% of total packets will include incorrect UDP checksum.</dd></dl>
+<dl>
+<dd> This lets udpsic6 to send 1 million IPv6 UDP packets with random source address and source UDP port, to destination address 2001:1:2:3:4::2 and UDP port 161 (SNMP port). 90% of outgoing packets will have random IPv6 destination option header, and 20% of total packets will include incorrect UDP checksum.</dd></dl>
 </dl>
 <h2>AUTHOR</h2>
 <p> Shu Xiao &lt;sxiao [at] cisco.com&gt;</p>
 <h2>SEE ALSO</h2>
 <p> Libnet (<a rel="nofollow" href="http://www.packetfactory.net/projects/libnet)">http://www.packetfactory.net/projects/libnet)</a><br/>
  ISIC online (<a rel="nofollow" href="http://www.packetfactory.net/projects/ISIC)">http://www.packetfactory.net/projects/ISIC)</a> or<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(<a rel="nofollow" href="http://isic.sourceforge.net)">http://isic.sourceforge.net)</a><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<a rel="nofollow" href="http://isic.sourceforge.net)">http://isic.sourceforge.net)</a><br/>
  ip6sic (<a rel="nofollow" href="http://ip6sic.sourceforge.net)">http://ip6sic.sourceforge.net)</a> </p>

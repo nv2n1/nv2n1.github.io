@@ -4,6 +4,7 @@ name: "stdexperimentalrangesexchange"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesexchange/"
+description: "std::experimental::ranges::exchange - std::experimental::ranges::exchange"
 ---
 
 std::experimental::ranges::exchange - std::experimental::ranges::exchange
@@ -42,5 +43,5 @@ std::is_nothrow_assignable&lt;T&amp;, U&gt;::value)
 <h2>See also</h2>
 
 exchange replaces the argument with a new value and returns its previous value 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++14)</i> 

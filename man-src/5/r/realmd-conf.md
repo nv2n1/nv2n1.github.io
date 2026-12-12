@@ -60,7 +60,7 @@ domain.example.com
 <dl>
 <dd>Specify the <code>os-name</code> and/or <code>os-version</code> settings to control the values that are placed in the computer account <code>operatingSystem</code> and <code>operatingSystemVersion</code> attributes. </dd>
 <p> This is an Active Directory specific option. </p>
-<p> It is also possible to use the <code>&#8211;os-name</code> or <code>&#8211;os-version</code> argument of the <code>realm</code> command to override the default values. </p>
+<p> It is also possible to use the <code>--os-name</code> or <code>--os-version</code> argument of the <code>realm</code> command to override the default values. </p>
 <dl>
 <dd>
 <pre>[active-directory]

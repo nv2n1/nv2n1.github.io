@@ -14,8 +14,7 @@ bool waffle_is_extension_in_string(const char *extension_string, const char *ext
 <h2>Description</h2>
 <p><code>waffle_is_extension_in_string()</code></p>
 <dl>
-<dd>
-</dd><dd>Check if an extension name appears in an OpenGL-style extension string. </dd>
+<dd>Check if an extension name appears in an OpenGL-style extension string. </dd>
 <p> The <i>extension_string</i> must be in the format returned by glGetString(GL_EXTENSIONS). Note that this function is not restricted to the OpenGL extension string; it can also be used on the WGL, GLX and EGL extension strings. </p>
 <p> This function can be called before waffle has been successfully initialized with <code><a href="/docs/linux/man/3-waffle_init/">waffle_init</a></code>(3).</dl>
 <h2>Errors</h2>

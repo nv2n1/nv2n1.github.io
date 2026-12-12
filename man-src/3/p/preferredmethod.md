@@ -4,6 +4,7 @@ name: "preferredmethod"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-preferredmethod/"
+description: "XMLTV::PreferredMethod - Adds a preferredmethod argument to XMLTV grabbers"
 ---
 
 XMLTV::PreferredMethod - Adds a preferredmethod argument to XMLTV grabbers 

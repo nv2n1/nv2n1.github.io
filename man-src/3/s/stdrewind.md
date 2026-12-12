@@ -4,6 +4,7 @@ name: "stdrewind"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrewind/"
+description: "std::rewind - std::rewind"
 ---
 
 std::rewind - std::rewind
@@ -51,5 +52,5 @@ int main()
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;moves the file position indicator to a specific location in a file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;moves the file position indicator to a specific location in a file 
 fseek <i>(function)</i> 

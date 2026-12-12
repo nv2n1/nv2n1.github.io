@@ -16,10 +16,8 @@ description: "lnewusers – Create new user accounts"
 <p> The input data consists of lines, each line has 7 colon-separated fields: </p>
 <dl>
 <dt>User name</dt>
-<dd>
-</dd><dt>Plaintext password</dt>
-<dd>
-</dd><dt>User ID</dt>
+<dt>Plaintext password</dt>
+<dt>User ID</dt>
 <dd> <code>lnewusers</code> refuses to create users with user ID 0 (the <code>root</code> user ID). </dd>
 <dt>Group</dt>
 <dd> If this field is a valid group ID, it is interpreted as a group ID, otherwise as a group name. If the field is empty, a group name equal to user name is used. </dd>
@@ -34,13 +32,13 @@ description: "lnewusers – Create new user accounts"
 <p> Errors in user specifications are reported and processing continues on the next line. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-f</code>, <code>&#8211;file</code>=<i>file</i></dt>
+<dt><code>-f</code>, <code>--file</code>=<i>file</i></dt>
 <dd> Read account data from <i>file</i> instead of standard input. </dd>
-<dt><code>-i</code>, <code>&#8211;interactive</code></dt>
+<dt><code>-i</code>, <code>--interactive</code></dt>
 <dd> Ask all questions when connecting to the user database, even if default answers are set up in <code>libuser</code> configuration. </dd>
-<dt><code>-M</code>, <code>&#8211;nocreatehome</code></dt>
+<dt><code>-M</code>, <code>--nocreatehome</code></dt>
 <dd> Don&#8217;t create home directories. </dd>
-<dt><code>-n</code>, <code>&#8211;nocreatemail</code></dt>
+<dt><code>-n</code>, <code>--nocreatemail</code></dt>
 <dd> Don&#8217;t create mail spool files. </dd>
 </dl>
 <h2>EXIT STATUS</h2>

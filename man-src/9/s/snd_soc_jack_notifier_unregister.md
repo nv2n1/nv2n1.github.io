@@ -4,6 +4,7 @@ name: "snd_soc_jack_notifier_unregister"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_jack_notifier_unregister/"
+description: "snd_soc_jack_notifier_unregister - Unregister a notifier for jack status"
 ---
 
 snd_soc_jack_notifier_unregister - Unregister a notifier for jack status
@@ -15,7 +16,7 @@ snd_soc_jack_notifier_unregister - Unregister a notifier for jack status
 <h2>Arguments</h2>
 
 <i>jack</i>
-<dl><dd></dd><dd>ASoC jack</dd></dl>
+<dl><dd>ASoC jack</dd></dl>
  
 
  <i>nb</i>

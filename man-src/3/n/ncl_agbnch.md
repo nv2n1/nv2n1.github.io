@@ -4,6 +4,7 @@ name: "ncl_agbnch"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_agbnch/"
+description: "AGBNCH - Provides an easy way to convert binary dash patterns into character dash patterns."
 ---
 
 AGBNCH - Provides an easy way to convert binary dash patterns into character dash patterns. 

@@ -18,18 +18,18 @@ description: "archmage – CHM(Compiled HTML) Decompressor."
 <h2>USAGE</h2>
 <p> There is three ways to use arCHMage package now: </p>
 <p> 1) Extract .chm to directory (directory will be created): </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>archmage &lt;chmfile&gt; &lt;directory&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>archmage &lt;chmfile&gt; &lt;directory&gt;</p>
 <p> 2) Run as http-server, which will publish chm file contents on specified port: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>archmage -p &lt;port&gt; &lt;chmfile&gt;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>archmage -p &lt;port&gt; &lt;chmfile&gt;</p>
 <p> 3) Tune your apache to publish chm file contents if there is trailing slash in request to that file (you will need working mod_python for that): </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Add that lines to your httpd.conf:</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> AddHandler python-program .chm </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> PythonHandler archmod.mod_chm</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Restart apache.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Add that lines to your httpd.conf:</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> AddHandler python-program .chm </p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> PythonHandler archmod.mod_chm</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Restart apache.</p>
 <p> Let&#8217;s suppose, you have file sample.chm in DocumentRoot of your apache. After that tuning you can receive raw chm file, if you point your browser to </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><a rel="nofollow" href="http://yourserver/sample.chm">http://yourserver/sample.chm</a></p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a rel="nofollow" href="http://yourserver/sample.chm">http://yourserver/sample.chm</a></p>
 <p> or you can view chm file on the fly if you point your browser to </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><a rel="nofollow" href="http://yourserver/sample.chm/">http://yourserver/sample.chm/</a> (note trailing slash)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a rel="nofollow" href="http://yourserver/sample.chm/">http://yourserver/sample.chm/</a> (note trailing slash)</p>
 <h2>FILES</h2>
 <dl>
 <dt>/etc/archmage/arch.conf</dt>

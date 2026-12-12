@@ -15,14 +15,10 @@ description: "phpize – prepare a PHP extension for compiling"
 <p> <code>phpize</code> is a shell script to prepare PHP extension for compiling.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;clean</code> Remove all created files</dd>
-<dt>
-</dt><dd> <code>&#8211;help</code> Prints usage information</dd>
-<dt>
-</dt><dd> <code>&#8211;version</code></dd>
-<dt>
-</dt><dd> <code>-v</code> Prints API version information</dd>
+<dd> <code>--clean</code> Remove all created files</dd>
+<dd> <code>--help</code> Prints usage information</dd>
+<dd> <code>--version</code></dd>
+<dd> <code>-v</code> Prints API version information</dd>
 </dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-php/">php</a></code>(1)</p>

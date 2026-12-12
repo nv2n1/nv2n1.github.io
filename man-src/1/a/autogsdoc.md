@@ -28,8 +28,7 @@ description: "autogsdoc – GNUstep API documentation generator and XML->HTML co
 <p> The source code parser will automatically produce GSDoc documents listing the methods in the classes found in the source files, and it will include text from specially formatted comments from the source files. </p>
 <p> Any comment beginning with slash and <i>two</i> asterisks rather than the common slash and single asterisk, is taken to be GSDoc markup, to be use as the description of the class or method following it. This comment text is reformatted and then inserted into the output.</p>
 <dl>
-<dt>
-</dt><dd> Where multiple comments are associated with the same item, they are joined together with a line break (&lt;br/&gt;) between each if necessary. </dd>
+<dd> Where multiple comments are associated with the same item, they are joined together with a line break (&lt;br/&gt;) between each if necessary. </dd>
 <p> The tool can easily be used to document programs as well as libraries, simply by giving it the name of the source file containing the main() function of the program &#8211; it takes the special comments from that function and handles them specially, inserting them as a section at the end of the first chapter of the document (it creates the first chapter if necessary). </p>
 <p> <code>Options</code> are described in the section <i>Arguments and Defaults</i> below. </p>
 </dl>
@@ -41,19 +40,19 @@ description: "autogsdoc – GNUstep API documentation generator and XML->HTML co
 <dt><code>&lt;abstract&gt;</dt>
 <dd> An abstract of the content of the document &#8230; placed in the head of the GSDoc output.</dd>
 <dt>&lt;author&gt;</dt>
-<dd> A description of the author of the code &#8211; may be repeated to handle the case where a document has multiple authors. Placed in the head of the GSDoc output. As an aid to readability of the source, some special additional processing is performed related to the document author &#8211; Any line of the form </code><code>&#8216;Author:</code><code> name &lt;email-address&gt;&#8217;, or </code><code>&#8216;By:</code><code> name &lt;email-address&gt;&#8217;, or </code><code>&#8216;Author:</code><code> name&#8217; or </code><code>&#8216;By:</code><code> name&#8217; will be recognised and converted to an </code><i>author</i> element, possibly containing an <i>email</i> element.</dd>
+<dd> A description of the author of the code -- may be repeated to handle the case where a document has multiple authors. Placed in the head of the GSDoc output. As an aid to readability of the source, some special additional processing is performed related to the document author -- Any line of the form </code><code>&#8216;Author:</code><code> name &lt;email-address&gt;&#8217;, or </code><code>&#8216;By:</code><code> name &lt;email-address&gt;&#8217;, or </code><code>&#8216;Author:</code><code> name&#8217; or </code><code>&#8216;By:</code><code> name&#8217; will be recognised and converted to an </code><i>author</i> element, possibly containing an <i>email</i> element.</dd>
 <dt><code>&lt;back&gt;</dt>
-<dd> Placed in the GSDoc output just before the end of the body of the document &#8211; intended to be used for appendices, index etc..</dd>
+<dd> Placed in the GSDoc output just before the end of the body of the document -- intended to be used for appendices, index etc..</dd>
 <dt>&lt;chapter&gt;</dt>
 <dd> Placed immediately before any generated class documentation &#8230; intended to be used to provide overall description of how the code being documented works. Any documentation for the main() function of a program is inserted as a section at the end of this chapter.</dd>
 <dt>&lt;copy&gt;</dt>
-<dd> Copyright of the content of the document &#8230; placed in the head of the GSDoc output. As an aid to readability of the source, some special additional processing is performed &#8211; Any line of the form &#8216;Copyright (C) text&#8217; will be recognised and converted to a </code><i>copy</i> element.</dd>
+<dd> Copyright of the content of the document &#8230; placed in the head of the GSDoc output. As an aid to readability of the source, some special additional processing is performed -- Any line of the form &#8216;Copyright (C) text&#8217; will be recognised and converted to a </code><i>copy</i> element.</dd>
 <dt><code>&lt;date&gt;</dt>
 <dd> Date of the revision of the document &#8230; placed in the head of the GSDoc output. If this is omitted the tool will try to construct a value from the RCS Date tag (if available).</dd>
 <dt>&lt;front&gt;</dt>
 <dd> Inserted into the document at the start of the body &#8230; intended to provide for introduction or contents pages etc.</dd>
 <dt>&lt;title&gt;</dt>
-<dd> Title of the document &#8230; placed in the head of the GSDoc output. If this is omitted the tool will generate a (probably poor) title of its own &#8211; so you should include this markup manually.</dd>
+<dd> Title of the document &#8230; placed in the head of the GSDoc output. If this is omitted the tool will generate a (probably poor) title of its own -- so you should include this markup manually.</dd>
 <dt>&lt;version&gt;</dt>
 <dd> Version identifier of the document &#8230; placed in the head of the GSDoc output. If this is omitted the tool will try to construct a value from the RCS Revision tag (if available).</dd></dl>
 <p> NB</code> The markup just described may be used within class, category, or protocol documentation &#8230; if so, it is extracted and wrapped round the rest of the documentation for the class as the class&#8217;s chapter. The rest of the class documentation is normally inserted at the end of the chapter, but may instead be substituted in in place of the &lt;unit&gt; pseudo-element within the &lt;chapter&gt; element. </p>
@@ -72,16 +71,11 @@ description: "autogsdoc – GNUstep API documentation generator and XML->HTML co
 <h2>AUTOMATED MARKUP</h2>
 <p> Generally, the text in comments is reformatted to standardise and indent it nicely &#8230; the reformatting is <i>not</i> performed on any text inside an &lt;example&gt; element. When the text is reformatted, it is broken into whitespace separated &#8220;words&#8221; which are then subjected to some extra processing &#8230;</p>
 <dl>
-<dt>
-</dt><dd> Certain well known constants such as YES, NO, and nil are enclosed in &lt;code&gt; &#8230; &lt;/code&gt; markup.</dd>
-<dt>
-</dt><dd> The names of method arguments within method descriptions are enclosed in &lt;var&gt; &#8230; &lt;/var&gt; markup.</dd>
-<dt>
-</dt><dd> Method names (beginning with a plus or minus) are enclosed in &lt;ref&#8230;&gt; &#8230; &lt;/ref&gt; markup. E.g. &quot;-init&quot; (without the quotes) would be wrapped in a GSDoc reference element to point to the init method of the current class or, if only one known class had an init method, it would refer to the method of that class. Note the fact that the method name must be surrounded by whitespace to be recognized (though a comma, fullstop, or semicolon at the end of the specifier will act like whitespace).</dd>
-<dt>
-</dt><dd> Method specifiers including class names (beginning and ending with square brackets) are enclosed in &lt;ref&#8230;&gt; &#8230; &lt;/ref&gt; markup. e.g. &#8216;[NSObject-init]&#8217;, will create a reference to the init method of NSObject (either the class proper, or any of its categories), while &#8216;[(NSCopying)-copyWithZone:]&#8217;, creates a reference to a method in the NSCopying protocol. Note that no spaces must appear between the square brackets in these specifiers. Protocol names are enclosed in round brackets rather than the customary angle brackets, because GSDoc is an XML language, and XML treats angle brackets specially.</dd>
-<dt>
-</dt><dd> Function names (ending with &#8216;()&#8217;) other than &#8216;main()&#8217; are enclosed in &lt;ref&#8230;&gt; &#8230; &lt;/ref&gt; markup. E.g. &quot;NSLogv()&quot; (without the quotes) would be wrapped in a GSDoc reference element to point to the documentation of the NSLog function. Note the fact that the function name must be surrounded by whitespace (though a comma, fullstop, or semicolon at the end of the specifier will also act as a whitespace terminator). </dd>
+<dd> Certain well known constants such as YES, NO, and nil are enclosed in &lt;code&gt; &#8230; &lt;/code&gt; markup.</dd>
+<dd> The names of method arguments within method descriptions are enclosed in &lt;var&gt; &#8230; &lt;/var&gt; markup.</dd>
+<dd> Method names (beginning with a plus or minus) are enclosed in &lt;ref&#8230;&gt; &#8230; &lt;/ref&gt; markup. E.g. &quot;-init&quot; (without the quotes) would be wrapped in a GSDoc reference element to point to the init method of the current class or, if only one known class had an init method, it would refer to the method of that class. Note the fact that the method name must be surrounded by whitespace to be recognized (though a comma, fullstop, or semicolon at the end of the specifier will act like whitespace).</dd>
+<dd> Method specifiers including class names (beginning and ending with square brackets) are enclosed in &lt;ref&#8230;&gt; &#8230; &lt;/ref&gt; markup. e.g. &#8216;[NSObject-init]&#8217;, will create a reference to the init method of NSObject (either the class proper, or any of its categories), while &#8216;[(NSCopying)-copyWithZone:]&#8217;, creates a reference to a method in the NSCopying protocol. Note that no spaces must appear between the square brackets in these specifiers. Protocol names are enclosed in round brackets rather than the customary angle brackets, because GSDoc is an XML language, and XML treats angle brackets specially.</dd>
+<dd> Function names (ending with &#8216;()&#8217;) other than &#8216;main()&#8217; are enclosed in &lt;ref&#8230;&gt; &#8230; &lt;/ref&gt; markup. E.g. &quot;NSLogv()&quot; (without the quotes) would be wrapped in a GSDoc reference element to point to the documentation of the NSLog function. Note the fact that the function name must be surrounded by whitespace (though a comma, fullstop, or semicolon at the end of the specifier will also act as a whitespace terminator). </dd>
 </dl>
 <h2>ARGUMENTS AND DEFAULTS</h2>
 <p> The tool accepts certain user defaults (which can of course be supplied as command-line arguments by prepending &#8216;-&#8216; before the default name and giving the value afterwards, as in -Clean YES):</p>
@@ -116,7 +110,7 @@ description: "autogsdoc – GNUstep API documentation generator and XML->HTML co
 <dd> This value is used to control the automatic inclusion of local external projects into the indexing system for generation of cross-references in final document output. If set to &#8216;None&#8217;, then no local project references are done, otherwise, the &#8216;Local&#8217; GNUstep documentation directory is recursively searched for files with a &#8216;.igsdoc&#8217; extension, and the indexing information from those files is used. The value of this string is also used to generate the filenames in the cross reference &#8230; if it is an empty string, the path to use is assumed to be a file in the same directory where the igsdoc file was found, otherwise it is used as a prefix to the name in the index. NB. Local projects with the same name as the project currently being documented will </code><i>not</i> be included by this mechanism. If you wish to include such projects, you must do so explicitly using <i>-Projects &#8230;</i></dd>
 <dt><code>MacrosTemplate</dt>
 <dd> Specify the name of a template document into which documentation about macros should be inserted from all files in the project. This is useful if macro code is scattered around many files, and you need to group it into one place. You are responsible for ensuring that the basic template document (into which individual macro documentation is inserted) contains all the other information you want, but as a convenience autogsdoc will generate a simple template (which you may then edit) for you if the file does not exist. Insertion takes place immediately before the </code><i>back</i> element (or if that does not exist, immediately before the end of the <i>body</i><br/>
-&nbsp;<wbr>element)&nbsp;<wbr>in the template.</dd>
+&nbsp;element)&nbsp;in the template.</dd>
 <dt><code>MakeDependencies</dt>
 <dd> A filename to be used to output dependency information for make. This will take the form of listing all header and source files known for the project as dependencies of the project name (see &#8216;Project&#8217;).</dd>
 <dt>Project</dt>
@@ -140,73 +134,57 @@ description: "autogsdoc – GNUstep API documentation generator and XML->HTML co
 <dt>Warn</dt>
 <dd> A boolean used to specify whether you want standard warning output (e.g. report of undocumented methods) produced.</dd>
 <dt>WordMap</dt>
-<dd> This value is a dictionary used to map identifiers/keywords found in the source files to other words. Generally you will not have to use this, but it is sometimes helpful to avoid the parser being confused by the use of C preprocessor macros. You can effectively redefine the macro to something less confusing. The value you map the identifier to must be one of &#8211; Another identifier, An empty string &#8211; the value is ignored, Two slashes (&#8216;//&#8217;) &#8211; the rest of the line is ignored. Note that a dictionary may be given on the command line by using the standard PropertyList format (not the XML format of OS X), using semicolons as line-separators, and enclosing it in single quotes. </dd>
+<dd> This value is a dictionary used to map identifiers/keywords found in the source files to other words. Generally you will not have to use this, but it is sometimes helpful to avoid the parser being confused by the use of C preprocessor macros. You can effectively redefine the macro to something less confusing. The value you map the identifier to must be one of -- Another identifier, An empty string -- the value is ignored, Two slashes (&#8216;//&#8217;) -- the rest of the line is ignored. Note that a dictionary may be given on the command line by using the standard PropertyList format (not the XML format of OS X), using semicolons as line-separators, and enclosing it in single quotes. </dd>
 </dl>
 <p> </code></p>
 <h2>INTER-DOCUMENT LINKAGE</h2>
 <p> The &#8216;Up&#8217; default is used to specify the name of a document which should be used as the &#8216;up&#8217; link for any other documents used. This name must not include a path or extension. Generally, the document referred to by this default should be a hand-edited GSDoc document which should have a &lt;em&gt;back&lt;/em&gt; section containing a project index. e.g. </p>
 <p> &lt;?xml version=&quot;1.0&quot;?&gt;</p>
 <dl>
-<dt>
-</dt><dd> &lt;!DOCTYPE gsdoc PUBLIC &quot;-//GNUstep//DTD gsdoc 1.0.3//EN&quot;</dd>
+<dd> &lt;!DOCTYPE gsdoc PUBLIC &quot;-//GNUstep//DTD gsdoc 1.0.3//EN&quot;</dd>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;<a rel="nofollow" href="http://www.gnustep.org/gsdoc-1_0_3.xml">http://www.gnustep.org/gsdoc-1_0_3.xml</a>&quot;&gt;</dd>
+<dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;<a rel="nofollow" href="http://www.gnustep.org/gsdoc-1_0_3.xml">http://www.gnustep.org/gsdoc-1_0_3.xml</a>&quot;&gt;</dd>
 <dl>
-<dt>
-</dt><dd> &lt;gsdoc base=&quot;index&quot;&gt;</dd>
+<dd> &lt;gsdoc base=&quot;index&quot;&gt;</dd>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&lt;head&gt;</dd>
+<dd>
+&nbsp;&nbsp;&lt;head&gt;</dd>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&lt;title&gt;My project reference&lt;/title&gt;</dd>
+<dd>
+&nbsp;&lt;title&gt;My project reference&lt;/title&gt;</dd>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&lt;author name=&quot;my name&quot;&gt;&lt;/author&gt;</dd>
+<dd>
+&nbsp;&lt;author name=&quot;my name&quot;&gt;&lt;/author&gt;</dd>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&lt;/head&gt;</dd>
+<dd>
+&nbsp;&nbsp;&lt;/head&gt;</dd>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&lt;body&gt;</dd>
+<dd>
+&nbsp;&nbsp;&lt;body&gt;</dd>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&lt;chapter&gt;</dd>
+<dd>
+&nbsp;&lt;chapter&gt;</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 &lt;heading&gt;My project reference&lt;/heading&gt;</dd>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&lt;/chapter&gt;</dd>
+<dd>
+&nbsp;&lt;/chapter&gt;</dd>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&lt;back&gt;</dd>
+<dd>
+&nbsp;&lt;back&gt;</dd>
 <dl>
-<dt>
-</dt><dd>
-&lt;index scope=&quot;project&quot;&nbsp;<wbr>type=&quot;title&quot;&nbsp;<wbr>/&gt;</dd>
+<dd>
+&lt;index scope=&quot;project&quot;&nbsp;type=&quot;title&quot;&nbsp;/&gt;</dd>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&lt;/back&gt;</dd>
+<dd>
+&nbsp;&lt;/back&gt;</dd>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&lt;/body&gt;</dd>
+<dd>
+&nbsp;&nbsp;&lt;/body&gt;</dd>
 <dl>
-<dt>
-</dt><dd> &lt;/gsdoc&gt;</dd>
+<dd> &lt;/gsdoc&gt;</dd>
 <dl>
 <dl>
 </dl>
@@ -230,14 +208,11 @@ description: "autogsdoc – GNUstep API documentation generator and XML->HTML co
 <h2>FILES</h2>
 <p> Source: .h, .m, .c</p>
 <dl>
-<dt>
-</dt><dd> GSDoc: .gsdoc</dd>
+<dd> GSDoc: .gsdoc</dd>
 <dl>
-<dt>
-</dt><dd> Index: .igsdoc</dd>
+<dd> Index: .igsdoc</dd>
 <dl>
-<dt>
-</dt><dd> HTML: .html </dd>
+<dd> HTML: .html </dd>
 </dl>
 </dl>
 </dl>

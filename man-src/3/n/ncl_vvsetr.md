@@ -4,6 +4,7 @@ name: "ncl_vvsetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_vvsetr/"
+description: "VVSETR - Sets the value of a Vectors parameter of type REAL."
 ---
 
 VVSETR - Sets the value of a Vectors parameter of type REAL.

@@ -8,12 +8,12 @@ url: "/docs/linux/man/8-smmapd/"
 description: "SMMAPD – Sendmail socket map daemon"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>SMMAPD &#8211; Sendmail socket map daemon</p>
 <h2>Synopsis</h2>
 <p><code>smmapd</code> [ <code>-C</code> <i>config-file</i> ] [ <code>-U</code> <i>uses</i> ] [ <code>-T</code> <i>timeout</i> ] </p>
-<p>&nbsp;<wbr>[ <code>-D</code> ]</p>
+<p>&nbsp;[ <code>-D</code> ]</p>
 <h2>Description</h2>
 <p><code>SMMAPD</code> is a Sendmail socket map daemon which is used to verify that a Cyrus mailbox exists, that it is postable and it is under quota. It accepts commands on its standard input and responds on its standard output. It MUST be invoked by <i><a href="/docs/linux/man/8-master/">master</a></i>(8) with those descriptors attached to a remote client connection. </p>
 <p> <code>SMMAPD</code> reads its configuration options out of the <i><a href="/docs/linux/man/5-imapd-conf/">imapd.conf</a></i>(5) file unless specified otherwise by <code>-C</code>.</p>

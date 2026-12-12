@@ -29,8 +29,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>0&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>tag == &quot;MMV\0&quot;
 </td>
 </tr>
@@ -39,8 +39,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Version
 </td>
 </tr>
@@ -49,8 +49,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Generation 1
 </td>
 </tr>
@@ -59,8 +59,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>16&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>16&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Generation 2
 </td>
 </tr>
@@ -69,8 +69,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>24&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>24&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Number of TOC entries
 </td>
 </tr>
@@ -79,8 +79,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>28&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>28&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Flags
 </td>
 </tr>
@@ -89,8 +89,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>32&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Process identifier (PID)
 </td>
 </tr>
@@ -99,8 +99,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>36&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>36&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Cluster identifier
 </td>
 </tr>
@@ -125,8 +125,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>0&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Section Type (see <i>mmv_stats.h</i>)
 </td>
 </tr>
@@ -135,8 +135,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Number of entries in the section
 </td>
 </tr>
@@ -145,8 +145,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Section&#8217;s offset from the start of the file
 </td>
 </tr>
@@ -181,8 +181,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>0&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Unique serial number for this domain
 </td>
 </tr>
@@ -191,8 +191,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Number of entries in the domain
 </td>
 </tr>
@@ -201,8 +201,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Offset to first instance
 </td>
 </tr>
@@ -211,8 +211,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>16&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>16&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Short help text offset
 </td>
 </tr>
@@ -221,8 +221,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>24&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>24&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Long help text offset
 </td>
 </tr>
@@ -244,8 +244,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>0&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Offset into the indom section
 </td>
 </tr>
@@ -254,8 +254,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Unused padding (zero filled)
 </td>
 </tr>
@@ -264,8 +264,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>12&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>12&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Internal instance identifier
 </td>
 </tr>
@@ -274,8 +274,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>16&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>16&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>64&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>External instance identifier
 </td>
 </tr>
@@ -297,8 +297,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>0&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>64&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Metric Name
 </td>
 </tr>
@@ -307,8 +307,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>64&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>64&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Metric Item (see <i><a href="/docs/linux/man/3-PMDA/">PMDA</a></i>(3))
 </td>
 </tr>
@@ -317,8 +317,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>68&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>68&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Metric Type (see <i>mmv_stats.h</i>)
 </td>
 </tr>
@@ -327,8 +327,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>72&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>72&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Semantics (see <i><a href="/docs/linux/man/3-PMAPI/">PMAPI</a></i>(3))
 </td>
 </tr>
@@ -337,8 +337,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>76&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>76&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Dimensions (see <i><a href="/docs/linux/man/3-PMAPI/">PMAPI</a></i>(3))
 </td>
 </tr>
@@ -347,8 +347,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>80&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>80&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Instance Domain ID
 </td>
 </tr>
@@ -357,8 +357,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>84&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>84&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Unused padding (zero filled)
 </td>
 </tr>
@@ -367,8 +367,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>88&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>88&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Short help text offset
 </td>
 </tr>
@@ -377,8 +377,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>96&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>96&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Long help text offset
 </td>
 </tr>
@@ -400,8 +400,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>0&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td><code>pmAtomValue</code> (see <i><a href="/docs/linux/man/3-PMAPI/">PMAPI</a></i>(3))
 </td>
 </tr>
@@ -410,8 +410,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Extra space for STRING and ELAPSED
 </td>
 </tr>
@@ -420,8 +420,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>16&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>16&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Offset into the Metrics section
 </td>
 </tr>
@@ -430,8 +430,8 @@ description: "mmv – Memory Mapped Values for Performance Co-Pilot"
 </td>
 </tr>
 <tr VALIGN=top>
-<td>24&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td>24&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>Offset into the Instances section
 </td>
 </tr>

@@ -4,6 +4,7 @@ name: "stdexperimentalrangesswappablestdexperimentalrangesswappablewith"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesswappablestdexperimentalrangesswappablewith/"
+description: "std::experimental::ranges::Swappable,std::experimental::ranges::SwappableWith - std::experimental::ranges::Swappable,std::experimental::ranges::SwappableWith"
 ---
 
 std::experimental::ranges::Swappable,std::experimental::ranges::SwappableWith - std::experimental::ranges::Swappable,std::experimental::ranges::SwappableWith

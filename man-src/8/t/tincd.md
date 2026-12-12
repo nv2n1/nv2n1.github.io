@@ -30,19 +30,19 @@ description: "tincd – tinc VPN daemon"
 <dd>Without specifying a <i>HOST</i> this will set server configuration variable <i>KEY </i> to <i>VALUE</i> If specified as <i>HOST.KEY=VALUE</i> this will set the host configuration variable <i>KEY</i> of the host named <i>HOST</i> to <i>VALUE</i> This option can be used more than once to specify multiple configuration variables.</dd>
 <dt><code>-L, -mlock</code></dt>
 <dd>Lock tinc into main memory. This will prevent sensitive data like shared private keys to be written to the system swap files/partitions.</dd>
-<dt><code>&#8211;logfile </code>[= <i>FILE</i> ]</dt>
+<dt><code>--logfile </code>[= <i>FILE</i> ]</dt>
 <dd>Write log entries to a file instead of to the system logging facility. If <i>FILE</i> is omitted, the default is /var/log/tinc. <i>NETNAME </i><code>.log. </code></dd>
-<dt><code>&#8211;pidfile = </code><i>FILE</i></dt>
+<dt><code>--pidfile = </code><i>FILE</i></dt>
 <dd>Write PID to <i>FILE</i> instead of /var/run/tinc. <i>NETNAME </i><code>.pid. </code> Under Windows this option will be ignored.</dd>
-<dt><code>&#8211;bypass-security</code></dt>
+<dt><code>--bypass-security</code></dt>
 <dd>Disables encryption and authentication of the meta protocol. Only useful for debugging.</dd>
 <dt><code>-R, -chroot</code></dt>
 <dd>With this option tinc chroots into the directory where network config is located (/etc/tinc/NETNAME if -n option is used, or to the directory specified with -c option) after initialization.</dd>
 <dt><code>-U, -user = </code><i>USER</i></dt>
 <dd>setuid to the specified <i>USER</i> after initialization.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Display short list of options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Output version information and exit.</dd></dl>
 <h2>Signals</h2>
 <dl>

@@ -27,12 +27,12 @@ description: "euare-releaserole – Release IAM role credentials"
 <dd> generate C-shell commands on stdout (default if SHELL looks like a csh-style shell</dd>
 <dt><code>-s</code></dt>
 <dd> generate Bourne shell commands on stdout (default if SHELL does not look like a csh-style shell</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> show debugging output</dd>
-<dt><code>&#8211;debugger</code></dt>
+<dt><code>--debugger</code></dt>
 <dd> launch interactive debugger on error</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show the program&#8217;s version and exit</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> show this help message and exit </dd>
 </dl>

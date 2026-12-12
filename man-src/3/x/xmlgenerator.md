@@ -4,6 +4,7 @@ name: "xmlgenerator"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmlgenerator/"
+description: "XML::Generator - Perl extension for generating XML"
 ---
 
 XML::Generator - Perl extension for generating XML 

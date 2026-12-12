@@ -4,6 +4,7 @@ name: "ncl_ngdots"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ngdots/"
+description: "NGDOTS - Draws filled circular dots at coordinate positions (X(I),Y(I),I=1,NUM) at size SIZE with color given by the color index ICOLOR."
 ---
 
 NGDOTS - Draws filled circular dots at coordinate positions (X(I),Y(I),I=1,NUM) at size SIZE with color given by the color index ICOLOR. 

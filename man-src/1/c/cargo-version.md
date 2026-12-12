@@ -13,15 +13,15 @@ description: "cargo-version – Show version information"
 <p> cargo version [OPTIONS]</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print this message.</dd>
 <dl>
 </dl>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Use verbose output.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;color </code>WHEN</dt>
+<dt><code>--color </code>WHEN</dt>
 <dd> Coloring: auto, always, never.</dd>
 <dl>
 </dl>

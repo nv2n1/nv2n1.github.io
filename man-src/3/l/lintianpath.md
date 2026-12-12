@@ -4,6 +4,7 @@ name: "lintianpath"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintianpath/"
+description: "Lintian::Path - Lintian representation of a path entry in a package"
 ---
 
 Lintian::Path - Lintian representation of a path entry in a package 
@@ -72,7 +73,7 @@ Lintian::Path - Lintian representation of a path entry in a package
 </dd><dt>children([RECURSIVE_MODE])
 </dt><dd>Returns a list of children (as Lintian::Path objects) of this entry. The list and its contents should not be modified. 
  The optional RECURSIVE_MODE parameter can be used to control if and how descendants of this directory is selected. The following values are supported:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>direct
+</dd><dl COMPACT><dl COMPACT><dt>direct
 </dt><dd>This is the default and only returns direct children of this directory. The entries are sorted by name.
 </dd><dt>breadth-first
 </dt><dd>Recursive into subdirectories and return the descendants in breadth-first order. Children of a given directory will be sorted by name.</dd></dl></dl><dl COMPACT><dd>NB: Returns the empty list for non-dir entries.</dd></dl><dt>timestamp
@@ -127,14 +128,14 @@ Lintian::Path - Lintian representation of a path entry in a package
 </dt><dd>Returns the path to this object on the file system, which must be a regular file, a hardlink or a directory. 
 
  This method may fail if:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The object is neither a directory or a file-like object (e.g. a named pipe).
 </dd><dt>&bull;
 </dt><dd>If the object is dangling symlink or the path traverses a symlink outside the package root.</dd></dl></dl><dl COMPACT><dd>To test if this is safe to call, if the target is (supposed) to be a:
 </dd><dl COMPACT><dt>&bull;
 </dt><dd>file or hardlink then test with ``is_open_ok''.
 </dd><dt>&bull;
-</dt><dd>dir then assert resolve_path returns a defined entry, for which ``is_dir'' returns a truth value.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt>is_open_ok
+</dt><dd>dir then assert resolve_path returns a defined entry, for which ``is_dir'' returns a truth value.</dd></dl></dl><dl COMPACT></dl><dt>is_open_ok
 </dt><dd>Returns a truth value if it is safe to attempt open a read handle to the underlying file object. 
 
  Returns a truth value if the path may be opened.
@@ -142,7 +143,7 @@ Lintian::Path - Lintian representation of a path entry in a package
 </dt><dd>Open and return a read handle to the file. It optionally accepts the LAYER argument. If given it should specify the layer/discipline to use when opening the file including the initial colon (e.g. ':raw'). 
 
  Beyond regular issues with opening a file, this method may fail if:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The object is not a file-like object (e.g. a directory or a named pipe).
 </dd><dt>&bull;
 </dt><dd>If the object is dangling symlink or the path traverses a symlink outside the package root.</dd></dl></dl><dl COMPACT><dd>It is possible to test for these by using ``is_open_ok''.</dd></dl><dt>open_gz

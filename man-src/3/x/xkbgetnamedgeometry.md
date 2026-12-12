@@ -14,8 +14,7 @@ description: "XkbGetNamedGeometry – Loads a keyboard geometry description from
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; dpy</i></dt>
-<dd>
-</dd><dd>connection to the X server</dd>
+<dd>connection to the X server</dd>
 <dt><i>&#8211; xkb</i></dt>
 <dd>keyboard description into which the geometry should be loaded</dd>
 <dt><i>&#8211; name</i></dt>

@@ -17,46 +17,46 @@ description: "g_velacc – calculates velocity autocorrelation functions"
 <p> With option <code> -mol</code> the velocity autocorrelation function of molecules is calculated. In this case the index group should consist of molecule numbers instead of atom numbers.</p>
 <h2>FILES</h2>
 <p> <code>-f</code><i> traj.trr</i> <code>Input</code><br/>
-&nbsp;<wbr>Full precision trajectory: trr trj cpt&nbsp;<wbr> </p>
+&nbsp;Full precision trajectory: trr trj cpt&nbsp; </p>
 <p> <code>-s</code><i> topol.tpr</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Structure+mass(db): tpr tpb tpa gro g96 pdb&nbsp;<wbr> </p>
+&nbsp;Structure+mass(db): tpr tpb tpa gro g96 pdb&nbsp; </p>
 <p> <code>-n</code><i> index.ndx</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Index file&nbsp;<wbr> </p>
+&nbsp;Index file&nbsp; </p>
 <p> <code>-o</code><i> vac.xvg</i> <code>Output</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-b</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>First frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;First frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-e</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Last frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;Last frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-dt</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Only use frame when t MOD dt&nbsp;<wbr>=&nbsp;<wbr>first time&nbsp;<wbr>(ps) </p>
+&nbsp;Only use frame when t MOD dt&nbsp;=&nbsp;first time&nbsp;(ps) </p>
 <p> <code>-[no]w</code><i>no </i><br/>
-&nbsp;<wbr>View output xvg, xpm, eps and pdb files </p>
+&nbsp;View output xvg, xpm, eps and pdb files </p>
 <p> <code>-[no]xvgr</code><i>yes </i><br/>
-&nbsp;<wbr>Add specific codes&nbsp;<wbr>(legends etc.)&nbsp;<wbr>in the output xvg files for the xmgrace program </p>
+&nbsp;Add specific codes&nbsp;(legends etc.)&nbsp;in the output xvg files for the xmgrace program </p>
 <p> <code>-[no]m</code><i>no </i><br/>
-&nbsp;<wbr>Calculate the momentum autocorrelation function </p>
+&nbsp;Calculate the momentum autocorrelation function </p>
 <p> <code>-[no]mol</code><i>no </i><br/>
-&nbsp;<wbr>Calculate the velocity acf of molecules </p>
+&nbsp;Calculate the velocity acf of molecules </p>
 <p> <code>-acflen</code><i> int</i><code> -1</code><br/>
-&nbsp;<wbr>Length of the ACF, default is half the number of frames </p>
+&nbsp;Length of the ACF, default is half the number of frames </p>
 <p> <code>-[no]normalize</code><i>yes </i><br/>
-&nbsp;<wbr>Normalize ACF </p>
+&nbsp;Normalize ACF </p>
 <p> <code>-P</code><i> enum</i><code> 0</code><br/>
-&nbsp;<wbr>Order of Legendre polynomial for ACF&nbsp;<wbr>(0 indicates none):&nbsp;<wbr><code>&nbsp;<wbr>0</code>,&nbsp;<wbr><code>&nbsp;<wbr>1</code>,&nbsp;<wbr><code>&nbsp;<wbr>2</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>3</code> </p>
+&nbsp;Order of Legendre polynomial for ACF&nbsp;(0 indicates none):&nbsp;<code>&nbsp;0</code>,&nbsp;<code>&nbsp;1</code>,&nbsp;<code>&nbsp;2</code>&nbsp;or&nbsp;<code>&nbsp;3</code> </p>
 <p> <code>-fitfn</code><i> enum</i><code> none</code><br/>
-&nbsp;<wbr>Fit function:&nbsp;<wbr><code>&nbsp;<wbr>none</code>,&nbsp;<wbr><code>&nbsp;<wbr>exp</code>,&nbsp;<wbr><code>&nbsp;<wbr>aexp</code>,&nbsp;<wbr><code>&nbsp;<wbr>exp_exp</code>,&nbsp;<wbr><code>&nbsp;<wbr>vac</code>,&nbsp;<wbr><code>&nbsp;<wbr>exp5</code>,&nbsp;<wbr><code>&nbsp;<wbr>exp7</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>exp9</code> </p>
+&nbsp;Fit function:&nbsp;<code>&nbsp;none</code>,&nbsp;<code>&nbsp;exp</code>,&nbsp;<code>&nbsp;aexp</code>,&nbsp;<code>&nbsp;exp_exp</code>,&nbsp;<code>&nbsp;vac</code>,&nbsp;<code>&nbsp;exp5</code>,&nbsp;<code>&nbsp;exp7</code>&nbsp;or&nbsp;<code>&nbsp;exp9</code> </p>
 <p> <code>-ncskip</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>Skip N points in the output file of correlation functions </p>
+&nbsp;Skip N points in the output file of correlation functions </p>
 <p> <code>-beginfit</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Time where to begin the exponential fit of the correlation function </p>
+&nbsp;Time where to begin the exponential fit of the correlation function </p>
 <p> <code>-endfit</code><i> real</i><code> -1 </code><br/>
-&nbsp;<wbr>Time where to end the exponential fit of the correlation function, -1 is till the end </p>
+&nbsp;Time where to end the exponential fit of the correlation function, -1 is till the end </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

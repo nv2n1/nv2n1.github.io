@@ -198,27 +198,18 @@ description: "geoqo – Geocaching DataBase"
 <dt>type:</dt>
 <dd> default: Waypoint</dd>
 <dt>ident:</dt>
-<dd>
-</dd><dt>setname:</dt>
+<dt>setname:</dt>
 <dd> default: created</dd>
 <dt>desc:</dt>
-<dd>
-</dd><dt>lat:</dt>
-<dd>
-</dd><dt>lon:</dt>
-<dd>
-</dd><dt>sym:</dt>
-<dd>
-</dd><dt>time:</dt>
-<dd>
-</dd><dt>subtype:</dt>
-<dd>
-</dd><dt>url:</dt>
-<dd>
-</dd><dt>urlname:</dt>
-<dd>
-</dd><dt>cmt:</dt>
-<dd></dd></dl>
+<dt>lat:</dt>
+<dt>lon:</dt>
+<dt>sym:</dt>
+<dt>time:</dt>
+<dt>subtype:</dt>
+<dt>url:</dt>
+<dt>urlname:</dt>
+<dt>cmt:</dt>
+</dl>
 <h2>Import Average:</h2>
 <pre>
   &gt; geoqo -i average:ident=newwaypoint,from1=oldwaypoint1,from2=oldwaypoint2
@@ -227,14 +218,11 @@ description: "geoqo – Geocaching DataBase"
 <p> <i>Options:</i></p>
 <dl>
 <dt>ident:</dt>
-<dd>
-</dd><dt>type:</dt>
+<dt>type:</dt>
 <dd> default: Waypoint</dd>
 <dt>from1:</dt>
-<dd>
-</dd><dt>from2:</dt>
-<dd>
-</dd><dt>setname:</dt>
+<dt>from2:</dt>
+<dt>setname:</dt>
 <dd> default: created</dd></dl>
 <h2>Import Project:</h2>
 <p> XXXXX DO NOT USE THIS PLUGIN; IT IS NOT FINISHED XXXXX </p>
@@ -245,12 +233,9 @@ description: "geoqo – Geocaching DataBase"
 <p> <i>Options:</i></p>
 <dl>
 <dt>ident:</dt>
-<dd>
-</dd><dt>type:</dt>
-<dd>
-</dd><dt>from:</dt>
-<dd>
-</dd><dt>distance:</dt>
+<dt>type:</dt>
+<dt>from:</dt>
+<dt>distance:</dt>
 <dd> default: 0</dd>
 <dt>direction:</dt>
 <dd> default: 0</dd>
@@ -833,9 +818,8 @@ switch):
 <dt>maptiles:</dt>
 <dd> default: 2</dd>
 <dt>notext:</dt>
-<dd>
-</dd><dt>dodensity:</dt>
-<dd></dd></dl>
+<dt>dodensity:</dt>
+</dl>
 <h2>Display Top10:</h2>
 <p> The top10 dispaly plugin counts the values in a particular field and shows you the top10 results of the counts in that field. </p>
 <p> Example (defaults to counting the top 10 waypoint owners): </p>
@@ -892,12 +876,10 @@ switch):
 <dt>show:</dt>
 <dd> default: 10</dd>
 <dt>doaverage:</dt>
-<dd>
-</dd><dt>averagetext:</dt>
+<dt>averagetext:</dt>
 <dd> default: Average:</dd>
 <dt>script:</dt>
-<dd>
-</dd><dt>noblank:</dt>
+<dt>noblank:</dt>
 <dd> default: 1</dd></dl>
 <h2>Display Sets:</h2>
 <pre>
@@ -961,8 +943,7 @@ switch):
 <dt>fields:</dt>
 <dd> default: Ident Type Subtype Groundspeak_Owner_Name URLNAME</dd>
 <dt>plugins:</dt>
-<dd>
-</dd><dt>separator:</dt>
+<dt>separator:</dt>
 <dd> default: 0</dd></dl>
 <h2>Display Gui/show:</h2>
 <pre>
@@ -1156,21 +1137,15 @@ switch):
 <p> <i>Options:</i></p>
 <dl>
 <dt>tags:</dt>
-<dd>
-</dd><dt>deletetags:</dt>
-<dd>
-</dd><dt>publish:</dt>
-<dd>
-</dd><dt>publishtags:</dt>
-<dd>
-</dd><dt>ignoretags:</dt>
+<dt>deletetags:</dt>
+<dt>publish:</dt>
+<dt>publishtags:</dt>
+<dt>ignoretags:</dt>
 <dd> default: lamppost/found</dd>
 <dt>fetch:</dt>
-<dd>
-</dd><dt>geoqouser:</dt>
-<dd>
-</dd><dt>geoqopass:</dt>
-<dd></dd></dl>
+<dt>geoqouser:</dt>
+<dt>geoqopass:</dt>
+</dl>
 <h2>Modify Rate:</h2>
 <p> The &#8220;Rate&#8221; plugin allows you to add &#8220;ratings&#8221;s to your caches. </p>
 <p> Example: </p>
@@ -1200,23 +1175,15 @@ switch):
 <p> <i>Options:</i></p>
 <dl>
 <dt>overall:</dt>
-<dd>
-</dd><dt>ratings:</dt>
-<dd>
-</dd><dt>publish:</dt>
-<dd>
-</dd><dt>publishtags:</dt>
-<dd>
-</dd><dt>ignoreratings:</dt>
-<dd>
-</dd><dt>deleteratings:</dt>
-<dd>
-</dd><dt>fetch:</dt>
-<dd>
-</dd><dt>geoqouser:</dt>
-<dd>
-</dd><dt>geoqopass:</dt>
-<dd></dd></dl>
+<dt>ratings:</dt>
+<dt>publish:</dt>
+<dt>publishtags:</dt>
+<dt>ignoreratings:</dt>
+<dt>deleteratings:</dt>
+<dt>fetch:</dt>
+<dt>geoqouser:</dt>
+<dt>geoqopass:</dt>
+</dl>
 <h2>Modify Makepuzzle:</h2>
 <p> This plugin extracts puzzle coordinates and equations from a cache description and sets up some attributes for doing the puzzle solving. If a cache description has text in it like &#8220;N38 AB.CDE&#8221; then this plugin will create 5 attributes A-E and a &#8220;puzn&#8221; attribute with the text &#8220;replace:N38 (A)(B).(C)(D)(E)&#8221; so that merely by filling in the A-E attributes will complete the puzzle. </p>
 <p> <i>Options:</i></p>
@@ -1251,7 +1218,7 @@ switch):
 <dt>stopwordsfile:</dt>
 <dd> default: /usr/share/geoqo/classify-ignore-words</dd>
 <dt>Debugging:</dt>
-<dd></dd></dl>
+</dl>
 <h2>Modify Symbol:</h2>
 <p> This plugin replaces symbol identifier (normally &#8220;Geocache&#8221; for geocaches) with a new symbol based on your set criteria. </p>
 <p> As an example, I (Yamar) use the following mem: file definition to remap all my symbols into things that look (on my garmin) kind like the cache container: </p>
@@ -1569,9 +1536,8 @@ num GCID     Name
 <dt>maptiles:</dt>
 <dd> default: 2</dd>
 <dt>notext:</dt>
-<dd>
-</dd><dt>dodensity:</dt>
-<dd></dd></dl>
+<dt>dodensity:</dt>
+</dl>
 <h2>Export Html:</h2>
 <pre>
   &gt; geoqo -s 'cache:name=cool cache' -e myfile.html
@@ -1602,15 +1568,13 @@ num GCID     Name
 </pre>
 <p> Changes the number of squares in the density plot to NUM by NUM. Defaults to 50.</p>
 </dd><dt>width=NUM</dt>
-<dd>
-</dd><dt>height=NUM</dt>
+<dt>height=NUM</dt>
 <dd> Changes just the width and height of the squares. The size parameter can change both at once.</dd></dl>
 <p> (there are a bunch of options for the density plot, which are currently undocumented). </p>
 <p> <i>Options:</i></p>
 <dl>
 <dt>bogus:</dt>
-<dd>
-</dd><dt>dataname:</dt>
+<dt>dataname:</dt>
 <dd> default: Export from GeoQO</dd>
 <dt>dowaypoints:</dt>
 <dd> default: 1</dd>
@@ -1619,8 +1583,7 @@ num GCID     Name
 <dt>dojail:</dt>
 <dd> default: 0</dd>
 <dt>bogus:</dt>
-<dd>
-</dd><dt>waypointstyle:</dt>
+<dt>waypointstyle:</dt>
 <dd> default: geoqo</dd>
 <dt>waypointheight:</dt>
 <dd> default: 150</dd>
@@ -1631,8 +1594,7 @@ num GCID     Name
 <dt>includedescriptions:</dt>
 <dd> default: 1</dd>
 <dt>bogus:</dt>
-<dd>
-</dd><dt>squareratio:</dt>
+<dt>squareratio:</dt>
 <dd> default: 1</dd>
 <dt>size:</dt>
 <dd> Creates a plot where there are SIZE by SIZE squares of colored rectangles </dd>
@@ -1648,8 +1610,7 @@ num GCID     Name
 <dd> If set to 1, even empty squares will be colored (red). Otherwise the empty squares are removed from the plot leaving the plane ground underneath. </dd>
 <p> default: 0</p>
 <dt>bogus:</dt>
-<dd>
-</dd><dt>altitude:</dt>
+<dt>altitude:</dt>
 <dd> The altitude to set the density plot squares at. </dd>
 <p> default: 1000</p>
 <dt>densitymode:</dt>
@@ -1664,14 +1625,12 @@ num GCID     Name
 <dd> The width of the border lines to draw (0-4). 0 means don&#8217;t draw borders on the squares. </dd>
 <p> default: 0</p>
 <dt>bagus:</dt>
-<dd>
-</dd><dt>jailaltitude:</dt>
+<dt>jailaltitude:</dt>
 <dd> default: 100</dd>
 <dt>jailmode:</dt>
 <dd> default: relativeToGround</dd>
 <dt>bogus:</dt>
-<dd>
-</dd><dt>limitdata:</dt>
+<dt>limitdata:</dt>
 <dd> default: 1</dd>
 <dt>nmax:</dt>
 <dd> The maximum north coordinate value to created the grid over. Normally this is automatically set by the maximum value found in the data, but can be overridden</dd>
@@ -1901,10 +1860,8 @@ num GCID     Name
 <dt>%system</dt>
 <dd> Run&#8217;s a system command. webfile: prefixes within the command string will be replaced by paths to a stored <tt>%webfile</tt>.</dd>
 <dt>%if CLAUSE</dt>
-<dd>
-</dd><dt>%else</dt>
-<dd>
-</dd><dt>%endif</dt>
+<dt>%else</dt>
+<dt>%endif</dt>
 <dd> These sections allow for variablity of what is done based on user input. CLAUSE is evaluated as perl code (returning a perl true or false response (eg, 1 or 0)) to determine what to do next. CLAUSE will be evaluated first in terms of parameteritized input. Thus: </dd>
 <pre>
   %print
@@ -1917,8 +1874,7 @@ num GCID     Name
 <p> Will print &#8220;hello&#8221; if the user clicks the check box (defaults to on) or &#8220;world&#8221; if the user does not. (They may also hand-specify the &#8216;Desire&#8217; parameter as scriptname:desire=1 or equievelent). </p>
 <p> Nesting is properly handled.</p>
 <dt>%foreach VAR value1 value2 &#8230;</dt>
-<dd>
-</dd><dt>%endforeach</dt>
+<dt>%endforeach</dt>
 <dd> Allows repeated script sections with %{VAR} being replaced with a different value for each section. </dd>
 <pre>
   %foreach it 1 2 3 a b word
@@ -1956,76 +1912,60 @@ num GCID     Name
 <h2>COMMAND LINE OPTIONS</h2>
 <dl>
 <dt>-i STRING</dt>
-<dd>
-</dd><dt>&#8211;import-file=STRING</dt>
+<dt>&#8211;import-file=STRING</dt>
 <dd> Import a file. File should be specified as type:file</dd>
 <dt>-n STRING</dt>
-<dd>
-</dd><dt>&#8211;name=STRING</dt>
+<dt>&#8211;name=STRING</dt>
 <dd> Comma separated names to assign to the objects in the file</dd>
 <dt>-m STRING</dt>
-<dd>
-</dd><dt>&#8211;modify=STRING</dt>
+<dt>&#8211;modify=STRING</dt>
 <dd> Modify the search set before displaying or exporting</dd>
 <dt>-e STRING</dt>
-<dd>
-</dd><dt>&#8211;export-file=STRING</dt>
+<dt>&#8211;export-file=STRING</dt>
 <dd> Export a file. File should be specified as type:file</dd>
 <dt>&#8211;execute-script=FILENAME</dt>
-<dd>
-</dd><dt>-x FILENAME</dt>
+<dt>-x FILENAME</dt>
 <dd> Run a script stored in FILENAME</dd></dl>
 <h2>Search Options:</h2>
 <dl>
 <dt>-s STRING</dt>
-<dd>
-</dd><dt>&#8211;search=STRING</dt>
+<dt>&#8211;search=STRING</dt>
 <dd> Search terms for geocaches</dd>
 <dt>&#8211;limit=INTEGER</dt>
 <dd> Maximum number of records to return for searches</dd>
 <dt>-N STRING</dt>
-<dd>
-</dd><dt>&#8211;set-name=STRING</dt>
+<dt>&#8211;set-name=STRING</dt>
 <dd> Set/Search Storage Name (&#8216;search:geoqo&#8217;)</dd></dl>
 <h2>Display Options:</h2>
 <dl>
 <dt>-l</dt>
-<dd>
-</dd><dt>&#8211;list-caches</dt>
+<dt>&#8211;list-caches</dt>
 <dd> List geocaches found in search</dd>
 <dt>-S</dt>
-<dd>
-</dd><dt>&#8211;show-caches</dt>
+<dt>&#8211;show-caches</dt>
 <dd> Show details of geocaches found</dd>
 <dt>-L</dt>
-<dd>
-</dd><dt>&#8211;show-logs</dt>
+<dt>&#8211;show-logs</dt>
 <dd> Show log messages in details output</dd>
 <dt>-d STRING</dt>
-<dd>
-</dd><dt>&#8211;display=STRING</dt>
+<dt>&#8211;display=STRING</dt>
 <dd> Display output thingies</dd>
 <dt>&#8211;save</dt>
-<dd>
-</dd><dt>&#8211;save-changes</dt>
+<dt>&#8211;save-changes</dt>
 <dd> Save changes to the set to the DB</dd></dl>
 <h2>Database Options:</h2>
 <dl>
 <dt>-t STRING</dt>
-<dd>
-</dd><dt>&#8211;db-type=STRING</dt>
+<dt>&#8211;db-type=STRING</dt>
 <dd> Database Type (sqlite2, sqlite, mysql, postgres)</dd>
 <dt>-H STRING</dt>
-<dd>
-</dd><dt>&#8211;db-host=STRING</dt>
+<dt>&#8211;db-host=STRING</dt>
 <dd> Database Host (localhost)</dd>
 <dt>-u STRING</dt>
-<dd>
-</dd><dt>&#8211;db-user=STRING</dt>
+<dt>&#8211;db-user=STRING</dt>
 <dd> Database User (geoqo)</dd>
 <dt>-p STRING</dt>
-<dd>
-</dd><dt>&#8211;db-password=STRING</dt>
+<dt>&#8211;db-password=STRING</dt>
 <dd> Database Password</dd>
 <dt>&#8211;db-name=STRING</dt>
 <dd> Database Name (geoqo)</dd>
@@ -2038,12 +1978,10 @@ num GCID     Name
 <h2>Configuration Options:</h2>
 <dl>
 <dt>-c STRING</dt>
-<dd>
-</dd><dt>&#8211;config-file=STRING</dt>
+<dt>&#8211;config-file=STRING</dt>
 <dd> Configuration File to read</dd>
 <dt>-C</dt>
-<dd>
-</dd><dt>&#8211;no-config</dt>
+<dt>&#8211;no-config</dt>
 <dd> Do not read any configuration file</dd>
 <dt>&#8211;debug=INTEGER</dt>
 <dd> Turn on debugging output</dd>

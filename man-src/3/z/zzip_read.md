@@ -4,6 +4,7 @@ name: "zzip_read"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_read/"
+description: "zzip_read, zzip_fread - ..."
 ---
 
 zzip_read, zzip_fread - ...

@@ -20,7 +20,7 @@ description: "CK_COHORT_PROTOTYPE – define cohort type with specified lock typ
  Fa local_lock_method : The method that should be called to acquire the local lock<br/>
  Fa local_unlock_method : The method that should be called to relinquish the local lock </p>
 <p> Instances of the defined cohort type can be declared as: </p>
-<p>&nbsp;<wbr>CK_COHORT_INSTANCE(cohort_name)&nbsp;<wbr>cohort;</p>
+<p>&nbsp;CK_COHORT_INSTANCE(cohort_name)&nbsp;cohort;</p>
 <h2>See Also</h2>
 <p>ck_cohort3, CK_COHORT_TRYLOCK_PROTOTYPE3, CK_COHORT_INSTANCE3, CK_COHORT_INITIALIZER3, CK_COHORT_INIT3, CK_COHORT_LOCK3, CK_COHORT_UNLOCK3, CK_COHORT_LOCKED3, CK_COHORT_TRYLOCK3, </p>
 <p> Additional information available at <a rel="nofollow" href="http://concurrencykit.org/">http://concurrencykit.org/</a></p>

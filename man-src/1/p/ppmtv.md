@@ -5,6 +5,7 @@ name: "ppmtv"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppmtv/"
+description: "ppmtv - make a portable pixmap look like taken from an American TV"
 ---
 
 ppmtv - make a portable pixmap look like taken from an American TV 

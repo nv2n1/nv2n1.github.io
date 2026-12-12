@@ -242,8 +242,7 @@ hmac-sha1-96,hmac-md5-96</pre>
 <dt><code>IP Address</code></dt>
 <dd>&#8211; IP address of reporting server</dd>
 <dt><code>Timestamp</code></dt>
-<dd>
-</dd><dt><code>Hostname</code></dt>
+<dt><code>Hostname</code></dt>
 <dd>&#8211; Host name of reporting server If no tags are specified in a host spec, or the special string &#8220;default&#8221; is specified, the tags &#8220;VvMm are assumed. A site could choose to allow a &#8221; different set of data to be reported by specifying a different tag set. The last 3 tags &#8220;I&#8221; &#8220;u&#8221; and &#8220;U&#8221; above are more meant for a local collector that a site might like to deploy since they could be construed as private information. The special string &#8220;all&#8221; denotes all tags.</dd></dl>
 <p> By default, Usage Metrics reporting is sent to &#8220;usage-stats.cilogon.org:4810&#8221; This can be made explicit by specifying &#8220;default&#8221; (all by itself) for the target specification as in: </p>
 <dt><code>UsageStatsTargets</code></dt>

@@ -4,6 +4,7 @@ name: "stdexperimentalshared_futureoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalshared_futureoperator/"
+description: "std::experimental::shared_future<T>::operator= - std::experimental::shared_future<T>::operator="
 ---
 
 std::experimental::shared_future&lt;T&gt;::operator= - std::experimental::shared_future&lt;T&gt;::operator=

@@ -13,49 +13,49 @@ description: "dpkg-architecture – set and determine the architecture for packa
 <p> <code>dpkg-architecture</code> [<i>option</i>&#8230;] [<i>command</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dpkg-architecture</code> provides a facility to determine and set the build and host architecture for package building. </p>
-<p> The build architecture is always determined by either the <code>DEB_BUILD_ARCH</code> variable if set (and <code>&#8211;force</code> not being specified) or by an external call to <code><a href="/docs/linux/man/1-dpkg/">dpkg</a></code>(1), and cannot be set at the command line. </p>
-<p> You can specify the host architecture by providing one or both of the options <code>&#8211;host-arch</code> and <code>&#8211;host-type</code>, otherwise the <code>DEB_HOST_ARCH</code> variable is used if set (and <code>&#8211;force</code> not being specified). The default is determined by an external call to <code><a href="/docs/linux/man/1-gcc/">gcc</a></code>(1), or the same as the build architecture if <code>CC</code> or gcc are both not available. One out of <code>&#8211;host-arch</code> and <code>&#8211;host-type</code> is sufficient, the value of the other will be set to a usable default. Indeed, it is often better to only specify one, because <code>dpkg-architecture</code> will warn you if your choice does not match the default.</p>
+<p> The build architecture is always determined by either the <code>DEB_BUILD_ARCH</code> variable if set (and <code>--force</code> not being specified) or by an external call to <code><a href="/docs/linux/man/1-dpkg/">dpkg</a></code>(1), and cannot be set at the command line. </p>
+<p> You can specify the host architecture by providing one or both of the options <code>--host-arch</code> and <code>--host-type</code>, otherwise the <code>DEB_HOST_ARCH</code> variable is used if set (and <code>--force</code> not being specified). The default is determined by an external call to <code><a href="/docs/linux/man/1-gcc/">gcc</a></code>(1), or the same as the build architecture if <code>CC</code> or gcc are both not available. One out of <code>--host-arch</code> and <code>--host-type</code> is sufficient, the value of the other will be set to a usable default. Indeed, it is often better to only specify one, because <code>dpkg-architecture</code> will warn you if your choice does not match the default.</p>
 <h2>COMMANDS</h2>
 <dl>
-<dt><code>-l</code>, <code>&#8211;list</code></dt>
+<dt><code>-l</code>, <code>--list</code></dt>
 <dd> Print the environment variables, one each line, in the format <i>VARIABLE=value</i>. This is the default action.</dd>
-<dt><code>-e</code>, <code>&#8211;equal</code> <i>architecture</i></dt>
+<dt><code>-e</code>, <code>--equal</code> <i>architecture</i></dt>
 <dd> Check for equality of architecture (since dpkg 1.13.13). It compares the current or specified Debian host architecture against <i>architecture</i>, to check if they are equal. This action will not expand the architecture wildcards. Command finishes with an exit status of 0 if matched, 1 if not matched.</dd>
-<dt><code>-i</code>, <code>&#8211;is</code> <i>architecture-wildcard</i></dt>
+<dt><code>-i</code>, <code>--is</code> <i>architecture-wildcard</i></dt>
 <dd> Check for identity of architecture (since dpkg 1.13.13). It compares the current or specified Debian host architecture against <i>architecture-wildcard</i> after having expanded it as an architecture wildcard, to check if they match. Command finishes with an exit status of 0 if matched, 1 if not matched.</dd>
-<dt><code>-q</code>, <code>&#8211;query</code> <i>variable-name</i></dt>
+<dt><code>-q</code>, <code>--query</code> <i>variable-name</i></dt>
 <dd> Print the value of a single variable.</dd>
-<dt><code>-s</code>, <code>&#8211;print-set</code></dt>
+<dt><code>-s</code>, <code>--print-set</code></dt>
 <dd> Print an export command. This can be used to set the environment variables using the POSIX shell or make <code>eval</code>, depending on the output format.</dd>
-<dt><code>-u</code>, <code>&#8211;print-unset</code></dt>
-<dd> Print a similar command to <code>&#8211;print-set</code> but to unset all variables.</dd>
-<dt><code>-c</code>, <code>&#8211;command</code> <i>command-string</i></dt>
+<dt><code>-u</code>, <code>--print-unset</code></dt>
+<dd> Print a similar command to <code>--print-set</code> but to unset all variables.</dd>
+<dt><code>-c</code>, <code>--command</code> <i>command-string</i></dt>
 <dd> Execute a <i>command-string</i> in an environment which has all variables set to the determined value.</dd>
-<dt><code>-L</code>, <code>&#8211;list-known</code></dt>
-<dd> Print a list of valid architecture names. Possibly restricted by one or more of the matching options <code>&#8211;match-wildcard</code>, <code>&#8211;match-bits</code> or <code>&#8211;match-endian</code> (since dpkg 1.17.14).</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-L</code>, <code>--list-known</code></dt>
+<dd> Print a list of valid architecture names. Possibly restricted by one or more of the matching options <code>--match-wildcard</code>, <code>--match-bits</code> or <code>--match-endian</code> (since dpkg 1.17.14).</dd>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Show the usage message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version and exit.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a</code>, <code>&#8211;host-arch</code> <i>architecture</i></dt>
+<dt><code>-a</code>, <code>--host-arch</code> <i>architecture</i></dt>
 <dd> Set the host Debian architecture.</dd>
-<dt><code>-t</code>, <code>&#8211;host-type</code> <i>gnu-system-type</i></dt>
+<dt><code>-t</code>, <code>--host-type</code> <i>gnu-system-type</i></dt>
 <dd> Set the host GNU system type.</dd>
-<dt><code>-A</code>, <code>&#8211;target-arch</code> <i>architecture</i></dt>
+<dt><code>-A</code>, <code>--target-arch</code> <i>architecture</i></dt>
 <dd> Set the target Debian architecture (since dpkg 1.17.14).</dd>
-<dt><code>-T</code>, <code>&#8211;target-type</code> <i>gnu-system-type</i></dt>
+<dt><code>-T</code>, <code>--target-type</code> <i>gnu-system-type</i></dt>
 <dd> Set the target GNU system type (since dpkg 1.17.14).</dd>
-<dt><code>-W</code>, <code>&#8211;match-wildcard</code> <i>architecture-wildcard</i></dt>
-<dd> Restrict the architectures listed by <code>&#8211;list-known</code> to ones matching the specified architecture wildcard (since dpkg 1.17.14).</dd>
-<dt><code>-B</code>, <code>&#8211;match-bits</code> <i>architecture-bits</i></dt>
-<dd> Restrict the architectures listed by <code>&#8211;list-known</code> to ones with the specified CPU bits (since dpkg 1.17.14). Either <code>32</code> or <code>64</code>.</dd>
-<dt><code>-E</code>, <code>&#8211;match-endian</code> <i>architecture-endianness</i></dt>
-<dd> Restrict the architectures listed by <code>&#8211;list-known</code> to ones with the specified endianness (since dpkg 1.17.14). Either <code>little</code> or <code>big</code>.</dd>
-<dt><code>&#8211;print-format</code> <i>format</i></dt>
-<dd> Sets the output format for <code>&#8211;print-set</code> and <code>&#8211;print-unset</code> (since dpkg 1.20.6), to either <code>shell</code> (default) or <code>make</code>.</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-W</code>, <code>--match-wildcard</code> <i>architecture-wildcard</i></dt>
+<dd> Restrict the architectures listed by <code>--list-known</code> to ones matching the specified architecture wildcard (since dpkg 1.17.14).</dd>
+<dt><code>-B</code>, <code>--match-bits</code> <i>architecture-bits</i></dt>
+<dd> Restrict the architectures listed by <code>--list-known</code> to ones with the specified CPU bits (since dpkg 1.17.14). Either <code>32</code> or <code>64</code>.</dd>
+<dt><code>-E</code>, <code>--match-endian</code> <i>architecture-endianness</i></dt>
+<dd> Restrict the architectures listed by <code>--list-known</code> to ones with the specified endianness (since dpkg 1.17.14). Either <code>little</code> or <code>big</code>.</dd>
+<dt><code>--print-format</code> <i>format</i></dt>
+<dd> Sets the output format for <code>--print-set</code> and <code>--print-unset</code> (since dpkg 1.20.6), to either <code>shell</code> (default) or <code>make</code>.</dd>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd> Values set by existing environment variables with the same name as used by the scripts are honored (i.e. used by <code>dpkg-architecture</code>), except if this force flag is present. This allows the user to override a value even when the call to <code>dpkg-architecture</code> is buried in some other script (for example <code><a href="/docs/linux/man/1-dpkg-buildpackage/">dpkg-buildpackage</a></code>(1)).</dd></dl>
 <h2>TERMS</h2>
 <dl>
@@ -74,22 +74,19 @@ description: "dpkg-architecture – set and determine the architecture for packa
 <dl>
 <dl>
 <dt><code>any</code>&#8211;<code>any</code>&#8211;<code>any</code>&#8211;<code>any</code> = <code>any</code></dt>
-<dd>
-</dd><dt><code>any</code>&#8211;<code>any</code>&#8211;<i>os</i>&#8211;<code>any</code> = <i>os</i>&#8211;<code>any</code></dt>
-<dd>
-</dd><dt><code>any</code>&#8211;<i>libc</i>&#8211;<code>any</code>&#8211;<code>any</code> = <i>libc</i>&#8211;<code>any</code>&#8211;<code>any</code></dt>
-<dd></dd></dl>
+<dt><code>any</code>&#8211;<code>any</code>&#8211;<i>os</i>&#8211;<code>any</code> = <i>os</i>&#8211;<code>any</code></dt>
+<dt><code>any</code>&#8211;<i>libc</i>&#8211;<code>any</code>&#8211;<code>any</code> = <i>libc</i>&#8211;<code>any</code>&#8211;<code>any</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Examples: linux-any, any-i386, hurd-any, eabi-any-any-arm, musl-any-any.</dd></dl>
 <dt>GNU system type</dt>
 <dd> An architecture specification string consisting of two parts separated by a hyphen: cpu and system. Examples: i586-linux-gnu, sparc-linux-gnu, i686-gnu, x86_64-netbsd.</dd>
 <dt>multiarch triplet</dt>
 <dd> The clarified GNU system type, used for filesystem paths. This triplet does not change even when the baseline ISA gets bumped, so that the resulting paths are stable over time. The only current difference with the GNU system type is that the CPU part for i386 based systems is always i386. Examples: i386-linux-gnu, x86_64-linux-gnu. Example paths: /lib/powerpc64le-linux-gnu/, /usr/lib/i386-kfreebsd-gnu/.</dd></dl>
 <h2>VARIABLES</h2>
-<p> The following variables are read from the environment (unless <code>&#8211;force</code> has been specified) and set by <code>dpkg-architecture</code> (see the <code>TERMS</code> section for a description of the naming scheme):</p>
+<p> The following variables are read from the environment (unless <code>--force</code> has been specified) and set by <code>dpkg-architecture</code> (see the <code>TERMS</code> section for a description of the naming scheme):</p>
 <dl>
 <dt><code>DEB_BUILD_ARCH</code></dt>
 <dd> The Debian architecture of the build machine.</dd>
@@ -215,7 +212,7 @@ DEB_BUILD_GNU_TYPE ? = $(shell dpkg - architecture - qDEB_BUILD_GNU_TYPE)
 <pre><code>
 include / usr / share / dpkg / architecture.mk ifeq($(DEB_HOST_ARCH), alpha)[...] endif
 </code></pre>
-<p> In any case, you should never use <code>dpkg &#8211;print-architecture</code> to get architecture information during a package build.</p>
+<p> In any case, you should never use <code>dpkg --print-architecture</code> to get architecture information during a package build.</p>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><code>DPKG_DATADIR</code></dt>

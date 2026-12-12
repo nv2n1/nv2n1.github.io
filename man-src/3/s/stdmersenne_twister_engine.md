@@ -4,6 +4,7 @@ name: "stdmersenne_twister_engine"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmersenne_twister_engine/"
+description: "std::mersenne_twister_engine<UIntType,w,n,m,r,a,u,d,s,b,t,c,l,f>::seed - std::mersenne_twister_engine<UIntType,w,n,m,r,a,u,d,s,b,t,c,l,f>::seed"
 ---
 
 std::mersenne_twister_engine&lt;UIntType,w,n,m,r,a,u,d,s,b,t,c,l,f&gt;::seed - std::mersenne_twister_engine&lt;UIntType,w,n,m,r,a,u,d,s,b,t,c,l,f&gt;::seed
@@ -50,5 +51,5 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;after seed by 1: 1791095845 
-&nbsp;<wbr>&nbsp;after seed by {1,2}: 3127717181
+&nbsp;&nbsp;after seed by 1: 1791095845 
+&nbsp;&nbsp;after seed by {1,2}: 3127717181

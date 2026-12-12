@@ -18,25 +18,25 @@ description: "lnstat – unified linux network statistics"
 <h2>Options</h2>
 <p>lnstat supports the following options.</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show summary of options.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd>Show version of program.</dd>
-<dt><code>-c, &#8211;count &lt;count&gt;</code></dt>
+<dt><code>-c, --count &lt;count&gt;</code></dt>
 <dd>Print &lt;count&gt; number of intervals.</dd>
-<dt><code>-d, &#8211;dump</code></dt>
+<dt><code>-d, --dump</code></dt>
 <dd>Dump list of available files/keys.</dd>
-<dt><code>-f, &#8211;file &lt;file&gt;</code></dt>
+<dt><code>-f, --file &lt;file&gt;</code></dt>
 <dd>Statistics file to use, may be specified multiple times. By default all files in /proc/net/stat are scanned.</dd>
-<dt><code>-i, &#8211;interval &lt;intv&gt;</code></dt>
+<dt><code>-i, --interval &lt;intv&gt;</code></dt>
 <dd>Set interval to &#8216;intv&#8217; seconds.</dd>
-<dt><code>-j, &#8211;json</code></dt>
+<dt><code>-j, --json</code></dt>
 <dd>Display results in JSON format</dd>
-<dt><code>-k, &#8211;keys k,k,k,&#8230;</code></dt>
+<dt><code>-k, --keys k,k,k,&#8230;</code></dt>
 <dd>Display only keys specified. Each key <code>k</code> is of the form <code>[file:]key</code>. If <code>&lt;file&gt;</code> is given, the search for the given key is limited to that file. Otherwise the first file containing the searched key is being used.</dd>
-<dt><code>-s, &#8211;subject [0-2]</code></dt>
+<dt><code>-s, --subject [0-2]</code></dt>
 <dd>Specify display of subject/header. &#8216;0&#8217; means no header at all, &#8216;1&#8217; prints a header only at start of the program and &#8216;2&#8217; prints a header every 20 lines.</dd>
-<dt><code>-w, &#8211;width n,n,n,&#8230;</code></dt>
+<dt><code>-w, --width n,n,n,&#8230;</code></dt>
 <dd>Width for each field.</dd></dl>
 <h2>Usage Examples</h2>
 <dl>

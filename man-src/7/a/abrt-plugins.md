@@ -4,6 +4,7 @@ name: "abrt-plugins"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-abrt-plugins/"
+description: "abrt-plugins - plugins for the abrt crash reporter program"
 ---
 
 abrt-plugins - plugins for the abrt crash reporter program

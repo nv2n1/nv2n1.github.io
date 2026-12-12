@@ -15,11 +15,11 @@ description: "luserdel – Delete an user"
 <p> Deletes the user with name <i>user</i>. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-G</code>, <code>&#8211;dontremovegroup</code></dt>
+<dt><code>-G</code>, <code>--dontremovegroup</code></dt>
 <dd> By default the user&#8217;s primary group is removed if it has group name <i>user</i> (user&#8217;s private group). This option disables this behavior. </dd>
-<dt><code>-i</code>, <code>&#8211;interactive</code></dt>
+<dt><code>-i</code>, <code>--interactive</code></dt>
 <dd> Ask all questions when connecting to the user database, even if default answers are set up in <code>libuser</code> configuration. </dd>
-<dt><code>-r</code>, <code>&#8211;removehome</code></dt>
+<dt><code>-r</code>, <code>--removehome</code></dt>
 <dd> Remove user&#8217;s home directory and mail spool after deleting the user. </dd>
 </dl>
 <h2>EXIT STATUS</h2>

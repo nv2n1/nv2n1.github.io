@@ -24,9 +24,9 @@ Compares two error code objects.<br/>
 2) true if the error category or error value compare are not equal.<br/>
 3) true if lhs.category() &lt; rhs.category(). Otherwise, true if lhs.category() == rhs.category() &amp;&amp; lhs.value() &lt; rhs.value(). Otherwise, false </p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains the error_category for this error_code<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains the error_category for this error_code<br/>
 category <i>(public member function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains the value of the error_code<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains the value of the error_code<br/>
 value <i>(public member function)</i><br/>
 operator== compares error_conditions and error_codes<br/>
 operator!= <i>(function)</i><br/>

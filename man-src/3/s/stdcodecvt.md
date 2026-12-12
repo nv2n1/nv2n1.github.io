@@ -4,6 +4,7 @@ name: "stdcodecvt"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcodecvt/"
+description: "std::codecvt<InternT,ExternT,State>::~codecvt - std::codecvt<InternT,ExternT,State>::~codecvt"
 ---
 
 std::codecvt&lt;InternT,ExternT,State&gt;::~codecvt - std::codecvt&lt;InternT,ExternT,State&gt;::~codecvt

@@ -15,7 +15,7 @@ description: "gst-visualise – Run a GStreamer pipeline to display an audio vis
 <p> <i>gst-visualise</i> is a tool that is used to run a basic <i>GStreamer</i> pipeline, to display a graphical visualisation of an audio stream. </p>
 <p> By default, the audio stream is read from ESD (the Enlightened Sound Daemon), but this can be changed by setting the AUDIOSRC parameter in ~/.gst. For example, you might set &quot;AUDIOSRC=osssrc&quot; to display a visualisation of the sound input to your soundcard. </p>
 <p> You can select a visualiser by providing a parameter naming the visualiser. For example: </p>
-<p>&nbsp;<wbr>gst-visualise synaesthesia </p>
+<p>&nbsp;gst-visualise synaesthesia </p>
 <p> will use the synaesthesia plugin. If no visualiser is named, the VISUALIZER property in ~/.gst will be used. If this is not specified either, the goom visualiser will be used. </p>
 <p> The videosink to use to display the visualisation will be read from the VIDEOSINK parameter in ~/.gst, defaulting to sdlvideosink. </p>
 <h2>SEE ALSO</h2>

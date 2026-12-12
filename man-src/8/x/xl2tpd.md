@@ -10,9 +10,9 @@ description: "xl2tpd – Layer 2 Tunnelling Protocol Daemon"
 <p>xl2tpd &#8211; Layer 2 Tunnelling Protocol Daemon</p>
 <h2>Description</h2>
 <p>A Layer 2 Tunneling Protocol VPN client/daemon for Linux and other POSIX-based OSs. Based off of L2TPd 0.61 from<br/>
-&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://www.marko.net/l2tp">http://www.marko.net/l2tp</a>&nbsp;<wbr> and patches collected by Jacco de Leeuw at<br/>
-&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://www.jacco2.dds.nl/networking/openswan-l2tp.html">http://www.jacco2.dds.nl/networking/openswan-l2tp.html</a> Currently maintained by Xelerance<br/>
-&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://www.xelerance.com/software/xl2tpd/">http://www.xelerance.com/software/xl2tpd/</a> xl2tpd implements the Layer 2 Tunnelling Protocol, defined by RFC 2661. </p>
+&nbsp;&nbsp;<a rel="nofollow" href="http://www.marko.net/l2tp">http://www.marko.net/l2tp</a>&nbsp; and patches collected by Jacco de Leeuw at<br/>
+&nbsp;&nbsp;<a rel="nofollow" href="http://www.jacco2.dds.nl/networking/openswan-l2tp.html">http://www.jacco2.dds.nl/networking/openswan-l2tp.html</a> Currently maintained by Xelerance<br/>
+&nbsp;&nbsp;<a rel="nofollow" href="http://www.xelerance.com/software/xl2tpd/">http://www.xelerance.com/software/xl2tpd/</a> xl2tpd implements the Layer 2 Tunnelling Protocol, defined by RFC 2661. </p>
 <h2>Options</h2>
 <dl>
 <dt><code>-D</code></dt>

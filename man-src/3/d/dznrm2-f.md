@@ -20,7 +20,7 @@ description: "dznrm2.f –"
 <pre> DZNRM2 returns the euclidean norm of a vector via the function
  name, so that
  DZNRM2 := sqrt( x**H*x )</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -36,7 +36,7 @@ description: "dznrm2.f –"
 <pre> -- This version written on 25-October-1982.
  Modified on 14-October-1993 to inline the call to ZLASSQ.
  Sven Hammarling, Nag Ltd.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 55 of file dznrm2.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

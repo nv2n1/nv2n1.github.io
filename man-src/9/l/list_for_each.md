@@ -14,8 +14,7 @@ description: "list_for_each – iterate over a list"
 <h2>Arguments</h2>
 <p><i>pos</i></p>
 <dl>
-<dd>
-</dd><dd>the struct list_head to use as a loop cursor.</dd></dl>
+<dd>the struct list_head to use as a loop cursor.</dd></dl>
 <p> <i>head</i></p>
 <dl>
 <dd>the head for your list.</dd></dl>

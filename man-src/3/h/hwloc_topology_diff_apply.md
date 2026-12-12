@@ -78,23 +78,20 @@ description: "hwlocality_diff – Topology differences"
 <p> If the difference cannot be applied entirely, all previous applied elements are unapplied before returning. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> 0 on success. </dd>
+<dd> 0 on success. </dd>
 <p> -N if applying the difference failed while trying to apply the N-th part of the difference. For instance -1 is returned if the very first difference element could not be applied.</dl>
 <h3>int hwloc_topology_diff_build (<code>hwloc_topology_t</code> topology, <code>hwloc_topology_t</code> newtopology, unsigned long flags, <code>hwloc_topology_diff_t</code> * diff)</h3>
 <p> Compute the difference between 2 topologies. The difference is stored as a list of <code>hwloc_topology_diff_t</code> entries starting at diff. It is computed by doing a depth-first traversal of both topology trees simultaneously. </p>
 <p> If the difference between 2 objects is too complex to be represented (for instance if some objects have different types, or different numbers of children), a special diff entry of type <code>HWLOC_TOPOLOGY_DIFF_TOO_COMPLEX</code> is queued. The computation of the diff does not continue below these objects. So each such diff entry means that the difference between two subtrees could not be computed. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> 0 if the difference can be represented properly. </dd>
+<dd> 0 if the difference can be represented properly. </dd>
 <p> 0 with diff pointing to NULL if there is no difference between the topologies. </p>
 <p> 1 if the difference is too complex (see above). Some entries in the list will be of type <code>HWLOC_TOPOLOGY_DIFF_TOO_COMPLEX</code>. </p>
 <p> -1 on any other error.</dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> flags is currently not used. It should be 0. </dd>
+<dd> flags is currently not used. It should be 0. </dd>
 <p> The output diff has to be freed with <code>hwloc_topology_diff_destroy()</code>. </p>
 <p> The output diff can only be exported to XML or passed to <code>hwloc_topology_diff_apply()</code> if 0 was returned, i.e. if no entry of type <code>HWLOC_TOPOLOGY_DIFF_TOO_COMPLEX</code> is listed. </p>
 <p> The output diff may be modified by removing some entries from the list. The removed entries should be freed by passing them to to <code>hwloc_topology_diff_destroy()</code> (possible as another list).</dl>
@@ -102,34 +99,29 @@ description: "hwlocality_diff – Topology differences"
 <p> Destroy a list of topology differences. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The topology parameter must be a valid topology but it is not required that it is related to diff.</dd></dl>
+<dd> The topology parameter must be a valid topology but it is not required that it is related to diff.</dd></dl>
 <h3>int hwloc_topology_diff_export_xml (<code>hwloc_topology_t</code> topology, <code>hwloc_topology_diff_t</code> diff, const char * refname, const char * xmlpath)</h3>
 <p> Export a list of topology differences to a XML file. If not NULL, refname defines an identifier string for the reference topology which was used as a base when computing this difference. This identifier is usually the name of the other XML file that contains the reference topology. This attribute is given back when reading the diff from XML. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The topology parameter must be a valid topology but it is not required that it is related to diff.</dd></dl>
+<dd> The topology parameter must be a valid topology but it is not required that it is related to diff.</dd></dl>
 <h3>int hwloc_topology_diff_export_xmlbuffer (<code>hwloc_topology_t</code> topology, <code>hwloc_topology_diff_t</code> diff, const char * refname, char ** xmlbuffer, int * buflen)</h3>
 <p> Export a list of topology differences to a XML buffer. If not NULL, refname defines an identifier string for the reference topology which was used as a base when computing this difference. This identifier is usually the name of the other XML file that contains the reference topology. This attribute is given back when reading the diff from XML. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The XML buffer should later be freed with <code>hwloc_free_xmlbuffer()</code>. </dd>
+<dd> The XML buffer should later be freed with <code>hwloc_free_xmlbuffer()</code>. </dd>
 <p> The topology parameter must be a valid topology but it is not required that it is related to diff.</dl>
 <h3>int hwloc_topology_diff_load_xml (<code>hwloc_topology_t</code> topology, const char * xmlpath, <code>hwloc_topology_diff_t</code> * diff, char ** refname)</h3>
 <p> Load a list of topology differences from a XML file. If not NULL, refname will be filled with the identifier string of the reference topology for the difference file, if any was specified in the XML file. This identifier is usually the name of the other XML file that contains the reference topology. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The topology parameter must be a valid topology but it is not required that it is related to diff. </dd>
+<dd> The topology parameter must be a valid topology but it is not required that it is related to diff. </dd>
 <p> the pointer returned in refname should later be freed by the caller.</dl>
 <h3>int hwloc_topology_diff_load_xmlbuffer (<code>hwloc_topology_t</code> topology, const char * xmlbuffer, int buflen, <code>hwloc_topology_diff_t</code> * diff, char ** refname)</h3>
 <p> Load a list of topology differences from a XML buffer. If not NULL, refname will be filled with the identifier string of the reference topology for the difference file, if any was specified in the XML file. This identifier is usually the name of the other XML file that contains the reference topology. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The topology parameter must be a valid topology but it is not required that it is related to diff. </dd>
+<dd> The topology parameter must be a valid topology but it is not required that it is related to diff. </dd>
 <p> the pointer returned in refname should later be freed by the caller.</dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for Hardware Locality (hwloc) from the source code. </p>

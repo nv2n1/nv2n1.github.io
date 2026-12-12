@@ -15,23 +15,22 @@ description: "mate-volume-control – The MATE Volume Control application"
 <p> The MATE Volume Control application is an audio mixer that enables you to mix audio and adjust volume levels of various audio mixer devices on your system.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-b, &#8211;backend=pulse|alsa|oss|null</code></dt>
+<dt><code>-b, --backend=pulse|alsa|oss|null</code></dt>
 <dd> Launch <code>mate-volume-control</code> with the selected sound system backend.</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> Enable debugging code.</dd>
-<dt><code>-p, &#8211;page=effects|hardware|input|output|applications</code></dt>
+<dt><code>-p, --page=effects|hardware|input|output|applications</code></dt>
 <dd> Launch <code>mate-volume-control</code> on the specified page/tab.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Output version information and exit.</dd>
-<dt><code>&#8211;display=DISPLAY</code></dt>
+<dt><code>--display=DISPLAY</code></dt>
 <dd> X display to use.</dd>
-<dt><code>-?, -h, &#8211;help</code></dt>
+<dt><code>-?, -h, --help</code></dt>
 <dd> Print standard command line options.</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Print all command line options.</dd>
 <dt>This program also accepts the standard GTK+ options.</dt>
-<dd>
-</dd><dt><code>&#8211;help-gtk</code></dt>
+<dt><code>--help-gtk</code></dt>
 <dd> Print GTK+ options.</dd></dl>
 <h2>BUGS</h2>
 <h3>Should you encounter any bugs, they may be reported at:</h3>

@@ -13,8 +13,7 @@ description: "nand_write_oob_syndrome – [REPLACEABLE] OOB data write function 
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>mtd info structure</dd></dl>
+<dd>mtd info structure</dd></dl>
 <p> <i>chip</i></p>
 <dl>
 <dd>nand chip info structure</dd></dl>

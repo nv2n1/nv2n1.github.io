@@ -72,10 +72,9 @@ description: "Backup-light – backups up the active users $HOME directory"
 <h2>BUGS</h2>
 <dl>
 <dt>Please report any bugs at &lt;<a rel="nofollow" href="http://code.google.com/p/backup-light/issues/list">http://code.google.com/p/backup-light/issues/list</a>&gt; or send an email or our mailing list &lt;backup-light [at] googlegroups.com&gt;.</dt>
-<dd></dd></dl>
+</dl>
 <h2>AUTHORS</h2>
 <dl>
 <dt>Adam Jimerson &lt;vendion [at] gmail.com&gt;</dt>
-<dd>
-</dd><dt>Robert A. Kelly III &lt;bluethegrappler [at] gmail.com&gt;</dt>
-<dd></dd></dl>
+<dt>Robert A. Kelly III &lt;bluethegrappler [at] gmail.com&gt;</dt>
+</dl>

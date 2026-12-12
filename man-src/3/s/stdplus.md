@@ -4,6 +4,7 @@ name: "stdplus"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdplus/"
+description: "std::plus<void> - std::plus<void>"
 ---
 
 std::plus&lt;void&gt; - std::plus&lt;void&gt;
@@ -23,7 +24,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the sum of two arguments 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the sum of two arguments 
 operator() <i>(public member function)</i> 
 
  
@@ -67,4 +68,4 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Hello world
+&nbsp;&nbsp;Hello world

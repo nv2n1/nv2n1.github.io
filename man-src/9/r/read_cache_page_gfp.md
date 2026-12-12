@@ -4,6 +4,7 @@ name: "read_cache_page_gfp"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-read_cache_page_gfp/"
+description: "read_cache_page_gfp - read into page cache, using specified page allocation flags."
 ---
 
 read_cache_page_gfp - read into page cache, using specified page allocation flags.
@@ -15,7 +16,7 @@ read_cache_page_gfp - read into page cache, using specified page allocation flag
 <h2>Arguments</h2>
 
 <i>mapping</i>
-<dl><dd></dd><dd>the page's address_space</dd></dl>
+<dl><dd>the page's address_space</dd></dl>
  
 
  <i>index</i>

@@ -12,13 +12,13 @@ description: "CMCIClientFT.getProperty() – Get a named property value of an in
 <pre><code>#include &lt;cmci.h&gt;</code>
 <code>CMPIData</code>
 <code>CMCIClientFT.getProperty</code><i>(CMCIClient*</i><code>cl,</code>
-<br>
+<br/>
 <code>CMPIObjectPath*</code><i>op,</i>
-<br>
+<br/>
 <code>const</code><i>char*</i><code>name,</code>
-<br>
+<br/>
 <code>CMPIStatus*</code><i>rc);</i>
-<br></pre>
+<br/></pre>
 <h2>Description</h2>
 <p>Get the named property value of an instance identified by reference <i>op</i>. </p>
 <p> Arguments are the client object pointer <i>cl</i>, an ObjectPath object pointer <i>op</i> with the namespace and classname to identify the instance, a pointer to a string with the property name to get in <i>name</i>, and <i>rc</i> which returns the operation status (suppressed when NULL). </p>

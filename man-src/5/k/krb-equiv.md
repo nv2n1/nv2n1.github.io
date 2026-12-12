@@ -8,7 +8,7 @@ url: "/docs/linux/man/5-krb-equiv/"
 description: "/etc/krb.equiv – Kerberos equivalences"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p><code>/etc/krb.equiv</code> &#8211; Kerberos equivalences</p>
 <h2>Description</h2>

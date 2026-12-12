@@ -13,8 +13,7 @@ description: "starget_for_each_device – helper to walk all devices of a target
 <h2>Arguments</h2>
 <p><i>starget</i></p>
 <dl>
-<dd>
-</dd><dd>target whose devices we want to iterate over.</dd></dl>
+<dd>target whose devices we want to iterate over.</dd></dl>
 <p> <i>data</i></p>
 <dl>
 <dd>Opaque passed to each function call.</dd></dl>

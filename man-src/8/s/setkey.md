@@ -21,7 +21,7 @@ description: "setkey – manually manipulate the IPsec SA/SP database"
 <dl>
 <dt><code>(no flag)</code></dt>
 <dd>Dump the SAD entries or SPD entries contained in the specified <i>file</i></dd>
-<dt><code>&#8211; </code></dt>
+<dt><code>-- </code></dt>
 <dd>Print short help.</dd>
 <dt><code>-a</code></dt>
 <dd><code>setkey</code> usually does not display dead SAD entries with &#8211;<code>D</code> If &#8211;<code>a</code> is also specified, the dead SAD entries will be displayed as well. A dead SAD entry is one that has expired but remains in the system because it is referenced by some SPD entries.</dd>
@@ -78,8 +78,7 @@ description: "setkey – manually manipulate the IPsec SA/SP database"
 <dd>Dumps all SPD entries. &#8211;<code>DP</code> on the command line achieves the same functionality.</dd></dl>
 <p> Meta-arguments are as follows: </p>
 <dt><i>src</i></dt>
-<dd>
-</dd><dt><i>dst</i></dt>
+<dt><i>dst</i></dt>
 <dd>Source/destination of the secure communication is specified as an IPv4/v6 address, and an optional port number between square brackets. <code>setkey</code> can resolve a FQDN into numeric addresses. If the FQDN resolves into multiple addresses, <code>setkey</code> will install multiple SAD/SPD entries into the kernel by trying all possible combinations. &#8211;<code>4</code> &#8211;<code>6</code> and &#8211;<code>n</code> restrict the address resolution of FQDN in certain ways. &#8211;<code>4</code> and &#8211;<code>6</code> restrict results into IPv4/v6 addresses only, respectively. &#8211;<code>n</code> avoids FQDN resolution and requires addresses to be numeric addresses.</dd>
 <dt><i>protocol</i></dt>
 <dd><i>protocol</i> is one of following:</dd>
@@ -119,12 +118,10 @@ description: "setkey – manually manipulate the IPsec SA/SP database"
 <dt><code>-f nocyclic-seq</code></dt>
 <dd>Don&#8217;t allow cyclic sequence numbers.</dd>
 <dt><code>-lh </code><i>time</i></dt>
-<dd>
-</dd><dt><code>-ls </code><i>time</i></dt>
+<dt><code>-ls </code><i>time</i></dt>
 <dd>Specify hard/soft life time duration of the SA measured in seconds.</dd>
 <dt><code>-bh </code><i>bytes</i></dt>
-<dd>
-</dd><dt><code>-bs </code><i>bytes</i></dt>
+<dt><code>-bs </code><i>bytes</i></dt>
 <dd>Specify hard/soft life time duration of the SA measured in bytes transported.</dd>
 <dt><code>-ctx </code><i>doi algorithm context-name</i></dt>
 <dd>Specify an access control label. The access control label is interpreted by the LSM (e.g., SELinux). Ultimately, it enables MAC on network communications.</dd>
@@ -136,8 +133,7 @@ description: "setkey – manually manipulate the IPsec SA/SP database"
 <dt><i>context-name</i></dt>
 <dd>The string representation of the label that is interpreted by the LSM.</dd></dl>
 <dt><i>algorithm</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-E </code><i>ealgo key</i></dt>
 <dd>Specify an encryption algorithm <i>ealgo</i> for ESP.</dd>
 <dt><code>-E </code><i>ealgo key &#8211;</i><code>A </code><i>aalgo key</i></dt>
@@ -148,8 +144,7 @@ description: "setkey – manually manipulate the IPsec SA/SP database"
 <dd>Specify a compression algorithm for IPComp. If &#8211;<code>R</code> is specified, the <i>spi</i> field value will be used as the IPComp CPI (compression parameter index) on wire as-is. If &#8211;<code>R</code> is not specified, the kernel will use well-known CPI on wire, and <i>spi</i> field will be used only as an index for kernel internal usage.</dd></dl>
 <p> <i>key</i> must be a double-quoted character string, or a series of hexadecimal digits preceded by &#8220;<code>0x</code> &#8221; Possible values for <i>ealgo</i> <i>aalgo</i> and <i>calgo</i> are specified in the Sx Algorithms sections.</p>
 <dt><i>src_range</i></dt>
-<dd>
-</dd><dt><i>dst_range</i></dt>
+<dt><i>dst_range</i></dt>
 <dd>These select the communications that should be secured by IPsec. They can be an IPv4/v6 address or an IPv4/v6 address range, and may be accompanied by a TCP/UDP port specification. This takes the following form: </dd>
 <pre><i>address</i>
 <i>address/prefixlen</i>
@@ -166,8 +161,7 @@ description: "setkey – manually manipulate the IPsec SA/SP database"
 <dd><i>label</i> is the access control label for the policy. This label is interpreted by the LSM (e.g., SELinux). Ultimately, it enables MAC on network communications. When a policy contains an access control label, SAs negotiated with this policy will contain the label. Its format:</dd>
 <dl>
 <dt><code>-ctx </code><i>doi algorithm context-name</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>doi</i></dt>
 <dd>The domain of interpretation, which is used by the IKE daemon to identify the domain in which negotiation takes place.</dd>
 <dt><i>algorithm</i></dt>
@@ -178,10 +172,8 @@ description: "setkey – manually manipulate the IPsec SA/SP database"
 <dd><i>policy</i> is in one of the following three formats:</dd>
 <dl>
 <dt><code>-P </code><i>direction [priority specification] </i><code>discard</code></dt>
-<dd>
-</dd><dt><code>-P </code><i>direction [priority specification] </i><code>none</code></dt>
-<dd>
-</dd><dt><code>-P </code><i>direction [priority specification] </i><code>ipsec</code></dt>
+<dt><code>-P </code><i>direction [priority specification] </i><code>none</code></dt>
+<dt><code>-P </code><i>direction [priority specification] </i><code>ipsec</code></dt>
 <dd><i>protocol/mode/src-dst/level </i>[&#8230;]</dd></dl>
 <p> You must specify the direction of its policy as <i>direction</i> Either <i>out</i> <i>in</i> or <i>fwd</i> can be used. <i>priority specification</i> is used to control the placement of the policy within the SPD. Policy position is determined by a signed integer where higher priorities indicate the policy is placed closer to the beginning of the list and lower priorities indicate the policy is placed closer to the end of the list. Policies with equal priorities are added at the end of groups of such policies. Priority can only be specified when setkey has been compiled against kernel headers that support policy priorities (Linux &gt;= 2.6.6). If the kernel does not support priorities, a warning message will be printed the first time a priority specification is used. Policy priority takes one of the following formats:</p>
 <dl>

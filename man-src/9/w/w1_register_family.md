@@ -13,8 +13,7 @@ description: "w1_register_family – register a device family driver"
 <h2>Arguments</h2>
 <p><i>newf</i></p>
 <dl>
-<dd>
-</dd><dd>family to register</dd></dl>
+<dd>family to register</dd></dl>
 <h2>Author</h2>
 <p><code>David Fries</code> &lt;David [at] Fries.net&gt;</p>
 <dl>

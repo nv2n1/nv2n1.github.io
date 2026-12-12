@@ -4,6 +4,7 @@ name: "scsi_internal_device_unblock"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-scsi_internal_device_unblock/"
+description: "scsi_internal_device_unblock - resume a device after a block request"
 ---
 
 scsi_internal_device_unblock - resume a device after a block request
@@ -15,7 +16,7 @@ scsi_internal_device_unblock - resume a device after a block request
 <h2>Arguments</h2>
 
 <i>sdev</i>
-<dl><dd></dd><dd>device to resume</dd></dl>
+<dl><dd>device to resume</dd></dl>
  
 
  <i>new_state</i>

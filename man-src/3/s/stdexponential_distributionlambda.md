@@ -4,6 +4,7 @@ name: "stdexponential_distributionlambda"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexponential_distributionlambda/"
+description: "std::exponential_distribution<RealType>::lambda - std::exponential_distribution<RealType>::lambda"
 ---
 
 std::exponential_distribution&lt;RealType&gt;::lambda - std::exponential_distribution&lt;RealType&gt;::lambda
@@ -23,5 +24,5 @@ Floating point value identifying the rate of events per unit
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets or sets the distribution parameter object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets or sets the distribution parameter object 
 param <i>(public member function)</i> 

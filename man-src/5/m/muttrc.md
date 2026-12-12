@@ -267,7 +267,7 @@ description: "muttrc – Configuration file for the Mutt Mail User Agent"
 <dt>~&gt;(PATTERN)</dt>
 <dd>messages having an immediate child matching PATTERN, e.g. messages you replied to: ~&gt;(~P)</dd></dl>
 <p> In the above, <i>EXPR</i> is a regular expression. </p>
-<p> With the <code>~d</code>, <code>~m</code>, <code>~n</code>, <code>~r</code>, <code>~X</code>, and <code>~z</code> operators, you can also specify ranges in the forms <code>&lt;</code><i>MAX</i>, <code>&gt;</code><i>MIN</i>, <i>MIN</i><code>&#8211;</code>, and <code>&#8211;</code><i>MAX</i>. </p>
+<p> With the <code>~d</code>, <code>~m</code>, <code>~n</code>, <code>~r</code>, <code>~X</code>, and <code>~z</code> operators, you can also specify ranges in the forms <code>&lt;</code><i>MAX</i>, <code>&gt;</code><i>MIN</i>, <i>MIN</i><code>--</code>, and <code>--</code><i>MAX</i>. </p>
 <p> With the <code>~z</code> operator, the suffixes &#8220;K&#8221; and &#8220;M&#8221; are allowed to specify kilobyte and megabyte respectively. </p>
 <p> The <code>~b</code>, <code>~B</code>, <code>~h</code>, <code>~M</code>, and <code>~X</code> operators require reading each message in, which can be much slower. </p>
 <p> You can force Mutt to treat <i>EXPR</i> as a simple string instead of a regular expression by using = instead of ~ in the pattern name.</p>
@@ -276,8 +276,8 @@ description: "muttrc – Configuration file for the Mutt Mail User Agent"
 <p> A date is of the form <i>DD</i>[<code>/</code><i>MM</i>[<code>/</code>[<i>cc</i>]<i>YY</i>]], that is, a two-digit date, optionally followed by a two-digit month, optionally followed by a year specifications. Omitted fields default to the current month and year. </p>
 <p> Mutt understands either two or four digit year specifications. When given a two-digit year, mutt will interpret values less than 70 as lying in the 21st century (i.e., &#8220;38&#8221; means 2038 and not 1938, and &#8220;00&#8221; is interpreted as 2000), and values greater than or equal to 70 as lying in the 20th century. </p>
 <p> Note that this behavior <i>is</i> Y2K compliant, but that mutt <i>does</i> have a Y2.07K problem. </p>
-<p> If a date range consists of a single date, the operator in question will match that precise date. If the date range consists of a dash (&#8220;<code>&#8211;</code>&#8220;), followed by a date, this range will match any date before and up to the date given. Similarly, a date followed by a dash matches the date given and any later point of time. Two dates, separated by a dash, match any date which lies in the given range of time. </p>
-<p> You can also modify any absolute date by giving an error range. An error range consists of one of the characters <code>+</code>, <code>&#8211;</code>, <code>*</code>, followed by a positive number, followed by one of the unit characters <code>y</code>, <code>m</code>, <code>w</code>, or <code>d</code>, specifying a unit of years, months, weeks, or days. <code>+</code> increases the maximum date matched by the given interval of time, <code>&#8211; </code> decreases the minimum date matched by the given interval of time, and <code>*</code> increases the maximum date and decreases the minimum date matched by the given interval of time. It is possible to give multiple error margins, which cumulate. Example: <code>1/1/2001-1w+2w*3d</code> </p>
+<p> If a date range consists of a single date, the operator in question will match that precise date. If the date range consists of a dash (&#8220;<code>--</code>&#8220;), followed by a date, this range will match any date before and up to the date given. Similarly, a date followed by a dash matches the date given and any later point of time. Two dates, separated by a dash, match any date which lies in the given range of time. </p>
+<p> You can also modify any absolute date by giving an error range. An error range consists of one of the characters <code>+</code>, <code>--</code>, <code>*</code>, followed by a positive number, followed by one of the unit characters <code>y</code>, <code>m</code>, <code>w</code>, or <code>d</code>, specifying a unit of years, months, weeks, or days. <code>+</code> increases the maximum date matched by the given interval of time, <code>-- </code> decreases the minimum date matched by the given interval of time, and <code>*</code> increases the maximum date and decreases the minimum date matched by the given interval of time. It is possible to give multiple error margins, which cumulate. Example: <code>1/1/2001-1w+2w*3d</code> </p>
 <p> You can also specify offsets relative to the current date. An offset is specified as one of the characters <code>&lt;</code>, <code>&gt;</code>, <code>=</code>, followed by a positive number, followed by one of the unit characters <code>y</code>, <code>m</code>, <code>w</code>, <code>d</code>, <code>H</code>, <code>M</code>, or <code>S</code>. <code>&gt;</code> matches dates which are older than the specified amount of time, an offset which begins with the character <code>&lt; </code> matches dates which are more recent than the specified amount of time, and an offset which begins with the character <code>=</code> matches points of time which are precisely the given amount of time ago.</p>
 <h2>Configuration Variables</h2>
 <dl>
@@ -315,8 +315,7 @@ Default: "~/.muttrc"</pre>
 Default: "%4n %2f %t %-10a %r"</pre>
 </dd><dd>Specifies the format of the data displayed for the &#8220;alias&#8221; menu. The following <a href="/docs/linux/man/3-printf/">printf</a>(3)-style sequences are available:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%a</dt>
 <dd>alias name</dd>
 <dt>%f</dt>
@@ -385,8 +384,7 @@ Default: ""</pre>
 Default: "%u%D%I %t%4n %T%.40d%&gt; [%.7m/%.10M, %.6e%?C?, %C?, %s] "</pre>
 </dd><dd>This variable describes the format of the &#8220;attachment&#8221; menu. The following <a href="/docs/linux/man/3-printf/">printf</a>(3)-style sequences are understood:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%C</dt>
 <dd>charset</dd>
 <dt>%c</dt>
@@ -472,8 +470,7 @@ Default: no</pre>
 Default: "%4n %-30a %20p %10s"</pre>
 </dd><dd>This variable describes the format of the &#8220;autocrypt account&#8221; menu. The following <a href="/docs/linux/man/3-printf/">printf</a>(3)-style sequences are understood</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%a</dt>
 <dd>email address</dd>
 <dt>%k</dt>
@@ -584,8 +581,7 @@ Default: yes</pre>
 Default: "-- Mutt: Compose [Approx. msg size: %l Atts: %a]%&gt;-"</pre>
 </dd><dd>Controls the format of the status line displayed in the &#8220;compose&#8221; menu. This string is similar to $status_format, but has its own set of <a href="/docs/linux/man/3-printf/">printf</a>(3)-like sequences:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%a</dt>
 <dd>total number of attachments</dd>
 <dt>%h</dt>
@@ -866,8 +862,7 @@ Default: "~/Mail"</pre>
 Default: "%2C %t %N %F %2l %-8.8u %-8.8g %8s %d %f"</pre>
 </dd><dd>This variable allows you to customize the file browser display to your personal taste. This string is similar to $index_format, but has its own set of <a href="/docs/linux/man/3-printf/">printf</a>(3)-like sequences:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%C</dt>
 <dd>current file number</dd>
 <dt>%d</dt>
@@ -1233,8 +1228,7 @@ Default: "%4C %Z %{%b %d} %-15.15L (%?l?%4l&amp;%4c?) %s"</pre>
 </dd><dd>This variable allows you to customize the message index display to your personal taste.</dd>
 <dd>&#8220;Format strings&#8221; are similar to the strings used in the C function <a href="/docs/linux/man/3-printf/">printf</a>(3) to format output (see the man page for more details). For an explanation of the %? construct, see the $status_format description. The following sequences are defined in Mutt:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%a</dt>
 <dd>address of the author</dd>
 <dt>%A</dt>
@@ -1512,8 +1506,7 @@ Default: no</pre>
 Default: "%4n %c %-16s %a"</pre>
 </dd><dd>This variable describes the format of a remailer line on the mixmaster chain selection screen. The following <a href="/docs/linux/man/3-printf/">printf</a>(3)-like sequences are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%n</dt>
 <dd>The running number on the menu.</dd>
 <dt>%c</dt>
@@ -1614,15 +1607,14 @@ Default: ""</pre>
 </dd><dd>This format strings specifies a command which is used to decode application/pgp attachments.</dd>
 <dd>The PGP command formats have their own set of <a href="/docs/linux/man/3-printf/">printf</a>(3)-like sequences:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%p</dt>
 <dd>Expands to PGPPASSFD=0 when a pass phrase is needed, to an empty string otherwise. Note: This may be used with a %? construct.</dd>
 <dt>%f</dt>
 <dd>Expands to the name of a file containing a message.</dd>
 <dt>%s</dt>
 <dd>Expands to the name of a file containing the signature part<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;of a multipart/signed attachment when verifying it.</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of a multipart/signed attachment when verifying it.</dd>
 <dt>%a</dt>
 <dd>The value of $pgp_sign_as if set, otherwise the value of $pgp_default_key.</dd>
 <dt>%r</dt>
@@ -1666,8 +1658,7 @@ Default: ""</pre>
 Default: "%4n %t%f %4l/0x%k %-4a %2c %u"</pre>
 </dd><dd>This variable allows you to customize the PGP key selection menu to your personal taste. This string is similar to $index_format, but has its own set of <a href="/docs/linux/man/3-printf/">printf</a>(3)-like sequences:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%n</dt>
 <dd>number</dd>
 <dt>%k</dt>
@@ -1787,8 +1778,7 @@ Default: ""</pre>
 Default: address</pre>
 </dd><dd>Specifies how the entries in the pgp menu are sorted. The following are legal values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>address</dt>
 <dd>sort alphabetically by user id</dd>
 <dt>keyid</dt>
@@ -1977,8 +1967,7 @@ Default: ""</pre>
 Default: "%4c %t %-25.25a %-25.25n %?e?(%e)?"</pre>
 </dd><dd>This variable describes the format of the &#8220;query&#8221; menu. The following <a href="/docs/linux/man/3-printf/">printf</a>(3)-style sequences are understood:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%a</dt>
 <dd>destination address</dd>
 <dt>%c</dt>
@@ -2203,8 +2192,7 @@ Default: 0</pre>
 </dd><dd>Specifies the number of seconds to wait for the $sendmail process to finish before giving up and putting delivery in the background.</dd>
 <dd>Mutt interprets the value of this variable as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&gt;0</dt>
 <dd>number of seconds to wait for sendmail to finish before continuing</dd>
 <dt>0</dt>
@@ -2247,8 +2235,7 @@ Default: no</pre>
 Default: "%B%* %n"</pre>
 </dd><dd>This variable allows you to customize the sidebar display. This string is similar to $index_format, but has its own set of <a href="/docs/linux/man/3-printf/">printf</a>(3)-like sequences:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%B</dt>
 <dd>Name of the mailbox</dd>
 <dt>%S</dt>
@@ -2300,8 +2287,7 @@ Default: no</pre>
 </dd><dd>When set, this option changes how $sidebar_short_path and $sidebar_folder_indent perform shortening and indentation: both will look at the previous sidebar entries and shorten/indent relative to the most recent parent.</dd>
 <dd>An example of this option set/unset for mailboxes listed in this order, with $sidebar_short_path=yes, $sidebar_folder_indent=yes, and $sidebar_indent_string=&#8221;→&#8221;:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>mailbox</code></dt>
 <dd><code>set</code> <code>unset</code></dd>
 <dt>=a.b</dt>
@@ -2319,8 +2305,7 @@ Default: no</pre>
 Default: no</pre>
 </dd><dd>By default the sidebar will show the mailbox&#8217;s path, relative to the $folder variable. Setting sidebar_shortpath=yes will shorten the names relative to the previous name. Here&#8217;s an example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>shortpath=no</code></dt>
 <dd><code>shortpath=yes</code> <code>shortpath=yes, folderindent=yes, indentstr=&#8221;..&#8221;</code></dd>
 <dt>fruit</dt>
@@ -2339,24 +2324,16 @@ Default: no</pre>
 Default: order</pre>
 </dd><dd>Specifies how to sort entries in the file browser. By default, the entries are sorted alphabetically. Valid values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211; alpha (alphabetically)</dt>
-<dd>
-</dd><dt>&#8211; count (all message count)</dt>
-<dd>
-</dd><dt>&#8211; flagged (flagged message count)</dt>
-<dd>
-</dd><dt>&#8211; name (alphabetically)</dt>
-<dd>
-</dd><dt>&#8211; new (unread message count)</dt>
-<dd>
-</dd><dt>&#8211; path (alphabetically)</dt>
-<dd>
-</dd><dt>&#8211; unread (unread message count)</dt>
-<dd>
-</dd><dt>&#8211; unsorted</dt>
-<dd></dd></dl>
+<dt>&#8211; count (all message count)</dt>
+<dt>&#8211; flagged (flagged message count)</dt>
+<dt>&#8211; name (alphabetically)</dt>
+<dt>&#8211; new (unread message count)</dt>
+<dt>&#8211; path (alphabetically)</dt>
+<dt>&#8211; unread (unread message count)</dt>
+<dt>&#8211; unsorted</dt>
+</dl>
 </dl>
 <dd>You may optionally use the &#8220;reverse-&#8221; prefix to specify reverse sorting order (example: &#8220;set sort_browser=reverse-date&#8221;). </dd>
 <dt><code>sidebar_use_mailbox_shortcuts</code></dt>
@@ -2455,13 +2432,12 @@ Default: ""</pre>
 </dd><dd>This format string specifies a command which is used to decrypt application/x-pkcs7-mime attachments.</dd>
 <dd>The OpenSSL command formats have their own set of <a href="/docs/linux/man/3-printf/">printf</a>(3)-like sequences similar to PGP&#8217;s:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%f</dt>
 <dd>Expands to the name of a file containing a message.</dd>
 <dt>%s</dt>
 <dd>Expands to the name of a file containing the signature part<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;of a multipart/signed attachment when verifying it.</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of a multipart/signed attachment when verifying it.</dd>
 <dt>%k</dt>
 <dd>The key-pair specified with $smime_default_key</dd>
 <dt>%c</dt>
@@ -2472,8 +2448,8 @@ Default: ""</pre>
 <dd>The message digest algorithm specified with $smime_sign_digest_alg.</dd>
 <dt>%C</dt>
 <dd>CA location: Depending on whether $smime_ca_location<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;points to a directory or file, this expands to<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8220;-CApath&nbsp;$smime_ca_location&#8221;&nbsp;or&nbsp;&#8220;-CAfile&nbsp;$smime_ca_location&#8221;.</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;points to a directory or file, this expands to<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8220;-CApath&nbsp;$smime_ca_location&#8221;&nbsp;or&nbsp;&#8220;-CAfile&nbsp;$smime_ca_location&#8221;.</dd></dl>
 </dl>
 <dd>For examples on how to configure these formats, see the smime.rc in the samples/ subdirectory which has been installed on your system alongside the documentation. (S/MIME only) </dd>
 <dt><code>smime_decrypt_use_default_key</code></dt>
@@ -2619,28 +2595,18 @@ Default: ""</pre>
 Default: date</pre>
 </dd><dd>Specifies how to sort messages in the &#8220;index&#8221; menu. Valid values are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211; date or date-sent</dt>
-<dd>
-</dd><dt>&#8211; date-received</dt>
-<dd>
-</dd><dt>&#8211; from</dt>
-<dd>
-</dd><dt>&#8211; mailbox-order (unsorted)</dt>
-<dd>
-</dd><dt>&#8211; score</dt>
-<dd>
-</dd><dt>&#8211; size</dt>
-<dd>
-</dd><dt>&#8211; spam</dt>
-<dd>
-</dd><dt>&#8211; subject</dt>
-<dd>
-</dd><dt>&#8211; threads</dt>
-<dd>
-</dd><dt>&#8211; to</dt>
-<dd></dd></dl>
+<dt>&#8211; date-received</dt>
+<dt>&#8211; from</dt>
+<dt>&#8211; mailbox-order (unsorted)</dt>
+<dt>&#8211; score</dt>
+<dt>&#8211; size</dt>
+<dt>&#8211; spam</dt>
+<dt>&#8211; subject</dt>
+<dt>&#8211; threads</dt>
+<dt>&#8211; to</dt>
+</dl>
 </dl>
 <dd>You may optionally use the &#8220;reverse-&#8221; prefix to specify reverse sorting order (example: &#8220;set sort=reverse-date-sent&#8221;). </dd>
 <dt><code>sort_alias</code></dt>
@@ -2649,14 +2615,11 @@ Default: date</pre>
 Default: alias</pre>
 </dd><dd>Specifies how the entries in the &#8220;alias&#8221; menu are sorted. The following are legal values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211; address (sort alphabetically by email address)</dt>
-<dd>
-</dd><dt>&#8211; alias (sort alphabetically by alias name)</dt>
-<dd>
-</dd><dt>&#8211; unsorted (leave in order specified in .muttrc)</dt>
-<dd></dd></dl>
+<dt>&#8211; alias (sort alphabetically by alias name)</dt>
+<dt>&#8211; unsorted (leave in order specified in .muttrc)</dt>
+</dl>
 </dl>
 <dt><code>sort_aux</code></dt>
 <dd>
@@ -2674,20 +2637,14 @@ Default: date</pre>
 Default: alpha</pre>
 </dd><dd>Specifies how to sort entries in the file browser. By default, the entries are sorted alphabetically. Valid values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211; alpha (alphabetically)</dt>
-<dd>
-</dd><dt>&#8211; count</dt>
-<dd>
-</dd><dt>&#8211; date</dt>
-<dd>
-</dd><dt>&#8211; size</dt>
-<dd>
-</dd><dt>&#8211; unread</dt>
-<dd>
-</dd><dt>&#8211; unsorted</dt>
-<dd></dd></dl>
+<dt>&#8211; count</dt>
+<dt>&#8211; date</dt>
+<dt>&#8211; size</dt>
+<dt>&#8211; unread</dt>
+<dt>&#8211; unsorted</dt>
+</dl>
 </dl>
 <dd>You may optionally use the &#8220;reverse-&#8221; prefix to specify reverse sorting order (example: &#8220;set sort_browser=reverse-date&#8221;). </dd>
 <dt><code>sort_re</code></dt>
@@ -2802,8 +2759,7 @@ Default: "-*%A"</pre>
 Default: "-%r-Mutt: %f [Msgs:%?M?%M/?%m%?n? New:%n?%?o? Old:%o?%?d? Del:%d?%?F? Flag:%F?%?t? Tag:%t?%?p? Post:%p?%?b? Inc:%b?%?l? %l?]---(%s/%S)-%&gt;-(%P)---"</pre>
 </dd><dd>Controls the format of the status line displayed in the &#8220;index&#8221; menu. This string is similar to $index_format, but has its own set of <a href="/docs/linux/man/3-printf/">printf</a>(3)-like sequences:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%b</dt>
 <dd>number of mailboxes with new mail *</dd>
 <dt>%d</dt>

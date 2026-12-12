@@ -51,7 +51,7 @@ Always returns 0.</code></pre>
  ]
  coef = [ 1.0 1.0 ]
  )</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Constructor &amp; Destructor Documentation</h2>
 <h3>sc::SumIntCoor::SumIntCoor (const char *)</h3>
 <p>This constructor takes a string containing a label for this coordinate.</p>

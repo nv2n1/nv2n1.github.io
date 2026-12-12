@@ -39,8 +39,7 @@ description: "nvidia-cuda-mps-control – NVIDIA CUDA Multi Process Service mana
 <dd> Shutdown the MPS control daemon process and all MPS servers. The MPS control daemon stops accepting new clients while waiting for current MPS servers and MPS clients to finish. If <i>TIMEOUT</i> is specified (in seconds), the daemon will force MPS servers to shutdown if they are still running after <i>TIMEOUT</i> seconds. </dd>
 <p> This command is synchronous. The front-end UI waits for the daemon to shutdown, then returns the daemon&#8217;s exit status. The exit status is zero iff all MPS servers have exited gracefully.</p>
 <dt>Commands available to Volta MPS control daemon:</dt>
-<dd>
-</dd><dt><code>get_device_client_list</code> <i>PID</i></dt>
+<dt><code>get_device_client_list</code> <i>PID</i></dt>
 <dd> List the devices and PIDs of client applications that enumerated this device. It optionally takes the server instance PID.</dd>
 <dt><code>set_default_active_thread_percentage</code> <i>percentage</i></dt>
 <dd> Set the default active thread percentage for MPS servers. If there is already a server spawned, this command will only affect the next server. The set value is lost if a quit command is executed. The default is 100.</dd>

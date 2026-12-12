@@ -13,8 +13,7 @@ description: "ata_host_register – register initialized ATA host"
 <h2>Arguments</h2>
 <p><i>host</i></p>
 <dl>
-<dd>
-</dd><dd>ATA host to register</dd></dl>
+<dd>ATA host to register</dd></dl>
 <p> <i>sht</i></p>
 <dl>
 <dd>template for SCSI host</dd></dl>

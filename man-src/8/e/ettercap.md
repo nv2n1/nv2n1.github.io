@@ -47,20 +47,19 @@ description: "ettercap NG-0.7.3 – A multipurpose sniffer/content filter for ma
 <p>Options that make sense together can generally be combined. ettercap will warn the user about unsupported option combinations.</p>
 <dl>
 <dt><code>SNIFFING AND ATTACK OPTIONS</code></dt>
-<dd></dd></dl>
+</dl>
 <p> ettercap NG has a new unified sniffing method. This implies that ip_forwarding in the kernel is always disabled and the forwarding is done by ettercap. Every packet with destination mac address equal to the host&#8217;s mac address and destination ip address different for the one bound to the iface will be forwarded by ettercap. Before forwarding them, ettercap can content filter, sniff, log or drop them. It does not matter how these packets are hijacked, ettercap will process them. You can even use external programs to hijack packet.<br/>
  You have full control of what ettercap should receive. You can use the internal mitm attacks, set the interface in promisc mode, use plugins or use every method you want. </p>
 <p> IMPORTANT NOTE: if you run ettercap on a gateway, remember to re-enable the ip_forwarding after you have killed ettercap. Since ettercap drops its privileges, it cannot restore the ip_forwarding for you.</p>
 <dl>
-<dt><code>-M</code>, <code>&#8211;mitm &lt;METHOD:ARGS&gt;</code></dt>
+<dt><code>-M</code>, <code>--mitm &lt;METHOD:ARGS&gt;</code></dt>
 <dd>MITM attack<br/>
  This option will activate the man in the middle attack. The mimt attack is totally independent from the sniffing. The aim of the attack is to hijack packets and redirect them to ettercap. The sniffing engine will forward them if necessary.<br/>
  You can choose the mitm attack that you prefer and also combine some of them to perform different attacks at the same time.<br/>
  If a mitm method requires some parameters you can specify them after the colon. (e.g. -M dhcp:ip_pool,netmask,etc ) </dd>
 <p> The following mitm attacks are available:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>arp</code> ([remote],[oneway])</dt>
 <dd>This method implements the ARP poisoning mitm attack. ARP requests/replies are sent to the victims to poison their ARP cache. Once the cache has been poisoned the victims will send all packets to the attacker which, in turn, can modify and forward them to the real destination. </dd>
 <p> In silent mode (-z option) only the first target is selected, if you want to poison multiple target in silent mode use the -j option to load a list from a file. </p>
@@ -111,108 +110,103 @@ description: "ettercap NG-0.7.3 – A multipurpose sniffer/content filter for ma
  You will intercept and visualize all the traffic for 10.0.0.1. </p>
 </dl>
 </dl>
-<dt><code>-o</code>, <code>&#8211;only-mitm</code></dt>
+<dt><code>-o</code>, <code>--only-mitm</code></dt>
 <dd>This options disables the sniffing thread and enables only the mitm attack. Useful if you want to use ettercap to perform mitm attacks and another sniffer (such as ethereal) to sniff the traffic. Keep in mind that the packets are not forwarded by ettercap. The kernel will be responsible for the forwarding. Remember to activate the &quot;ip forwarding&quot; feature in your kernel. </dd>
-<dt><code>-f</code>, <code>&#8211;pcapfilter &lt;FILTER&gt;</code></dt>
+<dt><code>-f</code>, <code>--pcapfilter &lt;FILTER&gt;</code></dt>
 <dd>Set a capturing filter in the pcap library. The format is the same as tcpdump(1). Remember that this kind of filter will not sniff packets out of the wire, so if you want to perform a mitm attack, ettercap will not be able to forward hijacked packets.<br/>
  These filters are useful to decrease the network load impact into ettercap decoding module. </dd>
-<dt><code>-B</code>, <code>&#8211;bridge &lt;IFACE&gt;</code></dt>
+<dt><code>-B</code>, <code>--bridge &lt;IFACE&gt;</code></dt>
 <dd>BRIDGED sniffing<br/>
  You need two network interfaces. ettercap will forward form one to the other all the traffic it sees. It is useful for man in the middle at the physical layer. It is totally stealthy since it is passive and there is no way for an user to see the attacker.<br/>
  You can content filter all the traffic as you were a transparent proxy for the &quot;cable&quot;. </dd>
 <dt><code>OFF LINE SNIFFING</code></dt>
-<dd>
-</dd><dt><code>-r</code>, <code>&#8211;read &lt;FILE&gt;</code></dt>
+<dt><code>-r</code>, <code>--read &lt;FILE&gt;</code></dt>
 <dd>OFF LINE sniffing<br/>
  With this option enabled, ettercap will sniff packets from a pcap compatible file instead of capturing from the wire.<br/>
  This is useful if you have a file dumped from tcpdump or ethereal and you want to make an analysis (search for passwords or passive fingerprint) on it.<br/>
  Obviously you cannot use &quot;active&quot; sniffing (arp poisoning or bridging) while sniffing from a file.</dd>
-<dt><code>-w</code>, <code>&#8211;write &lt;FILE&gt;</code></dt>
+<dt><code>-w</code>, <code>--write &lt;FILE&gt;</code></dt>
 <dd>WRITE packet to a pcap file<br/>
  This is useful if you have to use &quot;active&quot; sniffing (arp poison) on a switched LAN but you want to analyze the packets with tcpdump or ethereal. You can use this option to dump the packets to a file and then load it into your favourite application. </dd>
 <p> NOTE: dump file collect ALL the packets disregarding the TARGET. This is done because you may want to log even protocols not supported by ettercap, so you can analyze them with other tools. </p>
 <p> TIP: you can use the -w option in conjunction with the -r one. This way you will be able to filter the payload of the dumped packets or decrypt WEP-encrypted WiFi traffic and dump them to another file. </p>
 <dt><code>USER INTERFACES OPTIONS</code></dt>
-<dd>
-</dd><dt><code>-T</code>, <code>&#8211;text</code></dt>
+<dt><code>-T</code>, <code>--text</code></dt>
 <dd>The text only interface, only printf ;)<br/>
  It is quite interactive, press &#8216;h&#8217; in every moment to get help on what you can do. </dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd>Quiet mode. It can be used only in conjunction with the console interface. It does not print packet content. It is useful if you want to convert pcap file to ettercap log files. </dd>
 <p> example: </p>
 <p> ettercap -Tq -L dumpfile -r pcapfile </p>
-<dt><code>-s</code>, <code>&#8211;script &lt;COMMANDS&gt;</code></dt>
+<dt><code>-s</code>, <code>--script &lt;COMMANDS&gt;</code></dt>
 <dd>With this option you can feed ettercap with command as they were typed on the keyboard by the user. This way you can use ettercap within your favourite scripts. There is a special command you can issue thru this command: s(x). this command will sleep for x seconds. </dd>
 <p> example: </p>
 <p> ettercap -T -s &#8216;lq&#8217; will print the list of the hosts and exit<br/>
  ettercap -T -s &#8216;s(300)olqq&#8217; will collect the infos for 5 minutes, print the list of the local profiles and exit </p>
-<dt><code>-C</code>, <code>&#8211;curses</code></dt>
+<dt><code>-C</code>, <code>--curses</code></dt>
 <dd>Ncurses based GUI. See <a href="/docs/linux/man/8-ettercap_curses/">ettercap_curses</a>(8) for a full description. </dd>
-<dt><code>-G</code>, <code>&#8211;gtk</code></dt>
+<dt><code>-G</code>, <code>--gtk</code></dt>
 <dd>The nice GTK2 interface (thanks Daten&#8230;). </dd>
-<dt><code>-D</code>, <code>&#8211;daemonize</code></dt>
+<dt><code>-D</code>, <code>--daemonize</code></dt>
 <dd>Daemonize ettercap. This option will detach ettercap from the current controlling terminal and set it as a daemon. You can combine this feature with the &quot;log&quot; option to log all the traffic in the background. If the daemon fails for any reason, it will create the file &quot;./ettercap_daemonized.log&quot; in which the error caught by ettercap will be reported. Furthermore, if you want to have a complete debug of the daemon process, you are encouraged to recompile ettercap in debug mode. </dd>
 <dt><code>GENERAL OPTIONS</code></dt>
-<dd>
-</dd><dt><code>-i</code>, <code>&#8211;iface &lt;IFACE&gt;</code></dt>
+<dt><code>-i</code>, <code>--iface &lt;IFACE&gt;</code></dt>
 <dd>Use this &lt;IFACE&gt; instead of the default one. The interface can be unconfigured (requires libnet &gt;= 1.1.2), but in this case you cannot use MITM attacks and you should set the unoffensive flag. </dd>
-<dt><code>-I</code>, <code>&#8211;iflist</code></dt>
+<dt><code>-I</code>, <code>--iflist</code></dt>
 <dd>This option will print the list of all available network interfaces that can be used within ettercap. The option is particulary usefull under windows where the name of the interface is not so obvious as under *nix. </dd>
-<dt><code>-n</code>, <code>&#8211;netmask &lt;NETMASK&gt;</code></dt>
+<dt><code>-n</code>, <code>--netmask &lt;NETMASK&gt;</code></dt>
 <dd>Use this &lt;NETMASK&gt; instead of the one associated with the current iface. This option is useful if you have the NIC with an associated netmask of class B and you want to scan (with the arp scan) only a class C. </dd>
-<dt><code>-R</code>, <code>&#8211;reversed</code></dt>
+<dt><code>-R</code>, <code>--reversed</code></dt>
 <dd>Reverse the matching in the TARGET selection. It means not(TARGET). All but the selected TARGET. </dd>
-<dt><code>-t</code>, <code>&#8211;proto &lt;PROTO&gt;</code></dt>
+<dt><code>-t</code>, <code>--proto &lt;PROTO&gt;</code></dt>
 <dd>Sniff only PROTO packets (default is TCP + UDP).<br/>
  This is useful if you want to select a port via the TARGET specification but you want to differentiate between tcp or udp.<br/>
  PROTO can be &quot;tcp&quot;, &quot;udp&quot; or &quot;all&quot; for both. </dd>
-<dt><code>-z</code>, <code>&#8211;silent</code></dt>
+<dt><code>-z</code>, <code>--silent</code></dt>
 <dd>Do not perform the initial ARP scan of the LAN. </dd>
 <p> NOTE: you will not have the hosts list, so you can&#8217;t use the multipoison feature. you can only select two hosts for an ARP poisoning attack, specifying them through the TARGETs </p>
-<dt><code>-p</code>, <code>&#8211;nopromisc</code></dt>
+<dt><code>-p</code>, <code>--nopromisc</code></dt>
 <dd>Usually, ettercap will put the interface in promisc mode to sniff all the traffic on the wire. If you want to sniff only your connections, use this flag to NOT enable the promisc mode. </dd>
-<dt><code>-u</code>, <code>&#8211;unoffensive</code></dt>
+<dt><code>-u</code>, <code>--unoffensive</code></dt>
 <dd>Every time ettercap starts, it disables ip forwarding in the kernel and begins to forward packets itself. This option prevent to do that, so the responsibility of ip forwarding is left to the kernel.<br/>
  This options is useful if you want to run multiple ettercap instances. You will have one instance (the one without the -u option) forwarding the packets, and all the other instances doing their work without forwarding them. Otherwise you will get packet duplicates.<br/>
  It also disables the internal creation of the sessions for each connection. It increases performances, but you will not be able to modify packets on the fly.<br/>
  If you want to use a mitm attack you have to use a separate instance.<br/>
  You have to use this option if the interface is unconfigured (without an ip address.)<br/>
  This is also useful if you want to run ettercap on the gateway. It will not disable the forwarding and the gateway will correctly route the packets. </dd>
-<dt><code>-j</code>, <code>&#8211;load-hosts &lt;FILENAME&gt;</code></dt>
+<dt><code>-j</code>, <code>--load-hosts &lt;FILENAME&gt;</code></dt>
 <dd>It can be used to load a hosts list from a file created by the -k option. (see below) </dd>
-<dt><code>-k</code>, <code>&#8211;save-hosts &lt;FILENAME&gt;</code></dt>
+<dt><code>-k</code>, <code>--save-hosts &lt;FILENAME&gt;</code></dt>
 <dd>Saves the hosts list to a file. Useful when you have many hosts and you don&#8217;t want to do an ARP storm at startup any time you use ettercap. Simply use this options and dump the list to a file, then to load the information from it use the -j &lt;filename&gt; option. </dd>
-<dt><code>-P</code>, <code>&#8211;plugin &lt;PLUGIN&gt;</code></dt>
+<dt><code>-P</code>, <code>--plugin &lt;PLUGIN&gt;</code></dt>
 <dd>Run the selected PLUGIN. Many plugins need target specification, use TARGET as always.<br/>
  In console mode (-C option), standalone plugins are executed and then the application exits. Hook plugins are activated and the normal sniffing is performed.<br/>
  To have a list of the available external plugins use &quot;list&quot; (without quotes) as plugin name (e.g. ./ettercap -P list). </dd>
 <p> NOTE: you can also activate plugins directly from the interfaces (always press &quot;h&quot; to get the inline help) </p>
 <p> More detailed info about plugins and about how to write your own are found in the man page ettercap_plugin(8) </p>
-<dt><code>-F</code>, <code>&#8211;filter &lt;FILE&gt;</code></dt>
+<dt><code>-F</code>, <code>--filter &lt;FILE&gt;</code></dt>
 <dd>Load the filter from the file &lt;FILE&gt;. The filter must be compiled with <a href="/docs/linux/man/8-etterfilter/">etterfilter</a>(8). The utility will compile the filter script and produce an ettercap-compliant binary filter file. Read the <a href="/docs/linux/man/8-etterfilter/">etterfilter</a>(8) man page for the list of functions you can use inside a filter script.<br/>
  NOTE: these filters are different from those set with &#8211;pcapfilter. An ettercap filter is a content filter and can modify the payload of a packet before forwarding it. Pcap filter are used to capture only certain packets.<br/>
  NOTE: you can use filters on pcapfile to modify them and save to another file, but in this case you have to pay attention on what you are doing, since ettercap will not recalculate checksums, nor split packets exceeding the mtu (snaplen) nor anything like that. </dd>
-<dt><code>-W</code>, <code>&#8211;wep-key &lt;KEY&gt;</code></dt>
+<dt><code>-W</code>, <code>--wep-key &lt;KEY&gt;</code></dt>
 <dd>You can specify a WEP key to decrypt WiFi packets. Only the packets decrypted successfully will be passed to the decoders stack, the others will be skipped with a message.<br/>
  The parameter has the following syntax: N:T:KEY. Where N is the bit length of the wep key (64, 128 or 256), T is the type of the string (&#8216;s&#8217; for string and &#8216;p&#8217; for passphrase). KEY can be a string or an escaped hex sequences. </dd>
 <p> example:<br/>
  &#8211;wep-key 128:p:secret<br/>
  &#8211;wep-key 128:s:ettercapwep0<br/>
  &#8211;wep-key &#8217;64:s:&#8242; </p>
-<dt><code>-a</code>, <code>&#8211;config &lt;CONFIG&gt;</code></dt>
+<dt><code>-a</code>, <code>--config &lt;CONFIG&gt;</code></dt>
 <dd>Loads an alternative config file instead of the default in /etc/etter.conf. This is useful if you have many preconfigured files for different situations. </dd>
 <dt><code>VISUALIZATION OPTIONS</code></dt>
-<dd>
-</dd><dt><code>-e</code>, <code>&#8211;regex &lt;REGEX&gt;</code></dt>
+<dt><code>-e</code>, <code>--regex &lt;REGEX&gt;</code></dt>
 <dd>Handle only packets that match the regex.<br/>
  This option is useful in conjunction with -L. It logs only packets that match the posix regex REGEX.<br/>
  It impacts even the visualization of the sniffed packets. If it is set only packets matching the regex will be displayed. </dd>
-<dt><code>-V</code>, <code>&#8211;visual &lt;FORMAT&gt;</code></dt>
+<dt><code>-V</code>, <code>--visual &lt;FORMAT&gt;</code></dt>
 <dd>Use this option to set the visualization method for the packets to be displayed. </dd>
 <p> FORMAT may be one of the following: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>hex</code></dt>
 <dd>Print the packets in hex format. </dd>
 <p> example: </p>
@@ -234,44 +228,42 @@ description: "ettercap NG-0.7.3 – A multipurpose sniffer/content filter for ma
 <dd>Print the packets in UTF-8 format. The encoding used while performing the conversion is declared in the etter.conf(5) file. </dd>
 </dl>
 </dl>
-<dt><code>-d</code>, <code>&#8211;dns</code></dt>
+<dt><code>-d</code>, <code>--dns</code></dt>
 <dd>Resolve ip addresses into hostnames. </dd>
 <p> NOTE: this may seriously slow down ettercap while logging passive information. Every time a new host is found, a query to the dns is performed. Ettercap keeps a cache for already resolved host to increase the speed, but new hosts need a new query and the dns may take up to 2 or 3 seconds to respond for an unknown host. </p>
 <p> HINT: ettercap collects the dns replies it sniffs in the resolution table, so even if you specify to not resolve the hostnames, some of them will be resolved because the reply was previously sniffed. think about it as a passive dns resolution for free&#8230; ;) </p>
-<dt><code>-E</code>, <code>&#8211;ext-headers</code></dt>
+<dt><code>-E</code>, <code>--ext-headers</code></dt>
 <dd>Print extended headers for every displayed packet. (e.g. mac addresses) </dd>
-<dt><code>-Q</code>, <code>&#8211;superquiet</code></dt>
+<dt><code>-Q</code>, <code>--superquiet</code></dt>
 <dd>Super quiet mode. Do not print users and passwords as they are collected. Only store them in the profiles. It can be useful to run ettercap in text only mode but you don&#8217;t want to be flooded with dissectors messages. Useful when using plugins because the sniffing process is always active, it will print all the collected infos, with this option you can suppress these messages.<br/>
  NOTE: this options automatically sets the -q option. </dd>
 <p> example: </p>
 <p> ettercap -TzQP finger /192.168.0.1/22 </p>
 <dt><code>LOGGING OPTIONS</code></dt>
-<dd>
-</dd><dt><code>-L</code>, <code>&#8211;log &lt;LOGFILE&gt;</code></dt>
+<dt><code>-L</code>, <code>--log &lt;LOGFILE&gt;</code></dt>
 <dd>Log all the packets to binary files. These files can be parsed by <a href="/docs/linux/man/8-etterlog/">etterlog</a>(8) to extract human readable data. With this option, all packets sniffed by ettercap will be logged, together with all the passive info (host info + user &amp; pass) it can collect. Given a LOGFILE, ettercap will create LOGFILE.ecp (for packets) and LOGFILE.eci (for the infos). </dd>
 <p> NOTE: if you specify this option on command line you don&#8217;t have to take care of privileges since the log file is opened in the startup phase (with high privs). But if you enable the log option while ettercap is already started, you have to be in a directory where uid = 65535 or uid = EC_UID can write. </p>
 <p> NOTE: the logfiles can be compressed with the deflate algorithm using the -c option. </p>
-<dt><code>-l</code>, <code>&#8211;log-info &lt;LOGFILE&gt;</code></dt>
+<dt><code>-l</code>, <code>--log-info &lt;LOGFILE&gt;</code></dt>
 <dd>Very similar to -L but it logs only passive information + users and passwords for each host. The file will be named LOGFILE.eci </dd>
-<dt><code>-m</code>, <code>&#8211;log-msg &lt;LOGFILE&gt;</code></dt>
+<dt><code>-m</code>, <code>--log-msg &lt;LOGFILE&gt;</code></dt>
 <dd>It stores in &lt;LOGFILE&gt; all the user messages printed by ettercap. This can be useful when you are using ettercap in daemon mode or if you want to track down all the messages. Indeed, some dissectors print messages but their information is not stored anywhere, so this is the only way to keep track of them. </dd>
-<dt><code>-c</code>, <code>&#8211;compress</code></dt>
+<dt><code>-c</code>, <code>--compress</code></dt>
 <dd>Compress the logfile with the gzip algorithm while it is dumped. <a href="/docs/linux/man/8-etterlog/">etterlog</a>(8) is capable of handling both compressed and uncompressed log files. </dd>
-<dt><code>-o</code>, <code>&#8211;only-local</code></dt>
+<dt><code>-o</code>, <code>--only-local</code></dt>
 <dd>Stores profiles information belonging only to the LAN hosts. </dd>
 <p> NOTE: this option is effective only against the profiles collected in memory. While logging to a file ALL the hosts are logged. If you want to split them, use the related <a href="/docs/linux/man/8-etterlog/">etterlog</a>(8) option. </p>
-<dt><code>-O</code>, <code>&#8211;only-remote</code></dt>
+<dt><code>-O</code>, <code>--only-remote</code></dt>
 <dd>Stores profiles information belonging only to remote hosts. </dd>
 <dt><code>STANDARD OPTIONS</code></dt>
-<dd>
-</dd><dt><code>-U</code>, <code>&#8211;update</code></dt>
+<dt><code>-U</code>, <code>--update</code></dt>
 <dd>Connects to the ettercap website (ettercap.sf.net) and retrieve the latest databases used by ettercap.<br/>
  If you want only to check if an update is available, prepend the -z option. The order does matter: ettercap -zU </dd>
 <p> <code>SECURITY NOTE: </code> The updates are not signed so an attacker may poison your DNS server and force the updateNG.php to feed ettercap with fake databases. This can harm to your system since it can overwrite any file containing the string &quot;Revision: &quot;.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> </p>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </p>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd>Print the version and exit. </dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>prints the help screen with a short summary of the available options. </dd>
 </dl>
 <h2>Examples</h2>
@@ -312,7 +304,7 @@ description: "ettercap NG-0.7.3 – A multipurpose sniffer/content filter for ma
 <h2>The Lord Of The (Token)Ring</h2>
 <p>(the fellowship of the packet) </p>
 <p> &quot;One Ring to link them all, One Ring to ping them, </p>
-<p>&nbsp;<wbr>one Ring to bring them all and in the darkness sniff them.&quot;</p>
+<p>&nbsp;one Ring to bring them all and in the darkness sniff them.&quot;</p>
 <h2>Last words</h2>
 <p>&quot;Programming today is a race between software engineers striving to build bigger and better idiot-proof programs, and the Universe trying to produce bigger and better idiots. So far, the Universe is winning.&quot; &#8211; Rich Cook</p>
 </dl>

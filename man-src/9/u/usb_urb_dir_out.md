@@ -4,6 +4,7 @@ name: "usb_urb_dir_out"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_urb_dir_out/"
+description: "usb_urb_dir_out - check if an URB describes an OUT transfer"
 ---
 
 usb_urb_dir_out - check if an URB describes an OUT transfer
@@ -15,7 +16,7 @@ usb_urb_dir_out - check if an URB describes an OUT transfer
 <h2>Arguments</h2>
 
 <i>urb</i>
-<dl><dd></dd><dd>URB to be checked</dd></dl>
+<dl><dd>URB to be checked</dd></dl>
 
 <h2>Return</h2>
 

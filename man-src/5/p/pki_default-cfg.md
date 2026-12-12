@@ -26,39 +26,29 @@ description: "pki_default.cfg – Certificate Server instance default config fil
 <p> It is possible to disable specific tests by setting the directives below. While all these tests should pass to ensure a successful installation, it may be reasonable to skip tests in pre-check mode.</p>
 <dl>
 <dt><code>pki_skip_ds_verify</code></dt>
-<dd>
-</dd><dd>Skip verification of the Directory Server credentials. In this test, pkispawn attempts to bind to the directory server instance for the internal database using the provided credentials. This could be skipped if the directory server instance does not yet exist or is inaccessible. Defaults to False.</dd>
+<dd>Skip verification of the Directory Server credentials. In this test, pkispawn attempts to bind to the directory server instance for the internal database using the provided credentials. This could be skipped if the directory server instance does not yet exist or is inaccessible. Defaults to False.</dd>
 <dt><code>pki_skip_sd_verify</code></dt>
-<dd>
-</dd><dd>Skip verification of the security domain user/password. In this test, pkispawn attempts to log onto the security domain using the provided credentials. This can be skipped if the security domain is unavailable. Defaults to False. </dd>
+<dd>Skip verification of the security domain user/password. In this test, pkispawn attempts to log onto the security domain using the provided credentials. This can be skipped if the security domain is unavailable. Defaults to False. </dd>
 </dl>
 <h2>General Instance Parameters</h2>
 <p>The parameters described below, as well as the parameters located in the following sections, can be customized as part of a deployment. This list is not exhaustive.</p>
 <dl>
 <dt><code>pki_instance_name</code></dt>
-<dd>
-</dd><dd>Name of the instance. The instance is located at /var/lib/pki/&lt;instance_name&gt;. For Java subsystems, the default is specified as pki-tomcat.</dd>
+<dd>Name of the instance. The instance is located at /var/lib/pki/&lt;instance_name&gt;. For Java subsystems, the default is specified as pki-tomcat.</dd>
 <dt><code>pki_https_port, pki_http_port</code></dt>
-<dd>
-</dd><dd>Secure and unsecure ports. Defaults to standard Tomcat ports 8443 and 8080, respectively, for Java subsystems.</dd>
+<dd>Secure and unsecure ports. Defaults to standard Tomcat ports 8443 and 8080, respectively, for Java subsystems.</dd>
 <dt><code>pki_ajp_port, pki_tomcat_server_port</code></dt>
-<dd>
-</dd><dd>Ports for Tomcat subsystems. Defaults to standard Tomcat ports of 8009 and 8005, respectively.</dd>
+<dd>Ports for Tomcat subsystems. Defaults to standard Tomcat ports of 8009 and 8005, respectively.</dd>
 <dt><code>pki_ajp_host</code></dt>
-<dd>
-</dd><dd>Host on which to listen for AJP requests. Defaults to localhost to listen to local traffic only.</dd>
+<dd>Host on which to listen for AJP requests. Defaults to localhost to listen to local traffic only.</dd>
 <dt><code>pki_proxy_http_port, pki_proxy_https_port, pki_enable_proxy</code></dt>
-<dd>
-</dd><dd>Ports for an Apache proxy server. Certificate Server instances can be run behind an Apache proxy server, which will communicate with the Tomcat instance through the AJP port. See the Red Hat Certificate System documentation at <a rel="nofollow" href="https://access.redhat.com/knowledge/docs/Red_Hat_Certificate_System/">https://access.redhat.com/knowledge/docs/Red_Hat_Certificate_System/</a> for details.</dd>
+<dd>Ports for an Apache proxy server. Certificate Server instances can be run behind an Apache proxy server, which will communicate with the Tomcat instance through the AJP port. See the Red Hat Certificate System documentation at <a rel="nofollow" href="https://access.redhat.com/knowledge/docs/Red_Hat_Certificate_System/">https://access.redhat.com/knowledge/docs/Red_Hat_Certificate_System/</a> for details.</dd>
 <dt><code>pki_user, pki_group, pki_audit_group</code></dt>
-<dd>
-</dd><dd>Specifies the default administrative user, group, and auditor group identities for PKI instances. The default user and group are both specified as <code>pkiuser</code>, and the default audit group is specified as <code>pkiaudit</code>.</dd>
+<dd>Specifies the default administrative user, group, and auditor group identities for PKI instances. The default user and group are both specified as <code>pkiuser</code>, and the default audit group is specified as <code>pkiaudit</code>.</dd>
 <dt><code>pki_token_name, pki_token_password</code></dt>
-<dd>
-</dd><dd>The token and password where this instance&#8217;s system certificate and keys are stored. Defaults to the NSS internal software token.</dd>
+<dd>The token and password where this instance&#8217;s system certificate and keys are stored. Defaults to the NSS internal software token.</dd>
 <dt><code>pki_hsm_enable, pki_hsm_libfile, pki_hsm_modulename</code></dt>
-<dd>
-</dd><dd>If an optional hardware security module (HSM) is being utilized (rather than the default software security module included in NSS), then the <code>pki_hsm_enable</code> parameter must be set to &#8216;True&#8217; (by default this parameter is &#8216;False&#8217;), and values must be supplied for both the <code>pki_hsm_libfile</code> (e. g. &#8211; <code>pki_hsm_libfile=/opt/nfast/toolkits/pkcs11/libcknfast.so</code>) and pki_hsm_modulename<code> parameters (e. g. &#8211; pki_hsm_modulename=nethsm</code>). </dd>
+<dd>If an optional hardware security module (HSM) is being utilized (rather than the default software security module included in NSS), then the <code>pki_hsm_enable</code> parameter must be set to &#8216;True&#8217; (by default this parameter is &#8216;False&#8217;), and values must be supplied for both the <code>pki_hsm_libfile</code> (e. g. &#8211; <code>pki_hsm_libfile=/opt/nfast/toolkits/pkcs11/libcknfast.so</code>) and pki_hsm_modulename<code> parameters (e. g. -- pki_hsm_modulename=nethsm</code>). </dd>
 </dl>
 <h3>System Certificate Parameters</h3>
 <p><code>pkispawn</code> sets up a number of system certificates for each subsystem. The system certificates which are required differ between subsystems. Each system certificate is denoted by a tag, as noted below. The different system certificates are:</p>
@@ -73,68 +63,52 @@ description: "pki_default.cfg – Certificate Server instance default config fil
 <p> Each system certificate can be customized using the parameters below:</p>
 <dl>
 <dt><code>pki_&lt;tag&gt;_key_type, pki_&lt;type&gt;_keysize, pki_&lt;tag&gt;_key_algorithm</code></dt>
-<dd>
-</dd><dd>Characteristics of the private key. See the Red Hat Certificate System documentation at <a rel="nofollow" href="https://access.redhat.com/knowledge/docs/Red_Hat_Certificate_System/">https://access.redhat.com/knowledge/docs/Red_Hat_Certificate_System/</a> for possible options. The defaults are RSA for the type, 2048 bits for the key size, and SHA256withRSA for the algorithm.</dd>
+<dd>Characteristics of the private key. See the Red Hat Certificate System documentation at <a rel="nofollow" href="https://access.redhat.com/knowledge/docs/Red_Hat_Certificate_System/">https://access.redhat.com/knowledge/docs/Red_Hat_Certificate_System/</a> for possible options. The defaults are RSA for the type, 2048 bits for the key size, and SHA256withRSA for the algorithm.</dd>
 <dt><code>pki_&lt;tag&gt;_signing_algorithm</code></dt>
-<dd>
-</dd><dd>For signing certificates, the algorithm used for signing. Defaults to SHA256withRSA.</dd>
+<dd>For signing certificates, the algorithm used for signing. Defaults to SHA256withRSA.</dd>
 <dt><code>pki_&lt;tag&gt;_token</code></dt>
-<dd>
-</dd><dd>Location where the certificate and private key are stored. Defaults to the internal software NSS token database.</dd>
+<dd>Location where the certificate and private key are stored. Defaults to the internal software NSS token database.</dd>
 <dt><code>pki_&lt;tag&gt;_nickname</code></dt>
-<dd>
-</dd><dd>Nickname for the certificate in the token database.</dd>
+<dd>Nickname for the certificate in the token database.</dd>
 <dt><code>pki_&lt;tag&gt;_subject_dn</code></dt>
-<dd>
-</dd><dd>Subject DN for the certificate. The subject DN for the SSL Server certificate must include CN=&lt;hostname&gt;.</dd></dl>
+<dd>Subject DN for the certificate. The subject DN for the SSL Server certificate must include CN=&lt;hostname&gt;.</dd></dl>
 <h3>Admin User Parameters</h3>
 <p><code>pkispawn</code> creates a bootstrap administrative user that is a member of all the necessary groups to administer the installed subsystem. On a security domain CA, the CA administrative user is also a member of the groups required to register a new subsystem on the security domain. The certificate and keys for this administrative user are stored in a PKCS #12 file in <code>pki_client_dir</code>, and can be imported into a browser to administer the system.</p>
 <dl>
 <dt><code>pki_admin_name, pki_admin_uid</code></dt>
-<dd>
-</dd><dd>Name and UID of this administrative user. Defaults to caadmin for CA, kraadmin for KRA, etc.</dd>
+<dd>Name and UID of this administrative user. Defaults to caadmin for CA, kraadmin for KRA, etc.</dd>
 <dt><code>pki_admin_password</code></dt>
-<dd>
-</dd><dd>Password for the admin user. This password is used to log into the pki-console (unless client authentication is enabled), as well as log into the security domain CA.</dd>
+<dd>Password for the admin user. This password is used to log into the pki-console (unless client authentication is enabled), as well as log into the security domain CA.</dd>
 <dt><code>pki_admin_email</code></dt>
-<dd>
-</dd><dd>Email address for the admin user.</dd>
+<dd>Email address for the admin user.</dd>
 <dt><code>pki_admin_dualkey, pki_admin_keysize, pki_admin_key_type</code></dt>
-<dd>
-</dd><dd>Settings for the administrator certificate and keys.</dd>
+<dd>Settings for the administrator certificate and keys.</dd>
 <dt><code>pki_admin_subject_dn</code></dt>
-<dd>
-</dd><dd>Subject DN for the administrator certificate. Defaults to <code>cn=PKI Administrator, e=%(pki_admin_email)s, o=%(pki_security_domain_name)s</code>.</dd>
+<dd>Subject DN for the administrator certificate. Defaults to <code>cn=PKI Administrator, e=%(pki_admin_email)s, o=%(pki_security_domain_name)s</code>.</dd>
 <dt><code>pki_admin_nickname</code></dt>
 <dd>Nickname for the administrator certificate.</dd>
 <dt><code>pki_import_admin_cert</code></dt>
-<dd>
-</dd><dd>Set to True to import an existing admin certificate for the admin user, rather than generating a new one. A subsystem-specific administrator will still be created within the subsystem&#8217;s LDAP tree. This is useful to allow multiple subsystems within the same instance to be more easily administered from the same browser by using a single certificate. </dd>
+<dd>Set to True to import an existing admin certificate for the admin user, rather than generating a new one. A subsystem-specific administrator will still be created within the subsystem&#8217;s LDAP tree. This is useful to allow multiple subsystems within the same instance to be more easily administered from the same browser by using a single certificate. </dd>
 <p> By default, this is set to False for CA subsystems and true for KRA, OCSP, TKS, and TPS subsystems. In this case, the admin certificate is read from the file ca_admin.cert in <code>pki_client_dir</code>. </p>
 <p> Note that cloned subsystems do not create a new administrative user. The administrative user of the master subsystem is used instead, and the details of this master user are replicated during the install.</p>
 <dt><code>pki_client_admin_cert_p12</code></dt>
-<dd>
-</dd><dd>Location for the PKCS #12 file containing the administrative user&#8217;s certificate and keys. For a CA, this defaults to <i>ca_admin_cert.p12</i> in the <code>pki_client_dir</code> directory.</dd></dl>
+<dd>Location for the PKCS #12 file containing the administrative user&#8217;s certificate and keys. For a CA, this defaults to <i>ca_admin_cert.p12</i> in the <code>pki_client_dir</code> directory.</dd></dl>
 <h3>Backup Parameters</h3>
 <dl>
 <dt><code>pki_backup_keys, pki_backup_password</code></dt>
-<dd>
-</dd><dd>Set to True to back up the subsystem certificates and keys to a PKCS #12 file. This file will be located in <i>/var/lib/pki/&lt;instance_name&gt;/alias</i>. pki_backup_password is the password of the PKCS#12 file.</dd>
+<dd>Set to True to back up the subsystem certificates and keys to a PKCS #12 file. This file will be located in <i>/var/lib/pki/&lt;instance_name&gt;/alias</i>. pki_backup_password is the password of the PKCS#12 file.</dd>
 <dt><code>Important:</code></dt>
 <dd>Since HSM keys are stored in the HSM (hardware), they cannot be backed up to a PKCS #12 file (software). Therefore, if <code>pki_hsm_enable</code> is set to True, <code>pki_backup_keys</code> should be set to False and <code>pki_backup_password</code> should be left unset (the default values in <code>/etc/pki/default.cfg</code>). Failure to do so will result in <code>pkispawn</code> reporting this error and exiting. </dd>
 </dl>
 <h3>Client Directory Parameters</h3>
 <dl>
 <dt><code>pki_client_dir</code></dt>
-<dd>
-</dd><dd>This is the location where all client data used during the installation is stored. At the end of the invocation of <code>pkispawn</code>, the administrative user&#8217;s certificate and keys are stored in a PKCS #12 file in this location.</dd>
+<dd>This is the location where all client data used during the installation is stored. At the end of the invocation of <code>pkispawn</code>, the administrative user&#8217;s certificate and keys are stored in a PKCS #12 file in this location.</dd>
 <dd><code>Note:</code> When using an HSM, it is currently recommended to NOT specify a value for <code>pki_client_dir</code> that is different from the default value.</dd>
 <dt><code>pki_client_database_dir, pki_client_database_password</code></dt>
-<dd>
-</dd><dd>Location where an NSS token database is created in order to generate a key for the administrative user. Usually, the data in this location is removed at the end of the installation, as the keys and certificates are stored in a PKCS #12 file in <code>pki_client_dir</code>.</dd>
+<dd>Location where an NSS token database is created in order to generate a key for the administrative user. Usually, the data in this location is removed at the end of the installation, as the keys and certificates are stored in a PKCS #12 file in <code>pki_client_dir</code>.</dd>
 <dt><code>pki_client_database_purge</code></dt>
-<dd>
-</dd><dd>Set to True to remove <code>pki_client_database_dir</code> at the end of the installation. Defaults to True.</dd></dl>
+<dd>Set to True to remove <code>pki_client_database_dir</code> at the end of the installation. Defaults to True.</dd></dl>
 <h3>Internal Database Parameters</h3>
 <p><code>pki_ds_hostname, pki_ds_ldap_port, pki_ds_ldaps_port</code></p>
 <dl>
@@ -190,43 +164,32 @@ description: "pki_default.cfg – Certificate Server instance default config fil
 <p>The security domain is a component that facilitates communication between subsystems. The first CA installed hosts this component and is used to register subsequent subsystems with the security domain. These subsystems can communicate with each other using their subsystem certificate, which is issued by the security domain CA. For more information about the security domain component, see the Red Hat Certificate System documentation at <a rel="nofollow" href="https://access.redhat.com/knowledge/docs/Red_Hat_Certificate_System/.">https://access.redhat.com/knowledge/docs/Red_Hat_Certificate_System/.</a></p>
 <dl>
 <dt><code>pki_security_domain_hostname, pki_security_domain_https_port</code></dt>
-<dd>
-</dd><dd>Location of the security domain. Required for KRA, OCSP, TKS, and TPS subsystems and for CA subsystems joining a security domain. Defaults to the location of the CA subsystem within the same instance.</dd>
+<dd>Location of the security domain. Required for KRA, OCSP, TKS, and TPS subsystems and for CA subsystems joining a security domain. Defaults to the location of the CA subsystem within the same instance.</dd>
 <dt><code>pki_security_domain_user, pki_security_domain_password</code></dt>
-<dd>
-</dd><dd>Administrative user of the security domain. Required for KRA, OCSP, TKS, and TPS subsystems, and for CA subsystems joining a security domain. Defaults to the administrative user for the CA subsystem within the same instance (caadmin).</dd>
+<dd>Administrative user of the security domain. Required for KRA, OCSP, TKS, and TPS subsystems, and for CA subsystems joining a security domain. Defaults to the administrative user for the CA subsystem within the same instance (caadmin).</dd>
 <dt><code>pki_security_domain_name</code></dt>
-<dd>
-</dd><dd>The name of the security domain. This is required for the security domain CA. </dd>
+<dd>The name of the security domain. This is required for the security domain CA. </dd>
 </dl>
 <h3>Clone Parameters</h3>
 <dl>
 <dt><code>pki_clone</code></dt>
-<dd>
-</dd><dd>Installs a clone, rather than original, subsystem.</dd>
+<dd>Installs a clone, rather than original, subsystem.</dd>
 <dt><code>pki_clone_pkcs12_password, pki_clone_pkcs12_path</code></dt>
-<dd>
-</dd><dd>Location and password of the PKCS #12 file containing the system certificates for the master subsystem being cloned. This file should be readable by the user that the Certificate Server is running as (default of pkiuser), and have the correct selinux context (pki_tomcat_cert_t). This can be achieved by placing the file in <i>/var/lib/pki/&lt;instance_name&gt;/alias</i>.</dd>
+<dd>Location and password of the PKCS #12 file containing the system certificates for the master subsystem being cloned. This file should be readable by the user that the Certificate Server is running as (default of pkiuser), and have the correct selinux context (pki_tomcat_cert_t). This can be achieved by placing the file in <i>/var/lib/pki/&lt;instance_name&gt;/alias</i>.</dd>
 <dt><code>Important:</code></dt>
 <dd>Since HSM keys are stored in the HSM (hardware), they cannot be copied to a PKCS #12 file (software). For the case of clones using an HSM, this means that the HSM keys must be shared between the master and its clones. Therefore, if <code>pki_hsm_enable</code> is set to True, both <code>pki_clone_pkcs12_path</code> and <code>pki_clone_pkcs12_password</code> should be left unset (the default values in <code>/etc/pki/default.cfg</code>). Failure to do so will result in <code>pkispawn</code> reporting this error and exiting.</dd>
 <dt><code>pki_clone_setup_replication</code></dt>
-<dd>
-</dd><dd>Defaults to True. If set to False, the installer does not set up replication agreements from the master to the clone as part of the subsystem configuration. In this case, it is expected that the top level suffix already exists, and that the data has already been replicated. This option is useful if you want to use other tools to create and manage your replication topology, or if the baseDN is already replicated as part of a top-level suffix.</dd>
+<dd>Defaults to True. If set to False, the installer does not set up replication agreements from the master to the clone as part of the subsystem configuration. In this case, it is expected that the top level suffix already exists, and that the data has already been replicated. This option is useful if you want to use other tools to create and manage your replication topology, or if the baseDN is already replicated as part of a top-level suffix.</dd>
 <dt><code>pki_clone_reindex_data</code></dt>
-<dd>
-</dd><dd>Defaults to False. This parameter is only relevant when <code>pki_clone_setup_replication</code> is set to False. In this case, it is expected that the database has been prepared and replicated as noted above. Part of that preparation could involve adding indexes and indexing the data. If you would like the Dogtag installer to add the indexes and reindex the data instead, set <code>pki_clone_reindex_data</code> to True.</dd>
+<dd>Defaults to False. This parameter is only relevant when <code>pki_clone_setup_replication</code> is set to False. In this case, it is expected that the database has been prepared and replicated as noted above. Part of that preparation could involve adding indexes and indexing the data. If you would like the Dogtag installer to add the indexes and reindex the data instead, set <code>pki_clone_reindex_data</code> to True.</dd>
 <dt><code>pki_clone_replication_master_port, pki_clone_replication_clone_port</code></dt>
-<dd>
-</dd><dd>Ports on which replication occurs. These are the ports on the master and clone databases respectively. Defaults to the internal database port.</dd>
+<dd>Ports on which replication occurs. These are the ports on the master and clone databases respectively. Defaults to the internal database port.</dd>
 <dt><code>pki_clone_replicate_schema</code></dt>
-<dd>
-</dd><dd>Replicate schema when the replication agreement is set up and the new instance (consumer) is initialized. Otherwise, the schema must be installed in the clone as a separate step beforehand. This does not usually have to be changed. Defaults to True.</dd>
+<dd>Replicate schema when the replication agreement is set up and the new instance (consumer) is initialized. Otherwise, the schema must be installed in the clone as a separate step beforehand. This does not usually have to be changed. Defaults to True.</dd>
 <dt><code>pki_clone_replication_security</code></dt>
-<dd>
-</dd><dd>The type of security used for the replication data. This can be set to SSL (using LDAPS), TLS, or None. Defaults to None. For SSL and TLS, SSL must be set up for the database instances beforehand.</dd>
+<dd>The type of security used for the replication data. This can be set to SSL (using LDAPS), TLS, or None. Defaults to None. For SSL and TLS, SSL must be set up for the database instances beforehand.</dd>
 <dt><code>pki_master_hostname, pki_master_https_port, pki_clone_uri</code></dt>
-<dd>
-</dd><dd>Hostname and port, or URI of the subsystem being cloned. The URI format is https://&lt;master_hostname&gt;:&lt;master_https_port&gt; where the default master hostname and https port are set to be the security domain&#8217;s hostname and https port. </dd>
+<dd>Hostname and port, or URI of the subsystem being cloned. The URI format is https://&lt;master_hostname&gt;:&lt;master_https_port&gt; where the default master hostname and https port are set to be the security domain&#8217;s hostname and https port. </dd>
 </dl>
 <h3>Ca Serial Number Parameters</h3>
 <p><code>pki_serial_number_range_start, pki_serial_number_range_end</code></p>
@@ -257,18 +220,15 @@ description: "pki_default.cfg – Certificate Server instance default config fil
 <dl>
 <dd>Specifies whether the new CA which will be a subordinate of another CA. The master CA is specified by <code>pki_issuing_ca</code>. Defaults to False.</dd>
 <dt><code>pki_subordinate_create_new_security_domain</code></dt>
-<dd>
-</dd><dd>Set to <code>True</code> if the subordinate CA will host its own security domain. Defaults to <code>False</code>.</dd>
+<dd>Set to <code>True</code> if the subordinate CA will host its own security domain. Defaults to <code>False</code>.</dd>
 <dt><code>pki_subordinate_security_domain_name</code></dt>
-<dd>
-</dd><dd>Used when <code>pki_subordinate_create_security_domain</code> is set to <code>True</code>. Specifies the name of the security domain to be hosted on the subordinate CA. </dd>
+<dd>Used when <code>pki_subordinate_create_security_domain</code> is set to <code>True</code>. Specifies the name of the security domain to be hosted on the subordinate CA. </dd>
 </dl>
 <h3>Standalone Pki Parameters</h3>
 <p>A stand-alone PKI subsystem is defined as a non-CA PKI subsystem that does not contain a CA as a part of its deployment, and functions as its own security domain. Currently, only stand-alone KRAs are supported.</p>
 <dl>
 <dt><code>pki_standalone</code></dt>
-<dd>
-</dd><dd>Sets whether or not the new PKI subsystem will be stand-alone. This is a two step process. In the first step, CSRs for each of this stand-alone PKI subsystem&#8217;s certificates will be generated so that they may be presented to the external CA. In the second step, the issued certificates, external CA certificate, and external CA certificate chain are provided to the <code>pkispawn</code> utility to complete the installation. Defaults to False.</dd></dl>
+<dd>Sets whether or not the new PKI subsystem will be stand-alone. This is a two step process. In the first step, CSRs for each of this stand-alone PKI subsystem&#8217;s certificates will be generated so that they may be presented to the external CA. In the second step, the issued certificates, external CA certificate, and external CA certificate chain are provided to the <code>pkispawn</code> utility to complete the installation. Defaults to False.</dd></dl>
 <p> <code>pki_external_admin_csr_path</code></p>
 <dl>
 <dd>Will be generated by the first step of a stand-alone PKI process. This is the location of the file containing the administrator&#8217;s CSR (which will be presented to the external CA). Defaults to &#8216;%(pki_instance_configuration_path)s/%(pki_subsystem_type)s_admin.csr&#8217;.</dd></dl>
@@ -318,29 +278,21 @@ description: "pki_default.cfg – Certificate Server instance default config fil
 <h3>Tps Parameters</h3>
 <dl>
 <dt><code>pki_authdb_basedn</code></dt>
-<dd>
-</dd><dd>Specifies the base DN of TPS authentication database.</dd>
+<dd>Specifies the base DN of TPS authentication database.</dd>
 <dt><code>pki_authdb_hostname</code></dt>
-<dd>
-</dd><dd>Specifies the hostname of TPS authentication database. Defaults to localhost.</dd>
+<dd>Specifies the hostname of TPS authentication database. Defaults to localhost.</dd>
 <dt><code>pki_authdb_port</code></dt>
-<dd>
-</dd><dd>Specifies the port number of TPS authentication database. Defaults to 389.</dd>
+<dd>Specifies the port number of TPS authentication database. Defaults to 389.</dd>
 <dt><code>pki_authdb_secure_conn</code></dt>
-<dd>
-</dd><dd>Specifies whether to use a secure connection to TPS authentication database. Defaults to False.</dd>
+<dd>Specifies whether to use a secure connection to TPS authentication database. Defaults to False.</dd>
 <dt><code>pki_enable_server_side_keygen</code></dt>
-<dd>
-</dd><dd>Specifies whether to enable server-side key generation. Defaults to False. The location of the KRA instance should be specified in the <code>pki_kra_uri</code> parameter.</dd>
+<dd>Specifies whether to enable server-side key generation. Defaults to False. The location of the KRA instance should be specified in the <code>pki_kra_uri</code> parameter.</dd>
 <dt><code>pki_ca_uri</code></dt>
-<dd>
-</dd><dd>Specifies the URI of the CA instance used by TPS to create and revoke user certificates. Defaults to the instance in which the TPS is running.</dd>
+<dd>Specifies the URI of the CA instance used by TPS to create and revoke user certificates. Defaults to the instance in which the TPS is running.</dd>
 <dt><code>pki_kra_uri</code></dt>
-<dd>
-</dd><dd>Specifies the URI of the KRA instance used by TPS to archive and recover keys. Required if server-side key generation is enabled using the <code>pki_enable_server_side_keygen</code> parameter. Defaults to the instance in which the TPS is running.</dd>
+<dd>Specifies the URI of the KRA instance used by TPS to archive and recover keys. Required if server-side key generation is enabled using the <code>pki_enable_server_side_keygen</code> parameter. Defaults to the instance in which the TPS is running.</dd>
 <dt><code>pki_tks_uri</code></dt>
-<dd>
-</dd><dd>Specifies the URI of the TKS instance used by TPS to generate symmetric keys. Defaults to the instance in which the TPS is running. </dd>
+<dd>Specifies the URI of the TKS instance used by TPS to generate symmetric keys. Defaults to the instance in which the TPS is running. </dd>
 </dl>
 <h2>Authors</h2>
 <p>Ade Lee &lt;alee [at] redhat.com&gt;. <code>pkispawn</code> was written by the Dogtag project.</p>

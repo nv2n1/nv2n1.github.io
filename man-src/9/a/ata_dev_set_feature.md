@@ -13,8 +13,7 @@ description: "ata_dev_set_feature – Issue SET FEATURES – SATA FEATURES"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>Device to which command will be sent</dd></dl>
+<dd>Device to which command will be sent</dd></dl>
 <p> <i>enable</i></p>
 <dl>
 <dd>Whether to enable or disable the feature</dd></dl>

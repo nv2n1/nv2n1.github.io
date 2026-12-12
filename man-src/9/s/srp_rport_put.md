@@ -13,8 +13,7 @@ description: "srp_rport_put – decrement rport reference count"
 <h2>Arguments</h2>
 <p><i>rport</i></p>
 <dl>
-<dd>
-</dd><dd>SRP target port.</dd></dl>
+<dd>SRP target port.</dd></dl>
 <h2>Authors</h2>
 <p><code>James Bottomley</code> &lt;James.Bottomley [at] hansenpartnership.com&gt;</p>
 <dl>

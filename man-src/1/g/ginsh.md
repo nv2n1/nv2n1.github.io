@@ -24,12 +24,10 @@ description: "ginsh – GiNaC Interactive Shell"
 <p> Symbols are made up of a string of alphanumeric characters and the underscore (<code>_</code>), with the first character being non-numeric. E.g. <code>a</code> and <code>mu_1</code> are acceptable symbol names, while <code>2pi</code> is not. It is possible to use symbols with the same names as functions (e.g. <code>sin</code>); ginsh is able to distinguish between the two. </p>
 <p> Symbols can be assigned values by entering</p>
 <dl>
-<dt>
-</dt><dd> <i>symbol</i><code> = </code><i>expression</i><code>;</code></dd></dl>
+<dd> <i>symbol</i><code> = </code><i>expression</i><code>;</code></dd></dl>
 <p> To unassign the value of an assigned symbol, type</p>
 <dl>
-<dt>
-</dt><dd> <code>unassign(&#8216;</code><i>symbol</i><code>&#8216;);</code></dd></dl>
+<dd> <code>unassign(&#8216;</code><i>symbol</i><code>&#8216;);</code></dd></dl>
 <p> Assigned symbols are automatically evaluated (= replaced by their assigned value) when they are used. To refer to the unevaluated symbol, put single quotes (<code>&#8216;</code>) around the name, as demonstrated for the &quot;unassign&quot; command above. </p>
 <p> Symbols are considered to be in the complex domain by default, i.e. they are treated as if they stand in for complex numbers. This behavior can be changed by using the keywords <code>real_symbols</code> and <code>complex_symbols</code> and affects all newly created symbols. </p>
 <p> The following symbols are pre-defined constants that cannot be assigned a value by the user:</p>
@@ -48,20 +46,17 @@ description: "ginsh – GiNaC Interactive Shell"
 </dl>
 <p> There is also the special</p>
 <dl>
-<dt>
-</dt><dd> <code>Digits</code></dd></dl>
+<dd> <code>Digits</code></dd></dl>
 <p> symbol that controls the numeric precision of calculations with inexact numbers. Assigning an integer value to digits will change the precision to the given number of decimal places.</p>
 <h3>WILDCARDS</h3>
 <p> The has(), find(), match() and subs() functions accept wildcards as placeholders for expressions. These have the syntax</p>
 <dl>
-<dt>
-</dt><dd> <code>$</code><i>number</i></dd></dl>
+<dd> <code>$</code><i>number</i></dd></dl>
 <p> for example $0, $1 etc.</p>
 <h3>LAST PRINTED EXPRESSIONS</h3>
 <p> ginsh provides the three special symbols</p>
 <dl>
-<dt>
-</dt><dd> %, %% and %%%</dd></dl>
+<dd> %, %% and %%%</dd></dl>
 <p> that refer to the last, second last, and third last printed expression, respectively. These are handy if you want to use the results of previous computations in a new expression.</p>
 <h3>OPERATORS</h3>
 <p> ginsh provides the following operators, listed in falling order of precedence:</p>
@@ -73,7 +68,7 @@ description: "ginsh – GiNaC Interactive Shell"
 <dd> powering</dd>
 <dt><code>+</code></dt>
 <dd> unary plus</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> unary minus</dd>
 <dt><code>*</code></dt>
 <dd> multiplication</dd>
@@ -81,7 +76,7 @@ description: "ginsh – GiNaC Interactive Shell"
 <dd> division</dd>
 <dt><code>+</code></dt>
 <dd> addition</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> subtraction</dd>
 <dt><code>&lt;</code></dt>
 <dd> less than</dd>
@@ -106,14 +101,12 @@ description: "ginsh – GiNaC Interactive Shell"
 <h3>FUNCTIONS</h3>
 <p> A function call in ginsh has the form</p>
 <dl>
-<dt>
-</dt><dd> <i>name</i><code>(</code><i>arguments</i><code>)</code></dd></dl>
+<dd> <i>name</i><code>(</code><i>arguments</i><code>)</code></dd></dl>
 <p> where <i>arguments</i> is a comma-separated sequence of expressions. ginsh provides a couple of built-in functions and also &quot;imports&quot; all symbolic functions defined by GiNaC and additional libraries. There is no way to define your own functions other than linking ginsh against a library that defines symbolic GiNaC functions. </p>
 <p> ginsh provides Tab-completion on function names: if you type the first part of a function name, hitting Tab will complete the name if possible. If the part you typed is not unique, hitting Tab again will display a list of matching functions. Hitting Tab twice at the prompt will display the list of all available functions. </p>
 <p> A list of the built-in functions follows. They nearly all work as the respective GiNaC methods of the same name, so I will not describe them in detail here. Please refer to the GiNaC documentation. </p>
 <dl>
-<dt>
-</dt><dd> <code>charpoly(</code><i>matrix</i><code>, </code><i>symbol</i><code>)</code> &#8211; characteristic polynomial of a matrix<br/>
+<dd> <code>charpoly(</code><i>matrix</i><code>, </code><i>symbol</i><code>)</code> &#8211; characteristic polynomial of a matrix<br/>
  <code>coeff(</code><i>expression</i><code>, </code><i>object</i><code>, </code><i>number</i><code>)</code> &#8211; extracts coefficient of object^number from a polynomial<br/>
  <code>collect(</code><i>expression</i><code>, </code><i>object-or-list</i><code>)</code> &#8211; collects coefficients of like powers (result in recursive form)<br/>
  <code>collect_distributed(</code><i>expression</i><code>, </code><i>list</i><code>)</code> &#8211; collects coefficients of like powers (result in distributed form)<br/>
@@ -173,45 +166,36 @@ description: "ginsh – GiNaC Interactive Shell"
 <h3>SPECIAL COMMANDS</h3>
 <p> To exit ginsh, enter</p>
 <dl>
-<dt>
-</dt><dd> <code>quit</code></dd></dl>
+<dd> <code>quit</code></dd></dl>
 <p> or</p>
 <dl>
-<dt>
-</dt><dd> <code>exit</code></dd></dl>
+<dd> <code>exit</code></dd></dl>
 <p> ginsh can display a (short) help for a given topic (mostly about functions and operators) by entering</p>
 <dl>
-<dt>
-</dt><dd> <code>?</code><i>topic</i></dd></dl>
+<dd> <code>?</code><i>topic</i></dd></dl>
 <p> Typing</p>
 <dl>
-<dt>
-</dt><dd> <code>??</code></dd></dl>
+<dd> <code>??</code></dd></dl>
 <p> will display a list of available help topics. </p>
 <p> The command</p>
 <dl>
-<dt>
-</dt><dd> <code>print(</code><i>expression</i><code>);</code></dd></dl>
+<dd> <code>print(</code><i>expression</i><code>);</code></dd></dl>
 <p> will print a dump of GiNaC&#8217;s internal representation for the given <i>expression</i>. This is useful for debugging and for learning about GiNaC internals. </p>
 <p> The command</p>
 <dl>
-<dt>
-</dt><dd> <code>print_latex(</code><i>expression</i><code>);</code></dd></dl>
+<dd> <code>print_latex(</code><i>expression</i><code>);</code></dd></dl>
 <p> prints a LaTeX representation of the given <i>expression</i>. </p>
 <p> The command</p>
 <dl>
-<dt>
-</dt><dd> <code>print_csrc(</code><i>expression</i><code>);</code></dd></dl>
+<dd> <code>print_csrc(</code><i>expression</i><code>);</code></dd></dl>
 <p> prints the given <i>expression</i> in a way that can be used in a C or C++ program. </p>
 <p> The command</p>
 <dl>
-<dt>
-</dt><dd> <code>iprint(</code><i>expression</i><code>);</code></dd></dl>
+<dd> <code>iprint(</code><i>expression</i><code>);</code></dd></dl>
 <p> prints the given <i>expression</i> (which must evaluate to an integer) in decimal, octal, and hexadecimal representations. </p>
 <p> Finally, the shell escape</p>
 <dl>
-<dt>
-</dt><dd> <code>!</code> [<i>command </i>[<i>arguments</i>]]</dd></dl>
+<dd> <code>!</code> [<i>command </i>[<i>arguments</i>]]</dd></dl>
 <p> passes the given <i>command</i> and optionally <i>arguments</i> to the shell for execution. With this method, you can execute shell commands from within ginsh without having to quit.</p>
 <h2>EXAMPLES</h2>
 <pre><code>

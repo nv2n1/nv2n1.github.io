@@ -5,6 +5,7 @@ name: "git-cpan-which"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-cpan-which/"
+description: "git-cpan-last-version - Report the managed module"
 ---
 
 git-cpan-last-version - Report the managed module 

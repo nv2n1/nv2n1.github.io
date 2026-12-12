@@ -4,6 +4,7 @@ name: "stdexperimentalflex_barrierflex_barrier"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalflex_barrierflex_barrier/"
+description: "std::experimental::flex_barrier::~flex_barrier - std::experimental::flex_barrier::~flex_barrier"
 ---
 
 std::experimental::flex_barrier::~flex_barrier - std::experimental::flex_barrier::~flex_barrier

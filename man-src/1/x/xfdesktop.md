@@ -17,38 +17,38 @@ description: "xfdesktop – The Xfce 4 Desktop Environment's desktop manager"
 <h2>OPTIONS</h2>
 <h3>HELP OPTIONS:</h3>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show help options</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Show all help options</dd>
-<dt><code>&#8211;help-gtk</code></dt>
+<dt><code>--help-gtk</code></dt>
 <dd> Show GTK+ Options</dd>
-<dt><code>&#8211;help-sm-client</code></dt>
+<dt><code>--help-sm-client</code></dt>
 <dd> Show session management options </dd>
 </dl>
 <h3>APPLICATION OPTIONS:</h3>
 <dl>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Display version information</dd>
-<dt><code>-R, &#8211;reload</code></dt>
+<dt><code>-R, --reload</code></dt>
 <dd> Causes an already-running instance of <code>xfdesktop</code> to reload all its settings and redraws the desktop background.</dd>
-<dt><code>-N, &#8211;next</code></dt>
+<dt><code>-N, --next</code></dt>
 <dd> Causes an already-running instance of <code>xfdesktop</code> to advance to the next wallpaper on the current workspace.</dd>
-<dt><code>-M, &#8211;menu</code></dt>
+<dt><code>-M, --menu</code></dt>
 <dd> Causes an already-running instance of <code>xfdesktop</code> to pop up the applications menu at the current position of the mouse cursor.</dd>
-<dt><code>-W, &#8211;windowlist</code></dt>
+<dt><code>-W, --windowlist</code></dt>
 <dd> Causes an already-running instance of <code>xfdesktop</code> to pop up the window list menu at the current position of the mouse cursor.</dd>
-<dt><code>-A, &#8211;arrange</code></dt>
+<dt><code>-A, --arrange</code></dt>
 <dd> Automatically arrange all the icons on the desktop</dd>
-<dt><code>-D, &#8211;disable-wm-check</code></dt>
+<dt><code>-D, --disable-wm-check</code></dt>
 <dd> Do not wait for a window manager on startup</dd>
-<dt><code>-e, &#8211;enable-debug</code></dt>
+<dt><code>-e, --enable-debug</code></dt>
 <dd> Enable debug messages</dd>
-<dt><code>-d, &#8211;disable-debug</code></dt>
+<dt><code>-d, --disable-debug</code></dt>
 <dd> Disable debug messages</dd>
-<dt><code>-Q, &#8211;quit</code></dt>
+<dt><code>-Q, --quit</code></dt>
 <dd> Cause <code>xfdesktop</code> to quit</dd>
-<dt><code>&#8211;display=[DISPLAY]</code></dt>
+<dt><code>--display=[DISPLAY]</code></dt>
 <dd> X display to use </dd>
 </dl>
 <h2>ENVIRONMENT</h2>

@@ -5,6 +5,7 @@ name: "mupprnt"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mupprnt/"
+description: "mupprnt - print output from Mup music publisher"
 ---
 
 mupprnt - print output from Mup music publisher

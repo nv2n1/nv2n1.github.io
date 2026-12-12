@@ -4,6 +4,7 @@ name: "report_rhel-conf"
 section: "5"
 letter: "r"
 url: "/docs/linux/man/5-report_rhel-conf/"
+description: "report_rhel.conf - configuration file for libreport."
 ---
 
 report_rhel.conf - configuration file for libreport.

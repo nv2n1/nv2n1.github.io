@@ -15,7 +15,7 @@ description: "hh_client – Interface to Hack language typechecker"
 <p> <code><a href="/docs/linux/man/1-hh_client/">hh_client</a></code>(1) is an interface to a static analysis tool which is what enforces most of the Hack language&#8217;s type system. Code must pass validation of this tool in order to be considered valid code in the Hack language. </p>
 <p> There are several possible <i>MODE</i>s for <code><a href="/docs/linux/man/1-hh_client/">hh_client</a></code>(1) (see below). By default, it will invoke the <code>check</code> mode, with the current directory as <i>DIRECTORY</i>. These are reasonable defaults, meaning that most users can simply invoke the command as </p>
 <pre>
-<dl><dt></dt><dd>hh_client
+<dl><dd>hh_client
 </dd></dl>
 </pre>
 <p> with no arguments to get a list of type errors across the entire project. </p>
@@ -27,23 +27,23 @@ description: "hh_client – Interface to Hack language typechecker"
 <p> Many <i>OPTIONS</i> affect the output of <code>check</code> mode, sometimes causing it to do completely different things. (Those can be considered &quot;sub-modes&quot; of <code>check</code> mode.) Many of these options are undergoing considerable revision and so are not documented here; read the source for a full list. </p>
 <p> Widely-useful <i>OPTIONS</i> for <code>check</code> mode include: </p>
 <dl>
-<dt><code>&#8211;color</code><i> FILE</i></dt>
-<dd> Sub-mode which prints out information on what parts of <i>FILE</i> are actually typechecked and which are not. Due to Hack&#8217;s partial mode and PHP interoperability, the type system may not know the types of parts of a program. In this case, it trusts the programmer and carries on. The <code>&#8211;color</code> mode prints out a file with ANSI terminal colors, where green code is actually fully checked, and red code cannot be fully checked due to such missing type information. </dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--color</code><i> FILE</i></dt>
+<dd> Sub-mode which prints out information on what parts of <i>FILE</i> are actually typechecked and which are not. Due to Hack&#8217;s partial mode and PHP interoperability, the type system may not know the types of parts of a program. In this case, it trusts the programmer and carries on. The <code>--color</code> mode prints out a file with ANSI terminal colors, where green code is actually fully checked, and red code cannot be fully checked due to such missing type information. </dd>
+<dt><code>--help</code></dt>
 <dd> Prints information about <code><a href="/docs/linux/man/1-hh_client/">hh_client</a></code>(1) and its command line options, and then exits. Many of the options described there are experimental, especially if they are not described in this man page. </dd>
-<dt><code>&#8211;from</code><i> EDITOR</i></dt>
-<dd> Prints output in the format expected by a specific editor. Valid values of <i>EDITOR</i> are <code>emacs</code> and <code>vim</code>. For usage by other tools, try <code>&#8211;json</code> instead. </dd>
-<dt><code>&#8211;json</code></dt>
+<dt><code>--from</code><i> EDITOR</i></dt>
+<dd> Prints output in the format expected by a specific editor. Valid values of <i>EDITOR</i> are <code>emacs</code> and <code>vim</code>. For usage by other tools, try <code>--json</code> instead. </dd>
+<dt><code>--json</code></dt>
 <dd> Prints output in a JSON format intended for machine consumption, instead of the output intended for human consumption that is output by default. </dd>
-<dt><code>&#8211;retries</code><i> NUM</i></dt>
+<dt><code>--retries</code><i> NUM</i></dt>
 <dd> If the typechecker daemon is busy, try <i>NUM</i> times to connect to it before giving up. Set <i>NUM</i> to 0 to disable retries if the server is not immediately available. </dd>
-<dt><code>&#8211;status</code></dt>
-<dd> Prints human-readable type error information to standard out and then exits. The default sub-mode of <code>check</code> if none is specified. This output is not intended for usage by tools, but only for human consumption. For output intended for tool usage, see the <code>&#8211;json</code> and/or <code>&#8211;from</code> options. </dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--status</code></dt>
+<dd> Prints human-readable type error information to standard out and then exits. The default sub-mode of <code>check</code> if none is specified. This output is not intended for usage by tools, but only for human consumption. For output intended for tool usage, see the <code>--json</code> and/or <code>--from</code> options. </dd>
+<dt><code>--version</code></dt>
 <dd> Prints the current client version, including build ID and build date, and then exits. </dd>
-<dt><code>&#8211;auto-complete</code></dt>
+<dt><code>--auto-complete</code></dt>
 <dd> Autocompletes text on STDIN where the cursor is replaced with <i>AUTO332.</i> Returns a newline-separated list. </dd>
-<dt><code>&#8211;search</code><i> STRING</i></dt>
+<dt><code>--search</code><i> STRING</i></dt>
 <dd> Fuzzy search symbol definitions for <i>STRING.</i> Returns a newline-separated list. </dd>
 </dl>
 <h3>start</h3>
@@ -53,7 +53,7 @@ description: "hh_client – Interface to Hack language typechecker"
 <h3>restart</h3>
 <p> Explicitly stops and then starts again the <code><a href="/docs/linux/man/1-hh_server/">hh_server</a></code>(1) daemon. Fails if the daemon is not currently running. Restarting the daemon is not normally necessary, since it updates its state in the background, and <code><a href="/docs/linux/man/1-hh_client/">hh_client</a></code>(1) will restart it automatically if the typechecker binaries have been updated. </p>
 <h2>EXIT STATUS</h2>
-<p> For <code>check</code> mode in the <code>&#8211;status</code> sub-mode, <code><a href="/docs/linux/man/1-hh_client/">hh_client</a></code>(1) returns 0 if there are no type errors, and non-zero otherwise. </p>
+<p> For <code>check</code> mode in the <code>--status</code> sub-mode, <code><a href="/docs/linux/man/1-hh_client/">hh_client</a></code>(1) returns 0 if there are no type errors, and non-zero otherwise. </p>
 <p> Exit statuses for any other invocations are currently undefined and subject to change. </p>
 <h2>ENVIRONMENT</h2>
 <dl>

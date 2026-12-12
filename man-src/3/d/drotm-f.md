@@ -28,7 +28,7 @@ description: "drotm.f –"
  H=( ) ( ) ( ) ( )
  (DH21 DH22), (DH21 1.D0), (-1.D0 DH22), (0.D0 1.D0).
  SEE DROTMG FOR A DESCRIPTION OF DATA STORAGE IN DPARAM.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>N</i> </dd>
@@ -53,7 +53,7 @@ description: "drotm.f –"
  DPARAM(3)=DH21
  DPARAM(4)=DH12
  DPARAM(5)=DH22</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

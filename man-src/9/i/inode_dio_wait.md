@@ -4,6 +4,7 @@ name: "inode_dio_wait"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-inode_dio_wait/"
+description: "inode_dio_wait - wait for outstanding DIO requests to finish"
 ---
 
 inode_dio_wait - wait for outstanding DIO requests to finish
@@ -15,7 +16,7 @@ inode_dio_wait - wait for outstanding DIO requests to finish
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>inode to wait for</dd></dl>
+<dl><dd>inode to wait for</dd></dl>
 
 <h2>Description</h2>
 

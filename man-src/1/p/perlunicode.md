@@ -489,17 +489,17 @@ description: "perlunicode – Unicode support in Perl"
 </code></pre>
 <dl>
 <dt>[1] &quot;\N{U+...}&quot; and &quot;\x{...}&quot;</dt>
-<dd>  </dd>
+
 <dt>[2] &quot;\p{...}&quot; &quot;\P{...}&quot;. This requirement is for a minimal list of properties. Perl supports these and all other Unicode character properties, as R2.7 asks (see &quot;Unicode Character Properties&quot; above).</dt>
-<dd>  </dd>
+
 <dt>[3] Perl has &quot;\d&quot; &quot;\D&quot; &quot;\s&quot; &quot;\S&quot; &quot;\w&quot; &quot;\W&quot; &quot;\X&quot; &quot;[:<i>prop</i>:]&quot; &quot;[:^<i>prop</i>:]&quot;, plus all the properties specified by &lt;<a rel="nofollow" href="http://www.unicode.org/reports/tr18/#Compatibility_Properties">http://www.unicode.org/reports/tr18/#Compatibility_Properties</a>&gt;. These are described above in &quot;Other Properties&quot;</dt>
-<dd>  </dd>
+
 <dt>[4]</dt>
 <dd> <p> The experimental feature <code>&quot;(?[...])&quot;</code> starting in v5.18 accomplishes this. </p>
 <p> See ``(?[ ])&#8216;&#8216; in perlre. If you don&#8217;t want to use an experimental feature, you can use one of the following: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Regular expression lookahead </p>
@@ -525,9 +525,9 @@ description: "perlunicode – Unicode support in Perl"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>[5] &quot;\b&quot; &quot;\B&quot; meet most, but not all, the details of this requirement, but &quot;\b{wb}&quot; and &quot;\B{wb}&quot; do, as well as the stricter R2.3.</dt>
-<dd>  </dd>
+
 <dt>[6]</dt>
 <dd> <p> Note that Perl does Full case-folding in matching, not Simple: </p>
 <p> For example <code>&quot;U+1F88&quot;</code> is equivalent to <code>&quot;U+1F00 U+03B9&quot;</code>, instead of just <code>&quot;U+1F80&quot;</code>. This difference matters mainly for certain Greek capital letters with certain modifiers: the Full case-folding decomposes the letter, while the Simple case-folding would map it to a single character. </p>
@@ -547,7 +547,7 @@ description: "perlunicode – Unicode support in Perl"
 <p> Also, lines should not be split within <code>&quot;CRLF&quot;</code> (i.e. there is no empty line between <code>&quot;\r&quot;</code> and <code>&quot;\n&quot;</code>). For <code>&quot;CRLF&quot;</code>, try the <code>&quot;:crlf&quot;</code> layer (see PerlIO). </p>
  </dd>
 <dt>[8] UTF-8/UTF-EBDDIC used in Perl allows not only &quot;U+10000&quot; to &quot;U+10FFFF&quot; but also beyond &quot;U+10FFFF&quot;</dt>
-<dd>  </dd></dl>
+</dl>
 <p> <i>Level 2 &#8211; Extended Unicode Support</i> </p>
 <pre><code> RL2.1 Canonical Equivalents - Retracted [9]
                                            by Unicode
@@ -560,13 +560,13 @@ description: "perlunicode – Unicode support in Perl"
 </code></pre>
 <dl>
 <dt>[9] Unicode has rewritten this portion of UTS#18 to say that getting canonical equivalence (see UAX#15 &quot;Unicode Normalization Forms&quot; &lt;<a rel="nofollow" href="http://www.unicode.org/reports/tr15">http://www.unicode.org/reports/tr15</a>&gt;) is basically to be done at the programmer level. Use NFD to write both your regular expressions and text to match them against (you can use Unicode::Normalize).</dt>
-<dd>  </dd>
+
 <dt>[10] Perl has &quot;\X&quot; and &quot;\b{gcb}&quot; but we don&#8217;t have a &quot;Grapheme Cluster Mode&quot;.</dt>
-<dd>  </dd>
+
 <dt>[11] see UAX#29 &quot;Unicode Text Segmentation&quot; &lt;<a rel="nofollow" href="http://www.unicode.org/reports/tr29">http://www.unicode.org/reports/tr29</a>&gt;,</dt>
-<dd>  </dd>
+
 <dt>[12] see &quot;Wildcards in Property Values&quot; above.</dt>
-<dd>  </dd></dl>
+</dl>
 <p> <i>Level 3 &#8211; Tailored Support</i> </p>
 <pre><code> RL3.1 Tailored Punctuation - Missing
  RL3.2 Tailored Grapheme Clusters - Missing [13]
@@ -582,11 +582,11 @@ description: "perlunicode – Unicode support in Perl"
 </code></pre>
 <dl>
 <dt>[13] Perl has Unicode::Collate, but it isn&#8217;t integrated with regular expressions. See UTS#10 &quot;Unicode Collation Algorithms&quot; &lt;<a rel="nofollow" href="http://www.unicode.org/reports/tr10">http://www.unicode.org/reports/tr10</a>&gt;.</dt>
-<dd>  </dd>
+
 <dt>[14] Perl has &quot;(?&lt;=x)&quot; and &quot;(?=x)&quot;, but this requirement says that it should be possible to specify that matches may occur only in a substring with the lookaheads and lookbehinds able to see beyond that matchable portion.</dt>
-<dd>  </dd>
+
 <dt>[15] Perl has user-defined properties (&quot;User-Defined Character Properties&quot;) to look at single code points in ways beyond Unicode, and it might be possible, though probably not very clean, to use code blocks and things like &quot;(?(DEFINE)...)&quot; (see perlre) to do more specialized matching.</dt>
-<dd>  </dd></dl>
+</dl>
 <h3>Unicode Encodings</h3>
 <p> Unicode characters are assigned to <i>code points</i>, which are abstract numbers. To use these numbers, various encodings are needed. </p>
 <dl>

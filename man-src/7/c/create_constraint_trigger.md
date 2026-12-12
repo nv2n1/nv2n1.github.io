@@ -29,12 +29,9 @@ description: "CREATE CONSTRAINT TRIGGER – define a new constraint trigger"
 <dt><i>referenced_table_name</i></dt>
 <dd>The (possibly schema-qualified) name of another table referenced by the constraint. This option is used for foreign-key constraints and is not recommended for general use.</dd>
 <dt><code>DEFERRABLE</code></dt>
-<dd>
-</dd><dt><code>NOT DEFERRABLE</code></dt>
-<dd>
-</dd><dt><code>INITIALLY IMMEDIATE</code></dt>
-<dd>
-</dd><dt><code>INITIALLY DEFERRED</code></dt>
+<dt><code>NOT DEFERRABLE</code></dt>
+<dt><code>INITIALLY IMMEDIATE</code></dt>
+<dt><code>INITIALLY DEFERRED</code></dt>
 <dd>The default timing of the trigger. See the CREATE TABLE [<code><a href="/docs/linux/man/7-create_table/">create_table</a></code>(7)] documentation for details of these constraint options.</dd>
 <dt><i>funcname</i></dt>
 <dd>The function to call when the trigger is fired. See CREATE TRIGGER [<code><a href="/docs/linux/man/7-create_trigger/">create_trigger</a></code>(7)] for details.</dd>

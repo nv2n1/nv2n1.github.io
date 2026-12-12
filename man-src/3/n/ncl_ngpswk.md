@@ -4,6 +4,7 @@ name: "ncl_ngpswk"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ngpswk/"
+description: "NGPSWK - returns the workstation type, suitable for use as the third argument in a call to the NCAR GKS routine GOPWK, for the PostScript workstation whose..."
 ---
 
 NGPSWK - returns the workstation type, suitable for use as the third argument in a call to the NCAR GKS routine GOPWK, for the PostScript workstation whose attributes are specified in the function arguments.
@@ -22,19 +23,19 @@ CALL NGPSWK(PSTYPE, ORIENT, COLOR)
 
 <dl><dt>PSTYPE
 </dt><dd>(an input variable of type CHARACTER) specifying the type of the PostScript file. It can be one of:
-</dd><dl><dd></dd><dl><dt>'PS'
+</dd><dl><dl><dt>'PS'
 </dt><dd>regular PostScript
 </dd><dt>'EPS'
 </dt><dd>Encapsulated PostScript (can have only a single picture).
 </dd><dt>'EPSI'
 </dt><dd>Encapsulated PostScript Interchange format (an EPS file containing a preview bitmap).</dd></dl></dl><dt>ORIENT
 </dt><dd>(an input variable of type CHARACTER) specifying the orientation of the output plot. It can be one of:
-</dd><dl><dd></dd><dl><dt>'PORTRAIT'
+</dd><dl><dl><dt>'PORTRAIT'
 </dt><dd>portrait orientation (long side of page is vertical).
 </dd><dt>'LANDSCAPE'
 </dt><dd>landscape orientation (long side of the page is horizontal).</dd></dl></dl><dt>COLOR
 </dt><dd>(an input variable of type CHARACTER) specifying whether the plot will be color or monochrome. It can be one of:
-</dd><dl><dd></dd><dl><dt>'MONOCHROME'
+</dd><dl><dl><dt>'MONOCHROME'
 </dt><dd>the plot with be plotted with all graphics objects being plotted using the foreground color.
 </dd><dt>'COLOR'
 </dt><dd>the plot will be plotted using color, if available, or intensities obtained from the NTSC color to black-and-white intensity mapping if gray-scale is available.</dd></dl></dl>

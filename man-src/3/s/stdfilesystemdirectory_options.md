@@ -4,6 +4,7 @@ name: "stdfilesystemdirectory_options"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemdirectory_options/"
+description: "std::filesystem::directory_options - std::filesystem::directory_options"
 ---
 
 std::filesystem::directory_options - std::filesystem::directory_options
@@ -28,7 +29,7 @@ skip_permission_denied Skip directories that would otherwise result in permissio
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a directory iterator 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a directory iterator 
 constructor <i>(public member function of std::filesystem::directory_iterator)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a recursive directory iterator 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a recursive directory iterator 
 constructor <i>(public member function of std::filesystem::recursive_directory_iterator)</i> 

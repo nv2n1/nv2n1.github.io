@@ -33,11 +33,9 @@ description: "Tspi_TPM_Quote – retreive a signed set of PCR values."
 <p><code>Tspi_TPM_Quote</code> returns TSS_SUCCESS on success, otherwise one of the following values are returned:</p>
 <dl COMPACT>
 <dt>TSS_E_INVALID_HANDLE &#8211; <i>hTPM</i>, <i>hIdentKey</i> or <i>hPcrComposite</i> is not a valid handle.</dt>
-<dd>
-</dd><dt>TSS_E_BAD_PARAMETER</dt>
-<dd>
-</dd><dt>TSS_E_INTERNAL_ERROR &#8211; An error occurred internal to the TSS.</dt>
-<dd></dd></dl>
+<dt>TSS_E_BAD_PARAMETER</dt>
+<dt>TSS_E_INTERNAL_ERROR &#8211; An error occurred internal to the TSS.</dt>
+</dl>
 <h2>Conforming To</h2>
 <p><code>Tspi_TPM_Quote</code> conforms to the Trusted Computing Group Software Specification version 1.1 Golden</p>
 <h2>See Also</h2>

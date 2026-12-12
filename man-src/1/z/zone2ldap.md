@@ -5,6 +5,7 @@ name: "zone2ldap"
 section: "1"
 letter: "z"
 url: "/docs/linux/man/1-zone2ldap/"
+description: "zone2ldap /- Load BIND 9 Zone files into LDAP Directory"
 ---
 
 zone2ldap /- Load BIND 9 Zone files into LDAP Directory

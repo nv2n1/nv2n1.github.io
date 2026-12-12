@@ -18,8 +18,7 @@ description: "claesy.f –"
 <p> <code>CLAESY</code> computes the eigenvalues and eigenvectors of a 2-by-2 complex symmetric matrix. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  CLAESY computes the eigendecomposition of a 2-by-2 symmetric matrix
     ( ( A, B );( B, C ) )
@@ -31,11 +30,10 @@ description: "claesy.f –"
  [  CS1     SN1   ] . [ A  B ] . [ CS1    -SN1   ] = [ RT1  0  ]
  [ -SN1     CS1   ]   [ B  C ]   [ SN1     CS1   ]   [  0  RT2 ]
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>A</i> </dd>
+<dd> <i>A</i> </dd>
 <pre>
           A is COMPLEX
           The ( 1, 1 ) element of input matrix.
@@ -81,18 +79,16 @@ description: "claesy.f –"
           If EVSCAL .NE. 0,  ( CS1, SN1 ) is the unit right eigenvector
           for RT1.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 116 of file claesy.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

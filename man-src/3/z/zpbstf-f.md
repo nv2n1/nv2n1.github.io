@@ -27,7 +27,7 @@ description: "zpbstf.f –"
  ( M L )
  where U is upper triangular of order m = (n+kd)/2, and L is lower
  triangular of order n-m.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -61,7 +61,7 @@ description: "zpbstf.f –"
  &gt; 0: if INFO = i, the factorization could not be completed,
  because the updated element a(i,i) was negative; the
  matrix A is not positive definite.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -95,7 +95,7 @@ description: "zpbstf.f –"
  a31 a42 a53 a64 a64 * * s13**H s24**H s53 s64 s75 * *
  Array elements marked * are not used by the routine; s12**H denotes
  conjg(s12); the diagonal elements of S are real.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 154 of file zpbstf.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

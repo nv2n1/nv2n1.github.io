@@ -5,6 +5,7 @@ name: "qsfilter2"
 section: "1"
 letter: "q"
 url: "/docs/linux/man/1-qsfilter2/"
+description: "qsfilter2 - an utility to generate mod_qos request line rules out from existing access/audit log data."
 ---
 
 qsfilter2 - an utility to generate mod_qos request line rules out from existing access/audit log data. 
@@ -24,20 +25,20 @@ qsfilter2 - an utility to generate mod_qos request line rules out from existing 
 <dl>
 <dt>-i &lt;path&gt;
 </dt><dd> Input file containing request URIs. The URIs for this file have to be extracted from the servers access logs. Each line of the input file contains a request URI consiting of a path and and query. 
-&nbsp;<wbr>&nbsp;<wbr>Example: 
-&nbsp;<wbr>/aaa/index.do 
-&nbsp;<wbr>/aaa/edit?image=1.jpg 
-&nbsp;<wbr>/aaa/image/1.jpg 
-&nbsp;<wbr>/aaa/view?page=1 
-&nbsp;<wbr>/aaa/edit?document=1 
+&nbsp;&nbsp;Example: 
+&nbsp;/aaa/index.do 
+&nbsp;/aaa/edit?image=1.jpg 
+&nbsp;/aaa/image/1.jpg 
+&nbsp;/aaa/view?page=1 
+&nbsp;/aaa/edit?document=1 
  These access log data must include current request URIs but also request lines from previous rule generation steps. It must also include request lines which cover manually generated rules.
 </dd><dt>-c &lt;path&gt;
 </dt><dd> mod_qos configuration file defining QS_DenyRequestLine and QS_PermitUri directives. qsfilter2 generates rules from access log data automatically. Manually generated rules (QS_PermitUri) may be provided from this file. Note: each manual rule must be represented by a request URI in the input data (-i) in order to make sure not to be deleted by the rule optimisation algorithm. QS_Deny* rules from this file are used to filter request lines which should not be used for whitelist rule generation. 
-&nbsp;<wbr>&nbsp;<wbr>Example: 
-&nbsp;<wbr>#&nbsp;<wbr>manually defined whitelist rule: 
-&nbsp;<wbr>QS_PermitUri&nbsp;<wbr>+view deny&nbsp;<wbr>&quot;^[/a-zA-Z0-9]+/view\?(page=[0-9]+)?$&quot; 
-&nbsp;<wbr>#&nbsp;<wbr>filter unwanted request line patterns: 
-&nbsp;<wbr>QS_DenyRequestLine&nbsp;<wbr>+printable deny&nbsp;<wbr>&quot;.*[\x00-\x19].*&quot; 
+&nbsp;&nbsp;Example: 
+&nbsp;#&nbsp;manually defined whitelist rule: 
+&nbsp;QS_PermitUri&nbsp;+view deny&nbsp;&quot;^[/a-zA-Z0-9]+/view\?(page=[0-9]+)?$&quot; 
+&nbsp;#&nbsp;filter unwanted request line patterns: 
+&nbsp;QS_DenyRequestLine&nbsp;+printable deny&nbsp;&quot;.*[\x00-\x19].*&quot; 
 </dd><dt>-d &lt;num&gt;
 </dt><dd> Depth (sub locations) of the path string which is defined as a literal string. Default is 1.
 </dd><dt>-h
@@ -78,20 +79,20 @@ qsfilter2 - an utility to generate mod_qos request line rules out from existing 
 <h2>EXAMPLE</h2>
 
  
-&nbsp;<wbr>&nbsp;<wbr>./qsfilter2 -i loc.txt -c httpd.conf -m -e 
-&nbsp;<wbr>&nbsp;<wbr>... 
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>ADD line 1:&nbsp;<wbr>/aaa/index.do 
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>003&nbsp;<wbr>^(/[a-zA-Z0-9\-_]+)+[/]?\.?[a-zA-Z]{0,4}$ 
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>ADD line 3:&nbsp;<wbr>/aaa/view?page=1 
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>---&nbsp;<wbr>^[/a-zA-Z0-9]+/view\?(page=[0-9]+)?$ 
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>ADD line 4:&nbsp;<wbr>/aaa/edit?document=1 
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>004&nbsp;<wbr>^[/a-zA-Z]+/edit\?((document)(=[0-9]*)*[&amp;]?)*$ 
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>ADD line 5:&nbsp;<wbr>/aaa/edit?image=1.jpg 
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>005&nbsp;<wbr>^[/a-zA-Z]+/edit\?((image)(=[0-9\.a-zA-Z]*)*[&amp;]?)*$ 
-&nbsp;<wbr>&nbsp;<wbr>... 
-&nbsp;<wbr>&nbsp;<wbr>QS_PermitUri&nbsp;<wbr>+QSF001 deny&nbsp;<wbr>&quot;^[/a-zA-Z]+/edit\?((document|image)(=[0-9\.a-zA-Z]*)*[&amp;]?)*$&quot; 
-&nbsp;<wbr>&nbsp;<wbr>QS_PermitUri&nbsp;<wbr>+QSF002 deny&nbsp;<wbr>&quot;^[/a-zA-Z0-9]+/view\?(page=[0-9]+)?$&quot; 
-&nbsp;<wbr>&nbsp;<wbr>QS_PermitUri&nbsp;<wbr>+QSF003 deny&nbsp;<wbr>&quot;^(/[a-zA-Z0-9\-_]+)+[/]?\.?[a-zA-Z]{0,4}$&quot; 
+&nbsp;&nbsp;./qsfilter2 -i loc.txt -c httpd.conf -m -e 
+&nbsp;&nbsp;... 
+&nbsp;&nbsp;#&nbsp;ADD line 1:&nbsp;/aaa/index.do 
+&nbsp;&nbsp;#&nbsp;003&nbsp;^(/[a-zA-Z0-9\-_]+)+[/]?\.?[a-zA-Z]{0,4}$ 
+&nbsp;&nbsp;#&nbsp;ADD line 3:&nbsp;/aaa/view?page=1 
+&nbsp;&nbsp;#&nbsp;---&nbsp;^[/a-zA-Z0-9]+/view\?(page=[0-9]+)?$ 
+&nbsp;&nbsp;#&nbsp;ADD line 4:&nbsp;/aaa/edit?document=1 
+&nbsp;&nbsp;#&nbsp;004&nbsp;^[/a-zA-Z]+/edit\?((document)(=[0-9]*)*[&amp;]?)*$ 
+&nbsp;&nbsp;#&nbsp;ADD line 5:&nbsp;/aaa/edit?image=1.jpg 
+&nbsp;&nbsp;#&nbsp;005&nbsp;^[/a-zA-Z]+/edit\?((image)(=[0-9\.a-zA-Z]*)*[&amp;]?)*$ 
+&nbsp;&nbsp;... 
+&nbsp;&nbsp;QS_PermitUri&nbsp;+QSF001 deny&nbsp;&quot;^[/a-zA-Z]+/edit\?((document|image)(=[0-9\.a-zA-Z]*)*[&amp;]?)*$&quot; 
+&nbsp;&nbsp;QS_PermitUri&nbsp;+QSF002 deny&nbsp;&quot;^[/a-zA-Z0-9]+/view\?(page=[0-9]+)?$&quot; 
+&nbsp;&nbsp;QS_PermitUri&nbsp;+QSF003 deny&nbsp;&quot;^(/[a-zA-Z0-9\-_]+)+[/]?\.?[a-zA-Z]{0,4}$&quot; 
 
 <h2>SEE ALSO</h2>
 

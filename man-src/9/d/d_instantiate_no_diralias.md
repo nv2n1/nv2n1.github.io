@@ -13,8 +13,7 @@ description: "d_instantiate_no_diralias – instantiate a non-aliased dentry"
 <h2>Arguments</h2>
 <p><i>entry</i></p>
 <dl>
-<dd>
-</dd><dd>dentry to complete</dd></dl>
+<dd>dentry to complete</dd></dl>
 <p> <i>inode</i></p>
 <dl>
 <dd>inode to attach to this dentry</dd></dl>

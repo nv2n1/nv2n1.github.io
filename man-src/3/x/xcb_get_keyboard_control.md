@@ -28,7 +28,7 @@ xcb_get_keyboard_control_cookie_t xcb_get_keyboard_control(xcb_connection_t *con
 } <code>xcb_get_keyboard_control_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_get_keyboard_control_reply_t *<code>xcb_get_keyboard_control_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_get_keyboard_control_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);
+<dd>xcb_get_keyboard_control_reply_t *<code>xcb_get_keyboard_control_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_get_keyboard_control_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);
 </dd></dl>
 <h2>Request Arguments</h2>
 <dl>
@@ -45,8 +45,7 @@ xcb_get_keyboard_control_cookie_t xcb_get_keyboard_control(xcb_connection_t *con
 <dt><i>global_auto_repeat</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_AUTO_REPEAT_MODE_OFF</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_AUTO_REPEAT_MODE_ON</i></dt>

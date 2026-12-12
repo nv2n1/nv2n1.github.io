@@ -13,8 +13,7 @@ description: "rio_find_mport – find RIO mport by its ID"
 <h2>Arguments</h2>
 <p><i>mport_id</i></p>
 <dl>
-<dd>
-</dd><dd>number (ID) of mport device</dd></dl>
+<dd>number (ID) of mport device</dd></dl>
 <h2>Description</h2>
 <p>Given a RIO mport number, the desired mport is located in the global list of mports. If the mport is found, a pointer to its data structure is returned. If no mport is found, <code>NULL</code> is returned.</p>
 <h2>Author</h2>

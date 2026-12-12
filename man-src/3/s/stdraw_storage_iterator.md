@@ -4,6 +4,7 @@ name: "stdraw_storage_iterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdraw_storage_iterator/"
+description: "std::raw_storage_iterator<OutputIt,T>::raw_storage_iterator - std::raw_storage_iterator<OutputIt,T>::raw_storage_iterator"
 ---
 
 std::raw_storage_iterator&lt;OutputIt,T&gt;::raw_storage_iterator - std::raw_storage_iterator&lt;OutputIt,T&gt;::raw_storage_iterator

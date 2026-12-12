@@ -114,7 +114,7 @@ description: "man – an interface to the system reference manuals"
 <dt><code>man -a</code><i>&nbsp;intro</i></dt>
 <dd> Display, in succession, all of the available <i>intro</i> manual pages contained within the manual. It is possible to quit between successive displays or skip any of them.</dd>
 <dt><code>man -t </code><i>bash </i>|<i> lpr -Pps</dt>
-<dd> Format the manual page for bash</i> into the default <code>troff</code> or <code>groff</code> format and pipe it to the printer named <i>ps</i>. The default output for <code>groff</code> is usually PostScript. <code>man &#8211;help</code> should advise as to which processor is bound to the <code>-t</code> option.</dd>
+<dd> Format the manual page for bash</i> into the default <code>troff</code> or <code>groff</code> format and pipe it to the printer named <i>ps</i>. The default output for <code>groff</code> is usually PostScript. <code>man --help</code> should advise as to which processor is bound to the <code>-t</code> option.</dd>
 <dt><code>man -l -T</code><i>dvi ./foo.1x.gz</i><code> &gt; </code><i>./foo.1x.dvi</i></dt>
 <dd> This command will decompress and format the nroff source manual page <i>./foo.1x.gz</i> into a <code>device independent (dvi)</code> file. The redirection is necessary as the <code>-T</code> flag causes output to be directed to <code>stdout</code> with no pager. The output could be viewed with a program such as <code>xdvi</code> or further processed into PostScript using a program such as <code>dvips</code>.</dd>
 <dt><code>man -k</code><i>&nbsp;printf</i></dt>
@@ -134,8 +134,7 @@ description: "man – an interface to the system reference manuals"
 <h2>DEFAULTS</h2>
 <p> The order of sections to search may be overridden by the environment variable $<code>MANSECT</code> or by the <code>SECTION</code> directive in <i>/etc/manpath.config</i>. By default it is as follows: </p>
 <dl>
-<dt>
-</dt><dd> 1 n l 8 3 0 2 3posix 3pm 3perl 3am 5 4 9 6 7</dd></dl>
+<dd> 1 n l 8 3 0 2 3posix 3pm 3perl 3am 5 4 9 6 7</dd></dl>
 <p> The formatted manual page is displayed using a <i>pager</i>. This can be specified in a number of ways, or else will fall back to a default (see option <code>-P</code> for details). </p>
 <p> The filters are deciphered by a number of means. Firstly, the command line option <code>-p</code> or the environment variable $<code>MANROFFSEQ</code> is interrogated. If <code>-p</code> was not used and the environment variable was not set, the initial line of the nroff file is parsed for a preprocessor string. To contain a valid preprocessor string, the first line must resemble </p>
 <p> <code>&#8216;\</code> &lt;<code>string</code>&gt; </p>
@@ -146,73 +145,70 @@ description: "man – an interface to the system reference manuals"
 <p> Non-argument options that are duplicated either on the command line, in $<code>MANOPT</code>, or both, are not harmful. For options that require an argument, each duplication will override the previous argument value.</p>
 <h3>General options</h3>
 <dl>
-<dt><code>-C&nbsp;</code><i>file</i>,&nbsp;<code>&#8211;config-file=</code><i>file</i></dt>
+<dt><code>-C&nbsp;</code><i>file</i>,&nbsp;<code>--config-file=</code><i>file</i></dt>
 <dd> Use this user configuration file rather than the default of <i>~/.manpath</i>.</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Print debugging information.</dd>
-<dt><code>-D</code>, <code>&#8211;default</code></dt>
+<dt><code>-D</code>, <code>--default</code></dt>
 <dd> This option is normally issued as the very first option and resets <code>man&#8217;s</code> behaviour to its default. Its use is to reset those options that may have been set in $<code>MANOPT</code>. Any options that follow <code>-D</code> will have their usual effect.</dd>
-<dt><code>&#8211;warnings</code>[=<i>warnings/</i>]</dt>
+<dt><code>--warnings</code>[=<i>warnings/</i>]</dt>
 <dd> Enable warnings from <i>groff</i>. This may be used to perform sanity checks on the source text of manual pages. <i>warnings</i> is a comma-separated list of warning names; if it is not supplied, the default is &quot;mac&quot;. See the &#8220;Warnings&#8221; node in <code>info groff</code> for a list of available warning names.</dd></dl>
 <h3>Main modes of operation</h3>
 <dl>
-<dt><code>-f</code>, <code>&#8211;whatis</code></dt>
+<dt><code>-f</code>, <code>--whatis</code></dt>
 <dd> Equivalent to <code>whatis</code>. Display a short description from the manual page, if available. See <code><a href="/docs/linux/man/1-whatis/">whatis</a></code>(1) for details.</dd>
-<dt><code>-k</code>, <code>&#8211;apropos</code></dt>
+<dt><code>-k</code>, <code>--apropos</code></dt>
 <dd> Equivalent to <code>apropos</code>. Search the short manual page descriptions for keywords and display any matches. See <code><a href="/docs/linux/man/1-apropos/">apropos</a></code>(1) for details.</dd>
-<dt><code>-K</code>, <code>&#8211;global-apropos</code></dt>
-<dd> Search for text in all manual pages. This is a brute-force search, and is likely to take some time; if you can, you should specify a section to reduce the number of pages that need to be searched. Search terms may be simple strings (the default), or regular expressions if the <code>&#8211;regex</code> option is used.</dd>
-<dt>
-</dt><dd> Note that this searches the <i>sources</i> of the manual pages, not the rendered text, and so may include false positives due to things like comments in source files. Searching the rendered text would be much slower.</dd>
-<dt><code>-l</code>, <code>&#8211;local-file</code></dt>
+<dt><code>-K</code>, <code>--global-apropos</code></dt>
+<dd> Search for text in all manual pages. This is a brute-force search, and is likely to take some time; if you can, you should specify a section to reduce the number of pages that need to be searched. Search terms may be simple strings (the default), or regular expressions if the <code>--regex</code> option is used.</dd>
+<dd> Note that this searches the <i>sources</i> of the manual pages, not the rendered text, and so may include false positives due to things like comments in source files. Searching the rendered text would be much slower.</dd>
+<dt><code>-l</code>, <code>--local-file</code></dt>
 <dd> Activate &quot;local&quot; mode. Format and display local manual files instead of searching through the system&#8217;s manual collection. Each manual page argument will be interpreted as an nroff source file in the correct format. No cat file is produced. If &#8216;-&#8216; is listed as one of the arguments, input will be taken from stdin. When this option is not used, and man fails to find the page required, before displaying the error message, it attempts to act as if this option was supplied, using the name as a filename and looking for an exact match.</dd>
-<dt><code>-w</code>, <code>&#8211;where</code>, <code>&#8211;path</code>, <code>&#8211;location</code></dt>
+<dt><code>-w</code>, <code>--where</code>, <code>--path</code>, <code>--location</code></dt>
 <dd> Don&#8217;t actually display the manual page, but do print the location of the source nroff file that would be formatted. If the <code>-a</code> option is also used, then print the locations of all source files that match the search criteria.</dd>
-<dt><code>-W</code>, <code>&#8211;where-cat</code>, <code>&#8211;location-cat</code></dt>
+<dt><code>-W</code>, <code>--where-cat</code>, <code>--location-cat</code></dt>
 <dd> Don&#8217;t actually display the manual page, but do print the location of the preformatted cat file that would be displayed. If the <code>-a</code> option is also used, then print the locations of all preformatted cat files that match the search criteria.</dd>
-<dt>
-</dt><dd> If <code>-w</code> and <code>-W</code> are both used, then print both source file and cat file separated by a space. If all of <code>-w</code>, <code>-W</code>, and <code>-a</code> are used, then do this for each possible match.</dd>
-<dt><code>-c</code>, <code>&#8211;catman</code></dt>
+<dd> If <code>-w</code> and <code>-W</code> are both used, then print both source file and cat file separated by a space. If all of <code>-w</code>, <code>-W</code>, and <code>-a</code> are used, then do this for each possible match.</dd>
+<dt><code>-c</code>, <code>--catman</code></dt>
 <dd> This option is not for general use and should only be used by the <code>catman</code> program.</dd>
-<dt><code>-R&nbsp;</code><i>encoding</i>,&nbsp;<i></i><code>&#8211;recode</code>=<i>encoding</i></dt>
+<dt><code>-R&nbsp;</code><i>encoding</i>,&nbsp;<i></i><code>--recode</code>=<i>encoding</i></dt>
 <dd> Instead of formatting the manual page in the usual way, output its source converted to the specified <i>encoding</i>. If you already know the encoding of the source file, you can also use <code><a href="/docs/linux/man/1-manconv/">manconv</a></code>(1) directly. However, this option allows you to convert several manual pages to a single encoding without having to explicitly state the encoding of each, provided that they were already installed in a structure similar to a manual page hierarchy.</dd>
-<dt>
-</dt><dd> Consider using <code><a href="/docs/linux/man/1-man-recode/">man-recode</a></code>(1) instead for converting multiple manual pages, since it has an interface designed for bulk conversion and so can be much faster.</dd></dl>
+<dd> Consider using <code><a href="/docs/linux/man/1-man-recode/">man-recode</a></code>(1) instead for converting multiple manual pages, since it has an interface designed for bulk conversion and so can be much faster.</dd></dl>
 <h3>Finding manual pages</h3>
 <dl>
-<dt><code>-L&nbsp;</code><i>locale</i>,&nbsp;<code>&#8211;locale=</code><i>locale</i></dt>
+<dt><code>-L&nbsp;</code><i>locale</i>,&nbsp;<code>--locale=</code><i>locale</i></dt>
 <dd> <code>man</code> will normally determine your current locale by a call to the C function <code><a href="/docs/linux/man/3-setlocale/">setlocale</a></code>(3) which interrogates various environment variables, possibly including $<code>LC_MESSAGES</code> and $<code>LANG</code>. To temporarily override the determined value, use this option to supply a <i>locale</i> string directly to <code>man</code>. Note that it will not take effect until the search for pages actually begins. Output such as the help message will always be displayed in the initially determined locale.</dd>
-<dt><code>-m</code> <i>system</i>[,&#8230;], <code>&#8211;systems=</code><i>system</i>[,&#8230;]</dt>
+<dt><code>-m</code> <i>system</i>[,&#8230;], <code>--systems=</code><i>system</i>[,&#8230;]</dt>
 <dd> If this system has access to other operating systems&#8217; manual pages, they can be accessed using this option. To search for a manual page from NewOS&#8217;s manual page collection, use the option <code>-m</code> <code>NewOS</code>. </dd>
 <p> The <i>system</i> specified can be a combination of comma delimited operating system names. To include a search of the native operating system&#8217;s manual pages, include the system name <code>man</code> in the argument string. This option will override the $<code>SYSTEM</code> environment variable.</p>
-<dt><code>-M&nbsp;</code><i>path</i>,&nbsp;<code>&#8211;manpath=</code><i>path</i></dt>
+<dt><code>-M&nbsp;</code><i>path</i>,&nbsp;<code>--manpath=</code><i>path</i></dt>
 <dd> Specify an alternate manpath to use. By default, <code>man</code> uses <code>manpath</code> derived code to determine the path to search. This option overrides the $<code>MANPATH</code> environment variable and causes option <code>-m</code> to be ignored. </dd>
 <p> A path specified as a manpath must be the root of a manual page hierarchy structured into sections as described in the man-db manual (under &quot;The manual page system&quot;). To view manual pages outside such hierarchies, see the <code>-l</code> option.</p>
-<dt><code>-S</code> <i>list/</i>, <code>-s</code> <i>list/</i>, <code>&#8211;sections=</code><i>list/</i></dt>
+<dt><code>-S</code> <i>list/</i>, <code>-s</code> <i>list/</i>, <code>--sections=</code><i>list/</i></dt>
 <dd> The given <i>list</i> is a colon- or comma-separated list of sections, used to determine which manual sections to search and in what order. This option overrides the $<code>MANSECT</code> environment variable. (The <code>-s</code> spelling is for compatibility with System V.)</dd>
-<dt><code>-e&nbsp;</code><i>sub-extension</i>,&nbsp;<code>&#8211;extension=</code><i>sub-extension</i></dt>
+<dt><code>-e&nbsp;</code><i>sub-extension</i>,&nbsp;<code>--extension=</code><i>sub-extension</i></dt>
 <dd> Some systems incorporate large packages of manual pages, such as those that accompany the <code>Tcl</code> package, into the main manual page hierarchy. To get around the problem of having two manual pages with the same name such as <code><a href="/docs/linux/man/3-exit/">exit</a></code>(3), the <code>Tcl</code> pages were usually all assigned to section <code>l</code>. As this is unfortunate, it is now possible to put the pages in the correct section, and to assign a specific &quot;extension&quot; to them, in this case, <code>exit</code>(3tcl). Under normal operation, <code>man</code> will display <code><a href="/docs/linux/man/3-exit/">exit</a></code>(3) in preference to <code>exit</code>(3tcl). To negotiate this situation and to avoid having to know which section the page you require resides in, it is now possible to give <code>man</code> a <i>sub-extension</i> string indicating which package the page must belong to. Using the above example, supplying the option <code>-e tcl</code> to <code>man</code> will restrict the search to pages having an extension of <code>*tcl</code>.</dd>
-<dt><code>-i</code>, <code>&#8211;ignore-case</code></dt>
+<dt><code>-i</code>, <code>--ignore-case</code></dt>
 <dd> Ignore case when searching for manual pages. This is the default.</dd>
-<dt><code>-I</code>, <code>&#8211;match-case</code></dt>
+<dt><code>-I</code>, <code>--match-case</code></dt>
 <dd> Search for manual pages case-sensitively.</dd>
-<dt><code>&#8211;regex</code></dt>
+<dt><code>--regex</code></dt>
 <dd> Show all pages with any part of either their names or their descriptions matching each <i>page</i> argument as a regular expression, as with <code><a href="/docs/linux/man/1-apropos/">apropos</a></code>(1). Since there is usually no reasonable way to pick a &quot;best&quot; page when searching for a regular expression, this option implies <code>-a</code>.</dd>
-<dt><code>&#8211;wildcard</code></dt>
-<dd> Show all pages with any part of either their names or their descriptions matching each <i>page</i> argument using shell-style wildcards, as with <code><a href="/docs/linux/man/1-apropos/">apropos</a></code>(1) <code>&#8211;wildcard</code>. The <i>page</i> argument must match the entire name or description, or match on word boundaries in the description. Since there is usually no reasonable way to pick a &quot;best&quot; page when searching for a wildcard, this option implies <code>-a</code>.</dd>
-<dt><code>&#8211;names-only</code></dt>
-<dd> If the <code>&#8211;regex</code> or <code>&#8211;wildcard</code> option is used, match only page names, not page descriptions, as with <code><a href="/docs/linux/man/1-whatis/">whatis</a></code>(1). Otherwise, no effect.</dd>
-<dt><code>-a</code>, <code>&#8211;all</code></dt>
+<dt><code>--wildcard</code></dt>
+<dd> Show all pages with any part of either their names or their descriptions matching each <i>page</i> argument using shell-style wildcards, as with <code><a href="/docs/linux/man/1-apropos/">apropos</a></code>(1) <code>--wildcard</code>. The <i>page</i> argument must match the entire name or description, or match on word boundaries in the description. Since there is usually no reasonable way to pick a &quot;best&quot; page when searching for a wildcard, this option implies <code>-a</code>.</dd>
+<dt><code>--names-only</code></dt>
+<dd> If the <code>--regex</code> or <code>--wildcard</code> option is used, match only page names, not page descriptions, as with <code><a href="/docs/linux/man/1-whatis/">whatis</a></code>(1). Otherwise, no effect.</dd>
+<dt><code>-a</code>, <code>--all</code></dt>
 <dd> By default, <code>man</code> will exit after displaying the most suitable manual page it finds. Using this option forces <code>man</code> to display all the manual pages with names that match the search criteria.</dd>
-<dt><code>-u</code>, <code>&#8211;update</code></dt>
+<dt><code>-u</code>, <code>--update</code></dt>
 <dd> This option causes <code>man</code> to update its database caches of installed manual pages. This is only needed in rare situations, and it is normally better to run <code><a href="/docs/linux/man/8-mandb/">mandb</a></code>(8) instead.</dd>
-<dt><code>&#8211;no-subpages</code></dt>
+<dt><code>--no-subpages</code></dt>
 <dd> By default, <code>man</code> will try to interpret pairs of manual page names given on the command line as equivalent to a single manual page name containing a hyphen or an underscore. This supports the common pattern of programs that implement a number of subcommands, allowing them to provide manual pages for each that can be accessed using similar syntax as would be used to invoke the subcommands themselves. For example: </dd>
 <pre>
   $ man -aw git diff
   /usr/share/man/man1/git-diff.1.gz
 </pre>
-<p> To disable this behaviour, use the <code>&#8211;no-subpages</code> option. </p>
+<p> To disable this behaviour, use the <code>--no-subpages</code> option. </p>
 <pre>
   $ man -aw --no-subpages git diff
   /usr/share/man/man1/git.1.gz
@@ -222,10 +218,10 @@ description: "man – an interface to the system reference manuals"
 </dl>
 <h3>Controlling formatted output</h3>
 <dl>
-<dt><code>-P&nbsp;</code><i>pager</i>,&nbsp;<code>&#8211;pager=</code><i>pager</i></dt>
+<dt><code>-P&nbsp;</code><i>pager</i>,&nbsp;<code>--pager=</code><i>pager</i></dt>
 <dd> Specify which output pager to use. By default, <code>man</code> uses <code>pager</code>, falling back to <code>cat</code> if <code>pager</code> is not found or is not executable. This option overrides the $<code>MANPAGER</code> environment variable, which in turn overrides the $<code>PAGER</code> environment variable. It is not used in conjunction with <code>-f</code> or <code>-k</code>. </dd>
 <p> The value may be a simple command name or a command with arguments, and may use shell quoting (backslashes, single quotes, or double quotes). It may not use pipes to connect multiple commands; if you need that, use a wrapper script, which may take the file to display either as an argument or on standard input.</p>
-<dt><code>-r&nbsp;</code><i>prompt</i>,&nbsp;<code>&#8211;prompt=</code><i>prompt</i></dt>
+<dt><code>-r&nbsp;</code><i>prompt</i>,&nbsp;<code>--prompt=</code><i>prompt</i></dt>
 <dd> If a recent version of <code>less</code> is used as the pager, <code>man</code> will attempt to set its prompt and some sensible options. The default prompt looks like </dd>
 <p> <code> Manual page</code><i> name</i><code>(</code><i>sec</i><code>) line</code><i> x</i> </p>
 <p> where <i>name</i> denotes the manual page name, <i>sec</i> denotes the section it was found under and <i>x</i> the current line number. This is achieved by using the $<code>LESS</code> environment variable. </p>
@@ -235,7 +231,7 @@ description: "man – an interface to the system reference manuals"
  <code>(press h for help or q to quit)</code> </p>
 <p> It is broken into three lines here for the sake of readability only. For its meaning see the <code><a href="/docs/linux/man/1-less/">less</a></code>(1) manual page. The prompt string is first evaluated by the shell. All double quotes, back-quotes and backslashes in the prompt must be escaped by a preceding backslash. The prompt string may end in an escaped $ which may be followed by further options for less. By default <code>man</code> sets the <code>-ix8</code> options. </p>
 <p> The $<code>MANLESS</code> environment variable described below may be used to set a default prompt string if none is supplied on the command line.</p>
-<dt><code>-7</code>, <code>&#8211;ascii</code></dt>
+<dt><code>-7</code>, <code>--ascii</code></dt>
 <dd> When viewing a pure <i><a href="/docs/linux/man/7-ascii/">ascii</a></i>(7) manual page on a 7 bit terminal or terminal emulator, some characters may not display correctly when using the <i><a href="/docs/linux/man/7-latin1/">latin1</a></i>(7) device description with <code>GNU</code> <code>nroff</code>. This option allows pure <i>ascii</i> manual pages to be displayed in <i>ascii</i> with the <i>latin1</i> device. It will not translate any <i>latin1</i> text. The following table shows the translations performed: some parts of it may only be displayed properly when using <code>GNU</code> <code>nroff</code>&#8216;s <i><a href="/docs/linux/man/7-latin1/">latin1</a></i>(7) device. </dd>
 <table>
 <tr VALIGN=top>
@@ -281,33 +277,33 @@ description: "man – an interface to the system reference manuals"
 </table>
 <p> If the <i>latin1</i> column displays correctly, your terminal may be set up for <i>latin1</i> characters and this option is not necessary. If the <i>latin1</i> and <i>ascii</i> columns are identical, you are reading this page using this option or <code>man</code> did not format this page using the <i>latin1</i> device description. If the <i>latin1</i> column is missing or corrupt, you may need to view manual pages with this option. </p>
 <p> This option is ignored when using options <code>-t</code>, <code>-H</code>, <code>-T</code>, or <code>-Z</code> and may be useless for <code>nroff</code> other than <code>GNU&#8217;s</code>.</p>
-<dt><code>-E&nbsp;</code><i>encoding</i>,&nbsp;<i></i><code>&#8211;encoding</code>=<i>encoding</i></dt>
+<dt><code>-E&nbsp;</code><i>encoding</i>,&nbsp;<i></i><code>--encoding</code>=<i>encoding</i></dt>
 <dd> Generate output for a character encoding other than the default. For backward compatibility, <i>encoding</i> may be an <code>nroff</code> device such as <code>ascii</code>, <code>latin1</code>, or <code>utf8</code> as well as a true character encoding such as <code>UTF-8</code>.</dd>
-<dt><code>&#8211;no-hyphenation</code>, <code>&#8211;nh</code></dt>
+<dt><code>--no-hyphenation</code>, <code>--nh</code></dt>
 <dd> Normally, <code>nroff</code> will automatically hyphenate text at line breaks even in words that do not contain hyphens, if it is necessary to do so to lay out words on a line without excessive spacing. This option disables automatic hyphenation, so words will only be hyphenated if they already contain hyphens. </dd>
 <p> If you are writing a manual page and simply want to prevent <code>nroff</code> from hyphenating a word at an inappropriate point, do not use this option, but consult the <code>nroff</code> documentation instead; for instance, you can put &quot;\%&quot; inside a word to indicate that it may be hyphenated at that point, or put &quot;\%&quot; at the start of a word to prevent it from being hyphenated.</p>
-<dt><code>&#8211;no-justification</code>, <code>&#8211;nj</code></dt>
+<dt><code>--no-justification</code>, <code>--nj</code></dt>
 <dd> Normally, <code>nroff</code> will automatically justify text to both margins. This option disables full justification, leaving justified only to the left margin, sometimes called &quot;ragged-right&quot; text. </dd>
 <p> If you are writing a manual page and simply want to prevent <code>nroff</code> from justifying certain paragraphs, do not use this option, but consult the <code>nroff</code> documentation instead; for instance, you can use the &quot;.na&quot;, &quot;.nf&quot;, &quot;.fi&quot;, and &quot;.ad&quot; requests to temporarily disable adjusting and filling.</p>
-<dt><code>-p&nbsp;</code><i>string</i>,&nbsp;<code>&#8211;preprocessor=</code><i>string</i></dt>
+<dt><code>-p&nbsp;</code><i>string</i>,&nbsp;<code>--preprocessor=</code><i>string</i></dt>
 <dd> Specify the sequence of preprocessors to run before <code>nroff</code> or <code>troff</code>/<code>groff</code>. Not all installations will have a full set of preprocessors. Some of the preprocessors and the letters used to designate them are: <code>eqn</code> (<code>e</code>), <code>grap</code> (<code>g</code>), <code>pic</code> (<code>p</code>), <code>tbl</code> (<code>t</code>), <code>vgrind</code> (<code>v</code>), <code>refer</code> (<code>r</code>). This option overrides the $<code>MANROFFSEQ</code> environment variable. <code>zsoelim</code> is always run as the very first preprocessor.</dd>
-<dt><code>-t</code>, <code>&#8211;troff</code></dt>
+<dt><code>-t</code>, <code>--troff</code></dt>
 <dd> Use <i>groff -mandoc</i> to format the manual page to stdout. This option is not required in conjunction with <code>-H</code>, <code>-T</code>, or <code>-Z</code>.</dd>
-<dt><code>-T</code>[<i>device/</i>], <code>&#8211;troff-device</code>[=<i>device/</i>]</dt>
+<dt><code>-T</code>[<i>device/</i>], <code>--troff-device</code>[=<i>device/</i>]</dt>
 <dd> This option is used to change <code>groff</code> (or possibly <code>troff&#8217;s</code>) output to be suitable for a device other than the default. It implies <code>-t</code>. Examples (provided with Groff-1.17) include <code>dvi</code>, <code>latin1</code>, <code>ps</code>, <code>utf8</code>, <code>X75</code> and <code>X100</code>.</dd>
-<dt><code>-H</code>[<i>browser/</i>], <code>&#8211;html</code>[=<i>browser/</i>]</dt>
+<dt><code>-H</code>[<i>browser/</i>], <code>--html</code>[=<i>browser/</i>]</dt>
 <dd> This option will cause <code>groff</code> to produce HTML output, and will display that output in a web browser. The choice of browser is determined by the optional <i>browser</i> argument if one is provided, by the $<code>BROWSER</code> environment variable, or by a compile-time default if that is unset (usually <code>lynx</code>). This option implies <code>-t</code>, and will only work with <code>GNU</code> <code>troff</code>.</dd>
-<dt><code>-X</code>[<i>dpi/</i>], <code>&#8211;gxditview</code>[=<i>dpi/</i>]</dt>
+<dt><code>-X</code>[<i>dpi/</i>], <code>--gxditview</code>[=<i>dpi/</i>]</dt>
 <dd> This option displays the output of <code>groff</code> in a graphical window using the <code>gxditview</code> program. The <i>dpi</i> (dots per inch) may be 75, 75-12, 100, or 100-12, defaulting to 75; the -12 variants use a 12-point base font. This option implies <code>-T</code> with the X75, X75-12, X100, or X100-12 device respectively.</dd>
-<dt><code>-Z</code>, <code>&#8211;ditroff</code></dt>
+<dt><code>-Z</code>, <code>--ditroff</code></dt>
 <dd> <code>groff</code> will run <code>troff</code> and then use an appropriate post-processor to produce output suitable for the chosen device. If <i>groff -mandoc</i> is <code>groff</code>, this option is passed to <code>groff</code> and will suppress the use of a post-processor. It implies <code>-t</code>.</dd></dl>
 <h3>Getting help</h3>
 <dl>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Print a help message and exit.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Print a short usage message and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Display version information.</dd></dl>
 <h2>EXIT STATUS</h2>
 <dl>
@@ -338,7 +334,7 @@ description: "man – an interface to the system reference manuals"
 <dt><code>MANLESS</code></dt>
 <dd> If $<code>MANLESS</code> is set, its value will be used as the default prompt string for the <code>less</code> pager, as if it had been passed using the <code>-r</code> option (so any occurrences of the text <code>$MAN_PN</code> will be expanded in the same way). For example, if you want to set the prompt string unconditionally to &#8220;my prompt string&#8221;, set $<code>MANLESS</code> to &#8216;<code>-Psmy prompt string</code>&#8216;. Using the <code>-r</code> option overrides this environment variable.</dd>
 <dt><code>BROWSER</code></dt>
-<dd> If $<code>BROWSER</code> is set, its value is a colon-delimited list of commands, each of which in turn is used to try to start a web browser for <code>man</code> <code>&#8211;html</code>. In each command, <i>%s</i> is replaced by a filename containing the HTML output from <code>groff</code>, <i>%%</i> is replaced by a single percent sign (%), and <i>%c</i> is replaced by a colon (:).</dd>
+<dd> If $<code>BROWSER</code> is set, its value is a colon-delimited list of commands, each of which in turn is used to try to start a web browser for <code>man</code> <code>--html</code>. In each command, <i>%s</i> is replaced by a filename containing the HTML output from <code>groff</code>, <i>%%</i> is replaced by a single percent sign (%), and <i>%c</i> is replaced by a colon (:).</dd>
 <dt><code>SYSTEM</code></dt>
 <dd> If $<code>SYSTEM</code> is set, it will have the same effect as if it had been specified as the argument to the <code>-m</code> option.</dd>
 <dt><code>MANOPT</code></dt>

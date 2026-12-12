@@ -18,16 +18,14 @@ description: "getdns_dict, getdns_dict_create, getdns_dict_create_with_extended_
 <p> getdns_dict *<br/>
  <code>getdns_dict_create_with_extended_memory_functions</code></p>
 <dl>
-<dt>
-</dt><dd> (void *userarg,<br/>
+<dd> (void *userarg,<br/>
  void *(*malloc)(void *userarg, size_t sz),<br/>
  void *(*realloc)(void *userarg, void *buf, size_t sz),<br/>
  void (*free)(void *userarg, void *buf)</dd></dl>
 <p> getdns_dict *<br/>
  <code>getdns_dict_create_with_memory_functions</code></p>
 <dl>
-<dt>
-</dt><dd> (void *(*malloc)(size_t sz),<br/>
+<dd> (void *(*malloc)(size_t sz),<br/>
  void *(*realloc)(void *buf, size_t sz),<br/>
  void (*free)(void *buf)</dd></dl>
 <p> void<br/>
@@ -35,8 +33,7 @@ description: "getdns_dict, getdns_dict_create, getdns_dict_create_with_extended_
 <h2>DESCRIPTION</h2>
 <p> The getdns_dict type is used to manage name/value pairs in which the names are strings and the data types of the values are heterogeneous and include</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  getdns_bindata<br/>
  getdns_dict<br/>
  getdns_list<br/>

@@ -39,7 +39,7 @@ int PAPI_remove_event( int EventSet, int EventCode );
 @retval PAPI_ENOEVNT 
  The PAPI preset is not available on the underlying hardware. 
 @par Example:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>* int EventSet = PAPI_NULL;
 * int ret;
 *

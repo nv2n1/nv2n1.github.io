@@ -27,13 +27,13 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> Print version number (if &gt;= 4.00) to standard output.</dd>
 <dt><code>-resources</code></dt>
 <dd> Print default resource file to standard output.</dd>
-<dt><code>-display</code><i>&nbsp;<wbr>displayname</i></dt>
+<dt><code>-display</code><i>&nbsp;displayname</i></dt>
 <dd> The <i>display</i> option sets the X11 display to lock. <code>xlock</code> locks all available screens on a given server, and restricts you to locking only a local server such as <code>unix:0,</code> <code>localhost:0,</code> or <code>:0</code> unless you set the <code>-remote</code> option.</dd>
-<dt><code>-visual</code><i>&nbsp;<wbr>visualname</i></dt>
+<dt><code>-visual</code><i>&nbsp;visualname</i></dt>
 <dd> <i>visualname</i> which is one of &quot;StaticGray&quot;, &quot;GrayScale&quot;, &quot;StaticColor&quot;, &quot;PseudoColor&quot;, &quot;TrueColor&quot;, &quot;DirectColor&quot;, or &quot;default&quot;. default used to set the screen&#8217;s default visual (the visual of the root window).</dd>
-<dt><code>-name</code><i>&nbsp;<wbr>resourcename</i></dt>
+<dt><code>-name</code><i>&nbsp;resourcename</i></dt>
 <dd> <i>resourcename</i> is used instead of <code>XLock</code> when looking for resources to configure <code>xlock</code>.</dd>
-<dt><code>-mode</code><i>&nbsp;<wbr>modename</i></dt>
+<dt><code>-mode</code><i>&nbsp;modename</i></dt>
 <dd> As of this writing there are over 90 display modes supported (plus one more for random selection of one of these).</dd>
 <dt><code>anemone</code></dt>
 <dd> Shows wiggling tentacles.</dd>
@@ -287,9 +287,9 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> Shows a bomb and will autologout after a time. Does not show up in random mode and may be available depending on how it was configured.</dd>
 <dt><code>random</code></dt>
 <dd> Shows a random mode from above except blank (and bomb). </dd>
-<dt><code>-delay</code><i>&nbsp;<wbr>usecs</i></dt>
+<dt><code>-delay</code><i>&nbsp;usecs</i></dt>
 <dd> The <i>delay</i> option sets the speed at which a mode will operate. It simply sets the number of microseconds to delay between batches of animations. In blank mode, it is important to set this to some small number of seconds, because the keyboard and mouse are only checked after each delay, so you cannot set the delay too high, but a delay of zero would needlessly consume cpu checking for mouse and keyboard input in a tight loop, since blank mode has no work to do.</dd>
-<dt><code>-count</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-count</code><i>&nbsp;num</i></dt>
 <dd> The <i>batchcount</i> option sets number of <i>things</i> to do per batch to <i>num .</i> </dd>
 <p> In anenome mode it is means nothing. </p>
 <p> In ant and ant3d modes this refers the number of ants. </p>
@@ -412,19 +412,19 @@ description: "xlock – Locks the local X display until a password is entered."
 <p> In blank mode it means nothing. </p>
 <p> In bomb mode it means the number of minutes to autologout. </p>
 <p> A negative <i>count</i> allows for randomness. The range from the minimum allowed nonnegative <i>count</i> for a particular mode to the ABS( <i>count</i> ) (or maximum allowed <i>count</i> , whichever is less).</p>
-<dt><code>-batchcount</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-batchcount</code><i>&nbsp;num</i></dt>
 <dd> The <i>batchcount</i> option is deprecated but should still work as <i>count.</i></dd>
-<dt><code>-cycles</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-cycles</code><i>&nbsp;num</i></dt>
 <dd> The <i>cycles</i> option sets the number of cycles until time out for ant, ant3d, apollonian, blot, braid, bug, clock, crystal, daisy, deco, demon, dilemma, discrete, dragon, eyes, fiberlamp, flag, flow, forest, galaxy, helix, hop, hyper, ico, juggle, juggler3d, laser, life, life1d, life3d, lisa, lissie, loop, mandelbrot, mountain, petal, sierpinski, shape, spline +erase, t3d, thornbird, triangle, tube, voters, wator, and wire. For euler2d and worm it is the length of the lines, for atlantis it is the shark speed, for fadeplot, julia and spiral it is the length of the trail of dots, munch it is the minimum size of the squares, for kaleid it is the % of black, for qix it is the number of lines, for spline -erase it means the number of splines * 64 (for compatibility with +erase), for gears it is the number of degrees to increment the spin of each gear by, for glplanet it is the number of hundredth degrees to rotate the planet by, for molecule it is the time in seconds until timeout, for pipes it is the number of systems to draw before clearing the screen, for rubik it is the number of steps to complete a 90 degree move, for sballs it is the sphere speed value, for scooter it is the speed, for skewb it is the number of steps to complete a 120 degree move, for superquadrics it is the number of frames it takes to morph from one shape to another. for text3d it is the number of times drawing a word before the next one, For others it means nothing.</dd>
-<dt><code>-size</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-size</code><i>&nbsp;num</i></dt>
 <dd> The <i>size</i> option sets the size maximum size of a star in bouboule, pyro and star, size of ball in ball and bounce, size of bat in bat, maximum size of bubble in bubble, size of clock in clock, minimum size of rectangles in deco, size of the polygons in crystal, tik_tak, and toneclock, size of polyhedron in ico, size of lissie in lissie, size of dots of flag, for kaleid it is the symmetry, width of maze hallway, size of side of penrose tile, radius of loop in lisa, radius of ball in roll, number of corners in sierpinski, number of stars in scooter, size of tube in tube, width of worm in worm, line width in rotor, size of cells in ant, bug, dilemma, dragon, life, life1d, pacman, petri, tetris, voters, wator, and wire. In pipes it is the maximum length of a system. In flow and swarm it is the length of the lines. In atlantis it is the shark size. A negative number allows for randomness, similar to <i>count.</i> In atunnels, fire, gears, sballs and sproingies it is the size of the screen (default 400), this is because on many slow systems it runs too slow when the picture covers the full screen. Set to 0 for full screen on fast machines.</dd>
-<dt><code>-ncolors</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-ncolors</code><i>&nbsp;num</i></dt>
 <dd> The <i>ncolors</i> option sets the maximum number of colors to be used.</dd>
-<dt><code>-saturation</code><i>&nbsp;<wbr>value</i></dt>
+<dt><code>-saturation</code><i>&nbsp;value</i></dt>
 <dd> The <i>saturation</i> option sets saturation of the color ramp used to <i>value .</i> 0 is grayscale and 1 is very rich color. 0.4 is a nice pastel.</dd>
-<dt><code>-erasemode</code><i>&nbsp;<wbr>modename</i></dt>
+<dt><code>-erasemode</code><i>&nbsp;modename</i></dt>
 <dd> As of this writing there are over 12 erase modes supported (if its not chosen its assumed random). The erase modes are random_lines, random_squares, venetian, triple_wipe, quad_wipe, circle_wipe, three_circle_wipe, squaretate, fizzle, spiral, slide_lines, losira, no_fade. <i>modename</i> is now similar to the option <code>modelist</code> where you can it can be something like &quot;all-losira&quot; to get all erasemodes but losira. Use a &quot;+&quot; or a &quot;,&quot; to add modes like &quot;spiral+venetian&quot;.</dd>
-<dt><code>-erasedelay</code><i>&nbsp;<wbr>usecs</i></dt>
+<dt><code>-erasedelay</code><i>&nbsp;usecs</i></dt>
 <dd> The <i>erasedelay</i> option sets the number of microseconds for steps of the <code>erasemode</code> (a setting of 0 and the <code>erasemode</code> is bypassed).</dd>
 <dt><code>+/-nolock</code></dt>
 <dd> The <i>nolock</i> option causes <code>xlock</code> to only draw the patterns and not lock the display. A key press or a mouse click will terminate the screen saver.</dd>
@@ -438,7 +438,7 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> The <i>mono</i> option causes <code>xlock</code> to display monochrome, (black and white) pixels rather than the default colored ones on color displays.</dd>
 <dt><code>-/+allowaccess</code></dt>
 <dd> This option is required for servers which do not allow clients to modify the host access control list. It is also useful if you need to run x clients on a server which is locked for some reason&#8230; When <i>allowaccess</i> is true, the X11 server is left open for clients to attach and thus lowers the inherent security of this lock screen. A side effect of using this option is that if <code>xlock</code> is killed -KILL, the access control list is not lost.</dd>
-<dt><code>-vtlock</code><i>&nbsp;<wbr>modename</i></dt>
+<dt><code>-vtlock</code><i>&nbsp;modename</i></dt>
 <dd> This option is used on a XFree86 system to manage VT switching in [off|noswitch|switch|restore] mode.</dd>
 <dt><i>off</i></dt>
 <dd> means no VT switch locking.</dd>
@@ -456,7 +456,7 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> The <i>description</i> option causes <code>xlock</code> shows a mode description above password window. The default is to show this description.</dd>
 <dt><code>-/+echokeys</code></dt>
 <dd> The <i>echokeys</i> option causes <code>xlock</code> to echo &#8216;?&#8217; characters (default) for each key typed into the password prompt. Some consider this a security risk, so the default is to not echo anything.</dd>
-<dt><code>-echokey</code><i>&nbsp;<wbr>echokey</i></dt>
+<dt><code>-echokey</code><i>&nbsp;echokey</i></dt>
 <dd> The text character to use for echo key in <i>echokeys .</i></dd>
 <dt><code>-/+enablesaver</code></dt>
 <dd> By default <code>xlock</code> will disable the normal X server&#8217;s screen saver since it is in effect a replacement for it. Since it is possible to set delay parameters long enough to cause phosphor burn on some displays, this option will turn back on the default screen saver which is very careful to keep most of the screen black.</dd>
@@ -480,39 +480,39 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> The <i>usefirst</i> option causes <code>xlock</code> to use the keystroke which got you to the password screen as the first character in the password. The default is to ignore the first key pressed.</dd>
 <dt><code>-/+verbose</code></dt>
 <dd> Verbose mode, tells what options it is going to use.</dd>
-<dt><code>-nice</code><i>&nbsp;<wbr>nicelevel</i></dt>
+<dt><code>-nice</code><i>&nbsp;nicelevel</i></dt>
 <dd> The <i>nice</i> option sets system nicelevel of the <code>xlock</code> process to <i>nicelevel .</i></dd>
-<dt><code>-lockdelay</code><i>&nbsp;<wbr>seconds</i></dt>
+<dt><code>-lockdelay</code><i>&nbsp;seconds</i></dt>
 <dd> The <i>lockdelay</i> option sets the number of <i>seconds</i> before the screen needs a password to be unlocked. Good for use with an autolocking mechanism like xautolock(1).</dd>
-<dt><code>-timeout</code><i>&nbsp;<wbr>seconds</i></dt>
+<dt><code>-timeout</code><i>&nbsp;seconds</i></dt>
 <dd> The <i>timeout</i> option sets the number of <i>seconds</i> before the password screen will time out.</dd>
-<dt><code>-font</code><i>&nbsp;<wbr>fontname</i></dt>
+<dt><code>-font</code><i>&nbsp;fontname</i></dt>
 <dd> The <i>font</i> option sets the font to be used on the prompt screen.</dd>
-<dt><code>-planfont</code><i>&nbsp;<wbr>fontname</i></dt>
+<dt><code>-planfont</code><i>&nbsp;fontname</i></dt>
 <dd> option sets the font to be used for the text that is displayed in the lower part of the password screen.</dd>
-<dt><code>-fg</code><i>&nbsp;<wbr>color</i></dt>
+<dt><code>-fg</code><i>&nbsp;color</i></dt>
 <dd> The <i>fg</i> option sets the color of the text on the password screen to <i>color .</i></dd>
-<dt><code>-bg</code><i>&nbsp;<wbr>color</i></dt>
+<dt><code>-bg</code><i>&nbsp;color</i></dt>
 <dd> The <i>bg</i> option sets the color of the background on the password screen to <i>color .</i></dd>
-<dt><code>-foreground</code><i>&nbsp;<wbr>color</i></dt>
+<dt><code>-foreground</code><i>&nbsp;color</i></dt>
 <dd> The <i>foreground</i> option sets the color of the text on the password screen to <i>color .</i></dd>
-<dt><code>-background</code><i>&nbsp;<wbr>color</i></dt>
+<dt><code>-background</code><i>&nbsp;color</i></dt>
 <dd> The <i>background</i> option sets the color of the background on the password screen to <i>color .</i></dd>
-<dt><code>-username</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-username</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> is shown in front of user name, defaults to &quot;Name: &quot;.</dd>
-<dt><code>-password</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-password</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> is the password prompt string, defaults to &quot;Password: &quot;.</dd>
-<dt><code>-info</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-info</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> is an informational message to tell the user what to do, defaults to &quot;Enter password to unlock; select icon to lock.&quot;.</dd>
-<dt><code>-validate</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-validate</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> is a message shown while validating the password, defaults to &quot;Validating login&#8230;&quot;</dd>
-<dt><code>-invalid</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-invalid</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> is a message shown when password is invalid, defaults to &quot;Invalid login.&quot;</dd>
-<dt><code>-geometry</code><i>&nbsp;<wbr>geom</i></dt>
+<dt><code>-geometry</code><i>&nbsp;geom</i></dt>
 <dd> The <i>geometry</i> option sets <i>geom</i> the size and offset of the lock window (normally the entire screen). The entire screen format is still used for entering the password. The purpose is to see the screen even though it is locked. This should be used with caution since many of the modes will fail if the windows are far from square or are too small (size must be greater than 0x0). This should also be used with -enablesaver to protect screen from phosphor burn.</dd>
-<dt><code>-icongeometry</code><i>&nbsp;<wbr>geom</i></dt>
+<dt><code>-icongeometry</code><i>&nbsp;geom</i></dt>
 <dd> The <i>icongeometry</i> option sets <i>geom</i> the size of the iconic screen (normally 64&#215;64) seen when entering the password. This should be used with caution since many of the modes will fail if the windows are far from square or are too small (size must be greater than 0x0). The greatest size is 256&#215;256. There should be some limit so users could see who has locked the screen. Position information of icon is ignored.</dd>
-<dt><code>-glgeometry</code><i>&nbsp;<wbr>geom</i></dt>
+<dt><code>-glgeometry</code><i>&nbsp;geom</i></dt>
 <dd> The <i>glgeometry</i> option sets <i>geom</i> the size of the screen for gl modes. Not normally available or needed.</dd>
 <dt><code>-/+wireframe</code></dt>
 <dd> Turn on/off wireframe, available on ant3d, atlantis, atunnels, daisy, fire, gears, lament, life3d, mountain, sballs, sproingies, superquadrics, and triangle.</dd>
@@ -520,87 +520,87 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> Turn on/off frame per sec display, available on atlantis, atunnels, bubble3d, cage, fire, gears, invert, lament, moebius, morph3d, rubik, sballs, skewb, stairs, and superquadrics.</dd>
 <dt><code>-/+fpstop</code></dt>
 <dd> Turn on/off frame per sec display on top of screen, used if showfps is on.</dd>
-<dt><code>-fpsfont</code><i>&nbsp;<wbr>fontname</i></dt>
+<dt><code>-fpsfont</code><i>&nbsp;fontname</i></dt>
 <dd> The <i>fpsfont</i> option sets the font to be used in the frame per sec display, used if showfps is on.</dd>
 <dt><code>-/+use3d</code></dt>
 <dd> Turn on/off 3d view, available on bouboule, pyro, star, and worm.</dd>
-<dt><code>-delta3d</code><i>&nbsp;<wbr>value</i></dt>
+<dt><code>-delta3d</code><i>&nbsp;value</i></dt>
 <dd> Space between the center of your 2 eyes for 3d mode.</dd>
-<dt><code>-none3d</code><i>&nbsp;<wbr>color</i></dt>
+<dt><code>-none3d</code><i>&nbsp;color</i></dt>
 <dd> Color used for empty size in 3d mode.</dd>
-<dt><code>-right3d</code><i>&nbsp;<wbr>color</i></dt>
+<dt><code>-right3d</code><i>&nbsp;color</i></dt>
 <dd> Color used for right eye in 3d mode.</dd>
-<dt><code>-left3d</code><i>&nbsp;<wbr>color</i></dt>
+<dt><code>-left3d</code><i>&nbsp;color</i></dt>
 <dd> Color used for left eye in 3d mode.</dd>
-<dt><code>-both3d</code><i>&nbsp;<wbr>color</i></dt>
+<dt><code>-both3d</code><i>&nbsp;color</i></dt>
 <dd> Color used for overlapping images for left and right eye in 3d mode.</dd>
-<dt><code>-program</code><i>&nbsp;<wbr>programname</i></dt>
+<dt><code>-program</code><i>&nbsp;programname</i></dt>
 <dd> The <i>program</i> option sets the program to be used as the fortune generator. Currently used only for marquee and nose modes.</dd>
-<dt><code>-messagesfile</code><i>&nbsp;<wbr>formatted-filename</i></dt>
+<dt><code>-messagesfile</code><i>&nbsp;formatted-filename</i></dt>
 <dd> The <i>messagesfile</i> option sets the file to be used as the fortune generator. The first entry is the number of fortunes, the next line contains the first fortune. Fortunes begin with a &quot;%%&quot; on a line by itself. Currently used only for marquee and nose modes. If one exists, it takes precedence over the fortune program.</dd>
-<dt><code>-messagefile</code><i>&nbsp;<wbr>filename</i></dt>
+<dt><code>-messagefile</code><i>&nbsp;filename</i></dt>
 <dd> The <i>messagefile</i> option sets the file whose contents are displayed. Currently used only for marquee and nose modes. If one exists, it takes precedence over the fortune program and messagesfile.</dd>
-<dt><code>-message</code><i>&nbsp;<wbr>textstring</i></dt>
+<dt><code>-message</code><i>&nbsp;textstring</i></dt>
 <dd> The <i>message</i> option sets the text to be displayed in a mode. Currently used only for flag, marquee and nose modes. If one exists, it takes precedence over the fortune program, messagesfile and message.</dd>
-<dt><code>-messagefont</code><i>&nbsp;<wbr>fontname</i></dt>
+<dt><code>-messagefont</code><i>&nbsp;fontname</i></dt>
 <dd> The <i>messagefont</i> option sets the font to be used in the mode. Currently used only for flag, marquee, and nose modes.</dd>
-<dt><code>-bitmap</code><i>&nbsp;<wbr>filename</i></dt>
+<dt><code>-bitmap</code><i>&nbsp;filename</i></dt>
 <dd> The <i>bitmap</i> option sets the xbm, xpm, or ras file to be displayed with flag, image, life, life1d, maze, or puzzle mode. For eyes and pacman only a xbm file is accepted. Certain modes reject the bitmap if too big. / </dd>
 </dl>
 <h2>MORE OPTIONS (these may not be available)</h2>
 <dl>
-<dt><code>-cpasswd</code><i>&nbsp;<wbr>crypted-password</i></dt>
+<dt><code>-cpasswd</code><i>&nbsp;crypted-password</i></dt>
 <dd> The <i>cpasswd</i> option sets the key to be this text string to unlock <code>xlock</code> instead of password file.</dd>
-<dt><code>-forceLogout</code><i>&nbsp;<wbr>minutes</i></dt>
+<dt><code>-forceLogout</code><i>&nbsp;minutes</i></dt>
 <dd> The <i>forceLogout</i> option sets <i>minutes</i> to auto-logout.</dd>
-<dt><code>-logoutButton</code><i>&nbsp;<wbr>minutes</i></dt>
+<dt><code>-logoutButton</code><i>&nbsp;minutes</i></dt>
 <dd> The <i>logoutButton</i> option sets <i>minutes</i> to logoutButton is available on password screen.</dd>
-<dt><code>-logoutButtonLabel</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-logoutButtonLabel</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> is a message shown inside logout button when logout button is displayed. Defaults to &quot;Logout&quot;.</dd>
-<dt><code>-logoutButtonHelp</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-logoutButtonHelp</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> is a message shown outside logout button when logout button is displayed. Defaults to &quot;Click the \&quot;Logout\&quot; button to log out current
  user and make workstation available.&quot;</dd>
-<dt><code>-logoutFailedString</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-logoutFailedString</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> is a message shown when a logout is attempted and fails. Defaults to &quot;Logout attempt FAILED.
  Current user could not be automatically logged out.&quot;</dd>
 <dt><code>-/+dtsaver</code></dt>
 <dd> Turn on/off CDE Saver Mode. This option is only available if CDE support was compiled in.</dd>
 <dt><code>-/+xinerama</code></dt>
 <dd> Turn on/off Xinerama. This option is only available if Xinerama support was compiled in.</dd>
-<dt><code>-modulepath</code><i>&nbsp;<wbr>path</i></dt>
+<dt><code>-modulepath</code><i>&nbsp;path</i></dt>
 <dd> The <i>modulepath</i> option sets the <i>directories</i> that <code>xlock</code> searches for mode modules to load. It is a colon separated list of directories to search. If &quot;%S&quot; is included in the path, it is replaced by the default modulepath. To add a private module directory to the default path, use something like &#8216;%S:~/mymoduledir&#8217; as the path. This option is only available if module support was compiled in.</dd>
-<dt><code>-locksound</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-locksound</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> references sound to use at lock time. Default sound, male voice: &quot;Thank you, for your cooperation.&quot;</dd>
-<dt><code>-infosound</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-infosound</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> references sound to use for information. Default sound, male voice: &quot;Identify please.&quot;</dd>
-<dt><code>-validsound</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-validsound</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> references sound to when a password is valid. Default sound, female voice: &quot;Complete.&quot;</dd>
-<dt><code>-invalidsound</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-invalidsound</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> references sound to when a password is invalid. Default sound, female voice: &quot;I am not programmed to give you that information.&quot;</dd>
-<dt><code>-startCmd</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-startCmd</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> command to execute when the screen is locked. Commonly used instructions include: &quot;zaway&quot;. This command, if still running when the screensaver exits, will be killed.</dd>
-<dt><code>-endCmd</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-endCmd</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> command to execute when the screen is unlocked.</dd>
-<dt><code>-pipepassCmd</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-pipepassCmd</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> command into which to pipe the password when the screen is unlocked.</dd>
-<dt><code>-logoutCmd</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-logoutCmd</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> command to execute when the program logs the user out (either via the autologout or by pressing the logout button).</dd>
-<dt><code>-mailCmd</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-mailCmd</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> command to execute when the program to check mail.</dd>
-<dt><code>-mailIcon</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-mailIcon</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> of file for the &quot;mail arrived&quot; bitmap.</dd>
-<dt><code>-nomailIcon</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-nomailIcon</code><i>&nbsp;string</i></dt>
 <dd> Text <i>string</i> of file for the &quot;no mail&quot; bitmap.</dd>
-<dt><code>-dpmsstandby &nbsp;<wbr>seconds</code></dt>
+<dt><code>-dpmsstandby &nbsp;seconds</code></dt>
 <dd> Allows one to set DPMS Standby for monitor (0 is defined as infinite). (Horizontal sync on, Vertical sync off, RGB guns off, power supply on, tube filaments energized, (screen saver mode). Typical 17 inch screen&#8230; 110 out of 120 watts with a 3 sec recovery time.) This option is only available if DPMS support was compiled in. Minimum timeout is 5 seconds.</dd>
-<dt><code>-dpmssuspend &nbsp;<wbr>seconds</code></dt>
+<dt><code>-dpmssuspend &nbsp;seconds</code></dt>
 <dd> Allows one to set DPMS Suspend for monitor (0 is defined as infinite). (Horizontal sync off, Vertical sync on, RGB guns off, power supply off, tube filaments energized. Typical 17 inch screen &#8230; 15 out of 120 watts with a 3 sec recovery time.) This option is only available if DPMS support was compiled in. Minimum timeout is 5 seconds.</dd>
-<dt><code>-dpmsoff &nbsp;<wbr>seconds</code></dt>
+<dt><code>-dpmsoff &nbsp;seconds</code></dt>
 <dd> Allows one to set DPMS Power Off for monitor (0 is defined as infinite). (Horizontal sync off, Vertical sync off, Small auxiliary circuit stays on to monitor the HS/VS signals to enable power on when data needs to be displayed on the screen. Typical 17 inch screen &#8230; 5 out of 120 watts with a 10 sec recovery time.) This option is only available if DPMS support was compiled in. Minimum timeout is 5 seconds. </dd>
 </dl>
 <h2>SPECIAL MODE DEPENDENT OPTIONS</h2>
 <dl>
-<dt><code>-neighbors</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-neighbors</code><i>&nbsp;num</i></dt>
 <dd> The <i>neighbors</i> option sets the number of neighbors of a cell to 3, 4, 6, 9 (may not have real mathematical meaning), or 12 for several automata modes <i>(ant, bug, demon, dilemma, life, loop, voters, wator,</i> and <i>wire) (bug</i> and <i>loop</i> do not span this full range). Setting it to 0 typically randomizes this, except where bitmaps are used <i>(dilemma, life, voters,</i> and <i>wator).</i></dd>
 <dt><code>-/+eyes</code></dt>
 <dd> Turn on and off eyes for <i>ant, ant3d,</i> and <i>bug.</i></dd>
@@ -614,31 +614,31 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> Turn on and off mouse interaction in <i>eyes, fire, julia, solitaire, sballs, swarm,</i> and <i>tetris.</i> For <i>maze, pacman, solitaire</i> and <i>tetris</i> this may not be available depending on how <code>xlock</code> was configured.</dd>
 <dt><code>-/+texture</code></dt>
 <dd> Turn on and off texturing in <i>fire,</i> <i>lament</i> and <i>sballs.</i> This may not be available depending on how <code>xlock</code> was configured.</dd>
-<dt><code>-rule</code><i>&nbsp;<wbr>&lt;rule&gt;</i></dt>
+<dt><code>-rule</code><i>&nbsp;&lt;rule&gt;</i></dt>
 <dd> The rule string is defined as S&lt;neighborhood&gt;/B&lt;neighborhood&gt; for <i>life</i> and <i>life3d.</i> Special parameters: P, picks a random rule from all rules that have known patterns; G, picks a random rule from all rules that have known gliders. For <i>life</i> a good example is Conway&#8217;s rule which is S23/B3. Others are B36/S23 and B3678/S34678. For <i>life3d</i> good examples are Bay&#8217;s rules which are S45/B5, S567/B6, S56/B5, and S67/B67. The rule string is defined as a binary string (requires at least one 1 and one 0) for <i>ant</i> and a base 4 (or quadranary) string (requires 3 of 4 digits to be represented) for <i>ant3d.</i> Here a special parameter, T and then a number, will pick a specific table.</dd>
-<dt><code>-lifefile</code><i>&nbsp;<wbr>filename</i></dt>
+<dt><code>-lifefile</code><i>&nbsp;filename</i></dt>
 <dd> The <i>lifefile</i> option sets the <i>life</i> and <i>life3d</i> lifeform. Only one format is currently supported, similar to the #P xlife format. For <i>life3d,</i> 2 linefeeds in a row are assumed to advance the depth.</dd>
-<dt><code>-arms</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-arms</code><i>&nbsp;num</i></dt>
 <dd> Allows one to set the number of arms in <i>anemone.</i></dd>
-<dt><code>-finpoints</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-finpoints</code><i>&nbsp;num</i></dt>
 <dd> Allows one to set the width of the arms in <i>anemone.</i></dd>
-<dt><code>-width</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-width</code><i>&nbsp;num</i></dt>
 <dd> Allows one to set the final number of points in each array of <i>anemone.</i></dd>
-<dt><code>-withdraws</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-withdraws</code><i>&nbsp;num</i></dt>
 <dd> Allows one to set the withdraw frequency in</dd>
 <dt><i>anemone.</i></dt>
-<dd> <code>-turnspeed</code><i>&nbsp;<wbr>num</i> Allows one to set the turning speed in</dd>
+<dd> <code>-turnspeed</code><i>&nbsp;num</i> Allows one to set the turning speed in</dd>
 <dt><code>-/+truchet</code></dt>
 <dd> Turn on and off Truchet lines (trail) in <i>ant.</i></dd>
 <dt><code>-/+altgeom</code></dt>
 <dd> Turn on and off alternate geometries (off euclidean space, on includes spherical and hyperbolic) in <i>apollonian</i> mode.</dd>
-<dt><code>-whalespeed</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-whalespeed</code><i>&nbsp;num</i></dt>
 <dd> Allows one to set the speed of the whales and dolphin in <i>atlantis.</i></dd>
 <dt><code>-/+boil</code></dt>
 <dd> Turn on and off having the bubbles bubble up in <i>bubble.</i></dd>
-<dt><code>-nx</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-nx</code><i>&nbsp;num</i></dt>
 <dd> Allows one to set the number of unit cells in x-direction in <i>crystal.</i></dd>
-<dt><code>-ny</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-ny</code><i>&nbsp;num</i></dt>
 <dd> Allows one to set the number of unit cells in y-direction in <i>crystal.</i></dd>
 <dt><code>-/+centre</code></dt>
 <dd> Turn on and off the centering on screen in <i>crystal.</i></dd>
@@ -668,7 +668,7 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> Turn on and off the Year 2000 countdown in <i>dclock.</i></dd>
 <dt><code>-/+millennium</code></dt>
 <dd> Turn on and off the Second Millennium (January 1, 2001) countdown in <i>dclock.</i></dd>
-<dt><code>-bonus</code><i>&nbsp;<wbr>value</i></dt>
+<dt><code>-bonus</code><i>&nbsp;value</i></dt>
 <dd> Allows one to set the bonus for cheating&#8230; between 1.0 and 4.0 in <i>dilemma.</i></dd>
 <dt><code>-/+conscious</code></dt>
 <dd> Turn off and on self-awareness in <i>dilemma.</i></dd>
@@ -680,7 +680,7 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> Turn on and off fog for <i>fire.</i></dd>
 <dt><code>-/+shadows</code></dt>
 <dd> Turn on and off shadows for <i>fire.</i></dd>
-<dt><code>-trees</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-trees</code><i>&nbsp;num</i></dt>
 <dd> Validate the displaying of trees for <i>fire</i> if greater than zero.</dd>
 <dt><code>-/+invert</code></dt>
 <dd> Turn on and off inverting of the <i>flag.</i></dd>
@@ -702,7 +702,7 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> Turn on and off lighting of the planet for <i>glplanet.</i></dd>
 <dt><code>-/+bounce</code></dt>
 <dd> Turn on and off bouncing movement of the planet for <i>glplanet.</i></dd>
-<dt><code>-pimage</code><i>&nbsp;<wbr>filename</i></dt>
+<dt><code>-pimage</code><i>&nbsp;filename</i></dt>
 <dd> Use the named xbm or xpm file for texturing the planet for <i>glplanet.</i> Use BUILTIN as filename for the builtin image taken from Xearth.</dd>
 <dt><code>-/+roll</code></dt>
 <dd> Turn on and off rolling of the planet for <i>glplanet.</i></dd>
@@ -728,9 +728,9 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> Turn on and off Jong&#8217;s <i>hop.</i></dd>
 <dt><code>-/+sine</code></dt>
 <dd> Turn on and off Barry Martin&#8217;s sine <i>hop.</i></dd>
-<dt><code>-pattern</code><i>&nbsp;<wbr>&lt;pattern&gt;</i></dt>
+<dt><code>-pattern</code><i>&nbsp;&lt;pattern&gt;</i></dt>
 <dd> Allows one to set the pattern for <i>juggle.</i></dd>
-<dt><code>-tail</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-tail</code><i>&nbsp;num</i></dt>
 <dd> Minimum Trail Length for <i>juggle.</i></dd>
 <dt><code>-/+real</code></dt>
 <dd> Turn on/off real-time juggling for <i>juggle.</i> <code>Deprecated.</code> There should be no need to turn off real-time juggling, even on slow systems. Adjust speed using <code>-count</code>.</dd>
@@ -750,7 +750,7 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> Turn on/off Bowling Balls in <i>juggle.</i></dd>
 <dt><code>-/+planetary</code></dt>
 <dd> Turn on and off planetary gears in <i>gears.</i></dd>
-<dt><code>-planetsize</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-planetsize</code><i>&nbsp;num</i></dt>
 <dd> Sets the size of the screen for planetary option in <i>gears.</i> This is for machines with slower CPU. (Set to 0 for full screen).</dd>
 <dt><code>-/+disconnected</code></dt>
 <dd> Turn on and off disconnected pen movement in <i>kaleid.</i></dd>
@@ -792,7 +792,7 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> Turn on and off sheath extension for <i>loop.</i></dd>
 <dt><code>-/+wrap</code></dt>
 <dd> Turn on and off wrapping of borders for <i>loop.</i></dd>
-<dt><code>-increment</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-increment</code><i>&nbsp;num</i></dt>
 <dd> Sets the option for increasing orders in <i>mandelbrot.</i></dd>
 <dt><code>-/+alpha</code></dt>
 <dd> Turn on and off interior displaying level of closest return in <i>mandelbrot.</i></dd>
@@ -818,7 +818,7 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> Turn on and off showing the molecules in a blue box in <i>molecule.</i></dd>
 <dt><code>-/+bonds</code></dt>
 <dd> Turn on and off the drawing of the atomic bonds in <i>molecule.</i></dd>
-<dt><code>-molecule</code><i>&nbsp;<wbr>filename</i></dt>
+<dt><code>-molecule</code><i>&nbsp;filename</i></dt>
 <dd> Read a molecule structure from a pdb file in <i>molecule.</i></dd>
 <dt><code>-/+labels</code></dt>
 <dd> Turn on and off the labeling of the atoms in <i>molecule.</i></dd>
@@ -832,11 +832,11 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> Turn on and off the moving of the molecule on a sinoid curve in <i>molecule.</i> Turn on and off movements in <i>fire.</i></dd>
 <dt><code>-/+ammann</code></dt>
 <dd> Turn on and off lines for <i>penrose.</i></dd>
-<dt><code>-increment</code><i>&nbsp;<wbr>value</i></dt>
+<dt><code>-increment</code><i>&nbsp;value</i></dt>
 <dd> Allows fine adjustments to order in <i>mandelbrot.</i></dd>
 <dt><code>-/+erase</code></dt>
 <dd> Turn on and off erasing for <i>spline.</i> If this option is on, <i>cycles</i> is divided by 64 to compute the number of lines, so as to be compatible when using -fullrandom.</dd>
-<dt><code>-factory</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-factory</code><i>&nbsp;num</i></dt>
 <dd> Number of extra factory parts in <i>pipes.</i></dd>
 <dt><code>-/+fisheye</code></dt>
 <dd> Turn on if you want a zoomed-in view of <i>pipes.</i></dd>
@@ -846,11 +846,11 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> Turn on if you want the pipe system rotated in <i>pipes.</i></dd>
 <dt><code>-/+complete</code></dt>
 <dd> Turn on or off complete graph morphing in <i>qix.</i></dd>
-<dt><code>-msg</code><i>&nbsp;<wbr>textstring</i></dt>
+<dt><code>-msg</code><i>&nbsp;textstring</i></dt>
 <dd> Allows one to pass different explosion elements to <i>pyro2.</i> The explosion types is one of &amp;0, &amp;1, &#8230; &amp;9, &amp;a, &#8230; &amp;f each of which presents a different type of explosion. Normal text can be sent, the string may contain blanks if quoted. An operation system logo will be shown, if the # sign is sent.</dd>
-<dt><code>-fnt</code><i>&nbsp;<wbr>font</i></dt>
+<dt><code>-fnt</code><i>&nbsp;font</i></dt>
 <dd> Allows one to pass different elements to <i>pyro2.</i></dd>
-<dt><code>-size[xyz]</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-size[xyz]</code><i>&nbsp;num</i></dt>
 <dd> Number represents the number of cubies on the x, y, or z axis. Negative numbers offer randomness from 2 to the absolute value of the number. <i>star.</i></dd>
 <dt><code>-/+hideshuffling</code></dt>
 <dd> Turn on or off hidden shuffle phase for <i>rubik</i> and <i>skewb.</i></dd>
@@ -860,44 +860,44 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> Turn on or off shadowing in <i>shape.</i></dd>
 <dt><code>-/+stippling</code></dt>
 <dd> Turn on or off stippling in <i>shape.</i></dd>
-<dt><code>-intensity</code><i>&nbsp;<wbr>value</i></dt>
+<dt><code>-intensity</code><i>&nbsp;value</i></dt>
 <dd> Set the brightness (default 2185) of the sierpinski structure for <i>sierpinski3d.</i></dd>
-<dt><code>-maxdepth</code><i>&nbsp;<wbr>value</i></dt>
+<dt><code>-maxdepth</code><i>&nbsp;value</i></dt>
 <dd> Set the maximum depth (up to 10) of the sierpinski structure for <i>sierpinski3d.</i></dd>
-<dt><code>-speed</code><i>&nbsp;<wbr>value</i></dt>
+<dt><code>-speed</code><i>&nbsp;value</i></dt>
 <dd> Determines after how much steps the depth changes for <i>sierpinski3d.</i></dd>
-<dt><code>-trek</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-trek</code><i>&nbsp;num</i></dt>
 <dd> If its a high number you will see the space ship all the time in <i>star.</i></dd>
 <dt><code>-/+rock</code></dt>
 <dd> Turn on and off rocks for <i>star.</i> If this is off, stars will be seen instead.</dd>
 <dt><code>-/+straight</code></dt>
 <dd> Turn on if <i>star</i> gets you motion sick.</dd>
-<dt><code>-cyclepeed</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-cyclepeed</code><i>&nbsp;num</i></dt>
 <dd> Set speed of cycling in <i>starfish.</i></dd>
-<dt><code>-rotation</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-rotation</code><i>&nbsp;num</i></dt>
 <dd> Set rotation velocity in <i>starfish.</i></dd>
-<dt><code>-thickness</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-thickness</code><i>&nbsp;num</i></dt>
 <dd> Set thickness in <i>starfish.</i></dd>
 <dt><code>-/+rock</code></dt>
 <dd> Turn on and off blob for <i>starfish.</i></dd>
-<dt><code>-spinspeed</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-spinspeed</code><i>&nbsp;num</i></dt>
 <dd> Set speed of rotation, in degrees per frame for <i>superquadrics.</i></dd>
 <dt><code>-/+bonus</code></dt>
 <dd> Turn on in <i>tetris</i> to see 5 square bonus pieces.</dd>
 <dt><code>-/+well</code></dt>
 <dd> Turn on in <i>tetris</i> to see welltris.</dd>
-<dt><code>-ttfont</code><i>&nbsp;<wbr>filename</i></dt>
+<dt><code>-ttfont</code><i>&nbsp;filename</i></dt>
 <dd> Sets the True Type font file (or font directory) used for <i>text3d</i></dd>
-<dt><code>-extrusion</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-extrusion</code><i>&nbsp;num</i></dt>
 <dd> Sets length of the text extrusion for <i>text3d</i></dd>
-<dt><code>-rot_amplitude</code><i>&nbsp;<wbr>float</i></dt>
+<dt><code>-rot_amplitude</code><i>&nbsp;float</i></dt>
 <dd> Sets rotation amplitude value of each letter for <i>text3d</i></dd>
-<dt><code>-rot_frequency</code><i>&nbsp;<wbr>float</i></dt>
+<dt><code>-rot_frequency</code><i>&nbsp;float</i></dt>
 <dd> Sets rotation frequency for <i>text3d</i></dd>
 <dt><code>-/+no_split</code></dt>
 <dd> Turn on and off word splitting for <i>text3d</i></dd>
-<dt><code>-ttanimate</code><i>&nbsp;<wbr>function_name</i></dt>
-<dd> Sets the animation function used for <i>text3d.</i> Currently one of : Random &nbsp;<wbr>FullRandom &nbsp;<wbr>Default &nbsp;<wbr>Default2 &nbsp;<wbr>None &nbsp;<wbr>Crazy &nbsp;<wbr>UpDown &nbsp;<wbr>Extrude &nbsp;<wbr>RotateXY &nbsp;<wbr>RotateYZ &nbsp;<wbr>Frequency &nbsp;<wbr>Amplitude</dd>
+<dt><code>-ttanimate</code><i>&nbsp;function_name</i></dt>
+<dd> Sets the animation function used for <i>text3d.</i> Currently one of : Random &nbsp;FullRandom &nbsp;Default &nbsp;Default2 &nbsp;None &nbsp;Crazy &nbsp;UpDown &nbsp;Extrude &nbsp;RotateXY &nbsp;RotateYZ &nbsp;Frequency &nbsp;Amplitude</dd>
 <dt><code>-speed </code><i>km/h</i></dt>
 <dd> The speed for all planes in km/h for <i>xcl.</i></dd>
 <dt><code>-frametime </code><i>microseconds</i></dt>
@@ -916,11 +916,11 @@ description: "xlock – Locks the local X display until a password is entered."
 <dd> The auto scale for automatic fit into the window is <i>De</i>activated with this option for <i>xcl.</i></dd>
 <dt><code>-randomstart</code></dt>
 <dd> Use a random start point for models at startup for <i>xcl.</i></dd>
-<dt><code>-duration</code><i>&nbsp;<wbr>seconds</i></dt>
+<dt><code>-duration</code><i>&nbsp;seconds</i></dt>
 <dd> Allows one to set a duration for a mode in <i>random.</i> Duration of 0 is defined as infinite.</dd>
 <dt><code>-/+fullrandom</code></dt>
 <dd> Turn on/off randomness options within modes in <i>random.</i> Not implemented for all mode options.</dd>
-<dt><code>-modelist</code><i>&nbsp;<wbr>textstring</i></dt>
+<dt><code>-modelist</code><i>&nbsp;textstring</i></dt>
 <dd> Allows one to pass a list of files to randomly display to <i>random.</i> &quot;all&quot; will get all files but blank (and bomb if compiled in). &quot;all,blank&quot; will get all modes. &quot;all,-image bounce,+blank&quot; will get all modes excluding image and bounce modes. &quot;bug wator&quot; will get only bug and wator. &quot;allgl&quot; will get only the GL modes if compiled in, all-allgl will get all excluding the GL modes, &quot;allnice&quot; will weed out high cpu usage modes (as well as hackers and gl modes). &quot;allxpm&quot; will get all modes that use xpm. &quot;allwrite&quot; will get all modes that take advantage of writable colormaps (not including xpm). &quot;all3d&quot; will get all the modes that support this option. &quot;allmouse&quot; will get all the modes that support mouse interaction. Similarly, &quot;allautomata&quot; for automata modes, &quot;allfractal&quot; for fractal modes, &quot;allgeometry&quot; for geometry modes, &quot;allspace&quot; for space modes. The random mode itself can not be referenced.</dd>
 <dt><code>-/+sequential</code></dt>
 <dd> Turn on non-random <i>random</i> option. </dd>
@@ -932,24 +932,21 @@ description: "xlock – Locks the local X display until a password is entered."
 <h2>XLOCK AND SSH-AGENT</h2>
 <p> If you use <a href="/docs/linux/man/1-ssh-agent/">ssh-agent</a>(1) to avoid entering a passphrase every time you use one of your <a href="/docs/linux/man/1-ssh/">ssh</a>(1) private keys, it&#8217;s good security practice to have ssh-agent forget the keys before you leave your terminal unattended. That way, an attacker who takes over your terminal won&#8217;t be able to use your private ssh keys to log in to other systems. Once you return to your terminal, you can enter the passphrase and re-add the keys to ssh-agent. There are a couple of ways in which <code>xlock</code> can help to automate this process. Firstly, the <i>startCmd</i> option allows <code>xlock</code> to be configured to run &#8216;ssh-add -D&#8217; every time you lock the screen, so that your keys are automatically deleted from ssh-agent. If the passphrase on your ssh keys is the same as your password, then <code>xlock</code> can also be made to re-add the keys to ssh-agent when you unlock the screen, via the <i>pipepassCmd</i> option. This requires a bit of scripting, as the command must read your password from standard input and then automate the interaction with ssh-add to re-add the keys. There is an example of such a script in the <code>xlock</code> distribution &#8211; see <i>etc/xlockssh*</i> </p>
 <h2>BUGS</h2>
-<p> &quot;kill -KILL <code>xlock</code> &quot; causes the server that was locked to be unusable, since all hosts (including localhost) were removed from the access control list to lock out new X clients, and since <code>xlock</code> could not catch SIGKILL, it terminated before restoring the access control list. This will leave the X server in a state where <i>&quot;you can no longer connect to that server, and this operation cannot be reversed unless you reset the server.&quot;</i> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-From the X11R4 Xlib Documentation, Chapter 7.</p>
+<p> &quot;kill -KILL <code>xlock</code> &quot; causes the server that was locked to be unusable, since all hosts (including localhost) were removed from the access control list to lock out new X clients, and since <code>xlock</code> could not catch SIGKILL, it terminated before restoring the access control list. This will leave the X server in a state where <i>&quot;you can no longer connect to that server, and this operation cannot be reversed unless you reset the server.&quot;</i> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-From the X11R4 Xlib Documentation, Chapter 7.</p>
 <p> NCD terminals do not allow xlock to remove all the hosts from the access control list. Therefore you will need to use the &quot;-remote&quot; and &quot;-allowaccess&quot; switches. If you happen to run without &quot;-allowaccess&quot; on an NCD terminal, <code>xlock</code> will not work and you will need to reboot the terminal, or simply go into the SETUP menus, under &#8216;Network Parameters&#8217;, and turn off TCP/IP access control. </p>
 <h2>SEE ALSO</h2>
 <p> X(1), Xlib Documentation. </p>
 <h2>AUTHOR</h2>
 <p> Maintained by:</p>
 <dl>
-<dt>
-</dt><dd> David A. Bagley, &lt;<i>bagleyd AT verizon.net</i>&gt;</dd></dl>
+<dd> David A. Bagley, &lt;<i>bagleyd AT verizon.net</i>&gt;</dd></dl>
 <p> The latest version is currently at:</p>
 <dl>
-<dt>
-</dt><dd> <i><a rel="nofollow" href="http://www.sillycycle.com/xlock">http://www.sillycycle.com/xlock</a></i><br/>
+<dd> <i><a rel="nofollow" href="http://www.sillycycle.com/xlock">http://www.sillycycle.com/xlock</a></i><br/>
  <i><a href="ftp://ibiblio.org/pub/Linux/X11/screensavers">ftp://ibiblio.org/pub/Linux/X11/screensavers</a></i></dd></dl>
 <p> Original Author:</p>
 <dl>
-<dt>
-</dt><dd> Patrick J. Naughton, &lt;<i>naughton AT eng.sun.com</i>&gt;<br/>
+<dd> Patrick J. Naughton, &lt;<i>naughton AT eng.sun.com</i>&gt;<br/>
  Mailstop 21-14<br/>
  Sun Microsystems Laboratories, Inc.<br/>
  Mountain View, CA 94043<br/>
@@ -960,6 +957,6 @@ description: "xlock – Locks the local X display until a password is entered."
  Copyright (c) 1993-2016 by David A. Bagley </p>
 <p> Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is hereby granted, provided that the above copyright notice appear in all copies and that both that copyright notice and this permission notice appear in supporting documentation. </p>
 <p> This file is provided AS IS with no warranties of any kind. The author shall have no liability with respect to the infringement of copyrights, trade secrets or any patents by this file or any part thereof. In no event will the author be liable for any lost revenue or profits or<br/>
-&nbsp;<wbr>other special, indirect and consequential damages.<br/>
+&nbsp;other special, indirect and consequential damages.<br/>
  The original BSD daemon is Copyright (c) 1988 Marshall Kirk McKusick. All Rights Reserved.<br/>
  DEC, HP, IBM, Linux, SCO, SGI, and Sun icons have their respective copyrights. </p>

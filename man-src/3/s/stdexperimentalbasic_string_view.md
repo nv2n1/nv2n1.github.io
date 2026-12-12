@@ -4,6 +4,7 @@ name: "stdexperimentalbasic_string_view"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalbasic_string_view/"
+description: "std::experimental::basic_string_view<CharT,Traits>::to_string,std::experimental::basic_string_view<CharT,Traits>::operatorbasic_string -..."
 ---
 
 std::experimental::basic_string_view&lt;CharT,Traits&gt;::to_string,std::experimental::basic_string_view&lt;CharT,Traits&gt;::operatorbasic_string - std::experimental::basic_string_view&lt;CharT,Traits&gt;::to_string,std::experimental::basic_string_view&lt;CharT,Traits&gt;::operatorbasic_string

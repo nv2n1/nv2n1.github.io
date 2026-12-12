@@ -18,7 +18,6 @@ stg rename[options][--][oldpatch]&lt;newpatch&gt;
 <h2>OPTIONS</h2>
 <p> -b BRANCH, &#8211;branch BRANCH</p>
 <dl>
-<dt>
-</dt><dd> use BRANCH instead of the default one.</dd></dl>
+<dd> use BRANCH instead of the default one.</dd></dl>
 <h2>STGIT</h2>
 <p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>

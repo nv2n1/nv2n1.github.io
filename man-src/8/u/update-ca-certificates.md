@@ -19,11 +19,11 @@ description: "update-ca-certificates – update /etc/ssl/certs and ca-certificat
 <h2>Options</h2>
 <p>A summary of options is included below.</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show summary of options.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Be verbose. Output <code>openssl rehash</code>.</dd>
-<dt><code>-f, &#8211;fresh</code></dt>
+<dt><code>-f, --fresh</code></dt>
 <dd>Fresh updates. Remove symlinks in /etc/ssl/certs directory.</dd></dl>
 <h2>Files</h2>
 <dl>

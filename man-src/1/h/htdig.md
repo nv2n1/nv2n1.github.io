@@ -15,7 +15,7 @@ description: "htdig – retrieve HTML documents for ht://Dig search engine"
 <p> Htdig retrieves HTML documents using the HTTP protocol and gathers information from these documents which can later be used to search these documents. This program can be referred to as the search robot.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Get the list of URLs to start indexing from standard input. This will override the default parameter <i>start_url</i> specified in the config file and the file supplied to the <i>-m</i> option.</dd>
 <dt><code>-a</code></dt>
 <dd> Use alternate work files. Tells htdig to append <i>.work</i> to database files, causing a second copy of the database to be built. This allows the original files to be used by htsearch during the indexing run.</dd>
@@ -145,22 +145,17 @@ description: "htdig – retrieve HTML documents for ht://Dig search engine"
 <dd> Tells htdig to send the supplied username and password with each HTTP request. The credentials will be encoded using the <i>&#8216;Basic&#8217;</i> authentication method. There <code>HAS</code> to be a colon (:) between the username and password.</dd>
 <dt><code>-v</code></dt>
 <dd> Verbose mode. This increases the verbosity of the program. Using more than 2 is probably only useful for debugging purposes. The default verbose mode (using only one -v) gives a nice progress report while digging. Please consult the section below on the exact format of the progress report.</dd>
-<dt></dt></dl>
+</dl>
 <h2>FORMAT OF THE PROGRESS REPORT GIVEN IN VERBOSE MODE</h2>
 <dd> A line is shown for each URL, with 3 numbers before the URL and some symbols after the URL. The first number is the number of documents parsed so far, the second is the DocID for this document, and the third is the hop count of the document (number of hops from one of the start_url documents). Signification of the sybols printed after the url:</dd>
 <dl>
-<dt>
-</dt><dd> <i>&quot;*&quot;</i> is printed for a link already visited</dd>
-<dt>
-</dt><dd> <i>&quot;+&quot;</i> is printed for a new link just queued</dd>
-<dt>
-</dt><dd> <i>&quot;-&quot;</i> is output for a link rejected for any of a number of reasons. To find out what those reasons are, you need to run htdig with at least 3 <i>-v</i> options, i.e. <i>-vvv</i>.</dd>
+<dd> <i>&quot;*&quot;</i> is printed for a link already visited</dd>
+<dd> <i>&quot;+&quot;</i> is printed for a new link just queued</dd>
+<dd> <i>&quot;-&quot;</i> is output for a link rejected for any of a number of reasons. To find out what those reasons are, you need to run htdig with at least 3 <i>-v</i> options, i.e. <i>-vvv</i>.</dd>
 <dt>If there are no &quot;*&quot;, &quot;+&quot; or &quot;-&quot; symbols after the URL, it doesn&#8217;t mean the document was not parsed or was empty, but only that no links to other documents were found within it. With more verbose output, these symbols will get interspersed in several lines of debugging output.</dt>
-<dd>
-</dd><dt></dt></dl>
+</dl>
 <h2>FILES</h2>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>/etc/htdig/htdig.conf</code></dt>
 <dd> The default configuration file. <code>/var/lib/htdig/db.docdb</code> Stores data about each document (title, url, etc.). <code>/var/lib/htdig/db.words.db, /var/lib/htdig/db.words.db_weakcmpr</code> Record which documents each word occurs in. <code>/var/lib/htdig/db.excerpts</code> Stores start of each document to show context of matches.</dd></dl>
 <h2>SEE ALSO</h2>

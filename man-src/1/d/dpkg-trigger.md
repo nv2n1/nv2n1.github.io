@@ -18,25 +18,25 @@ description: "dpkg-trigger – a package trigger utility"
 <p> Unrecognized trigger name syntaxes are an error for <code>dpkg-trigger</code>.</p>
 <h2>COMMANDS</h2>
 <dl>
-<dt><code>&#8211;check-supported</code></dt>
+<dt><code>--check-supported</code></dt>
 <dd> Check if the running <code>dpkg</code> supports triggers (usually called from a postinst). Will exit <code>0</code> if a triggers-capable <code>dpkg</code> has run, or <code>1</code> with an error message to stderr if not. Normally, however, it is better just to activate the desired trigger with <code>dpkg-trigger</code>.</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Show the usage message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version and exit.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;admindir=</code><i>dir</i></dt>
+<dt><code>--admindir=</code><i>dir</i></dt>
 <dd> Change the location of the <code>dpkg</code> database. The default location is <i>/var/lib/dpkg</i>.</dd>
-<dt><code>&#8211;root=</code><i>directory</i></dt>
+<dt><code>--root=</code><i>directory</i></dt>
 <dd> Set the root directory to <i>directory</i>, which sets the administrative directory to &laquo;<i>directory</i>/var/lib/dpkg&raquo; (since dpkg 1.21.0).</dd>
-<dt><code>&#8211;by-package=</code><i>package</i></dt>
+<dt><code>--by-package=</code><i>package</i></dt>
 <dd> Override trigger awaiter (normally set by <code>dpkg</code> through the <code>DPKG_MAINTSCRIPT_PACKAGE</code> environment variable of the maintainer scripts, naming the package to which the script belongs, and this will be used by default).</dd>
-<dt><code>&#8211;no-await</code></dt>
+<dt><code>--no-await</code></dt>
 <dd> This option arranges that the calling package <i>T</i> (if any) need not await the processing of this trigger; the interested package(s) <i>I</i>, will not be added to <i>T</i>&#8216;s trigger processing awaited list and <i>T</i>&#8216;s status is unchanged. <i>T</i> may be considered installed even though <i>I</i> may not yet have processed the trigger.</dd>
-<dt><code>&#8211;await</code></dt>
-<dd> This option does the inverse of <code>&#8211;no-await</code> (since dpkg 1.17.21). If the interested package has declared a &#8220;noawait&#8221; directive, then this option will not be effective. It is currently the default behavior.</dd>
-<dt><code>&#8211;no-act</code></dt>
+<dt><code>--await</code></dt>
+<dd> This option does the inverse of <code>--no-await</code> (since dpkg 1.17.21). If the interested package has declared a &#8220;noawait&#8221; directive, then this option will not be effective. It is currently the default behavior.</dd>
+<dt><code>--no-act</code></dt>
 <dd> Just test, do not actually change anything.</dd></dl>
 <h2>EXIT STATUS</h2>
 <dl>
@@ -49,9 +49,9 @@ description: "dpkg-trigger – a package trigger utility"
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><code>DPKG_ROOT</code></dt>
-<dd> If set and the <code>&#8211;root</code> option has not been specified, it will be used as the filesystem root directory (since dpkg 1.21.0).</dd>
+<dd> If set and the <code>--root</code> option has not been specified, it will be used as the filesystem root directory (since dpkg 1.21.0).</dd>
 <dt><code>DPKG_ADMINDIR</code></dt>
-<dd> If set and the <code>&#8211;admindir</code> option has not been specified, it will be used as the <code>dpkg</code> data directory.</dd>
+<dd> If set and the <code>--admindir</code> option has not been specified, it will be used as the <code>dpkg</code> data directory.</dd>
 <dt><code>DPKG_COLORS</code></dt>
 <dd> Sets the color mode (since dpkg 1.18.5). The currently accepted values are: <code>auto</code> (default), <code>always</code> and <code>never</code>.</dd></dl>
 <h2>SEE ALSO</h2>

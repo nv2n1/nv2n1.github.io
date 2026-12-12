@@ -85,12 +85,10 @@ int fmtmsg(long classification, const char *label,
 <p> The environment variable <code>MSGVERB</code> (&quot;message verbosity&quot;) can be used to suppress parts of the output to <i>stderr</i>. (It does not influence output to the console.) When this variable is defined, is non-NULL, and is a colon-separated list of valid keywords, then only the parts of the message corresponding to these keywords is printed. Valid keywords are &quot;label&quot;, &quot;severity&quot;, &quot;text&quot;, &quot;action&quot; and &quot;tag&quot;. </p>
 <p> The environment variable <code>SEV_LEVEL</code> can be used to introduce new severity levels. By default, only the five severity levels described above are available. Any other numeric value would make <code>fmtmsg</code>() print nothing. If the user puts <code>SEV_LEVEL</code> with a format like </p>
 <dl>
-<dt>
-</dt><dd> SEV_LEVEL=[description[:description[:&#8230;]]]</dd></dl>
+<dd> SEV_LEVEL=[description[:description[:&#8230;]]]</dd></dl>
 <p> in the environment of the process before the first call to <code>fmtmsg</code>(), where each description is of the form </p>
 <dl>
-<dt>
-</dt><dd> severity-keyword,level,printstring</dd></dl>
+<dd> severity-keyword,level,printstring</dd></dl>
 <p> then <code>fmtmsg</code>() will also accept the indicated values for the level (in addition to the standard levels 0-4), and use the indicated printstring when such a level occurs. </p>
 <p> The severity-keyword part is not used by <code>fmtmsg</code>() but it has to be present. The level part is a string representation of a number. The numeric value must be a number greater than 4. This value must be used in the severity argument of <code>fmtmsg</code>() to select this class. It is not possible to overwrite any of the predefined classes. The printstring is the string printed when a message of this class is processed by <code>fmtmsg</code>().</p>
 <h2>VERSIONS</h2>
@@ -122,31 +120,31 @@ int fmtmsg(long classification, const char *label,
 <h2>EXAMPLES</h2>
 <p> #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;fmtmsg.h&gt; </p>
 <p> int main(void) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;long class&nbsp;=&nbsp;MM_PRINT | MM_SOFT | MM_OPSYS | MM_RECOVER;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int err; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;err&nbsp;=&nbsp;fmtmsg(class,&nbsp;&quot;util-linux:mount&quot;, MM_ERROR,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;unknown mount option&quot;,&nbsp;&quot;See&nbsp;<a href="/docs/linux/man/8-mount/">mount</a>(8).&quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;util-linux:mount:017&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;switch&nbsp;(err)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;case MM_OK:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;case MM_NOTOK:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Nothing printed
+&nbsp;&nbsp;&nbsp;&nbsp;long class&nbsp;=&nbsp;MM_PRINT | MM_SOFT | MM_OPSYS | MM_RECOVER;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int err; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;err&nbsp;=&nbsp;fmtmsg(class,&nbsp;&quot;util-linux:mount&quot;, MM_ERROR,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;unknown mount option&quot;,&nbsp;&quot;See&nbsp;<a href="/docs/linux/man/8-mount/">mount</a>(8).&quot;,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;util-linux:mount:017&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;switch&nbsp;(err)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;case MM_OK:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;case MM_NOTOK:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Nothing printed
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;case MM_NOMSG:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Nothing printed to stderr
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;case MM_NOMSG:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Nothing printed to stderr
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;case MM_NOCON:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;No console output
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;case MM_NOCON:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;No console output
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;default:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Unknown error from fmtmsg()
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;default:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Unknown error from fmtmsg()
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); } </p>
 <p> The output should be: </p>
 <p> util-linux:mount: ERROR: unknown mount option TO FIX: See <a href="/docs/linux/man/8-mount/">mount</a>(8). util-linux:mount:017 </p>
 <p> and after </p>

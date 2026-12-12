@@ -7,9 +7,9 @@ url: "/docs/linux/man/8-semanage-module/"
 description: "semanage-module – SELinux Policy Management module mapping tool"
 ---
 
-<p><code>semanage-module &#8211; SELinux Policy Management module mapping tool</code></p>
+<p><code>semanage-module -- SELinux Policy Management module mapping tool</code></p>
 <h2>Synopsis</h2>
-<p><code>semanage module [-h] [-n] [-N] [-S STORE] (-a | -r | -e | -d | &#8211;extract | &#8211;list [-C] | &#8211;deleteall) [module_name]</code> </p>
+<p><code>semanage module [-h] [-n] [-N] [-S STORE] (-a | -r | -e | -d | --extract | --list [-C] | --deleteall) [module_name]</code> </p>
 <h2>Description</h2>
 <p>semanage is used to configure certain elements of SELinux policy without requiring modification to or recompilation from policy sources. semanage module installs, removes, disables SELinux Policy modules. </p>
 <h2>Options</h2>

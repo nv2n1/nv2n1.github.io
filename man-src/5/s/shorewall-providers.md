@@ -34,10 +34,10 @@ description: "providers – Shorewall Providers file"
 <p> <code>INTERFACE</code> &#8211; <i>interface</i>[:<i>address</i>]</p>
 <dl>
 <dd>The name of the network interface to the provider. Must be listed in m[blue]<code><a href="/docs/linux/man/5-shorewall-interfaces/">shorewall-interfaces</a>(5)</code>m[][3]. In general, that interface should not have the <code>proxyarp</code> option specified unless <code>loose</code> is given in the OPTIONS column of this entry. Where more than one provider is serviced through a single interface, the <i>interface</i> must be followed by a colon and the IP <i>address</i> of the interface that is supplied by the associated provider.</dd></dl>
-<p> <code>GATEWAY</code> &#8211; {<code>&#8211;</code>|<i>address</i>[,<i>mac</i>]|<code>detect|none</code>}</p>
+<p> <code>GATEWAY</code> &#8211; {<code>--</code>|<i>address</i>[,<i>mac</i>]|<code>detect|none</code>}</p>
 <dl>
 <dd>The IP address of the provider&#8217;s gateway router. Beginning with Shorewall 4.6.2, you may also specify the MAC address of the gateway when there are multiple providers serviced through the same interface. When the MAC is not specified, Shorewall will detect the MAC during firewall start or restart. You can enter <code>detect</code> here and Shorewall will attempt to detect the gateway automatically. Beginning with Shorewall 5.0.6, you may also enter <code>none</code>. This causes creation of a routing table with no default route in it. For PPP devices, you may omit this column.</dd></dl>
-<p> <code>OPTIONS</code> (Optional) &#8211; [<code>&#8211;</code>|<i>option</i>[<code>,</code><i>option</i>]&#8230;]</p>
+<p> <code>OPTIONS</code> (Optional) &#8211; [<code>--</code>|<i>option</i>[<code>,</code><i>option</i>]&#8230;]</p>
 <dl>
 <dd>A comma-separated list selected from the following. The order of the options is not significant but the list may contain no embedded white-space. autosrc</dd>
 <dl>

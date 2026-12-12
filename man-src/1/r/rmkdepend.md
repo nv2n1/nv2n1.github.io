@@ -15,9 +15,9 @@ description: "rmkdepend – create dependencies in makefiles (ROOT Version)"
 <p> The <code>rmkdepend</code> program reads each <i>sourcefile</i> in sequence and parses it like a C-preprocessor, processing all <i>#include,</i> <i>#define,</i> <i>#undef,</i> <i>#ifdef,</i> <i>#ifndef,</i> <i>#endif,</i> <i>#if,</i> <i>#elif</i> and <i>#else</i> directives so that it can correctly tell which <i>#include,</i> directives would be used in a compilation. Any <i>#include,</i> directives can reference files having other <i>#include</i> directives, and parsing will occur in these files as well. </p>
 <p> Every file that a <i>sourcefile</i> includes, directly or indirectly, is what <code>rmkdepend</code> calls a <i>dependency.</i> These dependencies are then written to a <i>makefile</i> in such a way that <code><a href="/docs/linux/man/1-make/">make</a>(1)</code> will know which object files must be recompiled when a dependency has changed. </p>
 <p> By default, <code>rmkdepend</code> places its output in the file named <i>makefile</i> if it exists, otherwise <i>Makefile.</i> An alternate makefile may be specified with the <code>-f</code> option. It first searches the makefile for the line </p>
-<p>&nbsp;<wbr>#&nbsp;<wbr>DO NOT DELETE THIS LINE &#8212; make depend depends on it. </p>
+<p>&nbsp;#&nbsp;DO NOT DELETE THIS LINE &#8212; make depend depends on it. </p>
 <p> or one provided with the <code>-s</code> option, as a delimiter for the dependency output. If it finds it, it will delete everything following this to the end of the makefile and put the output after this line. If it doesn&#8217;t find it, the program will append the string to the end of the makefile and place the output following that. For each <i>sourcefile</i> appearing on the command line, <code>rmkdepend</code> puts lines in the makefile of the form </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>sourcefile.o: dfile &#8230; </p>
+<p>&nbsp;&nbsp;sourcefile.o: dfile &#8230; </p>
 <p> Where <i>sourcefile.o</i> is the name from the command line with its suffix replaced with &#8220;.o&#8221;, and <i>dfile</i> is a dependency discovered in a <i>#include</i> directive while parsing <i>sourcefile</i> or one of the files it included. </p>
 <h2>NOTE</h2>
 <p> The <code>rmkdepend</code> application is based on <i><a href="/docs/linux/man/1-makedepend/">makedepend</a></i>(1) from the X Consortium, but modified slightly to fit the needs of the <code>ROOT</code> system. This <i><a href="/docs/linux/man/1-man/">man</a></i>(1) page is more or less identical to the manpage for <i><a href="/docs/linux/man/1-makedepend/">makedepend</a></i>(1), except for this notice, and the <code>SEE ALSO</code> and <code>AUTHORS</code> sections.</p>
@@ -64,19 +64,19 @@ $(SRCS)
 <dd> If <code>rmkdepend</code> encounters a double hyphen (&#8211;) in the argument list, then any unrecognized argument following it will be silently ignored; a second double hyphen terminates this special treatment. In this way, <code>rmkdepend</code> can be made to safely ignore esoteric compiler arguments that might normally be found in a CFLAGS <code>make</code> macro (see the <code>EXAMPLE</code> section above). All options that <code>rmkdepend</code> recognizes and appear between the pair of double hyphens are processed normally.</dd>
 <dt><code>-t</code><i>targetfilename</i></dt>
 <dd> Filename. This allows you to specify an alternate target filename to be use for the preceding file. For example if you call </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>rmkdepend -sobj -pbuild file.cxx -tlibrary.so </p>
+<p>&nbsp;&nbsp;rmkdepend -sobj -pbuild file.cxx -tlibrary.so </p>
 <p> rather than inserting the line </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>build/file.obj: &#8230; </p>
+<p>&nbsp;&nbsp;build/file.obj: &#8230; </p>
 <p> <code>rmkdepend</code> will insert: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>library.so: &#8230; </p>
+<p>&nbsp;&nbsp;library.so: &#8230; </p>
 </dl>
 <h2>ALGORITHM</h2>
 <p> The approach used in this program enables it to run an order of magnitude faster than any other &#8220;dependency generator&#8221; I have ever seen. Central to this performance are two assumptions: that all files compiled by a single makefile will be compiled with roughly the same <i>-I</i> and <i>-D</i> options; and that most files in a single directory will include largely the same files. </p>
 <p> Given these assumptions, <code>rmkdepend</code> expects to be called once for each makefile, with all source files that are maintained by the makefile appearing on the command line. It parses each source and include file exactly once, maintaining an internal symbol table for each. Thus, the first file on the command line will take an amount of time proportional to the amount of time that a normal C preprocessor takes. But on subsequent files, if it encounters an include file that it has already parsed, it does not parse it again. </p>
 <p> For example, imagine you are compiling two files, <i>file1.c</i> and <i>file2.c,</i> they each include the header file <i>header.h,</i> and the file <i>header.h</i> in turn includes the files <i>def1.h</i> and <i>def2.h.</i> When you run the command </p>
-<p>&nbsp;<wbr>rmkdepend file1.c file2.c </p>
+<p>&nbsp;rmkdepend file1.c file2.c </p>
 <p> <code>rmkdepend</code> will parse <i>file1.c</i> and consequently, <i>header.h</i> and then <i>def1.h</i> and <i>def2.h.</i> It then decides that the dependencies for this file are </p>
-<p>&nbsp;<wbr>file1.o: header.h def1.h def2.h </p>
+<p>&nbsp;file1.o: header.h def1.h def2.h </p>
 <p> But when the program parses <i>file2.c</i> and discovers that it, too, includes <i>header.h,</i> it does not parse the file, but simply adds <i>header.h,</i> <i>def1.h</i> and <i>def2.h</i> to the list of dependencies for <i>file2.o.</i></p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-cc/">cc</a>(1), <a href="/docs/linux/man/1-make/">make</a>(1), <a href="/docs/linux/man/1-root/">root</a>(1), root-cint(1) </p>

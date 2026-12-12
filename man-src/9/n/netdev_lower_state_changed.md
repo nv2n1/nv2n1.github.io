@@ -4,6 +4,7 @@ name: "netdev_lower_state_changed"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netdev_lower_state_changed/"
+description: "netdev_lower_state_changed - Dispatch event about lower device state change"
 ---
 
 netdev_lower_state_changed - Dispatch event about lower device state change
@@ -15,7 +16,7 @@ netdev_lower_state_changed - Dispatch event about lower device state change
 <h2>Arguments</h2>
 
 <i>lower_dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
  
 
  <i>lower_state_info</i>

@@ -4,6 +4,7 @@ name: "ncl_isgetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_isgetr/"
+description: "ISGETR - Gets the current values of internal parameters of type REAL."
 ---
 
 ISGETR - Gets the current values of internal parameters of type REAL. 

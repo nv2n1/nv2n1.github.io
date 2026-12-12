@@ -126,7 +126,7 @@ expression , expression
 </code></pre>
 <p> Regular expressions are built up from characters as follows: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>c</i></dt>
 <dd> <p> matches any non-metacharacter <i>c</i>. </p>
@@ -152,7 +152,7 @@ expression , expression
 </dl>
 <p> Regular expressions are built up from other regular expressions as follows: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>r</i>1 <i>r</i>2</dt>
 <dd> <p> matches <i>r</i>1 followed immediately by <i>r</i>2 (concatenation). </p>
@@ -234,7 +234,7 @@ expression , expression
 <code></code><h3>7. Builtin-variables</h3>
 <p> The following variables are built-in and initialized before program execution. </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>ARGC</code></dt>
 <dd> <p> number of command line arguments. </p>
@@ -288,7 +288,7 @@ expression , expression
 <h3>8. Built-in functions</h3>
 <p> String functions </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>gsub(</code><i>r,s,t</i>) gsub(<i>r,s</i>)</dt>
 <dd> <p> Global substitution, every match of regular expression <i>r</i> in variable <i>t</i> is replaced by string <i>s</i>. The number of replacements is returned. If <i>t</i> is omitted, <code>$0</code> is used. An &amp; in the replacement string <i>s</i> is replaced by the matched substring of <i>t</i>. \&amp; and \\ put literal &amp; and \, respectively, in the replacement string. </p>
@@ -324,13 +324,13 @@ expression , expression
 <p> Time functions </p>
 <p> These are available on systems which support the corresponding C <code>mktime</code> and <code>strftime</code> functions: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>mktime(<i>specification</i>)</dt>
 <dd> <p> converts a date specification to a timestamp with the same units as <code>systime</code>. The date specification is a string containing the components of the date as decimal integers: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>YYYY</dt>
 <dd> <p> the year, e.g., 2012 </p>
@@ -354,7 +354,7 @@ expression , expression
 <dd> <p> tells how to treat timezone versus daylight savings time: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>positive</dt>
 <dd> <p> DST is in effect </p>
@@ -403,7 +403,7 @@ sqrt( x ) Returns square root of x .
 <h3>9. Input and output</h3>
 <p> There are two output statements, print</code> and <code>printf</code>. </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>print</dt>
 <dd> <p> writes <code>$0 ORS</code> to standard output. </p>
@@ -425,7 +425,7 @@ sqrt( x ) Returns square root of x .
 <p> The association with stderr is especially useful because it allows print and printf to be redirected to stderr. These names can also be passed to functions. </p>
 <p> The input function <code>getline</code> has the following variations. </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>getline</dt>
 <dd> <p> reads into <code>$0</code>, updates the fields, <code>NF</code>, <code>NR</code> and <code>FNR</code>. </p>
@@ -476,7 +476,7 @@ sqrt( x ) Returns square root of x .
 <p> Awk programs use the same algorithm to split strings into arrays with split(), and records into fields on FS</code>. <code>mawk</code> uses essentially the same algorithm to split files into records on <code>RS</code>. </p>
 <p> Split(<i>expr,A,sep</i>) works as follows: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>(1)</dt>
 <dd> <p> If <i>sep</i> is omitted, it is replaced by <code>FS</code>. <i>Sep</i> can be an expression or regular expression. If it is an expression of non-string type, it is converted to string. </p>
@@ -578,7 +578,7 @@ sqrt( x ) Returns square root of x .
 &nbsp;.IP&nbsp;&bull;&nbsp;4 For systems (MS-DOS or Windows) which provide a <i>setmode</i> function, an environment variable MAWKBINMODE and a built-in variable BINMODE. The bits of the BINMODE value tell <i>mawk</i> how to modify the <code>RS</code> and <code>ORS</code> variables: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>0</dt>
 <dd> <p> set standard input to binary mode, and if BIT-2 is unset, set <code>RS</code> to &quot;\r\n&quot; (CR/LF) rather than &quot;\n&quot; (LF). </p>
@@ -640,7 +640,7 @@ sqrt( x ) Returns square root of x .
 <h2>ENVIRONMENT VARIABLES</h2>
 <p> <code>Mawk</code> recognizes these variables: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>MAWKBINMODE</dt>
 <dd> <p> (see <code>COMPATIBILITY ISSUES</code>) </p>
@@ -649,7 +649,7 @@ sqrt( x ) Returns square root of x .
 <dd> <p> If this is set, <code>mawk</code> uses its value to decide what to do with GNU-style long options: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>allow</dt>
 <dd> <p> <code>Mawk</code> allows the option to be checked against the (small) set of long options it recognizes. </p>

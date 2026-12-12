@@ -13,8 +13,7 @@ description: "rio_get_inb_message – Get A RIO message from an inbound mailbox 
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>Master port containing the inbound mailbox</dd></dl>
+<dd>Master port containing the inbound mailbox</dd></dl>
 <p> <i>mbox</i></p>
 <dl>
 <dd>The inbound mailbox number</dd></dl>

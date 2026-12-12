@@ -10,7 +10,7 @@ description: "mpstat – Report processors related statistics."
 
 <p> mpstat &#8211; Report processors related statistics.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>mpstat [ -A ] [ &#8211;dec={ 0 | 1 | 2 } ] [ -n ] [ -u ] [ -T ] [ -V ] [ -I {</code> <i>keyword</i><code>[,&#8230;] | ALL } ] [ -N { </code><i>node_list </i><code>| ALL } ] [ -o JSON ] [ -P {</code> <i>cpu_list </i><code>| ALL } ] [ </code><i>interval </i><code>[ </code><i>count </i><code>] ]</code> </p>
+<p> <code>mpstat [ -A ] [ --dec={ 0 | 1 | 2 } ] [ -n ] [ -u ] [ -T ] [ -V ] [ -I {</code> <i>keyword</i><code>[,&#8230;] | ALL } ] [ -N { </code><i>node_list </i><code>| ALL } ] [ -o JSON ] [ -P {</code> <i>cpu_list </i><code>| ALL } ] [ </code><i>interval </i><code>[ </code><i>count </i><code>] ]</code> </p>
 <h2>DESCRIPTION</h2>
 <p> The <code>mpstat</code> command writes to standard output activities for each available processor, processor 0 being the first one. Global average activities among all processors are also reported. The <code>mpstat</code> command can be used on both SMP and UP machines, but in the latter, only global average activities will be printed. If no activity has been selected, then the default report is the CPU utilization report. </p>
 <p> The <i>interval</i> parameter specifies the amount of time in seconds between each report. A value of 0 (or no parameters at all) indicates that processors statistics are to be reported for the time since system startup (boot). The <i>count </i>parameter can be specified in conjunction with the <i>interval</i> parameter if this one is not set to zero. The value of <i>count</i> determines the number of reports generated at <i>interval </i>seconds apart. If the <i>interval</i> parameter is specified without the <i>count </i>parameter, the <code>mpstat</code> command generates reports continuously. </p>
@@ -18,13 +18,12 @@ description: "mpstat – Report processors related statistics."
 <dl>
 <dt><code>-A</code></dt>
 <dd> This option is equivalent to specifying <code>-n -u -I ALL</code>. This option also implies specifying <code>-N ALL -P ALL</code> unless these options are explicitly set on the command line.</dd>
-<dt><code>&#8211;dec={ 0 | 1 | 2 }</code></dt>
+<dt><code>--dec={ 0 | 1 | 2 }</code></dt>
 <dd> Specify the number of decimal places to use (0 to 2, default value is 2).</dd>
 <dt><code>-I { </code><i>keyword</i><code>[,&#8230;] | ALL }</code></dt>
 <dd> Report interrupts statistics. Possible <i>keywords </i>are <code>CPU</code>, <code>SCPU</code>, and <code>SUM</code>.</dd></dl>
 <dl>
-<dt>
-</dt><dd> With the <code>CPU</code> keyword, the number of each individual interrupt received per second by the CPU or CPUs is displayed. Interrupts are those listed in <i>/proc/interrupts </i>file. </dd>
+<dd> With the <code>CPU</code> keyword, the number of each individual interrupt received per second by the CPU or CPUs is displayed. Interrupts are those listed in <i>/proc/interrupts </i>file. </dd>
 <p> With the <code>SCPU</code> keyword, the number of each individual software interrupt received per second by the CPU or CPUs is displayed. This option works only with kernels 2.6.31 and later. Software interrupts are those listed in <i>/proc/softirqs </i>file. </p>
 <p> With the <code>SUM </code>keyword, the <code>mpstat</code> command reports the total number of interrupts per processor. The following values are displayed: </p>
 <dl>
@@ -34,8 +33,7 @@ description: "mpstat – Report processors related statistics."
 <dd> Show the total number of interrupts received per second by the CPU or CPUs.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> The <code>ALL</code> keyword is equivalent to specifying all the keywords above and therefore all the interrupts statistics are displayed.</dd>
+<dd> The <code>ALL</code> keyword is equivalent to specifying all the keywords above and therefore all the interrupts statistics are displayed.</dd>
 <dt><code>-N { </code><i>node_list </i><code>| ALL }</code></dt>
 <dd> Indicate the NUMA nodes for which statistics are to be reported. <i>node_list</i> is a list of comma-separated values or range of values (e.g., <code>0,2,4-7,12-</code>). Note that node <code>all</code> is the global average among all nodes. The <code>ALL</code> keyword indicates that statistics are to be reported for all nodes.</dd>
 <dt><code>-n</code></dt>
@@ -45,8 +43,7 @@ description: "mpstat – Report processors related statistics."
 <dt>NODE</dt>
 <dd> Logical NUMA node number. The keyword <code>all</code> indicates that statistics are calculated as averages among all nodes.</dd></dl>
 </dl>
-<dt>
-</dt><dd> All the other fields are the same as those displayed with option <code>-u </code>(see below).</dd>
+<dd> All the other fields are the same as those displayed with option <code>-u </code>(see below).</dd>
 <dt><code>-o JSON</code></dt>
 <dd> Display the statistics in JSON (Javascript Object Notation) format. JSON output field order is undefined, and new fields may be added in the future.</dd>
 <dt><code>-P { </code><i>cpu_list </i><code>| ALL }</code></dt>

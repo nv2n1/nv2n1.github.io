@@ -17,8 +17,7 @@ description: "h5cc – Helper script to compile HDF5 applications."
 <p> Some programs use HDF5 in only a few modules. It isn&#8217;t necessary to use h5cc to compile those modules which don&#8217;t use HDF5. In fact, since h5cc is only a convenience script, you are still able to compile HDF5 modules in the normal way. In that case, you will have to specify the HDF5 libraries and include paths yourself. </p>
 <p> An example of how to use h5cc to compile the program hdf_prog, which consists of modules prog1.c and prog2.c and uses the HDF5 shared library, would be as follows:</p>
 <dl>
-<dt>
-</dt><dd> # h5cc -c prog1.c # h5cc -c prog2.c # h5cc -shlib -o hdf_prog prog1.o prog2.o</dd></dl>
+<dd> # h5cc -c prog1.c # h5cc -c prog2.c # h5cc -shlib -o hdf_prog prog1.o prog2.o</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-help</code></dt>

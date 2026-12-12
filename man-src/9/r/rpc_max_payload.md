@@ -4,6 +4,7 @@ name: "rpc_max_payload"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_max_payload/"
+description: "rpc_max_payload - Get maximum payload size for a transport, in bytes"
 ---
 
 rpc_max_payload - Get maximum payload size for a transport, in bytes
@@ -15,7 +16,7 @@ rpc_max_payload - Get maximum payload size for a transport, in bytes
 <h2>Arguments</h2>
 
 <i>clnt</i>
-<dl><dd></dd><dd>RPC client to query</dd></dl>
+<dl><dd>RPC client to query</dd></dl>
 
 <h2>Description</h2>
 

@@ -13,8 +13,7 @@ description: "nand_reset – Reset and initialize a NAND device"
 <h2>Arguments</h2>
 <p><i>chip</i></p>
 <dl>
-<dd>
-</dd><dd>The NAND chip</dd></dl>
+<dd>The NAND chip</dd></dl>
 <p> <i>chipnr</i></p>
 <dl>
 <dd>Internal die id</dd></dl>

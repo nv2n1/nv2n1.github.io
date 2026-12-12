@@ -14,8 +14,7 @@ description: "vpSetDebug – enable/disable debugging options"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpSetDebug(</code><i>vpc, flag, value</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>flag;</i></dd>
 <dd>int <i>value;</i></dd></dl>
 <h2>Arguments</h2>

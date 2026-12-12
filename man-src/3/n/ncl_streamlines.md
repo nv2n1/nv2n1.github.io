@@ -4,6 +4,7 @@ name: "ncl_streamlines"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_streamlines/"
+description: "Streamlines - Utility for plotting a streamline representation of field flow data given two arrays containing the vector field components on a uniform grid."
 ---
 
 Streamlines - Utility for plotting a streamline representation of field flow data given two arrays containing the vector field components on a uniform grid.

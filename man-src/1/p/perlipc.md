@@ -5,6 +5,7 @@ name: "perlipc"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlipc/"
+description: "perlipc - Perl interprocess communication (signals, fifos, pipes, safe subprocesses, sockets, and semaphores)"
 ---
 
 perlipc - Perl interprocess communication (signals, fifos, pipes, safe subprocesses, sockets, and semaphores) 
@@ -1329,30 +1330,14 @@ msgctl($id, IPC_RMID, 0) || die "msgctl failed: $!\n";
 
 
 <dt><a HREF="#lbAG">Named Pipes</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAH">Using <b>open()</b> for IPC</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAP">Sockets: Client/Server Communication</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAT">TCP Clients with IO::Socket</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAX">TCP Servers with IO::Socket</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAY">UDP: Message Passing</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAZ">SysV IPC</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBA">NOTES</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBB">BUGS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBC">AUTHOR</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBD">SEE ALSO</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAH">Using <b>open()</b> for IPC</a>
+</dt><dt><a HREF="#lbAP">Sockets: Client/Server Communication</a>
+</dt><dt><a HREF="#lbAT">TCP Clients with IO::Socket</a>
+</dt><dt><a HREF="#lbAX">TCP Servers with IO::Socket</a>
+</dt><dt><a HREF="#lbAY">UDP: Message Passing</a>
+</dt><dt><a HREF="#lbAZ">SysV IPC</a>
+</dt><dt><a HREF="#lbBA">NOTES</a>
+</dt><dt><a HREF="#lbBB">BUGS</a>
+</dt><dt><a HREF="#lbBC">AUTHOR</a>
+</dt><dt><a HREF="#lbBD">SEE ALSO</a>
+</dt></dl>

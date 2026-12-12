@@ -32,7 +32,7 @@ description: "libuser.conf – configuration for libuser and libuser utilities"
 <dt><code>mailspooldir</code></dt>
 <dd>The directory containing user&#8217;s mail spool files. Default value is <code>/var/mail</code>. </dd>
 <dt><code>moduledir</code></dt>
-<dd>The directory containing <code>libuser</code> modules. Default value uses the modules installed with <code>libuser</code>, corresponding to the architecture of the <code>libuser</code> library, e.g. <code>/usr/lib/libuser</code> or <code>/usr/lib64/libuser</code> (assuming <code>libuser</code> was configured with <code>&#8211;prefix=/usr</code>). </dd>
+<dd>The directory containing <code>libuser</code> modules. Default value uses the modules installed with <code>libuser</code>, corresponding to the architecture of the <code>libuser</code> library, e.g. <code>/usr/lib/libuser</code> or <code>/usr/lib64/libuser</code> (assuming <code>libuser</code> was configured with <code>--prefix=/usr</code>). </dd>
 <dt><code>modules</code></dt>
 <dd>A list of module names to use when not creating user or group entries, unless the application specifies a different list. The module names in the list can be separated using space, tab or comma. Default value is <code>files shadow</code>. </dd>
 <dt><code>skeleton</code></dt>

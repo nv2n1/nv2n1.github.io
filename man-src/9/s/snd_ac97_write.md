@@ -13,8 +13,7 @@ description: "snd_ac97_write – write a value on the given register"
 <h2>Arguments</h2>
 <p><i>ac97</i></p>
 <dl>
-<dd>
-</dd><dd>the ac97 instance</dd></dl>
+<dd>the ac97 instance</dd></dl>
 <p> <i>reg</i></p>
 <dl>
 <dd>the register to change</dd></dl>

@@ -25,5 +25,4 @@ description: "swappo – swap msgid and msgstr fields in a PO file"
 <h2>AUTHOR</h2>
 <p> <code>Ben Burton</code> &lt;bab [at] debian.org&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>

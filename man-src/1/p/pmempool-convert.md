@@ -17,7 +17,7 @@ description: "pmempool-convert – Convert pool files from old layout versions t
 <dl>
 <dt>pmempool convert pool.obj</dt>
 <dd> # Updates pool.obj to the latest layout version.</dd>
-<dt></dt></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <dd> <code><a href="/docs/linux/man/1-pmempool/">pmempool</a>(1) <a href="/docs/linux/man/1-pmempool-info/">pmempool-info</a>(1) libpmemobj(3)</code></dd>
 <h2>PMEMPOOL</h2>

@@ -19,113 +19,87 @@ description: "pg_upgrade – upgrade a PostgreSQL server instance"
 <p> pg_upgrade supports upgrades from 8.3.X and later to the current major release of PostgreSQL, including snapshot and alpha releases.</p>
 <h2>OPTIONS</h2>
 <p> pg_upgrade accepts the following command-line arguments: </p>
-<p> <code>-b</code> <i>old_bindir</i>, <code>&#8211;old-bindir=</code><i>old_bindir</i></p>
+<p> <code>-b</code> <i>old_bindir</i>, <code>--old-bindir=</code><i>old_bindir</i></p>
 <dl>
-<dt>
-</dt><dd> the old cluster executable directory; environment variable <code>PGBINOLD</code></dd></dl>
-<p> <code>-B</code> <i>new_bindir</i>, <code>&#8211;new-bindir=</code><i>new_bindir</i></p>
+<dd> the old cluster executable directory; environment variable <code>PGBINOLD</code></dd></dl>
+<p> <code>-B</code> <i>new_bindir</i>, <code>--new-bindir=</code><i>new_bindir</i></p>
 <dl>
-<dt>
-</dt><dd> the new cluster executable directory; environment variable <code>PGBINNEW</code></dd></dl>
-<p> <code>-c</code>, <code>&#8211;check</code></p>
+<dd> the new cluster executable directory; environment variable <code>PGBINNEW</code></dd></dl>
+<p> <code>-c</code>, <code>--check</code></p>
 <dl>
-<dt>
-</dt><dd> check clusters only, don&#8217;t change any data</dd></dl>
-<p> <code>-d</code> <i>old_datadir</i>, <code>&#8211;old-datadir=</code><i>old_datadir</i></p>
+<dd> check clusters only, don&#8217;t change any data</dd></dl>
+<p> <code>-d</code> <i>old_datadir</i>, <code>--old-datadir=</code><i>old_datadir</i></p>
 <dl>
-<dt>
-</dt><dd> the old cluster data directory; environment variable <code>PGDATAOLD</code></dd></dl>
-<p> <code>-D</code> <i>new_datadir</i>, <code>&#8211;new-datadir=</code><i>new_datadir</i></p>
+<dd> the old cluster data directory; environment variable <code>PGDATAOLD</code></dd></dl>
+<p> <code>-D</code> <i>new_datadir</i>, <code>--new-datadir=</code><i>new_datadir</i></p>
 <dl>
-<dt>
-</dt><dd> the new cluster data directory; environment variable <code>PGDATANEW</code></dd></dl>
-<p> <code>-k</code>, <code>&#8211;link</code></p>
+<dd> the new cluster data directory; environment variable <code>PGDATANEW</code></dd></dl>
+<p> <code>-k</code>, <code>--link</code></p>
 <dl>
-<dt>
-</dt><dd> use hard links instead of copying files to the new cluster</dd></dl>
-<p> <code>-o</code> <i>options</i>, <code>&#8211;old-options</code> <i>options</i></p>
+<dd> use hard links instead of copying files to the new cluster</dd></dl>
+<p> <code>-o</code> <i>options</i>, <code>--old-options</code> <i>options</i></p>
 <dl>
-<dt>
-</dt><dd> options to be passed directly to the old <code>postgres</code> command</dd></dl>
-<p> <code>-O</code> <i>options</i>, <code>&#8211;new-options</code> <i>options</i></p>
+<dd> options to be passed directly to the old <code>postgres</code> command</dd></dl>
+<p> <code>-O</code> <i>options</i>, <code>--new-options</code> <i>options</i></p>
 <dl>
-<dt>
-</dt><dd> options to be passed directly to the new <code>postgres</code> command</dd></dl>
-<p> <code>-p</code> <i>old_port_number</i>, <code>&#8211;old-port=</code><i>old_portnum</i></p>
+<dd> options to be passed directly to the new <code>postgres</code> command</dd></dl>
+<p> <code>-p</code> <i>old_port_number</i>, <code>--old-port=</code><i>old_portnum</i></p>
 <dl>
-<dt>
-</dt><dd> the old cluster port number; environment variable <code>PGPORTOLD</code></dd></dl>
-<p> <code>-P</code> <i>new_port_number</i>, <code>&#8211;new-port=</code><i>new_portnum</i></p>
+<dd> the old cluster port number; environment variable <code>PGPORTOLD</code></dd></dl>
+<p> <code>-P</code> <i>new_port_number</i>, <code>--new-port=</code><i>new_portnum</i></p>
 <dl>
-<dt>
-</dt><dd> the new cluster port number; environment variable <code>PGPORTNEW</code></dd></dl>
-<p> <code>-r</code>, <code>&#8211;retain</code></p>
+<dd> the new cluster port number; environment variable <code>PGPORTNEW</code></dd></dl>
+<p> <code>-r</code>, <code>--retain</code></p>
 <dl>
-<dt>
-</dt><dd> retain SQL and log files even after successful completion</dd></dl>
-<p> <code>-u</code> <i>user_name</i>, <code>&#8211;user=</code><i>user_name</i></p>
+<dd> retain SQL and log files even after successful completion</dd></dl>
+<p> <code>-u</code> <i>user_name</i>, <code>--user=</code><i>user_name</i></p>
 <dl>
-<dt>
-</dt><dd> cluster&#8217;s super user name; environment variable <code>PGUSER</code></dd></dl>
-<p> <code>-v</code>, <code>&#8211;verbose</code></p>
+<dd> cluster&#8217;s super user name; environment variable <code>PGUSER</code></dd></dl>
+<p> <code>-v</code>, <code>--verbose</code></p>
 <dl>
-<dt>
-</dt><dd> enable verbose internal logging</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<dd> enable verbose internal logging</dd></dl>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> display version information, then exit</dd></dl>
-<p> <code>-?</code>, <code>-h</code>, <code>&#8211;help</code></p>
+<dd> display version information, then exit</dd></dl>
+<p> <code>-?</code>, <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> show help, then exit</dd></dl>
+<dd> show help, then exit</dd></dl>
 <h2>USAGE</h2>
 <p> These are the steps to perform an upgrade with pg_upgrade: </p>
 <dl>
-<dt>
-</dt><dd> 1. Optionally move the old cluster: If you are using a version-specific installation directory, e.g. /opt/PostgreSQL/9.1, you do not need to move the old cluster. The graphical installers all use version-specific installation directories. </dd>
+<dd> 1. Optionally move the old cluster: If you are using a version-specific installation directory, e.g. /opt/PostgreSQL/9.1, you do not need to move the old cluster. The graphical installers all use version-specific installation directories. </dd>
 <p> If your installation directory is not version-specific, e.g. /usr/local/pgsql, it is necessary to move the current PostgreSQL install directory so it does not interfere with the new PostgreSQL installation. Once the current PostgreSQL server is shut down, it is safe to rename the PostgreSQL installation directory; assuming the old directory is /usr/local/pgsql, you can do: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 mv /usr/local/pgsql /usr/local/pgsql.old
 </pre>
 </dd></dl>
 <p> to rename the directory.</dl>
 <dl>
-<dt>
-</dt><dd> 2. For source installs, build the new version: Build the new PostgreSQL source with <code>configure</code> flags that are compatible with the old cluster. pg_upgrade will check <code>pg_controldata</code> to make sure all settings are compatible before starting the upgrade.</dd></dl>
+<dd> 2. For source installs, build the new version: Build the new PostgreSQL source with <code>configure</code> flags that are compatible with the old cluster. pg_upgrade will check <code>pg_controldata</code> to make sure all settings are compatible before starting the upgrade.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 3. Install the new PostgreSQL binaries: Install the new server&#8217;s binaries and support files. </dd>
+<dd> 3. Install the new PostgreSQL binaries: Install the new server&#8217;s binaries and support files. </dd>
 <p> For source installs, if you wish to install the new server in a custom location, use the prefix variable: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 gmake prefix=/usr/local/pgsql.new install
 </pre>
 </dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> 4. Install pg_upgrade and pg_upgrade_support: Install the pg_upgrade binary and pg_upgrade_support library in the new PostgreSQL cluster.</dd></dl>
+<dd> 4. Install pg_upgrade and pg_upgrade_support: Install the pg_upgrade binary and pg_upgrade_support library in the new PostgreSQL cluster.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 5. Initialize the new PostgreSQL cluster: Initialize the new cluster using <code>initdb</code>. Again, use compatible <code>initdb</code> flags that match the old cluster. Many prebuilt installers do this step automatically. There is no need to start the new cluster.</dd></dl>
+<dd> 5. Initialize the new PostgreSQL cluster: Initialize the new cluster using <code>initdb</code>. Again, use compatible <code>initdb</code> flags that match the old cluster. Many prebuilt installers do this step automatically. There is no need to start the new cluster.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 6. Install custom shared object files: Install any custom shared object files (or DLLs) used by the old cluster into the new cluster, e.g. pgcrypto.so, whether they are from contrib or some other source. Do not install the schema definitions, e.g. pgcrypto.sql, because these will be upgraded from the old cluster.</dd></dl>
+<dd> 6. Install custom shared object files: Install any custom shared object files (or DLLs) used by the old cluster into the new cluster, e.g. pgcrypto.so, whether they are from contrib or some other source. Do not install the schema definitions, e.g. pgcrypto.sql, because these will be upgraded from the old cluster.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 7. Adjust authentication: <code>pg_upgrade</code> will connect to the old and new servers several times, so you might want to set authentication to peer in pg_hba.conf or use a ~/.pgpass file (see Section 31.15, &#8220;The Password File&#8221;, in the documentation).</dd></dl>
+<dd> 7. Adjust authentication: <code>pg_upgrade</code> will connect to the old and new servers several times, so you might want to set authentication to peer in pg_hba.conf or use a ~/.pgpass file (see Section 31.15, &#8220;The Password File&#8221;, in the documentation).</dd></dl>
 <dl>
-<dt>
-</dt><dd> 8. Stop both servers: Make sure both database servers are stopped using, on Unix, e.g.: </dd>
+<dd> 8. Stop both servers: Make sure both database servers are stopped using, on Unix, e.g.: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 pg_ctl -D /opt/PostgreSQL/8.4 stop
 pg_ctl -D /opt/PostgreSQL/9.0 stop
@@ -133,8 +107,7 @@ pg_ctl -D /opt/PostgreSQL/9.0 stop
 </dd></dl>
 <p> or on Windows, using the proper service names: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 NET STOP postgresql-8.4
 NET STOP postgresql-9.0
@@ -142,21 +115,18 @@ NET STOP postgresql-9.0
 </dd></dl>
 <p> or </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 NET STOP pgsql-8.3  (PostgreSQL 8.3 and older used a different service name)
 </pre>
 </dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> 9. Run pg_upgrade: Always run the pg_upgrade binary of the new server, not the old one. pg_upgrade requires the specification of the old and new cluster&#8217;s data and executable (bin) directories. You can also specify user and port values, and whether you want the data linked instead of copied (the default). </dd>
+<dd> 9. Run pg_upgrade: Always run the pg_upgrade binary of the new server, not the old one. pg_upgrade requires the specification of the old and new cluster&#8217;s data and executable (bin) directories. You can also specify user and port values, and whether you want the data linked instead of copied (the default). </dd>
 <p> If you use link mode, the upgrade will be much faster (no file copying), but you will not be able to access your old cluster once you start the new cluster after the upgrade. Link mode also requires that the old and new cluster data directories be in the same file system. See pg_upgrade &#8211;help for a full list of options. </p>
 <p> For Windows users, you must be logged into an administrative account, and then start a shell as the postgres user and set the proper path: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 RUNAS /USER:postgres &quot;CMD.EXE&quot;
 SET PATH=%PATH%;C:\Program Files\PostgreSQL\9.0in;
@@ -164,54 +134,43 @@ SET PATH=%PATH%;C:\Program Files\PostgreSQL\9.0in;
 </dd></dl>
 <p> and then run pg_upgrade with quoted directories, e.g.: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 pg_upgrade.exe-- old - datadir "C:/Program Files/PostgreSQL/8.4/data" --new - datadir "C:/Program Files/PostgreSQL/9.0/data" --old - bindir "C:/Program Files/PostgreSQL/8.4/bin" --new - bindir "C:/Program Files/PostgreSQL/9.0/bin"
 </code></pre>
 </dd></dl>
-<p> Once started, <code>pg_upgrade</code> will verify the two clusters are compatible and then do the upgrade. You can use <code>pg_upgrade &#8211;check</code> to perform only the checks, even if the old server is still running. <code>pg_upgrade &#8211;check</code> will also outline any manual adjustments you will need to make after the upgrade. If you are going to be using link mode, you should use the <code>&#8211;link</code> option with <code>&#8211;check</code> to enable link-mode-specific checks. <code>pg_upgrade</code> requires write permission in the current directory. </p>
+<p> Once started, <code>pg_upgrade</code> will verify the two clusters are compatible and then do the upgrade. You can use <code>pg_upgrade --check</code> to perform only the checks, even if the old server is still running. <code>pg_upgrade --check</code> will also outline any manual adjustments you will need to make after the upgrade. If you are going to be using link mode, you should use the <code>--link</code> option with <code>--check</code> to enable link-mode-specific checks. <code>pg_upgrade</code> requires write permission in the current directory. </p>
 <p> Obviously, no one should be accessing the clusters during the upgrade. pg_upgrade defaults to running servers on port 50432 to avoid unintended client connections. You can use the same port number for both clusters when doing an upgrade because the old and new clusters will not be running at the same time. However, when checking an old running server, the old and new port numbers must be different. </p>
 <p> If an error occurs while restoring the database schema, <code>pg_upgrade</code> will exit and you will have to revert to the old cluster as outlined in Step 14 below. To try <code>pg_upgrade</code> again, you will need to modify the old cluster so the pg_upgrade schema restore succeeds. If the problem is a contrib module, you might need to uninstall the contrib module from the old cluster and install it in the new cluster after the upgrade, assuming the module is not being used to store user data.</dl>
 <dl>
-<dt>
-</dt><dd> 10. Restore pg_hba.conf: If you modified pg_hba.conf, restore its original settings. It might also be necessary to adjust other configuration files in the new cluster to match the old cluster, e.g. postgresql.conf.</dd></dl>
+<dd> 10. Restore pg_hba.conf: If you modified pg_hba.conf, restore its original settings. It might also be necessary to adjust other configuration files in the new cluster to match the old cluster, e.g. postgresql.conf.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 11. Post-Upgrade processing: If any post-upgrade processing is required, pg_upgrade will issue warnings as it completes. It will also generate script files that must be run by the administrator. The script files will connect to each database that needs post-upgrade processing. Each script should be run using: </dd>
+<dd> 11. Post-Upgrade processing: If any post-upgrade processing is required, pg_upgrade will issue warnings as it completes. It will also generate script files that must be run by the administrator. The script files will connect to each database that needs post-upgrade processing. Each script should be run using: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 psql --username postgres --file script.sql postgres
 </pre>
 </dd></dl>
 <p> The scripts can be run in any order and can be deleted once they have been run. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
   <code>Caution</code> <br/>
  In general it is unsafe to access tables referenced in rebuild scripts until the rebuild scripts have run to completion; doing so could yield incorrect results or poor performance. Tables not referenced in rebuild scripts can be accessed immediately. </dd>
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> 12. Statistics: Because optimizer statistics are not transferred by <code>pg_upgrade</code>, you will be instructed to run a command to regenerate that information at the end of the upgrade.</dd></dl>
+<dd> 12. Statistics: Because optimizer statistics are not transferred by <code>pg_upgrade</code>, you will be instructed to run a command to regenerate that information at the end of the upgrade.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 13. Delete old cluster: Once you are satisfied with the upgrade, you can delete the old cluster&#8217;s data directories by running the script mentioned when <code>pg_upgrade</code> completes. You can also delete the old installation directories (e.g. bin, share).</dd></dl>
+<dd> 13. Delete old cluster: Once you are satisfied with the upgrade, you can delete the old cluster&#8217;s data directories by running the script mentioned when <code>pg_upgrade</code> completes. You can also delete the old installation directories (e.g. bin, share).</dd></dl>
 <dl>
-<dt>
-</dt><dd> 14. Reverting to old cluster: If, after running <code>pg_upgrade</code>, you wish to revert to the old cluster, there are several options: </dd>
+<dd> 14. Reverting to old cluster: If, after running <code>pg_upgrade</code>, you wish to revert to the old cluster, there are several options: </dd>
 <dl>
-<dt>
-</dt><dd> &bull; If you ran <code>pg_upgrade</code> with <code>&#8211;check</code>, no modifications were made to the old cluster and you can re-use it anytime.</dd></dl>
+<dd> &bull; If you ran <code>pg_upgrade</code> with <code>--check</code>, no modifications were made to the old cluster and you can re-use it anytime.</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; If you ran <code>pg_upgrade</code> with <code>&#8211;link</code>, the data files are shared between the old and new cluster. If you started the new cluster, the new server has written to those shared files and it is unsafe to use the old cluster.</dd></dl>
+<dd> &bull; If you ran <code>pg_upgrade</code> with <code>--link</code>, the data files are shared between the old and new cluster. If you started the new cluster, the new server has written to those shared files and it is unsafe to use the old cluster.</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; If you ran <code>pg_upgrade</code><i>without</i><code>&#8211;link</code> or did not start the new server, the old cluster was not modified except that, if linking started, a .old suffix was appended to $PGDATA/global/pg_control. To reuse the old cluster, possibly remove the .old suffix from $PGDATA/global/pg_control; you can then restart the old cluster.</dd></dl>
+<dd> &bull; If you ran <code>pg_upgrade</code><i>without</i><code>--link</code> or did not start the new server, the old cluster was not modified except that, if linking started, a .old suffix was appended to $PGDATA/global/pg_control. To reuse the old cluster, possibly remove the .old suffix from $PGDATA/global/pg_control; you can then restart the old cluster.</dd></dl>
 </dl>
 <h2>NOTES</h2>
 <p> pg_upgrade does not support upgrading of databases containing these reg* OID-referencing system data types: regproc, regprocedure, regoper, regoperator, regconfig, and regdictionary. (regtype can be upgraded.) </p>
@@ -224,25 +183,20 @@ psql --username postgres --file script.sql postgres
 <h3>Limitations in Upgrading from PostgreSQL 8.3</h3>
 <p> Upgrading <i>from</i> PostgreSQL 8.3 has additional restrictions not present when upgrading from later PostgreSQL releases. For example, pg_upgrade will not work for upgrading from 8.3 if a user column is defined as: </p>
 <dl>
-<dt>
-</dt><dd> &bull; a tsquery data type</dd></dl>
+<dd> &bull; a tsquery data type</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; data type name and is not the first column</dd></dl>
+<dd> &bull; data type name and is not the first column</dd></dl>
 <p> You must drop any such columns and upgrade them manually. </p>
 <p> pg_upgrade will not work if the ltree contrib module is installed in a database. </p>
 <p> pg_upgrade will require a table rebuild if: </p>
 <dl>
-<dt>
-</dt><dd> &bull; a user column is of data type tsvector</dd></dl>
+<dd> &bull; a user column is of data type tsvector</dd></dl>
 <p> pg_upgrade will require a reindex if: </p>
 <dl>
-<dt>
-</dt><dd> &bull; an index is of type hash or GIN</dd></dl>
+<dd> &bull; an index is of type hash or GIN</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; an index uses <code>bpchar_pattern_ops</code></dd></dl>
-<p> Also, the default datetime storage format changed to integer after PostgreSQL 8.3. pg_upgrade will check that the datetime storage format used by the old and new clusters match. Make sure your new cluster is built with the configure flag <code>&#8211;disable-integer-datetimes</code>. </p>
+<dd> &bull; an index uses <code>bpchar_pattern_ops</code></dd></dl>
+<p> Also, the default datetime storage format changed to integer after PostgreSQL 8.3. pg_upgrade will check that the datetime storage format used by the old and new clusters match. Make sure your new cluster is built with the configure flag <code>--disable-integer-datetimes</code>. </p>
 <p> For Windows users, note that due to different integer datetimes settings used by the graphical installer and the MSI installer, it is only possible to upgrade from version 8.3 of the installer distribution to version 8.4 or later of the installer distribution. It is not possible to upgrade from the MSI installer to the new graphical installer.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-initdb/">initdb</a></code>(1), <code><a href="/docs/linux/man/1-pg_ctl/">pg_ctl</a></code>(1), <code><a href="/docs/linux/man/1-pg_dump/">pg_dump</a></code>(1), <code><a href="/docs/linux/man/1-postgres/">postgres</a></code>(1) </p>

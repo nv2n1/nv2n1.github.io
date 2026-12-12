@@ -5,6 +5,7 @@ name: "podlint"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-podlint/"
+description: "podlint - check POD for correctness using Pod::POM"
 ---
 
 podlint - check POD for correctness using Pod::POM 

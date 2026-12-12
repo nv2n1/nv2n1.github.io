@@ -34,7 +34,7 @@ description: "gnutls_x509_privkey_import_rsa_raw2 – API function"
 <dd> holds e2 = d mod (q-1) (optional)</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This function will convert the given RSA raw parameters to the native <code>gnutls_x509_privkey_t</code> format. The output will be stored in<br/>
-&nbsp;<wbr><i>key</i>&nbsp;<wbr>.</p>
+&nbsp;<i>key</i>&nbsp;.</p>
 <h2>RETURNS</h2>
 <p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise a negative error value.</p>
 <h2>REPORTING BUGS</h2>

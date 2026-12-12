@@ -13,8 +13,7 @@ description: "fc_vport_create – Admin App or LLDD requests creation of a vport
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>scsi host the virtual port is connected to.</dd></dl>
+<dd>scsi host the virtual port is connected to.</dd></dl>
 <p> <i>channel</i></p>
 <dl>
 <dd>channel on shost port connected to.</dd></dl>

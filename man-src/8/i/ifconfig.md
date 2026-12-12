@@ -26,7 +26,7 @@ description: "ifconfig – configure a network interface"
 <dt><code>interface</code></dt>
 <dd>The name of the interface. This is usually a driver name followed by a unit number, for example <code>eth0</code> for the first Ethernet interface. If your kernel supports alias interfaces, you can specify them with syntax like <code>eth0:0</code> for the first alias of eth0. You can use them to assign more addresses. To delete an alias interface use <code>ifconfig eth0:0 down</code>. Note: for every scope (i.e. same net with address/netmask combination) all aliases are deleted, if you delete the first (primary).</dd>
 <dt><code>up</code></dt>
-<dd>This flag causes the interface to be activated. It is implicitly specified if an address is assigned to the interface; you can suppress this behavior when using an alias interface by appending an <code>&#8211;</code> to the alias (e.g. <code>eth0:0-</code>). It is also suppressed when using the IPv4 0.0.0.0 address as the kernel will use this to implicitly delete alias interfaces.</dd>
+<dd>This flag causes the interface to be activated. It is implicitly specified if an address is assigned to the interface; you can suppress this behavior when using an alias interface by appending an <code>--</code> to the alias (e.g. <code>eth0:0-</code>). It is also suppressed when using the IPv4 0.0.0.0 address as the kernel will use this to implicitly delete alias interfaces.</dd>
 <dt><code>down</code></dt>
 <dd>This flag causes the driver for this interface to be shut down.</dd>
 <dt><code>[-]arp</code></dt>

@@ -4,6 +4,7 @@ name: "dpkginterfacestorable"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkginterfacestorable/"
+description: "Dpkg::Interface::Storable - common methods related to object serialization"
 ---
 
 Dpkg::Interface::Storable - common methods related to object serialization 

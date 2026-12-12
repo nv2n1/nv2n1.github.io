@@ -18,14 +18,14 @@ description: "memcat – libmemcached Documentation"
 <h2>OPTIONS</h2>
 <p> You can specify servers via the option:</p>
 <dl>
-<dt><code>&#8211;servers</code></dt>
+<dt><code>--servers</code></dt>
 <dd>
 <p> or via the environment variable:</p>
 </dd><dt><code>`MEMCACHED_SERVERS`</code></dt>
 <dd>
 <p> For a full list of operations run the tool with the option:</p>
-</dd><dt><code>&#8211;help</code></dt>
-<dd></dd></dl>
+</dd><dt><code>--help</code></dt>
+</dl>
 <h2>HOME</h2>
 <p> To find out more information please check: <i><a rel="nofollow" href="http://libmemcached.org/">http://libmemcached.org/</a></i></p>
 <h2>AUTHOR</h2>

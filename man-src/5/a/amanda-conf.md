@@ -16,8 +16,8 @@ description: "amanda.conf – Main configuration file for Amanda, the Advanced M
 <h3>Comments</h3>
 <p>Lines starting with # are ignored, as are blank lines. Comments may be placed on a line with a directive by starting the comment with a #. The remainder of the line is ignored.</p>
 <h3>Keywords And Identifiers</h3>
-<p>Keywords are case insensitive, i.e. <code>mailto</code> and <code>MailTo</code> are treated the same. Also, the characters &#8216;<code>&#8211;</code>&#8216; and &#8216;<code>_</code>&#8216; are interchangeable in all predefined Amanda keywords: <code>device_property</code> and <code>device-property</code> have the same meaning. This manpage uses the dashed versions, but the underscored versions will be accepted for backward compatibility </p>
-<p> Identifiers are names which are defined in the configuration itself, such as dumptypes or interfaces. Identifiers are are case-insensitive, but sensitive to &#8216;<code>&#8211;</code>&#8216; vs. &#8216;<code>_</code>&#8216;. Identifiers should be quoted in the configuration file, although For historical reasons, the quotes are optional. </p>
+<p>Keywords are case insensitive, i.e. <code>mailto</code> and <code>MailTo</code> are treated the same. Also, the characters &#8216;<code>--</code>&#8216; and &#8216;<code>_</code>&#8216; are interchangeable in all predefined Amanda keywords: <code>device_property</code> and <code>device-property</code> have the same meaning. This manpage uses the dashed versions, but the underscored versions will be accepted for backward compatibility </p>
+<p> Identifiers are names which are defined in the configuration itself, such as dumptypes or interfaces. Identifiers are are case-insensitive, but sensitive to &#8216;<code>--</code>&#8216; vs. &#8216;<code>_</code>&#8216;. Identifiers should be quoted in the configuration file, although For historical reasons, the quotes are optional. </p>
 <p> Strings are always quoted with double quotes (&quot;), and any double quotes or backslashes within the string are escaped with a backslash: </p>
 <pre>tapelist &quot;/path/to/tapelist&quot;
 property &quot;escaped-string&quot; &quot;escaping: \ (backslash) and \&quot; (double-quote)&quot;</pre>
@@ -557,23 +557,23 @@ B: largest bandwidth</pre>
 <p> So the <code>compress</code> options line may be one of: </p>
 <p> compress none</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> compress client fast</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> compress client best</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> compress client custom</p>
 <dl>
 <dd>Specify <code>client-custom-compress</code> &quot;PROG&quot; </dd>
 <p> PROG must not contain white space and it must accept -d for uncompress.</dl>
 <p> compress server fast</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> compress server best</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> compress server custom</p>
 <dl>
 <dd>Specify <code>server-custom-compress</code> &quot;PROG&quot; </dd>
@@ -594,7 +594,7 @@ B: largest bandwidth</pre>
 <p> So the <code>encrypt</code> options line may be one of: </p>
 <p> encrypt none</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> encrypt client</p>
 <dl>
 <dd>Specify client-encrypt &quot;PROG&quot; </dd>
@@ -639,7 +639,7 @@ B: largest bandwidth</pre>
 <dl>
 <dd>Default: <code>file</code>. Exclude is the opposite of <code>include</code> and specifies files that will be excluded from the backup. The format of the exclude expressions depends on the application, and some applications do not support excluding files at all. </dd>
 <p> There are two exclude parameters, <code>exclude</code> <code>file</code> and <code>exclude</code> <code>list.</code> With <code>exclude</code> <code>file</code>, the <i>string</i> is an exclude expression. With <code>exclude</code> <code>list</code> , the <i>string</i> is a file name on the client containing <code>GNU-tar</code> exclude expressions. The path to the specified exclude list file, if present (see description of &#8216;optional&#8217; below), must be readable by the Amanda user. </p>
-<p> All exclude expressions are concatenated in one file and passed to the application as an <code>&#8211;exclude-from</code> argument. </p>
+<p> All exclude expressions are concatenated in one file and passed to the application as an <code>--exclude-from</code> argument. </p>
 <p> For <code>GNU-tar</code>, exclude expressions must always be specified as relative to the top-level directory of the DLE, and must start with &quot;./&quot;. See the manpages for individual applications for more information on supported exclude expressions. </p>
 <p> With the <code>append</code> keyword, the <i>string</i> is appended to the current list, without it, the <i>string</i> overwrites the list. </p>
 <p> If <code>optional</code> is specified for <code>exclude</code> <code>list</code>, then amcheck will not complain if the file doesn&#8217;t exist or is not readable. </p>
@@ -665,7 +665,7 @@ B: largest bandwidth</pre>
 <p> <code>include</code> [ <code>list</code> | <code>file</code> ][[<code>optional</code>][<code>append</code>][ <i>string</i> ]+]</p>
 <dl>
 <dd>Default: <code>file</code> &quot;.&quot;. There are two include lists, <code>include file</code> and <code>include list.</code> With <code>include file</code> , the <i>string</i> is a glob expression. With <code>include list</code> , the <i>string</i> is a file name on the client containing glob expressions. </dd>
-<p> All include expressions are expanded by Amanda, concatenated in one file and passed to <code>GNU-tar</code> as a <code>&#8211;files-from</code> argument. They must start with &quot;./&quot; and contain no other &quot;/&quot;. </p>
+<p> All include expressions are expanded by Amanda, concatenated in one file and passed to <code>GNU-tar</code> as a <code>--files-from</code> argument. They must start with &quot;./&quot; and contain no other &quot;/&quot;. </p>
 <p> Include expressions must always be specified as relative to the head directory of the DLE. </p>
 <dl>
 <dd> <code>Note</code> <br/>

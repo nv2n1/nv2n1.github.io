@@ -4,6 +4,7 @@ name: "stdfsetpos"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfsetpos/"
+description: "std::fsetpos - std::fsetpos"
 ---
 
 std::fsetpos - std::fsetpos
@@ -31,9 +32,9 @@ After seeking to a non-end position in a wide stream, the next call to any outpu
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets the file position indicator 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets the file position indicator 
 fgetpos <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the current file position indicator 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the current file position indicator 
 ftell <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;moves the file position indicator to a specific location in a file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;moves the file position indicator to a specific location in a file 
 fseek <i>(function)</i> 

@@ -15,28 +15,17 @@ description: "php-config – get information about PHP configuration and compile
 <p> <code>php-config</code> is a simple shell script for obtaining information about installed PHP configuration.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;prefix</code> Directory prefix where PHP is installed, e.g. /usr/local</dd>
-<dt>
-</dt><dd> <code>&#8211;includes</code> List of -I options with all include files</dd>
-<dt>
-</dt><dd> <code>&#8211;ldflags</code> LD Flags which PHP was compiled with</dd>
-<dt>
-</dt><dd> <code>&#8211;libs</code> Extra libraries which PHP was compiled with</dd>
-<dt>
-</dt><dd> <code>&#8211;extension-dir</code> Directory where extensions are searched by default</dd>
-<dt>
-</dt><dd> <code>&#8211;include-dir</code> Directory prefix where header files are installed by default</dd>
-<dt>
-</dt><dd> <code>&#8211;php-binary</code> Full path to php CLI or CGI binary</dd>
-<dt>
-</dt><dd> <code>&#8211;php-sapis</code> Show all SAPI modules available</dd>
-<dt>
-</dt><dd> <code>&#8211;configure-options</code> Configure options to recreate configuration of current PHP installation</dd>
-<dt>
-</dt><dd> <code>&#8211;version</code> PHP version</dd>
-<dt>
-</dt><dd> <code>&#8211;vernum</code> PHP version as integer</dd>
+<dd> <code>--prefix</code> Directory prefix where PHP is installed, e.g. /usr/local</dd>
+<dd> <code>--includes</code> List of -I options with all include files</dd>
+<dd> <code>--ldflags</code> LD Flags which PHP was compiled with</dd>
+<dd> <code>--libs</code> Extra libraries which PHP was compiled with</dd>
+<dd> <code>--extension-dir</code> Directory where extensions are searched by default</dd>
+<dd> <code>--include-dir</code> Directory prefix where header files are installed by default</dd>
+<dd> <code>--php-binary</code> Full path to php CLI or CGI binary</dd>
+<dd> <code>--php-sapis</code> Show all SAPI modules available</dd>
+<dd> <code>--configure-options</code> Configure options to recreate configuration of current PHP installation</dd>
+<dd> <code>--version</code> PHP version</dd>
+<dd> <code>--vernum</code> PHP version as integer</dd>
 </dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-php/">php</a></code>(1)</p>

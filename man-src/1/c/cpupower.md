@@ -11,20 +11,18 @@ description: "cpupower – Shows and sets processor power related values"
 <p> cpupower &#8211; Shows and sets processor power related values</p>
 <h2>SYNOPSIS</h2>
 <p> <code> cpupower [ -c cpulist ] &lt;command&gt; [ARGS]</code> </p>
-<p> <code>cpupower -v|&#8211;version</code> </p>
-<p> <code>cpupower -h|&#8211;help</code> </p>
+<p> <code>cpupower -v|--version</code> </p>
+<p> <code>cpupower -h|--help</code> </p>
 <h2>DESCRIPTION</h2>
 <p> <code>cpupower </code> is a collection of tools to examine and tune power saving related features of your processor. </p>
 <p> The manpages of the commands (cpupower-&lt;command&gt;(1)) provide detailed descriptions of supported features. Run <code>cpupower help</code> to get an overview of supported commands. </p>
 <h2>Options</h2>
 <p> &#8211;help, -h</p>
 <dl>
-<dt>
-</dt><dd> Shows supported commands and general usage.</dd></dl>
+<dd> Shows supported commands and general usage.</dd></dl>
 <p> &#8211;cpu cpulist, -c cpulist</p>
 <dl>
-<dt>
-</dt><dd> Only show or set values for specific cores. This option is not supported by all commands, details can be found in the manpages of the commands. </dd>
+<dd> Only show or set values for specific cores. This option is not supported by all commands, details can be found in the manpages of the commands. </dd>
 <p> Some commands access all cores (typically the *-set commands), some only the first core (typically the *-info commands) by default. </p>
 <p> The syntax for &lt;cpulist&gt; is based on how the kernel exports CPU bitmasks via sysfs files. Some examples:</p>
 <dl>
@@ -40,14 +38,13 @@ description: "cpupower – Shows and sets processor power related values"
 <dt>1,3,5-7</dt>
 <dd> 1,3,5,6,7</dd>
 <dt>0-3:2,8-15:4</dt>
-<dd> 0,2,8,12<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>
+<dd> 0,2,8,12<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>
 </dd></dl>
 </dl>
 </dl>
 <p> &#8211;version, -v</p>
 <dl>
-<dt>
-</dt><dd> Print the package name and version number. </dd>
+<dd> Print the package name and version number. </dd>
 </dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-cpupower-set/">cpupower-set</a>(1), <a href="/docs/linux/man/1-cpupower-info/">cpupower-info</a>(1), cpupower-idle(1), <a href="/docs/linux/man/1-cpupower-frequency-set/">cpupower-frequency-set</a>(1), <a href="/docs/linux/man/1-cpupower-frequency-info/">cpupower-frequency-info</a>(1), <a href="/docs/linux/man/1-cpupower-monitor/">cpupower-monitor</a>(1), powertop(1) </p>

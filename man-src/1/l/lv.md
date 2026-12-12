@@ -14,12 +14,12 @@ description: "lv – a Powerful Multilingual File Viewer / Grep"
  <code>lv</code> -h<br/>
  <code>lv</code> -V<br/>
  <code>lv</code> [-acdfgiklmnqsuvz] [+acdfgiklmnqsuvz] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>[-A<i>coding-system</i>]&nbsp;<wbr>[-I<i>coding-system</i>]&nbsp;<wbr>[-K<i>coding-system</i>] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>[-O<i>coding-system</i>]&nbsp;<wbr>[-P<i>coding-system</i>]&nbsp;<wbr>[-D<i>coding-system</i>] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>[-Ss<i>seq</i>]&nbsp;<wbr>[-Sr<i>seq</i>]&nbsp;<wbr>[-Sb<i>seq</i>]&nbsp;<wbr>[-Su<i>seq</i>]&nbsp;<wbr>[-Sh<i>seq</i>] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>[-T<i>number</i>]&nbsp;<wbr>[-W<i>width</i>]&nbsp;<wbr>[-H<i>height</i>]&nbsp;<wbr>[-E&#8217;<i>editor&#8217;</i>]&nbsp;<wbr>[-+] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>[+<i>number</i>]&nbsp;<wbr>[+/<i>grep-pattern</i>] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>[-]&nbsp;<wbr>(<i>grep-pattern</i>)&nbsp;<wbr>[<i>files &#8230;</i>]</p>
+<p>&nbsp;&nbsp;[-A<i>coding-system</i>]&nbsp;[-I<i>coding-system</i>]&nbsp;[-K<i>coding-system</i>] </p>
+<p>&nbsp;&nbsp;[-O<i>coding-system</i>]&nbsp;[-P<i>coding-system</i>]&nbsp;[-D<i>coding-system</i>] </p>
+<p>&nbsp;&nbsp;[-Ss<i>seq</i>]&nbsp;[-Sr<i>seq</i>]&nbsp;[-Sb<i>seq</i>]&nbsp;[-Su<i>seq</i>]&nbsp;[-Sh<i>seq</i>] </p>
+<p>&nbsp;&nbsp;[-T<i>number</i>]&nbsp;[-W<i>width</i>]&nbsp;[-H<i>height</i>]&nbsp;[-E&#8217;<i>editor&#8217;</i>]&nbsp;[-+] </p>
+<p>&nbsp;&nbsp;[+<i>number</i>]&nbsp;[+/<i>grep-pattern</i>] </p>
+<p>&nbsp;&nbsp;[-]&nbsp;(<i>grep-pattern</i>)&nbsp;[<i>files &#8230;</i>]</p>
 <h2>DESCRIPTION</h2>
 <dl>
 <dt><i>Multilingual file viewer</i></dt>

@@ -16,22 +16,21 @@ description: "gset_marker_type (Set marker type) – sets the type of polymarker
 <dt>marker_type</dt>
 <dd>(Input) &#8211; Selects the type of marker to be drawn. Options are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&lt; 0</dt>
 <dd>implementation dependent (not used in NCAR GKS-0A)</dd>
 <dt> 1</dt>
-<dd>&nbsp;<wbr>.&nbsp;<wbr>(dot)</dd>
+<dd>&nbsp;.&nbsp;(dot)</dd>
 <dt> 2</dt>
-<dd>&nbsp;<wbr>+&nbsp;<wbr>(plus)</dd>
+<dd>&nbsp;+&nbsp;(plus)</dd>
 <dt> 3</dt>
-<dd>&nbsp;<wbr>*&nbsp;<wbr>(asterisk)&nbsp;<wbr>This is the default</dd>
+<dd>&nbsp;*&nbsp;(asterisk)&nbsp;This is the default</dd>
 <dt> 4</dt>
-<dd>&nbsp;<wbr>o&nbsp;<wbr>(circle)</dd>
+<dd>&nbsp;o&nbsp;(circle)</dd>
 <dt> 5</dt>
-<dd>&nbsp;<wbr>X&nbsp;<wbr>(cross)</dd>
+<dd>&nbsp;X&nbsp;(cross)</dd>
 <dt>&ge; 6</dt>
-<dd>&nbsp;<wbr>reserved for registration or future standardization</dd></dl>
+<dd>&nbsp;reserved for registration or future standardization</dd></dl>
 </dl>
 </dl>
 <h2>Access</h2>

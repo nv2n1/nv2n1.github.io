@@ -22,15 +22,11 @@ description: "oz-cleanup-cache – tool to remove cached oz data"
 <dl>
 <dl>
 <dt>0 &#8211; errors only (this is the default)</dt>
-<dd>
-</dd><dt>1 &#8211; errors and warnings</dt>
-<dd>
-</dd><dt>2 &#8211; errors, warnings, and information</dt>
-<dd>
-</dd><dt>3 &#8211; all messages</dt>
-<dd>
-</dd><dt>4 &#8211; all messages, prepended with the level and classname</dt>
-<dd></dd></dl>
+<dt>1 &#8211; errors and warnings</dt>
+<dt>2 &#8211; errors, warnings, and information</dt>
+<dt>3 &#8211; all messages</dt>
+<dt>4 &#8211; all messages, prepended with the level and classname</dt>
+</dl>
 </dl>
 <dt><code>-h</code></dt>
 <dd> Print a short help message. </dd>

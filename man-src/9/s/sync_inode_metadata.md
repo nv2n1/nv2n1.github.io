@@ -4,6 +4,7 @@ name: "sync_inode_metadata"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sync_inode_metadata/"
+description: "sync_inode_metadata - write an inode to disk"
 ---
 
 sync_inode_metadata - write an inode to disk
@@ -15,7 +16,7 @@ sync_inode_metadata - write an inode to disk
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>the inode to sync</dd></dl>
+<dl><dd>the inode to sync</dd></dl>
  
 
  <i>wait</i>

@@ -13,8 +13,7 @@ description: "trace_block_bio_remap – map request for a logical device to the 
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>queue holding the operation</dd></dl>
+<dd>queue holding the operation</dd></dl>
 <p> <i>bio</i></p>
 <dl>
 <dd>revised operation</dd></dl>

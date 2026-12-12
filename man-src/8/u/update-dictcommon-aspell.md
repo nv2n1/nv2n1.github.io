@@ -4,6 +4,7 @@ name: "update-dictcommon-aspell"
 section: "8"
 letter: "u"
 url: "/docs/linux/man/8-update-dictcommon-aspell/"
+description: "update-dictcommon-aspell - rebuild aspell database and emacsen stuff"
 ---
 
 update-dictcommon-aspell - rebuild aspell database and emacsen stuff

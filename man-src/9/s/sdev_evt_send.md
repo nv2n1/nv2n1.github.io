@@ -13,8 +13,7 @@ description: "sdev_evt_send – send asserted event to uevent thread"
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>scsi_device event occurred on</dd></dl>
+<dd>scsi_device event occurred on</dd></dl>
 <p> <i>evt</i></p>
 <dl>
 <dd>event to send</dd></dl>

@@ -4,6 +4,7 @@ name: "ncl_reset"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_reset/"
+description: "RESET - The \"super\" version of RESET zeroes the internal integer array used to detect crowded lines; other versions do nothing."
 ---
 
 RESET - The &quot;super&quot; version of RESET zeroes the internal integer array used to detect crowded lines; other versions do nothing.

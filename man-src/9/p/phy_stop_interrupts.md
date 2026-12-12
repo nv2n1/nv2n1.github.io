@@ -4,6 +4,7 @@ name: "phy_stop_interrupts"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_stop_interrupts/"
+description: "phy_stop_interrupts - disable interrupts from a PHY device"
 ---
 
 phy_stop_interrupts - disable interrupts from a PHY device
@@ -15,7 +16,7 @@ phy_stop_interrupts - disable interrupts from a PHY device
 <h2>Arguments</h2>
 
 <i>phydev</i>
-<dl><dd></dd><dd>target phy_device struct</dd></dl>
+<dl><dd>target phy_device struct</dd></dl>
 
 <h2>Copyright</h2>
 

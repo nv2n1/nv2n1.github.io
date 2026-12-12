@@ -16,7 +16,7 @@ description: "cargo-clean – Remove generated artifacts"
 <p> If the &#8211;package argument is given, then SPEC is a package id specification which indicates which package should be built. If it is not given, then the current package is built. For more information on SPEC and its format, see the &quot;cargo help pkgid&quot; command.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print this message.</dd>
 <dl>
 </dl>
@@ -24,27 +24,27 @@ description: "cargo-clean – Remove generated artifacts"
 <dd> Package to clean artifacts for.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;manifest-path PATH</code></dt>
+<dt><code>--manifest-path PATH</code></dt>
 <dd> Path to the manifest to the package to clean.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;target TRIPLE</code></dt>
+<dt><code>--target TRIPLE</code></dt>
 <dd> Target triple to clean output for (default all).</dd>
 <dl>
 </dl>
-<dt><code>&#8211;release</code></dt>
+<dt><code>--release</code></dt>
 <dd> Whether or not to clean release artifacts.</dd>
 <dl>
 </dl>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Use verbose output.</dd>
 <dl>
 </dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> No output printed to stdout.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;color </code>WHEN</dt>
+<dt><code>--color </code>WHEN</dt>
 <dd> Coloring: auto, always, never.</dd>
 <dl>
 </dl>
@@ -52,18 +52,16 @@ description: "cargo-clean – Remove generated artifacts"
 <h2>EXAMPLES</h2>
 <p> Remove local package generated artifacts</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-$&nbsp;<wbr>cargo clean
+$&nbsp;cargo clean
 </pre>
 </dd></dl>
 <p> Clean release artifacts</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-$&nbsp;<wbr>cargo clean --release
+$&nbsp;cargo clean --release
 </pre>
 </dd></dl>
 <h2>SEE ALSO</h2>

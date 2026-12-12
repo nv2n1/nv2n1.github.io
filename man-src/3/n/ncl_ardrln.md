@@ -4,6 +4,7 @@ name: "ncl_ardrln"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ardrln/"
+description: "ARDRLN - Draws a polyline that is masked by a given area map."
 ---
 
 ARDRLN - Draws a polyline that is masked by a given area map. 
@@ -40,7 +41,7 @@ ARDRLN - Draws a polyline that is masked by a given area map.
  (code to process polyline defined by XCS, YCS, IAI, and IAG) 
  RETURN 
  END
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>XCS,YCS
+</dd><dl COMPACT><dl COMPACT><dt>XCS,YCS
 </dt><dd>(input arrays, dimensioned NCS, of type REAL) - Hold the X and Y coordinates, in NDCs, of NCS points defining a piece of the original polyline that is completely contained in one of the areas defined by the area map.
 </dd><dt>NCS
 </dt><dd>(an input expression of type INTEGER) - Number of X and Y coordinates in the arrays XCS and YCS.

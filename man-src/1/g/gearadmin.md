@@ -12,25 +12,25 @@ description: "gearadmin – Gearmand Documentation, http://gearman.info/"
 <p> Run Administrative commands against a server.</p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Provice help about the program.</dd>
-<dt><code>&#8211;create-function</code></dt>
+<dt><code>--create-function</code></dt>
 <dd> Create a function from the server.</dd>
-<dt><code>-h [ &#8211;host ] arg (=localhost)i</code></dt>
+<dt><code>-h [ --host ] arg (=localhost)i</code></dt>
 <dd> Connect to the host</dd>
-<dt><code>-p [ &#8211;port ] arg (=4730)</code></dt>
+<dt><code>-p [ --port ] arg (=4730)</code></dt>
 <dd> Port number or service to use for connection</dd>
-<dt><code>&#8211;drop-function</code></dt>
+<dt><code>--drop-function</code></dt>
 <dd> Drop a function from the server.</dd>
-<dt><code>&#8211;server-version</code></dt>
+<dt><code>--server-version</code></dt>
 <dd> Fetch the version number for the server.</dd>
-<dt><code>&#8211;server-verbose</code></dt>
+<dt><code>--server-verbose</code></dt>
 <dd> Fetch the verbose setting for the server.</dd>
-<dt><code>&#8211;status</code></dt>
+<dt><code>--status</code></dt>
 <dd> Status for the server.</dd>
-<dt><code>&#8211;workers</code></dt>
+<dt><code>--workers</code></dt>
 <dd> Workers for the server.</dd>
-<dt><code>&#8211;shutdown</code></dt>
+<dt><code>--shutdown</code></dt>
 <dd> Shutdown server.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> Command line tool for manipulating gearmand servers.</p>

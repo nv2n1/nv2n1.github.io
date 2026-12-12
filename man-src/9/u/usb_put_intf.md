@@ -4,6 +4,7 @@ name: "usb_put_intf"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_put_intf/"
+description: "usb_put_intf - release a use of the usb interface structure"
 ---
 
 usb_put_intf - release a use of the usb interface structure
@@ -15,7 +16,7 @@ usb_put_intf - release a use of the usb interface structure
 <h2>Arguments</h2>
 
 <i>intf</i>
-<dl><dd></dd><dd>interface that's been decremented</dd></dl>
+<dl><dd>interface that's been decremented</dd></dl>
 
 <h2>Description</h2>
 

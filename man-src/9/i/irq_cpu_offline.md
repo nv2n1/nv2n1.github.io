@@ -13,8 +13,7 @@ description: "irq_cpu_offline – Invoke all irq_cpu_offline functions."
 <h2>Arguments</h2>
 <p><i>void</i></p>
 <dl>
-<dd>
-</dd><dd>no arguments</dd></dl>
+<dd>no arguments</dd></dl>
 <h2>Description</h2>
 <p>Iterate through all irqs and invoke the chip.<code>irq_cpu_offline</code> for each.</p>
 <h2>Authors</h2>

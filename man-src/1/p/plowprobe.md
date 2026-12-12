@@ -17,9 +17,9 @@ description: "plowprobe – Gather information from file sharing download links"
 <h2>OPTIONS</h2>
 <h3>Common options</h3>
 <dl>
-<dt><code>-i,</code><i> </i><code>&#8211;interface=</code><i>IFACE</i></dt>
+<dt><code>-i,</code><i> </i><code>--interface=</code><i>IFACE</i></dt>
 <dd> If your machine has several network interfaces, force using <i>IFACE</i> interface.</dd>
-<dt><i> </i><code>&#8211;printf=</code><i>FORMAT</i></dt>
+<dt><i> </i><code>--printf=</code><i>FORMAT</i></dt>
 <dd> Print results (on stdout) in a given format (for each non-dead link). Default string is: <i>&quot;%F%u%n&quot;</i>. Interpreted sequences are:</dd>
 <dl>
 <dl>
@@ -51,46 +51,41 @@ description: "plowprobe – Gather information from file sharing download links"
 </dl>
 <h3>Logging options</h3>
 <dl>
-<dt><code>-v,</code><i> </i><code>&#8211;verbose=</code><i>LEVEL</i></dt>
+<dt><code>-v,</code><i> </i><code>--verbose=</code><i>LEVEL</i></dt>
 <dd> Set output verbosity level:</dd>
 <dl>
-<dt>
-</dt><dd> <code>0</code> none,</dd></dl>
+<dd> <code>0</code> none,</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>1</code> errors,</dd></dl>
+<dd> <code>1</code> errors,</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>2</code> notice (default behavior),</dd></dl>
+<dd> <code>2</code> notice (default behavior),</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>3</code> debug,</dd></dl>
+<dd> <code>3</code> debug,</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>4</code> report (very noisy, log HTML pages).</dd></dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dd> <code>4</code> report (very noisy, log HTML pages).</dd></dl>
+<dt><code>-q, --quiet</code></dt>
 <dd> Alias for <code>-v0</code>. Do not print any debug messages.</dd></dl>
 <h3>Miscellaneous options</h3>
 <dl>
-<dt><code> &#8211;follow</code></dt>
+<dt><code> --follow</code></dt>
 <dd> If no module is found for link, follow HTTP redirects (curl -L). Default is disabled.</dd>
-<dt><code> &#8211;get-module</code></dt>
-<dd> Echo module name for each URL and exit. Faster than <code>&#8211;printf=%m</code>. Useful for wrappers.</dd>
-<dt><code> &#8211;no-curlrc</code></dt>
+<dt><code> --get-module</code></dt>
+<dd> Echo module name for each URL and exit. Faster than <code>--printf=%m</code>. Useful for wrappers.</dd>
+<dt><code> --no-curlrc</code></dt>
 <dd> Do not use curl config file (~/.curlrc).</dd>
-<dt><code> &#8211;no-plowsharerc</code></dt>
+<dt><code> --no-plowsharerc</code></dt>
 <dd> Do not consider any configuration file.</dd>
-<dt><i> </i><code>&#8211;plowsharerc=</code><i>FILE</i></dt>
-<dd> Force using an alternate configuration file (instead of per-user or systemwide plowshare.conf). This option has no effect when <code>&#8211;no-plowsharerc</code> is defined.</dd>
-<dt><code> &#8211;modules</code></dt>
+<dt><i> </i><code>--plowsharerc=</code><i>FILE</i></dt>
+<dd> Force using an alternate configuration file (instead of per-user or systemwide plowshare.conf). This option has no effect when <code>--no-plowsharerc</code> is defined.</dd>
+<dt><code> --modules</code></dt>
 <dd> Display all supported module names (one per line) and exit. Useful for wrappers.</dd></dl>
 <h3>Generic program information</h3>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display this help and exit.</dd>
-<dt><code>-H, &#8211;longhelp</code></dt>
+<dt><code>-H, --longhelp</code></dt>
 <dd> Display complete help (with module options) and exit.</dd>
-<dt><code> &#8211;version</code></dt>
+<dt><code> --version</code></dt>
 <dd> Output version information and exit. </dd>
 </dl>
 <h2>MODULE OPTIONS</h2>

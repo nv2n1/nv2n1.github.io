@@ -18,16 +18,16 @@ description: "nsdb-list – list file set name and location entries on an NSDB"
 <p>The <code><a href="/docs/linux/man/8-nsdb-list/">nsdb-list</a></code>(8) command is part of a collection of low-level single-use programs that is intended for testing the NSDB protocol or for use in scripts. It retrieves the list of file set name and location records stored on an NSDB under one NSDB Container Entry.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-d, &#8211;debug</dt>
+<dt><code>-d, --debug</dt>
 <dd>Specifies that debugging messages be produced during operation.</dd>
-<dt>-?, &#8211;help</dt>
+<dt>-?, --help</dt>
 <dd>Prints an <a href="/docs/linux/man/8-nsdb-list/">nsdb-list</a></code>(8) version and usage message on <i>stderr</i>, then exits.</dd>
-<dt><code>-l, &#8211;nsdbname=</code><i>NSDB-hostname</i></dt>
-<dd>Specifies the hostname of the NSDB to enumerate. If the <code>&#8211;nsdbname</code> option is not specified, the value of the FEDFS_NSDB_HOST environment variable is consulted. If the variable is not set and the <code>&#8211;nsdbname</code> option is not specified, the <code><a href="/docs/linux/man/8-nsdb-list/">nsdb-list</a></code>(8) command fails.</dd>
-<dt><code>-r, &#8211;nsdbport=</code><i>NSDB-port</i></dt>
-<dd>Specifies the IP port of the NSDB to enumerate. If the <code>&#8211;nsdbport</code> option is not specified, the value of the FEDFS_NSDB_PORT environment variable is consulted. The default value if the variable is not set is 389.</dd>
-<dt><code>-e, &#8211;nce=</code><i>NSDB-container-entry</i></dt>
-<dd>Limits the query to a particular NSDB Container Entry on the target NSDB. If the <code>&#8211;nce</code> option is not specified, the value of the FEDFS_NSDB_NCE environment variable is consulted. If the variable is not set and the <code>&#8211;nce</code> option is not specified, or the specified NCE does not exist on the target NSDB, the <code><a href="/docs/linux/man/8-nsdb-list/">nsdb-list</a></code>(8) command fails.</dd></dl>
+<dt><code>-l, --nsdbname=</code><i>NSDB-hostname</i></dt>
+<dd>Specifies the hostname of the NSDB to enumerate. If the <code>--nsdbname</code> option is not specified, the value of the FEDFS_NSDB_HOST environment variable is consulted. If the variable is not set and the <code>--nsdbname</code> option is not specified, the <code><a href="/docs/linux/man/8-nsdb-list/">nsdb-list</a></code>(8) command fails.</dd>
+<dt><code>-r, --nsdbport=</code><i>NSDB-port</i></dt>
+<dd>Specifies the IP port of the NSDB to enumerate. If the <code>--nsdbport</code> option is not specified, the value of the FEDFS_NSDB_PORT environment variable is consulted. The default value if the variable is not set is 389.</dd>
+<dt><code>-e, --nce=</code><i>NSDB-container-entry</i></dt>
+<dd>Limits the query to a particular NSDB Container Entry on the target NSDB. If the <code>--nce</code> option is not specified, the value of the FEDFS_NSDB_NCE environment variable is consulted. If the variable is not set and the <code>--nce</code> option is not specified, or the specified NCE does not exist on the target NSDB, the <code><a href="/docs/linux/man/8-nsdb-list/">nsdb-list</a></code>(8) command fails.</dd></dl>
 <h2>Exit Codes</h2>
 <p>The NSDB returns a value that reflects the success of the requested operation.</p>
 <dl>
@@ -73,7 +73,7 @@ description: "nsdb-list – list file set name and location entries on an NSDB"
 <dd>$ nsdb-list -l ldap.example.net -e o=fedfs<br/>
  NSDB: ldap.example.net:389 </dd>
 <pre><code>NCE: o=fedfs</code></pre>
-<p>&nbsp;<wbr>FSN UUID: c1c21720-1fcd-4ad6-a837-f57af4cf2972 </p>
+<p>&nbsp;FSN UUID: c1c21720-1fcd-4ad6-a837-f57af4cf2972 </p>
 <p>FSL UUID: 4c887035-ad2f-4ba8-ab75-7118df9714cd </p>
 <p>FSL UUID: 84445758-b5fb-4acc-814b-cc121b3bafe9</dl>
 <p> There is a single file set name, with two file set location records, registered under &quot;o=fedfs&quot; on this NSDB. To resolve the listed FSN UUID, use the <code>nsdb-resolve-junction</code>(8) command.</p>

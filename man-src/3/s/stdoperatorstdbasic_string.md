@@ -4,6 +4,7 @@ name: "stdoperatorstdbasic_string"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdoperatorstdbasic_string/"
+description: "std::operator+(std::basic_string) - std::operator+(std::basic_string)"
 ---
 
 std::operator+(std::basic_string) - std::operator+(std::basic_string)
@@ -100,8 +101,8 @@ my_string meow = /* ... */, woof = /* ... */;
     /*...*/; // uses SOCCC on meow's allocator
 
 woof + dog() + /*...*/; // uses allocator of dog()'s return value instead 
-&nbsp;<wbr>&nbsp;meow + woof + meow; // uses SOCCC on meow's allocator 
-&nbsp;<wbr>&nbsp;meow + (woof + meow); // uses SOCCC on woof's allocator instead 
+&nbsp;&nbsp;meow + woof + meow; // uses SOCCC on meow's allocator 
+&nbsp;&nbsp;meow + (woof + meow); // uses SOCCC on woof's allocator instead 
 For a chain of operator+ invocations, the allocator used for the ultimate result may be controlled by prepending an rvalue basic_string with the desired allocator: // use my_favorite_allocator for the final result
 
 my_string(my_favorite_allocator) + meow + woof + cat() + dog(); 
@@ -123,7 +124,7 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Hello world! 
+&nbsp;&nbsp;Hello world! 
 
  
 

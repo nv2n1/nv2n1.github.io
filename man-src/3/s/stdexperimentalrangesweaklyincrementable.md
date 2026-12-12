@@ -4,6 +4,7 @@ name: "stdexperimentalrangesweaklyincrementable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesweaklyincrementable/"
+description: "std::experimental::ranges::WeaklyIncrementable - std::experimental::ranges::WeaklyIncrementable"
 ---
 
 std::experimental::ranges::WeaklyIncrementable - std::experimental::ranges::WeaklyIncrementable
@@ -24,8 +25,8 @@ The concept WeaklyIncrementable&lt;I&gt; specifies the requirements on a type th
 Let i be an object of type I. i is said to be incrementable if it is in the domain of both pre- and post-increment. WeaklyIncrementable&lt;I&gt; is satisfied only if: 
 * ++i and i++ have the same domain; 
 * If i is incrementable, then: 
-&nbsp;<wbr>&nbsp;o ++i and i++ both advance i to the next element; and 
-&nbsp;<wbr>&nbsp;o ++i refers to the same object as i. 
+&nbsp;&nbsp;o ++i and i++ both advance i to the next element; and 
+&nbsp;&nbsp;o ++i refers to the same object as i. 
 Equality preservation 
 An expression is equality preserving if it results in equal outputs given equal inputs. 
 * The inputs to an expression consist of its operands. 

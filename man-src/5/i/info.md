@@ -4,6 +4,7 @@ name: "info"
 section: "5"
 letter: "i"
 url: "/docs/linux/man/5-info/"
+description: "info - readable online documentation"
 ---
 
 info - readable online documentation

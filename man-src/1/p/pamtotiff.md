@@ -65,7 +65,7 @@ description: "pamtotiff – convert a Netpbm image to a TIFF file"
 <p> <code>-flate</code> chooses &#8216;flate&#8217; compression, which is the patent-free compression common in the Unix world implemented by the &#8216;Z&#8217; library. It is what the PNG format uses. </p>
 <p> <code>Fax Compression</code> </p>
 <p> If you have bilevel data (e.g. PBM), you can generate a TIFF that uses the same compression scheme specified for use by fax machines. See the <code>Fax</code>Format<code>(1)</code><br/>
-&nbsp;<wbr>page for more information on these compression schemes. </p>
+&nbsp;page for more information on these compression schemes. </p>
 <p> These formats all relate to ITU Group 3 and Group 4 fax machine standards. </p>
 <p> The <code>-g3</code> option chooses MH or MR compression: MR with the additional option <code>-2d</code>; MH without it. <code>-g4</code> selects MMR. The option names are a little unfortunate and historical, but are consistent with the TIFF specification. </p>
 <p> MMR has a better compression ratio than the other two. </p>
@@ -129,7 +129,7 @@ description: "pamtotiff – convert a Netpbm image to a TIFF file"
 <p> Note that the grayscale detection works on N-component colors, so if your planes aren&#8217;t really color components, you&#8217;ll want to disable this via the <code>-color</code> option. </p>
 <h3>Multiple Passes</h3>
 <p> <code>pamtotiff</code> reads the input image once if it can, and otherwise twice. It needs that second pass (which happens before the main pass, of course) to analyze the colors in the image and generate a color map (palette) and determine if the image is grayscale. So the second pass happens only when the input is PPM. And you can avoid it then by specifying both the <code>-truecolor</code> and <code>-color</code> options. </p>
-<p>&nbsp;<wbr>If the input image is small enough to fit in your system&#8217;s file cache, the second pass is very fast. If not, it requires reading from disk twice, which can be slow. </p>
+<p>&nbsp;If the input image is small enough to fit in your system&#8217;s file cache, the second pass is very fast. If not, it requires reading from disk twice, which can be slow. </p>
 <p> When the input is from a file that cannot be rewound and reread, <code>pamtotiff</code> reads the entire input image into a temporary file which can, and works from that. Even if it needs only one pass. </p>
 <p> Before Netpbm 9.21 (December 2001), <code>pamtotiff</code> always read the entire image into virtual memory and then did one, two, or three passes through the memory copy. The <code>-truecolor</code> and <code>-color</code> options did not exist. The passes through memory would involve page faults if the entire image did not fit into real memory. The image in memory required considerably more memory (12 bytes per pixel) than the cached file version of the image would. </p>
 <h3>Resolution</h3>

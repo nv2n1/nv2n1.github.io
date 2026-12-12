@@ -13,8 +13,7 @@ description: "kstat_irqs – Get the statistics for an interrupt"
 <h2>Arguments</h2>
 <p><i>irq</i></p>
 <dl>
-<dd>
-</dd><dd>The interrupt number</dd></dl>
+<dd>The interrupt number</dd></dl>
 <h2>Description</h2>
 <p>Returns the sum of interrupt counts on all cpus since boot for <i>irq</i>. The caller must ensure that the interrupt is not removed concurrently.</p>
 <h2>Authors</h2>

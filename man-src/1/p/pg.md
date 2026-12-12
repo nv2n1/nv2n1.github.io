@@ -10,7 +10,7 @@ description: "pg – browse pagewise through text files"
 
 <p> pg &#8211; browse pagewise through text files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>pg</code> [<code>&#8211;</code><i>number</i>] [<code>-p</code> <i>string</i>] [<code>-cefnrs</code>] [<code>+</code><i>line</i>] [<code>+/</code><i>pattern</i>/] [<i>file</i>&#8230;]</p>
+<p> <code>pg</code> [<code>--</code><i>number</i>] [<code>-p</code> <i>string</i>] [<code>-cefnrs</code>] [<code>+</code><i>line</i>] [<code>+/</code><i>pattern</i>/] [<i>file</i>&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>pg</code> displays a text file on a CRT one screenful at once. After each page, a prompt is displayed. The user may then either press the newline key to view the next page or one of the keys described below. </p>
 <p> If no filename is given on the command line, <code>pg</code> reads from standard input. If standard output is not a terminal, <code>pg</code> acts like <i><a href="/docs/linux/man/1-cat/">cat</a></i>(1) but precedes each file with its name if there is more than one. </p>
@@ -18,7 +18,7 @@ description: "pg – browse pagewise through text files"
 <h2>OPTIONS</h2>
 <p> <code>pg</code> accepts the following options:</p>
 <dl>
-<dt><code>&#8211;</code><i>number</i></dt>
+<dt><code>--</code><i>number</i></dt>
 <dd> The number of lines per page. Usually, this is the number of CRT lines minus one.</dd>
 <dt><code>-c</code></dt>
 <dd> Clear the screen before a page is displayed, if the terminfo entry for the terminal provides this capability.</dd>
@@ -28,7 +28,7 @@ description: "pg – browse pagewise through text files"
 <dd> Do not split long lines.</dd>
 <dt><code>-n</code></dt>
 <dd> Without this option, commands must be terminated by a newline character. With this option, <code>pg</code> advances once a command letter is entered.</dd>
-<dt><code>-p</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-p</code><i>&nbsp;string</i></dt>
 <dd> Instead of the normal prompt <i>:</i>, <i>string</i> is displayed. If <i>string</i> contains <i>%d</i>, its first occurrence is replaced by the number of the current page.</dd>
 <dt><code>-r</code></dt>
 <dd> Disallow the shell escape.</dd>
@@ -65,7 +65,7 @@ description: "pg – browse pagewise through text files"
 <dd> Advance to the next file or <i>i</i> files forward.</dd>
 <dt><i>i</i><code>p</code></dt>
 <dd> Reread the previous file or <i>i</i> files backward.</dd>
-<dt><code>s</code><i>&nbsp;<wbr>filename</i></dt>
+<dt><code>s</code><i>&nbsp;filename</i></dt>
 <dd> Save the current file to the given <i>filename.</i></dd>
 <dt><code>h</code></dt>
 <dd> Display a command summary.</dd>
@@ -79,7 +79,7 @@ description: "pg – browse pagewise through text files"
 <dl>
 <dt><code>COLUMNS</code></dt>
 <dd> Overrides the system-supplied number of columns if set.</dd>
-<dt><code>LANG</code>,&nbsp;<wbr><code>LC_ALL</code>,&nbsp;<wbr><code>LC_COLLATE</code>,&nbsp;<wbr><code>LC_CTYPE</code>,&nbsp;<wbr><code>LC_MESSAGES</code></dt>
+<dt><code>LANG</code>,&nbsp;<code>LC_ALL</code>,&nbsp;<code>LC_COLLATE</code>,&nbsp;<code>LC_CTYPE</code>,&nbsp;<code>LC_MESSAGES</code></dt>
 <dd> See <i><a href="/docs/linux/man/7-locale/">locale</a></i>(7).</dd>
 <dt><code>LINES</code></dt>
 <dd> Overrides the system-supplied number of lines if set.</dd>

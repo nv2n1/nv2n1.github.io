@@ -4,6 +4,7 @@ name: "stdios_baseseekdir"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdios_baseseekdir/"
+description: "std::ios_base::seekdir - std::ios_base::seekdir"
 ---
 
 std::ios_base::seekdir - std::ios_base::seekdir
@@ -27,9 +28,9 @@ cur the current position of stream position indicator
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets the input position indicator 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets the input position indicator 
 seekg <i>(public member function of std::basic_istream&lt;CharT,Traits&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets the output position indicator 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets the output position indicator 
 seekp <i>(public member function of std::basic_ostream&lt;CharT,Traits&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;invokes seekoff() 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;invokes seekoff() 
 pubseekoff <i>(public member function of std::basic_streambuf&lt;CharT,Traits&gt;)</i> 

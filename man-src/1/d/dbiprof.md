@@ -5,6 +5,7 @@ name: "dbiprof"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dbiprof/"
+description: "dbiprof - command-line client for DBI::ProfileData"
 ---
 
 dbiprof - command-line client for DBI::ProfileData 

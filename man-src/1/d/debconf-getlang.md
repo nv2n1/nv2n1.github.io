@@ -5,6 +5,7 @@ name: "debconf-getlang"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-debconf-getlang/"
+description: "debconf-getlang - extract a language from a templates file"
 ---
 
 debconf-getlang - extract a language from a templates file 

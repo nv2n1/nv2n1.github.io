@@ -4,6 +4,7 @@ name: "pci_request_selected_regions"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_request_selected_regions/"
+description: "pci_request_selected_regions - Reserve selected PCI I/O and memory resources"
 ---
 
 pci_request_selected_regions - Reserve selected PCI I/O and memory resources
@@ -15,7 +16,7 @@ pci_request_selected_regions - Reserve selected PCI I/O and memory resources
 <h2>Arguments</h2>
 
 <i>pdev</i>
-<dl><dd></dd><dd>PCI device whose resources are to be reserved</dd></dl>
+<dl><dd>PCI device whose resources are to be reserved</dd></dl>
  
 
  <i>bars</i>

@@ -4,6 +4,7 @@ name: "ncl_idsetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_idsetr/"
+description: "IDSETR - Provides a new real value for a Bivar parameter."
 ---
 
 IDSETR - Provides a new real value for a Bivar parameter. 

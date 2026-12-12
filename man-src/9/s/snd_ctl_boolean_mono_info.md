@@ -4,6 +4,7 @@ name: "snd_ctl_boolean_mono_info"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_ctl_boolean_mono_info/"
+description: "snd_ctl_boolean_mono_info - Helper function for a standard boolean info callback with a mono channel"
 ---
 
 snd_ctl_boolean_mono_info - Helper function for a standard boolean info callback with a mono channel
@@ -15,7 +16,7 @@ snd_ctl_boolean_mono_info - Helper function for a standard boolean info callback
 <h2>Arguments</h2>
 
 <i>kcontrol</i>
-<dl><dd></dd><dd>the kcontrol instance</dd></dl>
+<dl><dd>the kcontrol instance</dd></dl>
  
 
  <i>uinfo</i>

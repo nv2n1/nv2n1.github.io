@@ -18,19 +18,19 @@ description: "udev.conf – Configuration for device event managing daemon"
 <p> <i>children_max=</i></p>
 <dl>
 <dd>An integer. The maximum number of events executed in parallel. </dd>
-<p> This is the same as the <code>&#8211;children-max=</code> option.</dl>
+<p> This is the same as the <code>--children-max=</code> option.</dl>
 <p> <i>exec_delay=</i></p>
 <dl>
 <dd>An integer. Delay the execution of each <i>RUN{</i><i>program</i><i>}</i> parameter by the given number of seconds. This option might be useful when debugging system crashes during coldplug caused by loading non-working kernel modules. </dd>
-<p> This is the same as the <code>&#8211;exec-delay=</code> option.</dl>
+<p> This is the same as the <code>--exec-delay=</code> option.</dl>
 <p> <i>event_timeout=</i></p>
 <dl>
 <dd>An integer. The number of seconds to wait for events to finish. After this time, the event will be terminated. The default is 180 seconds. </dd>
-<p> This is the same as the <code>&#8211;event-timeout=</code> option.</dl>
+<p> This is the same as the <code>--event-timeout=</code> option.</dl>
 <p> <i>resolve_names=</i></p>
 <dl>
 <dd>Specifies when systemd-udevd should resolve names of users and groups. When set to <code>early</code> (the default), names will be resolved when the rules are parsed. When set to <code>late</code>, names will be resolved for every event. When set to <code>never</code>, names will never be resolved and all devices will be owned by root. </dd>
-<p> This is the same as the <code>&#8211;resolve-names=</code> option.</dl>
+<p> This is the same as the <code>--resolve-names=</code> option.</dl>
 <p> <i>timeout_signal=</i></p>
 <dl>
 <dd>Specifies a signal that systemd-udevd will send on worker timeouts. Note that both workers and spawned processes will be killed using this signal. Defaults to <code>SIGKILL</code>.</dd></dl>

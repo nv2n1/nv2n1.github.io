@@ -47,34 +47,31 @@ description: "nfcapd – netflow capture daemon"
 <dt><code>-S </code><i>&lt;num&gt;</i></dt>
 <dd> Allows to specify an additional directory sub hierarchy to store the data files. The default is 0, no sub hierarchy, which means the files go directly in the base directory (-l). The base directory (-l) is concatenated with the specified sub hierarchy format to form the final data directory. The following hierarchies are defined:</dd>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>0 default&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>no hierarchy levels </dd>
-<p>&nbsp;<wbr>1&nbsp;<wbr>%Y/%m/%d&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>year/month/day </p>
-<p>&nbsp;<wbr>2&nbsp;<wbr>%Y/%m/%d/%H year/month/day/hour </p>
-<p>&nbsp;<wbr>3&nbsp;<wbr>%Y/%W/%u&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>year/week_of_year/day_of_week </p>
-<p>&nbsp;<wbr>4&nbsp;<wbr>%Y/%W/%u/%H year/week_of_year/day_of_week/hour </p>
-<p>&nbsp;<wbr>5&nbsp;<wbr>%Y/%j&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>year/day-of-year </p>
-<p>&nbsp;<wbr>6&nbsp;<wbr>%Y/%j/%H&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>year/day-of-year/hour </p>
-<p>&nbsp;<wbr>7&nbsp;<wbr>%Y-%m-%d&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>year-month-day </p>
-<p>&nbsp;<wbr>8&nbsp;<wbr>%Y-%m-%d/%H year-month-day/hour</dl>
+<dd>
+&nbsp;0 default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no hierarchy levels </dd>
+<p>&nbsp;1&nbsp;%Y/%m/%d&nbsp;&nbsp;&nbsp;&nbsp;year/month/day </p>
+<p>&nbsp;2&nbsp;%Y/%m/%d/%H year/month/day/hour </p>
+<p>&nbsp;3&nbsp;%Y/%W/%u&nbsp;&nbsp;&nbsp;&nbsp;year/week_of_year/day_of_week </p>
+<p>&nbsp;4&nbsp;%Y/%W/%u/%H year/week_of_year/day_of_week/hour </p>
+<p>&nbsp;5&nbsp;%Y/%j&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;year/day-of-year </p>
+<p>&nbsp;6&nbsp;%Y/%j/%H&nbsp;&nbsp;&nbsp;&nbsp;year/day-of-year/hour </p>
+<p>&nbsp;7&nbsp;%Y-%m-%d&nbsp;&nbsp;&nbsp;&nbsp;year-month-day </p>
+<p>&nbsp;8&nbsp;%Y-%m-%d/%H year-month-day/hour</dl>
 <dt><code>-T </code><i>&lt;extension list&gt;</i></dt>
 <dd> Specifies the list of extensions, to be stored in the netflow file. Regardless of the extension list, the following netflow data is stored per record: first, last, fwd status, tcp flags, proto, (src)tos, src port, dst port, src ipaddr, dst ipaddr, in(packets), in(bytes). In addition nfcapd recognises the extensions as described below. Some are valid for v5/v7/v9, but most of them make only sense for v9. Any specified extensions which do not exist in the input netflow records are ignored.</dd>
 <dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Extensions:</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> v5/v7/v9/IPFIX extensions: </dd>
-<p>&nbsp;<wbr>1 input/output interface SNMP numbers. </p>
-<p>&nbsp;<wbr>2 src/dst AS numbers. </p>
-<p>&nbsp;<wbr>3 src/dst mask,&nbsp;<wbr>(dst)TOS, direction. </p>
-<p>&nbsp;<wbr>4 line Next hop IP addr line </p>
-<p>&nbsp;<wbr>5 line BGP next hop IP addr line </p>
-<p>&nbsp;<wbr>6 src/dst vlan id labels </p>
-<p>&nbsp;<wbr>7 counter output packets </p>
-<p>&nbsp;<wbr>8 counter output bytes </p>
-<p>&nbsp;<wbr>9 counter aggregated flows </p>
+&nbsp;&nbsp;&nbsp;Extensions:</dt>
+<dl>
+<dd> v5/v7/v9/IPFIX extensions: </dd>
+<p>&nbsp;1 input/output interface SNMP numbers. </p>
+<p>&nbsp;2 src/dst AS numbers. </p>
+<p>&nbsp;3 src/dst mask,&nbsp;(dst)TOS, direction. </p>
+<p>&nbsp;4 line Next hop IP addr line </p>
+<p>&nbsp;5 line BGP next hop IP addr line </p>
+<p>&nbsp;6 src/dst vlan id labels </p>
+<p>&nbsp;7 counter output packets </p>
+<p>&nbsp;8 counter output bytes </p>
+<p>&nbsp;9 counter aggregated flows </p>
 <p> 10 in_src/out_dst MAC address </p>
 <p> 11 in_dst/out_src MAC address </p>
 <p> 12 MPLS labels 1-10 </p>
@@ -94,7 +91,7 @@ description: "nfcapd – netflow capture daemon"
 <p> nprobe extensions </p>
 <p> 64 nprobe client/server/application latency&quot;}, </p>
 <p> <code>IMPORTANT: </code> By default only extension 1 and 2 are selected Extensions can be added/deleted by specifying a &#8216;,&#8217; separated list of extension ids. Each id may be prepended by an optional sign +/- to add or remove a given id from the extension list. Shortcuts: The string &#8216;all&#8217; means all extensions. The strings<br/>
-&nbsp;<wbr>&#8216;nsel&#8217;&nbsp;<wbr>and&nbsp;<wbr>&#8216;nel&#8217;&nbsp;<wbr>enable all NSEL or NEL extensions respectively. </p>
+&nbsp;&#8216;nsel&#8217;&nbsp;and&nbsp;&#8216;nel&#8217;&nbsp;enable all NSEL or NEL extensions respectively. </p>
 <p> Examples: </p>
 <p> -T all Enables all possible extensions. </p>
 <p> -T +3,+4 Adds extensions 3 and 4 to the defaults 1 and 2. </p>
@@ -110,13 +107,12 @@ description: "nfcapd – netflow capture daemon"
 <dt><code>-x </code><i>cmd</i></dt>
 <dd> Run command <i>cmd</i> at the end of every interval, when a new file becomes available. The following command expansion is available:</dd>
 <dl>
-<dt>
-</dt><dd> %f<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Replaced by the file name e.g nfcapd.200907110845 inluding any</dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>sub hierarchy.&nbsp;<wbr>(&nbsp;<wbr>2009/07/11/nfcapd.200907110845&nbsp;<wbr>) </p>
-<p> %d<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Replaced by the directory where the file is located.</p>
-<p> %t<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Replaced by the time ISO format e.g. 200907110845.</p>
-<p> %u<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Replaced by the UNIX time format.</p>
-<p> %i<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Replaced ident string given by -I
+<dd> %f<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced by the file name e.g nfcapd.200907110845 inluding any</dd>
+<p>&nbsp;&nbsp;sub hierarchy.&nbsp;(&nbsp;2009/07/11/nfcapd.200907110845&nbsp;) </p>
+<p> %d<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced by the directory where the file is located.</p>
+<p> %t<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced by the time ISO format e.g. 200907110845.</p>
+<p> %u<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced by the UNIX time format.</p>
+<p> %i<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced ident string given by -I
 </dl>
 <dt><code>-X</code></dt>
 <dd> Collect and embed extended statistics. Currently a port and bpp histogram is embeded. Mostly experimental for now</dd>
@@ -150,23 +146,19 @@ description: "nfcapd – netflow capture daemon"
 <h2>EXAMPLES</h2>
 <p> All flows are sent to port 9995 from all exporters and stored into a single file. All known v9 tags are taken.</p>
 <dl>
-<dt>
-</dt><dd> <code>nfcapd -z -w -D -T all -l /netflow/spool/allflows -I any -S 2 -P /var/run/nfcapd.allflows.pid</code></dd></dl>
+<dd> <code>nfcapd -z -w -D -T all -l /netflow/spool/allflows -I any -S 2 -P /var/run/nfcapd.allflows.pid</code></dd></dl>
 <p> All flows from 2 different exporters are sent to port 8877 and stored in separate directory trees. All known v9 tags are taken. Input buffer size is set to 128000 bytes</p>
 <dl>
-<dt>
-</dt><dd> <code>nfcapd -z -w -D -T all -p 8877 -n upstream,192.168.1.1,/netflow/spool/upstream -n peer,192.168.2.1,/netflow/spool/peer -S 2 -B 128000</code></dd></dl>
+<dd> <code>nfcapd -z -w -D -T all -p 8877 -n upstream,192.168.1.1,/netflow/spool/upstream -n peer,192.168.2.1,/netflow/spool/peer -S 2 -B 128000</code></dd></dl>
 <p> Only accept from from a single exporter and only extension 3,4 and 5 are accepted. Run a given command when files are rotated and automatically expire flows:</p>
 <dl>
-<dt>
-</dt><dd> <code>nfcapd -w -D -T 3,4,5 -n upstream,192.168.1.1,/netflow/spool/upstream -p 23456 -B 128000 -s 100 -x &#8216;/path/command -r %d/%f&#8217; -P /var/run/nfcapd/nfcapd.pid -e</code></dd></dl>
+<dd> <code>nfcapd -w -D -T 3,4,5 -n upstream,192.168.1.1,/netflow/spool/upstream -p 23456 -B 128000 -s 100 -x &#8216;/path/command -r %d/%f&#8217; -P /var/run/nfcapd/nfcapd.pid -e</code></dd></dl>
 <h2>NOTES</h2>
 <p> Multiple netflow sources: </p>
 <p> Netflow data may be sent from different exporters to a single nfcapd process. Use the -n option to separate each netflow source to a different data directory. For compatibility with nfdump 1.5.x, old style -l/-I options are still valid. In that case all flows from all sources are stored in a single file. For high volume netflow streams, it is still recommended to have a single nfcapd process per netflow source. </p>
 <p> The current v9 implementation of nfdump supports the following v9 elements: fields:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>v9 element</code> <code>v9 ID</code> <code>Extension</code> </p>
 <p> NF9_LAST_SWITCHED 21 default </p>
 <p> NF9_FIRST_SWITCHED 22 default </p>
@@ -224,7 +216,7 @@ description: "nfcapd – netflow capture daemon"
 <p> IP addr of exporting router 13 </p>
 <p> NF9_ENGINE_TYPE 38 14 </p>
 <p> NF9_ENGINE_ID 39 14 </p>
-<p> NF9_BGP_ADJ_NEXT_AS 128 15<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></p>
+<p> NF9_BGP_ADJ_NEXT_AS 128 15<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></p>
 <p> NF9_BGP_ADJ_PREV_AS 129 15 </p>
 <p> collector received timestamp 16</dd></dl>
 <p> 32 and 64 bit are supported for all counters. 32it AS numbers are supported. </p>

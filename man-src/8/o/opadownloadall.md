@@ -26,14 +26,14 @@ description: "opadownloadall (Linux) Copies one or more files to a group of host
 <dd>List of hosts to download files to. </dd>
 <dt>-u <i>user</i></dt>
 <dd>User to perform the copy. The default is the current user code. </dd>
-<dd></dd></dl>
+</dl>
 <p> <code>NOTE:</code> The user@ style syntax cannot be used in the arguments to opadownloadall. </p>
 <dl>
 <dt>
-&nbsp;<wbr><i>source_file</i>&nbsp;<wbr></dt>
+&nbsp;<i>source_file</i>&nbsp;</dt>
 <dd>The name of files to copy from the system. Multiple files may be listed. The option <i>source_file</i> is relative to <i>download_dir</i>/<i>hostname</i>. A local directory within <i>download_dir</i>/ must exist for each host being downloaded to. Each downloaded file is copied from <i>download_dir</i>/<i>hostname</i>/<i>source_file</i>. </dd>
 <dt>
-&nbsp;<wbr><i>dest_file</i>&nbsp;<wbr></dt>
+&nbsp;<i>dest_file</i>&nbsp;</dt>
 <dd>The name of the file or directory on the destination hosts to copy to. </dd>
 <dd>If more than one source file is specified, <i>dest_file</i> is treated as a directory name. The given directory must already exist on the destination host. The copy fails for hosts where the directory does not exist.</dd></dl>
 <h2>Example</h2>

@@ -25,7 +25,7 @@ description: "dlasd7.f –"
  vector. For each such occurrence the order of the related
  secular equation problem is reduced by one.
  DLASD7 is called from DLASD6.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>ICOMPQ</i> </dd>
@@ -147,7 +147,7 @@ description: "dlasd7.f –"
 <pre> INFO is INTEGER
  = 0: successful exit.
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

@@ -10,12 +10,11 @@ description: "clk_has_parent – check if a clock is a possible parent for anoth
 <p>clk_has_parent &#8211; check if a clock is a possible parent for another</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool clk_has_parent(struct clk&nbsp;<wbr>*&nbsp;<wbr></code><i>clk</i><code>, struct clk&nbsp;<wbr>*&nbsp;<wbr></code><i>parent</i><code>);</code></dt></dl>
+<dt> <code>bool clk_has_parent(struct clk&nbsp;*&nbsp;</code><i>clk</i><code>, struct clk&nbsp;*&nbsp;</code><i>parent</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>clk</i></p>
 <dl>
-<dd>
-</dd><dd>clock source</dd></dl>
+<dd>clock source</dd></dl>
 <p> <i>parent</i></p>
 <dl>
 <dd>parent clock source</dd></dl>

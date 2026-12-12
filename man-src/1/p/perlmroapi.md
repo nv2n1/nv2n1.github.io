@@ -5,6 +5,7 @@ name: "perlmroapi"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlmroapi/"
+description: "perlmroapi - Perl method resolution plugin interface"
 ---
 
 perlmroapi - Perl method resolution plugin interface 

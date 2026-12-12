@@ -15,8 +15,7 @@ description: "sendmail – a mail enqueuer for smtpd(8)"
 <p> Unless the optional <code>-t</code> flag is specified, one or more recipients must be specified on the command line. </p>
 <p> The options are as follows:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-F</code> <i>name</i></dt>
 <dd>Set the sender&#8217;s full name.</dd>
 <dt><code>-f</code> <i>from</i></dt>

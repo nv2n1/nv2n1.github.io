@@ -21,15 +21,15 @@ description: "rlm_unix – FreeRADIUS Module"
 <dd>
 <pre>modules {
  ...
-<br>
+<br/>
  unix {
-<br>
+<br/>
  radwtmp = ${logdir}/radwtmp
-<br>
+<br/>
  }
-<br>
+<br/>
  ...
-<br>
+<br/>
 }</pre>
 </dd></dl>
 <h2>Sections</h2>

@@ -38,25 +38,24 @@ description: "sleepenh – an enhanced sleep program."
 <h2>USAGE EXAMPLE</h2>
 <p> Suppose you need to send the char &#8216;A&#8217; to the serial port ttyS0 every 4 seconds. This will do that:</p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>#!/bin/sh<br/>
-&nbsp;<wbr>TIMESTAMP=`sleepenh 0`<br/>
-&nbsp;<wbr>while true;&nbsp;<wbr>do<br/>
-#&nbsp;<wbr>send the byte to ttyS0<br/>
-echo -n&nbsp;<wbr>&quot;A&quot;&nbsp;<wbr>&gt;&nbsp;<wbr>/dev/ttyS0;<br/>
-&nbsp;<wbr>&nbsp;<wbr><br/>
-#&nbsp;<wbr>just print a nice message on screen<br/>
-echo -n&nbsp;<wbr>&quot;I sent&nbsp;<wbr>&#8216;A&#8217;&nbsp;<wbr>to ttyS0, time now is&nbsp;<wbr>&quot;;<br/>
+<dd>
+&nbsp;#!/bin/sh<br/>
+&nbsp;TIMESTAMP=`sleepenh 0`<br/>
+&nbsp;while true;&nbsp;do<br/>
+#&nbsp;send the byte to ttyS0<br/>
+echo -n&nbsp;&quot;A&quot;&nbsp;&gt;&nbsp;/dev/ttyS0;<br/>
+&nbsp;&nbsp;<br/>
+#&nbsp;just print a nice message on screen<br/>
+echo -n&nbsp;&quot;I sent&nbsp;&#8216;A&#8217;&nbsp;to ttyS0, time now is&nbsp;&quot;;<br/>
 sleepenh 0; </dd>
-<p>#&nbsp;<wbr>wait the required time&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><br/>
-TIMESTAMP=`sleepenh&nbsp;<wbr>$TIMESTAMP 4.0`;<br/>
-&nbsp;<wbr>done</dl>
+<p>#&nbsp;wait the required time&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>
+TIMESTAMP=`sleepenh&nbsp;$TIMESTAMP 4.0`;<br/>
+&nbsp;done</dl>
 <h2>HINT</h2>
 <p> This program can be used to get the current time. Just execute:</p>
 <dl>
 <dt>sleepenh 0</dt>
-<dd></dd></dl>
+</dl>
 <h2>BUGS</h2>
 <p> It is not accurate for a single sleep. Short sleep-times will also not be accurate.</p>
 <h2>SEE ALSO</h2>

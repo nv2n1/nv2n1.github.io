@@ -4,6 +4,7 @@ name: "cdev_alloc"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-cdev_alloc/"
+description: "cdev_alloc - allocate a cdev structure"
 ---
 
 cdev_alloc - allocate a cdev structure
@@ -15,7 +16,7 @@ cdev_alloc - allocate a cdev structure
 <h2>Arguments</h2>
 
 <i>void</i>
-<dl><dd></dd><dd>no arguments</dd></dl>
+<dl><dd>no arguments</dd></dl>
 
 <h2>Description</h2>
 

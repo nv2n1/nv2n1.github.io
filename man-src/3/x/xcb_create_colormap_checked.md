@@ -19,8 +19,7 @@ xcb_void_cookie_t xcb_create_colormap(xcb_connection_t *conn, uint8_t alloc, xcb
 <dt><i>alloc</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_COLORMAP_ALLOC_NONE</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_COLORMAP_ALLOC_ALL</i></dt>

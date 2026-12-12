@@ -72,51 +72,34 @@ description: "spamassassin – extensible email filter used to identify spam"
 <p> Default configuration data is loaded from the first existing directory in:</p>
 <dl>
 <dt>/var/lib/spamassassin/3.004000</dt>
-<dd>
-</dd><dt>/usr/share/spamassassin</dt>
-<dd>
-</dd><dt>/usr/share/spamassassin</dt>
-<dd>
-</dd><dt>/usr/local/share/spamassassin</dt>
-<dd>
-</dd><dt>/usr/share/spamassassin</dt>
-<dd></dd></dl>
+<dt>/usr/share/spamassassin</dt>
+<dt>/usr/share/spamassassin</dt>
+<dt>/usr/local/share/spamassassin</dt>
+<dt>/usr/share/spamassassin</dt>
+</dl>
 <p> Site-specific configuration data is used to override any values which had already been set. This is loaded from the first existing directory in:</p>
 <dl>
 <dt>/etc/mail/spamassassin</dt>
-<dd>
-</dd><dt>/usr/etc/mail/spamassassin</dt>
-<dd>
-</dd><dt>/usr/etc/spamassassin</dt>
-<dd>
-</dd><dt>/usr/local/etc/spamassassin</dt>
-<dd>
-</dd><dt>/usr/pkg/etc/spamassassin</dt>
-<dd>
-</dd><dt>/usr/etc/spamassassin</dt>
-<dd>
-</dd><dt>/etc/mail/spamassassin</dt>
-<dd>
-</dd><dt>/etc/spamassassin</dt>
-<dd></dd></dl>
+<dt>/usr/etc/mail/spamassassin</dt>
+<dt>/usr/etc/spamassassin</dt>
+<dt>/usr/local/etc/spamassassin</dt>
+<dt>/usr/pkg/etc/spamassassin</dt>
+<dt>/usr/etc/spamassassin</dt>
+<dt>/etc/mail/spamassassin</dt>
+<dt>/etc/spamassassin</dt>
+</dl>
 <p> From those three directories, SpamAssassin will first read files ending in &#8220;.pre&#8221; in lexical order and then it will read files ending in &#8220;.cf&#8221; in lexical order (most files begin with two numbers to make the sorting order obvious). </p>
 <p> In other words, it will read <i>init.pre</i> first, then <i>10_default_prefs.cf</i> before <i>50_scores.cf</i> and <i>20_body_tests.cf</i> before <i>20_head_tests.cf</i>. Options in later files will override earlier files. </p>
 <p> Individual user preferences are loaded from the location specified on the <tt>&quot;spamassassin&quot;</tt>, <tt>&quot;sa-learn&quot;</tt>, or <tt>&quot;spamd&quot;</tt> command line (see respective manual page for details). If the location is not specified, <i>~/.spamassassin/user_prefs</i> is used if it exists. SpamAssassin will create that file if it does not already exist, using <i>user_prefs.template</i> as a template. That file will be looked for in:</p>
 <dl>
 <dt>/etc/mail/spamassassin</dt>
-<dd>
-</dd><dt>/usr/etc/mail/spamassassin</dt>
-<dd>
-</dd><dt>/usr/share/spamassassin</dt>
-<dd>
-</dd><dt>/etc/spamassassin</dt>
-<dd>
-</dd><dt>/etc/mail/spamassassin</dt>
-<dd>
-</dd><dt>/usr/local/share/spamassassin</dt>
-<dd>
-</dd><dt>/usr/share/spamassassin</dt>
-<dd></dd></dl>
+<dt>/usr/etc/mail/spamassassin</dt>
+<dt>/usr/share/spamassassin</dt>
+<dt>/etc/spamassassin</dt>
+<dt>/etc/mail/spamassassin</dt>
+<dt>/usr/local/share/spamassassin</dt>
+<dt>/usr/share/spamassassin</dt>
+</dl>
 <h2>TAGGING</h2>
 <p> The following two sections detail the default tagging and markup that takes place for messages when running <tt>&quot;spamassassin&quot;</tt> or <tt>&quot;spamc&quot;</tt> with <tt>&quot;spamd&quot;</tt> in the default configuration. </p>
 <p> Note: before header modification and addition, all headers beginning with <tt>&quot;X-Spam-&quot;</tt> are removed to prevent spammer mischief and also to avoid potential problems caused by prior invocations of SpamAssassin.</p>
@@ -126,17 +109,12 @@ description: "spamassassin – extensible email filter used to identify spam"
 <p> The new report message inherits the following headers (if they are present) from the original spam message:</p>
 <dl>
 <dt>From: header</dt>
-<dd>
-</dd><dt>To: header</dt>
-<dd>
-</dd><dt>Cc: header</dt>
-<dd>
-</dd><dt>Subject: header</dt>
-<dd>
-</dd><dt>Date: header</dt>
-<dd>
-</dd><dt>Message-ID: header</dt>
-<dd></dd></dl>
+<dt>To: header</dt>
+<dt>Cc: header</dt>
+<dt>Subject: header</dt>
+<dt>Date: header</dt>
+<dt>Message-ID: header</dt>
+</dl>
 <p> The above headers can be modified if the relevant <tt>&quot;rewrite_header&quot;</tt> option is given (see <tt>&quot;Mail::SpamAssassin::Conf&quot;</tt> for more information). </p>
 <p> By default these message headers are added to spam:</p>
 <dl>

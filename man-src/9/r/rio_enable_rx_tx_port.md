@@ -13,8 +13,7 @@ description: "rio_enable_rx_tx_port – enable input receiver and output transmi
 <h2>Arguments</h2>
 <p><i>port</i></p>
 <dl>
-<dd>
-</dd><dd>Master port associated with the RIO network</dd></dl>
+<dd>Master port associated with the RIO network</dd></dl>
 <p> <i>local</i></p>
 <dl>
 <dd>local=1 select local port otherwise a far device is reached</dd></dl>

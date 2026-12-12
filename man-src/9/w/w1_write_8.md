@@ -13,8 +13,7 @@ description: "w1_write_8 – Writes 8 bits."
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the master device</dd></dl>
+<dd>the master device</dd></dl>
 <p> <i>byte</i></p>
 <dl>
 <dd>the byte to write</dd></dl>

@@ -12,8 +12,7 @@ description: "jrunscript – command line script shell"
 <pre><code>jrunscript</code> [ <i>options</i> ] [ arguments... ]</pre>
 <h2>Parameters</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>options</dt>
 <dd>Options, if used, should follow immediately after the command name.</dd>
 <dt>arguments</dt>
@@ -24,8 +23,7 @@ description: "jrunscript – command line script shell"
 <p> <code>NOTE:</code> This tool is <code>experimental</code> and may <code>not</code> be available in future versions of the JDK. </p>
 <h2>Options</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>-classpath path</dt>
 <dd>Specify where to find the user&#8217;s .class files that are accessed by the script.</dd>
 <dt>-cp path</dt>
@@ -44,11 +42,11 @@ description: "jrunscript – command line script shell"
 <dd>Evaluate the given script file (batch mode).</dd>
 <dt>-f &#8211;</dt>
 <dd>Read and evaluate a script from standard input (interactive mode).</dd>
-<dt>-help&nbsp;<wbr></dt>
+<dt>-help&nbsp;</dt>
 <dd>Output help message and exit.</dd>
-<dt>-?&nbsp;<wbr></dt>
+<dt>-?&nbsp;</dt>
 <dd>Output help message and exit.</dd>
-<dt>-q&nbsp;<wbr></dt>
+<dt>-q&nbsp;</dt>
 <dd>List all script engines available and exit.</dd></dl>
 </dl>
 <h2>Arguments</h2>
@@ -77,4 +75,4 @@ js&gt;</code></pre>
 <p>test.js is script file to execute and arg1, arg2 and arg3 are passed to script as script arguments. Script can access these using &quot;arguments&quot; array.</p>
 <h2>See Also</h2>
 <p>If JavaScript is used, then before evaluating any user defined script, jrunscript initializes certain built-in functions and objects. These JavaScript built-ins are documented in <i>jsdocs</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/tools/share/jsdocs/allclasses-noframe.html.">http://docs.oracle.com/javase/7/docs/technotes/tools/share/jsdocs/allclasses-noframe.html.</a> </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

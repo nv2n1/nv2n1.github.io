@@ -17,25 +17,25 @@ description: "sane-canon_dr – SANE backend for Canon DR-series scanners"
 <h2>Options</h2>
 <p>Effort has been made to expose most hardware options, including:</p>
 <dl>
-<dt><code>&#8211;source Flatbed|ADF Front|ADF Back|ADF Duplex</code></dt>
+<dt><code>--source Flatbed|ADF Front|ADF Back|ADF Duplex</code></dt>
 <dd>Selects the source for the scan. </dd>
-<dt><code>&#8211;mode Lineart|Halftone|Gray|Color</code></dt>
+<dt><code>--mode Lineart|Halftone|Gray|Color</code></dt>
 <dd>Selects the mode for the scan. </dd>
-<dt><code>&#8211;resolution</code></dt>
+<dt><code>--resolution</code></dt>
 <dd>Controls scan resolution. </dd>
-<dt><code>&#8211;tl-x, &#8211;tl-y, &#8211;br-x, &#8211;br-y</code></dt>
+<dt><code>--tl-x, --tl-y, --br-x, --br-y</code></dt>
 <dd>Sets scan area upper left and lower right coordinates. These are renamed <code>-t</code>, <code>-l</code>, <code>-x</code>, <code>-y</code> by some frontends. </dd>
-<dt><code>&#8211;page-width, &#8211;page-height</code></dt>
+<dt><code>--page-width, --page-height</code></dt>
 <dd>Sets paper size. Used by scanner to determine centering of scan coordinates when using the ADF (Automatic Document Feeder) and to detect double feed errors. </dd>
 </dl>
 <p> Other options will be available based on the capabilities of the scanner: enhancement, compression, buttons and sensors, etc. </p>
 <p> Additionally, several &#8216;software&#8217; options are exposed by the backend. These are reimplementations of features provided natively by larger scanners, but running on the host computer. This enables smaller machines to have similar capabilities. Please note that these features are somewhat simplistic, and may not perform as well as the native implementations. Note also that these features all require that the driver cache the entire image in memory. This will almost certainly result in a reduction of scanning speed. </p>
 <dl>
-<dt><code>&#8211;swcrop</code></dt>
+<dt><code>--swcrop</code></dt>
 <dd>Requests the driver to detect the extremities of the paper within the larger image, and crop the empty edges. </dd>
-<dt><code>&#8211;swdeskew</code></dt>
+<dt><code>--swdeskew</code></dt>
 <dd>Requests the driver to detect the rotation of the paper within the larger image, and counter the rotation. </dd>
-<dt><code>&#8211;swdespeck X</code></dt>
+<dt><code>--swdespeck X</code></dt>
 <dd>Requests the driver to find and remove dots of X diameter or smaller from the image, and fill the space with the average surrounding color. </dd>
 <p> Use &#8216;scanimage &#8211;help&#8217; to get a list, but be aware that some options may be settable only when another option has been set, and that advanced options may be hidden by some frontend programs. </p>
 </dl>

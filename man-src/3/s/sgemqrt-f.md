@@ -27,7 +27,7 @@ description: "sgemqrt.f –"
  Q = H(1) H(2) . . . H(K) = I - V T V**T
  generated using the compact WY representation as returned by SGEQRT. 
  Q is of order M if SIDE = 'L' and of order N if SIDE = 'R'.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>SIDE</i> </dd>
@@ -86,7 +86,7 @@ description: "sgemqrt.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -4,6 +4,7 @@ name: "snd_pcm_sgbuf_get_chunk_size"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_sgbuf_get_chunk_size/"
+description: "snd_pcm_sgbuf_get_chunk_size - Compute the max size that fits within the contig. page from the given size"
 ---
 
 snd_pcm_sgbuf_get_chunk_size - Compute the max size that fits within the contig. page from the given size
@@ -15,7 +16,7 @@ snd_pcm_sgbuf_get_chunk_size - Compute the max size that fits within the contig.
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>PCM substream</dd></dl>
+<dl><dd>PCM substream</dd></dl>
  
 
  <i>ofs</i>

@@ -5,6 +5,7 @@ name: "night_keylist"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-night_keylist/"
+description: "night_keylist - print value of the FITS header keyword"
 ---
 
 night_keylist - print value of the FITS header keyword
@@ -12,7 +13,7 @@ night_keylist - print value of the FITS header keyword
 <h2>SYNOPSIS</h2>
 
  
-&nbsp;<wbr>night_keylist&nbsp;<wbr>[image keyword]
+&nbsp;night_keylist&nbsp;[image keyword]
 
 <h2>DESCRIPTION</h2>
 

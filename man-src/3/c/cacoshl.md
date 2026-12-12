@@ -45,20 +45,20 @@ description: "cacosh, cacoshf, cacoshl – complex arc hyperbolic cosine"
 <p> /* Link with &quot;-lm&quot; */ </p>
 <p> #include &lt;complex.h&gt; #include &lt;stdlib.h&gt; #include &lt;unistd.h&gt; #include &lt;stdio.h&gt; </p>
 <p> int main(int argc, char *argv[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;double complex z, c, f; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(argc&nbsp;!=&nbsp;3)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;&lt;real&gt;&nbsp;&lt;imag&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;double complex z, c, f; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;!=&nbsp;3)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;&lt;real&gt;&nbsp;&lt;imag&gt;
 &quot;, argv[0]);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;z&nbsp;=&nbsp;atof(argv[1])&nbsp;+&nbsp;atof(argv[2])&nbsp;*&nbsp;I; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;c&nbsp;=&nbsp;cacosh(z);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;cacosh()&nbsp;=&nbsp;%6.3f&nbsp;%6.3f*i
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;z&nbsp;=&nbsp;atof(argv[1])&nbsp;+&nbsp;atof(argv[2])&nbsp;*&nbsp;I; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;c&nbsp;=&nbsp;cacosh(z);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;cacosh()&nbsp;=&nbsp;%6.3f&nbsp;%6.3f*i
 &quot;, creal(c), cimag(c)); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;f&nbsp;=&nbsp;2&nbsp;*&nbsp;clog(csqrt((z&nbsp;+&nbsp;1)/2)&nbsp;+&nbsp;csqrt((z &#8211; 1)/2));<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;formula&nbsp;<wbr>&nbsp;=&nbsp;%6.3f&nbsp;%6.3f*i
+<p>&nbsp;&nbsp;&nbsp;&nbsp;f&nbsp;=&nbsp;2&nbsp;*&nbsp;clog(csqrt((z&nbsp;+&nbsp;1)/2)&nbsp;+&nbsp;csqrt((z &#8211; 1)/2));<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;formula&nbsp;&nbsp;=&nbsp;%6.3f&nbsp;%6.3f*i
 &quot;, creal(f2), cimag(f2)); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-acosh/">acosh</a></code>(3), <code><a href="/docs/linux/man/3-cabs/">cabs</a></code>(3), <code><a href="/docs/linux/man/3-ccosh/">ccosh</a></code>(3), <code><a href="/docs/linux/man/3-cimag/">cimag</a></code>(3), <code><a href="/docs/linux/man/7-complex/">complex</a></code>(7)</p>
 <h2>COLOPHON</h2>

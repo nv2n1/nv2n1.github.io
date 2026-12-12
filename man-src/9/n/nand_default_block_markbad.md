@@ -13,8 +13,7 @@ description: "nand_default_block_markbad – [DEFAULT] mark a block bad via bad 
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>ofs</i></p>
 <dl>
 <dd>offset from device start</dd></dl>

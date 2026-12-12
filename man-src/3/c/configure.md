@@ -4,6 +4,7 @@ name: "configure"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-configure/"
+description: "XMLTV::Configure - Configuration file handling for XMLTV grabbers"
 ---
 
 XMLTV::Configure - Configuration file handling for XMLTV grabbers 
@@ -14,12 +15,12 @@ XMLTV::Configure - Configuration file handling for XMLTV grabbers
 </dt><dd>Takes the name of the configuration file to load as a parameter. 
  Returns a hashref with configuration fieldnames as keys. Note that the values of the hash are references to an array of values. 
  Example: 
-&nbsp;<wbr>&nbsp;<wbr>{ 
-&nbsp;<wbr>username&nbsp;<wbr>=&gt;&nbsp;<wbr>[&nbsp;<wbr>'mattias'&nbsp;<wbr>], 
-&nbsp;<wbr>password&nbsp;<wbr>=&gt;&nbsp;<wbr>[&nbsp;<wbr>'xxx'&nbsp;<wbr>], 
-&nbsp;<wbr>channel&nbsp;<wbr>=&gt;&nbsp;<wbr>[&nbsp;<wbr>'svt1.svt.se',&nbsp;<wbr>'kanal5.se'&nbsp;<wbr>], 
-&nbsp;<wbr>no_channel&nbsp;<wbr>=&gt;&nbsp;<wbr>['svt2.svt.se'&nbsp;<wbr>], 
-&nbsp;<wbr>&nbsp;<wbr>} 
+&nbsp;&nbsp;{ 
+&nbsp;username&nbsp;=&gt;&nbsp;[&nbsp;'mattias'&nbsp;], 
+&nbsp;password&nbsp;=&gt;&nbsp;[&nbsp;'xxx'&nbsp;], 
+&nbsp;channel&nbsp;=&gt;&nbsp;[&nbsp;'svt1.svt.se',&nbsp;'kanal5.se'&nbsp;], 
+&nbsp;no_channel&nbsp;=&gt;&nbsp;['svt2.svt.se'&nbsp;], 
+&nbsp;&nbsp;} 
  Note that unselected options from a selectmany are collected in an entry named after the key with a prefix of 'no_'. See the channel and no_channel entry in the example. They are the result of a selectmany with id=channel. 
  The configuration file must be in the format described in the file ``ConfigurationFiles.txt''. If the file does not exist or if the format is wrong, LoadConfig returns undef.
 </dd><dt>SaveConfig

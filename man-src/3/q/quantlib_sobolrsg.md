@@ -37,8 +37,7 @@ description: "QuantLib::SobolRsg – Sobol low-discrepancy sequence generator."
 <p> Note that the Kuo numbers were generated to work with a different ordering of primitive polynomials for the first 40 or so dimensions which is why we have the Alternative Primitive Polynomials. </p>
 <p> <code>Tests</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>the correctness of the returned values is tested by reproducing known good values.</dd>
 <dt>*</dt>

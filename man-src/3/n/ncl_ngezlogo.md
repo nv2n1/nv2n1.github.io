@@ -4,6 +4,7 @@ name: "ncl_ngezlogo"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ngezlogo/"
+description: "NGEZLOGO - Draws various NCAR and UCAR logos, the default being to draw an NCAR logo of reasonable size in the lower right corner of a plot."
 ---
 
 NGEZLOGO - Draws various NCAR and UCAR logos, the default being to draw an NCAR logo of reasonable size in the lower right corner of a plot. 
@@ -15,7 +16,7 @@ NGEZLOGO - Draws various NCAR and UCAR logos, the default being to draw an NCAR 
 <h2>Usage</h2>Call this subroutine to produce a logo. By default a call to this subroutine will draw an NCAR logo of reasonable size in the lower right corner of the plot. This will be a full-color logo for PostScript output, otherwise it will be a one-color logo. 
 
  Calls to the ngmisc paramter setting routines NGSETI and NGSETR can be used for more control over the ouput. Calls to these routines can reproduce the functionality of the subroutine NGLOGO, except that the requested logo will be plotted to all active workstations, rather than a specified one. Here is a list of control parameters and what they do:
-<dl COMPACT><dd></dd><dl COMPACT><dt>'LT'
+<dl COMPACT><dl COMPACT><dt>'LT'
 </dt><dd>- Use with NGSETI to specify the logo type. See the documentation for NGLOGO for a list of the logo types, or execute &quot;ncargex miex01&quot; for an example plot that lists the logo types. Default is 1.
 </dd><dt>'OS'
 </dt><dd>- Use with NGSETR to specify the logo size in normalized device coordinates (a number between 0. and 1.). For example, a size specification of 0.1 would give a logo size one-tenth the maximum plot height. Default is 0.07.
@@ -33,7 +34,7 @@ logo will be produced, otherwise a one-color logo will be produced.
 Logo of type 2:
 CALL NGSETI('LT',2)
 CALL NGEZLOGO()</code></pre> Plots a UCAR logo (just the star) in the lower right corner of the plot.</dl><dt>More complete example:
-</dt><dd></dd><dl COMPACT><dd>CALL NGSETI('LT',5) 
+</dt><dl COMPACT><dd>CALL NGSETI('LT',5) 
  CALL NGSETR('OX',0.5) 
  CALL NGSETR('OY',0.5) 
  CALL NGSETR('OS',0.1) 

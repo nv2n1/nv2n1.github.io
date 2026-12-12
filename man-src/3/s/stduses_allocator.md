@@ -18,13 +18,13 @@ description: "std::uses_allocator<std::tuple> – std::uses_allocator<std::tuple
 Inherited from std::integral_constant </p>
 <h2>Member constants</h2>
 <p>value true<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member constant)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member constant)</i><br/>
 <code>[static]</code></p>
 <h2>Member functions</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts the object to bool, returns value<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts the object to bool, returns value<br/>
 operator bool <i>(public member function)</i> </p>
 <p>operator() returns value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i><br/>
 <i>(C++14)</i></p>
 <h2>Member types</h2>
 <p>Type Definition<br/>
@@ -32,16 +32,16 @@ value_type bool<br/>
 type std::integral_constant&lt;bool, value&gt;</p>
 <h2>Example</h2>
 <p>// Run this code<br/>
-&nbsp;<wbr>&nbsp;// myalloc is a stateful Allocator with a single-argument constructor<br/>
-&nbsp;<wbr>&nbsp;// that takes an int. It has no default constructor.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typedef std::vector&lt;int, myalloc&lt;int&gt;&gt; innervector_t;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typedef std::tuple&lt;int, innervector_t&gt; elem_t;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typedef std::scoped_allocator_adaptor&lt; myalloc&lt;elem_t&gt;, myalloc&lt;int&gt;&gt; Alloc;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Alloc a(1,2);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::vector&lt;elem_t, Alloc&gt; v(a);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;v.resize(1); // uses allocator #1 for elements of v<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::get&lt;1&gt;(v[0]).resize(10); // uses allocator #2 for innervector_t </p>
+&nbsp;&nbsp;// myalloc is a stateful Allocator with a single-argument constructor<br/>
+&nbsp;&nbsp;// that takes an int. It has no default constructor.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef std::vector&lt;int, myalloc&lt;int&gt;&gt; innervector_t;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef std::tuple&lt;int, innervector_t&gt; elem_t;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef std::scoped_allocator_adaptor&lt; myalloc&lt;elem_t&gt;, myalloc&lt;int&gt;&gt; Alloc;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Alloc a(1,2);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::vector&lt;elem_t, Alloc&gt; v(a);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v.resize(1); // uses allocator #1 for elements of v<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::get&lt;1&gt;(v[0]).resize(10); // uses allocator #2 for innervector_t </p>
 <h2>See also</h2>
 <p>uses_allocator checks if the specified type supports uses-allocator construction<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i> </p>

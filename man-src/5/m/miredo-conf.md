@@ -22,8 +22,7 @@ description: "miredo.conf – configuration for Miredo"
 <p> The use of Miredo as a Teredo client allows nodes to get an IPv6 connectivity from behind a NAT router device, as it tunnels IPv6 packets over UDP/IPv4 with special support for NAT routers. Routers of that kind usually only forward TCP, UDP, and some ICMP, IPv4 packets (with some limitation). </p>
 <p> <code>NOTE:</code> Use of <code>Miredo</code> as a <i>Teredo client</i> is possible even if the system already has IPv6 connectivity through another way (native, 6to4, TSP, etc). In that case, Miredo will only be used to reach other Teredo clients, as its tunneling interface has a default route with a higher metric (which is to say a lower priority) than the other network interfaces. </p>
 <dt><code>autoclient</code> is currently an alias for <code>client</code> mode.</dt>
-<dd>
-</dd><dt><code>cone</code> mode (<code>relay</code> also works)</dt>
+<dt><code>cone</code> mode (<code>relay</code> also works)</dt>
 <dd>In <code>cone</code> mode, <code>Miredo</code> acts as a <i>Teredo relay</i>. It will assume that it has public global <i>IPv4</i> connectivity with no firewall. In other words, the UDP port used by Miredo must receive unsoliticited traffic from the IPv4 Internet (see also <code>BindPort</code>). Miredo will create a virtual networking interface with a route toward Teredo clients. </dd>
 <p> <i>Teredo relays</i> forward IPv6 packets between <i>Teredo clients</i> and the IPv6 Internet. For that to work, Teredo relays <code>MUST</code> have a working IPv6 connectivity through a way distinct from Teredo tunneling (native, 6to4, ISATAP, etc). </p>
 <p> <code>Warning:</code> This mode should only be used if the node has a public IPv4 address, or if it is behind a full cone NAT-router with proper port forwarding rules. Otherwise the tunnel will <code>NOT WORK PROPERLY</code>. Note that many NAT port forwarding implementations are broken. </p>

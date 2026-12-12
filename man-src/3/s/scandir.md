@@ -24,7 +24,7 @@ int scandirat(int dirfd, const char *dirp,
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>scandir</code>(), <code>alphasort</code>(): </p>
 <dl>
 <dd>/* Since glibc 2.10: */ _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</dd></dl>
 <p> <code>versionsort</code>(): _GNU_SOURCE <code>scandirat</code>(): _GNU_SOURCE</p>
 <h2>Description</h2>
 <p>The <code>scandir</code>() function scans the directory <i>dirp</i>, calling <i>filter</i>() on each directory entry. Entries for which <i>filter</i>() returns nonzero are stored in strings allocated via <code><a href="/docs/linux/man/3-malloc/">malloc</a></code>(3), sorted using <code><a href="/docs/linux/man/3-qsort/">qsort</a></code>(3) with the comparison function <i>compar</i>(), and collected in array <i>namelist</i> which is allocated via <code><a href="/docs/linux/man/3-malloc/">malloc</a></code>(3). If <i>filter</i> is NULL, all entries are selected. </p>

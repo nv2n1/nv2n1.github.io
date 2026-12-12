@@ -199,8 +199,7 @@ description: "src/antlr3inputstream.c –"
  <i>newlineChar</i> Character to set to be the newline trigger.</dd></dl>
 <p> <code>Remarks:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>The supplied newLineChar is in UTF32 encoding (which means ASCII and latin1 etc are the same encodings), but the input stream catered to by this function is 8 bit only, so it is up to the programmer to ensure that the character supplied is valid.</dd></dl>
 </dl>
@@ -215,8 +214,7 @@ description: "src/antlr3inputstream.c –"
 <dd><i>input</i> Input stream context pointer</dd></dl>
 <p> <code>Remarks:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>Many of the 8 bit ASCII oriented file stream handling functions will be usable by any or at least some other input streams. Therefore it is perfectly acceptable to call this function to install the ASCII handler then override just those functions that would not work for the particular input encoding, such as consume for instance.</dd></dl>
 </dl>

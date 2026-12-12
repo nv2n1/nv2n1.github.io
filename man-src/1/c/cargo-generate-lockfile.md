@@ -13,23 +13,23 @@ description: "cargo-generate-lockfile – Generate the lockfile for a project"
 <p> cargo generate-lockfile [OPTIONS]</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print this message.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;manifest-path </code>PATH</dt>
+<dt><code>--manifest-path </code>PATH</dt>
 <dd> Path to the manifest to generate a lockfile for.</dd>
 <dl>
 </dl>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Use verbose output.</dd>
 <dl>
 </dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> No output printed to stdout.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;color </code>WHEN</dt>
+<dt><code>--color </code>WHEN</dt>
 <dd> Coloring: auto, always, never.</dd>
 <dl>
 </dl>

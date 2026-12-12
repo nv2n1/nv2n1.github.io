@@ -17,33 +17,33 @@ description: "jpilot-dial – generates the DTMF tone signals used for telephone
 <p> It is intended for dialing from within database programs that also store telephone numbers.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;tone-time</code></dt>
+<dt><code>--tone-time</code></dt>
 <dd> milliseconds, default 100</dd>
-<dt><code>&#8211;silent-time</code></dt>
+<dt><code>--silent-time</code></dt>
 <dd> milliseconds, default 50</dd>
-<dt><code>&#8211;sleep-time</code></dt>
+<dt><code>--sleep-time</code></dt>
 <dd> milliseconds, default 500</dd>
-<dt><code>&#8211;output-dev</code></dt>
+<dt><code>--output-dev</code></dt>
 <dd> default <i>/dev/dsp</i></dd>
-<dt><code>&#8211;use-audio</code></dt>
+<dt><code>--use-audio</code></dt>
 <dd> default 1</dd>
-<dt><code>&#8211;bufsize</code></dt>
+<dt><code>--bufsize</code></dt>
 <dd> default 4096</dd>
-<dt><code>&#8211;speed</code></dt>
+<dt><code>--speed</code></dt>
 <dd> default 8000</dd>
-<dt><code>&#8211;bits</code></dt>
+<dt><code>--bits</code></dt>
 <dd> default 8</dd>
-<dt><code>&#8211;lv</code></dt>
+<dt><code>--lv</code></dt>
 <dd> left speaker volume</dd>
-<dt><code>&#8211;rv</code></dt>
+<dt><code>--rv</code></dt>
 <dd> right speaker volume</dd>
-<dt><code>&#8211;table-size</code></dt>
+<dt><code>--table-size</code></dt>
 <dd> default 256</dd>
-<dt><code>&#8211;volume</code></dt>
+<dt><code>--volume</code></dt>
 <dd> default 100</dd>
-<dt><code>&#8211;left</code></dt>
+<dt><code>--left</code></dt>
 <dd> default 0</dd>
-<dt><code>&#8211;right</code></dt>
+<dt><code>--right</code></dt>
 <dd> default 0</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-jpilot/">jpilot</a></code>(1) </p>

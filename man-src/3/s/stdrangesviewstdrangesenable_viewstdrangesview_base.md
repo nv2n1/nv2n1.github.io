@@ -4,6 +4,7 @@ name: "stdrangesviewstdrangesenable_viewstdrangesview_base"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrangesviewstdrangesenable_viewstdrangesview_base/"
+description: "std::ranges::View,std::ranges::enable_view,std::ranges::view_base - std::ranges::View,std::ranges::enable_view,std::ranges::view_base"
 ---
 
 std::ranges::View,std::ranges::enable_view,std::ranges::view_base - std::ranges::View,std::ranges::enable_view,std::ranges::view_base

@@ -14,9 +14,9 @@ description: "pbmtoppa – convert PBM image to HP Printer Performance Architect
 <p> [<i>pbm_file</i> [<i>ppa_file</i>]] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>pbmtoppa</code> converts page images in PBM format to Hewlett Packard&#8217;s PPA (Printer Performance Architecture) format, which is the data stream format expected by some HP &quot;Windows-only&quot; printers including the HP Deskjet 820C series, the HP DeskJet 720 series, and the HP DeskJet 1000 series. </p>
-<p> <i>pbm_file</i> is the file specification of the input file or <code>&#8211;</code> for Standard Input. The default is Standard Input. </p>
+<p> <i>pbm_file</i> is the file specification of the input file or <code>--</code> for Standard Input. The default is Standard Input. </p>
 <p> The input file contains one or more PBM images, with each one being a single page. Each image must have the exact dimensions of a page (at 600 pixels per inch in both directions). Significantly, this is the format the Ghostscript produces. </p>
-<p> <i>ppa_file</i> is the file specification of the output file or <code>&#8211;</code> for Standard Output. The default is Standard Output. </p>
+<p> <i>ppa_file</i> is the file specification of the output file or <code>--</code> for Standard Output. The default is Standard Output. </p>
 <p> To print Postscript on an HP PPA printer, just use Ghostscript with the <code>pbmraw</code> (or <code>pbm</code>) device driver. </p>
 <p> You can generate a test page for use with this program with <code>pbmpage</code>. </p>
 <p> You can also set up a printer filter so you can submit PBM input directly to your print queue. See the documentation for your print spooler for information on how to do that, or look in hp820install.doc for an example lpd print filter for Postscript and text files. </p>
@@ -59,7 +59,7 @@ description: "pbmtoppa – convert PBM image to HP Printer Performance Architect
 <p> <code>cat page1.pbm page2.pbm page3.pbm | pbmppa &gt;/dev/lp1</code> </p>
 <p> Print the Postscript file myfile.ps: </p>
 <p> <code>gs -sDEVICE=rawpbm -q -dNOPAUSE -r600 \ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-sOutputFile=- myfile.ps&nbsp;\<br/>
+<p>&nbsp;&nbsp;&nbsp;-sOutputFile=- myfile.ps&nbsp;\<br/>
  | pbmtoppa | lpr </code> </p>
 <h2>CALIBRATION</h2>
 <p> To be able to print successfully and properly, you need to tell <code>pbmtoppa</code> an X and a Y offset appropriate for your printer to use when generating the page. You can specify these offsets with the <code>-x </code> and <code>-y</code> invocation options or with the <code>xoff</code> and <code>yoff</code> parameters in a <code>pbmtoppa</code> configuration file. </p>
@@ -80,17 +80,17 @@ description: "pbmtoppa – convert PBM image to HP Printer Performance Architect
 <p> Edit &quot;printerdb&quot; (in my system it is found in /usr/lib/rhs/rhs-printfilters ) and append the following lines: </p>
 <p> &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;-Cut here&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8211;<br/>
  StartEntry: DeskJet720C<br/>
-&nbsp;<wbr>&nbsp;GSDriver: pbm<br/>
-&nbsp;<wbr>&nbsp;Description:&nbsp;{HP DeskJet 720C}<br/>
-&nbsp;<wbr>&nbsp;About:&nbsp;{&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;This driver supports the HP DeskJet 720C&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;inkjet printer.&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;It does does not support color printing.&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;IMPORTANT!&nbsp;Insert&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;- | pbm2ppa -&quot;&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;in the&nbsp;&quot;Extra GS Otions&quot;&nbsp;field.\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;Resolution:&nbsp;{600}&nbsp;{600}&nbsp;{}<br/>
+&nbsp;&nbsp;GSDriver: pbm<br/>
+&nbsp;&nbsp;Description:&nbsp;{HP DeskJet 720C}<br/>
+&nbsp;&nbsp;About:&nbsp;{&nbsp;\<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This driver supports the HP DeskJet 720C&nbsp;\<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inkjet printer.&nbsp;\<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;It does does not support color printing.&nbsp;\<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IMPORTANT!&nbsp;Insert&nbsp;\<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;- | pbm2ppa -&quot;&nbsp;\<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in the&nbsp;&quot;Extra GS Otions&quot;&nbsp;field.\<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;Resolution:&nbsp;{600}&nbsp;{600}&nbsp;{}<br/>
  EndEntry &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;- </p>
 <p> Now you can add an HP720C printer just like any other, using printtool. </p>
 <h2>SEE ALSO</h2>

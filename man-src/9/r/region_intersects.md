@@ -13,8 +13,7 @@ description: "region_intersects – determine intersection of region with known 
 <h2>Arguments</h2>
 <p><i>start</i></p>
 <dl>
-<dd>
-</dd><dd>region start address</dd></dl>
+<dd>region start address</dd></dl>
 <p> <i>size</i></p>
 <dl>
 <dd>size of region</dd></dl>

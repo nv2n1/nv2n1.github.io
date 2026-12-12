@@ -161,8 +161,8 @@ description: "Ecore_File.h – Files utility functions."
 <dl COMPACT>
 <dd>1 if the download start or 0 on failure</dd></dl>
 <p> You must provide the full url, including &#8216;<a rel="nofollow" href="http://',">http://&#8217;,</a> &#8216;<a href="ftp://'">ftp://&#8217;</a> or &#8216;file://&#8217;. </p>
-<p>&nbsp;<wbr>If dst already exist it will not be overwritten and the function will fail. </p>
-<p>&nbsp;<wbr>Ecore must be compiled with CURL to download using http and ftp protocols.&nbsp;<wbr> </p>
+<p>&nbsp;If dst already exist it will not be overwritten and the function will fail. </p>
+<p>&nbsp;Ecore must be compiled with CURL to download using http and ftp protocols.&nbsp; </p>
 <p> References ecore_file_download(). </p>
 <p> Referenced by ecore_file_download().</p>
 <h3>EAPI int ecore_file_download_protocol_available (const char * protocol)</h3>
@@ -174,7 +174,7 @@ description: "Ecore_File.h – Files utility functions."
 <dl COMPACT>
 <dd>1 if protocol is handled or 0 if not</dd></dl>
 <p> protocol can be &#8216;<a rel="nofollow" href="http://',">http://&#8217;,</a> &#8216;<a href="ftp://'">ftp://&#8217;</a> or &#8216;file://&#8217;. </p>
-<p>&nbsp;<wbr>Ecore must be compiled with CURL to handle http and ftp protocols.&nbsp;<wbr> </p>
+<p>&nbsp;Ecore must be compiled with CURL to handle http and ftp protocols.&nbsp; </p>
 <p> References ecore_file_download_protocol_available(). </p>
 <p> Referenced by ecore_file_download_protocol_available().</p>
 <h3>EAPI char* ecore_file_escape_name (const char * filename)</h3>

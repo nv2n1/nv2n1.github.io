@@ -20,7 +20,7 @@ description: "slapy3.f –"
 <dd>
 <pre> SLAPY3 returns sqrt(x**2+y**2+z**2), taking care not to cause
  unnecessary overflow.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>X</i> </dd>
@@ -30,7 +30,7 @@ description: "slapy3.f –"
 <p><i>Z</i> </p>
 <pre> Z is REAL
  X, Y and Z specify the values x, y and z.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

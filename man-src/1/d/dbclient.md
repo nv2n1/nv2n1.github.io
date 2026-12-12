@@ -16,10 +16,8 @@ description: "dbclient – lightweight SSH client"
 <p> <code>dbclient</code> is a small SSH client</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>
-</dt><dt><code>command</code></dt>
-<dd>
-</dd><dd> A command to run on the remote host. This will normally be run by the remote host using the user&#8217;s shell. The command begins at the first hyphen argument after the host argument. If no command is specified an interactive terminal will be opened (see -t and -T).</dd>
+<dt><code>command</code></dt>
+<dd> A command to run on the remote host. This will normally be run by the remote host using the user&#8217;s shell. The command begins at the first hyphen argument after the host argument. If no command is specified an interactive terminal will be opened (see -t and -T).</dd>
 <dt><code>-p </code><i>port</i></dt>
 <dd> Connect to <i>port</i> on the remote host. Alternatively a port can be specified as hostname^port. Default is 22.</dd>
 <dt><code>-i </code><i>idfile</i></dt>

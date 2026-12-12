@@ -35,15 +35,15 @@ description: "ffado-fireworks-downloader – firmware download application for E
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display brief usage information and exit</dd>
-<dt><code>-p, &#8211;port=NUM</code></dt>
+<dt><code>-p, --port=NUM</code></dt>
 <dd> Specify use of IEEE1394 port <i>NUM</i></dd>
-<dt><code>-v, &#8211;verbose=LEVEL</code></dt>
+<dt><code>-v, --verbose=LEVEL</code></dt>
 <dd> Produce verbose output. The higher the <i>LEVEL</i> the more verbose the messages. The some verbose messages may only be available of FFADO was compiled with debugging enabled.</dd>
-<dt><code>-g, &#8211;guid=GUID</code></dt>
+<dt><code>-g, --guid=GUID</code></dt>
 <dd> Specify the GUID of the device to interact with. If this is not specified an attempt will be made to automatically detect a suitable device.</dd>
-<dt><code>-m, &#8211;magic=MAGIC</code></dt>
+<dt><code>-m, --magic=MAGIC</code></dt>
 <dd> A magic number you have to obtain before this program will work. Specifying it on the command line means that you accept the risks which come with this tool. The magic number can be obtained in the source code. </dd>
 </dl>
 <h2>NOTES</h2>

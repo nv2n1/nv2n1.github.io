@@ -19,6 +19,6 @@ description: "SDL_WM_GrabInput – Grabs mouse and keyboard input."
  SDL_GRAB_OFF,
  SDL_GRAB_ON
 } SDL_GrabMode;</tt></pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Return Value</h2>
 <p>The current/new <code>SDL_GrabMode</code>.</p>

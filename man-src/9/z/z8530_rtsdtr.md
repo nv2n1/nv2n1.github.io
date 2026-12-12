@@ -13,8 +13,7 @@ description: "z8530_rtsdtr – Control the outgoing DTS/RTS line"
 <h2>Arguments</h2>
 <p><i>c</i></p>
 <dl>
-<dd>
-</dd><dd>The Z8530 channel to control;</dd></dl>
+<dd>The Z8530 channel to control;</dd></dl>
 <p> <i>set</i></p>
 <dl>
 <dd>1 to set, 0 to clear</dd></dl>

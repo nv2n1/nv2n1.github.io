@@ -5,6 +5,7 @@ name: "perliol"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perliol/"
+description: "perliol - C API for Perl's implementation of IO in Layers."
 ---
 
 perliol - C API for Perl's implementation of IO in Layers. 

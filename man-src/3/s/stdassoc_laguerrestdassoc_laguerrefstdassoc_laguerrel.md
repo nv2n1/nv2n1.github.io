@@ -47,16 +47,16 @@ n+m(x) is the unassociated Laguerre polynomial, std::laguerre(n+m, x)). </p>
 <p>    The first few are : *assoc_laguerre(0, m, x) = 1</p>
 <p>                                                   * assoc_laguerre(1, m, x) = -x + m + 1</p>
 <p>                                                                                            * assoc_laguerre(2, m, x) =<br/>
-&nbsp;<wbr>&nbsp;1<br/>
-&nbsp;<wbr>&nbsp;2<br/>
-&nbsp;<wbr>&nbsp;[x2<br/>
-&nbsp;<wbr>&nbsp;-2(m+2)x+(m+1)(m+2)]<br/>
+&nbsp;&nbsp;1<br/>
+&nbsp;&nbsp;2<br/>
+&nbsp;&nbsp;[x2<br/>
+&nbsp;&nbsp;-2(m+2)x+(m+1)(m+2)]<br/>
 * assoc_laguerre(3, m, x) =<br/>
-&nbsp;<wbr>&nbsp;1<br/>
-&nbsp;<wbr>&nbsp;6<br/>
-&nbsp;<wbr>&nbsp;[-x3<br/>
-&nbsp;<wbr>&nbsp;-3(m+3)x2<br/>
-&nbsp;<wbr>&nbsp;-3(m+2)(m+3)x+(m+1)(m+2)(m+3)] </p>
+&nbsp;&nbsp;1<br/>
+&nbsp;&nbsp;6<br/>
+&nbsp;&nbsp;[-x3<br/>
+&nbsp;&nbsp;-3(m+3)x2<br/>
+&nbsp;&nbsp;-3(m+2)(m+3)x+(m+1)(m+2)(m+3)] </p>
 <h2>Example</h2>
 <p>// Run this code </p>
 <pre><code>#include &lt;cmath&gt;
@@ -79,13 +79,13 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;10.5=10.5<br/>
-&nbsp;<wbr>&nbsp;60.125=60.125</p>
+<p>&nbsp;&nbsp;10.5=10.5<br/>
+&nbsp;&nbsp;60.125=60.125</p>
 <h2>See also</h2>
 <p>laguerre<br/>
 laguerref<br/>
 laguerrel Laguerre polynomials<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i> </p>

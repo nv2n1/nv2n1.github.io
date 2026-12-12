@@ -4,6 +4,7 @@ name: "ncl_ezxy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ezxy/"
+description: "EZXY - Draws, in a manner determined by the current values of the control parameters, a complete graph of a single curve through the points..."
 ---
 
 EZXY - Draws, in a manner determined by the current values of the control parameters, a complete graph of a single curve through the points (XDRA(I),YDRA(I)), for I from 1 to NPTS. The argument GLAB may be used to specify a &quot;graph label&quot;, to be placed at the top of the graph. 

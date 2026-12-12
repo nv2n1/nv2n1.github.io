@@ -14,12 +14,12 @@ description: "DMXAddInput, DMXAddBackendInput, DMXAddConsoleInput – attach a n
 <code> unsigned int </code><i>mask</i><code>,</code>
 <code> DMXInputAttributes </code><i>*attr</i><code>,</code>
 <code> int </code><i>*id</i><code>);</code>
-<br>
+<br/>
 <code>Bool DMXAddBackendInput(Display </code><i>*dpy</i><code>,</code>
 <code> int </code><i>screen</i><code>,</code>
 <code> int </code><i>sendsCore</i><code>,</code>
 <code> int </code><i>*newId</i><code>);</code>
-<br>
+<br/>
 <code>Bool DMXAddConsoleInput(Display </code><i>*dpy</i><code>,</code>
 <code> const char </code><i>*name</i><code>,</code>
 <code> int </code><i>sendsCore</i><code>,</code>

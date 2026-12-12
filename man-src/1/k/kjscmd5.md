@@ -16,19 +16,16 @@ description: "kjscmd5 – Frameworks KJSEmbed interpreter"
 <p> <code>kjscmd5</code></p>
 <dd>is a tool for launching KJSEmbed scripts from the command line. It will run the scripts contained in the named <i>file</i> using KJSEmbed. It does not accept &#8211; (stdin) as a <i>file</i>.</dd>
 <h2>APPLICATION OPTIONS</h2>
-<p> <code>-e</code>,<code>&#8211;exec</code></p>
+<p> <code>-e</code>,<code>--exec</code></p>
 <dl>
-<dt>
-</dt><dd> execute script in <i>file</i> without gui support.</dd></dl>
-<p> <code>-i</code>,<code>&#8211;interactive</code></p>
+<dd> execute script in <i>file</i> without gui support.</dd></dl>
+<p> <code>-i</code>,<code>--interactive</code></p>
 <dl>
-<dt>
-</dt><dd> start interactive <code>kjs</code> interpreter.</dd></dl>
+<dd> start interactive <code>kjs</code> interpreter.</dd></dl>
 <h2>USAGE</h2>
 <p> The most common way to run <code>kjscmd5</code> is simply as </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>kjscmd5</code><i>file</i>
 </pre>
@@ -41,13 +38,11 @@ description: "kjscmd5 – Frameworks KJSEmbed interpreter"
 <h2>AUTHOR</h2>
 <p> <code>Harri Porten</code> &lt;porten [at] kde.org&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>
 <h2>NOTES</h2>
 <dl>
 <dt> 1.</dt>
 <dd> KDE&#8217;s bugtracker</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://bugs.kde.org">http://bugs.kde.org</a></dd></dl>
+<dd> <a rel="nofollow" href="http://bugs.kde.org">http://bugs.kde.org</a></dd></dl>
 </dl>

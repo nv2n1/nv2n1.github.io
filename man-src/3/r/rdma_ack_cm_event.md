@@ -4,6 +4,7 @@ name: "rdma_ack_cm_event"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_ack_cm_event/"
+description: "rdma_ack_cm_event - Free a communication event."
 ---
 
 rdma_ack_cm_event - Free a communication event.

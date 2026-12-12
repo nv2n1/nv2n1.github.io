@@ -13,8 +13,7 @@ description: "ata_scsi_rbuf_put – Unmap response buffer."
 <h2>Arguments</h2>
 <p><i>cmd</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI command containing buffer to be unmapped.</dd></dl>
+<dd>SCSI command containing buffer to be unmapped.</dd></dl>
 <p> <i>copy_out</i></p>
 <dl>
 <dd>copy out result</dd></dl>

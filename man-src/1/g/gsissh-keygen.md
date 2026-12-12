@@ -208,20 +208,14 @@ description: "ssh-keygen – authentication key generation, management and conve
 <dt><code>~/.ssh/identity.pub </code></dt>
 <dd> Contains the protocol version 1 RSA public key for authentication. The contents of this file should be added to ~/.ssh/authorized_keys on all machines where the user wishes to log in using RSA authentication. There is no need to keep the contents of this file secret. </dd>
 <dt><code>~/.ssh/id_dsa </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ecdsa </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ed25519 </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_rsa </code></dt>
+<dt><code>~/.ssh/id_ecdsa </code></dt>
+<dt><code>~/.ssh/id_ed25519 </code></dt>
+<dt><code>~/.ssh/id_rsa </code></dt>
 <dd> Contains the protocol version 2 DSA, ECDSA, ED25519 or RSA authentication identity of the user. This file should not be readable by anyone but the user. It is possible to specify a passphrase when generating the key; that passphrase will be used to encrypt the private part of this file using 128-bit AES. This file is not automatically accessed by <code>ssh-keygen</code> but it is offered as the default file for the private key. <a href="/docs/linux/man/1-ssh/">ssh</a>(1) will read this file when a login attempt is made. </dd>
 <dt><code>~/.ssh/id_dsa.pub </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ecdsa.pub </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_ed25519.pub </code></dt>
-<dd>
-</dd><dt><code>~/.ssh/id_rsa.pub </code></dt>
+<dt><code>~/.ssh/id_ecdsa.pub </code></dt>
+<dt><code>~/.ssh/id_ed25519.pub </code></dt>
+<dt><code>~/.ssh/id_rsa.pub </code></dt>
 <dd> Contains the protocol version 2 DSA, ECDSA, ED25519 or RSA public key for authentication. The contents of this file should be added to ~/.ssh/authorized_keys on all machines where the user wishes to log in using public key authentication. There is no need to keep the contents of this file secret. </dd>
 <dt><code>/etc/gsissh/moduli </code></dt>
 <dd> Contains Diffie-Hellman groups used for DH-GEX. The file format is described in <a href="/docs/linux/man/5-moduli/">moduli</a>(5).</dd></dl>
@@ -232,7 +226,6 @@ description: "ssh-keygen – authentication key generation, management and conve
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-ssh/">ssh</a>(1), ssh-add1, ssh-agent1, <a href="/docs/linux/man/5-moduli/">moduli</a>(5), <a href="/docs/linux/man/8-sshd/">sshd</a>(8)</p>
 <dl>
-<dt>
-</dt><dd> <i>RFC 4716</i> <i>&quot;The Secure Shell (SSH) Public Key File Format&quot;</i> 2006</dd></dl>
+<dd> <i>RFC 4716</i> <i>&quot;The Secure Shell (SSH) Public Key File Format&quot;</i> 2006</dd></dl>
 <h2>AUTHORS</h2>
 <p> OpenSSH is a derivative of the original and free ssh 1.2.12 release by Tatu Ylonen. Aaron Campbell, Bob Beck, Markus Friedl, Niels Provos, Theo de Raadt and Dug Song removed many bugs, re-added newer features and created OpenSSH. Markus Friedl contributed the support for SSH protocol versions 1.5 and 2.0. </p>

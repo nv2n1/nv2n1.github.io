@@ -19,14 +19,12 @@ dblink_get_notify(text connname) returns setof (notify_name text, be_pid int, ex
 <h2>ARGUMENTS</h2>
 <p> <i>connname</i></p>
 <dl>
-<dt>
-</dt><dd> The name of a named connection to get notifications on.</dd></dl>
+<dd> The name of a named connection to get notifications on.</dd></dl>
 <h2>RETURN VALUE</h2>
 <p> Returns setof (notify_name text, be_pid int, extra text), or an empty set if none.</p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 SELECT dblink_exec('LISTEN virtual');
 dblink_exec-- -- -- -- -- -- -LISTEN(1 row)

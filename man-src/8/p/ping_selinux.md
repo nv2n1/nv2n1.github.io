@@ -52,8 +52,7 @@ description: "ping_selinux – Security Enhanced Linux Policy for the ping proce
 <p> The following port types are defined for ping: </p>
 <dl>
 <dt><code>pingd_port_t</code></dt>
-<dd>
-</dd><dd>Default Defined Ports: tcp 9125</dd></dl>
+<dd>Default Defined Ports: tcp 9125</dd></dl>
 <h2>File Contexts</h2>
 <p>SELinux requires files to have an extended attribute to define the file type. </p>
 <p> You can see the context of a file using the <code>-Z</code> option to <code>lsP Policy governs the access confined processes have to these files. SELinux ping policy is very flexible allowing users to setup their ping processes in as secure a method as possible. </p>

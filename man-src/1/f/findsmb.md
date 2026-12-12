@@ -11,28 +11,24 @@ description: "findsmb – list info about machines that respond to SMB name quer
 <p> findsmb &#8211; list info about machines that respond to SMB name queries on a subnet </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt>
-</dt><dd>findsmb [subnet broadcast address]</dd></dl>
+<dd>findsmb [subnet broadcast address]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This perl script is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>
 <p> findsmb is a perl script that prints out several pieces of information about machines on a subnet that respond to SMB name query requests. It uses <code><a href="/docs/linux/man/1-nmblookup/">nmblookup</a></code>(1) and <code><a href="/docs/linux/man/1-smbclient/">smbclient</a></code>(1) to obtain this information.</p>
 <h2>OPTIONS</h2>
 <p> -r</p>
 <dl>
-<dt>
-</dt><dd> Controls whether findsmb takes bugs in Windows95 into account when trying to find a Netbios name registered of the remote machine. This option is disabled by default because it is specific to Windows 95 and Windows 95 machines only. If set, <code><a href="/docs/linux/man/1-nmblookup/">nmblookup</a></code>(1) will be called with <code>-B</code> option.</dd></dl>
+<dd> Controls whether findsmb takes bugs in Windows95 into account when trying to find a Netbios name registered of the remote machine. This option is disabled by default because it is specific to Windows 95 and Windows 95 machines only. If set, <code><a href="/docs/linux/man/1-nmblookup/">nmblookup</a></code>(1) will be called with <code>-B</code> option.</dd></dl>
 <p> subnet broadcast address</p>
 <dl>
-<dt>
-</dt><dd> Without this option, findsmb will probe the subnet of the machine where <code><a href="/docs/linux/man/1-findsmb/">findsmb</a></code>(1) is run. This value is passed to <code><a href="/docs/linux/man/1-nmblookup/">nmblookup</a></code>(1) as part of the <code>-B</code> option.</dd></dl>
+<dd> Without this option, findsmb will probe the subnet of the machine where <code><a href="/docs/linux/man/1-findsmb/">findsmb</a></code>(1) is run. This value is passed to <code><a href="/docs/linux/man/1-nmblookup/">nmblookup</a></code>(1) as part of the <code>-B</code> option.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> The output of findsmb lists the following information for all machines that respond to the initial nmblookup for any name: IP address, NetBIOS name, Workgroup name, operating system, and SMB server version. </p>
 <p> There will be a &#8216;+&#8217; in front of the workgroup name for machines that are local master browsers for that workgroup. There will be an &#8216;*&#8217; in front of the workgroup name for machines that are the domain master browser for that workgroup. Machines that are running Windows for Workgroups, Windows 95 or Windows 98 will not show any information about the operating system or server version. </p>
 <p> The command with <code>-r</code> option must be run on a system without <code><a href="/docs/linux/man/8-nmbd/">nmbd</a></code>(8) running. If nmbd is running on the system, you will only get the IP address and the DNS name of the machine. To get proper responses from Windows 95 and Windows 98 machines, the command must be run as root and with <code>-r</code> option on a machine without nmbd running. </p>
 <p> For example, running findsmb without <code>-r</code> option set would yield output similar to the following </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 IP ADDR         NETBIOS NAME   WORKGROUP/OS/VERSION 
 --------------------------------------------------------------------- 

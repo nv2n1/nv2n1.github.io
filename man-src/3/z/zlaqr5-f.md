@@ -20,7 +20,7 @@ description: "zlaqr5.f –"
 <dd>
 <pre> ZLAQR5, called by ZLAQR0, performs a
  single small-bulge multi-shift QR sweep.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>WANTT</i> </dd>
@@ -126,7 +126,7 @@ description: "zlaqr5.f –"
 <pre> LDWV is integer scalar
  LDWV is the leading dimension of WV as declared in the
  in the calling subroutine. LDWV.GE.NV.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -23,7 +23,7 @@ description: "gnutls_ocsp_req_get_nonce – API function"
 <h2>DESCRIPTION</h2>
 <p> This function will return the OCSP request nonce extension data. </p>
 <p> The caller needs to deallocate memory by calling <code>gnutls_free()</code> on<br/>
-&nbsp;<wbr><i>nonce</i>&nbsp;<wbr>-&gt;data.</p>
+&nbsp;<i>nonce</i>&nbsp;-&gt;data.</p>
 <h2>RETURNS</h2>
 <p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise a negative error code is returned.</p>
 <h2>REPORTING BUGS</h2>

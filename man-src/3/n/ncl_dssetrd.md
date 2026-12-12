@@ -4,6 +4,7 @@ name: "ncl_dssetrd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dssetrd/"
+description: "DSSETRD - Sets the value of an internal parameter of type DOUBLE PRECISION."
 ---
 
 DSSETRD - Sets the value of an internal parameter of type DOUBLE PRECISION. 

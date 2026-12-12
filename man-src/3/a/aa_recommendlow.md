@@ -13,8 +13,8 @@ description: "aa_recommendlow – Add the given driver to the end of list of rec
 <p> <code> #include &lt;aalib.h&gt; </p>
 <p> void aa_recommendlow<br/>
  (<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>aa_linkedlist **l,</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>const char *name</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>aa_linkedlist **l,</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>const char *name</p>
 <p> ); </code></p>
 <h2>PARAMETERS</h2>
 <dl>

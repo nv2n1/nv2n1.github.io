@@ -16,8 +16,7 @@ description: "gset_fill_style_ind (Set fill are style index) – sets the fill a
 <dt>fill_style_ind</dt>
 <dd>(Input) &#8211; Specifies workstation-dependent options for hatch or pattern fills. Pattern fill options are not supported in NCAR Graphics. Hatch fill options are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>1</dt>
 <dd>Horizontal lines (default)</dd>
 <dt>2</dt>
@@ -31,7 +30,7 @@ description: "gset_fill_style_ind (Set fill are style index) – sets the fill a
 <dt>6</dt>
 <dd>Lines of positive and negative slope</dd>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 </dl>
 </dl>
 </dl>

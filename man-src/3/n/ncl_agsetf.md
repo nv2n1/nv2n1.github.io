@@ -4,6 +4,7 @@ name: "ncl_agsetf"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_agsetf/"
+description: "AGSETF - Allows a user program to store a real number as the value of a single parameter."
 ---
 
 AGSETF - Allows a user program to store a real number as the value of a single parameter. 

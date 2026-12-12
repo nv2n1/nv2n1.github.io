@@ -31,5 +31,5 @@ hint &#8211; pointer to a nearby memory location</p>
 <p>The &quot;unspecified when and how&quot; wording makes it possible to combine_or_optimize_away_heap_allocations made by the standard library containers, even though such optimizations are disallowed for direct calls to ::operator new. For example, this is implemented by libc++ ([1] and [2]) </p>
 <h2>See also</h2>
 <p>allocate allocates uninitialized storage using the allocator<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member function of std::allocator_traits&lt;Alloc&gt;)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member function of std::allocator_traits&lt;Alloc&gt;)</i><br/>
 <code>[static]</code> </p>

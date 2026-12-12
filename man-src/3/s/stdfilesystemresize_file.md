@@ -4,6 +4,7 @@ name: "stdfilesystemresize_file"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemresize_file/"
+description: "std::filesystem::resize_file - std::filesystem::resize_file"
 ---
 
 std::filesystem::resize_file - std::filesystem::resize_file
@@ -59,14 +60,14 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;File size: 1 Free space: 3724541952 
-&nbsp;<wbr>&nbsp;File size: 1073741824 Free space: 3724476416
+&nbsp;&nbsp;File size: 1 Free space: 3724541952 
+&nbsp;&nbsp;File size: 1073741824 Free space: 3724476416
 
 <h2>See also</h2>
 
 file_size returns the size of a file 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 
 space determines available free space on the file system 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 

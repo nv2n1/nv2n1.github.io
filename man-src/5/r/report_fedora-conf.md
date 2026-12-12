@@ -4,6 +4,7 @@ name: "report_fedora-conf"
 section: "5"
 letter: "r"
 url: "/docs/linux/man/5-report_fedora-conf/"
+description: "report_fedora.conf - configuration file for libreport."
 ---
 
 report_fedora.conf - configuration file for libreport.

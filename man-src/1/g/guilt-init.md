@@ -16,16 +16,14 @@ description: "guilt-init – Initialize guilt for use in a git repository"
 <h2>EXAMPLES</h2>
 <p> First, get a repository to work on. Herecqs one that wecqll use as an example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git-clone <a href="git://git.kernel.org/pub/scm/linux/kernel/jsipek/guilt-hello.git">git://git.kernel.org/pub/scm/linux/kernel/jsipek/guilt-hello.git</a>
 </pre>
 </dd></dl>
 <p> Now, it initialize the patches directory using guiltcqs init command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ cd hello
 $ guilt-init
@@ -42,11 +40,9 @@ $ guilt-init
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 <dt> 2.</dt>
 <dd> brandon [at] ifup.org</dd>
 <dl>
-<dt>
-</dt><dd> mailto:brandon [at] ifup.org</dd></dl>
+<dd> mailto:brandon [at] ifup.org</dd></dl>
 </dl>

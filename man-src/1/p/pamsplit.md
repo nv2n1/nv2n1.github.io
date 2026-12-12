@@ -18,7 +18,7 @@ description: "pamsplit – split a multi-image Netpbm file into single-image fil
 <h2>DESCRIPTION</h2>
 <p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
 <p> <code>pamsplit</code> reads a PNM or PAM stream as input. It copies each image in the input into a separate file, in the same format. </p>
-<p> <i>netpbmfile</i> is the file name of the input file, or <code>&#8211;</code> to indicate Standard Input. The default is Standard Input. </p>
+<p> <i>netpbmfile</i> is the file name of the input file, or <code>--</code> to indicate Standard Input. The default is Standard Input. </p>
 <p> <i>output_file_pattern</i> tells how to name the output files. It is the file name of the output file, except that the first occurrence of &#8216;%d&#8217; in it is replaced by the image sequence number in unpadded ASCII decimal, with the sequence starting at 0. If there is no &#8216;%d&#8217; in the pattern, <code>pamsplit</code> fails. </p>
 <p> The default output file pattern is &#8216;image%d&#8217;. </p>
 <p> The <code>-padname</code> option specifies to how many characters you want the image sequence number in the output file name padded with zeroes. <code>pamsplit</code> adds leading zeroes to the image sequence number to get up to at least that number of characters. This is just the number of characters in the sequence number part of the name. For example, <tt>pamsplit - outputfile%d.ppm -padname=3</tt> would yield output filenames <code>outputfile000.ppm</code>, <code>outputfile001.ppm</code>, etc. </p>

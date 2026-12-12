@@ -27,7 +27,7 @@ description: "ppmtospu – convert a PPM image to an Atari Spectrum 512 image"
 <p> This is the default. </p>
 <dt><code>-d4</code></dt>
 <dd> The program uses a 4&#215;4 ordered dither.<br/>
-&nbsp;<wbr> </dd>
+&nbsp; </dd>
 </dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-sputoppm/">sputoppm</a></code>(1) , <code><a href="/docs/linux/man/1-sputoppm/">sputoppm</a></code>(1) , <code><a href="/docs/linux/man/1-pamscale/">pamscale</a></code>(1) , <code><a href="/docs/linux/man/1-pamcut/">pamcut</a></code>(1) , <code>ppm</code>(1) </p>

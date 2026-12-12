@@ -26,10 +26,10 @@ void endnetent(void);
 <p> The <code>endnetent</code>() function closes the connection to the database. </p>
 <p> The <i>netent</i> structure is defined in <i>&lt;netdb.h&gt;</i> as follows: </p>
 <p> struct netent {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*n_name;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;official network name&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;**n_aliases;&nbsp;<wbr>&nbsp;/*&nbsp;alias list&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;n_addrtype;&nbsp;/*&nbsp;net address type&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uint32_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;n_net;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;network number&nbsp;*/ } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*n_name;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;official network name&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**n_aliases;&nbsp;&nbsp;/*&nbsp;alias list&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n_addrtype;&nbsp;/*&nbsp;net address type&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;uint32_t&nbsp;&nbsp;&nbsp;n_net;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;network number&nbsp;*/ } </p>
 <p> The members of the <i>netent</i> structure are:</p>
 <dl>
 <dt><i>n_name</i></dt>

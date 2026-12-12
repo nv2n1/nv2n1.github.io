@@ -9,7 +9,7 @@ description: "pbs_server – start a pbs batch server"
 
 <p>pbs_server &#8211; start a pbs batch server</p>
 <h2>Synopsis</h2>
-<p>pbs_server&nbsp;<wbr>[-a active] [-c] [-d config_path]&nbsp;<wbr>[-e] [-f] [-h] [-l port] [-p port] [-t type] [-v] [-A acctfile] [-D] [-H hostname] [-L logfile] [-M mom_port] [-R momRPP_port] [-S scheduler_port] [&#8211;about] [&#8211;ha] [&#8211;help] [&#8211;version]</p>
+<p>pbs_server&nbsp;[-a active] [-c] [-d config_path]&nbsp;[-e] [-f] [-h] [-l port] [-p port] [-t type] [-v] [-A acctfile] [-D] [-H hostname] [-L logfile] [-M mom_port] [-R momRPP_port] [-S scheduler_port] [&#8211;about] [&#8211;ha] [&#8211;help] [&#8211;version]</p>
 <h2>Description</h2>
 <p>The <code>pbs_server</code> command starts the operation of a batch server on the local host. Typically, this command will be in a local boot file such as <i>/etc/rc.local .</i> If the batch server is already in execution, <code>pbs_server</code> will exit with an error. To insure that the <code>pbs_server</code> command is not runnable by the general user community, the server will only execute if its real and effective uid is zero. </p>
 <p> The server will record a diagnostic message in a log file for any error occurrence. The log files are maintained in the server_logs directory below the home directory of the server. If the log file cannot be opened, the diagnostic message is written to the system console.</p>
@@ -34,8 +34,7 @@ description: "pbs_server – start a pbs batch server"
 <dt>-t type</dt>
 <dd>Specifies the impact on jobs which were in execution, running, when the server shut down. If the running job is not rerunnable or restartable from a checkpoint image, the job is aborted. If the job is rerunnable or restartable, then the actions described below are taken. When the </code><i> argument is:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>hot</dt>
 <dd>All jobs are requeued except non-rerunnable jobs that were executing. Any rerunnable job which was executing when the server went down will be run immediately. This returns the server to the same state as when it went down. After those jobs are restarted, then normal scheduling takes place for all remaining queued jobs.</dd>
 <dd>If a job cannot be restarted immediately because of a missing resource, such as a node being down, the server will attempt to restart it periodically for upto 5 minutes. After that period, the server will revert to a normal state, as if warm started, and will no longer attempt to restart any remaining jobs which were running prior to the shutdown.</dd>

@@ -33,7 +33,7 @@ description: "sc::PrefixKeyVal –"
 <p> This is convenient for reading keys grouped together with a common prefix. Consider the following code: </p>
 <pre> sc::Ref&lt;sc::KeyVal&gt; keyval = new <code>sc::PrefixKeyVal</code>('A',original_keyval);
  int r = keyval-&gt;intvalue('x');</pre>
-<p>&nbsp;<wbr>This code will assign to r the value associated with&nbsp;<wbr>&#8216;x&#8217;&nbsp;<wbr>in keyval. keyval will search for&nbsp;<wbr>&#8216;x&#8217;&nbsp;<wbr>by searching for&nbsp;<wbr>&#8216;A::x&#8217;&nbsp;<wbr>in original_keyval. </p>
+<p>&nbsp;This code will assign to r the value associated with&nbsp;&#8216;x&#8217;&nbsp;in keyval. keyval will search for&nbsp;&#8216;x&#8217;&nbsp;by searching for&nbsp;&#8216;A::x&#8217;&nbsp;in original_keyval. </p>
 <p> This class is important for implementing constructors that take <code>KeyVal</code> arguments. When an object is being constructed from a <code>KeyVal</code>, it may contain another object that must be constructed from a <code>KeyVal</code>. In order to let the sub-object read the correct keywords from the <code>KeyVal</code>, without knowledge of the containing objects keyword prefix, a <code>PrefixKeyVal</code> can be constructed. For example, the code </p>
 <pre> class A: public DescribedClass {
  double f0_;
@@ -49,13 +49,13 @@ description: "sc::PrefixKeyVal –"
  a_(new PrefixKeyVal(keyval,'a'))
  {}
  };</pre>
-<p>&nbsp;<wbr>can be used to read&nbsp;<wbr><code>ParsedKeyVal</code>&nbsp;<wbr>input that looks like&nbsp;<wbr> </p>
+<p>&nbsp;can be used to read&nbsp;<code>ParsedKeyVal</code>&nbsp;input that looks like&nbsp; </p>
 <pre> b&lt;B&gt;: (
  f1 = 1.0
  a&lt;A&gt;: (
  f0 = 2.0
  )
  )</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for MPQC from the source code.</p>

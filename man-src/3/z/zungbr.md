@@ -34,7 +34,7 @@ description: "zungbr.f –"
  rows of P**H, where n &gt;= m &gt;= k;
  if k &gt;= n, P**H = G(n-1) . . . G(2) G(1) and ZUNGBR returns P**H as
  an N-by-N matrix.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>VECT</i> </dd>
@@ -91,7 +91,7 @@ description: "zungbr.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

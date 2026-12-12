@@ -53,16 +53,12 @@ description: "jpegtran – lossless transformation of JPEG files"
 <dl>
 <dt><code>-trim</code></dt>
 <dd> Drop non-transformable edge blocks.</dd>
-<dt>
-</dt><dd> Obviously, a transformation with <code>-trim</code> is not reversible, so strictly speaking <code>jpegtran</code> with this switch is not lossless. Also, the expected mathematical equivalences between the transformations no longer hold. For example, <code>-rot 270 -trim</code> trims only the bottom edge, but <code>-rot 90 -trim</code> followed by <code>-rot 180 -trim</code> trims both edges.</dd>
+<dd> Obviously, a transformation with <code>-trim</code> is not reversible, so strictly speaking <code>jpegtran</code> with this switch is not lossless. Also, the expected mathematical equivalences between the transformations no longer hold. For example, <code>-rot 270 -trim</code> trims only the bottom edge, but <code>-rot 90 -trim</code> followed by <code>-rot 180 -trim</code> trims both edges.</dd>
 <dt><code>-perfect</code></dt>
 <dd> If you are only interested in perfect transformations, add the <code>-perfect</code> switch. This causes <code>jpegtran</code> to fail with an error if the transformation is not perfect.</dd>
-<dt>
-</dt><dd> For example, you may want to do</dd>
-<dt>
-</dt><dd> <code>(jpegtran -rot 90 -perfect</code> <i>foo.jpg</i> <code>|| djpeg</code> <i>foo.jpg</i> <code>| pnmflip -r90 | cjpeg)</code></dd>
-<dt>
-</dt><dd> to do a perfect rotation, if available, or an approximated one if not.</dd></dl>
+<dd> For example, you may want to do</dd>
+<dd> <code>(jpegtran -rot 90 -perfect</code> <i>foo.jpg</i> <code>|| djpeg</code> <i>foo.jpg</i> <code>| pnmflip -r90 | cjpeg)</code></dd>
+<dd> to do a perfect rotation, if available, or an approximated one if not.</dd></dl>
 <p> This version of <code>jpegtran</code> also offers a lossless crop option, which discards data outside of a given image region but losslessly preserves what is inside. Like the rotate and flip transforms, lossless crop is restricted by the current JPEG format; the upper left corner of the selected region must fall on an iMCU boundary. If it doesn&#8217;t, then it is silently moved up and/or left to the nearest iMCU boundary (the lower right corner is unchanged.) Thus, the output image covers at least the requested region, but it may cover more. The adjustment of the region dimensions may be optionally disabled by attaching an &#8216;f&#8217; character (&quot;force&quot;) to the width or height number. </p>
 <p> The image can be losslessly cropped by giving the switch:</p>
 <dl>
@@ -72,8 +68,7 @@ description: "jpegtran – lossless transformation of JPEG files"
 <dl>
 <dt><code>-grayscale</code></dt>
 <dd> Force grayscale output.</dd>
-<dt>
-</dt><dd> This option discards the chrominance channels if the input image is YCbCr (ie, a standard color JPEG), resulting in a grayscale JPEG file. The luminance channel is preserved exactly, so this is a better method of reducing to grayscale than decompression, conversion, and recompression. This switch is particularly handy for fixing a monochrome picture that was mistakenly encoded as a color JPEG. (In such a case, the space savings from getting rid of the near-empty chroma channels won&#8217;t be large; but the decoding time for a grayscale JPEG is substantially less than that for a color JPEG.)</dd></dl>
+<dd> This option discards the chrominance channels if the input image is YCbCr (ie, a standard color JPEG), resulting in a grayscale JPEG file. The luminance channel is preserved exactly, so this is a better method of reducing to grayscale than decompression, conversion, and recompression. This switch is particularly handy for fixing a monochrome picture that was mistakenly encoded as a color JPEG. (In such a case, the space savings from getting rid of the near-empty chroma channels won&#8217;t be large; but the decoding time for a grayscale JPEG is substantially less than that for a color JPEG.)</dd></dl>
 <p> <code>jpegtran</code> also recognizes these switches that control what to do with &quot;extra&quot; markers, such as comment blocks:</p>
 <dl>
 <dt><code>-copy none</code></dt>
@@ -100,12 +95,10 @@ description: "jpegtran – lossless transformation of JPEG files"
 <h2>EXAMPLES</h2>
 <p> This example converts a baseline JPEG file to progressive form:</p>
 <dl>
-<dt>
-</dt><dd> <code>jpegtran -progressive</code> <i>foo.jpg</i> <code>&gt;</code> <i>fooprog.jpg</i></dd></dl>
+<dd> <code>jpegtran -progressive</code> <i>foo.jpg</i> <code>&gt;</code> <i>fooprog.jpg</i></dd></dl>
 <p> This example rotates an image 90 degrees clockwise, discarding any unrotatable edge pixels:</p>
 <dl>
-<dt>
-</dt><dd> <code>jpegtran -rot 90 -trim</code> <i>foo.jpg</i> <code>&gt;</code> <i>foo90.jpg</i></dd></dl>
+<dd> <code>jpegtran -rot 90 -trim</code> <i>foo.jpg</i> <code>&gt;</code> <i>foo90.jpg</i></dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><code>JPEGMEM</code></dt>

@@ -56,8 +56,7 @@ description: "xdelta3 – VCDIFF (RFC 3284) binary diff tool"
 <dt><code>-V</code></dt>
 <dd> show version </dd>
 <dt>memory options:</dt>
-<dd>
-</dd><dt><code>-B</code></dt>
+<dt><code>-B</code></dt>
 <dd> bytes source window size</dd>
 <dt><code>-W</code></dt>
 <dd> bytes input window size</dd>
@@ -66,8 +65,7 @@ description: "xdelta3 – VCDIFF (RFC 3284) binary diff tool"
 <dt><code>-I</code></dt>
 <dd> size instruction buffer size (0 = unlimited) </dd>
 <dt>compression options:</dt>
-<dd>
-</dd><dt><code>-s</code></dt>
+<dt><code>-s</code></dt>
 <dd> source source file to copy from (if any)</dd>
 <dt><code>-S </code><i>[djw|fgk]</i></dt>
 <dd> enable/disable secondary compression</dd>
@@ -93,8 +91,7 @@ description: "xdelta3 – VCDIFF (RFC 3284) binary diff tool"
 <h2>NOTES</h2>
 <p> The <code>XDELTA</code> environment variable may contain extra args: </p>
 <dl>
-<dt>
-</dt><dd> XDELTA=&quot;-s source-x.y.tar.gz&quot; \<br/>
+<dd> XDELTA=&quot;-s source-x.y.tar.gz&quot; \<br/>
  tar &#8211;use-compress-program=xdelta3 -cf \<br/>
  target-x.z.tar.gz.vcdiff target-x.y/ </dd>
 </dl>

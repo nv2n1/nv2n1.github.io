@@ -40,10 +40,10 @@ description: "falcon – The Falcon Programming Language command line interprete
 <dd> Sets the given directive to the desired value. Compilation directives and their values are the ones that scripts can set through the directive statement.</dd>
 <dt>-d &lt;constant&gt;=&lt;value&gt;</dt>
 <dd> Sets the given constant to the desired value. Constants are made available at compile time, and can be employed in macro and meta compilation.</dd>
-<dt>-e&nbsp;<wbr>&lt;enc&gt;</dt>
+<dt>-e&nbsp;&lt;enc&gt;</dt>
 <dd> Set given encoding as default for VM I/O. Unless the scripts select a different I/O encoding, the streams that are provided to the falcon VM (like the output stream for printf) are encoded using the given ISO encoding. This overrides the default encoding that is detected by reading the environment settings. In example, if your system uses iso-8859-1 encoding by default, but you want your script to read and write utf-8 files, use the option <i>-e utf-8</i> </dd>
 <p> The <code>-e</code> option also determines the default encoding of the source files. To override this, use <code>-E</code></p>
-<dt>-E&nbsp;<wbr>&lt;enc&gt;</dt>
+<dt>-E&nbsp;&lt;enc&gt;</dt>
 <dd> Set source script encoding. As <code>-e</code> , but this determines only the encoding used by falcon when loading the source scripts. This options overrides <code>-e</code> values, so it can be used to set the script encoding when they have to read and write from different encodings.</dd>
 <dt>-f</dt>
 <dd> Force recompilation of modules even when .fam are found.</dd>
@@ -60,9 +60,9 @@ description: "falcon – The Falcon Programming Language command line interprete
 <dd> Use temporary files for intermediate steps. By default compilation is completely performed in memory; this option makes falcon to use temporary files instead.</dd>
 <dt>-M</dt>
 <dd> Do NOT save the compiled modules in &#8216;.fam&#8217; files. </dd>
-<dt>-o&nbsp;<wbr>&lt;fn&gt;</dt>
+<dt>-o&nbsp;&lt;fn&gt;</dt>
 <dd> Redirects output to &lt;fn&gt;. This is useful to control the output of falcon when using options as -c, -a, -S etc. If <code>&lt;fn&gt;</code> is a dash (-) the output is sent to stdout.</dd>
-<dt>-p&nbsp;<wbr>&lt;module&gt;</dt>
+<dt>-p&nbsp;&lt;module&gt;</dt>
 <dd> Preloads the given module as if it were loaded by the main script.</dd>
 <dt>-P</dt>
 <dd> Ignore default load paths and uses only the paths set via the -L switch.</dd>
@@ -86,12 +86,10 @@ description: "falcon – The Falcon Programming Language command line interprete
 <h2>FILES</h2>
 <p> <i>/usr/lib/libfalcon_engine.so</i></p>
 <dl>
-<dt>
-</dt><dd> Default location of the Falcon Engine loadable module.</dd></dl>
+<dd> Default location of the Falcon Engine loadable module.</dd></dl>
 <p> <i>/usr/lib/falcon</i></p>
 <dl>
-<dt>
-</dt><dd> Default directory containing Falcon binary modules.</dd></dl>
+<dd> Default directory containing Falcon binary modules.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt>FALCON_LOAD_PATH</dt>

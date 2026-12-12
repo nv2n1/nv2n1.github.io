@@ -13,8 +13,7 @@ description: "rio_setup_device – Allocates and sets up a RIO device"
 <h2>Arguments</h2>
 <p><i>net</i></p>
 <dl>
-<dd>
-</dd><dd>RIO network</dd></dl>
+<dd>RIO network</dd></dl>
 <p> <i>port</i></p>
 <dl>
 <dd>Master port to send transactions</dd></dl>

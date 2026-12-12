@@ -55,8 +55,7 @@ Rate compoundForwardImpl (Time, Integer) const</code></pre>
 <p>compound-forward structure </p>
 <p> <code>Tests</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>the correctness of the curve is tested by reproducing the input data.</dd>
 <dt>*</dt>

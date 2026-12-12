@@ -9,7 +9,7 @@ description: "batctl – B.A.T.M.A.N. advanced control and management tool"
 
 <p>batctl &#8211; B.A.T.M.A.N. advanced control and management tool</p>
 <h2>Synopsis</h2>
-<p><code>batctl [</code><i>options</i>]&nbsp;<wbr><i>command</i>|<i>debug table</i>&nbsp;<wbr>[<i>parameters</i>]</p>
+<p><code>batctl [</code><i>options</i>]&nbsp;<i>command</i>|<i>debug table</i>&nbsp;[<i>parameters</i>]</p>
 <h2>Description</h2>
 <p>batctl offers a convenient way to configure the batman-adv kernel module as well as displaying debug information such as originator tables, translation tables and the debug log. In combination with a bat-hosts file batctl allows the use of host names instead of MAC addresses. B.A.T.M.A.N. advanced operates on layer 2. Thus all hosts participating in the virtual switched network are transparently connected together for all protocols above layer 2. Therefore the common diagnosis tools do not work as expected. To overcome these problems batctl contains the commands <code>ping</code>, <code>traceroute</code>, <code>tcpdump</code> which provide similar functionality to the normal <code>ping</code>(1), <code><a href="/docs/linux/man/1-traceroute/">traceroute</a></code>(1), <code>tcpdump</code>(1) commands, but modified to layer 2 behaviour or using the B.A.T.M.A.N. advanced protocol. For similar reasons, <code>throughputmeter</code>, a command to test network performances, is also included. </p>
 <h2>Options</h2>
@@ -19,8 +19,7 @@ description: "batctl – B.A.T.M.A.N. advanced control and management tool"
  -h print general batctl help<br/>
  -v print batctl version and batman-adv version (if the module is loaded) </dd>
 <dt><i></i><code>commands:</code></dt>
-<dd>
-</dd><dt><code>interface</code>|<code>if</code> [<code>add</code>|<code>del iface(s)</code>]</dt>
+<dt><code>interface</code>|<code>if</code> [<code>add</code>|<code>del iface(s)</code>]</dt>
 <dd>If no parameter is given or the first parameter is neither &quot;add&quot; nor &quot;del&quot; the current interface settings are displayed. In order to add or delete interfaces specify &quot;add&quot; or &quot;del&quot; as first argument and append the interface names you wish to add or delete. Multiple interfaces can be specified. </dd>
 <dt><code>orig_interval</code>|<code>it</code> [<code>interval</code>]</dt>
 <dd>If no parameter is given the current originator interval setting is displayed otherwise the parameter is used to set the originator interval. The interval is in units of milliseconds. </dd>
@@ -51,11 +50,11 @@ description: "batctl – B.A.T.M.A.N. advanced control and management tool"
 <dl>
 <dd>examples: 5000 -&gt; 5.0/1.0 MBit</dd></dl>
 <dl>
-<dd>&nbsp;<wbr>5000kbit<br/>
-&nbsp;<wbr>5mbit<br/>
-&nbsp;<wbr>5mbit/1024<br/>
-&nbsp;<wbr>5mbit/1024kbit<br/>
-&nbsp;<wbr>5mbit/1mbit</dd></dl>
+<dd>&nbsp;5000kbit<br/>
+&nbsp;5mbit<br/>
+&nbsp;5mbit/1024<br/>
+&nbsp;5mbit/1024kbit<br/>
+&nbsp;5mbit/1mbit</dd></dl>
 <dl>
 <dd>If the node is a gateway client the parameter will decide which criteria to consider when the batman-adv module has to choose between different internet connections announced by the aforementioned servers.</dd></dl>
 <dl>
@@ -66,13 +65,13 @@ description: "batctl – B.A.T.M.A.N. advanced control and management tool"
 <dd>consider the gateway&#8217;s advertised throughput as well as the link quality towards the gateway and stick with the selection until the gateway disappears</dd></dl>
 </dl>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>2 -&gt;&nbsp;<wbr>stable connection</dd>
+<dd>&nbsp;&nbsp;2 -&gt;&nbsp;stable connection</dd>
 <dl>
 <dd>chooses the gateway with the best link quality and sticks with it (ignore the advertised throughput)</dd></dl>
-<p>&nbsp;<wbr>&nbsp;<wbr>3 -&gt;&nbsp;<wbr>fast switch connection</p>
+<p>&nbsp;&nbsp;3 -&gt;&nbsp;fast switch connection</p>
 <dl>
 <dd>chooses the gateway with the best link quality but switches to another gateway as soon as a better one is found</dd></dl>
-<p>&nbsp;<wbr>XX -&gt;&nbsp;<wbr>late switch connection</p>
+<p>&nbsp;XX -&gt;&nbsp;late switch connection</p>
 <dl>
 <dd>chooses the gateway with the best link quality but switches to another gateway as soon as a better one is found which is at least XX TQ better than the currently selected gateway (XX has to be a number between 3 and 256).</dd></dl>
 </dl>
@@ -155,7 +154,7 @@ description: "batctl – B.A.T.M.A.N. advanced control and management tool"
 <dd>128 &#8211; non batman packets</dd></dl>
 <dl>
 <dd>Example: batctl td &lt;interface&gt; -p 129 -&gt; only display batman ogm packets and non batman packets</dd></dl>
-<dt><code>bisect_iv</code> [<code>-l MAC</code>][<code>-t MAC</code>][<code>-r MAC</code>][<code>-s min</code> [<code>&#8211; max</code>]][<code>-o MAC</code>][<code>-n</code>] <code>logfile1</code> [<code>logfile2</code> &#8230; <code>logfileN</code>]</dt>
+<dt><code>bisect_iv</code> [<code>-l MAC</code>][<code>-t MAC</code>][<code>-r MAC</code>][<code>-s min</code> [<code>-- max</code>]][<code>-o MAC</code>][<code>-n</code>] <code>logfile1</code> [<code>logfile2</code> &#8230; <code>logfileN</code>]</dt>
 <dd>Analyses the B.A.T.M.A.N. IV logfiles to build a small internal database of all sent sequence numbers and routing table changes. This database can then be analyzed in a number of different ways. With &quot;-l&quot; the database can be used to search for routing loops. Use &quot;-t&quot; to trace OGMs of a host throughout the network. Use &quot;-r&quot; to display routing tables of the nodes. The option &quot;-s&quot; can be used to limit the output to a range of sequence numbers, between min and max, or to one specific sequence number, min. Furthermore using &quot;-o&quot; you can filter the output to a specified originator. If &quot;-n&quot; is given batctl will not replace the MAC addresses with bat-host names in the output. </dd>
 <dt><code>throughputmeter</code>|<code>tp</code> <code>MAC</code></dt>
 <dd>This command starts a throughput test entirely controlled by batman module in kernel space: the computational resources needed to align memory and copy data between user and kernel space that are required by other user space tools may represent a bootleneck on some low profile device. </dd>

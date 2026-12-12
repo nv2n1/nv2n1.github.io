@@ -4,6 +4,7 @@ name: "cryptrijndael"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-cryptrijndael/"
+description: "Crypt::Rijndael - Crypt::CBC compliant Rijndael encryption module"
 ---
 
 Crypt::Rijndael - Crypt::CBC compliant Rijndael encryption module 
@@ -30,12 +31,12 @@ Crypt::Rijndael - Crypt::CBC compliant Rijndael encryption module
 </dd><dt>$cipher-&gt;decrypt($data)
 </dt><dd>Decrypts <tt>$data</tt>.</dd></dl><h3>Encryption modes</h3>Use these constants to select the cipher type:
 <dl COMPACT><dt>MODE_CBC - Cipher Block Chaining
-</dt><dd></dd><dt>MODE_CFB - Cipher feedback
-</dt><dd></dd><dt>MODE_CTR - Counter mode
-</dt><dd></dd><dt>MODE_ECB - Electronic cookbook mode
-</dt><dd></dd><dt>MODE_OFB - Output feedback
-</dt><dd></dd><dt>MODE_PCBC - ignore this one for now :)
-</dt><dd></dd></dl><h2>See Also</h2>Crypt::CBC, <a rel="nofollow" HREF="http://www.csrc.nist.gov/encryption/aes/">http://www.csrc.nist.gov/encryption/aes/</a>
+</dt><dt>MODE_CFB - Cipher feedback
+</dt><dt>MODE_CTR - Counter mode
+</dt><dt>MODE_ECB - Electronic cookbook mode
+</dt><dt>MODE_OFB - Output feedback
+</dt><dt>MODE_PCBC - ignore this one for now :)
+</dt></dl><h2>See Also</h2>Crypt::CBC, <a rel="nofollow" HREF="http://www.csrc.nist.gov/encryption/aes/">http://www.csrc.nist.gov/encryption/aes/</a>
 <h2>Bugs</h2>Should EXPORT or EXPORT_OK the MODE constants.
 <h2>Author</h2>Currently maintained by brian d foy, <tt>&quot;&lt;bdfoy [at] cpan.org&gt;&quot;</tt>. 
 

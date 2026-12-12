@@ -17,18 +17,15 @@ description: "ansible-vault – manage encrypted ansible vars files (YAML)."
 <p> The password used with vault currently must be the same for all files you wish to use together at the same time.</p>
 <h2>COMMON OPTIONS</h2>
 <p> The following options are available to all sub-commands: </p>
-<p> <code>&#8211;vault-password-file=</code><i>FILE</i></p>
+<p> <code>--vault-password-file=</code><i>FILE</i></p>
 <dl>
-<dt>
-</dt><dd> A file containing the vault password to be used during the encryption/decryption steps. Be sure to keep this file secured if it is used. If the file is executable, it will be run and its standard output will be used as the password.</dd></dl>
-<p> <code>&#8211;new-vault-password-file=</code><i>FILE</i></p>
+<dd> A file containing the vault password to be used during the encryption/decryption steps. Be sure to keep this file secured if it is used. If the file is executable, it will be run and its standard output will be used as the password.</dd></dl>
+<p> <code>--new-vault-password-file=</code><i>FILE</i></p>
 <dl>
-<dt>
-</dt><dd> A file containing the new vault password to be used when rekeying a file. Be sure to keep this file secured if it is used. If the file is executable, it will be run and its standard output will be used as the password.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd> A file containing the new vault password to be used when rekeying a file. Be sure to keep this file secured if it is used. If the file is executable, it will be run and its standard output will be used as the password.</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show a help message related to the given sub-command.</dd></dl>
+<dd> Show a help message related to the given sub-command.</dd></dl>
 <p> If <i>&#8211;vault-password-file</i> is not supplied ansible-vault will automatically prompt for passwords as required.</p>
 <h2>CREATE</h2>
 <p> <code>$ ansible-vault create [options] FILE</code> </p>
@@ -45,17 +42,17 @@ description: "ansible-vault – manage encrypted ansible vars files (YAML)."
 <h2>ENCRYPT</h2>
 <p> <code>$ ansible-vault encrypt [options] FILE_1 [FILE_2, &#8230;, FILE_N]</code> </p>
 <p> The <code>encrypt</code> sub-command is used to encrypt pre-existing data files. As with the <code>rekey</code> command, you can specify multiple files in one command. </p>
-<p> The <code>encrypt</code> command accepts an <code>&#8211;output FILENAME</code> option to determine where encrypted output is stored. With this option, input is read from the (at most one) filename given on the command line; if no input file is given, input is read from stdin. Either the input or the output file may be given as <i>&#8211;</i> for stdin and stdout respectively. If neither input nor output file is given, the command acts as a filter, reading plaintext from stdin and writing it to stdout. </p>
+<p> The <code>encrypt</code> command accepts an <code>--output FILENAME</code> option to determine where encrypted output is stored. With this option, input is read from the (at most one) filename given on the command line; if no input file is given, input is read from stdin. Either the input or the output file may be given as <i>&#8211;</i> for stdin and stdout respectively. If neither input nor output file is given, the command acts as a filter, reading plaintext from stdin and writing it to stdout. </p>
 <p> Thus any of the following invocations can be used: </p>
 <p> <code>$ ansible-vault encrypt</code> </p>
-<p> <code>$ ansible-vault encrypt &#8211;output OUTFILE</code> </p>
-<p> <code>$ ansible-vault encrypt INFILE &#8211;output OUTFILE</code> </p>
-<p> <code>$ echo secret|ansible-vault encrypt &#8211;output OUTFILE</code> </p>
+<p> <code>$ ansible-vault encrypt --output OUTFILE</code> </p>
+<p> <code>$ ansible-vault encrypt INFILE --output OUTFILE</code> </p>
+<p> <code>$ echo secret|ansible-vault encrypt --output OUTFILE</code> </p>
 <p> Reading from stdin and writing only encrypted output is a good way to prevent sensitive data from ever hitting disk (either interactively or from a script).</p>
 <h2>DECRYPT</h2>
 <p> <code>$ ansible-vault decrypt [options] FILE_1 [FILE_2, &#8230;, FILE_N]</code> </p>
 <p> The <code>decrypt</code> sub-command is used to remove all encryption from data files. The files will be stored as plain-text YAML once again, so be sure that you do not run this command on data files with active passwords or other sensitive data. In most cases, users will want to use the <code>edit</code> sub-command to modify the files securely. </p>
-<p> As with <code>encrypt</code>, the <code>decrypt</code> subcommand also accepts the <code>&#8211;output FILENAME</code> option to specify where plaintext output is stored, and stdin/stdout is handled as described above.</p>
+<p> As with <code>encrypt</code>, the <code>decrypt</code> subcommand also accepts the <code>--output FILENAME</code> option to specify where plaintext output is stored, and stdin/stdout is handled as described above.</p>
 <h2>AUTHOR</h2>
 <p> Ansible was originally written by Michael DeHaan. See the AUTHORS file for a complete list of contributors.</p>
 <h2>COPYRIGHT</h2>

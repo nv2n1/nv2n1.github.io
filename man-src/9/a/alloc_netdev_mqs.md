@@ -4,6 +4,7 @@ name: "alloc_netdev_mqs"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-alloc_netdev_mqs/"
+description: "alloc_netdev_mqs - allocate network device"
 ---
 
 alloc_netdev_mqs - allocate network device
@@ -15,7 +16,7 @@ alloc_netdev_mqs - allocate network device
 <h2>Arguments</h2>
 
 <i>sizeof_priv</i>
-<dl><dd></dd><dd>size of private data to allocate space for</dd></dl>
+<dl><dd>size of private data to allocate space for</dd></dl>
  
 
  <i>name</i>

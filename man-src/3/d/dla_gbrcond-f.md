@@ -27,7 +27,7 @@ description: "dla_gbrcond.f –"
  is computed by computing scaling factors R such that
  diag(R)*A*op2(C) is row equilibrated and computing the standard
  infinity-norm condition number.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>TRANS</i> </dd>
@@ -89,7 +89,7 @@ description: "dla_gbrcond.f –"
 <p><i>IWORK</i> </p>
 <pre> IWORK is INTEGER array, dimension (N).
  Workspace.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

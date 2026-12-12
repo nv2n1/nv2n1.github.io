@@ -4,6 +4,7 @@ name: "lintiantagoverride"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintiantagoverride/"
+description: "Lintian::Tag::Override -- Representation of a Lintian Override"
 ---
 
 Lintian::Tag::Override -- Representation of a Lintian Override 
@@ -19,12 +20,12 @@ Lintian::Tag::Override -- Representation of a Lintian Override
  }</pre><h2>Description</h2>Represents a Lintian Override.
 <h2>Methods</h2><dl COMPACT><dt>Lintian::Tag::Override-&gt;new($tag, $data)
 </dt><dd>Creates a new override for <tt>$tag</tt>. <tt>$data</tt> should be a hashref with the following fields.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>arch
+</dd><dl COMPACT><dl COMPACT><dt>arch
 </dt><dd>Architectures this override applies too (not really used).
 </dd><dt>comments
 </dt><dd>A list of comments (each item is a separate line)
 </dd><dt>extra
-</dt><dd>The extra part of the override. If it contains a ``*'' is will considered a pattern.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt>$override-&gt;tag
+</dt><dd>The extra part of the override. If it contains a ``*'' is will considered a pattern.</dd></dl></dl><dl COMPACT></dl><dt>$override-&gt;tag
 </dt><dd>Returns the name of the tag.
 </dd><dt>$override-&gt;arch
 </dt><dd>Returns the architecture this tag applies to.

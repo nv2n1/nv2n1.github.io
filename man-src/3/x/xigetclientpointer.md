@@ -4,6 +4,7 @@ name: "xigetclientpointer"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xigetclientpointer/"
+description: "XISetClientPointer, XIGetClientPointer - set or get the ClientPointer device."
 ---
 
 XISetClientPointer, XIGetClientPointer - set or get the ClientPointer device. 

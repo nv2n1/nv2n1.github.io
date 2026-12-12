@@ -4,6 +4,7 @@ name: "ipcctl_pre_down_nolock"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ipcctl_pre_down_nolock/"
+description: "ipcctl_pre_down_nolock - retrieve an ipc and check permissions for some IPC_XXX cmd"
 ---
 
 ipcctl_pre_down_nolock - retrieve an ipc and check permissions for some IPC_XXX cmd
@@ -15,7 +16,7 @@ ipcctl_pre_down_nolock - retrieve an ipc and check permissions for some IPC_XXX 
 <h2>Arguments</h2>
 
 <i>ns</i>
-<dl><dd></dd><dd>ipc namespace</dd></dl>
+<dl><dd>ipc namespace</dd></dl>
  
 
  <i>ids</i>

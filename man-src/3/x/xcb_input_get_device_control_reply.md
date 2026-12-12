@@ -23,7 +23,7 @@ xcb_input_get_device_control_cookie_t xcb_input_get_device_control(xcb_connectio
 } <code>xcb_input_get_device_control_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_input_get_device_control_reply_t *<code>xcb_input_get_device_control_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_input_get_device_control_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_input_get_device_control_reply_t *<code>xcb_input_get_device_control_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_input_get_device_control_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <p>xcb_input_device_state_t *xcb_input_get_device_control_control (const xcb_input_get_device_control_request_t *reply)</p>
 <h2>Request Arguments</h2>

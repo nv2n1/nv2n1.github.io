@@ -4,6 +4,7 @@ name: "rdma_migrate_id"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_migrate_id/"
+description: "rdma_migrate_id - Move a communication identifer to a different event channel."
 ---
 
 rdma_migrate_id - Move a communication identifer to a different event channel.

@@ -12,7 +12,7 @@ description: "jstatd – Virtual Machine jstat Daemon"
 <h2>SYNOPSIS</h2>
 <pre>
 <code>jstatd [ </code><tt>options</tt><code> ]</code>
-<br>
+<br/>
 </pre>
 <h2>PARAMETERS</h2>
 <dl>
@@ -30,9 +30,9 @@ description: "jstatd – Virtual Machine jstat Daemon"
 <dl>
 <dt>-nr</dt>
 <dd> Do not attempt to create an internal RMI registry within the <i>jstatd</i> process when an existing RMI registry is not found.</dd>
-<dt>-p&nbsp;<wbr> port</dt>
+<dt>-p&nbsp; port</dt>
 <dd> Port number where the RMI registry is expected to be found, or, if not found, created if <i>-nr</i> is not specified.</dd>
-<dt>-n&nbsp;<wbr> rminame</dt>
+<dt>-n&nbsp; rminame</dt>
 <dd> Name to which the remote RMI object is bound in the RMI registry. The default name is <i>JStatRemoteHost</i>. If multiple <code>jstatd</code> servers are started on the same host, the name of the exported RMI object for each server can be made unique by specifying this option. However, doing so will require that the unique server name be included in the monitoring client&#8217;s <i>hostid</i> and <i>vmid</i> strings.</dd>
 <dt>-Joption</dt>
 <dd> Pass <i>option</i> to the <code>java</code> launcher called by <code>javac</code>. For example, <code>-J-Xms48m</code> sets the startup memory to 48 megabytes. It is a common convention for <code>-J</code> to pass options to the underlying VM executing applications written in Java.</dd></dl>
@@ -51,7 +51,7 @@ grant codebase "file:${java.home}/../lib/tools.jar"
 <p> To use this policy, copy the text into a file called <i>jstatd.all.policy</i> and run the <code>jstatd</code> server as follows: </p>
 <pre>
 <code>jstatd -J-Djava.security.policy=jstatd.all.policy</code>
-<br>
+<br/>
 </pre>
 <p> For sites with more restrictive security practices, it is possible to use a custom policy file to limit access to specific trusted hosts or networks, though such techniques are subject to IP addreess spoofing attacks. If your security concerns cannot be addressed with a customized policy file, then the safest action is to not run the <code>jstatd</code> server and use the <code>jstat</code> and <code>jps</code> tools locally. </p>
 <h2>REMOTE INTERFACE</h2>
@@ -101,4 +101,4 @@ jstatd -J-Djava.security.policy=all.policy -p 2020 -n AlternateJstatdServerName<
 <dt>o</dt>
 <dd> <i>rmiregistry</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/tools/index.html#rmi">http://docs.oracle.com/javase/7/docs/technotes/tools/index.html#rmi</a> &#8211; the Java Remote Object Registry</dd></dl>
 </dl>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

@@ -33,8 +33,7 @@ description: "ipq_set_mode — set the ip_queue queuing mode"
 <h2>DIAGNOSTICS</h2>
 <p> A relatively common failure may occur if the ip_queue module is not loaded. In this case, the following code excerpt: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 status = ipq_set_mode(h, IPQ_COPY_META, 0);
 if (status &lt; 0) {

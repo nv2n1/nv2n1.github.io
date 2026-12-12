@@ -27,8 +27,7 @@ description: "mhpath – print full pathnames of nmh messages and folders"
 <p> As part of a range designation that contains messages that do exist, message numbers less than the smallest, or greater than the highest, existing message in a folder are ignored. </p>
 <p> Examples: The current folder foo contains messages 3 5 6. Cur is 4. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 % mhpath
 /r/phyl/Mail/foo
@@ -63,8 +62,7 @@ mhpath: no messages in range 1-2
 </dd></dl>
 <p> <code>mhpath</code> is also useful in backquoted operations: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 % cd `mhpath +inbox`
 % echo `mhpath +`
@@ -73,16 +71,14 @@ mhpath: no messages in range 1-2
 </dd></dl>
 <p> Because <code>mhpath</code> expands and sorts [<i>msgs</i>]. the command </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 mv `mhpath 501 500`
 </pre>
 </dd></dl>
 <p> to will not move 501 to 500. Quite the reverse. But </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 mv `mhpath 501` `mhpath 500`
 </pre>

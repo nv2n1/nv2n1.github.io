@@ -5,6 +5,7 @@ name: "rcopy"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rcopy/"
+description: "rcopy - simple file copy over RDMA."
 ---
 
 rcopy - simple file copy over RDMA.
@@ -32,7 +33,7 @@ rcopy source server[:destination][-p port] rcopy[-p port]
 </dt><dd> An optional destination filename and path. If not given, the destination filename will match that of the source.
 </dd><dt>-p server_port
 </dt><dd> The server's port number.
-</dd><dt></dt></dl>
+</dd></dl>
 
 <h2>NOTES</h2>
 

@@ -13,8 +13,7 @@ description: "scsi_eh_finish_cmd – Handle a cmd that eh is finished with."
 <h2>Arguments</h2>
 <p><i>scmd</i></p>
 <dl>
-<dd>
-</dd><dd>Original SCSI cmd that eh has finished.</dd></dl>
+<dd>Original SCSI cmd that eh has finished.</dd></dl>
 <p> <i>done_q</i></p>
 <dl>
 <dd>Queue for processed commands.</dd></dl>

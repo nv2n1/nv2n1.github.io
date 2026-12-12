@@ -4,6 +4,7 @@ name: "stdexperimentalrangesintegral"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesintegral/"
+description: "std::experimental::ranges::Integral - std::experimental::ranges::Integral"
 ---
 
 std::experimental::ranges::Integral - std::experimental::ranges::Integral
@@ -19,5 +20,5 @@ There need not be any subsumption relationship between Integral&lt;T&gt; and std
 <h2>See also</h2>
 
 is_integral checks if a type is an integral type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

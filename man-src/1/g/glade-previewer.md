@@ -17,26 +17,21 @@ description: "glade-previewer – Preview glade user interface definitions"
 <dd>is a tool that can load and display a User Interface that has been defined with glade. glade itself uses glade-previewer, but it can also be used as a standalone utility.</dd>
 <h2>OPTIONS</h2>
 <p> The following options can be specified: </p>
-<p> <code>-f FILENAME</code>, <code>&#8211;filename=FILENAME</code></p>
+<p> <code>-f FILENAME</code>, <code>--filename=FILENAME</code></p>
 <dl>
-<dt>
-</dt><dd> Name of the file to preview.</dd></dl>
-<p> <code>-t TOPLEVEL</code>, <code>&#8211;toplevel=TOPLEVEL</code></p>
+<dd> Name of the file to preview.</dd></dl>
+<p> <code>-t TOPLEVEL</code>, <code>--toplevel=TOPLEVEL</code></p>
 <dl>
-<dt>
-</dt><dd> Name of the toplevel to preview.</dd></dl>
-<p> <code>-l</code>, <code>&#8211;listen</code></p>
+<dd> Name of the toplevel to preview.</dd></dl>
+<p> <code>-l</code>, <code>--listen</code></p>
 <dl>
-<dt>
-</dt><dd> Listen on standard input.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<dd> Listen on standard input.</dd></dl>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Output version information and exit.</dd></dl>
-<p> <code>&#8211;display=DISPLAY</code></p>
+<dd> Output version information and exit.</dd></dl>
+<p> <code>--display=DISPLAY</code></p>
 <dl>
-<dt>
-</dt><dd> X display to use.</dd></dl>
-<p> One of the <code>&#8211;filename</code> or <code>&#8211;listen</code> options has to be specified.</p>
+<dd> X display to use.</dd></dl>
+<p> One of the <code>--filename</code> or <code>--listen</code> options has to be specified.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-glade/">glade</a></code>(1) </p>

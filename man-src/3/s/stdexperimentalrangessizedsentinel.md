@@ -4,6 +4,7 @@ name: "stdexperimentalrangessizedsentinel"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangessizedsentinel/"
+description: "std::experimental::ranges::SizedSentinel - std::experimental::ranges::SizedSentinel"
 ---
 
 std::experimental::ranges::SizedSentinel - std::experimental::ranges::SizedSentinel

@@ -4,6 +4,7 @@ name: "firstaidkit-plugin"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-firstaidkit-plugin/"
+description: "firstaidkit-plugin(1) Linux manual page"
 ---
 
 <h2>NAME firstaidkit-plugins</h2>
@@ -54,20 +55,20 @@ url: "/docs/linux/man/1-firstaidkit-plugin/"
 <p> A plugin for the FirstAidKit must inherit from the pyfirstaidkit.Plugin class. It must also implement the mandatory plugin steps. The pyfirstaidkit.Plugin parent will provide a default flow that will use the functions defined by the plugin developer. Moreover, for the mandatory steps, the plugin developer must guarantee that the function will return a valid return class (see &quot;Return Values section&quot;). In other words, the function must return one of the possible return classes included in the default flow. Each plugin must have the get_plugin method in order to actually be seen by the firstaidkit backend. </p>
 <h2>Class Attributes:</h2>
 <p> This is how the diagnose and fix flows are coded in the backend plugin system.<br/>
-&nbsp;<wbr>flows[&quot;diagnose&quot;]&nbsp;<wbr>=&nbsp;<wbr>Flow({<br/>
-initial&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:&nbsp;<wbr>{Return:&nbsp;<wbr>&quot;prepare&quot;},<br/>
-&quot;prepare&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:&nbsp;<wbr>{ReturnSuccess:&nbsp;<wbr>&quot;diagnose&quot;, None:&nbsp;<wbr>&quot;clean&quot;},<br/>
-&quot;diagnose&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:&nbsp;<wbr>{ReturnSuccess:&nbsp;<wbr>&quot;clean&quot;, ReturnFailure:&nbsp;<wbr>&quot;clean&quot;, None:&nbsp;<wbr>&quot;clean&quot;},<br/>
-&quot;clean&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:&nbsp;<wbr>{ReturnSuccess: final, ReturnFailure: final, None: final}<br/>
+&nbsp;flows[&quot;diagnose&quot;]&nbsp;=&nbsp;Flow({<br/>
+initial&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;{Return:&nbsp;&quot;prepare&quot;},<br/>
+&quot;prepare&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;{ReturnSuccess:&nbsp;&quot;diagnose&quot;, None:&nbsp;&quot;clean&quot;},<br/>
+&quot;diagnose&quot;&nbsp;&nbsp;&nbsp;:&nbsp;{ReturnSuccess:&nbsp;&quot;clean&quot;, ReturnFailure:&nbsp;&quot;clean&quot;, None:&nbsp;&quot;clean&quot;},<br/>
+&quot;clean&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;{ReturnSuccess: final, ReturnFailure: final, None: final}<br/>
 }, description=&quot;The default, fully automated, diagnose sequence&quot;) </p>
-<p>&nbsp;<wbr>flows[&quot;fix&quot;]&nbsp;<wbr>=&nbsp;<wbr>Flow({<br/>
-initial&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:&nbsp;<wbr>{Return:&nbsp;<wbr>&quot;prepare&quot;},<br/>
-&quot;prepare&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:&nbsp;<wbr>{ReturnSuccess:&nbsp;<wbr>&quot;diagnose&quot;, None:&nbsp;<wbr>&quot;clean&quot;},<br/>
-&quot;diagnose&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:&nbsp;<wbr>{ReturnSuccess:&nbsp;<wbr>&quot;clean&quot;, ReturnFailure:&nbsp;<wbr>&quot;backup&quot;, None:&nbsp;<wbr>&quot;clean&quot;},<br/>
-&quot;backup&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:&nbsp;<wbr>{ReturnSuccess:&nbsp;<wbr>&quot;fix&quot;, ReturnFailure:&nbsp;<wbr>&quot;clean&quot;, None:&nbsp;<wbr>&quot;clean&quot;},<br/>
-&quot;fix&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:&nbsp;<wbr>{ReturnSuccess:&nbsp;<wbr>&quot;clean&quot;, ReturnFailure:&nbsp;<wbr>&quot;restore&quot;, None:&nbsp;<wbr>&quot;restore&quot;},<br/>
-&quot;restore&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:&nbsp;<wbr>{ReturnSuccess:&nbsp;<wbr>&quot;clean&quot;, ReturnFailure:&nbsp;<wbr>&quot;clean&quot;, None:&nbsp;<wbr>&quot;clean&quot;},<br/>
-&quot;clean&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:&nbsp;<wbr>{ReturnSuccess: final, ReturnFailure: final, None: final}<br/>
+<p>&nbsp;flows[&quot;fix&quot;]&nbsp;=&nbsp;Flow({<br/>
+initial&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;{Return:&nbsp;&quot;prepare&quot;},<br/>
+&quot;prepare&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;{ReturnSuccess:&nbsp;&quot;diagnose&quot;, None:&nbsp;&quot;clean&quot;},<br/>
+&quot;diagnose&quot;&nbsp;&nbsp;&nbsp;:&nbsp;{ReturnSuccess:&nbsp;&quot;clean&quot;, ReturnFailure:&nbsp;&quot;backup&quot;, None:&nbsp;&quot;clean&quot;},<br/>
+&quot;backup&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;{ReturnSuccess:&nbsp;&quot;fix&quot;, ReturnFailure:&nbsp;&quot;clean&quot;, None:&nbsp;&quot;clean&quot;},<br/>
+&quot;fix&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;{ReturnSuccess:&nbsp;&quot;clean&quot;, ReturnFailure:&nbsp;&quot;restore&quot;, None:&nbsp;&quot;restore&quot;},<br/>
+&quot;restore&quot;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;{ReturnSuccess:&nbsp;&quot;clean&quot;, ReturnFailure:&nbsp;&quot;clean&quot;, None:&nbsp;&quot;clean&quot;},<br/>
+&quot;clean&quot;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;{ReturnSuccess: final, ReturnFailure: final, None: final}<br/>
 }, description=&quot;The default, fully automated, fixing sequence&quot;) </p>
 <p> Other important class attributes are: name, version, author and description. They are selfexplanatory. </p>
 <h2>Class Methods:</h2>
@@ -100,24 +101,24 @@ initial&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:&nbsp;
 <dl>
 <dt>Flow description (Example 1):</dt>
 <dd> Consider the following flow and its dictionary:<br/>
-&nbsp;<wbr>start-&gt;fix-&gt;end<br/>
-&nbsp;<wbr>dict&nbsp;<wbr>=&nbsp;<wbr>{&nbsp;<wbr>start:fix,&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>fix:end<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>} </dd>
+&nbsp;start-&gt;fix-&gt;end<br/>
+&nbsp;dict&nbsp;=&nbsp;{&nbsp;start:fix,&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fix:end<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} </dd>
 <dt>Flow description (Example 2):</dt>
 <dd> Consider the following flow and its dictionary:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>,&gt;end<br/>
-&nbsp;<wbr>start-&gt;diagnose<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>`&gt;fix-&gt;end<br/>
-&nbsp;<wbr>dict&nbsp;<wbr>=&nbsp;<wbr>{&nbsp;<wbr>start:diagnose,&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>diagnose:{&quot;goodSys&quot;:end,&quot;badSys&quot;:fix},&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>fix:end&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>} </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;,&gt;end<br/>
+&nbsp;start-&gt;diagnose<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`&gt;fix-&gt;end<br/>
+&nbsp;dict&nbsp;=&nbsp;{&nbsp;start:diagnose,&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;diagnose:{&quot;goodSys&quot;:end,&quot;badSys&quot;:fix},&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fix:end&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} </dd>
 <p> This flow has a conditional after the diagnose function. If diagnose results in a corrupt state of the system, then the plugin proceeds with fix. If all is good in the system, then the flow end. Note that the next step in the diagnose case is defined buy whatever diagnose returned. </p>
 <dt>Adding a flow (Example 3):</dt>
 <dd> class MyPlugin(Plugin):<br/>
-&nbsp;<wbr>flows&nbsp;<wbr>=&nbsp;<wbr>Flow.init(Plugin)<br/>
-&nbsp;<wbr>flows[&quot;myflow&quot;]&nbsp;<wbr>=&nbsp;<wbr>Flow({flow rules}, description=&quot;&quot;) </dd>
+&nbsp;flows&nbsp;=&nbsp;Flow.init(Plugin)<br/>
+&nbsp;flows[&quot;myflow&quot;]&nbsp;=&nbsp;Flow({flow rules}, description=&quot;&quot;) </dd>
 </dl>
 <h2>SEE ALSO</h2>
 <p> firstaidkit-reporting manpage firstaidkit-backup manpage <a rel="nofollow" href="http://fedorahosted.org/firstaidkit">http://fedorahosted.org/firstaidkit</a> </p>

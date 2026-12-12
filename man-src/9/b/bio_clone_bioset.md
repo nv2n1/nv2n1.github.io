@@ -4,6 +4,7 @@ name: "bio_clone_bioset"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bio_clone_bioset/"
+description: "bio_clone_bioset - clone a bio"
 ---
 
 bio_clone_bioset - clone a bio
@@ -15,7 +16,7 @@ bio_clone_bioset - clone a bio
 <h2>Arguments</h2>
 
 <i>bio_src</i>
-<dl><dd></dd><dd>bio to clone</dd></dl>
+<dl><dd>bio to clone</dd></dl>
  
 
  <i>gfp_mask</i>

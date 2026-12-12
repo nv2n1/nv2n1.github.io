@@ -4,6 +4,7 @@ name: "ncl_velvec"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_velvec/"
+description: "VELVEC - A older version of the Vectors utility, now a front-end to VELVCT. It is identical to the VELVCT call except that there is no LENGTH parameter to..."
 ---
 
 VELVEC - A older version of the Vectors utility, now a front-end to VELVCT. It is identical to the VELVCT call except that there is no LENGTH parameter to allow adjustment of the realized length of the maximum vector magnitude.
@@ -22,9 +23,9 @@ VELVEC is obsolete, and is supported only to provide compatibility with old NCAR
 
  void c_velvec(float *u, int lu, float *v, int lv, int m, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int n, float flo, float hi, int nset, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int n, float flo, float hi, int nset, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int ispv, float&nbsp;<wbr>*spv)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int ispv, float&nbsp;*spv)
 
 <h2>Description</h2>
 

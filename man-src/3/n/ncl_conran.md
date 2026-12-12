@@ -4,6 +4,7 @@ name: "ncl_conran"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_conran/"
+description: "CONRAN - draws a two dimensional contour map from irregularly distributed data. The contour lines may be smoothed."
 ---
 
 CONRAN - draws a two dimensional contour map from irregularly distributed data. The contour lines may be smoothed. 

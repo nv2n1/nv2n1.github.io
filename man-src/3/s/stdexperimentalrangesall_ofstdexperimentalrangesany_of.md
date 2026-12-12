@@ -16,7 +16,7 @@ ranges::identity,
 IndirectUnaryPredicate&lt;projected&lt;I, Proj&gt;&gt; Pred &gt;
 bool all_of( I first, S last, Pred pred, Proj proj = Proj{} );
 template&lt; InputRange R, class Proj = ranges::identity,</code></pre>
-<p>IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt;&nbsp;<wbr>Pred&nbsp;<wbr>&nbsp;<wbr><code>(2)</code>&nbsp;<wbr>(ranges TS)<br/>
+<p>IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt;&nbsp;Pred&nbsp;&nbsp;<code>(2)</code>&nbsp;(ranges TS)<br/>
 &gt; bool all_of( R&amp;&amp; r, Pred pred, Proj proj = Proj{} );</p>
 <p>template&lt; InputIterator I, Sentinel&lt;I&gt; S, class Proj =</p>
 <p>ranges::identity,<br/>
@@ -24,60 +24,60 @@ template&lt; InputRange R, class Proj = ranges::identity,</code></pre>
 <p>IndirectUnaryPredicate&lt;projected&lt;I, Proj&gt;&gt; Pred &gt;<br/>
 bool any_of( I first, S last, Pred pred, Proj proj = Proj{} );</p>
 <p>template&lt; InputRange R, class Proj = ranges::identity,<br/>
-IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt;&nbsp;<wbr>Pred&nbsp;<wbr>&nbsp;<wbr><code>(4)</code>&nbsp;<wbr>(ranges TS)<br/>
+IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt;&nbsp;Pred&nbsp;&nbsp;<code>(4)</code>&nbsp;(ranges TS)<br/>
 &gt; bool any_of( R&amp;&amp; r, Pred pred, Proj proj = Proj{} );</p>
 <p>template&lt; InputIterator I, Sentinel&lt;I&gt; S, class Proj = identity,<br/>
-IndirectUnaryPredicate&lt;projected&lt;I, Proj&gt;&gt;&nbsp;<wbr>Pred&nbsp;<wbr>&gt;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>(5)</code>&nbsp;<wbr>(ranges TS) bool none_of( I first, S last, Pred pred, Proj proj = Proj{} );</p>
+IndirectUnaryPredicate&lt;projected&lt;I, Proj&gt;&gt;&nbsp;Pred&nbsp;&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>(5)</code>&nbsp;(ranges TS) bool none_of( I first, S last, Pred pred, Proj proj = Proj{} );</p>
 <p>template&lt; InputRange R, class Proj = ranges::identity,<br/>
-IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt;&nbsp;<wbr>Pred&nbsp;<wbr>&nbsp;<wbr><code>(6)</code>&nbsp;<wbr>(ranges TS)<br/>
+IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt;&nbsp;Pred&nbsp;&nbsp;<code>(6)</code>&nbsp;(ranges TS)<br/>
 &gt; bool none_of( R&amp;&amp; r, Pred pred, Proj proj = Proj{} );<br/>
-1)&nbsp;<wbr>Checks if unary predicate pred returns true for all elements in the range&nbsp;<wbr>[first,<br/>
+1)&nbsp;Checks if unary predicate pred returns true for all elements in the range&nbsp;[first,<br/>
 last).<br/>
-3)&nbsp;<wbr>Checks if unary predicate pred returns true for at least one element in the range<br/>
+3)&nbsp;Checks if unary predicate pred returns true for at least one element in the range<br/>
 [first, last).<br/>
-5)&nbsp;<wbr>Checks if unary predicate pred returns true for no elements in the range&nbsp;<wbr>[first,<br/>
+5)&nbsp;Checks if unary predicate pred returns true for no elements in the range&nbsp;[first,<br/>
 last).<br/>
-2,4,6)&nbsp;<wbr>Same as&nbsp;<wbr>(1,3,5), but uses r as the source range, as if using ranges::begin(r)<br/>
-as first and ranges::end(r)&nbsp;<wbr>as last.<br/>
+2,4,6)&nbsp;Same as&nbsp;(1,3,5), but uses r as the source range, as if using ranges::begin(r)<br/>
+as first and ranges::end(r)&nbsp;as last.<br/>
 Notwithstanding the declarations depicted above, the actual number and order of<br/>
 template parameters for algorithm declarations is unspecified. Thus, if explicit<br/>
 template arguments are used when calling an algorithm, the program is probably<br/>
 non-portable. </p>
 <h2>Parameters</h2>
 <p>first, last &#8211; the range of the elements to examine<br/>
-r&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; the range of the elements to examine<br/>
-pred&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; predicate to apply to the projected elements<br/>
-proj&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; projection to apply to the elements</p>
+r&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; the range of the elements to examine<br/>
+pred&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; predicate to apply to the projected elements<br/>
+proj&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; projection to apply to the elements</p>
 <h2>Return value</h2>
-<p>1-2)&nbsp;<wbr>true if pred returns true for all elements in the range, false otherwise.<br/>
+<p>1-2)&nbsp;true if pred returns true for all elements in the range, false otherwise.<br/>
 Returns true if the range is empty.<br/>
-3-4)&nbsp;<wbr>true if pred returns true for at least one element in the range, false<br/>
+3-4)&nbsp;true if pred returns true for at least one element in the range, false<br/>
 otherwise. Returns false if the range is empty.<br/>
-5-6)&nbsp;<wbr>true if pred returns true for no elements in the range, false otherwise.<br/>
+5-6)&nbsp;true if pred returns true for no elements in the range, false otherwise.<br/>
 Returns true if the range is empty. </p>
 <h2>Complexity</h2>
-<p>1-6)&nbsp;<wbr>At most last &#8211; first applications of the predicate and last &#8211; first<br/>
+<p>1-6)&nbsp;At most last &#8211; first applications of the predicate and last &#8211; first<br/>
 applications of the projection.</p>
 <h2>Possible implementation</h2>
 <h2>First version</h2>
 <p>template&lt; InputIterator I, Sentinel&lt;I&gt; S, class Proj = ranges::identity,<br/>
-&nbsp;<wbr>IndirectUnaryPredicate&lt;projected&lt;I, Proj&gt;&gt;&nbsp;<wbr>Pred&nbsp;<wbr>&gt; bool all_of( I first, S last, Pred pred, Proj proj = Proj{} ) {<br/>
-return ranges::find_if_not(first, last, std::ref(pred), std::ref(proj))&nbsp;<wbr>==&nbsp;<wbr>last; } </p>
+&nbsp;IndirectUnaryPredicate&lt;projected&lt;I, Proj&gt;&gt;&nbsp;Pred&nbsp;&gt; bool all_of( I first, S last, Pred pred, Proj proj = Proj{} ) {<br/>
+return ranges::find_if_not(first, last, std::ref(pred), std::ref(proj))&nbsp;==&nbsp;last; } </p>
 <p> template&lt; InputRange R, class Proj = ranges::identity,<br/>
-&nbsp;<wbr>IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt;&nbsp;<wbr>Pred&nbsp;<wbr>&gt; bool all_of( R&amp;&amp; r, Pred pred, Proj proj = Proj{} ) {<br/>
+&nbsp;IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt;&nbsp;Pred&nbsp;&gt; bool all_of( R&amp;&amp; r, Pred pred, Proj proj = Proj{} ) {<br/>
 return ranges::all_of(ranges::begin(r), ranges::end(r), std::ref(pred), std::ref(proj)); }</p>
 <h2>Second version</h2>
 <p>template&lt; InputIterator I, Sentinel&lt;I&gt; S, class Proj = ranges::identity,<br/>
-&nbsp;<wbr>IndirectUnaryPredicate&lt;projected&lt;I, Proj&gt;&gt;&nbsp;<wbr>Pred&nbsp;<wbr>&gt; bool any_of( I first, S last, Pred pred, Proj proj = Proj{} ) {<br/>
-return ranges::find_if(first, last, std::ref(pred), std::ref(proj))&nbsp;<wbr>!=&nbsp;<wbr>last; } </p>
+&nbsp;IndirectUnaryPredicate&lt;projected&lt;I, Proj&gt;&gt;&nbsp;Pred&nbsp;&gt; bool any_of( I first, S last, Pred pred, Proj proj = Proj{} ) {<br/>
+return ranges::find_if(first, last, std::ref(pred), std::ref(proj))&nbsp;!=&nbsp;last; } </p>
 <p> template&lt; InputRange R, class Proj = ranges::identity,<br/>
-IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt;&nbsp;<wbr>Pred&nbsp;<wbr>&gt; bool any_of( R&amp;&amp; r, Pred pred, Proj proj = Proj{} ) {<br/>
+IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt;&nbsp;Pred&nbsp;&gt; bool any_of( R&amp;&amp; r, Pred pred, Proj proj = Proj{} ) {<br/>
 return ranges::any_of(ranges::begin(r), ranges::end(r), std::ref(pred), std::ref(proj)); }<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Third version template&lt; InputIterator I, Sentinel&lt;I&gt; S, class Proj = identity,<br/>
-&nbsp;<wbr>IndirectUnaryPredicate&lt;projected&lt;I, Proj&gt;&gt;&nbsp;<wbr>Pred&nbsp;<wbr>&gt; bool none_of( I first, S last, Pred pred, Proj proj = Proj{} ) {<br/>
-return ranges::find_if(first, last, std::ref(pred), std::ref(proj))&nbsp;<wbr>==&nbsp;<wbr>last; } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Third version template&lt; InputIterator I, Sentinel&lt;I&gt; S, class Proj = identity,<br/>
+&nbsp;IndirectUnaryPredicate&lt;projected&lt;I, Proj&gt;&gt;&nbsp;Pred&nbsp;&gt; bool none_of( I first, S last, Pred pred, Proj proj = Proj{} ) {<br/>
+return ranges::find_if(first, last, std::ref(pred), std::ref(proj))&nbsp;==&nbsp;last; } </p>
 <p> template&lt; InputRange R, class Proj = ranges::identity,<br/>
-&nbsp;<wbr>IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt;&nbsp;<wbr>Pred&nbsp;<wbr>&gt; bool none_of( R&amp;&amp; r, Pred pred, Proj proj = Proj{} ) {<br/>
+&nbsp;IndirectUnaryPredicate&lt;projected&lt;ranges::iterator_t&lt;R&gt;, Proj&gt;&gt;&nbsp;Pred&nbsp;&gt; bool none_of( R&amp;&amp; r, Pred pred, Proj proj = Proj{} ) {<br/>
 return ranges::none_of(ranges::begin(r), ranges::end(r), std::ref(pred), std::ref(proj)); }</p>
 <h2>Example</h2>
 <p>// Run this code </p>
@@ -123,14 +123,14 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>Among the numbers: 2 4 6 8 10 12 14 16 18 20<br/>
-&nbsp;<wbr>All numbers are even<br/>
-&nbsp;<wbr>None of them are odd<br/>
-&nbsp;<wbr>At least one number is divisible by 7</p>
+<p>&nbsp;Among the numbers: 2 4 6 8 10 12 14 16 18 20<br/>
+&nbsp;All numbers are even<br/>
+&nbsp;None of them are odd<br/>
+&nbsp;At least one number is divisible by 7</p>
 <h2>See also</h2>
 <p>all_of<br/>
-any_of&nbsp;<wbr>&nbsp;<wbr>checks if a predicate is true for all, any or none of the elements in a<br/>
+any_of&nbsp;&nbsp;checks if a predicate is true for all, any or none of the elements in a<br/>
 none_of range<br/>
-<i>(C++11)</i>&nbsp;<wbr><i>(function template)</i><br/>
+<i>(C++11)</i>&nbsp;<i>(function template)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

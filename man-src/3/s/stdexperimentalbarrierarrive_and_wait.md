@@ -4,6 +4,7 @@ name: "stdexperimentalbarrierarrive_and_wait"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalbarrierarrive_and_wait/"
+description: "std::experimental::barrier::arrive_and_wait - std::experimental::barrier::arrive_and_wait"
 ---
 
 std::experimental::barrier::arrive_and_wait - std::experimental::barrier::arrive_and_wait
@@ -28,5 +29,5 @@ Throws nothing.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;arrive at the synchronization point and remove the current thread from the set of participating threads 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;arrive at the synchronization point and remove the current thread from the set of participating threads 
 arrive_and_drop <i>(public member function)</i> 

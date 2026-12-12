@@ -212,7 +212,7 @@ description: "mrtg-reference – MRTG 2.17.4 configuration reference"
 <p> The RunAsDaemon keyword enables daemon mode operation. The purpose of daemon mode is that MRTG is launched once and not repeatedly (as it is with cron). This behavior saves computing resourses as loading and parsing of configuration files happens only once on startup, and if the configuration file is modified. </p>
 <p> Using daemon mode MRTG itself is responible for timing the measurement intervals. Therfore its important to set the Interval keyword to an apropiate value. </p>
 <p> Note that when using daemon mode MRTG should no longer be started from cron as each new process runs forever. Instead MRTG should be started from the command prompt or by a system startup script. </p>
-<p> If you want mrtg to run under a particular user and group (it is not recomended to run MRTG as root) then you can use the <code>&#8211;user=</code><i>user_name</i> and <code>&#8211;group=</code><i>group_name</i> options on the mrtg commandline. </p>
+<p> If you want mrtg to run under a particular user and group (it is not recomended to run MRTG as root) then you can use the <code>--user=</code><i>user_name</i> and <code>--group=</code><i>group_name</i> options on the mrtg commandline. </p>
 <pre>
  mrtg --user=mrtg_user --group=mrtg_group mrtg.cfg
 </pre>
@@ -273,14 +273,14 @@ sub Length2Int
 <dd> As an alternative to SNMPv2c, SNMPv3 provides access to the ifHC* counters, along with encryption. Not all devices support SNMPv3, and you will also need the perl Net::SNMP library in order to use it. It is recommended that cfgmaker be used to generate configurations involving SNMPv3, as it will check if the Net::SNMP library is loadable, and will switch to SNMPv2c if v3 is unavailable. </dd>
 <p> SNMP v3 requires additional authentication parameters, passed using the SnmpOptions[] per-target keyword. </p>
 <p> Example:<br/>
-&nbsp;<wbr>&nbsp;<wbr>Target[myrouter]: 2:router1:::::3<br/>
-&nbsp;<wbr>&nbsp;<wbr>SnmpOptions[myrouter]: username=&gt;&#8217;user1&#8242;</p>
+&nbsp;&nbsp;Target[myrouter]: 2:router1:::::3<br/>
+&nbsp;&nbsp;SnmpOptions[myrouter]: username=&gt;&#8217;user1&#8242;</p>
 <dt>noHC</dt>
 <dd> Not all routers that support SNMPv2 or SNMPv3 provide the ifHC* counters on every interface. The noHC[] per-target keyword signals that the low-speed counters ifInOctets and ifOutOctets should be queried instead. cfgmaker will automatically insert this tag if SNMPv2 or SNMPv3 is specified but the ifHC* counters are unavailable. </dd>
 <p> Example:<br/>
-&nbsp;<wbr>&nbsp;<wbr>Target[myrouter]:&nbsp;<wbr>#Bri0:router1:::::3<br/>
-&nbsp;<wbr>&nbsp;<wbr>SnmpOptions[myrouter]: username=&gt;&#8217;user1&#8242;<br/>
-&nbsp;<wbr>&nbsp;<wbr>noHC[myrouter]: yes</p>
+&nbsp;&nbsp;Target[myrouter]:&nbsp;#Bri0:router1:::::3<br/>
+&nbsp;&nbsp;SnmpOptions[myrouter]: username=&gt;&#8217;user1&#8242;<br/>
+&nbsp;&nbsp;noHC[myrouter]: yes</p>
 <dt>Reversing</dt>
 <dd> Sometimes you are sitting on the wrong side of the link, and you would like to have mrtg report Incoming traffic as Outgoing and vice versa. This can be achieved by adding the &#8216;-&#8216; sign in front of the &#8220;Target&#8221; description. It flips the incoming and outgoing traffic rates. </dd>
 <p> Example: </p>
@@ -308,19 +308,19 @@ sub Length2Int
 <dt>Interface by IP</dt>
 <dd> Sometimes SNMP interface index can change, like when new interfaces are added or removed. This can cause all Target entries in your config file to become offset, causing MRTG to graphs wrong instances etc. MRTG supports IP address instead of ifindex in target definition. Then MRTG will query snmp device and try to map IP address to the current ifindex. You can use IP addresses in every type of target definition by adding IP address of the numbered interface after OID and separation char &#8216;/&#8217;. </dd>
 <p> Make sure that the given IP address is used on your same target router, especially when graphing two different OIDs and/or interface split by &#8216;&amp;&#8217; delimiter. </p>
-<p> You can tell cfgmaker to generate such references with the option <code>&#8211;ifref=ip</code>. </p>
+<p> You can tell cfgmaker to generate such references with the option <code>--ifref=ip</code>. </p>
 <p> Example: </p>
 <p>Target[myrouter] : / 1.2.3.4 : public[at] wellfleet &#8211; fddi.domain Target[ezci] : &#8211; / 1.2.3.4 : public[at] ezci &#8211; ether.domain Target[myrouter] : ifInErrors / 1.2.3.4 &amp; ifOutErrors / 1.2.3.4 : public[at] myrouter</p>
 <dt>Interface by Description</dt>
 <dd> If you can not use IP addresses you might want to use the interface names. This works similar to the IP address aproach except that the prefix to use is a \ instead of a / </dd>
-<p> You can tell cfgmaker to generate such references with the option <code>&#8211;ifref=descr</code>. </p>
+<p> You can tell cfgmaker to generate such references with the option <code>--ifref=descr</code>. </p>
 <p> Example: </p>
 <p>Target[myrouter] : \My &#8211; Interface2 : public[at] wellfleet &#8211; fddi.domain Target[ezci] : -\My &#8211; Interface2 : public[at] ezci &#8211; ether.domain Target[myrouter] : ifInErrors\My &#8211; If2 &amp;ifOutErrors\My &#8211; If3 : public[at] myrouter</p>
 <p> If your description contains a &#8220;&amp;&#8221;, a &#8220;:&#8221;, a &#8220;@&#8221; or a &#8220; &#8221; you can include them but you must escape with a backlash: </p>
 <p>Target[myrouter] : un\:\ ney\&amp;ddd : public[at] hello.router</p>
 <dt>Interface by Name</dt>
 <dd> This is the only sensible way to reference the interfaces of your switches. </dd>
-<p> You can tell cfgmaker to generate such references with the option <code>&#8211;ifref=name</code>. </p>
+<p> You can tell cfgmaker to generate such references with the option <code>--ifref=name</code>. </p>
 <p> Example: </p>
 <p>Target[myrouter] : #2 / 11 : public[at] wellfleet &#8211; fddi.domain Target[ezci] : -#2 / 11 : public[at] ezci &#8211; ether.domain Target[myrouter] : ifInErrors #3 / 7 &amp; ifOutErrors #3 / 7 : public[at] myrouter</p>
 <p> If your description contains a &#8220;&amp;&#8221;, a &#8220;:&#8221;, a &#8220;@&#8221; or a &#8220; &#8221; you can include them but you must escape with a backlash: </p>
@@ -329,13 +329,13 @@ sub Length2Int
 <dt>Interface by Ethernet Address</dt>
 <dd> When the SNMP interface index changes, you can key that interface by its &#8216;Physical Address&#8217;, sometimes called a &#8216;hard address&#8217;, which is the SNMP variable &#8216;ifPhysAddress&#8217;. Internally, MRTG matches the Physical Address from the *.cfg file to its current index, and then uses that index for the rest of the session. </dd>
 <p> You can use the Physical Address in every type of target definition by adding the Physical Address after the OID and the separation char &#8216;!&#8217; (analogous to the IP address option). The Physical address is specified as &#8216;-&#8216; delimited octets, such as &#8220;0a-0-f1-5-23-18&#8221; (omit the double quotes). Note that some routers use the same Hardware Ethernet Address for all of their Interfaces which prevents unique interface identification. Mrtg will notice such problems and alert you. </p>
-<p> You can tell cfgmaker to generate configuration files with hardware ethernet address references by using the option <code>&#8211;ifref=eth</code>. </p>
+<p> You can tell cfgmaker to generate configuration files with hardware ethernet address references by using the option <code>--ifref=eth</code>. </p>
 <p> Example: </p>
 <p>Target[myrouter] : !0a &#8211; 0b &#8211; 0c &#8211; 0d : public[at] wellfleet &#8211; fddi.domain Target[ezci] : -!0 &#8211; f &#8211; bb &#8211; 05 &#8211; 71 &#8211; 22 : public[at] ezci &#8211; ether.domain Target[myrouter] : 1.3.6.1.2.1.2.2.1.14 !0a &#8211; 00 &#8211; 10 &#8211; 23 &#8211; 44 &#8211; 51 &amp; *BREAK * 1.3.6.1.2.1.2.2.1.14 !0a &#8211; 00 &#8211; 10 &#8211; 23 &#8211; 44 &#8211; 51 : public[at] myrouter Target[myrouter] : ifInErrors !0a &#8211; 00 &#8211; 10 &#8211; 23 &#8211; 44 &#8211; 51 &amp; *BREAK * ifOutErrors !0a &#8211; 00 &#8211; 10 &#8211; 23 &#8211; 44 &#8211; 51 : public[at] myrouter</p>
 <p> Join the lines at *BREAK* &#8230;</p>
 <dt>Interface by Type</dt>
 <dd> It seems that there are devices that try to defy all monitoring efforts: the interesting interfaces have neither ifName nor a constant ifDescr not to mention a persistent ifIndex. The only way to get a constant mapping is by looking at the interface type, because the interface you are interested in is unique in the device you are looking at &#8230; </dd>
-<p> You can tell cfgmaker to generate such references with the option <code>&#8211;ifref=type</code>. </p>
+<p> You can tell cfgmaker to generate such references with the option <code>--ifref=type</code>. </p>
 <p> Example: </p>
 <p>Target[myrouter] : % 13 : public[at] wellfleet &#8211; fddi.domain Target[ezci] : &#8211; % 13 : public[at] ezci &#8211; ether.domain Target[myrouter] : ifInErrors % 13 &amp; ifOutErrors % 14 : public[at] myrouter</p>
 <dt>Extended positioning of ifIndex</dt>
@@ -384,8 +384,7 @@ sub Length2Int
 <p> This would retrieve values from the OID 1.3.6.1.4.1.999.1 for input and .2 for output on mydevice using UDP port 161 and SNMP version 2, and would execute the user-defined numeric conversion subroutine Length2Int to convert those values to integers.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> A value that equals the default value can be omitted. Trailing colons can be omitted, too. The pipe symbol followed by the name parameter, if present, must come at the end. There must be no spaces around the colons or pipe symbol. </p>
 <p> Example: </p>
 <p>Target[ezci] : 1 : public[at] ezci &#8211; ether.domain : 9161 ::4</p>
@@ -409,8 +408,7 @@ sub Length2Int
 <dd> string, telling the name of the target.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Depending on the type of data your script returns you might want to use the &#8216;gauge&#8217; or &#8216;absolute&#8217; arguments for the <i>Options</i> keyword. </p>
 <p> Example: </p>
 <pre>
@@ -513,7 +511,7 @@ sub Length2Int
 <dt>Priv</dt>
 <dd> Both Authentication and Privacy is defined. The default privacy protocol is des. </dd>
 <p> Example:<br/>
-&nbsp;<wbr>SnmpOptions[myrouter]: authkey=&gt;&#8217;0x1e93ab5a396e2af234c8920e61cfe2028072c0e2&#8242;,<br/>
+&nbsp;SnmpOptions[myrouter]: authkey=&gt;&#8217;0x1e93ab5a396e2af234c8920e61cfe2028072c0e2&#8242;,<br/>
 authprotocol=&gt;&#8217;sha&#8217;,privprotocol=&gt;&#8217;des&#8217;,username=&gt;&#8217;user1&#8242;,<br/>
 privkey=&gt;&#8217;0x498d74940c5872ed387201d74b9b25e2&#8242;</dl>
 <p> <i>snmp options</i> </p>
@@ -916,24 +914,24 @@ Out:</p>
 <p> The default <i>MaxBytes</i> for the target myrouter.someplace.edu.2 in the above example will be 1250000, which was in effect where the target name myrouter.someplace.edu.2 first appeared in the config file.</p>
 <h2>COMMAND LINE OPTIONS</h2>
 <dl>
-<dt><code>&#8211;user</code> <i>username</i> and <code>&#8211;group</code> <i>groupname</i></dt>
+<dt><code>--user</code> <i>username</i> and <code>--group</code> <i>groupname</i></dt>
 <dd> Run as the given user and/or group. (Unix Only)</dd>
-<dt><code>&#8211;lock-file</code> <i>filename</i></dt>
+<dt><code>--lock-file</code> <i>filename</i></dt>
 <dd> Use an alternate lock-file (the default is to use the configuration-file appended with <tt>&quot;_l&quot;</tt>).</dd>
-<dt><code>&#8211;confcache-file</code> <i>filename</i></dt>
+<dt><code>--confcache-file</code> <i>filename</i></dt>
 <dd> Use an alternate confcache-file (the default is to use the configuration-file appended with <tt>&quot;.ok&quot;</tt>)</dd>
-<dt><code>&#8211;logging</code> <i>filename</i>|<code>eventlog</code></dt>
+<dt><code>--logging</code> <i>filename</i>|<code>eventlog</code></dt>
 <dd> If this is set to writable filename, all output from mrtg (warnings, debug messages, errors) will go to <i>filename</i>. If you are running on Win32 you can specify <code>eventlog</code> instead of a filename which will send all error to the windows event log. </dd>
 <p> <code>NOTE:</code> Note, there is no Message DLL for mrtg included with mrtg. This has the side effect that the windows event logger will display a nice message with every entry in the event log, complaing about the fact that mrtg has no message dll. If you go to the mrtg contrib download area (on the website) you will find the mrtg-message-dll.zip which does contain such a thing.</p>
-<dt><code>&#8211;daemon</code></dt>
+<dt><code>--daemon</code></dt>
 <dd> Put MRTG into the background, running as a daemon. This works the same way as the config file option, but the switch is required for proper FHS operation (because /var/run is writable only by root)</dd>
-<dt><code>&#8211;fhs</code></dt>
+<dt><code>--fhs</code></dt>
 <dd> Configure all mrtg paths to conform to the FHS specification; <a rel="nofollow" href="http://www.pathname.com/fhs/">http://www.pathname.com/fhs/</a></dd>
-<dt><code>&#8211;check</code></dt>
+<dt><code>--check</code></dt>
 <dd> Only check the cfg file for errors. Do not do anything.</dd>
-<dt><code>&#8211;pid-file=s</code></dt>
+<dt><code>--pid-file=s</code></dt>
 <dd> Define the name and path of the pid file for mrtg running as a daemon</dd>
-<dt><code>&#8211;debug=s</code></dt>
+<dt><code>--debug=s</code></dt>
 <dd> Enable debug options. The argument of the debug option is a comma separated list of debug values: </dd>
 <pre>
  cfg  - watch the config file reading

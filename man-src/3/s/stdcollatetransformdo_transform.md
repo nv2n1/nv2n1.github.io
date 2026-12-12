@@ -4,6 +4,7 @@ name: "stdcollatetransformdo_transform"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcollatetransformdo_transform/"
+description: "std::collate<CharT>::transform,do_transform - std::collate<CharT>::transform,do_transform"
 ---
 
 std::collate&lt;CharT&gt;::transform,do_transform - std::collate&lt;CharT&gt;::transform,do_transform
@@ -60,12 +61,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;In the Swedish locale: år before ängel 
-&nbsp;<wbr>&nbsp;In lexicographic comparison: ängel before år
+&nbsp;&nbsp;In the Swedish locale: år before ängel 
+&nbsp;&nbsp;In lexicographic comparison: ängel before år
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;transform a string so that strcmp would produce the same result as strcoll 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;transform a string so that strcmp would produce the same result as strcoll 
 strxfrm <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;transform a wide string so that wcscmp would produce the same result as wcscoll 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;transform a wide string so that wcscmp would produce the same result as wcscoll 
 wcsxfrm <i>(function)</i> 

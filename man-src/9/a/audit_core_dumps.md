@@ -4,6 +4,7 @@ name: "audit_core_dumps"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-audit_core_dumps/"
+description: "audit_core_dumps - record information about processes that end abnormally"
 ---
 
 audit_core_dumps - record information about processes that end abnormally
@@ -15,7 +16,7 @@ audit_core_dumps - record information about processes that end abnormally
 <h2>Arguments</h2>
 
 <i>signr</i>
-<dl><dd></dd><dd>signal value</dd></dl>
+<dl><dd>signal value</dd></dl>
 
 <h2>Description</h2>
 

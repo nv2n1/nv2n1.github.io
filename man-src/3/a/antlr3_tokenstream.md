@@ -56,6 +56,6 @@ description: "include/antlr3intstream.h –"
 <p> Referenced by antlr3CommonTokenStreamNew(), and antlr3RecognitionExceptionNew().</p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_INT_STREAM_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_INT_STREAM</code>&quot;</p>
+<p>&nbsp;&nbsp;<code>ANTLR3_INT_STREAM</code>&quot;</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for ANTLR3C from the source code.</p>

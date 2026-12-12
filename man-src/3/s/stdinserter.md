@@ -4,6 +4,7 @@ name: "stdinserter"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdinserter/"
+description: "std::inserter - std::inserter"
 ---
 
 std::inserter - std::inserter
@@ -28,11 +29,11 @@ A std::insert_iterator which can be used to insert elements into the container c
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class Container &gt; 
-&nbsp;<wbr>&nbsp;std::insert_iterator&lt;Container&gt; inserter( Container&amp; c, typename Container::iterator i ) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::insert_iterator&lt;Container&gt;(c, i); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt; class Container &gt; 
+&nbsp;&nbsp;std::insert_iterator&lt;Container&gt; inserter( Container&amp; c, typename Container::iterator i ) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::insert_iterator&lt;Container&gt;(c, i); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -62,14 +63,14 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;1 2 2 2 2 2 2 3 
-&nbsp;<wbr>&nbsp;1 100 200 300 2 3 4 5
+&nbsp;&nbsp;1 2 2 2 2 2 2 3 
+&nbsp;&nbsp;1 100 200 300 2 3 4 5
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;iterator adaptor for insertion into a container 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;iterator adaptor for insertion into a container 
 insert_iterator <i>(class template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a std::back_insert_iterator of type inferred from the argument 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a std::back_insert_iterator of type inferred from the argument 
 back_inserter <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a std::front_insert_iterator of type inferred from the argument 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a std::front_insert_iterator of type inferred from the argument 
 front_inserter <i>(function template)</i> 

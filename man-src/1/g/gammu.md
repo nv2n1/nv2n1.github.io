@@ -28,42 +28,31 @@ description: "Gammu – Does some neat things with your cellular phone or modem.
 <dt><code>cancelcall</code><i> [ID]</i></dt>
 <dd> Cancel incoming call </dd>
 <dt><code>canceldiverts</code></dt>
-<dd>
-</dd><dt><code>conferencecall</code><i> ID</i></dt>
-<dd>
-</dd><dt><code>dialvoice</code><i> number [show|hide]</i></dt>
+<dt><code>conferencecall</code><i> ID</i></dt>
+<dt><code>dialvoice</code><i> number [show|hide]</i></dt>
 <dd> Make voice call from SIM card line set in phone. </dd>
 <dt><code>divert</code><i> get|set all|busy|noans|outofreach all|voice|fax|data [number timeout]</i></dt>
-<dd>
-</dd><dt><code>getspeeddial</code><i> start [stop]</i></dt>
-<dd>
-</dd><dt><code>getussd</code><i> code</i></dt>
-<dd>
-</dd><dt><code>holdcall</code><i> ID</i></dt>
-<dd>
-</dd><dt><code>maketerminatedcall</code><i> number length [show|hide]</i></dt>
+<dt><code>getspeeddial</code><i> start [stop]</i></dt>
+<dt><code>getussd</code><i> code</i></dt>
+<dt><code>holdcall</code><i> ID</i></dt>
+<dt><code>maketerminatedcall</code><i> number length [show|hide]</i></dt>
 <dd> Make voice call from SIM card line set in phone which will be terminated after <code>length</code> seconds. </dd>
 <dt><code>monitor</code><i> [times]</i></dt>
 <dd> Get phone status and writes continuously to standard output. Press Ctrl+C to break this state. </dd>
 <dt><code>senddtmf</code><i> sequence</i></dt>
 <dd> Plays DTMF sequence. In some phones available only during calls </dd>
 <dt><code>splitcall</code><i> ID</i></dt>
-<dd>
-</dd><dt><code>switchcall</code><i> [ID]</i></dt>
-<dd>
-</dd><dt><code>transfercall</code><i> [ID]</i></dt>
-<dd>
-</dd><dt><code>unholdcall</code><i> ID</i></dt>
-<dd>
-</dd></dl>
+<dt><code>switchcall</code><i> [ID]</i></dt>
+<dt><code>transfercall</code><i> [ID]</i></dt>
+<dt><code>unholdcall</code><i> ID</i></dt>
+</dl>
 <h3>SMS and EMS</h3>
 <p> Sending messages might look a bit complicated on first attempt to use. But be patient, the command line has been written in order to allow almost every usage. See EXAMPLE section for some hints on usage. </p>
 <dl>
 <dt><code>addsms</code><i> folder file [-yes]</i></dt>
 <dd> Adds SMSes from file (format like backupsms uses) to selected folder in phone.</dd>
 <dt><code>addsmsfolder</code><i> name</i></dt>
-<dd>
-</dd><dt><code>backupsms</code><i> file [-yes|-all]</i></dt>
+<dt><code>backupsms</code><i> file [-yes|-all]</i></dt>
 <dd> Stores all SMSes from phone to file. </dd>
 <p> Use -yes for answering yes to all questions (backup all messages and delete them from phone), or -all to just backup all folders while keeping messages in phone. </p>
 <dt><code>deleteallsms</code><i> folder</i></dt>
@@ -89,14 +78,12 @@ description: "Gammu – Does some neat things with your cellular phone or modem.
 <dt><code>getsmsfolders</code></dt>
 <dd> Get names for SMS folders in phone </dd>
 <dt><code>nokiagett9</code></dt>
-<dd>
-</dd><dt><code>restoresms</code><i> file [-yes]</i></dt>
+<dt><code>restoresms</code><i> file [-yes]</i></dt>
 <dd> Restores SMSes from file (format like backupsms uses) to selected folder in phone. Please note that this overwrites existing messages in phone (if it supports it).</dd>
 <dt><code>savesms</code><i> VCARD10|VCARD21 file SM|ME location [-nokia] [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
 <dd> Read phonebook entry from file created by <code>backup</code> option and saves in VCARD 1.0 (only name and default number) or VCARD 2.1 (all entry details with all numbers, text and name) format as SMS </dd>
 <dt><code>savesms ANIMATION</code><i> frames file1 file2&#8230; [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>savesms BOOKMARK</code><i> file location [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>savesms BOOKMARK</code><i> file location [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
 <dd> Read WAP bookmark from file created by <code>backup</code> option and saves in Nokia format as SMS </dd>
 <dt><code>savesms CALENDAR</code><i> file location [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
 <dd> Read calendar note from file created by <code>backup</code> option and saves in VCALENDAR 1.0 format as SMS </dd>
@@ -125,10 +112,8 @@ description: "Gammu – Does some neat things with your cellular phone or modem.
 <p> <i>Example:</i> gammu savesms EMS -protected 2 -variablebitmaplong ala.bmp -toneSElong axelf.txt -toneSE ring.txt </p>
 <p> ala.bmp and axelf.txt will be &quot;protected&quot; </p>
 </dd><dt><code>savesms MMSINDICATOR</code><i> URL Title Sender [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>savesms MMSSETTINGS</code><i> file location [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>savesms OPERATOR</code><i> file [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-netcode netcode] [-biglogo]</i></dt>
+<dt><code>savesms MMSSETTINGS</code><i> file location [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>savesms OPERATOR</code><i> file [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-netcode netcode] [-biglogo]</i></dt>
 <dd> Save operator logo as sms (Nokia format &#8211; size 72&#215;14 or 78&#215;21 after using <code>-biglogo</code>). </dd>
 <dt><code>savesms PICTURE</code><i> file [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-text text] [-unicode] [-alcatelbmmi]</i></dt>
 <dd> Save Picture Image as sms (Nokia format &#8211; size 72&#215;28). </dd>
@@ -149,8 +134,7 @@ description: "Gammu – Does some neat things with your cellular phone or modem.
 <p> <code>-long</code> &#8211; ringtone is saved using Profile style. It can be longer (and saved in 2 SMS), but decoded only by newer phones (like 33xx) </p>
 <p> <code>-scale</code> &#8211; ringtone will have Scale info for each note. It will allow to edit it correctly later in phone composer (for example, in 33xx) </p>
 <dt><code>savesms SMSTEMPLATE</code><i> [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-unicode] [-text text] [-unicodefiletext file] [-defsound ID] [-defanimation ID] [-tone10 file] [-tone10long file] [-tone12 file] [-tone12long file] [-toneSE file] [-toneSElong file] [-variablebitmap file] [-variablebitmaplong file] [-animation frames file1 &#8230;]</i></dt>
-<dd>
-</dd><dt><code>savesms TEXT</code><i> [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-inputunicode] [-16bit] [-flash] [-len len] [-autolen len] [-unicode] [-enablevoice] [-disablevoice] [-enablefax] [-disablefax] [-enableemail] [-disableemail] [-voidsms] [-replacemessages ID] [-replacefile file] [-text msgtext] [-textutf8 msgtext]</i></dt>
+<dt><code>savesms TEXT</code><i> [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-inputunicode] [-16bit] [-flash] [-len len] [-autolen len] [-unicode] [-enablevoice] [-disablevoice] [-enablefax] [-disablefax] [-enableemail] [-disableemail] [-voidsms] [-replacemessages ID] [-replacefile file] [-text msgtext] [-textutf8 msgtext]</i></dt>
 <dd> Take text from stdin (or commandline if -text specified) and save as text SMS into SIM/phone memory. </dd>
 <p> <code>-folder number</code> &#8211; save to specified folder. </p>
 <p> Folders are numerated from 1. </p>
@@ -177,53 +161,34 @@ description: "Gammu – Does some neat things with your cellular phone or modem.
 <p> <i>TIP:</i> when use ~ char in sms text and <code>-unicode</code> option (Unicode coding required), text of sms after ~ char will blink in some phones (like N33xx) </p>
 <p> <i>Example:</i> echo some_text | gammu savesms TEXT </p>
 <dt><code>savesms TODO</code><i> file location [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>savesms WAPINDICATOR</code><i> URL Title [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>savesms WAPSETTINGS</code><i> file location DATA|GPRS [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>savesms WAPINDICATOR</code><i> URL Title [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>savesms WAPSETTINGS</code><i> file location DATA|GPRS [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
 <dd> Read WAP settings from file created by <code>backup</code> option and saves in Nokia format as SMS </dd>
 <dt><code>sendsms</code><i> VCARD10|VCARD21 destination file SM|ME location [-nokia] [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>sendsms ANIMATION</code><i> destination frames file1 file2&#8230; [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>sendsms BOOKMARK</code><i> destination file location [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>sendsms CALENDAR</code><i> destination file location [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>sendsms CALLER</code><i> destination file [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>sendsms EMS</code><i> destination [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-unicode] [-16bit] [-format lcrasbiut] [-text text] [-unicodefiletext file] [-defsound ID] [-defanimation ID] [-tone10 file] [-tone10long file] [-tone12 file] [-tone12long file] [-toneSE file] [-toneSElong file] [-fixedbitmap file] [-variablebitmap file] [-variablebitmaplong file] [-animation frames file1 &#8230;] [-protected number]</i></dt>
-<dd>
-</dd><dt><code>sendsms MMSINDICATOR</code><i> destination URL Title Sender [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>sendsms ANIMATION</code><i> destination frames file1 file2&#8230; [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>sendsms BOOKMARK</code><i> destination file location [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>sendsms CALENDAR</code><i> destination file location [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>sendsms CALLER</code><i> destination file [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>sendsms EMS</code><i> destination [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-unicode] [-16bit] [-format lcrasbiut] [-text text] [-unicodefiletext file] [-defsound ID] [-defanimation ID] [-tone10 file] [-tone10long file] [-tone12 file] [-tone12long file] [-toneSE file] [-toneSElong file] [-fixedbitmap file] [-variablebitmap file] [-variablebitmaplong file] [-animation frames file1 &#8230;] [-protected number]</i></dt>
+<dt><code>sendsms MMSINDICATOR</code><i> destination URL Title Sender [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
 <dd>
 <p> Sends a message with MMS indication. The recipient phone will then download MMS from given URL and display it. </p>
 <p> Please note that you should provide valid smil data on that URL. </p>
 </dd><dt><code>sendsms MMSSETTINGS</code><i> destination file location [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>sendsms OPERATOR</code><i> destination file [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-netcode netcode] [-biglogo]</i></dt>
-<dd>
-</dd><dt><code>sendsms PICTURE</code><i> destination file [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-text text] [-unicode] [-alcatelbmmi]</i></dt>
-<dd>
-</dd><dt><code>sendsms PROFILE</code><i> destination [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-name name] [-bitmap bitmap] [-ringtone ringtone]</i></dt>
-<dd>
-</dd><dt><code>sendsms RINGTONE</code><i> destination file [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-long] [-scale]</i></dt>
-<dd>
-</dd><dt><code>sendsms SMSTEMPLATE</code><i> destination [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-unicode] [-text text] [-unicodefiletext file] [-defsound ID] [-defanimation ID] [-tone10 file] [-tone10long file] [-tone12 file] [-tone12long file] [-toneSE file] [-toneSElong file] [-variablebitmap file] [-variablebitmaplong file] [-animation frames file1 &#8230;]</i></dt>
-<dd>
-</dd><dt><code>sendsms TEXT</code><i> destination [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-inputunicode] [-16bit] [-flash] [-len len] [-autolen len] [-unicode] [-enablevoice] [-disablevoice] [-enablefax] [-disablefax] [-enableemail] [-disableemail] [-voidsms] [-replacemessages ID] [-replacefile file] [-text msgtext] [-textutf8 msgtext]</i></dt>
-<dd>
-</dd><dt><code>sendsms TODO</code><i> destination file location [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>sendsms WAPINDICATOR</code><i> destination URL Title [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>sendsms WAPSETTINGS</code><i> destination file location DATA|GPRS [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd></dl>
+<dt><code>sendsms OPERATOR</code><i> destination file [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-netcode netcode] [-biglogo]</i></dt>
+<dt><code>sendsms PICTURE</code><i> destination file [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-text text] [-unicode] [-alcatelbmmi]</i></dt>
+<dt><code>sendsms PROFILE</code><i> destination [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-name name] [-bitmap bitmap] [-ringtone ringtone]</i></dt>
+<dt><code>sendsms RINGTONE</code><i> destination file [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-long] [-scale]</i></dt>
+<dt><code>sendsms SMSTEMPLATE</code><i> destination [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-unicode] [-text text] [-unicodefiletext file] [-defsound ID] [-defanimation ID] [-tone10 file] [-tone10long file] [-tone12 file] [-tone12long file] [-toneSE file] [-toneSElong file] [-variablebitmap file] [-variablebitmaplong file] [-animation frames file1 &#8230;]</i></dt>
+<dt><code>sendsms TEXT</code><i> destination [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-inputunicode] [-16bit] [-flash] [-len len] [-autolen len] [-unicode] [-enablevoice] [-disablevoice] [-enablefax] [-disablefax] [-enableemail] [-disableemail] [-voidsms] [-replacemessages ID] [-replacefile file] [-text msgtext] [-textutf8 msgtext]</i></dt>
+<dt><code>sendsms TODO</code><i> destination file location [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>sendsms WAPINDICATOR</code><i> destination URL Title [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>sendsms WAPSETTINGS</code><i> destination file location DATA|GPRS [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+</dl>
 <h3>Memory (phonebooks and calls)</h3>
 <dl>
 <dt><code>addcategory</code><i> TODO|PHONEBOOK text</i></dt>
-<dd>
-</dd><dt><code>addnew</code><i> file [-yes]</i></dt>
+<dt><code>addnew</code><i> file [-yes]</i></dt>
 <dd> Adds data written in file created using <code>backup option</code>. All things backup&#8217;ed by <code>backup</code> can be restored (when made backup to Gammu text file). </dd>
 <p> Please note that this adds all content of backup file to phone and does not care about current data in the phone (no duplicates are detected). </p>
 <dt><code>backup</code><i> file [-yes]</i></dt>
@@ -265,18 +230,14 @@ Entry\([0-9][0-9]\)TextUnicode = \([^
 Entry\1Text = &quot;\+36\2\3&quot;
  </p>
 <dt><code>clearall</code></dt>
-<dd>
-</dd><dt><code>deleteallmemory</code><i> DC|MC|RC|ON|VM|SM|ME|MT|FD|SL</i></dt>
+<dt><code>deleteallmemory</code><i> DC|MC|RC|ON|VM|SM|ME|MT|FD|SL</i></dt>
 <dd> Deletes all entries from specified memory type.</dd>
 <dt><code>deletememory</code><i> DC|MC|RC|ON|VM|SM|ME|MT|FD|SL start [stop]</i></dt>
 <dd> Deletes entries in specified range from specified memory type.</dd>
 <dt><code>getallcategory</code><i> TODO|PHONEBOOK</i></dt>
-<dd>
-</dd><dt><code>getallmemory</code><i> DC|MC|RC|ON|VM|SM|ME|MT|FD|SL</i></dt>
-<dd>
-</dd><dt><code>getcategory</code><i> TODO|PHONEBOOK start [stop]</i></dt>
-<dd>
-</dd><dt><code>getmemory</code><i> DC|MC|RC|ON|VM|SM|ME|MT|FD|SL start [stop [-nonempty]]</i></dt>
+<dt><code>getallmemory</code><i> DC|MC|RC|ON|VM|SM|ME|MT|FD|SL</i></dt>
+<dt><code>getcategory</code><i> TODO|PHONEBOOK start [stop]</i></dt>
+<dt><code>getmemory</code><i> DC|MC|RC|ON|VM|SM|ME|MT|FD|SL start [stop [-nonempty]]</i></dt>
 <dd> Get memory location from phone. </dd>
 <p> Locations are numerated from 1. </p>
 <p> <code>DC</code> = Dialled calls<br/>
@@ -289,24 +250,18 @@ Entry\1Text = &quot;\+36\2\3&quot;
  <code>FD</code> = fixed dialling<br/>
  <code>SL</code> = sent SMS log </p>
 <dt><code>getspeeddial</code><i> start [stop]</i></dt>
-<dd>
-</dd><dt><code>listmemorycategory</code><i> text|number</i></dt>
-<dd>
-</dd><dt><code>nokiagetpbkfeatures</code><i> memorytype</i></dt>
-<dd>
-</dd><dt><code>restore</code><i> file [-yes]</i></dt>
+<dt><code>listmemorycategory</code><i> text|number</i></dt>
+<dt><code>nokiagetpbkfeatures</code><i> memorytype</i></dt>
+<dt><code>restore</code><i> file [-yes]</i></dt>
 <dd> Restore settings written in file created using <code>backup</code> option. </dd>
 <p> Please note that restoring deletes all current content in phone. If you want only to add entries to phone, use addnew. </p>
 <p> In some phones restoring calendar notes will not show error, but won&#8217;t be done, when phone doesn&#8217;t have set clock inside. </p>
 <dt><code>savefile</code><i> VCARD10|VCARD21 target.vcf file SM|ME location</i></dt>
-<dd>
-</dd><dt><code>savesms</code><i> VCARD10|VCARD21 file SM|ME location [-nokia] [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>savesms</code><i> VCARD10|VCARD21 file SM|ME location [-nokia] [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
 <dd> Read phonebook entry from file created by <code>backup</code> option and saves in VCARD 1.0 (only name and default number) or VCARD 2.1 (all entry details with all numbers, text and name) format as SMS </dd>
 <dt><code>searchmemory</code><i> text</i></dt>
-<dd>
-</dd><dt><code>sendsms</code><i> VCARD10|VCARD21 destination file SM|ME location [-nokia] [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd></dl>
+<dt><code>sendsms</code><i> VCARD10|VCARD21 destination file SM|ME location [-nokia] [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+</dl>
 <h3>Filesystem</h3>
 <dl>
 <dt><code>addfile</code><i> folderID name [-type JAR|BMP|PNG|GIF|JPG|MIDI|WBMP|AMR|3GP|NRT] [-readonly] [-protected] [-system] [-hidden] [-newtime]</i></dt>
@@ -315,23 +270,17 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <p> <code>-readonly, -protected, -system, -hidden</code> &#8211; you can set readonly, protected (file can&#8217;t be for example forwarded from phone menu), system and hidden (file is hidden from phone menu) file attributes </p>
 <p> <code>-newtime </code> &#8211; after using it date/time of file modification will be set to moment of uploading </p>
 <dt><code>addfolder</code><i> parentfolderID name</i></dt>
-<dd>
-</dd><dt><code>deletefiles</code><i> fileID</i></dt>
-<dd>
-</dd><dt><code>deletefolder</code><i> name</i></dt>
-<dd>
-</dd><dt><code>getfilefolder</code><i> ID1, ID2, &#8230;</i></dt>
-<dd>
-</dd><dt><code>getfiles</code><i> ID1, ID2, &#8230;</i></dt>
-<dd>
-</dd><dt><code>getfilesystem</code><i> [-flatall|-flat]</i></dt>
+<dt><code>deletefiles</code><i> fileID</i></dt>
+<dt><code>deletefolder</code><i> name</i></dt>
+<dt><code>getfilefolder</code><i> ID1, ID2, &#8230;</i></dt>
+<dt><code>getfiles</code><i> ID1, ID2, &#8230;</i></dt>
+<dt><code>getfilesystem</code><i> [-flatall|-flat]</i></dt>
 <dd> Display info about all folders and files in phone memory/memory card. By default there is tree displayed, you can change it: </dd>
 <p> <code>-flatall</code> there are displayed full file/folder details like ID (first parameter in line) </p>
 <p> <code>-flat</code> </p>
 <p> Please note, that in some phones (like N6230) content of some folders (with more files) can be cut (only part of files will be displayed) for example on infrared connection. This is not Gammu issue, but phone firmware problem. </p>
 <dt><code>getfilesystemstatus</code></dt>
-<dd>
-</dd><dt><code>getfolderlisting</code><i> folderID</i></dt>
+<dt><code>getfolderlisting</code><i> folderID</i></dt>
 <dd>
 <p> Display files and folders available in folder with given folder ID. You can get ID&#8217;s using getfilesystem -flatall. </p>
 <p> Please note, that in some phones (like N6230) content of some folders (with more files) can be cut (only part of files will be displayed) for example on infrared connection. This is not Gammu issue, but phone firmware problem. </p>
@@ -345,12 +294,9 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <p> <i>Example:</i> gammu nokiaaddfile Tones file.mid will read file.mid and add to Tones folder </p>
 <p> You can use <a href="/docs/linux/man/1-jadmaker/">jadmaker</a>(1) to generate a .jad file from a .jar file. </p>
 <dt><code>nokiaaddplaylists</code></dt>
-<dd>
-</dd><dt><code>sendfile</code><i> name</i></dt>
-<dd>
-</dd><dt><code>setfileattrib</code><i> folderID [-system] [-readonly] [-hidden] [-protected]</i></dt>
-<dd>
-</dd></dl>
+<dt><code>sendfile</code><i> name</i></dt>
+<dt><code>setfileattrib</code><i> folderID [-system] [-readonly] [-hidden] [-protected]</i></dt>
+</dl>
 <h3>Logo and pictures</h3>
 <dl>
 <dt><code>copybitmap</code><i> inputfile [outputfile [OPERATOR|PICTURE|STARTUP|CALLER]]</i></dt>
@@ -366,40 +312,29 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <dt><code>getbitmap STARTUP</code><i> [file]</i></dt>
 <dd> Get static startup logo from phone. Allow to save it in file. </dd>
 <dt><code>savesms ANIMATION</code><i> frames file1 file2&#8230; [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>savesms CALLER</code><i> file [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>savesms CALLER</code><i> file [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
 <dd> Save caller logo as sms (Nokia format &#8211; size 72&#215;14). </dd>
 <dt><code>savesms OPERATOR</code><i> file [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-netcode netcode] [-biglogo]</i></dt>
 <dd> Save operator logo as sms (Nokia format &#8211; size 72&#215;14 or 78&#215;21 after using <code>-biglogo</code>). </dd>
 <dt><code>savesms PICTURE</code><i> file [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-text text] [-unicode] [-alcatelbmmi]</i></dt>
 <dd> Save Picture Image as sms (Nokia format &#8211; size 72&#215;28). </dd>
 <dt><code>sendsms ANIMATION</code><i> destination frames file1 file2&#8230; [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>sendsms CALLER</code><i> destination file [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>sendsms OPERATOR</code><i> destination file [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-netcode netcode] [-biglogo]</i></dt>
-<dd>
-</dd><dt><code>sendsms PICTURE</code><i> destination file [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-text text] [-unicode] [-alcatelbmmi]</i></dt>
-<dd>
-</dd><dt><code>setbitmap CALLER</code><i> location [file]</i></dt>
+<dt><code>sendsms CALLER</code><i> destination file [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>sendsms OPERATOR</code><i> destination file [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-netcode netcode] [-biglogo]</i></dt>
+<dt><code>sendsms PICTURE</code><i> destination file [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-text text] [-unicode] [-alcatelbmmi]</i></dt>
+<dt><code>setbitmap CALLER</code><i> location [file]</i></dt>
 <dd> Set caller logo. </dd>
 <dt><code>setbitmap COLOUROPERATOR</code><i> [fileID [netcode]]</i></dt>
-<dd>
-</dd><dt><code>setbitmap COLOURSTARTUP</code><i> [fileID]</i></dt>
-<dd>
-</dd><dt><code>setbitmap DEALER</code><i> text</i></dt>
-<dd>
-</dd><dt><code>setbitmap OPERATOR</code><i> [file [netcode]]</i></dt>
+<dt><code>setbitmap COLOURSTARTUP</code><i> [fileID]</i></dt>
+<dt><code>setbitmap DEALER</code><i> text</i></dt>
+<dt><code>setbitmap OPERATOR</code><i> [file [netcode]]</i></dt>
 <dd> Set operator logo in phone. When won&#8217;t give file and netcode, operator logo will be removed from phone. When will give only filename, operator logo will be displayed for your current GSM operator. When give additionaly network code, it will be displayed for this operator: <code>gammu setbitmap OPERATOR file &quot;260 02&quot;</code> </dd>
 <dt><code>setbitmap PICTURE</code><i> file location [text]</i></dt>
-<dd>
-</dd><dt><code>setbitmap STARTUP</code><i> file|1|2|3</i></dt>
+<dt><code>setbitmap STARTUP</code><i> file|1|2|3</i></dt>
 <dd> Set startup logo in phone. It can be static (then you will have to give file name) or one of predefined animated (only some phones like Nokia 3310 or 3330 supports it) </dd>
 <dt><code>setbitmap TEXT</code><i> text</i></dt>
-<dd>
-</dd><dt><code>setbitmap WALLPAPER</code><i> fileID</i></dt>
-<dd>
-</dd></dl>
+<dt><code>setbitmap WALLPAPER</code><i> fileID</i></dt>
+</dl>
 <h3>Ringtones</h3>
 <dl>
 <dt><code>addnew</code><i> file [-yes]</i></dt>
@@ -444,8 +379,7 @@ Entry\([0-9][0-9]\)TextUnicode = \([^
 Entry\1Text = &quot;\+36\2\3&quot;
  </p>
 <dt><code>clearall</code></dt>
-<dd>
-</dd><dt><code>copyringtone</code><i> source destination [RTTL|BINARY]</i></dt>
+<dt><code>copyringtone</code><i> source destination [RTTL|BINARY]</i></dt>
 <dd> Copy source ringtone to destination. </dd>
 <dt><code>getphoneringtone</code><i> location [file]</i></dt>
 <dd>
@@ -454,8 +388,7 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <dd> Get ringtone from phone in RTTL or BINARY format. </dd>
 <p> Locations are numerated from 1. </p>
 <dt><code>getringtoneslist</code></dt>
-<dd>
-</dd><dt><code>nokiacomposer</code><i> file</i></dt>
+<dt><code>nokiacomposer</code><i> file</i></dt>
 <dd> Show, how to enter RTTL ringtone in composer existing in many Nokia phones (and how should it look like). </dd>
 <dt><code>playringtone</code><i> file</i></dt>
 <dd> Play aproximation of ringtone over phone buzzer. File can be in RTTL or BINARY (Nokia DCT3) format. </dd>
@@ -481,8 +414,7 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <p> <code>-long</code> &#8211; ringtone is saved using Profile style. It can be longer (and saved in 2 SMS), but decoded only by newer phones (like 33xx) </p>
 <p> <code>-scale</code> &#8211; ringtone will have Scale info for each note. It will allow to edit it correctly later in phone composer (for example, in 33xx) </p>
 <dt><code>sendsms RINGTONE</code><i> destination file [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-long] [-scale]</i></dt>
-<dd>
-</dd><dt><code>setringtone</code><i> file [-location location] [-scale] [-name name]</i></dt>
+<dt><code>setringtone</code><i> file [-location location] [-scale] [-name name]</i></dt>
 <dd> Set ringtone in phone. When don&#8217;t give location, it will be written &quot;with preview&quot; (in phones supporting this feature like 61xx or 6210). When use RTTL ringtones, give location and use <code>-scale</code>, there will be written scale info with each note. It will avoid scale problems available during editing ringtone in composer from phone menu (for example, in N33xx). </dd>
 <p> <i>TIP:</i> when use ~ char in ringtone name, in some phones (like 33xx) name will blink later in phone menus </p>
 </dl>
@@ -530,33 +462,26 @@ Entry\([0-9][0-9]\)TextUnicode = \([^
 Entry\1Text = &quot;\+36\2\3&quot;
  </p>
 <dt><code>clearall</code></dt>
-<dd>
-</dd><dt><code>deletecalendar</code><i> start [stop]</i></dt>
-<dd>
-</dd><dt><code>getallcalendar</code></dt>
-<dd>
-</dd><dt><code>getcalendar</code><i> start [stop]</i></dt>
-<dd>
-</dd><dt><code>getcalendarsettings</code></dt>
-<dd>
-</dd><dt><code>restore</code><i> file [-yes]</i></dt>
+<dt><code>deletecalendar</code><i> start [stop]</i></dt>
+<dt><code>getallcalendar</code></dt>
+<dt><code>getcalendar</code><i> start [stop]</i></dt>
+<dt><code>getcalendarsettings</code></dt>
+<dt><code>restore</code><i> file [-yes]</i></dt>
 <dd> Restore settings written in file created using <code>backup</code> option. </dd>
 <p> Please note that restoring deletes all current content in phone. If you want only to add entries to phone, use addnew. </p>
 <p> In some phones restoring calendar notes will not show error, but won&#8217;t be done, when phone doesn&#8217;t have set clock inside. </p>
 <dt><code>savefile CALENDAR</code><i> target.vcs file location</i></dt>
 <dd> Allows to convert between various backup formats which gammu supports for calendar events. The file type is guessed (for input file guess is based on extension and file content, for output solely on extension). </dd>
 <p> For example if you want to convert single entry from gammu native backup to vCalendar, you need following command: </p>
-<p>&nbsp;<wbr>gammu savefile CALENDAR output.vcs myCalendar.backup 260 </p>
+<p>&nbsp;gammu savefile CALENDAR output.vcs myCalendar.backup 260 </p>
 <dt><code>savesms CALENDAR</code><i> file location [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
 <dd> Read calendar note from file created by <code>backup</code> option and saves in VCALENDAR 1.0 format as SMS </dd>
 <dt><code>sendsms CALENDAR</code><i> destination file location [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd></dl>
+</dl>
 <h3>To do lists</h3>
 <dl>
 <dt><code>addcategory</code><i> TODO|PHONEBOOK text</i></dt>
-<dd>
-</dd><dt><code>addnew</code><i> file [-yes]</i></dt>
+<dt><code>addnew</code><i> file [-yes]</i></dt>
 <dd> Adds data written in file created using <code>backup option</code>. All things backup&#8217;ed by <code>backup</code> can be restored (when made backup to Gammu text file). </dd>
 <p> Please note that this adds all content of backup file to phone and does not care about current data in the phone (no duplicates are detected). </p>
 <dt><code>backup</code><i> file [-yes]</i></dt>
@@ -598,37 +523,27 @@ Entry\([0-9][0-9]\)TextUnicode = \([^
 Entry\1Text = &quot;\+36\2\3&quot;
  </p>
 <dt><code>clearall</code></dt>
-<dd>
-</dd><dt><code>deletetodo</code><i> start [stop]</i></dt>
-<dd>
-</dd><dt><code>getallcategory</code><i> TODO|PHONEBOOK</i></dt>
-<dd>
-</dd><dt><code>getalltodo</code></dt>
-<dd>
-</dd><dt><code>getcategory</code><i> TODO|PHONEBOOK start [stop]</i></dt>
-<dd>
-</dd><dt><code>gettodo</code><i> start [stop]</i></dt>
-<dd>
-</dd><dt><code>listtodocategory</code><i> text|number</i></dt>
-<dd>
-</dd><dt><code>restore</code><i> file [-yes]</i></dt>
+<dt><code>deletetodo</code><i> start [stop]</i></dt>
+<dt><code>getallcategory</code><i> TODO|PHONEBOOK</i></dt>
+<dt><code>getalltodo</code></dt>
+<dt><code>getcategory</code><i> TODO|PHONEBOOK start [stop]</i></dt>
+<dt><code>gettodo</code><i> start [stop]</i></dt>
+<dt><code>listtodocategory</code><i> text|number</i></dt>
+<dt><code>restore</code><i> file [-yes]</i></dt>
 <dd> Restore settings written in file created using <code>backup</code> option. </dd>
 <p> Please note that restoring deletes all current content in phone. If you want only to add entries to phone, use addnew. </p>
 <p> In some phones restoring calendar notes will not show error, but won&#8217;t be done, when phone doesn&#8217;t have set clock inside. </p>
 <dt><code>savefile TODO</code><i> target.vcs file location</i></dt>
 <dd> Allows to convert between various backup formats which gammu supports for todo events. The file type is guessed (for input file guess is based on extension and file content, for output solely on extension). </dd>
 <p> For example if you want to convert single entry from gammu native backup to vCalendar, you need following command: </p>
-<p>&nbsp;<wbr>gammu savefile CALENDAR output.vcs myCalendar.backup 260 </p>
+<p>&nbsp;gammu savefile CALENDAR output.vcs myCalendar.backup 260 </p>
 <dt><code>savesms TODO</code><i> file location [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>sendsms TODO</code><i> destination file location [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd></dl>
+<dt><code>sendsms TODO</code><i> destination file location [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+</dl>
 <h3>Notes</h3>
 <dl>
 <dt><code>getallnotes</code></dt>
-<dd>
-</dd></dl>
+</dl>
 <h3>Date, time and alarms</h3>
 <dl>
 <dt><code>getalarm</code><i> [start]</i></dt>
@@ -644,8 +559,7 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <h3>Categories</h3>
 <dl>
 <dt><code>addcategory</code><i> TODO|PHONEBOOK text</i></dt>
-<dd>
-</dd><dt><code>addnew</code><i> file [-yes]</i></dt>
+<dt><code>addnew</code><i> file [-yes]</i></dt>
 <dd> Adds data written in file created using <code>backup option</code>. All things backup&#8217;ed by <code>backup</code> can be restored (when made backup to Gammu text file). </dd>
 <p> Please note that this adds all content of backup file to phone and does not care about current data in the phone (no duplicates are detected). </p>
 <dt><code>backup</code><i> file [-yes]</i></dt>
@@ -687,16 +601,11 @@ Entry\([0-9][0-9]\)TextUnicode = \([^
 Entry\1Text = &quot;\+36\2\3&quot;
  </p>
 <dt><code>clearall</code></dt>
-<dd>
-</dd><dt><code>getallcategory</code><i> TODO|PHONEBOOK</i></dt>
-<dd>
-</dd><dt><code>getcategory</code><i> TODO|PHONEBOOK start [stop]</i></dt>
-<dd>
-</dd><dt><code>listmemorycategory</code><i> text|number</i></dt>
-<dd>
-</dd><dt><code>listtodocategory</code><i> text|number</i></dt>
-<dd>
-</dd><dt><code>restore</code><i> file [-yes]</i></dt>
+<dt><code>getallcategory</code><i> TODO|PHONEBOOK</i></dt>
+<dt><code>getcategory</code><i> TODO|PHONEBOOK start [stop]</i></dt>
+<dt><code>listmemorycategory</code><i> text|number</i></dt>
+<dt><code>listtodocategory</code><i> text|number</i></dt>
+<dt><code>restore</code><i> file [-yes]</i></dt>
 <dd> Restore settings written in file created using <code>backup</code> option. </dd>
 <p> Please note that restoring deletes all current content in phone. If you want only to add entries to phone, use addnew. </p>
 <p> In some phones restoring calendar notes will not show error, but won&#8217;t be done, when phone doesn&#8217;t have set clock inside. </p>
@@ -756,17 +665,15 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <dt><code>restoresms</code><i> file [-yes]</i></dt>
 <dd> Restores SMSes from file (format like backupsms uses) to selected folder in phone. Please note that this overwrites existing messages in phone (if it supports it).</dd>
 <dt><code>savefile</code><i> VCARD10|VCARD21 target.vcf file SM|ME location</i></dt>
-<dd>
-</dd><dt><code>savefile BOOKMARK</code><i> target.url file location</i></dt>
-<dd>
-</dd><dt><code>savefile CALENDAR</code><i> target.vcs file location</i></dt>
+<dt><code>savefile BOOKMARK</code><i> target.url file location</i></dt>
+<dt><code>savefile CALENDAR</code><i> target.vcs file location</i></dt>
 <dd> Allows to convert between various backup formats which gammu supports for calendar events. The file type is guessed (for input file guess is based on extension and file content, for output solely on extension). </dd>
 <p> For example if you want to convert single entry from gammu native backup to vCalendar, you need following command: </p>
-<p>&nbsp;<wbr>gammu savefile CALENDAR output.vcs myCalendar.backup 260 </p>
+<p>&nbsp;gammu savefile CALENDAR output.vcs myCalendar.backup 260 </p>
 <dt><code>savefile TODO</code><i> target.vcs file location</i></dt>
 <dd> Allows to convert between various backup formats which gammu supports for todo events. The file type is guessed (for input file guess is based on extension and file content, for output solely on extension). </dd>
 <p> For example if you want to convert single entry from gammu native backup to vCalendar, you need following command: </p>
-<p>&nbsp;<wbr>gammu savefile CALENDAR output.vcs myCalendar.backup 260 </p>
+<p>&nbsp;gammu savefile CALENDAR output.vcs myCalendar.backup 260 </p>
 </dl>
 <h3>Nokia specific</h3>
 <dl>
@@ -777,31 +684,22 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <p> <i>Example:</i> gammu nokiaaddfile Tones file.mid will read file.mid and add to Tones folder </p>
 <p> You can use <a href="/docs/linux/man/1-jadmaker/">jadmaker</a>(1) to generate a .jad file from a .jar file. </p>
 <dt><code>nokiaaddplaylists</code></dt>
-<dd>
-</dd><dt><code>nokiacomposer</code><i> file</i></dt>
+<dt><code>nokiacomposer</code><i> file</i></dt>
 <dd> Show, how to enter RTTL ringtone in composer existing in many Nokia phones (and how should it look like). </dd>
 <dt><code>nokiadebug</code><i> filename [[v11-22] [,v33-44]&#8230;]</i></dt>
-<dd>
-</dd><dt><code>nokiadisplayoutput</code></dt>
-<dd>
-</dd><dt><code>nokiadisplaytest</code><i> number</i></dt>
-<dd>
-</dd><dt><code>nokiagetadc</code></dt>
-<dd>
-</dd><dt><code>nokiagetoperatorname</code></dt>
+<dt><code>nokiadisplayoutput</code></dt>
+<dt><code>nokiadisplaytest</code><i> number</i></dt>
+<dt><code>nokiagetadc</code></dt>
+<dt><code>nokiagetoperatorname</code></dt>
 <dd> 6110.c phones have place for name for one GSM network (of course, with flashing it&#8217;s possible to change all names, but Gammu is not flasher ;-)). You can get this name using this option. </dd>
 <dt><code>nokiagetpbkfeatures</code><i> memorytype</i></dt>
-<dd>
-</dd><dt><code>nokiagetscreendump</code></dt>
-<dd>
-</dd><dt><code>nokiagett9</code></dt>
-<dd>
-</dd><dt><code>nokiagetvoicerecord</code><i> location</i></dt>
+<dt><code>nokiagetscreendump</code></dt>
+<dt><code>nokiagett9</code></dt>
+<dt><code>nokiagetvoicerecord</code><i> location</i></dt>
 <dd>
 <p> Get voice record from location and save to WAV file. File is coded using GSM 6.10 codec (available for example in win32). Name of file is like name of voice record in phone. </p>
 </dd><dt><code>nokiamakecamerashoot</code></dt>
-<dd>
-</dd><dt><code>nokianetmonitor</code><i> test</i></dt>
+<dt><code>nokianetmonitor</code><i> test</i></dt>
 <dd> Takes output or set netmonitor for Nokia DCT3 phones. </dd>
 <p> <i>TIP:</i> For more info about this option, please visit <i><a rel="nofollow" href="http://www.mwiacek.com">http://www.mwiacek.com</a></i> and read netmonitor manual. </p>
 <p> <i>TIP:</i> test <code>243</code> enables all tests (after using command <code>gammu nokianetmonitor 243</code> in some phones like 6210 or 9210 have to reboot them to see netmonitor menu) </p>
@@ -811,12 +709,9 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <dt><code>nokiasecuritycode</code></dt>
 <dd> Get/reset to &quot;12345&quot; security code </dd>
 <dt><code>nokiaselftests</code></dt>
-<dd>
-</dd><dt><code>nokiasetlights</code><i> keypad|display|torch on|off</i></dt>
-<dd>
-</dd><dt><code>nokiasetoperatorname</code><i> [networkcode name]</i></dt>
-<dd>
-</dd><dt><code>nokiasetphonemenus</code></dt>
+<dt><code>nokiasetlights</code><i> keypad|display|torch on|off</i></dt>
+<dt><code>nokiasetoperatorname</code><i> [networkcode name]</i></dt>
+<dt><code>nokiasetphonemenus</code></dt>
 <dd> Enable all (?) possible menus for DCT3 Nokia phones: </dd>
 <p> 1. ALS (Alternative Line Service) option menu<br/>
  2. vibra menu for 3210<br/>
@@ -828,52 +723,39 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <p> 1. ALS (Alternative Line Service) option menu<br/>
  2. Bluetooth, WAP bookmarks and settings menu, &#8230; (6310i)<br/>
  3. GPRS Always Online </p>
-<p>&nbsp;<wbr>&#8230; </p>
+<p>&nbsp;&#8230; </p>
 <dt><code>nokiasetvibralevel</code><i> level</i></dt>
 <dd> Set vibra power to &quot;level&quot; (given in percent) </dd>
 <dt><code>nokiatuneradio</code></dt>
-<dd>
-</dd><dt><code>nokiavibratest</code></dt>
-<dd>
-</dd></dl>
+<dt><code>nokiavibratest</code></dt>
+</dl>
 <h3>Siemens specific</h3>
 <dl>
 <dt><code>siemensnetmonact</code><i> netmon_type (1-full, 2-simple)</i></dt>
-<dd>
-</dd><dt><code>siemensnetmonitor</code><i> test</i></dt>
-<dd>
-</dd><dt><code>siemenssatnetmon</code></dt>
-<dd>
-</dd></dl>
+<dt><code>siemensnetmonitor</code><i> test</i></dt>
+<dt><code>siemenssatnetmon</code></dt>
+</dl>
 <h3>Network</h3>
 <dl>
 <dt><code>getgprspoint</code><i> start [stop]</i></dt>
-<dd>
-</dd><dt><code>listnetworks</code><i> [country]</i></dt>
+<dt><code>listnetworks</code><i> [country]</i></dt>
 <dd> Show names/codes of GSM networks known for Gammu </dd>
 <dt><code>monitor</code><i> [times]</i></dt>
 <dd> Get phone status and writes continuously to standard output. Press Ctrl+C to break this state. </dd>
 <dt><code>networkinfo</code></dt>
-<dd>
-</dd><dt><code>nokiadebug</code><i> filename [[v11-22] [,v33-44]&#8230;]</i></dt>
-<dd>
-</dd><dt><code>nokiagetoperatorname</code></dt>
+<dt><code>nokiadebug</code><i> filename [[v11-22] [,v33-44]&#8230;]</i></dt>
+<dt><code>nokiagetoperatorname</code></dt>
 <dd> 6110.c phones have place for name for one GSM network (of course, with flashing it&#8217;s possible to change all names, but Gammu is not flasher ;-)). You can get this name using this option. </dd>
 <dt><code>nokianetmonitor</code><i> test</i></dt>
 <dd> Takes output or set netmonitor for Nokia DCT3 phones. </dd>
 <p> <i>TIP:</i> For more info about this option, please visit <i><a rel="nofollow" href="http://www.mwiacek.com">http://www.mwiacek.com</a></i> and read netmonitor manual. </p>
 <p> <i>TIP:</i> test <code>243</code> enables all tests (after using command <code>gammu nokianetmonitor 243</code> in some phones like 6210 or 9210 have to reboot them to see netmonitor menu) </p>
 <dt><code>nokiasetoperatorname</code><i> [networkcode name]</i></dt>
-<dd>
-</dd><dt><code>setautonetworklogin</code></dt>
-<dd>
-</dd><dt><code>siemensnetmonact</code><i> netmon_type (1-full, 2-simple)</i></dt>
-<dd>
-</dd><dt><code>siemensnetmonitor</code><i> test</i></dt>
-<dd>
-</dd><dt><code>siemenssatnetmon</code></dt>
-<dd>
-</dd></dl>
+<dt><code>setautonetworklogin</code></dt>
+<dt><code>siemensnetmonact</code><i> netmon_type (1-full, 2-simple)</i></dt>
+<dt><code>siemensnetmonitor</code><i> test</i></dt>
+<dt><code>siemenssatnetmon</code></dt>
+</dl>
 <h3>WAP settings and bookmarks</h3>
 <dl>
 <dt><code>addnew</code><i> file [-yes]</i></dt>
@@ -918,15 +800,12 @@ Entry\([0-9][0-9]\)TextUnicode = \([^
 Entry\1Text = &quot;\+36\2\3&quot;
  </p>
 <dt><code>clearall</code></dt>
-<dd>
-</dd><dt><code>deletewapbookmark</code><i> start [stop]</i></dt>
+<dt><code>deletewapbookmark</code><i> start [stop]</i></dt>
 <dd> Delete WAP bookmarks from phone. </dd>
 <p> Locations are numerated from 1. </p>
 <dt><code>getchatsettings</code><i> start [stop]</i></dt>
-<dd>
-</dd><dt><code>getsyncmlsettings</code><i> start [stop]</i></dt>
-<dd>
-</dd><dt><code>getwapbookmark</code><i> start [stop]</i></dt>
+<dt><code>getsyncmlsettings</code><i> start [stop]</i></dt>
+<dt><code>getwapbookmark</code><i> start [stop]</i></dt>
 <dd> Get WAP bookmarks from phone. </dd>
 <p> Locations are numerated from 1. </p>
 <dt><code>getwapsettings</code><i> start [stop]</i></dt>
@@ -937,56 +816,38 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <p> Please note that restoring deletes all current content in phone. If you want only to add entries to phone, use addnew. </p>
 <p> In some phones restoring calendar notes will not show error, but won&#8217;t be done, when phone doesn&#8217;t have set clock inside. </p>
 <dt><code>savefile BOOKMARK</code><i> target.url file location</i></dt>
-<dd>
-</dd><dt><code>savesms BOOKMARK</code><i> file location [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>savesms BOOKMARK</code><i> file location [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
 <dd> Read WAP bookmark from file created by <code>backup</code> option and saves in Nokia format as SMS </dd>
 <dt><code>savesms WAPINDICATOR</code><i> URL Title [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>savesms WAPSETTINGS</code><i> file location DATA|GPRS [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>savesms WAPSETTINGS</code><i> file location DATA|GPRS [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
 <dd> Read WAP settings from file created by <code>backup</code> option and saves in Nokia format as SMS </dd>
 <dt><code>sendsms BOOKMARK</code><i> destination file location [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>sendsms WAPINDICATOR</code><i> destination URL Title [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>sendsms WAPSETTINGS</code><i> destination file location DATA|GPRS [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd></dl>
+<dt><code>sendsms WAPINDICATOR</code><i> destination URL Title [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>sendsms WAPSETTINGS</code><i> destination file location DATA|GPRS [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+</dl>
 <h3>MMS and MMS settings</h3>
 <dl>
 <dt><code>getallmms</code><i> [-save]</i></dt>
-<dd>
-</dd><dt><code>geteachmms</code><i> [-save]</i></dt>
-<dd>
-</dd><dt><code>getmmsfolders</code></dt>
-<dd>
-</dd><dt><code>getmmssettings</code><i> start [stop]</i></dt>
-<dd>
-</dd><dt><code>readmmsfile</code><i> file [-save]</i></dt>
-<dd>
-</dd><dt><code>savesms MMSINDICATOR</code><i> URL Title Sender [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>savesms MMSSETTINGS</code><i> file location [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd><dt><code>sendsms MMSINDICATOR</code><i> destination URL Title Sender [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>geteachmms</code><i> [-save]</i></dt>
+<dt><code>getmmsfolders</code></dt>
+<dt><code>getmmssettings</code><i> start [stop]</i></dt>
+<dt><code>readmmsfile</code><i> file [-save]</i></dt>
+<dt><code>savesms MMSINDICATOR</code><i> URL Title Sender [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>savesms MMSSETTINGS</code><i> file location [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
+<dt><code>sendsms MMSINDICATOR</code><i> destination URL Title Sender [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
 <dd>
 <p> Sends a message with MMS indication. The recipient phone will then download MMS from given URL and display it. </p>
 <p> Please note that you should provide valid smil data on that URL. </p>
 </dd><dt><code>sendsms MMSSETTINGS</code><i> destination file location [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num]</i></dt>
-<dd>
-</dd></dl>
+</dl>
 <h3>Phone tests</h3>
 <dl>
 <dt><code>nokiadisplaytest</code><i> number</i></dt>
-<dd>
-</dd><dt><code>nokiagetadc</code></dt>
-<dd>
-</dd><dt><code>nokiaselftests</code></dt>
-<dd>
-</dd><dt><code>nokiasetlights</code><i> keypad|display|torch on|off</i></dt>
-<dd>
-</dd><dt><code>nokiavibratest</code></dt>
-<dd>
-</dd></dl>
+<dt><code>nokiagetadc</code></dt>
+<dt><code>nokiaselftests</code></dt>
+<dt><code>nokiasetlights</code><i> keypad|display|torch on|off</i></dt>
+<dt><code>nokiavibratest</code></dt>
+</dl>
 <h3>FM radio</h3>
 <dl>
 <dt><code>addnew</code><i> file [-yes]</i></dt>
@@ -1031,12 +892,10 @@ Entry\([0-9][0-9]\)TextUnicode = \([^
 Entry\1Text = &quot;\+36\2\3&quot;
  </p>
 <dt><code>clearall</code></dt>
-<dd>
-</dd><dt><code>getfmstation</code><i> start [stop]</i></dt>
+<dt><code>getfmstation</code><i> start [stop]</i></dt>
 <dd> Show info about FM stations in phone </dd>
 <dt><code>nokiatuneradio</code></dt>
-<dd>
-</dd><dt><code>restore</code><i> file [-yes]</i></dt>
+<dt><code>restore</code><i> file [-yes]</i></dt>
 <dd> Restore settings written in file created using <code>backup</code> option. </dd>
 <p> Please note that restoring deletes all current content in phone. If you want only to add entries to phone, use addnew. </p>
 <p> In some phones restoring calendar notes will not show error, but won&#8217;t be done, when phone doesn&#8217;t have set clock inside. </p>
@@ -1047,8 +906,7 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <dd>
 <p> Gammu connects to <a rel="nofollow" href="http://www.gammu.org">www.gammu.org</a> and checks for latest firmware versions available for the device. The file &lt;<a rel="nofollow" href="http://www.gammu.org/support/phones/phonedbxml.php?model=x">http://www.gammu.org/support/phones/phonedbxml.php?model=x</a>&gt; will be downloaded, all phone details will be read from it and (if any higher firmware exist) displayed info to user on each application startup. No private data are sent to server. Internet connection to <a rel="nofollow" href="http://www.gammu.org">www.gammu.org</a> on port 80 required. </p>
 </dd><dt><code>getdisplaystatus</code></dt>
-<dd>
-</dd><dt><code>getsecuritystatus</code></dt>
+<dt><code>getsecuritystatus</code></dt>
 <dd> Show, if phone wait for security code (like PIN, PUK, etc.) or not </dd>
 <dt><code>identify</code></dt>
 <dd> Show the most important phone data. </dd>
@@ -1060,10 +918,8 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <h3>Phone settings</h3>
 <dl>
 <dt><code>getcalendarsettings</code></dt>
-<dd>
-</dd><dt><code>getprofile</code><i> start [stop]</i></dt>
-<dd>
-</dd><dt><code>resetphonesettings</code><i> PHONE|DEV|UIF|ALL|FACTORY</i></dt>
+<dt><code>getprofile</code><i> start [stop]</i></dt>
+<dt><code>resetphonesettings</code><i> PHONE|DEV|UIF|ALL|FACTORY</i></dt>
 <dd> Reset phone settings. <i>BE CAREFULL !!!!</i> </dd>
 <p> <code>PHONE:</code> </p>
 <p> <code>DEV:</code> </p>
@@ -1084,8 +940,7 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <dt><code>savesms PROFILE</code><i> [-folder id] [-unread] [-read] [-unsent] [-sent] [-sender number] [-smsname name] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-name name] [-bitmap bitmap] [-ringtone ringtone]</i></dt>
 <dd> Read ringtone (RTTL) format and bitmap (Picture Image size) and name and save as Nokia profile. </dd>
 <dt><code>sendsms PROFILE</code><i> destination [-report] [-validity HOUR|6HOURS|DAY|3DAYS|WEEK|MAX] [-save [-folder number]] [-smscset number] [-smscnumber number] [-reply] [-maxsms num] [-name name] [-bitmap bitmap] [-ringtone ringtone]</i></dt>
-<dd>
-</dd></dl>
+</dl>
 <h3>Dumps decoding</h3>
 <dl>
 <dt><code>decodebinarydump</code><i> file [phonemodel]</i></dt>
@@ -1093,22 +948,18 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <dt><code>decodesniff</code><i> MBUS2|IRDA file [phonemodel]</i></dt>
 <dd> Option available only, if Gammu was compiled with debug. Allows to decode sniffs. See <i>/docs/develop/develop.txt</i> for more details. </dd>
 <dt><code>makeconverttable</code><i> file</i></dt>
-<dd>
-</dd></dl>
+</dl>
 <h3>Functions that don&#8217;t fit elsewhere</h3>
 <dl>
 <dt><code>batch</code><i> [file]</i></dt>
-<dd>
-</dd><dt><code>entersecuritycode</code><i> PIN|PUK|PIN2|PUK2|PHONE|NETWORK code|-</i></dt>
+<dt><code>entersecuritycode</code><i> PIN|PUK|PIN2|PUK2|PHONE|NETWORK code|-</i></dt>
 <dd> Allow to enter security code from PC. When code is -, it is read from stdin. </dd>
 <dt><code>nokiagetscreendump</code></dt>
-<dd>
-</dd><dt><code>nokiagetvoicerecord</code><i> location</i></dt>
+<dt><code>nokiagetvoicerecord</code><i> location</i></dt>
 <dd>
 <p> Get voice record from location and save to WAV file. File is coded using GSM 6.10 codec (available for example in win32). Name of file is like name of voice record in phone. </p>
 </dd><dt><code>nokiamakecamerashoot</code></dt>
-<dd>
-</dd><dt><code>nokiasetphonemenus</code></dt>
+<dt><code>nokiasetphonemenus</code></dt>
 <dd> Enable all (?) possible menus for DCT3 Nokia phones: </dd>
 <p> 1. ALS (Alternative Line Service) option menu<br/>
  2. vibra menu for 3210<br/>
@@ -1120,7 +971,7 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <p> 1. ALS (Alternative Line Service) option menu<br/>
  2. Bluetooth, WAP bookmarks and settings menu, &#8230; (6310i)<br/>
  3. GPRS Always Online </p>
-<p>&nbsp;<wbr>&#8230; </p>
+<p>&nbsp;&#8230; </p>
 <dt><code>nokiasetvibralevel</code><i> level</i></dt>
 <dd> Set vibra power to &quot;level&quot; (given in percent) </dd>
 <dt><code>presskeysequence</code><i> mMnNpPuUdD+-123456789*0#gGrR&lt;&gt;[]hHcCjJfFoOmMdD@</i></dt>
@@ -1138,15 +989,13 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <dd> Make phone reset: soft (without asking for PIN) or hard (with PIN). </dd>
 <p> <i>Note:</i> some phones will make hard reset even with <code>SOFT</code> option. </p>
 <dt><code>searchphone</code><i> [-debug]</i></dt>
-<dd>
-</dd></dl>
+</dl>
 <h3>Gammu information</h3>
 <dl>
 <dt><code>checkversion</code><i> [stable]</i></dt>
 <dd> Checks whether there is newer Gammu version available online (if Gammu has been compiled with CURL). If you pass additional parameter stable, only stable versions will be checked. </dd>
 <dt><code>features</code></dt>
-<dd>
-</dd><dt><code>help</code></dt>
+<dt><code>help</code></dt>
 <dd> Output help information and exit. </dd>
 <dt><code>version</code></dt>
 <dd> Output version information and exit. </dd>
@@ -1185,10 +1034,10 @@ Entry\1Text = &quot;\+36\2\3&quot;
 <h2>REPORTING BUGS</h2>
 <p> There are definitely many bugs, reporting to author is welcome. Please include some useful information when sending bug reports (especially debug logs, operating system, it&#8217;s version and phone information are needed). </p>
 <p> To generate debug log, enable it in gammurc (alternatively you can do it on command line using -d textall -f /tmp/gammu.log): </p>
-<p>&nbsp;<wbr>[gammu]<br/>
-&nbsp;<wbr>&#8230;your connection settings&#8230;<br/>
-&nbsp;<wbr>logfile&nbsp;<wbr>=&nbsp;<wbr>/tmp/gammu.log<br/>
-&nbsp;<wbr>logformat&nbsp;<wbr>=&nbsp;<wbr>textall </p>
+<p>&nbsp;[gammu]<br/>
+&nbsp;&#8230;your connection settings&#8230;<br/>
+&nbsp;logfile&nbsp;=&nbsp;/tmp/gammu.log<br/>
+&nbsp;logformat&nbsp;=&nbsp;textall </p>
 <p> With this settings, Gammu generates /tmp/gammu.log on each connection to phone and stores dump of communication there. You can also find some hints for improving support for your phone in this log. </p>
 <p> Please report bugs to &lt;<a rel="nofollow" href="http://bugs.cihar.com">http://bugs.cihar.com</a>&gt;. </p>
 <h2>AUTHOR</h2>

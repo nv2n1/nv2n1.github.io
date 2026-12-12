@@ -13,8 +13,7 @@ description: "memdup_user – duplicate memory region from user space"
 <h2>Arguments</h2>
 <p><i>src</i></p>
 <dl>
-<dd>
-</dd><dd>source address in user space</dd></dl>
+<dd>source address in user space</dd></dl>
 <p> <i>len</i></p>
 <dl>
 <dd>number of bytes to copy</dd></dl>

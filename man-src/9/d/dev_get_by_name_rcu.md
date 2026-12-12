@@ -13,8 +13,7 @@ description: "dev_get_by_name_rcu – find a device by its name"
 <h2>Arguments</h2>
 <p><i>net</i></p>
 <dl>
-<dd>
-</dd><dd>the applicable net namespace</dd></dl>
+<dd>the applicable net namespace</dd></dl>
 <p> <i>name</i></p>
 <dl>
 <dd>name to find</dd></dl>

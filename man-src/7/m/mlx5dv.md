@@ -19,4 +19,4 @@ description: "mlx5dv – Direct verbs for mlx5 devices This is low level access 
 <h2>Authors</h2>
 <dl>
 <dt>Leon Romanovsky &lt;leonro [at] mellanox.com&gt;</dt>
-<dd></dd></dl>
+</dl>

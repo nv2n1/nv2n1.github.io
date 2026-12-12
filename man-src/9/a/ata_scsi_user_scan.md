@@ -13,8 +13,7 @@ description: "ata_scsi_user_scan – indication for user-initiated bus scan"
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI host to scan</dd></dl>
+<dd>SCSI host to scan</dd></dl>
 <p> <i>channel</i></p>
 <dl>
 <dd>Channel to scan</dd></dl>

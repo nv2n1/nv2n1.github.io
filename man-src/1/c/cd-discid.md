@@ -15,11 +15,11 @@ description: "cd-discid – read CD and get CDDB discid information"
 <p> In order to do CDDB queries over the Internet, you must know the DiscID of the CD you are querying. <code>cd-discid</code> provides you with that information. It outputs the discid, the number of tracks, the frame offset of all of the tracks, and the total length of the CD in seconds, on one line in a space-delimited format. <code>cd-discid</code> was designed as a backend tool for cdgrab (now <code>abcde</code>) but will work independently of it.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;musicbrainz</code></dt>
+<dt><code>--musicbrainz</code></dt>
 <dd> Output a TOC that is suitable for calculating the MusicBrainz disc id.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display a brief help message.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version.</dd>
 <dt><code>devicename</code></dt>
 <dd> CD-ROM block device name that contains the CD to be queried. If this option is omitted, the following device name is assumed:</dd>

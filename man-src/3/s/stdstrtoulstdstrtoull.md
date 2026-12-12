@@ -56,18 +56,18 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;Parsing &#8217;10 200000000000000000000000000000 30 -40&#8242;:<br/>
-&nbsp;<wbr>&nbsp;&#8217;10&#8217; -&gt; 10<br/>
-&nbsp;<wbr>&nbsp;&#8216; 200000000000000000000000000000&#8217; -&gt; range error, got 18446744073709551615<br/>
-&nbsp;<wbr>&nbsp;&#8216; 30&#8217; -&gt; 30<br/>
-&nbsp;<wbr>&nbsp;&#8216; -40&#8217; -&gt; 18446744073709551576</p>
+<p>&nbsp;&nbsp;Parsing &#8217;10 200000000000000000000000000000 30 -40&#8242;:<br/>
+&nbsp;&nbsp;&#8217;10&#8217; -&gt; 10<br/>
+&nbsp;&nbsp;&#8216; 200000000000000000000000000000&#8217; -&gt; range error, got 18446744073709551615<br/>
+&nbsp;&nbsp;&#8216; 30&#8217; -&gt; 30<br/>
+&nbsp;&nbsp;&#8216; -40&#8217; -&gt; 18446744073709551576</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a wide string to an unsigned integer value<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a wide string to an unsigned integer value<br/>
 wcstoul <i>(function)</i><br/>
 wcstoull<br/>
 atoi converts a byte string to an integer value<br/>
 atol <i>(function)</i><br/>
 atoll<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a byte string to an integer value<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a byte string to an integer value<br/>
 strtol <i>(function)</i><br/>
 strtoll </p>

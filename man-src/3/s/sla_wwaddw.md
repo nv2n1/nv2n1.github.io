@@ -18,18 +18,16 @@ description: "sla_wwaddw.f –"
 <p> <code>SLA_WWADDW</code> adds a vector into a doubled-single vector. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     SLA_WWADDW adds a vector W into a doubled-single vector (X, Y).
     This works for all extant IBM's hex and binary floating point
     arithmetics, but not for decimal.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
             The length of vectors X, Y, and W.
@@ -49,18 +47,16 @@ description: "sla_wwaddw.f –"
           W is REAL array, dimension (N)
             The vector to be added.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 82 of file sla_wwaddw.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -25,9 +25,8 @@ description: "Lintian::Inspect::Changelog — Parse a literal version string int
 <dt>parse (STRING)</dt>
 <dd>Parses STRING as the content of a debian/changelog file.</dd>
 <dt>errors</dt>
-<dd>
-</dd><dt>entries</dt>
-<dd></dd></dl>
+<dt>entries</dt>
+</dl>
 <h2>Author</h2>
 <p>Originally written by Felix Lechner &lt;felix.lechner [at] lease-up.com&gt; for Lintian.</p>
 <h2>See Also</h2>

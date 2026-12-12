@@ -10,12 +10,11 @@ description: "docker-network-create – create a new network"
 
 <p> docker-network-create &#8211; create a new network </p>
 <h2>SYNOPSIS</h2>
-<p> <code>docker network create</code> [<code>&#8211;aux-address</code>=<i>map[]</i>] [<code>-d</code>|<code>&#8211;driver</code>=<i>DRIVER</i>] [<code>&#8211;gateway</code>=<i>[]</i>] [<code>&#8211;help</code>] [<code>&#8211;internal</code>] [<code>&#8211;ip-range</code>=<i>[]</i>] [<code>&#8211;ipam-driver</code>=<i>default</i>] [<code>&#8211;ipam-opt</code>=<i>map[]</i>] [<code>&#8211;ipv6</code>] [<code>&#8211;label</code>[=<i>[]</i>]] [<code>-o</code>|<code>&#8211;opt</code>=<i>map[]</i>] [<code>&#8211;subnet</code>=<i>[]</i>] NETWORK-NAME </p>
+<p> <code>docker network create</code> [<code>--aux-address</code>=<i>map[]</i>] [<code>-d</code>|<code>--driver</code>=<i>DRIVER</i>] [<code>--gateway</code>=<i>[]</i>] [<code>--help</code>] [<code>--internal</code>] [<code>--ip-range</code>=<i>[]</i>] [<code>--ipam-driver</code>=<i>default</i>] [<code>--ipam-opt</code>=<i>map[]</i>] [<code>--ipv6</code>] [<code>--label</code>[=<i>[]</i>]] [<code>-o</code>|<code>--opt</code>=<i>map[]</i>] [<code>--subnet</code>=<i>[]</i>] NETWORK-NAME </p>
 <h2>DESCRIPTION</h2>
 <p> Creates a new network. The DRIVER accepts bridge or overlay which are the built-in network drivers. If you have installed a third party or your own custom network driver you can specify that DRIVER here also. If you don&#8217;t specify the &#8211;driver option, the command automatically creates a bridge network for you. When you install Docker Engine it creates a bridge network automatically. This network corresponds to the docker0 bridge that Engine has traditionally relied on. When launch a new container with docker run it automatically connects to this bridge network. You cannot remove this default bridge network but you can create new ones using the network create command. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network create -d bridge my-bridge-network
 </pre>
@@ -34,8 +33,7 @@ $ docker network create -d bridge my-bridge-network
 <p> It is also a good idea, though not required, that you install Docker Swarm on to manage the cluster that makes up your network. Swarm provides sophisticated discovery and server management that can assist your implementation. </p>
 <p> Once you have prepared the overlay network prerequisites you simply choose a Docker host in the cluster and issue the following to create the network: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network create -d overlay my-multihost-network
 </pre>
@@ -44,8 +42,7 @@ $ docker network create -d overlay my-multihost-network
 <h2>Connect containers</h2>
 <p> When you start a container use the &#8211;net flag to connect it to a network. This adds the busybox container to the mynet network. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker run -itd --net=mynet busybox
 </pre>
@@ -56,24 +53,21 @@ $ docker run -itd --net=mynet busybox
 <h2>Specifying advanced options</h2>
 <p> When you create a network, Engine creates a non-overlapping subnetwork for the network by default. This subnetwork is not a subdivision of an existing network. It is purely for ip-addressing purposes. You can override this default and specify subnetwork values directly using the &#8211;subnet option. On a bridge network you can only create a single subnet: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker network create -d bridge --subnet=192.168.0.0/16 br0
 </pre>
 </dd></dl>
 <p> Additionally, you also specify the &#8211;gateway &#8211;ip-range and &#8211;aux-address options. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ docker network create-- driver = bridge-- subnet = 172.28.0.0 / 16 --ip - range = 172.28.5.0 / 24 --gateway = 172.28.5.254 br0
 </code></pre>
 </dd></dl>
 <p> If you omit the &#8211;gateway flag the Engine selects one for you from inside a preferred pool. For overlay networks and for network driver plugins that support it you can create multiple subnetworks. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ docker network create - d overlay-- subnet = 192.168.0.0 / 16 --subnet = 192.170.0.0 / 16 --gateway = 192.168.0.100 \ 
   --gateway = 192.170.0.100 --ip - range = 192.168.1.0 / 24 --aux - address = "my-router=192.168.1.5" --aux - address = "my-switch=192.168.1.6" --aux - address = "my-printer=192.170.1.5" --aux - address = "my-nas=192.170.1.6" my - multihost - network
@@ -83,29 +77,29 @@ $ docker network create - d overlay-- subnet = 192.168.0.0 / 16 --subnet = 192.1
 <h3>Network internal mode</h3>
 <p> By default, when you connect a container to an overlay network, Docker also connects a bridge network to it to provide external connectivity. If you want to create an externally isolated overlay network, you can specify the &#8211;internal option. </p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;aux-address</code>=map[]<br/>
-&nbsp;<wbr>&nbsp;<wbr>Auxiliary IPv4 or IPv6 addresses used by network driver </p>
-<p> <code>-d</code>, <code>&#8211;driver</code>=<i>DRIVER</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>Driver to manage the Network bridge or overlay. The default is bridge. </p>
-<p> <code>&#8211;gateway</code>=[]<br/>
-&nbsp;<wbr>&nbsp;<wbr>IPv4 or IPv6 Gateway for the master subnet </p>
-<p> <code>&#8211;help</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Print usage </p>
-<p> <code>&#8211;internal</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Restrict external access to the network </p>
-<p> <code>&#8211;ip-range</code>=[]<br/>
-&nbsp;<wbr>&nbsp;<wbr>Allocate container ip from a sub-range </p>
-<p> <code>&#8211;ipam-driver</code>=<i>default</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>IP Address Management Driver </p>
-<p> <code>&#8211;ipam-opt</code>=map[]<br/>
-&nbsp;<wbr>&nbsp;<wbr>Set custom IPAM driver options </p>
-<p> <code>&#8211;ipv6</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Enable IPv6 networking </p>
-<p> <code>&#8211;label</code>=<i>label</i><br/>
+<p> <code>--aux-address</code>=map[]<br/>
+&nbsp;&nbsp;Auxiliary IPv4 or IPv6 addresses used by network driver </p>
+<p> <code>-d</code>, <code>--driver</code>=<i>DRIVER</i><br/>
+&nbsp;&nbsp;Driver to manage the Network bridge or overlay. The default is bridge. </p>
+<p> <code>--gateway</code>=[]<br/>
+&nbsp;&nbsp;IPv4 or IPv6 Gateway for the master subnet </p>
+<p> <code>--help</code><br/>
+&nbsp;&nbsp;Print usage </p>
+<p> <code>--internal</code><br/>
+&nbsp;&nbsp;Restrict external access to the network </p>
+<p> <code>--ip-range</code>=[]<br/>
+&nbsp;&nbsp;Allocate container ip from a sub-range </p>
+<p> <code>--ipam-driver</code>=<i>default</i><br/>
+&nbsp;&nbsp;IP Address Management Driver </p>
+<p> <code>--ipam-opt</code>=map[]<br/>
+&nbsp;&nbsp;Set custom IPAM driver options </p>
+<p> <code>--ipv6</code><br/>
+&nbsp;&nbsp;Enable IPv6 networking </p>
+<p> <code>--label</code>=<i>label</i><br/>
 Set metadata for a network </p>
-<p> <code>-o</code>, <code>&#8211;opt</code>=map[]<br/>
-&nbsp;<wbr>&nbsp;<wbr>Set custom driver options </p>
-<p> <code>&#8211;subnet</code>=[]<br/>
-&nbsp;<wbr>&nbsp;<wbr>Subnet in CIDR format that represents a network segment </p>
+<p> <code>-o</code>, <code>--opt</code>=map[]<br/>
+&nbsp;&nbsp;Set custom driver options </p>
+<p> <code>--subnet</code>=[]<br/>
+&nbsp;&nbsp;Subnet in CIDR format that represents a network segment </p>
 <h2>HISTORY</h2>
 <p> OCT 2015, created by Mary Anthony &lt;mary [at] docker.com&gt; </p>

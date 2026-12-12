@@ -4,6 +4,7 @@ name: "testlintianbuild"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-testlintianbuild/"
+description: "Test::Lintian::Build -- routines to prepare the work directories"
 ---
 
 Test::Lintian::Build -- routines to prepare the work directories 

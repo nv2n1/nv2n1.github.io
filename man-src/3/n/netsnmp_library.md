@@ -282,8 +282,7 @@ int snmp_errno = 0</code></pre>
  <i>in_session</i> session for errors</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>called by _sess_open(), <code>snmp_sess_add_ex()</code></dd>
 <dt>*</dt>

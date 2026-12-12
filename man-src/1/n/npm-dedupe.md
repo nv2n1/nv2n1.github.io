@@ -11,8 +11,7 @@ description: "npm-dedupe – Reduce duplication"
 <p> <code>npm-dedupe</code> &#8211; Reduce duplication </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm dedupe
 npm ddp
@@ -23,8 +22,7 @@ aliases: find-dupes, ddp
 <p> Searches the local package tree and attempts to simplify the overall structure by moving dependencies further up the tree, where they can be more effectively shared by multiple dependent packages. </p>
 <p> For example, consider this dependency graph: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 a + --b &lt; --depends on c @1.0.x |   `--c @1.0.3
 `--d &lt; --depends on c @~1.0.9
@@ -33,8 +31,7 @@ a + --b &lt; --depends on c @1.0.x |   `--c @1.0.3
 </dd></dl>
 <p> In this case, <code>npm dedupe</code> will transform the tree to: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 a
 +-- b

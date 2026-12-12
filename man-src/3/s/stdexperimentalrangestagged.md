@@ -4,6 +4,7 @@ name: "stdexperimentalrangestagged"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangestagged/"
+description: "std::experimental::ranges::tagged<Base,Tags...>::tagged - std::experimental::ranges::tagged<Base,Tags...>::tagged"
 ---
 
 std::experimental::ranges::tagged&lt;Base,Tags...&gt;::tagged - std::experimental::ranges::tagged&lt;Base,Tags...&gt;::tagged

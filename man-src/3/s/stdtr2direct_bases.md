@@ -4,6 +4,7 @@ name: "stdtr2direct_bases"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtr2direct_bases/"
+description: "std::tr2::direct_bases< _Tp > -"
 ---
 
 std::tr2::direct_bases&lt; _Tp &gt; -

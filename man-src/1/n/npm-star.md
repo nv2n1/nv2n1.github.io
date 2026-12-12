@@ -11,8 +11,7 @@ description: "npm-star – Mark your favorite packages"
 <p> <code>npm-star</code> &#8211; Mark your favorite packages </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm star[&lt;pkg&gt;...] npm unstar[&lt;pkg&gt;...]
 </code></pre>

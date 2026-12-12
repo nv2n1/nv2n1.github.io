@@ -11,10 +11,10 @@ description: "gcov – coverage testing tool"
 <p> gcov &#8211; coverage testing tool </p>
 <h2>SYNOPSIS</h2>
 <p> gcov [<code>-v</code>|<code>&#8212;version</code>] [<code>-h</code>|<code>&#8212;help</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-b</code>|<code>&#8212;branch-probabilities</code>]&nbsp;<wbr>[<code>-c</code>|<code>&#8212;branch-counts</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-n</code>|<code>&#8212;no-output</code>]&nbsp;<wbr>[<code>-l</code>|<code>&#8212;long-file-names</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-f</code>|<code>&#8212;function-summaries</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-o</code>|<code>&#8212;object-directory</code>&nbsp;<wbr><i>directory</i>]&nbsp;<wbr><i>sourcefile</i></p>
+&nbsp;&nbsp;[<code>-b</code>|<code>&#8212;branch-probabilities</code>]&nbsp;[<code>-c</code>|<code>&#8212;branch-counts</code>]<br/>
+&nbsp;&nbsp;[<code>-n</code>|<code>&#8212;no-output</code>]&nbsp;[<code>-l</code>|<code>&#8212;long-file-names</code>]<br/>
+&nbsp;&nbsp;[<code>-f</code>|<code>&#8212;function-summaries</code>]<br/>
+&nbsp;&nbsp;[<code>-o</code>|<code>&#8212;object-directory</code>&nbsp;<i>directory</i>]&nbsp;<i>sourcefile</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>gcov</code> is a test coverage program. Use it in concert with GCC to analyze your programs to help create more efficient, faster running code. You can use <code>gcov</code> as a profiling tool to help discover where your optimization efforts will best affect your code. You can also use <code>gcov</code> along with the other profiling tool, <code>gprof</code>, to assess which parts of your code use the greatest amount of computing time. </p>
 <p> Profiling tools help you analyze your code&#8217;s performance. Using a profiler such as <code>gcov</code> or <code>gprof</code>, you can find out some basic performance statistics, such as: </p>
@@ -33,36 +33,28 @@ description: "gcov – coverage testing tool"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8212;help</code></dt>
+<dt><code>&#8212;help</code></dt>
 <dd> Display help about using <code>gcov</code> (on the standard output), and exit without doing any further processing. </dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8212;version</code></dt>
+<dt><code>&#8212;version</code></dt>
 <dd> Display the <code>gcov</code> version number (on the standard output), and exit without doing any further processing. </dd>
 <dt><code>-b</code></dt>
-<dd>
-</dd><dt><code>&#8212;branch-probabilities</code></dt>
+<dt><code>&#8212;branch-probabilities</code></dt>
 <dd> Write branch frequencies to the output file, and write branch summary info to the standard output. This option allows you to see how often each branch in your program was taken. </dd>
 <dt><code>-c</code></dt>
-<dd>
-</dd><dt><code>&#8212;branch-counts</code></dt>
+<dt><code>&#8212;branch-counts</code></dt>
 <dd> Write branch frequencies as the number of branches taken, rather than the percentage of branches taken. </dd>
 <dt><code>-n</code></dt>
-<dd>
-</dd><dt><code>&#8212;no-output</code></dt>
+<dt><code>&#8212;no-output</code></dt>
 <dd> Do not create the <code>gcov</code> output file. </dd>
 <dt><code>-l</code></dt>
-<dd>
-</dd><dt><code>&#8212;long-file-names</code></dt>
+<dt><code>&#8212;long-file-names</code></dt>
 <dd> Create long file names for included source files. For example, if the header file <i>x.h</i> contains code, and was included in the file <i>a.c</i>, then running <code>gcov</code> on the file <i>a.c</i> will produce an output file called <i>a.c.x.h.gcov</i> instead of <i>x.h.gcov</i>. This can be useful if <i>x.h</i> is included in multiple source files. </dd>
 <dt><code>-f</code></dt>
-<dd>
-</dd><dt><code>&#8212;function-summaries</code></dt>
+<dt><code>&#8212;function-summaries</code></dt>
 <dd> Output summaries for each function in addition to the file level summary. </dd>
 <dt><code>-o</code> <i>directory</i></dt>
-<dd>
-</dd><dt><code>&#8212;object-directory</code> <i>directory</i></dt>
+<dt><code>&#8212;object-directory</code> <i>directory</i></dt>
 <dd> The directory where the object files live. Gcov will search for <i>.bb</i>, <i>.bbg</i>, and <i>.da</i> files in this directory.</dd></dl>
 <p> When using <code>gcov</code>, you must first compile your program with two special GCC options: <code>-fprofile-arcs -ftest-coverage</code>. This tells the compiler to generate additional information needed by gcov (basically a flow graph of the program) and also includes additional code in the object files for generating the extra profiling information needed by gcov. These additional files are placed in the directory where the source code is located. </p>
 <p> Running the program will cause profile output to be generated. For each source file compiled with <code>-fprofile-arcs</code>, an accompanying <i>.da</i> file will be placed in the source directory. </p>

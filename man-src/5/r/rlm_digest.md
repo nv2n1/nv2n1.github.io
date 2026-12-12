@@ -17,11 +17,11 @@ description: "rlm_digest – FreeRADIUS Module"
 <dl>
 <dd>
 <pre>#---
-<br>
+<br/>
 test Auth-Type := Digest, User-Password = &quot;test&quot;
-<br>
+<br/>
  Reply-Message = &quot;Hello, test with digest&quot;
-<br>
+<br/>
 #---</pre>
 </dd></dl>
 <p> Once the server has been started (debugging mode is recommended), use &#8216;<i>radclient</i> to send the following packet to the server:</p>

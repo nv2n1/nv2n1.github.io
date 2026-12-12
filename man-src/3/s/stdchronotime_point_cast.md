@@ -4,6 +4,7 @@ name: "stdchronotime_point_cast"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronotime_point_cast/"
+description: "std::chrono::time_point_cast - std::chrono::time_point_cast"
 ---
 
 std::chrono::time_point_cast - std::chrono::time_point_cast
@@ -60,5 +61,5 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;4000 ms 
-&nbsp;<wbr>&nbsp;5000 ms
+&nbsp;&nbsp;4000 ms 
+&nbsp;&nbsp;5000 ms

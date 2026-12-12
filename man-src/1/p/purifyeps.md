@@ -10,11 +10,11 @@ description: "purifyeps – make an Encapsulated PostScript file work with both 
 
 <p> purifyeps &#8211; make an Encapsulated PostScript file work with both dvips and pdflatex </p>
 <h2>SYNOPSIS</h2>
-<p> purifyeps <code>&#8211;help</code> </p>
-<p> purifyeps <code>&#8211;version</code> </p>
-<p> purifyeps [<code>&#8211;fontmap</code>=<i>.fmp file</i>] [<i>.eps input file</i> [<i>.eps output file</i>]] </p>
-<p> purifyeps <code>&#8211;make-man</code>[=<i>filename</i>] [<code>&#8211;section</code>=<i>section</i>] </p>
-<p> purifyeps <code>&#8211;make-ps-man</code>[=<i>filename</i>] [<code>&#8211;section</code>=<i>section</i>]</p>
+<p> purifyeps <code>--help</code> </p>
+<p> purifyeps <code>--version</code> </p>
+<p> purifyeps [<code>--fontmap</code>=<i>.fmp file</i>] [<i>.eps input file</i> [<i>.eps output file</i>]] </p>
+<p> purifyeps <code>--make-man</code>[=<i>filename</i>] [<code>--section</code>=<i>section</i>] </p>
+<p> purifyeps <code>--make-ps-man</code>[=<i>filename</i>] [<code>--section</code>=<i>section</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> While <code>pdflatex</code> has a number of nice features, its primary shortcoming relative to standard <code>latex</code>+<code>dvips</code> is that it is unable to read ordinary Encapsulated PostScript (EPS) files, the most common graphics format in the LaTeX world. <code>pdflatex</code> can read only the following types of graphics files:</p>
 <dl>
@@ -29,15 +29,15 @@ description: "purifyeps – make an Encapsulated PostScript file work with both 
 <p> The insight behind <code>purifyeps</code> is that there are only a few, small differences between MPS and EPS and that a file can be converted into a format that matches both the MPS and EPS specifications simultaneously. <code>purifyeps</code> inputs an EPS file, uses <code>pstoedit</code>&#8216;s <tt>&quot;mpost&quot;</tt> filter to convert the file to MetaPost (<i>.mp</i>), runs <code>mpost</code> on the file to convert it to MPS, and finally performs some touchups on the result to convert the file back to EPS, while preserving its ability to be parsed by <code>pdflatex</code>.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display &#8220;Usage&#8221; and &#8220;Options&#8221; from the <code>purifyeps</code> documentation.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Display the <code>purifyeps</code> version number, copyright, and license.</dd>
-<dt><code>&#8211;fontmap</code>=<i>.fmp file</i></dt>
+<dt><code>--fontmap</code>=<i>.fmp file</i></dt>
 <dd> Specify the name of a file that tells <code>purifyeps</code> how to map from TeX font names to PostScript font names. [Default: <i>mpost.fmp</i>]</dd>
-<dt><code>&#8211;make-man</code> [=<i>filename</i>]] [<code>&#8211;section</code>=<i>section</i>]</dt>
+<dt><code>--make-man</code> [=<i>filename</i>]] [<code>--section</code>=<i>section</i>]</dt>
 <dd> Automatically create a Unix man page for <code>purifyeps</code>. <i>section</i> specifies the section [default: <tt>1</tt> (User Commands)]. <i>filename</i> defaults to <i>purifyeps.1</i> or an analogous filename if <i>section</i> is specified.</dd>
-<dt><code>&#8211;make-ps-man</code> [=<i>filename</i>]] [<code>&#8211;section</code>=<i>section</i>]</dt>
+<dt><code>--make-ps-man</code> [=<i>filename</i>]] [<code>--section</code>=<i>section</i>]</dt>
 <dd> Automatically create a PostScript version of the <code>purifyeps</code> documentation. The documentation is formatted like a Unix man page. <i>section</i> specifies the section [default: <tt>1</tt> (User Commands)]. <i>filename</i> defaults to <i>purifyeps.ps</i>.</dd></dl>
 <p> In normal operation (i.e., when not run with <tt>&quot;--help&quot;</tt>, <tt>&quot;--make-man&quot;</tt>, or <tt>&quot;--make-ps-man&quot;</tt>), <code>purifyeps</code> takes the name of an input file and output file. The same filename can safely be used for both files. If the output filename is omitted, output will go to the standard output device. If the input filename is omitted, <code>purifyeps</code> will read from the standard input device.</p>
 <h2>EXAMPLES</h2>

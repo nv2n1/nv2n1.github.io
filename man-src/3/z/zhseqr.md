@@ -26,7 +26,7 @@ description: "zhseqr.f –"
  matrix Q so that this routine can give the Schur factorization
  of a matrix A which has been reduced to the Hessenberg form H
  by the unitary matrix Q: A = Q*H*Q**H = (QZ)*T*(QZ)**H.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOB</i> </dd>
@@ -137,7 +137,7 @@ description: "zhseqr.f –"
  less of the value of JOB.)
  If INFO .GT. 0 and COMPZ = 'N', then Z is not
  accessed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -193,11 +193,11 @@ description: "zhseqr.f –"
  by ISPEC=15) is less than 14, then the default
  for ISPEC=16 is 0. Otherwise the default for
  ISPEC=16 is 2.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>References: </code></p>
 <dl>
 <dd>K. Braman, R. Byers and R. Mathias, The Multi-Shift QR Algorithm Part I: Maintaining Well Focused Shifts, and Level 3 Performance, SIAM Journal of Matrix Analysis, volume 23, pages 929&#8211;947, 2002. </dd>
-<p>&nbsp;<wbr>K. Braman, R. Byers and R. Mathias, The Multi-Shift QR Algorithm Part II: Aggressive Early Deflation, SIAM Journal of Matrix Analysis, volume 23, pages 948&#8211;973, 2002.&nbsp;<wbr></dl>
+<p>&nbsp;K. Braman, R. Byers and R. Mathias, The Multi-Shift QR Algorithm Part II: Aggressive Early Deflation, SIAM Journal of Matrix Analysis, volume 23, pages 948&#8211;973, 2002.&nbsp;</dl>
 <p> Definition at line 299 of file zhseqr.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

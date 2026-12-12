@@ -12,33 +12,33 @@ description: "ipmiutil – a meta-command to invoke various IPMI functions."
 <p><code>ipmiutil &lt;command&gt; [-x -NUPREFJTVY] [other command options]</code> </p>
 <h2>Description</h2>
 <p>This utility performs various IPMI functions. Each of the individual commands in the ipmiutil project can be invoked via this meta-command. The &lt;command&gt; is one of the following:<br/>
-alarms&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>show/set the front panel alarm LEDs and relays<br/>
-leds&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>show/set the front panel alarm LEDs and relays<br/>
-cmd&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>send a specified raw IPMI command to the BMC<br/>
-config&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list/save/restore BMC configuration parameters<br/>
-dcmi&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>get/set DCMI parameters<br/>
-discover&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>discover all IPMI servers on this LAN<br/>
-ekanalyzer&nbsp;<wbr>&nbsp;<wbr>run FRU-EKeying analyzer on FRU files&nbsp;<wbr>(deprecated, see fru)<br/>
-events&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>decode IPMI events and display them<br/>
+alarms&nbsp;&nbsp;&nbsp;show/set the front panel alarm LEDs and relays<br/>
+leds&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show/set the front panel alarm LEDs and relays<br/>
+cmd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;send a specified raw IPMI command to the BMC<br/>
+config&nbsp;&nbsp;&nbsp;list/save/restore BMC configuration parameters<br/>
+dcmi&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;get/set DCMI parameters<br/>
+discover&nbsp;&nbsp;&nbsp;&nbsp;discover all IPMI servers on this LAN<br/>
+ekanalyzer&nbsp;&nbsp;run FRU-EKeying analyzer on FRU files&nbsp;(deprecated, see fru)<br/>
+events&nbsp;&nbsp;&nbsp;decode IPMI events and display them<br/>
 firewall show/set firmware firewall functions<br/>
-fru&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>show decoded FRU inventory data, write asset tag<br/>
-fwum&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>OEM firmware update manager extensions<br/>
-getevt&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>get IPMI events and display them, event daemon<br/>
+fru&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show decoded FRU inventory data, write asset tag<br/>
+fwum&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OEM firmware update manager extensions<br/>
+getevt&nbsp;&nbsp;&nbsp;get IPMI events and display them, event daemon<br/>
 getevent get IPMI events and display them, event daemon<br/>
-health&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>check and show the basic health of the IPMI BMC<br/>
-hpm&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>HPM firmware update manager extensions<br/>
-lan&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>show/set IPMI LAN parameters and PEF table<br/>
-picmg&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>show/set picmg extended functions<br/>
-reset&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>cause the BMC to reset or power down the system<br/>
-sel&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>show/clear firmware System Event Log records<br/>
-sensor&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>show Sensor Data Records, readings, thresholds<br/>
-serial&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>show/set IPMI Serial&nbsp;<wbr>&amp;&nbsp;<wbr>Terminal Mode parameters<br/>
-sol&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>start/stop an SOL console session<br/>
-smcoem&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SuperMicro OEM functions<br/>
-sunoem&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Sun OEM functions<br/>
-delloem&nbsp;<wbr>&nbsp;<wbr>Dell OEM functions<br/>
-tsol&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Tyan SOL console start/stop session<br/>
-wdt&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>show/set/reset the watchdog timer<br/>
+health&nbsp;&nbsp;&nbsp;check and show the basic health of the IPMI BMC<br/>
+hpm&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;HPM firmware update manager extensions<br/>
+lan&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show/set IPMI LAN parameters and PEF table<br/>
+picmg&nbsp;&nbsp;&nbsp;&nbsp;show/set picmg extended functions<br/>
+reset&nbsp;&nbsp;&nbsp;&nbsp;cause the BMC to reset or power down the system<br/>
+sel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show/clear firmware System Event Log records<br/>
+sensor&nbsp;&nbsp;&nbsp;show Sensor Data Records, readings, thresholds<br/>
+serial&nbsp;&nbsp;&nbsp;show/set IPMI Serial&nbsp;&amp;&nbsp;Terminal Mode parameters<br/>
+sol&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;start/stop an SOL console session<br/>
+smcoem&nbsp;&nbsp;&nbsp;SuperMicro OEM functions<br/>
+sunoem&nbsp;&nbsp;&nbsp;Sun OEM functions<br/>
+delloem&nbsp;&nbsp;Dell OEM functions<br/>
+tsol&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tyan SOL console start/stop session<br/>
+wdt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show/set/reset the watchdog timer<br/>
  For help on each command (e.g. &#8216;sel&#8217;), enter:<br/>
 ipmiutil sel -?<br/>
  For man pages on each command, its man page is named &quot;i&lt;command&gt;&quot;, or refer to SEE ALSO below.<br/>

@@ -4,6 +4,7 @@ name: "ncl_sfsetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_sfsetr/"
+description: "SFSETR - Used to set the current real value of a specified internal parameter."
 ---
 
 SFSETR - Used to set the current real value of a specified internal parameter.

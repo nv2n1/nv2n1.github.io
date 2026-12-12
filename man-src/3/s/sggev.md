@@ -18,8 +18,7 @@ description: "sggev.f –"
 <p> <code> SGGEV computes the eigenvalues and, optionally, the left and/or right eigenvectors for GE matrices</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  SGGEV computes for a pair of N-by-N real nonsymmetric matrices (A,B)
  the generalized eigenvalues, and optionally, the left and/or right
@@ -37,11 +36,10 @@ description: "sggev.f –"
      of(A, B) satisfies
      u(j) **H *A = lambda(j) * u(j) * *H * B.where u(j) * *H is the conjugate - transpose of u(j).
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOBVL</i> </dd>
+<dd> <i>JOBVL</i> </dd>
 <pre>
           JOBVL is CHARACTER*1
           = 'N':  do not compute the left generalized eigenvectors;
@@ -168,18 +166,16 @@ description: "sggev.f –"
           &gt; N:  =N+1: other than QZ iteration failed in SHGEQZ.
                 =N+2: error return from STGEVC.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> April 2012</dd></dl>
+<dd> April 2012</dd></dl>
 <p> Definition at line 226 of file sggev.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

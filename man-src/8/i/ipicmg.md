@@ -43,8 +43,7 @@ description: "ipmiutil_picmg – send specific PICMG extended IPMI commands"
 <h2>Parameters</h2>
 <p><i>picmg</i> <code>parameters</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>properties</i></dt>
 <dd>Get PICMG properties may be used to obtain and print Extension major version information, PICMG identifier, FRU Device ID and Max FRU Device ID. </dd>
 <dt><i>addrinfo</i></dt>
@@ -52,20 +51,14 @@ description: "ipmiutil_picmg – send specific PICMG extended IPMI commands"
 <dt><i>frucontrol</i> <code>fru id</code> <code>options</code></dt>
 <dd>Set various control options:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>0x00</i> &#8211; Cold Reset</dt>
-<dd>
-</dd><dt><i>0x01</i> &#8211; Warm Reset</dt>
-<dd>
-</dd><dt><i>0x02</i> &#8211; Graceful Reboot</dt>
-<dd>
-</dd><dt><i>0x03</i> &#8211; Issue Diagnostic Interrupt</dt>
-<dd>
-</dd><dt><i>0x04</i> &#8211; Quiesce [AMC only]</dt>
-<dd>
-</dd><dt><i>0x05-0xFF</i> &#8211; Cold Reset</dt>
-<dd></dd></dl>
+<dt><i>0x01</i> &#8211; Warm Reset</dt>
+<dt><i>0x02</i> &#8211; Graceful Reboot</dt>
+<dt><i>0x03</i> &#8211; Issue Diagnostic Interrupt</dt>
+<dt><i>0x04</i> &#8211; Quiesce [AMC only]</dt>
+<dt><i>0x05-0xFF</i> &#8211; Cold Reset</dt>
+</dl>
 </dl>
 <dt><i>activate</i> <code>fru id</code></dt>
 <dd>Activate the specified FRU.</dd>

@@ -15,11 +15,11 @@ description: "idevicebackup – Create or restore backup for devices."
 <p> Create or restore backup from the current or specified directory. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-u, &#8211;udid UDID</code></dt>
+<dt><code>-u, --udid UDID</code></dt>
 <dd> target specific device by its 40-digit device UDID.</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> enable communication debugging.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> prints usage information. </dd>
 </dl>
 <h2>COMMANDS</h2>

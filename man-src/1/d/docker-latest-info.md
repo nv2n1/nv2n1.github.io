@@ -10,20 +10,19 @@ description: "docker-info – Display system-wide information"
 
 <p> docker-info &#8211; Display system-wide information </p>
 <h2>SYNOPSIS</h2>
-<p> <code>docker info</code> [<code>&#8211;help</code>] </p>
+<p> <code>docker info</code> [<code>--help</code>] </p>
 <h2>DESCRIPTION</h2>
 <p> This command displays system wide information regarding the Docker installation. Information displayed includes the kernel version, number of containers and images. The number of images shown is the number of unique images. The same image tagged under different names is counted only once. </p>
 <p> Depending on the storage driver in use, additional information can be shown, such as pool name, data file, metadata file, data space used, total data space, metadata space used, and total metadata space. </p>
 <p> The data file is where the images are stored and the metadata file is where the meta data regarding those images are stored. When run for the first time Docker allocates a certain amount of data space and meta data space from the space available on the volume where /var/lib/docker is mounted. </p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Print usage statement </p>
+<p> <code>--help</code><br/>
+&nbsp;&nbsp;Print usage statement </p>
 <h2>EXAMPLES</h2>
 <h2>Display Docker system information</h2>
 <p> Here is a sample output for a daemon running on Ubuntu, using the overlay storage driver: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker -D info
 Containers: 14
@@ -80,8 +79,7 @@ Insecure registries:
 <p> The global -D option tells all docker commands to output debug information. </p>
 <p> The example below shows the output for a daemon running on Red Hat Enterprise Linux, using the devicemapper storage driver. As can be seen in the output, additional information about the devicemapper storage driver is shown: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker info
 Containers: 14

@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystempathempty"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystempathempty/"
+description: "std::experimental::filesystem::path::empty - std::experimental::filesystem::path::empty"
 ---
 
 std::experimental::filesystem::path::empty - std::experimental::filesystem::path::empty

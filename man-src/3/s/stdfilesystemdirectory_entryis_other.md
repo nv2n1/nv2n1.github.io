@@ -4,6 +4,7 @@ name: "stdfilesystemdirectory_entryis_other"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemdirectory_entryis_other/"
+description: "std::filesystem::directory_entry::is_other - std::filesystem::directory_entry::is_other"
 ---
 
 std::filesystem::directory_entry::is_other - std::filesystem::directory_entry::is_other
@@ -35,5 +36,5 @@ The overload that does not take a std::error_code&amp; parameter throws filesyst
 <h2>See also</h2>
 
 is_other checks whether the argument refers to an other file 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 

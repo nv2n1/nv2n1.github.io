@@ -4,6 +4,7 @@ name: "ncl_wmap"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_wmap/"
+description: "Wmap - A Package for Producing Daily Weather Maps and Plotting Station Model Data"
 ---
 
 Wmap - A Package for Producing Daily Weather Maps and Plotting Station Model Data

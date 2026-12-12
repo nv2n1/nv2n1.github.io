@@ -66,7 +66,7 @@ description: "rpmreaper – A tool for removing unnecessary packages from system
 <dt><code>c</code></dt>
 <dd> Run <code>rpm -e</code> on marked packages to remove them from the system.</dd>
 <dt><code>C</code></dt>
-<dd> Similar to <code>c</code>, but extra options can be added to the <code>rpm -e</code> command, e.g. <code>&#8211;nodeps</code> to ignore dependencies when removing the packages.</dd>
+<dd> Similar to <code>c</code>, but extra options can be added to the <code>rpm -e</code> command, e.g. <code>--nodeps</code> to ignore dependencies when removing the packages.</dd>
 <dt><code>q</code></dt>
 <dd> Ask to remove marked packages and quit. If the answer is no, the list of marked packages will be written to <code>stderr</code>.</dd>
 <dt><code>x</code></dt>

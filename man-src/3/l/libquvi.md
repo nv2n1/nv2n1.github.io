@@ -5,6 +5,7 @@ name: "libquvi"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-libquvi/"
+description: "libquvi - Overview of query media library"
 ---
 
 libquvi - Overview of query media library 
@@ -22,9 +23,9 @@ libquvi - Overview of query media library
  libquvi originates from the idea of allowing users to view the videos without having to install or use flash. It is a ``workaround'', not an ``alternative'' to flash. 
 
  See also: 
-&nbsp;<wbr>&lt;<a rel="nofollow" HREF="http://en.wikipedia.org/wiki/Adobe_Flash#Performance">http://en.wikipedia.org/wiki/Adobe_Flash#Performance</a>&gt; 
-&nbsp;<wbr>&lt;<a rel="nofollow" HREF="http://en.wikipedia.org/wiki/Adobe_Flash#Flash_client_security">http://en.wikipedia.org/wiki/Adobe_Flash#Flash_client_security</a>&gt; 
-&nbsp;<wbr>&lt;<a rel="nofollow" HREF="http://en.wikipedia.org/wiki/Adobe_Flash#Alternatives_to_Flash">http://en.wikipedia.org/wiki/Adobe_Flash#Alternatives_to_Flash</a>&gt;
+&nbsp;&lt;<a rel="nofollow" HREF="http://en.wikipedia.org/wiki/Adobe_Flash#Performance">http://en.wikipedia.org/wiki/Adobe_Flash#Performance</a>&gt; 
+&nbsp;&lt;<a rel="nofollow" HREF="http://en.wikipedia.org/wiki/Adobe_Flash#Flash_client_security">http://en.wikipedia.org/wiki/Adobe_Flash#Flash_client_security</a>&gt; 
+&nbsp;&lt;<a rel="nofollow" HREF="http://en.wikipedia.org/wiki/Adobe_Flash#Alternatives_to_Flash">http://en.wikipedia.org/wiki/Adobe_Flash#Alternatives_to_Flash</a>&gt;
 
 <h2>ENVIRONMENT</h2>
 
@@ -64,14 +65,8 @@ libquvi - Overview of query media library
 
 
 <dt><a HREF="#lbAF">ENVIRONMENT</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAJ">WWW</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAK">LICENSE</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAL">SEE ALSO</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAM">AUTHOR</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAJ">WWW</a>
+</dt><dt><a HREF="#lbAK">LICENSE</a>
+</dt><dt><a HREF="#lbAL">SEE ALSO</a>
+</dt><dt><a HREF="#lbAM">AUTHOR</a>
+</dt></dl>

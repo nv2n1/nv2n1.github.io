@@ -5,6 +5,7 @@ name: "sgbtrs"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sgbtrs/"
+description: "sgbtrs(3) Linux manual page"
 ---
 
 sgbtrs.f - 
@@ -36,21 +37,19 @@ sgbtrs.f -
 
  <b>Purpose: </b>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <pre>
  SGBTRS solves a system of linear equations
     A * X = B  or  A**T * X = B
  with a general band matrix A using the LU factorization computed
  by SGBTRF.
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>TRANS</i> 
+<dd> <i>TRANS</i> 
  <pre>
           TRANS is CHARACTER*1
           Specifies the form of the system of equations.
@@ -119,13 +118,12 @@ IPIV is INTEGER array, dimension(N)
           = 0:  successful exit
           &lt; 0: if INFO = -i, the i-th argument had an illegal value
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Author:</b>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee 
+<dd> Univ. of Tennessee 
  Univ. of California Berkeley 
  Univ. of Colorado Denver 
  NAG Ltd.</dd></dl>
@@ -133,8 +131,7 @@ IPIV is INTEGER array, dimension(N)
 
  <b>Date:</b>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
  
 
  

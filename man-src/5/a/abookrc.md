@@ -14,16 +14,15 @@ description: "$HOME/.abook/abookrc – configuration file for abook address book
 <h2>Commands</h2>
 <dl>
 <dt><code>set</code> <i>option</i> = <i>value</i></dt>
-<dd>
-</dd><dt><code>field</code> <i>identifier</i> = <i>human_readable_name</i> [ , <i>type</i> ]</dt>
+<dt><code>field</code> <i>identifier</i> = <i>human_readable_name</i> [ , <i>type</i> ]</dt>
 <dd>Defines a new custom field. <i>type</i> can be one of &#8216;string&#8217; (default) , &#8217;emails&#8217;, &#8216;list&#8217;, or &#8216;date&#8217;. </dd>
 <dt><code>view</code> <i>view name</i> = <i>field1</i> [ , <i>field2</i>, &#8230; ]</dt>
 <dd>Defines a view/tab, with <i>fieldN</i> being the identifier of a field declared with the <code>field</code> command, or the identifier of a standard field.</dd>
 <dd>Standard fields:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>name, email,</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>address, address2, city, state, zip, country,</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>phone, workphone, fax, mobile,</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>nick, url, notes, anniversary</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>name, email,</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>address, address2, city, state, zip, country,</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>phone, workphone, fax, mobile,</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>nick, url, notes, anniversary</p>
 <dd>Note: if you don&#8217;t define any view, abook will use a default display based on the above standard fields. </dd>
 </dl>
 <h2>Variables</h2>
@@ -33,14 +32,13 @@ description: "$HOME/.abook/abookrc – configuration file for abook address book
 <dt><code>preserve_fields</code>=[all|standard|none]</dt>
 <dd>Specifies how fields not declared with the <code>field</code> command nor in a view should be preserved while loading an abook database.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>all</code></dt>
 <dd>preserve any completely unknown field.</dd>
 <dt><code>standard</code></dt>
 <dd>only preserve the standard fields (see a list in the<br/>
-&nbsp;<wbr>&nbsp;<wbr>description of the&nbsp;<wbr><code>view</code>&nbsp;<wbr>command)&nbsp;<wbr>and the legacy<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8216;custom[1-5]&#8217;&nbsp;<wbr>fields.</dd>
+&nbsp;&nbsp;description of the&nbsp;<code>view</code>&nbsp;command)&nbsp;and the legacy<br/>
+&nbsp;&nbsp;&#8216;custom[1-5]&#8217;&nbsp;fields.</dd>
 <dt><code>none</code></dt>
 <dd>discards any unknown field.</dd></dl>
 </dl>
@@ -48,8 +46,7 @@ description: "$HOME/.abook/abookrc – configuration file for abook address book
 <dt><code>index_format</code>=format_string</dt>
 <dd>Defines the way entries are displayed in the main list. This is a string containing field names enclosed between braces, with an optional width limit specified by a number (right alignment if negative) after the field name and a colon, and an arbitrary number of alternative fields (first with non empty content is to be displayed) separated by vertical bars. For instance:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>{name:22}</i></dt>
 <dd>displays the <i>name</i> field with a maximal width of 22 characters.</dd>
 <dt><i>{phone:-13|workphone|mobile}</i></dt>

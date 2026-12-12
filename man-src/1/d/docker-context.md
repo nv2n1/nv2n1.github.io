@@ -14,6 +14,6 @@ description: "docker-context – Manage contexts"
 <h2>DESCRIPTION</h2>
 <p> Manage contexts </p>
 <h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>&#8211;help</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>help for context</p>
+<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for context</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-docker/">docker</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-context-create/">docker-context-create</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-context-export/">docker-context-export</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-context-import/">docker-context-import</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-context-inspect/">docker-context-inspect</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-context-ls/">docker-context-ls</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-context-rm/">docker-context-rm</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-context-update/">docker-context-update</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-context-use/">docker-context-use</a>(1)</code> </p>

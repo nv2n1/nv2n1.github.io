@@ -312,25 +312,25 @@ description: "perlretut – Perl regular expressions tutorial"
 </code></pre>
 <dl>
 <dt>0. Start with the first letter in the string &#8216;a&#8217;.</dt>
-<dd>  </dd>
+
 <dt>1. Try the first alternative in the first group &#8216;abd&#8217;.</dt>
-<dd>  </dd>
+
 <dt>2. Match &#8216;a&#8217; followed by &#8216;b&#8217;. So far so good.</dt>
-<dd>  </dd>
+
 <dt>3. &#8216;d&#8217; in the regexp doesn&#8217;t match &#8216;c&#8217; in the string - a dead end. So backtrack two characters and pick the second alternative in the first group &#8216;abc&#8217;.</dt>
-<dd>  </dd>
+
 <dt>4. Match &#8216;a&#8217; followed by &#8216;b&#8217; followed by &#8216;c&#8217;. We are on a roll and have satisfied the first group. Set $1 to &#8216;abc&#8217;.</dt>
-<dd>  </dd>
+
 <dt>5 Move on to the second group and pick the first alternative &#8216;df&#8217;.</dt>
-<dd>  </dd>
+
 <dt>6 Match the &#8216;d&#8217;.</dt>
-<dd>  </dd>
+
 <dt>7. &#8216;f&#8217; in the regexp doesn&#8217;t match &#8216;e&#8217; in the string, so a dead end. Backtrack one character and pick the second alternative in the second group &#8216;d&#8217;.</dt>
-<dd>  </dd>
+
 <dt>8. &#8216;d&#8217; matches. The second grouping is satisfied, so set $2 to &#8216;d&#8217;.</dt>
-<dd>  </dd>
+
 <dt>9. We are at the end of the regexp, so we are done! We have matched &#8216;abcd&#8217; out of the string &quot;abcde&quot;.</dt>
-<dd>  </dd></dl>
+</dl>
 <p> There are a couple of things to note about this analysis. First, the third alternative in the second group <code>&#8216;de&#8217;</code> also allows a match, but we stopped before we got to it - at a given character position, leftmost wins. Second, we were able to get a match at the first character position of the string <code>&#8216;a&#8217;</code>. If there were no matches at the first position, Perl would move to the second character position <code>&#8216;b&#8217;</code> and attempt the match all over again. Only when all possible paths at all possible character positions have been exhausted does Perl give up and declare <code>&quot;$string =~ /(abd|abc)(df|d|de)/;&quot;</code> to be false. </p>
 <p> Even with all this work, regexp matching happens remarkably fast. To speed things up, Perl compiles the regexp into a compact sequence of opcodes that can often fit inside a processor cache. When the code is executed, these opcodes can then run at full throttle and search very quickly.  </p>
 <h3>Extracting matches</h3>
@@ -606,19 +606,19 @@ description: "perlretut – Perl regular expressions tutorial"
 </code></pre>
 <dl>
 <dt>0. Start with the first letter in the string &#8216;t&#8217;.</dt>
-<dd>  </dd>
+
 <dt>1. The first quantifier &#8216;.*&#8216; starts out by matching the whole string &quot;&quot;the cat in the hat&quot;&quot;.</dt>
-<dd>  </dd>
+
 <dt>2. &#8216;a&#8217; in the regexp element &#8216;at&#8217; doesn&#8217;t match the end of the string. Backtrack one character.</dt>
-<dd>  </dd>
+
 <dt>3. &#8216;a&#8217; in the regexp element &#8216;at&#8217; still doesn&#8217;t match the last letter of the string &#8216;t&#8217;, so backtrack one more character.</dt>
-<dd>  </dd>
+
 <dt>4. Now we can match the &#8216;a&#8217; and the &#8216;t&#8217;.</dt>
-<dd>  </dd>
+
 <dt>5. Move on to the third element &#8216;.*&#8216;. Since we are at the end of the string and &#8216;.*&#8216; can match 0 times, assign it the empty string.</dt>
-<dd>  </dd>
+
 <dt>6. We are done!</dt>
-<dd>  </dd></dl>
+</dl>
 <p> Most of the time, all this moving forward and backtracking happens quickly and searching is fast. There are some pathological regexps, however, whose execution time exponentially grows with the size of the string. A typical structure that blows up in your face is of the form </p>
 <pre><code>    /(a|b+)*/;
 </code></pre>

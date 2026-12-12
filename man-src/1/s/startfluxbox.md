@@ -17,13 +17,11 @@ description: "startfluxbox – start a fluxbox session"
 <h2>FILES</h2>
 <p> <code>~/.fluxbox/startup</code></p>
 <dl>
-<dt>
-</dt><dd> This file contains all commands that should be executed before fluxbox is started. The initial file contains helpful comments for beginners. It also starts fluxbox.</dd></dl>
+<dd> This file contains all commands that should be executed before fluxbox is started. The initial file contains helpful comments for beginners. It also starts fluxbox.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> The default <code>~/.fluxbox/startup</code> is as follows: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 #!/bin/sh
 #
@@ -48,8 +46,7 @@ exec fluxbox
 </dd></dl>
 <p> If you need to start applications after fluxbox, you can change the <code>exec fluxbox</code> line above to something like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 exec fluxbox &amp;
 fbpid=$!
@@ -72,5 +69,4 @@ wait $fbpid
 <h2>AUTHOR</h2>
 <p> <code>Jim Ramsay</code> &lt;i.am [at] jimramsay.com&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>

@@ -22,7 +22,7 @@ description: "cdargs – bookmarks and browser for cd shell built-in"
 <p> To be able to actually use this program together with the shell built-in &quot;cd&quot; command you must use a little trick by defining a shell function. Of course the syntax for this is different between the <i>csh</i>-like shells (like <i>tcsh</i>) and the <i>sh</i>-like shells (like <i>bash</i>). </p>
 <p> For <i>sh</i>-like shells:<br/>
  function cv () { </p>
-<p>&nbsp;<wbr>cdargs&nbsp;<wbr>&quot;$1&quot;&nbsp;<wbr>&amp;&amp;&nbsp;<wbr>cd&nbsp;<wbr>&quot;`cat&nbsp;<wbr>&quot;$HOME/.cdargsresult&quot;`&quot;&nbsp;<wbr>;<br/>
+<p>&nbsp;cdargs&nbsp;&quot;$1&quot;&nbsp;&amp;&amp;&nbsp;cd&nbsp;&quot;`cat&nbsp;&quot;$HOME/.cdargsresult&quot;`&quot;&nbsp;;<br/>
  } </p>
 <p> For <i>csh</i>-like shells:<br/>
  alias cv &#8216;cdargs \!* &amp;&amp; cd `cat $HOME/.cdargsresult`&#8217; </p>
@@ -32,25 +32,25 @@ description: "cdargs – bookmarks and browser for cd shell built-in"
 <h2>COMMAND-LINE OPTIONS</h2>
 <p> You can call <i>cdargs</i> with a few options, but otherwise you probably won&#8217;t call it directly but via the function you defined.</p>
 <dl>
-<dt><code>-h</code> or <code>&#8211;help</code></dt>
+<dt><code>-h</code> or <code>--help</code></dt>
 <dd> display usage information and exit.</dd>
-<dt><code>-v</code> or <code>&#8211;version</code></dt>
+<dt><code>-v</code> or <code>--version</code></dt>
 <dd> output version information and exit.</dd>
-<dt><code>-a</code> or <code>&#8211;add=</code>[:<i>desc</i>:]<i>path</i></dt>
+<dt><code>-a</code> or <code>--add=</code>[:<i>desc</i>:]<i>path</i></dt>
 <dd> add <i>path</i> to the bookmarks list using the optional <i>desc</i> as description string.</dd>
-<dt><code>-f</code> or <code>&#8211;file=</code><i>FILE</i></dt>
+<dt><code>-f</code> or <code>--file=</code><i>FILE</i></dt>
 <dd> uses the given FILE as bookmarks file</dd>
-<dt><code>-u</code> or <code>&#8211;user=</code><i>USER</i></dt>
+<dt><code>-u</code> or <code>--user=</code><i>USER</i></dt>
 <dd> read the default bookmarks file of USER. Won&#8217;t modify that file.</dd>
-<dt><code>-o</code> or <code>&#8211;output=</code><i>FILE</i></dt>
+<dt><code>-o</code> or <code>--output=</code><i>FILE</i></dt>
 <dd> use FILE as the result-file (who knows what The World might make of this feature that I can&#8217;t imagine&#8230;)</dd>
-<dt><code>-b</code> or <code>&#8211;browse</code></dt>
+<dt><code>-b</code> or <code>--browse</code></dt>
 <dd> start <i>cdargs</i> in BROWSE mode in the current directory.</dd>
-<dt><code>-r</code> or <code>&#8211;noresolve</code></dt>
+<dt><code>-r</code> or <code>--noresolve</code></dt>
 <dd> Don&#8217;t exit with a result when the <i>Needle</i> matches a description exactly (which is some every-day-magic) but show a list (even if it contains just one entry).</dd>
-<dt><code>-c</code> or <code>&#8211;cwd</code></dt>
+<dt><code>-c</code> or <code>--cwd</code></dt>
 <dd> Make the current working directory the current entry on startup if it appears on the list.</dd>
-<dt><code>&#8211;nowrap</code></dt>
+<dt><code>--nowrap</code></dt>
 <dd> Don&#8217;t wrap the cursor around when hitting the end of the list.</dd>
 <dt><i>Needle</i></dt>
 <dd> The Needle performs some magic which I hope improves the usage of cdargs. </dd>
@@ -60,12 +60,12 @@ description: "cdargs – bookmarks and browser for cd shell built-in"
 <p> Then <i>Needle</i> has two functions:<br/>
  If it just matches a substring of either path or description that option is placed in the list. </p>
 <p> If it <code>exactly</code> matches a description string this is the result (that means cdargs closes the curses window, exits and the changing of directories takes place).<br/>
-&nbsp;<wbr> If it doesn&#8217;t match a line, that line won&#8217;t be displayed. </p>
+&nbsp; If it doesn&#8217;t match a line, that line won&#8217;t be displayed. </p>
 <p> And to make things even more complicated you can affect this behavior by using the &quot;&#8211;noresolve&quot; option. This option is used when you think you give a <i>Needle</i> which matches descriptions exactly but you don&#8217;t want it to be resolved if it does. This option is internally turned on when you delete an entry (otherwise the deletion of entries until only one entry is left would lead to resolving) or when the bookmarks file contains only one entry. </p>
 <p> Finally, if the filtered list (but not the bookmarks file) contains only one entry it is selected and the program exits successfully, unless you chose &#8211;noresolve. </p>
 <p> I can only hope that you understand this nested if babble&#8230; </p>
 <p> Please note, that the existence of a <i>Needle</i> disables the saving of the list at the end of the program.<br/>
-&nbsp;<wbr></dl>
+&nbsp;</dl>
 <h2>COMMANDS</h2>
 <p> When you are in <i>cdargs</i> you have two modes and several commands at your hands. </p>
 <p> The two modes are LIST (when your bookmark list is displayed) and BROWSE (when you navigate through the file-system). </p>
@@ -128,13 +128,13 @@ description: "cdargs – bookmarks and browser for cd shell built-in"
 <h2>SHELL FUNCTIONS</h2>
 <p> In addition to the shell function mentioned above you might wish to add other commands to your function. One example is to echo the directory you changed to: </p>
 <p> function cv () { </p>
-<p>&nbsp;<wbr>cdargs&nbsp;<wbr>&quot;$1&quot;&nbsp;<wbr>&amp;&amp;&nbsp;<wbr>cd&nbsp;<wbr>&quot;`cat&nbsp;<wbr>&quot;$HOME/.cdargsresult&quot;`&quot;&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&amp;&amp;&nbsp;<wbr>pwd;<br/>
+<p>&nbsp;cdargs&nbsp;&quot;$1&quot;&nbsp;&amp;&amp;&nbsp;cd&nbsp;&quot;`cat&nbsp;&quot;$HOME/.cdargsresult&quot;`&quot;&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&amp;&amp;&nbsp;pwd;<br/>
  } </p>
 <p> Or you can remove the file in which <i>cdargs</i> reports it&#8217;s result: </p>
 <p> function cv () { </p>
-<p>&nbsp;<wbr>cdargs&nbsp;<wbr>&quot;$1&quot;&nbsp;<wbr>&amp;&amp;&nbsp;<wbr>cd&nbsp;<wbr>&quot;`cat&nbsp;<wbr>&quot;$HOME/.cdargsresult&quot;`&quot;&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&amp;&amp;&nbsp;<wbr>rm -f&nbsp;<wbr>&quot;$HOME/.cdargsresult&quot;;<br/>
+<p>&nbsp;cdargs&nbsp;&quot;$1&quot;&nbsp;&amp;&amp;&nbsp;cd&nbsp;&quot;`cat&nbsp;&quot;$HOME/.cdargsresult&quot;`&quot;&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&amp;&amp;&nbsp;rm -f&nbsp;&quot;$HOME/.cdargsresult&quot;;<br/>
  } </p>
 <p> Since version 1.19 cdargs comes with a file of preset functions for bash: see cdargs-bash.sh in the distribution. From now on you only have to source that file if you are using a <i>sh</i>-like shell. Then you can use the shell completion to switch directories even faster by typing </p>
 <p> cv [TAB] </p>
@@ -169,8 +169,7 @@ description: "cdargs – bookmarks and browser for cd shell built-in"
 <h2>SEE ALSO</h2>
 <p> The current version of <i>cdargs</i> is located at</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.skamphausen.de/software/cdargs">http://www.skamphausen.de/software/cdargs</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.skamphausen.de/software/cdargs">http://www.skamphausen.de/software/cdargs</a></dd></dl>
 <p> You might want to visit that site. Other than that pressing the &#8216;H&#8217; key in <i>cdargs</i> fires up a help screen.</p>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 2001-2003 Stefan Kamphausen </p>

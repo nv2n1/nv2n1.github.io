@@ -4,6 +4,7 @@ name: "ncl_stumxy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_stumxy/"
+description: "STUMXY - Maps a single point on the streamline from data to user coordinate space."
 ---
 
 STUMXY - Maps a single point on the streamline from data to user coordinate space.

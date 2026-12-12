@@ -4,6 +4,7 @@ name: "xdr_write_pages"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xdr_write_pages/"
+description: "xdr_write_pages - Insert a list of pages into an XDR buffer for sending"
 ---
 
 xdr_write_pages - Insert a list of pages into an XDR buffer for sending
@@ -15,7 +16,7 @@ xdr_write_pages - Insert a list of pages into an XDR buffer for sending
 <h2>Arguments</h2>
 
 <i>xdr</i>
-<dl><dd></dd><dd>pointer to xdr_stream</dd></dl>
+<dl><dd>pointer to xdr_stream</dd></dl>
  
 
  <i>pages</i>

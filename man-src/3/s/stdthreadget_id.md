@@ -4,6 +4,7 @@ name: "stdthreadget_id"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdthreadget_id/"
+description: "std::thread::get_id - std::thread::get_id"
 ---
 
 std::thread::get_id - std::thread::get_id
@@ -45,12 +46,12 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;t1's id: 0x35a7210f 
-&nbsp;<wbr>&nbsp;t2's id: 0x35a311c4
+&nbsp;&nbsp;t1's id: 0x35a7210f 
+&nbsp;&nbsp;t2's id: 0x35a311c4
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;represents the id of a thread 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;represents the id of a thread 
 id <i>(public member class)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether the thread is joinable, i.e. potentially running in parallel context 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether the thread is joinable, i.e. potentially running in parallel context 
 joinable <i>(public member function)</i> 

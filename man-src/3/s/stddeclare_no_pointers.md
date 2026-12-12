@@ -4,6 +4,7 @@ name: "stddeclare_no_pointers"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddeclare_no_pointers/"
+description: "std::declare_no_pointers - std::declare_no_pointers"
 ---
 
 std::declare_no_pointers - std::declare_no_pointers
@@ -35,5 +36,5 @@ None
 <h2>See also</h2>
 
 undeclare_no_pointers cancels the effect of std::declare_no_pointers 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 

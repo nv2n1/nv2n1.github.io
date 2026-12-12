@@ -4,6 +4,7 @@ name: "stdexperimentalobserver_ptroperatorelement_type"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalobserver_ptroperatorelement_type/"
+description: "std::experimental::observer_ptr<W>::operatorelement_type* - std::experimental::observer_ptr<W>::operatorelement_type*"
 ---
 
 std::experimental::observer_ptr&lt;W&gt;::operatorelement_type* - std::experimental::observer_ptr&lt;W&gt;::operatorelement_type*
@@ -28,5 +29,5 @@ A pointer to the watched object, i.e., get()
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns a pointer to the watched object 
+&nbsp;&nbsp;&nbsp;&nbsp;returns a pointer to the watched object 
 get <i>(public member function)</i> 

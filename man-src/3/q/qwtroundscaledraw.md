@@ -112,8 +112,7 @@ description: "QwtRoundScaleDraw –"
  <i>angle2</i> boundaries of the angle interval in degrees.</dd></dl>
 <p> <code>Warning:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>The angle range is limited to [-360, 360] degrees. Angles exceeding this range will be clipped.</dd>
 <dt>&bull;</dt>

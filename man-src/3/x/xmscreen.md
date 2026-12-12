@@ -609,8 +609,7 @@ description: "XmScreen — The Screen widget class"
 <dt><code>XmNbitmapConversionModel</code></dt>
 <dd>Provides a policy for the conversion of xbm and xpm files to the <code>Pixmap</code> type. This resource takes the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmMATCH_DEPTH</code></dt>
 <dd>From a supplied xbm or xpm file, generates a converted pixmap file having the same depth as the widget.</dd>
 <dt><code>XmDYNAMIC_DEPTH</code></dt>
@@ -645,8 +644,7 @@ description: "XmScreen — The Screen widget class"
 <dd>If a call to <code>XtSetValues</code> specifies a value for <code>XmNhorizontalFontUnit</code>, this resource is set to that value. If a call to <code>XtSetValues</code> specifies a value for <code>XmNfont</code> but not for <code>XmNhorizontalFontUnit</code>, this resource is set to a value computed from the new <code>XmNfont</code>.</dd>
 <dd>A horizontal font unit is derived from a font as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>If the font has an <code>AVERAGE_WIDTH</code> property, the horizontal font unit is the <code>AVERAGE_WIDTH</code> property divided by 10.</dd>
 <dt> &bull;</dt>
@@ -663,8 +661,7 @@ description: "XmScreen — The Screen widget class"
 <dd><code>myProg -xrm &quot;*menuCursor: arrow&quot;</code></dd>
 <dd>The menu cursor can also be selected in the program through the function <code>XmSetMenuCursor</code>. The following list shows acceptable cursor names. If the application does not specify a cursor or if an invalid name is supplied, the default cursor (an arrow pointing up and to the right) is used.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>X_cursor</code></dt>
 <dd><i>leftbutton</i></dd>
 <dt><i>arrow</i></dt>
@@ -742,7 +739,7 @@ description: "XmScreen — The Screen widget class"
 <dt><code>ur_angle</code></dt>
 <dd><i>watch</i></dd>
 <dt><code>xterm</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dt><code>XmNmoveOpaque</code></dt>
 <dd>Specifies whether an interactive operation that moves a window, such as tearing off and dragging a tear-off menu or moving a window in MWM, displays an outline of the window or a representation of the window itself during the move. If the value is True, the operation displays a representation of the window during the move. If the value is False, the operation displays an outline of the window.</dd>
@@ -757,8 +754,7 @@ description: "XmScreen — The Screen widget class"
 <dd>If a call to <code>XtSetValues</code> specifies a value for <code>XmNverticalFontUnit</code>, this resource is set to that value. If a call to <code>XtSetValues</code> specifies a value for <code>XmNfont</code> but not for <code>XmNverticalFontUnit</code>, this resource is set to a value computed from the new <code>XmNfont</code>.</dd>
 <dd>A vertical font unit is derived from a font as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>If the font has a <code>PIXEL_SIZE</code> property, the vertical font unit is the <code>PIXEL_SIZE</code> property divided by 1.8.</dd>
 <dt> &bull;</dt>

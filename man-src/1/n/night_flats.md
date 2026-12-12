@@ -10,7 +10,7 @@ description: "night_flats – non-iteractive flat snapshoting with CCD camera"
 
 <p> night_flats &#8211; non-iteractive flat snapshoting with CCD camera</p>
 <h2>SYNOPSIS</h2>
-<p>&nbsp;<wbr>night_flats&nbsp;<wbr>[options]&nbsp;<wbr>exptime1,filter1&nbsp;<wbr>[exptime2,filter2]&nbsp;<wbr>&#8230;</p>
+<p>&nbsp;night_flats&nbsp;[options]&nbsp;exptime1,filter1&nbsp;[exptime2,filter2]&nbsp;&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> The options are as follows:</p>
 <dl>

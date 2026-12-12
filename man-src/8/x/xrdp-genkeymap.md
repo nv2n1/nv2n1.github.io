@@ -22,8 +22,7 @@ description: "xrdp-genkeymap – key map generator for XRDP"
 <dt><i>/etc/xrdp/km-XXXXXXXX.ini</i></dt>
 <dd>Files containing the keyboard mapping for language <i>XXXXXXXX</i>, which is a 8 digit hexadecimal number identifying the country and language code.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>00000405</code></dt>
 <dd>cs Czech</dd>
 <dt><code>00000407</code></dt>

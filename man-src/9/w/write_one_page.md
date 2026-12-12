@@ -13,8 +13,7 @@ description: "write_one_page – write out a single page and optionally wait on 
 <h2>Arguments</h2>
 <p><i>page</i></p>
 <dl>
-<dd>
-</dd><dd>the page to write</dd></dl>
+<dd>the page to write</dd></dl>
 <p> <i>wait</i></p>
 <dl>
 <dd>if true, wait on writeout</dd></dl>

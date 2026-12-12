@@ -15,19 +15,19 @@ description: "GROK-DUMB-PULL – Update git repositories not managed by grokmirr
 <p> This is a satellite utility that updates repositories not exported via grokmirror manifest. You will need to manually clone these repositories using &quot;git clone &#8211;mirror&quot; and then define a cronjob to update them as frequently as you require. Grok-dumb-pull will bluntly execute &quot;git remote update&quot; in each of them.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show program&#8217;s version number and exit</dd>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd> show this help message and exit</dd>
-<dt><code>-v</code>,<code> &#8211;verbose</code></dt>
+<dt><code>-v</code>,<code> --verbose</code></dt>
 <dd> Be verbose and tell us what you are doing</dd>
-<dt><code>-s</code>,<code> &#8211;svn</code></dt>
+<dt><code>-s</code>,<code> --svn</code></dt>
 <dd> The remotes for these repositories are Subversion</dd>
-<dt><code>-r</code><i>&nbsp;<wbr>REMOTES</i>,<code>&nbsp;<wbr>&#8211;remote-names=</code><i>REMOTES</i></dt>
+<dt><code>-r</code><i>&nbsp;REMOTES</i>,<code>&nbsp;--remote-names=</code><i>REMOTES</i></dt>
 <dd> Only fetch remotes matching this name (accepts globbing, can be passed multiple times)</dd>
-<dt><code>-u</code><i>&nbsp;<wbr>POSTHOOK</i>,<code>&nbsp;<wbr>&#8211;post-update-hook=</code><i>POSTHOOK</i></dt>
+<dt><code>-u</code><i>&nbsp;POSTHOOK</i>,<code>&nbsp;--post-update-hook=</code><i>POSTHOOK</i></dt>
 <dd> Run this hook after each repository is updated. Passes full path to the repository as the sole argument.</dd>
-<dt><code>-l</code><i>&nbsp;<wbr>LOGFILE</i>,<code>&nbsp;<wbr>&#8211;logfile=</code><i>LOGFILE</i></dt>
+<dt><code>-l</code><i>&nbsp;LOGFILE</i>,<code>&nbsp;--logfile=</code><i>LOGFILE</i></dt>
 <dd> Put debug logs into this file</dd></dl>
 <h2>EXAMPLES</h2>
 <p> The following will update all bare git repositories found in /path/to/repos hourly, and /path/to/special/repo.git daily, fetching only the &quot;github&quot; remote: </p>

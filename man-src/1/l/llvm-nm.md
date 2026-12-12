@@ -36,18 +36,18 @@ description: "llvm-nm – list LLVM bitcode file's symbol table"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-P</code></dt>
-<dd> Use POSIX.2 output format. Alias for <code>&#8211;format=posix</code>.</dd>
+<dd> Use POSIX.2 output format. Alias for <code>--format=posix</code>.</dd>
 <dt><code>-B</code> (default)</dt>
-<dd> Use BSD output format. Alias for <code>&#8211;format=bsd</code>.</dd>
+<dd> Use BSD output format. Alias for <code>--format=bsd</code>.</dd>
 <dt><code>-help</code></dt>
 <dd> Print a summary of command-line options and their meanings.</dd>
-<dt><code>&#8211;defined-only</code></dt>
+<dt><code>--defined-only</code></dt>
 <dd> Print only symbols defined in this bitcode file (as opposed to symbols which may be referenced by objects in this file, but not defined in this file.)</dd>
-<dt><code>&#8211;extern-only</code>, <code>-g</code></dt>
+<dt><code>--extern-only</code>, <code>-g</code></dt>
 <dd> Print only symbols whose definitions are external; that is, accessible from other bitcode files.</dd>
-<dt><code>&#8211;undefined-only</code>, <code>-u</code></dt>
+<dt><code>--undefined-only</code>, <code>-u</code></dt>
 <dd> Print only symbols referenced but not defined in this bitcode file.</dd>
-<dt><code>&#8211;format=</code><i>fmt</i>, <code>-f</code></dt>
+<dt><code>--format=</code><i>fmt</i>, <code>-f</code></dt>
 <dd> Select an output format; <i>fmt</i> may be <i>sysv</i>, <i>posix</i>, or <i>bsd</i>. The default is <i>bsd</i>.</dd></dl>
 <h2>BUGS</h2>
 <p> <code>llvm-nm</code> cannot demangle C++ mangled names, like GNU <code>nm</code> can.</p>

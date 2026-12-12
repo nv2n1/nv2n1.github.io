@@ -46,14 +46,13 @@ description: "glite-proxy-renewd – proxy renewal daemon"
 <dt><i>proxy repository</i></dt>
 <dd>A directory containing all the registered proxy certificates and additional meta-data. </dd>
 <dt>There is no configuration file used the proxy renewal daemon.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Environment</h2>
 <dl>
 <dt><code>GLITE_PR_TIMEOUT</code></dt>
 <dd>Sets the maximum number of seconds that the daemon can spend on serving the client over the unix socket. The default value is 120 seconds. </dd>
 <dt>Also, standard globus variables are honoured:</dt>
-<dd>
-</dd><dt><code>X509_USER_KEY</code></dt>
+<dt><code>X509_USER_KEY</code></dt>
 <dd>If $X509_USER_KEY is set, it is used to locate the private key file. </dd>
 <dt><code>X509_USER_CERT</code></dt>
 <dd>If $X509_USER_CERT is set, it is used to locate the certificate file. </dd>

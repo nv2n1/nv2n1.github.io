@@ -4,6 +4,7 @@ name: "sc_parentclasses"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_parentclasses/"
+description: "sc::ParentClasses - Gives a list of parent classes of a class."
 ---
 
 sc::ParentClasses - 

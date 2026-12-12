@@ -13,19 +13,13 @@ description: "memcached_get_memory_allocators – libmemcached Documentation"
 <h2>SYNOPSIS</h2>
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
-<dt><code>memcached_return_t memcached_set_memory_allocators(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, <i>memcached_malloc_fn</i><i>&nbsp;<wbr>mem_malloc</i>, <i>memcached_free_fn</i><i>&nbsp;<wbr>mem_free</i>, <i>memcached_realloc_fn</i><i>&nbsp;<wbr>mem_realloc</i>, <i>memcached_calloc_fn</i><i>&nbsp;<wbr>mem_calloc</i>, void<i>&nbsp;<wbr>*context</i>)</dt>
-<dd>
-</dd><dt><code>void memcached_get_memory_allocators(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, <i>memcached_malloc_fn</i><i>&nbsp;<wbr>*mem_malloc</i>, <i>memcached_free_fn</i><i>&nbsp;<wbr>*mem_free</i>, <i>memcached_realloc_fn</i><i>&nbsp;<wbr>*mem_realloc</i>, <i>memcached_calloc_fn</i><i>&nbsp;<wbr>*mem_calloc</i>)</dt>
-<dd>
-</dd><dt><code>void * memcached_get_memory_allocators_context(const memcached_st</code><i>&nbsp;<wbr>*ptr</i>)</dt>
-<dd>
-</dd><dt><code>void * (*memcached_malloc_fn)(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, const size_t<i>&nbsp;<wbr>size</i>, void<i>&nbsp;<wbr>*context</i>)</dt>
-<dd>
-</dd><dt><code>void * (*memcached_realloc_fn)(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, void<i>&nbsp;<wbr>*mem</i>, const size_t<i>&nbsp;<wbr>size</i>, void<i>&nbsp;<wbr>*context</i>)</dt>
-<dd>
-</dd><dt><code>void (*memcached_free_fn)(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, void<i>&nbsp;<wbr>*mem</i>, void<i>&nbsp;<wbr>*context</i>)</dt>
-<dd>
-</dd><dt><code>void * (*memcached_calloc_fn)(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, size_t<i>&nbsp;<wbr>nelem</i>, const size_t<i>&nbsp;<wbr>elsize</i>, void<i>&nbsp;<wbr>*context</i>)</dt>
+<dt><code>memcached_return_t memcached_set_memory_allocators(memcached_st</code><i>&nbsp;*ptr</i>, <i>memcached_malloc_fn</i><i>&nbsp;mem_malloc</i>, <i>memcached_free_fn</i><i>&nbsp;mem_free</i>, <i>memcached_realloc_fn</i><i>&nbsp;mem_realloc</i>, <i>memcached_calloc_fn</i><i>&nbsp;mem_calloc</i>, void<i>&nbsp;*context</i>)</dt>
+<dt><code>void memcached_get_memory_allocators(memcached_st</code><i>&nbsp;*ptr</i>, <i>memcached_malloc_fn</i><i>&nbsp;*mem_malloc</i>, <i>memcached_free_fn</i><i>&nbsp;*mem_free</i>, <i>memcached_realloc_fn</i><i>&nbsp;*mem_realloc</i>, <i>memcached_calloc_fn</i><i>&nbsp;*mem_calloc</i>)</dt>
+<dt><code>void * memcached_get_memory_allocators_context(const memcached_st</code><i>&nbsp;*ptr</i>)</dt>
+<dt><code>void * (*memcached_malloc_fn)(memcached_st</code><i>&nbsp;*ptr</i>, const size_t<i>&nbsp;size</i>, void<i>&nbsp;*context</i>)</dt>
+<dt><code>void * (*memcached_realloc_fn)(memcached_st</code><i>&nbsp;*ptr</i>, void<i>&nbsp;*mem</i>, const size_t<i>&nbsp;size</i>, void<i>&nbsp;*context</i>)</dt>
+<dt><code>void (*memcached_free_fn)(memcached_st</code><i>&nbsp;*ptr</i>, void<i>&nbsp;*mem</i>, void<i>&nbsp;*context</i>)</dt>
+<dt><code>void * (*memcached_calloc_fn)(memcached_st</code><i>&nbsp;*ptr</i>, size_t<i>&nbsp;nelem</i>, const size_t<i>&nbsp;elsize</i>, void<i>&nbsp;*context</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

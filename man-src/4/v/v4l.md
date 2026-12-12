@@ -10,7 +10,7 @@ description: "v4l – video4linux driver"
 <p>v4l &#8211; video4linux driver</p>
 <h2>Synopsis</h2>
 <pre><code>Section &#34;Module&#34;</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code> Load &#34;v4l&#34;</code>
 <code>EndSection</code></pre>
 <h2>Description</h2>

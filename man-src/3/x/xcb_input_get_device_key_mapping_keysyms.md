@@ -23,7 +23,7 @@ xcb_input_get_device_key_mapping_cookie_t xcb_input_get_device_key_mapping(xcb_c
 } <code>xcb_input_get_device_key_mapping_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_input_get_device_key_mapping_reply_t *<code>xcb_input_get_device_key_mapping_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_input_get_device_key_mapping_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_input_get_device_key_mapping_reply_t *<code>xcb_input_get_device_key_mapping_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_input_get_device_key_mapping_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>xcb_keysym_t *<code>xcb_input_get_device_key_mapping_keysyms</code>(const xcb_input_get_device_key_mapping_request_t *<i>reply</i>);</dd>

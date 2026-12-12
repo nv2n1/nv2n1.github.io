@@ -4,6 +4,7 @@ name: "ncl_sfgetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_sfgetr/"
+description: "SFGETR - Used to retrieve the current real value of a specified parameter."
 ---
 
 SFGETR - Used to retrieve the current real value of a specified parameter.

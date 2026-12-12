@@ -139,13 +139,13 @@ description: "zarafa-dagent.cfg – The Zarafa dagent configuration file"
 <p>The following options are reloadable by sending the zarafa-dagent process a HUP signal: </p>
 <p> log_level</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> archive_on_delivery</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> mr_autoaccepter</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>Files</h2>
 <p>/etc/zarafa/dagent.cfg</p>
 <dl>

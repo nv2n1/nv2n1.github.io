@@ -4,6 +4,7 @@ name: "print_event-conf"
 section: "5"
 letter: "p"
 url: "/docs/linux/man/5-print_event-conf/"
+description: "print_event.conf - configuration file for libreport."
 ---
 
 print_event.conf - configuration file for libreport.

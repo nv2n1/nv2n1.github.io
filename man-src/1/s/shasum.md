@@ -5,6 +5,7 @@ name: "shasum"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-shasum/"
+description: "shasum - Print or Check SHA Checksums"
 ---
 
 shasum - Print or Check SHA Checksums 

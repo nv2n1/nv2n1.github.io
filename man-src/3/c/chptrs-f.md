@@ -21,7 +21,7 @@ description: "chptrs.f –"
 <pre> CHPTRS solves a system of linear equations A*X = B with a complex
  Hermitian matrix A stored in packed format using the factorization
  A = U*D*U**H or A = L*D*L**H computed by CHPTRF.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -57,7 +57,7 @@ description: "chptrs.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

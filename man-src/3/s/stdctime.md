@@ -4,6 +4,7 @@ name: "stdctime"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdctime/"
+description: "std::ctime - std::ctime"
 ---
 
 std::ctime - std::ctime
@@ -13,7 +14,7 @@ std::ctime - std::ctime
 <pre><code>Defined in header&lt;ctime&gt;
     char *ctime(const std::time_t *time);</code></pre> 
 Converts given time since epoch to a calendar local time and then to a textual representation, as if by calling std::asctime(std::localtime(time)). The resulting string has the following format: 
-&nbsp;<wbr>&nbsp;Www Mmm dd hh:mm:ss yyyy 
+&nbsp;&nbsp;Www Mmm dd hh:mm:ss yyyy 
 * Www - the day of the week (one of Mon, Tue, Wed, Thu, Fri, Sat, Sun). 
 * Mmm - the month (one of Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec). 
 * dd - the day of the month 
@@ -49,14 +50,14 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Tue Dec 27 17:21:29 2011
+&nbsp;&nbsp;Tue Dec 27 17:21:29 2011
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a tm object to a textual representation 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a tm object to a textual representation 
 asctime <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a tm object to custom textual representation 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a tm object to custom textual representation 
 strftime <i>(function)</i> 
 put_time formats and outputs a date/time value according to the specified format 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

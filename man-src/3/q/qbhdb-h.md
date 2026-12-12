@@ -61,7 +61,7 @@ uint64_t qb_hdb_nocheck_convert (uint32_t handle)</code></pre>
 <p>Convience macro for declaring a file scoped handle database. </p>
 <pre>* QB_HDB_DECLARE(my_handle_database, NULL);
 * </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>#define QB_HDB_X_FORMAT &#8216;%&#8217; PRIx64</h3>
 <h2>Typedef Documentation</h2>
 <h3>typedef uint64_t <code>qb_handle_t</code></h3>

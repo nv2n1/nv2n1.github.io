@@ -15,13 +15,13 @@ description: "drbdlinks – manages links into a shared DRBD partition"
 <h2>Options</h2>
 <p><code>drbdlinks</code> has several options, using either short or long variants. </p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Print a short help message describing the available options and exit. </dd>
-<dt><code>-c, &#8211;config-file=CONFIGFILE</code></dt>
+<dt><code>-c, --config-file=CONFIGFILE</code></dt>
 <dd>Specify an alternate config file. The default config file is /etc/drbdlinks.conf. Alternate config files should have a &quot;drbdlinks-&quot; prefix, e.g. &quot;drbdlinks-httpd.conf&quot;. </dd>
-<dt><code>-s, &#8211;suffix=SUFFIX</code></dt>
+<dt><code>-s, --suffix=SUFFIX</code></dt>
 <dd>Name to append to the local file-system name when the link is in place. The default is &quot;drbdlinks&quot;, which would result in a renamed file like &quot;/etc/httpd.drbdlinks&quot;. </dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Increase verbosity level by 1 for every occurrence of this option. </dd>
 </dl>
 <h2>Examples</h2>

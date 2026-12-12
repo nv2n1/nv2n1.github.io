@@ -13,8 +13,7 @@ description: "sata_scr_write – write SCR register of the specified port"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>ATA link to write SCR for</dd></dl>
+<dd>ATA link to write SCR for</dd></dl>
 <p> <i>reg</i></p>
 <dl>
 <dd>SCR to write</dd></dl>

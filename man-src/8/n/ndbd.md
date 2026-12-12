@@ -18,7 +18,7 @@ description: "ndbd – the MySQL Cluster data node daemon"
 <dd> <code>Note</code> <br/>
  All of these options also apply to the multi-threaded version of this program &#8212; <code>ndbmtd</code>, which is available in MySQL Cluster NDB 7.0 &#8212; and you may substitute lq<code>ndbmtd</code>rq for lq<code>ndbd</code>rq wherever the latter occurs in this section.  For options common to all NDBCLUSTER programs, see Section 17.4.2, lqOptions Common to MySQL Cluster Programsrq.</dd>
 <dl>
-<dd>* <code>&#8211;bind-address</code> </dd>
+<dd>* <code>--bind-address</code> </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Version Introduced</code> </td>
@@ -31,7 +31,7 @@ description: "ndbd – the MySQL Cluster data node daemon"
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -46,7 +46,7 @@ description: "ndbd – the MySQL Cluster data node daemon"
 </table>
 <p> Causes <code>ndbd</code> to bind to a specific network interface (host name or IP address). This option has no default value. This option was added in MySQL 5.1.12.</dl>
 <dl>
-<dd>* <code>&#8211;daemon</code>, <code>-d</code> </dd>
+<dd>* <code>--daemon</code>, <code>-d</code> </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
@@ -54,7 +54,7 @@ description: "ndbd – the MySQL Cluster data node daemon"
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -67,9 +67,9 @@ description: "ndbd – the MySQL Cluster data node daemon"
 <td> TRUE </td>
 </tr>
 </table>
-<p> Instructs <code>ndbd</code> to execute as a daemon process. This is the default behavior. <code>&#8211;nodaemon</code> can be used to prevent the process from running as a daemon. This option has no effect when running <code>ndbd</code> or <code>ndbmtd</code> on Windows platforms.</dl>
+<p> Instructs <code>ndbd</code> to execute as a daemon process. This is the default behavior. <code>--nodaemon</code> can be used to prevent the process from running as a daemon. This option has no effect when running <code>ndbd</code> or <code>ndbmtd</code> on Windows platforms.</dl>
 <dl>
-<dd>* <code>&#8211;initial</code> </dd>
+<dd>* <code>--initial</code> </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
@@ -77,7 +77,7 @@ description: "ndbd – the MySQL Cluster data node daemon"
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -90,7 +90,7 @@ description: "ndbd – the MySQL Cluster data node daemon"
 <td> FALSE </td>
 </tr>
 </table>
-<p> Instructs <code>ndbd</code> to perform an initial start. An initial start erases any files created for recovery purposes by earlier instances of <code>ndbd</code>. It also re-creates recovery log files. Note that on some operating systems this process can take a substantial amount of time. An <code>&#8211;initial</code> start is to be used <i>only</i> when starting the <code>ndbd</code> process under very special circumstances; this is because this option causes all files to be removed from the Cluster file system and all redo log files to be re-created. These circumstances are listed here:</p>
+<p> Instructs <code>ndbd</code> to perform an initial start. An initial start erases any files created for recovery purposes by earlier instances of <code>ndbd</code>. It also re-creates recovery log files. Note that on some operating systems this process can take a substantial amount of time. An <code>--initial</code> start is to be used <i>only</i> when starting the <code>ndbd</code> process under very special circumstances; this is because this option causes all files to be removed from the Cluster file system and all redo log files to be re-created. These circumstances are listed here:</p>
 <dl>
 <dd>* When performing a software upgrade which has changed the contents of any files.</dd></dl>
 <dl>
@@ -110,7 +110,7 @@ description: "ndbd – the MySQL Cluster data node daemon"
 <dd>This option also has no effect on recovery of data by a data node that is just starting (or restarting) from data nodes that are already running. This recovery of data occurs automatically, and requires no user intervention in a MySQL Cluster that is running normally.</dd></dl>
 <p> It is permissible to use this option when starting the cluster for the very first time (that is, before any data node files have been created); however, it is <i>not</i> necessary to do so.</dl>
 <dl>
-<dd>* <code>&#8211;initial-start</code> </dd>
+<dd>* <code>--initial-start</code> </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Version Introduced</code> </td>
@@ -123,7 +123,7 @@ description: "ndbd – the MySQL Cluster data node daemon"
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -136,19 +136,19 @@ description: "ndbd – the MySQL Cluster data node daemon"
 <td> FALSE </td>
 </tr>
 </table>
-<p> This option is used when performing a partial initial start of the cluster. Each node should be started with this option, as well as <code>&#8211;nowait-nodes</code>. Suppose that you have a 4-node cluster whose data nodes have the IDs 2, 3, 4, and 5, and you wish to perform a partial initial start using only nodes 2, 4, and 5 &#8212; that is, omitting node 3:</p>
+<p> This option is used when performing a partial initial start of the cluster. Each node should be started with this option, as well as <code>--nowait-nodes</code>. Suppose that you have a 4-node cluster whose data nodes have the IDs 2, 3, 4, and 5, and you wish to perform a partial initial start using only nodes 2, 4, and 5 &#8212; that is, omitting node 3:</p>
 <dl>
 <dd>
 <pre>shell&gt; <code>ndbd --ndb-nodeid=2 --nowait-nodes=3 --initial-start</code>
 shell&gt; <code>ndbd --ndb-nodeid=4 --nowait-nodes=3 --initial-start</code>
 shell&gt; <code>ndbd --ndb-nodeid=5 --nowait-nodes=3 --initial-start</code></pre>
 </dd></dl>
-<p> Prior to MySQL 5.1.19, it was not possible to perform DDL operations involving Disk Data tables on a partially started cluster. (See m[blue]<code>Bug#24631</code>m[][1].) When using this option, you must also specify the node ID for the data node being started with the <code>&#8211;ndb-nodeid</code> option. This option was added in MySQL 5.1.11.</p>
+<p> Prior to MySQL 5.1.19, it was not possible to perform DDL operations involving Disk Data tables on a partially started cluster. (See m[blue]<code>Bug#24631</code>m[][1].) When using this option, you must also specify the node ID for the data node being started with the <code>--ndb-nodeid</code> option. This option was added in MySQL 5.1.11.</p>
 <dl>
 <dd> <code>Important</code> <br/>
- Do not confuse this option with the <code>&#8211;nowait-nodes</code> option added for <code>ndb_mgmd</code> in MySQL Cluster NDB 7.0.10, which can be used to allow a cluster configured with multiple management servers to be started without all management servers being online. </dd>
+ Do not confuse this option with the <code>--nowait-nodes</code> option added for <code>ndb_mgmd</code> in MySQL Cluster NDB 7.0.10, which can be used to allow a cluster configured with multiple management servers to be started without all management servers being online. </dd>
 <dl>
-<dd>* <code>&#8211;nowait-nodes=</code><i>node_id_1</i><code>[, </code><i>node_id_2</i><code>[, &#8230;]]</code> </dd>
+<dd>* <code>--nowait-nodes=</code><i>node_id_1</i><code>[, </code><i>node_id_2</i><code>[, &#8230;]]</code> </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Version Introduced</code> </td>
@@ -161,7 +161,7 @@ shell&gt; <code>ndbd --ndb-nodeid=5 --nowait-nodes=3 --initial-start</code></pre
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -174,9 +174,9 @@ shell&gt; <code>ndbd --ndb-nodeid=5 --nowait-nodes=3 --initial-start</code></pre
 <td> </td>
 </tr>
 </table>
-<p> This option takes a list of data nodes which for which the cluster will not wait for before starting. This can be used to start the cluster in a partitioned state. For example, to start the cluster with only half of the data nodes (nodes 2, 3, 4, and 5) running in a 4-node cluster, you can start each <code>ndbd</code> process with <code>&#8211;nowait-nodes=3,5</code>. In this case, the cluster starts as soon as nodes 2 and 4 connect, and does <i>not</i> wait StartPartitionedTimeout milliseconds for nodes 3 and 5 to connect as it would otherwise. If you wanted to start up the same cluster as in the previous example without one <code>ndbd</code> &#8212; say, for example, that the host machine for node 3 has suffered a hardware failure &#8212; then start nodes 2, 4, and 5 with <code>&#8211;nowait-nodes=3</code>. Then the cluster will start as soon as nodes 2, 4, and 5 connect and will not wait for node 3 to start. This option was added in MySQL 5.1.9.</dl>
+<p> This option takes a list of data nodes which for which the cluster will not wait for before starting. This can be used to start the cluster in a partitioned state. For example, to start the cluster with only half of the data nodes (nodes 2, 3, 4, and 5) running in a 4-node cluster, you can start each <code>ndbd</code> process with <code>--nowait-nodes=3,5</code>. In this case, the cluster starts as soon as nodes 2 and 4 connect, and does <i>not</i> wait StartPartitionedTimeout milliseconds for nodes 3 and 5 to connect as it would otherwise. If you wanted to start up the same cluster as in the previous example without one <code>ndbd</code> &#8212; say, for example, that the host machine for node 3 has suffered a hardware failure &#8212; then start nodes 2, 4, and 5 with <code>--nowait-nodes=3</code>. Then the cluster will start as soon as nodes 2, 4, and 5 connect and will not wait for node 3 to start. This option was added in MySQL 5.1.9.</dl>
 <dl>
-<dd>* <code>&#8211;nodaemon</code> </dd>
+<dd>* <code>--nodaemon</code> </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
@@ -184,7 +184,7 @@ shell&gt; <code>ndbd --ndb-nodeid=5 --nowait-nodes=3 --initial-start</code></pre
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -197,7 +197,7 @@ shell&gt; <code>ndbd --ndb-nodeid=5 --nowait-nodes=3 --initial-start</code></pre
 <td> FALSE </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>
@@ -212,7 +212,7 @@ shell&gt; <code>ndbd --ndb-nodeid=5 --nowait-nodes=3 --initial-start</code></pre
 </table>
 <p> Instructs <code>ndbd</code> not to start as a daemon process. This is useful when <code>ndbd</code> is being debugged and you want output to be redirected to the screen. As of MySQL Cluster NDB 7.0.8, the default behavior for <code>ndbd</code> and <code>ndbmtd</code> on Windows is to run in the foreground, making this option unnecessary on Windows platforms. (m[blue]<code>Bug#45588</code>m[][2])</dl>
 <dl>
-<dd>* <code>&#8211;nostart</code>, <code>-n</code> </dd>
+<dd>* <code>--nostart</code>, <code>-n</code> </dd>
 <table BORDER>
 <tr VALIGN=top>
 <td> <code>Command-Line Format</code> </td>
@@ -220,7 +220,7 @@ shell&gt; <code>ndbd --ndb-nodeid=5 --nowait-nodes=3 --initial-start</code></pre
 </td>
 </tr>
 <tr VALIGN=top>
-<td VALIGN=center ROWSPAN=2> &nbsp;<wbr> </td>
+<td VALIGN=center ROWSPAN=2> &nbsp; </td>
 <td COLSPAN=2> <code>Permitted Values </code>
 </td>
 </tr>

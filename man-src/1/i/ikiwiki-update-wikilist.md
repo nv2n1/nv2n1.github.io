@@ -5,6 +5,7 @@ name: "ikiwiki-update-wikilist"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-ikiwiki-update-wikilist/"
+description: "ikiwiki-update-wikilist - add or remove user from /etc/ikiwiki/wikilist"
 ---
 
 ikiwiki-update-wikilist - add or remove user from /etc/ikiwiki/wikilist 

@@ -4,6 +4,7 @@ name: "stdwcschr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdwcschr/"
+description: "std::wcschr - std::wcschr"
 ---
 
 std::wcschr - std::wcschr
@@ -48,16 +49,16 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;The character 猫 found at position 2 
-&nbsp;<wbr>&nbsp;The character 犬 not found
+&nbsp;&nbsp;The character 猫 found at position 2 
+&nbsp;&nbsp;The character 犬 not found
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;find characters in the string 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;find characters in the string 
 find <i>(public member function of std::basic_string&lt;CharT,Traits,Allocator&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;finds the first occurrence of a character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finds the first occurrence of a character 
 strchr <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;finds the last occurrence of a wide character in a wide string 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finds the last occurrence of a wide character in a wide string 
 wcsrchr <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;finds the first location of any wide character in one wide string, in another wide string 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finds the first location of any wide character in one wide string, in another wide string 
 wcspbrk <i>(function)</i> 

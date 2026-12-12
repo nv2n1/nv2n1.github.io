@@ -4,6 +4,7 @@ name: "smokeping_probes_anotherdns"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_anotherdns/"
+description: "Smokeping::probes::AnotherDNS - Alternate DNS Probe"
 ---
 
 Smokeping::probes::AnotherDNS - Alternate DNS Probe 

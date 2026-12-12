@@ -489,8 +489,7 @@ description: "XmScrolledWindow — The ScrolledWindow widget class"
 <dt><code>XmNscrollBarPlacement</code></dt>
 <dd>Specifies the positioning of the ScrollBars in relation to the work window. The values are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmTOP_LEFT</code></dt>
 <dd>The horizontal ScrollBar is placed above the work window; the vertical ScrollBar to is placed the left.</dd>
 <dt><code>XmBOTTOM_LEFT</code></dt>
@@ -584,8 +583,7 @@ description: "XmScrolledWindow — The ScrolledWindow widget class"
 <dt><code>XmNscrolledWindowChildType</code></dt>
 <dd>Specifies what the child is. ScrolledWindow supports a number of child types. The possible values are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmWORK_AREA</code></dt>
 <dd>Indicates a work area child. This specifies that both ScrollBars are limited to moving the child inside the clipping window. If the scrolling policy is <code>XmAUTOMATIC</code>, the work area child can move in both directions.</dd>
 <dt><code>XmHOR_SCROLLBAR</code></dt>

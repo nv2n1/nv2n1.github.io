@@ -22,7 +22,7 @@ description: "zlaed0.f –"
  of a symmetric tridiagonal matrix which is one diagonal block of
  those from reducing a dense or band Hermitian matrix and
  corresponding eigenvectors of the dense or band matrix.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>QSIZ</i> </dd>
@@ -76,7 +76,7 @@ description: "zlaed0.f –"
  &gt; 0: The algorithm failed to compute an eigenvalue while
  working on the submatrix lying in rows and columns
  INFO/(N+1) through mod(INFO,N+1).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

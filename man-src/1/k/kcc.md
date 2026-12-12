@@ -10,18 +10,16 @@ description: "kcc – Kanji code coverter with encoding auto detection"
 
 <p> kcc &#8211; Kanji code coverter with encoding auto detection</p>
 <h2>SYNOPSIS</h2>
-<p> <code>kcc</code> [ <code>&#8211;</code><i>IO</i><code>chnvxz</code> ] [ <code>-b</code><i> bufsize</i> ] [<i> file </i>] &#8230;</p>
+<p> <code>kcc</code> [ <code>--</code><i>IO</i><code>chnvxz</code> ] [ <code>-b</code><i> bufsize</i> ] [<i> file </i>] &#8230;</p>
 <h2>DESCRIPTION</h2>
-<p> <code>kcc</code> is a filter that reads <i>file</i> sequencially, converts kanji encodings and output to stdou. If no file is specified, or specified <code>&#8211;</code> as filename, it read from stdin. You can specify kanji encodings for input/output. However, <code>kcc</code> detect input encodig automatically, if you don&#8217;t specify input encoding. </p>
+<p> <code>kcc</code> is a filter that reads <i>file</i> sequencially, converts kanji encodings and output to stdou. If no file is specified, or specified <code>--</code> as filename, it read from stdin. You can specify kanji encodings for input/output. However, <code>kcc</code> detect input encodig automatically, if you don&#8217;t specify input encoding. </p>
 <p> Available kanji encodings are JIS (7 bit and/or 8 bit), Shift JISEUCDEC. For input encoding, you can mix when these are pair of one of EUC DEC or Shift JIS and 7 bit JIS. <code>SI</code>/<code>SO</code>ESC(I are recognized as halfwidth of JIS.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;</code><i>O</i></dt>
-<dd>
-</dd><dt><code>&#8211;</code><i>IO</i></dt>
+<dt><code>--</code><i>O</i></dt>
+<dt><code>--</code><i>IO</i></dt>
 <dd> <i>I</i> for input kanji encoding¡¤<i>O</i> for output kanji encoding. When no input encoding specified, it will be detected automatically, and if both of input/output aren&#8217;t specified, output encoding is 7 bit JIS.</dd>
-<dt>
-</dt><dd> You can specify one of the followings for the input encoding option, <i>I.</i></dd></dl>
+<dd> You can specify one of the followings for the input encoding option, <i>I.</i></dd></dl>
 <dl>
 <dl>
 <dt><code>e</code></dt>
@@ -36,8 +34,7 @@ description: "kcc – Kanji code coverter with encoding auto detection"
 <dd> 8 bit JIS</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> You can specify one of the followings for output encoding option, <i>O.</i></dd></dl>
+<dd> You can specify one of the followings for output encoding option, <i>O.</i></dd></dl>
 <dl>
 <dl>
 <dt><code>e</code></dt>
@@ -54,8 +51,7 @@ description: "kcc – Kanji code coverter with encoding auto detection"
 <dd> 8 bit JIS</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> By <i>XY</i> in <i>O</i> option, You can specify which escape sequence used in JIS encoding. <code>BJ</code> is default. Supplimental kanji designation is fixed to <code>ESC</code><code>$(D</code></dd></dl>
+<dd> By <i>XY</i> in <i>O</i> option, You can specify which escape sequence used in JIS encoding. <code>BJ</code> is default. Supplimental kanji designation is fixed to <code>ESC</code><code>$(D</code></dd></dl>
 <dl>
 <dl>
 <dt><i>X</i></dt>

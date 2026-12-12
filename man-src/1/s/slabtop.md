@@ -16,15 +16,15 @@ description: "slabtop – display kernel slab cache information in real time"
 <h2>OPTIONS</h2>
 <p> Normal invocation of <code>slabtop</code> does not require any options. The behavior, however, can be fine-tuned by specifying one or more of the following flags:</p>
 <dl>
-<dt><code>-d</code>, <code>&#8211;delay</code>=<i>N</i></dt>
+<dt><code>-d</code>, <code>--delay</code>=<i>N</i></dt>
 <dd> Refresh the display every <i>n</i> in seconds. By default, <code>slabtop</code> refreshes the display every three seconds. To exit the program, hit <code>q.</code></dd>
-<dt><code>-s</code>, <code>&#8211;sort</code>=<i>S</i></dt>
+<dt><code>-s</code>, <code>--sort</code>=<i>S</i></dt>
 <dd> Sort by <i>S</i>, where <i>S</i> is one of the sort criteria.</dd>
-<dt><code>-o</code>, <code>&#8211;once</code></dt>
+<dt><code>-o</code>, <code>--once</code></dt>
 <dd> Display the output once and then exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Display version information and exit.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display usage information and exit.</dd></dl>
 <h2>SORT CRITERIA</h2>
 <p> The following are valid sort criteria used to sort the individual slab caches and thereby determine what are the &quot;top&quot; slab caches to display. The default sort criteria is to sort by the number of objects (&quot;o&quot;). </p>

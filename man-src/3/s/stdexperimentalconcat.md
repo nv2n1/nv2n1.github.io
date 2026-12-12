@@ -4,6 +4,7 @@ name: "stdexperimentalconcat"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalconcat/"
+description: "std::experimental::concat - std::experimental::concat"
 ---
 
 std::experimental::concat - std::experimental::concat

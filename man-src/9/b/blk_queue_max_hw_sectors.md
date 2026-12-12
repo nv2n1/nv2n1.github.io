@@ -4,6 +4,7 @@ name: "blk_queue_max_hw_sectors"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_queue_max_hw_sectors/"
+description: "blk_queue_max_hw_sectors - set max sectors for a request for this queue"
 ---
 
 blk_queue_max_hw_sectors - set max sectors for a request for this queue
@@ -15,7 +16,7 @@ blk_queue_max_hw_sectors - set max sectors for a request for this queue
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>the request queue for the device</dd></dl>
+<dl><dd>the request queue for the device</dd></dl>
  
 
  <i>max_hw_sectors</i>

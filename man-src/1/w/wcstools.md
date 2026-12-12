@@ -5,6 +5,7 @@ name: "wcstools"
 section: "1"
 letter: "w"
 url: "/docs/linux/man/1-wcstools/"
+description: "wcstools - Programs to access image world coordinate systems and catalogs"
 ---
 
 wcstools - Programs to access image world coordinate systems and catalogs
@@ -36,10 +37,8 @@ wcstools - Programs to access image world coordinate systems and catalogs
 <dl>
 <dt>scat
 </dt><dd> Search the HST GSC, USNO-A2.0, or other catalog given a region on the sky.
-</dd><dt>
-</dt><dt>skycoor
-</dt><dd>
-</dd><dd> Convert between J2000, B1950, and Galactic coordinates from the command line or a file.</dd></dl>
+</dd><dt>skycoor
+</dt><dd> Convert between J2000, B1950, and Galactic coordinates from the command line or a file.</dd></dl>
 
 <h2>Image Utility Programs</h2>
 

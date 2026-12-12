@@ -18,42 +18,34 @@ description: "intltool-update – updates PO template file and merge translation
 <h3>Mode of operation</h3>
 <dl>
 <dt><code>-p</code></dt>
-<dd>
-</dd><dt><code>&#8211;pot</code></dt>
+<dt><code>--pot</code></dt>
 <dd>Generate po template (.pot) only.</dd>
 <dt><code>-s</code></dt>
-<dd>
-</dd><dt><code>&#8211;headers</code></dt>
+<dt><code>--headers</code></dt>
 <dd>Executes <code><a href="/docs/linux/man/8-intltool-extract/">intltool-extract</a></code>(8) to extract strings inside XML/INI style files listed in <code>POTFILES.in</code>, and writes the extracted strings into header files, so that the strings can be recognised by <code><a href="/docs/linux/man/1-xgettext/">xgettext</a></code>(1).</dd>
 <dt><code>-m</code></dt>
-<dd>
-</dd><dt><code>&#8211;maintain</code></dt>
+<dt><code>--maintain</code></dt>
 <dd>Search for left out files, which should have been listed in <code>POTFILES.in</code> or <code>POTFILES.skip</code>. A list of all these files are written into another file called &quot;<code>missing</code>&quot;.</dd>
 <dt><code>-r</code></dt>
-<dd>
-</dd><dt><code>&#8211;report</code></dt>
+<dt><code>--report</code></dt>
 <dd>Display a status report for all translations in the software.</dd>
 <dt><code>-d </code><i>LANGCODE</i></dt>
-<dd>
-</dd><dt><code>&#8211;dist </code><i>LANGCODE</i></dt>
+<dt><code>--dist </code><i>LANGCODE</i></dt>
 <dd>Merge <code>LANGCODE</code>.po with existing PO template.</dd></dl>
 <h3>Other options</h3>
 <dl>
 <dt><code>-g </code><i>NAME</i></dt>
-<dd>
-</dd><dt><code>&#8211;gettext-package</code>=<i>NAME</i></dt>
-<dd>Manually specify PO template file name, instead of determining the name automatically from source. Useful with <code>-p</code>/<code>&#8211;pot</code> option. This option has an additional effect: the name of current working directory is no more limited to &quot;po&quot; or &quot;po-*&quot;.</dd>
+<dt><code>--gettext-package</code>=<i>NAME</i></dt>
+<dd>Manually specify PO template file name, instead of determining the name automatically from source. Useful with <code>-p</code>/<code>--pot</code> option. This option has an additional effect: the name of current working directory is no more limited to &quot;po&quot; or &quot;po-*&quot;.</dd>
 <dt><code>-o </code><i>FILENAME</i></dt>
-<dd>
-</dd><dt><code>&#8211;output-file</code>=<i>FILENAME</i></dt>
-<dd>Manually specify output <i>FILENAME</i> after merging old translation with PO template. Useful either with <code>-d</code>/<code>&#8211;dist</code> option or without any option.</dd>
+<dt><code>--output-file</code>=<i>FILENAME</i></dt>
+<dd>Manually specify output <i>FILENAME</i> after merging old translation with PO template. Useful either with <code>-d</code>/<code>--dist</code> option or without any option.</dd>
 <dt><code>-x</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>Display lots of feedback.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Show version information.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Show usage and basic help information. </dd>
 </dl>
 <h2>Examples</h2>
@@ -71,14 +63,13 @@ description: "intltool-update – updates PO template file and merge translation
 <dl>
 <dd>
 <pre>intltool-update xy</pre>
-<p>(same as <code>intltool-update &#8211;pot &amp;&amp; intltool-update &#8211;dist xy</code>)</dd></dl>
+<p>(same as <code>intltool-update --pot &amp;&amp; intltool-update --dist xy</code>)</dd></dl>
 <h2>Files</h2>
 <dl>
 <dt><code>po/POTFILES.in</code></dt>
 <dd>Contains list of source files which contain translatable strings, one file per line.</dd>
 <dt><code>po/POTFILES.skip</code></dt>
-<dd>
-</dd><dt><code>po/POTFILES.ignore</code> (obsolete)</dt>
+<dt><code>po/POTFILES.ignore</code> (obsolete)</dt>
 <dd>Contains list of source files which should be ignored when searching for translatable strings. </dd>
 </dl>
 <h2>Reporting Bugs</h2>

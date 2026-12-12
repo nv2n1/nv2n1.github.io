@@ -4,6 +4,7 @@ name: "skb_checksum_setup"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_checksum_setup/"
+description: "skb_checksum_setup - set up partial checksum offset"
 ---
 
 skb_checksum_setup - set up partial checksum offset
@@ -15,7 +16,7 @@ skb_checksum_setup - set up partial checksum offset
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>the skb to set up</dd></dl>
+<dl><dd>the skb to set up</dd></dl>
  
 
  <i>recalculate</i>

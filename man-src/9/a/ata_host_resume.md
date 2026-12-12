@@ -13,8 +13,7 @@ description: "ata_host_resume – resume host"
 <h2>Arguments</h2>
 <p><i>host</i></p>
 <dl>
-<dd>
-</dd><dd>host to resume</dd></dl>
+<dd>host to resume</dd></dl>
 <h2>Description</h2>
 <p>Resume <i>host</i>. Actual operation is performed by port resume.</p>
 <h2>Author</h2>

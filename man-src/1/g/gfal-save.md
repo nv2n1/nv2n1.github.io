@@ -15,17 +15,17 @@ description: "gfal-mkdir – make directories"
 <p> <code>gfal-save</code> Reads from stdin and writes to a file until it finds EOF. If the file exists, it will be overwritten. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> show help about the command.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> output version information and exit.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> verbose mode. Repeat up to 3 times for the most verbose mode.</dd>
-<dt><code>-D, &#8211;definition</code></dt>
+<dt><code>-D, --definition</code></dt>
 <dd> define properties for gfal2.</dd>
-<dt><code>-C, &#8211;client-info</code></dt>
+<dt><code>-C, --client-info</code></dt>
 <dd> provide custom client-side information</dd>
-<dt><code>-t, &#8211;timeout</code></dt>
+<dt><code>-t, --timeout</code></dt>
 <dd> global timeout for the execution of the command. Command is interrupted if time expires before it finishes.</dd>
 <dt><code>file</code></dt>
 <dd> destination file where the contents read from stdin will be written to. </dd>
@@ -38,8 +38,7 @@ description: "gfal-mkdir – make directories"
 <h2>FILES</h2>
 <p> <i>/etc/gfal2.d/*</i></p>
 <dl>
-<dt>
-</dt><dd> All configuration files in this directory affect the behavior of the underlying gfal2. </dd>
+<dd> All configuration files in this directory affect the behavior of the underlying gfal2. </dd>
 </dl>
 <h2>AUTHORS</h2>
 <p> Duarte Meneses &lt;duarte.meneses [at] cern.ch&gt;<br/>

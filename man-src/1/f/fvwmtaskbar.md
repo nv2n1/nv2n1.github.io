@@ -208,11 +208,10 @@ StaysOnTop,WindowListSkip,CirculateSkip
 <h2>Author</h2>
 <dl>
 <dt><i>David Barth</i> &lt;barth [at] di.epfl.ch&gt;</dt>
-<dd></dd></dl>
+</dl>
 <h2>Acknowledgments</h2>
 <p>These people have contributed to <code>FvwmTaskBar</code>: </p>
 <dl>
 <dt><i>Danny Dulai</i> &lt;nirva [at] ishiboo.com&gt;</dt>
-<dd>
-</dd><dt><i>fvwm workers</i> &lt;fvwm-workers [at] fvwm.org&gt;</dt>
-<dd></dd></dl>
+<dt><i>fvwm workers</i> &lt;fvwm-workers [at] fvwm.org&gt;</dt>
+</dl>

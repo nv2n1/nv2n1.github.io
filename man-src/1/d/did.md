@@ -30,41 +30,41 @@ did yesterday
 <pre>
 did last month
 </pre>
-<p> See <code>did &#8211;help</code> for complete list of available stats.</p>
+<p> See <code>did --help</code> for complete list of available stats.</p>
 <h2>OPTIONS</h2>
 <p> The list of available options depends on which plugins are configured. Here&#8217;s the list of general options which are not related to any plugin:</p>
 <h3>Select</h3>
 <p> At least one email address needs to be provided on command line unless defined in the config file. Use the complete email address format <code>Name Surname &lt;email [at] example.org&gt;</code> to display full name in the report output. For date values <code>today</code> and <code>yesterday</code> can be used instead of the full date format.</p>
 <dl>
-<dt><code>&#8211;email=</code><i>EMAILS</i></dt>
+<dt><code>--email=</code><i>EMAILS</i></dt>
 <dd> User email address(es)</dd>
-<dt><code>&#8211;since=</code><i>SINCE</i></dt>
+<dt><code>--since=</code><i>SINCE</i></dt>
 <dd> Start date in the YYYY-MM-DD format</dd>
-<dt><code>&#8211;until=</code><i>UNTIL</i></dt>
+<dt><code>--until=</code><i>UNTIL</i></dt>
 <dd> End date in the YYYY-MM-DD format</dd></dl>
 <h3>Format</h3>
-<p> The default output is plain text of maximum width 79 characters. This can adjusted using the <code>&#8211;width</code> parameter. To disable shortening altogether use <code>&#8211;width=0</code>. The default width value can be saved in the config file as well. Use <code>&#8211;format=wiki</code> to enable simple MoinMoin wiki syntax. For stats which support them, <code>&#8211;brief</code> and <code>&#8211;verbose</code> can be used to specify a different level of detail to be shown.</p>
+<p> The default output is plain text of maximum width 79 characters. This can adjusted using the <code>--width</code> parameter. To disable shortening altogether use <code>--width=0</code>. The default width value can be saved in the config file as well. Use <code>--format=wiki</code> to enable simple MoinMoin wiki syntax. For stats which support them, <code>--brief</code> and <code>--verbose</code> can be used to specify a different level of detail to be shown.</p>
 <dl>
-<dt><code>&#8211;format=</code><i>FMT</i></dt>
+<dt><code>--format=</code><i>FMT</i></dt>
 <dd> Output style, possible values: text (default) or wiki</dd>
-<dt><code>&#8211;width=</code><i>WIDTH</i></dt>
+<dt><code>--width=</code><i>WIDTH</i></dt>
 <dd> Maximum width of the report output (default: 79)</dd>
-<dt><code>&#8211;brief</code></dt>
+<dt><code>--brief</code></dt>
 <dd> Show brief summary only, do not list individual items</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Include more details (like modified git directories)</dd></dl>
 <h3>Utils</h3>
-<p> Multiple emails can be used to put together a team report or to gather stats for all of your email aliases. For this use case <code>&#8211;total</code> and <code>&#8211;merge</code> can be used to append the overall summary at the end or merge all results into a single report respectively. Use <code>&#8211;debug</code> or set the environment variable <code>DEBUG</code> to 1 through 5 to set the desired level of debugging.</p>
+<p> Multiple emails can be used to put together a team report or to gather stats for all of your email aliases. For this use case <code>--total</code> and <code>--merge</code> can be used to append the overall summary at the end or merge all results into a single report respectively. Use <code>--debug</code> or set the environment variable <code>DEBUG</code> to 1 through 5 to set the desired level of debugging.</p>
 <dl>
-<dt><code>&#8211;config=</code><i>FILE</i></dt>
+<dt><code>--config=</code><i>FILE</i></dt>
 <dd> Use alternate configuration file (default: &#8216;config&#8217;)</dd>
-<dt><code>&#8211;total</code></dt>
+<dt><code>--total</code></dt>
 <dd> Append total stats after listing individual users</dd>
-<dt><code>&#8211;merge</code></dt>
+<dt><code>--merge</code></dt>
 <dd> Merge stats of all users into a single report</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Turn on debugging output, do not catch exceptions </dd>
-<p> See <code>did &#8211;help</code> for complete list of available options.</dl>
+<p> See <code>did --help</code> for complete list of available options.</dl>
 <h2>INSTALL</h2>
 <p> Install directly from Fedora/Copr repository: </p>
 <pre>

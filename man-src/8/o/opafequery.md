@@ -80,8 +80,7 @@ description: "opafequery"
 <dt>-e / &#8211;select</dt>
 <dd>32-bit select flag for clearing port counters select bits. 0 is least significant (rightmost).Bit descriptions are listed below in the order &quot;mask &#8211; bit &#8211; location&quot;: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>0x80000000 &#8211; 31 &#8211; Transmit Data </dd>
 <dt>&bull;</dt>
@@ -141,48 +140,39 @@ description: "opafequery"
 <dt>-c / &#8211;focus <i>focus</i></dt>
 <dd>Focus select value for getting focus ports. Values include:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>utilhigh Sorted by utilization &#8211; highest first.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>pktrate Sorted by packet rate &#8211; highest first.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>utillow Sorted by utilization &#8211; lowest first.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>integrity Sorted by integrity errors &#8211; highest first.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>congestion Sorted by congestion errors &#8211; highest first.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>smacongesion Sorted by SMA congestion errors &#8211; highest first.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>bubbles Sorted by bubble errors &#8211; highest first.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>security Sorted by security errors &#8211; highest first.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>routing Sorted by routing errors &#8211; highest first.</dd></dl>
 </dl>
 <dt>-w / &#8211;start</dt>

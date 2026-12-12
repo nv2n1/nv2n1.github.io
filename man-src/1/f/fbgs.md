@@ -13,18 +13,18 @@ description: "fbgs – Poor man's PostScript/pdf viewer for the linux framebuffe
 <p> fbgs &#8211; Poor man&#8217;s PostScript/pdf viewer for the linux framebuffer console. # # </p>
 <h2>SYNOPSIS</h2>
 <p> <code>fbgs</code><br/>
-&nbsp;<wbr>[<code>-l</code>|<code>-xl</code>|<code>-xxl</code>|<code>-r</code>&nbsp;<wbr><i>n</i>]&nbsp;<wbr>[<code>-c</code>]&nbsp;<wbr>[<code>-b</code>]&nbsp;<wbr>[<code>-p</code>&nbsp;<wbr><i>password</i>]&nbsp;<wbr>[<code>&#8211;fp</code>&nbsp;<wbr><i>number</i>]&nbsp;<wbr>[<code>&#8211;lp</code>&nbsp;<wbr><i>number</i>]&nbsp;<wbr>[<i>fbi options</i>]&nbsp;<wbr><i>file</i> # #</p>
+&nbsp;[<code>-l</code>|<code>-xl</code>|<code>-xxl</code>|<code>-r</code>&nbsp;<i>n</i>]&nbsp;[<code>-c</code>]&nbsp;[<code>-b</code>]&nbsp;[<code>-p</code>&nbsp;<i>password</i>]&nbsp;[<code>--fp</code>&nbsp;<i>number</i>]&nbsp;[<code>--lp</code>&nbsp;<i>number</i>]&nbsp;[<i>fbi options</i>]&nbsp;<i>file</i> # #</p>
 <h2>DESCRIPTION</h2>
 <p> <code>Fbgs</code> is a simple wrapper script which takes a <i>PostScript</i> (PS) or <i>Portable Document Format</i> (PDF) file as input, renders the pages using <code><a href="/docs/linux/man/1-gs/">gs</a></code>(1) &#8211; GhostScript &#8211; into a temporary directory and finally calls <code><a href="/docs/linux/man/1-fbi/">fbi</a></code>(1) to display them.</p>
 <h2>OPTIONS</h2>
 <p> <code>Fbgs</code> understands all <code><a href="/docs/linux/man/1-fbi/">fbi</a></code>(1) options (they are passed through), except: store, list, text, (no)comments, e, (no)edit, (no)backup, (no)preserve, (no)readahead, cachemem, blend. </p>
 <p> Additionally you can specify:</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print usage info (overwrites fbi option).</dd>
-<dt><code>-b, &#8211;bell</code></dt>
+<dt><code>-b, --bell</code></dt>
 <dd> Emit a beep when the document is ready.</dd>
-<dt><code>-c, &#8211;color</code></dt>
+<dt><code>-c, --color</code></dt>
 <dd> To render the pages in color (default is N&amp;B).</dd>
 <dt><code>-l</code></dt>
 <dd> To get the pages rendered with 100 dpi (default is 75).</dd>
@@ -32,13 +32,13 @@ description: "fbgs – Poor man's PostScript/pdf viewer for the linux framebuffe
 <dd> To get the pages rendered with 120 dpi.</dd>
 <dt><code>-xxl</code></dt>
 <dd> To get the pages rendered with 150 dpi.</dd>
-<dt><code>-r</code><i>&nbsp;<wbr>n</i><code>, &#8211;resolution</code><i>&nbsp;<wbr>n</i></dt>
+<dt><code>-r</code><i>&nbsp;n</i><code>, --resolution</code><i>&nbsp;n</i></dt>
 <dd> To get the pages rendered with <i>n</i> dpi (overwrites fbi option).</dd>
-<dt><code>-fp</code><i>&nbsp;<wbr>number</i><code>, &#8211;firstpage</code><i>&nbsp;<wbr>number</i></dt>
+<dt><code>-fp</code><i>&nbsp;number</i><code>, --firstpage</code><i>&nbsp;number</i></dt>
 <dd> Begins interpreting on the designated page of the document.</dd>
-<dt><code>-lp</code><i>&nbsp;<wbr>number</i><code>, &#8211;lastpage</code><i>&nbsp;<wbr>number</i></dt>
+<dt><code>-lp</code><i>&nbsp;number</i><code>, --lastpage</code><i>&nbsp;number</i></dt>
 <dd> Stops interpreting after the designated page of the document.</dd>
-<dt><code>-p</code><i>&nbsp;<wbr>password</i><code>, &#8211;password</code><i>&nbsp;<wbr>password</i></dt>
+<dt><code>-p</code><i>&nbsp;password</i><code>, --password</code><i>&nbsp;password</i></dt>
 <dd> You can use this option if your PDF file requires a <i>password</i>. # #</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-fbi/">fbi</a></code>(1), <code><a href="/docs/linux/man/1-gs/">gs</a></code>(1) # #</p>

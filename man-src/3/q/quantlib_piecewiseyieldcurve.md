@@ -43,8 +43,7 @@ description: "QuantLib::PiecewiseYieldCurve – Piecewise yield term structure."
 <dd>The bootstrapping algorithm will raise an exception if any two instruments have the same maturity date.</dd></dl>
 <p> <code>Tests</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>the correctness of the returned values is tested by checking them against the original inputs.</dd>
 <dt>*</dt>

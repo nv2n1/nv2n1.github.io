@@ -4,6 +4,7 @@ name: "xtopenapplication"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xtopenapplication/"
+description: "XtOpenApplication, XtVaOpenApplication - initialize, open, or close a display"
 ---
 
 XtOpenApplication, XtVaOpenApplication - initialize, open, or close a display 

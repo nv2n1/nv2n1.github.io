@@ -16,28 +16,19 @@ description: "gts-config – defines values for programs using gts."
 <h2>OPTIONS</h2>
 <p> These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
 <dl>
-<dt><code>&#8211;prefix</code>[=<i>DIR</i>]</dt>
-<dd>
-</dd><dt><code>&#8211;exec-prefix</code>[=<i>DIR</i>]</dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
-<dd>
-</dd><dt><code>&#8211;libs</code></dt>
-<dd>
-</dd><dt><code>&#8211;cflags</code></dt>
-<dd>
-</dd><dt><code>&#8211;check</code></dt>
-<dd>
-</dd></dl>
+<dt><code>--prefix</code>[=<i>DIR</i>]</dt>
+<dt><code>--exec-prefix</code>[=<i>DIR</i>]</dt>
+<dt><code>--version</code></dt>
+<dt><code>--libs</code></dt>
+<dt><code>--cflags</code></dt>
+<dt><code>--check</code></dt>
+</dl>
 <h2>LIBRARIES</h2>
 <dl>
 <dt><code>gts</code></dt>
-<dd>
-</dd><dt><code>gmodule</code></dt>
-<dd>
-</dd><dt><code>gthread</code></dt>
-<dd>
-</dd></dl>
+<dt><code>gmodule</code></dt>
+<dt><code>gthread</code></dt>
+</dl>
 <h2>AUTHOR</h2>
 <p> gts-config was written by Stephane Popinet &lt;popinet [at] users.sourceforge.net&gt;. </p>
 <p> This manual page was written by Ruben Molina &lt;rmolina [at] udea.edu.co&gt;, for the Debian project (but may be used by others). </p>

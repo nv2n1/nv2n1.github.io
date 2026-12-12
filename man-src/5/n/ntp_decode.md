@@ -8,7 +8,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 ---
 
 <p>ntp_decode &#8211; ntpd Event Messages and Status Words</p>
-<h2>&nbsp;<wbr></h2>
+<h2>&nbsp;</h2>
 <h2>Introduction</h2>
 <p>This page lists the status words, event messages and error codes used for <code>ntpd</code> reporting and monitoring. Status words are used to display the current status of the running program. There is one system status word and a peer status word for each association. There is a clock status word for each association that supports a reference clock. There is a flash code for each association which shows errors found in the last packet received (pkt) and during protocol processing (peer). These are commonly viewed using the <code>ntpq</code> program. </p>
 <p> Significant changes in program state are reported as events. There is one set of system events and a set of peer events for each association. In addition, there is a set of clock events for each association that supports a reference clock. Events are normally reported to the <code>protostats</code> monitoring file and optionally to the system log. In addition, if the trap facility is configured, events can be reported to a remote program that can page an administrator. </p>
@@ -19,7 +19,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 <table BORDER WIDTH=100%>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>Leap&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;Leap&nbsp;&nbsp;</td>
 <td> Source </td>
 <td> Count </td>
 <td> Code
@@ -30,7 +30,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 <table BORDER WIDTH=100%>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>Code&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;Code&nbsp;&nbsp;</td>
 <td> Message </td>
 <td> Description </td>
 <td>
@@ -38,7 +38,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0</code>&nbsp;&nbsp;</td>
 <td> <code>leap_none</code> </td>
 <td> normal synchronized state </td>
 <td>
@@ -46,7 +46,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>1</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>1</code>&nbsp;&nbsp;</td>
 <td> <code>leap_add_sec</code> </td>
 <td> insert second after 23:59:59 of the current day </td>
 <td>
@@ -54,7 +54,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>2</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>2</code>&nbsp;&nbsp;</td>
 <td> <code>leap_del_sec</code> </td>
 <td> delete second 23:59:59 of the current day </td>
 <td>
@@ -62,7 +62,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>3</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>3</code>&nbsp;&nbsp;</td>
 <td> <code>leap_alarm</code> </td>
 <td> never synchronized </td>
 <td>
@@ -73,7 +73,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 <table BORDER WIDTH=100%>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>Code&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;Code&nbsp;&nbsp;</td>
 <td> Message </td>
 <td> Description </td>
 <td>
@@ -81,7 +81,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0</code>&nbsp;&nbsp;</td>
 <td> <code>sync_unspec</code> </td>
 <td> not yet synchronized </td>
 <td>
@@ -89,7 +89,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>1</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>1</code>&nbsp;&nbsp;</td>
 <td> <code>sync_pps</code> </td>
 <td> pulse-per-second signal (Cs, Ru, GPS, etc.) </td>
 <td>
@@ -97,7 +97,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>2</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>2</code>&nbsp;&nbsp;</td>
 <td> <code>sync_lf_radio</code> </td>
 <td> VLF/LF radio (WWVB, DCF77, etc.) </td>
 <td>
@@ -105,7 +105,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>3</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>3</code>&nbsp;&nbsp;</td>
 <td> <code>sync_hf_radio</code> </td>
 <td> MF/HF radio (WWV, etc.) </td>
 <td>
@@ -113,7 +113,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>4</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>4</code>&nbsp;&nbsp;</td>
 <td> <code>sync_uhf_radio</code> </td>
 <td> VHF/UHF radio/satellite (GPS, Galileo, etc.) </td>
 <td>
@@ -121,7 +121,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>5</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>5</code>&nbsp;&nbsp;</td>
 <td> <code>sync_local</code> </td>
 <td> local timecode (IRIG, LOCAL driver, etc.) </td>
 <td>
@@ -129,7 +129,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>6</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>6</code>&nbsp;&nbsp;</td>
 <td> <code>sync_ntp</code> </td>
 <td> NTP </td>
 <td>
@@ -137,7 +137,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>7</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>7</code>&nbsp;&nbsp;</td>
 <td> <code>sync_other</code> </td>
 <td> other (IEEE 1588, openntp, crony, etc.) </td>
 <td>
@@ -145,7 +145,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>8</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>8</code>&nbsp;&nbsp;</td>
 <td> <code>sync_wristwatch</code> </td>
 <td> eyeball and wristwatch </td>
 <td>
@@ -153,7 +153,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>9</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>9</code>&nbsp;&nbsp;</td>
 <td> <code>sync_telephone</code> </td>
 <td> telephone modem (ACTS, PTB, etc.) </td>
 <td>
@@ -165,7 +165,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 <table BORDER WIDTH=100%>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>Code&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;Code&nbsp;&nbsp;</td>
 <td> Message </td>
 <td> Description </td>
 <td>
@@ -173,7 +173,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>00</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>00</code>&nbsp;&nbsp;</td>
 <td> <code>unspecified</code> </td>
 <td> unspecified </td>
 <td>
@@ -181,7 +181,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>01</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>01</code>&nbsp;&nbsp;</td>
 <td> <code>freq_not_set</code> </td>
 <td> frequency file not available </td>
 <td>
@@ -189,7 +189,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>02</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>02</code>&nbsp;&nbsp;</td>
 <td> <code>freq_set</code> </td>
 <td> frequency set from frequency file </td>
 <td>
@@ -197,7 +197,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>03</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>03</code>&nbsp;&nbsp;</td>
 <td> <code>spike_detect</code> </td>
 <td> spike detected </td>
 <td>
@@ -205,7 +205,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>04</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>04</code>&nbsp;&nbsp;</td>
 <td> <code>freq_mode</code> </td>
 <td> initial frequency training mode </td>
 <td>
@@ -213,7 +213,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>05</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>05</code>&nbsp;&nbsp;</td>
 <td> <code>clock_sync</code> </td>
 <td> clock synchronized </td>
 <td>
@@ -221,7 +221,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>06</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>06</code>&nbsp;&nbsp;</td>
 <td> <code>restart</code> </td>
 <td> program restart </td>
 <td>
@@ -229,7 +229,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>07</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>07</code>&nbsp;&nbsp;</td>
 <td> <code>panic_stop</code> </td>
 <td> clock error more than 600 s </td>
 <td>
@@ -237,7 +237,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>08</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>08</code>&nbsp;&nbsp;</td>
 <td> <code>no_system_peer</code> </td>
 <td> no system peer </td>
 <td>
@@ -245,7 +245,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>09</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>09</code>&nbsp;&nbsp;</td>
 <td> <code>leap_armed</code> </td>
 <td> leap second armed from file or Autokey </td>
 <td>
@@ -253,7 +253,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0a</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0a</code>&nbsp;&nbsp;</td>
 <td> <code>leap_disarmed</code> </td>
 <td> leap second disarmed </td>
 <td>
@@ -261,7 +261,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0b</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0b</code>&nbsp;&nbsp;</td>
 <td> <code>leap_event</code> </td>
 <td> leap event </td>
 <td>
@@ -269,7 +269,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0c</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0c</code>&nbsp;&nbsp;</td>
 <td> <code>clock_step</code> </td>
 <td> clock stepped </td>
 <td>
@@ -277,7 +277,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0d</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0d</code>&nbsp;&nbsp;</td>
 <td> <code>kern</code> </td>
 <td> kernel information message </td>
 <td>
@@ -285,7 +285,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0e</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0e</code>&nbsp;&nbsp;</td>
 <td> <code>TAI&#8230;</code> </td>
 <td> leapsecond values update from file </td>
 <td>
@@ -293,7 +293,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0f</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0f</code>&nbsp;&nbsp;</td>
 <td> <code>stale leapsecond values</code> </td>
 <td> new NIST leapseconds file needed </td>
 <td>
@@ -301,7 +301,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr><code>10</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;&nbsp;<code>10</code>&nbsp;&nbsp;</td>
 <td> <code>clockhop</code> </td>
 <td> spurious clock hop suppressed </td>
 <td>
@@ -313,7 +313,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 <table BORDER WIDTH=100%>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>Status&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;Status&nbsp;&nbsp;</td>
 <td> Select </td>
 <td> Count </td>
 <td> Code
@@ -324,7 +324,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 <table BORDER WIDTH=100%>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>Code&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;Code&nbsp;&nbsp;</td>
 <td> Message </td>
 <td> Description </td>
 <td>
@@ -332,7 +332,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>08</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>08</code>&nbsp;&nbsp;</td>
 <td> <code>bcst</code> </td>
 <td> broadcast association </td>
 <td>
@@ -340,7 +340,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>10</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>10</code>&nbsp;&nbsp;</td>
 <td> <code>reach</code> </td>
 <td> host reachable </td>
 <td>
@@ -348,7 +348,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>20</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>20</code>&nbsp;&nbsp;</td>
 <td> <code>authenb</code> </td>
 <td> authentication enabled </td>
 <td>
@@ -356,7 +356,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>40</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>40</code>&nbsp;&nbsp;</td>
 <td> <code>auth</code> </td>
 <td> authentication ok </td>
 <td>
@@ -364,7 +364,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>80</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>80</code>&nbsp;&nbsp;</td>
 <td> <code>config</code> </td>
 <td> persistent association </td>
 <td>
@@ -375,7 +375,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 <table BORDER WIDTH=100%>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>Code&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;Code&nbsp;&nbsp;</td>
 <td> Message </td>
 <td> T </td>
 <td> Description
@@ -383,7 +383,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0</code>&nbsp;&nbsp;</td>
 <td> <code>sel_reject</code> </td>
 <td> </td>
 <td> discarded as not valid (TEST10-TEST13)
@@ -391,7 +391,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>1</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>1</code>&nbsp;&nbsp;</td>
 <td> <code>sel_falsetick</code> </td>
 <td> <code>x</code> </td>
 <td> discarded by intersection algorithm
@@ -399,7 +399,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>2</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>2</code>&nbsp;&nbsp;</td>
 <td> <code>sel_excess</code> </td>
 <td> <code>46</code> </td>
 <td> discarded by table overflow (not used)
@@ -407,15 +407,15 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>3</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>3</code>&nbsp;&nbsp;</td>
 <td> <code>sel_outlyer</code> </td>
-<td> <code>&#8211;</code> </td>
+<td> <code>--</code> </td>
 <td> discarded by the cluster algorithm
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>4</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>4</code>&nbsp;&nbsp;</td>
 <td> <code>sel_candidate</code> </td>
 <td> <code>+</code> </td>
 <td> included by the combine algorithm
@@ -423,7 +423,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>5</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>5</code>&nbsp;&nbsp;</td>
 <td> <code>sel_backup</code> </td>
 <td> <code>#</code> </td>
 <td> backup (more than <code>tos maxclock</code> sources)
@@ -431,7 +431,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>6</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>6</code>&nbsp;&nbsp;</td>
 <td> <code>sel_sys.peer</code> </td>
 <td> <code>*</code> </td>
 <td> system peer
@@ -439,7 +439,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>7</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>7</code>&nbsp;&nbsp;</td>
 <td> <code>sel_pps.peer</code> </td>
 <td> <code>o</code> </td>
 <td> PPS peer (when the prefer peer is valid)
@@ -451,7 +451,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 <table BORDER WIDTH=100%>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>Code&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;Code&nbsp;&nbsp;</td>
 <td> Message </td>
 <td> Description </td>
 <td>
@@ -459,7 +459,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>01</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>01</code>&nbsp;&nbsp;</td>
 <td> <code>mobilize</code> </td>
 <td> association mobilized </td>
 <td>
@@ -467,7 +467,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>02</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>02</code>&nbsp;&nbsp;</td>
 <td> <code>demobilize</code> </td>
 <td> association demobilized </td>
 <td>
@@ -475,7 +475,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>03</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>03</code>&nbsp;&nbsp;</td>
 <td> <code>unreachable</code> </td>
 <td> server unreachable </td>
 <td>
@@ -483,7 +483,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>04</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>04</code>&nbsp;&nbsp;</td>
 <td> <code>reachable</code> </td>
 <td> server reachable </td>
 <td>
@@ -491,7 +491,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>05</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>05</code>&nbsp;&nbsp;</td>
 <td> <code>restart</code> </td>
 <td> association restart </td>
 <td>
@@ -499,7 +499,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>06</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>06</code>&nbsp;&nbsp;</td>
 <td> <code>no_reply</code> </td>
 <td> no server found (<code>ntpdate</code> mode) </td>
 <td>
@@ -507,7 +507,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>07</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>07</code>&nbsp;&nbsp;</td>
 <td> <code>rate_exceeded</code> </td>
 <td> rate exceeded (kiss code <code>RATE</code>) </td>
 <td>
@@ -515,7 +515,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>08</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>08</code>&nbsp;&nbsp;</td>
 <td> <code>access_denied</code> </td>
 <td> access denied (kiss code <code>DENY</code>) </td>
 <td>
@@ -523,7 +523,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>09</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>09</code>&nbsp;&nbsp;</td>
 <td> <code>leap_armed</code> </td>
 <td> leap armed from server LI code </td>
 <td>
@@ -531,7 +531,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0a</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0a</code>&nbsp;&nbsp;</td>
 <td> <code>sys_peer</code> </td>
 <td> become system peer </td>
 <td>
@@ -539,7 +539,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0b</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0b</code>&nbsp;&nbsp;</td>
 <td> <code>clock_event</code> </td>
 <td> see clock status word </td>
 <td>
@@ -547,7 +547,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0c</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0c</code>&nbsp;&nbsp;</td>
 <td> <code>bad_auth</code> </td>
 <td> authentication failure </td>
 <td>
@@ -555,7 +555,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0d</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0d</code>&nbsp;&nbsp;</td>
 <td> <code>popcorn</code> </td>
 <td> popcorn spike suppressor </td>
 <td>
@@ -563,7 +563,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0e</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0e</code>&nbsp;&nbsp;</td>
 <td> <code>interleave_mode</code> </td>
 <td> entering interleave mode </td>
 <td>
@@ -571,7 +571,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0f</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0f</code>&nbsp;&nbsp;</td>
 <td> <code>interleave_error</code> </td>
 <td> interleave error (recovered) </td>
 <td>
@@ -579,7 +579,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>10</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>10</code>&nbsp;&nbsp;</td>
 <td> <code>TAI&#8230;</code> </td>
 <td> leapsecond values update from server </td>
 <td>
@@ -591,7 +591,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 <table BORDER WIDTH=100%>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>Unused&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;Unused&nbsp;&nbsp;</td>
 <td> Count </td>
 <td> Code </td>
 <td>
@@ -602,7 +602,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 <table BORDER WIDTH=100%>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>Code&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;Code&nbsp;&nbsp;</td>
 <td> Message </td>
 <td> Description </td>
 <td>
@@ -610,7 +610,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>00</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>00</code>&nbsp;&nbsp;</td>
 <td> <code>clk_unspe</code> </td>
 <td> nominal </td>
 <td>
@@ -618,7 +618,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>01</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>01</code>&nbsp;&nbsp;</td>
 <td> <code>clk_noreply</code> </td>
 <td> no reply to poll </td>
 <td>
@@ -626,7 +626,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>02</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>02</code>&nbsp;&nbsp;</td>
 <td> <code>clk_badformat</code> </td>
 <td> bad timecode format </td>
 <td>
@@ -634,7 +634,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>03</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>03</code>&nbsp;&nbsp;</td>
 <td> <code>clk_fault</code> </td>
 <td> hardware or software fault </td>
 <td>
@@ -642,7 +642,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>04</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>04</code>&nbsp;&nbsp;</td>
 <td> <code>clk_bad_signal</code> </td>
 <td> signal loss </td>
 <td>
@@ -650,7 +650,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>05</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>05</code>&nbsp;&nbsp;</td>
 <td> <code>clk_bad_date</code> </td>
 <td> bad date format </td>
 <td>
@@ -658,7 +658,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>06</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>06</code>&nbsp;&nbsp;</td>
 <td> <code>clk_bad_time</code> </td>
 <td> bad time format </td>
 <td>
@@ -671,7 +671,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 <table BORDER WIDTH=100%>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>Code&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;Code&nbsp;&nbsp;</td>
 <td> Tag </td>
 <td> Message </td>
 <td> Description
@@ -679,7 +679,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0001</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0001</code>&nbsp;&nbsp;</td>
 <td> TEST1 </td>
 <td> <code>pkt_dup</code> </td>
 <td> duplicate packet
@@ -687,7 +687,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0002</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0002</code>&nbsp;&nbsp;</td>
 <td> TEST2 </td>
 <td> <code>pkt_bogus</code> </td>
 <td> bogus packet
@@ -695,7 +695,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0004</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0004</code>&nbsp;&nbsp;</td>
 <td> TEST3 </td>
 <td> <code>pkt_unsync</code> </td>
 <td> protocol unsynchronized
@@ -703,7 +703,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0008</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0008</code>&nbsp;&nbsp;</td>
 <td> TEST4 </td>
 <td> <code>pkt_denied</code> </td>
 <td> access denied
@@ -711,7 +711,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0010</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0010</code>&nbsp;&nbsp;</td>
 <td> TEST5 </td>
 <td> <code>pkt_auth</code> </td>
 <td> bad authentication
@@ -719,7 +719,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0020</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0020</code>&nbsp;&nbsp;</td>
 <td> TEST6 </td>
 <td> <code>pkt_stratum</code> </td>
 <td> bad synch or stratum
@@ -727,7 +727,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0040</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0040</code>&nbsp;&nbsp;</td>
 <td> TEST7 </td>
 <td> <code>pkt_header</code> </td>
 <td> bad header
@@ -735,7 +735,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0080</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0080</code>&nbsp;&nbsp;</td>
 <td> TEST8 </td>
 <td> <code>pkt_autokey</code> </td>
 <td> bad autokey
@@ -743,7 +743,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0100</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0100</code>&nbsp;&nbsp;</td>
 <td> TEST9 </td>
 <td> <code>pkt_crypto</code> </td>
 <td> bad crypto
@@ -751,7 +751,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0200</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0200</code>&nbsp;&nbsp;</td>
 <td> TEST10 </td>
 <td> <code>peer_stratum</code> </td>
 <td> peer bad synch or stratum
@@ -759,7 +759,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0400</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0400</code>&nbsp;&nbsp;</td>
 <td> TEST11 </td>
 <td> <code>peer_dist</code> </td>
 <td> peer distance exceeded
@@ -767,7 +767,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0800</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0800</code>&nbsp;&nbsp;</td>
 <td> TEST12 </td>
 <td> <code>peer_loop</code> </td>
 <td> peer synchronization loop
@@ -775,7 +775,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>1000</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>1000</code>&nbsp;&nbsp;</td>
 <td> TEST13 </td>
 <td> <code>peer_unreach</code> </td>
 <td> peer unreachable
@@ -787,7 +787,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 <table BORDER WIDTH=100%>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>Code&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;Code&nbsp;&nbsp;</td>
 <td> Description </td>
 <td></td>
 <td>
@@ -795,7 +795,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>ACST</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>ACST</code>&nbsp;&nbsp;</td>
 <td> manycast server </td>
 <td></td>
 <td>
@@ -803,7 +803,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>AUTH</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>AUTH</code>&nbsp;&nbsp;</td>
 <td> authentication error </td>
 <td></td>
 <td>
@@ -811,7 +811,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>AUTO</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>AUTO</code>&nbsp;&nbsp;</td>
 <td> Autokey sequence error </td>
 <td></td>
 <td>
@@ -819,7 +819,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>BCST</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>BCST</code>&nbsp;&nbsp;</td>
 <td> broadcast server </td>
 <td></td>
 <td>
@@ -827,7 +827,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>CRYPT</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>CRYPT</code>&nbsp;&nbsp;</td>
 <td> Autokey protocol error </td>
 <td></td>
 <td>
@@ -835,7 +835,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>DENY</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>DENY</code>&nbsp;&nbsp;</td>
 <td> access denied by server </td>
 <td></td>
 <td>
@@ -843,7 +843,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>INIT</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>INIT</code>&nbsp;&nbsp;</td>
 <td> association initialized </td>
 <td></td>
 <td>
@@ -851,7 +851,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>MCST</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>MCST</code>&nbsp;&nbsp;</td>
 <td> multicast server </td>
 <td></td>
 <td>
@@ -859,7 +859,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>RATE</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>RATE</code>&nbsp;&nbsp;</td>
 <td> rate exceeded </td>
 <td></td>
 <td>
@@ -867,7 +867,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>TIME</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>TIME</code>&nbsp;&nbsp;</td>
 <td> association timeout </td>
 <td></td>
 <td>
@@ -875,7 +875,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>STEP</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>STEP</code>&nbsp;&nbsp;</td>
 <td> step time change </td>
 <td></td>
 <td>
@@ -887,7 +887,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 <table BORDER WIDTH=100%>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>Code&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;Code&nbsp;&nbsp;</td>
 <td> Message </td>
 <td> Description </td>
 <td>
@@ -895,7 +895,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>01</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>01</code>&nbsp;&nbsp;</td>
 <td> <code>bad_format</code> </td>
 <td> bad extension field format or length </td>
 <td>
@@ -903,7 +903,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>02</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>02</code>&nbsp;&nbsp;</td>
 <td> <code>bad_timestamp</code> </td>
 <td> bad timestamp </td>
 <td>
@@ -911,7 +911,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>03</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>03</code>&nbsp;&nbsp;</td>
 <td> <code>bad_filestamp</code> </td>
 <td> bad filestamp </td>
 <td>
@@ -919,7 +919,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>04</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>04</code>&nbsp;&nbsp;</td>
 <td> <code>bad_public_key</code> </td>
 <td> bad or missing public key </td>
 <td>
@@ -927,7 +927,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>05</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>05</code>&nbsp;&nbsp;</td>
 <td> <code>bad_digest</code> </td>
 <td> unsupported digest type </td>
 <td>
@@ -935,7 +935,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>06</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>06</code>&nbsp;&nbsp;</td>
 <td> <code>bad_identity</code> </td>
 <td> unsupported identity type </td>
 <td>
@@ -943,7 +943,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>07</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>07</code>&nbsp;&nbsp;</td>
 <td> <code>bad_siglength</code> </td>
 <td> bad signature length </td>
 <td>
@@ -951,7 +951,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>08</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>08</code>&nbsp;&nbsp;</td>
 <td> <code>bad signature</code> </td>
 <td> extension field signature not verified </td>
 <td>
@@ -959,7 +959,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>09</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>09</code>&nbsp;&nbsp;</td>
 <td> <code>cert_not_verified</code> </td>
 <td> certificate signature not verified </td>
 <td>
@@ -967,7 +967,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0a</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0a</code>&nbsp;&nbsp;</td>
 <td> <code>cert_expired</code> </td>
 <td> host certificate expired </td>
 <td>
@@ -975,7 +975,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0b</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0b</code>&nbsp;&nbsp;</td>
 <td> <code>bad_cookie</code> </td>
 <td> bad or missing cookie </td>
 <td>
@@ -983,7 +983,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0c</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0c</code>&nbsp;&nbsp;</td>
 <td> <code>bad_leapseconds</code> </td>
 <td> bad or missing leapseconds values </td>
 <td>
@@ -991,7 +991,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0d</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0d</code>&nbsp;&nbsp;</td>
 <td> <code>cert_missing</code> </td>
 <td> bad or missing certificate </td>
 <td>
@@ -999,7 +999,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0e</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0e</code>&nbsp;&nbsp;</td>
 <td> <code>bad_group_key</code> </td>
 <td> bad or missing group key </td>
 <td>
@@ -1007,7 +1007,7 @@ description: "ntp_decode – ntpd Event Messages and Status Words"
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr><code>0f</code>&nbsp;<wbr>&nbsp;<wbr></td>
+&nbsp;<code>0f</code>&nbsp;&nbsp;</td>
 <td> <code>proto_error</code> </td>
 <td> protocol error </td>
 <td>

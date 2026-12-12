@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-unexpunge/"
 description: "unexpunge – restore expunged (but yet unremoved) messages"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>unexpunge &#8211; restore expunged (but yet unremoved) messages</p>
 <h2>Synopsis</h2>
@@ -38,6 +38,6 @@ description: "unexpunge – restore expunged (but yet unremoved) messages"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/5-imapd-conf/">imapd.conf</a>(5)</code> </p>

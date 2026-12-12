@@ -5,6 +5,7 @@ name: "pod2markdown"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pod2markdown/"
+description: "pod2markdown - Convert POD text to Markdown"
 ---
 
 pod2markdown - Convert POD text to Markdown 

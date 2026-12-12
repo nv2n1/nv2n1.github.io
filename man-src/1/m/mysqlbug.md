@@ -19,8 +19,7 @@ description: "mysqlbug – generate bug report"
 <p> <code>mysqlbug</code> helps you generate a report by determining much of the following information automatically, but if something important is missing, please include it with your message. <code>mysqlbug</code> can be found in the scripts directory (source distribution) and in the bin directory under your MySQL installation directory (binary distribution). </p>
 <p> Invoke <code>mysqlbug</code> without arguments: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>mysqlbug</code>
 </pre>

@@ -13,8 +13,7 @@ description: "snd_soc_dapm_nc_pin_unlocked – permanently disable pin."
 <h2>Arguments</h2>
 <p><i>dapm</i></p>
 <dl>
-<dd>
-</dd><dd>DAPM context</dd></dl>
+<dd>DAPM context</dd></dl>
 <p> <i>pin</i></p>
 <dl>
 <dd>pin name</dd></dl>

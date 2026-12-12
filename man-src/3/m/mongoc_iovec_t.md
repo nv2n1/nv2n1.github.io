@@ -8,10 +8,10 @@ description: "mongoc_iovec_t – Synopsis #include <mongoc.h>"
 ---
 
 <p>mongoc_iovec_t &#8211; Synopsis<br/>
-&nbsp;<wbr>#include&nbsp;<wbr>&lt;mongoc.h&gt; </p>
+&nbsp;#include&nbsp;&lt;mongoc.h&gt; </p>
 <p> #ifdef _WIN32 typedef struct {<br/>
-u_long&nbsp;<wbr>&nbsp;<wbr>iov_len;<br/>
-char&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*iov_base; } mongoc_iovec_t; #else typedef struct iovec mongoc_iovec_t; #endif</p>
+u_long&nbsp;&nbsp;iov_len;<br/>
+char&nbsp;&nbsp;&nbsp;*iov_base; } mongoc_iovec_t; #else typedef struct iovec mongoc_iovec_t; #endif</p>
 <h2>Synopsis</h2>
 <h2>Synopsis</h2>
 <pre>#include &lt;mongoc.h&gt;

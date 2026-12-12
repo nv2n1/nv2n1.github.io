@@ -4,6 +4,7 @@ name: "netdev_priv"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netdev_priv/"
+description: "netdev_priv - access network device private data"
 ---
 
 netdev_priv - access network device private data
@@ -15,7 +16,7 @@ netdev_priv - access network device private data
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
 
 <h2>Description</h2>
 

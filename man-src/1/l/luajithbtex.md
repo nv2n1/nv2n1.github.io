@@ -98,7 +98,7 @@ description: "luatex, dviluatex, luahbtex, luajittex, texlua, texluac – An ext
 <dd> <p> Disable the luasocket (network) library. </p>
  </dd>
 <dt><code>--output-comment=</code><i>STRING</i></dt>
-<dd>  </dd>
+
 <dd> <p> In <i>DVI</i> mode, use <i>STRING</i> for the <i>DVI</i> file comment instead of the date. This option is ignored in <i>PDF</i> mode. </p>
  </dd>
 <dt><code>--output-directory=</code><i>DIRECTORY</i></dt>
@@ -126,7 +126,7 @@ description: "luatex, dviluatex, luahbtex, luajittex, texlua, texluac – An ext
 <dd> <p> Print credits and version details. </p>
  </dd>
 <dt>The following options are ignored:</dt>
-<dd>  </dd>
+
 <dt><code>--8bit</code>,&nbsp;<code>--etex</code>,&nbsp;<code>--parse-first-line</code>,&nbsp;<code>--no-parse-first-line</code></dt>
 <dd> <p> These are always on. </p>
  </dd>

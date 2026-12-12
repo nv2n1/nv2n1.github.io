@@ -35,43 +35,40 @@ description: "sane-teco2 – SANE backend for TECO / RELISYS scanners"
 <dd>scanimage &#8211;help -d teco2</dd></dl>
 <dl>
 <dt><code>Scan Mode</code></dt>
-<dd>
-</dd><dt><code>&#8211;mode Lineart|Gray|Color</code></dt>
+<dt><code>--mode Lineart|Gray|Color</code></dt>
 <dd>selects the basic mode of operation of the scanner. The <i>Lineart</i> mode is black and white only (1 bit). <i>Gray</i> mode will produce 256 levels of gray (8 bits). <i>Color</i> will produce a 24 bits color image. </dd>
-<dt><code>&#8211;resolution 1..600</code></dt>
+<dt><code>--resolution 1..600</code></dt>
 <dd>Selects the resolution for a scan. The scanner can do all resolutions between 1 and 600, in increments of 1, for <i>Lineart</i> and <i>Gray</i>. For <i>Color</i>, a restricted set of resolutions are available. </dd>
 <p> <code>Note:</code> All values with ydpi &gt; 300 (300 x 600) or 600 (600 x 1200) result in a wrong proportion for the scan. The proportion can be adjusted with the following <code><a href="/docs/linux/man/1-convert/">convert</a></code>(1) command from imagemagick:<br/>
  <i>convert -geometry (dpi/max_xdpi * 100%)x100%</i><br/>
  max_xdpi is for the vm3575 constant with 300 dpi e.g. 600dpi adjust with: convert -geometry 200%x100% </p>
-<dt><code>&#8211;preview</code></dt>
+<dt><code>--preview</code></dt>
 <dd>requests a preview scan. The resolution used for that scan is 50 dpi (for VM356A and VM6575 75 dpi) and the scan area is the maximum allowed. The scan mode is user selected. The default is &quot;no&quot;. </dd>
 <dt><code>Geometry options</code></dt>
-<dd>
-</dd><dt><code>-l, -t, -x, -y</code></dt>
+<dt><code>-l, -t, -x, -y</code></dt>
 <dd>Control the scan area: <code>-l</code> sets the top left x coordinate, <code>-t</code> the top left y coordinate, <code>-x</code> selects the width and <code>-y</code> the height of the scan area. All parameters are specified in millimeters by default. </dd>
 <dt><code>Enhancement options</code></dt>
-<dd>
-</dd><dt><code>&#8211;custom-gamma (no custom gamma option for the VM3564 and VM356A)</code></dt>
+<dt><code>--custom-gamma (no custom gamma option for the VM3564 and VM356A)</code></dt>
 <dd>(color mode only) allows the user to specify a gamma table (see the next 3 parameters). </dd>
 </dl>
 <h2>Options For Color Mode</h2>
 <p>These options are valid for scan mode <i>Color</i> only. </p>
 <dl>
-<dt><code>&#8211;red-gamma-table</code></dt>
+<dt><code>--red-gamma-table</code></dt>
 <dd>Can be used to download a user defined gamma table for the red channel. The table must be 256 bytes long. </dd>
-<dt><code>&#8211;green-gamma-table</code></dt>
+<dt><code>--green-gamma-table</code></dt>
 <dd>Can be used to download a user defined gamma table for the green channel. The table must be 256 bytes long. </dd>
-<dt><code>&#8211;blue-gamma-table</code></dt>
+<dt><code>--blue-gamma-table</code></dt>
 <dd>Can be used to download a user defined gamma table for the blue channel. The table must be 256 bytes long. </dd>
 </dl>
 <h2>OPTIONS ONLY FOR VM3564, VM356A, VM3575 and VM6575</h2>
 <p>These options are only available for VM3564, VM356A, VM3575 and VM6575 models.</p>
 <dl>
-<dt><code>&#8211;white-level-r 0..64</code></dt>
+<dt><code>--white-level-r 0..64</code></dt>
 <dd>Selects what red radiance level should be considered &quot;white&quot;, when scanning some sheets by changing the calibration value loaded into the scanner. Scale 0..64 in steps of 1. </dd>
-<dt><code>&#8211;white-level-g 0..64</code></dt>
+<dt><code>--white-level-g 0..64</code></dt>
 <dd>Selects what green radiance level should be considered &quot;white&quot;, when scanning some sheets by changing the calibration value loaded into the scanner. Scale 0..64 in steps of 1. </dd>
-<dt><code>&#8211;white-level-b 0..64</code></dt>
+<dt><code>--white-level-b 0..64</code></dt>
 <dd>Selects what blue radiance level should be considered &quot;white&quot;, when scanning some sheets by changing the calibration value loaded into the scanner. Scale 0..64 in steps of 1. </dd>
 </dl>
 <h2>Configuration File</h2>
@@ -107,16 +104,10 @@ description: "sane-teco2 – SANE backend for TECO / RELISYS scanners"
 <p>Thanks to:</p>
 <dl>
 <dt>Gerard Klaver for his relentless VM3575 testings and contributed a patch to support the VM3564 and VM356A.</dt>
-<dd>
-</dd><dt>Mark Plowman for providing the first SCSI traces from a VM3575.</dt>
-<dd>
-</dd><dt>Andreas Klaedtke for providing the first SCSI traces from a VM6586 and for his testing, and to Stefan von Dombrowski for his testing.</dt>
-<dd>
-</dd><dt>Nicolas Peyresaubes for providing the first SCSI traces from a VM656A and for his testing.</dt>
-<dd>
-</dd><dt>Dave Parker for testing the support for the VM6575.</dt>
-<dd>
-</dd><dt>Michael Hoeller for testing the support for the VM356A.</dt>
-<dd>
-</dd><dt>Christoph Hoeffner for testing the support for the VM3564 (Relisys AVEC II S3 firmware 1.09).</dt>
-<dd></dd></dl>
+<dt>Mark Plowman for providing the first SCSI traces from a VM3575.</dt>
+<dt>Andreas Klaedtke for providing the first SCSI traces from a VM6586 and for his testing, and to Stefan von Dombrowski for his testing.</dt>
+<dt>Nicolas Peyresaubes for providing the first SCSI traces from a VM656A and for his testing.</dt>
+<dt>Dave Parker for testing the support for the VM6575.</dt>
+<dt>Michael Hoeller for testing the support for the VM356A.</dt>
+<dt>Christoph Hoeffner for testing the support for the VM3564 (Relisys AVEC II S3 firmware 1.09).</dt>
+</dl>

@@ -4,12 +4,13 @@ name: "ncl_csa3ls"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_csa3ls/"
+description: "CSA3LS - cubic spline approximation, simple entry for three-dimensional input, list output"
 ---
 
 CSA3LS - cubic spline approximation, simple entry for three-dimensional input, list output
 <h2>Synopsis</h2>CALL CSA3LS (NI, XI, UI, KNOTS, NO, XO, YO, ZO, UO, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>NWRK, WORK, IER)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NWRK, WORK, IER)
 <h2>Description</h2><dl COMPACT><dt>NI
 </dt><dd>(integer,input) The number of input data points. It must be that NI .gt. 3 and, depending on the size of KNOTS below, NI may have to be larger.
 </dd><dt>XI

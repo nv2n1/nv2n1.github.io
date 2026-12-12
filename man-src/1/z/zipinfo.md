@@ -27,8 +27,7 @@ description: "zipinfo – list detailed information about a ZIP archive"
 <dt>[&#8230;]</dt>
 <dd> matches any single character found inside the brackets; ranges are specified by a beginning character, a hyphen, and an ending character. If an exclamation point or a caret (`!&#8217; or `^&#8217;) follows the left bracket, then the range of characters within the brackets is complemented (that is, anything <i>except</i> the characters inside the brackets is considered a match). To specify a verbatim left bracket, the three-character sequence &#8220;[[]&#8221; has to be used.</dd></dl>
 </dl>
-<dt>
-</dt><dd> (Be sure to quote any character that might otherwise be interpreted or modified by the operating system, particularly under Unix and VMS.) If no matches are found, the specification is assumed to be a literal filename; and if that also fails, the suffix .zip is appended. Note that self-extracting ZIP files are supported, as with any other ZIP archive; just specify the .exe suffix (if any) explicitly.</dd>
+<dd> (Be sure to quote any character that might otherwise be interpreted or modified by the operating system, particularly under Unix and VMS.) If no matches are found, the specification is assumed to be a literal filename; and if that also fails, the suffix .zip is appended. Note that self-extracting ZIP files are supported, as with any other ZIP archive; just specify the .exe suffix (if any) explicitly.</dd>
 <dt>[<i>file(s)</i>]</dt>
 <dd> An optional list of archive members to be processed, separated by spaces. (VMS versions compiled with VMSCLI defined must delimit files with commas instead.) Regular expressions (wildcards) may be used to match multiple members; see above. Again, be sure to quote expressions that would otherwise be expanded or modified by the operating system.</dd>
 <dt>[<code>-x</code>&nbsp;<i>xfile(s)</i>]</dt>
@@ -57,8 +56,7 @@ description: "zipinfo – list detailed information about a ZIP archive"
 <dd> print the file dates and times in a sortable decimal format (yymmdd.hhmmss). The default date format is a more standard, human-readable version with abbreviated month names (see examples below).</dd>
 <dt><code>-U</code></dt>
 <dd> [UNICODE_SUPPORT only] modify or disable UTF-8 handling. When UNICODE_SUPPORT is available, the option <code>-U</code> forces <i>unzip</i> to escape all non-ASCII characters from UTF-8 coded filenames as &#8220;#Uxxxx&#8221;. This option is mainly provided for debugging purpose when the fairly new UTF-8 support is suspected to mangle up extracted filenames.</dd>
-<dt>
-</dt><dd> The option <code>-UU</code> allows to entirely disable the recognition of UTF-8 encoded filenames. The handling of filename codings within <i>unzip</i> falls back to the behaviour of previous versions.</dd>
+<dd> The option <code>-UU</code> allows to entirely disable the recognition of UTF-8 encoded filenames. The handling of filename codings within <i>unzip</i> falls back to the behaviour of previous versions.</dd>
 <dt><code>-z</code></dt>
 <dd> include the archive comment (if any) in the listing.</dd></dl>
 <h2>DETAILED DESCRIPTION</h2>

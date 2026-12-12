@@ -99,11 +99,11 @@ description: "msktutil – fetches and manages kerberos keytabs in an Active Dir
 <dt>&#8211;enctypes &lt;integer&gt;</dt>
 <dd> Sets the supported encryption types in the msDs-supportedEncryptionTypes field. </dd>
 <p> You may OR together the following values:<br/>
-&nbsp;<wbr>&nbsp;<wbr>0x1=des-cbc-crc<br/>
-&nbsp;<wbr>&nbsp;<wbr>0x2=des-cbc-md5<br/>
-&nbsp;<wbr>&nbsp;<wbr>0x4=rc4-hmac-md5<br/>
-&nbsp;<wbr>&nbsp;<wbr>0x8=aes128-cts-hmac-sha1<br/>
-&nbsp;<wbr>&nbsp;<wbr>0x10=aes256-cts-hmac-sha1 </p>
+&nbsp;&nbsp;0x1=des-cbc-crc<br/>
+&nbsp;&nbsp;0x2=des-cbc-md5<br/>
+&nbsp;&nbsp;0x4=rc4-hmac-md5<br/>
+&nbsp;&nbsp;0x8=aes128-cts-hmac-sha1<br/>
+&nbsp;&nbsp;0x10=aes256-cts-hmac-sha1 </p>
 <p> This value is used to determine which encryption types AD will offer to use, and which encryption types to put in the keytab. </p>
 <p> If the value is set to 0x3 (that is: only the two DES types), it also attempts to set the DES-only flag in userAccountControl. </p>
 <p> Note: Windows 2008R2 refuses to use DES by default; you thus cannot use DES-only keys unless you have enabled DES encryption for your domain first. Recent versions of MIT kerberos clients similarly refuse to use DES by default. </p>

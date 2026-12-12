@@ -191,9 +191,9 @@ la_symbind64(Elf64_Sym *sym, unsigned int ndx, uintptr_t *refcook,<br/>
 &quot;, refcook, defcook);<br/>
     return sym-&gt;st_value;<br/>
 } Elf32_Addr la_i86_gnu_pltenter(Elf32_Sym *sym, unsigned int ndx,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;uintptr_t&nbsp;*refcook, uintptr_t&nbsp;*defcook, La_i86_regs&nbsp;*regs,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned int&nbsp;*flags, const char&nbsp;*symname, long&nbsp;*framesizep) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;la_i86_gnu_pltenter():&nbsp;%s&nbsp;(%p)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;uintptr_t&nbsp;*refcook, uintptr_t&nbsp;*defcook, La_i86_regs&nbsp;*regs,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unsigned int&nbsp;*flags, const char&nbsp;*symname, long&nbsp;*framesizep) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;la_i86_gnu_pltenter():&nbsp;%s&nbsp;(%p)
 &quot;, symname, sym-&gt;st_value); </p>
 <pre><code>return sym-&gt;st_value;
 }</code></pre>

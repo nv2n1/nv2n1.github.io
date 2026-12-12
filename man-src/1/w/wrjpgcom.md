@@ -30,16 +30,13 @@ description: "wrjpgcom – insert text comments into a JPEG file"
 <h2>EXAMPLES</h2>
 <p> Add a short comment to in.jpg, producing out.jpg:</p>
 <dl>
-<dt>
-</dt><dd> <code>wrjpgcom -c</code> <i>&quot;View of my back yard&quot; in.jpg </i><code>&gt;</code> <i>out.jpg</i></dd></dl>
+<dd> <code>wrjpgcom -c</code> <i>&quot;View of my back yard&quot; in.jpg </i><code>&gt;</code> <i>out.jpg</i></dd></dl>
 <p> Attach a long comment previously stored in comment.txt:</p>
 <dl>
-<dt>
-</dt><dd> <code>wrjpgcom</code> <i>in.jpg</i> <code>&lt;</code> <i>comment.txt</i> <code>&gt;</code> <i>out.jpg</i></dd></dl>
+<dd> <code>wrjpgcom</code> <i>in.jpg</i> <code>&lt;</code> <i>comment.txt</i> <code>&gt;</code> <i>out.jpg</i></dd></dl>
 <p> or equivalently</p>
 <dl>
-<dt>
-</dt><dd> <code>wrjpgcom</code> <code>-cfile</code> <i>comment.txt</i> <code>&lt;</code> <i>in.jpg</i> <code>&gt;</code> <i>out.jpg</i></dd></dl>
+<dd> <code>wrjpgcom</code> <code>-cfile</code> <i>comment.txt</i> <code>&lt;</code> <i>in.jpg</i> <code>&gt;</code> <i>out.jpg</i></dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-cjpeg/">cjpeg</a></code>(1), <code><a href="/docs/linux/man/1-djpeg/">djpeg</a></code>(1), <code><a href="/docs/linux/man/1-jpegtran/">jpegtran</a></code>(1), <code><a href="/docs/linux/man/1-rdjpgcom/">rdjpgcom</a></code>(1)</p>
 <h2>AUTHOR</h2>

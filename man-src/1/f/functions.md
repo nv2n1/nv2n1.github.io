@@ -5,6 +5,7 @@ name: "functions"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-functions/"
+description: "functions - print or erase functions Synopsis functions [-e] FUNCTIONS... Description This builtin command is used to print or erase functions. * -a or..."
 ---
 
 functions - print or erase functions

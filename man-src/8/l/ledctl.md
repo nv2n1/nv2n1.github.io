@@ -109,13 +109,13 @@ description: "ledctl – Intel(R) LED control application for a storage enclosur
 <p> The LEDs of devices listed in <i>list_of_devices</i> are set to the given pattern <i>pattern_name</i> and all other LEDs are turned off.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-c</code> or <code>&#8211;config</code>=<i>path</i></dt>
+<dt><code>-c</code> or <code>--config</code>=<i>path</i></dt>
 <dd>Sets a path to local configuration file. If this option is specified the global configuration file and user configuration file has no effect.</dd>
-<dt><code>-l</code> or <code>&#8211;log</code>=<i>path</i></dt>
+<dt><code>-l</code> or <code>--log</code>=<i>path</i></dt>
 <dd>Sets a path to local log file. If this option is specified the global log file <i>/var/log/ledctl.log</i> is not used.</dd>
-<dt><code>-h</code> or <code>&#8211;help</code></dt>
+<dt><code>-h</code> or <code>--help</code></dt>
 <dd>Prints this text out and exits.</dd>
-<dt><code>-v</code> or <code>&#8211;version</code></dt>
+<dt><code>-v</code> or <code>--version</code></dt>
 <dd>Displays version of ledctl and information about the license and exits.</dd></dl>
 <h2>Files</h2>
 <dl>

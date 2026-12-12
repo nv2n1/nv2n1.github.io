@@ -4,6 +4,7 @@ name: "path_get"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-path_get/"
+description: "path_get - get a reference to a path"
 ---
 
 path_get - get a reference to a path
@@ -15,7 +16,7 @@ path_get - get a reference to a path
 <h2>Arguments</h2>
 
 <i>path</i>
-<dl><dd></dd><dd>path to get the reference to</dd></dl>
+<dl><dd>path to get the reference to</dd></dl>
 
 <h2>Description</h2>
 

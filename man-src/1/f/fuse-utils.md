@@ -5,6 +5,7 @@ name: "fuse-utils"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fuse-utils/"
+description: "fuse-utils - various ZX Spectrum related utilities"
 ---
 
 fuse-utils - various ZX Spectrum related utilities 
@@ -15,86 +16,72 @@ fuse-utils - various ZX Spectrum related utilities
 
  <i>audio2tape</i>
 <dl>
-<dt>
-</dt><dd> Convert an audio file into a tape format.</dd></dl>
+<dd> Convert an audio file into a tape format.</dd></dl>
  
 
  <i>createhdf</i>
 <dl>
-<dt>
-</dt><dd> Create a blank IDE hard disk image in .hdf format.</dd></dl>
+<dd> Create a blank IDE hard disk image in .hdf format.</dd></dl>
  
 
  <i>listbasic</i>
 <dl>
-<dt>
-</dt><dd> Extract the BASIC program from a ZX Spectrum file.</dd></dl>
+<dd> Extract the BASIC program from a ZX Spectrum file.</dd></dl>
  
 
  <i>profile2map</i>
 <dl>
-<dt>
-</dt><dd> Convert Fuse profiler output into Z80-style map format.</dd></dl>
+<dd> Convert Fuse profiler output into Z80-style map format.</dd></dl>
  
 
  <i>raw2hdf</i>
 <dl>
-<dt>
-</dt><dd> Create an .hdf hard disk image from a raw data file.</dd></dl>
+<dd> Create an .hdf hard disk image from a raw data file.</dd></dl>
  
 
  <i>rzxcheck</i>
 <dl>
-<dt>
-</dt><dd> Verify the `competition mode' signature in an RZX input recording file.</dd></dl>
+<dd> Verify the `competition mode' signature in an RZX input recording file.</dd></dl>
  
 
  <i>rzxdump</i>
 <dl>
-<dt>
-</dt><dd> Display the contents of an RZX file.</dd></dl>
+<dd> Display the contents of an RZX file.</dd></dl>
  
 
  <i>rzxtool</i>
 <dl>
-<dt>
-</dt><dd> Make simple modifications to an RZX file.</dd></dl>
+<dd> Make simple modifications to an RZX file.</dd></dl>
  
 
  <i>scl2trd</i>
 <dl>
-<dt>
-</dt><dd> Convert .scl disk images into .trd format.</dd></dl>
+<dd> Convert .scl disk images into .trd format.</dd></dl>
  
 
  <i>snap2tzx</i>
 <dl>
-<dt>
-</dt><dd> Convert a snapshot into a .tzx tape image.</dd></dl>
+<dd> Convert a snapshot into a .tzx tape image.</dd></dl>
  
 
  <i>snapconv</i>
 <dl>
-<dt>
-</dt><dd> Convert between various snapshot formats.</dd></dl>
+<dd> Convert between various snapshot formats.</dd></dl>
  
 
  <i>tape2wav</i>
 <dl>
-<dt>
-</dt><dd> Convert a tape file into .wav audio format.</dd></dl>
+<dd> Convert a tape file into .wav audio format.</dd></dl>
  
 
  <i>tapeconv</i>
 <dl>
-<dt>
-</dt><dd> Convert between various tape formats.</dd></dl>
+<dd> Convert between various tape formats.</dd></dl>
  
 
  <i>tzxlist</i>
 <dl>
-<dt>
-</dt><dd> Display the contents of a .tzx tape image.</dd></dl>
+<dd> Display the contents of a .tzx tape image.</dd></dl>
 
 <h2>SEE ALSO</h2>
 

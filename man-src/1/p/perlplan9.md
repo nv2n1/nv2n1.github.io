@@ -5,6 +5,7 @@ name: "perlplan9"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlplan9/"
+description: "perlplan9 - Plan 9-specific documentation for Perl"
 ---
 
 perlplan9 - Plan 9-specific documentation for Perl 
@@ -16,7 +17,7 @@ perlplan9 - Plan 9-specific documentation for Perl
 <h3>Invoking Perl</h3>
 
  Perl is invoked from the command line as described in perl. Most perl scripts, however, do have a first line such as ``#!/usr/local/bin/perl''. This is known as a shebang (shell-bang) statement and tells the OS shell where to find the perl interpreter. In Plan 9 Perl this statement should be ``#!/bin/perl'' if you wish to be able to directly invoke the script by its name. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Alternatively, you may invoke perl with the command&nbsp;``Perl'' instead of ``perl''. This will produce Acme-friendly error messages of the form ``filename:18''. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Alternatively, you may invoke perl with the command&nbsp;``Perl'' instead of ``perl''. This will produce Acme-friendly error messages of the form ``filename:18''. 
 
  Some scripts, usually identified with a *.PL extension, are self-configuring and are able to correctly create their own shebang path from config information located in Plan 9 Perl. These you won't need to be worried about.
 

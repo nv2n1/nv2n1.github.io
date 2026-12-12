@@ -4,6 +4,7 @@ name: "dpkgcontrolchangelog"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgcontrolchangelog/"
+description: "Dpkg::Control::Changelog - represent info fields output by dpkg-parsechangelog"
 ---
 
 Dpkg::Control::Changelog - represent info fields output by dpkg-parsechangelog 

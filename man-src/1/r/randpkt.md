@@ -10,7 +10,7 @@ description: "randpkt – Random Packet Generator"
 
 <p> randpkt &#8211; Random Packet Generator </p>
 <h2>SYNOPSIS</h2>
-<p> <code>randpkt</code> [&nbsp;<wbr><code>-b</code>&nbsp;<wbr>&lt;maxbytes&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-c</code>&nbsp;<wbr>&lt;count&gt;&nbsp;<wbr>] [&nbsp;<wbr><code>-t</code>&nbsp;<wbr>&lt;type&gt;&nbsp;<wbr>] &lt;filename&gt;</p>
+<p> <code>randpkt</code> [&nbsp;<code>-b</code>&nbsp;&lt;maxbytes&gt;&nbsp;] [&nbsp;<code>-c</code>&nbsp;&lt;count&gt;&nbsp;] [&nbsp;<code>-t</code>&nbsp;&lt;type&gt;&nbsp;] &lt;filename&gt;</p>
 <h2>DESCRIPTION</h2>
 <p> <code>randpkt</code> is a small utility that creates a <code>pcap</code> trace file full of random packets. </p>
 <p> By creating many randomized packets of a certain type, you can test packet sniffers to see how well they handle malformed packets. The sniffer can never trust the data that it sees in the packet because you can always sniff a very bad packet that conforms to no standard. <code>randpkt</code> produces <i>very bad</i> packets. </p>

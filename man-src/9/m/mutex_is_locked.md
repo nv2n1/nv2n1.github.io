@@ -13,8 +13,7 @@ description: "mutex_is_locked – is the mutex locked"
 <h2>Arguments</h2>
 <p><i>lock</i></p>
 <dl>
-<dd>
-</dd><dd>the mutex to be queried</dd></dl>
+<dd>the mutex to be queried</dd></dl>
 <h2>Description</h2>
 <p>Returns 1 if the mutex is locked, 0 if unlocked.</p>
 <h2>Author</h2>

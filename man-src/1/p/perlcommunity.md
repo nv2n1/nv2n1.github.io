@@ -5,6 +5,7 @@ name: "perlcommunity"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlcommunity/"
+description: "perlcommunity - a brief overview of the Perl community"
 ---
 
 perlcommunity - a brief overview of the Perl community 
@@ -95,4 +96,4 @@ perlcommunity - a brief overview of the Perl community
 
 
 <dt><a HREF="#lbAM">AUTHOR</a>
-</dt><dd></dd></dl>
+</dt></dl>

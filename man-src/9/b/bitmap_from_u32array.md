@@ -4,6 +4,7 @@ name: "bitmap_from_u32array"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bitmap_from_u32array/"
+description: "bitmap_from_u32array - copy the contents of a u32 array of bits to bitmap"
 ---
 
 bitmap_from_u32array - copy the contents of a u32 array of bits to bitmap
@@ -15,7 +16,7 @@ bitmap_from_u32array - copy the contents of a u32 array of bits to bitmap
 <h2>Arguments</h2>
 
 <i>bitmap</i>
-<dl><dd></dd><dd>array of unsigned longs, the destination bitmap, non NULL</dd></dl>
+<dl><dd>array of unsigned longs, the destination bitmap, non NULL</dd></dl>
  
 
  <i>nbits</i>

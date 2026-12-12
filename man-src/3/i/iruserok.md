@@ -30,10 +30,10 @@ int ruserok_af(const char *rhost, int superuser,
 </code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>rcmd</code>(), <code>rcmd_af</code>(), <code>rresvport</code>(), <code>rresvport_af</code>(), <code>iruserok</code>(), <code>iruserok_af</code>(), <code>ruserok</code>(), <code>ruserok_af</code>():<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Since glibc 2.19:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Glibc 2.19 and earlier:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_BSD_SOURCE</p>
+&nbsp;&nbsp;&nbsp;&nbsp;Since glibc 2.19:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Glibc 2.19 and earlier:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_BSD_SOURCE</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>rcmd</code>() function is used by the superuser to execute a command on a remote machine using an authentication scheme based on privileged port numbers. The <code>rresvport</code>() function returns a file descriptor to a socket with an address in the privileged port space. The <code>iruserok</code>() and <code>ruserok</code>() functions are used by servers to authenticate clients requesting service with <code>rcmd</code>(). All four functions are used by the <code>rshd</code>(8) server (among others).</p>
 <h3>rcmd()</h3>

@@ -4,6 +4,7 @@ name: "snd_soc_register_platform"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_register_platform/"
+description: "snd_soc_register_platform - Register a platform with the ASoC core"
 ---
 
 snd_soc_register_platform - Register a platform with the ASoC core
@@ -15,7 +16,7 @@ snd_soc_register_platform - Register a platform with the ASoC core
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>The device for the platform</dd></dl>
+<dl><dd>The device for the platform</dd></dl>
  
 
  <i>platform_drv</i>

@@ -4,6 +4,7 @@ name: "ncl_hsvrgb"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_hsvrgb/"
+description: "HSVRGB - Converts a color specification given in the Hue, Saturation, and Value (HSV) color space to color values in the Red, Green, Blue (RGB) color space."
 ---
 
 HSVRGB - Converts a color specification given in the Hue, Saturation, and Value (HSV) color space to color values in the Red, Green, Blue (RGB) color space. 

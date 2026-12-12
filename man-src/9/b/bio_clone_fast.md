@@ -4,6 +4,7 @@ name: "bio_clone_fast"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bio_clone_fast/"
+description: "bio_clone_fast - clone a bio that shares the original bio's biovec"
 ---
 
 bio_clone_fast - clone a bio that shares the original bio's biovec
@@ -15,7 +16,7 @@ bio_clone_fast - clone a bio that shares the original bio's biovec
 <h2>Arguments</h2>
 
 <i>bio</i>
-<dl><dd></dd><dd>bio to clone</dd></dl>
+<dl><dd>bio to clone</dd></dl>
  
 
  <i>gfp_mask</i>

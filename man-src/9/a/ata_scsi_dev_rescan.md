@@ -13,8 +13,7 @@ description: "ata_scsi_dev_rescan – initiate scsi_rescan_device"
 <h2>Arguments</h2>
 <p><i>work</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to ATA port to perform <code>scsi_rescan_device</code></dd></dl>
+<dd>Pointer to ATA port to perform <code>scsi_rescan_device</code></dd></dl>
 <h2>Description</h2>
 <p>After ATA pass thru (SAT) commands are executed successfully, libata need to propagate the changes to SCSI layer. </p>
 <p> LOCKING: Kernel thread context (may sleep).</p>

@@ -4,6 +4,7 @@ name: "ncl_stseti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_stseti/"
+description: "STSETI - Sets the value of an internal parameter of type INTEGER."
 ---
 
 STSETI - Sets the value of an internal parameter of type INTEGER.

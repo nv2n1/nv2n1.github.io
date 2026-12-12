@@ -12,7 +12,7 @@ description: "ovdb_stat – Display information from the ovdb database"
 <p><code>ovdb_stat</code> <code>-Hgci</code> [<code>-r</code> <i>artnumrange</i>] newsgroup [newsgroup &#8230;] </p>
 <p> <code>ovdb_stat</code> <code>-Hklmtv</code> [<code>-d</code> <i>database</i>]</p>
 <h2>Description</h2>
-<p><code>ovdb_stat</code> displays information from the ovdb database: Berkeley&nbsp;<wbr>DB statistics, newsgroup data, and overview records; and optionally outputs in HTML format.</p>
+<p><code>ovdb_stat</code> displays information from the ovdb database: Berkeley&nbsp;DB statistics, newsgroup data, and overview records; and optionally outputs in HTML format.</p>
 <h2>Options</h2>
 <dl>
 <dt><code>-g</code></dt>
@@ -26,19 +26,19 @@ description: "ovdb_stat – Display information from the ovdb database"
 <dt><code>-H</code></dt>
 <dd>Output is presented in HTML format.</dd>
 <dt><code>-k</code></dt>
-<dd>Displays lock region statistics, as returned by the Berkeley&nbsp;<wbr>DB <i>lock_stat()</i> call.</dd>
+<dd>Displays lock region statistics, as returned by the Berkeley&nbsp;DB <i>lock_stat()</i> call.</dd>
 <dt><code>-l</code></dt>
-<dd>Displays log region statistics, as returned by the Berkeley&nbsp;<wbr>DB <i>log_stat()</i> call.</dd>
+<dd>Displays log region statistics, as returned by the Berkeley&nbsp;DB <i>log_stat()</i> call.</dd>
 <dt><code>-m</code></dt>
-<dd>Displays global memory pool statistics, as returned by the Berkeley&nbsp;<wbr>DB <i>memp_stat()</i> call.</dd>
+<dd>Displays global memory pool statistics, as returned by the Berkeley&nbsp;DB <i>memp_stat()</i> call.</dd>
 <dt><code>-M</code></dt>
 <dd>Same as <code>-m</code>, and also displays memory pool statistics for each database file.</dd>
 <dt><code>-t</code></dt>
-<dd>Displays log region statistics, as returned by the Berkeley&nbsp;<wbr>DB <i>txn_stat()</i> call.</dd>
+<dd>Displays log region statistics, as returned by the Berkeley&nbsp;DB <i>txn_stat()</i> call.</dd>
 <dt><code>-v</code></dt>
-<dd>Displays ovdb version, and Berkeley&nbsp;<wbr>DB version.</dd>
+<dd>Displays ovdb version, and Berkeley&nbsp;DB version.</dd>
 <dt><code>-d</code> <i>database</i></dt>
-<dd>Displays information about the given database, as returned by the Berkeley&nbsp;<wbr>DB db-&gt;<i>stat()</i> call. This operation may take a long time on busy systems (several minutes or more).</dd></dl>
+<dd>Displays information about the given database, as returned by the Berkeley&nbsp;DB db-&gt;<i>stat()</i> call. This operation may take a long time on busy systems (several minutes or more).</dd></dl>
 <h2>Warnings</h2>
 <p>ovdb_stat may be safely killed with the INT, TERM, or HUP signals. It catches those signals and exits cleanly. Do not kill ovdb_stat with other signals, unless absolutely necessary, because it may leave stale locks in the DB environment.</p>
 <h2>History</h2>

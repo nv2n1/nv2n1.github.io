@@ -4,6 +4,7 @@ name: "stdatomic_reffetch_xor"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomic_reffetch_xor/"
+description: "std::atomic_ref<T>::fetch_xor - std::atomic_ref<T>::fetch_xor"
 ---
 
 std::atomic_ref&lt;T&gt;::fetch_xor - std::atomic_ref&lt;T&gt;::fetch_xor

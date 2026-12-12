@@ -72,8 +72,7 @@ description: "pam_ldap – LDAP pluggable authentication module"
 <dt><code>tls_key &lt;key_file&gt;</code></dt>
 <dd>Specifies the path to the file containing the private key for client TLS authentication.</dd>
 <dt>The following configuration options apply to pam_ldap only:</dt>
-<dd>
-</dd><dt><code>pam_login_attribute &lt;attribute&gt;</code></dt>
+<dt><code>pam_login_attribute &lt;attribute&gt;</code></dt>
 <dd>Specifies the attribute to use when constructing the attribute value assertion for retrieving a directory entry for a user&#8217;s login name. The default is &quot;uid&quot;, for compatibility with RFC 2307.</dd>
 <dt><code>pam_filter &lt;filter&gt;</code></dt>
 <dd>Specifies a filter to use when retrieving user information. The user entry must match the attribute value assertion of (pam_login_attribute=login_name) as well as any filter specified here. There is no default for this option.</dd>
@@ -98,8 +97,7 @@ description: "pam_ldap – LDAP pluggable authentication module"
 <dt><code>pam_password &lt;protocol&gt;</code></dt>
 <dd>Specifies the password change protocol to use. The following protocols are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>clear</code></dt>
 <dd>Change password using an LDAPModify request, replacing the userPassword value with the new cleartext password.</dd>
 <dt><code>clear_remove_old</code></dt>
@@ -148,6 +146,6 @@ description: "pam_ldap – LDAP pluggable authentication module"
 <h2>Files</h2>
 <dl>
 <dt>/etc/ldap.conf, /etc/ldap.secret, /etc/pam.conf</dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-pam/">pam</a></code>(8) </p>

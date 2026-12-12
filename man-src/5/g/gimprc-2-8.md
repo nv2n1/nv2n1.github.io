@@ -13,8 +13,7 @@ description: "gimprc – gimp configuration file"
 <dl>
 <dd><code>(</code><i>property-name value</i><code>)</code></dd>
 <dt>where:</dt>
-<dd>
-</dd><dt><i>property-name</i></dt>
+<dt><i>property-name</i></dt>
 <dd>is one of the property names described below.</dd>
 <dt><i>value</i></dt>
 <dd>is the value the property is to be set to.</dd></dl>
@@ -96,26 +95,26 @@ description: "gimprc – gimp configuration file"
 <dt>(global-font yes)</dt>
 <dd>When enabled, the selected font will be used for all tools. Possible values are yes and no. </dd>
 <dt>(default-image</dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(width 640)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(height 400)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(unit pixels)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(xresolution 72.000000)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(yresolution 72.000000)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(resolution-unit inches)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(image-type rgb)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(fill-type background-fill)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(comment&nbsp;&quot;Created with GIMP&quot;)) </dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;(width 640)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(height 400)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(unit pixels)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(xresolution 72.000000)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(yresolution 72.000000)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(resolution-unit inches)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(image-type rgb)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(fill-type background-fill)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(comment&nbsp;&quot;Created with GIMP&quot;)) </dd>
 <p> Sets the default image in the &quot;File/New&quot; dialog. This is a parameter list. </p>
 <dt>(default-grid</dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(style solid)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(fgcolor&nbsp;(color-rgba 0.000000 0.000000 0.000000 1.000000))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(bgcolor&nbsp;(color-rgba 1.000000 1.000000 1.000000 1.000000))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(xspacing 10.000000)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(yspacing 10.000000)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(spacing-unit inches)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(xoffset 0.000000)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(yoffset 0.000000)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(offset-unit inches)) </dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;(style solid)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(fgcolor&nbsp;(color-rgba 0.000000 0.000000 0.000000 1.000000))<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(bgcolor&nbsp;(color-rgba 1.000000 1.000000 1.000000 1.000000))<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(xspacing 10.000000)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(yspacing 10.000000)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(spacing-unit inches)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(xoffset 0.000000)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(yoffset 0.000000)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(offset-unit inches)) </dd>
 <p> Specify a default image grid. This is a parameter list. </p>
 <dt>(undo-levels 5)</dt>
 <dd>Sets the minimal number of operations that can be undone. More undo levels are kept available until the undo-size limit is reached. This is an integer value. </dd>
@@ -136,13 +135,13 @@ description: "gimprc – gimp configuration file"
 <dt>(thumbnail-filesize-limit 4M)</dt>
 <dd>The thumbnail in the Open dialog will be automatically updated if the file being previewed is smaller than the size set here. The integer size can contain a suffix of &#8216;B&#8217;, &#8216;K&#8217;, &#8216;M&#8217; or &#8216;G&#8217; which makes GIMP interpret the size as being specified in bytes, kilobytes, megabytes or gigabytes. If no suffix is specified the size defaults to being specified in kilobytes. </dd>
 <dt>(color-management</dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(mode display)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(display-profile-from-gdk no)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(display-rendering-intent perceptual)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(simulation-rendering-intent perceptual)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(simulation-gamut-check no)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(out-of-gamut-color&nbsp;(color-rgb 0.501961 0.501961 0.501961))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(display-module&nbsp;&quot;CdisplayLcms&quot;)) </dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;(mode display)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(display-profile-from-gdk no)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(display-rendering-intent perceptual)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(simulation-rendering-intent perceptual)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(simulation-gamut-check no)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(out-of-gamut-color&nbsp;(color-rgb 0.501961 0.501961 0.501961))<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(display-module&nbsp;&quot;CdisplayLcms&quot;)) </dd>
 <p> Defines the color management behavior. This is a parameter list. </p>
 <dt>(color-profile-policy ask)</dt>
 <dd>How to handle embedded color profiles when opening a file. Possible values are ask, keep and convert. </dd>
@@ -239,30 +238,30 @@ description: "gimprc – gimp configuration file"
 <dt>(navigation-preview-size medium)</dt>
 <dd>Sets the size of the navigation preview available in the lower right corner of the image window. Possible values are tiny, extra-small, small, medium, large, extra-large, huge, enormous and gigantic. </dd>
 <dt>(default-view</dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-menubar yes)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-statusbar yes)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-rulers yes)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-scrollbars yes)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-selection yes)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-layer-boundary yes)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-guides yes)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-grid no)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-sample-points yes)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(padding-mode default)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(padding-color&nbsp;(color-rgb 1.000000 1.000000 1.000000))) </dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;(show-menubar yes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(show-statusbar yes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(show-rulers yes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(show-scrollbars yes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(show-selection yes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(show-layer-boundary yes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(show-guides yes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(show-grid no)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(show-sample-points yes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(padding-mode default)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(padding-color&nbsp;(color-rgb 1.000000 1.000000 1.000000))) </dd>
 <p> Sets the default settings for the image view. This is a parameter list. </p>
 <dt>(default-fullscreen-view</dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-menubar yes)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-statusbar yes)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-rulers yes)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-scrollbars yes)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-selection yes)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-layer-boundary yes)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-guides yes)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-grid no)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(show-sample-points yes)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(padding-mode default)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(padding-color&nbsp;(color-rgb 1.000000 1.000000 1.000000))) </dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;(show-menubar yes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(show-statusbar yes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(show-rulers yes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(show-scrollbars yes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(show-selection yes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(show-layer-boundary yes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(show-guides yes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(show-grid no)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(show-sample-points yes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(padding-mode default)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;(padding-color&nbsp;(color-rgb 1.000000 1.000000 1.000000))) </dd>
 <p> Sets the default settings used when an image is viewed in fullscreen mode. This is a parameter list. </p>
 <dt>(default-snap-to-guides yes)</dt>
 <dd>Snap to guides by default in new image windows. Possible values are yes and no. </dd>

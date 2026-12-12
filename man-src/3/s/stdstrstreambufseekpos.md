@@ -20,10 +20,10 @@ Each next pointer is repositioned as follows:<br/>
 3) Otherwise, the next pointer is assigned as if by gptr() = eback()+newoff or pptr() = pbase()+newoff. </p>
 <h2>Parameters</h2>
 <p>sp &#8211; stream position, such as one obtained by seekoff() or seekpos()<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;defines whether the input sequences, the output sequence, or both are affected. It can be one or a combination of the following constants: </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;defines whether the input sequences, the output sequence, or both are affected. It can be one or a combination of the following constants: </p>
 <p>which &#8211; Constant Explanation<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;in affect the input sequence<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;out affect the output sequence</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in affect the input sequence<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;out affect the output sequence</p>
 <h2>Return value</h2>
 <p>The resultant offset converted to pos_type on success or pos_type(off_type(-1)) on failure. </p>
 <h2>Notes</h2>
@@ -63,18 +63,18 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;Before seekpos<code>(2)</code>, size of the get area is 5 with 5 read positions available<br/>
-&nbsp;<wbr>&nbsp;seekpos() returns 2.<br/>
-&nbsp;<wbr>&nbsp;After the call, size of the get area is 5 with 3 read positions available</p>
+<p>&nbsp;&nbsp;Before seekpos<code>(2)</code>, size of the get area is 5 with 5 read positions available<br/>
+&nbsp;&nbsp;seekpos() returns 2.<br/>
+&nbsp;&nbsp;After the call, size of the get area is 5 with 3 read positions available</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;invokes seekpos()<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;invokes seekpos()<br/>
 pubseekpos <i>(public member function of std::basic_streambuf&lt;CharT,Traits&gt;)</i><br/>
 seekpos repositions the next pointer in the input sequence, output sequence, or both using absolute addressing<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::basic_stringbuf&lt;CharT,Traits,Allocator&gt;)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::basic_stringbuf&lt;CharT,Traits,Allocator&gt;)</i><br/>
 <code>[virtual]</code><br/>
 seekpos repositions the file position, using absolute addressing<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::basic_filebuf&lt;CharT,Traits&gt;)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::basic_filebuf&lt;CharT,Traits&gt;)</i><br/>
 <code>[virtual]</code><br/>
 seekoff repositions the next pointer in the input sequence, output sequence, or both, using relative addressing<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function)</i><br/>
 <code>[virtual]</code> </p>

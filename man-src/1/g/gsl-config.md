@@ -16,15 +16,15 @@ description: "gsl-config – script to get version number and compiler flags of 
 <h2>OPTIONS</h2>
 <p> <i>gsl-config</i> accepts the following options:</p>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the currently installed version of <i>GSL</i> on the standard output.</dd>
-<dt><code>&#8211;libs</code></dt>
+<dt><code>--libs</code></dt>
 <dd> Print the linker flags that are necessary to link a <i>GSL</i> program, with cblas</dd>
-<dt><code>&#8211;libs-without-cblas</code></dt>
+<dt><code>--libs-without-cblas</code></dt>
 <dd> Print the linker flags that are necessary to link a <i>GSL</i> program, without cblas</dd>
-<dt><code>&#8211;cflags</code></dt>
+<dt><code>--cflags</code></dt>
 <dd> Print the compiler flags that are necessary to compile a <i>GSL</i> program.</dd>
-<dt><code>&#8211;prefix</code></dt>
+<dt><code>--prefix</code></dt>
 <dd> Show the GSL installation prefix.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-gtk-config/">gtk-config</a></code>(1), <code>gnome-config</code>(1)</p>

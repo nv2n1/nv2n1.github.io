@@ -39,7 +39,7 @@ description: "alsa-info – command-line utility to gather information about the
 </dl>
 <h2>Examples</h2>
 <dl>
-<dt><code>alsa-info &#8211;no-upload</code></dt>
+<dt><code>alsa-info --no-upload</code></dt>
 <dd>Will gather all information and show the output file. </dd>
 <h2>See Also</h2>
 <p><code> <a href="/docs/linux/man/1-aplay/">aplay</a>(1) <a href="/docs/linux/man/1-amixer/">amixer</a>(1) <a href="/docs/linux/man/1-alsactl/">alsactl</a>(1) </code> </p>

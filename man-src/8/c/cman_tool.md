@@ -141,9 +141,9 @@ description: "cman_tool – Cluster Management Tool"
 </dd></dl>
 <h2>Notes</h2>
 <p>the <code>nodes</code> subcommand shows a list of nodes known to cman. the state is one of the following:<br/>
- M<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>The node is a member of the cluster</p>
-<p> X<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>The node is not a member of the cluster</p>
-<p> d<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>The node is known to the cluster but disallowed access to it.</p>
+ M<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>The node is a member of the cluster</p>
+<p> X<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>The node is not a member of the cluster</p>
+<p> d<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>The node is known to the cluster but disallowed access to it.</p>
 <h2>Environment Variables</h2>
 <p>cman_tool removes most environment variables before forking and running Corosync, as well as adding some of its own for setting up configuration parameters that were overridden on the command-line, the exception to this is that variable with names starting COROSYNC_ will be passed down intact as they are assumed to be used for configuring the daemon.</p>
 <h2>Disallowed Nodes</h2>

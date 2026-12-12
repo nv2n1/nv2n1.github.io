@@ -4,6 +4,7 @@ name: "stdhashstdstring_viewstdwstring_viewstdu16string_viewstdu32string_view"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdhashstdstring_viewstdwstring_viewstdu16string_viewstdu32string_view/"
+description: "std::hash(std::string_view,std::wstring_view,std::u16string_view,std::u32string_view) -..."
 ---
 
 std::hash(std::string_view,std::wstring_view,std::u16string_view,std::u32string_view) - std::hash(std::string_view,std::wstring_view,std::u16string_view,std::u32string_view)
@@ -22,5 +23,5 @@ These hashes equal the hashes of corresponding std::basic_string classes: If S i
 <h2>See also</h2>
 
 hash hash function object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

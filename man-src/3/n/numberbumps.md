@@ -4,6 +4,7 @@ name: "numberbumps"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-numberbumps/"
+description: "QuantLib::VegaBumpCollection -"
 ---
 
 QuantLib::VegaBumpCollection -

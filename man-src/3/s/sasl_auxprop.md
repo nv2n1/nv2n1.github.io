@@ -42,7 +42,7 @@ const char **values)</code></pre>
 <dt>const struct propval *prop_get(struct propctx *ctx)</dt>
 <dd>Returns a NULL-terminated array of struct propval from the given context. </dd>
 <dt>int prop_getnames(struct propctx *ctx, const char **names,</dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>struct porpval&nbsp;<wbr>*vals) </dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct porpval&nbsp;*vals) </dd>
 <p> Fill in a (provided) array of struct propval based on a list of property names. This implies that the vals array is at least as long as the names array. The values that are filled in by this call persist until next call to prop_request, prop_clear, or prop_dispose on context. If a name specified here was never requested, that its associated values entry will be set to NULL. </p>
 <p> Returns number of matching properties that were found, or a SASL error code. </p>
 <dt>void prop_clear(struct propctx *ctx, int requests)</dt>
@@ -54,13 +54,13 @@ const char **values)</code></pre>
 <dt>void prop_dispose(struct propctx **ctx)</dt>
 <dd>Disposes of a property context and NULLifys the pointer. </dd>
 <dt>int prop_format(struct propctx *ctx, const char *sep, int seplen,</dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>char&nbsp;<wbr>*outbuf, unsigned outmax, unsigned&nbsp;<wbr>*outlen) </dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*outbuf, unsigned outmax, unsigned&nbsp;*outlen) </dd>
 <p> Format the requested property names into a string. This not intended for use by the application (only by auxprop plugins). </p>
 <p> <i>sep</i> Is the separator to use for the string </p>
 <p> <i>outbuf</i> Is the caller-allocated buffer of length <i>outmax</i> that the resulting string will be placed in (including NUL terminator). </p>
 <p> <i>outlen</i> if non-NULL, will contain the length of the resulting string (excluding NUL terminator). </p>
 <dt>int prop_set(struct propctx *ctx, const char *name, const char *value,</dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int vallen) </dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int vallen) </dd>
 <p> Adds a property value to the context. This is intended for use by auxprop plugins only. </p>
 <p> <i>name</i> is the name of the property to receive the new value, or NULL, which implies that the value will be added to the same property as the last call to either prop_set or prop_setvals. </p>
 <p> <i>value</i> is a value for the property of length <i>vallen</i> </p>

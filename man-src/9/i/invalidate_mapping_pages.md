@@ -13,8 +13,7 @@ description: "invalidate_mapping_pages – Invalidate all the unlocked pages of 
 <h2>Arguments</h2>
 <p><i>mapping</i></p>
 <dl>
-<dd>
-</dd><dd>the address_space which holds the pages to invalidate</dd></dl>
+<dd>the address_space which holds the pages to invalidate</dd></dl>
 <p> <i>start</i></p>
 <dl>
 <dd>the offset &#8216;from&#8217; which to invalidate</dd></dl>

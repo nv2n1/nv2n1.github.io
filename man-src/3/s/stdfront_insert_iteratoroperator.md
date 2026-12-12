@@ -4,6 +4,7 @@ name: "stdfront_insert_iteratoroperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfront_insert_iteratoroperator/"
+description: "std::front_insert_iterator<Container>::operator= - std::front_insert_iterator<Container>::operator="
 ---
 
 std::front_insert_iterator&lt;Container&gt;::operator= - std::front_insert_iterator&lt;Container&gt;::operator=
@@ -52,4 +53,4 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;9 8 7 6 5 4 3 2 1 0
+&nbsp;&nbsp;9 8 7 6 5 4 3 2 1 0

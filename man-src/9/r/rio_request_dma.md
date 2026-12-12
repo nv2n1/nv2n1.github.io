@@ -13,8 +13,7 @@ description: "rio_request_dma – request RapidIO capable DMA channel that suppo
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device associated with DMA transfer</dd></dl>
+<dd>RIO device associated with DMA transfer</dd></dl>
 <h2>Description</h2>
 <p>Returns pointer to allocated DMA channel or NULL if failed.</p>
 <h2>Author</h2>

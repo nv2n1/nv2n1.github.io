@@ -97,12 +97,9 @@ description: "SNMP – The Perl5 'SNMP' Extension Module for the Net-SNMP SNMP p
 <dd>The SNMPv3/USM privacy passphrase to use. </dd>
 <p> default &lt;none&gt;, privacy passphrase (v3)</p>
 <dt>AuthMasterKey</dt>
-<dd>
-</dd><dt>PrivMasterKey</dt>
-<dd>
-</dd><dt>AuthLocalizedKey</dt>
-<dd>
-</dd><dt>PrivLocalizedKey</dt>
+<dt>PrivMasterKey</dt>
+<dt>AuthLocalizedKey</dt>
+<dt>PrivLocalizedKey</dt>
 <dd>Directly specified SNMPv3 USM user keys (used if you want to specify the keys instead of deriving them from a password as above).</dd></dl>
 <h3>SNMPv1 and SNMPv2c Options</h3>
 <dl COMPACT>
@@ -198,8 +195,7 @@ description: "SNMP – The Perl5 'SNMP' Extension Module for the Net-SNMP SNMP p
  };</pre>
 <p>By default, it will try to do as optimized retrieval as possible. It&#8217;ll request multiple columns at once, and use GETBULK if possible. A few options may be specified by passing in an <i></i><i>OPTIONS</i><i></i> hash containing various parameters:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>noindexes =&gt; 1</dt>
 <dd>Instructs the code not to parse the indexes and place the results in the second hash. If you don&#8217;t need the index data, this will be faster.</dd>
 <dt>columns =&gt; [ colname1, &#8230; ]</dt>
@@ -209,8 +205,7 @@ description: "SNMP – The Perl5 'SNMP' Extension Module for the Net-SNMP SNMP p
 <dt>nogetbulk =&gt; 1</dt>
 <dd>Force the use of GETNEXT rather than GETBULK. (always true for SNMPv1, as it doesn&#8217;t have GETBULK anyway). Some agents are great implementers of GETBULK and this allows you to force the use of GETNEXT operations instead.</dd>
 <dt>callback =&gt; \&amp;subroutine</dt>
-<dd>
-</dd><dt>callback =&gt; [\&amp;subroutine, optarg1, optarg2, &#8230;]</dt>
+<dt>callback =&gt; [\&amp;subroutine, optarg1, optarg2, &#8230;]</dt>
 <dd>If a callback is specified, gettable will return quickly without returning results. When the results are finally retrieved the callback subroutine will be called (see the other sections defining callback behaviour and how to make use of SNMP::MainLoop which is required fro this to work). An additional argument of the normal hash result will be added to the callback subroutine arguments. </dd>
 <p> Note 1: internally, the gettable function uses it&#8217;s own callbacks which are passed to getnext/getbulk as appropriate. </p>
 <p> Note 2: callback support is only available in the SNMP module version 5.04 and above. To test for this in code intending to support both versions prior to 5.04 and 5.04 and up, the following should work: </p>
@@ -222,7 +217,7 @@ description: "SNMP – The Perl5 'SNMP' Extension Module for the Net-SNMP SNMP p
 <p>Deciding on whether to use SNMP::MainLoop is left as an exercise to the reader since it depends on whether your code uses other callbacks as well.</dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>SNMP::TrapSession</h2>
 <p><tt>$sess</tt> = new SNMP::Session(DestHost =&gt; &#8216;host&#8217;, &#8230;) </p>
@@ -253,13 +248,11 @@ description: "SNMP – The Perl5 'SNMP' Extension Module for the Net-SNMP SNMP p
 <dt>SNMP::Varbind</dt>
 <dd>represents a single MIB object to get or set, implemented as a blessed reference to a 4 element array; [&lt;obj&gt;, &lt;iid&gt;, &lt;val&gt;, &lt;type&gt;].</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&lt;obj&gt;</dt>
 <dd>one of the following forms:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>1)</dt>
 <dd>leaf identifier (e.g., &#8216;sysDescr&#8217;) assumed to be unique for practical purposes</dd>
 <dt>2)</dt>
@@ -268,14 +261,13 @@ description: "SNMP – The Perl5 'SNMP' Extension Module for the Net-SNMP SNMP p
 <dd>fully qualified, dotted-decimal, numeric OID (e.g., &#8216;.1.3.6.1.2.1.1.1&#8217;)</dd></dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <dt>&lt;iid&gt;</dt>
 <dd>the dotted-decimal, instance identifier. for scalar MIB objects use &#8216;0&#8217;</dd>
 <dt>&lt;val&gt;</dt>
 <dd>the SNMP data value retrieved from or being set to the agents MIB. for (f)get(next) operations &lt;val&gt; may have a variety of formats as determined by session and package settings. However for set operations the &lt;val&gt; format must be canonical to ensure unambiguous translation. The canonical forms are as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>OBJECTID</dt>
 <dd>dotted-decimal (e.g., .1.3.6.1.2.1.1.1)</dd>
 <dt>OCTETSTR</dt>
@@ -302,43 +294,36 @@ description: "SNMP – The Perl5 'SNMP' Extension Module for the Net-SNMP SNMP p
 <dd>perl scalar containing nothing</dd></dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <dt>&lt;type&gt;</dt>
 <dd>SNMP data type (see list above), this field is populated by &#8216;get&#8217; and &#8216;getnext&#8217; operations. In some cases the programmer needs to populate this field when passing to a &#8216;set&#8217; operation. this field need not be supplied when the attribute indicated by &lt;tag&gt; is already described by loaded Mib modules. for &#8216;set&#8217;s, if a numeric OID is used and the object is not currently in the loaded Mib, the &lt;type&gt; field must be supplied</dd></dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <dt>simple string</dt>
 <dd>light weight form of &lt;var&gt; used to &#8216;set&#8217; or &#8216;get&#8217; a single attribute without constructing an SNMP::Varbind. stored in a perl scalar, has the form &#8216;&lt;tag&gt;.&lt;iid&gt;&#8217;, (e.g., &#8216;sysDescr.0&#8217;). for &#8216;set&#8217; operations the value is passed as a second arg. Note: This argument form is not updated in get[next] operations as are the other forms.</dd></dl>
 <h2>Acceptable callback formats</h2>
 <p>&lt;callback&gt; may be one of the following forms:</p>
 <dl COMPACT>
 <dt>without arguments</dt>
-<dd>
-</dd><dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
+<dl COMPACT>
 <dt>\&amp;subname</dt>
-<dd>
-</dd><dt>sub { &#8230; }</dt>
-<dd></dd></dl>
+<dt>sub { &#8230; }</dt>
+</dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <dt>or with arguments</dt>
-<dd>
-</dd><dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
+<dl COMPACT>
 <dt>[ \&amp;subname, $arg1, &#8230; ]</dt>
-<dd>
-</dd><dt>[ sub { &#8230; }, $arg1, &#8230; ]</dt>
-<dd>
-</dd><dt>[ &quot;method&quot;, $obj, $arg1, &#8230; ]</dt>
-<dd></dd></dl>
+<dt>[ sub { &#8230; }, $arg1, &#8230; ]</dt>
+<dt>[ &quot;method&quot;, $obj, $arg1, &#8230; ]</dt>
+</dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> callback will be called when response is received or timeout occurs. the last argument passed to callback will be a SNMP::VarList reference. In case of timeout the last argument will be undef.</p>
 <dl COMPACT>
@@ -369,8 +354,7 @@ description: "SNMP – The Perl5 'SNMP' Extension Module for the Net-SNMP SNMP p
 <dt>$SNMP::debugging</dt>
 <dd>default &#8216;0&#8217;, controls debugging output level within SNMP module and libsnmp</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>1.</dt>
 <dd>enables &#8216;SNMP::verbose&#8217; (see above)</dd>
 <dt>2.</dt>
@@ -379,7 +363,7 @@ description: "SNMP – The Perl5 'SNMP' Extension Module for the Net-SNMP SNMP p
 <dd>level 2 plus <i>snmp_set_dump_packet</i>(1)</dd></dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <dt>$SNMP::dump_packet</dt>
 <dd>default &#8216;0&#8217;, set [non-]zero to independently set <i>snmp_set_dump_packet()</i></dd>
 <dt><i>SNMP::register_debug_tokens()</i></dt>
@@ -450,17 +434,15 @@ description: "SNMP – The Perl5 'SNMP' Extension Module for the Net-SNMP SNMP p
 <dt>&amp;SNMP::mapEnum(&lt;var&gt;)</dt>
 <dd>converts integer value to enumertion tag defined in Mib or converts tag to integer depending on input. the function will return the corresponding integer value *or* tag for a given MIB attribute and value. The function will sense which direction to perform the conversion. Various arg formats are supported</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>$val = SNMP::mapEnum($varbind);</dt>
 <dd>where <tt>$varbind</tt> is SNMP::Varbind or equiv. note: <tt>$varbind</tt> will be updated</dd>
 <dt>$val = SNMP::mapEnum(&#8216;ipForwarding&#8217;, &#8216;forwarding&#8217;);</dt>
-<dd>
-</dd><dt>$val = SNMP::mapEnum(&#8216;ipForwarding&#8217;, 1);</dt>
-<dd></dd></dl>
+<dt>$val = SNMP::mapEnum(&#8216;ipForwarding&#8217;, 1);</dt>
+</dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>Exported SNMP utility functions</h2>
 <p>Note: utility functions do not support async operation yet.</p>

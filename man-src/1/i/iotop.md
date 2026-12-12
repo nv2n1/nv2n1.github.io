@@ -17,31 +17,31 @@ description: "iotop – simple top-like I/O monitor"
 <p> Use the left and right arrows to change the sorting, r to reverse the sorting order, o to toggle the &#8211;only option, p to toggle the &#8211;processes option, a to toggle the &#8211;accumulated option, q to quit or i to change the priority of a thread or a process&#8217; thread(s). Any other key will force a refresh.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version number and exit</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show usage information and exit</dd>
-<dt><code>-o</code>, <code>&#8211;only</code></dt>
+<dt><code>-o</code>, <code>--only</code></dt>
 <dd> Only show processes or threads actually doing I/O, instead of showing all processes or threads. This can be dynamically toggled by pressing o.</dd>
-<dt><code>-b</code>, <code>&#8211;batch</code></dt>
+<dt><code>-b</code>, <code>--batch</code></dt>
 <dd> Turn on non-interactive mode. Useful for logging I/O usage over time.</dd>
-<dt><code>-n</code> NUM, <code>&#8211;iter</code>=<i>NUM</i></dt>
+<dt><code>-n</code> NUM, <code>--iter</code>=<i>NUM</i></dt>
 <dd> Set the number of iterations before quitting (never quit by default). This is most useful in non-interactive mode.</dd>
-<dt><code>-d</code> SEC, <code>&#8211;delay</code>=<i>SEC</i></dt>
+<dt><code>-d</code> SEC, <code>--delay</code>=<i>SEC</i></dt>
 <dd> Set the delay between iterations in seconds (1 second by default). Accepts non-integer values such as 1.1 seconds.</dd>
-<dt><code>-p</code> PID, <code>&#8211;pid</code>=<i>PID</i></dt>
+<dt><code>-p</code> PID, <code>--pid</code>=<i>PID</i></dt>
 <dd> A list of processes/threads to monitor (all by default).</dd>
-<dt><code>-u</code> USER, <code>&#8211;user</code>=<i>USER</i></dt>
+<dt><code>-u</code> USER, <code>--user</code>=<i>USER</i></dt>
 <dd> A list of users to monitor (all by default)</dd>
-<dt><code>-P</code>, <code>&#8211;processes</code></dt>
+<dt><code>-P</code>, <code>--processes</code></dt>
 <dd> Only show processes. Normally iotop shows all threads.</dd>
-<dt><code>-a</code>, <code>&#8211;accumulated</code></dt>
+<dt><code>-a</code>, <code>--accumulated</code></dt>
 <dd> Show accumulated I/O instead of bandwidth. In this mode, iotop shows the amount of I/O processes have done since iotop started.</dd>
-<dt><code>-k</code>, <code>&#8211;kilobytes</code></dt>
+<dt><code>-k</code>, <code>--kilobytes</code></dt>
 <dd> Use kilobytes instead of a human friendly unit. This mode is useful when scripting the batch mode of iotop. Instead of choosing the most appropriate unit iotop will display all sizes in kilobytes.</dd>
-<dt><code>-t</code>, <code>&#8211;time</code></dt>
+<dt><code>-t</code>, <code>--time</code></dt>
 <dd> Add a timestamp on each line (implies &#8211;batch). Each line will be prefixed by the current time.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> suppress some lines of header (implies &#8211;batch). This option can be specified up to three times to remove header lines.</dd>
 <dl>
 <dl>

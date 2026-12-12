@@ -9,33 +9,33 @@ description: "logrotate – rotates, compresses, and mails system logs"
 
 <p>logrotate &#8211; rotates, compresses, and mails system logs</p>
 <h2>Synopsis</h2>
-<p><code>logrotate</code> [<code>&#8211;force</code>] [<code>&#8211;debug</code>] [<code>&#8211;state</code> <i>file</i>] [<code>&#8211;skip-state-lock</code>] [<code>&#8211;verbose</code>] [<code>&#8211;log</code> <i>file</i>] [<code>&#8211;mail</code> <i>command</i>] <i>config_file</i> [<i>config_file2 &#8230;</i>] </p>
+<p><code>logrotate</code> [<code>--force</code>] [<code>--debug</code>] [<code>--state</code> <i>file</i>] [<code>--skip-state-lock</code>] [<code>--verbose</code>] [<code>--log</code> <i>file</i>] [<code>--mail</code> <i>command</i>] <i>config_file</i> [<i>config_file2 &#8230;</i>] </p>
 <h2>Description</h2>
-<p><code>logrotate</code> is designed to ease administration of systems that generate large numbers of log files. It allows automatic rotation, compression, removal, and mailing of log files. Each log file may be handled daily, weekly, monthly, or when it grows too large. Normally, <code>logrotate</code> is run as a daily cron job. It will not modify a log more than once in one day unless the criterion for that log is based on the log&#8217;s size and <code>logrotate</code> is being run more than once each day, or unless the <code>-f</code> or <code>&#8211;force</code> option is used. Any number of config files may be given on the command line. Later config files may override the options given in earlier files, so the order in which the <code>logrotate</code> config files are listed is important. Normally, a single config file which includes any other config files which are needed should be used. See below for more information on how to use the <code>include</code> directive to accomplish this. If a directory is given on the command line, every file in that directory is used as a config file. If no command line arguments are given, <code>logrotate</code> will print version and copyright information, along with a short usage summary. If any errors occur while rotating logs, <code>logrotate</code> will exit with non-zero status, although the state file will be updated. </p>
+<p><code>logrotate</code> is designed to ease administration of systems that generate large numbers of log files. It allows automatic rotation, compression, removal, and mailing of log files. Each log file may be handled daily, weekly, monthly, or when it grows too large. Normally, <code>logrotate</code> is run as a daily cron job. It will not modify a log more than once in one day unless the criterion for that log is based on the log&#8217;s size and <code>logrotate</code> is being run more than once each day, or unless the <code>-f</code> or <code>--force</code> option is used. Any number of config files may be given on the command line. Later config files may override the options given in earlier files, so the order in which the <code>logrotate</code> config files are listed is important. Normally, a single config file which includes any other config files which are needed should be used. See below for more information on how to use the <code>include</code> directive to accomplish this. If a directory is given on the command line, every file in that directory is used as a config file. If no command line arguments are given, <code>logrotate</code> will print version and copyright information, along with a short usage summary. If any errors occur while rotating logs, <code>logrotate</code> will exit with non-zero status, although the state file will be updated. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd>Tells <code>logrotate</code> to force the rotation, even if it doesn&#8217;t think this is necessary. Sometimes this is useful after adding new entries to a <code>logrotate</code> config file, or if old log files have been removed by hand, as the new files will be created, and logging will continue correctly. </dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd>Turn on debug mode, which means that no changes are made to the logs and the <code>logrotate</code> state file is not updated. Only debug messages are printed. </dd>
-<dt><code>-s</code>, <code>&#8211;state</code> <i>statefile</i></dt>
+<dt><code>-s</code>, <code>--state</code> <i>statefile</i></dt>
 <dd>Tells <code>logrotate</code> to use an alternate state file. This is useful if <code>logrotate</code> is being run as a different user for various sets of log files. To prevent parallel execution <code>logrotate</code> by default acquires a lock on the state file, if it cannot be acquired <code>logrotate</code> will exit with value 3. The default state file is <i>/var/lib/logrotate/status</i>. If <i>/dev/null</i> is given as the state file, then <code>logrotate</code> will not try to write the state file. </dd>
-<dt><code>&#8211;skip-state-lock</code></dt>
+<dt><code>--skip-state-lock</code></dt>
 <dd>Do not lock the state file, for example if locking is unsupported or prohibited. </dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Turns on verbose mode, for example to display messages during rotation. </dd>
-<dt><code>-l</code>, <code>&#8211;log</code> <i>file</i></dt>
+<dt><code>-l</code>, <code>--log</code> <i>file</i></dt>
 <dd>Tells <code>logrotate</code> to log verbose output into the log_file. The verbose output logged to that file is the same as when running <code>logrotate</code> with <code>-v</code> switch. The log file is overwritten on every <code>logrotate</code> execution. </dd>
-<dt><code>-m</code>, <code>&#8211;mail</code> <i>command</i></dt>
+<dt><code>-m</code>, <code>--mail</code> <i>command</i></dt>
 <dd>Tells <code>logrotate</code> which command to use when mailing logs. This command should accept the following arguments:</dd>
 <dd>1) the subject of the message given with &#8216;-s subject&#8217;<br/>
  2) the recipient.</dd>
 <dd>The command must then read a message on standard input and mail it to the recipient. The default mail command is <i>/usr/bin/mail</i>. </dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd>Prints a short usage message. </dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd>Prints help message. </dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Display version information. </dd>
 </dl>
 <h2>Configuration File</h2>
@@ -224,38 +224,28 @@ compress
 <dt><code>nosharedscripts</code></dt>
 <dd>Run <code>prerotate</code> and <code>postrotate</code> scripts for every log file which is rotated (this is the default, and overrides the <code>sharedscripts</code> option). The absolute path to the log file is passed as first argument to the script. The absolute path to the final rotated log file is passed as the second argument to the <code>postrotate</code> script. If the scripts exit with error, the remaining actions will not be executed for the affected log only. </dd>
 <dt> <code>firstaction</code></dt>
-<dd>
-</dd><dt> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>script</i></dt>
-<dd>
-</dd><dt> <code>endscript</code></dt>
+<dt> &nbsp;&nbsp;&nbsp;&nbsp;<i>script</i></dt>
+<dt> <code>endscript</code></dt>
 <dd>The <i>script</i> is executed once before all log files that match the wildcarded pattern are rotated, before the prerotate script is run and only if at least one log will actually be rotated. These directives may only appear inside a log file definition. The whole pattern is passed to the script as its first argument. If the script exits with an error, no further processing is done. See also <code>lastaction</code> and the <code>SCRIPTS</code> section. </dd>
 <dt> <code>lastaction</code></dt>
-<dd>
-</dd><dt> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>script</i></dt>
-<dd>
-</dd><dt> <code>endscript</code></dt>
+<dt> &nbsp;&nbsp;&nbsp;&nbsp;<i>script</i></dt>
+<dt> <code>endscript</code></dt>
 <dd>The <i>script</i> is executed once after all log files that match the wildcarded pattern are rotated, after the postrotate script is run and only if at least one log is rotated. These directives may only appear inside a log file definition. The whole pattern is passed to the script as its first argument. If the script exits with an error, just an error message is shown (as this is the last action). See also <code>firstaction</code> and the <code>SCRIPTS</code> section. </dd>
 <dt> <code>prerotate</code></dt>
-<dd>
-</dd><dt> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>script</i></dt>
-<dd>
-</dd><dt> <code>endscript</code></dt>
+<dt> &nbsp;&nbsp;&nbsp;&nbsp;<i>script</i></dt>
+<dt> <code>endscript</code></dt>
 <dd>The <i>script</i> is executed before the log file is rotated and only if the log will actually be rotated. These directives may only appear inside a log file definition. Normally, the absolute path to the log file is passed as the first argument to the script. If <code>sharedscripts</code> is specified, the whole pattern is passed to the script. See also <code>postrotate</code> and the <code>SCRIPTS</code> section. See <code>sharedscripts</code> and <code>nosharedscripts</code> for error handling. </dd>
 <dt> <code>postrotate</code></dt>
-<dd>
-</dd><dt> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>script</i></dt>
-<dd>
-</dd><dt> <code>endscript</code></dt>
+<dt> &nbsp;&nbsp;&nbsp;&nbsp;<i>script</i></dt>
+<dt> <code>endscript</code></dt>
 <dd>The <i>script</i> is executed after the log file is rotated. These directives may only appear inside a log file definition. Normally, the absolute path to the log file is passed as the first argument to the script and the absolute path to the final rotated log file is passed as the second argument to the script. If <code>sharedscripts</code> is specified, the whole pattern is passed as the first argument to the script, and the second argument is omitted. See also <code>prerotate</code> and the <code>SCRIPTS</code> section. See <code>sharedscripts</code> and <code>nosharedscripts</code> for error handling. </dd>
 <dt> <code>preremove</code></dt>
-<dd>
-</dd><dt> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>script</i></dt>
-<dd>
-</dd><dt> <code>endscript</code></dt>
+<dt> &nbsp;&nbsp;&nbsp;&nbsp;<i>script</i></dt>
+<dt> <code>endscript</code></dt>
 <dd>The <i>script</i> is executed once just before removal of a log file. <code>logrotate</code> will pass the name of file which is soon to be removed as the first argument to the script. See also <code>firstaction</code> and the <code>SCRIPTS</code> section. </dd>
 </dl>
 <h2>Scripts</h2>
-<p>The lines between the starting keyword (e.g. <code>prerotate</code>) and <code>endscript</code> (both of which must appear on lines by themselves) are executed (using <code>/bin/sh</code>). The script inherits some traits from the <code>logrotate</code> process, including stderr, stdout, the current directory, the environment, and the umask. Scripts are run as the invoking user and group, irrespective of any <code>su</code> directive. If the <code>&#8211;log</code> flag was specified, file descriptor 3 is the log file. The current working directory is unspecified.</p>
+<p>The lines between the starting keyword (e.g. <code>prerotate</code>) and <code>endscript</code> (both of which must appear on lines by themselves) are executed (using <code>/bin/sh</code>). The script inherits some traits from the <code>logrotate</code> process, including stderr, stdout, the current directory, the environment, and the umask. Scripts are run as the invoking user and group, irrespective of any <code>su</code> directive. If the <code>--log</code> flag was specified, file descriptor 3 is the log file. The current working directory is unspecified.</p>
 <h2>User And Group</h2>
 <p>User and group identifiers are resolved first by trying the textual representation and, in case it fails, afterwards by the numeric value.</p>
 <h2>Files</h2>

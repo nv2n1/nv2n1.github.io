@@ -13,8 +13,7 @@ description: "inode_permission – Check for access rights to a given inode"
 <h2>Arguments</h2>
 <p><i>inode</i></p>
 <dl>
-<dd>
-</dd><dd>Inode to check permission on</dd></dl>
+<dd>Inode to check permission on</dd></dl>
 <p> <i>mask</i></p>
 <dl>
 <dd>Right to check for (<code>MAY_READ</code>, <code>MAY_WRITE</code>, <code>MAY_EXEC</code>)</dd></dl>

@@ -13,8 +13,7 @@ description: "sas_rphy_add – add a SAS remote PHY to the device hierarchy"
 <h2>Arguments</h2>
 <p><i>rphy</i></p>
 <dl>
-<dd>
-</dd><dd>The remote PHY to be added</dd></dl>
+<dd>The remote PHY to be added</dd></dl>
 <h2>Description</h2>
 <p>Publishes a SAS remote PHY to the rest of the system.</p>
 <h2>Authors</h2>

@@ -15,11 +15,11 @@ description: "idevicediagnostics – Interact with the diagnostics interface of 
 <p> Interact with the diagnostics interface of a device which allows to retrive all kinds of information including diagnostics data, mobilegestalt data, remote access to the IORegistry and certain commands like restart, shutdown and sleep. Only available for iOS 4 and later. Accessing IORegistry is only supported on iOS 5 and later. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-u, &#8211;udid UDID</code></dt>
+<dt><code>-u, --udid UDID</code></dt>
 <dd> target specific device by its 40-digit device UDID.</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> enable communication debugging.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> prints usage information. </dd>
 </dl>
 <h2>COMMANDS</h2>
@@ -30,7 +30,7 @@ description: "idevicediagnostics – Interact with the diagnostics interface of 
 <dd> print values of mobilegestalt keys passed as arguments after the command and seperated by a space.</dd>
 <dt><code>ioreg [PLANE]</code></dt>
 <dd> print IORegistry of device, optionally by PLANE like &quot;IODeviceTree&quot;, &quot;IOPower&quot;<br/>
-&nbsp;<wbr>or&nbsp;<wbr>&quot;IOService&quot;. Only available on iOS 5 and later.</dd>
+&nbsp;or&nbsp;&quot;IOService&quot;. Only available on iOS 5 and later.</dd>
 <dt><code>shutdown</code></dt>
 <dd> shutdown device</dd>
 <dt><code>restart</code></dt>

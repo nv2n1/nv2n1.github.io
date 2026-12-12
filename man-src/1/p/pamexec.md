@@ -18,7 +18,7 @@ description: "pamexec – Execute a shell command on each image in a Netpbm imag
 <h2>DESCRIPTION</h2>
 <p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
 <p> <code>pamexec</code> reads a Netpbm image stream as input. For each image, it runs a specified shell command and supplies the image to it as Standard Input (with a pipe). </p>
-<p> <i>netpbmfile</i> is the file name of the input file, or <code>&#8211;</code> to indicate Standard Input. The default is Standard Input. </p>
+<p> <i>netpbmfile</i> is the file name of the input file, or <code>--</code> to indicate Standard Input. The default is Standard Input. </p>
 <p> Many Netpbm programs understand multimage Netpbm streams themselves, so you don&#8217;t need to use <code>pamexec</code> to run the program on the images in the stream. Ideally, all Netpbm programs would have that capability, but multi-image streams are a relatively recent invention, so older Netpbm programs just process the first image in the stream and then stop. Even recently written Netpbm programs work that way, since the authors aren&#8217;t aware of the multi-image possibility. </p>
 <p> Another way to process a multi-image stream is to use <code>pamsplit</code> to explode it into multiple files, one image per file. You can then process those files. </p>
 <p> To run your command on a subset of the images in the stream, use <code>pampick</code> to select the desired images from the input stream and pipe the result to <code>pamexec</code>. </p>

@@ -18,4 +18,4 @@ description: "mlx4dv – Direct verbs for mlx4 devices This is low level access 
 <h2>Authors</h2>
 <dl>
 <dt>Maor Gottlieb &lt;maorg [at] mellanox.com&gt;</dt>
-<dd></dd></dl>
+</dl>

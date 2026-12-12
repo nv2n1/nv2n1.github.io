@@ -15,31 +15,31 @@ description: "expresso – A JavaScript TDD framework written for Node.js"
 <p> Expresso is a JavaScript test-driven development (TDD) framework written for Node.js. Expresso is extremely fast, and is packed with features including additional assertion methods and code coverage reporting.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-g</code>, <code>&#8211;growl</code></dt>
+<dt><code>-g</code>, <code>--growl</code></dt>
 <dd> Enable growl notifications</dd>
-<dt><code>-c</code>, <code>&#8211;coverage</code></dt>
+<dt><code>-c</code>, <code>--coverage</code></dt>
 <dd> Generate and report test coverage</dd>
-<dt><code>-j</code>, <code>&#8211;json</code> PATH</dt>
-<dd> Used in conjunction with <code>&#8211;coverage</code>, ouput JSON coverage to PATH</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-j</code>, <code>--json</code> PATH</dt>
+<dd> Used in conjunction with <code>--coverage</code>, ouput JSON coverage to PATH</dd>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Suppress coverage report if 100%</dd>
-<dt><code>-t</code>, <code>&#8211;timeout</code> MS</dt>
+<dt><code>-t</code>, <code>--timeout</code> MS</dt>
 <dd> Timeout in milliseconds, defaults to 2000</dd>
-<dt><code>-r</code>, <code>&#8211;require</code> PATH</dt>
+<dt><code>-r</code>, <code>--require</code> PATH</dt>
 <dd> Require the given module path</dd>
-<dt><code>-o</code>, <code>&#8211;only</code> TESTS</dt>
+<dt><code>-o</code>, <code>--only</code> TESTS</dt>
 <dd> Execute only the comma sperated TESTS (can be set several times)</dd>
-<dt><code>-m</code>, <code>&#8211;match</code> EXP</dt>
+<dt><code>-m</code>, <code>--match</code> EXP</dt>
 <dd> Execute only tests matching a given regular expression (can be set several times)</dd>
-<dt><code>-p</code>, <code>&#8211;port</code> NUM</dt>
+<dt><code>-p</code>, <code>--port</code> NUM</dt>
 <dd> Port number for test servers, starts at 5555</dd>
-<dt><code>-s</code>, <code>&#8211;serial</code></dt>
+<dt><code>-s</code>, <code>--serial</code></dt>
 <dd> Execute tests serially</dd>
-<dt><code>-b</code>, <code>&#8211;boring</code></dt>
+<dt><code>-b</code>, <code>--boring</code></dt>
 <dd> Suppress ansi-escape colors</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Output version number</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display help information</dd></dl>
 <h2>AUTHORS</h2>
 <p> The main author of expresso is TJ Holowaychuk &lt;<code>tj [at] vision-media.ca</code>&gt;. For a more complete list of contributors, see the GitHub page at &lt;<code><a rel="nofollow" href="https://github.com/visionmedia/expresso">https://github.com/visionmedia/expresso</a></code>&gt;</p>

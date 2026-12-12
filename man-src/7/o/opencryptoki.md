@@ -15,9 +15,6 @@ description: "openCryptoki – A PKCS#11 implementation."
 <h2>See Also</h2>
 <dl>
 <dt><code><a href="/docs/linux/man/8-pkcsslotd/">pkcsslotd</a></code>(8),</dt>
-<dd>
-</dd><dt><code><a href="/docs/linux/man/1-pkcsconf/">pkcsconf</a></code>(1),</dt>
-<dd>
-</dd><dt><code><a href="/docs/linux/man/5-opencryptoki-conf/">opencryptoki.conf</a></code>(5).</dt>
-<dd>
-</dd></dl>
+<dt><code><a href="/docs/linux/man/1-pkcsconf/">pkcsconf</a></code>(1),</dt>
+<dt><code><a href="/docs/linux/man/5-opencryptoki-conf/">opencryptoki.conf</a></code>(5).</dt>
+</dl>

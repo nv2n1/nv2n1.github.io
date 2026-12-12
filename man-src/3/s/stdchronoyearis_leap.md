@@ -4,6 +4,7 @@ name: "stdchronoyearis_leap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoyearis_leap/"
+description: "std::chrono::year::is_leap - std::chrono::year::is_leap"
 ---
 
 std::chrono::year::is_leap - std::chrono::year::is_leap

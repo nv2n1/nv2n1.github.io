@@ -13,8 +13,7 @@ description: "ata_qc_complete_multiple – Complete multiple qcs successfully"
 <h2>Arguments</h2>
 <p><i>ap</i></p>
 <dl>
-<dd>
-</dd><dd>port in question</dd></dl>
+<dd>port in question</dd></dl>
 <p> <i>qc_active</i></p>
 <dl>
 <dd>new qc_active mask</dd></dl>

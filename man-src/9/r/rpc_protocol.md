@@ -4,6 +4,7 @@ name: "rpc_protocol"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_protocol/"
+description: "rpc_protocol - Get transport protocol number for an RPC client"
 ---
 
 rpc_protocol - Get transport protocol number for an RPC client
@@ -15,7 +16,7 @@ rpc_protocol - Get transport protocol number for an RPC client
 <h2>Arguments</h2>
 
 <i>clnt</i>
-<dl><dd></dd><dd>RPC client to query</dd></dl>
+<dl><dd>RPC client to query</dd></dl>
 
 <h2>Copyright</h2>
 

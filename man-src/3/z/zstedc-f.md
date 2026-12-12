@@ -29,7 +29,7 @@ description: "zstedc.f –"
  which subtract like the Cray X-MP, Cray Y-MP, Cray C-90, or Cray-2.
  It could conceivably fail on hexadecimal or decimal machines
  without guard digits, but we know of none. See DLAED3 for details.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>COMPZ</i> </dd>
@@ -127,7 +127,7 @@ description: "zstedc.f –"
  &gt; 0: The algorithm failed to compute an eigenvalue while
  working on the submatrix lying in rows and columns
  INFO/(N+1) through mod(INFO,N+1).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

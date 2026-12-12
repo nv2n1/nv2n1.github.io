@@ -12,15 +12,15 @@ description: "CMCIClientFT.setProperty() – Set a named property value of an in
 <pre><code>#include &lt;cmci.h&gt;</code>
 <code>CMPIStatus</code>
 <code>CMCIClientFT.setProperty</code><i>(CMCIClient*</i><code>cl,</code>
-<br>
+<br/>
 <code>CMPIObjectPath*</code><i>op,</i>
-<br>
+<br/>
 <code>const</code><i>char*</i><code>name,</code>
-<br>
+<br/>
 <code>CMPIValue*</code><i>value,</i>
-<br>
+<br/>
 <code>CMPIType</code><i>type);</i>
-<br></pre>
+<br/></pre>
 <h2>Description</h2>
 <p>Set the named property value of an instance identified by reference <i>op</i>. </p>
 <p> Arguments are the client object pointer <i>cl</i>, an ObjectPath object pointer <i>op</i> with the namespace and classname to identify the instance, a pointer to a string with the property name to set in <i>name</i>, a pointer to the CMPIValue with the value to set in <i>value</i>, and <i>rc</i> which returns the operation status (suppressed when NULL). </p>

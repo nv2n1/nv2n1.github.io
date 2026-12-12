@@ -4,6 +4,7 @@ name: "ncl_curvd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_curvd/"
+description: "CURVD - derivatives for 1D functions."
 ---
 
 CURVD - derivatives for 1D functions.

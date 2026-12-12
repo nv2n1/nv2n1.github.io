@@ -10,10 +10,9 @@ description: "amreport – generate a formatted output of statistics for an Aman
 <p>amreport &#8211; generate a formatted output of statistics for an Amanda run</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amreport</code> [<code>-o</code>&nbsp;<wbr><i>configoption</i>&#8230;] [(1)&nbsp;<wbr><i>command-line options</i> | (2)&nbsp;<wbr><i>script options</i>] [<i>config</i>]</dt>
-<dd>
-</dd><dt> (1)&nbsp;<wbr>[&#8211;log=<i>logfile</i>] [&#8211;ps=<i>filename</i>] [&#8211;text=<i>filename</i>] [&#8211;xml=<i>filename</i>] [&#8211;print=<i>printer</i>] [&#8211;mail-text=<i>recipient</i>]</dt>
-<dt> (2)&nbsp;<wbr>[-i] [-M&nbsp;<wbr><i>address</i>] [-l&nbsp;<wbr><i>logfile</i>] [-f&nbsp;<wbr><i>outputfile</i>] [-p&nbsp;<wbr><i>postscriptfile</i>] [&#8211;from-amdump]</dt></dl>
+<dt> <code>amreport</code> [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] [(1)&nbsp;<i>command-line options</i> | (2)&nbsp;<i>script options</i>] [<i>config</i>]</dt>
+<dt> (1)&nbsp;[&#8211;log=<i>logfile</i>] [&#8211;ps=<i>filename</i>] [&#8211;text=<i>filename</i>] [&#8211;xml=<i>filename</i>] [&#8211;print=<i>printer</i>] [&#8211;mail-text=<i>recipient</i>]</dt>
+<dt> (2)&nbsp;[-i] [-M&nbsp;<i>address</i>] [-l&nbsp;<i>logfile</i>] [-f&nbsp;<i>outputfile</i>] [-p&nbsp;<i>postscriptfile</i>] [&#8211;from-amdump]</dt></dl>
 <h2>Description</h2>
 <p><code>Amreport</code></p>
 <dd>generates a summary report of an Amanda backup run. </dd>
@@ -28,22 +27,22 @@ description: "amreport – generate a formatted output of statistics for an Aman
 <p> Amreport operates in two distinct modes. Command-line mode is intended for use by an administrator from the command line, and uses long command-line options for clarity. Script mode is intended for use from scripts such as amdump, and has a lot of non-obvious default behaviors to suit that need. </p>
 <p> Unless a script-mode option is given, amreport defaults to command-line mode. If no options are given, amreport writes a report for the most recent logfile to stdout.</p>
 <h3>Command-Line Mode Options</h3>
-<p><code>&#8211;log=</code><i>logfile</i></p>
+<p><code>--log=</code><i>logfile</i></p>
 <dl>
 <dd>Use this logfile as the basis for the report. If this option is given, then the report is a &quot;historical&quot; report and will not include current state from e.g., holding disk and curinfo. If this option is not specified, then the most recent logfile will be used.</dd></dl>
-<p> <code>&#8211;ps=</code><i>filename</i></p>
+<p> <code>--ps=</code><i>filename</i></p>
 <dl>
 <dd>Write a postscript label to <i>filename</i>. See &quot;LABEL PRINTING&quot; below. If filename is not specified, then the label is written to stdout.</dd></dl>
-<p> <code>&#8211;text=</code><i>filename</i></p>
+<p> <code>--text=</code><i>filename</i></p>
 <dl>
 <dd>Write a human-readable text report to <i>filename</i>. If filename is not specified, then the report is written to stdout.</dd></dl>
-<p> <code>&#8211;xml=</code><i>filename</i></p>
+<p> <code>--xml=</code><i>filename</i></p>
 <dl>
 <dd>Write an XML-formatted report to <i>filename</i>. If filename is not specified, then the report is written to stdout.</dd></dl>
-<p> <code>&#8211;print=</code><i>printer</i></p>
+<p> <code>--print=</code><i>printer</i></p>
 <dl>
 <dd>Pipe a postscript label to <code>lp</code> or <code>lpr</code>, specifying the given <i>printer</i>. If the printer is not specified, uses the default from the Amanda configuration, or the system default printer.</dd></dl>
-<p> <code>&#8211;mail-text=</code><i>recipient</i></p>
+<p> <code>--mail-text=</code><i>recipient</i></p>
 <dl>
 <dd>Send a human-readable text report to the given <i>recipient</i> via the mailer specified in the Amanda configuration. If the recipient is not specified, this uses the <i>mailto</i> from the Amanda configuration.</dd></dl>
 <h3>Script Mode Options</h3>
@@ -62,7 +61,7 @@ description: "amreport – generate a formatted output of statistics for an Aman
 <p> <code>-p</code> <i>postscriptfile</i></p>
 <dl>
 <dd>Send the postscript output to the file <i>postscriptfile</i> instead of to the <code><a href="/docs/linux/man/1-lpr/">lpr</a></code>(1) command. This option has an effect only if the <i>lbl-templ</i> directive is specified in amanda.conf.</dd></dl>
-<p> <code>&#8211;from-amdump</code></p>
+<p> <code>--from-amdump</code></p>
 <dl>
 <dd>Force script mode. Has no other effect.</dd></dl>
 <h2>Text Report Format</h2>

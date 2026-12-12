@@ -5,6 +5,7 @@ name: "perl5242delta"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perl5242delta/"
+description: "perl5242delta - what is new for perl v5.24.2"
 ---
 
 perl5242delta - what is new for perl v5.24.2 
@@ -78,14 +79,8 @@ perl5242delta - what is new for perl v5.24.2
 
 
 <dt><a HREF="#lbAG">Modules and Pragmata</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAI">Selected Bug Fixes</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAJ">Acknowledgements</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAK">Reporting Bugs</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAL">SEE ALSO</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAI">Selected Bug Fixes</a>
+</dt><dt><a HREF="#lbAJ">Acknowledgements</a>
+</dt><dt><a HREF="#lbAK">Reporting Bugs</a>
+</dt><dt><a HREF="#lbAL">SEE ALSO</a>
+</dt></dl>

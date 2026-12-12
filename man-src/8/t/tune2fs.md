@@ -24,8 +24,7 @@ description: "tune2fs – adjust tunable file system parameters on ext2/ext3/ext
 <dt><code>-e</code><i> error-behavior</i></dt>
 <dd>Change the behavior of the kernel code when errors are detected. In all cases, a file system error will cause <code><a href="/docs/linux/man/8-e2fsck/">e2fsck</a></code>(8) to check the file system on the next boot. <i>error-behavior</i> can be one of the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>continue</code></dt>
 <dd>Continue normal execution.</dd>
 <dt><code>remount-ro</code></dt>
@@ -36,8 +35,7 @@ description: "tune2fs – adjust tunable file system parameters on ext2/ext3/ext
 <dt><code>-E</code><i> extended-options</i></dt>
 <dd>Set extended options for the file system. Extended options are comma separated, and may take an argument using the equals (&#8216;=&#8217;) sign. The following extended options are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>clear_mmp</code></dt>
 <dd>Reset the MMP block (if any) back to the clean state. Use only if absolutely certain the device is not currently mounted or being fscked, or major file system corruption can result. Needs &#8216;-f&#8217;.</dd>
 <dt><code>mmp_update_interval=</code><i>interval</i></dt>
@@ -82,8 +80,7 @@ description: "tune2fs – adjust tunable file system parameters on ext2/ext3/ext
 <dt><code>-J</code> journal-options</dt>
 <dd>Override the default ext3 journal parameters. Journal options are comma separated, and may take an argument using the equals (&#8216;=&#8217;) sign. The following journal options are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>size=</code><i>journal-size</i></dt>
 <dd>Create a journal stored in the file system of size <i>journal-size</i> megabytes. The size of the journal must be at least 1024 file system blocks (i.e., 1MB if using 1k blocks, 4MB if using 4k blocks, etc.) and may be no more than 10,240,000 file system blocks. There must be enough free space in the file system to create a journal of that size.</dd>
 <dt><code>fast_commit_size=</code><i>fast-commit-size</i></dt>
@@ -110,8 +107,7 @@ description: "tune2fs – adjust tunable file system parameters on ext2/ext3/ext
 <dd>More than one mount option can be cleared or set by separating features with commas. Mount options prefixed with a caret character (&#8216;^&#8217;) will be cleared in the file system&#8217;s superblock; mount options without a prefix character or prefixed with a plus character (&#8216;+&#8217;) will be added to the file system.</dd>
 <dd>The following mount options can be set or cleared using <code>tune2fs</code>:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>debug</code></dt>
 <dd>Enable debugging code for this file system.</dd>
 <dt><code>bsdgroups</code></dt>
@@ -141,8 +137,7 @@ description: "tune2fs – adjust tunable file system parameters on ext2/ext3/ext
 <dd>Set or clear the indicated file system features (options) in the file system. More than one file system feature can be cleared or set by separating features with commas. File System features prefixed with a caret character (&#8216;^&#8217;) will be cleared in the file system&#8217;s superblock; file system features without a prefix character or prefixed with a plus character (&#8216;+&#8217;) will be added to the file system. For a detailed description of the file system features, please see the man page <code><a href="/docs/linux/man/5-ext4/">ext4</a></code>(5).</dd>
 <dd>The following file system features can be set or cleared using <code>tune2fs</code>:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>64bit</code></dt>
 <dd>Enable the file system to be larger than 2^32 blocks.</dd>
 <dt><code>casefold</code></dt>
@@ -165,10 +160,8 @@ description: "tune2fs – adjust tunable file system parameters on ext2/ext3/ext
 <dd>Allow bitmaps and inode tables for a block group to be placed anywhere on the storage media. <code>Tune2fs</code> will not reorganize the location of the inode tables and allocation bitmaps, as <code><a href="/docs/linux/man/8-mke2fs/">mke2fs</a></code>(8) will do when it creates a freshly formatted file system with <code>flex_bg</code> enabled.</dd>
 <dt><code>has_journal</code></dt>
 <dd>Use a journal to ensure file system consistency even across unclean shutdowns. Setting the file system feature is equivalent to using the <code>-j</code> option.</dd>
-<dt>
-</dt><dt><code>fast_commit</code></dt>
-<dd>
-</dd><dd>Enable fast commit journaling feature to improve fsync latency.</dd>
+<dt><code>fast_commit</code></dt>
+<dd>Enable fast commit journaling feature to improve fsync latency.</dd>
 <dt><code>large_dir</code></dt>
 <dd>Increase the limit on the number of files per directory. <code>Tune2fs</code> currently only supports setting this file system feature.</dd>
 <dt><code>huge_file</code></dt>
@@ -204,8 +197,7 @@ description: "tune2fs – adjust tunable file system parameters on ext2/ext3/ext
 <dt><code>-Q</code><i> quota-options</i></dt>
 <dd>Sets &#8216;quota&#8217; feature on the superblock and works on the quota files for the given quota type. Quota options could be one or more of the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>[^]usrquota</code></dt>
 <dd>Sets/clears user quota inode in the superblock.</dd>
 <dt><code>[^]grpquota</code></dt>
@@ -220,8 +212,7 @@ description: "tune2fs – adjust tunable file system parameters on ext2/ext3/ext
 <dt><code>-U</code><i> UUID</i></dt>
 <dd>Set the universally unique identifier (UUID) of the file system to <i>UUID</i>. The format of the UUID is a series of hex digits separated by hyphens, like this: &quot;c1b9d5a2-f162-11cf-9ece-0020afc76f16&quot;. The <i>UUID</i> parameter may also be one of the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>clear</i></dt>
 <dd>clear the file system UUID</dd>
 <dt><i>random</i></dt>

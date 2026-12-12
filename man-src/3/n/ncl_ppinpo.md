@@ -4,6 +4,7 @@ name: "ncl_ppinpo"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ppinpo/"
+description: "PPINPO - generates and returns the boundary of the \"intersection\" polygon, which consists of all points that are inside both the clip polygon and the..."
 ---
 
 PPINPO - generates and returns the boundary of the &quot;intersection&quot; polygon, which consists of all points that are inside both the clip polygon and the subject polygon.

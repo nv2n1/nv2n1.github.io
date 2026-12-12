@@ -4,6 +4,7 @@ name: "ida_init"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ida_init/"
+description: "ida_init - initialize ida handle"
 ---
 
 ida_init - initialize ida handle
@@ -15,7 +16,7 @@ ida_init - initialize ida handle
 <h2>Arguments</h2>
 
 <i>ida</i>
-<dl><dd></dd><dd>ida handle</dd></dl>
+<dl><dd>ida handle</dd></dl>
 
 <h2>Description</h2>
 

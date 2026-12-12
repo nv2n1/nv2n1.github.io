@@ -40,10 +40,8 @@ description: "Tspi_TPM_GetAuditDigest – retrieve the audit digest."
 <p><code>Tspi_TPM_GetAuditDigest</code> returns TSS_SUCCESS on success, otherwise one of the following values are returned:</p>
 <dl COMPACT>
 <dt>TSS_E_INVALID_HANDLE</dt>
-<dd>
-</dd><dt>TSS_E_BAD_PARAMETER</dt>
-<dd>
-</dd><dt>TSS_E_INTERNAL_ERROR &#8211; An error occurred internal to the TSS.</dt>
-<dd></dd></dl>
+<dt>TSS_E_BAD_PARAMETER</dt>
+<dt>TSS_E_INTERNAL_ERROR &#8211; An error occurred internal to the TSS.</dt>
+</dl>
 <h2>Conforming To</h2>
 <p><code>Tspi_TPM_GetAuditDigest</code> conforms to the Trusted Computing Group Software Specification Version 1.2</p>

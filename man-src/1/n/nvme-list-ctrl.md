@@ -5,6 +5,7 @@ name: "nvme-list-ctrl"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-list-ctrl/"
+description: "nvme-list-ctrl - Send NVMe Identify List Controllers, return result and structure"
 ---
 
 nvme-list-ctrl - Send NVMe Identify List Controllers, return result and structure 
@@ -33,14 +34,12 @@ OPTIONS
 
  -c &lt;cntid&gt;, --cntid=&lt;cntid&gt;
 <dl>
-<dt>
-</dt><dd> Retrieve the identify list structure starting with the given controller id.</dd></dl>
+<dd> Retrieve the identify list structure starting with the given controller id.</dd></dl>
  
 
  -n &lt;nsid&gt;, --namespace-id=&lt;nsid&gt;
 <dl>
-<dt>
-</dt><dd> If provided, will request the controllers attached to the specified namespace. If no namespace is given, or set to 0, the command requests the controller list for the entire subsystem, whether or not they are attached to namespace(s).</dd></dl>
+<dd> If provided, will request the controllers attached to the specified namespace. If no namespace is given, or set to 0, the command requests the controller list for the entire subsystem, whether or not they are attached to namespace(s).</dd></dl>
 
 <h2>EXAMPLES</h2>
 

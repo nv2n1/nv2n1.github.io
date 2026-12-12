@@ -22,7 +22,7 @@ xcb_glx_get_minmax_cookie_t xcb_glx_get_minmax(xcb_connection_t *conn, xcb_glx_c
 } <code>xcb_glx_get_minmax_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_glx_get_minmax_reply_t *<code>xcb_glx_get_minmax_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_glx_get_minmax_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_glx_get_minmax_reply_t *<code>xcb_glx_get_minmax_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_glx_get_minmax_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>uint8_t *<code>xcb_glx_get_minmax_data</code>(const xcb_glx_get_minmax_request_t *<i>reply</i>);</dd>

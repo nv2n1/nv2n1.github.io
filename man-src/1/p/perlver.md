@@ -5,6 +5,7 @@ name: "perlver"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlver/"
+description: "perlver - The Perl Minimum Version Analyzer"
 ---
 
 perlver - The Perl Minimum Version Analyzer 

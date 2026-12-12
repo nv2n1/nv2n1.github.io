@@ -34,11 +34,11 @@ long get_avphys_pages(void);
 <p> The following example shows how <code>get_phys_pages</code>() and <code>get_avphys_pages</code>() can be used. </p>
 <p> #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;sys/sysinfo.h&gt; </p>
 <p> int main(int argc, char *argv[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;This system has&nbsp;%ld pages of physical memory and&nbsp;&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&quot;%ld pages of physical memory available.
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;This system has&nbsp;%ld pages of physical memory and&nbsp;&quot;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;%ld pages of physical memory available.
 &quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;get_phys_pages(), get_avphys_pages());<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;get_phys_pages(), get_avphys_pages());<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-sysconf/">sysconf</a></code>(3)</p>
 <h2>COLOPHON</h2>

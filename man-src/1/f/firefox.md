@@ -15,13 +15,13 @@ description: "firefox – a free and open source web browser from Mozilla"
 <p> See <a rel="nofollow" href="http://support.mozilla.com/">http://support.mozilla.com/</a> for help using the browser. This manpage only describes how to run it. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Prints the command line options.</dd>
-<dt><code>-g, &#8211;debug</code></dt>
+<dt><code>-g, --debug</code></dt>
 <dd> Starts <code>firefox</code> in a debugger.</dd>
-<dt><code>-d, &#8211;debugger</code></dt>
+<dt><code>-d, --debugger</code></dt>
 <dd> Specify the debugger in which to start <code>firefox</code>. The default is gdb. Used in conjunction with <code>-g</code>.</dd>
-<dt><code>-a, &#8211;debugger-args</code></dt>
+<dt><code>-a, --debugger-args</code></dt>
 <dd> Specify arguments to pass to the debugger. Used in conjunction with <code>-g</code>.</dd>
 <dt><code>-no-remote</code></dt>
 <dd> Don&#8217;t connect to any other running instances of <code>firefox</code>. Use this if you want to run <code>firefox</code> in an entirely new process. By default, <code>firefox</code> will delegate a command to an already running instance.</dd>

@@ -13,8 +13,7 @@ description: "crypto_blkcipher_set_iv – set IV for cipher"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>cipher handle</dd></dl>
+<dd>cipher handle</dd></dl>
 <p> <i>src</i></p>
 <dl>
 <dd>buffer holding the IV</dd></dl>

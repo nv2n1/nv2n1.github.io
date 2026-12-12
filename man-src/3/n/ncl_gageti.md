@@ -4,6 +4,7 @@ name: "ncl_gageti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gageti/"
+description: "GAGETI - Retrieves the integer value of an internal parameter of Gridall."
 ---
 
 GAGETI - Retrieves the integer value of an internal parameter of Gridall. 

@@ -4,6 +4,7 @@ name: "blk_queue_bounce_limit"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_queue_bounce_limit/"
+description: "blk_queue_bounce_limit - set bounce buffer limit for queue"
 ---
 
 blk_queue_bounce_limit - set bounce buffer limit for queue
@@ -15,7 +16,7 @@ blk_queue_bounce_limit - set bounce buffer limit for queue
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>the request queue for the device</dd></dl>
+<dl><dd>the request queue for the device</dd></dl>
  
 
  <i>max_addr</i>

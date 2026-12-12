@@ -51,7 +51,7 @@ description: "blkiomon – monitor block device I/O based o blktrace data"
 <dd>Print program version.</dd></dl>
 <h2>Examples</h2>
 <p>To get I/O statistics for /dev/sdw every 10 seconds for a period of one hour, use the following command:<br/>
-&nbsp;<wbr>%&nbsp;<wbr>blktrace&nbsp;<wbr>/dev/sdw -a issue -a complete -w 3600 -o &#8211; | blkiomon -I 10 -h &#8211; </p>
+&nbsp;%&nbsp;blktrace&nbsp;/dev/sdw -a issue -a complete -w 3600 -o &#8211; | blkiomon -I 10 -h &#8211; </p>
 <h2>Authors</h2>
 <p>blkiomon and this man page were written by Martin Peschke.</p>
 <h2>Reporting Bugs</h2>

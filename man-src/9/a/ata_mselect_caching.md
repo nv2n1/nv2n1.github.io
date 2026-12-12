@@ -13,8 +13,7 @@ description: "ata_mselect_caching – Simulate MODE SELECT for caching info page
 <h2>Arguments</h2>
 <p><i>qc</i></p>
 <dl>
-<dd>
-</dd><dd>Storage for translated ATA taskfile</dd></dl>
+<dd>Storage for translated ATA taskfile</dd></dl>
 <p> <i>buf</i></p>
 <dl>
 <dd>input buffer</dd></dl>

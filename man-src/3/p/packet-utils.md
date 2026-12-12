@@ -56,8 +56,7 @@ Display RPC string</pre>
 <h3>bitmap_dict(unpack, bitmap, func_map, name_map=None)</h3>
 <p>Returns a dictionary where the key is the bit number given by bitmap and the value is the decoded value by evaluating the function used for that specific bit number </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>unpack:</code></dt>
 <dd>Unpack object</dd>
 <dt><code>bitmap:</code></dt>

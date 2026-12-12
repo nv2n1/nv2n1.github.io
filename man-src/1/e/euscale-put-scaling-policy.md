@@ -22,30 +22,29 @@ description: "euscale-put-scaling-policy – Create or update an auto-scaling gr
 <dd> name of the policy to create or update (required)</dd></dl>
 <h3>optional arguments:</h3>
 <dl>
-<dt><code>-g</code> ASGROUP, <code>&#8211;auto-scaling-group</code> ASGROUP</dt>
+<dt><code>-g</code> ASGROUP, <code>--auto-scaling-group</code> ASGROUP</dt>
 <dd> name of the auto-scaling group the policy is associated with (required)</dd>
-<dt><code>-a</code> SCALE, <code>&#8211;adjustment</code> SCALE</dt>
+<dt><code>-a</code> SCALE, <code>--adjustment</code> SCALE</dt>
 <dd> amount to scale the group&#8217;s capacity of the group. Use a negative value, as in &quot;&#8211;adjustment=-1&quot;, to decrease capacity. (required)</dd>
-<dt><code>-t</code> {ChangeInCapacity,ExactCapacity,PercentChangeInCapacity}, <code>&#8211;type</code> {ChangeInCapacity,ExactCapacity,PercentChangeInCapacity}</dt>
+<dt><code>-t</code> {ChangeInCapacity,ExactCapacity,PercentChangeInCapacity}, <code>--type</code> {ChangeInCapacity,ExactCapacity,PercentChangeInCapacity}</dt>
 <dd> whether the adjustment is the new desired size or an increment to the group&#8217;s current capacity. An increment can either be a fixed number or a percentage of current capacity. (required)</dd>
-<dt><code>&#8211;cooldown</code> SECONDS</dt>
+<dt><code>--cooldown</code> SECONDS</dt>
 <dd> waiting period after successful auto-scaling activities during which later auto-scaling activities will not execute</dd>
-<dt><code>-s</code> PERCENT, <code>&#8211;min-adjustment-step</code> PERCENT</dt>
+<dt><code>-s</code> PERCENT, <code>--min-adjustment-step</code> PERCENT</dt>
 <dd> for a PercentChangeInCapacity type policy, guarantee that this policy will change the group&#8217;s desired capacity by at least this much</dd>
-<dt><code>-U</code> URL, <code>&#8211;url</code> URL</dt>
+<dt><code>-U</code> URL, <code>--url</code> URL</dt>
 <dd> auto-scaling service endpoint URL</dd>
-<dt><code>&#8211;region</code> USER [at] REGION</dt>
+<dt><code>--region</code> USER [at] REGION</dt>
 <dd> region and/or user names to search when looking up config file data</dd>
-<dt> <code>-I</code> KEY_ID, <code>&#8211;access-key-id</code> KEY_ID</dt>
-<dt> <code>-S</code> KEY, <code>&#8211;secret-key</code> KEY</dt>
-<dt> <code>&#8211;security-token</code> TOKEN</dt>
-<dt><code>&#8211;debug</code></dt>
-<dd>
-</dd><dd>show debugging output</dd>
-<dt><code>&#8211;debugger</code></dt>
+<dt> <code>-I</code> KEY_ID, <code>--access-key-id</code> KEY_ID</dt>
+<dt> <code>-S</code> KEY, <code>--secret-key</code> KEY</dt>
+<dt> <code>--security-token</code> TOKEN</dt>
+<dt><code>--debug</code></dt>
+<dd>show debugging output</dd>
+<dt><code>--debugger</code></dt>
 <dd> launch interactive debugger on error</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show the program&#8217;s version and exit</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> show this help message and exit </dd>
 </dl>

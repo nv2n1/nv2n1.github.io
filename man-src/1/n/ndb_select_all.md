@@ -17,75 +17,58 @@ description: "ndb_select_all – print rows from an NDB table"
 <dd>prints all rows from an NDB table to stdout. </dd>
 <p> <code>Usage</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ndb_select_all -c <i>connect_string</i> <i>tbl_name</i> -d <i>db_name</i> [&gt; <i>file_name</i>]
 </pre>
 </dd></dl>
 <p> <code>Additional Options</code>: </p>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;lock=</code><i>lock_type</i>, <code>-l </code><i>lock_type</i> </dd>
+<dd> * <code>--lock=</code><i>lock_type</i>, <code>-l </code><i>lock_type</i> </dd>
 <p> Employs a lock when reading the table. Possible values for <i>lock_type</i> are: </p>
 <dl>
-<dt>
-</dt><dd> * 0: Read lock</dd></dl>
+<dd> * 0: Read lock</dd></dl>
 <dl>
-<dt>
-</dt><dd> * 1: Read lock with hold</dd></dl>
+<dd> * 1: Read lock with hold</dd></dl>
 <dl>
-<dt>
-</dt><dd> * 2: Exclusive read lock</dd></dl>
+<dd> * 2: Exclusive read lock</dd></dl>
 <dl>
-<dt>
-</dt><dd> There is no default value for this option.</dd></dl>
+<dd> There is no default value for this option.</dd></dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;order=</code><i>index_name</i>, <code>-o </code><i>index_name</i> </dd>
+<dd> * <code>--order=</code><i>index_name</i>, <code>-o </code><i>index_name</i> </dd>
 <p> Orders the output according to the index named <i>index_name</i>. Note that this is the name of an index, not of a column, and that the index must have been explicitly named when created.</dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;descending</code>, <code>-z</code> </dd>
-<p> Sorts the output in descending order. This option can be used only in conjunction with the <code>-o</code> (<code>&#8211;order</code>) option.</dl>
+<dd> * <code>--descending</code>, <code>-z</code> </dd>
+<p> Sorts the output in descending order. This option can be used only in conjunction with the <code>-o</code> (<code>--order</code>) option.</dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;header=FALSE</code> </dd>
+<dd> * <code>--header=FALSE</code> </dd>
 <p> Excludes column headers from the output.</dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;useHexFormat</code> <code>-x</code> </dd>
+<dd> * <code>--useHexFormat</code> <code>-x</code> </dd>
 <p> Causes all numeric values to be displayed in hexadecimal format. This does not affect the output of numerals contained in strings or datetime values.</dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;delimiter=</code><i>character</i>, <code>-D </code><i>character</i> </dd>
+<dd> * <code>--delimiter=</code><i>character</i>, <code>-D </code><i>character</i> </dd>
 <p> Causes the <i>character</i> to be used as a column delimiter. Only table data columns are separated by this delimiter. </p>
 <p> The default delimiter is the tab character.</dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;disk</code> </dd>
+<dd> * <code>--disk</code> </dd>
 <p> Adds a disk reference column to the output. The column is nonempty only for Disk Data tables having nonindexed columns.</dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;rowid</code> </dd>
+<dd> * <code>--rowid</code> </dd>
 <p> Adds a ROWID column providing information about the fragments in which rows are stored.</dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;gci</code> </dd>
+<dd> * <code>--gci</code> </dd>
 <p> Adds a column to the output showing the global checkpoint at which each row was last updated. See Section 17.1, lqMySQL Cluster Overviewrq, and Section 17.5.4.2, lqMySQL Cluster Log Eventsrq, for more information about checkpoints.</dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;tupscan</code>, <code>-t</code> </dd>
+<dd> * <code>--tupscan</code>, <code>-t</code> </dd>
 <p> Scan the table in the order of the tuples.</dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;nodata</code> </dd>
+<dd> * <code>--nodata</code> </dd>
 <p> Causes any table data to be omitted.</dl>
 <p> <code>Sample Output</code>: </p>
 <p> Output from a MySQL SELECT statement: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 mysql &gt; SELECT *FROM ctest1.fish;
 + -- --+-- -- -- -- -- -+ | id | name |
@@ -100,14 +83,12 @@ mysql &gt; SELECT *FROM ctest1.fish;
 </dd></dl>
 <p> Output from the equivalent invocation of <code>ndb_select_all</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 shell &gt;./ ndb_select_all &#8211; c localhost fish &#8211; d ctest1 id name 3 [shark] 6 [puffer] 2 [tuna] 4 [manta ray] 5 [grouper] 1 [guppy] 6 rows returned NDBT_ProgramExit : 0 &#8211; OK
 </dd></dl>
 <p> Note that all string values are enclosed by square brackets (lq[&#8230;]rq) in the output of <code>ndb_select_all</code>. For a further example, consider the table created and populated as shown here: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 CREATE TABLE dogs(<br/>
     id INT(11) NOT NULL AUTO_INCREMENT,<br/>
     name VARCHAR(25) NOT NULL,<br/>
@@ -123,8 +104,7 @@ INSERT INTO dogs VALUES(&#8221;, &#8216;Lassie&#8217;, &#8216;collie&#8217;),<br
 </dd></dl>
 <p> This demonstrates the use of several additional <code>ndb_select_all</code> options: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 shell &gt;./ ndb_select_all - d ctest1 dogs - o ix - z-- gci-- disk GCI id name breed DISK_REF 834461 2 [Scooby - Doo][Great Dane] [m_file_no:0 m_page:98 m_page_idx:0] 834878 4 [Rosscoe][Mutt] [m_file_no:0 m_page:98 m_page_idx:16] 834463 3 [Rin - Tin - Tin][Alsatian] [m_file_no:0 m_page:34 m_page_idx:0] 835657 1 [Lassie][Collie] [m_file_no:0 m_page:66 m_page_idx:0] 4 rows returned NDBT_ProgramExit : 0 - OK
 </code></pre>

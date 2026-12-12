@@ -5,6 +5,7 @@ name: "dd_driver"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dd_driver/"
+description: "dd_driver - Data descriptors globus_xio uses data descriptors to associate meta data with the data being writen or the data read. Data descriptors flow into..."
 ---
 
 dd_driver - Data descriptors globus_xio uses data descriptors to associate meta data with the data being writen or the data read. 

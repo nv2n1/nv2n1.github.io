@@ -19,17 +19,17 @@ description: "ngIRCd – the \"next generation\" IRC daemon"
 <p>The default behavior of <code>ngircd</code> is to read its standard configuration file (see below), to detach from the controlling terminal and to wait for clients. </p>
 <p> You can use these options to modify this default:</p>
 <dl>
-<dt><code>-f</code> <i>file</i>, <code>&#8211;config</code> <i>file</i></dt>
+<dt><code>-f</code> <i>file</i>, <code>--config</code> <i>file</i></dt>
 <dd>Use <i>file</i> as configuration file.</dd>
-<dt><code>-n</code>, <code>&#8211;nodaemon</code></dt>
+<dt><code>-n</code>, <code>--nodaemon</code></dt>
 <dd>Don&#8217;t fork a child and don&#8217;t detach from controlling terminal. All log messages go to the console and you can use CTRL-C to terminate the server.</dd>
-<dt><code>-p</code>, <code>&#8211;passive</code></dt>
+<dt><code>-p</code>, <code>--passive</code></dt>
 <dd>Disable automatic connections to other servers. You can use the IRC command CONNECT later on as IRC Operator to link this ngIRCd to other servers.</dd>
-<dt><code>-t</code>, <code>&#8211;configtest</code></dt>
+<dt><code>-t</code>, <code>--configtest</code></dt>
 <dd>Read, validate and display the configuration; then exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Output version information and exit.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Display a brief help text and exit.</dd></dl>
 <h2>Files</h2>
 <p><i>/etc/ngircd.conf</i></p>
@@ -51,9 +51,9 @@ description: "ngIRCd – the \"next generation\" IRC daemon"
 <p>When ngIRCd is compiled with debug code, that is, its source code has been ./configure&#8217;d with &quot;&#8211;enable-debug&quot; and/or &quot;&#8211;enable-sniffer&quot; (witch enables debug mode automatically as well), you can use two more command line options and two more signals to debug problems with the daemon itself or IRC clients: </p>
 <p> <code>Options:</code></p>
 <dl>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd>Enable debug mode and log extra messages.</dd>
-<dt><code>-s</code>, <code>&#8211;sniffer</code></dt>
+<dt><code>-s</code>, <code>--sniffer</code></dt>
 <dd>Enable IRC protocol sniffer, which logs all sent and received IRC commands to the console/syslog. This option requires that ngIRCd has been ./configure&#8217;d with &quot;&#8211;enable-sniffer&quot; and enables debug mode automatically, too.</dd></dl>
 <p> <code>Signals:</code></p>
 <dl>

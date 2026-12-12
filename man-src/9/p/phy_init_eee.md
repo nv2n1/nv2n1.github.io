@@ -4,6 +4,7 @@ name: "phy_init_eee"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_init_eee/"
+description: "phy_init_eee - init and check the EEE feature"
 ---
 
 phy_init_eee - init and check the EEE feature
@@ -15,7 +16,7 @@ phy_init_eee - init and check the EEE feature
 <h2>Arguments</h2>
 
 <i>phydev</i>
-<dl><dd></dd><dd>target phy_device struct</dd></dl>
+<dl><dd>target phy_device struct</dd></dl>
  
 
  <i>clk_stop_enable</i>

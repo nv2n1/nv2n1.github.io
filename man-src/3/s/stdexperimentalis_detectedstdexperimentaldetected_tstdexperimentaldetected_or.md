@@ -4,6 +4,7 @@ name: "stdexperimentalis_detectedstdexperimentaldetected_tstdexperimentaldetecte
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalis_detectedstdexperimentaldetected_tstdexperimentaldetected_or/"
+description: "std::experimental::is_detected,std::experimental::detected_t,std::experimental::detected_or -..."
 ---
 
 std::experimental::is_detected,std::experimental::detected_t,std::experimental::detected_or - std::experimental::is_detected,std::experimental::detected_t,std::experimental::detected_or
@@ -50,36 +51,36 @@ The alias template is_detected_convertible checks whether detected_t&lt;Op, Args
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;namespace detail { 
-&nbsp;<wbr>&nbsp;template &lt;class Default, class AlwaysVoid, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt;class...&gt; class Op, class... Args&gt; 
-&nbsp;<wbr>&nbsp;struct detector { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using value_t = std::false_type; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using type = Default; 
-&nbsp;<wbr>&nbsp;}; 
+&nbsp;&nbsp;namespace detail { 
+&nbsp;&nbsp;template &lt;class Default, class AlwaysVoid, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template&lt;class...&gt; class Op, class... Args&gt; 
+&nbsp;&nbsp;struct detector { 
+&nbsp;&nbsp;&nbsp;&nbsp;using value_t = std::false_type; 
+&nbsp;&nbsp;&nbsp;&nbsp;using type = Default; 
+&nbsp;&nbsp;}; 
 
  
-&nbsp;<wbr>&nbsp;template &lt;class Default, template&lt;class...&gt; class Op, class... Args&gt; 
-&nbsp;<wbr>&nbsp;struct detector&lt;Default, std::void_t&lt;Op&lt;Args...&gt;&gt;, Op, Args...&gt; { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// Note that std::void_t is a C++17 feature 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using value_t = std::true_type; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using type = Op&lt;Args...&gt;; 
-&nbsp;<wbr>&nbsp;}; 
+&nbsp;&nbsp;template &lt;class Default, template&lt;class...&gt; class Op, class... Args&gt; 
+&nbsp;&nbsp;struct detector&lt;Default, std::void_t&lt;Op&lt;Args...&gt;&gt;, Op, Args...&gt; { 
+&nbsp;&nbsp;&nbsp;&nbsp;// Note that std::void_t is a C++17 feature 
+&nbsp;&nbsp;&nbsp;&nbsp;using value_t = std::true_type; 
+&nbsp;&nbsp;&nbsp;&nbsp;using type = Op&lt;Args...&gt;; 
+&nbsp;&nbsp;}; 
 
  
-&nbsp;<wbr>&nbsp;} // namespace detail 
+&nbsp;&nbsp;} // namespace detail 
 
  
-&nbsp;<wbr>&nbsp;template &lt;template&lt;class...&gt; class Op, class... Args&gt; 
-&nbsp;<wbr>&nbsp;using is_detected = typename detail::detector&lt;nonesuch, void, Op, Args...&gt;::value_t; 
+&nbsp;&nbsp;template &lt;template&lt;class...&gt; class Op, class... Args&gt; 
+&nbsp;&nbsp;using is_detected = typename detail::detector&lt;nonesuch, void, Op, Args...&gt;::value_t; 
 
  
-&nbsp;<wbr>&nbsp;template &lt;template&lt;class...&gt; class Op, class... Args&gt; 
-&nbsp;<wbr>&nbsp;using detected_t = typename detail::detector&lt;nonesuch, void, Op, Args...&gt;::type; 
+&nbsp;&nbsp;template &lt;template&lt;class...&gt; class Op, class... Args&gt; 
+&nbsp;&nbsp;using detected_t = typename detail::detector&lt;nonesuch, void, Op, Args...&gt;::type; 
 
  
-&nbsp;<wbr>&nbsp;template &lt;class Default, template&lt;class...&gt; class Op, class... Args&gt; 
-&nbsp;<wbr>&nbsp;using detected_or = detail::detector&lt;Default, void, Op, Args...&gt;;
+&nbsp;&nbsp;template &lt;class Default, template&lt;class...&gt; class Op, class... Args&gt; 
+&nbsp;&nbsp;using detected_or = detail::detector&lt;Default, void, Op, Args...&gt;;
 
 <h2>Example</h2>
 

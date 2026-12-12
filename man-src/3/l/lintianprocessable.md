@@ -54,8 +54,7 @@ description: "Lintian::Processable — An (abstract) object that Lintian can pro
 <dt>&quot;identifier&quot;</dt>
 <dd>Produces an identifier for this processable. The identifier is based on the type, name, version and architecture of the package.</dd>
 <dt>info</dt>
-<dd>
-</dd><dt>clear_cache</dt>
+<dt>clear_cache</dt>
 <dd>Overrides clear_cache from Lintian::Processable.</dd>
 <dt>remove</dt>
 <dd>Removes all unpacked parts of the package in the lab. Returns a truth value if successful.</dd>

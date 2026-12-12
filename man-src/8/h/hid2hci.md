@@ -14,14 +14,14 @@ description: "hid2hci – Bluetooth HID to HCI mode switching utility"
 <p><code>hid2hci</code> is used to set up switch supported Bluetooth devices into the HCI mode and back.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;mode= [hid, hci]</code></dt>
+<dt><code>--mode= [hid, hci]</code></dt>
 <dd>Sets the mode to switch the device into</dd>
-<dt><code>&#8211;method= [csr, logitech-hid, dell]</code></dt>
+<dt><code>--method= [csr, logitech-hid, dell]</code></dt>
 <dd>Which vendor method to use for switching the device.</dd>
-<dt><code>&#8211;devpath=</code></dt>
+<dt><code>--devpath=</code></dt>
 <dd>Specifies the device path in /sys</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Gives a list of possible options.</dd>
-<dt></dt></dl>
+</dl>
 <h2>Author</h2>
 <dd>Written by Marcel Holtmann &lt;marcel [at] holtmann.org&gt;.</dd>

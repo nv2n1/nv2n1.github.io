@@ -49,8 +49,7 @@ $ <code>ykpersonalize -2 -ochal-resp -ochal-hmac -ohmac-lt64 -a 3031323334353637
 </dt><dd>Commit? (y/n) [n]: y
 $
 </pre>
-</dd><dt>
-</dt><dd>Now, send the NIST test challenge to the YubiKey and verify the result matches the expected :</dd>
+</dd><dd>Now, send the NIST test challenge to the YubiKey and verify the result matches the expected :</dd>
 <dt>
 <pre>
 $ <code>ykchalresp -2 'Sample #2'</code>

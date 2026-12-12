@@ -18,7 +18,7 @@ description: "targetctl – Save and restore configuration of kernel target"
 <p> Removes any existing configuration and replaces it with the configuration described in the file. See <code><a href="/docs/linux/man/5-saveconfig-json/">saveconfig.json</a></code>(5) for more details. If parts of the configuration could not be restored, those parts will be noted in the error output, and the rest of the configuration will still be applied. </p>
 <p> <code>targetctl clear</code> </p>
 <p> Removes any existing configuration from the running kernel target. </p>
-<p> <code>targetctl &#8211;help</code> </p>
+<p> <code>targetctl --help</code> </p>
 <p> Displays usage information.</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-targetcli/">targetcli</a></code>(8), <code><a href="/docs/linux/man/8-targetd/">targetd</a></code>(8), <code><a href="/docs/linux/man/5-saveconfig-json/">saveconfig.json</a></code>(5)</p>

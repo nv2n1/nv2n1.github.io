@@ -19,11 +19,11 @@ description: "echoping_dns – echoping plugin which queries a DNS server"
 <dd> A domain name</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-t, &#8211;type</code></dt>
+<dt><code>-t, --type</code></dt>
 <dd> The type of data requested (NS, A, SOA, etc)</dd>
-<dt><code>&#8211;no-recurse</code></dt>
+<dt><code>--no-recurse</code></dt>
 <dd> Do not request recursive queries</dd>
-<dt><code>&#8211;tcp</code></dt>
+<dt><code>--tcp</code></dt>
 <dd> Use only TCP (&quot;virtual circuit&quot;)</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-echoping/">echoping</a></code>(1),</p>

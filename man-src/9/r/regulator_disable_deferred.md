@@ -13,8 +13,7 @@ description: "regulator_disable_deferred – disable regulator output with delay
 <h2>Arguments</h2>
 <p><i>regulator</i></p>
 <dl>
-<dd>
-</dd><dd>regulator source</dd></dl>
+<dd>regulator source</dd></dl>
 <p> <i>ms</i></p>
 <dl>
 <dd>miliseconds until the regulator is disabled</dd></dl>
@@ -28,7 +27,7 @@ description: "regulator_disable_deferred – disable regulator output with delay
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

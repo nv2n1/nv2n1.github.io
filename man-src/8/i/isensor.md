@@ -59,9 +59,9 @@ description: "ipmiutil_sensor – show Sensor Data Records"
 <dd>Show any Thresholds for each sensor also, in text format.</dd>
 <dt>-u</dt>
 <dd>Set unique threshold values. The values are specified in a string of threshold values. It can be in raw hex characters or in float values. All 6 possible thresholds must be specified, but only the ones that are valid for this sensor will be applied. These values are validated for ordering. For example:<br/>
-&nbsp;<wbr>&nbsp;<wbr>-u 6:5:4:60:65:69&nbsp;<wbr>(float)&nbsp;<wbr>or<br/>
-&nbsp;<wbr>&nbsp;<wbr>-u 0x0605043c4145&nbsp;<wbr>(raw hex)<br/>
-&nbsp;<wbr>would mean 0x06=noncrit_lo, 0x05=crit_lo, 0x04=nonrec_lo, 0x3c=noncrit_hi, 0x41=crit_hi, 0x45=nonrec_hi.</dd>
+&nbsp;&nbsp;-u 6:5:4:60:65:69&nbsp;(float)&nbsp;or<br/>
+&nbsp;&nbsp;-u 0x0605043c4145&nbsp;(raw hex)<br/>
+&nbsp;would mean 0x06=noncrit_lo, 0x05=crit_lo, 0x04=nonrec_lo, 0x3c=noncrit_hi, 0x41=crit_hi, 0x45=nonrec_hi.</dd>
 <dt>-v</dt>
 <dd>Show Verbose output, including volatile thresholds, SDR thresholds, max/min, hysteresis, and BMC_TAM decoding.</dd>
 <dt>-w</dt>

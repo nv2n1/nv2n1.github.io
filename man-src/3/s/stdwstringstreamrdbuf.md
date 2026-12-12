@@ -4,6 +4,7 @@ name: "stdwstringstreamrdbuf"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdwstringstreamrdbuf/"
+description: "std::basic_stringstream::rdbuf - std::basic_stringstream::rdbuf"
 ---
 
 std::basic_stringstream::rdbuf - std::basic_stringstream::rdbuf

@@ -18,7 +18,7 @@ description: "gnutls_global_set_audit_log_function – API function"
 <dd> it is the audit log function</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This is the function to set the audit logging function. This is a function to report important issues, such as possible attacks in the protocol. This is different from <code>gnutls_global_set_log_function()</code> because it will report also session-specific events. The session parameter will be null if there is no corresponding TLS session. </p>
-<p>&nbsp;<wbr><i>gnutls_audit_log_func</i>&nbsp;<wbr>is of the form, void (*gnutls_audit_log_func)( gnutls_session_t, const char*);</p>
+<p>&nbsp;<i>gnutls_audit_log_func</i>&nbsp;is of the form, void (*gnutls_audit_log_func)( gnutls_session_t, const char*);</p>
 <h2>SINCE</h2>
 <p> 3.0</p>
 <h2>REPORTING BUGS</h2>

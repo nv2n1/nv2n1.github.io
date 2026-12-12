@@ -92,12 +92,10 @@ description: "globus_gram_protocol.h – GRAM Protocol API."
 <p> The caller is responsible for freeing the extension when done with it. The quoting rules described in <code>GRAM Protocol</code> must be implemented by the caller in the format string. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attribute</i> Name of the extension attribute<br/>
+<dd> <i>attribute</i> Name of the extension attribute<br/>
  <i>format</i> Printf-style format string used along with the varargs to construct the extension&#8217;s value string.</dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>A</i> new GRAM5 extension structure, or NULL if a malloc error occurred.</dd></dl>
+<dd> <i>A</i> new GRAM5 extension structure, or NULL if a malloc error occurred.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for globus_gram_protocol from the source code. </p>

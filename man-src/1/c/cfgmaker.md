@@ -101,43 +101,43 @@ description: "cfgmaker – Creates mrtg.cfg files (for mrtg-2.17.4)"
 <p> Of special interest may be the last parameter, <code>vers</code>. If you set this to &#8216;2&#8217; then your device will be queried with SNMP version 2 requests. This allows you to poll the 64 bit traffic counters in the device and will thus work much better with fast interfaces (no more counter overrun). Note that the order in which the routers are specified on the command line do matter as the same order is used when the configuration file is generated. The first specified router has it&#8217;s configuration lines genrated first, followed by the lines belonging to the next router and so on. </p>
 <p> Note that the first line of the generated cfg file will contain all the commandline options you used for generating it. This is to allow for the easy &#8216;regeneration&#8217; in case you want to add newhosts or make some other global change.</p>
 <h3>Configuration</h3>
-<p> Except for the <code>&#8211;output</code> and <code>&#8211;global</code> options, all options affect only the routers following them on the command line. If an option specified earlier on the command line reappears later on the command line with another value, the new value overrides the old value as far as remaining routers are concerned. This way options might be tailored for groups of routers or for individual routers. </p>
-<p> See <code>&#8211;output</code> and <code>&#8211;global</code> for how their behaviour is affected by where or how many times they appear on the command line. </p>
+<p> Except for the <code>--output</code> and <code>--global</code> options, all options affect only the routers following them on the command line. If an option specified earlier on the command line reappears later on the command line with another value, the new value overrides the old value as far as remaining routers are concerned. This way options might be tailored for groups of routers or for individual routers. </p>
+<p> See <code>--output</code> and <code>--global</code> for how their behaviour is affected by where or how many times they appear on the command line. </p>
 <p> See the <code>Examples</code> below on how to set an option differently for multiple routers.</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print a brief help message and exit.</dd>
-<dt><code>&#8211;man</code></dt>
+<dt><code>--man</code></dt>
 <dd> Prints the manual page and exits.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the version of cfgmaker. This should match the version of MRTG for which config files are being created.</dd>
-<dt><code>&#8211;ifref</code> <code>nr</code>|<code>ip</code>|<code>eth</code>|<code>descr</code>|<code>name</code></dt>
+<dt><code>--ifref</code> <code>nr</code>|<code>ip</code>|<code>eth</code>|<code>descr</code>|<code>name</code></dt>
 <dd> Select the interface identification method. Default is <code>nr</code> which identifies the router interfaces by their number. Unfortunately the interface numbering scheme in an SNMP tree can change. Some routers change their numbering when new interfaces are added, others change thier numbering every full moon just for fun. </dd>
 <p> To work around this sad problem MRTG can identify interfaces by 4 other properties. None of these works for all interfaces, but you should be able to find one which does fine for you. Note that especially ethernet addrsses can be problematic as some routers have the same ethernet address on most of their interface cards. </p>
 <p> Select <code>ip</code> to identify the interface by its IP number. Use <code>eth</code> to use the ethernet address for identification. Use <code>descr</code> to use the Interface description. Or use <code>name</code> to use the Interface name. </p>
 <p> You can specify multiple properties if you wish, separated by commas. In this case, cfgmaker will use the first item in the list which can provide unique identification. This allows you to specify, for example, to use IP address and to use ifName if this is not defined:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8211;ifref ip,name </p>
+&nbsp;&nbsp;&#8211;ifref ip,name </p>
 <p> If your chosen method does not allow unique interface identification on the device you are querying, <code>cfgmaker</code> will tell you about it.</p>
-<dt><code>&#8211;ifdesc</code> <code>nr</code>|<code>ip</code>|<code>eth</code>|<code>descr</code>|<code>name</code>|<code>type</code>|<code>alias</code></dt>
+<dt><code>--ifdesc</code> <code>nr</code>|<code>ip</code>|<code>eth</code>|<code>descr</code>|<code>name</code>|<code>type</code>|<code>alias</code></dt>
 <dd> Select what to use as the description of the interface. The description appears in the <tt>&quot;Title[]&quot;</tt> property for the target as well as the text header in the HTML code defined in the target&#8217;s <tt>&quot;PageTop[]&quot;</tt>. Default is to use <code>nr</code> which is just the interface number which isn&#8217;t always useful to the viewer of the graphs. </dd>
 <p> There are 6 other properties which could be used. Use <code>ip</code> if you want to use the interface&#8217;s IP-address. Use <code>eth</code> if you want to use the interface&#8217;s ethernet address. If you want a better description, you can use either <code>descr</code>, <code>name</code> or <code>alias</code>. Exactly what each of these do varies between different equipment so you might need to experiment. For instance, for a serial interface on a Cisco router running IOS using <code>name</code> might result in <tt>&quot;S0&quot;</tt> being the interface description , <code>descr</code> might result in <tt>&quot;Serial0&quot;</tt> and <code>alias</code> might result in <tt>&quot;Link to HQ&quot;</tt> (provided that is what is used as the interface&#8217;s <tt>&quot;description&quot;</tt> in the router&#8217;s configuration). </p>
 <p> Finally, if you want to describe the interface by it&#8217;s Btype (i.e <tt>&quot;ethernetCSMA&quot;</tt>, <tt>&quot;propPointtoPoint&quot;</tt> etc) you can use <code>type</code>. </p>
 <p> You can specify multiple properties if you wish, separated by commas. In this case, cfgmaker will use the first item in the list which is available for this interface. This allows you to specify, for example, to use any of the different aliases in order of preference.</p>
-<dt><code>&#8211;if-filter</code> &#8216;<code>filter-expression</code>&#8216;</dt>
+<dt><code>--if-filter</code> &#8216;<code>filter-expression</code>&#8216;</dt>
 <dd> First of all, this is under some development and is experimental. </dd>
 <p> Use this if you want to have better control over what interfaces gets included into the configuration. The <code>filter-expression</code> is evaluated as a piece of Perl code and is expected to return a truth value. If true, include the interface and if false, exclude the interface. </p>
 <p> For a further discussion on how these filters work, see the section &#8220;Details on Filters&#8221; below.</p>
-<dt><code>&#8211;if-template</code> <code>template-file</code></dt>
+<dt><code>--if-template</code> <code>template-file</code></dt>
 <dd> First of all, this is under some development and is experimental. </dd>
 <p> Use this if you want to control what the line for each target should look like in the configuration file. The contents of the file <code>template-file</code> will be evaluated as a Perl program which generates the lines using certain variables for input and output. </p>
 <p> For a further discussion on how these templates work, see the section &#8220;Details on Temaplates&#8221; below.</p>
-<dt><code>&#8211;host-template</code> <code>template-file</code></dt>
+<dt><code>--host-template</code> <code>template-file</code></dt>
 <dd> First of all, this is under some development and is experimental. </dd>
 <p> Use this if you want to have some extra targets related to the host itself such as CPU utilization, ping response time to the host, number of busy modems etc. The contents of the file <code>template-file</code> will be evaluated once per host as a Perl program which generates the lines using certain variables for input and output. </p>
 <p> For a further discussion on how these templates work, see the section &#8220;Details on Templates&#8221; below.</p>
-<dt><code>&#8211;community</code> <code>community-string</code></dt>
+<dt><code>--community</code> <code>community-string</code></dt>
 <dd> Use this to set the community for the routers following on the command line to <code>community-string</code>. Individual routers might overrride this community string by using the syntax <code>community</code><code>@</code><code>router</code>.</dd>
-<dt><code>&#8211;enable-ipv6</code></dt>
+<dt><code>--enable-ipv6</code></dt>
 <dd> This option enables IPv6 support. It requires the appropriate perl modules; if they are not found then IPv6 is disabled (see the ipv6 documentation). </dd>
 <p> cfgmaker will use IPv6 or IPv4 depending on the target. If the target is a numeric address, the protocol depends on the type of address. If the target is a hostname, cfgmaker will try to resolve the name first to an IPv6 address then to an IPv4 address. </p>
 <p> IPv6 numeric addresses must be specified between square braces. </p>
@@ -146,13 +146,13 @@ description: "cfgmaker – Creates mrtg.cfg files (for mrtg-2.17.4)"
  cfgmaker --enable-ipv6 [2001:760:4::1]:165:::2
 </pre>
 <p> If the target has both an IPv6 address and an IPv4 address with the same hostname, cfgmaker first queries the target using IPv6 and falls back to IPv4 if it fails. This is useful for targets which don&#8217;t support SNMP over IPv6.</p>
-<dt><code>&#8211;use-16bit</code></dt>
+<dt><code>--use-16bit</code></dt>
 <dd> This option forces the use of 16bit SNMP request IDs. Some broken SNMP agents do not accept 32bit request IDs. Try to avoid this option as much as possible, complain to your agent vendor instead.</dd>
-<dt><code>&#8211;snmp-options</code> :[<code>port</code>][:[<code>timeout</code>][:[<code>retries</code>][:[<code>backoff</code>][:<code>version</code>]]]]</dt>
-<dd> Use this to set the default SNMP options for all routers following on the command line. Individual values might be omitted as well as trailing colons. Note that routers might override individual (or all) values specified by <code>&#8211;snmp-options</code> by using the syntax </dd>
+<dt><code>--snmp-options</code> :[<code>port</code>][:[<code>timeout</code>][:[<code>retries</code>][:[<code>backoff</code>][:<code>version</code>]]]]</dt>
+<dd> Use this to set the default SNMP options for all routers following on the command line. Individual values might be omitted as well as trailing colons. Note that routers might override individual (or all) values specified by <code>--snmp-options</code> by using the syntax </dd>
 <p> <code>router</code>[:[<code>port</code>][:[<code>timeout</code>][:[<code>retries</code>][:[<code>backoff</code>][:<code>version</code>]]]]]</p>
-<dt><code>&#8211;global</code> <code>&quot;</code><i>bla: abc</i><code>&quot;</code></dt>
-<dd> Use this to add global options to the generated config file. You can call <code>&#8211;global</code> several times to add multiple options. The line will appear in the configuration just before the config for the next router appearing on the command line. </dd>
+<dt><code>--global</code> <code>&quot;</code><i>bla: abc</i><code>&quot;</code></dt>
+<dd> Use this to add global options to the generated config file. You can call <code>--global</code> several times to add multiple options. The line will appear in the configuration just before the config for the next router appearing on the command line. </dd>
 <pre>
  --global &quot;workdir: /home/mrtg&quot;
 </pre>
@@ -160,16 +160,16 @@ description: "cfgmaker – Creates mrtg.cfg files (for mrtg-2.17.4)"
 <pre>
  --global &quot;options[_]: growright,bits&quot;
 </pre>
-<p> Specifying <code>&#8211;global</code> after the last router on the command line will create a line in the configuration file which will appear after all the routers.</p>
-<dt><code>&#8211;noreversedns</code></dt>
+<p> Specifying <code>--global</code> after the last router on the command line will create a line in the configuration file which will appear after all the routers.</p>
+<dt><code>--noreversedns</code></dt>
 <dd> Do not try to reverse lookup IP numbers &#8230; a must for DNS free environments.</dd>
-<dt><code>&#8211;no-down</code></dt>
+<dt><code>--no-down</code></dt>
 <dd> Normally cfgmaker will not include interfaces which are marked anything but administratively and operationally UP. With this switch you get them all.</dd>
-<dt><code>&#8211;show-op-down</code></dt>
+<dt><code>--show-op-down</code></dt>
 <dd> Include interfaces which are operatively down.</dd>
-<dt><code>&#8211;zero-speed</code> <i>speed</i></dt>
+<dt><code>--zero-speed</code> <i>speed</i></dt>
 <dd> Assign this speed in bits-per-second to all interfaces which return 0 for ifSpeed and ifHighSpeed. Some switches, notably Foundry equipment, return a speed of zero for some interfaces. For example, to have all interfaces reporting zero set to 100Mbps, use &#8211;zero-speed=100000000.</dd>
-<dt><code>&#8211;subdirs</code> <i>format</i></dt>
+<dt><code>--subdirs</code> <i>format</i></dt>
 <dd> Give each router its own subdirectory for the HTML and graphics (or .rrd) files. The directory name is the given <i>format</i> string with a couple of pattern replacements. The string &#8220;HOSTNAME&#8221; will be replaced by the hostname of the router (however you specified it on the <code>cfgmaker</code> commandline &#8212; it may be an actual hostname or just an IP address), and &#8220;SNMPNAME&#8221; will be replaced with the device&#8217;s idea of its own name (the same name that appears on the right side of the &#8220;Title&#8221; lines). For instance, a call like: </dd>
 <pre>
  cfgmaker --subdirs=HOSTNAME__SNMPNAME public [at] 10.10.0.18
@@ -178,33 +178,33 @@ description: "cfgmaker – Creates mrtg.cfg files (for mrtg-2.17.4)"
 <pre>
  Directory[10.10.0.18_1]: 10.10.0.18__fp2200-bothrip-1.3
 </pre>
-<dt><code>&#8211;output</code> <i>file</i></dt>
-<dd> Write the output from <code>cfgmaker</code> into the file <i>file</i>. The default is to use <tt>&quot;STDOUT&quot;</tt>. <code>&#8211;output</code> is expected to appear only once on the command line. If used multiple times, the file specified by the last <code>&#8211;output</code> will be used.</dd>
-<dt><code>&#8211;nointerfaces</code></dt>
+<dt><code>--output</code> <i>file</i></dt>
+<dd> Write the output from <code>cfgmaker</code> into the file <i>file</i>. The default is to use <tt>&quot;STDOUT&quot;</tt>. <code>--output</code> is expected to appear only once on the command line. If used multiple times, the file specified by the last <code>--output</code> will be used.</dd>
+<dt><code>--nointerfaces</code></dt>
 <dd> Don&#8217;t generate configuration lines for interfaces. </dd>
 <p> This makes cfgmaker skip all steps related to interfaces which means it will not do any polling of the router to retrieve interface information which speeds up the execution of cfgmaker and it will neither run any interface templates.</p>
-<dt><code>&#8211;interfaces</code></dt>
+<dt><code>--interfaces</code></dt>
 <dd> This makes cfgmaker generate configuration lines for interfaces (the default behaviour). </dd>
 <p> The main usage of this option is to negate an &#8211;nointerfaces appearing earlier on the command line.</dl>
 <h3>SNMP V3 Options</h3>
 <p> <code>Cfgmaker</code> supports SNMP V3 using the <code>Net:SNMP</code> perl module. There are optional parameters affecting SNMP operation.</p>
 <dl>
 <dt>&#8211;enablesnmpv3 {yes|no}</dt>
-<dd> The <code>&#8211;enablesnmpv3</code> option is an optional flag to check for the presence of the <code>Net::SNMP</code> libraries. <code>Cfgmaker</code> will try to determine whether this flag is required and will set the values automatically.</dd></dl>
+<dd> The <code>--enablesnmpv3</code> option is an optional flag to check for the presence of the <code>Net::SNMP</code> libraries. <code>Cfgmaker</code> will try to determine whether this flag is required and will set the values automatically.</dd></dl>
 <p> <i>SNMPv3 Arguments</i> </p>
-<p> A SNMP context is a collection of management information accessible by a SNMP entity. An item of management information may exist in more than one context and a SNMP entity potentially has access to many contexts. The combination of a contextEngineID and a contextName unambiguously identifies a context within an administrative domain. In a SNMPv3 message, the contextEngineID and contextName are included as part of the scopedPDU. All methods that generate a SNMP message optionally take a <code>&#8211;contextengineid</code> and <code>&#8211;contextname</code> argument to configure these fields.</p>
+<p> A SNMP context is a collection of management information accessible by a SNMP entity. An item of management information may exist in more than one context and a SNMP entity potentially has access to many contexts. The combination of a contextEngineID and a contextName unambiguously identifies a context within an administrative domain. In a SNMPv3 message, the contextEngineID and contextName are included as part of the scopedPDU. All methods that generate a SNMP message optionally take a <code>--contextengineid</code> and <code>--contextname</code> argument to configure these fields.</p>
 <dl>
 <dt>Context Engine ID</dt>
-<dd> The <code>&#8211;contextengineid</code> argument expects a hexadecimal string representing the desired contextEngineID. The string must be 10 to 64 characters (5 to 32 octets) long and can be prefixed with an optional &#8220;0x&#8221;. Once the <code>&#8211;contextengineid</code> is specified it stays with the object until it is changed again or reset to default by passing in the undefined value. By default, the contextEngineID is set to match the authoritativeEngineID of the authoritative SNMP engine.</dd>
+<dd> The <code>--contextengineid</code> argument expects a hexadecimal string representing the desired contextEngineID. The string must be 10 to 64 characters (5 to 32 octets) long and can be prefixed with an optional &#8220;0x&#8221;. Once the <code>--contextengineid</code> is specified it stays with the object until it is changed again or reset to default by passing in the undefined value. By default, the contextEngineID is set to match the authoritativeEngineID of the authoritative SNMP engine.</dd>
 <dt>Context Name</dt>
-<dd> The contextName is passed as a string which must be 0 to 32 octets in length using the <code>&#8211;contextname</code> argument. The contextName stays with the object until it is changed. The contextName defaults to an empty string which represents the &#8220;default&#8221; context.</dd></dl>
+<dd> The contextName is passed as a string which must be 0 to 32 octets in length using the <code>--contextname</code> argument. The contextName stays with the object until it is changed. The contextName defaults to an empty string which represents the &#8220;default&#8221; context.</dd></dl>
 <p> <i>User-based Security Model Arguments</i> </p>
-<p> The User-based Security Model (USM) used by SNMPv3 requires that a securityName be specified using the <code>&#8211;username</code> argument. The creation of a Net::SNMP object with the version set to SNMPv3 will fail if the <code>&#8211;username</code> argument is not present. The <code>&#8211;username</code> argument expects a string 1 to 32 octets in length. </p>
+<p> The User-based Security Model (USM) used by SNMPv3 requires that a securityName be specified using the <code>--username</code> argument. The creation of a Net::SNMP object with the version set to SNMPv3 will fail if the <code>--username</code> argument is not present. The <code>--username</code> argument expects a string 1 to 32 octets in length. </p>
 <p> Different levels of security are allowed by the User-based Security Model which address authentication and privacy concerns. A SNMPv3 target will derive the security level (securityLevel) based on which of the following arguments are specified. </p>
-<p> By default a securityLevel of &#8216;noAuthNoPriv&#8217; is assumed. If the <code>&#8211;authkey</code> or <code>&#8211;authpassword</code> arguments are specified, the securityLevel becomes &#8216;authNoPriv&#8217;. The <code>&#8211;authpassword</code> argument expects a string which is at least 1 octet in length. Optionally, the <code>&#8211;authkey</code> argument can be used so that a plain text password does not have to be specified in a script. The <code>&#8211;authkey</code> argument expects a hexadecimal string produced by localizing the password with the authoritativeEngineID for the specific destination device. The <tt>&quot;snmpkey&quot;</tt> utility included with the Net::SNMP distribution can be used to create the hexadecimal string (see snmpkey). </p>
-<p> Two different hash algorithms are defined by SNMPv3 which can be used by the Security Model for authentication. These algorithms are HMAC-MD5-96 &#8220;MD5&#8221; (RFC 1321) and HMAC-SHA-96 &#8220;SHA-1&#8221; (NIST FIPS PUB 180-1). The default algorithm used by the module is HMAC-MD5-96. This behavior can be changed by using the <code>&#8211;authprotocol</code> argument. This argument expects either the string &#8216;md5&#8217; or &#8216;sha&#8217; to be passed to modify the hash algorithm. </p>
-<p> By specifying the arguments <code>&#8211;privkey</code> or <code>&#8211;privpassword</code> the securityLevel associated with the object becomes &#8216;authPriv&#8217;. According to SNMPv3, privacy requires the use of authentication. Therefore, if either of these two arguments are present and the <code>&#8211;authkey</code> or <code>&#8211;authpassword</code> arguments are missing, the creation of the object fails. The <code>&#8211;privkey</code> and <code>&#8211;privpassword</code> arguments expect the same input as the <code>&#8211;authkey</code> and <code>&#8211;authpassword</code> arguments respectively. </p>
-<p> The User-based Security Model described in RFC 3414 defines a single encryption protocol to be used for privacy. This protocol, CBC-DES &#8220;DES&#8221; (NIST FIPS PUB 46-1), is used by default or if the string &#8216;des&#8217; is passed to the <code>&#8211;privprotocol</code> argument. By working with the Extended Security Options Consortium <a rel="nofollow" href="http://www.snmp.com/eso/,">http://www.snmp.com/eso/,</a> the module also supports additional protocols which have been defined in draft specifications. The draft <a rel="nofollow" href="http://www.snmp.com/eso/draft-reeder-snmpv3-usm-3desede-00.txt">http://www.snmp.com/eso/draft-reeder-snmpv3-usm-3desede-00.txt</a> defines the support of CBC-3DES-EDE &#8220;Triple-DES&#8221; (NIST FIPS 46-3) in the User-based Security Model. This protocol can be selected using the <code>&#8211;privprotocol</code> argument with the string &#8216;3desede&#8217;. The draft <a rel="nofollow" href="http://www.snmp.com/eso/draft-blumenthal-aes-usm-04.txt">http://www.snmp.com/eso/draft-blumenthal-aes-usm-04.txt</a> describes the use of CFB128-AES-128/192/256 &#8220;AES&#8221; (NIST FIPS PUB 197) in the USM. The three AES encryption protocols, differentiated by their key sizes, can be selected by passing &#8216;aescfb128&#8217;, &#8216;aescfb192&#8217;, or &#8216;aescfb256&#8217; to the <code>-privprotocol</code> argument.</p>
+<p> By default a securityLevel of &#8216;noAuthNoPriv&#8217; is assumed. If the <code>--authkey</code> or <code>--authpassword</code> arguments are specified, the securityLevel becomes &#8216;authNoPriv&#8217;. The <code>--authpassword</code> argument expects a string which is at least 1 octet in length. Optionally, the <code>--authkey</code> argument can be used so that a plain text password does not have to be specified in a script. The <code>--authkey</code> argument expects a hexadecimal string produced by localizing the password with the authoritativeEngineID for the specific destination device. The <tt>&quot;snmpkey&quot;</tt> utility included with the Net::SNMP distribution can be used to create the hexadecimal string (see snmpkey). </p>
+<p> Two different hash algorithms are defined by SNMPv3 which can be used by the Security Model for authentication. These algorithms are HMAC-MD5-96 &#8220;MD5&#8221; (RFC 1321) and HMAC-SHA-96 &#8220;SHA-1&#8221; (NIST FIPS PUB 180-1). The default algorithm used by the module is HMAC-MD5-96. This behavior can be changed by using the <code>--authprotocol</code> argument. This argument expects either the string &#8216;md5&#8217; or &#8216;sha&#8217; to be passed to modify the hash algorithm. </p>
+<p> By specifying the arguments <code>--privkey</code> or <code>--privpassword</code> the securityLevel associated with the object becomes &#8216;authPriv&#8217;. According to SNMPv3, privacy requires the use of authentication. Therefore, if either of these two arguments are present and the <code>--authkey</code> or <code>--authpassword</code> arguments are missing, the creation of the object fails. The <code>--privkey</code> and <code>--privpassword</code> arguments expect the same input as the <code>--authkey</code> and <code>--authpassword</code> arguments respectively. </p>
+<p> The User-based Security Model described in RFC 3414 defines a single encryption protocol to be used for privacy. This protocol, CBC-DES &#8220;DES&#8221; (NIST FIPS PUB 46-1), is used by default or if the string &#8216;des&#8217; is passed to the <code>--privprotocol</code> argument. By working with the Extended Security Options Consortium <a rel="nofollow" href="http://www.snmp.com/eso/,">http://www.snmp.com/eso/,</a> the module also supports additional protocols which have been defined in draft specifications. The draft <a rel="nofollow" href="http://www.snmp.com/eso/draft-reeder-snmpv3-usm-3desede-00.txt">http://www.snmp.com/eso/draft-reeder-snmpv3-usm-3desede-00.txt</a> defines the support of CBC-3DES-EDE &#8220;Triple-DES&#8221; (NIST FIPS 46-3) in the User-based Security Model. This protocol can be selected using the <code>--privprotocol</code> argument with the string &#8216;3desede&#8217;. The draft <a rel="nofollow" href="http://www.snmp.com/eso/draft-blumenthal-aes-usm-04.txt">http://www.snmp.com/eso/draft-blumenthal-aes-usm-04.txt</a> describes the use of CFB128-AES-128/192/256 &#8220;AES&#8221; (NIST FIPS PUB 197) in the USM. The three AES encryption protocols, differentiated by their key sizes, can be selected by passing &#8216;aescfb128&#8217;, &#8216;aescfb192&#8217;, or &#8216;aescfb256&#8217; to the <code>-privprotocol</code> argument.</p>
 <h3>Details on Filters</h3>
 <p> The purpose of the filters is to decide which interfaces to accept and which interfaces to reject. This decision is done for each interface by evaluating the filter expression as a piece of Perl code and investigating the result of the evaluation. If true, accept the interface otherwise reject it. </p>
 <p> When working with filters, remember that Perl has it&#8217;s own idea of what truth and false is. The empty string &quot;&#8220; and the string &#8221;0&quot; are false, all other strings are true. This further imples that any integer value of 0 is false as well as any undef value. It also implies that all references are considered true. </p>
@@ -256,9 +256,9 @@ description: "cfgmaker – Creates mrtg.cfg files (for mrtg-2.17.4)"
  134 ATM Sub Interface
 </pre>
 <dt><code>$default</code></dt>
-<dd> True if and only if cfgmaker normally should accepted the interface based on the interfaces administrative and operational state (taking the flags <code>&#8211;no-down</code> and <code>&#8211;show-op-down</code> into account) and it&#8217;s type (and a few other things).</dd>
+<dd> True if and only if cfgmaker normally should accepted the interface based on the interfaces administrative and operational state (taking the flags <code>--no-down</code> and <code>--show-op-down</code> into account) and it&#8217;s type (and a few other things).</dd>
 <dt><code>$default_ifstate</code></dt>
-<dd> True if and only if cfgmaker would have accepted the interface based on it&#8217;s operational and administrative states (also taking into account the presence of the flags <code>&#8211;no-down</code> and <code>&#8211;show-op-down</code>).</dd>
+<dd> True if and only if cfgmaker would have accepted the interface based on it&#8217;s operational and administrative states (also taking into account the presence of the flags <code>--no-down</code> and <code>--show-op-down</code>).</dd>
 <dt><code>$default_iftype</code></dt>
 <dd> True if and only if cfgmaker would have accepted the interface based on it&#8217;s type (and a few type specific details in addition).</dd>
 <dt><code>$if_admin</code></dt>
@@ -325,11 +325,11 @@ description: "cfgmaker – Creates mrtg.cfg files (for mrtg-2.17.4)"
 <p> <i>Host and System Variables</i></p>
 <dl>
 <dt><code>$router_name</code></dt>
-<dd> This is the fully qualified name for the router. It is affected by the following items on the command line: the router name itself and <code>&#8211;dns-domain</code>.</dd>
+<dd> This is the fully qualified name for the router. It is affected by the following items on the command line: the router name itself and <code>--dns-domain</code>.</dd>
 <dt><code>$router_connect</code></dt>
-<dd> This is the reference string for the router being polled. It is on the form community [at] router possibly followed by some snmp options. It is affected by the following items on the command line: the router name itself, <code>&#8211;community</code>, <code>&#8211;snmp-options</code> and <code>&#8211;dns-domain</code>. (There&#8217;s no HTML escaped variant available)</dd>
+<dd> This is the reference string for the router being polled. It is on the form community [at] router possibly followed by some snmp options. It is affected by the following items on the command line: the router name itself, <code>--community</code>, <code>--snmp-options</code> and <code>--dns-domain</code>. (There&#8217;s no HTML escaped variant available)</dd>
 <dt><code>$directory_name</code></dt>
-<dd> This variable should contain the directory name as cfgmaker normally would use as the value for the &#8220;Directory[]&#8221; directive. The value is determined by the <code>&#8211;subdirs</code> command line option. If <code>&#8211;subdirs</code> isn&#8217;t specified $directory_name will be the empty string. (There&#8217;s no HTML escaped variant available)</dd>
+<dd> This variable should contain the directory name as cfgmaker normally would use as the value for the &#8220;Directory[]&#8221; directive. The value is determined by the <code>--subdirs</code> command line option. If <code>--subdirs</code> isn&#8217;t specified $directory_name will be the empty string. (There&#8217;s no HTML escaped variant available)</dd>
 <dt><code>$syscontact</code></dt>
 <dd> This variable is the router&#8217;s SNMP sysContact value. (HTML escaped variant: $html_syscontact)</dd>
 <dt><code>$sysname</code></dt>
@@ -343,7 +343,7 @@ description: "cfgmaker – Creates mrtg.cfg files (for mrtg-2.17.4)"
 <dt><code>$target_name</code></dt>
 <dd> This is what cfgmaker normally would use as the the name of the target. The target name is what is found within the square brackets, &#8220;[]&#8221;, for target directives. (There&#8217;s no HTML escaped variant available)</dd>
 <dt><code>$if_ref</code></dt>
-<dd> This the reference string for the interface. It is expected to be used in the &#8220;Target[xyz]&#8221; directive to distinguish what interface to use. The value of this variable is affected by the <code>&#8211;ifref</code> command line option. It is normally used together with $router_connect. (There&#8217;s no HTML escaped variant available)</dd>
+<dd> This the reference string for the interface. It is expected to be used in the &#8220;Target[xyz]&#8221; directive to distinguish what interface to use. The value of this variable is affected by the <code>--ifref</code> command line option. It is normally used together with $router_connect. (There&#8217;s no HTML escaped variant available)</dd>
 <dt><code>$if_ok</code></dt>
 <dd> This variable is true if the interface is going to be included into the configuration file, otherwise false. Don&#8217;t test against other variables such as $problem_lines to find out if an interface will be rejected or not, use this $if_ok instead.</dd>
 <dt><code>$default_target_lines</code></dt>
@@ -386,7 +386,7 @@ description: "cfgmaker – Creates mrtg.cfg files (for mrtg-2.17.4)"
 <dd> This is the DNS name for the interface. (No HTML escaped variant available)</dd></dl>
 <p> <i>Interface Name, Description and Alias Variables</i> </p>
 <p> It might seem confusing with both <i>Name</i>, <i>Description</i> and <i>Alias</i> in this context and to some extent it is. <i>Name</i> and <i>Description</i> are usually supported on most equipment but how they are used varies, both between manufacturers as well as between different cathegories of equipment from the same manufacturer. The <i>Alias</i> is at least supported by Cisco IOS, and that variable contains whatever is used in the IOS statement called &#8220;description&#8221; for the interface (not to be confused with the SNMP variables for <i>Description</i>). </p>
-<p> For better control from the command line consider $if_title_desc which contents are controlled by the <code>&#8211;if-descr</code> command line option.</p>
+<p> For better control from the command line consider $if_title_desc which contents are controlled by the <code>--if-descr</code> command line option.</p>
 <dl>
 <dt><code>$if_snmp_descr</code></dt>
 <dd> This variable should contain the &#8220;raw&#8221; description of the interface as determined by the SNMP polling of the router. (HTML escaped variant: $html_if_snmp_descr)</dd>
@@ -400,7 +400,7 @@ description: "cfgmaker – Creates mrtg.cfg files (for mrtg-2.17.4)"
 <dd> This is the &#8220;cooked&#8221; description string for the interface, taking into account the SNMP values found for the interface&#8217;s RDescr, ifAlias and CiscolocIfDescr. (HTML escaped variant: $html_if_description)</dd>
 <dt><code>$if_title</code></dt>
 <dd> The full string cfgmaker by default would have used for the Title[] directive in the configuration as well as the content of the topmost H1 tag in the PageTop[]. Is composed by the contents of $desc_prefix, $if_title_desc and $sysname. </dd>
-<p> As $if_title depends on $if_title_desc, it is possible to indirectly control $if_title by using the command line option <code>&#8211;if-descr</code>. </p>
+<p> As $if_title depends on $if_title_desc, it is possible to indirectly control $if_title by using the command line option <code>--if-descr</code>. </p>
 <p> (HTML escaped variant: $html_if_title)</p>
 <dt><code>$if_port_name</code></dt>
 <dd> If the host is a Cisco Catalyst LAN switch, this variable is the name of that port. (No HTML escaped variant available)</dd>
@@ -410,7 +410,7 @@ description: "cfgmaker – Creates mrtg.cfg files (for mrtg-2.17.4)"
 <dd> This variable is a prefix of the description of what the target is to use in the &#8220;Title[]&#8221; directive and in the H1 section of the &#8220;PageTop[]&#8221;. Default is &#8220;Traffic analysis for &#8221;. (HTML escaped variant: $html_desc_prefix)</dd>
 <dt><code>$if_title_desc</code></dt>
 <dd> This is the description of the interface normally used by cfgmaker as part of the variable $if_title. The latter is used as the full string in the &#8220;Title[]&#8221; directove and the H1 section in the PageTop[]. </dd>
-<p> $if_title_desc is controlled by the command line option <code>&#8211;if-descr</code> which indirectly controls the contents of $if_title </p>
+<p> $if_title_desc is controlled by the command line option <code>--if-descr</code> which indirectly controls the contents of $if_title </p>
 <p> (HTML escaped variant: $html_if_title_desc)</dl>
 <p> <i>Help Functions for Templates</i> </p>
 <p> The following functions exists to facilitate the writing of host and interface templates.</p>
@@ -577,10 +577,10 @@ CPU Load : LegendO[$target_name] : WithPeak[$target_name] : ywm<br/>
 <p>cfgmaker&#8211; global &#8220;WorkDir: /home/tobi&#8221; &#8211;global &#8220;Options[_]: growright,bits&#8221; &#8211;ifref = ip public[at] router.place.xyz &gt; mrtg.cfg</p>
 <p> Note: if cfgmaker is not in your path, but you are in the directory where cfgmaker is stored, you can start it with ./cfgmaker </p>
 <p> The next example creates a config file for four devices: <i>router1.place.xyz</i>, <i>router2.place.xyz</i>, <i>switch1.place.xyz</i> and <i>switch2.place.xyz</i> all with the community <i>public</i>. </p>
-<p> The two routers will have <code>&#8211;ifref</code> set to <code>descr</code> whilst the two switches will use <code>&#8211;ifref</code> set to <code>name</code>. Further the routers will use <code>&#8211;ifdesc</code> set to <code>alias</code> and <i>switch1.place.xyz</i> will use <code>&#8211;ifdesc</code> set to <code>descr</code> whilst <i>switch2.place.xyz</i> use <code>name</code> instead. </p>
+<p> The two routers will have <code>--ifref</code> set to <code>descr</code> whilst the two switches will use <code>--ifref</code> set to <code>name</code>. Further the routers will use <code>--ifdesc</code> set to <code>alias</code> and <i>switch1.place.xyz</i> will use <code>--ifdesc</code> set to <code>descr</code> whilst <i>switch2.place.xyz</i> use <code>name</code> instead. </p>
 <p> Finally, there will be two Options lines inserted in the configuration: One will be in the beginning, whilst the other will be inserted after the lines related to the two routers but before those lines related to the switches. </p>
 <p>cfgmaker&#8211; global &#8220;WorkDir: /home/tobi&#8221; &#8211;global &#8220;Options[_]: growright,bits&#8221; &#8211;ifref = descr&#8211; ifdesc = alias public[at] router1.place.xyz public[at] router2.place.xyz&#8211; global &#8220;Options[_]: growright&#8221; &#8211;ifref = name&#8211; ifdesc = descr public[at] switch1.place.xyz&#8211; ifdesc = name public[at] switch2.place.xyz &gt; mrtg.cfg</p>
-<p> The next example demonstrates how to use the <code>&#8211;community</code>, <code>&#8211;snmp-options</code> and <code>&#8211;dns-domain</code> to make the command line simpler. All the equipment will use the community <i>hidden</i>, except for the ppp-server which use community <i>access</i>. All equipment uses these SNMP options: <code>1s timeout</code>, <code>1 retry</code> and <code>SNMP</code><code> version 2</code> (<code>backoff</code> and <code>port</code> is unspecified which means they use the default values). The exception again is the ppp-server which uses <code>SNMP</code><code> version 1</code>. Finally, all the equipment is part of the domain <i>place.xyz</i>, except for the ppp-server which is part of the domain <i>remote.place.xyz</i>. Note that the latter is achieved simply by specifying the name of the ppp-server to be <i>ppp-server.</i>remote<i></i> . </p>
+<p> The next example demonstrates how to use the <code>--community</code>, <code>--snmp-options</code> and <code>--dns-domain</code> to make the command line simpler. All the equipment will use the community <i>hidden</i>, except for the ppp-server which use community <i>access</i>. All equipment uses these SNMP options: <code>1s timeout</code>, <code>1 retry</code> and <code>SNMP</code><code> version 2</code> (<code>backoff</code> and <code>port</code> is unspecified which means they use the default values). The exception again is the ppp-server which uses <code>SNMP</code><code> version 1</code>. Finally, all the equipment is part of the domain <i>place.xyz</i>, except for the ppp-server which is part of the domain <i>remote.place.xyz</i>. Note that the latter is achieved simply by specifying the name of the ppp-server to be <i>ppp-server.</i>remote<i></i> . </p>
 <pre><code>
 cfgmaker-- global "WorkDir: /home/tobi" --global "Options[_]: growright,bits" --dns - domain = place.xyz-- community = hidden-- snmp - options = ::1 : 1 ::2 router1
                                                                                                                                                          router2

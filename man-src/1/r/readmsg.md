@@ -10,55 +10,53 @@ description: "readmsg.mailutils – print messages."
 
 <p> readmsg.mailutils &#8211; print messages. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>readmsg.mailutils</code> [<i>,OPTION/</i>&#8230;]</p>
+<p> <code>readmsg.mailutils</code> [<i>OPTION</i>&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> GNU readmsg <code>&#8212;</code> print messages.</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;[no-]show-all-match</code></dt>
+<dt><code>-a</code>, <code>--[no-]show-all-match</code></dt>
 <dd> print all messages matching pattern, not only the first</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> display debugging information</dd>
-<dt><code>-f</code>, <code>&#8211;folder</code>=<i>,FOLDER/</i></dt>
+<dt><code>-f</code>, <code>--folder</code>=<i>FOLDER</i></dt>
 <dd> folder to use</dd>
-<dt><code>-h</code>, <code>&#8211;[no-]header</code></dt>
+<dt><code>-h</code>, <code>--[no-]header</code></dt>
 <dd> display entire headers</dd>
-<dt><code>-n</code>, <code>&#8211;[no-]no-header</code></dt>
+<dt><code>-n</code>, <code>--[no-]no-header</code></dt>
 <dd> exclude all headers</dd>
-<dt><code>-p</code>, <code>&#8211;[no-]form-feeds</code></dt>
+<dt><code>-p</code>, <code>--[no-]form-feeds</code></dt>
 <dd> output formfeeds between messages</dd>
-<dt><code>-w</code>, <code>&#8211;weedlist</code>=<i>,LIST/</i></dt>
+<dt><code>-w</code>, <code>--weedlist</code>=<i>LIST</i></dt>
 <dd> list of header names separated by whitespace or commas</dd>
-<dt>
-</dt><dd> Global debugging settings</dd>
-<dt><code>&#8211;debug-level</code>=<i>,LEVEL/</i></dt>
+<dd> Global debugging settings</dd>
+<dt><code>--debug-level</code>=<i>LEVEL</i></dt>
 <dd> set Mailutils debugging level</dd>
-<dt> <code>&#8211;[no-]debug-line-info</code> show source info with debugging messages</dt>
+<dt> <code>--[no-]debug-line-info</code> show source info with debugging messages</dt>
 <dd>Configuration handling</dd>
-<dt><code>&#8211;config-file</code>=<i>,FILE/</i></dt>
-<dd> load this configuration file; implies <code>&#8211;no-config</code></dd>
-<dt><code>&#8211;config-lint</code></dt>
+<dt><code>--config-file</code>=<i>FILE</i></dt>
+<dd> load this configuration file; implies <code>--no-config</code></dd>
+<dt><code>--config-lint</code></dt>
 <dd> check configuration file syntax and exit</dd>
-<dt><code>&#8211;config-verbose</code></dt>
+<dt><code>--config-verbose</code></dt>
 <dd> verbosely log parsing of the configuration files</dd>
-<dt><code>&#8211;no-config</code></dt>
+<dt><code>--no-config</code></dt>
 <dd> do not load site and user configuration files</dd>
-<dt><code>&#8211;no-site-config</code></dt>
+<dt><code>--no-site-config</code></dt>
 <dd> do not load site-wide configuration file</dd>
-<dt><code>&#8211;no-user-config</code></dt>
+<dt><code>--no-user-config</code></dt>
 <dd> do not load user configuration file</dd>
-<dt><code>&#8211;set</code>=<i>,PARAM=VALUE/</i></dt>
+<dt><code>--set</code>=<i>PARAM=VALUE</i></dt>
 <dd> set configuration parameter</dd>
-<dt>
-</dt><dd> Informational options</dd>
-<dt><code>&#8211;config-help</code></dt>
+<dd> Informational options</dd>
+<dt><code>--config-help</code></dt>
 <dd> show configuration file summary</dd>
-<dt><code>&#8211;show-config-options</code></dt>
+<dt><code>--show-config-options</code></dt>
 <dd> show compilation options</dd>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd> give this help list</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> give a short usage message</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> print program version</dd></dl>
 <p> Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options.</p>
 <h2>REPORTING BUGS</h2>
@@ -71,8 +69,7 @@ description: "readmsg.mailutils – print messages."
 <h2>SEE ALSO</h2>
 <p> The complete GNU mailutils documentation is maintained as a Texinfo manual. If the <code>mailutils-doc</code> package is installed, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info mailutils</code></dd></dl>
+<dd> <code>info mailutils</code></dd></dl>
 <p> should give you access to the complete manual.<br/>
  You can also find this manual online in the GNU mailutils webpage:<br/>
  <a rel="nofollow" href="https://www.gnu.org/software/mailutils/manual/index.html.">https://www.gnu.org/software/mailutils/manual/index.html.</a><br/>

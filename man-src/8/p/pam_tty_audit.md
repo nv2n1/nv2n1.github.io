@@ -37,7 +37,7 @@ description: "pam_tty_audit – Enable or disable TTY auditing for specified use
 <dd>Success.</dd></dl>
 <h2>Notes</h2>
 <p>When TTY auditing is enabled, it is inherited by all processes started by that user. In particular, daemons restarted by an user will still have TTY auditing enabled, and audit TTY input even by other users unless auditing for these users is explicitly disabled. Therefore, it is recommended to use <code>disable=*</code> as the first option for most daemons using PAM. </p>
-<p> To view the data that was logged by the kernel to audit use the command <code>aureport &#8211;tty</code>. </p>
+<p> To view the data that was logged by the kernel to audit use the command <code>aureport --tty</code>. </p>
 <p> The <i>patterns</i> are comma separated lists of glob patterns or ranges of uids. A range is specified as <i>min_uid</i>:<i>max_uid</i> where one of these values can be empty. If <i>min_uid</i> is empty only user with the uid <i>max_uid</i> will be matched. If <i>max_uid</i> is empty users with the uid greater than or equal to <i>min_uid</i> will be matched. </p>
 <p> Please note that passwords in some circumstances may be logged by TTY auditing even if the <code>log_passwd</code> is not used. For example, all input to an ssh session will be logged &#8211; even if there is a password being typed into some software running at the remote host because only the local TTY state affects the local TTY auditing.</p>
 <h2>Examples</h2>

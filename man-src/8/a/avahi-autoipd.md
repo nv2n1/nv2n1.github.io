@@ -10,9 +10,9 @@ description: "avahi-autoipd – IPv4LL network address configuration daemon"
 <p>avahi-autoipd &#8211; IPv4LL network address configuration daemon</p>
 <h2>Synopsis</h2>
 <p><code>avahi-autoipd [</code><i>options</i><code>] </code><i>interface</i><code> </p>
-<p> avahi-autoipd &#8211;kill </code><i>interface</i><code> </p>
-<p> avahi-autoipd &#8211;refresh </code><i>interface</i><code> </p>
-<p> avahi-autoipd &#8211;check </code><i>interface</i></p>
+<p> avahi-autoipd --kill </code><i>interface</i><code> </p>
+<p> avahi-autoipd --refresh </code><i>interface</i><code> </p>
+<p> avahi-autoipd --check </code><i>interface</i></p>
 <h2>Description</h2>
 <p>avahi-autoipd implements IPv4LL, &quot;Dynamic Configuration of IPv4 Link-Local Addresses&quot; (IETF RFC3927), a protocol for automatic IP address configuration from the link-local 169.254.0.0/16 range without the need for a central server. It is primarily intended to be used in ad-hoc networks which lack a DHCP server. </p>
 <p> IPv4LL is part of the Zeroconf stack. </p>
@@ -23,39 +23,39 @@ description: "avahi-autoipd – IPv4LL network address configuration daemon"
 <p> See <a rel="nofollow" href="http://developer.apple.com/qa/qa2004/qa1357.html">http://developer.apple.com/qa/qa2004/qa1357.html</a> for more information.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-D | &#8211;daemonize</code></dt>
-<dd>Daemonize after startup. Implies <code>&#8211;syslog</code>.</dd>
-<dt><code>-k | &#8211;kill</code></dt>
+<dt><code>-D | --daemonize</code></dt>
+<dd>Daemonize after startup. Implies <code>--syslog</code>.</dd>
+<dt><code>-k | --kill</code></dt>
 <dd>Kill an already running avahi-autoipd on the specified network interface. (Equivalent to sending a SIGTERM)</dd>
-<dt><code>-r | &#8211;refresh</code></dt>
+<dt><code>-r | --refresh</code></dt>
 <dd>Tell an already running avahi-autoipd to re-announce the acquired IP address on the specified network interface. (Equivalent to sending a SIGHUP)</dd>
-<dt><code>-c | &#8211;check</code></dt>
+<dt><code>-c | --check</code></dt>
 <dd>Return 0 as return code if avahi-autoipd is already running for the specified network interface.</dd>
-<dt><code>-s | &#8211;syslog</code></dt>
-<dd>Log to syslog instead of STDERR. Implied by <code>&#8211;daemonize</code>.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>-s | --syslog</code></dt>
+<dd>Log to syslog instead of STDERR. Implied by <code>--daemonize</code>.</dd>
+<dt><code>--debug</code></dt>
 <dd>Enable verbose mode.</dd>
-<dt><code>&#8211;no-drop-root</code></dt>
+<dt><code>--no-drop-root</code></dt>
 <dd>Don&#8217;t drop root privileges after startup. We recommend not to use this option.</dd>
-<dt><code>&#8211;no-chroot</code></dt>
+<dt><code>--no-chroot</code></dt>
 <dd>Don&#8217;t <code><a href="/docs/linux/man/2-chroot/">chroot</a>(2)</code> the daemon. This option is only available when compiled with chroot() support.</dd>
-<dt><code>-S | &#8211;start=</code></dt>
+<dt><code>-S | --start=</code></dt>
 <dd>Try to acquire the specified IP address, which must be from the IPv4LL range 169.254.0.0/16.</dd>
-<dt><code>-w | &#8211;wait</code></dt>
-<dd>Wait until a IP address has been successfully acquired before detaching. Only valid in combination with <code>&#8211;daemonize</code>.</dd>
-<dt><code>&#8211;force-bind</code></dt>
+<dt><code>-w | --wait</code></dt>
+<dd>Wait until a IP address has been successfully acquired before detaching. Only valid in combination with <code>--daemonize</code>.</dd>
+<dt><code>--force-bind</code></dt>
 <dd>Acquire an IPv4LL address, even if a routable address has been configured on the interface.</dd>
-<dt><code>&#8211;no-proc-title</code></dt>
+<dt><code>--no-proc-title</code></dt>
 <dd>Don&#8217;t change the process name while running. Unless this option is specified avahi-autoipd will reflect its current state and the IP address in the process title.</dd>
-<dt><code>-h | &#8211;help</code></dt>
+<dt><code>-h | --help</code></dt>
 <dd>Show help.</dd>
-<dt><code>-v | &#8211;version</code></dt>
+<dt><code>-v | --version</code></dt>
 <dd>Show version information.</dd></dl>
 <h2>Files</h2>
 <p><i>/etc/avahi/avahi-autoipd.action</i>: the script to run when an IP address as been acquired or is lost.</p>
 <h2>Signals</h2>
-<p><i>SIGINT, SIGTERM</i>: avahi-autoipd will shutdown. (Same as <code>&#8211;kill</code>) </p>
-<p> <i>SIGHUP</i>: avahi-autoipd will re-announce the acquired IP address. (Same as <code>&#8211;refresh</code>)</p>
+<p><i>SIGINT, SIGTERM</i>: avahi-autoipd will shutdown. (Same as <code>--kill</code>) </p>
+<p> <i>SIGHUP</i>: avahi-autoipd will re-announce the acquired IP address. (Same as <code>--refresh</code>)</p>
 <h2>Authors</h2>
 <p>The Avahi Developers &lt;avahi (at) lists (dot) freedesktop (dot) org&gt;; Avahi is available from <code><a rel="nofollow" href="http://avahi.org/">http://avahi.org/</a></code></p>
 <h2>See Also</h2>

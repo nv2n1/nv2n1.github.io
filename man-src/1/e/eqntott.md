@@ -19,53 +19,41 @@ description: "eqntott – generate truth table from Boolean equations"
 <h3>Equation Syntax:</h3>
 <p> name = expression;</p>
 <dl>
-<dt>
-</dt><dd> Associates a truth function defined by <i>expression </i> with the output <i>name,</i> both of which are defined below. If an output name is assigned more than one expression, the effect is identical to a single assignment to the output of the logical disjunction of all the original expressions.</dd></dl>
+<dd> Associates a truth function defined by <i>expression </i> with the output <i>name,</i> both of which are defined below. If an output name is assigned more than one expression, the effect is identical to a single assignment to the output of the logical disjunction of all the original expressions.</dd></dl>
 <p> NAME = name ;</p>
 <dl>
-<dt>
-</dt><dd> Defines the name of the pla to be &#8220;name&#8221;. If not specified, the name of the pla is the name of the input file with any postfixes removed.</dd></dl>
+<dd> Defines the name of the pla to be &#8220;name&#8221;. If not specified, the name of the pla is the name of the input file with any postfixes removed.</dd></dl>
 <p> INORDER = name [name]&#8230; ;</p>
 <dl>
-<dt>
-</dt><dd> Defines the order in which inputs appear in the truth table. If not specified, the order is that in which the inputs appear in the source.</dd></dl>
+<dd> Defines the order in which inputs appear in the truth table. If not specified, the order is that in which the inputs appear in the source.</dd></dl>
 <p> OUTORDER = name [name]&#8230; ;</p>
 <dl>
-<dt>
-</dt><dd> Defines the order in which outputs appear in the truth table. If not specified, the order is that in which the outputs appear in the source.</dd></dl>
+<dd> Defines the order in which outputs appear in the truth table. If not specified, the order is that in which the outputs appear in the source.</dd></dl>
 <h3>Expression Syntax:</h3>
 <p> name</p>
 <dl>
-<dt>
-</dt><dd> A name is used to specify an input or output. The name must begin with a letter or underscore; subsequent characters may be letters, digits, underscores, asterisks, periods, square brackets, or angle brackets.</dd></dl>
+<dd> A name is used to specify an input or output. The name must begin with a letter or underscore; subsequent characters may be letters, digits, underscores, asterisks, periods, square brackets, or angle brackets.</dd></dl>
 <p> ZERO (or 0)</p>
 <dl>
-<dt>
-</dt><dd> Builtin input that always has the value zero (false).</dd></dl>
+<dd> Builtin input that always has the value zero (false).</dd></dl>
 <p> ONE (or 1)</p>
 <dl>
-<dt>
-</dt><dd> Builtin input that always has the value one (true).</dd></dl>
+<dd> Builtin input that always has the value one (true).</dd></dl>
 <p> ?</p>
 <dl>
-<dt>
-</dt><dd> Builtin input that always has the value &#8220;don&#8217;t care&#8221;.</dd></dl>
+<dd> Builtin input that always has the value &#8220;don&#8217;t care&#8221;.</dd></dl>
 <p> ( expression )</p>
 <dl>
-<dt>
-</dt><dd> Parenthesis may be used to change the order of evaluation.</dd></dl>
+<dd> Parenthesis may be used to change the order of evaluation.</dd></dl>
 <p> ! expression</p>
 <dl>
-<dt>
-</dt><dd> Gives the complement of <i>expression.</i></dd></dl>
+<dd> Gives the complement of <i>expression.</i></dd></dl>
 <p> expression &amp; expression</p>
 <dl>
-<dt>
-</dt><dd> Gives the logical conjunction of the two expressions. The &amp; operator associates left to right, and has the same precedence as !.</dd></dl>
+<dd> Gives the logical conjunction of the two expressions. The &amp; operator associates left to right, and has the same precedence as !.</dd></dl>
 <p> expression | expression</p>
 <dl>
-<dt>
-</dt><dd> Gives the logical disjunction of the two expressions. The | operator also associates left to right, and has a lower precedence than &amp;.</dd></dl>
+<dd> Gives the logical disjunction of the two expressions. The | operator also associates left to right, and has a lower precedence than &amp;.</dd></dl>
 <h3>Output Format</h3>
 <p> The output format may be controlled to a small extent using the character string <i>key.</i> The string is scanned left to right, and at each character code, a piece of output is generated corresponding to the character encountered. If -.key is not specified, the string &#8220;iopte&#8221; is used, or &#8220;iopfte&#8221; with the -f option. </p>
 <dl>

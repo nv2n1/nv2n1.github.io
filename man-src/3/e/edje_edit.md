@@ -455,7 +455,7 @@ description: "Edje_Edit.h – Functions to deal with edje internal object."
  edje_object_file_set(edje,'edj/file/name', 'group to load');
  edje_edit_state_color_set(edje, 'MyRectName', 'default 0.00', 255, 255, 0, 255);
  edje_edit_save(edje);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Function Documentation</h2>
 <h3>EAPI unsigned char edje_edit_data_add (Evas_Object * obj, const char * itemname, const char * value)</h3>
 <p>Create a new data object in the given edje If another data with the same name exists nothing is created and FALSE is returned. </p>

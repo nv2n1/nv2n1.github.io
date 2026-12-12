@@ -15,49 +15,49 @@ description: "arcresub – ARC Resubmission"
 <p> <code>arcresub [options] [jobid &#8230;]</code> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a</code>, <code>&#8211;all</code></dt>
+<dt><code>-a</code>, <code>--all</code></dt>
 <dd> all jobs</dd>
-<dt><code>-j</code>, <code>&#8211;joblist</code>=<i>filename</i></dt>
+<dt><code>-j</code>, <code>--joblist</code>=<i>filename</i></dt>
 <dd> the file storing information about active jobs (default ~/.arc/jobs.xml)</dd>
-<dt><code>-i</code>, <code>&#8211;jobids-from-file</code>=<i>filename</i></dt>
+<dt><code>-i</code>, <code>--jobids-from-file</code>=<i>filename</i></dt>
 <dd> a file containing a list of job IDs</dd>
-<dt><code>-o</code>, <code>&#8211;jobids-to-file</code>=<i>filename</i></dt>
+<dt><code>-o</code>, <code>--jobids-to-file</code>=<i>filename</i></dt>
 <dd> the IDs of the submitted jobs will be appended to this file</dd>
-<dt><code>-c</code>, <code>&#8211;cluster</code>=<i>name</i></dt>
+<dt><code>-c</code>, <code>--cluster</code>=<i>name</i></dt>
 <dd> select one or more computing elements: <i>name</i> can be an alias for a single CE, a group of CEs or a URL</dd>
-<dt><code>-q</code>, <code>&#8211;qluster</code>=<i>name</i></dt>
+<dt><code>-q</code>, <code>--qluster</code>=<i>name</i></dt>
 <dd> select one or more computing elements for the new jobs: <i>name</i> can be an alias for a single CE, a group of CEs or a URL</dd>
-<dt><code>-g</code>, <code>&#8211;index</code>=<i>name</i></dt>
+<dt><code>-g</code>, <code>--index</code>=<i>name</i></dt>
 <dd> select one or more registries: <i>name</i> can be an alias for a single registry, a group of registries or a URL</dd>
-<dt><code>-r</code>, <code>&#8211;rejectmanagement</code>=<i>URL</i></dt>
+<dt><code>-r</code>, <code>--rejectmanagement</code>=<i>URL</i></dt>
 <dd> skip jobs which are on a computing element with a given URL</dd>
-<dt><code>-R</code>, <code>&#8211;rejectdiscovery</code>=<i>URL</i></dt>
+<dt><code>-R</code>, <code>--rejectdiscovery</code>=<i>URL</i></dt>
 <dd> skip the service with the given URL during service discovery</dd>
-<dt><code>-S</code>, <code>&#8211;submissioninterface</code>=<i>InterfaceName</i></dt>
+<dt><code>-S</code>, <code>--submissioninterface</code>=<i>InterfaceName</i></dt>
 <dd> only use this interface for submitting (e.g. org.nordugrid.gridftpjob, org.ogf.glue.emies.activitycreation, org.ogf.bes)</dd>
-<dt><code>-I</code>, <code>&#8211;infointerface</code>=<i>InterfaceName</i></dt>
+<dt><code>-I</code>, <code>--infointerface</code>=<i>InterfaceName</i></dt>
 <dd> the computing element specified by URL at the command line should be queried using this information interface (possible options: org.nordugrid.ldapng, org.nordugrid.ldapglue2, org.nordugrid.wsrfglue2, org.ogf.glue.emies.resourceinfo)</dd>
-<dt><code>-k</code>, <code>&#8211;keep</code></dt>
+<dt><code>-k</code>, <code>--keep</code></dt>
 <dd> keep the files on the server (do not clean)</dd>
-<dt><code>-m</code>, <code>&#8211;same</code></dt>
+<dt><code>-m</code>, <code>--same</code></dt>
 <dd> resubmit to the same cluster</dd>
-<dt><code>-M</code>, <code>&#8211;not-same</code></dt>
+<dt><code>-M</code>, <code>--not-same</code></dt>
 <dd> do not resubmit to the same cluster</dd>
-<dt><code>-s</code>, <code>&#8211;status</code>=<i>statusstr</i></dt>
+<dt><code>-s</code>, <code>--status</code>=<i>statusstr</i></dt>
 <dd> only select jobs whose status is statusstr</dd>
-<dt><code>-P</code>, <code>&#8211;listplugins</code></dt>
+<dt><code>-P</code>, <code>--listplugins</code></dt>
 <dd> list the available plugins</dd>
-<dt><code>-t</code>, <code>&#8211;timeout</code>=<i>seconds</i></dt>
+<dt><code>-t</code>, <code>--timeout</code>=<i>seconds</i></dt>
 <dd> timeout in seconds (default 20)</dd>
-<dt><code>-z</code>, <code>&#8211;conffile</code>=<i>filename</i></dt>
+<dt><code>-z</code>, <code>--conffile</code>=<i>filename</i></dt>
 <dd> configuration file (default ~/.arc/client.conf)</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code>=<i>debuglevel</i></dt>
+<dt><code>-d</code>, <code>--debug</code>=<i>debuglevel</i></dt>
 <dd> FATAL, ERROR, WARNING, INFO, VERBOSE or DEBUG</dd>
-<dt><code>-b</code>, <code>&#8211;broker</code>=<i>broker</i></dt>
+<dt><code>-b</code>, <code>--broker</code>=<i>broker</i></dt>
 <dd> selected broker: Random (default), FastestQueue or custom</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> print version information</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> print help</dd></dl>
 <h2>ARGUMENTS</h2>
 <dl>
@@ -69,14 +69,14 @@ description: "arcresub – ARC Resubmission"
 <p> If the job description of a job to be resubmitted, contained any local input files, checksums of these was calculated and stored in the job list, and those will be used to check whether the files has changed. If local input files has changed the job will not be resubmitted. </p>
 <p> In case the job description is not found in the job list, it will be retrieved from the cluster holding the job. This description however might differ from the one originally used to submit the job, since both the submission client and the cluster can have made modifications to the job description. </p>
 <p> Upon resubmision the job will receive a new job ID, and the old job ID will be stored in the local job list file, enabling future back tracing of the resubmitted job. </p>
-<p> The name of the local job list file can used specified by the <code>&#8211;joblist</code> option. By specifying the <code>&#8211;all</code> option, all active jobs appearing the in job list file will be resubmitted. </p>
-<p> The <code>&#8211;cluster</code> option can be used to select or reject jobs at specific clusters to be resubmitted. See <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1) for a discussion of the format of arguments to this option. The <code>&#8211;qluster</code> option can be used to force the jobs to be resubmitted to a particular cluster, or to reject resubmission to a particular cluster. Again see <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1) for a discussion of the format of arguments to this option. The <code>&#8211;status</code> option can be used to select jobs in a specific state. These options can be repeated several times. See <code>arstat</code>(1) for possible state values. Which servers to query can be specified by giving the <code>&#8211;index</code> option to the command. See <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1) for a discussion of the format of arguments to this option. </p>
-<p> The default behaviour of <code>arcresub</code> is to resubmit to any cluster. This behaviour can be changed by specifying the <code>&#8211;same</code> or <code>&#8211;not-same</code> options. The former will resubmit a job to the same cluster as the job resides, and thus the <code>&#8211;qluster</code> and <code>&#8211;index</code> options is ignored. The latter will resubmit a job to any cluster except to the cluster it resides. Note the <code>&#8211;same</code> and <code>&#8211;not-same</code> options cannot be specified together. </p>
-<p> If the old job was successfully killed the job will be removed from the remote cluster unless the <code>&#8211;keep</code> option was specified. </p>
+<p> The name of the local job list file can used specified by the <code>--joblist</code> option. By specifying the <code>--all</code> option, all active jobs appearing the in job list file will be resubmitted. </p>
+<p> The <code>--cluster</code> option can be used to select or reject jobs at specific clusters to be resubmitted. See <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1) for a discussion of the format of arguments to this option. The <code>--qluster</code> option can be used to force the jobs to be resubmitted to a particular cluster, or to reject resubmission to a particular cluster. Again see <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1) for a discussion of the format of arguments to this option. The <code>--status</code> option can be used to select jobs in a specific state. These options can be repeated several times. See <code>arstat</code>(1) for possible state values. Which servers to query can be specified by giving the <code>--index</code> option to the command. See <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1) for a discussion of the format of arguments to this option. </p>
+<p> The default behaviour of <code>arcresub</code> is to resubmit to any cluster. This behaviour can be changed by specifying the <code>--same</code> or <code>--not-same</code> options. The former will resubmit a job to the same cluster as the job resides, and thus the <code>--qluster</code> and <code>--index</code> options is ignored. The latter will resubmit a job to any cluster except to the cluster it resides. Note the <code>--same</code> and <code>--not-same</code> options cannot be specified together. </p>
+<p> If the old job was successfully killed the job will be removed from the remote cluster unless the <code>--keep</code> option was specified. </p>
 <h2>FILES</h2>
 <dl>
 <dt><code>~/.arc/client.conf</code></dt>
-<dd> Some options can be given default values by specifying them in the ARC client configuration file. By using the <code>&#8211;conffile</code> option a different configuration file can be used than the default. </dd>
+<dd> Some options can be given default values by specifying them in the ARC client configuration file. By using the <code>--conffile</code> option a different configuration file can be used than the default. </dd>
 <dt><code>~/.arc/jobs.xml</code></dt>
 <dd> This a local list of the user&#8217;s active jobs. When a job is successfully submitted it is added to this list and when it is removed from the remote cluster it is removed from this list. This list is used as the list of all active jobs when the user specifies the </dd>
 </dl>

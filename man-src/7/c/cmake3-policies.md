@@ -154,7 +154,7 @@ endif()</pre>
 <dt>&bull;</dt>
 <dd>Expansion of <code>@VAR@</code> reference syntax defined by the <code>configure_file()</code> and <code>string(CONFIGURE)</code> commands is no longer performed in other contexts.</dd>
 <dt>&bull;</dt>
-<dd>Literal <code>${VAR}</code> reference syntax may contain only alphanumeric characters (<code>A-Z</code>, <code>a-z</code>, <code>0-9</code>) and the characters <code>_</code>, <code>.</code>, <code>/</code>, <code>&#8211;</code>, and <code>+</code>. Variables with other characters in their name may still be referenced indirectly, e.g. </dd>
+<dd>Literal <code>${VAR}</code> reference syntax may contain only alphanumeric characters (<code>A-Z</code>, <code>a-z</code>, <code>0-9</code>) and the characters <code>_</code>, <code>.</code>, <code>/</code>, <code>--</code>, and <code>+</code>. Variables with other characters in their name may still be referenced indirectly, e.g. </dd>
 <pre>set(varname &quot;otherwise &amp; disallowed $ characters&quot;)
 message(&quot;${${varname}}&quot;)</pre>
 <dt>&bull;</dt>

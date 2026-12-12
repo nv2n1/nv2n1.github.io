@@ -22,25 +22,24 @@ description: "euca-describe-instances – Show information about instances"
 <dd> limit results to specific instances</dd></dl>
 <h3>optional arguments:</h3>
 <dl>
-<dt><code>&#8211;show-empty-fields</code></dt>
+<dt><code>--show-empty-fields</code></dt>
 <dd> show empty values as &quot;(nil)&quot;</dd>
-<dt><code>-U</code> URL, <code>&#8211;url</code> URL</dt>
+<dt><code>-U</code> URL, <code>--url</code> URL</dt>
 <dd> compute service endpoint URL</dd>
-<dt><code>&#8211;region</code> USER [at] REGION</dt>
+<dt><code>--region</code> USER [at] REGION</dt>
 <dd> region and/or user names to search when looking up config file data</dd>
-<dt> <code>-I</code> KEY_ID, <code>&#8211;access-key-id</code> KEY_ID</dt>
-<dt> <code>-S</code> KEY, <code>&#8211;secret-key</code> KEY</dt>
-<dt> <code>&#8211;security-token</code> TOKEN</dt>
-<dt><code>&#8211;filter</code> NAME=VALUE</dt>
-<dd>
-</dd><dd>restrict results to those that meet criteria</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt> <code>-I</code> KEY_ID, <code>--access-key-id</code> KEY_ID</dt>
+<dt> <code>-S</code> KEY, <code>--secret-key</code> KEY</dt>
+<dt> <code>--security-token</code> TOKEN</dt>
+<dt><code>--filter</code> NAME=VALUE</dt>
+<dd>restrict results to those that meet criteria</dd>
+<dt><code>--debug</code></dt>
 <dd> show debugging output</dd>
-<dt><code>&#8211;debugger</code></dt>
+<dt><code>--debugger</code></dt>
 <dd> launch interactive debugger on error</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show the program&#8217;s version and exit</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> show this help message and exit</dd></dl>
 <h3>allowed filter names:</h3>
 <dl>
@@ -57,7 +56,7 @@ description: "euca-describe-instances – Show information about instances"
 <dt>block-device-mapping.delete-on-termination</dt>
 <dd> whether a volume is deleted upon instance termination</dd>
 <dt>block-device-mapping.device-name</dt>
-<dd> volume device name (e.g. <i>,/dev/sdf/</i>)</dd>
+<dd> volume device name (e.g. <i>/dev/sdf</i>)</dd>
 <dt>block-device-mapping.status</dt>
 <dd> volume status</dd>
 <dt>block-device-mapping.volume-id</dt>
@@ -139,7 +138,7 @@ description: "euca-describe-instances – Show information about instances"
 <dt>reservation-id</dt>
 <dd> ID of the instance&#8217;s reservation</dd>
 <dt>root-device-name</dt>
-<dd> root device name (e.g. <i>,/dev/sda1/</i>)</dd>
+<dd> root device name (e.g. <i>/dev/sda1</i>)</dd>
 <dt>root-device-type</dt>
 <dd> root device type (&quot;ebs&quot; or &quot;instance-store&quot;) spot-instance-request-id state-reason-code reason code for the most recent state change state-reason-message message describing the most recent state change</dd>
 <dt>subnet-id</dt>

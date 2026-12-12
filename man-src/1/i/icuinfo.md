@@ -10,26 +10,26 @@ description: "icuinfo – Shows some basic info about the current ICU"
 
 <p> <code>icuinfo</code> &#8211; Shows some basic info about the current ICU </p>
 <h2>SYNOPSIS</h2>
-<p> <code>icuinfo</code> [ <code>-h</code>, <code>-?</code>, <code>&#8211;help</code> ] [ <code>-V</code>, <code>&#8211;version</code> ] [ <code>-c</code>, <code>&#8211;copyright</code> ] [ <code>-i</code>, <code>&#8211;icudatadir</code><i> directory</i> ] [ <code>-v</code>, <code>&#8211;verbose</code> ] [ <code>-L</code>, <code>&#8211;list-plugins</code> ] [ <code>-m</code>, <code>&#8211;milisecond-time</code> ] [ <code>-K</code>, <code>&#8211;cleanup</code> ]</p>
+<p> <code>icuinfo</code> [ <code>-h</code>, <code>-?</code>, <code>--help</code> ] [ <code>-V</code>, <code>--version</code> ] [ <code>-c</code>, <code>--copyright</code> ] [ <code>-i</code>, <code>--icudatadir</code><i> directory</i> ] [ <code>-v</code>, <code>--verbose</code> ] [ <code>-L</code>, <code>--list-plugins</code> ] [ <code>-m</code>, <code>--milisecond-time</code> ] [ <code>-K</code>, <code>--cleanup</code> ]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>icuinfo</code> prints basic information about the current version of ICU.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>-?</code>, <code>--help</code></dt>
 <dd> Print help about usage and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print the version of <code>icuinfo</code> and exit.</dd>
-<dt><code>-c</code>, <code>&#8211;copyright</code></dt>
+<dt><code>-c</code>, <code>--copyright</code></dt>
 <dd> Embeds the standard ICU copyright into the <i>output-file</i>.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Display extra informative messages during execution.</dd>
-<dt><code>-i</code>, <code>&#8211;icudatadir</code><i> directory</i></dt>
+<dt><code>-i</code>, <code>--icudatadir</code><i> directory</i></dt>
 <dd> Look for any necessary ICU data files in <i>directory</i>. For example, the file <code>pnames.icu</code> must be located when ICU&#8217;s data is not built as a shared library. The default ICU data directory is specified by the environment variable <code>ICU_DATA</code>. Most configurations of ICU do not require this argument.</dd>
-<dt><code>-L</code>, <code>&#8211;list-plugins</code></dt>
+<dt><code>-L</code>, <code>--list-plugins</code></dt>
 <dd> If specified, list and diagnose issues with ICU plugins.</dd>
-<dt><code>-K</code>, <code>&#8211;cleanup</code></dt>
+<dt><code>-K</code>, <code>--cleanup</code></dt>
 <dd> Attempt to unload plugins before exiting.</dd>
-<dt><code>-m</code>, <code>&#8211;milisecond-time</code></dt>
+<dt><code>-m</code>, <code>--milisecond-time</code></dt>
 <dd> Print the current UTC time in milliseconds.</dd></dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright (C) 2010 International Business Machines Corporation and others </p>

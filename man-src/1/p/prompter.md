@@ -20,12 +20,10 @@ description: "prompter – prompting editor front-end for nmh"
 <p> Each non-empty component is copied to the draft and displayed on the terminal. </p>
 <p> The start of the message body is denoted by a blank line or a line of dashes. If the body is non-empty, the prompt, which isn&#8217;t written to the file, is </p>
 <dl>
-<dt>
-</dt><dd> &#8212;&#8212;&#8211;Enter additional text</dd></dl>
+<dd> &#8212;&#8212;&#8211;Enter additional text</dd></dl>
 <p> or (if <code>-prepend</code> was given) </p>
 <dl>
-<dt>
-</dt><dd> &#8212;&#8212;&#8211;Enter initial text</dd></dl>
+<dd> &#8212;&#8212;&#8211;Enter initial text</dd></dl>
 <p> Message-body typing is terminated with an end-of-file (usually CTRL-D). With the <code>-doteof</code> switch, a period on a line all by itself also signifies end-of-file. At this point control is returned to the calling program, where the user is asked &#8220;What now?&#8221;. See <code>whatnow (1)</code> for the valid options to this query. </p>
 <p> By using the <code>-prepend</code> switch, the user can add type-in to the beginning of the message body and have the rest of the body follow. This is useful for the <code>forw</code> command. </p>
 <p> By using the <code>-rapid</code> switch, if the draft already contains text in the message-body, it is not displayed on the user&#8217;s terminal. This is useful for low-speed terminals. </p>

@@ -13,12 +13,10 @@ description: "ndmetis – Computes a fill-reducing ordering of the vertices of t
 <p> <code>ndmetis</code> [<i>options</i>] <i>&lt;filename&gt;</i></p>
 <h2>DESCRIPTION</h2>
 <dl>
-<dt>
-</dt><dd> Required parameters</dd>
+<dd> Required parameters</dd>
 <dt>filename</dt>
 <dd> Stores the graph to be partitioned.</dd>
-<dt>
-</dt><dd> Optional parameters</dd>
+<dd> Optional parameters</dd>
 <dt> <code>-ctype</code>=<i>string</i></dt>
 <dd>Specifies the scheme to be used to match the vertices of the graph during the coarsening. The possible values are:</dd>
 <dt>rm</dt>

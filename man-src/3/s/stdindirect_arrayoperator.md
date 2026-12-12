@@ -4,6 +4,7 @@ name: "stdindirect_arrayoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdindirect_arrayoperator/"
+description: "std::indirect_array<T>::operator= - std::indirect_array<T>::operator="
 ---
 
 std::indirect_array&lt;T&gt;::operator= - std::indirect_array&lt;T&gt;::operator=

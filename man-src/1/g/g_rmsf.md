@@ -21,46 +21,46 @@ description: "g_rmsf – calculates atomic fluctuations"
 <p> With option <code> -dir</code> the average MSF (3&#215;3) matrix is diagonalized. This shows the directions in which the atoms fluctuate the most and the least.</p>
 <h2>FILES</h2>
 <p> <code>-f</code><i> traj.xtc</i> <code>Input</code><br/>
-&nbsp;<wbr>Trajectory: xtc trr trj gro g96 pdb cpt&nbsp;<wbr> </p>
+&nbsp;Trajectory: xtc trr trj gro g96 pdb cpt&nbsp; </p>
 <p> <code>-s</code><i> topol.tpr</i> <code>Input</code><br/>
-&nbsp;<wbr>Structure+mass(db): tpr tpb tpa gro g96 pdb&nbsp;<wbr> </p>
+&nbsp;Structure+mass(db): tpr tpb tpa gro g96 pdb&nbsp; </p>
 <p> <code>-n</code><i> index.ndx</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Index file&nbsp;<wbr> </p>
+&nbsp;Index file&nbsp; </p>
 <p> <code>-q</code><i> eiwit.pdb</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Protein data bank file&nbsp;<wbr> </p>
+&nbsp;Protein data bank file&nbsp; </p>
 <p> <code>-oq</code><i> bfac.pdb</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Protein data bank file&nbsp;<wbr> </p>
+&nbsp;Protein data bank file&nbsp; </p>
 <p> <code>-ox</code><i> xaver.pdb</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Protein data bank file&nbsp;<wbr> </p>
+&nbsp;Protein data bank file&nbsp; </p>
 <p> <code>-o</code><i> rmsf.xvg</i> <code>Output</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-od</code><i> rmsdev.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-oc</code><i> correl.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-dir</code><i> rmsf.log</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Log file&nbsp;<wbr> </p>
+&nbsp;Log file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-b</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>First frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;First frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-e</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Last frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;Last frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-dt</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Only use frame when t MOD dt&nbsp;<wbr>=&nbsp;<wbr>first time&nbsp;<wbr>(ps) </p>
+&nbsp;Only use frame when t MOD dt&nbsp;=&nbsp;first time&nbsp;(ps) </p>
 <p> <code>-[no]w</code><i>no </i><br/>
-&nbsp;<wbr>View output xvg, xpm, eps and pdb files </p>
+&nbsp;View output xvg, xpm, eps and pdb files </p>
 <p> <code>-[no]xvgr</code><i>yes </i><br/>
-&nbsp;<wbr>Add specific codes&nbsp;<wbr>(legends etc.)&nbsp;<wbr>in the output xvg files for the xmgrace program </p>
+&nbsp;Add specific codes&nbsp;(legends etc.)&nbsp;in the output xvg files for the xmgrace program </p>
 <p> <code>-[no]res</code><i>no </i><br/>
-&nbsp;<wbr>Calculate averages for each residue </p>
+&nbsp;Calculate averages for each residue </p>
 <p> <code>-[no]aniso</code><i>no </i><br/>
-&nbsp;<wbr>Compute anisotropic termperature factors </p>
+&nbsp;Compute anisotropic termperature factors </p>
 <p> <code>-[no]fit</code><i>yes </i><br/>
-&nbsp;<wbr>Do a least squares superposition before computing RMSF. Without this you must make sure that the reference structure and the trajectory match. </p>
+&nbsp;Do a least squares superposition before computing RMSF. Without this you must make sure that the reference structure and the trajectory match. </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

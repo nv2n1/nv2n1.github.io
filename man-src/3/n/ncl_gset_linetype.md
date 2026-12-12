@@ -16,8 +16,7 @@ description: "gset_linetype (Set line type) – sets the line type to solid or v
 <dt>linetype</dt>
 <dd>(Input) &#8211; The type of polyline to be drawn. Options are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&lt; 0</dt>
 <dd>Implementation dependent (not used in NCAR GKS-0A)</dd>
 <dt>1</dt>

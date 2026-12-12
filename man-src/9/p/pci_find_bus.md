@@ -13,8 +13,7 @@ description: "pci_find_bus – locate PCI bus from a given domain and bus number
 <h2>Arguments</h2>
 <p><i>domain</i></p>
 <dl>
-<dd>
-</dd><dd>number of PCI domain to search</dd></dl>
+<dd>number of PCI domain to search</dd></dl>
 <p> <i>busnr</i></p>
 <dl>
 <dd>number of desired PCI bus</dd></dl>

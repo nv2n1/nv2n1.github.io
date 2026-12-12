@@ -13,8 +13,7 @@ description: "rio_request_outb_dbell – request outbound doorbell message range
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device from which to allocate the doorbell resource</dd></dl>
+<dd>RIO device from which to allocate the doorbell resource</dd></dl>
 <p> <i>start</i></p>
 <dl>
 <dd>Doorbell message range start</dd></dl>

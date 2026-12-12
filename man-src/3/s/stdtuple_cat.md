@@ -4,6 +4,7 @@ name: "stdtuple_cat"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtuple_cat/"
+description: "std::tuple_cat - std::tuple_cat"
 ---
 
 std::tuple_cat - std::tuple_cat
@@ -44,14 +45,14 @@ struct TuplePrinter&lt;Tuple, 1&gt; {
         std::cout &lt;&lt; std::get&lt;0&gt;(t);
     }
 };</code></pre> 
-&nbsp;<wbr>&nbsp;template&lt;class... Args&gt; 
-&nbsp;<wbr>&nbsp;void print(const std::tuple&lt;Args...&gt;&amp; t) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::cout &lt;&lt; &quot;(&quot;; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;TuplePrinter&lt;decltype(t), sizeof...(Args)&gt;::print(t); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::cout &lt;&lt; &quot;)\n&quot;; 
-&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;// end helper function <pre><code>int main()
+&nbsp;&nbsp;template&lt;class... Args&gt; 
+&nbsp;&nbsp;void print(const std::tuple&lt;Args...&gt;&amp; t) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::cout &lt;&lt; &quot;(&quot;; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TuplePrinter&lt;decltype(t), sizeof...(Args)&gt;::print(t); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::cout &lt;&lt; &quot;)\n&quot;; 
+&nbsp;&nbsp;} 
+&nbsp;&nbsp;// end helper function <pre><code>int main()
 {
     std::tuple&lt;int, std::string, float&gt; t1(10, &quot;Test&quot;, 3.14);
     int n = 7;
@@ -63,13 +64,13 @@ struct TuplePrinter&lt;Tuple, 1&gt; {
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;(10, Test, 3.14, Foo, bar, 10, Test, 3.14, 10)
+&nbsp;&nbsp;(10, Test, 3.14, Foo, bar, 10, Test, 3.14, 10)
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a tuple object of the type defined by the argument types 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a tuple object of the type defined by the argument types 
 make_tuple <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a tuple of lvalue references or unpacks a tuple into individual objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a tuple of lvalue references or unpacks a tuple into individual objects 
 tie <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a tuple of rvalue references 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a tuple of rvalue references 
 forward_as_tuple <i>(function template)</i> 

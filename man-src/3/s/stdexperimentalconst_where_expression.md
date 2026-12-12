@@ -4,6 +4,7 @@ name: "stdexperimentalconst_where_expression"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalconst_where_expression/"
+description: "std::experimental::const_where_expression - std::experimental::const_where_expression"
 ---
 
 std::experimental::const_where_expression - std::experimental::const_where_expression
@@ -25,9 +26,9 @@ Valid combinations of (M, V) are: (simd_mask&lt;T, Abi&gt;, const simd&lt;T, Abi
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;negates selected elements 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;negates selected elements 
 operator- <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;stores selected elements to address 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stores selected elements to address 
 copy_to <i>(public member function)</i>
 
 <h2>Example</h2>

@@ -21,7 +21,7 @@ description: "mkfontscale – create an index of scalable font files for X"
 <dt><code>-s</code></dt>
 <dd> ignore scalable fonts. By default, scalable fonts are read. If <code>-b</code> is set, this flag has the side effect of enabling the reading of <code>fonts.scale</code> files.</dd>
 <dt><code>-o</code><i> filename</i></dt>
-<dd> send program output to <i>filename</i>; default is <code>fonts.scale</code> if bitmap fonts are not being read, and <code>fonts.dir</code> if they are. If <i>filename</i> is relative, it is created in the directory being processed. If it is the special value <code>&#8211;</code>, output is written to standard output.</dd>
+<dd> send program output to <i>filename</i>; default is <code>fonts.scale</code> if bitmap fonts are not being read, and <code>fonts.dir</code> if they are. If <i>filename</i> is relative, it is created in the directory being processed. If it is the special value <code>--</code>, output is written to standard output.</dd>
 <dt><code>-x</code><i> suffix</i></dt>
 <dd> exclude all files with the specified <i>suffix</i>.</dd>
 <dt><code>-a</code><i> encoding</i></dt>

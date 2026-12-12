@@ -20,23 +20,23 @@ description: "tpmtoken_import – import an X.509 certficate and/or an RSA key p
 <p> Importing an RSA key creates an RSA Public Key and an RSA Private Key PKCS#11 object. In order to associate the RSA PKCS#11 objects with an X.509 Public Key Certificate PKCS#11 object, the RSA PKCS#11 objects must have a subject name and key identifier associated with them. This can be accomplished by supplying the corresponding X.509 certificate as an optional command parameter. </p>
 <p> The input can contain PEM formatted representations of both an X.509 certificate and an RSA key. If both representations are present then an X.509 Public Key Certificate PKCS#11 object, an RSA Public Key PKCS#11 object and an RSA Private Key PKCS#11 object are created. </p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display command usage info.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Display command version info.</dd>
-<dt><code>-l</code>, <code>&#8211;log</code> [none|error|info|debug]</dt>
+<dt><code>-l</code>, <code>--log</code> [none|error|info|debug]</dt>
 <dd> Set logging level.</dd>
-<dt><code>-i</code>, <code>&#8211;idfile</code> FILE</dt>
+<dt><code>-i</code>, <code>--idfile</code> FILE</dt>
 <dd> Use FILE as the PEM formatted X.509 certificate input used to obtain the subject and id attributes</dd>
-<dt><code>-k</code>, <code>&#8211;token</code> STRING</dt>
+<dt><code>-k</code>, <code>--token</code> STRING</dt>
 <dd> Use STRING to identify the label of the PKCS#11 token to be used</dd>
-<dt><code>-n</code>, <code>&#8211;name</code> STRING</dt>
+<dt><code>-n</code>, <code>--name</code> STRING</dt>
 <dd> Use STRING as the label for the imported object(s)</dd>
-<dt><code>-p</code>, <code>&#8211;public</code></dt>
+<dt><code>-p</code>, <code>--public</code></dt>
 <dd> Import the object(s) as a public object</dd>
-<dt><code>-t</code>, <code>&#8211;type</code> key|cert</dt>
+<dt><code>-t</code>, <code>--type</code> key|cert</dt>
 <dd> Import only the specified object type</dd>
-<dt><code>-y</code>, <code>&#8211;yes</code></dt>
+<dt><code>-y</code>, <code>--yes</code></dt>
 <dd> Assume an answer of yes for any confirmation prompts that would normally be asked </dd>
 </dl>
 <h2>SEE ALSO</h2>

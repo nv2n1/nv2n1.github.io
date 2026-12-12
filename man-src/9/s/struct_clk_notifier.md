@@ -4,6 +4,7 @@ name: "struct_clk_notifier"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_clk_notifier/"
+description: "struct_clk_notifier - associate a clk with a notifier"
 ---
 
 struct_clk_notifier - associate a clk with a notifier

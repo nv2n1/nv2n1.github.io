@@ -4,6 +4,7 @@ name: "stdunique_lockoperatorbool"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdunique_lockoperatorbool/"
+description: "std::unique_lock<Mutex>::operatorbool - std::unique_lock<Mutex>::operatorbool"
 ---
 
 std::unique_lock&lt;Mutex&gt;::operatorbool - std::unique_lock&lt;Mutex&gt;::operatorbool
@@ -23,5 +24,5 @@ true if *this has an associated mutex and has acquired ownership of it, false ot
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tests whether the lock owns its associated mutex 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tests whether the lock owns its associated mutex 
 owns_lock <i>(public member function)</i> 

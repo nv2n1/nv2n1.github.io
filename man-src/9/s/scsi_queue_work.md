@@ -13,8 +13,7 @@ description: "scsi_queue_work – Queue work to the Scsi_Host workqueue."
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to Scsi_Host.</dd></dl>
+<dd>Pointer to Scsi_Host.</dd></dl>
 <p> <i>work</i></p>
 <dl>
 <dd>Work to queue for execution.</dd></dl>

@@ -18,7 +18,7 @@ description: "ctdbd.conf – CTDB daemon configuration file"
 <p> CTDB_PIDFILE=<i>FILENAME</i></p>
 <dl>
 <dd>FILENAME is the name of the file used to contain the process ID (PID) of the main CTDB daemon when it is running. This is passed from the initscript to <code><a href="/docs/linux/man/1-ctdbd_wrapper/">ctdbd_wrapper</a></code>(1). </dd>
-<p> Default is /var/run/ctdb/ctdbd.pid. Corresponds to <code>&#8211;pidfile</code>.</dl>
+<p> Default is /var/run/ctdb/ctdbd.pid. Corresponds to <code>--pidfile</code>.</dl>
 <h2>Global Configuration</h2>
 <p>These options may be used in the initscripts, daemon and scripts. </p>
 <p> CTDB_BASE=<i>DIRECTORY</i></p>
@@ -29,32 +29,32 @@ description: "ctdbd.conf – CTDB daemon configuration file"
 <p> Many of these variables are also used by event scripts. </p>
 <p> CTDB_CAPABILITY_LMASTER=yes|no</p>
 <dl>
-<dd>Defaults to yes. Corresponds to <code>&#8211;no-lmaster</code>.</dd></dl>
+<dd>Defaults to yes. Corresponds to <code>--no-lmaster</code>.</dd></dl>
 <p> CTDB_CAPABILITY_RECMASTER=yes|no</p>
 <dl>
-<dd>Defaults to yes. Corresponds to <code>&#8211;no-recmaster</code>.</dd></dl>
+<dd>Defaults to yes. Corresponds to <code>--no-recmaster</code>.</dd></dl>
 <p> CTDB_DBDIR=<i>DIRECTORY</i></p>
 <dl>
 <dd>Defaults to /var/lib/ctdb. </dd>
 <p> Apart from a DIRECTORY, this can take a special value of the form <code>tmpfs</code>[:<i>OPTIONS</i>]. OPTIONS is a comma-separated list of any permissible options to the tmpfs filesystem. The only pre-specified default is <code>mode=700</code>, which can overriden by specifying <code>mode</code> in OPTIONS. It probably makes sense to specify a maximum <code>size</code>. </p>
-<p> Corresponds to <code>&#8211;dbdir</code>.</dl>
+<p> Corresponds to <code>--dbdir</code>.</dl>
 <p> CTDB_DBDIR_PERSISTENT=<i>DIRECTORY</i></p>
 <dl>
 <dd>Defaults to /var/lib/ctdb/persistent. </dd>
-<p> Corresponds to <code>&#8211;dbdir-persistent</code>.</dl>
+<p> Corresponds to <code>--dbdir-persistent</code>.</dl>
 <p> CTDB_DBDIR_STATE=<i>DIRECTORY</i></p>
 <dl>
 <dd>Defaults to /var/lib/ctdb/state. </dd>
-<p> Corresponds to <code>&#8211;dbdir-state</code>.</dl>
+<p> Corresponds to <code>--dbdir-state</code>.</dl>
 <p> CTDB_DEBUGLEVEL=<i>DEBUGLEVEL</i></p>
 <dl>
-<dd>Default is NOTICE (2). Corresponds to <code>-d</code> or <code>&#8211;debug</code>.</dd></dl>
+<dd>Default is NOTICE (2). Corresponds to <code>-d</code> or <code>--debug</code>.</dd></dl>
 <p> CTDB_EVENT_SCRIPT_DIR=<i>DIRECTORY</i></p>
 <dl>
-<dd>Default is <i>CTDB_BASE</i>/events.d, so usually /etc/ctdb/events.d. Corresponds to <code>&#8211;event-script-dir</code>.</dd></dl>
+<dd>Default is <i>CTDB_BASE</i>/events.d, so usually /etc/ctdb/events.d. Corresponds to <code>--event-script-dir</code>.</dd></dl>
 <p> CTDB_LOGGING=<i>STRING</i></p>
 <dl>
-<dd>STRING specifies where ctdbd will write its log. The default is file:/var/log/log.ctdb. Corresponds to <code>&#8211;logging</code>. </dd>
+<dd>STRING specifies where ctdbd will write its log. The default is file:/var/log/log.ctdb. Corresponds to <code>--logging</code>. </dd>
 <p> Valid values are: </p>
 <p> file:<i>FILENAME</i></p>
 <dl>
@@ -76,47 +76,47 @@ description: "ctdbd.conf – CTDB daemon configuration file"
 </dl>
 <p> CTDB_LVS_PUBLIC_IP=<i>IPADDR</i></p>
 <dl>
-<dd>No default. Corresponds to &quot;<code>&#8211;lvs</code><code>&#8211;single-public-ip IPADDR&quot;</code>.</dd></dl>
+<dd>No default. Corresponds to &quot;<code>--lvs</code><code>--single-public-ip IPADDR&quot;</code>.</dd></dl>
 <p> CTDB_NODES=<i>FILENAME</i></p>
 <dl>
-<dd>Default is <i>CTDB_BASE</i>/nodes, so usually /etc/ctdb/nodes. Corresponds to <code>&#8211;nlist</code>.</dd></dl>
+<dd>Default is <i>CTDB_BASE</i>/nodes, so usually /etc/ctdb/nodes. Corresponds to <code>--nlist</code>.</dd></dl>
 <p> CTDB_NOTIFY_SCRIPT=<i>FILENAME</i></p>
 <dl>
-<dd>No default, usually /etc/ctdb/notify.sh. Corresponds to <code>&#8211;notification-script</code>.</dd></dl>
+<dd>No default, usually /etc/ctdb/notify.sh. Corresponds to <code>--notification-script</code>.</dd></dl>
 <p> CTDB_MAX_PERSISTENT_CHECK_ERRORS=<i>NUM</i></p>
 <dl>
-<dd>Default 0. Corresponds to <code>&#8211;max-persistent-check-errors</code>.</dd></dl>
+<dd>Default 0. Corresponds to <code>--max-persistent-check-errors</code>.</dd></dl>
 <p> CTDB_NODE_ADDRESS=<i>IPADDR</i></p>
 <dl>
-<dd>IPADDR is the private IP address that ctdbd will bind to. Corresponds to <code>&#8211;listen</code>. </dd>
+<dd>IPADDR is the private IP address that ctdbd will bind to. Corresponds to <code>--listen</code>. </dd>
 <p> By default ctdbd will select the first address from the nodes list that in can bind to. See also CTDB_NODES. </p>
 <p> This option is only required when automatic address detection can not be used. This can be the case when running multiple ctdbd daemons/nodes on the same physical host (usually for testing), using InfiniBand for the private network or on Linux when sysctl net.ipv4.ip_nonlocal_bind=1.</dl>
 <p> CTDB_PUBLIC_ADDRESSES=<i>FILENAME</i></p>
 <dl>
-<dd>No default, usually /etc/ctdb/public_addresses. Corresponds to <code>&#8211;public-addresses</code>.</dd></dl>
+<dd>No default, usually /etc/ctdb/public_addresses. Corresponds to <code>--public-addresses</code>.</dd></dl>
 <p> CTDB_PUBLIC_INTERFACE=<i>INTERFACE</i></p>
 <dl>
-<dd>No default. Corresponds to <code>&#8211;public-interface</code>.</dd></dl>
+<dd>No default. Corresponds to <code>--public-interface</code>.</dd></dl>
 <p> CTDB_RECOVERY_LOCK=<i>FILENAME</i></p>
 <dl>
-<dd>Defaults to /some/place/on/shared/storage, which should be change to a useful value. Corresponds to <code>&#8211;reclock</code>. </dd>
+<dd>Defaults to /some/place/on/shared/storage, which should be change to a useful value. Corresponds to <code>--reclock</code>. </dd>
 <p> For information about the recovery lock please see the RECOVERY LOCK section in <code><a href="/docs/linux/man/7-ctdb/">ctdb</a></code>(7).</dl>
 <p> CTDB_SCRIPT_LOG_LEVEL=<i>DEBUGLEVEL</i></p>
 <dl>
-<dd>Defaults to ERR (0). Corresponds to <code>&#8211;script-log-level</code>.</dd></dl>
+<dd>Defaults to ERR (0). Corresponds to <code>--script-log-level</code>.</dd></dl>
 <p> CTDB_SOCKET=<i>FILENAME</i></p>
 <dl>
-<dd>Defaults to /var/run/ctdb/ctdbd.socket. Corresponds to <code>&#8211;socket</code>. </dd>
+<dd>Defaults to /var/run/ctdb/ctdbd.socket. Corresponds to <code>--socket</code>. </dd>
 <p> If you change this then you probably want to set this in root&#8217;s environment (perhaps in a file in /etc/profile.d) so that you can use the <code><a href="/docs/linux/man/1-ctdb/">ctdb</a></code>(1) command in a straightforward manner.</dl>
 <p> CTDB_START_AS_DISABLED=yes|no</p>
 <dl>
-<dd>Default is no. Corresponds to <code>&#8211;start-as-disabled</code>.</dd></dl>
+<dd>Default is no. Corresponds to <code>--start-as-disabled</code>.</dd></dl>
 <p> CTDB_START_AS_STOPPED=yes|no</p>
 <dl>
-<dd>Default is no. Corresponds to <code>&#8211;start-as-stopped</code>.</dd></dl>
+<dd>Default is no. Corresponds to <code>--start-as-stopped</code>.</dd></dl>
 <p> CTDB_TRANSPORT=tcp|infiniband</p>
 <dl>
-<dd>Defaults to tcp. Corresponds to <code>&#8211;transport</code>.</dd></dl>
+<dd>Defaults to tcp. Corresponds to <code>--transport</code>.</dd></dl>
 <p> While the following variables do not translate into daemon options they are used by <code><a href="/docs/linux/man/1-ctdbd_wrapper/">ctdbd_wrapper</a></code>(1) when starting and stopping <code><a href="/docs/linux/man/1-ctdbd/">ctdbd</a></code>(1). </p>
 <p> CTDB_SHUTDOWN_TIMEOUT=<i>NUM</i></p>
 <dl>
@@ -164,9 +164,8 @@ description: "ctdbd.conf – CTDB daemon configuration file"
 <p> No default.</dl>
 <p>  <code>Example</code></p>
 <dl>
-<dd>
-</dd><dl>
-<dd></dd>
+<dl>
+
 <pre>CTDB_NATGW_NODES=/etc/ctdb/natgw_nodes
 CTDB_NATGW_PRIVATE_NETWORK=192.168.1.0/24
 CTDB_NATGW_DEFAULT_GATEWAY=10.0.0.1
@@ -208,9 +207,8 @@ CTDB_NATGW_STATIC_ROUTES=10.0.0.0/24</pre>
 <p> No default, usually 1000 and 9000.</dl>
 <p>  <code>Example</code></p>
 <dl>
-<dd>
-</dd><dl>
-<dd></dd>
+<dl>
+
 <pre>CTDB_PER_IP_ROUTING_CONF=/etc/ctdb/policy_routing
 CTDB_PER_IP_ROUTING_RULE_PREF=100
 CTDB_PER_IP_ROUTING_TABLE_ID_LOW=1000
@@ -229,8 +227,7 @@ CTDB_PER_IP_ROUTING_TABLE_ID_HIGH=9000</pre>
 <h3>Samba</h3>
 <p> <code>Eventscripts</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>49.winbind</dd></dl>
 <dl>
 <dd>50.samba</dd></dl>
@@ -268,8 +265,7 @@ CTDB_PER_IP_ROUTING_TABLE_ID_HIGH=9000</pre>
 <p>This includes parameters for the kernel NFS server. Alternative NFS subsystems (such as m[blue]<code>NFS-Ganesha</code>m[][1]) can be integrated using <i>CTDB_NFS_CALLOUT</i>. </p>
 <p>  <code>Eventscript</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>60.nfs</dd></dl>
 </dl>
 <p> CTDB_CLUSTER_FILESYSTEM_TYPE=gpfs</p>
@@ -301,8 +297,7 @@ CTDB_PER_IP_ROUTING_TABLE_ID_HIGH=9000</pre>
 <p>CTDB can manage the Apache web server. </p>
 <p>  <code>Eventscript</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>41.httpd</dd></dl>
 </dl>
 <p> CTDB_MANAGES_HTTPD=yes|no</p>
@@ -314,8 +309,7 @@ CTDB_PER_IP_ROUTING_TABLE_ID_HIGH=9000</pre>
 <p>CTDB has support to manage the popular anti-virus daemon ClamAV. </p>
 <p>  <code>Eventscript</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>31.clamd</dd></dl>
 <p> This eventscript is not enabled by default. Use <code>ctdb enablescript</code> to enable it.</dl>
 <p> CTDB_MANAGES_CLAMD=yes|no</p>
@@ -331,8 +325,7 @@ CTDB_PER_IP_ROUTING_TABLE_ID_HIGH=9000</pre>
 <p>CTDB has support for managing the Linux iSCSI tgtd service. </p>
 <p>  <code>Eventscript</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>70.iscsi</dd></dl>
 </dl>
 <p> CTDB_MANAGES_ISCSI=yes|no</p>
@@ -348,8 +341,7 @@ CTDB_PER_IP_ROUTING_TABLE_ID_HIGH=9000</pre>
 <p>CTDB can monitor multipath devices to ensure that active paths are available. </p>
 <p>  <code>Eventscript</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>20.multipathd</dd></dl>
 <p> This eventscript is not enabled by default. Use <code>ctdb enablescript</code> to enable it.</dl>
 <p> CTDB_MONITOR_MPDEVICES=<i>MP-DEVICE-LIST</i></p>
@@ -361,8 +353,7 @@ CTDB_PER_IP_ROUTING_TABLE_ID_HIGH=9000</pre>
 <p>CTDB can manage the vsftpd FTP server. </p>
 <p>  <code>Eventscript</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>40.vsftpd</dd></dl>
 </dl>
 <p> CTDB_MANAGES_VSFTPD=yes|no</p>
@@ -375,8 +366,7 @@ CTDB_PER_IP_ROUTING_TABLE_ID_HIGH=9000</pre>
 <p> Some checks are enabled by default. It is recommended that these checks remain enabled or are augmented by extra checks. There is no supported way of completely disabling the checks. </p>
 <p>  <code>Eventscripts</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>05.system</dd></dl>
 <p> Filesystem and memory usage monitoring is in 05.system.</dl>
 <p> CTDB_MONITOR_FILESYSTEM_USAGE=<i>FS-LIMIT-LIST</i></p>
@@ -465,7 +455,7 @@ CTDB_PER_IP_ROUTING_TABLE_ID_HIGH=9000</pre>
 <p> Default is no.</dl>
 <p> CTDB_VALGRIND=yes|no|<i>COMMAND</i></p>
 <dl>
-<dd>If &quot;yes&quot;, this causes <code><a href="/docs/linux/man/1-ctdbd/">ctdbd</a></code>(1) to be run under <code><a href="/docs/linux/man/1-valgrind/">valgrind</a></code>(1) with logs going to /var/log/ctdb_valgrind. If neither &quot;yes&quot; nor &quot;no&quot; then the value is assumed to be a COMMAND (e.g. a <code>valgrind</code> variation, a <code><a href="/docs/linux/man/1-gdb/">gdb</a></code>(1) command) that is used in place of the default <code>valgrind</code> command. In either case, the <code>&#8211;valgrind</code> option is passed to <code>ctdbd</code>. </dd>
+<dd>If &quot;yes&quot;, this causes <code><a href="/docs/linux/man/1-ctdbd/">ctdbd</a></code>(1) to be run under <code><a href="/docs/linux/man/1-valgrind/">valgrind</a></code>(1) with logs going to /var/log/ctdb_valgrind. If neither &quot;yes&quot; nor &quot;no&quot; then the value is assumed to be a COMMAND (e.g. a <code>valgrind</code> variation, a <code><a href="/docs/linux/man/1-gdb/">gdb</a></code>(1) command) that is used in place of the default <code>valgrind</code> command. In either case, the <code>--valgrind</code> option is passed to <code>ctdbd</code>. </dd>
 <p> Default is no.</dl>
 <p> CTDB_VARDIR=<i>DIRECTORY</i></p>
 <dl>

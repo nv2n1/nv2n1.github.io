@@ -10,7 +10,7 @@ description: "Xsecurity – X display access control"
 <p>Xsecurity &#8211; X display access control</p>
 <h2>Synopsis</h2>
 <p>X provides mechanism for implementing many access control systems. The sample implementation includes six mechanisms: </p>
-<pre><br>
+<pre><br/>
  Host Access Simple host-based access control.
  MIT-MAGIC-COOKIE-1 Shared plain-text &quot;cookies&quot;.
  XDM-AUTHORIZATION-1 Secure DES based private-keys.
@@ -60,7 +60,7 @@ description: "Xsecurity – X display access control"
 <dd>Unlike the <i>.Xauthority</i> file for clients, the authority file passed by xdm to a local X server (with &#8220;<code>-auth</code> <i>filename</i>&#8221;, see <a href="/docs/linux/man/1-xdm/">xdm</a>(1)) does contain the name of the credentials cache, since the X server will not have the <i>KRB5CCNAME</i> environment variable set. The data of the MIT-KERBEROS-5 entry is the credentials cache name and has the form &#8220;UU:FILE:<i>filename</i>&#8221;, where <i>filename</i> is the name of the credentials cache file created by xdm. Note again that this form is <i>not</i> used by clients.</dd></dl>
 <h2>Server Interpreted Access Types</h2>
 <p>The sample implementation includes several Server Interpreted mechanisms: </p>
-<pre><br>
+<pre><br/>
  IPv6 IPv6 literal addresses
  hostname Network host name
  localuser Local connection user id

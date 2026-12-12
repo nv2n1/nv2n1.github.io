@@ -12,4 +12,4 @@ description: "abw2text – convert AbiWord document into plain text"
 <h2>SYNOPSIS</h2>
 <p> <code>abw2text</code> [<i>OPTION</i>] <i>&lt;AbiWord Document&gt;</i></p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;info</code> Display document metadata instead of the text <code>&#8211;help</code> Shows this help message <code>&#8211;version</code> Output abw2text version </p>
+<p> <code>--info</code> Display document metadata instead of the text <code>--help</code> Shows this help message <code>--version</code> Output abw2text version </p>

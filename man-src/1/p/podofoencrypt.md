@@ -14,81 +14,64 @@ description: "podofoencrypt – encrypt PDF files and set PDF security settings"
 <h2>DESCRIPTION</h2>
 <p> <code>podofoencrypt</code> is one of the command line tools from the PoDoFo library that provide several useful operations to work with PDF files. It can encrypt PDF files using RC4 or AES encoding and can set PDF security settings. </p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Display the help text</dd></dl>
+<dd> Display the help text</dd></dl>
 <p> Algorithm: </p>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;rc4v1</code></dd>
+<dd> <code>--rc4v1</code></dd>
 <dl>
-<dt>
-</dt><dd> Use rc4v1 encryption</dd></dl>
-<p> <code>&#8211;rc4v2</code></p>
+<dd> Use rc4v1 encryption</dd></dl>
+<p> <code>--rc4v2</code></p>
 <dl>
-<dt>
-</dt><dd> Use rc4v2 encryption (Default value)</dd></dl>
-<p> <code>&#8211;aes</code></p>
+<dd> Use rc4v2 encryption (Default value)</dd></dl>
+<p> <code>--aes</code></p>
 <dl>
-<dt>
-</dt><dd> Use aes encryption (currently not supported)</dd></dl>
+<dd> Use aes encryption (currently not supported)</dd></dl>
 </dl>
 <p> Passwords: </p>
 <dl>
-<dt>
-</dt><dd> <code>-u &lt;password&gt;</code></dd>
+<dd> <code>-u &lt;password&gt;</code></dd>
 <dl>
-<dt>
-</dt><dd> An optional user password</dd></dl>
+<dd> An optional user password</dd></dl>
 <p> <code>-o &lt;password&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> The required owner password</dd></dl>
+<dd> The required owner password</dd></dl>
 </dl>
 <p> Permissions:</p>
 <dl>
-<dt>
-</dt><dd>
-<p> <code>&#8211;print</code></p>
+<dd>
+<p> <code>--print</code></p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Allow printing the document</dd></dl>
-<p> <code>&#8211;edit</code></p>
+<p> <code>--edit</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Allow modification of the document besides annotations, form fields or changing pages</dd></dl>
-<p> <code>&#8211;copy</code></p>
+<p> <code>--copy</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Allow extraction of text and graphics</dd></dl>
-<p> <code>&#8211;editnotes</code></p>
+<p> <code>--editnotes</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Add or modify text annoations or form fields (if ePdfPermissions_Edit is set also allow to create interactive form fields including signature)</dd></dl>
-<p> <code>&#8211;fillandsign</code></p>
+<p> <code>--fillandsign</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Fill in existing form or signature fields</dd></dl>
-<p> <code>&#8211;accessible</code></p>
+<p> <code>--accessible</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Extract text and graphics to support user with disabillities</dd></dl>
-<p> <code>&#8211;assemble</code></p>
+<p> <code>--assemble</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Assemble the document: insert, create, rotate delete pages or add bookmarks</dd></dl>
-<p> <code>&#8211;highprint </code></p>
+<p> <code>--highprint </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Print a high resolution version of the document </p>
 </dd></dl>
 </dl>

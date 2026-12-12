@@ -85,7 +85,7 @@ description: "pdcp – copy files to groups of hosts in parallel rpdcp – (reve
 Copy / etc / hosts to foo01, foo02, ..., foo05 pdcp - w foo[01 - 05] / etc / hosts / etc Copy / etc / hosts to foo7, foo9, foo10 pdcp - w foo[7, 9 - 10] / etc / hosts / etc Copy / etc / hosts to foo0, foo4, foo5 pdcp - w foo[0 - 5] - x foo[1 - 3] / etc / hosts / etc
 </code></pre>
 <p> As a reminder to the reader, some shells will interpret brackets (&#8216;[&#8216; and &#8216;]&#8217;) for pattern matching. Depending on your shell, it may be necessary to enclose ranged lists within quotes. For example, in tcsh, the first example above should be executed as: </p>
-<p>&nbsp;<wbr>pdcp -w&nbsp;<wbr>&quot;foo[01-05]&quot;&nbsp;<wbr>/etc/hosts&nbsp;<wbr>/etc </p>
+<p>&nbsp;pdcp -w&nbsp;&quot;foo[01-05]&quot;&nbsp;/etc/hosts&nbsp;/etc </p>
 <h2>ORIGIN</h2>
 <p> Pdsh/pdcp was originally a rewrite of IBM dsh(1) by Jim Garlick &lt;garlick [at] llnl.gov&gt; on LLNL&#8217;s ASCI Blue-Pacific IBM SP system. It is now also used on Linux clusters at LLNL. </p>
 <h2>LIMITATIONS</h2>

@@ -13,8 +13,7 @@ description: "ata_scsi_pass_thru – convert ATA pass-thru CDB to taskfile"
 <h2>Arguments</h2>
 <p><i>qc</i></p>
 <dl>
-<dd>
-</dd><dd>command structure to be initialized</dd></dl>
+<dd>command structure to be initialized</dd></dl>
 <h2>Description</h2>
 <p>Handles either 12 or 16-byte versions of the CDB.</p>
 <h2>Return</h2>

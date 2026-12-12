@@ -4,6 +4,7 @@ name: "rpc_count_iostats"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_count_iostats/"
+description: "rpc_count_iostats - tally up per-task stats"
 ---
 
 rpc_count_iostats - tally up per-task stats
@@ -15,7 +16,7 @@ rpc_count_iostats - tally up per-task stats
 <h2>Arguments</h2>
 
 <i>task</i>
-<dl><dd></dd><dd>completed rpc_task</dd></dl>
+<dl><dd>completed rpc_task</dd></dl>
  
 
  <i>stats</i>

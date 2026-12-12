@@ -4,6 +4,7 @@ name: "pci_irq_vector"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_irq_vector/"
+description: "pci_irq_vector - return Linux IRQ number of a device vector"
 ---
 
 pci_irq_vector - return Linux IRQ number of a device vector
@@ -15,7 +16,7 @@ pci_irq_vector - return Linux IRQ number of a device vector
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>PCI device to operate on</dd></dl>
+<dl><dd>PCI device to operate on</dd></dl>
  
 
  <i>nr</i>

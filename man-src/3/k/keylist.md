@@ -39,14 +39,14 @@ TclX_KeyedListGetKeys (Tcl_Interp *interp,
 <dl COMPACT>
 <dd>A pointer to the object.</dd></dl>
 <h3>TclX_KeyedListGet</h3>
-<p>&nbsp;<wbr>&nbsp;<wbr>Retrieve a key value from a keyed list. </p>
+<p>&nbsp;&nbsp;Retrieve a key value from a keyed list. </p>
 <p> Parameters:</p>
 <dl COMPACT>
 <dd><code>o </code><i>interp</i> &#8211; Error message will be return in result if there is an error.<br/>
  <code>o </code><i>keylPtr</i> &#8211; Keyed list object to get key from.<br/>
  <code>o </code><i>key</i> &#8211; The name of the key to extract. Will recusively process sub-keys seperated by `.&#8217;.<br/>
  <code>o </code><i>valueObjPtrPtr</i> &#8211; If the key is found, a pointer to the key object<br/>
-&nbsp;<wbr>is returned here.&nbsp;<wbr>&nbsp;<wbr>NULL is returned if the key is not present.
+&nbsp;is returned here.&nbsp;&nbsp;NULL is returned if the key is not present.
 </dd></dl>
 <p> Returns:</p>
 <dl COMPACT>
@@ -55,7 +55,7 @@ TclX_KeyedListGetKeys (Tcl_Interp *interp,
  <code>o TCL_ERROR</code> &#8211; If an error occured.
 </dd></dl>
 <h3>TclX_KeyedListSet</h3>
-<p>&nbsp;<wbr>&nbsp;<wbr>Set a key value in keyed list object. </p>
+<p>&nbsp;&nbsp;Set a key value in keyed list object. </p>
 <p> Parameters:</p>
 <dl COMPACT>
 <dd><code>o </code><i>interp</i> &#8211; Error message will be return in result object.<br/>
@@ -65,9 +65,9 @@ TclX_KeyedListGetKeys (Tcl_Interp *interp,
 </dd></dl>
 <p> Returns:</p>
 <dl COMPACT>
-<dd>&nbsp;<wbr>&nbsp;<wbr>TCL_OK or TCL_ERROR.</dd></dl>
+<dd>&nbsp;&nbsp;TCL_OK or TCL_ERROR.</dd></dl>
 <h3>TclX_KeyedListDelete</h3>
-<p>&nbsp;<wbr>&nbsp;<wbr>Delete a key value from keyed list. </p>
+<p>&nbsp;&nbsp;Delete a key value from keyed list. </p>
 <p> Parameters:</p>
 <dl COMPACT>
 <dd><code>o </code><i>interp</i> &#8211; Error message will be return in result if there is an error.<br/>
@@ -81,7 +81,7 @@ TclX_KeyedListGetKeys (Tcl_Interp *interp,
  <code>o TCL_ERROR</code> &#8211; If an error occured.
 </dd></dl>
 <h3>TclX_KeyedListGetKeys</h3>
-<p>&nbsp;<wbr>&nbsp;<wbr>Retrieve a list of keyed list keys. </p>
+<p>&nbsp;&nbsp;Retrieve a list of keyed list keys. </p>
 <p> Parameters:</p>
 <dl COMPACT>
 <dd><code>o </code><i>interp</i> &#8211; Error message will be return in result if there is an error.<br/>

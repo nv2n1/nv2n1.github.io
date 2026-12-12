@@ -13,9 +13,9 @@ description: "authconfig-gtk, system-config-authentication – GUI utility for c
 <h2>Description</h2>
 <p><code>authconfig-gtk</code> provides a simple graphical user interface for configuring user identity and system authentication services. It provides basic configuration options to handle NIS, LDAP, Kerberos 5, and Winbind client configuration. </p>
 <h2>Options</h2>
-<p>If the <code>&#8211;nox</code> option is specified, <code>authconfig</code> command line utility is run instead of the GUI. </p>
-<p> The <code>&#8211;updateall</code> option forces overwriting of all configuration files not only the files affected by the changes made in the user interaction with the GUI. This option can be useful in case the configuration files are broken by manual editing. </p>
-<p> The <code>&#8211;firstboot</code> option is to be used only when <i>firstboot</i> utility runs the GUI during the first setup of the system after installation.</p>
+<p>If the <code>--nox</code> option is specified, <code>authconfig</code> command line utility is run instead of the GUI. </p>
+<p> The <code>--updateall</code> option forces overwriting of all configuration files not only the files affected by the changes made in the user interaction with the GUI. This option can be useful in case the configuration files are broken by manual editing. </p>
+<p> The <code>--firstboot</code> option is to be used only when <i>firstboot</i> utility runs the GUI during the first setup of the system after installation.</p>
 <h2>Return Codes</h2>
 <p><code>authconfig-gtk</code> returns 0 on success, non zero on error.</p>
 <h2>See Also</h2>

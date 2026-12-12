@@ -18,15 +18,14 @@ description: "virt-clone – clone existing virtual machine images"
 <h2>GENERAL OPTIONS</h2>
 <p> Most options are not required. Minimum requirements are &#8211;original or &#8211;original-xml (to specify the guest to clone), &#8211;name, and appropriate storage options via -file.</p>
 <dl>
-<dt><code>&#8211;connect</code> URI</dt>
+<dt><code>--connect</code> URI</dt>
 <dd> Connect to a non-default hypervisor. See <i><a href="/docs/linux/man/1-virt-install/">virt-install</a></i>(1) for details</dd>
 <dt><code>-o</code> ORIGINAL_GUEST</dt>
-<dd>
-</dd><dt><code>&#8211;original</code> ORIGINAL_GUEST</dt>
+<dt><code>--original</code> ORIGINAL_GUEST</dt>
 <dd> Name of the original guest to be cloned. This guest must be shut off or paused since it is not possible to safely clone active guests at this time.</dd>
-<dt><code>&#8211;original-xml</code> ORIGINAL_XML</dt>
+<dt><code>--original-xml</code> ORIGINAL_XML</dt>
 <dd> Libvirt guest xml file to use as the original guest. The guest does not need to be defined on the libvirt connection. This takes the place of the <tt>&quot;--original&quot;</tt> parameter.</dd>
-<dt><code>&#8211;auto-clone</code></dt>
+<dt><code>--auto-clone</code></dt>
 <dd> Generate a new guest name, and paths for new storage. </dd>
 <p> An example or possible generated output: </p>
 <pre>
@@ -37,48 +36,41 @@ description: "virt-clone – clone existing virtual machine images"
 </pre>
 <p> If generated names collide with existing VMs or storage, a number is appended, such as foobar-clone-1.img, or MyVM-clone-3.</p>
 <dt><code>-n</code> NAME</dt>
-<dd>
-</dd><dt><code>&#8211;name</code> NAME</dt>
+<dt><code>--name</code> NAME</dt>
 <dd> Name of the new guest virtual machine instance. This must be unique amongst all guests known to the hypervisor connection, including those not currently active.</dd>
 <dt><code>-u</code> UUID</dt>
-<dd>
-</dd><dt><code>&#8211;uuid</code> UUID</dt>
+<dt><code>--uuid</code> UUID</dt>
 <dd> UUID for the guest; if none is given a random UUID will be generated. If you specify UUID, you should use a 32-digit hexadecimal number. UUID are intended to be unique across the entire data center, and indeed world. Bear this in mind if manually specifying a UUID</dd>
 <dt><code>-f</code> DISKFILE</dt>
-<dd>
-</dd><dt><code>&#8211;file</code> DISKFILE</dt>
+<dt><code>--file</code> DISKFILE</dt>
 <dd> Path to the file, disk partition, or logical volume to use as the backing store for the new guest&#8217;s virtual disk. If the original guest has multiple disks, this parameter must be repeated multiple times, once per disk in the original virtual machine.</dd>
-<dt><code>&#8211;force-copy</code> TARGET</dt>
+<dt><code>--force-copy</code> TARGET</dt>
 <dd> Force cloning the passed disk target (&#8216;hdc&#8217;, &#8216;sda&#8217;, etc.). By default, <tt>&quot;virt-clone&quot;</tt> will skip certain disks, such as those marked &#8216;readonly&#8217; or &#8216;shareable&#8217;.</dd>
-<dt><code>&#8211;nonsparse</code></dt>
+<dt><code>--nonsparse</code></dt>
 <dd> Fully allocate the new storage if the path being cloned is a sparse file. See <i><a href="/docs/linux/man/1-virt-install/">virt-install</a></i>(1) for more details on sparse vs. nonsparse.</dd>
-<dt><code>&#8211;preserve-data</code></dt>
+<dt><code>--preserve-data</code></dt>
 <dd> No storage is cloned: disk images specific by &#8211;file are preserved as is, and referenced in the new clone XML. This is useful if you want to clone a VM XML template, but not the storage contents.</dd>
-<dt><code>&#8211;reflink</code></dt>
+<dt><code>--reflink</code></dt>
 <dd> When &#8211;reflink is specified, perform a lightweight copy. This is much faster if source images and destination images are all on the same btrfs filesystem. If COW copy is not possible, then virt-clone fails.</dd>
 <dt><code>-m</code> MAC</dt>
-<dd>
-</dd><dt><code>&#8211;mac</code> MAC</dt>
+<dt><code>--mac</code> MAC</dt>
 <dd> Fixed MAC address for the guest; If this parameter is omitted, or the value <tt>&quot;RANDOM&quot;</tt> is specified a suitable address will be randomly generated. Addresses are applied sequentially to the networks as they are listed in the original guest XML.</dd>
-<dt><code>&#8211;print-xml</code></dt>
+<dt><code>--print-xml</code></dt>
 <dd> Print the generated clone XML and exit without cloning.</dd>
-<dt><code>&#8211;replace</code></dt>
+<dt><code>--replace</code></dt>
 <dd> Shutdown and remove any existing guest with the passed <tt>&quot;--name&quot;</tt> before cloning the original guest.</dd>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show the help message and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show program&#8217;s version number and exit</dd>
-<dt><code>&#8211;check</code></dt>
+<dt><code>--check</code></dt>
 <dd> Enable or disable some validation checks. See <i><a href="/docs/linux/man/1-virt-install/">virt-install</a></i>(1) for more details.</dd>
 <dt><code>-q</code></dt>
-<dd>
-</dd><dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Suppress non-error output.</dd>
 <dt><code>-d</code></dt>
-<dd>
-</dd><dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Print debugging information to the terminal when running the install process. The debugging information is also stored in <tt>&quot;~/.cache/virt-manager/virt-clone.log&quot;</tt> even if this parameter is omitted.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Clone the guest called <tt>&quot;demo&quot;</tt> on the default connection, auto generating a new name and disk clone path. </p>

@@ -10,7 +10,7 @@ description: "eventfd_signal – Adds n to the eventfd counter."
 <p>eventfd_signal &#8211; Adds <i>n</i> to the eventfd counter.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>__u64 eventfd_signal(struct eventfd_ctx&nbsp;<wbr>*&nbsp;<wbr></code><i>ctx</i><code>, __u64&nbsp;<wbr></code><i>n</i><code>);</code></dt></dl>
+<dt> <code>__u64 eventfd_signal(struct eventfd_ctx&nbsp;*&nbsp;</code><i>ctx</i><code>, __u64&nbsp;</code><i>n</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>ctx</i></p>
 <dl>

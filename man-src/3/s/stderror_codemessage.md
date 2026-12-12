@@ -4,6 +4,7 @@ name: "stderror_codemessage"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stderror_codemessage/"
+description: "std::error_code::message - std::error_code::message"
 ---
 
 std::error_code::message - std::error_code::message

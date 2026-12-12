@@ -16,21 +16,21 @@ description: "fcnsq – Fibre Channel Name Server Query Tool"
 <p> <code>fcnsq</code> ?</p>
 <h2>Description</h2>
 <p>The <code>fcnsq</code> command performs Fibre Channel Name Server queries for a user-specified FC Host. The supported name server query commands include: Get Port Name (GPN), Get Node Name (GNN), Get Symbolic Node Name (GSNN), and Get Symbolic Port Name (GSPN) as described in FC-GS-3 for the Common Transport (CT) services. </p>
-<p> <code>fcnsq</code> takes the host bsg name as the input for the target host. Host bsg name must be a valid bsg device, e.g., &quot;host12&quot; as derived from /dev/bsg/fc_host12. For each name server query command, the argument is either a Port ID or a World Wide Port Name. Port IDs and World Wide Names must be specified in hexadecimal. To disable verbose output, use the <code>&#8211;quiet</code> option.</p>
+<p> <code>fcnsq</code> takes the host bsg name as the input for the target host. Host bsg name must be a valid bsg device, e.g., &quot;host12&quot; as derived from /dev/bsg/fc_host12. For each name server query command, the argument is either a Port ID or a World Wide Port Name. Port IDs and World Wide Names must be specified in hexadecimal. To disable verbose output, use the <code>--quiet</code> option.</p>
 <h2>Options</h2>
-<p><code>host</code> <code>&#8211;gpn</code> <i>port_id</i></p>
+<p><code>host</code> <code>--gpn</code> <i>port_id</i></p>
 <dl>
 <dd>Get Port Name by Port ID for <i>host</i>.</dd></dl>
-<p> <code>host</code> <code>&#8211;gnn</code> <i>port_id</i></p>
+<p> <code>host</code> <code>--gnn</code> <i>port_id</i></p>
 <dl>
 <dd>Get Node Name by Port ID for <i>host</i>.</dd></dl>
-<p> <code>host</code> <code>&#8211;gspn</code> <i>port_id</i></p>
+<p> <code>host</code> <code>--gspn</code> <i>port_id</i></p>
 <dl>
 <dd>Get Symbolic Port Name by Port ID for <i>host</i>.</dd></dl>
-<p> <code>host</code> <code>&#8211;gsnn</code> <i>wwpn</i></p>
+<p> <code>host</code> <code>--gsnn</code> <i>wwpn</i></p>
 <dl>
 <dd>Get Symbolic Node Name by World Wide Port Name for <i>host</i>.</dd></dl>
-<p> <code>-q</code>, <code>&#8211;quiet</code></p>
+<p> <code>-q</code>, <code>--quiet</code></p>
 <dl>
 <dd>Disable verbose output.</dd></dl>
 <p> <code>?</code></p>

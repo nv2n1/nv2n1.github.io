@@ -19,12 +19,10 @@ description: "getdata — retrieve data from a dirfile database"
 <p> The <i>dirfile</i> argument must point to a valid DIRFILE object previously created by a call to <code><a href="/docs/linux/man/3-dirfile_open/">dirfile_open</a></code>(3). The argument <i>data_out</i> must point to a valid memory location of sufficient size to hold all data requested. </p>
 <p> The first sample returned will be</p>
 <dl>
-<dt>
-</dt><dd> <i>first_frame</i> * <i>samples_per_frame</i> + <i>first_sample</i></dd></dl>
+<dd> <i>first_frame</i> * <i>samples_per_frame</i> + <i>first_sample</i></dd></dl>
 <p> as measured from the start of the dirfile, where <i>samples_per_frame</i> is the number of samples per frame as returned by <code><a href="/docs/linux/man/3-get_spf/">get_spf</a></code>(3). The number of samples fetched is, similarly,</p>
 <dl>
-<dt>
-</dt><dd> <i>num_frames</i> * <i>samples_per_frame</i> + <i>num_samples</i>.</dd></dl>
+<dd> <i>num_frames</i> * <i>samples_per_frame</i> + <i>num_samples</i>.</dd></dl>
 <p> Although calling <code>getdata</code>() using both samples and frames is possible, the function is typically called with either <i>num_samples</i> and <i>first_sample</i>, or <i>num_frames</i> and <i>first_frames</i>, equal to zero. </p>
 <p> The <i>return_type</i> argument should be one of the following symbols, which indicates the desired return type of the data:</p>
 <dl>

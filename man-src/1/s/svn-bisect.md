@@ -5,6 +5,7 @@ name: "svn-bisect"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-svn-bisect/"
+description: "svn-bisect(1) Linux manual page"
 ---
 
 svn-bisect 
@@ -272,12 +273,12 @@ svn - bisect skip[&lt;rev&gt;[&lt;rev&gt;...]]
 <h2>THANKS</h2>
 
  * Thanks to the git-bisect author(s), for coming up with a user interface that 
-&nbsp;<wbr>&nbsp;<wbr>I actually like. 
+&nbsp;&nbsp;I actually like. 
 
  * Thanks to Will Coleda for inspiring me to actually write and release this. 
 
  * Thanks to the Parrot project for having so much random stuff going on as to 
-&nbsp;<wbr>&nbsp;<wbr>make a tool like this necessary.
+&nbsp;&nbsp;make a tool like this necessary.
 
 <h2>SEE ALSO</h2>
 

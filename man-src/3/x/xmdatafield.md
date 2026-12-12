@@ -187,10 +187,9 @@ description: "XmDataField — The DataField widget class"
 <dt><code>XmNpicture</code></dt>
 <dd>Specifies a picture for data entry in the widget. A picture acts as a template that formats the value you enter in a field. An example would be the US Phone Number picture: (###)###-####. The picture is used to convert characters entered into the field to a formatted value.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>Character interpretations</code></dt>
-<dd></dd></dl>
+</dl>
 <p> The following lists and defines the characters you can use in a picture, and how the DataField widget interprets them.</p>
 <dl COMPACT>
 <dt><i>#</i></dt>

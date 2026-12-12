@@ -4,6 +4,7 @@ name: "struct_usb_interface_cache"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_usb_interface_cache/"
+description: "struct_usb_interface_cache - long-term representation of a device interface"
 ---
 
 struct_usb_interface_cache - long-term representation of a device interface

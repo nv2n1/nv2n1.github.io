@@ -4,6 +4,7 @@ name: "stdforward_list"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdforward_list/"
+description: "std::forward_list<T,Allocator>::~forward_list - std::forward_list<T,Allocator>::~forward_list"
 ---
 
 std::forward_list&lt;T,Allocator&gt;::~forward_list - std::forward_list&lt;T,Allocator&gt;::~forward_list

@@ -58,15 +58,15 @@ description: "ufw-framework – using the ufw framework"
 <p> After modifying any of these files, you must reload <code>ufw</code> for the rules to take effect. See the EXAMPLES section for common uses of these rules files.</p>
 <h2>Modules</h2>
 <p>Netfilter has many different connection tracking modules. These modules are aware of the underlying protocol and allow the administrator to simplify his or her rule sets. You can adjust which netfilter modules to load by adjusting IPT_MODULES in /etc/default/ufw. Some popular modules to load are: </p>
-<p>&nbsp;<wbr>&nbsp;nf_conntrack_ftp<br/>
-&nbsp;<wbr>&nbsp;nf_nat_ftp<br/>
-&nbsp;<wbr>&nbsp;nf_conntrack_irc<br/>
-&nbsp;<wbr>&nbsp;nf_nat_irc<br/>
-&nbsp;<wbr>&nbsp;nf_conntrack_netbios_ns<br/>
-&nbsp;<wbr>&nbsp;nf_conntrack_pptp<br/>
-&nbsp;<wbr>&nbsp;nf_conntrack_tftp<br/>
-&nbsp;<wbr>&nbsp;nf_nat_tftp<br/>
-&nbsp;<wbr>&nbsp;nf_conntrack_sane </p>
+<p>&nbsp;&nbsp;nf_conntrack_ftp<br/>
+&nbsp;&nbsp;nf_nat_ftp<br/>
+&nbsp;&nbsp;nf_conntrack_irc<br/>
+&nbsp;&nbsp;nf_nat_irc<br/>
+&nbsp;&nbsp;nf_conntrack_netbios_ns<br/>
+&nbsp;&nbsp;nf_conntrack_pptp<br/>
+&nbsp;&nbsp;nf_conntrack_tftp<br/>
+&nbsp;&nbsp;nf_nat_tftp<br/>
+&nbsp;&nbsp;nf_conntrack_sane </p>
 <p> Unconditional loading of connection tracking modules (nf_conntrack_*) in this manner is deprecated. <code>ufw</code> continues to support the functionality but new configuration should only contain the specific modules required for the site. For more information, see CONNECTION HELPERS.</p>
 <h2>Kernel Parameters</h2>
 <p><code>ufw</code> will read in /etc/ufw/sysctl.conf on boot when enabled. Please note that /etc/ufw/sysctl.conf overrides values in the system systcl.conf (usually /etc/sysctl.conf). Administrators can change the file used by modifying /etc/default/ufw.</p>
@@ -100,7 +100,7 @@ description: "ufw-framework – using the ufw framework"
 <dd>&nbsp;*nat<br/>
 &nbsp;:PREROUTING ACCEPT&nbsp;[0:0]<br/>
 &nbsp;-A PREROUTING -p tcp -i eth0 &#8211;dport 80 -j DNAT&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8211;to-destination 10.0.0.2:80<br/>
+&nbsp;&nbsp;&nbsp;&#8211;to-destination 10.0.0.2:80<br/>
 &nbsp;COMMIT</dd>
 <dt>Add the <code>ufw route</code> rule to allow the traffic:</dt>
 <dd>&nbsp;ufw route allow in on eth0 to 10.0.0.2 port 80 proto tcp</dd></dl>
@@ -115,13 +115,13 @@ description: "ufw-framework – using the ufw framework"
 <p>This example combines the other examples and demonstrates a simple routing firewall. <code>Warning</code>: this setup is only an example to demonstrate the functionality of the <code>ufw</code> framework in a concise and simple manner and should not be used in production without understanding what each part does and does not do. Your firewall will undoubtedly want to be less open. This router/firewall has two interfaces: eth0 (Internet facing) and eth1 (internal LAN). Internal clients have addresses on the 10.0.0.0/8 network and should be able to connect to anywhere on the Internet. Connections to port 80 from the Internet should be forwarded to 10.0.0.2. Access to ssh port 22 from the administrative workstation (10.0.0.100) to this machine should be allowed. Also make sure no internal traffic goes to the Internet.</p>
 <dl>
 <dt>Edit /etc/ufw/sysctl.conf to have:</dt>
-<dd>&nbsp;<wbr>&nbsp;net.ipv4.ip_forward=1</dd>
+<dd>&nbsp;&nbsp;net.ipv4.ip_forward=1</dd>
 <dt>Add to the end of /etc/ufw/before.rules, after the *filter section:</dt>
 <dd>&nbsp;*nat<br/>
 &nbsp;:PREROUTING ACCEPT&nbsp;[0:0]<br/>
 &nbsp;:POSTROUTING ACCEPT&nbsp;[0:0]<br/>
 &nbsp;-A PREROUTING -p tcp -i eth0 &#8211;dport 80 -j DNAT&nbsp;\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8211;to-destination 10.0.0.2:80<br/>
+&nbsp;&nbsp;&nbsp;&#8211;to-destination 10.0.0.2:80<br/>
 &nbsp;-A POSTROUTING -s 10.0.0.0/8 -o eth0 -j MASQUERADE<br/>
 &nbsp;COMMIT</dd>
 <dt>Add the necessary <code>ufw</code> rules:</dt>
@@ -156,7 +156,7 @@ description: "ufw-framework – using the ufw framework"
 net.bridge.bridge-nf-call-iptables = 0
 net.bridge.bridge-nf-call-arptables = 0</code></pre>
 <p> Note that the bridge module must be loaded in to the kernel before these values are set. One way to ensure this works properly with ufw is to add &#8216;bridge&#8217; to IPT_MODULES in /etc/default/ufw, and then add the above rules to /etc/ufw/sysctl.conf. Alternatively to disabling netfilter on the bridge, you can configure iptables to allow all traffic to be forwarded across the bridge. Eg, add to /etc/ufw/before.rules within the *filter section:<br/>
-&nbsp;<wbr>&nbsp;-I FORWARD -m physdev &#8211;physdev-is-bridged -j ACCEPT </p>
+&nbsp;&nbsp;-I FORWARD -m physdev &#8211;physdev-is-bridged -j ACCEPT </p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-ufw/">ufw</a></code>(8), <code><a href="/docs/linux/man/8-iptables/">iptables</a></code>(8), <code><a href="/docs/linux/man/8-ip6tables/">ip6tables</a></code>(8), <code><a href="/docs/linux/man/8-iptables-restore/">iptables-restore</a></code>(8), <code><a href="/docs/linux/man/8-ip6tables-restore/">ip6tables-restore</a></code>(8), <code><a href="/docs/linux/man/8-sysctl/">sysctl</a></code>(8), <code><a href="/docs/linux/man/5-sysctl-conf/">sysctl.conf</a></code>(5) </p>
 <h2>Author</h2>

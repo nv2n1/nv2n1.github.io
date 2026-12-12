@@ -4,6 +4,7 @@ name: "xquerydevicestate"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xquerydevicestate/"
+description: "XQueryDeviceState - query the state of an extension input device."
 ---
 
 XQueryDeviceState - query the state of an extension input device. 

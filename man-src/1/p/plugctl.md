@@ -11,7 +11,7 @@ description: "plugctl – a program to get or set any MPR or PCR register value"
 <p> plugctl &#8211; a program to get or set any MPR or PCR register value</p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>plugctl</code> [<code>-p&nbsp;<wbr></code><i>port</i>] [<code>-n&nbsp;<wbr></code><i>node</i>]<i> plug</i>.<i>attribute</i>[=<i>value</i>] </dt>
+<dt> <code>plugctl</code> [<code>-p&nbsp;</code><i>port</i>] [<code>-n&nbsp;</code><i>node</i>]<i> plug</i>.<i>attribute</i>[=<i>value</i>] </dt>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>plugctl</code> is a program to get or set the value of a plug&#8217;s attribute. </p>

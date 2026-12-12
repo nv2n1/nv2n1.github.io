@@ -20,7 +20,7 @@ description: "slarnv.f –"
 <dd>
 <pre> SLARNV returns a vector of n random real numbers from a uniform or
  normal distribution.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>IDIST</i> </dd>
@@ -41,7 +41,7 @@ description: "slarnv.f –"
 <p><i>X</i> </p>
 <pre> X is REAL array, dimension (N)
  The generated random numbers.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -58,7 +58,7 @@ description: "slarnv.f –"
  real numbers from a uniform (0,1) distribution, in batches of up to
  128 using vectorisable code. The Box-Muller method is used to
  transform numbers from a uniform to a normal distribution.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 98 of file slarnv.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

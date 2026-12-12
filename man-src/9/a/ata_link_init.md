@@ -13,8 +13,7 @@ description: "ata_link_init – Initialize an ata_link structure"
 <h2>Arguments</h2>
 <p><i>ap</i></p>
 <dl>
-<dd>
-</dd><dd>ATA port link is attached to</dd></dl>
+<dd>ATA port link is attached to</dd></dl>
 <p> <i>link</i></p>
 <dl>
 <dd>Link structure to initialize</dd></dl>

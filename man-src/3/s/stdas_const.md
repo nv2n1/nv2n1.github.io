@@ -4,6 +4,7 @@ name: "stdas_const"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdas_const/"
+description: "std::as_const - std::as_const"
 ---
 
 std::as_const - std::as_const
@@ -22,11 +23,11 @@ template &lt;class T&gt;
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template &lt;class T&gt; 
-&nbsp;<wbr>&nbsp;constexpr std::add_const_t&lt;T&gt;&amp; as_const(T&amp; t) noexcept 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return t; 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template &lt;class T&gt; 
+&nbsp;&nbsp;constexpr std::add_const_t&lt;T&gt;&amp; as_const(T&amp; t) noexcept 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return t; 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -51,19 +52,19 @@ int main()
 <h2>See also</h2>
 
 is_const checks if a type is const-qualified 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 add_cv 
 add_const 
 add_volatile adds const or/and volatile specifiers to the given type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 remove_cv 
 remove_const 
 remove_volatile removes const or/and volatile specifiers from the given type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

@@ -4,6 +4,7 @@ name: "ncl_tick3"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tick3/"
+description: "TICK43 - Gives user control of tick mark length in PERIM3. NOTE: At one time, the Threed routine TICK3 was used to set tick-mark length. TICK3 has been..."
 ---
 
 TICK43 - Gives user control of tick mark length in PERIM3. 

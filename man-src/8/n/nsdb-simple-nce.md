@@ -23,16 +23,16 @@ description: "nsdb-simple-nce – Create a simple NSDB Container Entry"
 <p> This command has one positional parameter which specifies the distinguished name of the parent entry of the new NSDB Container Entry.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-d, &#8211;debug</dt>
+<dt><code>-d, --debug</dt>
 <dd>Enables debugging messages during operation.</dd>
-<dt>-?, &#8211;help</dt>
+<dt>-?, --help</dt>
 <dd>Displays <a href="/docs/linux/man/8-nsdb-simple-nce/">nsdb-simple-nce</a></code>(8) version information and a usage message on <i>stderr</i>.</dd>
-<dt><code>-D, &#8211;binddn=</code><i>bind-distinguished-name</i></dt>
-<dd>Specifies a distinguished name of an entity used to bind to the LDAP server where the NSDB resides. If the <code>&#8211;binddn</code> option is not specified, the value of the FEDFS_NSDB_ADMIN environment variable is consulted. If this variable is not set, the NSDB connection parameter database is searched for this DN. If none of these is specified, or if this entity does not have permission to modify this area of the server&#8217;s DIT, the <code><a href="/docs/linux/man/8-nsdb-simple-nce/">nsdb-simple-nce</a></code>(8) command fails.</dd>
-<dt><code>-l, &#8211;nsdbname=</code><i>NSDB-hostname</i></dt>
-<dd>Specifies the hostname of the NSDB where the target NCE should reside. If the <code>&#8211;nsdbname</code> option is not specified, the value of the FEDFS_NSDB_HOST environment variable is consulted. If the variable is not set and the <code>&#8211;nsdbname</code> option is not specified, the <code><a href="/docs/linux/man/8-nsdb-simple-nce/">nsdb-simple-nce</a></code>(8) command fails.</dd>
-<dt><code>-r, &#8211;nsdbport=</code><i>NSDB-port</i></dt>
-<dd>Specifies the IP port of the NSDB where the target NCE should reside. If the <code>&#8211;nsdbport</code> option is not specified, the value of the FEDFS_NSDB_PORT environment variable is consulted. The default value if the variable is not set is 389.</dd></dl>
+<dt><code>-D, --binddn=</code><i>bind-distinguished-name</i></dt>
+<dd>Specifies a distinguished name of an entity used to bind to the LDAP server where the NSDB resides. If the <code>--binddn</code> option is not specified, the value of the FEDFS_NSDB_ADMIN environment variable is consulted. If this variable is not set, the NSDB connection parameter database is searched for this DN. If none of these is specified, or if this entity does not have permission to modify this area of the server&#8217;s DIT, the <code><a href="/docs/linux/man/8-nsdb-simple-nce/">nsdb-simple-nce</a></code>(8) command fails.</dd>
+<dt><code>-l, --nsdbname=</code><i>NSDB-hostname</i></dt>
+<dd>Specifies the hostname of the NSDB where the target NCE should reside. If the <code>--nsdbname</code> option is not specified, the value of the FEDFS_NSDB_HOST environment variable is consulted. If the variable is not set and the <code>--nsdbname</code> option is not specified, the <code><a href="/docs/linux/man/8-nsdb-simple-nce/">nsdb-simple-nce</a></code>(8) command fails.</dd>
+<dt><code>-r, --nsdbport=</code><i>NSDB-port</i></dt>
+<dd>Specifies the IP port of the NSDB where the target NCE should reside. If the <code>--nsdbport</code> option is not specified, the value of the FEDFS_NSDB_PORT environment variable is consulted. The default value if the variable is not set is 389.</dd></dl>
 <h2>Exit Codes</h2>
 <p>The NSDB returns a value that reflects the success of the requested operation.</p>
 <dl>

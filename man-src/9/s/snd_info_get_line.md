@@ -4,6 +4,7 @@ name: "snd_info_get_line"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_info_get_line/"
+description: "snd_info_get_line - read one line from the procfs buffer"
 ---
 
 snd_info_get_line - read one line from the procfs buffer
@@ -15,7 +16,7 @@ snd_info_get_line - read one line from the procfs buffer
 <h2>Arguments</h2>
 
 <i>buffer</i>
-<dl><dd></dd><dd>the procfs buffer</dd></dl>
+<dl><dd>the procfs buffer</dd></dl>
  
 
  <i>line</i>

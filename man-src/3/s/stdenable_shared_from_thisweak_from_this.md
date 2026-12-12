@@ -21,5 +21,5 @@ Returns a std::weak_ptr&lt;T&gt; that tracks ownership of *this by all existing 
 &nbsp;Reason: no example </p>
 <h2>See also</h2>
 <p>shared_ptr smart pointer with shared object ownership semantics<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i> </p>

@@ -13,8 +13,7 @@ description: "scsi_proc_hostdir_rm – remove directory in /proc for a scsi host
 <h2>Arguments</h2>
 <p><i>sht</i></p>
 <dl>
-<dd>
-</dd><dd>owner of directory</dd></dl>
+<dd>owner of directory</dd></dl>
 <h2>Authors</h2>
 <p><code>James Bottomley</code> &lt;James.Bottomley [at] hansenpartnership.com&gt;</p>
 <dl>

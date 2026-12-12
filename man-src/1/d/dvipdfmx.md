@@ -26,7 +26,7 @@ description: "dvipdfmx, xdvipdfmx, dvipdfm – produce PDF files directly from D
 <dl>
 <dt><code>-c</code></dt>
 <dd> Ignore (or accept) color <code>\specials</code>. By default, color <code>\special</code>s are interpreted normally (changeable in the configuration file). The <code>-c</code> option may be used to produce a black and white document from a document containing color TeX <code>\special</code> commands.</dd>
-<dt><code>&#8211;dvipdfm</code></dt>
+<dt><code>--dvipdfm</code></dt>
 <dd> Enable <code>dvipdfm</code> emulation mode. This is the default if the executable name is `dvipdfm&#8217;.</dd>
 <dt><code>-d number</code></dt>
 <dd> Specify the number of decimal digits in the PDF output; must be between 0 and 5, default is 2.</dd>
@@ -34,7 +34,7 @@ description: "dvipdfmx, xdvipdfmx, dvipdfm – produce PDF files directly from D
 <dd> Ignored, for (semi-)compatibility with <code>dvipdfm</code>.</dd>
 <dt><code>-f map_file</code></dt>
 <dd> Read the font map file given by <i>map_file</i>. The default map file in TeX Live is <i>pdftex.map</i>, as defined in the configuration file.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show a help message and exit successfully.</dd>
 <dt><code>-i cfgfile</code></dt>
 <dd> Read <i>cfgfile</i> as another include file, after reading the default <i>dvipdfmx.cfg</i>.</dd>
@@ -66,7 +66,7 @@ page_specification : = single_page | page_range
 <dl>
 <dt><code>-s 1,3,5</code></dt>
 <dd> includes pages 1, 3, and 5;</dd>
-<dt><code>-s &#8211;</code></dt>
+<dt><code>-s --</code></dt>
 <dd> includes all pages;</dd>
 <dt><code>-s -,-</code></dt>
 <dd> includes two copies of all pages in the DVI file; and</dd>
@@ -75,11 +75,11 @@ page_specification : = single_page | page_range
 </dl>
 <dt><code>-t</code></dt>
 <dd> Search for thumbnail images of each page in the directory named by the <code>TMPDIR</code> environment variable. The thumbnail images must be named in a specific format: the same base name as the DVI file and the page number as the extension to the file name. <code>dvipdfmx</code> does not generate such thumbnails itself, but it is distributed with a wrapper program named <code>dvipdft </code> that does so.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show a help message and exit successfully.</dd>
 <dt><code>-v </code></dt>
 <dd> Increase verbosity. Results of the <code>-v</code> option are cumulative (e.g., <code>-vv</code> increases the verbosity by two increments). Maximum verbosity is four.</dd>
-<dt><code>&#8211;kpathsea-debug number</code></dt>
+<dt><code>--kpathsea-debug number</code></dt>
 <dd> Have Kpathsea output debugging information; `-1&#8242; for everything (voluminous).</dd>
 <dt><code>-x x_offset</code></dt>
 <dd> Set the left margin to <i>x_offset</i>. The default left margin is <code>1.0in</code>. The dimension may be specified in any units understood by TeX (e.g., <code>bp</code>, <code>pt</code>, <code>in</code>, <code>cm</code>).</dd>

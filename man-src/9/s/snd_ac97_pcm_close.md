@@ -4,6 +4,7 @@ name: "snd_ac97_pcm_close"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_ac97_pcm_close/"
+description: "snd_ac97_pcm_close - closes the given AC97 pcm"
 ---
 
 snd_ac97_pcm_close - closes the given AC97 pcm
@@ -15,7 +16,7 @@ snd_ac97_pcm_close - closes the given AC97 pcm
 <h2>Arguments</h2>
 
 <i>pcm</i>
-<dl><dd></dd><dd>the ac97 pcm instance</dd></dl>
+<dl><dd>the ac97 pcm instance</dd></dl>
 
 <h2>Description</h2>
 

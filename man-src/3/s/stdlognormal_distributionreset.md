@@ -4,6 +4,7 @@ name: "stdlognormal_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlognormal_distributionreset/"
+description: "std::lognormal_distribution<RealType>::reset - std::lognormal_distribution<RealType>::reset"
 ---
 
 std::lognormal_distribution&lt;RealType&gt;::reset - std::lognormal_distribution&lt;RealType&gt;::reset

@@ -17,8 +17,7 @@ description: "grind – process WordNet lexicographer files"
 <p> Input files correspond to the syntactic categories implemented in WordNet &#8211; <code>noun</code>, <code>verb</code>, <code>adjective</code> and <code>adverb</code>. Each input lexicographer file consists of a list of synonym sets (<i>synsets</i>) for one part of speech. Although the basic synset syntax is the same for all of the parts of speech, some parts of the syntax only apply to a particular part of speech. See <code><a href="/docs/linux/man/5-wninput/">wninput</a></code>(5) for a description of the input file format. </p>
 <p> Each <i>filename</i> specified is of the form: </p>
 <dl>
-<dt>
-</dt><dd> <i>pathname</i><code>/</code><i>pos</i><code>.</code><i>suffix</i></dd></dl>
+<dd> <i>pathname</i><code>/</code><i>pos</i><code>.</code><i>suffix</i></dd></dl>
 <p> where <i>pathname</i> is optional and <i>pos</i> is either <code>noun</code>, <code>verb</code>, <code>adj</code> or <code>adv</code>. <i>suffix</i> may be used to separate groups of synsets into different files, for example <code>noun.animal</code> and <code>noun.plant</code>. One or more input files, in any combination of syntactic categories, may be specified. See <code><a href="/docs/linux/man/5-lexnames/">lexnames</a></code>(5) for a list of the lexicographer files used to build the complete WordNet database.</p>
 <h3>Output Files</h3>
 <p> <code>grind()</code> produces the following output files: </p>

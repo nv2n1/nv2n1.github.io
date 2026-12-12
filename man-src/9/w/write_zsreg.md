@@ -13,8 +13,7 @@ description: "write_zsreg – Write to a Z8530 channel register"
 <h2>Arguments</h2>
 <p><i>c</i></p>
 <dl>
-<dd>
-</dd><dd>The Z8530 channel</dd></dl>
+<dd>The Z8530 channel</dd></dl>
 <p> <i>reg</i></p>
 <dl>
 <dd>Register number</dd></dl>

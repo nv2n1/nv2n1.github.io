@@ -10,12 +10,11 @@ description: "sk_ns_capable – General socket capability test"
 <p>sk_ns_capable &#8211; General socket capability test</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool sk_ns_capable(const struct sock&nbsp;<wbr>*&nbsp;<wbr></code><i>sk</i><code>, struct user_namespace&nbsp;<wbr>*&nbsp;<wbr></code><i>user_ns</i><code>, int&nbsp;<wbr></code><i>cap</i><code>);</code></dt></dl>
+<dt> <code>bool sk_ns_capable(const struct sock&nbsp;*&nbsp;</code><i>sk</i><code>, struct user_namespace&nbsp;*&nbsp;</code><i>user_ns</i><code>, int&nbsp;</code><i>cap</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>sk</i></p>
 <dl>
-<dd>
-</dd><dd>Socket to use a capability on or through</dd></dl>
+<dd>Socket to use a capability on or through</dd></dl>
 <p> <i>user_ns</i></p>
 <dl>
 <dd>The user namespace of the capability to use</dd></dl>

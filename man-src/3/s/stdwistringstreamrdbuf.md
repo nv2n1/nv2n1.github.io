@@ -4,6 +4,7 @@ name: "stdwistringstreamrdbuf"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdwistringstreamrdbuf/"
+description: "std::basic_istringstream::rdbuf - std::basic_istringstream::rdbuf"
 ---
 
 std::basic_istringstream::rdbuf - std::basic_istringstream::rdbuf

@@ -15,17 +15,17 @@ description: "gfal-xattr – show or set attributes of a file"
 <p> <code>gfal-xattr</code> Display attributes of a file or set them to a new value. This command comes in three forms, making it possible, for a specified file, to list all attribute and corresponding values, display the value of a particular attribute or assign a new value to a particular attribute &#8211; see examples.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> show help about the command.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> output version information and exit.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> verbose mode. Repeat up to 3 times for the most verbose mode.</dd>
-<dt><code>-D, &#8211;definition</code></dt>
+<dt><code>-D, --definition</code></dt>
 <dd> define properties for gfal2.</dd>
-<dt><code>-C, &#8211;client-info</code></dt>
+<dt><code>-C, --client-info</code></dt>
 <dd> provide custom client-side information</dd>
-<dt><code>-t, &#8211;timeout</code></dt>
+<dt><code>-t, --timeout</code></dt>
 <dd> global timeout for the execution of the command. Command is interrupted if time expires before it finishes.</dd>
 <dt><code>FILE</code></dt>
 <dd> file URI</dd>
@@ -51,8 +51,7 @@ description: "gfal-xattr – show or set attributes of a file"
 <h2>FILES</h2>
 <p> <i>/etc/gfal2.d/*</i></p>
 <dl>
-<dt>
-</dt><dd> All configuration files in this directory affect the behavior of the underlying gfal2. </dd>
+<dd> All configuration files in this directory affect the behavior of the underlying gfal2. </dd>
 </dl>
 <h2>AUTHORS</h2>
 <p> Duarte Meneses &lt;duarte.meneses [at] cern.ch&gt;<br/>

@@ -34,14 +34,10 @@ description: "heapsort , mergesort – sort functions"
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-sort/">sort</a>(1), <a href="/docs/linux/man/3-radixsort/">radixsort</a>(3)</p>
 <dl>
-<dt>
-</dt><dd> Williams, J.W.J 1964 <i>&quot;Heapsort&quot;</i> <i>&quot;Communications of the ACM&quot;</i> 7:1 pp. 347-348</dd></dl>
+<dd> Williams, J.W.J 1964 <i>&quot;Heapsort&quot;</i> <i>&quot;Communications of the ACM&quot;</i> 7:1 pp. 347-348</dd></dl>
 <dl>
-<dt>
-</dt><dd> Knuth, D.E. 1968 <i>&quot;The Art of Computer Programming&quot;</i> Vol. 3 <i>&quot;Sorting and Searching&quot;</i> pp. 114-123, 145-149</dd></dl>
+<dd> Knuth, D.E. 1968 <i>&quot;The Art of Computer Programming&quot;</i> Vol. 3 <i>&quot;Sorting and Searching&quot;</i> pp. 114-123, 145-149</dd></dl>
 <dl>
-<dt>
-</dt><dd> McIlroy, P.M. <i>&quot;Optimistic Sorting and Information Theoretic Complexity&quot;</i> <i>&quot;Fourth Annual ACM-SIAM Symposium on Discrete Algorithms&quot;</i> January 1992</dd></dl>
+<dd> McIlroy, P.M. <i>&quot;Optimistic Sorting and Information Theoretic Complexity&quot;</i> <i>&quot;Fourth Annual ACM-SIAM Symposium on Discrete Algorithms&quot;</i> January 1992</dd></dl>
 <dl>
-<dt>
-</dt><dd> Bentley, J.L. McIlroy, M.D. <i>&quot;Engineering a Sort Function&quot;</i> <i>&quot;Software&#8211;Practice and Experience&quot;</i> Vol. 23(11) pp. 1249-1265 November 1993</dd></dl>
+<dd> Bentley, J.L. McIlroy, M.D. <i>&quot;Engineering a Sort Function&quot;</i> <i>&quot;Software&#8211;Practice and Experience&quot;</i> Vol. 23(11) pp. 1249-1265 November 1993</dd></dl>

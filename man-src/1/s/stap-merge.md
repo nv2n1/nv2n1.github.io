@@ -19,8 +19,7 @@ description: "stap-merge – systemtap per-cpu binary merger"
 <dt><code>-v</code></dt>
 <dd> Verbose mode, displays three extra fields per set of collected data. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>[cpu</code>number,<code>sequence</code>number<code>of</code>data,<code>the</code>length<code>of</code>the<code>data</code>set]
 </pre>
@@ -31,8 +30,7 @@ description: "stap-merge – systemtap per-cpu binary merger"
 </dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ stap -v -b -e 'probe syscall.open { printf(&quot;%s(%d) open
 &quot;,
@@ -41,8 +39,7 @@ execname(), pid()) }'
 </dd></dl>
 <p> This should result in several <i>stpd_cpu</i> files (each labled with a number representing which cpu the file was produced from). </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ stap-merge -v stpd_cpu0 stpd_cpu1
 </pre>

@@ -4,6 +4,7 @@ name: "stdexperimentalpropagate_constoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpropagate_constoperator/"
+description: "std::experimental::propagate_const<T>::operator= - std::experimental::propagate_const<T>::operator="
 ---
 
 std::experimental::propagate_const&lt;T&gt;::operator= - std::experimental::propagate_const&lt;T&gt;::operator=

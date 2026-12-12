@@ -4,6 +4,7 @@ name: "stdextreme_value_distributionmin"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdextreme_value_distributionmin/"
+description: "std::extreme_value_distribution<RealType>::min - std::extreme_value_distribution<RealType>::min"
 ---
 
 std::extreme_value_distribution&lt;RealType&gt;::min - std::extreme_value_distribution&lt;RealType&gt;::min
@@ -27,5 +28,5 @@ Constant.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the maximum potentially generated value 
+&nbsp;&nbsp;&nbsp;&nbsp;returns the maximum potentially generated value 
 max <i>(public member function)</i> 

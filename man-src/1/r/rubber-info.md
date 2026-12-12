@@ -17,24 +17,24 @@ description: "rubber-info – extract information from LaTeX documents"
 <h2>ACTIONS</h2>
 <p> One of the following command-line options must be specified, to decide which information to extract. Of course, for actions that read a log file, a compilation must have been done before. If none of these actions is specified, <i>&#8211;check</i> is assumed.</p>
 <dl>
-<dt><code>&#8211;boxes</code></dt>
+<dt><code>--boxes</code></dt>
 <dd> Extracts from the log file the places in the source where bad boxes appeared (these are the famous overfull and underfull \hbox and box)</dd>
-<dt><code>&#8211;check</code></dt>
+<dt><code>--check</code></dt>
 <dd> Report errors if there are any, otherwise report undefined references if there are any, otherwise list warnings and bad boxes. This is the default action.</dd>
-<dt><code>&#8211;deps</code></dt>
+<dt><code>--deps</code></dt>
 <dd> Analyse the source files and produce a space-separated list of all the files that the document depends on and that Rubber cannot rebuild.</dd>
-<dt><code>&#8211;errors</code></dt>
+<dt><code>--errors</code></dt>
 <dd> Extract from the log file the list of errors that occured during the last compilation.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display the list of all available options and exit nicely.</dd>
-<dt><code>&#8211;refs</code></dt>
+<dt><code>--refs</code></dt>
 <dd> Report the list of undefined or multiply defined references (i.e. the 
 ef&#8217;s that are not defined by one \label).</dd>
-<dt><code>&#8211;rules</code></dt>
+<dt><code>--rules</code></dt>
 <dd> Analyse the source files and produce a list of dependency rules. One rule is produced for each intermediate target that would be made when running <code>rubber</code>. Rules are formatted in the style of Makefiles.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the version number and exit nicely.</dd>
-<dt><code>&#8211;warnings</code></dt>
+<dt><code>--warnings</code></dt>
 <dd> Stupidly enumerate all LaTeX warnings, i.e. all the lines in the log file that contain the string &quot;Warning&quot;.</dd></dl>
 <h2>BUGS</h2>
 <p> There are surely a some&#8230; </p>
@@ -42,6 +42,5 @@ ef&#8217;s that are not defined by one \label).</dd>
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>rubber</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>rubber</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info rubber</code></dd></dl>
+<dd> <code>info rubber</code></dd></dl>
 <p> should give you access to the complete manual. </p>

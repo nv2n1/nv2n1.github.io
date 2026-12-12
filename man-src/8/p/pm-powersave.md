@@ -10,7 +10,7 @@ description: "pm-powersave – Put your computer into low power mode"
 <p>pm-powersave &#8211; Put your computer into low power mode</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>pm-powersave</code> [{<code>true</code>&nbsp;<wbr>|&nbsp;<wbr><code>false</code>}] [<code>&#8211;help</code>]</dt></dl>
+<dt> <code>pm-powersave</code> [{<code>true</code>&nbsp;|&nbsp;<code>false</code>}] [<code>--help</code>]</dt></dl>
 <h2>Description</h2>
 <dd>This manual page documents briefly the <code>pm-powersave</code> command. </dd>
 <p> <code>pm-powersave</code> can be used to set your system into low power mode.</p>
@@ -21,7 +21,7 @@ description: "pm-powersave – Put your computer into low power mode"
 <p> <code>false</code></p>
 <dl>
 <dd>Turn off low power mode.</dd></dl>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
 <dd>Show the help.</dd></dl>
 <h2>Files</h2>

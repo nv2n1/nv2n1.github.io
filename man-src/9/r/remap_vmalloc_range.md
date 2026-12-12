@@ -13,8 +13,7 @@ description: "remap_vmalloc_range – map vmalloc pages to userspace"
 <h2>Arguments</h2>
 <p><i>vma</i></p>
 <dl>
-<dd>
-</dd><dd>vma to cover (map full range of vma)</dd></dl>
+<dd>vma to cover (map full range of vma)</dd></dl>
 <p> <i>addr</i></p>
 <dl>
 <dd>vmalloc memory</dd></dl>

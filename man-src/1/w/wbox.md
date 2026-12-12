@@ -36,11 +36,11 @@ description: "wbox – HTTP testing tool and configuration-less HTTP server"
 <dd> Use HTTP/1.0 instead of HTTP/1.1</dd>
 <dt><i>close</i></dt>
 <dd> Close the connection after reading few bytes</dd>
-<dt><i>host<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;hostname&gt;</i></dt>
+<dt><i>host<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;hostname&gt;</i></dt>
 <dd> Use &lt;hostname&gt; as Host: field in HTTP request</dd>
 <dt><i>timesplit</i></dt>
 <dd> Show transfer times for different data chunks</dd>
-<dt><i>wait<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;number&gt; </i></dt>
+<dt><i>wait<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;number&gt; </i></dt>
 <dd> Wait &lt;number&gt; seconds between requests. Default 1.</dd>
 <dt><i>clients &lt;number&gt;</i></dt>
 <dd> Spawn &lt;number&gt; concurrent clients (via fork()).</dd>

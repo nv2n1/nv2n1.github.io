@@ -14,8 +14,7 @@ description: "usb_hub_for_each_child – iterate over all child devices on the h
 <h2>Arguments</h2>
 <p><i>hdev</i></p>
 <dl>
-<dd>
-</dd><dd>USB device belonging to the usb hub</dd></dl>
+<dd>USB device belonging to the usb hub</dd></dl>
 <p> <i>port1</i></p>
 <dl>
 <dd>portnum associated with child device</dd></dl>

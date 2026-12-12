@@ -15,11 +15,11 @@ description: "gammu-config – Gammu configurator"
 <p> Script to help configuring gammu. </p>
 <p> These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below. </p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> Force configuring even if config already exists.</dd>
-<dt><code>-c, &#8211;config config</code></dt>
+<dt><code>-c, --config config</code></dt>
 <dd> Define which configuration file to use. </dd>
 </dl>
 <h2>REPORTING BUGS</h2>

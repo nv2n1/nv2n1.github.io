@@ -41,8 +41,7 @@ description: "lshw – list hardware"
 <dt><code>-C </code><i>class</i></dt>
 <dd> Alias for <code>-class</code> <i>class</i>.</dd>
 <dt><code>-enable </code><i>test</i></dt>
-<dd>
-</dd><dt><code>-disable </code><i>test</i></dt>
+<dt><code>-disable </code><i>test</i></dt>
 <dd> Enables or disables a test. <i>test</i> can be <code>dmi</code> (for DMI/SMBIOS extensions), <code>device-tree</code> (for OpenFirmware device tree), <code>spd</code> (for memory Serial Presence Detect), <code>memory</code> (for memory-size guessing heuristics), <code>cpuinfo</code> (for kernel-reported CPU detection), <code>cpuid</code> (for CPU detection), <code>pci</code> (for PCI/AGP access), <code>isapnp</code> (for ISA PnP extensions), <code>pcmcia</code> (for PCMCIA/PCCARD), <code>ide</code> (for IDE/ATAPI), <code>usb</code> (for USB devices),<code>scsi</code> (for SCSI) or <code>network</code> (for network interfaces detection).</dd>
 <dt><code>-quiet</code></dt>
 <dd> Don&#8217;t display status.</dd>
@@ -61,12 +60,9 @@ description: "lshw – list hardware"
 <h2>FILES</h2>
 <dl>
 <dt><code>/usr/local/share/pci.ids</code></dt>
-<dd>
-</dd><dt><code>/usr/share/pci.ids</code></dt>
-<dd>
-</dd><dt><code>/etc/pci.ids</code></dt>
-<dd>
-</dd><dt><code>/usr/share/hwdata/pci.ids</code></dt>
+<dt><code>/usr/share/pci.ids</code></dt>
+<dt><code>/etc/pci.ids</code></dt>
+<dt><code>/usr/share/hwdata/pci.ids</code></dt>
 <dd> A list of all known PCI ID&#8217;s (vendors, devices, classes and subclasses). If compiled with zlib support, lshw will look for <i>pci.ids.gz</i> first, then for <i>pci.ids</i>.</dd>
 <dt><code>/proc/bus/pci/*</code></dt>
 <dd> Used to access the configuration of installed PCI buses and devices.</dd>

@@ -25,8 +25,7 @@ description: "restore – restore files or file systems from backups made with d
 <dt><code>-i</code></dt>
 <dd>This mode allows interactive restoration of files from a dump. After reading in the directory information from the dump, <code>restore</code> provides a shell like interface that allows the user to move around the directory tree selecting files to be extracted. The available commands are given below; for those commands that require an argument, the default is the current directory.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>add </code>[<i>arg</i>]</dt>
 <dd>The current directory or specified argument is added to the list of files to be extracted. If a directory is specified, then it and all its descendants are added to the extraction list (unless the <code>-h</code> flag is specified on the command line). Files that are on the extraction list are prepended with a &#8220;*&#8221; when they are listed by <code>ls</code>.</dd>
 <dt><code>cd</code><i> arg</i></dt>
@@ -54,16 +53,13 @@ description: "restore – restore files or file systems from backups made with d
 <dd><code>Restore</code> requests a particular tape of a multi-volume set on which to restart a full restore (see the <code>-r</code> flag below). This is useful if the restore has been interrupted.</dd>
 <dt><code>-r</code></dt>
 <dd>Restore (rebuild) a file system. The target file system should be made pristine with <code><a href="/docs/linux/man/8-mke2fs/">mke2fs</a></code>(8), mounted, and the user <code>cd</code>&#8216;d into the pristine file system before starting the restoration of the initial level 0 backup. If the level 0 restores successfully, the <code>-r</code> flag may be used to restore any necessary incremental backups on top of the level 0. The <code>-r</code> flag precludes an interactive file extraction and can be detrimental to one&#8217;s health (not to mention the disk) if not used carefully. An example:</dd>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>mke2fs /dev/sda1</code></dd>
 <dl>
 <dt><code>mount /dev/sda1 /mnt</code></dt>
-<dd>
-</dd><dt><code>cd /mnt</code></dt>
-<dd>
-</dd><dt><code>restore rf /dev/st0</code></dt>
-<dd></dd></dl>
+<dt><code>cd /mnt</code></dt>
+<dt><code>restore rf /dev/st0</code></dt>
+</dl>
 </dl>
 <dd>Note that <code>restore</code> leaves a file <i>restoresymtable</i> in the root directory to pass information between incremental restore passes. This file should be removed when the last incremental has been restored.</dd>
 <dd><code>Restore</code>, in conjunction with <code><a href="/docs/linux/man/8-mke2fs/">mke2fs</a></code>(8) and <code><a href="/docs/linux/man/8-dump/">dump</a></code>(8), may be used to modify file system parameters such as size or block size.</dd>
@@ -144,10 +140,8 @@ description: "restore – restore files or file systems from backups made with d
 <dt><i>Incremental dump too high</i></dt>
 <dd>When doing an incremental restore, a dump that does not begin its coverage where the previous incremental dump left off, or that has too high an incremental level has been loaded.</dd>
 <dt><i>Tape read error while restoring &lt;filename&gt;</i></dt>
-<dd>
-</dd><dt><i>Tape read error while skipping over inode &lt;inumber&gt;</i></dt>
-<dd>
-</dd><dt><i>Tape read error while trying to resynchronize</i></dt>
+<dt><i>Tape read error while skipping over inode &lt;inumber&gt;</i></dt>
+<dt><i>Tape read error while trying to resynchronize</i></dt>
 <dd>A tape (or other media) read error has occurred. If a file name is specified, its contents are probably partially wrong. If an inode is being skipped or the tape is trying to resynchronize, no extracted files have been corrupted, though files may not be found on the tape.</dd>
 <dt><i>resync restore, skipped &lt;num&gt; blocks</i></dt>
 <dd>After a dump read error, <code>restore</code> may have to resynchronize itself. This message lists the number of blocks that were skipped over.</dd></dl>

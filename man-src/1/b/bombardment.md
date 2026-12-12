@@ -5,6 +5,7 @@ name: "bombardment"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-bombardment/"
+description: "bombardment - Run siege with an ever-increasing number of users SYNOPSIS bombardment [urlfile] [clients] [increment] [trials] [delay] bombardment urls.txt 5..."
 ---
 
 bombardment - Run siege with an ever-increasing number of users 
@@ -20,20 +21,20 @@ bombardment - Run siege with an ever-increasing number of users
 <h2>OPTIONS</h2>
 
  urlfile 
-&nbsp;<wbr>The name of the file containing one or more URLs for siege to test. 
+&nbsp;The name of the file containing one or more URLs for siege to test. 
 
  clients 
-&nbsp;<wbr>The initial number of clients to be used on the first run. 
+&nbsp;The initial number of clients to be used on the first run. 
 
  increment 
-&nbsp;<wbr>The number of clients to add to each ensuing run. 
+&nbsp;The number of clients to add to each ensuing run. 
 
  trials 
-&nbsp;<wbr>The number of times to run siege. 
+&nbsp;The number of times to run siege. 
 
  delay 
-&nbsp;<wbr>The is the amount of time, in seconds, that each client will wait 
-&nbsp;<wbr>between requests.&nbsp;<wbr>&nbsp;<wbr>The&nbsp;<wbr><tt>siege</tt>&nbsp;<wbr>default is overridden by bombardment
+&nbsp;The is the amount of time, in seconds, that each client will wait 
+&nbsp;between requests.&nbsp;&nbsp;The&nbsp;<tt>siege</tt>&nbsp;default is overridden by bombardment
 
 <h2>SEE ALSO</h2>
 
@@ -46,10 +47,7 @@ bombardment - Run siege with an ever-increasing number of users
 
 
 <dt><a HREF="#lbAD">DESCRIPTION</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAE">OPTIONS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAF">SEE ALSO</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAG">AUTHOR</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAE">OPTIONS</a>
+</dt><dt><a HREF="#lbAF">SEE ALSO</a>
+</dt><dt><a HREF="#lbAG">AUTHOR</a>
+</dt></dl>

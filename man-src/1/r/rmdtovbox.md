@@ -5,6 +5,7 @@ name: "rmdtovbox"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rmdtovbox/"
+description: "rmdtovbox - isdn voice box (converter backend)"
 ---
 
 rmdtovbox - isdn voice box (converter backend)
@@ -19,7 +20,7 @@ rmdtovbox - isdn voice box (converter backend)
 
 <dl>
 <dt><a HREF="/docs/linux/man/1-autovbox/">autovbox</a>(1), <a HREF="/docs/linux/man/1-vboxtoau/">vboxtoau</a>(1), <a HREF="/docs/linux/man/1-vboxmode/">vboxmode</a>(1), <a HREF="/docs/linux/man/5-vbox/">vbox</a>(5)
-</dt><dd></dd></dl>
+</dt></dl>
 
 <h2>AUTHOR</h2>
 

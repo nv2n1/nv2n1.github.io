@@ -5,6 +5,7 @@ name: "beakerlib-rpms"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-beakerlib-rpms/"
+description: "BeakerLib - rpms - Package manipulation helpers"
 ---
 
 BeakerLib - rpms - Package manipulation helpers 

@@ -12,16 +12,15 @@ description: "mpris-proxy – Bluetooth mpris-proxy"
 <h2>DESCRIPTION</h2>
 <h3>Usage:</h3>
 <dl>
-<dt>
-</dt><dd> mpris-proxy [OPTION?]</dd></dl>
+<dd> mpris-proxy [OPTION?]</dd></dl>
 <h3>Help Options:</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show help options</dd></dl>
 <h3>Application Options:</h3>
 <dl>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Show version information and exit</dd>
-<dt><code>-e</code>, <code>&#8211;export</code></dt>
+<dt><code>-e</code>, <code>--export</code></dt>
 <dd> Export remote players</dd></dl>
 <p> Usage: </p>

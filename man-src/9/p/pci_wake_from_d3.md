@@ -13,8 +13,7 @@ description: "pci_wake_from_d3 – enable/disable device to wake up from D3_hot 
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>PCI device to prepare</dd></dl>
+<dd>PCI device to prepare</dd></dl>
 <p> <i>enable</i></p>
 <dl>
 <dd>True to enable wake-up event generation; false to disable</dd></dl>

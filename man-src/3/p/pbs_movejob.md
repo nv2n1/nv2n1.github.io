@@ -11,8 +11,8 @@ description: "pbs_movejob – move a pbs batch job to a new destination"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<pre><code>int pbs_movejob(int connect, char&nbsp;<wbr>*job_id, char&nbsp;<wbr>*destination, 
-char&nbsp;<wbr>*extend)
+<pre><code>int pbs_movejob(int connect, char&nbsp;*job_id, char&nbsp;*destination, 
+char&nbsp;*extend)
 </code></pre>
 <h2>Description</h2>
 <p>Issue a batch request to move a job to a new destination. The job is removed from the present queue and instantiated in a new queue. </p>

@@ -15,45 +15,45 @@ description: "gfal-copy – Copy files"
 <p> <code>gfal-copy</code> Copies files from source to destination(s). If several destinations are specified, the file will be copy in a chain: src -&gt; dst1, dst1 -&gt; dst2, &#8230; If used in an interactive console, transfer information will be giving during the copy, which varies depending on the available information. This command can be used to upload local files to remote file systems and to register files in the file catalog (see examples). </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> show help about the command.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> output version information and exit.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> verbose mode. Repeat up to 3 times for the most verbose mode.</dd>
-<dt><code>-D, &#8211;definition</code></dt>
+<dt><code>-D, --definition</code></dt>
 <dd> define properties for gfal2.</dd>
-<dt><code>-C, &#8211;client-info</code></dt>
+<dt><code>-C, --client-info</code></dt>
 <dd> provide custom client-side information</dd>
-<dt><code>-t, &#8211;timeout </code><i>TIMEOUT</i></dt>
+<dt><code>-t, --timeout </code><i>TIMEOUT</i></dt>
 <dd> maximum time for the operation to terminate &#8211; default is 1800 seconds. This timeout is enforced by gfal2-util, so it applies to the overall operation. It should be greater or equal than &#8211;transfer-timeout.</dd>
-<dt><code>-E, &#8211;cert </code><i>CERT</i></dt>
+<dt><code>-E, --cert </code><i>CERT</i></dt>
 <dd> user certificate</dd>
-<dt><code>&#8211;key </code><i>KEY</i></dt>
+<dt><code>--key </code><i>KEY</i></dt>
 <dd> user private key</dd>
 <dt><code>-4</code></dt>
 <dd> Forces gfal2-util to use IPv4 addresses only</dd>
 <dt><code>-6</code></dt>
 <dd> Forces gfal2-util to use IPv6 addresses only</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> if destination file(s) cannot be overwritten, delete it and try again</dd>
-<dt><code>-p, &#8211;parent</code></dt>
+<dt><code>-p, --parent</code></dt>
 <dd> if the destination directory does not exist, create it</dd>
-<dt><code>-n, &#8211;nbstreams </code><i>NBSTREAMS</i></dt>
+<dt><code>-n, --nbstreams </code><i>NBSTREAMS</i></dt>
 <dd> specify the maximum number of parallel streams to use for the copy</dd>
-<dt><code>&#8211;tcp-buffersize </code><i>TCP_BUFFERSIZE</i></dt>
+<dt><code>--tcp-buffersize </code><i>TCP_BUFFERSIZE</i></dt>
 <dd> specify the TCP buffersize</dd>
-<dt><code>-s, &#8211;src-spacetoken </code><i>SRC_SPACETOKEN</i></dt>
+<dt><code>-s, --src-spacetoken </code><i>SRC_SPACETOKEN</i></dt>
 <dd> source spacetoken to use for the transfer</dd>
-<dt><code>-S, &#8211;dst-spacetoken </code><i>DST_SPACETOKEN</i></dt>
+<dt><code>-S, --dst-spacetoken </code><i>DST_SPACETOKEN</i></dt>
 <dd> destination spacetoken to use for the transfer</dd>
-<dt><code>-T, &#8211;transfer-timeout </code><i>TRANSFER_TIMEOUT</i></dt>
+<dt><code>-T, --transfer-timeout </code><i>TRANSFER_TIMEOUT</i></dt>
 <dd> timeout for the transfer operation. This timeout is enforced by each plugin, so it applies to the transfer operation only.</dd>
-<dt><code>-K, &#8211;checksum </code><i>CHECKSUM</i></dt>
+<dt><code>-K, --checksum </code><i>CHECKSUM</i></dt>
 <dd> checksum algorithm to use, or algorithm:value</dd>
-<dt><code>&#8211;from-file </code><i>FROM_FILE</i></dt>
+<dt><code>--from-file </code><i>FROM_FILE</i></dt>
 <dd> read sources from a file</dd>
-<dt><code>&#8211;just-copy</code></dt>
+<dt><code>--just-copy</code></dt>
 <dd> just do the copy and skip any preparation (i.e. checksum, overwrite, etc.) </dd>
 </dl>
 <h2>EXAMPLES</h2>
@@ -64,10 +64,8 @@ description: "gfal-copy – Copy files"
 <dt>You can specify directly a protocol, if you know that it is supported by the end point:</dt>
 <dd> <code>gfal-copy file:///tmp/test <a href="gsiftp://endpoint.cern.ch/path/test">gsiftp://endpoint.cern.ch/path/test</a></code></dd></dl>
 <dl>
-<dt>
-</dt><dt>Do a chained copy:</dt>
-<dd>
-</dd><dd> <code>gfal-copy file:///tmp/test <a href="gsiftp://endpoint.cern.ch/path/test">gsiftp://endpoint.cern.ch/path/test</a> file:///tmp/test2</code></dd></dl>
+<dt>Do a chained copy:</dt>
+<dd> <code>gfal-copy file:///tmp/test <a href="gsiftp://endpoint.cern.ch/path/test">gsiftp://endpoint.cern.ch/path/test</a> file:///tmp/test2</code></dd></dl>
 <dl>
 <dt>Registration of a file in the LFC:</dt>
 <dd> <code>gfal-copy file:///tmp/source <a href="gsiftp://endpoint.cern.ch/path/test">gsiftp://endpoint.cern.ch/path/test</a> <a href="lfc://lfc-host.cern.ch/lfn">lfc://lfc-host.cern.ch/lfn</a></code> </dd>
@@ -75,8 +73,7 @@ description: "gfal-copy – Copy files"
 <h2>FILES</h2>
 <p> <i>/etc/gfal2.d/*</i></p>
 <dl>
-<dt>
-</dt><dd> All configuration files in this directory affect the behavior of the underlying gfal2, in particular, the default choice of transfer protocols. </dd>
+<dd> All configuration files in this directory affect the behavior of the underlying gfal2, in particular, the default choice of transfer protocols. </dd>
 </dl>
 <h2>AUTHORS</h2>
 <p> Duarte Meneses &lt;duarte.meneses [at] cern.ch&gt;<br/>

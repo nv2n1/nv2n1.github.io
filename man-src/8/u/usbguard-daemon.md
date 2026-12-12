@@ -4,13 +4,14 @@ name: "usbguard-daemon"
 section: "8"
 letter: "u"
 url: "/docs/linux/man/8-usbguard-daemon/"
+description: "usbguard-daemon -- USBGuard daemon"
 ---
 
 usbguard-daemon -- USBGuard daemon
 
 <h2>Synopsis</h2>
 
-usbguard-daemon&nbsp;<wbr>[OPTIONS]
+usbguard-daemon&nbsp;[OPTIONS]
 
 <h2>Description</h2>
 
@@ -20,19 +21,19 @@ The usbguard-daemon is the main component of the USBGuard software framework. It
 
 <dl><dt>-d
 </dt><dd>Enable debugging messages in the log.
-</dd><dl><dd></dd></dl><dt>-s
+</dd><dl></dl><dt>-s
 </dt><dd>Log to syslog.
-</dd><dl><dd></dd></dl><dt>-k
+</dd><dl></dl><dt>-k
 </dt><dd>Log to console.
-</dd><dl><dd></dd></dl><dt>-l &lt;path&gt;
+</dd><dl></dl><dt>-l &lt;path&gt;
 </dt><dd>Log to a file at path.
-</dd><dl><dd></dd></dl><dt>-p &lt;path&gt;
+</dd><dl></dl><dt>-p &lt;path&gt;
 </dt><dd>Write PID to a file at path.
-</dd><dl><dd></dd></dl><dt>-c &lt;path&gt;
+</dd><dl></dl><dt>-c &lt;path&gt;
 </dt><dd>Load configuration from a file at path (default: /etc/usbguard/usbguard-daemon.conf).
-</dd><dl><dd></dd></dl><dt>-h
+</dd><dl></dl><dt>-h
 </dt><dd>Show the help/usage screen.
-</dd><dl><dd></dd></dl></dl>
+</dd><dl></dl></dl>
 
 <h2>Security Considerations</h2>
 

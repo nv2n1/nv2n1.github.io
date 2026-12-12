@@ -4,6 +4,7 @@ name: "stduniform_real_distributionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stduniform_real_distributionoperator/"
+description: "std::uniform_real_distribution<RealType>::operator() - std::uniform_real_distribution<RealType>::operator()"
 ---
 
 std::uniform_real_distribution&lt;RealType&gt;::operator() - std::uniform_real_distribution&lt;RealType&gt;::operator()

@@ -4,6 +4,7 @@ name: "kstrtobool"
 section: "9"
 letter: "k"
 url: "/docs/linux/man/9-kstrtobool/"
+description: "kstrtobool - convert common user inputs into boolean values"
 ---
 
 kstrtobool - convert common user inputs into boolean values
@@ -15,7 +16,7 @@ kstrtobool - convert common user inputs into boolean values
 <h2>Arguments</h2>
 
 <i>s</i>
-<dl><dd></dd><dd>input string</dd></dl>
+<dl><dd>input string</dd></dl>
  
 
  <i>res</i>

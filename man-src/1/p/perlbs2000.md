@@ -31,8 +31,8 @@ description: "perlbs2000 – building and installing Perl for BS2000."
 <p> &#8212;&#8211;8&lt;&#8212;&#8211;/usr/local/bin/yacc&#8212;&#8211;8&lt;&#8212;&#8211; #! /usr/bin/sh </p>
 <p> # Bison as a reentrant yacc: </p>
 <p> # save parameters: params=&quot;&#8220; while [[ $# -gt 1 ]]; do<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;params=&#8221;$params&nbsp;<tt>$1</tt>&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;shift done </p>
+&nbsp;&nbsp;&nbsp;&nbsp;params=&#8221;$params&nbsp;<tt>$1</tt>&quot;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;shift done </p>
 <p> # add flag <tt>%pure_parser:</tt> </p>
 <p> tmpfile=/tmp/bison.$$.y echo <tt>%pure_parser</tt> &gt; <tt>$tmpfile</tt> cat <tt>$1</tt> &gt;&gt; <tt>$tmpfile</tt> </p>
 <p> # call bison: </p>
@@ -50,8 +50,8 @@ description: "perlbs2000 – building and installing Perl for BS2000."
 <h3>Using Perl in the Posix-Shell of BS2000</h3>
 <p> BS2000 POSIX doesn&#8217;t support the shebang notation (<tt>&quot;#!/usr/local/bin/perl&quot;</tt>), so you have to use the following lines instead: </p>
 <p> : # use perl<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;eval&nbsp;&#8216;exec&nbsp;/usr/local/bin/perl -S&nbsp;<tt>$0</tt>&nbsp;${1+&#8220;$@&#8221;}&#8217;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;<tt>$running_under_some_shell</tt>;</p>
+&nbsp;&nbsp;&nbsp;&nbsp;eval&nbsp;&#8216;exec&nbsp;/usr/local/bin/perl -S&nbsp;<tt>$0</tt>&nbsp;${1+&#8220;$@&#8221;}&#8217;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;<tt>$running_under_some_shell</tt>;</p>
 <h3>Using Perl in native BS2000</h3>
 <p> We don&#8217;t have much experience with this yet, but try the following: </p>
 <p> Copy your Perl executable to a BS2000 LLM using bs2cp: </p>

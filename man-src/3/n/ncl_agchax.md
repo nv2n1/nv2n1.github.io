@@ -4,6 +4,7 @@ name: "ncl_agchax"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_agchax/"
+description: "AGCHAX - Provides a way for the user to change the color, intensity, line style, etc., of various portions of the axes."
 ---
 
 AGCHAX - Provides a way for the user to change the color, intensity, line style, etc., of various portions of the axes. 
@@ -15,7 +16,7 @@ AGCHAX - Provides a way for the user to change the color, intensity, line style,
 </dt><dd>(an input expression of type INTEGER) is the number of the axis being drawn. The values 1, 2, 3, and 4 indicate the left, right, bottom, and top axes, respectively.
 </dd><dt>IPRT
 </dt><dd>(an input expression of type INTEGER) indicates the part of the axis being drawn. Possible values are as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>1 implies the line of the axis.
 </dd><dt>&bull;
 </dt><dd>2 implies a major tick

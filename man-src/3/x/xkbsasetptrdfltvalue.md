@@ -11,12 +11,11 @@ description: "XkbSASetPtrDfltValue – Sets the valueXXX field of act from val"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>void XkbSASetPtrDfltValue</code> <code>(XkbAction </code><i>act</i><code>,</code> <code>int </code><i>val</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; act</i></dt>
-<dd>
-</dd><dd>action in which to set valueXXX</dd>
+<dd>action in which to set valueXXX</dd>
 <dt><i>&#8211; val</i></dt>
 <dd>value to set in valueXXX</dd></dl>
 <h2>Description</h2>

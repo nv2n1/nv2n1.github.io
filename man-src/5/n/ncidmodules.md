@@ -26,16 +26,16 @@ description: "ncidmodules.conf – ncid module configuration file"
 <dt><code>comment line, beginning with &#8216;#&#8217;</code></dt>
 <dd>skip it</dd>
 <dt><code>shell variable set lines.</code></dt>
-<dd></dd></dl>
+</dl>
 <p> See ncidsmodules.conf for more details on the variables that can be set.</p>
 <h2>Examples</h2>
 <p>ncid command line options to call ncid-page at ring number 4:</p>
 <dl>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ncid &#8211;call-prog &#8211;program ncid-page &#8211;ring 4
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ncid &#8211;call-prog &#8211;program ncid-page &#8211;ring 4
 </dd></dl>
 <p> set the email address for ncid-page in ncidmodules.conf:</p>
 <dl>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>PageTo=cellphone [at] isp.com
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>PageTo=cellphone [at] isp.com
 </dd></dl>
 <h2>See Also</h2>
 <p>ncid.1, ncidtools.1, lcdncid.1, out2osd.1, ncidd.8 ncidmodules.1 </p>

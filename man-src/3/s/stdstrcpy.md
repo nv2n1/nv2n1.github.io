@@ -4,6 +4,7 @@ name: "stdstrcpy"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstrcpy/"
+description: "std::strcpy - std::strcpy"
 ---
 
 std::strcpy - std::strcpy
@@ -43,12 +44,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Take the test. 
-&nbsp;<wbr>&nbsp;Make the test.
+&nbsp;&nbsp;Take the test. 
+&nbsp;&nbsp;Make the test.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copies a certain amount of characters from one string to another 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copies a certain amount of characters from one string to another 
 strncpy <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copies one buffer to another 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copies one buffer to another 
 memcpy <i>(function)</i> 

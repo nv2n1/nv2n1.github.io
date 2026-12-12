@@ -4,6 +4,7 @@ name: "rdma_event_str"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_event_str/"
+description: "rdma_event_str - Returns a string representation of an rdma cm event."
 ---
 
 rdma_event_str - Returns a string representation of an rdma cm event.

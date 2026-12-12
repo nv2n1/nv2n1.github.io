@@ -10,7 +10,7 @@ description: "dspam_logrotate – Rotate DSPAM logfiles"
 
 <p> dspam_logrotate &#8211; Rotate DSPAM logfiles</p>
 <h2>SYNOPSIS</h2>
-<p> <code>dspam_logrotate</code> <code>-a age </code>[-v]&nbsp;<wbr>[[<code>-l </code>[<i>logfile</i>]]|[<code>-d </code>[<i>dir</i>]]] </p>
+<p> <code>dspam_logrotate</code> <code>-a age </code>[-v]&nbsp;[[<code>-l </code>[<i>logfile</i>]]|[<code>-d </code>[<i>dir</i>]]] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>dspam_logrotate</code> can be used to rotate DSPAM system log and/or the user logs. </p>
 <h2>OPTIONS</h2>
@@ -19,9 +19,9 @@ description: "dspam_logrotate – Rotate DSPAM logfiles"
 <dd> All log entries older than &#8216;age&#8217; days will be removed. </dd>
 <dt><code>-v</code></dt>
 <dd> Print verbose output. </dd>
-<dt><code>-l</code><i>&nbsp;<wbr>logfile</i></dt>
+<dt><code>-l</code><i>&nbsp;logfile</i></dt>
 <dd> A list of one or more files to process. </dd>
-<dt><code>-d</code><i>&nbsp;<wbr>dir</i></dt>
+<dt><code>-d</code><i>&nbsp;dir</i></dt>
 <dd> The home directory of DSPAM or the root path where user logs are located. </dd>
 </dl>
 <h2>EXIT VALUE</h2>

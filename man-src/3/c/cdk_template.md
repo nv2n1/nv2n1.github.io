@@ -115,7 +115,7 @@ char *unmixCDKTemplate(
 <h2>AVAILABLE FUNCTIONS</h2>
 <dl>
 <dt><code>activateCDKTemplate</code></dt>
-<dd> activates the template widget and lets the user interact with the widget. The parameter <code>template</code> is a pointer to a non-NULL template widget. If the <code>actions</code> parameter is passed with a non-NULL value, the characters in the array will be injected into the widget. To activate the widget interactively pass in a <i>NULL</i> pointer for <code>actions</code>. If the character entered into this widget is <i>RETURN</i> or <i>TAB</i> then this function will return a <i>char&nbsp;<wbr>*</i> representing the information typed into the widget and the widget data <i>exitType</i> will be set to <i>vNORMAL</i>. If the character entered was <i>ESCAPE</i> then the function will return <i>NULL</i> pointer and the widget data <i>exitType</i> is set to <i>vESCAPE_HIT</i>.</dd>
+<dd> activates the template widget and lets the user interact with the widget. The parameter <code>template</code> is a pointer to a non-NULL template widget. If the <code>actions</code> parameter is passed with a non-NULL value, the characters in the array will be injected into the widget. To activate the widget interactively pass in a <i>NULL</i> pointer for <code>actions</code>. If the character entered into this widget is <i>RETURN</i> or <i>TAB</i> then this function will return a <i>char&nbsp;*</i> representing the information typed into the widget and the widget data <i>exitType</i> will be set to <i>vNORMAL</i>. If the character entered was <i>ESCAPE</i> then the function will return <i>NULL</i> pointer and the widget data <i>exitType</i> is set to <i>vESCAPE_HIT</i>.</dd>
 <dt><code>cleanCDKTemplate</code></dt>
 <dd> clears the information from the field.</dd>
 <dt><code>destroyCDKTemplate</code></dt>
@@ -135,7 +135,7 @@ char *unmixCDKTemplate(
 <dl>
 <dl>
 <dt><i>RETURN</i> or <i>TAB</i></dt>
-<dd> the function returns a <i>char&nbsp;<wbr>*</i> representing the information typed into the widget. The widget data <i>exitType</i> is set to <i>vNORMAL</i>.</dd>
+<dd> the function returns a <i>char&nbsp;*</i> representing the information typed into the widget. The widget data <i>exitType</i> is set to <i>vNORMAL</i>.</dd>
 <dt><i>ESCAPE</i></dt>
 <dd> the function returns a <i>NULL</i> pointer. The widget data <i>exitType</i> is set to <i>vESCAPE_HIT</i>.</dd>
 <dt>Otherwise</dt>
@@ -237,8 +237,7 @@ char *unmixCDKTemplate(
 <dt><code>shadow</code></dt>
 <dd> turns the shadow on or off around this widget.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
+<dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
 <dt><code>positionCDKTemplate</code></dt>
 <dd> allows the user to move the widget around the screen via the single keystroke commands. See <code>cdk_position (3)</code> for key bindings.</dd>
 <dt><code>setCDKTemplate</code></dt>

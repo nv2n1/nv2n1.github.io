@@ -35,8 +35,7 @@ long pathconf(const char *path, int name);
 <dd> The maximum number of bytes that can be written atomically to a pipe of FIFO. For <code>fpathconf</code>(), <i>fd</i> should refer to a pipe or FIFO. For <code>fpathconf</code>(), <i>path</i> should refer to a FIFO or a directory; in the latter case, the returned value corresponds to FIFOs created in that directory. The corresponding macro is <code>_POSIX_PIPE_BUF</code>.</dd>
 <dt><code>_PC_CHOWN_RESTRICTED</code></dt>
 <dd> This returns a positive value if the use of <code><a href="/docs/linux/man/2-chown/">chown</a></code>(2) and <code><a href="/docs/linux/man/2-fchown/">fchown</a></code>(2) for changing a file&#8217;s user ID is restricted to a process with appropriate privileges, and changing a file&#8217;s group ID to a value other than the process&#8217;s effective group ID or one of its supplementary group IDs is restricted to a process with appropriate privileges. According to POSIX.1, this variable shall always be defined with a value other than -1. The corresponding macro is <code>_POSIX_CHOWN_RESTRICTED</code>.</dd>
-<dt>
-</dt><dd> If <i>fd</i> or <i>path</i> refers to a directory, then the return value applies to all files in that directory.</dd>
+<dd> If <i>fd</i> or <i>path</i> refers to a directory, then the return value applies to all files in that directory.</dd>
 <dt><code>_PC_NO_TRUNC</code></dt>
 <dd> This returns nonzero if accessing filenames longer than <code>_POSIX_NAME_MAX</code> generates an error. The corresponding macro is <code>_POSIX_NO_TRUNC</code>.</dd>
 <dt><code>_PC_VDISABLE</code></dt>

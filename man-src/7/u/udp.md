@@ -25,8 +25,7 @@ udp_socket = socket(AF_INET, SOCK_DGRAM, 0);</code></pre>
 <dt><i>udp_mem</i> (since Linux 2.6.25)</dt>
 <dd>This is a vector of three integers governing the number of pages allowed for queueing by all UDP sockets.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>min</i></dt>
 <dd>Below this number of pages, UDP is not bothered about its memory appetite. When the amount of memory allocated by UDP exceeds this number, UDP starts to moderate memory usage.</dd>
 <dt><i>pressure</i></dt>

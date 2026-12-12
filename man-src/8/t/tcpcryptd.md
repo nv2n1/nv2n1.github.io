@@ -4,6 +4,7 @@ name: "tcpcryptd"
 section: "8"
 letter: "t"
 url: "/docs/linux/man/8-tcpcryptd/"
+description: "tcpcryptd - Implement the tcpcrypt protocol by transparently modifying network I/O"
 ---
 
 tcpcryptd - Implement the tcpcrypt protocol by transparently modifying network I/O

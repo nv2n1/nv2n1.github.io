@@ -4,6 +4,7 @@ name: "ether_setup"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-ether_setup/"
+description: "ether_setup - setup Ethernet network device"
 ---
 
 ether_setup - setup Ethernet network device
@@ -15,7 +16,7 @@ ether_setup - setup Ethernet network device
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
 
 <h2>Description</h2>
 

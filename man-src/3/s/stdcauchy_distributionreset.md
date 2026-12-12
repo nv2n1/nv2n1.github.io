@@ -4,6 +4,7 @@ name: "stdcauchy_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcauchy_distributionreset/"
+description: "std::cauchy_distribution<RealType>::reset - std::cauchy_distribution<RealType>::reset"
 ---
 
 std::cauchy_distribution&lt;RealType&gt;::reset - std::cauchy_distribution&lt;RealType&gt;::reset

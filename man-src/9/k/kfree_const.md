@@ -4,6 +4,7 @@ name: "kfree_const"
 section: "9"
 letter: "k"
 url: "/docs/linux/man/9-kfree_const/"
+description: "kfree_const - conditionally free memory"
 ---
 
 kfree_const - conditionally free memory
@@ -15,7 +16,7 @@ kfree_const - conditionally free memory
 <h2>Arguments</h2>
 
 <i>x</i>
-<dl><dd></dd><dd>pointer to the memory</dd></dl>
+<dl><dd>pointer to the memory</dd></dl>
 
 <h2>Description</h2>
 

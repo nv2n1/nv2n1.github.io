@@ -20,7 +20,7 @@ description: "apt-file — APT package searching utility — command-line interf
 <dd> Alias for search.</dd>
 <dt>list</dt>
 <dd> List the contents of a package. This action is very close to the <code>dpkg -L</code> command except the package does not need to be installed or fetched. </dd>
-<p> By default, the <code>list</code> action interprets its pattern as if <code>&#8211;fixed-string</code> was specified.</p>
+<p> By default, the <code>list</code> action interprets its pattern as if <code>--fixed-string</code> was specified.</p>
 <dt>list-indices</dt>
 <dd> List the known Content indices and their status in a human readable format. These indices can be searched via the <code>-I</code> option (when enabled and after fetching the indices). The output is subject to change without notice and is therefore unsuited for script usage / automation. </dd>
 <p> For a machine-readable formats (e.g. automation), please use <code>apt-config dump</code> (search for options starting with <code>Acquire::IndexTargets</code>) and <code>apt-get indextargets</code> for checking the cache (Look for entries with an <i>Identifier</i> field starting with <i>Contents-</i>). </p>
@@ -28,7 +28,7 @@ description: "apt-file — APT package searching utility — command-line interf
 <dt>search</dt>
 <dd> Search in which package a file is included. A list of all packages containing the pattern pattern is returned. </dd>
 <p> Since Contents files does not contain directories, the pattern must match (part of a) file name. </p>
-<p> By default, the <code>search</code> action interprets its pattern as if <code>&#8211;substring-match</code> was specified.</p>
+<p> By default, the <code>search</code> action interprets its pattern as if <code>--substring-match</code> was specified.</p>
 <dt>show</dt>
 <dd> Alias for list.</dd>
 <dt>update</dt>
@@ -82,7 +82,7 @@ Acquire::IndexTargets::deb::Contents - deb - legacy
 <dt>-l, &#8211;package-only</dt>
 <dd> Only display package name; do not display file names.</dd>
 <dt>-o, &#8211;option APT::Option=Value</dt>
-<dd> Set a Configuration Option; This will set an arbitrary configuration option. The syntax is <code>-o APT::Option=Value</code>. <code>-o</code> and <code>&#8211;option</code> can be used multiple times to set different options. </dd>
+<dd> Set a Configuration Option; This will set an arbitrary configuration option. The syntax is <code>-o APT::Option=Value</code>. <code>-o</code> and <code>--option</code> can be used multiple times to set different options. </dd>
 <p> This option <i>can</i> be used to overwrite other command line options (e.g. &#8220;-o apt-file::Search-Filter::Origin=Debian&#8221; is effectively the same as &#8220;&#8211;filter-origins Debian&#8221;). </p>
 <p> Note that the config options passed via this option will also be passed to all APT tools called by <code>apt-file</code>.</p>
 <dt>&#8211;substring-match</dt>
@@ -166,7 +166,7 @@ EOF
 <dt><code>3</code></dt>
 <dd> <code>apt-file</code> could not complete the command because the cache was empty. Please ensure there are indices enabled in the APT config and run <code>apt update</code> to fetch them.</dd>
 <dt><code>4</code></dt>
-<dd> <code>apt-file</code> could not complete the command because the cache does not have any files matching the restrictions. Either change the restrictions (e.g. <code>&#8211;index-names</code>) or configure apt to fetch the relevant files and run <code>apt update</code>.</dd>
+<dd> <code>apt-file</code> could not complete the command because the cache does not have any files matching the restrictions. Either change the restrictions (e.g. <code>--index-names</code>) or configure apt to fetch the relevant files and run <code>apt update</code>.</dd>
 <dt><code>255</code></dt>
 <dd> There was an internal errors / uncaught exception in <code>apt-file</code>. Please file a bug against <code>apt-file</code>.</dd></dl>
 <p> Any other exit code is reserved for future use.</p>

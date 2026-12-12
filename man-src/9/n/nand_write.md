@@ -13,8 +13,7 @@ description: "nand_write – [MTD Interface] NAND write with ECC"
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>to</i></p>
 <dl>
 <dd>offset to write to</dd></dl>

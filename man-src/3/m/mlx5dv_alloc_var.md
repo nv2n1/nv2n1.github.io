@@ -5,6 +5,7 @@ name: "mlx5dv_alloc_var"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_alloc_var/"
+description: "mlx5dv_alloc_var - Allocates a VAR mlx5dv_free_var - Frees a VAR"
 ---
 
 mlx5dv_alloc_var - Allocates a VAR 
@@ -14,8 +15,7 @@ mlx5dv_alloc_var - Allocates a VAR
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 struct mlx5dv_var *
 mlx5dv_alloc_var(struct ibv_context *context, uint32_t flags);
@@ -41,8 +41,7 @@ void mlx5dv_free_var(struct mlx5dv_var *dv_var);
 <h3>dv_var</h3>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 struct mlx5dv_var {
     uint32_t page_id;
     uint32_t length;

@@ -4,6 +4,7 @@ name: "stdthreadthread"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdthreadthread/"
+description: "std::thread::~thread - std::thread::~thread"
 ---
 
 std::thread::~thread - std::thread::~thread

@@ -10,18 +10,18 @@ description: "sum – checksum and count the blocks in a file"
 
 <p> sum &#8211; checksum and count the blocks in a file </p>
 <h2>SYNOPSIS</h2>
-<p> <code>sum</code> [<i>,OPTION/</i>]&#8230; [<i>,FILE/</i>]&#8230;</p>
+<p> <code>sum</code> [<i>OPTION</i>]&#8230; [<i>FILE</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Print checksum and block counts for each FILE. </p>
 <p> With no FILE, or when FILE is -, read standard input.</p>
 <dl>
 <dt><code>-r</code></dt>
 <dd> use BSD sum algorithm, use 1K blocks</dd>
-<dt><code>-s</code>, <code>&#8211;sysv</code></dt>
+<dt><code>-s</code>, <code>--sysv</code></dt>
 <dd> use System V sum algorithm, use 512 bytes blocks</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Kayvan Aghaiepour and David MacKenzie.</p>

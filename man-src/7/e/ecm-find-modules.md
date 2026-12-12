@@ -98,9 +98,9 @@ set(CMAKE_MODULE_PATH &quot;${CMAKE_BINARY_DIR}/cmake&quot;)</pre>
 <dd>The png2ico executable. </dd>
 <p> and the following variables:</p>
 <dt><code>Png2Ico_HAS_COLORS_ARGUMENT</code></dt>
-<dd>Whether png2ico accepts a <code>&#8211;colors</code> argument. <i>Matthias Benkmann&#8217;s tool</i> does, while the version of png2ico from the <i>&quot;KDE On Windows&quot; (kdewin)</i> project does not.</dd>
+<dd>Whether png2ico accepts a <code>--colors</code> argument. <i>Matthias Benkmann&#8217;s tool</i> does, while the version of png2ico from the <i>&quot;KDE On Windows&quot; (kdewin)</i> project does not.</dd>
 <dt><code>Png2Ico_HAS_RCFILE_ARGUMENT</code></dt>
-<dd>Whether png2ico accepts an <code>&#8211;rcfile</code> argument. The version of png2ico from the <i>&quot;KDE On Windows&quot; (kdewin)</i> project does, while <i>Matthias Benkmann&#8217;s tool</i> does not. </dd>
+<dd>Whether png2ico accepts an <code>--rcfile</code> argument. The version of png2ico from the <i>&quot;KDE On Windows&quot; (kdewin)</i> project does, while <i>Matthias Benkmann&#8217;s tool</i> does not. </dd>
 <p> Since 1.7.0.</dl>
 <h3>FindPoppler</h3>
 <p>Try to find Poppler. </p>

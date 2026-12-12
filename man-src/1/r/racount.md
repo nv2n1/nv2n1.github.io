@@ -25,10 +25,10 @@ description: "racount – count things from an argus(8) data file/stream."
 <dd> Print a count breakdown on protocols seen. <code>racount</code> will report on IP protocols, ether protocols, arp, rarp and unknowwn. </dd>
 <dt><code>addr</code></dt>
 <dd> Print a summary report of the occurence of the various types of network addresses encountered. The current list of IANA standard network address types include:<br/>
-&nbsp;<wbr>IPv4 Unicast ThisNet, Reserved, LoopBack, LinkLocal, TestNet and Private<br/>
-&nbsp;<wbr>IPv4 Multicast Local, Internet, AdHoc, Reserved, SdpSap, Nasdaq, DisTrans, SrcSpec, Glop, Admin, OrgLocal and SiteLocal<br/>
-&nbsp;<wbr>IPv6 Loopback, LinkLocal, SiteLocal, Global, V4Compat, V4Mapped and Unspecified&nbsp;<wbr><br/>
-&nbsp;<wbr>IPv6 MulticastNodeLocal, MulticastLinkLocal, MulticastSiteLocal, MulticastOrgLocal and MulticastGlobal </dd>
+&nbsp;IPv4 Unicast ThisNet, Reserved, LoopBack, LinkLocal, TestNet and Private<br/>
+&nbsp;IPv4 Multicast Local, Internet, AdHoc, Reserved, SdpSap, Nasdaq, DisTrans, SrcSpec, Glop, Admin, OrgLocal and SiteLocal<br/>
+&nbsp;IPv6 Loopback, LinkLocal, SiteLocal, Global, V4Compat, V4Mapped and Unspecified&nbsp;<br/>
+&nbsp;IPv6 MulticastNodeLocal, MulticastLinkLocal, MulticastSiteLocal, MulticastOrgLocal and MulticastGlobal </dd>
 </dl>
 </dl>
 <h2>EXAMPLE INVOCATION</h2>

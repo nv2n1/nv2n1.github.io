@@ -23,8 +23,8 @@ bool create_directories(const std::filesystem::path &amp;p);
     bool create_directories(const std::filesystem::path &amp;p, std::error_code &amp;ec);</code></pre>
 <p>1) Creates the directory p as if by POSIX mkdir() with a second argument of static_cast&lt;int&gt;(std::filesystem::perms::all) (the parent directory must already exist). If the function fails because p resolves to an existing directory, no error is reported. Otherwise on failure an error is reported.<br/>
 2) Same as <code>(1)</code>, except that the attributes of the new directory are copied from existing_p (which must be a directory that exists). It is OS-dependent which attributes are copied: on POSIX systems, the attributes are copied as if by<br/>
-&nbsp;<wbr>&nbsp;stat(existing_p.c_str(), &amp;attributes_stat)<br/>
-&nbsp;<wbr>&nbsp;mkdir(p.c_str(), attributes_stat.st_mode)<br/>
+&nbsp;&nbsp;stat(existing_p.c_str(), &amp;attributes_stat)<br/>
+&nbsp;&nbsp;mkdir(p.c_str(), attributes_stat.st_mode)<br/>
 On Windows OS, no attributes of existing_p are copied.<br/>
 3) Executes <code>(1)</code> for every element of p that does not already exist. If p already exists, the function does nothing (this condition is not treated as an error). </p>
 <h2>Parameters</h2>
@@ -62,18 +62,18 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;drwxr-xr-x 2 user group 4096 Apr 15 09:33 a<br/>
-&nbsp;<wbr>&nbsp;drwxr-x&#8212; 2 user group 4096 Apr 15 09:33 b<br/>
-&nbsp;<wbr>&nbsp;drwxr-x&#8212; 2 user group 4096 Apr 15 09:33 c</p>
+<p>&nbsp;&nbsp;drwxr-xr-x 2 user group 4096 Apr 15 09:33 a<br/>
+&nbsp;&nbsp;drwxr-x&#8212; 2 user group 4096 Apr 15 09:33 b<br/>
+&nbsp;&nbsp;drwxr-x&#8212; 2 user group 4096 Apr 15 09:33 c</p>
 <h2>See also</h2>
 <p>create_symlink<br/>
 create_directory_symlink creates a symbolic link<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 <i>(C++17)</i><br/>
 copy copies files or directories<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i><br/>
 perms identifies file system permissions<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(enum)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(enum)</i><br/>
 <i>(C++17)</i> </p>

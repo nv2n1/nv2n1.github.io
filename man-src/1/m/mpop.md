@@ -28,8 +28,7 @@ description: "mpop – A POP3 client"
 <p> Options override configuration file settings, for every used account.</p>
 <dl>
 <dt><code>General Options</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&#8211;version</dt>
 <dd> Print version information, including information about the libraries used.</dd>
@@ -42,15 +41,13 @@ description: "mpop – A POP3 client"
  This option implies &#8211;half-quiet, because the progress output would interfere with the debugging output.</dd></dl>
 </dl>
 <dt><code>Changing the mode of operation</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>-S, &#8211;serverinfo</dt>
 <dd> Print information about the POP3 server(s) and exit. This includes information about supported features (pipelining, authentication methods, TOP command, &#8230;), about parameters (time for which mails will not be deleted, minimum time between logins, &#8230;), and about the TLS certificate (if TLS is active).</dd></dl>
 </dl>
 <dt><code>Configuration options</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>-C, &#8211;file=<i>conffile</i></dt>
 <dd> Use the given file instead of ~/.mpoprc as configuration file.</dd>
@@ -96,8 +93,7 @@ description: "mpop – A POP3 client"
 <dd> Set or unset TLS priorities. See the <code>tls_priorities</code> command.</dd></dl>
 </dl>
 <dt><code>Options specific to mail retrieval mode</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>-q, &#8211;quiet</dt>
 <dd> Do not print status or progress information.</dd>
@@ -162,7 +158,7 @@ description: "mpop – A POP3 client"
  Multiple authentication methods exist. Most servers support only some of them. Historically, sophisticated methods were developed to protect passwords from being sent unencrypted to the server, but nowadays everybody needs TLS anyway, so the simple methods suffice since the whole session is protected. A suitable authentication method is chosen automatically, and when TLS is disabled for some reason, only methods that avoid sending clear text passwords are considered.<br/>
  The following user / password methods are supported: <i>user</i> (a simple plain text method supported by all servers), <i>plain</i> (another simple plain text method, with base64 encoding, supported by almost all servers), <i>scram-sha-1</i> (a method that avoids clear-text passwords), <i>cram-md5</i> (an obsolete method that avoids clear-text passwords), <i>apop</i> (an obsolete method that avoids clear-text passwords, but is vulnerable to man-in-the-middle attacks), <i>digest-md5</i> (an overcomplicated obsolete method that avoids clear-text passwords, but is not considered secure anymore), <i>login</i> (a non-standard clear-text method similar to but worse than the plain method), <i>ntlm</i> (an obscure non-standard method that is now considered broken; it sometimes requires a special domain parameter passed via <code>ntlmdomain</code>).<br/>
  There are currently two authentication methods that are not based on user / password information and have to be chosen manually: <i>external</i> (the authentication happens outside of the protocol, typically by sending a TLS client certificate, and the method merely confirms that this authentication succeeded), and <i>gssapi</i> (the Kerberos framework takes care of secure authentication, only a user name is required).<br/>
- It depends on the underlying authentication library and its version whether a particular method is supported or not. Use <code>&#8211;version</code> to find out which methods are supported.</dd>
+ It depends on the underlying authentication library and its version whether a particular method is supported or not. Use <code>--version</code> to find out which methods are supported.</dd>
 <dt>user <i>login</i></dt>
 <dd> Set the user name for authentication. An empty argument unsets the user name.</dd>
 <dt>password <i>secret</i></dt>
@@ -230,7 +226,7 @@ description: "mpop – A POP3 client"
 <dt>skipsize (<i>off</i>|<i>size</i>)</dt>
 <dd> Mails larger than the given size will be skipped (not downloaded). The size argument must be zero or greater. If it is followed by a `k&#8217; or an `m&#8217;, the size is measured in kibibytes/mebibytes instead of bytes. Note that some POP3 servers report slightly incorrect sizes for mails; see <code>NOTES</code> below.</dd>
 <dt>filter [<i>command</i>]</dt>
-<dd> Set a filter which will decide whether to retrieve, skip, or delete each mail by investigating the mail&#8217;s headers. The POP3 server must support the POP3 TOP command for this to work; see option <code>&#8211;serverinfo</code> above. An empty argument disables filtering.<br/>
+<dd> Set a filter which will decide whether to retrieve, skip, or delete each mail by investigating the mail&#8217;s headers. The POP3 server must support the POP3 TOP command for this to work; see option <code>--serverinfo</code> above. An empty argument disables filtering.<br/>
  All occurences of %F in the command will be replaced with the envelope from address of the current message (or MAILER-DAEMON if none is found). Note that this address is guaranteed to contain only letters a-z and A-Z, digits 0-9, and any of &quot;.@_-+/&quot;, even though that is only a subset of what is theoretically allowed in a mail address. Other characters, including those interpreted by the shell, are replaced with &quot;_&quot;. Nevertheless, you should put %F into single quotes: &#8216;%F&#8217;.<br/>
  All occurences of %S in the command will be replaced with the size of the current mail as reported by the POP3 server.<br/>
  The mail headers (plus the blank line separating the headers from the body) will be piped to the command. Based on the return code, mpop decides what to do with the mail:<br/>
@@ -314,20 +310,20 @@ description: "mpop – A POP3 client"
  user 12345<br/>
  # Your ISP runs SpamAssassin, so test each mail for the &quot;X-Spam-Status: Yes&quot;<br/>
  # header, and delete all mails with this header before downloading them.<br/>
- filter<tt>&nbsp;<wbr></tt>if [ &quot;`grep &quot;^X-Spam-Status: Yes&quot;`&quot; ]; then exit 1; else exit 0; fi</p>
+ filter<tt>&nbsp;</tt>if [ &quot;`grep &quot;^X-Spam-Status: Yes&quot;`&quot; ]; then exit 1; else exit 0; fi</p>
 <p> # Set a default account<br/>
  account default : freemail </p>
 <p> <code>Filtering with SpamAssassin</code> </p>
-<p> The command <code>filter&nbsp;<wbr>/path/to/spamc -c &gt; /dev/null</code> will delete all mails that SpamAssassin thinks are spam. Since no message body is passed to SpamAssassin, you should disable all body-specific tests in the SpamAssassin configuration file; for example set <code>use_bayes 0.</code> </p>
+<p> The command <code>filter&nbsp;/path/to/spamc -c &gt; /dev/null</code> will delete all mails that SpamAssassin thinks are spam. Since no message body is passed to SpamAssassin, you should disable all body-specific tests in the SpamAssassin configuration file; for example set <code>use_bayes 0.</code> </p>
 <p> If your mail provider runs SpamAssassin for you, you just have to check for the result. The following script can do that when used as an mpop filter:<br/>
  #!/bin/sh<br/>
  if [ &quot;`grep &quot;^X-Spam-Status: Yes&quot;`&quot; ]; then </p>
-<p>&nbsp;<wbr>exit 1&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>kill this message<br/>
+<p>&nbsp;exit 1&nbsp;&nbsp;#&nbsp;kill this message<br/>
  else </p>
-<p>&nbsp;<wbr>exit 0&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>proceed normally<br/>
+<p>&nbsp;exit 0&nbsp;&nbsp;#&nbsp;proceed normally<br/>
  fi<br/>
  Since the filter command is passed to a shell, you can also use this directly:<br/>
- <code>filter if [&nbsp;<wbr>`grep&nbsp;<wbr>^X-Spam-Status: Yes` ]; then exit 1; else exit 0; fi</code> </p>
+ <code>filter if [&nbsp;`grep&nbsp;^X-Spam-Status: Yes` ]; then exit 1; else exit 0; fi</code> </p>
 <p> <code>Using mpop with Tor</code> </p>
 <p> Use the following settings:<br/>
  <code>proxy_host 127.0.0.1</code><br/>

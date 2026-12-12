@@ -13,8 +13,7 @@ description: "skb_find_text – Find a text pattern in skb data"
 <h2>Arguments</h2>
 <p><i>skb</i></p>
 <dl>
-<dd>
-</dd><dd>the buffer to look in</dd></dl>
+<dd>the buffer to look in</dd></dl>
 <p> <i>from</i></p>
 <dl>
 <dd>search offset</dd></dl>

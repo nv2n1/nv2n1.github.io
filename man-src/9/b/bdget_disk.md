@@ -13,8 +13,7 @@ description: "bdget_disk – do bdget by gendisk and partition number"
 <h2>Arguments</h2>
 <p><i>disk</i></p>
 <dl>
-<dd>
-</dd><dd>gendisk of interest</dd></dl>
+<dd>gendisk of interest</dd></dl>
 <p> <i>partno</i></p>
 <dl>
 <dd>partition number</dd></dl>

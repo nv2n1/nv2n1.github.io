@@ -11,34 +11,34 @@ description: "NFStest – NFS Test Suite"
 <p> NFStest &#8211; NFS Test Suite</p>
 <h2>DESCRIPTION</h2>
 <p> Provides a set of tools for testing either the NFS client or the NFS server, included tests focused mainly on testing the client. These tools include the following:.SS Test utilities package (nfstest) Provides a set of tools for testing either the NFS client or the NFS server, most of the functionality is focused mainly on testing the client. These tools include the following: </p>
-<p>&nbsp;<wbr>&#8211; Process command line arguments<br/>
-&nbsp;<wbr>&#8211; Provide functionality for PASS/FAIL<br/>
-&nbsp;<wbr>&#8211; Provide test grouping functionality<br/>
-&nbsp;<wbr>&#8211; Provide multiple client support<br/>
-&nbsp;<wbr>&#8211; Logging mechanism<br/>
-&nbsp;<wbr>&#8211; Debug info control<br/>
-&nbsp;<wbr>&#8211; Mount/Unmount control<br/>
-&nbsp;<wbr>&#8211; Create files/directories<br/>
-&nbsp;<wbr>&#8211; Provide mechanism to start a packet trace<br/>
-&nbsp;<wbr>&#8211; Provide mechanism to simulate a network partition<br/>
-&nbsp;<wbr>&#8211; Support for pNFS testing </p>
+<p>&nbsp;&#8211; Process command line arguments<br/>
+&nbsp;&#8211; Provide functionality for PASS/FAIL<br/>
+&nbsp;&#8211; Provide test grouping functionality<br/>
+&nbsp;&#8211; Provide multiple client support<br/>
+&nbsp;&#8211; Logging mechanism<br/>
+&nbsp;&#8211; Debug info control<br/>
+&nbsp;&#8211; Mount/Unmount control<br/>
+&nbsp;&#8211; Create files/directories<br/>
+&nbsp;&#8211; Provide mechanism to start a packet trace<br/>
+&nbsp;&#8211; Provide mechanism to simulate a network partition<br/>
+&nbsp;&#8211; Support for pNFS testing </p>
 <h3>Packet trace package (packet)</h3>
 <p> Testing NFS has mostly been done using test tools like connectathon test suite, filebench, iozone and others. But mostly using the connectathon test suite. These are good tools for testing, but they are outdated and they also cannot be used for testing pNFS thoroughly. </p>
 <p> For example, you can run the connectathon test suite on pNFS, it runs, it passes all the tests &#8212; but how can we make sure that pNFS worked properly. How can we verify that a layout is granted, but not only that a layout is granted, what type of layout was granted (read, rw). Did the client sent IO to the data servers or to the metadata server. </p>
 <p> The Packet trace module takes a trace file created by tcpdump and unpacks the contents of each packet. You can decode one packet at a time, or do a search for specific packets. The main difference between this modules and other tools used to decode trace files is that you can use this module to completely automate your tests. </p>
 <p> How does it work? It opens the trace file and reads one record at a time keeping track where each record starts. This way, very large trace files can be opened without having to wait for the file to load and avoid loading the whole file into memory. </p>
 <p> Packet layers supported:<br/>
-&nbsp;<wbr>&#8211; ETHERNET II&nbsp;<wbr>(RFC 894)<br/>
-&nbsp;<wbr>&#8211; IP layer&nbsp;<wbr>(supports IPv4 and IPv6)<br/>
-&nbsp;<wbr>&#8211; TCP layer<br/>
-&nbsp;<wbr>&#8211; UDP layer<br/>
-&nbsp;<wbr>&#8211; RPC layer<br/>
-&nbsp;<wbr>&#8211; NFS v4.0<br/>
-&nbsp;<wbr>&#8211; NFS v4.1 including pNFS file layouts<br/>
-&nbsp;<wbr>&#8211; NFS v4.2<br/>
-&nbsp;<wbr>&#8211; PORTMAP v2<br/>
-&nbsp;<wbr>&#8211; MOUNT v3<br/>
-&nbsp;<wbr>&#8211; NLM v4</p>
+&nbsp;&#8211; ETHERNET II&nbsp;(RFC 894)<br/>
+&nbsp;&#8211; IP layer&nbsp;(supports IPv4 and IPv6)<br/>
+&nbsp;&#8211; TCP layer<br/>
+&nbsp;&#8211; UDP layer<br/>
+&nbsp;&#8211; RPC layer<br/>
+&nbsp;&#8211; NFS v4.0<br/>
+&nbsp;&#8211; NFS v4.1 including pNFS file layouts<br/>
+&nbsp;&#8211; NFS v4.2<br/>
+&nbsp;&#8211; PORTMAP v2<br/>
+&nbsp;&#8211; MOUNT v3<br/>
+&nbsp;&#8211; NLM v4</p>
 <h2>REQUIREMENTS AND LIMITATIONS</h2>
 <p> In order to run the included tests, the user id in all the client hosts must have access to run commands as root using the &#8216;sudo&#8217; command without the need for a password, this includes the host where the test is being executed. This is used to run commands like &#8216;mount&#8217; and &#8216;umount&#8217;. Furthermore, the user id must be able to ssh to remote hosts without the need for a password if test requires the use of multiple clients. </p>
 <p> Network partition is simulated by the use of &#8216;iptables&#8217;, please be advised that after every test is run the iptables is flushed and reset so any rules previously setup will be lost. Currently, there is no mechanism to restore the iptables rules to their original state.</p>
@@ -208,43 +208,43 @@ Valid for packet traces with NFSv4 and above
 <h2>INSTALLATION</h2>
 <p> 1. Install package using one of the following methods:<br/>
 a. Install the rpm as root:<br/>
-#&nbsp;<wbr>rpm -i NFStest-2.1-1.noarch.rpm </p>
+#&nbsp;rpm -i NFStest-2.1-1.noarch.rpm </p>
 <p>All manual pages are available<br/>
-$&nbsp;<wbr>man nfstest </p>
+$&nbsp;man nfstest </p>
 <p>Run tests:<br/>
-$&nbsp;<wbr>nfstest_pnfs &#8211;help </p>
+$&nbsp;nfstest_pnfs &#8211;help </p>
 <p>b. Untar the tarball:<br/>
-Get the latest tarball from&nbsp;<wbr><a rel="nofollow" href="http://wiki.linux-nfs.org/wiki/index.php/NFStest">http://wiki.linux-nfs.org/wiki/index.php/NFStest</a> </p>
-<p>$&nbsp;<wbr>tar -zxvf NFStest-2.1.tar.gz </p>
+Get the latest tarball from&nbsp;<a rel="nofollow" href="http://wiki.linux-nfs.org/wiki/index.php/NFStest">http://wiki.linux-nfs.org/wiki/index.php/NFStest</a> </p>
+<p>$&nbsp;tar -zxvf NFStest-2.1.tar.gz </p>
 <p>The tests can run without installation, just set the python path<br/>
 environment variable:<br/>
-$&nbsp;<wbr>cd NFStest-2.1<br/>
-$&nbsp;<wbr>export PYTHONPATH=$PWD<br/>
-$&nbsp;<wbr>cd test<br/>
-$&nbsp;<wbr>./nfstest_pnfs &#8211;help </p>
+$&nbsp;cd NFStest-2.1<br/>
+$&nbsp;export PYTHONPATH=$PWD<br/>
+$&nbsp;cd test<br/>
+$&nbsp;./nfstest_pnfs &#8211;help </p>
 <p>Or install to standard python site-packages and executable directories:<br/>
-$&nbsp;<wbr>cd&nbsp;<wbr>~/NFStest-2.1<br/>
-$&nbsp;<wbr>sudo python setup.py install </p>
+$&nbsp;cd&nbsp;~/NFStest-2.1<br/>
+$&nbsp;sudo python setup.py install </p>
 <p>All manual pages are available<br/>
-$&nbsp;<wbr>man nfstest </p>
+$&nbsp;man nfstest </p>
 <p>Run tests:<br/>
-$&nbsp;<wbr>nfstest_pnfs &#8211;help </p>
+$&nbsp;nfstest_pnfs &#8211;help </p>
 <p>c. Clone the git repository:<br/>
-$&nbsp;<wbr>cd&nbsp;<wbr>~<br/>
-$&nbsp;<wbr>git clone&nbsp;<wbr><a href="git://git.linux-nfs.org/projects/mora/nfstest.git">git://git.linux-nfs.org/projects/mora/nfstest.git</a> </p>
+$&nbsp;cd&nbsp;~<br/>
+$&nbsp;git clone&nbsp;<a href="git://git.linux-nfs.org/projects/mora/nfstest.git">git://git.linux-nfs.org/projects/mora/nfstest.git</a> </p>
 <p>The tests can run without installation, just set the python path<br/>
 environment variable:<br/>
-$&nbsp;<wbr>cd nfstest<br/>
-$&nbsp;<wbr>export PYTHONPATH=$PWD<br/>
-$&nbsp;<wbr>cd test<br/>
-$&nbsp;<wbr>./nfstest_pnfs &#8211;help </p>
+$&nbsp;cd nfstest<br/>
+$&nbsp;export PYTHONPATH=$PWD<br/>
+$&nbsp;cd test<br/>
+$&nbsp;./nfstest_pnfs &#8211;help </p>
 <p>Or install to standard python site-packages and executable directories:<br/>
-$&nbsp;<wbr>cd&nbsp;<wbr>~/nfstest<br/>
-$&nbsp;<wbr>sudo python setup.py install </p>
+$&nbsp;cd&nbsp;~/nfstest<br/>
+$&nbsp;sudo python setup.py install </p>
 <p>All manual pages are available<br/>
-$&nbsp;<wbr>man nfstest </p>
+$&nbsp;man nfstest </p>
 <p>Run tests:<br/>
-$&nbsp;<wbr>nfstest_pnfs &#8211;help </p>
+$&nbsp;nfstest_pnfs &#8211;help </p>
 <p> 2. Make sure user running the tests can run commands using &#8216;sudo&#8217; without<br/>
 the need for a password. </p>
 <p> 3. Make sure user running the tests can run commands remotely using &#8216;ssh&#8217;<br/>
@@ -252,8 +252,8 @@ without the need for a password. This is only needed for tests which<br/>
 require multiple clients. </p>
 <p> 4. Create the mount point specified by the &#8211;mtpoint (default: /mnt/t) option<br/>
 on all the clients.<br/>
-$&nbsp;<wbr>sudo mkdir&nbsp;<wbr>/mnt/t<br/>
-$&nbsp;<wbr>sudo chmod 777&nbsp;<wbr>/mnt/t</p>
+$&nbsp;sudo mkdir&nbsp;/mnt/t<br/>
+$&nbsp;sudo chmod 777&nbsp;/mnt/t</p>
 <h2>EXAMPLES</h2>
 <p> The only required option is &#8211;server<br/>
  $ nfstest_pnfs &#8211;server 192.168.0.11 </p>
@@ -294,28 +294,28 @@ $&nbsp;<wbr>sudo chmod 777&nbsp;<wbr>/mnt/t</p>
 <dt>-v, &#8211;verbose &lt;none|opts|info|debug|all|intbitmask&gt;</dt>
 <dd> Verbose level for info/debug messages </dd>
 <p> Example:<br/>
-&nbsp;<wbr>$&nbsp;<wbr>nfstest_posix &#8211;server 192.168.0.11 &#8211;verbose all<br/>
-&nbsp;<wbr>$&nbsp;<wbr>nfstest_posix &#8211;server 192.168.0.11 &#8211;verbose 0x0F</p>
+&nbsp;$&nbsp;nfstest_posix &#8211;server 192.168.0.11 &#8211;verbose all<br/>
+&nbsp;$&nbsp;nfstest_posix &#8211;server 192.168.0.11 &#8211;verbose 0x0F</p>
 <dt>&#8211;runtest &lt;[^]testname1[,testname2[,&#8230;]]&gt;</dt>
 <dd> Comma separated list of tests to run, if the first character on the list is &#8216;^&#8217; then run all the tests except the ones listed. </dd>
 <p> Example:<br/>
-&nbsp;<wbr>Run only the access, chdir, creat and fcntl tests<br/>
-&nbsp;<wbr>$&nbsp;<wbr>nfstest_posix &#8211;server 192.168.0.11 &#8211;runtest access,chdir,creat,fcntl </p>
-<p>&nbsp;<wbr>Run all the tests except for open and chmod<br/>
-&nbsp;<wbr>$&nbsp;<wbr>nfstest_posix &#8211;server 192.168.0.11 &#8211;runtest&nbsp;<wbr>^open,chmod</p>
+&nbsp;Run only the access, chdir, creat and fcntl tests<br/>
+&nbsp;$&nbsp;nfstest_posix &#8211;server 192.168.0.11 &#8211;runtest access,chdir,creat,fcntl </p>
+<p>&nbsp;Run all the tests except for open and chmod<br/>
+&nbsp;$&nbsp;nfstest_posix &#8211;server 192.168.0.11 &#8211;runtest&nbsp;^open,chmod</p>
 <dt>&#8211;tverbose &lt;group|normal|verbose&gt;</dt>
 <dd> Verbose level for test messages (default: normal) When tverbose=group, only the test groups are displayed as PASS if all the tests in the group passed, otherwise it will FAIL. In some of the tests tverbose could be &#8216;verbose&#8217; for a greater level of verbosity in which a particular test have many sub-tests (&gt;100) </dd>
 <p> Example:<br/>
-&nbsp;<wbr>$&nbsp;<wbr>nfstest_posix &#8211;server 192.168.0.11<br/>
-&nbsp;<wbr>***&nbsp;<wbr>Verify POSIX API access()&nbsp;<wbr>on NFSv4<br/>
-&nbsp;<wbr>&nbsp;<wbr>PASS: access &#8211; file access allowed with mode F_OK<br/>
-&nbsp;<wbr>&nbsp;<wbr>PASS: access &#8211; file access not allowed with mode F_OK for a non-existent file<br/>
-&nbsp;<wbr>&nbsp;<wbr>PASS: access &#8211; file access allowed with mode R_OK for file with permissions 0777<br/>
-&nbsp;<wbr>&nbsp;<wbr>PASS: access &#8211; file access allowed with mode W_OK for file with permissions 0777<br/>
-&nbsp;<wbr>&nbsp;<wbr>PASS: access &#8211; file access allowed with mode X_OK for file with permissions 0777<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8230; </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>nfstest_posix &#8211;server 192.168.0.11 &#8211;tverbose group<br/>
-&nbsp;<wbr>&nbsp;<wbr>PASS: Verify POSIX API access()&nbsp;<wbr>on NFSv4&nbsp;<wbr>(58 passed, 0 failed)</p>
+&nbsp;$&nbsp;nfstest_posix &#8211;server 192.168.0.11<br/>
+&nbsp;***&nbsp;Verify POSIX API access()&nbsp;on NFSv4<br/>
+&nbsp;&nbsp;PASS: access &#8211; file access allowed with mode F_OK<br/>
+&nbsp;&nbsp;PASS: access &#8211; file access not allowed with mode F_OK for a non-existent file<br/>
+&nbsp;&nbsp;PASS: access &#8211; file access allowed with mode R_OK for file with permissions 0777<br/>
+&nbsp;&nbsp;PASS: access &#8211; file access allowed with mode W_OK for file with permissions 0777<br/>
+&nbsp;&nbsp;PASS: access &#8211; file access allowed with mode X_OK for file with permissions 0777<br/>
+&nbsp;&nbsp;&#8230; </p>
+<p>&nbsp;$&nbsp;nfstest_posix &#8211;server 192.168.0.11 &#8211;tverbose group<br/>
+&nbsp;&nbsp;PASS: Verify POSIX API access()&nbsp;on NFSv4&nbsp;(58 passed, 0 failed)</p>
 <dt>&#8211;bugmsgs &lt;filename&gt;</dt>
 <dd> File containing test messages to mark as bugs if they failed. When at least one of the tests fails the exit code is set to 1. When this option is specified, all known bugs are not counted as failures so the whole test execution is not failed. If the known bugs actually passed, using this option will fail the test to let the user know that the bug has been fixed.</dd>
 <dt>&#8211;ignore</dt>

@@ -16,43 +16,34 @@ description: "dragon – a video player that has a usability focus"
 <p> <code>dragon</code></p>
 <dd>player plays audio and video in different formats.</dd>
 <h2>GENERIC OPTIONS</h2>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show help about options.</dd></dl>
-<p> <code>&#8211;help-qt</code></p>
+<dd> Show help about options.</dd></dl>
+<p> <code>--help-qt</code></p>
 <dl>
-<dt>
-</dt><dd> Show Qt specific options.</dd></dl>
-<p> <code>&#8211;help-kde</code></p>
+<dd> Show Qt specific options.</dd></dl>
+<p> <code>--help-kde</code></p>
 <dl>
-<dt>
-</dt><dd> Show KDE specific options.</dd></dl>
-<p> <code>&#8211;help-all</code></p>
+<dd> Show KDE specific options.</dd></dl>
+<p> <code>--help-all</code></p>
 <dl>
-<dt>
-</dt><dd> Show all options.</dd></dl>
-<p> <code>&#8211;author</code></p>
+<dd> Show all options.</dd></dl>
+<p> <code>--author</code></p>
 <dl>
-<dt>
-</dt><dd> Show author information.</dd></dl>
-<p> <code>-v, &#8211;version</code></p>
+<dd> Show author information.</dd></dl>
+<p> <code>-v, --version</code></p>
 <dl>
-<dt>
-</dt><dd> Show version information.</dd></dl>
-<p> <code>&#8211;license</code></p>
+<dd> Show version information.</dd></dl>
+<p> <code>--license</code></p>
 <dl>
-<dt>
-</dt><dd> Show license information.</dd></dl>
+<dd> Show license information.</dd></dl>
 <p> <code>&#8212;</code></p>
 <dl>
-<dt>
-</dt><dd> End of options.</dd></dl>
+<dd> End of options.</dd></dl>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;play-dvd</code></p>
+<p> <code>--play-dvd</code></p>
 <dl>
-<dt>
-</dt><dd> Play DVD Video.</dd></dl>
+<dd> Play DVD Video.</dd></dl>
 <h2>FEEDBACK</h2>
 <p> On IRC, irc.freenode.net #dragonplayer or via email, imonroe [at] kde.org or on the web, &lt;m[blue]<code><a rel="nofollow" href="http://multimedia.kde.org">http://multimedia.kde.org</a></code>m[]&gt;</p>
 <h2>SEE ALSO</h2>
@@ -64,5 +55,4 @@ description: "dragon – a video player that has a usability focus"
 <h2>AUTHOR</h2>
 <p> <code>Praveen Arimbrathodiyil</code> &lt;pravi.a [at] gmail.com&gt;</p>
 <dl>
-<dt>
-</dt><dd> Dragon Player man page.</dd></dl>
+<dd> Dragon Player man page.</dd></dl>

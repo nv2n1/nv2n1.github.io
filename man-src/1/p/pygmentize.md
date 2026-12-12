@@ -20,12 +20,12 @@ description: "pygmentize – highlights the input file"
 <h2>DESCRIPTION</h2>
 <p> Pygments is a generic syntax highlighter for general use in all kinds of software such as forum systems, wikis or other applications that need to prettify source code. </p>
 <p> Its highlights are:<br/>
-&nbsp;<wbr>&nbsp;*&nbsp;a wide range of common languages and markup formats is supported<br/>
-&nbsp;<wbr>&nbsp;*&nbsp;special attention is paid to details, increasing quality by a fair amount<br/>
-&nbsp;<wbr>&nbsp;*&nbsp;support for new languages and formats are added easily<br/>
-&nbsp;<wbr>&nbsp;*&nbsp;a number of output formats, presently HTML, LaTeX and ANSI sequences<br/>
-&nbsp;<wbr>&nbsp;*&nbsp;it is usable as a command-line tool and as a library<br/>
-&nbsp;<wbr>&nbsp;*&nbsp;&#8230; and it highlights even Brainf**k! </p>
+&nbsp;&nbsp;*&nbsp;a wide range of common languages and markup formats is supported<br/>
+&nbsp;&nbsp;*&nbsp;special attention is paid to details, increasing quality by a fair amount<br/>
+&nbsp;&nbsp;*&nbsp;support for new languages and formats are added easily<br/>
+&nbsp;&nbsp;*&nbsp;a number of output formats, presently HTML, LaTeX and ANSI sequences<br/>
+&nbsp;&nbsp;*&nbsp;it is usable as a command-line tool and as a library<br/>
+&nbsp;&nbsp;*&nbsp;&#8230; and it highlights even Brainf**k! </p>
 <p> <code>pygmentize</code> is a command that uses Pygments to highlight the input file and write the result to <i>&lt;outfile&gt;</i>. If no <i>&lt;infile&gt;</i> is given, stdin is used.</p>
 <h2>OPTIONS</h2>
 <p> A summary of options is included below.</p>

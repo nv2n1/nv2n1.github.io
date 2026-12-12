@@ -13,8 +13,7 @@ description: "scsi_mode_sense – issue a mode sense, falling back from 10 to si
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI device to be queried</dd></dl>
+<dd>SCSI device to be queried</dd></dl>
 <p> <i>dbd</i></p>
 <dl>
 <dd>set if mode sense will allow block descriptors to be returned</dd></dl>

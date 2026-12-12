@@ -49,7 +49,7 @@ description: "findcon – SELinux file context search tool"
 <dt>-V, &#8211;version</dt>
 <dd> Print version information and exit.</dd></dl>
 <h2>PARTIAL CONTEXT</h2>
-<p> The <code>&#8211;context</code> flag specifies a partial context, which is a a colon separated list of user, role, and type. If the system supports MLS, the context may have a fourth field that gives the range. If a field is not specified or is the literal asterisk, then the query will always match the field.</p>
+<p> The <code>--context</code> flag specifies a partial context, which is a a colon separated list of user, role, and type. If the system supports MLS, the context may have a fourth field that gives the range. If a field is not specified or is the literal asterisk, then the query will always match the field.</p>
 <h2>OBJECT CLASSES</h2>
 <p> Valid object class strings are </p>
 <p> block, char, dir, fifo, file, link, or sock.</p>
@@ -63,9 +63,9 @@ description: "findcon – SELinux file context search tool"
 <dd> Find every context whose user is user_u in the current directory and all subdirectories.</dd>
 <dt><code>findcon -u system_u -t bin_t file_contexts</code></dt>
 <dd> Find entries user system_u and type bin_t within a file_contexts file, assuming that file_contexts is a file contexts file.</dd>
-<dt><code>findcon &#8211;context=system_u::bin_t file_contexts</code></dt>
+<dt><code>findcon --context=system_u::bin_t file_contexts</code></dt>
 <dd> This is equivalent to the previous example.</dd>
-<dt><code>findcon &#8211;context=system_u:*:bin_t:* file_contexts</code></dt>
+<dt><code>findcon --context=system_u:*:bin_t:* file_contexts</code></dt>
 <dd> This is also equivalent to the above example.</dd></dl>
 <h2>AUTHOR</h2>
 <p> This manual page was written by Jeremy A. Mowery &lt;jmowery [at] tresys.com&gt;.</p>

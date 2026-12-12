@@ -13,8 +13,7 @@ description: "atapi_drain_needed – Check whether data transfer may overflow"
 <h2>Arguments</h2>
 <p><i>rq</i></p>
 <dl>
-<dd>
-</dd><dd>request to be checked</dd></dl>
+<dd>request to be checked</dd></dl>
 <h2>Description</h2>
 <p>ATAPI commands which transfer variable length data to host might overflow due to application error or hardware bug. This function checks whether overflow should be drained and ignored for <i>request</i>. </p>
 <p> LOCKING: None.</p>

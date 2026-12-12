@@ -114,7 +114,7 @@ description: "reporting – Grid Engine reporting file format"
 <dt><code>ru_wallclock</code></dt>
 <dd>Difference between <code>end_time</code> and <code>start_time</code> (see above).</dd></dl>
 <p> The remainder of the accounting entries follows the contents of the standard UNIX rusage structure as described in Depending on the operating system where the job was executed some of the fields may be 0. The following entries are provided: </p>
-<pre><dl><dt></dt><dd><code>ru_utime</code>
+<pre><dl><dd><code>ru_utime</code>
 <code>ru_stime</code>
 <code>ru_maxrss</code>
 <code>ru_ixrss</code>

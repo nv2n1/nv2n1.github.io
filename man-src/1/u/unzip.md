@@ -26,8 +26,7 @@ description: "unzip – list, test and extract compressed files in a ZIP archive
 <dt>[&#8230;]</dt>
 <dd> matches any single character found inside the brackets; ranges are specified by a beginning character, a hyphen, and an ending character. If an exclamation point or a caret (`!&#8217; or `^&#8217;) follows the left bracket, then the range of characters within the brackets is complemented (that is, anything <i>except</i> the characters inside the brackets is considered a match). To specify a verbatim left bracket, the three-character sequence &#8220;[[]&#8221; has to be used.</dd></dl>
 </dl>
-<dt>
-</dt><dd> (Be sure to quote any character that might otherwise be interpreted or modified by the operating system, particularly under Unix and VMS.) If no matches are found, the specification is assumed to be a literal filename; and if that also fails, the suffix .zip is appended. Note that self-extracting ZIP files are supported, as with any other ZIP archive; just specify the .exe suffix (if any) explicitly.</dd>
+<dd> (Be sure to quote any character that might otherwise be interpreted or modified by the operating system, particularly under Unix and VMS.) If no matches are found, the specification is assumed to be a literal filename; and if that also fails, the suffix .zip is appended. Note that self-extracting ZIP files are supported, as with any other ZIP archive; just specify the .exe suffix (if any) explicitly.</dd>
 <dt>[<i>file(s)</i>]</dt>
 <dd> An optional list of archive members to be processed, separated by spaces. (VMS versions compiled with VMSCLI defined must delimit files with commas instead. See <code>-v</code> in <code>OPTIONS</code> below.) Regular expressions (wildcards) may be used to match multiple members; see above. Again, be sure to quote expressions that would otherwise be expanded or modified by the operating system.</dd>
 <dt>[<code>-x</code>&nbsp;<i>xfile(s)</i>]</dt>
@@ -71,18 +70,14 @@ description: "unzip – list, test and extract compressed files in a ZIP archive
 <dd> [VMS] auto-convert binary files (see <code>-a</code> above) to fixed-length, 512-byte record format. Doubling the option (<code>-bb</code>) forces all files to be extracted in this format. When extracting to standard output (<code>-c</code> or <code>-p</code> option in effect), the default conversion of text record delimiters is disabled for binary (<code>-b</code>) resp. all (<code>-bb</code>) files.</dd>
 <dt><code>-B</code></dt>
 <dd> [when compiled with UNIXBACKUP defined] save a backup copy of each overwritten file. The backup file is gets the name of the target file with a tilde and optionally a unique sequence number (up to 5 digits) appended. The sequence number is applied whenever another file with the original name plus tilde already exists. When used together with the &quot;overwrite all&quot; option <code>-o</code>, numbered backup files are never created. In this case, all backup files are named as the original file with an appended tilde, existing backup files are deleted without notice. This feature works similarly to the default behavior of <i><a href="/docs/linux/man/1-emacs/">emacs</a></i>(1) in many locations.</dd>
-<dt>
-</dt><dd> Example: the old copy of &#8220;foo&#8221; is renamed to &#8220;foo~&#8221;.</dd>
-<dt>
-</dt><dd> Warning: Users should be aware that the <code>-B</code> option does not prevent loss of existing data under all circumstances. For example, when <i>unzip</i> is run in overwrite-all mode, an existing &#8220;foo~&#8221; file is deleted before <i>unzip</i> attempts to rename &#8220;foo&#8221; to &#8220;foo~&#8221;. When this rename attempt fails (because of a file locks, insufficient privileges, or &#8230;), the extraction of &#8220;foo~&#8221; gets cancelled, but the old backup file is already lost. A similar scenario takes place when the sequence number range for numbered backup files gets exhausted (99999, or 65535 for 16-bit systems). In this case, the backup file with the maximum sequence number is deleted and replaced by the new backup version without notice.</dd>
+<dd> Example: the old copy of &#8220;foo&#8221; is renamed to &#8220;foo~&#8221;.</dd>
+<dd> Warning: Users should be aware that the <code>-B</code> option does not prevent loss of existing data under all circumstances. For example, when <i>unzip</i> is run in overwrite-all mode, an existing &#8220;foo~&#8221; file is deleted before <i>unzip</i> attempts to rename &#8220;foo&#8221; to &#8220;foo~&#8221;. When this rename attempt fails (because of a file locks, insufficient privileges, or &#8230;), the extraction of &#8220;foo~&#8221; gets cancelled, but the old backup file is already lost. A similar scenario takes place when the sequence number range for numbered backup files gets exhausted (99999, or 65535 for 16-bit systems). In this case, the backup file with the maximum sequence number is deleted and replaced by the new backup version without notice.</dd>
 <dt><code>-C</code></dt>
 <dd> use case-insensitive matching for the selection of archive entries from the command-line list of extract selection patterns. <i>unzip</i>&#8216;s philosophy is &#8220;you get what you ask for&#8221; (this is also responsible for the <code>-L</code>/<code>-U</code> change; see the relevant options below). Because some file systems are fully case-sensitive (notably those under the Unix operating system) and because both ZIP archives and <i>unzip</i> itself are portable across platforms, <i>unzip</i>&#8216;s default behavior is to match both wildcard and literal filenames case-sensitively. That is, specifying &#8220;makefile&#8221; on the command line will <i>only</i> match &#8220;makefile&#8221; in the archive, not &#8220;Makefile&#8221; or &#8220;MAKEFILE&#8221; (and similarly for wildcard specifications). Since this does not correspond to the behavior of many other operating/file systems (for example, OS/2 HPFS, which preserves mixed case but is not sensitive to it), the <code>-C</code> option may be used to force all filename matches to be case-insensitive. In the example above, all three files would then match &#8220;makefile&#8221; (or &#8220;make*&#8221;, or similar). The <code>-C</code> option affects file specs in both the normal file list and the excluded-file list (xlist).</dd>
-<dt>
-</dt><dd> Please note that the <code>-C</code> option does neither affect the search for the zipfile(s) nor the matching of archive entries to existing files on the extraction path. On a case-sensitive file system, <i>unzip</i> will never try to overwrite a file &#8220;FOO&#8221; when extracting an entry &#8220;foo&#8221;!</dd>
+<dd> Please note that the <code>-C</code> option does neither affect the search for the zipfile(s) nor the matching of archive entries to existing files on the extraction path. On a case-sensitive file system, <i>unzip</i> will never try to overwrite a file &#8220;FOO&#8221; when extracting an entry &#8220;foo&#8221;!</dd>
 <dt><code>-D</code></dt>
 <dd> skip restoration of timestamps for extracted items. Normally, <i>unzip</i> tries to restore all meta-information for extracted items that are supplied in the Zip archive (and do not require privileges or impose a security risk). By specifying <code>-D</code>, <i>unzip</i> is told to suppress restoration of timestamps for directories explicitly created from Zip archive entries. This option only applies to ports that support setting timestamps for directories (currently ATheOS, BeOS, MacOS, OS/2, Unix, VMS, Win32, for other <i>unzip</i> ports, <code>-D</code> has no effect). The duplicated option <code>-DD</code> forces suppression of timestamp restoration for all extracted entries (files and directories). This option results in setting the timestamps for all extracted entries to the current time.</dd>
-<dt>
-</dt><dd> On VMS, the default setting for this option is <code>-D</code> for consistency with the behaviour of BACKUP: file timestamps are restored, timestamps of extracted directories are left at the current time. To enable restoration of directory timestamps, the negated option <code>&#8211;D</code> should be specified. On VMS, the option <code>-D</code> disables timestamp restoration for all extracted Zip archive items. (Here, a single <code>-D</code> on the command line combines with the default <code>-D</code> to do what an explicit <code>-DD</code> does on other systems.)</dd>
+<dd> On VMS, the default setting for this option is <code>-D</code> for consistency with the behaviour of BACKUP: file timestamps are restored, timestamps of extracted directories are left at the current time. To enable restoration of directory timestamps, the negated option <code>--D</code> should be specified. On VMS, the option <code>-D</code> disables timestamp restoration for all extracted Zip archive items. (Here, a single <code>-D</code> on the command line combines with the default <code>-D</code> to do what an explicit <code>-DD</code> does on other systems.)</dd>
 <dt><code>-E</code></dt>
 <dd> [MacOS only] display contents of MacOS extra field during restore operation.</dd>
 <dt><code>-F</code></dt>
@@ -119,10 +114,8 @@ description: "unzip – list, test and extract compressed files in a ZIP archive
 <dd> [VMS] convert text files (<code>-a</code>, <code>-aa</code>) into Stream_LF record format, instead of the text-file default, variable-length record format. (Stream_LF is the default record format of VMS <i>unzip</i>. It is applied unless conversion (<code>-a</code>, <code>-aa</code> and/or <code>-b</code>, <code>-bb</code>) is requested or a VMS-specific entry is processed.)</dd>
 <dt><code>-U</code></dt>
 <dd> [UNICODE_SUPPORT only] modify or disable UTF-8 handling. When UNICODE_SUPPORT is available, the option <code>-U</code> forces <i>unzip</i> to escape all non-ASCII characters from UTF-8 coded filenames as &#8220;#Uxxxx&#8221; (for UCS-2 characters, or &#8220;#Lxxxxxx&#8221; for unicode codepoints needing 3 octets). This option is mainly provided for debugging purpose when the fairly new UTF-8 support is suspected to mangle up extracted filenames.</dd>
-<dt>
-</dt><dd> The option <code>-UU</code> allows to entirely disable the recognition of UTF-8 encoded filenames. The handling of filename codings within <i>unzip</i> falls back to the behaviour of previous versions.</dd>
-<dt>
-</dt><dd> [old, obsolete usage] leave filenames uppercase if created under MS-DOS, VMS, etc. See <code>-L</code> above.</dd>
+<dd> The option <code>-UU</code> allows to entirely disable the recognition of UTF-8 encoded filenames. The handling of filename codings within <i>unzip</i> falls back to the behaviour of previous versions.</dd>
+<dd> [old, obsolete usage] leave filenames uppercase if created under MS-DOS, VMS, etc. See <code>-L</code> above.</dd>
 <dt><code>-V</code></dt>
 <dd> retain (VMS) file version numbers. VMS files can be stored with a version number, in the format file.ext;##. By default the &#8220;;##&#8221; version numbers are stripped, but this option allows them to be retained. (On file systems that limit filenames to particularly short lengths, the version numbers may be truncated or stripped regardless of this option.)</dd>
 <dt><code>-W</code></dt>
@@ -135,8 +128,7 @@ description: "unzip – list, test and extract compressed files in a ZIP archive
             but not &quot;a/foo&quot; or &quot;a/b/foo&quot;
 </pre>
 <dl>
-<dt>
-</dt><dd> This modified behaviour is equivalent to the pattern matching style used by the shells of some of UnZip&#8217;s supported target OSs (one example is Acorn RISC OS). This option may not be available on systems where the Zip archive&#8217;s internal directory separator character `/&#8217; is allowed as regular character in native operating system filenames. (Currently, UnZip uses the same pattern matching rules for both wildcard zipfile specifications and zip entry selection patterns in most ports. For systems allowing `/&#8217; as regular filename character, the -W option would not work as expected on a wildcard zipfile specification.)</dd>
+<dd> This modified behaviour is equivalent to the pattern matching style used by the shells of some of UnZip&#8217;s supported target OSs (one example is Acorn RISC OS). This option may not be available on systems where the Zip archive&#8217;s internal directory separator character `/&#8217; is allowed as regular character in native operating system filenames. (Currently, UnZip uses the same pattern matching rules for both wildcard zipfile specifications and zip entry selection patterns in most ports. For systems allowing `/&#8217; as regular filename character, the -W option would not work as expected on a wildcard zipfile specification.)</dd>
 <dt><code>-X</code></dt>
 <dd> [VMS, Unix, OS/2, NT, Tandem] restore owner/protection info (UICs and ACL entries) under VMS, or user and group info (UID/GID) under Unix, or access control lists (ACLs) under certain network-enabled versions of OS/2 (Warp Server with IBM LAN Server/Requester 3.0 to 5.0; Warp Connect with IBM Peer 1.0), or security ACLs under Windows NT. In most cases this will require special system privileges, and doubling the option (<code>-XX</code>) under NT instructs <i>unzip</i> to use privileges for extraction; but under Unix, for example, a user who belongs to several groups can restore files owned by any of those groups, as long as the user IDs match his or her own. Note that ordinary file attributes are always restored&#8211;this option applies only to optional, extra ownership info available on some operating systems. [NT&#8217;s access control lists do not appear to be especially compatible with OS/2&#8217;s, so no attempt is made at cross-platform portability of access privileges. It is not clear under what conditions this would ever be useful anyway.]</dd>
 <dt><code>-Y</code></dt>
@@ -158,16 +150,16 @@ description: "unzip – list, test and extract compressed files in a ZIP archive
 <p> <i>unzip</i>&#8216;s default behavior may be modified via options placed in an environment variable. This can be done with any option, but it is probably most useful with the <code>-a</code>, <code>-L</code>, <code>-C</code>, <code>-q</code>, <code>-o</code>, or <code>-n</code> modifiers: make <i>unzip</i> auto-convert text files by default, make it convert filenames from uppercase systems to lowercase, make it match names case-insensitively, make it quieter, or make it always overwrite or never overwrite files as it extracts them. For example, to make <i>unzip</i> act as quietly as possible, only reporting errors, one would use one of the following commands:</p>
 <dl>
 <dt>
-&nbsp;<wbr>&nbsp;Unix Bourne shell:</dt>
+&nbsp;&nbsp;Unix Bourne shell:</dt>
 <dd> UNZIP=-qq; export UNZIP</dd>
 <dt>
-&nbsp;<wbr>&nbsp;Unix C shell:</dt>
+&nbsp;&nbsp;Unix C shell:</dt>
 <dd> setenv UNZIP -qq</dd>
 <dt>
-&nbsp;<wbr>&nbsp;OS/2 or MS-DOS:</dt>
+&nbsp;&nbsp;OS/2 or MS-DOS:</dt>
 <dd> set UNZIP=-qq</dd>
 <dt>
-&nbsp;<wbr>&nbsp;VMS&nbsp;(quotes for&nbsp;<i>lowercase</i>):</dt>
+&nbsp;&nbsp;VMS&nbsp;(quotes for&nbsp;<i>lowercase</i>):</dt>
 <dd> define UNZIP_OPTS &quot;-qq&quot;</dd></dl>
 <p> Environment options are, in effect, considered to be just like any other command-line options, except that they are effectively the first options on the command line. To override an environment option, one may use the &#8220;minus operator&#8221; to remove it. For instance, to override one of the quiet-flags in the example above, use the command </p>
 <pre>
@@ -204,7 +196,7 @@ unzip -tq letters
 <pre>
 unzip -tq \*.zip
 </pre>
-<p> (The backslash before the asterisk is only required if the shell expands wildcards, as in Unix; double quotes could have been used instead, as in the source examples below.)&nbsp;<wbr>&nbsp;To extract to standard output all members of <i>letters.zip</i> whose names end in <i>.tex</i>, auto-converting to the local end-of-line convention and piping the output into <i><a href="/docs/linux/man/1-more/">more</a></i>(1): </p>
+<p> (The backslash before the asterisk is only required if the shell expands wildcards, as in Unix; double quotes could have been used instead, as in the source examples below.)&nbsp;&nbsp;To extract to standard output all members of <i>letters.zip</i> whose names end in <i>.tex</i>, auto-converting to the local end-of-line convention and piping the output into <i><a href="/docs/linux/man/1-more/">more</a></i>(1): </p>
 <pre>
 unzip -ca letters \*.tex | more
 </pre>

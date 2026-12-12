@@ -22,9 +22,8 @@ description: "restoreconfig – Directory Server script for restoring the Admin 
 <h2>Example</h2>
 <dl>
 <dt>restoreconfig</dt>
-<dd>
-</dd><dt>restoreconfig -Z instance2</dt>
-<dd></dd></dl>
+<dt>restoreconfig -Z instance2</dt>
+</dl>
 <h2>Diagnostics</h2>
 <p>Exit status is zero if no errors occur. Errors result in a non-zero exit status and a diagnostic message being written to standard error.</p>
 <h2>Author</h2>

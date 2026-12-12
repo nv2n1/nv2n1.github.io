@@ -4,6 +4,7 @@ name: "sg_luns"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-sg_luns/"
+description: "sg_luns - send SCSI REPORT LUNS command or decode given LUN"
 ---
 
 sg_luns - send SCSI REPORT LUNS command or decode given LUN
@@ -43,9 +44,9 @@ Arguments to long options are mandatory for short options as well.
 </dt><dd>output the SCSI response (i.e. the data-out buffer) in binary (to stdout).
 </dd><dt><b>-s</b>, <b>--select</b>=<i>SR</i>
 </dt><dd>this option sets the SELECT REPORT field (<i>SR</i>) in the SCSI REPORT LUNS command. The default value is 0. For detailed information see the REPORT LUNS command in SPC (most recent is SPC-4 revision 36e in section 6.33). To simplify, for the I_T nexus associated with the <i>DEVICE</i>, the meanings of the <i>SR</i> values defined to date for SPC-4 are: 
-&nbsp;<wbr>&nbsp;<wbr><b>0</b>&nbsp;<wbr>: all LUNs excluding well known logical units 
-&nbsp;<wbr>&nbsp;<wbr><b>1</b>&nbsp;<wbr>: well known logical units 
-&nbsp;<wbr>&nbsp;<wbr><b>2</b>&nbsp;<wbr>: all LUNs 
+&nbsp;&nbsp;<b>0</b>&nbsp;: all LUNs excluding well known logical units 
+&nbsp;&nbsp;<b>1</b>&nbsp;: well known logical units 
+&nbsp;&nbsp;<b>2</b>&nbsp;: all LUNs 
  Values between 0xf8 and 0xff (inclusive) are vendor specific (SPC-4 rev 36e), other values greater than 2 are reserved. This utility will accept any value between 0 and 255 (0xff) for <i>SR</i> .
 </dd><dt><b>-t</b>, <b>--test</b>=<i>ALUN</i>
 </dt><dd><i>ALUN</i> is assumed to be a hexadecimal number in ASCII hex or the letter 'L' followed by a decimal number (see below). The hexadecimal number can be up to 64 bits in size (i.e. 16 hexadecimal digits) and is padded to the right if less than 16 hexadecimal digits are given (e.g. <i>--test=0122003a</i> represents T10 LUN 0122003a00000000). <i>ALUN</i> may be prefixed by '0x' or '0X' (e.g. the previous example could have been <i>--test=0x0122003a</i>). <i>ALUN</i> may also be given with spaces or tabs between each byte (or other grouping) but then <i>ALUN</i> would need to be surrounded by single or double quotes. In the decimal number case (i.e. following a 'L') that number is assumed to be a Linux &quot;word flipped&quot; LUN which is converted into a T10 LUN representation and printed. In both cases the number is interpreted as a LUN and decoded as if the <i>--decode</i> option had been given. Also when <i>ALUN</i> is a hexadecimal number it can have a trailing 'L' in which case the corresponding Linux &quot;word flipped&quot; LUN value is output. The LUN is decoded in all cases.
@@ -63,34 +64,34 @@ The SCSI REPORT LUNS command is important for Logical Unit (LU) discovery. After
 <h2>Examples</h2>
 
 Typically by the time user space programs get to run, SCSI LUs have been discovered. In Linux the lsscsi utility lists the LUs that are currently present. The LUN of a device (LU) is the fourth element in the tuple at the beginning of each line. Below we see a target (or &quot;I_T Nexus&quot;: &quot;6:0:0&quot;) has two LUNS: 1 and 49409. If 49409 is converted into T10 LUN format it is 0xc101000000000000 which is the REPORT LUNS well known LUN. 
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>lsscsi -g 
+&nbsp;&nbsp;#&nbsp;lsscsi -g 
  
-&nbsp;<wbr>&nbsp;<wbr>[6:0:0:1]&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>disk&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Linux&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>scsi_debug&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0004&nbsp;<wbr>&nbsp;<wbr>/dev/sdb&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/dev/sg1 
+&nbsp;&nbsp;[6:0:0:1]&nbsp;&nbsp;&nbsp;&nbsp;disk&nbsp;&nbsp;&nbsp;&nbsp;Linux&nbsp;&nbsp;&nbsp;&nbsp;scsi_debug&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0004&nbsp;&nbsp;/dev/sdb&nbsp;&nbsp;&nbsp;/dev/sg1 
  
-&nbsp;<wbr>&nbsp;<wbr>[6:0:0:49409]wlun&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Linux&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>scsi_debug&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0004&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/dev/sg2 We could send a REPORT LUNS command to either /dev/sdb, /dev/sg1 or /dev/sg2 and get the same result. Below we use /dev/sg1 : <pre><code># sg_luns /dev/sg1
+&nbsp;&nbsp;[6:0:0:49409]wlun&nbsp;&nbsp;&nbsp;&nbsp;Linux&nbsp;&nbsp;&nbsp;&nbsp;scsi_debug&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0004&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/dev/sg2 We could send a REPORT LUNS command to either /dev/sdb, /dev/sg1 or /dev/sg2 and get the same result. Below we use /dev/sg1 : <pre><code># sg_luns /dev/sg1
 Lun list length = 8 which imples 1 lun entry
 Report luns [select_report=0x0]:
 0001000000000000</code></pre> That is a bit noisy so cut down the clutter with <i>--quiet</i>: 
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>sg_luns -q&nbsp;<wbr>/dev/sg1 
+&nbsp;&nbsp;#&nbsp;sg_luns -q&nbsp;/dev/sg1 
  
-&nbsp;<wbr>&nbsp;<wbr>0001000000000000 Now decode that LUN into its component parts: # sg_luns -d -q /dev/sg1
+&nbsp;&nbsp;0001000000000000 Now decode that LUN into its component parts: # sg_luns -d -q /dev/sg1
 
 0001000000000000
 
 Peripheral device addressing: lun=1 Would like to see how wide that component LUN field is: 
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>sg_luns -d -q -HH&nbsp;<wbr>/dev/sg1 
+&nbsp;&nbsp;#&nbsp;sg_luns -d -q -HH&nbsp;/dev/sg1 
  
-&nbsp;<wbr>&nbsp;<wbr>0001000000000000 
+&nbsp;&nbsp;0001000000000000 
  
-&nbsp;<wbr>&nbsp;<wbr>Peripheral device addressing: lun=0x01 So it is 8 bits wide (actually between 5 and 8 bits wide, inclusive). Now use <i>--select=1</i> to find out if there are any well known LUNs: 
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>sg_luns -q -s 1&nbsp;<wbr>/dev/sg1 
+&nbsp;&nbsp;Peripheral device addressing: lun=0x01 So it is 8 bits wide (actually between 5 and 8 bits wide, inclusive). Now use <i>--select=1</i> to find out if there are any well known LUNs: 
+&nbsp;&nbsp;#&nbsp;sg_luns -q -s 1&nbsp;/dev/sg1 
  
-&nbsp;<wbr>&nbsp;<wbr>c101000000000000 So how many LUNs do we have all together (associated with the current I_T Nexus): 
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>sg_luns -q -s 2&nbsp;<wbr>/dev/sg1 
+&nbsp;&nbsp;c101000000000000 So how many LUNs do we have all together (associated with the current I_T Nexus): 
+&nbsp;&nbsp;#&nbsp;sg_luns -q -s 2&nbsp;/dev/sg1 
  
-&nbsp;<wbr>&nbsp;<wbr>0001000000000000 
+&nbsp;&nbsp;0001000000000000 
  
-&nbsp;<wbr>&nbsp;<wbr>c101000000000000 # sg_luns -q -s 2 -d /dev/sg1
+&nbsp;&nbsp;c101000000000000 # sg_luns -q -s 2 -d /dev/sg1
 
 0001000000000000
 
@@ -99,11 +100,11 @@ Peripheral device addressing: lun=1
 c101000000000000
 
 REPORT LUNS well known logical unit The following example uses the <i>--linux</i> option and is not available in other operating systems. The extra number in square brackets is the Linux version of T10 LUN shown at the start of the line. 
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>sg_luns -q -s 2 -l&nbsp;<wbr>/dev/sg1 
+&nbsp;&nbsp;#&nbsp;sg_luns -q -s 2 -l&nbsp;/dev/sg1 
  
-&nbsp;<wbr>&nbsp;<wbr>0001000000000000&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[1] 
+&nbsp;&nbsp;0001000000000000&nbsp;&nbsp;&nbsp;&nbsp;[1] 
  
-&nbsp;<wbr>&nbsp;<wbr>c101000000000000&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[49409] Now we use the <i>--test=</i> option to decode LUNS input on the command line (rather than send a REPORT LUNS command and act on the response): # sg_luns --test=0001000000000000
+&nbsp;&nbsp;c101000000000000&nbsp;&nbsp;&nbsp;&nbsp;[49409] Now we use the <i>--test=</i> option to decode LUNS input on the command line (rather than send a REPORT LUNS command and act on the response): # sg_luns --test=0001000000000000
 
 Decoded LUN:
 
@@ -130,13 +131,13 @@ Peripheral device addressing: lun=0x4b The next example is Linux specific as we 
 64 bit LUN in T10 preferred (hex) format:  c1 01 00 00 00 00 00 00
 Decoded LUN:
 REPORT LUNS well known logical unit</code></pre> And the mapping between T10 and Linux LUN representations can be done the other way: 
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>sg_luns -t c101L 
+&nbsp;&nbsp;#&nbsp;sg_luns -t c101L 
  
-&nbsp;<wbr>&nbsp;<wbr>Linux&nbsp;<wbr>'word flipped'&nbsp;<wbr>integer LUN representation: 49409 
+&nbsp;&nbsp;Linux&nbsp;'word flipped'&nbsp;integer LUN representation: 49409 
  
-&nbsp;<wbr>&nbsp;<wbr>Decoded LUN: 
+&nbsp;&nbsp;Decoded LUN: 
  
-&nbsp;<wbr>REPORT LUNS well known logical unit
+&nbsp;REPORT LUNS well known logical unit
 
 <h2>Exit Status</h2>
 

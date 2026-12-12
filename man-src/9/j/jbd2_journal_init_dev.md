@@ -10,12 +10,11 @@ description: "jbd2_journal_init_dev – creates and initialises a journal struct
 <p>jbd2_journal_init_dev &#8211; creates and initialises a journal structure</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>journal_t * jbd2_journal_init_dev(struct block_device&nbsp;<wbr>*&nbsp;<wbr></code><i>bdev</i><code>, struct block_device&nbsp;<wbr>*&nbsp;<wbr></code><i>fs_dev</i><code>, unsigned long long&nbsp;<wbr></code><i>start</i><code>, int&nbsp;<wbr></code><i>len</i><code>, int&nbsp;<wbr></code><i>blocksize</i><code>);</code></dt></dl>
+<dt> <code>journal_t * jbd2_journal_init_dev(struct block_device&nbsp;*&nbsp;</code><i>bdev</i><code>, struct block_device&nbsp;*&nbsp;</code><i>fs_dev</i><code>, unsigned long long&nbsp;</code><i>start</i><code>, int&nbsp;</code><i>len</i><code>, int&nbsp;</code><i>blocksize</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>bdev</i></p>
 <dl>
-<dd>
-</dd><dd>Block device on which to create the journal</dd></dl>
+<dd>Block device on which to create the journal</dd></dl>
 <p> <i>fs_dev</i></p>
 <dl>
 <dd>Device which hold journalled filesystem for this journal.</dd></dl>

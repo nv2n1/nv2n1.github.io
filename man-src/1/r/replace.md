@@ -15,15 +15,13 @@ description: "replace – a string-replacement utility"
 <h2>DESCRIPTION</h2>
 <dd>The <code>replace</code> utility program changes strings in place in files or on the standard input. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
   <code>Note</code>  </dd>
 <p> The <code>replace</code> utility is deprecated as of MySQL 5.7.18 and is removed in MySQL 8.0. </p>
 </dl>
 <p> Invoke <code>replace</code> in one of the following ways: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 shell &gt; replace fromto[fromto]... --file_name[file_name]... shell &gt; replace fromto[fromto]... &lt; file_name
 </code></pre>
@@ -33,32 +31,26 @@ shell &gt; replace fromto[fromto]... --file_name[file_name]... shell &gt; replac
 <p> If the <code>&#8212;</code> option is not given, <code>replace</code> reads the standard input and writes to the standard output. </p>
 <p> <code>replace</code> uses a finite state machine to match longer strings first. It can be used to swap strings. For example, the following command swaps a and b in the given files, file1 and file2: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>replace a b b a -- file1 file2 ...</code>
 </pre>
 </dd></dl>
 <p> <code>replace</code> supports the following options. </p>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-?</code>, <code>-I</code> </dd>
+<dd> &bull; <code>-?</code>, <code>-I</code> </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-#</code><i>debug_options</i> </dd>
+<dd> &bull; <code>-#</code><i>debug_options</i> </dd>
 <p> Enable debugging.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-s</code> </dd>
+<dd> &bull; <code>-s</code> </dd>
 <p> Silent mode. Print less information what the program does.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-v</code> </dd>
+<dd> &bull; <code>-v</code> </dd>
 <p> Verbose mode. Print more information about what the program does.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>-V</code> </dd>
+<dd> &bull; <code>-V</code> </dd>
 <p> Display version information and exit.</dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 1997, 2019, Oracle and/or its affiliates. All rights reserved. </p>

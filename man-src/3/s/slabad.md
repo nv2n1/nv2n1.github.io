@@ -18,8 +18,7 @@ description: "slabad.f –"
 <p> <code>SLABAD</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SLABAD takes as input the values computed by SLAMCH for underflow and
  overflow, and returns the square root of each of these values if the
@@ -30,11 +29,10 @@ description: "slabad.f –"
  SLAMCH does not compensate for poor arithmetic in the upper half of
  the exponent range, as is found on a Cray.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>SMALL</i> </dd>
+<dd> <i>SMALL</i> </dd>
 <pre>
           SMALL is REAL
           On entry, the underflow threshold as computed by SLAMCH.
@@ -48,18 +46,16 @@ description: "slabad.f –"
           On exit, if LOG10(LARGE) is sufficiently large, the square
           root of LARGE, otherwise unchanged.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 75 of file slabad.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

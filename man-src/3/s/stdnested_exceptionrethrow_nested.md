@@ -4,6 +4,7 @@ name: "stdnested_exceptionrethrow_nested"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnested_exceptionrethrow_nested/"
+description: "std::nested_exception::rethrow_nested - std::nested_exception::rethrow_nested"
 ---
 
 std::nested_exception::rethrow_nested - std::nested_exception::rethrow_nested

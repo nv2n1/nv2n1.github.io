@@ -16,8 +16,7 @@ description: "pread, pwrite – read from or write to a file descriptor at a giv
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>pread</code>(), <code>pwrite</code>():</p>
 <dl>
-<dt>
-</dt><dd> _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
+<dd> _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
  || /* Since glibc 2.12: */ _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>pread</code>() reads up to <i>count</i> bytes from file descriptor <i>fd</i> at offset <i>offset</i> (from the start of the file) into the buffer starting at <i>buf</i>. The file offset is not changed. </p>

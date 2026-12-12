@@ -22,8 +22,7 @@ description: "hwlocality_custom – Building Custom Topologies"
 <p> parent may be either the root of topology or an object that was added earlier through <code>hwloc_custom_insert_group_object_by_parent()</code>. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The cpuset and nodeset of the new group object are NULL because these sets are meaningless when assembling multiple topologies. </dd>
+<dd> The cpuset and nodeset of the new group object are NULL because these sets are meaningless when assembling multiple topologies. </dd>
 <p> The cpuset and nodeset of the parent object are not modified.</dl>
 <h3>int hwloc_custom_insert_topology (<code>hwloc_topology_t</code> newtopology, <code>hwloc_obj_t</code> newparent, <code>hwloc_topology_t</code> oldtopology, <code>hwloc_obj_t</code> oldroot)</h3>
 <p> Insert an existing topology inside a custom topology. Duplicate the existing topology oldtopology inside a new custom topology newtopology as a leaf of object newparent. </p>
@@ -32,7 +31,6 @@ description: "hwlocality_custom – Building Custom Topologies"
 <p> newparent may be either the root of newtopology or an object that was added through <code>hwloc_custom_insert_group_object_by_parent()</code>. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The cpuset and nodeset of the newparent object are not modified based on the contents of oldtopology.</dd></dl>
+<dd> The cpuset and nodeset of the newparent object are not modified based on the contents of oldtopology.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for Hardware Locality (hwloc) from the source code. </p>

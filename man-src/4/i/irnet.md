@@ -55,14 +55,14 @@ description: "irnet – IrNET protocol device"
 <p> File <code>/proc/net/irda/irnet</code> will also show the current state of the various IrNET connections.</p>
 <h2>Example</h2>
 <p>Start a IrNET server accepting any incoming connection:<br/>
- <code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>pppd /dev/irnet 9600 local noauth nolock passive</code> </p>
+ <code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>pppd /dev/irnet 9600 local noauth nolock passive</code> </p>
 <p> Start a IrNET client connecting to any IrDA peer:</p>
-<p> <code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>pppd /dev/irnet 9600 local noauth nolock</code> </p>
+<p> <code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>pppd /dev/irnet 9600 local noauth nolock</code> </p>
 <p> Start a IrNET client connecting to the IrDA peer called<br/>
  <i>MyIrDANode</i>:<br/>
- <code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>pppd /dev/irnet 9600 local noauth nolock connect echo name MyIrDANode</code> </p>
+ <code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>pppd /dev/irnet 9600 local noauth nolock connect echo name MyIrDANode</code> </p>
 <p> Start a IrNET server accepting incoming connection from peer with IrDA address 0x12345678 only on IrDA port 0x87654321:</p>
-<p> <code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>pppd /dev/irnet 9600 local noauth nolock passive connect echo daddr 0x12345678 , saddr 0x87654321</code></p>
+<p> <code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>pppd /dev/irnet 9600 local noauth nolock passive connect echo daddr 0x12345678 , saddr 0x87654321</code></p>
 <h2>Author</h2>
 <p>Jean Tourrilhes &#8211; jt [at] hpl.hp.com</p>
 <h2>Files</h2>

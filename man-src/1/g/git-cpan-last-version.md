@@ -5,6 +5,7 @@ name: "git-cpan-last-version"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-cpan-last-version/"
+description: "git-cpan-last-version - Report the last imported version"
 ---
 
 git-cpan-last-version - Report the last imported version 

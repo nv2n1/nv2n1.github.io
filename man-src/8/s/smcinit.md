@@ -16,21 +16,21 @@ description: "smcinit – initialize the SMSC IrDA controler on various laptops"
 <p> My sole work was to put these utilities as one package, easy to install and use.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd>Show program version and exit</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show a little help on options and exit</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Increase the details about actions performed</dd>
-<dt><code>-t, &#8211;tty=device</code></dt>
+<dt><code>-t, --tty=device</code></dt>
 <dd>If specified, the serial <code>device</code> will be unbound from the kernel stock serial driver. It is there to replace an external call to <code>setserial(1)</code> to unset the UART of the device. There is no default value.</dd>
-<dt><code>-s, &#8211;sirio=IO</code></dt>
+<dt><code>-s, --sirio=IO</code></dt>
 <dd>Set the SIR (serial infrared) I/O port address to <code>IO</code>. Default value is <i>0x3f8</i>.</dd>
-<dt><code>-f, &#8211;firio=IO</code></dt>
+<dt><code>-f, --firio=IO</code></dt>
 <dd>Set the FIR (fast infrared) I/O port address to <code>IO</code>. Default value is <i>0x130</i>.</dd>
-<dt><code>-i, &#8211;firirq=IRQ</code></dt>
+<dt><code>-i, --firirq=IRQ</code></dt>
 <dd>Set the FIR (fast infrared) IRQ line to <code>IRQ</code>. Default value is <i>3</i>.</dd>
-<dt><code>-d, &#8211;firdma=DMA</code></dt>
+<dt><code>-d, --firdma=DMA</code></dt>
 <dd>Set the FIR (fast infrared) DMA channel to <code>DMA</code>. Default value is <i>3</i>. </dd>
 </dl>
 <h2>Configuration</h2>

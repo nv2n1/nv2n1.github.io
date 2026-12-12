@@ -4,6 +4,7 @@ name: "ncl_isseti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_isseti/"
+description: "ISSETI - Resets the current values of internal parameters of type INTEGER."
 ---
 
 ISSETI - Resets the current values of internal parameters of type INTEGER. 

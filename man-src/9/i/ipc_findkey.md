@@ -4,6 +4,7 @@ name: "ipc_findkey"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ipc_findkey/"
+description: "ipc_findkey - find a key in an ipc identifier set"
 ---
 
 ipc_findkey - find a key in an ipc identifier set
@@ -15,7 +16,7 @@ ipc_findkey - find a key in an ipc identifier set
 <h2>Arguments</h2>
 
 <i>ids</i>
-<dl><dd></dd><dd>ipc identifier set</dd></dl>
+<dl><dd>ipc identifier set</dd></dl>
  
 
  <i>key</i>

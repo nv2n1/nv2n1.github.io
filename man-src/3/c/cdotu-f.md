@@ -18,7 +18,7 @@ description: "cdotu.f –"
 <dl COMPACT>
 <dd>
 <pre> CDOTU forms the dot product of two vectors.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -33,7 +33,7 @@ description: "cdotu.f –"
 <dd>
 <pre> jack dongarra, linpack, 3/11/78.
  modified 12/3/93, array(1) declarations changed to array(*)</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 51 of file cdotu.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

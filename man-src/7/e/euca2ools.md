@@ -13,25 +13,18 @@ description: "euca2ools – eucalyptus command line client tools"
 <h3>List of Web Services</h3>
 <dl>
 <dt><code>Name Ta </code><code>Version Ta </code><code>Environment variable Ta </code><code>Commands</code></dt>
-<dd>
-</dd><dt><code>autoscaling Ta </code>2011-01-01 Ta AWS_AUTO_SCALING_URL Ta euscale-*</dt>
-<dd>
-</dd><dt><code>bootstrap Ta </code>Ta EUCA_BOOTSTRAP_URL Ta euca-bundle-image1,</dt>
+<dt><code>autoscaling Ta </code>2011-01-01 Ta AWS_AUTO_SCALING_URL Ta euscale-*</dt>
+<dt><code>bootstrap Ta </code>Ta EUCA_BOOTSTRAP_URL Ta euca-bundle-image1,</dt>
 <dd>euca-bundle-and-upload-image1, euca-install-image1, euimage-install-pack1</dd>
 <dt><code>cloudformation Ta </code>2010-05-15 Ta AWS_CLOUDFORMATION_URL Ta euform-*</dt>
-<dd>
-</dd><dt><code>ec2 Ta </code>2015-10-01 Ta EC2_URL Ta euca-*</dt>
-<dd>
-</dd><dt><code>elasticloadbalancing Ta </code>2012-06-01 Ta AWS_ELB_URL Ta eulb-*</dt>
-<dd>
-</dd><dt><code>iam Ta </code>2010-05-08 Ta AWS_IAM_URL Ta euare-*</dt>
-<dd>
-</dd><dt><code>monitoring Ta </code>2010-08-01 Ta AWS_CLOUDWATCH_URL Ta euwatch-*</dt>
-<dd>
-</dd><dt><code>s3 Ta </code>2006-03-01 Ta S3_URL Ta euca-bundle-and-upload-image1,</dt>
+<dt><code>ec2 Ta </code>2015-10-01 Ta EC2_URL Ta euca-*</dt>
+<dt><code>elasticloadbalancing Ta </code>2012-06-01 Ta AWS_ELB_URL Ta eulb-*</dt>
+<dt><code>iam Ta </code>2010-05-08 Ta AWS_IAM_URL Ta euare-*</dt>
+<dt><code>monitoring Ta </code>2010-08-01 Ta AWS_CLOUDWATCH_URL Ta euwatch-*</dt>
+<dt><code>s3 Ta </code>2006-03-01 Ta S3_URL Ta euca-bundle-and-upload-image1,</dt>
 <dd>euca-download-and-unbundle1, euca-download-bundle1, euca-install-image1, euca-upload-bundle1, euimage-install-pack1</dd>
 <dt><code>sts Ta </code>2011-06-15 Ta TOKENS_URL Ta euare-assumerole1</dt>
-<dd></dd></dl>
+</dl>
 <h2>Notes</h2>
 <p>The &#8220;bootstrap&#8221; service, also known as the &#8220;Empyrean&#8221; service, is specific to eucalyptus. Commands that bundle images can optionally use it to obtain the cloud&#8217;s signing certificate automatically, provided the cloud runs eucalyptus 4.2 or later.</p>
 <h2>See Also</h2>

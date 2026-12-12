@@ -18,8 +18,7 @@ description: "dlaed6.f –"
 <p> <code>DLAED6</code> used by sstedc. Computes one Newton step in solution of the secular equation. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 DLAED6 computes the positive or negative root(closest to the origin)
                                     of
@@ -29,11 +28,10 @@ otherwise it is between d(1) and d(2)
                                      This routine will be called by DLAED4 when necessary.In most cases,
     the root sought is the smallest in magnitude, though it might not be in some extremely rare situations.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>KNITER</i> </dd>
+<dd> <i>KNITER</i> </dd>
 <pre>
           KNITER is INTEGER
                Refer to DLAED4 for its significance.
@@ -78,33 +76,29 @@ otherwise it is between d(1) and d(2)
                = 0: successful exit
                &gt; 0: if INFO = 1, failure to converge
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   10/02/03: This version has a few statements commented out for thread
   safety (machine parameters are computed on each entry). SJH.
   05/10/06: Modified from a new version of Ren-Cang Li, use
      Gragg-Thornton-Warner cubic convergent scheme for better stability.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Ren-Cang Li, Computer Science Division, University of California at Berkeley, USA</dd></dl>
+<dd> Ren-Cang Li, Computer Science Division, University of California at Berkeley, USA</dd></dl>
 <p> Definition at line 141 of file dlaed6.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

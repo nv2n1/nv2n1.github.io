@@ -4,11 +4,12 @@ name: "ncl_cpscae"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpscae/"
+description: "CPSCAE - Called repeatedly by the routine CPCICA as it executes. Updates a particular element of a user's cell array. The default version of CPSCAE may be..."
 ---
 
 CPSCAE - Called repeatedly by the routine CPCICA as it executes. Updates a particular element of a user's cell array. The default version of CPSCAE may be replaced by the user with a version that does something different. 
 
-<h2>Synopsis</h2>&nbsp;<wbr>CALL CPSCAE&nbsp;<wbr>(ICRA, ICA1, ICAM, ICAN, XCPF, YCPF, XCQF,&nbsp;<wbr> 
+<h2>Synopsis</h2>&nbsp;CALL CPSCAE&nbsp;(ICRA, ICA1, ICAM, ICAN, XCPF, YCPF, XCQF,&nbsp; 
  + YCQF, IND1, IND2, ICAF, IAID)
 <h2>Description</h2>The first eight arguments of CPSCAE describe the user's cell array and are taken directly from the user's call to CPCICA:
 <dl COMPACT><dt>ICRA

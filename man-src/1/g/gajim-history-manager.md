@@ -17,9 +17,9 @@ description: "gajim-history-manager – a tool to manage"
 <p> is a tool to manage Po do some cleanup Pc log file of <a href="/docs/linux/man/1-gajim/">gajim</a>(1). Use this program to delete or export logs. For more information on database logs see &lt;<a rel="nofollow" href="https://trac.gajim.org/wiki/LogsDatabase">https://trac.gajim.org/wiki/LogsDatabase</a>&gt;.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h &#8211;help</code></dt>
+<dt><code>-h --help</code></dt>
 <dd> Show help options</dd>
-<dt><code>-c &#8211;config-path </code><i>directory</i></dt>
+<dt><code>-c --config-path </code><i>directory</i></dt>
 <dd> Where to look for logs file</dd></dl>
 <h2>FILES</h2>
 <dl>

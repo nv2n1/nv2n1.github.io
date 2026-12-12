@@ -43,9 +43,9 @@ description: "rpmdep – display the full dependency of an installed rpm package
 <dd> the rpm query may be long (10 to 30 s). If you will run an rpmorphan tool several time, this option will allow to gain a lot of time : it save the rpm query on a file cache (first call), then use this cache instead quering rpm (others calls).</dd>
 <dt><code>-clear-cache</code></dt>
 <dd> to remove cache file. Can be used with -use-cache to write a new cache.</dd>
-<dt><code>&#8211;depending</code></dt>
+<dt><code>--depending</code></dt>
 <dd> instead of showing package dependencies (rpm -qR), display packages wich are depending upon the given argument : it then act as an improved &#8216;rpm -q &#8211;whatrequires&#8217; command</dd>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> rpmdep will then work on all installed packages, and display the results sorted by the number of depends (or dependings).</dd></dl>
 <h2>USAGE</h2>
 <p> get the full list of dependencies for rpmrebuild package </p>

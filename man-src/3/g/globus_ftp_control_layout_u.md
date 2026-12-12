@@ -5,6 +5,7 @@ name: "globus_ftp_control_layout_u"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_ftp_control_layout_u/"
+description: "globus_ftp_control_layout_u - Control striping attribute union."
 ---
 
 globus_ftp_control_layout_u - 

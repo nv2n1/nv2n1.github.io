@@ -5,6 +5,7 @@ name: "entangle"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-entangle/"
+description: "entangle - tethered camera control & capture"
 ---
 
 entangle - tethered camera control &amp; capture 

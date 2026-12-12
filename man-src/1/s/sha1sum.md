@@ -10,36 +10,36 @@ description: "sha1sum – compute and check SHA1 message digest"
 
 <p> sha1sum &#8211; compute and check SHA1 message digest </p>
 <h2>SYNOPSIS</h2>
-<p> <code>sha1sum</code> [<i>,OPTION/</i>]&#8230; [<i>,FILE/</i>]&#8230;</p>
+<p> <code>sha1sum</code> [<i>OPTION</i>]&#8230; [<i>FILE</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Print or check SHA1 (160-bit) checksums. </p>
 <p> With no FILE, or when FILE is -, read standard input.</p>
 <dl>
-<dt><code>-b</code>, <code>&#8211;binary</code></dt>
+<dt><code>-b</code>, <code>--binary</code></dt>
 <dd> read in binary mode</dd>
-<dt><code>-c</code>, <code>&#8211;check</code></dt>
+<dt><code>-c</code>, <code>--check</code></dt>
 <dd> read SHA1 sums from the FILEs and check them</dd>
-<dt><code>&#8211;tag</code></dt>
+<dt><code>--tag</code></dt>
 <dd> create a BSD-style checksum</dd>
-<dt><code>-t</code>, <code>&#8211;text</code></dt>
+<dt><code>-t</code>, <code>--text</code></dt>
 <dd> read in text mode (default)</dd>
-<dt><code>-z</code>, <code>&#8211;zero</code></dt>
+<dt><code>-z</code>, <code>--zero</code></dt>
 <dd> end each output line with NUL, not newline, and disable file name escaping</dd></dl>
 <h3>The following five options are useful only when verifying checksums:</h3>
 <dl>
-<dt><code>&#8211;ignore-missing</code></dt>
+<dt><code>--ignore-missing</code></dt>
 <dd> don&#8217;t fail or report status for missing files</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> don&#8217;t print OK for each successfully verified file</dd>
-<dt><code>&#8211;status</code></dt>
+<dt><code>--status</code></dt>
 <dd> don&#8217;t output anything, status code shows success</dd>
-<dt><code>&#8211;strict</code></dt>
+<dt><code>--strict</code></dt>
 <dd> exit non-zero for improperly formatted checksum lines</dd>
-<dt><code>-w</code>, <code>&#8211;warn</code></dt>
+<dt><code>-w</code>, <code>--warn</code></dt>
 <dd> warn about improperly formatted checksum lines</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> The sums are computed as described in FIPS-180-1. When checking, the input should be a former output of this program. The default mode is to print a line with checksum, a space, a character indicating input mode (&#8216;*&#8217; for binary, &#8216; &#8216; for text or where binary is insignificant), and name for each FILE. </p>
 <p> Note: There is no difference between binary mode and text mode on GNU systems.</p>

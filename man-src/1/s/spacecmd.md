@@ -38,23 +38,23 @@ spacecmd -s server1 -- softwarechannel_create -n \'My Channel\' \
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-u USERNAME, &#8211;username=USERNAME</code></dt>
+<dt><code>-u USERNAME, --username=USERNAME</code></dt>
 <dd> use this username to connect to the server</dd>
-<dt><code>-p PASSWORD, &#8211;password=PASSWORD</code></dt>
+<dt><code>-p PASSWORD, --password=PASSWORD</code></dt>
 <dd> use this password to connect to the server</dd>
-<dt><code>-s SERVER, &#8211;server=SERVER</code></dt>
+<dt><code>-s SERVER, --server=SERVER</code></dt>
 <dd> connect to this server [default: localhost]</dd>
-<dt><code>&#8211;nossl</code></dt>
+<dt><code>--nossl</code></dt>
 <dd> use HTTP instead of HTTPS</dd>
-<dt><code>&#8211;nohistory</code></dt>
+<dt><code>--nohistory</code></dt>
 <dd> do not store command history</dd>
-<dt><code>-y, &#8211;yes</code></dt>
+<dt><code>-y, --yes</code></dt>
 <dd> answer yes for all questions</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> print only error messages</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> print debug messages</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> show this help message and exit</dd></dl>
 <h2>CONFIGURATION FILES</h2>
 <pre>

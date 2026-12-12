@@ -32,8 +32,7 @@ description: "cl_status – Check Status of the High-Availability Linux (Linux-H
 <dt><code>hbparameter -p</code> <i>PARAMETERNAME</i></dt>
 <dd> Retrieve the value of cluster parameters. The parameters may be one of the following, however some parameters which have not been specified may not retrieved:</dd>
 <dl>
-<dt>
-</dt><dd> apiauth, auto_failback, baud, debug, debugfile, deadping, deadtime, hbversion, hopfudge, initdead, keepalive, logfacility, logfile, msgfmt, nice_failback, node, normalpoll, stonith, udpport, warntime, watchdog</dd></dl>
+<dd> apiauth, auto_failback, baud, debug, debugfile, deadping, deadtime, hbversion, hopfudge, initdead, keepalive, logfacility, logfile, msgfmt, nice_failback, node, normalpoll, stonith, udpport, warntime, watchdog</dd></dl>
 </dl>
 <h2>OPTIONS</h2>
 <dl>

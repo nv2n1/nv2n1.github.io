@@ -4,6 +4,7 @@ name: "snmpd-internal"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-snmpd-internal/"
+description: "snmpd.internal - internal configuration of the Net-SNMP agent"
 ---
 
 snmpd.internal - internal configuration of the Net-SNMP agent
@@ -17,7 +18,7 @@ The <i><a HREF="/docs/linux/man/5-snmpd-conf/">snmpd.conf</a>(5)</i> man page de
 <h2>Agent Behaviour</h2>
 
 <dl><dt>quit
-</dt><dd></dd></dl>
+</dt></dl>
 
 <h2>Access Control</h2>
 
@@ -42,7 +43,7 @@ The <i><a HREF="/docs/linux/man/5-snmpd-conf/">snmpd.conf</a>(5)</i> man page de
 <dl><dt>pauthtrapenable
 </dt><dd>This directive is used to retain the dynamically configured setting of whether the agent should generate authenticationFailure traps. It will be overridden by the corresponding <i>authtrapenable</i> directive.
 </dd><dt>snmpNotify*Table
-</dt><dd></dd><dt>targetAddr / targetParams
+</dt><dt>targetAddr / targetParams
 </dt><dd>These directives are used to retain dynamically configured notification destination settings.</dd></dl>
 
 <h3>DisMan Event MIB</h3>
@@ -62,7 +63,7 @@ The <i><a HREF="/docs/linux/man/5-snmpd-conf/">snmpd.conf</a>(5)</i> man page de
 <h3>Arbitrary Extension Commands</h3>
 
 <dl><dt>extend-sh
-</dt><dd></dd><dt>exec2 / sh2 / execFix2
+</dt><dt>exec2 / sh2 / execFix2
 </dt><dd>These directives were defined by analogy with equivalent directives in the previous <i>ucd-snmp/extensible</i> implementation. They are deprecated, and should not be used.</dd></dl>
 
 <h2>Files</h2>

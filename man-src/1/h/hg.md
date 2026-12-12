@@ -25,37 +25,37 @@ description: "hg – Mercurial source code management system"
 <dd> either the pathname of a local repository or the URI of a remote repository.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-R, &#8211;repository</code></dt>
+<dt><code>-R, --repository</code></dt>
 <dd> repository root directory or name of overlay bundle file</dd>
-<dt><code>&#8211;cwd</code></dt>
+<dt><code>--cwd</code></dt>
 <dd> change working directory</dd>
-<dt><code>-y, &#8211;noninteractive</code></dt>
+<dt><code>-y, --noninteractive</code></dt>
 <dd> do not prompt, automatically pick the first choice for all prompts</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> suppress output</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> enable additional output</dd>
-<dt><code>&#8211;config</code></dt>
+<dt><code>--config</code></dt>
 <dd> set/override config option (use &#8216;section.name=value&#8217;)</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> enable debugging output</dd>
-<dt><code>&#8211;debugger</code></dt>
+<dt><code>--debugger</code></dt>
 <dd> start debugger</dd>
-<dt><code>&#8211;encoding</code></dt>
+<dt><code>--encoding</code></dt>
 <dd> set the charset encoding (default: ascii)</dd>
-<dt><code>&#8211;encodingmode</code></dt>
+<dt><code>--encodingmode</code></dt>
 <dd> set the charset encoding mode (default: strict)</dd>
-<dt><code>&#8211;traceback</code></dt>
+<dt><code>--traceback</code></dt>
 <dd> always print a traceback on exception</dd>
-<dt><code>&#8211;time</code></dt>
+<dt><code>--time</code></dt>
 <dd> time how long the command takes</dd>
-<dt><code>&#8211;profile</code></dt>
+<dt><code>--profile</code></dt>
 <dd> print command execution profile</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> display help and exit</dd>
-<dt><code>&#8211;hidden</code></dt>
+<dt><code>--hidden</code></dt>
 <dd> consider hidden changesets</dd></dl>
 <h2>COMMANDS</h2>
 <h3>add</h3>
@@ -79,13 +79,13 @@ A foo.c
 <p> Returns 0 if all files are successfully added. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd>
-<dt><code>-S, &#8211;subrepos</code></dt>
+<dt><code>-S, --subrepos</code></dt>
 <dd> recurse into subrepositories</dd>
-<dt><code>-n, &#8211;dry-run</code></dt>
+<dt><code>-n, --dry-run</code></dt>
 <dd> do not perform actions, just print output</dd></dl>
 <h3>addremove</h3>
 <p>hg addremove[OPTION]&#8230;[FILE]&#8230;</p>
@@ -95,13 +95,13 @@ A foo.c
 <p> Returns 0 if all files are successfully added. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-s, &#8211;similarity</code></dt>
+<dt><code>-s, --similarity</code></dt>
 <dd> guess renamed files by similarity (0&lt;=s&lt;=100)</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd>
-<dt><code>-n, &#8211;dry-run</code></dt>
+<dt><code>-n, --dry-run</code></dt>
 <dd> do not perform actions, just print output</dd></dl>
 <h3>annotate</h3>
 <p>hg annotate[-r REV][-f][-a][-u][-d][-n][-c][-l] FILE&#8230;</p>
@@ -111,35 +111,35 @@ A foo.c
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> annotate the specified revision</dd>
-<dt><code>&#8211;follow</code></dt>
+<dt><code>--follow</code></dt>
 <dd> follow copies/renames and list the filename (DEPRECATED)</dd>
-<dt><code>&#8211;no-follow</code></dt>
+<dt><code>--no-follow</code></dt>
 <dd> don&#8217;t follow copies and renames</dd>
-<dt><code>-a, &#8211;text</code></dt>
+<dt><code>-a, --text</code></dt>
 <dd> treat all files as text</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd> list the author (long with -v)</dd>
-<dt><code>-f, &#8211;file</code></dt>
+<dt><code>-f, --file</code></dt>
 <dd> list the filename</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> list the date (short with -q)</dd>
-<dt><code>-n, &#8211;number</code></dt>
+<dt><code>-n, --number</code></dt>
 <dd> list the revision number (default)</dd>
-<dt><code>-c, &#8211;changeset</code></dt>
+<dt><code>-c, --changeset</code></dt>
 <dd> list the changeset</dd>
-<dt><code>-l, &#8211;line-number</code></dt>
+<dt><code>-l, --line-number</code></dt>
 <dd> show line number at the first appearance</dd>
-<dt><code>-w, &#8211;ignore-all-space</code></dt>
+<dt><code>-w, --ignore-all-space</code></dt>
 <dd> ignore white space when comparing lines</dd>
-<dt><code>-b, &#8211;ignore-space-change</code></dt>
+<dt><code>-b, --ignore-space-change</code></dt>
 <dd> ignore changes in the amount of white space</dd>
-<dt><code>-B, &#8211;ignore-blank-lines</code></dt>
+<dt><code>-B, --ignore-blank-lines</code></dt>
 <dd> ignore changes whose lines are all blank</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns </dd>
 <p> aliases: blame</dl>
 <h3>archive</h3>
@@ -183,19 +183,19 @@ hg archive project.tar.gz -X &quot;.hg*&quot;
 <p> Each member added to an archive file has a directory prefix prepended. Use -p/&#8211;prefix to specify a format string for the prefix. The default is the basename of the archive, with suffixes removed. </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
-</dd><dt><code>&#8211;no-decode</code></dt>
+</dd><dt><code>--no-decode</code></dt>
 <dd> do not pass files through decoders</dd>
-<dt><code>-p, &#8211;prefix</code></dt>
+<dt><code>-p, --prefix</code></dt>
 <dd> directory prefix for files in archive</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> revision to distribute</dd>
-<dt><code>-t, &#8211;type</code></dt>
+<dt><code>-t, --type</code></dt>
 <dd> type of distribution to create</dd>
-<dt><code>-S, &#8211;subrepos</code></dt>
+<dt><code>-S, --subrepos</code></dt>
 <dd> recurse into subrepositories</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd></dl>
 <h3>backout</h3>
 <p>hg backout[OPTION]&#8230;[-r] REV</p>
@@ -205,29 +205,29 @@ hg archive project.tar.gz -X &quot;.hg*&quot;
 <dt>Note</dt>
 <dd> backout cannot be used to fix either an unwanted or incorrect merge. </dd>
 <p> By default, the pending changeset will have one parent, maintaining a linear history. With &#8211;merge, the pending changeset will instead have two parents: the old parent of the working directory and a new child of REV that simply undoes REV. </p>
-<p> Before version 1.7, the behavior without &#8211;merge was equivalent to specifying &#8211;merge followed by <code>hg update &#8211;clean .</code>: to cancel the merge and leave the child of REV as a head to be merged separately. </p>
+<p> Before version 1.7, the behavior without &#8211;merge was equivalent to specifying &#8211;merge followed by <code>hg update --clean .</code>: to cancel the merge and leave the child of REV as a head to be merged separately. </p>
 <p> See <code>hg help dates</code>: for a list of formats valid for -d/&#8211;date. </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
-<dt><code>&#8211;merge</code></dt>
+<dt><code>--merge</code></dt>
 <dd> merge with old dirstate parent after backout</dd>
-<dt><code>&#8211;parent</code></dt>
+<dt><code>--parent</code></dt>
 <dd> parent to choose when backing out merge (DEPRECATED)</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> revision to backout</dd>
-<dt><code>-t, &#8211;tool</code></dt>
+<dt><code>-t, --tool</code></dt>
 <dd> specify merge tool</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd>
-<dt><code>-m, &#8211;message</code></dt>
+<dt><code>-m, --message</code></dt>
 <dd> use text as commit message</dd>
-<dt><code>-l, &#8211;logfile</code></dt>
+<dt><code>-l, --logfile</code></dt>
 <dd> read commit message from file</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> record the specified date as commit date</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd> record the specified user as committer</dd></dl>
 <h3>bisect</h3>
 <p>hg bisect[-gbsr][-U][-c CMD][REV]</p>
@@ -289,19 +289,19 @@ hg log --graph -r &quot;bisect(range)&quot;
 <p> See <code>hg help revsets</code>: for more about the <i>bisect()</i> keyword. </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
-<dt><code>-r, &#8211;reset</code></dt>
+<dt><code>-r, --reset</code></dt>
 <dd> reset bisect state</dd>
-<dt><code>-g, &#8211;good</code></dt>
+<dt><code>-g, --good</code></dt>
 <dd> mark changeset good</dd>
-<dt><code>-b, &#8211;bad</code></dt>
+<dt><code>-b, --bad</code></dt>
 <dd> mark changeset bad</dd>
-<dt><code>-s, &#8211;skip</code></dt>
+<dt><code>-s, --skip</code></dt>
 <dd> skip testing changeset</dd>
-<dt><code>-e, &#8211;extend</code></dt>
+<dt><code>-e, --extend</code></dt>
 <dd> extend the bisect range</dd>
-<dt><code>-c, &#8211;command</code></dt>
+<dt><code>-c, --command</code></dt>
 <dd> use command to check changeset state</dd>
-<dt><code>-U, &#8211;noupdate</code></dt>
+<dt><code>-U, --noupdate</code></dt>
 <dd> do not update to target</dd></dl>
 <h3>bookmarks</h3>
 <p>hg bookmarks[-f][-d][-i][-m NAME][-r REV][NAME]</p>
@@ -312,15 +312,15 @@ hg log --graph -r &quot;bisect(range)&quot;
 <p> With -i/&#8211;inactive, the new bookmark will not be made the active bookmark. If -r/&#8211;rev is given, the new bookmark will not be made active even if -i/&#8211;inactive is not given. If no NAME is given, the current active bookmark will be marked inactive. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> force</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> revision</dd>
-<dt><code>-d, &#8211;delete</code></dt>
+<dt><code>-d, --delete</code></dt>
 <dd> delete a given bookmark</dd>
-<dt><code>-m, &#8211;rename</code></dt>
+<dt><code>-m, --rename</code></dt>
 <dd> rename a given bookmark</dd>
-<dt><code>-i, &#8211;inactive</code></dt>
+<dt><code>-i, --inactive</code></dt>
 <dd> mark a bookmark inactive </dd>
 <p> aliases: bookmark</dl>
 <h3>branch</h3>
@@ -331,26 +331,26 @@ hg log --graph -r &quot;bisect(range)&quot;
 <p> With no argument, show the current branch name. With one argument, set the working directory branch name (the branch will not exist in the repository until the next commit). Standard practice recommends that primary development take place on the &#8216;default&#8217; branch. </p>
 <p> Unless -f/&#8211;force is specified, branch will not let you set a branch name that already exists, even if it&#8217;s inactive. </p>
 <p> Use -C/&#8211;clean to reset the working directory branch to that of the parent of the working directory, negating a previous branch change. </p>
-<p> Use the command <code>hg update</code>: to switch to an existing branch. Use <code>hg commit &#8211;close-branch</code>: to mark this branch as closed. </p>
+<p> Use the command <code>hg update</code>: to switch to an existing branch. Use <code>hg commit --close-branch</code>: to mark this branch as closed. </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> set branch name even if it shadows an existing branch</dd>
-<dt><code>-C, &#8211;clean</code></dt>
+<dt><code>-C, --clean</code></dt>
 <dd> reset branch name to parent branch name</dd></dl>
 <h3>branches</h3>
 <pre>
 hg branches [-ac]
 </pre>
-<p> List the repository&#8217;s named branches, indicating which ones are inactive. If -c/&#8211;closed is specified, also list branches which have been marked closed (see <code>hg commit &#8211;close-branch</code>:). </p>
+<p> List the repository&#8217;s named branches, indicating which ones are inactive. If -c/&#8211;closed is specified, also list branches which have been marked closed (see <code>hg commit --close-branch</code>:). </p>
 <p> If -a/&#8211;active is specified, only show active branches. A branch is considered active if it contains repository heads. </p>
 <p> Use the command <code>hg update</code>: to switch to an existing branch. </p>
 <p> Returns 0. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-a, &#8211;active</code></dt>
+<dt><code>-a, --active</code></dt>
 <dd> show only branches that have unmerged heads</dd>
-<dt><code>-c, &#8211;closed</code></dt>
+<dt><code>-c, --closed</code></dt>
 <dd> show normal and closed branches</dd></dl>
 <h3>bundle</h3>
 <p>hg bundle[-f][-t TYPE][-a][-r REV]&#8230;[&#8211;base REV]&#8230; FILE[DEST]</p>
@@ -362,23 +362,23 @@ hg branches [-ac]
 <p> Returns 0 on success, 1 if no changes found. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> run even when the destination is unrelated</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> a changeset intended to be added to the destination</dd>
-<dt><code>-b, &#8211;branch</code></dt>
+<dt><code>-b, --branch</code></dt>
 <dd> a specific branch you would like to bundle</dd>
-<dt><code>&#8211;base</code></dt>
+<dt><code>--base</code></dt>
 <dd> a base changeset assumed to be available at the destination</dd>
-<dt><code>-a, &#8211;all</code></dt>
+<dt><code>-a, --all</code></dt>
 <dd> bundle all changesets in the repository</dd>
-<dt><code>-t, &#8211;type</code></dt>
+<dt><code>-t, --type</code></dt>
 <dd> bundle compression type to use (default: bzip2)</dd>
-<dt><code>-e, &#8211;ssh</code></dt>
+<dt><code>-e, --ssh</code></dt>
 <dd> specify ssh command to use</dd>
-<dt><code>&#8211;remotecmd</code></dt>
+<dt><code>--remotecmd</code></dt>
 <dd> specify hg command to run on the remote side</dd>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd> do not verify server certificate (ignoring web.cacerts config)</dd></dl>
 <h3>cat</h3>
 <pre>
@@ -398,15 +398,15 @@ hg cat [OPTION]... FILE...
 <p> root-relative path name of file being printed </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
-</dd><dt><code>-o, &#8211;output</code></dt>
+</dd><dt><code>-o, --output</code></dt>
 <dd> print output to file with formatted name</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> print the given revision</dd>
-<dt><code>&#8211;decode</code></dt>
+<dt><code>--decode</code></dt>
 <dd> apply any matching decode filter</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd></dl>
 <h3>clone</h3>
 <p>hg clone[OPTION]&#8230; SOURCE[DEST]</p>
@@ -477,23 +477,23 @@ hg clone <a rel="nofollow" href="http://selenic.com/hg#stable">http://selenic.co
 <p> See <code>hg help urls</code>: for details on specifying URLs. </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
-<dt><code>-U, &#8211;noupdate</code></dt>
+<dt><code>-U, --noupdate</code></dt>
 <dd> the clone will include an empty working copy (only a repository)</dd>
-<dt><code>-u, &#8211;updaterev</code></dt>
+<dt><code>-u, --updaterev</code></dt>
 <dd> revision, tag or branch to check out</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> include the specified changeset</dd>
-<dt><code>-b, &#8211;branch</code></dt>
+<dt><code>-b, --branch</code></dt>
 <dd> clone only the specified branch</dd>
-<dt><code>&#8211;pull</code></dt>
+<dt><code>--pull</code></dt>
 <dd> use pull protocol to copy metadata</dd>
-<dt><code>&#8211;uncompressed</code></dt>
+<dt><code>--uncompressed</code></dt>
 <dd> use uncompressed transfer (fast over LAN)</dd>
-<dt><code>-e, &#8211;ssh</code></dt>
+<dt><code>-e, --ssh</code></dt>
 <dd> specify ssh command to use</dd>
-<dt><code>&#8211;remotecmd</code></dt>
+<dt><code>--remotecmd</code></dt>
 <dd> specify hg command to run on the remote side</dd>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd> do not verify server certificate (ignoring web.cacerts config)</dd></dl>
 <h3>commit</h3>
 <p>hg commit[OPTION]&#8230;[FILE]&#8230;</p>
@@ -508,25 +508,25 @@ hg clone <a rel="nofollow" href="http://selenic.com/hg#stable">http://selenic.co
 <p> Returns 0 on success, 1 if nothing changed. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-A, &#8211;addremove</code></dt>
+<dt><code>-A, --addremove</code></dt>
 <dd> mark new/missing files as added/removed before committing</dd>
-<dt><code>&#8211;close-branch</code></dt>
+<dt><code>--close-branch</code></dt>
 <dd> mark a branch as closed, hiding it from the branch list</dd>
-<dt><code>&#8211;amend</code></dt>
+<dt><code>--amend</code></dt>
 <dd> amend the parent of the working dir</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd>
-<dt><code>-m, &#8211;message</code></dt>
+<dt><code>-m, --message</code></dt>
 <dd> use text as commit message</dd>
-<dt><code>-l, &#8211;logfile</code></dt>
+<dt><code>-l, --logfile</code></dt>
 <dd> read commit message from file</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> record the specified date as commit date</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd> record the specified user as committer</dd>
-<dt><code>-S, &#8211;subrepos</code></dt>
+<dt><code>-S, --subrepos</code></dt>
 <dd> recurse into subrepositories </dd>
 <p> aliases: ci</dl>
 <h3>copy</h3>
@@ -537,15 +537,15 @@ hg clone <a rel="nofollow" href="http://selenic.com/hg#stable">http://selenic.co
 <p> Returns 0 on success, 1 if errors are encountered. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-A, &#8211;after</code></dt>
+<dt><code>-A, --after</code></dt>
 <dd> record a copy that has already occurred</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> forcibly copy over an existing managed file</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd>
-<dt><code>-n, &#8211;dry-run</code></dt>
+<dt><code>-n, --dry-run</code></dt>
 <dd> do not perform actions, just print output </dd>
 <p> aliases: cp</dl>
 <h3>diff</h3>
@@ -589,35 +589,35 @@ hg diff -r 9353^2:9353  # compare against the second parent
 </pre>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> revision</dd>
-<dt><code>-c, &#8211;change</code></dt>
+<dt><code>-c, --change</code></dt>
 <dd> change made by revision</dd>
-<dt><code>-a, &#8211;text</code></dt>
+<dt><code>-a, --text</code></dt>
 <dd> treat all files as text</dd>
-<dt><code>-g, &#8211;git</code></dt>
+<dt><code>-g, --git</code></dt>
 <dd> use git extended diff format</dd>
-<dt><code>&#8211;nodates</code></dt>
+<dt><code>--nodates</code></dt>
 <dd> omit dates from diff headers</dd>
-<dt><code>-p, &#8211;show-function</code></dt>
+<dt><code>-p, --show-function</code></dt>
 <dd> show which function each change is in</dd>
-<dt><code>&#8211;reverse</code></dt>
+<dt><code>--reverse</code></dt>
 <dd> produce a diff that undoes the changes</dd>
-<dt><code>-w, &#8211;ignore-all-space</code></dt>
+<dt><code>-w, --ignore-all-space</code></dt>
 <dd> ignore white space when comparing lines</dd>
-<dt><code>-b, &#8211;ignore-space-change</code></dt>
+<dt><code>-b, --ignore-space-change</code></dt>
 <dd> ignore changes in the amount of white space</dd>
-<dt><code>-B, &#8211;ignore-blank-lines</code></dt>
+<dt><code>-B, --ignore-blank-lines</code></dt>
 <dd> ignore changes whose lines are all blank</dd>
-<dt><code>-U, &#8211;unified</code></dt>
+<dt><code>-U, --unified</code></dt>
 <dd> number of lines of context to show</dd>
-<dt><code>&#8211;stat</code></dt>
+<dt><code>--stat</code></dt>
 <dd> output diffstat-style summary of changes</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd>
-<dt><code>-S, &#8211;subrepos</code></dt>
+<dt><code>-S, --subrepos</code></dt>
 <dd> recurse into subrepositories</dd></dl>
 <h3>export</h3>
 <p>hg export[OPTION]&#8230;[-o OUTFILESPEC][-r][REV]&#8230;</p>
@@ -675,17 +675,17 @@ hg export -r &quot;outgoing()&quot; -o &quot;%n-%m.patch&quot;
 </pre>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
-<dt><code>-o, &#8211;output</code></dt>
+<dt><code>-o, --output</code></dt>
 <dd> print output to file with formatted name</dd>
-<dt><code>&#8211;switch-parent</code></dt>
+<dt><code>--switch-parent</code></dt>
 <dd> diff against the second parent</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> revisions to export</dd>
-<dt><code>-a, &#8211;text</code></dt>
+<dt><code>-a, --text</code></dt>
 <dd> treat all files as text</dd>
-<dt><code>-g, &#8211;git</code></dt>
+<dt><code>-g, --git</code></dt>
 <dd> use git extended diff format</dd>
-<dt><code>&#8211;nodates</code></dt>
+<dt><code>--nodates</code></dt>
 <dd> omit dates from diff headers</dd></dl>
 <h3>forget</h3>
 <pre>
@@ -708,9 +708,9 @@ hg forget &quot;set:hgignore()&quot;
 </pre>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd></dl>
 <h3>graft</h3>
 <p>hg graft[OPTION]&#8230;[-r] REV&#8230;</p>
@@ -748,25 +748,25 @@ hg log --debug -r tip
 </pre>
 <p> Returns 0 on successful completion. </p>
 <p> Options:</p>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> revisions to graft</dd>
-<dt><code>-c, &#8211;continue</code></dt>
+<dt><code>-c, --continue</code></dt>
 <dd> resume interrupted graft</dd>
-<dt><code>-e, &#8211;edit</code></dt>
+<dt><code>-e, --edit</code></dt>
 <dd> invoke editor on commit messages</dd>
-<dt><code>&#8211;log</code></dt>
+<dt><code>--log</code></dt>
 <dd> append graft info to log message</dd>
-<dt><code>-D, &#8211;currentdate</code></dt>
+<dt><code>-D, --currentdate</code></dt>
 <dd> record the current date as commit date</dd>
-<dt><code>-U, &#8211;currentuser</code></dt>
+<dt><code>-U, --currentuser</code></dt>
 <dd> record the current user as committer</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> record the specified date as commit date</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd> record the specified user as committer</dd>
-<dt><code>-t, &#8211;tool</code></dt>
+<dt><code>-t, --tool</code></dt>
 <dd> specify merge tool</dd>
-<dt><code>-n, &#8211;dry-run</code></dt>
+<dt><code>-n, --dry-run</code></dt>
 <dd> do not perform actions, just print output</dd></dl>
 <h3>grep</h3>
 <p>hg grep[OPTION]&#8230; PATTERN[FILE]&#8230;</p>
@@ -776,52 +776,52 @@ hg log --debug -r tip
 <p> Returns 0 if a match is found, 1 otherwise. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-0, &#8211;print0</code></dt>
+<dt><code>-0, --print0</code></dt>
 <dd> end fields with NUL</dd>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> print all revisions that match</dd>
-<dt><code>-a, &#8211;text</code></dt>
+<dt><code>-a, --text</code></dt>
 <dd> treat all files as text</dd>
-<dt><code>-f, &#8211;follow</code></dt>
+<dt><code>-f, --follow</code></dt>
 <dd> follow changeset history, or file history across copies and renames</dd>
-<dt><code>-i, &#8211;ignore-case</code></dt>
+<dt><code>-i, --ignore-case</code></dt>
 <dd> ignore case when matching</dd>
-<dt><code>-l, &#8211;files-with-matches</code></dt>
+<dt><code>-l, --files-with-matches</code></dt>
 <dd> print only filenames and revisions that match</dd>
-<dt><code>-n, &#8211;line-number</code></dt>
+<dt><code>-n, --line-number</code></dt>
 <dd> print matching line numbers</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> only search files changed within revision range</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd> list the author (long with -v)</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> list the date (short with -q)</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd></dl>
 <h3>heads</h3>
 <p>hg heads[-ct][-r STARTREV][REV]&#8230;</p>
 <p> With no arguments, show all repository branch heads. </p>
 <p> Repository &quot;heads&quot; are changesets with no child changesets. They are where development generally takes place and are the usual targets for update and merge operations. Branch heads are changesets that have no child changeset on the same branch. </p>
 <p> If one or more REVs are given, only branch heads on the branches associated with the specified changesets are shown. This means that you can use <code>hg heads foo</code>: to see the heads on a branch named <code>foo</code>. </p>
-<p> If -c/&#8211;closed is specified, also show branch heads marked closed (see <code>hg commit &#8211;close-branch</code>:). </p>
+<p> If -c/&#8211;closed is specified, also show branch heads marked closed (see <code>hg commit --close-branch</code>:). </p>
 <p> If STARTREV is specified, only those heads that are descendants of STARTREV will be displayed. </p>
 <p> If -t/&#8211;topo is specified, named branch mechanics will be ignored and only changesets without children will be shown. </p>
 <p> Returns 0 if matching heads are found, 1 if not. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> show only heads which are descendants of STARTREV</dd>
-<dt><code>-t, &#8211;topo</code></dt>
+<dt><code>-t, --topo</code></dt>
 <dd> show topological heads only</dd>
-<dt><code>-a, &#8211;active</code></dt>
+<dt><code>-a, --active</code></dt>
 <dd> show active branchheads only (DEPRECATED)</dd>
-<dt><code>-c, &#8211;closed</code></dt>
+<dt><code>-c, --closed</code></dt>
 <dd> show normal and closed branch heads</dd>
-<dt><code>&#8211;style</code></dt>
+<dt><code>--style</code></dt>
 <dd> display using template map file</dd>
-<dt><code>&#8211;template</code></dt>
+<dt><code>--template</code></dt>
 <dd> display with template</dd></dl>
 <h3>help</h3>
 <p>hg help[-ec][TOPIC]</p>
@@ -830,11 +830,11 @@ hg log --debug -r tip
 <p> Returns 0 if successful. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-e, &#8211;extension</code></dt>
+<dt><code>-e, --extension</code></dt>
 <dd> show only help for extensions</dd>
-<dt><code>-c, &#8211;command</code></dt>
+<dt><code>-c, --command</code></dt>
 <dd> show only help for commands</dd>
-<dt><code>-k, &#8211;keyword</code></dt>
+<dt><code>-k, --keyword</code></dt>
 <dd> show topics matching keyword</dd></dl>
 <h3>identify</h3>
 <p>hg identify[-nibtB][-r REV][SOURCE]</p>
@@ -860,23 +860,23 @@ hg id -r tip <a rel="nofollow" href="http://selenic.com/hg/">http://selenic.com/
 </pre>
 <p> Returns 0 if successful. </p>
 <p> Options:</p>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> identify the specified revision</dd>
-<dt><code>-n, &#8211;num</code></dt>
+<dt><code>-n, --num</code></dt>
 <dd> show local revision number</dd>
-<dt><code>-i, &#8211;id</code></dt>
+<dt><code>-i, --id</code></dt>
 <dd> show global revision id</dd>
-<dt><code>-b, &#8211;branch</code></dt>
+<dt><code>-b, --branch</code></dt>
 <dd> show branch</dd>
-<dt><code>-t, &#8211;tags</code></dt>
+<dt><code>-t, --tags</code></dt>
 <dd> show tags</dd>
-<dt><code>-B, &#8211;bookmarks</code></dt>
+<dt><code>-B, --bookmarks</code></dt>
 <dd> show bookmarks</dd>
-<dt><code>-e, &#8211;ssh</code></dt>
+<dt><code>-e, --ssh</code></dt>
 <dd> specify ssh command to use</dd>
-<dt><code>&#8211;remotecmd</code></dt>
+<dt><code>--remotecmd</code></dt>
 <dd> specify hg command to run on the remote side</dd>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd> do not verify server certificate (ignoring web.cacerts config) </dd>
 <p> aliases: id</dl>
 <h3>import</h3>
@@ -915,31 +915,31 @@ hg import --exact proposed-fix.patch
 </pre>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
-<dt><code>-p, &#8211;strip</code></dt>
+<dt><code>-p, --strip</code></dt>
 <dd> directory strip option for patch. This has the same meaning as the corresponding patch option (default: 1)</dd>
-<dt><code>-b, &#8211;base</code></dt>
+<dt><code>-b, --base</code></dt>
 <dd> base path (DEPRECATED)</dd>
-<dt><code>-e, &#8211;edit</code></dt>
+<dt><code>-e, --edit</code></dt>
 <dd> invoke editor on commit messages</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> skip check for outstanding uncommitted changes</dd>
-<dt><code>&#8211;no-commit</code></dt>
+<dt><code>--no-commit</code></dt>
 <dd> don&#8217;t commit, just update the working directory</dd>
-<dt><code>&#8211;bypass</code></dt>
+<dt><code>--bypass</code></dt>
 <dd> apply patch without touching the working directory</dd>
-<dt><code>&#8211;exact</code></dt>
+<dt><code>--exact</code></dt>
 <dd> apply patch to the nodes from which it was generated</dd>
-<dt><code>&#8211;import-branch</code></dt>
+<dt><code>--import-branch</code></dt>
 <dd> use any branch information in patch (implied by &#8211;exact)</dd>
-<dt><code>-m, &#8211;message</code></dt>
+<dt><code>-m, --message</code></dt>
 <dd> use text as commit message</dd>
-<dt><code>-l, &#8211;logfile</code></dt>
+<dt><code>-l, --logfile</code></dt>
 <dd> read commit message from file</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> record the specified date as commit date</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd> record the specified user as committer</dd>
-<dt><code>-s, &#8211;similarity</code></dt>
+<dt><code>-s, --similarity</code></dt>
 <dd> guess renamed files by similarity (0&lt;=s&lt;=100) </dd>
 <p> aliases: patch</dl>
 <h3>incoming</h3>
@@ -950,41 +950,41 @@ hg import --exact proposed-fix.patch
 <p> Returns 0 if there are incoming changes, 1 otherwise. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> run even if remote repository is unrelated</dd>
-<dt><code>-n, &#8211;newest-first</code></dt>
+<dt><code>-n, --newest-first</code></dt>
 <dd> show newest record first</dd>
-<dt><code>&#8211;bundle</code></dt>
+<dt><code>--bundle</code></dt>
 <dd> file to store the bundles into</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> a remote changeset intended to be added</dd>
-<dt><code>-B, &#8211;bookmarks</code></dt>
+<dt><code>-B, --bookmarks</code></dt>
 <dd> compare bookmarks</dd>
-<dt><code>-b, &#8211;branch</code></dt>
+<dt><code>-b, --branch</code></dt>
 <dd> a specific branch you would like to pull</dd>
-<dt><code>-p, &#8211;patch</code></dt>
+<dt><code>-p, --patch</code></dt>
 <dd> show patch</dd>
-<dt><code>-g, &#8211;git</code></dt>
+<dt><code>-g, --git</code></dt>
 <dd> use git extended diff format</dd>
-<dt><code>-l, &#8211;limit</code></dt>
+<dt><code>-l, --limit</code></dt>
 <dd> limit number of changes displayed</dd>
-<dt><code>-M, &#8211;no-merges</code></dt>
+<dt><code>-M, --no-merges</code></dt>
 <dd> do not show merges</dd>
-<dt><code>&#8211;stat</code></dt>
+<dt><code>--stat</code></dt>
 <dd> output diffstat-style summary of changes</dd>
-<dt><code>-G, &#8211;graph</code></dt>
+<dt><code>-G, --graph</code></dt>
 <dd> show the revision DAG</dd>
-<dt><code>&#8211;style</code></dt>
+<dt><code>--style</code></dt>
 <dd> display using template map file</dd>
-<dt><code>&#8211;template</code></dt>
+<dt><code>--template</code></dt>
 <dd> display with template</dd>
-<dt><code>-e, &#8211;ssh</code></dt>
+<dt><code>-e, --ssh</code></dt>
 <dd> specify ssh command to use</dd>
-<dt><code>&#8211;remotecmd</code></dt>
+<dt><code>--remotecmd</code></dt>
 <dd> specify hg command to run on the remote side</dd>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd> do not verify server certificate (ignoring web.cacerts config)</dd>
-<dt><code>-S, &#8211;subrepos</code></dt>
+<dt><code>-S, --subrepos</code></dt>
 <dd> recurse into subrepositories </dd>
 <p> aliases: in</dl>
 <h3>init</h3>
@@ -995,11 +995,11 @@ hg import --exact proposed-fix.patch
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-e, &#8211;ssh</code></dt>
+<dt><code>-e, --ssh</code></dt>
 <dd> specify ssh command to use</dd>
-<dt><code>&#8211;remotecmd</code></dt>
+<dt><code>--remotecmd</code></dt>
 <dd> specify hg command to run on the remote side</dd>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd> do not verify server certificate (ignoring web.cacerts config)</dd></dl>
 <h3>locate</h3>
 <p>hg locate[OPTION]&#8230;[PATTERN]&#8230;</p>
@@ -1010,15 +1010,15 @@ hg import --exact proposed-fix.patch
 <p> Returns 0 if a match is found, 1 otherwise. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> search the repository as it is in REV</dd>
-<dt><code>-0, &#8211;print0</code></dt>
+<dt><code>-0, --print0</code></dt>
 <dd> end filenames with NUL, for use with xargs</dd>
-<dt><code>-f, &#8211;fullpath</code></dt>
+<dt><code>-f, --fullpath</code></dt>
 <dd> print complete paths from the filesystem root</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd></dl>
 <h3>log</h3>
 <p>hg log[OPTION]&#8230;[FILE]</p>
@@ -1084,49 +1084,49 @@ hg log -r &quot;last(tagged())::&quot; --template &quot;{desc|firstline}
 <p> See <code>hg help templates</code>: for more about pre-packaged styles and specifying custom templates. </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
-<dt><code>-f, &#8211;follow</code></dt>
+<dt><code>-f, --follow</code></dt>
 <dd> follow changeset history, or file history across copies and renames</dd>
-<dt><code>&#8211;follow-first</code></dt>
+<dt><code>--follow-first</code></dt>
 <dd> only follow the first parent of merge changesets (DEPRECATED)</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> show revisions matching date spec</dd>
-<dt><code>-C, &#8211;copies</code></dt>
+<dt><code>-C, --copies</code></dt>
 <dd> show copied files</dd>
-<dt><code>-k, &#8211;keyword</code></dt>
+<dt><code>-k, --keyword</code></dt>
 <dd> do case-insensitive search for a given text</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> show the specified revision or range</dd>
-<dt><code>&#8211;removed</code></dt>
+<dt><code>--removed</code></dt>
 <dd> include revisions where files were removed</dd>
-<dt><code>-m, &#8211;only-merges</code></dt>
+<dt><code>-m, --only-merges</code></dt>
 <dd> show only merges (DEPRECATED)</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd> revisions committed by user</dd>
-<dt><code>&#8211;only-branch</code></dt>
+<dt><code>--only-branch</code></dt>
 <dd> show only changesets within the given named branch (DEPRECATED)</dd>
-<dt><code>-b, &#8211;branch</code></dt>
+<dt><code>-b, --branch</code></dt>
 <dd> show changesets within the given named branch</dd>
-<dt><code>-P, &#8211;prune</code></dt>
+<dt><code>-P, --prune</code></dt>
 <dd> do not display revision or any of its ancestors</dd>
-<dt><code>-p, &#8211;patch</code></dt>
+<dt><code>-p, --patch</code></dt>
 <dd> show patch</dd>
-<dt><code>-g, &#8211;git</code></dt>
+<dt><code>-g, --git</code></dt>
 <dd> use git extended diff format</dd>
-<dt><code>-l, &#8211;limit</code></dt>
+<dt><code>-l, --limit</code></dt>
 <dd> limit number of changes displayed</dd>
-<dt><code>-M, &#8211;no-merges</code></dt>
+<dt><code>-M, --no-merges</code></dt>
 <dd> do not show merges</dd>
-<dt><code>&#8211;stat</code></dt>
+<dt><code>--stat</code></dt>
 <dd> output diffstat-style summary of changes</dd>
-<dt><code>-G, &#8211;graph</code></dt>
+<dt><code>-G, --graph</code></dt>
 <dd> show the revision DAG</dd>
-<dt><code>&#8211;style</code></dt>
+<dt><code>--style</code></dt>
 <dd> display using template map file</dd>
-<dt><code>&#8211;template</code></dt>
+<dt><code>--template</code></dt>
 <dd> display with template</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns </dd>
 <p> aliases: history</dl>
 <h3>manifest</h3>
@@ -1139,28 +1139,28 @@ hg manifest [-r REV]
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> revision to display</dd>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> list files from all revisions</dd></dl>
 <h3>merge</h3>
 <p>hg merge[-P][-f][[-r] REV]</p>
 <p> The current working directory is updated with all changes made in the requested revision since the last common predecessor revision. </p>
 <p> Files that changed between either parent are marked as changed for the next commit and a commit must be performed before any further updates to the repository are allowed. The next commit will have two parents. </p>
-<p> <code>&#8211;tool</code> can be used to specify the merge tool used for file merges. It overrides the HGMERGE environment variable and your configuration files. See <code>hg help merge-tools</code>: for options. </p>
+<p> <code>--tool</code> can be used to specify the merge tool used for file merges. It overrides the HGMERGE environment variable and your configuration files. See <code>hg help merge-tools</code>: for options. </p>
 <p> If no revision is specified, the working directory&#8217;s parent is a head revision, and the current branch contains exactly one other head, the other head is merged with by default. Otherwise, an explicit revision with which to merge with must be provided. </p>
 <p> <code>hg resolve</code>: must be used to resolve unresolved files. </p>
-<p> To undo an uncommitted merge, use <code>hg update &#8211;clean .</code>: which will check out a clean copy of the original merge parent, losing all changes. </p>
+<p> To undo an uncommitted merge, use <code>hg update --clean .</code>: which will check out a clean copy of the original merge parent, losing all changes. </p>
 <p> Returns 0 on success, 1 if there are unresolved files. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> force a merge with outstanding changes</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> revision to merge</dd>
-<dt><code>-P, &#8211;preview</code></dt>
+<dt><code>-P, --preview</code></dt>
 <dd> review revisions to merge (no merge is performed)</dd>
-<dt><code>-t, &#8211;tool</code></dt>
+<dt><code>-t, --tool</code></dt>
 <dd> specify merge tool</dd></dl>
 <h3>outgoing</h3>
 <p>hg outgoing[-M][-p][-n][-f][-r REV]&#8230;[DEST]</p>
@@ -1169,39 +1169,39 @@ hg manifest [-r REV]
 <p> Returns 0 if there are outgoing changes, 1 otherwise. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> run even when the destination is unrelated</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> a changeset intended to be included in the destination</dd>
-<dt><code>-n, &#8211;newest-first</code></dt>
+<dt><code>-n, --newest-first</code></dt>
 <dd> show newest record first</dd>
-<dt><code>-B, &#8211;bookmarks</code></dt>
+<dt><code>-B, --bookmarks</code></dt>
 <dd> compare bookmarks</dd>
-<dt><code>-b, &#8211;branch</code></dt>
+<dt><code>-b, --branch</code></dt>
 <dd> a specific branch you would like to push</dd>
-<dt><code>-p, &#8211;patch</code></dt>
+<dt><code>-p, --patch</code></dt>
 <dd> show patch</dd>
-<dt><code>-g, &#8211;git</code></dt>
+<dt><code>-g, --git</code></dt>
 <dd> use git extended diff format</dd>
-<dt><code>-l, &#8211;limit</code></dt>
+<dt><code>-l, --limit</code></dt>
 <dd> limit number of changes displayed</dd>
-<dt><code>-M, &#8211;no-merges</code></dt>
+<dt><code>-M, --no-merges</code></dt>
 <dd> do not show merges</dd>
-<dt><code>&#8211;stat</code></dt>
+<dt><code>--stat</code></dt>
 <dd> output diffstat-style summary of changes</dd>
-<dt><code>-G, &#8211;graph</code></dt>
+<dt><code>-G, --graph</code></dt>
 <dd> show the revision DAG</dd>
-<dt><code>&#8211;style</code></dt>
+<dt><code>--style</code></dt>
 <dd> display using template map file</dd>
-<dt><code>&#8211;template</code></dt>
+<dt><code>--template</code></dt>
 <dd> display with template</dd>
-<dt><code>-e, &#8211;ssh</code></dt>
+<dt><code>-e, --ssh</code></dt>
 <dd> specify ssh command to use</dd>
-<dt><code>&#8211;remotecmd</code></dt>
+<dt><code>--remotecmd</code></dt>
 <dd> specify hg command to run on the remote side</dd>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd> do not verify server certificate (ignoring web.cacerts config)</dd>
-<dt><code>-S, &#8211;subrepos</code></dt>
+<dt><code>-S, --subrepos</code></dt>
 <dd> recurse into subrepositories </dd>
 <p> aliases: out</dl>
 <h3>parents</h3>
@@ -1210,11 +1210,11 @@ hg manifest [-r REV]
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> show parents of the specified revision</dd>
-<dt><code>&#8211;style</code></dt>
+<dt><code>--style</code></dt>
 <dd> display using template map file</dd>
-<dt><code>&#8211;template</code></dt>
+<dt><code>--template</code></dt>
 <dd> display with template</dd></dl>
 <h3>paths</h3>
 <pre>
@@ -1237,15 +1237,15 @@ public &lt; draft &lt; secret
 <p> Return 0 on success, 1 if no phases were changed or some could not be changed. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-p, &#8211;public</code></dt>
+<dt><code>-p, --public</code></dt>
 <dd> set changeset phase to public</dd>
-<dt><code>-d, &#8211;draft</code></dt>
+<dt><code>-d, --draft</code></dt>
 <dd> set changeset phase to draft</dd>
-<dt><code>-s, &#8211;secret</code></dt>
+<dt><code>-s, --secret</code></dt>
 <dd> set changeset phase to secret</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> allow to move boundary backward</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> target revision</dd></dl>
 <h3>pull</h3>
 <p>hg pull[-u][-f][-r REV]&#8230;[-e CMD][&#8211;remotecmd CMD][SOURCE]</p>
@@ -1256,21 +1256,21 @@ public &lt; draft &lt; secret
 <p> Returns 0 on success, 1 if an update had unresolved files. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-u, &#8211;update</code></dt>
+<dt><code>-u, --update</code></dt>
 <dd> update to new branch head if changesets were pulled</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> run even when remote repository is unrelated</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> a remote changeset intended to be added</dd>
-<dt><code>-B, &#8211;bookmark</code></dt>
+<dt><code>-B, --bookmark</code></dt>
 <dd> bookmark to pull</dd>
-<dt><code>-b, &#8211;branch</code></dt>
+<dt><code>-b, --branch</code></dt>
 <dd> a specific branch you would like to pull</dd>
-<dt><code>-e, &#8211;ssh</code></dt>
+<dt><code>-e, --ssh</code></dt>
 <dd> specify ssh command to use</dd>
-<dt><code>&#8211;remotecmd</code></dt>
+<dt><code>--remotecmd</code></dt>
 <dd> specify hg command to run on the remote side</dd>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd> do not verify server certificate (ignoring web.cacerts config)</dd></dl>
 <h3>push</h3>
 <p>hg push[-f][-r REV]&#8230;[-e CMD][&#8211;remotecmd CMD][DEST]</p>
@@ -1285,21 +1285,21 @@ public &lt; draft &lt; secret
 <p> Returns 0 if push was successful, 1 if nothing to push. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> force push</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> a changeset intended to be included in the destination</dd>
-<dt><code>-B, &#8211;bookmark</code></dt>
+<dt><code>-B, --bookmark</code></dt>
 <dd> bookmark to push</dd>
-<dt><code>-b, &#8211;branch</code></dt>
+<dt><code>-b, --branch</code></dt>
 <dd> a specific branch you would like to push</dd>
-<dt><code>&#8211;new-branch</code></dt>
+<dt><code>--new-branch</code></dt>
 <dd> allow pushing a new branch</dd>
-<dt><code>-e, &#8211;ssh</code></dt>
+<dt><code>-e, --ssh</code></dt>
 <dd> specify ssh command to use</dd>
-<dt><code>&#8211;remotecmd</code></dt>
+<dt><code>--remotecmd</code></dt>
 <dd> specify hg command to run on the remote side</dd>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd> do not verify server certificate (ignoring web.cacerts config)</dd></dl>
 <h3>recover</h3>
 <pre>
@@ -1393,13 +1393,13 @@ hg remove [OPTION]... FILE...
 <p> Returns 0 on success, 1 if any warnings encountered. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-A, &#8211;after</code></dt>
+<dt><code>-A, --after</code></dt>
 <dd> record delete for missing files</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> remove (and delete) file even if added or modified</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns </dd>
 <p> aliases: rm</dl>
 <h3>rename</h3>
@@ -1412,15 +1412,15 @@ hg rename [OPTION]... SOURCE... DEST
 <p> Returns 0 on success, 1 if errors are encountered. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-A, &#8211;after</code></dt>
+<dt><code>-A, --after</code></dt>
 <dd> record a rename that has already occurred</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> forcibly copy over an existing managed file</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd>
-<dt><code>-n, &#8211;dry-run</code></dt>
+<dt><code>-n, --dry-run</code></dt>
 <dd> do not perform actions, just print output </dd>
 <p> aliases: move mv</dl>
 <h3>resolve</h3>
@@ -1429,7 +1429,7 @@ hg rename [OPTION]... SOURCE... DEST
 <p> The resolve command can be used in the following ways:</p>
 <dl>
 <dt>&bull;</dt>
-<dd> <code>hg resolve [&#8211;tool TOOL] FILE&#8230;</code>:: attempt to re-merge the specified files, discarding any previous merge attempts. Re-merging is not performed for files already marked as resolved. Use <code>&#8211;all/-a</code> to select all unresolved files. <code>&#8211;tool</code> can be used to specify the merge tool used for the given files. It overrides the HGMERGE environment variable and your configuration files. Previous file contents are saved with a <code>.orig</code> suffix.</dd>
+<dd> <code>hg resolve [--tool TOOL] FILE&#8230;</code>:: attempt to re-merge the specified files, discarding any previous merge attempts. Re-merging is not performed for files already marked as resolved. Use <code>--all/-a</code> to select all unresolved files. <code>--tool</code> can be used to specify the merge tool used for the given files. It overrides the HGMERGE environment variable and your configuration files. Previous file contents are saved with a <code>.orig</code> suffix.</dd>
 <dt>&bull;</dt>
 <dd> <code>hg resolve -m [FILE]</code>:: mark a file as having been resolved (e.g. after having manually fixed-up the files). The default is to mark all unresolved files.</dd>
 <dt>&bull;</dt>
@@ -1439,46 +1439,46 @@ hg rename [OPTION]... SOURCE... DEST
 <p> Note that Mercurial will not let you commit files with unresolved merge conflicts. You must use <code>hg resolve -m &#8230;</code>: before you can commit after a conflicting merge. </p>
 <p> Returns 0 on success, 1 if any files fail a resolve attempt. </p>
 <p> Options:</p>
-<dt><code>-a, &#8211;all</code></dt>
+<dt><code>-a, --all</code></dt>
 <dd> select all unresolved files</dd>
-<dt><code>-l, &#8211;list</code></dt>
+<dt><code>-l, --list</code></dt>
 <dd> list state of files needing merge</dd>
-<dt><code>-m, &#8211;mark</code></dt>
+<dt><code>-m, --mark</code></dt>
 <dd> mark files as resolved</dd>
-<dt><code>-u, &#8211;unmark</code></dt>
+<dt><code>-u, --unmark</code></dt>
 <dd> mark files as unresolved</dd>
-<dt><code>-n, &#8211;no-status</code></dt>
+<dt><code>-n, --no-status</code></dt>
 <dd> hide status prefix</dd>
-<dt><code>-t, &#8211;tool</code></dt>
+<dt><code>-t, --tool</code></dt>
 <dd> specify merge tool</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd></dl>
 <h3>revert</h3>
 <p>hg revert[OPTION]&#8230;[-r REV][NAME]&#8230;</p>
 <dl>
 <dt>Note</dt>
-<dd> To check out earlier revisions, you should use <code>hg update REV</code>:. To cancel an uncommitted merge (and lose your changes), use <code>hg update &#8211;clean .</code>:. </dd>
+<dd> To check out earlier revisions, you should use <code>hg update REV</code>:. To cancel an uncommitted merge (and lose your changes), use <code>hg update --clean .</code>:. </dd>
 <p> With no revision specified, revert the specified files or directories to the contents they had in the parent of the working directory. This restores the contents of files to an unmodified state and unschedules adds, removes, copies, and renames. If the working directory has two parents, you must explicitly specify a revision. </p>
 <p> Using the -r/&#8211;rev or -d/&#8211;date options, revert the given files or directories to their states as of a specific revision. Because revert does not change the working directory parents, this will cause these files to appear modified. This can be helpful to &quot;back out&quot; some or all of an earlier change. See <code>hg backout</code>: for a related method. </p>
 <p> Modified files are saved with a .orig suffix before reverting. To disable these backups, use &#8211;no-backup. </p>
 <p> See <code>hg help dates</code>: for a list of formats valid for -d/&#8211;date. </p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
-<dt><code>-a, &#8211;all</code></dt>
+<dt><code>-a, --all</code></dt>
 <dd> revert all changes when no arguments given</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> tipmost revision matching date</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> revert to the specified revision</dd>
-<dt><code>-C, &#8211;no-backup</code></dt>
+<dt><code>-C, --no-backup</code></dt>
 <dd> do not save backup copies of files</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd>
-<dt><code>-n, &#8211;dry-run</code></dt>
+<dt><code>-n, --dry-run</code></dt>
 <dd> do not perform actions, just print output</dd></dl>
 <h3>rollback</h3>
 <pre>
@@ -1502,9 +1502,9 @@ hg rollback
 <p> This command is not intended for use on public repositories. Once changes are visible for pull by other users, rolling a transaction back locally is ineffective (someone else may already have pulled the changes). Furthermore, a race is possible with readers of the repository; for example an in-progress pull from the repository may fail if a rollback is performed. </p>
 <p> Returns 0 on success, 1 if no rollback data is available. </p>
 <p> Options:</p>
-<dt><code>-n, &#8211;dry-run</code></dt>
+<dt><code>-n, --dry-run</code></dt>
 <dd> do not perform actions, just print output</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> ignore safety measures</dd></dl>
 <h3>root</h3>
 <pre>
@@ -1523,39 +1523,39 @@ hg serve [OPTION]...
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-A, &#8211;accesslog</code></dt>
+<dt><code>-A, --accesslog</code></dt>
 <dd> name of access log file to write to</dd>
-<dt><code>-d, &#8211;daemon</code></dt>
+<dt><code>-d, --daemon</code></dt>
 <dd> run server in background</dd>
-<dt><code>&#8211;daemon-pipefds</code></dt>
+<dt><code>--daemon-pipefds</code></dt>
 <dd> used internally by daemon mode</dd>
-<dt><code>-E, &#8211;errorlog</code></dt>
+<dt><code>-E, --errorlog</code></dt>
 <dd> name of error log file to write to</dd>
-<dt><code>-p, &#8211;port</code></dt>
+<dt><code>-p, --port</code></dt>
 <dd> port to listen on (default: 8000)</dd>
-<dt><code>-a, &#8211;address</code></dt>
+<dt><code>-a, --address</code></dt>
 <dd> address to listen on (default: all interfaces)</dd>
-<dt><code>&#8211;prefix</code></dt>
+<dt><code>--prefix</code></dt>
 <dd> prefix path to serve from (default: server root)</dd>
-<dt><code>-n, &#8211;name</code></dt>
+<dt><code>-n, --name</code></dt>
 <dd> name to show in web pages (default: working directory)</dd>
-<dt><code>&#8211;web-conf</code></dt>
+<dt><code>--web-conf</code></dt>
 <dd> name of the hgweb config file (see &quot;hg help hgweb&quot;)</dd>
-<dt><code>&#8211;webdir-conf</code></dt>
+<dt><code>--webdir-conf</code></dt>
 <dd> name of the hgweb config file (DEPRECATED)</dd>
-<dt><code>&#8211;pid-file</code></dt>
+<dt><code>--pid-file</code></dt>
 <dd> name of file to write process ID to</dd>
-<dt><code>&#8211;stdio</code></dt>
+<dt><code>--stdio</code></dt>
 <dd> for remote clients</dd>
-<dt><code>&#8211;cmdserver</code></dt>
+<dt><code>--cmdserver</code></dt>
 <dd> for remote clients</dd>
-<dt><code>-t, &#8211;templates</code></dt>
+<dt><code>-t, --templates</code></dt>
 <dd> web templates to use</dd>
-<dt><code>&#8211;style</code></dt>
+<dt><code>--style</code></dt>
 <dd> template style to use</dd>
-<dt><code>-6, &#8211;ipv6</code></dt>
+<dt><code>-6, --ipv6</code></dt>
 <dd> use IPv6 in addition to IPv4</dd>
-<dt><code>&#8211;certificate</code></dt>
+<dt><code>--certificate</code></dt>
 <dd> SSL certificate file</dd></dl>
 <h3>showconfig</h3>
 <p>hg showconfig[-u][NAME]&#8230;</p>
@@ -1566,7 +1566,7 @@ hg serve [OPTION]...
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-u, &#8211;untrusted</code></dt>
+<dt><code>-u, --untrusted</code></dt>
 <dd> show untrusted configuration options </dd>
 <p> aliases: debugconfig</dl>
 <h3>status</h3>
@@ -1606,37 +1606,37 @@ hg status -an0
 </pre>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
-<dt><code>-A, &#8211;all</code></dt>
+<dt><code>-A, --all</code></dt>
 <dd> show status of all files</dd>
-<dt><code>-m, &#8211;modified</code></dt>
+<dt><code>-m, --modified</code></dt>
 <dd> show only modified files</dd>
-<dt><code>-a, &#8211;added</code></dt>
+<dt><code>-a, --added</code></dt>
 <dd> show only added files</dd>
-<dt><code>-r, &#8211;removed</code></dt>
+<dt><code>-r, --removed</code></dt>
 <dd> show only removed files</dd>
-<dt><code>-d, &#8211;deleted</code></dt>
+<dt><code>-d, --deleted</code></dt>
 <dd> show only deleted (but tracked) files</dd>
-<dt><code>-c, &#8211;clean</code></dt>
+<dt><code>-c, --clean</code></dt>
 <dd> show only files without changes</dd>
-<dt><code>-u, &#8211;unknown</code></dt>
+<dt><code>-u, --unknown</code></dt>
 <dd> show only unknown (not tracked) files</dd>
-<dt><code>-i, &#8211;ignored</code></dt>
+<dt><code>-i, --ignored</code></dt>
 <dd> show only ignored files</dd>
-<dt><code>-n, &#8211;no-status</code></dt>
+<dt><code>-n, --no-status</code></dt>
 <dd> hide status prefix</dd>
-<dt><code>-C, &#8211;copies</code></dt>
+<dt><code>-C, --copies</code></dt>
 <dd> show source of copied files</dd>
-<dt><code>-0, &#8211;print0</code></dt>
+<dt><code>-0, --print0</code></dt>
 <dd> end filenames with NUL, for use with xargs</dd>
-<dt><code>&#8211;rev</code></dt>
+<dt><code>--rev</code></dt>
 <dd> show difference from revision</dd>
-<dt><code>&#8211;change</code></dt>
+<dt><code>--change</code></dt>
 <dd> list the changed files of a revision</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd>
-<dt><code>-S, &#8211;subrepos</code></dt>
+<dt><code>-S, --subrepos</code></dt>
 <dd> recurse into subrepositories </dd>
 <p> aliases: st</dl>
 <h3>summary</h3>
@@ -1648,7 +1648,7 @@ hg summary [--remote]
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>&#8211;remote</code></dt>
+<dt><code>--remote</code></dt>
 <dd> check for push and pull </dd>
 <p> aliases: sum</dl>
 <h3>tag</h3>
@@ -1663,21 +1663,21 @@ hg summary [--remote]
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> force tag</dd>
-<dt><code>-l, &#8211;local</code></dt>
+<dt><code>-l, --local</code></dt>
 <dd> make the tag local</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> revision to tag</dd>
-<dt><code>&#8211;remove</code></dt>
+<dt><code>--remove</code></dt>
 <dd> remove a tag</dd>
-<dt><code>-e, &#8211;edit</code></dt>
+<dt><code>-e, --edit</code></dt>
 <dd> edit commit message</dd>
-<dt><code>-m, &#8211;message</code></dt>
+<dt><code>-m, --message</code></dt>
 <dd> use &lt;text&gt; as commit message</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> record the specified date as commit date</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd> record the specified user as committer</dd></dl>
 <h3>tags</h3>
 <pre>
@@ -1692,13 +1692,13 @@ hg tags
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-p, &#8211;patch</code></dt>
+<dt><code>-p, --patch</code></dt>
 <dd> show patch</dd>
-<dt><code>-g, &#8211;git</code></dt>
+<dt><code>-g, --git</code></dt>
 <dd> use git extended diff format</dd>
-<dt><code>&#8211;style</code></dt>
+<dt><code>--style</code></dt>
 <dd> display using template map file</dd>
-<dt><code>&#8211;template</code></dt>
+<dt><code>--template</code></dt>
 <dd> display with template</dd></dl>
 <h3>unbundle</h3>
 <pre>
@@ -1708,7 +1708,7 @@ hg unbundle [-u] FILE...
 <p> Returns 0 on success, 1 if an update has unresolved files. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-u, &#8211;update</code></dt>
+<dt><code>-u, --update</code></dt>
 <dd> update to new branch head if changesets were unbundled</dd></dl>
 <h3>update</h3>
 <p>hg update[-c][-C][-d DATE][[-r] REV]</p>
@@ -1723,19 +1723,19 @@ hg unbundle [-u] FILE...
 <dd> With the -c/&#8211;check option, the update is aborted and the uncommitted changes are preserved.</dd>
 <dt>3.</dt>
 <dd> With the -C/&#8211;clean option, uncommitted changes are discarded and the working directory is updated to the requested changeset. </dd>
-<p> To cancel an uncommitted merge (and lose your changes), use <code>hg update &#8211;clean .</code>:. </p>
+<p> To cancel an uncommitted merge (and lose your changes), use <code>hg update --clean .</code>:. </p>
 <p> Use null as the changeset to remove the working directory (like <code>hg clone -U</code>:). </p>
 <p> If you want to revert just one file to an older revision, use <code>hg revert [-r REV] NAME</code>:. </p>
 <p> See <code>hg help dates</code>: for a list of formats valid for -d/&#8211;date. </p>
 <p> Returns 0 on success, 1 if there are unresolved files. </p>
 <p> Options:</p>
-<dt><code>-C, &#8211;clean</code></dt>
+<dt><code>-C, --clean</code></dt>
 <dd> discard uncommitted changes (no backup)</dd>
-<dt><code>-c, &#8211;check</code></dt>
+<dt><code>-c, --check</code></dt>
 <dd> update across branches if no uncommitted changes</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> tipmost revision matching date</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> revision </dd>
 <p> aliases: up checkout co</dl>
 <h3>verify</h3>
@@ -1984,7 +1984,7 @@ baz = !
 </dd><dt><code>x or y</code></dt>
 <dd>
 <p> The union of files in x and y. There are two alternative short forms: <code>x | y</code> and <code>x + y</code>.</p>
-</dd><dt><code>x &#8211; y</code></dt>
+</dd><dt><code>x -- y</code></dt>
 <dd>
 <p> Files in x but not in y. </p>
 <p> The following predicates are supported:</p>
@@ -2107,10 +2107,10 @@ hg remove &quot;set: 'listfile:foo.lst' and (**a* or **b*)&quot;
 <dt><code>Branch head</code></dt>
 <dd> See &#8216;Head, branch&#8217;.</dd>
 <dt><code>Branch, inactive</code></dt>
-<dd> If a named branch has no topological heads, it is considered to be inactive. As an example, a feature branch becomes inactive when it is merged into the default branch. The <code>hg branches</code>: command shows inactive branches by default, though they can be hidden with <code>hg branches &#8211;active</code>:. </dd>
-<p> NOTE: this concept is deprecated because it is too implicit. Branches should now be explicitly closed using <code>hg commit &#8211;close-branch</code>: when they are no longer needed.</p>
+<dd> If a named branch has no topological heads, it is considered to be inactive. As an example, a feature branch becomes inactive when it is merged into the default branch. The <code>hg branches</code>: command shows inactive branches by default, though they can be hidden with <code>hg branches --active</code>:. </dd>
+<p> NOTE: this concept is deprecated because it is too implicit. Branches should now be explicitly closed using <code>hg commit --close-branch</code>: when they are no longer needed.</p>
 <dt><code>Branch, named</code></dt>
-<dd> A collection of changesets which have the same branch name. By default, children of a changeset in a named branch belong to the same named branch. A child can be explicitly assigned to a different branch. See <code>hg help branch</code>:, <code>hg help branches</code>: and <code>hg commit &#8211;close-branch</code>: for more information on managing branches. </dd>
+<dd> A collection of changesets which have the same branch name. By default, children of a changeset in a named branch belong to the same named branch. A child can be explicitly assigned to a different branch. See <code>hg help branch</code>:, <code>hg help branches</code>: and <code>hg commit --close-branch</code>: for more information on managing branches. </dd>
 <p> Named branches can be thought of as a kind of namespace, dividing the collection of changesets that comprise the repository into a collection of disjoint subsets. A named branch is not necessarily a topological branch. If a new named branch is created from the head of another named branch, or the default branch, but no further changesets are added to that previous branch, then that previous branch will be a branch in name only.</p>
 <dt><code>Branch tip</code></dt>
 <dd> See &#8216;Tip, branch&#8217;.</dd>
@@ -2486,7 +2486,7 @@ hg phase -fd 'outgoing(URL)'
 <h2>SPECIFYING REVISION SETS</h2>
 <p> Mercurial supports a functional language for selecting a set of revisions. </p>
 <p> The language supports a number of predicates which are joined by infix operators. Parenthesis can be used for grouping. </p>
-<p> Identifiers such as branch names may need quoting with single or double quotes if they contain characters like <code>&#8211;</code> or if they match one of the predefined predicates. </p>
+<p> Identifiers such as branch names may need quoting with single or double quotes if they contain characters like <code>--</code> or if they match one of the predefined predicates. </p>
 <p> Special characters can be used in quoted identifiers by escaping them, e.g., <code>
 </code> is interpreted as a newline. To prevent them from being interpreted, strings can be prefixed with <code>r</code>, e.g. <code>r&#8217;&#8230;&#8217;</code>. </p>
 <p> There is a single prefix operator:</p>
@@ -2508,7 +2508,7 @@ hg phase -fd 'outgoing(URL)'
 </dd><dt><code>x or y</code></dt>
 <dd>
 <p> The union of changesets in x and y. There are two alternative short forms: <code>x | y</code> and <code>x + y</code>.</p>
-</dd><dt><code>x &#8211; y</code></dt>
+</dd><dt><code>x -- y</code></dt>
 <dd>
 <p> Changesets in x but not in y.</p>
 </dd><dt><code>x^n</code></dt>
@@ -3050,7 +3050,7 @@ $ hg log -r 0 --template &quot;{sub(r'^.*
                                             http :              //[user[:pass]@]host[:port]/[path][#revision]<br/>
                                                    https :      //[user[:pass]@]host[:port]/[path][#revision]<br/>
                                                            ssh: //[user@]host[:port]/[path][#revision]</p>
-<p> Paths in the local filesystem can either point to Mercurial repositories or to bundle files (as created by <code>hg bundle</code>: or <code>hg incoming &#8211;bundle</code>:). See also <code>hg help paths</code>:. </p>
+<p> Paths in the local filesystem can either point to Mercurial repositories or to bundle files (as created by <code>hg bundle</code>: or <code>hg incoming --bundle</code>:). See also <code>hg help paths</code>:. </p>
 <p> An optional identifier after # indicates a particular branch, tag, or changeset to use from the remote repository. See also <code>hg help revisions</code>:. </p>
 <p> Some features, such as pushing to <a rel="nofollow" href="http://:">http://:</a> and <a href="https://:">https://:</a> URLs are only possible if the feature is explicitly enabled on the remote Mercurial server. </p>
 <p> Note that the security of HTTPS URLs depends on proper configuration of web.cacerts. </p>
@@ -3212,7 +3212,7 @@ hg blackbox [OPTION]...
 <p> view the recent repository events </p>
 <p> Options:</p>
 <dl>
-<dt><code>-l, &#8211;limit</code></dt>
+<dt><code>-l, --limit</code></dt>
 <dd> the number of events to show (default: 10)</dd></dl>
 <h3>bugzilla</h3>
 <p> hooks for integrating with the Bugzilla bug tracker </p>
@@ -3384,11 +3384,11 @@ Changeset commit comment. Bug 1234.
 <p> Print the children of the working directory&#8217;s revisions. If a revision is given via -r/&#8211;rev, the children of that revision will be printed. If a file argument is given, revision in which the file was last changed (after the working directory revision or the argument to &#8211;rev if given) is printed. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> show children of the specified revision</dd>
-<dt><code>&#8211;style</code></dt>
+<dt><code>--style</code></dt>
 <dd> display using template map file</dd>
-<dt><code>&#8211;template</code></dt>
+<dt><code>--template</code></dt>
 <dd> display with template</dd></dl>
 <h3>churn</h3>
 <p> command to display statistics about repository history</p>
@@ -3415,25 +3415,25 @@ hg churn -f '%Y' -s
 <p> Such a file may be specified with the &#8211;aliases option, otherwise a .hgchurn file will be looked for in the working directory root. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> count rate for the specified revision or range</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> count rate for revisions matching date spec</dd>
-<dt><code>-t, &#8211;template</code></dt>
+<dt><code>-t, --template</code></dt>
 <dd> template to group changesets (default: {author|email})</dd>
-<dt><code>-f, &#8211;dateformat</code></dt>
+<dt><code>-f, --dateformat</code></dt>
 <dd> strftime-compatible format for grouping by date</dd>
-<dt><code>-c, &#8211;changesets</code></dt>
+<dt><code>-c, --changesets</code></dt>
 <dd> count rate by number of changesets</dd>
-<dt><code>-s, &#8211;sort</code></dt>
+<dt><code>-s, --sort</code></dt>
 <dd> sort by key (default: sort by count)</dd>
-<dt><code>&#8211;diffstat</code></dt>
+<dt><code>--diffstat</code></dt>
 <dd> display added/removed lines separately</dd>
-<dt><code>&#8211;aliases</code></dt>
+<dt><code>--aliases</code></dt>
 <dd> file with email aliases</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd></dl>
 <h3>color</h3>
 <p> colorize output from some commands </p>
@@ -3521,13 +3521,13 @@ mode = terminfo
 <p> If no revision is given, all revisions will be converted. Otherwise, convert will only import up to the named revision (given in a format understood by the source). </p>
 <p> If no destination directory name is specified, it defaults to the basename of the source with <code>-hg</code> appended. If the destination repository doesn&#8217;t exist, it will be created. </p>
 <p> By default, all sources except Mercurial will use &#8211;branchsort. Mercurial uses &#8211;sourcesort to preserve original revision numbers order. Sort modes have the following effects:</p>
-<dt><code>&#8211;branchsort</code></dt>
+<dt><code>--branchsort</code></dt>
 <dd> convert from parent to child revision when possible, which means branches are usually converted one after the other. It generates more compact repositories.</dd>
-<dt><code>&#8211;datesort</code></dt>
+<dt><code>--datesort</code></dt>
 <dd> sort revisions by date. Converted repositories have good-looking changelogs but are often an order of magnitude larger than the same ones generated by &#8211;branchsort.</dd>
-<dt><code>&#8211;sourcesort</code></dt>
+<dt><code>--sourcesort</code></dt>
 <dd> try to preserve source revisions order, only supported by Mercurial sources.</dd>
-<dt><code>&#8211;closesort</code></dt>
+<dt><code>--closesort</code></dt>
 <dd> try to move closed revisions as close as possible to parent branches, only supported by Mercurial sources. </dd>
 <p> If <code>REVMAP</code> isn&#8217;t given, it will be put in a default location (<code>&lt;dest&gt;/.hg/shamap</code> by default). The <code>REVMAP</code> is a simple text file that maps each source commit ID to the destination ID for that revision, like so: </p>
 <pre>
@@ -3558,7 +3558,7 @@ original_branch_name new_branch_name
 </pre>
 <p> where &quot;original_branch_name&quot; is the name of the branch in the source repository, and &quot;new_branch_name&quot; is the name of the branch is the destination repository. No whitespace is allowed in the branch names. This can be used to (for instance) move code in one repository from &quot;default&quot; to a named branch.</dl>
 <h3>Mercurial Source</h3>
-<p> The Mercurial source recognizes the following configuration options, which you can set on the command line with <code>&#8211;config</code>:</p>
+<p> The Mercurial source recognizes the following configuration options, which you can set on the command line with <code>--config</code>:</p>
 <dl>
 <dt><code>convert.hg.ignoreerrors</code></dt>
 <dd> ignore integrity errors when reading. Use it to fix Mercurial repositories with missing revlogs, by converting from and to Mercurial. Default is False.</dd>
@@ -3568,7 +3568,7 @@ original_branch_name new_branch_name
 <dd> convert start revision and its descendants. It takes a hg revision identifier and defaults to 0.</dd></dl>
 <h3>CVS Source</h3>
 <p> CVS source will use a sandbox (i.e. a checked-out copy) from CVS to indicate the starting point of what will be converted. Direct access to the repository files is not needed, unless of course the repository is <code>:local:</code>. The conversion uses the top level directory in the sandbox to find the CVS repository, and then uses CVS rlog commands to find files to convert. This means that unless a filemap is given, all files under the starting directory will be converted, and that any directory reorganization in the CVS sandbox is ignored. </p>
-<p> The following options can be used with <code>&#8211;config</code>:</p>
+<p> The following options can be used with <code>--config</code>:</p>
 <dl>
 <dt><code>convert.cvsps.cache</code></dt>
 <dd> Set to False to disable remote log caching, for testing and debugging purposes. Default is True.</dd>
@@ -3587,7 +3587,7 @@ original_branch_name new_branch_name
 <p> An additional &quot;debugcvsps&quot; Mercurial command allows the builtin changeset merging code to be run without doing a conversion. Its parameters and output are similar to that of cvsps 2.1. Please see the command help for more details.</dl>
 <h3>Subversion Source</h3>
 <p> Subversion source detects classical trunk/branches/tags layouts. By default, the supplied <code><a href="svn://repo/path/">svn://repo/path/</a></code> source URL is converted as a single branch. If <code><a href="svn://repo/path/trunk">svn://repo/path/trunk</a></code> exists it replaces the default branch. If <code><a href="svn://repo/path/branches">svn://repo/path/branches</a></code> exists, its subdirectories are listed as possible branches. If <code><a href="svn://repo/path/tags">svn://repo/path/tags</a></code> exists, it is looked for tags referencing converted branches. Default <code>trunk</code>, <code>branches</code> and <code>tags</code> values can be overridden with following options. Set them to paths relative to the source URL, or leave them blank to disable auto detection. </p>
-<p> The following options can be set with <code>&#8211;config</code>:</p>
+<p> The following options can be set with <code>--config</code>:</p>
 <dl>
 <dt><code>convert.svn.branches</code></dt>
 <dd> specify the directory containing branches. The default is <code>branches</code>.</dd>
@@ -3616,29 +3616,29 @@ original_branch_name new_branch_name
 <dt><code>convert.hg.usebranchnames</code></dt>
 <dd> preserve branch names. The default is True. </dd>
 <p> Options:</p>
-<dt><code>&#8211;authors</code></dt>
+<dt><code>--authors</code></dt>
 <dd> username mapping filename (DEPRECATED, use &#8211;authormap instead)</dd>
-<dt><code>-s, &#8211;source-type</code></dt>
+<dt><code>-s, --source-type</code></dt>
 <dd> source repository type</dd>
-<dt><code>-d, &#8211;dest-type</code></dt>
+<dt><code>-d, --dest-type</code></dt>
 <dd> destination repository type</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> import up to target revision REV</dd>
-<dt><code>-A, &#8211;authormap</code></dt>
+<dt><code>-A, --authormap</code></dt>
 <dd> remap usernames using this file</dd>
-<dt><code>&#8211;filemap</code></dt>
+<dt><code>--filemap</code></dt>
 <dd> remap file names using contents of file</dd>
-<dt><code>&#8211;splicemap</code></dt>
+<dt><code>--splicemap</code></dt>
 <dd> splice synthesized history into place</dd>
-<dt><code>&#8211;branchmap</code></dt>
+<dt><code>--branchmap</code></dt>
 <dd> change branch names while converting</dd>
-<dt><code>&#8211;branchsort</code></dt>
+<dt><code>--branchsort</code></dt>
 <dd> try to sort changesets by branches</dd>
-<dt><code>&#8211;datesort</code></dt>
+<dt><code>--datesort</code></dt>
 <dd> try to sort changesets by date</dd>
-<dt><code>&#8211;sourcesort</code></dt>
+<dt><code>--sourcesort</code></dt>
 <dd> preserve source changesets order</dd>
-<dt><code>&#8211;closesort</code></dt>
+<dt><code>--closesort</code></dt>
 <dd> try to reorder closed revisions</dd></dl>
 <h3>eol</h3>
 <p> automatically manage newlines in repository files </p>
@@ -3713,17 +3713,17 @@ $parent is an alias for $parent1.
 <p> When two revision arguments are given, then changes are shown between those revisions. If only one revision is specified then that revision is compared to the working directory, and, when no revisions are specified, the working directory files are compared to its parent. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-p, &#8211;program</code></dt>
+<dt><code>-p, --program</code></dt>
 <dd> comparison program to run</dd>
-<dt><code>-o, &#8211;option</code></dt>
+<dt><code>-o, --option</code></dt>
 <dd> pass option to comparison program</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> revision</dd>
-<dt><code>-c, &#8211;change</code></dt>
+<dt><code>-c, --change</code></dt>
 <dd> change made by revision</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd></dl>
 <h3>factotum</h3>
 <p> http authentication with factotum </p>
@@ -3755,27 +3755,27 @@ hg fetch [SOURCE]
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> a specific revision you would like to pull</dd>
-<dt><code>-e, &#8211;edit</code></dt>
+<dt><code>-e, --edit</code></dt>
 <dd> edit commit message</dd>
-<dt><code>&#8211;force-editor</code></dt>
+<dt><code>--force-editor</code></dt>
 <dd> edit commit message (DEPRECATED)</dd>
-<dt><code>&#8211;switch-parent</code></dt>
+<dt><code>--switch-parent</code></dt>
 <dd> switch parents when merging</dd>
-<dt><code>-m, &#8211;message</code></dt>
+<dt><code>-m, --message</code></dt>
 <dd> use text as commit message</dd>
-<dt><code>-l, &#8211;logfile</code></dt>
+<dt><code>-l, --logfile</code></dt>
 <dd> read commit message from file</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> record the specified date as commit date</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd> record the specified user as committer</dd>
-<dt><code>-e, &#8211;ssh</code></dt>
+<dt><code>-e, --ssh</code></dt>
 <dd> specify ssh command to use</dd>
-<dt><code>&#8211;remotecmd</code></dt>
+<dt><code>--remotecmd</code></dt>
 <dd> specify hg command to run on the remote side</dd>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd> do not verify server certificate (ignoring web.cacerts config)</dd></dl>
 <h3>gpg</h3>
 <p> commands to sign and verify changesets</p>
@@ -3791,19 +3791,19 @@ hg sigcheck REV
 <p> See <code>hg help dates</code>: for a list of formats valid for -d/&#8211;date. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-l, &#8211;local</code></dt>
+<dt><code>-l, --local</code></dt>
 <dd> make the signature local</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> sign even if the sigfile is modified</dd>
-<dt><code>&#8211;no-commit</code></dt>
+<dt><code>--no-commit</code></dt>
 <dd> do not commit the sigfile after signing</dd>
-<dt><code>-k, &#8211;key</code></dt>
+<dt><code>-k, --key</code></dt>
 <dd> the key id to sign with</dd>
-<dt><code>-m, &#8211;message</code></dt>
+<dt><code>-m, --message</code></dt>
 <dd> commit message</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> record the specified date as commit date</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd> record the specified user as committer</dd></dl>
 <h3>sigs</h3>
 <pre>
@@ -3820,49 +3820,49 @@ hg sigs
 <p> Nodes printed as an @ character are parents of the working directory. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-f, &#8211;follow</code></dt>
+<dt><code>-f, --follow</code></dt>
 <dd> follow changeset history, or file history across copies and renames</dd>
-<dt><code>&#8211;follow-first</code></dt>
+<dt><code>--follow-first</code></dt>
 <dd> only follow the first parent of merge changesets (DEPRECATED)</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> show revisions matching date spec</dd>
-<dt><code>-C, &#8211;copies</code></dt>
+<dt><code>-C, --copies</code></dt>
 <dd> show copied files</dd>
-<dt><code>-k, &#8211;keyword</code></dt>
+<dt><code>-k, --keyword</code></dt>
 <dd> do case-insensitive search for a given text</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> show the specified revision or range</dd>
-<dt><code>&#8211;removed</code></dt>
+<dt><code>--removed</code></dt>
 <dd> include revisions where files were removed</dd>
-<dt><code>-m, &#8211;only-merges</code></dt>
+<dt><code>-m, --only-merges</code></dt>
 <dd> show only merges (DEPRECATED)</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd> revisions committed by user</dd>
-<dt><code>&#8211;only-branch</code></dt>
+<dt><code>--only-branch</code></dt>
 <dd> show only changesets within the given named branch (DEPRECATED)</dd>
-<dt><code>-b, &#8211;branch</code></dt>
+<dt><code>-b, --branch</code></dt>
 <dd> show changesets within the given named branch</dd>
-<dt><code>-P, &#8211;prune</code></dt>
+<dt><code>-P, --prune</code></dt>
 <dd> do not display revision or any of its ancestors</dd>
-<dt><code>-p, &#8211;patch</code></dt>
+<dt><code>-p, --patch</code></dt>
 <dd> show patch</dd>
-<dt><code>-g, &#8211;git</code></dt>
+<dt><code>-g, --git</code></dt>
 <dd> use git extended diff format</dd>
-<dt><code>-l, &#8211;limit</code></dt>
+<dt><code>-l, --limit</code></dt>
 <dd> limit number of changes displayed</dd>
-<dt><code>-M, &#8211;no-merges</code></dt>
+<dt><code>-M, --no-merges</code></dt>
 <dd> do not show merges</dd>
-<dt><code>&#8211;stat</code></dt>
+<dt><code>--stat</code></dt>
 <dd> output diffstat-style summary of changes</dd>
-<dt><code>-G, &#8211;graph</code></dt>
+<dt><code>-G, --graph</code></dt>
 <dd> show the revision DAG</dd>
-<dt><code>&#8211;style</code></dt>
+<dt><code>--style</code></dt>
 <dd> display using template map file</dd>
-<dt><code>&#8211;template</code></dt>
+<dt><code>--template</code></dt>
 <dd> display with template</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd></dl>
 <h3>hgcia</h3>
 <p> hooks for integrating with the CIA.vc notification service </p>
@@ -3918,7 +3918,7 @@ vdiff=vdiff
 <p> start interactive history viewer </p>
 <p> Options:</p>
 <dl>
-<dt><code>-l, &#8211;limit</code></dt>
+<dt><code>-l, --limit</code></dt>
 <dd> limit number of changes displayed</dd></dl>
 <h3>highlight</h3>
 <p> syntax highlighting for hgweb (requires Pygments) </p>
@@ -3992,10 +3992,10 @@ o  1   081603921c3f   2009-04-27 18:04 -0500   durin42
 o  0   d8d2fcd0e319   2009-04-27 18:04 -0500   durin42
      Add alpha
 </pre>
-<p> Note that <code>histedit</code> does <i>not</i> remove any revisions (even its own temporary ones) until after it has completed all the editing operations, so it will probably perform several strip operations when it&#8217;s done. For the above example, it had to run strip twice. Strip can be slow depending on a variety of factors, so you might need to be a little patient. You can choose to keep the original revisions by passing the <code>&#8211;keep</code> flag. </p>
-<p> The <code>edit</code> operation will drop you back to a command prompt, allowing you to edit files freely, or even use <code>hg record</code> to commit some changes as a separate commit. When you&#8217;re done, any remaining uncommitted changes will be committed as well. When done, run <code>hg histedit &#8211;continue</code> to finish this step. You&#8217;ll be prompted for a new commit message, but the default commit message will be the original message for the <code>edit</code> ed revision. </p>
+<p> Note that <code>histedit</code> does <i>not</i> remove any revisions (even its own temporary ones) until after it has completed all the editing operations, so it will probably perform several strip operations when it&#8217;s done. For the above example, it had to run strip twice. Strip can be slow depending on a variety of factors, so you might need to be a little patient. You can choose to keep the original revisions by passing the <code>--keep</code> flag. </p>
+<p> The <code>edit</code> operation will drop you back to a command prompt, allowing you to edit files freely, or even use <code>hg record</code> to commit some changes as a separate commit. When you&#8217;re done, any remaining uncommitted changes will be committed as well. When done, run <code>hg histedit --continue</code> to finish this step. You&#8217;ll be prompted for a new commit message, but the default commit message will be the original message for the <code>edit</code> ed revision. </p>
 <p> The <code>message</code> operation will give you a chance to revise a commit message without changing the contents. It&#8217;s a shortcut for doing <code>edit</code> immediately followed by <i>hg histedit &#8211;continue`</i>. </p>
-<p> If <code>histedit</code> encounters a conflict when moving a revision (while handling <code>pick</code> or <code>fold</code>), it&#8217;ll stop in a similar manner to <code>edit</code> with the difference that it won&#8217;t prompt you for a commit message when done. If you decide at this point that you don&#8217;t like how much work it will be to rearrange history, or that you made a mistake, you can use <code>hg histedit &#8211;abort</code> to abandon the new changes you have made and return to the state before you attempted to edit your history. </p>
+<p> If <code>histedit</code> encounters a conflict when moving a revision (while handling <code>pick</code> or <code>fold</code>), it&#8217;ll stop in a similar manner to <code>edit</code> with the difference that it won&#8217;t prompt you for a commit message when done. If you decide at this point that you don&#8217;t like how much work it will be to rearrange history, or that you made a mistake, you can use <code>hg histedit --abort</code> to abandon the new changes you have made and return to the state before you attempted to edit your history. </p>
 <p> If we clone the histedit-ed example repository above and add four more changes, such that we have the following history: </p>
 <pre>
 @  6[tip]   038383181893   2009-04-27 18:04 -0500   stefan
@@ -4019,7 +4019,7 @@ o  1   081603921c3f   2009-04-27 18:04 -0500   durin42
 o  0   d8d2fcd0e319   2009-04-27 18:04 -0500   durin42
      Add alpha
 </pre>
-<p> If you run <code>hg histedit &#8211;outgoing</code> on the clone then it is the same as running <code>hg histedit 836302820282</code>. If you need plan to push to a repository that Mercurial does not detect to be related to the source repo, you can add a <code>&#8211;force</code> option.</p>
+<p> If you run <code>hg histedit --outgoing</code> on the clone then it is the same as running <code>hg histedit 836302820282</code>. If you need plan to push to a repository that Mercurial does not detect to be related to the source repo, you can add a <code>--force</code> option.</p>
 <h3>Commands</h3>
 <h3>histedit</h3>
 <pre>
@@ -4028,19 +4028,19 @@ hg histedit [PARENT]
 <p> interactively edit changeset history </p>
 <p> Options:</p>
 <dl>
-<dt><code>&#8211;commands</code></dt>
+<dt><code>--commands</code></dt>
 <dd> Read history edits from the specified file.</dd>
-<dt><code>-c, &#8211;continue</code></dt>
+<dt><code>-c, --continue</code></dt>
 <dd> continue an edit already in progress</dd>
-<dt><code>-k, &#8211;keep</code></dt>
+<dt><code>-k, --keep</code></dt>
 <dd> don&#8217;t strip old nodes after edit is complete</dd>
-<dt><code>&#8211;abort</code></dt>
+<dt><code>--abort</code></dt>
 <dd> abort an edit in progress</dd>
-<dt><code>-o, &#8211;outgoing</code></dt>
+<dt><code>-o, --outgoing</code></dt>
 <dd> changesets not found in destination</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> force outgoing even for unrelated repositories</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> first revision to be edited</dd></dl>
 <h3>inotify</h3>
 <p> accelerate status report using Linux&#8217;s inotify service</p>
@@ -4052,13 +4052,13 @@ hg inserve [OPTION]...
 <p> start an inotify server for this repository </p>
 <p> Options:</p>
 <dl>
-<dt><code>-d, &#8211;daemon</code></dt>
+<dt><code>-d, --daemon</code></dt>
 <dd> run server in background</dd>
-<dt><code>&#8211;daemon-pipefds</code></dt>
+<dt><code>--daemon-pipefds</code></dt>
 <dd> used internally by daemon mode</dd>
-<dt><code>-t, &#8211;idle-timeout</code></dt>
+<dt><code>-t, --idle-timeout</code></dt>
 <dd> minutes to sit idle before exiting</dd>
-<dt><code>&#8211;pid-file</code></dt>
+<dt><code>--pid-file</code></dt>
 <dd> name of file to write process ID to</dd></dl>
 <h3>interhg</h3>
 <p> None</p>
@@ -4103,9 +4103,9 @@ hg inserve [OPTION]...
 <p> See <code>hg help templates</code>: for information on templates and filters. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-d, &#8211;default</code></dt>
+<dt><code>-d, --default</code></dt>
 <dd> show default keyword template maps</dd>
-<dt><code>-f, &#8211;rcfile</code></dt>
+<dt><code>-f, --rcfile</code></dt>
 <dd> read maps from rcfile</dd></dl>
 <h3>kwexpand</h3>
 <p>hg kwexpand[OPTION]&#8230;[FILE]&#8230;</p>
@@ -4113,9 +4113,9 @@ hg inserve [OPTION]...
 <p> kwexpand refuses to run if given files contain local changes. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd></dl>
 <h3>kwfiles</h3>
 <p>hg kwfiles[OPTION]&#8230;[FILE]&#8230;</p>
@@ -4131,15 +4131,15 @@ i = ignored (not tracked)
 </pre>
 <p> Options:</p>
 <dl>
-<dt><code>-A, &#8211;all</code></dt>
+<dt><code>-A, --all</code></dt>
 <dd> show keyword status flags of all files</dd>
-<dt><code>-i, &#8211;ignore</code></dt>
+<dt><code>-i, --ignore</code></dt>
 <dd> show files excluded from expansion</dd>
-<dt><code>-u, &#8211;unknown</code></dt>
+<dt><code>-u, --unknown</code></dt>
 <dd> only show unknown (not tracked) files</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd></dl>
 <h3>kwshrink</h3>
 <p>hg kwshrink[OPTION]&#8230;[FILE]&#8230;</p>
@@ -4147,9 +4147,9 @@ i = ignored (not tracked)
 <p> kwshrink refuses to run if given files contain local changes. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd></dl>
 <h3>largefiles</h3>
 <p> track large binary files </p>
@@ -4198,9 +4198,9 @@ hg lfconvert SOURCE DEST [FILE ...]
 <p> Use &#8211;to-normal to convert largefiles back to normal files; after this, the DEST repository can be used without largefiles at all. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-s, &#8211;size</code></dt>
+<dt><code>-s, --size</code></dt>
 <dd> minimum size (MB) for files to be converted as largefiles</dd>
-<dt><code>&#8211;to-normal</code></dt>
+<dt><code>--to-normal</code></dt>
 <dd> convert from a largefiles repo to a normal repo</dd></dl>
 <h3>lfpull</h3>
 <p>hg lfpull &#8211; r REV&#8230;[-e CMD][&#8211;remotecmd CMD][SOURCE]</p>
@@ -4219,13 +4219,13 @@ hg lfpull -r &quot;head() and not closed()&quot;
 hg lfpull -r &quot;branch(default)&quot;
 </pre>
 <p> Options:</p>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> pull largefiles for these revisions</dd>
-<dt><code>-e, &#8211;ssh</code></dt>
+<dt><code>-e, --ssh</code></dt>
 <dd> specify ssh command to use</dd>
-<dt><code>&#8211;remotecmd</code></dt>
+<dt><code>--remotecmd</code></dt>
 <dd> specify hg command to run on the remote side</dd>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd> do not verify server certificate (ignoring web.cacerts config)</dd></dl>
 <h3>mq</h3>
 <p> manage a stack of patches </p>
@@ -4265,56 +4265,56 @@ keepchanges = True
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-1, &#8211;last</code></dt>
+<dt><code>-1, --last</code></dt>
 <dd> show only the preceding applied patch</dd>
-<dt><code>-s, &#8211;summary</code></dt>
+<dt><code>-s, --summary</code></dt>
 <dd> print first line of patch header</dd></dl>
 <h3>qclone</h3>
 <p>hg qclone[OPTION]&#8230; SOURCE[DEST]</p>
 <p> If source is local, destination will have no patches applied. If source is remote, this command can not check if patches are applied in source, so cannot guarantee that patches are not applied in destination. If you clone remote repository, be sure before that it has no patches applied. </p>
 <p> Source patch repository is looked for in &lt;src&gt;/.hg/patches by default. Use -p &lt;url&gt; to change. </p>
-<p> The patch directory must be a nested Mercurial repository, as would be created by <code>hg init &#8211;mq</code>:. </p>
+<p> The patch directory must be a nested Mercurial repository, as would be created by <code>hg init --mq</code>:. </p>
 <p> Return 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>&#8211;pull</code></dt>
+<dt><code>--pull</code></dt>
 <dd> use pull protocol to copy metadata</dd>
-<dt><code>-U, &#8211;noupdate</code></dt>
+<dt><code>-U, --noupdate</code></dt>
 <dd> do not update the new working directories</dd>
-<dt><code>&#8211;uncompressed</code></dt>
+<dt><code>--uncompressed</code></dt>
 <dd> use uncompressed transfer (fast over LAN)</dd>
-<dt><code>-p, &#8211;patches</code></dt>
+<dt><code>-p, --patches</code></dt>
 <dd> location of source patch repository</dd>
-<dt><code>-e, &#8211;ssh</code></dt>
+<dt><code>-e, --ssh</code></dt>
 <dd> specify ssh command to use</dd>
-<dt><code>&#8211;remotecmd</code></dt>
+<dt><code>--remotecmd</code></dt>
 <dd> specify hg command to run on the remote side</dd>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd> do not verify server certificate (ignoring web.cacerts config)</dd></dl>
 <h3>qcommit</h3>
 <p>hg qcommit[OPTION]&#8230;[FILE]&#8230;</p>
-<p> This command is deprecated; use <code>hg commit &#8211;mq</code>: instead. </p>
+<p> This command is deprecated; use <code>hg commit --mq</code>: instead. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-A, &#8211;addremove</code></dt>
+<dt><code>-A, --addremove</code></dt>
 <dd> mark new/missing files as added/removed before committing</dd>
-<dt><code>&#8211;close-branch</code></dt>
+<dt><code>--close-branch</code></dt>
 <dd> mark a branch as closed, hiding it from the branch list</dd>
-<dt><code>&#8211;amend</code></dt>
+<dt><code>--amend</code></dt>
 <dd> amend the parent of the working dir</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd>
-<dt><code>-m, &#8211;message</code></dt>
+<dt><code>-m, --message</code></dt>
 <dd> use text as commit message</dd>
-<dt><code>-l, &#8211;logfile</code></dt>
+<dt><code>-l, --logfile</code></dt>
 <dd> read commit message from file</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> record the specified date as commit date</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd> record the specified user as committer</dd>
-<dt><code>-S, &#8211;subrepos</code></dt>
+<dt><code>-S, --subrepos</code></dt>
 <dd> recurse into subrepositories </dd>
 <p> aliases: qci</dl>
 <h3>qdelete</h3>
@@ -4323,9 +4323,9 @@ keepchanges = True
 <p> To stop managing a patch and move it into permanent history, use the <code>hg qfinish</code>: command. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-k, &#8211;keep</code></dt>
+<dt><code>-k, --keep</code></dt>
 <dd> keep patch file</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> stop managing a revision (DEPRECATED) </dd>
 <p> aliases: qremove qrm</dl>
 <h3>qdiff</h3>
@@ -4335,29 +4335,29 @@ keepchanges = True
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-a, &#8211;text</code></dt>
+<dt><code>-a, --text</code></dt>
 <dd> treat all files as text</dd>
-<dt><code>-g, &#8211;git</code></dt>
+<dt><code>-g, --git</code></dt>
 <dd> use git extended diff format</dd>
-<dt><code>&#8211;nodates</code></dt>
+<dt><code>--nodates</code></dt>
 <dd> omit dates from diff headers</dd>
-<dt><code>-p, &#8211;show-function</code></dt>
+<dt><code>-p, --show-function</code></dt>
 <dd> show which function each change is in</dd>
-<dt><code>&#8211;reverse</code></dt>
+<dt><code>--reverse</code></dt>
 <dd> produce a diff that undoes the changes</dd>
-<dt><code>-w, &#8211;ignore-all-space</code></dt>
+<dt><code>-w, --ignore-all-space</code></dt>
 <dd> ignore white space when comparing lines</dd>
-<dt><code>-b, &#8211;ignore-space-change</code></dt>
+<dt><code>-b, --ignore-space-change</code></dt>
 <dd> ignore changes in the amount of white space</dd>
-<dt><code>-B, &#8211;ignore-blank-lines</code></dt>
+<dt><code>-B, --ignore-blank-lines</code></dt>
 <dd> ignore changes whose lines are all blank</dd>
-<dt><code>-U, &#8211;unified</code></dt>
+<dt><code>-U, --unified</code></dt>
 <dd> number of lines of context to show</dd>
-<dt><code>&#8211;stat</code></dt>
+<dt><code>--stat</code></dt>
 <dd> output diffstat-style summary of changes</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd></dl>
 <h3>qfinish</h3>
 <p>hg qfinish[-a][REV]&#8230;</p>
@@ -4367,7 +4367,7 @@ keepchanges = True
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-a, &#8211;applied</code></dt>
+<dt><code>-a, --applied</code></dt>
 <dd> finish all applied changesets</dd></dl>
 <h3>qfold</h3>
 <p>hg qfold[-e][-k][-m TEXT][-l FILE] PATCH&#8230;</p>
@@ -4376,13 +4376,13 @@ keepchanges = True
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-e, &#8211;edit</code></dt>
+<dt><code>-e, --edit</code></dt>
 <dd> edit patch header</dd>
-<dt><code>-k, &#8211;keep</code></dt>
+<dt><code>-k, --keep</code></dt>
 <dd> keep folded patch files</dd>
-<dt><code>-m, &#8211;message</code></dt>
+<dt><code>-m, --message</code></dt>
 <dd> use text as commit message</dd>
-<dt><code>-l, &#8211;logfile</code></dt>
+<dt><code>-l, --logfile</code></dt>
 <dd> read commit message from file</dd></dl>
 <h3>qgoto</h3>
 <pre>
@@ -4391,11 +4391,11 @@ hg qgoto [OPTION]... PATCH
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>&#8211;keep-changes</code></dt>
+<dt><code>--keep-changes</code></dt>
 <dd> tolerate non-conflicting local changes</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> overwrite any local changes</dd>
-<dt><code>&#8211;no-backup</code></dt>
+<dt><code>--no-backup</code></dt>
 <dd> do not save backup copies of files</dd></dl>
 <h3>qguard</h3>
 <p>hg qguard[-l][-n][PATCH][&#8211;[+GUARD]&#8230;[-GUARD]&#8230;]</p>
@@ -4410,9 +4410,9 @@ hg qguard other.patch -- +2.6.17 -stable
 </pre>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
-<dt><code>-l, &#8211;list</code></dt>
+<dt><code>-l, --list</code></dt>
 <dd> list all patches and guards</dd>
-<dt><code>-n, &#8211;none</code></dt>
+<dt><code>-n, --none</code></dt>
 <dd> drop all guards</dd></dl>
 <h3>qheader</h3>
 <pre>
@@ -4434,27 +4434,27 @@ hg qimport -e existing-patch -n new-name
 <p> Returns 0 if import succeeded. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-e, &#8211;existing</code></dt>
+<dt><code>-e, --existing</code></dt>
 <dd> import file in patch directory</dd>
-<dt><code>-n, &#8211;name</code></dt>
+<dt><code>-n, --name</code></dt>
 <dd> name of patch file</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> overwrite existing files</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> place existing revisions under mq control</dd>
-<dt><code>-g, &#8211;git</code></dt>
+<dt><code>-g, --git</code></dt>
 <dd> use git extended diff format</dd>
-<dt><code>-P, &#8211;push</code></dt>
+<dt><code>-P, --push</code></dt>
 <dd> qpush after importing</dd></dl>
 <h3>qinit</h3>
 <pre>
 hg qinit [-c]
 </pre>
 <p> The queue repository is unversioned by default. If -c/&#8211;create-repo is specified, qinit will create a separate nested repository for patches (qinit -c may also be run later to convert an unversioned patch repository into a versioned one). You can use qcommit to commit changes to this queue repository. </p>
-<p> This command is deprecated. Without -c, it&#8217;s implied by other relevant commands. With -c, use <code>hg init &#8211;mq</code>: instead. </p>
+<p> This command is deprecated. Without -c, it&#8217;s implied by other relevant commands. With -c, use <code>hg init --mq</code>: instead. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-c, &#8211;create-repo</code></dt>
+<dt><code>-c, --create-repo</code></dt>
 <dd> create queue repository</dd></dl>
 <h3>qnew</h3>
 <p>hg qnew[-e][-m TEXT][-l FILE] PATCH[FILE]&#8230;</p>
@@ -4465,27 +4465,27 @@ hg qinit [-c]
 <p> Returns 0 on successful creation of a new patch. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-e, &#8211;edit</code></dt>
+<dt><code>-e, --edit</code></dt>
 <dd> edit commit message</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> import uncommitted changes (DEPRECATED)</dd>
-<dt><code>-g, &#8211;git</code></dt>
+<dt><code>-g, --git</code></dt>
 <dd> use git extended diff format</dd>
-<dt><code>-U, &#8211;currentuser</code></dt>
+<dt><code>-U, --currentuser</code></dt>
 <dd> add &quot;From: &lt;current user&gt;&quot; to patch</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd> add &quot;From: &lt;USER&gt;&quot; to patch</dd>
-<dt><code>-D, &#8211;currentdate</code></dt>
+<dt><code>-D, --currentdate</code></dt>
 <dd> add &quot;Date: &lt;current date&gt;&quot; to patch</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> add &quot;Date: &lt;DATE&gt;&quot; to patch</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd>
-<dt><code>-m, &#8211;message</code></dt>
+<dt><code>-m, --message</code></dt>
 <dd> use text as commit message</dd>
-<dt><code>-l, &#8211;logfile</code></dt>
+<dt><code>-l, --logfile</code></dt>
 <dd> read commit message from file</dd></dl>
 <h3>qnext</h3>
 <pre>
@@ -4494,7 +4494,7 @@ hg qnext [-s]
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-s, &#8211;summary</code></dt>
+<dt><code>-s, --summary</code></dt>
 <dd> print first line of patch header</dd></dl>
 <h3>qpop</h3>
 <p>hg qpop[-a][-f][PATCH | INDEX]</p>
@@ -4503,15 +4503,15 @@ hg qnext [-s]
 <p> Return 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-a, &#8211;all</code></dt>
+<dt><code>-a, --all</code></dt>
 <dd> pop all patches</dd>
-<dt><code>-n, &#8211;name</code></dt>
+<dt><code>-n, --name</code></dt>
 <dd> queue name to pop (DEPRECATED)</dd>
-<dt><code>&#8211;keep-changes</code></dt>
+<dt><code>--keep-changes</code></dt>
 <dd> tolerate non-conflicting local changes</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> forget any local changes to patched files</dd>
-<dt><code>&#8211;no-backup</code></dt>
+<dt><code>--no-backup</code></dt>
 <dd> do not save backup copies of files</dd></dl>
 <h3>qprev</h3>
 <pre>
@@ -4520,7 +4520,7 @@ hg qprev [-s]
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-s, &#8211;summary</code></dt>
+<dt><code>-s, --summary</code></dt>
 <dd> print first line of patch header</dd></dl>
 <h3>qpush</h3>
 <p>hg qpush[-f][-l][-a][&#8211;move][PATCH | INDEX]</p>
@@ -4528,23 +4528,23 @@ hg qprev [-s]
 <p> Return 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>&#8211;keep-changes</code></dt>
+<dt><code>--keep-changes</code></dt>
 <dd> tolerate non-conflicting local changes</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> apply on top of local changes</dd>
-<dt><code>-e, &#8211;exact</code></dt>
+<dt><code>-e, --exact</code></dt>
 <dd> apply the target patch to its recorded parent</dd>
-<dt><code>-l, &#8211;list</code></dt>
+<dt><code>-l, --list</code></dt>
 <dd> list patch name in commit text</dd>
-<dt><code>-a, &#8211;all</code></dt>
+<dt><code>-a, --all</code></dt>
 <dd> apply all patches</dd>
-<dt><code>-m, &#8211;merge</code></dt>
+<dt><code>-m, --merge</code></dt>
 <dd> merge from another queue (DEPRECATED)</dd>
-<dt><code>-n, &#8211;name</code></dt>
+<dt><code>-n, --name</code></dt>
 <dd> merge queue name (DEPRECATED)</dd>
-<dt><code>&#8211;move</code></dt>
+<dt><code>--move</code></dt>
 <dd> reorder patch series and apply only the patch</dd>
-<dt><code>&#8211;no-backup</code></dt>
+<dt><code>--no-backup</code></dt>
 <dd> do not save backup copies of files</dd></dl>
 <h3>qqueue</h3>
 <p>hg qqueue[OPTION][QUEUE]</p>
@@ -4555,17 +4555,17 @@ hg qprev [-s]
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-l, &#8211;list</code></dt>
+<dt><code>-l, --list</code></dt>
 <dd> list all available queues</dd>
-<dt><code>&#8211;active</code></dt>
+<dt><code>--active</code></dt>
 <dd> print name of active queue</dd>
-<dt><code>-c, &#8211;create</code></dt>
+<dt><code>-c, --create</code></dt>
 <dd> create new queue</dd>
-<dt><code>&#8211;rename</code></dt>
+<dt><code>--rename</code></dt>
 <dd> rename active queue</dd>
-<dt><code>&#8211;delete</code></dt>
+<dt><code>--delete</code></dt>
 <dd> delete reference to queue</dd>
-<dt><code>&#8211;purge</code></dt>
+<dt><code>--purge</code></dt>
 <dd> delete queue, and remove patch dir</dd></dl>
 <h3>qrefresh</h3>
 <p>hg qrefresh[-I][-X][-e][-m TEXT][-l FILE][-s][FILE]&#8230;</p>
@@ -4576,27 +4576,27 @@ hg qprev [-s]
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-e, &#8211;edit</code></dt>
+<dt><code>-e, --edit</code></dt>
 <dd> edit commit message</dd>
-<dt><code>-g, &#8211;git</code></dt>
+<dt><code>-g, --git</code></dt>
 <dd> use git extended diff format</dd>
-<dt><code>-s, &#8211;short</code></dt>
+<dt><code>-s, --short</code></dt>
 <dd> refresh only files already in the patch and specified files</dd>
-<dt><code>-U, &#8211;currentuser</code></dt>
+<dt><code>-U, --currentuser</code></dt>
 <dd> add/update author field in patch with current user</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd> add/update author field in patch with given user</dd>
-<dt><code>-D, &#8211;currentdate</code></dt>
+<dt><code>-D, --currentdate</code></dt>
 <dd> add/update date field in patch with current date</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> add/update date field in patch with given date</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd>
-<dt><code>-m, &#8211;message</code></dt>
+<dt><code>-m, --message</code></dt>
 <dd> use text as commit message</dd>
-<dt><code>-l, &#8211;logfile</code></dt>
+<dt><code>-l, --logfile</code></dt>
 <dd> read commit message from file</dd></dl>
 <h3>qrename</h3>
 <pre>
@@ -4610,26 +4610,26 @@ hg qrename PATCH1 [PATCH2]
 <p> This command is deprecated, use <code>hg rebase</code>: instead. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-d, &#8211;delete</code></dt>
+<dt><code>-d, --delete</code></dt>
 <dd> delete save entry</dd>
-<dt><code>-u, &#8211;update</code></dt>
+<dt><code>-u, --update</code></dt>
 <dd> update queue working directory</dd></dl>
 <h3>qsave</h3>
 <p>hg qsave[-m TEXT][-l FILE][-c][-n NAME][-e][-f]</p>
 <p> This command is deprecated, use <code>hg rebase</code>: instead. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-c, &#8211;copy</code></dt>
+<dt><code>-c, --copy</code></dt>
 <dd> copy patch directory</dd>
-<dt><code>-n, &#8211;name</code></dt>
+<dt><code>-n, --name</code></dt>
 <dd> copy directory name</dd>
-<dt><code>-e, &#8211;empty</code></dt>
+<dt><code>-e, --empty</code></dt>
 <dd> clear queue status file</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> force copy</dd>
-<dt><code>-m, &#8211;message</code></dt>
+<dt><code>-m, --message</code></dt>
 <dd> use text as commit message</dd>
-<dt><code>-l, &#8211;logfile</code></dt>
+<dt><code>-l, --logfile</code></dt>
 <dd> read commit message from file</dd></dl>
 <h3>qselect</h3>
 <p>hg qselect[OPTION]&#8230;[GUARD]&#8230;</p>
@@ -4647,13 +4647,13 @@ qselect stable
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-n, &#8211;none</code></dt>
+<dt><code>-n, --none</code></dt>
 <dd> disable all guards</dd>
-<dt><code>-s, &#8211;series</code></dt>
+<dt><code>-s, --series</code></dt>
 <dd> list all guards in series file</dd>
-<dt><code>&#8211;pop</code></dt>
+<dt><code>--pop</code></dt>
 <dd> pop to before first guarded applied patch</dd>
-<dt><code>&#8211;reapply</code></dt>
+<dt><code>--reapply</code></dt>
 <dd> pop, then reapply patches</dd></dl>
 <h3>qseries</h3>
 <pre>
@@ -4662,9 +4662,9 @@ hg qseries [-ms]
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-m, &#8211;missing</code></dt>
+<dt><code>-m, --missing</code></dt>
 <dd> print patches not in series</dd>
-<dt><code>-s, &#8211;summary</code></dt>
+<dt><code>-s, --summary</code></dt>
 <dd> print first line of patch header</dd></dl>
 <h3>qtop</h3>
 <pre>
@@ -4673,16 +4673,16 @@ hg qtop [-s]
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-s, &#8211;summary</code></dt>
+<dt><code>-s, --summary</code></dt>
 <dd> print first line of patch header</dd></dl>
 <h3>qunapplied</h3>
 <p>hg qunapplied[-1][-s][PATCH]</p>
 <p> Returns 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-1, &#8211;first</code></dt>
+<dt><code>-1, --first</code></dt>
 <dd> show only the first patch</dd>
-<dt><code>-s, &#8211;summary</code></dt>
+<dt><code>-s, --summary</code></dt>
 <dd> print first line of patch header</dd></dl>
 <h3>strip</h3>
 <p>hg strip[-k][-f][-n][-B bookmark][-r] REV&#8230;</p>
@@ -4694,21 +4694,21 @@ hg qtop [-s]
 <p> Return 0 on success. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> strip specified revision (optional, can specify revisions without this option)</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> force removal of changesets, discard uncommitted changes (no backup)</dd>
-<dt><code>-b, &#8211;backup</code></dt>
+<dt><code>-b, --backup</code></dt>
 <dd> bundle only changesets with local revision number greater than REV which are not descendants of REV (DEPRECATED)</dd>
-<dt><code>&#8211;no-backup</code></dt>
+<dt><code>--no-backup</code></dt>
 <dd> no backups</dd>
-<dt><code>&#8211;nobackup</code></dt>
+<dt><code>--nobackup</code></dt>
 <dd> no backups (DEPRECATED)</dd>
 <dt><code>-n</code></dt>
 <dd> ignored (DEPRECATED)</dd>
-<dt><code>-k, &#8211;keep</code></dt>
+<dt><code>-k, --keep</code></dt>
 <dd> do not modify working copy during strip</dd>
-<dt><code>-B, &#8211;bookmark</code></dt>
+<dt><code>-B, --bookmark</code></dt>
 <dd> remove revs only reachable from given bookmark</dd></dl>
 <h3>notify</h3>
 <p> hooks for sending email push notifications </p>
@@ -4868,63 +4868,63 @@ hg email -o -m mbox &amp;&amp;    # generate an mbox file ...
 <p> Before using this command, you will need to enable email in your hgrc. See the [email] section in <a href="/docs/linux/man/5-hgrc/">hgrc</a>(5) for details. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-g, &#8211;git</code></dt>
+<dt><code>-g, --git</code></dt>
 <dd> use git extended diff format</dd>
-<dt><code>&#8211;plain</code></dt>
+<dt><code>--plain</code></dt>
 <dd> omit hg patch header</dd>
-<dt><code>-o, &#8211;outgoing</code></dt>
+<dt><code>-o, --outgoing</code></dt>
 <dd> send changes not found in the target repository</dd>
-<dt><code>-b, &#8211;bundle</code></dt>
+<dt><code>-b, --bundle</code></dt>
 <dd> send changes not in target as a binary bundle</dd>
-<dt><code>&#8211;bundlename</code></dt>
+<dt><code>--bundlename</code></dt>
 <dd> name of the bundle attachment file (default: bundle)</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> a revision to send</dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd> run even when remote repository is unrelated (with -b/&#8211;bundle)</dd>
-<dt><code>&#8211;base</code></dt>
+<dt><code>--base</code></dt>
 <dd> a base changeset to specify instead of a destination (with -b/&#8211;bundle)</dd>
-<dt><code>&#8211;intro</code></dt>
+<dt><code>--intro</code></dt>
 <dd> send an introduction email for a single patch</dd>
-<dt><code>&#8211;body</code></dt>
+<dt><code>--body</code></dt>
 <dd> send patches as inline message text (default)</dd>
-<dt><code>-a, &#8211;attach</code></dt>
+<dt><code>-a, --attach</code></dt>
 <dd> send patches as attachments</dd>
-<dt><code>-i, &#8211;inline</code></dt>
+<dt><code>-i, --inline</code></dt>
 <dd> send patches as inline attachments</dd>
-<dt><code>&#8211;bcc</code></dt>
+<dt><code>--bcc</code></dt>
 <dd> email addresses of blind carbon copy recipients</dd>
-<dt><code>-c, &#8211;cc</code></dt>
+<dt><code>-c, --cc</code></dt>
 <dd> email addresses of copy recipients</dd>
-<dt><code>&#8211;confirm</code></dt>
+<dt><code>--confirm</code></dt>
 <dd> ask for confirmation before sending</dd>
-<dt><code>-d, &#8211;diffstat</code></dt>
+<dt><code>-d, --diffstat</code></dt>
 <dd> add diffstat output to messages</dd>
-<dt><code>&#8211;date</code></dt>
+<dt><code>--date</code></dt>
 <dd> use the given date as the sending date</dd>
-<dt><code>&#8211;desc</code></dt>
+<dt><code>--desc</code></dt>
 <dd> use the given file as the series description</dd>
-<dt><code>-f, &#8211;from</code></dt>
+<dt><code>-f, --from</code></dt>
 <dd> email address of sender</dd>
-<dt><code>-n, &#8211;test</code></dt>
+<dt><code>-n, --test</code></dt>
 <dd> print messages that would be sent</dd>
-<dt><code>-m, &#8211;mbox</code></dt>
+<dt><code>-m, --mbox</code></dt>
 <dd> write messages to mbox file instead of sending them</dd>
-<dt><code>&#8211;reply-to</code></dt>
+<dt><code>--reply-to</code></dt>
 <dd> email addresses replies should be sent to</dd>
-<dt><code>-s, &#8211;subject</code></dt>
+<dt><code>-s, --subject</code></dt>
 <dd> subject of first message (intro or single patch)</dd>
-<dt><code>&#8211;in-reply-to</code></dt>
+<dt><code>--in-reply-to</code></dt>
 <dd> message identifier to reply to</dd>
-<dt><code>&#8211;flag</code></dt>
+<dt><code>--flag</code></dt>
 <dd> flags to add in subject prefixes</dd>
-<dt><code>-t, &#8211;to</code></dt>
+<dt><code>-t, --to</code></dt>
 <dd> email addresses of recipients</dd>
-<dt><code>-e, &#8211;ssh</code></dt>
+<dt><code>-e, --ssh</code></dt>
 <dd> specify ssh command to use</dd>
-<dt><code>&#8211;remotecmd</code></dt>
+<dt><code>--remotecmd</code></dt>
 <dd> specify hg command to run on the remote side</dd>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd> do not verify server certificate (ignoring web.cacerts config)</dd></dl>
 <h3>progress</h3>
 <p> show progress bars for some actions </p>
@@ -4966,17 +4966,17 @@ hg email -o -m mbox &amp;&amp;    # generate an mbox file ...
 <p> If directories are given on the command line, only files in these directories are considered. </p>
 <p> Be careful with purge, as you could irreversibly delete some files you forgot to add to the repository. If you only want to print the list of files that this program would delete, use the &#8211;print option. </p>
 <p> Options:</p>
-<dt><code>-a, &#8211;abort-on-err</code></dt>
+<dt><code>-a, --abort-on-err</code></dt>
 <dd> abort if an error occurs</dd>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> purge ignored files too</dd>
-<dt><code>-p, &#8211;print</code></dt>
+<dt><code>-p, --print</code></dt>
 <dd> print filenames instead of deleting them</dd>
-<dt><code>-0, &#8211;print0</code></dt>
+<dt><code>-0, --print0</code></dt>
 <dd> end filenames with NUL, for use with xargs (implies -p/&#8211;print)</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns </dd>
 <p> aliases: clean</dl>
 <h3>rebase</h3>
@@ -4989,46 +4989,46 @@ hg email -o -m mbox &amp;&amp;    # generate an mbox file ...
 <p> Rebase uses repeated merging to graft changesets from one part of history (the source) onto another (the destination). This can be useful for linearizing <i>local</i> changes relative to a master development tree. </p>
 <p> You should not rebase changesets that have already been shared with others. Doing so will force everybody else to perform the same rebase or they will end up with duplicated changesets after pulling in your rebased changesets. </p>
 <p> In its default configuration, Mercurial will prevent you from rebasing published changes. See <code>hg help phases</code>: for details. </p>
-<p> If you don&#8217;t specify a destination changeset (<code>-d/&#8211;dest</code>), rebase uses the tipmost head of the current named branch as the destination. (The destination changeset is not modified by rebasing, but new changesets are added as its descendants.) </p>
-<p> You can specify which changesets to rebase in two ways: as a &quot;source&quot; changeset or as a &quot;base&quot; changeset. Both are shorthand for a topologically related set of changesets (the &quot;source branch&quot;). If you specify source (<code>-s/&#8211;source</code>), rebase will rebase that changeset and all of its descendants onto dest. If you specify base (<code>-b/&#8211;base</code>), rebase will select ancestors of base back to but not including the common ancestor with dest. Thus, <code>-b</code> is less precise but more convenient than <code>-s</code>: you can specify any changeset in the source branch, and rebase will select the whole branch. If you specify neither <code>-s</code> nor <code>-b</code>, rebase uses the parent of the working directory as the base. </p>
-<p> For advanced usage, a third way is available through the <code>&#8211;rev</code> option. It allows you to specify an arbitrary set of changesets to rebase. Descendants of revs you specify with this option are not automatically included in the rebase. </p>
-<p> By default, rebase recreates the changesets in the source branch as descendants of dest and then destroys the originals. Use <code>&#8211;keep</code> to preserve the original source changesets. Some changesets in the source branch (e.g. merges from the destination branch) may be dropped if they no longer contribute any change. </p>
+<p> If you don&#8217;t specify a destination changeset (<code>-d/--dest</code>), rebase uses the tipmost head of the current named branch as the destination. (The destination changeset is not modified by rebasing, but new changesets are added as its descendants.) </p>
+<p> You can specify which changesets to rebase in two ways: as a &quot;source&quot; changeset or as a &quot;base&quot; changeset. Both are shorthand for a topologically related set of changesets (the &quot;source branch&quot;). If you specify source (<code>-s/--source</code>), rebase will rebase that changeset and all of its descendants onto dest. If you specify base (<code>-b/--base</code>), rebase will select ancestors of base back to but not including the common ancestor with dest. Thus, <code>-b</code> is less precise but more convenient than <code>-s</code>: you can specify any changeset in the source branch, and rebase will select the whole branch. If you specify neither <code>-s</code> nor <code>-b</code>, rebase uses the parent of the working directory as the base. </p>
+<p> For advanced usage, a third way is available through the <code>--rev</code> option. It allows you to specify an arbitrary set of changesets to rebase. Descendants of revs you specify with this option are not automatically included in the rebase. </p>
+<p> By default, rebase recreates the changesets in the source branch as descendants of dest and then destroys the originals. Use <code>--keep</code> to preserve the original source changesets. Some changesets in the source branch (e.g. merges from the destination branch) may be dropped if they no longer contribute any change. </p>
 <p> One result of the rules for selecting the destination changeset and source branch is that, unlike <code>merge</code>, rebase will do nothing if you are at the latest (tipmost) head of a named branch with two heads. You need to explicitly specify source and/or destination (or <code>update</code> to the other head, if it&#8217;s the head of the intended source branch). </p>
 <p> If a rebase is interrupted to manually resolve a merge, it can be continued with &#8211;continue/-c or aborted with &#8211;abort/-a. </p>
 <p> Returns 0 on success, 1 if nothing to rebase. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-s, &#8211;source</code></dt>
+<dt><code>-s, --source</code></dt>
 <dd> rebase from the specified changeset</dd>
-<dt><code>-b, &#8211;base</code></dt>
+<dt><code>-b, --base</code></dt>
 <dd> rebase from the base of the specified changeset (up to greatest common ancestor of base and dest)</dd>
-<dt><code>-r, &#8211;rev</code></dt>
+<dt><code>-r, --rev</code></dt>
 <dd> rebase these revisions</dd>
-<dt><code>-d, &#8211;dest</code></dt>
+<dt><code>-d, --dest</code></dt>
 <dd> rebase onto the specified changeset</dd>
-<dt><code>&#8211;collapse</code></dt>
+<dt><code>--collapse</code></dt>
 <dd> collapse the rebased changesets</dd>
-<dt><code>-m, &#8211;message</code></dt>
+<dt><code>-m, --message</code></dt>
 <dd> use text as collapse commit message</dd>
-<dt><code>-e, &#8211;edit</code></dt>
+<dt><code>-e, --edit</code></dt>
 <dd> invoke editor on commit messages</dd>
-<dt><code>-l, &#8211;logfile</code></dt>
+<dt><code>-l, --logfile</code></dt>
 <dd> read collapse commit message from file</dd>
-<dt><code>&#8211;keep</code></dt>
+<dt><code>--keep</code></dt>
 <dd> keep original changesets</dd>
-<dt><code>&#8211;keepbranches</code></dt>
+<dt><code>--keepbranches</code></dt>
 <dd> keep original branch names</dd>
-<dt><code>-D, &#8211;detach</code></dt>
+<dt><code>-D, --detach</code></dt>
 <dd> (DEPRECATED)</dd>
-<dt><code>-t, &#8211;tool</code></dt>
+<dt><code>-t, --tool</code></dt>
 <dd> specify merge tool</dd>
-<dt><code>-c, &#8211;continue</code></dt>
+<dt><code>-c, --continue</code></dt>
 <dd> continue an interrupted rebase</dd>
-<dt><code>-a, &#8211;abort</code></dt>
+<dt><code>-a, --abort</code></dt>
 <dd> abort an interrupted rebase</dd>
-<dt><code>&#8211;style</code></dt>
+<dt><code>--style</code></dt>
 <dd> display using template map file</dd>
-<dt><code>&#8211;template</code></dt>
+<dt><code>--template</code></dt>
 <dd> display with template</dd></dl>
 <h3>record</h3>
 <p> commands to interactively select changes for commit/qrefresh</p>
@@ -5055,31 +5055,31 @@ q - quit, recording no changes
 <p> This command is not available when committing a merge. </p>
 <p> Options:</p>
 <dl>
-<dt><code>-A, &#8211;addremove</code></dt>
+<dt><code>-A, --addremove</code></dt>
 <dd> mark new/missing files as added/removed before committing</dd>
-<dt><code>&#8211;close-branch</code></dt>
+<dt><code>--close-branch</code></dt>
 <dd> mark a branch as closed, hiding it from the branch list</dd>
-<dt><code>&#8211;amend</code></dt>
+<dt><code>--amend</code></dt>
 <dd> amend the parent of the working dir</dd>
-<dt><code>-I, &#8211;include</code></dt>
+<dt><code>-I, --include</code></dt>
 <dd> include names matching the given patterns</dd>
-<dt><code>-X, &#8211;exclude</code></dt>
+<dt><code>-X, --exclude</code></dt>
 <dd> exclude names matching the given patterns</dd>
-<dt><code>-m, &#8211;message</code></dt>
+<dt><code>-m, --message</code></dt>
 <dd> use text as commit message</dd>
-<dt><code>-l, &#8211;logfile</code></dt>
+<dt><code>-l, --logfile</code></dt>
 <dd> read commit message from file</dd>
-<dt><code>-d, &#8211;date</code></dt>
+<dt><code>-d, --date</code></dt>
 <dd> record the specified date as commit date</dd>
-<dt><code>-u, &#8211;user</code></dt>
+<dt><code>-u, --user</code></dt>
 <dd> record the specified user as committer</dd>
-<dt><code>-S, &#8211;subrepos</code></dt>
+<dt><code>-S, --subrepos</code></dt>
 <dd> recurse into subrepositories</dd>
-<dt><code>-w, &#8211;ignore-all-space</code></dt>
+<dt><code>-w, --ignore-all-space</code></dt>
 <dd> ignore white space when comparing lines</dd>
-<dt><code>-b, &#8211;ignore-space-change</code></dt>
+<dt><code>-b, --ignore-space-change</code></dt>
 <dd> ignore changes in the amount of white space</dd>
-<dt><code>-B, &#8211;ignore-blank-lines</code></dt>
+<dt><code>-B, --ignore-blank-lines</code></dt>
 <dd> ignore changes whose lines are all blank</dd></dl>
 <h3>relink</h3>
 <p> recreates hardlinks between repository clones</p>
@@ -5126,7 +5126,7 @@ hg clone py://trunk/
 <dt>Note</dt>
 <dd> using rollback or extensions that destroy/modify history (mq, rebase, etc.) can cause considerable confusion with shared clones. In particular, if two shared clones are both updated to the same changeset, and one of them destroys that changeset with rollback, the other clone will suddenly stop working: all operations will fail with &quot;abort: working directory has unknown parent&quot;. The only known workaround is to use debugsetparents on the broken clone to reset it to a changeset that still exists (e.g. tip). </dd>
 <p> Options:</p>
-<dt><code>-U, &#8211;noupdate</code></dt>
+<dt><code>-U, --noupdate</code></dt>
 <dd> do not create a working copy</dd></dl>
 <h3>unshare</h3>
 <pre>
@@ -5156,29 +5156,29 @@ hg unshare
 hg transplant --branch REV --all
 </pre>
 <p> You can optionally mark selected transplanted changesets as merge changesets. You will not be prompted to transplant any ancestors of a merged transplant, and you can merge descendants of them normally instead of transplanting them. </p>
-<p> Merge changesets may be transplanted directly by specifying the proper parent changeset by calling <code>hg transplant &#8211;parent</code>:. </p>
+<p> Merge changesets may be transplanted directly by specifying the proper parent changeset by calling <code>hg transplant --parent</code>:. </p>
 <p> If no merges or revisions are provided, <code>hg transplant</code>: will start an interactive changeset browser. </p>
-<p> If a changeset application fails, you can fix the merge by hand and then resume where you left off by calling <code>hg transplant &#8211;continue/-c</code>:. </p>
+<p> If a changeset application fails, you can fix the merge by hand and then resume where you left off by calling <code>hg transplant --continue/-c</code>:. </p>
 <p> Options:</p>
-<dt><code>-s, &#8211;source</code></dt>
+<dt><code>-s, --source</code></dt>
 <dd> transplant changesets from REPO</dd>
-<dt><code>-b, &#8211;branch</code></dt>
+<dt><code>-b, --branch</code></dt>
 <dd> use this source changeset as head</dd>
-<dt><code>-a, &#8211;all</code></dt>
+<dt><code>-a, --all</code></dt>
 <dd> pull all changesets up to the &#8211;branch revisions</dd>
-<dt><code>-p, &#8211;prune</code></dt>
+<dt><code>-p, --prune</code></dt>
 <dd> skip over REV</dd>
-<dt><code>-m, &#8211;merge</code></dt>
+<dt><code>-m, --merge</code></dt>
 <dd> merge at REV</dd>
-<dt><code>&#8211;parent</code></dt>
+<dt><code>--parent</code></dt>
 <dd> parent to choose when transplanting merge</dd>
-<dt><code>-e, &#8211;edit</code></dt>
+<dt><code>-e, --edit</code></dt>
 <dd> invoke editor on commit messages</dd>
-<dt><code>&#8211;log</code></dt>
+<dt><code>--log</code></dt>
 <dd> append transplant info to log message</dd>
-<dt><code>-c, &#8211;continue</code></dt>
+<dt><code>-c, --continue</code></dt>
 <dd> continue last transplant session after fixing conflicts</dd>
-<dt><code>&#8211;filter</code></dt>
+<dt><code>--filter</code></dt>
 <dd> filter changesets through command</dd></dl>
 <h3>win32mbcs</h3>
 <p> allow the use of MBCS paths with problematic encodings </p>

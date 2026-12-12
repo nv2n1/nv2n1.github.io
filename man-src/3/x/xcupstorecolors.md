@@ -11,10 +11,10 @@ description: "XcupStoreColors – initialize shareable colormap entries at speci
 <h2>Synopsis</h2>
 <pre><code>cc</code> [ <i>flag</i> ... ] <i>file</i> ... -<code>lXext</code> [ <i>library</i> ... ]
 #include &lt;X11/extensions/Xcup.h&gt;
-<dl COMPACT><dt></dt><dd>Status <code>XcupStoreColors</code>(Display *<i>display</i>, Colormap <i>colormap</i>,
+<dl COMPACT><dd>Status <code>XcupStoreColors</code>(Display *<i>display</i>, Colormap <i>colormap</i>,
 XColor *<i>colors_in_out</i>, int <i>ncolors</i>);
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dd></dl></pre>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dd></dl></pre>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>display</i></dt>

@@ -4,6 +4,7 @@ name: "snd_soc_component_test_bits"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_component_test_bits/"
+description: "snd_soc_component_test_bits - Test register for change"
 ---
 
 snd_soc_component_test_bits - Test register for change
@@ -15,7 +16,7 @@ snd_soc_component_test_bits - Test register for change
 <h2>Arguments</h2>
 
 <i>component</i>
-<dl><dd></dd><dd>component</dd></dl>
+<dl><dd>component</dd></dl>
  
 
  <i>reg</i>

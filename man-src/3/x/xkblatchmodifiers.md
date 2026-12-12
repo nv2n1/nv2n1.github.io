@@ -4,13 +4,14 @@ name: "xkblatchmodifiers"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xkblatchmodifiers/"
+description: "XkbLatchModifiers - Latches and unlatches any of the eight real keyboard modifiers"
 ---
 
 XkbLatchModifiers - Latches and unlatches any of the eight real keyboard modifiers 
 
 <h2>Synopsis</h2><dl COMPACT><dt> <b>Bool XkbLatchModifiers</b> <b>(Display *</b><i>display</i><b>,</b> <b>unsigned int </b><i>device_spec</i><b>,</b> <b>unsigned int </b><i>affect</i><b>,</b> <b>unsigned int </b><i>values</i><b>);</b> 
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl><h2>Arguments</h2><dl COMPACT><dt><i>display</i>
-</dt><dd></dd><dd>connection to the X server
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl><h2>Arguments</h2><dl COMPACT><dt><i>display</i>
+</dt><dd>connection to the X server
 </dd><dt><i>device_spec</i>
 </dt><dd>device ID, or XkbUseCoreKbd
 </dd><dt><i>affect</i>

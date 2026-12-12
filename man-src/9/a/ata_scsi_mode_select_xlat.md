@@ -13,8 +13,7 @@ description: "ata_scsi_mode_select_xlat – Simulate MODE SELECT 6, 10 commands"
 <h2>Arguments</h2>
 <p><i>qc</i></p>
 <dl>
-<dd>
-</dd><dd>Storage for translated ATA taskfile</dd></dl>
+<dd>Storage for translated ATA taskfile</dd></dl>
 <h2>Description</h2>
 <p>Converts a MODE SELECT command to an ATA SET FEATURES taskfile. Assume this is invoked for direct access devices (e.g. disks) only. There should be no block descriptor for other device types. </p>
 <p> LOCKING: spin_lock_irqsave(host lock)</p>

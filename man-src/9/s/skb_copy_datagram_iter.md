@@ -4,6 +4,7 @@ name: "skb_copy_datagram_iter"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_copy_datagram_iter/"
+description: "skb_copy_datagram_iter - Copy a datagram to an iovec iterator."
 ---
 
 skb_copy_datagram_iter - Copy a datagram to an iovec iterator.
@@ -15,7 +16,7 @@ skb_copy_datagram_iter - Copy a datagram to an iovec iterator.
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to copy</dd></dl>
+<dl><dd>buffer to copy</dd></dl>
  
 
  <i>offset</i>

@@ -4,6 +4,7 @@ name: "voice_set_playmode"
 section: "3"
 letter: "v"
 url: "/docs/linux/man/3-voice_set_playmode/"
+description: "voice_set_playmode - Adjusts the loop status of the specified voice. Allegro game programming library."
 ---
 
 voice_set_playmode - Adjusts the loop status of the specified voice. Allegro game programming library.

@@ -14,8 +14,7 @@ description: "ustr-import – ustr string library import tool"
 <dt> <code>ustr-import</code> [&#8211;32|&#8211;64] [-d][d] [-c] [-b x] [-e 1|0] [-s 1|0] section </dt>
 <dl>
 <dt>&#8211;32</dt>
-<dd>
-</dd><dd>If you installed with multilib, this runs the 32 bit varient (and installs the variable multilib build code as ustr-conf.h). </dd>
+<dd>If you installed with multilib, this runs the 32 bit varient (and installs the variable multilib build code as ustr-conf.h). </dd>
 <dt>&#8211;64</dt>
 <dd> If you installed with multilib, this runs the 64 bit varient (and installs the variable multilib build code as ustr-conf.h). </dd>
 <dt>-d</dt>

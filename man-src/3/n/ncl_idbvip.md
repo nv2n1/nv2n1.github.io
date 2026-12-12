@@ -4,6 +4,7 @@ name: "ncl_idbvip"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_idbvip/"
+description: "IDBVIP - produces interpolated values at points (XI(I), YI(I)), I=1,...,NIP. This is useful for filling in missing data points on a grid."
 ---
 
 IDBVIP - produces interpolated values at points (XI(I), YI(I)), I=1,...,NIP. This is useful for filling in missing data points on a grid. 
@@ -16,7 +17,7 @@ IDBVIP - produces interpolated values at points (XI(I), YI(I)), I=1,...,NIP. Thi
  int *iwk, float *wk)
 <h2>Description</h2><dl COMPACT><dt>MD
 </dt><dd>Mode of computation (must be 1, 2, or 3, else an error return occurs.)
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>1
+</dd><dl COMPACT><dl COMPACT><dt>1
 </dt><dd>If this is the first call to this subroutine, or if the value of NDP has been changed from the previous call, or if the contents of the XD or YD arrays have been changed from the previous call.
 </dd><dt>2
 </dt><dd>If the values of NDP and the XD and YD arrays are unchanged from the previous call, but new values for XI, YI are being used. If MD = 2 and NDP has been changed since the previous call to IDBVIP, an error return occurs.

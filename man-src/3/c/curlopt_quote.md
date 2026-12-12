@@ -16,8 +16,7 @@ description: "CURLOPT_QUOTE – (S)FTP commands to run before transfer"
 <p> The set of valid FTP commands depends on the server (see RFC959 for a list of mandatory commands). </p>
 <p> The valid SFTP commands are:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>chgrp group file</dt>
 <dd>The chgrp command sets the group ID of the file named by the file operand to the group ID specified by the group operand. The group operand is a decimal integer group ID.</dd>
 <dt>chmod mode file</dt>

@@ -15,11 +15,11 @@ description: "rmcp_ping – IPMI RMCP Ping program"
 <p> The <code>rmcp_ping</code> program sends an RMCP ping packet onces a second to the destination, printing unique responses it receives. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-p&nbsp;<wbr></code><i>port</i></dt>
+<dt><code>-p&nbsp;</code><i>port</i></dt>
 <dd> Set the destination <i>port</i>. This is the standard RMCP port by default, 623.</dd>
-<dt><code>-t&nbsp;<wbr></code><i>waittime</i></dt>
+<dt><code>-t&nbsp;</code><i>waittime</i></dt>
 <dd> Sets the number of seconds to wait for a response. Ten by default.</dd>
-<dt><code>-s&nbsp;<wbr></code><i>starttag</i></dt>
+<dt><code>-s&nbsp;</code><i>starttag</i></dt>
 <dd> There is an 8-bit tag value in every ping packet (0-254, 255 is reserved), this program will cycle through the values starting at starttag. This is zero by default</dd>
 <dt><code>-d</code></dt>
 <dd> Turns on debugging to standard output.</dd>

@@ -13,30 +13,28 @@ description: "ldns_dnssec_data_chain, ldns_dnssec_data_chain_struct, ldns_dnssec
 <p> #include &lt;stdint.h&gt;<br/>
  #include &lt;stdbool.h&gt; </p>
 <p> #include &lt;ldns/ldns.h&gt; </p>
-<p>&nbsp;<wbr>ldns_dnssec_data_chain_struct(); </p>
+<p>&nbsp;ldns_dnssec_data_chain_struct(); </p>
 <h2>DESCRIPTION</h2>
 <dl>
 <dt> <i>ldns_dnssec_data_chain</i></dt>
-<dd>
-</dd><dd>Chain structure that contains all DNSSEC data needed to<br/>
+<dd>Chain structure that contains all DNSSEC data needed to<br/>
  verify an rrset<br/>
  struct ldns_dnssec_data_chain_struct<br/>
  {<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ldns_rr_list *rrset;</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ldns_rr_list *signatures;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ldns_rr_type parent_type;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ldns_dnssec_data_chain *parent;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ldns_pkt_rcode packet_rcode;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ldns_rr_type packet_qtype;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>bool packet_nodata;</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_rr_list *rrset;</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_rr_list *signatures;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_rr_type parent_type;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_dnssec_data_chain *parent;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_pkt_rcode packet_rcode;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_rr_type packet_qtype;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>bool packet_nodata;</p>
 <p> }; </p>
 <p> typedef struct ldns_dnssec_data_chain_struct ldns_dnssec_data_chain;</dl>
 <dl>
 <dt> <i>ldns_dnssec_data_chain_struct</i>()</dt></dl>
 <dl>
 <dt> <i>ldns_dnssec_trust_tree</i></dt>
-<dd>
-</dd><dd>Tree structure that contains the relation of DNSSEC data,<br/>
+<dd>Tree structure that contains the relation of DNSSEC data,<br/>
  and their cryptographic status. </dd>
 <p> This tree is derived from a data_chain, and can be used<br/>
  to look whether there is a connection between an RRSET<br/>
@@ -45,32 +43,32 @@ description: "ldns_dnssec_data_chain, ldns_dnssec_data_chain_struct, ldns_dnssec
  data_chain when there is still a trust tree derived from<br/>
  that chain. </p>
 <p> Example tree: </p>
-<p>&nbsp;<wbr>key&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>key&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>key </p>
-<p>\&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/ </p>
-<p>&nbsp;<wbr>\&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>\&nbsp;<wbr>&nbsp;<wbr>|&nbsp;<wbr>&nbsp;<wbr>/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>ds </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>| </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>key </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>| </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>key </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>| </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>rr </p>
+<p>&nbsp;key&nbsp;&nbsp;&nbsp;key&nbsp;&nbsp;&nbsp;&nbsp;key </p>
+<p>\&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;/ </p>
+<p>&nbsp;\&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;/ </p>
+<p>&nbsp;&nbsp;\&nbsp;&nbsp;|&nbsp;&nbsp;/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ds </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;key </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;key </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rr </p>
 <p> For each signature there is a parent; if the parent<br/>
  pointer is null, it couldn&#8217;t be found and there was no<br/>
  denial; otherwise is a tree which contains either a<br/>
  DNSKEY, a DS, or a NSEC rr<br/>
  struct ldns_dnssec_trust_tree_struct<br/>
  {<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ldns_rr *rr;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/* the complete rrset this rr was in */</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ldns_rr_list *rrset;</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ldns_dnssec_trust_tree *parents[LDNS_DNSSEC_TRUST_TREE_MAX_PARENTS];</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ldns_status parent_status[LDNS_DNSSEC_TRUST_TREE_MAX_PARENTS];</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/** for debugging, add signatures too (you might want</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> those if they contain errors) */</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ldns_rr *parent_signature[LDNS_DNSSEC_TRUST_TREE_MAX_PARENTS];</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>size_t parent_count;</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_rr *rr;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/* the complete rrset this rr was in */</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_rr_list *rrset;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_dnssec_trust_tree *parents[LDNS_DNSSEC_TRUST_TREE_MAX_PARENTS];</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_status parent_status[LDNS_DNSSEC_TRUST_TREE_MAX_PARENTS];</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/** for debugging, add signatures too (you might want</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> those if they contain errors) */</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_rr *parent_signature[LDNS_DNSSEC_TRUST_TREE_MAX_PARENTS];</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>size_t parent_count;</p>
 <p> }; </p>
 <p> typedef struct ldns_dnssec_trust_tree_struct ldns_dnssec_trust_tree;</dl>
 <h2>AUTHOR</h2>

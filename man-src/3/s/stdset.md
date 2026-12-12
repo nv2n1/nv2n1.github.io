@@ -4,6 +4,7 @@ name: "stdset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdset/"
+description: "std::set<Key,Compare,Allocator>::~set - std::set<Key,Compare,Allocator>::~set"
 ---
 
 std::set&lt;Key,Compare,Allocator&gt;::~set - std::set&lt;Key,Compare,Allocator&gt;::~set

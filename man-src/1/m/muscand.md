@@ -19,13 +19,13 @@ description: "Muscand – File scanner daemon for Museek"
 <dl>
 <dt><code>-c &lt;</code><i>filename</i>&gt;, &#8211;config &lt;<i>filename</i>&gt;</dt>
 <dd> Use a different config file.</dd>
-<dt><code>-b, &#8211;buddy</code></dt>
+<dt><code>-b, --buddy</code></dt>
 <dd> Select Buddy-Only Shares.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display Help, version and exit.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Be verbose while scanning shares.</dd>
-<dt><code>&#8211;no-reload</code></dt>
+<dt><code>--no-reload</code></dt>
 <dd> Don&#8217;t ask museekd to reload the database</dd></dl>
 <h2>EXAMPLE</h2>
 <p> To run this program the standard way type: </p>
@@ -37,19 +37,19 @@ description: "Muscand – File scanner daemon for Museek"
 <h2>FILES</h2>
 <dl>
 <dt>
-&nbsp;<wbr><i>~/.museekd/config.xml</i></dt>
+&nbsp;<i>~/.museekd/config.xml</i></dt>
 <dd> The default location for the <code>museekd</code> config file.</dd>
 <dt>
-&nbsp;<wbr><i>~/.museekd/config.shares</i></dt>
+&nbsp;<i>~/.museekd/config.shares</i></dt>
 <dd> The default location for the Normal shares database.</dd>
 <dt>
-&nbsp;<wbr><i>~/.museekd/config.shares.state</i></dt>
+&nbsp;<i>~/.museekd/config.shares.state</i></dt>
 <dd> The default location for the active Normal shares database.</dd>
 <dt>
-&nbsp;<wbr><i>~/.museekd/config.buddyshares</i></dt>
+&nbsp;<i>~/.museekd/config.buddyshares</i></dt>
 <dd> The default location for the Buddy shares database.</dd>
 <dt>
-&nbsp;<wbr><i>~/.museekd/config.buddyshares.state</i></dt>
+&nbsp;<i>~/.museekd/config.buddyshares.state</i></dt>
 <dd> The default location for the active Buddy shares database&#8217;s.</dd></dl>
 <h2>AUTHORS</h2>
 <p> Hyriand &lt;hyriand [at] thegraveyard.org&gt; </p>

@@ -13,8 +13,7 @@ description: "scsi_get_device_flags – get device specific flags from the dynam
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>scsi_device to get flags for</dd></dl>
+<dd>scsi_device to get flags for</dd></dl>
 <p> <i>vendor</i></p>
 <dl>
 <dd>vendor name</dd></dl>

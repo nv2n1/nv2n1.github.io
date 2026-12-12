@@ -4,6 +4,7 @@ name: "deductionguidesforstdarray"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-deductionguidesforstdarray/"
+description: "deductionguidesforstd::array - deductionguidesforstd::array"
 ---
 
 deductionguidesforstd::array - deductionguidesforstd::array
@@ -18,12 +19,12 @@ The program is ill-formed if (std::is_same_v&lt;T, U&gt; &amp;&amp; ...) is not 
 <h2>Example</h2>// Run this code 
 
  
-&nbsp;<wbr>&nbsp;#include &lt;array&gt; 
-&nbsp;<wbr>&nbsp;int main() 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int const x = 10; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::array a{1, 2, 3, 5, x}; // OK, creates std::array&lt;int, 5&gt; 
+&nbsp;&nbsp;#include &lt;array&gt; 
+&nbsp;&nbsp;int main() 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int const x = 10; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::array a{1, 2, 3, 5, x}; // OK, creates std::array&lt;int, 5&gt; 
 
  
-&nbsp;<wbr>&nbsp;// std::array b{1, 2u}; // Error, all arguments must have same type 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;// std::array b{1, 2u}; // Error, all arguments must have same type 
+&nbsp;&nbsp;}

@@ -4,6 +4,7 @@ name: "wl_global"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-wl_global/"
+description: "wl_global(3) Linux manual page"
 ---
 
 wl_global -

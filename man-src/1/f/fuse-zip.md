@@ -26,7 +26,7 @@ description: "fuse-zip – a FUSE filesystem for zip archives with write support
 <dt><code>-d</code></dt>
 <dd> turn on debugging, also implies -f</dd></dl>
 <p> If you want to specify character set conversion for file names in archive, use the following fusermount options: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>-omodules=iconv,from_code=$charset1,to_code=$charset2 </p>
+<p>&nbsp;&nbsp;-omodules=iconv,from_code=$charset1,to_code=$charset2 </p>
 <p> See FUSE documentation for details.</p>
 <h2>DESCRIPTION</h2>
 <p> <code>fuse-zip</code> is a fuse filesystem, that enables any program to work with a ZIP archive as though it is a plain directory. Unlike KIO or Gnome VFS, it can be used in any application without modifications. </p>
@@ -36,7 +36,7 @@ description: "fuse-zip – a FUSE filesystem for zip archives with write support
 <table>
 <tr VALIGN=top>
 <td>1</td>
-<td>mkdir&nbsp;<wbr>/tmp/zipArchive
+<td>mkdir&nbsp;/tmp/zipArchive
 </td>
 </tr>
 <tr VALIGN=top>

@@ -14,8 +14,7 @@ description: "vpSetLight – set lighting properties"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpSetLight(</code><i>vpc, light_num, property, n0, n1, n2</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>light_num;</i></dd>
 <dd>int <i>property;</i></dd>
 <dd>double <i>n0, n1, n2;</i></dd></dl>

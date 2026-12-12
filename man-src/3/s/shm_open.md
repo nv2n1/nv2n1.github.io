@@ -131,11 +131,11 @@ int shm_unlink(const char *name);</code></pre>
 &quot;, 1);<br/>
     exit(EXIT_SUCCESS);<br/>
 } /* Define a structure that will be imposed on the shared<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;memory object&nbsp;*/ struct shmbuf {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sem_t&nbsp;<wbr>&nbsp;sem1;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;POSIX unnamed semaphore&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sem_t&nbsp;<wbr>&nbsp;sem2;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;POSIX unnamed semaphore&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size_t cnt;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of bytes used in&nbsp;&#8216;buf&#8217;&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;buf[BUF_SIZE];&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Data being transferred&nbsp;*/ };</p>
+&nbsp;&nbsp;&nbsp;memory object&nbsp;*/ struct shmbuf {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sem_t&nbsp;&nbsp;sem1;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;POSIX unnamed semaphore&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;sem_t&nbsp;&nbsp;sem2;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;POSIX unnamed semaphore&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;size_t cnt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of bytes used in&nbsp;&#8216;buf&#8217;&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;buf[BUF_SIZE];&nbsp;&nbsp;&nbsp;/*&nbsp;Data being transferred&nbsp;*/ };</p>
 <h3>Program source: pshm_ucase_bounce.c</h3>
 <p>The &quot;bounce&quot; program creates a new shared memory object with the name given in its command-line argument and sizes the object to match the size of the <i>shmbuf</i> structure defined in the header file. It then maps the object into the process&#8217;s address space, and initializes two POSIX semaphores inside the object to 0. After the &quot;send&quot; program has posted the first of the semaphores, the &quot;bounce&quot; program upper cases the data that has been placed in the memory by the &quot;send&quot; program and then posts the second semaphore to tell the &quot;send&quot; program that it may now access the shared memory. /* pshm_ucase_bounce.c Licensed under GNU General Public License v2 or later.<br/>
                                                         * /<br/>

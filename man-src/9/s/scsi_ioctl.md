@@ -13,8 +13,7 @@ description: "scsi_ioctl – Dispatch ioctl to scsi device"
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>scsi device receiving ioctl</dd></dl>
+<dd>scsi device receiving ioctl</dd></dl>
 <p> <i>cmd</i></p>
 <dl>
 <dd>which ioctl is it</dd></dl>

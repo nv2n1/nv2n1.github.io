@@ -4,6 +4,7 @@ name: "stdfilesystempathrelative_path"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystempathrelative_path/"
+description: "std::filesystem::path::relative_path - std::filesystem::path::relative_path"
 ---
 
 std::filesystem::path::relative_path - std::filesystem::path::relative_path
@@ -41,15 +42,15 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;The current path &quot;C:\Users\abcdef\Local Settings\temp&quot; decomposes into: 
-&nbsp;<wbr>&nbsp;root-path &quot;C:\&quot; 
-&nbsp;<wbr>&nbsp;relative path &quot;Users\abcdef\Local Settings\temp&quot;
+&nbsp;&nbsp;The current path &quot;C:\Users\abcdef\Local Settings\temp&quot; decomposes into: 
+&nbsp;&nbsp;root-path &quot;C:\&quot; 
+&nbsp;&nbsp;relative path &quot;Users\abcdef\Local Settings\temp&quot;
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the root-name of the path, if present 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the root-name of the path, if present 
 root_name <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the root directory of the path, if present 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the root directory of the path, if present 
 root_directory <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the root path of the path, if present 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the root path of the path, if present 
 root_path <i>(public member function)</i> 

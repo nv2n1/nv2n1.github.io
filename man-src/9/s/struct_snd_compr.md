@@ -4,6 +4,7 @@ name: "struct_snd_compr"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_snd_compr/"
+description: "struct_snd_compr -"
 ---
 
 struct_snd_compr -

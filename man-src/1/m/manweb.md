@@ -44,24 +44,24 @@ manweb cp
 <dl>
 <dt>&bull;</dt>
 <dd>
-<p>&nbsp;<wbr>You can access documentation that is on the worldwide web instead of<br/>
-&nbsp;<wbr>having locally installed copies.&nbsp;<wbr>&nbsp;<wbr>This saves installation work and gets<br/>
-&nbsp;<wbr>you more current documentation. </p>
+<p>&nbsp;You can access documentation that is on the worldwide web instead of<br/>
+&nbsp;having locally installed copies.&nbsp;&nbsp;This saves installation work and gets<br/>
+&nbsp;you more current documentation. </p>
 </dd><dt>&bull;</dt>
 <dd>
-<p>&nbsp;<wbr>Documentation can be in HTML, which is more widely known, more widely<br/>
-&nbsp;<wbr>useful, and more expressive than the nroff/troff format used by<br/>
-&nbsp;<wbr><code>man</code>. </p>
+<p>&nbsp;Documentation can be in HTML, which is more widely known, more widely<br/>
+&nbsp;useful, and more expressive than the nroff/troff format used by<br/>
+&nbsp;<code>man</code>. </p>
 </dd><dt>&bull;</dt>
 <dd>
-<p>&nbsp;<wbr><code>manweb</code>&nbsp;<wbr>puts your topics in a tree for multilevel documentation.<br/>
-&nbsp;<wbr><code>man</code>&nbsp;<wbr>is intended for a single level of documentation.&nbsp;<wbr>&nbsp;<wbr>For<br/>
-&nbsp;<wbr>example, you can have a man page for each shell command, but not for<br/>
-&nbsp;<wbr>the subcommands of a shell command.&nbsp;<wbr>&nbsp;<wbr>And you cannot properly have<br/>
-&nbsp;<wbr>man pages for the members of multiple subroutine libraries. </p>
+<p>&nbsp;<code>manweb</code>&nbsp;puts your topics in a tree for multilevel documentation.<br/>
+&nbsp;<code>man</code>&nbsp;is intended for a single level of documentation.&nbsp;&nbsp;For<br/>
+&nbsp;example, you can have a man page for each shell command, but not for<br/>
+&nbsp;the subcommands of a shell command.&nbsp;&nbsp;And you cannot properly have<br/>
+&nbsp;man pages for the members of multiple subroutine libraries. </p>
 </dd><dt>&bull;</dt>
 <dd>
-<p>&nbsp;<wbr>Documentation can be hyperlinked. </p>
+<p>&nbsp;Documentation can be hyperlinked. </p>
 </dd></dl>
 <p> Web servers need not be involved &#8212; the documentation can be in local files. Graphics need not be involved &#8212; the <code>lynx</code> browser works fine in the same kind of terminals in which <code>man</code> works. </p>
 <p> <code>manweb</code> finds the documentation you specify and calls a web browser of your choice to display it. The documentation <code>manweb</code> finds can be either an HTML file on your system, in which case, <code>manweb</code> gives a <code>file:</code> URL to your browser, or an explicit URL. That explicit URL might be an <code>http:</code> URL referring to an HTML file on a web server somewhere, or anything else your browser understands. </p>
@@ -76,67 +76,67 @@ manweb cp
 <dt>&bull;</dt>
 <dd>
 <p> If <code>manweb</code> finds a file named <i>maintopic</i><code>.html</code><br/>
-&nbsp;<wbr>in the web directory, the URL&nbsp;<wbr><code>manweb</code>&nbsp;<wbr>passes to the<br/>
-&nbsp;<wbr>browser is just a&nbsp;<wbr><code>file:</code>&nbsp;<wbr>URL that specifies that .html<br/>
-&nbsp;<wbr>file. </p>
+&nbsp;in the web directory, the URL&nbsp;<code>manweb</code>&nbsp;passes to the<br/>
+&nbsp;browser is just a&nbsp;<code>file:</code>&nbsp;URL that specifies that .html<br/>
+&nbsp;file. </p>
 </dd><dt>&bull;</dt>
 <dd>
 <p> If there&#8217;s no .html file, but there is a file named<br/>
-&nbsp;<wbr><i>maintopic</i><code>.url</code>, the contents of the first line of<br/>
-&nbsp;<wbr>that .url file is what&nbsp;<wbr><code>manweb</code>&nbsp;<wbr>passes to the browser.&nbsp;<wbr>&nbsp;<wbr>It<br/>
-&nbsp;<wbr>doesn&#8217;t interpret the contents at all.&nbsp;<wbr>&nbsp;<wbr>If it&#8217;s garbage, the<br/>
-&nbsp;<wbr>browser chokes on it. </p>
+&nbsp;<i>maintopic</i><code>.url</code>, the contents of the first line of<br/>
+&nbsp;that .url file is what&nbsp;<code>manweb</code>&nbsp;passes to the browser.&nbsp;&nbsp;It<br/>
+&nbsp;doesn&#8217;t interpret the contents at all.&nbsp;&nbsp;If it&#8217;s garbage, the<br/>
+&nbsp;browser chokes on it. </p>
 </dd><dt>&bull;</dt>
 <dd>
 <p> If there&#8217;s neither a .html nor a .url file, but there is a<br/>
-&nbsp;<wbr>directory named&nbsp;<wbr><i>maintopic</i>,&nbsp;<wbr><code>manweb</code>&nbsp;<wbr>looks in the<br/>
-&nbsp;<wbr>directory for a file named&nbsp;<wbr><i>index.html</i>.&nbsp;<wbr>&nbsp;<wbr>If there is one,<br/>
-&nbsp;<wbr><code>manweb</code>&nbsp;<wbr>passes a&nbsp;<wbr><code>file:</code>&nbsp;<wbr>URL specifying that<br/>
-&nbsp;<wbr>index.html file to the browser.&nbsp;<wbr>&nbsp;<wbr>If there&#8217;s no<br/>
-&nbsp;<wbr><i>index.html</i>,&nbsp;<wbr><code>manweb</code>&nbsp;<wbr>uses a&nbsp;<wbr><code>file:</code>&nbsp;<wbr>URL that<br/>
-&nbsp;<wbr>specifies the directory itself. </p>
+&nbsp;directory named&nbsp;<i>maintopic</i>,&nbsp;<code>manweb</code>&nbsp;looks in the<br/>
+&nbsp;directory for a file named&nbsp;<i>index.html</i>.&nbsp;&nbsp;If there is one,<br/>
+&nbsp;<code>manweb</code>&nbsp;passes a&nbsp;<code>file:</code>&nbsp;URL specifying that<br/>
+&nbsp;index.html file to the browser.&nbsp;&nbsp;If there&#8217;s no<br/>
+&nbsp;<i>index.html</i>,&nbsp;<code>manweb</code>&nbsp;uses a&nbsp;<code>file:</code>&nbsp;URL that<br/>
+&nbsp;specifies the directory itself. </p>
 </dd><dt>&bull;</dt>
 <dd>
 <p> If <code>manweb</code> doesn&#8217;t find documentation in any of the<br/>
-&nbsp;<wbr>above ways, it searches your executable search path&nbsp;<wbr>(as defined<br/>
-&nbsp;<wbr>by your&nbsp;<wbr><code>PATH</code>&nbsp;<wbr>environment variable)&nbsp;<wbr>for a program named<br/>
-&nbsp;<wbr><i>maintopic</i>.&nbsp;<wbr>&nbsp;<wbr>If it finds one, it looks in the directory<br/>
-&nbsp;<wbr>that contains the program for a file named&nbsp;<wbr><code>doc.url</code>.&nbsp;<wbr>&nbsp;<wbr>If<br/>
-&nbsp;<wbr>it finds one, it appends&nbsp;<wbr><i>maintopic</i><code>.html</code>&nbsp;<wbr>to the<br/>
-&nbsp;<wbr>first line of the file and passes that to the browser.&nbsp;<wbr>&nbsp;<wbr>Unless&nbsp;<wbr><br/>
-&nbsp;<wbr>the first line does&nbsp;<wbr><i>not</i>&nbsp;<wbr>end with a slash &#8212; in that&nbsp;<wbr><br/>
-&nbsp;<wbr>case,&nbsp;<wbr><code>manweb</code>&nbsp;<wbr>passes the first line of the file unmodified<br/>
-&nbsp;<wbr>to the browser.<br/>
-&nbsp;<wbr></dd></dl>
+&nbsp;above ways, it searches your executable search path&nbsp;(as defined<br/>
+&nbsp;by your&nbsp;<code>PATH</code>&nbsp;environment variable)&nbsp;for a program named<br/>
+&nbsp;<i>maintopic</i>.&nbsp;&nbsp;If it finds one, it looks in the directory<br/>
+&nbsp;that contains the program for a file named&nbsp;<code>doc.url</code>.&nbsp;&nbsp;If<br/>
+&nbsp;it finds one, it appends&nbsp;<i>maintopic</i><code>.html</code>&nbsp;to the<br/>
+&nbsp;first line of the file and passes that to the browser.&nbsp;&nbsp;Unless&nbsp;<br/>
+&nbsp;the first line does&nbsp;<i>not</i>&nbsp;end with a slash &#8212; in that&nbsp;<br/>
+&nbsp;case,&nbsp;<code>manweb</code>&nbsp;passes the first line of the file unmodified<br/>
+&nbsp;to the browser.<br/>
+&nbsp;</dd></dl>
 <p> It gets a little more interesting when you have subtopics. Looking at each of the 4 cases above: </p>
 <dl>
 <dt>&bull;</dt>
 <dd>
-<p>&nbsp;<wbr>Where&nbsp;<wbr><i>maintopic</i><code>.html</code>&nbsp;<wbr>exists, subtopics are invalid.<br/>
-&nbsp;<wbr>You get a warning message and the subtopics are ignored. </p>
+<p>&nbsp;Where&nbsp;<i>maintopic</i><code>.html</code>&nbsp;exists, subtopics are invalid.<br/>
+&nbsp;You get a warning message and the subtopics are ignored. </p>
 </dd><dt>&bull;</dt>
 <dd>
-<p>&nbsp;<wbr>Where there&#8217;s no .html file but&nbsp;<wbr><i>maintopic</i><code>.url</code>&nbsp;<wbr>exists,<br/>
-&nbsp;<wbr><code>manweb</code>&nbsp;<wbr>appends the subtopic chain to the URL it gets from the<br/>
-&nbsp;<wbr>.url file as in the following example:&nbsp;<wbr>&nbsp;<wbr>.url file contains<br/>
-&nbsp;<wbr><code><a rel="nofollow" href="http://acme.com/productxyz/">http://acme.com/productxyz/</a></code>&nbsp;<wbr>and subtopics are<br/>
-&nbsp;<wbr><code>create</code>&nbsp;<wbr>and<br/>
-&nbsp;<wbr><code>database</code>.&nbsp;<wbr>&nbsp;<wbr>The URL&nbsp;<wbr><code>manweb</code>&nbsp;<wbr>passes to the browser is<br/>
-&nbsp;<wbr><code><a rel="nofollow" href="http://acme.com/productxyz/create/database.html">http://acme.com/productxyz/create/database.html</a></code>. </p>
+<p>&nbsp;Where there&#8217;s no .html file but&nbsp;<i>maintopic</i><code>.url</code>&nbsp;exists,<br/>
+&nbsp;<code>manweb</code>&nbsp;appends the subtopic chain to the URL it gets from the<br/>
+&nbsp;.url file as in the following example:&nbsp;&nbsp;.url file contains<br/>
+&nbsp;<code><a rel="nofollow" href="http://acme.com/productxyz/">http://acme.com/productxyz/</a></code>&nbsp;and subtopics are<br/>
+&nbsp;<code>create</code>&nbsp;and<br/>
+&nbsp;<code>database</code>.&nbsp;&nbsp;The URL&nbsp;<code>manweb</code>&nbsp;passes to the browser is<br/>
+&nbsp;<code><a rel="nofollow" href="http://acme.com/productxyz/create/database.html">http://acme.com/productxyz/create/database.html</a></code>. </p>
 <p> <code>manweb</code> doesn&#8217;t check that this kind of appendage makes<br/>
-&nbsp;<wbr>any sense for the URL in question, except that if the URL in the<br/>
-&nbsp;<wbr>.url file doesn&#8217;t end with a slash&nbsp;<wbr>(<code>/</code>),&nbsp;<wbr><code>manweb</code><br/>
-&nbsp;<wbr>issues a warning and doesn&#8217;t append anything&nbsp;<wbr>(ignores the subtopics).</p>
+&nbsp;any sense for the URL in question, except that if the URL in the<br/>
+&nbsp;.url file doesn&#8217;t end with a slash&nbsp;(<code>/</code>),&nbsp;<code>manweb</code><br/>
+&nbsp;issues a warning and doesn&#8217;t append anything&nbsp;(ignores the subtopics).</p>
 </dd><dt>&bull;</dt>
 <dd>
-<p>&nbsp;<wbr>Where there&#8217;s neither a .html file nor a .url file, but there&#8217;s a<br/>
-&nbsp;<wbr><i>maintopic</i>&nbsp;<wbr>directory,&nbsp;<wbr><code>manweb</code>&nbsp;<wbr>recurses into that<br/>
-&nbsp;<wbr>directory and begins a whole new search using the first subtopic<br/>
-&nbsp;<wbr>as the main topic and the rest of the subtopics as subtopics of that.</p>
+<p>&nbsp;Where there&#8217;s neither a .html file nor a .url file, but there&#8217;s a<br/>
+&nbsp;<i>maintopic</i>&nbsp;directory,&nbsp;<code>manweb</code>&nbsp;recurses into that<br/>
+&nbsp;directory and begins a whole new search using the first subtopic<br/>
+&nbsp;as the main topic and the rest of the subtopics as subtopics of that.</p>
 </dd><dt>&bull;</dt>
 <dd>
-<p>&nbsp;<wbr>When there are subtopics, the&nbsp;<wbr><code>PATH</code>&nbsp;<wbr>thing doesn&#8217;t make sense,<br/>
-&nbsp;<wbr>so&nbsp;<wbr><code>manweb</code>&nbsp;<wbr>doesn&#8217;t do it. </p>
+<p>&nbsp;When there are subtopics, the&nbsp;<code>PATH</code>&nbsp;thing doesn&#8217;t make sense,<br/>
+&nbsp;so&nbsp;<code>manweb</code>&nbsp;doesn&#8217;t do it. </p>
 <p> If you give subtopics, the <code>PATH</code> thing described above for one topic doesn&#8217;t apply.</dd></dl>
 <p> If you give no parameters at all, <code>manweb</code> generates a URL for the web directory itself as described above for subdirectories. </p>
 <p> The above is simplified by the assumption of a single web directory. In reality, the <code>webdir</code> keyword in the configuration file can specify a chain of web directories. <code>manweb</code> searches each one in turn, doing all the kinds of searches in each web directory before moving on to the next one. </p>
@@ -147,27 +147,27 @@ manweb cp
 <dl>
 <dt>webdir</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>A colon-delimited sequence of directories to search for<br/>
-&nbsp;<wbr>documentation as described above.&nbsp;<wbr>&nbsp;<wbr>If you<br/>
-&nbsp;<wbr>don&#8217;t specify this, the default is&nbsp;<wbr><code>/usr/man/web</code>&nbsp;<wbr>alone.</dd>
+&nbsp;&nbsp;<br/>
+&nbsp;A colon-delimited sequence of directories to search for<br/>
+&nbsp;documentation as described above.&nbsp;&nbsp;If you<br/>
+&nbsp;don&#8217;t specify this, the default is&nbsp;<code>/usr/man/web</code>&nbsp;alone.</dd>
 <dt>browser</dt>
 <dd>
-&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>The file specification&nbsp;<wbr><code>manweb</code>&nbsp;<wbr>of the web browser&nbsp;<wbr><code>manweb</code><br/>
-&nbsp;<wbr>is to invoke<br/>
-&nbsp;<wbr>to display documentation&nbsp;<wbr>(except when it uses&nbsp;<wbr><code>man</code>&nbsp;<wbr>to display<br/>
-&nbsp;<wbr>a conventional man page).<br/>
-&nbsp;<wbr>If the file specification does not include a slash,&nbsp;<wbr><code>manweb</code><br/>
-&nbsp;<wbr>searches for the file in the PATH search path. </dd>
+&nbsp;&nbsp;<br/>
+&nbsp;The file specification&nbsp;<code>manweb</code>&nbsp;of the web browser&nbsp;<code>manweb</code><br/>
+&nbsp;is to invoke<br/>
+&nbsp;to display documentation&nbsp;(except when it uses&nbsp;<code>man</code>&nbsp;to display<br/>
+&nbsp;a conventional man page).<br/>
+&nbsp;If the file specification does not include a slash,&nbsp;<code>manweb</code><br/>
+&nbsp;searches for the file in the PATH search path. </dd>
 <p> If you don&#8217;t specify this, the default is the value of the<br/>
-&nbsp;<wbr><code>BROWSER</code>&nbsp;<wbr>environment variable, and if that is not set,<br/>
-&nbsp;<wbr><code>lynx</code>. </p>
+&nbsp;<code>BROWSER</code>&nbsp;environment variable, and if that is not set,<br/>
+&nbsp;<code>lynx</code>. </p>
 <p> Example: </p>
 <pre>
 # Configuration file for Manweb
 webdir=/usr/share/manweb
 browser=netscape
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 </dl>

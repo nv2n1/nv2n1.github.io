@@ -18,18 +18,17 @@ description: "ginq_marker_type (Inquire marker type) – retrieves the current v
 <dt>marker_type</dt>
 <dd>(Output) &#8211; Returns the current value for the polymarker type as set by default or by a call to gset_marker_type.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>1</dt>
-<dd>&nbsp;<wbr>.&nbsp;<wbr>(dot)</dd>
+<dd>&nbsp;.&nbsp;(dot)</dd>
 <dt>2</dt>
-<dd>&nbsp;<wbr>+&nbsp;<wbr>(plus)</dd>
+<dd>&nbsp;+&nbsp;(plus)</dd>
 <dt>3</dt>
-<dd>&nbsp;<wbr>*&nbsp;<wbr>(asterisk)&nbsp;<wbr>This is the default</dd>
+<dd>&nbsp;*&nbsp;(asterisk)&nbsp;This is the default</dd>
 <dt>4</dt>
-<dd>&nbsp;<wbr>o&nbsp;<wbr>(circle)</dd>
+<dd>&nbsp;o&nbsp;(circle)</dd>
 <dt>5</dt>
-<dd>&nbsp;<wbr>X&nbsp;<wbr>(cross)</dd></dl>
+<dd>&nbsp;X&nbsp;(cross)</dd></dl>
 </dl>
 </dl>
 <h2>Access</h2>

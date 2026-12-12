@@ -14,10 +14,8 @@ description: "memcached_callback_set – libmemcached Documentation"
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
 <dt><code>memcached_callback_t</code></dt>
-<dd>
-</dd><dt><code>memcached_return_t memcached_callback_set(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, <i>memcached_callback_t</i><i>&nbsp;<wbr>flag</i>, const void<i>&nbsp;<wbr>*data</i>)</dt>
-<dd>
-</dd><dt><code>void * memcached_callback_get(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, <i>memcached_callback_t</i><i>&nbsp;<wbr>flag</i>, memcached_return_t<i>&nbsp;<wbr>*error</i>)</dt>
+<dt><code>memcached_return_t memcached_callback_set(memcached_st</code><i>&nbsp;*ptr</i>, <i>memcached_callback_t</i><i>&nbsp;flag</i>, const void<i>&nbsp;*data</i>)</dt>
+<dt><code>void * memcached_callback_get(memcached_st</code><i>&nbsp;*ptr</i>, <i>memcached_callback_t</i><i>&nbsp;flag</i>, memcached_return_t<i>&nbsp;*error</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>
@@ -58,13 +56,12 @@ description: "memcached_callback_set – libmemcached Documentation"
 <p> You must clone the <code>memcached_st</code> in order to make use of it. The value will be stored only if you return <code>MEMCACHED_SUCCESS</code> or <code>MEMCACHED_BUFFERED</code>. Returning <code>MEMCACHED_BUFFERED</code> will cause the object to be buffered and not sent immediatly (if this is the default behavior based on your connection setup this will happen automatically). </p>
 <p> The prototype for this is:</p>
 </dd><dt><code>memcached_return_t (*memcached_trigger_key)(memcached_st *ptr, char *key, size_t key_length, memcached_result_st *result);</code></dt>
-<dd>
-</dd><dt><code>MEMCACHED_CALLBACK_DELETE_TRIGGER</code></dt>
+<dt><code>MEMCACHED_CALLBACK_DELETE_TRIGGER</code></dt>
 <dd>
 <p> This function implements a trigger upon successful deletion of a key. The memcached_st structure will need to be cloned in order to make use of it. </p>
 <p> The prototype for this is:</p>
 </dd><dt><code>typedef memcached_return_t (*memcached_trigger_delete_key)(memcached_st *ptr, char *key, size_t key_length);</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>RETURN</h2>
 <p> <i>memcached_callback_get()</i> return the function or structure that was provided. Upon error, nothing is set, null is returned, and the <code>memcached_return_t</code> argument is set to <code>MEMCACHED_FAILURE</code>. </p>
 <p> <i>memcached_callback_set()</i> returns <code>MEMCACHED_SUCCESS</code> upon successful setting, otherwise <code>MEMCACHED_FAILURE</code> on error.</p>

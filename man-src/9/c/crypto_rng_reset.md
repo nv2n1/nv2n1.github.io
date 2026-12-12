@@ -13,8 +13,7 @@ description: "crypto_rng_reset – re-initialize the RNG"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>cipher handle</dd></dl>
+<dd>cipher handle</dd></dl>
 <p> <i>seed</i></p>
 <dl>
 <dd>seed input data</dd></dl>

@@ -4,11 +4,12 @@ name: "ncl_mapitm"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapitm/"
+description: "MAPITM - Draws lines on a map, masked by a specified area map."
 ---
 
 MAPITM - Draws lines on a map, masked by a specified area map. 
 
-<h2>Synopsis</h2>&nbsp;<wbr>CALL MAPITM&nbsp;<wbr>(RLAT,RLON,IFST,IAMA,XCRA,YCRA,MCRA,IAAI,IAGI, + NOGI,ULPR) 
+<h2>Synopsis</h2>&nbsp;CALL MAPITM&nbsp;(RLAT,RLON,IFST,IAMA,XCRA,YCRA,MCRA,IAAI,IAGI, + NOGI,ULPR) 
 
  CALL MAPIQM (IAMA,XCRA,YCRA,MCRA,IAAI,IAGI,NOGI,ULPR)
 <h2>C-Binding Synopsis</h2>#include &lt;ncarg/ncargC.h&gt; 
@@ -43,7 +44,7 @@ MAPITM - Draws lines on a map, masked by a specified area map.
 
  MAPITM is called like the EZMAP routine MAPIT (which see, above) but has some additional arguments: 
 
-<dl COMPACT><dd>&nbsp;<wbr>CALL MAPITM&nbsp;<wbr>(RLAT,RLON,IFST,IAMA,XCRA,YCRA,MCRA,IAAI,&nbsp;<wbr> 
+<dl COMPACT><dd>&nbsp;CALL MAPITM&nbsp;(RLAT,RLON,IFST,IAMA,XCRA,YCRA,MCRA,IAAI,&nbsp; 
  + IAGI,NOGI,ULPR)</dd></dl>
  
 

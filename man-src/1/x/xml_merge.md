@@ -5,6 +5,7 @@ name: "xml_merge"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xml_merge/"
+description: "xml_merge - merge back XML files split with C<xml_split>"
 ---
 
 <pre>

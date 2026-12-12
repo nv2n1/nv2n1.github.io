@@ -13,8 +13,7 @@ description: "regulator_get_current_limit – get regulator output current"
 <h2>Arguments</h2>
 <p><i>regulator</i></p>
 <dl>
-<dd>
-</dd><dd>regulator source</dd></dl>
+<dd>regulator source</dd></dl>
 <h2>Description</h2>
 <p>This returns the current supplied by the specified current sink in uA.</p>
 <h2>Note</h2>
@@ -25,7 +24,7 @@ description: "regulator_get_current_limit – get regulator output current"
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

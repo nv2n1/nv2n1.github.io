@@ -23,7 +23,7 @@ description: "bak2db.pl – Directory Server perl script for restoring a backup"
 <dd>The Directory Manager DN, or root DN. If not specified, the script will search the server instance configuration for the value.</dd>
 <dt><code>-w</code> <i>password</i></dt>
 <dd>The rootdn password.</dd>
-<dt><code>-w &#8211;</code></dt>
+<dt><code>-w --</code></dt>
 <dd>Prompt for the rootdn password.</dd>
 <dt><code>-j</code> <i>password filename</i></dt>
 <dd>The name of the file that contains the root DN password.</dd>
@@ -42,7 +42,7 @@ description: "bak2db.pl – Directory Server perl script for restoring a backup"
 <dt>bak2db.pl -a /LDAP/backups/20130305/ -D &#8216;cn=directory manager&#8217; -w password -n userRoot -P LDAPS</dt>
 <dd>Note: security must be enabled to use protocol LDAPS. If LDAPS is not available it will default to next strongest/available protocol automatically.</dd>
 <dt>bak2db.pl -a /LDAP/backups/20130305/ -Z instance2 -w password -n example -P LDAPI</dt>
-<dd></dd></dl>
+</dl>
 <h2>Diagnostics</h2>
 <p>Exit status is zero if no errors occur. Errors result in a non-zero exit status and a diagnostic message being written to standard error.</p>
 <h2>Author</h2>

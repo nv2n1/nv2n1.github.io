@@ -754,8 +754,7 @@ description: "XmScale — The Scale widget class"
 <dt><code>XmNeditable</code></dt>
 <dd>Specifies how the Scale scrollbar will react to user input. This resource can be True or False values, as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>True</code></dt>
 <dd>Allows the scrollbar to be sensitive to user input. This is the default value.</dd>
 <dt><code>False</code></dt>
@@ -787,8 +786,7 @@ description: "XmScale — The Scale widget class"
 <dt><code>XmNshowArrows</code></dt>
 <dd>Specifies whether the arrows are displayed and how they are to be displayed. This resource can take the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmEACH_SIDE</code></dt>
 <dd>Indicates that one arrow is displayed on each end of the ScrollBar slider.</dd>
 <dt><code>XmMAX_SIDE</code></dt>
@@ -804,8 +802,7 @@ description: "XmScale — The Scale widget class"
 <dt><code>XmNsliderMark</code></dt>
 <dd>Specifies the shape the slider is to be displayed in. This resource can take the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmETCHED_LINE</code></dt>
 <dd>Specifies the slider as an etched line. This is the default when <code>XmNslidingMode</code> is <code>XmSLIDER</code>.</dd>
 <dt><code>XmNONE</code></dt>
@@ -818,8 +815,7 @@ description: "XmScale — The Scale widget class"
 <dt><code>XmNslidingMode</code></dt>
 <dd>Specifies the mode the slider works in. There are two possible modes:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmSLIDER</code></dt>
 <dd>Allows the slider to move freely between the minimum and maximum ends of the scale. This is the default value.</dd>
 <dt><code>XmTHERMOMETER</code></dt>
@@ -828,8 +824,7 @@ description: "XmScale — The Scale widget class"
 <dt><code>XmNsliderVisual</code></dt>
 <dd>Specifies the color of the slider visual. This resource can take the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmBACKGROUND_COLOR</code></dt>
 <dd>Specifies that the slider visual is in the background color.</dd>
 <dt><code>XmFOREGROUND_COLOR</code></dt>
@@ -1977,8 +1972,7 @@ description: "XmScale — The Scale widget class"
 <dt><i>flags</i></dt>
 <dd>Indicates the status of the conversion. Following are the possible values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCONVERTING_NONE</code></dt>
 <dd>This flag is currently unused.</dd>
 <dt><code>XmCONVERTING_PARTIAL</code></dt>
@@ -1998,8 +1992,7 @@ description: "XmScale — The Scale widget class"
 <dt><i>status</i></dt>
 <dd>An IN/OUT member that specifies the status of the conversion. The initial value is <code>XmCONVERT_DEFAULT</code>. The callback procedure can set this member to one of the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCONVERT_DEFAULT</code></dt>
 <dd>This value means that the widget class conversion procedure, if any, is called after the callback procedures return. If the widget class conversion procedure produces any data, it overwrites the data provided by the callback procedures in the <i>value</i> member.</dd>
 <dt><code>XmCONVERT_MERGE</code></dt>
@@ -2020,14 +2013,14 @@ description: "XmScale — The Scale widget class"
 <h3>Behavior</h3>
 <p>XmScale has the following behavior:</p>
 <dl COMPACT>
-<dt><code>&lt;Btn1Down&gt;</code>&nbsp;<wbr>or&nbsp;<wbr><code>&lt;Btn2Down&gt;</code>:</dt>
+<dt><code>&lt;Btn1Down&gt;</code>&nbsp;or&nbsp;<code>&lt;Btn2Down&gt;</code>:</dt>
 <dd><code>In the region between an end of the Scale and the slider</code>: Moves the slider by one multiple increment in the direction of the end of the Scale and calls the <code>XmNvalueChangedCallback</code> callbacks. If <code>XmNprocessingDirection</code> is <code>XmMAX_ON_RIGHT</code> or <code>XmMAX_ON_BOTTOM</code>, movement toward the right or bottom increments the Scale value, and movement toward the left or top decrements the Scale value. If <code>XmNprocessingDirection</code> is <code>XmMAX_ON_LEFT</code> or <code>XmMAX_ON_TOP</code>, movement toward the right or bottom decrements the Scale value, and movement toward the left or top increments the Scale value. If the button is held down longer than a delay period, the slider is moved again by the same increment and the same callbacks are called.</dd>
 <dd><code>In slider:</code> Activates the interactive dragging of the slider.</dd>
-<dt><code>&lt;Btn2Down&gt;</code>&nbsp;<wbr>in value label:</dt>
+<dt><code>&lt;Btn2Down&gt;</code>&nbsp;in value label:</dt>
 <dd>Drags the contents of the label showing the current slider value. This action sets the <code>XmNconvertProc</code> of the DragContext to a function that calls the <code>XmNconvertCallback</code> procedures, possibly multiple times, for the <code>_MOTIF_DROP</code> selection.</dd>
-<dt><code>&lt;Btn1Motion&gt;</code>&nbsp;<wbr>or&nbsp;<wbr><code>&lt;Btn2Motion&gt;</code>:</dt>
+<dt><code>&lt;Btn1Motion&gt;</code>&nbsp;or&nbsp;<code>&lt;Btn2Motion&gt;</code>:</dt>
 <dd>If the button press occurs within the slider, the subsequent motion events move the slider to the position of the pointer and call the callbacks for <code>XmNdragCallback</code>.</dd>
-<dt><code>&lt;Btn1Up&gt;</code>&nbsp;<wbr>or&nbsp;<wbr><code>&lt;Btn2Up&gt;</code>:</dt>
+<dt><code>&lt;Btn1Up&gt;</code>&nbsp;or&nbsp;<code>&lt;Btn2Up&gt;</code>:</dt>
 <dd>If the button press occurs within the slider and the slider position is changed, the callbacks for <code>XmNvalueChangedCallback</code> are called.</dd>
 <dt><code>&lt;Ctrl&gt;</code><code>&lt;Btn1Down&gt;</code>:</dt>
 <dd><code>In the region between an end of the Scale and the slider</code>: Moves the slider to that end of the Scale and calls the <code>XmNvalueChangedCallback</code> callbacks. If <code>XmNprocessingDirection</code> is <code>XmMAX_ON_RIGHT</code> or <code>XmMAX_ON_BOTTOM</code>, movement toward the right or bottom increments the Scale value, and movement toward the left or top decrements the Scale value. If <code>XmNprocessingDirection</code> is <code>XmMAX_ON_LEFT</code> or <code>XmMAX_ON_TOP</code>, movement toward the right or bottom decrements the Scale value, and movement toward the left or top increments the Scale value.</dd>
@@ -2039,17 +2032,17 @@ description: "XmScale — The Scale widget class"
 <dd>For horizontal Scales, moves the slider one increment to the left and calls the <code>XmNvalueChangedCallback</code> callbacks. If <code>XmNprocessingDirection</code> is <code>XmMAX_ON_LEFT</code>, movement toward the left increments the Scale value. If <code>XmNprocessingDirection</code> is <code>XmMAX_ON_RIGHT</code>, movement toward the left decrements the Scale value.</dd>
 <dt><code>&lt;Key&gt;</code><code>&lt;osfRight&gt;</code>:</dt>
 <dd>For horizontal Scales, moves the slider one increment to the right and calls the <code>XmNvalueChangedCallback</code> callbacks. If <code>XmNprocessingDirection</code> is <code>XmMAX_ON_RIGHT</code>, movement toward the right increments the Scale value. If <code>XmNprocessingDirection</code> is <code>XmMAX_ON_LEFT</code>, movement toward the right decrements the Scale value.</dd>
-<dt><code>&lt;Ctrl&gt;</code><code>&lt;Key&gt;</code><code>&lt;osfUp&gt;</code>&nbsp;<wbr>or&nbsp;<wbr><code>&lt;Key&gt;</code><code>&lt;osfPageUp&gt;</code>:</dt>
+<dt><code>&lt;Ctrl&gt;</code><code>&lt;Key&gt;</code><code>&lt;osfUp&gt;</code>&nbsp;or&nbsp;<code>&lt;Key&gt;</code><code>&lt;osfPageUp&gt;</code>:</dt>
 <dd>For vertical Scales, moves the slider up one multiple increment and calls the <code>XmNvalueChangedCallback</code> callbacks. If <code>XmNprocessingDirection</code> is <code>XmMAX_ON_TOP</code>, movement toward the top increments the Scale value. If <code>XmNprocessingDirection</code> is <code>XmMAX_ON_BOTTOM</code>, movement toward the top decrements the Scale value.</dd>
-<dt><code>&lt;Ctrl&gt;</code><code>&lt;Key&gt;</code><code>&lt;osfDown&gt;</code>&nbsp;<wbr>or&nbsp;<wbr><code>&lt;Key&gt;</code><code>&lt;osfPageDown&gt;</code>:</dt>
+<dt><code>&lt;Ctrl&gt;</code><code>&lt;Key&gt;</code><code>&lt;osfDown&gt;</code>&nbsp;or&nbsp;<code>&lt;Key&gt;</code><code>&lt;osfPageDown&gt;</code>:</dt>
 <dd>For vertical Scales, moves the slider down one multiple increment and calls the <code>XmNvalueChangedCallback</code> callbacks. If <code>XmNprocessingDirection</code> is <code>XmMAX_ON_BOTTOM</code>, movement toward the bottom increments the Scale value. If <code>XmNprocessingDirection</code> is <code>XmMAX_ON_TOP</code>, movement toward the bottom decrements the Scale value.</dd>
-<dt><code>&lt;Ctrl&gt;</code><code>&lt;Key&gt;</code><code>&lt;osfLeft&gt;</code>&nbsp;<wbr>or&nbsp;<wbr><code>&lt;Key&gt;</code><code>&lt;osfPageLeft&gt;</code>:</dt>
+<dt><code>&lt;Ctrl&gt;</code><code>&lt;Key&gt;</code><code>&lt;osfLeft&gt;</code>&nbsp;or&nbsp;<code>&lt;Key&gt;</code><code>&lt;osfPageLeft&gt;</code>:</dt>
 <dd>For horizontal Scales, moves the slider one multiple increment to the left and calls the <code>XmNvalueChangedCallback</code> callbacks. If <code>XmNprocessingDirection</code> is <code>XmMAX_ON_LEFT</code>, movement toward the left increments the Scale value. If <code>XmNprocessingDirection</code> is <code>XmMAX_ON_RIGHT</code>, movement toward the left decrements the Scale value.</dd>
-<dt><code>&lt;Ctrl&gt;</code><code>&lt;Key&gt;</code><code>&lt;osfRight&gt;</code>&nbsp;<wbr>or&nbsp;<wbr><code>&lt;Key&gt;</code><code>&lt;osfPageRight&gt;</code>:</dt>
+<dt><code>&lt;Ctrl&gt;</code><code>&lt;Key&gt;</code><code>&lt;osfRight&gt;</code>&nbsp;or&nbsp;<code>&lt;Key&gt;</code><code>&lt;osfPageRight&gt;</code>:</dt>
 <dd>For horizontal Scales, moves the slider one multiple increment to the right and calls the <code>XmNvalueChangedCallback</code> callbacks. If <code>XmNprocessingDirection</code> is <code>XmMAX_ON_RIGHT</code>, movement toward the right increments the Scale value. If <code>XmNprocessingDirection</code> is <code>XmMAX_ON_LEFT</code>, movement toward the right decrements the Scale value.</dd>
-<dt><code>&lt;Key&gt;</code><code>&lt;osfBeginLine&gt;</code>&nbsp;<wbr>or&nbsp;<wbr><code>&lt;Key&gt;</code><code>&lt;osfBeginData&gt;</code>:</dt>
+<dt><code>&lt;Key&gt;</code><code>&lt;osfBeginLine&gt;</code>&nbsp;or&nbsp;<code>&lt;Key&gt;</code><code>&lt;osfBeginData&gt;</code>:</dt>
 <dd>Moves the slider to the minimum value and calls the <code>XmNvalueChangedCallback</code> callbacks.</dd>
-<dt><code>&lt;Key&gt;</code><code>&lt;osfEndLine&gt;</code>&nbsp;<wbr>or&nbsp;<wbr><code>&lt;Key&gt;</code><code>&lt;osfEndData&gt;</code>:</dt>
+<dt><code>&lt;Key&gt;</code><code>&lt;osfEndLine&gt;</code>&nbsp;or&nbsp;<code>&lt;Key&gt;</code><code>&lt;osfEndData&gt;</code>:</dt>
 <dd>Moves the slider to the maximum value and calls the <code>XmNvalueChangedCallback</code> callbacks.</dd>
 <dt><code>&lt;Key&gt;</code><code>&lt;osfNextField&gt;</code>:</dt>
 <dd>Traverses to the first item in the next tab group. If the current tab group is the last entry in the tab group list, it wraps to the beginning of the tab group list.</dd>

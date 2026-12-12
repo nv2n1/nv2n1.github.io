@@ -23,19 +23,16 @@ description: "dlamch.f –"
  the addition of  A  and  B ,  for use in situations where optimizers
  might hold one of these in a register.
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> LAPACK is a software package provided by Univ. of Tennessee, Univ. of California Berkeley, Univ. of Colorado Denver and NAG Ltd..</dd></dl>
+<dd> LAPACK is a software package provided by Univ. of Tennessee, Univ. of California Berkeley, Univ. of Colorado Denver and NAG Ltd..</dd></dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>A</i> </dd>
+<dd> <i>A</i> </dd>
 <pre>
           A is a DOUBLE PRECISION
 </pre>
@@ -44,21 +41,19 @@ description: "dlamch.f –"
           B is a DOUBLE PRECISION
           The values A and B.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> Definition at line 172 of file dlamch.f.</p>
 <h3>DOUBLE PRECISION function dlamch (characterCMACH)</h3>
 <p> <code>DLAMCH</code> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DLAMCH determines double precision machine parameters.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>CMACH</i> </dd>
+<dd> <i>CMACH</i> </dd>
 <pre>
           Specifies the value to be returned by DLAMCH:
           = 'E' or 'e',   DLAMCH := eps
@@ -83,18 +78,16 @@ description: "dlamch.f –"
           emax  = largest exponent before overflow
           rmax  = overflow threshold  - (base**emax)*(1-eps)
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 64 of file dlamch.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

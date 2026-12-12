@@ -10,7 +10,7 @@ description: "grd2cpt – Make linear or histogram-equalized color palette table
 
 <p> grd2cpt &#8211; Make linear or histogram-equalized color palette table from grid</p>
 <h2>SYNOPSIS</h2>
-<p> <code>grd2cpt</code> <i>grid</i> [ [<code>+</code>]<i>transparency</i> ] [ <i>cpt</i> ] [ [<code>i</code>|<code>o</code>] ] [ <i>nlevels</i> ] [ [<code>R</code>|<code>r</code>|<code>h</code>|<code>c</code> ] [ <i>zlo</i>/<i>zhi</i> ] [ ] [ <i>minlimit/maxlimit</i> ] [ ] [ ] [ [<code>i</code>|<code>o</code>] ] [ <i>region</i> ] [ <i>zstart/zstop/zinc</i> ] [ <code>&#8211;</code>|<code>+</code>|<code>_</code>|<code>=</code> ] [ [<i>level</i>] ] [ ] [ ] </p>
+<p> <code>grd2cpt</code> <i>grid</i> [ [<code>+</code>]<i>transparency</i> ] [ <i>cpt</i> ] [ [<code>i</code>|<code>o</code>] ] [ <i>nlevels</i> ] [ [<code>R</code>|<code>r</code>|<code>h</code>|<code>c</code> ] [ <i>zlo</i>/<i>zhi</i> ] [ ] [ <i>minlimit/maxlimit</i> ] [ ] [ ] [ [<code>i</code>|<code>o</code>] ] [ <i>region</i> ] [ <i>zstart/zstop/zinc</i> ] [ <code>--</code>|<code>+</code>|<code>_</code>|<code>=</code> ] [ [<i>level</i>] ] [ ] [ ] </p>
 <p> <code>Note:</code> No space is allowed between the option flag and the associated arguments.</p>
 <h2>DESCRIPTION</h2>
 <p> <code>grd2cpt</code> reads one or more grid files and writes a color palette (CPT) file to standard output. The CPT file is based on an existing master CPT file of your choice, and the mapping from data value to colors is through the data&#8217;s cumulative distribution function (CDF), so that the colors are histogram equalized. Thus if the grid(s) and the resulting CPT file are used in <code>grdimage</code> with a linear projection, the colors will be uniformly distributed in area on the plot. Let z be the data values in the grid. Define CDF(Z) = (# of z &lt; Z) / (# of z in grid). (NaNs are ignored). These z-values are then normalized to the master CPT file and colors are sampled at the desired intervals. </p>
@@ -49,23 +49,23 @@ description: "grd2cpt – Make linear or histogram-equalized color palette table
 <dd> Specify the region of interest.</dd>
 <dt><code>-S</code><i>zstart/zstop/zinc</i> or <code>-S</code><i>n</i></dt>
 <dd> Set steps in CPT file. Calculate entries in CPT file from <i>zstart</i> to <i>zstop</i> in steps of (<i>zinc</i>). Default chooses arbitrary values by a crazy scheme based on equidistant values for a Gaussian CDF. Use <code>-S</code><i>n</i> to select <i>n</i> points from such a cumulative normal distribution [11].</dd>
-<dt><code>-T</code><code>&#8211;</code>|<code>+</code>|<code>_</code>|<code>=</code></dt>
-<dd> Force the color table to be symmetric about zero (from -R to +R). Append flag to set the range R: <code>&#8211;</code> for R =|zmin|, <code>+</code> for R = |zmax|, <code>_</code> for R = min(|zmin|, |zmax|), or <code>=</code> for R = max(|zmin|, |zmax|).</dd>
+<dt><code>-T</code><code>--</code>|<code>+</code>|<code>_</code>|<code>=</code></dt>
+<dd> Force the color table to be symmetric about zero (from -R to +R). Append flag to set the range R: <code>--</code> for R =|zmin|, <code>+</code> for R = |zmax|, <code>_</code> for R = min(|zmin|, |zmax|), or <code>=</code> for R = max(|zmin|, |zmax|).</dd>
 <dt><code>-V</code></dt>
 <dd> Verbose operation. This will write CDF(Z) estimates to stderr. [Default is silent.]</dd>
 <dt><code>-W</code></dt>
 <dd> Do not interpolate the input color table but pick the output colors starting at the beginning of the map. This is particularly useful in combination with a categorical color table. Cannot be used in combination with <code>-Z</code>.</dd>
 <dt><code>-Z</code></dt>
 <dd> Will create a continuous color palette. [Default is discontinuous, i.e., constant color intervals]</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>GRID FILE FORMATS</h2>
 <p> By default GMT writes out grid as single precision floats in a COARDS-complaint netCDF file format. However, GMT is able to produce grid files in many other commonly used grid file formats and also facilitates so called &quot;packing&quot; of grids, writing out floating point data as 1- or 2-byte integers. To specify the precision, scale and offset, the user should add the suffix <code>=</code><i>id</i>[<code>/</code><i>scale</i><code>/</code><i>offset</i>[<code>/</code><i>nan</i>]], where <i>id</i> is a two-letter identifier of the grid type and precision, and <i>scale</i> and <i>offset</i> are optional scale factor and offset to be applied to all grid values, and <i>nan</i> is the value used to indicate missing data. In case the two characters <i>id</i> is not provided, as in <code>=/</code><i>scale</i> than a <i>id</i><code>=</code><i>nf</i> is assumed. When reading grids, the format is generally automatically recognized. If not, the same suffix can be added to input grid file names. See <code>grdconvert</code> and Section <i>grid-file-format</i> of the GMT Technical Reference and Cookbook for more information. </p>

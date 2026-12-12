@@ -4,6 +4,7 @@ name: "operatorstdgeometric_distribution"
 section: "3"
 letter: "o"
 url: "/docs/linux/man/3-operatorstdgeometric_distribution/"
+description: "operator==,!=(std::geometric_distribution) - operator==,!=(std::geometric_distribution)"
 ---
 
 operator==,!=(std::geometric_distribution) - operator==,!=(std::geometric_distribution)

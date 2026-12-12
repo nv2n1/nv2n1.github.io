@@ -4,6 +4,7 @@ name: "scnprintf"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-scnprintf/"
+description: "scnprintf - Format a string and place it in a buffer"
 ---
 
 scnprintf - Format a string and place it in a buffer
@@ -15,7 +16,7 @@ scnprintf - Format a string and place it in a buffer
 <h2>Arguments</h2>
 
 <i>buf</i>
-<dl><dd></dd><dd>The buffer to place the result into</dd></dl>
+<dl><dd>The buffer to place the result into</dd></dl>
  
 
  <i>size</i>

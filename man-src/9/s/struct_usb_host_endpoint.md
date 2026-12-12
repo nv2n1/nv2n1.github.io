@@ -4,6 +4,7 @@ name: "struct_usb_host_endpoint"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_usb_host_endpoint/"
+description: "struct_usb_host_endpoint - host-side endpoint descriptor and queue"
 ---
 
 struct_usb_host_endpoint - host-side endpoint descriptor and queue

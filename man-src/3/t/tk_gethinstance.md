@@ -12,7 +12,7 @@ description: "Tk_GetHINSTANCE – retrieve the global application instance handl
 <pre><code>#include &lt;tkPlatDecls.h&gt;</code>
 HINSTANCE
 <code>Tk_GetHINSTANCE</code>()
-<br>
+<br/>
 <hr></pre>
 <h2>Description</h2>
 <p><code>Tk_GetHINSTANCE</code> returns the Windows application instance handle for the Tk application. This function is only available on Windows platforms.</p>

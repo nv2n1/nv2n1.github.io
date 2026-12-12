@@ -40,8 +40,7 @@ description: "makeindex – a general purpose, formatter-independent index proce
 <dt><i>even</i></dt>
 <dd> The starting page is the first even page following the last source page number.</dd></dl>
 </dl>
-<dt>
-</dt><dd> The last source page is obtained by searching backward in the log file for the first instance of a number included within paired square brackets (<code>[</code>&#8230;<code>]</code>). If a page number is missing or the log file is not found, no attempt will be made to set the starting page number. The source log file name is determined by appending the extension <i>.log</i> to the base name of the first input file (<i>idx0</i>).</dd>
+<dd> The last source page is obtained by searching backward in the log file for the first instance of a number included within paired square brackets (<code>[</code>&#8230;<code>]</code>). If a page number is missing or the log file is not found, no attempt will be made to set the starting page number. The source log file name is determined by appending the extension <i>.log</i> to the base name of the first input file (<i>idx0</i>).</dd>
 <dt><code>-q</code></dt>
 <dd> Quiet mode; send no messages to <i>stderr</i>. By default, progress and error messages are sent to <i>stderr</i> as well as to the transcript file.</dd>
 <dt><code>-r</code></dt>
@@ -61,58 +60,47 @@ description: "makeindex – a general purpose, formatter-independent index proce
 <dt><code>actual</code> &lt;char&gt;</dt>
 <dd> &#8216;@&#8217;</dd>
 <dl>
-<dt>
-</dt><dd> Symbol indicating that the next entry is to appear in the output file.</dd></dl>
+<dd> Symbol indicating that the next entry is to appear in the output file.</dd></dl>
 <dt><code>arg_close</code> &lt;char&gt;</dt>
 <dd> &#8216;}&#8217;</dd>
 <dl>
-<dt>
-</dt><dd> Closing delimiter for the index entry argument.</dd></dl>
+<dd> Closing delimiter for the index entry argument.</dd></dl>
 <dt><code>arg_open</code> &lt;char&gt;</dt>
 <dd> &#8216;{&#8216;</dd>
 <dl>
-<dt>
-</dt><dd> Opening delimiter for the index entry argument.</dd></dl>
+<dd> Opening delimiter for the index entry argument.</dd></dl>
 <dt><code>encap</code> &lt;char&gt;</dt>
 <dd> &#8216;|&#8217;</dd>
 <dl>
-<dt>
-</dt><dd> Symbol indicating that the rest of the argument list is to be used as the encapsulating command for the page number.</dd></dl>
+<dd> Symbol indicating that the rest of the argument list is to be used as the encapsulating command for the page number.</dd></dl>
 <dt><code>escape</code> &lt;char&gt;</dt>
 <dd> &#8216;\&#8217;</dd>
 <dl>
-<dt>
-</dt><dd> Symbol which escapes the following letter, unless its preceding letter is <code>escape</code>. Note: <code>quote</code> is used to escape the letter which immediately follows it, but if it is preceded by <code>escape</code>, it is treated as a ordinary character. These two symbols <i>must</i> be distinct.</dd></dl>
+<dd> Symbol which escapes the following letter, unless its preceding letter is <code>escape</code>. Note: <code>quote</code> is used to escape the letter which immediately follows it, but if it is preceded by <code>escape</code>, it is treated as a ordinary character. These two symbols <i>must</i> be distinct.</dd></dl>
 <dt><code>keyword</code> &lt;string&gt;</dt>
 <dd> &quot;\indexentry&quot;</dd>
 <dl>
-<dt>
-</dt><dd> Command which tells <i>makeindex</i> that its argument is an index entry.</dd></dl>
+<dd> Command which tells <i>makeindex</i> that its argument is an index entry.</dd></dl>
 <dt><code>level</code> &lt;char&gt;</dt>
 <dd> &#8216;!&#8217;</dd>
 <dl>
-<dt>
-</dt><dd> Delimiter denoting a new level of subitem.</dd></dl>
+<dd> Delimiter denoting a new level of subitem.</dd></dl>
 <dt><code>page_compositor</code> &lt;string&gt;</dt>
 <dd> &quot;-&quot;</dd>
 <dl>
-<dt>
-</dt><dd> Delimiter separating parts of a composite page number (see SPECIAL EFFECTS below).</dd></dl>
+<dd> Delimiter separating parts of a composite page number (see SPECIAL EFFECTS below).</dd></dl>
 <dt><code>quote</code> &lt;char&gt;</dt>
 <dd> &#8216;&quot;&#8217;</dd>
 <dl>
-<dt>
-</dt><dd> Note: <code>quote</code> is used to escape the letter which immediately follows it, but if it is preceded by <code>escape</code>, it is treated as a ordinary character. These two symbols <i>must</i> be distinct.</dd></dl>
+<dd> Note: <code>quote</code> is used to escape the letter which immediately follows it, but if it is preceded by <code>escape</code>, it is treated as a ordinary character. These two symbols <i>must</i> be distinct.</dd></dl>
 <dt><code>range_close</code> &lt;char&gt;</dt>
 <dd> &#8216;)&#8217;</dd>
 <dl>
-<dt>
-</dt><dd> Closing delimiter indicating the end of an explicit page range.</dd></dl>
+<dd> Closing delimiter indicating the end of an explicit page range.</dd></dl>
 <dt><code>range_open</code> &lt;char&gt;</dt>
 <dd> &#8216;(&#8216;</dd>
 <dl>
-<dt>
-</dt><dd> Opening delimiter indicating the beginning of an explicit page range.</dd></dl>
+<dd> Opening delimiter indicating the beginning of an explicit page range.</dd></dl>
 </dl>
 <h3>OUTPUT STYLE SPECIFIERS</h3>
 <dl>
@@ -120,200 +108,164 @@ description: "makeindex – a general purpose, formatter-independent index proce
 <dd> &quot;\begin{theindex}
 &quot;</dd>
 <dl>
-<dt>
-</dt><dd> Preamble of output file.</dd></dl>
+<dd> Preamble of output file.</dd></dl>
 <dt><code>postamble</code> &lt;string&gt;</dt>
 <dd> &quot;
 
 \end{theindex}
 &quot;</dd>
 <dl>
-<dt>
-</dt><dd> Postamble of output file.</dd></dl>
+<dd> Postamble of output file.</dd></dl>
 <dt><code>setpage_prefix</code> &lt;string&gt;</dt>
 <dd> &quot;
  \setcounter{page}{&quot;</dd>
 <dl>
-<dt>
-</dt><dd> Prefix of command which sets the starting page number.</dd></dl>
+<dd> Prefix of command which sets the starting page number.</dd></dl>
 <dt><code>setpage_suffix</code> &lt;string&gt;</dt>
 <dd> &quot;}
 &quot;</dd>
 <dl>
-<dt>
-</dt><dd> Suffix of command which sets the starting page number.</dd></dl>
+<dd> Suffix of command which sets the starting page number.</dd></dl>
 <dt><code>group_skip</code> &lt;string&gt;</dt>
 <dd> &quot;
 
  \indexspace
 &quot;</dd>
 <dl>
-<dt>
-</dt><dd> Vertical space to be inserted before a new group begins.</dd></dl>
+<dd> Vertical space to be inserted before a new group begins.</dd></dl>
 <dt><code>headings_flag</code> &lt;string&gt;</dt>
 <dd> 0</dd>
 <dl>
-<dt>
-</dt><dd> Flag indicating treatment of new group headers, which are inserted when before a new group (symbols, numbers, and the 26 letters): positive values cause an uppercase letter to be inserted between prefix and suffix, and negative values cause a lowercase letter to be inserted (default is 0, which produces no header).</dd></dl>
+<dd> Flag indicating treatment of new group headers, which are inserted when before a new group (symbols, numbers, and the 26 letters): positive values cause an uppercase letter to be inserted between prefix and suffix, and negative values cause a lowercase letter to be inserted (default is 0, which produces no header).</dd></dl>
 <dt><code>heading_prefix</code> &lt;string&gt;</dt>
 <dd> &quot;&quot;</dd>
 <dl>
-<dt>
-</dt><dd> Letter heading prefix to be inserted before a new letter begins.</dd></dl>
+<dd> Letter heading prefix to be inserted before a new letter begins.</dd></dl>
 <dt><code>heading_suffix</code> &lt;string&gt;</dt>
 <dd> &quot;&quot;</dd>
 <dl>
-<dt>
-</dt><dd> Letter heading suffix to be inserted when a new letter begins.</dd></dl>
+<dd> Letter heading suffix to be inserted when a new letter begins.</dd></dl>
 <dt><code>symhead_positive</code> &lt;string&gt;</dt>
 <dd> &quot;Symbols&quot;</dd>
 <dl>
-<dt>
-</dt><dd> Heading for symbols to be inserted if <code>headings_flag</code> is positive.</dd></dl>
+<dd> Heading for symbols to be inserted if <code>headings_flag</code> is positive.</dd></dl>
 <dt><code>symhead_negative</code> &lt;string&gt;</dt>
 <dd> &quot;symbols&quot;</dd>
 <dl>
-<dt>
-</dt><dd> Heading for symbols to be inserted if <code>headings_flag</code> is negative.</dd></dl>
+<dd> Heading for symbols to be inserted if <code>headings_flag</code> is negative.</dd></dl>
 <dt><code>numhead_positive</code> &lt;string&gt;</dt>
 <dd> &quot;Numbers&quot;</dd>
 <dl>
-<dt>
-</dt><dd> Heading for numbers to be inserted if <code>headings_flag</code> is positive.</dd></dl>
+<dd> Heading for numbers to be inserted if <code>headings_flag</code> is positive.</dd></dl>
 <dt><code>numhead_negative</code> &lt;string&gt;</dt>
 <dd> &quot;numbers&quot;</dd>
 <dl>
-<dt>
-</dt><dd> Heading for numbers to be inserted if <code>headings_flag</code> is negative.</dd></dl>
+<dd> Heading for numbers to be inserted if <code>headings_flag</code> is negative.</dd></dl>
 <dt><code>item_0</code> &lt;string&gt;</dt>
 <dd> &quot;
  \item &quot;</dd>
 <dl>
-<dt>
-</dt><dd> Command to be inserted between two primary (level 0) items.</dd></dl>
+<dd> Command to be inserted between two primary (level 0) items.</dd></dl>
 <dt><code>item_1</code> &lt;string&gt;</dt>
 <dd> &quot;
  \subitem &quot;</dd>
 <dl>
-<dt>
-</dt><dd> Command to be inserted between two secondary (level 1) items.</dd></dl>
+<dd> Command to be inserted between two secondary (level 1) items.</dd></dl>
 <dt><code>item_2</code> &lt;string&gt;</dt>
 <dd> &quot;
  \subsubitem &quot;</dd>
 <dl>
-<dt>
-</dt><dd> Command to be inserted between two level 2 items.</dd></dl>
+<dd> Command to be inserted between two level 2 items.</dd></dl>
 <dt><code>item_01 &lt;string&gt;</code></dt>
 <dd> &quot;
  \subitem &quot;</dd>
 <dl>
-<dt>
-</dt><dd> Command to be inserted between a level 0 item and a level 1 item.</dd></dl>
+<dd> Command to be inserted between a level 0 item and a level 1 item.</dd></dl>
 <dt><code>item_x1</code> &lt;string&gt;</dt>
 <dd> &quot;
  \subitem &quot;</dd>
 <dl>
-<dt>
-</dt><dd> Command to be inserted between a level 0 item and a level 1 item, where the level 0 item does not have associated page numbers.</dd></dl>
+<dd> Command to be inserted between a level 0 item and a level 1 item, where the level 0 item does not have associated page numbers.</dd></dl>
 <dt><code>item_12</code> &lt;string&gt;</dt>
 <dd> &quot;
  \subsubitem &quot;</dd>
 <dl>
-<dt>
-</dt><dd> Command to be inserted between a level 1 item and a level 2 item.</dd></dl>
+<dd> Command to be inserted between a level 1 item and a level 2 item.</dd></dl>
 <dt><code>item_x2</code> &lt;string&gt;</dt>
 <dd> &quot;
  \subsubitem &quot;</dd>
 <dl>
-<dt>
-</dt><dd> Command to be inserted between a level 1 item and a level 2 item, where the level 1 item does not have associated page numbers.</dd></dl>
+<dd> Command to be inserted between a level 1 item and a level 2 item, where the level 1 item does not have associated page numbers.</dd></dl>
 <dt><code>delim_0</code> &lt;string&gt;</dt>
 <dd> &quot;, &quot;</dd>
 <dl>
-<dt>
-</dt><dd> Delimiter to be inserted between a level 0 key and its first page number (default: comma followed by a blank).</dd></dl>
+<dd> Delimiter to be inserted between a level 0 key and its first page number (default: comma followed by a blank).</dd></dl>
 <dt><code>delim_1</code> &lt;string&gt;</dt>
 <dd> &quot;, &quot;</dd>
 <dl>
-<dt>
-</dt><dd> Delimiter to be inserted between a level 1 key and its first page number (default: comma followed by a blank).</dd></dl>
+<dd> Delimiter to be inserted between a level 1 key and its first page number (default: comma followed by a blank).</dd></dl>
 <dt><code>delim_2</code> &lt;string&gt;</dt>
 <dd> &quot;, &quot;</dd>
 <dl>
-<dt>
-</dt><dd> Delimiter to be inserted between a level 2 key and its first page number (default: comma followed by a blank).</dd></dl>
+<dd> Delimiter to be inserted between a level 2 key and its first page number (default: comma followed by a blank).</dd></dl>
 <dt><code>delim_n</code> &lt;string&gt;</dt>
 <dd> &quot;, &quot;</dd>
 <dl>
-<dt>
-</dt><dd> Delimiter to be inserted between two page numbers for the same key in any level (default: comma followed by a blank).</dd></dl>
+<dd> Delimiter to be inserted between two page numbers for the same key in any level (default: comma followed by a blank).</dd></dl>
 <dt><code>delim_r</code> &lt;string&gt;</dt>
 <dd> &quot;&#8211;&quot;</dd>
 <dl>
-<dt>
-</dt><dd> Delimiter to be inserted between the starting and ending page numbers of a range.</dd></dl>
+<dd> Delimiter to be inserted between the starting and ending page numbers of a range.</dd></dl>
 <dt><code>delim_t</code> &lt;string&gt;</dt>
 <dd> &quot;&quot;</dd>
 <dl>
-<dt>
-</dt><dd> Delimiter to be inserted at the end of a page list. This delimiter has no effect on entries which have no associated page list.</dd></dl>
+<dd> Delimiter to be inserted at the end of a page list. This delimiter has no effect on entries which have no associated page list.</dd></dl>
 <dt><code>encap_prefix</code> &lt;string&gt;</dt>
 <dd> &quot;\&quot;</dd>
 <dl>
-<dt>
-</dt><dd> First part of prefix for the command which encapsulates the page number.</dd></dl>
+<dd> First part of prefix for the command which encapsulates the page number.</dd></dl>
 <dt><code>encap_infix</code> &lt;string&gt;</dt>
 <dd> &quot;{&quot;</dd>
 <dl>
-<dt>
-</dt><dd> Second part of prefix for the command which encapsulates the page number.</dd></dl>
+<dd> Second part of prefix for the command which encapsulates the page number.</dd></dl>
 <dt><code>encap_suffix</code> &lt;string&gt;</dt>
 <dd> &quot;}&quot;.</dd>
 <dl>
-<dt>
-</dt><dd> Suffix for the command which encapsulates the page number.</dd></dl>
+<dd> Suffix for the command which encapsulates the page number.</dd></dl>
 <dt><code>page_precedence</code> &lt;string&gt;</dt>
 <dd> &quot;rnaRA&quot;.</dd>
 <dl>
-<dt>
-</dt><dd> Page type precedence order. The default specifies: lowercase roman, numeric/arabic, lowercase alphabetic, uppercase roman, uppercase alphabetic.</dd></dl>
+<dd> Page type precedence order. The default specifies: lowercase roman, numeric/arabic, lowercase alphabetic, uppercase roman, uppercase alphabetic.</dd></dl>
 <dt><code>line_max</code> &lt;number&gt;</dt>
 <dd> 72</dd>
 <dl>
-<dt>
-</dt><dd> Maximum length of a line in the output, beyond which a line wraps.</dd></dl>
+<dd> Maximum length of a line in the output, beyond which a line wraps.</dd></dl>
 <dt><code>indent_space</code> &lt;string&gt;</dt>
 <dd> &quot;		&quot;</dd>
 <dl>
-<dt>
-</dt><dd> Space to be inserted in front of a wrapped line (default: two tabs).</dd></dl>
+<dd> Space to be inserted in front of a wrapped line (default: two tabs).</dd></dl>
 <dt><code>indent_length</code> &lt;number&gt;</dt>
 <dd> 16</dd>
 <dl>
-<dt>
-</dt><dd> Length of <code>indent_space</code> (default: 16, equivalent to 2 tabs).</dd></dl>
+<dd> Length of <code>indent_space</code> (default: 16, equivalent to 2 tabs).</dd></dl>
 <dt><code>suffix_2p</code> &lt;string&gt;</dt>
 <dd> &quot;&quot;</dd>
 <dl>
-<dt>
-</dt><dd> Delimiter to replace the range delimiter and the second page number of a two page list. When present, it overrides <code>delim_r</code>. Example: &quot;f.&quot;.</dd></dl>
+<dd> Delimiter to replace the range delimiter and the second page number of a two page list. When present, it overrides <code>delim_r</code>. Example: &quot;f.&quot;.</dd></dl>
 <dt><code>suffix_3p</code> &lt;string&gt;</dt>
 <dd> &quot;&quot;</dd>
 <dl>
-<dt>
-</dt><dd> Delimiter to replace the range delimiter and the second page number of a three page list. When present, it overrides <code>delim_r</code> and <code>suffix_mp</code>. Example: &quot;ff.&quot;.</dd></dl>
+<dd> Delimiter to replace the range delimiter and the second page number of a three page list. When present, it overrides <code>delim_r</code> and <code>suffix_mp</code>. Example: &quot;ff.&quot;.</dd></dl>
 <dt><code>suffix_mp</code> &lt;string&gt;</dt>
 <dd> &quot;&quot;</dd>
 <dl>
-<dt>
-</dt><dd> Delimiter to replace the range delimiter and the second page number of a multiple page list (three or more pages). When present, it overrides <code>delim_r</code>. Example: &quot;f.&quot;.</dd></dl>
+<dd> Delimiter to replace the range delimiter and the second page number of a multiple page list (three or more pages). When present, it overrides <code>delim_r</code>. Example: &quot;f.&quot;.</dd></dl>
 </dl>
 <h2>EXAMPLES</h2>
 <h3>TeX EXAMPLE</h3>
 <p> The following example shows a style file called <i>book.ist</i>, which defines an index for a book which can be formatted independently of the main source: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 preamble
     "\documentstyle[12pt]{book}
@@ -341,14 +293,12 @@ preamble
 </dd></dl>
 <p> Assuming that a particular book style requires the index (as well as any chapters) to start from an odd page number, and that the input file is named <i>foo.idx</i>, the following command line produces output in file <i>footmp.ind</i>: </p>
 <dl>
-<dt>
-</dt><dd> makeindex -s book.ist -o footmp.ind -p odd foo</dd></dl>
+<dd> makeindex -s book.ist -o footmp.ind -p odd foo</dd></dl>
 <p> Here a non-default output file name is used to avoid clobbering the output for the book itself (presumably <i>foo.dvi</i>, which would have been the default name for the index output file!).</p>
 <h3>TROFF EXAMPLE</h3>
 <p> A sample control file for creating an index, which we will assume resides in the file <i>sample.ist</i>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 keyword &quot;IX:&quot;
 preamble
@@ -419,8 +369,7 @@ indent_length 0
 </dd></dl>
 <p> The local macro package may require modification, as in this example of an extension to the <code>-ms</code> macros (note that at some sites, this macro should <i>replace</i> a pre-existing macro of the same name): </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 ..de IX<br/>
 .ie &#8216;\n(.z&#8221; .tm IX: \$1 \$2 \$3 \$4 \$5 \$6 \$7 \$8 \$9 {\n(PN}<br/>
 .el \!.IX \$1 \$2 \$3 \$4 \$5 \$6 \$7 \$8 \$9 {\n(PN}<br/>
@@ -428,8 +377,7 @@ indent_length 0
 </dd></dl>
 <p> (note that the string {\n(PN} is separated from the rest of the line by a tab. If your local macro package does not contain this extension, just include those lines at the beginning of your file. Here is a simple <i><a href="/docs/linux/man/1-troff/">troff</a></i>(1) input file, which we will assume is named <i>sample.txt</i>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 This is a sample file to test the ImakeindexP(1L)<br/>
     program,<br/>
     and see<br/>
@@ -451,17 +399,14 @@ psroff -ms -Tpsc -t sample.txt &gt; /dev/null 2&gt; sample.tmp
 </pre>
 <p> Some sites will require <i>ditroff</i> instead of <i>psroff</i>. To filter out any genuine error messages, invoke <i><a href="/docs/linux/man/1-grep/">grep</a></i>(1): </p>
 <dl>
-<dt>
-</dt><dd> grep &#8216;^IX: &#8216; sample.tmp &gt; sample.idx</dd></dl>
+<dd> grep &#8216;^IX: &#8216; sample.tmp &gt; sample.idx</dd></dl>
 <h3>CREATING THE INDEX FILE USING UCSF ENHANCED TROFF/TRANSCRIPT</h3>
 <p> With UCSF Enhanced troff/TRANSCRIPT, the <code>-I</code> option of <i>psroff</i>(1L) can produce both formatter output and an index file: </p>
 <dl>
-<dt>
-</dt><dd> psroff -ms -I sample.inp -Tpsc sample.txt</dd></dl>
+<dd> psroff -ms -I sample.inp -Tpsc sample.txt</dd></dl>
 <p> If it is wished to suppress the formatter output:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 psroff -ms -I sample.inp -Tpsc -t sample.txt &gt; /dev/null
 </pre>
@@ -469,28 +414,24 @@ psroff -ms -I sample.inp -Tpsc -t sample.txt &gt; /dev/null
 <h3>COMPLETING THE INDEX</h3>
 <p> Any of the above procedures leaves the input for <i>makeindex</i> in <i>sample.inp</i>. The next step is to invoke <i>makeindex</i>: </p>
 <dl>
-<dt>
-</dt><dd> makeindex -s sample.ist sample.idx</dd></dl>
+<dd> makeindex -s sample.ist sample.idx</dd></dl>
 <p> This leaves <i><a href="/docs/linux/man/1-troff/">troff</a></i>(1)-ready output in the file <i>sample.ind</i>.</p>
 <h2>ORDERING</h2>
 <p> By default, <i>makeindex</i> assumes <i>word ordering</i>; if the <code>-l</code> option is in effect, <i>letter ordering</i> is used. In word ordering, a blank precedes any letter in the alphabet, whereas in letter ordering, it does not count at all. This is illustrated by the following example: </p>
 <dl>
-<dt>
-</dt><dd> <i>word order letter order</i><br/>
+<dd> <i>word order letter order</i><br/>
  sea lion seal<br/>
  seal sea lion</dd></dl>
 <p> Numbers are always sorted in numeric order. For instance, </p>
 <dl>
-<dt>
-</dt><dd> 9 (nine), 123<br/>
+<dd> 9 (nine), 123<br/>
  10 (ten), see Derek, Bo</dd></dl>
 <p> Letters are first sorted without regard to case; when words are identical, the uppercase version precedes its lowercase counterpart. </p>
 <p> A special symbol is defined here to be any character not appearing in the union of digits and the English alphabetic characters. Patterns starting with special symbols precede numbers, which precede patterns starting with letters. As a special case, a string starting with a digit but mixed with non-digits is considered to be a pattern starting with a special character.</p>
 <h2>SPECIAL EFFECTS</h2>
 <p> Entries such as </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 \indexentry{alpha}<br/>
 {<br/>
     1<br/>
@@ -506,8 +447,7 @@ psroff -ms -I sample.inp -Tpsc -t sample.txt &gt; /dev/null
 </dd></dl>
 <p> in the input file will be converted to </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 \item alpha, 1 &amp; nbsp;<br/>
 &amp;nbsp;<br/>
 &amp;nbsp;<br/>
@@ -522,17 +462,14 @@ psroff -ms -I sample.inp -Tpsc -t sample.txt &gt; /dev/null
 <p> in the output index file. Notice that the <code>level</code> symbol (`!&#8217;) is used above to delimit hierarchical levels. </p>
 <p> It is possible to make an item appear in a designated form by using the <code>actual</code> (`@&#8217;) operator. For instance, </p>
 <dl>
-<dt>
-</dt><dd> \indexentry{alpha@{\it alpha\/}}{1}</dd></dl>
+<dd> \indexentry{alpha@{\it alpha\/}}{1}</dd></dl>
 <p> will become </p>
 <dl>
-<dt>
-</dt><dd> \item {\it alpha\/}, 1</dd></dl>
+<dd> \item {\it alpha\/}, 1</dd></dl>
 <p> after processing. The pattern preceding `@&#8217; is used as sort key, whereas the one following it is written to the output file. Note that two appearances of the same key, one with and one without the <code>actual</code> operator, are regarded as <i>distinct</i> entries. </p>
 <p> The item, subitem, and subsubitem fields may have individual sort keys: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 \indexentry<br/>
 {<br/>
     aa @{\it aa\/<br/>
@@ -546,8 +483,7 @@ psroff -ms -I sample.inp -Tpsc -t sample.txt &gt; /dev/null
 </dd></dl>
 <p> This will be converted to </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 \item{\it aa}, 1 &amp; nbsp;<br/>
 &amp;nbsp;<br/>
 &amp;nbsp;<br/>
@@ -561,34 +497,27 @@ psroff -ms -I sample.inp -Tpsc -t sample.txt &gt; /dev/null
 </dd></dl>
 <p> It is possible to encapsulate a page number with a designated command using the <code>encap</code> (`|&#8217;) operator: </p>
 <dl>
-<dt>
-</dt><dd> \indexentry{alpha|bold}{1}</dd></dl>
+<dd> \indexentry{alpha|bold}{1}</dd></dl>
 <p> will be converted to </p>
 <dl>
-<dt>
-</dt><dd> \item alpha, old{1}</dd></dl>
+<dd> \item alpha, old{1}</dd></dl>
 <p> where, with a suitable definition for TeX, old{n} will expand to {f n}. In this example, the three output attributes associated with page encapsulation <code>encap_prefix</code>, <code>encap_infix</code>, and <code>encap_suffix</code>, correspond to backslash, left brace, and right brace, respectively. This mechanism allows page numbers to be set in different fonts. For example, the page where the definition of a keyword appears can be in one font, the location of a primary example can be in another font, and other appearances in yet a third font. </p>
 <p> The <code>encap</code> operator can also be used to create cross references in the index: </p>
 <dl>
-<dt>
-</dt><dd> \indexentry{alpha|see{beta}}{1}</dd></dl>
+<dd> \indexentry{alpha|see{beta}}{1}</dd></dl>
 <p> will become </p>
 <dl>
-<dt>
-</dt><dd> \item alpha, \see{beta}{1}</dd></dl>
+<dd> \item alpha, \see{beta}{1}</dd></dl>
 <p> in the output file, where </p>
 <dl>
-<dt>
-</dt><dd> \see{beta}{1}</dd></dl>
+<dd> \see{beta}{1}</dd></dl>
 <p> will expand to </p>
 <dl>
-<dt>
-</dt><dd> {\it see\/} beta</dd></dl>
+<dd> {\it see\/} beta</dd></dl>
 <p> Note that in a cross reference like this the page number disappears. </p>
 <p> A pair of <code>encap</code> concatenated with <code>range_open</code> (`|(&#8216;) and <code>range_close</code> (`|)&#8217;) creates an explicit page range: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 \indexentry{alpha|(}<br/>
 {<br/>
     1<br/>
@@ -600,12 +529,10 @@ psroff -ms -I sample.inp -Tpsc -t sample.txt &gt; /dev/null
 </dd></dl>
 <p> will become </p>
 <dl>
-<dt>
-</dt><dd> \item alpha, 1&#8212;5</dd></dl>
+<dd> \item alpha, 1&#8212;5</dd></dl>
 <p> Intermediate pages indexed by the same key will be merged into the range implicitly. This is especially useful when an entire section about a particular subject is to be indexed, in which case only the range opening and closing operators need to be inserted at the beginning and end of the section. Explicit page range formation can also include an extra command to set the page range in a designated font: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 \indexentry{alpha|(bold}<br/>
 {<br/>
     1<br/>
@@ -617,12 +544,10 @@ psroff -ms -I sample.inp -Tpsc -t sample.txt &gt; /dev/null
 </dd></dl>
 <p> will become </p>
 <dl>
-<dt>
-</dt><dd> \item alpha, old{1&#8211;5}</dd></dl>
+<dd> \item alpha, old{1&#8211;5}</dd></dl>
 <p> Several potential problems are worth mentioning. First, entries like </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 \indexentry{alpha|(}<br/>
 {<br/>
     1<br/>
@@ -638,12 +563,10 @@ psroff -ms -I sample.inp -Tpsc -t sample.txt &gt; /dev/null
 </dd></dl>
 <p> will be interpreted as </p>
 <dl>
-<dt>
-</dt><dd> \item alpha, old{3}, 1&#8211;5</dd></dl>
+<dd> \item alpha, old{3}, 1&#8211;5</dd></dl>
 <p> but with a warning message in the transcript about encountering an inconsistent page encapsulator. An explicit range beginning in a Roman page number and ending in Arabic is also considered an error. In this instance, (if possible) the range is broken into two subranges, one in Roman and the other in Arabic. For instance, </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 \indexentry{alpha|(}<br/>
 {<br/>
     i<br/>
@@ -663,31 +586,25 @@ psroff -ms -I sample.inp -Tpsc -t sample.txt &gt; /dev/null
 </dd></dl>
 <p> will be turned into </p>
 <dl>
-<dt>
-</dt><dd> \item alpha, i&#8211;iv, 3&#8211;7</dd></dl>
+<dd> \item alpha, i&#8211;iv, 3&#8211;7</dd></dl>
 <p> with a warning message in the transcript file complaining about an illegal range formation. </p>
 <p> Every special symbol mentioned in this section may be escaped by the <code>quote</code> operator (`&quot;&#8217;). Thus </p>
 <dl>
-<dt>
-</dt><dd> \indexentry{alpha&quot;@beta}{1}</dd></dl>
+<dd> \indexentry{alpha&quot;@beta}{1}</dd></dl>
 <p> will actually become </p>
 <dl>
-<dt>
-</dt><dd> \item alpha [at] beta, 1</dd></dl>
+<dd> \item alpha [at] beta, 1</dd></dl>
 <p> as a result of executing <i>makeindex</i>. The quoting power of <code>quote</code> is eliminated if it is immediately preceded by <code>escape</code> (`\&#8217;). For example, </p>
 <dl>
-<dt>
-</dt><dd> \indexentry{f\&quot;ur}{1}</dd></dl>
+<dd> \indexentry{f\&quot;ur}{1}</dd></dl>
 <p> becomes </p>
 <dl>
-<dt>
-</dt><dd> \item f\&quot;ur, 1</dd></dl>
+<dd> \item f\&quot;ur, 1</dd></dl>
 <p> which represents an umlaut-accented `u&#8217; to the TeX family of processors. </p>
 <p> A page number can be a composite of one or more fields separated by the delimiter bound to <code>page_compositor</code> (`-&#8216;), e.g., II-12 for page 12 of Chapter II. Page numbers may contain up to ten fields. </p>
 <p> Since version 2.11 of <i>makeindex</i>, the <code>quote</code> operator may quote <i>any</i> character in the range 1 &#8230; 255. Character 0 is excluded because it is used internally in the <i>makeindex</i> source code as a string terminator. With this change, sort keys can be created for all eight-bit characters except 0. The sorting order is</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 punctuation characters (in ASCII order),
 digits,
@@ -699,8 +616,7 @@ characters 127 ... 255.
 </dd></dl>
 <p> Here is an example showing the indexing of all printable ASCII characters other than letters and digits, assuming the default TeX format. For convenience, the page number references are the corresponding ASCII ordinal values.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 \indexentry{&#8221; @&#8221;(space)}<br/>
 {<br/>
     32<br/>
@@ -793,8 +709,7 @@ characters 127 ... 255.
 </dd></dl>
 <p> Characters in the actual fields following the `@&#8217; character which have special significance to TeX must be represented as control sequences, or as math mode characters. Note particularly how the entries for the at sign, left and right braces, and the vertical bar, are coded. The index file output by <i>makeindex</i> for this example looks like this:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 egin
 {

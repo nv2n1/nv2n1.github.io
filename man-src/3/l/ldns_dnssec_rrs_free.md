@@ -13,7 +13,7 @@ description: "ldns_dnssec_rrs_new, ldns_dnssec_rrs_free, ldns_dnssec_rrs_add_rr,
 <p> #include &lt;stdint.h&gt;<br/>
  #include &lt;stdbool.h&gt; </p>
 <p> #include &lt;ldns/ldns.h&gt; </p>
-<p>&nbsp;<wbr>ldns_dnssec_rrs_new(); </p>
+<p>&nbsp;ldns_dnssec_rrs_new(); </p>
 <p> void ldns_dnssec_rrs_free(ldns_dnssec_rrs *rrs); </p>
 <p> ldns_status ldns_dnssec_rrs_add_rr(ldns_dnssec_rrs *rrs, ldns_rr *rr); </p>
 <p> void ldns_dnssec_rrs_print(FILE *out, ldns_dnssec_rrs *rrs); </p>

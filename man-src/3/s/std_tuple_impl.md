@@ -4,6 +4,7 @@ name: "std_tuple_impl"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std_tuple_impl/"
+description: "std::_Tuple_impl< _Idx, _Elements > -"
 ---
 
 std::_Tuple_impl&lt; _Idx, _Elements &gt; -

@@ -12,8 +12,8 @@ description: "s3virge – S3 ViRGE video driver"
 <p><code>Section N&#8217;34&#8217;DeviceN&#8217;34&#8217;</code><br/>
  <code> Identifier N&#8217;34&#8217;</code><i>devname</i><code>N&#8217;34&#8217;</code><br/>
  <code> Driver N&#8217;34&#8217;s3virgeN&#8217;34&#8217;</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&#8230;<br/>
- &nbsp;<wbr>&nbsp;<wbr>[ <code>Option</code> &quot;optionname&quot; [&quot;optionvalue&quot;]]<br/>
+ &nbsp;&nbsp;&#8230;<br/>
+ &nbsp;&nbsp;[ <code>Option</code> &quot;optionname&quot; [&quot;optionvalue&quot;]]<br/>
  <code>EndSection</code></p>
 <h2>Description</h2>
 <p><code>s3virge </code> is an Xorg driver for S3 based video cards. The driver is fully accelerated, and provides support for the following framebuffer depths: 8, 15, 16, and 24. All visual types are supported for depth 8, and TrueColor visuals are supported for the other depths. XVideo hardware up scaling is supported in depth 16 and 24 on the DX, GX, GX2, MX, MX+, and Trio3D/2X. Doublescan modes are supported and tested in depth 8 and 16 on DX, but disable XVideo. Doublescan modes on other chipsets are untested.</p>
@@ -92,8 +92,7 @@ description: "s3virge – S3 ViRGE video driver"
 <p> The following ViRGE MX LCD <code>Options</code> are supported:</p>
 <dl>
 <dt><code>Option N&#8217;34&#8217;lcd_centerN&#8217;34&#8217;</code></dt>
-<dd>
-</dd><dt><code>Option N&#8217;34&#8217;set_lcdclkN&#8217;34&#8217; N&#8217;34&#8217;</code><i>integer</i><code>N&#8217;34&#8217;</code></dt>
+<dt><code>Option N&#8217;34&#8217;set_lcdclkN&#8217;34&#8217; N&#8217;34&#8217;</code><i>integer</i><code>N&#8217;34&#8217;</code></dt>
 <dd>allows setting the clock for a ViRGE MX LCD display. <i>integer</i> is in Hz. Default: use probed value. </dd>
 </dl>
 <p> The following additional <code>Options</code> are supported:</p>

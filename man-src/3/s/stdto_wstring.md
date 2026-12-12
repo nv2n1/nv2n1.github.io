@@ -45,8 +45,8 @@ int main()
     std::wcout &lt;&lt; f_str;
 }</code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;23.430000</p>
+<p>&nbsp;&nbsp;23.430000</p>
 <h2>See also</h2>
 <p>to_string converts an integral or floating point value to string<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i> </p>

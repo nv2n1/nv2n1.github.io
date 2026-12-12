@@ -16,8 +16,7 @@ description: "re2c – convert regular expressions to C/C++"
 <h2>EXAMPLE</h2>
 <p> Given the following code: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 unsigned int stou(const char *s)
 {

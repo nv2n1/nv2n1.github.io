@@ -5,6 +5,7 @@ name: "megamkdir"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-megamkdir/"
+description: "megamkdir - Create remote folder under your Mega.co.nz account"
 ---
 
 megamkdir - Create remote folder under your Mega.co.nz account 
@@ -32,91 +33,76 @@ megamkdir - Create remote folder under your Mega.co.nz account
 
  -u &lt;email&gt;, --username &lt;email&gt;
 <dl>
-<dt>
-</dt><dd> Account username (email)</dd></dl>
+<dd> Account username (email)</dd></dl>
  
 
  -p &lt;password&gt;, --password &lt;password&gt;
 <dl>
-<dt>
-</dt><dd> Account password</dd></dl>
+<dd> Account password</dd></dl>
  
 
  --config &lt;path&gt;
 <dl>
-<dt>
-</dt><dd> Load configuration from a file</dd></dl>
+<dd> Load configuration from a file</dd></dl>
  
 
  --ignore-config-file
 <dl>
-<dt>
-</dt><dd> Disable loading .megarc</dd></dl>
+<dd> Disable loading .megarc</dd></dl>
  
 
  --no-ask-password
 <dl>
-<dt>
-</dt><dd> Never ask interactively for a password</dd></dl>
+<dd> Never ask interactively for a password</dd></dl>
  
 
  --reload
 <dl>
-<dt>
-</dt><dd> Reload filesystem cache</dd></dl>
+<dd> Reload filesystem cache</dd></dl>
  
 
  --debug [&lt;options&gt;]
 <dl>
-<dt>
-</dt><dd> Enable debugging of various aspects of the megatools operation. You may enable multiple debugging options separated by commas. (eg. --debug api,fs) 
+<dd> Enable debugging of various aspects of the megatools operation. You may enable multiple debugging options separated by commas. (eg. --debug api,fs) 
  Available options are: 
 </dd><dl>
-<dt>
-</dt><dd> &bull; 
+<dd> &bull; 
  api: Dump Mega.co.nz API calls</dd></dl>
  
 
 <dl>
-<dt>
-</dt><dd> &bull; 
+<dd> &bull; 
  fs: Dump Mega.co.nz filesystem (may require --reload to actually print something)</dd></dl>
  
 
 <dl>
-<dt>
-</dt><dd> &bull; 
+<dd> &bull; 
  cache: Dump cache contents</dd></dl>
 </dl>
  
 
  --version
 <dl>
-<dt>
-</dt><dd> Show version information</dd></dl>
+<dd> Show version information</dd></dl>
  
 
  &lt;remotepaths&gt;
 <dl>
-<dt>
-</dt><dd> One or more remote directories to create.</dd></dl>
+<dd> One or more remote directories to create.</dd></dl>
  
 
  &lt;contactemail&gt;
 <dl>
-<dt>
-</dt><dd> Valid email address of a contact you want to add.</dd></dl>
+<dd> Valid email address of a contact you want to add.</dd></dl>
 
 <h2>EXAMPLES</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Create new folder: 
+<dd> &bull; Create new folder: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 $ megamkdir /Root/MyNewFolder
 $ megals /Root
 /Root
@@ -126,11 +112,9 @@ $ megals /Root
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Add new contact to your contacts list: 
+<dd> &bull; Add new contact to your contacts list: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 $ megamkdir /Contacts/some [at] email.com
 </pre></dd></dl>
 </dl>
@@ -146,8 +130,7 @@ $ megamkdir /Contacts/some [at] email.com
  <b>NOTE</b>: By the nature of Mega.co.nz storage, several files in the directory can have the same name. To allow access to such files, the names of conflicting files are extended by appending dot and their node handle like this: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 /Root/conflictingfile
 /Root/conflictingfile.7Fdi3ZjC
 /Root/conflictingfile.mEU23aSD
@@ -158,32 +141,27 @@ $ megamkdir /Contacts/some [at] email.com
 
  /Root
 <dl>
-<dt>
-</dt><dd> Writable directory representing the root of the filesystem.</dd></dl>
+<dd> Writable directory representing the root of the filesystem.</dd></dl>
  
 
  /Trash
 <dl>
-<dt>
-</dt><dd> Trash directory where Mega.co.nz web client moves deleted files. This directory is not used by megatools when removing files.</dd></dl>
+<dd> Trash directory where Mega.co.nz web client moves deleted files. This directory is not used by megatools when removing files.</dd></dl>
  
 
  /Inbox
 <dl>
-<dt>
-</dt><dd> Not sure.</dd></dl>
+<dd> Not sure.</dd></dl>
  
 
  /Contacts
 <dl>
-<dt>
-</dt><dd> Directory containing subdirectories representing your contacts list. If you want to add contacts to the list, simply create subdirectory named after the contact you want to add.</dd></dl>
+<dd> Directory containing subdirectories representing your contacts list. If you want to add contacts to the list, simply create subdirectory named after the contact you want to add.</dd></dl>
  
 
  /Contacts/&lt;email&gt;
 <dl>
-<dt>
-</dt><dd> Directories representing individual contacts in your contacts list. These directories contain folders that others shared with you. All shared files are read-only, at the moment.</dd></dl>
+<dd> Directories representing individual contacts in your contacts list. These directories contain folders that others shared with you. All shared files are read-only, at the moment.</dd></dl>
 
 <h2>SEE ALSO</h2>
 

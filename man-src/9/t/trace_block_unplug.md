@@ -13,8 +13,7 @@ description: "trace_block_unplug – release of operations requests in request q
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>request queue to unplug</dd></dl>
+<dd>request queue to unplug</dd></dl>
 <p> <i>depth</i></p>
 <dl>
 <dd>number of requests just added to the queue</dd></dl>

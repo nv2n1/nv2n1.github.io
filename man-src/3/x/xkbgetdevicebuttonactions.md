@@ -11,12 +11,11 @@ description: "XkbGetDeviceButtonActions – Query the button actions associated 
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Status XkbGetDeviceButtonActions</code> <code>(Display *</code><i>dpy</i><code>,</code> <code>XkbDeviceInfoPtr </code><i>device_info</i><code>,</code> <code>Bool </code><i>all_buttons</i><code>,</code> <code>unsigned int </code><i>first_button</i><code>,</code> <code>unsigned int </code><i>num_buttons</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; dpy</i></dt>
-<dd>
-</dd><dd>connection to X server</dd>
+<dd>connection to X server</dd>
 <dt><i>&#8211; device_info</i></dt>
 <dd>structure to update with results</dd>
 <dt><i>&#8211; all_buttons</i></dt>

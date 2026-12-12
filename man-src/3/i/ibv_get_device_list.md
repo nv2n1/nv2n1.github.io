@@ -5,6 +5,7 @@ name: "ibv_get_device_list"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_get_device_list/"
+description: "ibv_get_device_list, ibv_free_device_list - get and release list of available RDMA devices"
 ---
 
 ibv_get_device_list, ibv_free_device_list - get and release list of available RDMA devices 
@@ -12,8 +13,7 @@ ibv_get_device_list, ibv_free_device_list - get and release list of available RD
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 struct ibv_device **ibv_get_device_list(int *num_devices);
 void ibv_free_device_list(struct ibv_device **list);

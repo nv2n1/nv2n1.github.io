@@ -19,8 +19,7 @@ description: "Types –"
 <p> Invalid handle type </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>GLOBUS_XIO_TCP_SET_HANDLE</code></dd></dl>
+<dd> <code>GLOBUS_XIO_TCP_SET_HANDLE</code></dd></dl>
 <h2>Enumeration Type Documentation</h2>
 <h3>enum <code>globus_xio_tcp_send_flags_t</code></h3>
 <p> TCP driver specific types </p>

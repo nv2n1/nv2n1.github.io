@@ -31,7 +31,7 @@ description: "gxint – load and run an interactive GEANT application"
 <dd> Do not immediately run GEANT, but instead produce an executable file named <i>outputfile</i>. If &quot;-o&quot; is not given, the executable file will be created in $HOME, named GEANT<i>pid</i> (<i>pid</i> being the process ID of <code>gxint</code>), and run automatically.</dd>
 <dt><code>-v </code><i>version</i></dt>
 <dd> Specify version of $CERN_LEVEL. This is meaningless unless you have installed an upstream version of CERNLIB (i.e. not packaged by Debian); see the file <i>/usr/share/doc/cernlib-base/README.Debian</i>.</dd>
-<dt><code>-?, &#8211;help</code></dt>
+<dt><code>-?, --help</code></dt>
 <dd> Show a summary of options.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-cernlib/">cernlib</a></code>(1) &#8211; script to list required -l and -L options given a list of CERN libraries </p>

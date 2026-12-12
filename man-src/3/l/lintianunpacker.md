@@ -4,6 +4,7 @@ name: "lintianunpacker"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintianunpacker/"
+description: "Lintian::Unpacker -- Job handler to unpack collections"
 ---
 
 Lintian::Unpacker -- Job handler to unpack collections 
@@ -35,7 +36,7 @@ Lintian::Unpacker -- Job handler to unpack collections
 </dt><dd>Creates a new unpacker. 
  COLLMAP is a Lintian::DepMap::Properties describing the dependencies between the collections. Each node in COLLMAP must have a Lintian::CollScript as property. 
  OPTIONS is an optional hashref containing optional configurations. If a key is not present, its value is assumed to be <tt>&quot;undef&quot;</tt> unless otherwise stated. The following key/values are available:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&quot;profile&quot;
+</dd><dl COMPACT><dl COMPACT><dt>&quot;profile&quot;
 </dt><dd>If this key is present and its value is defined, the value must be Lintian::Profile. The unpacker will use the enabled checks of the Profile to determine what collections to use. 
  If ``profile'' is not present or its value is undefined, then all collections in COLLMAP will be unpacked.
 </dd><dt>&quot;extra-coll&quot;
@@ -43,7 +44,7 @@ Lintian::Unpacker -- Job handler to unpack collections
  Extra collections will be unpacked on top of other collections. 
  NB: This value is ignored if ``profile'' is not given.
 </dd><dt>&quot;jobs&quot;
-</dt><dd>This value is the max number of jobs to be run in parallel. Can be changed with the ``jobs'' method later. If omitted, it defaults to 0. Refer to ``jobs'' for more info.</dd></dl></dl><dl COMPACT><dd></dd></dl></dl><h2>Instance Methods</h2><dl COMPACT><dt>prepare_tasks (ERRHANDLER, LAB-ENTRY...)
+</dt><dd>This value is the max number of jobs to be run in parallel. Can be changed with the ``jobs'' method later. If omitted, it defaults to 0. Refer to ``jobs'' for more info.</dd></dl></dl><dl COMPACT></dl></dl><h2>Instance Methods</h2><dl COMPACT><dt>prepare_tasks (ERRHANDLER, LAB-ENTRY...)
 </dt><dd>Prepare a number of lab entries for unpacking. 
  The ERRHANDLER should be a code ref, which will be invoked in case that an entry is not in the laboratory and cannot be created (via the create method). It is invoked once per failed entry giving the entry as first (and only) argument. 
  If ERRHANDLER returns normally, the entry is skipped (and will not be unpacked later). If ERRHANDLER croaks/dies/etc., the method will attempt to update the status file for any entry it created before passing back the error to the caller (via die). 
@@ -54,11 +55,11 @@ Lintian::Unpacker -- Job handler to unpack collections
 </dt><dd>Process the current tasks. This method blocks until all tasks and jobs have terminated. 
  The return value is unspecified. 
  HOOKS (if given) is a hashref of hooks. The following hooks are available:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>coll-hook (LPKG, EVENT, COLL, PID[, STATUS])
+</dd><dl COMPACT><dl COMPACT><dt>coll-hook (LPKG, EVENT, COLL, PID[, STATUS])
 </dt><dd>Called each time a new collection job is started or finished. 
  LPKG is the entry it is applied to. COLL is the collection being applied. EVENT is either ``start'' for a new job or ``finish'' for a job terminating. 
  PID is the process id of the job. If EVENT is ``start'' this can be -1 to signal a failure. 
- STATUS is the exit status of the finishing job. It is only available if EVENT is ``finish'' and if STATUS is non-zero is considered an error.</dd></dl></dl><dl COMPACT><dd></dd></dl><dt>reset_worklist
+ STATUS is the exit status of the finishing job. It is only available if EVENT is ``finish'' and if STATUS is non-zero is considered an error.</dd></dl></dl><dl COMPACT></dl><dt>reset_worklist
 </dt><dd>Wait for all running jobs (see ``wait_for_jobs'') and discard the current worklist.
 </dd><dt>wait_for_jobs
 </dt><dd>Block and wait for all running jobs to terminate. Usually this is not needed unless process_tasks was interrupted somehow.

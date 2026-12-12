@@ -53,12 +53,12 @@ description: "bbkeysrc – bbkeys configuration file"
 <p> <code>Parameters:</code><br/>
  Not all directives need to have parameters provided, and within the [keybindings] section, the only sub-group allowed (a group that will have an [end] tag) is the [chain] tag. The chain tag is special and allows the user to give emacs-style keybindings, where a certain keystroke is given, released, and then another keystroke is given to complete the action. A good example would be the following: </p>
 <dl>
-<dd>&nbsp;<wbr>[chain]&nbsp;<wbr>(Control-Mod1-W)<br/>
-[sendToWorkspace]&nbsp;<wbr>(1)&nbsp;<wbr>{1}<br/>
-[sendToWorkspace]&nbsp;<wbr>(2)&nbsp;<wbr>{2}<br/>
-[sendToWorkspace]&nbsp;<wbr>(3)&nbsp;<wbr>{3}<br/>
-[sendToWorkspace]&nbsp;<wbr>(4)&nbsp;<wbr>{4}<br/>
-&nbsp;<wbr>[end] </dd>
+<dd>&nbsp;[chain]&nbsp;(Control-Mod1-W)<br/>
+[sendToWorkspace]&nbsp;(1)&nbsp;{1}<br/>
+[sendToWorkspace]&nbsp;(2)&nbsp;{2}<br/>
+[sendToWorkspace]&nbsp;(3)&nbsp;{3}<br/>
+[sendToWorkspace]&nbsp;(4)&nbsp;{4}<br/>
+&nbsp;[end] </dd>
 </dl>
 <p> Note that both the beginning [chain] and the ending [end] tags must be provided. In this example, the chain is begun by the user pressing (and holding) the Control modifier, the Mod1 (Alt) modifier, and the &quot;W&quot; key on his keyboard. The user then releases these keys and bbkeys enters the chain. Bbkeys will then wait for the user to press one of the keybindings from within that chain to execute the next action. In this case, if bbkeys sees either the 1, 2, 3 or 4 key pressed on the keyboard, it will execute the given action for that key. Again, in this case, bbkeys will send the currently-focused window to the workspace specified in the {}-enclosed parameter (workspace 1, 2, 3, or 4 as the case may be here. </p>
 <p> So, the parameters provided in a keybinding directive can be seen as additional information to provide to the &quot;command&quot;. In some cases, it will be a number (what workspace to send a window to, how many pixels to move the window, how many pixels to resize a window, etc.). In other cases, it will be a string (&quot;xterm -fn nexus&quot;, for example, as an argument to the Execute command. And for many directives, it is not needed at all. </p>
@@ -70,16 +70,11 @@ description: "bbkeysrc – bbkeys configuration file"
 <dt><i>execute</i></dt>
 <dd>Executes a command. An string argument/parameter is expected for this directive that lists the command to be executed. </dd>
 <dt><i>iconify</i></dt>
-<dd>
-</dd><dt><i>raise</i></dt>
-<dd>
-</dd><dt><i>lower</i></dt>
-<dd>
-</dd><dt><i>close</i></dt>
-<dd>
-</dd><dt><i>toggleShade</i></dt>
-<dd>
-</dd><dt><i>toggleOmnipresent</i></dt>
+<dt><i>raise</i></dt>
+<dt><i>lower</i></dt>
+<dt><i>close</i></dt>
+<dt><i>toggleShade</i></dt>
+<dt><i>toggleOmnipresent</i></dt>
 <dd>Sets a window to be &quot;sticky&quot;&#8211;on all workspaces. </dd>
 <dt><i>toggleDecorations</i></dt>
 <dd>Either strips a window of all decorations or causes it to be decorated regularly. </dd>
@@ -96,70 +91,51 @@ description: "bbkeysrc – bbkeys configuration file"
 <dt><i>resizeWindowHeight</i></dt>
 <dd>A numeric parameter may be provided which tells bbkeys how many pixels in the given direction to resize the currently-selected window. This may be a positive or negative number, allowing bbkeys to grow or shrink the window. </dd>
 <dt><i>toggleMaximizeFull</i></dt>
-<dd>
-</dd><dt><i>toggleMaximizeVertical</i></dt>
-<dd>
-</dd><dt><i>toggleMaximizeHorizontal</i></dt>
-<dd>
-</dd><dt><i>sendToWorkspace</i></dt>
+<dt><i>toggleMaximizeVertical</i></dt>
+<dt><i>toggleMaximizeHorizontal</i></dt>
+<dt><i>sendToWorkspace</i></dt>
 <dd>A numeric parameter must be provided which tells bbkeys which workspace (1-based index) to send the current window to. </dd>
 <dt><i>nextWindow</i></dt>
 <dd>Used for window cycling (alt-tabbing, most often). Selects the next window according to the window stack. </dd>
 <dt><i>prevWindow</i></dt>
 <dd>Used for window cycling (alt-tabbing, most often). Selects the previous window according to the window stack. </dd>
 <dt><i>nextWindowOnAllWorkspaces</i></dt>
-<dd>
-</dd><dt><i>prevWindowOnAllWorkspaces</i></dt>
-<dd>
-</dd><dt><i>nextWindowOnAllScreens</i></dt>
-<dd>
-</dd><dt><i>prevWindowOnAllScreens</i></dt>
-<dd>
-</dd><dt><i>nextWindowOfClass</i></dt>
-<dd>
-</dd><dt><i>prevWindowOfClass</i></dt>
-<dd>
-</dd><dt><i>nextWindowOfClassOnAllWorkspaces</i></dt>
-<dd>
-</dd><dt><i>prevWindowOfClassOnAllWorkspaces</i></dt>
-<dd>
-</dd><dt><i>changeWorkspace</i></dt>
+<dt><i>prevWindowOnAllWorkspaces</i></dt>
+<dt><i>nextWindowOnAllScreens</i></dt>
+<dt><i>prevWindowOnAllScreens</i></dt>
+<dt><i>nextWindowOfClass</i></dt>
+<dt><i>prevWindowOfClass</i></dt>
+<dt><i>nextWindowOfClassOnAllWorkspaces</i></dt>
+<dt><i>prevWindowOfClassOnAllWorkspaces</i></dt>
+<dt><i>changeWorkspace</i></dt>
 <dd>A numeric parameter must be given to tell bbkeys which 1-based workspace to switch to. </dd>
 <dt><i>nextWorkspace</i></dt>
-<dd>
-</dd><dt><i>prevWorkspace</i></dt>
-<dd>
-</dd><dt><i>upWorkspace</i></dt>
-<dd>
-</dd><dt><i>downWorkspace</i></dt>
-<dd>
-</dd><dt><i>leftWorkspace</i></dt>
-<dd>
-</dd><dt><i>rightWorkspace</i></dt>
-<dd>
-</dd><dt><i>nextScreen</i></dt>
-<dd>
-</dd><dt><i>prevScreen</i></dt>
-<dd>
-</dd><dt><i>chain</i></dt>
+<dt><i>prevWorkspace</i></dt>
+<dt><i>upWorkspace</i></dt>
+<dt><i>downWorkspace</i></dt>
+<dt><i>leftWorkspace</i></dt>
+<dt><i>rightWorkspace</i></dt>
+<dt><i>nextScreen</i></dt>
+<dt><i>prevScreen</i></dt>
+<dt><i>chain</i></dt>
 <dd>No parameter is needed for this directive. </dd>
 </dl>
 <h2>Example</h2>
 <p>Example config file below&#8230;<br/>
  [begin] (bbkeys configuration file)<br/>
-&nbsp;<wbr>&nbsp;<wbr>[config]<br/>
-&nbsp;<wbr>[option]&nbsp;<wbr>(stylefile)&nbsp;<wbr>{~/local/blackbox-CVS/share/blackbox/styles/Cthulhain}<br/>
-&nbsp;<wbr>[option]&nbsp;<wbr>(honorModifiers)&nbsp;<wbr>{false}<br/>
-&nbsp;<wbr>[option]&nbsp;<wbr>(raiseWhileCycling)&nbsp;<wbr>{false}<br/>
-&nbsp;<wbr>[option]&nbsp;<wbr>(showCycleMenu)&nbsp;<wbr>&nbsp;<wbr>{true}<br/>
-&nbsp;<wbr>[option]&nbsp;<wbr>(menuTextJustify)&nbsp;<wbr>{right}<br/>
-&nbsp;<wbr>[option]&nbsp;<wbr>(autoConfig)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>{true}<br/>
-&nbsp;<wbr>[option]&nbsp;<wbr>(autoConfigCheckTimeout)&nbsp;<wbr>{2}<br/>
-&nbsp;<wbr>[option]&nbsp;<wbr>(workspaceColumns)&nbsp;<wbr>{4}<br/>
-&nbsp;<wbr>[option]&nbsp;<wbr>(workspaceRows)&nbsp;<wbr>{2}<br/>
-&nbsp;<wbr>[option]&nbsp;<wbr>(cycleMenuX)&nbsp;<wbr>{20}<br/>
-&nbsp;<wbr>[option]&nbsp;<wbr>(cycleMenuY)&nbsp;<wbr>{20}<br/>
-&nbsp;<wbr>&nbsp;<wbr>[end] </p>
+&nbsp;&nbsp;[config]<br/>
+&nbsp;[option]&nbsp;(stylefile)&nbsp;{~/local/blackbox-CVS/share/blackbox/styles/Cthulhain}<br/>
+&nbsp;[option]&nbsp;(honorModifiers)&nbsp;{false}<br/>
+&nbsp;[option]&nbsp;(raiseWhileCycling)&nbsp;{false}<br/>
+&nbsp;[option]&nbsp;(showCycleMenu)&nbsp;&nbsp;{true}<br/>
+&nbsp;[option]&nbsp;(menuTextJustify)&nbsp;{right}<br/>
+&nbsp;[option]&nbsp;(autoConfig)&nbsp;&nbsp;&nbsp;{true}<br/>
+&nbsp;[option]&nbsp;(autoConfigCheckTimeout)&nbsp;{2}<br/>
+&nbsp;[option]&nbsp;(workspaceColumns)&nbsp;{4}<br/>
+&nbsp;[option]&nbsp;(workspaceRows)&nbsp;{2}<br/>
+&nbsp;[option]&nbsp;(cycleMenuX)&nbsp;{20}<br/>
+&nbsp;[option]&nbsp;(cycleMenuY)&nbsp;{20}<br/>
+&nbsp;&nbsp;[end] </p>
 <pre><code>[keybindings] (begin keybindings)
 [chain] (Control-Mod1-W)
 [sendToWorkspace] (1) {1}
@@ -204,18 +180,18 @@ description: "bbkeysrc – bbkeys configuration file"
 [changeWorkspace]  (Mod1-6) {6}
 [changeWorkspace]  (Mod1-7) {7}
 [changeWorkspace]  (Mod1-8) {8}</code></pre>
-<p>&nbsp;<wbr>[upWorkspace]&nbsp;<wbr>(Mod1-Control-K)<br/>
-&nbsp;<wbr>[downWorkspace]&nbsp;<wbr>(Mod1-Control-J)<br/>
-&nbsp;<wbr>[leftWorkspace]&nbsp;<wbr>(Mod1-Control-H)<br/>
-&nbsp;<wbr>[rightWorkspace]&nbsp;<wbr>(Mod1-Control-L)<br/>
-&nbsp;<wbr>[showRootMenu]&nbsp;<wbr>(Mod1-Control-Escape)<br/>
-&nbsp;<wbr>[Execute]&nbsp;<wbr>&nbsp;<wbr>(Mod1-F5)&nbsp;<wbr>{xrefresh}<br/>
-&nbsp;<wbr>[Execute]&nbsp;<wbr>&nbsp;<wbr>(Mod1-F1)&nbsp;<wbr>{gnome-terminal}<br/>
-&nbsp;<wbr>#[Execute]&nbsp;<wbr>&nbsp;<wbr>(Mod4-E)&nbsp;<wbr>{kfmclient openProfile filemanagement}<br/>
-&nbsp;<wbr>#[Execute]&nbsp;<wbr>&nbsp;<wbr>(F20)&nbsp;<wbr>{kfmclient openProfile filemanagement}<br/>
-&nbsp;<wbr>[Execute]&nbsp;<wbr>&nbsp;<wbr>(Mod4-E)&nbsp;<wbr>{nautilus&nbsp;<wbr>/home/gideon}<br/>
-&nbsp;<wbr>[Execute]&nbsp;<wbr>&nbsp;<wbr>(F20)&nbsp;<wbr>{nautilus&nbsp;<wbr>/home/gideon}<br/>
-&nbsp;<wbr>&nbsp;<wbr>[end]&nbsp;<wbr>(end keybindings) [end] (end bbkeys configuration)</p>
+<p>&nbsp;[upWorkspace]&nbsp;(Mod1-Control-K)<br/>
+&nbsp;[downWorkspace]&nbsp;(Mod1-Control-J)<br/>
+&nbsp;[leftWorkspace]&nbsp;(Mod1-Control-H)<br/>
+&nbsp;[rightWorkspace]&nbsp;(Mod1-Control-L)<br/>
+&nbsp;[showRootMenu]&nbsp;(Mod1-Control-Escape)<br/>
+&nbsp;[Execute]&nbsp;&nbsp;(Mod1-F5)&nbsp;{xrefresh}<br/>
+&nbsp;[Execute]&nbsp;&nbsp;(Mod1-F1)&nbsp;{gnome-terminal}<br/>
+&nbsp;#[Execute]&nbsp;&nbsp;(Mod4-E)&nbsp;{kfmclient openProfile filemanagement}<br/>
+&nbsp;#[Execute]&nbsp;&nbsp;(F20)&nbsp;{kfmclient openProfile filemanagement}<br/>
+&nbsp;[Execute]&nbsp;&nbsp;(Mod4-E)&nbsp;{nautilus&nbsp;/home/gideon}<br/>
+&nbsp;[Execute]&nbsp;&nbsp;(F20)&nbsp;{nautilus&nbsp;/home/gideon}<br/>
+&nbsp;&nbsp;[end]&nbsp;(end keybindings) [end] (end bbkeys configuration)</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-bbkeys/">bbkeys</a>(1),</code> <code><a href="/docs/linux/man/1-blackbox/">blackbox</a>(1)</code> </p>
 <h2>Author</h2>

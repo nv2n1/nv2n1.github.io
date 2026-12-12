@@ -10,12 +10,11 @@ description: "strscpy – Copy a C-string into a sized buffer"
 <p>strscpy &#8211; Copy a C-string into a sized buffer</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ssize_t strscpy(char&nbsp;<wbr>*&nbsp;<wbr></code><i>dest</i><code>, const char&nbsp;<wbr>*&nbsp;<wbr></code><i>src</i><code>, size_t&nbsp;<wbr></code><i>count</i><code>);</code></dt></dl>
+<dt> <code>ssize_t strscpy(char&nbsp;*&nbsp;</code><i>dest</i><code>, const char&nbsp;*&nbsp;</code><i>src</i><code>, size_t&nbsp;</code><i>count</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>dest</i></p>
 <dl>
-<dd>
-</dd><dd>Where to copy the string to</dd></dl>
+<dd>Where to copy the string to</dd></dl>
 <p> <i>src</i></p>
 <dl>
 <dd>Where to copy the string from</dd></dl>

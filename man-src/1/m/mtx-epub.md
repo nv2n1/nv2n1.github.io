@@ -10,22 +10,22 @@ description: "mtx-epub – ConTeXt EPUB Helpers"
 
 <p>&nbsp;mtx-epub &#8211; ConTeXt EPUB Helpers </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script epub [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script epub [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>ConTeXt EPUB Helpers</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;make</code></dt>
+<dt><code>--make</code></dt>
 <dd> create epub zip file</dd>
-<dt><code>&#8211;purge</code></dt>
+<dt><code>--purge</code></dt>
 <dd> remove obsolete files</dd>
-<dt><code>&#8211;rename</code></dt>
+<dt><code>--rename</code></dt>
 <dd> rename images to sane names</dd>
-<dt><code>&#8211;svgmath</code></dt>
+<dt><code>--svgmath</code></dt>
 <dd> convert mathml to svg</dd>
-<dt><code>&#8211;svgstyle</code></dt>
+<dt><code>--svgstyle</code></dt>
 <dd> use given tex style for svg generation (overloads style in specification)</dd>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> assume: &#8211;purge &#8211;rename &#8211;svgmath (for fast testing)</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

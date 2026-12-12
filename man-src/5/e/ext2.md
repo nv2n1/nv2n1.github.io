@@ -95,11 +95,11 @@ description: "ext2 – the second extended file system ext3 – the third extend
 <p> % mount /k -o minixdf; df /k; umount /k </p>
 <table>
 <tr VALIGN=top>
-<td>File System&nbsp;<wbr>&nbsp;</td>
-<td>1024-blocks&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>Used&nbsp;<wbr>&nbsp;</td>
-<td>Available&nbsp;<wbr>&nbsp;</td>
-<td>Capacity&nbsp;<wbr>&nbsp;</td>
+<td>File System&nbsp;&nbsp;</td>
+<td>1024-blocks&nbsp;&nbsp;</td>
+<td ALIGN=right>Used&nbsp;&nbsp;</td>
+<td>Available&nbsp;&nbsp;</td>
+<td>Capacity&nbsp;&nbsp;</td>
 <td>Mounted on
 </td>
 </tr>
@@ -116,11 +116,11 @@ description: "ext2 – the second extended file system ext3 – the third extend
 <p> % mount /k -o bsddf; df /k; umount /k </p>
 <table>
 <tr VALIGN=top>
-<td>File System&nbsp;<wbr>&nbsp;</td>
-<td>1024-blocks&nbsp;<wbr>&nbsp;</td>
-<td ALIGN=right>Used&nbsp;<wbr>&nbsp;</td>
-<td>Available&nbsp;<wbr>&nbsp;</td>
-<td>Capacity&nbsp;<wbr>&nbsp;</td>
+<td>File System&nbsp;&nbsp;</td>
+<td>1024-blocks&nbsp;&nbsp;</td>
+<td ALIGN=right>Used&nbsp;&nbsp;</td>
+<td>Available&nbsp;&nbsp;</td>
+<td>Capacity&nbsp;&nbsp;</td>
 <td>Mounted on
 </td>
 </tr>
@@ -168,8 +168,7 @@ description: "ext2 – the second extended file system ext3 – the third extend
 <dt><code>data=</code>{<code>journal</code>|<code>ordered</code>|<code>writeback</code>}</dt>
 <dd>Specifies the journaling mode for file data. Metadata is always journaled. To use modes other than <code>ordered</code> on the root file system, pass the mode to the kernel as boot parameter, e.g. <i>rootflags=data=journal</i>.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>journal</code></dt>
 <dd>All data is committed into the journal prior to being written into the main file system.</dd>
 <dt><code>ordered</code></dt>

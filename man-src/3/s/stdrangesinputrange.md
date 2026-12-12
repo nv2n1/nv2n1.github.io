@@ -4,6 +4,7 @@ name: "stdrangesinputrange"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrangesinputrange/"
+description: "std::ranges::InputRange - std::ranges::InputRange"
 ---
 
 std::ranges::InputRange - std::ranges::InputRange

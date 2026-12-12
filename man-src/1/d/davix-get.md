@@ -10,9 +10,9 @@ description: "davix-get – Download tool based on libdavix"
 
 <p> davix-get &#8211; Download tool based on libdavix</p>
 <h2>SYNOPSIS</h2>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> davix-get [options]&#8230; url<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> davix-get [options]&#8230; url local_file</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> </p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> davix-get [options]&#8230; url<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> davix-get [options]&#8230; url local_file</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> </p>
 <h2>DESCRIPTION</h2>
 <p> <code>davix-get</code> is a tool to download resources from HTTP, Webdav or REST compatible services.<br/>
  The command supports the protocol Http (http(s)://), WebDav (dav(s)://) and S3 (s3(s)://). </p>
@@ -22,185 +22,131 @@ description: "davix-get – Download tool based on libdavix"
 <h2>OPTIONS</h2>
 <p> <code>Common Options:</code> </p>
 <dl>
-<dt>
-</dt><dd>
-<p> <code>&#8211;debug</code></dd></dl>
+<dd>
+<p> <code>--debug</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Debug mode</dd></dl>
+<dd> Debug mode</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-<p> <code>&#8211;header, -H</code></dd></dl>
+<dd>
+<p> <code>--header, -H</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Add a header field to the request (eg: -H &quot;Depth: 1&quot; )</dd></dl>
+<dd> Add a header field to the request (eg: -H &quot;Depth: 1&quot; )</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-<p> <code>&#8211;help, -h</code></dd></dl>
+<dd>
+<p> <code>--help, -h</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Display this help message</dd></dl>
+<dd> Display this help message</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;metalink OPT </code></dd></dl>
+<dd> <code>--metalink OPT </code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Metalink support. (OPT=failover[default]|no)</dd></dl>
+<dd> Metalink support. (OPT=failover[default]|no)</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;module, -P PLUGIN_NAME</code></dd></dl>
+<dd> <code>--module, -P PLUGIN_NAME</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Load a plugin or profile by name</dd></dl>
+<dd> Load a plugin or profile by name</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;redirection OPT </code></dd></dl>
+<dd> <code>--redirection OPT </code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Transparent redirection support. (OPT=yes[default]|no)</dd></dl>
+<dd> Transparent redirection support. (OPT=yes[default]|no)</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;proxy, -x URL</code></dd></dl>
+<dd> <code>--proxy, -x URL</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> SOCKS5 proxy server URL. (ex: socks5://login:pass [at] socks.example.org)</dd></dl>
+<dd> SOCKS5 proxy server URL. (ex: socks5://login:pass [at] socks.example.org)</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-<p> <code>&#8211;trace</code></dd></dl>
+<dd>
+<p> <code>--trace</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Traces specific scope(s), options include:</dd></dl>
+<dd> Traces specific scope(s), options include:</dd></dl>
 <dl>
-<dt>
-</dt><dd> file &#8211; Davix file interface</dd></dl>
+<dd> file &#8211; Davix file interface</dd></dl>
 <dl>
-<dt>
-</dt><dd> posix &#8211; Davix POSIX interface</dd></dl>
+<dd> posix &#8211; Davix POSIX interface</dd></dl>
 <dl>
-<dt>
-</dt><dd> xml &#8211; XML parser output</dd></dl>
+<dd> xml &#8211; XML parser output</dd></dl>
 <dl>
-<dt>
-</dt><dd> ssl &#8211; SSL and certs details</dd></dl>
+<dd> ssl &#8211; SSL and certs details</dd></dl>
 <dl>
-<dt>
-</dt><dd> header &#8211; HTTP queries headers</dd></dl>
+<dd> header &#8211; HTTP queries headers</dd></dl>
 <dl>
-<dt>
-</dt><dd> body &#8211; HTTP bodies</dd></dl>
+<dd> body &#8211; HTTP bodies</dd></dl>
 <dl>
-<dt>
-</dt><dd> chain &#8211; IO chains info</dd></dl>
+<dd> chain &#8211; IO chains info</dd></dl>
 <dl>
-<dt>
-</dt><dd> core &#8211; Config and Davix command line tools info</dd></dl>
+<dd> core &#8211; Config and Davix command line tools info</dd></dl>
 <dl>
-<dt>
-</dt><dd> grid &#8211; Misc info from 3rd parties</dd></dl>
+<dd> grid &#8211; Misc info from 3rd parties</dd></dl>
 <dl>
-<dt>
-</dt><dd> socket &#8211; Socket info</dd></dl>
+<dd> socket &#8211; Socket info</dd></dl>
 <dl>
-<dt>
-</dt><dd> locks &#8211; WebDAV locking info</dd></dl>
+<dd> locks &#8211; WebDAV locking info</dd></dl>
 <dl>
-<dt>
-</dt><dd> all &#8211; Traces everything</dd></dl>
+<dd> all &#8211; Traces everything</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;version</code></dd></dl>
+<dd> <code>--version</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Display version</dd></dl>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> <code>Security Options:</code> </p>
+<dd> Display version</dd></dl>
+<p>&nbsp;&nbsp;&nbsp;&nbsp; <code>Security Options:</code> </p>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;capath CA_PATH</code></dd></dl>
+<dd> <code>--capath CA_PATH</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Add an additional certificate authority directory</dd></dl>
+<dd> Add an additional certificate authority directory</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;cert, -E CRED_PATH</code></dd></dl>
+<dd> <code>--cert, -E CRED_PATH</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Client Certificate in PEM format</dd></dl>
+<dd> Client Certificate in PEM format</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;key priv_path</code></dd></dl>
+<dd> <code>--key priv_path</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Private key in PEM format</dd></dl>
+<dd> Private key in PEM format</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;insecure, -k</code></dd></dl>
+<dd> <code>--insecure, -k</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Disable SSL credential checks</dd></dl>
+<dd> Disable SSL credential checks</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;userlogin</code></dd></dl>
+<dd> <code>--userlogin</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> User login for login/password authentication</dd></dl>
+<dd> User login for login/password authentication</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;userpass</code></dd></dl>
+<dd> <code>--userpass</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> User password for login/password authentication</dd></dl>
-<p>&nbsp;<wbr></p>
+<dd> User password for login/password authentication</dd></dl>
+<p>&nbsp;</p>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;s3secretkey</code></dd></dl>
+<dd> <code>--s3secretkey</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> AWS S3 authentication: secret key</dd></dl>
+<dd> AWS S3 authentication: secret key</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;s3accesskey</code></dd></dl>
+<dd> <code>--s3accesskey</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> AWS S3 authentication: access key</dd></dl>
+<dd> AWS S3 authentication: access key</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;s3region</code></dd></dl>
+<dd> <code>--s3region</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> AWS S3 authentication: region</dd></dl>
+<dd> AWS S3 authentication: region</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;s3token</code></dd></dl>
+<dd> <code>--s3token</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> AWS S3 security token &#8211; used along with STS temporary credentials</dd></dl>
+<dd> AWS S3 security token &#8211; used along with STS temporary credentials</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;s3alternate</code></dd></dl>
+<dd> <code>--s3alternate</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Specify this flag if you need to use a path-based S3 URL</dd></dl>
+<dd> Specify this flag if you need to use a path-based S3 URL</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;azurekey</code></dd></dl>
+<dd> <code>--azurekey</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> Azure authentication key</dd></dl>
-<p>&nbsp;<wbr>&nbsp;<wbr> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> </p>
+<dd> Azure authentication key</dd></dl>
+<p>&nbsp;&nbsp; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> </p>
 <h2>EXAMPLES</h2>
 <p> <code>Download content and print it on stdout<br/>
-&nbsp;<wbr>&nbsp;<wbr>davix-get&nbsp;<wbr><a rel="nofollow" href="http://example.org/dir1/dir2/file1">http://example.org/dir1/dir2/file1</a> </p>
+&nbsp;&nbsp;davix-get&nbsp;<a rel="nofollow" href="http://example.org/dir1/dir2/file1">http://example.org/dir1/dir2/file1</a> </p>
 <p> Download content to a local file<br/>
-&nbsp;<wbr>&nbsp;<wbr>davix-get s3://bucket.example.org/collection/file2&nbsp;<wbr>/tmp/file2 </p>
+&nbsp;&nbsp;davix-get s3://bucket.example.org/collection/file2&nbsp;/tmp/file2 </p>
 <p> Download content to a local file with VOMS authentication in a Grid environment<br/>
-&nbsp;<wbr>&nbsp;<wbr>davix-get -P grid&nbsp;<wbr><a href="davs://grid-storage.example.org/dir1/file1">davs://grid-storage.example.org/dir1/file1</a>&nbsp;<wbr>/tmp/file1 </p>
+&nbsp;&nbsp;davix-get -P grid&nbsp;<a href="davs://grid-storage.example.org/dir1/file1">davs://grid-storage.example.org/dir1/file1</a>&nbsp;/tmp/file1 </p>
 <p> Download content and print it to stdout, using a OAuth token<br/>
-&nbsp;<wbr>&nbsp;<wbr>davix-get&nbsp;<wbr><a rel="nofollow" href="https://example.org/dir1/tmpfile">https://example.org/dir1/tmpfile</a>&nbsp;<wbr>-H&nbsp;<wbr>&quot;Authorization: Bearer mytoken&quot; </p>
+&nbsp;&nbsp;davix-get&nbsp;<a rel="nofollow" href="https://example.org/dir1/tmpfile">https://example.org/dir1/tmpfile</a>&nbsp;-H&nbsp;&quot;Authorization: Bearer mytoken&quot; </p>
 <p> Download collection to a local directory<br/>
-&nbsp;<wbr>&nbsp;<wbr>davix-get&nbsp;<wbr><a href="dav://example.org/dir">dav://example.org/dir</a>&nbsp;<wbr>./mydir </p>
+&nbsp;&nbsp;davix-get&nbsp;<a href="dav://example.org/dir">dav://example.org/dir</a>&nbsp;./mydir </p>
 <p> </code></p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-libdavix/">libdavix</a>(3),</code><a href="/docs/linux/man/1-davix-get/">davix-get</a>(1),<code><a href="/docs/linux/man/1-davix-put/">davix-put</a>(1),</code> </p>

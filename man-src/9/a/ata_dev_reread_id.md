@@ -13,8 +13,7 @@ description: "ata_dev_reread_id – Re-read IDENTIFY data"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>target ATA device</dd></dl>
+<dd>target ATA device</dd></dl>
 <p> <i>readid_flags</i></p>
 <dl>
 <dd>read ID flags</dd></dl>

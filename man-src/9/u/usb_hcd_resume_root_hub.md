@@ -4,6 +4,7 @@ name: "usb_hcd_resume_root_hub"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_hcd_resume_root_hub/"
+description: "usb_hcd_resume_root_hub - called by HCD to resume its root hub"
 ---
 
 usb_hcd_resume_root_hub - called by HCD to resume its root hub
@@ -15,7 +16,7 @@ usb_hcd_resume_root_hub - called by HCD to resume its root hub
 <h2>Arguments</h2>
 
 <i>hcd</i>
-<dl><dd></dd><dd>host controller for this root hub</dd></dl>
+<dl><dd>host controller for this root hub</dd></dl>
 
 <h2>Description</h2>
 

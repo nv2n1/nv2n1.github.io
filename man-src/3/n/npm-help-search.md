@@ -23,5 +23,5 @@ description: "npm-help-search — Search the help pages"
 <dd>lines: An array of all matching lines (and some adjacent lines).</dd>
 <dt>&bull;</dt>
 <dd>file: Name of the file that matched</dd>
-<dd></dd></dl>
+</dl>
 <p> The silent parameter is not neccessary not used, but it may in the future. </p>

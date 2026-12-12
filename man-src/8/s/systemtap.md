@@ -19,8 +19,7 @@ description: "systemtap – SystemTap initscript service"
 <dd>Start <i>SCRIPT</i>s. If no scripts are specified, start the scripts specified by the DEFAULT_START configuration. If DEFAULT_START is not set, start all scripts in the script directory. For scripts already started, the command is ignored. The command will fail if the scripts fail to start (see also the PASSALL configuration). </dd>
 <p> If the AUTOCOMPILE configuration is on, the command will try to compile or update the specified scripts when one of the below conditions is true:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>The compiled cache file does not exist.</dd>
 <dt>&#8211;</dt>
@@ -185,12 +184,12 @@ script2_REQ=&quot;script1&quot;</code></pre>
 <dl>
 <dd>
 <pre><code>#</code> service systemtap compile myscript -r \
-<br>
+<br/>
 &gt; &lt;KERNEL_VERSION_OF_TARGET_MACHINE&gt;
 <code>#</code> tar czf stap-scripts-&lt;kernel-version&gt;.tar.gz \
-<br>
+<br/>
 &gt; /var/cache/systemtap/&lt;kernel-version&gt; \
-<br>
+<br/>
 &gt; /etc/systemtap/conf.d/&lt;configfile&gt;</pre>
 </dd></dl>
 <p> And then copy this package to the target machine and extract it.</p>

@@ -5,6 +5,7 @@ name: "func-inventory"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-func-inventory/"
+description: "func-inventory -- Takes inventory of data from func minions, and stores them in git."
 ---
 
 func-inventory -- Takes inventory of data from func minions, and stores them in git.

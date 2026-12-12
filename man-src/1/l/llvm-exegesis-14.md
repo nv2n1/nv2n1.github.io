@@ -141,7 +141,7 @@ cluster_id,opcode_name,config,sched_class
 <dd> If set, ignore instructions that do not have a sched class (class idx = 0).</dd>
 <dt><code>-mcpu=&lt;cpu name&gt;</code></dt>
 <dd> If set, measure the cpu characteristics using the counters for this CPU. This is useful when creating new sched models (the host CPU is unknown to LLVM).</dd>
-<dt><code>&#8211;dump-object-to-disk=true</code></dt>
+<dt><code>--dump-object-to-disk=true</code></dt>
 <dd> By default, llvm-exegesis will dump the generated code to a temporary file to enable code inspection. You may disable it to speed up the execution and save disk space.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> <code>llvm-exegesis</code> returns 0 on success. Otherwise, an error message is printed to standard error, and the tool returns a non 0 value.</p>

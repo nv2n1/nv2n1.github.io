@@ -24,7 +24,7 @@ description: "slag2.f –"
  s A - w B
  where s is a non-negative scaling factor chosen so that w, w B,
  and s A do not overflow and, if possible, do not underflow, either.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>A</i> </dd>
@@ -88,7 +88,7 @@ description: "slag2.f –"
  If the eigenvalue is real, then WI is zero. If the
  eigenvalue is complex, then WI is SCALE1 times the imaginary
  part of the eigenvalues. WI will always be non-negative.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

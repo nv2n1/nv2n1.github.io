@@ -4,6 +4,7 @@ name: "sc_buildintv3"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_buildintv3/"
+description: "sc::BuildIntV3 -"
 ---
 
 sc::BuildIntV3 -

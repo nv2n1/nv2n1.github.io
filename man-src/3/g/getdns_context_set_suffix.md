@@ -16,71 +16,59 @@ description: "getdns_context_set_append_name, getdns_context_set_context_update_
 <p> getdns_return_t<br/>
  <code>getdns_context_set_append_name</code> (getdns_context_t context,</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  getdns_append_name_t when_to_append)</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_context_set_context_update_callback</code> (getdns_context_t context,</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  (*callback)(struct getdns_context *context, uint16_t changed_item))</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_context_set_dns_root_servers</code> (getdns_context_t context,</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  getdns_list *root_addresses)</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_context_set_dns_transport</code> (getdns_context_t context,</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  uint16_t transport)</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_contet_set_dnssec_allowed_skew</code> (getdns_context *context,</p>
 <dl>
-<dt>
-</dt><dd> uint32_t skew_seconds)</dd></dl>
+<dd> uint32_t skew_seconds)</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_contet_set_dnssec_trust_anchors</code> (getdns_context *context,</p>
 <dl>
-<dt>
-</dt><dd> getdns_list *trust_anchors)</dd></dl>
+<dd> getdns_list *trust_anchors)</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_context_set_follow_redirects</code> (getdns_context_t context,</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  getdns_redirects_t followredir)</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_context_set_limit_outstanding_queries</code> (getdns_context_t context,</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  uint16_t limit)</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_context_set_namespaces</code> (getdns_context_t context,</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  size_t namespace_count,<br/>
  uint16_t *namespaces)</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_context_set_resolution_type</code> (getdns_context_t context,</p>
 <dl>
-<dt>
-</dt><dd> uint16_t restype)</dd></dl>
+<dd> uint16_t restype)</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_context_set_suffix</code> (getdns_context *context,</p>
 <dl>
-<dt>
-</dt><dd> getdns_list *suffixes)</dd></dl>
+<dd> getdns_list *suffixes)</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_context_set_timeout</code> (getdns_context_t context,</p>
 <dl>
-<dt>
-</dt><dd> uint16_t timeout)</dd></dl>
+<dd> uint16_t timeout)</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> These functions are used to manipulate a previously allocated and initialized context, see getdns_context (3) for more details on the functions used to allocate, initialized and destroy contexts and for a more detailed discussion of the getdns_context in general. </p>
 <p> <code>getdns_context_set_append_name</code> Specifies whether to append a suffix supplied via getdns_context_set_suffix (3) to the query string before the API starts resolving a name. </p>
@@ -133,7 +121,7 @@ description: "getdns_context_set_append_name, getdns_context_set_context_update_
 <dt>&bull;</dt>
 <dd> GETDNS_APPEND_NAME_NEVER.</dd></dl>
 </dl>
-<dt></dt></dl>
+</dl>
 <h2>RETURN VALUES</h2>
 <dd>Upon successful completion the functions return <code>GETDNS_RETURN_GOOD</code> , otherwise the following error values are returned: </dd>
 <p> <code>GETDNS_RETURN_BAD_CONTEXT </code> if the context pointer is invalid </p>

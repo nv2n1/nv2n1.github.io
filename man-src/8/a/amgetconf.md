@@ -10,7 +10,7 @@ description: "amgetconf – look up configuration parameters and manipulate debu
 <p>amgetconf &#8211; look up configuration parameters and manipulate debug logs</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amgetconf</code> [<i>-l|&#8211;list</i>] [<i>&#8211;client</i>] [<i>&#8211;execute-where client|server</i>] [<code>-o</code>&nbsp;<wbr><i>configoption</i>&#8230;] [<i>config</i>] <i>parameter</i></dt></dl>
+<dt> <code>amgetconf</code> [<i>-l|&#8211;list</i>] [<i>&#8211;client</i>] [<i>&#8211;execute-where client|server</i>] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] [<i>config</i>] <i>parameter</i></dt></dl>
 <h2>Description</h2>
 <p><code>Amgetconf</code></p>
 <dd>has three main jobs: to fetch configuration information from the Amanda configuration; to fetch build-time configuration values; and to open and close debug logs for shell scripts. Each is treated in its own subsection, below. If <i>config</i> is not specified, <code>amgetconf</code> assumes it is being run from the configuration directory and that <i>amanda.conf</i> is present. The order of options and arguments does not matter. <i>parameter</i> is always case-insensitive, and &#8216;-&#8216; and &#8216;_&#8217; are treated as identical, just as in <code><a href="/docs/linux/man/5-amanda-conf/">amanda.conf</a></code>(5). See the &quot;<code>CONFIGURATION OVERRIDE</code>&quot; section in <code><a href="/docs/linux/man/8-amanda/">amanda</a></code>(8) for information on the -o option.</dd>

@@ -13,8 +13,7 @@ description: "nand_release_device – [GENERIC] release chip"
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <h2>Description</h2>
 <p>Release chip lock and wake up anyone waiting on the device.</p>
 <h2>Author</h2>

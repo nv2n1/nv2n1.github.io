@@ -13,8 +13,7 @@ description: "nand_block_isreserved – [GENERIC] Check if a block is marked res
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>ofs</i></p>
 <dl>
 <dd>offset from device start</dd></dl>

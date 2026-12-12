@@ -10,20 +10,20 @@ description: "stdbuf – Run COMMAND, with modified buffering operations for its
 
 <p> stdbuf &#8211; Run COMMAND, with modified buffering operations for its standard streams. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>stdbuf</code> <i>,OPTION/</i>&#8230; <i>,COMMAND/</i></p>
+<p> <code>stdbuf</code> <i>OPTION</i>&#8230; <i>COMMAND</i></p>
 <h2>DESCRIPTION</h2>
 <p> Run COMMAND, with modified buffering operations for its standard streams. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-i</code>, <code>&#8211;input</code>=<i>,MODE/</i></dt>
+<dt><code>-i</code>, <code>--input</code>=<i>MODE</i></dt>
 <dd> adjust standard input stream buffering</dd>
-<dt><code>-o</code>, <code>&#8211;output</code>=<i>,MODE/</i></dt>
+<dt><code>-o</code>, <code>--output</code>=<i>MODE</i></dt>
 <dd> adjust standard output stream buffering</dd>
-<dt><code>-e</code>, <code>&#8211;error</code>=<i>,MODE/</i></dt>
+<dt><code>-e</code>, <code>--error</code>=<i>MODE</i></dt>
 <dd> adjust standard error stream buffering</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> If MODE is &#8216;L&#8217; the corresponding stream will be line buffered. This option is invalid with standard input. </p>
 <p> If MODE is &#8216;0&#8217; the corresponding stream will be unbuffered. </p>

@@ -19,12 +19,10 @@ description: "guilt-guard – Assign guards to patches"
 <h2>OPTIONS</h2>
 <p> -l|&#8211;list</p>
 <dl>
-<dt>
-</dt><dd> List all patches and their guards</dd></dl>
+<dd> List all patches and their guards</dd></dl>
 <p> -n|&#8211;none</p>
 <dl>
-<dt>
-</dt><dd> Remove all guards from a patch</dd></dl>
+<dd> Remove all guards from a patch</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Eric Lesh &lt;m[blue]<code>eclesh [at] ucla.edu</code>m[][1]&gt;</p>
 <h2>DOCUMENTATION</h2>
@@ -36,6 +34,5 @@ description: "guilt-guard – Assign guards to patches"
 <dt> 1.</dt>
 <dd> eclesh [at] ucla.edu</dd>
 <dl>
-<dt>
-</dt><dd> mailto:eclesh [at] ucla.edu</dd></dl>
+<dd> mailto:eclesh [at] ucla.edu</dd></dl>
 </dl>

@@ -15,11 +15,11 @@ description: "HTMLLinker – tool to fix up href references in HTML files"
 <p> <code>HTMLLinker</code> accepts the following options (multiple <i>input files</i>, <i>-l</i> and <i>-d</i> options are allowed): </p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Prints a short list of available options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Displays version information.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>Prints additional information while processing.</dd>
 <dt><code>-Warn</code><i> [YES|NO]</i></dt>
 <dd>Print additional information about unresolved links.</dd>

@@ -467,8 +467,7 @@ description: "XmIconGadget — The IconGadget widget class"
 <dt><code>XmNviewType</code></dt>
 <dd>Specifies the view (combination of pixmaps/text) that will be displayed. If the IconGadget is a child of a Container widget, however, then the specification of this resource will be taken from the Container&#8212; if Container&#8217;s <code>XmNentryViewType</code> is either <code>XmLARGE_ICON</code> or <code>XmSMALL_ICON</code>, then IconGadget&#8217;s <code>XmNviewType</code> takes that value; otherwise, the default is <code>XmLARGE_ICON</code>. This resource is set to one of the following:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmLARGE_ICON</code></dt>
 <dd>The pixmap specified by <code>XmNlargeIconPixmap</code> is displayed with the <code>XmNlabelString</code> beneath it.</dd>
 <dt><code>XmSMALL_ICON</code></dt>
@@ -477,8 +476,7 @@ description: "XmIconGadget — The IconGadget widget class"
 <dt><code>XmNvisualEmphasis</code></dt>
 <dd>Specifies the visual state of the IconGadget. If the IconGadget is in a selected state all visuals are displayed using the Container <code>XmNselectColor</code> resource. It is set to one of the following:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmSELECTED</code></dt>
 <dd>The IconGadget is in the selected state and displays the appropriate visuals.</dd>
 <dt><code>XmNOT_SELECTED</code></dt>

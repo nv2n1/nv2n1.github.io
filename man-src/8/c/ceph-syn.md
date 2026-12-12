@@ -12,21 +12,21 @@ description: "ceph-syn – ceph synthetic workload generator"
 <pre><code>ceph-syn</code> [ -m <i>monaddr</i>:<i>port</i> ] --syn <i>command</i> <i>...</i></pre>
 <h2>Description</h2>
 <p><code>ceph-syn</code> is a simple synthetic workload generator for the Ceph distributed file system. It uses the userspace client library to generate simple workloads against a currently running file system. The file system need not be mounted via ceph-fuse(8) or the kernel client. </p>
-<p> One or more <code>&#8211;syn</code> command arguments specify the particular workload, as documented below.</p>
+<p> One or more <code>--syn</code> command arguments specify the particular workload, as documented below.</p>
 <h2>Options</h2>
 <dl>
 <dt><code>-d</code></dt>
 <dd>Detach from console and daemonize after startup.</dd>
-<dt><code>-c ceph.conf, &#8211;conf=ceph.conf</code></dt>
+<dt><code>-c ceph.conf, --conf=ceph.conf</code></dt>
 <dd>Use <i>ceph.conf</i> configuration file instead of the default <code>/etc/ceph/ceph.conf</code> to determine monitor addresses during startup.</dd>
 <dt><code>-m monaddress[:port]</code></dt>
 <dd>Connect to specified monitor (instead of looking through <code>ceph.conf</code>).</dd>
-<dt><code>&#8211;num_client num</code></dt>
+<dt><code>--num_client num</code></dt>
 <dd>Run num different clients, each in a separate thread.</dd>
-<dt><code>&#8211;syn workloadspec</code></dt>
+<dt><code>--syn workloadspec</code></dt>
 <dd>Run the given workload. May be specified as many times as needed. Workloads will normally run sequentially.</dd></dl>
 <h2>Workloads</h2>
-<p>Each workload should be preceded by <code>&#8211;syn</code> on the command line. This is not a complete list.</p>
+<p>Each workload should be preceded by <code>--syn</code> on the command line. This is not a complete list.</p>
 <dl>
 <dt><code>mknap</code> <i>path</i> <i>snapname</i></dt>
 <dd>Create a snapshot called <i>snapname</i> on <i>path</i>.</dd>

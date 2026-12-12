@@ -14,37 +14,37 @@ description: "audit2allow – generate SELinux policy allow/dontaudit rules from
 <p> <code>audit2allow</code> [<i>options</i>]</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a | &#8211;all</code></dt>
+<dt><code>-a | --all</code></dt>
 <dd> Read input from audit and message log, conflicts with -i</dd>
-<dt><code>-b | &#8211;boot</code></dt>
+<dt><code>-b | --boot</code></dt>
 <dd> Read input from audit messages since last boot conflicts with -i</dd>
-<dt><code>-d | &#8211;dmesg</code></dt>
+<dt><code>-d | --dmesg</code></dt>
 <dd> Read input from output of <i>/bin/dmesg.</i> Note that all audit messages are not available via dmesg when auditd is running; use &quot;ausearch -m avc | audit2allow&quot; or &quot;-a&quot; instead.</dd>
-<dt><code>-D | &#8211;dontaudit</code></dt>
+<dt><code>-D | --dontaudit</code></dt>
 <dd> Generate dontaudit rules (Default: allow)</dd>
-<dt><code>-h | &#8211;help</code></dt>
+<dt><code>-h | --help</code></dt>
 <dd> Print a short usage message</dd>
-<dt><code>-i &lt;inputfile&gt; | &#8211;input &lt;inputfile&gt;</code></dt>
+<dt><code>-i &lt;inputfile&gt; | --input &lt;inputfile&gt;</code></dt>
 <dd> read input from <i>&lt;inputfile&gt;</i></dd>
-<dt><code>-l | &#8211;lastreload</code></dt>
+<dt><code>-l | --lastreload</code></dt>
 <dd> read input only after last policy reload</dd>
-<dt><code>-m &lt;modulename&gt; | &#8211;module &lt;modulename&gt;</code></dt>
+<dt><code>-m &lt;modulename&gt; | --module &lt;modulename&gt;</code></dt>
 <dd> Generate module/require output &lt;modulename&gt;</dd>
 <dt><code>-M &lt;modulename&gt; </code></dt>
 <dd> Generate loadable module package, conflicts with -o</dd>
-<dt><code>-p &lt;policyfile&gt; | &#8211;policy &lt;policyfile&gt;</code></dt>
+<dt><code>-p &lt;policyfile&gt; | --policy &lt;policyfile&gt;</code></dt>
 <dd> Policy file to use for analysis</dd>
-<dt><code>-o &lt;outputfile&gt; | &#8211;output &lt;outputfile&gt;</code></dt>
+<dt><code>-o &lt;outputfile&gt; | --output &lt;outputfile&gt;</code></dt>
 <dd> append output to <i>&lt;outputfile&gt;</i></dd>
-<dt><code>-r | &#8211;requires</code></dt>
+<dt><code>-r | --requires</code></dt>
 <dd> Generate require output syntax for loadable modules.</dd>
-<dt><code>-N | &#8211;noreference</code></dt>
+<dt><code>-N | --noreference</code></dt>
 <dd> Do not generate reference policy, traditional style allow rules. This is the default behavior.</dd>
-<dt><code>-R | &#8211;reference</code></dt>
+<dt><code>-R | --reference</code></dt>
 <dd> Generate reference policy using installed macros. This attempts to match denials against interfaces and may be inaccurate.</dd>
-<dt><code>-w | &#8211;why</code></dt>
+<dt><code>-w | --why</code></dt>
 <dd> Translates SELinux audit messages into a description of why the access was denied </dd>
-<dt><code>-v | &#8211;verbose</code></dt>
+<dt><code>-v | --verbose</code></dt>
 <dd> Turn on verbose output </dd>
 </dl>
 <h2>DESCRIPTION</h2>

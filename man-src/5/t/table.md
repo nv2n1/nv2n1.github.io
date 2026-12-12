@@ -21,13 +21,13 @@ table mymapping { key1 = value1, key2 = value2, key3 = value3 }
 When using a
 Ql file
 table, a list will be written with each value on a line by itself:
-<dl><dt></dt><dd>value1
+<dl><dd>value1
 value2
 value3
 </dd></dl>
 A mapping will be written with each key and value on a line,
 whitespaces separating both columns:
-<dl><dt></dt><dd>key1 value1
+<dl><dd>key1 value1
 key2 value2
 key3 value3
 </dd></dl>
@@ -37,7 +37,7 @@ utility with no syntax change.
 Tables using a
 Ql file
 or Berkeley DB backend will be referenced as follows:
-<dl><dt></dt><dd>table name file:/path/to/file
+<dl><dd>table name file:/path/to/file
 table name db:/path/to/file.db
 </dd></dl></pre>
 <h3>Aliasing tables</h3>
@@ -50,7 +50,7 @@ accept for domain example.org virtual &lt;myaliases&gt; deliver to mbox
 In a primary domain context, the key is the user part of the recipient address,
 whilst the value is one or many recipients as described in
 <code><a href="//www.systutorials.com/docs/linux/man/5-aliases/">aliases</a></code>(5):
-<dl><dt></dt><dd>user1 otheruser
+<dl><dd>user1 otheruser
 user2 otheruser1,otheruser2
 user3 otheruser [at] example.com
 </dd></dl>
@@ -59,7 +59,7 @@ address or a catch all, following selection rules described in
 <code>smtpd.conf</code>(5),
 and the value is one or many recipients as described in
 <code><a href="//www.systutorials.com/docs/linux/man/5-aliases/">aliases</a></code>(5):
-<dl><dt></dt><dd>user1 otheruser
+<dl><dd>user1 otheruser
 user2 [at] example.org otheruser1,otheruser2
 @example.org otheruser [at] example.com
 @ catchall [at] example.com
@@ -78,7 +78,7 @@ Ql file
 and
 <code><a href="//www.systutorials.com/docs/linux/man/3-dbopen/">dbopen</a></code>(3)
 backends, a wildcard may be used so the domain table may contain:
-<dl><dt></dt><dd>example.org
+<dl><dd>example.org
 *.example.org
 </dd></dl></pre>
 <h3>Credentials tables</h3>
@@ -90,7 +90,7 @@ accept for any relay tls+<a href="auth://label@host">auth://label@host</a> auth 
 </dd></dl>
 In a listener context, the credentials are a mapping of username and encrypted
 passwords:
-<dl><dt></dt><dd>user1 $2a$06$hIJ4QfMcp.90nJwKqGbKM.MybArjHOTpEtoTV.DgLYAiThuoYmTSe
+<dl><dd>user1 $2a$06$hIJ4QfMcp.90nJwKqGbKM.MybArjHOTpEtoTV.DgLYAiThuoYmTSe
 user2 $2a$06$bwSmUOBGcZGamIfRuXGTvuTo3VLbPG9k5yeKNMBtULBhksV5KdGsK
 </dd></dl>
 The passwords are to be encrypted using the
@@ -99,7 +99,7 @@ encrypt subcommand.
 In a relay context, the credentials are a mapping of labels and
 username:password pairs,
 where the username may be omitted if identical to the label:
-<dl><dt></dt><dd>label1 user:password
+<dl><dd>label1 user:password
 label2 password
 </dd></dl>
 The label must be unique and is used as a selector for the proper credentials
@@ -114,7 +114,7 @@ The password is not encrypted as it must be provided to the remote host.</pre>
 When used as a &quot;from source&quot;, the address of a client is compared to the list
 of addresses in the table until a match is found.
 A netaddr table can contain exact addresses or netmasks, and looks as follow:
-<dl><dt></dt><dd>192.168.1.1
+<dl><dd>192.168.1.1
 ::1
 ipv6:::1
 192.168.1.0/24
@@ -128,7 +128,7 @@ ipv6:::1
 The userinfo table is a mapping from virtual user names to a set of system user
 ID, group ID and path to home directory.
 A userinfo table looks as follows:
-<dl><dt></dt><dd>joe 1000:100:/home/virtual/joe
+<dl><dd>joe 1000:100:/home/virtual/joe
 jack 1000:100:/home/virtual/jack
 </dd></dl>
 In this example, both joe and jack are virtual users mapped to the local
@@ -144,7 +144,7 @@ file.</pre>
 </dd></dl>
 Successive queries to the source table will return the elements one by one.
 A source table looks as follow:
-<dl><dt></dt><dd>192.168.1.2
+<dl><dd>192.168.1.2
 192.168.1.3
 ::1
 ::2
@@ -162,7 +162,7 @@ A mailaddr entry is used to match an email address against a username,
 a domain or a full email address.
 A &quot;*&quot; wildcard may be used in part of the domain name.
 A mailaddr table looks as follow:
-<dl><dt></dt><dd>user
+<dl><dd>user
 @domain
 user [at] domain
 user@*.domain
@@ -180,7 +180,7 @@ In relay context, the table is used to determine the hostname for the HELO
 sequence of the SMTP protocol, depending on the local address used for the
 outgoing connection.
 The format is a mapping from inet4 or inet6 addresses to hostnames:
-<dl><dt></dt><dd>::1 localhost
+<dl><dd>::1 localhost
 127.0.0.1 localhost
 88.190.23.165 <a rel="nofollow" href="http://www.opensmtpd.org">www.opensmtpd.org</a>
 </dd></dl></pre>

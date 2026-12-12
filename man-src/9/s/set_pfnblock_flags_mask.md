@@ -4,6 +4,7 @@ name: "set_pfnblock_flags_mask"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-set_pfnblock_flags_mask/"
+description: "set_pfnblock_flags_mask - Set the requested group of flags for a pageblock_nr_pages block of pages"
 ---
 
 set_pfnblock_flags_mask - Set the requested group of flags for a pageblock_nr_pages block of pages
@@ -15,7 +16,7 @@ set_pfnblock_flags_mask - Set the requested group of flags for a pageblock_nr_pa
 <h2>Arguments</h2>
 
 <i>page</i>
-<dl><dd></dd><dd>The page within the block of interest</dd></dl>
+<dl><dd>The page within the block of interest</dd></dl>
  
 
  <i>flags</i>

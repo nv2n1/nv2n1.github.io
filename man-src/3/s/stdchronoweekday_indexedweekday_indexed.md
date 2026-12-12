@@ -4,6 +4,7 @@ name: "stdchronoweekday_indexedweekday_indexed"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoweekday_indexedweekday_indexed/"
+description: "std::chrono::weekday_indexed::weekday_indexed - std::chrono::weekday_indexed::weekday_indexed"
 ---
 
 std::chrono::weekday_indexed::weekday_indexed - std::chrono::weekday_indexed::weekday_indexed
@@ -36,9 +37,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;2019-10-08
+&nbsp;&nbsp;2019-10-08
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;convenience syntax for constructing a weekday_indexed or weekday_last from this weekday 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;convenience syntax for constructing a weekday_indexed or weekday_last from this weekday 
 operator[] <i>(public member function of std::chrono::weekday)</i> 

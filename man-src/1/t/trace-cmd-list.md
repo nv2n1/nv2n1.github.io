@@ -16,18 +16,15 @@ description: "trace-cmd-list – list available plugins, events or options for F
 <h2>OPTIONS</h2>
 <p> <code>-e</code> [<i>regex</i>]</p>
 <dl>
-<dt>
-</dt><dd> This option will list the available events that are enabled on the local system. </dd>
+<dd> This option will list the available events that are enabled on the local system. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 It takes an optional argument that uses '<a href="//www.systutorials.com/docs/linux/man/3-regcomp/">regcomp</a>(3)' expressions to seach.
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 trace-cmd list -e '^sys.*'
 </pre>
@@ -35,35 +32,27 @@ trace-cmd list -e '^sys.*'
 </dl>
 <p> <code>-F</code></p>
 <dl>
-<dt>
-</dt><dd> Used with <code>-e</code><i>regex</i> to show those events formats.</dd></dl>
+<dd> Used with <code>-e</code><i>regex</i> to show those events formats.</dd></dl>
 <p> <code>-l</code></p>
 <dl>
-<dt>
-</dt><dd> Used with <code>-e</code><i>regex</i> to show those events filters.</dd></dl>
+<dd> Used with <code>-e</code><i>regex</i> to show those events filters.</dd></dl>
 <p> <code>-R</code></p>
 <dl>
-<dt>
-</dt><dd> Used with <code>-e</code><i>regex</i> to show those events triggers.</dd></dl>
+<dd> Used with <code>-e</code><i>regex</i> to show those events triggers.</dd></dl>
 <p> <code>-t</code></p>
 <dl>
-<dt>
-</dt><dd> This option will list the available tracers that are enabled on the local system.</dd></dl>
+<dd> This option will list the available tracers that are enabled on the local system.</dd></dl>
 <p> <code>-p</code></p>
 <dl>
-<dt>
-</dt><dd> Same as <code>-t</code> and only for legacy purposes.</dd></dl>
+<dd> Same as <code>-t</code> and only for legacy purposes.</dd></dl>
 <p> <code>-o</code></p>
 <dl>
-<dt>
-</dt><dd> This option will list the available Ftrace options that are configured on the local system.</dd></dl>
+<dd> This option will list the available Ftrace options that are configured on the local system.</dd></dl>
 <p> <code>-f</code> [<i>regex</i>]</p>
 <dl>
-<dt>
-</dt><dd> This option will list the available filter functions. These are the list of functions on the system that you can trace, or filter on. It takes an optional argument that uses <i><a href="/docs/linux/man/3-regcomp/">regcomp</a>(3)</i> expressions to seach. </dd>
+<dd> This option will list the available filter functions. These are the list of functions on the system that you can trace, or filter on. It takes an optional argument that uses <i><a href="/docs/linux/man/3-regcomp/">regcomp</a>(3)</i> expressions to seach. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 trace-cmd list -f '^sched.*'
 </pre>
@@ -71,20 +60,16 @@ trace-cmd list -f '^sched.*'
 </dl>
 <p> <code>-P</code></p>
 <dl>
-<dt>
-</dt><dd> List the plugin files that get loaded on trace-cmd report.</dd></dl>
+<dd> List the plugin files that get loaded on trace-cmd report.</dd></dl>
 <p> <code>-O</code></p>
 <dl>
-<dt>
-</dt><dd> List plugin options that can be used by trace-cmd report <code>-O</code> option.</dd></dl>
+<dd> List plugin options that can be used by trace-cmd report <code>-O</code> option.</dd></dl>
 <p> <code>-B</code></p>
 <dl>
-<dt>
-</dt><dd> List defined buffer instances (sub buffers).</dd></dl>
+<dd> List defined buffer instances (sub buffers).</dd></dl>
 <p> <code>-C</code></p>
 <dl>
-<dt>
-</dt><dd> List defined clocks that can be used with trace-cmd record -C. The one in brackets ([]) is the active clock.</dd></dl>
+<dd> List defined clocks that can be used with trace-cmd record -C. The one in brackets ([]) is the active clock.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-trace-cmd/">trace-cmd</a>(1), <a href="/docs/linux/man/1-trace-cmd-record/">trace-cmd-record</a>(1), <a href="/docs/linux/man/1-trace-cmd-report/">trace-cmd-report</a>(1), <a href="/docs/linux/man/1-trace-cmd-start/">trace-cmd-start</a>(1), <a href="/docs/linux/man/1-trace-cmd-stop/">trace-cmd-stop</a>(1), <a href="/docs/linux/man/1-trace-cmd-extract/">trace-cmd-extract</a>(1), <a href="/docs/linux/man/1-trace-cmd-reset/">trace-cmd-reset</a>(1), <a href="/docs/linux/man/1-trace-cmd-split/">trace-cmd-split</a>(1), <a href="/docs/linux/man/1-trace-cmd-listen/">trace-cmd-listen</a>(1)</p>
 <h2>AUTHOR</h2>
@@ -98,6 +83,5 @@ trace-cmd list -f '^sched.*'
 <dt> 1.</dt>
 <dd> rostedt [at] goodmis.org</dd>
 <dl>
-<dt>
-</dt><dd> mailto:rostedt [at] goodmis.org</dd></dl>
+<dd> mailto:rostedt [at] goodmis.org</dd></dl>
 </dl>

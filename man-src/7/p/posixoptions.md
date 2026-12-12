@@ -434,61 +434,43 @@ description: "posixoptions – optional parts of the POSIX standard"
 <p>This option implies the following options: </p>
 <dl>
 <dt><code>_POSIX_ASYNCHRONOUS_IO</code>==<code>200112L</code></dt>
-<dd>
-</dd><dt><code>_POSIX_FSYNC</code></dt>
-<dd>
-</dd><dt><code>_POSIX_MAPPED_FILES</code></dt>
-<dd>
-</dd><dt><code>_POSIX_MEMLOCK</code>==<code>200112L</code></dt>
-<dd>
-</dd><dt><code>_POSIX_MEMLOCK_RANGE</code>==<code>200112L</code></dt>
-<dd>
-</dd><dt><code>_POSIX_MEMORY_PROTECTION</code></dt>
-<dd>
-</dd><dt><code>_POSIX_MESSAGE_PASSING</code>==<code>200112L</code></dt>
-<dd>
-</dd><dt><code>_POSIX_PRIORITIZED_IO</code></dt>
-<dd>
-</dd><dt><code>_POSIX_PRIORITY_SCHEDULING</code>==<code>200112L</code></dt>
-<dd>
-</dd><dt><code>_POSIX_REALTIME_SIGNALS</code>==<code>200112L</code></dt>
-<dd>
-</dd><dt><code>_POSIX_SEMAPHORES</code>==<code>200112L</code></dt>
-<dd>
-</dd><dt><code>_POSIX_SHARED_MEMORY_OBJECTS</code>==<code>200112L</code></dt>
-<dd>
-</dd><dt><code>_POSIX_SYNCHRONIZED_IO</code>==<code>200112L</code></dt>
-<dd>
-</dd><dt><code>_POSIX_TIMERS</code>==<code>200112L</code></dt>
-<dd></dd></dl>
+<dt><code>_POSIX_FSYNC</code></dt>
+<dt><code>_POSIX_MAPPED_FILES</code></dt>
+<dt><code>_POSIX_MEMLOCK</code>==<code>200112L</code></dt>
+<dt><code>_POSIX_MEMLOCK_RANGE</code>==<code>200112L</code></dt>
+<dt><code>_POSIX_MEMORY_PROTECTION</code></dt>
+<dt><code>_POSIX_MESSAGE_PASSING</code>==<code>200112L</code></dt>
+<dt><code>_POSIX_PRIORITIZED_IO</code></dt>
+<dt><code>_POSIX_PRIORITY_SCHEDULING</code>==<code>200112L</code></dt>
+<dt><code>_POSIX_REALTIME_SIGNALS</code>==<code>200112L</code></dt>
+<dt><code>_POSIX_SEMAPHORES</code>==<code>200112L</code></dt>
+<dt><code>_POSIX_SHARED_MEMORY_OBJECTS</code>==<code>200112L</code></dt>
+<dt><code>_POSIX_SYNCHRONIZED_IO</code>==<code>200112L</code></dt>
+<dt><code>_POSIX_TIMERS</code>==<code>200112L</code></dt>
+</dl>
 <h3>Adv &#8211; &#8212; &#8211; &#8212;</h3>
 <p>The Advanced Realtime option group implies that the following options are all defined to 200112L: </p>
 <dl>
 <dt><code>_POSIX_ADVISORY_INFO</code></dt>
-<dd>
-</dd><dt><code>_POSIX_CLOCK_SELECTION</code></dt>
+<dt><code>_POSIX_CLOCK_SELECTION</code></dt>
 <dd>(implies <code>_POSIX_TIMERS</code>)</dd>
 <dt><code>_POSIX_CPUTIME</code></dt>
 <dd>(implies <code>_POSIX_TIMERS</code>)</dd>
 <dt><code>_POSIX_MONOTONIC_CLOCK</code></dt>
 <dd>(implies <code>_POSIX_TIMERS</code>)</dd>
 <dt><code>_POSIX_SPAWN</code></dt>
-<dd>
-</dd><dt><code>_POSIX_SPORADIC_SERVER</code></dt>
+<dt><code>_POSIX_SPORADIC_SERVER</code></dt>
 <dd>(implies <code>_POSIX_PRIORITY_SCHEDULING</code>)</dd>
 <dt><code>_POSIX_TIMEOUTS</code></dt>
-<dd>
-</dd><dt><code>_POSIX_TYPED_MEMORY_OBJECTS</code></dt>
-<dd></dd></dl>
+<dt><code>_POSIX_TYPED_MEMORY_OBJECTS</code></dt>
+</dl>
 <h3>Xsi &#8211; _Xopen_Realtime_Threads &#8211; _Sc_Xopen_Realtime_Threads</h3>
 <p>This option implies that the following options are all defined to 200112L: </p>
 <dl>
 <dt><code>_POSIX_THREAD_PRIO_INHERIT</code></dt>
-<dd>
-</dd><dt><code>_POSIX_THREAD_PRIO_PROTECT</code></dt>
-<dd>
-</dd><dt><code>_POSIX_THREAD_PRIORITY_SCHEDULING</code></dt>
-<dd></dd></dl>
+<dt><code>_POSIX_THREAD_PRIO_PROTECT</code></dt>
+<dt><code>_POSIX_THREAD_PRIORITY_SCHEDULING</code></dt>
+</dl>
 <h3>Advanced Realtime Threads &#8211; &#8212; &#8211; &#8212;</h3>
 <p>This option implies that the following options are all defined to 200112L: </p>
 <dl>
@@ -504,13 +486,10 @@ description: "posixoptions – optional parts of the POSIX standard"
 <p>This option implies that the following options are all defined to 200112L: </p>
 <dl>
 <dt><code>_POSIX_TRACE</code></dt>
-<dd>
-</dd><dt><code>_POSIX_TRACE_EVENT_FILTER</code></dt>
-<dd>
-</dd><dt><code>_POSIX_TRACE_LOG</code></dt>
-<dd>
-</dd><dt><code>_POSIX_TRACE_INHERIT</code></dt>
-<dd></dd></dl>
+<dt><code>_POSIX_TRACE_EVENT_FILTER</code></dt>
+<dt><code>_POSIX_TRACE_LOG</code></dt>
+<dt><code>_POSIX_TRACE_INHERIT</code></dt>
+</dl>
 <h3>Streams &#8211; _Xopen_Streams &#8211; _Sc_Xopen_Streams</h3>
 <p>The following functions are present: </p>
 <pre><i>fattach</i>()
@@ -544,39 +523,25 @@ description: "posixoptions – optional parts of the POSIX standard"
 <p>This option implies the following options: </p>
 <dl>
 <dt><code>_POSIX_FSYNC</code></dt>
-<dd>
-</dd><dt><code>_POSIX_MAPPED_FILES</code></dt>
-<dd>
-</dd><dt><code>_POSIX_MEMORY_PROTECTION</code></dt>
-<dd>
-</dd><dt><code>_POSIX_THREAD_ATTR_STACKADDR</code></dt>
-<dd>
-</dd><dt><code>_POSIX_THREAD_ATTR_STACKSIZE</code></dt>
-<dd>
-</dd><dt><code>_POSIX_THREAD_PROCESS_SHARED</code></dt>
-<dd>
-</dd><dt><code>_POSIX_THREAD_SAFE_FUNCTIONS</code></dt>
-<dd>
-</dd><dt><code>_POSIX_THREADS</code></dt>
-<dd></dd></dl>
+<dt><code>_POSIX_MAPPED_FILES</code></dt>
+<dt><code>_POSIX_MEMORY_PROTECTION</code></dt>
+<dt><code>_POSIX_THREAD_ATTR_STACKADDR</code></dt>
+<dt><code>_POSIX_THREAD_ATTR_STACKSIZE</code></dt>
+<dt><code>_POSIX_THREAD_PROCESS_SHARED</code></dt>
+<dt><code>_POSIX_THREAD_SAFE_FUNCTIONS</code></dt>
+<dt><code>_POSIX_THREADS</code></dt>
+</dl>
 <p> This option may imply the following options from the XSI option groups: </p>
 <dl>
 <dt>Encryption (<code>_XOPEN_CRYPT</code>)</dt>
-<dd>
-</dd><dt>Realtime (<code>_XOPEN_REALTIME</code>)</dt>
-<dd>
-</dd><dt>Advanced Realtime (<code>ADB</code>)</dt>
-<dd>
-</dd><dt>Realtime Threads (<code>_XOPEN_REALTIME_THREADS</code>)</dt>
-<dd>
-</dd><dt>Advanced Realtime Threads (<code>ADVANCED REALTIME THREADS</code>)</dt>
-<dd>
-</dd><dt>Tracing (<code>TRACING</code>)</dt>
-<dd>
-</dd><dt>XSI Streams (<code>STREAMS</code>)</dt>
-<dd>
-</dd><dt>Legacy (<code>_XOPEN_LEGACY</code>)</dt>
-<dd></dd></dl>
+<dt>Realtime (<code>_XOPEN_REALTIME</code>)</dt>
+<dt>Advanced Realtime (<code>ADB</code>)</dt>
+<dt>Realtime Threads (<code>_XOPEN_REALTIME_THREADS</code>)</dt>
+<dt>Advanced Realtime Threads (<code>ADVANCED REALTIME THREADS</code>)</dt>
+<dt>Tracing (<code>TRACING</code>)</dt>
+<dt>XSI Streams (<code>STREAMS</code>)</dt>
+<dt>Legacy (<code>_XOPEN_LEGACY</code>)</dt>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/3-sysconf/">sysconf</a></code>(3), <code><a href="/docs/linux/man/7-standards/">standards</a></code>(7)</p>
 <h2>Colophon</h2>

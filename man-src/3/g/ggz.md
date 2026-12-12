@@ -294,12 +294,10 @@ description: "ggz.h –"
 <h2>Detailed Description</h2>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Brent M. Hendricks</dd></dl>
+<dd> Brent M. Hendricks</dd></dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> Fri Nov 2 23:32:17 2001 </dd>
+<dd> Fri Nov 2 23:32:17 2001 </dd>
 <p> <code>Id</code>.RS 4 <code>ggz.h</code>,v 1.59 2005/05/21 10:19:22 josef Exp</dl>
 <p> Header file for ggz components lib </p>
 <p> Copyright (C) 2001 Brent Hendricks. </p>

@@ -13,8 +13,7 @@ description: "ilsel_disable – Disable an ILSEL set"
 <h2>Arguments</h2>
 <p><i>irq</i></p>
 <dl>
-<dd>
-</dd><dd>Bit position for ILSEL set value (retval from enable routines)</dd></dl>
+<dd>Bit position for ILSEL set value (retval from enable routines)</dd></dl>
 <h2>Description</h2>
 <p>Disable a previously enabled ILSEL set.</p>
 <h2>Author</h2>

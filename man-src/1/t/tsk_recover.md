@@ -40,7 +40,7 @@ description: "tsk_recover – Export files from an image into a local directory"
 </dl>
 <h2>EXAMPLES</h2>
 <p> To recover only unallocated files from image.dd to the recovered directory: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt># tsk_recover ./image.dd ./recovered</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt># tsk_recover ./image.dd ./recovered</p>
 <h2>AUTHOR</h2>
 <p> Brian Carrier &lt;carrier at sleuthkit dot org&gt; </p>
 <p> Send documentation updates to &lt;doc-updates at sleuthkit dot org&gt; </p>

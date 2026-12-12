@@ -5,6 +5,7 @@ name: "xcursorlibraryloadcursor"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xcursorlibraryloadcursor/"
+description: "XCURSOR – Cursor management library"
 ---
 
 <p> XCURSOR &#8211; Cursor management library  </p>

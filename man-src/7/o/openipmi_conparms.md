@@ -16,31 +16,30 @@ description: "openipmi_cmdparms – Connection parameters for OpenIPMI"
 <dl>
 <dt><i>smi-num</i></dt>
 <dd>The SMI interface for the local connection. There may be more than one BMC connection on a system and they are generally numbered, like <code>/dev/ipmi0</code>, <code>/dev/ipmi1</code>, etc. </dd>
-<dt><code>-U&nbsp;<wbr></code><i>username</i></dt>
+<dt><code>-U&nbsp;</code><i>username</i></dt>
 <dd>Use the given <i>username</i> for the LAN connection. If none is given, then no username is used. </dd>
-<dt><code>-P&nbsp;<wbr></code><i>password</i></dt>
+<dt><code>-P&nbsp;</code><i>password</i></dt>
 <dd>The <i>password</i> to use for the connection. If none is given, the user is assumed to have an empty password </dd>
 <dt><code>-p</code>[<code>2</code>] <i>port</i></dt>
 <dd>The UCP <i>port</i> to connect to. This defaults to the standard 623 port, so it is not necessary unless a special port is required. Note that since you can have two connections (hosts), <code>-p</code> is for the first host and <code>-p2</code> is for the second host. </dd>
-<dt><code>-A&nbsp;<wbr></code><i>authtype</i></dt>
+<dt><code>-A&nbsp;</code><i>authtype</i></dt>
 <dd>The <i>authentication type</i> to use, one of <code>rmcp+</code>, <code>md5</code>, <code>md2</code>, <code>straight</code>, or <code>none</code>. If you don&#8217;t supply this, the most secure one available is chosen, in the order given in the previous list. </dd>
-<dt><code>-L&nbsp;<wbr></code><i>privilege</i></dt>
+<dt><code>-L&nbsp;</code><i>privilege</i></dt>
 <dd>The <i>privilege</i> to use for the connection. Lower privileges cannot execute some commands. Privileges are: <code>callback</code>, <code>user</code>, <code>operator</code>, <code>admin</code>, and <code>oem</code>. The default is <code>admin</code>. </dd>
-<dt><code>-Ra&nbsp;<wbr></code><i>authentication algorithm</i></dt>
+<dt><code>-Ra&nbsp;</code><i>authentication algorithm</i></dt>
 <dd>Set the <i>RMCP+ authentication algorithm</i> to use. Options are: <code>bmcpick</code>, <code>rakp_none</code>, <code>rakp_hmac_sha1</code>, and <code>rakp_hmac_md5</code>. The <code>bmcpick</code> option is used by default, which means the BMC picks the algorithm it wants to use. </dd>
-<dt><code>-Ri&nbsp;<wbr></code><i>integrity algorithm</i></dt>
+<dt><code>-Ri&nbsp;</code><i>integrity algorithm</i></dt>
 <dd>The <i>RMCP+ integrity algorithm</i> to use. This ensures that the data has not be altered between the sender and receiver. Valid options are: <code>bmcpick</code>, <code>none</code>, <code>hmac_sha1</code>, <code>hmac_md5</code>, and <code>md5</code>. The <code>bmcpick</code> option is used by default, which means the BMC picks the algorithm it wants to use. </dd>
-<dt><code>-Rc&nbsp;<wbr></code><i>confidentiality algorithm</i></dt>
+<dt><code>-Rc&nbsp;</code><i>confidentiality algorithm</i></dt>
 <dd>The <i>RMCP+ confidentiality (encryption) algorithm</i> to use. This keeps eavesdroppers from seeing the data. Valid values are: <code>bmcpick</code>, <code>aes_cbc_128</code>, <code>xrc4_128</code>, and <code>xrc_40</code>. The <code>bmcpick</code> option is used by default, which means the BMC picks the algorithm it wants to use. </dd>
 <dt><code>-Rl</code></dt>
 <dd>If this is specified, the username is looked up using the privilege level along with the username. This allows the same name to have different passwords with different privilege levels. </dd>
-<dt><code>-Rk&nbsp;<wbr></code><i>BMC Key</i></dt>
+<dt><code>-Rk&nbsp;</code><i>BMC Key</i></dt>
 <dd>If the system requires two-key lookups, this specifies the <i>second key</i> (the BMC key) to use. This is ignored if two-key lookups are not enabled by the BMC. </dd>
-<dt><code>-H&nbsp;<wbr></code><i>hackname</i></dt>
+<dt><code>-H&nbsp;</code><i>hackname</i></dt>
 <dd>Well, it always happens. Things in the field don&#8217;t work quite like they are supposed to. There was some vagueness in the first IPMI specs and different vendors interpreted RMCP+ in different ways. This allows different options to be supported. Try different hacks if your RMCP+ systems don&#8217;t authenticate properly. These are: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>rakp3_wrong_rolem</code></dt>
 <dd>Some systems use the incorrect Role(m) field in a specific authentication message (the RAKP3 message). This is a common problem. </dd>
 <dt><code>rmcpp_integ_sik</code></dt>

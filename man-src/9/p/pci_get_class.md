@@ -13,8 +13,7 @@ description: "pci_get_class – begin or continue searching for a PCI device by 
 <h2>Arguments</h2>
 <p><i>class</i></p>
 <dl>
-<dd>
-</dd><dd>search for a PCI device with this class designation</dd></dl>
+<dd>search for a PCI device with this class designation</dd></dl>
 <p> <i>from</i></p>
 <dl>
 <dd>Previous PCI device found in search, or <code>NULL</code> for new search.</dd></dl>

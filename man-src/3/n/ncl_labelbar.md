@@ -4,6 +4,7 @@ name: "ncl_labelbar"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_labelbar/"
+description: "Labelbar - Creates a labeled, filled, rectangular bar to serve as a key for a filled plot."
 ---
 
 Labelbar - Creates a labeled, filled, rectangular bar to serve as a key for a filled plot. 

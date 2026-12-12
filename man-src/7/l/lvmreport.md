@@ -26,13 +26,11 @@ description: "lvmreport — LVM reporting and related features"
 <dl>
 <dd><code>Common configuration settings:</code> </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Changing report output format, composition and other output modifiers:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>global/units</dd>
 <dt>&#8211;</dt>
@@ -69,25 +67,22 @@ description: "lvmreport — LVM reporting and related features"
 <dt>&bull;</dt>
 <dd>Special settings</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>report/buffered</dd></dl>
 </dl>
 </dl>
 </dl>
 </dl>
-<p> This document does not describe these settings in more detail &#8211; if you need detailed information, including values which are accepted for the settings, please run <code>lvmconfig &#8211;type default &#8211;withcomments &lt;setting&gt;</code>. There are more configuration settings in addition to the common set listed above, but they are specific to either <code>main report</code> or <code>log report</code>, see <code>main report specifics</code> and <code>log report specifics</code> for these settings. Besides configuring reports globally by using configuration settings, there are also command line options you can use to extend, override or further specify the report configuration. </p>
+<p> This document does not describe these settings in more detail &#8211; if you need detailed information, including values which are accepted for the settings, please run <code>lvmconfig --type default --withcomments &lt;setting&gt;</code>. There are more configuration settings in addition to the common set listed above, but they are specific to either <code>main report</code> or <code>log report</code>, see <code>main report specifics</code> and <code>log report specifics</code> for these settings. Besides configuring reports globally by using configuration settings, there are also command line options you can use to extend, override or further specify the report configuration. </p>
 <dl>
 <dd><code>Common command line options:</code> </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Definition of the set set of fields to use</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>&#8211;options|-o FieldSet<br/>
  Field set to use. See <code>main report specifics</code> and <code>log report specifics</code> for information about field sets configured with global configuratin settings that this option overrides.</dd>
@@ -104,8 +99,7 @@ description: "lvmreport — LVM reporting and related features"
 <dt>&bull;</dt>
 <dd>Sorting</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>&#8211;sort|-O+ FieldSet<br/>
  Fields to sort by in ascending order. See <code>main report specifics</code> and <code>log report specifics</code> for information about field sets configured with global configuration settings that this option overrides.</dd>
@@ -116,8 +110,7 @@ description: "lvmreport — LVM reporting and related features"
 <dt>&bull;</dt>
 <dd>Selection</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>&#8211;select|-S Selection<br/>
  Define selection criteria for report output. For <code>log report</code>, this also overrides log/command_log_selection configuration setting, see also <code>log report specifics</code>.</dd></dl>
@@ -125,8 +118,7 @@ description: "lvmreport — LVM reporting and related features"
 <dt>&bull;</dt>
 <dd>Changing output format and composition</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>&#8211;reportformat<br/>
  Overrides report/output_format configuration setting.</dd>
@@ -161,8 +153,7 @@ description: "lvmreport — LVM reporting and related features"
 <dt>&bull;</dt>
 <dd>Special options</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>&#8211;configreport <code>ReportName</code><br/>
  This defines the <code>ReportName</code> for which any subsequent -o&#8211;columns, -O&#8211;sort or -S&#8211;select applies to. See also <code>main report specifics</code> and <code>log report specifics</code> for possible <code>ReportName</code> values.</dd>
@@ -180,23 +171,20 @@ description: "lvmreport — LVM reporting and related features"
 <h2>Main report specifics</h2>
 <p>The <code>main report</code> currently encompasses these distinct subtypes, referenced by their name &#8211; <code>ReportName</code> as listed below. The command in parenthesis is representative command that uses the main report subtype by default. Each subtype has its own configuration setting for global field set definition as well as sort field definition (listed below each individual <code>ReportName</code>): </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>pv</code> representing report about Physical Volumes (<code>pvs</code>)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>report/pvs_cols</dd>
 <dt>&#8211;</dt>
 <dd>report/pvs_sort</dd></dl>
 </dl>
 <dt>&bull;</dt>
-<dd><code>pvseg</code> representing report about Physical Volume Segments (<code>pvs &#8211;segments</code>)</dd>
+<dd><code>pvseg</code> representing report about Physical Volume Segments (<code>pvs --segments</code>)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>report/pvseg_cols</dd>
 <dt>&#8211;</dt>
@@ -205,8 +193,7 @@ description: "lvmreport — LVM reporting and related features"
 <dt>&bull;</dt>
 <dd><code>vg</code> representing report about Volume Groups (<code>vgs</code>)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>report/vgs_cols</dd>
 <dt>&#8211;</dt>
@@ -215,18 +202,16 @@ description: "lvmreport — LVM reporting and related features"
 <dt>&bull;</dt>
 <dd><code>lv</code> representing report about Logical Volumes (<code>lvs</code>)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>report/lvs_cols</dd>
 <dt>&#8211;</dt>
 <dd>report/lvs_sort</dd></dl>
 </dl>
 <dt>&bull;</dt>
-<dd><code>seg</code> representing report about Logical Volume Segments (<code>lvs &#8211;segments</code>)</dd>
+<dd><code>seg</code> representing report about Logical Volume Segments (<code>lvs --segments</code>)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>report/segs_cols</dd>
 <dt>&#8211;</dt>
@@ -235,8 +220,7 @@ description: "lvmreport — LVM reporting and related features"
 <dt>&bull;</dt>
 <dd><code>full</code> representing report combining all of the above as a whole (<code>lvm fullreport</code>)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>report/pvs_cols_full</dd>
 <dt>&#8211;</dt>
@@ -261,8 +245,7 @@ description: "lvmreport — LVM reporting and related features"
 <dt>&bull;</dt>
 <dd><code>devtype</code> representing report about device types (<code>lvm devtypes</code>)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>report/devtypes_cols</dd>
 <dt>&#8211;</dt>
@@ -271,17 +254,15 @@ description: "lvmreport — LVM reporting and related features"
 </dl>
 </dl>
 <p> Use <code>pvs, vgs, lvs -o help</code> or <code>lvm devtypes -o help</code> to get complete list of fields that you can use for main report. The list of fields in the help output is separated in groups based on which report type they belong to. Note that LVM can change final report type used if fields from different groups are combined together. Some of these combinations are not allowed in which case LVM will issue an error. </p>
-<p> For all main report subtypes except <code>full</code>, it&#8217;s not necessary to use <code>&#8211;configreport ReportName</code> to denote which report any subsequent <code>-o, -O or -S</code> option applies to as they always apply to the single main report type. Currently, <code>lvm fullreport</code> is the only command that includes more than one <code>main report</code> subtype. Therefore, the &#8211;configreport is particularly suitable for the full report if you need to configure each of its subreports in a different way.</p>
+<p> For all main report subtypes except <code>full</code>, it&#8217;s not necessary to use <code>--configreport ReportName</code> to denote which report any subsequent <code>-o, -O or -S</code> option applies to as they always apply to the single main report type. Currently, <code>lvm fullreport</code> is the only command that includes more than one <code>main report</code> subtype. Therefore, the &#8211;configreport is particularly suitable for the full report if you need to configure each of its subreports in a different way.</p>
 <h2>Log report specifics</h2>
 <p>You can enable log report with <code>log/report_command_log</code> configuration setting &#8211; this functionality is disabled by default. The <code>log report</code> contains a log collected during LVM command execution and then the log is displayed just like any other report known from main report. There is only one log report subtype as shown below together with related configuration settings for fields, sorting and selection: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>log</code> representing log report</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>log/command_log_cols</dd>
 <dt>&#8211;</dt>
@@ -291,7 +272,7 @@ description: "lvmreport — LVM reporting and related features"
 </dl>
 </dl>
 </dl>
-<p> You always need to use <code>&#8211;configreport log</code> together with <code>-o&#8211;options, -O&#8211;sort or -S&#8211;selection</code> to override configuration settings directly on command line for <code>log report</code>. When compared to <code>main report</code>, in addition to usual configuration settings for report fields and sorting, the <code>log report</code> has also configuration option for selection &#8211; <code>report/command_log_selection</code>. This configuration setting is provided for convenience so it&#8217;s not necessary to use <code>-S&#8211;select</code> on command line each time an LVM command is executed and we need the same selection criteria to be applied for <code>log report</code>. Default selection criteria used for <code>log report</code> are <code>log/command_log_selection=&quot;!(log_type=status &amp;&amp; message=success)&quot;</code>. This means that, by default, <code>log report</code> doesn&#8217;t display status messages about successful operation and it displays only rows with error, warning, print-type messages and messages about failure states (for more information, see <code>log report content</code> below). </p>
+<p> You always need to use <code>--configreport log</code> together with <code>-o--options, -O--sort or -S--selection</code> to override configuration settings directly on command line for <code>log report</code>. When compared to <code>main report</code>, in addition to usual configuration settings for report fields and sorting, the <code>log report</code> has also configuration option for selection &#8211; <code>report/command_log_selection</code>. This configuration setting is provided for convenience so it&#8217;s not necessary to use <code>-S--select</code> on command line each time an LVM command is executed and we need the same selection criteria to be applied for <code>log report</code>. Default selection criteria used for <code>log report</code> are <code>log/command_log_selection=&quot;!(log_type=status &amp;&amp; message=success)&quot;</code>. This means that, by default, <code>log report</code> doesn&#8217;t display status messages about successful operation and it displays only rows with error, warning, print-type messages and messages about failure states (for more information, see <code>log report content</code> below). </p>
 <p> <code>Log report coverage</code><br/>
  Currently, when running LVM commands directly (not in LVM shell), the log report covers command&#8217;s <code>processing stage</code> which is the moment when LVM entities are iterated and processed one by one. It does not cover any command initialization nor command finalization stage. If there is any message issued out of log report&#8217;s coverage range, such message goes directly to output, bypassing the <code>log report</code>. By default, that is <code>standard error output</code> for error and warning messages and <code>standard output</code> for common print-like messages. </p>
 <p> When running LVM commands in <code>LVM shell</code>, the log report covers the whole LVM command&#8217;s execution, including command&#8217;s <code>processing</code> as well as <code>initialization</code> and <code>finalization stage</code>. So from this point of view, the log report coverage is complete for executed LVM commands. Note that there are still a few moments when LVM shell needs to initialize itself before it even enters the main loop in which it executes LVM commands. Also, there is a moment when <code>LVM shell</code> needs to prepare <code>log report</code> properly for next command executed in the shell and then, after the command&#8217;s run, the shell needs to display the log report for that recently executed command. If there is a failure or any other message issued during this time, the LVM will bypass <code>log report</code> and display messages on output directly. </p>
@@ -304,13 +285,11 @@ description: "lvmreport — LVM reporting and related features"
 <p> <code>Log report content</code><br/>
  Each item in the log report consists of these set of fields providing various information: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Basic information (mandatory):</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>log_seq_num<br/>
  Item sequence number. The sequence number is unique for each log item and it increases in the order of the log items as they appeared during LVM command execution. </dd>
@@ -318,8 +297,7 @@ description: "lvmreport — LVM reporting and related features"
 <dd>log_type<br/>
  Type of log for the item. Currently, these types are used:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>status</code> for any status information that is logged</dd>
 <dd><code>print</code> for any common message printed while the log is collected</dd>
 <dd><code>error</code> for any error message printed while the log is collected</dd>
@@ -329,8 +307,7 @@ description: "lvmreport — LVM reporting and related features"
 <dd>log_context<br/>
  Context of the log for the item. Currently, two contexts are identified:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>shell</code> for the log collected in the outermost code before and after executing concrete LVM commands</dd>
 <dd><code>processing</code> for the log collected while processing LVM entities during LVM command execution</dd></dl>
 </dl>
@@ -339,8 +316,7 @@ description: "lvmreport — LVM reporting and related features"
 <dt>&bull;</dt>
 <dd>Message (mandatory):</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>log_message<br/>
  Any message associated with current item. For <code>status</code> log type, the message contains either <code>success</code> or <code>failure</code> denoting current state. For <code>print</code>, <code>error</code> and <code>warn</code> log types, the message contains the exact message of that type that got issued.</dd></dl>
@@ -348,14 +324,12 @@ description: "lvmreport — LVM reporting and related features"
 <dt>&bull;</dt>
 <dd>Object information (used only if applicable):</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>log_object_type field<br/>
  Type of the object processed. Currently, these object types are recognized:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>cmd</code> for command as a whole</dd>
 <dd><code>orphan</code> for processing group of PVs not in any VG yet</dd>
 <dd><code>pv</code> for PV processing</dd>
@@ -379,8 +353,7 @@ description: "lvmreport — LVM reporting and related features"
 <dt>&bull;</dt>
 <dd>Numeric status (used only if applicable)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>log_errno<br/>
  Error number associated with current item.</dd>
@@ -390,18 +363,16 @@ description: "lvmreport — LVM reporting and related features"
 </dl>
 </dl>
 </dl>
-<p> You can also run <code>&lt;lvm_command&gt; &#8211;configreport log -o help</code> to to display complete list of fields that you may use for the <code>log report</code>.</p>
+<p> You can also run <code>&lt;lvm_command&gt; --configreport log -o help</code> to to display complete list of fields that you may use for the <code>log report</code>.</p>
 <h2>Selection</h2>
 <p>Selection is used for a report to display only rows that match <code>selection criteria</code>. All rows are displayed with the additional <code>selected</code> field (<code>-o selected</code>) displaying 1 if the row matches the <i>Selection</i> and 0 otherwise. The <code>selection criteria</code> are a set of <code>statements</code> combined by <code>logical and grouping operators</code>. The <code>statement</code> consists of a <code>field</code> name for which a set of valid <code>values</code> is defined using <code>comparison operators</code>. For complete list of fields names that you can use in selection, see the output of <code>&lt;lvm_command&gt; -S help</code>. The help output also contains type of values that each field displays enclosed in brackets. </p>
 <p> <code>List of operators recognized in selection criteria</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Comparison operators (cmp_op)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>=~</code> matching regular expression.</dd>
 <dd><code>!~</code> not matching regular expression.</dd>
 <dd><code>= </code> equal to.</dd>
@@ -414,8 +385,7 @@ description: "lvmreport — LVM reporting and related features"
 <dt>&bull;</dt>
 <dd>Binary logical operators (cmp_log)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>&amp;&amp;</code> all fields must match</dd>
 <dd><code>, </code> all fields must match</dd>
 <dd><code>||</code> at least one field must match</dd>
@@ -424,15 +394,13 @@ description: "lvmreport — LVM reporting and related features"
 <dt>&bull;</dt>
 <dd>Unary logical operators</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>! </code> logical negation</dd></dl>
 </dl>
 <dt>&bull;</dt>
 <dd>Grouping operators</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>( </code> left parenthesis</dd>
 <dd><code>) </code> right parenthesis</dd>
 <dd><code>[ </code> list start</dd>
@@ -445,8 +413,7 @@ description: "lvmreport — LVM reporting and related features"
 <p> <code>Field types and selection operands</code><br/>
  Field type restricts the set of operators and values that you may use with the field when defining selection criteria. You can see field type for each field if you run <code>&lt;lvm command&gt; -S help</code> where you can find the type name enclosed in square brackets. Currently, LVM recognizes these field types in reports: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>string</code> for set of characters (for each string field type, you can use either string or regular expression &#8211; regex for the value used in selection criteria)</dd>
 <dt>&bull;</dt>
@@ -462,8 +429,7 @@ description: "lvmreport — LVM reporting and related features"
 </dl>
 <p> When using <code>string list</code> in selection criteria, there are several ways how LVM can match string list fields from report, depending on what list grouping operator is used and what item separator is used within that set of items. Also, note that order of items does not matter here. </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>matching the set strictly</code> where all items must match &#8211; use [ ], e.g. [&quot;a&quot;,&quot;b&quot;,&quot;c&quot;]</dd>
 <dt>&bull;</dt>
@@ -473,18 +439,15 @@ description: "lvmreport — LVM reporting and related features"
 </dl>
 <p> When using <code>time</code> in your selection criteria, LVM can recognize various time formats using standard, absolute or freeform expressions. For examples demonstrating time expressions in selection criteria, see <code>EXAMPLES</code> section. </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>Standard time format</code> </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>date</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>YYYY-MM-DD</dd>
 <dd>YYYY-MM, auto DD=1</dd>
 <dd>YYYY, auto MM=01 and DD=01</dd></dl>
@@ -492,8 +455,7 @@ description: "lvmreport — LVM reporting and related features"
 <dt>&#8211;</dt>
 <dd>time</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>hh:mm:ss</dd>
 <dd>hh:mm, auto ss=0</dd>
 <dd>hh, auto mm=0, auto ss=0</dd></dl>
@@ -501,15 +463,13 @@ description: "lvmreport — LVM reporting and related features"
 <dt>&#8211;</dt>
 <dd>timezone</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>+hh:mm or -hh:mm</dd>
 <dd>+hh or -hh</dd></dl>
 </dl>
 <p> The full date/time specification is YYYY-MM-DD hh:mm:ss. Users are able to leave date/time parts from right to left. Whenever these parts are left out, a range is assumed automatically with second granularity. For example: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&quot;2015-07-07 9:51&quot; means range of &quot;2015-07-07 9:51:00&quot; &#8211; &quot;2015-07-07 9:51:59&quot;.</dd>
 <dd>&quot;2015-07&quot; means range of &quot;2015-07-01 0:00:00&quot; &#8211; &quot;2015-07-31 23:59:59&quot;</dd>
 <dd>&quot;2015&quot; means range of &quot;2015-01-01 0:00:00&quot; &#8211; &quot;2015-12-31 23:59:59&quot;</dd></dl>
@@ -520,16 +480,14 @@ description: "lvmreport — LVM reporting and related features"
 <dd><code>Absolute time format</code> </dd>
 <p> Absolute time is defined as number of seconds since the Epoch (1970:01:01 00:00 +00:00). </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>@seconds</dd></dl>
 </dl>
 <dt>&bull;</dt>
 <dd><code>Freeform time format</code></dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>weekday names (&quot;Sunday&quot; &#8211; &quot;Saturday&quot; or abbreviated as &quot;Sun&quot; &#8211; &quot;Sat&quot;)</dd>
 <dt>&#8211;</dt>
@@ -539,8 +497,7 @@ description: "lvmreport — LVM reporting and related features"
 <dt>&#8211;</dt>
 <dd>points back in time with relative offset from today (N is a number)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&quot;N&quot; &quot;seconds&quot; / &quot;minutes&quot; / &quot;hours&quot; / &quot;days&quot; / &quot;weeks&quot; / &quot;years&quot; &quot;ago&quot;</dd>
 <dd>&quot;N&quot; &quot;secs&quot; / &quot;mins&quot; / &quot;hrs&quot; &#8230; &quot;ago&quot;</dd>
 <dd>&quot;N&quot; &quot;s&quot; / &quot;m&quot; / &quot;h&quot; &#8230; &quot;ago&quot;</dd></dl>
@@ -554,8 +511,7 @@ description: "lvmreport — LVM reporting and related features"
 </dl>
 <p> <code>Informal grammar specification</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>STATEMENT</code> = <code>column</code> cmp_op <code>VALUE</code> | <code>STATEMENT</code> log_op <code>STATEMENT</code> | <code>(STATEMENT)</code> | <code>!(STATEMENT)</code></dd>
 <dd><code>VALUE</code> = <code>[VALUE</code> log_op <code>VALUE]</code><br/>
  For list-based types: string list. Matches strictly. The log_op must always be of one type within the whole list value.</dd>
@@ -626,7 +582,7 @@ lvs_sort=&quot;-lv_time&quot;
  LV LSize Origin Pool Cpy%Sync
  lvol1 4.00m 100.00 
  lvol0 4.00m </pre>
-<p>You can use <code>-o&#8211;options</code> command line option to override current configuration directly on command line. </p>
+<p>You can use <code>-o--options</code> command line option to override current configuration directly on command line. </p>
 <pre># lvs -o lv_name,lv_size
  LV LSize
  lvol1 4.00m
@@ -675,7 +631,7 @@ compact_output=1
 # lvs vg/lvol0
  LV LSize 
  lvol0 4.00m</pre>
-<p>Alternatively, you can define which fields should be compacted by configuring <code>report/compact_output_cols</code> configuration setting (or <code>-o&#8211;options #</code> command line option). </p>
+<p>Alternatively, you can define which fields should be compacted by configuring <code>report/compact_output_cols</code> configuration setting (or <code>-o--options #</code> command line option). </p>
 <pre># lvmconfig --type full report/compact_output report/compact_output_cols
 compact_output=0
 compact_output_cols=&quot;origin&quot;
@@ -692,33 +648,33 @@ compact_output_cols=&quot;origin&quot;
  lvol0 4.00m </pre>
 <p>We will use <code>report/compact_output=1</code> for subsequent examples.</p>
 <h3>Further formatting options</h3>
-<p>By default, LVM displays sizes in reports in human-readable form which means that the most suitable unit is used so it&#8217;s easy to read. You can use <code>report/units</code> configuration setting (or <code>&#8211;units</code> option directly on command line) and <code>report/suffix</code> configuration setting (or <code>&#8211;nosuffix</code> command line option) to change this. </p>
+<p>By default, LVM displays sizes in reports in human-readable form which means that the most suitable unit is used so it&#8217;s easy to read. You can use <code>report/units</code> configuration setting (or <code>--units</code> option directly on command line) and <code>report/suffix</code> configuration setting (or <code>--nosuffix</code> command line option) to change this. </p>
 <pre># lvs --units b --nosuffix
  LV LSize Cpy%Sync
  lvol1 4194304 100.00 
  lvol0 4194304 </pre>
-<p>If you want to configure whether report headings are displayed or not, use <code>report/headings</code> configuration settings (or <code>&#8211;noheadings</code> command line option). </p>
+<p>If you want to configure whether report headings are displayed or not, use <code>report/headings</code> configuration settings (or <code>--noheadings</code> command line option). </p>
 <pre># lvs --noheadings
  lvol1 4.00m 100.00 
  lvol0 4.00m </pre>
-<p>In some cases, it may be useful to display report content as key=value pairs where key here is actually the field name. Use <code>report/prefixes</code> configuration setting (or <code>&#8211;nameprefixes</code> command line option) to switch between standard output and the key=value output. The key=value pair is the output that is suitable for use in scripts and for other tools to parse easily. Usually, you also don&#8217;t want to display headings with the output that has these key=value pairs. </p>
+<p>In some cases, it may be useful to display report content as key=value pairs where key here is actually the field name. Use <code>report/prefixes</code> configuration setting (or <code>--nameprefixes</code> command line option) to switch between standard output and the key=value output. The key=value pair is the output that is suitable for use in scripts and for other tools to parse easily. Usually, you also don&#8217;t want to display headings with the output that has these key=value pairs. </p>
 <pre># lvs --noheadings --nameprefixes
  LVM2_LV_NAME='lvol1' LVM2_LV_SIZE='4.00m' LVM2_COPY_PERCENT='100.00'
  LVM2_LV_NAME='lvol0' LVM2_LV_SIZE='4.00m' LVM2_COPY_PERCENT=''</pre>
-<p>To define whether quotation marks in key=value pairs should be used or not, use <code>report/quoted</code> configuration setting (or <code>&#8211;unquoted</code> command line option). </p>
+<p>To define whether quotation marks in key=value pairs should be used or not, use <code>report/quoted</code> configuration setting (or <code>--unquoted</code> command line option). </p>
 <pre># lvs --noheadings --nameprefixes --unquoted
  LVM2_LV_NAME=lvol1 LVM2_LV_SIZE=4.00m LVM2_COPY_PERCENT=100.00
  LVM2_LV_NAME=lvol0 LVM2_LV_SIZE=4.00m LVM2_COPY_PERCENT=</pre>
-<p>For easier parsing, you can even transpose the report so each column now becomes a row in the output. This is done with <code>report/output_as_rows</code> configuration setting (or <code>&#8211;rows</code> command line option). </p>
+<p>For easier parsing, you can even transpose the report so each column now becomes a row in the output. This is done with <code>report/output_as_rows</code> configuration setting (or <code>--rows</code> command line option). </p>
 <pre># lvs --noheadings --nameprefixes --unquoted --rows
  LVM2_LV_NAME=lvol1 LVM2_LV_NAME=lvol0
  LVM2_LV_SIZE=4.00m LVM2_LV_SIZE=4.00m
  LVM2_COPY_PERCENT=100.00 LVM2_COPY_PERCENT=</pre>
-<p>Use <code>report/separator</code> configuration setting (or <code>&#8211;separator</code> command line option) to define your own field separator to use. </p>
+<p>Use <code>report/separator</code> configuration setting (or <code>--separator</code> command line option) to define your own field separator to use. </p>
 <pre># lvs --noheadings --nameprefixes --unquoted --separator &quot; | &quot;
  LVM2_LV_NAME=lvol1 | LVM2_LV_SIZE=4.00m | LVM2_COPY_PERCENT=100.00
  LVM2_LV_NAME=lvol0 | LVM2_LV_SIZE=4.00m | LVM2_COPY_PERCENT=</pre>
-<p>If you are using your own separator, the columns in the output are not aligned by default. Use <code>report/aligned</code> configuration setting (or <code>&#8211;aligned</code> command line option) for LVM to add extra spaces in report to align the output properly. </p>
+<p>If you are using your own separator, the columns in the output are not aligned by default. Use <code>report/aligned</code> configuration setting (or <code>--aligned</code> command line option) for LVM to add extra spaces in report to align the output properly. </p>
 <pre># lvs --separator &quot; | &quot;
  LV | LSize | Cpy%Sync
  lvol1 | 4.00m | 100.00
@@ -746,14 +702,14 @@ time_format=&quot;%Y-%m-%d %T %z&quot;
  LV LSize Cpy%Sync CTime 
  lvol1 4.00m 100.00 2016-08-29 12:53:36 +0200 
  lvol0 4.00m 2016-08-29 10:15:17 +0200 </pre>
-<p>We can change time format in similar way as we do when using <code><a href="/docs/linux/man/1-date/">date</a></code>(1) command or <code><a href="/docs/linux/man/3-strftime/">strftime</a></code>(3) function (<code>lvmconfig &#8211;type default &#8211;withcomments report/time_format</code> will give you complete list of available formatting options). In the example below, we decided to use %s for number of seconds since Epoch (1970-01-01 UTC). </p>
+<p>We can change time format in similar way as we do when using <code><a href="/docs/linux/man/1-date/">date</a></code>(1) command or <code><a href="/docs/linux/man/3-strftime/">strftime</a></code>(3) function (<code>lvmconfig --type default --withcomments report/time_format</code> will give you complete list of available formatting options). In the example below, we decided to use %s for number of seconds since Epoch (1970-01-01 UTC). </p>
 <pre># lvmconfig --type full report/time_format
 time_format=&quot;%s&quot;
 # lvs
  LV Attr LSize Cpy%Sync LV Tags CTime 
  lvol1 rwi-a-r--- 4.00m 100.00 1472468016 
  lvol0 -wi-a----- 4.00m tagA,tagB 1472458517 </pre>
-<p>The <code>lvs</code> does not display hidden LVs by default &#8211; to include these LVs in the output, you need to use <code>-a&#8211;all</code> command line option. Names for these hidden LVs are displayed within square brackets. </p>
+<p>The <code>lvs</code> does not display hidden LVs by default &#8211; to include these LVs in the output, you need to use <code>-a--all</code> command line option. Names for these hidden LVs are displayed within square brackets. </p>
 <pre># lvs -a
  LV LSize Cpy%Sync
  lvol1 4.00m 100.00 
@@ -795,7 +751,7 @@ binary_values_as_numeric=1
  lvol1 4.00m 100.00 1
  lvol0 4.00m 1</pre>
 <h3>Changing output format</h3>
-<p>LVM can output reports in different formats &#8211; use <code>report/output_format</code> configuration setting (or <code>&#8211;reportformat</code> command line option) to swith the report output format. Currently, LVM supports <code>&quot;basic&quot;</code> (all the examples we used above used this format) and <code>&quot;JSON&quot;</code> output format. </p>
+<p>LVM can output reports in different formats &#8211; use <code>report/output_format</code> configuration setting (or <code>--reportformat</code> command line option) to swith the report output format. Currently, LVM supports <code>&quot;basic&quot;</code> (all the examples we used above used this format) and <code>&quot;JSON&quot;</code> output format. </p>
 <pre># lvs -o lv_name,lv_size --reportformat json
  {
  &quot;report&quot;: [
@@ -807,7 +763,7 @@ binary_values_as_numeric=1
  }
  ]
  }</pre>
-<p>Note that some configuration settings and command line options have no effect with certain report formats. For example, with <code>JSON</code> output, it doesn&#8217;t have any meaning to use <code>report/aligned</code> (<code>&#8211;aligned</code>), <code>report/noheadings</code> (<code>&#8211;noheadings</code>), <code>report/columns_as_rows</code> (<code>&#8211;rows</code>) or <code>report/buffered</code> (<code>&#8211;unbuffered</code>). All these configuration settings and command line options are ignored if using the <code>JSON</code> report output format.</p>
+<p>Note that some configuration settings and command line options have no effect with certain report formats. For example, with <code>JSON</code> output, it doesn&#8217;t have any meaning to use <code>report/aligned</code> (<code>--aligned</code>), <code>report/noheadings</code> (<code>--noheadings</code>), <code>report/columns_as_rows</code> (<code>--rows</code>) or <code>report/buffered</code> (<code>--unbuffered</code>). All these configuration settings and command line options are ignored if using the <code>JSON</code> report output format.</p>
 <h3>Selection</h3>
 <p>If you need to select only specific rows from report, you can use LVM&#8217;s report selection feature. If you call <code>&lt;lvm_command&gt; -S help</code>, you&#8217;ll get quick help on selection. The help contains list of all fields that LVM can use in reports together with its type enclosed in square brackets. The example below contains a line from lvs -S help. </p>
 <pre># lvs -S help
@@ -1039,7 +995,7 @@ command_log_selection=&quot;all&quot;
  1 status processing lv lvol1 vg success 0 1
  2 status processing vg vg success 0 1</pre>
 <h3>Handling multiple reports per single command</h3>
-<p>To configure the log report directly on command line, we need to use <code>&#8211;configreport</code> option before we start any <code>-o&#8211;options</code>, <code>-O&#8211;sort</code> or <code>-S&#8211;select</code> that is targeted for log report. </p>
+<p>To configure the log report directly on command line, we need to use <code>--configreport</code> option before we start any <code>-o--options</code>, <code>-O--sort</code> or <code>-S--select</code> that is targeted for log report. </p>
 <pre># lvs -o lv_name,lv_size --configreport log -o log_object_type, \
  log_object_name,log_message,log_ret_code
  Logical Volume
@@ -1053,7 +1009,7 @@ command_log_selection=&quot;all&quot;
  lv lvol0 success 1
  lv lvol1 success 1
  vg vg success 1</pre>
-<p>The <code>lvm fullreport</code>, with or without log report, consists of several reports &#8211; the <code>&#8211;configreport</code> is also used to target particular subreport here. Below is an extended example with <code>lvm fullreport</code> to illustrate combination of various options. The report output is in JSON format. Also, we configure &quot;vg&quot;, &quot;pvseg&quot;, &quot;seg&quot; and &quot;log&quot; subreport to contain only specified fields. For the &quot;pvseg&quot; subreport, we&#8217;re intested only in PV names having &quot;sda&quot; in their name. For the &quot;log&quot; subreport we&#8217;re intested only in log lines related to either &quot;lvol0&quot; object or object having &quot;sda&quot; in its name. Also, for the log subreport we define ordering to be based on &quot;log_object_type&quot; field. </p>
+<p>The <code>lvm fullreport</code>, with or without log report, consists of several reports &#8211; the <code>--configreport</code> is also used to target particular subreport here. Below is an extended example with <code>lvm fullreport</code> to illustrate combination of various options. The report output is in JSON format. Also, we configure &quot;vg&quot;, &quot;pvseg&quot;, &quot;seg&quot; and &quot;log&quot; subreport to contain only specified fields. For the &quot;pvseg&quot; subreport, we&#8217;re intested only in PV names having &quot;sda&quot; in their name. For the &quot;log&quot; subreport we&#8217;re intested only in log lines related to either &quot;lvol0&quot; object or object having &quot;sda&quot; in its name. Also, for the log subreport we define ordering to be based on &quot;log_object_type&quot; field. </p>
 <h3>Report extensions for LVM shell</h3>
 <p>As already stated in <code>log report coverage</code> paragraph under <code>log report specifics</code> in this documentation, when using <code>LVM shell</code> the <code>log report</code> coverage is wider. There&#8217;s also special command designed to query last command&#8217;s log report in the <code>LVM shell</code> &#8211; the <code>lastlog</code> command. The example below illustrates a situation where we called lvs command. After that, we inspected the log report with the <code>lastlog</code>, without any selection so all the log report is displayed on output. Then we called <code>lastlog</code> further, giving various selection criteria. Then we ran unknown LVM command &quot;abc&quot; for which the log report displays appropriate failure state. </p>
 <pre># lvm

@@ -10,7 +10,7 @@ description: "mknetid – generate data for netid map"
 <p>mknetid &#8211; generate data for netid map</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>/usr/lib/yp/mknetid</code> [-q] [-h&nbsp;<wbr><i>hosts</i>] [-p&nbsp;<wbr><i>passwd</i>] [-g&nbsp;<wbr><i>group</i>] [-d&nbsp;<wbr><i>domain</i>] [-n&nbsp;<wbr><i>netid</i>]</dt>
+<dt> <code>/usr/lib/yp/mknetid</code> [-q] [-h&nbsp;<i>hosts</i>] [-p&nbsp;<i>passwd</i>] [-g&nbsp;<i>group</i>] [-d&nbsp;<i>domain</i>] [-n&nbsp;<i>netid</i>]</dt>
 <dt> <code>/usr/lib/yp/mknetid</code> &#8211;version</dt></dl>
 <h2>Description</h2>
 <p><code>mknetid</code></p>
@@ -34,7 +34,7 @@ description: "mknetid – generate data for netid map"
 <p> <code>-d</code><i> domain</i></p>
 <dl>
 <dd>The <code>mknetid</code> command uses the system domainname by default. If it is not set or you whish to override it, you must use the <code>-d</code> parameter.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Prints the version number</dd></dl>
 <h2>Files</h2>

@@ -20,8 +20,7 @@ int selabel_lookup_raw(struct selabel_handle *hnd,
 <p>The file contexts backend maps from pathname/mode combinations into security contexts. It is used to find the appropriate context for each file when relabeling a file system. The returned <i>context</i> must be freed using <code><a href="/docs/linux/man/3-freecon/">freecon</a></code>(3).<br/>
  <code><a href="/docs/linux/man/3-selabel_lookup/">selabel_lookup</a></code>(3) describes the function with its return and error codes, however the following <i>errno</i> is clarified further for the file contexts backend:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ENOENT</code></dt>
 <dd>No context corresponding to the <i>path</i> and <i>mode</i> was found &#8211; This will also be returned when the file contexts series of files have a context of <code>&lt;&lt;none&gt;&gt;</code> against the <i>path</i> (see the <code>FILE FORMAT</code> section).</dd></dl>
 </dl>
@@ -32,8 +31,7 @@ int selabel_lookup_raw(struct selabel_handle *hnd,
 <h2>Options</h2>
 <p>In addition to the global options described in <code><a href="/docs/linux/man/3-selabel_open/">selabel_open</a></code>(3), this backend recognizes the following options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>SELABEL_OPT_PATH</code></dt>
 <dd>A non-null value for this option specifies a path to a file that will be opened in lieu of the standard file contexts file. This value is also used as the base name for determining the names of local customization files.</dd>
 <dt><code>SELABEL_OPT_BASEONLY</code></dt>
@@ -45,8 +43,7 @@ int selabel_lookup_raw(struct selabel_handle *hnd,
 <p>The file context files used to retrieve the default context depends on the <code>SELABEL_OPT_PATH</code> parameter passed to <code><a href="/docs/linux/man/3-selabel_open/">selabel_open</a></code>(3). If <i>NULL</i>, then the <code>SELABEL_OPT_PATH</code> value will default to the active policy file contexts location (as returned by <code><a href="/docs/linux/man/3-selinux_file_context_path/">selinux_file_context_path</a></code>(3)), otherwise the actual <code>SELABEL_OPT_PATH</code> value specified is used. </p>
 <p> If <code>SELABEL_OPT_BASEONLY</code> is set, then the following files will be processed:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>The mandatory file contexts file that is either the fully qualified file name from <i>SELABEL_OPT_PATH.value</i> or if <i>NULL</i>, then the path returned by <code><a href="/docs/linux/man/3-selinux_file_context_path/">selinux_file_context_path</a></code>(3).</dd>
 <dt>2.</dt>
@@ -55,8 +52,7 @@ int selabel_lookup_raw(struct selabel_handle *hnd,
 </dl>
 <p> If the <code>SELABEL_OPT_BASEONLY</code> is not set, then the following files will be processed:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>The mandatory file contexts file that is either the fully qualified file name from <i>SELABEL_OPT_PATH.value</i> or if <i>NULL</i>, then the path returned by <code><a href="/docs/linux/man/3-selinux_file_context_path/">selinux_file_context_path</a></code>(3).</dd>
 <dt>2.</dt>
@@ -102,8 +98,7 @@ int selabel_lookup_raw(struct selabel_handle *hnd,
 <dl>
 <dd>This entry can be either:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>a.</dt>
 <dd>The security context that will be assigned to the file (i.e. returned as <i>context</i>).</dd>
 <dt>b.</dt>

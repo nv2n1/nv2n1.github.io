@@ -21,7 +21,7 @@ description: "zladiv.f –"
 <pre> ZLADIV := X / Y, where X and Y are complex. The computation of X / Y
  will not overflow on an intermediary step unless the results
  overflows.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>X</i> </dd>
@@ -29,7 +29,7 @@ description: "zladiv.f –"
 <p><i>Y</i> </p>
 <pre> Y is COMPLEX*16
  The complex scalars X and Y.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

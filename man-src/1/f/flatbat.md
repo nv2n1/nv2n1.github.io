@@ -29,22 +29,21 @@ description: "flatbat – CCD flat-frame correction"
 <dd> Mask of the output file(s). Default is <i>fout????.fts</i>.</dd>
 <dt><code>-c</code><i>x</i></dt>
 <dd> Initial counter value. Default is 1.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Prints short help.</dd>
-<dt><code>&#8211;license</code></dt>
+<dt><code>--license</code></dt>
 <dd> Prints the license.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Prints the program name and its version.</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Quiet mode &#8212; inhibits the screen printouts.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Debug mode &#8212; extends the screen printouts. </dd>
 </dl>
 <h2>EXAMPLES</h2>
 <p> The following command applies flat-frame correction to &#8216;dout0001.fts&#8217; using &#8216;flat.fts&#8217; as flat frame. The output is writted to &#8216;fout0001.fts&#8217;.</p>
 <dl>
-<dt>
-</dt><dd> <code>flatbat flat=flat.fts fout0001.fts</code> </dd>
+<dd> <code>flatbat flat=flat.fts fout0001.fts</code> </dd>
 </dl>
 <h2>EXIT STATUS</h2>
 <p> flatbat returns a zero exist status if it succeeds to convert all specified file. Otherwise, it will stop immediately when the error occurs and returns nonzero code. </p>

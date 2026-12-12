@@ -82,8 +82,7 @@ description: "Vanilla option engines –"
 <p>Finite-differences pricing engine for American one asset options. </p>
 <p> <code>Tests</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>the correctness of the returned value is tested by reproducing results available in literature.</dd>
 <dt>*</dt>
@@ -94,8 +93,7 @@ description: "Vanilla option engines –"
 <p>Finite-differences pricing engine for dividend American options. </p>
 <p> <code>Tests</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>the correctness of the returned greeks is tested by reproducing numerical derivatives.</dd>
 <dt>*</dt>
@@ -109,8 +107,7 @@ description: "Vanilla option engines –"
 <p>Finite-differences pricing engine for dividend European options. </p>
 <p> <code>Tests</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>the correctness of the returned greeks is tested by reproducing numerical derivatives.</dd>
 <dt>*</dt>

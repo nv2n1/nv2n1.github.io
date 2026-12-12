@@ -4,6 +4,7 @@ name: "sc_triangulatedsurfaceintegrator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_triangulatedsurfaceintegrator/"
+description: "sc::TriangulatedSurfaceIntegrator -"
 ---
 
 sc::TriangulatedSurfaceIntegrator -

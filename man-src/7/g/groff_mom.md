@@ -248,10 +248,10 @@ description: "groff_mom – groff \"mom\" macros; \"mom\" is a \"roff\" language
 <dd> <p> <code>\*[BOLDER]</code> begins emboldening type. <code>\*[BOLDERX]</code> turns the feature off. Both are inline escapes, therefore they should not appear as separate lines, but rather be embedded in text lines, like this: </p>
  </dd>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p>Alternatively, if you wanted the whole line emboldened, you should do </p>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> Once <code>\*[BOLDER]</code> is invoked, it remains in effect until turned off. </p>
 <p>Note: If you&#8217;re using the document processing macros with <code>.PRINTSTYLE TYPEWRITE</code>, <code>mom</code> ignores <code>\*[BOLDER]</code> requests. </dl>
  </p>
@@ -264,7 +264,7 @@ description: "groff_mom – groff \"mom\" macros; \"mom\" is a \"roff\" language
 <dd> <p> <code>\*[COND]</code> begins pseudo-condensing type. <code>\*[CONDX]</code> turns the feature off. Both are inline escapes, therefore they should not appear as separate lines, but rather be embedded in text lines, like this: </p>
  </dd>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> <code>\*[COND]</code> remains in effect until you turn it off with <code>\*[CONDX]</code>. </p>
 <p>IMPORTANT: You must turn <code>\*[COND]</code> off before making any changes to the point size of your type, either via the <code>.PT_SIZE</code> macro or with the <code>\s</code> inline escape. If you wish the new point size to be pseudo-condensed, simply reinvoke <code>\*[COND]</code> afterwards. Equally, <code>\*[COND]</code> must be turned off before changing the condense percentage with <code>.CONDENSE</code>. </p>
 <p>Note: If you&#8217;re using the document processing macros with <code>.PRINTSTYLE TYPEWRITE</code>, <code>mom</code> ignores <code>\*[COND]</code> requests. </dl>
@@ -283,7 +283,7 @@ description: "groff_mom – groff \"mom\" macros; \"mom\" is a \"roff\" language
 <dd> <p> <code>\*[EXT]</code> begins pseudo-extending type. <code>\*[EXTX]</code> turns the feature off. Both are inline escapes, therefore they should not appear as separate lines, but rather be embedded in text lines, like this: </p>
  </dd>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> <code>\*[EXT]</code> remains in effect until you turn it off with <code>\*[EXTX]</code>. </p>
 <p>IMPORTANT: You must turn <code>\*[EXT]</code> off before making any changes to the point size of your type, either via the <code>.PT_SIZE</code> macro or with the <code>\s</code> inline escape. If you wish the new point size to be <i>pseudo-extended</i>, simply reinvoke <code>\*[EXT]</code> afterwards. Equally, <code>\*[EXT]</code> must be turned off before changing the extend percentage with <code>.EXTEND</code>. </p>
 <p>Note: If you are using the document processing macros with <code>.PRINTSTYLE TYPEWRITE</code>, <code>mom</code> ignores <code>\*[EXT]</code> requests. </dl>
@@ -309,10 +309,10 @@ description: "groff_mom – groff \"mom\" macros; \"mom\" is a \"roff\" language
 <dd> <p> <code>\*[SLANT]</code> begins <i>pseudo-italicizing</i> <i>type</i>. <code>\*[SLANTX]</code> turns the feature off. Both are <i>inline</i> <i>escapes</i>, therefore they should not appear as separate lines, but rather be embedded in text lines, like this: </p>
  </dd>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p>Alternatively, if you wanted the whole line <i>pseudo-italicized</i>, you&#8217;d do </p>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p>Once <code>\*[SLANT]</code> is invoked, it remains in effect until turned off. </p>
 <p>Note: If you&#8217;re using the document processing macros with <code>.PRINTSTYLE TYPEWRITE</code>, <code>mom</code> underlines pseudo-italics by default. To change this behaviour, use the special macro <code>.SLANT_MEANS_SLANT</code>. </dl>
  </p>
@@ -324,7 +324,7 @@ description: "groff_mom – groff \"mom\" macros; \"mom\" is a \"roff\" language
 <p>The following shows a sample input line with string tab markers. </p>
  </dd>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p>String <i>tab 1</i> begins at the start of the line and ends after the word <i>time</i>. String <i>tab 2</i> starts at <i>good</i> and ends after <i>men</i>. <i>Inline escapes</i> (e.g. <i>font</i> or <i>point size</i> <i>changes</i>, or horizontal movements, including padding) are taken into account when <code>mom</code> determines the <i>position</i> and <i>length</i> of <i>string</i> <i>tabs</i>. </p>
 <p>Up to nineteen string tabs may be marked (not necessarily all on the same line, of course), and they must be numbered between 1 and 19. </p>
 <p>Once string tabs have been marked in input lines, they have to be <i>set</i> with <code>.ST</code>, after which they may be called, by number, with <code>.TAB</code>. </p>
@@ -471,10 +471,10 @@ description: "groff_mom – groff \"mom\" macros; \"mom\" is a \"roff\" language
  </dd>
 <dl>
 <dd> <p> <code> The thousand injuries of Fortunato I had borne as best I <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;could, but when he ventured upon insult, I vowed <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;revenge.&nbsp;<wbr>&nbsp;You who so well know the nature of my soul <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;will not suppose, however, that I gave utterance to a <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;threat, at length I would be avenged </p>
+&nbsp;&nbsp;&nbsp;&nbsp;could, but when he ventured upon insult, I vowed <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;revenge.&nbsp;&nbsp;You who so well know the nature of my soul <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;will not suppose, however, that I gave utterance to a <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;threat, at length I would be avenged </p>
  </dd></dl>
 <p> The first line of text </code><i>hangs</i> outside the <i>left margin</i>. </p>
 <p>In order to use <i>hanging indents</i>, you must first have a <i>left indent</i> active (set with either <code>.IL</code> or <code>.IB</code>). <code>Mom</code> will not hang text outside the <i>left margin set</i> with <code>.L_MARGIN</code> or outside the <i>left margin</i> of a <i>tab</i>. </p>
@@ -600,12 +600,12 @@ description: "groff_mom – groff \"mom\" macros; \"mom\" is a \"roff\" language
 <p> The above advances to precisely <i>24 points</i> below the baseline of the longest column. </dl>
  </p>
 <dt><code>.NEWPAGE</code></dt>
-<dd>  </dd>
+
 <dl>
 <dd> <p>Whenever you want to start a new page, use <code>.NEWPAGE</code>, by itself with no argument. <code>Mom</code> will finish up processing the current page and move you to the top of a new one (subject to the top margin set with <code>.T_MARGIN</code>). </p>
  </dd></dl>
 <dt><code>.PAGE </code><i>&lt;width&gt;</i><code> [ </code><i>&lt;length&gt;</i><code> [ </code><i>&lt;lm&gt;</i><code> [ </code><i>&lt;rm&gt;</i><code> [ </code><i></i><code>&lt;tm&gt;</code><i> [ </i><code>&lt;bm&gt;</code><i> ] ] ] ] ]</i></dt>
-<dd>  </dd>
+
 <dl>
 <dd> <p>All arguments require a unit of measure </p>
 <p> <i>IMPORTANT:</i> If you&#8217;re using the document processing macros, <code>.PAGE</code> must come after <code>.START</code>. Otherwise, it should go at the top of a document, prior to any text. And remember, when you&#8217;re using the document processing macros, top margin and bottom margin mean something slightly different than when you&#8217;re using just the typesetting macros (see Top and bottom margins in document processing). </p>
@@ -622,8 +622,8 @@ description: "groff_mom – groff \"mom\" macros; \"mom\" is a \"roff\" language
 <p>Now suppose you also want to set the top margin, say, at 1-1/2 inches. <i>&lt;tm&gt;</i> comes after <i>&lt;rm&gt;</i> in the optional arguments, but you can&#8217;t skip over any arguments, therefore to set the top margin, you must also give a right margin. The <code>.PAGE</code> macro would look like this: </p>
 <dl>
 <dd> <p> .PAGE 11i 17i 1i 1i 1.5i <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;|&nbsp;<wbr>&nbsp;<wbr>&nbsp;| required right---+ +---top margin <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;margin </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;| required right---+ +---top margin <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;margin </p>
  </dd></dl>
 <p>Clearly, <code>.PAGE</code> is best used when you want a convenient way to tell <code>mom</code> just the dimensions of your printer sheet (width and length), or when you want to tell her everything about the page (dimensions and all the margins), for example </p>
 <dl>
@@ -649,7 +649,7 @@ description: "groff_mom – groff \"mom\" macros; \"mom\" is a \"roff\" language
 <p> Please read the important note on page dimensions and papersize for information on ensuring groff respects your <i>PAGELENGTH</i>. </dl>
  </p>
 <dt><code>.PAGEWIDTH</code><i> &lt;width of printer sheet&gt;</i></dt>
-<dd>  </dd>
+
 <dl>
 <dd> <p>The argument to <code>.PAGEWIDTH</code> is the width of your printer sheet. </p>
 <p> <code>.PAGEWIDTH</code> requires a unit of measure. Decimal fractions are allowed. Hence, to tell <code>mom</code> that the width of your printer sheet is 8&#189; inches, you enter </p>
@@ -663,7 +663,7 @@ description: "groff_mom – groff \"mom\" macros; \"mom\" is a \"roff\" language
 <dd> <p> provides a convenient way to set the page dimensions for some common printer sheet sizes. The argument <i>&lt;paper type&gt;</i> can be one of: <code>LETTER</code>, <code>LEGAL</code>, <code>STATEMENT</code>, <code>TABLOID</code>, <code>LEDGER</code>, <code>FOLIO</code>, <code>QUARTO</code>, <code>EXECUTIVE</code>, <code>10x14</code>, <code>A3</code>, <code>A4</code>, <code>A5</code>, <code>B4</code>, <code>B5</code>. </p>
  </dd>
 <dt><code>.PRINTSTYLE</code></dt>
-<dd>  </dd>
+
 <dt><code>.PT_SIZE</code><i> &lt;size of type in points&gt;</i></dt>
 <dd> <p> Point size of type, does not require a <i>unit of measure</i>. </p>
  </dd>
@@ -710,7 +710,7 @@ description: "groff_mom – groff \"mom\" macros; \"mom\" is a \"roff\" language
 <p>If you use the macros <code>.PAGE</code>, <code>.PAGEWIDTH</code> or <code>PAPER</code> without invoking <code>.R_MARGIN</code> afterwards, <code>mom</code> automatically sets <code>.R_MARGIN</code> to <i>1 inch</i>. If you set a line length after these macros (with <code>.LL</code>), the line length calculated by <code>.R_MARGIN</code> is, of course, overridden. </p>
 <p>Note: <code>.R_MARGIN</code> behaves in a special way when you&#8217;re using the document processing macros. </dl>
  </p>
-<dd>  </dd>
+
 <dl>
 <dd> <p>After <i>string tabs</i> have been marked off on an input line (see <code>\*[ST]\*[STX]</code>), you need to <i>set</i> them by giving them a direction and, optionally, the <code>QUAD</code> argument. </p>
 <p>In this respect, <code>.ST</code> is like <code>.TAB_SET</code> except that you don&#8217;t have to give <code>.ST</code> an indent or a line length (that&#8217;s already taken care of, inline, by <code>\*[ST]\*[STX]</code>). </p>
@@ -763,9 +763,9 @@ description: "groff_mom – groff \"mom\" macros; \"mom\" is a \"roff\" language
 <p> produces, on output </p>
 <dl>
 <dd> <p> <code>Carrots Potatoes Broccoli <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$1.99/5 lbs <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$0.25/lb <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;$0.99/bunch </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$1.99/5 lbs <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$0.25/lb <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$0.99/bunch </p>
  </dd></dl>
 </dl>
 <dt>.TB</code><i> &lt;tab number&gt;</i></dt>

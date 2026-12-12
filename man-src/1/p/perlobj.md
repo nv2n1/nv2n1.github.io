@@ -5,6 +5,7 @@ name: "perlobj"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlobj/"
+description: "perlobj - Perl object reference"
 ---
 
 perlobj - Perl object reference 
@@ -757,4 +758,4 @@ print $time-&gt;epoch;
 
 
 <dt><a HREF="#lbAU">SEE ALSO</a>
-</dt><dd></dd></dl>
+</dt></dl>

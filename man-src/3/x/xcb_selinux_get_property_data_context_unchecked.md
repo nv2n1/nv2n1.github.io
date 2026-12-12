@@ -23,7 +23,7 @@ xcb_selinux_get_property_data_context_cookie_t xcb_selinux_get_property_data_con
 } <code>xcb_selinux_get_property_data_context_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_selinux_get_property_data_context_reply_t *<code>xcb_selinux_get_property_data_context_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_selinux_get_property_data_context_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_selinux_get_property_data_context_reply_t *<code>xcb_selinux_get_property_data_context_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_selinux_get_property_data_context_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>char *<code>xcb_selinux_get_property_data_context_context</code>(const xcb_selinux_get_property_data_context_request_t *<i>reply</i>);</dd>

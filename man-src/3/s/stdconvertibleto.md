@@ -4,6 +4,7 @@ name: "stdconvertibleto"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdconvertibleto/"
+description: "std::ConvertibleTo - std::ConvertibleTo"
 ---
 
 std::ConvertibleTo - std::ConvertibleTo
@@ -27,9 +28,9 @@ Specifically, ConvertibleTo&lt;From, To&gt; is satisfied only if, given a functi
 (), and
 </code></pre> 
 * One of the following is true: 
-&nbsp;<wbr>&nbsp;o From is not a reference-to-object type, or 
-&nbsp;<wbr>&nbsp;o From is an rvalue reference to a non-const-qualified type, and the resulting state of the object referenced by fun() is valid but unspecified after either expression above; or 
-&nbsp;<wbr>&nbsp;o the object referred to by fun() is not modified by either expression above. 
+&nbsp;&nbsp;o From is not a reference-to-object type, or 
+&nbsp;&nbsp;o From is an rvalue reference to a non-const-qualified type, and the resulting state of the object referenced by fun() is valid but unspecified after either expression above; or 
+&nbsp;&nbsp;o the object referred to by fun() is not modified by either expression above. 
 Equality preservation 
 An expression is equality preserving if it results in equal outputs given equal inputs. 
 * The inputs to an expression consist of its operands. 
@@ -41,6 +42,6 @@ Unless noted otherwise, every expression used in a requires-expression is requir
 
 is_convertible 
 is_nothrow_convertible checks if a type can be converted to the other type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 (C++20) 

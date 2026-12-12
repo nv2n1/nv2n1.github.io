@@ -13,8 +13,7 @@ description: "atomic_dec_and_mutex_lock – return holding mutex if we dec to 0"
 <h2>Arguments</h2>
 <p><i>cnt</i></p>
 <dl>
-<dd>
-</dd><dd>the atomic which we are to dec</dd></dl>
+<dd>the atomic which we are to dec</dd></dl>
 <p> <i>lock</i></p>
 <dl>
 <dd>the mutex to return holding if we dec to 0</dd></dl>

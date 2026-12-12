@@ -4,6 +4,7 @@ name: "blk_queue_bypass_end"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_queue_bypass_end/"
+description: "blk_queue_bypass_end - leave queue bypass mode"
 ---
 
 blk_queue_bypass_end - leave queue bypass mode
@@ -15,7 +16,7 @@ blk_queue_bypass_end - leave queue bypass mode
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>queue of interest</dd></dl>
+<dl><dd>queue of interest</dd></dl>
 
 <h2>Description</h2>
 

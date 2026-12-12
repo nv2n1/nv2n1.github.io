@@ -29,8 +29,7 @@ description: "grub-probe — Probe device information for a given path."
 <dt>&#8211;target=(fs|fs_uuid|fs_label|drive|device|partmap|msdos_parttype)</dt>
 <dd>Select among various output definitions. The default is <i>fs</i>.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>fs</i></dt>
 <dd>filesystem module </dd>
 <dt><i>fs_uuid</i></dt>

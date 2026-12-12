@@ -4,6 +4,7 @@ name: "pci_cfg_access_lock"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_cfg_access_lock/"
+description: "pci_cfg_access_lock - Lock PCI config reads/writes"
 ---
 
 pci_cfg_access_lock - Lock PCI config reads/writes
@@ -15,7 +16,7 @@ pci_cfg_access_lock - Lock PCI config reads/writes
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>pci device struct</dd></dl>
+<dl><dd>pci device struct</dd></dl>
 
 <h2>Description</h2>
 

@@ -79,7 +79,7 @@ Each spec struct holds the relevant network layer parameters for matching. To en
 <h3>Rules definition ordering</h3>
 <p> An application can provide the ibv_flow_spec_xxx rules in an un-ordered scheme. In this case, each spec should be well defined and match a specific network header layer. In some cases, when certain flow spec types are present in the spec list, it is required to provide the list in an ordered manner so that the position of that flow spec type in the protocol stack is strictly defined. When the certain spec type, which requires the ordering, resides in the inner network protocol stack (in tunnel protocols) the ordering should be applied to the inner network specs and should be combined with the inner spec indication using the IBV_FLOW_SPEC_INNER flag. For example: An MPLS spec which attempts to match an MPLS tag in the inner network should have the IBV_FLOW_SPEC_INNER flag set and so do the rest of the inner network specs. On top of that, all the inner network specs should be provided in an ordered manner. This is essential to represent many of the encapsulation tunnel protocols. </p>
 <p> The flow spec types which require this sort of ordering are:<br/>
- <code>1. IBV_FLOW_SPEC_MPLS &#8211;</code><br/>
+ <code>1. IBV_FLOW_SPEC_MPLS --</code><br/>
  Since MPLS header can appear at several locations in the protocol stack and can also be encapsulated on top of different layers, it is required to place this spec according to its exact location in the protocol stack. </p>
 <h3>ibv_destroy_flow()</h3>
 <p> destroys the flow <i>flow_id</i>.</p>
@@ -98,7 +98,7 @@ Each spec struct holds the relevant network layer parameters for matching. To en
 <p> No permissions to add the flow steering rule</p>
 <h2>NOTES</h2>
 <p> 1. These verbs are available only for devices supporting </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;IBV_DEVICE_MANAGED_FLOW_STEERING and only for QPs of Transport Service Type <code>IBV_QPT_UD</code> or <code>IBV_QPT_RAW_PACKET</code><br/>
+<p>&nbsp;&nbsp;&nbsp;IBV_DEVICE_MANAGED_FLOW_STEERING and only for QPs of Transport Service Type <code>IBV_QPT_UD</code> or <code>IBV_QPT_RAW_PACKET</code><br/>
  2. User must memset the spec struct with zeros before using it.<br/>
  3. ether_type field in ibv_flow_eth_filter is the ethertype following the last VLAN tag of the packet.<br/>
  4. Only rule type IBV_FLOW_ATTR_NORMAL supports IBV_FLOW_ATTR_FLAGS_DONT_TRAP flag.<br/>
@@ -147,11 +147,7 @@ struct raw_eth_flow_attr flow_attr = {
 <h2>AUTHORS</h2>
 <dl>
 <dt>Hadar Hen Zion &lt;hadarh [at] mellanox.com&gt;</dt>
-<dd>
-</dd><dt>Matan Barak &lt;matanb [at] mellanox.com&gt;</dt>
-<dd>
-</dd><dt>Yishai Hadas &lt;yishaih [at] mellanox.com&gt;</dt>
-<dd>
-</dd><dt>Maor Gottlieb &lt;maorg [at] mellanox.com&gt;</dt>
-<dd>
-</dd></dl>
+<dt>Matan Barak &lt;matanb [at] mellanox.com&gt;</dt>
+<dt>Yishai Hadas &lt;yishaih [at] mellanox.com&gt;</dt>
+<dt>Maor Gottlieb &lt;maorg [at] mellanox.com&gt;</dt>
+</dl>

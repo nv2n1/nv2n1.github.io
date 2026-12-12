@@ -7,9 +7,9 @@ url: "/docs/linux/man/8-semanage-port/"
 description: "semanage-port – SELinux Policy Management port mapping tool"
 ---
 
-<p><code>semanage-port &#8211; SELinux Policy Management port mapping tool</code></p>
+<p><code>semanage-port -- SELinux Policy Management port mapping tool</code></p>
 <h2>Synopsis</h2>
-<p><code>semanage port [-h] [-n] [-N] [-S STORE] [ &#8211;add -t TYPE -p PROTOCOL -r RANGE port_name | port_range | &#8211;delete -p PROTOCOL port_name | port_range | &#8211;deleteall | &#8211;extract | &#8211;list [-C] | &#8211;modify -t TYPE -p PROTOCOL -r RANGE port_name | port_range ]</code> </p>
+<p><code>semanage port [-h] [-n] [-N] [-S STORE] [ --add -t TYPE -p PROTOCOL -r RANGE port_name | port_range | --delete -p PROTOCOL port_name | port_range | --deleteall | --extract | --list [-C] | --modify -t TYPE -p PROTOCOL -r RANGE port_name | port_range ]</code> </p>
 <h2>Description</h2>
 <p>semanage is used to configure certain elements of SELinux policy without requiring modification to or recompilation from policy sources. semanage port controls the port number to port type definitions. </p>
 <h2>Options</h2>

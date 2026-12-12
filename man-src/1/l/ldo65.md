@@ -21,9 +21,9 @@ description: "ldo65 – linker for o65 object files"
 <dd> Set output filename. The default is <code>a.o65</code>.</dd>
 <dt><code>-G</code></dt>
 <dd> Suppress writing of globals.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version of program. </dd>
 </dl>
 <h2>SEE ALSO</h2>

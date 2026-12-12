@@ -5,6 +5,7 @@ name: "ibv_rate_to_mult"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_rate_to_mult/"
+description: "ibv_rate_to_mult - convert IB rate enumeration to multiplier of 2.5 Gbit/sec mult_to_ibv_rate - convert multiplier of 2.5 Gbit/sec to an IB rate enumeration"
 ---
 
 ibv_rate_to_mult - convert IB rate enumeration to multiplier of 2.5 Gbit/sec 
@@ -14,8 +15,7 @@ ibv_rate_to_mult - convert IB rate enumeration to multiplier of 2.5 Gbit/sec
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 int ibv_rate_to_mult(enum ibv_rate rate);
 enum ibv_rate mult_to_ibv_rate(int mult);

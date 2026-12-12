@@ -4,6 +4,7 @@ name: "stdbitsetset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbitsetset/"
+description: "std::bitset<N>::set - std::bitset<N>::set"
 ---
 
 std::bitset&lt;N&gt;::set - std::bitset&lt;N&gt;::set
@@ -46,11 +47,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;10101010
+&nbsp;&nbsp;10101010
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets bits to false 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets bits to false 
 reset <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;toggles the values of bits 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;toggles the values of bits 
 flip <i>(public member function)</i> 

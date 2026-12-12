@@ -8,14 +8,14 @@ url: "/docs/linux/man/8-sync_client/"
 description: "sync_client – client side of the synchronization (replication) engine"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>sync_client &#8211; client side of the synchronization (replication) engine</p>
 <h2>Synopsis</h2>
 <p><code>sync_client</code> [ <code>-v</code> ] [ <code>-l</code> ] [ <code>-z</code> ] [ <code>-C</code> <i>config-file</i> ] [ <code>-S</code> <i>servername</i> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[ <code>-f</code> <i>input-file</i> ] [ <code>-F</code> <i>shutdown_file</i> ] [ <code>-w</code> <i>wait_interval</i> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[ <code>-t</code> <i>timeout</i> ] [ <code>-d</code> <i>delay</i> ] [ <code>-r</code> ] [ <code>-u</code> ] [ <code>-m</code> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[ <code>-s</code> ] <i>objects</i>&#8230; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ <code>-f</code> <i>input-file</i> ] [ <code>-F</code> <i>shutdown_file</i> ] [ <code>-w</code> <i>wait_interval</i> ] </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ <code>-t</code> <i>timeout</i> ] [ <code>-d</code> <i>delay</i> ] [ <code>-r</code> ] [ <code>-u</code> ] [ <code>-m</code> ] </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ <code>-s</code> ] <i>objects</i>&#8230; </p>
 <h2>Description</h2>
 <p><i>Sync_client</i> is the client side of the replication system. It runs on the client (master) system and connects to the target (replica) system and generates an appropriate sequence of transactions to synchronize the replica system with the master system.</p>
 <h2>Options</h2>
@@ -55,7 +55,7 @@ description: "sync_client – client side of the synchronization (replication) e
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-sync_server/">sync_server</a>(8)</code></p>
 <h2>Authors</h2>

@@ -4,6 +4,7 @@ name: "stdasinhstdcomplex"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdasinhstdcomplex/"
+description: "std::asinh(std::complex) - std::asinh(std::complex)"
 ---
 
 std::asinh(std::complex) - std::asinh(std::complex)
@@ -73,25 +74,25 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;asinh(0.000000,-2.000000) = (1.316958,-1.570796) 
-&nbsp;<wbr>&nbsp;asinh(-0.000000,-2.000000) (the other side of the cut) = (-1.316958,-1.570796) 
-&nbsp;<wbr>&nbsp;asinh(1.000000,2.000000) = (1.469352,1.063440) 
-&nbsp;<wbr>&nbsp;asin(-2.000000,1.000000)/i = (1.469352,1.063440)
+&nbsp;&nbsp;asinh(0.000000,-2.000000) = (1.316958,-1.570796) 
+&nbsp;&nbsp;asinh(-0.000000,-2.000000) (the other side of the cut) = (-1.316958,-1.570796) 
+&nbsp;&nbsp;asinh(1.000000,2.000000) = (1.469352,1.063440) 
+&nbsp;&nbsp;asin(-2.000000,1.000000)/i = (1.469352,1.063440)
 
 <h2>See also</h2>
 
 acosh(std::complex) computes area hyperbolic cosine of a complex number 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 atanh(std::complex) computes area hyperbolic tangent of a complex number 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;computes hyperbolic sine of a complex number (sh(z)) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;computes hyperbolic sine of a complex number (sh(z)) 
 sinh(std::complex) <i>(function template)</i> 
 asinh 
 asinhf 
 asinhl computes the inverse hyperbolic sine (arsinh(x)) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

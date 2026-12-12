@@ -20,7 +20,7 @@ description: "claqr5.f –"
 <dd>
 <pre> CLAQR5 called by CLAQR0 performs a
  single small-bulge multi-shift QR sweep.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>WANTT</i> </dd>
@@ -126,7 +126,7 @@ description: "claqr5.f –"
 <pre> LDWV is integer scalar
  LDWV is the leading dimension of WV as declared in the
  in the calling subroutine. LDWV.GE.NV.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

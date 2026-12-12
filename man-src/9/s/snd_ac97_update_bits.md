@@ -4,6 +4,7 @@ name: "snd_ac97_update_bits"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_ac97_update_bits/"
+description: "snd_ac97_update_bits - update the bits on the given register"
 ---
 
 snd_ac97_update_bits - update the bits on the given register
@@ -15,7 +16,7 @@ snd_ac97_update_bits - update the bits on the given register
 <h2>Arguments</h2>
 
 <i>ac97</i>
-<dl><dd></dd><dd>the ac97 instance</dd></dl>
+<dl><dd>the ac97 instance</dd></dl>
  
 
  <i>reg</i>

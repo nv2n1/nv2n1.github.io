@@ -4,6 +4,7 @@ name: "stdinitializer_listbegin"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdinitializer_listbegin/"
+description: "std::initializer_list<T>::begin - std::initializer_list<T>::begin"
 ---
 
 std::initializer_list&lt;T&gt;::begin - std::initializer_list&lt;T&gt;::begin
@@ -31,5 +32,5 @@ Constant
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns a pointer to one past the last element 
+&nbsp;&nbsp;&nbsp;&nbsp;returns a pointer to one past the last element 
 end <i>(public member function)</i> 

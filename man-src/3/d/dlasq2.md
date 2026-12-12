@@ -18,8 +18,7 @@ description: "dlasq2.f –"
 <p> <code>DLASQ2</code> computes all the eigenvalues of the symmetric positive definite tridiagonal matrix associated with the qd Array Z to high relative accuracy. Used by sbdsqr and sstegr. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DLASQ2 computes all the eigenvalues of the symmetric positive 
  definite tridiagonal matrix associated with the qd array Z to high
@@ -35,11 +34,10 @@ description: "dlasq2.f –"
  handling of infinities and NaNs, and false otherwise. This variable
  is passed to DLASQ3.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
         The number of rows and columns in the matrix. N &gt;= 0.
@@ -60,28 +58,25 @@ INFO is INTEGER = 0 : successful exit &lt; 0 : if the i - th argument is a scala
                                                                                        value,
         then INFO = -i, if the i - th argument is an array and the j - entry had an illegal value, then INFO = -(i * 100 + j) &gt; 0 : the algorithm failed = 1, a split was marked by a positive value in E = 2, current block of Z not diagonalized after 100 * N iterations(in inner while loop).On exit Z holds a qd array with the same eigenvalues as the given Z.= 3, termination criterion of outer while loop not met(program created more than N unreduced blocks)
 </code></pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   Local Variables: I0:N0 defines a current unreduced segment of Z.
   The shifts are accumulated in SIGMA. Iteration count is in ITER.
   Ping-pong is controlled by PP (alternates between 0 and 1).
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 113 of file dlasq2.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

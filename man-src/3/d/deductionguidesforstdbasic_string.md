@@ -38,9 +38,9 @@ Note: the extent to which the library determines that a type does not satisfy Le
 LWG_3075 C++17 deduction from basic_string_view was unsupported (exacerbated by LWG_issue_2946) deduction guides added </p>
 <h2>Example</h2>
 <p>// Run this code </p>
-<p>&nbsp;<wbr>&nbsp;#include &lt;string&gt;<br/>
-&nbsp;<wbr>&nbsp;#include &lt;vector&gt;<br/>
-&nbsp;<wbr>&nbsp;int main() {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::vector&lt;char&gt; v = {&#8216;a&#8217;, &#8216;b&#8217;, &#8216;c&#8217;};<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::basic_string s(v.begin(), v.end()); // uses explicit deduction guide<br/>
-&nbsp;<wbr>&nbsp;}</p>
+<p>&nbsp;&nbsp;#include &lt;string&gt;<br/>
+&nbsp;&nbsp;#include &lt;vector&gt;<br/>
+&nbsp;&nbsp;int main() {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::vector&lt;char&gt; v = {&#8216;a&#8217;, &#8216;b&#8217;, &#8216;c&#8217;};<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::basic_string s(v.begin(), v.end()); // uses explicit deduction guide<br/>
+&nbsp;&nbsp;}</p>

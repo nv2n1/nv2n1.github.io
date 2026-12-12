@@ -10,7 +10,7 @@ description: "pmcd – performance metrics collector daemon"
 
 <p> <code>pmcd</code> &#8211; performance metrics collector daemon</p>
 <h2>SYNOPSIS</h2>
-<p> <code>pmcd</code> [<code>-AfQSv</code>] [<code>-c</code> <i>config</i>] [<code>-C</code> <i>dirname</i>] [<code>-H</code> <i>hostname</i>] [<code>-i</code> <i>ipaddress</i>] [<code>-l</code> <i>logfile</i>] [<code>-L</code> <i>bytes</i>] [<code>-M</code> <i>certname</i>] [<code>&#8211;</code>[<code>n</code>|<code>N</code>] <i>pmnsfile</i>] [<code>-p</code> <i>port</i>[,<i>port</i> &#8230;]] [<code>-P</code> <i>passfile</i>] [<code>-q</code> <i>timeout</i>] [<code>-s</code> <i>sockname</i>] [<code>-T</code> <i>traceflag</i>] [<code>-t</code> <i>timeout</i>] [<code>-U</code> <i>username</i>] [<code>-x</code> <i>file</i>]</p>
+<p> <code>pmcd</code> [<code>-AfQSv</code>] [<code>-c</code> <i>config</i>] [<code>-C</code> <i>dirname</i>] [<code>-H</code> <i>hostname</i>] [<code>-i</code> <i>ipaddress</i>] [<code>-l</code> <i>logfile</i>] [<code>-L</code> <i>bytes</i>] [<code>-M</code> <i>certname</i>] [<code>--</code>[<code>n</code>|<code>N</code>] <i>pmnsfile</i>] [<code>-p</code> <i>port</i>[,<i>port</i> &#8230;]] [<code>-P</code> <i>passfile</i>] [<code>-q</code> <i>timeout</i>] [<code>-s</code> <i>sockname</i>] [<code>-T</code> <i>traceflag</i>] [<code>-t</code> <i>timeout</i>] [<code>-U</code> <i>username</i>] [<code>-x</code> <i>file</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>pmcd</code> is the collector used by the Performance Co-Pilot (see <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1)) to gather performance metrics on a system. As a rule, there must be an instance of <code>pmcd</code> running on a system for any performance metrics to be available to the PCP. </p>
 <p> <code>pmcd</code> accepts connections from client applications running either on the same machine or remotely and provides them with metrics and other related information from the machine that <code>pmcd</code> is executing on. <code>pmcd</code> delegates most of this request servicing to a collection of Performance Metrics Domain Agents (or just agents), where each agent is responsible for a particular group of metrics, known as the domain of the agent. For example the <code>postgresql</code> agent is responsible for reporting information relating to the PostgreSQL database, such as the transaction and query counts, indexing and replication statistics, and so on. </p>
@@ -52,15 +52,13 @@ description: "pmcd – performance metrics collector daemon"
 <dt><code>-t</code> <i>timeout</i></dt>
 <dd> To prevent misbehaving clients or agents from hanging the entire Performance Metrics Collection System (PMCS), <code>pmcd</code> uses timeouts on PDU exchanges with clients and agents running as processes. By default the timeout interval is five seconds. The <code>-t</code> option allows an alternative timeout interval in seconds to be specified. If <i>timeout</i> is zero, timeouts are turned off. It is almost impossible to use the debugger interactively on an agent unless timeouts have been turned off for its &quot;parent&quot; <code>pmcd</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Once <code>pmcd</code> is running, the timeout may be dynamically modified by storing an integer value (the timeout in seconds) into the metric <code>pmcd.control.timeout</code> via <code><a href="/docs/linux/man/1-pmstore/">pmstore</a></code>(1).</dd></dl>
 <dt><code>-T</code> <i>traceflag</i></dt>
 <dd> To assist with error diagnosis for agents and/or clients of <code>pmcd</code> that are not behaving correctly, an internal event tracing mechanism is supported within <code>pmcd</code>. The value of <i>traceflag</i> is interpreted as a bit field with the following control functions:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>1</code> enable client connection tracing</dd>
+<dd> <code>1</code> enable client connection tracing</dd>
 <dt><code>2</code></dt>
 <dd> enable PDU tracing</dd>
 <dt><code>256</code></dt>
@@ -88,28 +86,23 @@ description: "pmcd – performance metrics collector daemon"
 <p> Each agent specification must start with a textual label (string) followed by an integer in the range 1 to 510. The label is a tag used to refer to the agent and the integer specifies the domain for which the agent supplies data. This domain identifier corresponds to the domain portion of the PMIDs handled by the agent. Each agent must have a unique label and domain identifier. </p>
 <p> For DSO agents a line of the form:</p>
 <dl>
-<dt>
-</dt><dd> <i>label</i> <i>domain-no</i> <code>dso</code> <i>entry-point</i> <i>path</i></dd></dl>
+<dd> <i>label</i> <i>domain-no</i> <code>dso</code> <i>entry-point</i> <i>path</i></dd></dl>
 <p> should appear. Where,</p>
 <dl>
-<dt>
-</dt><dd> <i>label</i> is a string identifying the agent</dd>
+<dd> <i>label</i> is a string identifying the agent</dd>
 <dt><i>domain-no</i></dt>
 <dd> is an unsigned integer specifying the agent&#8217;s domain in the range 1 to 510</dd>
 <dt><i>entry-point</i></dt>
 <dd> is the name of an initialization function which will be called when the DSO is loaded</dd>
 <dt><i>path</i></dt>
 <dd> designates the location of the DSO and this is expected to be an absolute pathname. <code>pmcd</code> is only able to load DSO agents that have the same <i>simabi</i> (Subprogram Interface Model ABI, or calling conventions) as it does (i.e. only one of the <i>simabi</i> versions will be applicable). The <i>simabi</i> version of a running <code>pmcd</code> may be determined by fetching <code>pmcd.simabi</code>. Alternatively, the <code><a href="/docs/linux/man/1-file/">file</a></code>(1) command may be used to determine the <i>simabi</i> version from the <code>pmcd</code> executable.</dd>
-<dt>
-</dt><dd> For a relative <i>path</i> the environment variable <code>PMCD_PATH</code> defines a colon (:) separated list of directories to search when trying to locate the agent DSO. The default search path is <code>$PCP_SHARE_DIR/lib:/usr/pcp/lib</code>.</dd></dl>
+<dd> For a relative <i>path</i> the environment variable <code>PMCD_PATH</code> defines a colon (:) separated list of directories to search when trying to locate the agent DSO. The default search path is <code>$PCP_SHARE_DIR/lib:/usr/pcp/lib</code>.</dd></dl>
 <p> For agents providing socket connections, a line of the form</p>
 <dl>
-<dt>
-</dt><dd> <i>label</i> <i>domain-no</i> <code>socket</code> <i>addr-family</i> <i>address</i> [ <i>command</i> ]</dd></dl>
+<dd> <i>label</i> <i>domain-no</i> <code>socket</code> <i>addr-family</i> <i>address</i> [ <i>command</i> ]</dd></dl>
 <p> should appear. Where,</p>
 <dl>
-<dt>
-</dt><dd> <i>label</i> is a string identifying the agent</dd>
+<dd> <i>label</i> is a string identifying the agent</dd>
 <dt><i>domain-no</i></dt>
 <dd> is an unsigned integer specifying the agent&#8217;s domain in the range 1 to 510</dd>
 <dt><i>addr-family</i></dt>
@@ -120,18 +113,15 @@ description: "pmcd – performance metrics collector daemon"
 <dd> is an optional parameter used to specify a command line to start the agent when <code>pmcd</code> initializes. If <i>command</i> is not present, <code>pmcd</code> assumes that the specified agent has already been created. The <i>command</i> is considered to start from the first non-white character after the socket address and finish at the next newline that isn&#8217;t preceded by a backslash. After a <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) the <i>command</i> is passed unmodified to <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2) to instantiate the agent.</dd></dl>
 <p> For agents interacting with the <code>pmcd</code> via stdin/stdout, a line of the form:</p>
 <dl>
-<dt>
-</dt><dd> <i>label</i> <i>domain-no</i> <code>pipe</code> <i>protocol</i> <i>command</i></dd></dl>
+<dd> <i>label</i> <i>domain-no</i> <code>pipe</code> <i>protocol</i> <i>command</i></dd></dl>
 <p> should appear. Where,</p>
 <dl>
-<dt>
-</dt><dd> <i>label</i> is a string identifying the agent</dd>
+<dd> <i>label</i> is a string identifying the agent</dd>
 <dt><i>domain-no</i></dt>
 <dd> is an unsigned integer specifying the agent&#8217;s domain</dd>
 <dt><i>protocol</i></dt>
 <dd> The value for this parameter should be <code>binary</code>. </dd>
-<dt>
-</dt><dd> Additionally, the <i>protocol</i> can include the <code>notready</code> keyword to indicate that the agent must be marked as not being ready to process requests from <code>pmcd</code>. The agent will explicitly notify the <code>pmcd</code> when it is ready to process the requests by sending <code>PM_ERR_PMDAREADY</code> PDU.</dd>
+<dd> Additionally, the <i>protocol</i> can include the <code>notready</code> keyword to indicate that the agent must be marked as not being ready to process requests from <code>pmcd</code>. The agent will explicitly notify the <code>pmcd</code> when it is ready to process the requests by sending <code>PM_ERR_PMDAREADY</code> PDU.</dd>
 <dt><i>command</i></dt>
 <dd> specifies a command line to start the agent when <code>pmcd</code> initializes. Note that <i>command</i> is mandatory for pipe-based agents. The <i>command</i> is considered to start from the first non-white character after the <i>protocol</i> parameter and finish at the next newline that isn&#8217;t preceded by a backslash. After a <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) the <i>command</i> is passed unmodified to <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2) to instantiate the agent.</dd></dl>
 <h2>ACCESS CONTROL CONFIGURATION</h2>
@@ -139,7 +129,7 @@ description: "pmcd – performance metrics collector daemon"
 <p> The access control section of the file must start with a line of the form:</p>
 <dl>
 <dt><code>[access]</code></dt>
-<dd></dd></dl>
+</dl>
 <p> Leading and trailing whitespace may appear around and within the brackets and the case of the <code>access</code> keyword is ignored. No other text may appear on the line except a trailing comment. </p>
 <p> Following this line, the remainder of the configuration file should contain lines that allow or disallow operations from particular hosts or groups of hosts. </p>
 <p> There are two kinds of operations that occur via <code>pmcd</code>:</p>
@@ -184,8 +174,7 @@ fe80*
 <p> The name <code>localhost</code> is given special treatment to make the behavior of host wildcarding consistent. Rather than being 127.0.0.1 and ::1, it is mapped to the primary inet and IPv6 addresses associated with the name of the host on which <code>pmcd</code> is running. Beware of this when running <code>pmcd</code> on multi-homed hosts. </p>
 <p> Access for users, groups or hosts are allowed or disallowed by specifying statements of the form:</p>
 <dl>
-<dt>
-</dt><dd> <code>allow users</code> <i>userlist</i> <code>:</code> <i>operations</i> <code>;</code><br/>
+<dd> <code>allow users</code> <i>userlist</i> <code>:</code> <i>operations</i> <code>;</code><br/>
  <code>disallow users</code> <i>userlist</i> <code>:</code> <i>operations</i> <code>;</code><br/>
  <code>allow groups</code> <i>grouplist</i> <code>:</code> <i>operations</i> <code>;</code><br/>
  <code>disallow groups</code> <i>grouplist</i> <code>:</code> <i>operations</i> <code>;</code><br/>
@@ -219,8 +208,7 @@ disallow host * : all;
 </pre>
 <p> It is possible to limit the number of connections from a user, group or host to <code>pmcd</code>. This may be done by adding a clause of the form</p>
 <dl>
-<dt>
-</dt><dd> <code>maximum</code> <i>n</i> <code>connections</code></dd></dl>
+<dd> <code>maximum</code> <i>n</i> <code>connections</code></dd></dl>
 <p> to the <i>operations</i> list of an <code>allow</code> statement. Such a clause may not be used in a <code>disallow</code> statement. Here, <i>n</i> is the maximum number of connections that will be accepted from the user, group or host matching the identifier(s) used in the statement. </p>
 <p> An access control statement with a list of user, group or host identifiers is equivalent to a set of access control statements, with each specifying one of the identifiers in the list and all with the same access controls (both permissions and connection limits). A group should be used if you want users to contribute to a shared connection limit. A wildcard should be used if you want hosts to contribute to a shared connection limit. </p>
 <p> When a new client requests a connection, and <code>pmcd</code> has determined that the client has permission to connect, it searches the matching list of access control statements for the most specific match containing a connection limit. For brevity, this will be called the limiting statement. If there is no limiting statement, the client is granted a connection. If there is a limiting statement and the number of <code>pmcd</code> clients with user ID, group ID, or IP addresses that match the identifier in the limiting statement is less than the connection limit in the statement, the connection is allowed. Otherwise the connection limit has been reached and the client is refused a connection. </p>
@@ -228,8 +216,7 @@ disallow host * : all;
 <p> Note that <code>pmcd</code> enters a mode where it runs effectively with a higher-level of security as soon as a user or group access control section is added to the configuration. In this mode only authenticated connections are allowed &#8211; either from a SASL authenticated connection, or a Unix domain socket (which implicitly passes client credentials). This is the same mode that is entered explicitly using the <code>-S</code> option. Assuming permission is allowed, one can determine whether <code>pmcd</code> is running in this mode by querying the value of the <i>pmcd.feature.creds_required</i> metric. </p>
 <p> Note also that because most specific match semantics are used when checking the connection limit, for the host-based access control case, priority is given to clients with more specific host identifiers. It is also possible to exceed connection limits in some situations. Consider the following:</p>
 <dl>
-<dt>
-</dt><dd> allow host clank : all, maximum 5 connections;<br/>
+<dd> allow host clank : all, maximum 5 connections;<br/>
  allow host * : all except store, maximum 2 connections;</dd></dl>
 <p> This says that only 2 client connections at a time are permitted for all hosts other than &quot;clank&quot;, which is permitted 5. If a client from host &quot;boing&quot; is the first to connect to <code>pmcd</code>, its connection is checked against the second statement (that is the most specific match with a connection limit). As there are no other clients, the connection is accepted and contributes towards the limit for only the second statement above. If the next client connects from &quot;clank&quot;, its connection is checked against the limit for the first statement. There are no other connections from &quot;clank&quot;, so the connection is accepted. Once this connection is accepted, it counts towards <code>both</code> statements&#8217; limits because &quot;clank&quot; matches the host identifier in both statements. Remember that the decision to accept a new connection is made using only the most specific matching access control statement with a connection limit. Now, the connection limit for the second statement has been reached. Any connections from hosts other than &quot;clank&quot; will be refused. </p>
 <p> If instead, <code>pmcd</code> with no clients saw three successive connections arrived from &quot;boing&quot;, the first two would be accepted and the third refused. After that, if a connection was requested from &quot;clank&quot; it would be accepted. It matches the first statement, which is more specific than the second, so the connection limit in the first is used to determine that the client has the right to connect. Now there are 3 connections contributing to the second statement&#8217;s connection limit. Even though the connection limit for the second statement has been exceeded, the earlier connections from &quot;boing&quot; are maintained. The connection limit is only checked at the time a client attempts a connection rather than being re-evaluated every time a new client connects to <code>pmcd</code>. </p>

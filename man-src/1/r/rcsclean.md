@@ -41,12 +41,10 @@ description: "rcsclean – clean up working files"
 <dd> Use <i>zone</i> as the time zone for keyword substitution; see <code><a href="/docs/linux/man/1-co/">co</a></code>(1) for details.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd> <code> rcsclean *.c *.h </code></dd></dl>
+<dd> <code> rcsclean *.c *.h </code></dd></dl>
 <p> removes all working files ending in <code>.c</code> or <code>.h</code> that were not changed since their checkout. </p>
 <dl>
-<dt>
-</dt><dd> <code> rcsclean </code></dd></dl>
+<dd> <code> rcsclean </code></dd></dl>
 <p> removes all working files in the current directory that were not changed since their checkout.</p>
 <h2>FILES</h2>
 <p> <code>rcsclean</code> accesses files much as <code><a href="/docs/linux/man/1-ci/">ci</a></code>(1) does.</p>
@@ -71,12 +69,10 @@ description: "rcsclean – clean up working files"
 <p> Walter F. Tichy, RCS&#8211;A System for Version Control, <i>Software&#8211;Practice &amp; Experience</i> <code>15</code>, 7 (July 1985), 637-654. </p>
 <p> The full documentation for RCS is maintained as a Texinfo manual. If the <code><a href="/docs/linux/man/1-info/">info</a></code>(1) and RCS programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info rcs</code></dd></dl>
+<dd> <code>info rcs</code></dd></dl>
 <p> should give you access to the complete manual. Additionally, the RCS homepage:</p>
 <dl>
-<dt>
-</dt><dd> <code><a rel="nofollow" href="http://www.gnu.org/software/rcs/">http://www.gnu.org/software/rcs/</a></code></dd></dl>
+<dd> <code><a rel="nofollow" href="http://www.gnu.org/software/rcs/">http://www.gnu.org/software/rcs/</a></code></dd></dl>
 <p> has news and links to the latest release, development site, etc.</p>
 <h2>BUGS</h2>
 <p> At least one <i>file</i> must be given in older Unix versions that do not provide the needed directory scanning operations. </p>

@@ -11,8 +11,7 @@ description: "ibv_read_counters – Read counter values"
 <p> ibv_read_counters &#8211; Read counter values </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 int ibv_read_counters(struct ibv_counters *counters,
@@ -43,8 +42,7 @@ int ibv_read_counters(struct ibv_counters *counters,
 <p> Example: Statically attach counters to a new flow </p>
 <p> This example demonstrates the use of counters which are attached statically with the creation of a new flow. The counters are read from hardware periodically, and finally all resources are released.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 /* create counters object and define its counters points        */
 /* create simple L2 flow with hardcoded MAC, and a count action */

@@ -17,8 +17,7 @@ description: "audit.rules – a set of rules loaded in the kernel audit system"
 <pre><code>-w path-to-file -p permissions -k keyname</code></pre>
 <p>where the permission are any one of the following:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>r</code></dt>
 <dd>&#8211; read of the file</dd>
 <dt><code>w</code></dt>
@@ -33,8 +32,7 @@ description: "audit.rules – a set of rules loaded in the kernel audit system"
 <pre><code>-a action,list -S syscall -F field=value -k keyname</code></pre>
 <p>The <code>-a</code> option tells the kernel&#8217;s rule matching engine that we want to append a rule at the end of the rule list. But we need to specify which rule list it goes on and what action to take when it triggers. Valid actions are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>always</code></dt>
 <dd>&#8211; always create an event</dd>
 <dt><code>never</code></dt>

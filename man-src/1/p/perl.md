@@ -10,16 +10,16 @@ description: "perl – The Perl 5 language interpreter"
 
 <p> perl &#8211; The Perl 5 language interpreter </p>
 <h2>SYNOPSIS</h2>
-<p> <code>perl</code><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[&nbsp;<wbr><code>-sTtuUWX</code>&nbsp;<wbr>]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[&nbsp;<wbr><code>-hv</code>&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr><code>-V</code>[:<i>configvar</i>]&nbsp;<wbr>]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[&nbsp;<wbr><code>-cw</code>&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr><code>-d</code>[<code>t</code>][:<i>debugger</i>]&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr><code>-D</code>[<i>number/list</i>]&nbsp;<wbr>]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[&nbsp;<wbr><code>-pna</code>&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr><code>-F</code><i>pattern</i>&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr><code>-l</code>[<i>octal</i>]&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr><code>-0</code>[<i>octal/hexadecimal</i>]&nbsp;<wbr>]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[&nbsp;<wbr><code>-I</code><i>dir</i>&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr><code>-m</code>[<code>&#8211;</code>]<i>module</i>&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr><code>-M</code>[<code>&#8211;</code>]<i>&#8216;module&#8230;&#8217;</i>&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr><code>-f</code>&nbsp;<wbr>]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[&nbsp;<wbr><code>-C&nbsp;<wbr>[</code>number/list<code>]&nbsp;<wbr></code>]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[&nbsp;<wbr><code>-S</code>&nbsp;<wbr>]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[&nbsp;<wbr><code>-x</code>[<i>dir</i>]&nbsp;<wbr>]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[&nbsp;<wbr><code>-i</code>[<i>extension</i>]&nbsp;<wbr>]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[&nbsp;<wbr>[<code>-e</code>|<code>-E</code>]&nbsp;<wbr><i>&#8216;command&#8217;</i>&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr><code>&#8212;</code>&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr><i>programfile</i>&nbsp;<wbr>]&nbsp;<wbr>[&nbsp;<wbr><i>argument</i>&nbsp;<wbr>]&#8230;</p>
+<p> <code>perl</code><tt>&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-sTtuUWX</code>&nbsp;]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-hv</code>&nbsp;]&nbsp;[&nbsp;<code>-V</code>[:<i>configvar</i>]&nbsp;]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-cw</code>&nbsp;]&nbsp;[&nbsp;<code>-d</code>[<code>t</code>][:<i>debugger</i>]&nbsp;]&nbsp;[&nbsp;<code>-D</code>[<i>number/list</i>]&nbsp;]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-pna</code>&nbsp;]&nbsp;[&nbsp;<code>-F</code><i>pattern</i>&nbsp;]&nbsp;[&nbsp;<code>-l</code>[<i>octal</i>]&nbsp;]&nbsp;[&nbsp;<code>-0</code>[<i>octal/hexadecimal</i>]&nbsp;]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-I</code><i>dir</i>&nbsp;]&nbsp;[&nbsp;<code>-m</code>[<code>--</code>]<i>module</i>&nbsp;]&nbsp;[&nbsp;<code>-M</code>[<code>--</code>]<i>&#8216;module&#8230;&#8217;</i>&nbsp;]&nbsp;[&nbsp;<code>-f</code>&nbsp;]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-C&nbsp;[</code>number/list<code>]&nbsp;</code>]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-S</code>&nbsp;]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-x</code>[<i>dir</i>]&nbsp;]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;<code>-i</code>[<i>extension</i>]&nbsp;]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&nbsp;[<code>-e</code>|<code>-E</code>]&nbsp;<i>&#8216;command&#8217;</i>&nbsp;]&nbsp;[&nbsp;<code>&#8212;</code>&nbsp;]&nbsp;[&nbsp;<i>programfile</i>&nbsp;]&nbsp;[&nbsp;<i>argument</i>&nbsp;]&#8230;</p>
 <p> For more information on these options, you can run <tt>&quot;perldoc perlrun&quot;</tt>.</p>
 <h2>GETTING HELP</h2>
 <p> The <i>perldoc</i> program gives you access to all the documentation that comes with Perl. You can get more documentation, tutorials and community support online at &lt;<a rel="nofollow" href="http://www.perl.org/">http://www.perl.org/</a>&gt;. </p>

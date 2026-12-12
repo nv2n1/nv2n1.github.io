@@ -9,7 +9,7 @@ description: "oggz-scan — Scan an Ogg file and output characteristic landmarks
 ---
 
 <p> oggz-scan &#8212; Scan an Ogg file and output characteristic landmarks<br/>
-&nbsp;<wbr></p>
+&nbsp;</p>
 <h2>SYNOPSIS</h2>
 <p> <code>oggz-scan</code> [-k | &#8211;keyframe ] [-o <code>filename</code> | &#8211;output <code>filename</code> ] [-f <code>format</code> | &#8211;format <code>format</code> ] filename </p>
 <p> <code>oggz-scan</code> [-h | &#8211;help ] [-v | &#8211;version ]</p>
@@ -17,7 +17,7 @@ description: "oggz-scan — Scan an Ogg file and output characteristic landmarks
 <p> <code>oggz-scan</code> scans the content of an Ogg file and outputs timestamps of characteristic features.</p>
 <h2>Options</h2>
 <p> <code>oggz-scan</code> accepts the following options:<br/>
-&nbsp;<wbr></p>
+&nbsp;</p>
 <h3>Output options</h3>
 <dl>
 <dt>-o <code>filename</code>, &#8211;output <code>filename</code></dt>
@@ -38,6 +38,6 @@ description: "oggz-scan — Scan an Ogg file and output characteristic landmarks
 <p> Silvia Pfeiffer October 7, 2005;</p>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 2005 CSIRO Australia<br/>
-&nbsp;<wbr></p>
+&nbsp;</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-oggz-dump/">oggz-dump</a></code><code>(1)</code>, <code><a href="/docs/linux/man/1-oggz-info/">oggz-info</a></code><code>(1)</code>, <code><a href="/docs/linux/man/1-oggz-rip/">oggz-rip</a></code><code>(1)</code>, <code><a href="/docs/linux/man/1-oggz-validate/">oggz-validate</a></code><code>(1)</code> </p>

@@ -38,15 +38,15 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;b1[0]: 0<br/>
-&nbsp;<wbr>&nbsp;b1[1]: 1<br/>
-&nbsp;<wbr>&nbsp;b1[2]: 0<br/>
-&nbsp;<wbr>&nbsp;b1[3]: 1<br/>
-&nbsp;<wbr>&nbsp;b1[4]: 0<br/>
-&nbsp;<wbr>&nbsp;b1[5]: 1<br/>
-&nbsp;<wbr>&nbsp;b1[6]: 0<br/>
-&nbsp;<wbr>&nbsp;b1[7]: 0<br/>
-&nbsp;<wbr>&nbsp;After setting bit 0, the bitset holds 00101011</p>
+<p>&nbsp;&nbsp;b1[0]: 0<br/>
+&nbsp;&nbsp;b1[1]: 1<br/>
+&nbsp;&nbsp;b1[2]: 0<br/>
+&nbsp;&nbsp;b1[3]: 1<br/>
+&nbsp;&nbsp;b1[4]: 0<br/>
+&nbsp;&nbsp;b1[5]: 1<br/>
+&nbsp;&nbsp;b1[6]: 0<br/>
+&nbsp;&nbsp;b1[7]: 0<br/>
+&nbsp;&nbsp;After setting bit 0, the bitset holds 00101011</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;accesses specific bit<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;accesses specific bit<br/>
 test <i>(public member function)</i> </p>

@@ -13,8 +13,7 @@ description: "free_bootmem_with_active_regions – Call memblock_free_early_nid 
 <h2>Arguments</h2>
 <p><i>nid</i></p>
 <dl>
-<dd>
-</dd><dd>The node to free memory on. If MAX_NUMNODES, all nodes are freed.</dd></dl>
+<dd>The node to free memory on. If MAX_NUMNODES, all nodes are freed.</dd></dl>
 <p> <i>max_low_pfn</i></p>
 <dl>
 <dd>The highest PFN that will be passed to memblock_free_early_nid</dd></dl>

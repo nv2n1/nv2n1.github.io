@@ -20,8 +20,7 @@ description: "rc – shell"
 <pre>
 Rrc -c 'echo $*' 1 2 3
 </pre>
-<dt>
-</dt><dd> prints out </dd>
+<dd> prints out </dd>
 <pre>
 R1 2 3
 </pre>
@@ -186,8 +185,7 @@ R    command
 {<br/>
     commands<br/>
 }</p>
-<dt>
-</dt><dd> will set R$i to the name of each file in the current directory that is executable.</dd></dl>
+<dd> will set R$i to the name of each file in the current directory that is executable.</dd></dl>
 <h3>Switch</h3>
 <dl>
 <dt> Rswitch (IlistR) { caseI &#8230;R } Rswitch (IlistR) { caseI &#8230; Rswitch (IlistR) { case Rswitch (Ilist Rswitch (</dt>
@@ -413,18 +411,15 @@ R`` ($nl :) {cat /etc/passwd}
 <pre>
 Recho foo |grep bar; whatis status
 </pre>
-<dt>
-</dt><dd> prints </dd>
+<dd> prints </dd>
 <pre>
 Rstatus=(0 1)
 </pre>
-<dt>
-</dt><dd> whereas </dd>
+<dd> whereas </dd>
 <pre>
 Rx=`{echo foo |grep bar}; whatis bqstatus
 </pre>
-<dt>
-</dt><dd> prints </dd>
+<dd> prints </dd>
 <pre>
 Rbqstatus=1
 </pre>
@@ -449,8 +444,7 @@ Rbqstatus=1
 <pre>
 Rls | wc
 </pre>
-<dt>
-</dt><dd> usually sets R$status to R(0 0)R. R(0 0)</dd>
+<dd> usually sets R$status to R(0 0)R. R(0 0)</dd>
 <dt> RversionR (default) Rversion</dt>
 <dd> On startup, the first element of this list variable is initialized to a string which identifies this version of <i>rc</i>. The second element is initialized to a string which can be found by <i><a href="/docs/linux/man/1-ident/">ident</a></i>(1) and the <i>what</i> command of <i>sccs</i>(1).</dd></dl>
 <h2>FUNCTIONS</h2>
@@ -497,8 +491,7 @@ Rfn sigint {}
 <pre>
 R. -i /dev/tty
 </pre>
-<dt>
-</dt><dd> does the &#8220;right thing&#8221;.</dd>
+<dd> does the &#8220;right thing&#8221;.</dd>
 <dt><code>break</code></dt>
 <dd> Breaks from the innermost Rfor or RwhileR, Rwhile as in C. It is an error to invoke <code>break</code> outside of a loop. (Note that there is no <code>break</code> keyword between commands in Rswitch statements, unlike C.)</dd>
 <dt><code>builtin </code><i>command </i>[<i>arg &#8230;</i>]</dt>
@@ -506,13 +499,11 @@ R. -i /dev/tty
 <pre>
 Rfn ls { builtin ls -FC $* }
 </pre>
-<dt>
-</dt><dd> is a reasonable way to pass a default set of arguments to RlsR(1), Rls whereas </dd>
+<dd> is a reasonable way to pass a default set of arguments to RlsR(1), Rls whereas </dd>
 <pre>
 Rfn ls { ls -FC $* } # WRONG
 </pre>
-<dt>
-</dt><dd> is a non-terminating recursion, which will cause Rrc to exhaust its stack space and (eventually) terminate if it is executed.</dd>
+<dd> is a non-terminating recursion, which will cause Rrc to exhaust its stack space and (eventually) terminate if it is executed.</dd>
 <dt><code>cd </code>[<i>directory</i>]</dt>
 <dd> Changes the current directory to <i>directory</i>. The variable R$cdpath is searched for possible locations of <i>directory</i>, analogous to the searching of R$path for executable files. With no argument, <code>cd</code> changes the current directory to R$homeR. R$home</dd>
 <dt><code>echo </code>[<code>-n</code>] [<code>&#8212;</code>] [<i>arg &#8230;</i>]</dt>
@@ -524,8 +515,7 @@ Rfn ls { ls -FC $* } # WRONG
 <pre>
 Rexec &gt;[2] err.out
 </pre>
-<dt>
-</dt><dd> places further output to standard error in the file <i>err.out</i>.</dd>
+<dd> places further output to standard error in the file <i>err.out</i>.</dd>
 <dt><code>exit </code>[<i>status</i>]</dt>
 <dd> Cause the current shell to exit with the given exit <i>status</i>. If no argument is given, the current value of R$status is used.</dd>
 <dt><code>limit </code>[<code>-h</code>] [<i>resource </i>[<i>value</i>]]</dt>
@@ -533,8 +523,7 @@ Rexec &gt;[2] err.out
 <pre>
 Rlimit coredumpsize 0
 </pre>
-<dt>
-</dt><dd> disables core dumps. To set a soft limit equal to the hard limit: </dd>
+<dd> disables core dumps. To set a soft limit equal to the hard limit: </dd>
 <pre>
 Rlimit `{limit -h datasize}
 </pre>
@@ -545,8 +534,7 @@ Rlimit `{limit -h datasize}
 <pre>
 Rreturn (sigpipe 1 2 3)
 </pre>
-<dt>
-</dt><dd> (This is commonly used to allow a function to return with the exit status of a previously executed pipeline of commands.) If <i>n</i> is omitted, then R$status is left unchanged. It is an error to invoke <code>return</code> when not inside a function.</dd>
+<dd> (This is commonly used to allow a function to return with the exit status of a previously executed pipeline of commands.) If <i>n</i> is omitted, then R$status is left unchanged. It is an error to invoke <code>return</code> when not inside a function.</dd>
 <dt><code>shift </code>[<i>n</i>]</dt>
 <dd> Deletes <i>n</i> elements from the beginning of R$* and shifts the other elements down by <i>n</i>. <i>n</i> defaults to 1.</dd>
 <dt><code>umask </code>[<i>mask</i>]</dt>
@@ -555,10 +543,8 @@ Rreturn (sigpipe 1 2 3)
 <dd> Waits for process with the specified <i>pid</i>, which must have been started by <i>rc</i>, to exit. If no <i>pid</i> is specified, <i>rc</i> waits for all its child processes to exit.</dd>
 <dt><code>whatis </code>[<code>-b</code>] [<code>-f</code>] [<code>-p</code>] [<code>-s</code>] [<code>-v</code>] [<code>&#8212;</code>] [<i>name &#8230;</i>]</dt>
 <dd> Prints a definition of the named objects. For builtins, Rbuiltin <i>foo</i> is printed; for functions, including signal handlers, their definitions are printed; for executable files, path names are printed; and for variables, their values are printed. The flags restrict output to builtins, functions, executable programs, signal handlers, and variables, respectively. If no <i>name</i>s are specified, <i>rc</i> lists all objects of that type. (This is not permitted for R-pR.) R-p Without arguments, Rwhatis is equivalent to Rwhatis -fvR, Rwhatis -fv and prints the values of all shell variables and functions.</dd>
-<dt>
-</dt><dd> Note that <code>whatis</code> output is suitable for input to <i>rc</i>; by saving the output of <code>whatis</code> in a file, it should be possible to recreate the state of <i>rc</i> by sourcing this file with a R. command. Another note: Rwhatis -s &gt; file cannot be used to store the state of <i>rc</i>&#8216;s signal handlers in a file, because builtins with redirections are run in a subshell, and <i>rc</i> always restores signal handlers to their default value after a Rfork()R. Rfork()</dd>
-<dt>
-</dt><dd> Since <code>whatis</code> uses <i><a href="/docs/linux/man/3-getopt/">getopt</a></i>(3) to parse its arguments, you can use the special argument R&#8211; to terminate its flags. This allows you to use names beginning with a dash, such as the <i><a href="/docs/linux/man/1-history/">history</a></i>(1) commands. For example, </dd>
+<dd> Note that <code>whatis</code> output is suitable for input to <i>rc</i>; by saving the output of <code>whatis</code> in a file, it should be possible to recreate the state of <i>rc</i> by sourcing this file with a R. command. Another note: Rwhatis -s &gt; file cannot be used to store the state of <i>rc</i>&#8216;s signal handlers in a file, because builtins with redirections are run in a subshell, and <i>rc</i> always restores signal handlers to their default value after a Rfork()R. Rfork()</dd>
+<dd> Since <code>whatis</code> uses <i><a href="/docs/linux/man/3-getopt/">getopt</a></i>(3) to parse its arguments, you can use the special argument R&#8211; to terminate its flags. This allows you to use names beginning with a dash, such as the <i><a href="/docs/linux/man/1-history/">history</a></i>(1) commands. For example, </dd>
 <pre>
 Rwhatis -- -p
 </pre>
@@ -636,7 +622,7 @@ Rwhile ((~ $1 -*) &amp;&amp; (! ~ $1 --)) { ...
 </pre>
 <dl>
 <dt>The redundant inner parentheses must be omitted.</dt>
-<dd></dd></dl>
+</dl>
 <p> Variable subscripting cannot be used in here documents. </p>
 <p> The Rlimit builtin silently ignores extra arguments. </p>
 <p> Backquote substitution never produces empty strings &#8211; multiple consecutive occurrences of the separator are treated the same as a single occurrence. </p>

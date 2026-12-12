@@ -16,17 +16,14 @@ description: "guilt-delete – Delete a patch"
 <h2>OPTIONS</h2>
 <p> -f</p>
 <dl>
-<dt>
-</dt><dd> Remove the patch from the series and disk</dd></dl>
+<dd> Remove the patch from the series and disk</dd></dl>
 <p> &lt;patchname&gt;</p>
 <dl>
-<dt>
-</dt><dd> Name of the patch to delete.</dd></dl>
+<dd> Name of the patch to delete.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Delete a patch called <i>foobar</i>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ guilt-delete foobar
 </pre>
@@ -42,11 +39,9 @@ $ guilt-delete foobar
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 <dt> 2.</dt>
 <dd> brandon [at] ifup.org</dd>
 <dl>
-<dt>
-</dt><dd> mailto:brandon [at] ifup.org</dd></dl>
+<dd> mailto:brandon [at] ifup.org</dd></dl>
 </dl>

@@ -17,13 +17,13 @@ description: "nslcd – local LDAP name service daemon"
 <h2>Options</h2>
 <p><code>nslcd</code> accepts the following options:</p>
 <dl>
-<dt><code>-c</code>, <code>&#8211;check</code></dt>
+<dt><code>-c</code>, <code>--check</code></dt>
 <dd>Check if the daemon is running. This causes <code>nslcd</code> to return 0 if the daemon is already running and 1 if it is not.</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd>Enable debugging mode. <code>nslcd</code> will not put itself in the background and sends verbose debugging info to stderr. <code>nslcd</code> will handle connections as usual. This option is for debugging purposes only. Specify this option multiple times to also include more detailed logging from the LDAP library.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Display short help and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Output version information and exit.</dd></dl>
 <h2>Files</h2>
 <p><i>/etc/nslcd.conf</i> &#8211; the configuration file (see <code><a href="/docs/linux/man/5-nslcd-conf/">nslcd.conf</a></code>(5))</p>

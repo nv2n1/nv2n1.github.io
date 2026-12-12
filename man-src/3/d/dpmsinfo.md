@@ -17,13 +17,12 @@ description: "DPMSInfo – returns information about the current DPMS state"
 </dd><dd>CARD16 <i>*power_level</i>,
 </dd><dd>BOOL <i>*state</i>
 );
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dd></dl></pre>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dd></dl></pre>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>display</i></dt>
-<dd>
-</dd><dd>Specifies the connection to the X server</dd>
+<dd>Specifies the connection to the X server</dd>
 <dt><i>power_level</i></dt>
 <dd>Specifies the current power level</dd>
 <dt><i>state</i></dt>

@@ -31,7 +31,7 @@ description: "QuantLib::InverseCumulativeRsg – Inverse cumulative random seque
 <p> Class IC must implement the following interface: </p>
 <pre> IC::IC();
  Real IC::operator() const;</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Examples: </code> </p>
 <p> <code>DiscreteHedging.cpp</code>. </p>
 <h2>Author</h2>

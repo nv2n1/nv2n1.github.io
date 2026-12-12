@@ -39,14 +39,14 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;0000<br/>
-&nbsp;<wbr>&nbsp;0001<br/>
-&nbsp;<wbr>&nbsp;0101<br/>
-&nbsp;<wbr>&nbsp;1010</p>
+<p>&nbsp;&nbsp;0000<br/>
+&nbsp;&nbsp;0001<br/>
+&nbsp;&nbsp;0101<br/>
+&nbsp;&nbsp;1010</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets bits to true or given value<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets bits to true or given value<br/>
 set <i>(public member function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets bits to false<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets bits to false<br/>
 reset <i>(public member function)</i> </p>
 <pre><code>operator&amp;= performs binary AND, OR, XOR and NOT
 operator|= (public member function)

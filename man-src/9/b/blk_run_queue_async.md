@@ -4,6 +4,7 @@ name: "blk_run_queue_async"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_run_queue_async/"
+description: "blk_run_queue_async - run a single device queue in workqueue context"
 ---
 
 blk_run_queue_async - run a single device queue in workqueue context
@@ -15,7 +16,7 @@ blk_run_queue_async - run a single device queue in workqueue context
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>The queue to run</dd></dl>
+<dl><dd>The queue to run</dd></dl>
 
 <h2>Description</h2>
 

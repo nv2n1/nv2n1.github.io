@@ -15,18 +15,12 @@ description: "ilbmtoppm – convert an ILBM file into a portable pixmap"
 <p> Reads an IFF ILBM file as input. Produces a portable pixmap as output. Supported ILBM types are:</p>
 <dl>
 <dt>Normal ILBMs with 1-16 planes.</dt>
-<dd>
-</dd><dt>Amiga Extra_Halfbrite (EHB)</dt>
-<dd>
-</dd><dt>Amiga HAM with 3-16 planes.</dt>
-<dd>
-</dd><dt>24 bit.</dt>
-<dd>
-</dd><dt>Multiplatte (normal or HAM) pictures.</dt>
-<dd>
-</dd><dt>Color map (BMHD + CMAP chunk only, nPlanes = 0).</dt>
-<dd>
-</dd><dt>Unofficial direct color.</dt>
+<dt>Amiga Extra_Halfbrite (EHB)</dt>
+<dt>Amiga HAM with 3-16 planes.</dt>
+<dt>24 bit.</dt>
+<dt>Multiplatte (normal or HAM) pictures.</dt>
+<dt>Color map (BMHD + CMAP chunk only, nPlanes = 0).</dt>
+<dt>Unofficial direct color.</dt>
 <dd> 1-16 planes for each color component.</dd>
 <dt>Chunks used:</dt>
 <dd> BMHD, CMAP, CAMG (only HAM &amp; EHB flags used), PCHG, BODY unofficial DCOL chunk to identify direct color ILBM</dd>
@@ -35,7 +29,7 @@ description: "ilbmtoppm – convert an ILBM file into a portable pixmap"
 <dt>Other chunks (ignored but displayed in verbose mode):</dt>
 <dd> NAME, AUTH, (c), ANNO, DPI</dd>
 <dt>Unknown chunks are skipped.</dt>
-<dd></dd></dl>
+</dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-verbose</code></dt>

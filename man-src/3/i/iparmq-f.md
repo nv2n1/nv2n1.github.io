@@ -21,7 +21,7 @@ description: "iparmq.f –"
 <pre> This program sets problem and machine dependent parameters
  useful for xHSEQR and its subroutines. It is called whenever 
  ILAENV is called with 12 &lt;= ISPEC &lt;= 16</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>ISPEC</i> </dd>
@@ -91,7 +91,7 @@ description: "iparmq.f –"
 <p><i>LWORK</i> </p>
 <pre> LWORK is integer scalar
  The amount of workspace available.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -151,7 +151,7 @@ description: "iparmq.f –"
  IPARMQ(ISPEC=16) Select structured matrix multiply.
  (See ISPEC=16 above for details.)
  Default: 3.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 215 of file iparmq.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

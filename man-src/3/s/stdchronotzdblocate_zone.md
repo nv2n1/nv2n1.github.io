@@ -4,6 +4,7 @@ name: "stdchronotzdblocate_zone"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronotzdblocate_zone/"
+description: "std::chrono::tzdb::locate_zone - std::chrono::tzdb::locate_zone"
 ---
 
 std::chrono::tzdb::locate_zone - std::chrono::tzdb::locate_zone

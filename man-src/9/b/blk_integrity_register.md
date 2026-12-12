@@ -4,6 +4,7 @@ name: "blk_integrity_register"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_integrity_register/"
+description: "blk_integrity_register - Register a gendisk as being integrity-capable"
 ---
 
 blk_integrity_register - Register a gendisk as being integrity-capable
@@ -15,7 +16,7 @@ blk_integrity_register - Register a gendisk as being integrity-capable
 <h2>Arguments</h2>
 
 <i>disk</i>
-<dl><dd></dd><dd>struct gendisk pointer to make integrity-aware</dd></dl>
+<dl><dd>struct gendisk pointer to make integrity-aware</dd></dl>
  
 
  <i>template</i>

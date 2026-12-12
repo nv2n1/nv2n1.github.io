@@ -4,6 +4,7 @@ name: "stdswapstdbasic_istringstream"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdswapstdbasic_istringstream/"
+description: "std::swap(std::basic_istringstream) - std::swap(std::basic_istringstream)"
 ---
 
 std::swap(std::basic_istringstream) - std::swap(std::basic_istringstream)
@@ -35,5 +36,5 @@ lhs, rhs - streams whose state to swap
 <h2>See also</h2>
 
 swap swaps two string streams 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i> 
 <i>(C++11)</i> 

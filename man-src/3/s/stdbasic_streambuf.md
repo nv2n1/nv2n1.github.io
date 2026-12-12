@@ -4,6 +4,7 @@ name: "stdbasic_streambuf"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbasic_streambuf/"
+description: "std::basic_streambuf<CharT,Traits>::~basic_streambuf - std::basic_streambuf<CharT,Traits>::~basic_streambuf"
 ---
 
 std::basic_streambuf&lt;CharT,Traits&gt;::~basic_streambuf - std::basic_streambuf&lt;CharT,Traits&gt;::~basic_streambuf
@@ -35,9 +36,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Hello
+&nbsp;&nbsp;Hello
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a basic_streambuf object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a basic_streambuf object 
 constructor <i>(protected member function)</i> 

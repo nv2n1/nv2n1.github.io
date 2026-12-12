@@ -18,8 +18,7 @@ description: "perf-list – List all symbolic event types"
 <h2>EVENT MODIFIERS</h2>
 <p> Events can optionally have a modifier by appending a colon and one or more modifiers. Modifiers allow the user to restrict the events to be counted. The following modifiers exist: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 u - user-space counting
 k - kernel counting
@@ -33,8 +32,7 @@ D - pin the event to the PMU
 </dd></dl>
 <p> The <i>p</i> modifier can be used for specifying how precise the instruction address should be. The <i>p</i> modifier can be specified multiple times: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 0 - SAMPLE_IP can have arbitrary skid
 1 - SAMPLE_IP must have constant skid
@@ -45,8 +43,7 @@ D - pin the event to the PMU
 <p> For Intel systems precise event sampling is implemented with PEBS which supports up to precise-level 2. </p>
 <p> On AMD systems it is implemented using IBS (up to precise-level 2). The precise modifier works with event types 0x76 (cpu-cycles, CPU clocks not halted) and 0xC1 (micro-ops retired). Both events map to IBS execution sampling (IBS op) with the IBS Op Counter Control bit (IbsOpCntCtl) set respectively (see AMD64 Architecture Programmer&#8217;s Manual Volume 2: System Programming, 13.3 Instruction-Based Sampling). Examples to use IBS: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 perf record -a -e cpu-cycles:p ...    # use ibs op counting cycles
 perf record -a -e r076:p ...          # same as -e cpu-cycles:p
@@ -60,16 +57,14 @@ perf record -a -e r0C1:p ...          # use ibs op counting micro-ops
 <p> Example: </p>
 <p> If the Intel docs for a QM720 Core i7 describe an event as: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Event  Umask  Event Mask
 Num.   Value  Mnemonic    Description                        Comment
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 A8H      01H  LSD.UOPS    Counts the number of micro-ops     Use cmask=1 and
                           delivered by loop stream detector  invert to count
@@ -78,8 +73,7 @@ A8H      01H  LSD.UOPS    Counts the number of micro-ops     Use cmask=1 and
 </dd></dl>
 <p> raw encoding of 0x1A8 can be used: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 perf stat -e r1a8 -a sleep 1
 perf record -e r1a8 ...
@@ -90,23 +84,17 @@ perf record -e r1a8 ...
 <p> Without options all known events will be listed. </p>
 <p> To limit the list use: </p>
 <dl>
-<dt>
-</dt><dd> 1. <i>hw</i> or <i>hardware</i> to list hardware events such as cache-misses, etc.</dd></dl>
+<dd> 1. <i>hw</i> or <i>hardware</i> to list hardware events such as cache-misses, etc.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 2. <i>sw</i> or <i>software</i> to list software events such as context switches, etc.</dd></dl>
+<dd> 2. <i>sw</i> or <i>software</i> to list software events such as context switches, etc.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 3. <i>cache</i> or <i>hwcache</i> to list hardware cache events such as L1-dcache-loads, etc.</dd></dl>
+<dd> 3. <i>cache</i> or <i>hwcache</i> to list hardware cache events such as L1-dcache-loads, etc.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 4. <i>tracepoint</i> to list all tracepoint events, alternatively use <i>subsys_glob:event_glob</i> to filter by tracepoint subsystems such as sched, block, etc.</dd></dl>
+<dd> 4. <i>tracepoint</i> to list all tracepoint events, alternatively use <i>subsys_glob:event_glob</i> to filter by tracepoint subsystems such as sched, block, etc.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 5. <i>pmu</i> to print the kernel supplied PMU events.</dd></dl>
+<dd> 5. <i>pmu</i> to print the kernel supplied PMU events.</dd></dl>
 <dl>
-<dt>
-</dt><dd> 6. If none of the above is matched, it will apply the supplied glob to all events, printing the ones that match.</dd></dl>
+<dd> 6. If none of the above is matched, it will apply the supplied glob to all events, printing the ones that match.</dd></dl>
 <p> One or more types can be used at the same time, listing the events for the types specified.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-perf-stat/">perf-stat</a></code>(1), <code><a href="/docs/linux/man/1-perf-top/">perf-top</a></code>(1), <code><a href="/docs/linux/man/1-perf-record/">perf-record</a></code>(1), m[blue]<code>Intel&#174; 64 and IA-32 Architectures Software Developer&#8217;s Manual Volume 3B: System Programming Guide</code>m[][1], m[blue]<code>AMD64 Architecture Programmer&#8217;s Manual Volume 2: System Programming</code>m[][2]</p>
@@ -115,11 +103,9 @@ perf record -e r1a8 ...
 <dt> 1.</dt>
 <dd> Intel&#174; 64 and IA-32 Architectures Software Developer&#8217;s Manual Volume 3B: System Programming Guide</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.intel.com/Assets/PDF/manual/253669.pdf">http://www.intel.com/Assets/PDF/manual/253669.pdf</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.intel.com/Assets/PDF/manual/253669.pdf">http://www.intel.com/Assets/PDF/manual/253669.pdf</a></dd></dl>
 <dt> 2.</dt>
 <dd> AMD64 Architecture Programmer&#8217;s Manual Volume 2: System Programming</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://support.amd.com/us/Processor_TechDocs/24593_APM_v2.pdf">http://support.amd.com/us/Processor_TechDocs/24593_APM_v2.pdf</a></dd></dl>
+<dd> <a rel="nofollow" href="http://support.amd.com/us/Processor_TechDocs/24593_APM_v2.pdf">http://support.amd.com/us/Processor_TechDocs/24593_APM_v2.pdf</a></dd></dl>
 </dl>

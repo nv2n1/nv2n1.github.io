@@ -4,6 +4,7 @@ name: "stdchronoyearoperatorstdchronoyearoperator-3"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoyearoperatorstdchronoyearoperator-3/"
+description: "std::chrono::year::operator+=,std::chrono::year::operator-= - std::chrono::year::operator+=,std::chrono::year::operator-="
 ---
 
 std::chrono::year::operator+=,std::chrono::year::operator-= - std::chrono::year::operator+=,std::chrono::year::operator-=
@@ -38,6 +39,6 @@ operator++ increments or decrements the year
 operator++(int) <i>(public member function)</i> 
 operator-- 
 operator--(int) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;performs arithmetic on years 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;performs arithmetic on years 
 operator+ <i>(public member function)</i> 
 operator- 

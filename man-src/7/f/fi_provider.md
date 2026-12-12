@@ -4,6 +4,7 @@ name: "fi_provider"
 section: "7"
 letter: "f"
 url: "/docs/linux/man/7-fi_provider/"
+description: "fi_provider - Fabric Interface Providers"
 ---
 
 fi_provider - Fabric Interface Providers
@@ -61,7 +62,7 @@ Libfabric provides a general framework for supporting multiple types of fabric o
 </dt><dd>Endpoints must support all transmit and receive operations for any data transfer interface that they support.
 </dd><dt>&bull;
 </dt><dd>Exception: If an operation is only usable for an operation that the provider does not support, and support for that operation is conveyed using some other mechanism, the operation may return
-</dd><dl><dd></dd><dl><dt>&bull;
+</dd><dl><dl><dt>&bull;
 </dt><dd>FI_ENOSYS. For example, if the provider does not support injected data, it can set the attribute inject_size = 0, and fail all fi_inject operations.</dd></dl></dl><dt>&bull;
 </dt><dd>The framework supplies wrappers around the 'msg' operations that can be used. For example, the framework implements the sendv() msg operation by calling sendmsg(). Providers may reference the general operation, and supply on the sendmsg() implementation.
 </dd><dt>&bull;

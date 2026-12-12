@@ -18,13 +18,10 @@ description: "krb5_krbhst_init krb5_krbhst_init_flags krb5_krbhst_next krb5_krbh
 <p> First a handle to a particular service is obtained by calling Fn krb5_krbhst_init (or Fn krb5_krbhst_init_flags ) with the Fa realm of interest and the type of service to lookup. The Fa type can be one of: </p>
 <dl>
 <dt><code>KRB5_KRBHST_KDC</code></dt>
-<dd>
-</dd><dt><code>KRB5_KRBHST_ADMIN</code></dt>
-<dd>
-</dd><dt><code>KRB5_KRBHST_CHANGEPW</code></dt>
-<dd>
-</dd><dt><code>KRB5_KRBHST_KRB524</code></dt>
-<dd></dd></dl>
+<dt><code>KRB5_KRBHST_ADMIN</code></dt>
+<dt><code>KRB5_KRBHST_CHANGEPW</code></dt>
+<dt><code>KRB5_KRBHST_KRB524</code></dt>
+</dl>
 <p> The Fa handle is returned to the caller, and should be passed to the other functions. </p>
 <p> The Fa flag argument to <code>krb5_krbhst_init_flags</code> is the same flags as Fn krb5_send_to_kdc_flags uses. Possible values are: </p>
 <dl>

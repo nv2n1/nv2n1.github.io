@@ -4,6 +4,7 @@ name: "ncl_cpux"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpux/"
+description: "CPUX - Converts from plotter address unit coordinates to user coordinates."
 ---
 
 CPUX - Converts from plotter address unit coordinates to user coordinates.

@@ -11,7 +11,7 @@ description: "zcav – program to test raw hard drive throughput."
 <h2>Synopsis</h2>
 <p><code>zcav</code> <i>[-b block-size[:chunk-size]] [-c count] [-r [first-block]:last-block]</i> <i>[-w] [-s skip-rate] [-u uid-to-use:gid-to-use] [-g gid-to-use]</i> <i>[-l log-file] [-f] file-name</i> <i>[-l log-file [-f] file-name]&#8230;</i> </p>
 <h2>Description</h2>
-<p>This manual page documents briefly the <code>zcav</code>, program. Modern hard drives have a constant rotational speed but have varying numbers of sectors per track (outside tracks are longer and have more sectors). This is referred to as Zoned Constant Angular Velocity (or ZCAV). The outer tracks will have a higher data transfer rate due to having more sectors per track, these tracks generally have the lower track/sector numbers. This program tests the ZCAV performance of a hard drive, by reading the entire data on it a specified number of times. The file name given as the first parameter, it can be specified as <code>&#8211;</code>, for standard input. This file will be opened as read-only and in usual operation it will be <code>/dev/hdX</code> or <code>/dev/ide/host0/busX/targetY/lun0/disc</code> depending on whether you use devfs or not (NB operating systems other than Linux will have different device names). The output should be able to be easily graphed with <code>gnuplot</code> which is what I use to view the results. </p>
+<p>This manual page documents briefly the <code>zcav</code>, program. Modern hard drives have a constant rotational speed but have varying numbers of sectors per track (outside tracks are longer and have more sectors). This is referred to as Zoned Constant Angular Velocity (or ZCAV). The outer tracks will have a higher data transfer rate due to having more sectors per track, these tracks generally have the lower track/sector numbers. This program tests the ZCAV performance of a hard drive, by reading the entire data on it a specified number of times. The file name given as the first parameter, it can be specified as <code>--</code>, for standard input. This file will be opened as read-only and in usual operation it will be <code>/dev/hdX</code> or <code>/dev/ide/host0/busX/targetY/lun0/disc</code> depending on whether you use devfs or not (NB operating systems other than Linux will have different device names). The output should be able to be easily graphed with <code>gnuplot</code> which is what I use to view the results. </p>
 <h2>Options</h2>
 <dl>
 <dt><code>-b</code></dt>
@@ -26,7 +26,7 @@ description: "zcav – program to test raw hard drive throughput."
 <dd>the file-name for the input data. This isn&#8217;t needed on well configured systems that have a recent Glibc where you can specify the file name without the -f flag. </dd>
 <dt><code>-u</code></dt>
 <dd>user-id to use. When running as root specify the UID to run the tests as, it is not recommended to use root, so if you want to run as root use <code>-u root.</code> Also if you want to specify the group to run as then use the <code>user:group</code> format. If you specify a user by name but no group then the primary group of that user will be chosen. If you specify a user by number and no group then the group will be <code>nogroup.</code><br/>
-&nbsp;<wbr></dd>
+&nbsp;</dd>
 <dt><code>-g</code></dt>
 <dd>group-id to use. Same as using <code>:group</code> for the <code>-u</code> parameter, just a different way to specify it for compatibility with other programs. </dd>
 <dt><code>-w</code></dt>

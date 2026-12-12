@@ -4,6 +4,7 @@ name: "stdunique_lockoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdunique_lockoperator/"
+description: "std::unique_lock<Mutex>::operator= - std::unique_lock<Mutex>::operator="
 ---
 
 std::unique_lock&lt;Mutex&gt;::operator= - std::unique_lock&lt;Mutex&gt;::operator=

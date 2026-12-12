@@ -47,7 +47,7 @@ Usage : ogr2ogr[--help - general][-skipfailures][-append][-update]
      -f &quot;GML&quot;
      -f &quot;PostgreSQL&quot;
 </pre>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dt><code>-append</code>:</dt>
 <dd> Append to existing layer instead of creating new</dd>

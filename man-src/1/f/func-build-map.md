@@ -5,6 +5,7 @@ name: "func-build-map"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-func-build-map/"
+description: "func-build-map -- Builds/augments delegation map of all available func minions"
 ---
 
 func-build-map -- Builds/augments delegation map of all available func minions

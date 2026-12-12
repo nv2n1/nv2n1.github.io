@@ -14,55 +14,55 @@ description: "xboxdrv – A Xbox/Xbox360 gamepad driver that works in userspace"
 <h2>DESCRIPTION</h2>
 <p> <code>xboxdrv</code> is a driver for Xbox and Xbox360 gamepads. It works by reading the raw data from the controller with the userspace library libusb and then passes the interpreted data to the kernel via uinput. This allows <code>xboxdrv</code> to provide regular joystick and event devices, which makes it compatible with all Linux software. </p>
 <p> Aside from the pure driver, <code>xboxdrv</code> also includes a rich set of configuration options that allow you to tweak the abilities of the virtual input devices that xboxdrv will create. This includes basic button and axis remapping, as well as more complicated things like mouse and keyboard emulation, auto-fire and throttle control emulation. </p>
-<p> It is also possible for <code>xboxdrv</code> to read input data directly from an event device, this allows the use of the configurability of <code>xboxdrv</code> on regular PC joysticks, keyboards and mice and thus lets <code>xboxdrv</code> serve a similar purpose as <code>joy2key</code>. See the option <code>&#8211;evdev</code> below for more information. </p>
+<p> It is also possible for <code>xboxdrv</code> to read input data directly from an event device, this allows the use of the configurability of <code>xboxdrv</code> on regular PC joysticks, keyboards and mice and thus lets <code>xboxdrv</code> serve a similar purpose as <code>joy2key</code>. See the option <code>--evdev</code> below for more information. </p>
 <p> When a <code>COMMAND</code> is provided xboxdrv will launch that application and be running till that application exits. This is a convenience function to make it easier to use xboxdrv in wrapper scripts. See the section [Writing Start-Up Scripts for Games] for more information.</p>
 <h2>OPTIONS</h2>
 <h3>GENERAL OPTIONS</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display help text and exit.</dd>
 <dt>-V, &#8211;version</dt>
 <dd> Print the version number and exit.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Print verbose messages.</dd>
-<dt><code>&#8211;debug</code></dt>
-<dd> Print even more verbose messages then <code>&#8211;verbose</code>.</dd>
-<dt><code>-s</code>, <code>&#8211;silent</code></dt>
+<dt><code>--debug</code></dt>
+<dd> Print even more verbose messages then <code>--verbose</code>.</dd>
+<dt><code>-s</code>, <code>--silent</code></dt>
 <dd> Do not display controller events on the terminal. For regular use this option should always be used as output data to the terminal can eat up quite a bit of CPU.</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Do not display startup text and suppress most other output.</dd>
-<dt><code>&#8211;priority</code> <i>PRIORITY</i></dt>
+<dt><code>--priority</code> <i>PRIORITY</i></dt>
 <dd> Possible values for <i>PRIORITY</i> are &quot;normal&quot; and &quot;realtime&quot;. Realtime scheduling gives the xboxdrv process higher priority and thus allows it to function properly even when the machine is under load. </dd>
 <p> Note that realtime priority requires running xboxdrv as root, when running xboxdrv as user there is no way to increase the priority. </p>
 <p> This option is deprecated, use <code><a href="/docs/linux/man/1-chrt/">chrt</a></code>(1) instead to achive the same effect.</dl>
 <h3>LIST OPTIONS</h3>
 <dl>
-<dt><code>&#8211;help-led</code></dt>
+<dt><code>--help-led</code></dt>
 <dd> List possible values for the led.</dd>
-<dt><code>&#8211;help-devices</code></dt>
+<dt><code>--help-devices</code></dt>
 <dd> List supported devices.</dd>
-<dt><code>&#8211;list-supported-devices</code></dt>
+<dt><code>--list-supported-devices</code></dt>
 <dd> List supported devices (used by xboxdrv-daemon.py).</dd>
-<dt><code>&#8211;list-supported-devices-xpad</code></dt>
+<dt><code>--list-supported-devices-xpad</code></dt>
 <dd> List supported devices in <i>xpad.c</i> style.</dd>
-<dt><code>&#8211;help-abs</code></dt>
+<dt><code>--help-abs</code></dt>
 <dd> List all allowed EV_ABS symbols.</dd>
-<dt><code>&#8211;help-rel</code></dt>
+<dt><code>--help-rel</code></dt>
 <dd> List all allowed EV_REL symbols.</dd>
-<dt><code>&#8211;help-key</code></dt>
+<dt><code>--help-key</code></dt>
 <dd> List all allowed EV_KEY symbols.</dd>
-<dt><code>&#8211;help-x11keysym</code></dt>
+<dt><code>--help-x11keysym</code></dt>
 <dd> List all allowed X11 Keysym symbols.</dd>
-<dt><code>&#8211;help-axis</code></dt>
+<dt><code>--help-axis</code></dt>
 <dd> List all allowed XboxAxis symbols.</dd>
-<dt><code>&#8211;help-button</code></dt>
+<dt><code>--help-button</code></dt>
 <dd> List all allowed XboxButton symbols.</dd>
-<dt><code>&#8211;help-all</code></dt>
-<dd> List all symbols that can be used in <code>&#8211;ui-buttonmap</code>, <code>&#8211;ui-axismap</code>, <code>&#8211;buttonmap</code> and <code>&#8211;axismap</code>. This option is the same as <code>&#8211;help-abs</code>, <code>&#8211;help-rel</code>, <code>&#8211;help-key</code>, <code>&#8211;help-x11keysym</code>, <code>&#8211;help-axis</code> and <code>&#8211;help-button</code>.</dd></dl>
+<dt><code>--help-all</code></dt>
+<dd> List all symbols that can be used in <code>--ui-buttonmap</code>, <code>--ui-axismap</code>, <code>--buttonmap</code> and <code>--axismap</code>. This option is the same as <code>--help-abs</code>, <code>--help-rel</code>, <code>--help-key</code>, <code>--help-x11keysym</code>, <code>--help-axis</code> and <code>--help-button</code>.</dd></dl>
 <h3>CONFIG FILE OPTIONS</h3>
 <dl>
-<dt><code>-c</code>, <code>&#8211;config</code> <i>FILE</i></dt>
-<dd> Reads configuration information from <i>FILE</i>. Configurations from file are handling as if they would be command line options at the position of <code>&#8211;config</code> <i>FILE</i>. </dd>
+<dt><code>-c</code>, <code>--config</code> <i>FILE</i></dt>
+<dd> Reads configuration information from <i>FILE</i>. Configurations from file are handling as if they would be command line options at the position of <code>--config</code> <i>FILE</i>. </dd>
 <p> The syntax of <i>FILE</i> is the familiar INI syntax used for many configuration files. Regular key/value pairs must go into the [xboxdrv] section. &#8216;#&#8217; and &#8216;;&#8217; can be used for comments. Key names have for most part the same name as command line options. Command line options that take a list of input mappings (&#8211;ui-buttonmap, &#8211;ui-axismap, &#8211;evdev-absmap, &#8230;) can be split of into their own section for better readability. </p>
 <p> The <i>examples/</i> directory contains some example configuration files. </p>
 <pre><code>
@@ -84,19 +84,19 @@ description: "xboxdrv – A Xbox/Xbox360 gamepad driver that works in userspace"
                                                                                                                                                                                                                     start = KEY_ESC
 #EOF #
 </code></pre>
-<dt><code>&#8211;alt-config</code> <i>FILE</i></dt>
-<dd> A shortcut for writing <code>&#8211;next-config</code> <code>&#8211;config</code> <i>FILE</i>. </dd>
+<dt><code>--alt-config</code> <i>FILE</i></dt>
+<dd> A shortcut for writing <code>--next-config</code> <code>--config</code> <i>FILE</i>. </dd>
 <p> To load multiple configuration options use: </p>
 <pre>
 xboxdrv --config first.ini --alt-config second.ini --alt-config third.ini
 </pre>
-<dt><code>-o</code>, <code>&#8211;option</code> <i>NAME=VALUE</i></dt>
+<dt><code>-o</code>, <code>--option</code> <i>NAME=VALUE</i></dt>
 <dd> Set an option as if it would come from a config file from the command line.</dd>
-<dt><code>&#8211;write-config</code> <i>FILE</i></dt>
+<dt><code>--write-config</code> <i>FILE</i></dt>
 <dd> Write an example configuration file to <i>FILE</i>.</dd></dl>
 <h3>DAEMON OPTIONS</h3>
 <dl>
-<dt><code>-D</code>, <code>&#8211;daemon</code></dt>
+<dt><code>-D</code>, <code>--daemon</code></dt>
 <dd> Run xboxdrv as daemon. If this option is given xboxdrv will listen to udev for USB connection events and launch driver threads for newly connected controllers. </dd>
 <p> Configuration options can still be supplied as usual. Note however that xboxdrv when run as daemon will not create new uinput devices on demand, instead it will only create devices once at startup for the given configurations and then assign new controllers to these configurations. While this means xboxdrv can&#8217;t support an unlimited number of controllers, it also means that xboxdrv can allow hot plugging even for applications that don&#8217;t support it themselves, as applications will only see the permanent device files, not the controller that xboxdrv will change around under the hood. </p>
 <p> An example configuration that supports three controller would look like this: </p>
@@ -106,30 +106,30 @@ xboxdrv --config first.ini --alt-config second.ini --alt-config third.ini
     # config options for the second controller<br/>
   &#8211;next-controller<br/>
 #config options for the third controller</p>
-<p> The <code>&#8211;match</code> option can be used to limit the controller slots to only those controllers that match the given RULE and thus be used to assign configurations only to specific controllers.</p>
-<dt><code>&#8211;detach</code></dt>
-<dd> Detaches xboxdrv from the current shell, only valid if <code>&#8211;daemon</code> is given.</dd>
-<dt><code>&#8211;pid-file</code> <i>FILE</i></dt>
+<p> The <code>--match</code> option can be used to limit the controller slots to only those controllers that match the given RULE and thus be used to assign configurations only to specific controllers.</p>
+<dt><code>--detach</code></dt>
+<dd> Detaches xboxdrv from the current shell, only valid if <code>--daemon</code> is given.</dd>
+<dt><code>--pid-file</code> <i>FILE</i></dt>
 <dd> Write the xboxdrv daemon process id to FILE.</dd>
-<dt><code>&#8211;dbus</code> <i>BUS</i></dt>
+<dt><code>--dbus</code> <i>BUS</i></dt>
 <dd> Set which bus type xboxdrv should connect to. Allowed values for BUS are session, system, disabled and auto. The default is auto, which will detect the appropriate bus type depending on if xboxdrv is run as root (system or as user (session). Running with disabled will disable D-Bus support completely.</dd>
-<dt><code>&#8211;on-connect</code> <i>EXE</i></dt>
+<dt><code>--on-connect</code> <i>EXE</i></dt>
 <dd> Launches <i>EXE</i> when a controller gets connected. As arguments &quot;<i>BUSDEV</i>:<i>DEVNUM</i>&quot;, &quot;<i>idVendor</i>:<i>idProduct</i>&quot;, &quot;<i>NAME</i> are provided.</dd>
-<dt><code>&#8211;on-disconnect</code> <i>EXE</i></dt>
+<dt><code>--on-disconnect</code> <i>EXE</i></dt>
 <dd> Launches <i>EXE</i> when a controller gets disconnected. As arguments &quot;<i>BUSDEV</i>:<i>DEVNUM</i>&quot;, &quot;<i>idVendor</i>:<i>idProduct</i>&quot;, &quot;<i>NAME</i> are provided.</dd></dl>
 <h3>DEVICE OPTIONS</h3>
 <dl>
-<dt><code>-L</code>, <code>&#8211;list-controller</code></dt>
+<dt><code>-L</code>, <code>--list-controller</code></dt>
 <dd> List available controllers on the system.</dd>
-<dt><code>-i</code>, <code>&#8211;id</code> <i>N</i></dt>
-<dd> Use controller with id N (default: 0), use <code>&#8211;list-controller</code> to obtain a list of available controller.</dd>
-<dt><code>-w</code>, <code>&#8211;wid</code> <i>N</i></dt>
+<dt><code>-i</code>, <code>--id</code> <i>N</i></dt>
+<dd> Use controller with id N (default: 0), use <code>--list-controller</code> to obtain a list of available controller.</dd>
+<dt><code>-w</code>, <code>--wid</code> <i>N</i></dt>
 <dd> Use wireless controller with wid N (default: 0).</dd>
-<dt><code>&#8211;device-by-path</code> <i>BUS:DEV</i></dt>
+<dt><code>--device-by-path</code> <i>BUS:DEV</i></dt>
 <dd> Use the controller at BUS:DEV, do not do any automatic scanning. Useful for cases when a controller isn&#8217;t known by xboxdrv, but supports one of the given protocols.</dd>
-<dt><code>&#8211;device-by-id</code> <i>VENDOR:PRODUCT</i></dt>
+<dt><code>--device-by-id</code> <i>VENDOR:PRODUCT</i></dt>
 <dd> Use device that matches VENDOR:PRODUCT (as returned by <code>lsusb</code>). Useful for cases when a controller isn&#8217;t known by xboxdrv, but supports one of the given protocols.</dd>
-<dt><code>&#8211;type</code> <i>TYPE</i></dt>
+<dt><code>--type</code> <i>TYPE</i></dt>
 <dd> Ignore autodetection and enforce the controller type. Possible values for <i>TYPE</i>:</dd>
 <dl>
 <dl>
@@ -152,10 +152,10 @@ xboxdrv --config first.ini --alt-config second.ini --alt-config third.ini
 <dt>&bull;</dt>
 <dd> generic-usb</dd></dl>
 </dl>
-<p> The <code>generic-usb</code> type is a special type that will work with any USB controller, it will however not interpret the input it gets, but just dump it to the console for development purposes. See <code>&#8211;generic-usb-spec</code> for further information.</p>
-<dt><code>-d</code>, <code>&#8211;detach-kernel-driver</code></dt>
+<p> The <code>generic-usb</code> type is a special type that will work with any USB controller, it will however not interpret the input it gets, but just dump it to the console for development purposes. See <code>--generic-usb-spec</code> for further information.</p>
+<dt><code>-d</code>, <code>--detach-kernel-driver</code></dt>
 <dd> Detaches the kernel driver that is currently associated with the given device. This is useful when you have the xpad module loaded and want to use xboxdrv without unloading it.</dd>
-<dt><code>&#8211;generic-usb-spec</code> <i>NAME=VALUE,&#8230;</i></dt>
+<dt><code>--generic-usb-spec</code> <i>NAME=VALUE,&#8230;</i></dt>
 <dd> Allows to specify from which endpoint <code>generic-usb</code> will read. The spec as the form of <i>NAME=VALUE,&#8230;</i>. Allowed values are:</dd>
 <dl>
 <dl>
@@ -171,14 +171,14 @@ xboxdrv --config first.ini --alt-config second.ini --alt-config third.ini
 </dl>
 <h3>EVDEV OPTION</h3>
 <dl>
-<dt><code>&#8211;evdev</code> <i>DEVICE</i></dt>
+<dt><code>--evdev</code> <i>DEVICE</i></dt>
 <dd> Allows you to read input data from a regular event device. This allows you to use <code>xboxdrv</code> on regular PC joysticks. The data that is read from the event device is converted internally into a XboxMsg object and then passed through the same configuration pipeline as it would be for a regular Xbox360 controller. This allows you to make use of all the regular configurability, but limits you to the number of axis and buttons that an Xbox360 controller provides. </dd>
 <p> As a regular PC joystick will most likely already create a <i>/dev/input/jsX</i> device by itself, you might need to get rid of that so that a game will properly detect the joystick device created by <code>xboxdrv</code>. The easiest way to accomplish that is to simply delete the old joystick and rename the device that <code>xboxdrv</code> created to <i>/dev/input/js0</i>. When you use udev, this operation should be harmless and automatically reverse itself when you remove the controller and plug it back in or when you reboot the computer.</p>
-<dt><code>&#8211;evdev-debug</code></dt>
+<dt><code>--evdev-debug</code></dt>
 <dd> The evdev event handler will print all received events to stdout, this makes it easy to see which events a given controller sends.</dd>
-<dt><code>&#8211;evdev-no-grab</code></dt>
+<dt><code>--evdev-no-grab</code></dt>
 <dd> By default the evdev driver will grab the device, thus making it impossible for other applications to receive events from that device. This is done to avoid confusing applications, as otherwise an app would receive every event twice, once from the original device and once from the virtual xboxdrv one. In some cases this behaviour is undesired, such when mapping only an otherwise unhandled subset of keys of an device, i.e. mapping the multimedia keys on a keyboard, so this option turns the grab off.</dd>
-<dt><code>&#8211;evdev-absmap</code> <i>ABSMAP,&#8230;</i></dt>
+<dt><code>--evdev-absmap</code> <i>ABSMAP,&#8230;</i></dt>
 <dd>
 <pre>
 ABSMAP = EVDEV_ABS [ &quot;+&quot;, &quot;-&quot; ] &quot;=&quot; XBOXAXIS ;
@@ -193,7 +193,7 @@ ABSMAP = EVDEV_ABS [ &quot;+&quot;, &quot;-&quot; ] &quot;=&quot; XBOXAXIS ;
 --evdev-absmap ABS_Y+=LT,ABS_Y-=RT
 </pre>
 <p> This will map the upward movement of the Y axis to the left trigger and the downward movement to the right trigger.</p>
-</dd><dt><code>&#8211;evdev-keymap</code> <i>KEYMAP</i></dt>
+</dd><dt><code>--evdev-keymap</code> <i>KEYMAP</i></dt>
 <dd> Sets how evdev events are mapped to Xbox controller events. An example configuration would look like this: </dd>
 <pre>
 --evdev-keymap BTN_TRIGGER=a,BTN_THUMB=b,BTN_THUMB2=x
@@ -201,7 +201,7 @@ ABSMAP = EVDEV_ABS [ &quot;+&quot;, &quot;-&quot; ] &quot;=&quot; XBOXAXIS ;
 <p> <code>xboxdrv</code> will output on start a full list of event names that the given event device supports.</dl>
 <h3>STATUS OPTIONS</h3>
 <dl>
-<dt><code>-l</code>, <code>&#8211;led</code> <i>NUM</i></dt>
+<dt><code>-l</code>, <code>--led</code> <i>NUM</i></dt>
 <dd> Set LED status. Possible values for <i>NUM</i> are: </dd>
 <p> <code>LED Status Codes</code> </p>
 <table>
@@ -291,54 +291,54 @@ ABSMAP = EVDEV_ABS [ &quot;+&quot;, &quot;-&quot; ] &quot;=&quot; XBOXAXIS ;
 </td>
 </tr>
 </table>
-<dt><code>&#8211;rumble-gain</code> <i>AMOUNT</i></dt>
+<dt><code>--rumble-gain</code> <i>AMOUNT</i></dt>
 <dd> You can change the rumble strength via: </dd>
 <pre>
 $ xboxdrv --rumble-gain 50%
 </pre>
 <p> Values larger then 100% are possible as well and will amplify small rumble commands, rumble commands already at the maximum will stay unchanged.</p>
-<dt><code>-q</code>, <code>&#8211;quit</code></dt>
+<dt><code>-q</code>, <code>--quit</code></dt>
 <dd> Exit xboxdrv after setting LED or rumble values.</dd></dl>
 <h3>CHATPAD OPTIONS (EXPERIMENTAL)</h3>
 <p> Chatpad support is still experimental. Basic keyboard usage will work, there is however currently no support for customization or the green and orange key modifiers. </p>
-<p> Starting xboxdrv multiple times in a row with the <code>&#8211;chatpad</code> option can crash the controller. Unplugging it and plugging it back in should reset it.</p>
+<p> Starting xboxdrv multiple times in a row with the <code>--chatpad</code> option can crash the controller. Unplugging it and plugging it back in should reset it.</p>
 <dl>
-<dt><code>&#8211;chatpad</code></dt>
+<dt><code>--chatpad</code></dt>
 <dd> Enables the support for the Xbox360 Chatpad. WARNING: This is preliminary code, it will crash your gamepad when xboxdrv is started multiple times and won&#8217;t provide proper keymapping for any of the umlauts and special characters.</dd>
-<dt><code>&#8211;chatpad-no-init</code></dt>
+<dt><code>--chatpad-no-init</code></dt>
 <dd> This will start chatpad support with out sending the init sequence, thus potentially avoiding crashing the controller if xboxdrv is started multiple times.</dd>
-<dt><code>&#8211;chatpad-debug</code></dt>
+<dt><code>--chatpad-debug</code></dt>
 <dd> Output raw chatpad data to the stdout for debugging purpose.</dd></dl>
 <h3>HEADSET OPTIONS (EXPERIMENTAL, XBOX360 USB ONLY)</h3>
 <p> Xboxdrv does not support the headset, the options below are for developers only and will dump raw headset data, not .wav files.</p>
 <dl>
-<dt><code>&#8211;headset</code></dt>
+<dt><code>--headset</code></dt>
 <dd> Enable headset support and dump incoming data to stdout.</dd>
-<dt><code>&#8211;headset-dump</code> <i>FILE</i></dt>
+<dt><code>--headset-dump</code> <i>FILE</i></dt>
 <dd> Enable headset support and dump incoming data to FILE.</dd>
-<dt><code>&#8211;headset-play</code> <i>FILE</i></dt>
+<dt><code>--headset-play</code> <i>FILE</i></dt>
 <dd> Enable headset support and send FILE to the headset for playback.</dd></dl>
 <h3>FORCE FEEDBACK</h3>
 <dl>
-<dt><code>&#8211;force-feedback</code></dt>
+<dt><code>--force-feedback</code></dt>
 <dd> Enables the standard kernel force feedback interface. It is disabled by default as it causes trouble with some applications running in Wine. </dd>
 <p> Since the Xbox360 controller supports just rumble not full force feedback, xboxdrv tries to emulate other effects. This emulation hasn&#8217;t been tested much and might not always work as expected. Bug reports and test cases are welcome. </p>
 <p> Note that you must close the application that is using force feedback always before you close the xboxdrv driver, else you might end up with a hanging non-interruptable xboxdrv process that will require a reboot to get rid of. </p>
 <p> When using xboxdrv in daemon mode with multiple controller slots you have to enable force feedback for each slot separately.</p>
-<dt><code>&#8211;ff-device</code> <i>DEVICEID</i></dt>
-<dd> Select to which virtual device the force-feedback callbacks will be connected to, it defaults to joystick. Other allowed values are mouse, keyboard and any integer number. See <code>&#8211;ui-buttonmap</code> for further information on how device-ids work.</dd>
-<dt><code>-R</code>, <code>&#8211;test-rumble</code></dt>
+<dt><code>--ff-device</code> <i>DEVICEID</i></dt>
+<dd> Select to which virtual device the force-feedback callbacks will be connected to, it defaults to joystick. Other allowed values are mouse, keyboard and any integer number. See <code>--ui-buttonmap</code> for further information on how device-ids work.</dd>
+<dt><code>-R</code>, <code>--test-rumble</code></dt>
 <dd> Pressing LT will move the left rumble motor and pressing RT will move the right one. Rumble motor strength depends on how hard you press. This is useful for testing the rumble motors.</dd>
-<dt><code>-r</code>, <code>&#8211;rumble</code> <i>L,R</i></dt>
+<dt><code>-r</code>, <code>--rumble</code> <i>L,R</i></dt>
 <dd> Set the speed for both rumble motors. Values from 0 to 255 are accepted, the default is 0,0.</dd></dl>
 <h3>CONTROLLER SLOT OPTIONS</h3>
 <p> Controller slots are used when running xboxdrv in daemon mode. Each slot represents a complete controller configuration. If you want to use multiple controller in daemon mode you have to supply multiple controller slots.</p>
 <dl>
-<dt><code>&#8211;controller-slot</code> <i>N</i></dt>
+<dt><code>--controller-slot</code> <i>N</i></dt>
 <dd> Switches to the controller slot with the number N, numbering starts at zero.</dd>
-<dt><code>&#8211;next-controller</code></dt>
+<dt><code>--next-controller</code></dt>
 <dd> Switches to the next controller slot.</dd>
-<dt><code>&#8211;match</code> <i>RULE,&#8230;</i></dt>
+<dt><code>--match</code> <i>RULE,&#8230;</i></dt>
 <dd> Limits a controller slot to devices that match any one of the given rules. Possible match rules are:</dd>
 <dl>
 <dl>
@@ -355,28 +355,28 @@ $ xboxdrv --rumble-gain 50%
 <dt>usbserial=<i>SERIAL</i></dt>
 <dd> Match against the USB iSerial number.</dd></dl>
 </dl>
-<dt><code>&#8211;match-group</code> <i>RULE,&#8230;</i></dt>
-<dd> Limits a controller slot to devices that match all of the given rules. Possible match rules are the same as for <code>&#8211;match</code>.</dd></dl>
+<dt><code>--match-group</code> <i>RULE,&#8230;</i></dt>
+<dd> Limits a controller slot to devices that match all of the given rules. Possible match rules are the same as for <code>--match</code>.</dd></dl>
 <h3>CONFIG SLOT OPTIONS</h3>
-<p> You can use multiple configurations, called config slots, with your controller. You switch between those multiple configurations by pressing the Guide button by default, but you can also set another button via the option <code>&#8211;toggle</code>.</p>
+<p> You can use multiple configurations, called config slots, with your controller. You switch between those multiple configurations by pressing the Guide button by default, but you can also set another button via the option <code>--toggle</code>.</p>
 <dl>
-<dt><code>&#8211;config-slot</code> <i>NUM</i></dt>
+<dt><code>--config-slot</code> <i>NUM</i></dt>
 <dd> Select the config slot <i>NUM</i>.</dd>
-<dt><code>&#8211;next-config</code></dt>
+<dt><code>--next-config</code></dt>
 <dd> Allows the creation of an alternative uinput configuration to which one can toggle at runtime by pressing the ui-toggle button (defaults to guide). </dd>
 <p>$ xboxdrv&#8211; mouse&#8211; next &#8211; config&#8211; ui &#8211; axismap X1 = ABS_X, Y1 = ABS_Y&#8211; ui &#8211; buttonmap A = JS_0, B = JS_1</p>
 <p> The above configuration would install mouse emulation as first configuration and a simple joystick emulation as second configuration. Allowing toggling between mouse emulation and joystick handling by pressing the guide button. </p>
-<p> Not that <code>&#8211;next-config</code> is currently limited to only configurations done with <code>&#8211;ui-buttonmap</code> and <code>&#8211;ui-axismap</code>, autofire, throttle emulation, deadzones and all other things can currently not be switched at runtime.</p>
-<dt><code>&#8211;toggle</code> <i>XBOXBTN</i></dt>
+<p> Not that <code>--next-config</code> is currently limited to only configurations done with <code>--ui-buttonmap</code> and <code>--ui-axismap</code>, autofire, throttle emulation, deadzones and all other things can currently not be switched at runtime.</p>
+<dt><code>--toggle</code> <i>XBOXBTN</i></dt>
 <dd> Sets the button that will be used to toggle between different different configurations. A value of &#8216;void&#8217; will disable the toggle button. If no toggle button is specified, the guide button will be used to toggle between configurations.</dd></dl>
 <h3>CONFIGURATION OPTIONS</h3>
 <dl>
-<dt><code>&#8211;modifier </code><i>MOD</i></dt>
+<dt><code>--modifier </code><i>MOD</i></dt>
 <dd> Add a modifier to the modifier stack, see [Modifier] for a full list of possible modifier.</dd>
-<dt><code>&#8211;timeout </code><i>MSEC</i></dt>
+<dt><code>--timeout </code><i>MSEC</i></dt>
 <dd> Specify the number of miliseconds that xboxdrv will wait for events from the controller before moving on and processing things like auto-fire or relative-axis. Default value is 10, smaller values will give you a higher resolution auto fire and relative event movement, but will waste some more CPU.</dd>
-<dt><code>-b, &#8211;buttonmap BUTTON=BUTTON,&#8230;</code></dt>
-<dd> Button remapping is available via the <code>&#8211;buttonmap</code> option. If you want to swap button A and B start with: </dd>
+<dt><code>-b, --buttonmap BUTTON=BUTTON,&#8230;</code></dt>
+<dd> Button remapping is available via the <code>--buttonmap</code> option. If you want to swap button A and B start with: </dd>
 <pre>
 $ xboxdrv --buttonmap A=B,B=A
 </pre>
@@ -438,8 +438,8 @@ $ xboxdrv --buttonmap B=A,X=A,Y=A
 </td>
 </tr>
 </table>
-<p> Just like with <code>&#8211;ui-buttonmap</code> you can add button filter to each button.</p>
-<dt><code>&#8211;axismap</code> <i>AXIS=MAPPING,&#8230;</i></dt>
+<p> Just like with <code>--ui-buttonmap</code> you can add button filter to each button.</p>
+<dt><code>--axismap</code> <i>AXIS=MAPPING,&#8230;</i></dt>
 <dd> Axis remapping is available via &#8211;axismap and works the same as button mapping. In addition you can supply a sign to indicate that an axis should be inverted. So if you want to invert the y1 axis start with: </dd>
 <pre>
 $ xboxdrv --axismap -Y1=Y1
@@ -450,20 +450,20 @@ $ xboxdrv --axismap X2=X1,Y2=Y1,X1=X2,Y1=Y2
 </pre>
 <p> Possible axis names are: x1, y1, x2, y2, lt, rt </p>
 <p> Swaping lt or rt with x1, y1, x2, y2 will not work properly, since their range is different. </p>
-<p> Just like with <code>&#8211;ui-axismap</code> you can add axis filter to each axis.</dl>
+<p> Just like with <code>--ui-axismap</code> you can add axis filter to each axis.</dl>
 <h3>MODIFIER PRESET CONFIGURATION OPTIONS</h3>
-<p> The options in this sections are sortcuts for <code>&#8211;modifier</code> options. Unlike <code>&#8211;modifier</code> they are not order depended, but have a predefined order that is used no matter the order in which the options are given.</p>
+<p> The options in this sections are sortcuts for <code>--modifier</code> options. Unlike <code>--modifier</code> they are not order depended, but have a predefined order that is used no matter the order in which the options are given.</p>
 <dl>
-<dt><code>&#8211;autofire BUTTON=FREQUENCY,&#8230;</code></dt>
+<dt><code>--autofire BUTTON=FREQUENCY,&#8230;</code></dt>
 <dd> Autofire mapping allows you to let a button automatically fire with a given frequency in miliseconds: </dd>
 <pre>
 $ xboxdrv --autofire A=250
 </pre>
-<p> Combining <code>&#8211;autofire</code> with button map allows you to have one button act as autofire while another one, emitting the same signal, acts normally. </p>
+<p> Combining <code>--autofire</code> with button map allows you to have one button act as autofire while another one, emitting the same signal, acts normally. </p>
 <pre>
 $ xboxdrv --autofire B=250 --buttonmap B=A
 </pre>
-<dt><code>&#8211;axis-sensitivty </code><i>AXIS=SENSITIVITY</i>,&#8230;</dt>
+<dt><code>--axis-sensitivty </code><i>AXIS=SENSITIVITY</i>,&#8230;</dt>
 <dd> The sensitive of an axis can be adjusted via &#8211;axis-sensitivty: </dd>
 <pre>
 $ xboxdrv --axis-sensitivty X1=-1.0,Y1=-1.0
@@ -476,7 +476,7 @@ pos = (1.0f - (1.0f - pos) ** t) ** (1 / t);
 </pre>
 <p> To the value of the axis, this means that both the minimum value and the maximum value of the axis will always stay the same, just the response inbetween changes. </p>
 <p> For a complete freeform way to change the axis response see the <code>Response Curve Filter</code>.</p>
-<dt><code>&#8211;calibration </code><i>CALIBRATIONSPEC</i></dt>
+<dt><code>--calibration </code><i>CALIBRATIONSPEC</i></dt>
 <dd> If your gamepad for some reason can&#8217;t reach the maximum value or isn&#8217;t centered properly you can fix that via the calibration options: </dd>
 <pre>
 $ xboxdrv --calibration X2=-32768:0:32767
@@ -487,7 +487,7 @@ $ xboxdrv --calibration X2=-32768:0:32767
 xboxdrv --calibration AXIS=MIN:CENTER:MAX,...
 </pre>
 <p> Will cause the joystick device report maximum position when your stick is only moved half the way.</p>
-<dt><code>&#8211;deadzone </code><i>NUM</i></dt>
+<dt><code>--deadzone </code><i>NUM</i></dt>
 <dd> The deadzone is the area at which the sticks do not report any events. The default is zero, which gives the best sensitifity but might also cause trouble in some games in that the character or camera might move without moving the stick. To fix this one has to set the value to something higher: </dd>
 <pre>
 $ xboxdrv --deadzone 4000
@@ -497,72 +497,72 @@ $ xboxdrv --deadzone 4000
 <pre>
 $ xboxdrv --deadzone 15%
 </pre>
-<dt><code>&#8211;deadzone-trigger </code><i>NUM</i></dt>
+<dt><code>--deadzone-trigger </code><i>NUM</i></dt>
 <dd> The left and right trigger have a separate deadzone value which can be specified with: </dd>
 <pre>
 $ xboxdrv --deadzone-trigger 15%  
 </pre>
-<dt><code>&#8211;dpad-rotation</code> <i>DEGREE</i></dt>
+<dt><code>--dpad-rotation</code> <i>DEGREE</i></dt>
 <dd> Allows you to rotate the dpad. <i>DEGREE</i> must be a multiple of 45. This can be useful in isometric games where the playfield itself is rotated, thus a: </dd>
 <pre>
 xboxdrv --dpad-rotation 45
 </pre>
 <p> Will give you controls that are relative to your character instead of your viewpoint.</p>
-<dt><code>&#8211;four-way-restrictor</code></dt>
-<dd> The <code>&#8211;four-way-restrictor</code> option allows to limit the movement on both analogsticks to only four directions (up, down, left, right), the diagonals (up/left, up/right, down/left, down/right) are filtered out from the output. This option is useful for games such as Tetris, that don&#8217;t need diagonals and where you don&#8217;t want to accidently trigger the down-move while trying to do a left/right move.</dd>
-<dt><code>&#8211;relative-axis AXIS=NUM,&#8230;</code></dt>
-<dd> The function <code>&#8211;relative-axis</code> allows you to change the behaviour of an axis so that your movement of it moves its value up or down instead of applying it directly. This allows you to simulate throttle control for flightsim games. </dd>
-<p> Since the axis might be upside down, you might want to use the <code>&#8211;axismap</code> function to reverse it. </p>
+<dt><code>--four-way-restrictor</code></dt>
+<dd> The <code>--four-way-restrictor</code> option allows to limit the movement on both analogsticks to only four directions (up, down, left, right), the diagonals (up/left, up/right, down/left, down/right) are filtered out from the output. This option is useful for games such as Tetris, that don&#8217;t need diagonals and where you don&#8217;t want to accidently trigger the down-move while trying to do a left/right move.</dd>
+<dt><code>--relative-axis AXIS=NUM,&#8230;</code></dt>
+<dd> The function <code>--relative-axis</code> allows you to change the behaviour of an axis so that your movement of it moves its value up or down instead of applying it directly. This allows you to simulate throttle control for flightsim games. </dd>
+<p> Since the axis might be upside down, you might want to use the <code>--axismap</code> function to reverse it. </p>
 <pre>
 $ xboxdrv --relative-axis y2=64000 --axismap -y2=y2
 </pre>
-<dt><code>&#8211;square-axis</code></dt>
+<dt><code>--square-axis</code></dt>
 <dd> The Xbox360 gamepad, as most other current day gamepads, features a circular movement range, which restricts the movement so that the distance to the center never gets beyond 1. This means that when you have the controller at the top/left the value reported is (0.7, 0.7) (i.e. length 1, angle 45) instead of (1,1). This behaviour is different then most classic PC joysticks, which had a square range and would report (1,1) when hold in the top/left corner. </dd>
-<p> Some old games (i.e. mostly DOS stuff) require a square movement range and will not function properly with the Xbox360 gamepad. Via the <code>&#8211;square-axis</code> option you can work around this issue and diagonals will be reported as (1,1).</dl>
+<p> Some old games (i.e. mostly DOS stuff) require a square movement range and will not function properly with the Xbox360 gamepad. Via the <code>--square-axis</code> option you can work around this issue and diagonals will be reported as (1,1).</dl>
 <h3>UINPUT PRESET CONFIGURATION OPTIONS</h3>
-<p> The following options are simple shortcuts for common configurations that can be accomplished manually by using <code>&#8211;ui-buttonmap</code> and <code>&#8211;ui-axismap</code>.</p>
+<p> The following options are simple shortcuts for common configurations that can be accomplished manually by using <code>--ui-buttonmap</code> and <code>--ui-axismap</code>.</p>
 <dl>
-<dt><code>&#8211;trigger-as-button</code></dt>
+<dt><code>--trigger-as-button</code></dt>
 <dd> LT and RT send button instead of axis events</dd>
-<dt><code>&#8211;trigger-as-zaxis</code></dt>
+<dt><code>--trigger-as-zaxis</code></dt>
 <dd> Combine LT and RT to form a zaxis instead</dd>
-<dt><code>&#8211;dpad-as-button</code></dt>
+<dt><code>--dpad-as-button</code></dt>
 <dd> The DPad sends button instead of axis events.</dd>
-<dt><code>&#8211;dpad-only</code></dt>
-<dd> Both sticks are ignored, only the DPad sends out axis events. Useful for games that might get confused by additional analog axis. Combining this option with <code>&#8211;trigger-as-button</code> is recommend in most situations.</dd>
-<dt><code>&#8211;guitar</code></dt>
+<dt><code>--dpad-only</code></dt>
+<dd> Both sticks are ignored, only the DPad sends out axis events. Useful for games that might get confused by additional analog axis. Combining this option with <code>--trigger-as-button</code> is recommend in most situations.</dd>
+<dt><code>--guitar</code></dt>
 <dd> Sets a predefined button and axis mapping for use with guitar controllers. This mainly gets rid of a few unnecessary buttons and axis not used by a guitar controller.</dd>
-<dt><code>-m, &#8211;mouse</code></dt>
+<dt><code>-m, --mouse</code></dt>
 <dd> Lets the controller act as a mouse. It is indendical to: </dd>
 <p>$ xboxdrv&#8211; dpad &#8211; as &#8211; button&#8211; deadzone 4000 &#8211;trigger &#8211; as &#8211; zaxis&#8211; axismap &#8220;-y2=y2,-trigger=trigger&#8221; &#8211;ui &#8211; axismap &#8220;x1=REL_X:15:20,y1=REL_Y:15:20,y2=REL_WHEEL:5:100,x2=REL_HWHEEL:5:100,trigger=REL_WHEEL:5:100&#8221; &#8211;ui &#8211; buttonmap &#8220;a=BTN_LEFT,b=BTN_RIGHT,x=BTN_MIDDLE,y=KEY_ENTER,rb=KEY_PAGEDOWN,lb=KEY_PAGEUP,&#8221; &#8211;ui &#8211; buttonmap &#8220;dl=KEY_LEFT,dr=KEY_RIGHT,du=KEY_UP,dd=KEY_DOWN,&#8221; &#8211;ui &#8211; buttonmap &#8220;start=KEY_FORWARD,back=KEY_BACK,guide=KEY_ESC,tl=void,tr=void&#8221;</p>
-<p> You can customize it by the usual means, just make sure that <code>&#8211;mouse</code> comes before your customization options on the command line. </p>
+<p> You can customize it by the usual means, just make sure that <code>--mouse</code> comes before your customization options on the command line. </p>
 <p> Note that if you have your mouse buttons switched you must adjust the above to match your mouse configuration or the button events will come out wrong.</p>
-<dt><code>&#8211;mimic-xpad</code></dt>
+<dt><code>--mimic-xpad</code></dt>
 <dd> Causes xboxdrv to use the same axis and button names as the xpad kernel driver for wired Xbox360 controller</dd>
-<dt><code>&#8211;mimic-xpad-wireless</code></dt>
+<dt><code>--mimic-xpad-wireless</code></dt>
 <dd> Causes xboxdrv to use the same axis and button names as the xpad kernel driver for wired Xbox360 controller</dd></dl>
 <h3>UINPUT CONFIGURATION OPTIONS</h3>
 <dl>
-<dt><code>&#8211;no-uinput</code></dt>
+<dt><code>--no-uinput</code></dt>
 <dd> Do not to start UInput, instead simply read events from the controller, useful for debugging.</dd>
-<dt><code>&#8211;no-extra-devices</code></dt>
+<dt><code>--no-extra-devices</code></dt>
 <dd> By default xboxdrv will allocate multiple uinput devices and sort events to each of them. Thus mouse related events like BTN_LEFT or REL_X will go to a virtual mouse device, while ABS_X events would go to a virtual joystick device and KEY_ESC would go to a virtual keyboard device. </dd>
 <p> This option disables that automatism and all events will go to the same virtual device. </p>
 <p> Manual assignment to a specific device (i.e. KEY_ESC [at] keyboard, BTN_A [at] joystick, &#8230;) is still possible.</p>
-<dt><code>&#8211;no-extra-events</code></dt>
+<dt><code>--no-extra-events</code></dt>
 <dd> By default xboxdrv will allocate multiple uinput devices and sort events to each of them. Thus mouse related events like BTN_LEFT or REL_X will go to a virtual mouse device, while ABS_X events would go to a virtual joystick device and KEY_ESC would go to a virtual keyboard device. </dd>
-<p> To make sure sure that a mouse, keyboard or joystick device is properly detected by Xorg, the kernel or libraries such SDL xboxdrv will insert extra dummy events. For example a mouse device needs REL_X and REL_Y events to be detected as such, but a configuration that only wants to emulate the mouse buttons won&#8217;t provide those, thus xboxdrv will add them automatically. The <code>&#8211;no-extra-events</code> option will switch this behaviour off.</p>
-<dt><code>&#8211;device-name NAME</code></dt>
+<p> To make sure sure that a mouse, keyboard or joystick device is properly detected by Xorg, the kernel or libraries such SDL xboxdrv will insert extra dummy events. For example a mouse device needs REL_X and REL_Y events to be detected as such, but a configuration that only wants to emulate the mouse buttons won&#8217;t provide those, thus xboxdrv will add them automatically. The <code>--no-extra-events</code> option will switch this behaviour off.</p>
+<dt><code>--device-name NAME</code></dt>
 <dd> Changes the descriptive name the device will have. This options acts the same as &#8211;device-names <i>CURRENTSLOT</i>.auto=<i>NAME</i></dd>
-<dt><code>&#8211;device-names TYPE.SLOT=NAME,&#8230;</code></dt>
+<dt><code>--device-names TYPE.SLOT=NAME,&#8230;</code></dt>
 <dd> Changes the descriptive name the device will have. <i>TYPE</i> is one of mouse, keyboard, joystick, auto or a number. <i>SLOT</i> is a slot number or auto. The auto name acts as wild card and matches everything.</dd>
-<dt><code>&#8211;device-usbid VENDOR:PRODUCT:VERSION:BUS</code></dt>
+<dt><code>--device-usbid VENDOR:PRODUCT:VERSION:BUS</code></dt>
 <dd> Changes the vendor, product, version and bus id that the device will have. The last two arguments are optional. This options acts the same as &#8211;device-usbids <i>CURRENTSLOT</i>.auto=<i>VENDOR:PRODUCT:VERSION:BUS</i></dd>
-<dt><code>&#8211;device-usbids TYPE.SLOT=VENDOR:PRODUCT:VERSION:BUS,&#8230;</code></dt>
+<dt><code>--device-usbids TYPE.SLOT=VENDOR:PRODUCT:VERSION:BUS,&#8230;</code></dt>
 <dd> Changes the vendor, product, version and bus id the device will have. <i>TYPE</i> is one of mouse, keyboard, joystick, auto or a number. <i>SLOT</i> is a slot number or auto. The auto name acts as wild card and matches everything.</dd>
-<dt><code>&#8211;ui-clear</code></dt>
+<dt><code>--ui-clear</code></dt>
 <dd> Removes all uinput mappings and will leave the driver in a blank state and only map those things you added yourself. If you only want to get rid of individual buttons you can use the &#8216;void&#8217; event.</dd>
-<dt><code>&#8211;ui-buttonmap</code> <i>UIBUTTONSPEC,&#8230;</i></dt>
+<dt><code>--ui-buttonmap</code> <i>UIBUTTONSPEC,&#8230;</i></dt>
 <dd>
 UIBUTTONSPEC = XBOXBUTTON[&#8220;+&#8221; XBOXBUTTON][&#8220;^&#8221; FILTER]&#8230; &#8220;=&#8221;(RELSPEC | BTNSPEC | EXECSPEC);<br/>
 RELSPEC = [DEVICEID &#8220;-&#8220;] &#8220;REL_&#8221;[&#8220;:&#8221;[VALUE][&#8220;:&#8221; REPEAT]];<br/>
@@ -575,11 +575,11 @@ NAME = STRING;<br/>
 VALUE = NUMBER;<br/>
 REPEAT = NUMBER;<br/>
 DEVICEID = NUMBER;</dd>
-<p> Allows you to change the event code that is send to the kernel for buttons. The usage is similar to the normal button mapping, except that the right hand side is an event name from <i>/usr/include/linux/input.h</i>. You can use all <code>KEY_</code> or <code>BTN_</code> codes for <code>&#8211;ui-buttonmap</code>. </p>
+<p> Allows you to change the event code that is send to the kernel for buttons. The usage is similar to the normal button mapping, except that the right hand side is an event name from <i>/usr/include/linux/input.h</i>. You can use all <code>KEY_</code> or <code>BTN_</code> codes for <code>--ui-buttonmap</code>. </p>
 <p> If the right hand side is left empty all the supplied filters will be added to the already existing button binding instead of a new one. </p>
 <p> Aside from the named keys, you can also give the input code directly as number via the syntax <code>KEY_#</code><i>NUM</i>. </p>
 <p> Instead of the low level <code>KEY_</code> names, which represent keycodes, you can also use the higher level X11 keysyms <code>XK_</code>, the keysyms have the advantage that they map directly to the key you expect, while a <code>KEY_</code> name gets mangled by the X11 keymap and will often not report what you expect in case you use a keymap that is different then your keyboard (i.e. dvorak on a qwerty keyboard). </p>
-<p> A full list of valid X11 keysyms can be optained with <code>&#8211;help-x11keysym</code>. </p>
+<p> A full list of valid X11 keysyms can be optained with <code>--help-x11keysym</code>. </p>
 <p> For joystick buttons there is in addition to the <code>BTN_JOYSTICK</code>, <code>BTN_X</code>, etc. macros the special name <code>JS_$NUM</code>, which sets the given button to the $NUMS joystick button, i.e.: </p>
 <pre>
 $ xboxdrv --ui-clear --ui-buttonmap A=JS_0,B=JS_1
@@ -602,7 +602,7 @@ $ xboxdrv --ui-buttonmap X=REL_???:VALUE:REPEAT
 {<br/>
     slotid<br/>
 }</p>
-<p> Instead of giving just a single button, it is also possible to give two buttons to <code>&#8211;ui-buttonmap</code> to allow shifting: </p>
+<p> Instead of giving just a single button, it is also possible to give two buttons to <code>--ui-buttonmap</code> to allow shifting: </p>
 <pre>
 xboxdrv -s \
   --ui-clear \
@@ -616,7 +616,7 @@ xboxdrv -s \
   --ui-buttonmap A^toggle=JS_0
 </pre>
 <p> For documentation on the filters you can apply to events see [Button Filter].</p>
-<dt><code>&#8211;ui-axismap</code> <i>UIAXISSPEC,&#8230;</i></dt>
+<dt><code>--ui-axismap</code> <i>UIAXISSPEC,&#8230;</i></dt>
 <dd>
 UIAXISSPEC = [XBOXBTN &#8220;+&#8221;] XBOXAXIS { &#8220;^&#8221; FILTER } &#8220;=&#8221;(RELSPEC | RELREP | KEYSPEC | ABSSPEC);<br/>
 KEYSPEC = [&#8220;key:&#8221;] &#8220;KEY_&#8221; NAME &#8220;:&#8221;<br/>
@@ -634,7 +634,7 @@ VALUE = NUMBER;<br/>
 REPEAT = NUMBER;<br/>
 THRESHOLD = NUMBER;<br/>
 NAME = STRING;</dd>
-<p> Similar to <code>&#8211;ui-buttonmap</code> this option allows you to change the event code that is send to the kernel for axes. The events that are available are the same as for <code>&#8211;ui-buttonmap</code>. </p>
+<p> Similar to <code>--ui-buttonmap</code> this option allows you to change the event code that is send to the kernel for axes. The events that are available are the same as for <code>--ui-buttonmap</code>. </p>
 <pre>
 $ xboxdrv --ui-axismap X1=REL_???:VALUE:REPEAT
 </pre>
@@ -647,7 +647,7 @@ $ xboxdrv --ui-axismap X1=KEY_UP:KEY_DOWN:THRESHOLD
 <p> <i>KEY_UP</i> gives the keycode to be send when the axis is moved up </p>
 <p> <i>KEY_DOWN</i> gives the keycode to be send when the axis is moved down </p>
 <p> <i>THRESHOLD</i> gives the threshold that triggers the sending of an event </p>
-<p> Just like <code>&#8211;ui-buttonmap</code>, you can also use shift keys in place of the XBOXAXIS: </p>
+<p> Just like <code>--ui-buttonmap</code>, you can also use shift keys in place of the XBOXAXIS: </p>
 <pre>
 $ xboxdrv --ui-axismap X1=ABS_X,LB+X1=ABS_RX
 </pre>
@@ -657,7 +657,7 @@ $ xboxdrv --ui-axismap X1=ABS_X,LB+X1=ABS_RX
 <p> Input event handler decide what comes out of the virtual input devices that xboxdrv creates. They for example decide that when button A is pressed on a gamepad, that a virtual keyboard will emit a press of the space key. </p>
 <p> Furthermore input event handler can also perform some basic transformation of the input signals, thus a joystick can be used to send WASD keys.</p>
 <h3>BUTTON EVENT HANDLER</h3>
-<p> A button event handler decides what happens when a button is pressed, it needs to be specified with the <code>&#8211;ui-buttonmap</code> option. The example below shows the simplest use case: </p>
+<p> A button event handler decides what happens when a button is pressed, it needs to be specified with the <code>--ui-buttonmap</code> option. The example below shows the simplest use case: </p>
 <pre>
 $ xboxdrv --ui-buttonmap A=key:KEY_A
 </pre>
@@ -741,7 +741,7 @@ xboxdrv \
 <dd> <i>KEY_UP</i> gives the keycode to be send when the axis is moved up </dd>
 <p> <i>KEY_DOWN</i> gives the keycode to be send when the axis is moved down </p>
 <p> <i>THRESHOLD</i> gives the threshold that triggers the sending of an event </p>
-<p> Just like <code>&#8211;ui-buttonmap</code>, you can also use shift keys in place of the XBOXAXIS: </p>
+<p> Just like <code>--ui-buttonmap</code>, you can also use shift keys in place of the XBOXAXIS: </p>
 <pre>
 $ xboxdrv --ui-axismap X1=ABS_X,LB+X1=ABS_RX
 </pre>
@@ -756,7 +756,7 @@ $ xboxdrv --ui-axismap X1=ABS_X,LB+X1=ABS_RX
 <p> <i>VALUE</i> isn&#8217;t scaled to how far the axis has moved, instead it is constant, instead the time given in <i>REPEAT</i> is scaled according to the axis movement. Thus the further the stick is moved, the more events will be send. </p>
 <p> The need for both <code>rel-repeat</code> and <code>rel</code> arises from the fact that Xorg converts scroll wheel movement to button presses before they are handed to an application, thus an application never properly sees the changes in <i>VALUE</i>, by scaling <i>REPEAT</i> instead that problem is worked around.</dl>
 <h2>INPUT FILTER</h2>
-<p> Input filter allow to manipulate the events that come from the controller. They can be used on <code>&#8211;buttonmap</code>, <code>&#8211;axismap</code>, <code>&#8211;ui-buttonmap</code> and <code>&#8211;ui-axismap</code>. The difference between the two is that the <code>&#8211;ui-&#8230;</code> versions applies to the uinput events, while the other version applies to Xbox360 controller events.</p>
+<p> Input filter allow to manipulate the events that come from the controller. They can be used on <code>--buttonmap</code>, <code>--axismap</code>, <code>--ui-buttonmap</code> and <code>--ui-axismap</code>. The difference between the two is that the <code>--ui-&#8230;</code> versions applies to the uinput events, while the other version applies to Xbox360 controller events.</p>
 <h3>BUTTON FILTER</h3>
 <dl>
 <dt><code>tog</code>, <code>toggle</code></dt>
@@ -782,13 +782,13 @@ $ xboxdrv --ui-axismap X1=ABS_X,LB+X1=ABS_RX
 <h3>AXIS FILTER</h3>
 <dl>
 <dt><code>cal</code>, <code>calibration</code>:<i>MIN</i>:<i>CENTER</i>:<i>MAX</i></dt>
-<dd> See <code>&#8211;calibration</code>.</dd>
+<dd> See <code>--calibration</code>.</dd>
 <dt><code>sen</code>, <code>sensitivity</code>:<i>SENSITIVITY</i></dt>
-<dd> See <code>&#8211;axis-sensitivity</code>.</dd>
+<dd> See <code>--axis-sensitivity</code>.</dd>
 <dt><code>dead</code>, <code>deadzone</code>:<i>VALUE</i>, <code>deadzone</code>:<i>MIN</i>:<i>CENTER</i>:<i>MAX</i></dt>
 <dd> Deadzone filter applies a deadzone to the current axis. If only <i>MIN</i> is provided, the parameter will be interpreted as <i>-MIN:MIN:1</i>. If the argument is 1, smooth filtering will be applied so that the end of the deadzone is 0. Setting the argument to 0 will apply a simple cut-off filter, where all events smaller then the threshold are ignored.</dd>
 <dt><code>rel</code>, <code>relative</code>:<i>SPEED</i></dt>
-<dd> See <code>&#8211;relative-axis</code>.</dd>
+<dd> See <code>--relative-axis</code>.</dd>
 <dt><code>resp</code>, <code>response</code>:<i>VALUES</i>:&#8230;</dt>
 <dd> The response curve filter allows you to completely change the way an axis reacts. The filter takes a list of <i>VALUES</i> that are then linearly interpolated and spread across the full range of the axis. An example would look like this: </dd>
 <pre>
@@ -804,16 +804,16 @@ xboxdrv \
 <p> While button and axis filter only apply to a single axis or button at a time, modifiers apply to the complete controller at once and can thus be used to perform modifications that require input from multiple axis or buttons. Most of the modifiers explained below replicate functionality provided by regular options, but allow more fine tuning, such as limiting the effects to a single analog stick instead of just applyig it to all. Note that modifiers are applied one after the other, so order is important.</p>
 <dl>
 <dt><code>dpad-rotate</code>=<i>DEGREE</i></dt>
-<dd> See <code>&#8211;dpad-rotation</code>.</dd>
+<dd> See <code>--dpad-rotation</code>.</dd>
 <dt><code>dpad-restrictor</code>=<i>RESTRICTON</i></dt>
 <dd> Restricts the dpad movement, values for <i>RESTRICTON</i> can be: </dd>
 <p> x-axis: only allow movement in the X axis </p>
 <p> y-axis: only allow movement in the Y axis </p>
 <p> fourway: allow movement in X and Y axis, but filter out diagonals</p>
 <dt><code>4wayrest</code>, <code>four-way-restrictor</code>=<i>XAXIS</i>:<i>YAXIS</i></dt>
-<dd> See <code>&#8211;four-way-restrictor</code>.</dd>
+<dd> See <code>--four-way-restrictor</code>.</dd>
 <dt><code>square</code>, <code>square-axis</code>=<i>XAXIS</i>:<i>YAXIS</i></dt>
-<dd> See <code>&#8211;square-axis</code>.</dd>
+<dd> See <code>--square-axis</code>.</dd>
 <dt><code>rotate</code>=<i>XAXIS</i>:<i>YAXIS</i>:<i>DEGREE</i>:<i>MIRROR</i></dt>
 <dd> Rotates the stick given by <i>XAXIS</i> and <i>YAXIS</i> by <i>DEGREE</i> and optionally <i>MIRRORS</i> it.</dd>
 <dt><code>stat</code>, <code>statistic</code></dt>
@@ -844,7 +844,7 @@ $ xboxdrv
 $ sudo xboxdrv
 </pre>
 <p> This will create /dev/input/js0 and allow you to access the gamepad from any game. To exit the driver press Ctrl-c. </p>
-<p> By default xboxdrv will echo all controller events to the console, this makes it easy to see if things are properly working, but will eat a lot of CPU, thus it is strongly recomment to disabled that output with the <code>&#8211;silent</code> option. </p>
+<p> By default xboxdrv will echo all controller events to the console, this makes it easy to see if things are properly working, but will eat a lot of CPU, thus it is strongly recomment to disabled that output with the <code>--silent</code> option. </p>
 <p> The trigger buttons are handled by xboxdrv normally as axis, giving you analog feedback, while this reproduces the Xbox360 controller the most accurately, it will confuse many and only be useful in a few, racing games mainly. So in the majority of cases it is recomment to change the triggers to regular buttons via: </p>
 <pre>
 $ xboxdrv --trigger-as-button
@@ -854,7 +854,7 @@ $ xboxdrv --trigger-as-button
 <pre>
 $ xboxdrv -i 1
 </pre>
-<p> If you have multiple wireless controller you need to start multiple instances of the xboxdrv driver and append the <code>&#8211;wid</code> option like this: </p>
+<p> If you have multiple wireless controller you need to start multiple instances of the xboxdrv driver and append the <code>--wid</code> option like this: </p>
 <pre>
 $ xboxdrv --wid 1
 </pre>
@@ -864,18 +864,18 @@ $ xboxdrv --wid 1
 $ xboxdrv --list-controller
 </pre>
 <h3>HOTPLUGGING AND XBOXDRV DAEMON</h3>
-<p> To allow hotplugging of gamepads xboxdrv has to be run in daemon mode. This is accomplished with the <code>&#8211;daemon</code> option: </p>
+<p> To allow hotplugging of gamepads xboxdrv has to be run in daemon mode. This is accomplished with the <code>--daemon</code> option: </p>
 <pre>
 $ xboxdrv --daemon
 </pre>
 <p> When launched in daemon mode xboxdrv will listen to udev events and thus be notified whenever a new USB device gets plugged into the computer. It will then match that device against its list of supported devices and launch a separate thread to handle that gamepad. </p>
-<p> Note that xboxdrv will not allow an arbitrary large number of controllers to be used in that mode, it can only handle as many controllers as you have allocated controller slots at startup. New slots can be allocated with <code>&#8211;next-controller</code> and by default one slot is always allocated, thus to support three controller you would run it with: </p>
+<p> Note that xboxdrv will not allow an arbitrary large number of controllers to be used in that mode, it can only handle as many controllers as you have allocated controller slots at startup. New slots can be allocated with <code>--next-controller</code> and by default one slot is always allocated, thus to support three controller you would run it with: </p>
 <pre>
 $ xboxdrv --daemon --next-controller --next-controller
 </pre>
-<p> Each controller slot can be configured individually and you can limit which gamepad gets assigned to which slot with the <code>&#8211;match</code> option. </p>
+<p> Each controller slot can be configured individually and you can limit which gamepad gets assigned to which slot with the <code>--match</code> option. </p>
 <p> Note that xboxdrv will create the virtual uinput devices on startup, not when a gamepad gets plugged in, this allows to plug in gamepads even after a game or an application like XBMC has already been launched and still have it all function properly. </p>
-<p> In daemon mode xboxdrv can be detached from the current shell via <code>&#8211;detach</code>, to get a handle on it to kill it you can write its pid via the <code>&#8211;pid-file</code>: </p>
+<p> In daemon mode xboxdrv can be detached from the current shell via <code>--detach</code>, to get a handle on it to kill it you can write its pid via the <code>--pid-file</code>: </p>
 <pre>
 $ sudo xboxdrv --daemon --detach --pid-file /var/run/xboxdrv.pid
 </pre>
@@ -889,7 +889,7 @@ $ sudo xboxdrv --daemon --detach --pid-file /var/run/xboxdrv.pid
 <p>dbus &#8211; send&#8211; session&#8211; type = method_call&#8211; print &#8211; reply&#8211; dest = org.seul.Xboxdrv / org / seul / Xboxdrv / ControllerSlots / 0 org.seul.Xboxdrv.Controller.SetLed int32 : 4</p>
 <p> Setting the rumble motors on controller 0 can be done via: </p>
 <p>dbus &#8211; send&#8211; session&#8211; type = method_call&#8211; print &#8211; reply&#8211; dest = org.seul.Xboxdrv / org / seul / Xboxdrv / ControllerSlots / 0 org.seul.Xboxdrv.Controller.SetRumble int32 : 255 int32 : 255</p>
-<p> Setting a specific controller slot configuration, just as <code>&#8211;toggle BTN</code> allows, can be done with: </p>
+<p> Setting a specific controller slot configuration, just as <code>--toggle BTN</code> allows, can be done with: </p>
 <p>dbus &#8211; send&#8211; session&#8211; type = method_call&#8211; print &#8211; reply&#8211; dest = org.seul.Xboxdrv / org / seul / Xboxdrv / ControllerSlots / 0 org.seul.Xboxdrv.Controller.SetConfig int32 : 2</p>
 <h2>TESTING</h2>
 <p> Knowing how to test a xboxdrv configuration is absolutely crucial in understanding what is wrong in a given setup. Testing the configuration in a game is most often not helpful, since you won&#8217;t see the true cause beyond endless layers of abstraction between you and the actual events. Luckily there are a few tools you can use to test, all of these are command line based and it is recomment that you get familar with them when you want to do any more complex configuration.</p>
@@ -914,7 +914,7 @@ $ apt-get install x11-utils
 </pre>
 <h3>JSCALC AND JSCALIBRATOR</h3>
 <p> Both of these tools lets you calibrate your gamepad, however with pretty much all current gamepads this is no longer needed and actually harmful as it might overwrite a perfectly good working configuration with a broken one (unplugging the gamepad or a reboot will fix that). So avoid them unless you clearly understand the issues of using them. </p>
-<p> If your gamepad produces incorrect data and you do want to calibrate it you might want to check out the option <code>&#8211;calibration</code>, which lets you tweak the way xboxdrv interprets your gamepad data.</p>
+<p> If your gamepad produces incorrect data and you do want to calibrate it you might want to check out the option <code>--calibration</code>, which lets you tweak the way xboxdrv interprets your gamepad data.</p>
 <h3>MOUSE</h3>
 <p> No tools for testing the output on /dev/input/mouseX are known.</p>
 <h3>NOTE</h3>
@@ -922,7 +922,7 @@ $ apt-get install x11-utils
 <h2>EXAMPLES</h2>
 <p> The configurations below are just a few random examples, further examples can be found in the <i>examples/</i> directory of the xboxdrv source tree or in <i>/usr/share/doc/xboxdrv/examples/</i>.</p>
 <h3>TURNING TRIGGERS INTO BUTTONS</h3>
-<p> By default xboxdrv will handle the trigger as analog axis, not buttons, while this is beneficial for racing games, it will confuse many other games, thus xboxdrv provides an easy way to change the handling into buttons via the <code>&#8211;trigger-as-button</code> option: </p>
+<p> By default xboxdrv will handle the trigger as analog axis, not buttons, while this is beneficial for racing games, it will confuse many other games, thus xboxdrv provides an easy way to change the handling into buttons via the <code>--trigger-as-button</code> option: </p>
 <pre>
 $ xboxdrv --trigger-as-button
 </pre>
@@ -954,13 +954,13 @@ joysticktype = ch
 </pre>
 <p> Start xboxdrv with: </p>
 <p>$ xboxdrv &#8211; s&#8211; trigger &#8211; as &#8211; zaxis&#8211; square &#8211; axis&#8211; relative &#8211; axis y2 = 64000 &#8211;axismap &#8211; y2 = x2, x2 = y2</p>
-<p> Your right analog stick will act as trottle control, the trigger as rudder. Using <code>&#8211;modifier</code> to install a four-way restrictor might also be worth a consideration to not accidently touch the throttle when the rudder is moved.</p>
+<p> Your right analog stick will act as trottle control, the trigger as rudder. Using <code>--modifier</code> to install a four-way restrictor might also be worth a consideration to not accidently touch the throttle when the rudder is moved.</p>
 <h3>USING MOUSE EMULATION AND JOYSTICK AT THE SAME TIME</h3>
 <p> To use mouse emulation and joystick at the same time you have to register two configuration with xboxdrv, this works via: </p>
 <pre>
 $ xboxdrv --next-config --mouse
 </pre>
-<p> The <code>&#8211;next-config</code> option will open up a second configuration and all configuration options on the right side of it will go there, while everything on the left side of it will go into the first configuration. Toggling between the configurations works with the guide button, you can have as many configuratios as you want.</p>
+<p> The <code>--next-config</code> option will open up a second configuration and all configuration options on the right side of it will go there, while everything on the left side of it will go into the first configuration. Toggling between the configurations works with the guide button, you can have as many configuratios as you want.</p>
 <h3>MAPPING EVERY BUTTON MULTIPLE</h3>
 <p> Some games might require more buttons then your gamepad has, in those situation it can be useful to map a button twice by using shifted buttons: </p>
 <p>$ xboxdrv \<br/>
@@ -1039,7 +1039,7 @@ $ xboxdrv --no-uinput -v
 <h3>THE WIRELESS CONTROLLER DOESN&#8217;T WORK</h3>
 <p> You have to sync the controller befor it can be used, restart of the driver isn&#8217;t needed and the driver should let you now when it recieves a connection after you sync the controller.</p>
 <h3>KEYBOARD EMULATION</h3>
-<p> When you try to let xboxdrv send a keyboard events via <code>&#8211;ui-buttonmap</code> or <code>&#8211;ui-axismap</code> Xorg must register the device as keyboard device to work properly. This seems to work automatically when you bind more then two keyboard keys, if you bind less you need to create the file <i>/etc/hal/fdi/preprobe/xboxdrv.fdi</i> containing: </p>
+<p> When you try to let xboxdrv send a keyboard events via <code>--ui-buttonmap</code> or <code>--ui-axismap</code> Xorg must register the device as keyboard device to work properly. This seems to work automatically when you bind more then two keyboard keys, if you bind less you need to create the file <i>/etc/hal/fdi/preprobe/xboxdrv.fdi</i> containing: </p>
 <pre>
 &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;deviceinfo version=&quot;0.2&quot;&gt;
@@ -1119,7 +1119,7 @@ EndSection
 <p> Force feedback is disabed by default since it causes trouble in certain application. &quot;Tomb Raider: Legend&quot; for example when run in Wine crashes at startup when rumble is enabled, while it works perfectly normal when rumble is disabled.</p>
 <h2>BUGS</h2>
 <h3>X11 KEYSYM ISSUES</h3>
-<p> X11 keysyms might not work correctly in <code>&#8211;ui-buttonmap a=XK_Foobar</code> when Foobar is mapped to multiple keycodes in the keymap. </p>
+<p> X11 keysyms might not work correctly in <code>--ui-buttonmap a=XK_Foobar</code> when Foobar is mapped to multiple keycodes in the keymap. </p>
 <p> Workaround: Use <code>KEY_</code> instead or cleanup your keymap </p>
 <p> Newer versions of Xorg will also do perform some auto configuration that might lead to your keymap being switched whenever a new keyboard is detected, in cases of custom Xmodmaps this might confuse xboxdrv and make the XK_ style names unusable. No workaround for that is known right now.</p>
 <h3>NON-INTERRUPTABLE PROCESSES DUE TO FORCE FEEDBACK</h3>

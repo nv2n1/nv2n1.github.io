@@ -32,11 +32,11 @@ description: "astgenkey — generates keys for for Asterisk IAX2 RSA authenticat
 <p> <i>umask 0066</i> </p>
 <p> <i>astgenkey yourkey</i> </p>
 <p> And then make the key accessible to Asterisk (assuming you run it as user &quot;asterisk&quot;). </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>chown asterisk&nbsp;<wbr>/usr/share/asterisk/keys/yourname.*</p>
+<p>&nbsp;&nbsp;chown asterisk&nbsp;/usr/share/asterisk/keys/yourname.*</p>
 <h2>Files</h2>
 <p><i>/usr/share/asterisk/keys</i></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><a href="/docs/linux/man/8-asterisk/">asterisk</a>(8), genrsa(1), rsa(1), <a rel="nofollow" href="http://www.voip-info.org/wiki-Asterisk+iax+rsa+auth">http://www.voip-info.org/wiki-Asterisk+iax+rsa+auth</a> </p>
 <h2>Author</h2>

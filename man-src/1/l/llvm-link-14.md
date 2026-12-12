@@ -18,7 +18,7 @@ description: "llvm-link – LLVM bitcode linker"
 <dt><code>-f</code></dt>
 <dd> Enable binary output on terminals. Normally, <code>llvm-link</code> will refuse to write raw bitcode output if the output stream is a terminal. With this option, <code>llvm-link</code> will write raw bitcode regardless of the output device.</dd>
 <dt><code>-o filename</code></dt>
-<dd> Specify the output file name. If <code>filename</code> is "<code>&#8211;</code>", then <code>llvm-link</code> will write its output to standard output.</dd>
+<dd> Specify the output file name. If <code>filename</code> is "<code>--</code>", then <code>llvm-link</code> will write its output to standard output.</dd>
 <dt><code>-S</code></dt>
 <dd> Write output in LLVM intermediate language (instead of bitcode).</dd>
 <dt><code>-d</code></dt>

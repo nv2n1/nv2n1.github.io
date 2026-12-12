@@ -4,6 +4,7 @@ name: "pci_enable_device_mem"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_enable_device_mem/"
+description: "pci_enable_device_mem - Initialize a device for use with Memory space"
 ---
 
 pci_enable_device_mem - Initialize a device for use with Memory space
@@ -15,7 +16,7 @@ pci_enable_device_mem - Initialize a device for use with Memory space
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>PCI device to be initialized</dd></dl>
+<dl><dd>PCI device to be initialized</dd></dl>
 
 <h2>Description</h2>
 

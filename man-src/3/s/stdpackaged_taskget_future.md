@@ -4,6 +4,7 @@ name: "stdpackaged_taskget_future"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpackaged_taskget_future/"
+description: "std::packaged_task<R(Args...)>::get_future - std::packaged_task<R(Args...)>::get_future"
 ---
 
 std::packaged_task&lt;R(Args...)&gt;::get_future - std::packaged_task&lt;R(Args...)&gt;::get_future

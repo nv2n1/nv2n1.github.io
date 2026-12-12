@@ -5,6 +5,7 @@ name: "bubblemon-gnome2"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-bubblemon-gnome2/"
+description: "bubblemon-gnome2 - Displays the system load as a bubbling liquid"
 ---
 
 bubblemon-gnome2 - Displays the system load as a bubbling liquid

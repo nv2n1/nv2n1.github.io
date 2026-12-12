@@ -13,8 +13,7 @@ description: "sleeping_thread_to_gdb_regs – Convert ptrace regs to GDB regs"
 <h2>Arguments</h2>
 <p><i>gdb_regs</i></p>
 <dl>
-<dd>
-</dd><dd>A pointer to hold the registers in the order GDB wants.</dd></dl>
+<dd>A pointer to hold the registers in the order GDB wants.</dd></dl>
 <p> <i>p</i></p>
 <dl>
 <dd>The struct task_struct of the desired process.</dd></dl>

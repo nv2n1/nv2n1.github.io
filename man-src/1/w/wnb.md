@@ -116,8 +116,7 @@ description: "wnb – WordNet window-based browser interface"
         X of Y senses of <i>searchstr</i>
 </pre>
 <dl>
-<dt>
-</dt><dd> One line listing the number of senses matching the search selected. </dd>
+<dd> One line listing the number of senses matching the search selected. </dd>
 <p> Each sense matching the search selected displayed as follows: </p>
 <pre><code>
 Sense n

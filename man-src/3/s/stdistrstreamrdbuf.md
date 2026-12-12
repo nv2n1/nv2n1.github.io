@@ -4,6 +4,7 @@ name: "stdistrstreamrdbuf"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdistrstreamrdbuf/"
+description: "std::istrstream::rdbuf - std::istrstream::rdbuf"
 ---
 
 std::istrstream::rdbuf - std::istrstream::rdbuf

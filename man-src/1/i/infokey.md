@@ -15,11 +15,11 @@ description: "infokey – compile customizations for Info"
 <p> Compile infokey source file to infokey file. Reads INPUT-FILE (default $HOME/.infokey) and writes compiled key file to (by default) $HOME/.info.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;output</code> FILE</dt>
+<dt><code>--output</code> FILE</dt>
 <dd> output to FILE instead of $HOME/.info</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> display version information and exit.</dd></dl>
 <h2>REPORTING BUGS</h2>
 <p> Email bug reports to bug-texinfo [at] gnu.org, general questions and discussion to help-texinfo [at] gnu.org.<br/>
@@ -30,6 +30,5 @@ description: "infokey – compile customizations for Info"
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>infokey</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>infokey</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info infokey</code></dd></dl>
+<dd> <code>info infokey</code></dd></dl>
 <p> should give you access to the complete manual. </p>

@@ -4,6 +4,7 @@ name: "stdchar_traitscompare"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchar_traitscompare/"
+description: "std::char_traits<CharT>::compare - std::char_traits<CharT>::compare"
 ---
 
 std::char_traits&lt;CharT&gt;::compare - std::char_traits&lt;CharT&gt;::compare

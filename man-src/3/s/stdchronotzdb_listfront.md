@@ -4,6 +4,7 @@ name: "stdchronotzdb_listfront"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronotzdb_listfront/"
+description: "std::chrono::tzdb_list::front - std::chrono::tzdb_list::front"
 ---
 
 std::chrono::tzdb_list::front - std::chrono::tzdb_list::front

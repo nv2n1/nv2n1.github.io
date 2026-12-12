@@ -48,28 +48,28 @@ darktable[options][IMG_1234.{RAW, ...} | image_folder / ]
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;disable-opencl</code></dt>
+<dt><code>--disable-opencl</code></dt>
 <dd> Prevent darktable from initializing the OpenCL subsystem. Use this option in case darktable crashes at startup due to a defective OpenCL implementation.</dd>
-<dt><code>&#8211;library &lt;library file&gt;</code></dt>
+<dt><code>--library &lt;library file&gt;</code></dt>
 <dd> darktable keeps image information in an sqlite database for fast access. The default location of that database file is <tt>&quot;$HOME/.config/darktable/library.db&quot;</tt>. You may give an alternative location, e.g. if you want to do some experiments without compromising your original library.db. If the database file does not exist, darktable creates it for you. You may also give <tt>&quot;:memory:&quot;</tt> as a library file in which case the database is kept in system memory &#8211; all changes are discarded when darktable terminates.</dd>
-<dt><code>&#8211;datadir &lt;data directory&gt;</code></dt>
+<dt><code>--datadir &lt;data directory&gt;</code></dt>
 <dd> This option defines the directory where darktable finds its runtime data. The default place depends on your installation. Typical places are <tt>&quot;/opt/darktable/share/darktable/&quot;</tt> and <tt>&quot;/usr/share/darktable/&quot;</tt>.</dd>
-<dt><code>&#8211;moduledir &lt;module directory&gt;</code></dt>
+<dt><code>--moduledir &lt;module directory&gt;</code></dt>
 <dd> darktable has a modular structure and organizes its modules as shared libraries for loading at runtime. With this option you tell darktable where to look for its shared libraries. The default place depends on your installation; typical places are <tt>&quot;/opt/darktable/lib/darktable/&quot;</tt> and <tt>&quot;/usr/lib/darktable/&quot;</tt>.</dd>
-<dt><code>&#8211;tmpdir &lt;tmp directory&gt;</code></dt>
+<dt><code>--tmpdir &lt;tmp directory&gt;</code></dt>
 <dd> The place where darktable stores its temporary files. If this option is not supplied darktable uses the system default.</dd>
-<dt><code>&#8211;configdir &lt;config directory&gt;</code></dt>
+<dt><code>--configdir &lt;config directory&gt;</code></dt>
 <dd> This option defines the directory where darktable stores the user specific configuration. The default place is <tt>&quot;$HOME/.config/darktable/&quot;</tt>.</dd>
-<dt><code>&#8211;cachedir &lt;cache directory&gt;</code></dt>
+<dt><code>--cachedir &lt;cache directory&gt;</code></dt>
 <dd> darktable keeps a cache of image thumbnails for fast image preview and of precompiled OpenCL binaries for fast startup. By default the cache is located in <tt>&quot;$HOME/.cache/darktable/&quot;</tt>. There may exist multiple thumbnail caches in parallel &#8211; one for each library file.</dd>
-<dt><code>&#8211;localedir &lt;locale directory&gt;</code></dt>
+<dt><code>--localedir &lt;locale directory&gt;</code></dt>
 <dd> The place where darktable finds its language specific text strings. The default place depends on your installation. Typical places are <tt>&quot;/opt/darktable/share/locale/&quot;</tt> and <tt>&quot;/usr/share/locale/&quot;</tt>.</dd>
-<dt><code>&#8211;luacmd &lt;lua command&gt;</code></dt>
+<dt><code>--luacmd &lt;lua command&gt;</code></dt>
 <dd> A string containing lua commands to execute after lua initialization. These commands will be run after your <tt>&quot;luarc&quot;</tt> file. </dd>
 <p> If lua is not compiled in, this option will be accepted but won&#8217;t do anything.</p>
-<dt><code>&#8211;conf &lt;key&gt;=&lt;value&gt;</code></dt>
+<dt><code>--conf &lt;key&gt;=&lt;value&gt;</code></dt>
 <dd> darktable supports a rich set of configuration parameters which the user defines in <tt>&quot;darktablerc&quot;</tt> &#8211; darktable&#8217;s configuration file in the user config directory. You may temporarily overwrite individual settings on the command line with this option &#8211; however, these settings will not be stored in <tt>&quot;darktablerc&quot;</tt>.</dd>
-<dt><code>&#8211;noiseprofiles &lt;noiseprofiles json file&gt;</code></dt>
+<dt><code>--noiseprofiles &lt;noiseprofiles json file&gt;</code></dt>
 <dd> darktable&#8217;s profiled denoise module uses camera specific profile data that gets loaded from an external JSON file. With this option the file to be loaded can be changed to allow testing alternative profiles. The default profile file is <tt>&quot;noiseprofiles.json&quot;</tt> and is typically found in <tt>&quot;/opt/darktable/share/darktable/&quot;</tt> or <tt>&quot;/usr/share/darktable/&quot;</tt>.</dd></dl>
 <h2>DEFAULT KEYBINDINGS</h2>
 <p> <i>All modes</i></p>
@@ -237,7 +237,7 @@ darktable[options][IMG_1234.{RAW, ...} | image_folder / ]
 <h2>RELATED</h2>
 <dl>
 <dt><code>darktable-viewer</code> screensaver version of darktable. Shows the last active collection in full screen as a slideshow. Using the slideshow mode of darktable is encouraged.</dt>
-<dd></dd></dl>
+</dl>
 <h2>REPORTING BUGS</h2>
 <p> Please use the bug tracker on &lt;<a rel="nofollow" href="http://www.darktable.org/redmine/projects/darktable/issues/">http://www.darktable.org/redmine/projects/darktable/issues/</a>&gt; to report bugs, feature requests and so on.</p>
 <h2>AUTHORS</h2>

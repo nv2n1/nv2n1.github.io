@@ -11,7 +11,7 @@ description: "achfile – change type and/or creator of Apple Macintosh files (n
 <p> achfile &#8211; change type and/or creator of Apple Macintosh files (netatalk format) </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>achfile</code> [-t&nbsp;<wbr><i>type</i>] [-c&nbsp;<wbr><i>creator</i>] <i>file</i>&#8230;</dt></dl>
+<dt> <code>achfile</code> [-t&nbsp;<i>type</i>] [-c&nbsp;<i>creator</i>] <i>file</i>&#8230;</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>achfile</code></p>
 <dd>changes the Macintosh type and/or creator of the <i>file</i> arguments which have a corresponding .AppleDouble file.</dd>

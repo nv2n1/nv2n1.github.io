@@ -30,10 +30,8 @@ description: "dcfldd – manual page for dcfldd (dcfldd) 1.3.4"
 <dd> write BYTES bytes at a time</dd>
 <dt>of=FILE</dt>
 <dd> write to FILE instead of stdout</dd>
-<dt>
-</dt><dd> NOTE: of=FILE may be used several times to write</dd>
-<dt>
-</dt><dd> output to multiple files simultaneously</dd>
+<dd> NOTE: of=FILE may be used several times to write</dd>
+<dd> output to multiple files simultaneously</dd>
 <dt>of:=COMMAND</dt>
 <dd> exec and write output to process COMMAND</dd>
 <dt>seek=BLOCKS</dt>
@@ -50,57 +48,46 @@ description: "dcfldd – manual page for dcfldd (dcfldd) 1.3.4"
 <dd> perform a hash on every BYTES amount of data</dd>
 <dt>hash=NAME</dt>
 <dd> either md5, sha1, sha256, sha384 or sha512</dd>
-<dt>
-</dt><dd> default algorithm is md5. To select multiple algorithms to run simultaneously enter the names in a comma separated list</dd>
+<dd> default algorithm is md5. To select multiple algorithms to run simultaneously enter the names in a comma separated list</dd>
 <dt>hashlog=FILE</dt>
 <dd> send MD5 hash output to FILE instead of stderr</dd>
-<dt>
-</dt><dd> if you are using multiple hash algorithms you can send each to a seperate file using the convention ALGORITHMlog=FILE, for example md5log=FILE1, sha1log=FILE2, etc.</dd>
+<dd> if you are using multiple hash algorithms you can send each to a seperate file using the convention ALGORITHMlog=FILE, for example md5log=FILE1, sha1log=FILE2, etc.</dd>
 <dt>hashlog:=COMMAND</dt>
 <dd> exec and write hashlog to process COMMAND</dd>
-<dt>
-</dt><dd> ALGORITHMlog:=COMMAND also works in the same fashion</dd>
+<dd> ALGORITHMlog:=COMMAND also works in the same fashion</dd>
 <dt>hashconv=[before|after]</dt>
 <dd> perform the hashing before or after the conversions</dd>
 <dt>hashformat=FORMAT</dt>
 <dd> display each hashwindow according to FORMAT</dd>
-<dt>
-</dt><dd> the hash format mini-language is described below</dd>
+<dd> the hash format mini-language is described below</dd>
 <dt>totalhashformat=FORMAT</dt>
 <dd> display the total hash value according to FORMAT</dd>
 <dt>status=[on|off]</dt>
 <dd> display a continual status message on stderr</dd>
-<dt>
-</dt><dd> default state is &quot;on&quot;</dd>
+<dd> default state is &quot;on&quot;</dd>
 <dt>statusinterval=N</dt>
 <dd> update the status message every N blocks</dd>
-<dt>
-</dt><dd> default value is 256</dd>
+<dd> default value is 256</dd>
 <dt>sizeprobe=[if|of]</dt>
 <dd> determine the size of the input or output file</dd>
-<dt>
-</dt><dd> for use with status messages. (this option gives you a percentage indicator) WARNING: do not use this option against a</dd>
-<dt>
-</dt><dd> tape device.</dd>
+<dd> for use with status messages. (this option gives you a percentage indicator) WARNING: do not use this option against a</dd>
+<dd> tape device.</dd>
 <dt>split=BYTES</dt>
 <dd> write every BYTES amount of data to a new file</dd>
-<dt>
-</dt><dd> This operation applies to any of=FILE that follows</dd>
+<dd> This operation applies to any of=FILE that follows</dd>
 <dt>splitformat=TEXT</dt>
 <dd> the file extension format for split operation.</dd>
-<dt>
-</dt><dd> you may use any number of &#8216;a&#8217; or &#8216;n&#8217; in any combo the default format is &quot;nnn&quot; NOTE: The split and splitformat options take effect</dd>
-<dt>
-</dt><dd> only for output files specified AFTER these options appear in the command line. Likewise, you may specify these several times for for different output files within the same command line. you may use as many digits in any combination you would like. (e.g. &quot;anaannnaana&quot; would be valid, but quite insane)</dd>
+<dd> you may use any number of &#8216;a&#8217; or &#8216;n&#8217; in any combo the default format is &quot;nnn&quot; NOTE: The split and splitformat options take effect</dd>
+<dd> only for output files specified AFTER these options appear in the command line. Likewise, you may specify these several times for for different output files within the same command line. you may use as many digits in any combination you would like. (e.g. &quot;anaannnaana&quot; would be valid, but quite insane)</dd>
 <dt>vf=FILE</dt>
 <dd> verify that FILE matches the specified input</dd>
 <dt>verifylog=FILE</dt>
 <dd> send verify results to FILE instead of stderr</dd>
 <dt>verifylog:=COMMAND</dt>
 <dd> exec and write verify results to process COMMAND</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> The structure of of FORMAT may contain any valid text and special variables. The built-in variables are used the following format: #variable_name# To pass FORMAT strings to the program from a command line, it may be necessary to surround your FORMAT strings with &quot;quotes.&quot; The built-in variables are listed below:</p>
 <dl>
@@ -118,17 +105,14 @@ description: "dcfldd – manual page for dcfldd (dcfldd) 1.3.4"
 <dd> The name of the hash algorithm</dd></dl>
 <h3>For example, the default FORMAT for hashformat and totalhashformat are:</h3>
 <dl>
-<dt>
-</dt><dd> hashformat=&quot;#window_start# &#8211; #window_end#: #hash#&quot; totalhashformat=&quot;Total (#algorithm#): #hash#&quot;</dd></dl>
+<dd> hashformat=&quot;#window_start# &#8211; #window_end#: #hash#&quot; totalhashformat=&quot;Total (#algorithm#): #hash#&quot;</dd></dl>
 <h3>The FORMAT structure accepts the following escape codes:</h3>
 <dl>
-<dt>
-</dt>
+
 <dd> Newline</dd>
-<dt>	</dt>
+
 <dd> Tab</dd>
-<dt>
-</dt>
+
 <dd> Carriage return</dd>
 <dt>\</dt>
 <dd> Insert the &#8216;\&#8217; character</dd>
@@ -168,6 +152,5 @@ description: "dcfldd – manual page for dcfldd (dcfldd) 1.3.4"
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>dcfldd</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>dcfldd</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info dcfldd</code></dd></dl>
+<dd> <code>info dcfldd</code></dd></dl>
 <p> should give you access to the complete manual. </p>

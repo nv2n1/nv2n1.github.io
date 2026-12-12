@@ -19,7 +19,7 @@ description: "Lintian::Processable::Source — A dsc source package Lintian can 
 <dt>init (FILE)</dt>
 <dd>Initializes a new object from FILE.</dd>
 <dt>unpack</dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p>Originally written by Felix Lechner &lt;felix.lechner [at] lease-up.com&gt; for Lintian.</p>
 <h2>See Also</h2>

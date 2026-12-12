@@ -10,48 +10,48 @@ description: "ctanify – Prepare a package for upload to CTAN"
 
 <p> ctanify &#8211; Prepare a package for upload to CTAN </p>
 <h2>SYNOPSIS</h2>
-<p> ctanify [<code>&#8211;pkgname</code>=<i>string</i>] [<code>&#8212;</code>[<code>no</code>]<code>auto</code>] [<code>&#8211;tdsonly</code>=<i>filespec</i> &#8230;] [<code>&#8212;</code>[<code>no</code>]<code>unixify</code>] [<code>&#8212;</code>[<code>no</code>]<code>skip</code>] [<code>&#8211;tdsdir</code>=<i>dirname</i> &#8230;] [<code>&#8211;tex</code>=<i>macro_pkg</i>] [<code>&#8212;</code>[<code>no</code>]<code>miscify</code>] [<code>&#8212;</code>[<code>no</code>]<code>tds</code>] <i>filespec</i>[=<i>dirname</i>] &#8230; </p>
-<p> ctanify [<code>&#8211;help</code>] </p>
-<p> ctanify [<code>&#8211;version</code>]</p>
+<p> ctanify [<code>--pkgname</code>=<i>string</i>] [<code>&#8212;</code>[<code>no</code>]<code>auto</code>] [<code>--tdsonly</code>=<i>filespec</i> &#8230;] [<code>&#8212;</code>[<code>no</code>]<code>unixify</code>] [<code>&#8212;</code>[<code>no</code>]<code>skip</code>] [<code>--tdsdir</code>=<i>dirname</i> &#8230;] [<code>--tex</code>=<i>macro_pkg</i>] [<code>&#8212;</code>[<code>no</code>]<code>miscify</code>] [<code>&#8212;</code>[<code>no</code>]<code>tds</code>] <i>filespec</i>[=<i>dirname</i>] &#8230; </p>
+<p> ctanify [<code>--help</code>] </p>
+<p> ctanify [<code>--version</code>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>ctanify</code> is intended for developers who have a LaTeX package that they want to distribute via the Comprehensive TeX Archive Network (CTAN). Given a list of filenames, <code>ctanify</code> creates a tarball (a <i>.tar.gz</i> file) with the files laid out in CTAN&#8216;s preferred structure. The tarball additionally contains a ZIP (<i>.zip</i>) file with copies of all files laid out in the standard TeX Directory Structure (TDS), which facilitates inclusion of the package in the TeX Live distribution.</p>
 <h2>OPTIONS</h2>
 <p> <code>ctanify</code> accepts the following command-line options:</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Output basic usage information and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Output <code>ctanify</code>&#8216;s version number and exit.</dd>
-<dt><code>-p</code> <i>string</i>, <code>&#8211;pkgname</code>=<i>string</i></dt>
+<dt><code>-p</code> <i>string</i>, <code>--pkgname</code>=<i>string</i></dt>
 <dd> Specify explicitly a package name. Normally, <code>ctanify</code> uses the base name of the first <i>.ins</i> or <i>.sty</i> file listed as the package name. The package name forms the base name of the tarball that <code>ctanify</code> produces.</dd>
-<dt><code>&#8211;noauto</code></dt>
+<dt><code>--noauto</code></dt>
 <dd> Do not automatically add files to the tarball. Normally, <code>ctanify</code> automatically includes all files mentioned in a <i>.ins</i> file.</dd>
-<dt><code>-t</code> <i>filespec</i>, <code>&#8211;tdsonly</code>=<i>filespec</i></dt>
-<dd> Specify a subset of the files named on the command line to include only in the TDS ZIP file, not in the CTAN package directory. Wildcards are allowed (quoted if necessary), and <code>&#8211;tdsonly</code> can be used multiple times on the same command line.</dd></dl>
+<dt><code>-t</code> <i>filespec</i>, <code>--tdsonly</code>=<i>filespec</i></dt>
+<dd> Specify a subset of the files named on the command line to include only in the TDS ZIP file, not in the CTAN package directory. Wildcards are allowed (quoted if necessary), and <code>--tdsonly</code> can be used multiple times on the same command line.</dd></dl>
 <p> At least one filename must be specified on the command line. <code>ctanify</code> automatically places files in the TDS tree based on their extension, but this can be overridden by specifying explicitly a target TDS directory using the form <i>filespec</i>=<i>dirname</i>. Wildcards are allowed for the filespec (quoted if necessary).</p>
 <h2>ADDITIONAL OPTIONS</h2>
 <p> The following options are unlikely to be necessary in ordinary usage. They are provided for special circumstances that may arise.</p>
 <dl>
-<dt><code>-d</code> <i>dirname</i>, <code>&#8211;tdsdir</code>=<i>dirname</i></dt>
+<dt><code>-d</code> <i>dirname</i>, <code>--tdsdir</code>=<i>dirname</i></dt>
 <dd> Instead of creating a tarball for CTAN, merely create the package TDS tree rooted in directory <i>dirname</i>.</dd>
-<dt><code>-T</code> <i>macro_pkg</i>, <code>&#8211;tex</code>=<i>macro_pkg</i></dt>
+<dt><code>-T</code> <i>macro_pkg</i>, <code>--tex</code>=<i>macro_pkg</i></dt>
 <dd> Assert that the files being packaged for CTAN target a TeX macro package other than LaTeX. Some common examples of <i>macro_pkg</i> are <tt>&quot;generic&quot;</tt>, <tt>&quot;plain&quot;</tt>, and <tt>&quot;context&quot;</tt>.</dd>
-<dt><code>-nou</code>, <code>&#8211;no-unixify</code></dt>
+<dt><code>-nou</code>, <code>--no-unixify</code></dt>
 <dd> Store text files unmodified instead of converting their end-of-line character to Unix format (a single linefeed character with no carriage-return character), even though CTAN prefers receiving all files with Unix-format end-of-line characters.</dd>
-<dt><code>-nok</code>, <code>&#8211;no-skip</code></dt>
+<dt><code>-nok</code>, <code>--no-skip</code></dt>
 <dd> Force <code>ctanify</code> to include files such as Unix hidden files, Emacs backup files, and version-control metadata files, all of which CTAN dislikes receiving.</dd>
-<dt><code>-m</code>, <code>&#8211;miscify</code></dt>
+<dt><code>-m</code>, <code>--miscify</code></dt>
 <dd> Rename directories containing a single file to <tt>&quot;misc&quot;</tt>. (For example, rename <tt>&quot;tex/latex/mypackage/mypackage.sty&quot;</tt> to <tt>&quot;tex/latex/misc/mypackage.sty&quot;</tt>.) This was common practice in the past but is now strongly discouraged.</dd>
-<dt><code>-nos</code>, <code>&#8211;no-tds</code></dt>
+<dt><code>-nos</code>, <code>--no-tds</code></dt>
 <dd> Do not embed a .tds.zip file in the generated tarball.</dd></dl>
 <h2>DIAGNOSTICS</h2>
 <dl>
 <dt>&quot;Failed to copy filename<tt> (No such file or directory)&quot;</dt>
 <dd> This message is typically caused by a </tt><i>.ins</i> file that generates <i>filename</i> but that has not already been run through <i>tex</i> or <i>latex</i> to actually produce <i>filename</i>. <code>ctanify</code> does not automatically run <i>tex</i> or <i>latex</i>; this needs to be done manually by the user. See &#8220;CAVEATS&#8221; for more information.</dd>
 <dt>&quot;Modified filename<tt> to use Unix line endings (use --no-unixify to prevent this)&quot;</dt>
-<dd> For consistency, </tt><tt>CTAN</tt><tt> stores all text files with Unix-style line endings (a single linefeed character with no carriage-return character). To help in this effort, </tt><code>ctanify</code> automatically replaces non-Unix-style line endings. The preceding merely message notifies the user that he should not be alarmed to see a different size for <i>filename</i> in the tarball versus the original <i>filename</i> on disk (which <code>ctanify</code> never modifies). If there&#8217;s a good reason to preserve the original line endings (and there rarely is), the <code>&#8211;no-unixify</code> option can be used to prevent <code>ctanify</code> from altering any files when storing them in the tarball.</dd>
+<dd> For consistency, </tt><tt>CTAN</tt><tt> stores all text files with Unix-style line endings (a single linefeed character with no carriage-return character). To help in this effort, </tt><code>ctanify</code> automatically replaces non-Unix-style line endings. The preceding merely message notifies the user that he should not be alarmed to see a different size for <i>filename</i> in the tarball versus the original <i>filename</i> on disk (which <code>ctanify</code> never modifies). If there&#8217;s a good reason to preserve the original line endings (and there rarely is), the <code>--no-unixify</code> option can be used to prevent <code>ctanify</code> from altering any files when storing them in the tarball.</dd>
 <dt>&quot;Excluding filename<tt> (use --no-skip to force inclusion)&quot;</dt>
-<dd> </tt><code>ctanify</code> normally ignores files&#8212;even when specified explicitly on the command line&#8212;that CTAN prefers not receiving. These include files whose names start with &quot;<i>.</i>&#8220; (Unix hidden files), end in &#8221;<i>~</i>&quot; (Emacs automatic backups), or that come from a <i></i><i>CVS</i><i></i> or <i>.svn</i> directory (version-control metadata files). If there&#8217;s a good reason to submit such files to CTAN (and there rarely is), the <code>&#8211;no-skip</code> option can be used to prevent <code>ctanify</code> from ignoring them.</dd>
+<dd> </tt><code>ctanify</code> normally ignores files&#8212;even when specified explicitly on the command line&#8212;that CTAN prefers not receiving. These include files whose names start with &quot;<i>.</i>&#8220; (Unix hidden files), end in &#8221;<i>~</i>&quot; (Emacs automatic backups), or that come from a <i></i><i>CVS</i><i></i> or <i>.svn</i> directory (version-control metadata files). If there&#8217;s a good reason to submit such files to CTAN (and there rarely is), the <code>--no-skip</code> option can be used to prevent <code>ctanify</code> from ignoring them.</dd>
 <dt>&quot;CTAN prefers having only PDF documentation (re: filename<tt>)&quot;</dt>
 <dd> Because of the popularity of the </tt><tt>PDF</tt><tt> format, </tt><tt>CTAN</tt><tt> wants to have as much documentation as possible distributed in </tt><tt>PDF. </tt><tt> The preceding message asks the user to replace any PostScript or </tt><tt>DVI</tt><tt> documentation with </tt><tt>PDF</tt><tt> if possible. (</tt><code>ctanify</code> will still include PostScript and DVI documentation in the tarball; the preceding message is merely a polite request.)</dd>
 <dt>&quot;Not including filename<tt> in the TDS tree (unknown extension)&quot;</dt>
@@ -106,6 +106,5 @@ description: "ctanify – Prepare a package for upload to CTAN"
 <p> Copyright 2017 Scott Pakin </p>
 <p> This work may be distributed and/or modified under the conditions of the LaTeX Project Public License, either version 1.3c of this license or (at your option) any later version. The latest version of this license is in </p>
 <dl>
-<dt>
-</dt><dd> &lt;<a rel="nofollow" href="http://www.latex-project.org/lppl.txt">http://www.latex-project.org/lppl.txt</a>&gt;</dd></dl>
+<dd> &lt;<a rel="nofollow" href="http://www.latex-project.org/lppl.txt">http://www.latex-project.org/lppl.txt</a>&gt;</dd></dl>
 <p> and version 1.3c or later is part of all distributions of LaTeX version 2008/05/04 or later. </p>

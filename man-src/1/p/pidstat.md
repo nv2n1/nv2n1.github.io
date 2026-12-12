@@ -10,7 +10,7 @@ description: "pidstat – Report statistics for Linux tasks."
 
 <p> pidstat &#8211; Report statistics for Linux tasks.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>pidstat [ -d ] [ -H ] [ -h ] [ -I ] [ -l ] [ -R ] [ -r ] [ -s ] [ -t ] [ -U [</code> <i>username </i><code>] ] [ -u ] [ -V ] [ -v ] [ -w ] [ -C </code><i>comm </i><code>] [ -G </code><i>process_name</i> <code>] [ &#8211;dec={ 0 | 1 | 2 } ] [ &#8211;human ] [ -p { </code><i>pid</i><code>[,&#8230;]</code> <code>| SELF | ALL } ] [ -T { TASK | CHILD | ALL } ] [</code> <i>interval </i><code>[ </code><i>count </i><code>] ] [ -e </code><i>program</i> <i>args </i><code>]</code> </p>
+<p> <code>pidstat [ -d ] [ -H ] [ -h ] [ -I ] [ -l ] [ -R ] [ -r ] [ -s ] [ -t ] [ -U [</code> <i>username </i><code>] ] [ -u ] [ -V ] [ -v ] [ -w ] [ -C </code><i>comm </i><code>] [ -G </code><i>process_name</i> <code>] [ --dec={ 0 | 1 | 2 } ] [ --human ] [ -p { </code><i>pid</i><code>[,&#8230;]</code> <code>| SELF | ALL } ] [ -T { TASK | CHILD | ALL } ] [</code> <i>interval </i><code>[ </code><i>count </i><code>] ] [ -e </code><i>program</i> <i>args </i><code>]</code> </p>
 <h2>DESCRIPTION</h2>
 <p> The <code>pidstat</code> command is used for monitoring individual tasks currently being managed by the Linux kernel. It writes to standard output activities for every task selected with option <code>-p</code> or for every task managed by the Linux kernel if option <code>-p ALL</code> has been used. Not selecting any tasks is equivalent to specifying <code>-p ALL</code> but only active tasks (tasks with non-zero statistics values) will appear in the report. </p>
 <p> The <code>pidstat</code> command can also be used for monitoring the child processes of selected tasks. Read about option <code>-T </code>below. </p>
@@ -41,7 +41,7 @@ description: "pidstat – Report statistics for Linux tasks."
 <dt>Command</dt>
 <dd> The command name of the task.</dd></dl>
 </dl>
-<dt><code>&#8211;dec={ 0 | 1 | 2 }</code></dt>
+<dt><code>--dec={ 0 | 1 | 2 }</code></dt>
 <dd> Specify the number of decimal places to use (0 to 2, default value is 2).</dd>
 <dt><code>-e </code><i>program args</i></dt>
 <dd> Execute <i>program</i> with given arguments <i>args</i> and monitor it with <code>pidstat</code>. <code>pidstat </code>stops when <i>program </i>terminates.</dd>
@@ -51,7 +51,7 @@ description: "pidstat – Report statistics for Linux tasks."
 <dd> Display timestamp in seconds since the epoch.</dd>
 <dt><code>-h</code></dt>
 <dd> Display all activities horizontally on a single line, with no average statistics at the end of the report. This is intended to make it easier to be parsed by other programs.</dd>
-<dt><code>&#8211;human</code></dt>
+<dt><code>--human</code></dt>
 <dd> Print sizes in human readable format (e.g. 1.0k, 1.2M, etc.) The units displayed with this option supersede any other default units (e.g. kilobytes, sectors&#8230;) associated with the metrics.</dd>
 <dt><code>-I</code></dt>
 <dd> In an SMP environment, indicate that tasks CPU usage (as displayed by option <code>-u</code>) should be divided by the total number of processors.</dd>
@@ -100,8 +100,7 @@ description: "pidstat – Report statistics for Linux tasks."
 <dt>Command</dt>
 <dd> The command name of the task.</dd></dl>
 </dl>
-<dt>
-</dt><dd> When reporting global statistics for tasks and all their children, the following values may be displayed:</dd>
+<dd> When reporting global statistics for tasks and all their children, the following values may be displayed:</dd>
 <dl>
 <dl>
 <dt>UID</dt>
@@ -175,8 +174,7 @@ description: "pidstat – Report statistics for Linux tasks."
 <dt>Command</dt>
 <dd> The command name of the task.</dd></dl>
 </dl>
-<dt>
-</dt><dd> When reporting global statistics for tasks and all their children, the following values may be displayed:</dd>
+<dd> When reporting global statistics for tasks and all their children, the following values may be displayed:</dd>
 <dl>
 <dl>
 <dt>UID</dt>

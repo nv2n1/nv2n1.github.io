@@ -13,8 +13,7 @@ description: "nand_opcode_8bits –"
 <h2>Arguments</h2>
 <p><i>command</i></p>
 <dl>
-<dd>
-</dd><dd>opcode to check</dd></dl>
+<dd>opcode to check</dd></dl>
 <h2>Author</h2>
 <p><code>Thomas Gleixner</code> &lt;tglx [at] linutronix.de&gt;</p>
 <dl>

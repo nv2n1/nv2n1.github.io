@@ -14,8 +14,8 @@ description: "glutSetWindowTitle – Request changing the title of the current w
 <p>In openglut.h Ft void Fn glutSetWindowTitle const char* title</p>
 <h2>Parameters</h2>
 <p>Bf Em<br/>
-&nbsp;<wbr>title Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>New window title</p>
+&nbsp;title Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;New window title</p>
 <h2>Description</h2>
 <p>glutSetWindowTitle() requests that the window system change the title of the window. </p>
 <p> Normally a window system displays a title for every top-level window in the system. The initial title is set when you call glutCreateWindow(). By means of this function you can set the titles for your top-level OpenGLUT windows. </p>

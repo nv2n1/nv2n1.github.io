@@ -14,8 +14,7 @@ description: "list_prepare_entry – prepare a pos entry for use in list_for_eac
 <h2>Arguments</h2>
 <p><i>pos</i></p>
 <dl>
-<dd>
-</dd><dd>the type * to use as a start point</dd></dl>
+<dd>the type * to use as a start point</dd></dl>
 <p> <i>head</i></p>
 <dl>
 <dd>the head of the list</dd></dl>

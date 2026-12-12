@@ -18,14 +18,13 @@ void *memalign(size_t alignment, size_t size);
 void *pvalloc(size_t size);</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>posix_memalign</code>(): _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L <code>aligned_alloc</code>(): _ISOC11_SOURCE <code>valloc</code>(): </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Since glibc 2.12:</dt>
 <dd>
 <pre>(_XOPEN_SOURCE&nbsp;&gt;=&nbsp;500) &amp;&amp; !(_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L)
  || /* Glibc since 2.19: */ _DEFAULT_SOURCE
  || /* Glibc versions &lt;= 2.19: */ _SVID_SOURCE || _BSD_SOURCE
-<br></pre>
+<br/></pre>
 </dd><dt>Before glibc 2.12:</dt>
 <dd>_BSD_SOURCE || _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
  (The (nonstandard) header file <i>&lt;malloc.h&gt;</i> also exposes the declaration of <code>valloc</code>(); no feature test macros are required.)</dd></dl>

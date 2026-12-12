@@ -13,8 +13,7 @@ description: "mutex_trylock – try to acquire the mutex, without waiting"
 <h2>Arguments</h2>
 <p><i>lock</i></p>
 <dl>
-<dd>
-</dd><dd>the mutex to be acquired</dd></dl>
+<dd>the mutex to be acquired</dd></dl>
 <h2>Description</h2>
 <p>Try to acquire the mutex atomically. Returns 1 if the mutex has been acquired successfully, and 0 on contention.</p>
 <h2>Note</h2>

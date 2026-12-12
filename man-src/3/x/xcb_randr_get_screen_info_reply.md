@@ -30,7 +30,7 @@ xcb_randr_get_screen_info_cookie_t xcb_randr_get_screen_info(xcb_connection_t *c
 } <code>xcb_randr_get_screen_info_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_randr_get_screen_info_reply_t *<code>xcb_randr_get_screen_info_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_randr_get_screen_info_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_randr_get_screen_info_reply_t *<code>xcb_randr_get_screen_info_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_randr_get_screen_info_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>xcb_randr_screen_size_t *<code>xcb_randr_get_screen_info_sizes</code>(const xcb_randr_get_screen_info_request_t *<i>reply</i>);</dd>

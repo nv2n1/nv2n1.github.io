@@ -4,6 +4,7 @@ name: "stdtype_infoname"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtype_infoname/"
+description: "std::type_info::name - std::type_info::name"
 ---
 
 std::type_info::name - std::type_info::name
@@ -48,11 +49,11 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;4Base 
-&nbsp;<wbr>&nbsp;7Derived
+&nbsp;&nbsp;4Base 
+&nbsp;&nbsp;7Derived
 
 <h2>See also</h2>
 
 hash_code returns a value which is identical for the same types 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i> 
 <i>(C++11)</i> 

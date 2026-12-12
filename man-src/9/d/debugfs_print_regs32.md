@@ -4,6 +4,7 @@ name: "debugfs_print_regs32"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-debugfs_print_regs32/"
+description: "debugfs_print_regs32 - use seq_print to describe a set of registers"
 ---
 
 debugfs_print_regs32 - use seq_print to describe a set of registers
@@ -15,7 +16,7 @@ debugfs_print_regs32 - use seq_print to describe a set of registers
 <h2>Arguments</h2>
 
 <i>s</i>
-<dl><dd></dd><dd>the seq_file structure being used to generate output</dd></dl>
+<dl><dd>the seq_file structure being used to generate output</dd></dl>
  
 
  <i>regs</i>

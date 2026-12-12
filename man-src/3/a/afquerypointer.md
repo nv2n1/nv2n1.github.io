@@ -4,6 +4,7 @@ name: "afquerypointer"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-afquerypointer/"
+description: "afQuery, afQueryLong, afQueryDouble, afQueryPointer - query the capabilities of the Audio File Library"
 ---
 
 afQuery, afQueryLong, afQueryDouble, afQueryPointer - query the capabilities of the Audio File Library 

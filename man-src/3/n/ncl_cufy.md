@@ -4,6 +4,7 @@ name: "ncl_cufy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cufy/"
+description: "CUFY - Converts from user coordinates to fractional coordinates."
 ---
 
 CUFY - Converts from user coordinates to fractional coordinates.

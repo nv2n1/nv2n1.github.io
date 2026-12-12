@@ -5,6 +5,7 @@ name: "abrt-action-perform-ccpp-analysis"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-action-perform-ccpp-analysis/"
+description: "abrt-action-perform-ccpp-analysis - Allows users to select acceptable way of core dump analysis"
 ---
 
 abrt-action-perform-ccpp-analysis - Allows users to select acceptable way of core dump analysis 
@@ -28,8 +29,7 @@ abrt-action-perform-ccpp-analysis - Allows users to select acceptable way of cor
  <i>abrt-action-perform-ccpp-analysis</i> is used in the analyze step when processing C/C++ crashes 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 EVENT=analyze_CCpp analyzer=CCpp
     abrt-action-perform-ccpp-analysis
 </pre></dd></dl>
@@ -40,19 +40,16 @@ EVENT=analyze_CCpp analyzer=CCpp
 
  -d, --problem-dir PROBLEM_DIR
 <dl>
-<dt>
-</dt><dd> Problem directory [Default: current directory]</dd></dl>
+<dd> Problem directory [Default: current directory]</dd></dl>
  
 
  -h, --help
 <dl>
-<dt>
-</dt><dd> Show help message</dd></dl>
+<dd> Show help message</dd></dl>
 
 <h2>AUTHORS</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

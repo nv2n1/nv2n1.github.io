@@ -4,6 +4,7 @@ name: "skb_dst_set_noref"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_dst_set_noref/"
+description: "skb_dst_set_noref - sets skb dst, hopefully, without taking reference"
 ---
 
 skb_dst_set_noref - sets skb dst, hopefully, without taking reference
@@ -15,7 +16,7 @@ skb_dst_set_noref - sets skb dst, hopefully, without taking reference
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer</dd></dl>
+<dl><dd>buffer</dd></dl>
  
 
  <i>dst</i>

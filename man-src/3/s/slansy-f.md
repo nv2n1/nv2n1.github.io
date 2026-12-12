@@ -36,7 +36,7 @@ description: "slansy.f –"
  normI denotes the infinity norm of a matrix (maximum row sum) and
  normF denotes the Frobenius norm of a matrix (square root of sum of
  squares). Note that max(abs(A(i,j))) is not a consistent matrix norm.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>NORM</i> </dd>
@@ -69,7 +69,7 @@ description: "slansy.f –"
 <pre> WORK is REAL array, dimension (MAX(1,LWORK)),
  where LWORK &gt;= N when NORM = 'I' or '1' or 'O'; otherwise,
  WORK is not referenced.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

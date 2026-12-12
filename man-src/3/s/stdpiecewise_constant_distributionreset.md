@@ -4,6 +4,7 @@ name: "stdpiecewise_constant_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpiecewise_constant_distributionreset/"
+description: "std::piecewise_constant_distribution<RealType>::reset - std::piecewise_constant_distribution<RealType>::reset"
 ---
 
 std::piecewise_constant_distribution&lt;RealType&gt;::reset - std::piecewise_constant_distribution&lt;RealType&gt;::reset

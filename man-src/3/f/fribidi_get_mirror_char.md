@@ -5,6 +5,7 @@ name: "fribidi_get_mirror_char"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fribidi_get_mirror_char/"
+description: "fribidi_get_mirror_char - get mirrored character"
 ---
 
 fribidi_get_mirror_char - get mirrored character 
@@ -15,9 +16,9 @@ fribidi_get_mirror_char - get mirrored character
 
  extern fribidi_boolean fribidi_get_mirror_char 
  ( 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>FriBidiChar ch,
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>FriBidiChar ch,
  
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>FriBidiChar *mirrored_ch
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>FriBidiChar *mirrored_ch
  
  ); </b>
 

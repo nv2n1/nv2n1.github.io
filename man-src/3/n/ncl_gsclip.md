@@ -4,6 +4,7 @@ name: "ncl_gsclip"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gsclip/"
+description: "GSCLIP (Set clipping indicator) - controls whether data are displayed outside the boundaries of the world coordinate window of the current normalization..."
 ---
 
 GSCLIP (Set clipping indicator) - controls whether data are displayed outside the boundaries of the world coordinate window of the current normalization transformation.
@@ -13,7 +14,7 @@ GSCLIP (Set clipping indicator) - controls whether data are displayed outside th
  void gset_clip_ind(Gclip_ind clip_ind);
 <h2>Description</h2><dl COMPACT><dt>ICLIP
 </dt><dd>(Integer, Input) - A flag to turn clipping on or off.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>0
+</dd><dl COMPACT><dl COMPACT><dt>0
 </dt><dd>Clipping is off. Data outside of the window will be plotted.
 </dd><dt>1
 </dt><dd>Clipping is on. Data outside of the window will not be plotted. This is the default.</dd></dl></dl>

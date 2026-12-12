@@ -22,20 +22,16 @@ description: "qtchooser – a wrapper used to select between Qt development bina
 <p> The options which apply to the <code>qtchooser</code> command are: </p>
 <p> <code>-list-versions</code></p>
 <dl>
-<dt>
-</dt><dd> Lists available Qt versions from the configuration files</dd></dl>
+<dd> Lists available Qt versions from the configuration files</dd></dl>
 <p> <code>-print-env</code></p>
 <dl>
-<dt>
-</dt><dd> Prints environment information</dd></dl>
+<dd> Prints environment information</dd></dl>
 <p> <code>-qt=</code><i>version</i></p>
 <dl>
-<dt>
-</dt><dd> Selects <i>version</i> as the Qt version to be used</dd></dl>
+<dd> Selects <i>version</i> as the Qt version to be used</dd></dl>
 <p> <code>-run-tool=</code><i>tool</i></p>
 <dl>
-<dt>
-</dt><dd> Runs the selected <i>tool</i>.</dd></dl>
+<dd> Runs the selected <i>tool</i>.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><code>QTCHOOSER_NO_GLOBAL_DIR</code></dt>
@@ -43,8 +39,7 @@ description: "qtchooser – a wrapper used to select between Qt development bina
 <dt><code>QT_SELECT</code></dt>
 <dd> Same as <code>-qt=</code><i>version</i>. If set, the selected configuration is used and binaries symlinked to qtchooser will be executed without additional parameters.</dd>
 <dt><code>XDG_CONFIG_HOME</code></dt>
-<dd>
-</dd><dt><code>XDG_CONFIG_DIRS</code></dt>
+<dt><code>XDG_CONFIG_DIRS</code></dt>
 <dd> Used as specified in &lt;<code><a rel="nofollow" href="http://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html">http://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html</a></code>&gt;</dd></dl>
 <h2>FILES</h2>
 <dl>

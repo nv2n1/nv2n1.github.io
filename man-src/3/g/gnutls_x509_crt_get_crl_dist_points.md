@@ -30,7 +30,7 @@ description: "gnutls_x509_crt_get_crl_dist_points – API function"
 <p> This function retrieves the CRL distribution points (2.5.29.31), contained in the given certificate in the X509v3 Certificate Extensions.</p>
 <h2>RETURNS</h2>
 <p> <code>GNUTLS_E_SHORT_MEMORY_BUFFER</code> and updates <i>ret_size</i> if<br/>
-&nbsp;<wbr><i>ret_size</i>&nbsp;<wbr>is not enough to hold the distribution point, or the type of the distribution point if everything was ok. The type is one of the enumerated <code>gnutls_x509_subject_alt_name_t</code>. If the certificate does not have an Alternative name with the specified sequence number then <code>GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE</code> is returned.</p>
+&nbsp;<i>ret_size</i>&nbsp;is not enough to hold the distribution point, or the type of the distribution point if everything was ok. The type is one of the enumerated <code>gnutls_x509_subject_alt_name_t</code>. If the certificate does not have an Alternative name with the specified sequence number then <code>GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE</code> is returned.</p>
 <h2>REPORTING BUGS</h2>
 <p> Report bugs to &lt;bugs [at] gnutls.org&gt;.<br/>
  Home page: <a rel="nofollow" href="http://www.gnutls.org">http://www.gnutls.org</a> </p>

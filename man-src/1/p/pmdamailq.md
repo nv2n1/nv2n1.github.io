@@ -19,8 +19,7 @@ description: "pmdamailq – mail queue performance metrics domain agent (PMDA)"
 <dt><code>-b</code></dt>
 <dd> The <i>binlist</i> argument specifies a list of delay thresholds used to &#8220;bin&#8221; the entries in the queue into a a histogram based on how long the entry has been in the mail queue. The default thresholds are: 1 hour, 4 hours, 8 hours, 1 day, 3 days and 7 days. The entries in <i>binlist</i> are comma separated time intervals, using the syntax described in <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1) for an update or reporting interval, e.g. the default list could be specified using the value <code>1hr,4hrs,8hrs,1day,3days,7days</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Values in <i>binlist</i> are assumed to be in ascending order, and mail items in the queue less than the first threshold are binned into a special bin labeled &#8220;recent&#8221;.</dd></dl>
 <dt><code>-d</code></dt>
 <dd> It is absolutely crucial that the performance metrics <i>domain</i> number specified here is unique and consistent. That is, <i>domain</i> should be different for every PMDA on the one host, and the same <i>domain</i> number should be used for the same PMDA on all hosts.</dd>

@@ -13,8 +13,7 @@ description: "pci_find_ext_capability – Find an extended capability"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>PCI device to query</dd></dl>
+<dd>PCI device to query</dd></dl>
 <p> <i>cap</i></p>
 <dl>
 <dd>capability code</dd></dl>

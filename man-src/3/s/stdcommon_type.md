@@ -4,6 +4,7 @@ name: "stdcommon_type"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcommon_type/"
+description: "std::common_type - std::common_type"
 ---
 
 std::common_type - std::common_type
@@ -22,8 +23,8 @@ if not, there is no member type.
       * Otherwise, if there is a user specialization for std::common_type&lt;T1, T2&gt;, that specialization is used;
 *Otherwise, if std::decay&lt;decltype(false ? std::declval&lt;T1&gt;() : std::declval&lt;T2&gt;())&gt;::type is a valid type, the member type denotes that type;
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* Otherwise, if std::decay&lt;decltype(false ? std::declval&lt;const T1 &amp;&gt;() : std::declval&lt;const T2 &amp;&gt;())&gt;::type is a valid type, the member type denotes that type; <i>(since C++20)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* Otherwise, there is no member type. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Otherwise, if std::decay&lt;decltype(false ? std::declval&lt;const T1 &amp;&gt;() : std::declval&lt;const T2 &amp;&gt;())&gt;::type is a valid type, the member type denotes that type; <i>(since C++20)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Otherwise, there is no member type. 
 * If sizeof...(T) is greater than two (i.e., T... consists of the types T1, T2, R...), then if std::common_type&lt;T1, T2&gt;::type exists, the member type denotes std::common_type&lt;std::common_type&lt;T1, T2&gt;::type, R...&gt;::type if such a type exists. In all other cases, there is no member type. 
 The types in the parameter pack T shall each be a complete type, (possibly cv-qualified) void, or an array of unknown bound. Otherwise, the behavior is undefined. 
 If an instantiation of a template above depends, directly or indirectly, on an incomplete type, and that instantiation could yield a different result if that type were hypothetically completed, the behavior is undefined. 
@@ -53,71 +54,71 @@ Note that the behavior of a program that adds a specialization to any other temp
 The following specializations are already provided by the standard library: 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;specializes the std::common_type trait 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specializes the std::common_type trait 
 std::common_type&lt;std::chrono::duration&gt; <i>(class template specialization)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;specializes the std::common_type trait 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specializes the std::common_type trait 
 std::common_type&lt;std::chrono::time_point&gt; <i>(class template specialization)</i>
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;// primary template (used for zero types) 
-&nbsp;<wbr>&nbsp;template &lt;class ...T&gt; 
-&nbsp;<wbr>&nbsp;struct common_type {}; 
+&nbsp;&nbsp;// primary template (used for zero types) 
+&nbsp;&nbsp;template &lt;class ...T&gt; 
+&nbsp;&nbsp;struct common_type {}; 
 
  
-&nbsp;<wbr>&nbsp;//////// one type 
-&nbsp;<wbr>&nbsp;template &lt;class T&gt; 
-&nbsp;<wbr>&nbsp;struct common_type&lt;T&gt; : common_type&lt;T, T&gt; {}; 
+&nbsp;&nbsp;//////// one type 
+&nbsp;&nbsp;template &lt;class T&gt; 
+&nbsp;&nbsp;struct common_type&lt;T&gt; : common_type&lt;T, T&gt; {}; 
 
  
-&nbsp;<wbr>&nbsp;//////// two types 
+&nbsp;&nbsp;//////// two types 
 
  
-&nbsp;<wbr>&nbsp;// default implementation for two types 
-&nbsp;<wbr>&nbsp;template&lt;class T1, class T2&gt; 
-&nbsp;<wbr>&nbsp;using cond_t = decltype(false ? std::declval&lt;T1&gt;() : std::declval&lt;T2&gt;()); 
+&nbsp;&nbsp;// default implementation for two types 
+&nbsp;&nbsp;template&lt;class T1, class T2&gt; 
+&nbsp;&nbsp;using cond_t = decltype(false ? std::declval&lt;T1&gt;() : std::declval&lt;T2&gt;()); 
 
  
-&nbsp;<wbr>&nbsp;template&lt;class T1, class T2, class=void&gt; 
-&nbsp;<wbr>&nbsp;struct common_type_2_default {}; 
+&nbsp;&nbsp;template&lt;class T1, class T2, class=void&gt; 
+&nbsp;&nbsp;struct common_type_2_default {}; 
 
  
-&nbsp;<wbr>&nbsp;template&lt;class T1, class T2&gt; 
-&nbsp;<wbr>&nbsp;struct common_type_2_default&lt;T1, T2, std::void_t&lt;cond_t&lt;T1, T2&gt;&gt;&gt; { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using type = std::decay_t&lt;cond_t&lt;T1, T2&gt;&gt;; 
-&nbsp;<wbr>&nbsp;}; 
+&nbsp;&nbsp;template&lt;class T1, class T2&gt; 
+&nbsp;&nbsp;struct common_type_2_default&lt;T1, T2, std::void_t&lt;cond_t&lt;T1, T2&gt;&gt;&gt; { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;using type = std::decay_t&lt;cond_t&lt;T1, T2&gt;&gt;; 
+&nbsp;&nbsp;}; 
 
  
-&nbsp;<wbr>&nbsp;// dispatcher to decay the type before applying specializations 
-&nbsp;<wbr>&nbsp;template&lt;class T1, class T2, class D1 = std::decay_t&lt;T1&gt;, class D2=std::decay_t&lt;T2&gt;&gt; 
-&nbsp;<wbr>&nbsp;struct common_type_2_impl : common_type&lt;D1, D2&gt; {}; 
+&nbsp;&nbsp;// dispatcher to decay the type before applying specializations 
+&nbsp;&nbsp;template&lt;class T1, class T2, class D1 = std::decay_t&lt;T1&gt;, class D2=std::decay_t&lt;T2&gt;&gt; 
+&nbsp;&nbsp;struct common_type_2_impl : common_type&lt;D1, D2&gt; {}; 
 
  
-&nbsp;<wbr>&nbsp;template&lt;class D1, class D2&gt; 
-&nbsp;<wbr>&nbsp;struct common_type_2_impl&lt;D1, D2, D1, D2&gt; : common_type_2_default&lt;D1, D2&gt; {}; 
+&nbsp;&nbsp;template&lt;class D1, class D2&gt; 
+&nbsp;&nbsp;struct common_type_2_impl&lt;D1, D2, D1, D2&gt; : common_type_2_default&lt;D1, D2&gt; {}; 
 
  
-&nbsp;<wbr>&nbsp;template &lt;class T1, class T2&gt; 
-&nbsp;<wbr>&nbsp;struct common_type&lt;T1, T2&gt; : common_type_2_impl&lt;T1, T2&gt; { }; 
+&nbsp;&nbsp;template &lt;class T1, class T2&gt; 
+&nbsp;&nbsp;struct common_type&lt;T1, T2&gt; : common_type_2_impl&lt;T1, T2&gt; { }; 
 
  
-&nbsp;<wbr>&nbsp;//////// 3+ types 
+&nbsp;&nbsp;//////// 3+ types 
 
  
-&nbsp;<wbr>&nbsp;template&lt;class AlwaysVoid, class T1, class T2, class...R&gt; 
-&nbsp;<wbr>&nbsp;struct common_type_multi_impl { }; 
+&nbsp;&nbsp;template&lt;class AlwaysVoid, class T1, class T2, class...R&gt; 
+&nbsp;&nbsp;struct common_type_multi_impl { }; 
 
  
-&nbsp;<wbr>&nbsp;template&lt; class T1, class T2, class...R&gt; 
-&nbsp;<wbr>&nbsp;struct common_type_multi_impl&lt;std::void_t&lt;common_type_t&lt;T1, T2&gt;&gt;, T1, T2, R...&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: common_type&lt;common_type_t&lt;T1, T2&gt;, R...&gt; { }; 
+&nbsp;&nbsp;template&lt; class T1, class T2, class...R&gt; 
+&nbsp;&nbsp;struct common_type_multi_impl&lt;std::void_t&lt;common_type_t&lt;T1, T2&gt;&gt;, T1, T2, R...&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: common_type&lt;common_type_t&lt;T1, T2&gt;, R...&gt; { }; 
 
  
 
  
-&nbsp;<wbr>&nbsp;template &lt;class T1, class T2, class... R&gt; 
-&nbsp;<wbr>&nbsp;struct common_type&lt;T1, T2, R...&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: common_type_multi_impl&lt;void, T1, T2, R...&gt; { };
+&nbsp;&nbsp;template &lt;class T1, class T2, class... R&gt; 
+&nbsp;&nbsp;struct common_type&lt;T1, T2, R...&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: common_type_multi_impl&lt;void, T1, T2, R...&gt; { };
 
 <h2>Notes</h2>
 
@@ -155,7 +156,7 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;i1i2: 3 
-&nbsp;<wbr>&nbsp;i1d2: 4.5 
-&nbsp;<wbr>&nbsp;d1i2: 4.3 
-&nbsp;<wbr>&nbsp;d1d2: 5.8
+&nbsp;&nbsp;i1i2: 3 
+&nbsp;&nbsp;i1d2: 4.5 
+&nbsp;&nbsp;d1i2: 4.3 
+&nbsp;&nbsp;d1d2: 5.8

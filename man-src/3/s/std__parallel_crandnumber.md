@@ -4,6 +4,7 @@ name: "std__parallel_crandnumber"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std__parallel_crandnumber/"
+description: "std::__parallel::_CRandNumber< _MustBeInt > -"
 ---
 
 std::__parallel::_CRandNumber&lt; _MustBeInt &gt; -

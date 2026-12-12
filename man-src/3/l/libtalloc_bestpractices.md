@@ -115,4 +115,4 @@ errno_t handle_request(TALLOC_CTX mem_ctx)
     /* ... */
 }
 </code></pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

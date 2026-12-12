@@ -13,8 +13,7 @@ description: "handle_simple_irq – Simple and software-decoded IRQs."
 <h2>Arguments</h2>
 <p><i>desc</i></p>
 <dl>
-<dd>
-</dd><dd>the interrupt description structure for this irq</dd></dl>
+<dd>the interrupt description structure for this irq</dd></dl>
 <h2>Description</h2>
 <p>Simple interrupts are either sent from a demultiplexing interrupt handler or come from hardware, where no interrupt hardware control is necessary.</p>
 <h2>Note</h2>

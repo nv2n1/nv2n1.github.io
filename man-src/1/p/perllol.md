@@ -5,6 +5,7 @@ name: "perllol"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perllol/"
+description: "perllol - Manipulating Arrays of Arrays in Perl"
 ---
 
 perllol - Manipulating Arrays of Arrays in Perl 

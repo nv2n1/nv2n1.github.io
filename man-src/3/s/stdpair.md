@@ -4,6 +4,7 @@ name: "stdpair"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpair/"
+description: "std::pair<T1,T2>::swap - std::pair<T1,T2>::swap"
 ---
 
 std::pair&lt;T1,T2&gt;::swap - std::pair&lt;T1,T2&gt;::swap
@@ -54,7 +55,7 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;(10, test) 
+&nbsp;&nbsp;(10, test) 
 
  
 
@@ -70,5 +71,5 @@ LWG_2456 C++11 the noexcept specification is ill-formed made to work
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps the values of two objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps the values of two objects 
 swap <i>(function template)</i> 

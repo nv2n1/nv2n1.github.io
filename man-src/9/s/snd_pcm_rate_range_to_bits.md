@@ -4,6 +4,7 @@ name: "snd_pcm_rate_range_to_bits"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_rate_range_to_bits/"
+description: "snd_pcm_rate_range_to_bits - converts rate range to SNDRV_PCM_RATE_xxx bit"
 ---
 
 snd_pcm_rate_range_to_bits - converts rate range to SNDRV_PCM_RATE_xxx bit
@@ -15,7 +16,7 @@ snd_pcm_rate_range_to_bits - converts rate range to SNDRV_PCM_RATE_xxx bit
 <h2>Arguments</h2>
 
 <i>rate_min</i>
-<dl><dd></dd><dd>the minimum sample rate</dd></dl>
+<dl><dd>the minimum sample rate</dd></dl>
  
 
  <i>rate_max</i>

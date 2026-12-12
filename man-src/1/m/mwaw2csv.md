@@ -29,14 +29,11 @@ description: "mwaw2csv – convert Mac spreadsheet into CSV"
 <dd> Sets the time format: default &quot;%H:%M:%S&quot;</dd>
 <dt> <code>-o</code> file.csv: Defines the ouput file</dt>
 <dt><code>-v</code>:</dt>
-<dd>
-</dd><dd>Output mwaw2csv version</dd></dl>
+<dd>Output mwaw2csv version</dd></dl>
 <h3>Example:</h3>
 <dl>
-<dt>
-</dt><dd> mwaw2cvs <code>-d</code>, <code>-D</code>&quot;%d/%m/%y&quot; file : Converts a file using french locale</dd></dl>
+<dd> mwaw2cvs <code>-d</code>, <code>-D</code>&quot;%d/%m/%y&quot; file : Converts a file using french locale</dd></dl>
 <h3>Note:</h3>
 <dl>
-<dt>
-</dt><dd> If <code>-F</code> is present, the formula are generated which english names </dd>
+<dd> If <code>-F</code> is present, the formula are generated which english names </dd>
 </dl>

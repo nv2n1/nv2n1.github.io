@@ -21,8 +21,7 @@ description: "gtklpq – manage print queues via CUPS"
 <p> <code>GtkLPQ</code> is an graphical frontend for <i>CUPS</i>, the Common UNIX Printing System.<br/>
  It is used to manage CUPS-Printqueues. </p>
 <dl>
-<dt>
-</dt><dd> GtkLPQ<br/>
+<dd> GtkLPQ<br/>
  Graphical Frontend</dd>
 <dt>lpq</dt>
 <dd>
@@ -36,8 +35,7 @@ description: "gtklpq – manage print queues via CUPS"
 <dt>reject/accept</dt>
 <dd>
  Reject/Accept printjobs for this printer</dd>
-<dt>
-</dt><dd> <code>GtkLPQ</code> is part of the <code>GtkLP</code>-package.</dd></dl>
+<dd> <code>GtkLPQ</code> is part of the <code>GtkLP</code>-package.</dd></dl>
 <h2>OPTIONS</h2>
 <p> The following options are recognized by <code>gtklpq</code>:</p>
 <dl>
@@ -77,28 +75,23 @@ description: "gtklpq – manage print queues via CUPS"
 <dt>-E</dt>
 <dd>
  Forces encryption when connecting to the server.</dd>
-<dt>
-</dt><dd>
+<dd>
  If called as lpq, the following options differ from GtkLPQ`s options:</dd>
 <dt>-X</dt>
 <dd>
  Force X-Mode, even if GTKLP_FORCEX is not set to 1</dd>
-<dt>
-</dt><dd> If called as lprm, the following options differ from GtkLPQ`s options:</dd>
+<dd> If called as lprm, the following options differ from GtkLPQ`s options:</dd>
 <dt>&#8211;</dt>
 <dd>
  Cancel all jobs</dd>
-<dt>
-</dt><dd> Without any given jobs, lprm removes the current job.</dd>
-<dt>
-</dt><dd> If called as disable, the following options differ from GtkLPQ`s options:</dd>
+<dd> Without any given jobs, lprm removes the current job.</dd>
+<dd> If called as disable, the following options differ from GtkLPQ`s options:</dd>
 <dt>-c</dt>
 <dd>
  Cancel all jobs</dd>
 <dt>-r reason</dt>
 <dd> Give an reason, why you do so </dd>
-<dt>
-</dt><dd> If called as reject, the following options differ from GtkLPQ`s options:</dd>
+<dd> If called as reject, the following options differ from GtkLPQ`s options:</dd>
 <dt>-r reason</dt>
 <dd> Give an reason, why you do so</dd></dl>
 <h2>PATHS</h2>

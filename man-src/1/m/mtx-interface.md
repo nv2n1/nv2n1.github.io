@@ -10,42 +10,42 @@ description: "mtx-interface – ConTeXt Interface Related Goodies"
 
 <p>&nbsp;mtx-interface &#8211; ConTeXt Interface Related Goodies </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script interface [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script interface [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>ConTeXt Interface Related Goodies</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;interfaces</code></dt>
+<dt><code>--interfaces</code></dt>
 <dd> generate context mkii interface files</dd>
-<dt><code>&#8211;context</code></dt>
+<dt><code>--context</code></dt>
 <dd> equals &#8211;interfaces &#8211;messages &#8211;languages</dd>
-<dt><code>&#8211;scite</code></dt>
+<dt><code>--scite</code></dt>
 <dd> generate scite interface</dd>
-<dt><code>&#8211;bbedit</code></dt>
+<dt><code>--bbedit</code></dt>
 <dd> generate bbedit interface files</dd>
-<dt><code>&#8211;jedit</code></dt>
+<dt><code>--jedit</code></dt>
 <dd> generate jedit interface files</dd>
-<dt><code>&#8211;textpad</code></dt>
+<dt><code>--textpad</code></dt>
 <dd> generate textpad interface files</dd>
-<dt><code>&#8211;text</code></dt>
+<dt><code>--text</code></dt>
 <dd> create text files for commands and environments</dd>
-<dt><code>&#8211;raw</code></dt>
+<dt><code>--raw</code></dt>
 <dd> report commands to the console</dd>
-<dt><code>&#8211;check</code></dt>
+<dt><code>--check</code></dt>
 <dd> generate check file</dd>
-<dt><code>&#8211;meaning</code></dt>
+<dt><code>--meaning</code></dt>
 <dd> report the mening of commands</dd>
-<dt><code>&#8211;tokens</code></dt>
+<dt><code>--tokens</code></dt>
 <dd> show the internal representation of commands</dd>
-<dt><code>&#8211;toutf</code></dt>
+<dt><code>--toutf</code></dt>
 <dd> replace named characters by utf</dd>
-<dt><code>&#8211;preprocess</code></dt>
+<dt><code>--preprocess</code></dt>
 <dd> preprocess mkvi files to tex files [force,suffix]</dd>
-<dt><code>&#8211;suffix</code></dt>
+<dt><code>--suffix</code></dt>
 <dd> use given suffix for output files</dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd> force action even when in doubt</dd>
-<dt><code>&#8211;pattern</code></dt>
+<dt><code>--pattern</code></dt>
 <dd> a pattern for meaning lookups</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

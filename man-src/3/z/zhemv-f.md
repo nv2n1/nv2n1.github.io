@@ -21,7 +21,7 @@ description: "zhemv.f –"
  y := alpha*A*x + beta*y,
  where alpha and beta are scalars, x and y are n element vectors and
  A is an n by n hermitian matrix.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -80,7 +80,7 @@ description: "zhemv.f –"
 <pre> INCY is INTEGER
  On entry, INCY specifies the increment for the elements of
  Y. INCY must not be zero.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -100,7 +100,7 @@ description: "zhemv.f –"
  Jeremy Du Croz, Nag Central Office.
  Sven Hammarling, Nag Central Office.
  Richard Hanson, Sandia National Labs.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 155 of file zhemv.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

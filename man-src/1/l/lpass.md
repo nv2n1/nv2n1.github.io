@@ -16,8 +16,7 @@ lpass[--version, -v | --help, -h] lpass&lt;subcommand&gt;[&lt;args&gt;]
 <h2>DESCRIPTION</h2>
 <p> <i>lpass</i> is a simple command line interface to LastPass. It is comprised of several subcommands: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 lpass login[--trust][--plaintext - key[--force, -f]][--color = auto | never | always] USERNAME
         lpass logout[--force, -f][--color = auto | never | always] lpass passwd
@@ -41,8 +40,7 @@ lpass login[--trust][--plaintext - key[--force, -f]][--color = auto | never | al
 <p> If available, the <code>pinentry</code> program, part of <code><a href="/docs/linux/man/1-gpg2/">gpg2</a></code>(1), may be used for inputting passwords if it is installed. If unavailable, or if the <i>LPASS_DISABLE_PINENTRY</i> environment variable is set to 1, passwords will be read from standard input and a prompt will be displayed on standard error. </p>
 <p> The program used for inputting passwords may also be configured by setting the <i>LPASS_ASKPASS` environment variable. &#8216;LPASS_ASKPASS</i> is expected to be a binary that produces a prompt using its first command-line argument, and outputs the entered password to standard out. ssh-askpass implements this protocol, as does the following shell script: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 #!/bin/bash
 echo -n &quot;$*: &quot; &gt;/dev/stderr
@@ -74,8 +72,7 @@ echo $answer
 <h3>Configuration</h3>
 <p> All configuration may be specified via environment variables. Alternatively, a set of environment variable overrides may be specified in <i>~/.lpass/env</i> in the form of: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 VARIABLE1=VALUE1
 VARIABLE2=VALUE2
@@ -85,23 +82,16 @@ VARIABLE2=VALUE2
 <h2>ENVIRONMENT VARIABLES</h2>
 <p> The following environment variables may be used for configuration as described in the section above: </p>
 <dl>
-<dt>
-</dt><dd> &bull; <i>LPASS_HOME</i></dd></dl>
+<dd> &bull; <i>LPASS_HOME</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <i>LPASS_AUTO_SYNC_TIME</i></dd></dl>
+<dd> &bull; <i>LPASS_AUTO_SYNC_TIME</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <i>LPASS_AGENT_TIMEOUT</i></dd></dl>
+<dd> &bull; <i>LPASS_AGENT_TIMEOUT</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <i>LPASS_AGENT_DISABLE</i></dd></dl>
+<dd> &bull; <i>LPASS_AGENT_DISABLE</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <i>LPASS_DISABLE_PINENTRY</i></dd></dl>
+<dd> &bull; <i>LPASS_DISABLE_PINENTRY</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <i>LPASS_ASKPASS</i></dd></dl>
+<dd> &bull; <i>LPASS_ASKPASS</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <i>LPASS_CLIPBOARD_COMMAND</i></dd></dl>
+<dd> &bull; <i>LPASS_CLIPBOARD_COMMAND</i></dd></dl>

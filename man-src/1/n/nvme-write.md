@@ -5,6 +5,7 @@ name: "nvme-write"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-write/"
+description: "nvme-write - Send an NVMe write command, provide results"
 ---
 
 nvme-write - Send an NVMe write command, provide results 
@@ -41,14 +42,12 @@ nvme - write&lt;device&gt;[--start - block = &lt;slba&gt; | -s&lt;slba&gt;]
 
  --start-block=&lt;slba&gt;, -s &lt;slba&gt;
 <dl>
-<dt>
-</dt><dd> Start block.</dd></dl>
+<dd> Start block.</dd></dl>
  
 
  --latency, -t
 <dl>
-<dt>
-</dt><dd> Print out the latency the IOCTL took (in us).</dd></dl>
+<dd> Print out the latency the IOCTL took (in us).</dd></dl>
 
 <h2>EXAMPLES</h2>
 

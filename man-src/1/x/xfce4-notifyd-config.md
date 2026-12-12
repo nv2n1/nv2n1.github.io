@@ -11,19 +11,19 @@ description: "xfce4-notifyd-config – configuration GUI for xfce4-notifyd"
 <p> xfce4-notifyd-config &#8211; configuration GUI for xfce4-notifyd </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt><code>xfce4-notifyd-config</code> [<code>-?</code>] [<code>-V</code>] [<code>-s</code> <i>SOCKET_ID</i>] [<code>&#8211;display</code>=<i>DISPLAY</i>]</dt>
-<dd></dd></dl>
+<dt><code>xfce4-notifyd-config</code> [<code>-?</code>] [<code>-V</code>] [<code>-s</code> <i>SOCKET_ID</i>] [<code>--display</code>=<i>DISPLAY</i>]</dt>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> <code>xfce4-notifyd-config</code> will launch the configuration GUI for xfce4-notifyd.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Show help</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Display version information</dd>
-<dt><code>-s</code>, <code>&#8211;socket-id</code>=<i>SOCKET_ID</i></dt>
+<dt><code>-s</code>, <code>--socket-id</code>=<i>SOCKET_ID</i></dt>
 <dd> Settings manager socket</dd>
-<dt><code>&#8211;display</code>=<i>DISPLAY</i></dt>
+<dt><code>--display</code>=<i>DISPLAY</i></dt>
 <dd> X display to use</dd></dl>
 <h2>AUTHORS</h2>
 <p> <code>xfce4-notifyd-config</code> was written by Brian Tarricone &lt;bjt23 [at] cornell.edu&gt;.<br/>

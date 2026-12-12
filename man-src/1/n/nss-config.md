@@ -11,44 +11,36 @@ description: "nss-config – Return meta information about nss libraries"
 <p> nss-config &#8211; Return meta information about nss libraries </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>nss-config</code> [<code>&#8211;prefix</code>] [<code>&#8211;exec-prefix</code>] [<code>&#8211;includedir</code>] [<code>&#8211;libs</code>] [<code>&#8211;cflags</code>] [<code>&#8211;libdir</code>] [<code>&#8211;version</code>]</dt></dl>
+<dt> <code>nss-config</code> [<code>--prefix</code>] [<code>--exec-prefix</code>] [<code>--includedir</code>] [<code>--libs</code>] [<code>--cflags</code>] [<code>--libdir</code>] [<code>--version</code>]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>nss-config</code></p>
 <dd>is a shell scrip tool which can be used to obtain gcc options for building client pacakges of nspt.</dd>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;prefix</code></p>
+<p> <code>--prefix</code></p>
 <dl>
-<dt>
-</dt><dd> Returns the top level system directory under which the nss libraries are installed.</dd></dl>
-<p> <code>&#8211;exec-prefix</code></p>
+<dd> Returns the top level system directory under which the nss libraries are installed.</dd></dl>
+<p> <code>--exec-prefix</code></p>
 <dl>
-<dt>
-</dt><dd> returns the top level system directory under which any nss binaries would be installed.</dd></dl>
-<p> <code>&#8211;includedir</code> <i>count</i></p>
+<dd> returns the top level system directory under which any nss binaries would be installed.</dd></dl>
+<p> <code>--includedir</code> <i>count</i></p>
 <dl>
-<dt>
-</dt><dd> returns the path to the directory were the nss libraries are installed.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> returns the path to the directory were the nss libraries are installed.</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> returns the upstream version of nss in the form major_version-minor_version-patch_version.</dd></dl>
-<p> <code>&#8211;libs</code></p>
+<dd> returns the upstream version of nss in the form major_version-minor_version-patch_version.</dd></dl>
+<p> <code>--libs</code></p>
 <dl>
-<dt>
-</dt><dd> returns the compiler linking flags.</dd></dl>
-<p> <code>&#8211;cflags</code></p>
+<dd> returns the compiler linking flags.</dd></dl>
+<p> <code>--cflags</code></p>
 <dl>
-<dt>
-</dt><dd> returns the compiler include flags.</dd></dl>
-<p> <code>&#8211;libdir</code></p>
+<dd> returns the compiler include flags.</dd></dl>
+<p> <code>--libdir</code></p>
 <dl>
-<dt>
-</dt><dd> returns the path to the directory were the nss libraries are installed.</dd></dl>
+<dd> returns the path to the directory were the nss libraries are installed.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> The following example will query for both include path and linkage flags: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         /usr/bin/nss-config --cflags --libs
 </pre>

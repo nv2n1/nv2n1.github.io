@@ -4,6 +4,7 @@ name: "stdrangesequal_to"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrangesequal_to/"
+description: "std::ranges::equal_to - std::ranges::equal_to"
 ---
 
 std::ranges::equal_to - std::ranges::equal_to
@@ -21,7 +22,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if the arguments are equal 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if the arguments are equal 
 operator() <i>(public member function)</i> 
 
  
@@ -73,5 +74,5 @@ Unlike std::equal_to, std::ranges::equal_to requires both == and != to be valid 
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;function object implementing x == y 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function object implementing x == y 
 equal_to <i>(class template)</i> 

@@ -16,7 +16,7 @@ unsigned long long strtoull(const char *nptr, char **endptr,
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>strtoull</code>():</p>
 <dl>
 <dd>_ISOC99_SOURCE ||<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_SVID_SOURCE ||&nbsp;_BSD_SOURCE</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_SVID_SOURCE ||&nbsp;_BSD_SOURCE</dd></dl>
 <h2>Description</h2>
 <p>The <code>strtoul</code>() function converts the initial part of the string in <i>nptr</i> to an <i>unsigned long</i> value according to the given <i>base</i>, which must be between 2 and 36 inclusive, or be the special value 0. </p>
 <p> The string may begin with an arbitrary amount of white space (as determined by <code>isspace</code>(3)) followed by a single optional &#8216;+&#8217; or &#8216;-&#8216; sign. If <i>base</i> is zero or 16, the string may then include a &quot;0x&quot; prefix, and the number will be read in base 16; otherwise, a zero <i>base</i> is taken as 10 (decimal) unless the next character is &#8216;0&#8217;, in which case it is taken as 8 (octal). </p>

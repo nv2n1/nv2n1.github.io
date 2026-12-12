@@ -20,8 +20,7 @@ Request function
 <dt><i>mode</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_PROP_MODE_REPLACE</i></dt>
 <dd>Discard the previous property value and store the new data.</dd>
 <dt><i>XCB_PROP_MODE_PREPEND</i></dt>
@@ -30,7 +29,7 @@ Request function
 <dd>Insert the new data after the beginning of existing data. The <i>format</i> must match existing property value. If the property is undefined, it is treated as defined with the correct type and format with zero-length data.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>window</i></dt>
 <dd>The window whose property you want to change.</dd>
 <dt><i>property</i></dt>

@@ -4,6 +4,7 @@ name: "usb_urb_dir_in"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_urb_dir_in/"
+description: "usb_urb_dir_in - check if an URB describes an IN transfer"
 ---
 
 usb_urb_dir_in - check if an URB describes an IN transfer
@@ -15,7 +16,7 @@ usb_urb_dir_in - check if an URB describes an IN transfer
 <h2>Arguments</h2>
 
 <i>urb</i>
-<dl><dd></dd><dd>URB to be checked</dd></dl>
+<dl><dd>URB to be checked</dd></dl>
 
 <h2>Return</h2>
 

@@ -15,16 +15,16 @@ description: "rmmod – Simple program to remove a module from the Linux Kernel"
 <p><code>rmmod</code></p>
 <dd>is a trivial program to remove a module (when module unloading support is provided) from the kernel. Most users will want to use <code><a href="/docs/linux/man/8-modprobe/">modprobe</a></code>(8) with the <code>-r</code> option instead.</dd>
 <h2>Options</h2>
-<p><code>-v</code>, <code>&#8211;verbose</code></p>
+<p><code>-v</code>, <code>--verbose</code></p>
 <dl>
 <dd>Print messages about what the program is doing. Usually <code>rmmod</code> prints messages only if something goes wrong.</dd></dl>
-<p> <code>-f</code>, <code>&#8211;force</code></p>
+<p> <code>-f</code>, <code>--force</code></p>
 <dl>
 <dd>This option can be extremely dangerous: it has no effect unless CONFIG_MODULE_FORCE_UNLOAD was set when the kernel was compiled. With this option, you can remove modules which are being used, or which are not designed to be removed, or have been marked as unsafe (see <code><a href="/docs/linux/man/8-lsmod/">lsmod</a></code>(8)).</dd></dl>
-<p> <code>-s</code>, <code>&#8211;syslog</code></p>
+<p> <code>-s</code>, <code>--syslog</code></p>
 <dl>
 <dd>Send errors to syslog instead of standard error.</dd></dl>
-<p> <code>-V</code> <code>&#8211;version</code></p>
+<p> <code>-V</code> <code>--version</code></p>
 <dl>
 <dd>Show version of program and exit.</dd></dl>
 <h2>Copyright</h2>

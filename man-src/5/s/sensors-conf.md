@@ -112,7 +112,7 @@ description: "sensors.conf – libsensors configuration file"
 <p> The first argument is the bus number. It is the literal text <i>i2c-</i>, followed by a number. As there is a dash in this argument, it must always be quoted. </p>
 <p> The second argument is the adapter name, it must match exactly the adapter name as it appears in <i>/sys/class/i2c-adapter/i2c-*/name</i>. It should always be quoted as well as it will most certainly contain spaces or dashes. </p>
 <p> The <i>bus</i> statements may be scattered randomly throughout the configuration file; there is no need to place the bus line before the place where its binding is referred to. Still, as a matter of good style, we suggest you place all <i>bus</i> statements together at the top of your configuration file. </p>
-<p> Running <code>sensors &#8211;bus-list</code> will generate these lines for you. </p>
+<p> Running <code>sensors --bus-list</code> will generate these lines for you. </p>
 <p> In the case where multiple configuration files are used, the scope of each <i>bus</i> statement is the configuration file it was defined in. This makes it possible to have bus statements in all configuration files which will not unexpectedly interfere with each other.</p>
 <h3>Statement Order</h3>
 <p>Statements can go in any order, however it is recommended to put `set fanX_div&#8217; statements before `set fanX_min&#8217; statements, in case a driver doesn&#8217;t preserve the fanX_min setting when the fanX_div value is changed. Even if the driver does, it&#8217;s still better to put the statements in this order to avoid accuracy loss.</p>
@@ -121,23 +121,23 @@ description: "sensors.conf – libsensors configuration file"
 <p> Other supply voltages must be scaled with an external resistor network. The driver reports the value at the chip&#8217;s pin (0 &#8211; 4.08 V), and the userspace application must convert this raw value to an actual voltage. The <i>compute</i> statements provide this facility. </p>
 <p> Unfortunately the resistor values vary among motherboard types. Therefore you have to figure out the correct resistor values for your own motherboard. </p>
 <p> For positive voltages (typically +5V and +12V), two resistors are used, with the following formula:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;R1&nbsp;=&nbsp;R2&nbsp;*&nbsp;(Vs/Vin &#8211; 1) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;R1&nbsp;=&nbsp;R2&nbsp;*&nbsp;(Vs/Vin &#8211; 1) </p>
 <p> where:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;R1 and R2 are the resistor values<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Vs is the actual voltage being monitored<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Vin is the voltage at the pin </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;R1 and R2 are the resistor values<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Vs is the actual voltage being monitored<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Vin is the voltage at the pin </p>
 <p> This leads to the following compute formula:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compute inX&nbsp;@*((R1/R2)+1),&nbsp;<wbr>&nbsp;@/(((R1/R2)+1) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compute inX&nbsp;@*((R1/R2)+1),&nbsp;&nbsp;@/(((R1/R2)+1) </p>
 <p> Real-world formula for +5V and +12V would look like:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compute in3&nbsp;@*((6.8/10)+1),&nbsp;@/((6.8/10)+1)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compute in4&nbsp;@*((28/10)+1),&nbsp;<wbr>&nbsp;@/((28/10)+1) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compute in3&nbsp;@*((6.8/10)+1),&nbsp;@/((6.8/10)+1)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compute in4&nbsp;@*((28/10)+1),&nbsp;&nbsp;@/((28/10)+1) </p>
 <p> For negative voltages (typically -5V and -12V), two resistors are used as well, but different boards use different strategies to bring the voltage value into the 0 &#8211; 4.08 V range. Some use an inverting amplifier, others use a positive reference voltage. This leads to different computation formulas. Note that most users won&#8217;t have to care because most modern motherboards make little use of -12V and no use of -5V so they do not bother monitoring these voltage inputs. </p>
 <p> Real-world examples for the inverting amplifier case:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compute in5 -@*(240/60), -@/(240/60)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compute in6 -@*(100/60), -@/(100/60) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compute in5 -@*(240/60), -@/(240/60)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compute in6 -@*(100/60), -@/(100/60) </p>
 <p> Real-world examples for the positive voltage reference case:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compute in5&nbsp;@*(1+232/56)&nbsp;&#8211; 4.096*232/56,&nbsp;(@&nbsp;+&nbsp;4.096*232/56)/(1+232/56)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compute in6&nbsp;@*(1+120/56)&nbsp;&#8211; 4.096*120/56,&nbsp;(@&nbsp;+&nbsp;4.096*120/56)/(1+120/56) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compute in5&nbsp;@*(1+232/56)&nbsp;&#8211; 4.096*232/56,&nbsp;(@&nbsp;+&nbsp;4.096*232/56)/(1+232/56)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compute in6&nbsp;@*(1+120/56)&nbsp;&#8211; 4.096*120/56,&nbsp;(@&nbsp;+&nbsp;4.096*120/56)/(1+120/56) </p>
 <p> Many recent monitoring chips have a 0 &#8211; 2.04 V range, so scaling resistors are even more needed, and resistor values are different. </p>
 <p> There are also a few chips out there which have internal scaling resistors, meaning that their value is known and doesn&#8217;t change from one motherboard to the next. For these chips, the driver usually handles the scaling so it is transparent to the user and no <i>compute</i> statements are needed.</p>
 <h2>Temperature Configuration</h2>

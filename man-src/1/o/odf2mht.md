@@ -17,24 +17,18 @@ description: "odf2mht – Convert ODF to HTML archive"
 <p> &#8220;Path&#8221; is assumed to be an OpenDocument file of text, spreadsheet or presentation type.</p>
 <h2>References</h2>
 <dl>
-<dt>
-</dt><dd> HTTRACK (<a rel="nofollow" href="http://www.httrack.com/)">http://www.httrack.com/)</a> can create such archives with the -%M option.</dd></dl>
+<dd> HTTRACK (<a rel="nofollow" href="http://www.httrack.com/)">http://www.httrack.com/)</a> can create such archives with the -%M option.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://en.wikipedia.org/wiki/MHTML">http://en.wikipedia.org/wiki/MHTML</a></dd></dl>
+<dd> <a rel="nofollow" href="http://en.wikipedia.org/wiki/MHTML">http://en.wikipedia.org/wiki/MHTML</a></dd></dl>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.dsv.su.se/~jpalme/ietf/mhtml.html">http://www.dsv.su.se/~jpalme/ietf/mhtml.html</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.dsv.su.se/~jpalme/ietf/mhtml.html">http://www.dsv.su.se/~jpalme/ietf/mhtml.html</a></dd></dl>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://users.otenet.gr/~geosp/kmhtconvert/">http://users.otenet.gr/~geosp/kmhtconvert/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://users.otenet.gr/~geosp/kmhtconvert/">http://users.otenet.gr/~geosp/kmhtconvert/</a></dd></dl>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.faqs.org/rfcs/rfc2557.html">http://www.faqs.org/rfcs/rfc2557.html</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.faqs.org/rfcs/rfc2557.html">http://www.faqs.org/rfcs/rfc2557.html</a></dd></dl>
 <h2>Example</h2>
 <dl>
-<dt>
-</dt><dd>  </dd>
+
 <pre>
 odf2mht example.odt &gt;example.mht
 </pre>
@@ -47,5 +41,4 @@ odf2mht example.odt &gt;example.mht
 <h2>Author</h2>
 <p> <code>S&oslash;ren Roug</code></p>
 <dl>
-<dt>
-</dt><dd> Original author</dd></dl>
+<dd> Original author</dd></dl>

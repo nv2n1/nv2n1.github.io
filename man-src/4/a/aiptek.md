@@ -13,7 +13,7 @@ description: "aiptek – Aiptek USB Digital Tablet Input Driver for Linux"
 <code> Identifier N'34'</code><i>idevname</i><code>N'34'</code>
 <code> Driver N'34'aiptekN'34'</code>
 <code> Option N'34'DeviceN'34' N'34'</code><i>devpath</i><code>N'34'</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>aiptek </code> is an Xorg input driver for Aiptek HyperPen USB-based tablet devices. This driver only supports the USB protocol, and only under Linux; for RS-232C-based HyperPens, please see the <i>&quot;hyperpen&quot;</i> driver. </p>
@@ -24,8 +24,7 @@ description: "aiptek – Aiptek USB Digital Tablet Input Driver for Linux"
 <p>Please refer to <a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a>(5) for general configuration details and for options that can be used with all input drivers. This section only covers configuration details specific to this driver. </p>
 <p> Multiple instances of the Aiptek devices can cohabit. It can be useful to define multiple devices with different active zones. Each device supports the following entries:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Option </code><i>Type</i> <i>stylus|eraser|cursor</i></dt>
 <dd>sets the type of tool the device represent. This option is mandatory.</dd>
 <dt><code>Option </code><i>Device</i> <i>path</i></dt>

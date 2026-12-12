@@ -17,22 +17,22 @@ description: "xine – a free video player"
 <h2>OPTIONS</h2>
 <p> The programs follow the usual GNU command line syntax, with long options starting with two dashes (`&#8211;&#8216;). A summary of options are included below. For a complete description, see <i>README</i> and <i>FAQ</i> in <i>/usr/share/doc/xine-ui-0.99.9</i> or on the xine home page.</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options and available output drivers (plugins).</dd>
-<dt><code>&#8211;verbose</code><i>[=level]</i></dt>
+<dt><code>--verbose</code><i>[=level]</i></dt>
 <dd> Set verbose level.</dd>
-<dt><code>-c, &#8211;config&nbsp;<wbr></code><i>&lt;file&gt;</i></dt>
+<dt><code>-c, --config&nbsp;</code><i>&lt;file&gt;</i></dt>
 <dd> Use <code>config</code> file instead of default one.</dd>
-<dt><code>-a, &#8211;audio-channel&nbsp;<wbr></code><i>&lt;num&gt;</i></dt>
+<dt><code>-a, --audio-channel&nbsp;</code><i>&lt;num&gt;</i></dt>
 <dd> Select the given audio channel. <i>&lt;num&gt;</i> is the audio channel number, default is <code>0</code>.<br/>
  xine 0.5 and newer tries its best to collect all valid audio channels (ac3, mpeg audio, avi audio, &#8230;) from the stream and maps them to &quot;virtual channels&quot; with channel numbers starting at <code>0</code>.</dd>
-<dt><code>-V, &#8211;video-driver&nbsp;<wbr></code><i>&lt;drv&gt;</i></dt>
+<dt><code>-V, --video-driver&nbsp;</code><i>&lt;drv&gt;</i></dt>
 <dd> Select video driver. Check out <i>xine &#8211;help</i> for a list of available video output plugins on your system. This selection is stored automatically in your <i>~/.xine/config</i> so you&#8217;ll have to specify the video driver only once.</dd>
-<dt><code>-A, &#8211;audio-driver&nbsp;<wbr></code><i>&lt;drv&gt;</i></dt>
+<dt><code>-A, --audio-driver&nbsp;</code><i>&lt;drv&gt;</i></dt>
 <dd> Select audio driver. Check out <i>xine &#8211;help</i> for a list of available audio output plugins on your system. This selection is stored automatically in your <i>~/.xine/config</i> so you&#8217;ll have to specify the audio driver only once.</dd>
-<dt><code>-u, &#8211;spu-channel&nbsp;<wbr></code><i>&lt;num&gt;</i></dt>
+<dt><code>-u, --spu-channel&nbsp;</code><i>&lt;num&gt;</i></dt>
 <dd> Select subpicture (subtitle) channel. <i>&lt;num&gt;</i> is the subpicture channel id, default is no subtitle (<code>-1</code>).</dd>
-<dt><code>-p, &#8211;auto-play=</code><i>[f][F][h][w][q][d][v]</i></dt>
+<dt><code>-p, --auto-play=</code><i>[f][F][h][w][q][d][v]</i></dt>
 <dd> Start playing immediately after start. Can be followed by:<br/>
  `<i>f</i>&#8216; in fullscreen mode,<br/>
  `<i>F</i>&#8216; in xinerama fullscreen mode,<br/>
@@ -40,33 +40,33 @@ description: "xine – a free video player"
  `<i>w</i>&#8216; hide video output window,<br/>
  `<i>q</i>&#8216; for quitting after playback,<br/>
  It is also possible to request the playlist from DVD `<i>d</i>&#8216;, or VCD `<i>v</i>&#8216;. There is now a more generic option, <i>&#8211;auto-scan</i>, for that (see below).</dd>
-<dt><code>-s, &#8211;auto-scan&nbsp;<wbr></code><i>&lt;plugin&gt;</i></dt>
+<dt><code>-s, --auto-scan&nbsp;</code><i>&lt;plugin&gt;</i></dt>
 <dd> Auto-scan playlist from named input plugin. Many plugins allow to read a default playlist, in order to play <code>everything</code>. This works fine for DVDs or VCDs, for example. Giving this option has the same effect as pressing the according button on xine&#8217;s main panel. </dd>
 <p> This option is especially useful in combination with auto-play. You could start <i>xine~&#8211;auto-play~&#8211;auto-scan~dvd</i> in order to play a whole DVD without having to press any additional buttons. This also works for plugins that are not supplied with xine, just give the name of the button that the desired plugin adds to the xine panel!</p>
-<dt><code>-f, &#8211;fullscreen</code></dt>
+<dt><code>-f, --fullscreen</code></dt>
 <dd> Switch xine to fullscreen mode on start (just like pressing `<code>f</code>&#8216;)</dd>
-<dt><code>-F, &#8211;xineramafull</code></dt>
+<dt><code>-F, --xineramafull</code></dt>
 <dd> Switch xine to xinerama fullscreen mode on start (just like pressing `<code>F</code>&#8216;). That is to say, try to expand display on several screens. Screens to use are defined in config file.</dd>
-<dt><code>-g, &#8211;hide-gui</code></dt>
+<dt><code>-g, --hide-gui</code></dt>
 <dd> Hide all GUI windows (except the video window) on start. This is the same as pressing `<code>G</code>&#8216; within xine.</dd>
-<dt><code>-H, &#8211;hide-video</code></dt>
+<dt><code>-H, --hide-video</code></dt>
 <dd> Hide video output window.</dd>
-<dt><code>-L, &#8211;no-lirc</code></dt>
+<dt><code>-L, --no-lirc</code></dt>
 <dd> Turn off LIRC support. This option is <i>only~available</i> if xine has been compiled with LIRC support.</dd>
-<dt><code>&#8211;visual&nbsp;<wbr></code><i>&lt;visual-class-or-id&gt;</i></dt>
+<dt><code>--visual&nbsp;</code><i>&lt;visual-class-or-id&gt;</i></dt>
 <dd> Try to use a specific X11 server visual for xine windows. The <i>&lt;visual-class-or-id&gt;</i> parameter is either the name of an X11 visual class (<code>StaticGray</code>, <code>GrayScale</code>, <code>StaticColor</code>, <code>PseudoColor</code>, <code>TrueColor</code> or <code>DirectColor</code>) or the <code>hexadecimal</code> value for a specific X11 visual. </dd>
 <p> When used with a visual class name, xine tries to find such a visual with depth <code>15</code> or <code>16</code>, <code>24</code>, <code>32</code> or <code>8</code> (in that order). The default visual class used by xine in absence of a <i>&#8211;visual</i> option is <code>TrueColor</code>. </p>
 <p> If no usable visual is found, xine falls back to the default visual used on the X11 server&#8217;s root window.</p>
-<dt><code>&#8211;install</code></dt>
+<dt><code>--install</code></dt>
 <dd> When using an X11 visual with changeable colors (colormaps), install a private colormap for xine. With a private colormap, xine can allocate more colors so that video output may look better.</dd>
-<dt><code>&#8211;keymap&nbsp;<wbr></code><i>[=option]</i></dt>
+<dt><code>--keymap&nbsp;</code><i>[=option]</i></dt>
 <dd> Display keymap. Option are:<br/>
  `<code>default</code>&#8216; display default keymap table,<br/>
  `<code>lirc</code>&#8216; display draft of a <i>~/.lircrc</i> config file,<br/>
  `<code>remapped</code>&#8216; user remapped keymap table,<br/>
  `<code>file:&lt;file&gt;</code>&#8216; use <code>file</code> as keymap table,<br/>
  If no option is given, `<code>default</code>&#8216; is selected.</dd>
-<dt><code>-n, &#8211;network</code></dt>
+<dt><code>-n, --network</code></dt>
 <dd> Enable network remote control server. To use network remote control server, a password file is required. If xine cannot find it, the server is stopped. The syntax of the password file follows the (familiar) scheme &lt;<i>identification</i>&gt;:&lt;<i>password</i>&gt;. Since cryptography is subject to legal issues in some countries, the password is not encrypted and also transmitted unencrypted, so take care with remote connections. Two (optional) generic rules are available as well (one at a time) </dd>
 <pre>
 <code>ALL:ALLOW</code> or <code>ALL:DENY</code>
@@ -89,33 +89,33 @@ xinectl    7890/tcp        # xine control
 </pre>
 <p> This will change the default port from 6789 to 7890, and create a &quot;human&quot; service called <i>xinectl</i>. </p>
 <p> The server itself offers command help/syntax:<br/>
- <code>help&nbsp;<wbr></code><i>[command]</i><br/>
+ <code>help&nbsp;</code><i>[command]</i><br/>
  Without <i>command</i> specified, all available commands will be displayed. If a command is specified, short text about the command functionality will be given.<br/>
- <code>syntax&nbsp;<wbr></code><i>&lt;command&gt;</i><br/>
+ <code>syntax&nbsp;</code><i>&lt;command&gt;</i><br/>
  Display the <i>command</i> syntax.</p>
-<dt><code>-R, &#8211;root</code></dt>
+<dt><code>-R, --root</code></dt>
 <dd> Use root window as video window.</dd>
-<dt><code>-G, &#8211;geometry&nbsp;<wbr></code><i>&lt;WxH[+X+Y]&gt;</i></dt>
+<dt><code>-G, --geometry&nbsp;</code><i>&lt;WxH[+X+Y]&gt;</i></dt>
 <dd> You can set video output size and position using the X like geometry (see <code><a href="/docs/linux/man/7-x/">X</a></code>(7)). <code>X</code> and <code>Y</code> offset are optional.</dd>
-<dt><code>-B, &#8211;borderless</code></dt>
+<dt><code>-B, --borderless</code></dt>
 <dd> Remove borders of video output window, in windowed mode.</dd>
-<dt><code>-N, &#8211;animation&nbsp;<wbr></code><i>&lt;mrl&gt;</i></dt>
+<dt><code>-N, --animation&nbsp;</code><i>&lt;mrl&gt;</i></dt>
 <dd> Specify one or more mrl to play with audio only streams.</dd>
-<dt><code>-P, &#8211;playlist&nbsp;<wbr></code><i>&lt;filename&gt;</i></dt>
+<dt><code>-P, --playlist&nbsp;</code><i>&lt;filename&gt;</i></dt>
 <dd> Use file as playlist. Known formats are: asx, toxine, m3u, pls, sfv and raw text file.</dd>
-<dt><code>-l, &#8211;loop&nbsp;<wbr></code><i>[=mode]</i></dt>
+<dt><code>-l, --loop&nbsp;</code><i>[=mode]</i></dt>
 <dd> Set playlist loop mode. If mode isn&#8217;t specified, mode <code>loop</code> is used. Possible modes are:<br/>
  <code>loop</code>: loop entire playlist.<br/>
  <code>repeat</code>: repeat current playlist entry.<br/>
  <code>shuffle</code>: select randomly an entry in playlist from those not yet played.<br/>
  <code>shuffle+</code>: same as shuffle, but indefinitely replay the playlist.</dd>
-<dt><code>&#8211;skin-server-url&nbsp;<wbr></code><i>&lt;url&gt;</i></dt>
+<dt><code>--skin-server-url&nbsp;</code><i>&lt;url&gt;</i></dt>
 <dd> Define the skin server url.</dd>
-<dt><code>&#8211;enqueue&nbsp;<wbr></code><i>&lt;mrl&gt;</i><code>&#8230;</code></dt>
+<dt><code>--enqueue&nbsp;</code><i>&lt;mrl&gt;</i><code>&#8230;</code></dt>
 <dd>
  Enqueue one or more mrl in a running session (session 0).<br/>
  If you want to specify another session, use <code>-S session=</code><i>x</i> option.</dd>
-<dt><code>-S, &#8211;session&nbsp;<wbr></code><i>&lt;option1,option2,&#8230;&gt;</i></dt>
+<dt><code>-S, --session&nbsp;</code><i>&lt;option1,option2,&#8230;&gt;</i></dt>
 <dd>
  Session managements. All options can be used more than one time, except <code>session</code>.<br/>
  Options are:<br/>
@@ -127,52 +127,52 @@ xinectl    7890/tcp        # xine control
  <code>amp=</code><i>v</i> set audio amplification of instance (&lt;<i>v</i>&gt;: 0 to 200),<br/>
  <code>loop=</code><i>m</i> set loop mode (&lt;<i>m</i>&gt;: <code>none</code> <code>loop</code> <code>repeat</code> <code>shuffle</code> or <code>shuffle+</code>),<br/>
  <code>get_speed</code> get current speed status. Return values are:<br/>
-&nbsp;<wbr>&#8211; 1: error<br/>
-&nbsp;<wbr>&#8211; 2: stop<br/>
-&nbsp;<wbr>&#8211; 3: play<br/>
-&nbsp;<wbr>&#8211; 4: pause<br/>
-&nbsp;<wbr>&#8211; 5: slow4<br/>
-&nbsp;<wbr>&#8211; 6: slow2<br/>
-&nbsp;<wbr>&#8211; 7: fast2<br/>
-&nbsp;<wbr>&#8211; 8: fast4<br/>
+&nbsp;&#8211; 1: error<br/>
+&nbsp;&#8211; 2: stop<br/>
+&nbsp;&#8211; 3: play<br/>
+&nbsp;&#8211; 4: pause<br/>
+&nbsp;&#8211; 5: slow4<br/>
+&nbsp;&#8211; 6: slow2<br/>
+&nbsp;&#8211; 7: fast2<br/>
+&nbsp;&#8211; 8: fast4<br/>
  <code>get_time[=p|pos]</code> get current position status in seconds, or in position in stream (0..65535).<br/>
  (<code>playlist</code>|<code>pl</code>)<code>=</code><i>p</i> </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&lt;<i>p</i>&gt;&nbsp;<wbr>can be: </p>
-<p>&nbsp;<wbr><code>clear</code>:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>clear the playlist,<br/>
-&nbsp;<wbr><code>first</code>:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>play first entry in the playlist,<br/>
-&nbsp;<wbr><code>prev</code>:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>play previous playlist entry,<br/>
-&nbsp;<wbr><code>next</code>:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>play next playlist entry,<br/>
-&nbsp;<wbr><code>last</code>:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>play last entry in the playlist,<br/>
-&nbsp;<wbr><code>load:</code><i>s</i>:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>load playlist file&nbsp;<wbr>&lt;<i>s</i>&gt;,<br/>
-&nbsp;<wbr><code>stop</code>:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>stop playback at the end of the current playback,<br/>
-&nbsp;<wbr><code>cont</code>:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>continue playback at the end of current playback.<br/>
+<p>&nbsp;&nbsp;&lt;<i>p</i>&gt;&nbsp;can be: </p>
+<p>&nbsp;<code>clear</code>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clear the playlist,<br/>
+&nbsp;<code>first</code>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;play first entry in the playlist,<br/>
+&nbsp;<code>prev</code>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;play previous playlist entry,<br/>
+&nbsp;<code>next</code>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;play next playlist entry,<br/>
+&nbsp;<code>last</code>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;play last entry in the playlist,<br/>
+&nbsp;<code>load:</code><i>s</i>:&nbsp;&nbsp;&nbsp;&nbsp;load playlist file&nbsp;&lt;<i>s</i>&gt;,<br/>
+&nbsp;<code>stop</code>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stop playback at the end of the current playback,<br/>
+&nbsp;<code>cont</code>:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;continue playback at the end of current playback.<br/>
  There are also some self explanatory options.<br/>
-&nbsp;<wbr><code>play</code>,&nbsp;<wbr><code>slow2</code>,&nbsp;<wbr><code>slow4</code>,&nbsp;<wbr><code>pause</code>,&nbsp;<wbr><code>fast2</code>,&nbsp;<wbr><code>fast4</code>,&nbsp;<wbr><code>stop</code>,&nbsp;<wbr><code>quit</code>,&nbsp;<wbr><code>fullscreen</code>,&nbsp;<wbr><code>eject</code>.</p>
+&nbsp;<code>play</code>,&nbsp;<code>slow2</code>,&nbsp;<code>slow4</code>,&nbsp;<code>pause</code>,&nbsp;<code>fast2</code>,&nbsp;<code>fast4</code>,&nbsp;<code>stop</code>,&nbsp;<code>quit</code>,&nbsp;<code>fullscreen</code>,&nbsp;<code>eject</code>.</p>
 <dt><code>-Z</code></dt>
 <dd> Don&#8217;t automatically start playback, affect only auto-start when smart mode is used.</dd>
-<dt><code>-D, &#8211;deinterlace&nbsp;<wbr></code><i>[post[:..][;]]</i></dt>
+<dt><code>-D, --deinterlace&nbsp;</code><i>[post[:..][;]]</i></dt>
 <dd> Deinterlace video output. You can override configuration option of post(s) used to deinterlace the output picture. See <i>&#8211;post</i> for syntax.</dd>
-<dt><code>-r, &#8211;aspect-ratio&nbsp;<wbr></code><i>&lt;mode&gt;</i></dt>
+<dt><code>-r, --aspect-ratio&nbsp;</code><i>&lt;mode&gt;</i></dt>
 <dd> Set aspect ratio of video output. &lt;<i>mode</i>&gt; can be: <code>auto</code>, <code>square</code>, <code>4:3</code>, <code>anamorphic</code>, <code>dvb</code>.</dd>
-<dt><code>&#8211;broadcast-port&nbsp;<wbr></code><i>&lt;port&gt;</i></dt>
+<dt><code>--broadcast-port&nbsp;</code><i>&lt;port&gt;</i></dt>
 <dd> Set port of xine broadcaster (master side), slave is started with &#8216;xine <a href="slave://address:port'">slave://address:port&#8217;</a></dd>
-<dt><code>&#8211;no-logo</code></dt>
+<dt><code>--no-logo</code></dt>
 <dd> Don&#8217;t display the logo.</dd>
-<dt><code>-E, &#8211;no-reload</code></dt>
+<dt><code>-E, --no-reload</code></dt>
 <dd> Don&#8217;t reload old playlist. Playlist is saved when you leave xine, then it is reloaded and played the next time you lanch xine. This feature can be disabled via setup window.</dd>
-<dt><code>&#8211;post&nbsp;<wbr></code><i>&lt;plugin&gt;[:parameter=value][,&#8230;][;&#8230;]</i></dt>
+<dt><code>--post&nbsp;</code><i>&lt;plugin&gt;[:parameter=value][,&#8230;][;&#8230;]</i></dt>
 <dd> Load one or more post plugin(s). Parameters are comma separated. This option can be used more than one time to chain two or more video postprocess plugins. You can specify two or more plugin, which may be separated by a semi-colon &#8216;;&#8217;.</dd>
-<dt><code>&#8211;disable-post</code></dt>
+<dt><code>--disable-post</code></dt>
 <dd> Don&#8217;t enable post plugin(s). This way, you can specify one more plugin to use, using the &#8211;post command line option, but don&#8217;t enable those effects.</dd>
-<dt><code>&#8211;no-splash</code></dt>
+<dt><code>--no-splash</code></dt>
 <dd> Don&#8217;t display the splash screen.</dd>
-<dt><code>&#8211;stdctl</code></dt>
+<dt><code>--stdctl</code></dt>
 <dd> Turn on controlling xine over STDIN.</dd>
-<dt><code>-T, &#8211;tvout</code><i>&lt;backend&gt;</i></dt>
+<dt><code>-T, --tvout</code><i>&lt;backend&gt;</i></dt>
 <dd> Turn on TVout support. &lt;<i>backend</i>&gt; can be: nvtv, ati.</dd>
-<dt><code>&#8211;list-plugins</code><i>[=type]</i></dt>
+<dt><code>--list-plugins</code><i>[=type]</i></dt>
 <dd> Display the list of available plugins. Optional &lt;<i>type</i>&gt; can be: audio_out, video_out, demux, input, sub, post, audio_decoder, video_decoder</dd>
-<dt><code>&#8211;bug-report</code><i>[=mrl]</i></dt>
+<dt><code>--bug-report</code><i>[=mrl]</i></dt>
 <dd> Enable bug report mode. This turns verbosity on, gathers all output messages and writes them to a file named BUG-REPORT.TXT. If &lt;<i>mrl</i>&gt; is given, xine will play that mrl then quit (like -pq does).
 </dd></dl>
 <p> If you don&#8217;t specify any MRL, you&#8217;ll have to select a file by drag and drop. Dragging files from the <code>GNOME~Midnight~Commander</code> (gmc), <code>Nautilus</code> or <code>Konqueror</code> is known to work. </p>
@@ -202,7 +202,7 @@ xinectl    7890/tcp        # xine control
 <dt><code>change configuration option &#8216;on the fly&#8217;:</code></dt>
 <dd>
  You can change a configuration option at anytime, using the special cfg:/ mrl style. The syntax is:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>cfg:/&lt;config entry&gt; : &lt;config value&gt;</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>cfg:/&lt;config entry&gt; : &lt;config value&gt;</dd>
 <p> Unlike stream config option, you can change anything <i>before</i> playing the stream.</dl>
 <h2>CONTROL KEYS</h2>
 <p> Many features can be controlled by pressing control keys. `<code>M-</code>&#8216; is the Meta key (`<code>Alt</code>&#8216; key on PC keyboard), `<code>C-</code>&#8216; is the Control `<code>CTRL</code>&#8216; key, other special keys are delimited by `<code>&lt;</code>&#8216; and `<code>&gt;</code>&#8216; characters, e.g. the `<code>HOME</code>&#8216; key is displayed as <code>&lt;home&gt;</code>. The default key bindings are:</p>
@@ -482,8 +482,7 @@ xinectl    7890/tcp        # xine control
 <p> You can adjust subtitle synchronization by using these keys:</p>
 <dl>
 <dt>M / N</dt>
-<dd>
-</dd></dl>
+</dl>
 <h3>Numeric Input</h3>
 <p> You can specify a numeric argument to be applied to a command typing in a number and then entering a function key. For example entering &quot;99/&quot;, that is, the number-9 key twice and then the slash key, you should seek 99% of the current stream. </p>
 <p> The new VCD/SVCD plugin allows some numeric input. Entering a number followed by the &quot;Select event&quot; (by default the keypad enter), one can go to a specific &quot;Chapter&quot; (track or entry) or selection number. As this is a relatively new feature, perhaps over time more plugins will make use of numeric selection. </p>

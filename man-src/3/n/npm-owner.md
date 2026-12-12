@@ -19,7 +19,7 @@ description: "npm-owner — Manage package owners"
 <dd>add (user, package): Add a new user as a maintainer of a package. This user is enabled to modify metadata, publish new versions, and add other owners.</dd>
 <dt>&bull;</dt>
 <dd>rm (user, package): Remove a user from the package owner list. This immediately revokes their privileges.</dd>
-<dd></dd></dl>
+</dl>
 <p> Note that there is only one level of access. Either you can modify a package, or you can&#8217;t. Future versions may contain more fine-grained access levels, but that is not implemented at this time.</p>
 <h2>See Also</h2>
 <dl>
@@ -27,5 +27,4 @@ description: "npm-owner — Manage package owners"
 <dd>npm apihelp publish</dd>
 <dt>&bull;</dt>
 <dd>npm help registry</dd>
-<dd>
-</dd></dl>
+</dl>

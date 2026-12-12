@@ -4,6 +4,7 @@ name: "gpg_keys"
 section: "5"
 letter: "g"
 url: "/docs/linux/man/5-gpg_keys/"
+description: "gpg_keys.conf - Configuration file for abrt-action-save-package-data."
 ---
 
 gpg_keys.conf - Configuration file for abrt-action-save-package-data.

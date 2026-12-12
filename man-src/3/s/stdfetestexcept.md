@@ -4,6 +4,7 @@ name: "stdfetestexcept"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfetestexcept/"
+description: "std::fetestexcept - std::fetestexcept"
 ---
 
 std::fetestexcept - std::fetestexcept
@@ -27,7 +28,7 @@ Bitwise OR of the floating-point exception macros that are both included in exce
 // Run this code <pre><code>#include &lt;iostream&gt;
 #include &lt;cfenv&gt;
 #include &lt;cmath&gt;</code></pre> 
-&nbsp;<wbr>&nbsp;#pragma STDC FENV_ACCESS ON <pre><code>volatile double zero = 0.0; // volatile not needed where FENV_ACCESS is supported
+&nbsp;&nbsp;#pragma STDC FENV_ACCESS ON <pre><code>volatile double zero = 0.0; // volatile not needed where FENV_ACCESS is supported
 volatile double one = 1.0; // volatile not needed where FENV_ACCESS is supported
 int main()
 {
@@ -57,15 +58,15 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;1.0/0.0 = inf 
-&nbsp;<wbr>&nbsp;division by zero reported 
-&nbsp;<wbr>&nbsp;1.0/10 = 0.1 
-&nbsp;<wbr>&nbsp;inexact result reported 
-&nbsp;<wbr>&nbsp;sqrt(-1) = -nan 
-&nbsp;<wbr>&nbsp;invalid result reported
+&nbsp;&nbsp;1.0/0.0 = inf 
+&nbsp;&nbsp;division by zero reported 
+&nbsp;&nbsp;1.0/10 = 0.1 
+&nbsp;&nbsp;inexact result reported 
+&nbsp;&nbsp;sqrt(-1) = -nan 
+&nbsp;&nbsp;invalid result reported
 
 <h2>See also</h2>
 
 feclearexcept clears the specified floating-point status flags 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 

@@ -4,6 +4,7 @@ name: "stdanytype"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdanytype/"
+description: "std::any::type - std::any::type"
 ---
 
 std::any::type - std::any::type

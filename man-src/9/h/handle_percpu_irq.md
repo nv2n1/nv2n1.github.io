@@ -13,8 +13,7 @@ description: "handle_percpu_irq – Per CPU local irq handler"
 <h2>Arguments</h2>
 <p><i>desc</i></p>
 <dl>
-<dd>
-</dd><dd>the interrupt description structure for this irq</dd></dl>
+<dd>the interrupt description structure for this irq</dd></dl>
 <h2>Description</h2>
 <p>Per CPU interrupts on SMP machines without locking requirements</p>
 <h2>Authors</h2>

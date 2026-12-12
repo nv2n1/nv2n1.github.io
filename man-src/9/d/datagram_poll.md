@@ -13,8 +13,7 @@ description: "datagram_poll – generic datagram poll"
 <h2>Arguments</h2>
 <p><i>file</i></p>
 <dl>
-<dd>
-</dd><dd>file struct</dd></dl>
+<dd>file struct</dd></dl>
 <p> <i>sock</i></p>
 <dl>
 <dd>socket</dd></dl>

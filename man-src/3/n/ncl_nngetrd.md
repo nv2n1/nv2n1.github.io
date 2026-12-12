@@ -4,6 +4,7 @@ name: "ncl_nngetrd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_nngetrd/"
+description: "NNGETRD - Retrieves the value of an internal parameter of type DOUBLE PRECISION."
 ---
 
 NNGETRD - Retrieves the value of an internal parameter of type DOUBLE PRECISION.

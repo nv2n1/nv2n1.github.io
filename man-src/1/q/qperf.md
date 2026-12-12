@@ -16,11 +16,11 @@ description: "qperf – Measure RDMA and IP performance"
 <p> qperf measures bandwidth and latency between two nodes. It can work over TCP/IP as well as the RDMA transports. On one of the nodes, qperf is typically run with no arguments designating it the server node. One may then run qperf on a client node to obtain measurements such as bandwidth, latency and cpu utilization. </p>
 <p> In its most basic form, qperf is run on one node in server mode by invoking it with no arguments. On the other node, it is run with two arguments: the name of the server node followed by the name of the test. A list of tests can be found in the section, TESTS. A variety of options may also be specified. </p>
 <p> One can get more detailed information on qperf by using the &#8211;help option. Below are examples of using the &#8211;help option: </p>
-<p>&nbsp;<wbr>qperf &#8211;help examples&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Some examples of using qperf<br/>
-&nbsp;<wbr>qperf &#8211;help opts&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Summary of options<br/>
-&nbsp;<wbr>qperf &#8211;help options&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Description of options<br/>
-&nbsp;<wbr>qperf &#8211;help tests&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Short summary and description of tests<br/>
-&nbsp;<wbr>qperf &#8211;help TESTNAME&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>More information on test TESTNAME</p>
+<p>&nbsp;qperf &#8211;help examples&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Some examples of using qperf<br/>
+&nbsp;qperf &#8211;help opts&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Summary of options<br/>
+&nbsp;qperf &#8211;help options&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Description of options<br/>
+&nbsp;qperf &#8211;help tests&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Short summary and description of tests<br/>
+&nbsp;qperf &#8211;help TESTNAME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;More information on test TESTNAME</p>
 <h2>EXAMPLES</h2>
 <p> In these examples, we first run qperf on a node called myserver in server mode by invoking it with no arguments. In all the subsequent examples, we run qperf on another node and connect to the server which we assume has a hostname of myserver.</p>
 <dl>
@@ -36,51 +36,51 @@ description: "qperf – Measure RDMA and IP performance"
 <dd> qperf myserver -oo msg_size:1:64K:*2 -vu tcp_lat</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-ar</code>, <code>&#8211;access_recv</code> <i>OnOff</i></dt>
+<dt><code>-ar</code>, <code>--access_recv</code> <i>OnOff</i></dt>
 <dd> If OnOff is non-zero, data is accessed once received. Otherwise, data is ignored. By default, OnOff is 0. This can help to mimic some applications.</dd>
 <dt><code>-ar1</code></dt>
 <dd> Cause received data to be accessed.</dd>
-<dt><code>-ap</code>, <code>&#8211;alt_port</code> <i>Port</i></dt>
+<dt><code>-ap</code>, <code>--alt_port</code> <i>Port</i></dt>
 <dd> Set alternate path port. This enables automatic path failover.</dd>
-<dt><code>-lap</code>, <code>&#8211;loc_alt_port</code> <i>Port</i></dt>
+<dt><code>-lap</code>, <code>--loc_alt_port</code> <i>Port</i></dt>
 <dd> Set local alternate path port. This enables automatic path failover.</dd>
-<dt><code>-rap</code>, <code>&#8211;rem_alt_port</code> <i>Port</i></dt>
+<dt><code>-rap</code>, <code>--rem_alt_port</code> <i>Port</i></dt>
 <dd> Set remote alternate path port. This enables automatic path failover.</dd>
-<dt><code>-ca</code>, <code>&#8211;cpu_affinity</code> <i>PN</i></dt>
+<dt><code>-ca</code>, <code>--cpu_affinity</code> <i>PN</i></dt>
 <dd> Set cpu affinity to PN. CPUs are numbered sequentially from 0. If PN is &quot;any&quot;, any cpu is allowed otherwise the cpu is limited to the one specified.</dd>
-<dt><code>-lca</code>, <code>&#8211;loc_cpu_affinity</code> <i>PN</i></dt>
+<dt><code>-lca</code>, <code>--loc_cpu_affinity</code> <i>PN</i></dt>
 <dd> Set local processor affinity to PN.</dd>
-<dt><code>-rca</code>, <code>&#8211;rem_cpu_affinity</code> <i>PN</i></dt>
+<dt><code>-rca</code>, <code>--rem_cpu_affinity</code> <i>PN</i></dt>
 <dd> Set remote processor affinity to PN.</dd>
-<dt><code>-f</code>, <code>&#8211;flip</code> <i>OnOff</i></dt>
+<dt><code>-f</code>, <code>--flip</code> <i>OnOff</i></dt>
 <dd> If non-zero, cause sender and receiver to play opposite roles.</dd>
 <dt><code>-f1</code></dt>
 <dd> Cause sender and receiver to play opposite roles.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code> <i>Topic</i></dt>
+<dt><code>-h</code>, <code>--help</code> <i>Topic</i></dt>
 <dd> Print out information about Topic. To see the list of topics, type qperf &#8211;help</dd>
-<dt><code>-H</code>, <code>&#8211;host</code> <i>Host</i></dt>
+<dt><code>-H</code>, <code>--host</code> <i>Host</i></dt>
 <dd> Run test between the current node and the qperf running on node Host. This can also be specified as the first non-option argument.</dd>
-<dt><code>-i</code>, <code>&#8211;id</code> <i>Device:Port</i></dt>
+<dt><code>-i</code>, <code>--id</code> <i>Device:Port</i></dt>
 <dd> Use RDMA Device and Port.</dd>
-<dt><code>-li</code>, <code>&#8211;loc_id</code> <i>Device:Port</i></dt>
+<dt><code>-li</code>, <code>--loc_id</code> <i>Device:Port</i></dt>
 <dd> Use local RDMA Device and Port.</dd>
-<dt><code>-ri</code>, <code>&#8211;rem_id</code> <i>Device:Port</i></dt>
+<dt><code>-ri</code>, <code>--rem_id</code> <i>Device:Port</i></dt>
 <dd> Use remote RDMA Device and Port.</dd>
-<dt><code>-lp</code>, <code>&#8211;listen_port</code> <i>Port</i></dt>
+<dt><code>-lp</code>, <code>--listen_port</code> <i>Port</i></dt>
 <dd> Set the port we listen on to ListenPort. This must be set to the same port on both the server and client machines. The default value is 19765.</dd>
-<dt><code>-oo</code>, <code>&#8211;loop</code> <i>Var:Init:Last:Incr</i></dt>
+<dt><code>-oo</code>, <code>--loop</code> <i>Var:Init:Last:Incr</i></dt>
 <dd> Run a test multiple times sequencing through a series of values. Var is the loop variable; Init is the initial value; Last is the value it must not exceed and Incr is the increment. It is useful to set the &#8211;verbose_used (-vu) option in conjunction with this option.</dd>
-<dt><code>-m</code>, <code>&#8211;msg_size</code> <i>Size</i></dt>
+<dt><code>-m</code>, <code>--msg_size</code> <i>Size</i></dt>
 <dd> Set the message size to Size. The default value varies by test. It is assumed that the value is specified in bytes however, a trailing kib or K, mib or M, or gib or G indicates that the size is being specified in kibibytes, mebibytes or gibibytes respectively while a trailing kb or k, mb or m, or gb or g indicates kilobytes, megabytes or gigabytes respectively.</dd>
-<dt><code>-mt</code>, <code>&#8211;mtu_size</code> <i>Size</i></dt>
+<dt><code>-mt</code>, <code>--mtu_size</code> <i>Size</i></dt>
 <dd> Set the MTU size. Only relevant to the RDMA UC/RC tests. Units are specified in the same manner as the &#8211;msg_size option.</dd>
-<dt><code>-n</code>, <code>&#8211;no_msgs</code> <i>N</i></dt>
+<dt><code>-n</code>, <code>--no_msgs</code> <i>N</i></dt>
 <dd> Set test duration by number of messages sent instead of time.</dd>
-<dt><code>-cp</code>, <code>&#8211;cq_poll</code> <i>OnOff</i></dt>
+<dt><code>-cp</code>, <code>--cq_poll</code> <i>OnOff</i></dt>
 <dd> Turn polling mode on or off. This is only relevant to the RDMA tests and determines whether they poll or wait on the completion queues. If OnOff is 0, they wait; otherwise they poll.</dd>
-<dt><code>-lcp</code>, <code>&#8211;loc_cq_poll</code> <i>OnOff</i></dt>
+<dt><code>-lcp</code>, <code>--loc_cq_poll</code> <i>OnOff</i></dt>
 <dd> Locally turn polling mode on or off.</dd>
-<dt><code>-rcp</code>, <code>&#8211;rem_cq_poll</code> <i>OnOff</i></dt>
+<dt><code>-rcp</code>, <code>--rem_cq_poll</code> <i>OnOff</i></dt>
 <dd> Remotely turn polling mode on or off.</dd>
 <dt><code>-cp1</code></dt>
 <dd> Turn polling mode on.</dd>
@@ -88,81 +88,81 @@ description: "qperf – Measure RDMA and IP performance"
 <dd> Turn local polling mode on.</dd>
 <dt><code>-rcp1</code></dt>
 <dd> Turn remote polling mode on.</dd>
-<dt><code>-ip</code>, <code>&#8211;ip_port</code> <i>Port</i></dt>
+<dt><code>-ip</code>, <code>--ip_port</code> <i>Port</i></dt>
 <dd> Use Port to run the socket tests. This is different from &#8211;listen_port which is used for synchronization. This is only relevant for the socket tests and refers to the TCP/UDP/RDS/SCTP port that the test is run on.</dd>
-<dt><code>-e</code>, <code>&#8211;precision</code> <i>Digits</i></dt>
+<dt><code>-e</code>, <code>--precision</code> <i>Digits</i></dt>
 <dd> Set the number of significant digits that are used to report results.</dd>
-<dt><code>-nr</code>, <code>&#8211;rd_atomic</code> <i>Max</i></dt>
+<dt><code>-nr</code>, <code>--rd_atomic</code> <i>Max</i></dt>
 <dd> Set the number of in-flight operations that can be handled for a RDMA read or atomic operation to Max. This is only relevant to the RDMA Read and Atomic tests.</dd>
-<dt><code>-lnr</code>, <code>&#8211;loc_rd_atomic</code> <i>Max</i></dt>
+<dt><code>-lnr</code>, <code>--loc_rd_atomic</code> <i>Max</i></dt>
 <dd> Set local read/atomic count.</dd>
-<dt><code>-rnr</code>, <code>&#8211;rem_rd_atomic</code> <i>Max</i></dt>
+<dt><code>-rnr</code>, <code>--rem_rd_atomic</code> <i>Max</i></dt>
 <dd> Set remote read/atomic count.</dd>
-<dt><code>-sl</code>, <code>&#8211;service_level</code> <i>SL</i></dt>
+<dt><code>-sl</code>, <code>--service_level</code> <i>SL</i></dt>
 <dd> Set RDMA service level to SL. This is only used by the RDMA tests. The service level must be between 0 and 15. The default service level is 0.</dd>
-<dt><code>-lsl</code>, <code>&#8211;loc_service_level</code> <i>SL</i></dt>
+<dt><code>-lsl</code>, <code>--loc_service_level</code> <i>SL</i></dt>
 <dd> Set local service level.</dd>
-<dt><code>-rsl</code>, <code>&#8211;rem_service_level</code> <i>SL</i></dt>
+<dt><code>-rsl</code>, <code>--rem_service_level</code> <i>SL</i></dt>
 <dd> Set remote service level.</dd>
-<dt><code>-sb</code>, <code>&#8211;sock_buf_size</code> <i>Size</i></dt>
+<dt><code>-sb</code>, <code>--sock_buf_size</code> <i>Size</i></dt>
 <dd> Set the socket buffer size. This is only relevant to the socket tests.</dd>
-<dt><code>-lsb</code>, <code>&#8211;loc_sock_buf_size</code> <i>Size</i></dt>
+<dt><code>-lsb</code>, <code>--loc_sock_buf_size</code> <i>Size</i></dt>
 <dd> Set local socket buffer size.</dd>
-<dt><code>-rsb</code>, <code>&#8211;rem_sock_buf_size</code> <i>Size</i></dt>
+<dt><code>-rsb</code>, <code>--rem_sock_buf_size</code> <i>Size</i></dt>
 <dd> Set remote socket buffer size.</dd>
-<dt><code>-sp</code>, <code>&#8211;src_path_bits</code> <i>N</i></dt>
+<dt><code>-sp</code>, <code>--src_path_bits</code> <i>N</i></dt>
 <dd> Set source path bits. If the LMC is not zero, this will cause the connection to use a LID with the low order LMC bits set to N.</dd>
-<dt><code>-lsp</code>, <code>&#8211;loc_src_path_bits</code> <i>N</i></dt>
+<dt><code>-lsp</code>, <code>--loc_src_path_bits</code> <i>N</i></dt>
 <dd> Set local source path bits.</dd>
-<dt><code>-rsp</code>, <code>&#8211;rem_src_path_bits</code> <i>N</i></dt>
+<dt><code>-rsp</code>, <code>--rem_src_path_bits</code> <i>N</i></dt>
 <dd> Set remote source path bits.</dd>
-<dt><code>-sr</code>, <code>&#8211;static_rate</code> <i>Rate</i></dt>
+<dt><code>-sr</code>, <code>--static_rate</code> <i>Rate</i></dt>
 <dd> Force InfiniBand static rate. Rate can be one of: 2.5, 5, 10, 20, 30, 40, 60, 80, 120, 1xSDR (2.5 Gbps), 1xDDR (5 Gbps), 1xQDR (10 Gbps), 4xSDR (2.5 Gbps), 4xDDR (5 Gbps), 4xQDR (10 Gbps), 8xSDR (2.5 Gbps), 8xDDR (5 Gbps), 8xQDR (10 Gbps).</dd>
-<dt><code>-lsr</code>, <code>&#8211;loc_static_rate</code></dt>
+<dt><code>-lsr</code>, <code>--loc_static_rate</code></dt>
 <dd> Force local InfiniBand static rate</dd>
-<dt><code>-rsr</code>, <code>&#8211;rem_static_rate</code></dt>
+<dt><code>-rsr</code>, <code>--rem_static_rate</code></dt>
 <dd> Force remote InfiniBand static rate</dd>
-<dt><code>-t</code>, <code>&#8211;time</code> <i>Time</i></dt>
+<dt><code>-t</code>, <code>--time</code> <i>Time</i></dt>
 <dd> Set test duration to Time. Specified in seconds however a trailing m, h or d indicates that the time is specified in minutes, hours or days respectively.</dd>
-<dt><code>-to</code>, <code>&#8211;timeout</code> <i>Time</i></dt>
+<dt><code>-to</code>, <code>--timeout</code> <i>Time</i></dt>
 <dd> Set timeout to Time. This is the timeout used for various things such as exchanging messages. The default is 5 seconds.</dd>
-<dt><code>-lto</code>, <code>&#8211;loc_timeout</code> <i>Time</i></dt>
+<dt><code>-lto</code>, <code>--loc_timeout</code> <i>Time</i></dt>
 <dd> Set local timeout to Time. This may be used on the server to set the timeout when initially exchanging data with each client. However, as soon as we receive the client&#8217;s parameters, the client&#8217;s remote timeout will override this parameter.</dd>
-<dt><code>-rto</code>, <code>&#8211;rem_timeout</code> <i>Time</i></dt>
+<dt><code>-rto</code>, <code>--rem_timeout</code> <i>Time</i></dt>
 <dd> Set remote timeout to Time.</dd>
-<dt><code>-un</code>, <code>&#8211;unify_nodes</code></dt>
+<dt><code>-un</code>, <code>--unify_nodes</code></dt>
 <dd> Unify the nodes. Describe them in terms of local and remote rather than send and receive.</dd>
-<dt><code>-uu</code>, <code>&#8211;unify_units</code></dt>
+<dt><code>-uu</code>, <code>--unify_units</code></dt>
 <dd> Unify the units that results are shown in. Uses the lowest common denominator. Helpful for scripts.</dd>
-<dt><code>-ub</code>, <code>&#8211;use_bits_per_sec</code></dt>
+<dt><code>-ub</code>, <code>--use_bits_per_sec</code></dt>
 <dd> Use bits/sec rather than bytes/sec when displaying networking speed.</dd>
-<dt><code>-cm</code>, <code>&#8211;use_cm</code> <i>OnOff</i></dt>
+<dt><code>-cm</code>, <code>--use_cm</code> <i>OnOff</i></dt>
 <dd> Use the RDMA Connection Manager (CM) if OnOff is non-zero. It is necessary to use the CM for iWARP devices. The default is to establish the connection without using the CM. This only works for the tests that use the RC transport.</dd>
 <dt><code>-cm1</code></dt>
 <dd> Use RDMA Connection Manager.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Provide more detailed output. Turns on -vc, -vs, -vt and -vu.</dd>
-<dt><code>-vc</code>, <code>&#8211;verbose_conf</code></dt>
+<dt><code>-vc</code>, <code>--verbose_conf</code></dt>
 <dd> Provide information on configuration.</dd>
-<dt><code>-vs</code>, <code>&#8211;verbose_stat</code></dt>
+<dt><code>-vs</code>, <code>--verbose_stat</code></dt>
 <dd> Provide information on statistics.</dd>
-<dt><code>-vt</code>, <code>&#8211;verbose_time</code></dt>
+<dt><code>-vt</code>, <code>--verbose_time</code></dt>
 <dd> Provide information on timing.</dd>
-<dt><code>-vu</code>, <code>&#8211;verbose_used</code></dt>
+<dt><code>-vu</code>, <code>--verbose_used</code></dt>
 <dd> Provide information on parameters used.</dd>
-<dt><code>-vv</code>, <code>&#8211;verbose_more</code></dt>
+<dt><code>-vv</code>, <code>--verbose_more</code></dt>
 <dd> Provide even more detailed output. Turns on -vvc, -vvs, -vvt and -vvu.</dd>
-<dt><code>-vvc</code>, <code>&#8211;verbose_more_conf</code></dt>
+<dt><code>-vvc</code>, <code>--verbose_more_conf</code></dt>
 <dd> Provide more information on configuration.</dd>
-<dt><code>-vvs</code>, <code>&#8211;verbose_more_stat</code></dt>
+<dt><code>-vvs</code>, <code>--verbose_more_stat</code></dt>
 <dd> Provide more information on statistics.</dd>
-<dt><code>-vvt</code>, <code>&#8211;verbose_more_time</code></dt>
+<dt><code>-vvt</code>, <code>--verbose_more_time</code></dt>
 <dd> Provide more information on timing.</dd>
-<dt><code>-vvu</code>, <code>&#8211;verbose_more_used</code></dt>
+<dt><code>-vvu</code>, <code>--verbose_more_used</code></dt>
 <dd> Provide more information on parameters used.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> The current version of qperf is printed.</dd>
-<dt><code>-ws</code>, <code>&#8211;wait_server</code> <i>Time</i></dt>
+<dt><code>-ws</code>, <code>--wait_server</code> <i>Time</i></dt>
 <dd> If the server is not ready, continue to try connecting for Time seconds before giving up. The default is 5 seconds.</dd></dl>
 <h2>TESTS</h2>
 <dl>

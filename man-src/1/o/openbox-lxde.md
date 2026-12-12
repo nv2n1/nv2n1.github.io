@@ -22,7 +22,6 @@ description: "openbox-lxde – wrapper to run openbox for LXDE"
 <h2>AUTHOR</h2>
 <p> <code>Ying-Chun Liu</code></p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>
 <h2>COPYRIGHT</h2>
 <p> CopyrightCopyright &#169; 2008 paulliu </p>

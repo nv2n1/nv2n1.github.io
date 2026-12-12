@@ -17,8 +17,7 @@ description: "fdebugdump – dumps a hierarchy of the debug info dies"
 <dd>runs the given program and dumps a hierarchical view of libraries loaded at attach time. Does not watch for loading of new modules, but that would be a good extension.</dd>
 <h2>EXAMPLE</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 fdebugdump ls
 </pre>

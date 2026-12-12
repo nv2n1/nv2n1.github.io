@@ -10,22 +10,22 @@ description: "stty – change and print terminal line settings"
 
 <p> stty &#8211; change and print terminal line settings </p>
 <h2>SYNOPSIS</h2>
-<p> <code>stty</code> [<i>,-F DEVICE | &#8211;file=DEVICE/</i>] [<i>,SETTING/</i>]&#8230;<br/>
- <code>stty</code> [<i>,-F DEVICE | &#8211;file=DEVICE/</i>] [<i>,-a|&#8211;all/</i>]<br/>
- <code>stty</code> [<i>,-F DEVICE | &#8211;file=DEVICE/</i>] [<i>,-g|&#8211;save/</i>]</p>
+<p> <code>stty</code> [<i>-F DEVICE | &#8211;file=DEVICE</i>] [<i>SETTING</i>]&#8230;<br/>
+ <code>stty</code> [<i>-F DEVICE | &#8211;file=DEVICE</i>] [<i>-a|&#8211;all</i>]<br/>
+ <code>stty</code> [<i>-F DEVICE | &#8211;file=DEVICE</i>] [<i>-g|&#8211;save</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> Print or change terminal characteristics. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;all</code></dt>
+<dt><code>-a</code>, <code>--all</code></dt>
 <dd> print all current settings in human-readable form</dd>
-<dt><code>-g</code>, <code>&#8211;save</code></dt>
+<dt><code>-g</code>, <code>--save</code></dt>
 <dd> print all current settings in a stty-readable form</dd>
-<dt><code>-F</code>, <code>&#8211;file</code>=<i>,DEVICE/</i></dt>
+<dt><code>-F</code>, <code>--file</code>=<i>DEVICE</i></dt>
 <dd> open and use the specified DEVICE instead of stdin</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> Optional &#8211; before SETTING indicates negation. An * marks non-POSIX settings. The underlying system defines which settings are available.</p>
 <h3>Special characters:</h3>

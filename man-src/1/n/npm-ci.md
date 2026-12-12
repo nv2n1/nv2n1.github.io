@@ -11,8 +11,7 @@ description: "npm-ci – Install a project with a clean slate"
 <p> <code>npm-ci</code> &#8211; Install a project with a clean slate </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm ci
 </pre>
@@ -20,8 +19,7 @@ npm ci
 <h3>Example</h3>
 <p> Make sure you have a package-lock and an up-to-date install: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ cd ./my/npm/project
 $ npm install
@@ -31,8 +29,7 @@ $ ls | grep package-lock
 </dd></dl>
 <p> Run <code>npm ci</code> in that project </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ npm ci
 added 154 packages in 5s
@@ -40,8 +37,7 @@ added 154 packages in 5s
 </dd></dl>
 <p> Configure Travis to build using <code>npm ci</code> instead of <code>npm install</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # .travis.yml
 install:

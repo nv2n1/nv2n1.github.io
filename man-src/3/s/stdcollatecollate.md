@@ -4,6 +4,7 @@ name: "stdcollatecollate"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcollatecollate/"
+description: "std::collate<CharT>::~collate - std::collate<CharT>::~collate"
 ---
 
 std::collate&lt;CharT&gt;::~collate - std::collate&lt;CharT&gt;::~collate

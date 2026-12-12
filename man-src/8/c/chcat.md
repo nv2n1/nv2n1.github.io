@@ -30,7 +30,7 @@ description: "chcat – change file SELinux security category"
 <h2>See Also</h2>
 <dl>
 <dt><a href="/docs/linux/man/1-chcon/">chcon</a>(1), <a href="/docs/linux/man/8-selinux/">selinux</a>(8), <a href="/docs/linux/man/8-semanage/">semanage</a>(8)</dt>
-<dd></dd></dl>
+</dl>
 <p> When operating on files this script wraps the chcon command.</p>
 <h2>Files</h2>
 <p>/etc/selinux/{SELINUXTYPE}/setrans.conf<br/>

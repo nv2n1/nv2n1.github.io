@@ -31,7 +31,7 @@ that PAPI_accum resets the values array to zero.
 @retval PAPI_ENOEVST 
  The event set specified does not exist. 
 @par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>* do_100events( );
 * if ( PAPI_read( EventSet, values) != PAPI_OK )
 * handle_error( 1 );

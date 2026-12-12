@@ -19,60 +19,60 @@ description: "sg_format – format or resize a SCSI disk (perhaps change its blo
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well. The options are arranged in alphabetical order based on the long option name.</p>
 <dl>
-<dt><code>-C</code>, <code>&#8211;cmplst</code>={0|1}</dt>
+<dt><code>-C</code>, <code>--cmplst</code>={0|1}</dt>
 <dd>sets the CMPLST (&quot;complete list&quot;) bit in the FORMAT UNIT cdb to 0 or 1. The default is 1 in which case the existing GLIST (grown list) is ignored. If the value is 0 then the existing GLIST is taken into account. See the LISTS section below. In most cases this bit should be left set; some MO disk drives need this bit cleared.</dd>
-<dt><code>-c</code>, <code>&#8211;count</code>=<i>COUNT</i></dt>
+<dt><code>-c</code>, <code>--count</code>=<i>COUNT</i></dt>
 <dd>where <i>COUNT</i> is the number of blocks to be formatted or media to be resized to. Can be used with either <i>&#8211;format</i> or <i>&#8211;resize</i>. With <i>&#8211;format</i> this option need not be given in which case it is assumed to be zero. With <i>&#8211;format</i> the interpretation of <i>COUNT</i> is: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>(<i>COUNT</i>&nbsp;<wbr>&gt;&nbsp;<wbr>0)&nbsp;<wbr>: only format the first&nbsp;<wbr><i>COUNT</i>&nbsp;<wbr>blocks and READ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>CAPACITY will report&nbsp;<wbr><i>COUNT</i>&nbsp;<wbr>blocks after format </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>(<i>COUNT</i>&nbsp;<wbr>=&nbsp;<wbr>0)&nbsp;<wbr>and block size unchanged : use existing block count </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>(<i>COUNT</i>&nbsp;<wbr>=&nbsp;<wbr>0)&nbsp;<wbr>and block size changed : recommended maximum block </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>count for new block size </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>(<i>COUNT</i>&nbsp;<wbr>=&nbsp;<wbr>-1)&nbsp;<wbr>: use recommended maximum block count </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>(<i>COUNT</i>&nbsp;<wbr>&lt;&nbsp;<wbr>-1)&nbsp;<wbr>: illegal<br/>
+<p>&nbsp;&nbsp;(<i>COUNT</i>&nbsp;&gt;&nbsp;0)&nbsp;: only format the first&nbsp;<i>COUNT</i>&nbsp;blocks and READ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CAPACITY will report&nbsp;<i>COUNT</i>&nbsp;blocks after format </p>
+<p>&nbsp;&nbsp;(<i>COUNT</i>&nbsp;=&nbsp;0)&nbsp;and block size unchanged : use existing block count </p>
+<p>&nbsp;&nbsp;(<i>COUNT</i>&nbsp;=&nbsp;0)&nbsp;and block size changed : recommended maximum block </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;count for new block size </p>
+<p>&nbsp;&nbsp;(<i>COUNT</i>&nbsp;=&nbsp;-1)&nbsp;: use recommended maximum block count </p>
+<p>&nbsp;&nbsp;(<i>COUNT</i>&nbsp;&lt;&nbsp;-1)&nbsp;: illegal<br/>
  With <i>&#8211;resize</i> this option must be given and <i>COUNT</i> has this interpretation: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>(<i>COUNT</i>&nbsp;<wbr>&gt;&nbsp;<wbr>0)&nbsp;<wbr>: after resize READ CAPACITY will report&nbsp;<wbr><i>COUNT</i> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>blocks </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>(<i>COUNT</i>&nbsp;<wbr>=&nbsp;<wbr>0)&nbsp;<wbr>: after resize READ CAPACITY will report 0 blocks </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>(<i>COUNT</i>&nbsp;<wbr>=&nbsp;<wbr>-1)&nbsp;<wbr>: after resize READ CAPACITY will report its </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>maximum number of blocks </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>(<i>COUNT</i>&nbsp;<wbr>&lt;&nbsp;<wbr>-1)&nbsp;<wbr>: illegal<br/>
+<p>&nbsp;&nbsp;(<i>COUNT</i>&nbsp;&gt;&nbsp;0)&nbsp;: after resize READ CAPACITY will report&nbsp;<i>COUNT</i> </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;blocks </p>
+<p>&nbsp;&nbsp;(<i>COUNT</i>&nbsp;=&nbsp;0)&nbsp;: after resize READ CAPACITY will report 0 blocks </p>
+<p>&nbsp;&nbsp;(<i>COUNT</i>&nbsp;=&nbsp;-1)&nbsp;: after resize READ CAPACITY will report its </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;maximum number of blocks </p>
+<p>&nbsp;&nbsp;(<i>COUNT</i>&nbsp;&lt;&nbsp;-1)&nbsp;: illegal<br/>
  In both cases if the given <i>COUNT</i> exceeds the maximum number of blocks (for the block size) then the disk reports an error. See NOTES section below.</p>
-<dt><code>-D</code>, <code>&#8211;dcrt</code></dt>
+<dt><code>-D</code>, <code>--dcrt</code></dt>
 <dd>this option sets the DCRT bit in the FORMAT UNIT command&#8217;s parameter list header. It will &quot;disable certification&quot;. Certification verifies that blocks are usable during the format process. Using this option may speed the format. The default action of this utility (i.e. when this option is not given) is to clear the DCRT bit thereby requesting &quot;media certification&quot;. When the DCRT bit is set, the FOV bit must also be set hence sg_format does that.</dd>
-<dt><code>-e</code>, <code>&#8211;early</code></dt>
+<dt><code>-e</code>, <code>--early</code></dt>
 <dd>during a format operation, The default action of this utility is to poll the disk every 60 seconds to determine the progress of the format operation until it is finished. When this option is given this utility will exit &quot;early&quot;, that is as soon as the format operation has commenced. Then the user can monitor the progress of the ongoing format operation with other utilities (e.g. <a href="/docs/linux/man/8-sg_turs/">sg_turs</a>(8) or <a href="/docs/linux/man/8-sg_requests/">sg_requests</a>(8)). This option and <i>&#8211;wait</i> are mutually exclusive.</dd>
-<dt><code>-f</code>, <code>&#8211;fmtpinfo</code>=<i>FPI</i></dt>
+<dt><code>-f</code>, <code>--fmtpinfo</code>=<i>FPI</i></dt>
 <dd>sets the FMTPINFO field in the FORMAT UNIT cdb to a value between 0 and 3. The default value is 0. The FMTPINFO field from SBC-3 revision 16 is a 2 bit field (bits 7 and 6 of byte 1 in the cdb). Prior to that it was a single bit field (bit 7 of byte 1 in the cdb) and there was an accompanying bit called RTO_REQ (bit 6 of byte 1 in the cdb). The deprecated options &quot;&#8211;pinfo&quot; and &quot;&#8211;rto-req&quot; represent the older usage. This option should be used in their place. See the PROTECTION TYPES section below for more information.</dd>
-<dt><code>-F</code>, <code>&#8211;format</code></dt>
+<dt><code>-F</code>, <code>--format</code></dt>
 <dd>issue a SCSI FORMAT UNIT command. <code>This will destroy all the data held on the media.</code> This option is required to change the block size of a disk. The user is given a 10 second count down to ponder the wisdom of doing this, during which time control-C (amongst other Unix commands) can be used to kill this process before it does any damage. See NOTES section for implementation details and EXAMPLES section for typical use.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>print out the usage information then exit.</dd>
-<dt><code>-l</code>, <code>&#8211;long</code></dt>
+<dt><code>-l</code>, <code>--long</code></dt>
 <dd>the default action of this utility is to assume 32 bit logical block addresses. With 512 byte block size this permits more than 2 terabytes (almost 2 ** 41 bytes) on a single disk. This option selects commands and parameters that allow for 64 bit logical block addresses. Specifically this option sets the &quot;longlba&quot; flag in the MODE SENSE (10) command and uses READ CAPACITY (16) rather than READ CAPACITY (10). If this option is not given and READ CAPACITY (10) or MODE SELECT detects a disk the needs more than 32 bits to represent its logical blocks then it is set internally. This option does not set the LONGLIST bit in the FORMAT UNIT command. The LONGLIST bit is set as required depending other parameters (e.g. when &#8216;&#8211;pie=PIE&#8217; is greater than zero).</dd>
-<dt><code>-P</code>, <code>&#8211;pfu</code>=<i>PFU</i></dt>
+<dt><code>-P</code>, <code>--pfu</code>=<i>PFU</i></dt>
 <dd>sets the &quot;Protection Field Usage&quot; field in the parameter block associated with a FORMAT UNIT command to <i>PFU</i>. The default value is 0, the only other defined value currently is 1. See the PROTECTION TYPES section below for more information.</dd>
-<dt><code>-q</code>, <code>&#8211;pie</code>=<i>PIE</i></dt>
+<dt><code>-q</code>, <code>--pie</code>=<i>PIE</i></dt>
 <dd>sets the &quot;Protection Interval Exponent&quot; field in the parameter block associated with a FORMAT UNIT command to <i>PIE</i>. The default value is 0. This field first appeared in SBC-3 revision 18.</dd>
-<dt><code>-p</code>, <code>&#8211;pinfo</code></dt>
+<dt><code>-p</code>, <code>--pinfo</code></dt>
 <dd>this option is deprecated, use the <i>&#8211;fmtpinfo=FPI</i> option instead. If used, then it sets bit 7 of byte 1 in the FORMAT UNIT cdb and that is equivalent to setting <i>&#8211;fmtpinfo=2</i>. [So if <i>&#8211;pinfo</i> is used (plus <i>&#8211;fmtpinfo=FPI</i> and <i>&#8211;pfu=PFU</i> are not given or their arguments are 0) then protection type 1 is selected.]</dd>
-<dt><code>-x</code>, <code>&#8211;poll</code>=<i>PT</i></dt>
+<dt><code>-x</code>, <code>--poll</code>=<i>PT</i></dt>
 <dd>where <i>PT</i> is the type of poll used. If <i>PT</i> is 0 then a TEST UNIT READY command is used, otherwise a REQUEST SENSE command is used. The default is currently 0 but this will change to 1 in the near future. See the NOTES sections below.</dd>
-<dt><code>-r</code>, <code>&#8211;resize</code></dt>
+<dt><code>-r</code>, <code>--resize</code></dt>
 <dd>rather than format the disk, it can be resized. This means changing the number of blocks on the device reported by the READ CAPACITY command. This option should be used with the <i>&#8211;count=COUNT</i> option. The contents of all logical blocks on the media remain unchanged when this option is used. This means that any resize operation can be reversed. This option cannot be used together with either <i>&#8211;format</i> or a <i>&#8211;size=SIZE</i> whose argument is different to the existing block size.</dd>
-<dt><code>-R</code>, <code>&#8211;rto_req</code></dt>
+<dt><code>-R</code>, <code>--rto_req</code></dt>
 <dd>The option is deprecated, use the <i>&#8211;fmtpinfo=FPI</i> option instead. If used, then it sets bit 6 of byte 1 in the FORMAT UNIT cdb.</dd>
-<dt><code>-S</code>, <code>&#8211;security</code></dt>
+<dt><code>-S</code>, <code>--security</code></dt>
 <dd>sets the &quot;Security Initialization&quot; (SI) bit in the FORMAT UNIT command&#8217;s initialization pattern descriptor within the parameter list. According to SBC-3 the default initialization pattern &quot;shall be written using a security erasure write technique&quot;. See the NOTES section on the SCSI SANITIZE command.</dd>
-<dt><code>-6</code>, <code>&#8211;six</code></dt>
+<dt><code>-6</code>, <code>--six</code></dt>
 <dd>Use 6 byte variants of MODE SENSE and MODE SELECT. The default action is to use the 10 byte variants. Some MO drives need this option set when doing a format.</dd>
-<dt><code>-s</code>, <code>&#8211;size</code>=<i>SIZE</i></dt>
+<dt><code>-s</code>, <code>--size</code>=<i>SIZE</i></dt>
 <dd>where <i>SIZE</i> is the block size (i.e. number of bytes in each block) to format the device to. The default value is whatever is currently reported by the block descriptor in a MODE SENSE command. If the block size given by this option is different from the current value then a MODE SELECT command is used to change it prior to the FORMAT UNIT command being started (as recommended in the draft standard). Many SCSI disks have 512 byte sectors by default and allow up to 16 bytes extra in a sector (i.e. 528 byte sectors). If the given size in unacceptable with the disk, most likely an &quot;Invalid field in parameter list&quot; message will appear in sense data (requires the use of &#8216;-v&#8217; to decode sense data).</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase the level of verbosity, (i.e. debug output). &quot;-vvv&quot; gives a lot more debug output.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print the version string and then exit.</dd>
-<dt><code>-w</code>, <code>&#8211;wait</code></dt>
+<dt><code>-w</code>, <code>--wait</code></dt>
 <dd>the default format action is to set the &quot;IMMED&quot; bit in the FORMAT UNIT command&#8217;s (short) parameter header. If this option (i.e. <i>&#8211;wait</i>) is given then the &quot;IMMED&quot; bit is not set. If <i>&#8211;wait</i> is given the FORMAT UNIT command waits until the format operation completes before returning its response. This can be many hours on large disks. This utility sets a 15 hour timeout on such a FORMAT UNIT command!</dd></dl>
 <h2>Lists</h2>
 <p>The SBC-3 draft (revision 29) defines PLIST, CLIST, DLIST and GLIST in section 4.13 on &quot;Medium defects&quot;. Briefly, the PLIST is the &quot;primary&quot; list of manufacturer detected defects, the CLIST (&quot;certification&quot; list) contains those detected during the format operation, the DLIST is a list of defects that can be given to the format operation. The GLIST is the grown list which starts in the format process as CLIST+DLIST and can &quot;grow&quot; later due to automatic reallocation (see the ARRE and AWRE bits in the read-write error recovery mode page (see <a href="/docs/linux/man/8-sdparm/">sdparm</a>(8))) and use of the SCSI REASSIGN BLOCKS command (see <a href="/docs/linux/man/8-sg_reassign/">sg_reassign</a>(8)). </p>
@@ -82,10 +82,10 @@ description: "sg_format – format or resize a SCSI disk (perhaps change its blo
 <p>SBC-3 drafts have added several &quot;protection types&quot; to the &quot;protection information&quot; introduced in the SBC-2 standard. See the &quot;protection information&quot; section (section 4.21 in draft SBC-3 rev 29). 8 bytes of protection information are added to each logical block (a 2 byte &quot;logical block guard&quot; (CRC), a 2 byte &quot;logical block application guard&quot;, and a 4 byte &quot;logical block reference tag&quot;). SBC-3 defines 4 protection types (types 0 to 3) with protection type 0 meaning no protection information is maintained. </p>
 <p> A device that supports protection information (i.e. supports one or more protection types of 1 or higher) sets the &quot;PROTECT&quot; bit in its standard INQUIRY response. It also sets the SPT field in the EXTENDED INQUIRY VPD page response to indicate which protection types it supports. The current protection type of a disk can be found in the &quot;P_TYPE&quot; and &quot;PROT_EN&quot; fields in the response of a READ CAPACITY (16) command (e.g. with the &#8216;sg_readcap &#8211;long&#8217; utility). </p>
 <p> Given that a device supports a particular protection type, a user can then choose to format that disk with that protection type by setting the &quot;FMTPINFO&quot; and &quot;Protection Field Usage&quot; fields in the FORMAT UNIT command. Those fields correspond to the <i>&#8211;fmtpinfo=FPI</i> and the <i>&#8211;pfu=PFU</i> options in this utility. The list below shows the four protection types followed by the options of this utility needed to select them: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>0</code>&nbsp;<wbr>: &#8211;fmtpinfo=0 &#8211;pfu=0 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>1</code>&nbsp;<wbr>: &#8211;fmtpinfo=2 &#8211;pfu=0 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>2</code>&nbsp;<wbr>: &#8211;fmtpinfo=3 &#8211;pfu=0 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>3</code>&nbsp;<wbr>: &#8211;fmtpinfo=3 &#8211;pfu=1<br/>
+<p>&nbsp;&nbsp;<code>0</code>&nbsp;: &#8211;fmtpinfo=0 &#8211;pfu=0 </p>
+<p>&nbsp;&nbsp;<code>1</code>&nbsp;: &#8211;fmtpinfo=2 &#8211;pfu=0 </p>
+<p>&nbsp;&nbsp;<code>2</code>&nbsp;: &#8211;fmtpinfo=3 &#8211;pfu=0 </p>
+<p>&nbsp;&nbsp;<code>3</code>&nbsp;: &#8211;fmtpinfo=3 &#8211;pfu=1<br/>
  The default value of <i>FPI</i> (in <i>&#8211;fmtpinfo=FPI</i>) is 0 and the default value of <i>PFU</i> (in <i>&#8211;pfu=PFU</i>) is 0. So if neither <i>&#8211;fmtpinfo=FPI</i> nor <i>&#8211;pfu=PFU</i> are given then protection type 0 (i.e. no protection information) is chosen.</p>
 <h2>Notes</h2>
 <p>The SBC-2 standard states that the REQUEST SENSE command should be used for obtaining progress indication when the format command is underway. However, tests on a selection of disks shows that TEST UNIT READY commands yield progress indications (but not REQUEST SENSE commands). So the current version of this utility defaults to using TEST UNIT READY commands to poll the disk to find out the progress of the format. The <i>&#8211;poll=PT</i> option has been added to control this. </p>
@@ -100,9 +100,9 @@ description: "sg_format – format or resize a SCSI disk (perhaps change its blo
 <p> The SCSI SANITIZE command was introduced in SBC-3 revision 27. It is closely related to the ATA sanitize disk feature set and can be used to remove all existing data from a disk. Sanitize is more likely to be implemented on modern disks (including SSDs) than FORMAT UNIT&#8217;s security initialization feature (see the <i>&#8211;security</i> option) and in some cases much faster.</p>
 <h2>Examples</h2>
 <p>These examples use Linux device names. For suitable device names in other supported Operating Systems see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page. In the first example below simply find out the existing block count and size derived from two sources: a block descriptor in a MODE SELECT command response and from the response of a READ CAPACITY commands. No changes are made:<br/>
-#&nbsp;<wbr>sg_format&nbsp;<wbr>/dev/sdm Now a simple format, leaving the block count and size as they were previously. The FORMAT UNIT command is executed in IMMED mode and the device is polled every 60 seconds to print out a progress indication:<br/>
-#&nbsp;<wbr>sg_format &#8211;format&nbsp;<wbr>/dev/sdm Now the same format, but waiting (passively) until the format operation is complete:<br/>
-#&nbsp;<wbr>sg_format &#8211;format &#8211;wait&nbsp;<wbr>/dev/sdm Next is a format in which the block size is changed to 520 bytes and the block count is set to the manufacturer&#8217;s maximum value (for that block size). Note, not all disks support changing the block size: </p>
+#&nbsp;sg_format&nbsp;/dev/sdm Now a simple format, leaving the block count and size as they were previously. The FORMAT UNIT command is executed in IMMED mode and the device is polled every 60 seconds to print out a progress indication:<br/>
+#&nbsp;sg_format &#8211;format&nbsp;/dev/sdm Now the same format, but waiting (passively) until the format operation is complete:<br/>
+#&nbsp;sg_format &#8211;format &#8211;wait&nbsp;/dev/sdm Next is a format in which the block size is changed to 520 bytes and the block count is set to the manufacturer&#8217;s maximum value (for that block size). Note, not all disks support changing the block size: </p>
 <pre><code># sg_format --format --size=520 /dev/sdm</code></pre>
 <p> Now a resize operation so that only the first 0x10000 (65536) blocks on a disk are accessible. The remaining blocks remain unaltered. # sg_format &#8211;resize &#8211;count=0x10000 /dev/sdm Now resize the disk back to its normal (maximum) block count: # sg_format &#8211;resize &#8211;count=-1 /dev/sdm One reason to format a SCSI disk is to add protection information. First check which protection types are supported by a disk (by checking the SPT field in the Extended inquiry VPD page together with the Protect bit in the standard inquiry response): # sg_vpd -p ei -l /dev/sdb</p>
 <p>extended INQUIRY data VPD page:</p>

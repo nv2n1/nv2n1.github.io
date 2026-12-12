@@ -11,12 +11,11 @@ description: "XkbAllocDeviceLedInfo – Obtain an XkbDeviceLedInfoRec structure"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Status XkbAllocDeviceLedInfo</code> <code>(XkbDeviceInfoPtr </code><i>device_info</i><code>,</code> <code>int </code><i>num_needed</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; device_info</i></dt>
-<dd>
-</dd><dd>structure in which to allocate LED space</dd>
+<dd>structure in which to allocate LED space</dd>
 <dt><i>&#8211; num_needed</i></dt>
 <dd>number of indicators to allocate space for</dd></dl>
 <h2>Description</h2>

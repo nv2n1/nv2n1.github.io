@@ -4,6 +4,7 @@ name: "edd_release"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-edd_release/"
+description: "edd_release - free edd structure"
 ---
 
 edd_release - free edd structure
@@ -15,7 +16,7 @@ edd_release - free edd structure
 <h2>Arguments</h2>
 
 <i>kobj</i>
-<dl><dd></dd><dd>kobject of edd structure</dd></dl>
+<dl><dd>kobject of edd structure</dd></dl>
 
 <h2>Description</h2>
 

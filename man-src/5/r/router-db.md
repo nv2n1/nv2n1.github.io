@@ -23,8 +23,7 @@ description: "router.db – rancid group configuration file"
 <dt><code>&lt;device_type&gt;</code></dt>
 <dd>The type of device from the set:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>agm</code> A Cisco Anomoly Guard Module (aka Riverhead). Suspect that at some point the UI will become more cisco-like and it can be merged with the IOS rancid module.</dd>
 <dd><code>alteon</code> An Alteon WebOS switches.</dd>
 <dd><code>arista</code> An Arista Networks device.</dd>

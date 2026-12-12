@@ -4,6 +4,7 @@ name: "ncl_autograph"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_autograph/"
+description: "Autograph - To draw graphs, each with a labeled background and each displaying one or more curves."
 ---
 
 Autograph - To draw graphs, each with a labeled background and each displaying one or more curves. 

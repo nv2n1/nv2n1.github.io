@@ -5,6 +5,7 @@ name: "perlpodspec"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlpodspec/"
+description: "perlpodspec - Plain Old Documentation: format specification and notes"
 ---
 
 perlpodspec - Plain Old Documentation: format specification and notes 
@@ -135,8 +136,7 @@ perlpodspec - Plain Old Documentation: format specification and notes
 </dd><dt>&quot;=back&quot;
 </dt><dd> This command indicates that this is the end of the region begun by the most recent ``=over'' command. It permits no text after the ``=back'' command.
 </dd><dt>&quot;=begin formatname&quot;
-</dt><dd>
-</dd><dt>&quot;=begin formatname parameter&quot;
+</dt><dt>&quot;=begin formatname parameter&quot;
 </dt><dd> This marks the following paragraphs (until the matching ``=end formatname'') as being for some special kind of processing. Unless ``formatname'' begins with a colon, the contained non-command paragraphs are data paragraphs. But if ``formatname'' <i>does</i> begin with a colon, then non-command paragraphs are ordinary paragraphs or data paragraphs. This is discussed in detail in the section ``About Data Paragraphs and ''=begin/=end`` Regions''. 
  It is advised that formatnames match the regexp <tt>&quot;m/\A:?[-a-zA-Z0-9_]+\z/&quot;</tt>. Everything following whitespace after the formatname is a parameter that may be used by the formatter when dealing with this region. This parameter must not be repeated in the ``=end'' paragraph. Implementors should anticipate future expansion in the semantics and syntax of the first parameter to ``=begin''/``=end''/``=for''.
 </dd><dt>&quot;=end formatname&quot;
@@ -419,8 +419,7 @@ utf8::encode($utf8_bom);
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Pod parsers may also note additional attributes including:
 </dd><dl>
 <dt>Fifth:
@@ -430,8 +429,7 @@ utf8::encode($utf8_bom);
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  (The above were numbered only for concise reference below. It is not a requirement that these be passed as an actual list or array.) 
  For example: 
  <pre>
@@ -583,8 +581,7 @@ utf8::encode($utf8_bom);
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Note that with all the above cases, you can determine which type of ``=over'' ... ``=back'' you have, by examining the first (non-``=cut'', non-``=pod'') Pod paragraph after the ``=over'' command.</dd></dl>
 
 <dt>&bull;

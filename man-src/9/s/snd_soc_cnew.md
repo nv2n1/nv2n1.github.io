@@ -4,6 +4,7 @@ name: "snd_soc_cnew"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_cnew/"
+description: "snd_soc_cnew - create new control"
 ---
 
 snd_soc_cnew - create new control
@@ -15,7 +16,7 @@ snd_soc_cnew - create new control
 <h2>Arguments</h2>
 
 <i>_template</i>
-<dl><dd></dd><dd>control template</dd></dl>
+<dl><dd>control template</dd></dl>
  
 
  <i>data</i>

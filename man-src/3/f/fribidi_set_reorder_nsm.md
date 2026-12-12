@@ -5,6 +5,7 @@ name: "fribidi_set_reorder_nsm"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fribidi_set_reorder_nsm/"
+description: "fribidi_set_reorder_nsm - set marks reordering on or off"
 ---
 
 fribidi_set_reorder_nsm - set marks reordering on or off 

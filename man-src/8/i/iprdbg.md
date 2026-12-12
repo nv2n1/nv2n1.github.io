@@ -22,9 +22,8 @@ description: "iprdbg – IBM Power RAID storage adapter debug utility"
 <h2>Files</h2>
 <dl>
 <dt>/etc/iprdbg.conf</dt>
-<dd>
-</dd><dt>/var/log/iprdbg</dt>
-<dd></dd></dl>
+<dt>/var/log/iprdbg</dt>
+</dl>
 <h2>Notes</h2>
 <p>iprdbg is part of iprutils package</p>
 <h2>See Also</h2>

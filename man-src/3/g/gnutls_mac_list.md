@@ -15,7 +15,7 @@ description: "gnutls_mac_list – API function"
 <h2>ARGUMENTS</h2>
 <dl>
 <dt> void</dt>
-<dd></dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> Get a list of hash algorithms for use as MACs. Note that not necessarily all MACs are supported in TLS cipher suites. This function is not thread safe.</p>
 <h2>RETURNS</h2>

@@ -4,6 +4,7 @@ name: "struct_snd_compr_tstamp"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_snd_compr_tstamp/"
+description: "struct_snd_compr_tstamp - timestamp descriptor"
 ---
 
 struct_snd_compr_tstamp - timestamp descriptor

@@ -26,5 +26,4 @@ description: "npm-run-script — Run arbitrary package scripts"
 <dd>npm apihelp restart</dd>
 <dt>&bull;</dt>
 <dd>npm apihelp stop</dd>
-<dd>
-</dd></dl>
+</dl>

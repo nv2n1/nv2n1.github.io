@@ -12,7 +12,7 @@ description: "mrtg – What is MRTG ?"
 <h2>DESCRIPTION</h2>
 <p> The Multi Router Traffic Grapher (MRTG) is a tool to monitor the traffic load on network links. MRTG generates HTML pages containing PNG images which provide a LIVE visual representation of this traffic. Check <a rel="nofollow" href="http://www.stat.ee.ethz.ch/mrtg/">http://www.stat.ee.ethz.ch/mrtg/</a> to see what it does. </p>
 <p> Go to<br/>
-&nbsp;<wbr><a rel="nofollow" href="http://oss.oetiker.ch/mrtg">http://oss.oetiker.ch/mrtg</a>&nbsp;<wbr> for all the details about mrtg.</p>
+&nbsp;<a rel="nofollow" href="http://oss.oetiker.ch/mrtg">http://oss.oetiker.ch/mrtg</a>&nbsp; for all the details about mrtg.</p>
 <h2>HIGHLIGHTS</h2>
 <dl>
 <dt>Portable</dt>
@@ -47,26 +47,26 @@ description: "mrtg – What is MRTG ?"
 <h2>Command-line</h2>
 <p> Mrtg is also the name of the script you have to run to poll data and generate the graphs. Most configuration is set through the configuration file; some command-line options exist all the same.</p>
 <dl>
-<dt><code>&#8211;user</code> <i>username</i> and <code>&#8211;group</code> <i>groupname</i></dt>
+<dt><code>--user</code> <i>username</i> and <code>--group</code> <i>groupname</i></dt>
 <dd> Run as the given user and/or group. (Unix Only)</dd>
-<dt><code>&#8211;lock-file</code> <i>filename</i></dt>
+<dt><code>--lock-file</code> <i>filename</i></dt>
 <dd> Use an alternate lock-file (the default is to use the configuration-file appended with <tt>&quot;_l&quot;</tt>).</dd>
-<dt><code>&#8211;confcache-file</code> <i>filename</i></dt>
+<dt><code>--confcache-file</code> <i>filename</i></dt>
 <dd> Use an alternate confcache-file (the default is to use the configuration-file appended with <tt>&quot;.ok&quot;</tt>)</dd>
-<dt><code>&#8211;logging</code> <i>filename</i>|<code>eventlog</code></dt>
+<dt><code>--logging</code> <i>filename</i>|<code>eventlog</code></dt>
 <dd> If this is set to writable filename, all output from mrtg (warnings, debug messages, errors) will go to <i>filename</i>. If you are running on Win32 you can specify <code>eventlog</code> instead of a filename which will send all error to the windows event log. </dd>
 <p> <code>NOTE:</code>Note, there is no Message DLL for mrtg. This has the side effect that the windows event logger will display a nice message with every entry in the event log, complaing about the fact that mrtg has no message dll. If any of the Windows folks want to contribute one, they are welcome.</p>
-<dt><code>&#8211;daemon</code></dt>
+<dt><code>--daemon</code></dt>
 <dd> Put MRTG into the background, running as a daemon. This works the same way as the config file option, but the switch is required for proper FHS operation (because /var/run is writable only by root)</dd>
-<dt><code>&#8211;fhs</code></dt>
+<dt><code>--fhs</code></dt>
 <dd> Configure all mrtg paths to conform to the FHS specification; <a rel="nofollow" href="http://www.pathname.com/fhs/">http://www.pathname.com/fhs/</a></dd>
-<dt><code>&#8211;check</code></dt>
+<dt><code>--check</code></dt>
 <dd> Only check the cfg file for errors. Do not do anything.</dd>
-<dt><code>&#8211;pid-file=s</code></dt>
+<dt><code>--pid-file=s</code></dt>
 <dd> Define the name and path of the pid file for mrtg running as a daemon</dd>
-<dt><code>&#8211;log-only</code></dt>
+<dt><code>--log-only</code></dt>
 <dd> Only update the logfile, do not produce graphics or html pages</dd>
-<dt><code>&#8211;debug=s</code></dt>
+<dt><code>--debug=s</code></dt>
 <dd> Enable debug options. The argument of the debug option is a comma separated list of debug values: </dd>
 <pre>
  cfg  - watch the config file reading

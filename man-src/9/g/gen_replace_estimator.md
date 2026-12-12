@@ -13,8 +13,7 @@ description: "gen_replace_estimator – replace rate estimator configuration"
 <h2>Arguments</h2>
 <p><i>bstats</i></p>
 <dl>
-<dd>
-</dd><dd>basic statistics</dd></dl>
+<dd>basic statistics</dd></dl>
 <p> <i>cpu_bstats</i></p>
 <dl>
 <dd>bstats per cpu</dd></dl>

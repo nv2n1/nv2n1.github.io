@@ -13,8 +13,7 @@ description: "ata_host_init – Initialize a host struct for sas (ipr, libsas)"
 <h2>Arguments</h2>
 <p><i>host</i></p>
 <dl>
-<dd>
-</dd><dd>host to initialize</dd></dl>
+<dd>host to initialize</dd></dl>
 <p> <i>dev</i></p>
 <dl>
 <dd>device host is attached to</dd></dl>

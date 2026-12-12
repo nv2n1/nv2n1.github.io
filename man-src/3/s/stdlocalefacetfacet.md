@@ -4,6 +4,7 @@ name: "stdlocalefacetfacet"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlocalefacetfacet/"
+description: "std::locale::facet::facet - std::locale::facet::facet"
 ---
 
 std::locale::facet::facet - std::locale::facet::facet

@@ -8,14 +8,13 @@ description: "ntpq – standard NTP query program"
 ---
 
 <p>ntpq &#8211; standard NTP query program</p>
-<h2>&nbsp;<wbr></h2>
+<h2>&nbsp;</h2>
 <h2>Synopsis</h2>
 <p><code>ntpq [-46dinp] [-c </code><i>command</i><code>] [</code><i>host</i><code>] [&#8230;]</code> </p>
 <h2>Description</h2>
 <p>The <code>ntpq</code> utility program is used to monitor NTP daemon <code>ntpd</code> operations and determine performance. It uses the standard NTP mode 6 control message formats defined in Appendix B of the NTPv3 specification RFC1305. The same formats are used in NTPv4, although some of the variable names have changed and new ones added. The description on this page is for the NTPv4 variables. The program can be run either in interactive mode or controlled using command line arguments. Requests to read and write arbitrary variables can be assembled, with raw and pretty-printed output options being available. The <code>ntpq</code> can also obtain and print a list of peers in a common format by sending multiple queries to the server. If one or more request options is included on the command line when <code>ntpq</code> is executed, each of the requests will be sent to the NTP servers running on each of the hosts given as command line arguments, or on localhost by default. If no request options are given, <code>ntpq</code> will attempt to read commands from the standard input and execute these on the NTP server running on the first host given on the command line, again defaulting to localhost when no other host is specified. <code>ntpq</code> will prompt for commands if the standard input is a terminal device. <code>ntpq</code> uses NTP mode 6 packets to communicate with the NTP server, and hence can be used to query any compatible server on the network which permits it. Note that since NTP is a UDP protocol this communication will be somewhat unreliable, especially over large distances in terms of network topology. <code>ntpq</code> makes one attempt to retransmit requests, and will time requests out if the remote host is not heard from within a suitable timeout time. Note that in contexts where a host name is expected, a <code>-4</code> qualifier preceding the host name forces DNS resolution to the IPv4 namespace, while a <code>-6</code> qualifier forces DNS resolution to the IPv6 namespace. For examples and usage, see the NTP Debugging Techniques page. Command line options are described following. Specifying a command line option other than <code>-i</code> or <code>-n</code> will cause the specified query (queries) to be sent to the indicated host(s) immediately. Otherwise, <code>ntpq</code> will attempt to read interactive format commands from the standard input.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-4</code></dt>
 <dd>Force DNS resolution of following host names on the command line to the IPv4 namespace.</dd>
 <dt><code>-6</code></dt>
@@ -34,17 +33,13 @@ description: "ntpq – standard NTP query program"
 <h2>Internal Commands</h2>
 <p>Interactive format commands consist of a keyword followed by zero to four arguments. Only enough characters of the full keyword to uniquely identify the command need be typed. The output of a command is normally sent to the standard output, but optionally the output of individual commands may be sent to a file by appending a <code>&gt;</code>, followed by a file name, to the command line. A number of interactive format commands are executed entirely within the <code>ntpq</code> program itself and do not result in NTP mode-6 requests being sent to a server. These are described following. </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>? [</code><i>command_keyword</i><code>]</code></dt>
-<dd>
-</dd><dt><code>help [</code><i>command_keyword</i><code>]</code></dt>
+<dt><code>help [</code><i>command_keyword</i><code>]</code></dt>
 <dd>A <code>?</code> by itself will print a list of all the command keywords known to <code>ntpq</code>46 A <code>?</code> followed by a command keyword will print function and usage information about the command.</dd>
 <dt><code>addvars </code><i>name</i><code> [ = </code><i>value</i><code>] [&#8230;]</code></dt>
-<dd>
-</dd><dt><code>rmvars </code><i>name</i><code> [&#8230;]</code></dt>
-<dd>
-</dd><dt><code>clearvars</code></dt>
+<dt><code>rmvars </code><i>name</i><code> [&#8230;]</code></dt>
+<dt><code>clearvars</code></dt>
 <dd>The arguments to this command consist of a list of items of the form <i>name</i><code> = </code><i>value</i>, where the <code>= </code><i>value</i> is ignored, and can be omitted in read requests. <code>ntpq</code> maintains an internal list in which data to be included in control messages can be assembled, and sent using the <code>readlist</code> and <code>writelist</code> commands described below. The <code>addvars</code> command allows variables and optional values to be added to the list. If more than one variable is to be added, the list should be comma-separated and not contain white space. The <code>rmvars</code> command can be used to remove individual variables from the list, while the <code>clearlist</code> command removes all variables from the list.</dd>
 <dt><code>cooked</code></dt>
 <dd>Display server messages in prettyprint format.</dd>
@@ -72,8 +67,7 @@ description: "ntpq – standard NTP query program"
 <h2>Control Message Commands</h2>
 <p>Association IDs are used to identify system, peer and clock variables. System variables are assigned an association ID of zero and system name space, while each association is assigned a nonzero association ID and peer namespace. Most control commands send a single mode-6 message to the server and expect a single response message. The exceptions are the <code>peers</code> command, which sends a series of messages, and the <code>mreadlist</code> and <code>mreadvar</code> commands, which iterate over a range of associations. </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>associations</code></dt>
 <dd>Display a list of mobilized associations in the form <code>ind assid status conf reach auth condition last_event cnt</code> </dd>
 <table BORDER WIDTH=100%>
@@ -129,8 +123,7 @@ description: "ntpq – standard NTP query program"
 </tr>
 </table>
 <dt><code>clockvar </code><i>assocID</i><code> [</code><i>name</i><code> [ = </code><i>value</i><code> [&#8230;]] [&#8230;]</code></dt>
-<dd>
-</dd><dt><code>cv </code><i>assocID</i><code> [</code><i>name</i><code> [ = </code><i>value</i><code> [&#8230;] ][&#8230;]</code></dt>
+<dt><code>cv </code><i>assocID</i><code> [</code><i>name</i><code> [ = </code><i>value</i><code> [&#8230;] ][&#8230;]</code></dt>
 <dd>Display a list of clock variables for those assocations supporting a reference clock.</dd>
 <dt><code>:config [&#8230;]</code></dt>
 <dd>Send the remainder of the command line, including whitespace, to the server as a run-time configuration command in the same format as the configuration file. This command is experimental until further notice and clarification. Authentication is of course required.</dd>
@@ -141,8 +134,7 @@ description: "ntpq – standard NTP query program"
 <dt><code>lassociations</code></dt>
 <dd>Perform the same function as the associations command, execept display mobilized and unmobilized associations.</dd>
 <dt><code>mreadvar </code><i>assocID</i><i>assocID</i><code> [ </code><i>variable_name</i><code> [ = </code><i>value</i><code>[ &#8230; ]</code></dt>
-<dd>
-</dd><dt><code>mrv </code><i>assocID</i><i>assocID</i><code> [ </code><i>variable_name</i><code> [ = </code><i>value</i><code>[ &#8230; ]</code></dt>
+<dt><code>mrv </code><i>assocID</i><i>assocID</i><code> [ </code><i>variable_name</i><code> [ = </code><i>value</i><code>[ &#8230; ]</code></dt>
 <dd>Perform the same function as the <code>readvar</code> command, except for a range of association IDs. This range is determined from the association list cached by the most recent <code>associations</code> command.</dd>
 <dt><code>passociations</code></dt>
 <dd>Perform the same function as the <code>associations command</code>, except that it uses previously stored data rather than making a new query.</dd>
@@ -213,8 +205,7 @@ description: "ntpq – standard NTP query program"
 </tr>
 </table>
 <dt><code>readvar </code><i>assocID</i><i>name</i><code> [ = </code><i>value</i><code> ] [,&#8230;]</code></dt>
-<dd>
-</dd><dt><code>rv </code><i>assocID</i><code> [ </code><i>name</i><code> ] [,&#8230;]</code></dt>
+<dt><code>rv </code><i>assocID</i><code> [ </code><i>name</i><code> ] [,&#8230;]</code></dt>
 <dd>Display the specified variables. If <i>assocID</i> is zero, the variables are from the system variables name space, otherwise they are from the peer variables name space. The <i>assocID</i> is required, as the same name can occur in both spaces. If no <i>name</i> is included, all operative variables in the name space are displayed. In this case only, if the <i>assocID</i> is omitted, it is assumed zero. Multiple names are specified with comma separators and without whitespace. Note that time values are represented in milliseconds and frequency values in parts-per-million (PPM). Some NTP timestamps are represented in the format YYYYMMDDTTTT, where YYYY is the year, MM the month of year, DD the day of month and TTTT the time of day.</dd>
 <dt><code>saveconfig </code><i>filename</i></dt>
 <dd>Write the current configuration, including any runtime modifications given with <code>:config</code> or <code>config-from-file</code>, to the ntpd host&#8217;s file <i>filename</i>46 This command will be rejected by the server unless saveconfigdir appears in the <code>ntpd</code> configuration file. <i>filename</i> can use strftime() format specifiers to substitute the current date and time, for example, <code>saveconfig ntp-%Y%m%d-%H%M%S.conf</code>46 The filename used is stored in system variable <code>savedconfig</code>46 Authentication is required.</dd>
@@ -349,12 +340,10 @@ description: "ntpq – standard NTP query program"
 </tr>
 </table>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>The jitter and wander statistics are exponentially-weighted RMS averages. The system jitter is defined in the NTPv4 specification; the clock jitter statistic is computed by the clock discipline module.</dt>
-<dd>
-</dd><dt>When the NTPv4 daemon is compiled with the OpenSSL software library, additional system variables are displayed, including some or all of the following, depending on the particular Autokey dance:</dt>
-<dd></dd></dl>
+<dt>When the NTPv4 daemon is compiled with the OpenSSL software library, additional system variables are displayed, including some or all of the following, depending on the particular Autokey dance:</dt>
+</dl>
 </dl>
 <table BORDER WIDTH=100%>
 <tr VALIGN=top>

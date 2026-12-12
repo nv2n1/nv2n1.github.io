@@ -87,7 +87,7 @@ description: "arc – pc archive utility"
 <h2>BUGS</h2>
 <p> <i>Arc</i> behaves just like the PC version of the program; all functions of the &quot;usage&quot; display are working. Full compatibility with PC ARC files is maintained, the price for which is that <i>arc</i> doesn&#8217;t like long filenames, and can only archive files with names of up to 12 characters. It will *sometimes* do The Right Thing with them, but I suggest you put long-winded filenames in a &quot;shar&quot; before <i>arc</i>ing them. </p>
 <p> There shouldn&#8217;t be any problems, (hah!) but if you find any, please send them to me at: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>hyc [at] hanauma.jpl.nasa.gov</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>hyc [at] hanauma.jpl.nasa.gov</p>
 <h2>AUTHORS</h2>
 <p> Original MSDOS program by Thom Henderson<br/>
  COPYRIGHT(C) 1985-87 by System Enhancement Associates; ALL RIGHTS RESERVED </p>

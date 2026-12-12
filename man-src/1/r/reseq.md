@@ -17,15 +17,15 @@ description: "reseq – manual page for reseq 1.0.0"
 <h2>DESCRIPTION</h2>
 <p> Reverse the translations made by teseq.</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print usage information (this message).</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Display version and warrantee</dd>
-<dt><code>&#8211;replay</code></dt>
+<dt><code>--replay</code></dt>
 <dd> Obey delay lines for video-style playback.</dd>
 <dt><code>-d</code> DIVISOR</dt>
 <dd> Play back at DIVISOR times the normal speed.</dd>
-<dt><code>-t</code>, <code>&#8211;timings</code>=<i>FILE</i></dt>
+<dt><code>-t</code>, <code>--timings</code>=<i>FILE</i></dt>
 <dd> Output timing data to FILE, in the format used by script <code>-t</code> and scriptreplay.</dd></dl>
 <h2>REPORTING BUGS</h2>
 <p> Report bugs to bug-teseq [at] gnu.org</p>
@@ -34,6 +34,5 @@ description: "reseq – manual page for reseq 1.0.0"
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>reseq</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>reseq</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info reseq</code></dd></dl>
+<dd> <code>info reseq</code></dd></dl>
 <p> should give you access to the complete manual. </p>

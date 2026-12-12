@@ -4,6 +4,7 @@ name: "pci_d3cold_enable"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_d3cold_enable/"
+description: "pci_d3cold_enable - Enable D3cold for device"
 ---
 
 pci_d3cold_enable - Enable D3cold for device
@@ -15,7 +16,7 @@ pci_d3cold_enable - Enable D3cold for device
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>PCI device to handle</dd></dl>
+<dl><dd>PCI device to handle</dd></dl>
 
 <h2>Description</h2>
 

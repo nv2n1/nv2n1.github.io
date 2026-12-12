@@ -22,59 +22,45 @@ stg refresh[options][--][ &lt; files or dirs &gt; ]
 <h2>OPTIONS</h2>
 <p> -u, &#8211;update</p>
 <dl>
-<dt>
-</dt><dd> Only update the current patch files.</dd></dl>
+<dd> Only update the current patch files.</dd></dl>
 <p> -i, &#8211;index</p>
 <dl>
-<dt>
-</dt><dd> Instead of setting the patch top to the current contents of the worktree, set it to the current contents of the index.</dd></dl>
+<dd> Instead of setting the patch top to the current contents of the worktree, set it to the current contents of the index.</dd></dl>
 <p> -F, &#8211;force</p>
 <dl>
-<dt>
-</dt><dd> Instead of warning the user when some work has already been staged (such as with git add interactive mode) force a full refresh.</dd></dl>
+<dd> Instead of warning the user when some work has already been staged (such as with git add interactive mode) force a full refresh.</dd></dl>
 <p> -p PATCH, &#8211;patch PATCH</p>
 <dl>
-<dt>
-</dt><dd> Refresh (applied) PATCH instead of the top patch.</dd></dl>
+<dd> Refresh (applied) PATCH instead of the top patch.</dd></dl>
 <p> -e, &#8211;edit</p>
 <dl>
-<dt>
-</dt><dd> Invoke an editor for the patch description.</dd></dl>
+<dd> Invoke an editor for the patch description.</dd></dl>
 <p> -a NOTE, &#8211;annotate NOTE</p>
 <dl>
-<dt>
-</dt><dd> Annotate the patch log entry.</dd></dl>
+<dd> Annotate the patch log entry.</dd></dl>
 <p> -m MESSAGE, &#8211;message MESSAGE</p>
 <dl>
-<dt>
-</dt><dd> Use MESSAGE instead of invoking the editor.</dd></dl>
+<dd> Use MESSAGE instead of invoking the editor.</dd></dl>
 <p> -f FILE, &#8211;file FILE</p>
 <dl>
-<dt>
-</dt><dd> Use the contents of FILE instead of invoking the editor. (If FILE is &quot;-&quot;, write to stdout.)</dd></dl>
+<dd> Use the contents of FILE instead of invoking the editor. (If FILE is &quot;-&quot;, write to stdout.)</dd></dl>
 <p> &#8211;sign</p>
 <dl>
-<dt>
-</dt><dd> Add a &quot;Signed-off-by:&quot; to the end of the patch.</dd></dl>
+<dd> Add a &quot;Signed-off-by:&quot; to the end of the patch.</dd></dl>
 <p> &#8211;ack</p>
 <dl>
-<dt>
-</dt><dd> Add an &quot;Acked-by:&quot; line to the end of the patch.</dd></dl>
+<dd> Add an &quot;Acked-by:&quot; line to the end of the patch.</dd></dl>
 <p> &#8211;author &quot;NAME &lt;EMAIL&gt;&quot;</p>
 <dl>
-<dt>
-</dt><dd> Set the author details.</dd></dl>
+<dd> Set the author details.</dd></dl>
 <p> &#8211;authname NAME</p>
 <dl>
-<dt>
-</dt><dd> Set the author name.</dd></dl>
+<dd> Set the author name.</dd></dl>
 <p> &#8211;authemail EMAIL</p>
 <dl>
-<dt>
-</dt><dd> Set the author email.</dd></dl>
+<dd> Set the author email.</dd></dl>
 <p> &#8211;authdate DATE</p>
 <dl>
-<dt>
-</dt><dd> Set the author date.</dd></dl>
+<dd> Set the author date.</dd></dl>
 <h2>STGIT</h2>
 <p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>

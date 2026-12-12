@@ -24,34 +24,33 @@ description: "eulb-create-lb – Create a load balancer"
 <dd> name of the new load balancer (required)</dd></dl>
 <h3>optional arguments:</h3>
 <dl>
-<dt><code>-s</code> SUBNET1,SUBNET2,&#8230;, <code>&#8211;subnets</code> SUBNET1,SUBNET2,&#8230;</dt>
+<dt><code>-s</code> SUBNET1,SUBNET2,&#8230;, <code>--subnets</code> SUBNET1,SUBNET2,&#8230;</dt>
 <dd> [VPC only] subnets the load balancer should run in (required)</dd>
-<dt><code>-z</code> ZONE1,ZONE2,&#8230;, <code>&#8211;availability-zones</code> ZONE1,ZONE2,&#8230;</dt>
+<dt><code>-z</code> ZONE1,ZONE2,&#8230;, <code>--availability-zones</code> ZONE1,ZONE2,&#8230;</dt>
 <dd> [Non-VPC only] availability zones the load balancer should run in (required)</dd>
-<dt><code>-l</code> &quot;lb-port=PORT, protocol={HTTP,HTTPS,SSL,TCP}, instance-port=PORT, instance-protocol={HTTP,HTTPS,SSL,TCP}, cert-id=ARN&quot;, <code>&#8211;listener</code> &quot;lb-port=PORT, protocol={HTTP,HTTPS,SSL,TCP}, instance-port=PORT, instance-protocol={HTTP,HTTPS,SSL,TCP}, cert-id=ARN&quot;</dt>
+<dt><code>-l</code> &quot;lb-port=PORT, protocol={HTTP,HTTPS,SSL,TCP}, instance-port=PORT, instance-protocol={HTTP,HTTPS,SSL,TCP}, cert-id=ARN&quot;, <code>--listener</code> &quot;lb-port=PORT, protocol={HTTP,HTTPS,SSL,TCP}, instance-port=PORT, instance-protocol={HTTP,HTTPS,SSL,TCP}, cert-id=ARN&quot;</dt>
 <dd> port/protocol settings for the load balancer, where lb-port is the external port number, protocol is the external protocol, instance-port is the back end server port number, instance-protocol is the protocol to use for routing traffic to back end instances, and cert-id is the ARN of the server certificate to use for encrypted connections. lb-port, protocol, and instance-port are required. This option may be used multiple times. (at least 1 required)</dd>
-<dt><code>-i</code> internal, <code>&#8211;scheme</code> internal</dt>
+<dt><code>-i</code> internal, <code>--scheme</code> internal</dt>
 <dd> [VPC only] &quot;internal&quot; to make the new load balancer private to a VPC</dd>
-<dt><code>-g</code> GROUP1,GROUP2,&#8230;, <code>&#8211;security-groups</code> GROUP1,GROUP2,&#8230;</dt>
+<dt><code>-g</code> GROUP1,GROUP2,&#8230;, <code>--security-groups</code> GROUP1,GROUP2,&#8230;</dt>
 <dd> [VPC only] IDs of the security groups to assign to the new load balancer</dd>
-<dt><code>-t</code> KEY=VALUE, <code>&#8211;tag</code> KEY=VALUE</dt>
+<dt><code>-t</code> KEY=VALUE, <code>--tag</code> KEY=VALUE</dt>
 <dd> key and value of a tag to add to the new load balancer</dd>
-<dt><code>&#8211;show-empty-fields</code></dt>
+<dt><code>--show-empty-fields</code></dt>
 <dd> show empty values as &quot;(nil)&quot;</dd>
-<dt><code>-U</code> URL, <code>&#8211;url</code> URL</dt>
+<dt><code>-U</code> URL, <code>--url</code> URL</dt>
 <dd> load balancing service endpoint URL</dd>
-<dt><code>&#8211;region</code> USER [at] REGION</dt>
+<dt><code>--region</code> USER [at] REGION</dt>
 <dd> region and/or user names to search when looking up config file data</dd>
-<dt> <code>-I</code> KEY_ID, <code>&#8211;access-key-id</code> KEY_ID</dt>
-<dt> <code>-S</code> KEY, <code>&#8211;secret-key</code> KEY</dt>
-<dt> <code>&#8211;security-token</code> TOKEN</dt>
-<dt><code>&#8211;debug</code></dt>
-<dd>
-</dd><dd>show debugging output</dd>
-<dt><code>&#8211;debugger</code></dt>
+<dt> <code>-I</code> KEY_ID, <code>--access-key-id</code> KEY_ID</dt>
+<dt> <code>-S</code> KEY, <code>--secret-key</code> KEY</dt>
+<dt> <code>--security-token</code> TOKEN</dt>
+<dt><code>--debug</code></dt>
+<dd>show debugging output</dd>
+<dt><code>--debugger</code></dt>
 <dd> launch interactive debugger on error</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show the program&#8217;s version and exit</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> show this help message and exit </dd>
 </dl>

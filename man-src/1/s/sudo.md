@@ -11,10 +11,10 @@ description: "sudo, sudoedit – execute a command as another user"
 <p> sudo, sudoedit &#8211; execute a command as another user </p>
 <h2>SYNOPSIS</h2>
 <p> <code>sudo</code> <code>-h</code> | <code>-K</code> | <code>-k</code> | <code>-L</code> | <code>-V</code> </p>
-<p> <code>sudo</code> <code>-v</code> [<code>-AknS</code>] [<code>-g</code>&nbsp;<wbr><i>group name</i>|<i>#gid</i>] [<code>-p</code>&nbsp;<wbr><i>prompt</i>] [<code>-u</code>&nbsp;<wbr><i>username</i>|<i>#uid</i>] </p>
-<p> <code>sudo</code> <code>-l[l]</code> [<code>-AknS</code>] [<code>-g</code>&nbsp;<wbr><i>group name</i>|<i>#gid</i>] [<code>-p</code>&nbsp;<wbr><i>prompt</i>] [<code>-U</code>&nbsp;<wbr><i>user name</i>] [<code>-u</code>&nbsp;<wbr><i>user name</i>|<i>#uid</i>] [<i>command</i>] </p>
-<p> <code>sudo</code> [<code>-AbEHnPS</code>] [<code>-C</code>&nbsp;<wbr><i>fd</i>] [<code>-g</code>&nbsp;<wbr><i>group name</i>|<i>#gid</i>] [<code>-p</code>&nbsp;<wbr><i>prompt</i>] [<code>-r</code>&nbsp;<wbr><i>role</i>] [<code>-t</code>&nbsp;<wbr><i>type</i>] [<code>-u</code>&nbsp;<wbr><i>user name</i>|<i>#uid</i>] [<code>VAR</code>=<i>value</i>] [<code>-i</code>&nbsp;<wbr>|&nbsp;<wbr><code>-s</code>] [<i>command</i>] </p>
-<p> <code>sudoedit</code> [<code>-AnS</code>] [<code>-C</code>&nbsp;<wbr><i>fd</i>] [<code>-g</code>&nbsp;<wbr><i>group name</i>|<i>#gid</i>] [<code>-p</code>&nbsp;<wbr><i>prompt</i>] [<code>-u</code>&nbsp;<wbr><i>user name</i>|<i>#uid</i>] file &#8230;</p>
+<p> <code>sudo</code> <code>-v</code> [<code>-AknS</code>] [<code>-g</code>&nbsp;<i>group name</i>|<i>#gid</i>] [<code>-p</code>&nbsp;<i>prompt</i>] [<code>-u</code>&nbsp;<i>username</i>|<i>#uid</i>] </p>
+<p> <code>sudo</code> <code>-l[l]</code> [<code>-AknS</code>] [<code>-g</code>&nbsp;<i>group name</i>|<i>#gid</i>] [<code>-p</code>&nbsp;<i>prompt</i>] [<code>-U</code>&nbsp;<i>user name</i>] [<code>-u</code>&nbsp;<i>user name</i>|<i>#uid</i>] [<i>command</i>] </p>
+<p> <code>sudo</code> [<code>-AbEHnPS</code>] [<code>-C</code>&nbsp;<i>fd</i>] [<code>-g</code>&nbsp;<i>group name</i>|<i>#gid</i>] [<code>-p</code>&nbsp;<i>prompt</i>] [<code>-r</code>&nbsp;<i>role</i>] [<code>-t</code>&nbsp;<i>type</i>] [<code>-u</code>&nbsp;<i>user name</i>|<i>#uid</i>] [<code>VAR</code>=<i>value</i>] [<code>-i</code>&nbsp;|&nbsp;<code>-s</code>] [<i>command</i>] </p>
+<p> <code>sudoedit</code> [<code>-AnS</code>] [<code>-C</code>&nbsp;<i>fd</i>] [<code>-g</code>&nbsp;<i>group name</i>|<i>#gid</i>] [<code>-p</code>&nbsp;<i>prompt</i>] [<code>-u</code>&nbsp;<i>user name</i>|<i>#uid</i>] file &#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> <code>sudo</code> allows a permitted user to execute a <i>command</i> as the superuser or another user, as specified in the <i>sudoers</i> file. The real and effective uid and gid are set to match those of the target user as specified in the passwd file and the group vector is initialized based on the group file (unless the <code>-P</code> option was specified). If the invoking user is root or if the target user is the same as the invoking user, no password is required. Otherwise, <code>sudo</code> requires that users authenticate themselves with a password by default (NOTE: in the default configuration this is the user&#8217;s password, not the root password). Once a user has been authenticated, a time stamp is updated and the user may then use sudo without a password for a short period of time (<tt> 5<br/>
  </tt> minutes unless overridden in <i>sudoers</i>). </p>
@@ -58,8 +58,7 @@ description: "sudo, sudoedit – execute a command as another user"
 <dd> If they have been modified, the temporary files are copied back to their original location and the temporary versions are removed.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the specified file does not exist, it will be created. Note that unlike most commands run by <code>sudo</code>, the editor is run with the invoking user&#8217;s environment unmodified. If, for some reason, <code>sudo</code> is unable to update a file with its edited version, the user will receive a warning and the edited copy will remain in a temporary file.</dd></dl>
 <dt>-g <i>group</i></dt>
 <dd> Normally, <code>sudo</code> sets the primary group to the one specified by the passwd database for the user the command is being run as (by default, root). The <code>-g</code> (<i>group</i>) option causes <code>sudo</code> to run the specified command with the primary group set to <i>group</i>. To specify a <i>gid</i> instead of a <i>group name</i>, use <i>#gid</i>. When running commands as a <i>gid</i>, many shells require that the &#8216;#&#8217; be escaped with a backslash (&#8216;\&#8217;). If no <code>-u</code> option is specified, the command will be run as the invoking user (not root). In either case, the primary group will be set to <i>group</i>.</dd>
@@ -108,8 +107,7 @@ description: "sudo, sudoedit – execute a command as another user"
  </tt> character</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The prompt specified by the <code>-p</code> option will override the system password prompt on systems that support PAM unless the <i>passprompt_override</i> flag is disabled in <i>sudoers</i>.</dd></dl>
 <dt>-r <i>role</i></dt>
 <dd> The <code>-r</code> (<i>role</i>) option causes the new (SELinux) security context to have the role specified by <i>role</i>.</dd>

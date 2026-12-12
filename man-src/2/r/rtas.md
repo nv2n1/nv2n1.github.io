@@ -11,8 +11,7 @@ description: "rtas – Allows userspace to call RTAS (Run Time Abstraction Servi
 <p> rtas &#8211; Allows userspace to call RTAS (Run Time Abstraction Services)</p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt>
-</dt><dd>int&nbsp;<wbr><code>ppc_rtas</code>&nbsp;<wbr>(struct rtas_args&nbsp;<wbr><i>*uargs</i>); </dd>
+<dd>int&nbsp;<code>ppc_rtas</code>&nbsp;(struct rtas_args&nbsp;<i>*uargs</i>); </dd>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>ppc_rtas</code> enables userspace manipulation of the RunTime Abstraction Services (RTAS). RTAS provides for a portable method of access and setting system information. For example, you could gather information on various system sensors and set poweron values. RTAS is accessed via the /proc entry called &quot;rtas&quot;. Manipulations on RTAS are implemented via command line arguments on /proc/rtas. The values for <i>uargs</i> vary greatly. For more information, see the <i>view/arch/ppcKconfig</i> file. </p>

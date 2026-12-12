@@ -4,6 +4,7 @@ name: "stdexperimentalrangessizedrange"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangessizedrange/"
+description: "std::experimental::ranges::SizedRange - std::experimental::ranges::SizedRange"
 ---
 
 std::experimental::ranges::SizedRange - std::experimental::ranges::SizedRange

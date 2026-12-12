@@ -4,6 +4,7 @@ name: "ncl_pwrzi"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_pwrzi/"
+description: "PWRZI - A character-plotting routine for plotting characters in three-space when using Isosurface. For a large class of possible positions, the hidden..."
 ---
 
 PWRZI - A character-plotting routine for plotting characters in three-space when using Isosurface. For a large class of possible positions, the hidden character problem is solved.
@@ -29,7 +30,7 @@ SUBROUTINE PWRZI (X,Y,Z,ID,N,ISIZE,LINE,ITOP,ICNT)
 </dt><dd>(an input expression of type INTEGER) is the number of characters in ID.
 </dd><dt>ISIZE
 </dt><dd>(an input expression of type INTEGER) specifies the size of the characters to be used:
-</dd><dl><dd></dd><dl><dt>&bull;
+</dd><dl><dl><dt>&bull;
 </dt><dd>If between 0 and 3, ISIZE is 1., 1.5, 2., or 3. times a standard width equal to 1/128th of the screen width.
 </dd><dt>&bull;
 </dt><dd>If greater than 3, ISIZE is the character width in plotter address units (by default, 1/1024th of the screen width).</dd></dl></dl><dt>LINE
@@ -44,7 +45,7 @@ SUBROUTINE PWRZI (X,Y,Z,ID,N,ISIZE,LINE,ITOP,ICNT)
 </dt><dd>(an input expression of type INTEGER) specifies the direction from the center of the first character to the top of the first character (the potential values for ITOP are the same as those for LINE as given above). Note that LINE cannot equal ITOP even in absolute value.
 </dd><dt>ICNT
 </dt><dd>(an input expression of type INTEGER) is the centering option:
-</dd><dl><dd></dd><dl><dt>-1
+</dd><dl><dl><dt>-1
 </dt><dd>(X,Y,Z) is the center of the left edge of the first character.
 </dd><dt>+0
 </dt><dd>(X,Y,Z) is the center of the entire string.

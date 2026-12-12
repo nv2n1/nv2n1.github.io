@@ -46,7 +46,7 @@ description: "scalac – Compiler for the Scala 2 language"
  </dd>
 <dd> <p> The default class path is the current directory. Setting the CLASSPATH variable or using the -classpath command-line option overrides that default, so if you want to include the current directory in the search path, you must include &quot;.&quot; in the new settings. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>-d</code> &lt;<i>directory|jar</i>&gt; </dt>
 <dd> <p> Specify where to place generated class files. </p>
  </dd>
@@ -55,7 +55,7 @@ description: "scalac – Compiler for the Scala 2 language"
  </dd>
 <dd> <p> Available since Scala version 2.2.1 </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>-encoding</code> &lt;<i>encoding</i>&gt; </dt>
 <dd> <p> Specify character encoding used by source files. </p>
  </dd>
@@ -63,7 +63,7 @@ description: "scalac – Compiler for the Scala 2 language"
  </dd>
 <dd> <p> <code> scala&gt; </code>new java.io.InputStreamReader(System.in).getEncoding </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>-explaintypes</code></dt>
 <dd> <p> Explain type errors in more detail. </p>
  </dd>
@@ -81,7 +81,7 @@ description: "scalac – Compiler for the Scala 2 language"
  </dd>
 <dd> <p> &quot;notailcalls&quot; generates all of the above and <i>will not</i> perform tail call optimization. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>-help</code></dt>
 <dd> <p> Print a synopsis of standard options. </p>
  </dd>
@@ -114,7 +114,7 @@ description: "scalac – Compiler for the Scala 2 language"
  </dd>
 <dd> <p> The default value is &quot;jvm-1.5&quot; (was &quot;jvm-1.4&quot; up to Scala version 2.6.1). </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>-toolcp</code> &lt;<i>path</i>&gt; </dt>
 <dd> <p> Add to the runner classpath. </p>
  </dd>
@@ -125,7 +125,7 @@ description: "scalac – Compiler for the Scala 2 language"
  </dd>
 <dd> <p> Available since Scala version 2.3.0 </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>-uniqid</code></dt>
 <dd> <p> Uniquely tag all identifiers in debugging output. </p>
  </dd>
@@ -331,7 +331,7 @@ description: "scalac – Compiler for the Scala 2 language"
  </dd>
 <dd> <p> With GNU Java one may configure the memory usage of the GIJ as follows: JAVA_OPTS=&quot;--mx512m --ms16m&quot; </p>
  </dd>
-<dd>  </dd></dl>
+</dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>Compile a Scala program to the current directory</dt>

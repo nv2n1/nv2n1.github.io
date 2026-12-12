@@ -4,6 +4,7 @@ name: "stdliteralschrono_literalsoperatormin"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdliteralschrono_literalsoperatormin/"
+description: "std::literals::chrono_literals::operator\"\"min - std::literals::chrono_literals::operator\"\"min"
 ---
 
 std::literals::chrono_literals::operator&quot;&quot;min - std::literals::chrono_literals::operator&quot;&quot;min
@@ -28,15 +29,15 @@ The std::chrono::duration literal.
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;constexpr std::chrono::minutes operator &quot;&quot;min(unsigned long long m) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::chrono::minutes(m); 
-&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;constexpr std::chrono::duration&lt;long double, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::ratio&lt;60,1&gt;&gt; operator &quot;&quot;min(long double m) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::chrono::duration&lt;long double, ratio&lt;60,1&gt;&gt; (m); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;constexpr std::chrono::minutes operator &quot;&quot;min(unsigned long long m) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::chrono::minutes(m); 
+&nbsp;&nbsp;} 
+&nbsp;&nbsp;constexpr std::chrono::duration&lt;long double, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::ratio&lt;60,1&gt;&gt; operator &quot;&quot;min(long double m) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::chrono::duration&lt;long double, ratio&lt;60,1&gt;&gt; (m); 
+&nbsp;&nbsp;}
 
 <h2>Notes</h2>
 
@@ -59,10 +60,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;one lesson is 45 minutes 
-&nbsp;<wbr>&nbsp;half a minute is 0.5 minutes
+&nbsp;&nbsp;one lesson is 45 minutes 
+&nbsp;&nbsp;half a minute is 0.5 minutes
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs new duration 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs new duration 
 constructor <i>(public member function of std::chrono::duration&lt;Rep,Period&gt;)</i> 

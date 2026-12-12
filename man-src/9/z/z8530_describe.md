@@ -13,8 +13,7 @@ description: "z8530_describe – Uniformly describe a Z8530 port"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>Z8530 device to describe</dd></dl>
+<dd>Z8530 device to describe</dd></dl>
 <p> <i>mapping</i></p>
 <dl>
 <dd>string holding mapping type (eg &#8220;I/O&#8221; or &#8220;Mem&#8221;)</dd></dl>

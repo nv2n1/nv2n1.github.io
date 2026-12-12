@@ -4,6 +4,7 @@ name: "ncl_kfpy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_kfpy/"
+description: "KFPY - Converts from fractional coordinates to plotter address unit coordinates."
 ---
 
 KFPY - Converts from fractional coordinates to plotter address unit coordinates.

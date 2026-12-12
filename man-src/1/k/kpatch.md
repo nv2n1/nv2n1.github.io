@@ -5,6 +5,7 @@ name: "kpatch"
 section: "1"
 letter: "k"
 url: "/docs/linux/man/1-kpatch/"
+description: "kpatch - hot patch module management"
 ---
 
 kpatch - hot patch module management
@@ -22,31 +23,31 @@ kpatch - hot patch module management
  
 
  install [-k|--kernel-version=&lt;kernel version&gt;] &lt;module&gt; 
-&nbsp;<wbr>install patch module to the initrd to be loaded at boot 
+&nbsp;install patch module to the initrd to be loaded at boot 
 
  uninstall [-k|--kernel-version=&lt;kernel version&gt;] &lt;module&gt; 
-&nbsp;<wbr>uninstall patch module from the initrd 
+&nbsp;uninstall patch module from the initrd 
 
  load --all 
-&nbsp;<wbr>load all installed patch modules into the running kernel 
+&nbsp;load all installed patch modules into the running kernel 
 
  load &lt;module&gt; 
-&nbsp;<wbr>load patch module into the running kernel 
+&nbsp;load patch module into the running kernel 
 
  unload --all 
-&nbsp;<wbr>unload all patch modules from the running kernel 
+&nbsp;unload all patch modules from the running kernel 
 
  unload &lt;module&gt; 
-&nbsp;<wbr>unload patch module from the running kernel 
+&nbsp;unload patch module from the running kernel 
 
  info &lt;module&gt; 
-&nbsp;<wbr>show information about a patch module 
+&nbsp;show information about a patch module 
 
  list 
-&nbsp;<wbr>list installed patch modules 
+&nbsp;list installed patch modules 
 
  version 
-&nbsp;<wbr>display the kpatch version 
+&nbsp;display the kpatch version 
 
 <h2>SEE ALSO</h2>
 

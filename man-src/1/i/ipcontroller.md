@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-ipcontroller/"
 description: "ipcontroller – start a controller for IPython parallel computing"
 ---
 
-<p> <code>ipcontroller &#8211; start a controller for IPython parallel computing </p>
+<p> <code>ipcontroller -- start a controller for IPython parallel computing </p>
 <p> </code></p>
 <h2>SYNOPSIS</h2>
 <p> <code>ipcontroller</code> [<i>options</i>] </p>

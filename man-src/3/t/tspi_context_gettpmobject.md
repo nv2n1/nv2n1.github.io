@@ -19,7 +19,7 @@ description: "Context_GetTpmObject – get the handle of the TPM object associat
 <code>#include &lt;tss/tss_typedef.h&gt;</code>
 <code>#include &lt;tss/tss_structs.h&gt;</code>
 <code>#include &lt;tss/tspi.h&gt;</code>
-<br>
+<br/>
 <dl COMPACT><dt><code>TSS_RESULT Tspi_Context_GetTpmObject(TSS_HCONTEXT </code><i>hContext</i><code>, TSS_HTPM* </code><i>phTPM</i><code>); </code></pre>
 </dt></dl>
 <h2>Description</h2>

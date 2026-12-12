@@ -15,8 +15,7 @@ description: "audit_request_status – Request status of the audit system"
 <h2>DESCRIPTION</h2>
 <p> audit_request_status requests that the kernel send status structure describing various settings. The audit_status structure is as follows: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 struct audit_status {
     __u32 mask;          /* Bit mask for valid entries */

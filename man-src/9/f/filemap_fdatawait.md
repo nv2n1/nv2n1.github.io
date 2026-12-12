@@ -4,6 +4,7 @@ name: "filemap_fdatawait"
 section: "9"
 letter: "f"
 url: "/docs/linux/man/9-filemap_fdatawait/"
+description: "filemap_fdatawait - wait for all under-writeback pages to complete"
 ---
 
 filemap_fdatawait - wait for all under-writeback pages to complete
@@ -15,7 +16,7 @@ filemap_fdatawait - wait for all under-writeback pages to complete
 <h2>Arguments</h2>
 
 <i>mapping</i>
-<dl><dd></dd><dd>address space structure to wait for</dd></dl>
+<dl><dd>address space structure to wait for</dd></dl>
 
 <h2>Description</h2>
 

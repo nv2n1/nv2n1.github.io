@@ -10,8 +10,8 @@ description: "dnssec-checkds – A DNSSEC delegation consistency checking tool."
 <p>dnssec-checkds &#8211; A DNSSEC delegation consistency checking tool.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>dnssec-checkds</code> [<code>-l&nbsp;<wbr></code><i>domain</i>] [<code>-f&nbsp;<wbr></code><i>file</i>] [<code>-d&nbsp;<wbr></code><i>dig path</i>] [<code>-D&nbsp;<wbr></code><i>dsfromkey path</i>] {zone}</dt>
-<dt> <code>dnssec-dsfromkey</code> [<code>-l&nbsp;<wbr></code><i>domain</i>] [<code>-f&nbsp;<wbr></code><i>file</i>] [<code>-d&nbsp;<wbr></code><i>dig path</i>] [<code>-D&nbsp;<wbr></code><i>dsfromkey path</i>] {zone}</dt></dl>
+<dt> <code>dnssec-checkds</code> [<code>-l&nbsp;</code><i>domain</i>] [<code>-f&nbsp;</code><i>file</i>] [<code>-d&nbsp;</code><i>dig path</i>] [<code>-D&nbsp;</code><i>dsfromkey path</i>] {zone}</dt>
+<dt> <code>dnssec-dsfromkey</code> [<code>-l&nbsp;</code><i>domain</i>] [<code>-f&nbsp;</code><i>file</i>] [<code>-d&nbsp;</code><i>dig path</i>] [<code>-D&nbsp;</code><i>dsfromkey path</i>] {zone}</dt></dl>
 <h2>Description</h2>
 <p><code>dnssec-checkds</code></p>
 <dd>verifies the correctness of Delegation Signer (DS) or DNSSEC Lookaside Validation (DLV) resource records for keys in a specified zone.</dd>

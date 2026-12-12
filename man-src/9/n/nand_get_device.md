@@ -13,8 +13,7 @@ description: "nand_get_device – [GENERIC] Get chip for selected access"
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>new_state</i></p>
 <dl>
 <dd>the state which is requested</dd></dl>

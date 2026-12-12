@@ -4,6 +4,7 @@ name: "stdget_temporary_buffer"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdget_temporary_buffer/"
+description: "std::get_temporary_buffer - std::get_temporary_buffer"
 ---
 
 std::get_temporary_buffer - std::get_temporary_buffer
@@ -58,14 +59,14 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;string 
-&nbsp;<wbr>&nbsp;1 
-&nbsp;<wbr>&nbsp;test 
-&nbsp;<wbr>&nbsp;...
+&nbsp;&nbsp;string 
+&nbsp;&nbsp;1 
+&nbsp;&nbsp;test 
+&nbsp;&nbsp;...
 
 <h2>See also</h2>
 
 return_temporary_buffer frees uninitialized storage 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 (deprecated in C++17) 
 (removed in C++20) 

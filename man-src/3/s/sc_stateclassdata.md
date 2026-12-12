@@ -4,6 +4,7 @@ name: "sc_stateclassdata"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_stateclassdata/"
+description: "sc::StateClassData -"
 ---
 
 sc::StateClassData -

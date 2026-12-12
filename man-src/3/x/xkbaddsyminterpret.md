@@ -11,12 +11,11 @@ description: "XkbAddSymInterpret – Add a symbol interpretation to the list of 
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>XkbSymInterpretPtr XkbAddSymInterpret</code> <code>(XkbDescPtr </code><i>xkb</i><code>,</code> <code>XkbSymInterpretPtr </code><i>si</i><code>,</code> <code>Bool </code><i>updateMap</i><code>,</code> <code>XkbChangesPtr </code><i>changes</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; xkb</i></dt>
-<dd>
-</dd><dd>keyboard description to be updated</dd>
+<dd>keyboard description to be updated</dd>
 <dt><i>&#8211; si</i></dt>
 <dd>symbol interpretation to be added</dd>
 <dt><i>&#8211; updateMap</i></dt>

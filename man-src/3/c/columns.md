@@ -108,8 +108,7 @@ description: "QuantLib::Matrix – Matrix used in linear algebra."
 <h3>const <code>Matrix</code> &amp; operator+= (const <code>Matrix</code> &amp; m)</h3>
 <p> <code>Precondition:</code></p>
 <dl>
-<dt>
-</dt><dd> all matrices involved in an algebraic expression must have the same size.</dd></dl>
+<dd> all matrices involved in an algebraic expression must have the same size.</dd></dl>
 <h2>Friends And Related Function Documentation</h2>
 <h3>const <code>Disposable</code>&lt; <code>Matrix</code> &gt; operator+ (const <code>Matrix</code> &amp;, const <code>Matrix</code> &amp;) [related]</h3>
 <h3>const <code>Disposable</code>&lt; <code>Matrix</code> &gt; operator- (const <code>Matrix</code> &amp;, const <code>Matrix</code> &amp;) [related]</h3>
@@ -134,12 +133,10 @@ description: "QuantLib::Matrix – Matrix used in linear algebra."
 <p> Revised and extended in &#8216;Monte Carlo Methods in Finance&#8217;, by Peter J�ckel, Chapter 6. </p>
 <p> <code>Precondition:</code></p>
 <dl>
-<dt>
-</dt><dd> the given matrix must be symmetric.</dd></dl>
+<dd> the given matrix must be symmetric.</dd></dl>
 <p> <code>Warning</code></p>
 <dl>
-<dt>
-</dt><dd> Higham algorithm only works for correlation matrices.</dd></dl>
+<dd> Higham algorithm only works for correlation matrices.</dd></dl>
 <p> <code>Tests</code></p>
 <dl>
 <dl>
@@ -154,7 +151,6 @@ description: "QuantLib::Matrix – Matrix used in linear algebra."
 <p> If the input matrix is not positive semi definite, it can return an approximation of the pseudo square root using a (user selected) salvaging algorithm. </p>
 <p> <code>Precondition:</code></p>
 <dl>
-<dt>
-</dt><dd> the given matrix must be symmetric.</dd></dl>
+<dd> the given matrix must be symmetric.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for QuantLib from the source code. </p>

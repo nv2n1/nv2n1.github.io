@@ -20,7 +20,7 @@ description: "gnutls_init – API function"
 <dd> indicate if this session is to be used for server or client.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This function initializes the current session to null. Every session must be initialized before use, so internal structures can be allocated. This function allocates structures which can only be free&#8217;d by calling <code>gnutls_deinit()</code>. Returns <code>GNUTLS_E_SUCCESS</code> (0) on success. </p>
-<p>&nbsp;<wbr><i>flags</i>&nbsp;<wbr>can be one of&nbsp;<wbr><code>GNUTLS_CLIENT</code>&nbsp;<wbr>and&nbsp;<wbr><code>GNUTLS_SERVER</code>. For a DTLS entity, the flags <code>GNUTLS_DATAGRAM</code> and <code>GNUTLS_NONBLOCK</code> are also available. The latter flag will enable a non-blocking operation of the DTLS timers. </p>
+<p>&nbsp;<i>flags</i>&nbsp;can be one of&nbsp;<code>GNUTLS_CLIENT</code>&nbsp;and&nbsp;<code>GNUTLS_SERVER</code>. For a DTLS entity, the flags <code>GNUTLS_DATAGRAM</code> and <code>GNUTLS_NONBLOCK</code> are also available. The latter flag will enable a non-blocking operation of the DTLS timers. </p>
 <p> The flag <code>GNUTLS_NO_REPLAY_PROTECTION</code> will disable any replay protection in DTLS mode. That must only used when replay protection is achieved using other means. </p>
 <p> Note that since version 3.1.2 this function enables some common TLS extensions such as session tickets and OCSP certificate status request in client side by default. To prevent that use the <code>GNUTLS_NO_EXTENSIONS</code> flag.</p>
 <h2>RETURNS</h2>

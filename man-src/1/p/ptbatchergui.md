@@ -14,19 +14,19 @@ description: "PTBatcherGUI – Hugin batch processor"
 <p>A GUI Batch Processor for managing the stitching of a queue of hugin .pto projects.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h|&#8211;help</code></dt>
+<dt><code>-h|--help</code></dt>
 <dd>Show usage message</dd>
-<dt><code>-b|&#8211;batch</code></dt>
+<dt><code>-b|--batch</code></dt>
 <dd>Run batch immediately</dd>
-<dt><code>-p|&#8211;parallel</code></dt>
+<dt><code>-p|--parallel</code></dt>
 <dd>Run batch projects in parallel</dd>
-<dt><code>-o|&#8211;overwrite</code></dt>
+<dt><code>-o|--overwrite</code></dt>
 <dd>Overwrite previous files without asking</dd>
-<dt><code>-s|&#8211;shutdown</code></dt>
+<dt><code>-s|--shutdown</code></dt>
 <dd>Shutdown computer after batch is complete</dd>
-<dt><code>-v|&#8211;verbose</code></dt>
+<dt><code>-v|--verbose</code></dt>
 <dd>Show verbose output when processing projects</dd>
-<dt><code>-a|&#8211;assistant</code></dt>
+<dt><code>-a|--assistant</code></dt>
 <dd>Run the assistant on the given projects</dd></dl>
 <h2>Authors</h2>
 <p>Written by Pablo d&#8217;Angelo, Marko Kuder, Thomas Modes and others.</p>

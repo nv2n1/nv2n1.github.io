@@ -4,6 +4,7 @@ name: "struct_pipe_inode_info"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_pipe_inode_info/"
+description: "struct_pipe_inode_info - a linux kernel pipe"
 ---
 
 struct_pipe_inode_info - a linux kernel pipe

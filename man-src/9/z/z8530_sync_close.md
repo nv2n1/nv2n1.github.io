@@ -13,8 +13,7 @@ description: "z8530_sync_close – Close a PIO Z8530 channel"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>Network device to close</dd></dl>
+<dd>Network device to close</dd></dl>
 <p> <i>c</i></p>
 <dl>
 <dd>Z8530 channel to disassociate and move to idle</dd></dl>

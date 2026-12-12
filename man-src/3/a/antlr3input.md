@@ -36,14 +36,13 @@ description: "include/antlr3input.h –"
 <p> The first implementation of this stream was ASCII 8 bit, but any character size and encoding can in theory be used, so long as they can return a 32 bit Integer representation of their characters amd efficiently mark and revert to specific offsets into their input streams.</p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_LEX_STATE_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_LEX_STATE</code>&quot; </p>
+<p>&nbsp;&nbsp;<code>ANTLR3_LEX_STATE</code>&quot; </p>
 <p> Structure for track lex input states as part of <code>mark()</code> and rewind() of lexer.</p>
 <h2>Function Documentation</h2>
 <h3>void antlr3AsciiSetupStream (<code>pANTLR3_INPUT_STREAM</code> input, <code>ANTLR3_UINT32</code> type)</h3>
 <p> Common function to setup function interface for an 8 bit ASCII input stream. <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>input</i> Input stream context pointer</dd></dl>
+<dd> <i>input</i> Input stream context pointer</dd></dl>
 <p> <code>Remarks:</code></p>
 <dl>
 <dl>
@@ -58,8 +57,7 @@ description: "include/antlr3input.h –"
 <h3>void antlr3UCS2SetupStream (<code>pANTLR3_INPUT_STREAM</code> input, <code>ANTLR3_UINT32</code> type)</h3>
 <p> Common function to setup function interface for a 16 bit &#8216;UCS2&#8217; input stream. <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>input</i> Input stream context pointer</dd></dl>
+<dd> <i>input</i> Input stream context pointer</dd></dl>
 <p> <code>Remarks:</code></p>
 <dl>
 <dl>

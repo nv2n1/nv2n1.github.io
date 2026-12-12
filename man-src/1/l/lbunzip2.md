@@ -25,37 +25,37 @@ description: "lbzip2 – parallel bzip2 utility"
 <dl>
 <dt><code>-n </code><i>WTHRS</i></dt>
 <dd> Set the number of (de)compressor threads to <i>WTHRS</i>. If this option is not specified, <code>lbzip2</code> tries to query the system for the number of online processors (if both the compilation environment and the execution environment support that), or exits with an error (if it&#8217;s unable to determine the number of processors online). </dd>
-<dt><code>-k</code>, <code>&#8211;keep</code></dt>
+<dt><code>-k</code>, <code>--keep</code></dt>
 <dd> Don&#8217;t remove <i>FILE</i> operands after successful (de)compression. Open regular input files with more than one link. </dd>
-<dt><code>-c</code>, <code>&#8211;stdout</code></dt>
+<dt><code>-c</code>, <code>--stdout</code></dt>
 <dd> Write output to standard output, even when <i>FILE</i> operands are present. Implies <code>-k</code> and excludes <code>-t</code>. </dd>
-<dt><code>-t</code>, <code>&#8211;test</code></dt>
+<dt><code>-t</code>, <code>--test</code></dt>
 <dd> Test decompression; discard output instead of writing it to files or standard output. Implies <code>-k</code> and excludes <code>-c</code>. Roughly equivalent to passing <code>-c</code> and redirecting standard output to the bit bucket. </dd>
-<dt><code>-d</code>, <code>&#8211;decompress</code></dt>
+<dt><code>-d</code>, <code>--decompress</code></dt>
 <dd> Force decompression over the mode of operation selected by the invocation name. </dd>
-<dt><code>-z</code>, <code>&#8211;compress</code></dt>
+<dt><code>-z</code>, <code>--compress</code></dt>
 <dd> Force compression over the mode of operation selected by the invocation name. </dd>
 <dt><code>-1</code> .. <code>-9</code></dt>
 <dd> Set the compression block size to 100K .. 900K, in 100K increments. Ignored during decompression. See also the BLOCK SIZE section below. </dd>
-<dt><code>&#8211;fast</code></dt>
+<dt><code>--fast</code></dt>
 <dd> Alias for <code>-1</code>. </dd>
-<dt><code>&#8211;best</code></dt>
+<dt><code>--best</code></dt>
 <dd> Alias for <code>-9</code>. This is the default. </dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd> Open non-regular input files. Open input files with more than one link, breaking links when <code>-k</code> isn&#8217;t specified in addition. Try to remove each output file before opening it. By default <code>lbzip2</code> will not overwrite existing files; if you want this to happen, you should specify <code>-f</code>. If <code>-c</code> and <code>-d</code> are also given don&#8217;t reject files not in bzip2 format, just copy them without change; without <code>-f lbzip2</code> would stop after reaching a file that is not in bzip2 format. </dd>
-<dt><code>-s</code>, <code>&#8211;small</code></dt>
+<dt><code>-s</code>, <code>--small</code></dt>
 <dd> Reduce memory usage at cost of performance. </dd>
-<dt><code>-u</code>, <code>&#8211;sequential</code></dt>
+<dt><code>-u</code>, <code>--sequential</code></dt>
 <dd> Perform splitting input blocks sequentially. This may improve compression ratio and decrease CPU usage, but will degrade scalability. </dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Be more verbose. Print more detailed information about (de)compression progress to standard error: before processing each file, print a message stating the names of input and output files; during (de)compression, print a rough percentage of completeness and estimated time of arrival (only if standard error is connected to a terminal); after processing each file print a message showing compression ratio, space savings, total compression time (wall time) and average (de)compression speed (bytes of plain data processed per second). </dd>
 <dt><code>-S</code></dt>
 <dd> Print condition variable statistics to standard error for each completed (de)compression operation. Useful in profiling. </dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code>, <code>&#8211;repetitive-fast</code>, &#8211;repetitive-best<code>, </code>&#8211;exponential</dt>
+<dt><code>-q</code>, <code>--quiet</code>, <code>--repetitive-fast</code>, &#8211;repetitive-best<code>, </code>&#8211;exponential</dt>
 <dd> Accepted for compatibility with <code>bzip2</code>, otherwise ignored. </dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print help on command-line usage on standard output and exit successfully. </dd>
-<dt><code>-L</code>, <code>&#8211;license</code>, <code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-L</code>, <code>--license</code>, <code>-V</code>, <code>--version</code></dt>
 <dd> Print license and version information on standard output and exit successfully. </dd>
 </dl>
 <h2>ENVIRONMENT</h2>

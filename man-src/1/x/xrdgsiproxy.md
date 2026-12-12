@@ -18,8 +18,7 @@ xrdgsiproxy[-h][mode][-debug][-f[-out] file]
 <h2>OPERANDS</h2>
 <p> <i>mode</i></p>
 <dl>
-<dt>
-</dt><dd> <code>init</code> create proxy certificate and related proxy file<br/>
+<dd> <code>init</code> create proxy certificate and related proxy file<br/>
  <code>info</code> display content of existing proxy file<br/>
  <code>destroy</code> delete existing proxy file</dd></dl>
 <h2>OPTIONS</h2>
@@ -27,9 +26,8 @@ xrdgsiproxy[-h][mode][-debug][-f[-out] file]
 <dl>
 <dt><code>-f</code> [<code>-out</code>] <i>file</i></dt>
 <dd> Non-standard location of proxy file</dd>
-<dt><code>init</code><i>&nbsp;<wbr></i><code>mode</code><i>&nbsp;<wbr></i><code>only:</code></dt>
-<dd>
-</dd><dt><code>-certdir</code> <i>dir</i></dt>
+<dt><code>init</code><i>&nbsp;</i><code>mode</code><i>&nbsp;</i><code>only:</code></dt>
+<dt><code>-certdir</code> <i>dir</i></dt>
 <dd> Non-standard location of directory with information about known CAs</dd>
 <dt><code>-cert</code> <i>file</i></dt>
 <dd> Non-standard location of certificate for which proxies are wanted</dd>

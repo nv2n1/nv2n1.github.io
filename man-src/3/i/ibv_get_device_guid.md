@@ -5,6 +5,7 @@ name: "ibv_get_device_guid"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ibv_get_device_guid/"
+description: "ibv_get_device_guid - get an RDMA device's GUID"
 ---
 
 ibv_get_device_guid - get an RDMA device's GUID 
@@ -12,8 +13,7 @@ ibv_get_device_guid - get an RDMA device's GUID
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 uint64_t ibv_get_device_guid(struct ibv_device *device);
 </code></pre></dd></dl>

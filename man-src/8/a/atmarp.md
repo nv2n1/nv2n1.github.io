@@ -11,9 +11,9 @@ description: "atmarp – administer classical IP over ATM connections"
 <h2>Synopsis</h2>
 <p><code>atmarp</code> <code>-a</code><br/>
  <code>atmarp</code> <code>-c</code> [[atm]<i>number</i>]<br/>
- <code>atmarp</code> <code>-q</code> <i>ip_addr</i> [<code>qos&nbsp;<wbr></code><i>qos</i>] [<code>sndbuf&nbsp;<wbr></code><i>bytes</i>]<br/>
- <code>atmarp</code> <code>-s</code> <i>ip_addr</i> [<i>itf</i>.]<i>vpi</i>.<i>vci</i> [<code>qos&nbsp;<wbr></code><i>qos</i>] [<code>sndbuf&nbsp;<wbr></code><i>bytes</i>] [<code>temp</code>] [<code>pub</code>] [<code>null</code>]<br/>
- <code>atmarp</code> <code>-s</code> <i>ip_addr</i> <i>atm_addr</i> [<code>qos&nbsp;<wbr></code><i>qos</i>] [<code>sndbuf&nbsp;<wbr></code><i>bytes</i>] [<code>temp</code>] [<code>pub</code>] [<code>arpsrv</code>]<br/>
+ <code>atmarp</code> <code>-q</code> <i>ip_addr</i> [<code>qos&nbsp;</code><i>qos</i>] [<code>sndbuf&nbsp;</code><i>bytes</i>]<br/>
+ <code>atmarp</code> <code>-s</code> <i>ip_addr</i> [<i>itf</i>.]<i>vpi</i>.<i>vci</i> [<code>qos&nbsp;</code><i>qos</i>] [<code>sndbuf&nbsp;</code><i>bytes</i>] [<code>temp</code>] [<code>pub</code>] [<code>null</code>]<br/>
+ <code>atmarp</code> <code>-s</code> <i>ip_addr</i> <i>atm_addr</i> [<code>qos&nbsp;</code><i>qos</i>] [<code>sndbuf&nbsp;</code><i>bytes</i>] [<code>temp</code>] [<code>pub</code>] [<code>arpsrv</code>]<br/>
  <code>atmarp</code> <code>-d</code> <i>ip_addr</i> [<code>arpsrv</code>]<br/>
  <code>atmarp</code> <code>-V</code></p>
 <h2>Description</h2>
@@ -30,11 +30,10 @@ description: "atmarp – administer classical IP over ATM connections"
 <dt><code>-s</code></dt>
 <dd>set up a PVC or create an SVC entry. The following options are recognized:</dd>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>qos</code>&nbsp;<wbr><i>qos</i></dt>
+<dl>
+<dt><code>qos</code>&nbsp;<i>qos</i></dt>
 <dd>uses the specified quality of service (see <a href="/docs/linux/man/7-qos/">qos</a>(7) for the syntax). UBR at link speed is used by default.</dd>
-<dt><code>sndbuf</code>&nbsp;<wbr><i>bytes</i></dt>
+<dt><code>sndbuf</code>&nbsp;<i>bytes</i></dt>
 <dd>tries to set the send buffer to the specified number of bytes. A system default value is used if <code>sndbuf</code> is not specified.</dd>
 <dt><code>temp</code></dt>
 <dd>does not mark the entry as permanent, i.e. it will time out and then be removed.</dd>

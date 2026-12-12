@@ -26,54 +26,47 @@ virt - diff[--options] - d domain1 - D domain2 virt - diff[--options] - a disk1.
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display brief help.</dd>
 <dt><code>-a</code> file</dt>
-<dd>
-</dd><dt><code>&#8211;add</code> file</dt>
+<dt><code>--add</code> file</dt>
 <dd> Add <i>file</i> which should be a disk image from the first virtual machine. If the virtual machine has multiple block devices, you must supply all of them with separate <i>-a</i> options. </dd>
 <p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format=..</i> option.</p>
 <dt><code>-a</code> URI</dt>
-<dd>
-</dd><dt><code>&#8211;add</code> URI</dt>
+<dt><code>--add</code> URI</dt>
 <dd> Add a remote disk. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> Same as <i>&#8211;extra-stats</i> <i>&#8211;times</i> <i>&#8211;uids</i> <i>&#8211;xattrs</i>.</dd>
-<dt><code>&#8211;atime</code></dt>
+<dt><code>--atime</code></dt>
 <dd> The default is to ignore changes in file access times, since those are unlikely to be interesting. Using this flag shows atime differences as well.</dd>
 <dt><code>-A</code> file</dt>
-<dd>
-</dd><dt><code>-A</code> URI</dt>
+<dt><code>-A</code> URI</dt>
 <dd> Add a disk image from the second virtual machine.</dd>
-<dt><code>&#8211;checksum</code></dt>
-<dd>
-</dd><dt><code>&#8211;checksum=crc|md5|sha1|sha224|sha256|sha384|sha512</code></dt>
+<dt><code>--checksum</code></dt>
+<dt><code>--checksum=crc|md5|sha1|sha224|sha256|sha384|sha512</code></dt>
 <dd> Use a checksum over file contents to detect when regular files have changed content. </dd>
 <p> With no argument, this defaults to using <i>md5</i>. Using an argument, you can select the checksum type to use. If the flag is omitted then file times and size are used to determine if a file has changed.</p>
 <dt><code>-c</code> URI</dt>
-<dd>
-</dd><dt><code>&#8211;connect</code> URI</dt>
+<dt><code>--connect</code> URI</dt>
 <dd> If using libvirt, connect to the given <i></i><i>URI</i><i></i>. If omitted, then we connect to the default libvirt hypervisor. </dd>
 <p> If you specify guest block devices directly (<i>-a</i>), then libvirt is not used at all.</p>
-<dt><code>&#8211;csv</code></dt>
+<dt><code>--csv</code></dt>
 <dd> Write out the results in CSV format (comma-separated values). This format can be imported easily into databases and spreadsheets, but read &#8220;NOTE ABOUT CSV FORMAT&#8221; below.</dd>
-<dt><code>&#8211;dir-links</code></dt>
+<dt><code>--dir-links</code></dt>
 <dd> The default is to ignore changed in the number of links in directory entries, since those are unlikely to be interesting. Using this flag shows changes to the nlink field of directories.</dd>
-<dt><code>&#8211;dir-times</code></dt>
+<dt><code>--dir-times</code></dt>
 <dd> The default is to ignore changed times on directory entries, since those are unlikely to be interesting. Using this flag shows changes to the time fields of directories.</dd>
 <dt><code>-d</code> guest</dt>
-<dd>
-</dd><dt><code>&#8211;domain</code> guest</dt>
+<dt><code>--domain</code> guest</dt>
 <dd> Add all the disks from the named libvirt guest, as the first guest. Domain UUIDs can be used instead of names.</dd>
 <dt><code>-D</code> guest</dt>
 <dd> Add all the disks from the named libvirt guest, as the second guest. Domain UUIDs can be used instead of names.</dd>
-<dt><code>&#8211;echo-keys</code></dt>
+<dt><code>--echo-keys</code></dt>
 <dd> When prompting for keys and passphrases, virt-diff normally turns echoing off so you cannot see what you are typing. If you are not worried about Tempest attacks and there is no one else in the room you can specify this flag to see what you are typing.</dd>
-<dt><code>&#8211;extra-stats</code></dt>
+<dt><code>--extra-stats</code></dt>
 <dd> Display extra stats.</dd>
-<dt><code>&#8211;format=raw|qcow2|..</code></dt>
-<dd>
-</dd><dt><code>&#8211;format</code></dt>
+<dt><code>--format=raw|qcow2|..</code></dt>
+<dt><code>--format</code></dt>
 <dd> The default for the <i>-a</i>/<i>-A</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i>/<i>-A</i> options which follow on the command line. Using <i>&#8211;format</i> with no argument switches back to auto-detection for subsequent <i>-a</i>/<i>-A</i> options. </dd>
 <p> For example: </p>
 <pre>
@@ -86,33 +79,30 @@ virt - diff-- format = raw - a disk.img-- format - a another.img[...]
 <p> forces raw format (no auto-detection) for <i>disk.img</i> and reverts to auto-detection for <i>another.img</i>. </p>
 <p> If you have untrusted raw-format guest disk images, you should use this option to specify the disk format. This avoids a possible security problem with malicious guests (CVE-2010-3851).</p>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;human-readable</code></dt>
+<dt><code>--human-readable</code></dt>
 <dd> Display file sizes in human-readable format.</dd>
-<dt><code>&#8211;keys-from-stdin</code></dt>
+<dt><code>--keys-from-stdin</code></dt>
 <dd> Read key or passphrase parameters from stdin. The default is to try to read passphrases from the user by opening <i>/dev/tty</i>.</dd>
-<dt><code>&#8211;times</code></dt>
+<dt><code>--times</code></dt>
 <dd> Display time fields.</dd>
-<dt><code>&#8211;time-days</code></dt>
+<dt><code>--time-days</code></dt>
 <dd> Display time fields as days before now (negative if in the future). </dd>
 <p> Note that <tt>0</tt> in output means &#8220;up to 1 day before now&#8221;, or that the age of the file is between 0 and 86399 seconds.</p>
-<dt><code>&#8211;time-relative</code></dt>
+<dt><code>--time-relative</code></dt>
 <dd> Display time fields as seconds before now (negative if in the future).</dd>
-<dt><code>&#8211;time-t</code></dt>
+<dt><code>--time-t</code></dt>
 <dd> Display time fields as seconds since the Unix epoch.</dd>
-<dt><code>&#8211;uids</code></dt>
+<dt><code>--uids</code></dt>
 <dd> Display UID and GID fields.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Enable verbose messages for debugging.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version number and exit.</dd>
 <dt><code>-x</code></dt>
 <dd> Enable tracing of libguestfs API calls.</dd>
-<dt><code>&#8211;xattrs</code></dt>
+<dt><code>--xattrs</code></dt>
 <dd> Display extended attributes.</dd></dl>
 <h2>NOTE ABOUT CSV FORMAT</h2>
 <p> Comma-separated values (CSV) is a deceptive format. It <i>seems</i> like it should be easy to parse, but it is definitely not easy to parse. </p>

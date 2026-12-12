@@ -10,21 +10,21 @@ description: "basename – strip directory and suffix from filenames"
 
 <p> basename &#8211; strip directory and suffix from filenames </p>
 <h2>SYNOPSIS</h2>
-<p> <code>basename</code> <i>,NAME /</i>[<i>,SUFFIX/</i>]<br/>
- <code>basename</code> <i>,OPTION/</i>&#8230; <i>,NAME/</i>&#8230;</p>
+<p> <code>basename</code> <i>NAME </i>[<i>SUFFIX</i>]<br/>
+ <code>basename</code> <i>OPTION</i>&#8230; <i>NAME</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Print NAME with any leading directory components removed. If specified, also remove a trailing SUFFIX. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;multiple</code></dt>
+<dt><code>-a</code>, <code>--multiple</code></dt>
 <dd> support multiple arguments and treat each as a NAME</dd>
-<dt><code>-s</code>, <code>&#8211;suffix</code>=<i>,SUFFIX/</i></dt>
+<dt><code>-s</code>, <code>--suffix</code>=<i>SUFFIX</i></dt>
 <dd> remove a trailing SUFFIX; implies <code>-a</code></dd>
-<dt><code>-z</code>, <code>&#8211;zero</code></dt>
+<dt><code>-z</code>, <code>--zero</code></dt>
 <dd> end each output line with NUL, not newline</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>

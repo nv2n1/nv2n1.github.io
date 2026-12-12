@@ -4,6 +4,7 @@ name: "ncl_gpm"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gpm/"
+description: "GPM (Polymarker) - the polymarker output primitive draws selected symmetric symbols to mark user-specified coordinate positions."
 ---
 
 GPM (Polymarker) - the polymarker output primitive draws selected symmetric symbols to mark user-specified coordinate positions.

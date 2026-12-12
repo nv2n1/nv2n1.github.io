@@ -35,7 +35,7 @@ description: "Evas Coordinate Mapping Functions – Functions that are used to m
  extern int screen_x;
  Evas_Coord canvas_x;
  canvas_x = evas_coord_screen_x_to_world(evas, screen_x);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>EAPI Evas_Coord evas_coord_screen_y_to_world (const <code>Evas</code> * e, int y)</h3>
 <p>Convert/scale an ouput screen co-ordinate into canvas co-ordinates. </p>
 <p> <code>Parameters:</code></p>
@@ -51,7 +51,7 @@ description: "Evas Coordinate Mapping Functions – Functions that are used to m
  extern int screen_y;
  Evas_Coord canvas_y;
  canvas_y = evas_coord_screen_y_to_world(evas, screen_y);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>EAPI int evas_coord_world_x_to_screen (const <code>Evas</code> * e, Evas_Coord x)</h3>
 <p>Convert/scale a canvas co-ordinate into output screen co-ordinates. </p>
 <p> <code>Parameters:</code></p>
@@ -67,7 +67,7 @@ description: "Evas Coordinate Mapping Functions – Functions that are used to m
  int screen_x;
  extern Evas_Coord canvas_x;
  screen_x = evas_coord_world_x_to_screen(evas, canvas_x);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>EAPI int evas_coord_world_y_to_screen (const <code>Evas</code> * e, Evas_Coord y)</h3>
 <p>Convert/scale a canvas co-ordinate into output screen co-ordinates. </p>
 <p> <code>Parameters:</code></p>
@@ -83,6 +83,6 @@ description: "Evas Coordinate Mapping Functions – Functions that are used to m
  int screen_y;
  extern Evas_Coord canvas_y;
  screen_y = evas_coord_world_y_to_screen(evas, canvas_y);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for Evas from the source code.</p>

@@ -24,8 +24,7 @@ description: "XmImGetXIC — An input manager function that obtains an XIC for a
 <dt><i>input_policy</i></dt>
 <dd>Specifies the type of input policy. It accepts the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmINHERIT_POLICY</code></dt>
 <dd>Inherits the policy from <code>VendorShell</code>.</dd>
 <dt><code>XmPER_WIDGET</code></dt>

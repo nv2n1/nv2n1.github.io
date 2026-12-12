@@ -18,8 +18,7 @@ description: "dlasd4.f –"
 <p> <code>DLASD4</code> computes the square root of the i-th updated eigenvalue of a positive symmetric rank-one modification to a positive diagonal matrix. Used by dbdsdc. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  This subroutine computes the square root of the I-th updated
  eigenvalue of a positive symmetric rank-one modification to
@@ -33,11 +32,10 @@ description: "dlasd4.f –"
  The method consists of approximating the rational functions in the
  secular equation by simpler interpolating rational functions.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
          The length of all arrays.
@@ -88,11 +86,10 @@ description: "dlasd4.f –"
          = 0:  successful exit
          &gt; 0:  if INFO = 1, the updating process failed.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Internal Parameters: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
   Logical variable ORGATI (origin-at-i?) is used for distinguishing
   whether D(i) or D(i+1) is treated as the origin.
@@ -103,22 +100,19 @@ description: "dlasd4.f –"
   MAXIT is the maximum number of iterations allowed for each
   eigenvalue.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2013</dd></dl>
+<dd> November 2013</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Ren-Cang Li, Computer Science Division, University of California at Berkeley, USA</dd></dl>
+<dd> Ren-Cang Li, Computer Science Division, University of California at Berkeley, USA</dd></dl>
 <p> Definition at line 154 of file dlasd4.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -5,6 +5,7 @@ name: "perl5182delta"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perl5182delta/"
+description: "perl5182delta - what is new for perl v5.18.2"
 ---
 
 perl5182delta - what is new for perl v5.18.2 

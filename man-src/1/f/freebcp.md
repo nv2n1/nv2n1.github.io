@@ -76,8 +76,7 @@ description: "freebcp – bulk loading utility for Sybase and Microsoft database
 <dt><code>-t </code><i>field_term</i></dt>
 <dd> The field terminator for character file. Also known as a column delimiter. May be more than one character. Default is tab (&#8216;	&#8217;). Cf. &#8211;<code>c , above.</code></dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>-V</code></dt>
+<dt><code>-V</code></dt>
 <dd> Print the version information and exit.</dd>
 <dt><code>-i </code><i>inputfile</i></dt>
 <dd> Read input data from file specified.</dd>

@@ -13,8 +13,7 @@ description: "ata_pack_xfermask – Pack pio, mwdma and udma masks into xfer_mas
 <h2>Arguments</h2>
 <p><i>pio_mask</i></p>
 <dl>
-<dd>
-</dd><dd>pio_mask</dd></dl>
+<dd>pio_mask</dd></dl>
 <p> <i>mwdma_mask</i></p>
 <dl>
 <dd>mwdma_mask</dd></dl>

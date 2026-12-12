@@ -17,59 +17,59 @@ description: "fbi – Linux framebuffer imageviewer # #"
 <p> <code>Fbi</code> displays the specified file(s) on the linux console using the framebuffer device. <i>PhotoCD</i>, <i>jpeg</i>, <i>ppm</i>, <i>gif</i>, <i>tiff</i>, <i>xwd</i>, <i>bmp</i>, <i>png</i> and <i>webp</i> formats are supported natively. For other <code>fbi</code> tries to use <code><a href="/docs/linux/man/1-imagemagick/">ImageMagick</a></code>(1)&#8217;s <code><a href="/docs/linux/man/1-convert/">convert</a></code>(1). # #</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print usage info.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Print <code>fbi</code> version number.</dd>
-<dt><code>&#8211;store</code></dt>
+<dt><code>--store</code></dt>
 <dd> Write command line arguments to config file.</dd>
-<dt><code>-l</code><i>&nbsp;<wbr>file</i><code>, &#8211;list</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>-l</code><i>&nbsp;file</i><code>, --list</code><i>&nbsp;file</i></dt>
 <dd> Read image filelist from <i>file</i>.</dd>
-<dt><code>-P, &#8211;text</code></dt>
+<dt><code>-P, --text</code></dt>
 <dd> Enable textreading mode. In this mode <code>fbi</code> will display large images without vertical offset (default is to center the images). The <code>SPACE</code> command will first try to scroll down and go to the next image only if it is already on the bottom of the page. Useful if the images you are watching are text pages, all you have to do to get the next piece of text is to press space&#8230;</dd>
-<dt><code>-a, &#8211;autozoom</code></dt>
+<dt><code>-a, --autozoom</code></dt>
 <dd> Enable autozoom. <code>Fbi</code> will automagically pick a reasonable zoom factor when loading a new image.</dd>
-<dt><code>&#8211;(no)autoup</code></dt>
+<dt><code>--(no)autoup</code></dt>
 <dd> Like autozoom, but scale up only.</dd>
-<dt><code>&#8211;(no)autodown</code></dt>
+<dt><code>--(no)autodown</code></dt>
 <dd> Like autozoom, but scale down only.</dd>
-<dt><code>&#8211;(no)fitwidth</code></dt>
+<dt><code>--(no)fitwidth</code></dt>
 <dd> Use width only for autoscaling.</dd>
-<dt><code>-v, &#8211;(no)verbose</code></dt>
+<dt><code>-v, --(no)verbose</code></dt>
 <dd> Be verbose: enable status line on the bottom of the screen.</dd>
-<dt><code>-u, &#8211;(no)random</code></dt>
+<dt><code>-u, --(no)random</code></dt>
 <dd> Randomize the order of the filenames.</dd>
-<dt><code>&#8211;(no)comments</code></dt>
+<dt><code>--(no)comments</code></dt>
 <dd> Display comment tags (if present) instead of the filename. Probably only useful if you added reasonable comments yourself (using <code><a href="/docs/linux/man/1-wrjpgcom/">wrjpgcom</a></code>(1) for example), otherwise you likely just find texts pointing to the software which created the image.</dd>
-<dt><code>-e, &#8211;(no)edit</code></dt>
+<dt><code>-e, --(no)edit</code></dt>
 <dd> Enable editing commands.</dd>
-<dt><code>&#8211;(no)backup</code></dt>
+<dt><code>--(no)backup</code></dt>
 <dd> Create backup files (when editing images).</dd>
-<dt><code>-p, &#8211;(no)preserve</code></dt>
+<dt><code>-p, --(no)preserve</code></dt>
 <dd> Preserve timestamps (when editing images).</dd>
-<dt><code>&#8211;(no)readahead</code></dt>
+<dt><code>--(no)readahead</code></dt>
 <dd> Read ahead images into cache.</dd>
-<dt><code>&#8211;cachemem</code><i>&nbsp;<wbr>size</i></dt>
+<dt><code>--cachemem</code><i>&nbsp;size</i></dt>
 <dd> Image cache <i>size</i> in megabytes (MB).</dd>
-<dt><code>&#8211;blend</code><i>&nbsp;<wbr>time</i></dt>
+<dt><code>--blend</code><i>&nbsp;time</i></dt>
 <dd> Image blend <i>time</i> in miliseconds.</dd>
-<dt><code>-T</code><i>&nbsp;<wbr>n</i><code>, &#8211;vt</code><i>&nbsp;<wbr>n</i></dt>
+<dt><code>-T</code><i>&nbsp;n</i><code>, --vt</code><i>&nbsp;n</i></dt>
 <dd> Start on virtual console <i>n</i>.</dd>
-<dt><code>-s</code><i>&nbsp;<wbr>steps</i><code>, &#8211;scroll</code><i>&nbsp;<wbr>steps</i></dt>
+<dt><code>-s</code><i>&nbsp;steps</i><code>, --scroll</code><i>&nbsp;steps</i></dt>
 <dd> Set scroll <i>steps</i> in pixels (default is 50).</dd>
-<dt><code>-t</code><i>&nbsp;<wbr>sec</i><code>, &#8211;timeout</code><i>&nbsp;<wbr>sec</i></dt>
+<dt><code>-t</code><i>&nbsp;sec</i><code>, --timeout</code><i>&nbsp;sec</i></dt>
 <dd> Load next image after <i>sec</i> seconds without any keypress (i.e. slideshow).</dd>
-<dt><code>-1, &#8211;(no)once</code></dt>
+<dt><code>-1, --(no)once</code></dt>
 <dd> Don&#8217;t loop (only use with <code>-t</code>).</dd>
-<dt><code>-r</code><i>&nbsp;<wbr>n</i><code>, &#8211;resolution</code><i>&nbsp;<wbr>n</i></dt>
+<dt><code>-r</code><i>&nbsp;n</i><code>, --resolution</code><i>&nbsp;n</i></dt>
 <dd> Select resolution, <i>n = 1..5</i> (only <i>PhotoCD</i>).</dd>
-<dt><code>-g</code><i>&nbsp;<wbr>n</i><code>, &#8211;gamma</code><i>&nbsp;<wbr>n</i></dt>
+<dt><code>-g</code><i>&nbsp;n</i><code>, --gamma</code><i>&nbsp;n</i></dt>
 <dd> Gamma correction. Default is 1.0. Requires <i>Pseudocolor</i> or <i>Directcolor</i> visual, doesn&#8217;t work for <i>Truecolor</i>.</dd>
-<dt><code>-f</code><i>&nbsp;<wbr>&lt;arg&gt;</i><code>, &#8211;font</code><i>&nbsp;<wbr>&lt;arg&gt;</i></dt>
+<dt><code>-f</code><i>&nbsp;&lt;arg&gt;</i><code>, --font</code><i>&nbsp;&lt;arg&gt;</i></dt>
 <dd> Set font. This <i>&lt;arg&gt;</i> can be anything fontconfig accepts (see <code><a href="/docs/linux/man/5-fonts-conf/">fonts-conf</a></code>(5)). Try <code><a href="/docs/linux/man/1-fc-list/">fc-list</a></code>(1) for a list of known fonts on your system. The fontconfig config file is evaluated as well, so any generic stuff defined there (such as mono, sans) will work as well. It is recommended to use monospaced fonts, the textboxes (help text, exif info) look better then.</dd>
-<dt><code>-d</code><i>&nbsp;<wbr>/dev/fbN</i><code>, &#8211;device</code><i>&nbsp;<wbr>/dev/fbN</i></dt>
+<dt><code>-d</code><i>&nbsp;/dev/fbN</i><code>, --device</code><i>&nbsp;/dev/fbN</i></dt>
 <dd> Use <i>/dev/fbN</i> device framebuffer. Default is the one your virtual console is mapped to.</dd>
-<dt><code>-m</code><i>&nbsp;<wbr>videomode</i><code>, &#8211;mode</code><i>&nbsp;<wbr>videomode</i></dt>
+<dt><code>-m</code><i>&nbsp;videomode</i><code>, --mode</code><i>&nbsp;videomode</i></dt>
 <dd> Name of the video mode to use (video mode must be listed in <i>/etc/fb.modes</i>). Default is not to change the video mode. # #</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> <code>Fbi</code> uses the following environment variables:</p>
@@ -92,7 +92,7 @@ description: "fbi – Linux framebuffer imageviewer # #"
 <dt><code>RETURN</code></dt>
 <dd> Write the filename of the current image to <code><a href="/docs/linux/man/3-stdout/">stdout</a></code>(3), then go to the next image.</dd></dl>
 <p> The <code>RETURN</code> vs. <code>SPACE</code> key thing can be used to create a file list while reviewing the images and use the list for batch processing later on: </p>
-<p> <i>fbi file1.gif file2.jpg file3.jpg &gt;&nbsp;<wbr>fileimagelist.lst</i> </p>
+<p> <i>fbi file1.gif file2.jpg file3.jpg &gt;&nbsp;fileimagelist.lst</i> </p>
 <p> some <code>RETURN</code> and <code>SPACE</code>&#8230; </p>
 <p> <i>fbi -l fileimagelist.lst</i></p>
 <h3>Zoom</h3>
@@ -101,7 +101,7 @@ description: "fbi – Linux framebuffer imageviewer # #"
 <dd> Autozoom.</dd>
 <dt><code>+</code></dt>
 <dd> In.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Out.</dd>
 <dt><i>i</i><code>s</code></dt>
 <dd> Set zoom to <i>i</i>%.</dd></dl>

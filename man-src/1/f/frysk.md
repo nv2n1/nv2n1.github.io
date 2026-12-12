@@ -19,24 +19,19 @@ description: "frysk – launches the Frysk Execution Analysis Tool"
 <h3>Standard Frysk Options</h3>
 <p> <code>-exe</code></p>
 <dl>
-<dt>
-</dt><dd> The full path of the executable to read.</dd></dl>
+<dd> The full path of the executable to read.</dd></dl>
 <p> <code>-noexe</code></p>
 <dl>
-<dt>
-</dt><dd> Do not attempt to read the corresponding executable when loading a core file.</dd></dl>
+<dd> Do not attempt to read the corresponding executable when loading a core file.</dd></dl>
 <p> <code>-sysroot </code><i>directory</i></p>
 <dl>
-<dt>
-</dt><dd> The system root directory under which all executables, libraries, and source are located.</dd></dl>
+<dd> The system root directory under which all executables, libraries, and source are located.</dd></dl>
 <p> <code>-debug </code><i>class</i><code>=</code><i>level</i><code>&#8230;</code></p>
 <dl>
-<dt>
-</dt><dd> Set internal debug-tracing of the specified Java <i>class</i> to <i>level</i> (level can be NONE, INFO, WARNING, FINE, and FINEST). If the <i>level</i> is absent, FINE is assumed; if the <i>class</i> is absent, the global level is set.</dd></dl>
+<dd> Set internal debug-tracing of the specified Java <i>class</i> to <i>level</i> (level can be NONE, INFO, WARNING, FINE, and FINEST). If the <i>level</i> is absent, FINE is assumed; if the <i>class</i> is absent, the global level is set.</dd></dl>
 <h2>EXAMPLE</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 frysk
 </pre>

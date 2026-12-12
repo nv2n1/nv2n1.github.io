@@ -155,7 +155,7 @@ curve1-&gt;attach(myPlot);
 curve2-&gt;attach(myPlot);
 // finally, refresh the plot
 myPlot-&gt;replot();</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <h2>Member Enumeration Documentation</h2>
 <h3>enum <code>QwtPlot::Axis</code></h3>
 <p>Axis index. </p>
@@ -458,7 +458,7 @@ myPlot-&gt;replot();</pre>
 <p>Identify the plot item according to an item info object, that has bee generated from <code>itemToInfo()</code>. The default implementation simply tries to unwrap a <code>QwtPlotItem</code> pointer: </p>
 <pre>if ( itemInfo.canConvert&lt;QwtPlotItem *&gt;() )
  return qvariant_cast&lt;QwtPlotItem *&gt;( itemInfo );</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>itemInfo</i> Plot item</dd></dl>

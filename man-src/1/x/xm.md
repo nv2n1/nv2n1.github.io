@@ -15,8 +15,7 @@ description: "xm – Xen management user interface"
 <p> The <code>xm</code> program is the main interface for managing Xen guest domains. The program can be used to create, pause, and shutdown domains. It can also be used to list current domains, enable or pin VCPUs, and attach or detach virtual block devices. </p>
 <p> The basic structure of every <code>xm</code> command is almost always: </p>
 <dl>
-<dt>
-</dt><dd> <code>xm</code> <i>subcommand</i> <i>domain-id</i> [<i></i><i>OPTIONS</i><i></i>]</dd></dl>
+<dd> <code>xm</code> <i>subcommand</i> <i>domain-id</i> [<i></i><i>OPTIONS</i><i></i>]</dd></dl>
 <p> Where <i>subcommand</i> is one of the subcommands listed below, <i>domain-id</i> is the numeric domain id, or the domain name (which will be internally translated to domain id), and <i></i><i>OPTIONS</i><i></i> are subcommand specific options. There are a few exceptions to this rule in the cases where the subcommand in question acts on all domains, the entire machine, or directly on the Xen hypervisor. Those exceptions will be clear for each of those subcommands.</p>
 <h2>NOTES</h2>
 <p> All <code>xm</code> operations rely upon the Xen control daemon, aka <code>xend</code>. For any <code>xm</code> commands to run, xend must also be running. For this reason you should start xend as a service when your system first boots using Xen. </p>
@@ -37,30 +36,29 @@ description: "xm – Xen management user interface"
 <p> <code>OPTIONS</code></p>
 <dl>
 <dl>
-<dt><code>&#8211;help_config</code></dt>
+<dt><code>--help_config</code></dt>
 <dd> Print the available configuration variables <i>vars</i>. These variables may be used on the command line or in the configuration file <i>configfile</i>.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> No console output.</dd>
-<dt><code>&#8211;path</code></dt>
+<dt><code>--path</code></dt>
 <dd> Search path for configuration scripts. The value of PATH is a colon-separated directory list.</dd>
-<dt><code>-f=FILE</code>, <code>&#8211;defconfig=FILE</code></dt>
+<dt><code>-f=FILE</code>, <code>--defconfig=FILE</code></dt>
 <dd> Use the given Python configuration script. The configuration script is loaded after arguments have been processed. Each command-line option sets a configuration variable named after its long option name, and these variables are placed in the environment of the script before it is loaded. Variables for options that may be repeated have list values. Other variables can be set using name=value on the command line. After the script is loaded, option values that were not set on the command line are replaced by the values set in the script.</dd>
-<dt><code>-F=FILE</code>, <code>&#8211;config=FILE</code></dt>
-<dd> Use the given SXP formated configuration script. SXP is the underlying configuration format used by Xen. SXP configuration scripts can be hand-written or generated from Python configuration scripts, using the -n (dryrun) option to print the configuration. An SXP formatted configuration file may also be generated for a given <i>domain-id</i> by redirecting the output from the the <code>xm list &#8211;long </code>domain-id to a file.</dd>
-<dt><code>-n</code>, <code>&#8211;dryrun</code></dt>
+<dt><code>-F=FILE</code>, <code>--config=FILE</code></dt>
+<dd> Use the given SXP formated configuration script. SXP is the underlying configuration format used by Xen. SXP configuration scripts can be hand-written or generated from Python configuration scripts, using the -n (dryrun) option to print the configuration. An SXP formatted configuration file may also be generated for a given <i>domain-id</i> by redirecting the output from the the <code>xm list --long </code>domain-id to a file.</dd>
+<dt><code>-n</code>, <code>--dryrun</code></dt>
 <dd> Dry run &#8211; prints the resulting configuration in SXP but does not create the domain.</dd>
-<dt><code>-x</code>, <code>&#8211;xmldryrun</code></dt>
+<dt><code>-x</code>, <code>--xmldryrun</code></dt>
 <dd> XML dry run &#8211; prints the resulting configuration in XML but does not create the domain.</dd>
-<dt><code>-s</code>, <code>&#8211;skipdtd</code></dt>
+<dt><code>-s</code>, <code>--skipdtd</code></dt>
 <dd> Skip DTD checking &#8211; skips checks on XML before creating. Experimental. Can decrease create time.</dd>
-<dt><code>-p</code>, <code>&#8211;paused</code></dt>
+<dt><code>-p</code>, <code>--paused</code></dt>
 <dd> Leave the domain paused after it is created.</dd>
-<dt><code>-c</code>, <code>&#8211;console_autoconnect</code></dt>
+<dt><code>-c</code>, <code>--console_autoconnect</code></dt>
 <dd> Attach console to the domain as soon as it has started. This is useful for determining issues with crashing domains.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>EXAMPLES</code></p>
 </dd><dl>
 <dt><i>with config file</i></dt>
@@ -94,31 +92,30 @@ description: "xm – Xen management user interface"
 <p> <code>OPTIONS</code></p>
 <dl>
 <dl>
-<dt><code>-L</code>, <code>&#8211;live</code></dt>
+<dt><code>-L</code>, <code>--live</code></dt>
 <dd> Dump core without pausing the domain.</dd>
-<dt><code>-C</code>, <code>&#8211;crash</code></dt>
+<dt><code>-C</code>, <code>--crash</code></dt>
 <dd> Crash domain after dumping core.</dd></dl>
 </dl>
 <dl>
 </dl>
-<dt><code>help</code> [<code>&#8211;long</code>]</dt>
+<dt><code>help</code> [<code>--long</code>]</dt>
 <dd> Displays the short help message (i.e. common commands). </dd>
-<p> The <code>&#8211;long</code> option prints out the complete set of <code>xm</code> subcommands, grouped by function.</p>
+<p> The <code>--long</code> option prints out the complete set of <code>xm</code> subcommands, grouped by function.</p>
 <dt><code>list</code> [<i></i><i>OPTIONS</i><i></i>] [<i>domain-id</i> &#8230;]</dt>
 <dd> Prints information about one or more domains. If no domains are specified it prints out information about all domains. </dd>
 <p> <code>OPTIONS</code></p>
 <dl>
 <dl>
-<dt><code>-l</code>, <code>&#8211;long</code></dt>
+<dt><code>-l</code>, <code>--long</code></dt>
 <dd> The output for <code>xm list</code> is not the table view shown below, but instead presents the data in SXP format.</dd>
-<dt><code>&#8211;label</code></dt>
+<dt><code>--label</code></dt>
 <dd> Security labels are added to the output of xm list and the lines are sorted by the labels (ignoring case). See the ACCESS CONTROL SUBCOMMAND section of this man page for more information about labels.</dd>
-<dt><code>&#8211;state=&lt;state</code>&gt;</dt>
+<dt><code>--state=&lt;state</code>&gt;</dt>
 <dd> Output information for VMs in the specified state.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>EXAMPLE</code> </p>
 <p> An example format for the list is as follows: </p>
 <pre><code>
@@ -131,27 +128,25 @@ VCPUs State Time(s)
 <p> <code>STATES</code> </p>
 <p> The State field lists 6 states for a Xen domain, and which ones the current domain is in.</p>
 </dd><dl>
-<dt><code>r &#8211; running</code></dt>
+<dt><code>r -- running</code></dt>
 <dd> The domain is currently running on a CPU.</dd>
-<dt><code>b &#8211; blocked</code></dt>
+<dt><code>b -- blocked</code></dt>
 <dd> The domain is blocked, and not running or runnable. This can be caused because the domain is waiting on IO (a traditional wait state) or has gone to sleep because there was nothing else for it to do.</dd>
-<dt><code>p &#8211; paused</code></dt>
+<dt><code>p -- paused</code></dt>
 <dd> The domain has been paused, usually occurring through the administrator running <code>xm pause</code>. When in a paused state the domain will still consume allocated resources like memory, but will not be eligible for scheduling by the Xen hypervisor.</dd>
-<dt><code>s &#8211; shutdown</code></dt>
+<dt><code>s -- shutdown</code></dt>
 <dd> FIXME: Why would you ever see this state?</dd>
-<dt><code>c &#8211; crashed</code></dt>
+<dt><code>c -- crashed</code></dt>
 <dd> The domain has crashed, which is always a violent ending. Usually this state can only occur if the domain has been configured not to restart on crash. See xmdomain.cfg for more info.</dd>
-<dt><code>d &#8211; dying</code></dt>
+<dt><code>d -- dying</code></dt>
 <dd> The domain is in process of dying, but hasn&#8217;t completely shutdown or crashed. </dd>
 <p> FIXME: Is this right?</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>NOTES</code> </p>
 </dd><dl>
-<dt>
-</dt><dd> The Time column is deceptive. Virtual IO (network and block devices) used by domains requires coordination by Domain0, which means that Domain0 is actually charged for much of the time that a DomainU is doing IO. Use of this time value to determine relative utilizations by domains is thus very suspect, as a high IO workload may show as less utilized than a high CPU workload. Consider yourself warned.</dd></dl>
+<dd> The Time column is deceptive. Virtual IO (network and block devices) used by domains requires coordination by Domain0, which means that Domain0 is actually charged for much of the time that a DomainU is doing IO. Use of this time value to determine relative utilizations by domains is thus very suspect, as a high IO workload may show as less utilized than a high CPU workload. Consider yourself warned.</dd></dl>
 </dl>
 <dl>
 </dl>
@@ -168,9 +163,9 @@ VCPUs State Time(s)
 <p> <code>OPTIONS</code></p>
 <dl>
 <dl>
-<dt><code>-l</code>, <code>&#8211;live</code></dt>
+<dt><code>-l</code>, <code>--live</code></dt>
 <dd> Use live migration. This will migrate the domain between hosts without shutting down the domain. See the Xen User&#8217;s Guide for more information.</dd>
-<dt><code>-r</code>, <code>&#8211;resource</code> <i>Mbs</i></dt>
+<dt><code>-r</code>, <code>--resource</code> <i>Mbs</i></dt>
 <dd> Set maximum Mbs allowed for migrating the domain. This ensures that the network link is not saturated with migration traffic while attempting to do other useful work.</dd></dl>
 </dl>
 <dl>
@@ -183,25 +178,25 @@ VCPUs State Time(s)
 <p> <code>OPTIONS</code></p>
 <dl>
 <dl>
-<dt><code>&#8211;help_config</code></dt>
+<dt><code>--help_config</code></dt>
 <dd> Print the available configuration variables <i>vars</i>. These variables may be used on the command line or in the configuration file <i>configfile</i>.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> No console output.</dd>
-<dt><code>&#8211;path</code></dt>
+<dt><code>--path</code></dt>
 <dd> Search path for configuration scripts. The value of PATH is a colon-separated directory list.</dd>
-<dt><code>-f=FILE</code>, <code>&#8211;defconfig=FILE</code></dt>
+<dt><code>-f=FILE</code>, <code>--defconfig=FILE</code></dt>
 <dd> Use the given Python configuration script. The configuration script is loaded after arguments have been processed. Each command-line option sets a configuration variable named after its long option name, and these variables are placed in the environment of the script before it is loaded. Variables for options that may be repeated have list values. Other variables can be set using name=value on the command line. After the script is loaded, option values that were not set on the command line are replaced by the values set in the script.</dd>
-<dt><code>-F=FILE</code>, <code>&#8211;config=FILE</code></dt>
-<dd> Use the given SXP formated configuration script. SXP is the underlying configuration format used by Xen. SXP configuration scripts can be hand-written or generated from Python configuration scripts, using the -n (dryrun) option to print the configuration. An SXP formatted configuration file may also be generated for a given <i>domain-id</i> by redirecting the output from the the <code>xm list &#8211;long </code>domain-id to a file.</dd>
-<dt><code>-n</code>, <code>&#8211;dryrun</code></dt>
+<dt><code>-F=FILE</code>, <code>--config=FILE</code></dt>
+<dd> Use the given SXP formated configuration script. SXP is the underlying configuration format used by Xen. SXP configuration scripts can be hand-written or generated from Python configuration scripts, using the -n (dryrun) option to print the configuration. An SXP formatted configuration file may also be generated for a given <i>domain-id</i> by redirecting the output from the the <code>xm list --long </code>domain-id to a file.</dd>
+<dt><code>-n</code>, <code>--dryrun</code></dt>
 <dd> Dry run &#8211; prints the resulting configuration in SXP but does not create the domain.</dd>
-<dt><code>-x</code>, <code>&#8211;xmldryrun</code></dt>
+<dt><code>-x</code>, <code>--xmldryrun</code></dt>
 <dd> XML dry run &#8211; prints the resulting configuration in XML but does not create the domain.</dd>
-<dt><code>-s</code>, <code>&#8211;skipdtd</code></dt>
+<dt><code>-s</code>, <code>--skipdtd</code></dt>
 <dd> Skip DTD checking &#8211; skips checks on XML before creating. Experimental. Can decrease create time.</dd>
-<dt><code>-p</code>, <code>&#8211;paused</code></dt>
+<dt><code>-p</code>, <code>--paused</code></dt>
 <dd> Leave the domain paused after it is created.</dd>
-<dt><code>-c</code>, <code>&#8211;console_autoconnect</code></dt>
+<dt><code>-c</code>, <code>--console_autoconnect</code></dt>
 <dd> Attach console to the domain as soon as it has started. This is useful for determining issues with crashing domains.</dd></dl>
 </dl>
 <dl>
@@ -214,9 +209,9 @@ VCPUs State Time(s)
 <p> <code>OPTIONS</code></p>
 <dl>
 <dl>
-<dt><code>-a</code>, <code>&#8211;all</code></dt>
+<dt><code>-a</code>, <code>--all</code></dt>
 <dd> Reboot all domains.</dd>
-<dt><code>-w</code>, <code>&#8211;wait</code></dt>
+<dt><code>-w</code>, <code>--wait</code></dt>
 <dd> Wait for reboot to complete before returning. This may take a while, as all services in the domain will have to be shut down cleanly.</dd></dl>
 </dl>
 <dl>
@@ -254,9 +249,9 @@ VCPUs State Time(s)
 <p> <code>OPTIONS</code></p>
 <dl>
 <dl>
-<dt><code>-p</code>, <code>&#8211;paused</code></dt>
+<dt><code>-p</code>, <code>--paused</code></dt>
 <dd> Do not unpause domain after starting it.</dd>
-<dt><code>-c</code>, <code>&#8211;console_autoconnect</code></dt>
+<dt><code>-c</code>, <code>--console_autoconnect</code></dt>
 <dd> Connect to the console after the domain is created.</dd></dl>
 </dl>
 <dl>
@@ -284,7 +279,7 @@ VCPUs State Time(s)
 <p> <code>OPTIONS</code></p>
 <dl>
 <dl>
-<dt><code>-c</code>, <code>&#8211;clear</code></dt>
+<dt><code>-c</code>, <code>--clear</code></dt>
 <dd> Clears Xen&#8217;s message buffer.</dd></dl>
 </dl>
 <dl>
@@ -377,8 +372,7 @@ VCPUs State Time(s)
 <dd> Another way of setting CPU slice.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>EXAMPLES</code> </p>
 <p> <i>normal </i><i>EDF</i><i> (20ms/5ms):</i> </p>
 <pre>
@@ -429,8 +423,7 @@ VCPUs State Time(s)
 <dd> The back end domain hosting the device. This defaults to domain 0.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>EXAMPLES</code></p>
 </dd><dl>
 <dt><i>Mount an </i><i>ISO</i><i> as a Disk</i></dt>
@@ -439,11 +432,11 @@ VCPUs State Time(s)
 </dl>
 <dl>
 </dl>
-<dt><code>block-detach</code> <i>domain-id</i> <i>devid</i> [<code>&#8211;force</code>]</dt>
+<dt><code>block-detach</code> <i>domain-id</i> <i>devid</i> [<code>--force</code>]</dt>
 <dd> Detach a domain&#8217;s virtual block device. <i>devid</i> may be the symbolic name or the numeric device id given to the device by domain 0. You will need to run <code>xm block-list</code> to determine that number. </dd>
-<p> Detaching the device requires the cooperation of the domain. If the domain fails to release the device (perhaps because the domain is hung or is still using the device), the detach will fail. The <code>&#8211;force</code> parameter will forcefully detach the device, but may cause IO errors in the domain.</p>
-<dt><code>block-list</code> [<code>-l</code>|<code>&#8211;long</code>] <i>domain-id</i></dt>
-<dd> List virtual block devices for a domain. The returned output is formatted as a list or as an S-Expression if the <code>&#8211;long</code> option was given.</dd></dl>
+<p> Detaching the device requires the cooperation of the domain. If the domain fails to release the device (perhaps because the domain is hung or is still using the device), the detach will fail. The <code>--force</code> parameter will forcefully detach the device, but may cause IO errors in the domain.</p>
+<dt><code>block-list</code> [<code>-l</code>|<code>--long</code>] <i>domain-id</i></dt>
+<dd> List virtual block devices for a domain. The returned output is formatted as a list or as an S-Expression if the <code>--long</code> option was given.</dd></dl>
 <h3>NETWORK DEVICES</h3>
 <dl>
 <dt><code>network-attach</code> <i>domain-id</i> [<code>script=</code><i>scriptname</i>] [<code>ip=</code><i>ipaddr</i>] [<code>mac=</code><i>macaddr</i>] [<code>bridge=</code><i>bridge-name</i>] [<code>backend=</code><i>bedomain-id</i>]</dt>
@@ -464,17 +457,17 @@ VCPUs State Time(s)
 <dt><code>network-detach</code> <i>domain-id</i> <i>devid</i></dt>
 <dd> Removes the network device from the domain specified by <i>domain-id</i>. <i>devid</i> is the virtual interface device number within the domain (i.e. the 3 in vif22.3). </dd>
 <p> FIXME: this is currently <code>broken</code>. Network devices aren&#8217;t completely removed from domain 0.</p>
-<dt><code>network-list</code> [<code>-l</code>|<code>&#8211;long</code>]&gt; <i>domain-id</i></dt>
-<dd> List virtual network interfaces for a domain. The returned output is formatted as a list or as an S-Expression if the <code>&#8211;long</code> option was given.</dd></dl>
+<dt><code>network-list</code> [<code>-l</code>|<code>--long</code>]&gt; <i>domain-id</i></dt>
+<dd> List virtual network interfaces for a domain. The returned output is formatted as a list or as an S-Expression if the <code>--long</code> option was given.</dd></dl>
 <h3>VIRTUAL TPM DEVICES</h3>
 <dl>
-<dt><code>vtpm-list</code> [<code>-l</code>|<code>&#8211;long</code>] <i>domain-id</i></dt>
-<dd> Show the virtual TPM device for a domain. The returned output is formatted as a list or as an S-Expression if the <code>&#8211;long</code> option was given.</dd></dl>
+<dt><code>vtpm-list</code> [<code>-l</code>|<code>--long</code>] <i>domain-id</i></dt>
+<dd> Show the virtual TPM device for a domain. The returned output is formatted as a list or as an S-Expression if the <code>--long</code> option was given.</dd></dl>
 <h2>VNET COMMANDS</h2>
 <p> The Virtual Network interfaces for Xen. </p>
 <p> FIXME: This needs a lot more explanation, or it needs to be ripped out entirely.</p>
 <dl>
-<dt><code>vnet-list</code> [<code>-l</code>|<code>&#8211;long</code>]</dt>
+<dt><code>vnet-list</code> [<code>-l</code>|<code>--long</code>]</dt>
 <dd> List vnets.</dd>
 <dt><code>vnet-create</code> <i>config</i></dt>
 <dd> Create a vnet from a config file.</dd>
@@ -490,8 +483,7 @@ VCPUs State Time(s)
 <dt><code>setpolicy</code> ACM <i>policy</i></dt>
 <dd> Makes the given ACM policy available to xend as a <i>xend-managed policy</i>. The policy is compiled and a mapping (.map) as well as a binary (.bin) version of the policy is created. The policy is loaded and the system&#8217;s bootloader is prepared to boot the system with this policy the next time it is started. </dd>
 <dl>
-<dt>
-</dt><dd> <i>policy</i> is a dot-separated list of names. The last part is the file name pre-fix for the policy XML file. The preceding name parts are translated into the local path pointing to the policy XML file relative to the global policy root directory (/etc/xen/acm-security/policies). For example, example.chwall_ste.client_v1 denotes the policy file example/chwall_ste/client_v1-security_policy.xml relative to the global policy root directory.</dd></dl>
+<dd> <i>policy</i> is a dot-separated list of names. The last part is the file name pre-fix for the policy XML file. The preceding name parts are translated into the local path pointing to the policy XML file relative to the global policy root directory (/etc/xen/acm-security/policies). For example, example.chwall_ste.client_v1 denotes the policy file example/chwall_ste/client_v1-security_policy.xml relative to the global policy root directory.</dd></dl>
 <dt><code>resetpolicy</code></dt>
 <dd> Reset the system&#8217;s policy to the default state where the DEFAULT policy is loaded and enforced. This operation may fail if for example guest VMs are running and and one of them uses a different label than what Domain-0 does. It is best to make sure that no guests are running before issuing this command.</dd>
 <dt><code>getpolicy</code> [&#8211;dumpxml]</dt>
@@ -501,29 +493,20 @@ VCPUs State Time(s)
 <dt><code>labels</code> [<i>policy</i>] [<code>type=dom</code>|<code>res</code>|<code>any</code>]</dt>
 <dd> Lists all labels of a <i>type</i> (domain, resource, or both) that are defined in the <i>policy</i>. Unless specified, the default <i>policy</i> is the currently enforced access control policy. The default for <i>type</i> is &#8216;dom&#8217;. The labels are arranged in alphabetical order.</dd>
 <dt><code>addlabel</code> <i>label</i> <code>dom</code> <i>configfile</i> [<i>policy</i>]</dt>
-<dd>
-</dd><dt><code>addlabel</code> <i>label</i> <code>mgt</code> <i>domain name</i> [<i>policy type</i>:<i>policy</i>]</dt>
-<dd>
-</dd><dt><code>addlabel</code> <i>label</i> <code>res</code> <i>resource</i> [<i>policy</i>]</dt>
-<dd>
-</dd><dt><code>addlabel</code> <i>label</i> <code>vif-idx</code> <i>domain name</i> [<i>policy type</i>:<i>policy</i>]</dt>
+<dt><code>addlabel</code> <i>label</i> <code>mgt</code> <i>domain name</i> [<i>policy type</i>:<i>policy</i>]</dt>
+<dt><code>addlabel</code> <i>label</i> <code>res</code> <i>resource</i> [<i>policy</i>]</dt>
+<dt><code>addlabel</code> <i>label</i> <code>vif-idx</code> <i>domain name</i> [<i>policy type</i>:<i>policy</i>]</dt>
 <dd> Adds the security label with name <i>label</i> to a domain <i>configfile</i> (dom), a Xend-managed domain (mgt), to the global resource label file for the given <i>resource</i> (res), or to a managed domain&#8217;s virtual network interface (vif) that is specified by its index. Unless specified, the default <i>policy</i> is the currently enforced access control policy. This subcommand also verifies that the <i>policy</i> definition supports the specified <i>label</i> name. </dd>
 <p> The only <i>policy type</i> that is currently supported is <i></i><i>ACM</i><i></i>.</p>
 <dt><code>rmlabel</code> <code>dom</code> <i>configfile</i></dt>
-<dd>
-</dd><dt><code>rmlabel</code> <code>mgt</code> <i>domain name</i></dt>
-<dd>
-</dd><dt><code>rmlabel</code> <code>res</code> <i>resource</i></dt>
-<dd>
-</dd><dt><code>rmlabel</code> <code>vif-idx</code> <i>domain name</i></dt>
+<dt><code>rmlabel</code> <code>mgt</code> <i>domain name</i></dt>
+<dt><code>rmlabel</code> <code>res</code> <i>resource</i></dt>
+<dt><code>rmlabel</code> <code>vif-idx</code> <i>domain name</i></dt>
 <dd> Works the same as the <code>addlabel</code> command (above), except that this command will remove the label from the domain <i>configfile</i> (dom), a Xend-managed domain (mgt), the global resource label file (res), or a managed domain&#8217;s network interface (vif).</dd>
 <dt><code>getlabel</code> <code>dom</code> <i>configfile</i></dt>
-<dd>
-</dd><dt><code>getlabel</code> <code>mgt</code> <i>domain name</i></dt>
-<dd>
-</dd><dt><code>getlabel</code> <code>res</code> <i>resource</i></dt>
-<dd>
-</dd><dt><code>getlabel</code> <code>vif-idx</code> <i>domain name</i></dt>
+<dt><code>getlabel</code> <code>mgt</code> <i>domain name</i></dt>
+<dt><code>getlabel</code> <code>res</code> <i>resource</i></dt>
+<dt><code>getlabel</code> <code>vif-idx</code> <i>domain name</i></dt>
 <dd> Shows the label for a domain&#8217;s configuration in the given <i>configfile</i>, a xend-managed domain (mgt), a resource, or a managed domain&#8217;s network interface (vif).</dd>
 <dt><code>resources</code></dt>
 <dd> Lists all resources in the global resource label file. Each resource is listed with its associated label and policy name.</dd>
@@ -532,8 +515,7 @@ VCPUs State Time(s)
 <p> <code>CONFIGURING</code><code>SECURITY</code></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> In xen_source_dir/Config.mk set the following parameter: </dd>
+<dd> In xen_source_dir/Config.mk set the following parameter: </dd>
 <pre>
     XSM_ENABLE ?= y
     ACM_SECURITY ?= y
@@ -546,36 +528,30 @@ VCPUs State Time(s)
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>RESETTING</code><code>THE</code><code>SYSTEM</code><code>&#8216;S </code><code>SECURITY</code> </p>
 </dd><dl>
-<dt>
-</dt><dd> To set the system&#8217;s security policy enforcement into its default state, the follow command can be issued. Make sure that no guests are running while doing this. </dd>
+<dd> To set the system&#8217;s security policy enforcement into its default state, the follow command can be issued. Make sure that no guests are running while doing this. </dd>
 <pre>
     xm resetpolicy
 </pre>
 <p> After this command has successfully completed, the system&#8217;s DEFAULT policy is enforced.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>SETTING</code><code> A </code><code>SECURITY</code><code>POLICY</code> </p>
 </dd><dl>
-<dt>
-</dt><dd> This step sets the system&#8217;s policy and automatically loads it into Xen for enforcement. </dd>
+<dd> This step sets the system&#8217;s policy and automatically loads it into Xen for enforcement. </dd>
 <pre>
     xm setpolicy ACM example.client_v1
 </pre>
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>LISTING</code><code>SECURITY</code><code>LABELS</code> </p>
 </dd><dl>
-<dt>
-</dt><dd> This subcommand shows all labels that are defined and which can be attached to domains. </dd>
+<dd> This subcommand shows all labels that are defined and which can be attached to domains. </dd>
 <pre>
     xm labels example.client_v1 type=dom
 </pre>
@@ -591,12 +567,10 @@ VCPUs State Time(s)
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>ATTACHING</code><code> A </code><code>SECURITY</code><code>LABEL</code><code>TO</code><code> A </code><code>DOMAIN</code> </p>
 </dd><dl>
-<dt>
-</dt><dd> The <code>addlabel</code> subcommand can attach a security label to a domain configuration file, here a HomeBanking label. The example policy ensures that this domain does not share information with other non-homebanking user domains (i.e., domains labeled as dom_Fun or dom_Boinc) and that it will not run simultaneously with domains labeled as dom_Fun. </dd>
+<dd> The <code>addlabel</code> subcommand can attach a security label to a domain configuration file, here a HomeBanking label. The example policy ensures that this domain does not share information with other non-homebanking user domains (i.e., domains labeled as dom_Fun or dom_Boinc) and that it will not run simultaneously with domains labeled as dom_Fun. </dd>
 <p> We assume that the specified myconfig.xm configuration file actually instantiates a domain that runs workloads related to home-banking, probably just a browser environment for online-banking. </p>
 <pre>
     xm addlabel dom_HomeBanking dom myconfig.xm
@@ -615,24 +589,20 @@ VCPUs State Time(s)
 <p> Security labels must be assigned to domain configurations because these labels are essential for making access control decisions as early as during the configuration phase of a newly instantiated domain. Consequently, a security-enabled Xen hypervisor will only start domains that have a security label configured and whose security label is consistent with the currently enforced policy. Otherwise, starting the domain will fail with the error condition &#8220;operation not permitted&#8221;.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>ATTACHING</code><code> A </code><code>SECURITY</code><code>LABEL</code><code>TO</code><code> A XEND-MANAGED </code><code>DOMAIN</code> </p>
 </dd><dl>
-<dt>
-</dt><dd> The addlabel subcommand supports labeling of domains that are managed by xend. This includes domains that are currently running, such as for example Domain-0, or those that are in a dormant state. Depending on the state of the system, it is possible that the new label is rejected. An example for a reason for the rejection of the relabeling of a domain would be if a domain is currently allowed to access its labeled resources but due to the new label would be prevented from accessing one or more of them. </dd>
+<dd> The addlabel subcommand supports labeling of domains that are managed by xend. This includes domains that are currently running, such as for example Domain-0, or those that are in a dormant state. Depending on the state of the system, it is possible that the new label is rejected. An example for a reason for the rejection of the relabeling of a domain would be if a domain is currently allowed to access its labeled resources but due to the new label would be prevented from accessing one or more of them. </dd>
 <pre>
     xm addlabel dom_Fun mgt Domain-0
 </pre>
 <p> This changes the label of Domain-0 to dom_Fun under the condition that this new label of Domain-0 would not prevent any other domain from accessing its resources that are provided through Domain-0, such as for example network or block device access.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>ATTACHING</code><code> A </code><code>SECURITY</code><code>LABEL</code><code>TO</code><code> A </code><code>RESOURCE</code> </p>
 </dd><dl>
-<dt>
-</dt><dd> The <code>addlabel</code> subcommand can also be used to attach a security label to a resource. Following the home banking example from above, we can label a disk resource (e.g., a physical partition or a file) to make it accessible to the home banking domain. The example policy provides a resource label, res_LogicalDiskPartition1(hda1), that is compatible with the HomeBanking domain label. </dd>
+<dd> The <code>addlabel</code> subcommand can also be used to attach a security label to a resource. Following the home banking example from above, we can label a disk resource (e.g., a physical partition or a file) to make it accessible to the home banking domain. The example policy provides a resource label, res_LogicalDiskPartition1(hda1), that is compatible with the HomeBanking domain label. </dd>
 <pre>
     xm addlabel &quot;res_LogicalDiskPartition1(hda1)&quot; res phy:hda6
 </pre>
@@ -647,8 +617,7 @@ VCPUs State Time(s)
 <p> Note that labeled resources cannot be used when security is turned off. Any attempt to use labeled resources with security turned off will result in a failure with a corresponding error message. The solution is to enable security or, if security is no longer desired, to remove the resource label using the <code>rmlabel</code> subcommand.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>STARTING</code><code>AND</code><code>LISTING</code><code>LABELED</code><code>DOMAINS</code> </p>
 <pre>
     xm create myconfig.xm
@@ -659,8 +628,7 @@ VCPUs State Time(s)
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>LISTING</code><code>LABELED</code><code>RESOURCES</code> </p>
 <pre>
     xm resources
@@ -675,12 +643,10 @@ VCPUs State Time(s)
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>POLICY</code><code>REPRESENTATIONS</code> </p>
 </dd><dl>
-<dt>
-</dt><dd> We distinguish three representations of the Xen access control policy: the source XML version, its binary counterpart, and a mapping representation that enables the tools to deterministically translate back and forth between label names of the XML policy and label identifiers of the binary policy. All three versions must be kept consistent to achieve predictable security guarantees. </dd>
+<dd> We distinguish three representations of the Xen access control policy: the source XML version, its binary counterpart, and a mapping representation that enables the tools to deterministically translate back and forth between label names of the XML policy and label identifiers of the binary policy. All three versions must be kept consistent to achieve predictable security guarantees. </dd>
 <p> The XML version is the version that users are supposed to create or change, either by manually editing the XML file or by using the Xen policy generation tool (<code>xensec_gen</code>). After changing the XML file, run the <code>setpolicy</code> subcommand to ensure that the new policy is available to xend. Use, for example, the subcommand <code>activatepolicy</code> to activate the changes during the next system reboot. </p>
 <p> The binary version of the policy is derived from the XML policy by tokenizing the specified labels and is used inside Xen only. It is created with the <code>setpolicy</code> subcommand. Essentially, the binary version is much more compact than the XML version and is easier to evaluate during access control decisions. </p>
 <p> The mapping version of the policy is created during the XML-to-binary policy translation (<code>setpolicy</code>) and is used by xend and the management tools to translate between label names used as input to the tools and their binary identifiers (ssidrefs) used inside Xen.</dl>

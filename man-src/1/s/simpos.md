@@ -27,7 +27,7 @@ description: "simpos – Find position of a named object in the sky"
 <dd> Use the CDS server in Strasbourg, France rather than the default server at the Astrophysical Data System in Cambridge, Massachusetts, USA.</dd>
 <dt><code>-d</code></dt>
 <dd>
-&nbsp;<wbr>Output RA and Dec in degrees instead of hh:mm:ss dd:mm:ss</dd>
+&nbsp;Output RA and Dec in degrees instead of hh:mm:ss dd:mm:ss</dd>
 <dt><code>-e</code></dt>
 <dd> Output ecliptic coordinates</dd>
 <dt><code>-g</code></dt>

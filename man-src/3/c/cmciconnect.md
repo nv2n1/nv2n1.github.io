@@ -12,22 +12,22 @@ description: "cmciConnect() – Create a CMCIClient object and connection"
 <pre><code>#include &lt;cmci.h&gt;</code>
 <code>CMCIClient</code><i>*</i>
 <code>cmciConnect</code><i>(const</i><code>char*</code><i>hostName,</i><code>const</code><i>char*</i><code>scheme,</code>
-<br>
+<br/>
 <code>const</code><i>char*</i><code>hostPort,</code><i>const</i><code>char*</code><i>CimUsername,</i>
-<br>
+<br/>
 <code>const</code><i>char*</i><code>CimPassword,</code><i>CMPIStatus*</i><code>rc);</code>
-<br>
+<br/>
 <code>CMCIClient</code><i>*</i>
 <code>cmciConnect2</code><i>(const</i><code>char*</code><i>hostName,</i><code>const</code><i>char*</i><code>scheme,</code>
-<br>
+<br/>
 <code>const</code><i>char*</i><code>hostPort,</code><i>const</i><code>char*</code><i>CimUsername,</i>
-<br>
+<br/>
 <code>int</code><i>verifyMode,</i><code>const</code><i>char*</i><code>trustStore,</code>
-<br>
+<br/>
 <code>const</code><i>char*</i><code>certFile,</code><i>const</i><code>char</code><i>*</i><code>keyFile,</code>
-<br>
+<br/>
 <code>const</code><i>char*</i><code>CimPassword,</code><i>CMPIStatus*</i><code>rc);</code>
-<br></pre>
+<br/></pre>
 <h2>Description</h2>
 <p>Create a CMCIClient object and initialize it with the CIMOM connection hostname and port, the security credentials to log into the CIMOM, and the internals for sending requests and receiving responses from the CIMOM. </p>
 <p> Arguments are the <i>hostName</i> and <i>hostPort</i> to connect, the <i>CimUsername</i> and <i>CimPassword</i> credentials for authentication with the CIMOM, and a pointer to an object to receive the CMPIStatus operation status. </p>

@@ -38,7 +38,7 @@ description: "zggevx.f –"
  of (A,B) satisfies
  u(j)**H * A = lambda(j) * u(j)**H * B.
  where u(j)**H is the conjugate-transpose of u(j).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>BALANC</i> </dd>
@@ -206,7 +206,7 @@ description: "zggevx.f –"
  for j=INFO+1,...,N.
  &gt; N: =N+1: other than QZ iteration failed in ZHGEQZ.
  =N+2: error return from ZTGEVC.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -236,7 +236,7 @@ description: "zggevx.f –"
  EPS * norm(ABNRM, BBNRM) / DIF(i).
  For further explanation of the reciprocal condition numbers RCONDE
  and RCONDV, see section 4.11 of LAPACK User's Guide.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 372 of file zggevx.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

@@ -14,17 +14,17 @@ description: "glutSolidCone – Draw a solid cone."
 <p>In openglut.h Ft void Fn glutSolidCone GLdouble base GLdouble height GLint slices GLint stacks</p>
 <h2>Parameters</h2>
 <p>Bf Em<br/>
-&nbsp;<wbr>base Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Cone radius at the base in the xy plane. </p>
+&nbsp;base Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cone radius at the base in the xy plane. </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>height Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Height of cone in positive z direction. </p>
+&nbsp;height Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Height of cone in positive z direction. </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>slices Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>The number of divisions around the z axis.&nbsp;<wbr>(latitudal) </p>
+&nbsp;slices Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The number of divisions around the z axis.&nbsp;(latitudal) </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>stacks Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>The number of divisions along the z axis.&nbsp;<wbr>(longitudal)</p>
+&nbsp;stacks Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The number of divisions along the z axis.&nbsp;(longitudal)</p>
 <h2>Description</h2>
 <p>The glutSolidCone() function draws a shaded cone with a base in the xy-plane, oriented in the positive z direction. </p>
 <h2>Caveats</h2>

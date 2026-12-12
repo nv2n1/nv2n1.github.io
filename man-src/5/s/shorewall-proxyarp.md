@@ -23,10 +23,10 @@ description: "proxyarp – Shorewall Proxy ARP file"
 <p> <code>EXTERNAL</code> &#8211; <i>interface</i></p>
 <dl>
 <dd>External Interface to be used to access this system from the Internet.</dd></dl>
-<p> <code>HAVEROUTE</code> &#8211; [<code>&#8211;</code>|<code>Yes</code>|<code>No</code>]</p>
+<p> <code>HAVEROUTE</code> &#8211; [<code>--</code>|<code>Yes</code>|<code>No</code>]</p>
 <dl>
 <dd>If there is already a route from the firewall to the host whose address is given, enter <code>Yes</code> or <code>yes</code> in this column. Otherwise, enter <code>no</code> or <code>No</code> or leave the column empty and Shorewall will add the route for you. If Shorewall adds the route, its persistence depends on the value of the<code>PERSISTENT</code> column contains <code>Yes</code>; otherwise, <code>shorewall stop</code> or <code>shorewall clear</code> will delete the route.</dd></dl>
-<p> <code>PERSISTENT</code> &#8211; [<code>&#8211;</code>|<code>Yes</code>|<code>No</code>]</p>
+<p> <code>PERSISTENT</code> &#8211; [<code>--</code>|<code>Yes</code>|<code>No</code>]</p>
 <dl>
 <dd>If HAVEROUTE is <code>No</code> or <code>no</code>, then the value of this column determines if the route added by Shorewall persists after a <code>shorewall stop</code> or a <code>shorewall clear</code>. If this column contains <code>Yes</code> or <code>yes</code> then the route persists; If the column is empty or contains <code>No</code> or <code>no</code> then the route is deleted by <code>shorewall stop</code> or <code>shorewall clear</code>.</dd></dl>
 <h2>Example</h2>

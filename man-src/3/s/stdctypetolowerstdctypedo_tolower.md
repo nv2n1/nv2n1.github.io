@@ -4,6 +4,7 @@ name: "stdctypetolowerstdctypedo_tolower"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdctypetolowerstdctypedo_tolower/"
+description: "std::ctype<CharT>::tolower,std::ctype<CharT>::do_tolower - std::ctype<CharT>::tolower,std::ctype<CharT>::do_tolower"
 ---
 
 std::ctype&lt;CharT&gt;::tolower,std::ctype&lt;CharT&gt;::do_tolower - std::ctype&lt;CharT&gt;::tolower,std::ctype&lt;CharT&gt;::do_tolower
@@ -72,17 +73,17 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;In US English UTF-8 locale: 
-&nbsp;<wbr>&nbsp;Lower case form of 'Σ' is σ 
-&nbsp;<wbr>&nbsp;Lower case form of 'Ɛ' is ɛ 
-&nbsp;<wbr>&nbsp;Lower case form of 'Ａ' is ａ 
-&nbsp;<wbr>&nbsp;Lowercase form of the string 'HELLo, wORLD!' is 'hello, world!'
+&nbsp;&nbsp;In US English UTF-8 locale: 
+&nbsp;&nbsp;Lower case form of 'Σ' is σ 
+&nbsp;&nbsp;Lower case form of 'Ɛ' is ɛ 
+&nbsp;&nbsp;Lower case form of 'Ａ' is ａ 
+&nbsp;&nbsp;Lowercase form of the string 'HELLo, wORLD!' is 'hello, world!'
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;invokes do_toupper 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;invokes do_toupper 
 toupper <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a character to lowercase 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a character to lowercase 
 tolower <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a wide character to lowercase 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a wide character to lowercase 
 towlower <i>(function)</i> 

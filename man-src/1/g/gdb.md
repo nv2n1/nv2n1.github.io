@@ -62,92 +62,73 @@ description: "gdb – The GNU Debugger"
 <dt><code>help [</code><i>name</i><code>]</code></dt>
 <dd> Show information about GDB command <i>name</i>, or general information about using GDB.</dd>
 <dt><code>quit</code></dt>
-<dd>
-</dd><dt><code>exit</code></dt>
+<dt><code>exit</code></dt>
 <dd> Exit from GDB.</dd></dl>
 <p> For full details on GDB, see <i>Using </i><i>GDB: A</i><i> Guide to the </i><i>GNU</i><i> Source-Level Debugger</i>, by Richard M. Stallman and Roland H. Pesch. The same text is available online as the <tt>&quot;gdb&quot;</tt> entry in the <tt>&quot;info&quot;</tt> program.</p>
 <h2>OPTIONS</h2>
-<p> Any arguments other than options specify an executable file and core file (or process ID); that is, the first argument encountered with no associated option flag is equivalent to a <code>&#8211;se</code> option, and the second, if any, is equivalent to a <code>-c</code> option if it&#8217;s the name of a file. Many options have both long and abbreviated forms; both are shown here. The long forms are also recognized if you truncate them, so long as enough of the option is present to be unambiguous. </p>
-<p> The abbreviated forms are shown here with <code>&#8211;</code> and long forms are shown with <code>&#8212;</code> to reflect how they are shown in <code>&#8211;help</code>. However, GDB recognizes all of the following conventions for most options:</p>
+<p> Any arguments other than options specify an executable file and core file (or process ID); that is, the first argument encountered with no associated option flag is equivalent to a <code>--se</code> option, and the second, if any, is equivalent to a <code>-c</code> option if it&#8217;s the name of a file. Many options have both long and abbreviated forms; both are shown here. The long forms are also recognized if you truncate them, so long as enough of the option is present to be unambiguous. </p>
+<p> The abbreviated forms are shown here with <code>--</code> and long forms are shown with <code>&#8212;</code> to reflect how they are shown in <code>--help</code>. However, GDB recognizes all of the following conventions for most options:</p>
 <dl>
 <dt>&quot;&#8211;option=<i>value</i>&quot;</dt>
-<dd>
-</dd><dt>&quot;&#8211;option <i>value</i>&quot;</dt>
-<dd>
-</dd><dt>&quot;-option=<i>value</i>&quot;</dt>
-<dd>
-</dd><dt>&quot;-option <i>value</i>&quot;</dt>
-<dd>
-</dd><dt>&quot;&#8211;o=<i>value</i>&quot;</dt>
-<dd>
-</dd><dt>&quot;&#8211;o <i>value</i>&quot;</dt>
-<dd>
-</dd><dt>&quot;-o=<i>value</i>&quot;</dt>
-<dd>
-</dd><dt>&quot;-o <i>value</i>&quot;</dt>
-<dd></dd></dl>
+<dt>&quot;&#8211;option <i>value</i>&quot;</dt>
+<dt>&quot;-option=<i>value</i>&quot;</dt>
+<dt>&quot;-option <i>value</i>&quot;</dt>
+<dt>&quot;&#8211;o=<i>value</i>&quot;</dt>
+<dt>&quot;&#8211;o <i>value</i>&quot;</dt>
+<dt>&quot;-o=<i>value</i>&quot;</dt>
+<dt>&quot;-o <i>value</i>&quot;</dt>
+</dl>
 <p> All the options and command line arguments you give are processed in sequential order. The order makes a difference when the <code>-x</code> option is used.</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
-<dd>
-</dd><dt><code>-h</code></dt>
+<dt><code>--help</code></dt>
+<dt><code>-h</code></dt>
 <dd> List all options, with brief explanations.</dd>
-<dt><code>&#8211;symbols=</code><i>file</i></dt>
-<dd>
-</dd><dt><code>-s</code> <i>file</i></dt>
+<dt><code>--symbols=</code><i>file</i></dt>
+<dt><code>-s</code> <i>file</i></dt>
 <dd> Read symbol table from <i>file</i>.</dd>
-<dt><code>&#8211;write</code></dt>
+<dt><code>--write</code></dt>
 <dd> Enable writing into executable and core files.</dd>
-<dt><code>&#8211;exec=</code><i>file</i></dt>
-<dd>
-</dd><dt><code>-e</code> <i>file</i></dt>
+<dt><code>--exec=</code><i>file</i></dt>
+<dt><code>-e</code> <i>file</i></dt>
 <dd> Use <i>file</i> as the executable file to execute when appropriate, and for examining pure data in conjunction with a core dump.</dd>
-<dt><code>&#8211;se=</code><i>file</i></dt>
+<dt><code>--se=</code><i>file</i></dt>
 <dd> Read symbol table from <i>file</i> and use it as the executable file.</dd>
-<dt><code>&#8211;core=</code><i>file</i></dt>
-<dd>
-</dd><dt><code>-c</code> <i>file</i></dt>
+<dt><code>--core=</code><i>file</i></dt>
+<dt><code>-c</code> <i>file</i></dt>
 <dd> Use <i>file</i> as a core dump to examine.</dd>
-<dt><code>&#8211;command=</code><i>file</i></dt>
-<dd>
-</dd><dt><code>-x</code> <i>file</i></dt>
+<dt><code>--command=</code><i>file</i></dt>
+<dt><code>-x</code> <i>file</i></dt>
 <dd> Execute GDB commands from <i>file</i>.</dd>
-<dt><code>&#8211;eval-command=</code><i>command</i></dt>
-<dd>
-</dd><dt><code>-ex</code> <i>command</i></dt>
+<dt><code>--eval-command=</code><i>command</i></dt>
+<dt><code>-ex</code> <i>command</i></dt>
 <dd> Execute given GDB <i>command</i>.</dd>
-<dt><code>&#8211;init-eval-command=</code><i>command</i></dt>
-<dd>
-</dd><dt><code>-iex</code></dt>
+<dt><code>--init-eval-command=</code><i>command</i></dt>
+<dt><code>-iex</code></dt>
 <dd> Execute GDB <i>command</i> before loading the inferior.</dd>
-<dt><code>&#8211;directory=</code><i>directory</i></dt>
-<dd>
-</dd><dt><code>-d</code> <i>directory</i></dt>
+<dt><code>--directory=</code><i>directory</i></dt>
+<dt><code>-d</code> <i>directory</i></dt>
 <dd> Add <i>directory</i> to the path to search for source files.</dd>
-<dt><code>&#8211;nh</code></dt>
+<dt><code>--nh</code></dt>
 <dd> Do not execute commands from <i>~/.config/gdb/gdbinit</i>, <i>~/.gdbinit</i>, <i>~/.config/gdb/gdbearlyinit</i>, or <i>~/.gdbearlyinit</i></dd>
-<dt><code>&#8211;nx</code></dt>
-<dd>
-</dd><dt><code>-n</code></dt>
+<dt><code>--nx</code></dt>
+<dt><code>-n</code></dt>
 <dd> Do not execute commands from any <i>.gdbinit</i> or <i>.gdbearlyinit</i> initialization files.</dd>
-<dt><code>&#8211;quiet</code></dt>
-<dd>
-</dd><dt><code>&#8211;silent</code></dt>
-<dd>
-</dd><dt><code>-q</code></dt>
+<dt><code>--quiet</code></dt>
+<dt><code>--silent</code></dt>
+<dt><code>-q</code></dt>
 <dd> &#8220;Quiet&#8221;. Do not print the introductory and copyright messages. These messages are also suppressed in batch mode.</dd>
-<dt><code>&#8211;batch</code></dt>
+<dt><code>--batch</code></dt>
 <dd> Run in batch mode. Exit with status <tt>0</tt> after processing all the command files specified with <code>-x</code> (and <i>.gdbinit</i>, if not inhibited). Exit with nonzero status if an error occurs in executing the GDB commands in the command files. </dd>
 <p> Batch mode may be useful for running GDB as a filter, for example to download and run a program on another computer; in order to make this more useful, the message </p>
 <pre>
         Program exited normally.
 </pre>
 <p> (which is ordinarily issued whenever a program running under GDB control terminates) is not issued when running in batch mode.</p>
-<dt><code>&#8211;batch-silent</code></dt>
-<dd> Run in batch mode, just like <code>&#8211;batch</code>, but totally silent. All GDB output is supressed (stderr is unaffected). This is much quieter than <code>&#8211;silent</code> and would be useless for an interactive session. </dd>
+<dt><code>--batch-silent</code></dt>
+<dd> Run in batch mode, just like <code>--batch</code>, but totally silent. All GDB output is supressed (stderr is unaffected). This is much quieter than <code>--silent</code> and would be useless for an interactive session. </dd>
 <p> This is particularly useful when using targets that give <code>Loading section</code> messages, for example. </p>
 <p> Note that targets that give their output via GDB, as opposed to writing directly to <tt>&quot;stdout&quot;</tt>, will also be made silent.</p>
-<dt><code>&#8211;args</code> <i>prog</i> <code>[</code><i>arglist</i><code>]</code></dt>
+<dt><code>--args</code> <i>prog</i> <code>[</code><i>arglist</i><code>]</code></dt>
 <dd> Change interpretation of command line so that arguments following this option are passed as arguments to the inferior. As an example, take the following command: </dd>
 <pre>
         gdb ./a.out -q
@@ -157,37 +138,35 @@ description: "gdb – The GNU Debugger"
         gdb --args ./a.out -q
 </pre>
 <p> starts GDB with the introductory message, and passes the option to the inferior.</p>
-<dt><code>&#8211;pid=</code><i>pid</i></dt>
+<dt><code>--pid=</code><i>pid</i></dt>
 <dd> Attach GDB to an already running program, with the PID <i>pid</i>.</dd>
-<dt><code>&#8211;tui</code></dt>
+<dt><code>--tui</code></dt>
 <dd> Open the terminal user interface.</dd>
-<dt><code>&#8211;readnow</code></dt>
+<dt><code>--readnow</code></dt>
 <dd> Read all symbols from the given symfile on the first access.</dd>
-<dt><code>&#8211;readnever</code></dt>
+<dt><code>--readnever</code></dt>
 <dd> Do not read symbol files.</dd>
-<dt><code>&#8211;dbx</code></dt>
+<dt><code>--dbx</code></dt>
 <dd> Run in DBX compatibility mode.</dd>
-<dt><code>&#8211;return-child-result</code></dt>
+<dt><code>--return-child-result</code></dt>
 <dd> GDB&#8216;s exit code will be the same as the child&#8217;s exit code.</dd>
-<dt><code>&#8211;configuration</code></dt>
+<dt><code>--configuration</code></dt>
 <dd> Print details about GDB configuration and then exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version information and then exit.</dd>
-<dt><code>&#8211;cd=</code><i>directory</i></dt>
+<dt><code>--cd=</code><i>directory</i></dt>
 <dd> Run GDB using <i>directory</i> as its working directory, instead of the current directory.</dd>
-<dt><code>&#8211;data-directory=</code><i>directory</i></dt>
-<dd>
-</dd><dt><code>-D</code></dt>
+<dt><code>--data-directory=</code><i>directory</i></dt>
+<dt><code>-D</code></dt>
 <dd> Run GDB using <i>directory</i> as its data directory. The data directory is where GDB searches for its auxiliary files.</dd>
-<dt><code>&#8211;fullname</code></dt>
-<dd>
-</dd><dt><code>-f</code></dt>
+<dt><code>--fullname</code></dt>
+<dt><code>-f</code></dt>
 <dd> Emacs sets this option when it runs GDB as a subprocess. It tells GDB to output the full file name and line number in a standard, recognizable fashion each time a stack frame is displayed (which includes each time the program stops). This recognizable format looks like two <code></code> characters, followed by the file name, line number and character position separated by colons, and a newline. The Emacs-to-GDB interface program uses the two <code></code> characters as a signal to display the source code for the frame.</dd>
 <dt><code>-b</code> <i>baudrate</i></dt>
 <dd> Set the line speed (baud rate or bits per second) of any serial interface used by GDB for remote debugging.</dd>
 <dt><code>-l</code> <i>timeout</i></dt>
 <dd> Set timeout, in seconds, for remote debugging.</dd>
-<dt><code>&#8211;tty=</code><i>device</i></dt>
+<dt><code>--tty=</code><i>device</i></dt>
 <dd> Run using <i>device</i> for your program&#8217;s standard input and output.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> The full documentation for GDB is maintained as a Texinfo manual. If the <tt>&quot;info&quot;</tt> and <tt>&quot;gdb&quot;</tt> programs and GDB&#8216;s Texinfo documentation are properly installed at your site, the command </p>

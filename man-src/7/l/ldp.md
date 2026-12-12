@@ -34,12 +34,9 @@ description: "LDP – Intro to the Linux Documentation Project, with help, guide
 <p>Most distributions include the HOWTOs and mini-HOWTOs in the installation</p>
 <dl>
 <dt><i>/usr/doc/</i> (old place for documentation)</dt>
-<dd>
-</dd><dt><i>/usr/share/doc/</i> (new place for documentation)</dt>
-<dd>
-</dd><dt><i>/usr/share/doc/HOWTO/</i> (HOWTO files)</dt>
-<dd>
-</dd><dt><i>/usr/share/doc/HOWTO/mini/</i> (mini-HOWTO files)</dt>
-<dd></dd></dl>
+<dt><i>/usr/share/doc/</i> (new place for documentation)</dt>
+<dt><i>/usr/share/doc/HOWTO/</i> (HOWTO files)</dt>
+<dt><i>/usr/share/doc/HOWTO/mini/</i> (mini-HOWTO files)</dt>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-info/">info</a></code>(1), <code><a href="/docs/linux/man/1-man/">man</a></code>(1), <code>xman</code>(1x) <code>info</code> pages as read with <code><a href="/docs/linux/man/1-emacs/">emacs</a></code>(1) or <code><a href="/docs/linux/man/1-info/">info</a></code>(1) </p>

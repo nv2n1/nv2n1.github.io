@@ -25,8 +25,7 @@ description: "vbnc – Mono Visual Basic Compiler."
 <dt><i>-codepage:ID</i></dt>
 <dd> Specifies the code page used to process the input files from the point it is specified on. By default files will be processed in the current code page. The compiler will also automatically detect Unicode/UTF8 files that have an embedded byte mark at the beginning.</dd>
 <dt>Other popular encodings are 28591 (Latin1), 1252 (iso-8859-1) and 65001 (UTF-8).</dt>
-<dd>
-</dd><dt><i>-define:SYMLIST, -d:SYMLIST</i></dt>
+<dt><i>-define:SYMLIST, -d:SYMLIST</i></dt>
 <dd> Defines the symbol listed by the semi-colon separeted list SYMLIST SYMBOL. This can be tested in the source code by the pre-processor, or can be used by methods that have been tagged with the Conditional attribute.</dd>
 <dt><i>-debug:AMOUNT</i></dt>
 <dd> Specify the amount of debugging information to emit. Possible values for AMOUNT are &quot;full&quot; and &quot;pdbonly&quot;.</dd>

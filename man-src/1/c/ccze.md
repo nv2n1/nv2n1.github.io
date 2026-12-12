@@ -16,36 +16,36 @@ description: "ccze – A robust log colorizer"
 <h2>OPTIONS</h2>
 <p> These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
 <dl>
-<dt><code>-a, &#8211;argument </code><i>PLUGIN=ARGUMENTS</i></dt>
+<dt><code>-a, --argument </code><i>PLUGIN=ARGUMENTS</i></dt>
 <dd> Use this option to pass <i>ARGUMENTS</i> to the specified <i>PLUGIN</i>. The argument list is whitespace separated.</dd>
-<dt><code>-A, &#8211;raw-ansi</code></dt>
+<dt><code>-A, --raw-ansi</code></dt>
 <dd> If one wants to enable raw ANSI color sequences instead of using curses, this option does just that.</dd>
-<dt><code>-c, &#8211;color </code><i>KEY=COLOR</i></dt>
+<dt><code>-c, --color </code><i>KEY=COLOR</i></dt>
 <dd> Set the color of the keyword <i>KEY</i> to <i>COLOR</i>, like one would do in one of the configuration files.</dd>
-<dt><code>-C, &#8211;convert-date</code></dt>
+<dt><code>-C, --convert-date</code></dt>
 <dd> Convert unix timestamp to readable date format (in oops and squid logs, for example).</dd>
-<dt><code>-F, &#8211;rcfile </code><i>rcfile</i></dt>
+<dt><code>-F, --rcfile </code><i>rcfile</i></dt>
 <dd> Read <i>rcfile</i> as a configuration file upon startup, instead of the default ones.</dd>
-<dt><code>-h, &#8211;html</code></dt>
+<dt><code>-h, --html</code></dt>
 <dd> Instead of colorising the input onto the console, output it in HTML format instead.</dd>
-<dt><code>-l, &#8211;list-plugins</code></dt>
+<dt><code>-l, --list-plugins</code></dt>
 <dd> List all available (loaded) plugins, along with their type and a short description.</dd>
-<dt><code>-m, &#8211;mode </code><i>mode</i></dt>
+<dt><code>-m, --mode </code><i>mode</i></dt>
 <dd> Change the output mode. Available modes are <i>curses</i>, <i>ansi</i> and <i>html</i>.</dd>
-<dt><code>-o, &#8211;options </code><i>OPTIONS&#8230;</i></dt>
+<dt><code>-o, --options </code><i>OPTIONS&#8230;</i></dt>
 <dd> <code>CCZE</code> is able to toggle some of its features with this option. You can toggle the <i>scroll</i>, <i>wordcolor</i>, <i>lookups</i>, and <i>transparent</i> features, or you can fiddle with <i>cssfile</i>. All of these are enabled by default, except <i>cssfile</i>. One can turn them off by prefixing the option with a &quot;no&quot;. </dd>
 <p> With <i>scroll</i>, one can enable or disable scrolling. If the output is not redirected, it is wise to leave it enabled. </p>
 <p> The <i>wordcolor</i> option makes <code>ccze</code> search for different keywords in unparsed input, and color those too. Since it is quite fast, and makes the output look better, it is recommended to leave this enabled. </p>
 <p> However, <i>lookups</i> is an option that might be better to disable. When on, <code>ccze</code> will try to look up usernames, service names, and lots of other stuff, which will slow down coloring a great deal. If one is piping a long log through <code>ccze</code>, this option might be turned off to speed up the process. </p>
 <p> With the <i>transparent</i> option, one can make CCZE treat black background colors as transparent &#8211; that means, a black background will appear transparent in a similar X terminal. If turned off, it will appear as black. </p>
 <p> If <i>cssfile</i> is set, then CCZE will not inline the Cascading Style Sheet information into the outputted HTML, but include a link to the external stylesheet given in this paramater.</p>
-<dt><code>-p, &#8211;plugin </code><i>PLUGIN</i></dt>
+<dt><code>-p, --plugin </code><i>PLUGIN</i></dt>
 <dd> While the default action is to load all plugins (see the <code>Plugins</code> section below), when this option is present, only the specified plugins will be loaded. If one knows what kind of log will be piped through <code>ccze</code>, using this option may result in a slight speedup.</dd>
-<dt><code>-r, &#8211;remove-facilty</code></dt>
+<dt><code>-r, --remove-facilty</code></dt>
 <dd> Syslog-ng puts the facility level before log messages. With this switch, these can be cut off.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show summary of options and exit.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Show version of program.</dd></dl>
 <h2>PLUGINS</h2>
 <p> Different programs have different kind of logs, and every kind of log <code>ccze</code> supports is implemented via a plug-in. They are by default located under <i>/usr/lib64/ccze</i> and <i>$HOME/.ccze</i> (so they can be overridden by the user easily). </p>
@@ -93,14 +93,11 @@ description: "ccze – A robust log colorizer"
 <h2>FILES</h2>
 <dl>
 <dt><i>/etc/colorizerc</i>, <i>$HOME/.colorizerc</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> These files are the default configuration files for <code>colorize</code>, and are parsed by <code>ccze</code> for the sake of full compatibility.</dd></dl>
+<dl>
+<dd> These files are the default configuration files for <code>colorize</code>, and are parsed by <code>ccze</code> for the sake of full compatibility.</dd></dl>
 <p> <i>/etc/cczerc</i>, <i>$HOME/.cczerc</i></p>
 <dl>
-<dt>
-</dt><dd> This two are the main configuration files, in which one can change the colors used by the program to his liking. See the comments in the beginning of <i>/etc/cczerc</i> for a description on the files&#8217; structure. </dd>
+<dd> This two are the main configuration files, in which one can change the colors used by the program to his liking. See the comments in the beginning of <i>/etc/cczerc</i> for a description on the files&#8217; structure. </dd>
 <p> If neither of these files exist on your system, consider using the <code>ccze-dump</code> utility in the source tree, which dumps the default color set to standard output.</dl>
 </dl>
 <h2>SEE ALSO</h2>

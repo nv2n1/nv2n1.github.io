@@ -27,7 +27,7 @@ description: "sladiv.f –"
  The algorithm is due to Michael Baudin and Robert L. Smith
  and can be found in the paper
  &quot;A Robust Complex Division in Scilab&quot;</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>A</i> </dd>
@@ -44,7 +44,7 @@ description: "sladiv.f –"
 <p><i>Q</i> </p>
 <pre> Q is REAL
  The scalars p and q in the above expression.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

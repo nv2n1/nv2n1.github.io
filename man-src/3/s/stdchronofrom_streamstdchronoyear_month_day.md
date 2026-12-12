@@ -4,6 +4,7 @@ name: "stdchronofrom_streamstdchronoyear_month_day"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronofrom_streamstdchronoyear_month_day/"
+description: "std::chrono::from_stream(std::chrono::year_month_day) - std::chrono::from_stream(std::chrono::year_month_day)"
 ---
 
 std::chrono::from_stream(std::chrono::year_month_day) - std::chrono::from_stream(std::chrono::year_month_day)
@@ -124,5 +125,5 @@ is.
 <h2>See also</h2>
 
 parse parses a chrono object from a stream 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 (C++20) 

@@ -5,6 +5,7 @@ name: "gnome-abrt"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gnome-abrt/"
+description: "gnome-abrt - A utility for viewing problems that have occurred with the system"
 ---
 
 gnome-abrt - A utility for viewing problems that have occurred with the system 
@@ -26,5 +27,4 @@ gnome-abrt - A utility for viewing problems that have occurred with the system
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

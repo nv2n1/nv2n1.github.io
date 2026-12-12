@@ -4,6 +4,7 @@ name: "stdresetiosflags"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdresetiosflags/"
+description: "std::resetiosflags - std::resetiosflags"
 ---
 
 std::resetiosflags - std::resetiosflags
@@ -45,13 +46,13 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Parsing &quot;10 010&quot; with std::oct gives: 8 8 
-&nbsp;<wbr>&nbsp;Parsing &quot;10 010&quot; with std::dec gives: 10 10 
-&nbsp;<wbr>&nbsp;Parsing &quot;10 010&quot; with autodetect gives: 10 8
+&nbsp;&nbsp;Parsing &quot;10 010&quot; with std::oct gives: 8 8 
+&nbsp;&nbsp;Parsing &quot;10 010&quot; with std::dec gives: 10 10 
+&nbsp;&nbsp;Parsing &quot;10 010&quot; with autodetect gives: 10 8
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets specific format flag 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets specific format flag 
 setf <i>(public member function of std::ios_base)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets the specified ios_base flags 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets the specified ios_base flags 
 setiosflags <i>(function)</i> 

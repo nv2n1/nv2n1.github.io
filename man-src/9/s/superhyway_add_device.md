@@ -13,8 +13,7 @@ description: "superhyway_add_device – Add a SuperHyway module"
 <h2>Arguments</h2>
 <p><i>base</i></p>
 <dl>
-<dd>
-</dd><dd>Physical address where module is mapped.</dd></dl>
+<dd>Physical address where module is mapped.</dd></dl>
 <p> <i>sdev</i></p>
 <dl>
 <dd>SuperHyway device to add, or NULL to allocate a new one.</dd></dl>

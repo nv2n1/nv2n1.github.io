@@ -12,13 +12,12 @@ description: "CGDB – manual page for CGDB 0.6.8"
 <h2>DESCRIPTION</h2>
 <h3>CGDB Usage:</h3>
 <dl>
-<dt>
-</dt><dd> cgdb [cgdb options] [&#8211;] [gdb options]</dd></dl>
+<dd> cgdb [cgdb options] [&#8211;] [gdb options]</dd></dl>
 <h3>CGDB Options:</h3>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version information and then exit.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help (this message) and then exit.</dd>
 <dt><code>-d</code></dt>
 <dd> Set debugger to use.</dd>
@@ -29,6 +28,5 @@ description: "CGDB – manual page for CGDB 0.6.8"
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>CGDB</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>CGDB</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info CGDB</code></dd></dl>
+<dd> <code>info CGDB</code></dd></dl>
 <p> should give you access to the complete manual. </p>

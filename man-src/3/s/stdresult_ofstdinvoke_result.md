@@ -19,80 +19,80 @@ template&lt; class F, class... ArgTypes&gt;  (2) (since C++17)
 class invoke_result;</code></pre>
 <p>Deduces the return type of an INVOKE expression at compile time.<br/>
 F must be a callable type, reference to function, or reference to callable type. Invoking F with ArgTypes&#8230; must be a well-formed expression. <i>(since C++11)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(until C++14)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(until C++14)</i><br/>
 F and all types in ArgTypes can be any complete type, array of unknown bound, or (possibly cv-qualified) void. <i>(since C++14)</i> </p>
 <h2>Member types</h2>
 <p>Member type Definition<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the return type of the Callable type F if invoked with the arguments ArgTypes&#8230;.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the return type of the Callable type F if invoked with the arguments ArgTypes&#8230;.<br/>
 type Only defined if F can be called with the arguments ArgTypes&#8230; in unevaluated context.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(since C++14)</i></p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(since C++14)</i></p>
 <h2>Helper types</h2>
 <p>template&lt; class T &gt; <i>(since C++14)</i><br/>
 using result_of_t = typename result_of&lt;T&gt;::type; <code>(1)</code> (deprecated in C++17)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(removed in C++20)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(removed in C++20)<br/>
 template&lt; class F, class&#8230; ArgTypes&gt; <code>(2)</code> <i>(since C++17)</i><br/>
 using invoke_result_t = typename invoke_result&lt;F, ArgTypes&#8230;&gt;::type;</p>
 <h2>Possible implementation</h2>
-<p>&nbsp;<wbr>&nbsp;namespace detail {<br/>
-&nbsp;<wbr>&nbsp;template &lt;class T&gt;<br/>
-&nbsp;<wbr>&nbsp;struct is_reference_wrapper : std::false_type {};<br/>
-&nbsp;<wbr>&nbsp;template &lt;class U&gt;<br/>
-&nbsp;<wbr>&nbsp;struct is_reference_wrapper&lt;std::reference_wrapper&lt;U&gt;&gt; : std::true_type {}; </p>
-<p>&nbsp;<wbr>&nbsp;template&lt;class T&gt;<br/>
-&nbsp;<wbr>&nbsp;struct invoke_impl {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt;class F, class&#8230; Args&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;static auto call(F&amp;&amp; f, Args&amp;&amp;&#8230; args)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-&gt; decltype(std::forward&lt;F&gt;(f)(std::forward&lt;Args&gt;(args)&#8230;));<br/>
-&nbsp;<wbr>&nbsp;}; </p>
-<p>&nbsp;<wbr>&nbsp;template&lt;class B, class MT&gt;<br/>
-&nbsp;<wbr>&nbsp;struct invoke_impl&lt;MT B::*&gt; {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt;class T, class Td = typename std::decay&lt;T&gt;::type,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;class = typename std::enable_if&lt;std::is_base_of&lt;B, Td&gt;::value&gt;::type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;static auto get(T&amp;&amp; t) -&gt; T&amp;&amp;; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt;class T, class Td = typename std::decay&lt;T&gt;::type,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;class = typename std::enable_if&lt;is_reference_wrapper&lt;Td&gt;::value&gt;::type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;static auto get(T&amp;&amp; t) -&gt; decltype(t.get()); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt;class T, class Td = typename std::decay&lt;T&gt;::type,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;class = typename std::enable_if&lt;!std::is_base_of&lt;B, Td&gt;::value&gt;::type,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;class = typename std::enable_if&lt;!is_reference_wrapper&lt;Td&gt;::value&gt;::type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;static auto get(T&amp;&amp; t) -&gt; decltype(*std::forward&lt;T&gt;(t)); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt;class T, class&#8230; Args, class MT1,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;class = typename std::enable_if&lt;std::is_function&lt;MT1&gt;::value&gt;::type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;static auto call(MT1 B::*pmf, T&amp;&amp; t, Args&amp;&amp;&#8230; args)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-&gt; decltype((invoke_impl::get(std::forward&lt;T&gt;(t)).*pmf)(std::forward&lt;Args&gt;(args)&#8230;)); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt;class T&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;static auto call(MT B::*pmd, T&amp;&amp; t)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-&gt; decltype(invoke_impl::get(std::forward&lt;T&gt;(t)).*pmd);<br/>
-&nbsp;<wbr>&nbsp;}; </p>
-<p>&nbsp;<wbr>&nbsp;template&lt;class F, class&#8230; Args, class Fd = typename std::decay&lt;F&gt;::type&gt;<br/>
-&nbsp;<wbr>&nbsp;auto INVOKE(F&amp;&amp; f, Args&amp;&amp;&#8230; args)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-&gt; decltype(invoke_impl&lt;Fd&gt;::call(std::forward&lt;F&gt;(f), std::forward&lt;Args&gt;(args)&#8230;)); </p>
-<p>&nbsp;<wbr>&nbsp;} // namespace detail </p>
-<p>&nbsp;<wbr>&nbsp;// Minimal C++11 implementation:<br/>
-&nbsp;<wbr>&nbsp;template &lt;class&gt; struct result_of;<br/>
-&nbsp;<wbr>&nbsp;template &lt;class F, class&#8230; ArgTypes&gt;<br/>
-&nbsp;<wbr>&nbsp;struct result_of&lt;F(ArgTypes&#8230;)&gt; {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using type = decltype(detail::INVOKE(std::declval&lt;F&gt;(), std::declval&lt;ArgTypes&gt;()&#8230;));<br/>
-&nbsp;<wbr>&nbsp;}; </p>
-<p>&nbsp;<wbr>&nbsp;// Conforming C++14 implementation (is also a valid C++11 implementation):<br/>
-&nbsp;<wbr>&nbsp;namespace detail {<br/>
-&nbsp;<wbr>&nbsp;template &lt;typename AlwaysVoid, typename, typename&#8230;&gt;<br/>
-&nbsp;<wbr>&nbsp;struct invoke_result { };<br/>
-&nbsp;<wbr>&nbsp;template &lt;typename F, typename&#8230;Args&gt;<br/>
-&nbsp;<wbr>&nbsp;struct invoke_result&lt;decltype(void(detail::INVOKE(std::declval&lt;F&gt;(), std::declval&lt;Args&gt;()&#8230;))),<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;F, Args&#8230;&gt; {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using type = decltype(detail::INVOKE(std::declval&lt;F&gt;(), std::declval&lt;Args&gt;()&#8230;));<br/>
-&nbsp;<wbr>&nbsp;};<br/>
-&nbsp;<wbr>&nbsp;} // namespace detail </p>
-<p>&nbsp;<wbr>&nbsp;template &lt;class&gt; struct result_of;<br/>
-&nbsp;<wbr>&nbsp;template &lt;class F, class&#8230; ArgTypes&gt;<br/>
-&nbsp;<wbr>&nbsp;struct result_of&lt;F(ArgTypes&#8230;)&gt; : detail::invoke_result&lt;void, F, ArgTypes&#8230;&gt; {}; </p>
-<p>&nbsp;<wbr>&nbsp;template &lt;class F, class&#8230; ArgTypes&gt;<br/>
-&nbsp;<wbr>&nbsp;struct invoke_result : detail::invoke_result&lt;void, F, ArgTypes&#8230;&gt; {};</p>
+<p>&nbsp;&nbsp;namespace detail {<br/>
+&nbsp;&nbsp;template &lt;class T&gt;<br/>
+&nbsp;&nbsp;struct is_reference_wrapper : std::false_type {};<br/>
+&nbsp;&nbsp;template &lt;class U&gt;<br/>
+&nbsp;&nbsp;struct is_reference_wrapper&lt;std::reference_wrapper&lt;U&gt;&gt; : std::true_type {}; </p>
+<p>&nbsp;&nbsp;template&lt;class T&gt;<br/>
+&nbsp;&nbsp;struct invoke_impl {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template&lt;class F, class&#8230; Args&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;static auto call(F&amp;&amp; f, Args&amp;&amp;&#8230; args)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; decltype(std::forward&lt;F&gt;(f)(std::forward&lt;Args&gt;(args)&#8230;));<br/>
+&nbsp;&nbsp;}; </p>
+<p>&nbsp;&nbsp;template&lt;class B, class MT&gt;<br/>
+&nbsp;&nbsp;struct invoke_impl&lt;MT B::*&gt; {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template&lt;class T, class Td = typename std::decay&lt;T&gt;::type,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class = typename std::enable_if&lt;std::is_base_of&lt;B, Td&gt;::value&gt;::type<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;static auto get(T&amp;&amp; t) -&gt; T&amp;&amp;; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template&lt;class T, class Td = typename std::decay&lt;T&gt;::type,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class = typename std::enable_if&lt;is_reference_wrapper&lt;Td&gt;::value&gt;::type<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;static auto get(T&amp;&amp; t) -&gt; decltype(t.get()); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template&lt;class T, class Td = typename std::decay&lt;T&gt;::type,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class = typename std::enable_if&lt;!std::is_base_of&lt;B, Td&gt;::value&gt;::type,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class = typename std::enable_if&lt;!is_reference_wrapper&lt;Td&gt;::value&gt;::type<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;static auto get(T&amp;&amp; t) -&gt; decltype(*std::forward&lt;T&gt;(t)); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template&lt;class T, class&#8230; Args, class MT1,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;class = typename std::enable_if&lt;std::is_function&lt;MT1&gt;::value&gt;::type<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;static auto call(MT1 B::*pmf, T&amp;&amp; t, Args&amp;&amp;&#8230; args)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; decltype((invoke_impl::get(std::forward&lt;T&gt;(t)).*pmf)(std::forward&lt;Args&gt;(args)&#8230;)); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template&lt;class T&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;static auto call(MT B::*pmd, T&amp;&amp; t)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; decltype(invoke_impl::get(std::forward&lt;T&gt;(t)).*pmd);<br/>
+&nbsp;&nbsp;}; </p>
+<p>&nbsp;&nbsp;template&lt;class F, class&#8230; Args, class Fd = typename std::decay&lt;F&gt;::type&gt;<br/>
+&nbsp;&nbsp;auto INVOKE(F&amp;&amp; f, Args&amp;&amp;&#8230; args)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&gt; decltype(invoke_impl&lt;Fd&gt;::call(std::forward&lt;F&gt;(f), std::forward&lt;Args&gt;(args)&#8230;)); </p>
+<p>&nbsp;&nbsp;} // namespace detail </p>
+<p>&nbsp;&nbsp;// Minimal C++11 implementation:<br/>
+&nbsp;&nbsp;template &lt;class&gt; struct result_of;<br/>
+&nbsp;&nbsp;template &lt;class F, class&#8230; ArgTypes&gt;<br/>
+&nbsp;&nbsp;struct result_of&lt;F(ArgTypes&#8230;)&gt; {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;using type = decltype(detail::INVOKE(std::declval&lt;F&gt;(), std::declval&lt;ArgTypes&gt;()&#8230;));<br/>
+&nbsp;&nbsp;}; </p>
+<p>&nbsp;&nbsp;// Conforming C++14 implementation (is also a valid C++11 implementation):<br/>
+&nbsp;&nbsp;namespace detail {<br/>
+&nbsp;&nbsp;template &lt;typename AlwaysVoid, typename, typename&#8230;&gt;<br/>
+&nbsp;&nbsp;struct invoke_result { };<br/>
+&nbsp;&nbsp;template &lt;typename F, typename&#8230;Args&gt;<br/>
+&nbsp;&nbsp;struct invoke_result&lt;decltype(void(detail::INVOKE(std::declval&lt;F&gt;(), std::declval&lt;Args&gt;()&#8230;))),<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;F, Args&#8230;&gt; {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;using type = decltype(detail::INVOKE(std::declval&lt;F&gt;(), std::declval&lt;Args&gt;()&#8230;));<br/>
+&nbsp;&nbsp;};<br/>
+&nbsp;&nbsp;} // namespace detail </p>
+<p>&nbsp;&nbsp;template &lt;class&gt; struct result_of;<br/>
+&nbsp;&nbsp;template &lt;class F, class&#8230; ArgTypes&gt;<br/>
+&nbsp;&nbsp;struct result_of&lt;F(ArgTypes&#8230;)&gt; : detail::invoke_result&lt;void, F, ArgTypes&#8230;&gt; {}; </p>
+<p>&nbsp;&nbsp;template &lt;class F, class&#8230; ArgTypes&gt;<br/>
+&nbsp;&nbsp;struct invoke_result : detail::invoke_result&lt;void, F, ArgTypes&#8230;&gt; {};</p>
 <h2>Notes</h2>
 <p>As formulated in C++11, the behavior of std::result_of is undefined when INVOKE(std::declval&lt;F&gt;(), std::declval&lt;ArgTypes&gt;()&#8230;) is ill-formed (e.g. when F is not a callable type at all). C++14 changes that to a SFINAE (when F is not callable, std::result_of&lt;F(ArgTypes&#8230;)&gt; simply doesn&#8217;t have the type member).<br/>
 The motivation behind std::result_of is to determine the result of invoking a Callable, in particular if that result type is different for different sets of arguments.<br/>
@@ -150,10 +150,10 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;overload of f for non-callable T</p>
+<p>&nbsp;&nbsp;overload of f for non-callable T</p>
 <h2>See also</h2>
 <p>invoke invokes any Callable object with given arguments<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i><br/>
 <i>(C++17)</i><br/>
 is_invocable<br/>
 is_invocable_r checks if a type can be invoked (as if by std::invoke) with the given argument types<br/>
@@ -161,5 +161,5 @@ is_nothrow_invocable <i>(class template)</i><br/>
 is_nothrow_invocable_r<br/>
 <i>(C++17)</i><br/>
 declval obtains a reference to its argument for use in unevaluated context<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i><br/>
 <i>(C++11)</i> </p>

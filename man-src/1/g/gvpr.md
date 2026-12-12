@@ -44,22 +44,15 @@ description: "gvpr – graph pattern scanning and processing language"
 <h2>PROGRAMS</h2>
 <p> A <code>gvpr</code> program consists of a list of predicate-action clauses, having one of the forms:</p>
 <dl>
-<dt>
-</dt><dd> <code>BEGIN { </code><i>action</i><code> }</code></dd>
-<dt>
-</dt><dd> <code>BEG_G { </code><i>action</i><code> }</code></dd>
-<dt>
-</dt><dd> <code>N [ </code><i>predicate</i><code> ] { </code><i>action</i><code> }</code></dd>
-<dt>
-</dt><dd> <code>E [ </code><i>predicate</i><code> ] { </code><i>action</i><code> }</code></dd>
-<dt>
-</dt><dd> <code>END_G { </code><i>action</i><code> }</code></dd>
-<dt>
-</dt><dd> <code>END { </code><i>action</i><code> }</code></dd></dl>
+<dd> <code>BEGIN { </code><i>action</i><code> }</code></dd>
+<dd> <code>BEG_G { </code><i>action</i><code> }</code></dd>
+<dd> <code>N [ </code><i>predicate</i><code> ] { </code><i>action</i><code> }</code></dd>
+<dd> <code>E [ </code><i>predicate</i><code> ] { </code><i>action</i><code> }</code></dd>
+<dd> <code>END_G { </code><i>action</i><code> }</code></dd>
+<dd> <code>END { </code><i>action</i><code> }</code></dd></dl>
 <p> A program can contain at most one of each of the <code>BEGIN</code>, <code>END_G</code> and <code>END</code> clauses. There can be any number of <code>BEG_G</code>, <code>N</code> and <code>E</code> statements, the first applied to graphs, the second to nodes, the third to edges. These are separated into blocks, a block consisting of an optional <code>BEG_G</code> statement and all <code>N</code> and <code>E</code> statements up to the next <code>BEG_G</code> statement, if any. The top-level semantics of a <code>gvpr</code> program are: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Evaluate the BEGIN clause, if any.For each input graph G
 {
@@ -82,8 +75,7 @@ Evaluate the END clause, if any.
 <p> Constants follow C syntax, but strings may be quoted with either <code>&quot;&#8230;&quot;</code> or <code>&#8216;&#8230;&#8217;</code>. <code>gvpr</code> accepts C++ comments as well as cpp-type comments. For the latter, if a line begins with a &#8216;#&#8217; character, the rest of the line is ignored. </p>
 <p> A statement can be a declaration of a function, a variable or an array, or an executable statement. For declarations, there is a single scope. Array declarations have the form: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i> type array </i><code>[</code> type0 <code>]</code>
 </pre>
@@ -91,8 +83,7 @@ Evaluate the END clause, if any.
 <p> where <i> type0 </i> is optional. If it is supplied, the parser will enforce that all array subscripts have the specified type. If it is not supplied, objects of all types can be used as subscripts. As in C, variables and arrays must be declared. In particular, an undeclared variable will be interpreted as the name of an attribute of a node, edge or graph, depending on the context. </p>
 <p> Executable statements can be one of the following:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <table>
 <tr VALIGN=top>
 <td><code>{</code> [<i> statement &#8230; </i>] <code>}</code></td>
@@ -326,24 +317,20 @@ Evaluate the END clause, if any.
 <dt><code>sprintf</code>(<i>fmt</i> : <code>string</code>, <i>&#8230;</i>) : <code>string</code></dt>
 <dd> returns the string resulting from formatting the values of the expressions occurring after <i>fmt</i> according to the <i><a href="/docs/linux/man/3-printf/">printf</a></i>(3) format <i>fmt</i></dd>
 <dt><code>gsub</code>(<i>str</i> : <code>string</code>, <i>pat</i> : <code>string</code>) : <code>string</code></dt>
-<dd>
-</dd><dt><code>gsub</code>(<i>str</i> : <code>string</code>, <i>pat</i> : <code>string</code>, <i>repl</i> : <code>string</code>) : <code>string</code></dt>
+<dt><code>gsub</code>(<i>str</i> : <code>string</code>, <i>pat</i> : <code>string</code>, <i>repl</i> : <code>string</code>) : <code>string</code></dt>
 <dd> returns <i>str</i> with all substrings matching <i>pat</i> deleted or replaced by <i>repl</i>, respectively.</dd>
 <dt><code>sub</code>(<i>str</i> : <code>string</code>, <i>pat</i> : <code>string</code>) : <code>string</code></dt>
-<dd>
-</dd><dt><code>sub</code>(<i>str</i> : <code>string</code>, <i>pat</i> : <code>string</code>, <i>repl</i> : <code>string</code>) : <code>string</code></dt>
+<dt><code>sub</code>(<i>str</i> : <code>string</code>, <i>pat</i> : <code>string</code>, <i>repl</i> : <code>string</code>) : <code>string</code></dt>
 <dd> returns <i>str</i> with the leftmost substring matching <i>pat</i> deleted or replaced by <i>repl</i>, respectively. The characters &#8216;^&#8217; and &#8216;$&#8217; may be used at the beginning and end, respectively, of <i>pat</i> to anchor the pattern to the beginning or end of <i>str</i>.</dd>
 <dt><code>substr</code>(<i>str</i> : <code>string</code>, <i>idx</i> : <code>int</code>) : <code>string</code></dt>
-<dd>
-</dd><dt><code>substr</code>(<i>str</i> : <code>string</code>, <i>idx</i> : <code>int</code>, <i>len</i> : <code>int</code>) : <code>string</code></dt>
+<dt><code>substr</code>(<i>str</i> : <code>string</code>, <i>idx</i> : <code>int</code>, <i>len</i> : <code>int</code>) : <code>string</code></dt>
 <dd> returns the substring of <i>str</i> starting at position <i>idx</i> to the end of the string or of length <i>len</i>, respectively. Indexing starts at 0. If <i>idx</i> is negative or <i>idx</i> is greater than the length of <i>str</i>, a fatal error occurs. Similarly, in the second case, if <i>len</i> is negative or <i>idx</i> + <i>len</i> is greater than the length of <i>str</i>, a fatal error occurs.</dd>
 <dt><code>strcmp</code>(<i>s1</i> : <code>string</code>, <i>s2</i> : <code>string</code>) : <code>int</code></dt>
 <dd> provides the standard C function <i><a href="/docs/linux/man/3-strcmp/">strcmp</a></i>(3).</dd>
 <dt><code>length</code>(<i>s</i> : <code>string</code>) : <code>int</code></dt>
 <dd> returns the length of string <i>s</i>.</dd>
 <dt><code>index</code>(<i>s</i> : <code>string</code>, <i>t</i> : <code>string</code>) : <code>int</code></dt>
-<dd>
-</dd><dt><code>rindex</code>(<i>s</i> : <code>string</code>, <i>t</i> : <code>string</code>) : <code>int</code></dt>
+<dt><code>rindex</code>(<i>s</i> : <code>string</code>, <i>t</i> : <code>string</code>) : <code>int</code></dt>
 <dd> returns the index of the character in string <i>s</i> where the leftmost (rightmost) copy of string <i>t</i> can be found, or -1 if <i>t</i> is not a substring of <i>s</i>.</dd>
 <dt><code>match</code>(<i>s</i> : <code>string</code>, <i>p</i> : <code>string</code>) : <code>int</code></dt>
 <dd> returns the index of the character in string <i>s</i> where the leftmost match of pattern <i>p</i> can be found, or -1 if no substring of <i>s</i> matches <i>p</i>.</dd>
@@ -368,12 +355,9 @@ Evaluate the END clause, if any.
 <dt><code>sscanf</code>(<i>s</i> : <code>string</code>, <i>fmt</i> : <code>string</code>, <i>&#8230;</i>) : <code>int</code></dt>
 <dd> scans the string <i>s</i>, extracting values according to the <i><a href="/docs/linux/man/3-sscanf/">sscanf</a></i>(3) format <i>fmt</i>. The values are stored in the addresses following <i>fmt</i>, addresses having the form <code>&amp;</code><i>v</i>, where <i>v</i> is some declared variable of the correct type. Returns the number of items successfully scanned.</dd>
 <dt><code>split</code>(<i>s</i> : <code>string</code>, <i>arr</i> : <code>array</code>, <i>seps</i> : <code>string</code>) : <code>int</code></dt>
-<dd>
-</dd><dt><code>split</code>(<i>s</i> : <code>string</code>, <i>arr</i> : <code>array</code>) : <code>int</code></dt>
-<dd>
-</dd><dt><code>tokens</code>(<i>s</i> : <code>string</code>, <i>arr</i> : <code>array</code>, <i>seps</i> : <code>string</code>) : <code>int</code></dt>
-<dd>
-</dd><dt><code>tokens</code>(<i>s</i> : <code>string</code>, <i>arr</i> : <code>array</code>) : <code>int</code></dt>
+<dt><code>split</code>(<i>s</i> : <code>string</code>, <i>arr</i> : <code>array</code>) : <code>int</code></dt>
+<dt><code>tokens</code>(<i>s</i> : <code>string</code>, <i>arr</i> : <code>array</code>, <i>seps</i> : <code>string</code>) : <code>int</code></dt>
+<dt><code>tokens</code>(<i>s</i> : <code>string</code>, <i>arr</i> : <code>array</code>) : <code>int</code></dt>
 <dd> The <code>split</code> function breaks the string <i>s</i> into fields, while the <code>tokens</code> function breaks the string into tokens. A field consists of all non-separator characters between two separator characters or the beginning or end of the string. Thus, a field may be the empty string. A token is a maximal, non-empty substring not containing a separator character. The separator characters are those given in the <i>seps</i> argument. If <i>seps</i> is not provided, the default value is &quot; 	
 &quot;. The functions return the number of fields or tokens. </dd>
 <p> The fields and tokens are stored in the argument array. The array must be <code>string</code>-valued and have <code>int</code> as its index type. The entries are indexed by consecutive integers, starting at 0. Any values already stored in the array will be either overwritten, or still be present after the function returns.</dl>
@@ -382,12 +366,10 @@ Evaluate the END clause, if any.
 <dt><code>print</code>(<i>&#8230;</i>) : <code>void</code></dt>
 <dd> <code>print(</code><i> expr</i><code>,</code><i> &#8230;</i><code> )</code> prints a string representation of each argument in turn onto <code>stdout</code>, followed by a newline.</dd>
 <dt><code>printf</code>(<i>fmt</i> : <code>string</code>, <i>&#8230;</i>) : <code>int</code></dt>
-<dd>
-</dd><dt><code>printf</code>(<i>fd</i> : <code>int</code>, <i>fmt</i> : <code>string</code>, <i>&#8230;</i>) : <code>int</code></dt>
+<dt><code>printf</code>(<i>fd</i> : <code>int</code>, <i>fmt</i> : <code>string</code>, <i>&#8230;</i>) : <code>int</code></dt>
 <dd> prints the string resulting from formatting the values of the expressions following <i>fmt</i> according to the <i><a href="/docs/linux/man/3-printf/">printf</a></i>(3) format <i>fmt</i>. Returns 0 on success. By default, it prints on <code>stdout</code>. If the optional integer <i>fd</i> is given, output is written on the open stream associated with <i>fd</i>.</dd>
 <dt><code>scanf</code>(<i>fmt</i> : <code>string</code>, <i>&#8230;</i>) : <code>int</code></dt>
-<dd>
-</dd><dt><code>scanf</code>(<i>fd</i> : <code>int</code>, <i>fmt</i> : <code>string</code>, <i>&#8230;</i>) : <code>int</code></dt>
+<dt><code>scanf</code>(<i>fd</i> : <code>int</code>, <i>fmt</i> : <code>string</code>, <i>&#8230;</i>) : <code>int</code></dt>
 <dd> scans in values from an input stream according to the <i><a href="/docs/linux/man/3-scanf/">scanf</a></i>(3) format <i>fmt</i>. The values are stored in the addresses following <i>fmt</i>, addresses having the form <code>&amp;</code><i>v</i>, where <i>v</i> is some declared variable of the correct type. By default, it reads from <code>stdin</code>. If the optional integer <i>fd</i> is given, input is read from the open stream associated with <i>fd</i>. Returns the number of items successfully scanned.</dd>
 <dt><code>openF</code>(<i>s</i> : <code>string</code>, <i>t</i> : <code>string</code>) : <code>int</code></dt>
 <dd> opens the file <i>s</i> as an I/O stream. The string argument <i>t</i> specifies how the file is opened. The arguments are the same as for the C function <i><a href="/docs/linux/man/3-fopen/">fopen</a></i>(3). It returns an integer denoting the stream, or -1 on error. </dd>
@@ -435,8 +417,7 @@ Evaluate the END clause, if any.
 <dt><code>rand</code>() : <code>double</code></dt>
 <dd> returns a pseudo-random double between 0 and 1.</dd>
 <dt><code>srand</code>() : <code>int</code></dt>
-<dd>
-</dd><dt><code>srand</code>(<i>v</i> : <code>int</code>) : <code>int</code></dt>
+<dt><code>srand</code>(<i>v</i> : <code>int</code>) : <code>int</code></dt>
 <dd> sets a seed for the random number generator. The optional argument gives the seed; if it is omitted, the current time is used. The previous seed value is returned. <code>srand</code> should be called before any calls to <code>rand</code>.</dd>
 <dt><code>colorx</code>(<i>color</i> : <code>string</code>, <i>fmt</i> : <code>string</code>) : <code>string</code></dt>
 <dd> translates a color from one format to another. The <i>color</i> argument should be a color in one of the recognized string representations. The <i>fmt</i> value should be one of &quot;RGB&quot;, &quot;RGBA&quot;, &quot;HSV&quot;, or &quot;HSVA&quot;. An empty string is returned on error.</dd></dl>
@@ -465,8 +446,7 @@ Evaluate the END clause, if any.
 <dd> For BFS and DFS traversals, this is set to the edge used to arrive at the current node or edge. At the beginning of a traversal, or for other traversal types, the value is <code>NULL</code>.</dd>
 <dt><code>$tvtype</code> : <code>tvtype_t</code></dt>
 <dd> indicates how <code>gvpr</code> traverses a graph. It can only take one of the constant values with the prefix &quot;TV_&quot; described below. <code>TV_flat</code> is the default.</dd>
-<dt>
-</dt><dd> In the underlying graph library <i><a href="/docs/linux/man/3-cgraph/">cgraph</a></i>(3), edges in undirected graphs are given an arbitrary direction. This is used for traversals, such as <code>TV_fwd</code>, requiring directed edges.</dd>
+<dd> In the underlying graph library <i><a href="/docs/linux/man/3-cgraph/">cgraph</a></i>(3), edges in undirected graphs are given an arbitrary direction. This is used for traversals, such as <code>TV_fwd</code>, requiring directed edges.</dd>
 <dt><code>ARGC</code> : <code>int</code></dt>
 <dd> denotes the number of arguments specified by the <code>-a</code> <i>args</i> command-line argument.</dd>
 <dt><code>ARGV</code> : <code>string array</code></dt>
@@ -483,45 +463,35 @@ Evaluate the END clause, if any.
 <dt><code>TV_en</code> : <i>tvtype_t</i></dt>
 <dd> a traversal which first visits all of the edges, then all of the nodes.</dd>
 <dt><code>TV_dfs</code> : <i>tvtype_t</i></dt>
-<dd>
-</dd><dt> <code>TV_postdfs</code> : <i>tvtype_t</i></dt>
-<dd>
-</dd><dt> <code>TV_prepostdfs</code> : <i>tvtype_t</i></dt>
+<dt> <code>TV_postdfs</code> : <i>tvtype_t</i></dt>
+<dt> <code>TV_prepostdfs</code> : <i>tvtype_t</i></dt>
 <dd>a traversal of the graph using a depth-first search on the underlying undirected graph. To do the traversal, <code>gvpr</code> will check the value of <code>$tvroot</code>. If this has the same value that it had previously (at the start, the previous value is initialized to <code>NULL</code>.), <code>gvpr</code> will simply look for some unvisited node and traverse its connected component. On the other hand, if <code>$tvroot</code> has changed, its connected component will be toured, assuming it has not been previously visited or, if <code>$tvroot</code> is <code>NULL</code>, the traversal will stop. Note that using <code>TV_dfs</code> and <code>$tvroot</code>, it is possible to create an infinite loop.</dd>
-<dt>
-</dt><dd> By default, the traversal is done in pre-order. That is, a node is visited before all of its unvisited edges. For <code>TV_postdfs</code>, all of a node&#8217;s unvisited edges are visited before the node. For <code>TV_prepostdfs</code>, a node is visited twice, before and after all of its unvisited edges.</dd>
+<dd> By default, the traversal is done in pre-order. That is, a node is visited before all of its unvisited edges. For <code>TV_postdfs</code>, all of a node&#8217;s unvisited edges are visited before the node. For <code>TV_prepostdfs</code>, a node is visited twice, before and after all of its unvisited edges.</dd>
 <dt><code>TV_fwd</code> : <i>tvtype_t</i></dt>
-<dd>
-</dd><dt> <code>TV_postfwd</code> : <i>tvtype_t</i></dt>
-<dd>
-</dd><dt> <code>TV_prepostfwd</code> : <i>tvtype_t</i></dt>
+<dt> <code>TV_postfwd</code> : <i>tvtype_t</i></dt>
+<dt> <code>TV_prepostfwd</code> : <i>tvtype_t</i></dt>
 <dd>A traversal of the graph using a depth-first search on the graph following only forward arcs. The choice of roots for the traversal is the same as described for <code>TV_dfs</code> above. The different order of visitation specified by <code>TV_fwd</code>, <code>TV_postfwd</code> and <code>TV_prepostfwd</code> are the same as those specified by the analogous traversals <code>TV_dfs</code>, <code>TV_postdfs</code> and <code>TV_prepostdfs</code>.</dd>
 <dt><code>TV_rev</code> : <i>tvtype_t</i></dt>
-<dd>
-</dd><dt> <code>TV_postrev</code> : <i>tvtype_t</i></dt>
-<dd>
-</dd><dt> <code>TV_prepostrev</code> : <i>tvtype_t</i></dt>
+<dt> <code>TV_postrev</code> : <i>tvtype_t</i></dt>
+<dt> <code>TV_prepostrev</code> : <i>tvtype_t</i></dt>
 <dd>A traversal of the graph using a depth-first search on the graph following only reverse arcs. The choice of roots for the traversal is the same as described for <code>TV_dfs</code> above. The different order of visitation specified by <code>TV_rev</code>, <code>TV_postrev</code> and <code>TV_prepostrev</code> are the same as those specified by the analogous traversals <code>TV_dfs</code>, <code>TV_postdfs</code> and <code>TV_prepostdfs</code>.</dd>
 <dt><code>TV_bfs</code> : <i>tvtype_t</i></dt>
 <dd> A traversal of the graph using a breadth-first search on the graph ignoring edge directions. See the item on <code>TV_dfs</code> above for the role of <code>$tvroot</code>.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>gvpr -i 'N[color==&quot;blue&quot;]' file.gv</code>
 </pre>
 </dd></dl>
 <p> Generate the node-induced subgraph of all nodes with color blue. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 gvpr &#8211; c &#8216;N[color==&#8221;blue&#8221;]{color = &#8220;red&#8221;}&#8217; file.gv
 </dd></dl>
 <p> Make all blue nodes red. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 BEGIN<br/>
 {<br/>
     int n, e;<br/>
@@ -545,16 +515,14 @@ END<br/>
 </dd></dl>
 <p> Version of the program <code>gc</code>. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>gvpr -c &quot;&quot;</code>
 </pre>
 </dd></dl>
 <p> Equivalent to <code>nop</code>. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 BEG_G<br/>
 {<br/>
     graph_t g = graph(&#8220;merge&#8221;, &#8220;S&#8221;);<br/>
@@ -573,8 +541,7 @@ END_G<br/>
 </dd></dl>
 <p> Produces a strict version of the input graph, where the weight attribute of an edge indicates how many edges from the input graph the edge represents. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 BEGIN<br/>
 {<br/>
     node_t n;<br/>
@@ -595,8 +562,7 @@ END_G<br/>
 </dd></dl>
 <p> Computes the degrees of nodes with edges. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 BEGIN
 {

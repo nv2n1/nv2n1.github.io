@@ -4,6 +4,7 @@ name: "stdthis_threadsleep_for"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdthis_threadsleep_for/"
+description: "std::this_thread::sleep_for - std::this_thread::sleep_for"
 ---
 
 std::this_thread::sleep_for - std::this_thread::sleep_for
@@ -50,11 +51,11 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Hello waiter 
-&nbsp;<wbr>&nbsp;Waited 2000.12 ms
+&nbsp;&nbsp;Hello waiter 
+&nbsp;&nbsp;Waited 2000.12 ms
 
 <h2>See also</h2>
 
 sleep_until stops the execution of the current thread until a specified time point 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 

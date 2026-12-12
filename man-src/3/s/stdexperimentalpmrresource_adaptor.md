@@ -4,6 +4,7 @@ name: "stdexperimentalpmrresource_adaptor"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpmrresource_adaptor/"
+description: "std::experimental::pmr::resource_adaptor - std::experimental::pmr::resource_adaptor"
 ---
 
 std::experimental::pmr::resource_adaptor - std::experimental::pmr::resource_adaptor

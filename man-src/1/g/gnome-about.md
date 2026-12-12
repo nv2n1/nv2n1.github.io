@@ -10,7 +10,7 @@ description: "gnome-about – Learn more about GNOME"
 
 <p> gnome-about &#8211; Learn more about GNOME</p>
 <h2>SYNOPSIS</h2>
-<p> <code>gnome-about [&#8211;gnome-version]</code></p>
+<p> <code>gnome-about [--gnome-version]</code></p>
 <h2>DESCRIPTION</h2>
 <p> The <i>gnome-about</i> program is a tool to learn more about GNOME and who creates GNOME. It contains an introduction about the project, and lists all contributors. </p>
 <p> The list of contributors used by <i>gnome-about</i> is the list of GNOME Foundation members.</p>

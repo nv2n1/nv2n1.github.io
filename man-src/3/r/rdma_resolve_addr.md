@@ -4,6 +4,7 @@ name: "rdma_resolve_addr"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_resolve_addr/"
+description: "rdma_resolve_addr - Resolve destination and optional source addresses."
 ---
 
 rdma_resolve_addr - Resolve destination and optional source addresses.

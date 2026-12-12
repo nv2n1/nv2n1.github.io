@@ -4,6 +4,7 @@ name: "opaextractsellinks"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-opaextractsellinks/"
+description: "opaextractsellinks Produces a CSV file listing all or some of the links in the fabric. opaextractsellinks is a front end to the opareport tool. The output..."
 ---
 
 opaextractsellinks 

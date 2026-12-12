@@ -11,13 +11,13 @@ description: "FIPSCHECK_verify, FIPSCHECK_verify_ex, FIPSCHECK_verify_files, FIP
 <h2>Synopsis</h2>
 <pre>#include &lt;fipscheck.h&gt;</pre>
 <dl COMPACT>
-<dt> <code>int FIPSCHECK_verify(const char&nbsp;<wbr>*</code><i>libname</i><code>, const char&nbsp;<wbr>*</code><i>symbolname</i><code>);</code></dt>
-<dt> <code>int FIPSCHECK_verify_ex(const char&nbsp;<wbr>*</code><i>libname</i><code>, const char&nbsp;<wbr>*</code><i>symbolname</i><code>, const char&nbsp;<wbr>*</code><i>hmac_suffix</i><code>, int&nbsp;<wbr></code><i>fail_if_missing</i><code>);</code></dt>
-<dt> <code>int FIPSCHECK_verify_files(const char&nbsp;<wbr>*</code><i>files[]</i><code>);</code></dt>
-<dt> <code>int FIPSCHECK_verify_files_ex(const char&nbsp;<wbr>*</code><i>hmac_suffix</i><code>, int&nbsp;<wbr></code><i>fail_if_missing</i><code>, const char&nbsp;<wbr>*</code><i>files[]</i><code>);</code></dt>
-<dt> <code>int FIPSCHECK_fips_module_installed(const char&nbsp;<wbr>*</code><i>libname</i><code>, const char&nbsp;<wbr>*</code><i>symbolname</i><code>, const char&nbsp;<wbr>*</code><i>hmac_suffix</i><code>);</code></dt>
-<dt> <code>int FIPSCHECK_get_binary_path(char&nbsp;<wbr>*</code><i>path</i><code>, size_t&nbsp;<wbr></code><i>pathlen</i><code>);</code></dt>
-<dt> <code>int FIPSCHECK_get_library_path(const char&nbsp;<wbr>*</code><i>libname</i><code>, const char&nbsp;<wbr>*</code><i>symbolname</i><code>, char&nbsp;<wbr>*</code><i>path</i><code>, size_t&nbsp;<wbr></code><i>pathlen</i><code>);</code></dt>
+<dt> <code>int FIPSCHECK_verify(const char&nbsp;*</code><i>libname</i><code>, const char&nbsp;*</code><i>symbolname</i><code>);</code></dt>
+<dt> <code>int FIPSCHECK_verify_ex(const char&nbsp;*</code><i>libname</i><code>, const char&nbsp;*</code><i>symbolname</i><code>, const char&nbsp;*</code><i>hmac_suffix</i><code>, int&nbsp;</code><i>fail_if_missing</i><code>);</code></dt>
+<dt> <code>int FIPSCHECK_verify_files(const char&nbsp;*</code><i>files[]</i><code>);</code></dt>
+<dt> <code>int FIPSCHECK_verify_files_ex(const char&nbsp;*</code><i>hmac_suffix</i><code>, int&nbsp;</code><i>fail_if_missing</i><code>, const char&nbsp;*</code><i>files[]</i><code>);</code></dt>
+<dt> <code>int FIPSCHECK_fips_module_installed(const char&nbsp;*</code><i>libname</i><code>, const char&nbsp;*</code><i>symbolname</i><code>, const char&nbsp;*</code><i>hmac_suffix</i><code>);</code></dt>
+<dt> <code>int FIPSCHECK_get_binary_path(char&nbsp;*</code><i>path</i><code>, size_t&nbsp;</code><i>pathlen</i><code>);</code></dt>
+<dt> <code>int FIPSCHECK_get_library_path(const char&nbsp;*</code><i>libname</i><code>, const char&nbsp;*</code><i>symbolname</i><code>, char&nbsp;*</code><i>path</i><code>, size_t&nbsp;</code><i>pathlen</i><code>);</code></dt>
 <dt> <code>int FIPSCHECK_kernel_fips_mode(void</code><i></i><code>);</code></dt></dl>
 <h2>Description</h2>
 <dd>The function <code>FIPSCHECK_kernel_fips_mode()</code> tests for the FIPS-140-2 mode in kernel. </dd>

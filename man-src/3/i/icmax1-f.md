@@ -22,7 +22,7 @@ description: "icmax1.f –"
  absolute value.
  Based on ICAMAX from Level 1 BLAS.
  The change is to use the 'genuine' absolute value.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>N</i> </dd>
@@ -34,7 +34,7 @@ description: "icmax1.f –"
 <p><i>INCX</i> </p>
 <pre> INCX is INTEGER
  The spacing between successive values of CX. INCX &gt;= 1.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

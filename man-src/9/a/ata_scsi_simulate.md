@@ -13,8 +13,7 @@ description: "ata_scsi_simulate – simulate SCSI command on ATA device"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the target device</dd></dl>
+<dd>the target device</dd></dl>
 <p> <i>cmd</i></p>
 <dl>
 <dd>SCSI command being sent to device.</dd></dl>

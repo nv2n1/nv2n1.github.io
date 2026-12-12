@@ -31,7 +31,7 @@ description: "npm-developers – Developer Guide"
 <dd>f) a <code>&lt;name&gt;</code> that has a &quot;latest&quot; tag satisfying (e)</dd>
 <dt>&bull;</dt>
 <dd>g) a <code>git</code> url that, when cloned, results in (a).</dd>
-<dd></dd></dl>
+</dl>
 <p> Even if you never publish your package, you can still get a lot of benefits of using npm if you just want to write a node program (a), and perhaps if you also want to be able to easily install it elsewhere after packing it up into a tarball (b). </p>
 <p> Git urls can be of the form:</p>
 <dl>
@@ -40,7 +40,7 @@ description: "npm-developers – Developer Guide"
 git+<a href="ssh://user@hostname:project.git#commit-ish">ssh://user@hostname:project.git#commit-ish</a>
 git+<a rel="nofollow" href="http://user@hostname/project/blah.git#commit-ish">http://user@hostname/project/blah.git#commit-ish</a>
 git+<a rel="nofollow" href="https://user@hostname/project/blah.git#commit-ish">https://user@hostname/project/blah.git#commit-ish</a></pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> The <code>commit-ish</code> can be any tag, sha, or branch which can be supplied as an argument to <code>git checkout</code>. The default is <code>master</code>.</p>
 <h2>The package.json File</h2>
 <p>You need to have a <code>package.json</code> file in the root of your project to do much of anything with npm. That is basically the whole interface. </p>
@@ -75,7 +75,7 @@ git+<a rel="nofollow" href="https://user@hostname/project/blah.git#commit-ish">h
 <dd>You can end patterns with a forward slash <code>/</code> to specify a directory.</dd>
 <dt>&bull;</dt>
 <dd>You can negate a pattern by starting it with an exclamation point <code>!</code>.</dd>
-<dd></dd></dl>
+</dl>
 <p> By default, the following paths and files are ignored, so there&#8217;s no need to add them to <code>.npmignore</code> explicitly:</p>
 <dl>
 <dt>&bull;</dt>
@@ -102,7 +102,7 @@ git+<a rel="nofollow" href="https://user@hostname/project/blah.git#commit-ish">h
 <dd><code>CVS</code></dd>
 <dt>&bull;</dt>
 <dd><code>npm-debug.log</code></dd>
-<dd></dd></dl>
+</dl>
 <p> Additionally, everything in <code>node_modules</code> is ignored, except for bundled dependencies. npm automatically handles this for you, so don&#8217;t bother adding <code>node_modules</code> to <code>.npmignore</code>. </p>
 <p> The following paths and files are never ignored, so adding them to <code>.npmignore</code> is pointless:</p>
 <dl>
@@ -114,7 +114,7 @@ git+<a rel="nofollow" href="https://user@hostname/project/blah.git#commit-ish">h
 <dd><code>CHANGELOG</code> (and its variants)</dd>
 <dt>&bull;</dt>
 <dd><code>LICENSE</code> / <code>LICENCE</code></dd>
-<dd></dd></dl>
+</dl>
 <h2>Link Packages</h2>
 <p><code>npm link</code> is designed to install a development package and see the changes in real time without having to keep re-installing it. (You do need to either re-link or <code>npm rebuild -g</code> to update compiled packages, of course.) </p>
 <p> More info at npm help <code>npm-link</code>.</p>
@@ -125,19 +125,19 @@ git+<a rel="nofollow" href="https://user@hostname/project/blah.git#commit-ish">h
 <dl>
 <dd>
 <pre>npm install . -g</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> That&#8217;ll show you that it&#8217;s working. If you&#8217;d rather just create a symlink package that points to your working directory, then do this:</p>
 <dl>
 <dd>
 <pre>npm link</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> Use <code>npm ls -g</code> to see if it&#8217;s there. </p>
 <p> To test a local install, go into some other folder, and then do:</p>
 <dl>
 <dd>
 <pre>cd ../some-other-folder
 npm install ../my-package</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> to install it locally into the node_modules folder in that other place. </p>
 <p> Then go into the node-repl, and try using require(&quot;my-thing&quot;) to bring in your module&#8217;s main module.</p>
 <h2>Create a User Account</h2>
@@ -145,7 +145,7 @@ npm install ../my-package</pre>
 <dl>
 <dd>
 <pre>npm adduser</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> and then follow the prompts. </p>
 <p> This is documented better in npm help adduser.</p>
 <h2>Publish your package</h2>
@@ -153,7 +153,7 @@ npm install ../my-package</pre>
 <dl>
 <dd>
 <pre>npm publish</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <p> You can give publish a url to a tarball, or a filename of a tarball, or a path to a folder. </p>
 <p> Note that pretty much <code>everything in that folder will be exposed</code> by default. So, if you have secret stuff in there, use a <code>.npmignore</code> file to list out the globs to ignore, or publish from a fresh checkout.</p>
 <h2>Brag about it</h2>
@@ -177,5 +177,4 @@ npm install ../my-package</pre>
 <dd>npm help adduser</dd>
 <dt>&bull;</dt>
 <dd>npm help 7 registry</dd>
-<dd>
-</dd></dl>
+</dl>

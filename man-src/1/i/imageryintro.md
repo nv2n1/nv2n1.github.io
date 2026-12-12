@@ -4,6 +4,7 @@ name: "imageryintro"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-imageryintro/"
+description: "imageryintro(1) Linux manual page"
 ---
 
 <h2>Image processing in GRASS GIS</h2>
@@ -13,10 +14,10 @@ url: "/docs/linux/man/1-imageryintro/"
 <dl>
 <dt><code>1</code></dt>
 <dd>
-&nbsp;<wbr>Raster/imagery output maps have their bounds and resolution equal to those of the current region.</dd>
+&nbsp;Raster/imagery output maps have their bounds and resolution equal to those of the current region.</dd>
 <dt><code>2</code></dt>
 <dd>
-&nbsp;<wbr>Raster/imagery input maps are automatically cropped/padded and rescaled (using nearest-neighbor resampling) to match the current region.</dd></dl>
+&nbsp;Raster/imagery input maps are automatically cropped/padded and rescaled (using nearest-neighbor resampling) to match the current region.</dd></dl>
 <h3>Raster import</h3>
 <p> The module r.in.gdal offers a common interface for many different raster and satellite image formats. Additionally, it also offers options such as on-the-fly location creation or extension of the default region to match the extent of the imported raster map. For special cases, other import modules are available. Always the full map is imported. Imagery data can be group (e.g. channel-wise) with i.group. </p>
 <p> For importing scanned maps, the user will need to create a x,y-location, scan the map in the desired resolution and save it into an appropriate raster format (e.g. tiff, jpeg, png, pbm) and then use r.in.gdal to import it. Based on reference points the scanned map can be rectified to obtain geocoded data.</p>
@@ -26,14 +27,10 @@ url: "/docs/linux/man/1-imageryintro/"
 <p> GRASS is able to geocode raster and image data of various types:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd> unreferenced scanned maps by defining four corner points (i.target, i.rectify)</dd>
-<dt>
-</dt><dd> unreferenced satellite data from optical and Radar sensors by defining a certain number of ground control points (i.target, i.rectify)</dd>
-<dt>
-</dt><dd> orthophoto based on DEM: i.ortho.photo</dd>
-<dt>
-</dt><dd> digital handheld camera geocoding: modified procedure for i.ortho.photo</dd></dl>
+<dd> unreferenced scanned maps by defining four corner points (i.target, i.rectify)</dd>
+<dd> unreferenced satellite data from optical and Radar sensors by defining a certain number of ground control points (i.target, i.rectify)</dd>
+<dd> orthophoto based on DEM: i.ortho.photo</dd>
+<dd> digital handheld camera geocoding: modified procedure for i.ortho.photo</dd></dl>
 </dl>
 <h3>Visualizing (true) color composites</h3>
 <p> To quickly combine the first three channels to a near natural color image, the GRASS command d.rgb can be used or the graphical GIS manager (gis.m). It assigns each channel to a color which is then mixed while displayed. With a bit more work of tuning the grey scales of the channels, nearly perfect colors can be achieved. Channel histograms can be shown with d.histogram.</p>
@@ -45,17 +42,14 @@ url: "/docs/linux/man/1-imageryintro/"
 <p> Single and multispectral data can be classified to user defined land use/land cover classes. In case of a single channel, segmentation will be used. GRASS supports the following methods:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>Radiometric classification:</dd>
+<dd>
+&nbsp;Radiometric classification:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>Unsupervised classification&nbsp;<wbr>(i.cluster, i.maxlik) using the Maximum Likelihood classification method</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>Supervised classification&nbsp;<wbr>(i.gensig or i.maxlik) using the Maximum Likelihood classification method</dd></dl>
+<dd>
+&nbsp;Unsupervised classification&nbsp;(i.cluster, i.maxlik) using the Maximum Likelihood classification method</dd>
+<dd>
+&nbsp;Supervised classification&nbsp;(i.gensig or i.maxlik) using the Maximum Likelihood classification method</dd></dl>
 </dl>
 <p> Combined radiometric/geometric (segmentation based) supervised classification (i.gensigset, i.smap)</dl>
 </dl>
@@ -67,13 +61,9 @@ url: "/docs/linux/man/1-imageryintro/"
 <h3>See also</h3>
 <dl>
 <dl>
-<dt>
-</dt><dd> The GRASS 4 <i>Image Processing manual</i></dd>
-<dt>
-</dt><dd> Introduction to GRASS 2D raster map processing</dd>
-<dt>
-</dt><dd> Introduction to GRASS 3D raster map (voxel) processing</dd>
-<dt>
-</dt><dd> Introduction to GRASS vector map processing</dd></dl>
+<dd> The GRASS 4 <i>Image Processing manual</i></dd>
+<dd> Introduction to GRASS 2D raster map processing</dd>
+<dd> Introduction to GRASS 3D raster map (voxel) processing</dd>
+<dd> Introduction to GRASS vector map processing</dd></dl>
 </dl>
 <p> imagery index &#8211; full index </p>

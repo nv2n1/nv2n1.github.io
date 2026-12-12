@@ -11,12 +11,11 @@ description: "XkbSetDetectableAutorepeat – Sets DetectableAutorepeat"
 <h2>Syntax</h2>
 <dl COMPACT>
 <dt> <code>Bool XkbSetDetectableAutorepeat</code> <code>(Display *</code><i>display</i><code>,</code> <code>Bool </code><i>detectable</i><code>,</code> <code>Bool *</code><i>supported_rtrn</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; display</i></dt>
-<dd>
-</dd><dd>connection to X server</dd>
+<dd>connection to X server</dd>
 <dt><i>&#8211; detectable</i></dt>
 <dd>True =&gt; set DetectableAutorepeat</dd>
 <dt><i>&#8211; supported_rtrn</i></dt>

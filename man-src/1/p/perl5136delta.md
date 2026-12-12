@@ -159,8 +159,7 @@ my($pat, $mods) = regexp_pattern($re_ref);
 <dd> PerlIO layer instance size (%d) does not match size expected by this perl (%d)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> [perl #73754] &lt;<a rel="nofollow" href="http://rt.perl.org/rt3//Public/Bug/Display.html?id=73754">http://rt.perl.org/rt3//Public/Bug/Display.html?id=73754</a>&gt;</dd></dl>
 </dl>
 <h2>Testing</h2>

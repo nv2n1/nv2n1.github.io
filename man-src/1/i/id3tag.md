@@ -15,31 +15,31 @@ description: "id3tag – Tags an mp3 file with id3v1 and/or id3v2 tags."
 <p> <code>Id3tag</code> will render both types of tag by default. Only the last tag type indicated in the option list will be used. Non- rendered will remain unchanged in the original file. Will also parse and convert Lyrics3 v2.0 frames, but will not render them. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-1, &#8211;v1tag</code></dt>
+<dt><code>-1, --v1tag</code></dt>
 <dd> Render only the id3v1 tag</dd>
-<dt><code>-2, &#8211;v2tag</code></dt>
+<dt><code>-2, --v2tag</code></dt>
 <dd> Render only the id3v2 tag</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display help and exit</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Display version information and exit</dd>
-<dt><code>-a, &#8211;artist ARTIST</code></dt>
+<dt><code>-a, --artist ARTIST</code></dt>
 <dd> Set the artist information</dd>
-<dt><code>-s, &#8211;song SONG</code></dt>
+<dt><code>-s, --song SONG</code></dt>
 <dd> Set the song title information</dd>
-<dt><code>-A, &#8211;album ALBUM</code></dt>
+<dt><code>-A, --album ALBUM</code></dt>
 <dd> Set the album title information</dd>
-<dt><code>-c, &#8211;comment COMMENT</code></dt>
+<dt><code>-c, --comment COMMENT</code></dt>
 <dd> Set the comment information</dd>
-<dt><code>-C, &#8211;desc DESCRIPTION</code></dt>
+<dt><code>-C, --desc DESCRIPTION</code></dt>
 <dd> Set the comment description</dd>
-<dt><code>-g, &#8211;genre num</code></dt>
+<dt><code>-g, --genre num</code></dt>
 <dd> Set the genre number</dd>
-<dt><code>-y, &#8211;year num</code></dt>
+<dt><code>-y, --year num</code></dt>
 <dd> Set the year</dd>
-<dt><code>-t, &#8211;track num</code></dt>
+<dt><code>-t, --track num</code></dt>
 <dd> Set the track number</dd>
-<dt><code>-T, &#8211;total num</code></dt>
+<dt><code>-T, --total num</code></dt>
 <dd> Set the total number of tracks on the album </dd>
 </dl>
 <h2>SEE ALSO</h2>

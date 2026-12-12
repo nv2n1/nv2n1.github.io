@@ -13,8 +13,7 @@ description: "ata_msense_caching – Simulate MODE SENSE caching info page"
 <h2>Arguments</h2>
 <p><i>id</i></p>
 <dl>
-<dd>
-</dd><dd>device IDENTIFY data</dd></dl>
+<dd>device IDENTIFY data</dd></dl>
 <p> <i>buf</i></p>
 <dl>
 <dd>output buffer</dd></dl>

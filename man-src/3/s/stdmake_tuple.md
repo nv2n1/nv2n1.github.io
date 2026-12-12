@@ -4,6 +4,7 @@ name: "stdmake_tuple"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmake_tuple/"
+description: "std::make_tuple - std::make_tuple"
 ---
 
 std::make_tuple - std::make_tuple
@@ -26,29 +27,29 @@ A std::tuple object containing the given values, created as if by std::tuple&lt;
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template &lt;class T&gt; 
-&nbsp;<wbr>&nbsp;struct unwrap_refwrapper 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using type = T; 
-&nbsp;<wbr>&nbsp;}; 
+&nbsp;&nbsp;template &lt;class T&gt; 
+&nbsp;&nbsp;struct unwrap_refwrapper 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;using type = T; 
+&nbsp;&nbsp;}; 
 
  
-&nbsp;<wbr>&nbsp;template &lt;class T&gt; 
-&nbsp;<wbr>&nbsp;struct unwrap_refwrapper&lt;std::reference_wrapper&lt;T&gt;&gt; 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using type = T&amp;; 
-&nbsp;<wbr>&nbsp;}; 
+&nbsp;&nbsp;template &lt;class T&gt; 
+&nbsp;&nbsp;struct unwrap_refwrapper&lt;std::reference_wrapper&lt;T&gt;&gt; 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;using type = T&amp;; 
+&nbsp;&nbsp;}; 
 
  
-&nbsp;<wbr>&nbsp;template &lt;class T&gt; 
-&nbsp;<wbr>&nbsp;using special_decay_t = typename unwrap_refwrapper&lt;typename std::decay&lt;T&gt;::type&gt;::type; 
+&nbsp;&nbsp;template &lt;class T&gt; 
+&nbsp;&nbsp;using special_decay_t = typename unwrap_refwrapper&lt;typename std::decay&lt;T&gt;::type&gt;::type; 
 
  
-&nbsp;<wbr>&nbsp;template &lt;class... Types&gt; 
-&nbsp;<wbr>&nbsp;auto make_tuple(Types&amp;&amp;... args) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::tuple&lt;special_decay_t&lt;Types&gt;...&gt;(std::forward&lt;Types&gt;(args)...); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template &lt;class... Types&gt; 
+&nbsp;&nbsp;auto make_tuple(Types&amp;&amp;... args) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::tuple&lt;special_decay_t&lt;Types&gt;...&gt;(std::forward&lt;Types&gt;(args)...); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -80,17 +81,17 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;The value of t is (10, Test, 3.14, 7, 1) 
-&nbsp;<wbr>&nbsp;5 7
+&nbsp;&nbsp;The value of t is (10, Test, 3.14, 7, 1) 
+&nbsp;&nbsp;5 7
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a tuple of lvalue references or unpacks a tuple into individual objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a tuple of lvalue references or unpacks a tuple into individual objects 
 tie <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a tuple of rvalue references 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a tuple of rvalue references 
 forward_as_tuple <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a tuple by concatenating any number of tuples 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a tuple by concatenating any number of tuples 
 tuple_cat <i>(function template)</i> 
 apply calls a function with a tuple of arguments 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++17)</i> 

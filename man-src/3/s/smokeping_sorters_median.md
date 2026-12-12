@@ -4,6 +4,7 @@ name: "smokeping_sorters_median"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_sorters_median/"
+description: "Smokeping::sorters::Median - Order the target charts by Median RTT"
 ---
 
 Smokeping::sorters::Median - Order the target charts by Median RTT 

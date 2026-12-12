@@ -13,8 +13,7 @@ description: "pt_regs_to_gdb_regs – Convert ptrace regs to GDB regs"
 <h2>Arguments</h2>
 <p><i>gdb_regs</i></p>
 <dl>
-<dd>
-</dd><dd>A pointer to hold the registers in the order GDB wants.</dd></dl>
+<dd>A pointer to hold the registers in the order GDB wants.</dd></dl>
 <p> <i>regs</i></p>
 <dl>
 <dd>The struct pt_regs of the current process.</dd></dl>

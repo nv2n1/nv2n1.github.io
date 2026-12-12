@@ -4,6 +4,7 @@ name: "ncl_slogap"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_slogap/"
+description: "SLOGAP - Generates TIME seconds worth of blank frames in a manner consistent with FTITLE."
 ---
 
 SLOGAP - Generates TIME seconds worth of blank frames in a manner consistent with FTITLE.
@@ -24,7 +25,7 @@ CALL SLOGAP (TIME,MTST)
 </dt><dd>(an input expression of type REAL) specifies the number of seconds worth of blank frames to be generated.
 </dd><dt>MTST
 </dt><dd>(an input expression of type INTEGER) is a switch to indicate whether this is a &quot;real&quot; run or a &quot;practice&quot; run.
-</dd><dl><dd></dd><dl><dt>0
+</dd><dl><dl><dt>0
 </dt><dd>means &quot;real run&quot;.
 </dd><dt>1
 </dt><dd>means &quot;practice run&quot;.</dd></dl></dl><dd>During real runs, the blank frames themselves are created. 

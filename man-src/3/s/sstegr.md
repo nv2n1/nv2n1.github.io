@@ -18,8 +18,7 @@ description: "sstegr.f –"
 <p> <code>SSTEGR</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SSTEGR computes selected eigenvalues and, optionally, eigenvectors
  of a real symmetric tridiagonal matrix T. Any such unreduced matrix has
@@ -38,11 +37,10 @@ description: "sstegr.f –"
  may abort due to a floating point exception in environments which
  do not conform to the IEEE-754 standard.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOBZ</i> </dd>
+<dd> <i>JOBZ</i> </dd>
 <pre>
           JOBZ is CHARACTER*1
           = 'N':  Compute eigenvalues only;
@@ -184,25 +182,22 @@ the
                 the nonzero error code returned by SLARRE or
                 SLARRV, respectively.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Inderjit Dhillon, IBM Almaden, USA </dd>
-<p>&nbsp;<wbr>Osni Marques, LBNL/NERSC, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Christof Voemel, LBNL/NERSC, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr></dl>
+<dd> Inderjit Dhillon, IBM Almaden, USA </dd>
+<p>&nbsp;Osni Marques, LBNL/NERSC, USA&nbsp; </p>
+<p>&nbsp;Christof Voemel, LBNL/NERSC, USA&nbsp; </p>
+<p>&nbsp;</dl>
 <p> Definition at line 255 of file sstegr.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

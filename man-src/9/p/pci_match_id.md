@@ -13,8 +13,7 @@ description: "pci_match_id – See if a pci device matches a given pci_id table"
 <h2>Arguments</h2>
 <p><i>ids</i></p>
 <dl>
-<dd>
-</dd><dd>array of PCI device id structures to search in</dd></dl>
+<dd>array of PCI device id structures to search in</dd></dl>
 <p> <i>dev</i></p>
 <dl>
 <dd>the PCI device structure to match against.</dd></dl>

@@ -19,17 +19,14 @@ description: "regdiff – Diff program for Windows registry files"
 <h2>OPTIONS</h2>
 <p> &#8211;help</p>
 <dl>
-<dt>
-</dt><dd> Show list of available options.</dd></dl>
+<dd> Show list of available options.</dd></dl>
 <p> &#8211;backend BACKEND</p>
 <dl>
-<dt>
-</dt><dd> Name of backend to load. Possible values are: creg, regf, dir and rpc. The default is <i>dir</i>. </dd>
+<dd> Name of backend to load. Possible values are: creg, regf, dir and rpc. The default is <i>dir</i>. </dd>
 <p> This argument can be specified twice: once for the first registry file and once for the second.</dl>
 <p> &#8211;credentials=CREDENTIALS</p>
 <dl>
-<dt>
-</dt><dd> Credentials to use, if any. Password should be separated from user name by a percent sign. </dd>
+<dd> Credentials to use, if any. Password should be separated from user name by a percent sign. </dd>
 <p> This argument can be specified twice: once for the first registry file and once for the second.</dl>
 <h2>VERSION</h2>
 <p> This man page is correct for version 4.0 of the Samba suite.</p>
@@ -43,11 +40,9 @@ description: "regdiff – Diff program for Windows registry files"
 <dt> 1.</dt>
 <dd> Samba</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.samba.org/">http://www.samba.org/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.samba.org/">http://www.samba.org/</a></dd></dl>
 <dt> 2.</dt>
 <dd> Samba Team</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.samba.org/samba/team/">http://www.samba.org/samba/team/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.samba.org/samba/team/">http://www.samba.org/samba/team/</a></dd></dl>
 </dl>

@@ -41,7 +41,7 @@ description: "Evas Render Engine Functions – Functions that are used to set th
  einfo-&gt;info.drawable = win;
  einfo-&gt;info.depth = DefaultDepth(display, DefaultScreen(display));
  evas_engine_info_set(evas, (Evas_Engine_Info *)einfo);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Function Documentation</h2>
 <h3>EAPI <code>Evas_Engine_Info</code>* evas_engine_info_get (const <code>Evas</code> * e)</h3>
 <p>Retrieves the current render engine info struct from the given evas. </p>
@@ -103,7 +103,7 @@ description: "Evas Render Engine Functions – Functions that are used to set th
  printf('%s, engine_name);
  }
  evas_render_method_list_free(engine_list);</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References evas_list_append().</p>
 <h3>EAPI void evas_render_method_list_free (<code>Evas_List</code> * list)</h3>
 <p>This function should be called to free a list of engine names. </p>
@@ -127,7 +127,7 @@ description: "Evas Render Engine Functions – Functions that are used to set th
  printf('%s, engine_name);
  }
  evas_render_method_list_free(engine_list);</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References _Evas_List::data, and evas_list_remove().</p>
 <h3>EAPI int evas_render_method_lookup (const char * name)</h3>
 <p>Look up a numeric ID from a string name of a rendering engine. </p>
@@ -155,6 +155,6 @@ description: "Evas Render Engine Functions – Functions that are used to set th
  exit(-1);
  }
  evas_output_method_set(evas, engine_id);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for Evas from the source code.</p>

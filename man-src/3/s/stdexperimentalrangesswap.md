@@ -4,6 +4,7 @@ name: "stdexperimentalrangesswap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesswap/"
+description: "std::experimental::ranges::swap - std::experimental::ranges::swap"
 ---
 
 std::experimental::ranges::swap - std::experimental::ranges::swap
@@ -60,5 +61,5 @@ std::is_nothrow_move_assignable&lt;V&gt;::value)
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps the values of two objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps the values of two objects 
 swap <i>(function template)</i> 

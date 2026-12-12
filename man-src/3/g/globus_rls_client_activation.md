@@ -22,7 +22,7 @@ globus_module_activate(GLOBUS_COMMON_MODULE);
 globus_module_activate(GLOBUS_IO_MODULE);
 globus_module_activate(GLOBUS_RLS_CLIENT_MODULE);
 </code></pre>
-<p>&nbsp;<wbr>When finished modules should be deactivated in reverse order.&nbsp;<wbr></p>
+<p>&nbsp;When finished modules should be deactivated in reverse order.&nbsp;</p>
 <h2>Define Documentation</h2>
 <h3>#define GLOBUS_RLS_CLIENT_MODULE (&amp;<code>globus_rls_client_module</code>)</h3>
 <p> RLS Module Name.</p>

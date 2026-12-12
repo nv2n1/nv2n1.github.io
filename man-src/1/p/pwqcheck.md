@@ -15,10 +15,8 @@ description: "pwqcheck – Check passphrase quality"
 <p> The <code>Op Ar options</code> program checks passphrase quality using the libpasswdqc library. By default, it expects to read 3 lines from standard input: </p>
 <dl>
 <dt><code>first line is a new password,</code></dt>
-<dd>
-</dd><dt><code>second line is an old password, and</code></dt>
-<dd>
-</dd><dt><code>third line is either an existing account name or a</code></dt>
+<dt><code>second line is an old password, and</code></dt>
+<dt><code>third line is either an existing account name or a</code></dt>
 <dd> <a href="/docs/linux/man/5-passwd/">passwd</a>(5) entry.</dd></dl>
 <p> There are a number of supported options, which can be used to control the <code>Op Ar options</code> behavior. </p>
 <p> <code>Op Ar options</code> prints <i>OK</i> on success. Scripts invoking <code>Op Ar options</code> are suggested to check for both a zero exit status and the <i>OK</i> line.</p>
@@ -47,14 +45,14 @@ description: "pwqcheck – Check passphrase quality"
 <dd> Read just 1 line (new passphrase). This is needed to use <code>Op Ar options</code> as the passwordcheck program on OpenBSD &#8211; e.g., with &quot;:passwordcheck=/usr/bin/pwqcheck -1:\&quot; in the &quot;default&quot; section in <code>/etc/login.conf</code></dd>
 <dt><code>-2</code></dt>
 <dd> Read just 2 lines (new and old passphrases).</dd>
-<dt><code>&#8211;multi</code></dt>
+<dt><code>--multi</code></dt>
 <dd> Check multiple passphrases (until EOF). This option may be used on its own or along with the <code>-1</code> or <code>-2</code> options. <code>Op Ar options</code> will read 1, 2, or 3 lines and will output one line per passphrase to check. The lines will start with either <i>OK</i> or a message explaining why the passphrase did not pass the checks, followed by a colon and a space, and finally followed by the passphrase. The explanatory message is guaranteed to not include a colon. With this option, the exit status of <code>Op Ar options</code> depends solely on whether there were any errors preventing the strength of passphrases from being fully checked or not. A primary use for this option is to test different policies and/or different versions of passwdqc on large passphrase lists.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Output <code>Op Ar options</code> program version and exit.</dd>
-<dt><code>-h , &#8211;help</code></dt>
+<dt><code>-h , --help</code></dt>
 <dd> Output <code>Op Ar options</code> help text and exit.</dd></dl>
 <h2>EXIT STATUS</h2>
-<p> <code>Op Ar options</code> exits with non-zero status when it encounters invalid config file, invalid option, invalid parameter value, invalid data in standard input, and in any case when it fails to check passphrase strength. Without the <code>&#8211;multi</code> option, <code>Op Ar options</code> also exits with non-zero status when it detects a weak passphrase.</p>
+<p> <code>Op Ar options</code> exits with non-zero status when it encounters invalid config file, invalid option, invalid parameter value, invalid data in standard input, and in any case when it fails to check passphrase strength. Without the <code>--multi</code> option, <code>Op Ar options</code> also exits with non-zero status when it detects a weak passphrase.</p>
 <h2>FILES</h2>
 <p> /etc/passwdqc.conf</p>
 <h2>SEE ALSO</h2>

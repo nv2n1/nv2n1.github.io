@@ -4,9 +4,10 @@ name: "variables"
 section: "5"
 letter: "v"
 url: "/docs/linux/man/5-variables/"
+description: "variables - Format of specifying variable names to SNMP tools."
 ---
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;variables - Format of specifying variable names to SNMP tools.
+&nbsp;&nbsp;&nbsp;&nbsp;variables - Format of specifying variable names to SNMP tools.
 
 <h2>Description</h2>
 

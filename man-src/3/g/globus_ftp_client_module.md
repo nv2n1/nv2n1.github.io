@@ -16,7 +16,7 @@ description: "Activation –"
 <p>This function returns GLOBUS_SUCCESS if the FTP library was successfully initialized. This may be called multiple times. </p>
 <p> To deactivate the FTP library, the following must be called </p>
 <pre>globus_module_deactivate(GLOBUS_FTP_CLIENT_MODULE);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Macro Definition Documentation</h2>
 <h3>#define GLOBUS_FTP_CLIENT_MODULE</h3>
 <p>Module descriptor </p>

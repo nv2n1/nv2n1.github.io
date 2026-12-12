@@ -4,6 +4,7 @@ name: "stdperror"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdperror/"
+description: "std::perror - std::perror"
 ---
 
 std::perror - std::perror
@@ -41,11 +42,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;log(-1) failed: Numerical argument out of domain
+&nbsp;&nbsp;log(-1) failed: Numerical argument out of domain
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;macro which expands to POSIX-compatible thread-local error number variable 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;macro which expands to POSIX-compatible thread-local error number variable 
 errno (macro variable) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns a text version of a given error code 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns a text version of a given error code 
 strerror <i>(function)</i> 

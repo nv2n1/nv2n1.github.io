@@ -4,6 +4,7 @@ name: "ncl_entsr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_entsr/"
+description: "ENTSR - Called by a user to set recovery mode in NCAR Graphics."
 ---
 
 ENTSR - Called by a user to set recovery mode in NCAR Graphics. 

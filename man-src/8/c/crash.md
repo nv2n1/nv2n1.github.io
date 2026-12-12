@@ -27,16 +27,16 @@ description: "crash – Analyze Linux crash dump data or a live system"
 <p> An @ADDRESS value must be appended to the MEMORY-IMAGE if the dumpfile is a raw RAM dumpfile that has no header information describing the file contents. Multiple MEMORY-IMAGE [at] ADDRESS ordered pairs may be entered, with each dumpfile containing a contiguous block of RAM, where the ADDRESS value is the physical start address of the block expressed in hexadecimal. The physical address value(s) will be used to create a temporary ELF header in /var/tmp, which will only exist during the crash session. If a raw RAM dumpile represents a live memory source, such as that specified by the QEMU mem-path argument of a memory-backend-file object, then &quot;live:&quot; must be prepended to the MEMORY-IMAGE name.</p>
 <dt><code>mapfile</code></dt>
 <dd>If the NAMELIST file is not the same kernel that is running (live system form), or the kernel that was running when the system crashed (dumpfile form), then the <i>System.map</i> file of the original kernel should be entered on the command line.</dd></dl>
-<p> <code>-h</code><i>&nbsp;<wbr>[option]</i><br/>
- <code>&#8211;help</code><i>&nbsp;<wbr>[option]</i></p>
+<p> <code>-h</code><i>&nbsp;[option]</i><br/>
+ <code>--help</code><i>&nbsp;[option]</i></p>
 <dl>
 <dd>Without an <i>option</i> argument, display a <code>crash</code> usage help message. If the <i>option</i> argument is a <code>crash</code> command name, the help page for that command is displayed. If it is the string &quot;input&quot;, a page describing the various <code>crash</code> command line input options is displayed. If it is the string &quot;output&quot;, a page describing command line output options is displayed. If it is the string &quot;all&quot;, then all of the possible help messages are displayed. After the help message is displayed, <code>crash</code> exits.</dd></dl>
 <dl>
 <dt><code>-s</code></dt>
 <dd>Silently proceed directly to the &quot;crash&gt;&quot; prompt without displaying any version, GPL, or <code>crash</code> initialization data during startup, and by default, runtime command output is not passed to any scrolling command.</dd>
-<dt><code>-i</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>-i</code><i>&nbsp;file</i></dt>
 <dd>Execute the command(s) contained in <i>file</i> prior to displaying the &quot;crash&gt;&quot; prompt for interactive user input.</dd>
-<dt><code>-d</code><i>&nbsp;<wbr>num</i></dt>
+<dt><code>-d</code><i>&nbsp;num</i></dt>
 <dd>Set the internal debug level. The higher the number, the more debugging data will be printed when <code>crash</code> initializes and runs.</dd>
 <dt><code>-S</code></dt>
 <dd>Use <i>/boot/System.map</i> as the <i>mapfile</i>.</dd>
@@ -46,20 +46,20 @@ description: "crash – Analyze Linux crash dump data or a live system"
 <dd>Force the usage of a compressed <i>vmlinux </i> file if its original name does not start with &quot;vmlinux&quot;.</dd>
 <dt><code>-k</code></dt>
 <dd>Indicate that the NAMELIST file is an LKCD &quot;Kerntypes&quot; debuginfo file.</dd>
-<dt><code>-g</code><i>&nbsp;<wbr>[namelist]</i></dt>
+<dt><code>-g</code><i>&nbsp;[namelist]</i></dt>
 <dd>Determine if a <i>vmlinux </i> or <i>xen-syms </i> namelist file contains debugging data.</dd>
 <dt><code>-t</code></dt>
 <dd>Display the system-crash timestamp and exit.</dd>
 <dt><code>-L</code></dt>
 <dd>Attempt to lock all of its virtual address space into memory by calling mlockall(MCL_CURRENT|MCL_FUTURE) during initialization. If the system call fails, an error message will be displayed, but the session continues.</dd>
-<dt><code>-c</code><i>&nbsp;<wbr>tty-device</i></dt>
+<dt><code>-c</code><i>&nbsp;tty-device</i></dt>
 <dd>Open the <i>tty-device </i> as the console used for debug messages.</dd>
-<dt><code>-p</code><i>&nbsp;<wbr>page-size</i></dt>
+<dt><code>-p</code><i>&nbsp;page-size</i></dt>
 <dd>If a processor&#8217;s page size cannot be determined by the dumpfile, and the processor default cannot be used, use <i>page-size.</i></dd>
-<dt><code>-o</code><i>&nbsp;<wbr>filename</i></dt>
+<dt><code>-o</code><i>&nbsp;filename</i></dt>
 <dd>Only used with the MEMORY-IMAGE [at] ADDRESS format for raw RAM dumpfiles, specifies a filename of a new ELF vmcore that will be created and used as the dumpfile. It will be saved to allow future use as a standalone vmcore, replacing the original raw RAM dumpfile.</dd></dl>
 <p> <code>-m </code><i>option=value</i><br/>
- <code>&#8211;machdep </code><i>option=value</i></p>
+ <code>--machdep </code><i>option=value</i></p>
 <dl>
 <dd>Pass an option and value pair to machine-dependent code. These architecture-specific option/pairs should only be required in very rare circumstances: </dd>
 <pre>X86_64:
@@ -89,84 +89,84 @@ X86:
 <dl>
 <dt><code>-x</code></dt>
 <dd>Automatically load extension modules from a particular directory. If a directory is specified in the <code>CRASH_EXTENSIONS</code> shell environment variable, then that directory will be used. Otherwise <i>/usr/lib64/crash/extensions</i> (64-bit architectures) or <i>/usr/lib/crash/extensions</i> (32-bit architectures) will be used; if they do not exist, then the <i>./extensions directory will be used.</i></dd>
-<dt><code>&#8211;active</code></dt>
+<dt><code>--active</code></dt>
 <dd>Track only the active task on each cpu.</dd>
-<dt><code>&#8211;buildinfo</code></dt>
+<dt><code>--buildinfo</code></dt>
 <dd>Display the crash binary&#8217;s build date, the user ID of the builder, the hostname of the machine where the build was done, the target architecture, the version number, and the compiler version.</dd>
-<dt><code>&#8211;memory_module</code><i>&nbsp;<wbr>modname</i></dt>
+<dt><code>--memory_module</code><i>&nbsp;modname</i></dt>
 <dd>Use the <i>modname</i> as an alternative kernel module to the <i>crash.ko</i> module that creates the <i>/dev/crash</i> device.</dd>
-<dt><code>&#8211;memory_device</code><i>&nbsp;<wbr>device</i></dt>
+<dt><code>--memory_device</code><i>&nbsp;device</i></dt>
 <dd>Use <i>device</i> as an alternative device to the <i>/dev/crash, /dev/mem</i> or <i>/proc/kcore</i> devices.</dd>
-<dt><code>&#8211;log</code><i>&nbsp;<wbr>dumpfile</i></dt>
+<dt><code>--log</code><i>&nbsp;dumpfile</i></dt>
 <dd>Dump the contents of the kernel log buffer. A kernel namelist argument is not necessary, but the dumpfile must contain the VMCOREINFO data taken from the original /proc/vmcore ELF header.</dd>
-<dt><code>&#8211;no_kallsyms</code></dt>
+<dt><code>--no_kallsyms</code></dt>
 <dd>Do not use kallsyms-generated symbol information contained within kernel module object files.</dd>
-<dt><code>&#8211;no_modules</code></dt>
+<dt><code>--no_modules</code></dt>
 <dd>Do not access or display any kernel module related information.</dd>
-<dt><code>&#8211;no_ikconf</code></dt>
+<dt><code>--no_ikconf</code></dt>
 <dd>Do not attempt to read configuration data that was built into kernels configured with <code>CONFIG_IKCONFIG.</code></dd>
-<dt><code>&#8211;no_data_debug</code></dt>
+<dt><code>--no_data_debug</code></dt>
 <dd>Do not verify the validity of all structure member offsets and structure sizes that it uses.</dd>
-<dt><code>&#8211;no_kmem_cache</code></dt>
+<dt><code>--no_kmem_cache</code></dt>
 <dd>Do not initialize the kernel&#8217;s slab cache infrastructure, and commands that use kmem_cache-related data will not work.</dd>
-<dt><code>&#8211;no_elf_notes</code></dt>
+<dt><code>--no_elf_notes</code></dt>
 <dd>Do not use the registers from the ELF NT_PRSTATUS notes saved in a compressed kdump header for backtraces.</dd>
-<dt><code>&#8211;kmem_cache_delay</code></dt>
+<dt><code>--kmem_cache_delay</code></dt>
 <dd>Delay the initialization of the kernel&#8217;s slab cache infrastructure until it is required by a run-time command.</dd>
-<dt><code>&#8211;readnow</code></dt>
+<dt><code>--readnow</code></dt>
 <dd>Pass this flag to the embedded <code>gdb</code> module, which will override its two-stage strategy that it uses for reading symbol tables from the NAMELIST.</dd>
-<dt><code>&#8211;smp</code></dt>
+<dt><code>--smp</code></dt>
 <dd>Specify that the system being analyzed is an SMP kernel.</dd></dl>
 <p> <code>-v</code><br/>
- <code>&#8211;version</code></p>
+ <code>--version</code></p>
 <dl>
 <dd>Display the version of the <code>crash</code> utility, the version of the embedded <code>gdb</code> module, GPL information, and copyright notices.</dd></dl>
 <dl>
-<dt><code>&#8211;cpus</code><i>&nbsp;<wbr>number</i></dt>
+<dt><code>--cpus</code><i>&nbsp;number</i></dt>
 <dd>Specify the <i>number </i> of cpus in the SMP system being analyzed.</dd>
-<dt><code>&#8211;osrelease</code><i>&nbsp;<wbr>dumpfile</i></dt>
+<dt><code>--osrelease</code><i>&nbsp;dumpfile</i></dt>
 <dd>Display the OSRELEASE vmcoreinfo string from a kdump <i>dumpfile </i> header.</dd>
-<dt><code>&#8211;hyper</code></dt>
+<dt><code>--hyper</code></dt>
 <dd>Force the session to be that of a Xen hypervisor.</dd>
-<dt><code>&#8211;p2m_mfn</code><i>&nbsp;<wbr>pfn</i></dt>
+<dt><code>--p2m_mfn</code><i>&nbsp;pfn</i></dt>
 <dd>When a Xen Hypervisor or its dom0 kernel crashes, the dumpfile is typically analyzed with either the Xen hypervisor or the dom0 kernel. It is also possible to analyze any of the guest domU kernels if the pfn_to_mfn_list_list <i>pfn </i> value of the guest kernel is passed on the command line along with its NAMELIST and the dumpfile.</dd>
-<dt><code>&#8211;xen_phys_start</code><i>&nbsp;<wbr>physical-address</i></dt>
+<dt><code>--xen_phys_start</code><i>&nbsp;physical-address</i></dt>
 <dd>Supply the base physical address of the Xen hypervisor&#8217;s text and static data for older xendump dumpfiles that did not pass that information in the dumpfile header.</dd>
-<dt><code>&#8211;zero_excluded</code></dt>
+<dt><code>--zero_excluded</code></dt>
 <dd>If the <a href="/docs/linux/man/8-makedumpfile/">makedumpfile</a>(8) facility has filtered a compressed kdump dumpfile to exclude various types of non-essential pages, or has marked a compressed or ELF kdump dumpfile as incomplete due to an ENOSPC or other error during its creation, any attempt to read missing pages will fail. With this flag, reads from any of those pages will return zero-filled memory.</dd>
-<dt><code>&#8211;no_panic</code></dt>
+<dt><code>--no_panic</code></dt>
 <dd>Do not attempt to find the task that was running when the kernel crashed. Set the initial context to that of the &quot;swapper&quot; task on cpu 0.</dd>
-<dt><code>&#8211;more</code></dt>
+<dt><code>--more</code></dt>
 <dd>Use <i>/bin/more </i> as the command output scroller, overriding the default of <i>/usr/bin/less</i> and any settings in either <i>./.crashrc </i> or <i>$HOME/.crashrc. </i></dd>
-<dt><code>&#8211;less</code></dt>
+<dt><code>--less</code></dt>
 <dd>Use <i>/usr/bin/less </i> as the command output scroller, overriding any settings in either <i>./.crashrc </i> or <i>$HOME/.crashrc. </i></dd>
-<dt><code>&#8211;hex</code></dt>
+<dt><code>--hex</code></dt>
 <dd>Set the default command output radix to 16, overriding the default radix of 10, and any radix settings in either <i>./.crashrc</i> or <i>$HOME/.crashrc.</i></dd>
-<dt><code>&#8211;dec</code></dt>
+<dt><code>--dec</code></dt>
 <dd>Set the default command output radix to 10, overriding any radix settings in either <i>./.crashrc</i> or <i>$HOME/.crashrc. This is the default radix setting.</i></dd>
-<dt><code>&#8211;CRASHPAGER</code></dt>
+<dt><code>--CRASHPAGER</code></dt>
 <dd>Use the output paging command defined in the <code>CRASHPAGER</code> shell environment variable, overriding any settings in either <i>./.crashrc </i> or <i>$HOME/.crashrc.</i></dd>
-<dt><code>&#8211;no_scroll</code></dt>
+<dt><code>--no_scroll</code></dt>
 <dd>Do not pass run-time command output to any scrolling command.</dd>
-<dt><code>&#8211;no_strip</code></dt>
+<dt><code>--no_strip</code></dt>
 <dd>Do not strip cloned kernel text symbol names.</dd>
-<dt><code>&#8211;no_crashrc</code></dt>
+<dt><code>--no_crashrc</code></dt>
 <dd>Do not execute the commands in either <i>$HOME/.crashrc</i> or <i>./.crashrc.</i></dd>
-<dt><code>&#8211;mod</code><i>&nbsp;<wbr>directory</i></dt>
+<dt><code>--mod</code><i>&nbsp;directory</i></dt>
 <dd>When loading the debuginfo data of kernel modules with the <i>mod -S</i> command, search for their object files in <i>directory</i> instead of in the standard location.</dd>
-<dt><code>&#8211;kaslr</code><i>&nbsp;<wbr>offset</i><code>|</code><i>auto</i></dt>
+<dt><code>--kaslr</code><i>&nbsp;offset</i><code>|</code><i>auto</i></dt>
 <dd>If an x86_64 kernel was configured with <code>CONFIG_RANDOMIZE_BASE,</code> the offset value is equal to the difference between the symbol values compiled into the vmlinux file and their relocated KASLR values. If set to auto, the KASLR offset value will be automatically calculated.</dd>
-<dt><code>&#8211;reloc</code><i>&nbsp;<wbr>size</i></dt>
+<dt><code>--reloc</code><i>&nbsp;size</i></dt>
 <dd>When analyzing live x86 kernels that were configured with a <code>CONFIG_PHYSICAL_START</code> value that is larger than its <code>CONFIG_PHYSICAL_ALIGN</code> value, then it will be necessary to enter a relocation size equal to the difference between the two values.</dd>
-<dt><code>&#8211;hash</code><i>&nbsp;<wbr>count</i></dt>
+<dt><code>--hash</code><i>&nbsp;count</i></dt>
 <dd>Set the number of internal hash queue heads used for list gathering and verification. The default count is 32768.</dd>
-<dt><code>&#8211;minimal</code></dt>
+<dt><code>--minimal</code></dt>
 <dd>Bring up a session that is restricted to the <i>log, dis, rd, sym, eval, set</i> and <i>exit</i> commands. This option may provide a way to extract some minimal/quick information from a corrupted or truncated dumpfile, or in situations where one of the several kernel subsystem initialization routines would abort the <code>crash</code> session.</dd>
-<dt><code>&#8211;kvmhost</code><i>&nbsp;<wbr>[32|64]</i></dt>
+<dt><code>--kvmhost</code><i>&nbsp;[32|64]</i></dt>
 <dd>When examining an x86 KVM guest dumpfile, this option specifies that the KVM host that created the dumpfile was an x86 (32-bit) or an x86_64 (64-bit) machine, overriding the automatically determined value.</dd>
-<dt><code>&#8211;kvmio</code><i>&nbsp;<wbr>&lt;size&gt;</i></dt>
+<dt><code>--kvmio</code><i>&nbsp;&lt;size&gt;</i></dt>
 <dd>override the automatically-calculated KVM guest I/O hole size.</dd>
-<dt><code>&#8211;offline</code><i>&nbsp;<wbr>[show|hide]</i></dt>
+<dt><code>--offline</code><i>&nbsp;[show|hide]</i></dt>
 <dd>Show or hide command output that is related to offline cpus. The default setting is show.</dd></dl>
 <h2>Commands</h2>
 <p>Each <code>crash</code> command generally falls into one of the following categories:</p>
@@ -179,7 +179,7 @@ X86:
 <dd>A set of useful helper commands serving various purposes, some simple, others quite powerful.</dd>
 <dt><i>Session control</i></dt>
 <dd>Commands that control the <code>crash</code> session itself.</dd></dl>
-<p> The following alphabetical list consists of a very simple overview of each <code>crash</code> command. However, since individual commands often have several options resulting in significantly different output, it is suggested that the full description of each command be viewed by executing <i>crash -h&nbsp;<wbr>&lt;command&gt;</i>, or during a <code>crash</code> session by simply entering <i>help command</i>.</p>
+<p> The following alphabetical list consists of a very simple overview of each <code>crash</code> command. However, since individual commands often have several options resulting in significantly different output, it is suggested that the full description of each command be viewed by executing <i>crash -h&nbsp;&lt;command&gt;</i>, or during a <code>crash</code> session by simply entering <i>help command</i>.</p>
 <dl>
 <dt><i>*</i></dt>
 <dd>&quot;pointer to&quot; is shorthand for either the <i>struct</i> or <i>union</i> commands. It displays the contents of a kernel structure or union.</dd>
@@ -312,6 +312,6 @@ X86:
 <p>Dave Anderson &lt;anderson [at] redhat.com&gt; wrote <code>crash.</code></p>
 <dl>
 <dt>Jay Fenlason &lt;fenlason [at] redhat.com&gt; and Dave Anderson &lt;anderson [at] redhat.com&gt; wrote this man page.</dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p>The <i>help</i> command within <code>crash</code> provides more complete and accurate documentation than this man page. <i><a rel="nofollow" href="http://people.redhat.com/anderson">http://people.redhat.com/anderson</a></i> &#8211; the home page of the <code>crash</code> utility. <code>netdump</code>(8), <code><a href="/docs/linux/man/1-gdb/">gdb</a></code>(1), <code><a href="/docs/linux/man/8-makedumpfile/">makedumpfile</a>(8)</code> </p>

@@ -4,6 +4,7 @@ name: "rdma_notify"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_notify/"
+description: "rdma_notify - Notifies the librdmacm of an asynchronous event."
 ---
 
 rdma_notify - Notifies the librdmacm of an asynchronous event.

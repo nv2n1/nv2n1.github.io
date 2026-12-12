@@ -4,6 +4,7 @@ name: "snd_pcm_add_chmap_ctls"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_add_chmap_ctls/"
+description: "snd_pcm_add_chmap_ctls - create channel-mapping control elements"
 ---
 
 snd_pcm_add_chmap_ctls - create channel-mapping control elements
@@ -15,7 +16,7 @@ snd_pcm_add_chmap_ctls - create channel-mapping control elements
 <h2>Arguments</h2>
 
 <i>pcm</i>
-<dl><dd></dd><dd>the assigned PCM instance</dd></dl>
+<dl><dd>the assigned PCM instance</dd></dl>
  
 
  <i>stream</i>

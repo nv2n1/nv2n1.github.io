@@ -4,6 +4,7 @@ name: "blk_queue_max_segment_size"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_queue_max_segment_size/"
+description: "blk_queue_max_segment_size - set max segment size for blk_rq_map_sg"
 ---
 
 blk_queue_max_segment_size - set max segment size for blk_rq_map_sg
@@ -15,7 +16,7 @@ blk_queue_max_segment_size - set max segment size for blk_rq_map_sg
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>the request queue for the device</dd></dl>
+<dl><dd>the request queue for the device</dd></dl>
  
 
  <i>max_size</i>

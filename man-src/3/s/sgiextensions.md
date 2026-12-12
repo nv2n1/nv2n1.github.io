@@ -70,12 +70,12 @@ description: "SGI –"
 <p> binary_compose is constructed from three functors, f, g1, and g2. Its operator() returns f(g1(x),g2(x)). The function compose2 takes f, g1, and g2, and constructs the binary_compose instance for you. For example, if f returns an int, then </p>
 <pre>* int answer = (compose2(f,g1,g2))(x);
 * </pre>
-<p>&nbsp;<wbr>is equivalent to&nbsp;<wbr> </p>
+<p>&nbsp;is equivalent to&nbsp; </p>
 <pre>* int temp1 = g1(x);
 * int temp2 = g2(x);
 * int answer = f(temp1,temp2);
 * </pre>
-<p>&nbsp;<wbr>But the first form is more compact, and can be passed around as a functor to other algorithms. </p>
+<p>&nbsp;But the first form is more compact, and can be passed around as a functor to other algorithms. </p>
 <p> As an extension, SGI provided a functor called identity. When a functor is required but no operations are desired, this can be used as a pass-through. Its operator() returns its argument unchanged. </p>
 <p> select1st and select2nd are extensions provided by SGI. Their operator()s take a std::pair as an argument, and return either the first member or the second member, respectively. They can be used (especially with the composition functors) to <i>strip</i> data from a sequence before performing the remainder of an algorithm. </p>
 <p> The operator() of the project1st functor takes two arbitrary arguments and returns the first one, while project2nd returns the second one. They are extensions provided by SGI. </p>

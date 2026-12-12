@@ -4,6 +4,7 @@ name: "gammu-smsd-dbi"
 section: "7"
 letter: "g"
 url: "/docs/linux/man/7-gammu-smsd-dbi/"
+description: "gammu-smsd-dbi - gammu-smsd (1) backend using DBI abstraction layer to use any supported database as a message storage"
 ---
 
 gammu-smsd-dbi - <a HREF="/docs/linux/man/1-gammu-smsd/">gammu-smsd</a>(1) backend using DBI abstraction layer to use any supported database as a message storage 

@@ -13,8 +13,7 @@ description: "ata_scsi_translate – Translate then issue SCSI command to ATA de
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>ATA device to which the command is addressed</dd></dl>
+<dd>ATA device to which the command is addressed</dd></dl>
 <p> <i>cmd</i></p>
 <dl>
 <dd>SCSI command to execute</dd></dl>

@@ -10,12 +10,12 @@ description: "cvsbug – send problem report (PR) about CVS to a central support
 <p>cvsbug &#8211; send problem report (PR) about CVS to a central support site</p>
 <h2>Synopsis</h2>
 <p><code>cvsbug</code> [ <i>site</i> ] [ <code>-f</code> <i>problem-report</i> ] [ <code>-t</code> <i>mail-address</i> ]<br/>
- [ <code>-P</code> ] [ <code>-L</code> ] [ <code>&#8211;request-id</code> ] [ <code>-v</code> ]</p>
+ [ <code>-P</code> ] [ <code>-L</code> ] [ <code>--request-id</code> ] [ <code>-v</code> ]</p>
 <h2>Description</h2>
 <p><code>cvsbug</code> is a tool used to submit <i>problem reports </i> (PRs) to a central support site. In most cases the correct <i>site</i> will be the default. This argument indicates the support site which is responsible for the category of problem involved. Some sites may use a local address as a default. <i>site</i> values are defined by using the <code><a href="/docs/linux/man/5-aliases/">aliases</a></code>(5). </p>
 <p> <code>cvsbug</code> invokes an editor on a problem report template (after trying to fill in some fields with reasonable default values). When you exit the editor, <code>cvsbug </code> sends the completed form to the <i>Problem Report Management System</i> (<code>GNATS</code>) at a central support site. At the support site, the PR is assigned a unique number and is stored in the <code>GNATS</code> database according to its category and submitter-id. <code>GNATS</code> automatically replies with an acknowledgement, citing the category and the PR number. </p>
 <p> To ensure that a PR is handled promptly, it should contain your (unique) <i>submitter-id</i> and one of the available <i>categories</i> to identify the problem area. (Use <code>`cvsbug -L&#8217;</code> to see a list of categories.) </p>
-<p> The <code>cvsbug</code> template at your site should already be customized with your submitter-id (running `<code>install-sid</code> <i>submitter-id</i>&#8216; to accomplish this is part of the installation procedures for <code>cvsbug</code>). If this hasn&#8217;t been done, see your system administrator for your submitter-id, or request one from your support site by invoking <code>`cvsbug &#8211;request-id&#8217;.</code> If your site does not distinguish between different user sites, or if you are not affiliated with the support site, use <code>`net&#8217;</code> for this field. </p>
+<p> The <code>cvsbug</code> template at your site should already be customized with your submitter-id (running `<code>install-sid</code> <i>submitter-id</i>&#8216; to accomplish this is part of the installation procedures for <code>cvsbug</code>). If this hasn&#8217;t been done, see your system administrator for your submitter-id, or request one from your support site by invoking <code>`cvsbug --request-id&#8217;.</code> If your site does not distinguish between different user sites, or if you are not affiliated with the support site, use <code>`net&#8217;</code> for this field. </p>
 <p> The more precise your problem description and the more complete your information, the faster your support team can solve your problems.</p>
 <h2>Options</h2>
 <dl>
@@ -27,7 +27,7 @@ description: "cvsbug – send problem report (PR) about CVS to a central support
 <dd>print the form specified by the environment variable <code>PR_FORM </code> on standard output. If <code>PR_FORM</code> is not set, print the standard blank PR template. No mail is sent.</dd>
 <dt><code>-L</code></dt>
 <dd>print the list of available categories. No mail is sent.</dd>
-<dt><code>&#8211;request-id</code></dt>
+<dt><code>--request-id</code></dt>
 <dd>sends mail to the default support site, or <i>site</i> if specified, with a request for your <i>submitter-id</i>. If you are not affiliated with <i>site</i>, use a <i>submitter-id</i> of <code>net</code>&#8216;.</dd>
 <dt><code>-v</code></dt>
 <dd>Display the <code>cvsbug</code> version number.</dd></dl>
@@ -47,13 +47,13 @@ description: "cvsbug – send problem report (PR) about CVS to a central support
 <dd>Please try to be as accurate as possible in the subject and/or synopsis line.</dd>
 <dt>&bull;</dt>
 <dd>The subject and the synopsis line are not confidential. This is because open-bugs lists are compiled from them. Avoid confidential information there.</dd></dl>
-<p> See the GNU <code>Info </code> file <code>cvsbug.info</code> or the document <i>Reporting Problems With cvsbug</i>&nbsp;<wbr>for detailed information on reporting problems</p>
+<p> See the GNU <code>Info </code> file <code>cvsbug.info</code> or the document <i>Reporting Problems With cvsbug</i>&nbsp;for detailed information on reporting problems</p>
 <h2>How To Submit Test Cases, Code, Etc.</h2>
 <p>Submit small code samples with the PR. Contact the support site for instructions on submitting larger test cases and problematic source code.</p>
 <h2>Files</h2>
-<p>/tmp/p$$<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>copy of PR used in editing session</p>
-<p> /tmp/pf$$<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>copy of empty PR form, for testing purposes</p>
-<p> /tmp/pbad$$<tt>&nbsp;<wbr></tt>file for rejected PRs</p>
+<p>/tmp/p$$<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>copy of PR used in editing session</p>
+<p> /tmp/pf$$<tt>&nbsp;&nbsp;&nbsp;</tt>copy of empty PR form, for testing purposes</p>
+<p> /tmp/pbad$$<tt>&nbsp;</tt>file for rejected PRs</p>
 <h2>Installation And Configuration</h2>
 <p>See <code>INSTALL</code> for installation instructions.</p>
 <h2>See Also</h2>

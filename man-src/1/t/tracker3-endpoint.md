@@ -22,55 +22,44 @@ tracker3 endpoint[--dbus - service | -b]&lt;service_name&gt;[--database - path |
 <p> When creating a database, the <i>ontology_name</i> (or alternatively, a <i>ontology_path</i>) must be provided in order to generate the database. If <i>ontology_name</i> is used, the ontology must exist in <i>$datadir/tracker/ontologies</i> </p>
 <p> The database itself will be stored according to <i>database_path</i>.</p>
 <h2>OPTIONS</h2>
-<p> <code>-b, &#8211;dbus-service=&lt;</code><i>service_name</i><code>&gt;</code></p>
+<p> <code>-b, --dbus-service=&lt;</code><i>service_name</i><code>&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> Service name to use on the endpoint.</dd></dl>
-<p> <code>-d, &#8211;database-path=&lt;</code><i>database_path</i><code>&gt;</code></p>
+<dd> Service name to use on the endpoint.</dd></dl>
+<p> <code>-d, --database-path=&lt;</code><i>database_path</i><code>&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> The path where the database will be stored.</dd></dl>
-<p> <code>-o, &#8211;ontology</code></p>
+<dd> The path where the database will be stored.</dd></dl>
+<p> <code>-o, --ontology</code></p>
 <dl>
-<dt>
-</dt><dd> The name of an ontology in <i>$datadir/tracker/ontologies</i> to use on the constructed database.</dd></dl>
-<p> <code>-p, &#8211;ontology-path</code></p>
+<dd> The name of an ontology in <i>$datadir/tracker/ontologies</i> to use on the constructed database.</dd></dl>
+<p> <code>-p, --ontology-path</code></p>
 <dl>
-<dt>
-</dt><dd> Full path to an ontology to use on the constructed database.</dd></dl>
-<p> <code>&#8211;session</code></p>
+<dd> Full path to an ontology to use on the constructed database.</dd></dl>
+<p> <code>--session</code></p>
 <dl>
-<dt>
-</dt><dd> Use the session bus. This is the default.</dd></dl>
-<p> <code>&#8211;system</code></p>
+<dd> Use the session bus. This is the default.</dd></dl>
+<p> <code>--system</code></p>
 <dl>
-<dt>
-</dt><dd> Use the system bus.</dd></dl>
-<p> <code>-l, &#8211;list</code></p>
+<dd> Use the system bus.</dd></dl>
+<p> <code>-l, --list</code></p>
 <dl>
-<dt>
-</dt><dd> List all SPARQL endpoints available in DBus</dd></dl>
-<p> <code>&#8211;http-port</code></p>
+<dd> List all SPARQL endpoints available in DBus</dd></dl>
+<p> <code>--http-port</code></p>
 <dl>
-<dt>
-</dt><dd> Creates a HTTP endpoint that listens in the specified port</dd></dl>
-<p> <code>&#8211;loopback</code></p>
+<dd> Creates a HTTP endpoint that listens in the specified port</dd></dl>
+<p> <code>--loopback</code></p>
 <dl>
-<dt>
-</dt><dd> Allows only HTTP connections in the loopback device. Only effective with HTTP endpoints.</dd></dl>
+<dd> Allows only HTTP connections in the loopback device. Only effective with HTTP endpoints.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Export a Nepomuk endpoint with the <i>org.example.Example1</i> bus name. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ tracker3 endpoint -b org.example.Example1 -o nepomuk -d /tmp/example1
 </pre>
 </dd></dl>
 <p> Access this endpoint with the <code><a href="/docs/linux/man/1-tracker3-sparql/">tracker3-sparql</a>(1)</code> subcommand. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ tracker3 sparql --dbus-service org.example.Example1 -q &quot;
   SELECT ?s ?o
@@ -81,16 +70,14 @@ $ tracker3 sparql --dbus-service org.example.Example1 -q &quot;
 </dd></dl>
 <p> Export a Nepomuk endpoint via HTTP. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ tracker3 endpoint --http-port 8080 -o nepomuk --loopback
 </pre>
 </dd></dl>
 <p> Access this endpoint via HTTP. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ tracker3 sparql --remote-service <a rel="nofollow" href="http://127.0.0.1:8080/sparql">http://127.0.0.1:8080/sparql</a> -q &quot;
   SELECT ?u {

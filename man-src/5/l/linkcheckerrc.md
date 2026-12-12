@@ -16,29 +16,29 @@ description: "linkcheckerrc – configuration file for LinkChecker"
 <dl>
 <dt><code>cookiefile=</code><i>filename</i></dt>
 <dd>Read a file with initial cookie data. The cookie data format is explained in <a href="/docs/linux/man/1-linkchecker/">linkchecker</a>(1).<br/>
- Command line option: <code>&#8211;cookiefile</code></dd>
+ Command line option: <code>--cookiefile</code></dd>
 <dt><code>localwebroot=</code><i>STRING</i></dt>
 <dd>When checking absolute URLs inside local files, the given root directory is used as base URL.<br/>
  Note that the given directory must have URL syntax, so it must use a slash to join directories instead of a backslash. And the given directory must end with a slash.<br/>
  Command line option: none</dd>
 <dt><code>nntpserver=</code><i>STRING</i></dt>
 <dd>Specify an NNTP server for <code>news:</code> links. Default is the environment variable <code>NNTP_SERVER</code>. If no host is given, only the syntax of the link is checked.<br/>
- Command line option: <code>&#8211;nntp-server</code></dd>
+ Command line option: <code>--nntp-server</code></dd>
 <dt><code>recursionlevel=</code><i>NUMBER</i></dt>
 <dd>Check recursively all links up to given depth. A negative depth will enable infinite recursion. Default depth is infinite.<br/>
- Command line option: <code>&#8211;recursion-level</code></dd>
+ Command line option: <code>--recursion-level</code></dd>
 <dt><code>threads=</code><i>NUMBER</i></dt>
 <dd>Generate no more than the given number of threads. Default number of threads is 100. To disable threading specify a non-positive number.<br/>
- Command line option: <code>&#8211;threads</code></dd>
+ Command line option: <code>--threads</code></dd>
 <dt><code>timeout=</code><i>NUMBER</i></dt>
 <dd>Set the timeout for connection attempts in seconds. The default timeout is 60 seconds.<br/>
- Command line option: <code>&#8211;timeout</code></dd>
+ Command line option: <code>--timeout</code></dd>
 <dt><code>aborttimeout=</code><i>NUMBER</i></dt>
 <dd>Time to wait for checks to finish after the user aborts the first time (with Ctrl-C or the abort button). The default abort timeout is 300 seconds.<br/>
- Command line option: <code>&#8211;timeout</code></dd>
+ Command line option: <code>--timeout</code></dd>
 <dt><code>useragent=</code><i>STRING</i></dt>
 <dd>Specify the User-Agent string to send to the HTTP server, for example &quot;Mozilla/4.0&quot;. The default is &quot;LinkChecker/X.Y&quot; where X.Y is the current version of LinkChecker.<br/>
- Command line option: <code>&#8211;user-agent</code></dd>
+ Command line option: <code>--user-agent</code></dd>
 <dt><code>sslverify=</code>[<code>0</code>|<code>1</code>|<i>filename</i>]</dt>
 <dd>If set to zero disables SSL certificate checking. If set to one (the default) enables SSL certificate checking with the provided CA certificate file. If a filename is specified, it will be used as the certificate file.<br/>
  Command line option: none</dd>
@@ -58,7 +58,7 @@ description: "linkcheckerrc – configuration file for LinkChecker"
 <dl>
 <dt><code>ignore=</code><i>REGEX</i> (MULTILINE)</dt>
 <dd>Only check syntax of URLs matching the given regular expressions.<br/>
- Command line option: <code>&#8211;ignore-url</code></dd>
+ Command line option: <code>--ignore-url</code></dd>
 <dt><code>ignorewarnings=</code><i>NAME</i>[<code>,</code><i>NAME</i>&#8230;]</dt>
 <dd>Ignore the comma-separated list of warnings. See <code>WARNIGS</code> for the list of supported warnings.<br/>
  Command line option: none</dd>
@@ -67,10 +67,10 @@ description: "linkcheckerrc – configuration file for LinkChecker"
  Command line option: none</dd>
 <dt><code>nofollow=</code><i>REGEX</i> (MULTILINE)</dt>
 <dd>Check but do not recurse into URLs matching the given regular expressions.<br/>
- Command line option: <code>&#8211;no-follow-url</code></dd>
+ Command line option: <code>--no-follow-url</code></dd>
 <dt><code>checkextern=</code>[<code>0</code>|<code>1</code>]</dt>
 <dd>Check external links. Default is to check internal links only.<br/>
- Command line option: <code>&#8211;checkextern</code></dd></dl>
+ Command line option: <code>--checkextern</code></dd></dl>
 <h3><code>[authentication]</code></h3>
 <dl>
 <dt><code>entry=</code><i>REGEX</i> <i>USER</i> [<i>PASS</i>] (MULTILINE)</dt>
@@ -90,32 +90,32 @@ description: "linkcheckerrc – configuration file for LinkChecker"
 <dl>
 <dt><code>debug=</code><i>STRING</i>[<code>,</code><i>STRING</i>&#8230;]</dt>
 <dd>Print debugging output for the given loggers. Available loggers are <code>cmdline</code>, <code>checking</code>, <code>cache</code>, <code>gui</code>, <code>dns</code>, <code>thread</code> and <code>all</code>. Specifying <code>all</code> is an alias for specifying all available loggers.<br/>
- Command line option: <code>&#8211;debug</code></dd>
+ Command line option: <code>--debug</code></dd>
 <dt><code>fileoutput=</code><i>TYPE</i>[<code>,</code><i>TYPE</i>&#8230;]</dt>
 <dd>Output to a files <code>linkchecker-out.</code><i>TYPE</i>, <code>$HOME/.linkchecker/blacklist</code> for <code>blacklist</code> output.<br/>
  Valid file output types are <code>text</code>, <code>html</code>, <code>sql</code>, <code>csv</code>, <code>gml</code>, <code>dot</code>, <code>xml</code>, <code>none</code> or <code>blacklist</code> Default is no file output. The various output types are documented below. Note that you can suppress all console output with <code>output=none</code>.<br/>
- Command line option: <code>&#8211;file-output</code></dd>
+ Command line option: <code>--file-output</code></dd>
 <dt><code>log=</code><i>TYPE</i>[<code>/</code><i>ENCODING</i>]</dt>
 <dd>Specify output type as <code>text</code>, <code>html</code>, <code>sql</code>, <code>csv</code>, <code>gml</code>, <code>dot</code>, <code>xml</code>, <code>none</code> or <code>blacklist</code>. Default type is <code>text</code>. The various output types are documented below.<br/>
  The <i>ENCODING</i> specifies the output encoding, the default is that of your locale. Valid encodings are listed at <code><a rel="nofollow" href="http://docs.python.org/library/codecs.html#standard-encodings">http://docs.python.org/library/codecs.html#standard-encodings</a></code>.<br/>
- Command line option: <code>&#8211;output</code></dd>
+ Command line option: <code>--output</code></dd>
 <dt><code>quiet=</code>[<code>0</code>|<code>1</code>]</dt>
 <dd>If set, operate quiet. An alias for <code>log=none</code>. This is only useful with <code>fileoutput</code>.<br/>
- Command line option: <code>&#8211;verbose</code></dd>
+ Command line option: <code>--verbose</code></dd>
 <dt><code>status=</code>[<code>0</code>|<code>1</code>]</dt>
 <dd>Control printing check status messages. Default is 1.<br/>
- Command line option: <code>&#8211;no-status</code></dd>
+ Command line option: <code>--no-status</code></dd>
 <dt><code>verbose=</code>[<code>0</code>|<code>1</code>]</dt>
 <dd>If set log all checked URLs once. Default is to log only errors and warnings.<br/>
- Command line option: <code>&#8211;verbose</code></dd>
+ Command line option: <code>--verbose</code></dd>
 <dt><code>warnings=</code>[<code>0</code>|<code>1</code>]</dt>
 <dd>If set log warnings. Default is to log warnings.<br/>
- Command line option: <code>&#8211;no-warnings</code></dd></dl>
+ Command line option: <code>--no-warnings</code></dd></dl>
 <h3><code>[text]</code></h3>
 <dl>
 <dt><code>filename=</code><i>STRING</i></dt>
 <dd>Specify output filename for text logging. Default filename is <code>linkchecker-out.txt</code>.<br/>
- Command line option: <code>&#8211;file-output=</code></dd>
+ Command line option: <code>--file-output=</code></dd>
 <dt><code>parts=</code><i>STRING</i></dt>
 <dd>Comma-separated list of parts that have to be logged. See <code>LOGGER PARTS</code> below.<br/>
  Command line option: none</dd>
@@ -244,28 +244,28 @@ description: "linkcheckerrc – configuration file for LinkChecker"
 <dt><code>frequency=</code>[<code>always</code>|<code>hourly</code>|<code>daily</code>|<code>weekly</code>|<code>monthly</code>|<code>yearly</code>|<code>never</code>]</dt>
 <dd>The frequence pages are changing with.</dd></dl>
 <h2>Logger Parts</h2>
-<p>&nbsp;<code>all</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(for all parts)<br/>
-&nbsp;<code>id</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(a unique ID for each logentry)<br/>
-&nbsp;<code>realurl</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(the full url link)<br/>
-&nbsp;<code>result</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(valid or invalid, with messages)<br/>
-&nbsp;<code>extern</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(1 or 0, only in some logger types reported)<br/>
-&nbsp;<code>base</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(base href=&#8230;)<br/>
-&nbsp;<code>name</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(&lt;a href=&#8230;&gt;name&lt;/a&gt;&nbsp;and&nbsp;&lt;img alt=&quot;name&quot;&gt;)<br/>
+<p>&nbsp;<code>all</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(for all parts)<br/>
+&nbsp;<code>id</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(a unique ID for each logentry)<br/>
+&nbsp;<code>realurl</code>&nbsp;&nbsp;&nbsp;(the full url link)<br/>
+&nbsp;<code>result</code>&nbsp;&nbsp;&nbsp;&nbsp;(valid or invalid, with messages)<br/>
+&nbsp;<code>extern</code>&nbsp;&nbsp;&nbsp;&nbsp;(1 or 0, only in some logger types reported)<br/>
+&nbsp;<code>base</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(base href=&#8230;)<br/>
+&nbsp;<code>name</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(&lt;a href=&#8230;&gt;name&lt;/a&gt;&nbsp;and&nbsp;&lt;img alt=&quot;name&quot;&gt;)<br/>
 &nbsp;<code>parenturl</code>&nbsp;(if any)<br/>
-&nbsp;<code>info</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(some additional info, e.g. FTP welcome messages)<br/>
-&nbsp;<code>warning</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(warnings)<br/>
-&nbsp;<code>dltime</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(download time)<br/>
+&nbsp;<code>info</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(some additional info, e.g. FTP welcome messages)<br/>
+&nbsp;<code>warning</code>&nbsp;&nbsp;&nbsp;(warnings)<br/>
+&nbsp;<code>dltime</code>&nbsp;&nbsp;&nbsp;&nbsp;(download time)<br/>
 &nbsp;<code>checktime</code>&nbsp;(check time)<br/>
-&nbsp;<code>url</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(the original url name, can be relative)<br/>
-&nbsp;<code>intro</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(the blurb at the beginning,&nbsp;&quot;starting at &#8230;&quot;)<br/>
-&nbsp;<code>outro</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(the blurb at the end,&nbsp;&quot;found x errors &#8230;&quot;)</p>
+&nbsp;<code>url</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(the original url name, can be relative)<br/>
+&nbsp;<code>intro</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(the blurb at the beginning,&nbsp;&quot;starting at &#8230;&quot;)<br/>
+&nbsp;<code>outro</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(the blurb at the end,&nbsp;&quot;found x errors &#8230;&quot;)</p>
 <h2>Multiline</h2>
 <p>Some option values can span multiple lines. Each line has to be indented for that to work. Lines starting with a hash (<code>#</code>) will be ignored, though they must still be indented. </p>
 <p>&nbsp;ignore=<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;lconline<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;bookmark<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;#&nbsp;a comment<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;^mailto:</p>
+&nbsp;&nbsp;&nbsp;lconline<br/>
+&nbsp;&nbsp;&nbsp;bookmark<br/>
+&nbsp;&nbsp;&nbsp;#&nbsp;a comment<br/>
+&nbsp;&nbsp;&nbsp;^mailto:</p>
 <h2>Example</h2>
 <pre><code>[output]
 log=html

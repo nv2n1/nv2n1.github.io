@@ -30,13 +30,12 @@ description: "qdel – delete pbs batch job"
 <dd> Specify a comment to be included in the email. The argument specifies the comment to send. This option is only available to a batch operator or the batch administrator.</dd>
 <dt>-t array_range</dt>
 <dd> The array_range argument is an integer id or a range of integers. Multiple ids or id ranges can be combined in a comma delimted list. Examples: -t 1-100 or -t 1,10,50-100</dd>
-<dt>
-</dt><dd> If an array range isn&#8217;t specified, the command tries to operate on the entire array. The command acts on the array (or specified range of the array) just as it would on an individual job.</dd></dl>
+<dd> If an array range isn&#8217;t specified, the command tries to operate on the entire array. The command acts on the array (or specified range of the array) just as it would on an individual job.</dd></dl>
 <p> </i></p>
 <h2>OPERANDS</h2>
 <p> The qdel command accepts one or more <i> operands of the form:<br/>
  </i><code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>or </p>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or </p>
 <p> </code></p>
 <h2>STANDARD ERROR</h2>
 <p> The qdel command will write a diagnostic messages to standard error for each error occurrence.</p>

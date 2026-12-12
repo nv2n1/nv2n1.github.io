@@ -118,7 +118,7 @@ description: "/etc/nbd-server/config – configuration file for nbd-server"
 <dt><code>sdp</code></dt>
 <dd>Optional; boolean. </dd>
 <p> When this option is enabled, <code>nbd-server</code> will use the Socket Direct Protocol (SDP) to serve the export, rather than just IP. This is faster, but requires special hardware (usually something like InfiniBand) and support in the kernel. </p>
-<p> Additionally, support for this option must be enabled at compile time, using the <code>&#8211;enable-sdp</code> option to the <code>configure</code> script. If this option is found in a configuration file and <code>nbd-server</code> does not have support for SDP, then <code>nbd-server</code> will exit with an error message.</p>
+<p> Additionally, support for this option must be enabled at compile time, using the <code>--enable-sdp</code> option to the <code>configure</code> script. If this option is found in a configuration file and <code>nbd-server</code> does not have support for SDP, then <code>nbd-server</code> will exit with an error message.</p>
 <dt><code>sparse_cow</code></dt>
 <dd>Optional; boolean. </dd>
 <p> When this option is enabled, <code>nbd-server</code> will use sparse files to implement the copy-on-write option; such files take up less space then they appear to, which allows <code>nbd-server</code> to handle the file as if it was just as large as the block device it&#8217;s for. </p>
@@ -147,8 +147,7 @@ description: "/etc/nbd-server/config – configuration file for nbd-server"
 <p> When a client connects over a UNIX domain socket, the literal string &quot;unix&quot; is used in lieu of a client IP address. </p>
 <p> There are four types of virtualization that <code>nbd-server</code> supports:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>none</code></dt>
 <dd>No virtualization. Will attempt to open the filename as it was written, even if it contains &#8216;%s&#8217; in the name.</dd>
 <dt><code>ipliteral</code></dt>

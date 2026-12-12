@@ -10,7 +10,7 @@ description: "spumux – generates and multiplexes subtitles into an existing mp
 
 <p> spumux &#8211; generates and multiplexes subtitles into an existing mpeg2 program stream </p>
 <h2>SYNOPSIS</h2>
-<p> <code>spumux</code> [ <code>-m dvd</code> | <code>-m cvd</code> | <code>-m svcd</code> ] [ <code>-s </code><i>stream</i> ] [ <code>-v </code><i>level</i> ] [ <code>-P</code> ] [ <code>&#8211;nomux</code> ] [ <code>&#8211;nodvdauthor-data</code> ] <i>file</i> <code>&lt; </code><i>mpeg</i> <code>&gt; </code><i>mpeg-with-subtitles</i> </p>
+<p> <code>spumux</code> [ <code>-m dvd</code> | <code>-m cvd</code> | <code>-m svcd</code> ] [ <code>-s </code><i>stream</i> ] [ <code>-v </code><i>level</i> ] [ <code>-P</code> ] [ <code>--nomux</code> ] [ <code>--nodvdauthor-data</code> ] <i>file</i> <code>&lt; </code><i>mpeg</i> <code>&gt; </code><i>mpeg-with-subtitles</i> </p>
 <h2>DESCRIPTION</h2>
 <p> <code>spumux</code> encodes the subtitles and multiplexes it into the mpeg2 program stream.</p>
 <dl>
@@ -22,9 +22,9 @@ description: "spumux – generates and multiplexes subtitles into an existing mp
 <dd> Sets the verbosity level.</dd>
 <dt><code>-P</code></dt>
 <dd> Enables a progress bar.</dd>
-<dt><code>&#8211;nomux</code></dt>
+<dt><code>--nomux</code></dt>
 <dd> Disables reading of an MPEG stream from standard input. Instead, the output will contain only the subpicture stream.</dd>
-<dt><code>&#8211;nodvdauthor-data</code></dt>
+<dt><code>--nodvdauthor-data</code></dt>
 <dd> Disables passing of color and button info to dvdauthor.</dd></dl>
 <p> Here&#8217;s a sample configuration file: </p>
 <pre><code>

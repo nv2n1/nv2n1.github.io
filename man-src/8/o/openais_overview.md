@@ -4,6 +4,7 @@ name: "openais_overview"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-openais_overview/"
+description: "openais_overview(8) Linux manual page"
 ---
 
 <h2>Overview</h2>

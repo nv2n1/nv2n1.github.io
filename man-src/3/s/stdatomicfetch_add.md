@@ -4,6 +4,7 @@ name: "stdatomicfetch_add"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomicfetch_add/"
+description: "std::atomic<T>::fetch_add - std::atomic<T>::fetch_add"
 ---
 
 std::atomic&lt;T&gt;::fetch_add - std::atomic&lt;T&gt;::fetch_add
@@ -62,7 +63,7 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Result:5 
+&nbsp;&nbsp;Result:5 
 
  
 
@@ -80,6 +81,6 @@ P0558R1 C++11 arithmetic permitted on pointers to cv void or function made ill-f
 
 atomic_fetch_add 
 atomic_fetch_add_explicit adds a non-atomic value to an atomic object and obtains the previous value of the atomic 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

@@ -4,6 +4,7 @@ name: "withfloatinglegendofmonth"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-withfloatinglegendofmonth/"
+description: "QuantLib::MakeCms - helper class for instantiating CMS"
 ---
 
 QuantLib::MakeCms - helper class for instantiating CMS 

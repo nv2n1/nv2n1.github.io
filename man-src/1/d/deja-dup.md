@@ -18,21 +18,21 @@ description: "deja-dup – a desktop backup tool"
 <p> Déjà Dup is a simple backup tool. It hides the complexity of backing up the Right Way (encrypted, off-site, and regular) and uses duplicity as the backend.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show help options</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Show all help options</dd>
-<dt><code>&#8211;help-gtk</code></dt>
+<dt><code>--help-gtk</code></dt>
 <dd> Show GTK+ Options</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version</dd>
-<dt><code>&#8211;restore</code></dt>
+<dt><code>--restore</code></dt>
 <dd> Restore given files</dd>
-<dt><code>&#8211;backup</code></dt>
+<dt><code>--backup</code></dt>
 <dd> Immediately start a backup</dd>
-<dt><code>&#8211;restore-missing</code></dt>
+<dt><code>--restore-missing</code></dt>
 <dd> Restore deleted files</dd>
-<dt><code>&#8211;display</code>=<i>DISPLAY</i></dt>
+<dt><code>--display</code>=<i>DISPLAY</i></dt>
 <dd> X display to use</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-duplicity/">duplicity</a></code>(1) </p>

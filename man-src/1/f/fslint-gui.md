@@ -33,9 +33,9 @@ description: "fslint-gui – A GUI wrapper for the individual fslint command lin
 <dd> always print full paths even if only a single path is specified</dd>
 <dt><code>-r</code></dt>
 <dd> turn OFF recursion</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display the fslint version and exit</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help for tool specific options</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Padraig Brady</p>

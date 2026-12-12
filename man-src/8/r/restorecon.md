@@ -37,7 +37,7 @@ description: "restorecon – restore file(s) default SELinux security contexts."
 <dd>show changes in file labels, if type or role are going to be changed.</dd>
 <dt><code>-0</code></dt>
 <dd>the separator for the input items is assumed to be the null character (instead of the white space). The quotes and the backslash characters are also treated as normal characters that can form valid input. This option finally also disables the end of file string, which is treated like any other argument. Useful when input items might contain white space, quote marks or backslashes. The <code>-print0</code> option of GNU <code>find</code> produces input suitable for this mode.</dd>
-<dt></dt></dl>
+</dl>
 <h2>Arguments</h2>
 <dd><code>pathname&#8230;</code> The pathname for the file(s) to be relabeled.</dd>
 <h2>Note</h2>

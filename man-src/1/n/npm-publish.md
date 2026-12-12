@@ -11,8 +11,7 @@ description: "npm-publish – Publish a package"
 <p> <code>npm-publish</code> &#8211; Publish a package </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm publish[&lt;tarball&gt; | &lt;folder&gt;][--tag&lt;tag&gt;][--access&lt;public | restricted&gt;][--otp otpcode][--dry - run] Publishes '.' if no argument supplied
     Sets tag 'latest' if no-- tag specified
@@ -28,19 +27,19 @@ npm publish[&lt;tarball&gt; | &lt;folder&gt;][--tag&lt;tag&gt;][--access&lt;publ
 <dt>&bull;</dt>
 <dd> <code>&lt;tarball&gt;</code>: A url or file path to a gzipped tar archive containing a single folder with a package.json file inside.</dd>
 <dt>&bull;</dt>
-<dd> <code>[&#8211;tag &lt;tag&gt;]</code> Registers the published package with the given tag, such that <code>npm install &lt;name&gt;@&lt;tag&gt;</code> will install this version. By default, <code>npm publish</code> updates and <code>npm install</code> installs the <code>latest</code> tag. See <code>npm-dist-tag</code> <i>npm-dist-tag</i> for details about tags.</dd>
+<dd> <code>[--tag &lt;tag&gt;]</code> Registers the published package with the given tag, such that <code>npm install &lt;name&gt;@&lt;tag&gt;</code> will install this version. By default, <code>npm publish</code> updates and <code>npm install</code> installs the <code>latest</code> tag. See <code>npm-dist-tag</code> <i>npm-dist-tag</i> for details about tags.</dd>
 <dt>&bull;</dt>
-<dd> <code>[&#8211;access &lt;public|restricted&gt;]</code> Tells the registry whether this package should be published as public or restricted. Only applies to scoped packages, which default to <code>restricted</code>. If you don&#8217;t have a paid account, you must publish with <code>&#8211;access public</code> to publish scoped packages.</dd>
+<dd> <code>[--access &lt;public|restricted&gt;]</code> Tells the registry whether this package should be published as public or restricted. Only applies to scoped packages, which default to <code>restricted</code>. If you don&#8217;t have a paid account, you must publish with <code>--access public</code> to publish scoped packages.</dd>
 <dt>&bull;</dt>
-<dd> <code>[&#8211;otp &lt;otpcode&gt;]</code> If you have two-factor authentication enabled in <code>auth-and-writes</code> mode then you can provide a code from your authenticator with this. If you don&#8217;t include this and you&#8217;re running from a TTY then you&#8217;ll be prompted.</dd>
+<dd> <code>[--otp &lt;otpcode&gt;]</code> If you have two-factor authentication enabled in <code>auth-and-writes</code> mode then you can provide a code from your authenticator with this. If you don&#8217;t include this and you&#8217;re running from a TTY then you&#8217;ll be prompted.</dd>
 <dt>&bull;</dt>
-<dd> <code>[&#8211;dry-run]</code> As of <code>npm@6</code>, does everything publish would do except actually publishing to the registry. Reports the details of what would have been published. </dd>
+<dd> <code>[--dry-run]</code> As of <code>npm@6</code>, does everything publish would do except actually publishing to the registry. Reports the details of what would have been published. </dd>
 </dl>
 </dl>
 <p> Fails if the package name and version combination already exists in the specified registry. </p>
 <p> Once a package is published with a given name and version, that specific name and version combination can never be used again, even if it is removed with npm help <code>unpublish</code>. </p>
 <p> As of <code>npm@5</code>, both a sha1sum and an integrity field with a sha512sum of the tarball will be submitted to the registry during publication. Subsequent installs will use the strongest supported algorithm to verify downloads. </p>
-<p> Similar to <code>&#8211;dry-run</code> see npm help <code>pack</code>, which figures out the files to be included and packs them into a tarball to be uploaded to the registry.</p>
+<p> Similar to <code>--dry-run</code> see npm help <code>pack</code>, which figures out the files to be included and packs them into a tarball to be uploaded to the registry.</p>
 <h3>See Also</h3>
 <dl>
 <dl>

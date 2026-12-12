@@ -12,41 +12,32 @@ description: "tcbtest – test cases of the B+ tree database API"
 <h2>DESCRIPTION</h2>
 <p> The command `<code>tcbtest</code>&#8216; is a utility for facility test and performance test. This command is used in the following format. `<i>path</i>&#8216; specifies the path of a database file. `<i>rnum</i>&#8216; specifies the number of iterations. `<i>lmemb</i>&#8216; specifies the number of members in each leaf page. `<i>nmemb</i>&#8216; specifies the number of members in each non-leaf page. `<i>bnum</i>&#8216; specifies the number of buckets. `<i>apow</i>&#8216; specifies the power of the alignment. `<i>fpow</i>&#8216; specifies the power of the free block pool. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  <code>tcbtest write </code>[<code>-mt</code>][<code>-cd</code>|<code>-ci</code>|<code>-cj</code>][<code>-tl</code>][<code>-td</code>|<code>-tb</code>|<code>-tt</code>|<code>-tx</code>][<code>-lc </code><i>num</i>][<code>-nc </code><i>num</i>][<code>-xm </code><i>num</i>][<code>-df </code><i>num</i>][<code>-ls </code><i>num</i>][<code>-ca </code><i>num</i>][<code>-nl</code>|<code>-nb</code>][<code>-rnd</code>]<i>path</i><i>rnum</i>[<i>lmemb</i>[<i>nmemb</i>[<i>bnum</i>[<i>apow</i>[<i>fpow</i>]]]]]</dd>
 <dl>
-<dt>
-</dt><dd> Store records with keys of 8 bytes. They change as `00000001&#8242;, `00000002&#8217;&#8230;</dd></dl>
+<dd> Store records with keys of 8 bytes. They change as `00000001&#8242;, `00000002&#8217;&#8230;</dd></dl>
 <p> <code>tcbtest read </code>[<code>-mt</code>][<code>-cd</code>|<code>-ci</code>|<code>-cj</code>][<code>-lc </code><i>num</i>][<code>-nc </code><i>num</i>][<code>-xm </code><i>num</i>][<code>-df </code><i>num</i>][<code>-nl</code>|<code>-nb</code>][<code>-wb</code>][<code>-rnd</code>]<i>path</i></p>
 <dl>
-<dt>
-</dt><dd> Retrieve all records of the database above.</dd></dl>
+<dd> Retrieve all records of the database above.</dd></dl>
 <p> <code>tcbtest remove </code>[<code>-mt</code>][<code>-cd</code>|<code>-ci</code>|<code>-cj</code>][<code>-lc </code><i>num</i>][<code>-nc </code><i>num</i>][<code>-xm </code><i>num</i>][<code>-df </code><i>num</i>][<code>-nl</code>|<code>-nb</code>][<code>-rnd</code>]<i>path</i></p>
 <dl>
-<dt>
-</dt><dd> Remove all records of the database above.</dd></dl>
+<dd> Remove all records of the database above.</dd></dl>
 <p> <code>tcbtest rcat </code>[<code>-mt</code>][<code>-cd</code>|<code>-ci</code>|<code>-cj</code>][<code>-tl</code>][<code>-td</code>|<code>-tb</code>|<code>-tt</code>|<code>-tx</code>][<code>-lc </code><i>num</i>][<code>-nc </code><i>num</i>][<code>-xm </code><i>num</i>][<code>-df </code><i>num</i>][<code>-ls </code><i>num</i>][<code>-ca </code><i>num</i>][<code>-nl</code>|<code>-nb</code>][<code>-pn </code><i>num</i>][<code>-dai</code>|<code>-dad</code>|<code>-rl</code>|<code>-ru</code>]<i>path</i><i>rnum</i>[<i>lmemb</i>[<i>nmemb</i>[<i>bnum</i>[<i>apow</i>[<i>fpow</i>]]]]]</p>
 <dl>
-<dt>
-</dt><dd> Store records with partway duplicated keys using concatenate mode.</dd></dl>
+<dd> Store records with partway duplicated keys using concatenate mode.</dd></dl>
 <p> <code>tcbtest queue </code>[<code>-mt</code>][<code>-cd</code>|<code>-ci</code>|<code>-cj</code>][<code>-tl</code>][<code>-td</code>|<code>-tb</code>|<code>-tt</code>|<code>-tx</code>][<code>-lc </code><i>num</i>][<code>-nc </code><i>num</i>][<code>-xm </code><i>num</i>][<code>-df </code><i>num</i>][<code>-ls </code><i>num</i>][<code>-ca </code><i>num</i>][<code>-nl</code>|<code>-nb</code>]<i>path</i><i>rnum</i>[<i>lmemb</i>[<i>nmemb</i>[<i>bnum</i>[<i>apow</i>[<i>fpow</i>]]]]]</p>
 <dl>
-<dt>
-</dt><dd> Perform queueing and dequeueing.</dd></dl>
+<dd> Perform queueing and dequeueing.</dd></dl>
 <p> <code>tcbtest misc </code>[<code>-mt</code>][<code>-tl</code>][<code>-td</code>|<code>-tb</code>|<code>-tt</code>|<code>-tx</code>][<code>-nl</code>|<code>-nb</code>]<i>path</i><i>rnum</i></p>
 <dl>
-<dt>
-</dt><dd> Perform miscellaneous test of various operations.</dd></dl>
+<dd> Perform miscellaneous test of various operations.</dd></dl>
 <p> <code>tcbtest wicked </code>[<code>-mt</code>][<code>-tl</code>][<code>-td</code>|<code>-tb</code>|<code>-tt</code>|<code>-tx</code>][<code>-nl</code>|<code>-nb</code>]<i>path</i><i>rnum</i></p>
 <dl>
-<dt>
-</dt><dd> Perform updating operations selected at random.</dd></dl>
+<dd> Perform updating operations selected at random.</dd></dl>
 </dl>
 <p> Options feature the following. </p>
 <dl>
-<dt>
-</dt><dd> <code>-mt</code> : call the function `tchdbsetmutex&#8217;.<br/>
+<dd> <code>-mt</code> : call the function `tchdbsetmutex&#8217;.<br/>
  <code>-cd</code> : use the comparison function `tccmpdecimal&#8217;.<br/>
  <code>-ci</code> : use the comparison function `tccmpint32&#8242;.<br/>
  <code>-cj</code> : use the comparison function `tccmpint64&#8242;.<br/>

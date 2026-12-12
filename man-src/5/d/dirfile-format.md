@@ -20,7 +20,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <p>It is a syntax error to have a line which contains unmatched quotation marks, or in which the last character is the backslash character. </p>
 <p>Several characters when escaped by a preceding backslash character are interpreted as special characters in tokens. The character escape sequences are: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>\a</code></dt>
 <dd> <p> an alert (bell) character (ASCII 0x07 / U+0007) </p>
@@ -70,7 +70,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The ENCODING directive specifies the encoding scheme used to encode binary files in the dirfile. The encoding scheme may be one of the predefined names listed below, which are described in more detail in <code><a href="/docs/linux/man/5-dirfile-encoding/">dirfile-encoding</a></code>(5), or any other site-specific encoding scheme. The predefined scheme names are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>none</i></dt>
 <dd> <p> The dirfile is unencoded. </p>
@@ -100,7 +100,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The ENDIAN directive specifies the endianness of the raw data in the database. In previous versions of the Dirfile Standard, raw data was always assumed to be little-endian. This assumption has been removed. The assumed endianness of raw data in dirfiles which omit this directive is implementation dependent. Syntax is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>/ENDIAN</code> <i>( </i>big <i> | </i>little <i> )</i> </p>
  </dd></dl>
@@ -110,7 +110,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The FRAMEOFFSET directive specifies the frame number of the first frame for which data exists in binary files associated with <code>RAW</code> fields. Syntax is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>/FRAMEOFFSET~</code><i>&lt;integer&gt;</i> </p>
  </dd></dl>
@@ -120,7 +120,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The INCLUDE directive specifies another file (called a <i>format file fragment</i>) to parse for additional format specification for the dirfile. The inclusion is treated as if the lines of the fragment were pasted verbatim in place of the INCLUDE directive line. The exception to this is that RAW fields specified in the fragment are located in the directory containing the fragment and not in the directory containing the parent format file, and the binary file encoding may be different for each fragment. The fragment may be specified either with an absolute path, or else a relative path from the current file. Syntax is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>/INCLUDE~</code><i>&lt;file&gt;</i> </p>
  </dd></dl>
@@ -130,7 +130,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The META directive specifies a metafield attached to a particular parent field. The field metadata may be of any allowed type except <code>RAW</code>. Metafields are retrieved in exactly the same way as regular field data, but the <i>field code</i> specified consists of the parent and metafield names joined with a forward slash: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <i>&lt;parent-field&gt;</i><code>/</code><i>&lt;meta-field&gt;</i> </p>
  </dd></dl>
@@ -157,7 +157,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The PROTECT directive specifies the advisory protection level of the current fragment and of the <code>RAW</code> fields defined therein. The protection level indicates whether writing to the format file fragment, or the binary data on disk is permitted. Syntax is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>/PROTECT~</code><i>&lt;level&gt;</i> </p>
  </dd></dl>
@@ -181,7 +181,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The REFERENCE directive specifies the name of the field to use as the dirfile&#8217;s reference field (see <code><a href="/docs/linux/man/5-dirfile/">dirfile</a></code>(5)). If no REFERENCE directive is specified, the first <code>RAW</code> field encountered is used as the reference field. The REFERENCE directive must specify a <code>RAW</code> field. Syntax is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>/REFERENCE~</code><i>&lt;field-code&gt;</i> </p>
  </dd></dl>
@@ -191,7 +191,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The VERSION directive specifies the particular version of the Dirfile Standards to which the dirfile format file conforms. This directive should occur before any version dependent syntax is encountered. As of Standards Version 6, no such syntax exists, and this directive is provided primarily to ease forward compatibility. Syntax is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>/VERSION~</code><i>&lt;integer&gt;</i> </p>
  </dd></dl>
@@ -213,7 +213,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The BIT vector field type extracts one or more bits out of an input vector field as an unsigned number. Syntax is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <i>&lt;field-name&gt;</i> <code>BIT</code> <i>&lt;input&gt; &lt;first-bit&gt; [&lt;bits&gt;]</i> </p>
  </dd></dl>
@@ -223,7 +223,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The CONST scalar field type is a constant fully specified in the format file metadata. Syntax is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <i>&lt;field-name&gt;</i> <code>CONST</code> <i>&lt;type&gt; &lt;value&gt;</i> </p>
  </dd></dl>
@@ -233,7 +233,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The LINCOM vector field type is the linear combination of one, two or three input vector fields. Syntax is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <i>&lt;field-name&gt;</i> <code>LINCOM</code> [<i>&lt;n&gt;</i>] <i>&lt;field1&gt; &lt;a1&gt; &lt;b1&gt;~</i>[<i>&lt;field2&gt; &lt;a2&gt; &lt;b2&gt;~</i>[<i>&lt;field3&gt; &lt;a3&gt;</i> <i>&lt;b3&gt;</i>]] </p>
  </dd></dl>
@@ -248,7 +248,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The LINTERP vector field type specifies a table look up based on another vector field. Syntax is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <i>&lt;field-name&gt;</i> <code>LINTERP</code> <i>&lt;input&gt; &lt;table&gt;</i> </p>
  </dd></dl>
@@ -258,7 +258,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The MULTIPLY vector field type is the product of two vector fields. Syntax is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <i>&lt;field-name&gt;</i> <code>MULTIPLY</code> <i>&lt;field1&gt; &lt;field2&gt;</i> </p>
  </dd></dl>
@@ -272,7 +272,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The PHASE vector field type shifts an input vector field by the specified number of samples. Syntax is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <i>&lt;field-name&gt;</i> <code>PHASE</code> <i>&lt;input&gt; &lt;shift&gt;</i> </p>
  </dd></dl>
@@ -282,7 +282,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The POLYNOM vector field type specifies a polynomial function of a single input vector field. Synax is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <i>&lt;field_name&gt;</i> <code>POLYNOM</code> <i>&lt;input&gt; &lt;a0&gt; &lt;a1&gt;</i> [<i>&lt;a2&gt;</i>~[<i>&lt;a3&gt;</i>~[<i>&lt;a4&gt;</i>~[<i>&lt;a5&gt;</i>]]]] </p>
  </dd></dl>
@@ -296,13 +296,13 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The RAW vector field type specifies raw time streams on disk. In this case, the field name should correspond to the name of the file containing the time stream. Syntax is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <i>&lt;field-name&gt;</i> <code>RAW</code> <i>&lt;type&gt; &lt;sample-rate&gt;</i> </p>
  </dd></dl>
 <p>where <i>sample-rate</i> is the number of samples per dirfile frame for the time stream and <i>type</i> is a token specifying the native data format type: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>UINT8</i></dt>
 <dd> <p> unsigned 8-bit integer </p>
@@ -344,7 +344,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <p>For more information on the storage of complex valued data, see <a href="/docs/linux/man/5-dirfile/">dirfile</a>(5). </p>
 <p>For backwards compatibility, implementations should also recognise the following single character type aliases in use prior to Standards Version 5: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>c</i></dt>
 <dd> <p> UINT8 </p>
@@ -375,7 +375,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The SBIT vector field type extracts one or more bits out of an input vector field as a signed number. Syntax is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <i>&lt;field-name&gt;</i> <code>SBIT</code> <i>&lt;input&gt; &lt;first-bit&gt; [&lt;bits&gt;]</i> </p>
  </dd></dl>
@@ -385,7 +385,7 @@ description: "dirfile-format — the dirfile database format specification file"
 <dd> <p> The STRING scalar field type is a character string fully specified in the format file metadata. Syntax is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <i>&lt;field-name&gt;</i> <code>STRING</code> <i>&lt;value&gt;</i> </p>
  </dd></dl>

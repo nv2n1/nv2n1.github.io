@@ -38,7 +38,7 @@ description: "jar-The Java Archive Tool"
 <dt>entrypoint</dt>
 <dd> The name of the class that set as the application entry point for stand-alone applications bundled into executable jar file. The <i>-e</i> option and entrypoint are a pair &#8212; if either is present, they must both appear. The letters <code>m</code>, <code>f</code> and <code>e</code> must appear in the same order that <i>manifest</i>, <i>jarfile</i>, <i>entrypoint</i> appear.</dd>
 <dt>-C dir</dt>
-<dd> Temporarily changes directories to <i>dir</i> while processing the following <i>inputfiles</i> argument. Multiple <i>-C&nbsp;<wbr></i><i>dir</i> <i>inputfiles</i> sets are allowed.</dd>
+<dd> Temporarily changes directories to <i>dir</i> while processing the following <i>inputfiles</i> argument. Multiple <i>-C&nbsp;</i><i>dir</i> <i>inputfiles</i> sets are allowed.</dd>
 <dt>-Joption</dt>
 <dd> Option to be passed into the Java runtime environment. (There must be no space between <i>-J</i> and <i>option</i>).</dd></dl>
 </dl>
@@ -53,8 +53,8 @@ description: "jar-The Java Archive Tool"
 <pre>
 <code>% jar cmf myManifestFile myFile.jar *.class</code>
 </pre>
-<p> An existing manifest file must end with a new line character.&nbsp;<wbr> <code>jar</code> does not parse the last line of a manifest file if it does not end with a new line character. </p>
-<p> <code>Note:&nbsp;<wbr></code> A jar command that specifies <i>cfm</i> on the command line instead of <i>cmf</i> (the order of the m and -f options are reversed), the <code>jar</code> command line must specify the name of the jar archive first, followed by the name of the manifest file: </p>
+<p> An existing manifest file must end with a new line character.&nbsp; <code>jar</code> does not parse the last line of a manifest file if it does not end with a new line character. </p>
+<p> <code>Note:&nbsp;</code> A jar command that specifies <i>cfm</i> on the command line instead of <i>cmf</i> (the order of the m and -f options are reversed), the <code>jar</code> command line must specify the name of the jar archive first, followed by the name of the manifest file: </p>
 <pre>
 <code>% jar cfm myFile.jar myManifestFile *.class</code>
 </pre>
@@ -67,12 +67,12 @@ description: "jar-The Java Archive Tool"
 <pre>
 <code>% jar xf myFile.jar foo bar</code>
 </pre>
-<p> Beginning with version 1.3 of the JDK, the <i>jar</i> utility supports <i>JarIndex</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/jar/jar.html#JAR_Index,">http://docs.oracle.com/javase/7/docs/technotes/guides/jar/jar.html#JAR_Index,</a> which allows application class loaders to load classes more efficiently from jar files. If an application or applet is bundled into multiple jar files,&nbsp;<wbr> only the necessary jar files will be downloaded and opened to load classes. This performance optimization is enabled by running <i>jar</i> with the <i>-i</i>option. It will generate package location information for the specified main jar file and all the jar files it depends on, which need to be specified in the <i>Class-Path</i> attribute of the main jar file&#8217;s manifest. </p>
+<p> Beginning with version 1.3 of the JDK, the <i>jar</i> utility supports <i>JarIndex</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/jar/jar.html#JAR_Index,">http://docs.oracle.com/javase/7/docs/technotes/guides/jar/jar.html#JAR_Index,</a> which allows application class loaders to load classes more efficiently from jar files. If an application or applet is bundled into multiple jar files,&nbsp; only the necessary jar files will be downloaded and opened to load classes. This performance optimization is enabled by running <i>jar</i> with the <i>-i</i>option. It will generate package location information for the specified main jar file and all the jar files it depends on, which need to be specified in the <i>Class-Path</i> attribute of the main jar file&#8217;s manifest. </p>
 <pre>
 <code>% jar i main.jar</code>
 </pre>
 <p> In this example, an <i>INDEX.LIST</i> file is inserted into the <i>META-INF</i> directory of <i>main.jar</i>. </p>
-<p> The application class loader uses the information stored in this file for efficient class loading.&nbsp;<wbr> For details about how location information is stored in the index file, refer to the <i>JarIndex</i> specification. </p>
+<p> The application class loader uses the information stored in this file for efficient class loading.&nbsp; For details about how location information is stored in the index file, refer to the <i>JarIndex</i> specification. </p>
 <p> To copy directories, first compress files in <i>dir1</i> to <i>stdout</i>, then extract from <i>stdin</i> to <i>dir2</i> (omitting the <i>-f</i> option from both <i>jar</i> commands): </p>
 <pre>
 <code>% (cd dir1; jar c .) | (cd dir2; jar x)</code>
@@ -138,9 +138,9 @@ description: "jar-The Java Archive Tool"
 <pre>
 <code>jar -cfe Main.jar foo.Main foo/Main.class</code>
 </pre>
-<p> <code>Note:&nbsp;<wbr></code> specifying both <i>-m</i> and <i>-e</i> options together when the given manifest also contains the <i>Main-Class</i> attribute results in an ambigous <i>Main.class</i> specification, leading to an error and the jar creation or update operation is aborted.</p>
+<p> <code>Note:&nbsp;</code> specifying both <i>-m</i> and <i>-e</i> options together when the given manifest also contains the <i>Main-Class</i> attribute results in an ambigous <i>Main.class</i> specification, leading to an error and the jar creation or update operation is aborted.</p>
 <dt>-C dir</dt>
-<dd> Temporarily changes directories (<i>cd</i>&nbsp;<wbr><i>dir</i>) during execution of the <i>jar</i> command while processing the following <i>inputfiles</i> argument. Its operation is intended to be similar to the <i>-C</i> option of the UNIX <i>tar</i> utility. </dd>
+<dd> Temporarily changes directories (<i>cd</i>&nbsp;<i>dir</i>) during execution of the <i>jar</i> command while processing the following <i>inputfiles</i> argument. Its operation is intended to be similar to the <i>-C</i> option of the UNIX <i>tar</i> utility. </dd>
 <p> For example, this command changes to the <i>classes</i> directory and adds the <i>bar.class</i> from that directory to <i>foo.jar</i>: </p>
 <pre>
 <code>jar uf foo.jar -C classes bar.class</code>
@@ -248,4 +248,4 @@ images/at_work.gif</code>
 <p> <i>The JarIndex Spec</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/jar/jar.html#JAR_Index">http://docs.oracle.com/javase/7/docs/technotes/guides/jar/jar.html#JAR_Index</a> </p>
 <p> <i>Jar Tutorial</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/tutorial/deployment/jar/index.html">http://docs.oracle.com/javase/tutorial/deployment/jar/index.html</a> </p>
 <p> <a href="/docs/linux/man/1-pack200/">pack200</a>(1) </p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

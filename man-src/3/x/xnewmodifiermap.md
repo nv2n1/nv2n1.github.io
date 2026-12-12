@@ -77,8 +77,8 @@ description: "XChangeKeyboardMapping, XGetKeyboardMapping, XDisplayKeycodes, XSe
 <h2>Structures</h2>
 <p>The <code>XModifierKeymap</code> structure contains: </p>
 <p> typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int max_keypermod;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;This server&#8217;s max number of keys per modifier&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;KeyCode&nbsp;*modifiermap;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;An 8 by max_keypermod array of the modifiers&nbsp;*/ } XModifierKeymap;</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int max_keypermod;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;This server&#8217;s max number of keys per modifier&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;KeyCode&nbsp;*modifiermap;&nbsp;&nbsp;&nbsp;/*&nbsp;An 8 by max_keypermod array of the modifiers&nbsp;*/ } XModifierKeymap;</p>
 <h2>Diagnostics</h2>
 <dl COMPACT>
 <dt><code>BadAlloc</code></dt>

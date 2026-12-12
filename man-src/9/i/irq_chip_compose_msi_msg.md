@@ -13,8 +13,7 @@ description: "irq_chip_compose_msi_msg – Componse msi message for a irq chip"
 <h2>Arguments</h2>
 <p><i>data</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to interrupt specific data</dd></dl>
+<dd>Pointer to interrupt specific data</dd></dl>
 <p> <i>msg</i></p>
 <dl>
 <dd>Pointer to the MSI message</dd></dl>

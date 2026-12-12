@@ -15,28 +15,26 @@ description: "fixps – sanitize PostScript files"
 <p> Try to fix common PostScript problems that break postprocessing.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> display version information and exit</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> don&#8217;t print informational messages</dd>
-<dt><code>-o</code>, <code>&#8211;output</code>=<i>FILE</i></dt>
+<dt><code>-o</code>, <code>--output</code>=<i>FILE</i></dt>
 <dd> save result in FILE. If FILE is `-&#8216;, send to stdout</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd> force full rewrite by ghostscript</dd>
-<dt><code>-n</code>, <code>&#8211;no-fix</code></dt>
+<dt><code>-n</code>, <code>--no-fix</code></dt>
 <dd> don&#8217;t fix the FILE, but still honor `-o&#8217;</dd>
-<dt><code>-c</code>, <code>&#8211;check</code>, <code>&#8211;dry-run</code></dt>
+<dt><code>-c</code>, <code>--check</code>, <code>--dry-run</code></dt>
 <dd> don&#8217;t perform any action</dd></dl>
 <h3>Fixes:</h3>
 <dl>
-<dt>
-</dt><dd> &#8211; Remove junk before and after PostScript content &#8211; Use only Unix end of lines (</dd></dl>
+<dd> &#8211; Remove junk before and after PostScript content &#8211; Use only Unix end of lines (</dd></dl>
 <p> )</p>
 <dl>
-<dt>
-</dt><dd> &#8211; Remove empty lines &#8211; Fix Apple prologue (fixmacps) &#8211; Fix FrameMaker prologue (fixfmps) &#8211; Fix CorelDraw prologue (fixnt) &#8211; Fix Windows NT 3.5/4.0 prologue (fixnt) &#8211; Fix Windows 95 prologue &#8211; Ensure there is a `%%BeginSetup/%%EndSetup&#8217; section &#8211; Removes Canvas&#8217; extraneaous `%%EndDocument:&#8217; comments &#8211; Split too long lines</dd></dl>
+<dd> &#8211; Remove empty lines &#8211; Fix Apple prologue (fixmacps) &#8211; Fix FrameMaker prologue (fixfmps) &#8211; Fix CorelDraw prologue (fixnt) &#8211; Fix Windows NT 3.5/4.0 prologue (fixnt) &#8211; Fix Windows 95 prologue &#8211; Ensure there is a `%%BeginSetup/%%EndSetup&#8217; section &#8211; Removes Canvas&#8217; extraneaous `%%EndDocument:&#8217; comments &#8211; Split too long lines</dd></dl>
 <p> If the FILE seems really in a bad state, ghostscript may be used to perform a full rewrite. The output might then be significantly bigger, but much safer.</p>
 <h2>AUTHOR</h2>
 <p> Written by Akim Demaille.</p>
@@ -49,6 +47,5 @@ description: "fixps – sanitize PostScript files"
 <p> <code><a href="/docs/linux/man/1-a2ps/">a2ps</a></code>(1), <code><a href="/docs/linux/man/1-card/">card</a></code>(1), <code><a href="/docs/linux/man/1-fixps/">fixps</a></code>(1), <code><a href="/docs/linux/man/1-pdiff/">pdiff</a></code>(1), <code><a href="/docs/linux/man/1-psset/">psset</a></code>(1), <code><a href="/docs/linux/man/1-texi2dvi4a2ps/">texi2dvi4a2ps</a></code>(1). </p>
 <p> The full documentation for <code>fixps</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>fixps</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info fixps</code></dd></dl>
+<dd> <code>info fixps</code></dd></dl>
 <p> should give you access to the complete manual. </p>

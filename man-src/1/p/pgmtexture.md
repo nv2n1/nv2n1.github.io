@@ -14,8 +14,7 @@ description: "pgmtexture – calculate textural features on a portable graymap"
 <h2>DESCRIPTION</h2>
 <p> Reads a portable graymap as input. Calculates textural features based on spatial dependence matrices at 0, 45, 90, and 135 degrees for a distance <i>d</i> (default = 1). Textural features include:</p>
 <dl>
-<dt>
-</dt><dd> (1) Angular Second Moment,<br/>
+<dd> (1) Angular Second Moment,<br/>
  (2) Contrast,<br/>
  (3) Correlation,<br/>
  (4) Variance,<br/>

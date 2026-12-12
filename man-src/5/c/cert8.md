@@ -4,6 +4,7 @@ name: "cert8"
 section: "5"
 letter: "c"
 url: "/docs/linux/man/5-cert8/"
+description: "cert8.db - Legacy NSS certificate database"
 ---
 
 cert8.db - Legacy NSS certificate database

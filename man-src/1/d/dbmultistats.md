@@ -18,23 +18,23 @@ description: "dbmultistats – run dbcolstats over each group of inputs identifi
 <p> With the -S option, data must arrive group by tags (not necessarily sorted), and the program consumes O(number of tags) memory and no disk space. The program will check and abort if this precondition is not met. </p>
 <p> With two -S&#8217;s, program consumes O(1) memory, but doesn&#8217;t verify that the data-arrival precondition is met. </p>
 <p> (Note that these semantics are exactly like<br/>
-&nbsp;<wbr>dbmapreduce -k KeyField &#8212; dbcolstats ValueField dbmultistats provides a simpler API that passes through statistics-specific arguments and is optimized when data is pre-sorted and there are no quarties or medians.)</p>
+&nbsp;dbmapreduce -k KeyField &#8212; dbcolstats ValueField dbmultistats provides a simpler API that passes through statistics-specific arguments and is optimized when data is pre-sorted and there are no quarties or medians.)</p>
 <h2>OPTIONS</h2>
 <p> Options are the same as dbcolstats.</p>
 <dl>
-<dt><code>-k</code> or <code>&#8211;key</code> KeyField</dt>
+<dt><code>-k</code> or <code>--key</code> KeyField</dt>
 <dd> specify which column is the key for grouping (default: the first column)</dd>
-<dt><code>-a</code> or <code>&#8211;include-non-numeric</code></dt>
+<dt><code>-a</code> or <code>--include-non-numeric</code></dt>
 <dd> Compute stats over all records (treat non-numeric records as zero rather than just ignoring them).</dd>
-<dt><code>-c </code><code>FRACTION</code> or <code>&#8211;confidence </code><code>FRACTION</code></dt>
+<dt><code>-c </code><code>FRACTION</code> or <code>--confidence </code><code>FRACTION</code></dt>
 <dd> Specify FRACTION for the confidence interval. Defaults to 0.95 for a 95% confidence factor.</dd>
-<dt><code>-f </code><code>FORMAT</code> or <code>&#8211;format </code><code>FORMAT</code></dt>
+<dt><code>-f </code><code>FORMAT</code> or <code>--format </code><code>FORMAT</code></dt>
 <dd> Specify a <i><a href="/docs/linux/man/3-printf/">printf</a></i>(3)-style format for output statistics. Defaults to <tt>&quot;%.5g&quot;</tt>.</dd>
-<dt><code>-m</code> or <code>&#8211;median</code></dt>
+<dt><code>-m</code> or <code>--median</code></dt>
 <dd> Compute median value. (Will sort data if necessary.) (Median is the quantitle for N=2.)</dd>
-<dt><code>-q N</code> or <code>&#8211;quantile N</code></dt>
+<dt><code>-q N</code> or <code>--quantile N</code></dt>
 <dd> Compute quantile (quartile when N is 4), or an arbitrary quantile for other values of N, where the scores that are 1 Nth of the way across the population.</dd>
-<dt><code>-S</code> or <code>&#8211;pre-sorted</code></dt>
+<dt><code>-S</code> or <code>--pre-sorted</code></dt>
 <dd> Assume data is already sorted. With one -S, we check and confirm this precondition. When repeated, we skip the check.</dd>
 <dt>&lt;-T TmpDir&gt;</dt>
 <dd> where to put temporary data. Only used if median or quantiles are requested. Also uses environment variable TMPDIR, if -T is not specified. Default is /tmp.</dd>
@@ -44,15 +44,15 @@ description: "dbmultistats – run dbcolstats over each group of inputs identifi
 <dl>
 <dt><code>-d</code></dt>
 <dd> Enable debugging output.</dd>
-<dt><code>-i</code> or <code>&#8211;input</code> InputSource</dt>
+<dt><code>-i</code> or <code>--input</code> InputSource</dt>
 <dd> Read from InputSource, typically a file name, or <tt>&quot;-&quot;</tt> for standard input, or (if in Perl) a IO::Handle, Fsdb::IO or Fsdb::BoundedQueue objects.</dd>
-<dt><code>-o</code> or <code>&#8211;output</code> OutputDestination</dt>
+<dt><code>-o</code> or <code>--output</code> OutputDestination</dt>
 <dd> Write to OutputDestination, typically a file name, or <tt>&quot;-&quot;</tt> for standard output, or (if in Perl) a IO::Handle, Fsdb::IO or Fsdb::BoundedQueue objects.</dd>
-<dt><code>&#8211;autorun</code> or <code>&#8211;noautorun</code></dt>
+<dt><code>--autorun</code> or <code>--noautorun</code></dt>
 <dd> By default, programs process automatically, but Fsdb::Filter objects in Perl do not run until you invoke the <i>run()</i> method. The <tt>&quot;--(no)autorun&quot;</tt> option controls that behavior within Perl.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show help.</dd>
-<dt><code>&#8211;man</code></dt>
+<dt><code>--man</code></dt>
 <dd> Show full manual.</dd></dl>
 <h2>SAMPLE USAGE</h2>
 <h3>Input:</h3>

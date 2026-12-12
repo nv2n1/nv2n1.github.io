@@ -20,8 +20,7 @@ description: "docker-system-info – Display system-wide information"
 <h2>Display Docker system information</h2>
 <p> Here is a sample output for a daemon running on Ubuntu, using the overlay2 storage driver: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker -D info
 Client:
@@ -106,8 +105,7 @@ Server:
 <p> The global -D option tells all docker commands to output debug information. </p>
 <p> The example below shows the output for a daemon running on Red Hat Enterprise Linux, using the devicemapper storage driver. As can be seen in the output, additional information about the devicemapper storage driver is shown: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker info
 Client:
@@ -163,8 +161,7 @@ Server:
 </dd></dl>
 <p> You can also specify the output format: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ docker info-- format '&#123;&#123;json .}}'
 {
@@ -173,7 +170,7 @@ $ docker info-- format '&#123;&#123;json .}}'
 </code></pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> <code>-f</code>, <code>&#8211;format</code>=&quot;&quot; <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Format the output using the given Go template</p>
-<p> <code>-h</code>, <code>&#8211;help</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>help for info</p>
+<p> <code>-f</code>, <code>--format</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Format the output using the given Go template</p>
+<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for info</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-docker-system/">docker-system</a>(1)</code> </p>

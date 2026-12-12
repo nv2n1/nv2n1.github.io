@@ -13,9 +13,9 @@ description: "grub-terminfo – Generate a terminfo command from a terminfo name
 <h2>Description</h2>
 <p>Generate a terminfo command from a terminfo name.</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>print this message and exit</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd>print the version information and exit</dd></dl>
 <h2>Reporting Bugs</h2>
 <p>Report bugs to &lt;bug-grub [at] gnu.org&gt;.</p>

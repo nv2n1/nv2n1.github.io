@@ -4,6 +4,7 @@ name: "snd_pcm_format_set_silence"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_format_set_silence/"
+description: "snd_pcm_format_set_silence - set the silence data on the buffer"
 ---
 
 snd_pcm_format_set_silence - set the silence data on the buffer
@@ -15,7 +16,7 @@ snd_pcm_format_set_silence - set the silence data on the buffer
 <h2>Arguments</h2>
 
 <i>format</i>
-<dl><dd></dd><dd>the PCM format</dd></dl>
+<dl><dd>the PCM format</dd></dl>
  
 
  <i>data</i>

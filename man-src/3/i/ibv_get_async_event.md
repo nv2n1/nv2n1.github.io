@@ -31,51 +31,37 @@ void ibv_ack_async_event(struct ibv_async_event *event);
 <p> <i>QP events:</i></p>
 <dl>
 <dt><code>IBV_EVENT_QP_FATAL </code> Error occurred on a QP and it transitioned to error state</dt>
-<dd>
-</dd><dt><code>IBV_EVENT_QP_REQ_ERR </code> Invalid Request Local Work Queue Error</dt>
-<dd>
-</dd><dt><code>IBV_EVENT_QP_ACCESS_ERR </code> Local access violation error</dt>
-<dd>
-</dd><dt><code>IBV_EVENT_COMM_EST </code> Communication was established on a QP</dt>
-<dd>
-</dd><dt><code>IBV_EVENT_SQ_DRAINED </code> Send Queue was drained of outstanding messages in progress</dt>
-<dd>
-</dd><dt><code>IBV_EVENT_PATH_MIG </code> A connection has migrated to the alternate path</dt>
-<dd>
-</dd><dt><code>IBV_EVENT_PATH_MIG_ERR </code> A connection failed to migrate to the alternate path</dt>
-<dd>
-</dd><dt><code>IBV_EVENT_QP_LAST_WQE_REACHED </code> Last WQE Reached on a QP associated with an SRQ</dt>
-<dd></dd></dl>
+<dt><code>IBV_EVENT_QP_REQ_ERR </code> Invalid Request Local Work Queue Error</dt>
+<dt><code>IBV_EVENT_QP_ACCESS_ERR </code> Local access violation error</dt>
+<dt><code>IBV_EVENT_COMM_EST </code> Communication was established on a QP</dt>
+<dt><code>IBV_EVENT_SQ_DRAINED </code> Send Queue was drained of outstanding messages in progress</dt>
+<dt><code>IBV_EVENT_PATH_MIG </code> A connection has migrated to the alternate path</dt>
+<dt><code>IBV_EVENT_PATH_MIG_ERR </code> A connection failed to migrate to the alternate path</dt>
+<dt><code>IBV_EVENT_QP_LAST_WQE_REACHED </code> Last WQE Reached on a QP associated with an SRQ</dt>
+</dl>
 <p> <i>CQ events:</i></p>
 <dl>
 <dt><code>IBV_EVENT_CQ_ERR </code> CQ is in error (CQ overrun)</dt>
-<dd></dd></dl>
+</dl>
 <p> <i>SRQ events:</i></p>
 <dl>
 <dt><code>IBV_EVENT_SRQ_ERR </code> Error occurred on an SRQ</dt>
-<dd>
-</dd><dt><code>IBV_EVENT_SRQ_LIMIT_REACHED </code> SRQ limit was reached</dt>
-<dd></dd></dl>
+<dt><code>IBV_EVENT_SRQ_LIMIT_REACHED </code> SRQ limit was reached</dt>
+</dl>
 <p> <i>Port events:</i></p>
 <dl>
 <dt><code>IBV_EVENT_PORT_ACTIVE </code> Link became active on a port</dt>
-<dd>
-</dd><dt><code>IBV_EVENT_PORT_ERR </code> Link became unavailable on a port</dt>
-<dd>
-</dd><dt><code>IBV_EVENT_LID_CHANGE </code> LID was changed on a port</dt>
-<dd>
-</dd><dt><code>IBV_EVENT_PKEY_CHANGE </code> P_Key table was changed on a port</dt>
-<dd>
-</dd><dt><code>IBV_EVENT_SM_CHANGE </code> SM was changed on a port</dt>
-<dd>
-</dd><dt><code>IBV_EVENT_CLIENT_REREGISTER </code> SM sent a CLIENT_REREGISTER request to a port</dt>
-<dd>
-</dd><dt><code>IBV_EVENT_GID_CHANGE </code> GID table was changed on a port</dt>
-<dd></dd></dl>
+<dt><code>IBV_EVENT_PORT_ERR </code> Link became unavailable on a port</dt>
+<dt><code>IBV_EVENT_LID_CHANGE </code> LID was changed on a port</dt>
+<dt><code>IBV_EVENT_PKEY_CHANGE </code> P_Key table was changed on a port</dt>
+<dt><code>IBV_EVENT_SM_CHANGE </code> SM was changed on a port</dt>
+<dt><code>IBV_EVENT_CLIENT_REREGISTER </code> SM sent a CLIENT_REREGISTER request to a port</dt>
+<dt><code>IBV_EVENT_GID_CHANGE </code> GID table was changed on a port</dt>
+</dl>
 <p> <i>CA events:</i></p>
 <dl>
 <dt><code>IBV_EVENT_DEVICE_FATAL </code> CA is in FATAL state</dt>
-<dd></dd></dl>
+</dl>
 <p> <code>ibv_ack_async_event()</code> acknowledge the async event <i>event</i>.</p>
 <h2>RETURN VALUE</h2>
 <p> <code>ibv_get_async_event()</code> returns 0 on success, and -1 on error. </p>
@@ -126,5 +112,4 @@ ibv_ack_async_event(&amp;async_event);
 <h2>AUTHORS</h2>
 <dl>
 <dt>Dotan Barak &lt;dotanba [at] gmail.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

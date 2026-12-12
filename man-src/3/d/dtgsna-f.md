@@ -26,7 +26,7 @@ description: "dtgsna.f –"
  (A, B) must be in generalized real Schur form (as returned by DGGES),
  i.e. A is block upper triangular with 1-by-1 and 2-by-2 diagonal
  blocks. B is upper triangular.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>JOB</i> </dd>
@@ -136,7 +136,7 @@ description: "dtgsna.f –"
 <pre> INFO is INTEGER
  =0: Successful exit
  &lt;0: If INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -219,7 +219,7 @@ description: "dtgsna.f –"
  VR(i) is given by
  EPS * norm(A, B) / DIF(i).
  See ref. [2-3] for more details and further references.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl COMPACT>
 <dd>Bo Kagstrom and Peter Poromaa, Department of Computing Science, Umea University, S-901 87 Umea, Sweden.</dd></dl>
@@ -243,7 +243,7 @@ description: "dtgsna.f –"
  Sweden, December 1993, Revised April 1994, Also as LAPACK Working
  Note 75. To appear in ACM Trans. on Math. Software, Vol 22,
  No 1, 1996.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 380 of file dtgsna.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

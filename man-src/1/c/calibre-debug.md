@@ -16,17 +16,17 @@ description: "calibre-debug – run an embedded python interpreter for debug pur
 <p> Whenever you pass arguments to calibre-debug that have spaces in them, enclose the arguments in quotation marks.</p>
 <h2>MAIN OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show program&#8217;s version number and exit</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> show this help message and exit</dd>
-<dt><code>&#8211;update-module</code>=UPDATE_MODULE</dt>
+<dt><code>--update-module</code>=UPDATE_MODULE</dt>
 <dd> Update the specified module in the frozen library. Module specifications are of the form full.name.of.module,path_to_module.py</dd>
-<dt><code>-c</code> COMMAND, <code>&#8211;command</code>=COMMAND</dt>
+<dt><code>-c</code> COMMAND, <code>--command</code>=COMMAND</dt>
 <dd> Run python code.</dd>
-<dt><code>-g</code>, <code>&#8211;gui</code></dt>
+<dt><code>-g</code>, <code>--gui</code></dt>
 <dd> Run the GUI</dd>
-<dt><code>&#8211;migrate</code></dt>
+<dt><code>--migrate</code></dt>
 <dd> Migrate old database. Needs two arguments. Path to library1.db and path to new library folder.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Created by Kovid Goyal &lt;kovid [at] kovidgoyal.net&gt; </p>

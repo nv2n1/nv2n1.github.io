@@ -21,7 +21,7 @@ description: "dsyr2.f –"
  A := alpha*x*y**T + alpha*y*x**T + A,
  where alpha is a scalar, x and y are n element vectors and A is an n
  by n symmetric matrix.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -77,7 +77,7 @@ description: "dsyr2.f –"
  On entry, LDA specifies the first dimension of A as declared
  in the calling (sub) program. LDA must be at least
  max( 1, n ).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -96,7 +96,7 @@ description: "dsyr2.f –"
  Jeremy Du Croz, Nag Central Office.
  Sven Hammarling, Nag Central Office.
  Richard Hanson, Sandia National Labs.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 148 of file dsyr2.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

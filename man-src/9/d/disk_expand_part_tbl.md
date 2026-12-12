@@ -4,6 +4,7 @@ name: "disk_expand_part_tbl"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-disk_expand_part_tbl/"
+description: "disk_expand_part_tbl - expand disk->part_tbl"
 ---
 
 disk_expand_part_tbl - expand disk-&gt;part_tbl
@@ -15,7 +16,7 @@ disk_expand_part_tbl - expand disk-&gt;part_tbl
 <h2>Arguments</h2>
 
 <i>disk</i>
-<dl><dd></dd><dd>disk to expand part_tbl for</dd></dl>
+<dl><dd>disk to expand part_tbl for</dd></dl>
  
 
  <i>partno</i>

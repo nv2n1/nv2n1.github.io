@@ -4,6 +4,7 @@ name: "ncl_icloem"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_icloem/"
+description: "ICLOEM - Called to get the length of the non-blank portion of an error message."
 ---
 
 ICLOEM - Called to get the length of the non-blank portion of an error message. 

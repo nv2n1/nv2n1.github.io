@@ -5,6 +5,7 @@ name: "mlx5dv_devx_free_uar"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_devx_free_uar/"
+description: "mlx5dv_devx_alloc_uar - Allocates a DEVX UAR mlx5dv_devx_free_uar - Frees a DEVX UAR"
 ---
 
 mlx5dv_devx_alloc_uar - Allocates a DEVX UAR 
@@ -14,8 +15,7 @@ mlx5dv_devx_alloc_uar - Allocates a DEVX UAR
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 struct mlx5dv_devx_uar *mlx5dv_devx_alloc_uar(struct ibv_context *context,
                                               uint32_t flags);
@@ -41,8 +41,7 @@ void mlx5dv_devx_free_uar(struct mlx5dv_devx_uar *devx_uar);
 <h3>devx_uar</h3>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 struct mlx5dv_devx_uar {
     void *reg_addr;
     void *base_addr;

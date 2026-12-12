@@ -4,6 +4,7 @@ name: "stdpiecewise_construct"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpiecewise_construct/"
+description: "std::piecewise_construct - std::piecewise_construct"
 ---
 
 std::piecewise_construct - std::piecewise_construct
@@ -41,15 +42,15 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Constructed a Foo from a tuple 
-&nbsp;<wbr>&nbsp;Constructed a Foo from a tuple 
-&nbsp;<wbr>&nbsp;Constructed a Foo from an int and a float 
-&nbsp;<wbr>&nbsp;Constructed a Foo from an int and a float
+&nbsp;&nbsp;Constructed a Foo from a tuple 
+&nbsp;&nbsp;Constructed a Foo from a tuple 
+&nbsp;&nbsp;Constructed a Foo from an int and a float 
+&nbsp;&nbsp;Constructed a Foo from an int and a float
 
 <h2>See also</h2>
 
 piecewise_construct_t tag type used to select correct function overload for piecewise construction 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i> 
 <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs new pair 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs new pair 
 constructor <i>(public member function of std::pair&lt;T1,T2&gt;)</i> 

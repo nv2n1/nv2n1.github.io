@@ -25,60 +25,59 @@ description: "atool – A script for managing file archives of various types"
 <p> <code>acat</code> extracts files in an archive to standard out. </p>
 <p> <code>adiff</code> generates a diff between two archives using <a href="/docs/linux/man/1-diff/">diff</a>(1). </p>
 <p> <code>arepack</code> repacks archives to a different format. It does this by first extracting all files of the old archive into a temporary directory, then packing all files extracted to that directory to the new archive. Use the &#8211;each (-e) option in combination with &#8211;format (-F) to repack multiple archives using a single invocation of atool. Note that arepack will not remove the old archive. </p>
-<p> Unless the <code>&#8211;format</code> (<code>-F</code>) option is provided, the archive format is determined by the archive file extension. I.e. an extension &quot;.tar.gz&quot; or &quot;.tgz&quot; means tar+gzip format. Note that the extensions are checked in the order listed in the section <code>ARCHIVE TYPES</code> below, which is why a file with extension &quot;.tar.gz&quot; is considered to a be tar+gzip archive, not a gzip compressed file.</p>
+<p> Unless the <code>--format</code> (<code>-F</code>) option is provided, the archive format is determined by the archive file extension. I.e. an extension &quot;.tar.gz&quot; or &quot;.tgz&quot; means tar+gzip format. Note that the extensions are checked in the order listed in the section <code>ARCHIVE TYPES</code> below, which is why a file with extension &quot;.tar.gz&quot; is considered to a be tar+gzip archive, not a gzip compressed file.</p>
 <h2>OPTIONS</h2>
 <p> These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
 <dl>
-<dt><code>-l, &#8211;list</code></dt>
+<dt><code>-l, --list</code></dt>
 <dd> List files in archive. This option is automatically assumed when <code>als</code> is executed.</dd>
-<dt><code>-x, &#8211;extract</code></dt>
+<dt><code>-x, --extract</code></dt>
 <dd> Extract files from archive. This option is automatically assumed when <code>aunpack</code> is executed.</dd>
-<dt><code>-X, &#8211;extract-to</code>=<i>PATH</i></dt>
+<dt><code>-X, --extract-to</code>=<i>PATH</i></dt>
 <dd> Extract files from archive to the specified directory. When unpacking compressed files, PATH may refer to either a filename or an existing directory.</dd>
-<dt><code>-a, &#8211;add</code></dt>
+<dt><code>-a, --add</code></dt>
 <dd> Create archive. This option is automatically assumed when <code>apack</code> is executed.</dd>
-<dt><code>-c, &#8211;cat</code></dt>
+<dt><code>-c, --cat</code></dt>
 <dd> Extract a file from archive to standard out (displaying it on screen). This option is automatically assumed when <code>acat</code> is executed.</dd>
-<dt><code>-d, &#8211;diff</code></dt>
+<dt><code>-d, --diff</code></dt>
 <dd> Extract two archives and use <a href="/docs/linux/man/1-diff/">diff</a>(1) to generate differencies between them. This option is automatically assumed when <code>adiff</code> is executed.</dd>
-<dt><code>-e, &#8211;each</code></dt>
+<dt><code>-e, --each</code></dt>
 <dd> For each argument, execute the specified command. This can be used to quickly extract, list or create multiple archives (see <code>EXAMPLES</code> below). This option can not be used with the cat command.</dd>
-<dt><code>-F, &#8211;format</code>=<i>EXTENSION</i></dt>
+<dt><code>-F, --format</code>=<i>EXTENSION</i></dt>
 <dd> Specify archive format manually (see <code>ARCHIVE TYPES</code> below).</dd>
-<dt><code>-S, &#8211;simulate</code></dt>
-<dd> Run atool in simulation mode. No changes to the filesystem (i.e. writes) will be made, and all commands that would be executed are displayed instead. This option can&#8217;t be combined with <code>&#8211;explain</code> (since it implies that already). </dd>
+<dt><code>-S, --simulate</code></dt>
+<dd> Run atool in simulation mode. No changes to the filesystem (i.e. writes) will be made, and all commands that would be executed are displayed instead. This option can&#8217;t be combined with <code>--explain</code> (since it implies that already). </dd>
 <p> Note that it is not guaranteed that the commands printed in simulation mode will be the same as those executed in non- simulation mode. This is because some operations depend on what files archives contain, and atool can at this time only determine that by extracting archives.</p>
-<dt><code>-E, &#8211;explain</code></dt>
-<dd> Display commands executed by atool. This option can&#8217;t be combined with <code>&#8211;simulate</code>.</dd>
-<dt><code>-p, &#8211;page</code></dt>
+<dt><code>-E, --explain</code></dt>
+<dd> Display commands executed by atool. This option can&#8217;t be combined with <code>--simulate</code>.</dd>
+<dt><code>-p, --page</code></dt>
 <dd> Run output through a pager, usually <code>pager</code> unless the environment variable <code>PAGER</code> is set.</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> When extracting from files, allow overwriting of local files. When creating an archive, allow the archive file to be overwritten if it already exists. Note that it is possible to add files to existing RAR and Zip archives (this is not possible for many other formats).</dd>
-<dt><code>-D, &#8211;subdir</code></dt>
+<dt><code>-D, --subdir</code></dt>
 <dd> When extracting archives, always create a new directory for the archive even if the archive only contains one file in its root directory.</dd>
-<dt><code>-0, &#8211;null</code></dt>
+<dt><code>-0, --null</code></dt>
 <dd> If no file arguments are specified when creating or adding files to archives, the list of files will be read from standard in. Normally these filenames are separated by newline, but with this option they are separated by null-bytes. This is useful with the GNU find -print0 option.</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
-<dd> Decrease verbosity level by one. This is subtracted from the default verbosity level, or the level specified with <code>&#8211;verbosity</code>. This option may be specified more than once to make atool even less verbose.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
-<dd> Increase verbosity level by one. This is added to the default verbosity level, or the level specified with <code>&#8211;verbosity</code>. This option may be specified more than once to make atool even more verbose.</dd>
-<dt><code>-V, &#8211;verbosity</code>=<i>LEVEL</i></dt>
+<dt><code>-q, --quiet</code></dt>
+<dd> Decrease verbosity level by one. This is subtracted from the default verbosity level, or the level specified with <code>--verbosity</code>. This option may be specified more than once to make atool even less verbose.</dd>
+<dt><code>-v, --verbose</code></dt>
+<dd> Increase verbosity level by one. This is added to the default verbosity level, or the level specified with <code>--verbosity</code>. This option may be specified more than once to make atool even more verbose.</dd>
+<dt><code>-V, --verbosity</code>=<i>LEVEL</i></dt>
 <dd> Specify verbosity level. The default level is 1, which means &quot;normal verbosity&quot; &#8211; e.g. when creating and extracting from archives, files will be listed.</dd>
-<dt><code>&#8211;config</code>=<i>FILE</i></dt>
+<dt><code>--config</code>=<i>FILE</i></dt>
 <dd> Load configuration from the specified file. When using this option, the system-wide and user-wide configuration files will not be loaded. If the specified file does not exist or can not be read, atool will terminate with an error message.</dd>
-<dt><code>-o, &#8211;option</code>=<i>KEY=VALUE</i></dt>
+<dt><code>-o, --option</code>=<i>KEY=VALUE</i></dt>
 <dd> Override a configuration option. These are applied after reading the configuration files. </dd>
 <p> You can specify this multiple times to override different options.</p>
-<dt>
-</dt><dd> <code>-O, &#8211;format-option</code>=<i>OPTION</i> Send additional options to the archiver command. This can be useful when specifying compression options for some archives, e.g. </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>apack -F7z -O-mx=9 archive.7z dir</code><br/>
+<dd> <code>-O, --format-option</code>=<i>OPTION</i> Send additional options to the archiver command. This can be useful when specifying compression options for some archives, e.g. </dd>
+<p>&nbsp;&nbsp;<code>apack -F7z -O-mx=9 archive.7z dir</code><br/>
  You can specify this multiple times add different options.</p>
-<dt><code>&#8211;save-outdir</code>=<i>FILE</i></dt>
+<dt><code>--save-outdir</code>=<i>FILE</i></dt>
 <dd> When extracting files, save the name of the directory which the archive was extracted to to the specified file. If the command was not `extract&#8217;, or the archive was not extracted to a new directory, then nothing will be written to the specified file. If multiple archives were specified (with -e), then only the last directory that files were extracted to will be written to FILE. </dd>
 <p> This option is used internally (see <code>EXAMPLES</code> below).</p>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Output version information and exit.</dd></dl>
 <h2>ARCHIVE TYPES</h2>
 <p> Unless the -f (&#8211;format) option is provided, the archive format is determined by the archive file extension. I.e. an extension &quot;.tar.gz&quot; or &quot;.tgz&quot; means tar+gzip format. Note that the extensions are checked in the other listed above, which is why a file with extension &quot;.tar.gz&quot; is considered to a tar+gzip archive, not a gzip archive. </p>
@@ -158,27 +157,26 @@ description: "atool – A script for managing file archives of various types"
 <p> Since version 0.8.0, atool can read custom configuration files. First, hardcoded defaults in the atool program file are evaluated. Then system-wide configuration values are loaded from <i>/etc/atool.conf</i> if that file exists. Finally, per-user configuration values are loaded from <i>.atoolrc</i> in the current user&#8217;s home directory. </p>
 <p> The format of the configuration files is simple:</p>
 <dl>
-<dt>
-</dt><dd> variable value</dd></dl>
+<dd> variable value</dd></dl>
 <p> Here <code>variable</code> is a variable listed below, and <code>value</code> is the value to associate the variable with. <code>variable</code> and <code>value</code> should be separated with at least one whitespace (space, tab etc). Empty lines and lines beginning with # are discarded. </p>
 <p> A value of `1&#8242; means that the option is enabled, and `0&#8242; that it is disabled. Strings should not be quoted, as they start at the first non-whitespace character and end at the end of the line. </p>
 <p> The options are:</p>
 <dl>
 <dt><code>use_tar_bzip2_option </code>(default: 1)</dt>
-<dd> Enable this if you use GNU tar and it supports the <code>&#8211;bzip2</code> option for filtering bzip2&#8217;ed files through bzip2. Versions 1.13.6 or later of GNU tar support <code>&#8211;bzip2</code>. Therefore, if you use GNU tar earlier than 1.13.6, you will need to disable this option. </dd>
+<dd> Enable this if you use GNU tar and it supports the <code>--bzip2</code> option for filtering bzip2&#8217;ed files through bzip2. Versions 1.13.6 or later of GNU tar support <code>--bzip2</code>. Therefore, if you use GNU tar earlier than 1.13.6, you will need to disable this option. </dd>
 <p> This used to be <code>use_tar_j_option</code> but using &#8211;bzip2 is more portable.</p>
 <dt><code>use_tar_lzip_option </code>(default: 0)</dt>
-<dd> Enable this if you use GNU tar and it supports the <code>&#8211;lzip</code> option for filtering lzip&#8217;ed files through lzip. Versions 1.23 or later of GNU tar support <code>&#8211;lzip</code>. Therefore, if you use GNU tar earlier than 1.23, you will need to disable this option.</dd>
+<dd> Enable this if you use GNU tar and it supports the <code>--lzip</code> option for filtering lzip&#8217;ed files through lzip. Versions 1.23 or later of GNU tar support <code>--lzip</code>. Therefore, if you use GNU tar earlier than 1.23, you will need to disable this option.</dd>
 <dt><code>use_tar_z_option </code>(default: 1)</dt>
 <dd> Enable this if you use GNU tar and it supports the <code>-z</code> option for filtering gzipped files through gzip. You will need to disable this and <i>use_tar_j_option</i> if you don&#8217;t use GNU tar. </dd>
 <p> Disabling these two options doesn&#8217;t mean that atool can&#8217;t extract bzip2/gzip files. If disabled, atool use a pipe to send output from bzip2/gzip to tar instead. </p>
 <p> If possible, these options should be enabled since error management is better when filtering is done by tar.</p>
 <dt><code>use_tar_lzma_option </code>(default: 1)</dt>
-<dd> Enable this if you use GNU tar and it supports the <code>&#8211;lzma</code> option for filtering lzma compressed files through lzma. Versions 1.20 or later of GNU tar support <code>&#8211;lzma</code>.</dd>
+<dd> Enable this if you use GNU tar and it supports the <code>--lzma</code> option for filtering lzma compressed files through lzma. Versions 1.20 or later of GNU tar support <code>--lzma</code>.</dd>
 <dt><code>use_tar_lzop_option </code>(default: 0)</dt>
-<dd> Enable this if you use GNU tar and it supports the <code>&#8211;lzop</code> option for filtering lzop compressed files through lzop. Versions 1.21 or later of GNU tar support <code>&#8211;lzop</code>.</dd>
+<dd> Enable this if you use GNU tar and it supports the <code>--lzop</code> option for filtering lzop compressed files through lzop. Versions 1.21 or later of GNU tar support <code>--lzop</code>.</dd>
 <dt><code>use_tar_xz_option </code>(default: 0)</dt>
-<dd> Enable this if you use GNU tar and it supports the <code>&#8211;xz</code> option for filtering xz compressed files through xz. Versions 1.22 or later of GNU tar support <code>&#8211;xz</code>.</dd>
+<dd> Enable this if you use GNU tar and it supports the <code>--xz</code> option for filtering xz compressed files through xz. Versions 1.22 or later of GNU tar support <code>--xz</code>.</dd>
 <dt><code>use_gzip_for_z </code>(default: 1)</dt>
 <dd> Enable this if you want to use gzip instead of uncompress when decompressing compress&#8217;ed files (`.Z&#8217; files).</dd>
 <dt><code>use_rar_for_unpack </code>(default: 0)</dt>
@@ -214,76 +212,41 @@ description: "atool – A script for managing file archives of various types"
 <dt><code>tmpfile_name </code>(default: Pack-%04d)</dt>
 <dd> When using pbzip2, and creating archives, a temporary file need to be created. This option controls the name of that file. See tmpdir_name for further details on the format.</dd>
 <dt><code>path_pager </code>(default: pager)</dt>
-<dd>
-</dd><dt><code>path_jar </code>(default: jar)</dt>
-<dd>
-</dd><dt><code>path_tar </code>(default: tar)</dt>
-<dd>
-</dd><dt><code>path_zip </code>(default: zip)</dt>
-<dd>
-</dd><dt><code>path_unzip </code>(default: unzip)</dt>
-<dd>
-</dd><dt><code>path_gzip </code>(default: gzip)</dt>
-<dd>
-</dd><dt><code>path_bzip </code>(default: bzip)</dt>
-<dd>
-</dd><dt><code>path_bzip2 </code>(default: bzip2)</dt>
-<dd>
-</dd><dt><code>path_pbzip2 </code>(default: pbzip2)</dt>
-<dd>
-</dd><dt><code>path_compress </code>(default: compress)</dt>
-<dd>
-</dd><dt><code>path_lzma </code>(default: lzma)</dt>
-<dd>
-</dd><dt><code>path_lzop </code>(default: lzop)</dt>
-<dd>
-</dd><dt><code>path_lzip </code>(default: lzip)</dt>
-<dd>
-</dd><dt><code>path_rar </code>(default: rar)</dt>
-<dd>
-</dd><dt><code>path_unrar </code>(default: unrar)</dt>
-<dd>
-</dd><dt><code>path_lbzip2 </code>(default: lbzip2)</dt>
-<dd>
-</dd><dt><code>path_pigz </code>(default: pigz)</dt>
-<dd>
-</dd><dt><code>path_cabextract </code>(default: cabextract)</dt>
-<dd>
-</dd><dt><code>path_7z </code>(default: 7z)</dt>
-<dd>
-</dd><dt><code>path_unalz </code>(default: unalz)</dt>
-<dd>
-</dd><dt><code>path_lha </code>(default: lha)</dt>
-<dd>
-</dd><dt><code>path_unace </code>(default: unace)</dt>
-<dd>
-</dd><dt><code>path_ar </code>(default: ar)</dt>
-<dd>
-</dd><dt><code>path_arj </code>(default: arj)</dt>
-<dd>
-</dd><dt><code>path_unarj </code>(default: unarj)</dt>
-<dd>
-</dd><dt><code>path_arc </code>(default: arc)</dt>
-<dd>
-</dd><dt><code>path_nomarch </code>(default: nomarch)</dt>
-<dd>
-</dd><dt><code>path_rpm </code>(default: rpm)</dt>
-<dd>
-</dd><dt><code>path_rpm2cpio </code>(default: rpm2cpio)</dt>
-<dd>
-</dd><dt><code>path_dpkg_deb </code>(default: dpkg-deb)</dt>
-<dd>
-</dd><dt><code>path_cpio </code>(default: cpio)</dt>
-<dd>
-</dd><dt><code>path_file </code>(default: file)</dt>
-<dd>
-</dd><dt><code>path_find </code>(default: find)</dt>
-<dd>
-</dd><dt><code>path_xargs </code>(default: xargs)</dt>
-<dd>
-</dd><dt><code>path_cat </code>(default: cat)</dt>
-<dd>
-</dd><dt><code>path_diff </code>(default: diff)</dt>
+<dt><code>path_jar </code>(default: jar)</dt>
+<dt><code>path_tar </code>(default: tar)</dt>
+<dt><code>path_zip </code>(default: zip)</dt>
+<dt><code>path_unzip </code>(default: unzip)</dt>
+<dt><code>path_gzip </code>(default: gzip)</dt>
+<dt><code>path_bzip </code>(default: bzip)</dt>
+<dt><code>path_bzip2 </code>(default: bzip2)</dt>
+<dt><code>path_pbzip2 </code>(default: pbzip2)</dt>
+<dt><code>path_compress </code>(default: compress)</dt>
+<dt><code>path_lzma </code>(default: lzma)</dt>
+<dt><code>path_lzop </code>(default: lzop)</dt>
+<dt><code>path_lzip </code>(default: lzip)</dt>
+<dt><code>path_rar </code>(default: rar)</dt>
+<dt><code>path_unrar </code>(default: unrar)</dt>
+<dt><code>path_lbzip2 </code>(default: lbzip2)</dt>
+<dt><code>path_pigz </code>(default: pigz)</dt>
+<dt><code>path_cabextract </code>(default: cabextract)</dt>
+<dt><code>path_7z </code>(default: 7z)</dt>
+<dt><code>path_unalz </code>(default: unalz)</dt>
+<dt><code>path_lha </code>(default: lha)</dt>
+<dt><code>path_unace </code>(default: unace)</dt>
+<dt><code>path_ar </code>(default: ar)</dt>
+<dt><code>path_arj </code>(default: arj)</dt>
+<dt><code>path_unarj </code>(default: unarj)</dt>
+<dt><code>path_arc </code>(default: arc)</dt>
+<dt><code>path_nomarch </code>(default: nomarch)</dt>
+<dt><code>path_rpm </code>(default: rpm)</dt>
+<dt><code>path_rpm2cpio </code>(default: rpm2cpio)</dt>
+<dt><code>path_dpkg_deb </code>(default: dpkg-deb)</dt>
+<dt><code>path_cpio </code>(default: cpio)</dt>
+<dt><code>path_file </code>(default: file)</dt>
+<dt><code>path_find </code>(default: find)</dt>
+<dt><code>path_xargs </code>(default: xargs)</dt>
+<dt><code>path_cat </code>(default: cat)</dt>
+<dt><code>path_diff </code>(default: diff)</dt>
 <dd> These are all paths to the corresponding programs. It is usually best to leave them as is, because that way their locations can be looked up from the PATH variable.</dd>
 <dt><code>args_diff </code>(default: -ru)</dt>
 <dd> This variable specifies command line arguments to pass to the diff command (as specified by path_diff) when using adiff. Space characters separate arguments in this string.</dd>
@@ -308,36 +271,36 @@ description: "atool – A script for managing file archives of various types"
 <p> <code>PAGER</code> The default pager to use when the -p/&#8211;page option is specified.</p>
 <h2>EXAMPLES</h2>
 <p> To extract all files from archive `foobar.tar.gz&#8217; to a subdirectory (or the current directory if it only contains one file):<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code>aunpack foobar.tar.gz</code></p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code>aunpack foobar.tar.gz</code></p>
 <p> To extract all files from all `.tar.gz&#8217; archives in the current directory:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code>aunpack -e *.tar.gz</code></p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code>aunpack -e *.tar.gz</code></p>
 <p> To create a zip archive of two files `foo&#8217; and `bar&#8217;:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code>apack myarchive.zip foo bar</code></p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code>apack myarchive.zip foo bar</code></p>
 <p> To display the file `baz&#8217; in the archive `myarchive.zip&#8217; through a pager:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code>acat -p myarchive.zip baz</code></p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code>acat -p myarchive.zip baz</code></p>
 <p> To list contents of the rar archive `stuff.rar&#8217;:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code>als stuff.rar</code></p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code>als stuff.rar</code></p>
 <p> To create three archives, `dir1.tar.gz&#8217;, `dir2.tar.gz&#8217; and `dir3.tar.gz&#8217;, so that the first one contains all files in dir1, the second all in dir2 and the third all dir3:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code>apack -e -F .tar.gz dir1 dir2 dir3</code></p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code>apack -e -F .tar.gz dir1 dir2 dir3</code></p>
 <p> To show all differences between version 2.4.17 and 2.4.18 of the kernel:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code>adiff linux-2.4.17.tar.gz linux-2.4.18.tar.gz</code></p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code>adiff linux-2.4.17.tar.gz linux-2.4.18.tar.gz</code></p>
 <p> To repack all .tar.gz archives in the current directory to .tar.7z (the old archive will be kept untouched):<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code>arepack -F.tar.7z -e *.tar.gz</code></p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code>arepack -F.tar.7z -e *.tar.gz</code></p>
 <p> Here&#8217;s a shell function that will make the aunpack command change into the directory where files were extracted:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code>aunpack () {</code></p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code> TMP=`mktemp /tmp/aunpack.XXXXXXXXXX`</code></p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code> atool -x &#8211;save-outdir=$TMP &quot;$@&quot;</code></p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code> DIR=&quot;`cat $TMP`&quot;</code></p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code> [ &quot;$DIR&quot; != &quot;&quot; -a -d &quot;$DIR&quot; ] &amp;&amp; cd &quot;$DIR&quot;</code></p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code> rm $TMP</code></p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code>}</code></p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code>aunpack () {</code></p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code> TMP=`mktemp /tmp/aunpack.XXXXXXXXXX`</code></p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code> atool -x --save-outdir=$TMP &quot;$@&quot;</code></p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code> DIR=&quot;`cat $TMP`&quot;</code></p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code> [ &quot;$DIR&quot; != &quot;&quot; -a -d &quot;$DIR&quot; ] &amp;&amp; cd &quot;$DIR&quot;</code></p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code> rm $TMP</code></p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code>}</code></p>
 <p> If you don&#8217;t have the mktemp program, you can replace the second line with (note however that this is not entirely safe)<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code> TMP=&quot;/tmp/atool_outdir.$$&quot;</code></p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code> TMP=&quot;/tmp/atool_outdir.$$&quot;</code></p>
 <h2>KNOWN BUGS</h2>
 <p> Trying to extract gzip and other compressed files without the .gz (or .bz2 etc) extension won&#8217;t work: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>aunpack: foo: format not known, identifying using file<br/>
-&nbsp;<wbr>&nbsp;<wbr>aunpack: foo: format is&nbsp;<wbr>`gzip&#8217;<br/>
-&nbsp;<wbr>&nbsp;<wbr>gzip: foo: unknown suffix &#8212; ignored </p>
+<p>&nbsp;&nbsp;aunpack: foo: format not known, identifying using file<br/>
+&nbsp;&nbsp;aunpack: foo: format is&nbsp;`gzip&#8217;<br/>
+&nbsp;&nbsp;gzip: foo: unknown suffix &#8212; ignored </p>
 <p> This last error above is generated by <code>gzip -d foo</code>. </p>
 <p> If you find a bug not listed here, please report it to &lt;oskar [at] osk.mine.nu&gt;.</p>
 <h2>REPORTING BUGS</h2>

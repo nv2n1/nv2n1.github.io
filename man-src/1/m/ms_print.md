@@ -16,26 +16,21 @@ description: "ms_print – post-processing tool for Massif"
 <p> <code>ms_print</code></p>
 <dd>takes an output file produced by the Valgrind tool Massif and prints the information in an easy-to-read form.</dd>
 <h2>OPTIONS</h2>
-<p> <code>-h &#8211;help </code></p>
+<p> <code>-h --help </code></p>
 <dl>
-<dt>
-</dt><dd> Show the help message.</dd></dl>
-<p> <code>&#8211;version </code></p>
+<dd> Show the help message.</dd></dl>
+<p> <code>--version </code></p>
 <dl>
-<dt>
-</dt><dd> Show the version number.</dd></dl>
-<p> <code>&#8211;threshold=&lt;m.n&gt; [default: 1.0] </code></p>
+<dd> Show the version number.</dd></dl>
+<p> <code>--threshold=&lt;m.n&gt; [default: 1.0] </code></p>
 <dl>
-<dt>
-</dt><dd> Same as Massif&#8217;s <code>&#8211;threshold</code> option, but applied after profiling rather than during.</dd></dl>
-<p> <code>&#8211;x=&lt;4..1000&gt; [default: 72]</code></p>
+<dd> Same as Massif&#8217;s <code>--threshold</code> option, but applied after profiling rather than during.</dd></dl>
+<p> <code>--x=&lt;4..1000&gt; [default: 72]</code></p>
 <dl>
-<dt>
-</dt><dd> Width of the graph, in columns.</dd></dl>
-<p> <code>&#8211;y=&lt;4..1000&gt; [default: 20] </code></p>
+<dd> Width of the graph, in columns.</dd></dl>
+<p> <code>--y=&lt;4..1000&gt; [default: 20] </code></p>
 <dl>
-<dt>
-</dt><dd> Height of the graph, in rows.</dd></dl>
+<dd> Height of the graph, in rows.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-valgrind/">valgrind</a>(1), $INSTALL/share/doc/valgrind/html/index.html or <a rel="nofollow" href="http://www.valgrind.org/docs/manual/index.html.">http://www.valgrind.org/docs/manual/index.html.</a></p>
 <h2>AUTHOR</h2>

@@ -4,6 +4,7 @@ name: "stdnegate"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnegate/"
+description: "std::negate<void> - std::negate<void>"
 ---
 
 std::negate&lt;void&gt; - std::negate&lt;void&gt;
@@ -23,7 +24,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns its negated argument 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns its negated argument 
 operator() <i>(public member function)</i> 
 
  

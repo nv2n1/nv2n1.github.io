@@ -13,8 +13,7 @@ description: "fsl_rio_config_write – Generate a MPC85xx write maintenance tran
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>RapidIO master port info</dd></dl>
+<dd>RapidIO master port info</dd></dl>
 <p> <i>index</i></p>
 <dl>
 <dd>ID of RapdiIO interface</dd></dl>

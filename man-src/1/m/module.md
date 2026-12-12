@@ -21,15 +21,15 @@ description: "module – command interface to the Modules package"
 <p> The <code>module</code> alias or function executes the <code>modulecmd</code> program and has the shell evaluate the command&#8217;s output. The first argument to <code>modulecmd</code> specifies the type of shell. </p>
 <p> The initialization scripts are kept in <i>$MODULESHOME/init/&lt;shell&gt;</i> where <i>&lt;shell&gt;</i> is the name of the sourcing shell. The sh, csh, tcsh, bash, ksh, and zsh shells are supported by <code>modulecmd.</code> In addition, python, perl, and cmake &quot;shells&quot; are supported, which writes the environment changes to stdout as python, perl, or cmake code. </p>
 <p> The perl <i>module</i> command is set up with: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>use lib&nbsp;<wbr>$ENV{&#8216;MODULESHOME&#8217;}.&quot;/init&quot;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>use perl; </p>
+<p>&nbsp;&nbsp;use lib&nbsp;$ENV{&#8216;MODULESHOME&#8217;}.&quot;/init&quot;;<br/>
+&nbsp;&nbsp;use perl; </p>
 <p> And the python <i>module</i> command is defined with: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>import os;<br/>
-&nbsp;<wbr>&nbsp;<wbr>if os.environ.has_key(&#8216;PYTHONPATH&#8217;):<br/>
-&nbsp;<wbr>&nbsp;<wbr><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>os.environ[&#8216;PYTHONPATH&#8217;]&nbsp;<wbr>+=&#8217;:&#8217;+os.environ[&#8216;MODULESHOME&#8217;]+&quot;/init&quot;;</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>else:<br/>
-&nbsp;<wbr>&nbsp;<wbr><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>os.environ[&#8216;PYTHONPATH&#8217;]&nbsp;<wbr>=&nbsp;<wbr>os.environ[&#8216;MODULESHOME&#8217;]+&quot;/init&quot;;</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>from python import module; </p>
+<p>&nbsp;&nbsp;import os;<br/>
+&nbsp;&nbsp;if os.environ.has_key(&#8216;PYTHONPATH&#8217;):<br/>
+&nbsp;&nbsp;<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>os.environ[&#8216;PYTHONPATH&#8217;]&nbsp;+=&#8217;:&#8217;+os.environ[&#8216;MODULESHOME&#8217;]+&quot;/init&quot;;</p>
+<p>&nbsp;&nbsp;else:<br/>
+&nbsp;&nbsp;<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>os.environ[&#8216;PYTHONPATH&#8217;]&nbsp;=&nbsp;os.environ[&#8216;MODULESHOME&#8217;]+&quot;/init&quot;;</p>
+<p>&nbsp;&nbsp;from python import module; </p>
 <h3>Modulecmd startup</h3>
 <p> Upon invocation <i>modulecmd</i> sources rc files which contain global, user and modulefile specific setups. These files are interpreted as modulefiles. See <code><a href="/docs/linux/man/4-modulefile/">modulefile</a></code>(4) for detailed information. </p>
 <p> Upon invocation of modulecmd module RC files are sourced in the following order: </p>
@@ -88,23 +88,19 @@ Global RC file as specified by ${MODULERCFILE} or ${MODULESHOME} / etc / rc User
 <h3>Module Sub-Commands</h3>
 <dl>
 <dl>
-<dt><code>help&nbsp;<wbr>&nbsp;<wbr> [modulefile&#8230;]</code></dt>
+<dt><code>help&nbsp;&nbsp; [modulefile&#8230;]</code></dt>
 <dd> Print the usage of each sub-command. If an argument is given, print the Module-specific help information for the <i>modulefile</i>(s).</dd>
-<dt><code>add&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> modulefile&#8230;</code></dt>
-<dd>
-</dd><dt><code>load&nbsp;<wbr>&nbsp;<wbr> modulefile&#8230;</code></dt>
+<dt><code>add&nbsp;&nbsp;&nbsp; modulefile&#8230;</code></dt>
+<dt><code>load&nbsp;&nbsp; modulefile&#8230;</code></dt>
 <dd> Load <i>modulefile</i>(s) into the shell environment.</dd>
-<dt><code>rm&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> modulefile&#8230;</code></dt>
-<dd>
-</dd><dt><code>unload modulefile&#8230;</code></dt>
+<dt><code>rm&nbsp;&nbsp;&nbsp;&nbsp; modulefile&#8230;</code></dt>
+<dt><code>unload modulefile&#8230;</code></dt>
 <dd> Remove <i>modulefile</i>(s) from the shell environment.</dd>
-<dt><code>swap&nbsp;<wbr>&nbsp;<wbr> [modulefile1] modulefile2</code></dt>
-<dd>
-</dd><dt><code>switch [modulefile1] modulefile2</code></dt>
+<dt><code>swap&nbsp;&nbsp; [modulefile1] modulefile2</code></dt>
+<dt><code>switch [modulefile1] modulefile2</code></dt>
 <dd> Switch loaded <i>modulefile1</i> with <i>modulefile2</i>. If <i> modulefile1</i> is not specified, then it is assumed to be the currently loaded module with the same root name as <i>modulefile2</i>.</dd>
-<dt><code>show&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> modulefile&#8230;</code></dt>
-<dd>
-</dd><dt><code>display modulefile&#8230;</code></dt>
+<dt><code>show&nbsp;&nbsp;&nbsp; modulefile&#8230;</code></dt>
+<dt><code>display modulefile&#8230;</code></dt>
 <dd> Display information about one or more <i>modulefile</i>s. The display sub-command will list the full path of the <i>modulefile</i>(s) and all (or most) of the environment changes the modulefile(s) will make if loaded. (It will not display any environment changes found within conditional statements.)</dd>
 <dt><code>list</code></dt>
 <dd> List loaded modules.</dd>
@@ -113,7 +109,7 @@ Global RC file as specified by ${MODULERCFILE} or ${MODULESHOME} / etc / rc User
 <p> All directories in the MODULEPATH are recursively searched for files containing the <i>modulefile</i> magic cookie. </p>
 <p> If an argument is given, then each directory in the MODULEPATH is searched for modulefiles whose pathname match the argument. </p>
 <p> Multiple versions of an application can be supported by creating a subdirectory for the application containing modulefiles for each version.</p>
-<dt><code>use [-a|&#8211;append] directory&#8230;</code></dt>
+<dt><code>use [-a|--append] directory&#8230;</code></dt>
 <dd> Prepend one or more directories to the MODULEPATH environment variable. The &#8211;append flag will append the directory to MODULEPATH.</dd>
 <dt><code>unuse directory&#8230;</code></dt>
 <dd> Remove one or more directories from the MODULEPATH environment variable.</dd>
@@ -128,8 +124,7 @@ Global RC file as specified by ${MODULERCFILE} or ${MODULESHOME} / etc / rc User
 <dt><code>whatis [modulefile&#8230;]</code></dt>
 <dd> Display the information set up by the <i>module-whatis</i> commands inside the specified modulefile(s). If no <i>modulefile</i> is specified, all &#8216;whatis&#8217; lines will be shown.</dd>
 <dt><code>apropos string</code></dt>
-<dd>
-</dd><dt><code>keyword string</code></dt>
+<dt><code>keyword string</code></dt>
 <dd> Seeks through the &#8216;whatis&#8217; informations of all modulefiles for the specified string. All <i>module-whatis</i> informations matching the <i>string</i> will be displayed.</dd>
 <dt><code>initadd modulefile&#8230;</code></dt>
 <dd> Add <i>modulefile</i>(s) to the shell&#8217;s initialization file in the user&#8217;s home directory. The startup files checked (in order) are:<br/>

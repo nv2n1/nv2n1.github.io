@@ -11,8 +11,8 @@ description: "pbs_manager – administrator a pbs batch object"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<pre><code>int pbs_manager(int connect, int command, int obj_type, char&nbsp;<wbr>*obj_name,
-struct attropl&nbsp;<wbr>*attrib, char&nbsp;<wbr>*extend)
+<pre><code>int pbs_manager(int connect, int command, int obj_type, char&nbsp;*obj_name,
+struct attropl&nbsp;*attrib, char&nbsp;*extend)
 </code></pre>
 <h2>Description</h2>
 <p>Issue a batch request to perform administration functions at a server. With this request server objects such as queues can be created and deleted, and have their attributes set and unset. A <i>Manage</i> batch request is generated and sent to the server over the connection specified by <i> which is the return value of </i><code>pbs_connect</code>(). This request requires full batch administrator privilege. The parameter, <i> specifies the operation to be performed, see pbs_ifl.h:<br/>

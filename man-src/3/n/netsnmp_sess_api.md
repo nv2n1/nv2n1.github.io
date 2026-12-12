@@ -49,8 +49,7 @@ void snmp_sess_error(void *handle, int *pcliberr,
 <p> For errors returned by <code>snmp_sess_open()</code>, use the corresponding function <code>snmp_error()</code> instead of <code>snmp_sess_error()</code>. </p>
 <p> Consult snmp_api.h for the complete set of SNMP library error values. The SNMP library error value <i>snmperr</i> can be one of the following values:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>SNMPERR_GENERR</dt>
 <dd>A generic error occurred.</dd>
 <dt>SNMPERR_BAD_LOCPORT</dt>
@@ -60,37 +59,22 @@ void snmp_sess_error(void *handle, int *pcliberr,
 <dt>SNMPERR_BAD_SESSION</dt>
 <dd>The specified session was not open.</dd>
 <dt>SNMPERR_TOO_LONG</dt>
-<dd>
-</dd><dt>SNMPERR_NO_SOCKET</dt>
-<dd>
-</dd><dt>SNMPERR_V2_IN_V1</dt>
-<dd>
-</dd><dt>SNMPERR_V1_IN_V2</dt>
-<dd>
-</dd><dt>SNMPERR_BAD_REPEATERS</dt>
-<dd>
-</dd><dt>SNMPERR_BAD_REPETITIONS</dt>
-<dd>
-</dd><dt>SNMPERR_BAD_ASN1_BUILD</dt>
-<dd>
-</dd><dt>SNMPERR_BAD_SENDTO</dt>
-<dd>
-</dd><dt>SNMPERR_BAD_RCVFROM</dt>
-<dd>
-</dd><dt>SNMPERR_BAD_PARSE</dt>
-<dd>
-</dd><dt>SNMPERR_BAD_VERSION</dt>
-<dd>
-</dd><dt>SNMPERR_BAD_COMMUNITY</dt>
-<dd>
-</dd><dt>SNMPERR_NOAUTH_DESPRIV</dt>
-<dd>
-</dd><dt>SNMPERR_ABORT</dt>
-<dd>
-</dd><dt>SNMPERR_UNKNOWN_PDU</dt>
-<dd>
-</dd><dt>SNMPERR_TIMEOUT</dt>
-<dd></dd></dl>
+<dt>SNMPERR_NO_SOCKET</dt>
+<dt>SNMPERR_V2_IN_V1</dt>
+<dt>SNMPERR_V1_IN_V2</dt>
+<dt>SNMPERR_BAD_REPEATERS</dt>
+<dt>SNMPERR_BAD_REPETITIONS</dt>
+<dt>SNMPERR_BAD_ASN1_BUILD</dt>
+<dt>SNMPERR_BAD_SENDTO</dt>
+<dt>SNMPERR_BAD_RCVFROM</dt>
+<dt>SNMPERR_BAD_PARSE</dt>
+<dt>SNMPERR_BAD_VERSION</dt>
+<dt>SNMPERR_BAD_COMMUNITY</dt>
+<dt>SNMPERR_NOAUTH_DESPRIV</dt>
+<dt>SNMPERR_ABORT</dt>
+<dt>SNMPERR_UNKNOWN_PDU</dt>
+<dt>SNMPERR_TIMEOUT</dt>
+</dl>
 </dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/2-select/">select</a></code>(2), <code><a href="/docs/linux/man/3-snmp_api/">snmp_api</a></code>(3), <code>snmp_api.h</code> </p>

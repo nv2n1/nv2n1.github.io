@@ -4,6 +4,7 @@ name: "stdmake_exception_ptr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmake_exception_ptr/"
+description: "std::make_exception_ptr - std::make_exception_ptr"
 ---
 
 std::make_exception_ptr - std::make_exception_ptr
@@ -35,5 +36,5 @@ The parameter is passed by value and is subject to slicing.
 <h2>See also</h2>
 
 current_exception captures the current exception in a std::exception_ptr 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 

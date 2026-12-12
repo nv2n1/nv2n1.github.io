@@ -18,8 +18,7 @@ description: "ifne – Run command if the standard input is not empty"
 <h2>OPTIONS</h2>
 <p> <code>-n</code></p>
 <dl>
-<dt>
-</dt><dd> Reverse operation. Run the command if the standard input is empty. </dd>
+<dd> Reverse operation. Run the command if the standard input is empty. </dd>
 <p> Note that if the standard input is not empty, it is passed through ifne in this case.</dl>
 <h2>EXAMPLE</h2>
 <dl>

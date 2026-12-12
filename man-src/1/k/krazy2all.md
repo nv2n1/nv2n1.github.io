@@ -15,63 +15,63 @@ description: "krazy2all – Sanity checks KDE source code."
 <p> krazy2all finds all supported files within the current directory tree and runs the krazy2 checker on all of them, producing 1 concise report in the specified export format.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version information and exit.</dd>
-<dt><code>&#8211;list</code></dt>
+<dt><code>--list</code></dt>
 <dd> Print a list of all available checker programs and exit.</dd>
-<dt><code>&#8211;list-types</code></dt>
+<dt><code>--list-types</code></dt>
 <dd> Print a list of the support file types and exit.</dd>
-<dt><code>&#8211;ignorerc</code></dt>
+<dt><code>--ignorerc</code></dt>
 <dd> Ignore .krazy files.</dd>
-<dt><code>&#8211;config</code> &lt;krazyrc&gt;</dt>
+<dt><code>--config</code> &lt;krazyrc&gt;</dt>
 <dd> Read settings from the specified krazyrc configuration file only. All other configuration files will be ignored, including those found in the user&#8217;s home directory or in the current working directory.</dd>
-<dt><code>&#8211;dry-run</code></dt>
+<dt><code>--dry-run</code></dt>
 <dd> With this option the checker programs aren&#8217;t run; instead, the command line for each check that would be run is printed.</dd>
-<dt><code>&#8211;priority</code> &lt;low|normal|high|important|all&gt;</dt>
+<dt><code>--priority</code> &lt;low|normal|high|important|all&gt;</dt>
 <dd> Tell each checker program to report issues with the specified priority only. This option is useful to help put issues into &#8220;fix-first&#8221; order. </dd>
 <p> Supported priorites are:<br/>
-&nbsp;<wbr>&nbsp;<wbr>low -&gt;&nbsp;<wbr>print low priority issues only<br/>
-&nbsp;<wbr>&nbsp;<wbr>normal -&gt;&nbsp;<wbr>print normal priority issues only<br/>
-&nbsp;<wbr>&nbsp;<wbr>high -&gt;&nbsp;<wbr>print high priority issues only<br/>
-&nbsp;<wbr>&nbsp;<wbr>important -&gt;&nbsp;<wbr>print issues with normal or high priority<br/>
-&nbsp;<wbr>&nbsp;<wbr>all -&gt;&nbsp;<wbr>print all issues&nbsp;<wbr>(default)</p>
-<dt><code>&#8211;strict</code> &lt;normal|super|all&gt;</dt>
+&nbsp;&nbsp;low -&gt;&nbsp;print low priority issues only<br/>
+&nbsp;&nbsp;normal -&gt;&nbsp;print normal priority issues only<br/>
+&nbsp;&nbsp;high -&gt;&nbsp;print high priority issues only<br/>
+&nbsp;&nbsp;important -&gt;&nbsp;print issues with normal or high priority<br/>
+&nbsp;&nbsp;all -&gt;&nbsp;print all issues&nbsp;(default)</p>
+<dt><code>--strict</code> &lt;normal|super|all&gt;</dt>
 <dd> Tell each checker program to report issues match the strictness level only. Use this option to help filter out issues of less importance. </dd>
 <p> Support strictness levels are:<br/>
-&nbsp;<wbr>&nbsp;<wbr>normal -&gt;&nbsp;<wbr>print non-super strict issues only<br/>
-&nbsp;<wbr>&nbsp;<wbr>super -&gt;&nbsp;<wbr>print super strict issues only<br/>
-&nbsp;<wbr>&nbsp;<wbr>all -&gt;&nbsp;<wbr>print all issues&nbsp;<wbr>(default)</p>
-<dt><code>&#8211;check</code> &lt;prog[,prog1,prog2,&#8230;,progN]&gt;</dt>
-<dd> Run the specified checker program(s) only. You may not combine this option with <code>&#8211;check-sets</code>. </dd>
-<p> Use the <code>&#8211;list</code> option to show the list of available checkers.</p>
-<dt><code>&#8211;check-sets</code> &lt;set[,set1,set2,&#8230;,setN]&gt;</dt>
-<dd> Run the checker programs belonging to the specified set(s) only. You may not combine this option with <code>&#8211;check</code>. </dd>
-<p> Use the <code>&#8211;list-sets</code> option to see the list of available check sets and programs.</p>
-<dt><code>&#8211;exclude</code> &lt;prog[,prog1,prog2,&#8230;,progN]&gt;</dt>
+&nbsp;&nbsp;normal -&gt;&nbsp;print non-super strict issues only<br/>
+&nbsp;&nbsp;super -&gt;&nbsp;print super strict issues only<br/>
+&nbsp;&nbsp;all -&gt;&nbsp;print all issues&nbsp;(default)</p>
+<dt><code>--check</code> &lt;prog[,prog1,prog2,&#8230;,progN]&gt;</dt>
+<dd> Run the specified checker program(s) only. You may not combine this option with <code>--check-sets</code>. </dd>
+<p> Use the <code>--list</code> option to show the list of available checkers.</p>
+<dt><code>--check-sets</code> &lt;set[,set1,set2,&#8230;,setN]&gt;</dt>
+<dd> Run the checker programs belonging to the specified set(s) only. You may not combine this option with <code>--check</code>. </dd>
+<p> Use the <code>--list-sets</code> option to see the list of available check sets and programs.</p>
+<dt><code>--exclude</code> &lt;prog[,prog1,prog2,&#8230;,progN]&gt;</dt>
 <dd> Do <code>NOT</code> run the specified checker program(s).</dd>
-<dt><code>&#8211;extra</code> &lt;prog[,prog1,prog2,&#8230;,progN]&gt;</dt>
+<dt><code>--extra</code> &lt;prog[,prog1,prog2,&#8230;,progN]&gt;</dt>
 <dd> Add the specified &#8220;extra&#8221; program(s) to the list of checkers to run. Use the &#8211;list option to show the list of available &#8220;extra&#8221; checkers; they will be marked with the tag [EXTRA] by the checker description line.</dd>
-<dt><code>&#8211;types</code> &lt;type[,type1,type2,&#8230;,typeN]&gt;</dt>
+<dt><code>--types</code> &lt;type[,type1,type2,&#8230;,typeN]&gt;</dt>
 <dd> Check the specified file type(s) only.</dd>
-<dt><code>&#8211;exclude-types</code> &lt;type[,type1,type2,&#8230;,typeN]&gt;</dt>
+<dt><code>--exclude-types</code> &lt;type[,type1,type2,&#8230;,typeN]&gt;</dt>
 <dd> Do NOT check the specified file type(s).</dd>
-<dt><code>&#8211;export</code> &lt;text|textlist|textedit|xml&gt;</dt>
+<dt><code>--export</code> &lt;text|textlist|textedit|xml&gt;</dt>
 <dd> Output in one of the following formats:<br/>
-&nbsp;<wbr>&nbsp;<wbr>text&nbsp;<wbr>(default)<br/>
-&nbsp;<wbr>&nbsp;<wbr>textlist -&gt;&nbsp;<wbr>plain old text, 1 offending file-per-line<br/>
-&nbsp;<wbr>&nbsp;<wbr>textedit -&gt;&nbsp;<wbr>text formatted for IDEs, 1 issue-per-line&nbsp;<wbr>(file:line:issue)<br/>
-&nbsp;<wbr>&nbsp;<wbr>xml -&gt;&nbsp;<wbr>XML&nbsp;<wbr>formatted</dd>
-<dt><code>&#8211;title</code></dt>
+&nbsp;&nbsp;text&nbsp;(default)<br/>
+&nbsp;&nbsp;textlist -&gt;&nbsp;plain old text, 1 offending file-per-line<br/>
+&nbsp;&nbsp;textedit -&gt;&nbsp;text formatted for IDEs, 1 issue-per-line&nbsp;(file:line:issue)<br/>
+&nbsp;&nbsp;xml -&gt;&nbsp;XML&nbsp;formatted</dd>
+<dt><code>--title</code></dt>
 <dd> Give the output report a project title.</dd>
-<dt><code>&#8211;cms</code></dt>
+<dt><code>--cms</code></dt>
 <dd> An acronym for &#8220;component/module/subdir&#8221;. Used to write the breadcrumbs line in the XML output. Must be a slash-delimited triple containing the component, module, and subdir which is being scanned.</dd>
-<dt><code>&#8211;brief</code></dt>
+<dt><code>--brief</code></dt>
 <dd> Only print the output for checkers that have at least 1 issue.</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Suppress all output messages.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Print the offending content for each file processed</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> KRAZY_PLUGIN_PATH &#8211; this is a colon-separated list of paths which is searched when locating plugins. By default, plugins are searched for in the path <i></i>$TOP<i>/lib/krazy2/krazy-plugins:krazy-plugins</i>. </p>
@@ -81,7 +81,7 @@ description: "krazy2all – Sanity checks KDE source code."
 <h2>EXIT STATUS</h2>
 <p> In normal operation, krazy2all exits with a status 0. </p>
 <p> If a command line option was incorrectly provided, krazy2all exits with status=1. </p>
-<p> If krazy2all was envoked with the <code>&#8211;help</code>, <code>&#8211;version</code> <code>&#8211;list</code> or <code>&#8211;list-types</code> options it will exit with status=0.</p>
+<p> If krazy2all was envoked with the <code>--help</code>, <code>--version</code> <code>--list</code> or <code>--list-types</code> options it will exit with status=0.</p>
 <h2>COPYRIGHT</h2>
 <p> Copyright (c) 2005-2010 by Allen Winter &lt;winter [at] kde.org&gt; </p>
 <p> This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. </p>

@@ -16,110 +16,110 @@ description: "epydoc – generate API documentation from Python docstrings"
 <p> <code>epydoc</code></p>
 <dd>generates API documentation for Python modules and packages, based on their docstrings. A lightweight markup language called <code>epytext</code> can be used to format docstrings, and to add information about specific fields, such as parameters and instance variables. Epydoc also understands docstrings written in ReStructuredText, Javadoc, and plaintext. Currently, epydoc supports two basic output formats: HTML and LaTeX. </dd>
 <p> The HTML API documentation produced by <code>epydoc</code> consists of a set of HTML files, including: an API documentation page for each class and module; a syntax-highlighted source code page for each module; an identifier index page; a help page; and a frames-based table of contents. When appropriate, <code>epydoc</code> will also generate index pages for bugs, defined terms, and to-do items; a class hierarchy page; and a package hierarchy page. </p>
-<p> The LaTeX API documentation produced by <code>epydoc</code> consists of a main LaTeX file, and a LaTeX file for each module. If you use <code>&#8211;dvi</code>, <code>&#8211;ps</code>, or <code>&#8211;pdf ,</code> then <code>epydoc</code> will invoke external commands to convert the LaTeX output to the requested format. Note that the LaTeX files containing the documentation for individual modules can be included as chapters or sections of other LaTeX documents, using the LaTeX <code>\include</code> command. If you wish to include individual classes in other LaTeX documents, then use the <code>&#8211;separate-classes</code> option to produce a separate LaTeX file for each class. </p>
-<p> <code>epydoc</code> can also be used to check the completeness of the API documentation. By default, it checks that every public package, module, class, method, and function has a docstring description. The <code>&#8211;tests</code> option can be used to specify additional tests to perform. </p>
+<p> The LaTeX API documentation produced by <code>epydoc</code> consists of a main LaTeX file, and a LaTeX file for each module. If you use <code>--dvi</code>, <code>--ps</code>, or <code>--pdf ,</code> then <code>epydoc</code> will invoke external commands to convert the LaTeX output to the requested format. Note that the LaTeX files containing the documentation for individual modules can be included as chapters or sections of other LaTeX documents, using the LaTeX <code>\include</code> command. If you wish to include individual classes in other LaTeX documents, then use the <code>--separate-classes</code> option to produce a separate LaTeX file for each class. </p>
+<p> <code>epydoc</code> can also be used to check the completeness of the API documentation. By default, it checks that every public package, module, class, method, and function has a docstring description. The <code>--tests</code> option can be used to specify additional tests to perform. </p>
 <h2>OPTIONS</h2>
 <p> Epydoc&#8217;s options are divided into six categories: basic options, actions, generation options, output options, graph options, and return value options. </p>
 <p> <code>BASIC OPTIONS</code></p>
 <dl>
 <dl>
 <dt><i>names</i>&#8230;</dt>
-<dd> The list of objects that should be documented. Objects can be specified using Python dotted names (such as <code>os.path</code>), filenames (such as <code>epydoc/epytext.py</code>), or directory names (such as <code>epydoc/</code>). Directory names specify packages, and are expanded to include all sub-modules and sub-packages. If you wish to exclude certain sub-modules or sub-packages, use the <code>&#8211;exclude</code> option (described below).</dd>
-<dt><code>&#8211;config </code><i>file</i></dt>
+<dd> The list of objects that should be documented. Objects can be specified using Python dotted names (such as <code>os.path</code>), filenames (such as <code>epydoc/epytext.py</code>), or directory names (such as <code>epydoc/</code>). Directory names specify packages, and are expanded to include all sub-modules and sub-packages. If you wish to exclude certain sub-modules or sub-packages, use the <code>--exclude</code> option (described below).</dd>
+<dt><code>--config </code><i>file</i></dt>
 <dd> A configuration file, specifying additional <code>options</code>and/or<code>names</code>. This option may be repeated.</dd>
-<dt><code>&#8211;q, &#8211;quiet, &#8211;v, &#8211;verbose</code></dt>
+<dt><code>--q, --quiet, --v, --verbose</code></dt>
 <dd> Produce quite (or verbose) output. If used multiple times, this option produces successively more quiet (or verbose) output.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Show full tracebacks for internal errors.</dd>
-<dt><code>&#8211;simple-term</code></dt>
+<dt><code>--simple-term</code></dt>
 <dd> Do not try to use color or cursor control when displaying the progress bar, warnings, or errors.</dd></dl>
 </dl>
 <p> <code>ACTIONS</code></p>
 <dl>
 <dl>
-<dt><code>&#8211;html</code></dt>
+<dt><code>--html</code></dt>
 <dd> Write HTML output. <code>[default]</code></dd>
-<dt><code>&#8211;latex</code></dt>
+<dt><code>--latex</code></dt>
 <dd> Write LaTeX output.</dd>
-<dt><code>&#8211;dvi</code></dt>
+<dt><code>--dvi</code></dt>
 <dd> Write DVI output.</dd>
-<dt><code>&#8211;ps</code></dt>
+<dt><code>--ps</code></dt>
 <dd> Write Postscript output.</dd>
-<dt><code>&#8211;pdf</code></dt>
+<dt><code>--pdf</code></dt>
 <dd> Write Adobe Acrobat (pdf) output.</dd>
-<dt><code>&#8211;check</code></dt>
+<dt><code>--check</code></dt>
 <dd> Perform completeness checks on the documentation.</dd>
-<dt><code>&#8211;pickle</code></dt>
+<dt><code>--pickle</code></dt>
 <dd> Write the documentation to a pickle file.</dd></dl>
 </dl>
 <p> <code>GENERATION OPTIONS</code></p>
 <dl>
 <dl>
-<dt><code>&#8211;docformat </code><i>format</i></dt>
-<dd> Set the default value for <code>__docformat__</code> to <i>format</i>. <code>__docformat__</code> is a module variable that specifies the markup language for the docstrings in a module. Its value consists of the name of a markup language, optionally followed by a language code (such as <code>en</code> for English). For a list of the markup languages currently recognized by epydoc, run <code>epydoc &#8211;help docformat</code>.</dd>
-<dt><code>&#8211;parse-only</code></dt>
+<dt><code>--docformat </code><i>format</i></dt>
+<dd> Set the default value for <code>__docformat__</code> to <i>format</i>. <code>__docformat__</code> is a module variable that specifies the markup language for the docstrings in a module. Its value consists of the name of a markup language, optionally followed by a language code (such as <code>en</code> for English). For a list of the markup languages currently recognized by epydoc, run <code>epydoc --help docformat</code>.</dd>
+<dt><code>--parse-only</code></dt>
 <dd> Gather all information about the documented objects by parsing the relevant Python source code; in particular, do <i>not</i> use introspection to gather information about the documented objects. This option should be used when epydoc is run on untrusted code; or on code that can not be introspected because of missing dependencies, or because importing it would cause undesired side-effects.</dd>
-<dt><code>&#8211;introspect-only</code></dt>
+<dt><code>--introspect-only</code></dt>
 <dd> Gather all information about the documented objects by introspection; in particular, do <i>not</i> gather information by parsing the object&#8217;s Python source code.</dd>
-<dt><code>&#8211;exclude </code><i>PATTERN</i></dt>
+<dt><code>--exclude </code><i>PATTERN</i></dt>
 <dd> Do not document any object whose name matches the given regular expression pattern.</dd>
-<dt><code>&#8211;exclude-introspect </code><i>PATTERN</i></dt>
+<dt><code>--exclude-introspect </code><i>PATTERN</i></dt>
 <dd> Do not use introspection to gather information about any object whose name matches the given regular expression.</dd>
-<dt><code>&#8211;exclude-parse </code><i>PATTERN</i></dt>
+<dt><code>--exclude-parse </code><i>PATTERN</i></dt>
 <dd> Do not use Python source code parsing to gather information about any object whose name matches the given regular expression.</dd>
-<dt><code>&#8211;inheritance </code><i>format</i></dt>
+<dt><code>--inheritance </code><i>format</i></dt>
 <dd> The format that should be used to display inherited methods, variables, and properties in the generated &quot;summary&quot; tables. If <i>format</i> is &quot;grouped,&quot; then inherited objects are gathered into groups, based on which class that they are inherited from. If <i>format</i> is &quot;listed,&quot; then inherited objects are listed in a short list at the end of the summary table. If <i>format</i> is &quot;included,&quot; then inherited objects are mixed in with non-inherited objects. The default format for HTML output is &quot;grouped.&quot;</dd>
-<dt><code>&#8211;show-private, &#8211;no-private</code></dt>
+<dt><code>--show-private, --no-private</code></dt>
 <dd> These options control whether documentation is generated for private objects. By default, the generated documentation includes private objects, and users can choose whether to view private objects or not, by clicking on &quot;show private&quot; and &quot;hide private&quot; links. But if you want to discourage users from directly accessing private objects, then you may prefer not to generate documentation for private objects.</dd>
-<dt><code>&#8211;show-imports, &#8211;no-imports</code></dt>
+<dt><code>--show-imports, --no-imports</code></dt>
 <dd> These options control whether module imports are included in the generated documentation. By default, imports are not included.</dd>
-<dt><code>&#8211;show-sourcecode, &#8211;no-sourcecode</code></dt>
+<dt><code>--show-sourcecode, --no-sourcecode</code></dt>
 <dd> These options control whether or not epydoc should generate syntax-highlighted pages containing the souce code of each module in the HTML output. By default, the sourcecode pages are generated.</dd>
-<dt><code>&#8211;include-log</code></dt>
+<dt><code>--include-log</code></dt>
 <dd> Generate an HTML page <code>epydoc-log.html</code> containing all error and warning messages that are generated by epydoc, and include it in the generated output.</dd></dl>
 </dl>
 <p> <code>OUTPUT OPTIONS</code></p>
 <dl>
 <dl>
-<dt><code>-o </code><i>dir</i><code>, &#8211;output </code><i>dir</i></dt>
+<dt><code>-o </code><i>dir</i><code>, --output </code><i>dir</i></dt>
 <dd> The output directory. If <code>dir</code> does not exist, then it will be created. If no output directory is specified, then the action name (e.g., <code>html</code> or <code>pdf</code>). <code>html</code></dd>
-<dt><code>-c </code><i>sheet</i><code>, &#8211;css </code><i>sheet</i></dt>
-<dd> CSS stylesheet for HTML output files. If <i>sheet</i> is a file, then the stylesheet is copied from that file; otherwise, <i>sheet</i> is taken to be the name of a built-in stylesheet. For a list of the built-in stylesheets, run <code>epydoc &#8211;help css</code>. If a CSS stylesheet is not specified, then the default stylesheet is used.</dd>
-<dt><code>-n </code><i>name</i><code>, &#8211;name </code><i>name</i></dt>
+<dt><code>-c </code><i>sheet</i><code>, --css </code><i>sheet</i></dt>
+<dd> CSS stylesheet for HTML output files. If <i>sheet</i> is a file, then the stylesheet is copied from that file; otherwise, <i>sheet</i> is taken to be the name of a built-in stylesheet. For a list of the built-in stylesheets, run <code>epydoc --help css</code>. If a CSS stylesheet is not specified, then the default stylesheet is used.</dd>
+<dt><code>-n </code><i>name</i><code>, --name </code><i>name</i></dt>
 <dd> The name of the project whose documentation is being generated.</dd>
-<dt><code>-u </code><i>url</i><code>, &#8211;url </code><i>url</i></dt>
+<dt><code>-u </code><i>url</i><code>, --url </code><i>url</i></dt>
 <dd> The URL of the project&#8217;s homepage.</dd>
-<dt><code>&#8211;navlink </code><i>html</i></dt>
-<dd> HTML code for the homepage link on the HTML navigation bar. If this HTML code contains any hyperlinks (<code>&lt;a href=&#8230;&gt;</code>), then it will be inserted verbatim. If it does not contain any hyperlinks, and a project url is specified (with <code>&#8211;url</code>), then a hyperlink to the specified URL is added to the link.</dd>
-<dt><code>&#8211;help-file </code><i>file</i></dt>
+<dt><code>--navlink </code><i>html</i></dt>
+<dd> HTML code for the homepage link on the HTML navigation bar. If this HTML code contains any hyperlinks (<code>&lt;a href=&#8230;&gt;</code>), then it will be inserted verbatim. If it does not contain any hyperlinks, and a project url is specified (with <code>--url</code>), then a hyperlink to the specified URL is added to the link.</dd>
+<dt><code>--help-file </code><i>file</i></dt>
 <dd> An alternate help file. <code>file</code> should contain the body of an HTML file &#8212; navigation bars will be added to it.</dd>
-<dt><code>&#8211;show-frames, &#8211;no-frames</code></dt>
+<dt><code>--show-frames, --no-frames</code></dt>
 <dd> These options control whether HMTL output will include a frames-base table of contents page. By default, the frames-based table of contents is included.</dd>
-<dt><code>&#8211;separate-classes</code></dt>
+<dt><code>--separate-classes</code></dt>
 <dd> In the LaTeX output, describe each class in a separate section of the documentation, instead of including them in the documentation for their modules. This creates a separate LaTeX file for each class, so it can also be useful if you want to include the documentation for one or two classes as sections of your own LaTeX document.</dd></dl>
 </dl>
 <p> <code>GRAPH OPTIONS</code></p>
 <dl>
 <dl>
-<dt><code>&#8211;graph </code><i>graphtype</i></dt>
-<dd> Include graphs of type <code>graphtype</code> in the generated output. Graphs are generated using the Graphviz dot executable. If this executable is not on the path, then use <code>&#8211;dotpath</code> to specify its location. This option may be repeated to include multiple graph types in the output. <code>graphtype</code> should be one of: <code>all</code>, <code>classtree</code>, <code>callgraph</code>, or <code>umlclasstree</code>.</dd>
-<dt><code>&#8211;dotpath </code><i>path</i></dt>
+<dt><code>--graph </code><i>graphtype</i></dt>
+<dd> Include graphs of type <code>graphtype</code> in the generated output. Graphs are generated using the Graphviz dot executable. If this executable is not on the path, then use <code>--dotpath</code> to specify its location. This option may be repeated to include multiple graph types in the output. <code>graphtype</code> should be one of: <code>all</code>, <code>classtree</code>, <code>callgraph</code>, or <code>umlclasstree</code>.</dd>
+<dt><code>--dotpath </code><i>path</i></dt>
 <dd> The path to the Graphviz <code>dot</code> executable.</dd>
-<dt><code>&#8211;graph-font </code><i>font</i></dt>
+<dt><code>--graph-font </code><i>font</i></dt>
 <dd> The name of the font used to generate Graphviz graphs. (e.g., helvetica or times).</dd>
-<dt><code>&#8211;graph-font-size </code><i>size</i></dt>
+<dt><code>--graph-font-size </code><i>size</i></dt>
 <dd> The size of the font used to generate Graphviz graphs, in points.</dd>
-<dt><code>&#8211;pstat </code><i>file</i></dt>
+<dt><code>--pstat </code><i>file</i></dt>
 <dd> A pstat output file, to be used in generating call graphs.</dd></dl>
 </dl>
 <p> <code>RETURN VALUE OPTIONS</code></p>
 <dl>
 <dl>
-<dt><code>&#8211;fail-on-error</code></dt>
+<dt><code>--fail-on-error</code></dt>
 <dd> Return a non-zero exit status, indicating failure, if any errors are encountered.</dd>
-<dt><code>&#8211;fail-on-warning</code></dt>
+<dt><code>--fail-on-warning</code></dt>
 <dd> Return a non-zero exit status, indicating failure, if any errors or warnings are encountered (not including docstring warnings).</dd>
-<dt><code>&#8211;fail-on-docstring-warning</code></dt>
+<dt><code>--fail-on-docstring-warning</code></dt>
 <dd> Return a non-zero exit status, indicating failure, if any errors or warnings are encountered (including docstring warnings).</dd></dl>
 </dl>
 <h2>HTML FILES</h2>
@@ -128,7 +128,7 @@ description: "epydoc – generate API documentation from Python docstrings"
 <dl>
 <dl>
 <dt><code>index.html</code></dt>
-<dd> The standard entry point for the documentation. Normally, <code>index.html</code> is a copy of the frames file (<code>frames.html</code>). But if the <code>&#8211;no-frames</code> option is used, then <code>index.html</code> is a copy of the API documentation home page, which is normally the documentation page for the top-level package or module (or the trees page if there is no top-level package or module).</dd>
+<dd> The standard entry point for the documentation. Normally, <code>index.html</code> is a copy of the frames file (<code>frames.html</code>). But if the <code>--no-frames</code> option is used, then <code>index.html</code> is a copy of the API documentation home page, which is normally the documentation page for the top-level package or module (or the trees page if there is no top-level package or module).</dd>
 <dt><i>module</i><code>-module.html</code></dt>
 <dd> The API documentation for a module. <i>module</i> is the complete dotted name of the module, such as <code>sys</code> or <code>epydoc.epytext</code>.</dd>
 <dt><i>class</i><code>-class.html</code></dt>
@@ -189,23 +189,22 @@ description: "epydoc – generate API documentation from Python docstrings"
 <dl>
 <dl>
 <dt><code>api.pdf</code></dt>
-<dd> An Adobe Acrobat (pdf) file containing the complete API documentation. This file is only generated if you use the <code>&#8211;pdf</code> option.</dd>
+<dd> An Adobe Acrobat (pdf) file containing the complete API documentation. This file is only generated if you use the <code>--pdf</code> option.</dd>
 <dt><code>api.tex</code></dt>
 <dd> The top-level LaTeX file. This file imports the other LaTeX files, to create a single unified document.</dd>
 <dt><code>api.dvi</code></dt>
-<dd> A dvi file containing the complete API documentation. This file is only generated if you use the <code>&#8211;dvi</code> option, the <code>&#8211;ps</code> option, or the <code>&#8211;pdf</code> option.</dd>
+<dd> A dvi file containing the complete API documentation. This file is only generated if you use the <code>--dvi</code> option, the <code>--ps</code> option, or the <code>--pdf</code> option.</dd>
 <dt><code>api.ps</code></dt>
-<dd> A postscript file containing the complete API documentation. This file is only generated if you use the <code>&#8211;ps</code> option or the <code>&#8211;pdf</code> option.</dd>
+<dd> A postscript file containing the complete API documentation. This file is only generated if you use the <code>--ps</code> option or the <code>--pdf</code> option.</dd>
 <dt><i>module</i><code>-module.tex</code></dt>
 <dd> The API documentation for a module. <i>module</i> is the complete dotted name of the module, such as <code>sys or</code> <code>epydoc.epytext</code>.</dd>
 <dt><i>class</i><code>-class.tex</code></dt>
-<dd> The API documentation for a class, exception, or type. <i>class</i> is the complete dotted name of the class, such as <code>epydoc.epytext.Token</code> or array.ArrayType. These class documentation files are only created if the <code>&#8211;separate-classes</code> option is used; otherwise, the documentation for each class is included in its module&#8217;s documentation file.</dd></dl>
+<dd> The API documentation for a class, exception, or type. <i>class</i> is the complete dotted name of the class, such as <code>epydoc.epytext.Token</code> or array.ArrayType. These class documentation files are only created if the <code>--separate-classes</code> option is used; otherwise, the documentation for each class is included in its module&#8217;s documentation file.</dd></dl>
 </dl>
 <h2>DIAGNOSTICS</h2>
 <p> <code>EPYTEXT MARKUP WARNING MESSAGES</code></p>
 <dl>
-<dt>
-</dt><dd> Epytext errors are caused by epytext docstrings that contain invalid markup. Whenever an epytext error is detected, the docstring in question is treated as a plaintext docstring. Epydoc can generate the following epytext errors:</dd>
+<dd> Epytext errors are caused by epytext docstrings that contain invalid markup. Whenever an epytext error is detected, the docstring in question is treated as a plaintext docstring. Epydoc can generate the following epytext errors:</dd>
 <dl>
 <dt><code>Bad link target.</code></dt>
 <dd> The target specified for an inline link contruction (<code>L{&#8230;}</code>) is not well-formed. Link targets must be valid python identifiers.</dd>
@@ -242,8 +241,7 @@ description: "epydoc – generate API documentation from Python docstrings"
 </dl>
 <p> <code>FIELD WARNINGS</code></p>
 <dl>
-<dt>
-</dt><dd> Field warnings are caused by docstrings containing invalid fields. The contents of the invalid field are generally ignored. Epydoc can generate the following field warnings:</dd>
+<dd> Field warnings are caused by docstrings containing invalid fields. The contents of the invalid field are generally ignored. Epydoc can generate the following field warnings:</dd>
 <dl>
 <dt><code>@param for unknown parameter </code><i>param</i><code>.</code></dt>
 <dd> A @param field was used to specify the type for a parameter that is not included in the function&#8217;s signature. This is typically caused by a typo in the parameter name.</dd>
@@ -264,7 +262,7 @@ description: "epydoc – generate API documentation from Python docstrings"
 <dl>
 <dt><code>epydoc -n </code>epydoc<code> -u </code><a rel="nofollow" href="http://epydoc.sf.net">http://epydoc.sf.net</a> epydoc/</dt>
 <dd> Generate the HTML API documentation for the epydoc package and all of its submodules, and write the output to the <code>html</code> directory. In the headers and footers, use <code>epydoc</code> as the project name, and <code><a rel="nofollow" href="http://epydoc.sf.net">http://epydoc.sf.net</a></code> as the project URL.</dd>
-<dt><code>epydoc &#8211;pdf -n </code>epydoc<code> epydoc/</code></dt>
+<dt><code>epydoc --pdf -n </code>epydoc<code> epydoc/</code></dt>
 <dd> Generate the LaTeX API documentation for the epydoc package and all of its submodules, and write the output to the <code>latex</code> directory.</dd></dl>
 <h2>EXIT STATUS</h2>
 <dl>
@@ -273,7 +271,7 @@ description: "epydoc – generate API documentation from Python docstrings"
 <dt><code>1</code></dt>
 <dd> Usage error.</dd>
 <dt><code>2</code></dt>
-<dd> Epydoc generated an error or warning, and one of the options <code>&#8211;fail-on-error</code><i>,</i> <code>&#8211;fail-on-warning</code><i>, or</i> <code>&#8211;fail-on-docstring-warning</code> was specified.</dd>
+<dd> Epydoc generated an error or warning, and one of the options <code>--fail-on-error</code><i>,</i> <code>--fail-on-warning</code><i>, or</i> <code>--fail-on-docstring-warning</code> was specified.</dd>
 <dt><code>other</code></dt>
 <dd> Internal error (Python exception).</dd></dl>
 <h2>AUTHOR</h2>

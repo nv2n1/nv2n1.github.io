@@ -14,8 +14,7 @@ description: "cjdns-online — check whether cjdns tunnel devices are available"
 <h2>DESCRIPTION</h2>
 <p> Cjdns-online waits for cjdns to make its tunnel device available so that services that listen on the cjdns IP can start. If you have configured services to listen on the cjdns IP, then you can use:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 systemctl enable cjdns-wait-online
 </pre>
@@ -24,15 +23,15 @@ systemctl enable cjdns-wait-online
 <h2>OPTIONS</h2>
 <dl>
 <dt>&bull;</dt>
-<dd> <code>-t</code>, <code>&#8211;timeout</code> &lt;timeout_value&gt;:<tt>&nbsp;<wbr></tt><br/>
+<dd> <code>-t</code>, <code>--timeout</code> &lt;timeout_value&gt;:<tt>&nbsp;</tt><br/>
  time to wait in seconds, default 30</dd>
 <dt>&bull;</dt>
-<dd> <code>-x</code>, <code>&#8211;exit</code>:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><br/>
+<dd> <code>-x</code>, <code>--exit</code>:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><br/>
  Exit immediately if cjdns is not online</dd>
 <dt>&bull;</dt>
-<dd> <code>-q</code>, <code>&#8211;quiet</code>: Don&#8217;t print anything</dd>
+<dd> <code>-q</code>, <code>--quiet</code>: Don&#8217;t print anything</dd>
 <dt>&bull;</dt>
-<dd> <code>-s</code>, <code>&#8211;wait-for-startup</code>: Wait for full startup instead of just tun dev. This is not implemented.</dd>
+<dd> <code>-s</code>, <code>--wait-for-startup</code>: Wait for full startup instead of just tun dev. This is not implemented.</dd>
 </dl>
 <h2 class="name">NAME</h2>
 <p> <code>cjdns-online</code> &#8212; check whether cjdns tunnel devices are available </p>
@@ -41,8 +40,7 @@ systemctl enable cjdns-wait-online
 <h2>DESCRIPTION</h2>
 <p> Cjdns-online waits for cjdns to make its tunnel device available so that services that listen on the cjdns IP can start. If you have configured services to listen on the cjdns IP, then you can use:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 systemctl enable cjdns-wait-online
 </pre>
@@ -51,13 +49,13 @@ systemctl enable cjdns-wait-online
 <h2>OPTIONS</h2>
 <dl>
 <dt>&bull;</dt>
-<dd> <code>-t</code>, <code>&#8211;timeout</code> &lt;timeout_value&gt;:<tt>&nbsp;<wbr></tt><br/>
+<dd> <code>-t</code>, <code>--timeout</code> &lt;timeout_value&gt;:<tt>&nbsp;</tt><br/>
  time to wait in seconds, default 30</dd>
 <dt>&bull;</dt>
-<dd> <code>-x</code>, <code>&#8211;exit</code>:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><br/>
+<dd> <code>-x</code>, <code>--exit</code>:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><br/>
  Exit immediately if cjdns is not online</dd>
 <dt>&bull;</dt>
-<dd> <code>-q</code>, <code>&#8211;quiet</code>: Don&#8217;t print anything</dd>
+<dd> <code>-q</code>, <code>--quiet</code>: Don&#8217;t print anything</dd>
 <dt>&bull;</dt>
-<dd> <code>-s</code>, <code>&#8211;wait-for-startup</code>: Wait for full startup instead of just tun dev. This is not implemented.</dd>
+<dd> <code>-s</code>, <code>--wait-for-startup</code>: Wait for full startup instead of just tun dev. This is not implemented.</dd>
 </dl>

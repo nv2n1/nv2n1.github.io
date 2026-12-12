@@ -4,6 +4,7 @@ name: "disk_flush_events"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-disk_flush_events/"
+description: "disk_flush_events - schedule immediate event checking and flushing"
 ---
 
 disk_flush_events - schedule immediate event checking and flushing
@@ -15,7 +16,7 @@ disk_flush_events - schedule immediate event checking and flushing
 <h2>Arguments</h2>
 
 <i>disk</i>
-<dl><dd></dd><dd>disk to check and flush events for</dd></dl>
+<dl><dd>disk to check and flush events for</dd></dl>
  
 
  <i>mask</i>

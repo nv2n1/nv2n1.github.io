@@ -25,7 +25,7 @@ description: "dpftrf.f –"
  A = L * L**T, if UPLO = 'L',
  where U is an upper triangular matrix and L is lower triangular.
  This is the block version of the algorithm, calling Level 3 BLAS.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>TRANSR</i> </dd>
@@ -61,7 +61,7 @@ description: "dpftrf.f –"
  &gt; 0: if INFO = i, the leading minor of order i is not
  positive definite, and the factorization could not be
  completed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -133,7 +133,7 @@ description: "dpftrf.f –"
  02 12 22 00 01 00 10 20 30 40 50
  03 13 23 33 11 33 11 21 31 41 51
  04 14 24 34 44 43 44 22 32 42 52</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 199 of file dpftrf.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

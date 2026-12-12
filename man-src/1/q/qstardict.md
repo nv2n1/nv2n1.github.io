@@ -23,12 +23,12 @@ But reformatting and expanding takes additional CPU time. If the translation ref
 </pre>
 <h2>DICTIONARIES</h2>
 <p> Dictionaries for StarDict plugin are in <code>StarDict</code> format and by default must be placed into /usr/share/stardict/dic or ~/.stardict/dic directories. A dictionary must consist of three files: </p>
-<p>&nbsp;<wbr>&#8211; .dict[.dz]&nbsp;<wbr>file &#8211; main dictionary file<br/>
-&nbsp;<wbr>&#8211; .idx &#8211; index file<br/>
-&nbsp;<wbr>&#8211; .ifo &#8211; description file </p>
+<p>&nbsp;&#8211; .dict[.dz]&nbsp;file &#8211; main dictionary file<br/>
+&nbsp;&#8211; .idx &#8211; index file<br/>
+&nbsp;&#8211; .ifo &#8211; description file </p>
 <p> These files must be placed together in one directory.</p>
 <h2>PRONOUNCING PROGRAMS</h2>
-<p> QStarDict can pronounce words using external program when popup window is shown. You must set a voice program to pronounce text from stdin. By default this is <code>festival</code> with <code>&#8211;tts</code> option.</p>
+<p> QStarDict can pronounce words using external program when popup window is shown. You must set a voice program to pronounce text from stdin. By default this is <code>festival</code> with <code>--tts</code> option.</p>
 <h2>D-BUS</h2>
 <p> QStarDict supports D-Bus message bus. List of available methods: </p>
 <p> <code>void org.qstardict.dbus.showPopup(QString text</code><i>)</i><br/>
@@ -42,15 +42,15 @@ But reformatting and expanding takes additional CPU time. If the translation ref
 <p> <code>readwrite int org.qstardict.dbus.mainWindowVisible</code> </p>
 <p> You can call these methods from your applications or by using the <code>qdbus</code> program. This command </p>
 <pre>
-qdbus org.qstardict.dbus&nbsp;<wbr>/qstardict org.qstardict.dbus.showPopup&nbsp;<wbr>&quot;text&quot;
+qdbus org.qstardict.dbus&nbsp;/qstardict org.qstardict.dbus.showPopup&nbsp;&quot;text&quot;
 will show a QStarDict popup window with a translation of the &quot;text&quot;.
 If you want to show/hide QStarDict window using keyboard shortcuts you must bind the following command to a shortcut:
-qdbus org.qstardict.dbus&nbsp;<wbr>/qstardict org.freedesktop.DBus.Properties.Set&nbsp;<wbr>\
-<br>
-org.qstardict.dbus mainWindowVisible&nbsp;<wbr>\
-<br>
-$(( ! $(qdbus org.qstardict.dbus&nbsp;<wbr>/qstardict&nbsp;<wbr>\
-<br>
+qdbus org.qstardict.dbus&nbsp;/qstardict org.freedesktop.DBus.Properties.Set&nbsp;\
+<br/>
+org.qstardict.dbus mainWindowVisible&nbsp;\
+<br/>
+$(( ! $(qdbus org.qstardict.dbus&nbsp;/qstardict&nbsp;\
+<br/>
 org.freedesktop.DBus.Properties.Get org.qstardict.dbus mainWindowVisible)))
 </pre>
 <h2>HOMEPAGE</h2>

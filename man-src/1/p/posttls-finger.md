@@ -55,8 +55,7 @@ posttls - finger[options] [inet:] domain[:port][match...]
 <dd> File with PEM-encoded TLS client private key. This defaults to <i>certfile</i> if one is specified.</dd>
 <dt><code>-l </code><i>level</i> (default: <code>dane</code> or <code>secure</code>)</dt>
 <dd> The security level for the connection, default <code>dane</code> or <code>secure</code> depending on whether DNSSEC is available. For syntax and semantics, see the documentation of smtp_tls_security_level. When <code>dane</code> or <code>dane-only</code> is supported and selected, if no TLSA records are found, or all the records found are unusable, the <i>secure</i> level will be used instead. The <code>fingerprint</code> security level allows you to test certificate or public-key fingerprint matches before you deploy them in the policy table.</dd>
-<dt>
-</dt><dd> Note, since <code>posttls-finger</code> does not actually deliver any email, the <code>none</code>, <code>may</code> and <code>encrypt</code> security levels are not very useful. Since <code>may</code> and <code>encrypt</code> don&#8217;t require peer certificates, they will often negotiate anonymous TLS ciphersuites, so you won&#8217;t learn much about the remote SMTP server&#8217;s certificates at these levels if it also supports anonymous TLS (though you may learn that the server supports anonymous TLS).</dd>
+<dd> Note, since <code>posttls-finger</code> does not actually deliver any email, the <code>none</code>, <code>may</code> and <code>encrypt</code> security levels are not very useful. Since <code>may</code> and <code>encrypt</code> don&#8217;t require peer certificates, they will often negotiate anonymous TLS ciphersuites, so you won&#8217;t learn much about the remote SMTP server&#8217;s certificates at these levels if it also supports anonymous TLS (though you may learn that the server supports anonymous TLS).</dd>
 <dt><code>-L </code><i>logopts</i> (default: <code>routine,certmatch</code>)</dt>
 <dd> Fine-grained TLS logging options. To tune the TLS features logged during the TLS handshake, specify one or more of:</dd>
 <dl>
@@ -64,8 +63,7 @@ posttls - finger[options] [inet:] domain[:port][match...]
 <dt><code>0, none</code></dt>
 <dd> These yield no TLS logging; you&#8217;ll generally want more, but this is handy if you just want the trust chain:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ posttls-finger -cC -L none destination
 </pre>
@@ -95,8 +93,7 @@ $ posttls-finger -cC -L none destination
 <dt><code>verbose</code></dt>
 <dd> Enables verbose logging in the Postfix TLS driver; includes all of peercert..cache and more.</dd></dl>
 </dl>
-<dt>
-</dt><dd> The default is <code>routine,certmatch</code>. After a reconnect, <code>peercert</code>, <code>certmatch</code> and <code>verbose</code> are automatically disabled while <code>cache</code> and <code>summary</code> are enabled.</dd>
+<dd> The default is <code>routine,certmatch</code>. After a reconnect, <code>peercert</code>, <code>certmatch</code> and <code>verbose</code> are automatically disabled while <code>cache</code> and <code>summary</code> are enabled.</dd>
 <dt><code>-m </code><i>count</i> (default: <code>5</code>)</dt>
 <dd> When the <code>-r </code><i>delay</i> option is specified, the <code>-m</code> option determines the maximum number of reconnect attempts to use with a server behind a load balancer, to see whether connection caching is likely to be effective for this destination. Some MTAs don&#8217;t expose the underlying server identity in their EHLO response; with these servers there will never be more than 1 reconnection attempt.</dd>
 <dt><code>-M </code><i>insecure_mx_policy</i> (default: <code>dane</code>)</dt>

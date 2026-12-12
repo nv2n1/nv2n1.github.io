@@ -4,6 +4,7 @@ name: "stduniform_int_distributionreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stduniform_int_distributionreset/"
+description: "std::uniform_int_distribution<IntType>::reset - std::uniform_int_distribution<IntType>::reset"
 ---
 
 std::uniform_int_distribution&lt;IntType&gt;::reset - std::uniform_int_distribution&lt;IntType&gt;::reset

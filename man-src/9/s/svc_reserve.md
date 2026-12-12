@@ -4,6 +4,7 @@ name: "svc_reserve"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-svc_reserve/"
+description: "svc_reserve - change the space reserved for the reply to a request."
 ---
 
 svc_reserve - change the space reserved for the reply to a request.
@@ -15,7 +16,7 @@ svc_reserve - change the space reserved for the reply to a request.
 <h2>Arguments</h2>
 
 <i>rqstp</i>
-<dl><dd></dd><dd>The request in question</dd></dl>
+<dl><dd>The request in question</dd></dl>
  
 
  <i>space</i>

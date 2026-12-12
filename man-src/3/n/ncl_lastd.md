@@ -4,6 +4,7 @@ name: "ncl_lastd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_lastd/"
+description: "LASTD - Terminates a sequence of calls to draw a curve (a call to FRSTD followed by one or more calls to VECTD)."
 ---
 
 LASTD - Terminates a sequence of calls to draw a curve (a call to FRSTD followed by one or more calls to VECTD). 

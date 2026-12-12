@@ -10,12 +10,12 @@ description: "mtx-unicode – Checker for char-dat.lua"
 
 <p>&nbsp;mtx-unicode &#8211; Checker for char-dat.lua </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script unicode [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script unicode [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>Checker for char-dat.lua</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;whatever</code></dt>
+<dt><code>--whatever</code></dt>
 <dd> do whatever</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

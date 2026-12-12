@@ -34,13 +34,13 @@ description: "arc.conf – ARC configuration"
 <p> <a rel="nofollow" href="http://www.nordugrid.org/documents/arc-ce-sysadm-guide.pdf">http://www.nordugrid.org/documents/arc-ce-sysadm-guide.pdf</a> </p>
 <p> <code>ONLY ONE LRMS IS ALLOWED. MULTIPLE lrms ENTRIES WILL TRIGGER UNEXPECTED BEHAVIOUR.</code> </p>
 <p> <code>lrms</code> sets the type of the Local Resource Management System (queue system), and optionally &#8211; the default queue name, separated with a blank space: <code>lrmstype queue_name.</code> For <code>lrmstype,</code> the following systems are supported and can be chosen (one per server):<br/>
-fork&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; simple forking of jobs to the same node as the server<br/>
-sge&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>(Sun/Oracle)&nbsp;<wbr>Grid Engine<br/>
+fork&nbsp;&nbsp;&nbsp;&#8211; simple forking of jobs to the same node as the server<br/>
+sge&nbsp;&nbsp;&nbsp;&nbsp;&#8211;&nbsp;(Sun/Oracle)&nbsp;Grid Engine<br/>
 condor &#8211; Condor<br/>
-pbs&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; PBS<br/>
-lsf&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; LSF<br/>
-ll&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; LoadLeveler<br/>
-slurm&nbsp;<wbr>&nbsp;<wbr>&#8211; SLURM<br/>
+pbs&nbsp;&nbsp;&nbsp;&nbsp;&#8211; PBS<br/>
+lsf&nbsp;&nbsp;&nbsp;&nbsp;&#8211; LSF<br/>
+ll&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; LoadLeveler<br/>
+slurm&nbsp;&nbsp;&#8211; SLURM<br/>
 dgbridge &#8211; Desktop Grid<br/>
  PBS has many flavours, ARC currenly supports OpenPBS, PBSPro, ScalablePBS and Torque (the official name for ScalablePBS). There is no need to specify the flavour or the version number of the PBS, simply write &#8216;pbs&#8217;. Similarly, there is no need to specify (Sun/Oracle) Grid Engine versions and flavours. &quot;lrmstype&quot; MUST be set here, it is a MANDATORY parameter! </p>
 <p> The optional <code>queue</code> parameter specifies the default Grid queue of the LRMS. Jobs will be submitted to this queue if they do not specify queue name in job description. Queue name must match one of the [queue/queue_name] block labels, see below. </p>
@@ -175,23 +175,23 @@ dgbridge &#8211; Desktop Grid<br/>
  gridmap=&quot;/etc/grid-security/grid-mapfile&quot; </p>
 <dt><code>voms_processing</code></dt>
 <dd>voms_processing &#8211; Defines how to behave if errors in VOMS AC processing detected.<br/>
-&nbsp;<wbr>&nbsp;<wbr>relaxed &#8211; use everything that passed validation.<br/>
-&nbsp;<wbr>&nbsp;<wbr>standard &#8211; same as relaxed but fail if parsing errors took place and VOMS extension is marked as critical. This is the default.<br/>
-&nbsp;<wbr>&nbsp;<wbr>strict &#8211; fail if any parsing error was discovered.<br/>
-&nbsp;<wbr>&nbsp;<wbr>noerrors &#8211; fail if any parsing or validation error happened. This command can also be used in [grid-manager] and [gridftpd] blocks. </dd>
+&nbsp;&nbsp;relaxed &#8211; use everything that passed validation.<br/>
+&nbsp;&nbsp;standard &#8211; same as relaxed but fail if parsing errors took place and VOMS extension is marked as critical. This is the default.<br/>
+&nbsp;&nbsp;strict &#8211; fail if any parsing error was discovered.<br/>
+&nbsp;&nbsp;noerrors &#8211; fail if any parsing or validation error happened. This command can also be used in [grid-manager] and [gridftpd] blocks. </dd>
 <p> <i>Example:</i><br/>
  voms_processing=&quot;standard&quot; </p>
 <dt><code>voms_trust_chain </code></dt>
 <dd>voms_trust_chain &#8211; Define the DN chain that the host services trust when the VOMS AC from peer VOMS proxy certificate is parsed and validated. There can be multiple &quot;voms_trust_chain&quot; existing, each one corresponds to a VOMS server. This variable is similar to the information in *.lsc file, but with two differences:<br/>
-&nbsp;<wbr>1, You don&#8217;t need to create a&nbsp;<wbr>*.lsc file per VOMS server, but create a chain per VOMS server;<br/>
-&nbsp;<wbr>2, Regular expressions are supported when matching the DNs. </dd>
+&nbsp;1, You don&#8217;t need to create a&nbsp;*.lsc file per VOMS server, but create a chain per VOMS server;<br/>
+&nbsp;2, Regular expressions are supported when matching the DNs. </dd>
 <p> This variable is not limited to [common], but can be used in [grid-manager] and [gridftpd] blocks. This variable should be used together with voms_processing. This variable will overwrite the information in *.lsc if *.lsc exists. </p>
 <pre><i>Example:</i>
-<br>
+<br/>
 voms_trust_chain = &quot;/O=Grid/O=NorduGrid/CN=host/arthur.hep.lu.se&quot; &quot;/O=Grid/O=NorduGrid/CN=NorduGrid Certification Authority&quot;
-<br>
+<br/>
 voms_trust_chain = &quot;/O=Grid/O=NorduGrid/CN=host/emi-arc.eu&quot; &quot;/O=Grid/O=NorduGrid/CN=NorduGrid Certification Authority&quot;
-<br>
+<br/>
 voms_trust_chain = &quot;^/O=Grid/O=NorduGrid&quot;</pre>
 <dt><code>enable_perflog_reporting</code></dt>
 <dd>enable_perflog_reporting expert-debug-on/no &#8211; Switch on or off performance reporting. Default is no. Only switch on if you specifically need it, and are aware of the possible local root exploit due to permissive directory. </dd>
@@ -220,35 +220,35 @@ voms_trust_chain = &quot;^/O=Grid/O=NorduGrid&quot;</pre>
  file=&quot;/etc/grid-security/VOs/atlas-users&quot; </p>
 <dt><code>source</code></dt>
 <dd>source URL &#8211; the URL of the VO database which is assigned to this VO. The nordugridmap will use this URL to automatically generate and keep up-to-date userlist (mapfile) specified by the &#8216;file&#8217; attribute. URL is a multivalued attribute, several sources can be specified for the [vo] block and all the users from those sources will be merged into the same file. The source URLs are processed in the given order. Currently supported URL types are:<br/>
-http(s)://&nbsp;<wbr>&#8211; URL to plain text file. File should contain a list<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>of DNs with optional issuer certificate authority DN<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(see require_issuerdn):&nbsp;<wbr>&quot;user DN&quot;&nbsp;<wbr>[&quot;issuer DN&quot;]<br/>
-voms(s)://&nbsp;<wbr>&#8211; URL to VOMS-Admin interface<br/>
-nordugrid&nbsp;<wbr>&nbsp;<wbr>&#8211; add NorduGrid VO members<br/>
-ldap://&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; expect LDAP-schema formatted VO Group<br/>
-file://&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; local file&nbsp;<wbr>(stand-alone or dynamically generated by&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>nordugridmap). File should contain a list of DNs with<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>optional mapped unixid:&nbsp;<wbr>&quot;user DN&quot;&nbsp;<wbr>[mapped user ID]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Result of optional mapped unixid processing depend<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>on mapuser_processing option settings.<br/>
-vo://&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; reference to another&nbsp;<wbr>[vo]&nbsp;<wbr>configuration block&nbsp;<wbr><br/>
-edg-mkgridmap://&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; local configuration file used by edg-mkgridmap tool.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>nordugridmap will parse configuration from file and&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>process it as additional&nbsp;<wbr>[vo]&nbsp;<wbr>block that will be referred&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>authomatically in place URL specified. This allow&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>easy migration from edg-mkgridmap solution without&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>rewriting your previous configuration&nbsp;<wbr>(NOTE that rarely&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>used&nbsp;<wbr>&#8216;auth&#8217;&nbsp;<wbr>directive and&nbsp;<wbr>&#8216;AUTO&#8217;&nbsp;<wbr>mapping options are not&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>supported) </dd>
+http(s)://&nbsp;&#8211; URL to plain text file. File should contain a list<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of DNs with optional issuer certificate authority DN<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(see require_issuerdn):&nbsp;&quot;user DN&quot;&nbsp;[&quot;issuer DN&quot;]<br/>
+voms(s)://&nbsp;&#8211; URL to VOMS-Admin interface<br/>
+nordugrid&nbsp;&nbsp;&#8211; add NorduGrid VO members<br/>
+ldap://&nbsp;&nbsp;&nbsp;&nbsp;&#8211; expect LDAP-schema formatted VO Group<br/>
+file://&nbsp;&nbsp;&nbsp;&nbsp;&#8211; local file&nbsp;(stand-alone or dynamically generated by&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nordugridmap). File should contain a list of DNs with<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;optional mapped unixid:&nbsp;&quot;user DN&quot;&nbsp;[mapped user ID]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Result of optional mapped unixid processing depend<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;on mapuser_processing option settings.<br/>
+vo://&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; reference to another&nbsp;[vo]&nbsp;configuration block&nbsp;<br/>
+edg-mkgridmap://&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; local configuration file used by edg-mkgridmap tool.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nordugridmap will parse configuration from file and&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;process it as additional&nbsp;[vo]&nbsp;block that will be referred&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;authomatically in place URL specified. This allow&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;easy migration from edg-mkgridmap solution without&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rewriting your previous configuration&nbsp;(NOTE that rarely&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;used&nbsp;&#8216;auth&#8217;&nbsp;directive and&nbsp;&#8216;AUTO&#8217;&nbsp;mapping options are not&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;supported) </dd>
 <p> You can use either vo:// or file:// entries to specify dependencies between [vo] blocks, but using vo:// is a recommended way. For each separate source URL it is possible to override some parameters value. You can use the following syntax to perform this:<br/>
-source=&quot;URL&nbsp;<wbr>&lt;&nbsp;<wbr>parameter1=value1 parameter2=value2&quot; </p>
+source=&quot;URL&nbsp;&lt;&nbsp;parameter1=value1 parameter2=value2&quot; </p>
 <p> You can override the following parameters:<br/>
-mapped_unixid&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>for http(s),voms(s),ldap and file URLs<br/>
-cache_enable&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>for http(s),voms(s),ldap and file URLs<br/>
-voms_method&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>for voms(s)&nbsp;<wbr>URLs<br/>
-mapuser_processing&nbsp;<wbr>&nbsp;<wbr>for file URLs with mapped_unixid='&lt;unixid&gt;&#8217;&nbsp;<wbr>overrides<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(control mapped_unixid overriding behaviour for URL) </p>
+mapped_unixid&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for http(s),voms(s),ldap and file URLs<br/>
+cache_enable&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for http(s),voms(s),ldap and file URLs<br/>
+voms_method&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for voms(s)&nbsp;URLs<br/>
+mapuser_processing&nbsp;&nbsp;for file URLs with mapped_unixid='&lt;unixid&gt;&#8217;&nbsp;overrides<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(control mapped_unixid overriding behaviour for URL) </p>
 <p> <i>Example:</i><br/>
  source=&quot;<a href="vomss://voms.ndgf.org:8443/voms/nordugrid.org">vomss://voms.ndgf.org:8443/voms/nordugrid.org</a>&quot;<br/>
  source=&quot;<a href="vomss://lcg-voms.cern.ch:8443/voms/atlas?/atlas/Role=VO-Admin">vomss://lcg-voms.cern.ch:8443/voms/atlas?/atlas/Role=VO-Admin</a> &lt; mapped_unixid=atlasadmin&quot;<br/>
@@ -261,19 +261,19 @@ mapuser_processing&nbsp;<wbr>&nbsp;<wbr>for file URLs with mapped_unixid='&lt;un
 <dt><code>mapped_unixid</code></dt>
 <dd>mapped_unixid unixid &#8211; the local UNIXID which is used in the generated grid-mapfile by the nordugridmap utility. </dd>
 <p> If any of the sources have already provided mapping information (file:// or vo://) behaviour depends on &#8216;mapuser_processing&#8217; [nordugridmap] block configuration:<br/>
-mapuser_processing&nbsp;<wbr>=&nbsp;<wbr>&#8216;overwrite&#8217;: ignore already provided mapping and&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>apply mapped_unixid for all sources<br/>
-mapuser_processing&nbsp;<wbr>=&nbsp;<wbr>&#8216;keep&#8217;: apply mapped_unixid only for sources that<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>does not already has mapping information </p>
+mapuser_processing&nbsp;=&nbsp;&#8216;overwrite&#8217;: ignore already provided mapping and&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;apply mapped_unixid for all sources<br/>
+mapuser_processing&nbsp;=&nbsp;&#8216;keep&#8217;: apply mapped_unixid only for sources that<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;does not already has mapping information </p>
 <p> [vo] block can only have one UNIXID. If &#8216;mapped_unixid&#8217; is not specified behaviour depends on &#8216;allow_empty_unixid&#8217; [nordugridmap] block configuration value:<br/>
-allow_empty_unixid&nbsp;<wbr>=&nbsp;<wbr>&#8216;yes&#8217;: empty value will be used for mapped_unixid<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>which means that nordugridmap will generate only&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>the list of DNs without mapping&nbsp;<wbr>(consider using&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>mapuser_processing=&#8217;overwrite&#8217;&nbsp;<wbr>along with this&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>option or sources that does not provide previously<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>defined mapping information)<br/>
-allow_empty_unixid&nbsp;<wbr>=&nbsp;<wbr>&#8216;no&#8217;: skip users without mapping information&nbsp;<wbr>(if<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>no mapping information provided by sources) </p>
+allow_empty_unixid&nbsp;=&nbsp;&#8216;yes&#8217;: empty value will be used for mapped_unixid<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;which means that nordugridmap will generate only&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the list of DNs without mapping&nbsp;(consider using&nbsp;&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mapuser_processing=&#8217;overwrite&#8217;&nbsp;along with this&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;option or sources that does not provide previously<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;defined mapping information)<br/>
+allow_empty_unixid&nbsp;=&nbsp;&#8216;no&#8217;: skip users without mapping information&nbsp;(if<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no mapping information provided by sources) </p>
 <p> <i>Example:</i><br/>
  mapped_unixid=&quot;gridtest&quot; </p>
 <dt><code>voms_fqan_map</code></dt>
@@ -283,10 +283,10 @@ allow_empty_unixid&nbsp;<wbr>=&nbsp;<wbr>&#8216;no&#8217;: skip users without ma
  voms_fqan_map=&quot;/atlas/Role=production atlasprod&quot; </p>
 <dt><code>require_issuerdn</code></dt>
 <dd>require_issuerdn yes/no &#8211; another nordugridmap option. YES would map only those DNs obtained from the URLs which have the corresponding public CA packages installed. Default is &#8216;no&#8217;. Note, that some sources does not provide issuer information (like voms(s):// or file://). If this sources are used within [vo] block and require_issuerdn is set to &#8216;yes&#8217; behaviour depends on issuer_processing [nordugridmap] block configuration:<br/>
-issuer_processing&nbsp;<wbr>=&nbsp;<wbr>&#8216;relaxed&#8217;: check only those records that have issuer&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>information provided, allow other sources<br/>
-issuer_processing&nbsp;<wbr>=&nbsp;<wbr>&#8216;strict&#8217;: if issuer information was not found record&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>is filtered and will not be passed into mapfile </dd>
+issuer_processing&nbsp;=&nbsp;&#8216;relaxed&#8217;: check only those records that have issuer&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;information provided, allow other sources<br/>
+issuer_processing&nbsp;=&nbsp;&#8216;strict&#8217;: if issuer information was not found record&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;is filtered and will not be passed into mapfile </dd>
 <p> <i>Example:</i><br/>
  require_issuerdn=&quot;no&quot; </p>
 <dt><code>filter</code></dt>
@@ -325,8 +325,8 @@ issuer_processing&nbsp;<wbr>=&nbsp;<wbr>&#8216;strict&#8217;: if issuer informat
  group=&quot;local_admins&quot; </p>
 <dt><code>plugin</code></dt>
 <dd>plugin timeout path [argument &#8230;] &#8211; Run external executable or function from shared library. Rule is matched if plugin returns 0. In arguments following substitutions are supported:<br/>
-&nbsp;<wbr>&nbsp;<wbr>%D &#8211; subject of certificate<br/>
-&nbsp;<wbr>&nbsp;<wbr>%P &#8211; path to proxy </dd>
+&nbsp;&nbsp;%D &#8211; subject of certificate<br/>
+&nbsp;&nbsp;%P &#8211; path to proxy </dd>
 <p> For more about plugins read documentation. </p>
 <p> <i>Example:</i><br/>
  plugin=&quot;10 /opt/external/bin/permis %P&quot; </p>
@@ -344,7 +344,7 @@ issuer_processing&nbsp;<wbr>=&nbsp;<wbr>&#8216;strict&#8217;: if issuer informat
  vo=&quot;nordugrid&quot; </p>
 <dt><code>all</code></dt>
 <dd>all &#8211; Matches any user identity. This command requires no arguments but<br/>
-&nbsp;<wbr>still can be written as all=&quot;&quot;&nbsp;<wbr>or all=&nbsp;<wbr>for consistency. </dd>
+&nbsp;still can be written as all=&quot;&quot;&nbsp;or all=&nbsp;for consistency. </dd>
 <p> <i>Example:</i><br/>
  all=&quot;&quot; </p>
 </dl>
@@ -415,10 +415,10 @@ issuer_processing&nbsp;<wbr>=&nbsp;<wbr>&#8216;strict&#8217;: if issuer informat
  cachecleantimeout=&quot;10000&quot; </p>
 <dt><code>cacheaccess</code></dt>
 <dd>cacheaccess rule &#8211; rules for allowing access to files in the cache remotely through the A-REX web interface. A rule has three parts:<br/>
-&nbsp;<wbr>1. Regular expression defining a URL pattern<br/>
-&nbsp;<wbr>2. Credential attribute to match against a client&#8217;s credential<br/>
-&nbsp;<wbr>3. Regular expression defining a credential value to match against a client&#8217;s<br/>
-&nbsp;<wbr>credential A client is allowed to access the cached file if a URL pattern matches the cached file URL and the client&#8217;s credential has the attribute and matches the value required for that pattern. Possible values for credential attribute are dn, voms:vo, voms:role and voms:group. Remote cache access requires that the A-REX web interface is enabled via arex_mount_point. </dd>
+&nbsp;1. Regular expression defining a URL pattern<br/>
+&nbsp;2. Credential attribute to match against a client&#8217;s credential<br/>
+&nbsp;3. Regular expression defining a credential value to match against a client&#8217;s<br/>
+&nbsp;credential A client is allowed to access the cached file if a URL pattern matches the cached file URL and the client&#8217;s credential has the attribute and matches the value required for that pattern. Possible values for credential attribute are dn, voms:vo, voms:role and voms:group. Remote cache access requires that the A-REX web interface is enabled via arex_mount_point. </dd>
 <p> <i>Examples:</i><br/>
  cacheaccess=&quot;<a href="gsiftp://host.org/private/data/.*">gsiftp://host.org/private/data/.*</a> voms:vo myvo:production&quot;<br/>
  cacheaccess=&quot;<a href="gsiftp://host.org/private/data/ng/.*">gsiftp://host.org/private/data/ng/.*</a> dn /O=Grid/O=NorduGrid/.*&quot; </p>
@@ -504,11 +504,11 @@ issuer_processing&nbsp;<wbr>=&nbsp;<wbr>&#8216;strict&#8217;: if issuer informat
  max_data_transfer_requests=&quot;100&quot; </p>
 <dt><code>maxjobs</code></dt>
 <dd>maxjobs number1 number2 number3 number4 &#8211; specifies maximum allowed number of jobs.<br/>
-&nbsp;<wbr>number1 &#8211; jobs which are not in FINISHED state&nbsp;<wbr>(jobs tracked in RAM)<br/>
-&nbsp;<wbr>number2 &#8211; jobs being run&nbsp;<wbr>(SUBMITTING, INLRMS states)<br/>
-&nbsp;<wbr>number3 &#8211; jobs being processed per DN<br/>
-&nbsp;<wbr>number4 &#8211; jobs in whole system<br/>
-&nbsp;<wbr> Missing number or -1 means no limit. </dd>
+&nbsp;number1 &#8211; jobs which are not in FINISHED state&nbsp;(jobs tracked in RAM)<br/>
+&nbsp;number2 &#8211; jobs being run&nbsp;(SUBMITTING, INLRMS states)<br/>
+&nbsp;number3 &#8211; jobs being processed per DN<br/>
+&nbsp;number4 &#8211; jobs in whole system<br/>
+&nbsp; Missing number or -1 means no limit. </dd>
 <p> <i>Example:</i><br/>
  maxjobs=&quot;10000 10 2000&quot; </p>
 <dt><code>wakeupperiod</code></dt>
@@ -523,9 +523,9 @@ issuer_processing&nbsp;<wbr>=&nbsp;<wbr>&#8216;strict&#8217;: if issuer informat
 <dt><code>authplugin</code></dt>
 <dd>authplugin state options plugin_path &#8211; Every time job goes to &#8216;state&#8217; run &#8216;plugin_path&#8217; executable. Options consist of key=value pairs separated by &#8216;,&#8217;. </dd>
 <p> Possible keys are<br/>
-&nbsp;<wbr>timeout &#8211; wait for result no longer that&nbsp;<wbr>&#8216;value&#8217;&nbsp;<wbr>seconds&nbsp;<wbr>(timeout=&nbsp;<wbr>can be omitted).<br/>
-&nbsp;<wbr>onsuccess,onfailure,ontimeout &#8211; what to do if plugin exited with exit code 0, not 0, timeout achieved.<br/>
-&nbsp;<wbr>&nbsp;<wbr>Possible actions are:<br/>
+&nbsp;timeout &#8211; wait for result no longer that&nbsp;&#8216;value&#8217;&nbsp;seconds&nbsp;(timeout=&nbsp;can be omitted).<br/>
+&nbsp;onsuccess,onfailure,ontimeout &#8211; what to do if plugin exited with exit code 0, not 0, timeout achieved.<br/>
+&nbsp;&nbsp;Possible actions are:<br/>
 pass &#8211; continue executing job,<br/>
 fail &#8211; cancel job,<br/>
 log &#8211; write to log fail about problem and continue executing job. </p>
@@ -588,7 +588,7 @@ log &#8211; write to log fail about problem and continue executing job. </p>
  fixdirectories=&quot;yes&quot; </p>
 <dt><code>arex_mount_point</code></dt>
 <dd>arex_mount_point &#8211; enables web services interfaces, including job execution and information system. The argument is an https URL defining the endpoint port and path: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>https://&lt;hostname&gt;:&lt;port&gt;/&lt;path&gt; </p>
+<p>&nbsp;&nbsp;https://&lt;hostname&gt;:&lt;port&gt;/&lt;path&gt; </p>
 <p> In order to submit job a client must specify the exact published path. Make sure the chosen port is not blocked by firewall or other security rules. </p>
 <p> <i>Example:</i><br/>
  arex_mount_point=&quot;<a rel="nofollow" href="https://piff.hep.lu.se:443/arex">https://piff.hep.lu.se:443/arex</a>&quot; </p>
@@ -606,11 +606,11 @@ log &#8211; write to log fail about problem and continue executing job. </p>
  arguspep_endpoint=&quot;<a rel="nofollow" href="https://somehost.somedomain:8154/authz">https://somehost.somedomain:8154/authz</a>&quot; </p>
 <dt><code>arguspep_profile</code></dt>
 <dd>arguspep_profile &#8211; defines which communication profile to use while communicationg with Argus PEPD service. Possible values are:<br/>
-&nbsp;<wbr>direct &#8211; pass all authorization attributes&nbsp;<wbr>(only for debugging)<br/>
-&nbsp;<wbr>subject &#8211; pass only subject name of client<br/>
-&nbsp;<wbr>cream &#8211; makes A-REX pretend it is gLite CREAM service. This is&nbsp;<wbr>&nbsp;<wbr><br/>
+&nbsp;direct &#8211; pass all authorization attributes&nbsp;(only for debugging)<br/>
+&nbsp;subject &#8211; pass only subject name of client<br/>
+&nbsp;cream &#8211; makes A-REX pretend it is gLite CREAM service. This is&nbsp;&nbsp;<br/>
 recommended profile for interoperability with gLite.<br/>
-&nbsp;<wbr>emi &#8211; new profile devloped in EMI project. This is default option. </dd>
+&nbsp;emi &#8211; new profile devloped in EMI project. This is default option. </dd>
 <p> <i>Example:</i><br/>
  arguspep_profile=&quot;cream&quot; </p>
 <dt><code>arguspep_usermap</code></dt>
@@ -623,15 +623,15 @@ recommended profile for interoperability with gLite.<br/>
  arguspdp_endpoint=&quot;<a rel="nofollow" href="https://somehost.somedomain:8152/authz">https://somehost.somedomain:8152/authz</a>&quot; </p>
 <dt><code>arguspdp_profile</code></dt>
 <dd>arguspdp_profile &#8211; defines which communication profile to use while communicationg with Argus PDP service. Possible values are:<br/>
-&nbsp;<wbr>subject &#8211; pass only subject name of client<br/>
-&nbsp;<wbr>cream &#8211; makes A-REX pretend it is gLite CREAM service. This is&nbsp;<wbr>&nbsp;<wbr><br/>
+&nbsp;subject &#8211; pass only subject name of client<br/>
+&nbsp;cream &#8211; makes A-REX pretend it is gLite CREAM service. This is&nbsp;&nbsp;<br/>
 recommended profile for interoperability with gLite.<br/>
-&nbsp;<wbr>emi &#8211; new profile devloped in EMI project. This is default option. </dd>
+&nbsp;emi &#8211; new profile devloped in EMI project. This is default option. </dd>
 <p> <i>Example:</i><br/>
  arguspdp_profile=&quot;cream&quot; </p>
 <dt><code>arguspdp_acceptnotapplicable</code></dt>
 <dd>arguspdp_accpetnotapplicable &#8211; specify if the &quot;NotApplicable&quot; decision returned by Argus PDP service is treated as reason to deny request. Default is no, which treats &quot;NotApplicable&quot; as reson to deny request.<br/>
-&nbsp;<wbr> <i>Example:</i><br/>
+&nbsp; <i>Example:</i><br/>
  arguspdp_acceptnotapplicable=&quot;no&quot; </dd>
 <dt><code>watchdog</code></dt>
 <dd>watchdog &#8211; specifies if additinal watchdog processes is spawned to restart main process if it is stuck or dies. Possible values are &#8216;yes&#8217; and &#8216;no&#8217;. Default is &#8216;no&#8217;. </dd>
@@ -871,29 +871,29 @@ recommended profile for interoperability with gLite.<br/>
  mount=&quot;/scratch/grid&quot; </p>
 <dt><code>dir</code></dt>
 <dd>dir &#8211; this is the access control parameter, you can have several &quot;dir&quot; lines controlling different directories within then same block </dd>
-<p>&nbsp;<wbr>dir path options&nbsp;<wbr>&nbsp;<wbr>&#8211; specifies access rules for accessing files in&nbsp;<wbr>&#8216;path&#8217; (relative to virtual and real path) and all the files and directories below.<br/>
-&nbsp;<wbr>&#8216;options&#8217;&nbsp;<wbr>are:<br/>
-nouser&nbsp;<wbr>&nbsp;<wbr>&#8211; do not use local file system rights, only use those<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>specifies in this line<br/>
-owner&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; check only file owner access rights<br/>
-group&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; check only group access rights<br/>
-other&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; check only&nbsp;<wbr>&quot;others&quot;&nbsp;<wbr>access rights<br/>
-&nbsp;<wbr>&nbsp;<wbr>if none of the above specified usual unix access rights are applied.<br/>
-read&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; allow reading files<br/>
-delete&nbsp;<wbr>&nbsp;<wbr>&#8211; allow deleting files<br/>
-append&nbsp;<wbr>&nbsp;<wbr>&#8211; allow appending files&nbsp;<wbr>(does not allow creation)<br/>
-overwrite &#8211; allow overwriting already existing files&nbsp;<wbr>(does not&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>allow creation, file attributes are not changed)<br/>
+<p>&nbsp;dir path options&nbsp;&nbsp;&#8211; specifies access rules for accessing files in&nbsp;&#8216;path&#8217; (relative to virtual and real path) and all the files and directories below.<br/>
+&nbsp;&#8216;options&#8217;&nbsp;are:<br/>
+nouser&nbsp;&nbsp;&#8211; do not use local file system rights, only use those<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specifies in this line<br/>
+owner&nbsp;&nbsp;&nbsp;&#8211; check only file owner access rights<br/>
+group&nbsp;&nbsp;&nbsp;&#8211; check only group access rights<br/>
+other&nbsp;&nbsp;&nbsp;&#8211; check only&nbsp;&quot;others&quot;&nbsp;access rights<br/>
+&nbsp;&nbsp;if none of the above specified usual unix access rights are applied.<br/>
+read&nbsp;&nbsp;&nbsp;&nbsp;&#8211; allow reading files<br/>
+delete&nbsp;&nbsp;&#8211; allow deleting files<br/>
+append&nbsp;&nbsp;&#8211; allow appending files&nbsp;(does not allow creation)<br/>
+overwrite &#8211; allow overwriting already existing files&nbsp;(does not&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;allow creation, file attributes are not changed)<br/>
 dirlist &#8211; allow obtaining list of the files<br/>
-cd&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; allow to make this directory current<br/>
-create owner:group permissions_or:permissions_and&nbsp;<wbr>&nbsp;<wbr>&#8211; allow creating<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>new files. File will be owned by&nbsp;<wbr>&#8216;owner&#8217;&nbsp;<wbr>and owning group<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>will be&nbsp;<wbr>&#8216;group&#8217;. If&nbsp;<wbr>&#8216;*&#8217;&nbsp;<wbr>is used, the user/group to which<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>connected user is mapped will be used. The permissions&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>will be set to permissions_or&nbsp;<wbr>&amp;&nbsp;<wbr>permissions_and.&nbsp;<wbr>(second<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>number is reserved for the future usage).&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><br/>
-mkdir owner:group permissions_or:permissions_and&nbsp;<wbr>&nbsp;<wbr>&#8211; allow creating new directories. </p>
+cd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; allow to make this directory current<br/>
+create owner:group permissions_or:permissions_and&nbsp;&nbsp;&#8211; allow creating<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new files. File will be owned by&nbsp;&#8216;owner&#8217;&nbsp;and owning group<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;will be&nbsp;&#8216;group&#8217;. If&nbsp;&#8216;*&#8217;&nbsp;is used, the user/group to which<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connected user is mapped will be used. The permissions&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;will be set to permissions_or&nbsp;&amp;&nbsp;permissions_and.&nbsp;(second<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;number is reserved for the future usage).&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>
+mkdir owner:group permissions_or:permissions_and&nbsp;&nbsp;&#8211; allow creating new directories. </p>
 <p> <i>Example:</i><br/>
  Set permissions on mounted directory:<br/>
  dir=&quot;/ nouser read cd dirlist delete create *:* 664:664 mkdir *:* 775:775&quot; </p>
@@ -1213,11 +1213,11 @@ mkdir owner:group permissions_or:permissions_and&nbsp;<wbr>&nbsp;<wbr>&#8211; al
 <dt><code>allowreg</code></dt>
 <dd>allowregistration &#8211; Implements registration filtering within an Index Sevice Sets the Local Information Trees or lower level Index Services allowed to register to the Index Service. List each allowed registrants with the allowreg attribute. </dd>
 <p> WARNING: specifying allowreg implies setting up a strict filtering, only the matching registrants will be able to register to the Index. The wildcard * can be used in allowreg. Several allowreg lines can be used. Some examples:<br/>
-&nbsp;<wbr>-All the Swedish machines can register regardless they are resources or Indices allowreg=&quot;*.se:2135&quot;<br/>
-&nbsp;<wbr>-Cluster resources from Denmark can register allowreg=&quot;*.dk:2135/nordugrid-cluster-name=*, Mds-Vo-name=local, o=grid&quot;<br/>
-&nbsp;<wbr>-Storage resources from HIP, Finland can register allowreg=&quot;*hip.fi:2135/nordugrid-se-name=*, Mds-Vo-name=local, o=grid&quot;<br/>
-&nbsp;<wbr>-The index1.sweden.se can register as a Sweden Index&nbsp;<wbr>&nbsp;<wbr>(and only as a Sweden Index) allowreg=&quot;index1.sweden.se:2135/Mds-vo-Name=Sweden,o=Grid&quot;<br/>
-&nbsp;<wbr>-Any Index Service can register allowreg=&quot;*:2135/Mds-vo-Name=*,o=Grid&quot; </p>
+&nbsp;-All the Swedish machines can register regardless they are resources or Indices allowreg=&quot;*.se:2135&quot;<br/>
+&nbsp;-Cluster resources from Denmark can register allowreg=&quot;*.dk:2135/nordugrid-cluster-name=*, Mds-Vo-name=local, o=grid&quot;<br/>
+&nbsp;-Storage resources from HIP, Finland can register allowreg=&quot;*hip.fi:2135/nordugrid-se-name=*, Mds-Vo-name=local, o=grid&quot;<br/>
+&nbsp;-The index1.sweden.se can register as a Sweden Index&nbsp;&nbsp;(and only as a Sweden Index) allowreg=&quot;index1.sweden.se:2135/Mds-vo-Name=Sweden,o=Grid&quot;<br/>
+&nbsp;-Any Index Service can register allowreg=&quot;*:2135/Mds-vo-Name=*,o=Grid&quot; </p>
 <p> <i>Example:</i><br/>
  allowreg=&quot;trusted.host.org.se:2135/Mds-vo-Name=Trusted-Index,o=Grid&quot; </p>
 </dl>
@@ -1250,7 +1250,7 @@ mkdir owner:group permissions_or:permissions_and&nbsp;<wbr>&nbsp;<wbr>&#8211; al
  registrantport=&quot;2135&quot; </p>
 <dt><code>registrantsuffix</code></dt>
 <dd>registrantsuffix &#8211; the LDAP suffix of the registrant Index Service. It is automatically determined from the registration block name, therefore most of the cases no need to specify. In this case the default registrantsuffix will be:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;Mds-Vo-name=indexname&quot; </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;Mds-Vo-name=indexname&quot; </dd>
 <p> please mind uppercase/lowercase characters in the above string when defining allowreg in an index! Don&#8217;t set it unless you want to overwrite the default. </p>
 <p> <i>Example:</i><br/>
  registrantsuffix=&quot;mds-vo-name=indexname,o=grid&quot; </p>
@@ -1356,8 +1356,8 @@ mkdir owner:group permissions_or:permissions_and&nbsp;<wbr>&nbsp;<wbr>&#8211; al
  gm_port=&quot;2811&quot; </p>
 <dt><code>cpudistribution</code></dt>
 <dd>cpudistribution &#8211; this is the CPU distribution over nodes given in the form: ncpu:m where<br/>
-&nbsp;<wbr>&nbsp;<wbr>n is the number of CPUs per machine<br/>
-&nbsp;<wbr>&nbsp;<wbr>m is the number of such computers </dd>
+&nbsp;&nbsp;n is the number of CPUs per machine<br/>
+&nbsp;&nbsp;m is the number of such computers </dd>
 <p> Example: 1cpu:3,2cpu:4,4cpu:1 represents a cluster with 3 single CPU machines, 4 dual CPU machines, one machine with 4 CPUs. This command is needed to tweak and overwrite the values returned by the underlying LRMS. In general there is no need to configure it. </p>
 <p> <i>Example:</i><br/>
  cpudistribution=1cpu:3,2cpu:4,4cpu:1 </p>
@@ -1399,8 +1399,8 @@ mkdir owner:group permissions_or:permissions_and&nbsp;<wbr>&nbsp;<wbr>&#8211; al
 <h2>[queue/queue_name] block</h2>
 <p>Each grid-enabled queue should have a separate queue block. The queuename should be used as a label in the block name. A queue can represent a PBS/LSF/SGE/SLURM/LL queue, a SGE pool, a Condor pool or a single machine in case &#8216;fork&#8217; type of LRMS is specified in the [common] block. </p>
 <p> Queues don&#8217;t need to be registered (there is no queue registration block), once you configured your cluster to register to an Index Service the queue entries (configured with this block) automatically will be there. Please consult the ARC Information System manual for detailed information on queue attributes:<br/>
-&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://www.nordugrid.org/documents/arc_infosys.pdf">http://www.nordugrid.org/documents/arc_infosys.pdf</a><br/>
-&nbsp;<wbr>&nbsp;<wbr> use the queue_name for labeling the block. The special name &#8216;fork&#8217; should be used for labeling the queue block in case you specified &#8216;fork&#8217; type of LRMS in the [common] block. </p>
+&nbsp;&nbsp;<a rel="nofollow" href="http://www.nordugrid.org/documents/arc_infosys.pdf">http://www.nordugrid.org/documents/arc_infosys.pdf</a><br/>
+&nbsp;&nbsp; use the queue_name for labeling the block. The special name &#8216;fork&#8217; should be used for labeling the queue block in case you specified &#8216;fork&#8217; type of LRMS in the [common] block. </p>
 <dl>
 <dt><code>name</code></dt>
 <dd>name sets the name of the grid-enabled queue. It MUST match the queue_name label of the corresponding queue block, see above. Use &quot;fork&quot; if you specified &#8216;fork&#8217; type of LRMS in the [common] block. Queue name MUST be specified, even if the queue block is already correctly labeled. </dd>
@@ -1434,8 +1434,8 @@ mkdir owner:group permissions_or:permissions_and&nbsp;<wbr>&nbsp;<wbr>&#8211; al
  sge_jobopts=&quot;-P atlas -r yes&quot; </p>
 <dt><code>condor_requirements</code></dt>
 <dd>condor_requirements &#8211; only needed if using Condor. It needs to be defined for each queue. Use this option to determine which nodes belong to the current queue. The value of &#8216;condor_requirements&#8217; must be a valid constraints string which is recognized by a condor_status -constraint &#8216;&#8230;.&#8217; command. It can reference pre-defined ClassAd attributes (like Memory, Opsys, Arch, HasJava, etc) but also custom ClassAd attributes. To define a custom attribute on a condor node, just add two lines like the ones below in the `hostname`.local config file on the node:<br/>
-&nbsp;<wbr>&nbsp;<wbr>NORDUGRID_RESOURCE=TRUE<br/>
-&nbsp;<wbr>&nbsp;<wbr>STARTD_EXPRS&nbsp;<wbr>=&nbsp;<wbr>NORDUGRID_RESOURCE,&nbsp;<wbr>$(STARTD_EXPRS) </dd>
+&nbsp;&nbsp;NORDUGRID_RESOURCE=TRUE<br/>
+&nbsp;&nbsp;STARTD_EXPRS&nbsp;=&nbsp;NORDUGRID_RESOURCE,&nbsp;$(STARTD_EXPRS) </dd>
 <p> A job submitted to this queue is allowed to run on any node which satisfies the &#8216;condor_requirements&#8217; constraint. If &#8216;condor_requirements&#8217; is not set, jobs will be allowed to run on any of the nodes in the pool. When configuring multiple queues, you can differentiate them based on memory size or disk space, for example: </p>
 <p> <i>Example:</i><br/>
  condor_requirements=&quot;(OpSys == &quot;linux&quot; &amp;&amp; NORDUGRID_RESOURCE &amp;&amp; Memory &gt;= 1000 &amp;&amp; Memory &lt; 2000)&quot; </p>
@@ -1459,7 +1459,7 @@ mkdir owner:group permissions_or:permissions_and&nbsp;<wbr>&nbsp;<wbr>&#8211; al
  benchmark=&quot;SPECFP2000 333&quot; </p>
 <dt><code>ac_policy</code></dt>
 <dd>queue access policy rules based on VOMS attributes in user&#8217;s proxy certificate (requires the arc-vomsac-check plugin to be enabled). Matching rules have the following format:<br/>
-&nbsp;<wbr>&nbsp;<wbr>ac_policy=&quot;[+/-]VOMS:&nbsp;<wbr>&lt;FQAN&gt;&quot; </dd>
+&nbsp;&nbsp;ac_policy=&quot;[+/-]VOMS:&nbsp;&lt;FQAN&gt;&quot; </dd>
 <p> Please read arc-vomsac-check manual page for more information. </p>
 <p> <i>Example:</i><br/>
  ac_policy=&quot;-VOMS: /badvo&quot;<br/>
@@ -1553,18 +1553,18 @@ mkdir owner:group permissions_or:permissions_and&nbsp;<wbr>&nbsp;<wbr>&#8211; al
  allow_empty_unixid=&quot;no&quot; </p>
 <dt><code>voms_method</code></dt>
 <dd>voms_method &#8211; control how to get information from voms(s) sources. Valid values are:<br/>
-&nbsp;<wbr>&nbsp;<wbr>soap &#8211; call SOAP method directly using SOAP::Lite<br/>
-&nbsp;<wbr>&nbsp;<wbr>get&nbsp;<wbr>&nbsp;<wbr>&#8211; use old implementation that manually parses XML response Default is &#8216;soap&#8217;. </dd>
+&nbsp;&nbsp;soap &#8211; call SOAP method directly using SOAP::Lite<br/>
+&nbsp;&nbsp;get&nbsp;&nbsp;&#8211; use old implementation that manually parses XML response Default is &#8216;soap&#8217;. </dd>
 <p> <i>Example:</i><br/>
  voms_method=&quot;soap&quot; </p>
 <dt><code>debug</code></dt>
 <dd>debug level &#8211; controls the verbosity of nordugridmap output. Valid values are:<br/>
-&nbsp;<wbr>&nbsp;<wbr>0 &#8211; FATAL&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; only critical fatal error shown<br/>
-&nbsp;<wbr>&nbsp;<wbr>1 &#8211; ERROR&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; errors, including non-critical are shown<br/>
-&nbsp;<wbr>&nbsp;<wbr>2 &#8211; WARNING&nbsp;<wbr>(default)&nbsp;<wbr>&#8211; configuration errors that can be ignored<br/>
-&nbsp;<wbr>&nbsp;<wbr>3 &#8211; INFO&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; processing information<br/>
-&nbsp;<wbr>&nbsp;<wbr>4 &#8211; VERBOSE &#8211; a bit more processing information<br/>
-&nbsp;<wbr>&nbsp;<wbr>5 &#8211; DEBUG&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; lot of processing information </dd>
+&nbsp;&nbsp;0 &#8211; FATAL&nbsp;&nbsp;&nbsp;&#8211; only critical fatal error shown<br/>
+&nbsp;&nbsp;1 &#8211; ERROR&nbsp;&nbsp;&nbsp;&#8211; errors, including non-critical are shown<br/>
+&nbsp;&nbsp;2 &#8211; WARNING&nbsp;(default)&nbsp;&#8211; configuration errors that can be ignored<br/>
+&nbsp;&nbsp;3 &#8211; INFO&nbsp;&nbsp;&nbsp;&nbsp;&#8211; processing information<br/>
+&nbsp;&nbsp;4 &#8211; VERBOSE &#8211; a bit more processing information<br/>
+&nbsp;&nbsp;5 &#8211; DEBUG&nbsp;&nbsp;&nbsp;&#8211; lot of processing information </dd>
 <p> When test run is requested (&#8211;test command line option of the nordugridmap) debug level is automatically set to 5 (DEBUG). Default is 2 (WARNING) </p>
 <p> <i>Example:</i><br/>
  debug=&quot;4&quot; </p>
@@ -1627,15 +1627,15 @@ mkdir owner:group permissions_or:permissions_and&nbsp;<wbr>&nbsp;<wbr>&#8211; al
  python_bin_path=&quot;/usr/local/bin/python&quot; </p>
 <dt><code>metrics</code></dt>
 <dd>the metrics to be monitored. Default is &quot;all&quot;. metrics takes a comma-separated list of one or more of the following metrics:<br/>
-&nbsp;<wbr>&#8211; staging &#8212; number of tasks in different data staging states<br/>
-&nbsp;<wbr>&#8211; cache &#8212; free cache space<br/>
-&nbsp;<wbr>&#8211; session &#8212; free session directory space<br/>
-&nbsp;<wbr>&#8211; heartbeat &#8212; last modification time of A-REX heartbeat&nbsp;<wbr><br/>
-&nbsp;<wbr>&#8211; processingjobs &#8212; the number of jobs currently being processed by ARC&nbsp;<wbr>(jobs<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>between PREPARING and FINISHING states)<br/>
-&nbsp;<wbr>&#8211; failedjobs &#8212; the number of failed jobs per last 100 finished<br/>
-&nbsp;<wbr>&#8211; jobstates &#8212; number of jobs in different A-REX internal stages<br/>
-&nbsp;<wbr>&#8211; all &#8212; all of the above metrics </dd>
+&nbsp;&#8211; staging &#8212; number of tasks in different data staging states<br/>
+&nbsp;&#8211; cache &#8212; free cache space<br/>
+&nbsp;&#8211; session &#8212; free session directory space<br/>
+&nbsp;&#8211; heartbeat &#8212; last modification time of A-REX heartbeat&nbsp;<br/>
+&nbsp;&#8211; processingjobs &#8212; the number of jobs currently being processed by ARC&nbsp;(jobs<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;between PREPARING and FINISHING states)<br/>
+&nbsp;&#8211; failedjobs &#8212; the number of failed jobs per last 100 finished<br/>
+&nbsp;&#8211; jobstates &#8212; number of jobs in different A-REX internal stages<br/>
+&nbsp;&#8211; all &#8212; all of the above metrics </dd>
 <p> <i>Example:</i><br/>
  metrics=&quot;all&quot; </p>
 </dl>

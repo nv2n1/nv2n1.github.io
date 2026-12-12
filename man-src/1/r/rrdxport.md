@@ -10,27 +10,27 @@ description: "rrdxport – Export data in XML format based on data from one or s
 
 <p> rrdxport &#8211; Export data in XML format based on data from one or several RRD </p>
 <h2>SYNOPSIS</h2>
-<p> <code>rrdtool</code> <code>xport</code> [<code>-s</code>|<code>&#8211;start</code>&nbsp;<wbr><i>seconds</i>] [<code>-e</code>|<code>&#8211;end</code>&nbsp;<wbr><i>seconds</i>] [<code>-m</code>|<code>&#8211;maxrows</code>&nbsp;<wbr><i>rows</i>] [<code>&#8211;step</code>&nbsp;<wbr><i>value</i>] [<code>&#8211;json</code>] [<code>&#8211;daemon</code>&nbsp;<wbr><i>address</i>] [<code>DEF:</code><i>vname</i><code>=</code><i>rrd</i><code>:</code><i>ds-name</i><code>:</code><i></i><i>CF</i><i></i>] [<code>CDEF:</code><i>vname</i><code>=</code><i>rpn-expression</i>] [<code>XPORT</code><code>:</code><i>vname</i>[<code>:</code><i>legend</i>]]</p>
+<p> <code>rrdtool</code> <code>xport</code> [<code>-s</code>|<code>--start</code>&nbsp;<i>seconds</i>] [<code>-e</code>|<code>--end</code>&nbsp;<i>seconds</i>] [<code>-m</code>|<code>--maxrows</code>&nbsp;<i>rows</i>] [<code>--step</code>&nbsp;<i>value</i>] [<code>--json</code>] [<code>--daemon</code>&nbsp;<i>address</i>] [<code>DEF:</code><i>vname</i><code>=</code><i>rrd</i><code>:</code><i>ds-name</i><code>:</code><i></i><i>CF</i><i></i>] [<code>CDEF:</code><i>vname</i><code>=</code><i>rpn-expression</i>] [<code>XPORT</code><code>:</code><i>vname</i>[<code>:</code><i>legend</i>]]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>xport</code> function&#8217;s main purpose is to write an XML formatted representation of the data stored in one or several <code>RRD</code>s. It can also extract numerical reports. </p>
 <p> If no <i></i><i>XPORT</i><i></i> statements are found, there will be no output.</p>
 <dl>
-<dt><code>-s</code>|<code>&#8211;start</code> <i>seconds</i> (default end-1day)</dt>
+<dt><code>-s</code>|<code>--start</code> <i>seconds</i> (default end-1day)</dt>
 <dd> The time when the exported range should begin. Time in seconds since epoch (1970-01-01) is required. Negative numbers are relative to the current time. By default one day worth of data will be printed. See also AT-STYLE TIME SPECIFICATION section in the <i>rrdfetch</i> documentation for a detailed explanation on how to specify time.</dd>
-<dt><code>-e</code>|<code>&#8211;end</code> <i>seconds</i> (default now)</dt>
+<dt><code>-e</code>|<code>--end</code> <i>seconds</i> (default now)</dt>
 <dd> The time when the exported range should end. Time in seconds since epoch. See also AT-STYLE TIME SPECIFICATION section in the <i>rrdfetch</i> documentation for a detailed explanation of ways to specify time.</dd>
-<dt><code>-m</code>|<code>&#8211;maxrows</code> <i>rows</i> (default 400 rows)</dt>
-<dd> This works like the <code>-w</code>|<code>&#8211;width</code> parameter of <i>rrdgraph</i>. In fact it is exactly the same, but the parameter was renamed to describe its purpose in this module. See <i>rrdgraph</i> documentation for details.</dd>
-<dt><code>&#8211;step</code> <i>value</i> (default automatic)</dt>
+<dt><code>-m</code>|<code>--maxrows</code> <i>rows</i> (default 400 rows)</dt>
+<dd> This works like the <code>-w</code>|<code>--width</code> parameter of <i>rrdgraph</i>. In fact it is exactly the same, but the parameter was renamed to describe its purpose in this module. See <i>rrdgraph</i> documentation for details.</dd>
+<dt><code>--step</code> <i>value</i> (default automatic)</dt>
 <dd> See rrdgraph documentation.</dd>
-<dt><code>&#8211;daemon</code> <i>address</i></dt>
+<dt><code>--daemon</code> <i>address</i></dt>
 <dd> Address of the rrdcached daemon. If specified, a <tt>&quot;flush&quot;</tt> command is sent to the server before reading the RRD files. This allows <code>rrdtool</code> to return fresh data even if the daemon is configured to cache values for a long time. For a list of accepted formats, see the <code>-l</code> option in the rrdcached manual. </dd>
 <pre>
   rrdtool xport --daemon unix:/var/run/rrdcached.sock ...
 </pre>
-<dt><code>&#8211;json</code></dt>
+<dt><code>--json</code></dt>
 <dd> produce json formated output (instead of xml)</dd>
-<dt><code>&#8211;enumds</code></dt>
+<dt><code>--enumds</code></dt>
 <dd> The generated xml should contain the data values in enumerated tags. </dd>
 <pre>
  &lt;v0&gt;val&lt;/v0&gt;&lt;v1&gt;val&lt;/v1&gt;

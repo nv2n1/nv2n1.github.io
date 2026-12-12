@@ -4,6 +4,7 @@ name: "stdexperimentalvoid_t"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalvoid_t/"
+description: "std::experimental::void_t - std::experimental::void_t"
 ---
 
 std::experimental::void_t - std::experimental::void_t
@@ -23,5 +24,5 @@ This utility metafunction is used in template metaprogramming to detect ill-form
 <h2>See also</h2>
 
 void_t void variadic alias template 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(alias template) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(alias template) 
 <i>(C++17)</i> 

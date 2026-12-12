@@ -71,9 +71,9 @@ description: "perl5221delta – what is new for perl v5.22.1"
 <h3>Platform-Specific Notes</h3>
 <dl>
 <dt>IRIX</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Under some circumstances IRIX stdio <code>fgetc()</code> and <code>fread()</code> set the errno to <code>&quot;ENOENT&quot;</code>, which made no sense according to either IRIX or POSIX docs. Errno is now cleared in such cases. [perl #123977] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=123977">https://rt.perl.org/Ticket/Display.html?id=123977</a>&gt; </p>
@@ -86,7 +86,7 @@ description: "perl5221delta – what is new for perl v5.22.1"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h2>Selected Bug Fixes</h2>
 <dl>

@@ -20,9 +20,9 @@ description: "dh_ucf – register configuration files with ucf"
 <p> A dependency on ucf will be generated in <code>${misc:Depends}</code>.</dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-A</code>, <code>&#8211;all</code></dt>
+<dt><code>-A</code>, <code>--all</code></dt>
 <dd> Install all files specified by command line parameters in ALL packages acted on.</dd>
-<dt><code>-n</code>, <code>&#8211;no-scripts</code></dt>
+<dt><code>-n</code>, <code>--no-scripts</code></dt>
 <dd> Do not modify <i>postinst</i>/<i>postrm</i> scripts. Turns this command into a no-op.</dd>
 <dt><i>file</i> &#8230;</dt>
 <dd> Install these info files into the first package acted on. (Or in all packages if <code>-A</code> is specified).</dd></dl>

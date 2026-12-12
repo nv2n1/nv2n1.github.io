@@ -49,8 +49,7 @@ description: "qquota – shows current usage of xxQS_NAMExx resource quotas"
 <dd> If set, specifies the default xxQS_NAMExx cell. To address a xxQS_NAMExx cell <i>qquota</i> uses (in the order of precedence): </dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
+<dd> The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
 <p> The name of the default cell, i.e. <code>default</code>. </p>
 </dl>
 </dl>

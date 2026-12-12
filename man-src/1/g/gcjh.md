@@ -28,14 +28,10 @@ description: "gcjh – – generate header files from Java class files"
 <p> Compatibility options (unused)</p>
 <dl>
 <dt><code>-td</code> <i></i><i>DIR</i><i></i></dt>
-<dd>
-</dd><dt><code>-M</code></dt>
-<dd>
-</dd><dt><code>-MM</code></dt>
-<dd>
-</dd><dt><code>-MD</code></dt>
-<dd>
-</dd><dt><code>-MMD</code></dt>
+<dt><code>-M</code></dt>
+<dt><code>-MM</code></dt>
+<dt><code>-MD</code></dt>
+<dt><code>-MMD</code></dt>
 <dd> Unused compatibility option.</dd></dl>
 <p> Standard options:</p>
 <dl>

@@ -27,8 +27,8 @@ description: "gnutls_x509_crq_get_subject_alt_othername_oid – API function"
 <p> This function is only useful if <code>gnutls_x509_crq_get_subject_alt_name()</code> returned <code>GNUTLS_SAN_OTHERNAME</code>.</p>
 <h2>RETURNS</h2>
 <p> the alternative subject name type on success, one of the enumerated gnutls_x509_subject_alt_name_t. For supported OIDs, it will return one of the virtual (GNUTLS_SAN_OTHERNAME_*) types, e.g. <code>GNUTLS_SAN_OTHERNAME_XMPP</code>, and <code>GNUTLS_SAN_OTHERNAME</code> for unknown OIDs. It will return <code>GNUTLS_E_SHORT_MEMORY_BUFFER</code> if<br/>
-&nbsp;<wbr><i>ret_size</i>&nbsp;<wbr>is not large enough to hold the value.&nbsp;<wbr>&nbsp;<wbr>In that case<br/>
-&nbsp;<wbr><i>ret_size</i>&nbsp;<wbr>will be updated with the required size.&nbsp;<wbr>&nbsp;<wbr>If the certificate does not have an Alternative name with the specified sequence number and with the otherName type then <code>GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE</code> is returned.</p>
+&nbsp;<i>ret_size</i>&nbsp;is not large enough to hold the value.&nbsp;&nbsp;In that case<br/>
+&nbsp;<i>ret_size</i>&nbsp;will be updated with the required size.&nbsp;&nbsp;If the certificate does not have an Alternative name with the specified sequence number and with the otherName type then <code>GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE</code> is returned.</p>
 <h2>SINCE</h2>
 <p> 2.8.0</p>
 <h2>REPORTING BUGS</h2>

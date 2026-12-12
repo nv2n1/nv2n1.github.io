@@ -303,8 +303,8 @@ description: "/etc/yaws/yaws.conf – Configuration file for the Yaws web server
 <dt><code>serveralias = ListOfNames</code></dt>
 <dd>This directive sets the alternate names for a virtual host. A server alias may contain wildcards:</dd>
 <dl>
-<dd>&nbsp;<wbr>&#8216;*&#8217;&nbsp;<wbr>matches any sequence of zero or more characters<br/>
-&nbsp;<wbr>&#8216;?&#8217;&nbsp;<wbr>matches one character unless that character is a period&nbsp;<wbr>(&#8216;.&#8217;)</dd></dl>
+<dd>&nbsp;&#8216;*&#8217;&nbsp;matches any sequence of zero or more characters<br/>
+&nbsp;&#8216;?&#8217;&nbsp;matches one character unless that character is a period&nbsp;(&#8216;.&#8217;)</dd></dl>
 <dd>Multiple <code>serveralias</code> directives may be used. Here is an example: </dd>
 <pre> &lt;server server.domain.com&gt;
  serveralias = server server2.domain.com server2
@@ -390,8 +390,7 @@ description: "/etc/yaws/yaws.conf – Configuration file for the Yaws web server
  <a rel="nofollow" href="http://abc.com/bar/x/y/z">http://abc.com/bar/x/y/z</a> -&gt; <a href="http://abc.com/tomato.html/bar/x/y/z">http://abc.com/tomato.html/bar/x/y/z</a></pre>
 <p>By default, Yaws will perform a 302 redirect. The HTTP status code can be changed using the <code>code</code> parameter. Note that the status code must be known by Yaws.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>For 3xx status codes, the <code>URL</code> parameter must be present and will be used to build the new location.</dd>
 <dt>&bull;</dt>

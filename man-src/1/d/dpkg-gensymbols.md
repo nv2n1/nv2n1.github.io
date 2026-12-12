@@ -78,8 +78,7 @@ description: "dpkg-gensymbols – generate symbols files (shared library depende
 <dd> Fails if some libraries have been introduced.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This value can be overridden by the environment variable <code>DPKG_GENSYMBOLS_CHECK_LEVEL</code>.</dd></dl>
 <dt><code>-q</code></dt>
 <dd> Keep quiet and never generate a diff between generated symbols file and the template file used as starting point or show any warnings about new/lost libraries or new/lost symbols. This option only disables informational output but not the checks themselves (see <code>-c</code> option).</dd>
@@ -89,9 +88,9 @@ description: "dpkg-gensymbols – generate symbols files (shared library depende
 <dd> Enable debug mode. Numerous messages are displayed to explain what <code>dpkg-gensymbols</code> does.</dd>
 <dt><code>-V</code></dt>
 <dd> Enable verbose mode. The generated symbols file contains deprecated symbols as comments. Furthermore in template mode, pattern symbols are followed by comments listing real symbols that have matched the pattern.</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Show the usage message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version and exit.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>

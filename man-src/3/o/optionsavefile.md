@@ -13,7 +13,7 @@ description: "optionSaveFile – saves the option state to a file"
 cc[...] - o outfile infile.c - lopts[...] void optionSaveFile(tOptions *opts);
 </code></pre>
 <h2>Description</h2>
-<p>This routine will save the state of option processing to a file. The name of that file can be specified with the argument to the <code>&#8211;save-opts</code> option, or by appending the <code>rcfile</code> attribute to the last <code>homerc</code> attribute. If no <code>rcfile</code> attribute was specified, it will default to <code>.</code><i>programname</i>rc. If you wish to specify another file, you should invoke the <code>SET_OPT_SAVE_OPTS(</code><i>filename</i>) macro. The recommend usage is as follows: </p>
+<p>This routine will save the state of option processing to a file. The name of that file can be specified with the argument to the <code>--save-opts</code> option, or by appending the <code>rcfile</code> attribute to the last <code>homerc</code> attribute. If no <code>rcfile</code> attribute was specified, it will default to <code>.</code><i>programname</i>rc. If you wish to specify another file, you should invoke the <code>SET_OPT_SAVE_OPTS(</code><i>filename</i>) macro. The recommend usage is as follows: </p>
 <pre> optionProcess(&amp;progOptions, argc, argv);
  if (i_want_a_non_standard_place_for_this)
  SET_OPT_SAVE_OPTS(&quot;myfilename&quot;);

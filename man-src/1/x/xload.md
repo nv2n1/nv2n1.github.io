@@ -10,8 +10,8 @@ description: "xload – system load average display for X"
 
 <p> xload &#8211; system load average display for X </p>
 <h2>SYNOPSIS</h2>
-<p> <code>xload</code><tt>&nbsp;<wbr>&nbsp;</tt>[-<i>toolkitoption</i> &#8230;] [-scale <i>integer</i>] [-update <i>seconds</i>] [-hl <i>color</i>] [-highlight <i>color</i>] [-remote <i>host</i>]</p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[-jumpscroll&nbsp;<i>pixels</i>]&nbsp;[-label&nbsp;<i>string</i>]&nbsp;[-nolabel]&nbsp;[-lights]</p>
+<p> <code>xload</code><tt>&nbsp;&nbsp;</tt>[-<i>toolkitoption</i> &#8230;] [-scale <i>integer</i>] [-update <i>seconds</i>] [-hl <i>color</i>] [-highlight <i>color</i>] [-remote <i>host</i>]</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[-jumpscroll&nbsp;<i>pixels</i>]&nbsp;[-label&nbsp;<i>string</i>]&nbsp;[-nolabel]&nbsp;[-lights]</p>
 <h2>DESCRIPTION</h2>
 <p> The <i>xload</i> program displays a periodically updating histogram of the system load average.</p>
 <h2>OPTIONS</h2>

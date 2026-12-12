@@ -24,7 +24,7 @@ description: "xmessage – display a message or query in a window (X-based /bin/
 <dt><code>-default </code><i>label</i></dt>
 <dd> Defines the button with a matching <i>label</i> to be the default. If not specified there is no default. The corresponding resource is <code>defaultButton</code>. Pressing Return anywhere in the <i>xmessage</i> window will activate the default button. The default button has a wider border than the others.</dd>
 <dt><code>-file </code><i>filename</i></dt>
-<dd> File to display. The corresponding resource is <code>file</code>. A <i>filename</i> of `<code>&#8211;</code>&#8216; reads from standard input. If this option is not supplied, <i>xmessage</i> will display all non-option arguments in the style of <i>echo</i>. Either <code>-file</code> or a message on the command line should be provided, but not both.</dd>
+<dd> File to display. The corresponding resource is <code>file</code>. A <i>filename</i> of `<code>--</code>&#8216; reads from standard input. If this option is not supplied, <i>xmessage</i> will display all non-option arguments in the style of <i>echo</i>. Either <code>-file</code> or a message on the command line should be provided, but not both.</dd>
 <dt><code>-print</code></dt>
 <dd> This will cause the program to write the label of the button pressed to standard output. Equivalent to setting the <code>printValue</code> resource to TRUE. This is one way to get feedback as to which button was pressed.</dd>
 <dt><code>-center</code></dt>

@@ -24,8 +24,7 @@ typedef enum {
 <p> This can often be useful if you want to perform bulk operations that are defined in a file containing JSON documents. </p>
 <p> <code>NOTE</code></p>
 <dl>
-<dt>
-</dt><dd> <code>bson_json_reader_t</code> works upon JSON documents formatted in <code>MongoDB extended JSON</code> format.</dd></dl>
+<dd> <code>bson_json_reader_t</code> works upon JSON documents formatted in <code>MongoDB extended JSON</code> format.</dd></dl>
 <h2>EXAMPLE</h2>
 <pre><code>
 /*

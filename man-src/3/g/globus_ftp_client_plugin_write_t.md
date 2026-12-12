@@ -5,6 +5,7 @@ name: "globus_ftp_client_plugin_write_t"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_ftp_client_plugin_write_t/"
+description: "Plugins - Plugin API. Modules Debugging Plugin Performance Marker Plugin Restart Marker Plugin Restart Plugin Netlogger Throughput Plugin Throughput..."
 ---
 
 Plugins - 
@@ -209,8 +210,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the request.</dd></dl>
  
@@ -227,8 +227,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the connection. 
  <i>url</i> The URL of the server to connect to. 
@@ -247,8 +246,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the delete operation. 
  <i>url</i> The url to chgrp. 
@@ -269,8 +267,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the delete operation. 
  <i>url</i> The url to chmod. 
@@ -291,8 +288,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the delete operation. 
  <i>url</i> The url to cksm. 
@@ -313,8 +309,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the request. 
  <i>url</i> The URL which this command is being sent to. 
@@ -331,8 +326,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the operation.</dd></dl>
  
@@ -349,16 +343,14 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the connection.</dd></dl>
  
 
  <b>Note:</b>
 <dl>
-<dt>
-</dt><dd> This function will not be called for a get, put, or third-party transfer operation when a cached connection is used.</dd></dl>
+<dd> This function will not be called for a get, put, or third-party transfer operation when a cached connection is used.</dd></dl>
  
 
  
@@ -373,21 +365,18 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin_template</i> A plugin previously initialized by a call to the plugin-specific initialization function. by the user. 
+<dd> <i>plugin_template</i> A plugin previously initialized by a call to the plugin-specific initialization function. by the user. 
  <i>plugin_specific</i> Plugin-specific data.</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> A pointer to a plugin. This plugin copy must remain valid until the copy's <b>destroy</b> function is called on the copy.</dd></dl>
+<dd> A pointer to a plugin. This plugin copy must remain valid until the copy's <b>destroy</b> function is called on the copy.</dd></dl>
  
 
  <b>See Also:</b>
 <dl>
-<dt>
-</dt><dd> <b>globus_ftp_client_plugin_destroy_t</b></dd></dl>
+<dd> <b>globus_ftp_client_plugin_destroy_t</b></dd></dl>
  
 
  
@@ -400,8 +389,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the request. 
  <i>buffer</i> The buffer which was successfully transferred over the network. 
@@ -422,8 +410,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the delete operation. 
  <i>url</i> The url to be deleted. 
@@ -441,8 +428,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin, created by the create function, which is to be destroyed. 
+<dd> <i>plugin</i> The plugin, created by the create function, which is to be destroyed. 
  <i>plugin_specific</i> Plugin-specific data.</dd></dl>
  
 
@@ -456,8 +442,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the request. 
  <i>url</i> The url being processed when the fault ocurred. 
@@ -476,8 +461,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the feat operation. 
  <i>url</i> The url to be feat'd. 
@@ -497,8 +481,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the get operation. 
  <i>url</i> The url of the get operation. 
@@ -518,8 +501,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the list operation. 
  <i>url</i> The url of the list operation. 
@@ -539,8 +521,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the list operation. 
  <i>url</i> The url of the list operation. 
@@ -560,8 +541,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the mkdir operation. 
  <i>url</i> The url of the directory to create. 
@@ -581,8 +561,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the list operation. 
  <i>url</i> The url of the list operation. 
@@ -602,8 +581,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the list operation. 
  <i>url</i> The url of the list operation. 
@@ -623,8 +601,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the move operation. 
  <i>source_url</i> The source url of the move operation. 
@@ -645,8 +622,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the put operation. 
  <i>url</i> The url of the put operation. 
@@ -664,8 +640,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the request. 
  <i>buffer</i> The data buffer to read into. 
@@ -684,8 +659,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the list operation. 
  <i>url</i> The url of the list operation. 
@@ -703,8 +677,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the request. 
  <i>url</i> The URL which this response came from. 
@@ -724,8 +697,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the rmdir operation. 
  <i>url</i> The url of the rmdir operation. 
@@ -745,8 +717,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the list operation. 
  <i>url</i> The url of the list operation. 
@@ -766,8 +737,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the list operation. 
  <i>url</i> The url of the list operation. 
@@ -787,8 +757,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the symlink operation. 
  <i>url</i> The url of the new link. 
@@ -811,8 +780,7 @@ Plugins -
 
  <b>See Also:</b>
 <dl>
-<dt>
-</dt><dd> <b>globus_ftp_client_handle_init()</b>, <b>globus_ftp_client_handle_destroy()</b>, <b>globus_ftp_client_handleattr_t</b>, <b>Debugging Plugin </b></dd></dl>
+<dd> <b>globus_ftp_client_handle_init()</b>, <b>globus_ftp_client_handle_destroy()</b>, <b>globus_ftp_client_handleattr_t</b>, <b>Debugging Plugin </b></dd></dl>
  
 
  
@@ -827,8 +795,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the transfer operation. 
  <i>source_url</i> The source url of the transfer operation. 
@@ -850,8 +817,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the utime operation. 
  <i>url</i> The url to utime. 
@@ -872,8 +838,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the list operation. 
  <i>url</i> The url of the list operation. 
@@ -891,8 +856,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> The plugin which is being notified. 
+<dd> <i>plugin</i> The plugin which is being notified. 
  <i>plugin_specific</i> Plugin-specific data. 
  <i>handle</i> The handle associated with the request. 
  <i>buffer</i> The buffer which is being written. 
@@ -958,8 +922,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the transfer.</dd></dl>
+<dd> <i>handle</i> The handle which is associated with the transfer.</dd></dl>
  
 
  
@@ -972,16 +935,14 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the transfer. 
+<dd> <i>handle</i> The handle which is associated with the transfer. 
  <i>num_channels</i> The number of channels to add to the transfer. 
  <i>stripe</i> The stripe number to have the channels added to.</dd></dl>
  
 
  <b>Note:</b>
 <dl>
-<dt>
-</dt><dd> Do the plugins need to be notified when this happens?</dd></dl>
+<dd> Do the plugins need to be notified when this happens?</dd></dl>
  
 
  
@@ -994,16 +955,14 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the transfer. 
+<dd> <i>handle</i> The handle which is associated with the transfer. 
  <i>num_channels</i> The number of channels to remove from the transfer. 
  <i>stripe</i> The stripe number to have the channels removed from.</dd></dl>
  
 
  <b>Note:</b>
 <dl>
-<dt>
-</dt><dd> Do the plugins need to be notified when this happens?</dd></dl>
+<dd> Do the plugins need to be notified when this happens?</dd></dl>
  
 
  
@@ -1018,8 +977,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the chgrp. 
+<dd> <i>handle</i> The handle which is associated with the chgrp. 
  <i>url</i> The destination URL of the transfer. This may be different than the original chgrp's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>group</i> The group name or ID to change the file to. 
  <i>attr</i> The attributes to use for the new transfer. This may be a modified version of the original chgrp's attribute set. 
@@ -1038,8 +996,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the chmod. 
+<dd> <i>handle</i> The handle which is associated with the chmod. 
  <i>url</i> The destination URL of the transfer. This may be different than the original chmod's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>mode</i> The file mode that will be applied. Must be an octal number repre- senting the bit pattern for the new permissions. 
  <i>attr</i> The attributes to use for the new transfer. This may be a modified version of the original chmod's attribute set. 
@@ -1058,8 +1015,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the cksm. 
+<dd> <i>handle</i> The handle which is associated with the cksm. 
  <i>url</i> The destination URL of the transfer. This may be different than the original cksm's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>offset</i> File offset to start calculating checksum. 
  <i>length</i> Length of data to read from the starting offset. Use -1 to read the entire file. 
@@ -1080,8 +1036,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the delete. 
+<dd> <i>handle</i> The handle which is associated with the delete. 
  <i>url</i> The destination URL of the transfer. This may be different than the original delete's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>attr</i> The attributes to use for the new transfer. This may be a modified version of the original delete's attribute set. 
  <i>when</i> Absolute time for when to restart the delete. The current control and data connections will be stopped immediately. If this completes before <b>when</b>, then the restart will be delayed until that time. Otherwise, it will be immediately restarted.</dd></dl>
@@ -1099,8 +1054,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the feat. 
+<dd> <i>handle</i> The handle which is associated with the feat. 
  <i>url</i> The destination URL of the transfer. This may be different than the original feat's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>attr</i> The attributes to use for the new transfer. This may be a modified version of the original feat's attribute set. 
  <i>when</i> Absolute time for when to restart the feat. The current control and data connections will be stopped immediately. If this completes before <b>when</b>, then the restart will be delayed until that time. Otherwise, it will be immediately restarted.</dd></dl>
@@ -1118,8 +1072,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the get. 
+<dd> <i>handle</i> The handle which is associated with the get. 
  <i>url</i> The source URL of the transfer. This may be different than the original get's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>attr</i> The attributes to use for the new transfer. This may be a modified version of the original get's attribute set. This may be useful when the plugin wishes to send restart markers to the FTP server to prevent re-sending the data which has already been sent. 
  <i>restart_marker</i> Plugin-provided restart marker for resuming at a non-default restart point. This may be used to implement a persistent restart across process invocations. The default behavior if this is NULL is to use any restart information which has been received by the ftp client library while processing this operation when restarted. 
@@ -1136,8 +1089,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the transfer. 
+<dd> <i>handle</i> The handle which is associated with the transfer. 
  <i>marker</i> Pointer to an uninitialized restart marker type</dd></dl>
  
 
@@ -1167,8 +1119,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the list. 
+<dd> <i>handle</i> The handle which is associated with the list. 
  <i>url</i> The destination URL of the transfer. This may be different than the original list's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>attr</i> The attributes to use for the new transfer. This may be a modified version of the original list's attribute set. 
  <i>when</i> Absolute time for when to restart the list. The current control and data connections will be stopped immediately. If this completes before <b>when</b>, then the restart will be delayed until that time. Otherwise, it will be immediately restarted.</dd></dl>
@@ -1186,8 +1137,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the list. 
+<dd> <i>handle</i> The handle which is associated with the list. 
  <i>url</i> The destination URL of the transfer. This may be different than the original list's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>attr</i> The attributes to use for the new transfer. This may be a modified version of the original list's attribute set. 
  <i>when</i> Absolute time for when to restart the list. The current control and data connections will be stopped immediately. If this completes before <b>when</b>, then the restart will be delayed until that time. Otherwise, it will be immediately restarted.</dd></dl>
@@ -1205,8 +1155,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the mkdir. 
+<dd> <i>handle</i> The handle which is associated with the mkdir. 
  <i>url</i> The destination URL of the transfer. This may be different than the original mkdir's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>attr</i> The attributes to use for the new transfer. This may be a modified version of the original mkdir's attribute set. 
  <i>when</i> Absolute time for when to restart the mkdir. The current control and data connections will be stopped immediately. If this completes before <b>when</b>, then the restart will be delayed until that time. Otherwise, it will be immediately restarted.</dd></dl>
@@ -1224,8 +1173,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the list. 
+<dd> <i>handle</i> The handle which is associated with the list. 
  <i>url</i> The destination URL of the transfer. This may be different than the original list's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>attr</i> The attributes to use for the new transfer. This may be a modified version of the original list's attribute set. 
  <i>when</i> Absolute time for when to restart the list. The current control and data connections will be stopped immediately. If this completes before <b>when</b>, then the restart will be delayed until that time. Otherwise, it will be immediately restarted.</dd></dl>
@@ -1243,8 +1191,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the operation. 
+<dd> <i>handle</i> The handle which is associated with the operation. 
  <i>url</i> The source URL of the modification time check. This may be different than the original operations URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>attr</i> The attributes to use for the new operation. This may be a modified version of the original operations's attribute set. 
  <i>when</i> Absolute time for when to restart the modification time check. The current control and data connections will be stopped immediately. If this completes before <b>when</b>, then the restart will be delayed until that time. Otherwise, it will be immediately restarted.</dd></dl>
@@ -1262,8 +1209,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the move. 
+<dd> <i>handle</i> The handle which is associated with the move. 
  <i>source_url</i> The source URL of the move. This may be different than the original get's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>dest_url</i> The destination URL of the move. This may be different than the original get's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. Note that only the path component of this URL is used. 
  <i>attr</i> The attributes to use for the new transfer. This may be a modified version of the original move's attribute set. This may be useful when the plugin wishes to send restart markers to the FTP server to prevent re-sending the data which has already been sent. 
@@ -1282,8 +1228,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the put. 
+<dd> <i>handle</i> The handle which is associated with the put. 
  <i>url</i> The URL of the transfer. This may be different than the original put's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. If the put is restarted with a different URL, the plugin must re-send any data which has already been acknowledged by it's callback. 
  <i>attr</i> The attributes to use for the new transfer. This may be a modified version of the original put's attribute set. This may be useful when the plugin wishes to send restart markers to the FTP server to prevent re-sending the data which has already been sent. 
  <i>restart_marker</i> Plugin-provided restart marker for resuming at a non-default restart point. This may be used to implement a persistent restart across process invocations. The default behavior if this is NULL is to use any restart information which has been received by the ftp client library while processing this operation when restarted. 
@@ -1302,8 +1247,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the list. 
+<dd> <i>handle</i> The handle which is associated with the list. 
  <i>url</i> The destination URL of the transfer. This may be different than the original list's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>attr</i> The attributes to use for the new transfer. This may be a modified version of the original list's attribute set. 
  <i>when</i> Absolute time for when to restart the list. The current control and data connections will be stopped immediately. If this completes before <b>when</b>, then the restart will be delayed until that time. Otherwise, it will be immediately restarted.</dd></dl>
@@ -1321,8 +1265,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the rmdir. 
+<dd> <i>handle</i> The handle which is associated with the rmdir. 
  <i>url</i> The destination URL of the transfer. This may be different than the original rmdir's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>attr</i> The attributes to use for the new transfer. This may be a modified version of the original rmdir's attribute set. 
  <i>when</i> Absolute time for when to restart the rmdir. The current control and data connections will be stopped immediately. If this completes before <b>when</b>, then the restart will be delayed until that time. Otherwise, it will be immediately restarted.</dd></dl>
@@ -1340,8 +1283,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the operation. 
+<dd> <i>handle</i> The handle which is associated with the operation. 
  <i>url</i> The source URL of the size check. This may be different than the original operations URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>attr</i> The attributes to use for the new operation. This may be a modified version of the original operations's attribute set. 
  <i>when</i> Absolute time for when to restart the size check. The current control and data connections will be stopped immediately. If this completes before <b>when</b>, then the restart will be delayed until that time. Otherwise, it will be immediately restarted.</dd></dl>
@@ -1359,8 +1301,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the list. 
+<dd> <i>handle</i> The handle which is associated with the list. 
  <i>url</i> The destination URL of the transfer. This may be different than the original list's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>attr</i> The attributes to use for the new transfer. This may be a modified version of the original list's attribute set. 
  <i>when</i> Absolute time for when to restart the list. The current control and data connections will be stopped immediately. If this completes before <b>when</b>, then the restart will be delayed until that time. Otherwise, it will be immediately restarted.</dd></dl>
@@ -1378,8 +1319,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the chgrp. 
+<dd> <i>handle</i> The handle which is associated with the chgrp. 
  <i>url</i> The destination URL of the transfer. This may be different than the original symlink's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>link_url</i> The URL to symbolically link the file to. 
  <i>attr</i> The attributes to use for the new transfer. This may be a modified version of the original symlink's attribute set. 
@@ -1398,8 +1338,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the transfer. 
+<dd> <i>handle</i> The handle which is associated with the transfer. 
  <i>source_url</i> The source URL of the transfer. This may be different than the original URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL 
  <i>source_attr</i> The attributes to use for the new transfer. This may be a modified version of the original transfer's attribute set. This may be useful when the plugin wishes to send restart markers to the FTP server to prevent re-sending the data which has already been sent. 
  <i>dest_url</i> The destination URL of the transfer. This may be different than the original destination URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
@@ -1420,8 +1359,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the chgrp. 
+<dd> <i>handle</i> The handle which is associated with the chgrp. 
  <i>url</i> The destination URL of the transfer. This may be different than the original utime's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>utime_time</i> The time value to change the file to. 
  <i>attr</i> The attributes to use for the new transfer. This may be a modified version of the original utime's attribute set. 
@@ -1440,8 +1378,7 @@ Plugins -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle which is associated with the list. 
+<dd> <i>handle</i> The handle which is associated with the list. 
  <i>url</i> The destination URL of the transfer. This may be different than the original list's URL, if the plugin decides to redirect to another FTP server due to performance or reliability problems with the original URL. 
  <i>attr</i> The attributes to use for the new transfer. This may be a modified version of the original list's attribute set. 
  <i>when</i> Absolute time for when to restart the list. The current control and data connections will be stopped immediately. If this completes before <b>when</b>, then the restart will be delayed until that time. Otherwise, it will be immediately restarted.</dd></dl>
@@ -1458,12 +1395,6 @@ Plugins -
 
 
 <dt><a HREF="#lbBS">Enumeration Type Documentation</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBU">Function Documentation</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbCU">Author</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbBU">Function Documentation</a>
+</dt><dt><a HREF="#lbCU">Author</a>
+</dt></dl>

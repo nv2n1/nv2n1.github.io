@@ -10,27 +10,27 @@ description: "gcov – coverage testing tool"
 
 <p> gcov &#8211; coverage testing tool </p>
 <h2>SYNOPSIS</h2>
-<p> gcov [<code>-v</code>|<code>&#8211;version</code>] [<code>-h</code>|<code>&#8211;help</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-a</code>|<code>&#8211;all-blocks</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-b</code>|<code>&#8211;branch-probabilities</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-c</code>|<code>&#8211;branch-counts</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-d</code>|<code>&#8211;display-progress</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-f</code>|<code>&#8211;function-summaries</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-i</code>|<code>&#8211;json-format</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-j</code>|<code>&#8211;human-readable</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-k</code>|<code>&#8211;use-colors</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-l</code>|<code>&#8211;long-file-names</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-m</code>|<code>&#8211;demangled-names</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-n</code>|<code>&#8211;no-output</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-o</code>|<code>&#8211;object-directory</code>&nbsp;<i>directory|file</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-p</code>|<code>&#8211;preserve-paths</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-q</code>|<code>&#8211;use-hotness-colors</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-r</code>|<code>&#8211;relative-only</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-s</code>|<code>&#8211;source-prefix</code>&nbsp;<i>directory</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-t</code>|<code>&#8211;stdout</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-u</code>|<code>&#8211;unconditional-branches</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-x</code>|<code>&#8211;hash-filenames</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>files</i></p>
+<p> gcov [<code>-v</code>|<code>--version</code>] [<code>-h</code>|<code>--help</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-a</code>|<code>--all-blocks</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-b</code>|<code>--branch-probabilities</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-c</code>|<code>--branch-counts</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-d</code>|<code>--display-progress</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-f</code>|<code>--function-summaries</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-i</code>|<code>--json-format</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-j</code>|<code>--human-readable</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-k</code>|<code>--use-colors</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-l</code>|<code>--long-file-names</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-m</code>|<code>--demangled-names</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-n</code>|<code>--no-output</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-o</code>|<code>--object-directory</code>&nbsp;<i>directory|file</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-p</code>|<code>--preserve-paths</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-q</code>|<code>--use-hotness-colors</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-r</code>|<code>--relative-only</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-s</code>|<code>--source-prefix</code>&nbsp;<i>directory</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-t</code>|<code>--stdout</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-u</code>|<code>--unconditional-branches</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-x</code>|<code>--hash-filenames</code>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>files</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>gcov</code> is a test coverage program. Use it in concert with GCC to analyze your programs to help create more efficient, faster running code and to discover untested parts of your program. You can use <code>gcov</code> as a profiling tool to help discover where your optimization efforts will best affect your code. You can also use <code>gcov</code> along with the other profiling tool, <code>gprof</code>, to assess which parts of your code use the greatest amount of computing time. </p>
 <p> Profiling tools help you analyze your code&#8217;s performance. Using a profiler such as <code>gcov</code> or <code>gprof</code>, you can find out some basic performance statistics, such as:</p>
@@ -49,32 +49,25 @@ description: "gcov – coverage testing tool"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-a</code></dt>
-<dd>
-</dd><dt><code>&#8211;all-blocks</code></dt>
+<dt><code>--all-blocks</code></dt>
 <dd> Write individual execution counts for every basic block. Normally gcov outputs execution counts only for the main blocks of a line. With this option you can determine if blocks within a single line are not being executed.</dd>
 <dt><code>-b</code></dt>
-<dd>
-</dd><dt><code>&#8211;branch-probabilities</code></dt>
+<dt><code>--branch-probabilities</code></dt>
 <dd> Write branch frequencies to the output file, and write branch summary info to the standard output. This option allows you to see how often each branch in your program was taken. Unconditional branches will not be shown, unless the <code>-u</code> option is given.</dd>
 <dt><code>-c</code></dt>
-<dd>
-</dd><dt><code>&#8211;branch-counts</code></dt>
+<dt><code>--branch-counts</code></dt>
 <dd> Write branch frequencies as the number of branches taken, rather than the percentage of branches taken.</dd>
 <dt><code>-d</code></dt>
-<dd>
-</dd><dt><code>&#8211;display-progress</code></dt>
+<dt><code>--display-progress</code></dt>
 <dd> Display the progress on the standard output.</dd>
 <dt><code>-f</code></dt>
-<dd>
-</dd><dt><code>&#8211;function-summaries</code></dt>
+<dt><code>--function-summaries</code></dt>
 <dd> Output summaries for each function in addition to the file level summary.</dd>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help about using <code>gcov</code> (on the standard output), and exit without doing any further processing.</dd>
 <dt><code>-i</code></dt>
-<dd>
-</dd><dt><code>&#8211;json-format</code></dt>
+<dt><code>--json-format</code></dt>
 <dd> Output gcov file in an easy-to-parse JSON intermediate format which does not require source code for generation. The JSON file is compressed with gzip compression algorithm and the files have <i>.gcov.json.gz</i> extension. </dd>
 <p> Structure of the JSON is following: </p>
 <pre><code>
@@ -98,8 +91,7 @@ description: "gcov – coverage testing tool"
 <dd> <i>gcc_version</i>: version of the GCC compiler</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Each <i>file</i> has the following form: </p>
 <p>{<br/>
     &#8220;file&#8221; : &lt;file_name&gt;,<br/>
@@ -112,8 +104,7 @@ description: "gcov – coverage testing tool"
 <dd> <i>file_name</i>: name of the source file</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Each <i>function</i> has the following form: </p>
 <pre>
         {
@@ -150,8 +141,7 @@ description: "gcov – coverage testing tool"
 <dd> <i>start_line</i>: line in the source file where the function begins</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that line numbers and column numbers number from 1. In the current implementation, <i>start_line</i> and <i>start_column</i> do not include any template parameters and the leading return type but that this is likely to be fixed in the future. </p>
 <p> Each <i>line</i> has the following form: </p>
 <p>{<br/>
@@ -172,8 +162,7 @@ description: "gcov – coverage testing tool"
 <dd> <i>function_name</i>: a name of a function this <i>line</i> belongs to (for a line with an inlined statements can be not set)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Each <i>branch</i> has the following form: </p>
 <pre>
         {
@@ -194,66 +183,50 @@ description: "gcov – coverage testing tool"
 <dl>
 </dl>
 <dt><code>-j</code></dt>
-<dd>
-</dd><dt><code>&#8211;human-readable</code></dt>
+<dt><code>--human-readable</code></dt>
 <dd> Write counts in human readable format (like 24.6k).</dd>
 <dt><code>-k</code></dt>
-<dd>
-</dd><dt><code>&#8211;use-colors</code></dt>
+<dt><code>--use-colors</code></dt>
 <dd> Use colors for lines of code that have zero coverage. We use red color for non-exceptional lines and cyan for exceptional. Same colors are used for basic blocks with <code>-a</code> option.</dd>
 <dt><code>-l</code></dt>
-<dd>
-</dd><dt><code>&#8211;long-file-names</code></dt>
+<dt><code>--long-file-names</code></dt>
 <dd> Create long file names for included source files. For example, if the header file <i>x.h</i> contains code, and was included in the file <i>a.c</i>, then running <code>gcov</code> on the file <i>a.c</i> will produce an output file called <i>a.c##x.h.gcov</i> instead of <i>x.h.gcov</i>. This can be useful if <i>x.h</i> is included in multiple source files and you want to see the individual contributions. If you use the <code>-p</code> option, both the including and included file names will be complete path names.</dd>
 <dt><code>-m</code></dt>
-<dd>
-</dd><dt><code>&#8211;demangled-names</code></dt>
+<dt><code>--demangled-names</code></dt>
 <dd> Display demangled function names in output. The default is to show mangled function names.</dd>
 <dt><code>-n</code></dt>
-<dd>
-</dd><dt><code>&#8211;no-output</code></dt>
+<dt><code>--no-output</code></dt>
 <dd> Do not create the <code>gcov</code> output file.</dd>
 <dt><code>-o</code> <i>directory|file</i></dt>
-<dd>
-</dd><dt><code>&#8211;object-directory</code> <i>directory</i></dt>
-<dd>
-</dd><dt><code>&#8211;object-file</code> <i>file</i></dt>
+<dt><code>--object-directory</code> <i>directory</i></dt>
+<dt><code>--object-file</code> <i>file</i></dt>
 <dd> Specify either the directory containing the gcov data files, or the object path name. The <i>.gcno</i>, and <i>.gcda</i> data files are searched for using this option. If a directory is specified, the data files are in that directory and named after the input file name, without its extension. If a file is specified here, the data files are named after that file, without its extension.</dd>
 <dt><code>-p</code></dt>
-<dd>
-</dd><dt><code>&#8211;preserve-paths</code></dt>
+<dt><code>--preserve-paths</code></dt>
 <dd> Preserve complete path information in the names of generated <i>.gcov</i> files. Without this option, just the filename component is used. With this option, all directories are used, with <code>/</code> characters translated to <code>#</code> characters, <i>.</i> directory components removed and unremoveable <i>..</i> components renamed to <code>^</code>. This is useful if sourcefiles are in several different directories.</dd>
 <dt><code>-q</code></dt>
-<dd>
-</dd><dt><code>&#8211;use-hotness-colors</code></dt>
+<dt><code>--use-hotness-colors</code></dt>
 <dd> Emit perf-like colored output for hot lines. Legend of the color scale is printed at the very beginning of the output file.</dd>
 <dt><code>-r</code></dt>
-<dd>
-</dd><dt><code>&#8211;relative-only</code></dt>
+<dt><code>--relative-only</code></dt>
 <dd> Only output information about source files with a relative pathname (after source prefix elision). Absolute paths are usually system header files and coverage of any inline functions therein is normally uninteresting.</dd>
 <dt><code>-s</code> <i>directory</i></dt>
-<dd>
-</dd><dt><code>&#8211;source-prefix</code> <i>directory</i></dt>
+<dt><code>--source-prefix</code> <i>directory</i></dt>
 <dd> A prefix for source file names to remove when generating the output coverage files. This option is useful when building in a separate directory, and the pathname to the source directory is not wanted when determining the output file names. Note that this prefix detection is applied before determining whether the source file is absolute.</dd>
 <dt><code>-t</code></dt>
-<dd>
-</dd><dt><code>&#8211;stdout</code></dt>
+<dt><code>--stdout</code></dt>
 <dd> Output to standard output instead of output files.</dd>
 <dt><code>-u</code></dt>
-<dd>
-</dd><dt><code>&#8211;unconditional-branches</code></dt>
+<dt><code>--unconditional-branches</code></dt>
 <dd> When branch probabilities are given, include those of unconditional branches. Unconditional branches are normally not interesting.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display the <code>gcov</code> version number (on the standard output), and exit without doing any further processing.</dd>
 <dt><code>-w</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Print verbose informations related to basic blocks and arcs.</dd>
 <dt><code>-x</code></dt>
-<dd>
-</dd><dt><code>&#8211;hash-filenames</code></dt>
+<dt><code>--hash-filenames</code></dt>
 <dd> When using <i>&#8211;preserve-paths</i>, gcov uses the full pathname of the source files to create an output filename. This can lead to long filenames that can overflow filesystem limits. This option creates names of the form <i>source-file##md5.gcov</i>, where the <i>source-file</i> component is the final filename part and the <i>md5</i> component is calculated from the full mangled name that would have been used otherwise. The option is an alternative to the <i>&#8211;preserve-paths</i> on systems which have a filesystem limit.</dd></dl>
 <p> <code>gcov</code> should be run with the current directory the same as that when you invoked the compiler. Otherwise it will not be able to locate the source files. <code>gcov</code> produces files called <i>mangledname.gcov</i> in the current directory. These contain the coverage information of the source file they correspond to. One <i>.gcov</i> file is produced for each source (or header) file containing code, which was compiled to produce the data files. The <i>mangledname</i> part of the output file name is usually simply the source file name, but can be something more complicated if the <code>-l</code> or <code>-p</code> options are given. Refer to those options for details. </p>
 <p> If you invoke <code>gcov</code> with multiple input files, the contributions from each input file are summed. Typically you would invoke it with the same list of files as the final link of your executable. </p>
@@ -261,8 +234,8 @@ description: "gcov – coverage testing tool"
 <pre>
         &lt;execution_count&gt;:&lt;line_number&gt;:&lt;source line text&gt;
 </pre>
-<p> Additional block information may succeed each line, when requested by command line option. The <i>execution_count</i> is <code>&#8211;</code> for lines containing no code. Unexecuted lines are marked <code>#####</code> or <code>=====</code>, depending on whether they are reachable by non-exceptional paths or only exceptional paths such as C++ exception handlers, respectively. Given the <code>-a</code> option, unexecuted blocks are marked <code>$$$$$</code> or <code>%%%%%</code>, depending on whether a basic block is reachable via non-exceptional or exceptional paths. Executed basic blocks having a statement with zero <i>execution_count</i> end with <code>*</code> character and are colored with magenta color with the <code>-k</code> option. This functionality is not supported in Ada. </p>
-<p> Note that GCC can completely remove the bodies of functions that are not needed &#8212; for instance if they are inlined everywhere. Such functions are marked with <code>&#8211;</code>, which can be confusing. Use the <code>-fkeep-inline-functions</code> and <code>-fkeep-static-functions</code> options to retain these functions and allow gcov to properly show their <i>execution_count</i>. </p>
+<p> Additional block information may succeed each line, when requested by command line option. The <i>execution_count</i> is <code>--</code> for lines containing no code. Unexecuted lines are marked <code>#####</code> or <code>=====</code>, depending on whether they are reachable by non-exceptional paths or only exceptional paths such as C++ exception handlers, respectively. Given the <code>-a</code> option, unexecuted blocks are marked <code>$$$$$</code> or <code>%%%%%</code>, depending on whether a basic block is reachable via non-exceptional or exceptional paths. Executed basic blocks having a statement with zero <i>execution_count</i> end with <code>*</code> character and are colored with magenta color with the <code>-k</code> option. This functionality is not supported in Ada. </p>
+<p> Note that GCC can completely remove the bodies of functions that are not needed &#8212; for instance if they are inlined everywhere. Such functions are marked with <code>--</code>, which can be confusing. Use the <code>-fkeep-inline-functions</code> and <code>-fkeep-static-functions</code> options to retain these functions and allow gcov to properly show their <i>execution_count</i>. </p>
 <p> Some lines of information at the start have <i>line_number</i> of zero. These preamble lines are of the form </p>
 <pre>
         -:0:&lt;tag&gt;:&lt;value&gt;
@@ -274,7 +247,7 @@ description: "gcov – coverage testing tool"
 </pre>
 <p> The <i>information</i> is human readable, but designed to be simple enough for machine parsing too. </p>
 <p> When printing percentages, 0% and 100% are only printed when the values are <i>exactly</i> 0% and 100% respectively. Other values which would conventionally be rounded to 0% or 100% are instead printed as the nearest non-boundary value. </p>
-<p> When using <code>gcov</code>, you must first compile your program with a special GCC option <code>&#8211;coverage</code>. This tells the compiler to generate additional information needed by gcov (basically a flow graph of the program) and also includes additional code in the object files for generating the extra profiling information needed by gcov. These additional files are placed in the directory where the object file is located. </p>
+<p> When using <code>gcov</code>, you must first compile your program with a special GCC option <code>--coverage</code>. This tells the compiler to generate additional information needed by gcov (basically a flow graph of the program) and also includes additional code in the object files for generating the extra profiling information needed by gcov. These additional files are placed in the directory where the object file is located. </p>
 <p> Running the program will cause profile output to be generated. For each source file compiled with <code>-fprofile-arcs</code>, an accompanying <i>.gcda</i> file will be placed in the object file directory. </p>
 <p> Running <code>gcov</code> with your program&#8217;s source file names as arguments will now produce a listing of the code along with frequency of execution for each line. For example, if your program is called <i>tmp.cpp</i>, this is what you see when you use the basic <code>gcov</code> facility: </p>
 <pre>
@@ -476,7 +449,7 @@ description: "gcov – coverage testing tool"
 <p> The execution counts are cumulative. If the example program were executed again without removing the <i>.gcda</i> file, the count for the number of times each line in the source was executed would be added to the results of the previous run(s). This is potentially useful in several ways. For example, it could be used to accumulate data over a number of program runs as part of a test verification suite, or to provide more accurate long-term information over a large number of program runs. </p>
 <p> The data in the <i>.gcda</i> files is saved immediately before the program exits. For each source file compiled with <code>-fprofile-arcs</code>, the profiling code first attempts to read in an existing <i>.gcda</i> file; if the file doesn&#8217;t match the executable (differing number of basic block counts) it will ignore the contents of the file. It then adds in the new execution counts and finally writes the data to the file.</p>
 <h3>Using <code>gcov</code> with GCC Optimization</h3>
-<p> If you plan to use <code>gcov</code> to help optimize your code, you must first compile your program with a special GCC option <code>&#8211;coverage</code>. Aside from that, you can use any other GCC options; but if you want to prove that every single line in your program was executed, you should not compile with optimization at the same time. On some machines the optimizer can eliminate some simple code lines by combining them with other lines. For example, code like this: </p>
+<p> If you plan to use <code>gcov</code> to help optimize your code, you must first compile your program with a special GCC option <code>--coverage</code>. Aside from that, you can use any other GCC options; but if you want to prove that every single line in your program was executed, you should not compile with optimization at the same time. On some machines the optimizer can eliminate some simple code lines by combining them with other lines. For example, code like this: </p>
 <p>if (a != b)<br/>
     c = 1;<br/>
 else<br/>
@@ -490,7 +463,7 @@ else<br/>
 <p> Inlineable functions can create unexpected line counts. Line counts are shown for the source code of the inlineable function, but what is shown depends on where the function is inlined, or if it is not inlined at all. </p>
 <p> If the function is not inlined, the compiler must emit an out of line copy of the function, in any object file that needs it. If <i>fileA.o</i> and <i>fileB.o</i> both contain out of line bodies of a particular inlineable function, they will also both contain coverage counts for that function. When <i>fileA.o</i> and <i>fileB.o</i> are linked together, the linker will, on many systems, select one of those out of line bodies for all calls to that function, and remove or ignore the other. Unfortunately, it will not remove the coverage counters for the unused function body. Hence when instrumented, all but one use of that function will show zero counts. </p>
 <p> If the function is inlined in several places, the block structure in each location might not be the same. For instance, a condition might now be calculable at compile time in some instances. Because the coverage of all the uses of the inline function will be shown for the same source lines, the line counts themselves might seem inconsistent. </p>
-<p> Long-running applications can use the <tt>&quot;__gcov_reset&quot;</tt> and <tt>&quot;__gcov_dump&quot;</tt> facilities to restrict profile collection to the program region of interest. Calling <tt>&quot;__gcov_reset(void)&quot;</tt> will clear all profile counters to zero, and calling <tt>&quot;__gcov_dump(void)&quot;</tt> will cause the profile information collected at that point to be dumped to <i>.gcda</i> output files. Instrumented applications use a static destructor with priority 99 to invoke the <tt>&quot;__gcov_dump&quot;</tt> function. Thus <tt>&quot;__gcov_dump&quot;</tt> is executed after all user defined static destructors, as well as handlers registered with <tt>&quot;atexit&quot;</tt>. If an executable loads a dynamic shared object via dlopen functionality, <code>-Wl,&#8211;dynamic-list-data</code> is needed to dump all profile data. </p>
+<p> Long-running applications can use the <tt>&quot;__gcov_reset&quot;</tt> and <tt>&quot;__gcov_dump&quot;</tt> facilities to restrict profile collection to the program region of interest. Calling <tt>&quot;__gcov_reset(void)&quot;</tt> will clear all profile counters to zero, and calling <tt>&quot;__gcov_dump(void)&quot;</tt> will cause the profile information collected at that point to be dumped to <i>.gcda</i> output files. Instrumented applications use a static destructor with priority 99 to invoke the <tt>&quot;__gcov_dump&quot;</tt> function. Thus <tt>&quot;__gcov_dump&quot;</tt> is executed after all user defined static destructors, as well as handlers registered with <tt>&quot;atexit&quot;</tt>. If an executable loads a dynamic shared object via dlopen functionality, <code>-Wl,--dynamic-list-data</code> is needed to dump all profile data. </p>
 <p> Profiling run-time library reports various errors related to profile manipulation and profile saving. Errors are printed into standard error output or <code>GCOV_ERROR_FILE</code> file, if environment variable is used. In order to terminate immediately after an errors occurs set <code>GCOV_EXIT_AT_ERROR</code> environment variable. That can help users to find profile clashing which leads to a misleading profile.</p>
 <h2>SEE ALSO</h2>
 <p> <i>gpl</i>(7), <i>gfdl</i>(7), <i>fsf-funding</i>(7), <i><a href="/docs/linux/man/1-gcc/">gcc</a></i>(1) and the Info entry for <i>gcc</i>.</p>

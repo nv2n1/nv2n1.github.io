@@ -27,7 +27,7 @@ description: "zunbdb5.f –"
  is returned. This vector is chosen in an arbitrary but deterministic
  way..fi
 <code>Parameters:</code>
-<dl><dt></dt><dd><i>M1</i> 
+<dl><dd><i>M1</i> 
  M1 is INTEGER
  The dimension of X1 and the number of rows in Q1. 0 &lt;= M1.</pre>
 <p><i>M2</i> </p>
@@ -72,7 +72,7 @@ description: "zunbdb5.f –"
 <pre> INFO is INTEGER
  = 0: successful exit.
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -4,6 +4,7 @@ name: "ncl_wmgeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_wmgeti/"
+description: "WMGETI - Retrieves the integral value of an internal parameter of type INTEGER."
 ---
 
 WMGETI - Retrieves the integral value of an internal parameter of type INTEGER.

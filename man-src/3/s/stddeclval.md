@@ -4,6 +4,7 @@ name: "stddeclval"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddeclval/"
+description: "std::declval - std::declval"
 ---
 
 std::declval - std::declval
@@ -61,14 +62,14 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;n1 = 1 
-&nbsp;<wbr>&nbsp;n2 = 1
+&nbsp;&nbsp;n1 = 1 
+&nbsp;&nbsp;n2 = 1
 
 <h2>See also</h2>
 
 decltype_specifier defines a type equivalent to the type of an expression <i>(C++11)</i> 
 result_of 
 invoke_result deduces the result type of invoking a callable object with a set of arguments 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i>(removed in C++20) 
 <i>(C++17)</i> 

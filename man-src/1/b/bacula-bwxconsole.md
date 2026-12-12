@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-bacula-bwxconsole/"
 description: "bwx-console – Bacula's management Console"
 ---
 
-<p>&nbsp;<wbr>bwx-console &#8211; Bacula&#8217;s management Console </p>
+<p>&nbsp;bwx-console &#8211; Bacula&#8217;s management Console </p>
 <h2>SYNOPSIS</h2>
 <p> <code>bwx-console</code> [options] </p>
 <h2>DESCRIPTION</h2>

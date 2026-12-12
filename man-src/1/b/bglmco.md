@@ -15,10 +15,8 @@ description: "bglmco – produces module checksum object files."
 <p> <code>bglmco</code> reads <i>sourcefile</i> and produces a module checksum object file. This bglmco file is used to ensure modules coherence in Bigloo Makefiles. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>
-</dt><dt><code>-v</code></dt>
-<dd>
-</dd><dd> Verbose mode </dd>
+<dt><code>-v</code></dt>
+<dd> Verbose mode </dd>
 <dt><code>-v</code></dt>
 <dd> Verbose mode. </dd>
 <dt><code>-s</code></dt>

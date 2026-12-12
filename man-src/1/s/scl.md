@@ -12,9 +12,9 @@ description: "scl – Setup and run software from Software Collection environmen
 <h2>SYNOPSIS</h2>
 <p> <code>scl</code> <i>&lt;action&gt;</i> <i>&lt;collection1&gt;</i> [<i>&lt;collection2&gt; &#8230;</i>] <i>&lt;command&gt;</i> </p>
 <p> <code>scl</code> <i>&lt;action&gt;</i> <i>&lt;collection1&gt;</i> [<i>&lt;collection2&gt; &#8230;</i>] &#8212; <i>&lt;command&gt;</i> </p>
-<p> <code>scl</code> {<code>-l|&#8211;list</code>} [<i>&lt;collection1&gt; &lt;collection2&gt; &#8230;</i>] </p>
+<p> <code>scl</code> {<code>-l|--list</code>} [<i>&lt;collection1&gt; &lt;collection2&gt; &#8230;</i>] </p>
 <p> <code>scl register</code> <i>&lt;path&gt;</i></p>
-<p> <code>scl deregister</code> <i>&lt;collection&gt;</i> [<code>&#8211;force</code>]</p>
+<p> <code>scl deregister</code> <i>&lt;collection&gt;</i> [<code>--force</code>]</p>
 <h2>DESCRIPTION</h2>
 <p> This manual page documents <code>scl</code>, a program which is an utility for running software packaged as a Software Collection. </p>
 <p> <code>scl</code> utility allows to execute an application which is not located in the filesystem root hierarchy but is present in an alternative location. This application can still use and benefit from software installed in the root filesystem. In order to let an application be visible to the system one has to use <code>scl</code> utility as an interface. </p>
@@ -25,14 +25,14 @@ description: "scl – Setup and run software from Software Collection environmen
 <p> Note: some commands modify user environment in some way. Those commands may potentially break SCLs, as their activation also usually depends on env. modification as well. Typical examples of such commands are <code>su</code> and <code>sudo</code>. Every collection modifies the environment differently, thus more details may be found in the documentation of the particular collection.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-l, &#8211;list</code></dt>
+<dt><code>-l, --list</code></dt>
 <dd> Lists all installed Software Collections on the system.</dd>
-<dt><code>-l, &#8211;list</code> <i>&lt;collection1&gt; &lt;collection2&gt; &#8230;</i></dt>
+<dt><code>-l, --list</code> <i>&lt;collection1&gt; &lt;collection2&gt; &#8230;</i></dt>
 <dd> If a collection name is specified then list of installed packages belonging to the collection is listed.</dd>
 <dt><code>register</code> <i>&lt;path&gt;</i></dt>
 <dd> If <i>&lt;path&gt;</i> leads to valid SCL file structure, <code>scl</code> will register that as a SCL. <i>&lt;path&gt;</i> directory needs to contain <code>enable</code> scriptlet and <code>root</code> directory, to be considered valid SCL. &lt;path&gt; needs to be an absolute path to the collection location.</dd>
-<dt><code>deregister</code> <i>&lt;collection&gt;</i> [<code>&#8211;force</code>]</dt>
-<dd> <i>&lt;collection&gt;</i> will no longer be considered SCL. If the <i>&lt;collection&gt;</i> was installed locally, then the use of <code>&#8211;force</code> is needed.i</dd></dl>
+<dt><code>deregister</code> <i>&lt;collection&gt;</i> [<code>--force</code>]</dt>
+<dd> <i>&lt;collection&gt;</i> will no longer be considered SCL. If the <i>&lt;collection&gt;</i> was installed locally, then the use of <code>--force</code> is needed.i</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>scl enable example &#8216;less &#8211;version&#8217;</dt>
@@ -47,7 +47,7 @@ description: "scl – Setup and run software from Software Collection environmen
 <dd> list all packages within example collection scl register /foo/bar registers new collection with a name bar</dd>
 <dt>scl deregister bar &#8211;force</dt>
 <dd> forces the deregistration of collection bar</dd>
-<dt></dt></dl>
+</dl>
 <h2>AUTHOR</h2>
 <dd>
 <p> <code>scl</code> was written by Jindrich Novy &lt;jnovy [at] redhat.com&gt; and Jan Zeleny &lt;jzeleny [at] redhat.com&gt; </p>

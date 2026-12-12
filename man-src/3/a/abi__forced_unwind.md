@@ -4,6 +4,7 @@ name: "abi__forced_unwind"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-abi__forced_unwind/"
+description: "__cxxabiv1::__forced_unwind -"
 ---
 
 __cxxabiv1::__forced_unwind - 

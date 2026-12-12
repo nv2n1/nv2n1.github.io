@@ -16,35 +16,35 @@ description: "cargo-yank – Remove a pushed crate from the index"
 <p> Note that existing crates locked to a yanked version will still be able to download the yanked version to use it. Cargo will, however, not allow any new crates to be locked to any yanked version. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print this message.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;vers </code>VERSION</dt>
+<dt><code>--vers </code>VERSION</dt>
 <dd> The version to yank or un-yank.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;undo</code></dt>
+<dt><code>--undo</code></dt>
 <dd> Undo a yank, putting a version back into the index.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;index </code>INDEX</dt>
+<dt><code>--index </code>INDEX</dt>
 <dd> Registry index to yank from.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;token </code>TOKEN</dt>
+<dt><code>--token </code>TOKEN</dt>
 <dd> API token to use when authenticating.</dd>
 <dl>
 </dl>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Use verbose output.</dd>
 <dl>
 </dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> No output printed to stdout.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;color </code>WHEN</dt>
+<dt><code>--color </code>WHEN</dt>
 <dd> Coloring: auto, always, never.</dd>
 <dl>
 </dl>

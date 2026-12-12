@@ -13,8 +13,7 @@ description: "irq_chip_set_type_parent – Set IRQ type on the parent interrupt"
 <h2>Arguments</h2>
 <p><i>data</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to interrupt specific data</dd></dl>
+<dd>Pointer to interrupt specific data</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>IRQ_TYPE_{LEVEL,EDGE}_* value &#8211; see include/linux/irq.h</dd></dl>

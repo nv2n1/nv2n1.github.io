@@ -17,19 +17,19 @@ description: "sg_turs – send one or more SCSI TEST UNIT READY commands"
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>print out the usage message then exit.</dd>
-<dt><code>-n</code>, <code>&#8211;number</code>=<i>NUM</i></dt>
+<dt><code>-n</code>, <code>--number</code>=<i>NUM</i></dt>
 <dd>performs TEST UNIT READY <i>NUM</i> times. If not given defaults to 1. These suffix multipliers are permitted: c C *1; w W *2; b B *512; k K KiB *1,024; KB *1,000; m M MiB *1,048,576; MB *1,000,000; g G GiB *1,073,741,824; and GB *1,000,000,000 . Also a suffix of the form &quot;x&lt;n&gt;&quot; multiplies the leading number by &lt;n&gt;. Alternatively a hex number may be given, prefixed by either &#8216;0x&#8217; or has a trailing &#8216;h&#8217;.</dd>
-<dt><code>-O</code>, <code>&#8211;old</code></dt>
+<dt><code>-O</code>, <code>--old</code></dt>
 <dd>switch to older style options.</dd>
-<dt><code>-p</code>, <code>&#8211;progress</code></dt>
+<dt><code>-p</code>, <code>--progress</code></dt>
 <dd>show progress indication (a percentage) if available. If <i>&#8211;number=NUM</i> is given, <i>NUM</i> is greater than 1 and an initial progress indication was detected then this utility waits 30 seconds before subsequent checks. Exits when <i>NUM</i> is reached or there are no more progress indications. Ignores <i>&#8211;time</i> option. See NOTES section below.</dd>
-<dt><code>-t</code>, <code>&#8211;time</code></dt>
+<dt><code>-t</code>, <code>--time</code></dt>
 <dd>after completing the requested number of TEST UNIT READY commands, outputs the total duration and the average number of commands executed per second.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase level or verbosity.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print version string then exit.</dd></dl>
 <h2>Notes</h2>
 <p>The progress indication is optionally part of the sense data. When a prior command that takes a long time to complete (and typically precludes other media access commands) is still underway, the progress indication can be used to determine how long before the device returns to its normal state. </p>

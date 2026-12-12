@@ -5,6 +5,7 @@ name: "net-server"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-net-server/"
+description: "net-server - Base Net::Server starting module"
 ---
 
 net-server - Base Net::Server starting module 

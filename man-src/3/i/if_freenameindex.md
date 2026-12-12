@@ -56,17 +56,17 @@ void if_freenameindex(struct if_nameindex *ptr);
 <h3>Program source</h3>
 <p> #include &lt;net/if.h&gt; #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;unistd.h&gt; </p>
 <p> int main(int argc, char *argv[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct if_nameindex&nbsp;*if_ni,&nbsp;*i; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if_ni&nbsp;=&nbsp;if_nameindex();<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(if_ni&nbsp;==&nbsp;NULL)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;if_nameindex&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for&nbsp;(i&nbsp;=&nbsp;if_ni;&nbsp;!&nbsp;(i-&gt;if_index&nbsp;==&nbsp;0&nbsp;&amp;&amp;&nbsp;i-&gt;if_name&nbsp;==&nbsp;NULL);&nbsp;i++)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;%u:&nbsp;%s
+&nbsp;&nbsp;&nbsp;&nbsp;struct if_nameindex&nbsp;*if_ni,&nbsp;*i; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if_ni&nbsp;=&nbsp;if_nameindex();<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(if_ni&nbsp;==&nbsp;NULL)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;if_nameindex&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(i&nbsp;=&nbsp;if_ni;&nbsp;!&nbsp;(i-&gt;if_index&nbsp;==&nbsp;0&nbsp;&amp;&amp;&nbsp;i-&gt;if_name&nbsp;==&nbsp;NULL);&nbsp;i++)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;%u:&nbsp;%s
 &quot;, i-&gt;if_index, i-&gt;if_name); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if_freenameindex(if_ni); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if_freenameindex(if_ni); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/2-getsockopt/">getsockopt</a></code>(2), <code><a href="/docs/linux/man/2-setsockopt/">setsockopt</a></code>(2), <code><a href="/docs/linux/man/3-getifaddrs/">getifaddrs</a></code>(3), <code>if_indextoname</code>(3), <code>if_nametoindex</code>(3), <code><a href="/docs/linux/man/8-ifconfig/">ifconfig</a></code>(8)</p>
 <h2>COLOPHON</h2>

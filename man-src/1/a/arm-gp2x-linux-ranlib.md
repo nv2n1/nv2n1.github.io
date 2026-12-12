@@ -13,16 +13,14 @@ description: "ranlib – generate index to archive."
 <p> ranlib [<code>-vV</code>] <i>archive</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>ranlib</code> generates an index to the contents of an archive and stores it in the archive. The index lists each symbol defined by a member of an archive that is a relocatable object file. </p>
-<p> You may use <code>nm -s</code> or <code>nm &#8211;print-armap</code> to list this index. </p>
+<p> You may use <code>nm -s</code> or <code>nm --print-armap</code> to list this index. </p>
 <p> An archive with such an index speeds up linking to the library and allows routines in the library to call each other without regard to their placement in the archive. </p>
 <p> The GNU <code>ranlib</code> program is another form of GNU <code>ar</code>; running <code>ranlib</code> is completely equivalent to executing <code>ar -s</code>.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>-V</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version number of <code>ranlib</code>.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/1-ar/">ar</a></i>(1), <i><a href="/docs/linux/man/1-nm/">nm</a></i>(1), and the Info entries for <i>binutils</i>.</p>

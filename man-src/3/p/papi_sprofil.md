@@ -14,7 +14,7 @@ description: "PAPI_sprofil –"
 <p><code>C Interface:</code></p>
 <dl COMPACT>
 <dd>#include &lt;<code>papi.h</code>&gt; </dd>
-<p>&nbsp;<wbr>int&nbsp;<wbr><code>PAPI_sprofil(&nbsp;<wbr>PAPI_sprofil_t&nbsp;<wbr>*&nbsp;<wbr>prof, int profcnt, int EventSet, int EventCode, int threshold, int flags&nbsp;<wbr>)</code>;</dl>
+<p>&nbsp;int&nbsp;<code>PAPI_sprofil(&nbsp;PAPI_sprofil_t&nbsp;*&nbsp;prof, int profcnt, int EventSet, int EventCode, int threshold, int flags&nbsp;)</code>;</dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>*prof</i> pointer to an array of <code>PAPI_sprofil_t</code> structures. Each copy of the structure contains the following: </dd>
@@ -32,16 +32,16 @@ description: "PAPI_sprofil –"
  <i>EventCode</i> Code of the Event in the EventSet to profile. This event must already be a member of the EventSet.<br/>
  <i>threshold</i> minimum number of events that must occur before the PC is sampled. If hardware overflow is supported for your component, this threshold will trigger an interrupt when reached. Otherwise, the counters will be sampled periodically and the PC will be recorded for the first sample that exceeds the threshold. If the value of threshold is 0, profiling will be disabled for this event.<br/>
  <i>flags</i> bit pattern to control profiling behavior. Defined values are given in a table in the documentation for PAPI_pofil<br/>
-&nbsp;<wbr><br/>
-&nbsp;<wbr></dl>
+&nbsp;<br/>
+&nbsp;</dl>
 <p> <code>Return values:</code></p>
 <dl COMPACT>
 <dd><i>Return</i> values for <code>PAPI_sprofil()</code> are identical to those for <code>PAPI_profil</code>. Please refer to that page for further details.<br/>
-&nbsp;<wbr><br/>
-&nbsp;<wbr></dd></dl>
+&nbsp;<br/>
+&nbsp;</dd></dl>
 <p> <code>PAPI_sprofil()</code> is a structure driven profiler that profiles one or more disjoint regions of code in a single call. It accepts a pointer to a preinitialized array of sprofil structures, and initiates profiling based on the values contained in the array. Each structure in the array defines the profiling parameters that are normally passed to <code>PAPI_profil()</code>. For more information on profiling, <code>PAPI_profil</code><br/>
-&nbsp;<wbr><br/>
-&nbsp;<wbr> </p>
+&nbsp;<br/>
+&nbsp; </p>
 <p> <code>Example:</code></p>
 <dl COMPACT>
 <dd>

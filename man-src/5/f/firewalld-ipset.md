@@ -30,7 +30,7 @@ description: "firewalld.ipset – firewalld ipset configuration files"
 <p>The mandatory ipset start and end tag defines the ipset. This tag can only be used once in a ipset configuration file. There is one mandatory and also optional attributes for ipsets: </p>
 <p> type=&quot;<i>string</i>&quot;</p>
 <dl>
-<dd>The mandatory type of the ipset. To get the list of supported types, use <code>firewall-cmd &#8211;get-ipset-types</code>.</dd></dl>
+<dd>The mandatory type of the ipset. To get the list of supported types, use <code>firewall-cmd --get-ipset-types</code>.</dd></dl>
 <p> version=&quot;<i>string</i>&quot;</p>
 <dl>
 <dd>To give the ipset a version.</dd></dl>

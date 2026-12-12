@@ -4,6 +4,7 @@ name: "sk_attach_filter"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sk_attach_filter/"
+description: "sk_attach_filter - attach a socket filter"
 ---
 
 sk_attach_filter - attach a socket filter
@@ -15,7 +16,7 @@ sk_attach_filter - attach a socket filter
 <h2>Arguments</h2>
 
 <i>fprog</i>
-<dl><dd></dd><dd>the filter program</dd></dl>
+<dl><dd>the filter program</dd></dl>
  
 
  <i>sk</i>

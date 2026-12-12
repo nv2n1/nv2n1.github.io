@@ -4,6 +4,7 @@ name: "stddynamic_extent"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddynamic_extent/"
+description: "std::dynamic_extent - std::dynamic_extent"
 ---
 
 std::dynamic_extent - std::dynamic_extent
@@ -19,7 +20,7 @@ std::dynamic_extent is a constant of type std::size_t that is used to differenti
 Since std::size_t is an unsigned type, an equivalent definition is: 
 
  
-&nbsp;<wbr>&nbsp;inline constexpr std::size_t dynamic_extent = -1; 
+&nbsp;&nbsp;inline constexpr std::size_t dynamic_extent = -1; 
 
  
 See integral_conversions.
@@ -27,5 +28,5 @@ See integral_conversions.
 <h2>See also</h2>
 
 span a non-owning view over a contiguous sequence of objects 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 (C++20) 

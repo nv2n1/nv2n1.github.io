@@ -5,6 +5,7 @@ name: "cobbler-register"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cobbler-register/"
+description: "cobbler-register - create a cobbler system record"
 ---
 
 cobbler-register - create a cobbler system record 

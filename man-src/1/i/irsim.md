@@ -22,9 +22,9 @@ description: "irsim – An event-driven logic-level simulator for MOS circuits"
 <p> The <code>prm_file</code> is the electrical parameters file that configure the devices to be simulated. It defines the capacitance of the various layers, transistor resistances, threshold voltages, etc&#8230; (see presim(1)). </p>
 <p> If <i>prm_file</i> does not specify an absolute path then IRSIM will search for the <i>prm_file</i> as follows (in that order): </p>
 <dl>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1) <i>./&lt;prm_file&gt;</i> (in the current directory).</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>2) <code>${CAD_ROOT}/irsim/</code><i>&lt;prm_file&gt;</i></dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>3) <code>${CAD_ROOT}/irsim/</code><i>&lt;prm_file&gt;</i><code>.prm</code>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1) <i>./&lt;prm_file&gt;</i> (in the current directory).</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>2) <code>${CAD_ROOT}/irsim/</code><i>&lt;prm_file&gt;</i></dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>3) <code>${CAD_ROOT}/irsim/</code><i>&lt;prm_file&gt;</i><code>.prm</code>
 </dt></dl>
 <dd>The default search directory (nominally /usr/local/lib) can be overriden by setting the environment variable CAD_ROOT to the appropriate directory prior to running IRSIM (i.e. setenv CAD_ROOT /cad/lib). </dd>
 <p> IRSIM first processes the files named on the command line, then (assuming the exit command has not been processed) accepts commands from the user, executing each command before reading the next. </p>
@@ -32,7 +32,7 @@ description: "irsim – An event-driven logic-level simulator for MOS circuits"
 <p> File names prefaced with a &#8216;-&#8216; are assumed to be command files: text files which contain command lines to be processed in the normal fashion. These files are processed line by line; when an end-of-file is encountered, processing continues with the next file. After all the command files have been processed, and if an &quot;exit&quot; command has not terminated the simulation run, IRSIM will accept further commands from the user, prompting for each one like so:</p>
 <dl>
 <dt><code>irsim&gt;</code></dt>
-<dd></dd></dl>
+</dl>
 <p> The <code>hist_file</code> is the name of a file created with the <i>dumph</i> command (see below). If it is present, IRSIM will initilize the network to the state saved in that file. This file is different from the ones created with the &quot;&gt;&quot; command since it saves the state of every node for all times, including any pending events. </p>
 <p> This version supports changes to the network through the <code>update</code> command. Also, the capability to incrementally re-simulate the network up to the current time is provided by the <code>isim</code> command. </p>
 <h2>COMMAND SUMMARY</h2>
@@ -174,11 +174,11 @@ description: "irsim – An event-driven logic-level simulator for MOS circuits"
 </dl>
 <dl>
 <dt>COMMAND DESCRIPTIONS</dt>
-<dd></dd></dl>
+</dl>
 <p> Commands have the following simple syntax:</p>
 <dl>
 <dt><code>cmd </code><i>arg1 arg2 &#8230; argn</i><code> &lt;newline&gt;</code></dt>
-<dd></dd></dl>
+</dl>
 <p> where <code>cmd</code> specifies the command to be performed and the <i>argi</i> are arguments to that command. The arguments are separated by spaces (or tabs) and the command is terminated by a <code>&lt;newline&gt;.</code> </p>
 <p> If <code>cmd</code> is not one of the built-in commands documented below, IRSIM appends &quot;.cmd&quot; to the command name and tries to open that file as a command file (see &quot;<code>@</code>&quot; command). Thus the command &quot;foo&quot; has the same effect as &quot;<code>@</code> foo.cmd&quot;. </p>
 <p> Notation: </p>
@@ -202,38 +202,32 @@ description: "irsim – An event-driven logic-level simulator for MOS circuits"
 <dt><code>set </code><i>vector value</i></dt>
 <dd> Assign <i>value</i> to <i>vector.</i> For example, the following sequence of commands:</dd>
 <dl>
-<dt>
-</dt><dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code>vector </code>BUS bit.1 bit.2 bit.3</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code>set </code>BUS 01x
+<dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code>vector </code>BUS bit.1 bit.2 bit.3</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code>set </code>BUS 01x
 </dd></dl>
-<dt>
-</dt><dd> The first command will define <i>BUS</i> to be a vector composed of nodes <i>bit.1, bit.2,</i> and <i>bit.3.</i> The second command will assign the following values:</dd></dl>
+<dd> The first command will define <i>BUS</i> to be a vector composed of nodes <i>bit.1, bit.2,</i> and <i>bit.3.</i> The second command will assign the following values:</dd></dl>
 <dl>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>bit.1 = 0</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>bit.2 = 1</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>bit.3 = X</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>bit.1 = 0</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>bit.2 = 1</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>bit.3 = X</dt>
 <dd>Value can be any sequence of [0,1,h,H,l,L,x,X], and must be of the same length as the bit vector itself.</dd>
 <dt><code>d </code><i>[wnode]&#8230;</i></dt>
 <dd> Display. Without arguments displays the values all nodes and bit vectors currently on the display list (see <code>w</code> command). With arguments, only displays the nodes or bit vectors specified. See also the &quot;display&quot; command if you wish to have the display list printed out automatically at the end of certain simulation commands.</dd>
 <dt><code>w </code><i>[-]wnode&#8230;</i></dt>
 <dd> Watch/unwatch one or more nodes. Whenever a &quot;<code>d</code>&quot; command is given, each watched node will displayed like so:</dd>
-<dt>
-</dt><dd> <code>node1=0 node2=X &#8230;</code></dd></dl>
+<dd> <code>node1=0 node2=X &#8230;</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> To remove a node from the watched list, preface its name with a &#8216;-&#8216;. If <i>wnode</i> is the name of a bit vector, the values of the nodes which make up the vector will be displayed as follows:</dd></dl>
+<dd> To remove a node from the watched list, preface its name with a &#8216;-&#8216;. If <i>wnode</i> is the name of a bit vector, the values of the nodes which make up the vector will be displayed as follows:</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>label=010100</code></dd></dl>
+<dd> <code>label=010100</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> where the first 0 is the value of first node in the list, the first 1 the value of the second node, etc.</dd></dl>
+<dd> where the first 0 is the value of first node in the list, the first 1 the value of the second node, etc.</dd></dl>
 <dl>
 <dt><code>assert </code><i>wnode [mask] value</i></dt>
 <dd> Assert that the boolean value of the node or vector <i>wnode</i> is <i>value</i>. If the comparison fails, an error message is printed. If <i>mask</i> is given then only those bits corresponding to zero bits in <i>mask</i> take part in the comparison, any character other than 0 will skip that bit. The format of the error message is the following:</dd></dl>
 <dl>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>(tty, 3): assertion failed on &#8216;name&#8217; 10X10 (1010X)</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(tty, 3): assertion failed on &#8216;name&#8217; 10X10 (1010X)</dt>
 <dd>Where <i>name</i> is the name of the vector, followed by the actual value and the expected value enclosed in parenthesis. If a <i>mask</i> is specified, then bits that were not compared are printed as &#8216;-&#8216;.</dd>
 <dt><code>until wnode [mask] value count</code></dt>
 <dd> Acts just like the assert command except it requires an additional argument &lt;count&gt; which is the max number of clock cycles to run. Instead of just testing the current state, like assert, until tests for true and if false it runs clock cycles until condition becomes true or count runs out.</dd>
@@ -252,14 +246,10 @@ description: "irsim – An event-driven logic-level simulator for MOS circuits"
 <p> The output from the command <i>? out</i> looks like</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>out=0 (vl=0.3 vh=0.8) (0.100 pf) is computed from:</dd>
-<dt>
-</dt><dd>n-channel phi2=0 out=0 in=0 [1.0e+04, 1.3e+04, 8.7e+03]</dd>
-<dt>
-</dt><dd>pulled down by (a=1 b=1) [1.0e+04, 1.3e+04, 8.8e+03]</dd>
-<dt>
-</dt><dd>pulled up [4.0e+04, 7.4e+04, 4.0e+04]</dd></dl>
+<dd>out=0 (vl=0.3 vh=0.8) (0.100 pf) is computed from:</dd>
+<dd>n-channel phi2=0 out=0 in=0 [1.0e+04, 1.3e+04, 8.7e+03]</dd>
+<dd>pulled down by (a=1 b=1) [1.0e+04, 1.3e+04, 8.8e+03]</dd>
+<dd>pulled up [4.0e+04, 7.4e+04, 4.0e+04]</dd></dl>
 <p> The first line gives the node&#8217;s name and current value, its low and high logic thresholds, user-specifed low-to-high and high-to-low propagation delays if present, and its capacitance if nonzero. Succeeding lines list the transistor whose sources or drains connect to this node: the transistor type (&quot;pulled down&quot; is an n-channel transistor connected to gnd, &quot;pulled up&quot; is a depletion pullup or p-channel transistor connected to vdd), the values of the gate, source, and drain nodes, and the modeling resistances. Simple chains of transistors with the same implant type are collapsed by the <i>-s</i> option into a single transistor with a &quot;compound&quot; gate; compound gates appear as a parenthesized list of nodes (e.g., the pulldown shown above). The three resistance values &#8212; static, dynamic high, dynamic low &#8212; are given in Kilo-ohms. </p>
 <p> Finally, any pending events for a node are listed after the electrical information.</dl>
 <dt><code>! </code><i>wnode&#8230;</i></dt>
@@ -298,19 +288,18 @@ description: "irsim – An event-driven logic-level simulator for MOS circuits"
 <dt><code>V </code><i>[node [value&#8230;]]</i></dt>
 <dd> Define a vector of inputs for a node. After each cycle of an &quot;R&quot; command, the node is set to the next value specified in the sequence.</dd></dl>
 <dl>
-<dt>
-</dt><dd> With no arguments, clears all input sequences (does not affect clock sequences however). With one argument, &quot;node&quot;, clears any input sequences for that node/vector.</dd></dl>
+<dd> With no arguments, clears all input sequences (does not affect clock sequences however). With one argument, &quot;node&quot;, clears any input sequences for that node/vector.</dd></dl>
 <dl>
 <dt><code>clock </code><i>[node [value&#8230;]]</i></dt>
 <dd> Define a phase of the clock. Each cycle, each node specified by a clock command must run through its respective values. For example,</dd></dl>
 <dl>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>clock phi1 1 0 0 0</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>clock phi2 0 0 1 0</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>clock phi1 1 0 0 0</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>clock phi2 0 0 1 0</dt>
 <dl>
 <dd>defines a simple 4-phase clock using nodes <i>phi1</i> and <i>phi2.</i> Alternatively one could have issued the following commands: </dd>
 <dl>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>vector clk phi1 phi2</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>clock clk 10 00 01 00
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>vector clk phi1 phi2</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>clock clk 10 00 01 00
 </dt></dl>
 <dd>With no arguments, clears all clock sequences. With one argument, &quot;node&quot;, clears any clock sequences for that node/vector.</dd></dl>
 </dl>
@@ -324,8 +313,8 @@ description: "irsim – An event-driven logic-level simulator for MOS circuits"
 <dt><code>p</code></dt>
 <dd> Step the clock through one phase (or simulation step). For example, if the clock is defined as above</dd></dl>
 <dl>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>clock phi1 1 0 0 0</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>clock phi2 0 0 1 0</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>clock phi1 1 0 0 0</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>clock phi2 0 0 1 0</dt>
 <dl>
 <dd>then &quot;<code>p</code>&quot; will set phi1 to 1 and phi2 to 0, and then propagate the effects for one simulation step. The next time &quot;<code>p</code>&quot; is issued, phi1 and phi2 will both be set to 0, and the effects propagated, and so on. If the &quot;<code>c</code>&quot; command is issued after &quot;<code>p</code>&quot; has been used, the effect will be to step through the next 4 phases from where the &quot;<code>p</code>&quot; command left off.</dd></dl>
 <dt><code>R </code><i>[n]</i></dt>
@@ -334,24 +323,23 @@ description: "irsim – An event-driven logic-level simulator for MOS circuits"
 <dd> Move back to the specified time. This command restores circuit state as of <i>time</i>, effectively undoing any changes in between. Note that you can not move past any previously flushed out history (see <code>flush</code> command below) as the history mechanism is used to restore the network state. This command can be useful to undo a mistake in the input vectors or to re-simulate the circuit with a different debug level.</dd>
 <dt><code>path </code><i>wnode&#8230;</i></dt>
 <dd> display critical path(s) for last transition of the specified node(s). The critical path transistions are reported using the following format:</dd>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><i>node</i><code> -&gt; </code><i>value</i><code> @ </code><i>time</i><code> (</code><i>delta</i><code>)</code></dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>node</i><code> -&gt; </code><i>value</i><code> @ </code><i>time</i><code> (</code><i>delta</i><code>)</code></dt>
 <dd>where <i>node</i> is the name of the node, <i>value</i> is the value to which the node transitioned, <i>time</i> is the time at which the transistion occurred, and <i>delta</i> is the delay through the node since the last transition. For example:</dd></dl>
 <dl>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>critical path for last transition of Hit_v1:</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>phi1-&gt; 1 @ 2900.0ns , node was an input</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>PC_driver-&gt; 0 @ 2900.4ns (0.4ns)</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>PC_b_q1-&gt; 1 @ 2904.0ns (3.6ns)</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>tagDone_b_v1-&gt; 0 @ 2912.8ns (8.8ns)</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>tagDone1_v1-&gt; 1 @ 2915.3ns (2.5ns)</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>tagDone1_b_v1-&gt; 0 @ 2916.0ns (0.7ns)</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>tagDone_v1-&gt; 1 @ 2918.4ns (2.4ns)</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>tagCmp_b_v1-&gt; 0 @ 2922.1ns (3.7ns)</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>tagCmp_v1-&gt; 1 @ 2923.0ns (0.9ns)</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Vbit_b_v1-&gt; 0 @ 2923.2ns (0.2ns)</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Hit_v1-&gt; 1 @ 2923.5ns (0.3ns)</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>critical path for last transition of Hit_v1:</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>phi1-&gt; 1 @ 2900.0ns , node was an input</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>PC_driver-&gt; 0 @ 2900.4ns (0.4ns)</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>PC_b_q1-&gt; 1 @ 2904.0ns (3.6ns)</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>tagDone_b_v1-&gt; 0 @ 2912.8ns (8.8ns)</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>tagDone1_v1-&gt; 1 @ 2915.3ns (2.5ns)</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>tagDone1_b_v1-&gt; 0 @ 2916.0ns (0.7ns)</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>tagDone_v1-&gt; 1 @ 2918.4ns (2.4ns)</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>tagCmp_b_v1-&gt; 0 @ 2922.1ns (3.7ns)</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>tagCmp_v1-&gt; 1 @ 2923.0ns (0.9ns)</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Vbit_b_v1-&gt; 0 @ 2923.2ns (0.2ns)</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Hit_v1-&gt; 1 @ 2923.5ns (0.3ns)</dt>
 <dt><code>activity </code><i>from_time [to_time]</i></dt>
-<dd>
-</dd><dd>print histogram showing amount of circuit activity in the specified time inteval. Actually only shows number of nodes which had their most recent transition in the interval.</dd>
+<dd>print histogram showing amount of circuit activity in the specified time inteval. Actually only shows number of nodes which had their most recent transition in the interval.</dd>
 <dt><code>changes </code><i>from_time [to_time]</i></dt>
 <dd> print list of nodes which last changed value in the specified time interval.</dd>
 <dt><code>printp</code></dt>
@@ -360,26 +348,25 @@ description: "irsim – An event-driven logic-level simulator for MOS circuits"
 <dd> print a list of all nodes with undefined (X) values.</dd></dl>
 <p> Using the trace command, it is possible to get more detail about what&#8217;s happening to a particular node. Much of what is said below is described in much more detail in &quot;Logic-level Simulation for VLSI Circuits&quot; by Chris Terman, available from Kluwer Academic Press. When a node is traced, the simulator reports each change in the node&#8217;s value:</p>
 <dl>
-<dt>
-</dt><dd> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[event #100] node out.1: 0 -&gt; 1 @ 407.6ns
+<dd> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[event #100] node out.1: 0 -&gt; 1 @ 407.6ns
 </dd></dl>
 <p> The event index is incremented for each event that is processed. The transition is reported as</p>
 <dl>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><i>old value</i><code> -&gt; </code><i>new value</i><code> @ </code><i>report time</i>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>old value</i><code> -&gt; </code><i>new value</i><code> @ </code><i>report time</i>
 </dt></dl>
 <dd>Note that since the time the event is processed may differ from the event&#8217;s report time, the report time for successive events may not be strictly increasing. </dd>
 <p> Depending on the debug level (see the &quot;<code>debug</code>&quot; command) each calculation of a traced node&#8217;s value is reported: </p>
 <dl>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[event #99] node clk: 0 -&gt; 1 @ 400.2ns</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>final_value( Load ) V=[0.00, 0.04] =&gt; 0</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>..compute_tau( Load )</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>{Rmin=2.2K Rdom=2.2K Rmax=2.2K} {Ca=0.06 Cd=0.17}</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>tauA=0.1 tauD=0.4 ns</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[event #99: clk-&gt;1] transition for Load: 1 -&gt; 0 (tau=0.5ns, delay=0.6ns)
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[event #99] node clk: 0 -&gt; 1 @ 400.2ns</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>final_value( Load ) V=[0.00, 0.04] =&gt; 0</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>..compute_tau( Load )</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>{Rmin=2.2K Rdom=2.2K Rmax=2.2K} {Ca=0.06 Cd=0.17}</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>tauA=0.1 tauD=0.4 ns</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[event #99: clk-&gt;1] transition for Load: 1 -&gt; 0 (tau=0.5ns, delay=0.6ns)
 </dt></dl>
 <dd>In this example, a calculation for node <i>Load</i> is reported. The calculation was caused by event 99 in which node clk went to 1. When using the linear model (as in this example) the report shows</dd>
 <dl>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><i>current value</i><code> -&gt; </code><i>final value</i>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>current value</i><code> -&gt; </code><i>final value</i>
 </dt></dl>
 <dd>The second line displays information regarding the final value (or dc) analysis for node &quot;Load&quot;; the minimun and maximum voltages as well as the final logical value (0 in this case). </dd>
 <p> The next three lines display timing analysis information used to estimate the delays. The meaning of the variables displayed can be found Chu&#8217;s thesis: &quot;Improved Models for Switch-Level Simulation&quot;. </p>
@@ -407,8 +394,7 @@ description: "irsim – An event-driven logic-level simulator for MOS circuits"
 <dt><code>off</code></dt>
 <dd> This turns off all debugging information.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If a debug switch is on then during a simulation step, each time a watched node is encounted in some event, that fact is indicated to the user along with some event info. If a node keeps appearing in this prinout, chances are that its value is oscillating. Vice versa, if your circuit never settles (ie., it oscillates) , you can use the &quot;<code>debug</code>&quot; and &quot;<code>t</code>&quot; commands to find the node(s) that are causing the problem. </dd>
+<dd> If a debug switch is on then during a simulation step, each time a watched node is encounted in some event, that fact is indicated to the user along with some event info. If a node keeps appearing in this prinout, chances are that its value is oscillating. Vice versa, if your circuit never settles (ie., it oscillates) , you can use the &quot;<code>debug</code>&quot; and &quot;<code>t</code>&quot; commands to find the node(s) that are causing the problem. </dd>
 <p> Without any arguments, the debug command prints the current debug level.</p>
 <dt><code>t </code><i>[-]wnode&#8230;</i></dt>
 <dd> set trace flag for node. Enables the various printouts described above. Prefacing the node name with &#8216;-&#8216; clear its trace flag. If &quot;wnode&quot; is the name of a vector, whenever any node of that vector changes value, the current time and the values of all traced vectors is printed. This feature is useful for watching the relative arrival times of values at nodes in an output vector.</dd></dl>
@@ -428,7 +414,7 @@ description: "irsim – An event-driven logic-level simulator for MOS circuits"
 <dd> If memory consumption due to history maintanance becomes prohibitive, this command can be used to free the memory consumed by the history up to the time specified. With no arguments, all history up to the current point in the simulation is freed. Flushing out the history may invalidate an incremental simulation and the portions flushed will no longer appear in the analyzer window.</dd>
 <dt><code>setpath </code><i>[path&#8230;]</i></dt>
 <dd> Set the search-path for command files. <i>Path</i> should be a sequence of directories to be searched for &quot;.cmd&quot; files, &quot;.&quot; meaning the current directory. For eaxmple:</dd>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><code>setpath </code>. /usr/me/rsim/cmds /cad/lib/cmds</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><code>setpath </code>. /usr/me/rsim/cmds /cad/lib/cmds</dt>
 <dd>With no arguments, it will print the current search-path. Initially this is just &quot;.&quot;.</dd>
 <dt><code>print </code><i>text&#8230;</i></dt>
 <dd> Simply prints the text on the user&#8217;s console. Useful for keeping user posted of progress through a long command file.</dd>
@@ -442,14 +428,13 @@ description: "irsim – An event-driven logic-level simulator for MOS circuits"
 <dt><code>time </code><i>[command]</i></dt>
 <dd> With no argument, a summary of time used by the simulator is printed. If arguments are given the specified command is timed and a time summary is printed when the command completes. The format of the time summary is <i>U</i><code>u </code><i>S</i><code>s </code><i>E P</i><code>%</code><i> M</i>, where:</dd></dl>
 <dl>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><i>U</i> =&gt; User time in seconds</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><i>S</i> =&gt; System time in seconds</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><i>E</i> =&gt; Elapsed time, minutes:seconds</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><i>P</i> =&gt; Percentage of CPU time (((U + S)/E) * 100)</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><i>M</i> =&gt; Median text, data, and stack size use</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>U</i> =&gt; User time in seconds</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>S</i> =&gt; System time in seconds</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>E</i> =&gt; Elapsed time, minutes:seconds</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>P</i> =&gt; Percentage of CPU time (((U + S)/E) * 100)</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>M</i> =&gt; Median text, data, and stack size use</dt>
 <dt><code>q</code></dt>
-<dd>
-</dd><dd>Terminate current input stream. If this is typed at top level, the simulator will exit back to the system; otherwise, input reverts to the previous input stream.</dd>
+<dd>Terminate current input stream. If this is typed at top level, the simulator will exit back to the system; otherwise, input reverts to the previous input stream.</dd>
 <dt><code>exit </code><i>[n]</i></dt>
 <dd> Exit to system, <i>n</i> is the reported status (default: 0).</dd></dl>
 <p> Simulator parameters are set with the following commands. With no arguments, each of the commands simply prints the current value of the parameter.</p>
@@ -465,8 +450,7 @@ description: "irsim – An event-driven logic-level simulator for MOS circuits"
 <dt><code>automatic</code></dt>
 <dd> print out current display list (see &quot;<code>d</code>&quot; command) after completion of &quot;<code>s</code>&quot; or &quot;<code>c</code>&quot; command. The default is <i>automatic = ON.</i></dd></dl>
 </dl>
-<dt>
-</dt><dd> Prefacing the previous commands with a &quot;-&quot; turns off that display option.</dd>
+<dd> Prefacing the previous commands with a &quot;-&quot; turns off that display option.</dd>
 <dt><code>model </code><i>[name]</i></dt>
 <dd> Set simulation model to one of the following:</dd>
 <dl>
@@ -476,8 +460,7 @@ description: "irsim – An event-driven logic-level simulator for MOS circuits"
 <dt><code>linear</code></dt>
 <dd> Model transistors as a resistor in series with a voltage controlled switch. This model uses a single-time-constant computed from the resulting RC network and uses a two-time-constant model to analyze charge sharing and spikes.</dd></dl>
 </dl>
-<dt>
-</dt><dd> The default is the <code>linear</code> model. You can change the simulation model at any time &#8212; even with events pending &#8212; as only new calculations are affected. Without arguments, this command prints the current model name.</dd>
+<dd> The default is the <code>linear</code> model. You can change the simulation model at any time &#8212; even with events pending &#8212; as only new calculations are affected. Without arguments, this command prints the current model name.</dd>
 <dt><code>report </code><i>[level]</i></dt>
 <dd> When level is nonzero, report all nodes which are set to X because of charge decay, regardless on whether they are being traced. Setting level to zero disables reporting, but not the decay itself (see &quot;<code>decay</code>&quot; command).</dd>
 <dt><code>stepsize </code><i>[n]</i></dt>
@@ -487,10 +470,10 @@ description: "irsim – An event-driven logic-level simulator for MOS circuits"
 <dt><code>stats</code></dt>
 <dd> Print event statitistics, as follows:</dd></dl>
 <dl>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>changes = 26077</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>punts (cns) = 208 (34)</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>punts = 0.79%, cons_punted = 16.35%</dt>
-<dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>nevents = 28012; evaluations = 27972</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>changes = 26077</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>punts (cns) = 208 (34)</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>punts = 0.79%, cons_punted = 16.35%</dt>
+<dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>nevents = 28012; evaluations = 27972</dt>
 <dd>Where <i>changes</i> is the total number of transistions recorded, <i>punts</i> is the number of punted events, <i>(cns)</i> is the number of consecutive punted events (a punted event that punted another event). The penultimate line shows the percentage of punted events with respect to the total number of events, and the percentage of consecutive punted events with respect to the number of punted events. The last line shows the total number of events (nevents) and the number of net evaluations.</dd></dl>
 <p> Incremental simulation commands: </p>
 <p> <code>Irsim</code> supports incremental changes to the network and resimulation of the resulting network. This is done incrementally so that only the nodes affected by the changes, either directly or indirectly, are re-evaluated. </p>
@@ -516,10 +499,8 @@ description: "irsim – An event-driven logic-level simulator for MOS circuits"
 <dt><code>D</code>elay</dt>
 <dd> node tplh tphl</dd></dl>
 </dl>
-<dt>
-</dt><dd> For a detailed dscription of this file see <a href="/docs/linux/man/5-netchange/">netchange</a>(5). Note that this is an experimental interface and is likely to change in the future.</dd>
-<dt>
-</dt><dd> Note that this command doesn&#8217;t resimulate the circuit so that it may leave the network in an inconsistent state. Usually this command will be followed by an <code>isim</code> command (see below), if that is not the case then it&#8217;s up to the user to initilize the state of the circuit. This command exists only for historical reasons and will probably disappear in the future. It&#8217;s use is discouraged.</dd>
+<dd> For a detailed dscription of this file see <a href="/docs/linux/man/5-netchange/">netchange</a>(5). Note that this is an experimental interface and is likely to change in the future.</dd>
+<dd> Note that this command doesn&#8217;t resimulate the circuit so that it may leave the network in an inconsistent state. Usually this command will be followed by an <code>isim</code> command (see below), if that is not the case then it&#8217;s up to the user to initilize the state of the circuit. This command exists only for historical reasons and will probably disappear in the future. It&#8217;s use is discouraged.</dd>
 <dt><code>isim </code><i>[filename]</i></dt>
 <dd> Read net-change tokens from the specified file (see <a href="/docs/linux/man/5-netchange/">netchange</a>(5)) and incrementally resimulate the circuit up to the current simulation time (not supported yet).</dd>
 <dt><code>ires </code><i>n</i></dt>

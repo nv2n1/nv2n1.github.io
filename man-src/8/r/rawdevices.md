@@ -22,13 +22,13 @@ description: "raw – bind a Linux raw character device"
 <p> Because raw I/O involves direct hardware access to a process&#8217;s memory, a few extra restrictions must be observed. All I/Os must be correctly aligned in memory and on disk: they must start at a sector offset on disk, they must be an exact number of sectors long, and the data buffer in virtual memory must also be aligned to a multiple of the sector size. The sector size is 512 bytes for most devices.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-q</code>, <code>&#8211;query</code></dt>
+<dt><code>-q</code>, <code>--query</code></dt>
 <dd>Set query mode. <code>raw</code> will query an existing binding instead of setting a new one.</dd>
-<dt><code>-a</code>, <code>&#8211;all</code></dt>
+<dt><code>-a</code>, <code>--all</code></dt>
 <dd>With <code>-q</code> , specify that all bound raw devices should be queried.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Display help and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Display version information and exit. </dd>
 </dl>
 <h2>Bugs</h2>

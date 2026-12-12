@@ -10,7 +10,7 @@ description: "dh – debhelper command sequencer"
 
 <p> dh &#8211; debhelper command sequencer </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dh</code> <i>sequence</i> [<code>&#8211;with</code> <i>addon</i>[<code>,</code><i>addon</i> &#8230;]] [<code>&#8211;list</code>] [<i>debhelper options</i>]</p>
+<p> <code>dh</code> <i>sequence</i> [<code>--with</code> <i>addon</i>[<code>,</code><i>addon</i> &#8230;]] [<code>--list</code>] [<i>debhelper options</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dh</code> runs a sequence of debhelper commands. The supported <i>sequence</i>s correspond to the targets of a <i>debian/rules</i> file: <code>build-arch</code>, <code>build-indep</code>, <code>build</code>, <code>clean</code>, <code>install-indep</code>, <code>install-arch</code>, <code>install</code>, <code>binary-arch</code>, <code>binary-indep</code>, and <code>binary</code>.</p>
 <h2>OVERRIDE TARGETS</h2>
@@ -19,14 +19,14 @@ description: "dh – debhelper command sequencer"
 <p> Override targets can also be defined to run only when building architecture dependent or architecture independent packages. Use targets with names like <code>override_</code><i>dh_command</i><code>-arch</code> and <code>override_</code><i>dh_command</i><code>-indep</code>. (Note that to use this feature, you should Build-Depend on debhelper 8.9.7 or above.)</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;with</code> <i>addon</i>[<code>,</code><i>addon</i> &#8230;]</dt>
+<dt><code>--with</code> <i>addon</i>[<code>,</code><i>addon</i> &#8230;]</dt>
 <dd> Add the debhelper commands specified by the given addon to appropriate places in the sequence of commands that is run. This option can be repeated more than once, or multiple addons can be listed, separated by commas. This is used when there is a third-party package that provides debhelper commands. See the <i></i><i>PROGRAMMING</i><i></i> file for documentation about the sequence addon interface.</dd>
-<dt><code>&#8211;without</code> <i>addon</i></dt>
-<dd> The inverse of <code>&#8211;with</code>, disables using the given addon. This option can be repeated more than once, or multiple addons to disable can be listed, separated by commas.</dd>
-<dt><code>&#8211;list</code>, <code>-l</code></dt>
+<dt><code>--without</code> <i>addon</i></dt>
+<dd> The inverse of <code>--with</code>, disables using the given addon. This option can be repeated more than once, or multiple addons to disable can be listed, separated by commas.</dd>
+<dt><code>--list</code>, <code>-l</code></dt>
 <dd> List all available addons. </dd>
 <p> When called only with this option, <code>dh</code> can be called from any directory (i.e. it does not need access to files from a source package).</p>
-<dt><code>&#8211;no-act</code></dt>
+<dt><code>--no-act</code></dt>
 <dd> Prints commands that would run for a given sequence, but does not run them. </dd>
 <p> Note that dh normally skips running commands that it knows will do nothing. With &#8211;no-act, the full list of commands in a sequence is printed.</dl>
 <p> Other options passed to <code>dh</code> are passed on to each command it runs. This can be used to set an option like <code>-v</code> or <code>-X</code> or <code>-N</code>, as well as for more specialised options.</p>
@@ -94,13 +94,13 @@ description: "dh – debhelper command sequencer"
         %:
                 dh $@ --builddirectory=build
 </pre>
-<p> If your package can be built in parallel, please either use compat 10 or pass <code>&#8211;parallel</code> to dh. Then <code>dpkg-buildpackage -j</code> will work. </p>
+<p> If your package can be built in parallel, please either use compat 10 or pass <code>--parallel</code> to dh. Then <code>dpkg-buildpackage -j</code> will work. </p>
 <pre>
         #!/usr/bin/make -f
         %:
                 dh $@ --parallel
 </pre>
-<p> If your package cannot be built reliably while using multiple threads, please pass <code>&#8211;no-parallel</code> to dh (or the relevant <code>dh_auto_</code><i>*</i> command): </p>
+<p> If your package cannot be built reliably while using multiple threads, please pass <code>--no-parallel</code> to dh (or the relevant <code>dh_auto_</code><i>*</i> command): </p>
 <pre>
         #!/usr/bin/make -f
         %:
@@ -134,23 +134,23 @@ description: "dh – debhelper command sequencer"
 </pre>
 <h2>INTERNALS</h2>
 <p> If you&#8217;re curious about <code>dh</code>&#8216;s internals, here&#8217;s how it works under the hood. </p>
-<p> In compat 10 (or later), <code>dh</code> creates a stamp file <i>debian/debhelper-build-stamp</i> after the build step(s) are complete to avoid re-running them. It is possible to avoid the stamp file by passing <code>&#8211;without=build-stamp</code> to <code>dh</code>. This makes &#8220;no clean&#8221; builds behave more like what some people expect at the expense of possibly running the build and test twice (the second time as root or under <i><a href="/docs/linux/man/1-fakeroot/">fakeroot</a></i>(1)). </p>
+<p> In compat 10 (or later), <code>dh</code> creates a stamp file <i>debian/debhelper-build-stamp</i> after the build step(s) are complete to avoid re-running them. It is possible to avoid the stamp file by passing <code>--without=build-stamp</code> to <code>dh</code>. This makes &#8220;no clean&#8221; builds behave more like what some people expect at the expense of possibly running the build and test twice (the second time as root or under <i><a href="/docs/linux/man/1-fakeroot/">fakeroot</a></i>(1)). </p>
 <p> Inside an override target, <code>dh_*</code> commands will create a log file <i>debian/package.debhelper.log</i> to keep track of which packages the command(s) have been run for. These log files are then removed once the override target is complete. </p>
 <p> In compat 9 or earlier, each debhelper command will record when it&#8217;s successfully run in <i>debian/package.debhelper.log</i>. (Which <code>dh_clean</code> deletes.) So <code>dh</code> can tell which commands have already been run, for which packages, and skip running those commands again. </p>
-<p> Each time <code>dh</code> is run (in compat 9 or earlier), it examines the log, and finds the last logged command that is in the specified sequence. It then continues with the next command in the sequence. The <code>&#8211;until</code>, <code>&#8211;before</code>, <code>&#8211;after</code>, and <code>&#8211;remaining</code> options can override this behavior (though they were removed in compat 10). </p>
+<p> Each time <code>dh</code> is run (in compat 9 or earlier), it examines the log, and finds the last logged command that is in the specified sequence. It then continues with the next command in the sequence. The <code>--until</code>, <code>--before</code>, <code>--after</code>, and <code>--remaining</code> options can override this behavior (though they were removed in compat 10). </p>
 <p> A sequence can also run dependent targets in debian/rules. For example, the &#8220;binary&#8221; sequence runs the &#8220;install&#8221; target. </p>
 <p> <code>dh</code> uses the <code>DH_INTERNAL_OPTIONS</code> environment variable to pass information through to debhelper commands that are run inside override targets. The contents (and indeed, existence) of this environment variable, as the name might suggest, is subject to change at any time. </p>
 <p> Commands in the <code>build-indep</code>, <code>install-indep</code> and <code>binary-indep</code> sequences are passed the <code>-i</code> option to ensure they only work on architecture independent packages, and commands in the <code>build-arch</code>, <code>install-arch</code> and <code>binary-arch</code> sequences are passed the <code>-a</code> option to ensure they only work on architecture dependent packages.</p>
 <h2>DEPRECATED OPTIONS</h2>
 <p> The following options are deprecated. It&#8217;s much better to use override targets instead. They are <code>not</code> available in compat 10.</p>
 <dl>
-<dt><code>&#8211;until</code> <i>cmd</i></dt>
+<dt><code>--until</code> <i>cmd</i></dt>
 <dd> Run commands in the sequence until and including <i>cmd</i>, then stop.</dd>
-<dt><code>&#8211;before</code> <i>cmd</i></dt>
+<dt><code>--before</code> <i>cmd</i></dt>
 <dd> Run commands in the sequence before <i>cmd</i>, then stop.</dd>
-<dt><code>&#8211;after</code> <i>cmd</i></dt>
+<dt><code>--after</code> <i>cmd</i></dt>
 <dd> Run commands in the sequence that come after <i>cmd</i>.</dd>
-<dt><code>&#8211;remaining</code></dt>
+<dt><code>--remaining</code></dt>
 <dd> Run all commands in the sequence that have yet to be run.</dd></dl>
 <p> In the above options, <i>cmd</i> can be a full name of a debhelper command, or a substring. It&#8217;ll first search for a command in the sequence exactly matching the name, to avoid any ambiguity. If there are multiple substring matches, the last one in the sequence will be used.</p>
 <h2>SEE ALSO</h2>

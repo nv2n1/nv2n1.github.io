@@ -4,6 +4,7 @@ name: "sc_shellpairiter"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_shellpairiter/"
+description: "sc::ShellPairIter -"
 ---
 
 sc::ShellPairIter -

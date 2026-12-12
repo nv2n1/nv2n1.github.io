@@ -11,7 +11,7 @@ description: "garmin_get_info – retrieve basic information from a Forerunner d
 <p> garmin_get_info &#8211; retrieve basic information from a Forerunner device.</p>
 <h2>SYNOPSIS</h2>
 <p> <code>garmin_get_info</code> </p>
-<p> <code>garmin_get_info</code> retrieves basic information from a Garmin Forerunner device connected to an USB port, such as its software version and supported protocols.<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></p>
+<p> <code>garmin_get_info</code> retrieves basic information from a Garmin Forerunner device connected to an USB port, such as its software version and supported protocols.<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-garmin_save_runs/">garmin_save_runs</a></code>(1), <code><a href="/docs/linux/man/1-garmin_dump/">garmin_dump</a></code>(1), <code><a href="/docs/linux/man/1-garmin_gmap/">garmin_gmap</a></code>(1). </p>
 <h2>AUTHOR</h2>

@@ -38,7 +38,7 @@ description: "xfsinvutil – xfsdump inventory database checking and pruning uti
 <dl>
 <dt><code>+</code></dt>
 <dd>Expand a branch of the tree.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd>Collapse a branch of the tree.</dd>
 <dt><code>*</code></dt>
 <dd>Fully expand a branch of the tree.</dd>

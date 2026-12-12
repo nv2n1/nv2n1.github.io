@@ -127,7 +127,7 @@ description: "ldap – OpenLDAP Lightweight Directory Access Protocol API"
 <dt><a href="/docs/linux/man/3-ldap_sort_strcasecmp/">ldap_sort_strcasecmp</a>(3)</dt>
 <dd> case insensitive string comparison</dd></dl>
 <h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/5-ldap-conf/">ldap.conf</a></code>(5), <code><a href="/docs/linux/man/8-slapd/">slapd</a></code>(8), <code>draft-ietf-ldapext-ldap-c-api-xx.txt</code>&nbsp;<wbr>&lt;<a rel="nofollow" href="http://www.ietf.org">http://www.ietf.org</a>&gt;</p>
+<p> <code><a href="/docs/linux/man/5-ldap-conf/">ldap.conf</a></code>(5), <code><a href="/docs/linux/man/8-slapd/">slapd</a></code>(8), <code>draft-ietf-ldapext-ldap-c-api-xx.txt</code>&nbsp;&lt;<a rel="nofollow" href="http://www.ietf.org">http://www.ietf.org</a>&gt;</p>
 <h2>ACKNOWLEDGEMENTS</h2>
 <p> <code>OpenLDAP Software</code> is developed and maintained by The OpenLDAP Project &lt;<a rel="nofollow" href="http://www.openldap.org/">http://www.openldap.org/</a>&gt;. <code>OpenLDAP Software</code> is derived from University of Michigan LDAP 3.3 Release. </p>
 <p> These API manual pages are loosely based upon descriptions provided in the IETF/LDAPEXT C LDAP API Internet Draft, a (orphaned) work in progress. </p>

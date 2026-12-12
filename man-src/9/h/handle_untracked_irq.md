@@ -13,8 +13,7 @@ description: "handle_untracked_irq – Simple and software-decoded IRQs."
 <h2>Arguments</h2>
 <p><i>desc</i></p>
 <dl>
-<dd>
-</dd><dd>the interrupt description structure for this irq</dd></dl>
+<dd>the interrupt description structure for this irq</dd></dl>
 <h2>Description</h2>
 <p>Untracked interrupts are sent from a demultiplexing interrupt handler when the demultiplexer does not know which device it its multiplexed irq domain generated the interrupt. IRQ&#8217;s handled through here are not subjected to stats tracking, randomness, or spurious interrupt detection.</p>
 <h2>Note</h2>

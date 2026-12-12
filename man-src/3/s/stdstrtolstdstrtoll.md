@@ -59,24 +59,24 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;Parsing &#8217;10 200000000000000000000000000000 30 -40&#8242;:<br/>
-&nbsp;<wbr>&nbsp;&#8217;10&#8217; -&gt; 10<br/>
-&nbsp;<wbr>&nbsp;&#8216; 200000000000000000000000000000&#8217; -&gt; range error, got 9223372036854775807<br/>
-&nbsp;<wbr>&nbsp;&#8216; 30&#8217; -&gt; 30<br/>
-&nbsp;<wbr>&nbsp;&#8216; -40&#8217; -&gt; -40</p>
+<p>&nbsp;&nbsp;Parsing &#8217;10 200000000000000000000000000000 30 -40&#8242;:<br/>
+&nbsp;&nbsp;&#8217;10&#8217; -&gt; 10<br/>
+&nbsp;&nbsp;&#8216; 200000000000000000000000000000&#8217; -&gt; range error, got 9223372036854775807<br/>
+&nbsp;&nbsp;&#8216; 30&#8217; -&gt; 30<br/>
+&nbsp;&nbsp;&#8216; -40&#8217; -&gt; -40</p>
 <h2>See also</h2>
 <p>atoi converts a byte string to an integer value<br/>
 atol <i>(function)</i><br/>
 atoll<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a byte string to an unsigned integer value<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a byte string to an unsigned integer value<br/>
 strtoul <i>(function)</i><br/>
 strtoull<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a wide string to an integer value<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a wide string to an integer value<br/>
 wcstol <i>(function)</i><br/>
 wcstoll<br/>
 strtof converts a byte string to a floating point value<br/>
 strtod <i>(function)</i><br/>
 strtold<br/>
 from_chars converts a character sequence to an integer or floating-point value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++17)</i> </p>

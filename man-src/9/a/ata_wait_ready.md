@@ -13,8 +13,7 @@ description: "ata_wait_ready – wait for link to become ready"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>link to be waited on</dd></dl>
+<dd>link to be waited on</dd></dl>
 <p> <i>deadline</i></p>
 <dl>
 <dd>deadline jiffies for the operation</dd></dl>

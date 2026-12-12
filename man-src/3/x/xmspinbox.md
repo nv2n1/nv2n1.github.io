@@ -169,8 +169,7 @@ description: "XmSpinBox — The SpinBox widget class"
 <dt><code>XmNarrowLayout</code></dt>
 <dd>Specifies placement of the two arrows in the widget. Possible layouts are as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmARROWS_BEGINNING</code></dt>
 <dd>Places left and right arrows beside each other, before the child(ren). Positioning for this layout is dependent on the VendorShell resource <code>XmNlayoutDirection.</code></dd>
 <dt><code>XmARROWS_END</code></dt>
@@ -187,8 +186,7 @@ description: "XmSpinBox — The SpinBox widget class"
 <dt><code>XmNdefaultArrowSensitivity</code></dt>
 <dd>Specifies the default sensitivity of the arrows in the widget. Insensitive arrows change color, cannot be depressed, and perform no action. (This resource may be overridden by the constraint resource <code>XmNarrowSensitivity</code> for individual traversable text children of the SpinBox.) Possible default sensitivity values are as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmARROWS_SENSITIVE</code></dt>
 <dd>Both arrows are sensitive.</dd>
 <dt><code>XmARROWS_DECREMENT_SENSITIVE</code></dt>
@@ -323,8 +321,7 @@ description: "XmSpinBox — The SpinBox widget class"
 <dt><code>XmNarrowSensitivity</code></dt>
 <dd>Specifies the sensitivity of the arrows for a SpinBox child. By using this resource in the definition of a SpinBox child, the application programmer can override the default SpinBox sensitivity (set by <code>XmNdefaultArrowSensitivity</code>) for a particular child. This allows each traversable child to have a different arrow sensitivity. The arrow sensitivity values are as follows:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmARROWS_SENSITIVE</code></dt>
 <dd>Both arrows are sensitive.</dd>
 <dt><code>XmARROWS_DECREMENT_SENSITIVE</code></dt>
@@ -348,7 +345,7 @@ description: "XmSpinBox — The SpinBox widget class"
 <dd>Specifies the number of strings in <code>XmNvalues</code>. The application must change this value when strings are added or removed from <code>XmNvalues</code>. This is used only when <code>XmNspinBoxChildType</code> is <code>XmSTRING</code>.</dd>
 <dt><code>XmNposition</code></dt>
 <dd>Specifies the position of the currently displayed item. The interpritation of <code>XmNposition</code> is dependent upon the value of the <code>XmNpositionType</code> resource.</dd>
-<dd>When <code>XmNpositionType</code> is <code>XmPOSITION_INDEX</code> the <code>XmNposition</code> value is interpreted as follows: For <code>XmSpinBox</code> children of type <code>XmNUMERIC</code>, the <code>XmNposition</code> resource is interpreted as an index into an array of items. The minimum allowable value for <code>XmNposition</code> is 0. The maximum allowable value for <code>XmNposition</code> is <code>(XmNmaximumValue-XmNminimumValue)/XmNincrementValue</code>. The value display by the <code>XmSpinBox</code> child is <code>XmNminimumValue+(XmNposition*XmNincrementValue)</code>. For <code>XmSpinBox</code> children of type <code>XmSTRING</code>, the <code>XmNposition</code> resource is interpreted as an index into an array of <code>XmNnumValues</code> items. The minimum allowable value for <code>XmNposition</code> is 0. The maximum allowable value for <code>XmNposition</code> is <code>XmNnumValues &#8211; 1</code>. The value displayed by the <code>XmSpinBox</code> is the <code>XmNposition</code>&#8216;th value in the <code>XmNvalues</code> array.</dd>
+<dd>When <code>XmNpositionType</code> is <code>XmPOSITION_INDEX</code> the <code>XmNposition</code> value is interpreted as follows: For <code>XmSpinBox</code> children of type <code>XmNUMERIC</code>, the <code>XmNposition</code> resource is interpreted as an index into an array of items. The minimum allowable value for <code>XmNposition</code> is 0. The maximum allowable value for <code>XmNposition</code> is <code>(XmNmaximumValue-XmNminimumValue)/XmNincrementValue</code>. The value display by the <code>XmSpinBox</code> child is <code>XmNminimumValue+(XmNposition*XmNincrementValue)</code>. For <code>XmSpinBox</code> children of type <code>XmSTRING</code>, the <code>XmNposition</code> resource is interpreted as an index into an array of <code>XmNnumValues</code> items. The minimum allowable value for <code>XmNposition</code> is 0. The maximum allowable value for <code>XmNposition</code> is <code>XmNnumValues -- 1</code>. The value displayed by the <code>XmSpinBox</code> is the <code>XmNposition</code>&#8216;th value in the <code>XmNvalues</code> array.</dd>
 <dd>When <code>XmNpositionType</code> is <code>XmPOSITION_VALUE</code> the <code>XmNposition</code> value is interpreted as follows:</dd>
 <dd>For <code>XmSpinBox</code> children of type <code>XmNUMERIC</code>, the <code>XmNposition</code> resource is interpreted as the actual value to be displayed. The minimum allowable value for <code>XmNposition</code> is <code>XmNminimumValue</code>. The maximum allowable value for <code>XmNposition</code> is <code>XmNmaximumValue</code>. The value displayed by the <code>XmSpinBox</code> child is <code>XmNposition</code>. For <code>XmSpinBox</code> children of type <code>XmSTRING</code>, the interpretation is the same for <code>XmPOSITION_VALUE</code> as for <code>XmPOSITION_INDEX</code>.</dd>
 <dd>Position values falling outside the specified range are invalid. When an application assigns a value to <code>XmNposition</code> which is less than the minimum, <code>XmNposition</code> is set to the minimum and an error message is displayed. When an application assigns a value to <code>XmNposition</code> which is greater than the maximum, <code>XmNposition</code> is set to the maximum and an error message is displayed.</dd>
@@ -357,8 +354,7 @@ description: "XmSpinBox — The SpinBox widget class"
 <dt><code>XmNspinBoxChildType</code></dt>
 <dd>Specifies the type of data displayed in the child:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmNUMERIC</code></dt>
 <dd>The SpinBox choice range is defined by numeric minimum, maximum, and incremental values.</dd>
 <dt><code>XmSTRING</code></dt>
@@ -766,8 +762,7 @@ description: "XmSpinBox — The SpinBox widget class"
 <dt><i>reason</i></dt>
 <dd>Indicates why the callback was invoked. Reasons may be the following:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCR_OK</code></dt>
 <dd>Spinning has stopped because the SpinBox arrow has been disarmed. <code>XmCR_OK</code> is either the last or only call.</dd>
 <dt><code>XmCR_SPIN_NEXT</code></dt>
@@ -843,8 +838,7 @@ description: "XmSpinBox — The SpinBox widget class"
 <dd>If the time period specified by <code>XmNrepeatDelay</code> is greater than zero milliseconds, and the arrow is disarmed before the time period specified by <code>XmNinitialDelay</code> has elapsed, nothing else happens in this action.</dd>
 <dd>If the time period specified by <code>XmNrepeatDelay</code> is greater than zero milliseconds, and the arrow is still armed after the time period specified by <code>XmNinitialDelay</code> has elapsed, the following occurs:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>The <i>reason</i> member of the SpinBox callback structure, <code>XmSpinBoxCallbackStruct</code>, is set to <code>XmCR_SPIN_NEXT</code> if the increment arrow is armed, or to <code>XmCR_SPIN_PRIOR</code> if the decrement arrow is armed.</dd>
 <dt> &bull;</dt>
@@ -856,8 +850,7 @@ description: "XmSpinBox — The SpinBox widget class"
 </dl>
 <dd>If <i>doit</i> remains set to True, the following occurs:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>The value of <code>XmNposition</code> is changed to the value of <i>position</i> in the SpinBox callback structure.</dd>
 <dt> &bull;</dt>
@@ -874,8 +867,7 @@ description: "XmSpinBox — The SpinBox widget class"
 <dd>Visually disarms the SpinBox by drawing the previously armed arrow so that it no longer appears to be depressed.</dd>
 <dd>If the time period specified by <code>XmNrepeatDelay</code> is not greater than zero milliseconds, or the time period specified by <code>XmNinitialDelay</code> has not elapsed, the following then occurs:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>The <i>reason</i> member of the SpinBox callback structure, <code>XmSpinBoxCallbackStruct</code>, is set to <code>XmCR_SPIN_NEXT</code> if the increment arrow is armed, or to <code>XmCR_SPIN_PRIOR</code> if the decrement arrow is armed.</dd>
 <dt> &bull;</dt>
@@ -887,8 +879,7 @@ description: "XmSpinBox — The SpinBox widget class"
 </dl>
 <dd>If <i>doit</i> remains set to True, the following occurs:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>The value of <code>XmNposition</code> is changed to the value of <i>position</i> in the SpinBox callback structure.</dd>
 <dt> &bull;</dt>
@@ -902,8 +893,7 @@ description: "XmSpinBox — The SpinBox widget class"
 </dl>
 <dd>If an <code>XmNvalueChangedCallback</code> procedure is issued after the button has been armed, regardless of the value of <code>XmNrepeatDelay</code> or whether the <code>XmNinitialDelay</code> has expired:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>The <i>reason</i> member of the SpinBox callback structure is set to <code>XmCR_OK</code>.</dd>
 <dt> &bull;</dt>
@@ -914,8 +904,7 @@ description: "XmSpinBox — The SpinBox widget class"
 <dt>SpinBFirst():</dt>
 <dd>The following occurs:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>The <i>reason</i> member of the SpinBox callback structure, <code>XmSpinBoxCallbackStruct</code>, is set to <code>XmCR_SPIN_FIRST</code>.</dd>
 <dt> &bull;</dt>
@@ -927,8 +916,7 @@ description: "XmSpinBox — The SpinBox widget class"
 </dl>
 <dd>If <i>doit</i> remains set to True, the following occurs:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>The value of <code>XmNposition</code> is changed to the value of <i>position</i> in the SpinBox callback structure.</dd>
 <dt> &bull;</dt>
@@ -949,8 +937,7 @@ description: "XmSpinBox — The SpinBox widget class"
 <dt>SpinBLast():</dt>
 <dd>The following occurs:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>The <i>reason</i> member of the SpinBox callback structure, <code>XmSpinBoxCallbackStruct</code>, is set to <code>XmCR_SPIN_LAST</code>.</dd>
 <dt> &bull;</dt>
@@ -962,8 +949,7 @@ description: "XmSpinBox — The SpinBox widget class"
 </dl>
 <dd>If <i>doit</i> remains set to True, the following occurs:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>The value of <code>XmNposition</code> is changed to the value of <i>position</i> in the SpinBox callback structure.</dd>
 <dt> &bull;</dt>
@@ -986,8 +972,7 @@ description: "XmSpinBox — The SpinBox widget class"
 <dt>SpinBNext():</dt>
 <dd>Visually arms the SpinBox by drawing the increment arrow so that it appears to be depressed. The following occurs:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>The <i>reason</i> member of the SpinBox callback structure, <code>XmSpinBoxCallbackStruct</code>, is set to <code>XmCR_SPIN_NEXT</code>.</dd>
 <dt> &bull;</dt>
@@ -999,8 +984,7 @@ description: "XmSpinBox — The SpinBox widget class"
 </dl>
 <dd>If <i>doit</i> remains set to True, the following occurs:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>The value of <code>XmNposition</code> is changed to the value of <i>position</i> in the SpinBox callback structure.</dd>
 <dt> &bull;</dt>
@@ -1021,8 +1005,7 @@ description: "XmSpinBox — The SpinBox widget class"
 <dt>SpinBPrior():</dt>
 <dd>Visually arms the SpinBox by drawing the decrement arrow so that it appears to be depressed. The following occurs:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>The <i>reason</i> member of the SpinBox callback structure, <code>XmSpinBoxCallbackStruct</code>, is set to <code>XmCR_SPIN_PRIOR</code>.</dd>
 <dt> &bull;</dt>
@@ -1034,8 +1017,7 @@ description: "XmSpinBox — The SpinBox widget class"
 </dl>
 <dd>If <i>doit</i> remains set to True, the following occurs:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>The value of <code>XmNposition</code> is changed to the value of <i>position</i> in the SpinBox callback structure.</dd>
 <dt> &bull;</dt>

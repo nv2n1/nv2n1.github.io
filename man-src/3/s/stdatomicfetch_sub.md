@@ -4,6 +4,7 @@ name: "stdatomicfetch_sub"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomicfetch_sub/"
+description: "std::atomic<T>::fetch_sub - std::atomic<T>::fetch_sub"
 ---
 
 std::atomic&lt;T&gt;::fetch_sub - std::atomic&lt;T&gt;::fetch_sub
@@ -42,6 +43,6 @@ P0558R1 C++11 arithmetic permitted on pointers to cv void or function made ill-f
 
 atomic_fetch_sub 
 atomic_fetch_sub_explicit subtracts a non-atomic value from an atomic object and obtains the previous value of the atomic 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

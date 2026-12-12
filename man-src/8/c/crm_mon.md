@@ -15,67 +15,67 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <p> Outputs varying levels of detail in a number of different formats.</p>
 <h2>Options</h2>
 <dl>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd>This text</dd>
-<dt>-$, <code>&#8211;version</code></dt>
+<dt>-$, <code>--version</code></dt>
 <dd>Version information</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd>Increase debug output</dd>
-<dt><code>-Q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-Q</code>, <code>--quiet</code></dt>
 <dd>Display only essential output</dd></dl>
 <h3>Modes:</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;as-html</code>=<i>value</i></dt>
+<dt><code>-h</code>, <code>--as-html</code>=<i>value</i></dt>
 <dd>Write cluster status to the named html file</dd>
-<dt><code>-X</code>, <code>&#8211;as-xml</code></dt>
+<dt><code>-X</code>, <code>--as-xml</code></dt>
 <dd>Write cluster status as xml to stdout. This will enable one-shot mode.</dd>
-<dt><code>-w</code>, <code>&#8211;web-cgi</code></dt>
+<dt><code>-w</code>, <code>--web-cgi</code></dt>
 <dd>Web mode with output suitable for cgi</dd>
-<dt><code>-s</code>, <code>&#8211;simple-status</code></dt>
+<dt><code>-s</code>, <code>--simple-status</code></dt>
 <dd>Display the cluster status once as a simple one line output (suitable for nagios)</dd></dl>
 <h3>Display Options:</h3>
 <dl>
-<dt><code>-n</code>, <code>&#8211;group-by-node</code></dt>
+<dt><code>-n</code>, <code>--group-by-node</code></dt>
 <dd>Group resources by node</dd>
-<dt><code>-r</code>, <code>&#8211;inactive</code></dt>
+<dt><code>-r</code>, <code>--inactive</code></dt>
 <dd>Display inactive resources</dd>
-<dt><code>-f</code>, <code>&#8211;failcounts</code></dt>
+<dt><code>-f</code>, <code>--failcounts</code></dt>
 <dd>Display resource fail counts</dd>
-<dt><code>-o</code>, <code>&#8211;operations</code></dt>
+<dt><code>-o</code>, <code>--operations</code></dt>
 <dd>Display resource operation history</dd>
-<dt><code>-t</code>, <code>&#8211;timing-details</code></dt>
+<dt><code>-t</code>, <code>--timing-details</code></dt>
 <dd>Display resource operation history with timing details</dd>
-<dt><code>-c</code>, <code>&#8211;tickets</code></dt>
+<dt><code>-c</code>, <code>--tickets</code></dt>
 <dd>Display cluster tickets</dd>
-<dt><code>-W</code>, <code>&#8211;watch-fencing</code></dt>
-<dd>Listen for fencing events. For use with <code>&#8211;external-agent</code>, <code>&#8211;mail-to</code> and/or <code>&#8211;snmp-traps</code> where supported</dd>
-<dt><code>-L</code>, <code>&#8211;neg-locations</code>[=<i>value</i>]</dt>
+<dt><code>-W</code>, <code>--watch-fencing</code></dt>
+<dd>Listen for fencing events. For use with <code>--external-agent</code>, <code>--mail-to</code> and/or <code>--snmp-traps</code> where supported</dd>
+<dt><code>-L</code>, <code>--neg-locations</code>[=<i>value</i>]</dt>
 <dd>Display negative location constraints [optionally filtered by id prefix]</dd>
-<dt><code>-A</code>, <code>&#8211;show-node-attributes</code></dt>
+<dt><code>-A</code>, <code>--show-node-attributes</code></dt>
 <dd>Display node attributes</dd>
-<dt><code>-D</code>, <code>&#8211;hide-headers</code></dt>
+<dt><code>-D</code>, <code>--hide-headers</code></dt>
 <dd>Hide all headers</dd>
-<dt><code>-R</code>, <code>&#8211;show-detail</code></dt>
+<dt><code>-R</code>, <code>--show-detail</code></dt>
 <dd>Show more details (node IDs, individual clone instances)</dd>
-<dt><code>-b</code>, <code>&#8211;brief</code></dt>
+<dt><code>-b</code>, <code>--brief</code></dt>
 <dd>Brief output</dd>
-<dt><code>-j</code>, <code>&#8211;pending</code></dt>
+<dt><code>-j</code>, <code>--pending</code></dt>
 <dd>Display pending state if &#8216;record-pending&#8217; is enabled</dd></dl>
 <h3>Additional Options:</h3>
 <dl>
-<dt><code>-i</code>, <code>&#8211;interval</code>=<i>value</i></dt>
+<dt><code>-i</code>, <code>--interval</code>=<i>value</i></dt>
 <dd>Update frequency in seconds</dd>
-<dt><code>-1</code>, <code>&#8211;one-shot</code></dt>
+<dt><code>-1</code>, <code>--one-shot</code></dt>
 <dd>Display the cluster status once on the console and exit</dd>
-<dt><code>-N</code>, <code>&#8211;disable-ncurses</code></dt>
+<dt><code>-N</code>, <code>--disable-ncurses</code></dt>
 <dd>Disable the use of ncurses</dd>
-<dt><code>-d</code>, <code>&#8211;daemonize</code></dt>
+<dt><code>-d</code>, <code>--daemonize</code></dt>
 <dd>Run in the background as a daemon</dd>
-<dt><code>-p</code>, <code>&#8211;pid-file</code>=<i>value</i></dt>
+<dt><code>-p</code>, <code>--pid-file</code>=<i>value</i></dt>
 <dd>(Advanced) Daemon pid file location</dd>
-<dt><code>-E</code>, <code>&#8211;external-agent</code>=<i>value</i></dt>
+<dt><code>-E</code>, <code>--external-agent</code>=<i>value</i></dt>
 <dd>A program to run when resource operations take place.</dd>
-<dt> <code>-e</code>, <code>&#8211;external-recipient</code>=<i>value</i> A recipient for your program (assuming you want the program to send something to someone).</dt></dl>
+<dt> <code>-e</code>, <code>--external-recipient</code>=<i>value</i> A recipient for your program (assuming you want the program to send something to someone).</dt></dl>
 <h2>Examples</h2>
 <dd>Display the cluster status on the console with updates as they occur:</dd>
 <dl>

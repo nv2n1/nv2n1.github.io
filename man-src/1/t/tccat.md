@@ -55,7 +55,7 @@ description: "tccat – concatenate multimedia streams from medium and print on 
 <p> <code>tccat</code> is a front end for streaming various source types and is used in <code>transcode</code>&#8216;s import modules.</p>
 <h2>EXAMPLES</h2>
 <p> The command </p>
-<p> <code>tccat -i /dev/dvd -T 1,-1 | mplayer &#8211;</code> </p>
+<p> <code>tccat -i /dev/dvd -T 1,-1 | mplayer --</code> </p>
 <p> reads all chapters belonging to title <i>1</i> of a DVD (assuming that /dev/dvd/ is a symbolic link to a real DVD device) and pipes a MPEG program stream into player.</p>
 <h2>AUTHORS</h2>
 <p> <code>tccat</code> was written by Thomas Oestreich<br/>

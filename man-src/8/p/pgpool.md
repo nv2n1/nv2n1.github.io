@@ -23,44 +23,44 @@ description: "pgpool – PostgreSQL connection pool daemon"
 <h2>Options</h2>
 <dl>
 <dt><code>-a</code> <i>path</i></dt>
-<dd></dd></dl>
-<p> <code>&#8211;hba-file</code> <i>path</i> Sets the path to the <i>pool_hba.conf</i> configuration file (default: <i>/etc/pgpool-II/pgpool_hba.conf</i>).</p>
+</dl>
+<p> <code>--hba-file</code> <i>path</i> Sets the path to the <i>pool_hba.conf</i> configuration file (default: <i>/etc/pgpool-II/pgpool_hba.conf</i>).</p>
 <dl>
 <dt><code>-c</code></dt>
-<dd></dd></dl>
-<p> <code>&#8211;clear-cache</code> Clears the query cache.</p>
+</dl>
+<p> <code>--clear-cache</code> Clears the query cache.</p>
 <dl>
 <dt><code>-d</code></dt>
-<dd></dd></dl>
-<p> <code>&#8211;debug</code> Print lots of debug messages.</p>
+</dl>
+<p> <code>--debug</code> Print lots of debug messages.</p>
 <dl>
 <dt><code>-f</code> <i>path</i></dt>
-<dd></dd></dl>
-<p> <code>&#8211;config-file</code> <i>path</i> Sets the path to the <i>pgpool.conf</i> configuration file (default: <i>/etc/pgpool-II/pgpool.conf</i>).</p>
+</dl>
+<p> <code>--config-file</code> <i>path</i> Sets the path to the <i>pgpool.conf</i> configuration file (default: <i>/etc/pgpool-II/pgpool.conf</i>).</p>
 <dl>
 <dt><code>-F</code> <i>path</i></dt>
-<dd></dd></dl>
-<p> <code>&#8211;pcp-config-file</code> <i>path</i> Sets the path to the <i>pcp.conf</i> configuration file (default: <i>/etc/pgpool-II/pcp.conf</i>).</p>
+</dl>
+<p> <code>--pcp-config-file</code> <i>path</i> Sets the path to the <i>pcp.conf</i> configuration file (default: <i>/etc/pgpool-II/pcp.conf</i>).</p>
 <dl>
 <dt><code>-h</code></dt>
-<dd></dd></dl>
-<p> <code>&#8211;help</code> Print a help message and exit.</p>
+</dl>
+<p> <code>--help</code> Print a help message and exit.</p>
 <dl>
 <dt><code>-m</code> <i>mode</i></dt>
-<dd></dd></dl>
-<p> <code>&#8211;mode</code> <i>mode</i> Shutdown mode: <code>smart, fast, </code> or <code>immediate</code>.</p>
+</dl>
+<p> <code>--mode</code> <i>mode</i> Shutdown mode: <code>smart, fast, </code> or <code>immediate</code>.</p>
 <dl>
 <dt><code>-n</code></dt>
-<dd></dd></dl>
-<p> <code>&#8211;no-daemon</code> Foreground mode. Error messages go to stdout or stderr, which could be piped out to log processors such as <code><a href="/docs/linux/man/1-logger/">logger</a></code>(1) or <code><a href="/docs/linux/man/8-rotatelogs/">rotatelogs</a></code>(8). To daemonize, explicitly invoke <code>pgpool</code> in background.</p>
+</dl>
+<p> <code>--no-daemon</code> Foreground mode. Error messages go to stdout or stderr, which could be piped out to log processors such as <code><a href="/docs/linux/man/1-logger/">logger</a></code>(1) or <code><a href="/docs/linux/man/8-rotatelogs/">rotatelogs</a></code>(8). To daemonize, explicitly invoke <code>pgpool</code> in background.</p>
 <dl>
 <dt><code>-D</code></dt>
-<dd></dd></dl>
-<p> <code>&#8211;discard-status</code> Discard pgpool_status file and do not restore previous status.</p>
+</dl>
+<p> <code>--discard-status</code> Discard pgpool_status file and do not restore previous status.</p>
 <dl>
 <dt><code>-v</code></dt>
-<dd></dd></dl>
-<p> <code>&#8211;version</code> Print version and exit.</p>
+</dl>
+<p> <code>--version</code> Print version and exit.</p>
 <h2>Files</h2>
 <dl>
 <dt><i>/etc/pgpool-II/pgpool.conf</i></dt>

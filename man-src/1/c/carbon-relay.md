@@ -18,21 +18,21 @@ carbon-relay [options] start
 <p> The options are described below.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show the embedded help.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Run in the foreground, log to stdout</dd>
-<dt><code>&#8211;profile=PROFILE</code></dt>
+<dt><code>--profile=PROFILE</code></dt>
 <dd> Record performance profile data to the given file</dd>
-<dt><code>&#8211;pidfile=PIDFILE</code></dt>
+<dt><code>--pidfile=PIDFILE</code></dt>
 <dd> Write pid to the given file</dd>
-<dt><code>&#8211;config=CONFIG</code></dt>
+<dt><code>--config=CONFIG</code></dt>
 <dd> Use the given config file</dd>
-<dt><code>&#8211;logdir=LOGDIR</code></dt>
+<dt><code>--logdir=LOGDIR</code></dt>
 <dd> Write logs in the given directory</dd>
-<dt><code>&#8211;instance=INSTANCE</code></dt>
+<dt><code>--instance=INSTANCE</code></dt>
 <dd> Manage a specific carbon instance</dd>
-<dt><code>&#8211;rules=RULES</code></dt>
+<dt><code>--rules=RULES</code></dt>
 <dd> se the given relay rules file.</dd></dl>
 <h2>AUTHOR</h2>
 <p> <code>carbon-relay</code>, created by Chris Davis. </p>

@@ -28,7 +28,7 @@ description: "cgeev.f –"
  where u(j)**H denotes the conjugate transpose of u(j).
  The computed eigenvectors are normalized to have Euclidean norm
  equal to 1 and largest component real.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>JOBVL</i> </dd>
@@ -95,7 +95,7 @@ description: "cgeev.f –"
  eigenvalues, and no eigenvectors have been computed;
  elements and i+1:N of W contain eigenvalues which have
  converged.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

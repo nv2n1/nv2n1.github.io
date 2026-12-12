@@ -17,7 +17,7 @@ description: "Darwin"
 <p> The following options are available:</p>
 <dl>
 <dt><code>-h, -help </code></dt>
-<dd> Prints out the usage information for the <code>lldb</code> debugger. The <code>&#8211;help</code> text may be more up-to-date and authoritative than the command line options described in this man page.</dd>
+<dd> Prints out the usage information for the <code>lldb</code> debugger. The <code>--help</code> text may be more up-to-date and authoritative than the command line options described in this man page.</dd>
 <dt><code>-v, -version </code></dt>
 <dd> Prints out the version number of the <code>lldb</code> debugger.</dd>
 <dt><code>-a, -arch </code><i>arch</i></dt>

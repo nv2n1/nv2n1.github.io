@@ -4,6 +4,7 @@ name: "remctl"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-remctl/"
+description: "remctl, remctl_result_free - Simple remctl call to a remote server"
 ---
 
 remctl, remctl_result_free - Simple remctl call to a remote server

@@ -4,6 +4,7 @@ name: "zulucrypt-gui"
 section: "1"
 letter: "z"
 url: "/docs/linux/man/1-zulucrypt-gui/"
+description: "zuluCrypt-gui - Graphical front end for zuluCrypt-cli"
 ---
 
 zuluCrypt-gui - Graphical front end for zuluCrypt-cli 

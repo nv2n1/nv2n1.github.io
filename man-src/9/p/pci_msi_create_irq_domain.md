@@ -4,6 +4,7 @@ name: "pci_msi_create_irq_domain"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_msi_create_irq_domain/"
+description: "pci_msi_create_irq_domain - Create a MSI interrupt domain"
 ---
 
 pci_msi_create_irq_domain - Create a MSI interrupt domain
@@ -15,7 +16,7 @@ pci_msi_create_irq_domain - Create a MSI interrupt domain
 <h2>Arguments</h2>
 
 <i>fwnode</i>
-<dl><dd></dd><dd>Optional fwnode of the interrupt controller</dd></dl>
+<dl><dd>Optional fwnode of the interrupt controller</dd></dl>
  
 
  <i>info</i>

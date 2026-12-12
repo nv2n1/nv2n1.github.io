@@ -12,7 +12,7 @@ description: "gitmodules – Defining submodule properties"
 <p>$GIT_WORK_TREE/.gitmodules</p>
 <h2>Description</h2>
 <p>The <code>.gitmodules</code> file, located in the top-level directory of a Git working tree, is a text file with a syntax matching the requirements of <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1). </p>
-<p> The file contains one subsection per submodule, and the subsection value is the name of the submodule. The name is set to the path where the submodule has been added unless it was customized with the <code>&#8211;name</code> option of <i>git submodule add</i>. Each submodule section also contains the following required keys: </p>
+<p> The file contains one subsection per submodule, and the subsection value is the name of the submodule. The name is set to the path where the submodule has been added unless it was customized with the <code>--name</code> option of <i>git submodule add</i>. Each submodule section also contains the following required keys: </p>
 <p> submodule.&lt;name&gt;.path</p>
 <dl>
 <dd>Defines the path, relative to the top-level directory of the Git working tree, where the submodule is expected to be checked out. The path name must not end with a <code>/</code>. All submodule paths must be unique within the <code>.gitmodules</code> file.</dd></dl>
@@ -25,10 +25,10 @@ description: "gitmodules – Defining submodule properties"
 <dd>Defines the default update procedure for the named submodule, i.e. how the submodule is updated by the <code>git submodule update</code> command in the superproject. This is only used by <code>git submodule init</code> to initialize the configuration variable of the same name. Allowed values here are <i>checkout</i>, <i>rebase</i>, <i>merge</i> or <i>none</i>. See description of <i>update</i> command in <code><a href="/docs/linux/man/1-git-submodule/">git-submodule</a></code>(1) for their meaning. For security reasons, the <i>!command</i> form is not accepted here.</dd></dl>
 <p> submodule.&lt;name&gt;.branch</p>
 <dl>
-<dd>A remote branch name for tracking updates in the upstream submodule. If the option is not specified, it defaults to the remote <code>HEAD</code>. A special value of <code>.</code> is used to indicate that the name of the branch in the submodule should be the same name as the current branch in the current repository. See the <code>&#8211;remote</code> documentation in <code><a href="/docs/linux/man/1-git-submodule/">git-submodule</a></code>(1) for details.</dd></dl>
+<dd>A remote branch name for tracking updates in the upstream submodule. If the option is not specified, it defaults to the remote <code>HEAD</code>. A special value of <code>.</code> is used to indicate that the name of the branch in the submodule should be the same name as the current branch in the current repository. See the <code>--remote</code> documentation in <code><a href="/docs/linux/man/1-git-submodule/">git-submodule</a></code>(1) for details.</dd></dl>
 <p> submodule.&lt;name&gt;.fetchRecurseSubmodules</p>
 <dl>
-<dd>This option can be used to control recursive fetching of this submodule. If this option is also present in the submodule&#8217;s entry in <code>.git/config</code> of the superproject, the setting there will override the one found in <code>.gitmodules</code>. Both settings can be overridden on the command line by using the <code>&#8211;[no-]recurse-submodules</code> option to <code>git fetch</code> and <code>git pull</code>.</dd></dl>
+<dd>This option can be used to control recursive fetching of this submodule. If this option is also present in the submodule&#8217;s entry in <code>.git/config</code> of the superproject, the setting there will override the one found in <code>.gitmodules</code>. Both settings can be overridden on the command line by using the <code>--[no-]recurse-submodules</code> option to <code>git fetch</code> and <code>git pull</code>.</dd></dl>
 <p> submodule.&lt;name&gt;.ignore</p>
 <dl>
 <dd>Defines under what circumstances <code>git status</code> and the diff family show a submodule as modified. The following values are supported: </dd>
@@ -45,7 +45,7 @@ description: "gitmodules – Defining submodule properties"
 <dl>
 <dd>No modifications to submodules are ignored, all of committed differences, and modifications to tracked and untracked files are shown. This is the default option.</dd></dl>
 <p> If this option is also present in the submodule&#8217;s entry in <code>.git/config</code> of the superproject, the setting there will override the one found in <code>.gitmodules</code>. </p>
-<p> Both settings can be overridden on the command line by using the <code>&#8211;ignore-submodules</code> option. The <code>git submodule</code> commands are not affected by this setting.</dl>
+<p> Both settings can be overridden on the command line by using the <code>--ignore-submodules</code> option. The <code>git submodule</code> commands are not affected by this setting.</dl>
 <p> submodule.&lt;name&gt;.shallow</p>
 <dl>
 <dd>When set to true, a clone of this submodule will be performed as a shallow clone (with a history depth of 1) unless the user explicitly asks for a non-shallow clone.</dd></dl>

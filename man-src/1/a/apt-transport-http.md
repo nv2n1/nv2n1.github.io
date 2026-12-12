@@ -32,8 +32,7 @@ description: "apt-transport-http – APT transport for downloading via the Hyper
 <p> Acquire::http::SendAccept is enabled by default and sends an Accept: text/* header field to the server for requests without file extensions to prevent the server from attempting content negotiation.</p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Acquire::http
 {
@@ -65,6 +64,5 @@ Acquire::http
 <dt> 1.</dt>
 <dd> APT bug page</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://bugs.debian.org/src:apt">http://bugs.debian.org/src:apt</a></dd></dl>
+<dd> <a rel="nofollow" href="http://bugs.debian.org/src:apt">http://bugs.debian.org/src:apt</a></dd></dl>
 </dl>

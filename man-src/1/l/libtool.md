@@ -21,33 +21,33 @@ description: "libtool – manual page for libtool 2.4.2"
 <h2>DESCRIPTION</h2>
 <p> Provide generalized library-building support services.</p>
 <dl>
-<dt><code>&#8211;config</code></dt>
+<dt><code>--config</code></dt>
 <dd> show all configuration variables</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> enable verbose shell tracing</dd>
-<dt><code>-n</code>, <code>&#8211;dry-run</code></dt>
+<dt><code>-n</code>, <code>--dry-run</code></dt>
 <dd> display commands without modifying any files</dd>
-<dt><code>&#8211;features</code></dt>
+<dt><code>--features</code></dt>
 <dd> display basic configuration information and exit</dd>
-<dt><code>&#8211;mode</code>=<i>MODE</i></dt>
+<dt><code>--mode</code>=<i>MODE</i></dt>
 <dd> use operation mode MODE</dd>
-<dt><code>&#8211;preserve-dup-deps</code></dt>
+<dt><code>--preserve-dup-deps</code></dt>
 <dd> don&#8217;t remove duplicate dependency libraries</dd>
-<dt><code>&#8211;quiet</code>, <code>&#8211;silent</code></dt>
+<dt><code>--quiet</code>, <code>--silent</code></dt>
 <dd> don&#8217;t print informational messages</dd>
-<dt><code>&#8211;no-quiet</code>, <code>&#8211;no-silent</code></dt>
+<dt><code>--no-quiet</code>, <code>--no-silent</code></dt>
 <dd> print informational messages (default)</dd>
-<dt><code>&#8211;no-warn</code></dt>
+<dt><code>--no-warn</code></dt>
 <dd> don&#8217;t display warning messages</dd>
-<dt><code>&#8211;tag</code>=<i>TAG</i></dt>
+<dt><code>--tag</code>=<i>TAG</i></dt>
 <dd> use configuration variables from tag TAG</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> print more informational messages than default</dd>
-<dt><code>&#8211;no-verbose</code></dt>
+<dt><code>--no-verbose</code></dt>
 <dd> don&#8217;t print the extra informational messages</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> print version information</dd>
-<dt><code>-h</code>, <code>&#8211;help</code>, <code>&#8211;help-all</code></dt>
+<dt><code>-h</code>, <code>--help</code>, <code>--help-all</code></dt>
 <dd> print short, long, or detailed help message</dd></dl>
 <p> MODE must be one of the following:</p>
 <dl>
@@ -146,12 +146,10 @@ description: "libtool – manual page for libtool 2.4.2"
 <dd> declare that the target provides the LIBNAME interface</dd>
 <dt> <code>-Wc</code>,FLAG</dt>
 <dt><code>-Xcompiler</code> FLAG</dt>
-<dd>
-</dd><dd>pass linker-specific FLAG directly to the compiler</dd>
+<dd>pass linker-specific FLAG directly to the compiler</dd>
 <dt> <code>-Wl</code>,FLAG</dt>
 <dt><code>-Xlinker</code> FLAG</dt>
-<dd>
-</dd><dd>pass linker-specific FLAG directly to the linker</dd>
+<dd>pass linker-specific FLAG directly to the linker</dd>
 <dt><code>-XCClinker</code> FLAG</dt>
 <dd> pass link-specific FLAG to the compiler driver (CC)</dd></dl>
 <p> All other options (arguments beginning with `-&#8216;) are ignored. </p>
@@ -216,6 +214,5 @@ description: "libtool – manual page for libtool 2.4.2"
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>libtool</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>libtool</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info libtool</code></dd></dl>
+<dd> <code>info libtool</code></dd></dl>
 <p> should give you access to the complete manual. </p>

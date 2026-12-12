@@ -21,7 +21,7 @@ description: "strtri.f –"
 <pre> STRTRI computes the inverse of a real upper or lower triangular
  matrix A.
  This is the Level 3 BLAS version of the algorithm.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -57,7 +57,7 @@ description: "strtri.f –"
  &lt; 0: if INFO = -i, the i-th argument had an illegal value
  &gt; 0: if INFO = i, A(i,i) is exactly zero. The triangular
  matrix is singular and its inverse can not be computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -5,6 +5,7 @@ name: "urxvt256c-selection-autotransform"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt256c-selection-autotransform/"
+description: "selection-autotransform - automatically transform select text"
 ---
 
 selection-autotransform - automatically transform select text 

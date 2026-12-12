@@ -4,6 +4,7 @@ name: "stdchar_traitsto_char_type"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchar_traitsto_char_type/"
+description: "std::char_traits<CharT>::to_char_type - std::char_traits<CharT>::to_char_type"
 ---
 
 std::char_traits&lt;CharT&gt;::to_char_type - std::char_traits&lt;CharT&gt;::to_char_type

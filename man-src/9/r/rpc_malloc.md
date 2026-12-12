@@ -4,6 +4,7 @@ name: "rpc_malloc"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_malloc/"
+description: "rpc_malloc - allocate RPC buffer resources"
 ---
 
 rpc_malloc - allocate RPC buffer resources
@@ -15,7 +16,7 @@ rpc_malloc - allocate RPC buffer resources
 <h2>Arguments</h2>
 
 <i>task</i>
-<dl><dd></dd><dd>RPC task</dd></dl>
+<dl><dd>RPC task</dd></dl>
 
 <h2>Description</h2>
 

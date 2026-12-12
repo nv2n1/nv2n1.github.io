@@ -16,17 +16,17 @@ description: "rasqal-config – script to get information about the installed ve
 <h2>OPTIONS</h2>
 <p> <i>rasqal-config</i> accepts the following options:</p>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the currently installed version of rasqal on the standard output.</dd>
-<dt><code>&#8211;version-decimal</code></dt>
+<dt><code>--version-decimal</code></dt>
 <dd> Print the currently installed version of rasqal as a decimal integer.</dd>
-<dt><code>&#8211;libs</code></dt>
+<dt><code>--libs</code></dt>
 <dd> Print the linker flags that are necessary to link a program with Rasqal.</dd>
-<dt><code>&#8211;libtool-libs</code></dt>
+<dt><code>--libtool-libs</code></dt>
 <dd> Print the path to the libtool file for rasqal.</dd>
-<dt><code>&#8211;cflags</code></dt>
+<dt><code>--cflags</code></dt>
 <dd> Print the compiler flags that are necessary to compile a program with the RDF query language.</dd>
-<dt><code>&#8211;prefix=PREFIX</code></dt>
+<dt><code>--prefix=PREFIX</code></dt>
 <dd> If specified, use PREFIX instead of the installation prefix that Rasqal was built with when computing the output for the &#8211;cflags and &#8211;libs options. This option must be specified before any &#8211;libs or &#8211;cflags options.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-librasqal/">librasqal</a>(3)</code></p>

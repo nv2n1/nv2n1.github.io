@@ -4,6 +4,7 @@ name: "genphy_read_status"
 section: "9"
 letter: "g"
 url: "/docs/linux/man/9-genphy_read_status/"
+description: "genphy_read_status - check the link status and update current link state"
 ---
 
 genphy_read_status - check the link status and update current link state
@@ -15,7 +16,7 @@ genphy_read_status - check the link status and update current link state
 <h2>Arguments</h2>
 
 <i>phydev</i>
-<dl><dd></dd><dd>target phy_device struct</dd></dl>
+<dl><dd>target phy_device struct</dd></dl>
 
 <h2>Description</h2>
 

@@ -19,7 +19,7 @@ description: "ilazlc.f –"
 <dl COMPACT>
 <dd>
 <pre> ILAZLC scans A for its last non-zero column.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>M</i> </dd>
@@ -34,7 +34,7 @@ description: "ilazlc.f –"
 <p><i>LDA</i> </p>
 <pre> LDA is INTEGER
  The leading dimension of the array A. LDA &gt;= max(1,M).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

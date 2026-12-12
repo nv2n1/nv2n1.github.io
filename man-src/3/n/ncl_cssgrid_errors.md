@@ -4,6 +4,7 @@ name: "ncl_cssgrid_errors"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cssgrid_errors/"
+description: "cssgrid_errors - This document briefly describes all the errors reported from Cssgrid."
 ---
 
 cssgrid_errors - This document briefly describes all the errors reported from Cssgrid. 

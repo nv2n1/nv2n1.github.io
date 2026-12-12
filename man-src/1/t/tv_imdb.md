@@ -11,21 +11,21 @@ description: "tv_imdb – Augment XMLTV listings files with imdb.com data."
 <p> tv_imdb &#8211; Augment XMLTV listings files with imdb.com data. </p>
 <h2>SYNOPSIS</h2>
 <p> tv_imdb &#8211;imdbdir &lt;dir&gt; [&#8211;help] [&#8211;quiet] [&#8211;download]<br/>
-&nbsp;<wbr>[&#8211;prepStage&nbsp;<wbr>(1-9,all)] </p>
+&nbsp;[&#8211;prepStage&nbsp;(1-9,all)] </p>
 <p> tv_imdb &#8211;imdbdir &lt;dir&gt; [&#8211;help] [&#8211;quiet]<br/>
-&nbsp;<wbr>[&#8211;with-keywords]&nbsp;<wbr>[&#8211;with-plot]<br/>
-&nbsp;<wbr>[&#8211;movies-only]&nbsp;<wbr>[&#8211;stats]&nbsp;<wbr>[&#8211;debug]<br/>
-&nbsp;<wbr>[&#8211;output&nbsp;<wbr>FILE]&nbsp;<wbr>[FILE&#8230;]</p>
+&nbsp;[&#8211;with-keywords]&nbsp;[&#8211;with-plot]<br/>
+&nbsp;[&#8211;movies-only]&nbsp;[&#8211;stats]&nbsp;[&#8211;debug]<br/>
+&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[FILE&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> Very similar to tv_cat in semantics (see tv_cat), except whenever a programme appears with &#8220;date&#8221; entry the title and date are used to look up extra data by using the XMLTV::IMDB package. </p>
-<p> <code>&#8211;output </code><code>FILE</code> write to FILE rather than standard output. </p>
-<p> <code>&#8211;with-keywords</code> include IDMb keywords in the output file. </p>
-<p> <code>&#8211;with-plot</code> include IDMb plot summary in the output file. </p>
-<p> <code>&#8211;quiet</code> disable all status messages (that normally appear on stderr). </p>
-<p> <code>&#8211;download</code> try to download data files if they are missing (in &#8211;prepStage). </p>
-<p> <code>&#8211;stats</code> output grab stats (stats output disabled in &#8211;quiet mode). </p>
-<p> <code>&#8211;debug</code> output info from movie matching </p>
-<p> <code>&#8211;movies-only</code> only augment programs that look like movie listings (4 digit &#8216;date&#8217; field). </p>
+<p> <code>--output </code><code>FILE</code> write to FILE rather than standard output. </p>
+<p> <code>--with-keywords</code> include IDMb keywords in the output file. </p>
+<p> <code>--with-plot</code> include IDMb plot summary in the output file. </p>
+<p> <code>--quiet</code> disable all status messages (that normally appear on stderr). </p>
+<p> <code>--download</code> try to download data files if they are missing (in &#8211;prepStage). </p>
+<p> <code>--stats</code> output grab stats (stats output disabled in &#8211;quiet mode). </p>
+<p> <code>--debug</code> output info from movie matching </p>
+<p> <code>--movies-only</code> only augment programs that look like movie listings (4 digit &#8216;date&#8217; field). </p>
 <p> All programs are checked against imdb.com data (unless &#8211;movies-only is used). </p>
 <p> For the purposes of tv_imdb, an &#8220;exact&#8221; match is defined as a case insensitive match against imdb.com data (which may or may not include the transformation of &#8216;&amp;&#8217; to &#8216;and&#8217; and vice-versa. </p>
 <p> If the program includes a 4 digit &#8216;date&#8217; field the following matches are attempted, with the first successful match being used: </p>

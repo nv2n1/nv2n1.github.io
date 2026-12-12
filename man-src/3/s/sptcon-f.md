@@ -17,8 +17,7 @@ description: "sptcon.f –"
 <p> <code>SPTCON</code> </p>
 <p> <code>Purpose: </code></p>
 <dl COMPACT>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SPTCON computes the reciprocal of the condition number (in the
  1-norm) of a real symmetric positive definite tridiagonal matrix
@@ -28,11 +27,10 @@ description: "sptcon.f –"
  the condition number is computed as
               RCOND = 1 / (ANORM * norm(inv(A))).
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
           The order of the matrix A.  N &gt;= 0.
@@ -71,28 +69,25 @@ description: "sptcon.f –"
           = 0:  successful exit
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl COMPACT>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   The method used is described in Nicholas J. Higham, &quot;Efficient
   Algorithms for Computing the Condition Number of a Tridiagonal
   Matrix&quot;, SIAM J. Sci. Stat. Comput., Vol. 7, No. 1, January 1986.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 119 of file sptcon.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code.</p>

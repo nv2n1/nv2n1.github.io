@@ -12,7 +12,7 @@ description: "console – console server client program"
 <h2>SYNOPSIS</h2>
 <p> <code>console</code> [<i>generic-args</i>] [<code>-aAfFsS</code>] <code>[</code>-e <i>esc</i>] <i>console</i><br/>
  <code>console</code> [<i>generic-args</i>] [<code>-iIuwWx</code>] [<i>console</i>]<br/>
- <code>console</code> [<i>generic-args</i>] [<code>-hPqQrRV</code>] [<code>&#8211;</code>[<code>bB</code>] <i>message</i>] [<code>-d</code> [<i>user</i>][<code>@</code><i>console</i>]] [<code>-t</code> [<i>user</i>][<code>@</code><i>console</i>] <i>message</i>] [<code>&#8211;</code>[<code>zZ</code>] <i>cmd</i>] </p>
+ <code>console</code> [<i>generic-args</i>] [<code>-hPqQrRV</code>] [<code>--</code>[<code>bB</code>] <i>message</i>] [<code>-d</code> [<i>user</i>][<code>@</code><i>console</i>]] [<code>-t</code> [<i>user</i>][<code>@</code><i>console</i>] <i>message</i>] [<code>--</code>[<code>zZ</code>] <i>cmd</i>] </p>
 <p> <i>generic-args</i>: [<code>-7DEnUv</code>] [<code>-c</code> <i>cred</i>] [<code>-C</code> <i>config</i>] <code>[</code>-M <i>master</i>] <code>[</code>-p <i>port</i>] <code>[</code>-l <i>user</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>Console</code> is used to manipulate console terminals remotely or to poll running <code><a href="/docs/linux/man/8-conserver/">conserver</a></code>(8) daemons for status information. </p>
@@ -41,7 +41,7 @@ description: "console – console server client program"
 <dt><code>-e</code><i>esc</i></dt>
 <dd> Set the initial two-character escape sequence to those represented by <i>esc</i>. Any of the forms output by <code><a href="/docs/linux/man/1-cat/">cat</a></code>(1)&#8217;s <code>-v</code> option are accepted. The default value is &#8220;<code>^Ec</code>&#8221;.</dd>
 <dt><code>-E</code></dt>
-<dd> If encryption has been built into the code (<code>&#8211;with-openssl</code>), encrypted client connections are, by default, a requirement. This option disables any attempt at creating an encrypted connection. If you&#8217;d like to use encrypted connections when your server supports it, but fallback to non-encrypted otherwise, the <code>-U</code> option is what you want.</dd>
+<dd> If encryption has been built into the code (<code>--with-openssl</code>), encrypted client connections are, by default, a requirement. This option disables any attempt at creating an encrypted connection. If you&#8217;d like to use encrypted connections when your server supports it, but fallback to non-encrypted otherwise, the <code>-U</code> option is what you want.</dd>
 <dt><code>-f</code></dt>
 <dd> Same as <code>-a</code> except it will force any existing connection into spy mode.</dd>
 <dt><code>-h</code></dt>
@@ -53,11 +53,11 @@ description: "console – console server client program"
 <dt><code>-l</code><i>user</i></dt>
 <dd> Set the login name used for authentication to <i>user</i>. By default, <code>console</code> uses $USER if its uid matches the user&#8217;s real uid, or $LOGNAME if its uid matches the user&#8217;s real uid, or else the name associated with the user&#8217;s real uid.</dd>
 <dt><code>-M</code><i>master</i></dt>
-<dd> The <code>console</code> client program polls <i>master</i> as the primary server, rather than the default set at compile time (typically &#8220;<code>console</code>&#8221;). The default <i>master</i> may be changed at compile time using the <code>&#8211;with-master</code> option. If <code>&#8211;with-uds</code> is used to enable Unix domain sockets, however, this option points <code>console</code> to the directory which holds those sockets. The default <i>master</i> directory (&#8220;<code>/tmp/conserver</code>&#8221;) may be changed at compile time using the <code>&#8211;with-uds</code> option.</dd>
+<dd> The <code>console</code> client program polls <i>master</i> as the primary server, rather than the default set at compile time (typically &#8220;<code>console</code>&#8221;). The default <i>master</i> may be changed at compile time using the <code>--with-master</code> option. If <code>--with-uds</code> is used to enable Unix domain sockets, however, this option points <code>console</code> to the directory which holds those sockets. The default <i>master</i> directory (&#8220;<code>/tmp/conserver</code>&#8221;) may be changed at compile time using the <code>--with-uds</code> option.</dd>
 <dt><code>-n</code></dt>
 <dd> Do not read the system-wide configuration file.</dd>
 <dt><code>-p</code><i>port</i></dt>
-<dd> Set the port to connect to. This may be either a port number or a service name. The default <i>port</i> may be changed at compile time using the <code>&#8211;with-port</code> option. If the <code>&#8211;with-uds</code> option was used, this option is ignored.</dd>
+<dd> Set the port to connect to. This may be either a port number or a service name. The default <i>port</i> may be changed at compile time using the <code>--with-port</code> option. If the <code>--with-uds</code> option was used, this option is ignored.</dd>
 <dt><code>-P</code></dt>
 <dd> Display the pid of the master daemon process on each server.</dd>
 <dt><code>-q</code></dt>
@@ -75,7 +75,7 @@ description: "console – console server client program"
 <dt><code>-u</code></dt>
 <dd> Show a list of all consoles with status (`up&#8217;, `down&#8217;, or `init&#8217;) and attached users (<i>user</i>@<i>host</i> if attached read-write, `&lt;spies&gt;&#8217; if only users in spy mode, or `&lt;none&gt;&#8217;).</dd>
 <dt><code>-U</code></dt>
-<dd> If encryption has been built into the code (<code>&#8211;with-openssl</code>), encrypted client connections are, by default, a requirement. This option allows the client to attempt an encrypted connection but fall back to a non-encrypted connection if the server doesn&#8217;t support encryption. If the encryption handshake is failing, disabling encryption on the client with the <code>-E</code> option is probably what you want.</dd>
+<dd> If encryption has been built into the code (<code>--with-openssl</code>), encrypted client connections are, by default, a requirement. This option allows the client to attempt an encrypted connection but fall back to a non-encrypted connection if the server doesn&#8217;t support encryption. If the encryption handshake is failing, disabling encryption on the client with the <code>-E</code> option is probably what you want.</dd>
 <dt><code>-v</code></dt>
 <dd> Be more verbose when building the connection(s). Use this option in combination with any of `show&#8217; options (below) for added benefit.</dd>
 <dt><code>-V</code></dt>
@@ -236,12 +236,10 @@ description: "console – console server client program"
 <dd> control character (<i>c</i> is &#8220;and&#8221;ed with 0x1f)</dd></dl>
 </dl>
 </dl>
-<dt>
-</dt><dd> An interesting use of <code>attach</code> and <code>attachsubst</code> would be:</dd>
+<dd> An interesting use of <code>attach</code> and <code>attachsubst</code> would be:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 terminal xterm
 {
@@ -258,8 +256,7 @@ terminal xterm
 <dl>
 <dl>
 <dt>String Replacement</dt>
-<dd>
-</dd><dt><code>u</code></dt>
+<dt><code>u</code></dt>
 <dd> username</dd>
 <dt><code>c</code></dt>
 <dd> console name </dd>
@@ -267,11 +264,10 @@ terminal xterm
 <p> Numeric Replacement</p>
 <dl>
 <dt>none available (yet)</dt>
-<dd></dd></dl>
 </dl>
 </dl>
-<dt>
-</dt><dd> For string replacements, if the replacement isn&#8217;t at least <i>n</i> characters, it will be padded with space characters on the left. <i>f</i> must be `s&#8217;. For numeric replacements, the value will be formatted to at least <i>n</i> characters, padded with 0s if <i>n</i> begins with a 0, and space characters otherwise. <i>f</i> must be either `d&#8217;, `x&#8217; or `X&#8217;, specifying a decimal, lower-case hexadecimal, or an uppercase hexadecimal conversion. If the null string (&#8220;<code>&quot;&quot;</code>&#8221;) is used, no replacements will be done.</dd>
+</dl>
+<dd> For string replacements, if the replacement isn&#8217;t at least <i>n</i> characters, it will be padded with space characters on the left. <i>f</i> must be `s&#8217;. For numeric replacements, the value will be formatted to at least <i>n</i> characters, padded with 0s if <i>n</i> begins with a 0, and space characters otherwise. <i>f</i> must be either `d&#8217;, `x&#8217; or `X&#8217;, specifying a decimal, lower-case hexadecimal, or an uppercase hexadecimal conversion. If the null string (&#8220;<code>&quot;&quot;</code>&#8221;) is used, no replacements will be done.</dd>
 <dt><code>detach</code> <i>string</i>|<code>&quot;&quot;</code></dt>
 <dd>
  Set a <i>string</i> to print once detached from a console. Character substitions will be performed based on the <code>detachsubst</code> value. See the <code>attach</code> option for an explanation of <i>string</i>. If the null string (&#8220;<code>&quot;&quot;</code>&#8221;) is used, no string will be printed.</dd>
@@ -282,8 +278,7 @@ terminal xterm
 </dl>
 <p> A simple configuration to set a new default escape sequence and override the master location would be:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 #override options for all hosts<br/>
 config *<br/>
 {<br/>
@@ -372,8 +367,7 @@ config host1<br/>
 <dl>
 <dt>console -u</dt>
 <dd> Outputs something like:</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 dumb      up      &lt;none&gt;
 expert    up      ksb [at] mentor
@@ -381,20 +375,17 @@ tyro      up      &lt;spies&gt;
 mentor    up      &lt;none&gt;
 sage      up      fine@cis
 </pre>
-</dd><dt>
-</dt><dd> The <code>&lt;none&gt;</code> indicates no one is viewing <i>dumb</i> or <i>mentor</i>, the <code>&lt;spies&gt;</code> indicates only read-only connections exist for <i>tyro</i>, and other <i>login</i>@<i>host</i> entries indicate users attached read-write to <i>sage</i> and <i>expert</i>.</dd>
+</dd><dd> The <code>&lt;none&gt;</code> indicates no one is viewing <i>dumb</i> or <i>mentor</i>, the <code>&lt;spies&gt;</code> indicates only read-only connections exist for <i>tyro</i>, and other <i>login</i>@<i>host</i> entries indicate users attached read-write to <i>sage</i> and <i>expert</i>.</dd>
 <dt>console -w</dt>
 <dd> Outputs something like:</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 ksb[at] extra attach 2days expert
     file @cis attach 21 : 46 sage
         dmr[at] alice spy &amp;nbsp;
 0 : 04 tyro
 </code></pre>
-</dd><dt>
-</dt><dd> The third column is the idle time of the user. Either <i>hours</i>:<i>minutes</i> or number of days is displayed.</dd>
+</dd><dd> The third column is the idle time of the user. Either <i>hours</i>:<i>minutes</i> or number of days is displayed.</dd>
 <dt>console -e &quot;^[1&quot; lv426</dt>
 <dd> Requests a connection to the host &#8220;lv426&#8221; with the escape characters set to &#8220;escape one&#8221;.</dd></dl>
 <h2>FILES</h2>

@@ -18,7 +18,7 @@ description: "ragraph – graph argus(8) data."
 <p> <code>Ragraph</code> is implemented as a perl script front-end to the routine <code>rabins</code> and rrd-tool, which is used to generate PNG formatted graphs. As a result <code>ragraph</code> supports all the raoption and most of the options to the rrd-tool graphing functions. </p>
 <h2>RA OPTIONS</h2>
 <p> Ragraph, like all ra based clients, supports a number of <code>ra options</code> including filtering of input argus records through a terminating filter expression, and specifying an output filename using the -w option.<br/>
-&nbsp;<wbr> See <code><a href="/docs/linux/man/1-ra/">ra</a>(1)</code> for a complete description of <code>ra options</code>. </p>
+&nbsp; See <code><a href="/docs/linux/man/1-ra/">ra</a>(1)</code> for a complete description of <code>ra options</code>. </p>
 <h2>RRDTOOL GRAPH OPTIONS</h2>
 <p> Ragraph, when using rrdtool as the graphing backend, will pass rrdgraph specific options to the appropriate rrdtool module. These are the specific rrdtool options that are supported.</p>
 <h2>Appearance</h2>
@@ -54,8 +54,7 @@ description: "ragraph – graph argus(8) data."
 <dt><code>-lower value</code></dt>
 <dd> Specify lower bounds for graphing data (automatic). When data is split, you need to specify the value as a negative number.</dd>
 <dt><code>-alt-autoscale</code></dt>
-<dd>
-</dd><dt><code>-alt-autoscale-max</code></dt>
+<dt><code>-alt-autoscale-max</code></dt>
 <dd> Use rrdtool alternate y-axis autoscale algorithm. See rrdgraph manpage for information.</dd>
 <dt><code>-no-gridfit</code></dt>
 <dd> Disable rrdtool grid scale modification strategies. See rrdgraph manpage for information.</dd></dl>
@@ -99,16 +98,14 @@ description: "ragraph – graph argus(8) data."
 <h2>EXAMPLES</h2>
 <p> To graph the total load for the data in an <i>argus-file</i> argus.data at 10 second intervals:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>ragraph bytes -M 10s -r argus.data -title &quot;Total Load&quot;
 </code></pre>
 </dd></dl>
 <p> To graph the rate (pkt/sec) on a destination port basis for the data from a specific probe in an <i>argus-file</i> argus.data at 1 minute intervals:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>ragraph bytes dport -M 1m -r argus.data - srcid 192.168.0.10
 </code></pre>

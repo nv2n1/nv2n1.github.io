@@ -4,6 +4,7 @@ name: "netdev_lower_get_first_private_rcu"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netdev_lower_get_first_private_rcu/"
+description: "netdev_lower_get_first_private_rcu - Get the first ->private from the lower neighbour list, RCU variant"
 ---
 
 netdev_lower_get_first_private_rcu - Get the first -&gt;private from the lower neighbour list, RCU variant
@@ -15,7 +16,7 @@ netdev_lower_get_first_private_rcu - Get the first -&gt;private from the lower n
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
 
 <h2>Description</h2>
 

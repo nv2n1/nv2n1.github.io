@@ -4,6 +4,7 @@ name: "stdrefstdcref"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrefstdcref/"
+description: "std::ref,std::cref - std::ref,std::cref"
 ---
 
 std::ref,std::cref - std::ref,std::cref
@@ -70,12 +71,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Before function: 10 11 12 
-&nbsp;<wbr>&nbsp;In function: 1 11 12 
-&nbsp;<wbr>&nbsp;After function: 10 12 12
+&nbsp;&nbsp;Before function: 10 11 12 
+&nbsp;&nbsp;In function: 1 11 12 
+&nbsp;&nbsp;After function: 10 12 12
 
 <h2>See also</h2>
 
 reference_wrapper CopyConstructible and CopyAssignable reference wrapper 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

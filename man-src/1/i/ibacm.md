@@ -5,6 +5,7 @@ name: "ibacm"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-ibacm/"
+description: "ibacm - address and route resolution services for InfiniBand."
 ---
 
 ibacm - address and route resolution services for InfiniBand.

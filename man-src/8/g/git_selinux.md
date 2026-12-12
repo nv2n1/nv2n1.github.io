@@ -4,6 +4,7 @@ name: "git_selinux"
 section: "8"
 letter: "g"
 url: "/docs/linux/man/8-git_selinux/"
+description: "git_selinux - Security Enhanced Linux Policy for the Git daemon."
 ---
 
 git_selinux - Security Enhanced Linux Policy for the Git daemon.
@@ -44,7 +45,7 @@ gen_user(project1user_u, user, project1user_r, s0, s0)</pre>Build a binary repre
 sudo semodule -i project1user.pp
 sudo useradd -Z project1user_u jane</pre>system-config-selinux is a GUI tool available to customize SELinux policy settings.
 
-<h2>AUTHOR<tt>&nbsp;<wbr>&nbsp;<wbr></tt></h2>
+<h2>AUTHOR<tt>&nbsp;&nbsp;</tt></h2>
 
 This manual page was written by Dominick Grift &lt;domg472 [at] gmail.com&gt;.
 

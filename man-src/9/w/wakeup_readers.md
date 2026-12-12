@@ -4,6 +4,7 @@ name: "wakeup_readers"
 section: "9"
 letter: "w"
 url: "/docs/linux/man/9-wakeup_readers/"
+description: "wakeup_readers - wake up readers waiting on a channel"
 ---
 
 wakeup_readers - wake up readers waiting on a channel
@@ -15,7 +16,7 @@ wakeup_readers - wake up readers waiting on a channel
 <h2>Arguments</h2>
 
 <i>work</i>
-<dl><dd></dd><dd>contains the channel buffer</dd></dl>
+<dl><dd>contains the channel buffer</dd></dl>
 
 <h2>Description</h2>
 

@@ -15,8 +15,7 @@ description: "nrbroadcast – NET/ROM routing broadcast configuration file."
 <dd>port minobs defqual worstqual verbose</dd></dl>
 <p> The field descriptions are: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>port</code></dt>
 <dd>the port name of the AX.25 port to broadcast on.</dd>
 <dt><code>minobs</code></dt>

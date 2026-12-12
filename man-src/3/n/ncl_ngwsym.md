@@ -4,6 +4,7 @@ name: "ncl_ngwsym"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ngwsym/"
+description: "NGWSYM - Draws a symbol from the standard WMO/NOAA meteorological fonts by reference to the font name and symbol number within that font."
 ---
 
 NGWSYM - Draws a symbol from the standard WMO/NOAA meteorological fonts by reference to the font name and symbol number within that font.
@@ -23,7 +24,7 @@ CALL NGWSYM(FTYPE,NUM,X,Y,SIZE,ICOLOR,IALT)
 
 <dl><dt>FTYPE
 </dt><dd>(an input parameter of type CHARACTER) specifying the desired font. Legal values are:
-</dd><dl><dd></dd><dl><dt>'WW'
+</dd><dl><dl><dt>'WW'
 </dt><dd>- Present weather.
 </dd><dt>'C'
 </dt><dd>- Cloud types.
@@ -264,7 +265,7 @@ This function simply looks up the appropriate symbol in either font 36 or 37 of 
 </dd><dt> 99
 </dt><dd>Heavy thunderstorm with hail at time of observation 
 </dd><dt>For the C (cloud types) font:
-</dt><dd></dd><dt> 0
+</dt><dt> 0
 </dt><dd>Ci - Cirrus
 </dd><dt> 1
 </dt><dd>Cc - Cirrocumulus
@@ -285,7 +286,7 @@ This function simply looks up the appropriate symbol in either font 36 or 37 of 
 </dd><dt> 9
 </dt><dd>Cb - Cumulonimbus 
 </dd><dt>For the CL (low clouds) font:
-</dt><dd></dd><dt> 0
+</dt><dt> 0
 </dt><dd>not defined
 </dd><dt> 1
 </dt><dd>Cu of fair weather, little vertical development and seemingly flattened
@@ -306,7 +307,7 @@ This function simply looks up the appropriate symbol in either font 36 or 37 of 
 </dd><dt> 9
 </dt><dd>Cb having clearly fibrous (cirriform) top, often anvil-shaped, with or without Cu, Sc, St, or scud 
 </dd><dt>For the CM (medium clouds) font:
-</dt><dd></dd><dt> 0
+</dt><dt> 0
 </dt><dd>not defined
 </dd><dt> 1
 </dt><dd>Thin As (most of cloud layer semitransparent)
@@ -327,7 +328,7 @@ This function simply looks up the appropriate symbol in either font 36 or 37 of 
 </dd><dt> 9
 </dt><dd>Ac of a chaotic sky, usually at different levels; patches of dense Ci are usually present also 
 </dd><dt>For the CH (high clouds) font:
-</dt><dd></dd><dt> 0
+</dt><dt> 0
 </dt><dd>not defined
 </dd><dt> 1
 </dt><dd>Filaments of Ci, or &quot;mares tails,&quot; scattered and not increasing
@@ -348,7 +349,7 @@ This function simply looks up the appropriate symbol in either font 36 or 37 of 
 </dd><dt> 9
 </dt><dd>Cc alone or Cc with some Ci or Cs, but the Cc being the main cirriform cloud 
 </dd><dt>For the W (past weather) font:
-</dt><dd></dd><dt> 0
+</dt><dt> 0
 </dt><dd>Clear or few clouds [no associated symbol]
 </dd><dt> 1
 </dt><dd>Partly cloudy (scattered) or variable sky [no associated symbol]
@@ -369,7 +370,7 @@ This function simply looks up the appropriate symbol in either font 36 or 37 of 
 </dd><dt> 9
 </dt><dd>Thunderstorm, with or without precipitation 
 </dd><dt>For the N (sky cover) font:
-</dt><dd></dd><dt> 0
+</dt><dt> 0
 </dt><dd>No clouds
 </dd><dt> 1
 </dt><dd>One-tenth or less
@@ -390,7 +391,7 @@ This function simply looks up the appropriate symbol in either font 36 or 37 of 
 </dd><dt> 9
 </dt><dd>Sky obscured 
 </dd><dt>For the a (pressure tendency) font:
-</dt><dd></dd><dt> 0
+</dt><dt> 0
 </dt><dd>Rising, then falling; same as or higher than 3 hours ago
 </dd><dt> 1
 </dt><dd>Rising, then steady; or rising, then rising more slowly

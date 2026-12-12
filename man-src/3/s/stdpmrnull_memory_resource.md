@@ -4,6 +4,7 @@ name: "stdpmrnull_memory_resource"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpmrnull_memory_resource/"
+description: "std::pmr::null_memory_resource - std::pmr::null_memory_resource"
 ---
 
 std::pmr::null_memory_resource - std::pmr::null_memory_resource

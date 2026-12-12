@@ -84,22 +84,22 @@ description: "accounting – Shorewall6 Accounting file"
 <dl>
 <dd>The remainder of the line is treated as a comment which is attached to subsequent rules until another ?COMMENT line is found or until the end of the file is reached. To stop adding comments to rules, use a line with only the word ?COMMENT.</dd></dl>
 </dl>
-<p> <code>CHAIN</code> &#8211; {<code>&#8211;</code>|<i>chain</i>}</p>
+<p> <code>CHAIN</code> &#8211; {<code>--</code>|<i>chain</i>}</p>
 <dl>
-<dd>The name of a <i>chain</i>. If specified as <code>&#8211;</code> the <code>accounting</code> chain is assumed when the file is un-sectioned. When the file is sectioned, the default is one of accountin, accountout, etc. depending on the section. This is the chain where the accounting rule is added. The <i>chain</i> will be created if it doesn&#8217;t already exist. The <i>chain</i> may not exceed 29 characters in length.</dd></dl>
-<p> <code>SOURCE</code> &#8211; {<code>&#8211;</code>|<code>any</code>|<code>all</code>|<i>interface</i>|<i>interface</i><code>:</code><code>[</code><i>address</i><code>]</code>|<i>address</i>}</p>
+<dd>The name of a <i>chain</i>. If specified as <code>--</code> the <code>accounting</code> chain is assumed when the file is un-sectioned. When the file is sectioned, the default is one of accountin, accountout, etc. depending on the section. This is the chain where the accounting rule is added. The <i>chain</i> will be created if it doesn&#8217;t already exist. The <i>chain</i> may not exceed 29 characters in length.</dd></dl>
+<p> <code>SOURCE</code> &#8211; {<code>--</code>|<code>any</code>|<code>all</code>|<i>interface</i>|<i>interface</i><code>:</code><code>[</code><i>address</i><code>]</code>|<i>address</i>}</p>
 <dl>
 <dd>Packet Source. The name of an <i>interface</i>, an <i>address</i> (host or net) or an <i>interface</i> name followed by &quot;:&quot; and a host or net <i>address</i>. An ipset name is also accepted as an <i>address</i>.</dd></dl>
-<p> <code>DEST</code> &#8211; {<code>&#8211;</code>|<code>any</code>|<code>all</code>|<i>interface</i>|<i>interface</i><code>:[</code><i>address</i><code>]</code>|<i>address</i>}</p>
+<p> <code>DEST</code> &#8211; {<code>--</code>|<code>any</code>|<code>all</code>|<i>interface</i>|<i>interface</i><code>:[</code><i>address</i><code>]</code>|<i>address</i>}</p>
 <dl>
 <dd>Packet Destination. Format same as <code>SOURCE</code> column. This column was formerly labelled DESTINATION.</dd></dl>
-<p> <code>PROTO</code> &#8211; {<code>&#8211;</code>|<code>any</code>|<code>all</code>|<i>protocol-name</i>|<i>protocol-number</i>|<code>ipp2p</code>[<code>:</code>{<code>udp</code>|<code>all</code>}]}</p>
+<p> <code>PROTO</code> &#8211; {<code>--</code>|<code>any</code>|<code>all</code>|<i>protocol-name</i>|<i>protocol-number</i>|<code>ipp2p</code>[<code>:</code>{<code>udp</code>|<code>all</code>}]}</p>
 <dl>
 <dd>A <i>protocol-name</i> (from <a href="/docs/linux/man/5-protocols/">protocols</a>(5)), a <i>protocol-number</i>, <code>ipp2p</code>, <code>ipp2p:udp</code> or <code>ipp2p:all</code> Beginning with Shorewall 4.5.12, this column can accept a comma-separated list of protocols. This column was formerly labelled PROTOCOL.</dd></dl>
-<p> <code>DPORT</code> &#8211; {<code>&#8211;</code>|<code>any</code>|<code>all</code>|<i>ipp2p-option</i>|<i>port-name-or-number</i>[,<i>port-name-or-number</i>]&#8230;}</p>
+<p> <code>DPORT</code> &#8211; {<code>--</code>|<code>any</code>|<code>all</code>|<i>ipp2p-option</i>|<i>port-name-or-number</i>[,<i>port-name-or-number</i>]&#8230;}</p>
 <dl>
 <dd>Destination Port number. Service name from <a href="/docs/linux/man/5-services/">services</a>(5) or <i>port number</i>. May only be specified if the protocol is TCP (6), UDP (17), DCCP (33), SCTP (132) or UDPLITE (136). You may place a comma-separated list of port names or numbers in this column if your kernel and ip6tables include multi-port match support. If the PROTOCOL is <code>ipp2p</code> then this column must contain an <i>ipp2p-option</i> (&quot;ip6tables -m ipp2p &#8211;help&quot;) without the leading &quot;&#8211;&quot;. If no option is given in this column, <code>ipp2p</code> is assumed. This column was formerly labelled DEST PORT(S).</dd></dl>
-<p> <code>SPORT</code> &#8211; {<code>&#8211;</code>|<code>any</code>|<code>all</code>|<i>port-name-or-number</i>[,<i>port-name-or-number</i>]&#8230;}</p>
+<p> <code>SPORT</code> &#8211; {<code>--</code>|<code>any</code>|<code>all</code>|<i>port-name-or-number</i>[,<i>port-name-or-number</i>]&#8230;}</p>
 <dl>
 <dd>Service name from <a href="/docs/linux/man/5-services/">services</a>(5) or <i>port number</i>. May only be specified if the protocol is TCP (6), UDP (17), DCCP (33), SCTP (132) or UDPLITE (136). You may place a comma-separated list of port numbers in this column if your kernel and ip6tables include multi-port match support. Beginning with Shorewall 4.5.15, you may place &#8216;=&#8217; in this column, provided that the DPORT column is non-empty. This causes the rule to match when either the source port or the destination port in a packet matches one of the ports specified in DPORT. Use of &#8216;=&#8217; requires multi-port match in your iptables and kernel. This column was formerly labelled SOURCE PORT(S).</dd></dl>
 <p> <code>USER</code> &#8211; [<code>!</code>][<i>user-name-or-number</i>][<code>:</code><i>group-name-or-number</i>][<code>+</code><i>program-name</i>]</p>
@@ -134,7 +134,7 @@ description: "accounting – Shorewall6 Accounting file"
 <dl>
 <dd>Designates a connection mark. If omitted, the packet mark&#8217;s value is tested.</dd></dl>
 </dl>
-<p> <code>IPSEC &#8211; </code><i>option-list</i><code> (Optional &#8211; Added in Shorewall 4.4.13 but broken until 4.5.4.1 )</code></p>
+<p> <code>IPSEC -- </code><i>option-list</i><code> (Optional -- Added in Shorewall 4.4.13 but broken until 4.5.4.1 )</code></p>
 <dl>
 <dd>The option-list consists of a comma-separated list of options from the following list. Only packets that will be encrypted or have been decrypted via an SA that matches these options will have their source address changed. May only be specified when sections are used. <code>reqid=</code><i>number</i></dd>
 <dl>
@@ -183,7 +183,7 @@ description: "accounting – Shorewall6 Accounting file"
 <dl>
 <dd>&bull; These rules will NOT appear in the <code>accounting</code> chain.</dd></dl>
 </dl>
-<p> <code>HEADERS &#8211; [!][any:|exactly:]</code><i>header-list </i>(Optional &#8211; Added in Shorewall 4.4.15)</p>
+<p> <code>HEADERS -- [!][any:|exactly:]</code><i>header-list </i>(Optional &#8211; Added in Shorewall 4.4.15)</p>
 <dl>
 <dd>The <i>header-list</i> consists of a comma-separated list of headers from the following list. <code>auth</code>, <code>ah</code>, or <code>51</code></dd>
 <dl>
@@ -207,7 +207,7 @@ description: "accounting – Shorewall6 Accounting file"
 <dl>
 <dd>Any protocol header.</dd></dl>
 <p> If <code>any:</code> is specified, the rule will match if any of the listed headers are present. If <code>exactly:</code> is specified, the will match packets that exactly include all specified headers. If neither is given, <code>any:</code> is assumed. If <code>!</code> is entered, the rule will match those packets which would not be matched when <code>!</code> is omitted.</dl>
-<p> In all of the above columns except <code>ACTION</code> and <code>CHAIN</code>, the values <code>&#8211;</code>, <code>any</code> and <code>all</code> may be used as wildcards. Omitted trailing columns are also treated as wildcards.</p>
+<p> In all of the above columns except <code>ACTION</code> and <code>CHAIN</code>, the values <code>--</code>, <code>any</code> and <code>all</code> may be used as wildcards. Omitted trailing columns are also treated as wildcards.</p>
 <h2>Files</h2>
 <p>/etc/shorewall6/accounting</p>
 <h2>See Also</h2>

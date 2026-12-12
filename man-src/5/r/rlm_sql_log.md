@@ -28,48 +28,48 @@ description: "rlm_sql_log – FreeRADIUS Module"
 <dd>
 <pre>modules {
  ...
-<br>
+<br/>
  sql_log {
-<br>
+<br/>
  path = &quot;${radacctdir}/sql-relay&quot;
-<br>
+<br/>
  acct_table = &quot;radacct&quot;
-<br>
+<br/>
  postauth_table = &quot;radpostauth&quot;
-<br>
+<br/>
  sql_user_name = &quot;%{%{User-Name}:-DEFAULT}&quot;
-<br>
-<br>
+<br/>
+<br/>
  Start = &quot;INSERT INTO ${acct_table} ...&quot;
-<br>
+<br/>
  Stop = &quot;UPDATE ${acct_table} SET ...&quot;
-<br>
+<br/>
  Alive = &quot;UPDATE ${acct_table} SET ...&quot;
-<br>
-<br>
+<br/>
+<br/>
  Post-Auth = &quot;INSERT INTO ${postauth_table} ...&quot;
-<br>
+<br/>
  }
-<br>
+<br/>
  ...
-<br>
+<br/>
 }
-<br>
+<br/>
 accounting {
  ...
-<br>
+<br/>
  sql_log
  ...
-<br>
+<br/>
 }
-<br>
-<br>
+<br/>
+<br/>
 post-auth {
  ...
-<br>
+<br/>
  sql_log
  ...
-<br>
+<br/>
 }</pre>
 </dd></dl>
 <h2>Sections</h2>

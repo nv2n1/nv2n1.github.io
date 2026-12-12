@@ -49,14 +49,12 @@ description: "QuantLib::CDO – collateralized debt obligation"
 <p> The pricing algorithm allows for varying notional amounts and default termstructures of the underlyings. </p>
 <p> <code>Possible enhancements</code></p>
 <dl>
-<dt>
-</dt><dd> Investigate and fix cases $ E_{i+1} &lt; E_i. $</dd></dl>
+<dd> Investigate and fix cases $ E_{i+1} &lt; E_i. $</dd></dl>
 <h2>Constructor &amp; Destructor Documentation</h2>
 <h3><code>CDO</code> (<code>Real</code> attachment, <code>Real</code> detachment, const std::vector&lt; <code>Real</code> &gt; &amp; nominals, const std::vector&lt; <code>Handle</code>&lt; <code>DefaultProbabilityTermStructure</code> &gt; &gt; &amp; basket, const <code>Handle</code>&lt; <code>OneFactorCopula</code> &gt; &amp; copula, bool protectionSeller, const <code>Schedule</code> &amp; premiumSchedule, <code>Rate</code> premiumRate, const <code>DayCounter</code> &amp; dayCounter, <code>Rate</code> recoveryRate, <code>Rate</code> upfrontPremiumRate, const <code>Handle</code>&lt; <code>YieldTermStructure</code> &gt; &amp; yieldTS, Size nBuckets, const <code>Period</code> &amp; integrationStep = <code>Period</code>(10, Years))</h3>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>attachment</i> fraction of the LGD where protection starts<br/>
+<dd> <i>attachment</i> fraction of the LGD where protection starts<br/>
  <i>detachment</i> fraction of the LGD where protection ends<br/>
  <i>nominals</i> vector of basket nominal amounts<br/>
  <i>basket</i> default basket represented by a vector of default term structures that allow computing single name default probabilities depending on time<br/>

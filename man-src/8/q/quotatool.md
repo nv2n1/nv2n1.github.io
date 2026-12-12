@@ -43,7 +43,7 @@ description: "quotatool – manipulate filesystem quotas"
 <dl>
 <dt><i>-d</i></dt>
 <dd>Dump quota info for user/group in a machine readable format:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>|&#8212;&#8212;- BLOCKS &#8212;&#8212;&#8211;| |&#8212;&#8212;&#8211; FILES &#8212;&#8212;&#8211;|<br/>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&#8212;&#8212;- BLOCKS &#8212;&#8212;&#8211;| |&#8212;&#8212;&#8211; FILES &#8212;&#8212;&#8211;|<br/>
  <code>uid/gid mountpoint current quota limit grace current quota limit grace</code></dd>
 <dd><code>grace</code> is the number of seconds from now until the grace time ends. May be negative = time already passed. When quota is not passed, grace is zero.</dd>
 <dt>-n</dt>
@@ -60,17 +60,17 @@ description: "quotatool – manipulate filesystem quotas"
 <p> FreeBSD / OpenBSD / NetBSD: filesystems ufs and ffs</p>
 <h2>Examples</h2>
 <p>Set soft block limit to 800Mb, hard block limit to 1.2 Gb for user mpg4 on /home:<br/>
-quotatool -u mpg4 -b -q 800M -l 1.2G&nbsp;<wbr>/home Raise soft block limit by 100M for non-existent gid 12345 on /dev/loop3:<br/>
-quotatool -g :12345 -b -q&nbsp;<wbr>+100M&nbsp;<wbr>/dev/loop3 Set soft inode limit to 1.8k (1800), hard inode limit to 2000 for user johan on /var:<br/>
-quotatool -u johan -i -q 1.8K -l 2000&nbsp;<wbr>/var Set the global block grace period to one week on /home:<br/>
-quotatool -u&nbsp;<wbr>&nbsp;<wbr>-b -t&nbsp;<wbr>&quot;1 week&quot;&nbsp;<wbr>/home Restart inode grace period for user johan on root filesystem:<br/>
-quotatool -u johan -i -r&nbsp;<wbr>/ </p>
+quotatool -u mpg4 -b -q 800M -l 1.2G&nbsp;/home Raise soft block limit by 100M for non-existent gid 12345 on /dev/loop3:<br/>
+quotatool -g :12345 -b -q&nbsp;+100M&nbsp;/dev/loop3 Set soft inode limit to 1.8k (1800), hard inode limit to 2000 for user johan on /var:<br/>
+quotatool -u johan -i -q 1.8K -l 2000&nbsp;/var Set the global block grace period to one week on /home:<br/>
+quotatool -u&nbsp;&nbsp;-b -t&nbsp;&quot;1 week&quot;&nbsp;/home Restart inode grace period for user johan on root filesystem:<br/>
+quotatool -u johan -i -r&nbsp;/ </p>
 <h2>Notes</h2>
 <p>Grace periods are set on a &quot;global per quotatype and filesystem&quot; basis only. Each quotatype (usrquota / grpquota) on each filesystem has two grace periods &#8211; one for block limits and one for inode limits. It is not possible to set different grace periods for users on the same filesystem. According to &#8216;man quotactl&#8217;, global grace periods should be supported on BSD. quotatool on BSD does the right thing, which can be confirmed with &#8216;edquota -t&#8217;. However, the value doesn&#8217;t seem to be used by the system when usage passes a soft limit. So far, I haven&#8217;t been able to make global grace periods work on Mac OS X, either with &#8216;edquota -t&#8217; or quotatool. Using non-existent uids/gids like &quot;:12345&quot; can be useful when configuring quotas on a mounted filesystem which is a separate system in it self, like when preparing an install image or repairing a filesystem from another installation. Limit arguments can be specified in several ways, these are all equivalent:<br/>
-&nbsp;<wbr>&nbsp;<wbr>1M<br/>
-&nbsp;<wbr>&nbsp;<wbr>1m<br/>
-&nbsp;<wbr>&nbsp;<wbr>1Mb<br/>
-&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&quot;Mb&quot; Use +/- to raise/lower quotas relative to current limits Use -v (or -v -v) to see verbose/debug info when running commands </p>
+&nbsp;&nbsp;1M<br/>
+&nbsp;&nbsp;1m<br/>
+&nbsp;&nbsp;1Mb<br/>
+&nbsp;&nbsp;1&nbsp;&quot;Mb&quot; Use +/- to raise/lower quotas relative to current limits Use -v (or -v -v) to see verbose/debug info when running commands </p>
 <h2>Files</h2>
 <p><code>quota.user</code> , <code>quota.group</code> (linux, *BSD, aix)<br/>
  <code>.quota.user</code> , <code>.quota.group</code> (Mac OS X)<br/>

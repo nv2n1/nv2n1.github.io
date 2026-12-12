@@ -66,8 +66,7 @@ description: "FSVS – fast versioning tool"
 <dd> Drop local information about the entries, and fetch the current list from the repository.</dd></dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Multi-url-operations are relatively new; there might be rough edges.</dd></dl>
+<dd> Multi-url-operations are relatively new; there might be rough edges.</dd></dl>
 <p> The <code>return code</code> is 0 for success, or 2 for an error. 1 is returned if the option <code>Stopping status reports as soon as changes are found</code> is used, and changes are found; see also <code>Filtering entries</code>. </p>
 <h2>Universal options</h2>
 <h3>-V &#8212; show version</h3>
@@ -77,13 +76,12 @@ description: "FSVS – fast versioning tool"
 <pre>
       fsvs -d -D waa_ status
 </pre>
-<p>&nbsp;<wbr>would call the&nbsp;<wbr><i>status</i>&nbsp;<wbr>action, printing all debug messages of all WAA functions &#8211; waa__init, waa__open, etc. </p>
+<p>&nbsp;would call the&nbsp;<i>status</i>&nbsp;action, printing all debug messages of all WAA functions &#8211; waa__init, waa__open, etc. </p>
 <p> Furthermore you can specify the debug output destination with the option debug_output. This can be a simple filename (which gets truncated), or, if it starts with a |, a command that the output gets piped into. </p>
 <p> If the destination cannot be opened (or none is given), debug output goes to STDOUT. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> That string is taken only once &#8211; at the first debug output line. So you have to use the correct order of parameters: -o debug_output=&#8230; -d.</dd></dl>
+<dd> That string is taken only once &#8211; at the first debug output line. So you have to use the correct order of parameters: -o debug_output=&#8230; -d.</dd></dl>
 <p> An example: writing the last 200 lines of debug output into a file. </p>
 <pre>
    fsvs -o debug_output='| tail -200 &gt; /tmp/debug.log' -d ....
@@ -92,7 +90,7 @@ description: "FSVS – fast versioning tool"
 <p> The -N and -R switches in effect just decrement/increment a counter; the behavious is chosen depending on that. So -N -N -N -R -R is equivalent to -N. </p>
 <h3>-q, -v &#8212; verbose/quiet</h3>
 <p> Like the options for recursive behaviour (-R and -N) -v and -q just inc/decrement a counter. The higher the value, the more verbose. </p>
-<p>&nbsp;<wbr>Currently only the values -1&nbsp;<wbr>(quiet), 0&nbsp;<wbr>(normal), and&nbsp;<wbr>+1&nbsp;<wbr>(verbose)&nbsp;<wbr>are used. </p>
+<p>&nbsp;Currently only the values -1&nbsp;(quiet), 0&nbsp;(normal), and&nbsp;+1&nbsp;(verbose)&nbsp;are used. </p>
 <h3>-C &#8212; checksum</h3>
 <p> -C chooses to use more change detection checks; please see <code>the change_check option</code> for more details. </p>
 <h3>-f &#8212; filter entries</h3>
@@ -101,8 +99,7 @@ description: "FSVS – fast versioning tool"
 <p> By giving eg. the value text, with a <code>status</code> action only entries that are new or changed are shown; with mtime,group only entries whose group or modification time has changed are printed. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Please see <code>Change detection</code> for some more information. </dd>
+<dd> Please see <code>Change detection</code> for some more information. </dd>
 <p> If an entry gets replaced with an entry of a different type (eg. a directory gets replaced by a file), that counts as deleted <code>and</code> new.</dl>
 <p> If you use -v, it&#8217;s used as a any internally. </p>
 <p> If you use the string none, it resets the bitmask to <code>no</code> entries shown; then you can built a new mask. So owner,none,any,none,delete would show deleted entries. If the value after all commandline parsing is none, it is reset to the default. </p>
@@ -123,7 +120,7 @@ description: "FSVS – fast versioning tool"
 <p> If <i>specification</i> matches more than one situation, all of them are set; eg. for <i>meta=ignore</i> all of <i>meta-mtime</i>, <i>meta-user</i> etc. are ignored. </p>
 <p> If at least a single warning that is <code>not</code> ignored is encountered during the program run, a list of warnings along with the number of messages it would have printed with the setting <i>always</i> is displayed, to inform the user of possible problems. </p>
 <p> The following situations can be handled with this: <i>meta-mtime</i>, <i>meta-user</i>, <i>meta-group</i>, <i>meta-umask</i> These warnings are issued if a meta-data property that was fetched from the repository couldn&#8217;t be parsed. This can only happen if some other program or a user changes properties on entries. </p>
-<p>&nbsp;<wbr>In this case you can use -Wmeta=always or -Wmeta=count, until the repository is clean again. </p>
+<p>&nbsp;In this case you can use -Wmeta=always or -Wmeta=count, until the repository is clean again. </p>
 <p> <i>no-urllist</i> This warning is issued if a <code>info</code> action is executed, but no URLs have been defined yet. </p>
 <p> <i>charset-invalid</i> If the function <a href="/docs/linux/man/3-nl_langinfo/">nl_langinfo</a>(3) couldn&#8217;t return the name of the current character encoding, a default of UTF-8 is used. You might need that for a minimal system installation, eg. on recovery. </p>
 <p> <i>chmod-eperm</i>, <i>chown-eperm</i> If you update a working copy as normal user, and get to update a file which has another owner but you may modify, you&#8217;ll get errors because neither the user, group, nor mode can be set. </p>
@@ -131,7 +128,7 @@ description: "FSVS – fast versioning tool"
 <p> <i>overlayed-entries</i> This is not yet used. </p>
 <p> <i>mixed-rev-wc</i> If you specify some revision number on a <code>revert</code>, it will complain that mixed-revision working copies are not allowed. By using this specification you cannot enable mixed-revision working copies, of course, but you can avoid getting told every time. </p>
 <p> <i>propname-reserved</i> It is normally not allowed to set a property with the <code>prop-set</code> action with a name matching some reserved prefixes. </p>
-<p>&nbsp;<wbr><i>ignpat-wcbase</i>&nbsp;<wbr>This warning is issued if an&nbsp;<wbr><code>absolute ignore&nbsp;<wbr></code>&nbsp;<wbr>pattern&#8217;&nbsp;<wbr>does not match the working copy base directory. </p>
+<p>&nbsp;<i>ignpat-wcbase</i>&nbsp;This warning is issued if an&nbsp;<code>absolute ignore&nbsp;</code>&nbsp;pattern&#8217;&nbsp;does not match the working copy base directory. </p>
 <p> <i>diff-status</i> GNU diff has defined that it returns an exit code 2 in case of an error; sadly it returns that also for binary files, so that a simply fsvs diff some-binary-file text-file would abort without printing the diff for the second file. So the exit status of diff is per default ignored, but can be used by setting this option to eg. <i>stop</i>. </p>
 <p> Also an environment variable FSVS_WARNINGS is used and parsed; it is simply a whitespace-separated list of option specifications. </p>
 <h3>-u URLname[@revision[:revision]] &#8212; select URLs</h3>
@@ -144,8 +141,7 @@ description: "FSVS – fast versioning tool"
 <p> This would get HEAD of base_install and gcc, and set the target revision of the boot URL at 32. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The second revision specification will be used for eg. the <code>diff</code> command; but this is not yet implemented.</dd></dl>
+<dd> The second revision specification will be used for eg. the <code>diff</code> command; but this is not yet implemented.</dd></dl>
 <h3>-o [name[=value]] &#8212; other options</h3>
 <p> This is used for setting some seldom used option, for which default can be set in a configuration file (to be implemented, currently only command-line). </p>
 <p> For a list of these please see <code>Further options for FSVS.</code>. </p>
@@ -160,15 +156,14 @@ description: "FSVS – fast versioning tool"
 <pre>
     fsvs add .bashrc .ssh/config .kde3
 </pre>
-<p>&nbsp;<wbr>Now the entries below .kde3 would match your earlier ./.*&nbsp;<wbr>pattern&nbsp;<wbr>(as a match at the beginning is sufficient), so you have to insert a negative ignore pattern&nbsp;<wbr>(a&nbsp;<wbr><i>take</i>&nbsp;<wbr>pattern):&nbsp;<wbr> </p>
+<p>&nbsp;Now the entries below .kde3 would match your earlier ./.*&nbsp;pattern&nbsp;(as a match at the beginning is sufficient), so you have to insert a negative ignore pattern&nbsp;(a&nbsp;<i>take</i>&nbsp;pattern):&nbsp; </p>
 <pre>
     fsvs ignore --insert t./.kde3
 </pre>
-<p>&nbsp;<wbr>Now a fsvs st would show your entries as&nbsp;<wbr><i>New</i>&nbsp;<wbr>, and the next commit will send them to the repository. </p>
+<p>&nbsp;Now a fsvs st would show your entries as&nbsp;<i>New</i>&nbsp;, and the next commit will send them to the repository. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> This loads the wc data, writes the given paths with some flags to it, and saves the wc data again.</dd></dl>
+<dd> This loads the wc data, writes the given paths with some flags to it, and saves the wc data again.</dd></dl>
 <h2>unversion</h2>
 <pre>
  fsvs unversion PATH [PATH...]
@@ -179,7 +174,7 @@ description: "FSVS – fast versioning tool"
 <pre>
     fsvs unversion .bash_history .sh_history
 </pre>
-<p>&nbsp;<wbr>and these files will be reported as d&nbsp;<wbr>(will be deleted, but only in the repository). </p>
+<p>&nbsp;and these files will be reported as d&nbsp;(will be deleted, but only in the repository). </p>
 <p> Then you do a </p>
 <pre>
     fsvs commit
@@ -188,12 +183,11 @@ description: "FSVS – fast versioning tool"
 <pre>
     fsvs ignore './.*sh_history'
 </pre>
-<p>&nbsp;<wbr>Now these two files won&#8217;t be shown as&nbsp;<wbr><i>New</i>&nbsp;<wbr>, either. </p>
+<p>&nbsp;Now these two files won&#8217;t be shown as&nbsp;<i>New</i>&nbsp;, either. </p>
 <p> The example also shows why the given paths are not just entered as separate ignore patterns &#8211; they are just single cases of a (probably) much broader pattern. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> If you didn&#8217;t use some kind of escaping for the pattern, the shell would expand it to the actual filenames, which is (normally) not what you want.</dd></dl>
+<dd> If you didn&#8217;t use some kind of escaping for the pattern, the shell would expand it to the actual filenames, which is (normally) not what you want.</dd></dl>
 <h2>_build_new_list</h2>
 <p> This is used mainly for debugging. It traverses the filesystem and build a new entries file. In production it should not be used &#8211; as the revision of the entries is unknown, we can only use 0 &#8211; and loose information this way! </p>
 <h2>delay</h2>
@@ -222,10 +216,10 @@ fsvs checkout[path] URL[URLs...]
  fsvs checkout . <a rel="nofollow" href="http://svn/repos/installation/machine-1/trunk">http://svn/repos/installation/machine-1/trunk</a>
 </pre>
 <p> The distinction whether a directory is given or not is done based on the result of URL-parsing &#8212; if it looks like an URL, it is used as an URL. </p>
-<p>&nbsp;<wbr>Please mind that at most a single path is allowed;&nbsp;<wbr>as soon as two non-URLs are found an error message is printed. </p>
+<p>&nbsp;Please mind that at most a single path is allowed;&nbsp;as soon as two non-URLs are found an error message is printed. </p>
 <p> If no directory is given, . is used; this differs from the usual subversion usage, but might be better suited for usage as a recovery tool (where versioning / is common). Opinions welcome. </p>
 <p> The given path must exist, and <code>should</code> be empty &#8212; fsvs will abort on conflicts, ie. if files that should be created already exist. </p>
-<p>&nbsp;<wbr>If there&#8217;s a need to create that directory, please say so;&nbsp;<wbr>patches for some parameter like -p are welcome. </p>
+<p>&nbsp;If there&#8217;s a need to create that directory, please say so;&nbsp;patches for some parameter like -p are welcome. </p>
 <p> For a format definition of the URLs please see the chapter <code>Format of URLs</code> and the <code>urls</code> and <code>update</code> commands. </p>
 <p> Furthermore you might be interested in <code>Using an alternate root directory</code> and <code>Recovery for a non-booting system</code>. </p>
 <h2>commit</h2>
@@ -248,39 +242,36 @@ fsvs checkout[path] URL[URLs...]
 <p> The copy command marks DEST as a copy of SRC at revision rev, so that on the next commit of DEST the corresponding source path is sent as copy source. </p>
 <p> The default value for rev is BASE, ie. the revision the SRC (locally) is at. </p>
 <p> Please note that this command works <code>always</code> on a directory <code>structure</code> &#8211; if you say to copy a directory, the <code>whole</code> structure is marked as copy. That means that if some entries below the copy are missing, they are reported as removed from the copy on the next commit. </p>
-<p>&nbsp;<wbr>(Of course it is possible to mark files as copied, too;&nbsp;<wbr>non-recursive copies are not possible.) </p>
+<p>&nbsp;(Of course it is possible to mark files as copied, too;&nbsp;non-recursive copies are not possible.) </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Or TODO: There will be differences in the exact usage &#8211; copy will try to run the cp command, whereas copied will just remember the relation.</dd></dl>
+<dd> Or TODO: There will be differences in the exact usage &#8211; copy will try to run the cp command, whereas copied will just remember the relation.</dd></dl>
 <p> If this command are used without parameters, the currently defined relations are printed; please keep in mind that the <code>key</code> is the destination name, ie. the 2nd line of each pair! </p>
 <p> The input format for load is newline-separated &#8211; first a SRC line, followed by a DEST line, then an line with just a dot (&#8216;.&#8217;) as delimiter. If you&#8217;ve got filenames with newlines or other special characters, you have to give the paths as arguments. </p>
 <p> Internally the paths are stored relative to the working copy base directory, and they&#8217;re printed that way, too. </p>
 <p> Later definitions are <code>appended</code> to the internal database; to undo mistakes, use the <code>revert</code> action. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>Important:</code> User-defined properties like <code>fsvs:commit-pipe</code> are <code>not</code> copied to the destinations, because of space/time issues (traversing through entire subtrees, copying a lot of property-files) and because it&#8217;s not sure that this is really wanted. <code>TODO:</code> option for copying properties? </dd>
+<dd> <code>Important:</code> User-defined properties like <code>fsvs:commit-pipe</code> are <code>not</code> copied to the destinations, because of space/time issues (traversing through entire subtrees, copying a lot of property-files) and because it&#8217;s not sure that this is really wanted. <code>TODO:</code> option for copying properties? </dd>
 <p> As subversion currently treats a rename as copy+delete, the <code>mv</code> command is an alias to <code>cp</code>.</dl>
 <p> If you have a need to give the filenames dump or load as first parameter for copyfrom relations, give some path, too, as in ./dump. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The source is internally stored as URL with revision number, because else an operation like </dd>
+<dd> The source is internally stored as URL with revision number, because else an operation like </dd>
 <pre>
    $ fsvs cp a b
    $ rm a/1
    $ fsvs ci a
    $ fsvs ci b
 </pre>
-<p>&nbsp;<wbr>would fail &#8211; FSVS would send the wrong&nbsp;<wbr>(too recent!)&nbsp;<wbr>revision number as source, and so the local filelist would get inconsistent with the repository.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>But it is not implementd to give an URL as copyfrom source directly &#8211; we&#8217;d have to fetch a list&nbsp;<wbr>(and possibly the data!)&nbsp;<wbr>from the repository.</dl>
+<p>&nbsp;would fail &#8211; FSVS would send the wrong&nbsp;(too recent!)&nbsp;revision number as source, and so the local filelist would get inconsistent with the repository.&nbsp; </p>
+<p>&nbsp;But it is not implementd to give an URL as copyfrom source directly &#8211; we&#8217;d have to fetch a list&nbsp;(and possibly the data!)&nbsp;from the repository.</dl>
 <h2>copyfrom-detect</h2>
 <pre>
  fsvs copyfrom-detect [paths...]
 </pre>
 <p> This command tells fsvs to look through the new entries, and see whether it can find some that seem to be copied from others already known. </p>
-<p>&nbsp;<wbr>It will output a list with source and destination path and why it could match. </p>
+<p>&nbsp;It will output a list with source and destination path and why it could match. </p>
 <p> This is just for information purposes and doesn&#8217;t change any FSVS state, <i>unless some option/parameter is set. (TODO)</i> </p>
 <p> The list format is <code>on purpose</code> incompatible with the load syntax, as the best match normally has to be taken manually. </p>
 <p> If <code>verbose</code> is used, an additional value giving the percentage of matching blocks, and the count of possibly copied entries is printed. </p>
@@ -306,11 +297,10 @@ fsvs checkout[path] URL[URLs...]
 <p> <i>name</i> The entry has the same name as another entry. </p>
 <p> <i>manber</i> Analysing files of similar size shows some percentage of (variable-sized) <code>common blocks</code> (ignoring the order of the blocks). </p>
 <p> <i>dirlist</i> The new directory has similar files to the old directory. </p>
-<p>&nbsp;<wbr>The percentage is&nbsp;<wbr>(number_of_common_entries)/(files_in_dir1&nbsp;<wbr>+&nbsp;<wbr>files_in_dir2 &#8211; number_of_common_entries). </p>
+<p>&nbsp;The percentage is&nbsp;(number_of_common_entries)/(files_in_dir1&nbsp;+&nbsp;files_in_dir2 &#8211; number_of_common_entries). </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Only <code>md5</code>, <code>name</code> and <code>inode</code> matching currently done. </dd>
+<dd> Only <code>md5</code>, <code>name</code> and <code>inode</code> matching currently done. </dd>
 <p> If too many possible matches are found, not all may be printed; only the indicator &#8230; is shown at the end.</dl>
 <h2>uncp</h2>
 <pre>
@@ -359,11 +349,11 @@ fsvs checkout[path] URL[URLs...]
 <pre>
      fsvs ignore ./tmp
 </pre>
-<p>&nbsp;<wbr>ignores the directory tmp;&nbsp;<wbr>but if it has already been committed, existing entries would have to be unmarked with&nbsp;<wbr><code>fsvs unversion</code>. Normally it&#8217;s better to use&nbsp;<wbr> </p>
+<p>&nbsp;ignores the directory tmp;&nbsp;but if it has already been committed, existing entries would have to be unmarked with&nbsp;<code>fsvs unversion</code>. Normally it&#8217;s better to use&nbsp; </p>
 <pre>
      fsvs ignore ./tmp/**
 </pre>
-<p>&nbsp;<wbr>as that takes the directory itself&nbsp;<wbr>(which might be needed after restore as a mount point), but ignore&nbsp;<wbr><code>all</code>&nbsp;<wbr>entries below. </p>
+<p>&nbsp;as that takes the directory itself&nbsp;(which might be needed after restore as a mount point), but ignore&nbsp;<code>all</code>&nbsp;entries below. </p>
 <p> Other special variants are available, see the documentation <code>Using ignore patterns</code> . </p>
 <p> Examples: </p>
 <pre>
@@ -381,8 +371,7 @@ fsvs checkout[path] URL[URLs...]
 </pre>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Please take care that your wildcard patterns are not expanded by the shell!</dd></dl>
+<dd> Please take care that your wildcard patterns are not expanded by the shell!</dd></dl>
 <h2>rign</h2>
 <p>fsvs rel &#8211; ignore[prepend | append | at = n] path &#8211; spec[path &#8211; spec&#8230;] fsvs ri[prepend | append | at = n] path &#8211; spec[path &#8211; spec&#8230;]</p>
 <p> If you use more than a single working copy for the same data, it will be stored in different paths &#8211; and that makes absolute ignore patterns infeasible. But relative ignore patterns are anchored at the beginning of the WC root &#8211; which is a bit tiring if you&#8217;re deep in your WC hierarchy and want to ignore some files. </p>
@@ -393,11 +382,10 @@ fsvs checkout[path] URL[URLs...]
         cd /etc/X11
         fsvs rel-ignore 'xorg.conf.*'
 </pre>
-<p>&nbsp;<wbr>Both commands would store the pattern&nbsp;<wbr>&#8216;./X11/xorg.conf.*&#8217;. </p>
+<p>&nbsp;Both commands would store the pattern&nbsp;&#8216;./X11/xorg.conf.*&#8217;. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> This works only for <code>shell patterns</code>.</dd></dl>
+<dd> This works only for <code>shell patterns</code>.</dd></dl>
 <p> For more details about ignoring files please see the <code>ignore</code> command and <code>Using ignore patterns</code>. </p>
 <h2>info</h2>
 <p>fsvs info[-R[-R]][PATH&#8230;]</p>
@@ -442,9 +430,8 @@ fsvs checkout[path] URL[URLs...]
 <p> You get the data of the property printed to STDOUT. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Be careful! This command will dump the property <code>as it is</code>, ie. with any special characters! If there are escape sequences or binary data in the property, your terminal might get messed up! </dd>
-<p>&nbsp;<wbr>If you want a safe way to look at the properties, use prop-list with the -v parameter.</dl>
+<dd> Be careful! This command will dump the property <code>as it is</code>, ie. with any special characters! If there are escape sequences or binary data in the property, your terminal might get messed up! </dd>
+<p>&nbsp;If you want a safe way to look at the properties, use prop-list with the -v parameter.</dl>
 <h2>prop-set</h2>
 <pre>
  fsvs prop-set PROPERTY-NAME VALUE PATH...
@@ -452,8 +439,7 @@ fsvs checkout[path] URL[URLs...]
 <p> This command sets an arbitrary property value for the given path(s). </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Some property prefixes are reserved; currently everything starting with svn: throws a (fatal) warning, and fsvs: is already used, too. See <code>Special property names</code>.</dd></dl>
+<dd> Some property prefixes are reserved; currently everything starting with svn: throws a (fatal) warning, and fsvs: is already used, too. See <code>Special property names</code>.</dd></dl>
 <h2>prop-del</h2>
 <pre>
  fsvs prop-del PROPERTY-NAME PATH...
@@ -490,15 +476,14 @@ fsvs checkout[path] URL[URLs...]
 <dd> An entry that is a copy destination, but modified, gets reverted to the copy source data.</dd>
 <dt>*</dt>
 <dd> An unmodified direct copy destination entry, and other uncommitted entries with special flags (manually added, or defined as copied), are changed back to <i>&#8216;N&#8217;</i>ew &#8212; the copy definition and the special status is removed. </dd>
-<p>&nbsp;<wbr>Please note that on implicitly copied entries&nbsp;<wbr>(entries that are marked as copied because some parent directory is the base of a copy)&nbsp;<wbr><code>cannot</code>&nbsp;<wbr>be un-copied;&nbsp;<wbr>they can only be reverted to their original&nbsp;<wbr>(copied-from)&nbsp;<wbr>data, or removed.</dl>
+<p>&nbsp;Please note that on implicitly copied entries&nbsp;(entries that are marked as copied because some parent directory is the base of a copy)&nbsp;<code>cannot</code>&nbsp;be un-copied;&nbsp;they can only be reverted to their original&nbsp;(copied-from)&nbsp;data, or removed.</dl>
 <p> See also <code>HOWTO: Understand the entries&#8217; statii</code>. </p>
 <p> If a directory is given on the command line <code>all known entries in this directory</code> are reverted to the old state; this behaviour can be modified with <code>-R/-N</code>, or see below. </p>
 <p> The reverted entries are printed, along with the status they had <code>before</code> the revert (because the new status is per definition <i>unchanged</i>). </p>
 <p> If a revision is given, the entries&#8217; data is taken from this revision; furthermore, the <code>new</code> status of that entry is shown. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Please note that mixed revision working copies are not possible; the <i>BASE</i> revision is not changed, and a simple revert without a revision arguments gives you that.</dd></dl>
+<dd> Please note that mixed revision working copies are not possible; the <i>BASE</i> revision is not changed, and a simple revert without a revision arguments gives you that.</dd></dl>
 <h3>Difference to update</h3>
 <p> If you find that something doesn&#8217;t work as it should, you can revert entries until you are satisfied, and directly <code>commit</code> the new state. </p>
 <p> In contrast, if you <code>update</code> to an older version, you</p>
@@ -543,22 +528,22 @@ fsvs checkout[path] URL[URLs...]
 <dt>*</dt>
 <dd> <p> &#8216;d&#8217; and &#8216;n&#8217; are used for entries which are to be unversioned or added on the next commit; the characters were chosen as <i>little delete</i> (only in the repository, not removed locally) and <i>little new</i> (although <code>ignored</code>). See <code>add</code> and <code>unversion</code>. <br/>
  <br/>
-&nbsp;<wbr>If such an entry does not exist, it is marked with an&nbsp;<wbr>&#8216;!&#8216;&nbsp;<wbr>-- because it has been manually marked, and for both types removing the entry makes no sense. </p>
+&nbsp;If such an entry does not exist, it is marked with an&nbsp;&#8216;!&#8216;&nbsp;-- because it has been manually marked, and for both types removing the entry makes no sense. </p>
  </dd>
 <dt>*</dt>
 <dd> <p> A changed type (character device to symlink, file to directory etc.) is given as &#8216;R&#8217; (replaced), ie. as removed and newly added. </p>
  </dd>
 <dt>*</dt>
 <dd> <p> <br/>
-&nbsp;<wbr>If the entry has been modified, the change is shown as&nbsp;<wbr>&#8216;C&#8217;.&nbsp;<wbr> <br/>
+&nbsp;If the entry has been modified, the change is shown as&nbsp;&#8216;C&#8217;.&nbsp; <br/>
  <br/>
-&nbsp;<wbr>If the modification or status change timestamps&nbsp;<wbr>(mtime, ctime)&nbsp;<wbr>are changed, but the size is still the same, the entry is marked as possibly changed&nbsp;<wbr>(a question mark&nbsp;<wbr>&#8216;?&#8216;&nbsp;<wbr>is printed)&nbsp;<wbr>- but see&nbsp;<wbr><code>change detection</code>&nbsp;<wbr>for details. </p>
+&nbsp;If the modification or status change timestamps&nbsp;(mtime, ctime)&nbsp;are changed, but the size is still the same, the entry is marked as possibly changed&nbsp;(a question mark&nbsp;&#8216;?&#8216;&nbsp;is printed)&nbsp;- but see&nbsp;<code>change detection</code>&nbsp;for details. </p>
  </dd>
 <dt>*</dt>
 <dd> <p> <br/>
-&nbsp;<wbr>The meta-data flag&nbsp;<wbr>&#8216;m&#8217;&nbsp;<wbr>shows meta-data changes like properties, modification timestamp and/or the rights&nbsp;<wbr>(owner, group, mode);&nbsp;<wbr>depending on the&nbsp;<wbr><code>-v/-q</code>&nbsp;<wbr>command line parameters, it may be splitted into&nbsp;<wbr>&#8216;P&#8217;&nbsp;<wbr>(properties),&nbsp;<wbr>&#8216;t&#8217;&nbsp;<wbr>(time)&nbsp;<wbr>and&nbsp;<wbr>&#8216;p&#8217;&nbsp;<wbr>(permissions).&nbsp;<wbr> <br/>
+&nbsp;The meta-data flag&nbsp;&#8216;m&#8217;&nbsp;shows meta-data changes like properties, modification timestamp and/or the rights&nbsp;(owner, group, mode);&nbsp;depending on the&nbsp;<code>-v/-q</code>&nbsp;command line parameters, it may be splitted into&nbsp;&#8216;P&#8217;&nbsp;(properties),&nbsp;&#8216;t&#8217;&nbsp;(time)&nbsp;and&nbsp;&#8216;p&#8217;&nbsp;(permissions).&nbsp; <br/>
  <br/>
-&nbsp;<wbr>If&nbsp;<wbr>&#8216;P&#8217;&nbsp;<wbr>is shown for the non-verbose case, it means&nbsp;<wbr><code>only</code>&nbsp;<wbr>property changes, ie. the entries filesystem meta-data is unchanged. </p>
+&nbsp;If&nbsp;&#8216;P&#8217;&nbsp;is shown for the non-verbose case, it means&nbsp;<code>only</code>&nbsp;property changes, ie. the entries filesystem meta-data is unchanged. </p>
  </dd>
 <dt>*</dt>
 <dd> <p> A &#8216;+&#8216; is printed for files with a copy-from history; to see the URL of the copyfrom source, use -v twice. </p>

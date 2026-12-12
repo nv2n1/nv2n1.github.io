@@ -19,8 +19,7 @@ Please add @interface section in ../src/makecert.c.
 <h2>EXAMPLE</h2>
 <p> <code>From makecert_test method</code>. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Please add @selftest section in ../src/makecert.c.
 </pre>
@@ -37,6 +36,5 @@ Please add @selftest section in ../src/makecert.c.
 <dt> 1.</dt>
 <dd> zeromq-dev [at] lists.zeromq.org</dd>
 <dl>
-<dt>
-</dt><dd> mailto:zeromq-dev [at] lists.zeromq.org</dd></dl>
+<dd> mailto:zeromq-dev [at] lists.zeromq.org</dd></dl>
 </dl>

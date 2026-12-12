@@ -25,7 +25,7 @@ another - arg = bar;
 manager = second;
 yet - another = baz
 </code></pre>
-<p>&nbsp;<wbr>will create a&nbsp;<wbr><code>context&nbsp;<wbr></code>&nbsp;<wbr>containing the network managers&nbsp;<wbr>&#8216;first&#8217;&nbsp;<wbr>and&nbsp;<wbr>&#8216;second&#8217;. It will synthesize&nbsp;<wbr><code>network manager attributes&nbsp;<wbr></code>&nbsp;<wbr>(scope, name, value)&nbsp;<wbr>containing: </p>
+<p>&nbsp;will create a&nbsp;<code>context&nbsp;</code>&nbsp;containing the network managers&nbsp;&#8216;first&#8217;&nbsp;and&nbsp;&#8216;second&#8217;. It will synthesize&nbsp;<code>network manager attributes&nbsp;</code>&nbsp;(scope, name, value)&nbsp;containing: </p>
 <p> (first, arg, foo) </p>
 <p> (first, another-arg, bar) </p>
 <p> (second, yet-another, baz) </p>

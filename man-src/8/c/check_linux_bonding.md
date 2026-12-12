@@ -13,7 +13,7 @@ description: "check_linux_bonding – Nagios plugin for checking the status of b
 <dt> <code>check_linux_bonding</code> [<i>option</i>&#8230;]</dt></dl>
 <h2>Description</h2>
 <p><code>check_linux_bonding</code></p>
-<dd>is a plugin for the Nagios monitoring software that checks bonding interfaces on Linux. The plugin is fairly simple and will report any interfaces that are down (both masters and slaves). It will also alert you of bonding interfaces with only one slave, since that usually points to a misconfiguration. If no bonding interfaces are detected, the plugin will exit with an OK value (modifiable with the <code>&#8211;no-bonding</code> option). It is therefore safe to run this plugin on all your Linux machines:</dd>
+<dd>is a plugin for the Nagios monitoring software that checks bonding interfaces on Linux. The plugin is fairly simple and will report any interfaces that are down (both masters and slaves). It will also alert you of bonding interfaces with only one slave, since that usually points to a misconfiguration. If no bonding interfaces are detected, the plugin will exit with an OK value (modifiable with the <code>--no-bonding</code> option). It is therefore safe to run this plugin on all your Linux machines:</dd>
 <dl>
 <dd>
 <pre>$ ./check_linux_bonding
@@ -26,7 +26,7 @@ OK: No bonding interfaces found</pre>
 Interface bond0 is UP: mode=1 (active-backup), 2 slaves: eth0*, eth1!</pre>
 </dd></dl>
 <h2>Options</h2>
-<p><code>-b</code>, <code>&#8211;blacklist </code><i>string</i><code> | </code><i>file</i></p>
+<p><code>-b</code>, <code>--blacklist </code><i>string</i><code> | </code><i>file</i></p>
 <dl>
 <dd>Blacklist one or more interfaces. The option can be specified multiple times. If the argument is a file, the file is expected to contain a single line with the same syntax, i.e.: </dd>
 <dl>
@@ -41,25 +41,25 @@ check_linux_bonding -b bond1,eth1
 check_linux_bonding -b /etc/check_linux_bonding.black</pre>
 </dd></dl>
 </dl>
-<p> <code>-n</code>, <code>&#8211;no-bonding </code><i>string</i></p>
+<p> <code>-n</code>, <code>--no-bonding </code><i>string</i></p>
 <dl>
 <dd>This option lets you specify the return value of the plugin if no bonding interfaces are found. The option expects &#8220;ok&#8221;, &#8220;warning&#8221;, &#8220;critical&#8221; or &#8220;unknown&#8221; as the argument. Default is &#8220;ok&#8221; if the option is not present.</dd></dl>
-<p> <code>&#8211;slave-down</code> <i>string</i></p>
+<p> <code>--slave-down</code> <i>string</i></p>
 <dl>
 <dd>This option lets you specify the return value of the plugin if a slave interface is down. The option expects &#8220;ok&#8221;, &#8220;warning&#8221;, &#8220;critical&#8221; or &#8220;unknown&#8221; as the argument. Default is &#8220;warning&#8221; if the option is not present.</dd></dl>
-<p> <code>-t</code>, <code>&#8211;timeout </code><i>seconds</i></p>
+<p> <code>-t</code>, <code>--timeout </code><i>seconds</i></p>
 <dl>
 <dd>The number of seconds after which the plugin will abort. Default timeout is 5 seconds if the option is not present.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;state</code></p>
+<p> <code>-s</code>, <code>--state</code></p>
 <dl>
 <dd>Prefix each alert with its corresponding service state (i.e. warning, critical etc.). This is useful in case of several alerts from the same monitored system.</dd></dl>
-<p> <code>-S</code>, <code>&#8211;short-state</code></p>
+<p> <code>-S</code>, <code>--short-state</code></p>
 <dl>
-<dd>Same as the <code>&#8211;state</code> option above, except that the state is abbreviated to a single letter (<i>W</i>=warning, <i>C</i>=critical etc.).</dd></dl>
-<p> <code>&#8211;ignore-num-ad</code></p>
+<dd>Same as the <code>--state</code> option above, except that the state is abbreviated to a single letter (<i>W</i>=warning, <i>C</i>=critical etc.).</dd></dl>
+<p> <code>--ignore-num-ad</code></p>
 <dl>
 <dd>Only relevant for IEEE 802.3ad type bonding. Turning on this option instructs the plugin to not issue a warning if the number of AD ports are not equal to the number of slaves. Usually you&#8217;ll want the default behaviour, but if your 802.3ad bonding device is bound on more than one switch, you&#8217;ll want to use this option to avoid false positives.</dd></dl>
-<p> <code>&#8211;linebreak</code> <i>string</i></p>
+<p> <code>--linebreak</code> <i>string</i></p>
 <dl>
 <dd>check_linux_bonding will sometimes report more than one line, e.g. if there are several alerts. If the script has a TTY, it will use regular linebreaks. If not (which is the case with NRPE) it will use HTML linebreaks. Sometimes it can be useful to control what the plugin uses as a line separator, and this option provides that control. </dd>
 <p> The argument is the exact string to be used as the line separator. There are two exceptions, i.e. two keywords that translates to the following: </p>
@@ -67,20 +67,20 @@ check_linux_bonding -b /etc/check_linux_bonding.black</pre>
 &#8221;. </p>
 <p> <i>HTML</i>: HTML linebreaks, i.e. &#8220;&lt;br/&gt;&#8221;. </p>
 <p> This is a rather special option that is normally not needed. The default behaviour should be sufficient for most users.</dl>
-<p> <code>&#8211;disable-sysfs</code></p>
+<p> <code>--disable-sysfs</code></p>
 <dl>
 <dd>Sometimes the information in /sys is partly absent or deficient, and the plugin is unable to detect this discrepancy and reports errors. This usually happens with old Linux kernels and Xen domain-0 systems. This option exists as a workaround. If specified, this option will make the plugin ignore the /sys filesystem alltogether and use the /proc filesystem instead.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;verbose</code></p>
+<p> <code>-v</code>, <code>--verbose</code></p>
 <dl>
 <dd>Verbose output. Will report status on all bonding interfaces, regardless of their alert state.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help message and exit.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
 <dd>Print version info and exit.</dd></dl>
 <h2>Diagnostics</h2>
-<p>The option <code>-v</code> or <code>&#8211;verbose</code> can be specified to display all bonding interfaces.</p>
+<p>The option <code>-v</code> or <code>--verbose</code> can be specified to display all bonding interfaces.</p>
 <h2>Dependencies</h2>
 <p>This plugin depends on sysfs and fallbacks to procfs. Without these filesystems the plugin will not find any bonding interfaces.</p>
 <h2>Exit Status</h2>

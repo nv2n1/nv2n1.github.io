@@ -105,8 +105,7 @@ description: "mongoc_uri_t – mongoc_uri_t provides an abstraction on top of th
 <h2>Write Concern Options</h2>
 <dl COMPACT>
 <dt><code>w</code></dt>
-<dd>
-</dd><dt><code>0</code></dt>
+<dt><code>0</code></dt>
 <dd>The driver will not acknowledge write operations but will pass or handle any network and socket errors that it receives to the client. If you disable write concern but enable the getLastError command's w option, w overrides the w option.</dd></dl>
 <dl COMPACT>
 <dt><code>1</code></dt>

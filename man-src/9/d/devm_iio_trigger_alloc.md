@@ -13,8 +13,7 @@ description: "devm_iio_trigger_alloc – Resource-managed iio_trigger_alloc"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>Device to allocate iio_trigger for</dd></dl>
+<dd>Device to allocate iio_trigger for</dd></dl>
 <p> <i>fmt</i></p>
 <dl>
 <dd>trigger name format. If it includes format specifiers, the additional arguments following format are formatted and inserted in the resulting string replacing their respective specifiers.</dd></dl>

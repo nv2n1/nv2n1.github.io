@@ -17,10 +17,8 @@ description: "todocli – Command line To Do application"
 <dl>
 <dt><code>-h </code></dt>
 <dd> &#8211;help show help message and exit</dd>
-<dt>
-</dt><dt><code>-n </code></dt>
-<dd>
-</dd><dd> &#8211;new &lt;ITEM&gt; new todo item</dd>
+<dt><code>-n </code></dt>
+<dd> &#8211;new &lt;ITEM&gt; new todo item</dd>
 <dt><code>-d </code></dt>
 <dd> &#8211;delete &lt;ID&gt; delete a todo item with id</dd></dl>
 <h2>AUTHOR</h2>

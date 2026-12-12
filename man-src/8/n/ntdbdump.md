@@ -10,7 +10,7 @@ description: "ntdbdump – tool for printing the contents of an NTDB file"
 <p>ntdbdump &#8211; tool for printing the contents of an NTDB file</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ntdbdump</code> [-k&nbsp;<wbr><i>keyname</i>] [-e] [-h] {filename}</dt></dl>
+<dt> <code>ntdbdump</code> [-k&nbsp;<i>keyname</i>] [-e] [-h] {filename}</dt></dl>
 <h2>Description</h2>
 <dd>This tool is part of the <code>samba</code>(1) suite. </dd>
 <p> <code>ntdbdump</code> is a very simple utility that &#8216;dumps&#8217; the contents of a NTDB (New Trivial DataBase) file to standard output in a human-readable format. </p>

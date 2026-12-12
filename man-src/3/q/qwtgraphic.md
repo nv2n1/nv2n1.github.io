@@ -75,20 +75,20 @@ description: "QwtGraphic –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>QPicture </dd>
-<p>&nbsp;<wbr>Unfortunately QPicture had been forgotten, when Qt4 introduced floating point based render engines. Its API is still on integers, what make it unusable for proper scaling.</p>
+<p>&nbsp;Unfortunately QPicture had been forgotten, when Qt4 introduced floating point based render engines. Its API is still on integers, what make it unusable for proper scaling.</p>
 <dt>&bull;</dt>
 <dd>QSvgRenderer/QSvgGenerator </dd>
-<p>&nbsp;<wbr>Unfortunately QSvgRenderer hides to much information about its nodes in internal APIs, that are necessary for proper layout calculations. Also it is derived from QObject and can&#8217;t be copied like QImage/QPixmap.</dl>
+<p>&nbsp;Unfortunately QSvgRenderer hides to much information about its nodes in internal APIs, that are necessary for proper layout calculations. Also it is derived from QObject and can&#8217;t be copied like QImage/QPixmap.</dl>
 <p> <code>QwtGraphic</code> maps all scalable drawing primitives to a QPainterPath and stores them together with the painter state changes ( pen, brush, transformation &#8230; ) in a list of QwtPaintCommands. For being a complete QPaintDevice it also stores pixmaps or images, what is somehow against the idea of the class, because these objects can&#8217;t be scaled without a loss in quality. </p>
 <p> The main issue about scaling a <code>QwtGraphic</code> object are the pens used for drawing the outlines of the painter paths. While non cosmetic pens ( QPen::isCosmetic() ) are scaled with the same ratio as the path, cosmetic pens have a fixed width. A graphic might have paths with different pens &#8211; cosmetic and non-cosmetic. </p>
 <p> <code>QwtGraphic</code> caches 2 different rectangles: </p>
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>control point rectangle </dd>
-<p>&nbsp;<wbr>The control point rectangle is the bounding rectangle of all control point rectangles of the painter paths, or the target rectangle of the pixmaps/images.</p>
+<p>&nbsp;The control point rectangle is the bounding rectangle of all control point rectangles of the painter paths, or the target rectangle of the pixmaps/images.</p>
 <dt>&bull;</dt>
 <dd>bounding rectangle </dd>
-<p>&nbsp;<wbr>The bounding rectangle extends the control point rectangle by what is needed for rendering the outline with an unscaled pen.</dl>
+<p>&nbsp;The bounding rectangle extends the control point rectangle by what is needed for rendering the outline with an unscaled pen.</dl>
 <p> Because the offset for drawing the outline depends on the shape of the painter path ( the peak of a triangle is different than the flat side ) scaling with a fixed aspect ratio always needs to be calculated from the control point rectangle. </p>
 <p> <code>See Also:</code></p>
 <dl COMPACT>

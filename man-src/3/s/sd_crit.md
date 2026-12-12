@@ -4,6 +4,7 @@ name: "sd_crit"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sd_crit/"
+description: "sd-daemon, SD_EMERG, SD_ALERT, SD_CRIT, SD_ERR, SD_WARNING, SD_NOTICE, SD_INFO, SD_DEBUG - APIs for new-style daemons"
 ---
 
 sd-daemon, SD_EMERG, SD_ALERT, SD_CRIT, SD_ERR, SD_WARNING, SD_NOTICE, SD_INFO, SD_DEBUG - APIs for new-style daemons 
@@ -30,5 +31,5 @@ sd-daemon, SD_EMERG, SD_ALERT, SD_CRIT, SD_ERR, SD_WARNING, SD_NOTICE, SD_INFO, 
 
  A daemon may log with the log level NOTICE by issuing this call: 
 
-<dl COMPACT><dd><pre>fprintf(stderr, SD_NOTICE &quot;Hello World!\n&quot;);</pre></dd></dl><h2>Notes</h2>These APIs are implemented as a shared library, which can be compiled and linked to with the <b>libsystemd</b>&nbsp;<wbr><b><a HREF="/docs/linux/man/1-pkg-config/">pkg-config</a></b>(1) file.
+<dl COMPACT><dd><pre>fprintf(stderr, SD_NOTICE &quot;Hello World!\n&quot;);</pre></dd></dl><h2>Notes</h2>These APIs are implemented as a shared library, which can be compiled and linked to with the <b>libsystemd</b>&nbsp;<b><a HREF="/docs/linux/man/1-pkg-config/">pkg-config</a></b>(1) file.
 <h2>See Also</h2><b><a HREF="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b><a HREF="/docs/linux/man/3-sd_listen_fds/">sd_listen_fds</a></b>(3), <b><a HREF="/docs/linux/man/3-sd_notify/">sd_notify</a></b>(3), <b><a HREF="/docs/linux/man/3-sd_booted/">sd_booted</a></b>(3), <b><a HREF="/docs/linux/man/3-sd_is_fifo/">sd_is_fifo</a></b>(3), <b><a HREF="/docs/linux/man/3-sd_watchdog_enabled/">sd_watchdog_enabled</a></b>(3), <b><a HREF="/docs/linux/man/7-daemon/">daemon</a></b>(7), <b><a HREF="/docs/linux/man/5-systemd-service/">systemd.service</a></b>(5), <b><a HREF="/docs/linux/man/5-systemd-socket/">systemd.socket</a></b>(5), <b><a HREF="/docs/linux/man/3-fprintf/">fprintf</a></b>(3), <b><a HREF="/docs/linux/man/3-sd-readahead/">sd-readahead</a></b>(3), <b><a HREF="/docs/linux/man/1-pkg-config/">pkg-config</a></b>(1)

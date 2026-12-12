@@ -10,7 +10,7 @@ description: "mgd77list – Extract data from MGD77 files"
 
 <p> mgd77list &#8211; Extract data from MGD77 files</p>
 <h2>SYNOPSIS</h2>
-<p> <code>mgd77list</code> <i>NGDC-ids</i> <i>columns</i>[,<i>logic</i>][:<i>bittests</i>] [ [<code>+</code>]<code>c</code>|<code>d</code>|<code>f</code>|<code>m</code>|<code>t</code><i>code</i> ] [ <code>f</code>|<code>g</code>|<code>e</code> ] [ <code>A</code>|<code>a</code><i>startdate</i> ] [ <code>B</code>|<code>b</code><i>stopdate</i> ] [ ] [ <code>a</code><i>startrec</i> ] [ <code>b</code><i>stoprec</i> ] [ <i>ignore</i> ] [ [<i>corrtable</i>] ] [ <code>d</code>|<code>s</code><i>unit</i> ] [ <code>a</code>|<code>c</code>|<code>v</code><i>min</i>/<i>max</i> ] [ <i>region</i> ] [ <code>a</code><i>startdist</i>[unit] ] [ <code>b</code><i>stopdist</i>[unit] ] [ [<code>m</code>|<code>e</code>] ] [ [<i>level</i>] ] [ <i>weight</i> ] [ <i>+</i>|<code>&#8211;</code> ] [ <code>-bo</code><i>&lt;binary&gt;</i> ] [ <code>-h</code><i>&lt;headers&gt;</i> ] </p>
+<p> <code>mgd77list</code> <i>NGDC-ids</i> <i>columns</i>[,<i>logic</i>][:<i>bittests</i>] [ [<code>+</code>]<code>c</code>|<code>d</code>|<code>f</code>|<code>m</code>|<code>t</code><i>code</i> ] [ <code>f</code>|<code>g</code>|<code>e</code> ] [ <code>A</code>|<code>a</code><i>startdate</i> ] [ <code>B</code>|<code>b</code><i>stopdate</i> ] [ ] [ <code>a</code><i>startrec</i> ] [ <code>b</code><i>stoprec</i> ] [ <i>ignore</i> ] [ [<i>corrtable</i>] ] [ <code>d</code>|<code>s</code><i>unit</i> ] [ <code>a</code>|<code>c</code>|<code>v</code><i>min</i>/<i>max</i> ] [ <i>region</i> ] [ <code>a</code><i>startdist</i>[unit] ] [ <code>b</code><i>stopdist</i>[unit] ] [ [<code>m</code>|<code>e</code>] ] [ [<i>level</i>] ] [ <i>weight</i> ] [ <i>+</i>|<code>--</code> ] [ <code>-bo</code><i>&lt;binary&gt;</i> ] [ <code>-h</code><i>&lt;headers&gt;</i> ] </p>
 <p> <code>Note:</code> No space is allowed between the option flag and the associated arguments.</p>
 <h2>DESCRIPTION</h2>
 <p> <code>mgd77list</code> reads &lt;NGDC-id&gt;.[mgd77|nc] files and produces an ASCII [or binary] table. The &lt;NGDC-id&gt;.[mgd77|nc] files contain track information such as leg-id, time and position, geophysical observables such as gravity, magnetics, and bathymetry, and control codes and corrections such as Eotvos and diurnal corrections. The MGD77+ extended netCDF files may also contain additional user columns (for a listing of available columns, use <code>mgd77info</code> <code>-C</code>, and to learn how to add your own custom columns, see <code>mgd77manage</code>). The user may extract any combination of these parameters, any of 8 computed quantities (distance, heading, course-change, velocity, Carter correction, Eotvos correction and gravity and magnetic global reference fields), calendar sub-units of time (year, month, day, hour, min, sec), the NGDC id, and finally a preset weight (see <code>-W</code>). A sub-section can be specified by passing time- or distance-intervals along track or by selecting a geographical region. Finally, each output record may be required to pass any number of logical tests involving data values or bit flags. If multiple cruises are requested then they are separated by segment headers.</p>
@@ -192,21 +192,21 @@ description: "mgd77list – Extract data from MGD77 files"
 <dd> Select verbosity level [c].</dd>
 <dt><code>-W</code><i>weight</i></dt>
 <dd> Set the weight for these data. Weight output option must be set in <code>-F</code>. This is useful if the data are to be processed with the weighted averaging techniques offered by <code>blockmean</code>, <code>blockmedian</code>, and <code>blockmode</code> [1].</dd>
-<dt><code>-Z</code><i>+</i>|<code>&#8211;</code></dt>
+<dt><code>-Z</code><i>+</i>|<code>--</code></dt>
 <dd> Append the sign you want for <code>depth</code>, <code>carter</code>, and <code>msd</code> values below sea level (<code>-Z-</code> gives negative bathymetry) [Default is positive down].</dd>
 <dt><code>-bo</code>[<i>ncols</i>][<i>type</i>] <i>(more &#8230;)</i></dt>
-<dd> Select native binary output. ignored if <code>-bo</code> is selected. Likewise, string-fields cannot be selected. Note that if time is one of the binary output columns it will be stored as Unix-time (seconds since 1970). To read this information in GMT to obtain absolute calendar time will require you to use <code>&#8211;</code><code>-TIME_SYSTEM=1</code>.</dd>
+<dd> Select native binary output. ignored if <code>-bo</code> is selected. Likewise, string-fields cannot be selected. Note that if time is one of the binary output columns it will be stored as Unix-time (seconds since 1970). To read this information in GMT to obtain absolute calendar time will require you to use <code>--</code><code>-TIME_SYSTEM=1</code>.</dd>
 <dt><code>-h</code>[<code>i</code>|<code>o</code>][<i>n</i>][<code>+c</code>][<code>+d</code>][<code>+r</code><i>remark</i>][<code>+r</code><i>title</i>] <i>(more &#8230;)</i></dt>
 <dd> Skip or produce header record(s).</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To get a (distance, heading, gravity, bathymetry) listing from 01010047.mgd77, starting at June 3 1971 20:45 and ending at distance = 5000 km, use the following command: </p>

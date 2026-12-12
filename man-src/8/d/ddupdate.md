@@ -15,34 +15,34 @@ description: "ddupdate – Update dns data for dynamic IP addresses"
 <h2>Options</h2>
 <p>Options for normal operation, typically defined in config file: </p>
 <dl>
-<dt><code>-H, &#8211;hostname</code> &lt;<i>hostname</i>&gt;</dt>
+<dt><code>-H, --hostname</code> &lt;<i>hostname</i>&gt;</dt>
 <dd>Hostname to update, typically fully qualified. Defaults to the not really usable host.nowhere.net </dd>
-<dt><code>-s, &#8211;service-plugin</code> &lt;<i>plugin</i>&gt;</dt>
+<dt><code>-s, --service-plugin</code> &lt;<i>plugin</i>&gt;</dt>
 <dd>Plugin used to update the dns data for the address obtained from the address-plugin. Defaults to dry-run, which just prints the address. Use <i>&#8211;list-services</i> to list available plugins. </dd>
-<dt><code>-a, &#8211;address-plugin</code> &lt;<i>plugin</i>&gt;</dt>
+<dt><code>-a, --address-plugin</code> &lt;<i>plugin</i>&gt;</dt>
 <dd>Plugin used to obtain the actual ip address. Defaults to default-if, which localizes the default interface using /usr/sbin/ip and uses it&#8217;s primary address. Use <i>&#8211;list-addressers</i> to list available plugins. </dd>
-<dt><code>-v, &#8211;ip-version</code> &lt;<i>v4</i>|<i>v6</i>|<i>all</i>&gt;</dt>
+<dt><code>-v, --ip-version</code> &lt;<i>v4</i>|<i>v6</i>|<i>all</i>&gt;</dt>
 <dd>The kind of ip addresses to register. The addresses obtained by the address-plugin could be either v6, v4 or both. However, the actual addresses sent to the service plugin is filtered using this option so for example an unused ipv6 address not becomes an official address to the host. Defaults to <i>v4</i>. </dd>
-<dt><code>-L, &#8211;loglevel</code> [<i>level</i>]</dt>
+<dt><code>-L, --loglevel</code> [<i>level</i>]</dt>
 <dd>Determine the amount of logging information. <i>level</i> is a symbolic syslog level: <i>error</i>,<i>warning, info</i>, or <i>debug</i>. It defaults to <i>warning</i>. </dd>
-<dt><code>-o, &#8211;service-option</code> &lt;<i>plugin option</i>&gt;</dt>
+<dt><code>-o, --service-option</code> &lt;<i>plugin option</i>&gt;</dt>
 <dd>Option interpreted by service plugin, documented in <i>&#8211;help &lt;plugin&gt;</i>. May be given multiple times as required. Any option on the command line will clear the list of options as of the config file. See PLUGIN OPTIONS. </dd>
-<dt><code>-O, &#8211;address-option</code> &lt;<i>plugin option</i>&gt;</dt>
+<dt><code>-O, --address-option</code> &lt;<i>plugin option</i>&gt;</dt>
 <dd>Option interpreted by address-plugin. See <i>&#8211;service-option</i> and PLUGIN OPTIONS. </dd>
 </dl>
 <p> Other options: </p>
 <dl>
-<dt><code>-c, &#8211;config-file</code> &lt;<i>path</i>&gt;</dt>
+<dt><code>-c, --config-file</code> &lt;<i>path</i>&gt;</dt>
 <dd>File containing default values for all command line options. The path must be absolute. An example file is distributed with the sources. See [FILES] below. </dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd>Force <code>ddupdate</code> to run even if the cached value is still valid. </dd>
-<dt><code>-h, &#8211;help [plugin] </code></dt>
+<dt><code>-h, --help [plugin] </code></dt>
 <dd>Print help. If given a plugin argument, prints help for this plugin. </dd>
-<dt><code>-S, &#8211;list-services</code></dt>
+<dt><code>-S, --list-services</code></dt>
 <dd>List service provider plugins. </dd>
-<dt><code>-A, &#8211;list-addressers</code></dt>
+<dt><code>-A, --list-addressers</code></dt>
 <dd>List plugins providing one or more ip addresses </dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd>Print <code>ddupdate</code> version. </dd>
 </dl>
 <h2>Plugin Options</h2>

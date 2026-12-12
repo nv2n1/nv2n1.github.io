@@ -4,6 +4,7 @@ name: "gfs2"
 section: "8"
 letter: "g"
 url: "/docs/linux/man/8-gfs2/"
+description: "gfs2 - GFS2 reference guide"
 ---
 
 gfs2 - GFS2 reference guide

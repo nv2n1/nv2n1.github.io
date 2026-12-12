@@ -16,8 +16,7 @@ description: "stap-prep – prepare system for systemtap use"
 <p> The exact behavior of stap-prep may be customized by the distribution maintainers. It might for example only give suggestions and not actually install the required packages if that is difficult to automate. </p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ stap-prep
 Please install linux-image-3.2.0-2-amd64-dbg

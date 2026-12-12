@@ -15,8 +15,8 @@ description: "xset – user preference utility for X"
  [-bc] [bc]<br/>
  [-c] [c {on|off}] [c [<i>volume</i>]]<br/>
  [+dpms] [-dpms]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[dpms <i>standby</i> [<i> suspend</i> [<i> off</i>]]]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[dpms force {standby|suspend|off|on}]</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[dpms <i>standby</i> [<i> suspend</i> [<i> off</i>]]]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[dpms force {standby|suspend|off|on}]</p>
 <p> [fp=<i>pathlist</i>] [-fp=<i>pathlist</i>] [+fp=<i>pathlist</i>] [fp-<i>pathlist</i>] [fp+<i>pathlist</i>]<br/>
  [fp default] [fp rehash]<br/>
  [-led [<i>integer</i>|named <i>indicator</i>]] [led [<i>integer</i>|named <i>indicator</i>]]<br/>
@@ -63,8 +63,7 @@ description: "xset – user preference utility for X"
 <dl>
 <dt><code>led</code></dt>
 <dd> The <code>led</code> option controls the keyboard LEDs. This controls the turning on or off of one or all of the LEDs. It accepts an optional integer, a preceding dash(-) or an &#8216;on/off&#8217; flag. If no parameter or the &#8216;on&#8217; flag is given, all LEDs are turned on. If a preceding dash or the flag &#8216;off&#8217; is given, all LEDs are turned off. If a value between 1 and 32 is given, that LED will be turned on or off depending on the existence of a preceding dash. &#8220;xset led 3&#8221; would turn led #3 on. &#8220;xset -led 3&#8221; would turn it off. The particular LED values may refer to different LEDs on different hardware. If the X server supports the XKEYBOARD (XKB) extension, leds may be referenced by the XKB indicator name by specifying the `named&#8217; keyword and the indicator name. For example, to turn on the Scroll Lock LED:</dd>
-<dt>
-</dt><dd> xset led named &quot;Scroll Lock&quot;</dd></dl>
+<dd> xset led named &quot;Scroll Lock&quot;</dd></dl>
 <dl>
 <dt><code>mouse</code></dt>
 <dd> The <code>m</code> option controls the mouse parameters; it may be abbreviated to &#8216;m&#8217;. Of course, it applies to most pointing devices, not just mice. The parameters for the pointing device are `acceleration&#8217; and `threshold&#8217;. The acceleration can be specified as an integer, or as a simple fraction. Threshold is just an integer. The setting is applied to all connected pointing devices. <a href="/docs/linux/man/1-xinput/">xinput</a>(1) should be used if you need device-specific settings.</dd></dl>

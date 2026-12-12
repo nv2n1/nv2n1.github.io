@@ -16,32 +16,27 @@ description: "getdns_list_set, getdns_list_set_bindata, getdns_list_set_dict, ge
 <p> getdns_return_t<br/>
  <code>getdns_list_set_bindata</code> (getdns_list *this_list,</p>
 <dl>
-<dt>
-</dt><dd> size_t index,<br/>
+<dd> size_t index,<br/>
  getdns_bindata *child_bindata)</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_list_set_dict</code> (getdns_list *this_list,</p>
 <dl>
-<dt>
-</dt><dd> size_t index,<br/>
+<dd> size_t index,<br/>
  getdns_dict *child_dict)</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_list_set_int</code> (getdns_list *this_list,</p>
 <dl>
-<dt>
-</dt><dd> size_t index,<br/>
+<dd> size_t index,<br/>
  uint32_t child_uint32_t)</dd></dl>
 <p> getdns_return_t<br/>
  <code>getdns_list_set_list</code> (getdns_list *this_list,</p>
 <dl>
-<dt>
-</dt><dd> size_t index,<br/>
+<dd> size_t index,<br/>
  getdns_list *child_list)</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> The getdns_list type is used to manage a heterogeneous indexed list of values that include:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  getdns_bindata<br/>
  getdns_dict<br/>
  getdns_list<br/>

@@ -1498,7 +1498,7 @@ message(VERBOSE &quot;No more indent&quot;)
 <p>The system directories that are contained in <code>CMAKE_SYSTEM_PREFIX_PATH</code> are locations that typically include installed software. An example being <code>/usr/local</code> for UNIX based platforms. In addition to standard platform locations, CMake will also add values to <code>CMAKE_SYSTEM_PREFIX_PATH</code> based on environment variables. The environment variables and search locations that CMake uses may evolve over time, as platforms and their conventions also evolve. The following provides an indicative list of environment variables and locations that CMake searches, but they are subject to change: </p>
 <dl>
 <dt><code>CrayLinuxEnvironment:</code></dt>
-<dd>  </dd>
+
 <dt>&bull;</dt>
 <dd> <p> <code>ENV{SYSROOT_DIR}/</code> </p>
  </dd>
@@ -1509,22 +1509,22 @@ message(VERBOSE &quot;No more indent&quot;)
 <dd> <p> <code>ENV{SYSROOT_DIR}/usr/local</code> </p>
  </dd>
 <dt><code>Darwin:</code></dt>
-<dd>  </dd>
+
 <dt>&bull;</dt>
 <dd> <p> <code>ENV{SDKROOT}/usr</code> When <code>CMAKE_OSX_SYSROOT</code> is not explicitly specified. </p>
  </dd>
 <dt><code>OpenBSD:</code></dt>
-<dd>  </dd>
+
 <dt>&bull;</dt>
 <dd> <p> <code>ENV{LOCALBASE}</code> </p>
  </dd>
 <dt><code>Unix:</code></dt>
-<dd>  </dd>
+
 <dt>&bull;</dt>
 <dd> <p> <code>ENV{CONDA_PREFIX}</code> when using a conda compiler </p>
  </dd>
 <dt><code>Windows:</code></dt>
-<dd>  </dd>
+
 <dt>&bull;</dt>
 <dd> <p> <code>ENV{ProgramW6432}</code> </p>
  </dd>

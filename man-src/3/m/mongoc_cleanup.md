@@ -4,6 +4,7 @@ name: "mongoc_cleanup"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_cleanup/"
+description: "mongoc_cleanup() - This function is responsible for cleaning up after use of the MongoDB C driver. It will release any lingering allocated memory which can..."
 ---
 
 mongoc_cleanup() - This function is responsible for cleaning up after use of the MongoDB C driver. It will release any lingering allocated memory which can be useful when running under valgrind.

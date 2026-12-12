@@ -31,10 +31,8 @@ description: "xsd – Mono's utility for generating schema or class files"
 <dl>
 <dt><i>/element:name /e:name</i></dt>
 <dd> Specifies the name of the XML schema element for which a class or a dataset has to be generated.</dd>
-<dt>
-</dt><dt><i>/namespace:name /n:name</i></dt>
-<dd>
-</dd><dd> Specifies the namespace of the XML schema element for which a class or a dataset has to be generated.</dd>
+<dt><i>/namespace:name /n:name</i></dt>
+<dd> Specifies the namespace of the XML schema element for which a class or a dataset has to be generated.</dd>
 <dt><i>/language:name /l:name</i></dt>
 <dd> Specifies the programming language to use for the generated code. The only supported languages are CS (C#) and VB (Visual Basic.NET).</dd>
 <dt><i>/generator:type,assembly /g:type,assembly</i></dt>

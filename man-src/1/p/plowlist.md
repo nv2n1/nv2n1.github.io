@@ -17,11 +17,11 @@ description: "plowlist – List links from shared folders websites"
 <h2>OPTIONS</h2>
 <h3>Common options</h3>
 <dl>
-<dt><code>-i,</code><i> </i><code>&#8211;interface=</code><i>IFACE</i></dt>
+<dt><code>-i,</code><i> </i><code>--interface=</code><i>IFACE</i></dt>
 <dd> If your machine has several network interfaces, force using <i>IFACE</i> interface.</dd>
-<dt><code>-R, &#8211;recursive</code></dt>
+<dt><code>-R, --recursive</code></dt>
 <dd> Recurse into sub folders.</dd>
-<dt><i> </i><code>&#8211;printf=</code><i>FORMAT</i></dt>
+<dt><i> </i><code>--printf=</code><i>FORMAT</i></dt>
 <dd> Print results (on stdout) in a given format (for each non-dead link). Default string is: <i>&quot;%F%u%n&quot;</i>. Interpreted sequences are:</dd>
 <dl>
 <dl>
@@ -43,59 +43,54 @@ description: "plowlist – List links from shared folders websites"
 </dl>
 <h3>Logging options</h3>
 <dl>
-<dt><code>-v,</code><i> </i><code>&#8211;verbose=</code><i>LEVEL</i></dt>
+<dt><code>-v,</code><i> </i><code>--verbose=</code><i>LEVEL</i></dt>
 <dd> Set output verbosity level:</dd>
 <dl>
-<dt>
-</dt><dd> <code>0</code> none,</dd></dl>
+<dd> <code>0</code> none,</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>1</code> errors,</dd></dl>
+<dd> <code>1</code> errors,</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>2</code> notice (default behavior),</dd></dl>
+<dd> <code>2</code> notice (default behavior),</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>3</code> debug,</dd></dl>
+<dd> <code>3</code> debug,</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>4</code> report (very noisy, log HTML pages).</dd></dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dd> <code>4</code> report (very noisy, log HTML pages).</dd></dl>
+<dt><code>-q, --quiet</code></dt>
 <dd> Alias for <code>-v0</code>. Do not print any debug messages.</dd></dl>
 <h3>Miscellaneous options</h3>
 <dl>
-<dt><code> &#8211;fallback</code></dt>
+<dt><code> --fallback</code></dt>
 <dd> If no module is found for link, get page (HTTP GET) and simply grep all URLs contained inside.</dd>
-<dt><code> &#8211;no-plowsharerc</code></dt>
+<dt><code> --no-plowsharerc</code></dt>
 <dd> Do not consider any configuration file.</dd>
-<dt><i> </i><code>&#8211;plowsharerc=</code><i>FILE</i></dt>
-<dd> Force using an alternate configuration file (instead of per-user or systemwide plowshare.conf). This option has no effect when <code>&#8211;no-plowsharerc</code> is defined.</dd>
-<dt><code> &#8211;modules</code></dt>
+<dt><i> </i><code>--plowsharerc=</code><i>FILE</i></dt>
+<dd> Force using an alternate configuration file (instead of per-user or systemwide plowshare.conf). This option has no effect when <code>--no-plowsharerc</code> is defined.</dd>
+<dt><code> --modules</code></dt>
 <dd> Display all supported module names (one per line) and exit. Useful for wrappers.</dd></dl>
 <h3>Generic program information</h3>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display main help and exit.</dd>
-<dt><code>-H, &#8211;longhelp</code></dt>
+<dt><code>-H, --longhelp</code></dt>
 <dd> Display complete help (with module options) and exit.</dd>
-<dt><code> &#8211;version</code></dt>
+<dt><code> --version</code></dt>
 <dd> Output version information and exit. </dd>
 </dl>
 <h2>MODULE OPTIONS</h2>
 <h3>Common options</h3>
 <dl>
-<dt><code>-p,</code><i> </i><code>&#8211;link-password=</code><i>PASSWORD</i></dt>
+<dt><code>-p,</code><i> </i><code>--link-password=</code><i>PASSWORD</i></dt>
 <dd> Used for password-protected folders.</dd></dl>
 <p> All switches are not implemented nor required for all modules. See help message for detailed modules option list. </p>
 <h2>EXAMPLES</h2>
 <h3>1) List links providing shared folder URL(s)</h3>
 <p> $ plowlist <a rel="nofollow" href="http://rapidgator.net/folder/1689302/Test.html">http://rapidgator.net/folder/1689302/Test.html</a> </p>
 <p> # First URL is processed, then the second one (this is not parallel) $ plowlist <a rel="nofollow" href="http://www.mediafire.com/?qouncpzfe74s9">http://www.mediafire.com/?qouncpzfe74s9</a> \<br/>
-&nbsp;<wbr><a rel="nofollow" href="http://www.sendspace.com/folder/5njdw7">http://www.sendspace.com/folder/5njdw7</a></p>
+&nbsp;<a rel="nofollow" href="http://www.sendspace.com/folder/5njdw7">http://www.sendspace.com/folder/5njdw7</a></p>
 <h3>2) Custom results format</h3>
 <p> # List to give to plowdown (only links, no filenames) $ plowlist &#8211;printf &#8216;%u%n&#8217; <a rel="nofollow" href="http://www.sendspace.com/folder/5njdw7">http://www.sendspace.com/folder/5njdw7</a> &gt;mylist.txt </p>
 <p> # vBulletin &quot;BB&quot; syntax $ plowlist &#8211;printf &#8216;[url=%u]%f[/url]%n&#8217; \<br/>
-&nbsp;<wbr><a rel="nofollow" href="http://www.sendspace.com/folder/5njdw7">http://www.sendspace.com/folder/5njdw7</a>&nbsp;<wbr>&gt;mylist.txt </p>
+&nbsp;<a rel="nofollow" href="http://www.sendspace.com/folder/5njdw7">http://www.sendspace.com/folder/5njdw7</a>&nbsp;&gt;mylist.txt </p>
 <h2>FILES</h2>
 <dl>
 <dt><i>~/.config/plowshare/plowshare.conf</i></dt>

@@ -13,8 +13,7 @@ description: "rio_release_inb_pwrite – release inbound port-write message serv
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device which registered for inbound port-write callback</dd></dl>
+<dd>RIO device which registered for inbound port-write callback</dd></dl>
 <h2>Description</h2>
 <p>Removes callback from the rio_dev structure. Returns 0 if the request has been satisfied.</p>
 <h2>Author</h2>

@@ -99,13 +99,13 @@ description: "fsck.fat – check and repair MS-DOS FAT filesystems"
 <dd>Verbose mode. Generates slightly more output.</dd>
 <dt><code>-V</code></dt>
 <dd>Perform a verification pass. The filesystem check is repeated after the first run. The second pass should never report any fixable errors. It may take considerably longer than the first pass, because the first pass may have generated long list of modifications that have to be scanned for each disk read.</dd>
-<dt><code>&#8211;variant</code> <i>TYPE</i></dt>
+<dt><code>--variant</code> <i>TYPE</i></dt>
 <dd>Create a filesystem of variant <i>TYPE</i>. Acceptable values are <i>standard</i> and <i>atari</i> (in any combination of upper/lower case). See above under DESCRIPTION for the differences.</dd>
 <dt><code>-w</code></dt>
 <dd>Write changes to disk immediately.</dd>
 <dt><code>-y</code></dt>
 <dd>Same as <code>-a</code> (automatically repair filesystem) for compatibility with other fsck tools.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Display help message describing usage and options then exit.</dd></dl>
 <h2>Exit Status</h2>
 <dl>

@@ -11,7 +11,7 @@ description: "fwbuilder – Multiplatform firewall configuration tool"
 <p> fwbuilder &#8211; Multiplatform firewall configuration tool</p>
 <h2>SYNOPSIS</h2>
 <p> <code>/usr/bin/fwbuilder</code> [-f<code>file.fwb]</code> [-d] [-h] [-o<code>file]</code> [-P<code>object_name]</code> [-r] [-v]<br/>
-&nbsp;<wbr> </p>
+&nbsp; </p>
 <h2>DESCRIPTION</h2>
 <p> <code>fwbuilder</code> is the Graphic User Interface (GUI) component of Firewall Builder. </p>
 <p> Firewall Builder consists of a GUI and set of policy compilers for various firewall platforms. It helps users maintain a database of objects and allows policy editing using simple drag-and-drop operations. GUI generates firewall description in the form of XML file, which compilers then interpret and generate platform-specific code. Several algorithms are provided for automated network objects discovery and bulk import of data. The GUI and policy compilers are completely independent, this provides for a consistent abstract model and the same GUI for different firewall platforms. </p>

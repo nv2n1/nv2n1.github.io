@@ -4,6 +4,7 @@ name: "ncl_maplbl"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_maplbl/"
+description: "MAPLBL - Labels the map."
 ---
 
 MAPLBL - Labels the map. 

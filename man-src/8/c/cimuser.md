@@ -9,7 +9,7 @@ description: "cimuser – add, modify, remove, or list CIM users"
 
 <p>cimuser &#8211; add, modify, remove, or list CIM users</p>
 <h2>Synopsis</h2>
-<p><code>cimuser</code> <code>-a</code> <code>-u</code> username [ <code>-w</code> password ] <code>cimuser</code> <code>-m</code> <code>-u</code> username [ <code>-w</code> old password ] [ <code>-n</code> new password ] <code>cimuser</code> <code>-r</code> <code>-u</code> username <code>cimuser</code> <code>-l</code> <code>cimuser</code> <code>-h</code> <code>cimuser</code> <code>&#8211;help</code> <code>cimuser</code> <code>&#8211;version</code> </p>
+<p><code>cimuser</code> <code>-a</code> <code>-u</code> username [ <code>-w</code> password ] <code>cimuser</code> <code>-m</code> <code>-u</code> username [ <code>-w</code> old password ] [ <code>-n</code> new password ] <code>cimuser</code> <code>-r</code> <code>-u</code> username <code>cimuser</code> <code>-l</code> <code>cimuser</code> <code>-h</code> <code>cimuser</code> <code>--help</code> <code>cimuser</code> <code>--version</code> </p>
 <h2>Remarks</h2>
 <p>This command can be executed only by privileged user(s).</p>
 <h2>Description</h2>
@@ -17,11 +17,10 @@ description: "cimuser – add, modify, remove, or list CIM users"
 <h3>Options</h3>
 <p>The <code>cimuser</code> command recognizes the following options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-a</code></dt>
 <dd>Add a new CIM user.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Display command usage information.</dd>
 <dt><code>-l</code></dt>
 <dd>List the names of CIM users.</dd>
@@ -33,7 +32,7 @@ description: "cimuser – add, modify, remove, or list CIM users"
 <dd>Remove the specified CIM user.</dd>
 <dt><code>-u</code></dt>
 <dd>Specify a CIM user name.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Display CIM Server version number.</dd>
 <dt><code>-w</code></dt>
 <dd>Supply a password for the specified user name. WARNING: Passwords should not be specified on the command line on a multi-user system, since command-line options are typically world-readable for a short window of time. If no password is provided on the command line, <code>cimuser </code> will prompt for one.</dd></dl>
@@ -41,8 +40,7 @@ description: "cimuser – add, modify, remove, or list CIM users"
 <h2>Exit Status</h2>
 <p>When an error occurs, an error message is written to stderr and an error value of 1 is returned. The following return values are returned:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0</code></dt>
 <dd>Successful completion</dd>
 <dt><code>1</code></dt>

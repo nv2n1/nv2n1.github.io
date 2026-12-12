@@ -14,8 +14,7 @@ description: "vpSetImage – specify an image array"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpSetImage(</code><i>vpc, image, width, height, scan_bytes, pixel_type</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>unsigned char *<i>image;</i></dd>
 <dd>int <i>width, height;</i></dd>
 <dd>int <i>scan_bytes;</i></dd>

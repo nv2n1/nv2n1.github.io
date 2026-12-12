@@ -11,43 +11,35 @@ description: "neon-config – script providing information about installed copy 
 <p> neon-config &#8211; script providing information about installed copy of neon library </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>neon-config</code> [<code>&#8211;prefix</code>] [[<code>&#8211;cflags</code>] | [<code>&#8211;libs</code>] | [<code>&#8211;la-file</code>] | [<code>&#8211;support</code>&nbsp;<wbr><i>feature</i>] | [<code>&#8211;help</code>] | [<code>&#8211;version</code>]]</dt></dl>
+<dt> <code>neon-config</code> [<code>--prefix</code>] [[<code>--cflags</code>] | [<code>--libs</code>] | [<code>--la-file</code>] | [<code>--support</code>&nbsp;<i>feature</i>] | [<code>--help</code>] | [<code>--version</code>]]</dt></dl>
 <h2>DESCRIPTION</h2>
-<dd>The <code>neon-config</code> script provides information about an installed copy of the neon library. The <code>&#8211;cflags</code> and <code>&#8211;libs</code> options instruct how to compile and link an application against the library; the <code>&#8211;version</code> and <code>&#8211;support</code> options can help determine whether the library meets the applications requirements.</dd>
+<dd>The <code>neon-config</code> script provides information about an installed copy of the neon library. The <code>--cflags</code> and <code>--libs</code> options instruct how to compile and link an application against the library; the <code>--version</code> and <code>--support</code> options can help determine whether the library meets the applications requirements.</dd>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;cflags</code></p>
+<p> <code>--cflags</code></p>
 <dl>
-<dt>
-</dt><dd> Print the flags which should be passed to the C compiler when compiling object files, when the object files use neon header files.</dd></dl>
-<p> <code>&#8211;libs</code></p>
+<dd> Print the flags which should be passed to the C compiler when compiling object files, when the object files use neon header files.</dd></dl>
+<p> <code>--libs</code></p>
 <dl>
-<dt>
-</dt><dd> Print the flags which should be passed to the linker when linking an application which uses the neon library</dd></dl>
-<p> <code>&#8211;la-file</code></p>
+<dd> Print the flags which should be passed to the linker when linking an application which uses the neon library</dd></dl>
+<p> <code>--la-file</code></p>
 <dl>
-<dt>
-</dt><dd> Print the location of the libtool library script, libneon.la, which can be used to link against neon by applications using libtool.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> Print the location of the libtool library script, libneon.la, which can be used to link against neon by applications using libtool.</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print the version of the library</dd></dl>
-<p> <code>&#8211;prefix</code> <i>dir</i></p>
+<dd> Print the version of the library</dd></dl>
+<p> <code>--prefix</code> <i>dir</i></p>
 <dl>
-<dt>
-</dt><dd> If <i>dir</i> is given; relocate output of <code>&#8211;cflags</code> and <code>&#8211;libs</code> as if neon was installed in given prefix directory. Otherwise, print the installation prefix of the library.</dd></dl>
-<p> <code>&#8211;support</code> <i>feature</i></p>
+<dd> If <i>dir</i> is given; relocate output of <code>--cflags</code> and <code>--libs</code> as if neon was installed in given prefix directory. Otherwise, print the installation prefix of the library.</dd></dl>
+<p> <code>--support</code> <i>feature</i></p>
 <dl>
-<dt>
-</dt><dd> The script exits with success if <i>feature</i> is supported by the library.</dd></dl>
-<p> <code>&#8211;help</code></p>
+<dd> The script exits with success if <i>feature</i> is supported by the library.</dd></dl>
+<p> <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Print help message; includes list of known features and whether they are supported or not.</dd></dl>
+<dd> Print help message; includes list of known features and whether they are supported or not.</dd></dl>
 <h2>EXAMPLE</h2>
 <p> Below is a Makefile fragment which could be used to build an application against an installed neon library, when the <code>neon-config</code> script can be found in <code>$PATH</code>. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 CFLAGS = `neon-config --cflags`
 LIBS = `neon-config --libs`
@@ -62,6 +54,5 @@ myapp.o: myapp.c
 <h2>AUTHOR</h2>
 <p> <code>Joe Orton</code> &lt;neon [at] lists.manyfish.co.uk&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>
 <h2>COPYRIGHT</h2>

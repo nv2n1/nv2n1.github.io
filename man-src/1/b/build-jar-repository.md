@@ -15,17 +15,15 @@ description: "build-jar-repository – create a symbolic link to a JAR"
 <p> Build a JAR repository in the named directory by copying files or creating symbolic links. The JARs can be identified by their names or Maven artifact coordinates. Artifact coordinates specify Maven artifact and are in format <code>groupId:artifactId[:extension[:classifier]]:version</code>. If extension is omitted then &quot;jar&quot; is used. If classifier is omitted then empty classifier is used. For more information see XMvn Configuration Reference.</p>
 <h2>OPTIONS</h2>
 <p> If no option is specified the default action will be to create symbolic links </p>
-<p> <code>-c, &#8211;copy</code></p>
+<p> <code>-c, --copy</code></p>
 <dl>
-<dt>
-</dt><dd> Copy files.</dd></dl>
-<p> <code>-h, &#8211;hard</code></p>
+<dd> Copy files.</dd></dl>
+<p> <code>-h, --hard</code></p>
 <dl>
-<dt>
-</dt><dd> Create hard links.</dd></dl>
-<p> <code>-p, &#8211;preserve-naming</code> Try to preserve the names of the original JAR files (in case of a nested hit the slashes in the path will still be replaced by underscores). Using this option makes any future automated repository rebuild impossible, and implies -c unless specified otherwise. </p>
-<p> <code>-s, &#8211;soft, &#8211;symbolic</code> Create symbolic links (default). </p>
-<p> <code>&#8211;help</code> Display help text</p>
+<dd> Create hard links.</dd></dl>
+<p> <code>-p, --preserve-naming</code> Try to preserve the names of the original JAR files (in case of a nested hit the slashes in the path will still be replaced by underscores). Using this option makes any future automated repository rebuild impossible, and implies -c unless specified otherwise. </p>
+<p> <code>-s, --soft, --symbolic</code> Create symbolic links (default). </p>
+<p> <code>--help</code> Display help text</p>
 <h2>EXAMPLES</h2>
 <p> <code>build-jar-repository . jndi</code> &#8211; This will create a symbolic link to the jndi JAR in the current working directory. </p>
 <p> <code>build-jar-repository -h /tmp log4j</code> &#8211; This will create a hard link to the log4j JAR in /tmp directory. </p>

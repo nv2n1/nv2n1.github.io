@@ -16,8 +16,7 @@ description: "scan – produce a one line per message scan listing"
 <p> <code>Scan</code></p>
 <dd>produces a one-line-per-message listing of the specified folder or messages. Each <code>scan</code> line contains the message number (name), the date, the &#8220;From:&#8221; field, the &#8220;Subject&#8221; field, and, if room allows, some of the body of the message. For example: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 15 + 10 / 05 crocker nned &amp;nbsp;
 &amp;nbsp;
@@ -38,14 +37,12 @@ description: "scan – produce a one line per message scan listing"
 <p> If the <code>-clear</code> switch is used and <code>scan</code>&#8216;s output is directed to a terminal, then <code>scan</code> will consult the environment variables <code>$TERM</code> and <code>$TERMCAP</code> to determine your terminal type in order to find out how to clear the screen prior to exiting. If the <code>-clear</code> switch is used and <code>scan</code>&#8216;s output is not directed to a terminal (e.g., a pipe or a file), then <code>scan</code> will send a formfeed prior to exiting. </p>
 <p> For example, the command: </p>
 <dl>
-<dt>
-</dt><dd> (scan -clear -header; show all -show pr -f) | lpr</dd></dl>
+<dd> (scan -clear -header; show all -show pr -f) | lpr</dd></dl>
 <p> produces a scan listing of the current folder, followed by a formfeed, followed by a formatted listing of all messages in the folder, one per page. Omitting &#8220;<code>-show pr -f</code>&#8221; will cause the messages to be concatenated, separated by a one-line header and two blank lines. </p>
 <p> To override the output format used by <code>scan</code>, the <code>-format</code> <i>string</i> or <code>-form</code> <i>file</i> switches are used. This permits individual fields of the scan listing to be extracted with ease. The string is simply a format string and the file is simply a format file. See <i><a href="/docs/linux/man/5-mh-format/">mh-format</a></i>(5) for the details. </p>
 <p> In addition to the standard <i><a href="/docs/linux/man/5-mh-format/">mh-format</a></i>(5) escapes, <code>scan</code> also recognizes the following additional <i>component</i> escapes: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>Escape   Returns  Description</i>
 body      string   the (compressed) first part of the body

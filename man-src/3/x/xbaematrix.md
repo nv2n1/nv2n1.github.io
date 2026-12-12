@@ -2358,8 +2358,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 </tr>
 </table>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>reason</i></dt>
 <dd>Set to <code>XbaeDefaultActionReason .</code></dd>
 <dt><i>event</i></dt>
@@ -2369,7 +2368,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 <dt><i>column</i></dt>
 <dd>The column number of the cell in which the double click occurred.</dd>
 <dt><i>event</i></dt>
-<dd></dd></dl>
+</dl>
 <p> If an application has an <code>XmNdefaultActionCallback</code>, then the callbacks on the list will be called when the user clicks twice in a cell within <code>XmNdoubleClickInterval</code>, enabling some action to occur for the particular cell.</dl>
 </dl>
 <dl COMPACT>
@@ -2470,8 +2469,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 </tr>
 </table>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>reason</i></dt>
 <dd>Set to <code>XbaeDrawCellReason</code>.</dd>
 <dt><i>event</i></dt>
@@ -2607,8 +2605,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 </tr>
 </table>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>reason</i></dt>
 <dd>Set to <code>XbaeEnterCellReason</code>.</dd>
 <dt><i>event</i></dt>
@@ -2695,8 +2692,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 </tr>
 </table>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>reason</i></dt>
 <dd>Set to <code>XbaeLabelActivateReason</code>.</dd>
 <dt><i>event</i></dt>
@@ -2761,8 +2757,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 </tr>
 </table>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>reason</i></dt>
 <dd>Set to <code>XbaeLeaveCellReason</code>.</dd>
 <dt><i>event</i></dt>
@@ -2833,8 +2828,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 </tr>
 </table>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>reason</i></dt>
 <dd>Set to <code>XbaeModifyVerifyReason</code>.</dd>
 <dt><i>event</i></dt>
@@ -2929,8 +2923,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 </tr>
 </table>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>reason</i></dt>
 <dd>Set to <code>XbaeProcessDragReason</code>.</dd>
 <dt><i>event</i></dt>
@@ -2956,7 +2949,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 <dl COMPACT>
 <dt><code>XmNresizeCallback</code></dt>
 <dd>Callbacks on the <code>XmNresizeCallback</code> list are called when the <code>XbaeMatrix</code> widget is resized. A pointer to the following structure is passed to<br/>
-&nbsp;<wbr>each callback on the <code>XmNresizeCallback</code> list: </dd>
+&nbsp;each callback on the <code>XmNresizeCallback</code> list: </dd>
 <table>
 <tr VALIGN=top>
 <td COLSPAN=3><code>typedef struct</code>
@@ -3010,8 +3003,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 </tr>
 </table>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>reason</i></dt>
 <dd>Set to <code>XbaeResizeReason</code>.</dd>
 <dt><i>event</i></dt>
@@ -3088,8 +3080,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 </tr>
 </table>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>reason</i></dt>
 <dd>Set to <code>XbaeResizeColumnReason</code>.</dd>
 <dt><i>event</i></dt>
@@ -3174,8 +3165,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 </tr>
 </table>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>reason</i></dt>
 <dd>Set to <code>XbaeSelectCellReason</code>.</dd>
 <dt><i>event</i></dt>
@@ -3268,8 +3258,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 </tr>
 </table>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>reason</i></dt>
 <dd>Set to <code>XbaeSelectCellReason</code>.</dd>
 <dt><i>event</i></dt>
@@ -3392,8 +3381,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 </tr>
 </table>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>reason</i></dt>
 <dd>Set to <code>XbaeTraverseCellReason</code>.</dd>
 <dt><i>event</i></dt>
@@ -3454,28 +3442,28 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XbaeReasonType&nbsp;<wbr>&nbsp;<wbr>reason;</td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XbaeReasonType&nbsp;&nbsp;reason;</td>
 <td></td>
 <td><i></i>
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>XEvent&nbsp;<wbr>&nbsp;<wbr>*event;</td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;XEvent&nbsp;&nbsp;*event;</td>
 <td></td>
 <td><i></i>
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>row;</td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;row;</td>
 <td></td>
 <td><i></i>
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>column;</td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;column;</td>
 <td></td>
 <td><i></i>
 </td>
@@ -3486,8 +3474,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 </tr>
 </table>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>reason</i></dt>
 <dd>Set to <code>XbaeValueChangedReason</code>.</dd>
 <dt><i>event</i></dt>
@@ -3566,8 +3553,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 </tr>
 </table>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>reason</i></dt>
 <dd>Set to <code>XbaeWriteCellReason</code>.</dd>
 <dt><i>event</i></dt>
@@ -3718,26 +3704,21 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 <dt>CancelEdit()</dt>
 <dd>If the single parameter to CancelEdit() is the String True, then it unmaps the edit TextField, discarding any changes which were made to the cell being edited. If the parameter is False, then CancelEdit() restores the edit TextField to the original contents of the cell, discarding any changes made to the cell being edited. The TextField is not unmapped.</dd>
 <dt>CommitEdit()</dt>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dd>CommitEdit() first calls any callbacks on the <code>XmNleaveCellCallback</code> list to determine if the changes made to the current cell are valid. If they are, it then saves any changes made to the cell into the cell. If the callbacks on the <code>XmNleaveCellCallback</code> list return that the changes are not valid, CommitEdit() does nothing. </dd>
 <p> If the changes are valid, CommitEdit() examines it&#8217;s one parameter, which must be the string True or False. If the parameter is True, then the edit TextField is unmapped. If it is False, then the TextField is not unmapped.</dl>
 <dt>DefaultAction()</dt>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dd>DefaultAction() sets up a mechanism for determining whether two successive mouse clicks form a double click. The DefaultAction() should normally be used in conjunction with other pointer based events and provides a mechanism for acting on double clicks in a cell.</dd></dl>
 <dt>EditCell()</dt>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dd>EditCell() edits a new cell. EditCell() first calculates the new cell to edit based on it&#8217;s single parameter. It then calls the callbacks on the <code>XmNtraverseCellCallback</code> list to allow them to specify a different cell to edit (see the discussion of <code>XmNtraverseCellCallback</code> above). EditCell() then calls the callbacks on the <code>XmNleaveCellCallback</code> list to determine if the changes made to the current cell are valid. If they are, it then saves any changes made to the cell into the cell. If the changes are not valid, EditCell() does nothing further. </dd>
 <p> If the changes are valid, EditCell() attempts to scroll the new cell to be edited so that it is fully visible. If the new cell is in a fixed row or column, EditCell() returns and does nothing further (these cells are not editable). Otherwise, EditCell() calls the callbacks on the <code>XmNenterCellCallback</code> list to determine if the new cell is editable. It then moves the <code>XmText</code> edit widget to the new cell, setting it&#8217;s editability based on the return from the <code>XmNenterCellCallback</code> callbacks.</dl>
 <dt>ProcessDrag()</dt>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dd>ProcessDrag() calls the callbacks on the <code>XmNprocessDragCallback</code> list, passing them a pointer to a <code>XbaeMatrixProcessDragCallbackStruct</code>.</dd></dl>
 <dt>ResizeColumns()</dt>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dd>Allows the user to dynamically resize the column widths, provided that <code>XmNallowColumnResize</code> is True.</dd></dl>
 <dt>ScrollRows()</dt>
 <dd>ScrollRows() makes the rows of the matrix scroll by the pixel amount specified by it&#8217;s argument.</dd>
@@ -5430,7 +5411,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 <dt><i>column</i></dt>
 <dd>The column of the matrix to redraw.</dd></dl>
 <p> <code>XbaeMatrixRefreshColumn()</code> allows the application developer to efficiently redraw a specific column<br/>
-&nbsp;<wbr>of the matrix. </p>
+&nbsp;of the matrix. </p>
 </dl>
 <p> <code>XbaeMatrixRefreshRow()</code> </p>
 <dl COMPACT>
@@ -5459,7 +5440,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 <dt><i>row</i></dt>
 <dd>The row of the matrix to redraw.</dd></dl>
 <p> <code>XbaeMatrixRefreshRow()</code> allows the application developer to efficiently redraw a specific row<br/>
-&nbsp;<wbr>of the matrix. </p>
+&nbsp;of the matrix. </p>
 </dl>
 <p> <code>XbaeMatrixRowColToXY()</code> </p>
 <dl COMPACT>
@@ -5568,7 +5549,7 @@ description: "XbaeMatrix – The Bellcore Application Environment (BAE) XbaeMatr
 <dt><i>column</i></dt>
 <dd>The column of the cell to select.</dd></dl>
 <p> <code>XbaeMatrixSelectCell()</code> allows the application developer to programmatically select a cell. <code>XbaeMatrixSelectCell()</code> first scrolls the specified cell until it is visible, and then draws the cell in reverse video (or selectedForeground / selectedBackground if set).<br/>
-&nbsp;<wbr>The corresponding Boolean in the <code>XmNselectedCells</code> array will be set to True. </p>
+&nbsp;The corresponding Boolean in the <code>XmNselectedCells</code> array will be set to True. </p>
 </dl>
 <p> <code>XbaeMatrixSelectColumn()</code> </p>
 <dl COMPACT>

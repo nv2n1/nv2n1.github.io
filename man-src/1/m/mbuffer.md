@@ -67,21 +67,21 @@ description: "mbuffer – measuring buffer"
 <dd> quiet &#8211; do not display the status on the standard error output</dd>
 <dt><code>-Q</code></dt>
 <dd> quiet &#8211; do not log the status in the log file</dd>
-<dt><code>&#8211;direct</code></dt>
+<dt><code>--direct</code></dt>
 <dd> Use O_DIRECT to open file descriptors. This option is not available on all systems. It tells the OS to bypass the page cache to improve performance when reading and writing. On Solaris this is an auto-magic option that is enabled if it is supported for the relevant file. Be aware that this option might lead to read/write failures, if the buffer isn&#8217;t properly aligned for direct I/O. Additionally, open might fail with EINVAL (i.e. invalid argument) if the named file does not support O_DIRECT.</dd>
-<dt><code>&#8211;append</code></dt>
+<dt><code>--append</code></dt>
 <dd> Open next output file given via option -o in append mode.</dd>
-<dt><code>&#8211;truncate</code></dt>
+<dt><code>--truncate</code></dt>
 <dd> Truncate next output file given via option -o when opening it.</dd>
 <dt><code>-6</code></dt>
 <dd> Force IPv6 mode for the following network I/O options on command line. <code>-4</code> Force IPv4 mode for the following network I/O options on command line. <code>-0</code> Choose IPv4/IPv6 mode on demand.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Output help information and exit.</dd>
-<dt><code>-H, &#8211;md5</code></dt>
+<dt><code>-H, --md5</code></dt>
 <dd> Generate a MD5 hash of transferred data.</dd>
-<dt><code>-H, &#8211;pid</code></dt>
+<dt><code>-H, --pid</code></dt>
 <dd> Print PID of current process. This option can help you to figure out which instance of mbuffer to kill, if multiple are running and one is hanging due to a network issue. Printing of the PID can also be triggered by adding &quot;printpid = 1&quot; to your .mbuffer.rc file.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Output version information and exit.</dd>
 <dt><code>-W</code> &lt;<i>timeout</i>&gt;</dt>
 <dd> Activates a watchdog that gets triggered every <i>timeout</i> seconds and checks weather I/O activity has stalled. If either channel has stalled for a complete period, the watchdog writes an error message and terminates mbuffer via SIGINT. Be aware that the watchdog is unaware of tape-change activities. So choose the watchdog timeout greater that the worst-case tape-change time.</dd></dl>

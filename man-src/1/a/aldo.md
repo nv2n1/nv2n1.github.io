@@ -17,18 +17,18 @@ description: "aldo – A fully console morse code trainer written in ISO C++."
 <dl>
 <dt><code>Blocks</code></dt>
 <dd>
-&nbsp;<wbr>Identify blocks of random characters played in morse code.</dd>
+&nbsp;Identify blocks of random characters played in morse code.</dd>
 <dt><code>Koch</code></dt>
 <dd>
-&nbsp;<wbr>Two morse characters will be played at full speed&nbsp;<wbr>(20wpm)<br/>
-&nbsp;<wbr>until you&#8217;ll be able to identify at least 90 percent of them.&nbsp;<wbr><br/>
-&nbsp;<wbr>After that, one more character will be added, and so on.</dd>
+&nbsp;Two morse characters will be played at full speed&nbsp;(20wpm)<br/>
+&nbsp;until you&#8217;ll be able to identify at least 90 percent of them.&nbsp;<br/>
+&nbsp;After that, one more character will be added, and so on.</dd>
 <dt><code>File</code></dt>
 <dd>
-&nbsp;<wbr>Identify played characters generated from a file.</dd>
+&nbsp;Identify played characters generated from a file.</dd>
 <dt><code>Callsign</code></dt>
 <dd>
-&nbsp;<wbr>Identify random callsigns played in morse code.
+&nbsp;Identify random callsigns played in morse code.
 </dd></dl>
 <h2>AUTHOR</h2>
 <p> This manual page was written by Giuseppe Martino &lt;denever [at] users.sf.net&gt;, for the Debian project (but may be used by others). </p>

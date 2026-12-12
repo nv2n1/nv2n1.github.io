@@ -20,48 +20,47 @@ hpiel[-D nn][-N host[:port]][-C&lt;cfgfile&gt;][-d][-E entity - path][-c - p - r
 <h2>OPTIONS</h2>
 <h3>Help Options:</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show help options</dd></dl>
 <h3>Application Options:</h3>
 <dl>
-<dt><code>-d</code>, <code>&#8211;del</code></dt>
+<dt><code>-d</code>, <code>--del</code></dt>
 <dd> Display domain event log entries</dd>
-<dt><code>-c</code>, <code>&#8211;clear</code></dt>
+<dt><code>-c</code>, <code>--clear</code></dt>
 <dd> Clear log before reading event log entries</dd>
-<dt><code>-p</code>, <code>&#8211;resource</code></dt>
+<dt><code>-p</code>, <code>--resource</code></dt>
 <dd> Pull resource info along with log entry</dd>
-<dt><code>-r</code>, <code>&#8211;rdr</code></dt>
+<dt><code>-r</code>, <code>--rdr</code></dt>
 <dd> Pull RDR info along with log entry</dd>
-<dt><code>-E</code> <i>&quot;epath&quot;</i>, <code>&#8211;entity-path</code>=<i>&quot;epath&quot;</i></dt>
+<dt><code>-E</code> <i>&quot;epath&quot;</i>, <code>--entity-path</code>=<i>&quot;epath&quot;</i></dt>
 <dd> Use entity path epath and display resource</dd>
-<dt><code>-D</code> <i>nn</i>, <code>&#8211;domain</code>=<i>nn</i></dt>
+<dt><code>-D</code> <i>nn</i>, <code>--domain</code>=<i>nn</i></dt>
 <dd> Select domain id <i>nn</i></dd>
-<dt><code>-X</code>, <code>&#8211;debug</code></dt>
+<dt><code>-X</code>, <code>--debug</code></dt>
 <dd> Display debug messages</dd>
-<dt><code>-N</code> <i>&quot;host[:port]&quot;</i>, <code>&#8211;host</code>=<i>&quot;host[:port]&quot;</i></dt>
+<dt><code>-N</code> <i>&quot;host[:port]&quot;</i>, <code>--host</code>=<i>&quot;host[:port]&quot;</i></dt>
 <dd> Open session to the domain served by the daemon at the specified URL (host:port). This option overrides the OPENHPI_DAEMON_HOST and OPENHPI_DAEMON_PORT environment variables. If host contains &#8216;:&#8217; (for example IPv6 address) then enclose it in square brackets. For example: <i>&#8220;[::1]&#8221;</i> or <i>&#8220;[::1]:4743&#8221;</i>.</dd>
-<dt><code>-C</code> <i>&quot;file&quot;</i>, <code>&#8211;cfgfile</code>=<i>&quot;file&quot;</i></dt>
+<dt><code>-C</code> <i>&quot;file&quot;</i>, <code>--cfgfile</code>=<i>&quot;file&quot;</i></dt>
 <dd> Use passed file as client configuration file. This option overrides the OPENHPICLIENT_CONf environment variable.</dd></dl>
 <p> If neither <code>-d</code> or <code>-E</code> <i>&#8220;epath&#8221;</i> are specified, event log entries will be shown for all supporting resources by default.</p>
 <h2>HPI APIs uniquely used in this application</h2>
 <dl>
-<dt>
-</dt><dd> SaErrorT SAHPI_API saHpiEventLogInfoGet (<br/>
-&nbsp;<wbr>SAHPI_IN&nbsp;<wbr>&nbsp;<wbr>SaHpiSessionIdT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SessionId,<br/>
-&nbsp;<wbr>SAHPI_IN&nbsp;<wbr>&nbsp;<wbr>SaHpiResourceIdT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>ResourceId,<br/>
-&nbsp;<wbr>SAHPI_OUT&nbsp;<wbr>SaHpiEventLogInfoT&nbsp;<wbr>&nbsp;<wbr>*Info ); </dd>
+<dd> SaErrorT SAHPI_API saHpiEventLogInfoGet (<br/>
+&nbsp;SAHPI_IN&nbsp;&nbsp;SaHpiSessionIdT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SessionId,<br/>
+&nbsp;SAHPI_IN&nbsp;&nbsp;SaHpiResourceIdT&nbsp;&nbsp;&nbsp;&nbsp;ResourceId,<br/>
+&nbsp;SAHPI_OUT&nbsp;SaHpiEventLogInfoT&nbsp;&nbsp;*Info ); </dd>
 <p> SaErrorT SAHPI_API saHpiEventLogEntryGet (<br/>
-&nbsp;<wbr>SAHPI_IN&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SaHpiSessionIdT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SessionId,<br/>
-&nbsp;<wbr>SAHPI_IN&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SaHpiResourceIdT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>ResourceId,<br/>
-&nbsp;<wbr>SAHPI_IN&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SaHpiEventLogEntryIdT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>EntryId,<br/>
-&nbsp;<wbr>SAHPI_OUT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SaHpiEventLogEntryIdT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*PrevEntryId,<br/>
-&nbsp;<wbr>SAHPI_OUT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SaHpiEventLogEntryIdT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*NextEntryId,<br/>
-&nbsp;<wbr>SAHPI_OUT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SaHpiEventLogEntryT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*EventLogEntry,<br/>
-&nbsp;<wbr>SAHPI_INOUT&nbsp;<wbr>SaHpiRdrT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*Rdr,<br/>
-&nbsp;<wbr>SAHPI_INOUT&nbsp;<wbr>SaHpiRptEntryT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*RptEntry ); </p>
+&nbsp;SAHPI_IN&nbsp;&nbsp;&nbsp;&nbsp;SaHpiSessionIdT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SessionId,<br/>
+&nbsp;SAHPI_IN&nbsp;&nbsp;&nbsp;&nbsp;SaHpiResourceIdT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ResourceId,<br/>
+&nbsp;SAHPI_IN&nbsp;&nbsp;&nbsp;&nbsp;SaHpiEventLogEntryIdT&nbsp;&nbsp;&nbsp;&nbsp;EntryId,<br/>
+&nbsp;SAHPI_OUT&nbsp;&nbsp;&nbsp;SaHpiEventLogEntryIdT&nbsp;&nbsp;&nbsp;&nbsp;*PrevEntryId,<br/>
+&nbsp;SAHPI_OUT&nbsp;&nbsp;&nbsp;SaHpiEventLogEntryIdT&nbsp;&nbsp;&nbsp;&nbsp;*NextEntryId,<br/>
+&nbsp;SAHPI_OUT&nbsp;&nbsp;&nbsp;SaHpiEventLogEntryT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*EventLogEntry,<br/>
+&nbsp;SAHPI_INOUT&nbsp;SaHpiRdrT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*Rdr,<br/>
+&nbsp;SAHPI_INOUT&nbsp;SaHpiRptEntryT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*RptEntry ); </p>
 <p> SaErrorT SAHPI_API saHpiEventLogClear (<br/>
-&nbsp;<wbr>SAHPI_IN&nbsp;<wbr>&nbsp;<wbr>SaHpiSessionIdT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SessionId,<br/>
-&nbsp;<wbr>SAHPI_IN&nbsp;<wbr>&nbsp;<wbr>SaHpiResourceIdT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>ResourceId );</dl>
+&nbsp;SAHPI_IN&nbsp;&nbsp;SaHpiSessionIdT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SessionId,<br/>
+&nbsp;SAHPI_IN&nbsp;&nbsp;SaHpiResourceIdT&nbsp;&nbsp;&nbsp;&nbsp;ResourceId );</dl>
 <h2>SEE ALSO</h2>
 <pre>
          hpi_shell

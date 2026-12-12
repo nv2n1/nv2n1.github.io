@@ -500,8 +500,7 @@ description: "XmToggleButton — The ToggleButton widget class"
 <dt><code>XmNindicatorOn</code></dt>
 <dd>Specifies that if a toggle indicator is to be drawn, it will be drawn to one side of the toggle text or pixmap, depending on the <code>XmNlayoutDirection</code> resource of the widget. The default value is <code>XmINDICATOR_FILL</code>. Toggles accept the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmINDICATOR_NONE</code></dt>
 <dd>No space is allocated for the indicator, and it is not displayed. Any shadows around the entire widget are switched when the toggle is selected or unselected.</dd>
 <dt><code>XmINDICATOR_BOX</code></dt>
@@ -524,8 +523,7 @@ description: "XmToggleButton — The ToggleButton widget class"
 <dt><code>XmNindicatorType</code></dt>
 <dd>Specifies if the indicator is a <code>1-of</code> or <code>N-of</code> indicator. For the <code>1-of</code> indicator, the value can be <code>XmONE_OF_MANY</code>, <code>XmONE_OF_MANY_ROUND</code>, or <code>XmONE_OF_MANY_DIAMOND</code>. For the <code>N-of</code> indicator, the value is <code>XmN_OF_MANY</code>. This value specifies only the visuals and does not enforce the behavior. When the ToggleButton is in a radio box, the default is <code>XmONE_OF_MANY</code>; otherwise, the default is <code>XmN_OF_MANY</code>. Legal values are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmONE_OF_MANY</code></dt>
 <dd>When the Display <code>XmNenableToggleVisual</code> resource is set, indicators are drawn with the same appearance as <code>XmONE_OF_MANY_ROUND</code>; otherwise, they appear the same as <code>XmONE_OF_MANY_DIAMOND</code>.</dd>
 <dt><code>XmN_OF_MANY</code></dt>
@@ -540,8 +538,7 @@ description: "XmToggleButton — The ToggleButton widget class"
 <dd>This resource is also used as the background color when all of the following conditions are met: the button is armed in a menu, the <code>XmNenableEtchedInMenu</code> resource is <code>True</code>, the <code>XmNindicatorOn</code> resource is <code>False</code>, and the <code>XmNfillOnSelect</code> resource is <code>True</code>.</dd>
 <dd>This resource can take the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmDEFAULT_SELECT_COLOR</code></dt>
 <dd>Is the same as the current dynamic default, which is a color between the background and the bottom shadow color.</dd>
 <dt><code>XmREVERSED_GROUND_COLORS</code></dt>

@@ -4,6 +4,7 @@ name: "usb_get_current_frame_number"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_get_current_frame_number/"
+description: "usb_get_current_frame_number - return current bus frame number"
 ---
 
 usb_get_current_frame_number - return current bus frame number
@@ -15,7 +16,7 @@ usb_get_current_frame_number - return current bus frame number
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>the device whose bus is being queried</dd></dl>
+<dl><dd>the device whose bus is being queried</dd></dl>
 
 <h2>Return</h2>
 

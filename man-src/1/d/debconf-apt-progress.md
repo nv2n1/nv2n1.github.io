@@ -16,30 +16,30 @@ debconf - apt - progress[--] command[args...] debconf - apt - progress-- config 
 <h2>DESCRIPTION</h2>
 <p> <code>debconf-apt-progress</code> installs packages using debconf to display a progress bar. The given <i>command</i> should be any command-line apt frontend; specifically, it must send progress information to the file descriptor selected by the <tt>&quot;APT::Status-Fd&quot;</tt> configuration option, and must keep the file descriptors nominated by the <tt>&quot;APT::Keep-Fds&quot;</tt> configuration option open when invoking debconf (directly or indirectly), as those file descriptors will be used for the debconf passthrough protocol. </p>
 <p> The arguments to the command you supply should generally include <code>-y</code> (for <code>apt-get</code> or <code>aptitude</code>) or similar to avoid the apt frontend prompting for input. <code>debconf-apt-progress</code> cannot do this itself because the appropriate argument may differ between apt frontends. </p>
-<p> The <code>&#8211;start</code>, <code>&#8211;stop</code>, <code>&#8211;from</code>, and <code>&#8211;to</code> options may be used to create a progress bar with multiple segments for different stages of installation, provided that the caller is a debconf confmodule. The caller may also interact with the progress bar itself using the debconf protocol if it so desires. </p>
-<p> debconf locks its config database when it starts up, which makes it unfortunately inconvenient to have one instance of debconf displaying the progress bar and another passing through questions from packages being installed. If you&#8217;re using a multiple-segment progress bar, you&#8217;ll need to eval the output of the <code>&#8211;config</code> option before starting the debconf frontend to work around this. See &#8220;EXAMPLES&#8221; in the EXAMPLES section below.</p>
+<p> The <code>--start</code>, <code>--stop</code>, <code>--from</code>, and <code>--to</code> options may be used to create a progress bar with multiple segments for different stages of installation, provided that the caller is a debconf confmodule. The caller may also interact with the progress bar itself using the debconf protocol if it so desires. </p>
+<p> debconf locks its config database when it starts up, which makes it unfortunately inconvenient to have one instance of debconf displaying the progress bar and another passing through questions from packages being installed. If you&#8217;re using a multiple-segment progress bar, you&#8217;ll need to eval the output of the <code>--config</code> option before starting the debconf frontend to work around this. See &#8220;EXAMPLES&#8221; in the EXAMPLES section below.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;config</code></dt>
+<dt><code>--config</code></dt>
 <dd> Print environment variables necessary to start up a progress bar frontend.</dd>
-<dt><code>&#8211;start</code></dt>
-<dd> Start up a progress bar, running from 0 to 100 by default. Use <code>&#8211;from</code> and <code>&#8211;to</code> to use other endpoints.</dd>
-<dt><code>&#8211;from</code> <i>waypoint</i></dt>
-<dd> If used with <code>&#8211;start</code>, make the progress bar begin at <i>waypoint</i> rather than 0. </dd>
-<p> Otherwise, install packages with their progress bar beginning at this &#8220;waypoint&#8221;. Must be used with <code>&#8211;to</code>.</p>
-<dt><code>&#8211;to</code> <i>waypoint</i></dt>
-<dd> If used with <code>&#8211;start</code>, make the progress bar end at <i>waypoint</i> rather than 100. </dd>
-<p> Otherwise, install packages with their progress bar ending at this &#8220;waypoint&#8221;. Must be used with <code>&#8211;from</code>.</p>
-<dt><code>&#8211;stop</code></dt>
+<dt><code>--start</code></dt>
+<dd> Start up a progress bar, running from 0 to 100 by default. Use <code>--from</code> and <code>--to</code> to use other endpoints.</dd>
+<dt><code>--from</code> <i>waypoint</i></dt>
+<dd> If used with <code>--start</code>, make the progress bar begin at <i>waypoint</i> rather than 0. </dd>
+<p> Otherwise, install packages with their progress bar beginning at this &#8220;waypoint&#8221;. Must be used with <code>--to</code>.</p>
+<dt><code>--to</code> <i>waypoint</i></dt>
+<dd> If used with <code>--start</code>, make the progress bar end at <i>waypoint</i> rather than 100. </dd>
+<p> Otherwise, install packages with their progress bar ending at this &#8220;waypoint&#8221;. Must be used with <code>--from</code>.</p>
+<dt><code>--stop</code></dt>
 <dd> Stop a running progress bar.</dd>
-<dt><code>&#8211;no-progress</code></dt>
+<dt><code>--no-progress</code></dt>
 <dd> Avoid starting, stopping, or stepping the progress bar. Progress messages from apt, media change events, and debconf questions will still be passed through to debconf.</dd>
-<dt><code>&#8211;dlwaypoint</code> <i>percentage</i></dt>
+<dt><code>--dlwaypoint</code> <i>percentage</i></dt>
 <dd> Specify what percent of the progress bar to use for downloading packages. The remainder will be used for installing packages. The default is to use 15% for downloading and the remaining 85% for installing.</dd>
-<dt><code>&#8211;logfile</code> <i>file</i></dt>
+<dt><code>--logfile</code> <i>file</i></dt>
 <dd> Send the normal output from apt to the given file.</dd>
-<dt><code>&#8211;logstderr</code></dt>
-<dd> Send the normal output from apt to stderr. If you supply neither <code>&#8211;logfile</code> nor <code>&#8211;logstderr</code>, the normal output from apt will be discarded.</dd>
+<dt><code>--logstderr</code></dt>
+<dd> Send the normal output from apt to stderr. If you supply neither <code>--logfile</code> nor <code>--logstderr</code>, the normal output from apt will be discarded.</dd>
 <dt><code>&#8212;</code></dt>
 <dd> Terminate options. Since you will normally need to give at least the <code>-y</code> argument to the command being run, you will usually need to use <code>&#8212;</code> to prevent that being interpreted as an option to <code>debconf-apt-progress</code> itself.</dd></dl>
 <h2>EXAMPLES</h2>

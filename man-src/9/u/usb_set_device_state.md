@@ -4,6 +4,7 @@ name: "usb_set_device_state"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_set_device_state/"
+description: "usb_set_device_state - change a device's current state (usbcore, hcds)"
 ---
 
 usb_set_device_state - change a device's current state (usbcore, hcds)
@@ -15,7 +16,7 @@ usb_set_device_state - change a device's current state (usbcore, hcds)
 <h2>Arguments</h2>
 
 <i>udev</i>
-<dl><dd></dd><dd>pointer to device whose state should be changed</dd></dl>
+<dl><dd>pointer to device whose state should be changed</dd></dl>
  
 
  <i>new_state</i>

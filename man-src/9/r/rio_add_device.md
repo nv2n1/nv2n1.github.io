@@ -13,8 +13,7 @@ description: "rio_add_device – Adds a RIO device to the device model"
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device</dd></dl>
+<dd>RIO device</dd></dl>
 <h2>Description</h2>
 <p>Adds the RIO device to the global device list and adds the RIO device to the RIO device list. Creates the generic sysfs nodes for an RIO device.</p>
 <h2>Author</h2>

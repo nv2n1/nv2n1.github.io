@@ -14,10 +14,10 @@ description: "pmdaMain, pmdaGetContext, pmdaSetResultCallBack, pmdaSetCheckCallB
  #include &lt;pcp/pmda.h&gt; </p>
 <p> cc &#8230; -lpcp_pmda -lpcp </p>
 <p> void pmdaMain(pmdaInterface *</code><i>dispatch</i>); </p>
-<p> void pmdaSetCheckCallBack(pmdaInterface *<i>dispatch</i>, pmdaCheckCallBack&nbsp;<wbr><i>callback</i>); </p>
-<p> void pmdaSetDoneCallBack(pmdaInterface *<i>dispatch</i>, pmdaDoneCallBack&nbsp;<wbr><i>callback</i>); </p>
-<p> void pmdaSetResultCallBack(pmdaInterface *<i>dispatch</i>, pmdaResultCallBack&nbsp;<wbr><i>callback</i>); </p>
-<p> void pmdaSetEndContextCallBack(pmdaInterface *<i>dispatch</i>, pmdaEndContextCallBack&nbsp;<wbr><i>callback</i>); </p>
+<p> void pmdaSetCheckCallBack(pmdaInterface *<i>dispatch</i>, pmdaCheckCallBack&nbsp;<i>callback</i>); </p>
+<p> void pmdaSetDoneCallBack(pmdaInterface *<i>dispatch</i>, pmdaDoneCallBack&nbsp;<i>callback</i>); </p>
+<p> void pmdaSetResultCallBack(pmdaInterface *<i>dispatch</i>, pmdaResultCallBack&nbsp;<i>callback</i>); </p>
+<p> void pmdaSetEndContextCallBack(pmdaInterface *<i>dispatch</i>, pmdaEndContextCallBack&nbsp;<i>callback</i>); </p>
 <p> int pmdaGetContext(void);</p>
 <h2>Description</h2>
 <p>For Performance Metric Domain Agents (<code><a href="/docs/linux/man/3-pmda/">PMDA</a></code>(3)) using the binary PDU protocols to communicate with <code><a href="/docs/linux/man/1-pmcd/">pmcd</a></code>(1), the routine <code>pmdaMain</code> provides a generic implementation of the PDU-driven main loop. <i>dispatch</i> describes how to process each incoming PDU. It is a vector of function pointers, one per request PDU type, as used in the DSO interface for a PMDA, namely: </p>

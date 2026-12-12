@@ -196,9 +196,8 @@ description: "perl5280delta – what is new for perl v5.28.0"
 <p> Note that these are (with rare exceptions) fine modules that you are encouraged to continue to use. Their disinclusion from core primarily hinges on their necessity to bootstrapping a fully functional, CPAN-capable Perl installation, not usually on concerns over their design.</p>
 <dl>
 <dt>B::Debug</dt>
-<dd>
-</dd><dt>Locale::Codes and its associated Country, Currency and Language modules</dt>
-<dd></dd></dl>
+<dt>Locale::Codes and its associated Country, Currency and Language modules</dt>
+</dl>
 <h2>Performance Enhancements</h2>
 <dl>
 <dt>&bull;</dt>
@@ -890,35 +889,35 @@ my $a = &#8220;ab\x{100}cde&quot;; my $b = &quot;fghij&quot;; my $c = &quot;\x{1
 <dd> <p> New probes </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>HAS_BUILTIN_ADD_OVERFLOW</dt>
-<dd>  </dd>
+
 <dt>HAS_BUILTIN_MUL_OVERFLOW</dt>
-<dd>  </dd>
+
 <dt>HAS_BUILTIN_SUB_OVERFLOW</dt>
-<dd>  </dd>
+
 <dt>HAS_THREAD_SAFE_NL_LANGINFO_L</dt>
-<dd>  </dd>
+
 <dt>HAS_LOCALECONV_L</dt>
-<dd>  </dd>
+
 <dt>HAS_MBRLEN</dt>
-<dd>  </dd>
+
 <dt>HAS_MBRTOWC</dt>
-<dd>  </dd>
+
 <dt>HAS_MEMRCHR</dt>
-<dd>  </dd>
+
 <dt>HAS_NANOSLEEP</dt>
-<dd>  </dd>
+
 <dt>HAS_STRNLEN</dt>
-<dd>  </dd>
+
 <dt>HAS_STRTOLD_L</dt>
-<dd>  </dd>
+
 <dt>I_WCHAR</dt>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h2>Testing</h2>
 <dl>
@@ -962,9 +961,9 @@ my $a = &#8220;ab\x{100}cde&quot;; my $b = &quot;fghij&quot;; my $c = &quot;\x{1
 <p> CRTL features can now be set by embedders before invoking Perl by using the <code>&quot;decc$feature_set&quot;</code> and <code>&quot;decc$feature_set_value&quot;</code> functions. Previously any attempt to set features after image initialization were ignored. </p>
  </dd>
 <dt>Windows</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Support for compiling perl on Windows using Microsoft Visual Studio 2017 (containing Visual C++ 14.1) has been added. </p>
@@ -977,7 +976,7 @@ my $a = &#8220;ab\x{100}cde&quot;; my $b = &quot;fghij&quot;; my $c = &quot;\x{1
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h2>Internal Changes</h2>
 <dl>

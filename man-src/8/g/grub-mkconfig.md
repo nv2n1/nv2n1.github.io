@@ -9,15 +9,15 @@ description: "grub-mkconfig – generate a GRUB configuration file"
 
 <p>grub-mkconfig &#8211; generate a GRUB configuration file</p>
 <h2>Synopsis</h2>
-<p><code>grub-mkconfig</code> [<i>,OPTION/</i>]</p>
+<p><code>grub-mkconfig</code> [<i>OPTION</i>]</p>
 <h2>Description</h2>
 <p>Generate a grub config file</p>
 <dl>
-<dt><code>-o</code>, <code>&#8211;output</code>=<i>,FILE/</i></dt>
+<dt><code>-o</code>, <code>--output</code>=<i>FILE</i></dt>
 <dd>output generated config to FILE [default=stdout]</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>print this message and exit</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print the version information and exit</dd></dl>
 <h2>Reporting Bugs</h2>
 <p>Report bugs to &lt;bug-grub [at] gnu.org&gt;.</p>

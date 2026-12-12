@@ -5,6 +5,7 @@ name: "papi_avail"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-papi_avail/"
+description: "papi_avail - papi_avail utility. file avail.c"
 ---
 
 papi_avail - papi_avail utility. 

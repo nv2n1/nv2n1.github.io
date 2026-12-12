@@ -4,6 +4,7 @@ name: "ncl_cssetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cssetr/"
+description: "CSSETR - Sets the value of an internal parameter of type REAL for the Cssgrid package."
 ---
 
 CSSETR - Sets the value of an internal parameter of type REAL for the Cssgrid package. 

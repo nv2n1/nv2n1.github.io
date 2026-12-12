@@ -28,8 +28,7 @@ description: "SDL_ActiveEvent – Application visibility event structure"
 <p> <code>SDL_ActiveEvent</code> is a member of the <i></i><code>SDL_Event</code> union and is used when an event of type <code>SDL_ACTIVEEVENT</code> is reported. </p>
 <p> When the mouse leaves or enters the window area a <code>SDL_APPMOUSEFOCUS</code> type activation event occurs, if the mouse entered the window then <code>gain</code> will be 1, otherwise <code>gain</code> will be 0. A <code>SDL_APPINPUTFOCUS</code> type activation event occurs when the application loses or gains keyboard focus. This usually occurs when another application is made active. Finally, a <code>SDL_APPACTIVE</code> type event occurs when the application is either minimised/iconified (<code>gain</code>=0) or restored. </p>
 <dl COMPACT>
-<dt>
-</dt><dd> <code>Note: </dd>
+<dd> <code>Note: </dd>
 <p> This event does not occur when an application window is first created.</dl>
 <p> </code></p>
 <h2>See Also</h2>

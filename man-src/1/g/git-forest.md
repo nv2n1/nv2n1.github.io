@@ -5,13 +5,14 @@ name: "git-forest"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-forest/"
+description: "git-forest — display the commit history forest"
 ---
 
 <dl>
 <dt>git-forest &#8212; display the commit history forest</dt>
-<dd></dd></dl>
+</dl>
 <h2>Syntax</h2>
-<p> <code>git-forest</code> [<code>-a</code>] [<code>&#8211;no-rebase</code>] [<code>&#8211;style=</code><i>number</i>] [<code>&#8211;sha</code>] [<code>&#8211;svdepth=</code><i>depth</i>] [<i>rev-list-options</i>] [<i>refspec</i>&#8230;]</p>
+<p> <code>git-forest</code> [<code>-a</code>] [<code>--no-rebase</code>] [<code>--style=</code><i>number</i>] [<code>--sha</code>] [<code>--svdepth=</code><i>depth</i>] [<i>rev-list-options</i>] [<i>refspec</i>&#8230;]</p>
 <h2>Description</h2>
 <p> git-forest is a command-line zero-lookahead git repository history visualizer with Unicode output with a bit of gitk resemblance.</p>
 <h3>Why another program?</h3>
@@ -22,19 +23,19 @@ url: "/docs/linux/man/1-git-forest/"
 <dl>
 <dt><code>-a</code></dt>
 <dd> Display author for each commit.</dd>
-<dt><code>&#8211;no-rebase</code></dt>
+<dt><code>--no-rebase</code></dt>
 <dd> Do not show the rebase pseudo-refs.</dd>
-<dt><code>&#8211;style=1</code></dt>
+<dt><code>--style=1</code></dt>
 <dd> Use single-line visuals (default).</dd>
-<dt><code>&#8211;style=2</code></dt>
+<dt><code>--style=2</code></dt>
 <dd> Use double-line visuals.</dd>
-<dt><code>&#8211;style=10</code></dt>
+<dt><code>--style=10</code></dt>
 <dd> Use specific rounded Unicode visuals for edges; glyphs might only be available with X11 terminals and appropriate fonts.</dd>
-<dt><code>&#8211;style=15</code></dt>
+<dt><code>--style=15</code></dt>
 <dd> Use single bold-line visuals. Not readily usable with VGA console fonts without special unimaps.</dd>
-<dt><code>&#8211;sha</code></dt>
+<dt><code>--sha</code></dt>
 <dd> Display (abbreviated) SHAs for each commit.</dd>
-<dt><code>&#8211;svdepth=</code><i>depth</i></dt>
+<dt><code>--svdepth=</code><i>depth</i></dt>
 <dd> This option controls the maximum length of merge subvines. It defaults to 2.</dd></dl>
 <p> All other options and arguments are passed down to git-log. Commonly useful options are &#8211;all and &#8211;topo-order.</p>
 <h2>Examples</h2>

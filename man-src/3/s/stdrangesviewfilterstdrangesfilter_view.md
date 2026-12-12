@@ -69,15 +69,15 @@ constexpr iterator(filter_view&amp; parent, iterator_t&lt;V&gt; current); </p>
 <p>&nbsp;std::ranges::filter_view::iterator::operator++ </p>
 <p>constexpr iterator&amp; operator++() </p>
 <p>Equivalent to </p>
-<p>&nbsp;<wbr>&nbsp;current_ = ranges::find_if(++current_, ranges::end(parent_-&gt;base_), ref(*parent_-&gt;pred_));<br/>
-&nbsp;<wbr>&nbsp;return *this; </p>
+<p>&nbsp;&nbsp;current_ = ranges::find_if(++current_, ranges::end(parent_-&gt;base_), ref(*parent_-&gt;pred_));<br/>
+&nbsp;&nbsp;return *this; </p>
 <p>&nbsp;std::ranges::filter_view::iterator::operator&#8211; </p>
 <p>constexpr iterator&amp; operator&#8211;() requires BidirectionalRange&lt;V&gt;; </p>
 <p>Equivalent to </p>
-<p>&nbsp;<wbr>&nbsp;do<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&#8211;current_;<br/>
-&nbsp;<wbr>&nbsp;while (!invoke(*parent_-&gt;pred_, *current_));<br/>
-&nbsp;<wbr>&nbsp;return *this; </p>
+<p>&nbsp;&nbsp;do<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&#8211;current_;<br/>
+&nbsp;&nbsp;while (!invoke(*parent_-&gt;pred_, *current_));<br/>
+&nbsp;&nbsp;return *this; </p>
 <p>Other members as expected of an iterator. </p>
 <p>&nbsp;std::ranges::filter_view::sentinel </p>
 <p>template&lt;class V, class Pred&gt;<br/>
@@ -117,4 +117,4 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;0 4 16</p>
+<p>&nbsp;&nbsp;0 4 16</p>

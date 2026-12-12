@@ -28,8 +28,7 @@ description: "pnmcomp – composite (overlay) two portable anymap files together
 <dt><code>-invert</code></dt>
 <dd> This option inverts the sense of the values in the alpha mask, which effectively switches the roles of the overlay image and the underlying image in places where the two intersect.</dd>
 <dt><code>-xoff </code><i>X</i></dt>
-<dd>
-</dd><dt><code>-yoff </code><i>Y</i></dt>
+<dt><code>-yoff </code><i>Y</i></dt>
 <dd> These options position the overlay image with respect to the underlying image. <i>X</i> and <i>Y</i> are the horizontal and vertical displacements of the top left corner of the overlay image from the top left corner of the underlying image, in pixels. A positive value means right or down; a negative value means left or up. The overlay need not fit entirely (or at all) on the underlying image. <code>pnmcomp</code> uses only the parts that lie over the underlying image.</dd>
 <dt><code>-align=</code>[<code>left</code>,<code>center</code>,<code>right</code>]</dt>
 <dd> This option is an alternative to <code>-xoff</code>, in the style of HTML. It selects the horizontal position of the overlay image so that it is flush left, centered, or flush right on the underlying image.</dd>

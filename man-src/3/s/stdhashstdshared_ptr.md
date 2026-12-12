@@ -4,6 +4,7 @@ name: "stdhashstdshared_ptr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdhashstdshared_ptr/"
+description: "std::hash(std::shared_ptr) - std::hash(std::shared_ptr)"
 ---
 
 std::hash(std::shared_ptr) - std::hash(std::shared_ptr)
@@ -24,5 +25,5 @@ std::hash&lt;std::shared_ptr&lt;T&gt;&gt;()(p) == std::hash&lt;typename std::sha
 <h2>See also</h2>
 
 hash hash function object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

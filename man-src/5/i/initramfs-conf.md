@@ -52,7 +52,7 @@ description: "initramfs.conf – configuration file for mkinitramfs"
 <h2>Files</h2>
 <dl>
 <dt><i>/etc/initramfs-tools/initramfs.conf</i></dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p>The initramfs-tools are written by Maximilian Attems &lt;maks [at] debian.org&gt;, Jeff Bailey &lt;jbailey [at] raspberryginger.com&gt; and numerous others. Loosely based on mkinitrd.conf by Herbert Xu.</p>
 <h2>See Also</h2>

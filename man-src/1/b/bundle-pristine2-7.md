@@ -16,6 +16,6 @@ description: "bundle-pristine – Restores installed gems to their pristine cond
 <p> Note: the Bundler gem cannot be restored to its original state with <code>pristine</code>. One also cannot use <code>bundle pristine</code> on gems with a &#8216;path&#8217; option in the Gemfile, because bundler has no original copy it can restore from. </p>
 <p> When is it practical to use <code>bundle pristine</code>? </p>
 <p> It comes in handy when a developer is debugging a gem. <code>bundle pristine</code> is a great way to get rid of experimental changes to a gem that one may not want. </p>
-<p> Why use <code>bundle pristine</code> over <code>gem pristine &#8211;all</code>? </p>
-<p> Both commands are very similar. For context: <code>bundle pristine</code>, without arguments, cleans all gems from the lockfile. Meanwhile, <code>gem pristine &#8211;all</code> cleans all installed gems for that Ruby version. </p>
-<p> If a developer forgets which gems in their project they might have been debugging, the Rubygems <code>gem pristine [GEMNAME]</code> command may be inconvenient. One can avoid waiting for <code>gem pristine &#8211;all</code>, and instead run <code>bundle pristine</code>.</p>
+<p> Why use <code>bundle pristine</code> over <code>gem pristine --all</code>? </p>
+<p> Both commands are very similar. For context: <code>bundle pristine</code>, without arguments, cleans all gems from the lockfile. Meanwhile, <code>gem pristine --all</code> cleans all installed gems for that Ruby version. </p>
+<p> If a developer forgets which gems in their project they might have been debugging, the Rubygems <code>gem pristine [GEMNAME]</code> command may be inconvenient. One can avoid waiting for <code>gem pristine --all</code>, and instead run <code>bundle pristine</code>.</p>

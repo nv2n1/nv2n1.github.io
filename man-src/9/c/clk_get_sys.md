@@ -13,8 +13,7 @@ description: "clk_get_sys – get a clock based upon the device name"
 <h2>Arguments</h2>
 <p><i>dev_id</i></p>
 <dl>
-<dd>
-</dd><dd>device name</dd></dl>
+<dd>device name</dd></dl>
 <p> <i>con_id</i></p>
 <dl>
 <dd>connection ID</dd></dl>

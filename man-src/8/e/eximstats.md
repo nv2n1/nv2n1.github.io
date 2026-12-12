@@ -81,8 +81,7 @@ description: "eximstats – generates statistics from Exim mainlog or syslog fil
  eximstats -merge report.*.txt &gt; weekly_report.txt
  eximstats -merge -html report.*.txt &gt; weekly_report.html</pre>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>You can merge text or html reports and output the results as text or html.</dd>
 <dt>&bull;</dt>
@@ -93,19 +92,16 @@ description: "eximstats – generates statistics from Exim mainlog or syslog fil
 <dd>The order of items in the top <i>n</i> lists may vary when the data volumes round to the same value.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>-charts</code></dt>
 <dd>Create graphical charts to be displayed in HTML output. Only valid in combination with <i>-html</i>. </dd>
 <p> This requires the following modules which can be obtained from <a rel="nofollow" href="http://www.cpan.org/modules/01modules.index.html">http://www.cpan.org/modules/01modules.index.html</a></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>GD</dt>
-<dd>
-</dd><dt>GDTextUtil</dt>
-<dd>
-</dd><dt>GDGraph</dt>
-<dd></dd></dl>
+<dt>GDTextUtil</dt>
+<dt>GDGraph</dt>
+</dl>
 </dl>
 <dl>
 <dd>To install these, download and unpack them, then use the normal perl installation procedure: </dd>

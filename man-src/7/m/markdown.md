@@ -70,7 +70,7 @@ description: "Markdown – The Markdown text formatting syntax"
 <p> The implication of the Qq one or more consecutive lines of text rule is that Markdown supports Qq hard-wrapped Dtext paragraphs. This differs significantly from most other text-to-HTML formatters (including Movable Type&#8217;s Qq Convert Line Breaks option) which translate every line break character in a paragraph into a `&lt;br /&gt;` tag. </p>
 <p> When you *do* want to insert a `&lt;br /&gt;` break tag using Markdown, you end a line with two or more spaces, then type return. </p>
 <p> Yes, this takes a tad more effort to create a `&lt;br /&gt;`, but a simplistic &quot;every line break is a `&lt;br /&gt;`&quot; rule wouldn&#8217;t work for Markdown. Markdown&#8217;s email-style Sx blockquoting<br/>
-&nbsp;<wbr>and multi-paragraph Sx list items work best &#8212; and look better &#8212; when you format them with hard breaks.</p>
+&nbsp;and multi-paragraph Sx list items work best &#8212; and look better &#8212; when you format them with hard breaks.</p>
 <h3>Headers</h3>
 <p>supports two styles of headers, <i>Setext</i> and <i>atx</i> </p>
 <p> Setext-style headers are `underlined&#8217; using equal signs (for first-level headers) and dashes (for second-level headers). For example: </p>
@@ -523,8 +523,8 @@ description: "Markdown – The Markdown text formatting syntax"
 <h2>Miscellaneous</h2>
 <h3>Automatic Links</h3>
 <p>supports a shortcut style for creating Qq automatic links for URLs and email addresses: simply surround the URL or email address with angle brackets. What this means is that if you want to<br/>
-&nbsp;<wbr>show the actual text of a URL or email address, and also have it be<br/>
-&nbsp;<wbr>&nbsp;<wbr>a clickable link, you can do this: </p>
+&nbsp;show the actual text of a URL or email address, and also have it be<br/>
+&nbsp;&nbsp;a clickable link, you can do this: </p>
 <blockquote>
 <pre> &lt;<a rel="nofollow" href="http://example.com/">http://example.com/</a>&gt;</pre>
 </blockquote>
@@ -553,8 +553,7 @@ description: "Markdown – The Markdown text formatting syntax"
 <p> provides backslash escapes for the following characters:</p>
 <dl>
 <dt><code>backslash</code></dt>
-<dd>
-</dd><dt><code>`</code></dt>
+<dt><code>`</code></dt>
 <dd>backtick</dd>
 <dt><code>*</code></dt>
 <dd>asterisk</dd>
@@ -569,7 +568,7 @@ description: "Markdown – The Markdown text formatting syntax"
 <dd>hash mark</dd>
 <dt><code>+</code></dt>
 <dd>plus sign</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd>minus sign (hyphen)</dd>
 <dt><code>.</code></dt>
 <dd>dot</dd>

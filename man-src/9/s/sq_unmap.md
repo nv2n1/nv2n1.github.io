@@ -13,8 +13,7 @@ description: "sq_unmap – Unmap a Store Queue allocation"
 <h2>Arguments</h2>
 <p><i>vaddr</i></p>
 <dl>
-<dd>
-</dd><dd>Pre-allocated Store Queue mapping.</dd></dl>
+<dd>Pre-allocated Store Queue mapping.</dd></dl>
 <h2>Description</h2>
 <p>Unmaps the store queue allocation <i>map</i> that was previously created by <code>sq_remap</code>. Also frees up the pte that was previously inserted into the kernel page table and discards the UTLB translation.</p>
 <h2>Author</h2>

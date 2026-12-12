@@ -13,7 +13,7 @@ description: "modesetting – video driver for framebuffer device"
 <code> Identifier &#34;</code><i>devname</i><code>&#34;</code>
 <code> Driver &#34;modesetting&#34;</code>
 <code> BusID &#34;pci:</code><i>bus</i><code>:</code><i>dev</i><code>:</code><i>func</i><code>&#34;</code>
-&nbsp;<wbr>&nbsp;...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>modesetting</code> is an Xorg driver for KMS devices. This driver supports TrueColor visuals at framebuffer depths of 15, 16, 24, and 30. RandR 1.2 is supported for multi-head configurations. Acceleration is available through glamor for devices supporting at least OpenGL ES 2.0 or OpenGL 2.1. If glamor is not enabled, a shadow framebuffer is configured based on the KMS drivers&#8217; preference (unless the framebuffer is 24 bits per pixel, in which case the shadow framebuffer is always used).</p>
@@ -47,7 +47,7 @@ description: "modesetting – video driver for framebuffer device"
  For example: <code>Option &#34;ZaphodHeads&#34; &#34;LVDS,VGA-0&#34;</code> will assign xrandr outputs LVDS and VGA-0 to this instance of the driver.</dd>
 <dt><code>Option &#34;UseGammaLUT&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
 <dd>Enable or disable use of the GAMMA_LUT property, when available. When enabled, this option allows the driver to use gamma ramps with more entries, if supported by the kernel. By default, GAMMA_LUT will be used for kms drivers which are known to be safe for use of GAMMA_LUT.</dd>
-<dt></dt></dl>
+</dl>
 <h2>See Also</h2>
 <dd><a href="/docs/linux/man/1-xorg/">Xorg</a>(1), <a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a>(5), <a href="/docs/linux/man/1-xserver/">Xserver</a>(1), <a href="/docs/linux/man/7-x/">X</a>(7)</dd>
 <h2>Authors</h2>

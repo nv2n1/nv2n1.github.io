@@ -13,8 +13,7 @@ description: "unregister_netdevice_queue – remove device from the kernel"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device</dd></dl>
+<dd>device</dd></dl>
 <p> <i>head</i></p>
 <dl>
 <dd>list</dd></dl>

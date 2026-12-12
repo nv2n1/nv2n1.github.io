@@ -45,21 +45,21 @@ description: "catan, catanf, catanl – complex arc tangents"
 <p> /* Link with &quot;-lm&quot; */ </p>
 <p> #include &lt;complex.h&gt; #include &lt;stdlib.h&gt; #include &lt;unistd.h&gt; #include &lt;stdio.h&gt; </p>
 <p> int main(int argc, char *argv[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;double complex z, c, f;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;double complex i&nbsp;=&nbsp;I; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(argc&nbsp;!=&nbsp;3)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;&lt;real&gt;&nbsp;&lt;imag&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;double complex z, c, f;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;double complex i&nbsp;=&nbsp;I; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;!=&nbsp;3)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;&lt;real&gt;&nbsp;&lt;imag&gt;
 &quot;, argv[0]);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;z&nbsp;=&nbsp;atof(argv[1])&nbsp;+&nbsp;atof(argv[2])&nbsp;*&nbsp;I; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;c&nbsp;=&nbsp;catan(z);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;catan()&nbsp;=&nbsp;%6.3f&nbsp;%6.3f*i
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;z&nbsp;=&nbsp;atof(argv[1])&nbsp;+&nbsp;atof(argv[2])&nbsp;*&nbsp;I; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;c&nbsp;=&nbsp;catan(z);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;catan()&nbsp;=&nbsp;%6.3f&nbsp;%6.3f*i
 &quot;, creal(c), cimag(c)); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;f&nbsp;=&nbsp;(clog(1&nbsp;+&nbsp;i&nbsp;*&nbsp;z)&nbsp;&#8211; clog(1 &#8211; i&nbsp;*&nbsp;z))&nbsp;/&nbsp;(2&nbsp;*&nbsp;i);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;formula&nbsp;=&nbsp;%6.3f&nbsp;%6.3f*i
+<p>&nbsp;&nbsp;&nbsp;&nbsp;f&nbsp;=&nbsp;(clog(1&nbsp;+&nbsp;i&nbsp;*&nbsp;z)&nbsp;&#8211; clog(1 &#8211; i&nbsp;*&nbsp;z))&nbsp;/&nbsp;(2&nbsp;*&nbsp;i);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;formula&nbsp;=&nbsp;%6.3f&nbsp;%6.3f*i
 &quot;, creal(f2), cimag(f2)); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-ccos/">ccos</a></code>(3), <code><a href="/docs/linux/man/3-clog/">clog</a></code>(3), <code><a href="/docs/linux/man/3-ctan/">ctan</a></code>(3), <code><a href="/docs/linux/man/7-complex/">complex</a></code>(7)</p>
 <h2>COLOPHON</h2>

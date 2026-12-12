@@ -29,8 +29,7 @@ description: "ffmpegthumbnailer – fast and lightweight video thumbnailer"
 <dd> : time to seek to (percentage or absolute time hh:mm:ss) (default: 10%)</dd>
 <dt><code>-a</code></dt>
 <dd> : ignore aspect ratio and generate square thumbnail</dd>
-<dt>
-</dt><dd> <code>-f</code> : create a movie strip overlay</dd>
+<dd> <code>-f</code> : create a movie strip overlay</dd>
 <dt><code>-h</code></dt>
 <dd> : display this help</dd></dl>
 <h2>AUTHOR</h2>

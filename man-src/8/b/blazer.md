@@ -21,8 +21,7 @@ description: "blazer_ser, blazer_usb – Driver for Megatec/Q1 protocol serial/U
 <dt>default.battery.voltage.low = <i>value</i></dt>
 <dd>Minimum battery voltage just before the UPS automatically shuts down. If you want the driver to report a guesstimated <code>battery.charge</code>, you need to specify this (see <code>BATTERY CHARGE</code>). </dd>
 <dt>default.battery.voltage.nominal = <i>value</i></dt>
-<dd>
-</dd><dt>override.battery.voltage.nominal = <i>value</i></dt>
+<dt>override.battery.voltage.nominal = <i>value</i></dt>
 <dd>Some devices show a wrong nominal battery voltage (or none at all), so you may need to override or set a default value. </dd>
 <dt>override.battery.packs = <i>value</i></dt>
 <dd>Some devices report a part of the total battery voltage. For instance, if <code>battery.voltage.nominal</code> is 24 V, but it reports a <code>battery.voltage</code> of around 2 V, the number of <code>battery.packs</code> to correct this reading would be 12. The driver will attempt to detect this automatically, but if this fails somehow, you may want to override this value. </dd>
@@ -36,7 +35,7 @@ description: "blazer_ser, blazer_usb – Driver for Megatec/Q1 protocol serial/U
 <dd>Some UPSes will lock up if you attempt to read vendor information from them. Setting this flag will make the driver skip this step. </dd>
 <dt>runtimecal = <i>value,value,value,value</i></dt>
 <dd>Parameter used in the (optional) runtime estimation. This takes two runtimes at different loads. Typically, this uses the runtime at full load and the runtime at half load. For instance, if your UPS has a rated runtime of 240 seconds at full load and 720 seconds at half load, you would enter </dd>
-<p>&nbsp;<wbr><code>runtimecal&nbsp;<wbr>=&nbsp;<wbr>270,100,720,50</code> </p>
+<p>&nbsp;<code>runtimecal&nbsp;=&nbsp;270,100,720,50</code> </p>
 <p> The first load should always be higher than the second. If you have values available for loads other than 100 and 50 % respectively, you can use those too, but keep them spaced apart as far as reasonably possible. Just don&#8217;t get too close to no load (prediction of runtime depends more on idle load for the battery then). </p>
 <dt>chargetime = <i>value</i></dt>
 <dd>The time needed to fully recharge the battery after being fully discharged. If not specified, the driver defaults to 43200 seconds (12 hours). Only used if <code>runtimecal</code> is also specified. </dd>
@@ -51,19 +50,15 @@ description: "blazer_ser, blazer_usb – Driver for Megatec/Q1 protocol serial/U
 <h2>Usb Interface Only</h2>
 <dl>
 <dt>vendorid = <i>regex</i></dt>
-<dd>
-</dd><dt>productid = <i>regex</i></dt>
-<dd>
-</dd><dt>vendor = <i>regex</i></dt>
-<dd>
-</dd><dt>product = <i>regex</i></dt>
-<dd>
-</dd><dt>serial = <i>regex</i></dt>
+<dt>productid = <i>regex</i></dt>
+<dt>vendor = <i>regex</i></dt>
+<dt>product = <i>regex</i></dt>
+<dt>serial = <i>regex</i></dt>
 <dd>Select a specific UPS, in case there is more than one connected via USB. Each option specifies an extended regular expression (see <code><a href="/docs/linux/man/7-regex/">regex</a>(7)</code>) that must match the UPS&#8217;s entire vendor/product/serial string (minus any surrounding whitespace), or the whole 4-digit hexadecimal code for vendorid and productid. Try <code>-DD</code> for finding out the strings to match. </dd>
 <p> Examples: </p>
-<p>&nbsp;<wbr><code>-x vendor=&quot;Foo.Corporation.*&quot;</code> </p>
-<p>&nbsp;<wbr><code>-x vendorid=051d</code>&nbsp;<wbr>(APC) </p>
-<p>&nbsp;<wbr><code>-x product=&quot;.*(Smart|Back)-?UPS.*&quot;</code> </p>
+<p>&nbsp;<code>-x vendor=&quot;Foo.Corporation.*&quot;</code> </p>
+<p>&nbsp;<code>-x vendorid=051d</code>&nbsp;(APC) </p>
+<p>&nbsp;<code>-x product=&quot;.*(Smart|Back)-?UPS.*&quot;</code> </p>
 <dt>bus = <i>regex</i></dt>
 <dd>Select a UPS on a specific USB bus or group of busses. The argument is a regular expression that must match the bus name where the UPS is connected (e.g. bus=&quot;002&quot;, bus=&quot;00[2-3]&quot;). </dd>
 <dt>subdriver = <i>string</i></dt>

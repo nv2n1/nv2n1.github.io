@@ -4,6 +4,7 @@ name: "std__detail_equal_helper"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std__detail_equal_helper/"
+description: "std::__detail::_Equal_helper< _Key, _Value, _ExtractKey, _Equal, _HashCodeType, __cache_hash_code > -"
 ---
 
 std::__detail::_Equal_helper&lt; _Key, _Value, _ExtractKey, _Equal, _HashCodeType, __cache_hash_code &gt; -

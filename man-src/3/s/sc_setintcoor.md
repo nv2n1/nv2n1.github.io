@@ -57,7 +57,7 @@ description: "sc::SetIntCoor –"
  )
  &lt;<code>BendSimpleCo</code>&gt;:( atoms = [ 1 2 3 ] )
  ]</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Constructor &amp; Destructor Documentation</h2>
 <h3>sc::SetIntCoor::SetIntCoor (const <code>Ref</code>&lt; <code>KeyVal</code> &gt; &amp;)</h3>
 <p>The <code>KeyVal</code> constructor. .IP &quot;generator&quot; 1c A <code>IntCoorGen</code> object that will be used to generate the internal coordinates. </p>

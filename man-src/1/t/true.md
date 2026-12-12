@@ -10,14 +10,14 @@ description: "true – do nothing, successfully"
 
 <p> true &#8211; do nothing, successfully </p>
 <h2>SYNOPSIS</h2>
-<p> <code>true</code> [<i>,ignored command line arguments/</i>]<br/>
- <code>true</code> <i>,OPTION/</i></p>
+<p> <code>true</code> [<i>ignored command line arguments</i>]<br/>
+ <code>true</code> <i>OPTION</i></p>
 <h2>DESCRIPTION</h2>
 <p> Exit with a status code indicating success.</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> NOTE: your shell may have its own version of true, which usually supersedes the version described here. Please refer to your shell&#8217;s documentation for details about the options it supports.</p>
 <h2>AUTHOR</h2>

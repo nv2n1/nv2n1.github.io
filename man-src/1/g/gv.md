@@ -88,16 +88,15 @@ description: "gv – Postscript and PDF viewer"
 <dd> do not fit the size of the window to the size of the page</dd>
 <dt> <code>-geometry</code> [&lt;width&gt;][x&lt;height&gt;][{+-}&lt;xoffset&gt;{+-}&lt;yoffset&gt;]</dt>
 <dt>[-]-ad=FILE</dt>
-<dd>
-</dd><dd>read and use additional resources from FILE</dd>
+<dd>read and use additional resources from FILE</dd>
 <dt>[-]-style=FILE</dt>
-<dd> read and use additional resources from FILE. These resources have lower priority than those provided on the context of <code>&#8211;ad</code></dd>
+<dd> read and use additional resources from FILE. These resources have lower priority than those provided on the context of <code>--ad</code></dd>
 <dt>[-]-password=PASSWORD</dt>
 <dd> Sets the password for opening encrypted PDF files</dd>
 <dt>[-]-spartan</dt>
-<dd> shortcut for <code>&#8211;style</code>=<i>gv_spartan</i>.dat</dd>
+<dd> shortcut for <code>--style</code>=<i>gv_spartan</i>.dat</dd>
 <dt>[-]-widgetless</dt>
-<dd> shortcut for <code>&#8211;style</code>=<i>gv_widgetless</i>.dat</dd>
+<dd> shortcut for <code>--style</code>=<i>gv_widgetless</i>.dat</dd>
 <dt>[-]-fullscreen</dt>
 <dd> start in fullscreen mode (needs support from WM)</dd>
 <dt>[-]-presentation</dt>
@@ -107,6 +106,5 @@ description: "gv – Postscript and PDF viewer"
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>gv</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>gv</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info gv</code></dd></dl>
+<dd> <code>info gv</code></dd></dl>
 <p> should give you access to the complete manual. </p>

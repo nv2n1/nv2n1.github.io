@@ -13,8 +13,7 @@ description: "trace_block_split – split a single bio struct into two bio struc
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>queue containing the bio</dd></dl>
+<dd>queue containing the bio</dd></dl>
 <p> <i>bio</i></p>
 <dl>
 <dd>block operation being split</dd></dl>

@@ -19,8 +19,7 @@ mongoc_bulk_operation_update_one (mongoc_bulk_operation_t *bulk,
 <p> This function queues an update as part of a bulk operation. It will only modify a single document on the MongoDB server. This function does not execute the operation. To execute the entirety of the bulk operation call <code><a href="/docs/linux/man/3-mongoc_bulk_operation_execute/">mongoc_bulk_operation_execute</a>(3)</code> \&amp;. </p>
 <p> <code>NOTE</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> <code>document</code> </dd>
+<dd> <code>document</code> </dd>
 <p> <code>must only</code> contain fields whose key starts with <code>$</code> \&amp;. See the update document specification for more details.</dl>
 <h2>Parameters</h2>
 <dl COMPACT>

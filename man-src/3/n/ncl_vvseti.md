@@ -4,6 +4,7 @@ name: "ncl_vvseti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_vvseti/"
+description: "VVSETI - Sets the value of a Vectors parameter of type INTEGER."
 ---
 
 VVSETI - Sets the value of a Vectors parameter of type INTEGER.

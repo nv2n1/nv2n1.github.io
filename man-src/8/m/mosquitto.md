@@ -10,21 +10,21 @@ description: "mosquitto – an MQTT broker"
 <p>mosquitto &#8211; an MQTT broker</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>mosquitto</code> [-c&nbsp;<wbr><i>config file</i>] [-d | &#8211;daemon] [-p&nbsp;<wbr><i>port number</i>] [-v]</dt></dl>
+<dt> <code>mosquitto</code> [-c&nbsp;<i>config file</i>] [-d | &#8211;daemon] [-p&nbsp;<i>port number</i>] [-v]</dt></dl>
 <h2>Description</h2>
 <p><code>mosquitto</code></p>
 <dd>is a broker for the MQTT protocol version 3.1.</dd>
 <h2>Options</h2>
-<p><code>-c</code>, <code>&#8211;config-file</code></p>
+<p><code>-c</code>, <code>--config-file</code></p>
 <dl>
 <dd>Load configuration from a file. If not given, the default values as described in <code><a href="/docs/linux/man/5-mosquitto-conf/">mosquitto.conf</a></code>(5) are used.</dd></dl>
-<p> <code>-d</code>, <code>&#8211;daemon</code></p>
+<p> <code>-d</code>, <code>--daemon</code></p>
 <dl>
 <dd>Run <code>mosquitto</code> in the background as a daemon. All other behaviour remains the same.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;port</code></p>
+<p> <code>-p</code>, <code>--port</code></p>
 <dl>
 <dd>Listen on the port specified instead of the default 1883. This acts in addition to the port setting in the config file. May be specified multiple times to open multiple sockets listening on different ports. This socket will be bound to all network interfaces.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;verbose</code></p>
+<p> <code>-v</code>, <code>--verbose</code></p>
 <dl>
 <dd>Use verbose logging. This is equivalent to setting <code>log_type</code> to <code>all</code> in the configuration file. This overrides and logging options given in the configuration file.</dd></dl>
 <h2>Configuration</h2>

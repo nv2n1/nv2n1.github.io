@@ -43,7 +43,7 @@ description: "gpsd_json – gpsd request/response protol"
 <td> tag </td>
 <td> No </td>
 <td> string </td>
-<td> Type tag associated with this GPS sentence; from an NMEA <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>device this is just the NMEA sentence type.
+<td> Type tag associated with this GPS sentence; from an NMEA <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>device this is just the NMEA sentence type.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -64,8 +64,8 @@ description: "gpsd_json – gpsd request/response protol"
 <td> time </td>
 <td> No </td>
 <td> string </td>
-<td> Time/date stamp in ISO8601 format, UTC. May have a <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>fractional part of up to .001sec precision. May be absent if mode 
-<p>&nbsp;<wbr>&nbsp;<wbr>is not 2 or 3.
+<td> Time/date stamp in ISO8601 format, UTC. May have a <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fractional part of up to .001sec precision. May be absent if mode 
+<p>&nbsp;&nbsp;is not 2 or 3.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -73,7 +73,7 @@ description: "gpsd_json – gpsd request/response protol"
 <td> No </td>
 <td> numeric </td>
 <td> Estimated timestamp error (%f, seconds, 95% confidence).<br/>
-&nbsp;<wbr>&nbsp;<wbr>Present if time is present.
+&nbsp;&nbsp;Present if time is present.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -81,7 +81,7 @@ description: "gpsd_json – gpsd request/response protol"
 <td> No </td>
 <td> numeric </td>
 <td> Latitude in degrees: +/- signifies North/South. Present<br/>
-&nbsp;<wbr>&nbsp;<wbr>when mode is 2 or 3.
+&nbsp;&nbsp;when mode is 2 or 3.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -89,7 +89,7 @@ description: "gpsd_json – gpsd request/response protol"
 <td> No </td>
 <td> numeric </td>
 <td> Longitude in degrees: +/- signifies East/West. Present<br/>
-&nbsp;<wbr>&nbsp;<wbr>when mode is 2 or 3.
+&nbsp;&nbsp;when mode is 2 or 3.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -104,8 +104,8 @@ description: "gpsd_json – gpsd request/response protol"
 <td> No </td>
 <td> numeric </td>
 <td> Longitude error estimate in meters, 95% confidence. Present<br/>
-&nbsp;<wbr>&nbsp;<wbr>if mode is 2 or 3 and DOPs can be calculated from the satellite&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>view.
+&nbsp;&nbsp;if mode is 2 or 3 and DOPs can be calculated from the satellite&nbsp;<br/>
+&nbsp;&nbsp;view.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -113,8 +113,8 @@ description: "gpsd_json – gpsd request/response protol"
 <td> No </td>
 <td> numeric </td>
 <td> Latitude error estimate in meters, 95% confidence. Present<br/>
-&nbsp;<wbr>&nbsp;<wbr>if mode is 2 or 3 and DOPs can be calculated from the satellite&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>view.
+&nbsp;&nbsp;if mode is 2 or 3 and DOPs can be calculated from the satellite&nbsp;<br/>
+&nbsp;&nbsp;view.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -122,8 +122,8 @@ description: "gpsd_json – gpsd request/response protol"
 <td> No </td>
 <td> numeric </td>
 <td> Estimated vertical error in meters, 95% confidence. Present<br/>
-&nbsp;<wbr>&nbsp;<wbr>if mode is 3 and DOPs can be calculated from the satellite&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>view.
+&nbsp;&nbsp;if mode is 3 and DOPs can be calculated from the satellite&nbsp;<br/>
+&nbsp;&nbsp;view.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -144,7 +144,7 @@ description: "gpsd_json – gpsd request/response protol"
 <td> climb </td>
 <td> No </td>
 <td> numeric </td>
-<td> Climb (positive) or sink (negative) rate, meters per <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>second.</p>
+<td> Climb (positive) or sink (negative) rate, meters per <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>second.</p>
 </td>
 </tr>
 <tr VALIGN=top>
@@ -203,7 +203,7 @@ description: "gpsd_json – gpsd request/response protol"
 <td> tag </td>
 <td> No </td>
 <td> string </td>
-<td> Type tag associated with this GPS sentence; from an NMEA <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>device this is just the NMEA sentence type.
+<td> Type tag associated with this GPS sentence; from an NMEA <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>device this is just the NMEA sentence type.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -217,63 +217,63 @@ description: "gpsd_json – gpsd request/response protol"
 <td> time </td>
 <td> No </td>
 <td> numeric </td>
-<td> Time/date stamp in ISO8601 format, UTC. May have a <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>fractional part of up to .001sec precision.
+<td> Time/date stamp in ISO8601 format, UTC. May have a <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fractional part of up to .001sec precision.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> xdop </td>
 <td> No </td>
 <td> numeric </td>
-<td> Longitudinal dilution of precision, a dimensionless <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>factor which should be multiplied by a base UERE to get an<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>error estimate.
+<td> Longitudinal dilution of precision, a dimensionless <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>factor which should be multiplied by a base UERE to get an<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>error estimate.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> ydop </td>
 <td> No </td>
 <td> numeric </td>
-<td> Latitudinal dilution of precision, a dimensionless <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>factor which should be multiplied by a base UERE to get an<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>error estimate.
+<td> Latitudinal dilution of precision, a dimensionless <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>factor which should be multiplied by a base UERE to get an<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>error estimate.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> vdop </td>
 <td> No </td>
 <td> numeric </td>
-<td> Altitude dilution of precision, a dimensionless <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>factor which should be multiplied by a base UERE to get an<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>error estimate.
+<td> Altitude dilution of precision, a dimensionless <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>factor which should be multiplied by a base UERE to get an<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>error estimate.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> tdop </td>
 <td> No </td>
 <td> numeric </td>
-<td> Time dilution of precision, a dimensionless <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>factor which should be multiplied by a base UERE to get an<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>error estimate.
+<td> Time dilution of precision, a dimensionless <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>factor which should be multiplied by a base UERE to get an<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>error estimate.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> hdop </td>
 <td> No </td>
 <td> numeric </td>
-<td> Horizontal dilution of precision, a dimensionless <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>factor which should be multiplied by a base UERE to get a<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>circular error estimate.
+<td> Horizontal dilution of precision, a dimensionless <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>factor which should be multiplied by a base UERE to get a<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>circular error estimate.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> pdop </td>
 <td> No </td>
 <td> numeric </td>
-<td> Spherical dilution of precision, a dimensionless <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>factor which should be multiplied by a base UERE to get an<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>error estimate.
+<td> Spherical dilution of precision, a dimensionless <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>factor which should be multiplied by a base UERE to get an<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>error estimate.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> gdop </td>
 <td> No </td>
 <td> numeric </td>
-<td> Hyperspherical dilution of precision, a dimensionless <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>factor which should be multiplied by a base UERE to get an<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>error estimate.
+<td> Hyperspherical dilution of precision, a dimensionless <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>factor which should be multiplied by a base UERE to get an<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>error estimate.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -299,7 +299,7 @@ description: "gpsd_json – gpsd request/response protol"
 <td> PRN </td>
 <td> Yes </td>
 <td> numeric </td>
-<td> PRN ID of the satellite. 1-63 are GNSS satellites, <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>64-96 are GLONASS satellites, 100-164 are SBAS satellites
+<td> PRN ID of the satellite. 1-63 are GNSS satellites, <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>64-96 are GLONASS satellites, 100-164 are SBAS satellites
 </td>
 </tr>
 <tr VALIGN=top>
@@ -327,8 +327,8 @@ description: "gpsd_json – gpsd request/response protol"
 <td> used </td>
 <td> Yes </td>
 <td> boolean </td>
-<td> Used in current solution? (SBAS/WAAS/EGNOS satellites <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>may be flagged used if the solution has corrections from them,<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>but not all drivers make this information available.)
+<td> Used in current solution? (SBAS/WAAS/EGNOS satellites <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>may be flagged used if the solution has corrections from them,<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>but not all drivers make this information available.)
 </td>
 </tr>
 </table>
@@ -474,7 +474,7 @@ description: "gpsd_json – gpsd request/response protol"
 <td> tag </td>
 <td> Yes </td>
 <td> string </td>
-<td> Type tag associated with this GPS sentence; from an NMEA <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>device this is just the NMEA sentence type.
+<td> Type tag associated with this GPS sentence; from an NMEA <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>device this is just the NMEA sentence type.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -488,7 +488,7 @@ description: "gpsd_json – gpsd request/response protol"
 <td> time </td>
 <td> Yes </td>
 <td> numeric </td>
-<td> Seconds since the Unix epoch, UTC. May have a <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>fractional part of up to .001sec precision.
+<td> Seconds since the Unix epoch, UTC. May have a <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fractional part of up to .001sec precision.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -746,7 +746,7 @@ description: "gpsd_json – gpsd request/response protol"
 <td> No </td>
 <td> string </td>
 <td> URL of the remote daemon reporting this version. If<br/>
-&nbsp;<wbr>&nbsp;<wbr>empty, this is the version of the local daemon.
+&nbsp;&nbsp;empty, this is the version of the local daemon.
 </td>
 </tr>
 </table>
@@ -792,7 +792,7 @@ description: "gpsd_json – gpsd request/response protol"
 <td> No </td>
 <td> string </td>
 <td> URL of the remote daemon reporting the device set. If<br/>
-&nbsp;<wbr>&nbsp;<wbr>empty, this is a DEVICES response from the local daemon.
+&nbsp;&nbsp;empty, this is a DEVICES response from the local daemon.
 </td>
 </tr>
 </table>
@@ -829,41 +829,41 @@ description: "gpsd_json – gpsd request/response protol"
 <td> enable </td>
 <td> No </td>
 <td> boolean </td>
-<td> Enable (true) or disable (false) watcher mode. Default <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>is true.
+<td> Enable (true) or disable (false) watcher mode. Default <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>is true.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> json </td>
 <td> No </td>
 <td> boolean </td>
-<td> Enable (true) or disable (false) dumping of JSON reports. <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Default is false.
+<td> Enable (true) or disable (false) dumping of JSON reports. <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Default is false.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> nmea </td>
 <td> No </td>
 <td> boolean </td>
-<td> Enable (true) or disable (false) dumping of binary <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>packets as pseudo-NMEA. Default<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>is false.
+<td> Enable (true) or disable (false) dumping of binary <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>packets as pseudo-NMEA. Default<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>is false.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> raw </td>
 <td> No </td>
 <td> integer </td>
-<td> Controls &#8216;raw&#8217; mode. When this attribute is set to 1 <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>for a channel, gpsd reports the<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>unprocessed NMEA or AIVDM data stream from whatever device is attached.<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Binary GPS packets are hex-dumped. RTCM2 and RTCM3
-<p>&nbsp;<wbr>&nbsp;<wbr>packets are not dumped in raw mode. When this attribute is set to <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>2 for a channel that processes binary data,<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>gpsd reports the received data verbatim<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>without hex-dumping.</p>
+<td> Controls &#8216;raw&#8217; mode. When this attribute is set to 1 <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>for a channel, gpsd reports the<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>unprocessed NMEA or AIVDM data stream from whatever device is attached.<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Binary GPS packets are hex-dumped. RTCM2 and RTCM3
+<p>&nbsp;&nbsp;packets are not dumped in raw mode. When this attribute is set to <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>2 for a channel that processes binary data,<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>gpsd reports the received data verbatim<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>without hex-dumping.</p>
 </td>
 </tr>
 <tr VALIGN=top>
 <td> scaled </td>
 <td> No </td>
 <td> boolean </td>
-<td> If true, apply scaling divisors to output before <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>dumping; default is false.
+<td> If true, apply scaling divisors to output before <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>dumping; default is false.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -871,9 +871,9 @@ description: "gpsd_json – gpsd request/response protol"
 <td> No </td>
 <td> boolean </td>
 <td> If true, aggregate AIS type24 sentence parts. If false,<br/>
-&nbsp;<wbr>&nbsp;<wbr>report each part as a separate JSON object, leaving the<br/>
-&nbsp;<wbr>&nbsp;<wbr>client to match MMSIs and aggregate.&nbsp;<wbr>&nbsp;<wbr>Default is<br/>
-&nbsp;<wbr>&nbsp;<wbr>false. Applies only to AIS reports.
+&nbsp;&nbsp;report each part as a separate JSON object, leaving the<br/>
+&nbsp;&nbsp;client to match MMSIs and aggregate.&nbsp;&nbsp;Default is<br/>
+&nbsp;&nbsp;false. Applies only to AIS reports.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -881,19 +881,19 @@ description: "gpsd_json – gpsd request/response protol"
 <td> No </td>
 <td> boolean </td>
 <td> If true, emit a PPS bar when the device issues<br/>
-&nbsp;<wbr>&nbsp;<wbr>1PPS.&nbsp;<wbr>&nbsp;<wbr>Intended to be used with the&nbsp;<wbr>&quot;nmea&quot;&nbsp;<wbr>and&nbsp;<wbr>&quot;raw&quot;&nbsp;<wbr>modes.<br/>
-&nbsp;<wbr>&nbsp;<wbr>Default is false.&nbsp;<wbr><code>Note: this is an<br/>
-&nbsp;<wbr>&nbsp;<wbr>unstable experimental feature which may change or be removed<br/>
-&nbsp;<wbr>&nbsp;<wbr>without notice.</code>
+&nbsp;&nbsp;1PPS.&nbsp;&nbsp;Intended to be used with the&nbsp;&quot;nmea&quot;&nbsp;and&nbsp;&quot;raw&quot;&nbsp;modes.<br/>
+&nbsp;&nbsp;Default is false.&nbsp;<code>Note: this is an<br/>
+&nbsp;&nbsp;unstable experimental feature which may change or be removed<br/>
+&nbsp;&nbsp;without notice.</code>
 </td>
 </tr>
 <tr VALIGN=top>
 <td> device </td>
 <td> No </td>
 <td> string </td>
-<td> If present, enable watching only of the specified device <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>rather than all devices. Useful with raw and NMEA modes<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>in which device responses aren&#8217;t tagged. Has no effect when<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>used with enable:false.
+<td> If present, enable watching only of the specified device <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>rather than all devices. Useful with raw and NMEA modes<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>in which device responses aren&#8217;t tagged. Has no effect when<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>used with enable:false.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -901,7 +901,7 @@ description: "gpsd_json – gpsd request/response protol"
 <td> No </td>
 <td> string </td>
 <td> URL of the remote daemon reporting the watch set. If<br/>
-&nbsp;<wbr>&nbsp;<wbr>empty, this is a WATCH response from the local daemon.
+&nbsp;&nbsp;empty, this is a WATCH response from the local daemon.
 </td>
 </tr>
 </table>
@@ -939,7 +939,7 @@ description: "gpsd_json – gpsd request/response protol"
 <td> time </td>
 <td> Yes </td>
 <td> Numeric </td>
-<td> Timestamp in ISO 8601 format. May have a <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>fractional part of up to .001sec precision.
+<td> Timestamp in ISO 8601 format. May have a <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fractional part of up to .001sec precision.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -1083,9 +1083,9 @@ description: "gpsd_json – gpsd request/response protol"
 <td> path </td>
 <td> No </td>
 <td> string </td>
-<td> Name the device for which the control bits are <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>being reported, or for which they are to be applied. This
-<p>&nbsp;<wbr>&nbsp;<wbr>attribute may be omitted only when there is exactly one<br/>
-&nbsp;<wbr>&nbsp;<wbr>subscribed channel.
+<td> Name the device for which the control bits are <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>being reported, or for which they are to be applied. This
+<p>&nbsp;&nbsp;attribute may be omitted only when there is exactly one<br/>
+&nbsp;&nbsp;subscribed channel.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -1093,8 +1093,8 @@ description: "gpsd_json – gpsd request/response protol"
 <td> No </td>
 <td> string </td>
 <td> Time the device was activated as an ISO8601<br/>
-&nbsp;<wbr>&nbsp;<wbr>timestamp. If the device is inactive this attribute is<br/>
-&nbsp;<wbr>&nbsp;<wbr>absent.
+&nbsp;&nbsp;timestamp. If the device is inactive this attribute is<br/>
+&nbsp;&nbsp;absent.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -1102,22 +1102,22 @@ description: "gpsd_json – gpsd request/response protol"
 <td> No </td>
 <td> integer </td>
 <td> Bit vector of property flags. Currently defined flags are:<br/>
-&nbsp;<wbr>&nbsp;<wbr>describe packet types seen so far&nbsp;<wbr>(GPS, RTCM2, RTCM3, <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>AIS). Won&#8217;t be reported if empty, e.g. before<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>gpsd has seen identifiable packets<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>from the device.</p>
+&nbsp;&nbsp;describe packet types seen so far&nbsp;(GPS, RTCM2, RTCM3, <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>AIS). Won&#8217;t be reported if empty, e.g. before<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>gpsd has seen identifiable packets<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>from the device.</p>
 </td>
 </tr>
 <tr VALIGN=top>
 <td> driver </td>
 <td> No </td>
 <td> string </td>
-<td> GPSD&#8217;s name for the device driver type. Won&#8217;t be reported before <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>gpsd has seen identifiable packets<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>from the device.
+<td> GPSD&#8217;s name for the device driver type. Won&#8217;t be reported before <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>gpsd has seen identifiable packets<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>from the device.
 </td>
 </tr>
 <tr VALIGN=top>
 <td> subtype </td>
-<td> When the daemon sees a delayed response to a probe for <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>subtype or firmware-version information.
+<td> When the daemon sees a delayed response to a probe for <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>subtype or firmware-version information.
  </td>
 <td> string </td>
 <td> Whatever version information the device returned.
@@ -1148,9 +1148,9 @@ description: "gpsd_json – gpsd request/response protol"
 <td> native </td>
 <td> No </td>
 <td> integer </td>
-<td> 0 means NMEA mode and 1 means <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>alternate mode (binary if it has one, for SiRF and Evermore chipsets<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>in particular). Attempting to set this mode on a non-GPS<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>device will yield an error.
+<td> 0 means NMEA mode and 1 means <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>alternate mode (binary if it has one, for SiRF and Evermore chipsets<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>in particular). Attempting to set this mode on a non-GPS<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>device will yield an error.
 </td>
 </tr>
 <tr VALIGN=top>
@@ -1164,8 +1164,8 @@ description: "gpsd_json – gpsd request/response protol"
 <td> mincycle </td>
 <td> No </td>
 <td> real </td>
-<td> Device minimum cycle time in seconds. Reported from <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>?CONFIGDEV when (and only when) the rate is switchable. It is<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>read-only and not settable.
+<td> Device minimum cycle time in seconds. Reported from <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>?CONFIGDEV when (and only when) the rate is switchable. It is<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>read-only and not settable.
 </td>
 </tr>
 </table>
@@ -1407,29 +1407,29 @@ description: "gpsd_json – gpsd request/response protol"
 <table BORDER>
 <tr VALIGN=top>
 <td> 0 </td>
-<td> 1-sigma error<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;= 1m</p>
+<td> 1-sigma error<tt>&nbsp;&nbsp;&nbsp;</tt>&lt;= 1m</p>
 </td>
 </tr>
 <tr VALIGN=top>
 <td> 1 </td>
-<td> 1-sigma error<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;= 4m</p>
+<td> 1-sigma error<tt>&nbsp;&nbsp;&nbsp;</tt>&lt;= 4m</p>
 </td>
 </tr>
 <tr VALIGN=top>
 <td> 2 </td>
-<td> 1-sigma error<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;= 8m</p>
+<td> 1-sigma error<tt>&nbsp;&nbsp;&nbsp;</tt>&lt;= 8m</p>
 </td>
 </tr>
 <tr VALIGN=top>
 <td> 3 </td>
-<td> 1-sigma error<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&gt; 8m</p>
+<td> 1-sigma error<tt>&nbsp;&nbsp;&nbsp;</tt>&gt; 8m</p>
 </td>
 </tr>
 </table>
 <p>  </p>
 <p> Here&#8217;s an example: </p>
 <dl>
-<dd></dd>
+
 <pre>{&quot;class&quot;:&quot;RTCM2&quot;,&quot;type&quot;:1,
  &quot;station_id&quot;:688,&quot;zcount&quot;:843.0,&quot;seqnum&quot;:5,&quot;length&quot;:19,&quot;station_health&quot;:6,
  &quot;satellites&quot;:[
@@ -1486,7 +1486,7 @@ description: "gpsd_json – gpsd request/response protol"
 <p> An invalid reference message is represented by a type 3 header without payload fields. </p>
 <p> Here&#8217;s an example: </p>
 <dl>
-<dd></dd>
+
 <pre>{&quot;class&quot;:&quot;RTCM2&quot;,&quot;type&quot;:3,
  &quot;station_id&quot;:652,&quot;zcount&quot;:1657.2,&quot;seqnum&quot;:2,&quot;length&quot;:4,&quot;station_health&quot;:6,
  &quot;x&quot;:3878620.92,&quot;y&quot;:670281.40,&quot;z&quot;:5002093.59
@@ -1581,7 +1581,7 @@ description: "gpsd_json – gpsd request/response protol"
 <tr VALIGN=top>
 <td> health </td>
 <td> integer </td>
-<td> 0 indicates that the satellite is healthy. Any other value <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>indicates a problem (coding is not known)..PP</p>
+<td> 0 indicates that the satellite is healthy. Any other value <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>indicates a problem (coding is not known)..PP</p>
 </td>
 </tr>
 <tr VALIGN=top>
@@ -1602,7 +1602,7 @@ description: "gpsd_json – gpsd request/response protol"
 <td> new_data </td>
 <td> bool </td>
 <td> True indicates that the IOD for this satellite will<br/>
-&nbsp;<wbr>&nbsp;<wbr>soon be updated in type 1 or 9 messages..PP
+&nbsp;&nbsp;soon be updated in type 1 or 9 messages..PP
 </td>
 </tr>
 <tr VALIGN=top>
@@ -1712,7 +1712,7 @@ description: "gpsd_json – gpsd request/response protol"
 <p>  </p>
 <p> Here&#8217;s an example: </p>
 <dl>
-<dd></dd>
+
 <pre>{&quot;class&quot;:&quot;RTCM2&quot;,&quot;type&quot;:9,&quot;station_id&quot;:268,&quot;zcount&quot;:252.6,
  &quot;seqnum&quot;:4,&quot;length&quot;:5,&quot;station_health&quot;:0,
  &quot;satellites&quot;:[
@@ -1809,7 +1809,7 @@ description: "gpsd_json – gpsd request/response protol"
 <p>  </p>
 <p> Here&#8217;s an example: </p>
 <dl>
-<dd></dd>
+
 <pre>{&quot;class&quot;:&quot;RTCM2&quot;,&quot;type&quot;:14,&quot;station_id&quot;:652,&quot;zcount&quot;:1657.2,
  &quot;seqnum&quot;:3,&quot;length&quot;:1,&quot;station_health&quot;:6,&quot;week&quot;:601,&quot;hour&quot;:109,
  &quot;leapsecs&quot;:15}</pre>
@@ -1894,7 +1894,7 @@ description: "gpsd_json – gpsd request/response protol"
 <p>  </p>
 <p> Here&#8217;s an example: </p>
 <dl>
-<dd></dd>
+
 <pre>{&quot;class&quot;:&quot;RTCM2&quot;,&quot;type&quot;:31,&quot;station_id&quot;:652,&quot;zcount&quot;:1642.2,
  &quot;seqnum&quot;:0,&quot;length&quot;:14,&quot;station_health&quot;:6,
  &quot;satellites&quot;:[

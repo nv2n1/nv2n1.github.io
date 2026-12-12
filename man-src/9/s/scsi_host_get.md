@@ -13,8 +13,7 @@ description: "scsi_host_get – inc a Scsi_Host ref count"
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to Scsi_Host to inc.</dd></dl>
+<dd>Pointer to Scsi_Host to inc.</dd></dl>
 <h2>Authors</h2>
 <p><code>James Bottomley</code> &lt;James.Bottomley [at] hansenpartnership.com&gt;</p>
 <dl>

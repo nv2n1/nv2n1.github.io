@@ -17,7 +17,7 @@ description: "log4cpp::PropertyConfigurator –"
 <p>Property configurator will read a config file using the same (or similar) format to the config file used by log4j. </p>
 <p> This file is in a standard Java &#8216;properties&#8217; file format. </p>
 <p> Example: </p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre># a simple test config</pre>
 <pre>log4j.rootCategory=DEBUG, rootAppender
 log4j.category.sub1=A1

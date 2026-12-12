@@ -10,7 +10,7 @@ description: "spamass-milter – sendmail milter for passing emails through Spam
 
 <p> <code>spamass-milter</code> &#8211; sendmail milter for passing emails through SpamAssassin </p>
 <h2>SYNOPSIS</h2>
-<p> &#8211;<code>p </code><i>socket</i> [-<code>b | -B </code><i>spamaddress</i> ] [-<code>C rejectcode</code> ] [-<code>d </code><i>debugflags</i> ] [-<code>D </code><i>host</i> ] [-<code>e </code><i>defaultdomain</i> ] [-<code>f</code> ] [-<code>g </code><i>group</i> ] [-<code>i </code><i>networks</i> ] [-<code>I</code> ] [-<code>m</code> ] [-<code>M</code> ] [-<code>P </code><i>pidfile</i> ] [-<code>r </code><i>nn</i> ] [-<code>r rejectmsg</code> ] [-<code>u </code><i>defaultuser</i> ] [-<code>x</code> ] [-<code>S /path/to/sendmail</code> ] [-<code>&#8211; </code><i>spamc flags &#8230;</i> ]</p>
+<p> &#8211;<code>p </code><i>socket</i> [-<code>b | -B </code><i>spamaddress</i> ] [-<code>C rejectcode</code> ] [-<code>d </code><i>debugflags</i> ] [-<code>D </code><i>host</i> ] [-<code>e </code><i>defaultdomain</i> ] [-<code>f</code> ] [-<code>g </code><i>group</i> ] [-<code>i </code><i>networks</i> ] [-<code>I</code> ] [-<code>m</code> ] [-<code>M</code> ] [-<code>P </code><i>pidfile</i> ] [-<code>r </code><i>nn</i> ] [-<code>r rejectmsg</code> ] [-<code>u </code><i>defaultuser</i> ] [-<code>x</code> ] [-<code>S /path/to/sendmail</code> ] [-<code>-- </code><i>spamc flags &#8230;</i> ]</p>
 <h2>DESCRIPTION</h2>
 <p> The utility is a sendmail milter that checks and modifies incoming email messages with SpamAssassin. </p>
 <p> The following options are available:</p>
@@ -49,7 +49,7 @@ description: "spamass-milter – sendmail milter for passing emails through Spam
 <dt><code>3</code></dt>
 <dd> (historical) Same as <i>func,misc,poll,str,uori</i></dd></dl>
 <dt><code>-D </code><i>host</i></dt>
-<dd> Connects to a remote spamd server on <i>host , </i> instead of using one on localhost. This option is deprecated; use &#8211;<code>&#8211; -d </code><i>host </i> instead.</dd>
+<dd> Connects to a remote spamd server on <i>host , </i> instead of using one on localhost. This option is deprecated; use &#8211;<code>-- -d </code><i>host </i> instead.</dd>
 <dt><code>-e </code><i>defaultdomain</i></dt>
 <dd> Pass the full user [at] domain address to spamc. The default is to pass only the username part on the assumption that all users are local. This flag is useful if you are using an SQL (or other username) backend with spamassassin and have listed the full address there. If the recipient name has no domain part (if the recipient is on the local machine for example), <i>defaultdomain </i> is added. Requires the &#8211;<code>u</code> flag.</dd>
 <dt><code>-f</code></dt>

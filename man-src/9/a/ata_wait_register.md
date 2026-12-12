@@ -10,12 +10,11 @@ description: "ata_wait_register – wait until register value changes"
 <p>ata_wait_register &#8211; wait until register value changes</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>u32 ata_wait_register(struct ata_port&nbsp;<wbr>*&nbsp;<wbr></code><i>ap</i><code>, void&nbsp;<wbr>__iomem&nbsp;<wbr>*&nbsp;<wbr></code><i>reg</i><code>, u32&nbsp;<wbr></code><i>mask</i><code>, u32&nbsp;<wbr></code><i>val</i><code>, unsigned long&nbsp;<wbr></code><i>interval</i><code>, unsigned long&nbsp;<wbr></code><i>timeout</i><code>);</code></dt></dl>
+<dt> <code>u32 ata_wait_register(struct ata_port&nbsp;*&nbsp;</code><i>ap</i><code>, void&nbsp;__iomem&nbsp;*&nbsp;</code><i>reg</i><code>, u32&nbsp;</code><i>mask</i><code>, u32&nbsp;</code><i>val</i><code>, unsigned long&nbsp;</code><i>interval</i><code>, unsigned long&nbsp;</code><i>timeout</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>ap</i></p>
 <dl>
-<dd>
-</dd><dd>ATA port to wait register for, can be NULL</dd></dl>
+<dd>ATA port to wait register for, can be NULL</dd></dl>
 <p> <i>reg</i></p>
 <dl>
 <dd>IO-mapped register</dd></dl>

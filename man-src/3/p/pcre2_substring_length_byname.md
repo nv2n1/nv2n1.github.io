@@ -18,8 +18,8 @@ description: "PCRE2 – Perl-compatible regular expressions (revised API)"
 <h2>DESCRIPTION</h2>
 <p>This function returns the length of a matched substring, identified by name. The arguments are: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<i>match_data</i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;The match data block for the match <br/>
-&nbsp;<wbr>&nbsp;<i>name</i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;The substring name <br/>
-&nbsp;<wbr>&nbsp;<i>length</i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Where to return the length </p>
+&nbsp;&nbsp;<i>match_data</i>&nbsp;&nbsp;&nbsp;The match data block for the match <br/>
+&nbsp;&nbsp;<i>name</i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The substring name <br/>
+&nbsp;&nbsp;<i>length</i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Where to return the length </p>
 <p>The yield is zero on success, or an error code if the substring is not found. </p>
 <p>There is a complete description of the PCRE2 native API in the <code>pcre2api</code> page and a description of the POSIX API in the <code>pcre2posix</code> page. </p>

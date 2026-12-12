@@ -4,6 +4,7 @@ name: "stdexperimentalsimd_abiscalar"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalsimd_abiscalar/"
+description: "std::experimental::simd_abi::scalar - std::experimental::simd_abi::scalar"
 ---
 
 std::experimental::simd_abi::scalar - std::experimental::simd_abi::scalar

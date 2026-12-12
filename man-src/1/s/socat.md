@@ -150,7 +150,7 @@ description: "socat – Multipurpose relay (SOcket CAT)"
  Option groups: FD,REG,SOCKET,NAMED,OPEN <br/>
  See also: OPEN, CREATE, UNIX-CONNECT </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>IP-SENDTO:&lt;host&gt;:&lt;protocol&gt;</code></dt>
 <dd> <p> Opens a raw IP socket. Depending on host specification or option pf, IP protocol version 4 or 6 is used. It uses &lt;protocol&gt; to send packets to &lt;host&gt; [IP address] and receives packets from host, ignores packets from other hosts. Protocol 255 uses the raw socket with the IP header being part of the data. <br/>
  Option groups: FD,SOCKET,IP4,IP6 <br/>
@@ -172,7 +172,7 @@ description: "socat – Multipurpose relay (SOcket CAT)"
  Option groups: FD,SOCKET,IP6 <br/>
  </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>IP-DATAGRAM:&lt;address&gt;:&lt;protocol&gt;</code></dt>
 <dd> <p> Sends outgoing data to the specified address which may in particular be a broadcast or multicast address. Packets arriving on the local socket are checked if their source addresses match RANGE or TCPWRAP options. This address type can for example be used for implementing symmetric or asymmetric broadcast or multicast communications. <br/>
  Option groups: FD, SOCKET, IP4, IP6, RANGE <br/>
@@ -189,7 +189,7 @@ description: "socat – Multipurpose relay (SOcket CAT)"
  Option groups: FD,SOCKET,IP6,RANGE <br/>
  </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>IP-RECVFROM:&lt;protocol&gt;</code></dt>
 <dd> <p> Opens a raw IP socket of &lt;protocol&gt;. Depending on option pf, IP protocol version 4 or 6 is used. It receives one packet from an unspecified peer and may send one or more answer packets to that peer. This mode is particularly useful with fork option where each arriving packet - from arbitrary peers - is handled by its own sub process. This allows a behaviour similar to typical UDP based servers like ntpd or named. <br/>
  Please note that the reply packets might be fetched as incoming traffic when sender and receiver IP address are identical because there is no port number to distinguish the sockets. <br/>
@@ -208,7 +208,7 @@ description: "socat – Multipurpose relay (SOcket CAT)"
  Option groups: FD,SOCKET,IP6,CHILD,RANGE <br/>
  </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>IP-RECV:&lt;protocol&gt;</code></dt>
 <dd> <p> Opens a raw IP socket of &lt;protocol&gt;. Depending on option pf, IP protocol version 4 or 6 is used. It receives packets from multiple unspecified peers and merges the data. No replies are possible. It can be, e.g., addressed by socat IP-SENDTO address peers. Protocol 255 uses the raw socket with the IP header being part of the data. <br/>
  Option groups: FD,SOCKET,IP4,IP6,RANGE <br/>
@@ -225,7 +225,7 @@ description: "socat – Multipurpose relay (SOcket CAT)"
  Option groups: FD,SOCKET,IP6,RANGE <br/>
  </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>OPEN:&lt;filename&gt;</code></dt>
 <dd> <p> Opens &lt;filename&gt; using the <code>open()</code> system call (example). This operation fails on UNIX domain sockets. <br/>
  Note: This address type is rarly useful in bidirectional mode. <br/>
@@ -490,7 +490,7 @@ description: "socat – Multipurpose relay (SOcket CAT)"
 <dd> <p> Like UDP-SENDTO, but only supports IPv6 protocol. <br/>
  Option groups: FD,SOCKET,IP6 </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>UDP-RECVFROM:&lt;port&gt;</code></dt>
 <dd> <p> Creates a UDP socket on &lt;port&gt; [UDP service] using UDP/IP version 4 or 6 depending on option pf. It receives one packet from an unspecified peer and may send one or more answer packets to that peer. This mode is particularly useful with fork option where each arriving packet - from arbitrary peers - is handled by its own sub process. This allows a behaviour similar to typical UDP based servers like ntpd or named. This address works well with socat UDP-SENDTO address peers. <br/>
  Option groups: FD,SOCKET,IP4,IP6,CHILD,RANGE <br/>
@@ -505,7 +505,7 @@ description: "socat – Multipurpose relay (SOcket CAT)"
 <dd> <p> Like UDP-RECVFROM, but only supports IPv6 protocol. <br/>
  Option groups: FD,SOCKET,IP6,CHILD,RANGE </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>UDP-RECV:&lt;port&gt;</code></dt>
 <dd> <p> Creates a UDP socket on &lt;port&gt; [UDP service] using UDP/IP version 4 or 6 depending on option pf. It receives packets from multiple unspecified peers and merges the data. No replies are possible. It works well with, e.g., socat UDP-SENDTO address peers; it behaves similar to a syslog server. <br/>
  Option groups: FD,SOCKET,IP4,IP6,RANGE <br/>
@@ -520,57 +520,57 @@ description: "socat – Multipurpose relay (SOcket CAT)"
 <dd> <p> Like UDP-RECV, but only supports IPv6 protocol. <br/>
  Option groups: FD,SOCKET,IP6,RANGE </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>UNIX-CONNECT:&lt;filename&gt;</code></dt>
 <dd> <p> Connects to &lt;filename&gt; assuming it is a UNIX domain socket. If &lt;filename&gt; does not exist, this is an error; if &lt;filename&gt; is not a UNIX domain socket, this is an error; if &lt;filename&gt; is a UNIX domain socket, but no process is listening, this is an error. <br/>
  Option groups: FD,SOCKET,NAMED,RETRY,UNIX <br/>
  ) Useful options: bind <br/>
  See also: UNIX-LISTEN, UNIX-SENDTO, TCP </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>UNIX-LISTEN:&lt;filename&gt;</code></dt>
 <dd> <p> Listens on &lt;filename&gt; using a UNIX domain stream socket and accepts a connection. If &lt;filename&gt; exists and is not a socket, this is an error. If &lt;filename&gt; exists and is a UNIX domain socket, binding to the address fails (use option unlink-early!). Note that opening this address usually blocks until a client connects. Beginning with socat version 1.4.3, the file system entry is removed when this address is closed (but see option unlink-close) (example). <br/>
  Option groups: FD,SOCKET,NAMED,LISTEN,CHILD,RETRY,UNIX <br/>
  Useful options: fork, umask, mode, user, group, unlink-early <br/>
  See also: UNIX-CONNECT, UNIX-RECVFROM, UNIX-RECV, TCP-LISTEN </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>UNIX-SENDTO:&lt;filename&gt;</code></dt>
 <dd> <p> Communicates with the specified peer socket, defined by [&lt;filename&gt;] assuming it is a UNIX domain datagram socket. It sends packets to and receives packets from that peer socket only. Please note that it might be neccessary to bind the local socket to an address (e.g. <code>/tmp/sock1</code>, which must not exist before). This address type works well with socat UNIX-RECVFROM and UNIX-RECV address peers. <br/>
  Option groups: FD,SOCKET,NAMED,UNIX <br/>
  Useful options: bind <br/>
  See also: UNIX-RECVFROM, UNIX-RECV, UNIX-CONNECT, UDP-SENDTO, IP-SENDTO </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>UNIX-RECVFROM:&lt;filename&gt;</code></dt>
 <dd> <p> Creates a UNIX domain datagram socket [&lt;filename&gt;]. Receives one packet and may send one or more answer packets to that peer. This mode is particularly useful with fork option where each arriving packet - from arbitrary peers - is handled by its own sub process. This address works well with socat UNIX-SENDTO address peers. <br/>
  Option groups: FD,SOCKET,NAMED,CHILD,UNIX <br/>
  Useful options: fork <br/>
  See also: UNIX-SENDTO, UNIX-RECV, UNIX-LISTEN, UDP-RECVFROM, IP-RECVFROM </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>UNIX-RECV:&lt;filename&gt;</code></dt>
 <dd> <p> Creates a UNIX domain datagram socket [&lt;filename&gt;]. Receives packets from multiple unspecified peers and merges the data. No replies are possible. It can be, e.g., addressed by socat UNIX-SENDTO address peers. It behaves similar to a syslog server. Option groups: FD,SOCKET,NAMED,UNIX <br/>
  See also: UNIX-SENDTO, UNIX-RECVFROM, UNIX-LISTEN, UDP-RECV, IP-RECV </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>UNIX-CLIENT:&lt;filename&gt;</code></dt>
 <dd> <p> Communicates with the specified peer socket, defined by [&lt;filename&gt;] assuming it is a UNIX domain socket. It first tries to connect and, if that fails, assumes it is a datagram socket, thus supporting both types. <br/>
  Option groups: FD,SOCKET,NAMED,UNIX <br/>
  Useful options: bind <br/>
  See also: UNIX-CONNECT, UNIX-SENDTO, GOPEN </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>ABSTRACT-CONNECT:&lt;string&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ABSTRACT-LISTEN:&lt;string&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ABSTRACT-SENDTO:&lt;string&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ABSTRACT-RECVFROM:&lt;string&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ABSTRACT-RECV:&lt;string&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ABSTRACT-CLIENT:&lt;string&gt;</code></dt>
 <dd> <p> The ABSTRACT addresses are almost identical to the related UNIX addresses except that they do not address file system based sockets but an alternate UNIX domain address space. To archieve this the socket address strings are prefixed with &quot;\0&quot; internally. This feature is available (only?) on Linux. Option groups are the same as with the related UNIX addresses, except that the ABSTRACT addresses are not member of the NAMED group. </p>
  </dd></dl>
@@ -787,27 +787,27 @@ description: "socat – Multipurpose relay (SOcket CAT)"
 <dt><code>ftruncate=&lt;offset&gt;</code></dt>
 <dd> <p> Applies the <code>ftruncate(fd, &lt;offset&gt;)</code> (or <code>ftruncate64</code> if available) system call, thus truncating the file at the position &lt;offset&gt; [off_t or off64_t]. Please note that a missing value defaults to 1, not 0. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>secrm=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>unrm=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>compr=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ext2-sync=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>immutable=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ext2-append=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>nodump=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ext2-noatime=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>journal-data=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>notail=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>dirsync=&lt;bool&gt;</code></dt>
 <dd> <p> These options change non standard file attributes on operating systems and file systems that support these features, like Linux with ext2fs, ext3fs, or reiserfs. See man 1 chattr for information on these options. Please note that there might be a race condition between creating the file and applying these options. </p>
  </dd></dl>
@@ -1019,13 +1019,13 @@ description: "socat – Multipurpose relay (SOcket CAT)"
 <dd> <p> Sets the IP_RECVIF socket option. This enables receiving and logging of interface ancillary messages (*BSD) (example). </p>
  </dd>
 <dt><code>ip-add-membership=&lt;multicast-address:interface-address&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ip-add-membership=&lt;multicast-address:interface-name&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ip-add-membership=&lt;multicast-address:interface-index&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ip-add-membership=&lt;multicast-address:interface-address:interface-name&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ip-add-membership=&lt;multicast-address:interface-address:interface-index&gt;</code></dt>
 <dd> <p> Makes the socket member of the specified multicast group. This is currently only implemented for IPv4. The option takes the IP address of the multicast group and info about the desired network interface. The most common syntax is the first one, while the others are only available on systems that provide <code>struct mreqn</code> (Linux). <br/>
  The indices of active network interfaces can be shown using the utility <code>procan</code>. </p>
@@ -1040,21 +1040,21 @@ description: "socat – Multipurpose relay (SOcket CAT)"
 <dd> <p> Sets the TTL used for outgoing multicast traffic. Default is 1. </p>
  </dd>
 <dt><code>res-debug</code></dt>
-<dd>  </dd>
+
 <dt><code>res-aaonly</code></dt>
-<dd>  </dd>
+
 <dt><code>res-usevc</code></dt>
-<dd>  </dd>
+
 <dt><code>res-primary</code></dt>
-<dd>  </dd>
+
 <dt><code>res-igntc</code></dt>
-<dd>  </dd>
+
 <dt><code>res-recurse</code></dt>
-<dd>  </dd>
+
 <dt><code>res-defnames</code></dt>
-<dd>  </dd>
+
 <dt><code>res-stayopen</code></dt>
-<dd>  </dd>
+
 <dt><code>res-dnsrch</code></dt>
 <dd> <p> These options set the corresponding resolver (name resolution) option flags. Append &quot;=0&quot; to clear a default option. See man resolver\(5) for more information on these options. Note: these options are valid only for the address they are applied to. </p>
  </dd>
@@ -1345,29 +1345,29 @@ description: "socat – Multipurpose relay (SOcket CAT)"
 <dd> <p> Ignores or interpretes the BREAK character (e.g., ^C) </p>
  </dd>
 <dt><code>brkint=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>bs0</code></dt>
-<dd>  </dd>
+
 <dt><code>bs1</code></dt>
-<dd>  </dd>
+
 <dt><code>bsdly=&lt;0|1&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>clocal=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dd> <p> .LP .nf <code>cr0 cr1 cr2 cr3</code> .fi .IP Sets the carriage return delay to 0, 1, 2, or 3, respectively. 0 means no delay, the other values are terminal dependent. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>crdly=&lt;0|1|2|3&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>cread=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>crtscts=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dd> <p> .LP .nf <code>cs5 cs6 cs7 cs8</code> .fi .IP Sets the character size to 5, 6, 7, or 8 bits, respectively. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>csize=&lt;0|1|2|3&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>cstopb=&lt;bool&gt;</code></dt>
 <dd> <p> Sets two stop bits, rather than one. </p>
  </dd>
@@ -1378,96 +1378,96 @@ description: "socat – Multipurpose relay (SOcket CAT)"
 <dd> <p> Echos control characters in hat notation (e.g. ^A) </p>
  </dd>
 <dt><code>echoe=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>echok=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>echoke=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>echonl=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>echoprt=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>eof=&lt;byte&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>eol=&lt;byte&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>eol2=&lt;byte&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>erase=&lt;byte&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>discard=&lt;byte&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ff0</code></dt>
-<dd>  </dd>
+
 <dt><code>ff1</code></dt>
-<dd>  </dd>
+
 <dt><code>ffdly=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>flusho=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>hupcl=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>icrnl=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>iexten=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>igncr=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ignpar=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>imaxbel=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>inlcr=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>inpck=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>intr=&lt;byte&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>isig=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ispeed=&lt;unsigned-int&gt;</code></dt>
 <dd> <p> Set the baud rate for incoming data on this line. <br/>
  See also: ospeed, b19200 </p>
  </dd>
 <dt><code>istrip=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>iuclc=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ixany=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ixoff=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ixon=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>kill=&lt;byte&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>lnext=&lt;byte&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>min=&lt;byte&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>nl0</code></dt>
 <dd> <p> Sets the newline delay to 0. </p>
  </dd>
 <dt><code>nl1</code></dt>
-<dd>  </dd>
+
 <dt><code>nldly=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>noflsh=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ocrnl=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ofdel=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>ofill=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>olcuc=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>onlcr=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>onlret=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>onocr=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>opost=&lt;bool&gt;</code></dt>
 <dd> <p> Enables or disables output processing; e.g., converts NL to CR-NL. </p>
  </dd>
@@ -1479,52 +1479,52 @@ description: "socat – Multipurpose relay (SOcket CAT)"
 <dd> <p> Enable parity generation on output and parity checking for input. </p>
  </dd>
 <dt><code>parmrk=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>parodd=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>pendin=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>quit=&lt;byte&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>reprint=&lt;byte&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>sane</code></dt>
 <dd> <p> Brings the terminal to something like a useful default state. </p>
  </dd>
 <dt><code>start=&lt;byte&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>stop=&lt;byte&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>susp=&lt;byte&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>swtc=&lt;byte&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>tab0</code></dt>
-<dd>  </dd>
+
 <dt><code>tab1</code></dt>
-<dd>  </dd>
+
 <dt><code>tab2</code></dt>
-<dd>  </dd>
+
 <dt><code>tab3</code></dt>
-<dd>  </dd>
+
 <dt><code>tabdly=&lt;unsigned-int&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>time=&lt;byte&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>tostop=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>vt0</code></dt>
-<dd>  </dd>
+
 <dt><code>vt1</code></dt>
-<dd>  </dd>
+
 <dt><code>vtdly=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>werase=&lt;byte&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>xcase=&lt;bool&gt;</code></dt>
-<dd>  </dd>
+
 <dt><code>xtabs</code></dt>
-<dd>  </dd>
+
 <dt><code>i-pop-all</code></dt>
 <dd> <p> With UNIX System V STREAMS, removes all drivers from the stack. </p>
  </dd>
@@ -1801,16 +1801,16 @@ description: "socat – Multipurpose relay (SOcket CAT)"
 <h2>EXAMPLES</h2>
 <dl>
 <dt><code>socat - TCP4:<a rel="nofollow" href="http://www.domain.org">www.domain.org</a>:80</code></dt>
-<dd>  </dd>
+
 <dd> <p> transfers data between STDIO (-) and a TCP4 connection to port 80 of host <a rel="nofollow" href="http://www.domain.org">www.domain.org</a>. This example results in an interactive connection similar to telnet or netcat. The stdin terminal parameters are not changed, so you may close the relay with ^D or abort it with ^C. </p>
  </dd>
 <dd> <p> .LP .nf <code>socat -d -d READLINE,history=$HOME/.http_history \ TCP4:<a rel="nofollow" href="http://www.domain.org">www.domain.org</a>:www,crnl</code> .fi </p>
  </dd>
 <dd> <p> this is similar to the previous example, but you can edit the current line in a bash like manner (READLINE) and use the history file .http_history; <code>socat</code> prints messages about progress (-d -d). The port is specified by service name (www), and correct network line termination characters (crnl) instead of NL are used. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>socat TCP4-LISTEN:www TCP4:<a rel="nofollow" href="http://www.domain.org">www.domain.org</a>:www</code></dt>
-<dd>  </dd>
+
 <dd> <p> installs a simple TCP port forwarder. With TCP4-LISTEN it listens on local port &quot;www&quot; until a connection comes in, accepts it, then connects to the remote host (TCP4) and starts data transfer. It will not accept a econd connection. </p>
  </dd>
 <dd> <p> .LP .nf <code>socat -d -d -lmlocal2 \ TCP4-LISTEN:80,bind=myaddr1,reuseaddr,fork,su=nobody,range=10.0.0.0/8 \ TCP4:<a rel="nofollow" href="http://www.domain.org">www.domain.org</a>:80,bind=myaddr2</code> .fi </p>
@@ -1825,18 +1825,18 @@ description: "socat – Multipurpose relay (SOcket CAT)"
  </dd>
 <dd> <p> <code>mail.sh</code> is a shell script, distributed with <code>socat</code>, that implements a simple SMTP client. It is programmed to &quot;speak&quot; SMTP on its FDs 3 (in) and 4 (out). The fdin and fdout options tell <code>socat</code> to use these FDs for communication with the program. Because mail.sh inherits stdin and stdout while <code>socat</code> does not use them, the script can read a mail body from stdin. <code>Socat</code> makes alias1 your local source address (bind), cares for correct network line termination (crnl) and sends at most 512 data bytes per packet (mss). </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>socat -,raw,echo=0,escape=0x0f /dev/ttyS0,raw,echo=0,crnl</code></dt>
-<dd>  </dd>
+
 <dd> <p> opens an interactive connection via the serial line, e.g. for talking with a modem. raw and echo set the console&#8217;s and ttyS0&#8217;s terminal parameters to practicable values, crnl converts to correct newline characters. escape allows to terminate the socat process with character control-O. Consider using READLINE instead of the first address. </p>
  </dd>
 <dd> <p> .LP .nf <code>socat UNIX-LISTEN:/tmp/.X11-unix/X1,fork \ SOCKS4:host.victim.org:127.0.0.1:6000,socksuser=nobody,sourceport=20</code> .fi </p>
  </dd>
 <dd> <p> with UNIX-LISTEN, <code>socat</code> opens a listening UNIX domain socket <code>/tmp/.X11-unix/X1</code>. This path corresponds to local XWindow display :1 on your machine, so XWindow client connections to DISPLAY=:1 are accepted. <code>Socat</code> then speaks with the SOCKS4 server host.victim.org that might permit sourceport 20 based connections due to an FTP related weakness in its static IP filters. <code>Socat</code> pretends to be invoked by socksuser nobody, and requests to be connected to loopback port 6000 (only weak sockd configurations will allow this). So we get a connection to the victims XWindow server and, if it does not require MIT cookies or Kerberos authentication, we can start work. Please note that there can only be one connection at a time, because TCP can establish only one session with a given set of addresses and ports. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>socat -u /tmp/readdata,seek-end=0,ignoreeof -</code></dt>
-<dd>  </dd>
+
 <dd> <p> this is an example for unidirectional data transfer (-u). <code>Socat</code> transfers data from file /tmp/readdata (implicit address GOPEN), starting at its current end (seek-end=0 lets <code>socat</code> start reading at current end of file; use seek=0 or no seek option to first read the existing data) in a &quot;tail -f&quot; like mode (ignoreeof). The &quot;file&quot; might also be a listening UNIX domain socket (do not use a seek option then). </p>
  </dd>
 <dd> <p> .LP .nf <code>(sleep 5; echo PASSWORD; sleep 5; echo ls; sleep 1) | socat - EXEC:&#8216;ssh -l user server&#8217;,pty,setsid,ctty</code> .fi </p>
@@ -1847,9 +1847,9 @@ description: "socat – Multipurpose relay (SOcket CAT)"
  </dd>
 <dd> <p> implements a simple network based message collector. For each client connecting to port 3334, a new child process is generated (option fork). All data sent by the clients are append&#8217;ed to the file /tmp/in.log. If the file does not exist, socat creat&#8217;s it. Option reuseaddr allows immediate restart of the server process. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>socat READLINE,noecho=&#8216;[Pp]assword:&#8216; EXEC:&#8216;ftp <a href="ftp://ftp.server.com">ftp.server.com</a>&#8216;,pty,setsid,ctty</code></dt>
-<dd>  </dd>
+
 <dd> <p> wraps a command line history (READLINE) around the EXEC&#8217;uted ftp client utility. This allows editing and reuse of FTP commands for relatively comfortable browsing through the ftp directory hierarchy. The password is echoed! pty is required to have ftp issue a prompt. Nevertheless, there may occur some confusion with the password and FTP prompts. </p>
  </dd>
 <dd> <p> (<code>socat PTY,link=$HOME/dev/vmodem0,raw,echo=0,wait-slave EXEC:&#8216;&quot;ssh modemserver.us.org socat - /dev/ttyS0,nonblock,raw,echo=0&quot;&#8216;</code>) </p>
@@ -1860,87 +1860,87 @@ description: "socat – Multipurpose relay (SOcket CAT)"
  </dd>
 <dd> <p> starts a forwarder that accepts connections on port 2022, and directs them through the proxy daemon listening on port 3128 (proxyport) on host proxy, using the CONNECT method, where they are authenticated as &quot;user&quot; with &quot;pass&quot; (proxyauth). The proxy should establish connections to host <a rel="nofollow" href="http://www.domain.org">www.domain.org</a> on port 22 then. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>socat - SSL:server:4443,cafile=server.crt,cert=client.pem</code></dt>
-<dd>  </dd>
+
 <dd> <p> is an OpenSSL client that tries to establish a secure connection to an SSL server. Option cafile specifies a file that contains trust certificates: we trust the server only when it presents one of these certificates and proofs that it owns the related private key. Otherwise the connection is terminated. With cert a file containing the client certificate and the associated private key is specified. This is required in case the server wishes a client authentication; many Internet servers do not. <br/>
  The first address (&#8216;-&#8216;) can be replaced by almost any other socat address. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>socat SSL-LISTEN:4443,reuseaddr,pf=ip4,fork,cert=server.pem,cafile=client.crt PIPE</code></dt>
-<dd>  </dd>
+
 <dd> <p> is an OpenSSL server that accepts TCP connections, presents the certificate from the file server.pem and forces the client to present a certificate that is verified against cafile.crt. <br/>
  The second address (&#8216;PIPE&#8217;) can be replaced by almost any other socat address. <br/>
  For instructions on generating and distributing OpenSSL keys and certificates see the additional socat docu <code>socat-openssl.txt</code>. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>echo |socat -u - file:/tmp/bigfile,create,largefile,seek=100000000000</code></dt>
-<dd>  </dd>
+
 <dd> <p> creates a 100GB sparse file; this requires a file system type that supports this (ext2, ext3, reiserfs, jfs; not minix, vfat). The operation of writing 1 byte might take long (reiserfs: some minutes; ext2: &quot;no&quot; time), and the resulting file can consume some disk space with just its inodes (reiserfs: 2MB; ext2: 16KB). </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>socat tcp-l:7777,reuseaddr,fork system:&#8216;filan -i 0 -s &gt;&amp;2&#8217;,nofork</code></dt>
-<dd>  </dd>
+
 <dd> <p> listens for incoming TCP connections on port 7777. For each accepted connection, invokes a shell. This shell has its stdin and stdout directly connected to the TCP socket (nofork). The shell starts filan and lets it print the socket addresses to stderr (your terminal window). </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>echo -e &quot;\0\14\0\0\c&quot; |socat -u - file:/usr/bin/squid.exe,seek=0x00074420</code></dt>
-<dd>  </dd>
+
 <dd> <p> functions as primitive binary editor: it writes the 4 bytes 000 014 000 000 to the executable /usr/bin/squid at offset 0x00074420 (this is a real world patch to make the squid executable from Cygwin run under Windows, actual per May 2004). </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>socat - tcp:<a rel="nofollow" href="http://www.blackhat.org">www.blackhat.org</a>:31337,readbytes=1000</code></dt>
-<dd>  </dd>
+
 <dd> <p> connects to an unknown service and prevents being flooded. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>socat -U TCP:target:9999,end-close TCP-L:8888,reuseaddr,fork</code></dt>
-<dd>  </dd>
+
 <dd> <p> merges data arriving from different TCP streams on port 8888 to just one stream to target:9999. The end-close option prevents the child processes forked off by the second address from terminating the shared connection to 9999 (close\(2) just unlinks the inode which stays active as long as the parent process lives; shutdown\(2) would actively terminate the connection). </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>socat - UDP4-DATAGRAM:192.168.1.0:123,sp=123,broadcast,range=192.168.1.0/24</code></dt>
-<dd>  </dd>
+
 <dd> <p> sends a broadcast to the network 192.168.1.0/24 and receives the replies of the timeservers there. Ignores NTP packets from hosts outside this network. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>socat - SOCKET-DATAGRAM:2:2:17:x007bxc0a80100x0000000000000000,bind=x007bx00000000x0000000000000000,setsockopt-int=1:6:1,range=x0000xc0a80100x0000000000000000:x0000xffffff00x0000000000000000</code></dt>
-<dd>  </dd>
+
 <dd> <p> is semantically equivalent to the previous example, but all parameters are specified in generic form. the value 6 of setsockopt-int is the Linux value for <code>SO_BROADCAST</code>. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>socat - IP4-DATAGRAM:255.255.255.255:44,broadcast,range=10.0.0.0/8</code></dt>
-<dd>  </dd>
+
 <dd> <p> sends a broadcast to the local network\(s) using protocol 44. Accepts replies from the private address range only. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>socat - UDP4-DATAGRAM:224.255.0.1:6666,bind=:6666,ip-add-membership=224.255.0.1:eth0</code></dt>
-<dd>  </dd>
+
 <dd> <p> transfers data from stdin to the specified multicast address using UDP. Both local and remote ports are 6666. Tells the interface eth0 to also accept multicast packets of the given group. Multiple hosts on the local network can run this command, so all data sent by any of the hosts will be received by all the other ones. Note that there are many possible reasons for failure, including IP-filters, routing issues, wrong interface selection by the operating system, bridges, or a badly configured switch. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>socat TCP:host2:4443 TUN:192.168.255.1/24,up</code></dt>
-<dd>  </dd>
+
 <dd> <p> establishes one side of a virtual (but not private!) network with host2 where a similar process might run, with UDP-L and tun address 192.168.255.2. They can reach each other using the addresses 192.168.255.1 and 192.168.255.2. Note that streaming eg. via TCP or SSL does not guarantee to retain packet boundaries and may thus cause packet loss. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>socat PTY,link=/var/run/ppp,raw,echo=0 INTERFACE:hdlc0</code></dt>
-<dd>  </dd>
+
 <dd> <p> circumvents the problem that pppd requires a serial device and thus might not be able to work on a synchronous line that is represented by a network device. socat creates a PTY to make pppd happy, binds to the network interface <code>hdlc0</code>, and can transfer data between both devices. Use pppd on device <code>/var/run/ppp</code> then. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>socat -T 1 -d -d TCP-L:10081,reuseaddr,fork,crlf SYSTEM:&quot;echo -e \&quot;\\\&quot;HTTP/1.0 200 OK\\\nDocumentType: text/plain\\\n\\\ndate: \$\(date\)\\\nserver:\$SOCAT_SOCKADDR:\$SOCAT_SOCKPORT\\\nclient: \$SOCAT_PEERADDR:\$SOCAT_PEERPORT\\\n\\\&quot;\&quot;; cat; echo -e \&quot;\\\&quot;\\\n\\\&quot;\&quot;&quot;</code></dt>
-<dd>  </dd>
+
 <dd> <p> creates a simple HTTP echo server: each HTTP client that connects gets a valid HTTP reply that contains information about the client address and port as it is seen by the server host, the host address (which might vary on multihomed servers), and the original client request. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>socat -d -d UDP4-RECVFROM:9999,so-broadcast,so-timestamp,ip-pktinfo,ip-recverr,ip-recvopts,ip-recvtos,ip-recvttl!!- SYSTEM:&#8216;export; sleep 1&#8217; |grep SOCAT</code></dt>
-<dd>  </dd>
+
 <dd> <p> waits for an incoming UDP packet on port 9999 and prints the environment variables provided by socat. On BSD based systems you have to replace <code>ip-pktinfo</code> with <code>ip-recvdstaddr</code>,<code>ip-recvif</code>. Especially interesting is SOCAT_IP_DSTADDR: it contains the target address of the packet which may be a unicast, multicast, or broadcast address. </p>
  </dd>
-<dd>  </dd>
-<dd>  </dd>
-<dd>  </dd></dl>
+
+
+</dl>
 <h2>DIAGNOSTICS</h2>
 <p> <code>Socat</code> uses a logging mechanism that allows to filter messages by severity. The severities provided are more or less compatible to the appropriate syslog priority. With one or up to four occurrences of the -d command line option, the lowest priority of messages that are issued can be selected. Each message contains a single uppercase character specifying the messages severity (one of F, E, W, N, I, or D) </p>
 <dl>
@@ -1975,109 +1975,109 @@ description: "socat – Multipurpose relay (SOcket CAT)"
 <dt><code>SOCAT_DEFAULT_LISTEN_IP</code> (input)</dt>
 <dd> <p> (Values 4 or 6) Sets the IP version to be used for listen, recv, and recvfrom addresses if no pf (protocol-family) option is given. Is overridden by socat options -4 or -6. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_PREFERRED_RESOLVE_IP</code> (input)</dt>
 <dd> <p> (Values 0, 4, or 6) Sets the IP version to be used when resolving target host names when version is not specified by address type, option pf (protocol-family), or address format. If name resolution does not return a matching entry, the first result (with differing IP version) is taken. With value 0, socat always selects the first record and its IP version. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_FORK_WAIT</code> (input)</dt>
 <dd> <p> Specifies the time (seconds) to sleep the parent and child processes after successful fork\(). Useful for debugging. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_VERSION</code> (output)</dt>
 <dd> <p> Socat sets this variable to its version string, e.g. <code>&quot;1.7.0.0&quot;</code> for released versions or e.g. <code>&quot;1.6.0.1+envvar&quot;</code> for temporary versions; can be used in scripts invoked by socat. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_PID</code> (output)</dt>
 <dd> <p> Socat sets this variable to its process id. In case of fork address option, SOCAT_PID gets the child processes id. Forking for exec and system does not change SOCAT_PID. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_PPID</code> (output)</dt>
 <dd> <p> Socat sets this variable to its process id. In case of fork, SOCAT_PPID keeps the pid of the master process. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_PEERADDR</code> (output)</dt>
 <dd> <p> With passive socket addresses (all LISTEN and RECVFROM addresses), this variable is set to a string describing the peers socket address. Port information is not included. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_PEERPORT</code> (output)</dt>
 <dd> <p> With appropriate passive socket addresses (TCP, UDP, and SCTP - LISTEN and RECVFROM), this variable is set to a string containing the number of the peer port. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_SOCKADDR</code> (output)</dt>
 <dd> <p> With all LISTEN addresses, this variable is set to a string describing the local socket address. Port information is not included example </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_SOCKPORT</code> (output)</dt>
 <dd> <p> With TCP-LISTEN, UDP-LISTEN, and SCTP-LISTEN addresses, this variable is set to the local port. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_TIMESTAMP</code> (output)</dt>
 <dd> <p> With all RECVFROM addresses where address option so-timestamp is applied, socat sets this variable to the resulting timestamp. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_IP_OPTIONS</code> (output)</dt>
 <dd> <p> With all IPv4 based RECVFROM addresses where address option ip-recvopts is applied, socat fills this variable with the IP options of the received packet. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_IP_DSTADDR</code> (output)</dt>
 <dd> <p> With all IPv4 based RECVFROM addresses where address option ip-recvdstaddr (BSD) or ip-pktinfo (other platforms) is applied, socat sets this variable to the destination address of the received packet. This is particularly useful to identify broadcast and multicast addressed packets. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_IP_IF</code> (output)</dt>
 <dd> <p> With all IPv4 based RECVFROM addresses where address option ip-recvif (BSD) or ip-pktinfo (other platforms) is applied, socat sets this variable to the name of the interface where the packet was received. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_IP_LOCADDR</code> (output)</dt>
 <dd> <p> With all IPv4 based RECVFROM addresses where address option ip-pktinfo is applied, socat sets this variable to the address of the interface where the packet was received. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_IP_TOS</code> (output)</dt>
 <dd> <p> With all IPv4 based RECVFROM addresses where address option ip-recvtos is applied, socat sets this variable to the TOS (type of service) of the received packet. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_IP_TTL</code> (output)</dt>
 <dd> <p> With all IPv4 based RECVFROM addresses where address option ip-recvttl is applied, socat sets this variable to the TTL (time to live) of the received packet. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_IPV6_HOPLIMIT</code> (output)</dt>
 <dd> <p> With all IPv6 based RECVFROM addresses where address option ipv6-recvhoplimit is applied, socat sets this variable to the hoplimit value of the received packet. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_IPV6_DSTADDR</code> (output)</dt>
 <dd> <p> With all IPv6 based RECVFROM addresses where address option ipv6-recvpktinfo is applied, socat sets this variable to the destination address of the received packet. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SOCAT_IPV6_TCLASS</code> (output)</dt>
 <dd> <p> With all IPv6 based RECVFROM addresses where address option ipv6-recvtclass is applied, socat sets this variable to the transfer class of the received packet. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>HOSTNAME</code> (input)</dt>
 <dd> <p> Is used to determine the hostname for logging (see -lh). </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>LOGNAME</code> (input)</dt>
 <dd> <p> Is used as name for the socks client user name if no socksuser is given. <br/>
  With options su and su-d, LOGNAME is set to the given user name. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>USER</code> (input)</dt>
 <dd> <p> Is used as name for the socks client user name if no socksuser is given and LOGNAME is empty. <br/>
  With options su and su-d, USER is set to the given user name. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>SHELL</code> (output)</dt>
 <dd> <p> With options su and su-d, SHELL is set to the login shell of the given user. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>PATH</code> (output)</dt>
 <dd> <p> Can be set with option path for exec and system addresses. </p>
  </dd>
-<dd>  </dd>
+
 <dt><code>HOME</code> (output)</dt>
 <dd> <p> With options su and su-d, HOME is set to the home directory of the given user. </p>
  </dd>
-<dd>  </dd></dl>
+</dl>
 <h2>CREDITS</h2>
 <p> The work of the following groups and organizations was invaluable for this project: </p>
 <p> The <i>FSF</i> (GNU, <a rel="nofollow" href="http://www.fsf.org/">http://www.fsf.org/</a> project with their free and portable development software and lots of other useful tools and libraries. </p>

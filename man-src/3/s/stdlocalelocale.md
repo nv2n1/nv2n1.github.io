@@ -4,6 +4,7 @@ name: "stdlocalelocale"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlocalelocale/"
+description: "std::locale::~locale - std::locale::~locale"
 ---
 
 std::locale::~locale - std::locale::~locale
@@ -29,5 +30,5 @@ Non-virtual destructor which decrements reference counts of all facets held by *
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a new locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a new locale 
 constructor <i>(public member function)</i> 

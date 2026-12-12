@@ -13,8 +13,7 @@ description: "usb_set_interface – Makes a particular alternate setting be curr
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the device whose interface is being updated</dd></dl>
+<dd>the device whose interface is being updated</dd></dl>
 <p> <i>interface</i></p>
 <dl>
 <dd>the interface being updated</dd></dl>

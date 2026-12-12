@@ -4,6 +4,7 @@ name: "snd_power_wait"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_power_wait/"
+description: "snd_power_wait - wait until the power-state is changed."
 ---
 
 snd_power_wait - wait until the power-state is changed.
@@ -15,7 +16,7 @@ snd_power_wait - wait until the power-state is changed.
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>soundcard structure</dd></dl>
+<dl><dd>soundcard structure</dd></dl>
  
 
  <i>power_state</i>

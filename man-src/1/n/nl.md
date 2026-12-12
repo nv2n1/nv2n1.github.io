@@ -10,37 +10,37 @@ description: "nl – number lines of files"
 
 <p> nl &#8211; number lines of files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>nl</code> [<i>,OPTION/</i>]&#8230; [<i>,FILE/</i>]&#8230;</p>
+<p> <code>nl</code> [<i>OPTION</i>]&#8230; [<i>FILE</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Write each FILE to standard output, with line numbers added. </p>
 <p> With no FILE, or when FILE is -, read standard input. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-b</code>, <code>&#8211;body-numbering</code>=<i>,STYLE/</i></dt>
+<dt><code>-b</code>, <code>--body-numbering</code>=<i>STYLE</i></dt>
 <dd> use STYLE for numbering body lines</dd>
-<dt><code>-d</code>, <code>&#8211;section-delimiter</code>=<i>,CC/</i></dt>
+<dt><code>-d</code>, <code>--section-delimiter</code>=<i>CC</i></dt>
 <dd> use CC for logical page delimiters</dd>
-<dt><code>-f</code>, <code>&#8211;footer-numbering</code>=<i>,STYLE/</i></dt>
+<dt><code>-f</code>, <code>--footer-numbering</code>=<i>STYLE</i></dt>
 <dd> use STYLE for numbering footer lines</dd>
-<dt><code>-h</code>, <code>&#8211;header-numbering</code>=<i>,STYLE/</i></dt>
+<dt><code>-h</code>, <code>--header-numbering</code>=<i>STYLE</i></dt>
 <dd> use STYLE for numbering header lines</dd>
-<dt><code>-i</code>, <code>&#8211;line-increment</code>=<i>,NUMBER/</i></dt>
+<dt><code>-i</code>, <code>--line-increment</code>=<i>NUMBER</i></dt>
 <dd> line number increment at each line</dd>
-<dt><code>-l</code>, <code>&#8211;join-blank-lines</code>=<i>,NUMBER/</i></dt>
+<dt><code>-l</code>, <code>--join-blank-lines</code>=<i>NUMBER</i></dt>
 <dd> group of NUMBER empty lines counted as one</dd>
-<dt><code>-n</code>, <code>&#8211;number-format</code>=<i>,FORMAT/</i></dt>
+<dt><code>-n</code>, <code>--number-format</code>=<i>FORMAT</i></dt>
 <dd> insert line numbers according to FORMAT</dd>
-<dt><code>-p</code>, <code>&#8211;no-renumber</code></dt>
+<dt><code>-p</code>, <code>--no-renumber</code></dt>
 <dd> do not reset line numbers for each section</dd>
-<dt><code>-s</code>, <code>&#8211;number-separator</code>=<i>,STRING/</i></dt>
+<dt><code>-s</code>, <code>--number-separator</code>=<i>STRING</i></dt>
 <dd> add STRING after (possible) line number</dd>
-<dt><code>-v</code>, <code>&#8211;starting-line-number</code>=<i>,NUMBER/</i></dt>
+<dt><code>-v</code>, <code>--starting-line-number</code>=<i>NUMBER</i></dt>
 <dd> first line number for each section</dd>
-<dt><code>-w</code>, <code>&#8211;number-width</code>=<i>,NUMBER/</i></dt>
+<dt><code>-w</code>, <code>--number-width</code>=<i>NUMBER</i></dt>
 <dd> use NUMBER columns for line numbers</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> Default options are: <code>-bt</code> <code>-d</code>&#8216;\:&#8217; <code>-fn</code> <code>-hn</code> <code>-i1</code> <code>-l1</code> <code>-n</code>&#8216;rn&#8217; <code>-s</code>&lt;TAB&gt; <code>-v1</code> <code>-w6</code> </p>
 <p> CC are two delimiter characters used to construct logical page delimiters; a missing second character implies &#8216;:&#8217;. </p>

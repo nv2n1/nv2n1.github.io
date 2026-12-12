@@ -4,6 +4,7 @@ name: "sb_end_pagefault"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sb_end_pagefault/"
+description: "sb_end_pagefault - drop write access to a superblock from a page fault"
 ---
 
 sb_end_pagefault - drop write access to a superblock from a page fault
@@ -15,7 +16,7 @@ sb_end_pagefault - drop write access to a superblock from a page fault
 <h2>Arguments</h2>
 
 <i>sb</i>
-<dl><dd></dd><dd>the super we wrote to</dd></dl>
+<dl><dd>the super we wrote to</dd></dl>
 
 <h2>Description</h2>
 

@@ -73,8 +73,7 @@ CONTROL := {
 <dt><code>eth</code><i> ETHHDR_FIELD</i></dt>
 <dd>Change an ETH header field. The supported keywords for <i>ETHHDR_FIELD</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>src</code></dt>
 <dd><code>dst</code> Source or destination MAC address in the standard format: XX:XX:XX:XX:XX:XX</dd>
 <dt><code>type</code></dt>
@@ -83,8 +82,7 @@ CONTROL := {
 <dt><code>ip</code><i> IPHDR_FIELD</i></dt>
 <dd>Change an IPv4 header field. The supported keywords for <i>IPHDR_FIELD</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>src</code></dt>
 <dd><code>dst</code> Source or destination IP address, a four-byte value.</dd>
 <dt><code>tos</code></dt>
@@ -99,8 +97,7 @@ CONTROL := {
 <dt><code>ip</code><i> BEYOND_IPHDR_FIELD</i></dt>
 <dd>Supported only for non-extended layered op. It is passed to the kernel as offsets relative to the beginning of the IP header and assumes the IP header is of minimum size (20 bytes). The supported keywords for <i>BEYOND_IPHDR_FIELD</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>dport</code></dt>
 <dd><code>sport</code> Destination or source port numbers, a 16-bit value. Indeed, IPv4 headers don&#8217;t contain this information. Instead, this will set an offset which suits at least TCP and UDP if the IP header is of minimum size (20 bytes). If not, this will do unexpected things.</dd>
 <dt><code>icmp_type</code></dt>
@@ -109,34 +106,30 @@ CONTROL := {
 <dt><code>ip</code><i> EX_IPHDR_FIELD</i></dt>
 <dd>Supported only when <i>ex</i> is used. The supported keywords for <i>EX_IPHDR_FIELD</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ttl</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dt><code>ip6</code><i> IP6HDR_FIELD</i></dt>
 <dd>The supported keywords for <i>IP6HDR_FIELD</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>src</code></dt>
 <dd><code>dst</code> <code>traffic_class</code> <code>flow_lbl</code> <code>payload_len</code> <code>nexthdr</code> <code>hoplimit</code></dd></dl>
 </dl>
 <dt><code>tcp</code><i> TCPHDR_FIELD</i></dt>
 <dd>The supported keywords for <i>TCPHDR_FIELD</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>sport</code></dt>
 <dd><code>dport</code> Source or destination TCP port number, a 16-bit value.</dd>
 <dt><code>flags</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dt><code>udp</code><i> UDPHDR_FIELD</i></dt>
 <dd>The supported keywords for <i>UDPHDR_FIELD</i> are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>sport</code></dt>
 <dd><code>dport</code> Source or destination TCP port number, a 16-bit value.</dd></dl>
 </dl>
@@ -157,8 +150,7 @@ CONTROL := {
 <dt><i>CONTROL</i></dt>
 <dd>The following keywords allow to control how the tree of qdisc, classes, filters and actions is further traversed after this action.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>reclassify</code></dt>
 <dd>Restart with the first filter in the current list.</dd>
 <dt><code>pipe</code></dt>
@@ -177,26 +169,26 @@ CONTROL := {
 <dd>tc qdisc replace dev eth0 root handle 1: htb tc qdisc add dev eth0 ingress handle ffff:</dd></dl>
 <p> Finally, a filter with <code>pedit</code> action can be added for each direction. In this case, <code>u32</code> is used matching on the port number to redirect from, while <code>pedit</code> then does the actual rewriting:</p>
 <dl>
-<dd>tc filter add dev eth0 parent 1: u32 \ <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>match ip dport 23 0xffff \<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>action pedit pedit munge ip dport set 22<br/>
- tc filter add dev eth0 parent ffff: u32 \ <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>match ip sport 22 0xffff \<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>action pedit pedit munge ip sport set 23<br/>
- tc filter add dev eth0 parent ffff: u32 \ <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>match ip sport 22 0xffff \<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>action pedit ex munge ip dst set 192.168.1.199<br/>
- tc filter add dev eth0 parent ffff: u32 \ <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>match ip sport 22 0xffff \<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>action pedit ex munge ip6 dst set fe80::dacb:8aff:fec7:320e<br/>
- tc filter add dev eth0 parent ffff: u32 \ <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>match ip sport 22 0xffff \<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>action pedit ex munge eth dst set 11:22:33:44:55:66<br/>
- tc filter add dev eth0 parent ffff: u32 \ <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>match ip dport 23 0xffff \<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>action pedit ex munge tcp dport set 22
+<dd>tc filter add dev eth0 parent 1: u32 \ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>match ip dport 23 0xffff \<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>action pedit pedit munge ip dport set 22<br/>
+ tc filter add dev eth0 parent ffff: u32 \ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>match ip sport 22 0xffff \<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>action pedit pedit munge ip sport set 23<br/>
+ tc filter add dev eth0 parent ffff: u32 \ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>match ip sport 22 0xffff \<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>action pedit ex munge ip dst set 192.168.1.199<br/>
+ tc filter add dev eth0 parent ffff: u32 \ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>match ip sport 22 0xffff \<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>action pedit ex munge ip6 dst set fe80::dacb:8aff:fec7:320e<br/>
+ tc filter add dev eth0 parent ffff: u32 \ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>match ip sport 22 0xffff \<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>action pedit ex munge eth dst set 11:22:33:44:55:66<br/>
+ tc filter add dev eth0 parent ffff: u32 \ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>match ip dport 23 0xffff \<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>action pedit ex munge tcp dport set 22
 </dd></dl>
 <p> To rewrite just part of a field, use the <code>retain</code> directive. E.g. to overwrite the DSCP part of a dsfield with $DSCP, without touching ECN:</p>
 <dl>
-<dd>tc filter add dev eth0 ingress flower &#8230; \ <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>action pedit ex munge ip dsfield set $((DSCP &lt;&lt; 2)) retain 0xfc
+<dd>tc filter add dev eth0 ingress flower &#8230; \ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>action pedit ex munge ip dsfield set $((DSCP &lt;&lt; 2)) retain 0xfc
 </dd></dl>
 <p> And vice versa, to set ECN to e.g. 1 without impacting DSCP:</p>
 <dl>
-<dd>tc filter add dev eth0 ingress flower &#8230; \ <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>action pedit ex munge ip dsfield set 1 retain 0x3
+<dd>tc filter add dev eth0 ingress flower &#8230; \ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>action pedit ex munge ip dsfield set 1 retain 0x3
 </dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-tc/">tc</a></code>(8), <code><a href="/docs/linux/man/8-tc-htb/">tc-htb</a></code>(8), <code><a href="/docs/linux/man/8-tc-u32/">tc-u32</a></code>(8) </p>

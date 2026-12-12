@@ -18,7 +18,7 @@ description: "febootstrap-supermin-helper – Reconstruct initramfs from supermi
 <p> <tt>&quot;kernel&quot;</tt> and <tt>&quot;initrd&quot;</tt> are the temporary output files that this script produces. These output files are meant to be used just for booting the appliance, and should be deleted straight afterwards.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;kmods file</code></dt>
+<dt><code>--kmods file</code></dt>
 <dd>If this option is specified, then <tt>&quot;file&quot;</tt> should be a list of wildcards matching kernel module names, eg: </dd>
 <pre> virtio*.ko
  scsi*.ko

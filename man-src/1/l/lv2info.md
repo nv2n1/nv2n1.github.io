@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-lv2info/"
 description: "lv2info – print information about an installed LV2 plugin."
 ---
 
-<p> <code>lv2info &#8211; print information about an installed LV2 plugin.</code> </p>
+<p> <code>lv2info -- print information about an installed LV2 plugin.</code> </p>
 <h2>SYNOPSIS</h2>
 <p> <code>lv2info PLUGIN_URI</code> </p>
 <h2>OPTIONS</h2>
@@ -17,9 +17,9 @@ description: "lv2info – print information about an installed LV2 plugin."
 <dd> Write Turtle description of plugin to FILE </dd>
 <dt>-m FILE</dt>
 <dd> Add record of plugin to manifest FILE </dd>
-<dt>&#8211;help</code></dt>
+<dt>--help</code></dt>
 <dd> Display help and exit </dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version information and exit </dd>
 </dl>
 <h2>SEE ALSO</h2>

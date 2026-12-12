@@ -4,6 +4,7 @@ name: "ncl_wmlabc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_wmlabc/"
+description: "WMLABC - plots weather map city names and daily hi/lows."
 ---
 
 WMLABC - plots weather map city names and daily hi/lows.

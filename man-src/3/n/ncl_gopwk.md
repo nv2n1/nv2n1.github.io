@@ -4,6 +4,7 @@ name: "ncl_gopwk"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gopwk/"
+description: "GOPWK (Open workstation) - opens a GKS workstation."
 ---
 
 GOPWK (Open workstation) - opens a GKS workstation.

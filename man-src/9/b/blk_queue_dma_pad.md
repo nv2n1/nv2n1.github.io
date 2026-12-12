@@ -4,6 +4,7 @@ name: "blk_queue_dma_pad"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_queue_dma_pad/"
+description: "blk_queue_dma_pad - set pad mask"
 ---
 
 blk_queue_dma_pad - set pad mask
@@ -15,7 +16,7 @@ blk_queue_dma_pad - set pad mask
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>the request queue for the device</dd></dl>
+<dl><dd>the request queue for the device</dd></dl>
  
 
  <i>mask</i>

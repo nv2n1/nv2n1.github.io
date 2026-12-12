@@ -4,6 +4,7 @@ name: "globus_thread_common-h"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_thread_common-h/"
+description: "globus_thread_common.h - Common Thread Interface."
 ---
 
 globus_thread_common.h - 

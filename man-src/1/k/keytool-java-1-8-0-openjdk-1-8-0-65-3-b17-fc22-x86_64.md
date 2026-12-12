@@ -14,13 +14,11 @@ description: "keytool – Manages a keystore (database) of cryptographic keys, X
 <dt><i>commands</i></dt>
 <dd>See Commands. These commands are categorized by task as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Create or Add Data to the Keystore</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>-gencert</dd>
 <dt>&bull;</dt>
@@ -35,32 +33,28 @@ description: "keytool – Manages a keystore (database) of cryptographic keys, X
 <dt>&bull;</dt>
 <dd>Import Contents From Another Keystore</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>-importkeystore</dd></dl>
 </dl>
 <dt>&bull;</dt>
 <dd>Generate Certificate Request</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>-certreq</dd></dl>
 </dl>
 <dt>&bull;</dt>
 <dd>Export Data</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>-exportcert</dd></dl>
 </dl>
 <dt>&bull;</dt>
 <dd>Display Data</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>-list</dd>
 <dt>&bull;</dt>
@@ -73,8 +67,7 @@ description: "keytool – Manages a keystore (database) of cryptographic keys, X
 <dt>&bull;</dt>
 <dd>Manage the Keystore</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>-storepasswd</dd>
 <dt>&bull;</dt>
@@ -87,8 +80,7 @@ description: "keytool – Manages a keystore (database) of cryptographic keys, X
 <dt>&bull;</dt>
 <dd>Get Help</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>-help</dd></dl>
 </dl>
@@ -166,8 +158,7 @@ description: "keytool – Manages a keystore (database) of cryptographic keys, X
 <dd>The password that is used to protect the integrity of the keystore. </dd>
 <p> If the modifier <code>env</code> or <code>file</code> is not specified, then the password has the <code>value</code> argument, which must be at least 6 characters long. Otherwise, the password is retrieved as follows:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>env</code>: Retrieve the password from the environment variable named <code>argument</code>.</dd>
 <dt>&bull;</dt>
@@ -279,7 +270,7 @@ description: "keytool – Manages a keystore (database) of cryptographic keys, X
 <pre><code>{-providerClass </code><i>provider_class_name</i> {-providerArg <i>provider_arg</i>}}</pre>
 <pre><code>{-v} {-protected} {-Jjavaoption}</code></pre>
 <p>Reads the certificate or certificate chain (where the latter is supplied in a PKCS#7 formatted reply or a sequence of X.509 certificates) from the file <code>cert_file</code>, and stores it in the <code>keystore</code> entry identified by <code>alias</code>. If no file is specified, then the certificate or certificate chain is read from <code>stdin</code>. </p>
-<p> The <code>keytool</code> command can import X.509 v1, v2, and v3 certificates, and PKCS#7 formatted certificate chains consisting of certificates of that type. The data to be imported must be provided either in binary encoding format or in printable encoding format (also known as Base64 encoding) as defined by the Internet RFC 1421 standard. In the latter case, the encoding must be bounded at the beginning by a string that starts with <code>&#8211;</code><code>&#8212;-BEGIN</code>, and bounded at the end by a string that starts with <code>&#8212;&#8211;END</code>. </p>
+<p> The <code>keytool</code> command can import X.509 v1, v2, and v3 certificates, and PKCS#7 formatted certificate chains consisting of certificates of that type. The data to be imported must be provided either in binary encoding format or in printable encoding format (also known as Base64 encoding) as defined by the Internet RFC 1421 standard. In the latter case, the encoding must be bounded at the beginning by a string that starts with <code>--</code><code>&#8212;-BEGIN</code>, and bounded at the end by a string that starts with <code>&#8212;--END</code>. </p>
 <p> You import a certificate for two reasons: To add it to the list of trusted certificates, and to import a certificate reply received from a certificate authority (CA) as the result of submitting a Certificate Signing Request to that CA (see the <code>-certreq</code> option in Commands). </p>
 <p> Which type of import is intended is indicated by the value of the <code>-alias</code> option. If the alias does not point to a key entry, then the <code>keytool</code> command assumes you are adding a trusted certificate entry. In this case, the alias should not already exist in the keystore. If the alias does already exist, then the <code>keytool</code> command outputs an error because there is already a trusted certificate for that alias, and does not import the certificate. If the alias points to a key entry, then the <code>keytool</code> command assumes you are importing a certificate reply.</p>
 </dd><dt>-importpassword</dt>

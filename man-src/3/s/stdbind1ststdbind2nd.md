@@ -45,12 +45,12 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;0 deg = 0 rad<br/>
-&nbsp;<wbr>&nbsp;30 deg = 0.523599 rad<br/>
-&nbsp;<wbr>&nbsp;45 deg = 0.785398 rad<br/>
-&nbsp;<wbr>&nbsp;60 deg = 1.0472 rad<br/>
-&nbsp;<wbr>&nbsp;90 deg = 1.5708 rad<br/>
-&nbsp;<wbr>&nbsp;180 deg = 3.14159 rad</p>
+<p>&nbsp;&nbsp;0 deg = 0 rad<br/>
+&nbsp;&nbsp;30 deg = 0.523599 rad<br/>
+&nbsp;&nbsp;45 deg = 0.785398 rad<br/>
+&nbsp;&nbsp;60 deg = 1.0472 rad<br/>
+&nbsp;&nbsp;90 deg = 1.5708 rad<br/>
+&nbsp;&nbsp;180 deg = 3.14159 rad</p>
 <h2>See also</h2>
 <p>binder1st function object holding a binary function and one of its arguments<br/>
 binder2nd <i>(class template)</i><br/>

@@ -17,7 +17,7 @@ description: "booth-keygen – generate authentication key"
 <dl>
 <dd>The file to contain the generated key. Defaults to <i>/etc/booth/authkey</i>. Use absolute paths.</dd></dl>
 <h2>Options</h2>
-<p><code>-h</code>, <code>&#8211;help</code></p>
+<p><code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Print usage.</dd></dl>
 <h2>Exit Status</h2>

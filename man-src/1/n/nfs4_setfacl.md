@@ -30,24 +30,24 @@ description: "nfs4_setfacl, nfs4_editfacl – manipulate NFSv4 file/directory ac
 <dd> set <i>file</i>&#8216;s ACL to <i>acl_spec</i>.</dd>
 <dt><code>-S </code><i>acl_file</i></dt>
 <dd> set <i>file</i>&#8216;s ACL to the acl_spec in <i>acl_file</i>.</dd>
-<dt><code>-e</code>,<code> &#8211;edit</code></dt>
+<dt><code>-e</code>,<code> --edit</code></dt>
 <dd> edit <i>file</i>&#8216;s ACL in the editor defined in the EDITOR environment variable (DEFAULT: <code><a href="/docs/linux/man/1-vi/">vi</a></code>(1)) and set the resulting ACL upon a clean exit, assuming changes made in the editor were saved. Note that if multiple <i>files</i> are specified, the editor will be serially invoked once per <i>file</i>.</dd>
 <dt><code>-m </code><i>from_ace to_ace</i></dt>
 <dd> modify <i>file</i>&#8216;s ACL in-place by replacing <i>from_ace</i> with <i>to_ace</i>.</dd>
-<dt><code>-?</code>, <code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>-h</code>, <code>--help</code></dt>
 <dd> display help text and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> display this program&#8217;s version and exit.</dd></dl>
 <p> NOTE: if &#8216;-&#8216; is given as the <i>acl_file</i> with the <code>-A</code>/<code>-X</code>/<code>-S</code> flags, the acl_spec will be read from stdin.</p>
 <h3>OPTIONS</h3>
 <dl>
-<dt><code>-R</code>,<code> &#8211;recursive</code></dt>
+<dt><code>-R</code>,<code> --recursive</code></dt>
 <dd> recursively apply to a directory&#8217;s files and subdirectories. Similar to <code><a href="/docs/linux/man/1-setfacl/">setfacl</a></code>(1), the default behavior is to follow symlinks given on the command line and to skip symlinks encountered while recursing through directories.</dd>
-<dt><code>-L</code>,<code> &#8211;logical</code></dt>
-<dd> in conjunction with <code>-R</code>/<code>&#8211;recursive</code>, a logical walk follows all symbolic links.</dd>
-<dt><code>-P</code>,<code> &#8211;physical</code></dt>
-<dd> in conjunction with <code>-R</code>/<code>&#8211;recursive</code>, a physical walk skips all symbolic links.</dd>
-<dt><code>&#8211;test</code></dt>
+<dt><code>-L</code>,<code> --logical</code></dt>
+<dd> in conjunction with <code>-R</code>/<code>--recursive</code>, a logical walk follows all symbolic links.</dd>
+<dt><code>-P</code>,<code> --physical</code></dt>
+<dd> in conjunction with <code>-R</code>/<code>--recursive</code>, a physical walk skips all symbolic links.</dd>
+<dt><code>--test</code></dt>
 <dd> display results of <code>COMMAND</code>, but do not save changes. </dd>
 </dl>
 <h2>PERMISSIONS ALIASES</h2>
@@ -57,8 +57,7 @@ description: "nfs4_setfacl, nfs4_editfacl – manipulate NFSv4 file/directory ac
 <h2>EXAMPLES</h2>
 <p> Assume that the file `foo&#8217; has the following NFSv4 ACL for the following examples:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 A::OWNER@:rwatTnNcCy
 D::OWNER@:x
@@ -71,31 +70,31 @@ D::EVERYONE@:waxTC
 <dl>
 <dt>&#8211;</dt>
 <dd> add ACE granting `alice [at] nfsdomain.org&#8217; generic &quot;read&quot; and &quot;execute&quot; access (defaults to prepending ACE to ACL):<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>$ nfs4_setfacl -a A::alice [at] nfsdomain.org:rxtncy foo</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$ nfs4_setfacl -a A::alice [at] nfsdomain.org:rxtncy foo</dd>
 <dt>&#8211;</dt>
 <dd> add the same ACE as above, but using aliases:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>$ nfs4_setfacl -a A::alice [at] nfsdomain.org:RX foo</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$ nfs4_setfacl -a A::alice [at] nfsdomain.org:RX foo</dd>
 <dt>&#8211;</dt>
 <dd> edit existing ACL in a text editor and set modified ACL on clean save/exit:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>$ nfs4_setfacl -e foo</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$ nfs4_setfacl -e foo</dd>
 <dt>&#8211;</dt>
 <dd> set ACL (overwrites original) to contents of a <i>spec_file</i> named `newacl.txt&#8217;:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>$ nfs4_setfacl -S newacl.txt foo</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$ nfs4_setfacl -S newacl.txt foo</dd>
 <dt>&#8211;</dt>
 <dd> recursively set the ACLs of all files and subdirectories in the current directory, skipping all symlinks encountered, to the ACL contained in the <i>spec_file</i> named `newacl.txt&#8217;:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>$ nfs4_setfacl -R -P -S newacl.txt *</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$ nfs4_setfacl -R -P -S newacl.txt *</dd>
 <dt>&#8211;</dt>
 <dd> delete the first ACE, but only print the resulting ACL (does not save changes):<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>$ nfs4_setfacl &#8211;test -x 1 foo</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$ nfs4_setfacl &#8211;test -x 1 foo</dd>
 <dt>&#8211;</dt>
 <dd> delete the last two ACEs above:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>$ nfs4_setfacl -x A::EVERYONE [at] rtncy,D::EVERYONE@:waxTC foo</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$ nfs4_setfacl -x A::EVERYONE [at] rtncy,D::EVERYONE@:waxTC foo</dd>
 <dt>&#8211;</dt>
 <dd> modify (in-place) the second ACE above:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>$ nfs4_setfacl -m D::OWNER@:x D::OWNER@:xo foo</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$ nfs4_setfacl -m D::OWNER@:x D::OWNER@:xo foo</dd>
 <dt>&#8211;</dt>
 <dd> set ACLs of `bar&#8217; and `frobaz&#8217; to ACL of `foo&#8217;:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>$ nfs4_getfacl foo | nfs4_setfacl -S &#8211; bar frobaz
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$ nfs4_getfacl foo | nfs4_setfacl -S &#8211; bar frobaz
 </dd></dl>
 <h2>AUTHORS</h2>
 <p> <code>nfs4_setfacl </code> was written by people at CITI, the Center for Information Technology Integration (<i><a rel="nofollow" href="http://www.citi.umich.edu">http://www.citi.umich.edu</a></i>). This manpage was written by David Richter.</p>

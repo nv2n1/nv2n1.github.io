@@ -13,8 +13,7 @@ description: "trace_block_bio_frontmerge – merging block operation to the begi
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>queue holding operation</dd></dl>
+<dd>queue holding operation</dd></dl>
 <p> <i>rq</i></p>
 <dl>
 <dd>request bio is being merged into</dd></dl>

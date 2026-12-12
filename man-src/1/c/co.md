@@ -14,7 +14,7 @@ description: "co – check out RCS revisions"
 <h2>DESCRIPTION</h2>
 <p> <code>co</code> retrieves a revision from each RCS file and stores it into the corresponding working file. </p>
 <p> Filenames matching an RCS suffix denote RCS files; all others denote working files. Names are paired as explained in <code><a href="/docs/linux/man/1-ci/">ci</a></code>(1). </p>
-<p> Revisions of an RCS file can be checked out locked or unlocked. Locking a revision prevents overlapping updates. A revision checked out for reading or processing (e.g., compiling) need not be locked. A revision checked out for editing and later checkin must normally be locked. Checkout with locking fails if the revision to be checked out is currently locked by another user. (A lock can be broken with <code><a href="/docs/linux/man/1-rcs/">rcs</a></code>(1).)&nbsp;<wbr> Checkout with locking also requires the caller to be on the access list of the RCS file, unless he is the owner of the file or the superuser, or the access list is empty. Checkout without locking is not subject to accesslist restrictions, and is not affected by the presence of locks. </p>
+<p> Revisions of an RCS file can be checked out locked or unlocked. Locking a revision prevents overlapping updates. A revision checked out for reading or processing (e.g., compiling) need not be locked. A revision checked out for editing and later checkin must normally be locked. Checkout with locking fails if the revision to be checked out is currently locked by another user. (A lock can be broken with <code><a href="/docs/linux/man/1-rcs/">rcs</a></code>(1).)&nbsp; Checkout with locking also requires the caller to be on the access list of the RCS file, unless he is the owner of the file or the superuser, or the access list is empty. Checkout without locking is not subject to accesslist restrictions, and is not affected by the presence of locks. </p>
 <p> A revision is selected by options for revision or branch number, checkin date/time, author, or state. When the selection options are applied in combination, <code>co</code> retrieves the latest revision that satisfies all of them. If none of the selection options is specified, <code>co</code> retrieves the latest revision on the default branch (normally the trunk, see the <code>-b</code> option of <code><a href="/docs/linux/man/1-rcs/">rcs</a></code>(1)). A revision or branch number can be attached to any of the options <code>-f</code>, <code>-I</code>, <code>-l</code>, <code>-M</code>, <code>-p</code>, <code>-q</code>, <code>-r</code>, or <code>-u</code>. The options <code>-d</code> (date), <code>-s</code> (state), and <code>-w</code> (author) retrieve from a single branch, the <i>selected</i> branch, which is either specified by one of <code>-f</code>, &#8230;, <code>-u</code>, or the default branch. </p>
 <p> A <code>co</code> command applied to an RCS file with no revisions creates a zero-length working file. <code>co</code> always performs keyword substitution (see below).</p>
 <h2>OPTIONS</h2>
@@ -38,7 +38,7 @@ description: "co – check out RCS revisions"
 <dt><code>-kb</code></dt>
 <dd> Generate a binary image of the old keyword string. This acts like <code>-ko</code>, except it performs all working file input and output in binary mode. This makes little difference on Posix and Unix hosts, but on DOS-like hosts one should use <code>rcs -i -kb</code> to initialize an RCS file intended to be used for binary files. Also, on all hosts, <code><a href="/docs/linux/man/1-rcsmerge/">rcsmerge</a></code>(1) normally refuses to merge files when <code>-kb</code> is in effect.</dd>
 <dt><code>-kv</code></dt>
-<dd> Generate only keyword values for keyword strings. For example, for the <code>Revision</code> keyword, generate the string <code>5.9.0</code> instead of <code>$Revision: 5.9.0 $</code>. This can help generate files in programming languages where it is hard to strip keyword delimiters like <code>$Revision:&nbsp;<wbr>$</code> from a string. However, further keyword substitution cannot be performed once the keyword names are removed, so this option should be used with care. Because of this danger of losing keywords, this option cannot be combined with <code>-l</code>, and the owner write permission of the working file is turned off; to edit the file later, check it out again without <code>-kv</code>.</dd>
+<dd> Generate only keyword values for keyword strings. For example, for the <code>Revision</code> keyword, generate the string <code>5.9.0</code> instead of <code>$Revision: 5.9.0 $</code>. This can help generate files in programming languages where it is hard to strip keyword delimiters like <code>$Revision:&nbsp;$</code> from a string. However, further keyword substitution cannot be performed once the keyword names are removed, so this option should be used with care. Because of this danger of losing keywords, this option cannot be combined with <code>-l</code>, and the owner write permission of the working file is turned off; to edit the file later, check it out again without <code>-kv</code>.</dd>
 <dt><code>-p</code>[<i>rev</i>]</dt>
 <dd> prints the retrieved revision on the standard output rather than storing it in the working file. This option is useful when <code>co</code> is part of a pipe.</dd>
 <dt><code>-q</code>[<i>rev</i>]</dt>
@@ -49,8 +49,7 @@ description: "co – check out RCS revisions"
 <dd> retrieves the latest revision on the selected branch whose checkin date/time is less than or equal to <i>date</i>. The date and time can be given in free format. The time zone <code>LT</code> stands for local time; other common time zone names are understood. For example, the following <i>date</i>s are equivalent if local time is January 11, 1990, 8pm Pacific Standard Time, eight hours west of Coordinated Universal Time (UTC):</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>8:00 pm lt</code>
 <code>4:00 AM, Jan. 12, 1990</code>             default is UTC
@@ -78,8 +77,7 @@ description: "co – check out RCS revisions"
 <dt><code>-j</code><i>joinlist</i></dt>
 <dd> generates a new revision which is the join of the revisions on <i>joinlist</i>. This option is largely obsoleted by <code><a href="/docs/linux/man/1-rcsmerge/">rcsmerge</a></code>(1) but is retained for backwards compatibility.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <i>joinlist</i> is a comma-separated list of pairs of the form <i>rev2</i><code>:</code><i>rev3,</i> where <i>rev2</i> and <i>rev3</i> are (symbolic or numeric) revision numbers. For the initial such pair, <i>rev1</i> denotes the revision selected by the above options <code>-f</code>, &#8230;, <code>-w</code>. For all other pairs, <i>rev1</i> denotes the revision generated by the previous pair. (Thus, the output of one join becomes the input to the next.) </p>
 <p> For each pair, <code>co</code> joins revisions <i>rev1</i> and <i>rev3</i> with respect to <i>rev2</i>. This means that all changes that transform <i>rev2</i> into <i>rev1</i> are applied to a copy of <i>rev3</i>. This is particularly useful if <i>rev1</i> and <i>rev3</i> are the ends of two branches that have <i>rev2</i> as a common ancestor. If <i>rev1</i>&lt;<i>rev2</i>&lt;<i>rev3</i> on the same branch, joining generates a new revision which is like <i>rev3,</i> but with all changes that lead from <i>rev1</i> to <i>rev2</i> undone. If changes from <i>rev2</i> to <i>rev1</i> overlap with changes from <i>rev2</i> to <i>rev3,</i> <code>co</code> reports overlaps as described in <code><a href="/docs/linux/man/1-merge/">merge</a></code>(1). </p>
 <p> For the initial pair, <i>rev2</i> can be omitted. The default is the common ancestor. If any of the arguments indicate branches, the latest revisions on those branches are assumed. The options <code>-l</code> and <code>-u</code> lock or unlock <i>rev1</i>.</dd></dl>
@@ -93,8 +91,7 @@ description: "co – check out RCS revisions"
 <dd> specifies the date output format in keyword substitution, and specifies the default time zone for <i>date</i> in the <code>-d</code><i>date</i> option. The <i>zone</i> should be empty, a numeric UTC offset, or the special string <code>LT</code> for local time. The default is an empty <i>zone</i>, which uses the traditional RCS format of UTC without any time zone indication and with slashes separating the parts of the date; otherwise, times are output in ISO 8601 format with time zone indication. For example, if local time is January 11, 1990, 8pm Pacific Standard Time, eight hours west of UTC, then the time is output as follows:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>option</i>      <i>time output</i>
 <code>-z</code>          <code>1990/01/12 04:00:00</code>          <i>(default)</i>
@@ -122,12 +119,10 @@ description: "co – check out RCS revisions"
 <dt><code>$Log$</code></dt>
 <dd> The log message supplied during checkin, preceded by a header containing the RCS file name, the revision number, the author, and the date and time. With <code>-z</code><i>zone</i> a numeric time zone offset is appended; otherwise, the date is UTC. Existing log messages are <i>not</i> replaced. Instead, the new log message is inserted after <code>$Log:</code>&#8230;<code>$</code>. This is useful for accumulating a complete change log in a source file.</dd>
 <dl>
-<dt>
-</dt><dd>
-<p> Each inserted line is prefixed by the string that prefixes the <code>$Log$</code> line. For example, if the <code>$Log$</code> line is &#8220;<code>//&nbsp;<wbr>$Log: tan.cc&nbsp;<wbr>$</code>&#8221;, RCS prefixes each line of the log with &#8220;<code>//&nbsp;<wbr></code>&#8221;. This is useful for languages with comments that go to the end of the line. The convention for other languages is to use a &#8220;<code> * </code>&#8221; prefix inside a multiline comment. For example, the initial log comment of a C program conventionally is of the following form:</p>
+<dd>
+<p> Each inserted line is prefixed by the string that prefixes the <code>$Log$</code> line. For example, if the <code>$Log$</code> line is &#8220;<code>//&nbsp;$Log: tan.cc&nbsp;$</code>&#8221;, RCS prefixes each line of the log with &#8220;<code>//&nbsp;</code>&#8221;. This is useful for languages with comments that go to the end of the line. The convention for other languages is to use a &#8220;<code> * </code>&#8221; prefix inside a multiline comment. For example, the initial log comment of a C program conventionally is of the following form:</p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>/*
 * $Log$
@@ -136,7 +131,7 @@ description: "co – check out RCS revisions"
 </dd></dl>
 <p> For backwards compatibility with older versions of RCS, if the log prefix is <code>/*</code> or <code>(*</code> surrounded by optional white space, inserted log lines contain a space instead of <code>/</code> or <code>(</code>; however, this usage is obsolescent and should not be relied on.</dl>
 <dt><code>$Name$</code></dt>
-<dd> The symbolic name used to check out the revision, if any. For example, <code>co -rJoe</code> generates <code>$Name: Joe&nbsp;<wbr>$</code>. Plain <code>co</code> generates just <code>$Name:&nbsp;<wbr>&nbsp;<wbr>$</code>.</dd>
+<dd> The symbolic name used to check out the revision, if any. For example, <code>co -rJoe</code> generates <code>$Name: Joe&nbsp;$</code>. Plain <code>co</code> generates just <code>$Name:&nbsp;&nbsp;$</code>.</dd>
 <dt><code>$RCSfile$</code></dt>
 <dd> The RCS file name without directory components.</dd>
 <dt><code>$Revision$</code></dt>
@@ -147,8 +142,7 @@ description: "co – check out RCS revisions"
 <dd> The state assigned to the revision with the <code>-s</code> option of <code><a href="/docs/linux/man/1-rcs/">rcs</a></code>(1) or <code><a href="/docs/linux/man/1-ci/">ci</a></code>(1).</dd></dl>
 <p> The following characters in keyword values are represented by escape sequences to keep keyword strings well-formed. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>char     escape sequence</i>
 tab      <code>	</code>
@@ -185,12 +179,10 @@ $        $
 <p> Walter F. Tichy, RCS&#8211;A System for Version Control, <i>Software&#8211;Practice &amp; Experience</i> <code>15</code>, 7 (July 1985), 637-654. </p>
 <p> The full documentation for RCS is maintained as a Texinfo manual. If the <code><a href="/docs/linux/man/1-info/">info</a></code>(1) and RCS programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info rcs</code></dd></dl>
+<dd> <code>info rcs</code></dd></dl>
 <p> should give you access to the complete manual. Additionally, the RCS homepage:</p>
 <dl>
-<dt>
-</dt><dd> <code><a rel="nofollow" href="http://www.gnu.org/software/rcs/">http://www.gnu.org/software/rcs/</a></code></dd></dl>
+<dd> <code><a rel="nofollow" href="http://www.gnu.org/software/rcs/">http://www.gnu.org/software/rcs/</a></code></dd></dl>
 <p> has news and links to the latest release, development site, etc.</p>
 <h2>LIMITS</h2>
 <p> Links to the RCS and working files are not preserved. </p>

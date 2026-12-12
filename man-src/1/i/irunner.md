@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-irunner/"
 description: "irunner – interactive runner interface"
 ---
 
-<p> <code>irunner &#8211; interactive runner interface </code></p>
+<p> <code>irunner -- interactive runner interface </code></p>
 <h2>SYNOPSIS</h2>
 <pre>
 <code>irunner</code> [<i>options</i>] <i>file_to_run</i>
@@ -18,13 +18,13 @@ description: "irunner – interactive runner interface"
 <p> The already implemented runners are listed below; adding one for a new program is a trivial task, see the source for examples.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> show this help message and exit</dd>
-<dt><code>&#8211;ipython</code></dt>
+<dt><code>--ipython</code></dt>
 <dd> IPython interactive runner (default).</dd>
-<dt><code>&#8211;python</code></dt>
+<dt><code>--python</code></dt>
 <dd> Python interactive runner.</dd>
-<dt><code>&#8211;sage</code></dt>
+<dt><code>--sage</code></dt>
 <dd> SAGE interactive runner.</dd></dl>
 <h2>EXAMPLE</h2>
 <p> irunner.py &#8211;python &#8212; &#8211;help will pass &#8211;help to the python runner. Similarly, irunner.py &#8211;ipython &#8212; &#8211;interact script.ipy</p>

@@ -22,8 +22,7 @@ description: "snmptranslate – translate MIB OID names between numeric and text
 <dd> Display a brief usage message and then exit.</dd>
 <dt><code>-m</code><i> MIBLIST</i></dt>
 <dd> Specifies a colon separated list of MIB modules to load for this application. This overrides the environment variable MIBS.</dd>
-<dt>
-</dt><dd> The special keyword <i>ALL</i> is used to specify all modules in all directories when searching for MIB files. Every file whose name does not begin with &quot;.&quot; will be parsed as if it were a MIB file.</dd>
+<dd> The special keyword <i>ALL</i> is used to specify all modules in all directories when searching for MIB files. Every file whose name does not begin with &quot;.&quot; will be parsed as if it were a MIB file.</dd>
 <dt><code>-M</code><i> DIRLIST</i></dt>
 <dd> Specifies a colon separated list of directories to search for MIBs. This overrides the environment variable MIBDIRS.</dd>
 <dt><code>-T</code><i> TRANSOPTS</i></dt>
@@ -57,18 +56,15 @@ description: "snmptranslate – translate MIB OID names between numeric and text
 <dt>&bull;</dt>
 <dd> snmptranslate -On -IR sysDescr<br/>
  will translate &quot;sysDescr&quot; to a more qualified form:</dd>
-<dt>
-</dt><dd> system.sysDescr</dd>
+<dd> system.sysDescr</dd>
 <dt>&bull;</dt>
 <dd> snmptranslate -Onf -IR sysDescr<br/>
  will translate &quot;sysDecr&quot; to:</dd>
-<dt>
-</dt><dd> .iso.org.dod.internet.mgmt.mib-2.system.sysDescr</dd>
+<dd> .iso.org.dod.internet.mgmt.mib-2.system.sysDescr</dd>
 <dt>&bull;</dt>
 <dd> snmptranslate -Td -OS system.sysDescr<br/>
  will translate &quot;sysDecr&quot; into:</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 SNMPv2 - MIB::sysDescr sysDescr OBJECT - TYPE-- FROM SNMPv2 - MIB-- TEXTUAL CONVENTION DisplayString SYNTAX OCTET STRING(0..255) DISPLAY - HINT "255a" MAX - ACCESS read - only STATUS current DESCRIPTION "A textual description of the entity. This
     value should include the full name and version identification of the system's hardware type,
@@ -80,8 +76,7 @@ SNMPv2 - MIB::sysDescr sysDescr OBJECT - TYPE-- FROM SNMPv2 - MIB-- TEXTUAL CONV
 </dd><dt>&bull;</dt>
 <dd> snmptranslate -Tp -OS system<br/>
  will print the following tree:</dd>
-<dt>
-</dt><dd>
+<dd>
 + &#8211;system(1) |<br/>
     +&#8211; -R&#8211; String sysDescr(1) | Textual Convention:DisplayString<br/>
                                                      |<br/>
@@ -106,8 +101,7 @@ SNMPv2 - MIB::sysDescr sysDescr OBJECT - TYPE-- FROM SNMPv2 - MIB-- TEXTUAL CONV
 <dt>&bull;</dt>
 <dd> snmptranslate -Ta | head<br/>
  will produce the following dump:</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 dump DEFINITIONS :: = BEGIN
     org ::
@@ -118,8 +112,7 @@ dump DEFINITIONS :: = BEGIN
 <dt>&bull;</dt>
 <dd> snmptranslate -Tl | head<br/>
  will produce the following dump:</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 .iso(1).org(3)
 .iso(1).org(3).dod(6)
@@ -137,8 +130,7 @@ dump DEFINITIONS :: = BEGIN
 <dt>&bull;</dt>
 <dd> snmptranslate -To | head<br/>
  will produce the following dump</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 .1.3
 .1.3.6
@@ -156,8 +148,7 @@ dump DEFINITIONS :: = BEGIN
 <dt>&bull;</dt>
 <dd> snmptranslate -Ts | head<br/>
  will produce the following dump</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 .iso.org
 .iso.org.dod
@@ -175,8 +166,7 @@ dump DEFINITIONS :: = BEGIN
 <dt>&bull;</dt>
 <dd> snmptranslate -Tt | head<br/>
  will produce the following dump</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   org(3) type=0
     dod(6) type=0

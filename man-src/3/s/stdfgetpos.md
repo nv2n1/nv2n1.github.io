@@ -4,6 +4,7 @@ name: "stdfgetpos"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfgetpos/"
+description: "std::fgetpos - std::fgetpos"
 ---
 
 std::fgetpos - std::fgetpos
@@ -30,9 +31,9 @@ pos - pointer to a fpos_t object to store the file position indicator to
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the current file position indicator 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the current file position indicator 
 ftell <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;moves the file position indicator to a specific location in a file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;moves the file position indicator to a specific location in a file 
 fseek <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;moves the file position indicator to a specific location in a file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;moves the file position indicator to a specific location in a file 
 fsetpos <i>(function)</i> 

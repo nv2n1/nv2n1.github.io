@@ -42,13 +42,13 @@ description: "h5import – Imports data into an existing or new HDF5 file."
 <dl>
 <dt><code>Dataset path</code></dt>
 <dd> If the groups in the path leading to the dataset do not exist, h5import will create them. If no group is specified, the dataset will be created as a member of the root group. If no dataset name is specified, the default name is dataset1 for the first input dataset, dataset2 for the second input dataset, dataset3 for the third input dataset, etc. h5import does not overwrite a pre-existing dataset of the specified or default name. When an existing dataset of a confilcting name is encountered, h5import quits with an error; the current input file and any subsequent input files are not processed.</dd>
-<dt><code>Output type <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></code></dt>
+<dt><code>Output type <tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt></code></dt>
 <dd> Datatype parameters for output data</dd>
 <dt><code>Output data class</code></dt>
 <dd> Signed or unsigned integer or floating point</dd>
 <dt><code>Output data size</code></dt>
 <dd> 8-, 16-, 32-, or 64-bit integer 32- or 64-bit floating point</dd>
-<dt><code>Output architecture <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></code></dt>
+<dt><code>Output architecture <tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt></code></dt>
 <dd> IEEE, STD, NATIVE (Default), Other architectures are included in the h5import design but are not implemented in this release.</dd>
 <dt><code>Output byte order </code></dt>
 <dd> Little- or big-endian. Relevant only if output architecture is IEEE, UNIX, or STD; fixed for other architectures.</dd>
@@ -67,12 +67,10 @@ description: "h5import – Imports data into an existing or new HDF5 file."
 <h2>FILES</h2>
 <p> A configuration file is specified with the -c config_file option:</p>
 <dl>
-<dt>
-</dt><dd> h5import infile -c config_file [infile &#8211; config_file2 &#8230;] -outfile outfile</dd></dl>
+<dd> h5import infile -c config_file [infile &#8211; config_file2 &#8230;] -outfile outfile</dd></dl>
 <p> The configuration file is an ASCII file and must be organized as &quot;Configuration_Keyword Value&quot; pairs, with one pair on each line. For example, the line indicating that the input data class (configuration keyword INPUT-CLASS) is floating point in a text file (value TEXTFP) would appear as follows:</p>
 <dl>
-<dt>
-</dt><dd> INPUT-CLASS TEXTFP</dd></dl>
+<dd> INPUT-CLASS TEXTFP</dd></dl>
 <p> A configuration file may have the following keywords each followed by one of the following defined values. One entry for each of the first two keywords, RANK and DIMENSION-SIZES, is required; all other keywords are optional. </p>
 <dl>
 <dt><code>RANK rank</code></dt>
@@ -84,45 +82,33 @@ description: "h5import – Imports data into an existing or new HDF5 file."
 <dt><code>INPUT-CLASS {TEXTIN|TEXTUIN|TEXTFP|TEXTFPE|IN|UIN|FP|STR}</code></dt>
 <dd> A string denoting the type of input data.</dd>
 <dl>
-<dt>
-</dt><dd> <code>TEXTIN</code> Input is signed integer data in an ASCII file.</dd></dl>
+<dd> <code>TEXTIN</code> Input is signed integer data in an ASCII file.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>TEXTUIN</code> Input is unsigned integer data in an ASCII file.</dd></dl>
+<dd> <code>TEXTUIN</code> Input is unsigned integer data in an ASCII file.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>TEXTFP</code> Input is floating point data in fixed notation (e.g., 325.34) in an ASCII file.</dd></dl>
+<dd> <code>TEXTFP</code> Input is floating point data in fixed notation (e.g., 325.34) in an ASCII file.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>TEXTFPE</code> Input is floating point data in scientific notation (e.g., 3.2534E+02) in an ASCII file. (Not implemented in this release.)</dd></dl>
+<dd> <code>TEXTFPE</code> Input is floating point data in scientific notation (e.g., 3.2534E+02) in an ASCII file. (Not implemented in this release.)</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>IN</code> Input is signed integer data in a binary file.</dd></dl>
+<dd> <code>IN</code> Input is signed integer data in a binary file.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>UIN</code> Input is unsigned integer data in a binary file.</dd></dl>
+<dd> <code>UIN</code> Input is unsigned integer data in a binary file.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>FP</code> Input is floating point data in a binary file. (Default)</dd></dl>
+<dd> <code>FP</code> Input is floating point data in a binary file. (Default)</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>STR</code> Input is character data in an ASCII file. With this value, the configuration keywords RANK, DIMENSION-SIZES, OUTPUT-CLASS, OUTPUT-SIZE, OUTPUT-ARCHITECTURE, and OUTPUT-BYTE-ORDER will be ignored. (Not implemented in this release.)</dd></dl>
+<dd> <code>STR</code> Input is character data in an ASCII file. With this value, the configuration keywords RANK, DIMENSION-SIZES, OUTPUT-CLASS, OUTPUT-SIZE, OUTPUT-ARCHITECTURE, and OUTPUT-BYTE-ORDER will be ignored. (Not implemented in this release.)</dd></dl>
 <dt><code>INPUT-SIZE {8|16|32|64}</code></dt>
 <dd> An integer denoting the size of the input data, in bits. For signed and unsigned integer data (TEXTIN, TEXTUIN, IN, or UIN) any of 8, 16, 32, or 64 may be used. The default is 32. For floating point data (TEXTFP, TEXTFPE, or FP), either 32 or 64 may be specified. The default is 32.</dd>
 <dt><code>OUTPUT-CLASS {IN|UIN|FP|STR}</code></dt>
 <dd> A string denoting the type of output data.</dd>
 <dl>
-<dt>
-</dt><dd> <code>IN</code> Output is signed integer data. (Default if INPUT-CLASS is IN or TEXTIN)</dd></dl>
+<dd> <code>IN</code> Output is signed integer data. (Default if INPUT-CLASS is IN or TEXTIN)</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>UIN</code> Output is unsigned integer data. (Default if INPUT-CLASS is UIN or TEXTUIN)</dd></dl>
+<dd> <code>UIN</code> Output is unsigned integer data. (Default if INPUT-CLASS is UIN or TEXTUIN)</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>FP</code> Output is floating point data. (Default if INPUT-CLASS is not specified or is FP, TEXTFP, or TEXTFPE)</dd></dl>
+<dd> <code>FP</code> Output is floating point data. (Default if INPUT-CLASS is not specified or is FP, TEXTFP, or TEXTFPE)</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>STR</code> Output is character data, to be written as a 1-dimensional array of strings. (Default if INPUT-CLASS is STR) (Not implemented in this release.)</dd></dl>
+<dd> <code>STR</code> Output is character data, to be written as a 1-dimensional array of strings. (Default if INPUT-CLASS is STR) (Not implemented in this release.)</dd></dl>
 <dt><code>OUTPUT-SIZE {8|16|32|64}</code></dt>
 <dd> An integer denoting the size of the output data, in bits. For signed and unsigned integer data (IN or UIN), any of the four sizes are valid. The default is the same as INPUT-SIZE, else 32. For floating point data (FP), either 32 or 64 may be specified. The default is the same as INPUT-SIZE, else 32.</dd>
 <dt><code>OUTPUT-ARCHITECTURE {NATIVE|STD|IEEE|INTEL|CRAY|MIPS|ALPHA|UNIX}</code></dt>
@@ -130,18 +116,16 @@ description: "h5import – Imports data into an existing or new HDF5 file."
 <dt><code>OUTPUT-BYTE-ORDER {BE|LE}</code></dt>
 <dd> A string denoting the output byte order. This entry is ignored if the OUTPUT-ARCHITECTURE is not specified or if it is not specified as IEEE, UNIX, or STD.</dd>
 <dl>
-<dt>
-</dt><dd> <code>BE</code> Big-endian. (Default)</dd></dl>
+<dd> <code>BE</code> Big-endian. (Default)</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>LE</code> Little-endian.</dd></dl>
+<dd> <code>LE</code> Little-endian.</dd></dl>
 </dl>
 <p> The following options are disabled by default, making the default storage properties no chunking, no compression, no external storage, and no extensible dimensions.</p>
 <dl>
 <dt><code>CHUNKED-DIMENSION-SIZES chunk_dims</code></dt>
 <dd> Dimension sizes of the chunk for chunked output data. A string of space-separated integers specifying the dimension sizes of the chunk for chunked output data. The number of dimensions must correspond to the value of RANK. The presence of this field indicates that the output dataset is to be stored in chunked layout; if this configuration field is absent, the dataset will be stored in contiguous layout.</dd>
 <dt><code>COMPRESSION-TYPE {GZIP}</code></dt>
-<dd> Type of compression to be used with chunked storage. Requires that CHUNKED-DIMENSION-SIZES be specified. <code>GZIP <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></code> is gzip compression. Othe compression algorithms are not implemented in this release of h5import.</dd>
+<dd> Type of compression to be used with chunked storage. Requires that CHUNKED-DIMENSION-SIZES be specified. <code>GZIP <tt>&nbsp;&nbsp;&nbsp;</tt></code> is gzip compression. Othe compression algorithms are not implemented in this release of h5import.</dd>
 <dt><code>COMPRESSION-PARAM [1-9]</code></dt>
 <dd> Compression level. Required if COMPRESSION-TYPE is specified. Gzip compression levels: 1 will result in the fastest compression while 9 will result in the best compression ratio. (Default: 6. The default gzip compression level is 6; not all compression methods will have a default level.)</dd>
 <dt><code>EXTERNAL-STORAGE external_file</code></dt>
@@ -173,12 +157,10 @@ description: "h5import – Imports data into an existing or new HDF5 file."
 <p> Using command-line arguments: </p>
 <p> This command creates a file out1 containing a single 2x3x4 32-bit integer dataset. Since no pathname is specified, the dataset is stored in out1 as /dataset1.</p>
 <dl>
-<dt>
-</dt><dd> h5import infile -dims 2,3,4 -type TEXTIN -size 32 -o out1</dd></dl>
+<dd> h5import infile -dims 2,3,4 -type TEXTIN -size 32 -o out1</dd></dl>
 <p> This command creates a file out2 containing a single a 20&#215;50 64-bit floating point dataset. The dataset is stored in out2 as /bin1/dset1.</p>
 <dl>
-<dt>
-</dt><dd> h5import infile -dims 20,50 -path bin1/dset1 -type FP -size 64 -o out2</dd></dl>
+<dd> h5import infile -dims 20,50 -path bin1/dset1 -type FP -size 64 -o out2</dd></dl>
 <p> Sample configuration files: The following configuration file specifies the following:</p>
 <dl>
 <dt>o</dt>
@@ -192,35 +174,25 @@ description: "h5import – Imports data into an existing or new HDF5 file."
 <dt>o</dt>
 <dd> The maximum dimension sizes of the output dataset will be 8x8x(unlimited).</dd></dl>
 <dl>
-<dt>
-</dt><dd> PATH work/h5/pkamat/First-set</dd></dl>
+<dd> PATH work/h5/pkamat/First-set</dd></dl>
 <dl>
-<dt>
-</dt><dd> INPUT-CLASS TEXTFP</dd></dl>
+<dd> INPUT-CLASS TEXTFP</dd></dl>
 <dl>
-<dt>
-</dt><dd> RANK 3</dd></dl>
+<dd> RANK 3</dd></dl>
 <dl>
-<dt>
-</dt><dd> DIMENSION-SIZES 5 2 4</dd></dl>
+<dd> DIMENSION-SIZES 5 2 4</dd></dl>
 <dl>
-<dt>
-</dt><dd> OUTPUT-CLASS FP</dd></dl>
+<dd> OUTPUT-CLASS FP</dd></dl>
 <dl>
-<dt>
-</dt><dd> OUTPUT-SIZE 64</dd></dl>
+<dd> OUTPUT-SIZE 64</dd></dl>
 <dl>
-<dt>
-</dt><dd> OUTPUT-ARCHITECTURE IEEE</dd></dl>
+<dd> OUTPUT-ARCHITECTURE IEEE</dd></dl>
 <dl>
-<dt>
-</dt><dd> OUTPUT-BYTE-ORDER LE</dd></dl>
+<dd> OUTPUT-BYTE-ORDER LE</dd></dl>
 <dl>
-<dt>
-</dt><dd> CHUNKED-DIMENSION-SIZES 2 2 2</dd></dl>
+<dd> CHUNKED-DIMENSION-SIZES 2 2 2</dd></dl>
 <dl>
-<dt>
-</dt><dd> MAXIMUM-DIMENSIONS 8 8 -1</dd></dl>
+<dd> MAXIMUM-DIMENSIONS 8 8 -1</dd></dl>
 <p> The next configuration file specifies the following:</p>
 <dl>
 <dt>o</dt>
@@ -234,32 +206,23 @@ description: "h5import – Imports data into an existing or new HDF5 file."
 <dt>o</dt>
 <dd> The output dataset will be stored in outfile at /Second-set.</dd></dl>
 <dl>
-<dt>
-</dt><dd> PATH Second-set</dd></dl>
+<dd> PATH Second-set</dd></dl>
 <dl>
-<dt>
-</dt><dd> INPUT-CLASS IN</dd></dl>
+<dd> INPUT-CLASS IN</dd></dl>
 <dl>
-<dt>
-</dt><dd> RANK 5</dd></dl>
+<dd> RANK 5</dd></dl>
 <dl>
-<dt>
-</dt><dd> DIMENSION-SIZES 6 3 5 2 4</dd></dl>
+<dd> DIMENSION-SIZES 6 3 5 2 4</dd></dl>
 <dl>
-<dt>
-</dt><dd> OUTPUT-CLASS IN</dd></dl>
+<dd> OUTPUT-CLASS IN</dd></dl>
 <dl>
-<dt>
-</dt><dd> OUTPUT-SIZE 32</dd></dl>
+<dd> OUTPUT-SIZE 32</dd></dl>
 <dl>
-<dt>
-</dt><dd> CHUNKED-DIMENSION-SIZES 2 2 2 2 2</dd></dl>
+<dd> CHUNKED-DIMENSION-SIZES 2 2 2 2 2</dd></dl>
 <dl>
-<dt>
-</dt><dd> COMPRESSION-TYPE GZIP</dd></dl>
+<dd> COMPRESSION-TYPE GZIP</dd></dl>
 <dl>
-<dt>
-</dt><dd> COMPRESSION-PARAM 7</dd></dl>
+<dd> COMPRESSION-PARAM 7</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/1-h5dump/">h5dump</a></i>(1), <i><a href="/docs/linux/man/1-h5ls/">h5ls</a></i>(1), <i><a href="/docs/linux/man/1-h5diff/">h5diff</a></i>(1), <i><a href="/docs/linux/man/1-h5repart/">h5repart</a></i>(1), <i><a href="/docs/linux/man/1-gif2h5/">gif2h5</a></i>(1), <i><a href="/docs/linux/man/1-h52gif/">h52gif</a></i>(1), <i>h5perf</i>(1)<br/>
-&nbsp;<wbr> </p>
+&nbsp; </p>

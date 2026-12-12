@@ -13,8 +13,7 @@ description: "crypto_aead_setauthsize – set authentication data size"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>cipher handle</dd></dl>
+<dd>cipher handle</dd></dl>
 <p> <i>authsize</i></p>
 <dl>
 <dd>size of the authentication data / tag in bytes</dd></dl>

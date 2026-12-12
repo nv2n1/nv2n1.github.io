@@ -34,7 +34,7 @@ description: "scsitape – control SCSI tape devices"
 <dd> Does a *short* erase (warning: does NOT work on all drives!).</dd>
 <dt><code>mark &lt;n&gt;</code></dt>
 <dd>
-&nbsp;<wbr>write&nbsp;<wbr>&lt;n&gt;&nbsp;<wbr>filemarks&nbsp;<wbr>(&nbsp;<wbr>&#8216;mark 0&#8217;&nbsp;<wbr>flushes the drive&#8217;s buffers&nbsp;<wbr>).&nbsp;<wbr></dd>
+&nbsp;write&nbsp;&lt;n&gt;&nbsp;filemarks&nbsp;(&nbsp;&#8216;mark 0&#8217;&nbsp;flushes the drive&#8217;s buffers&nbsp;).&nbsp;</dd>
 <dt><code>seek &lt;n&gt;</code></dt>
 <dd> Seek to a logical position &lt;n&gt; that was reported by a previous &#8216;tapeinfo&#8217; command.</dd>
 <dt><code>write &lt;blocksize&gt; </code></dt>

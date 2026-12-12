@@ -17,7 +17,7 @@ description: "gnutls_ia_set_server_avp_function – Used to set a AVP callback"
 <dt>gnutls_ia_server_credentials_t cred</dt>
 <dd> is a <code>gnutls_ia_server_credentials_t</code> structure.</dd>
 <dt>gnutls_ia_avp_func avp_func</dt>
-<dd></dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> Set the TLS/IA AVP callback handler used for the session. </p>
 <p> The callback&#8217;s function form is: int (*avp_func) (gnutls_session_t session, void *ptr, const char *last, size_t lastlen, char **next, size_t *nextlen); </p>
@@ -34,6 +34,5 @@ description: "gnutls_ia_set_server_avp_function – Used to set a AVP callback"
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>gnutls</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>gnutls</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info gnutls</code></dd></dl>
+<dd> <code>info gnutls</code></dd></dl>
 <p> should give you access to the complete manual. </p>

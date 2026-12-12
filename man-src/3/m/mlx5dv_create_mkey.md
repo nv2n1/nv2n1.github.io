@@ -5,6 +5,7 @@ name: "mlx5dv_create_mkey"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_create_mkey/"
+description: "mlx5dv_create_mkey - Creates an indirect mkey mlx5dv_create_mkey - Destroys an indirect mkey"
 ---
 
 mlx5dv_create_mkey - Creates an indirect mkey 
@@ -14,8 +15,7 @@ mlx5dv_create_mkey - Creates an indirect mkey
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 struct mlx5dv_mkey_init_attr {
     struct ibv_pd *pd;

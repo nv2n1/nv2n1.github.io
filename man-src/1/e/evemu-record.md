@@ -24,8 +24,7 @@ evemu - record[--autorestart = s][/ dev / input / eventX][output file]
 <p> If no output file is given, stdout is used.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 --autorestart=&lt;s&gt;
       Terminate the current recording after &lt;s&gt; seconds of device
@@ -38,8 +37,7 @@ evemu - record[--autorestart = s][/ dev / input / eventX][output file]
 <p> If evtest-record does not see any events even though the device is being used, the device may be grabbed by a process (EVIOCGRAB). This is usually the case when debugging a synaptics or wacom device from within X. VT switching to a TTY or shutting down the X server terminates this grab and the devices can be recorded. For most X drivers, disabling the device also removes the grab. </p>
 <p> The following command shows the processes with an open file descriptor on the device. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 fuser -v /dev/input/eventX
 </pre>
@@ -53,6 +51,5 @@ fuser -v /dev/input/eventX
 <dt> 1.</dt>
 <dd> rydberg [at] euromail.se</dd>
 <dl>
-<dt>
-</dt><dd> mailto:rydberg [at] euromail.se</dd></dl>
+<dd> mailto:rydberg [at] euromail.se</dd></dl>
 </dl>

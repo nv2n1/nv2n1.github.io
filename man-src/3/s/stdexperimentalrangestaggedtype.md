@@ -4,6 +4,7 @@ name: "stdexperimentalrangestaggedtype"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangestaggedtype/"
+description: "std::experimental::ranges::TaggedType - std::experimental::ranges::TaggedType"
 ---
 
 std::experimental::ranges::TaggedType - std::experimental::ranges::TaggedType
@@ -18,9 +19,9 @@ Such types are used with the convenience alias templates tagged_tuple and tagged
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;alias template for a tagged std::tuple 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alias template for a tagged std::tuple 
 tagged_tuple (alias template) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;alias template for a tagged std::pair 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alias template for a tagged std::pair 
 tagged_pair (alias template) 
 in 
 in1 

@@ -21,7 +21,7 @@ description: "slaruv.f –"
 <pre> SLARUV returns a vector of n random real numbers from a uniform (0,1)
  distribution (n &lt;= 128).
  This is an auxiliary routine called by SLARNV and CLARNV.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>ISEED</i> </dd>
@@ -36,7 +36,7 @@ description: "slaruv.f –"
 <p><i>X</i> </p>
 <pre> X is REAL array, dimension (N)
  The generated random numbers.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -57,7 +57,7 @@ description: "slaruv.f –"
  48-bit integers are stored in 4 integer array elements with 12 bits
  per element. Hence the routine is portable across machines with
  integers of 32 bits or more.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 96 of file slaruv.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

@@ -29,23 +29,23 @@ description: "rlm_files – FreeRADIUS Module"
 <dd>
 <pre>modules {
  ... stuff here ...
-<br>
+<br/>
  files {
-<br>
+<br/>
  usersfile = %{confdir}/users
-<br>
+<br/>
  acctusersfile = %{confdir}/acct_users
-<br>
+<br/>
  preproxy_usersfile = %{confdir}/preproxy_users
-<br>
+<br/>
  compat = no
-<br>
+<br/>
  key = %{%{Stripped-User-Name}:-%{User-Name}}
-<br>
+<br/>
  }
-<br>
+<br/>
  ... stuff here ...
-<br>
+<br/>
 }</pre>
 </dd></dl>
 <h2>Sections</h2>

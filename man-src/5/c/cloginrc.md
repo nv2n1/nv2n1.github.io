@@ -7,7 +7,7 @@ url: "/docs/linux/man/5-cloginrc/"
 description: ".cloginrc – clogin configuration file"
 ---
 
-<p>&nbsp;<wbr>.cloginrc &#8211; clogin configuration file</p>
+<p>&nbsp;.cloginrc &#8211; clogin configuration file</p>
 <h2>Description</h2>
 <p><code>.cloginrc</code> contains configuration information for <code><a href="/docs/linux/man/1-alogin/">alogin</a></code>(1), <code><a href="/docs/linux/man/1-blogin/">blogin</a></code>(1), <code><a href="/docs/linux/man/1-clogin/">clogin</a></code>(1), <code><a href="/docs/linux/man/1-elogin/">elogin</a></code>(1), <code><a href="/docs/linux/man/1-flogin/">flogin</a></code>(1), <code><a href="/docs/linux/man/1-hlogin/">hlogin</a></code>(1), <code><a href="/docs/linux/man/1-htlogin/">htlogin</a></code>(1), <code><a href="/docs/linux/man/1-jlogin/">jlogin</a></code>(1), <code><a href="/docs/linux/man/1-nlogin/">nlogin</a></code>(1), <code><a href="/docs/linux/man/1-nslogin/">nslogin</a></code>(1), <code><a href="/docs/linux/man/1-rivlogin/">rivlogin</a></code>(1), and <code><a href="/docs/linux/man/1-wlogin/">wlogin</a></code>(1), such as usernames, passwords, ssh encryption type, etc., and is read at run-time. </p>
 <p> Each line contains either white-space (blank line), a comment which begins with the comment character &#8216;#&#8217; and may be preceded by white-space, or one of the directives listed below. </p>
@@ -34,7 +34,7 @@ add password foo {bar} {table}</pre>
 <p> Also see the <code>noenable</code> directive.</p>
 <dt><code>add cyphertype &lt;router name glob&gt; {&lt;ssh encryption type&gt;}</code></dt>
 <dd>cyphertype defines which encryption algorithm is used with ssh. A device may not support the type ssh uses by default. See <code><a href="/docs/linux/man/1-ssh/">ssh</a></code>(1)&#8217;s<br/>
-&nbsp;<wbr>-c option for details. </dd>
+&nbsp;-c option for details. </dd>
 <p> Default: {3des}</p>
 <dt><code>add enableprompt &lt;router name glob&gt; {&lt;enable prompt&gt;}</code></dt>
 <dd>When using AAA with a Cisco router or switch, it is possible to redefine the prompt the device presents to the user for the enable password. enableprompt may be used to adjust the prompt that <i>clogin</i> should look for when trying to login. Note that enableprompt can be a Tcl style regular expression. </dd>

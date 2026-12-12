@@ -4,6 +4,7 @@ name: "stdios_basesync_with_stdio"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdios_basesync_with_stdio/"
+description: "std::ios_base::sync_with_stdio - std::ios_base::sync_with_stdio"
 ---
 
 std::ios_base::sync_with_stdio - std::ios_base::sync_with_stdio
@@ -47,18 +48,18 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;b 
-&nbsp;<wbr>&nbsp;a 
-&nbsp;<wbr>&nbsp;c
+&nbsp;&nbsp;b 
+&nbsp;&nbsp;a 
+&nbsp;&nbsp;c
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes to the standard C output stream stdout 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes to the standard C output stream stdout 
 cout (global object) 
 wcout 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes to the standard C error stream stderr, unbuffered 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes to the standard C error stream stderr, unbuffered 
 cerr (global object) 
 wcerr 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes to the standard C error stream stderr 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes to the standard C error stream stderr 
 clog (global object) 
 wclog 

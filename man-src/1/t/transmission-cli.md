@@ -16,31 +16,31 @@ description: "transmission-cli – a bittorrent client"
 <p> The <code>transmission-cli</code> program is a lightweight, command-line BitTorrent client with scripting capabilities. </p>
 <p> The options are as follows:</p>
 <dl>
-<dt><code>-b &#8211;blocklist</code></dt>
+<dt><code>-b --blocklist</code></dt>
 <dd> Enable peer blocklists. Transmission understands the bluetack blocklist file format. New blocklists can be added by copying them into the config-dir&#8217;s &quot;blocklists&quot; subdirectory.</dd>
-<dt><code>-B &#8211;no-blocklist</code></dt>
+<dt><code>-B --no-blocklist</code></dt>
 <dd> Disble blocklists.</dd>
 <dt><code>-d, -downlimit </code><i>number</i></dt>
 <dd> Set the maximum download speed in KB/s</dd>
 <dt><code>-D, -no-downlimit</code></dt>
 <dd> Don&#8217;t limit the download speed</dd>
-<dt><code>-er &#8211;encryption-required</code></dt>
+<dt><code>-er --encryption-required</code></dt>
 <dd> Encrypt all peer connections.</dd>
-<dt><code>-ep &#8211;encryption-preferred </code></dt>
+<dt><code>-ep --encryption-preferred </code></dt>
 <dd> Prefer encrypted peer connections.</dd>
-<dt><code>-et &#8211;encryption-tolerated</code></dt>
+<dt><code>-et --encryption-tolerated</code></dt>
 <dd> Prefer unencrypted peer connections.</dd>
 <dt><code>-f, -finish </code><i>script</i></dt>
 <dd> Set a script to run when the torrent finishes</dd>
-<dt><code>-g, &#8211;config-dir </code><i>directory</i></dt>
+<dt><code>-g, --config-dir </code><i>directory</i></dt>
 <dd> Where to look for configuration files. This can be used to swap between using the cli, daemon, gtk, and qt clients. See <a rel="nofollow" href="http://trac.transmissionbt.com/wiki/ConfigFiles">http://trac.transmissionbt.com/wiki/ConfigFiles</a> for more information.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Prints a short usage summary.</dd>
-<dt><code>-m, &#8211;portmap</code></dt>
+<dt><code>-m, --portmap</code></dt>
 <dd> Enable portmapping via NAT-PMP or UPnP</dd>
-<dt><code>-M, &#8211;no-portmap</code></dt>
+<dt><code>-M, --no-portmap</code></dt>
 <dd> Disable portmapping</dd>
-<dt><code>-n, &#8211;new </code><i>sourcefile</i></dt>
+<dt><code>-n, --new </code><i>sourcefile</i></dt>
 <dd> Create torrent from the specified file or directory</dd>
 <dt><code>-p, -port </code><i>port</i></dt>
 <dd> Set the port to listen for incoming peers. (Default: 51413)</dd>
@@ -52,9 +52,9 @@ description: "transmission-cli – a bittorrent client"
 <dd> Set the maximum upload speed in KB/s</dd>
 <dt><code>-U, -no-uplimit</code></dt>
 <dd> Don&#8217;t limit the upload speed</dd>
-<dt><code>-v, &#8211;verify</code></dt>
+<dt><code>-v, --verify</code></dt>
 <dd> Verify the torrent&#8217;s downloaded data.</dd>
-<dt><code>-w, &#8211;download-dir </code><i>directory</i></dt>
+<dt><code>-w, --download-dir </code><i>directory</i></dt>
 <dd> Where to save downloaded data.</dd></dl>
 <h2>SIGNALS</h2>
 <p> In addition to these options, sending <code>transmission-cli</code> a SIGHUP signal will contact the tracker for more peers.</p>

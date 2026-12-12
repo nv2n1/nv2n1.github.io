@@ -40,7 +40,7 @@ description: "cggesx.f –"
  A pair of matrices (S,T) is in generalized complex Schur form if T is
  upper triangular with non-negative diagonal and S is upper
  triangular.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>JOBVSL</i> </dd>
@@ -195,7 +195,7 @@ description: "cggesx.f –"
  longer satisfy SELCTG=.TRUE. This could also
  be caused due to scaling.
  =N+3: reordering failed in CTGSEN.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

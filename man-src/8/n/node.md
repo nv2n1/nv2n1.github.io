@@ -25,10 +25,8 @@ description: "node – Node front end for AX.25, NET/ROM, Rose and TCP"
 <dt><code>Bye</code></dt>
 <dd>Disconnect user from the node.</dd>
 <dt><code>Connect &lt;port&gt; &lt;call&gt; [via &lt;call1&gt; &#8230;] [d|s] For AX.25</code></dt>
-<dd>
-</dd><dt><code>Connect &lt;call | alias&gt; [d|s] For NET/ROM</code></dt>
-<dd>
-</dd><dt><code>Connect &lt;call&gt; &lt;address&gt; [&lt;digi&gt;] [d|s] For ROSE</code></dt>
+<dt><code>Connect &lt;call | alias&gt; [d|s] For NET/ROM</code></dt>
+<dt><code>Connect &lt;call&gt; &lt;address&gt; [&lt;digi&gt;] [d|s] For ROSE</code></dt>
 <dd>Initiate an AX.25, NET/ROM or ROSE connection to a remote host. If only one argument is supplied then the connection is assumed to be a NET/ROM connection and the argument specifies the callsign of alias of a NET/ROM node. If more than one argument is supplied and the second parameter is composed of numeric characters only then the connection is assumed to be a ROSE connection. Any other combination is assumed to be an AX.25 connection with the first argument being the AX25 port to use for the connection. </dd>
 <p> For a ROSE connection the &lt;address&gt; part must be exactly six or ten digits. If only six digits are supplied, the DNIC (first four digits) default to the local DNIC. The local DNIC is assumed to be that of the first configured Rose port in /etc/ax25/rsports. </p>
 <p> The user may optionally supply as the last argument a single character which modifies the default behaviour on disconnection of the connection. If a single `s&#8217; is entered as the last argument, then when the remote host disconnects you will be returned to this node. If a single `d&#8217; is entered as the last argument, you will be disconnected from this node too. The Default behaviour (neither `s&#8217; nor `d&#8217; entered) is configured in the node configuration file and depends on the sysop preference.</p>

@@ -69,7 +69,7 @@ $ mkdir - p / tmp / path / to / my_catkin_ws / src #Make a new workspace and sou
 <dt>&bull;</dt>
 <dd> Implicit chaining via <code>CMAKE_PREFIX_PATH</code> environment or cache variable</dd>
 <dt>&bull;</dt>
-<dd> Explicit chaining via <code>catkin config &#8211;extend</code> </dd>
+<dd> Explicit chaining via <code>catkin config --extend</code> </dd>
 <p> For more information on the configuration summary and workspace chaining, see <code>Configuration Summary</code>. For information on manipulating these options, see <code>the config verb</code>. </p>
 <p> <code>NOTE:</code> Calling <code>catkin init</code> &quot;marks&quot; a directory path by creating a hidden directory called <code>.catkin_tools</code>. This hidden directory is used to designate the parent as the root of a Catkin workspace as well as store persistent information about the workspace configuration.</dl>
 <h3>Adding Packages to the Workspace</h3>
@@ -95,7 +95,7 @@ $ cd /tmp/path/to/my_catkin_ws
 $ tree -aL 2
 .
 ├── .catkin_tools
-│&nbsp;<wbr>&nbsp;<wbr> └── README
+│&nbsp;&nbsp; └── README
 └── src
     ├── another_one
     ├── pkg_a
@@ -138,7 +138,7 @@ $ source /tmp/path/to/my_catkin_ws/devel/setup.bash
 <p> Loading the environment from a Catkin workspace can set <code>arbitrarily many</code> environment variables, depending on which &quot;environment hooks&quot; the member packages define. As such, it&#8217;s important to know which workspace environment is loaded in a given shell. </p>
 <p> It&#8217;s not unreasonable to automatically source a given setup file in each shell for convenience, but if you do so, it&#8217;s good practice to pay attention to the <code>Extending</code> value in the Catkin config summary. Any Catkin setup file will modify the <code>CMAKE_PREFIX_PATH</code> environment variable, and the config summary should catch common inconsistencies in the environment.</p>
 <h3>Cleaning Workspace Products</h3>
-<p> Instead of using dangerous commands like <code>rm -rf build devel</code> in your workspace when cleaning build products, you can use the <code>catkin clean &#8211;all</code> command. Just like the other verbs, <code>catkin clean</code> is context-aware, so it only needs to be called from a directory under the workspace root. </p>
+<p> Instead of using dangerous commands like <code>rm -rf build devel</code> in your workspace when cleaning build products, you can use the <code>catkin clean --all</code> command. Just like the other verbs, <code>catkin clean</code> is context-aware, so it only needs to be called from a directory under the workspace root. </p>
 <p> In order to clean the <code>build space</code> and <code>devel space</code> for the workspace, you can use any following command: </p>
 <pre>
 $ catkin clean --build --devel
@@ -167,7 +167,7 @@ Removing develspace: /tmp/path/to/my_catkin_ws/devel
 <h3>devel space</h3>
 <p> Generated files, like executables, libraries, pkg-config files, CMake config files, or message code, are placed in the <code>devel space</code>. By convention the <code>devel space</code> is located as a peer to the <code>source space</code> and <code>build space</code> in the <code>/path/to/workspace/devel</code> folder. The layout of the <code>devel space</code> is intended to mimic the root of an <i>FHS filesystem</i>, with folders like <code>include</code>, <code>lib</code>, <code>bin</code>, and <code>share</code>. Running code is possible from <code>devel space</code> because references to the <code>source space</code> are created.</p>
 <h3>install space</h3>
-<p> Finally, if the packages in the workspace are setup for installing, the <code>&#8211;install</code> option can be invoked to install the packages to the <code>CMAKE_INSTALL_PREFIX</code>, which in <i>REP-0128</i> terms is the <code>install space</code>. The <code>install space</code>, like the <code>devel space</code>, has an FHS layout along with some generated setup files. The <code>install space</code> is set to <code>/path/to/workspace/install</code> by changing the <code>CMAKE_INSTALL_PREFIX</code> by default. This is done to prevent users from accidentally trying to install to the normal <code>CMAKE_INSTALL_PREFIX</code> path, <code>/usr/local</code>. Unlike the <code>devel space</code>, the <code>install space</code> is completely standalone and does not require the <code>source space</code> or <code>build space</code> to function, and is suitable for packaging.</p>
+<p> Finally, if the packages in the workspace are setup for installing, the <code>--install</code> option can be invoked to install the packages to the <code>CMAKE_INSTALL_PREFIX</code>, which in <i>REP-0128</i> terms is the <code>install space</code>. The <code>install space</code>, like the <code>devel space</code>, has an FHS layout along with some generated setup files. The <code>install space</code> is set to <code>/path/to/workspace/install</code> by changing the <code>CMAKE_INSTALL_PREFIX</code> by default. This is done to prevent users from accidentally trying to install to the normal <code>CMAKE_INSTALL_PREFIX</code> path, <code>/usr/local</code>. Unlike the <code>devel space</code>, the <code>install space</code> is completely standalone and does not require the <code>source space</code> or <code>build space</code> to function, and is suitable for packaging.</p>
 <h3>Additional Workspace Directories with <code>catkin_tools</code></h3>
 <h3>Hidden Marker / Config Directory</h3>
 <p> In addition to the standard workspace structure, <code>catkin_tools</code> also adds a marker directory called <code>.catkin_tools</code> at the root of the workspace. This directory both acts as a marker for the root of the workspace and contains persistent configuration information. </p>
@@ -185,7 +185,7 @@ $ source /path/to/workspace/devel/setup.bash
 </pre>
 <p> Sourcing these setup scripts adds this workspace and any &quot;underlaid&quot; workspaces to your environment, prefixing the <code>CMAKE_PREFIX_PATH</code>, <code>PKG_CONFIG_PATH</code>, <code>PATH</code>, <code>LD_LIBRARY_PATH</code>, <code>CPATH</code>, and <code>PYTHONPATH</code> with local workspace folders. </p>
 <p> The setup scripts will also execute any shell hooks exported by packages in the workspace, which is how <code>roslib</code>, for example, sets the <code>ROS_PACKAGE_PATH</code> environment variable. </p>
-<p> <code>NOTE:</code> Like the <code>devel space</code>, the <code>install space</code> includes <code>setup.*</code> and related files at the top of the file hierarchy. This is not suitable for some packaging systems, so this can be disabled by passing the <code>-DCATKIN_BUILD_BINARY_PACKAGE=&quot;1&quot;</code> option to <code>cmake</code> using the <code>&#8211;cmake-args</code> option for this verb. Though this will suppress the installation of the setup files, you will loose the functionality provided by them, namely extending the environment and executing environment hooks.</p>
+<p> <code>NOTE:</code> Like the <code>devel space</code>, the <code>install space</code> includes <code>setup.*</code> and related files at the top of the file hierarchy. This is not suitable for some packaging systems, so this can be disabled by passing the <code>-DCATKIN_BUILD_BINARY_PACKAGE=&quot;1&quot;</code> option to <code>cmake</code> using the <code>--cmake-args</code> option for this verb. Though this will suppress the installation of the setup files, you will loose the functionality provided by them, namely extending the environment and executing environment hooks.</p>
 <h3>Workspace Packages and Dependencies</h3>
 <p> A workspace&#8217;s packages consist of any packages found in the <code>source space</code>. A package is any folder which contains a <code>package.xml</code> as defined in <i>REP-0127</i>. </p>
 <p> The <code>catkin build</code> command determines the order in which packages are built based on the <code>depend</code>, <code>build_depend</code>, <code>run_depend</code>, and <code>build_type</code> tags in a package&#8217;s <code>package.xml</code> file.</p>
@@ -258,7 +258,7 @@ $ make -j&lt;number of cores&gt; -l&lt;number of cores&gt; [optional target, e.g
 <p> <code>NOTE:</code> Workspace <code>chaining</code> is the act of putting the products of one workspace <code>A</code> in the search scope of another workspace <code>B</code>. When describing the relationship between two such chained workspaces, <code>A</code> and <code>B</code>, it is said that workspace <code>B</code> <code>extends</code> workspace <code>A</code> and workspace <code>A</code> is <code>extended by</code> workspace <code>B</code>. This concept is also sometimes referred to as &quot;overlaying&quot; or &quot;inheriting&quot; a workspace. </p>
 <p> Similarly, when you <code>source</code> a Catkin workspace&#8217;s setup file from a workspace&#8217;s <code>devel space</code> or <code>install space</code>, it prepends the path containing that setup file to the <code>CMAKE_PREFIX_PATH</code> environment variable. The next time you initialize a workspace, it will extend the workspace that you previously sourced. </p>
 <p> On one hand, this makes it easy and automatic to chain workspaces. At the same time, however, previous tools like <code>catkin_make</code> and <code>catkin_make_isolated</code> had no easy mechanism for either making it obvious which workspace was being extended, nor did they provide features to explicitly extend a given workspace. This means that for users unaware of Catkin&#8217;s use of <code>CMAKE_PREFIX_PATH</code> </p>
-<p> Since it&#8217;s not expected that 100% of users will read this section of the documentation, the <code>catkin</code> program adds both configuration consistency checking for the value of <code>CMAKE_PREFIX_PATH</code> and makes it obvious on each invocation which workspace is being extended. Furthermore, the <code>catkin</code> command adds an explicit extension interface to override the value of <code>$CMAKE_PREFIX_PATH</code> with the <code>catkin config &#8211;extend</code> command. </p>
+<p> Since it&#8217;s not expected that 100% of users will read this section of the documentation, the <code>catkin</code> program adds both configuration consistency checking for the value of <code>CMAKE_PREFIX_PATH</code> and makes it obvious on each invocation which workspace is being extended. Furthermore, the <code>catkin</code> command adds an explicit extension interface to override the value of <code>$CMAKE_PREFIX_PATH</code> with the <code>catkin config --extend</code> command. </p>
 <p> <code>NOTE:</code> While workspaces can be chained together to add search paths, invoking a build in one workspace will not cause products in any other workspace to be built.</p>
 <h2>CONFIGURATION SUMMARY</h2>
 <h3>Contents of the Config Summary</h3>
@@ -285,7 +285,7 @@ Extending:             [env] /opt/ros/hydro
 Extending:          [cached] /opt/ros/hydro
 </pre>
 <dt>&bull;</dt>
-<dd> <i>Explicit Chaining</i> &#8212; Specified by <code>catkin config &#8211;extend</code> </dd>
+<dd> <i>Explicit Chaining</i> &#8212; Specified by <code>catkin config --extend</code> </dd>
 <pre>
 Extending:        [explicit] /opt/ros/hydro
 </pre>
@@ -333,131 +333,106 @@ Extending:             [env] /opt/ros/hydro
 Extending:          [cached] /opt/ros/hydro
 </pre>
 <p> Once the extension mode is cached like this, you must use <code>catkin clean</code> to before changing it to something else.</p>
-<h3>Explicit Chaining via <code>catkin config &#8211;extend</code></h3>
-<p> This behaves like the above implicit chaining except it means that this workspace is <i>explicitly</i> extending another workspace and the workspaces which the other workspace extends, recursively. This can be set with the <code>catkin config &#8211;extend</code> command. It will override the value of <code>CMAKE_PREFIX_PATH</code> and persist between builds. </p>
+<h3>Explicit Chaining via <code>catkin config --extend</code></h3>
+<p> This behaves like the above implicit chaining except it means that this workspace is <i>explicitly</i> extending another workspace and the workspaces which the other workspace extends, recursively. This can be set with the <code>catkin config --extend</code> command. It will override the value of <code>CMAKE_PREFIX_PATH</code> and persist between builds. </p>
 <pre>
 Extending:        [explicit] /tmp/path/to/other_ws
 </pre>
 <h2>CHEAT SHEET</h2>
-<p> This is a non-exhaustive list of some common and useful invocations of the <code>catkin</code> command. All of the commands which do not explicitly specify a workspace path (with <code>&#8211;workspace</code>) are assumed to be run from within a directory contained by the target workspace. For thorough documentation, please see the chapters on each verb.</p>
+<p> This is a non-exhaustive list of some common and useful invocations of the <code>catkin</code> command. All of the commands which do not explicitly specify a workspace path (with <code>--workspace</code>) are assumed to be run from within a directory contained by the target workspace. For thorough documentation, please see the chapters on each verb.</p>
 <h3>Initializing Workspaces</h3>
 <dl>
 <dt><code>Initialize a workspace with a default layout (src</code>/<code>build</code>/<code>devel</code>) in the <i>current</i> directory:</dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>catkin init</code></dd>
 <dt>&bull;</dt>
-<dd> <code>catkin init &#8211;workspace .</code></dd>
+<dd> <code>catkin init --workspace .</code></dd>
 <dt>&bull;</dt>
-<dd> <code>catkin config &#8211;init</code></dd>
+<dd> <code>catkin config --init</code></dd>
 <dt>&bull;</dt>
 <dd> <code>mkdir src &amp;&amp; catkin build</code></dd>
 <dt><code>&#8230; with a default layout in a </code><i>different</i> directory:</dt>
-<dd>
-</dd><dt>&bull;</dt>
-<dd> <code>catkin init &#8211;workspace /tmp/path/to/my_catkin_ws</code></dd>
+<dt>&bull;</dt>
+<dd> <code>catkin init --workspace /tmp/path/to/my_catkin_ws</code></dd>
 <dt><code>&#8230; which explicity extends another workspace:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
-<dd> <code>catkin config &#8211;init &#8211;extend /opt/ros/hydro</code></dd>
+<dt>&bull;</dt>
+<dd> <code>catkin config --init --extend /opt/ros/hydro</code></dd>
 <dt><code>Initialize a workspace with a source space</code> called <code>other_src</code>:</dt>
-<dd>
-</dd><dt>&bull;</dt>
-<dd> <code>catkin config &#8211;init &#8211;source-space other_src</code></dd>
+<dt>&bull;</dt>
+<dd> <code>catkin config --init --source-space other_src</code></dd>
 <dt><code>&#8230; or a workspace with build</code>, <code>devel</code>, and <code>install space</code> ending with the suffix <code>_alternate</code>:</dt>
-<dd>
-</dd><dt>&bull;</dt>
-<dd> <code>catkin config &#8211;init &#8211;space-suffix _alternate</code></dd></dl>
+<dt>&bull;</dt>
+<dd> <code>catkin config --init --space-suffix _alternate</code></dd></dl>
 <h3>Configuring Workspaces</h3>
 <dl>
 <dt><code>View the current configuration:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>catkin config</code></dd>
 <dt><code>Setting and un-setting CMake options:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
-<dd> <code>catkin config &#8211;cmake-args -DENABLE_CORBA=ON -DCORBA_IMPLEMENTATION=OMNIORB</code></dd>
 <dt>&bull;</dt>
-<dd> <code>catkin config &#8211;no-cmake-args</code></dd>
+<dd> <code>catkin config --cmake-args -DENABLE_CORBA=ON -DCORBA_IMPLEMENTATION=OMNIORB</code></dd>
+<dt>&bull;</dt>
+<dd> <code>catkin config --no-cmake-args</code></dd>
 <dt><code>Toggle installing to the specified install space</code>:</dt>
-<dd>
-</dd><dt>&bull;</dt>
-<dd> <code>catkin config &#8211;install</code></dd></dl>
+<dt>&bull;</dt>
+<dd> <code>catkin config --install</code></dd></dl>
 <h3>Building Packages</h3>
 <dl>
 <dt><code>Build all the packages:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>catkin build</code></dd>
 <dt><code>&#8230; one at a time, with additional debug output:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>catkin build -p 1</code></dd>
 <dt><code>&#8230; and force CMake to re-configure for each one:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
-<dd> <code>catkin build &#8211;force-cmake</code></dd>
+<dt>&bull;</dt>
+<dd> <code>catkin build --force-cmake</code></dd>
 <dt><code>Build a specific package and its dependencies:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>catkin build my_package</code></dd>
 <dt><code>&#8230; or ignore its dependencies:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
-<dd> <code>catkin build my_package &#8211;no-deps</code></dd>
+<dt>&bull;</dt>
+<dd> <code>catkin build my_package --no-deps</code></dd>
 <dt><code>Build the package containing the current working directory:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
-<dd> <code>catkin build &#8211;this</code></dd>
+<dt>&bull;</dt>
+<dd> <code>catkin build --this</code></dd>
 <dt><code>&#8230; but don&#8217;t rebuild its dependencies:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
-<dd> <code>catkin build &#8211;this &#8211;no-deps</code></dd>
+<dt>&bull;</dt>
+<dd> <code>catkin build --this --no-deps</code></dd>
 <dt><code>Build packages with aditional CMake args:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
-<dd> <code>catkin build &#8211;cmake-args -DCMAKE_BUILD_TYPE=Debug</code></dd>
+<dt>&bull;</dt>
+<dd> <code>catkin build --cmake-args -DCMAKE_BUILD_TYPE=Debug</code></dd>
 <dt><code>&#8230; and save them to be used for the next build:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
-<dd> <code>catkin build &#8211;save-config &#8211;cmake-args -DCMAKE_BUILD_TYPE=Debug</code></dd>
+<dt>&bull;</dt>
+<dd> <code>catkin build --save-config --cmake-args -DCMAKE_BUILD_TYPE=Debug</code></dd>
 <dt><code>Build all packages in a given directory:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>catkin build $(catkin list -u /path/to/folder)</code></dd>
 <dt><code>&#8230; or in the current folder:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>catkin build $(catkin list -u .)</code></dd></dl>
 <h3>Cleaning Build Products</h3>
 <dl>
 <dt><code>Blow away the build, devel, and install spaces (if they exist):</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
+<dt>&bull;</dt>
 <dd> <code>catkin clean -a</code></dd>
 <dt><code>&#8230; or just the build space</code>:</dt>
-<dd>
-</dd><dt>&bull;</dt>
-<dd> <code>catkin clean &#8211;build</code></dd>
+<dt>&bull;</dt>
+<dd> <code>catkin clean --build</code></dd>
 <dt><code>&#8230; or just delete the </code><i>CMakeCache.txt</i> files for each package:</dt>
-<dd>
-</dd><dt>&bull;</dt>
-<dd> <code>catkin clean &#8211;cmake-cache</code></dd>
+<dt>&bull;</dt>
+<dd> <code>catkin clean --cmake-cache</code></dd>
 <dt><code>&#8230; or just delete the build directories for packages which have been disabled or removed:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
-<dd> <code>catkin clean &#8211;orphans</code></dd></dl>
+<dt>&bull;</dt>
+<dd> <code>catkin clean --orphans</code></dd></dl>
 <h3>Controlling Color Display</h3>
 <dl>
 <dt><code>Disable colors when building in a shell that doesn&#8217;t support it (like IDEs):</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
-<dd> <code>catkin &#8211;no-color build</code></dd>
+<dt>&bull;</dt>
+<dd> <code>catkin --no-color build</code></dd>
 <dt><code>&#8230; or enable it for shells that don&#8217;t know they support it:</code></dt>
-<dd>
-</dd><dt>&bull;</dt>
-<dd> <code>catkin &#8211;force-color build</code></dd></dl>
+<dt>&bull;</dt>
+<dd> <code>catkin --force-color build</code></dd></dl>
 <h3>Profile Cookbook</h3>
 <dl>
 <dt><code>Create Debug and Release profiles and then build them in independent build and devel spaces:</code></dt>
@@ -521,11 +496,11 @@ CC=&quot;distcc gcc&quot; CXX=&quot;distcc g++&quot; catkin build -p$(distcc -j)
 <dt>&bull;</dt>
 <dd> The <code>package.xml</code> dependency tags are most likely incorrect. Note that dependencies are only used to order the packages, and there is no warning if a package can&#8217;t be found.</dd>
 <dt>&bull;</dt>
-<dd> Run <code>catkin list &#8211;deps /path/to/ws/src</code> to list the dependencies of each package and look for errors.</dd></dl>
+<dd> Run <code>catkin list --deps /path/to/ws/src</code> to list the dependencies of each package and look for errors.</dd></dl>
 <h2>CATKIN BUILD &#8212; BUILD PACKAGES</h2>
 <p> The <code>build</code> verb for the <code>catkin</code> command is used to build one or more packages in a catkin workspace. Like most <code>catkin</code> verbs, the <code>catkin build</code> verb is context-aware. This means that it can be executed from within any directory contained by an <i>initialized</i> workspace. </p>
 <p> If a workspace is not yet initialized, <code>catkin build</code> can initialize it, but only if it is called from the workspace root and the default workspace structure is desired. </p>
-<p> Workspaces can also be built from arbitrary working directories if the user specifies the path to the workspace with the <code>&#8211;workspace</code> option. </p>
+<p> Workspaces can also be built from arbitrary working directories if the user specifies the path to the workspace with the <code>--workspace</code> option. </p>
 <p> <code>NOTE:</code> To set up the workspace and clone the repositories used in the following examples, you can use <i>rosinstall_generator</i> and <i>wstool</i>. This clones all of the ROS packages necessary for building the introductory ROS tutorials: </p>
 <pre>
 $ mkdir -p /tmp/path/to/my_catkin_ws/src
@@ -548,7 +523,7 @@ common_msgs        gencpp             genmsg             message_generation
 ros                ros_tutorials      rospack
 </pre>
 <h3>Previewing The Build</h3>
-<p> Before actually building anything in the workspace, it is useful to preview which packages <code>catkin build</code> will build, and in what order. This can be done with the <code>&#8211;dry-run</code> option: </p>
+<p> Before actually building anything in the workspace, it is useful to preview which packages <code>catkin build</code> will build, and in what order. This can be done with the <code>--dry-run</code> option: </p>
 <p>$ catkin build&#8211; dry &#8211; run&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Profile : default Extending : None Workspace : / tmp / path / to / my_catkin_ws Source Space : [exists] / tmp / path / to / my_catkin_ws / src Build Space : [missing] / tmp / path / to / my_catkin_ws / build Devel Space : [missing] / tmp / path / to / my_catkin_ws / devel Install Space : [missing] / tmp / path / to / my_catkin_ws / install DESTDIR : None&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Isolate Develspaces : False Install Packages : False Isolate Installs : False&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Additional CMake Args : None Additional Make Args : None Additional catkin Make Args : None&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Whitelisted Packages : None Blacklisted Packages : None&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Workspace configuration appears valid.&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Found &#8217;36&#8217; packages in 0.0 seconds.Packages to be built : -catkin(catkin) &#8211; genmsg(catkin) &#8211; gencpp(catkin) &#8211; genlisp(catkin) &#8211; genpy(catkin) &#8211; console_bridge(cmake) &#8211; cpp_common(catkin) &#8211; message_generation(catkin) &#8211; message_runtime(catkin) &#8211; ros_tutorials(metapackage) &#8211; rosbuild(catkin) &#8211; rosclean(catkin) &#8211; roscpp_traits(catkin) &#8211; rosgraph(catkin) &#8211; roslang(catkin) &#8211; roslaunch(catkin) &#8211; rosmaster(catkin) &#8211; rospack(catkin) &#8211; roslib(catkin) &#8211; rosparam(catkin) &#8211; rospy(catkin) &#8211; rostime(catkin) &#8211; roscpp_serialization(catkin) &#8211; rosunit(catkin) &#8211; rosconsole(catkin) &#8211; rostest(catkin) &#8211; std_msgs(catkin) &#8211; geometry_msgs(catkin) &#8211; rosgraph_msgs(catkin) &#8211; std_srvs(catkin) &#8211; xmlrpcpp(catkin) &#8211; roscpp(catkin) &#8211; roscpp_tutorials(catkin) &#8211; rosout(catkin) &#8211; rospy_tutorials(catkin) &#8211; turtlesim(catkin) Total packages : 36</p>
 <p> In addition to the listing the package names and in which order they would be built, it also displays the buildtool type of each package. Among those listed above are:</p>
 <dl>
@@ -559,7 +534,7 @@ ros                ros_tutorials      rospack
 <dt>&bull;</dt>
 <dd> <code>metapackage</code> &#8212; A package which contains no build products, but just groups other packages together for distribution</dd></dl>
 <h3>Building Specific Packages</h3>
-<p> In addition to the usage above, the <code>&#8211;dry-run</code> option will show what the behavior of <code>catkin build</code> will be with various other options. For example, the following will happen when you specify a single package to build: </p>
+<p> In addition to the usage above, the <code>--dry-run</code> option will show what the behavior of <code>catkin build</code> will be with various other options. For example, the following will happen when you specify a single package to build: </p>
 <pre>
 $ catkin build roscpp_tutorials --dry-run
 ....
@@ -593,10 +568,10 @@ Total packages: 23
 <p> As shown above, only 23 packages (<code>roscpp_tutorials</code> and its dependencies), of the total 36 packages would be built.</p>
 <h3>Skipping Packages</h3>
 <p> Suppose you built every package up to <code>roscpp_tutorials</code>, but that package had a build error. After fixing the error, you could run the same build command again, but the <code>build</code> verb provides an option to save time in this situation. If re-started from the beginning, none of the products of the dependencies of <code>roscpp_tutorials</code> would be re-built, but it would still take some time for the underlying byuildsystem to verify that for each package. </p>
-<p> Those checks could be skipped, however, by jumping directly to a given package. You could use the <code>&#8211;start-with</code> option to continue the build where you left off after fixing the problem. (The following example uses the <code>&#8211;dry-run</code> option again to preview the behavior): </p>
+<p> Those checks could be skipped, however, by jumping directly to a given package. You could use the <code>--start-with</code> option to continue the build where you left off after fixing the problem. (The following example uses the <code>--dry-run</code> option again to preview the behavior): </p>
 <p>$ catkin build roscpp_tutorials&#8211; start &#8211; with roscpp_tutorials&#8211; dry &#8211; run&#8230;.Found &#8217;36&#8217; packages in 0.0 seconds.Packages to be built : (skip)catkin(catkin)(skip) genmsg(catkin)(skip) gencpp(catkin)(skip) genlisp(catkin)(skip) genpy(catkin)(skip) console_bridge(cmake)(skip) cpp_common(catkin)(skip) message_generation(catkin)(skip) message_runtime(catkin)(skip) rosbuild(catkin)(skip) roscpp_traits(catkin)(skip) roslang(catkin)(skip) rospack(catkin)(skip) roslib(catkin)(skip) rostime(catkin)(skip) roscpp_serialization(catkin)(skip) rosunit(catkin)(skip) rosconsole(catkin)(skip) std_msgs(catkin)(skip) rosgraph_msgs(catkin)(skip) xmlrpcpp(catkin)(skip) roscpp(catkin)&#8211; &#8212; &#8211;roscpp_tutorials(catkin) Total packages : 23</p>
-<p> However, you should be careful when using the <code>&#8211;start-with</code> option, as <code>catkin build</code> will assume that all dependencies leading up to that package have already been successfully built. </p>
-<p> If you&#8217;re only interested in building a <i>single</i> package in a workspace, you can also use the <code>&#8211;no-deps</code> option along with a package name. This will skip all of the package&#8217;s dependencies, build the given package, and then exit. </p>
+<p> However, you should be careful when using the <code>--start-with</code> option, as <code>catkin build</code> will assume that all dependencies leading up to that package have already been successfully built. </p>
+<p> If you&#8217;re only interested in building a <i>single</i> package in a workspace, you can also use the <code>--no-deps</code> option along with a package name. This will skip all of the package&#8217;s dependencies, build the given package, and then exit. </p>
 <pre>
 $ catkin build roscpp_tutorials --no-deps roscpp_tutorials --dry-run
 ....
@@ -645,7 +620,7 @@ ros                ros_tutorials      rospack
 </pre>
 <p> <code>NOTE:</code> The products of <code>catkin build</code> differ significantly from the behavior of <code>catkin_make</code>, for example, which would have all of the build files and intermediate build products in a combined <code>build space</code> or <code>catkin_make_isolated</code> which would have an isolated FHS directory for each package in the <code>devel space</code>.</p>
 <h3>Context-Aware Building</h3>
-<p> In addition to building all packages or specified packages with various dependency requirements, <code>catkin build</code> can also determine the package containing the current working directory. This is equivalent to specifying the name of the package on the command line, and is done by passing the <code>&#8211;this</code> option to <code>catkin build</code> like the following: </p>
+<p> In addition to building all packages or specified packages with various dependency requirements, <code>catkin build</code> can also determine the package containing the current working directory. This is equivalent to specifying the name of the package on the command line, and is done by passing the <code>--this</code> option to <code>catkin build</code> like the following: </p>
 <pre>
 $ cd /tmp/path/to/my_catkin_ws/src/roscpp_tutorials
 $ catkin build --this --dry-run
@@ -657,9 +632,9 @@ Total packages: 1
 </pre>
 <h3>Controlling the Number of Build Jobs</h3>
 <p> By default <code>catkin build</code> on a computer with <code>N</code> cores will build up to <code>N</code> packages in parallel and will distribute <code>N</code> <code>make</code> jobs among them using an internal jobserver. If your platform doesn&#8217;t support jobserver scheduling, <code>catkin build</code> will pass <code>-jN -lN</code> to <code>make</code> for each package. </p>
-<p> You can control the maximum number of packages allowed to build in parallel by using the <code>-p</code> or <code>&#8211;parallel-packages</code> option and you can change the number of <code>make</code> jobs available with the <code>-j</code> or <code>&#8211;jobs</code> option. </p>
-<p> By default, these jobs options aren&#8217;t passed to the underlying <code>make</code> command. To disable the jobserver, you can use the <code>&#8211;no-jobserver</code> option, and you can pass flags directly to <code>make</code> with the <code>&#8211;make-args</code> option. </p>
-<p> <code>NOTE:</code> Jobs flags (<code>-jN</code> and/or <code>-lN</code>) can be passed directly to <code>make</code> by giving them to <code>catkin build</code>, but other <code>make</code> arguments need to be passed to the <code>&#8211;make-args</code> option.</p>
+<p> You can control the maximum number of packages allowed to build in parallel by using the <code>-p</code> or <code>--parallel-packages</code> option and you can change the number of <code>make</code> jobs available with the <code>-j</code> or <code>--jobs</code> option. </p>
+<p> By default, these jobs options aren&#8217;t passed to the underlying <code>make</code> command. To disable the jobserver, you can use the <code>--no-jobserver</code> option, and you can pass flags directly to <code>make</code> with the <code>--make-args</code> option. </p>
+<p> <code>NOTE:</code> Jobs flags (<code>-jN</code> and/or <code>-lN</code>) can be passed directly to <code>make</code> by giving them to <code>catkin build</code>, but other <code>make</code> arguments need to be passed to the <code>--make-args</code> option.</p>
 <h3>Controlling Command-Line Output</h3>
 <h3>Status Line</h3>
 <p> While running <code>catkin build</code> with default options, you would have seen the &quot;live&quot; status lines similar to the following: </p>
@@ -667,17 +642,17 @@ Total packages: 1
 <p> This status line stays at the bottom of the screen and displays the continuously-updated progress of the entire build as well as the active build jobs which are still running. It is composed of the following information:</p>
 <dl>
 <dt>&bull;</dt>
-<dd> <code>Total Build Time</code> &#8212; The first block on the left, indicates the total elapsed build time in seconds thus far. Above, <code>[build &#8211; 5.9]</code> means that the build has been running for a total of <code>5.9</code> seconds.</dd>
+<dd> <code>Total Build Time</code> &#8212; The first block on the left, indicates the total elapsed build time in seconds thus far. Above, <code>[build -- 5.9]</code> means that the build has been running for a total of <code>5.9</code> seconds.</dd>
 <dt>&bull;</dt>
-<dd> <code>Active Job Status</code> &#8212; The next blocks show the currently active jobs with as name of the package being built and the elapsed time for that job, in seconds. The above block like <code>[genmsg &#8211; 1.3]</code> means that the <code>genmsg</code> package is currently being built, and it has been building for <code>1.3</code> seconds.</dd>
+<dd> <code>Active Job Status</code> &#8212; The next blocks show the currently active jobs with as name of the package being built and the elapsed time for that job, in seconds. The above block like <code>[genmsg -- 1.3]</code> means that the <code>genmsg</code> package is currently being built, and it has been building for <code>1.3</code> seconds.</dd>
 <dt>&bull;</dt>
 <dd> <code>Active and Completed Counts</code> &#8212; The final block, justified to the right, is the number of packages being actively built out of the total allowed parallel jobs (specified with the <code>-p</code> options) as well as the number of completed packages out of the total. Above, the block <code>[4/4 Active | 3/36 Completed]</code> means that there are four out of four jobs active and three of the total 36 packages to be built have been completed. </dd>
-<p> This status line can be disabled by passing the <code>&#8211;no-status</code> option to <code>catkin build</code>.</dl>
+<p> This status line can be disabled by passing the <code>--no-status</code> option to <code>catkin build</code>.</dl>
 <h3>Package Build Messages</h3>
 <p> Normally, unless an error occurs, the output from each package&#8217;s build proces is collected but not printed to the console. All that is printed is a pair of messages designating the start and end of a package&#8217;s build. This is formatted like the following for the <code>genmsg</code> package: </p>
 <p>Starting == &gt; genmsg<br/>
                     Finished &lt;= = genmsg[2.4 seconds]</p>
-<p> However, if you would like to see more of the messages from the underlying buildsystem, you can invoke the <code>-v</code> or <code>&#8211;verbose</code> option. This will print the normal message when a package build starts and finished as well as the output of each build command in a block, once it finishes: </p>
+<p> However, if you would like to see more of the messages from the underlying buildsystem, you can invoke the <code>-v</code> or <code>--verbose</code> option. This will print the normal message when a package build starts and finished as well as the output of each build command in a block, once it finishes: </p>
 <p>Starting ==&gt; catkin<br/>
 [catkin]: ==&gt; &#8216;/path/to/my_catkin_ws/build/catkin/build_env.sh /usr/local/bin/cmake /path/to/my_catkin_ws/src/catkin -DCATKIN_DEVEL_PREFIX=/path/to/my_catkin_ws/devel/catkin -DCMAKE_INSTALL_PREFIX=/path/to/my_catkin_ws/install&#8217; in &#8216;/path/to/my_catkin_ws/build/catkin&#8217;<br/>
 &#8212; The C compiler identification is Clang 5.0.0<br/>
@@ -716,7 +691,7 @@ Install the project&#8230;<br/>
 [catkin]: &lt;== &#8216;/path/to/my_catkin_ws/build/catkin/build_env.sh /usr/bin/make install&#8217; finished with return code &#8216;0&#8217;<br/>
 Finished &lt;== catkin [ 3.4 seconds ]</p>
 <p> <code>NOTE:</code> The printing of these command outputs maybe be interleaved with commands from other package builds if more than one package is being built at the same time. </p>
-<p> If you want to see the output from commands streaming to the screen, then you can use the <code>-i</code> or <code>&#8211;interleave</code> option. This option will cause the output from commands to be pushed to the screen immediately, instead of buffering until the command finishes. This ends up being pretty confusing, so when interleaved output is used <code>catkin build</code> prefixes each line with <code>[&lt;package name&gt;]:</code> like this: </p>
+<p> If you want to see the output from commands streaming to the screen, then you can use the <code>-i</code> or <code>--interleave</code> option. This option will cause the output from commands to be pushed to the screen immediately, instead of buffering until the command finishes. This ends up being pretty confusing, so when interleaved output is used <code>catkin build</code> prefixes each line with <code>[&lt;package name&gt;]:</code> like this: </p>
 <p>[roscpp_traits]: ==&gt; &#8216;/Users/william/my_catkin_ws/build/roscpp_traits/build_env.sh /usr/bin/make cmake_check_build_system&#8217; in &#8216;/Users/william/my_catkin_ws/build/roscpp_traits&#8217;<br/>
 [ros_tutorials]: &#8212; The CXX compiler identification is Clang 5.0.0<br/>
 [ros_tutorials]: &#8212; Check for working C compiler: /usr/bin/cc<br/>
@@ -785,7 +760,7 @@ $ catkin build -v --cmake-args -DCMAKE_C_FLAGS=&quot;-Wall -W -Wno-unused-parame
     path / to / my_catkin_ws / build / rospack / build_env.sh / usr / bin / make &#8211;<br/>
     j4 &#8211; l4 Exited with return code : -2 Build summary : Successful catkin Successful genmsg&#8230; Failed cpp_common Failed rospack Not built roscpp_serialization Not built roscpp&#8230;</p>
 <p> Packages marked as <i>Not built</i> were requested, but not yet built because catkin stopped due to failed packages. </p>
-<p> To try to build as many requested packages as possible (instead of stopping after the first package failed), you can pass the <code>&#8211;continue-on-failure</code> option. Then the <code>catkin build</code> command will then continue building packages whose dependencies built successfully </p>
+<p> To try to build as many requested packages as possible (instead of stopping after the first package failed), you can pass the <code>--continue-on-failure</code> option. Then the <code>catkin build</code> command will then continue building packages whose dependencies built successfully </p>
 <p> If you don&#8217;t want to scroll back up to find the error amongst the other output, you can <code>cat</code> the whole build log out of the <code>build_logs</code> folder in the <code>build space</code>: </p>
 <p>$ cat build / build_logs / rospack.log[rospack] : == &gt; &#8216;/path/to/my_catkin_ws/build/rospack/build_env.sh /usr/bin/make cmake_check_build_system&#8217; in &#8216;/path/to/my_catkin_ws/build/rospack&#8217;<br/>
                                                              [rospack] : &lt;= = &#8216;/path/to/my_catkin_ws/build/rospack/build_env.sh /usr/bin/make cmake_check_build_system&#8217; finished with return code &#8216;0&#8217;<br/>
@@ -907,26 +882,26 @@ Advanced:<br/>
 <h2>CATKIN CONFIG &#8212; CONFIGURE A WORKSPACE</h2>
 <p> The <code>config</code> verb can be used to both view and mapiulate a workspace&#8217;s configuration options. These options include all of the elements listed in thr configuration summary. </p>
 <p> By default, the <code>config</code> verb gets and sets options for a workspace&#8217;s <i>active</i> profile. If no profiles have been specified for a workspace, this is a default profile named <code>default</code>. </p>
-<p> <code>NOTE:</code> Calling <code>catkin config</code> on an uninitialied workspace will not automatically initialize it unless it is used with the <code>&#8211;init</code> option.</p>
+<p> <code>NOTE:</code> Calling <code>catkin config</code> on an uninitialied workspace will not automatically initialize it unless it is used with the <code>--init</code> option.</p>
 <h3>Viewing the Configuration Summary</h3>
 <p> Once a workspace has been initialized, the configuration summary can be displayed by calling <code>catkin config</code> without arguments from anywhere under the root of the workspace. Doing so will not modify your workspace. The <code>catkin</code> command is context-sensitive, so it will determine which workspace contains the current working directory.</p>
 <h3>Appending or Removing List-Type Arguments</h3>
 <p> Several configuration options are actually <i>lists</i> of values. Normally for these options, the given values will replace the current values in the configuration. </p>
-<p> If you would only like to modify, but not replace the value of a list-type option, you can use the <code>-a</code> / <code>&#8211;append-args</code> and <code>-r</code> / <code>&#8211;remove-args</code> options to append or remove elements from these lists, respectively. </p>
+<p> If you would only like to modify, but not replace the value of a list-type option, you can use the <code>-a</code> / <code>--append-args</code> and <code>-r</code> / <code>--remove-args</code> options to append or remove elements from these lists, respectively. </p>
 <p> List-type options include:</p>
 <dl>
 <dt>&bull;</dt>
-<dd> <code>&#8211;cmake-args</code></dd>
+<dd> <code>--cmake-args</code></dd>
 <dt>&bull;</dt>
-<dd> <code>&#8211;make-args</code></dd>
+<dd> <code>--make-args</code></dd>
 <dt>&bull;</dt>
-<dd> <code>&#8211;catkin-make-args</code></dd>
+<dd> <code>--catkin-make-args</code></dd>
 <dt>&bull;</dt>
-<dd> <code>&#8211;whitelist</code></dd>
+<dd> <code>--whitelist</code></dd>
 <dt>&bull;</dt>
-<dd> <code>&#8211;blacklist</code></dd></dl>
+<dd> <code>--blacklist</code></dd></dl>
 <h3>Installing Packages</h3>
-<p> Without any additional arguments, packages are not &quot;installed&quot; using the standard CMake <code>install()</code> targets. Addition of the <code>&#8211;install</code> option will configure a workspace so that it creates an <code>install space</code> and write the products of all install targets to that FHS tree. The contents of the <code>install space</code>, which, by default, is located in a directory named <code>install</code> will look like the following: </p>
+<p> Without any additional arguments, packages are not &quot;installed&quot; using the standard CMake <code>install()</code> targets. Addition of the <code>--install</code> option will configure a workspace so that it creates an <code>install space</code> and write the products of all install targets to that FHS tree. The contents of the <code>install space</code>, which, by default, is located in a directory named <code>install</code> will look like the following: </p>
 <pre>
 $ ls ./install
 _setup_util.py bin            env.sh         etc            include
@@ -934,14 +909,14 @@ lib            setup.bash     setup.sh       setup.zsh      share
 </pre>
 <h3>Explicitly Specifying Workspace Chaining</h3>
 <p> Normally, a catkin workspace automatically &quot;extends&quot; the other workspaces that have previously been sourced in your environment. Each time you source a catkin setup file from a result-space (devel-space or install-space), it sets the <code>$CMAKE_PREFIX_PATH</code> in your environment, and this is used to build the next workspace. This is also sometimes referred to as &quot;workspace chaining&quot; and sometimes the extended workspace is referred to as a &quot;parent&quot; workspace. </p>
-<p> With <code>catkin config</code>, you can explicitly set the workspace you want to extend, using the <code>&#8211;extend</code> argument. This is equivalent to sourcing a setup file, building, and then reverting to the environment before sourcing the setup file. </p>
-<p> Note that in case the desired parent workspace is different from one already being used, using the <code>&#8211;extend</code> argument also necessitates cleaning the setup files from your workspace with <code>catkin clean</code>. </p>
+<p> With <code>catkin config</code>, you can explicitly set the workspace you want to extend, using the <code>--extend</code> argument. This is equivalent to sourcing a setup file, building, and then reverting to the environment before sourcing the setup file. </p>
+<p> Note that in case the desired parent workspace is different from one already being used, using the <code>--extend</code> argument also necessitates cleaning the setup files from your workspace with <code>catkin clean</code>. </p>
 <p> For example, regardless of your current environment variable settings (like <code>$CMAKE_PREFIX_PATH</code>), this will build your workspace against the <code>/opt/ros/hydro</code> install space. </p>
 <p> First start with an empty <code>CMAKE_PREFIX_PATH</code> and initialize, build, and source a workspace: </p>
 <p>$ echo $CMAKE_PREFIX_PATH<br/>
         $ mkdir &#8211;<br/>
     p / tmp / path / to / my_catkin_ws / src $ cd / tmp / path / to / my_catkin_ws $ catkin init&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Profile : default Extending : None Workspace : / tmp / path / to / my_catkin_ws&#8230; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Workspace configuration appears valid.&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;$ cd / tmp / path / to / my_catkin_ws $ catkin create pkg aaa $ catkin create pkg bbb $ catkin create pkg ccc $ catkin build&#8230; $ source devel / setup.bash $ echo $CMAKE_PREFIX_PATH / tmp / path / to / my_catkin_ws / devel $ catkin config&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Profile : default Extending : None Workspace : / tmp / path / to / my_catkin_ws&#8230; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Workspace configuration appears valid.&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212;</p>
-<p> At this point you have a workspace which doesn&#8217;t extend anything. If you realize this after the fact, you can explicitly tell it to extend another workspace. Suppose you wanted to extend a standard ROS system install like <code>/opt/ros/hydro</code>. This can be done with the <code>&#8211;extend</code> option: </p>
+<p> At this point you have a workspace which doesn&#8217;t extend anything. If you realize this after the fact, you can explicitly tell it to extend another workspace. Suppose you wanted to extend a standard ROS system install like <code>/opt/ros/hydro</code>. This can be done with the <code>--extend</code> option: </p>
 <p>$ catkin config&#8211; extend / opt / ros / hydro&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Profile : default Extending : [explicit] / opt / ros / hydro Workspace : / tmp / path / to / my_catkin_ws Source Space : [exists] / tmp / path / to / my_catkin_ws / src Build Space : [missing] / tmp / path / to / my_catkin_ws / build Devel Space : [missing] / tmp / path / to / my_catkin_ws / devel Install Space : [missing] / tmp / path / to / my_catkin_ws / install DESTDIR : None&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Isolate Develspaces : False Install Packages : False Isolate Installs : False&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Additional CMake Args : None Additional Make Args : None Additional catkin Make Args : None&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Whitelisted Packages : None Blacklisted Packages : None&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Workspace configuration appears valid.&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;$ catkin clean&#8211; setup &#8211; files<br/>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         $ catkin build&#8230; $ source devel /<br/>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     setup.bash<br/>
@@ -950,14 +925,14 @@ lib            setup.bash     setup.sh       setup.zsh      share
 <h3>Whitelisting and Blacklisting Packages</h3>
 <p> Packages can be added to a package <i>whitelist</i> or <i>blacklist</i> in order to change which packages get built. If the <i>whitelist</i> is non-empty, then a call to <code>catkin build</code> with no specific package names will only build the packages on the <i>whitelist</i>. This means that you can still build packages not on the <i>whitelist</i>, but only if they are named explicitly or are dependencies of other whitelisted packages. </p>
 <p> To set the whitelist, you can call the following command: </p>
-<p> To clear the whitelist, you can use the <code>&#8211;no-whitelist</code> option: </p>
+<p> To clear the whitelist, you can use the <code>--no-whitelist</code> option: </p>
 <pre>
 catkin config --no-whitelist
 </pre>
 <p> If the <i>blacklist</i> is non-empty, it will filter the packages to be built in all cases except where a given package is named explicitly. This means that blacklisted packages will not be built even if another package in the workspace depends on them. </p>
 <p> <code>NOTE:</code> Blacklisting a package does not remove it&#8217;s build directory or build products, it only pevents it from being rebuilt. </p>
 <p> To set the blacklist, you can call the following command: </p>
-<p> To clear the blacklist, you can use the <code>&#8211;no-blacklist</code> option: </p>
+<p> To clear the blacklist, you can use the <code>--no-blacklist</code> option: </p>
 <pre>
 catkin config --no-blacklist
 </pre>
@@ -1134,7 +1109,7 @@ C++ Options:<br/>
                         One or more boost components used by the package.</p>
 <h2>CATKIN INIT &#8212; INITIALIZE A WORKSPACE</h2>
 <p> The <code>init</code> verb is the simplest way to &quot;initialize&quot; a catkin workspace so that it can be automatically detected automatically by other verbs which need to know the location of the workspace root. </p>
-<p> This verb does not store any configuration information, but simply creates the hidden <code>.catkin_tools</code> directory in the specified workspace. If you want to initialize a workspace simultaneously with an initial config, see the <code>&#8211;init</code> option for the <code>config</code> verb. </p>
+<p> This verb does not store any configuration information, but simply creates the hidden <code>.catkin_tools</code> directory in the specified workspace. If you want to initialize a workspace simultaneously with an initial config, see the <code>--init</code> option for the <code>config</code> verb. </p>
 <p> Catkin workspaces can be initialized anywhere. The only constraint is that catkin workspaces cannot contain other catkin workspaces. If you call <code>caktin init</code> and it reports an error saying that the given directory is already contained in a workspace, you can call <code>catkin config</code> to determine the root of that workspace.</p>
 <h3>Full Command-Line Interface</h3>
 <p>usage: catkin init [-h] [&#8211;workspace WORKSPACE] [&#8211;profile PROFILE] [&#8211;reset]<br/>
@@ -1149,9 +1124,9 @@ optional arguments:<br/>
 <h2>CATKIN LIST &#8212; LIST PACKAGE INFO</h2>
 <p> The <code>list</code> verb for the <code>catkin</code> command is used to find and list information about catkin packages. By default, it will list the packages in the workspace containing the current working directoy. It can also be used to list the packages in any other arbitrary directory.</p>
 <h3>Checking for Catkin Package Warnings</h3>
-<p> In addition to the names of the packages in your workspace, running <code>catkin list</code> will output any warnings about catkin packages in your workspace. To suppress these warnings, you can use the <code>&#8211;quiet</code> option.</p>
+<p> In addition to the names of the packages in your workspace, running <code>catkin list</code> will output any warnings about catkin packages in your workspace. To suppress these warnings, you can use the <code>--quiet</code> option.</p>
 <h3>Using Unformatted Output in Shell Scripts</h3>
-<p> <code>catkin list &#8211;unformatted</code> is useful for automating shell scripts in UNIX pipe-based programs.</p>
+<p> <code>catkin list --unformatted</code> is useful for automating shell scripts in UNIX pipe-based programs.</p>
 <h3>Full Command-Line Interface</h3>
 <p>usage : catkin list[-h][&#8211;deps][&#8211;depends &#8211; on[DEPENDS_ON[DEPENDS_ON&#8230;]]]<br/>
                    [folders[folders&#8230;]] Lists catkin packages in the workspace or<br/>
@@ -1167,7 +1142,7 @@ optional arguments:<br/>
               .&#8211;quiet Don&#8217;t print out detected package warnings. &#8211;unformatted,<br/>
     -u Print list without punctuation and additional details.</p>
 <h2>CATKIN PROFILE &#8212; MANAGE PROFILES</h2>
-<p> Many verbs contain a <code>&#8211;profile</code> option, which selects which configuration profile to use, without which it will use the &quot;active&quot; profile. The <code>profile</code> verb enables you to manager the available profiles as well as set the &quot;active&quot; profile when using other verbs. </p>
+<p> Many verbs contain a <code>--profile</code> option, which selects which configuration profile to use, without which it will use the &quot;active&quot; profile. The <code>profile</code> verb enables you to manager the available profiles as well as set the &quot;active&quot; profile when using other verbs. </p>
 <p> Even without using the <code>profile</code> verb, any use of the <code>catkin</code> command which changes the workspace is impliclty using a configuration profile called &quot;default&quot;. </p>
 <p> The <code>profile</code> verb has several sub-commands for profile management. These include the following:</p>
 <dl>
@@ -1193,9 +1168,9 @@ settings will automatically by applied to a new profile called `default`.
 </pre>
 <p> To see these effects, you can run <code>catkin config</code> to write a default configuration to the workspace: </p>
 <p>$ cd / tmp / path / to / my_catkin_ws $ catkin config&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Profile : default Extending : None Workspace : / tmp / path / to / my_catkin_ws Source Space : [exists] / tmp / path / to / my_catkin_ws / src Build Space : [missing] / tmp / path / to / my_catkin_ws / build Devel Space : [missing] / tmp / path / to / my_catkin_ws / devel Install Space : [missing] / tmp / path / to / my_catkin_ws / install DESTDIR : None&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Isolate Develspaces : False Install Packages : False Isolate Installs : False&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Additional CMake Args : None Additional Make Args : None Additional catkin Make Args : None&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Workspace configuration appears valid.&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;$ catkin profile list[profile] Available profiles : -default(active)</p>
-<p> The <code>profile</code> verb now shows that the profile named &quot;default&quot; is avialable and is active. Calling <code>catkin config</code> with the <code>&#8211;profile</code> argument will automatically create a profile based on the given configuration options: </p>
+<p> The <code>profile</code> verb now shows that the profile named &quot;default&quot; is avialable and is active. Calling <code>catkin config</code> with the <code>--profile</code> argument will automatically create a profile based on the given configuration options: </p>
 <p>$ catkin config&#8211; profile alternate &#8211; x _alt&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Profile : alternate Extending : None Workspace : / tmp / path / to / my_catkin_ws Source Space : [exists] / tmp / path / to / my_catkin_ws / src Build Space : [missing] / tmp / path / to / my_catkin_ws / build_alt Devel Space : [missing] / tmp / path / to / my_catkin_ws / devel_alt Install Space : [missing] / tmp / path / to / my_catkin_ws / install_alt DESTDIR : None&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Isolate Develspaces : False Install Packages : False Isolate Installs : False&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Additional CMake Args : None Additional Make Args : None Additional catkin Make Args : None&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;Workspace configuration appears valid.&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8211;$ catkin profile list[profile] Available profiles : -alternate &#8211; default(active)</p>
-<p> Note that while the profile named <code>alternate</code> has been configured, it is still not <i>active</i>, so any calls to catkin-verbs without an explicit <code>&#8211;profile alternate</code> option will still use the profile named <code>default</code>.</p>
+<p> Note that while the profile named <code>alternate</code> has been configured, it is still not <i>active</i>, so any calls to catkin-verbs without an explicit <code>--profile alternate</code> option will still use the profile named <code>default</code>.</p>
 <h3>Explicitly Creating Profiles</h3>
 <p> Profiles can also be added explicitly with the <code>add</code> command. This profile can be initialized with configuration information from either the default settings or another profile. </p>
 <p>$ catkin profile list<br/>
@@ -1270,7 +1245,7 @@ optional arguments:<br/>
 <h3><code>catkin profile remove</code></h3>
 <p>usage : catkin profile remove[-h][name[name&#8230;]] positional arguments : name One or more profile names to remove.optional arguments : -h, &#8211;help show this help message and exit</p>
 <h2>SHELL SUPPORT IN CATKIN COMMAND</h2>
-<p> You can use the command <code>catkin &#8211;locate-extra-shell-verbs</code> to locate the shell file for your installation. When you source the resulting file, you can use <code>bash</code>/<code>zsh</code> shell functions which provide added utility. </p>
+<p> You can use the command <code>catkin --locate-extra-shell-verbs</code> to locate the shell file for your installation. When you source the resulting file, you can use <code>bash</code>/<code>zsh</code> shell functions which provide added utility. </p>
 <pre>
 . `catkin --locate-extra-shell-verbs`
 </pre>
@@ -1291,7 +1266,7 @@ ARGS are any valid catkin locate arguments
 <h2>VERB ALIASING</h2>
 <p> The <code>catkin</code> command allows you to define your own verb &quot;aliases&quot; which expand to more complex expressions including built-in verbs, command-line options, and other verb aliases. These are processed before any other command-line processing takes place, and can be useful for making certain use patterns more convenient.</p>
 <h3>The Built-In Aliases</h3>
-<p> You can list the available aliases using the <code>&#8211;list-aliases</code> option to the <code>catkin</code> command. Below are the built-in aliases as displayed by this command: </p>
+<p> You can list the available aliases using the <code>--list-aliases</code> option to the <code>catkin</code> command. Below are the built-in aliases as displayed by this command: </p>
 <pre>
 $ catkin --list-aliases
 b: build
@@ -1317,7 +1292,7 @@ $ catkin build some_package
 <p> <code>NOTE:</code> The <code>catkin</code> command will initialize the <code>verb_aliases</code> directory with a file named <code>00-default-aliases.yaml</code> containing the set of built-in aliases. These defaults can be overridden by adding additional definition files, but the default alias file should not be modified since any changes to it will be over-written by invocations of the <code>catkin</code> command.</p>
 <h3>Alias Precedence and Overriding Aliases</h3>
 <p> Verb alias files in the <code>verb_aliases</code> directory are processed in alphabetical order, so files which start with larger numbers will override files with smaller numbers. In this way you can override the built-in aliases using a file which starts with a number higher than <code>00-</code>. </p>
-<p> For example, the <code>bt: build &#8211;this</code> alias exists in the default alias file, <code>00-default-aliases.yaml</code>, but you can create a file to override it with an alternate definition defined in a file named <code>01-my-aliases.yaml</code>. </p>
+<p> For example, the <code>bt: build --this</code> alias exists in the default alias file, <code>00-default-aliases.yaml</code>, but you can create a file to override it with an alternate definition defined in a file named <code>01-my-aliases.yaml</code>. </p>
 <pre>
 # ~/.config/catkin/verb_aliases/01-my-aliases.yaml
 # Override `bt` to build with no deps
@@ -1330,7 +1305,7 @@ bt: build --this --no-deps
 ls: null
 </pre>
 <h3>Recursive Alias Expansion</h3>
-<p> Additionally, verb aliases can be recursive, for instance in the <code>bt</code> alias, the <code>b</code> alias expands to <code>build</code> so that <code>b &#8211;this</code> expands to <code>build &#8211;this</code>. The <code>catkin</code> command shows the expansion of aliases when they are invoked so that their behavior is more transparent: </p>
+<p> Additionally, verb aliases can be recursive, for instance in the <code>bt</code> alias, the <code>b</code> alias expands to <code>build</code> so that <code>b --this</code> expands to <code>build --this</code>. The <code>catkin</code> command shows the expansion of aliases when they are invoked so that their behavior is more transparent: </p>
 <p>$ catkin bt == &gt; Expanding alias &#8216;bt&#8217; from &#8216;catkin bt&#8217; to &#8216;catkin b &#8211;this&#8217; == &gt; Expanding alias &#8216;b&#8217; from &#8216;catkin b &#8211;this&#8217; to &#8216;catkin build &#8211;this&#8217; &#8230;</p>
 <h2>EXTENDING THE CATKIN COMMAND</h2>
 <p> The <code>catkin</code> command is setup to be easily extended using the <code>setuptools</code> notion of <code>entry_points</code>, see: <i><a rel="nofollow" href="http://guide.python-distribute.org/creation.html#entry-points">http://guide.python-distribute.org/creation.html#entry-points</a></i> By using the <code>entry_points</code> extensions to the <code>catkin</code> command can be made within the <code>catkin_tools</code> package or an external package. Regardless of what package the <code>entry_point</code> is defined in, it will be defined in the <code>setup.py</code> of that package, and will take this form: </p>
@@ -1409,7 +1384,7 @@ description = dict(
 $ catkin[global options]&lt;verb&gt;[verb arguments and options]
 </code></pre>
 <p> The different capabilities of the <code>catkin</code> CLI tool are organized into different sub-command &quot;verbs.&quot; This is similar to common command-line tools such as <code>git</code> or <code>apt-get</code>. Verbs include actions such as <code>build</code> which builds a catkin workspace or <code>list</code> which simply lists the catkin packages found in one or more folders. </p>
-<p> Additionally, global options can be provided before the verb, options like <code>-d</code> for debug level verbosity or <code>-h</code> for help on the <code>catkin</code> CLI tool itself. Verbs can take arbitrary arguments and options, but they must all come after the verb. For more help on the usage of a particular verb, simply pass the <code>-h</code> or <code>&#8211;help</code> option after the verb.</p>
+<p> Additionally, global options can be provided before the verb, options like <code>-d</code> for debug level verbosity or <code>-h</code> for help on the <code>catkin</code> CLI tool itself. Verbs can take arbitrary arguments and options, but they must all come after the verb. For more help on the usage of a particular verb, simply pass the <code>-h</code> or <code>--help</code> option after the verb.</p>
 <h3>Built-in <code>catkin</code> command verbs</h3>
 <p> Each of the following verbs is built-in to the <code>catkin</code> command and has its own detailed documentation:</p>
 <dl>

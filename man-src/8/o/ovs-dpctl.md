@@ -27,8 +27,7 @@ description: "ovs-dpctl – administer Open vSwitch datapaths"
 <dd>Adds each <i>netdev</i> to the set of network devices datapath <i>dp</i> monitors, where <i>dp</i> is the name of an existing datapath, and <i>netdev</i> is the name of one of the host&#8217;s network devices, e.g. <code>eth0</code>. Once a network device has been added to a datapath, the datapath has complete ownership of the network device&#8217;s traffic and the network device appears silent to the rest of the system.</dd>
 <dd>A <i>netdev</i> may be followed by a comma-separated list of options. The following options are currently supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>type=</code><i>type</i></dt>
 <dd>Specifies the type of port to add. The default type is <code>system</code>.</dd>
 <dt><code>port_no=</code><i>port</i></dt>
@@ -43,8 +42,8 @@ description: "ovs-dpctl – administer Open vSwitch datapaths"
 <dd>Removes each <i>netdev</i> from the list of network devices datapath <i>dp</i> monitors.</dd>
 <dt><code>dump-dps</code></dt>
 <dd>Prints the name of each configured datapath on a separate line.</dd>
-<dt> [<code>-s</code> | <code>&#8211;statistics</code>] <code>show </code>[<i>dp</i>&#8230;]</dt>
-<dd>Prints a summary of configured datapaths, including their datapath numbers and a list of ports connected to each datapath. (The local port is identified as port 0.) If <code>-s</code> or <code>&#8211;statistics</code> is specified, then packet and byte counters are also printed for each port.</dd>
+<dt> [<code>-s</code> | <code>--statistics</code>] <code>show </code>[<i>dp</i>&#8230;]</dt>
+<dd>Prints a summary of configured datapaths, including their datapath numbers and a list of ports connected to each datapath. (The local port is identified as port 0.) If <code>-s</code> or <code>--statistics</code> is specified, then packet and byte counters are also printed for each port.</dd>
 <dd>The datapath numbers consists of flow stats and mega flow mask stats.</dd>
 <dd>The &quot;lookups&quot; row displays three stats related to flow lookup triggered by processing incoming packets in the datapath. &quot;hit&quot; displays number of packets matches existing flows. &quot;missed&quot; displays the number of packets not matching any existing flow and require user space processing. &quot;lost&quot; displays number of packets destined for user space process but subsequently dropped before reaching userspace. The sum of &quot;hit&quot; and &quot;miss&quot; equals to the total number of packets datapath processed.</dd>
 <dd>The &quot;flows&quot; row displays the number of flows in datapath.</dd>
@@ -54,18 +53,17 @@ description: "ovs-dpctl – administer Open vSwitch datapaths"
 <p>The following commands are primarily useful for debugging Open vSwitch. The flow table entries (both matches and actions) that they work with are not OpenFlow flow entries. Instead, they are different and considerably simpler flows maintained by the Open vSwitch kernel module. Use <code><a href="/docs/linux/man/8-ovs-ofctl/">ovs-ofctl</a></code>(8), instead, to work with OpenFlow flow entries. </p>
 <p> The <i>dp</i> argument to each of these commands is optional when exactly one datapath exists, in which case that datapath is the default. When multiple datapaths exist, then a datapath name is required.</p>
 <dl>
-<dt> [<code>-m </code>| <code>&#8211;more</code>] <code>dump-flows</code> [<i>dp</i>] [<code>filter=</code><i>filter</i>]</dt>
-<dd>Prints to the console all flow entries in datapath <i>dp</i>&#8216;s flow table. Without <code>-m</code> or <code>&#8211;more</code>, output omits match fields that a flow wildcards entirely; with <code>-m</code> or <code>&#8211;more</code>, output includes all wildcarded fields.</dd>
+<dt> [<code>-m </code>| <code>--more</code>] <code>dump-flows</code> [<i>dp</i>] [<code>filter=</code><i>filter</i>]</dt>
+<dd>Prints to the console all flow entries in datapath <i>dp</i>&#8216;s flow table. Without <code>-m</code> or <code>--more</code>, output omits match fields that a flow wildcards entirely; with <code>-m</code> or <code>--more</code>, output includes all wildcarded fields.</dd>
 <dd>If <code>filter=</code><i>filter</i> is specified, only displays the flows that match the <i>filter</i>. <i>filter</i> is a flow in the form similiar to that accepted by <code><a href="/docs/linux/man/8-ovs-ofctl/">ovs-ofctl</a></code>(8)&#8217;s <code>add-flow</code> command. (This is not an OpenFlow flow: besides other differences, it never contains wildcards.) The <i>filter</i> is also useful to match wildcarded fields in the datapath flow. As an example, <code>filter=&#8217;tcp,tp_src=100&#8242;</code> will match the datapath flow containing &#8216;<code>tcp(src=80/0xff00,dst=8080/0xff)</code>&#8216;.</dd>
 <dt><code>add-flow</code> [<i>dp</i>] <i>flow actions</i></dt>
-<dd>
-</dd><dt> [<code>&#8211;clear</code>] [<code>&#8211;may-create</code>] [<code>-s</code> | <code>&#8211;statistics</code>] <code>mod-flow</code> [<i>dp</i>] <i>flow actions</i></dt>
+<dt> [<code>--clear</code>] [<code>--may-create</code>] [<code>-s</code> | <code>--statistics</code>] <code>mod-flow</code> [<i>dp</i>] <i>flow actions</i></dt>
 <dd>Adds or modifies a flow in <i>dp</i>&#8216;s flow table that, when a packet matching <i>flow</i> arrives, causes <i>actions</i> to be executed.</dd>
-<dd>The <code>add-flow</code> command succeeds only if <i>flow</i> does not already exist in <i>dp</i>. Contrariwise, <code>mod-flow</code> without <code>&#8211;may-create</code> only modifies the actions for an existing flow. With <code>&#8211;may-create</code>, <code>mod-flow</code> will add a new flow or modify an existing one.</dd>
-<dd>If <code>-s</code> or <code>&#8211;statistics</code> is specified, then <code>mod-flow</code> prints the modified flow&#8217;s statistics. A flow&#8217;s statistics are the number of packets and bytes that have passed through the flow, the elapsed time since the flow last processed a packet (if ever), and (for TCP flows) the union of the TCP flags processed through the flow.</dd>
-<dd>With <code>&#8211;clear</code>, <code>mod-flow</code> zeros out the flow&#8217;s statistics. The statistics printed if <code>-s</code> or <code>&#8211;statistics</code> is also specified are those from just before clearing the statistics.</dd>
-<dt> [<code>-s</code> | <code>&#8211;statistics</code>] <code>del-flow</code> [<i>dp</i>] <i>flow</i></dt>
-<dd>Deletes the flow from <i>dp</i>&#8216;s flow table that matches <i>flow</i>. If <code>-s</code> or <code>&#8211;statistics</code> is specified, then <code>del-flow</code> prints the deleted flow&#8217;s statistics.</dd>
+<dd>The <code>add-flow</code> command succeeds only if <i>flow</i> does not already exist in <i>dp</i>. Contrariwise, <code>mod-flow</code> without <code>--may-create</code> only modifies the actions for an existing flow. With <code>--may-create</code>, <code>mod-flow</code> will add a new flow or modify an existing one.</dd>
+<dd>If <code>-s</code> or <code>--statistics</code> is specified, then <code>mod-flow</code> prints the modified flow&#8217;s statistics. A flow&#8217;s statistics are the number of packets and bytes that have passed through the flow, the elapsed time since the flow last processed a packet (if ever), and (for TCP flows) the union of the TCP flags processed through the flow.</dd>
+<dd>With <code>--clear</code>, <code>mod-flow</code> zeros out the flow&#8217;s statistics. The statistics printed if <code>-s</code> or <code>--statistics</code> is also specified are those from just before clearing the statistics.</dd>
+<dt> [<code>-s</code> | <code>--statistics</code>] <code>del-flow</code> [<i>dp</i>] <i>flow</i></dt>
+<dd>Deletes the flow from <i>dp</i>&#8216;s flow table that matches <i>flow</i>. If <code>-s</code> or <code>--statistics</code> is specified, then <code>del-flow</code> prints the deleted flow&#8217;s statistics.</dd>
 <dt><code>get-flow</code> [<i>dp</i>] ufid:<i>ufid</i></dt>
 <dd>Fetches the flow from <i>dp</i>&#8216;s flow table with unique identifier <i>ufid</i>. <i>ufid</i> must be specified as a string of 32 hexadecimal characters.</dd>
 <dt><code>del-flows</code> [<i>dp</i>]</dt>
@@ -75,63 +73,54 @@ description: "ovs-dpctl – administer Open vSwitch datapaths"
 <p> The <i>dp</i> argument to each of these commands is optional when exactly one datapath exists, in which case that datapath is the default. When multiple datapaths exist, then a datapath name is required. </p>
 <p> <code>N.B.</code>(Linux specific): the <i>system</i> datapaths (i.e. the Linux kernel module Open vSwitch datapaths) share a single connection tracking table (which is also used by other kernel subsystems, such as iptables, nftables and the regular host stack). Therefore, the following commands do not apply specifically to one datapath.</p>
 <dl>
-<dt> [<code>-m</code> | <code>&#8211;more</code>] [<code>-s</code> | <code>&#8211;statistics</code>] <code>dump-conntrack</code> [<i>dp</i>] [<code>zone=</code><i>zone</i>]</dt>
-<dd>Prints to the console all the connection entries in the tracker used by <i>dp</i>. If <code>zone=</code><i>zone</i> is specified, only shows the connections in <code>zone</code>. With <code>&#8211;more</code>, some implementation specific details are included. With <code>&#8211;statistics</code> timeouts and timestamps are added to the output.</dd>
+<dt> [<code>-m</code> | <code>--more</code>] [<code>-s</code> | <code>--statistics</code>] <code>dump-conntrack</code> [<i>dp</i>] [<code>zone=</code><i>zone</i>]</dt>
+<dd>Prints to the console all the connection entries in the tracker used by <i>dp</i>. If <code>zone=</code><i>zone</i> is specified, only shows the connections in <code>zone</code>. With <code>--more</code>, some implementation specific details are included. With <code>--statistics</code> timeouts and timestamps are added to the output.</dd>
 <dt><code>flush-conntrack [</code><i>dp</i>] [<code>zone=</code><i>zone</i>]</dt>
 <dd>Flushes all the connection entries in the tracker used by <i>dp</i>. If <code>zone=</code><i>zone</i> is specified, only flushes the connections in <code>zone</code>.</dd></dl>
 <h2>Options</h2>
 <dl>
 <dt><code>-s</code></dt>
-<dd>
-</dd><dt><code>&#8211;statistics</code></dt>
+<dt><code>--statistics</code></dt>
 <dd>Causes the <code>show</code> command to print packet and byte counters for each port within the datapaths that it shows.</dd>
 <dt><code>-m</code></dt>
-<dd>
-</dd><dt><code>&#8211;more</code></dt>
+<dt><code>--more</code></dt>
 <dd>Increases the verbosity of <code>dump-flows</code> output.</dd>
 <dt><code>-t</code></dt>
-<dd>
-</dd><dt><code>&#8211;timeout=</code><i>secs</i></dt>
+<dt><code>--timeout=</code><i>secs</i></dt>
 <dd>Limits <code>ovs-dpctl</code> runtime to approximately <i>secs</i> seconds. If the timeout expires, <code>ovs-dpctl</code> will exit with a <code>SIGALRM</code> signal.</dd>
 <dt><code>-v</code>[<i>spec</i>]</dt>
-<dd>
-</dd><dt><code>&#8211;verbose=</code>[<i>spec</i>]</dt>
+<dt><code>--verbose=</code>[<i>spec</i>]</dt>
 <dd>Sets logging levels. Without any <i>spec</i>, sets the log level for every module and destination to <code>dbg</code>. Otherwise, <i>spec</i> is a list of words separated by spaces or commas or colons, up to one from each category below:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>A valid module name, as displayed by the <code>vlog/list</code> command on <code><a href="/docs/linux/man/8-ovs-appctl/">ovs-appctl</a></code>(8), limits the log level change to the specified module.</dd>
 <dt>&bull;</dt>
-<dd><code>syslog</code>, <code>console</code>, or <code>file</code>, to limit the log level change to only to the system log, to the console, or to a file, respectively. (If <code>&#8211;detach</code> is specified, <code>ovs-dpctl</code> closes its standard file descriptors, so logging to the console will have no effect.)</dd>
-<dd>On Windows platform, <code>syslog</code> is accepted as a word and is only useful along with the <code>&#8211;syslog-target</code> option (the word has no effect otherwise).</dd>
+<dd><code>syslog</code>, <code>console</code>, or <code>file</code>, to limit the log level change to only to the system log, to the console, or to a file, respectively. (If <code>--detach</code> is specified, <code>ovs-dpctl</code> closes its standard file descriptors, so logging to the console will have no effect.)</dd>
+<dd>On Windows platform, <code>syslog</code> is accepted as a word and is only useful along with the <code>--syslog-target</code> option (the word has no effect otherwise).</dd>
 <dt>&bull;</dt>
 <dd><code>off</code>, <code>emer</code>, <code>err</code>, <code>warn</code>, <code>info</code>, or <code>dbg</code>, to control the log level. Messages of the given severity or higher will be logged, and messages of lower severity will be filtered out. <code>off</code> filters out all messages. See <code><a href="/docs/linux/man/8-ovs-appctl/">ovs-appctl</a></code>(8) for a definition of each log level.</dd></dl>
 </dl>
 <dd>Case is not significant within <i>spec</i>.</dd>
-<dd>Regardless of the log levels set for <code>file</code>, logging to a file will not take place unless <code>&#8211;log-file</code> is also specified (see below).</dd>
+<dd>Regardless of the log levels set for <code>file</code>, logging to a file will not take place unless <code>--log-file</code> is also specified (see below).</dd>
 <dd>For compatibility with older versions of OVS, <code>any</code> is accepted as a word but has no effect.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
-<dd>Sets the maximum logging verbosity level, equivalent to <code>&#8211;verbose=dbg</code>.</dd>
+<dt><code>--verbose</code></dt>
+<dd>Sets the maximum logging verbosity level, equivalent to <code>--verbose=dbg</code>.</dd>
 <dt><code>-vPATTERN:</code><i>destination</i><code>:</code><i>pattern</i></dt>
-<dd>
-</dd><dt><code>&#8211;verbose=PATTERN:</code><i>destination</i><code>:</code><i>pattern</i></dt>
+<dt><code>--verbose=PATTERN:</code><i>destination</i><code>:</code><i>pattern</i></dt>
 <dd>Sets the log pattern for <i>destination</i> to <i>pattern</i>. Refer to <code><a href="/docs/linux/man/8-ovs-appctl/">ovs-appctl</a></code>(8) for a description of the valid syntax for <i>pattern</i>.</dd>
 <dt><code>-vFACILITY:</code><i>facility</i></dt>
-<dd>
-</dd><dt><code>&#8211;verbose=FACILITY:</code><i>facility</i></dt>
-<dd>Sets the RFC5424 facility of the log message. <i>facility</i> can be one of <code>kern</code>, <code>user</code>, <code>mail</code>, <code>daemon</code>, <code>auth</code>, <code>syslog</code>, <code>lpr</code>, <code>news</code>, <code>uucp</code>, <code>clock</code>, <code>ftp</code>, <code>ntp</code>, <code>audit</code>, <code>alert</code>, <code>clock2</code>, <code>local0</code>, <code>local1</code>, <code>local2</code>, <code>local3</code>, <code>local4</code>, <code>local5</code>, <code>local6</code> or <code>local7</code>. If this option is not specified, <code>daemon</code> is used as the default for the local system syslog and <code>local0</code> is used while sending a message to the target provided via the <code>&#8211;syslog-target</code> option.</dd>
-<dt><code>&#8211;log-file</code>[<code>=</code><i>file</i>]</dt>
+<dt><code>--verbose=FACILITY:</code><i>facility</i></dt>
+<dd>Sets the RFC5424 facility of the log message. <i>facility</i> can be one of <code>kern</code>, <code>user</code>, <code>mail</code>, <code>daemon</code>, <code>auth</code>, <code>syslog</code>, <code>lpr</code>, <code>news</code>, <code>uucp</code>, <code>clock</code>, <code>ftp</code>, <code>ntp</code>, <code>audit</code>, <code>alert</code>, <code>clock2</code>, <code>local0</code>, <code>local1</code>, <code>local2</code>, <code>local3</code>, <code>local4</code>, <code>local5</code>, <code>local6</code> or <code>local7</code>. If this option is not specified, <code>daemon</code> is used as the default for the local system syslog and <code>local0</code> is used while sending a message to the target provided via the <code>--syslog-target</code> option.</dd>
+<dt><code>--log-file</code>[<code>=</code><i>file</i>]</dt>
 <dd>Enables logging to a file. If <i>file</i> is specified, then it is used as the exact name for the log file. The default log file name used if <i>file</i> is omitted is <code>/var/log/openvswitch/ovs-dpctl.log</code>.</dd>
-<dt><code>&#8211;syslog-target=</code><i>host</i><code>:</code><i>port</i></dt>
+<dt><code>--syslog-target=</code><i>host</i><code>:</code><i>port</i></dt>
 <dd>Send syslog messages to UDP <i>port</i> on <i>host</i>, in addition to the system syslog. The <i>host</i> must be a numerical IP address, not a hostname.</dd>
-<dt><code>&#8211;syslog-method=</code><i>method</i></dt>
+<dt><code>--syslog-method=</code><i>method</i></dt>
 <dd>Specify <i>method</i> how syslog messages should be sent to syslog daemon. Following forms are supported:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><code>libc</code>, use libc <code>syslog()</code> function. This is the default behavior. Downside of using this options is that libc adds fixed prefix to every message before it is actually sent to the syslog daemon over <code>/dev/log</code> UNIX domain socket.</dd>
 <dt>&bull;</dt>
@@ -140,12 +129,10 @@ description: "ovs-dpctl – administer Open vSwitch datapaths"
 <dd><code>udp:</code><i>ip</i>:<i>port</i>, use UDP socket. With this method it is possible to use arbitrary message format also with older <code>rsyslogd</code>. When sending syslog messages over UDP socket extra precaution needs to be taken into account, for example, syslog daemon needs to be configured to listen on the specified UDP port, accidental iptables rules could be interfering with local syslog traffic and there are some security considerations that apply to UDP sockets, but do not apply to UNIX domain sockets.</dd></dl>
 </dl>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Prints a brief help message to the console.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Prints version information to the console.</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-ovs-appctl/">ovs-appctl</a></code>(8), <code><a href="/docs/linux/man/8-ovs-vswitchd/">ovs-vswitchd</a></code>(8) </p>

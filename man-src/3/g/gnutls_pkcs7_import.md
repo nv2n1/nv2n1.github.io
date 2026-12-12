@@ -22,7 +22,7 @@ description: "gnutls_pkcs7_import – API function"
 <dd> One of DER or PEM</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This function will convert the given DER or PEM encoded PKCS7 to the native <code>gnutls_pkcs7_t</code> format. The output will be stored in<br/>
-&nbsp;<wbr><i>pkcs7</i>&nbsp;<wbr>. </p>
+&nbsp;<i>pkcs7</i>&nbsp;. </p>
 <p> If the PKCS7 is PEM encoded it should have a header of &quot;PKCS7&quot;.</p>
 <h2>RETURNS</h2>
 <p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise a negative error value.</p>

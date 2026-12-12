@@ -17,8 +17,7 @@ description: "mysql_waitpid – kill process and wait for its termination"
 <dd>signals a process to terminate and waits for the process to exit. It uses the kill() system call and Unix signals, so it runs on Unix and Unix-like systems. </dd>
 <p> Invoke <code>mysql_waitpid</code> like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>mysql_waitpid [</code><i>options</i><code>] </code><i>pid</i><i>wait_time</i>
 </pre>
@@ -28,16 +27,13 @@ shell&gt; <code>mysql_waitpid [</code><i>options</i><code>] </code><i>pid</i><i>
 <p> If the kill() system call cannot handle signal 0, <code>mysql_waitpid()</code> uses signal 1 instead. </p>
 <p> <code>mysql_waitpid</code> supports the following options: </p>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;help</code>, <code>-?</code>, <code>-I</code> </dd>
+<dd> &bull; <code>--help</code>, <code>-?</code>, <code>-I</code> </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;verbose</code>, <code>-v</code> </dd>
+<dd> &bull; <code>--verbose</code>, <code>-v</code> </dd>
 <p> Verbose mode. Display a warning if signal 0 could not be used and signal 1 is used instead.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;version</code>, <code>-V</code> </dd>
+<dd> &bull; <code>--version</code>, <code>-V</code> </dd>
 <p> Display version information and exit.</dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright 2007-2008 MySQL AB, 2008-2010 Sun Microsystems, Inc., 2010-2015 MariaDB Foundation </p>

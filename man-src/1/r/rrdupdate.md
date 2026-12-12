@@ -10,21 +10,21 @@ description: "rrdupdate – Store a new set of values into the RRD"
 
 <p> rrdupdate &#8211; Store a new set of values into the RRD </p>
 <h2>SYNOPSIS</h2>
-<p> <code>rrdtool</code> {<code>update</code> | <code>updatev</code>} <i>filename</i> [<code>&#8211;template</code>|<code>-t</code>&nbsp;<wbr><i>ds-name</i>[<code>:</code><i>ds-name</i>]&#8230;] [<code>&#8211;daemon</code>|<code>-d</code>&nbsp;<wbr><i>address</i>] [<code>&#8212;</code>] <code>N</code>|<i>timestamp</i><code>:</code><i>value</i>[<code>:</code><i>value</i>&#8230;] <i>at-timestamp</i><code>@</code><i>value</i>[<code>:</code><i>value</i>&#8230;] [<i>timestamp</i><code>:</code><i>value</i>[<code>:</code><i>value</i>&#8230;]&nbsp;<wbr>&#8230;]</p>
+<p> <code>rrdtool</code> {<code>update</code> | <code>updatev</code>} <i>filename</i> [<code>--template</code>|<code>-t</code>&nbsp;<i>ds-name</i>[<code>:</code><i>ds-name</i>]&#8230;] [<code>--daemon</code>|<code>-d</code>&nbsp;<i>address</i>] [<code>&#8212;</code>] <code>N</code>|<i>timestamp</i><code>:</code><i>value</i>[<code>:</code><i>value</i>&#8230;] <i>at-timestamp</i><code>@</code><i>value</i>[<code>:</code><i>value</i>&#8230;] [<i>timestamp</i><code>:</code><i>value</i>[<code>:</code><i>value</i>&#8230;]&nbsp;&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>update</code> function feeds new data values into an <code>RRD</code>. The data is time aligned (interpolated) according to the properties of the <code>RRD</code> to which the data is written.</p>
 <dl>
 <dt><code>updatev</code></dt>
 <dd> This alternate version of <code>update</code> takes the same arguments and performs the same function. The <i>v</i> stands for <i>verbose</i>, which describes the output returned. <code>updatev</code> returns a list of any and all consolidated data points (CDPs) written to disk as a result of the invocation of update. The values are indexed by timestamp (time_t), RRA (consolidation function and PDPs per CDP), and data source (name). Note that depending on the arguments of the current and previous call to update, the list may have no entries or a large number of entries. </dd>
-<p> Since <code>updatev</code> requires direct disk access, the <code>&#8211;daemon</code> option cannot be used with this command.</p>
+<p> Since <code>updatev</code> requires direct disk access, the <code>--daemon</code> option cannot be used with this command.</p>
 <dt><i>filename</i></dt>
 <dd> The name of the <code>RRD</code> you want to update.</dd>
-<dt><code>&#8211;template</code>|<code>-t</code> <i>ds-name</i>[<code>:</code><i>ds-name</i>]&#8230;</dt>
+<dt><code>--template</code>|<code>-t</code> <i>ds-name</i>[<code>:</code><i>ds-name</i>]&#8230;</dt>
 <dd> By default, the <code>update</code> function expects its data input in the order the data sources are defined in the RRD, excluding any COMPUTE data sources (i.e. if the third data source <code>DST</code> is COMPUTE, the third input value will be mapped to the fourth data source in the <code>RRD</code> and so on). This is not very error resistant, as you might be sending the wrong data into an RRD. </dd>
 <p> The template switch allows you to specify which data sources you are going to update and in which order. If the data sources specified in the template are not available in the RRD file, the update process will abort with an error message. </p>
 <p> While it appears possible with the template switch to update data sources asynchronously, <code>RRDtool</code> implicitly assigns non-COMPUTE data sources missing from the template the <i>*UNKNOWN*</i> value. </p>
 <p> Do not specify a value for a COMPUTE <code>DST</code> in the <code>update</code> function. If this is done accidentally (and this can only be done using the template switch), <code>RRDtool</code> will ignore the value specified for the COMPUTE <code>DST</code>.</p>
-<dt><code>&#8211;daemon</code>|<code>-d</code> <i>address</i></dt>
+<dt><code>--daemon</code>|<code>-d</code> <i>address</i></dt>
 <dd> If given, <code>RRDTool</code> will try to connect to the caching daemon rrdcached at <i>address</i> and will fail if the connection cannot be established. If the connection is successfully established the values will be sent to the daemon instead of accessing the files directly. </dd>
 <p> For a list of accepted formats, see the <code>-l</code> option in the rrdcached manual.</p>
 <dt><code>N</code>|<i>timestamp</i><code>:</code><i>value</i>[<code>:</code><i>value</i>&#8230;]</dt>

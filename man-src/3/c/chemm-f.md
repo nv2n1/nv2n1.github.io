@@ -23,7 +23,7 @@ description: "chemm.f –"
  C := alpha*B*A + beta*C,
  where alpha and beta are scalars, A is an hermitian matrix and B and
  C are m by n matrices.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>SIDE</i> </dd>
@@ -108,7 +108,7 @@ description: "chemm.f –"
  On entry, LDC specifies the first dimension of C as declared
  in the calling (sub) program. LDC must be at least
  max( 1, m ).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -127,7 +127,7 @@ description: "chemm.f –"
  Iain Duff, AERE Harwell.
  Jeremy Du Croz, Numerical Algorithms Group Ltd.
  Sven Hammarling, Numerical Algorithms Group Ltd.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 192 of file chemm.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

@@ -4,6 +4,7 @@ name: "stdremove_cvstdremove_conststdremove_volatile"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdremove_cvstdremove_conststdremove_volatile/"
+description: "std::remove_cv,std::remove_const,std::remove_volatile - std::remove_cv,std::remove_const,std::remove_volatile"
 ---
 
 std::remove_cv,std::remove_const,std::remove_volatile - std::remove_cv,std::remove_const,std::remove_volatile
@@ -41,18 +42,18 @@ using remove_volatile_t = typename remove_volatile&lt;T&gt;::type;
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; 
-&nbsp;<wbr>&nbsp;struct remove_cv { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typedef typename std::remove_volatile&lt;typename std::remove_const&lt;T&gt;::type&gt;::type type; 
-&nbsp;<wbr>&nbsp;}; 
+&nbsp;&nbsp;template&lt; class T &gt; 
+&nbsp;&nbsp;struct remove_cv { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typedef typename std::remove_volatile&lt;typename std::remove_const&lt;T&gt;::type&gt;::type type; 
+&nbsp;&nbsp;}; 
 
  
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; struct remove_const { typedef T type; }; 
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; struct remove_const&lt;const T&gt; { typedef T type; }; 
+&nbsp;&nbsp;template&lt; class T &gt; struct remove_const { typedef T type; }; 
+&nbsp;&nbsp;template&lt; class T &gt; struct remove_const&lt;const T&gt; { typedef T type; }; 
 
  
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; struct remove_volatile { typedef T type; }; 
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; struct remove_volatile&lt;volatile T&gt; { typedef T type; };
+&nbsp;&nbsp;template&lt; class T &gt; struct remove_volatile { typedef T type; }; 
+&nbsp;&nbsp;template&lt; class T &gt; struct remove_volatile&lt;volatile T&gt; { typedef T type; };
 
 <h2>Example</h2>
 
@@ -76,27 +77,27 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;test1 passed 
-&nbsp;<wbr>&nbsp;test2 passed 
-&nbsp;<wbr>&nbsp;test3 passed 
-&nbsp;<wbr>&nbsp;test4 passed 
-&nbsp;<wbr>&nbsp;test5 passed
+&nbsp;&nbsp;test1 passed 
+&nbsp;&nbsp;test2 passed 
+&nbsp;&nbsp;test3 passed 
+&nbsp;&nbsp;test4 passed 
+&nbsp;&nbsp;test5 passed
 
 <h2>See also</h2>
 
 is_const checks if a type is const-qualified 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 is_volatile checks if a type is volatile-qualified 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 add_cv 
 add_const 
 add_volatile adds const or/and volatile specifiers to the given type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 remove_cvref combines std::remove_cv and std::remove_reference 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 (C++20) 

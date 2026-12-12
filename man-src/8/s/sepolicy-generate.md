@@ -10,20 +10,20 @@ description: "sepolicy-generate – Generate an initial SELinux policy module te
 <p>sepolicy-generate &#8211; Generate an initial SELinux policy module template. </p>
 <h2>Synopsis</h2>
 <p>Common options <code>sepolicy generate [-h ] [-p PATH]</code>  Confined Applications<br/>
- <code>sepolicy generate &#8211;application [-n NAME] [-u USER ]command [-w WRITE_PATH ]</code><br/>
- <code>sepolicy generate &#8211;cgi [-n NAME] command [-w WRITE_PATH ]</code><br/>
- <code>sepolicy generate &#8211;dbus [-n NAME] command [-w WRITE_PATH ]</code><br/>
- <code>sepolicy generate &#8211;inetd [-n NAME] command [-w WRITE_PATH ]</code><br/>
- <code>sepolicy generate &#8211;init [-n NAME] command [-w WRITE_PATH ]</code> Confined Users<br/>
- <code>sepolicy generate &#8211;admin_user [-r TRANSITION_ROLE] -n NAME</code><br/>
- <code>sepolicy generate &#8211;confined_admin -n NAME [-a ADMIN_DOMAIN] [-u USER] [-n NAME] [-w WRITE_PATH]</code><br/>
- <code>sepolicy generate &#8211;desktop_user -n NAME [-w WRITE_PATH]</code><br/>
- <code>sepolicy generate &#8211;term_user -n NAME [-w WRITE_PATH]</code><br/>
- <code>sepolicy generate &#8211;x_user -n NAME [-w WRITE_PATH]</code><br/>
+ <code>sepolicy generate --application [-n NAME] [-u USER ]command [-w WRITE_PATH ]</code><br/>
+ <code>sepolicy generate --cgi [-n NAME] command [-w WRITE_PATH ]</code><br/>
+ <code>sepolicy generate --dbus [-n NAME] command [-w WRITE_PATH ]</code><br/>
+ <code>sepolicy generate --inetd [-n NAME] command [-w WRITE_PATH ]</code><br/>
+ <code>sepolicy generate --init [-n NAME] command [-w WRITE_PATH ]</code> Confined Users<br/>
+ <code>sepolicy generate --admin_user [-r TRANSITION_ROLE] -n NAME</code><br/>
+ <code>sepolicy generate --confined_admin -n NAME [-a ADMIN_DOMAIN] [-u USER] [-n NAME] [-w WRITE_PATH]</code><br/>
+ <code>sepolicy generate --desktop_user -n NAME [-w WRITE_PATH]</code><br/>
+ <code>sepolicy generate --term_user -n NAME [-w WRITE_PATH]</code><br/>
+ <code>sepolicy generate --x_user -n NAME [-w WRITE_PATH]</code><br/>
  Miscellaneous Policy<br/>
- <code>sepolicy generate &#8211;customize -d DOMAIN -n NAME [-a ADMIN_DOMAIN]</code><br/>
- <code>sepolicy generate &#8211;newtype -t type -n NAME</code><br/>
- <code>sepolicy generate &#8211;sandbox -n NAME</code> </p>
+ <code>sepolicy generate --customize -d DOMAIN -n NAME [-a ADMIN_DOMAIN]</code><br/>
+ <code>sepolicy generate --newtype -t type -n NAME</code><br/>
+ <code>sepolicy generate --sandbox -n NAME</code> </p>
 <h2>Description</h2>
 <p>Use <code>sepolicy generate</code> to generate an SELinux policy Module.<br/>
  <code>sepolicy generate</code> will create 5 files. When specifying a <code>confined application</code> you must specify a path. <code>sepolicy generate</code> will use the rpm payload of the application along with <code>nm -D APPLICATION</code> to help it generate types and policy rules for your policy files. <code>Type Enforcing File NAME.te</code><br/>
@@ -80,7 +80,7 @@ description: "sepolicy-generate – Generate an initial SELinux policy module te
 <dd>Generate Policy for Minimal X Windows Login User Role </dd>
 </dl>
 <h2>Example</h2>
-<p><code>&gt; sepolicy generate &#8211;init /usr/sbin/rwhod</code><br/>
+<p><code>&gt; sepolicy generate --init /usr/sbin/rwhod</code><br/>
  Generating Policy for /usr/sbin/rwhod named rwhod<br/>
  Created the following files:<br/>
  rwhod.te # Type Enforcement file<br/>

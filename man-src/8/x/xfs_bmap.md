@@ -28,8 +28,7 @@ description: "xfs_bmap – print block mapping for an XFS file"
 <dd>If this option is used, <code>xfs_bmap</code> obtains all delayed allocation extents, and does not flush dirty pages to disk before querying extent data. With the <code>-v</code> option, the <i>flags</i> column will show which extents have not yet been allocated.</dd>
 <dt><code>-l</code></dt>
 <dd>If this option is used, then</dd>
-<dd>
-</dd><dl>
+<dl>
 <dd>&lt;<i>nblocks</i>&gt; blocks</dd></dl>
 <dd>will be appended to each line. <i>nblocks</i> is the length of the extent described on the line in units of 512-byte blocks.</dd>
 <dd>This flag has no effect if the <code>-v</code> option is used.</dd>
@@ -39,8 +38,7 @@ description: "xfs_bmap – print block mapping for an XFS file"
 <dd>If this option is used, <code>xfs_bmap</code> obtains all unwritten (preallocated) extents that do not contain written data. With the <code>-v</code> option, the <i>flags</i> column will show which extents are preallocated/unwritten.</dd>
 <dt><code>-v</code></dt>
 <dd>Shows verbose information. When this flag is specified, additional AG specific information is appended to each line in the following form:</dd>
-<dd>
-</dd><dl>
+<dl>
 <dd><i>agno</i> (<i>startagoffset</i>..<i>endagoffset</i>) <i>nblocks</i> <i>flags</i></dd></dl>
 <dd>A second <code>-v</code> option will print out the <i>flags</i> legend.</dd>
 <dt><code>-V</code></dt>

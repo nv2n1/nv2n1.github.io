@@ -4,6 +4,7 @@ name: "stdratio_divide"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdratio_divide/"
+description: "std::ratio_divide - std::ratio_divide"
 ---
 
 std::ratio_divide - std::ratio_divide
@@ -36,4 +37,4 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;2/3 / 1/6 = 4/1
+&nbsp;&nbsp;2/3 / 1/6 = 4/1

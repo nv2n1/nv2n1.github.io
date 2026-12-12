@@ -11,16 +11,16 @@ description: "pg_ctl – initialize, start, stop, or control a PostgreSQL server
 <p> pg_ctl - initialize, start, stop, or control a PostgreSQL server </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt><code>pg_ctl</code><code>init[db]</code> [<code>-s</code>] [<code>-D</code>&nbsp;<wbr><i>datadir</i>] [<code>-o</code>&nbsp;<wbr><i>initdb-options</i>] </dt>
-<dt><code>pg_ctl</code><code>start</code> [<code>-w</code>] [<code>-t</code>&nbsp;<wbr><i>seconds</i>] [<code>-s</code>] [<code>-D</code>&nbsp;<wbr><i>datadir</i>] [<code>-l</code>&nbsp;<wbr><i>filename</i>] [<code>-o</code>&nbsp;<wbr><i>options</i>] [<code>-p</code>&nbsp;<wbr><i>path</i>] [<code>-c</code>] </dt>
-<dt><code>pg_ctl</code><code>stop</code> [<code>-W</code>] [<code>-t</code>&nbsp;<wbr><i>seconds</i>] [<code>-s</code>] [<code>-D</code>&nbsp;<wbr><i>datadir</i>] [<code>-m</code>&nbsp;<wbr><code>s[mart]</code>&nbsp;<wbr>|&nbsp;<wbr><code>f[ast]</code>&nbsp;<wbr>|&nbsp;<wbr><code>i[mmediate]</code>] </dt>
-<dt><code>pg_ctl</code><code>restart</code> [<code>-w</code>] [<code>-t</code>&nbsp;<wbr><i>seconds</i>] [<code>-s</code>] [<code>-D</code>&nbsp;<wbr><i>datadir</i>] [<code>-c</code>] [<code>-m</code>&nbsp;<wbr><code>s[mart]</code>&nbsp;<wbr>|&nbsp;<wbr><code>f[ast]</code>&nbsp;<wbr>|&nbsp;<wbr><code>i[mmediate]</code>] [<code>-o</code>&nbsp;<wbr><i>options</i>] </dt>
-<dt><code>pg_ctl</code><code>reload</code> [<code>-s</code>] [<code>-D</code>&nbsp;<wbr><i>datadir</i>] </dt>
-<dt><code>pg_ctl</code><code>status</code> [<code>-D</code>&nbsp;<wbr><i>datadir</i>] </dt>
-<dt><code>pg_ctl</code><code>promote</code> [<code>-s</code>] [<code>-D</code>&nbsp;<wbr><i>datadir</i>] </dt>
+<dt><code>pg_ctl</code><code>init[db]</code> [<code>-s</code>] [<code>-D</code>&nbsp;<i>datadir</i>] [<code>-o</code>&nbsp;<i>initdb-options</i>] </dt>
+<dt><code>pg_ctl</code><code>start</code> [<code>-w</code>] [<code>-t</code>&nbsp;<i>seconds</i>] [<code>-s</code>] [<code>-D</code>&nbsp;<i>datadir</i>] [<code>-l</code>&nbsp;<i>filename</i>] [<code>-o</code>&nbsp;<i>options</i>] [<code>-p</code>&nbsp;<i>path</i>] [<code>-c</code>] </dt>
+<dt><code>pg_ctl</code><code>stop</code> [<code>-W</code>] [<code>-t</code>&nbsp;<i>seconds</i>] [<code>-s</code>] [<code>-D</code>&nbsp;<i>datadir</i>] [<code>-m</code>&nbsp;<code>s[mart]</code>&nbsp;|&nbsp;<code>f[ast]</code>&nbsp;|&nbsp;<code>i[mmediate]</code>] </dt>
+<dt><code>pg_ctl</code><code>restart</code> [<code>-w</code>] [<code>-t</code>&nbsp;<i>seconds</i>] [<code>-s</code>] [<code>-D</code>&nbsp;<i>datadir</i>] [<code>-c</code>] [<code>-m</code>&nbsp;<code>s[mart]</code>&nbsp;|&nbsp;<code>f[ast]</code>&nbsp;|&nbsp;<code>i[mmediate]</code>] [<code>-o</code>&nbsp;<i>options</i>] </dt>
+<dt><code>pg_ctl</code><code>reload</code> [<code>-s</code>] [<code>-D</code>&nbsp;<i>datadir</i>] </dt>
+<dt><code>pg_ctl</code><code>status</code> [<code>-D</code>&nbsp;<i>datadir</i>] </dt>
+<dt><code>pg_ctl</code><code>promote</code> [<code>-s</code>] [<code>-D</code>&nbsp;<i>datadir</i>] </dt>
 <dt><code>pg_ctl</code><code>kill</code><i>signal_name</i><i>process_id</i></dt>
-<dt><code>pg_ctl</code><code>register</code> [<code>-N</code>&nbsp;<wbr><i>servicename</i>] [<code>-U</code>&nbsp;<wbr><i>username</i>] [<code>-P</code>&nbsp;<wbr><i>password</i>] [<code>-D</code>&nbsp;<wbr><i>datadir</i>] [<code>-S</code>&nbsp;<wbr><code>a[uto]</code>&nbsp;<wbr>|&nbsp;<wbr><code>d[emand]</code>] [<code>-w</code>] [<code>-t</code>&nbsp;<wbr><i>seconds</i>] [<code>-s</code>] [<code>-o</code>&nbsp;<wbr><i>options</i>] </dt>
-<dt><code>pg_ctl</code><code>unregister</code> [<code>-N</code>&nbsp;<wbr><i>servicename</i>] </dt>
+<dt><code>pg_ctl</code><code>register</code> [<code>-N</code>&nbsp;<i>servicename</i>] [<code>-U</code>&nbsp;<i>username</i>] [<code>-P</code>&nbsp;<i>password</i>] [<code>-D</code>&nbsp;<i>datadir</i>] [<code>-S</code>&nbsp;<code>a[uto]</code>&nbsp;|&nbsp;<code>d[emand]</code>] [<code>-w</code>] [<code>-t</code>&nbsp;<i>seconds</i>] [<code>-s</code>] [<code>-o</code>&nbsp;<i>options</i>] </dt>
+<dt><code>pg_ctl</code><code>unregister</code> [<code>-N</code>&nbsp;<i>servicename</i>] </dt>
 </dl>
 <h2>DESCRIPTION</h2>
 <dd> <p> pg_ctl is a utility for initializing a PostgreSQL database cluster, starting, stopping, or restarting the PostgreSQL database server (<code><a href="/docs/linux/man/1-postgres/">postgres</a></code>(1)), or displaying the status of a running server. Although the server can be started manually, pg_ctl encapsulates tasks such as redirecting log output and properly detaching from the terminal and process group. It also provides convenient options for controlled shutdown. </p>

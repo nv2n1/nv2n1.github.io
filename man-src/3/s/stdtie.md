@@ -4,6 +4,7 @@ name: "stdtie"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtie/"
+description: "std::tie - std::tie"
 ---
 
 std::tie - std::tie
@@ -25,19 +26,19 @@ A std::tuple object containing lvalue references.
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;namespace detail { 
-&nbsp;<wbr>&nbsp;struct ignore_t { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template &lt;typename T&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;const ignore_t&amp; operator=(const T&amp;) const { return *this; } 
-&nbsp;<wbr>&nbsp;}; 
-&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;const detail::ignore_t ignore; 
+&nbsp;&nbsp;namespace detail { 
+&nbsp;&nbsp;struct ignore_t { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;template &lt;typename T&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const ignore_t&amp; operator=(const T&amp;) const { return *this; } 
+&nbsp;&nbsp;}; 
+&nbsp;&nbsp;} 
+&nbsp;&nbsp;const detail::ignore_t ignore; 
 
  
-&nbsp;<wbr>&nbsp;template &lt;typename... Args&gt; 
-&nbsp;<wbr>&nbsp;auto tie(Args&amp;... args) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::tuple&lt;Args&amp;...&gt;(args...); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template &lt;typename... Args&gt; 
+&nbsp;&nbsp;auto tie(Args&amp;... args) { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::tuple&lt;Args&amp;...&gt;(args...); 
+&nbsp;&nbsp;}
 
 <h2>Notes</h2>
 
@@ -79,15 +80,15 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Value was inserted successfully
+&nbsp;&nbsp;Value was inserted successfully
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a tuple object of the type defined by the argument types 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a tuple object of the type defined by the argument types 
 make_tuple <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a tuple of rvalue references 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a tuple of rvalue references 
 forward_as_tuple <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a tuple by concatenating any number of tuples 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a tuple by concatenating any number of tuples 
 tuple_cat <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;placeholder to skip an element when unpacking a tuple using tie 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;placeholder to skip an element when unpacking a tuple using tie 
 ignore (constant) 

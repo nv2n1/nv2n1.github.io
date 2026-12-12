@@ -9,7 +9,7 @@ description: "flatpak-flatpakref – Reference to a remote for an application or
 
 <p>flatpak-flatpakref &#8211; Reference to a remote for an application or runtime</p>
 <h2>Description</h2>
-<p>Flatpak uses flatpakref files to share information about a remote for a single application. The flatpakref file contains enough information to add the remote and install the application. Use the <code>flatpak install &#8211;from</code> command to do so. </p>
+<p>Flatpak uses flatpakref files to share information about a remote for a single application. The flatpakref file contains enough information to add the remote and install the application. Use the <code>flatpak install --from</code> command to do so. </p>
 <p> flatpakref files may also contain additional information that is useful when displaying the application to the user, e.g. in an app store. </p>
 <p> The filename extension commonly used for flatpakref files is .flatpakref. </p>
 <p> A flatpakref file can also refer to a remote for a runtime.</p>

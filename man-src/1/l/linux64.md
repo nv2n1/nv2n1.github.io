@@ -11,7 +11,7 @@ description: "setarch – change reported architecture in new program environmen
 <p> setarch &#8211; change reported architecture in new program environment and/or set personality flags </p>
 <h2>SYNOPSIS</h2>
 <p> <code>setarch</code> [<i>arch</i>] [options] [<i>program</i> [<i>argument</i>&#8230;]] </p>
-<p> <code>setarch</code> <code>&#8211;list</code>|<code>-h</code>|<code>-V</code> </p>
+<p> <code>setarch</code> <code>--list</code>|<code>-h</code>|<code>-V</code> </p>
 <p> <code>arch</code> [options] [<i>program</i> [<i>argument</i>&#8230;]]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>setarch</code> modifies execution domains and process personality flags. </p>
@@ -19,37 +19,37 @@ description: "setarch – change reported architecture in new program environmen
 <p> Since version 2.33 the <i>arch</i> command line argument is optional and <code>setarch</code> may be used to change personality flags (ADDR_LIMIT_*, SHORT_INODE, etc) without modification of the execution domain.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;list</code></dt>
+<dt><code>--list</code></dt>
 <dd> List the architectures that <code>setarch</code> knows about. Whether <code>setarch</code> can actually set each of these architectures depends on the running kernel.</dd>
-<dt><code>&#8211;uname-2.6</code></dt>
+<dt><code>--uname-2.6</code></dt>
 <dd> Causes the <i>program</i> to see a kernel version number beginning with 2.6. Turns on UNAME26.</dd>
-<dt><code>-v</code>,<code> &#8211;verbose</code></dt>
+<dt><code>-v</code>,<code> --verbose</code></dt>
 <dd> Be verbose.</dd>
-<dt><code>-3</code>, <code>&#8211;3gb</code></dt>
+<dt><code>-3</code>, <code>--3gb</code></dt>
 <dd> Specifies <i>program</i> should use a maximum of 3GB of address space. Supported on x86. Turns on ADDR_LIMIT_3GB.</dd>
-<dt><code>&#8211;4gb</code></dt>
+<dt><code>--4gb</code></dt>
 <dd> This option has no effect. It is retained for backward compatibility only, and may be removed in future releases.</dd>
-<dt><code>-B</code>, <code>&#8211;32bit</code></dt>
+<dt><code>-B</code>, <code>--32bit</code></dt>
 <dd> Limit the address space to 32 bits to emulate hardware. Supported on ARM and Alpha. Turns on ADDR_LIMIT_32BIT.</dd>
-<dt><code>-F</code>, <code>&#8211;fdpic-funcptrs</code></dt>
+<dt><code>-F</code>, <code>--fdpic-funcptrs</code></dt>
 <dd> Treat user-space function pointers to signal handlers as pointers to address descriptors. This option has no effect on architectures that do not support FDPIC ELF binaries. In kernel v4.14 support is limited to ARM, Blackfin, Fujitsu FR-V, and SuperH CPU architectures.</dd>
-<dt><code>-I</code>, <code>&#8211;short-inode</code></dt>
+<dt><code>-I</code>, <code>--short-inode</code></dt>
 <dd> Obsolete bug emulation flag. Turns on SHORT_INODE.</dd>
-<dt><code>-L</code>, <code>&#8211;addr-compat-layout</code></dt>
+<dt><code>-L</code>, <code>--addr-compat-layout</code></dt>
 <dd> Provide legacy virtual address space layout. Use when the <i>program</i> binary does not have PT_GNU_STACK ELF header. Turns on ADDR_COMPAT_LAYOUT.</dd>
-<dt><code>-R</code>, <code>&#8211;addr-no-randomize</code></dt>
+<dt><code>-R</code>, <code>--addr-no-randomize</code></dt>
 <dd> Disables randomization of the virtual address space. Turns on ADDR_NO_RANDOMIZE.</dd>
-<dt><code>-S</code>, <code>&#8211;whole-seconds</code></dt>
+<dt><code>-S</code>, <code>--whole-seconds</code></dt>
 <dd> Obsolete bug emulation flag. Turns on WHOLE_SECONDS.</dd>
-<dt><code>-T</code>, <code>&#8211;sticky-timeouts</code></dt>
+<dt><code>-T</code>, <code>--sticky-timeouts</code></dt>
 <dd> This makes <code><a href="/docs/linux/man/2-select/">select</a></code>(2), <code><a href="/docs/linux/man/2-pselect/">pselect</a></code>(2), and <code><a href="/docs/linux/man/2-ppoll/">ppoll</a></code>(2) system calls preserve the timeout value instead of modifying it to reflect the amount of time not slept when interrupted by a signal handler. Use when <i>program</i> depends on this behavior. For more details see the timeout description in <code><a href="/docs/linux/man/2-select/">select</a></code>(2) manual page. Turns on STICKY_TIMEOUTS.</dd>
-<dt><code>-X</code>, <code>&#8211;read-implies-exec</code></dt>
+<dt><code>-X</code>, <code>--read-implies-exec</code></dt>
 <dd> If this is set then <code>mmap</code>(3) PROT_READ will also add the PROT_EXEC bit &#8211; as expected by legacy x86 binaries. Notice that the ELF loader will automatically set this bit when it encounters a legacy binary. Turns on READ_IMPLIES_EXEC.</dd>
-<dt><code>-Z</code>, <code>&#8211;mmap-page-zero</code></dt>
+<dt><code>-Z</code>, <code>--mmap-page-zero</code></dt>
 <dd> SVr4 bug emulation that will set <code>mmap</code>(3) page zero as read-only. Use when <i>program</i> depends on this behavior, and the source code is not available to be fixed. Turns on MMAP_PAGE_ZERO.</dd>
-<dt><code>-V</code>,<code> &#8211;version</code></dt>
+<dt><code>-V</code>,<code> --version</code></dt>
 <dd> Display version information and exit.</dd>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd> Display help text and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> setarch &#8211;addr-no-randomize mytestprog<br/>

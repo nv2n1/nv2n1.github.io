@@ -83,8 +83,7 @@ description: "cjpeg – compress an image file to a JPEG file"
 <h2>EXAMPLES</h2>
 <p> This example compresses the PPM file foo.ppm with a quality factor of 60 and saves the output as foo.jpg:</p>
 <dl>
-<dt>
-</dt><dd> <code>cjpeg -quality</code> <i>60 foo.ppm</i> <code>&gt;</code> <i>foo.jpg</i></dd></dl>
+<dd> <code>cjpeg -quality</code> <i>60 foo.ppm</i> <code>&gt;</code> <i>foo.jpg</i></dd></dl>
 <h2>HINTS</h2>
 <p> Color GIF files are not the ideal input for JPEG; JPEG is really intended for compressing full-color (24-bit) images. In particular, don&#8217;t try to convert cartoons, line drawings, and other images that have only a few distinct colors. GIF works great on these, JPEG does not. If you want to convert a GIF to JPEG, you should experiment with <code>cjpeg</code>&#8216;s <code>-quality</code> and <code>-smooth</code> options to get a satisfactory conversion. <code>-smooth 10</code> or so is often helpful. </p>
 <p> Avoid running an image through a series of JPEG compression/decompression cycles. Image quality loss will accumulate; after ten or so cycles the image may be noticeably worse than it was after one cycle. It&#8217;s best to use a lossless format while manipulating an image, then convert to JPEG format when you are ready to file the image away. </p>

@@ -22,8 +22,7 @@ description: "XtMakeGeometryRequest, XtMakeResizeRequest – make geometry manag
 <dt><i>w</i></dt>
 <dd>Specifies the widget that is making the request.</dd>
 <dt><i>width_return</i></dt>
-<dd>
-</dd><dt><i>height_return</i></dt>
+<dt><i>height_return</i></dt>
 <dd>Return the allowed widget width and height.</dd></dl>
 <h2>Description</h2>
 <p>Depending on the condition, <code>XtMakeGeometryRequest</code> performs the following:</p>

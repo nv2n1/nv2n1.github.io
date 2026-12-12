@@ -127,32 +127,19 @@ description: "pamscale – scale a Netpbm image"
 <dt>triangle</dt>
 <dd> The graph of this is an isosceles triangle sitting on the X axis and centered on the Y axis with height 1 and base 2. </dd>
 <dt>quadratic</dt>
-<dd>
-</dd><dt>cubic</dt>
-<dd>
-</dd><dt>catrom</dt>
-<dd>
-</dd><dt>mitchell</dt>
-<dd>
-</dd><dt>gauss</dt>
-<dd>
-</dd><dt>sinc</dt>
-<dd>
-</dd><dt>bessel</dt>
-<dd>
-</dd><dt>hanning</dt>
-<dd>
-</dd><dt>hamming</dt>
-<dd>
-</dd><dt>blackman</dt>
-<dd>
-</dd><dt>kaiser</dt>
-<dd>
-</dd><dt>normal</dt>
-<dd>
-</dd><dt>hermite</dt>
-<dd>
-</dd><dt>lanczos</dt>
+<dt>cubic</dt>
+<dt>catrom</dt>
+<dt>mitchell</dt>
+<dt>gauss</dt>
+<dt>sinc</dt>
+<dt>bessel</dt>
+<dt>hanning</dt>
+<dt>hamming</dt>
+<dt>blackman</dt>
+<dt>kaiser</dt>
+<dt>normal</dt>
+<dt>hermite</dt>
+<dt>lanczos</dt>
 <dd> Not documented </dd>
 </dl>
 <h3>Linear vs Gamma-adjusted</h3>

@@ -67,24 +67,24 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;max value is 2147483647<br/>
-&nbsp;<wbr>&nbsp;min value is -2147483648<br/>
-&nbsp;<wbr>&nbsp;max value + 1 is -2147483648 </p>
-<p>&nbsp;<wbr>&nbsp;max value is 18446744073709551615<br/>
-&nbsp;<wbr>&nbsp;min value is 0<br/>
-&nbsp;<wbr>&nbsp;max value + 1 is 0 </p>
+<p>&nbsp;&nbsp;max value is 2147483647<br/>
+&nbsp;&nbsp;min value is -2147483648<br/>
+&nbsp;&nbsp;max value + 1 is -2147483648 </p>
+<p>&nbsp;&nbsp;max value is 18446744073709551615<br/>
+&nbsp;&nbsp;min value is 0<br/>
+&nbsp;&nbsp;max value + 1 is 0 </p>
 <p>Defect reports </p>
 <p>The following behavior-changing defect reports were applied retroactively to previously published C++ standards. </p>
 <p>DR Applied to Behavior as published Correct behavior<br/>
 LWG_2422 C++11 is_modulo was required to true required to be false for signed integer types<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for signed integer types on most machines unless signed integer overflow is defined to wrap</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for signed integer types on most machines unless signed integer overflow is defined to wrap</p>
 <h2>See also</h2>
 <p>is_integer identifies integer types<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member constant)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member constant)</i><br/>
 <code>[static]</code><br/>
 is_iec559 identifies the IEC 559/IEEE 754 floating-point types<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member constant)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member constant)</i><br/>
 <code>[static]</code><br/>
 is_exact identifies exact types<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member constant)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member constant)</i><br/>
 <code>[static]</code> </p>

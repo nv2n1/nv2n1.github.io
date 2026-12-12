@@ -5,6 +5,7 @@ name: "tkjpeg"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tkjpeg/"
+description: "tkjpeg - simple JPEG viewer using perl/Tk"
 ---
 
 tkjpeg - simple JPEG viewer using perl/Tk 

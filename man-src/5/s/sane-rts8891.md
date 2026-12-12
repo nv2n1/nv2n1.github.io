@@ -25,10 +25,9 @@ description: "sane-rts8891 – SANE backend for rts8891 based scanners"
 <dd>scanimage &#8211;help -d rts8891</dd></dl>
 <dl>
 <dt><code>Scan Mode Options</code></dt>
-<dd>
-</dd><dt><code>&#8211;mode</code></dt>
+<dt><code>--mode</code></dt>
 <dd>selects the basic mode of operation of the scanner. Valid choices are <i>Color</i>, <i>Gray</i> and <i>Lineart</i>. The default mode is <i>Color</i>. The <i>Lineart</i> mode is for black and white only (1 bit). <i>Gray</i> will produce 256 levels of gray (8 bits). <i>Color</i> mode allows for over 16 million different colors produced from 24 bits of color information.</dd>
-<dt><code>&#8211;resolution</code></dt>
+<dt><code>--resolution</code></dt>
 <dd>selects the resolution for a scan. The horizontal and vertical resolutions are set by the value of this option. The scanner is capable of the following resolutions for the specified option value:</dd></dl>
 <dl>
 <dd>
@@ -41,9 +40,9 @@ description: "sane-rts8891 – SANE backend for rts8891 based scanners"
  1200 1200dpi 1200dpi</pre>
 </dd></dl>
 <dl>
-<dt><code>&#8211;preview</code></dt>
+<dt><code>--preview</code></dt>
 <dd>requests a preview scan. The resolution used for that scan is 75 dpi and the scan area and the scan mode are as specified through their options, or the default if not specified. The default value for preview mode is &quot;no&quot;.</dd>
-<dt><code>&#8211;threshold</code></dt>
+<dt><code>--threshold</code></dt>
 <dd>selects the minimum-brightness to get a white point. The threshold is only used with Lineart mode scans. It is specified as a percentage in the range 0..100% (in steps of 1). The default value of the threshold option is 50. </dd>
 <h2>Configuration File</h2>
 <p>The configuration file <i>/etc/sane.d/rts8891.conf</i> contains the usb device ids of supported scanners (eg usb 0x043d 0x007c) and scanner configuration options. Empty lines and lines starting with a hash mark (#) are ignored. </p>

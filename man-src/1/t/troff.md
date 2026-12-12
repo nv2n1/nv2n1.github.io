@@ -36,8 +36,7 @@ description: "troff – the troff processor of the groff text formatting system"
 <dd> Read the standard input after all the named input files have been processed.</dd>
 <dt><code>-I</code><i>dir</i></dt>
 <dd> This option may be used to add a directory to the search path for files (both those on the command line and those named in <code>.psbb</code> requests). The search path is initialized with the current directory. This option may be specified more than once; the directories are then searched in the order specified (but before the current directory). If you want to make the current directory be read before other directories, add <code>-I.</code> at the appropriate place.</dd>
-<dt>
-</dt><dd> No directory search is performed for files with an absolute file name.</dd>
+<dd> No directory search is performed for files with an absolute file name.</dd>
 <dt><code>-m</code><i>name</i></dt>
 <dd> Read in the file name<i>.tmac</i>. If it isn&#8217;t found, try <i>tmac.</i>name instead. It will be first searched for in directories given with the <code>-M</code> command-line option, then in directories given in the <i>GROFF_TMAC_PATH</i> environment variable, then in the current directory (only if in unsafe mode), the home directory, <i>/usr/lib/groff/site-tmac</i>, <i>/usr/share/groff/site-tmac</i>, and <i>/usr/share/groff/1.22.4/tmac</i>.</dd>
 <dt><code>-M</code><i>dir</i></dt>
@@ -45,7 +44,7 @@ description: "troff – the troff processor of the groff text formatting system"
 <dt><code>-n</code><i>num</i></dt>
 <dd> Number the first page <i>num</i>.</dd>
 <dt><code>-o</code><i>list</i></dt>
-<dd> Output only pages in <i>list</i>, which is a comma-separated list of page ranges; <i>n</i> means print page <i>n</i>, <i>m</i><code>&#8211;</code><i>n</i> means print every page between <i>m</i> and <i>n</i>, <code>&#8211;</code><i>n</i> means print every page up to <i>n</i>, <i>n</i><code>&#8211;</code> means print every page from <i>n</i>. <code>troff</code> will exit after printing the last page in the list.</dd>
+<dd> Output only pages in <i>list</i>, which is a comma-separated list of page ranges; <i>n</i> means print page <i>n</i>, <i>m</i><code>--</code><i>n</i> means print every page between <i>m</i> and <i>n</i>, <code>--</code><i>n</i> means print every page up to <i>n</i>, <i>n</i><code>--</code> means print every page from <i>n</i>. <code>troff</code> will exit after printing the last page in the list.</dd>
 <dt><code>-r</code><i>cn</i></dt>
 <dd> <code>-r</code><i>name</i><code>=</code><i>n</i> Set number register <i>c</i> or <i>name</i> to <i>n</i>; <i>c</i> must be a one character name; <i>n</i> can be any troff numeric expression.</dd>
 <dt><code>-R</code></dt>
@@ -265,8 +264,7 @@ description: "troff – the troff processor of the groff text formatting system"
 <dd> A description of the <i>groff</i> language, including a short but complete reference of all predefined requests, registers, and escapes of plain <i>groff</i>. From the command line, this is called by</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>man 7 groff</code></dd></dl>
+<dd> <code>man 7 groff</code></dd></dl>
 </dl>
 <dt><code><a href="/docs/linux/man/7-groff_diff/">groff_diff</a></code>(7)</dt>
 <dd> The differences of the <i>groff</i> language and the <i>classical troff</i> language. Currently, this is the most actual document of the <i>groff</i> system.</dd>

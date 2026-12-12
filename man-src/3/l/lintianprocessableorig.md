@@ -25,8 +25,7 @@ description: "Lintian::Processable::Orig – access to collected data about the 
 <p> NB: If sorted_index includes a debian packaging, it is was contained in upstream part of the source package (or the package is native). </p>
 <p> Needs-Info requirements for using <i>orig_index</i>: src-orig-index</p>
 <dt>sorted_orig_index</dt>
-<dd>
-</dd><dt>orig_index_resolved_path(PATH)</dt>
+<dt>orig_index_resolved_path(PATH)</dt>
 <dd> Resolve PATH (relative to the root of the package) and return the entry denoting the resolved path. </dd>
 <p> The resolution is done using resolve_path. </p>
 <p> NB: If orig_index_resolved_path includes a debian packaging, it is was contained in upstream part of the source package (or the package is native). </p>

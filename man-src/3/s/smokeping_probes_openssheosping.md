@@ -4,6 +4,7 @@ name: "smokeping_probes_openssheosping"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_openssheosping/"
+description: "Smokeping::probes::OpenSSHEOSPing - Arista EOS SSH Probe for SmokePing"
 ---
 
 Smokeping::probes::OpenSSHEOSPing - Arista EOS SSH Probe for SmokePing 

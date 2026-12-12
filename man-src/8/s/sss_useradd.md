@@ -15,36 +15,36 @@ description: "sss_useradd – create a new user"
 <p><code>sss_useradd</code></p>
 <dd>creates a new user account using the values specified on the command line plus the default values from the system.</dd>
 <h2>Options</h2>
-<p><code>-u</code>,<code>&#8211;uid</code> <i>UID</i></p>
+<p><code>-u</code>,<code>--uid</code> <i>UID</i></p>
 <dl>
 <dd>Set the UID of the user to the value of <i>UID</i>. If not given, it is chosen automatically.</dd></dl>
-<p> <code>-c</code>,<code>&#8211;gecos</code> <i>COMMENT</i></p>
+<p> <code>-c</code>,<code>--gecos</code> <i>COMMENT</i></p>
 <dl>
 <dd>Any text string describing the user. Often used as the field for the user&#8217;s full name.</dd></dl>
-<p> <code>-h</code>,<code>&#8211;home</code> <i>HOME_DIR</i></p>
+<p> <code>-h</code>,<code>--home</code> <i>HOME_DIR</i></p>
 <dl>
 <dd>The home directory of the user account. The default is to append the <i>LOGIN</i> name to /home and use that as the home directory. The base that is prepended before <i>LOGIN</i> is tunable with &#8220;user_defaults/baseDirectory&#8221; setting in sssd.conf.</dd></dl>
-<p> <code>-s</code>,<code>&#8211;shell</code> <i>SHELL</i></p>
+<p> <code>-s</code>,<code>--shell</code> <i>SHELL</i></p>
 <dl>
 <dd>The user&#8217;s login shell. The default is currently /bin/bash. The default can be changed with &#8220;user_defaults/defaultShell&#8221; setting in sssd.conf.</dd></dl>
-<p> <code>-G</code>,<code>&#8211;groups</code> <i>GROUPS</i></p>
+<p> <code>-G</code>,<code>--groups</code> <i>GROUPS</i></p>
 <dl>
 <dd>A list of existing groups this user is also a member of.</dd></dl>
-<p> <code>-m</code>,<code>&#8211;create-home</code></p>
+<p> <code>-m</code>,<code>--create-home</code></p>
 <dl>
 <dd>Create the user&#8217;s home directory if it does not exist. The files and directories contained in the skeleton directory (which can be defined with the -k option or in the config file) will be copied to the home directory.</dd></dl>
-<p> <code>-M</code>,<code>&#8211;no-create-home</code></p>
+<p> <code>-M</code>,<code>--no-create-home</code></p>
 <dl>
 <dd>Do not create the user&#8217;s home directory. Overrides configuration settings.</dd></dl>
-<p> <code>-k</code>,<code>&#8211;skel</code> <i>SKELDIR</i></p>
+<p> <code>-k</code>,<code>--skel</code> <i>SKELDIR</i></p>
 <dl>
 <dd>The skeleton directory, which contains files and directories to be copied in the user&#8217;s home directory, when the home directory is created by <code>sss_useradd</code>. </dd>
 <p> Special files (block devices, character devices, named pipes and unix sockets) will not be copied. </p>
-<p> This option is only valid if the <code>-m</code> (or <code>&#8211;create-home</code>) option is specified, or creation of home directories is set to TRUE in the configuration.</dl>
-<p> <code>-Z</code>,<code>&#8211;selinux-user</code> <i>SELINUX_USER</i></p>
+<p> This option is only valid if the <code>-m</code> (or <code>--create-home</code>) option is specified, or creation of home directories is set to TRUE in the configuration.</dl>
+<p> <code>-Z</code>,<code>--selinux-user</code> <i>SELINUX_USER</i></p>
 <dl>
 <dd>The SELinux user for the user&#8217;s login. If not specified, the system default will be used.</dd></dl>
-<p> <code>-?</code>,<code>&#8211;help</code></p>
+<p> <code>-?</code>,<code>--help</code></p>
 <dl>
 <dd>Display help message and exit.</dd></dl>
 <h2>The Local Domain</h2>
@@ -53,4 +53,4 @@ description: "sss_useradd – create a new user"
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-sssd/">sssd</a></code>(8), <code><a href="/docs/linux/man/5-sssd-conf/">sssd.conf</a></code>(5), <code><a href="/docs/linux/man/5-sssd-ldap/">sssd-ldap</a></code>(5), <code><a href="/docs/linux/man/5-sssd-krb5/">sssd-krb5</a></code>(5), <code><a href="/docs/linux/man/5-sssd-simple/">sssd-simple</a></code>(5), <code><a href="/docs/linux/man/5-sssd-ipa/">sssd-ipa</a></code>(5), <code><a href="/docs/linux/man/5-sssd-ad/">sssd-ad</a></code>(5), <code><a href="/docs/linux/man/5-sssd-sudo/">sssd-sudo</a></code>(5),<code><a href="/docs/linux/man/8-sss_cache/">sss_cache</a></code>(8), <code><a href="/docs/linux/man/8-sss_debuglevel/">sss_debuglevel</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupadd/">sss_groupadd</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupdel/">sss_groupdel</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupshow/">sss_groupshow</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupmod/">sss_groupmod</a></code>(8), <code><a href="/docs/linux/man/8-sss_useradd/">sss_useradd</a></code>(8), <code><a href="/docs/linux/man/8-sss_userdel/">sss_userdel</a></code>(8), <code><a href="/docs/linux/man/8-sss_usermod/">sss_usermod</a></code>(8), <code><a href="/docs/linux/man/8-sss_obfuscate/">sss_obfuscate</a></code>(8), <code><a href="/docs/linux/man/8-sss_seed/">sss_seed</a></code>(8), <code><a href="/docs/linux/man/8-sssd_krb5_locator_plugin/">sssd_krb5_locator_plugin</a></code>(8), <code>sss_ssh_authorizedkeys</code>(8), <code>sss_ssh_knownhostsproxy</code>(8),<code><a href="/docs/linux/man/5-sssd-ifp/">sssd-ifp</a></code>(5),<code><a href="/docs/linux/man/8-pam_sss/">pam_sss</a></code>(8). <code><a href="/docs/linux/man/5-sss_rpcidmapd/">sss_rpcidmapd</a></code>(5)</p>
 <h2>Authors</h2>
-<p><code>The SSSD upstream &#8211; <a rel="nofollow" href="http://fedorahosted.org/sssd">http://fedorahosted.org/sssd</a></code></p>
+<p><code>The SSSD upstream -- <a rel="nofollow" href="http://fedorahosted.org/sssd">http://fedorahosted.org/sssd</a></code></p>

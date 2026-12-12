@@ -36,9 +36,8 @@ description: "ali – list mail aliases"
 <dt>aliasfile</dt>
 <dd> /etc/nmh/MailAliases</dd>
 <dt>-nolist</dt>
-<dd>
-</dd><dt>-nouser</dt>
-<dd></dd></dl>
+<dt>-nouser</dt>
+</dl>
 <h2>CONTEXT</h2>
 <p> None</p>
 <h2>BUGS</h2>

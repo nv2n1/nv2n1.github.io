@@ -45,8 +45,7 @@ description: "racoonctl – racoon administrative control tool"
 <dd>Oc Ar saopts Establish an SA, either an ISAKMP SA, IPsec ESP SA, or IPsec AH SA. The optional &#8211;<code>u </code><i>username</i> can be used when establishing an ISAKMP SA while hybrid auth is in use. The exact remote block to use can be specified with &#8211;<code>n </code><i>remoteconf</i> will prompt you for the password associated with <i>username</i> and these credentials will be used in the Xauth exchange. Specifying &#8211;<code>w</code> will make racoonctl wait until the SA is actually established or an error occurs. <i>saopts</i> has the following format:</dd>
 <dl>
 <dt><code>isakmp {inet|inet6} </code><i>src dst</i></dt>
-<dd>
-</dd><dt><code>{esp|ah} {inet|inet6} </code><i>src/prefixlen/port dst/prefixlen/port</i></dt>
+<dt><code>{esp|ah} {inet|inet6} </code><i>src/prefixlen/port dst/prefixlen/port</i></dt>
 <dd>{icmp|tcp|udp|gre|any}</dd></dl>
 <dt><code>vpn-connect </code>[-<code>u </code><i>username vpn_gateway</i> ]</dt>
 <dd>This is a particular case of the previous command. It will establish an ISAKMP SA with <i>vpn_gateway</i></dd>
@@ -85,8 +84,7 @@ description: "racoonctl – racoon administrative control tool"
 <h2>Files</h2>
 <dl>
 <dt><code>/var/racoon/racoon.sock or</code></dt>
-<dd>
-</dd><dt><code>/var/run/racoon.sock </code></dt>
+<dt><code>/var/run/racoon.sock </code></dt>
 <dd><a href="/docs/linux/man/8-racoon/">racoon</a>(8) control socket.</dd></dl>
 <h2>See Also</h2>
 <p>ipsec(4), <a href="/docs/linux/man/8-racoon/">racoon</a>(8)</p>

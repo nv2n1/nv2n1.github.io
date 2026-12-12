@@ -4,6 +4,7 @@ name: "ncl_fl2int"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_fl2int/"
+description: "FL2INT - converts X and Y coordinates from the User Coordinate System to the Metacode Coordinate System."
 ---
 
 FL2INT - converts X and Y coordinates from the User Coordinate System to the Metacode Coordinate System. 

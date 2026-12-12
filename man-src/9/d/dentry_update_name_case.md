@@ -4,6 +4,7 @@ name: "dentry_update_name_case"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dentry_update_name_case/"
+description: "dentry_update_name_case - update case insensitive dentry with a new name"
 ---
 
 dentry_update_name_case - update case insensitive dentry with a new name
@@ -15,7 +16,7 @@ dentry_update_name_case - update case insensitive dentry with a new name
 <h2>Arguments</h2>
 
 <i>dentry</i>
-<dl><dd></dd><dd>dentry to be updated</dd></dl>
+<dl><dd>dentry to be updated</dd></dl>
  
 
  <i>name</i>

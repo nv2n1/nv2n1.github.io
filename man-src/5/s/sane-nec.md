@@ -11,12 +11,10 @@ description: "sane-nec – SANE backend for NEC scanners"
 <h2>Description</h2>
 <p>The <code>sane-nec</code> library implements a SANE (Scanner Access Now Easy) backend that provides access to NEC SCSI scanners. This backend should be considered <code>alpha-quality</code> software! In the current state it is known to work with PC-IN500/4C scanners. Other MultiReader scanner series are not supported. PC-IN 500/4C and MultiReader scanner are only sold in Japan (except Multi Reader PetiScan). For other scanners, it may or may not work. The backend has the following known problems:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211; ColorLineart mode is not supported.</dt>
-<dd>
-</dd><dt>&#8211; Device name is fixed to <i>/dev/scanner</i></dt>
-<dd></dd></dl>
+<dt>&#8211; Device name is fixed to <i>/dev/scanner</i></dt>
+</dl>
 </dl>
 <p> At present, the following scanners are known to work with this backend.</p>
 <dl>

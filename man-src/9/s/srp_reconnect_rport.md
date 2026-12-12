@@ -13,8 +13,7 @@ description: "srp_reconnect_rport – reconnect to an SRP target port"
 <h2>Arguments</h2>
 <p><i>rport</i></p>
 <dl>
-<dd>
-</dd><dd>SRP target port.</dd></dl>
+<dd>SRP target port.</dd></dl>
 <h2>Description</h2>
 <p>Blocks SCSI command queueing before invoking <code>reconnect</code> such that <code>queuecommand</code> won&#8217;t be invoked concurrently with <code>reconnect</code> from outside the SCSI EH. This is important since a <code>reconnect</code> implementation may reallocate resources needed by <code>queuecommand</code>.</p>
 <h2>Notes</h2>

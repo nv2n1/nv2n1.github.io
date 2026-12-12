@@ -5,6 +5,7 @@ name: "urxvt256c-ml-searchable-scrollback"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt256c-ml-searchable-scrollback/"
+description: "searchable-scrollback - incremental scrollback search (enabled by default)"
 ---
 
 searchable-scrollback - incremental scrollback search (enabled by default) 

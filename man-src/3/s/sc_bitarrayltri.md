@@ -4,6 +4,7 @@ name: "sc_bitarrayltri"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_bitarrayltri/"
+description: "sc::BitArrayLTri -"
 ---
 
 sc::BitArrayLTri -

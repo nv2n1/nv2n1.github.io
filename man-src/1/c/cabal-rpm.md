@@ -17,11 +17,11 @@ description: "cblrpm – a RPM packaging tool for Haskell Cabal packages"
 <p> If a .spec already exists, cblrpm outputs to .spec.cblrpm instead.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show the help text.</dd>
 <dl>
 </dl>
-<dt><code>-b, &#8211;binary</code></dt>
+<dt><code>-b, --binary</code></dt>
 <dd> Force the base package name to be the Hackage package name.</dd>
 <dl>
 </dl>
@@ -34,32 +34,28 @@ description: "cblrpm – a RPM packaging tool for Haskell Cabal packages"
 <p> Below CMD can be one of: spec, srpm, prep, local, install, diff, builddep, depends, requires, missingdeps, update </p>
 <p> Do CMD for the package in current directory:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 cblrpm CMD
 </pre>
 </dd></dl>
 <p> Do CMD for package (directory or package name):</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-cblrpm CMD&nbsp;<wbr>[package]
+cblrpm CMD&nbsp;[package]
 </pre>
 </dd></dl>
 <p> Do CMD for package-version (directory or package name):</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-cblrpm CMD&nbsp;<wbr>[package-version]
+cblrpm CMD&nbsp;[package-version]
 </pre>
 </dd></dl>
 <p> Do CMD on a .cabal file:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 cblrpm CMD path/to/some.cabal
 </pre>

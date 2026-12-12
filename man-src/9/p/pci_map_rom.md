@@ -4,6 +4,7 @@ name: "pci_map_rom"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_map_rom/"
+description: "pci_map_rom - map a PCI ROM to kernel space"
 ---
 
 pci_map_rom - map a PCI ROM to kernel space
@@ -15,7 +16,7 @@ pci_map_rom - map a PCI ROM to kernel space
 <h2>Arguments</h2>
 
 <i>pdev</i>
-<dl><dd></dd><dd>pointer to pci device struct</dd></dl>
+<dl><dd>pointer to pci device struct</dd></dl>
  
 
  <i>size</i>

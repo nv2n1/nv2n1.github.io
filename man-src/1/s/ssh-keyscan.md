@@ -55,7 +55,6 @@ $ ssh-keyscan -t rsa,dsa,ecdsa,ed25519 -f ssh_hosts | \
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-ssh/">ssh</a>(1), <a href="/docs/linux/man/8-sshd/">sshd</a>(8)</p>
 <dl>
-<dt>
-</dt><dd> 2006 <i>RFC 4255</i> <i>Using DNS to Securely Publish Secure Shell (SSH) Key Fingerprints</i></dd></dl>
+<dd> 2006 <i>RFC 4255</i> <i>Using DNS to Securely Publish Secure Shell (SSH) Key Fingerprints</i></dd></dl>
 <h2>AUTHORS</h2>
 <p> An -nosplit An David Mazieres Aq Mt dm [at] lcs.mit.edu wrote the initial version, and An Wayne Davison Aq Mt wayned [at] users.sourceforge.net added support for protocol version 2. </p>

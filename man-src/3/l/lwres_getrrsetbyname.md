@@ -14,20 +14,18 @@ description: "lwres_getrrsetbyname, lwres_freerrset – retrieve DNS records"
 #include &lt;lwres/netdb.h&gt;
 </code></pre>
 <dl>
-<dt> <code>int lwres_getrrsetbyname(const char&nbsp;<wbr>*</code><i>hostname</i><code>, unsigned int&nbsp;<wbr></code><i>rdclass</i><code>, unsigned int&nbsp;<wbr></code><i>rdtype</i><code>, unsigned int&nbsp;<wbr></code><i>flags</i><code>, struct rrsetinfo&nbsp;<wbr>**</code><i>res</i><code>);</code></dt>
-<dt> <code>void lwres_freerrset(struct rrsetinfo&nbsp;<wbr>*</code><i>rrset</i><code>);</code></dt></dl>
+<dt> <code>int lwres_getrrsetbyname(const char&nbsp;*</code><i>hostname</i><code>, unsigned int&nbsp;</code><i>rdclass</i><code>, unsigned int&nbsp;</code><i>rdtype</i><code>, unsigned int&nbsp;</code><i>flags</i><code>, struct rrsetinfo&nbsp;**</code><i>res</i><code>);</code></dt>
+<dt> <code>void lwres_freerrset(struct rrsetinfo&nbsp;*</code><i>rrset</i><code>);</code></dt></dl>
 <dd>The following structures are used: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 struct rdatainfo {<br/>
     unsigned int rdi_length; /* length of data */<br/>
     unsigned char *rdi_data; /* record data */<br/>
 };
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 struct rrsetinfo {
     unsigned int rri_flags;       /* RRSET_VALIDATED... */
@@ -50,24 +48,19 @@ struct rrsetinfo {
 <p> <code>lwres_getrrsetbyname()</code> returns zero on success, and one of the following error codes if an error occurred: </p>
 <p> <code>ERRSET_NONAME</code></p>
 <dl>
-<dt>
-</dt><dd> the name does not exist</dd></dl>
+<dd> the name does not exist</dd></dl>
 <p> <code>ERRSET_NODATA</code></p>
 <dl>
-<dt>
-</dt><dd> the name exists, but does not have data of the desired type</dd></dl>
+<dd> the name exists, but does not have data of the desired type</dd></dl>
 <p> <code>ERRSET_NOMEMORY</code></p>
 <dl>
-<dt>
-</dt><dd> memory could not be allocated</dd></dl>
+<dd> memory could not be allocated</dd></dl>
 <p> <code>ERRSET_INVAL</code></p>
 <dl>
-<dt>
-</dt><dd> a parameter is invalid</dd></dl>
+<dd> a parameter is invalid</dd></dl>
 <p> <code>ERRSET_FAIL</code></p>
 <dl>
-<dt>
-</dt><dd> other failure</dd></dl>
+<dd> other failure</dd></dl>
 <dl>
 </dl>
 <h2>SEE ALSO</h2>

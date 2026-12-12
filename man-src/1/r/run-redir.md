@@ -11,7 +11,7 @@ description: "run-redir – run program but redirect some resulting files"
 <p> run-redir &#8211; run program but redirect some resulting files</p>
 <h2>SYNOPSIS</h2>
 <p> <code>run-redir</code> <i>COMMAND-TO-RUN</i> </p>
-<p> <code>run-redir -p | &#8211;print</code></p>
+<p> <code>run-redir -p | --print</code></p>
 <h2>DESCRIPTION</h2>
 <p> This program is intended to make it possible to run install scripts that do not support the DESTDIR convention, and yet have their resulting files redirected elsewhere. Where possible, use make-redir instead, as that provides a simpler higher-level interface for common cases. </p>
 <p> In the first form, run the COMMAND-TO-RUN, but wrap certain programs so that any files they write will be redirected to a different subdirectory if they were to have been stored in a privileged directory (like &quot;/usr/bin&quot;). The different subdirectory is specified by REDIR_DESTDIR or DESTDIR, with the former taking precedence. </p>

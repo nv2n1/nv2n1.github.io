@@ -21,7 +21,7 @@ description: "cgebd2.f –"
 <pre> CGEBD2 reduces a complex general m by n matrix A to upper or lower
  real bidiagonal form B by a unitary transformation: Q**H * A * P = B.
  If m &gt;= n, B is upper bidiagonal; if m &lt; n, B is lower bidiagonal.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>M</i> </dd>
@@ -75,7 +75,7 @@ description: "cgebd2.f –"
 <pre> INFO is INTEGER
  = 0: successful exit 
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -117,7 +117,7 @@ description: "cgebd2.f –"
  where d and e denote diagonal and off-diagonal elements of B, vi
  denotes an element of the vector defining H(i), and ui an element of
  the vector defining G(i).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 191 of file cgebd2.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

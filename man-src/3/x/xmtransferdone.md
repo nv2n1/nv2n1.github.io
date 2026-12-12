@@ -22,13 +22,11 @@ description: "XmTransferDone — A toolkit function that completes a data transf
 <dt><i>status</i></dt>
 <dd>Specifies the completion status of the data transfer. Following are the possible values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmTRANSFER_DONE_SUCCEED</code></dt>
 <dd>The transfer was completed successfully. This status has the following additional effects:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>For a move operation, the selection owner receives a request to convert the selection to the <code>DELETE</code> target.</dd>
 <dt> &bull;</dt>
@@ -41,8 +39,7 @@ description: "XmTransferDone — A toolkit function that completes a data transf
 <dt><code>XmTRANSFER_DONE_FAIL</code></dt>
 <dd>The transfer was completed unsuccessfully. This status has the following additional effects:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd>For a move operation, the selection owner does not receive a request to convert the selection to the <code>DELETE</code> target.</dd>
 <dt> &bull;</dt>

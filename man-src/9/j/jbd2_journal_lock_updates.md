@@ -13,8 +13,7 @@ description: "jbd2_journal_lock_updates – establish a transaction barrier."
 <h2>Arguments</h2>
 <p><i>journal</i></p>
 <dl>
-<dd>
-</dd><dd>Journal to establish a barrier on.</dd></dl>
+<dd>Journal to establish a barrier on.</dd></dl>
 <h2>Description</h2>
 <p>This locks out any further updates from being started, and blocks until all existing updates have completed, returning only once the journal is in a quiescent state with no updates running. </p>
 <p> The journal lock should not be held on entry.</p>

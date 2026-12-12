@@ -207,10 +207,10 @@ description: "joe – Joe's Own Editor"
 <dt><code>\?</dt>
 <dd> <p> This finds exactly one character. For example, if you give A\?B</code> as the search text, JOE will find AXB, but not AB or AXXB. </p>
  </dd>
-<dt><code>\^&nbsp;<wbr>\$</dt>
+<dt><code>\^&nbsp;\$</dt>
 <dd> <p> These match the beginning and end of a line. For example, if you give \^test\$</code>, then JOE with find <code>test</code> on a line by itself. </p>
  </dd>
-<dt><code>\&lt;&nbsp;<wbr>\&gt;</dt>
+<dt><code>\&lt;&nbsp;\&gt;</dt>
 <dd> <p> These match the beginning and end of a word. For example, if you give \&lt;\*is\*\&gt;</code>, then joe will find whole words which have the sub-string <code>is</code> within them. </p>
  </dd>
 <dt><code>\[...]</dt>
@@ -233,7 +233,7 @@ description: "joe – Joe's Own Editor"
 <dt>\&amp;</dt>
 <dd> <p> This gets replaced by the text which matched the search string. For example, if the search string was \&lt;\*\&gt;</code>, which matches words, and you give <code>&quot;\&amp;&quot;</code>, then joe will put quote marks around words. </p>
  </dd>
-<dt><code>\0 -&nbsp;<wbr>\9</dt>
+<dt><code>\0 -&nbsp;\9</dt>
 <dd> <p> These get replaced with the text which matched the Nth \*</code>, <code>\?</code>, <code>\+</code>, <code>\c</code>, <code>\+</code>, or <code>\[...]</code> in the search string. </p>
  </dd>
 <dt><code>\\</dt>
@@ -273,7 +273,7 @@ description: "joe – Joe's Own Editor"
 <h3>Repeat</h3>
 <p> You can use the repeat command, <code>^K \</code>, to repeat a macro, or any other edit command or even a normal character, a specified number of times. Hit <code>^K \</code>, type in the number of times you want the command repeated and press <code>Return</code>. The next edit command you now give will be repeated that many times. </p>
 <p>For example, to delete the next 20 lines of text, type: </p>
-<p> <code>^K &nbsp;<wbr>20</code>&lt;return&gt;<code>^Y</code> </p>
+<p> <code>^K &nbsp;20</code>&lt;return&gt;<code>^Y</code> </p>
 <h3>Rectangle mode</h3>
 <p> Type <code>^T X</code> to have <code>^K B</code> and <code>^K K</code> select rectangular blocks instead of stream-of-text blocks. This mode is useful for moving, copying, deleting or saving columns of text. You can also filter columns of text with the <code>^K /</code> command- if you want to sort a column, for example. The insert file command, <code>^K R</code> is also effected. </p>
 <p>When rectangle mode is selected, over-type mode is also useful (<code>^T T</code>). When over-type mode is selected, rectangles will replace existing text instead of getting inserted before it. Also the delete block command (<code>^K Y</code>) will clear the selected rectangle with SPACEs and TABs instead of deleting it. Over-type mode is especially useful for the filter block command (<code>^K /</code>), since it will maintain the original width of the selected column. </p>

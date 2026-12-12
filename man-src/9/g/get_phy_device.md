@@ -4,6 +4,7 @@ name: "get_phy_device"
 section: "9"
 letter: "g"
 url: "/docs/linux/man/9-get_phy_device/"
+description: "get_phy_device - reads the specified PHY device and returns its phy_device struct"
 ---
 
 get_phy_device - reads the specified PHY device and returns its <i>phy_device</i> struct
@@ -15,7 +16,7 @@ get_phy_device - reads the specified PHY device and returns its <i>phy_device</i
 <h2>Arguments</h2>
 
 <i>bus</i>
-<dl><dd></dd><dd>the target MII bus</dd></dl>
+<dl><dd>the target MII bus</dd></dl>
  
 
  <i>addr</i>

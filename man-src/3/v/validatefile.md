@@ -4,6 +4,7 @@ name: "validatefile"
 section: "3"
 letter: "v"
 url: "/docs/linux/man/3-validatefile/"
+description: "XMLTV::ValidateFile - Validates an XMLTV file"
 ---
 
 XMLTV::ValidateFile - Validates an XMLTV file 
@@ -17,7 +18,7 @@ XMLTV::ValidateFile - Validates an XMLTV file
 </dt><dd>Validate that a file is valid according to the XMLTV dtd and try to check that it contains valid information. ValidateFile takes a filename as parameter and optionally also a day and an offset and prints error messages to STDERR. 
  ValidateFile returns a list of errors that it found with the file. Each error takes the form of a keyword: 
  ValidateFile checks the following:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>notwell
+</dd><dl COMPACT><dl COMPACT><dt>notwell
 </dt><dd>The file is not well-formed XML.
 </dd><dt>notdtd
 </dt><dd>The file does not follow the XMLTV DTD.

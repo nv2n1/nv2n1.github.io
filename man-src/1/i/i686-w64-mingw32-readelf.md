@@ -10,35 +10,35 @@ description: "readelf – Displays information about ELF files."
 
 <p> readelf &#8211; Displays information about ELF files. </p>
 <h2>SYNOPSIS</h2>
-<p> readelf [<code>-a</code>|<code>&#8211;all</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-h</code>|<code>&#8211;file-header</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-l</code>|<code>&#8211;program-headers</code>|<code>&#8211;segments</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-S</code>|<code>&#8211;section-headers</code>|<code>&#8211;sections</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-g</code>|<code>&#8211;section-groups</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-t</code>|<code>&#8211;section-details</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-e</code>|<code>&#8211;headers</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-s</code>|<code>&#8211;syms</code>|<code>&#8211;symbols</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;dyn-syms</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-n</code>|<code>&#8211;notes</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-r</code>|<code>&#8211;relocs</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-u</code>|<code>&#8211;unwind</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-d</code>|<code>&#8211;dynamic</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-V</code>|<code>&#8211;version-info</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-A</code>|<code>&#8211;arch-specific</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-D</code>|<code>&#8211;use-dynamic</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-x</code>&nbsp;<wbr>&lt;number or name&gt;|<code>&#8211;hex-dump=</code>&lt;number or name&gt;]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-p</code>&nbsp;<wbr>&lt;number or name&gt;|<code>&#8211;string-dump=</code>&lt;number or name&gt;]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-R</code>&nbsp;<wbr>&lt;number or name&gt;|<code>&#8211;relocated-dump=</code>&lt;number or name&gt;]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-c</code>|<code>&#8211;archive-index</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-w[lLiaprmfFsoRt]</code>|<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>&#8211;debug-dump</code>[=rawline,=decodedline,=info,=abbrev,=pubnames,=aranges,=macro,=frames,=frames-interp,=str,=loc,=Ranges,=pubtypes,=trace_info,=trace_abbrev,=trace_aranges,=gdb_index]]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;dwarf-depth=</code><i>n</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;dwarf-start=</code><i>n</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-I</code>|<code>&#8211;histogram</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-v</code>|<code>&#8211;version</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-W</code>|<code>&#8211;wide</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-H</code>|<code>&#8211;help</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr><i>elffile</i>&#8230;</p>
+<p> readelf [<code>-a</code>|<code>--all</code>]<br/>
+&nbsp;&nbsp;[<code>-h</code>|<code>--file-header</code>]<br/>
+&nbsp;&nbsp;[<code>-l</code>|<code>--program-headers</code>|<code>--segments</code>]<br/>
+&nbsp;&nbsp;[<code>-S</code>|<code>--section-headers</code>|<code>--sections</code>]<br/>
+&nbsp;&nbsp;[<code>-g</code>|<code>--section-groups</code>]<br/>
+&nbsp;&nbsp;[<code>-t</code>|<code>--section-details</code>]<br/>
+&nbsp;&nbsp;[<code>-e</code>|<code>--headers</code>]<br/>
+&nbsp;&nbsp;[<code>-s</code>|<code>--syms</code>|<code>--symbols</code>]<br/>
+&nbsp;&nbsp;[<code>--dyn-syms</code>]<br/>
+&nbsp;&nbsp;[<code>-n</code>|<code>--notes</code>]<br/>
+&nbsp;&nbsp;[<code>-r</code>|<code>--relocs</code>]<br/>
+&nbsp;&nbsp;[<code>-u</code>|<code>--unwind</code>]<br/>
+&nbsp;&nbsp;[<code>-d</code>|<code>--dynamic</code>]<br/>
+&nbsp;&nbsp;[<code>-V</code>|<code>--version-info</code>]<br/>
+&nbsp;&nbsp;[<code>-A</code>|<code>--arch-specific</code>]<br/>
+&nbsp;&nbsp;[<code>-D</code>|<code>--use-dynamic</code>]<br/>
+&nbsp;&nbsp;[<code>-x</code>&nbsp;&lt;number or name&gt;|<code>--hex-dump=</code>&lt;number or name&gt;]<br/>
+&nbsp;&nbsp;[<code>-p</code>&nbsp;&lt;number or name&gt;|<code>--string-dump=</code>&lt;number or name&gt;]<br/>
+&nbsp;&nbsp;[<code>-R</code>&nbsp;&lt;number or name&gt;|<code>--relocated-dump=</code>&lt;number or name&gt;]<br/>
+&nbsp;&nbsp;[<code>-c</code>|<code>--archive-index</code>]<br/>
+&nbsp;&nbsp;[<code>-w[lLiaprmfFsoRt]</code>|<br/>
+&nbsp;&nbsp;&nbsp;<code>--debug-dump</code>[=rawline,=decodedline,=info,=abbrev,=pubnames,=aranges,=macro,=frames,=frames-interp,=str,=loc,=Ranges,=pubtypes,=trace_info,=trace_abbrev,=trace_aranges,=gdb_index]]<br/>
+&nbsp;&nbsp;[<code>--dwarf-depth=</code><i>n</i>]<br/>
+&nbsp;&nbsp;[<code>--dwarf-start=</code><i>n</i>]<br/>
+&nbsp;&nbsp;[<code>-I</code>|<code>--histogram</code>]<br/>
+&nbsp;&nbsp;[<code>-v</code>|<code>--version</code>]<br/>
+&nbsp;&nbsp;[<code>-W</code>|<code>--wide</code>]<br/>
+&nbsp;&nbsp;[<code>-H</code>|<code>--help</code>]<br/>
+&nbsp;&nbsp;<i>elffile</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> <code>readelf</code> displays information about one or more ELF format object files. The options control what particular information to display. </p>
 <p> <i>elffile</i>&#8230; are the object files to be examined. 32-bit and 64-bit ELF files are supported, as are archives containing ELF files. </p>
@@ -47,119 +47,92 @@ description: "readelf – Displays information about ELF files."
 <p> The long and short forms of options, shown here as alternatives, are equivalent. At least one option besides <code>-v</code> or <code>-H</code> must be given.</p>
 <dl>
 <dt><code>-a</code></dt>
-<dd>
-</dd><dt><code>&#8211;all</code></dt>
-<dd> Equivalent to specifying <code>&#8211;file-header</code>, <code>&#8211;program-headers</code>, <code>&#8211;sections</code>, <code>&#8211;symbols</code>, <code>&#8211;relocs</code>, <code>&#8211;dynamic</code>, <code>&#8211;notes</code> and <code>&#8211;version-info</code>.</dd>
+<dt><code>--all</code></dt>
+<dd> Equivalent to specifying <code>--file-header</code>, <code>--program-headers</code>, <code>--sections</code>, <code>--symbols</code>, <code>--relocs</code>, <code>--dynamic</code>, <code>--notes</code> and <code>--version-info</code>.</dd>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;file-header</code></dt>
+<dt><code>--file-header</code></dt>
 <dd> Displays the information contained in the ELF header at the start of the file.</dd>
 <dt><code>-l</code></dt>
-<dd>
-</dd><dt><code>&#8211;program-headers</code></dt>
-<dd>
-</dd><dt><code>&#8211;segments</code></dt>
+<dt><code>--program-headers</code></dt>
+<dt><code>--segments</code></dt>
 <dd> Displays the information contained in the file&#8217;s segment headers, if it has any.</dd>
 <dt><code>-S</code></dt>
-<dd>
-</dd><dt><code>&#8211;sections</code></dt>
-<dd>
-</dd><dt><code>&#8211;section-headers</code></dt>
+<dt><code>--sections</code></dt>
+<dt><code>--section-headers</code></dt>
 <dd> Displays the information contained in the file&#8217;s section headers, if it has any.</dd>
 <dt><code>-g</code></dt>
-<dd>
-</dd><dt><code>&#8211;section-groups</code></dt>
+<dt><code>--section-groups</code></dt>
 <dd> Displays the information contained in the file&#8217;s section groups, if it has any.</dd>
 <dt><code>-t</code></dt>
-<dd>
-</dd><dt><code>&#8211;section-details</code></dt>
+<dt><code>--section-details</code></dt>
 <dd> Displays the detailed section information. Implies <code>-S</code>.</dd>
 <dt><code>-s</code></dt>
-<dd>
-</dd><dt><code>&#8211;symbols</code></dt>
-<dd>
-</dd><dt><code>&#8211;syms</code></dt>
+<dt><code>--symbols</code></dt>
+<dt><code>--syms</code></dt>
 <dd> Displays the entries in symbol table section of the file, if it has one.</dd>
-<dt><code>&#8211;dyn-syms</code></dt>
+<dt><code>--dyn-syms</code></dt>
 <dd> Displays the entries in dynamic symbol table section of the file, if it has one.</dd>
 <dt><code>-e</code></dt>
-<dd>
-</dd><dt><code>&#8211;headers</code></dt>
+<dt><code>--headers</code></dt>
 <dd> Display all the headers in the file. Equivalent to <code>-h -l -S</code>.</dd>
 <dt><code>-n</code></dt>
-<dd>
-</dd><dt><code>&#8211;notes</code></dt>
+<dt><code>--notes</code></dt>
 <dd> Displays the contents of the NOTE segments and/or sections, if any.</dd>
 <dt><code>-r</code></dt>
-<dd>
-</dd><dt><code>&#8211;relocs</code></dt>
+<dt><code>--relocs</code></dt>
 <dd> Displays the contents of the file&#8217;s relocation section, if it has one.</dd>
 <dt><code>-u</code></dt>
-<dd>
-</dd><dt><code>&#8211;unwind</code></dt>
+<dt><code>--unwind</code></dt>
 <dd> Displays the contents of the file&#8217;s unwind section, if it has one. Only the unwind sections for IA64 ELF files, as well as ARM unwind tables (<tt>&quot;.ARM.exidx&quot;</tt> / <tt>&quot;.ARM.extab&quot;</tt>) are currently supported.</dd>
 <dt><code>-d</code></dt>
-<dd>
-</dd><dt><code>&#8211;dynamic</code></dt>
+<dt><code>--dynamic</code></dt>
 <dd> Displays the contents of the file&#8217;s dynamic section, if it has one.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version-info</code></dt>
+<dt><code>--version-info</code></dt>
 <dd> Displays the contents of the version sections in the file, it they exist.</dd>
 <dt><code>-A</code></dt>
-<dd>
-</dd><dt><code>&#8211;arch-specific</code></dt>
+<dt><code>--arch-specific</code></dt>
 <dd> Displays architecture-specific information in the file, if there is any.</dd>
 <dt><code>-D</code></dt>
-<dd>
-</dd><dt><code>&#8211;use-dynamic</code></dt>
+<dt><code>--use-dynamic</code></dt>
 <dd> When displaying symbols, this option makes <code>readelf</code> use the symbol hash tables in the file&#8217;s dynamic section, rather than the symbol table sections.</dd>
 <dt><code>-x &lt;number or name&gt;</code></dt>
-<dd>
-</dd><dt><code>&#8211;hex-dump=&lt;number or name&gt;</code></dt>
+<dt><code>--hex-dump=&lt;number or name&gt;</code></dt>
 <dd> Displays the contents of the indicated section as a hexadecimal bytes. A number identifies a particular section by index in the section table; any other string identifies all sections with that name in the object file.</dd>
 <dt><code>-R &lt;number or name&gt;</code></dt>
-<dd>
-</dd><dt><code>&#8211;relocated-dump=&lt;number or name&gt;</code></dt>
+<dt><code>--relocated-dump=&lt;number or name&gt;</code></dt>
 <dd> Displays the contents of the indicated section as a hexadecimal bytes. A number identifies a particular section by index in the section table; any other string identifies all sections with that name in the object file. The contents of the section will be relocated before they are displayed.</dd>
 <dt><code>-p &lt;number or name&gt;</code></dt>
-<dd>
-</dd><dt><code>&#8211;string-dump=&lt;number or name&gt;</code></dt>
+<dt><code>--string-dump=&lt;number or name&gt;</code></dt>
 <dd> Displays the contents of the indicated section as printable strings. A number identifies a particular section by index in the section table; any other string identifies all sections with that name in the object file.</dd>
 <dt><code>-c</code></dt>
-<dd>
-</dd><dt><code>&#8211;archive-index</code></dt>
+<dt><code>--archive-index</code></dt>
 <dd> Displays the file symbol index information contained in the header part of binary archives. Performs the same function as the <code>t</code> command to <code>ar</code>, but without using the BFD library.</dd>
 <dt><code>-w[lLiaprmfFsoRt]</code></dt>
-<dd>
-</dd><dt><code>&#8211;debug-dump[=rawline,=decodedline,=info,=abbrev,=pubnames,=aranges,=macro,=frames,=frames-interp,=str,=loc,=Ranges,=pubtypes,=trace_info,=trace_abbrev,=trace_aranges,=gdb_index]</code></dt>
+<dt><code>--debug-dump[=rawline,=decodedline,=info,=abbrev,=pubnames,=aranges,=macro,=frames,=frames-interp,=str,=loc,=Ranges,=pubtypes,=trace_info,=trace_abbrev,=trace_aranges,=gdb_index]</code></dt>
 <dd> Displays the contents of the debug sections in the file, if any are present. If one of the optional letters or words follows the switch then only data found in those specific sections will be dumped. </dd>
 <p> Note that there is no single letter option to display the content of trace sections or .gdb_index. </p>
 <p> Note: the <code>=decodedline</code> option will display the interpreted contents of a .debug_line section whereas the <code>=rawline</code> option dumps the contents in a raw format. </p>
 <p> Note: the <code>=frames-interp</code> option will display the interpreted contents of a .debug_frame section whereas the <code>=frames</code> option dumps the contents in a raw format. </p>
-<p> Note: the output from the <code>=info</code> option can also be affected by the options <code>&#8211;dwarf-depth</code> and <code>&#8211;dwarf-start</code>.</p>
-<dt><code>&#8211;dwarf-depth=</code><i>n</i></dt>
-<dd> Limit the dump of the <tt>&quot;.debug_info&quot;</tt> section to <i>n</i> children. This is only useful with <code>&#8211;debug-dump=info</code>. The default is to print all DIEs; the special value 0 for <i>n</i> will also have this effect. </dd>
+<p> Note: the output from the <code>=info</code> option can also be affected by the options <code>--dwarf-depth</code> and <code>--dwarf-start</code>.</p>
+<dt><code>--dwarf-depth=</code><i>n</i></dt>
+<dd> Limit the dump of the <tt>&quot;.debug_info&quot;</tt> section to <i>n</i> children. This is only useful with <code>--debug-dump=info</code>. The default is to print all DIEs; the special value 0 for <i>n</i> will also have this effect. </dd>
 <p> With a non-zero value for <i>n</i>, DIEs at or deeper than <i>n</i> levels will not be printed. The range for <i>n</i> is zero-based.</p>
-<dt><code>&#8211;dwarf-start=</code><i>n</i></dt>
-<dd> Print only DIEs beginning with the DIE numbered <i>n</i>. This is only useful with <code>&#8211;debug-dump=info</code>. </dd>
+<dt><code>--dwarf-start=</code><i>n</i></dt>
+<dd> Print only DIEs beginning with the DIE numbered <i>n</i>. This is only useful with <code>--debug-dump=info</code>. </dd>
 <p> If specified, this option will suppress printing of any header information and all DIEs before the DIE numbered <i>n</i>. Only siblings and children of the specified DIE will be printed. </p>
-<p> This can be used in conjunction with <code>&#8211;dwarf-depth</code>.</p>
+<p> This can be used in conjunction with <code>--dwarf-depth</code>.</p>
 <dt><code>-I</code></dt>
-<dd>
-</dd><dt><code>&#8211;histogram</code></dt>
+<dt><code>--histogram</code></dt>
 <dd> Display a histogram of bucket list lengths when displaying the contents of the symbol tables.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display the version number of readelf.</dd>
 <dt><code>-W</code></dt>
-<dd>
-</dd><dt><code>&#8211;wide</code></dt>
+<dt><code>--wide</code></dt>
 <dd> Don&#8217;t break output lines to fit into 80 columns. By default <code>readelf</code> breaks section header and segment listing lines for 64-bit ELF files, so that they fit into 80 columns. This option causes <code>readelf</code> to print each section header resp. each segment one a single line, which is far more readable on terminals wider than 80 columns.</dd>
 <dt><code>-H</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display the command line options understood by <code>readelf</code>.</dd>
 <dt><code>@</code><i>file</i></dt>
 <dd> Read command-line options from <i>file</i>. The options read are inserted in place of the original @<i>file</i> option. If <i>file</i> does not exist, or cannot be read, then the option will be treated literally, and not removed. </dd>

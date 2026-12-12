@@ -11,8 +11,7 @@ description: "npm-hook – Manage registry hooks"
 <p> <code>npm-hook</code> &#8211; Manage registry hooks </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm hook ls[pkg] npm hook add&lt;entity&gt;&lt;url&gt;&lt;secret&gt;
     npm hook update&lt;id&gt;&lt;url&gt;[secret] npm hook rm&lt;id&gt;
@@ -21,56 +20,49 @@ npm hook ls[pkg] npm hook add&lt;entity&gt;&lt;url&gt;&lt;secret&gt;
 <h3>Example</h3>
 <p> Add a hook to watch a package for changes: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ npm hook add lodash <a rel="nofollow" href="https://example.com/">https://example.com/</a> my-shared-secret
 </pre>
 </dd></dl>
 <p> Add a hook to watch packages belonging to the user <code>substack</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ npm hook add ~substack <a rel="nofollow" href="https://example.com/">https://example.com/</a> my-shared-secret
 </pre>
 </dd></dl>
 <p> Add a hook to watch packages in the scope <code>@npm</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ npm hook add @npm <a rel="nofollow" href="https://example.com/">https://example.com/</a> my-shared-secret
 </pre>
 </dd></dl>
 <p> List all your active hooks: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ npm hook ls
 </pre>
 </dd></dl>
 <p> List your active hooks for the <code>lodash</code> package: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ npm hook ls lodash
 </pre>
 </dd></dl>
 <p> Update an existing hook&#8217;s url: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ npm hook update id-deadbeef <a rel="nofollow" href="https://my-new-website.here/">https://my-new-website.here/</a>
 </pre>
 </dd></dl>
 <p> Remove a hook: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ npm hook rm id-deadbeef
 </pre>

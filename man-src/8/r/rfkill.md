@@ -12,28 +12,28 @@ description: "rfkill – tool for enabling and disabling wireless devices"
 <p><code>rfkill</code> [options] [<i>command</i>] [<i>ID</i>|<i>type</i> &#8230;]</p>
 <h2>Description</h2>
 <p><code>rfkill</code> lists, enabling and disabling wireless devices. </p>
-<p> The command &quot;list&quot; output format is deprecated and maintained for backward compatibility only. The new output format is the default when no command is specified or when the option <code>&#8211;output</code> is used. </p>
-<p> The default output is subject to change. So whenever possible, you should avoid using default outputs in your scripts. Always explicitly define expected columns by using the <code>&#8211;output</code> option together with a columns list in environments where a stable output is required.</p>
+<p> The command &quot;list&quot; output format is deprecated and maintained for backward compatibility only. The new output format is the default when no command is specified or when the option <code>--output</code> is used. </p>
+<p> The default output is subject to change. So whenever possible, you should avoid using default outputs in your scripts. Always explicitly define expected columns by using the <code>--output</code> option together with a columns list in environments where a stable output is required.</p>
 <h2>Options</h2>
-<p><code>-J</code>, <code>&#8211;json</code></p>
+<p><code>-J</code>, <code>--json</code></p>
 <dl>
 <dd>Use JSON output format.</dd></dl>
-<p> <code>-n</code>, <code>&#8211;noheadings</code></p>
+<p> <code>-n</code>, <code>--noheadings</code></p>
 <dl>
 <dd>Do not print a header line.</dd></dl>
-<p> <code>-o</code>, <code>&#8211;output</code></p>
+<p> <code>-o</code>, <code>--output</code></p>
 <dl>
-<dd>Specify which output columns to print. Use <code>&#8211;help</code> to get a list of available columns.</dd></dl>
-<p> <code>&#8211;output-all</code></p>
+<dd>Specify which output columns to print. Use <code>--help</code> to get a list of available columns.</dd></dl>
+<p> <code>--output-all</code></p>
 <dl>
 <dd>Output all available columns.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;raw</code></p>
+<p> <code>-r</code>, <code>--raw</code></p>
 <dl>
 <dd>Use the raw output format.</dd></dl>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
 <dd>Display help text and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Display version information and exit.</dd></dl>
 <h2>Commands</h2>

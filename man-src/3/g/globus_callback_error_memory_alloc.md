@@ -39,7 +39,7 @@ description: "Globus Callback –"
 <p>Module descriptor. </p>
 <p> <code>Deprecated</code></p>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <p> Backward compatible name</p>
 <h2>Typedef Documentation</h2>
 <h3>typedef int <code>globus_callback_handle_t</code></h3>

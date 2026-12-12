@@ -4,6 +4,7 @@ name: "stdonce_flag"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdonce_flag/"
+description: "std::once_flag - std::once_flag"
 ---
 
 std::once_flag - std::once_flag
@@ -35,5 +36,5 @@ Constructs an once_flag object. The internal state is set to indicate that no fu
 <h2>See also</h2>
 
 call_once invokes a function only once even if called from multiple threads 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

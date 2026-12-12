@@ -4,6 +4,7 @@ name: "stdregex_traitstransform"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdregex_traitstransform/"
+description: "std::regex_traits<CharT>::transform - std::regex_traits<CharT>::transform"
 ---
 
 std::regex_traits&lt;CharT&gt;::transform - std::regex_traits&lt;CharT&gt;::transform

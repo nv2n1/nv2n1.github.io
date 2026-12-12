@@ -18,16 +18,16 @@ description: "aaxine – an ASCII art video player"
 <h2>OPTIONS</h2>
 <p> The program follows usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options are included below. For a complete description, see <i>README</i> and <i>FAQ</i> in <i>/usr/share/doc/xine-ui-0.99.9</i> or on the xine home page.</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options and available output drivers (plugins).</dd></dl>
 <p> A big bunch of these options is provided by aalib. Please refer to your aalib documentation for those! </p>
 <p> The remaining options, labelled <code>AAXINE options:</code> when listed with &quot;<i>aaxine &#8211;help</i>&quot;, are explained here.</p>
 <dl>
-<dt><code>-A, &#8211;audio-driver&nbsp;<wbr></code><i>&lt;drv&gt;</i></dt>
+<dt><code>-A, --audio-driver&nbsp;</code><i>&lt;drv&gt;</i></dt>
 <dd> Use given audio driver. Available drivers can be listed with &quot;aaxine &#8211;help&quot;</dd>
-<dt><code>-a, &#8211;audio-channel&nbsp;<wbr></code><i>&lt;num&gt;</i></dt>
+<dt><code>-a, --audio-channel&nbsp;</code><i>&lt;num&gt;</i></dt>
 <dd> Use given audio channel. Channels are sequentially numbered from 0 for first audio track.</dd>
-<dt><code>-R, &#8211;recognize-by&nbsp;<wbr></code><i>[option]</i></dt>
+<dt><code>-R, --recognize-by&nbsp;</code><i>[option]</i></dt>
 <dd> Determine the method used to recognize stream type. Possible options are:<br/>
  `<code>default</code>&#8216;: by content, then by extension,<br/>
  `<code>revert</code>&#8216;: by extension, then by content,<br/>
@@ -83,7 +83,7 @@ description: "aaxine – an ASCII art video player"
 <dd> Jump to next stream in playlist</dd>
 <dt><code>+</code></dt>
 <dd> Select next audio channel (may take up to a few seconds to take effect)</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Select prev audio channel</dd>
 <dt><code>Q</code></dt>
 <dd> Exit. </dd>

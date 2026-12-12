@@ -4,13 +4,14 @@ name: "ncl_supmap"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_supmap/"
+description: "Draws a map with a single call. An implementation of the routine from which EZMAP grew."
 ---
 
 Draws a map with a single call. An implementation of the routine from which EZMAP grew.
 
 <h2>Synopsis</h2>
 
-&nbsp;<wbr>CALL SUPMAP&nbsp;<wbr>(JPRJ, PLAT, PLON, ROTA, PLM1, PLM2, PLM3,&nbsp;<wbr> 
+&nbsp;CALL SUPMAP&nbsp;(JPRJ, PLAT, PLON, ROTA, PLM1, PLM2, PLM3,&nbsp; 
  + PLM4, JLTS, JGRD, IOUT, IDOT, IERR)
 
 <h2>C-Binding Synopsis</h2>
@@ -26,9 +27,9 @@ Draws a map with a single call. An implementation of the routine from which EZMA
 
 <dl><dt>JPRJ
 </dt><dd>(input expression, of type INTEGER) defines the projection type and indicates whether or not continental outlines are to be plotted, as follows:
-</dd><dl><dd></dd><dl><dt>&bull;
+</dd><dl><dl><dt>&bull;
 </dt><dd>IABS(JPRJ) defines the projection type, as follows (values less than 1 or greater than 10 are treated as 1 or 10, respectively):
-</dd><dl><dd></dd><dl><dt>IABS(JPRJ)
+</dd><dl><dl><dt>IABS(JPRJ)
 </dt><dd>Projection Type
 </dd><dt>1
 </dt><dd>Stereographic.
@@ -51,12 +52,12 @@ Draws a map with a single call. An implementation of the routine from which EZMA
 </dd><dt>10
 </dt><dd>Mollweide-type.</dd></dl></dl><dd>Using the value 2 causes the EZMAP parameter 'SA' to be zeroed. ('SA', if greater than 1., says that a satellite-view projection, rather than an orthographic projection, is to be used, and specifies the distance of the satellite from the center of the earth, in units of earth radii.) 
 
- Using the value 7 causes 'SA' to be examined. If it has a non-zero value, the value is left alone. If it has a zero value, its value is reset to 6.631, which is about right for a satellite in a geosynchronous equatorial orbit.</dd></dl></dl><dl><dd></dd><dl><dt>&bull;
+ Using the value 7 causes 'SA' to be examined. If it has a non-zero value, the value is left alone. If it has a zero value, its value is reset to 6.631, which is about right for a satellite in a geosynchronous equatorial orbit.</dd></dl></dl><dl><dl><dt>&bull;
 </dt><dd>The sign of JPRJ, when IOUT is -1, 0, or +1, indicates whether the continental outlines are to be plotted or not. See IOUT, below.</dd></dl></dl><dt>PLAT, PLON, and ROTA
 </dt><dd>(input expressions, of type REAL) define the origin of the projection and its rotation angle and are used in the same way as they would be in a call to the routine MAPROJ (which see).
 </dd><dt>JLTS
 </dt><dd>(input expression, of type INTEGER), and PLM1, PLM2, PLM3, and PLM4 (input arrays, dimensioned 2, of type REAL) specify the rectangular limits of the map. These arguments are used in the same way as they would be in a call to MAPSET (which see), except that JLTS is an integer instead of a character string. IABS(JLTS) may take on the values 1 through 5, as follows:
-</dd><dl><dd></dd><dl><dt>IABS(JLTS)
+</dd><dl><dl><dt>IABS(JLTS)
 </dt><dd>Equivalent character string in a call to MAPSET
 </dd><dt>1
 </dt><dd>'MA' - maximal area desired.
@@ -72,7 +73,7 @@ Draws a map with a single call. An implementation of the routine from which EZMA
 </dt><dd>(input expression, of type INTEGER) is used in the following way: The value of &quot;MOD(IABS(JGRD),1000)&quot; is the value, in degrees, of the interval at which lines of latitude and longitude are to be plotted. If the given interval is zero, grid lines and labels are not plotted. If JGRD is less than zero, the perimeter is not plotted. Set JGRD to -1000 to suppress both grid lines and perimeter and to +1000 to suppress the grid lines, but leave the perimeter. The value -0 may have a meaning on ones' complement machines, but should be avoided; use -1000 instead.
 </dd><dt>IOUT
 </dt><dd>(input expression, of type INTEGER) has the value 0 to suppress U.S. state outlines, and the value -1 or +1 to plot U.S. state outlines. In both of these cases, the sign of JPRJ indicates whether continental outlines are to be plotted (JPRJ positive) or not (JPRJ negative). Originally, SUPMAP recognized only these values of IOUT; now, if IOUT is less than 0 or greater than 1, the sign of JPRJ is ignored, and IOUT selects an outline group, as follows:
-</dd><dl><dd></dd><dl><dt>IOUT
+</dd><dl><dl><dt>IOUT
 </dt><dd>Outline group selected
 </dd><dt>-2 or less
 </dt><dd>'NO' (no outlines)

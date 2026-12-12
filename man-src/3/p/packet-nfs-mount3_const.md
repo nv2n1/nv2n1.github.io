@@ -4,6 +4,7 @@ name: "packet-nfs-mount3_const"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-packet-nfs-mount3_const/"
+description: "packet.nfs.mount3_const - MOUNTv3 constants module"
 ---
 
 packet.nfs.mount3_const - MOUNTv3 constants module

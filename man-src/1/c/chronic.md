@@ -5,6 +5,7 @@ name: "chronic"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-chronic/"
+description: "chronic - runs a command quietly unless it fails"
 ---
 
 chronic - runs a command quietly unless it fails 

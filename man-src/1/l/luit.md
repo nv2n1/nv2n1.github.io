@@ -75,20 +75,16 @@ description: "luit – Locale and ISO 2022 support for Unicode terminals"
 <h2>EXAMPLES</h2>
 <p> The most typical use of <code>luit</code> is to adapt an instance of <code>XTerm</code> to the locale&#8217;s encoding. Current versions of <code>XTerm</code> invoke <code>luit</code> automatically when it is needed. If you are using an older release of <code>XTerm</code>, or a different terminal emulator, you may invoke <code>luit</code> manually:</p>
 <dl>
-<dt>
-</dt><dd> $ xterm -u8 -e luit</dd></dl>
+<dd> $ xterm -u8 -e luit</dd></dl>
 <p> If you are running in a UTF-8 locale but need to access a remote machine that doesn&#8217;t support UTF-8, <code>luit</code> can adapt the remote output to your terminal:</p>
 <dl>
-<dt>
-</dt><dd> $ LC_ALL=fr_FR luit ssh legacy-machine</dd></dl>
+<dd> $ LC_ALL=fr_FR luit ssh legacy-machine</dd></dl>
 <p> <code>Luit</code> is also useful with applications that hard-wire an encoding that is different from the one normally used on the system or want to use legacy escape sequences for multilingual output. In particular, versions of <code>Emacs</code> that do not speak UTF-8 well can use <code>luit</code> for multilingual output:</p>
 <dl>
-<dt>
-</dt><dd> $ luit -encoding &#8216;ISO 8859-1&#8217; emacs -nw</dd></dl>
+<dd> $ luit -encoding &#8216;ISO 8859-1&#8217; emacs -nw</dd></dl>
 <p> And then, in <code>Emacs</code>,</p>
 <dl>
-<dt>
-</dt><dd> M-x set-terminal-coding-system RET iso-2022-8bit-ss2 RET</dd></dl>
+<dd> M-x set-terminal-coding-system RET iso-2022-8bit-ss2 RET</dd></dl>
 <h2>FILES</h2>
 <dl>
 <dt><code>/usr/share/X11/locale/locale.alias</code></dt>
@@ -104,9 +100,9 @@ description: "luit – Locale and ISO 2022 support for Unicode terminals"
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-xterm/">xterm</a>(1), <a href="/docs/linux/man/7-unicode/">unicode</a>(7), <a href="/docs/linux/man/7-utf-8/">utf-8</a>(7), <a href="/docs/linux/man/7-charsets/">charsets</a>(7). </p>
 <pre>
-<br>
+<br/>
 <i>Character Code Structure and Extension Techniques (ISO 2022, ECMA-35)</i>.
-<br>
+<br/>
 <i>Control Functions for Coded Character Sets (ISO 6429, ECMA-48)</i>.
 </pre>
 <h2>AUTHOR</h2>

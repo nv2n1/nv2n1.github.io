@@ -4,6 +4,7 @@ name: "stdnum_put"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnum_put/"
+description: "std::num_put<CharT,OutputIt>::~num_put - std::num_put<CharT,OutputIt>::~num_put"
 ---
 
 std::num_put&lt;CharT,OutputIt&gt;::~num_put - std::num_put&lt;CharT,OutputIt&gt;::~num_put

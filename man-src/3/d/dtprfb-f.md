@@ -21,7 +21,7 @@ description: "dtprfb.f –"
 <pre> DTPRFB applies a real &quot;triangular-pentagonal&quot; block reflector H or its 
  transpose H**T to a real matrix C, which is composed of two 
  blocks A and B, either from the left or right.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>SIDE</i> </dd>
@@ -111,7 +111,7 @@ description: "dtprfb.f –"
  The leading dimension of the array WORK.
  If SIDE = 'L', LDWORK &gt;= K; 
  if SIDE = 'R', LDWORK &gt;= M.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -151,7 +151,7 @@ description: "dtprfb.f –"
  If STOREV = 'C' and SIDE = 'R', V is N-by-K with V2 L-by-K.
  If STOREV = 'R' and SIDE = 'L', V is K-by-M with V2 K-by-L.
  If STOREV = 'R' and SIDE = 'R', V is K-by-N with V2 K-by-L.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 251 of file dtprfb.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

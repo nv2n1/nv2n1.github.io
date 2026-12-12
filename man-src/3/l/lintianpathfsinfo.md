@@ -4,6 +4,7 @@ name: "lintianpathfsinfo"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintianpathfsinfo/"
+description: "Lintian::Path::FSInfo - File System information for Lintian::Path"
 ---
 
 Lintian::Path::FSInfo - File System information for Lintian::Path 

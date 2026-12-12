@@ -4,6 +4,7 @@ name: "inode_inc_iversion"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-inode_inc_iversion/"
+description: "inode_inc_iversion - increments i_version"
 ---
 
 inode_inc_iversion - increments i_version
@@ -15,7 +16,7 @@ inode_inc_iversion - increments i_version
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>inode that need to be updated</dd></dl>
+<dl><dd>inode that need to be updated</dd></dl>
 
 <h2>Description</h2>
 

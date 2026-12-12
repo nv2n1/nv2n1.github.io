@@ -16,17 +16,17 @@ description: "rpmdev-diff – manual page for rpmdev-diff version 1.4"
 <p> See <a href="/docs/linux/man/1-rpmdev-extract/">rpmdev-extract</a>(1) for information about supported archive types.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c</code>, <code>&#8211;contents</code></dt>
+<dt><code>-c</code>, <code>--contents</code></dt>
 <dd> Diff contents of files in archives. This is the default.</dd>
-<dt><code>-l</code>, <code>&#8211;list</code></dt>
+<dt><code>-l</code>, <code>--list</code></dt>
 <dd> Diff lists of files in archives.</dd>
-<dt><code>-L</code>, <code>&#8211;long-list</code></dt>
+<dt><code>-L</code>, <code>--long-list</code></dt>
 <dd> Diff long lists (akin to &#8216;find <code>-ls</code>&#8216;) of files in archives.</dd>
-<dt><code>-m</code>, <code>&#8211;metadata</code></dt>
+<dt><code>-m</code>, <code>--metadata</code></dt>
 <dd> Diff archive metadata (only implemented for rpms for now).</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print help message and exit.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Print version information and exit.</dd>
 <dt>diff-options</dt>
 <dd> Options passed to <a href="/docs/linux/man/1-diff/">diff</a>(1). The first repeated argument of the above or the first argument starting with a &#8216;-&#8216; but not one of the above starts diff-options, the first one not starting with it ends them. Default: <code>-Nup</code> for contents (in addition to <code>-r</code> which will always be passed), <code>-U0</code> for others.</dd></dl>

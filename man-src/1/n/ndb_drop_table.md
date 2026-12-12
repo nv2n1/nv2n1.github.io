@@ -17,8 +17,7 @@ description: "ndb_drop_table – drop an NDB table"
 <dd>drops the specified NDB table. (If you try to use this on a table created with a storage engine other than NDB, it fails with the error 723: No such table exists.) This operation is extremely fast &#8212; in some cases, it can be an order of magnitude faster than using DROP TABLE on an NDB table from MySQL. </dd>
 <p> <code>Usage</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ndb_drop_table -c <i>connect_string</i> <i>tbl_name</i> -d <i>db_name</i>
 </pre>

@@ -229,12 +229,11 @@ description: "globus_ftp_control.h – GridFTP Control Connection API."
 <p> A function with this signature is registered by calling globus_ftp_control_accept(). It is called when the authentication protocol has completed. Based on the auth_result, the server implementor should determine authorization and then send the appropriate response using <code>globus_ftp_control_send_response()</code>, indicating to the client whether authorization was successful or not. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> This structure is populated when the callback is called and represents a control connection to the client.<br/>
+<dd> <i>handle</i> This structure is populated when the callback is called and represents a control connection to the client.<br/>
  <i>auth_result</i> A globus_ftp_control_auth_result_t containing the values the client sent for gss authentication, user name, password and account. If any of the values were not sent by the client they will be NULL. Based on that information the user can decide if the client will be authorized for use of the server.<br/>
  <i>callback_arg</i> The user argument passed to the callback.</dd></dl>
 <h3>typedef struct <code>globus_ftp_control_auth_info_s</code></h3>
-<p>&nbsp;<wbr><code>globus_ftp_control_auth_info_t</code>&quot; </p>
+<p>&nbsp;<code>globus_ftp_control_auth_info_t</code>&quot; </p>
 <p> Authentication Values. This structure is populated and passed back to the user via the <code>globus_ftp_control_auth_callback_t()</code>. It contains the information needed to decide if a client may use the server.</p>
 <h3>typedef unsigned long <code>globus_ftp_control_auth_requirements_t</code></h3>
 <p> Authentication requirements. </p>
@@ -255,8 +254,7 @@ description: "globus_ftp_control.h – GridFTP Control Connection API."
 <p> This callback is used as a generic control operation callback. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>callback_arg</i> User supplied argument to the callback function<br/>
+<dd> <i>callback_arg</i> User supplied argument to the callback function<br/>
  <i>handle</i> A pointer to the GridFTP control handle. Used to identify which control connection the operation was applied to.<br/>
  <i>error</i> Pointer to a globus error object containing information about any errors that occurred processing the operation</dd></dl>
 <h3>typedef void(* globus_ftp_control_command_callback_t)(void *callback_arg, struct globus_ftp_control_handle_s *handle, globus_object_t *error, union globus_ftp_control_command_u *command)</h3>
@@ -264,8 +262,7 @@ description: "globus_ftp_control.h – GridFTP Control Connection API."
 <p> When a command from a client is received on the control channel a user callback with this signature is called. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>callback_arg</i> The user argument passed to the callback function.<br/>
+<dd> <i>callback_arg</i> The user argument passed to the callback function.<br/>
  <i>handle</i> The control handle that the command was issued on.<br/>
  <i>error</i> Indicates if a command was successful read or or if a failure occurred. This object will be freed once this callback returns. If the user wishes to have a copy of the error that persists past the life of this callback, they must make a copy using globus_object_copy(), and free it with globus_object_free().<br/>
  <i>command</i> The command structure indicates what type of command the client issued. Based on the &#8216;type&#8217; further information can be extracted. This command structure will be freed once this callback returns. If the user wishes to have a copy of the error that persists past the life of this callback, they must make a copy using <code>globus_ftp_control_command_copy()</code>, and free it with globus_ftp_control_command_free().</dd></dl>
@@ -276,8 +273,7 @@ description: "globus_ftp_control.h – GridFTP Control Connection API."
 <p> In the case of a read, this function will return a single extent of the data. The order of the data returned is not defined in an extended block mode data transfer, unless the ordered_data flag is set. It is up to the user of the API to re-construct the file order. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>callback_arg</i> User supplied argument to the callback function<br/>
+<dd> <i>callback_arg</i> User supplied argument to the callback function<br/>
  <i>handle</i> A pointer to the GridFTP control handle. Used to identify which control connection the operation was applied to.<br/>
  <i>error</i> Pointer to a globus error object containing information about any errors that occurred processing the operation<br/>
  <i>buffer</i> The user buffer passed as a parameter to <code>globus_ftp_control_data_read()</code> or <code>globus_ftp_control_data_write()</code>.<br/>
@@ -291,8 +287,7 @@ description: "globus_ftp_control.h – GridFTP Control Connection API."
 <p> This callback is called whenever a reply to command is received on the FTP control channel. It allows the user to handle the received reply or alternatively handle any errors that occurred during the interaction with the FTP server. This function will be called multiple times in the case when intermediate responses (1yz) are received. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>callback_arg</i> User supplied argument to the callback function<br/>
+<dd> <i>callback_arg</i> User supplied argument to the callback function<br/>
  <i>handle</i> A pointer to the GridFTP control handle. Used to identify which control connection the operation was applied to.<br/>
  <i>error</i> Pointer to a globus error object containing information about any errors that occurred processing the operation<br/>
  <i>ftp_response</i> Pointer to a response structure containing the FTP response to the command.</dd></dl>

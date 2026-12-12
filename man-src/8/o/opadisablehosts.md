@@ -20,7 +20,7 @@ description: "opadisablehosts"
 <dt>-p/&#8211;port <i>port</i></dt>
 <dd>Port to send through. The default is the first active port. </dd>
 <dt>
-&nbsp;<wbr><i>reason</i>&nbsp;<wbr></dt>
+&nbsp;<i>reason</i>&nbsp;</dt>
 <dd>Text describing the reason hosts are being disabled. <i>reason</i> is saved in the reason field of the output file. </dd>
 <dd>Information about the links disabled is written to a CSV file. By default, this file is named /opa/disabled:hfi:port.csv where the hfi:port part of the file name is replaced by the HFI number and the port number being operated on (such as 0:0 or 1:2). This CSV file can be used as input to opaenableports.</dd>
 <dd>The list is of the form: NodeGUID;PortNum;NodeType;NodeDesc;NodeGUID; PortNum;NodeType;NodeDesc;Reason For each listed link, the switch port closer to this is the one that has been disabled.</dd></dl>

@@ -4,6 +4,7 @@ name: "stdbitsetto_string"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbitsetto_string/"
+description: "std::bitset<N>::to_string - std::bitset<N>::to_string"
 ---
 
 std::bitset&lt;N&gt;::to_string - std::bitset&lt;N&gt;::to_string
@@ -54,14 +55,14 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;00101010 
-&nbsp;<wbr>&nbsp;**1*1*1* 
-&nbsp;<wbr>&nbsp;OOXOXOXO
+&nbsp;&nbsp;00101010 
+&nbsp;&nbsp;**1*1*1* 
+&nbsp;&nbsp;OOXOXOXO
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns an unsigned long integer representation of the data 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns an unsigned long integer representation of the data 
 to_ulong <i>(public member function)</i> 
 to_ullong returns an unsigned long long integer representation of the data 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i> 
 <i>(C++11)</i> 

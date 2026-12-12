@@ -4,6 +4,7 @@ name: "ncl_gscr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gscr/"
+description: "GSCR (Set color representation) - associates a color value with a color index."
 ---
 
 GSCR (Set color representation) - associates a color value with a color index.

@@ -4,6 +4,7 @@ name: "history"
 section: "5"
 letter: "h"
 url: "/docs/linux/man/5-history/"
+description: "history - record of current and recently expired Usenet articles"
 ---
 
 history - record of current and recently expired Usenet articles

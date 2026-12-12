@@ -18,12 +18,10 @@ description: "rexec — remote execution client for an exec server"
 <p> <code>Rexec</code> accepts several options, but only three are likely to be very useful: </p>
 <p> <code>-l username</code></p>
 <dl>
-<dt>
-</dt><dd> Set the log-in name on the remote host to username.</dd></dl>
+<dd> Set the log-in name on the remote host to username.</dd></dl>
 <p> <code>-p password</code></p>
 <dl>
-<dt>
-</dt><dd> Provide the password for the remote account. The command line argument will be blanked after being parsed, to prevent it from being seen with <code><a href="/docs/linux/man/1-ps/">ps</a>(1).</code> However, it is still not very secure to type the password on the command line. In particular, be sure that the shell&#8217;s history file is protected.</dd>
+<dd> Provide the password for the remote account. The command line argument will be blanked after being parsed, to prevent it from being seen with <code><a href="/docs/linux/man/1-ps/">ps</a>(1).</code> However, it is still not very secure to type the password on the command line. In particular, be sure that the shell&#8217;s history file is protected.</dd>
 <dt><code>-n</code></dt>
 <dd> Explicitly prompt for name and password, even if provided in the environment, in the $HOME/.netrc file, or in the environmental variables REXEC_USER and REXEC_PASS.</dd></dl>
 <p> Other options that might be useful with non-standard remote exec daemons, or to debug connections:</p>
@@ -43,16 +41,11 @@ description: "rexec — remote execution client for an exec server"
 <h2>USERNAME AND PASSWORD</h2>
 <p> <code><a href="/docs/linux/man/1-rexec/">Rexec</a>(1)</code> searches for the username and password in the following order:</p>
 <dl>
-<dt>
-</dt><dd> 1. If -n is given on the command line, the user will always be prompted for both, even if they are also given on the command line.</dd>
-<dt>
-</dt><dd> 2. The command line will be parsed</dd>
-<dt>
-</dt><dd> 3. If the environmental variables REXEC_USER or REXEC_PASS are defined, they will define the username or password.</dd>
-<dt>
-</dt><dd> 4. The $HOME/.netrc file will be searched. See <code><a href="/docs/linux/man/1-ftp/">ftp</a>(1)</code> for a description of this file&#8217;s format.</dd>
-<dt>
-</dt><dd> 5. Finally, the user will be prompted if either the username or password remains undefined. </dd>
+<dd> 1. If -n is given on the command line, the user will always be prompted for both, even if they are also given on the command line.</dd>
+<dd> 2. The command line will be parsed</dd>
+<dd> 3. If the environmental variables REXEC_USER or REXEC_PASS are defined, they will define the username or password.</dd>
+<dd> 4. The $HOME/.netrc file will be searched. See <code><a href="/docs/linux/man/1-ftp/">ftp</a>(1)</code> for a description of this file&#8217;s format.</dd>
+<dd> 5. Finally, the user will be prompted if either the username or password remains undefined. </dd>
 </dl>
 <h2>SECURITY</h2>
 <p> Users of this command should be aware that <code><a href="/docs/linux/man/3-rexec/">rexec</a>(3)</code> transmits their password to the remote host clear text, not encrypted. If the network is not secure to the remote host, the password can be comprimised. </p>

@@ -34,7 +34,7 @@ description: "xcb_colormap_notify_event_t – the colormap for some window chang
 <dt><i>_new</i></dt>
 <dd>NOT YET DOCUMENTED.</dd>
 <dt><i>state</i></dt>
-<dd></dd></dl>
+</dl>
 <h2>Description</h2>
 <h2>See Also</h2>
 <p><code>xcb_generic_event_t</code>(3), <code><a href="/docs/linux/man/3-xcb_free_colormap/">xcb_free_colormap</a></code>(3)</p>

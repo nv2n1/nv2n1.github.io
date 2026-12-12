@@ -36,13 +36,11 @@ description: "qpdfview – tabbed document viewer"
 <h2>CONFIGURATION FILES</h2>
 <p> qpdfview uses configuration files usually located at</p>
 <dl>
-<dt>
-</dt><dd> &quot;~/.config/qpdfview&quot;</dd></dl>
+<dd> &quot;~/.config/qpdfview&quot;</dd></dl>
 <p> with the majority of settings contained in &quot;qpdfview.conf&quot;. </p>
 <p> Persitent state like per-file settings, bookmarks and tabs is stored in an SQLite database usually located at</p>
 <dl>
-<dt>
-</dt><dd> &quot;~/.local/share/data/qpdfview/qpdfview&quot;.</dd></dl>
+<dd> &quot;~/.local/share/data/qpdfview/qpdfview&quot;.</dd></dl>
 <p> The icon theme used by Qt can be changed by setting the key &quot;iconTheme&quot; in the section &quot;mainWindow&quot;. The application-wide Qt style sheet can be changed by setting the key &quot;styleSheet&quot; in the section &quot;mainWindow&quot;. </p>
 <p> The tile size in pixels used for tiled rendering can be adjusted by setting the key &quot;tileSize&quot; in the section &quot;pageItem&quot;. The default value is 1024 pixels. </p>
 <p> The minimum resp. maximum scale factor can be modified by changing the keys &quot;minimumScaleFactor&quot; resp. &quot;maximumScaleFactor&quot; in the section &quot;documentView&quot;. The default values are 0.1 resp. 10.0. </p>
@@ -50,75 +48,59 @@ description: "qpdfview – tabbed document viewer"
 <p> The maximum number of per-file settings can be modified by changing the key &quot;perFileSettingsLimit&quot; in the section &quot;mainWindow&quot;. The default value is 1000.</p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd> The command</dd></dl>
+<dd> The command</dd></dl>
 <p> <code>qpdfview foo.pdf#3 bar.pdf</code></p>
 <dl>
-<dt>
-</dt><dd> opens &quot;foo.pdf&quot; in the first tab displaying the third page of the document and &quot;bar.pdf&quot; in the second tab displaying the beginning of the document. </dd>
+<dd> opens &quot;foo.pdf&quot; in the first tab displaying the third page of the document and &quot;bar.pdf&quot; in the second tab displaying the beginning of the document. </dd>
 <p> The command</dl>
-<p> <code>qpdfview &#8211;quiet foobar/*</code></p>
+<p> <code>qpdfview --quiet foobar/*</code></p>
 <dl>
-<dt>
-</dt><dd> opens all files that can be opened in the directory &quot;foobar&quot;, suppressing warning messages for files that cannot be opened. </dd>
+<dd> opens all files that can be opened in the directory &quot;foobar&quot;, suppressing warning messages for files that cannot be opened. </dd>
 <p> The command</dl>
-<p> <code>qpdfview &#8211;search foo bar.pdf</code></p>
+<p> <code>qpdfview --search foo bar.pdf</code></p>
 <dl>
-<dt>
-</dt><dd> opens &quot;bar.pdf&quot; in the first tab and starts a search for &quot;foo&quot;. </dd>
+<dd> opens &quot;bar.pdf&quot; in the first tab and starts a search for &quot;foo&quot;. </dd>
 <p> Subsequent execution of the commands</dl>
-<p> <code>qpdfview &#8211;unique foo.pdf bar.pdf</code></p>
+<p> <code>qpdfview --unique foo.pdf bar.pdf</code></p>
 <dl>
-<dt>
-</dt><dd> and</dd></dl>
-<p> <code>qpdfview &#8211;unique foo.pdf#5</code></p>
+<dd> and</dd></dl>
+<p> <code>qpdfview --unique foo.pdf#5</code></p>
 <dl>
-<dt>
-</dt><dd> opens &quot;foo.pdf&quot; and &quot;bar.pdf&quot;, then reloads &quot;foo.pdf&quot; and displays its fifth page. </dd>
+<dd> opens &quot;foo.pdf&quot; and &quot;bar.pdf&quot;, then reloads &quot;foo.pdf&quot; and displays its fifth page. </dd>
 <p> Subsequent execution of the commands</dl>
-<p> <code>qpdfview &#8211;unique foo.pdf</code></p>
+<p> <code>qpdfview --unique foo.pdf</code></p>
 <dl>
-<dt>
-</dt><dd> and</dd></dl>
+<dd> and</dd></dl>
 <p> <code>qpdfview bar.pdf</code></p>
 <dl>
-<dt>
-</dt><dd> and</dd></dl>
-<p> <code>qpdfview &#8211;unique foo1.pdf bar1.pdf</code></p>
+<dd> and</dd></dl>
+<p> <code>qpdfview --unique foo1.pdf bar1.pdf</code></p>
 <dl>
-<dt>
-</dt><dd> opens &quot;foo.pdf&quot; in the first window, &quot;bar.pdf&quot; in a second window and then &quot;foo1.pdf&quot; and &quot;bar1.pdf&quot; in additional tabs in the first window. </dd>
+<dd> opens &quot;foo.pdf&quot; in the first window, &quot;bar.pdf&quot; in a second window and then &quot;foo1.pdf&quot; and &quot;bar1.pdf&quot; in additional tabs in the first window. </dd>
 <p> Subsequent execution of the commands</dl>
-<p> <code>qpdfview &#8211;unique &#8211;instance a foo1.pdf bar1.pdf</code></p>
+<p> <code>qpdfview --unique --instance a foo1.pdf bar1.pdf</code></p>
 <dl>
-<dt>
-</dt><dd> and</dd></dl>
-<p> <code>qpdfview &#8211;unique &#8211;instance b foo2.pdf bar2.pdf</code></p>
+<dd> and</dd></dl>
+<p> <code>qpdfview --unique --instance b foo2.pdf bar2.pdf</code></p>
 <dl>
-<dt>
-</dt><dd> and</dd></dl>
-<p> <code>qpdfview &#8211;unique foo3.pdf bar3.pdf</code></p>
+<dd> and</dd></dl>
+<p> <code>qpdfview --unique foo3.pdf bar3.pdf</code></p>
 <dl>
-<dt>
-</dt><dd> and</dd></dl>
-<p> <code>qpdfview &#8211;unique &#8211;instance a foo1.pdf#4 bar4.pdf</code></p>
+<dd> and</dd></dl>
+<p> <code>qpdfview --unique --instance a foo1.pdf#4 bar4.pdf</code></p>
 <dl>
-<dt>
-</dt><dd> opens &quot;foo1.pdf&quot; and &quot;bar1.pdf&quot; in the first window, &quot;foo2.pdf&quot; and &quot;bar2.pdf&quot; in the second window, &quot;foo3.pdf&quot; and &quot;bar3.pdf&quot; in the third window and then reloads &quot;foo1.pdf&quot; and displays its fourth page and opens &quot;bar4.pdf&quot; in an additional tab in the first window. </dd>
+<dd> opens &quot;foo1.pdf&quot; and &quot;bar1.pdf&quot; in the first window, &quot;foo2.pdf&quot; and &quot;bar2.pdf&quot; in the second window, &quot;foo3.pdf&quot; and &quot;bar3.pdf&quot; in the third window and then reloads &quot;foo1.pdf&quot; and displays its fourth page and opens &quot;bar4.pdf&quot; in an additional tab in the first window. </dd>
 <p> Subsequent execution of the commands</dl>
-<p> <code>qpdfview &#8211;unique &#8211;instance a foo.pdf bar.pdf</code></p>
+<p> <code>qpdfview --unique --instance a foo.pdf bar.pdf</code></p>
 <dl>
-<dt>
-</dt><dd> and</dd></dl>
-<p> <code>qpdfview &#8211;unique &#8211;instance a &#8211;search foobar</code></p>
+<dd> and</dd></dl>
+<p> <code>qpdfview --unique --instance a --search foobar</code></p>
 <dl>
-<dt>
-</dt><dd> opens &quot;foo.pdf&quot; and &quot;bar.pdf&quot; in a window and then starts a search for the term &quot;foobar&quot; in the document in the active tab (which is the last opened &quot;bar.pdf&quot;). </dd>
+<dd> opens &quot;foo.pdf&quot; and &quot;bar.pdf&quot; in a window and then starts a search for the term &quot;foobar&quot; in the document in the active tab (which is the last opened &quot;bar.pdf&quot;). </dd>
 <p> The command</dl>
-<p> <code>qpdfview &#8211;unique foobar.pdf#src:foobar.tex:42:0</code></p>
+<p> <code>qpdfview --unique foobar.pdf#src:foobar.tex:42:0</code></p>
 <dl>
-<dt>
-</dt><dd> opens or refreshes &quot;foobar.pdf&quot; jumping to and highlighting the position that corresponds to line 42 of the source file &quot;foobar.tex&quot;. </dd>
+<dd> opens or refreshes &quot;foobar.pdf&quot; jumping to and highlighting the position that corresponds to line 42 of the source file &quot;foobar.tex&quot;. </dd>
 <p> The lines</dl>
 <p> <code>[documentView]</code></p>
 <dl>
@@ -131,11 +113,9 @@ description: "qpdfview – tabbed document viewer"
 </dl>
 <p> <code>styleSheet=QTabBar::tab { max-width: 150px; }</code></p>
 <dl>
-<dt>
-</dt><dd> will configure the auto-refresh timeout to 1250 milliseconds and the change the maximum tab width to 150 pixel. </dd>
+<dd> will configure the auto-refresh timeout to 1250 milliseconds and the change the maximum tab width to 150 pixel. </dd>
 </dl>
 <h2>BUGS</h2>
 <p> If you find a bug, please report it at</p>
 <dl>
-<dt>
-</dt><dd> &quot;<a rel="nofollow" href="https://launchpad.net/qpdfview">https://launchpad.net/qpdfview</a>&quot;.</dd></dl>
+<dd> &quot;<a rel="nofollow" href="https://launchpad.net/qpdfview">https://launchpad.net/qpdfview</a>&quot;.</dd></dl>

@@ -10,15 +10,14 @@ description: "cdrdao – reads and writes CDs in disc-at-once mode"
 
 <p> cdrdao &#8211; reads and writes CDs in disc-at-once mode </p>
 <h2>SYNOPSIS</h2>
-<p> <code>cdrdao</code> {<code>show-toc|toc-info|toc-size|read-toc|read-cd|read-cddb|show-data|read-test|disk-info|discid|msinfo|drive-info|unlock|scanbus|simulate|write|copy|blank</code>} [<code>&#8211;device</code> <i>device</i>] [<code>&#8211;source-device</code> <i>device</i>] [<code>&#8211;driver</code> <i>driver-id</i>] [<code>&#8211;source-driver</code> <i>driver-id</i>] [<code>&#8211;simulate</code>] [<code>&#8211;speed</code> <i>writing-speed</i>] [<code>&#8211;blank-mode</code> <i>mode]</i> [<code>&#8211;datafile</code> <i>file</i>] [<code>&#8211;read-raw</code>] [<code>&#8211;read-subchan</code> [<code>&#8211;no-mode2-mixed</code>] <i>mode</i>] [<code>&#8211;tao-source</code>] [<code>&#8211;tao-source-adjust</code> <i>link-blocks</i>] [<code>&#8211;fast-toc</code>] [<code>&#8211;buffers</code> <i>buffer-count</i>] [<code>&#8211;multi</code>] [<code>&#8211;overburn</code>] [<code>&#8211;eject</code>] [<code>&#8211;swap</code>] [<code>&#8211;session</code>] [<code>&#8211;force</code>] [<code>&#8211;reload</code>] [<code>&#8211;keepimage</code>] [<code>&#8211;on-the-fly</code>] [<code>&#8211;paranoia-mode</code> <i>mode</i>] [<code>&#8211;with-cddb</code>] [<code>&#8211;cddb-servers</code> <i>server-list</i>] [<code>&#8211;cddb-timeout</code> <i>timeout</i>] [<code>&#8211;cddb-directory</code> <i>directory</i>] [<code>&#8211;tmpdir</code> <i>directory</i>] [<code>&#8211;keep</code>] [<code>&#8211;save</code>] [<code>-n</code>] [<code>-v</code> <i>verbose-level</i>] toc-file</p>
+<p> <code>cdrdao</code> {<code>show-toc|toc-info|toc-size|read-toc|read-cd|read-cddb|show-data|read-test|disk-info|discid|msinfo|drive-info|unlock|scanbus|simulate|write|copy|blank</code>} [<code>--device</code> <i>device</i>] [<code>--source-device</code> <i>device</i>] [<code>--driver</code> <i>driver-id</i>] [<code>--source-driver</code> <i>driver-id</i>] [<code>--simulate</code>] [<code>--speed</code> <i>writing-speed</i>] [<code>--blank-mode</code> <i>mode]</i> [<code>--datafile</code> <i>file</i>] [<code>--read-raw</code>] [<code>--read-subchan</code> [<code>--no-mode2-mixed</code>] <i>mode</i>] [<code>--tao-source</code>] [<code>--tao-source-adjust</code> <i>link-blocks</i>] [<code>--fast-toc</code>] [<code>--buffers</code> <i>buffer-count</i>] [<code>--multi</code>] [<code>--overburn</code>] [<code>--eject</code>] [<code>--swap</code>] [<code>--session</code>] [<code>--force</code>] [<code>--reload</code>] [<code>--keepimage</code>] [<code>--on-the-fly</code>] [<code>--paranoia-mode</code> <i>mode</i>] [<code>--with-cddb</code>] [<code>--cddb-servers</code> <i>server-list</i>] [<code>--cddb-timeout</code> <i>timeout</i>] [<code>--cddb-directory</code> <i>directory</i>] [<code>--tmpdir</code> <i>directory</i>] [<code>--keep</code>] [<code>--save</code>] [<code>-n</code>] [<code>-v</code> <i>verbose-level</i>] toc-file</p>
 <h2>DESCRIPTION</h2>
 <p> <i>cdrdao</i> creates audio and data CD-Rs in disk-at-once (DAO) mode driven by a description file called <i>toc-file.</i> In DAO mode it is possible to create non standard track pre-gaps that have other lengths than 2 seconds and contain nonzero audio data. This is for example useful to divide live recordings into tracks where 2 second gaps would be kind of irritating. </p>
 <p> Instead of a <i>toc-file</i> a cue file (used by a famous DOS/Windows mastering tool) may be used. See the CUE FILES section for more details. </p>
 <h2>COMMANDS</h2>
 <dl>
 <dt>The first argument must be one of the following commands:</dt>
-<dd>
-</dd><dt><code>show-toc</code></dt>
+<dt><code>show-toc</code></dt>
 <dd> Print out a summary about what will be written to the CD-R.</dd>
 <dt><code>toc-info</code></dt>
 <dd> Prints out short toc-file summary.</dd>
@@ -26,9 +25,9 @@ description: "cdrdao – reads and writes CDs in disc-at-once mode"
 <dd> Prints total number of blocks for toc.</dd>
 <dt><code>read-toc</code></dt>
 <dd> Analyze each track of the inserted CD and create a <i>toc-file</i> that can be used to make a more or less exact copy of the CD. This command does not read out the audio or data tracks, use <code>read-cd</code> for this purpose. </dd>
-<p> You can specify a filename for the data file via the <code>&#8211;datafile</code> option.</p>
+<p> You can specify a filename for the data file via the <code>--datafile</code> option.</p>
 <dt><code>read-cd</code></dt>
-<dd> Copies all tracks of the inserted CD to an image file and creates a corresponding <i>toc-file.</i> The name of the image file defaults to &quot;data.bin&quot; if no <code>&#8211;datafile</code> option is given.</dd>
+<dd> Copies all tracks of the inserted CD to an image file and creates a corresponding <i>toc-file.</i> The name of the image file defaults to &quot;data.bin&quot; if no <code>--datafile</code> option is given.</dd>
 <dt><code>read-cddb</code></dt>
 <dd> Tries to retrieve title and artist data from a CDDB server for the CD represented by the given toc-file. The retrieved data is added as CD-TEXT data for language 0 to the toc-file. Existing CD-TEXT data for language 0 will be overwritten.</dd>
 <dt><code>show-data</code></dt>
@@ -46,77 +45,77 @@ description: "cdrdao – reads and writes CDs in disc-at-once mode"
 <dt><code>unlock</code></dt>
 <dd> Tries to unlock the recorder device after a failed write or simulation run. If you cannot eject the CD after a cdrdao run try this command.</dd>
 <dt><code>blank</code></dt>
-<dd> Blanks a CD-RW. The CD-RW is minimally blanked by default. Use option <code>&#8211;blank-mode</code> to select another blanking mode. Sometimes the blanking speed must be manually reduced for a successful blanking operation. Use option <code>&#8211;speed</code> to select another blanking speed.</dd>
+<dd> Blanks a CD-RW. The CD-RW is minimally blanked by default. Use option <code>--blank-mode</code> to select another blanking mode. Sometimes the blanking speed must be manually reduced for a successful blanking operation. Use option <code>--speed</code> to select another blanking speed.</dd>
 <dt><code>scanbus</code></dt>
 <dd> Scan for devices.</dd>
 <dt><code>simulate</code></dt>
-<dd> Like <code>write</code> but laser stays cold. It is a shortcut for <code>write &#8211;simulate.</code></dd>
+<dd> Like <code>write</code> but laser stays cold. It is a shortcut for <code>write --simulate.</code></dd>
 <dt><code>write</code></dt>
 <dd> Write the CD-R according to the specifications in the <i>toc-file.</i></dd>
 <dt><code>copy</code></dt>
-<dd> Performs all steps to copy a CD. The device containing the source CD must be specified with option <code>&#8211;source-device</code> and the recorder device with option <code>&#8211;device.</code> If only a single device is available the option <code>&#8211;source-device</code> must be omitted and cdrdao will prompt to insert the CD-R after an image of the source CD was created. </dd>
-<p> The image file with name &quot;cddata&lt;pid&gt;.bin&quot; will be created in the current working directory if no <code>&#8211;datafile</code> option is given. The created image will be removed after it has been written. </p>
-<p> If option <code>&#8211;on-the-fly</code> is given no image file is created and the data will be directly piped from the reading device to the CD recorder. </p>
+<dd> Performs all steps to copy a CD. The device containing the source CD must be specified with option <code>--source-device</code> and the recorder device with option <code>--device.</code> If only a single device is available the option <code>--source-device</code> must be omitted and cdrdao will prompt to insert the CD-R after an image of the source CD was created. </dd>
+<p> The image file with name &quot;cddata&lt;pid&gt;.bin&quot; will be created in the current working directory if no <code>--datafile</code> option is given. The created image will be removed after it has been written. </p>
+<p> If option <code>--on-the-fly</code> is given no image file is created and the data will be directly piped from the reading device to the CD recorder. </p>
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;device</code><i> [prot:]bus,id,lun</i></dt>
+<dt><code>--device</code><i> [prot:]bus,id,lun</i></dt>
 <dd> Sets the SCSI address of the CD-recorder in form of a bus/id/lun triple, e.g. &#8216;0,2,0&#8217; for the logical unit 0 of SCSI device with ID 2 on bus 0. ATAPI devices can be specified by using the prefix &#8216;ATAPI:&#8217;, e.g. &#8216;ATAPI:0,0,0&#8217;. On some systems a device node may be specified directly, e.g. &#8216;/dev/sg0&#8217; on Linux systems. Linux 2.6 users may also try the newer ATAPI interface with the &#8216;ATA:&#8217; prefix.</dd>
-<dt><code>&#8211;source-device</code><i> [prot:]bus,id,lun</i></dt>
+<dt><code>--source-device</code><i> [prot:]bus,id,lun</i></dt>
 <dd> Like above but used for the <code>copy</code> command to specify the source device.</dd>
-<dt><code>&#8211;driver</code><i> driver-id:option-flags</i></dt>
+<dt><code>--driver</code><i> driver-id:option-flags</i></dt>
 <dd> Force usage of specified driver instead of the automatically determined driver. Available driver IDs:<br/>
  cdd2600, plextor, plextor-scan, generic-mmc, generic-mmc-raw, ricoh-mp6200, yamaha-cdr10x, teac-cdr55, sony-cdu920, sony-cdu948, taiyo-yuden, toshiba.<br/>
  Specifying an illegal driver ID will give a list of available drivers. Option flags may be used to modify the behavior of some drivers. See <code>README</code> for details.</dd>
-<dt><code>&#8211;source-driver</code><i> driver-id:option-flags</i></dt>
-<dd> Like above but used for the device specified with option <code>&#8211;source-device.</code></dd>
-<dt><code>&#8211;speed</code><i> value</i></dt>
+<dt><code>--source-driver</code><i> driver-id:option-flags</i></dt>
+<dd> Like above but used for the device specified with option <code>--source-device.</code></dd>
+<dt><code>--speed</code><i> value</i></dt>
 <dd> Set the writing speed to <i>value.</i> Default is the highest possible speed.</dd>
-<dt><code>&#8211;blank-mode</code><i> mode</i></dt>
+<dt><code>--blank-mode</code><i> mode</i></dt>
 <dd> Sets the blanking mode. Available modes are <code>full</code> and <code>minimal.</code> Please consider that the data of minimally blanked disks may be easily recovered. Use the <code>full</code> blanking mode for completely erasing all data. The default blanking mode is <code>minimal.</code></dd>
-<dt><code>&#8211;datafile</code><i> file</i></dt>
+<dt><code>--datafile</code><i> file</i></dt>
 <dd> Used for <code>read-toc, read-cd</code> and <code>copy.</code> Set the default data file placed in the toc-file by <code>read-toc.</code> Use &quot;-&quot; to indicate STDIN. For commands <code>read-cd</code> and <code>copy</code> it specifies the name of the created image file.</dd>
-<dt><code>&#8211;read-raw</code></dt>
+<dt><code>--read-raw</code></dt>
 <dd> Only used for commands <code>read-cd</code> and <code>read-toc.</code> All data sectors will be written as 2352 byte blocks including the sector header and L-EC data to the image file. The track mode will be set to MODE1_RAW or MODE2_RAW in the created <i>toc-file.</i></dd>
-<dt><code>&#8211;read-subchan</code><i> mode</i></dt>
+<dt><code>--read-subchan</code><i> mode</i></dt>
 <dd> Used by commands <code>read-cd,</code> <code>read-toc</code> and <code>copy.</code> Specifies the type of sub-channel data that is extracted from the source CD and written to the track image or copied to the destination CD. Mode may be <code>rw</code> for reading packed R-W sub-channel data (de-interleaved and error corrected) and <code>rw_raw</code> for reading raw R-W sub-channel data (not de-interleaved, not error corrected, L-EC data included in the track image). If this option is not specified no sub-channel data will be extracted.</dd>
-<dt><code>&#8211;no-mode2-mixed</code></dt>
+<dt><code>--no-mode2-mixed</code></dt>
 <dd> Only used for commands <code>read-cd</code> and <code>read-toc.</code> If we have MODE2_FORM1 or MODE2_FORM2, don&#8217;t extract it as MODE2_FORM_MIX. <i>toc-file.</i></dd>
-<dt><code>&#8211;tao-source</code></dt>
+<dt><code>--tao-source</code></dt>
 <dd> This option indicates to the commands <i>read-toc</i> and <i>read-cd</i> that the source CD was written in TAO mode. It will be assumed that the pre-gap length between all tracks (except between two audio tracks) is the standard 150 blocks plus the number of link blocks (usually 2). The number of link blocks can be controlled with option <i>&#8211;tao-source-adjust.</i> </dd>
 <p> Use this option only if <i>read-toc</i> or <i>read-cd</i> give error messages in the transition areas between two tracks. If you use this option with pressed CDs or CDs written in DAO mode you will get wrong results.</p>
-<dt><code>&#8211;tao-source-adjust</code><i> link-blocks</i></dt>
+<dt><code>--tao-source-adjust</code><i> link-blocks</i></dt>
 <dd> Specifies the number of link blocks for tracks written in TAO mode. This option has only an effect if option <i>&#8211;tao-source</i> is given.</dd>
-<dt><code>&#8211;fast-toc</code></dt>
+<dt><code>--fast-toc</code></dt>
 <dd> Only used for command <code>read-toc.</code> This option suppresses the pre-gap length and index mark extraction which speeds up the read-toc process. Standard 2 second pre-gaps (but no silence!) will be placed into the toc-file. The resulting CD will sound like the source CD. Only the CD player&#8217;s display will behave slightly different in the transition area between two tracks. </dd>
 <p> This option might help, too, if read-toc fails with your drive otherwise. </p>
-<dt><code>&#8211;buffers</code><i> buffer-count</i></dt>
+<dt><code>--buffers</code><i> buffer-count</i></dt>
 <dd> Specifies the number of buffers that are allocated to avoid buffer under runs. The minimal buffer count is fixed to 10, default is 32 except on FreeBSD systems, on which default is 20. Each buffer holds 1 second of audio data so that dividing <i>buffer-count</i> by the writing speed gives the maximum time for which reading of audio data may be stalled.</dd>
-<dt><code>&#8211;multi</code></dt>
+<dt><code>--multi</code></dt>
 <dd> If this option is given the session will not be closed after the audio data is successfully written. It is possible to append another session on such disks, e.g. to create a CD-EXTRA.</dd>
-<dt><code>&#8211;overburn</code></dt>
+<dt><code>--overburn</code></dt>
 <dd> By default cdrdao will not allow one to write more data on a medium than specified by the current medium. This option allows one to ignore this condition.</dd>
-<dt><code>&#8211;eject</code></dt>
+<dt><code>--eject</code></dt>
 <dd> Eject the CD-R after writing or write simulation.</dd>
-<dt><code>&#8211;swap</code></dt>
+<dt><code>--swap</code></dt>
 <dd> Swap the byte order of all samples that are send to the CD-recorder.</dd>
-<dt><code>&#8211;session</code><i> session-nr</i></dt>
+<dt><code>--session</code><i> session-nr</i></dt>
 <dd> Used for <code>read-toc</code> and <code>read-cd</code> to specify the session which should be processed on multi session CDs.</dd>
-<dt><code>&#8211;reload</code></dt>
+<dt><code>--reload</code></dt>
 <dd> Indicates that the tray may be opened before writing without prompting the user to reset the disk status after a simulation run.</dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd> Forces the execution of an operation that otherwise would not be performed.</dd>
-<dt><code>&#8211;paranoia-mode</code><i> mode</i></dt>
+<dt><code>--paranoia-mode</code><i> mode</i></dt>
 <dd> Sets the correction mode for digital audio extraction. 0: No checking, data is copied directly from the drive. 1: Perform overlapped reading to avoid jitter. 2: Like 1 but with additional checks of the read audio data. 3: Like 2 but with additional scratch detection and repair. </dd>
 <p> The extraction speed reduces from 0 to 3. </p>
 <p> Default is the full paranoia mode (3).</p>
-<dt><code>&#8211;keepimage</code></dt>
+<dt><code>--keepimage</code></dt>
 <dd> If a CD is copied with command <i>copy</i> this option will cause that the created image is not removed after the copy process has finished.</dd>
-<dt><code>&#8211;on-the-fly</code></dt>
+<dt><code>--on-the-fly</code></dt>
 <dd> Perform CD copy on the fly without creating an image file.</dd>
-<dt><code>&#8211;with-cddb</code></dt>
+<dt><code>--with-cddb</code></dt>
 <dd> Enables the automatic fetching of CDDB data for use as CD-TEXT data for commands <i>copy,</i> <i>read-toc</i> and <i>read-cd.</i></dd>
-<dt><code>&#8211;cddb-servers</code><i> server-list</i></dt>
+<dt><code>--cddb-servers</code><i> server-list</i></dt>
 <dd> Sets space or &#8216;,&#8217; separated list of CDDB servers used for command <i>read-cddb</i> or for commands where the <i>&#8211;with-cddb</i> option is active. A server entry may have the following forms:</dd>
 <dt>&lt;server&gt;</dt>
 <dd> Connect to &lt;server&gt;, default cddbp port (888), use cddbp protocol.</dd>
@@ -133,15 +132,15 @@ description: "cdrdao – reads and writes CDs in disc-at-once mode"
 <p> The &lt;cgi-bin-path&gt; is usually &quot;/~cddb/cddb.cgi&quot;. </p>
 <p> All servers of the server list will be tried in the given order until a successful connection can be established. For http proxy servers the first successful connected http proxy server will be used independent of the ability to connect to the target http server. </p>
 <p> Example: freedb.freedb.org:/~cddb/cddb.cgi</p>
-<dt><code>&#8211;cddb-timeout</code><i> timeout</i></dt>
+<dt><code>--cddb-timeout</code><i> timeout</i></dt>
 <dd> Sets the timeout in seconds used for connections to CDDB servers.</dd>
-<dt><code>&#8211;cddb-directory</code><i> directory</i></dt>
+<dt><code>--cddb-directory</code><i> directory</i></dt>
 <dd> Specifies the local CDDB database directory where fetched CDDB records will be stored. If this option is not given a fetched CDDB record will not be stored locally.</dd>
-<dt><code>&#8211;tmpdir</code><i> directory</i></dt>
+<dt><code>--tmpdir</code><i> directory</i></dt>
 <dd> Specifies the directory in which to store temporary data files created from decoding MP3 and Ogg Vorbis files. By default, &quot;/tmp&quot; is used.</dd>
-<dt><code>&#8211;keep</code></dt>
+<dt><code>--keep</code></dt>
 <dd> Upon exit from cdrdao, do not delete temporary WAV files created from MP3 and Ogg Vorbis files.</dd>
-<dt><code>&#8211;save</code></dt>
+<dt><code>--save</code></dt>
 <dd> Saves some of the current options to the settings file &quot;$HOME/.cdrdao&quot; and exit. See section &#8216;SETTINGS&#8217; for more details.</dd>
 <dt><code>-n</code></dt>
 <dd> Suppresses the 10 second pause before writing or simulating.</dd>
@@ -188,7 +187,7 @@ description: "cdrdao – reads and writes CDs in disc-at-once mode"
 <p> An optional CD-TEXT block that defines the CD-TEXT data for this track may follow. See the CD-TEXT section below for the syntax of the CD-TEXT block contents.</p>
 <dl>
 <dt>CD_TEXT { &#8230; }</dt>
-<dd></dd></dl>
+</dl>
 <p> At least one of the following statements must appear to specify the data for the current track. Lengths and start positions may be expressed in samples (1/44100 seconds) for audio tracks or in bytes for data tracks. It is also possible to give the length in blocks with the MSF format &#8216;MM:SS:FF&#8217; specifying minutes, seconds and frames (0 &lt;= &#8216;FF&#8217; &lt; 75) . A frame equals one block. </p>
 <p> If more than one statement is used the track will be composed by concatenating the data in the specified order.</p>
 <dl>
@@ -210,11 +209,11 @@ description: "cdrdao – reads and writes CDs in disc-at-once mode"
 <p> If no START statement is given the track will not have a pre-gap.</p>
 <dt>PREGAP MM:SS:FF</dt>
 <dd> This is an alternate way to specify a pre-gap with zero audio data. It may appear before the first SILENCE, ZERO or FILE statement. Either PREGAP or START can be used within a track specification. It is equivalent to the sequence </dd>
-<p>&nbsp;<wbr>&nbsp;SILENCE MM:SS:FF </p>
-<p>&nbsp;<wbr>&nbsp;START<br/>
+<p>&nbsp;&nbsp;SILENCE MM:SS:FF </p>
+<p>&nbsp;&nbsp;START<br/>
  for audio tracks or </p>
-<p>&nbsp;<wbr>&nbsp;ZERO MM:SS:FF </p>
-<p>&nbsp;<wbr>&nbsp;START<br/>
+<p>&nbsp;&nbsp;ZERO MM:SS:FF </p>
+<p>&nbsp;&nbsp;START<br/>
  for data tracks.</dl>
 <p> Nothing prevents mixing &#8216;DATAFILE&#8217;/&#8217;ZERO&#8217; and &#8216;AUDIOFILE&#8217;/&#8217;SILENCE&#8217; statements within the same track. The results, however, are undefined. </p>
 <p> The end of a track specification may contain zero or more index increment statements:</p>

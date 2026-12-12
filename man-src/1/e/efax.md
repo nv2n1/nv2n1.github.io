@@ -29,50 +29,48 @@ description: "efax – send/receive faxes with Class 1, 2 or 2.0 fax modem"
 <dt><code>-h </code><i>hdr</i></dt>
 <dd> put string `hdr&#8217; at the top of each page. The first %d in `hdr&#8217; is replaced by the page number and the second, if any, is replaced by the number of pages being sent. </dd>
 <dt><code>-i </code><i>str</i></dt>
-<dd>
-</dd><dt><code>-j </code><i>str</i></dt>
-<dd>
-</dd><dt><code>-k </code><i>str</i></dt>
+<dt><code>-j </code><i>str</i></dt>
+<dt><code>-k </code><i>str</i></dt>
 <dd> send the command <code>AT</code><i>str</i> to the modem to initialize it. -i commands are sent before the modem is put into fax mode, -j commands after the modem is in fax mode, and -k commands just before efax exits. The only default is a hang-up (ATH) command that is sent before exiting only if no other -k options are given. Multiple options may be used. </dd>
 <dt><code>-l </code><i>id</i></dt>
 <dd> set the local identification string to <i>id</i>. <i>id</i> should be the local telephone number in international format (for example &quot;+1 800 555 1212&quot;). This is passed to the remote fax machine. Some fax machines may not accept characters other than numbers, space, and &#8216;+&#8217;. </dd>
 <dt><code>-o </code><i>opt</i></dt>
 <dd> use option <i>opt</i> to accommodate a non-standard fax modem protocol. See the MODEM REQUIREMENTS section below for more details. The <i>opt</i>ions are: </dd>
 <dt><code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0</code></dt>
+&nbsp;&nbsp;&nbsp;&nbsp;0</code></dt>
 <dd> Force use of Class 2.0 fax modem commands. The modem must support Class 2.0. </dd>
 <dt><code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>2</code></dt>
+&nbsp;&nbsp;&nbsp;&nbsp;2</code></dt>
 <dd> Force use of Class 2 fax modem commands. The modem must support Class 2. </dd>
 <dt><code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr></code></dt>
+&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;</code></dt>
 <dd> Force use of Class 1 fax modem commands. The modem must support Class 1. By default efax queries the modem and uses the first of the three above classes which is supported by the modem. </dd>
 <dt><code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>a</code></dt>
+&nbsp;&nbsp;&nbsp;&nbsp;a</code></dt>
 <dd> use software adaptive answer method. If the first attempt to answer the call does not result in a data connection within 8 seconds the phone is hung up temporarily and answered again in fax mode (see &quot;Accepting both fax and data calls&quot; below). </dd>
 <dt><code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>e&nbsp;<wbr></code></dt>
+&nbsp;&nbsp;&nbsp;&nbsp;e&nbsp;</code></dt>
 <dd> ignore errors in modem initialization commands. </dd>
 <dt><code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>f</code></dt>
+&nbsp;&nbsp;&nbsp;&nbsp;f</code></dt>
 <dd> use &quot;virtual flow control&quot;. efax tries to estimate the number of bytes in the modem&#8217;s transmit buffer and pauses as necessary to avoid filling it. The modem&#8217;s buffer is assumed to hold at least 96 bytes. This feature does not work properly with Class 2 modems that add redundant padding to scan lines. Use this option only if you have problems configuring flow control. </dd>
 <dt><code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>h&nbsp;<wbr></code></dt>
+&nbsp;&nbsp;&nbsp;&nbsp;h&nbsp;</code></dt>
 <dd> use hardware (RTS/CTS) in addition to software (XON/XOFF) flow control. Many modems will stop responding if this option is used. See the section `Resolving Problems&#8217; before using this option. </dd>
 <dt><code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>l</code></dt>
+&nbsp;&nbsp;&nbsp;&nbsp;l</code></dt>
 <dd> halve the time between testing lock files when waiting for other programs to complete. By default this is 8 seconds. For example -olll sets the interval to 1 second. </dd>
 <dt><code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>n</code></dt>
+&nbsp;&nbsp;&nbsp;&nbsp;n</code></dt>
 <dd> ignore requests for pages to be retransmitted. Use this option if you don&#8217;t care about the quality of the received fax or if the receiving machine is too fussy. Otherwise each page may be retransmitted up to 3 times. </dd>
 <dt><code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>r</code></dt>
+&nbsp;&nbsp;&nbsp;&nbsp;r</code></dt>
 <dd> do not reverse bit order during data reception for Class 2 modems. Only Multitech modems require this option. Not normally required since efax detects these modems. </dd>
 <dt><code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>x</code></dt>
+&nbsp;&nbsp;&nbsp;&nbsp;x</code></dt>
 <dd> send XON (DC1) instead of DC2 to start data reception. Applies to a very few Class 2 modems only. </dd>
 <dt><code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>z</code></dt>
+&nbsp;&nbsp;&nbsp;&nbsp;z</code></dt>
 <dd> delay an additional 100 milliseconds before each modem initialization or reset command. The initial delay is 100 ms. For example, -ozzz produces a 400 ms delay. Use with modems that get confused when commands arrive too quickly. </dd>
 <dt><code>-q </code><i>n</i></dt>
 <dd> ask for retransmission of pages received with more than <i>n</i> errors. Default is 10. </dd>
@@ -85,23 +83,21 @@ description: "efax – send/receive faxes with Class 1, 2 or 2.0 fax modem"
 <dt><code>-v </code><i>strng</i></dt>
 <dd> select types of messages to be printed. Each <i>lower-case</i> letter in <i>strng</i> enables one type of message: </dd>
 <dl>
-<dt>
-</dt><dd> <code>e &#8211; </code> errors<br/>
- <code>w &#8211; </code> warnings<br/>
- <code>i &#8211; </code> session progress information<br/>
- <code>n &#8211; </code> capability negotiation information<br/>
- <code>c &#8211; </code> modem (AT) commands and responses<br/>
- <code>h &#8211; </code> HDLC frame data (Class 1 only)<br/>
- <code>m &#8211; </code> modem output<br/>
- <code>a &#8211; </code> program arguments<br/>
- <code>r &#8211;</code> reception error details<br/>
- <code>t &#8211;</code> transmission details<br/>
- <code>f &#8211;</code> image file details<br/>
- <code>x &#8211;</code> lock file processing </dd>
+<dd> <code>e -- </code> errors<br/>
+ <code>w -- </code> warnings<br/>
+ <code>i -- </code> session progress information<br/>
+ <code>n -- </code> capability negotiation information<br/>
+ <code>c -- </code> modem (AT) commands and responses<br/>
+ <code>h -- </code> HDLC frame data (Class 1 only)<br/>
+ <code>m -- </code> modem output<br/>
+ <code>a -- </code> program arguments<br/>
+ <code>r --</code> reception error details<br/>
+ <code>t --</code> transmission details<br/>
+ <code>f --</code> image file details<br/>
+ <code>x --</code> lock file processing </dd>
 </dl>
 <dl>
-<dt>
-</dt><dd> Up to two -v options may be used. The first is for messages printed to the standard error and the second is for messages to the standard output. The default is &quot;ewin&quot; to the standard error only.</dd></dl>
+<dd> Up to two -v options may be used. The first is for messages printed to the standard error and the second is for messages to the standard output. The default is &quot;ewin&quot; to the standard error only.</dd></dl>
 <dt><code>-w</code></dt>
 <dd> wait for an OK or CONNECT prompt instead of issuing an answer (<code>ATA</code>) command to receive a fax. Use this option when the modem is set to auto-answer (using S0=<i>n</i>) or if another program has already answered the call. </dd>
 <dt><code>-x </code><i>lkf</i></dt>
@@ -214,16 +210,14 @@ description: "efax – send/receive faxes with Class 1, 2 or 2.0 fax modem"
 <p> <code>Creating fax (G3) files</code> </p>
 <p> The efix program can be used to convert text files to TIFF-G3 format. For example, the following command will convert the text file <code>letter</code> to the files <code>letter.001</code>, <code>letter.002</code>, etc,: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 efix -nletter.%03d letter
 </pre>
 </dd></dl>
 <p> Ghostscript&#8217;s <code>tiffg3</code> driver can generate fax files in TIFF-G3 format from postscript files. For example, the command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <tt> gs -q -sDEVICE=tiffg3 -dNOPAUSE \
         -sOutputFile=letter.%03d letter.ps &lt;/dev/null</tt>
@@ -235,8 +229,7 @@ efix -nletter.%03d letter
 <p> <code>Printing fax files</code> </p>
 <p> You can use the efix program to print faxes on Postscript or HP-PCL (LaserJet) printers. For example, to print the received fax file <code>reply.001</code> on a Postscript printer use the command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 efix -ops reply.001 | lpr
 </pre>
@@ -244,8 +237,7 @@ efix -ops reply.001 | lpr
 <p> <code>Sending fax files</code> </p>
 <p> The following command will dial the number 222-2222 using tone dialing and send a two-page fax from the TIFF-G3 files letter.001 and letter.002 using the fax modem connected to device /dev/cua1. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 efax -d /dev/cua1 \
      -t T222-2222 letter.001 letter.002
@@ -255,8 +247,7 @@ efax -d /dev/cua1 \
 <p> You can use efax to answer the phone immediately and start fax reception. Use this mode if you need to answer calls manually to see if they are fax or voice. </p>
 <p> For example, the following command will make the fax modem on device <code>/dev/ttyS1</code> answer the phone and attempt to receive a fax. The received fax will be stored in the files <code>reply.001</code>, <code>reply.002</code>, and so on. The modem will identify itself as &quot;555 1212&quot; and receive faxes at high or low resolution (<i>vr</i>=1), at up to 14.4 kbps (<i>br</i>=5). </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 efax -d /dev/ttyS1 -l &quot;555 1212&quot; \
    -c 1,5 -r reply
@@ -265,8 +256,7 @@ efax -d /dev/ttyS1 -l &quot;555 1212&quot; \
 <p> <code>Automatic answer</code> </p>
 <p> The <code>-w</code> option makes efax wait for characters to become available from the modem (indicating an incoming call) before starting fax reception. Use the <code>-w</code> option and a <code>-i</code>S0=<i>n</i> option to answer the phone after <i>n</i> rings. The example below will make the modem answer incoming calls in fax mode on the fourth ring and save the received faxes using files names corresponding to the reception date and time. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 efax -d /dev/ttyb -w -iS0=4 2&gt;&amp;1 &gt;&gt; fax.log
 </pre>
@@ -284,8 +274,7 @@ efax -d /dev/ttyb -w -iS0=4 2&gt;&amp;1 &gt;&gt; fax.log
 <p> If the <code>-g</code> option is used then the option&#8217;s argument will be run as a shell command when an incoming data call is detected. Typically this command will exec <code><a href="/docs/linux/man/8-getty/">getty</a></code>(8). This program should expect to find the modem already off-hook and a lock file present so it should not try to hang up the line or create a lock file. Note that the modem should be set up to report the DCE-DTE (modem-computer, e.g. CONNECT 38400) speed, not the DCE-DCE (modem-modem, e.g. CONNECT 14400) speed. For many modems the initialization option -iW0 will set this. </p>
 <p> The following command will make efax answer incoming calls on <code>/dev/cua1</code> on the second ring. This device will be locked using two different lock files but these lock files will be removed while waiting for incoming calls (<code>-s</code>). If a data call is detected, the <code>getty</code> program will be run to initialize the terminal driver and start a <code><a href="/docs/linux/man/1-login/">login</a></code>(1) process. Received fax files will be stored using names like <code>Dec02-12.32.33.001</code>, in the <code>/usr/spool/fax/incoming</code> directory and the log file will be appended to <code>/usr/spool/fax/faxlog.cua1</code>. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 efax -d /dev/cua1  -j '+FAA=1' \
    -x /usr/spool/uucp/LCK..cua1 \
@@ -302,16 +291,14 @@ efax -d /dev/cua1  -j '+FAA=1' \
 <p> efax can answer all incoming calls if you place an entry for efax in <code>/etc/inittab</code> (for SysV-like systems) or <code>/etc/ttytab</code> (for BSD-like systems). The <code><a href="/docs/linux/man/8-init/">init</a></code>(8) process will run a new copy of efax when the system boots up and whenever the previous efax process terminates. The inittab or ttytab entry should invoke efax by running the <code>fax</code> script with an <code>answer</code> argument. </p>
 <p> For example, placing the following line in <code>/etc/inittab</code> (and running &quot;kill -1 1&quot;) will make init run the <code>fax</code> script with the argument <code>answer</code> every time previous process terminates and <code>init</code> is in runlevel 4 or 5. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 s1:45:respawn:/bin/sh /usr/bin/fax answer
 </pre>
 </dd></dl>
 <p> For BSD-like systems (e.g. SunOS), a line such as the following in <code>/etc/ttytab</code> will have the same effect: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ttya &quot;/usr/local/bin/fax answer&quot; unknown on
 </pre>
@@ -320,8 +307,7 @@ ttya &quot;/usr/local/bin/fax answer&quot; unknown on
 <p> If efax exec()&#8217;s getty properly but you get a garbled login prompt then there is probably a baud rate mismatch between the modem and the computer. First, check the efax log file to make sure the modem&#8217;s CONNECT response reported the serial port speed (e.g. 19200), <code>not</code> the modem-modem speed (e.g. 14400). Next, check the getty options and/or configuration files (e.g. /etc/gettydefs) for that particular baud rate. Then run getty manually with the same arguments and verify the port settings using &#8220;stty &lt;/dev/XXX&#8221;. Note that you&#8217;ll probably want to enable hardware flow control for data connections (-h for agetty, CRTSCTS for getty_ps). </p>
 <p> A few programs won&#8217;t work properly when efax is set up to answer calls because they don&#8217;t create lock files. You can put the shell script &#8220;wrapper&#8221; below around such programs to make them work properly. Change BIN and LOCKF to suit. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 #!/ bin / sh
 BIN = / bin / badprogram LOCKF = / var / spool / uucp / LCK..cua1 if[-f $LOCKF] then echo lock file $LOCKF exists exit 1 else printf "%10d $$ &gt;$LOCKF
@@ -340,8 +326,7 @@ BIN = / bin / badprogram LOCKF = / var / spool / uucp / LCK..cua1 if[-f $LOCKF] 
 <p> ln -s /usr/bin/fax /usr/bin/faxlpr </p>
 <p> (2) Edit /etc/printcap and add an entry such as: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 fax:lp=/dev/null:sd=/var/spool/fax:if=/usr/bin/faxlpr:
 </pre>
@@ -349,8 +334,7 @@ fax:lp=/dev/null:sd=/var/spool/fax:if=/usr/bin/faxlpr:
 <p> to define a printer called &quot;fax&quot;. Print files will be spooled to the /var/spool/fax (sd=) directory and then piped to the /usr/bin/faxlpr filter (if=). Error messages will appear on /dev/console. </p>
 <p> (3) Create and/or set the permissions to allow anyone to read and write in the fax spool directory. For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 mkdir /var/spool/fax
 chmod 777 /var/spool/fax
@@ -358,8 +342,7 @@ chmod 777 /var/spool/fax
 </dd></dl>
 <p> (4) Create a printer daemon lock file that is readable by anyone: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 touch /var/spool/fax/lock
 chmod 644 /var/spool/fax/lock
@@ -367,8 +350,7 @@ chmod 644 /var/spool/fax/lock
 </dd></dl>
 <p> You should now be able to send a fax using the lpr interface by using a command such as: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 lpr -P fax -J &quot;555 1212&quot; file.ps
 </pre>
@@ -398,8 +380,7 @@ lpr -P fax -J &quot;555 1212&quot; file.ps
 <h2>WEB PAGE</h2>
 <p> A Web Page with pointers to the latest version, known bugs and patches is available at:</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://casas.ee.ubc.ca/efax/">http://casas.ee.ubc.ca/efax/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://casas.ee.ubc.ca/efax/">http://casas.ee.ubc.ca/efax/</a></dd></dl>
 <h2>RELATED SOFTWARE</h2>
 <p> For Linux Systems </p>
 <p> Independent packages provide more user-friendly interfaces to efax (xfax, tefax) and provide an e-mail-to-fax (Qfax) gateway using efax. All are available by anonymous FTP from metalab.unc.edu in /pub/Linux/apps/serialcomm/fax/. </p>

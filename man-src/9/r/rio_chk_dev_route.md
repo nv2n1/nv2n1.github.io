@@ -13,8 +13,7 @@ description: "rio_chk_dev_route – Validate route to the specified device."
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device failed to respond</dd></dl>
+<dd>RIO device failed to respond</dd></dl>
 <p> <i>nrdev</i></p>
 <dl>
 <dd>Last active device on the route to rdev</dd></dl>

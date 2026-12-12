@@ -5,6 +5,7 @@ name: "ps2pk"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ps2pk/"
+description: "ps2pk - creates a TeX pkfont from a type1 PostScript font"
 ---
 
 ps2pk - creates a TeX pkfont from a type1 PostScript font 
@@ -22,8 +23,7 @@ ps2pk - creates a TeX pkfont from a type1 PostScript font
  The program will make a pkfont in which the character codes are derived from their AFM (Adobe Font Metrics) defined values. This can be overruled by specifying an explicit encoding file via the -e option. The encoding file <i>enc</i> should contain a valid PostScript encoding containing PostScript names like /hyphen. Here is an incomplete example (see afm2tfm for complete syntax): 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 % This is the EC encoding.
 /ECEncoding [          % now 256 chars follow
 % 0x00

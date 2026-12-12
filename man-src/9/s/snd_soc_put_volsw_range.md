@@ -4,6 +4,7 @@ name: "snd_soc_put_volsw_range"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_put_volsw_range/"
+description: "snd_soc_put_volsw_range - single mixer put value callback with range."
 ---
 
 snd_soc_put_volsw_range - single mixer put value callback with range.
@@ -15,7 +16,7 @@ snd_soc_put_volsw_range - single mixer put value callback with range.
 <h2>Arguments</h2>
 
 <i>kcontrol</i>
-<dl><dd></dd><dd>mixer control</dd></dl>
+<dl><dd>mixer control</dd></dl>
  
 
  <i>ucontrol</i>

@@ -4,6 +4,7 @@ name: "ncl_stsetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_stsetc/"
+description: "STSETC - Sets the value of a Streamlines parameter of type CHARACTER."
 ---
 
 STSETC - Sets the value of a Streamlines parameter of type CHARACTER.

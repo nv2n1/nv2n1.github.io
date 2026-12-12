@@ -13,13 +13,12 @@ description: "sd-daemon, SD_EMERG, SD_ALERT, SD_CRIT, SD_ERR, SD_WARNING, SD_NOT
 #include &lt;systemd/sd-daemon.h&gt;
 </pre>
 <dl COMPACT>
-<dt> <code>pkg-config &#8211;cflags &#8211;libs libsystemd</code></dt></dl>
+<dt> <code>pkg-config --cflags --libs libsystemd</code></dt></dl>
 <h2>Description</h2>
 <dd>sd-daemon.h provide APIs for new-style daemons, as implemented by the <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1) init system. </dd>
 <p> See <code><a href="/docs/linux/man/3-sd_listen_fds/">sd_listen_fds</a></code>(3), <code><a href="/docs/linux/man/3-sd_notify/">sd_notify</a></code>(3), <code><a href="/docs/linux/man/3-sd_booted/">sd_booted</a></code>(3), <code><a href="/docs/linux/man/3-sd_is_fifo/">sd_is_fifo</a></code>(3), <code><a href="/docs/linux/man/3-sd_watchdog_enabled/">sd_watchdog_enabled</a></code>(3) for more information about the functions implemented. In addition to these functions, a couple of logging prefixes are defined as macros: </p>
 <dl COMPACT>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 #define SD_EMERG   &quot;&lt;0&gt;&quot;  /* system is unusable */
 #define SD_ALERT   &quot;&lt;1&gt;&quot;  /* action must be taken immediately */
@@ -36,14 +35,13 @@ description: "sd-daemon, SD_EMERG, SD_ALERT, SD_CRIT, SD_ERR, SD_WARNING, SD_NOT
 <p> <code>Example 1. Hello World</code> </p>
 <p> A daemon may log with the log level NOTICE by issuing this call: </p>
 <dl COMPACT>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 fprintf(stderr, SD_NOTICE &quot;Hello World!
 &quot;);
 </pre>
 </dd></dl>
 <h2>Notes</h2>
-<p> These APIs are implemented as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<wbr><code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
+<p> These APIs are implemented as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
 <h2>See Also</h2>
 <p> <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1), <code><a href="/docs/linux/man/3-sd_listen_fds/">sd_listen_fds</a></code>(3), <code><a href="/docs/linux/man/3-sd_notify/">sd_notify</a></code>(3), <code><a href="/docs/linux/man/3-sd_booted/">sd_booted</a></code>(3), <code><a href="/docs/linux/man/3-sd_is_fifo/">sd_is_fifo</a></code>(3), <code><a href="/docs/linux/man/3-sd_watchdog_enabled/">sd_watchdog_enabled</a></code>(3), <code><a href="/docs/linux/man/7-daemon/">daemon</a></code>(7), <code><a href="/docs/linux/man/5-systemd-service/">systemd.service</a></code>(5), <code><a href="/docs/linux/man/5-systemd-socket/">systemd.socket</a></code>(5), <code><a href="/docs/linux/man/3-fprintf/">fprintf</a></code>(3), <code><a href="/docs/linux/man/3-sd-readahead/">sd-readahead</a></code>(3), <code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1)</p>

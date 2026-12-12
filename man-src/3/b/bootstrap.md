@@ -45,15 +45,13 @@ description: "QuantLib::CompoundForward – compound-forward structure"
 </dl>
 <p> <code>Bug</code></p>
 <dl>
-<dt>
-</dt><dd> swap rates are not reproduced exactly when using indexed coupons. Apparently, some assumption about the swap fixings is hard-coded into the bootstrapping algorithm.</dd></dl>
+<dd> swap rates are not reproduced exactly when using indexed coupons. Apparently, some assumption about the swap fixings is hard-coded into the bootstrapping algorithm.</dd></dl>
 <h2>Member Function Documentation</h2>
 <h3><code>Rate</code> zeroYieldImpl (Time t) const [protected, virtual]</h3>
 <p> Returns the zero yield rate for the given date calculating it from the instantaneous forward rate. </p>
 <p> <code>Warning</code></p>
 <dl>
-<dt>
-</dt><dd> This is just a default, highly inefficient and possibly wildly inaccurate implementation. Derived classes should implement their own zeroYield method.</dd></dl>
+<dd> This is just a default, highly inefficient and possibly wildly inaccurate implementation. Derived classes should implement their own zeroYield method.</dd></dl>
 <p> Reimplemented from <code>ForwardRateStructure</code>.</p>
 <h3><code>DiscountFactor</code> discountImpl (Time t) const [protected, virtual]</h3>
 <p> Returns the discount factor for the given date calculating it from the instantaneous forward rate. </p>

@@ -10,8 +10,8 @@ description: "runcon – run command with specified security context"
 
 <p> runcon &#8211; run command with specified security context </p>
 <h2>SYNOPSIS</h2>
-<p> <code>runcon</code> <i>,CONTEXT COMMAND /</i>[<i>,args/</i>]<br/>
- <code>runcon</code> [ <i>,-c /</i>] [<i>,-u USER/</i>] [<i>,-r ROLE/</i>] [<i>,-t TYPE/</i>] [<i>,-l RANGE/</i>] <i>,COMMAND /</i>[<i>,args/</i>]</p>
+<p> <code>runcon</code> <i>CONTEXT COMMAND </i>[<i>args</i>]<br/>
+ <code>runcon</code> [ <i>-c </i>] [<i>-u USER</i>] [<i>-r ROLE</i>] [<i>-t TYPE</i>] [<i>-l RANGE</i>] <i>COMMAND </i>[<i>args</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> Run COMMAND with completely-specified CONTEXT, or with current or transitioned security context modified by one or more of LEVEL, ROLE, TYPE, and USER. </p>
 <p> If none of <i>-c</i>, <i>-t</i>, <i>-u</i>, <i>-r</i>, or <i>-l</i>, is specified, the first argument is used as the complete context. Any additional arguments after <i>COMMAND</i> are interpreted as arguments to the command. </p>
@@ -21,19 +21,19 @@ description: "runcon – run command with specified security context"
 <dl>
 <dt>CONTEXT</dt>
 <dd> Complete security context</dd>
-<dt><code>-c</code>, <code>&#8211;compute</code></dt>
+<dt><code>-c</code>, <code>--compute</code></dt>
 <dd> compute process transition context before modifying</dd>
-<dt><code>-t</code>, <code>&#8211;type</code>=<i>,TYPE/</i></dt>
+<dt><code>-t</code>, <code>--type</code>=<i>TYPE</i></dt>
 <dd> type (for same role as parent)</dd>
-<dt><code>-u</code>, <code>&#8211;user</code>=<i>,USER/</i></dt>
+<dt><code>-u</code>, <code>--user</code>=<i>USER</i></dt>
 <dd> user identity</dd>
-<dt><code>-r</code>, <code>&#8211;role</code>=<i>,ROLE/</i></dt>
+<dt><code>-r</code>, <code>--role</code>=<i>ROLE</i></dt>
 <dd> role</dd>
-<dt><code>-l</code>, <code>&#8211;range</code>=<i>,RANGE/</i></dt>
+<dt><code>-l</code>, <code>--range</code>=<i>RANGE</i></dt>
 <dd> levelrange</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Russell Coker.</p>

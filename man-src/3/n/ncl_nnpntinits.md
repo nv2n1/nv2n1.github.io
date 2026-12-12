@@ -4,6 +4,7 @@ name: "ncl_nnpntinits"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_nnpntinits/"
+description: "NNPNTINITS- Enter single point mode"
 ---
 
 NNPNTINITS- Enter single point mode

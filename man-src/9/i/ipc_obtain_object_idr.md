@@ -4,6 +4,7 @@ name: "ipc_obtain_object_idr"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ipc_obtain_object_idr/"
+description: "ipc_obtain_object_idr -"
 ---
 
 ipc_obtain_object_idr -
@@ -15,7 +16,7 @@ ipc_obtain_object_idr -
 <h2>Arguments</h2>
 
 <i>ids</i>
-<dl><dd></dd><dd>ipc identifier set</dd></dl>
+<dl><dd>ipc identifier set</dd></dl>
  
 
  <i>id</i>

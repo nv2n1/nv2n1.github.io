@@ -4,6 +4,7 @@ name: "mdiobus_alloc_size"
 section: "9"
 letter: "m"
 url: "/docs/linux/man/9-mdiobus_alloc_size/"
+description: "mdiobus_alloc_size - allocate a mii_bus structure"
 ---
 
 mdiobus_alloc_size - allocate a mii_bus structure
@@ -15,7 +16,7 @@ mdiobus_alloc_size - allocate a mii_bus structure
 <h2>Arguments</h2>
 
 <i>size</i>
-<dl><dd></dd><dd>extra amount of memory to allocate for private storage. If non-zero, then bus-&gt;priv is points to that memory.</dd></dl>
+<dl><dd>extra amount of memory to allocate for private storage. If non-zero, then bus-&gt;priv is points to that memory.</dd></dl>
 
 <h2>Description</h2>
 

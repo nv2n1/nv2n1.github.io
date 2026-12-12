@@ -15,19 +15,17 @@ description: "npm-tag – Tag a published version"
 </code></pre>
 <h2>DESCRIPTION</h2>
 <p> THIS COMMAND IS DEPRECATED. See npm help dist-tag for details. </p>
-<p> Tags the specified version of the package with the specified tag, or the <code>&#8211;tag</code> config if not specified. </p>
+<p> Tags the specified version of the package with the specified tag, or the <code>--tag</code> config if not specified. </p>
 <p> A tag can be used when installing packages as a reference to a version instead of using a specific version number:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm install &lt;name&gt;@&lt;tag&gt;
 </pre>
 </dd></dl>
 <p> When installing dependencies, a preferred tagged version may be specified:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm install --tag &lt;tag&gt;
 </pre>

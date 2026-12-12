@@ -20,15 +20,15 @@ description: "rhino – invokes the JavaScript shell for running scripts in batc
 <dd> Displays help messages.</dd>
 <dt>-w</dt>
 <dd> Enable warnings.</dd>
-<dt>-e&nbsp;<wbr><i>script_source</i></dt>
+<dt>-e&nbsp;<i>script_source</i></dt>
 <dd> Executes script_source as a JavaScript script.</dd>
-<dt>-f&nbsp;<wbr><i>script_filename_or_url</i></dt>
+<dt>-f&nbsp;<i>script_filename_or_url</i></dt>
 <dd> Reads script_filename_or_url content and execute it as a JavaScript script.</dd>
-<dt>-opt, -O&nbsp;<wbr><i>optLevel</i></dt>
+<dt>-opt, -O&nbsp;<i>optLevel</i></dt>
 <dd> Optimizes at level optLevel, which must be an integer between 0 and 9.</dd>
-<dt>-version&nbsp;<wbr><i>versionNumber</i></dt>
+<dt>-version&nbsp;<i>versionNumber</i></dt>
 <dd> Specifies the language version to compile with. The string versionNumber must be one of 100, 110, 120, 130, 140, 150, 160, 170 or 180. See JavaScript Language Versions for more information on language versions.</dd>
-<dt>-modules&nbsp;<wbr><i>uri</i></dt>
+<dt>-modules&nbsp;<i>uri</i></dt>
 <dd> Add a single path or URL element to the CommonJS module search path. (implies -require)</dd>
 <dt>-require</dt>
 <dd> Enable CommonJS module support.</dd>
@@ -40,7 +40,7 @@ description: "rhino – invokes the JavaScript shell for running scripts in batc
 <dd> Enable strict mode warnings.</dd>
 <dt>-fatal-warnings</dt>
 <dd> Treat warnings as errors.</dd>
-<dt>-encoding&nbsp;<wbr><i>charset</i></dt>
+<dt>-encoding&nbsp;<i>charset</i></dt>
 <dd> Use specified character encoding as default when reading scripts. </dd>
 </dl>
 <h2>PREDEFINED PROPERTIES</h2>

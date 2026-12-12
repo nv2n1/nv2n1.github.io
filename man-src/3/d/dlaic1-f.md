@@ -38,7 +38,7 @@ description: "dlaic1.f –"
  diag(sest*sest, 0) + [alpha gamma] * [ alpha ]
  [ gamma ]
  where alpha = x**T*w.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>JOB</i> </dd>
@@ -69,7 +69,7 @@ description: "dlaic1.f –"
 <p><i>C</i> </p>
 <pre> C is DOUBLE PRECISION
  Cosine needed in forming xhat.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

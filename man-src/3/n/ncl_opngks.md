@@ -4,6 +4,7 @@ name: "ncl_opngks"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_opngks/"
+description: "OPNGKS - Opens GKS, opens and activates an NCAR GCM workstation (workstation of type 1) with workstation ID of 1 and connection ID of 2."
 ---
 
 OPNGKS - Opens GKS, opens and activates an NCAR GCM workstation (workstation of type 1) with workstation ID of 1 and connection ID of 2.

@@ -12,7 +12,7 @@ description: "ipset — administration tool for IP sets"
 <p><code>ipset</code> [ <i>OPTIONS</i> ] <i>COMMAND</i> [ <i>COMMAND-OPTIONS</i> ] </p>
 <pre><code>COMMANDS := { create | add | del | test | destroy | list | save | restore | flush | rename | swap | help | version | - }
 OPTIONS := { -exist | -output { plain | save | xml } | -quiet | -resolve | -sorted | -name | -terse | -file filename }</code></pre>
-<p> <code>ipset</code> <code>create</code> <i>SETNAME</i> <i>TYPENAME</i> [ <i>CREATE-OPTIONS</i> ] <code>ipset</code> <code>add</code> <i>SETNAME</i> <i>ADD-ENTRY</i> [ <i>ADD-OPTIONS</i> ] <code>ipset</code> <code>del</code> <i>SETNAME</i> <i>DEL-ENTRY</i> [ <i>DEL-OPTIONS</i> ] <code>ipset</code> <code>test</code> <i>SETNAME</i> <i>TEST-ENTRY</i> [ <i>TEST-OPTIONS</i> ] <code>ipset</code> <code>destroy</code> [ <i>SETNAME</i> ] <code>ipset</code> <code>list</code> [ <i>SETNAME</i> ] <code>ipset</code> <code>save</code> [ <i>SETNAME</i> ] <code>ipset</code> <code>restore</code> <code>ipset</code> <code>flush</code> [ <i>SETNAME</i> ] <code>ipset</code> <code>rename</code> <i>SETNAME-FROM</i> <i>SETNAME-TO</i> <code>ipset</code> <code>swap</code> <i>SETNAME-FROM</i> <i>SETNAME-TO</i> <code>ipset</code> <code>help</code> [ <i>TYPENAME</i> ] <code>ipset</code> <code>version</code> <code>ipset</code> <code>&#8211;</code></p>
+<p> <code>ipset</code> <code>create</code> <i>SETNAME</i> <i>TYPENAME</i> [ <i>CREATE-OPTIONS</i> ] <code>ipset</code> <code>add</code> <i>SETNAME</i> <i>ADD-ENTRY</i> [ <i>ADD-OPTIONS</i> ] <code>ipset</code> <code>del</code> <i>SETNAME</i> <i>DEL-ENTRY</i> [ <i>DEL-OPTIONS</i> ] <code>ipset</code> <code>test</code> <i>SETNAME</i> <i>TEST-ENTRY</i> [ <i>TEST-OPTIONS</i> ] <code>ipset</code> <code>destroy</code> [ <i>SETNAME</i> ] <code>ipset</code> <code>list</code> [ <i>SETNAME</i> ] <code>ipset</code> <code>save</code> [ <i>SETNAME</i> ] <code>ipset</code> <code>restore</code> <code>ipset</code> <code>flush</code> [ <i>SETNAME</i> ] <code>ipset</code> <code>rename</code> <i>SETNAME-FROM</i> <i>SETNAME-TO</i> <code>ipset</code> <code>swap</code> <i>SETNAME-FROM</i> <i>SETNAME-TO</i> <code>ipset</code> <code>help</code> [ <i>TYPENAME</i> ] <code>ipset</code> <code>version</code> <code>ipset</code> <code>--</code></p>
 <h2>Description</h2>
 <p><code>ipset</code> is used to set up, maintain and inspect so called IP sets in the Linux kernel. Depending on the type of the set, an IP set may store IP(v4/v6) addresses, (TCP/UDP) port numbers, IP and MAC address pairs, IP address and port number pairs, etc. See the set type definitions below. </p>
 <p> <code>Iptables</code> matches and targets referring to sets create references, which protect the given sets in the kernel. A set cannot be destroyed while there is a single reference pointing to it.</p>
@@ -49,7 +49,7 @@ OPTIONS := { -exist | -output { plain | save | xml } | -quiet | -resolve | -sort
 <dd>Print help and set type specific help if <i>TYPENAME</i> is specified.</dd>
 <dt><code>version</code></dt>
 <dd>Print program version.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd>If a dash is specified as command, then <code>ipset</code> enters a simple interactive mode and the commands are read from the standard input. The interactive mode can be finished by entering the pseudo-command <code>quit</code>.</dd></dl>
 <h3>Other Options</h3>
 <p>The following additional options can be specified. The long option names cannot be abbreviated.</p>

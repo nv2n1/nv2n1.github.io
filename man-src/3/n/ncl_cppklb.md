@@ -4,6 +4,7 @@ name: "ncl_cppklb"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cppklb/"
+description: "CPPKLB - Picks a set of labels for labeled contour levels."
 ---
 
 CPPKLB - Picks a set of labels for labeled contour levels. 

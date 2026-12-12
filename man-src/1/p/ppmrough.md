@@ -37,7 +37,7 @@ description: "ppmrough – create PPM image of two colors with a ragged border b
 <dl>
 <dt><code>-left=</code><i>pixels</i></dt>
 <dd>
-&nbsp;<wbr>Specifies the mean distance of the border from the left margin (default: no border). </dd>
+&nbsp;Specifies the mean distance of the border from the left margin (default: no border). </dd>
 <dt><code>-right=</code><i>pixels</i></dt>
 <dd> Specifies the mean distance of the border from the right margin (default: no border). </dd>
 <dt><code>-top=</code><i>pixels</i></dt>
@@ -50,13 +50,13 @@ description: "ppmrough – create PPM image of two colors with a ragged border b
 <dd> Specifies the height of the image (default: 100). </dd>
 <dt><code>-bg=</code><i>color</i></dt>
 <dd> Background color. Specify this the same way you specify a color with<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>ppmmake</code>.&nbsp;<wbr>&nbsp;<wbr>Default is black. </dd>
+&nbsp;&nbsp;<code>ppmmake</code>.&nbsp;&nbsp;Default is black. </dd>
 <dt><code>-fg=</code><i>color</i></dt>
 <dd> Foreground color. Specify this the same way you specify a color with<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>ppmmake</code>.&nbsp;<wbr>&nbsp;<wbr>Default is white. </dd>
+&nbsp;&nbsp;<code>ppmmake</code>.&nbsp;&nbsp;Default is white. </dd>
 <dt><code>-var=</code><i>pixels</i></dt>
 <dd>
-&nbsp;<wbr>Specifies the variance of the ragged border&nbsp;<wbr>(default: 10). Must be a positive integer. Set <i>pixels</i> to 1 to get a straight border. </dd>
+&nbsp;Specifies the variance of the ragged border&nbsp;(default: 10). Must be a positive integer. Set <i>pixels</i> to 1 to get a straight border. </dd>
 <dt><code>-randomseed=</code><i>seed</i></dt>
 <dd> Use this option to initialize the pseudo-random number generator (the Standard C library <code>srand()</code> function) with <i>seed</i>. </dd>
 <p> Before Netpbm 10.61 (December 2012), this is called <code>-init</code>, and that still works. </p>

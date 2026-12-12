@@ -4,11 +4,12 @@ name: "ncl_c_ftsurf"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_ftsurf/"
+description: "c_ftsurf - 2D tension spline interpolation of rectangular data"
 ---
 
 c_ftsurf - 2D tension spline interpolation of rectangular data
 <h2>Function Prototype</h2>float *c_ftsurf (int, int, float *, float *, float *, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int, int, float&nbsp;<wbr>*, float&nbsp;<wbr>*, int&nbsp;<wbr>*);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int, int, float&nbsp;*, float&nbsp;*, int&nbsp;*);
 <h2>Synopsis</h2>float *c_ftsurf (mi, ni, xi, yi, zi, mo, no, xo, yo, ier);
 <h2>Description</h2><dl COMPACT><dt>mi
 </dt><dd>The number of grid lines in the X direction. (mi &gt; 1)
@@ -26,9 +27,9 @@ c_ftsurf - 2D tension spline interpolation of rectangular data
 </dt><dd>The number of output values in the Y direction.
 </dd><dt>ier
 </dt><dd>The value *ier is an error flag as per: 
-&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>0 -- no error.&nbsp;<wbr> 
-&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>1 -- if n is less than 2 or m is less than 2.&nbsp;<wbr> 
-&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>2 -- if X or Y values are not strictly increasing.&nbsp;<wbr> 
+&nbsp;&nbsp;=&nbsp;0 -- no error.&nbsp; 
+&nbsp;&nbsp;=&nbsp;1 -- if n is less than 2 or m is less than 2.&nbsp; 
+&nbsp;&nbsp;=&nbsp;2 -- if X or Y values are not strictly increasing.&nbsp; 
 </dd></dl><h2>Return Value</h2>c_ftsurf returns a pointer to an array containing mo x no floats which are the interpolated values on the grid specified by the arrays xo and yo.
 <h2>Usage</h2>This procedure calculates an interpolatory surface passing through a rectangular grid of function values. The surface computed is a tensor product of splines under tension. 
 

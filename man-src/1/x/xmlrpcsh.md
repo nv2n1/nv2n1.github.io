@@ -4,6 +4,7 @@ name: "xmlrpcsh"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xmlrpcsh/"
+description: "XMLRPCsh.pl - Interactive shell for XMLRPC calls"
 ---
 
 XMLRPCsh.pl - Interactive shell for XMLRPC calls 

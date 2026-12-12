@@ -11,7 +11,7 @@ description: "NetworkManager.conf – NetworkManager configuration file"
 <h2>Synopsis</h2>
 <p>/etc/NetworkManager/NetworkManager.conf, /etc/NetworkManager/conf.d/<i>name</i>.conf</p>
 <h2>Description</h2>
-<p>This is a configuration file for NetworkManager. It is used to set up various aspects of NetworkManager&#8217;s behavior. The location of the file may be changed through use of the <code>&#8211;config</code> argument for NetworkManager. </p>
+<p>This is a configuration file for NetworkManager. It is used to set up various aspects of NetworkManager&#8217;s behavior. The location of the file may be changed through use of the <code>--config</code> argument for NetworkManager. </p>
 <p> If a default NetworkManager.conf is provided by your distribution&#8217;s packages, you should not modify it, since your changes may get overwritten by package updates. Instead, you can add additional .conf files to the conf.d directory. These will be read in order, with later files overriding earlier ones.</p>
 <h2>File Format</h2>
 <p>The configuration file format is so-called key file (sort of ini-style format). It consists of sections (groups) of key-value pairs. Lines beginning with a &#8216;#&#8217; and blank lines are considered comments. Sections are started by a header line containing the section enclosed in &#8216;[&#8216; and &#8216;]&#8217;, and ended implicitly by the start of the next section or the end of the file. Each key-value pair must be contained in a section. </p>
@@ -90,7 +90,7 @@ unmanaged-devices=mac:00:22:68:1c:59:b1;mac:00:1E:65:30:D1:C4;interface-name:eth
 <dd>If set to true, then interfaces listed in /etc/network/interfaces are managed by NetworkManager. If set to false, then any interface listed in /etc/network/interfaces will be ignored by NetworkManager. Remember that NetworkManager controls the default route, so because the interface is ignored, NetworkManager may assign the default route to some other interface. </dd>
 <p> The default value is false.</dl>
 <h2>Logging Section</h2>
-<p>This section controls NetworkManager&#8217;s logging. Any settings here are overridden by the <code>&#8211;log-level</code> and <code>&#8211;log-domains</code> command-line options. </p>
+<p>This section controls NetworkManager&#8217;s logging. Any settings here are overridden by the <code>--log-level</code> and <code>--log-domains</code> command-line options. </p>
 <p> <i>level</i></p>
 <dl>
 <dd>The default logging verbosity level. One of ERR, WARN, INFO, DEBUG, TRACE. The ERR level logs only critical errors. WARN logs warnings that may reflect operation. INFO logs various informational messages that are useful for tracking state and operations. DEBUG enables verbose logging for debugging purposes. TRACE enables even more verbose logging then DEBUG level. Subsequent levels also log all messages from earlier levels; thus setting the log level to INFO also logs error and warning messages.</dd></dl>
@@ -172,7 +172,7 @@ unmanaged-devices=mac:00:22:68:1c:59:b1;mac:00:1E:65:30:D1:C4;interface-name:eth
 <dl>
 <dd>DISPATCH : Dispatcher scripts</dd></dl>
 <dl>
-<dd>&nbsp;<wbr></dd></dl>
+<dd>&nbsp;</dd></dl>
 <dl>
 <dd>NONE : when given by itself logging is disabled</dd></dl>
 <dl>
@@ -184,7 +184,7 @@ unmanaged-devices=mac:00:22:68:1c:59:b1;mac:00:1E:65:30:D1:C4;interface-name:eth
 <dl>
 <dd>IP : shortcut for &quot;IP4,IP6&quot;</dd></dl>
 <dl>
-<dd>&nbsp;<wbr></dd></dl>
+<dd>&nbsp;</dd></dl>
 <dl>
 <dd>HW : deprecated alias for &quot;PLATFORM&quot;</dd></dl>
 </dl>

@@ -34,8 +34,7 @@ where <i>direction</i> can be empty or one of:
 <dt><i>direction</i></dt>
 <dd><i>direction</i> defines the fetch direction and number of rows to fetch. It can be one of the following:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>NEXT</code></dt>
 <dd>Fetch the next row. This is the default if <i>direction</i> is omitted.</dd>
 <dt><code>PRIOR</code></dt>

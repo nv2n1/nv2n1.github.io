@@ -4,6 +4,7 @@ name: "stdregex_constantssyntax_option_type"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdregex_constantssyntax_option_type/"
+description: "std::regex_constants::syntax_option_type - std::regex_constants::syntax_option_type"
 ---
 
 std::regex_constants::syntax_option_type - std::regex_constants::syntax_option_type
@@ -81,12 +82,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Searching for .*(a|xayy) in zzxayyzz: 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;ECMA (depth first search) match: zzxa 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;POSIX (leftmost longest) match: zzxayy
+&nbsp;&nbsp;Searching for .*(a|xayy) in zzxayyzz: 
+&nbsp;&nbsp;&nbsp;ECMA (depth first search) match: zzxa 
+&nbsp;&nbsp;&nbsp;POSIX (leftmost longest) match: zzxayy
 
 <h2>See also</h2>
 
 basic_regex regular expression object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

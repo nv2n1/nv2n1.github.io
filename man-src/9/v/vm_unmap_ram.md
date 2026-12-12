@@ -4,6 +4,7 @@ name: "vm_unmap_ram"
 section: "9"
 letter: "v"
 url: "/docs/linux/man/9-vm_unmap_ram/"
+description: "vm_unmap_ram - unmap linear kernel address space set up by vm_map_ram"
 ---
 
 vm_unmap_ram - unmap linear kernel address space set up by vm_map_ram
@@ -15,7 +16,7 @@ vm_unmap_ram - unmap linear kernel address space set up by vm_map_ram
 <h2>Arguments</h2>
 
 <i>mem</i>
-<dl><dd></dd><dd>the pointer returned by vm_map_ram</dd></dl>
+<dl><dd>the pointer returned by vm_map_ram</dd></dl>
  
 
  <i>count</i>

@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-cvt_cyrusdb/"
 description: "cvt_cyrusdb – convert a database file between cyrus database formats"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>cvt_cyrusdb &#8211; convert a database file between cyrus database formats</p>
 <h2>Synopsis</h2>
@@ -24,6 +24,6 @@ description: "cvt_cyrusdb – convert a database file between cyrus database for
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/5-imapd-conf/">imapd.conf</a>(5)</code> </p>

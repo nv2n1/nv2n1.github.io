@@ -200,8 +200,7 @@ void setCDKEntryVerticalChar(
 <dt><code>shadow</code></dt>
 <dd> turns the shadow on around this widget.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
+<dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
 <dt><code>positionCDKEntry</code></dt>
 <dd> allows the user to move the widget around the screen via the cursor/keypad keys. The following key bindings can be used to move the widget around the screen. See <code>cdk_position (3)</code> for key bindings.</dd>
 <dt><code>setCDKEntry</code></dt>

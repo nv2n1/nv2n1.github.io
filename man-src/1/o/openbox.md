@@ -10,16 +10,15 @@ description: "openbox — A minimalistic, highly configurable, next generation w
 
 <p> openbox &#8212; A minimalistic, highly configurable, next generation window manager with extensive standards support.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>openbox</code> [<code>&#8211;help</code>] [<code>&#8211;version</code>] [<code>&#8211;replace</code>] [<code>&#8211;reconfigure</code>] [<code>&#8211;restart</code>] [<code>&#8211;sm-disable</code>] [<code>&#8211;sync</code>] [<code>&#8211;debug</code>] [<code>&#8211;debug-focus</code>] [<code>&#8211;debug-xinerama</code>]</p>
+<p> <code>openbox</code> [<code>--help</code>] [<code>--version</code>] [<code>--replace</code>] [<code>--reconfigure</code>] [<code>--restart</code>] [<code>--sm-disable</code>] [<code>--sync</code>] [<code>--debug</code>] [<code>--debug-focus</code>] [<code>--debug-xinerama</code>]</p>
 <h2>DESCRIPTION</h2>
 <p> Openbox is minimalistic, highly configurable, next generation window manager with extensive standards support. </p>
 <p> You can start Openbox in three ways: </p>
 <p> If you run a display manager such as GDM, you will find 3 entries in the login session type menu for Openbox: <code>GNOME/Openbox</code>, <code>KDE/Openbox</code> and <code>Openbox</code>. If you want to use Openbox within GNOME or KDE, you can choose the appropriate entry, and it will launch GNOME or KDE with Openbox as the window manager. </p>
 <p> The third option at log in, which is <code>Openbox</code> without a session manager, uses the <code>openbox-session</code> command to start Openbox. On log in, <code>openbox</code> will run the ~/.config/openbox/autostart.sh script if it exists, and will run the system-wide script /etc/xdg/openbox/autostart.sh otherwise. You may place anything you want to run automatically in those files, for example:<br/>
-&nbsp;<wbr> </p>
+&nbsp; </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 xsetroot -solid grey &amp; 
 gnome-settings-daemon &amp; 
@@ -33,33 +32,33 @@ gnome-settings-daemon &amp;
 <h2>OPTIONS</h2>
 <p> These are the possible options that <code>openbox</code> accepts:</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show a summary of the command line options available and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version of the program and exit.</dd>
-<dt><code>&#8211;replace</code></dt>
+<dt><code>--replace</code></dt>
 <dd> Replace the currently running window manager.</dd>
-<dt><code>&#8211;config-file FILE</code></dt>
+<dt><code>--config-file FILE</code></dt>
 <dd> Specify the path to the config file to use.</dd>
-<dt><code>&#8211;reconfigure</code></dt>
+<dt><code>--reconfigure</code></dt>
 <dd> If Openbox is already running on the display, tell it to reload its configuration.</dd>
-<dt><code>&#8211;restart</code></dt>
+<dt><code>--restart</code></dt>
 <dd> If Openbox is already running on the display, tell it to restart. This is useful if you have upgraded Openbox and don&#8217;t want to restart X.</dd>
-<dt><code>&#8211;exit</code></dt>
+<dt><code>--exit</code></dt>
 <dd> Exit Openbox.</dd>
-<dt><code>&#8211;sm-disable</code></dt>
+<dt><code>--sm-disable</code></dt>
 <dd> Do not connect to the session manager.</dd>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd> Run in synchronous mode (for debugging).</dd>
-<dt><code>&#8211;startup CMD</code></dt>
+<dt><code>--startup CMD</code></dt>
 <dd> Run CMD after starting.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Display debugging output.</dd>
-<dt><code>&#8211;debug-focus</code></dt>
+<dt><code>--debug-focus</code></dt>
 <dd> Display debugging output for focus handling.</dd>
-<dt><code>&#8211;debug-session</code></dt>
+<dt><code>--debug-session</code></dt>
 <dd> Display debugging output for session management.</dd>
-<dt><code>&#8211;debug-xinerama</code></dt>
+<dt><code>--debug-xinerama</code></dt>
 <dd> Split the display into two fake xinerama regions, if xinerama is not already enabled. This is for debugging xinerama support.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> obconf (1), <a href="/docs/linux/man/1-openbox-session/">openbox-session</a>(1), <a href="/docs/linux/man/1-openbox-gnome-session/">openbox-gnome-session</a>(1), <a href="/docs/linux/man/1-openbox-kde-session/">openbox-kde-session</a>(1). </p>

@@ -15,8 +15,8 @@ description: "kodi-ps3remote – PS3 Blu-Ray Remote Control Client for Kodi"
 <p> Usage for kodi-ps3remote</p>
 <h3>Arguments:</h3>
 <dl>
-<dt><code>&#8211;address</code> ADDRESS</dt>
+<dt><code>--address</code> ADDRESS</dt>
 <dd> (default: localhost)</dd>
-<dt><code>&#8211;port</code> PORT</dt>
+<dt><code>--port</code> PORT</dt>
 <dd> (default: 9777) </dd>
 </dl>

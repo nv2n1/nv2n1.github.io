@@ -12,22 +12,21 @@ description: "esparse – ECMAScript Parser using Esprima"
 <h2>DESCRIPTION</h2>
 <h3>Usage:</h3>
 <dl>
-<dt>
-</dt><dd> esparse [options] file.js</dd></dl>
+<dd> esparse [options] file.js</dd></dl>
 <p> Available options:</p>
 <dl>
-<dt><code>&#8211;comment</code></dt>
+<dt><code>--comment</code></dt>
 <dd> Gather all line and block comments in an array</dd>
-<dt><code>&#8211;loc</code></dt>
+<dt><code>--loc</code></dt>
 <dd> Include line-column location info for each syntax node</dd>
-<dt><code>&#8211;range</code></dt>
+<dt><code>--range</code></dt>
 <dd> Include index-based range for each syntax node</dd>
-<dt><code>&#8211;raw</code></dt>
+<dt><code>--raw</code></dt>
 <dd> Display the raw value of literals</dd>
-<dt><code>&#8211;tokens</code></dt>
+<dt><code>--tokens</code></dt>
 <dd> List all tokens in an array</dd>
-<dt><code>&#8211;tolerant</code></dt>
+<dt><code>--tolerant</code></dt>
 <dd> Tolerate errors on a best-effort basis (experimental)</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Shows program version </dd>
 </dl>

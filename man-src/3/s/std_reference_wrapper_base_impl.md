@@ -4,6 +4,7 @@ name: "std_reference_wrapper_base_impl"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std_reference_wrapper_base_impl/"
+description: "std::_Reference_wrapper_base_impl< _Unary, _Binary, _Tp > -"
 ---
 
 std::_Reference_wrapper_base_impl&lt; _Unary, _Binary, _Tp &gt; -

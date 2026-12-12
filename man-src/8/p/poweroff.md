@@ -18,31 +18,31 @@ description: "halt, poweroff, reboot – Halt, power-off or reboot the machine"
 <dd>may be used to halt, power-off, or reboot the machine. All three commands take the same options.</dd>
 <h2>Options</h2>
 <p>The following options are understood: </p>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
 <dd>Print a short help text and exit.</dd></dl>
-<p> <code>&#8211;halt</code></p>
+<p> <code>--halt</code></p>
 <dl>
 <dd>Halt the machine, regardless of which one of the three commands is invoked.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;poweroff</code></p>
+<p> <code>-p</code>, <code>--poweroff</code></p>
 <dl>
 <dd>Power-off the machine, regardless of which one of the three commands is invoked.</dd></dl>
-<p> <code>&#8211;reboot</code></p>
+<p> <code>--reboot</code></p>
 <dl>
 <dd>Reboot the machine, regardless of which one of the three commands is invoked.</dd></dl>
-<p> <code>-f</code>, <code>&#8211;force</code></p>
+<p> <code>-f</code>, <code>--force</code></p>
 <dl>
-<dd>Force immediate halt, power-off, or reboot. When specified once, this results in an immediate but clean shutdown by the system manager. When specified twice, this results in an immediate shutdown without contacting the system manager. See the description of <code>&#8211;force</code> in <code><a href="/docs/linux/man/1-systemctl/">systemctl</a></code>(1) for more details.</dd></dl>
-<p> <code>-w</code>, <code>&#8211;wtmp-only</code></p>
+<dd>Force immediate halt, power-off, or reboot. When specified once, this results in an immediate but clean shutdown by the system manager. When specified twice, this results in an immediate shutdown without contacting the system manager. See the description of <code>--force</code> in <code><a href="/docs/linux/man/1-systemctl/">systemctl</a></code>(1) for more details.</dd></dl>
+<p> <code>-w</code>, <code>--wtmp-only</code></p>
 <dl>
 <dd>Only write wtmp shutdown entry, do not actually halt, power-off, reboot.</dd></dl>
-<p> <code>-d</code>, <code>&#8211;no-wtmp</code></p>
+<p> <code>-d</code>, <code>--no-wtmp</code></p>
 <dl>
 <dd>Do not write wtmp shutdown entry.</dd></dl>
-<p> <code>-n</code>, <code>&#8211;no-sync</code></p>
+<p> <code>-n</code>, <code>--no-sync</code></p>
 <dl>
 <dd>Don&#8217;t sync hard disks/storage media before halt, power-off, reboot.</dd></dl>
-<p> <code>&#8211;no-wall</code></p>
+<p> <code>--no-wall</code></p>
 <dl>
 <dd>Do not send wall message before halt, power-off, reboot.</dd></dl>
 <h2>Exit Status</h2>

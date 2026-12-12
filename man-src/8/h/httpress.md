@@ -14,10 +14,8 @@ description: "httpress – High performance HTTP server stress & benchmark utili
 <p>This is a high performance HTTP server stress &amp; benchmark utility; inspired by weighttp tool. Main features:</p>
 <dl>
 <dt><code>event driven</code> (low memory footprint, large number of connections)</dt>
-<dd>
-</dd><dt><code>multi-threaded</code> (uses all cores of your CPU)</dt>
-<dd>
-</dd><dt><code>SSL support</code> (via GNUTLS library) with cipher suite selection</dt>
+<dt><code>multi-threaded</code> (uses all cores of your CPU)</dt>
+<dt><code>SSL support</code> (via GNUTLS library) with cipher suite selection</dt>
 <dd>
 <h2>Options</h2>
 </dd><dl>

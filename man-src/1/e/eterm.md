@@ -16,133 +16,126 @@ description: "Eterm – the Enlightened terminal emulator for the X Window Syste
 <p>The <code>Eterm</code> options are listed below. In keeping with the freedom-of-choice philosophy, options may be eliminated or default values chosen at compile-time, so options and defaults listed may not accurately reflect the version installed on your system. </p>
 <p> Options that do not take a parameter (besides -h and &#8211;help) are boolean. If you use the POSIX (short) option, you are forcing the parameter to &quot;true&quot;. If you use the long option, you can use any of the accepted boolean values, which are &quot;yes&quot;, &quot;on&quot;, &quot;1&quot;, and &quot;true&quot; to turn the option on, or &quot;no&quot;, &quot;off&quot;, &quot;0&quot;, or &quot;false&quot; to turn the option off. The same is true for boolean values in the configuration file. </p>
 <dl>
-<dt><code>-t</code><i> theme</i><code>, &#8211;theme </code><i>theme</i></dt>
+<dt><code>-t</code><i> theme</i><code>, --theme </code><i>theme</i></dt>
 <dd>Load specified <i>theme.</i> Consult the FAQ for more details on what constitutes an Eterm <i>theme.</i></dd>
-<dt><code>-X</code><i> conffile</i><code>, &#8211;config-file </code><i>conffile</i></dt>
+<dt><code>-X</code><i> conffile</i><code>, --config-file </code><i>conffile</i></dt>
 <dd>Use an alternative user config file name. Otherwise Eterm uses the default, which is <i>user.cfg.</i> The theme config file is always <i>theme.cfg.</i></dd>
-<dt><code>-d</code><i> displayname</i><code>, &#8211;display </code><i>displayname</i></dt>
+<dt><code>-d</code><i> displayname</i><code>, --display </code><i>displayname</i></dt>
 <dd>Attempt to open a window on the named X display <i>displayname.</i> In the absence of this option, the display specified by the <code>DISPLAY</code> environment variable is used.</dd>
-<dt><code>&#8211;debug</code><i> level</i></dt>
+<dt><code>--debug</code><i> level</i></dt>
 <dd>Show debugging output. <i>level</i> is an integer between 0 and 5 which determines how verbose the debugging output is.</dd>
-<dt><code>&#8211;install</code></dt>
+<dt><code>--install</code></dt>
 <dd>Tells Eterm to install its own colormap rather than using the default one.</dd>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd>Print out a message describing available options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Print <code>Eterm</code> version and compile-time configuration.</dd>
-<dt><code>-r</code>,<code> &#8211;reverse-video</code></dt>
+<dt><code>-r</code>,<code> --reverse-video</code></dt>
 <dd>Reverse video, swaps the foreground and background colors.</dd>
-<dt><code>-b</code><i> color</i><code>, &#8211;background-color </code><i>color</i></dt>
+<dt><code>-b</code><i> color</i><code>, --background-color </code><i>color</i></dt>
 <dd>Set <i>color</i> as the background color. <code>NOTE:</code> this will actually be the foreground color if reverse video is also selected.</dd>
-<dt><code>-f</code><i> color</i><code>, &#8211;foreground-color </code><i>color</i></dt>
+<dt><code>-f</code><i> color</i><code>, --foreground-color </code><i>color</i></dt>
 <dd>Set <i>color</i> as the foreground (text) color. <code>NOTE:</code> this will actually be the background color if reverse video is also selected.</dd>
-<dt><code>&#8211;color0</code><i> color</i></dt>
-<dd>
-</dd><dt><code>&#8230;</code></dt>
-<dd>
-</dd><dt><code>&#8211;color15</code><i> color</i></dt>
+<dt><code>--color0</code><i> color</i></dt>
+<dt><code>&#8230;</code></dt>
+<dt><code>--color15</code><i> color</i></dt>
 <dd>Use <i>color</i> as color X.</dd>
-<dt><code>&#8211;colorBD</code><i> color</i></dt>
+<dt><code>--colorBD</code><i> color</i></dt>
 <dd>Use <i>color</i> as the bold color.</dd>
-<dt><code>&#8211;colorUL</code><i> color</i></dt>
+<dt><code>--colorUL</code><i> color</i></dt>
 <dd>Use <i>color</i> as the underline color.</dd>
-<dt><code>&#8211;pointer-color</code><i> color</i></dt>
+<dt><code>--pointer-color</code><i> color</i></dt>
 <dd>Use <i>color</i> as the pointer color.</dd>
-<dt><code>-c</code><i> color</i><code>, &#8211;cursor-color </code><i>color</i></dt>
+<dt><code>-c</code><i> color</i><code>, --cursor-color </code><i>color</i></dt>
 <dd>Use <i>color</i> as the cursor color.</dd>
-<dt><code>&#8211;cursor-text-color</code><i> color</i></dt>
+<dt><code>--cursor-text-color</code><i> color</i></dt>
 <dd>Use <i>color</i> as the cursor text color.</dd>
-<dt><code>-g</code><i> geom</i><code>, &#8211;geometry </code><i>geom</i></dt>
+<dt><code>-g</code><i> geom</i><code>, --geometry </code><i>geom</i></dt>
 <dd>Window geometry as Width x Height+X coord+Y coord, i.e 100&#215;200+0+100</dd>
-<dt><code>-i</code>,<code>&#8211;iconic</code></dt>
+<dt><code>-i</code>,<code>--iconic</code></dt>
 <dd>Start in iconified state (only if the window manager supports iconification).</dd>
-<dt><code>-n</code><i> name</i><code>, &#8211;name </code><i>name</i></dt>
+<dt><code>-n</code><i> name</i><code>, --name </code><i>name</i></dt>
 <dd>Sets name of current instance to <i>name.</i> This will affect the icon title and the window title string unless they are otherwise explicitly set.</dd>
-<dt><code>-T</code><i> title</i><code>, &#8211;title </code><i>title</i></dt>
+<dt><code>-T</code><i> title</i><code>, --title </code><i>title</i></dt>
 <dd>Sets window&#8217;s title text to <i>title.</i></dd>
-<dt><code>&#8211;icon-name</code><i> text</i></dt>
+<dt><code>--icon-name</code><i> text</i></dt>
 <dd>Sets the icon title text to <i>text.</i></dd>
-<dt><code>-B</code><i> type</i><code>, &#8211;scrollbar-type </code><i>type</i></dt>
+<dt><code>-B</code><i> type</i><code>, --scrollbar-type </code><i>type</i></dt>
 <dd>Specifies the <i>type</i> scrollbar style should be used. <i>type</i> can be any of <code>motif</code>, <code>xterm</code>, or <code>next</code>.</dd>
-<dt><code>&#8211;scrollbar-width</code><i> width</i></dt>
+<dt><code>--scrollbar-width</code><i> width</i></dt>
 <dd>Set the width of the scrollbar, in pixels, to <i>width</i>. Eterm does not impose any restrictions on this value, but it should be reasonable.</dd>
-<dt><code>-D</code><i> desktop</i><code>, &#8211;desktop </code><i>desktop</i></dt>
+<dt><code>-D</code><i> desktop</i><code>, --desktop </code><i>desktop</i></dt>
 <dd>Starts the Eterm on the specified desktop. <i>desktop</i> should be an integer between 0 and your highest-numbered desktop. <code>NOTE</code>: You must have a GNOME-compliant window manager for this feature to work. Please see <a rel="nofollow" href="http://www.gnome.org/devel/gnomewm/">http://www.gnome.org/devel/gnomewm/</a> for more information on the <code>_WIN_WORKSPACE</code> property and how to support it.</dd>
-<dt><code>&#8211;line-space</code><i> num</i></dt>
+<dt><code>--line-space</code><i> num</i></dt>
 <dd>Size of the extra gap, in pixels, to provide between lines in the terminal window.</dd>
-<dt><code>&#8211;bold-font</code><i> font</i></dt>
+<dt><code>--bold-font</code><i> font</i></dt>
 <dd>Sets the bold text font to <i>font</i>.</dd>
-<dt><code>-F</code><i> font</i><code>, &#8211;font </code><i>font</i></dt>
+<dt><code>-F</code><i> font</i><code>, --font </code><i>font</i></dt>
 <dd>Sets the normal text font to <i>font</i>.</dd>
-<dt><code>&#8211;default-font-index</code><i> num</i></dt>
+<dt><code>--default-font-index</code><i> num</i></dt>
 <dd>Specifies the index of the default (normal) text font.</dd>
-<dt><code>&#8211;font1</code><i> font</i></dt>
-<dd>
-</dd><dt><code>&#8230;</code></dt>
-<dd>
-</dd><dt><code>&#8211;font4</code><i> font</i></dt>
+<dt><code>--font1</code><i> font</i></dt>
+<dt><code>&#8230;</code></dt>
+<dt><code>--font4</code><i> font</i></dt>
 <dd>Sets the font at the specified index (1-4) to <i>font</i>.</dd>
-<dt><code>&#8211;proportional</code></dt>
+<dt><code>--proportional</code></dt>
 <dd>Specifies that the font in use is proportional and requests standard deviation-based character cell spacing. Terminals must use fixed-width character cells to maintain proper columnal alignment, even when proportionally-spaced fonts are in use. Some proportionally-spaced fonts vary greatly between the minimum and maximum character widths. This option chooses a character cell size which is up to two standard deviations above the average character width but will not exceed the maximum width of the largest glyph. Note that characters larger than the chosen cell width will overwrite (or be overwritten by) other characters and may tend to leave pixel droppings. This behavior is an expected side-effect of an imperfect scenario. If you object to this behavior, do not use this option.</dd>
-<dt><code>&#8211;font-fx</code><i> effects</i></dt>
+<dt><code>--font-fx</code><i> effects</i></dt>
 <dd>Specifies the effects to apply to the terminal window font. The value of <i>effects</i> is a single string containing a series of corner/color pairs. These pairs define toward which corner a drop shadow of each character should be made, and what color that shadow will be. The corner is specified first using the following keywords: <code>top_left</code> or <code>tl</code>, <code>top_right</code> or <code>tr</code>, <code>bottom_left</code> or <code>bl</code>, and <code>bottom_right</code> or <code>br</code>. Each corner specifier is then followed by a color. </dd>
 <p> There are also several shortcuts for doing common effects. You can get a single-color outline by using the keyword <code>outline</code> followed by a color. A single-color drop shadow is also available using the keyword <code>shadow</code> followed by an optional corner specifier (<code>bottom_right</code> being the default) and a color. For a 3-D embossed look, use <code>emboss</code><i> dark_color</i> <i>light_color</i>. The opposite effect, a carved-out look, can be obtained with <code>carved</code><i> dark_color</i> <i>light_color</i>. (Of course, with those last two, the 3-D look will only work if you choose the light and dark colors wisely.) </p>
 <p> Finally, for no font effects at all, simply specify the keyword <code>none</code>. </p>
 <p> The default value is <code>bottom_right black</code> which yields a black drop shadow, greatly improving the visibility of lightly-colored fonts on top of light spots in a background image. Note that font effects are not active in solid color mode.</p>
-<dt><code>-P</code><i> pic</i><code>, &#8211;background-pixmap </code><i>pic</i></dt>
+<dt><code>-P</code><i> pic</i><code>, --background-pixmap </code><i>pic</i></dt>
 <dd>Use <i>pic</i> as the background image. <i>pic</i> can be in any format that Imlib understands. Currently this means just about anything, including JPG, PNG, GIF, TIFF, PPM, etc. The image is tiled by default. To specify alternate geometry, follow the filename with an <code>@</code> sign and the geometry string. Image geometry is specified as <code>@</code><i>w</i><code>x</code><i>h</i><code>+</code><i>x</i><code>+</code><i>y</i><code>:</code><i>ops</i> where <i>w</i> and <i>h</i> are the horizontal/vertical scaling percentages, <i>x</i> and <i>y</i> are the horizontal/vertical alignment percentages, and <i>ops</i> is a colon-delimited list of operations: <code>tiled</code> (to tile the image), <code>propscaled</code> (for proportional scaling). Note that these operations can be combined for various effects.</dd>
-<dt><code>-I</code><i> pic</i><code>, &#8211;icon </code><i>pic</i></dt>
+<dt><code>-I</code><i> pic</i><code>, --icon </code><i>pic</i></dt>
 <dd>Sets the icon pixmap file to <i>pic</i>. Works similarly to the <code>-P</code> option above.</dd>
-<dt><code>&#8211;up-arrow-pixmap</code><i> pic</i></dt>
+<dt><code>--up-arrow-pixmap</code><i> pic</i></dt>
 <dd>As above, except the scrollbar&#8217;s up-arrow is set.</dd>
-<dt><code>&#8211;down-arrow-pixmap</code><i> pic</i></dt>
+<dt><code>--down-arrow-pixmap</code><i> pic</i></dt>
 <dd>As above, except the scrollbar&#8217;s down-arrow is set.</dd>
-<dt><code>&#8211;trough-pixmap</code><i> pic</i></dt>
+<dt><code>--trough-pixmap</code><i> pic</i></dt>
 <dd>As above, except the scrollbar&#8217;s background (trough) is set.</dd>
-<dt><code>&#8211;anchor-pixmap</code><i> pic</i></dt>
+<dt><code>--anchor-pixmap</code><i> pic</i></dt>
 <dd>As above, except the scrollbar&#8217;s anchor image is set.</dd>
-<dt><code>&#8211;menu-pixmap</code><i> pic</i></dt>
+<dt><code>--menu-pixmap</code><i> pic</i></dt>
 <dd>As above, except the menu background image is set.</dd>
-<dt><code>-O</code>,<code> &#8211;trans</code></dt>
+<dt><code>-O</code>,<code> --trans</code></dt>
 <dd>This gives a pseudo-transparent Eterm. The image is taken directly from the root window, so any requests for changing the pixmap are ignored. If you do not use Enlightenment (<a rel="nofollow" href="http://www.enlightenment.org/)">http://www.enlightenment.org/)</a> as your window manager (or another compliant window manager&#8230;I have been told that WindowMaker works also), you will need to use the <i>Esetroot</i> program (found in the <code>utils/</code> directory) to set your root background image.</dd>
-<dt><code>-0</code>, <code>&#8211;itrans</code></dt>
-<dd>Activate the immotile transparency optimization for transparent Eterm windows. Note that this does NOT activate transparency; you must still include the <code>-O</code> or <code>&#8211;trans</code> option. This option should be used on transparent windows which are shaded or tinted and which do not move around on the desktop much. See the <code>Mon Mar 6 21:11:13 PST 2000</code> ChangeLog entry for a more detailed explanation.</dd>
-<dt><code>&#8211;viewport-mode</code></dt>
+<dt><code>-0</code>, <code>--itrans</code></dt>
+<dd>Activate the immotile transparency optimization for transparent Eterm windows. Note that this does NOT activate transparency; you must still include the <code>-O</code> or <code>--trans</code> option. This option should be used on transparent windows which are shaded or tinted and which do not move around on the desktop much. See the <code>Mon Mar 6 21:11:13 PST 2000</code> ChangeLog entry for a more detailed explanation.</dd>
+<dt><code>--viewport-mode</code></dt>
 <dd>This activates a special Eterm mode which is hard to describe in words. Basically, imagine the effect you get with pseudo-transparency, where the desktop background moves through the Eterm window as you move the window, so that it always aligns with the desktop image. Now, imagine the same effect, but the image used isn&#8217;t the desktop image but any pixmap you choose. The image is scaled or tiled up to the size of the desktop, and dragging the Eterm around the screen reveals different portions of the image as you move, much like a small viewport window in a ship or submarine does. The effect is especially keen if you open several Eterms in this mode with the same image.</dd>
-<dt><code>&#8211;shade</code><i> percentage</i></dt>
+<dt><code>--shade</code><i> percentage</i></dt>
 <dd>Shade the background image/transparency by a specified percentage.</dd>
-<dt><code>&#8211;tint</code><i> mask</i></dt>
-<dd>
-</dd><dt><code>&#8211;tint</code><i> color</i></dt>
+<dt><code>--tint</code><i> mask</i></dt>
+<dt><code>--tint</code><i> color</i></dt>
 <dd>Tints the background pixmap (either an image file or the transparent portion can be shaded). The <i>mask</i> is an integer, usually specified in hexadecimal in the form 0x<code>RRGGBB</code>, where <code>RR</code>, <code>GG</code>, and <code>BB</code> are hexadecimal numbers between <code>00</code> and <code>ff</code> (<code>0</code> and <code>255</code> decimal) which represent the brightness of the image&#8217;s red, green, and blue values, respectively. A value of <code>00</code> will mask that color out entirely, while a value of <code>ff</code> will not change that color at all. </dd>
 <p> You may also specify an X <i>color</i> such as <code>grey75</code> or <code>MidnightBlue</code> or <code>#babb7f</code> instead of a <i>mask</i>.</p>
-<dt><code>&#8211;cmod</code> <i>brightness</i> [ <i>contrast</i> [ <i>gamma </i>] ]</dt>
+<dt><code>--cmod</code> <i>brightness</i> [ <i>contrast</i> [ <i>gamma </i>] ]</dt>
 <dd>Specifies a color modifier to apply to the image overall. Each of the three values is a number greater than or equal to 0. The numbers can be specified as decimal, octal (if preceded by &quot;0&quot;), or hexadecimal (if preceded by &quot;0x&quot;). A value of 256 (0x100) represents 100%, or &quot;leave that value unchanged.&quot; 0 represents 0%, 512 (0x200) is 200%, etc. However, be aware that overflow can occur with excessively high values. Only the <i>brightness</i> value is required for this option. Keep in mind, though, that you must specify <i>brightness</i> with <i>contrast</i>, and both of these with <i>gamma</i>.</dd>
-<dt><code>&#8211;cmod-red</code> <i>brightness</i> [ <i>contrast</i> [ <i>gamma </i>] ]</dt>
+<dt><code>--cmod-red</code> <i>brightness</i> [ <i>contrast</i> [ <i>gamma </i>] ]</dt>
 <dd>Same as above, except that the modifier applies to the red values of the image.</dd>
-<dt><code>&#8211;cmod-green</code> <i>brightness</i> [ <i>contrast</i> [ <i>gamma </i>] ]</dt>
+<dt><code>--cmod-green</code> <i>brightness</i> [ <i>contrast</i> [ <i>gamma </i>] ]</dt>
 <dd>Same as above, except that the modifier applies to the green values of the image.</dd>
-<dt><code>&#8211;cmod-blue</code> <i>brightness</i> [ <i>contrast</i> [ <i>gamma </i>] ]</dt>
+<dt><code>--cmod-blue</code> <i>brightness</i> [ <i>contrast</i> [ <i>gamma </i>] ]</dt>
 <dd>Same as above, except that the modifier applies to the blue values of the image.</dd>
-<dt><code>-p</code><i> newpath</i><code>, &#8211;path </code><i>newpath</i></dt>
-<dd>Sets the pic search path. When the <code>&#8211;background-pixmap</code> or other pixmap options are used, this path will be used to find the image.</dd>
-<dt><code>&#8211;cache</code><i> size</i></dt>
+<dt><code>-p</code><i> newpath</i><code>, --path </code><i>newpath</i></dt>
+<dd>Sets the pic search path. When the <code>--background-pixmap</code> or other pixmap options are used, this path will be used to find the image.</dd>
+<dt><code>--cache</code><i> size</i></dt>
 <dd>Specify the <i>size</i> in bytes for the Imlib2 cache.</dd>
-<dt><code>-N</code><i> list</i><code>, &#8211;anim </code><i>list</i></dt>
+<dt><code>-N</code><i> list</i><code>, --anim </code><i>list</i></dt>
 <dd>Specifies an animation list to be use in cycling the background pixmap. The <i>list</i> consists of two or more words. The first word defines the delay, in seconds, between updates of the background. This should be set to a reasonable value to insure that Eterm doesn&#8217;t spend all its time rendering backgrounds. All remaining words specify background images and have the same syntax as the <code>-P</code> option above, including the optional geometry string.</dd>
-<dt><code>-M</code><i> font</i><code>, &#8211;mfont </code><i>font</i></dt>
+<dt><code>-M</code><i> font</i><code>, --mfont </code><i>font</i></dt>
 <dd>Sets the normal multibyte text font to <i>font.</i></dd>
-<dt><code>&#8211;mfont1</code><i> font</i></dt>
-<dd>
-</dd><dt><code>&#8230;</code></dt>
-<dd>
-</dd><dt><code>&#8211;mfont4</code><i> font</i></dt>
+<dt><code>--mfont1</code><i> font</i></dt>
+<dt><code>&#8230;</code></dt>
+<dt><code>--mfont4</code><i> font</i></dt>
 <dd>Sets multibyte font X to <i>font.</i></dd>
-<dt><code>&#8211;mencoding</code><i> encoding</i></dt>
+<dt><code>--mencoding</code><i> encoding</i></dt>
 <dd>Sets multichar encoding mode (eucj or sjis or euckr)</dd>
-<dt><code>&#8211;input-method</code><i> method</i></dt>
+<dt><code>--input-method</code><i> method</i></dt>
 <dd>Sets XIM input method</dd>
-<dt><code>&#8211;preedit-type</code><i> type</i></dt>
+<dt><code>--preedit-type</code><i> type</i></dt>
 <dd>Sets XIM preedit type</dd>
 <dt><code>-l,</code> &#8211;login-shell</dt>
 <dd>Makes the new shell a login shell.</dd>
@@ -154,15 +147,15 @@ description: "Eterm – the Enlightened terminal emulator for the X Window Syste
 <dd>Enables the &quot;visual bell&quot;. Means the window will flash or blink rather than beep.</dd>
 <dt><code>-H,</code> &#8211;home-on-output</dt>
 <dd>Jump to bottom on output.</dd>
-<dt><code>&#8211;home-on-input</code></dt>
+<dt><code>--home-on-input</code></dt>
 <dd>Jump to bottom on input.</dd>
-<dt><code>-q</code>, <code>&#8211;no-input</code></dt>
+<dt><code>-q</code>, <code>--no-input</code></dt>
 <dd>Keeps Eterm from accepting keyboard input, and keeps the window manager from focusing it. Useful for log tailers and such.</dd>
-<dt><code>&#8211;scrollbar-right</code></dt>
+<dt><code>--scrollbar-right</code></dt>
 <dd>Display scrollbar on the right hand side.</dd>
-<dt><code>&#8211;scrollbar-floating</code></dt>
+<dt><code>--scrollbar-floating</code></dt>
 <dd>Display the scrollbar without a trough.</dd>
-<dt><code>&#8211;scrollbar-popup</code></dt>
+<dt><code>--scrollbar-popup</code></dt>
 <dd>Display the scrollbar only when the Eterm window is focused.</dd>
 <dt><code>-x,</code> &#8211;borderless</dt>
 <dd>This option forces Eterm to have no borders.</dd>
@@ -172,75 +165,75 @@ description: "Eterm – the Enlightened terminal emulator for the X Window Syste
 <dd>Un-iconify on beep.</dd>
 <dt><code>-8,</code> &#8211;meta8</dt>
 <dd>Causes the Meta key to set the 8th bit in the char.</dd>
-<dt><code>&#8211;double-buffer</code></dt>
+<dt><code>--double-buffer</code></dt>
 <dd>Rather than drawing text directly onto the window, this option causes Eterm to allocate an additional pixmap the size of the terminal window into which the background *and* the text are rendered. This pixmap is then set as the window background. Double-buffering uses additional memory in the X server, but it allows Eterm to ignore expose events so redraws are faster.</dd>
-<dt><code>&#8211;no-cursor</code></dt>
+<dt><code>--no-cursor</code></dt>
 <dd>Disables the text cursor.</dd>
-<dt><code>&#8211;pause</code></dt>
+<dt><code>--pause</code></dt>
 <dd>After the child process terminates, Eterm will wait for a keypress before exiting.</dd>
-<dt><code>&#8211;xterm-select</code></dt>
+<dt><code>--xterm-select</code></dt>
 <dd>Duplicate&#8217;s xterm&#8217;s treatment of cutchars. The only real difference is what happens when you double click on a single cutchar between two words. If this option is on, only that single character gets selected. If it is off, that character is selected along with the two words. The latter behavior is useful for double-clicking on the space between someone&#8217;s first and last names, or the @ sign in an e-mail address, etc.</dd>
-<dt><code>&#8211;select-line</code></dt>
+<dt><code>--select-line</code></dt>
 <dd>If activated, this option causes a triple click to select the entire line from beginning to end. If off, a triple-click selects just from the current word to the end of the line.</dd>
-<dt><code>&#8211;select-trailing-spaces</code></dt>
+<dt><code>--select-trailing-spaces</code></dt>
 <dd>Determines whether or not trailing spaces in a selection are maintained (on) or discarded (off).</dd>
-<dt><code>&#8211;report-as-keysyms</code></dt>
+<dt><code>--report-as-keysyms</code></dt>
 <dd>Reports certain keystrokes as keysyms and modifiers rather than escape sequences. <code>NOTE:</code> This option is intended for use only with programs that support this special Eterm mode. Do not enable it unless you are executing a program which uses this mode.</dd>
-<dt><code>&#8211;buttonbar</code></dt>
+<dt><code>--buttonbar</code></dt>
 <dd>Toggle the display of all buttonbars.</dd>
-<dt><code>&#8211;resize-gravity</code></dt>
+<dt><code>--resize-gravity</code></dt>
 <dd>If true, Eterm will automatically detect the nearest corner, and font-change resizes will cause the Eterm window to gravitate toward that corner.</dd>
-<dt><code>&#8211;overstrike-bold</code></dt>
+<dt><code>--overstrike-bold</code></dt>
 <dd>If true (default), Eterm will simulate a bold font by printing each character twice, offsetting the second pass by one pixel. This makes the characters seem thicker without the need for a special font. You may wish to disable this if you use a specific color for bold.</dd>
-<dt><code>&#8211;bold-brightens-foreground</code></dt>
+<dt><code>--bold-brightens-foreground</code></dt>
 <dd>If true (default), Eterm will use the &quot;bold&quot; ANSI color attribute to brighten the foreground color by using the high-intensity colors (8 through 15) rather than the low-intensity colors (0 through 7). Note that having a specific color selected for bold will override this.</dd>
-<dt><code>&#8211;blink-brightens-background</code></dt>
+<dt><code>--blink-brightens-background</code></dt>
 <dd>If true (default), Eterm will use the &quot;blink&quot; ANSI color attribute to brighten the background color by using the high-intensity colors (8 through 15) rather than the low-intensity colors (0 through 7).</dd>
-<dt><code>&#8211;colors-suppress-bold</code></dt>
+<dt><code>--colors-suppress-bold</code></dt>
 <dd>If true (default), any colored text (that is, any text not rendered using the default foreground color) will not be given any other special treatment for bolding (e.g., bold font or bold overstrike).</dd>
-<dt><code>&#8211;big-font-key</code><i> keysym</i></dt>
+<dt><code>--big-font-key</code><i> keysym</i></dt>
 <dd>Specify a keysym to increase the font size. Default is Shift and the + key on the keypad. Ctrl-&gt; or Meta-&gt; may also work (if you #define one of the hotkeys in src/feature.h).</dd>
-<dt><code>&#8211;small-font-key</code><i> keysym</i></dt>
+<dt><code>--small-font-key</code><i> keysym</i></dt>
 <dd>Specify a keysym to decrease the font size. Default is Shift and the &#8211; key on the keypad. Ctrl-&lt; or Meta-&lt; may also work (if you #define one of the hotkeys in src/feature.h).</dd>
-<dt><code>&#8211;meta-mod</code><i> num</i></dt>
+<dt><code>--meta-mod</code><i> num</i></dt>
 <dd>Specify which X modifier (1-5) to treat as the Meta key. See <i><a href="/docs/linux/man/1-xmodmap/">xmodmap</a></i>(1) and the output of <code>xmodmap -pm</code> for more details.</dd>
-<dt><code>&#8211;alt-mod</code><i> num</i></dt>
-<dd>Same as <code>&#8211;meta-mod</code>, but for the Alt key.</dd>
-<dt><code>&#8211;numlock-mod</code><i> num</i></dt>
-<dd>Same as <code>&#8211;meta-mod</code>, but for the NumLock key.</dd>
-<dt><code>&#8211;greek-keyboard</code><i> mode</i></dt>
+<dt><code>--alt-mod</code><i> num</i></dt>
+<dd>Same as <code>--meta-mod</code>, but for the Alt key.</dd>
+<dt><code>--numlock-mod</code><i> num</i></dt>
+<dd>Same as <code>--meta-mod</code>, but for the NumLock key.</dd>
+<dt><code>--greek-keyboard</code><i> mode</i></dt>
 <dd>Use Greek keyboard mapping (iso or ibm).</dd>
-<dt><code>&#8211;app-keypad</code></dt>
+<dt><code>--app-keypad</code></dt>
 <dd>Start Eterm in application keypad mode (as opposed to normal keypad mode).</dd>
-<dt><code>&#8211;app-cursor</code></dt>
+<dt><code>--app-cursor</code></dt>
 <dd>Start Eterm in application cursor key mode (as opposed to normal cursor key mode).</dd>
-<dt><code>-L</code><i> num</i><code>, &#8211;save-lines </code><i>num</i></dt>
+<dt><code>-L</code><i> num</i><code>, --save-lines </code><i>num</i></dt>
 <dd>Set the number of lines in the scrollback buffer to <i>num.</i></dd>
-<dt><code>-a</code><i> size</i><code>, &#8211;min-anchor-size </code><i>size</i></dt>
+<dt><code>-a</code><i> size</i><code>, --min-anchor-size </code><i>size</i></dt>
 <dd>Specifies the minimum size, in pixels high, of the scrollbar anchor. <code>NOTE:</code> This causes abnormal scrolling behavior when combined with large scrollback buffers!</dd>
-<dt><code>-w</code><i> width</i><code>, &#8211;border-width </code><i>width</i></dt>
+<dt><code>-w</code><i> width</i><code>, --border-width </code><i>width</i></dt>
 <dd>Set the window&#8217;s border width to <i>width.</i> The border this controls is the gap between the edge of the X window and the edge of the terminal window; this has nothing to do with the window border&#8217;s your window manager supplies.</dd>
-<dt><code>&#8211;print-pipe</code><i> pipe</i></dt>
+<dt><code>--print-pipe</code><i> pipe</i></dt>
 <dd>The pipe for the PrintScreen function.</dd>
-<dt><code>&#8211;cut-chars</code><i> separators</i></dt>
+<dt><code>--cut-chars</code><i> separators</i></dt>
 <dd>The seperators for double-click selection.</dd>
-<dt><code>&#8211;finished-title</code><i> title</i></dt>
-<dd>Specifies the string Eterm should add to its title bar if <code>&#8211;pause</code> is specified and the child process completes.</dd>
-<dt><code>&#8211;finished-text</code><i> text</i></dt>
+<dt><code>--finished-title</code><i> title</i></dt>
+<dd>Specifies the string Eterm should add to its title bar if <code>--pause</code> is specified and the child process completes.</dd>
+<dt><code>--finished-text</code><i> text</i></dt>
 <dd>Same as above, but displays text in the terminal window.</dd>
-<dt><code>&#8211;term-name</code><i> TERM</i></dt>
+<dt><code>--term-name</code><i> TERM</i></dt>
 <dd>Use <i>TERM</i> for the value $TERM.</dd>
-<dt><code>&#8211;pipe-name</code><i> pipe</i></dt>
+<dt><code>--pipe-name</code><i> pipe</i></dt>
 <dd>Specifies a named pipe from which to display output. This is useful for systems where syslog output goes to a named pipe, like <code>/dev/xconsole</code> on Debian.</dd>
-<dt><code>-a </code><i>line</i><code>, &#8211;attribute </code><i>line</i></dt>
+<dt><code>-a </code><i>line</i><code>, --attribute </code><i>line</i></dt>
 <dd>This option is used to pass config file attributes on the command line. <i>line</i> should be a single string, so you will almost certainly have to quote it. The first word of <i>line</i> must be the context (see config file section below) which should parse the rest of the <i>line</i>. So, for example, you could specify the foreground color like so: <code>-a &#8216;color foreground blue&#8217;</code>. Or you could add a binding: <code>-a &#8216;actions bind anymod button1 to script exit&#8217;</code>. Note that this option may only be used with config file attributes that are not context-sensitive; i.e., menus and imageclasses cannot be specified using this option.</dd>
 <dt><code>-C,</code> &#8211;console</dt>
 <dd>Grab console messages. Depending on your system, Eterm may need to be setuid root to do this.</dd>
-<dt><code>-e</code><i> command</i><code>, &#8211;exec </code><i>command</i></dt>
+<dt><code>-e</code><i> command</i><code>, --exec </code><i>command</i></dt>
 <dd>Execute <i>command</i> rather than a shell. Forces Eterm mode.</dd>
-<dt><code>-U</code><i> URL</i><code>, &#8211;url </code><i>URL</i></dt>
+<dt><code>-U</code><i> URL</i><code>, --url </code><i>URL</i></dt>
 <dd>Pick up a &quot;screen&quot; session at <i>URL</i> rather than a local (-U &quot;&quot;) one. URLs look like so (<a href="screen://user@host.dom:port/screen_options">screen://user@host.dom:port/screen_options</a>), with all parts optional, defaulting to &quot;<a href="screen://current_user@localhost:22/-RDD">screen://current_user@localhost:22/-RDD</a>&quot;. Forces Escreen mode, overrides &#8211;exec. Note that only screen-options (see &quot;man screen&quot;) are allowed; do not pass a command (with or without arguments) here: to pass a command to the screen-session, use <i>screen [&lt;options&gt;] &lt;command&gt; [&lt;args&gt;]</i> instead.</dd>
-<dt><code>-Z</code><i> lclport:fw:fwport,delay</i><code>, &#8211;fw </code><i>lclport:fw:fwport,delay</i></dt>
+<dt><code>-Z</code><i> lclport:fw:fwport,delay</i><code>, --fw </code><i>lclport:fw:fwport,delay</i></dt>
 <dd>The URL given to -U is in an intranet behind firewall <i>fw</i> so we&#8217;ll build an SSH-tunnel to that firewall (to port 22/SSH, or <i>fwport</i> if given) from our local machine (using any available port-number, or <i>lclport</i> if given). Then, after <i>delay</i> seconds (or a sensible default if not given), we will try to open a screen session on the host behind the firewall using <i>ssh -p localport &#8230; localhost screen</i> cf. <i>ssh -L</i> </dd>
 </dl>
 <h2>Themes</h2>
@@ -412,7 +405,7 @@ description: "Eterm – the Enlightened terminal emulator for the X Window Syste
 <dd>Tells Eterm to use <i>font_name</i> as the font for this menu. If not given, the default terminal font is used.</dd></dl>
 </dl>
 <dl>
-<dd><code>sep</code> or <code>&#8211;</code></dd>
+<dd><code>sep</code> or <code>--</code></dd>
 <dl>
 <dd>These symbols can be used as shorthand to insert a separator into the menu.</dd></dl>
 </dl>
@@ -502,7 +495,7 @@ description: "Eterm – the Enlightened terminal emulator for the X Window Syste
 <dl>
 <dd><code>bbar_font</code><i> font</i></dd>
 <dl>
-<dd>Font to use for the Escreen buttonbar. The default is <code>-*-helvetica-medium-r-normal&#8211;10-*-*-*-p-*-iso8859-1</code>.</dd></dl>
+<dd>Font to use for the Escreen buttonbar. The default is <code>-*-helvetica-medium-r-normal--10-*-*-*-p-*-iso8859-1</code>.</dd></dl>
 </dl>
 <dl>
 <dd><code>bbar_dock</code> { <code>top</code> | <code>bottom</code> | <code>no</code> }</dd>
@@ -781,7 +774,7 @@ description: "Eterm – the Enlightened terminal emulator for the X Window Syste
 </dl>
 <h2>Escreen</h2>
 <p>Escreen is a screen/twin interface layer which allows Eterm to interoperate with GNU <code>screen</code> and with Massimiliano Ghilardi&#8217;s <code>twin</code> software. This allows Eterm to support multiple subshell sessions within a single window. On the surface, this feature works similarly to the &quot;tabbed&quot; sessions offered by programs like <code>konsole</code> and <code>multi-gnome-terminal</code>. However, Escreen has the advantage of being an interface to existing software, thus providing additional capabilities like multiple regions per display, detach/reattach capability, seamless remote session support, firewall support, and more. </p>
-<p> Escreen support is still somewhat experimental and is thus not compiled into Eterm by default. To enable it, you must compile with <code>&#8211;enable-escreen</code> and/or <code>&#8211;enable-etwin</code> (depending on whether you have screen, twin, or both). If you installed from a package, you can use <code>Eterm &#8211;version</code> and check for either <code>+ESCREEN</code> (enabled) or <code>-ESCREEN</code> (disabled). </p>
+<p> Escreen support is still somewhat experimental and is thus not compiled into Eterm by default. To enable it, you must compile with <code>--enable-escreen</code> and/or <code>--enable-etwin</code> (depending on whether you have screen, twin, or both). If you installed from a package, you can use <code>Eterm --version</code> and check for either <code>+ESCREEN</code> (enabled) or <code>-ESCREEN</code> (disabled). </p>
 <p> For best results, if you wish to use Escreen mode, do so by invoking Eterm with the Escreen theme (<code>Eterm -t Escreen</code>). This theme supplies default key bindings, the basic Escreen menu, color definitions, etc. for use by the Escreen engine. Most importantly, it supplies the required <code>url</code> parameter in order to invoke Escreen mode. </p>
 <p> Consult the README.Escreen file for more in-depth discussion of Escreen mode. </p>
 <h2>Authors</h2>

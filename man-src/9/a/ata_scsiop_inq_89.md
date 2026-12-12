@@ -13,8 +13,7 @@ description: "ata_scsiop_inq_89 – Simulate INQUIRY VPD page 89, ATA info"
 <h2>Arguments</h2>
 <p><i>args</i></p>
 <dl>
-<dd>
-</dd><dd>device IDENTIFY data / SCSI command of interest.</dd></dl>
+<dd>device IDENTIFY data / SCSI command of interest.</dd></dl>
 <p> <i>rbuf</i></p>
 <dl>
 <dd>Response buffer, to which simulated SCSI cmd output is sent.</dd></dl>

@@ -22,8 +22,7 @@ int selabel_lookup_raw(struct selabel_handle *hnd,
 <p> This backend is also used to determine the default context for labeling remotely connected X clients. </p>
 <p> The <i>object_type</i> argument should be set to one of the following values:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>SELABEL_X_PROP</code></dt>
 <dd>The <i>object_name</i> argument specifies the name of a window property, such as &quot;WM_NAME&quot;.</dd>
 <dt><code>SELABEL_X_SELN</code></dt>
@@ -45,8 +44,7 @@ int selabel_lookup_raw(struct selabel_handle *hnd,
 <h2>Options</h2>
 <p>In addition to the global options described in <code><a href="/docs/linux/man/3-selabel_open/">selabel_open</a></code>(3), this backend recognizes the following options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>SELABEL_OPT_PATH</code></dt>
 <dd>A non-null value for this option specifies a path to a file that will be opened in lieu of the standard X contexts file (see the <code>FILES</code> section for details).</dd></dl>
 </dl>

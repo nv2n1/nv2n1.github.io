@@ -18,8 +18,7 @@ description: "sstebz.f –"
 <p> <code>SSTEBZ</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SSTEBZ computes the eigenvalues of a symmetric tridiagonal
  matrix T.  The user may ask for all eigenvalues, all eigenvalues
@@ -32,11 +31,10 @@ description: "sstebz.f –"
  Matrix&quot;, Report CS41, Computer Science Dept., Stanford
  University, July 21, 1966.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>RANGE</i> </dd>
+<dd> <i>RANGE</i> </dd>
 <pre>
           RANGE is CHARACTER*1
           = 'A': (&quot;All&quot;)   all eigenvalues will be found.
@@ -189,11 +187,10 @@ IL = 1 and IU = 0 if N = 0. Not referenced if RANGE = 'A' or 'V'.
                         Cure: Increase the PARAMETER &quot;FUDGE&quot;,
                               recompile, and try again.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Internal Parameters: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   RELFAC  REAL, default = 2.0e0
           The relative tolerance.  An interval (a,b] lies within
@@ -208,18 +205,16 @@ IL = 1 and IU = 0 if N = 0. Not referenced if RANGE = 'A' or 'V'.
           the worst machine around.  Note that this has no effect
           on accuracy of the solution.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 262 of file sstebz.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

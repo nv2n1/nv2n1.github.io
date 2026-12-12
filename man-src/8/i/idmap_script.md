@@ -4,6 +4,7 @@ name: "idmap_script"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-idmap_script/"
+description: "idmap_script - Samba's idmap_script Backend for Winbind"
 ---
 
 idmap_script - Samba's idmap_script Backend for Winbind

@@ -10,43 +10,41 @@ description: "elfedit – Update the ELF header of ELF files."
 
 <p> elfedit &#8211; Update the ELF header of ELF files. </p>
 <h2>SYNOPSIS</h2>
-<p> elfedit [<code>&#8211;input-mach=</code><i>machine</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;input-type=</code><i>type</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;input-osabi=</code><i>osabi</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>&#8211;output-mach=</code><i>machine</i><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>&#8211;output-type=</code><i>type</i><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>&#8211;output-osabi=</code><i>osabi</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-v</code>|<code>&#8211;version</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-h</code>|<code>&#8211;help</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr><i>elffile</i>&#8230;</p>
+<p> elfedit [<code>--input-mach=</code><i>machine</i>]<br/>
+&nbsp;&nbsp;[<code>--input-type=</code><i>type</i>]<br/>
+&nbsp;&nbsp;[<code>--input-osabi=</code><i>osabi</i>]<br/>
+&nbsp;&nbsp;<code>--output-mach=</code><i>machine</i><br/>
+&nbsp;&nbsp;<code>--output-type=</code><i>type</i><br/>
+&nbsp;&nbsp;<code>--output-osabi=</code><i>osabi</i><br/>
+&nbsp;&nbsp;[<code>-v</code>|<code>--version</code>]<br/>
+&nbsp;&nbsp;[<code>-h</code>|<code>--help</code>]<br/>
+&nbsp;&nbsp;<i>elffile</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> <code>elfedit</code> updates the ELF header of ELF files which have the matching ELF machine and file types. The options control how and which fields in the ELF header should be updated. </p>
 <p> <i>elffile</i>&#8230; are the ELF files to be updated. 32-bit and 64-bit ELF files are supported, as are archives containing ELF files.</p>
 <h2>OPTIONS</h2>
-<p> The long and short forms of options, shown here as alternatives, are equivalent. At least one of the <code>&#8211;output-mach</code>, <code>&#8211;output-type</code> and <code>&#8211;output-osabi</code> options must be given.</p>
+<p> The long and short forms of options, shown here as alternatives, are equivalent. At least one of the <code>--output-mach</code>, <code>--output-type</code> and <code>--output-osabi</code> options must be given.</p>
 <dl>
-<dt><code>&#8211;input-mach=</code><i>machine</i></dt>
-<dd> Set the matching input ELF machine type to <i>machine</i>. If <code>&#8211;input-mach</code> isn&#8217;t specified, it will match any ELF machine types. </dd>
+<dt><code>--input-mach=</code><i>machine</i></dt>
+<dd> Set the matching input ELF machine type to <i>machine</i>. If <code>--input-mach</code> isn&#8217;t specified, it will match any ELF machine types. </dd>
 <p> The supported ELF machine types are, <i>L1OM</i>, <i>K1OM</i> and <i>x86-64</i>.</p>
-<dt><code>&#8211;output-mach=</code><i>machine</i></dt>
-<dd> Change the ELF machine type in the ELF header to <i>machine</i>. The supported ELF machine types are the same as <code>&#8211;input-mach</code>.</dd>
-<dt><code>&#8211;input-type=</code><i>type</i></dt>
-<dd> Set the matching input ELF file type to <i>type</i>. If <code>&#8211;input-type</code> isn&#8217;t specified, it will match any ELF file types. </dd>
+<dt><code>--output-mach=</code><i>machine</i></dt>
+<dd> Change the ELF machine type in the ELF header to <i>machine</i>. The supported ELF machine types are the same as <code>--input-mach</code>.</dd>
+<dt><code>--input-type=</code><i>type</i></dt>
+<dd> Set the matching input ELF file type to <i>type</i>. If <code>--input-type</code> isn&#8217;t specified, it will match any ELF file types. </dd>
 <p> The supported ELF file types are, <i>rel</i>, <i>exec</i> and <i>dyn</i>.</p>
-<dt><code>&#8211;output-type=</code><i>type</i></dt>
-<dd> Change the ELF file type in the ELF header to <i>type</i>. The supported ELF types are the same as <code>&#8211;input-type</code>.</dd>
-<dt><code>&#8211;input-osabi=</code><i>osabi</i></dt>
-<dd> Set the matching input ELF file OSABI to <i>osabi</i>. If <code>&#8211;input-osabi</code> isn&#8217;t specified, it will match any ELF OSABIs. </dd>
+<dt><code>--output-type=</code><i>type</i></dt>
+<dd> Change the ELF file type in the ELF header to <i>type</i>. The supported ELF types are the same as <code>--input-type</code>.</dd>
+<dt><code>--input-osabi=</code><i>osabi</i></dt>
+<dd> Set the matching input ELF file OSABI to <i>osabi</i>. If <code>--input-osabi</code> isn&#8217;t specified, it will match any ELF OSABIs. </dd>
 <p> The supported ELF OSABIs are, <i>none</i>, <i></i><i>HPUX</i><i></i>, <i>NetBSD</i>, <i></i><i>GNU</i><i></i>, <i>Linux</i> (alias for <i></i><i>GNU</i><i></i>), <i>Solaris</i>, <i></i><i>AIX</i><i></i>, <i>Irix</i>, <i>FreeBSD</i>, <i></i><i>TRU64</i><i></i>, <i>Modesto</i>, <i>OpenBSD</i>, <i>OpenVMS</i>, <i></i><i>NSK</i><i></i>, <i></i><i>AROS</i><i></i> and <i>FenixOS</i>.</p>
-<dt><code>&#8211;output-osabi=</code><i>osabi</i></dt>
-<dd> Change the ELF OSABI in the ELF header to <i>osabi</i>. The supported ELF OSABI are the same as <code>&#8211;input-osabi</code>.</dd>
+<dt><code>--output-osabi=</code><i>osabi</i></dt>
+<dd> Change the ELF OSABI in the ELF header to <i>osabi</i>. The supported ELF OSABI are the same as <code>--input-osabi</code>.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display the version number of <code>elfedit</code>.</dd>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display the command line options understood by <code>elfedit</code>.</dd>
 <dt><code>@</code><i>file</i></dt>
 <dd> Read command-line options from <i>file</i>. The options read are inserted in place of the original @<i>file</i> option. If <i>file</i> does not exist, or cannot be read, then the option will be treated literally, and not removed. </dd>

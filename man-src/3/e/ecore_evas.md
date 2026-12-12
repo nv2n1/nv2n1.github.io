@@ -500,7 +500,7 @@ description: "Ecore_Evas.h – Evas wrapper functions."
 <p> This function takes four pointers to (already allocated) ints, and places the geometry of ee in them. </p>
 <pre> int x, y, w, h;
  ecore_evas_geometry_get(ee, &amp;x, &amp;y, &amp;w, &amp;h);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>EAPI Evas* ecore_evas_get (Ecore_Evas * ee)</h3>
 <p>Get an Ecore_Evas&#8217;s Evas. </p>
 <p> <code>Parameters:</code></p>

@@ -13,15 +13,15 @@ description: "lttng-ust-cyg-profile — LTTng UST 2.x Function Tracing"
 <p> Compile the application source code with option <code>-finstrument-functions</code> and launch your application either with:</p>
 <dl>
 <dt><code>LD_PRELOAD=liblttng-ust-cyg-profile-fast.so</code> appname</dt>
-<dd></dd></dl>
+</dl>
 <p> or (to use verbose function tracing)</p>
 <dl>
 <dt><code>LD_PRELOAD=liblttng-ust-cyg-profile.so</code> appname</dt>
-<dd></dd></dl>
+</dl>
 <p> All events emitted for function tracing are provided on loglevel TRACE_DEBUG_FUNCTION. The following command can be used to add function tracing events in your trace session:</p>
 <dl>
-<dt><code>lttng enable-event -u -a &#8211;loglevel-only TRACE_DEBUG_FUNCTION</code></dt>
-<dd></dd></dl>
+<dt><code>lttng enable-event -u -a --loglevel-only TRACE_DEBUG_FUNCTION</code></dt>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> For compilers that provide code generation option <code>-finstrument-functions</code> (e.g. GCC and LLVM/Clang) LTTng-UST provides shared libraries that allow users to trace the function flow of their applications. </p>
 <p> Function tracing comes in two flavors (each providing different trade-offs):</p>

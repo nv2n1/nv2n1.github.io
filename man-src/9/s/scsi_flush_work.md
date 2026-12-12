@@ -13,8 +13,7 @@ description: "scsi_flush_work – Flush a Scsi_Host's workqueue."
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to Scsi_Host.</dd></dl>
+<dd>Pointer to Scsi_Host.</dd></dl>
 <h2>Authors</h2>
 <p><code>James Bottomley</code> &lt;James.Bottomley [at] hansenpartnership.com&gt;</p>
 <dl>

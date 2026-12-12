@@ -13,8 +13,7 @@ description: "relay_alloc_buf – allocate a channel buffer"
 <h2>Arguments</h2>
 <p><i>buf</i></p>
 <dl>
-<dd>
-</dd><dd>the buffer struct</dd></dl>
+<dd>the buffer struct</dd></dl>
 <p> <i>size</i></p>
 <dl>
 <dd>total size of the buffer</dd></dl>

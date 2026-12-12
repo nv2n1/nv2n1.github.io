@@ -4,6 +4,7 @@ name: "blk_rq_set_block_pc"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_rq_set_block_pc/"
+description: "blk_rq_set_block_pc - initialize a request to type BLOCK_PC"
 ---
 
 blk_rq_set_block_pc - initialize a request to type BLOCK_PC
@@ -15,7 +16,7 @@ blk_rq_set_block_pc - initialize a request to type BLOCK_PC
 <h2>Arguments</h2>
 
 <i>rq</i>
-<dl><dd></dd><dd>request to be initialized</dd></dl>
+<dl><dd>request to be initialized</dd></dl>
 
 <h2>Copyright</h2>
 

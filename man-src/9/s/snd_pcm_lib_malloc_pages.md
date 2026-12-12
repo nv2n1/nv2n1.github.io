@@ -13,8 +13,7 @@ description: "snd_pcm_lib_malloc_pages – allocate the DMA buffer"
 <h2>Arguments</h2>
 <p><i>substream</i></p>
 <dl>
-<dd>
-</dd><dd>the substream to allocate the DMA buffer to</dd></dl>
+<dd>the substream to allocate the DMA buffer to</dd></dl>
 <p> <i>size</i></p>
 <dl>
 <dd>the requested buffer size in bytes</dd></dl>

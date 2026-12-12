@@ -22,15 +22,15 @@ description: "icclink – little cms device link generator."
 <dd> Black point compensation.</dd>
 <dt><code>-c &lt;0,1,2,3&gt;</code></dt>
 <dd> Precision (0=LowRes, 1=Normal, 2=Hi-res). [defaults to 1]</dd>
-<dt><code>-d&nbsp;<wbr></code><i>description</i></dt>
+<dt><code>-d&nbsp;</code><i>description</i></dt>
 <dd> Description text (quotes can be used).</dd>
 <dt><code>-h &lt;0,1,2,3&gt;</code></dt>
 <dd> Show summary of options and examples.</dd>
-<dt><code>-i&nbsp;<wbr></code><i>profile</i></dt>
+<dt><code>-i&nbsp;</code><i>profile</i></dt>
 <dd> Input profile (defaults to sRGB).</dd>
 <dt><code>-k &lt;0..400&gt; </code></dt>
 <dd> Ink-limiting in % (CMYK only)</dd>
-<dt><code>-o&nbsp;<wbr></code><i>profile</i></dt>
+<dt><code>-o&nbsp;</code><i>profile</i></dt>
 <dd> Output devicelink profile. [defaults to &#8216;devicelink.icm&#8217;]</dd>
 <dt><code>-t &lt;0,1,2,3&gt;</code></dt>
 <dd> Intent (0=Perceptual, 1=Colorimetric, 2=Saturation, 3=Absolute).</dd>

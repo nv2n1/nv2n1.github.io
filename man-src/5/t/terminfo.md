@@ -3851,7 +3851,7 @@ adm3|3|lsi adm3,
 <p>If the terminal can retain display memory above, then the <code>da</code> capability should be given; if display memory can be retained below, then <code>db</code> should be given. These indicate that deleting a line or scrolling may bring non-blank lines up from below or that scrolling back with <code>ri</code> may bring down non-blank lines. </p>
 <h3>Insert/Delete Character</h3>
 <p>There are two basic kinds of intelligent terminals with respect to insert/delete character which can be described using <i>terminfo.</i> The most common insert/delete character operations affect only the characters on the current line and shift characters off the end of the line rigidly. Other terminals, such as the Concept 100 and the Perkin Elmer Owl, make a distinction between typed and untyped blanks on the screen, shifting upon an insert or delete only to an untyped blank on the screen which is either eliminated, or expanded to two untyped blanks. </p>
-<p>You can determine the kind of terminal you have by clearing the screen and then typing text separated by cursor motions. Type ``abc&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;def&#8217;&#8216; using local cursor motions (not spaces) between the ``abc&#8217;&#8216; and the ``def&#8217;&#8216;. Then position the cursor before the ``abc&#8217;&#8216; and put the terminal in insert mode. If typing characters causes the rest of the line to shift rigidly and characters to fall off the end, then your terminal does not distinguish between blanks and untyped positions. If the ``abc&#8217;&#8216; shifts over to the ``def&#8217;&#8216; which then move together around the end of the current line and onto the next as you insert, you have the second type of terminal, and should give the capability <code>in</code>, which stands for ``insert null&#8217;&#8216;. </p>
+<p>You can determine the kind of terminal you have by clearing the screen and then typing text separated by cursor motions. Type ``abc&nbsp;&nbsp;&nbsp;&nbsp;def&#8217;&#8216; using local cursor motions (not spaces) between the ``abc&#8217;&#8216; and the ``def&#8217;&#8216;. Then position the cursor before the ``abc&#8217;&#8216; and put the terminal in insert mode. If typing characters causes the rest of the line to shift rigidly and characters to fall off the end, then your terminal does not distinguish between blanks and untyped positions. If the ``abc&#8217;&#8216; shifts over to the ``def&#8217;&#8216; which then move together around the end of the current line and onto the next as you insert, you have the second type of terminal, and should give the capability <code>in</code>, which stands for ``insert null&#8217;&#8216;. </p>
 <p>While these are two logically separate attributes (one line versus multi-line insert mode, and special treatment of untyped spaces) we have seen no terminals whose insert mode cannot be described with the single attribute. </p>
 <p>Terminfo can describe both terminals which have an insert mode, and terminals which send a simple sequence to open a blank position on the current line. Give as <code>smir</code> the sequence to get into insert mode. Give as <code>rmir</code> the sequence to leave insert mode. Now give as <code>ich1</code> any sequence needed to be sent just before sending the character to be inserted. Most terminals with a true insert mode will not give <code>ich1</code>; terminals which send a sequence to open a screen position should give it here. </p>
 <p>If your terminal has both, insert mode is usually preferable to <code>ich1</code>. Technically, you should not give both unless the terminal actually requires both to be used in combination. Accordingly, some non-curses applications get confused if both are present; the symptom is doubled characters in an update using insert. This requirement is now rare; most <code>ich</code> sequences do not require previous smir, and most smir insert modes do not require <code>ich1</code> before each character. Therefore, the new <code>curses</code> actually assumes this is the case and uses either <code>rmir</code>/<code>smir</code> or <code>ich</code>/<code>ich1</code> as appropriate (but not both). If you have to write an entry to be used under new curses for a terminal old enough to need both, include the <code>rmir</code>/<code>smir</code> sequences in <code>ich1</code>. </p>
@@ -4058,7 +4058,7 @@ adm3|3|lsi adm3,
 &nbsp;.IP&nbsp;&bull;&nbsp;4 and <code>if</code>, the name of a file containing long initialization strings. </p>
 <p>These strings are expected to set the terminal into modes consistent with the rest of the terminfo description. They are normally sent to the terminal, by the <i>init</i> option of the <code>tput</code> program, each time the user logs in. They will be printed in the following order: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>run the program</dt>
 <dd> <p> <code>iprog</code> </p>
@@ -4420,56 +4420,56 @@ adm3|3|lsi adm3,
 <tr VALIGN=top>
 <td>black</td>
 <td><code>COLOR_BLACK</code></td>
-<td>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td>0&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>0, 0, 0
 </td>
 </tr>
 <tr VALIGN=top>
 <td>red</td>
 <td><code>COLOR_RED&nbsp;</code></td>
-<td>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td>1&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>max,0,0
 </td>
 </tr>
 <tr VALIGN=top>
 <td>green</td>
 <td><code>COLOR_GREEN</code></td>
-<td>2&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td>2&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>0,max,0
 </td>
 </tr>
 <tr VALIGN=top>
 <td>yellow</td>
 <td><code>COLOR_YELLOW</code></td>
-<td>3&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td>3&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>max,max,0
 </td>
 </tr>
 <tr VALIGN=top>
 <td>blue</td>
 <td><code>COLOR_BLUE</code></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>0,0,max
 </td>
 </tr>
 <tr VALIGN=top>
 <td>magenta</td>
 <td><code>COLOR_MAGENTA</code></td>
-<td>5&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td>5&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>max,0,max
 </td>
 </tr>
 <tr VALIGN=top>
 <td>cyan</td>
 <td><code>COLOR_CYAN</code></td>
-<td>6&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td>6&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>0,max,max
 </td>
 </tr>
 <tr VALIGN=top>
 <td>white</td>
 <td><code>COLOR_WHITE</code></td>
-<td>7&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td>7&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>max,max,max
 </td>
 </tr>
@@ -4487,56 +4487,56 @@ adm3|3|lsi adm3,
 <tr VALIGN=top>
 <td>black</td>
 <td><code>COLOR_BLACK</code></td>
-<td>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td>0&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>0, 0, 0
 </td>
 </tr>
 <tr VALIGN=top>
 <td>blue</td>
 <td><code>COLOR_BLUE</code></td>
-<td>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td>1&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>0,0,max
 </td>
 </tr>
 <tr VALIGN=top>
 <td>green</td>
 <td><code>COLOR_GREEN</code></td>
-<td>2&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td>2&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>0,max,0
 </td>
 </tr>
 <tr VALIGN=top>
 <td>cyan</td>
 <td><code>COLOR_CYAN</code></td>
-<td>3&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td>3&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>0,max,max
 </td>
 </tr>
 <tr VALIGN=top>
 <td>red</td>
 <td><code>COLOR_RED&nbsp;</code></td>
-<td>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>max,0,0
 </td>
 </tr>
 <tr VALIGN=top>
 <td>magenta</td>
 <td><code>COLOR_MAGENTA</code></td>
-<td>5&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td>5&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>max,0,max
 </td>
 </tr>
 <tr VALIGN=top>
 <td>yellow</td>
 <td><code>COLOR_YELLOW</code></td>
-<td>6&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td>6&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>max,max,0
 </td>
 </tr>
 <tr VALIGN=top>
 <td>white</td>
 <td><code>COLOR_WHITE</code></td>
-<td>7&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+<td>7&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>max,max,max
 </td>
 </tr>

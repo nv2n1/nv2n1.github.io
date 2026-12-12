@@ -24,8 +24,7 @@ description: "cdrwtool – perform various actions on a CD-R, CD-RW, and DVD-R"
 <p> The <code>cdwrtool</code> command can perform certain actions on a CD-R, CD-RW, or DVD-R device. Mainly these are blanking the media, formating it for use with the packet-cd device, and applying an UDF filesystem. </p>
 <p> The most common usage is probably the `quick setup&#8217; option:</p>
 <dl>
-<dt>
-</dt><dd> <code>cdrwtool -d </code><i>device</i><code> -q</code></dd></dl>
+<dd> <code>cdrwtool -d </code><i>device</i><code> -q</code></dd></dl>
 <p> which will blank the disc, format it as one large track, and write the UDF filesystem structures. </p>
 <p> Other options get and set various parameters of how the device is set up, and provide for different offsets, modes and settings from the defaults. </p>
 <p> The usefulness of most of the options is not explained. </p>

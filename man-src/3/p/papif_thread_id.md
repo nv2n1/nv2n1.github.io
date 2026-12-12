@@ -14,7 +14,7 @@ description: "PAPIF_thread_id –"
 <p><code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_thread_id(&nbsp;<wbr>C_INT id&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_thread_id(&nbsp;C_INT id&nbsp;)</code></dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_thread_id</code></dd></dl>

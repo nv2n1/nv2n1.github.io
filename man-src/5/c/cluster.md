@@ -69,7 +69,7 @@ description: "cluster.conf – configuration file for cman and related daemons"
 <dd>messages at this level and up will be sent to syslog, default &quot;info&quot;</dd>
 <dt><code>logfile_priority</code></dt>
 <dd>messages at this level and up will be written to log file, default &quot;info&quot;</dd>
-<dt><code>logfile &nbsp;<wbr> </code></dt>
+<dt><code>logfile &nbsp; </code></dt>
 <dd>the log file name, default /var/log/cluster/&lt;daemon&gt;.log </dd>
 <pre><code>debug=on
 a shortcut for logfile_priority=&quot;debug&quot;

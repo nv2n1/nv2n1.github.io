@@ -4,6 +4,7 @@ name: "fvwmbanner"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fvwmbanner/"
+description: "FvwmBanner - the Fvwm Banner module"
 ---
 
 FvwmBanner - the Fvwm Banner module 

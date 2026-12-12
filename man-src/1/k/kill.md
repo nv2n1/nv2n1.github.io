@@ -18,12 +18,12 @@ description: "kill – send a signal to a process"
 <dt><code>&lt;pid&gt; [&#8230;]</code></dt>
 <dd> Send signal to every &lt;pid&gt; listed.</dd>
 <dt><code>-&lt;signal&gt;</code></dt>
-<dd> <code>-s &lt;signal&gt;</code> <code>&#8211;signal &lt;signal&gt;</code> Specify the <code>signal</code> to be sent. The signal can be specified by using name or number. The behavior of signals is explained in <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7) manual page.</dd>
-<dt><code>-q</code>, <code>&#8211;queue </code><i>value</i></dt>
+<dd> <code>-s &lt;signal&gt;</code> <code>--signal &lt;signal&gt;</code> Specify the <code>signal</code> to be sent. The signal can be specified by using name or number. The behavior of signals is explained in <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7) manual page.</dd>
+<dt><code>-q</code>, <code>--queue </code><i>value</i></dt>
 <dd> Use <code><a href="/docs/linux/man/3-sigqueue/">sigqueue</a>(3)</code> rather than <code><a href="/docs/linux/man/2-kill/">kill</a>(2)</code> and the value argument is used to specify an integer to be sent with the signal. If the receiving process has installed a handler for this signal using the SA_SIGINFO flag to <code><a href="/docs/linux/man/2-sigaction/">sigaction</a>(2)</code> , then it can obtain this data via the si_value field of the siginfo_t structure.</dd>
-<dt><code>-l</code>, <code>&#8211;list</code> [<i>signal</i>]</dt>
+<dt><code>-l</code>, <code>--list</code> [<i>signal</i>]</dt>
 <dd> List signal names. This option has optional argument, which will convert signal number to signal name, or other way round.</dd>
-<dt><code>-L</code>,<code>&nbsp;&#8211;table</code></dt>
+<dt><code>-L</code>,<code>&nbsp;--table</code></dt>
 <dd> List signal names in a nice table.</dd>
 </dl>
 <h2>NOTES</h2>

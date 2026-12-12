@@ -13,8 +13,7 @@ description: "sq_remap – Map a physical address through the Store Queues"
 <h2>Arguments</h2>
 <p><i>phys</i></p>
 <dl>
-<dd>
-</dd><dd>Physical address of mapping.</dd></dl>
+<dd>Physical address of mapping.</dd></dl>
 <p> <i>size</i></p>
 <dl>
 <dd>Length of mapping.</dd></dl>

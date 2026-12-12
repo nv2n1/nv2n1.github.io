@@ -4,6 +4,7 @@ name: "udp_driver_envs"
 section: "3"
 letter: "u"
 url: "/docs/linux/man/3-udp_driver_envs/"
+description: "Env Variables - The udp driver uses the following environment variables * GLOBUS_HOSTNAME Used when setting the hostname in the contact string *..."
 ---
 
 Env Variables - 
@@ -18,7 +19,7 @@ Env Variables -
  
 
  
-&nbsp;<wbr> The udp driver uses the following environment variables
+&nbsp; The udp driver uses the following environment variables
 <dl><dt>*
 </dt><dd>GLOBUS_HOSTNAME Used when setting the hostname in the contact string
 </dd><dt>*

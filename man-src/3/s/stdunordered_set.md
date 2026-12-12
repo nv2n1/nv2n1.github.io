@@ -4,6 +4,7 @@ name: "stdunordered_set"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdunordered_set/"
+description: "std::unordered_set<Key,Hash,KeyEqual,Allocator>::~unordered_set - std::unordered_set<Key,Hash,KeyEqual,Allocator>::~unordered_set"
 ---
 
 std::unordered_set&lt;Key,Hash,KeyEqual,Allocator&gt;::~unordered_set - std::unordered_set&lt;Key,Hash,KeyEqual,Allocator&gt;::~unordered_set

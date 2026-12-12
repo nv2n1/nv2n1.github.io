@@ -10,30 +10,29 @@ description: "readlink – print resolved symbolic links or canonical file names
 
 <p> readlink &#8211; print resolved symbolic links or canonical file names </p>
 <h2>SYNOPSIS</h2>
-<p> <code>readlink</code> [<i>,OPTION/</i>]&#8230; <i>,FILE/</i>&#8230;</p>
+<p> <code>readlink</code> [<i>OPTION</i>]&#8230; <i>FILE</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Note <a href="/docs/linux/man/1-realpath/">realpath</a>(1) is the preferred command to use for canonicalization functionality. </p>
 <p> Print value of a symbolic link or canonical file name</p>
 <dl>
-<dt><code>-f</code>, <code>&#8211;canonicalize</code></dt>
+<dt><code>-f</code>, <code>--canonicalize</code></dt>
 <dd> canonicalize by following every symlink in every component of the given name recursively; all but the last component must exist</dd>
-<dt><code>-e</code>, <code>&#8211;canonicalize-existing</code></dt>
+<dt><code>-e</code>, <code>--canonicalize-existing</code></dt>
 <dd> canonicalize by following every symlink in every component of the given name recursively, all components must exist</dd>
-<dt><code>-m</code>, <code>&#8211;canonicalize-missing</code></dt>
+<dt><code>-m</code>, <code>--canonicalize-missing</code></dt>
 <dd> canonicalize by following every symlink in every component of the given name recursively, without requirements on components existence</dd>
-<dt><code>-n</code>, <code>&#8211;no-newline</code></dt>
+<dt><code>-n</code>, <code>--no-newline</code></dt>
 <dd> do not output the trailing delimiter</dd>
-<dt> <code>-q</code>, <code>&#8211;quiet</code></dt>
-<dt><code>-s</code>, <code>&#8211;silent</code></dt>
-<dd>
-</dd><dd>suppress most error messages (on by default)</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt> <code>-q</code>, <code>--quiet</code></dt>
+<dt><code>-s</code>, <code>--silent</code></dt>
+<dd>suppress most error messages (on by default)</dd>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> report error messages</dd>
-<dt><code>-z</code>, <code>&#8211;zero</code></dt>
+<dt><code>-z</code>, <code>--zero</code></dt>
 <dd> end each output line with NUL, not newline</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Dmitry V. Levin.</p>

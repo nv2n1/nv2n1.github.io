@@ -4,6 +4,7 @@ name: "snd_ac97_bus"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_ac97_bus/"
+description: "snd_ac97_bus - create an AC97 bus component"
 ---
 
 snd_ac97_bus - create an AC97 bus component
@@ -15,7 +16,7 @@ snd_ac97_bus - create an AC97 bus component
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>the card instance</dd></dl>
+<dl><dd>the card instance</dd></dl>
  
 
  <i>num</i>

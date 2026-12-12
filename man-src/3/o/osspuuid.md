@@ -15,67 +15,43 @@ description: "OSSP::uuid – OSSP uuid Perl Binding"
 <p>The TIE-style API is a functionality-reduced wrapper around the OO-style API and intended for very high-level convenience programming:</p>
 <dl COMPACT>
 <dt>&quot;use OSSP::uuid;&quot;</dt>
-<dd>
-</dd><dt><code>tie</code>&quot; my $uuid, &#8216;OSSP::uuid::tie&#8217;, $mode, &#8230;;&quot;</dt>
-<dd>
-</dd><dt>&quot;$uuid = [ $mode, &#8230; ];&quot;</dt>
-<dd>
-</dd><dt>&quot;print &quot;UUID=$uuid
+<dt><code>tie</code>&quot; my $uuid, &#8216;OSSP::uuid::tie&#8217;, $mode, &#8230;;&quot;</dt>
+<dt>&quot;$uuid = [ $mode, &#8230; ];&quot;</dt>
+<dt>&quot;print &quot;UUID=$uuid
 &quot;;&quot;</dt>
-<dd>
-</dd><dt>&quot;untie $uuid;&quot;</dt>
-<dd></dd></dl>
+<dt>&quot;untie $uuid;&quot;</dt>
+</dl>
 <h3>OO-STYLE API</h3>
 <p>The OO-style API is a wrapper around the C-style API and intended for high-level regular programming.</p>
 <dl COMPACT>
 <dt>&quot;use OSSP::uuid;&quot;</dt>
-<dd>
-</dd><dt>&quot;my $uuid = &quot;<code>new</code>&quot; OSSP::uuid;&quot;</dt>
-<dd>
-</dd><dt>&quot;$uuid-&gt;&quot;<code>load</code>&quot;($name);&quot;</dt>
-<dd>
-</dd><dt>&quot;$uuid-&gt;&quot;<code>make</code>&quot;($mode, &#8230;);&quot;</dt>
-<dd>
-</dd><dt>&quot;$result = $uuid-&gt;&quot;<code>isnil</code>&quot;();&quot;</dt>
-<dd>
-</dd><dt>&quot;$result = $uuid-&gt;&quot;<code>compare</code>&quot;($uuid2);&quot;</dt>
-<dd>
-</dd><dt>&quot;$uuid-&gt;&quot;<code>import</code>&quot;($fmt, $data_ptr);&quot;</dt>
-<dd>
-</dd><dt>&quot;$data_ptr = $uuid-&gt;&quot;<code>export</code>&quot;($fmt);&quot;</dt>
-<dd>
-</dd><dt>&quot;[(]$str[, $rc)] = $uuid-&gt;&quot;<code>error</code>&quot;();&quot;</dt>
-<dd>
-</dd><dt>&quot;$ver = $uuid-&gt;&quot;<code>version</code>&quot;();&quot;</dt>
-<dd>
-</dd><dt>&quot;undef $uuid;&quot;</dt>
-<dd></dd></dl>
+<dt>&quot;my $uuid = &quot;<code>new</code>&quot; OSSP::uuid;&quot;</dt>
+<dt>&quot;$uuid-&gt;&quot;<code>load</code>&quot;($name);&quot;</dt>
+<dt>&quot;$uuid-&gt;&quot;<code>make</code>&quot;($mode, &#8230;);&quot;</dt>
+<dt>&quot;$result = $uuid-&gt;&quot;<code>isnil</code>&quot;();&quot;</dt>
+<dt>&quot;$result = $uuid-&gt;&quot;<code>compare</code>&quot;($uuid2);&quot;</dt>
+<dt>&quot;$uuid-&gt;&quot;<code>import</code>&quot;($fmt, $data_ptr);&quot;</dt>
+<dt>&quot;$data_ptr = $uuid-&gt;&quot;<code>export</code>&quot;($fmt);&quot;</dt>
+<dt>&quot;[(]$str[, $rc)] = $uuid-&gt;&quot;<code>error</code>&quot;();&quot;</dt>
+<dt>&quot;$ver = $uuid-&gt;&quot;<code>version</code>&quot;();&quot;</dt>
+<dt>&quot;undef $uuid;&quot;</dt>
+</dl>
 <p> Additionally, the strings <tt>&quot;v1&quot;</tt>, <tt>&quot;v3&quot;</tt>, <tt>&quot;v4&quot;</tt>, <tt>&quot;v5&quot;</tt> and <tt>&quot;mc&quot;</tt> can be used in <tt>$mode</tt> and the strings <tt>&quot;bin&quot;</tt>, <tt>&quot;str&quot;</tt>, and <tt>&quot;txt&quot;</tt> can be used for <tt>$fmt</tt>.</p>
 <h3>C-STYLE API</h3>
 <p>The C-style API is a direct mapping of the <code>OSSP</code><code> uuid</code> ISO-C API to Perl and is intended for low-level programming. See <i><a href="/docs/linux/man/3-uuid/">uuid</a></i>(3) for a description of the functions and their expected arguments.</p>
 <dl COMPACT>
 <dt>&quot;use OSSP::uuid qw(:all);&quot;</dt>
-<dd>
-</dd><dt>&quot;my $uuid; $rc = &quot;<code>uuid_create</code>&quot;($uuid);&quot;</dt>
-<dd>
-</dd><dt>&quot;$rc = &quot;<code>uuid_load</code>&quot;($uuid, $name);&quot;</dt>
-<dd>
-</dd><dt>&quot;$rc = &quot;<code>uuid_make</code>&quot;($uuid, $mode, &#8230;);&quot;</dt>
-<dd>
-</dd><dt>&quot;$rc = &quot;<code>uuid_isnil</code>&quot;($uuid, $result);&quot;</dt>
-<dd>
-</dd><dt>&quot;$rc = &quot;<code>uuid_compare</code>&quot;($uuid, $uuid2, $result);&quot;</dt>
-<dd>
-</dd><dt>&quot;$rc = &quot;<code>uuid_import</code>&quot;($uuid, $fmt, $data_ptr, $data_len);&quot;</dt>
-<dd>
-</dd><dt>&quot;$rc = &quot;<code>uuid_export</code>&quot;($uuid, $fmt, $data_ptr, $data_len);&quot;</dt>
-<dd>
-</dd><dt>&quot;$str = &quot;<code>uuid_error</code>&quot;($rc);&quot;</dt>
-<dd>
-</dd><dt>&quot;$ver = &quot;<code>uuid_version</code>&quot;();&quot;</dt>
-<dd>
-</dd><dt>&quot;$rc = &quot;<code>uuid_destroy</code>&quot;($uuid);&quot;</dt>
-<dd></dd></dl>
+<dt>&quot;my $uuid; $rc = &quot;<code>uuid_create</code>&quot;($uuid);&quot;</dt>
+<dt>&quot;$rc = &quot;<code>uuid_load</code>&quot;($uuid, $name);&quot;</dt>
+<dt>&quot;$rc = &quot;<code>uuid_make</code>&quot;($uuid, $mode, &#8230;);&quot;</dt>
+<dt>&quot;$rc = &quot;<code>uuid_isnil</code>&quot;($uuid, $result);&quot;</dt>
+<dt>&quot;$rc = &quot;<code>uuid_compare</code>&quot;($uuid, $uuid2, $result);&quot;</dt>
+<dt>&quot;$rc = &quot;<code>uuid_import</code>&quot;($uuid, $fmt, $data_ptr, $data_len);&quot;</dt>
+<dt>&quot;$rc = &quot;<code>uuid_export</code>&quot;($uuid, $fmt, $data_ptr, $data_len);&quot;</dt>
+<dt>&quot;$str = &quot;<code>uuid_error</code>&quot;($rc);&quot;</dt>
+<dt>&quot;$ver = &quot;<code>uuid_version</code>&quot;();&quot;</dt>
+<dt>&quot;$rc = &quot;<code>uuid_destroy</code>&quot;($uuid);&quot;</dt>
+</dl>
 <p> Additionally, the following constants are exported for use in <tt>$rc</tt>, <tt>$mode</tt>, <tt>$fmt</tt> and <tt>$ver</tt>: </p>
 <p> <tt>&quot;UUID_VERSION&quot;</tt>, <tt>&quot;UUID_LEN_BIN&quot;</tt>, <tt>&quot;UUID_LEN_STR&quot;</tt>, <tt>&quot;UUID_RC_OK&quot;</tt>, <tt>&quot;UUID_RC_ARG&quot;</tt>, <tt>&quot;UUID_RC_MEM&quot;</tt>, <tt>&quot;UUID_RC_SYS&quot;</tt>, <tt>&quot;UUID_RC_INT&quot;</tt>, <tt>&quot;UUID_RC_IMP&quot;</tt>, <tt>&quot;UUID_MAKE_V1&quot;</tt>, <tt>&quot;UUID_MAKE_V3&quot;</tt>, <tt>&quot;UUID_MAKE_V4&quot;</tt>, <tt>&quot;UUID_MAKE_V5&quot;</tt>, <tt>&quot;UUID_MAKE_MC&quot;</tt>, <tt>&quot;UUID_FMT_BIN&quot;</tt>, <tt>&quot;UUID_FMT_STR&quot;</tt>, <tt>&quot;UUID_FMT_SIV&quot;</tt>, <tt>&quot;UUID_FMT_TXT&quot;</tt>.</p>
 <h2>Examples</h2>

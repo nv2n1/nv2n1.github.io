@@ -5,6 +5,7 @@ name: "nvme-get-log"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-get-log/"
+description: "nvme-get-log - Retrieves a log page from an NVMe device"
 ---
 
 nvme-get-log - Retrieves a log page from an NVMe device 
@@ -36,37 +37,31 @@ nvme get - log&lt;device&gt;[--log - id = &lt;log - id&gt; | -i&lt;log - id&gt;]
 
  -l &lt;log-len&gt;, --log-len=&lt;log-len&gt;
 <dl>
-<dt>
-</dt><dd> Allocates a buffer of &lt;log-len&gt; bytes size and requests this many bytes be returned in the constructed NVMe command. This param is mandatory.</dd></dl>
+<dd> Allocates a buffer of &lt;log-len&gt; bytes size and requests this many bytes be returned in the constructed NVMe command. This param is mandatory.</dd></dl>
  
 
  -i &lt;log-id&gt;, --log-id=&lt;log-id&gt;
 <dl>
-<dt>
-</dt><dd> Sets the commands requested log-id to &lt;log-id&gt;. Defaults to 0.</dd></dl>
+<dd> Sets the commands requested log-id to &lt;log-id&gt;. Defaults to 0.</dd></dl>
  
 
  -n &lt;nsid&gt;, --namespace-id=&lt;nsid&gt;
 <dl>
-<dt>
-</dt><dd> Sets the command's nsid value to the given nsid. Defaults to 0xffffffff if not given. This option may not affect anything depending on the log page, which may or may not be specific to a namespace.</dd></dl>
+<dd> Sets the command's nsid value to the given nsid. Defaults to 0xffffffff if not given. This option may not affect anything depending on the log page, which may or may not be specific to a namespace.</dd></dl>
  
 
  -b, --raw-binary
 <dl>
-<dt>
-</dt><dd> Print the raw log buffer to stdout.</dd></dl>
+<dd> Print the raw log buffer to stdout.</dd></dl>
 
 <h2>EXAMPLES</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Get 512 bytes from log page 2 
+<dd> &bull; Get 512 bytes from log page 2 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme get-log /dev/nvme0 --log-id=2 --log-len=512
 </pre></dd></dl>
  
@@ -75,11 +70,9 @@ nvme get - log&lt;device&gt;[--log - id = &lt;log - id&gt; | -i&lt;log - id&gt;]
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Have the program return the raw log page in binary: 
+<dd> &bull; Have the program return the raw log page in binary: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme get-log /dev/nvme0 -log-id=2 --log-len=512 --raw-binary &gt; log_page_2.raw
 # nvme get-log /dev/nvme0 -i 2 -l 512 -b &gt; log_page_2.raw
 </pre></dd></dl>

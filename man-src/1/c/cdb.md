@@ -52,13 +52,13 @@ description: "cdb – Constant DataBase manipulation tool"
 <p> <code>cdb -s</code> will analyze <i>dbfile</i> and print summary to standard output. Statistics include: total number of rows in a file, minimum, average and maximum key and value lengths, hash tables (max 256) and entries used, number of hash collisions (that is, more than one key point to the same hash table entry), minimum, average and maximum hash table size (of non-empty tables), and number of keys that sits at 10 different distances from it&#8217;s calculated hash table index &#8212; keys in distance 0 requires only one hash table lookup, 1 &#8212; two and so on; more keys at greater distance means slower database search. </p>
 <h3>Input/Output Format</h3>
 <p> By default, <code>cdb</code> expects (for create operation) or writes (for dump/list) native cdb format data. Cdb native format is a sequence of records in a form: </p>
-<p>&nbsp;<wbr>+<i>klen</i>,<i>vlen</i>:<i>key</i>-&gt;<i>val</i>
+<p>&nbsp;+<i>klen</i>,<i>vlen</i>:<i>key</i>-&gt;<i>val</i>
 <br/>
  where &quot;+&quot;, &quot;,&quot;, &quot;:&quot;, &quot;-&quot;, &quot;&gt;&quot; and &quot;
 &quot; (newline) are literal characters, <i>klen</i> and <i>vlen</i> are length of key and value as decimal numbers, and <i>key</i> and <i>val</i> are key and value themselves. Series of records terminated by an empty line. This is the only format where key and value may contain any character including newline, zero (\0) and so on. </p>
 <p> When <code>-l</code> option requested (list keys mode), <code>cdb</code> will produce slightly modified output in a form: <br/>
  <br/>
-&nbsp;<wbr>+<i>klen</i>:<i>key</i>\n <br/>
+&nbsp;+<i>klen</i>:<i>key</i>\n <br/>
  (note <i>vlen</i> and <i>val</i> are omitted, together with surrounding delimiters). </p>
 <p> If <code>-m</code> option is given, <code>cdb</code> will expect or produce one line for every record (newline is a record delimiter), and every line should contain optional whitespace, key, whitespace and value up to end of line. Lines started with hash character (#) and empty lines are ignored. This is the same format as <code><a href="/docs/linux/man/1-mkmap/">mkmap</a></code>(1) utility expects. </p>
 <h2>OPTIONS SUMMARY</h2>

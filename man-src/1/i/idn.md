@@ -15,36 +15,36 @@ description: "idn – Internationalized Domain Names command line tool"
 <p> Internationalized Domain Name (IDN) convert STRINGS, or standard input. </p>
 <p> Command line interface to the internationalized domain name library. </p>
 <p> All strings are expected to be encoded in the preferred charset used by your locale. Use `&#8211;debug&#8217; to find out what this charset is. You can override the charset used by setting environment variable CHARSET. </p>
-<p> To process a string that starts with `-&#8216;, for example `-foo&#8217;, use `&#8211;&#8216; to signal the end of parameters, as in `idn <code>&#8211;quiet</code> <code>-a</code> <code>&#8212;</code> <code>-foo</code>&#8216;. </p>
+<p> To process a string that starts with `-&#8216;, for example `-foo&#8217;, use `&#8211;&#8216; to signal the end of parameters, as in `idn <code>--quiet</code> <code>-a</code> <code>&#8212;</code> <code>-foo</code>&#8216;. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print help and exit</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print version and exit</dd>
-<dt><code>-s</code>, <code>&#8211;stringprep</code></dt>
+<dt><code>-s</code>, <code>--stringprep</code></dt>
 <dd> Prepare string according to nameprep profile</dd>
-<dt><code>-d</code>, <code>&#8211;punycode-decode</code></dt>
+<dt><code>-d</code>, <code>--punycode-decode</code></dt>
 <dd> Decode Punycode</dd>
-<dt><code>-e</code>, <code>&#8211;punycode-encode</code></dt>
+<dt><code>-e</code>, <code>--punycode-encode</code></dt>
 <dd> Encode Punycode</dd>
-<dt><code>-a</code>, <code>&#8211;idna-to-ascii</code></dt>
+<dt><code>-a</code>, <code>--idna-to-ascii</code></dt>
 <dd> Convert to ACE according to IDNA (default mode)</dd>
-<dt><code>-u</code>, <code>&#8211;idna-to-unicode</code></dt>
+<dt><code>-u</code>, <code>--idna-to-unicode</code></dt>
 <dd> Convert from ACE according to IDNA</dd>
-<dt><code>&#8211;allow-unassigned</code></dt>
+<dt><code>--allow-unassigned</code></dt>
 <dd> Toggle IDNA AllowUnassigned flag (default off)</dd>
-<dt><code>&#8211;usestd3asciirules</code></dt>
+<dt><code>--usestd3asciirules</code></dt>
 <dd> Toggle IDNA UseSTD3ASCIIRules flag (default off)</dd>
-<dt><code>&#8211;no-tld</code></dt>
-<dd> Don&#8217;t check string for TLD specific rules Only for <code>&#8211;idna-to-ascii</code> and <code>&#8211;idna-to-unicode</code></dd>
-<dt><code>-n</code>, <code>&#8211;nfkc</code></dt>
+<dt><code>--no-tld</code></dt>
+<dd> Don&#8217;t check string for TLD specific rules Only for <code>--idna-to-ascii</code> and <code>--idna-to-unicode</code></dd>
+<dt><code>-n</code>, <code>--nfkc</code></dt>
 <dd> Normalize string according to Unicode v3.2 NFKC</dd>
-<dt><code>-p</code>, <code>&#8211;profile</code>=<i>STRING</i></dt>
+<dt><code>-p</code>, <code>--profile</code>=<i>STRING</i></dt>
 <dd> Use specified stringprep profile instead Valid stringprep profiles: `Nameprep&#8217;, `iSCSI&#8217;, `Nodeprep&#8217;, `Resourceprep&#8217;, `trace&#8217;, `SASLprep&#8217;</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Print debugging information</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Silent operation</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Simon Josefsson.</p>
@@ -58,6 +58,5 @@ description: "idn – Internationalized Domain Names command line tool"
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>idn</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>idn</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info idn</code></dd></dl>
+<dd> <code>info idn</code></dd></dl>
 <p> should give you access to the complete manual. </p>

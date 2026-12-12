@@ -16,5 +16,5 @@ description: "expectk – Expect with Tk support"
 <p> The differences between the Expectk and Expect environment follows. </p>
 <p> The <code>send</code> command is Tk&#8217;s. Expect&#8217;s <code>send</code> command can be invoked by the name <code>exp_send</code>. (For compatibility, Expect allows either <code>send</code> or <code>exp_send</code> to be used.) </p>
 <p> Scripts may be invoked implicitly on systems which support the #! notation by marking the script executable, and making the first line in your script: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>#!/usr/local/bin/expectk -f</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>#!/usr/local/bin/expectk -f</p>
 <p> Of course, the path must accurately describe where <code>Expectk</code> lives. /usr/local/bin is just an example. </p>

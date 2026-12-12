@@ -5,6 +5,7 @@ name: "sha3sum"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sha3sum/"
+description: "sha3sum - Print or Check SHA-3 Checksums"
 ---
 
 sha3sum - Print or Check SHA-3 Checksums 

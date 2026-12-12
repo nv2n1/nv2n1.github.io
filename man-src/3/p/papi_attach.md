@@ -33,7 +33,7 @@ original executing thread.
 @retval PAPI_EISRUN 
  The event set is currently counting events. 
 @par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>* int EventSet = PAPI_NULL;
 * unsigned long pid;
 * pid = fork( );

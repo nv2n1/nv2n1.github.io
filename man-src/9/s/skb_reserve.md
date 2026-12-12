@@ -4,6 +4,7 @@ name: "skb_reserve"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_reserve/"
+description: "skb_reserve - adjust headroom"
 ---
 
 skb_reserve - adjust headroom
@@ -15,7 +16,7 @@ skb_reserve - adjust headroom
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to alter</dd></dl>
+<dl><dd>buffer to alter</dd></dl>
  
 
  <i>len</i>

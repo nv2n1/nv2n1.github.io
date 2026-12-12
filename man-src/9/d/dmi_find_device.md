@@ -13,8 +13,7 @@ description: "dmi_find_device – find onboard device by type/name"
 <h2>Arguments</h2>
 <p><i>type</i></p>
 <dl>
-<dd>
-</dd><dd>device type or <code>DMI_DEV_TYPE_ANY</code> to match all device types</dd></dl>
+<dd>device type or <code>DMI_DEV_TYPE_ANY</code> to match all device types</dd></dl>
 <p> <i>name</i></p>
 <dl>
 <dd>device name string or <code>NULL</code> to match all</dd></dl>

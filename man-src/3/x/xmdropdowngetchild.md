@@ -21,8 +21,7 @@ description: "XmDropDownGetChild — A DropDown function that is used to access 
 <dt><i>child</i></dt>
 <dd>Specifies a component within the DropDown. The following are legal values for this parameter:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmDROPDOWN_LABEL</code></dd>
 <dt> &bull;</dt>

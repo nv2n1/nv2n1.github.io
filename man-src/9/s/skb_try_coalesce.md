@@ -10,12 +10,11 @@ description: "skb_try_coalesce – try to merge skb to prior one"
 <p>skb_try_coalesce &#8211; try to merge skb to prior one</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool skb_try_coalesce(struct sk_buff&nbsp;<wbr>*&nbsp;<wbr></code><i>to</i><code>, struct sk_buff&nbsp;<wbr>*&nbsp;<wbr></code><i>from</i><code>, bool&nbsp;<wbr>*&nbsp;<wbr></code><i>fragstolen</i><code>, int&nbsp;<wbr>*&nbsp;<wbr></code><i>delta_truesize</i><code>);</code></dt></dl>
+<dt> <code>bool skb_try_coalesce(struct sk_buff&nbsp;*&nbsp;</code><i>to</i><code>, struct sk_buff&nbsp;*&nbsp;</code><i>from</i><code>, bool&nbsp;*&nbsp;</code><i>fragstolen</i><code>, int&nbsp;*&nbsp;</code><i>delta_truesize</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>to</i></p>
 <dl>
-<dd>
-</dd><dd>prior buffer</dd></dl>
+<dd>prior buffer</dd></dl>
 <p> <i>from</i></p>
 <dl>
 <dd>buffer to add</dd></dl>

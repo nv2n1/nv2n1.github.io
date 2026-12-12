@@ -21,7 +21,7 @@ description: "rxecho – Route AX.25 packets between ports transparently."
 <dd>Display the version.</dd></dl>
 <h2>Files</h2>
 <pre>/etc/ax25/axports
-<br>
+<br/>
 /etc/ax25/rxecho.conf</pre>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/5-axports/">axports</a></code>(5), <code>rxecho.conf</code>(5), <code><a href="/docs/linux/man/8-kissattach/">kissattach</a></code>(8).</p>

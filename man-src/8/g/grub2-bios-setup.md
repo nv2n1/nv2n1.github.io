@@ -20,21 +20,21 @@ description: "grub-bios-setup — Set up images to boot from a device."
 <p>You should not normally run this program directly. Use grub-install instead. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;allow-floppy</code></dt>
+<dt><code>--allow-floppy</code></dt>
 <dd>Make the device also bootable as a floppy. This option is the default for /dev/fdX devices. Some BIOSes will not boot images created with this option. </dd>
-<dt><code>&#8211;boot-image</code>=<i>FILE</i></dt>
+<dt><code>--boot-image</code>=<i>FILE</i></dt>
 <dd>Use FILE as the boot image. The default value is <code>boot.img</code>. </dd>
-<dt><code>&#8211;core-image</code>=<i>FILE</i></dt>
+<dt><code>--core-image</code>=<i>FILE</i></dt>
 <dd>Use FILE as ther core image. The default value is <code>core.img</code>. </dd>
-<dt><code>&#8211;directory</code>=<i>DIR</i></dt>
+<dt><code>--directory</code>=<i>DIR</i></dt>
 <dd>Use GRUB files in the directory DIR. The default value is <code>/boot/grub</code>. </dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd>Install even if problems are detected. </dd>
-<dt><code>&#8211;device-map</code>=<i>FILE</i></dt>
+<dt><code>--device-map</code>=<i>FILE</i></dt>
 <dd>Use FILE as the device map. The default value is /boot/grub/device.map . </dd>
-<dt><code>&#8211;skip-fs-probe</code></dt>
+<dt><code>--skip-fs-probe</code></dt>
 <dd>Do not probe DEVICE for filesystems. </dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>Print verbose messages. </dd>
 </dl>
 <h2>See Also</h2>

@@ -5,6 +5,7 @@ name: "cpancover"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cpancover/"
+description: "cpancover - report coverage statistics on CPAN modules"
 ---
 
 cpancover - report coverage statistics on CPAN modules 

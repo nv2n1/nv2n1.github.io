@@ -15,7 +15,7 @@ description: "gnutls_global_deinit – API function"
 <h2>ARGUMENTS</h2>
 <dl>
 <dt> void</dt>
-<dd></dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> This function deinitializes the global data, that were initialized using <code>gnutls_global_init()</code>.</p>
 <h2>REPORTING BUGS</h2>

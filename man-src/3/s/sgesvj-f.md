@@ -27,7 +27,7 @@ description: "sgesvj.f –"
  matrix, and V is an N-by-N orthogonal matrix. The diagonal elements
  of SIGMA are the singular values of A. The columns of U and V are the
  left and the right singular vectors of A, respectively.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOBA</i> </dd>
@@ -187,7 +187,7 @@ description: "sgesvj.f –"
  &gt; 0 : SGESVJ did not converge in the maximal allowed number (30)
  of sweeps. The output may still be useful. See the
  description of WORK.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -200,27 +200,27 @@ description: "sgesvj.f –"
 <p> <code>Further Details: </code></p>
 <dl>
 <dd>The orthogonal N-by-N matrix V is obtained as a product of Jacobi plane rotations. The rotations are implemented as fast scaled rotations of Anda and Park [1]. In the case of underflow of the Jacobi angle, a modified Jacobi transformation of Drmac [4] is used. Pivot strategy uses column interchanges of de Rijk [2]. The relative accuracy of the computed singular values and the accuracy of the computed singular vectors (in angle metric) is as guaranteed by the theory of Demmel and Veselic [3]. The condition number that determines the accuracy in the full rank case is essentially min_{D=diag} kappa(A*D), where kappa(.) is the spectral condition number. The best performance of this Jacobi SVD procedure is achieved if used in an accelerated version of Drmac and Veselic [5,6], and it is the kernel routine in the SIGMA library [7]. Some tunning parameters (marked with [TP]) are available for the implementer. </dd>
-<p>&nbsp;<wbr>The computational range for the nonzero singular values is the machine number interval&nbsp;<wbr>(&nbsp;<wbr>UNDERFLOW , OVERFLOW&nbsp;<wbr>). In extreme cases, even denormalized singular values can be computed with the corresponding gradual loss of accurate digits.</dl>
+<p>&nbsp;The computational range for the nonzero singular values is the machine number interval&nbsp;(&nbsp;UNDERFLOW , OVERFLOW&nbsp;). In extreme cases, even denormalized singular values can be computed with the corresponding gradual loss of accurate digits.</dl>
 <p> <code>Contributors: </code></p>
 <dl>
 <dd>Zlatko Drmac (Zagreb, Croatia) and Kresimir Veselic (Hagen, Germany)</dd></dl>
 <p> <code>References: </code></p>
 <dl>
 <dd>[1] A. A. Anda and H. Park: Fast plane rotations with dynamic scaling. </dd>
-<p>&nbsp;<wbr>SIAM J. matrix Anal. Appl., Vol. 15&nbsp;<wbr>(1994), pp. 162-174.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>[2]&nbsp;<wbr>P. P. M. De Rijk: A one-sided Jacobi algorithm for computing the singular value decomposition on a vector computer.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>SIAM J. Sci. Stat. Comp., Vol. 10&nbsp;<wbr>(1998), pp. 359-371.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>[3]&nbsp;<wbr>J. Demmel and K. Veselic: Jacobi method is more accurate than QR.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>[4]&nbsp;<wbr>Z. Drmac: Implementation of Jacobi rotations for accurate singular value computation in floating point arithmetic.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>SIAM J. Sci. Comp., Vol. 18&nbsp;<wbr>(1997), pp. 1200-1222.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>[5]&nbsp;<wbr>Z. Drmac and K. Veselic: New fast and accurate Jacobi SVD algorithm I.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>SIAM J. Matrix Anal. Appl. Vol. 35, No. 2&nbsp;<wbr>(2008), pp. 1322-1342.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>LAPACK Working note 169.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>[6]&nbsp;<wbr>Z. Drmac and K. Veselic: New fast and accurate Jacobi SVD algorithm II.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>SIAM J. Matrix Anal. Appl. Vol. 35, No. 2&nbsp;<wbr>(2008), pp. 1343-1362.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>LAPACK Working note 170.&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>[7]&nbsp;<wbr>Z. Drmac: SIGMA &#8211; mathematical software library for accurate SVD, PSV, QSVD,&nbsp;<wbr>(H,K)-SVD computations. </p>
-<p>&nbsp;<wbr>Department of Mathematics, University of Zagreb, 2008.</dl>
+<p>&nbsp;SIAM J. matrix Anal. Appl., Vol. 15&nbsp;(1994), pp. 162-174.&nbsp; </p>
+<p>&nbsp;[2]&nbsp;P. P. M. De Rijk: A one-sided Jacobi algorithm for computing the singular value decomposition on a vector computer.&nbsp; </p>
+<p>&nbsp;SIAM J. Sci. Stat. Comp., Vol. 10&nbsp;(1998), pp. 359-371.&nbsp; </p>
+<p>&nbsp;[3]&nbsp;J. Demmel and K. Veselic: Jacobi method is more accurate than QR.&nbsp; </p>
+<p>&nbsp;[4]&nbsp;Z. Drmac: Implementation of Jacobi rotations for accurate singular value computation in floating point arithmetic.&nbsp; </p>
+<p>&nbsp;SIAM J. Sci. Comp., Vol. 18&nbsp;(1997), pp. 1200-1222.&nbsp; </p>
+<p>&nbsp;[5]&nbsp;Z. Drmac and K. Veselic: New fast and accurate Jacobi SVD algorithm I.&nbsp; </p>
+<p>&nbsp;SIAM J. Matrix Anal. Appl. Vol. 35, No. 2&nbsp;(2008), pp. 1322-1342.&nbsp; </p>
+<p>&nbsp;LAPACK Working note 169.&nbsp; </p>
+<p>&nbsp;[6]&nbsp;Z. Drmac and K. Veselic: New fast and accurate Jacobi SVD algorithm II.&nbsp; </p>
+<p>&nbsp;SIAM J. Matrix Anal. Appl. Vol. 35, No. 2&nbsp;(2008), pp. 1343-1362.&nbsp; </p>
+<p>&nbsp;LAPACK Working note 170.&nbsp; </p>
+<p>&nbsp;[7]&nbsp;Z. Drmac: SIGMA &#8211; mathematical software library for accurate SVD, PSV, QSVD,&nbsp;(H,K)-SVD computations. </p>
+<p>&nbsp;Department of Mathematics, University of Zagreb, 2008.</dl>
 <p> <code>Bugs, Examples and Comments: </code></p>
 <dl>
 <dd>Please report all bugs and send interesting test examples and comments to drmac [at] math.hr. Thank you.</dd></dl>

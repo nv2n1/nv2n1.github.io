@@ -5,6 +5,7 @@ name: "qstail"
 section: "1"
 letter: "q"
 url: "/docs/linux/man/1-qstail/"
+description: "qstail - an utility printing the end of a log file starting at the specified pattern."
 ---
 
 qstail - an utility printing the end of a log file starting at the specified pattern. 

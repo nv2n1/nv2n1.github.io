@@ -45,11 +45,11 @@ jrunscript[options][arguments...]
 <dd> Evaluate the given script file (batch mode).</dd>
 <dt>-f &#8211;</dt>
 <dd> Read and evaluate a script from standard input (interactive mode).</dd>
-<dt>-help&nbsp;<wbr></dt>
+<dt>-help&nbsp;</dt>
 <dd> Output help message and exit.</dd>
-<dt>-?&nbsp;<wbr></dt>
+<dt>-?&nbsp;</dt>
 <dd> Output help message and exit.</dd>
-<dt>-q&nbsp;<wbr></dt>
+<dt>-q&nbsp;</dt>
 <dd> List all script engines available and exit.</dd></dl>
 </dl>
 <h2>ARGUMENTS</h2>
@@ -86,4 +86,4 @@ Hello World
 <p> test.js is script file to execute and arg1, arg2 and arg3 are passed to script as script arguments. Script can access these using &quot;arguments&quot; array.</p>
 <h2>SEE ALSO</h2>
 <p> If JavaScript is used, then before evaluating any user defined script, jrunscript initializes certain built-in functions and objects. These JavaScript built-ins are documented in <i>jsdocs</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/tools/share/jsdocs/allclasses-noframe.html.">http://docs.oracle.com/javase/7/docs/technotes/tools/share/jsdocs/allclasses-noframe.html.</a> </p>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

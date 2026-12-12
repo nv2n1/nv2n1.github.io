@@ -17,8 +17,7 @@ description: "gpgsm-gencert.sh – Generate an X.509 certificate request"
 <p> <code><a href="/docs/linux/man/1-gpgsm/">gpgsm</a></code>(1), <code><a href="/docs/linux/man/1-gpg-agent/">gpg-agent</a></code>(1), <code><a href="/docs/linux/man/1-scdaemon/">scdaemon</a></code>(1) </p>
 <p> The full documentation for this tool is maintained as a Texinfo manual. If GnuPG and the info program are properly installed at your site, the command </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 info gnupg
 </pre>

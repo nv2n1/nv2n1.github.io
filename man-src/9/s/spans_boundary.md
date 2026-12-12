@@ -13,8 +13,7 @@ description: "spans_boundary – Check a packet can be ISA DMA'd"
 <h2>Arguments</h2>
 <p><i>skb</i></p>
 <dl>
-<dd>
-</dd><dd>The buffer to check</dd></dl>
+<dd>The buffer to check</dd></dl>
 <h2>Description</h2>
 <p>Returns true if the buffer cross a DMA boundary on a PC. The poor thing can only DMA within a 64K block not across the edges of it.</p>
 <h2>Author</h2>

@@ -5,6 +5,7 @@ name: "nvme-fw-log"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-fw-log/"
+description: "nvme-fw-log - Send NVMe Firmware log page request, returns result and log"
 ---
 
 nvme-fw-log - Send NVMe Firmware log page request, returns result and log 
@@ -33,30 +34,25 @@ nvme-fw-log - Send NVMe Firmware log page request, returns result and log
 
  -b, --raw-binary
 <dl>
-<dt>
-</dt><dd> Print the raw fw log buffer to stdout.</dd></dl>
+<dd> Print the raw fw log buffer to stdout.</dd></dl>
 
 <h2>EXAMPLES</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Print the firmware log page in a human readable format: 
+<dd> &bull; Print the firmware log page in a human readable format: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme fw-log /dev/nvme0
 </pre></dd></dl>
 </dl>
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Print the log firmware to a file: 
+<dd> &bull; Print the log firmware to a file: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme fw-log /dev/nvme0 --raw-binary &gt; fw_log.raw
 </pre></dd></dl>
  

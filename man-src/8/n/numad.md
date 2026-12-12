@@ -76,7 +76,7 @@ description: "numad – A user-level daemon that provides placement advice and p
 <h2>Environment Variables</h2>
 <dl>
 <dt>None.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Examples</h2>
 <p>Numad can be run as a system daemon and can be managed by the standard init mechanisms of the host. </p>
 <p> If interactive (manual) control is desired, you can start the daemon manually by typing: </p>

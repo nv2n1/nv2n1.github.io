@@ -10,12 +10,11 @@ description: "rio_destid_next – return next destID in use"
 <p>rio_destid_next &#8211; return next destID in use</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>u16 rio_destid_next(struct rio_net&nbsp;<wbr>*&nbsp;<wbr></code><i>net</i><code>, u16&nbsp;<wbr></code><i>from</i><code>);</code></dt></dl>
+<dt> <code>u16 rio_destid_next(struct rio_net&nbsp;*&nbsp;</code><i>net</i><code>, u16&nbsp;</code><i>from</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>net</i></p>
 <dl>
-<dd>
-</dd><dd>RIO network</dd></dl>
+<dd>RIO network</dd></dl>
 <p> <i>from</i></p>
 <dl>
 <dd>destination ID from which search shall continue</dd></dl>

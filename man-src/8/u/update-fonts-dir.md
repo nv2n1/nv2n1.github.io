@@ -17,8 +17,8 @@ description: "update-fonts-dir – compile fonts.dir files"
 <p> The format of <i>fonts.dir</i> files is described in the <code>mkfontdir</code>(1x) manual page. </p>
 <p> An example of how to use <code>update-fonts-dir</code> in package maintainer scripts is provided in the Debian Policy Manual.</p>
 <h2>Options</h2>
-<p><code>-h</code>, <code>&#8211;help</code> displays a brief usage message and exits. </p>
-<p> <code>-7</code>, <code>&#8211;x11r7-layout</code> switches the font layout to the one introduced in X11R7: fonts in <i>/usr/share/fonts/X11/</i>directory (default is: fonts in <i>/usr/lib/X11/fonts/</i>directory)</p>
+<p><code>-h</code>, <code>--help</code> displays a brief usage message and exits. </p>
+<p> <code>-7</code>, <code>--x11r7-layout</code> switches the font layout to the one introduced in X11R7: fonts in <i>/usr/share/fonts/X11/</i>directory (default is: fonts in <i>/usr/lib/X11/fonts/</i>directory)</p>
 <h2>Operands</h2>
 <p><code>update-fonts-dir</code> takes one or more X font directory names to operate on as operands. Only the final path component of the directory name should be specified; e.g.,</p>
 <dl>

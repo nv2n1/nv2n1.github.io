@@ -21,7 +21,7 @@ description: "sgebak.f –"
 <pre> SGEBAK forms the right or left eigenvectors of a real general matrix
  by backward transformation on the computed eigenvectors of the
  balanced matrix output by SGEBAL.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOB</i> </dd>
@@ -65,7 +65,7 @@ description: "sgebak.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

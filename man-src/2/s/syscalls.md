@@ -39,7 +39,7 @@ description: "syscalls – Linux system calls"
 <p> The list of system calls that are available as at kernel 5.10 (or in a few cases only on older kernels) is as follows: </p>
 <table>
 <tr VALIGN=top>
-<td><code>System call</code>&nbsp;<wbr>&nbsp;</td>
+<td><code>System call</code>&nbsp;&nbsp;</td>
 <td><code>Kernel</code></td>
 <td><code>Notes</code>
 </td>
@@ -2844,8 +2844,7 @@ description: "syscalls – Linux system calls"
 <p> Some system calls only ever existed on Linux architectures that have since been removed from the kernel:</p>
 <dl>
 <dt>AVR32 (port removed in Linux 4.12)</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>*</dt>
 <dd> <code><a href="/docs/linux/man/2-pread/">pread</a></code>(2)</dd>
@@ -2853,8 +2852,7 @@ description: "syscalls – Linux system calls"
 <dd> <code><a href="/docs/linux/man/2-pwrite/">pwrite</a></code>(2)</dd></dl>
 </dl>
 <dt>Blackfin (port removed in Linux 4.17)</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>*</dt>
 <dd> <code>bfin_spinlock</code>(2) (added in Linux 2.6.22)</dd>
@@ -2870,8 +2868,7 @@ description: "syscalls – Linux system calls"
 <dd> <code>sram_free</code>(2) (added in Linux 2.6.22)</dd></dl>
 </dl>
 <dt>Metag (port removed in Linux 4.17)</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>*</dt>
 <dd> <code>metag_get_tls</code>(2) (add in Linux 3.9)</dd>
@@ -2883,8 +2880,7 @@ description: "syscalls – Linux system calls"
 <dd> <code>metag_setglobalbit</code>(2) (add in Linux 3.9)</dd></dl>
 </dl>
 <dt>Tile (port removed in Linux 4.17)</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>*</dt>
 <dd> <code>cmpxchg_badaddr</code>(2) (added in Linux 2.6.36)</dd></dl>
@@ -2906,8 +2902,7 @@ description: "syscalls – Linux system calls"
 <dd> Linux 2.4 increased the size of user and group IDs from 16 to 32 bits. To support this change, a range of system calls were added (e.g., <code><a href="/docs/linux/man/2-chown32/">chown32</a></code>(2), <code><a href="/docs/linux/man/2-getuid32/">getuid32</a></code>(2), <code><a href="/docs/linux/man/2-getgroups32/">getgroups32</a></code>(2), <code><a href="/docs/linux/man/2-setresuid32/">setresuid32</a></code>(2)), superseding earlier calls of the same name without the &quot;32&quot; suffix.</dd>
 <dt>*</dt>
 <dd> Linux 2.4 added support for applications on 32-bit architectures to access large files (i.e., files for which the sizes and file offsets can&#8217;t be represented in 32 bits.) To support this change, replacements were required for system calls that deal with file offsets and sizes. Thus the following system calls were added: <code><a href="/docs/linux/man/2-fcntl64/">fcntl64</a></code>(2), <code><a href="/docs/linux/man/2-getdents64/">getdents64</a></code>(2), <code><a href="/docs/linux/man/2-stat64/">stat64</a></code>(2), <code><a href="/docs/linux/man/2-statfs64/">statfs64</a></code>(2), <code><a href="/docs/linux/man/2-truncate64/">truncate64</a></code>(2), and their analogs that work with file descriptors or symbolic links. These system calls supersede the older system calls which, except in the case of the &quot;stat&quot; calls, have the same name without the &quot;64&quot; suffix.</dd>
-<dt>
-</dt><dd> On newer platforms that only have 64-bit file access and 32-bit UIDs/GIDs (e.g., alpha, ia64, s390x, x86-64), there is just a single version of the UID/GID and file access system calls. On platforms (typically, 32-bit platforms) where the *64 and *32 calls exist, the other versions are obsolete.</dd>
+<dd> On newer platforms that only have 64-bit file access and 32-bit UIDs/GIDs (e.g., alpha, ia64, s390x, x86-64), there is just a single version of the UID/GID and file access system calls. On platforms (typically, 32-bit platforms) where the *64 and *32 calls exist, the other versions are obsolete.</dd>
 <dt>*</dt>
 <dd> The <i>rt_sig*</i> calls were added in kernel 2.2 to support the addition of real-time signals (see <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7)). These system calls supersede the older system calls of the same name without the &quot;rt_&quot; prefix.</dd>
 <dt>*</dt>

@@ -10,11 +10,11 @@ description: "FQ-PIE – Flow Queue Proportional Integral controller Enhanced"
 <p>FQ-PIE &#8211; Flow Queue Proportional Integral controller Enhanced</p>
 <h2>Synopsis</h2>
 <p><code>tc qdisc &#8230; fq_pie</code> [ <code>limit</code> PACKETS ] [ <code>flows</code> NUMBER ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[&nbsp;<code>target</code>&nbsp;TIME&nbsp;]&nbsp;[&nbsp;<code>tupdate</code>&nbsp;TIME&nbsp;] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[&nbsp;<code>alpha</code>&nbsp;NUMBER&nbsp;]&nbsp;[&nbsp;<code>beta</code>&nbsp;NUMBER&nbsp;] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[&nbsp;<code>quantum</code>&nbsp;BYTES&nbsp;]&nbsp;[&nbsp;<code>memory_limit</code>&nbsp;BYTES&nbsp;] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[&nbsp;<code>ecn_prob</code>&nbsp;PERENTAGE&nbsp;]&nbsp;[&nbsp;[<code>no</code>]<code>ecn</code>&nbsp;] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[&nbsp;[<code>no</code>]<code>bytemode</code>&nbsp;]&nbsp;[&nbsp;[<code>no_</code>]<code>dq_rate_estimator</code>&nbsp;] </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<code>target</code>&nbsp;TIME&nbsp;]&nbsp;[&nbsp;<code>tupdate</code>&nbsp;TIME&nbsp;] </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<code>alpha</code>&nbsp;NUMBER&nbsp;]&nbsp;[&nbsp;<code>beta</code>&nbsp;NUMBER&nbsp;] </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<code>quantum</code>&nbsp;BYTES&nbsp;]&nbsp;[&nbsp;<code>memory_limit</code>&nbsp;BYTES&nbsp;] </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;<code>ecn_prob</code>&nbsp;PERENTAGE&nbsp;]&nbsp;[&nbsp;[<code>no</code>]<code>ecn</code>&nbsp;] </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;[<code>no</code>]<code>bytemode</code>&nbsp;]&nbsp;[&nbsp;[<code>no_</code>]<code>dq_rate_estimator</code>&nbsp;] </p>
 <h2>Description</h2>
 <p>FQ-PIE (Flow Queuing with Proportional Integral controller Enhanced) is a queuing discipline that combines Flow Queuing with the PIE AQM scheme. FQ-PIE uses a Jenkins hash function to classify incoming packets into different flows and is used to provide a fair share of the bandwidth to all the flows using the qdisc. Each such flow is managed by the PIE algorithm. </p>
 <h2>Algorithm</h2>
@@ -54,14 +54,14 @@ description: "FQ-PIE – Flow Queue Proportional Integral controller Enhanced"
  qdisc fq_pie 8001: root refcnt 2 limit 10240p flows 1024 target 15.0ms tupdate 16.0ms alpha 2 beta 20 quantum 1514b memory_limit 32Mb ecn_prob 10<br/>
 &nbsp;Sent 159173586 bytes 105261 pkt&nbsp;(dropped 24, overlimits 0 requeues 0)<br/>
 &nbsp;backlog 75700b 50p requeues 0<br/>
-&nbsp;<wbr>&nbsp;pkts_in 105311 overlimit 0 overmemory 0 dropped 24 ecn_mark 0<br/>
-&nbsp;<wbr>&nbsp;new_flow_count 7332 new_flows_len 0 old_flows_len 4 memory_used 108800 # tc qdisc add dev eth0 root fq_pie dq_rate_estimator<br/>
+&nbsp;&nbsp;pkts_in 105311 overlimit 0 overmemory 0 dropped 24 ecn_mark 0<br/>
+&nbsp;&nbsp;new_flow_count 7332 new_flows_len 0 old_flows_len 4 memory_used 108800 # tc qdisc add dev eth0 root fq_pie dq_rate_estimator<br/>
  # tc -s qdisc show dev eth0<br/>
  qdisc fq_pie 8001: root refcnt 2 limit 10240p flows 1024 target 15.0ms tupdate 16.0ms alpha 2 beta 20 quantum 1514b memory_limit 32Mb ecn_prob 10 dq_rate_estimator<br/>
 &nbsp;Sent 8263620 bytes 5550 pkt&nbsp;(dropped 4, overlimits 0 requeues 0)<br/>
 &nbsp;backlog 805448b 532p requeues 0<br/>
-&nbsp;<wbr>&nbsp;pkts_in 6082 overlimit 0 overmemory 0 dropped 4 ecn_mark 0<br/>
-&nbsp;<wbr>&nbsp;new_flow_count 94 new_flows_len 0 old_flows_len 8 memory_used 1157632 </p>
+&nbsp;&nbsp;pkts_in 6082 overlimit 0 overmemory 0 dropped 4 ecn_mark 0<br/>
+&nbsp;&nbsp;new_flow_count 94 new_flows_len 0 old_flows_len 8 memory_used 1157632 </p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-tc/">tc</a></code>(8), <code><a href="/docs/linux/man/8-tc-pie/">tc-pie</a></code>(8), <code><a href="/docs/linux/man/8-tc-fq_codel/">tc-fq_codel</a></code>(8) </p>
 <h2>Sources</h2>

@@ -4,6 +4,7 @@ name: "ncl_gqplci"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqplci/"
+description: "GQPLCI (Inquire polyline color index) - gets the polyline color index."
 ---
 
 GQPLCI (Inquire polyline color index) - gets the polyline color index.

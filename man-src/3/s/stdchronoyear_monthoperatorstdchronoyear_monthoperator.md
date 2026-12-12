@@ -4,6 +4,7 @@ name: "stdchronoyear_monthoperatorstdchronoyear_monthoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoyear_monthoperatorstdchronoyear_monthoperator/"
+description: "std::chrono::year_month::operator+=,std::chrono::year_month::operator-= - std::chrono::year_month::operator+=,std::chrono::year_month::operator-="
 ---
 
 std::chrono::year_month::operator+=,std::chrono::year_month::operator-= - std::chrono::year_month::operator+=,std::chrono::year_month::operator-=
@@ -39,6 +40,6 @@ ym += kilomonths{1}; // OK
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;performs arithmetic on year_month 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;performs arithmetic on year_month 
 operator+ <i>(function)</i> 
 operator- 

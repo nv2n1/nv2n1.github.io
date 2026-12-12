@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-p2bin/"
 description: "p2bin – convert code files into hex files"
 ---
 
-<p> <code>p2bin &#8211; convert code files into hex files</code></p>
+<p> <code>p2bin -- convert code files into hex files</code></p>
 <h2>SYNTAX</h2>
 <p> <code>p2bin</code> [ option(s) ] &lt;name(s)&gt; [ further options/names ] </p>
 <h2>DESCRIPTION</h2>

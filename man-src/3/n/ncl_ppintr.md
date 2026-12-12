@@ -4,6 +4,7 @@ name: "ncl_ppintr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ppintr/"
+description: "PPINTR - generates and returns a set of trapezoids representing the interior of the \"intersection\" polygon, which consists of all points that are inside..."
 ---
 
 PPINTR - generates and returns a set of trapezoids representing the interior of the &quot;intersection&quot; polygon, which consists of all points that are inside both the clip polygon and the subject polygon.

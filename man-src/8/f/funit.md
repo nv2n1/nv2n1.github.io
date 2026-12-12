@@ -10,7 +10,7 @@ description: "funit – runs frysk's JUnit testsuite"
 <p>funit &#8211; runs frysk&#8217;s JUnit testsuite</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>funit</code> [<code>-r&nbsp;<wbr></code><i>repeat-count</i>] [<code>&#8211;console&nbsp;<wbr></code><i>CONSOLE_LOG=LEVEL</i>] [<code>&#8211;log&nbsp;<wbr></code><i>LOG=LEVEL</i>] [<code>&#8211;arch&nbsp;<wbr></code><i>arch</i>] [<code>-n</code>] [<code>&#8211;stress</code>] [<code>&#8211;all</code>] [<code>-e&nbsp;<wbr></code><i>test-spec</i>] [<code>-i&nbsp;<wbr></code><i>test-spec</i>] [<i>test-class</i><code>&nbsp;<wbr>&#8230;</code>] [<code>-timeout&nbsp;<wbr></code><i>timeout</i>]</dt></dl>
+<dt> <code>funit</code> [<code>-r&nbsp;</code><i>repeat-count</i>] [<code>--console&nbsp;</code><i>CONSOLE_LOG=LEVEL</i>] [<code>--log&nbsp;</code><i>LOG=LEVEL</i>] [<code>--arch&nbsp;</code><i>arch</i>] [<code>-n</code>] [<code>--stress</code>] [<code>--all</code>] [<code>-e&nbsp;</code><i>test-spec</i>] [<code>-i&nbsp;</code><i>test-spec</i>] [<i>test-class</i><code>&nbsp;&#8230;</code>] [<code>-timeout&nbsp;</code><i>timeout</i>]</dt></dl>
 <h2>Description</h2>
 <p><code>funit</code></p>
 <dd>runs frysk&#8217;s entire JUnit testsuite, or just the specified <i>test-class</i>s. </dd>

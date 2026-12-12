@@ -10,7 +10,7 @@ description: "euimage-pack-image – ***TECH PREVIEW***"
 
 <p> euimage-pack-image &#8211; ***TECH PREVIEW***</p>
 <h2>SYNOPSIS</h2>
-<p> euimage-pack-image [&#8211;progress | <code>&#8211;no-progress]</code> [&#8211;debug] [&#8211;debugger]</p>
+<p> euimage-pack-image [&#8211;progress | <code>--no-progress]</code> [&#8211;debug] [&#8211;debugger]</p>
 <dl>
 <dt>[&#8211;version] [-h]</dt>
 <dd> IMAGE_FILE MD_FILE</dd></dl>
@@ -26,16 +26,16 @@ description: "euimage-pack-image – ***TECH PREVIEW***"
 <dd> metadata for the image to pack (required)</dd></dl>
 <h3>optional arguments:</h3>
 <dl>
-<dt><code>&#8211;progress</code></dt>
+<dt><code>--progress</code></dt>
 <dd> show progress (the default when run interactively)</dd>
-<dt><code>&#8211;no-progress</code></dt>
+<dt><code>--no-progress</code></dt>
 <dd> do not show progress (the default when run non-interactively)</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> show debugging output</dd>
-<dt><code>&#8211;debugger</code></dt>
+<dt><code>--debugger</code></dt>
 <dd> launch interactive debugger on error</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show the program&#8217;s version and exit</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> show this help message and exit </dd>
 </dl>

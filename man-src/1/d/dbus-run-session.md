@@ -25,8 +25,7 @@ description: "dbus-run-session – start a process as a new D-Bus session"
 <p> dbus-run-session &#8212; make check </p>
 <p> or (in <code><a href="/docs/linux/man/1-automake/">automake</a></code>(1)): </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   AM_TESTS_ENVIRONMENT = export MY_DEBUG=all;
   LOG_COMPILER = dbus-run-session
@@ -34,24 +33,20 @@ description: "dbus-run-session – start a process as a new D-Bus session"
 </pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;config-file=</code><i>FILENAME</i>, <code>&#8211;config-file</code> <i>FILENAME</i></p>
+<p> <code>--config-file=</code><i>FILENAME</i>, <code>--config-file</code> <i>FILENAME</i></p>
 <dl>
-<dt>
-</dt><dd> Pass <code>&#8211;config-file=</code><i>FILENAME</i> to the bus daemon, instead of passing it the <code>&#8211;session</code> argument. See <code><a href="/docs/linux/man/1-dbus-daemon/">dbus-daemon</a></code>(1).</dd></dl>
-<p> <code>&#8211;dbus-daemon=</code><i>BINARY</i>, <code>&#8211;dbus-daemon</code> <i>BINARY</i></p>
+<dd> Pass <code>--config-file=</code><i>FILENAME</i> to the bus daemon, instead of passing it the <code>--session</code> argument. See <code><a href="/docs/linux/man/1-dbus-daemon/">dbus-daemon</a></code>(1).</dd></dl>
+<p> <code>--dbus-daemon=</code><i>BINARY</i>, <code>--dbus-daemon</code> <i>BINARY</i></p>
 <dl>
-<dt>
-</dt><dd> Run <i>BINARY</i> as <code><a href="/docs/linux/man/1-dbus-daemon/">dbus-daemon</a></code>(1), instead of searching the <code>PATH</code> in the usual way for an executable called <code>dbus-daemon</code>.</dd></dl>
-<p> <code>&#8211;help</code></p>
+<dd> Run <i>BINARY</i> as <code><a href="/docs/linux/man/1-dbus-daemon/">dbus-daemon</a></code>(1), instead of searching the <code>PATH</code> in the usual way for an executable called <code>dbus-daemon</code>.</dd></dl>
+<p> <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Print usage information and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> Print usage information and exit.</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print the version of dbus-run-session and exit.</dd></dl>
+<dd> Print the version of dbus-run-session and exit.</dd></dl>
 <h2>EXIT STATUS</h2>
-<p> <code>dbus-run-session</code> exits with the exit status of <i>PROGRAM</i>, 0 if the <code>&#8211;help</code> or <code>&#8211;version</code> options were used, 127 on an error within <code>dbus-run-session</code> itself, or 128+<i>n</i> if the <i>PROGRAM</i> was killed by signal <i>n</i>.</p>
+<p> <code>dbus-run-session</code> exits with the exit status of <i>PROGRAM</i>, 0 if the <code>--help</code> or <code>--version</code> options were used, 127 on an error within <code>dbus-run-session</code> itself, or 128+<i>n</i> if the <i>PROGRAM</i> was killed by signal <i>n</i>.</p>
 <h2>ENVIRONMENT</h2>
 <p> <code>PATH</code> is searched to find <i>PROGRAM</i>, and (if the &#8211;dbus-daemon option is not used or its argument does not contain a <code>/</code> character) to find <code>dbus-daemon</code>. </p>
 <p> The session bus&#8217; address is made available to <i>PROGRAM</i> in the environment variable <code>DBUS_SESSION_BUS_ADDRESS</code>. </p>

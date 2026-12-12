@@ -17,9 +17,8 @@ description: "dirsplit – splits directory into multiple with equal size"
 <h2>OPTIONS</h2>
 <dl>
 <dt>Run dirsplit <code>-h</code> to get the basic usage info.</dt>
-<dd>
-</dd><dt>Run dirsplit <code>-H</code> to get the whole option overview and description.</dt>
-<dd></dd></dl>
+<dt>Run dirsplit <code>-H</code> to get the whole option overview and description.</dt>
+</dl>
 <h2>EXAMPLES</h2>
 <p> Run dirsplit <code>-H</code> to see the commented examples.</p>
 <h2>AUTHOR</h2>

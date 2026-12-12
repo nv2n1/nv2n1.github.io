@@ -4,6 +4,7 @@ name: "stdexperimentalsimd_abimax_fixed_size"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalsimd_abimax_fixed_size/"
+description: "std::experimental::simd_abi::max_fixed_size - std::experimental::simd_abi::max_fixed_size"
 ---
 
 std::experimental::simd_abi::max_fixed_size - std::experimental::simd_abi::max_fixed_size

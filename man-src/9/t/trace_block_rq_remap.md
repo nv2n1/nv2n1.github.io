@@ -13,8 +13,7 @@ description: "trace_block_rq_remap – map request for a block operation request
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>queue holding the operation</dd></dl>
+<dd>queue holding the operation</dd></dl>
 <p> <i>rq</i></p>
 <dl>
 <dd>block IO operation request</dd></dl>

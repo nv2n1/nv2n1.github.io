@@ -4,6 +4,7 @@ name: "stdswapstdshared_lock"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdswapstdshared_lock/"
+description: "std::swap(std::shared_lock) - std::swap(std::shared_lock)"
 ---
 
 std::swap(std::shared_lock) - std::swap(std::shared_lock)
@@ -30,5 +31,5 @@ lhs, rhs - lock wrappers whose states to swap
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps the data members with another shared_lock 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps the data members with another shared_lock 
 swap <i>(public member function)</i> 

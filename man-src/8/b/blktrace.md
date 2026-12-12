@@ -22,7 +22,7 @@ description: "blktrace – generate traces of the i/o traffic on block devices"
 <dt>&#8211;</dt>
 <dd>blktrace stores the extracted data into files stored in the local directory. The format of the file names is (by default) <code>device</code>.<code>blktrace</code>.<code>cpu</code>, where <code>device</code> is the base device name (e.g, if we are tracing /dev/sda, the base device name would be <code>sda</code>); and <code>cpu</code> identifies a CPU for the event stream. The <code>device</code> portion of the event file name can be changed via the <code>-o</code> option.</dd>
 <dt>&#8211;</dt>
-<dd>blktrace may also be run concurrently with blkparse to produce <code>live</code> output &#8212; to do this specify <code>-o &#8211;</code> for blktrace.</dd>
+<dd>blktrace may also be run concurrently with blkparse to produce <code>live</code> output &#8212; to do this specify <code>-o --</code> for blktrace.</dd>
 <dt>&#8211;</dt>
 <dd>The default behaviour for blktrace is to run forever until explicitly killed by the user (via a control-C, or sending SIGINT signal to the process via invocation the kill (1) utility). Also you can specify a run-time duration for blktrace via the <code>-w</code> option &#8212; then blktrace will run for the specified number of seconds, and then halt. </dd>
 <h2>Options</h2>
@@ -110,10 +110,10 @@ description: "blktrace – generate traces of the i/o traffic on block devices"
 <p>blktrace distinguishes between two types of block layer requests, file system and SCSI commands. The former are dubbed <code>fs</code> requests, the latter <code>pc</code> requests. File system requests are normal read/write operations, i.e. any type of read or write from a specific disk location at a given size. These requests typically originate from a user process, but they may also be initiated by the vm flushing dirty data to disk or the file system syncing a super or journal block to disk. <code>pc</code> requests are SCSI commands. blktrace sends the command data block as a payload so that blkparse can decode it.</p>
 <h2>Examples</h2>
 <p>To trace the i/o on the device <i>/dev/hda</i> and parse the output to human readable form, use the following command:<br/>
-&nbsp;<wbr>%&nbsp;<wbr>blktrace -d&nbsp;<wbr>/dev/sda -o &#8211; | blkparse -i &#8211; This same behaviour can be achieve with the convenience script <i>btrace</i>. The command<br/>
-&nbsp;<wbr>%&nbsp;<wbr>btrace&nbsp;<wbr>/dev/sda has exactly the same effect as the previous command. See <i>btrace</i> (8) for more information. To trace the i/o on a device and save the output for later processing with <i>blkparse</i>, use <i>blktrace</i> like this:<br/>
-&nbsp;<wbr>%&nbsp;<wbr>blktrace&nbsp;<wbr>/dev/sda&nbsp;<wbr>/dev/sdb This will trace i/o on the devices <i>/dev/sda</i> and <i>/dev/sdb</i> and save the recorded information in the files <i>sda</i> and <i>sdb</i> in the current directory, for the two different devices, respectively. This trace information can later be parsed by the <i>blkparse</i> utility:<br/>
-&nbsp;<wbr>%&nbsp;<wbr>blkparse sda sdb which will output the previously recorded tracing information in human readable form to stdout. See <i>blkparse</i> (1) for more information. </p>
+&nbsp;%&nbsp;blktrace -d&nbsp;/dev/sda -o &#8211; | blkparse -i &#8211; This same behaviour can be achieve with the convenience script <i>btrace</i>. The command<br/>
+&nbsp;%&nbsp;btrace&nbsp;/dev/sda has exactly the same effect as the previous command. See <i>btrace</i> (8) for more information. To trace the i/o on a device and save the output for later processing with <i>blkparse</i>, use <i>blktrace</i> like this:<br/>
+&nbsp;%&nbsp;blktrace&nbsp;/dev/sda&nbsp;/dev/sdb This will trace i/o on the devices <i>/dev/sda</i> and <i>/dev/sdb</i> and save the recorded information in the files <i>sda</i> and <i>sdb</i> in the current directory, for the two different devices, respectively. This trace information can later be parsed by the <i>blkparse</i> utility:<br/>
+&nbsp;%&nbsp;blkparse sda sdb which will output the previously recorded tracing information in human readable form to stdout. See <i>blkparse</i> (1) for more information. </p>
 <h2>Authors</h2>
 <p>blktrace was written by Jens Axboe, Alan D. Brunelle and Nathan Scott. This man page was created from the blktrace documentation by Bas Zoetekouw.</p>
 <h2>Reporting Bugs</h2>

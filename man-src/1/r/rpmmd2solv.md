@@ -15,8 +15,7 @@ description: "rpmmd2solv – convert files in rpm-md format into a solv file"
 <p> The rpmmd2solv tool reads rpm-md xml data from stdin, and writes it as solv file to standard output. It understands the <code>primary</code>, <code>filelist</code>, <code>other</code>, and <code>susedata</code> format. </p>
 <p> <code>-X</code></p>
 <dl>
-<dt>
-</dt><dd> Autoexpand SUSE pattern and product provides into packages.</dd></dl>
+<dd> Autoexpand SUSE pattern and product provides into packages.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-repomdxml2solv/">repomdxml2solv</a>(1), <a href="/docs/linux/man/1-mergesolv/">mergesolv</a>(1), <a href="/docs/linux/man/8-createrepo/">createrepo</a>(8)</p>
 <h2>AUTHOR</h2>

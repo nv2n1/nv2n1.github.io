@@ -5,6 +5,7 @@ name: "json_pp"
 section: "1"
 letter: "j"
 url: "/docs/linux/man/1-json_pp/"
+description: "json_pp - JSON::PP command utility"
 ---
 
 json_pp - JSON::PP command utility 

@@ -4,6 +4,7 @@ name: "stdexperimentalrangescommon_type"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangescommon_type/"
+description: "std::experimental::ranges::common_type - std::experimental::ranges::common_type"
 ---
 
 std::experimental::ranges::common_type - std::experimental::ranges::common_type
@@ -18,9 +19,9 @@ Determines the common type among all types T..., that is the type all T... can b
 * If sizeof...(T) is zero, there is no member type. 
 * If sizeof...(T) is one (i.e., T... contains only one type T0), the member type names the same type as std::decay_t&lt;T0&gt;. 
 * If sizeof...(T) is two (i.e., T... contains exactly two types T1 and T2), 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* If applying std::decay to at least one of T1 and T2 produces a different type, the member type names the same type as ranges::common_type_t&lt;std::decay_t&lt;T1&gt;, std::decay_t&lt;T2&gt;&gt;, if it exists; if not, there is no member type. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* Otherwise, (and unless there is a user specialization for ranges::common_type&lt;T1, T2&gt;), if std::common_type_t&lt;T1, T2&gt; is well-formed, then the member type denotes that type; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* Otherwise, the member type denotes the type std::decay_t&lt;decltype(false ? std::declval&lt;const T1&amp;&gt;() : std::declval&lt;const T2&amp;&gt;())&gt;, if that conditional expression is well-formed; if not, there is no member type. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* If applying std::decay to at least one of T1 and T2 produces a different type, the member type names the same type as ranges::common_type_t&lt;std::decay_t&lt;T1&gt;, std::decay_t&lt;T2&gt;&gt;, if it exists; if not, there is no member type. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Otherwise, (and unless there is a user specialization for ranges::common_type&lt;T1, T2&gt;), if std::common_type_t&lt;T1, T2&gt; is well-formed, then the member type denotes that type; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* Otherwise, the member type denotes the type std::decay_t&lt;decltype(false ? std::declval&lt;const T1&amp;&gt;() : std::declval&lt;const T2&amp;&gt;())&gt;, if that conditional expression is well-formed; if not, there is no member type. 
 * If sizeof...(T) is greater than two (i.e., T... consists of the types T1, T2, R...), then if ranges::common_type_t&lt;T1, T2&gt; exists, the member type denotes ranges::common_type_t&lt;ranges::common_type_t&lt;T1, T2&gt;, R...&gt; if such a type exists. In all other cases, there is no member type. 
 
 <h2>Member types</h2>
@@ -57,7 +58,7 @@ For arithmetic types not subject to promotion, the common type may be viewed as 
 <h2>See also</h2>
 
 common_type determines the common type of a group of types 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;determine the common reference type of a set of types 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;determine the common reference type of a set of types 
 common_reference <i>(class template)</i> 

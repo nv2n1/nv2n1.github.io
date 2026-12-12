@@ -41,34 +41,30 @@ description: "opacaptureall"
 <dt>-D <i>detail_level</i></dt>
 <dd>Level of detail of the capture passed to host opacapture. (Only used for host captures; ignored for chassis captures.)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>1 Local. Obtains local information from each host.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>2 Fabric. In addition to <i>Local</i>, also obtains basic fabric information by queries to the SM and fabric error analysis using opareport. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>3 Fabric+FDB. In addition to <i>Fabric</i>, also obtains the Forwarding Database (FDB), which includes the switch forwarding tables from the SM. </dd>
 </dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>4 Analysis. In addition to <i>Fabric+FDB</i>, also obtains opaallanalysis results. If opaallanalysis has not yet been run, it is run as part of the capture. </dd>
 </dl>
 </dl>
-<dd></dd></dl>
+</dl>
 <p> <code>NOTE:</code> Detail levels 2-4 can be used when fabric operational problems occur. If the problem is node-specific, detail level 1 should be sufficient. Detail levels 2-4 require an operational Intel(R) Omni-Path Fabric Suite Fabric Manager. Typically your support representative requests a given detail level. If a given detail level takes excessively long or fails to be gathered, try a lower detail level. </p>
 <p> For detail levels 2-4, the additional information is only gathered on the node running the opacaptureall command. The information is gathered for every fabric specified in the /etc/sysconfig/opa/ports file. </p>
 <dl>
 <dt>
-&nbsp;<wbr><i>file</i>&nbsp;<wbr></dt>
+&nbsp;<i>file</i>&nbsp;</dt>
 <dd>Name for capture file. The suffix .tgz is appended if it is not specified in the name. </dd>
 </dl>
 <h2>Examples</h2>

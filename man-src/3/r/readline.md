@@ -64,7 +64,7 @@ description: "readline – get a line from a user with editing"
 <p>In this example, <i>C-u</i> is again bound to the function <code>universal-argument</code>. <i>C-x C-r</i> is bound to the function <code>re-read-init-file</code>, and <i>ESC [ 1 1 ~</i> is bound to insert the text ``Function Key 1&#8217;&#8216;. </p>
 <p>The full set of GNU Emacs style escape sequences available when specifying key sequences is </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>\C-</code></dt>
 <dd> <p> control prefix </p>
@@ -87,7 +87,7 @@ description: "readline – get a line from a user with editing"
 </dl>
 <p>In addition to the GNU Emacs style escape sequences, a second set of backslash escapes is available: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>\a</code></dt>
 <dd> <p> alert (bell) </p>
@@ -238,7 +238,7 @@ description: "readline – get a line from a user with editing"
 <dd> <p> The <code>$if</code> construct allows bindings to be made based on the editing mode, the terminal being used, or the application using readline. The text of the test extends to the end of the line; no characters are required to isolate it. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>mode</code></dt>
 <dd> <p> The <code>mode=</code> form of the <code>$if</code> directive is used to test whether readline is in emacs or vi mode. This may be used in conjunction with the <code>set keymap</code> command, for instance, to set bindings in the <i>emacs-standard</i> and <i>emacs-ctlx</i> keymaps only if readline is starting out in emacs mode. </p>
@@ -366,7 +366,7 @@ description: "readline – get a line from a user with editing"
 <dt><code>tab-insert (M-TAB)</code></dt>
 <dd> <p> Insert a tab character. </p>
  </dd>
-<dt><code>self-insert (a, b, A, 1,&nbsp;<wbr>!, ...)</code></dt>
+<dt><code>self-insert (a, b, A, 1,&nbsp;!, ...)</code></dt>
 <dd> <p> Insert the character typed. </p>
  </dd>
 <dt><code>transpose-chars (C-t)</code></dt>
@@ -725,11 +725,11 @@ VI Command Mode functions
 <h2>SEE ALSO</h2>
 <dl>
 <dt><i>The Gnu Readline Library</i>, Brian Fox and Chet Ramey</dt>
-<dd>  </dd>
+
 <dt><i>The Gnu History Library</i>, Brian Fox and Chet Ramey</dt>
-<dd>  </dd>
+
 <dt><i><a href="/docs/linux/man/1-bash/">bash</a></i>(1)</dt>
-<dd>  </dd></dl>
+</dl>
 <h2>FILES</h2>
 <dl>
 <dt><i>~/.inputrc</i></dt>

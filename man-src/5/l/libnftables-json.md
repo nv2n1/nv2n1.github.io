@@ -651,7 +651,7 @@ add rule inet mytable mychain tcp dport 22 accept</pre>
 <dd>Operator indicating the type of comparison.</dd></dl>
 <p>  <code>OPERATORS</code></p>
 <dl>
-<dd></dd>
+
 <table>
 <tr VALIGN=top>
 <td>

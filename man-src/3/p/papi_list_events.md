@@ -13,11 +13,11 @@ description: "PAPI_list_events –"
 <h2>Detailed Description</h2>
 <p>List the events in an event set. </p>
 <pre>PAPI_list_events() returns an array of events and a count of the</pre>
-<p>&nbsp;<wbr>total number of events in an event set. This call assumes an initialized PAPI library and a successfully created event set. </p>
+<p>&nbsp;total number of events in an event set. This call assumes an initialized PAPI library and a successfully created event set. </p>
 <p> <code>C Interface</code></p>
 <dl COMPACT>
 <dd>#include &lt;<code>papi.h</code>&gt; </dd>
-<p>&nbsp;<wbr>int&nbsp;<wbr><code>PAPI_list_events(int&nbsp;<wbr>*EventSet, int&nbsp;<wbr>*Events, int&nbsp;<wbr>*number&nbsp;<wbr>)</code>;</dl>
+<p>&nbsp;int&nbsp;<code>PAPI_list_events(int&nbsp;*EventSet, int&nbsp;*Events, int&nbsp;*number&nbsp;)</code>;</dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>EventSet</i> An integer handle for a PAPI event set as created by <code>PAPI_create_eventset</code><br/>
@@ -47,7 +47,7 @@ description: "PAPI_list_events –"
  if(PAPI_list_events(EventSet, Events, &amp;number))
  <a href="//www.systutorials.com/docs/linux/man/1-exit/">exit</a>(1);
 * </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_event_code_to_name</code> </dd>
@@ -57,7 +57,7 @@ description: "PAPI_list_events –"
 <p> <code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPI_list_events</code>(&nbsp;<wbr>C_INT EventSet, C_INT(*)&nbsp;<wbr>Events, C_INT number, C_INT check&nbsp;<wbr>)</dl>
+<p>&nbsp;<code>PAPI_list_events</code>(&nbsp;C_INT EventSet, C_INT(*)&nbsp;Events, C_INT number, C_INT check&nbsp;)</dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_list_events</code></dd></dl>

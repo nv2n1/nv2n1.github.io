@@ -4,11 +4,12 @@ name: "xmcolorselector"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmcolorselector/"
+description: "The Color Selector widget"
 ---
 
 The Color Selector widget
 <h2>Synopsis</h2>#include &lt;Xm/ColorS.h&gt;
-<h2>Description</h2><table> <tr VALIGN=top></tr><tr VALIGN=top><td>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td></tr> </table> 
+<h2>Description</h2><table> <tr VALIGN=top></tr><tr VALIGN=top><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td></tr> </table> 
 
  The Color Selector widget allows users to choose a color by using either a set of RGB sliders or choosing from a list of all colors available in the rgb database. The name or rgb value, as well as the color selected, are dynamically displayed to the user as they pick and choose different colors. 
 
@@ -65,43 +66,43 @@ The Color Selector widget
  XmColorSelector&lt;named by application&gt;
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmScrolledWindowscrolled
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmScrolledWindowscrolled
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmScrollBarListvScrollBar
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmScrollBarListvScrollBar
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmScrollBarListhScrollBar
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmScrollBarListhScrollBar
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmListlist
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmListlist
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmButtonBoxbuttonBox
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmButtonBoxbuttonBox
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmScalescale
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmScalescale
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmLabelGadgetscale_title
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmLabelGadgetscale_title
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmScrollBarscale_scrollbar
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmScrollBarscale_scrollbar
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmRowColumnradioBox
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmRowColumnradioBox
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmToggleButtoncolorListToggle
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmToggleButtoncolorListToggle
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmToggleButtoncolorSlidersToggle
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmToggleButtoncolorSlidersToggle
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmFramecolorFrame
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmFramecolorFrame
  
 
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>XmLabelcolorWindow 
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>XmLabelcolorWindow 
  
 
 <h2>Copyright</h2>Copyright (c) 1992 by Integrated Computer Solutions, Inc.

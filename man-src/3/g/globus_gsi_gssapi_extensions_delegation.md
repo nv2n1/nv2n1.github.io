@@ -23,8 +23,7 @@ description: "Delegation –"
 <p> Accept a delegated credential. This functions drives the accepting side of the credential delegation process. It is expected to be called in tandem with the gss_init_delegation function. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>minor_status</i> The minor status returned by this function. This parameter will be 0 upon success.<br/>
+<dd> <i>minor_status</i> The minor status returned by this function. This parameter will be 0 upon success.<br/>
  <i>context_handle</i> The security context over which the credential is delegated.<br/>
  <i>extension_oids</i> A set of extension OIDs corresponding to buffers in the extension_buffers parameter below. May be GSS_C_NO_BUFFER_SET. Currently not used.<br/>
  <i>extension_buffers</i> A set of extension buffers corresponding to OIDs in the extension_oids parameter above. May be GSS_C_NO_BUFFER_SET. Currently not used.<br/>
@@ -37,16 +36,14 @@ description: "Delegation –"
  <i>output_token</i> A token that should be passed to gss_init_delegation if the return value is GSS_S_CONTINUE_NEEDED.</dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>GSS_S_COMPLETE</i> Successful completion<br/>
+<dd> <i>GSS_S_COMPLETE</i> Successful completion<br/>
  <i>GSS_S_CONTINUE_NEEDED</i> The function needs to be called again.<br/>
  <i>GSS_S_FAILURE</i> Failure</dd></dl>
 <h3>OM_uint32 GSS_CALLCONV gss_init_delegation (OM_uint32 *minor_status, const gss_ctx_id_tcontext_handle, const gss_cred_id_tcred_handle, const gss_OIDdesired_mech, const gss_OID_setextension_oids, const gss_buffer_set_textension_buffers, const gss_buffer_tinput_token, OM_uint32req_flags, OM_uint32time_req, gss_buffer_toutput_token)</h3>
 <p> Initiate Delegation. This functions drives the initiating side of the credential delegation process. It is expected to be called in tandem with the gss_accept_delegation function. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>minor_status</i> The minor status returned by this function. This parameter will be 0 upon success.<br/>
+<dd> <i>minor_status</i> The minor status returned by this function. This parameter will be 0 upon success.<br/>
  <i>context_handle</i> The security context over which the credential is delegated.<br/>
  <i>cred_handle</i> The credential to be delegated. May be GSS_C_NO_CREDENTIAL in which case the credential associated with the security context is used.<br/>
  <i>desired_mech</i> The desired security mechanism. Currently not used. May be GSS_C_NO_OID.<br/>
@@ -58,8 +55,7 @@ description: "Delegation –"
  <i>output_token</i> A token that should be passed to gss_accept_delegation if the return value is GSS_S_CONTINUE_NEEDED.</dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>GSS_S_COMPLETE</i> Success<br/>
+<dd> <i>GSS_S_COMPLETE</i> Success<br/>
  <i>GSS_S_CONTINUE_NEEDED</i> This function needs to be called again.<br/>
  <i>GSS_S_FAILURE</i> upon failure</dd></dl>
 <h2>Author</h2>

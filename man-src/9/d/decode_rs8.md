@@ -13,8 +13,7 @@ description: "decode_rs8 – Decode codeword (8bit data width)"
 <h2>Arguments</h2>
 <p><i>rs</i></p>
 <dl>
-<dd>
-</dd><dd>the rs control structure</dd></dl>
+<dd>the rs control structure</dd></dl>
 <p> <i>data</i></p>
 <dl>
 <dd>data field of a given type</dd></dl>

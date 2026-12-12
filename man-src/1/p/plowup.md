@@ -18,102 +18,83 @@ description: "plowup – Simple upload manager for file sharing websites"
 <h2>OPTIONS</h2>
 <h3>Common options</h3>
 <dl>
-<dt><code>-i,</code><i> </i><code>&#8211;interface=</code><i>IFACE</i></dt>
+<dt><code>-i,</code><i> </i><code>--interface=</code><i>IFACE</i></dt>
 <dd> If your machine has several network interfaces, force using <i>IFACE</i> interface.</dd>
-<dt><code>-r,</code><i> </i><code>&#8211;max-retries=</code><i>N</i></dt>
+<dt><code>-r,</code><i> </i><code>--max-retries=</code><i>N</i></dt>
 <dd> Set maximum retries for upload failures. Apply on module exit value: <code>1</code> (fatal error), <code>3</code> (network error), <code>7</code> (captcha error). Default option value is 0 (no retry) and applies for one single upload.</dd>
-<dt><code>-t,</code><i> </i><code>&#8211;timeout=</code><i>SECS</i></dt>
+<dt><code>-t,</code><i> </i><code>--timeout=</code><i>SECS</i></dt>
 <dd> Cancel upload download after <i>SECS</i> seconds of waits. Apply on module exit value: <code>10</code> (temporary unavailable error). This error mainly occurs on remote upload operations. Default option value is disabled (no timeout, infinite) and applies for one single upload.</dd>
-<dt><i> </i><code>&#8211;cache=</code><i>METHOD</i></dt>
+<dt><i> </i><code>--cache=</code><i>METHOD</i></dt>
 <dd> Cache policy regarding module storage space. Each module is able to save data (credentials, authentication session, or tokens) in order to be reused later. Available values:</dd>
 <dl>
-<dt>
-</dt><dd> <code>none</code> : module storage file is deleted before each item processing. Temporary directory is used.</dd></dl>
+<dd> <code>none</code> : module storage file is deleted before each item processing. Temporary directory is used.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>session</code> (default) : module storage file is deleted at the end of plowup execution. Temporary directory is used.</dd></dl>
+<dd> <code>session</code> (default) : module storage file is deleted at the end of plowup execution. Temporary directory is used.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>shared</code> : module storage file is global and located (in <i>~/.config/plowshare/storage/</i>). It can be accessed by any other instance of plow* scripts. Warning: There is no atomicity (or file locking) on concurrent access. </dd>
+<dd> <code>shared</code> : module storage file is global and located (in <i>~/.config/plowshare/storage/</i>). It can be accessed by any other instance of plow* scripts. Warning: There is no atomicity (or file locking) on concurrent access. </dd>
 <p> Example: Multiple file upload using a premium account. If supported by module, login stage could be performed once.</dl>
 </dl>
 <h3>Captcha options</h3>
 <dl>
-<dt><i> </i><code>&#8211;9kweu=</code><i>KEY</i></dt>
+<dt><i> </i><code>--9kweu=</code><i>KEY</i></dt>
 <dd> Use 9kw.eu service to solve captchas.</dd>
-<dt><i> </i><code>&#8211;antigate=</code><i>KEY</i></dt>
+<dt><i> </i><code>--antigate=</code><i>KEY</i></dt>
 <dd> Use Antigate.com service to solve captchas.</dd>
-<dt><i> </i><code>&#8211;captchabhood=</code><i>USER:PASSWORD</i></dt>
+<dt><i> </i><code>--captchabhood=</code><i>USER:PASSWORD</i></dt>
 <dd> Use Captcha Brotherhood service to solve captchas.</dd>
-<dt><i> </i><code>&#8211;captchacoin=</code><i>KEY</i></dt>
+<dt><i> </i><code>--captchacoin=</code><i>KEY</i></dt>
 <dd> Use CaptchaCoin service to solve captchas.</dd>
-<dt><i> </i><code>&#8211;deathbycaptcha=</code><i>USER:PASSWORD</i></dt>
+<dt><i> </i><code>--deathbycaptcha=</code><i>USER:PASSWORD</i></dt>
 <dd> Use Death by Captcha service to solve captchas.</dd>
-<dt><i> </i><code>&#8211;captchamethod=</code><i>METHOD</i></dt>
+<dt><i> </i><code>--captchamethod=</code><i>METHOD</i></dt>
 <dd> Force specific captcha solving method. Available values:</dd>
 <dl>
-<dt>
-</dt><dd> <code>imgur</code> : upload image to Imgur.com service, print image url in console and prompt for manual entering. Useful for NAS and embedded devices.</dd></dl>
+<dd> <code>imgur</code> : upload image to Imgur.com service, print image url in console and prompt for manual entering. Useful for NAS and embedded devices.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>none</code> : abort if captcha solving is requested (even if automatic solving service is available).</dd></dl>
+<dd> <code>none</code> : abort if captcha solving is requested (even if automatic solving service is available).</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>online</code> : use captcha solving website only (9kweu, Antigate, CaptchaBrotherhood, CaptchaCoin or DeathByCaptcha account required).</dd></dl>
+<dd> <code>online</code> : use captcha solving website only (9kweu, Antigate, CaptchaBrotherhood, CaptchaCoin or DeathByCaptcha account required).</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>fb</code> : display image in framebuffer console and prompt for manual entering. Looks for framebuffer viewers: fbi, fim. <i>FRAMEBUFFER</i> environment variable can contain device file. Default is <i>/dev/fb0</i>.</dd></dl>
+<dd> <code>fb</code> : display image in framebuffer console and prompt for manual entering. Looks for framebuffer viewers: fbi, fim. <i>FRAMEBUFFER</i> environment variable can contain device file. Default is <i>/dev/fb0</i>.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>nox</code> : display image in console (text) and prompt for manual entering. Looks for ascii viewers: img2txt, aview, tiv.</dd></dl>
+<dd> <code>nox</code> : display image in console (text) and prompt for manual entering. Looks for ascii viewers: img2txt, aview, tiv.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>x11</code> : display image in an X11 window and prompt for manual entering. Looks for viewers: display, feh, sxiv, qiv.</dd></dl>
-<dt><i> </i><code>&#8211;captchaprogram=</code><i>PROGRAM</i></dt>
+<dd> <code>x11</code> : display image in an X11 window and prompt for manual entering. Looks for viewers: display, feh, sxiv, qiv.</dd></dl>
+<dt><i> </i><code>--captchaprogram=</code><i>PROGRAM</i></dt>
 <dd> Call external program or script for solving captchas. Provided executable can be located in <i>PATH</i> environment variable. </dd>
 <p> Three arguments are given:</p>
 <dl>
-<dt>
-</dt><dd> <code>$1</code> module name (lowercase). For example: <i>mediafire</i>.</dd></dl>
+<dd> <code>$1</code> module name (lowercase). For example: <i>mediafire</i>.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>$2</code> image filename (with full path).</dd></dl>
+<dd> <code>$2</code> image filename (with full path).</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>$3</code> hint or captcha type (string). For example: <i>recaptcha</i>, <i>solvemedia</i> or <i>digits-4</i>. </dd>
+<dd> <code>$3</code> hint or captcha type (string). For example: <i>recaptcha</i>, <i>solvemedia</i> or <i>digits-4</i>. </dd>
 <p> Return value (on stdout) and exit status:</dl>
 <dl>
-<dt>
-</dt><dd> <code>0</code> : solving success. Captcha Word(s) must be echo&#8217;ed.</dd></dl>
+<dd> <code>0</code> : solving success. Captcha Word(s) must be echo&#8217;ed.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>2</code> : external solver is not able to solve requested captcha. Let plowup continue solving it normally (will consider <code>&#8211;captchamethod</code> if specified).</dd></dl>
+<dd> <code>2</code> : external solver is not able to solve requested captcha. Let plowup continue solving it normally (will consider <code>--captchamethod</code> if specified).</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>7</code> : external solver failed. Note: this exit code is eligible with retry policy (<code>-r</code>/<code>&#8211;max-retries</code>). </dd>
+<dd> <code>7</code> : external solver failed. Note: this exit code is eligible with retry policy (<code>-r</code>/<code>--max-retries</code>). </dd>
 <p> Note: plowup legacy exit errors can also be returned, for example: <code>1</code> (fatal) or <code>3</code> (network).</dl>
 </dl>
 <h3>Tuning settings</h3>
 <dl>
-<dt><i> </i><code>&#8211;max-rate=</code><i>SPEED</i></dt>
+<dt><i> </i><code>--max-rate=</code><i>SPEED</i></dt>
 <dd> Limit upload maximum speed in bytes per second. Suffixes are:</dd>
 <dl>
-<dt>
-</dt><dd> <code>k</code> for kilobytes (kB i.e. 1000),</dd></dl>
+<dd> <code>k</code> for kilobytes (kB i.e. 1000),</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>M</code> for megabytes (MB i.e. 1000^2),</dd></dl>
+<dd> <code>M</code> for megabytes (MB i.e. 1000^2),</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>K</code> or <code>Ki</code> for kibibytes (KB or KiB i.e. 1024),</dd></dl>
+<dd> <code>K</code> or <code>Ki</code> for kibibytes (KB or KiB i.e. 1024),</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>m</code> or <code>Mi</code> for mebibytes (mB or MiB i.e. 1024^2).</dd></dl>
-<dt><i> </i><code>&#8211;min-rate=</code><i>SPEED</i></dt>
-<dd> Limit upload minimum speed in bytes per second (for a delay of 30 seconds). Suffixes are the same than <code>&#8211;max-rate</code>.</dd>
-<dt><i> </i><code>&#8211;temp-directory=</code><i>DIRECTORY</i></dt>
+<dd> <code>m</code> or <code>Mi</code> for mebibytes (mB or MiB i.e. 1024^2).</dd></dl>
+<dt><i> </i><code>--min-rate=</code><i>SPEED</i></dt>
+<dd> Limit upload minimum speed in bytes per second (for a delay of 30 seconds). Suffixes are the same than <code>--max-rate</code>.</dd>
+<dt><i> </i><code>--temp-directory=</code><i>DIRECTORY</i></dt>
 <dd> Directory for temporary files: cookies, images, &#8230;</dd>
-<dt><i> </i><code>&#8211;name=</code><i>FORMAT</i></dt>
+<dt><i> </i><code>--name=</code><i>FORMAT</i></dt>
 <dd> Format destination filename (applies on each file argument). Can be useful is you want to append or prepend a string to all your files. Default string is: <i>&quot;%f&quot;</i>. Interpreted sequences are:</dd>
 <dl>
 <dl>
@@ -136,7 +117,7 @@ description: "plowup – Simple upload manager for file sharing websites"
 <dt><i>%x</i></dt>
 <dd> extension (without dot character) of %f (not greedy)</dd></dl>
 </dl>
-<dt><i> </i><code>&#8211;printf=</code><i>FORMAT</i></dt>
+<dt><i> </i><code>--printf=</code><i>FORMAT</i></dt>
 <dd> Print results (on stdout) in a given format (for each successful upload). Default string is: <i>&quot;%D%A%u%n&quot;</i>. Interpreted sequences are:</dd>
 <dl>
 <dl>
@@ -168,66 +149,61 @@ description: "plowup – Simple upload manager for file sharing websites"
 </dl>
 <h3>Logging options</h3>
 <dl>
-<dt><code>-v,</code><i> </i><code>&#8211;verbose=</code><i>LEVEL</i></dt>
+<dt><code>-v,</code><i> </i><code>--verbose=</code><i>LEVEL</i></dt>
 <dd> Set output verbosity level:</dd>
 <dl>
-<dt>
-</dt><dd> <code>0</code> none,</dd></dl>
+<dd> <code>0</code> none,</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>1</code> errors,</dd></dl>
+<dd> <code>1</code> errors,</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>2</code> notice (default behavior),</dd></dl>
+<dd> <code>2</code> notice (default behavior),</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>3</code> debug,</dd></dl>
+<dd> <code>3</code> debug,</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>4</code> report (very noisy, log HTML pages).</dd></dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dd> <code>4</code> report (very noisy, log HTML pages).</dd></dl>
+<dt><code>-q, --quiet</code></dt>
 <dd> Alias for <code>-v0</code>. Do not print any debug messages.</dd></dl>
 <h3>Miscellaneous options</h3>
 <dl>
-<dt><code> &#8211;no-curlrc</code></dt>
+<dt><code> --no-curlrc</code></dt>
 <dd> Do not use curl config file (~/.curlrc).</dd>
-<dt><code> &#8211;no-plowsharerc</code></dt>
+<dt><code> --no-plowsharerc</code></dt>
 <dd> Do not consider any configuration file.</dd>
-<dt><i> </i><code>&#8211;plowsharerc=</code><i>FILE</i></dt>
-<dd> Force using an alternate configuration file (instead of per-user or systemwide plowshare.conf). This option has no effect when <code>&#8211;no-plowsharerc</code> is defined.</dd>
-<dt><code> &#8211;modules</code></dt>
+<dt><i> </i><code>--plowsharerc=</code><i>FILE</i></dt>
+<dd> Force using an alternate configuration file (instead of per-user or systemwide plowshare.conf). This option has no effect when <code>--no-plowsharerc</code> is defined.</dd>
+<dt><code> --modules</code></dt>
 <dd> Display all supported module names (one per line) and exit. Useful for wrappers.</dd></dl>
 <h3>Generic program information</h3>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display main help and exit.</dd>
-<dt><code>-H, &#8211;longhelp</code></dt>
+<dt><code>-H, --longhelp</code></dt>
 <dd> Display complete help (with module options) and exit.</dd>
-<dt><code> &#8211;version</code></dt>
+<dt><code> --version</code></dt>
 <dd> Output version information and exit. </dd>
 </dl>
 <h2>MODULE OPTIONS</h2>
 <h3>Common options</h3>
 <dl>
-<dt><code>-a,</code><i> </i><code>&#8211;auth=</code><i>USER:PASSWORD</i></dt>
+<dt><code>-a,</code><i> </i><code>--auth=</code><i>USER:PASSWORD</i></dt>
 <dd> Use premium account.</dd>
-<dt><code>-b,</code><i> </i><code>&#8211;auth-free=</code><i>USER:PASSWORD</i></dt>
+<dt><code>-b,</code><i> </i><code>--auth-free=</code><i>USER:PASSWORD</i></dt>
 <dd> Use free account.</dd>
-<dt><code>-d,</code><i> </i><code>&#8211;description=</code><i>DESCRIPTION</i></dt>
+<dt><code>-d,</code><i> </i><code>--description=</code><i>DESCRIPTION</i></dt>
 <dd> Set file description.</dd>
-<dt><i> </i><code>&#8211;folder=</code><i>FOLDER</i></dt>
+<dt><i> </i><code>--folder=</code><i>FOLDER</i></dt>
 <dd> Folder to upload files into. Usually a (leaf) folder name (no hierarchy assumed).</dd>
-<dt><code>-p,</code><i> </i><code>&#8211;link-password=</code><i>PASSWORD</i></dt>
+<dt><code>-p,</code><i> </i><code>--link-password=</code><i>PASSWORD</i></dt>
 <dd> Protect your files with a password. May require premium account.</dd>
-<dt><i> </i><code>&#8211;email-from=</code><i>EMAIL</i></dt>
+<dt><i> </i><code>--email-from=</code><i>EMAIL</i></dt>
 <dd> &lt;From&gt; field for notification email.</dd>
-<dt><i> </i><code>&#8211;email-to=</code><i>EMAIL</i></dt>
+<dt><i> </i><code>--email-to=</code><i>EMAIL</i></dt>
 <dd> &lt;To&gt; field for notification email.</dd></dl>
 <h3>Advanced options</h3>
 <dl>
-<dt><code> &#8211;async</code></dt>
+<dt><code> --async</code></dt>
 <dd> Asynchronous remote upload (only start upload, don&#8217;t wait for link).</dd>
-<dt><code> &#8211;private</code></dt>
+<dt><code> --private</code></dt>
 <dd> Do not allow others to download the file.</dd></dl>
 <p> All switches are not implemented nor required for all modules. See long help message for detailed modules option list. </p>
 <h2>EXAMPLES</h2>
@@ -240,9 +216,9 @@ description: "plowup – Simple upload manager for file sharing websites"
 <h3>3) Remote upload</h3>
 <p> Note: URL fetching is rarely implemented by modules. </p>
 <p> # Feature dedicated to premium members $ plowup -a myuser:mypassword rapidgator \<br/>
-&nbsp;<wbr><a rel="nofollow" href="http://www.somewherefarbeyond.com/somefile">http://www.somewherefarbeyond.com/somefile</a> </p>
+&nbsp;<a rel="nofollow" href="http://www.somewherefarbeyond.com/somefile">http://www.somewherefarbeyond.com/somefile</a> </p>
 <p> # Change destination filename $ plowup -a myuser:mypassword rapidgator \<br/>
-&nbsp;<wbr><a rel="nofollow" href="http://www.somewherefarbeyond.com/somefile:anothername">http://www.somewherefarbeyond.com/somefile:anothername</a> </p>
+&nbsp;<a rel="nofollow" href="http://www.somewherefarbeyond.com/somefile:anothername">http://www.somewherefarbeyond.com/somefile:anothername</a> </p>
 <h2>FILES</h2>
 <dl>
 <dt><i>/etc/plowshare.conf</i></dt>
@@ -250,9 +226,9 @@ description: "plowup – Simple upload manager for file sharing websites"
 <dt><i>~/.config/plowshare/plowshare.conf</i></dt>
 <dd> This is the per-user configuration file.</dd>
 <dt><i>~/.config/plowshare/exec/</i></dt>
-<dd> Additional directory considered when searching for executable. See <code>&#8211;captchaprogram</code> switch.</dd>
+<dd> Additional directory considered when searching for executable. See <code>--captchaprogram</code> switch.</dd>
 <dt><i>~/.config/plowshare/storage/</i></dt>
-<dd> Directory used for storing data (one file per module) among sessions. See <code>&#8211;cache=shared</code> switch.</dd></dl>
+<dd> Directory used for storing data (one file per module) among sessions. See <code>--cache=shared</code> switch.</dd></dl>
 <p> The file format is described in <code><a href="/docs/linux/man/5-plowshare-conf/">plowshare.conf</a></code>(5). </p>
 <h2>EXIT CODES</h2>
 <p> Possible exit codes are:</p>
@@ -268,9 +244,9 @@ description: "plowup – Simple upload manager for file sharing websites"
 <dt>4</dt>
 <dd> Authentication failed (bad login/password).</dd>
 <dt>5</dt>
-<dd> Timeout reached (refer to <code>-t</code>/<code>&#8211;timeout</code> command-line option).</dd>
+<dd> Timeout reached (refer to <code>-t</code>/<code>--timeout</code> command-line option).</dd>
 <dt>6</dt>
-<dd> Maximum tries reached (refer to <code>-r</code>/<code>&#8211;max-retries</code> command-line option).</dd>
+<dd> Maximum tries reached (refer to <code>-r</code>/<code>--max-retries</code> command-line option).</dd>
 <dt>7</dt>
 <dd> Captcha generic error.</dd>
 <dt>8</dt>

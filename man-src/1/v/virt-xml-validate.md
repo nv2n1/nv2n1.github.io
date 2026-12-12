@@ -38,9 +38,9 @@ description: "virt-xml-validate – validate libvirt XML files against a schema"
 <dd> The schema for the XML format used by physical host interfaces</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display command line help usage then exit.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Display version information then exit.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> Upon successful validation, an exit status of 0 will be set. Upon failure a non-zero status will be set.</p>

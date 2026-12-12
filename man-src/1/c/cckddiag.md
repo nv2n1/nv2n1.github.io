@@ -49,10 +49,8 @@ description: "cckddiag – Hercules CCKD DASD diagnostic tool"
 <h2>SEE ALSO</h2>
 <dl>
 <dt><a href="/docs/linux/man/4-cckd/">cckd</a>(4)</dt>
-<dd>
-</dd><dt><a rel="nofollow" href="http://www.hercules-390.org/">http://www.hercules-390.org/</a> the Hercules emulator homepage.</dt>
-<dd>
-</dd><dt><a rel="nofollow" href="http://www.hercules-390.org/cckddasd.html">http://www.hercules-390.org/cckddasd.html</a> which describes</dt>
+<dt><a rel="nofollow" href="http://www.hercules-390.org/">http://www.hercules-390.org/</a> the Hercules emulator homepage.</dt>
+<dt><a rel="nofollow" href="http://www.hercules-390.org/cckddasd.html">http://www.hercules-390.org/cckddasd.html</a> which describes</dt>
 <dd> the Hercules CCKD DASD facility. </dd>
 </dl>
 <h2>HISTORY</h2>

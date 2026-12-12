@@ -4,6 +4,7 @@ name: "stdexperimentalatomic_weak_ptrstore"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalatomic_weak_ptrstore/"
+description: "std::experimental::atomic_weak_ptr<T>::store - std::experimental::atomic_weak_ptr<T>::store"
 ---
 
 std::experimental::atomic_weak_ptr&lt;T&gt;::store - std::experimental::atomic_weak_ptr&lt;T&gt;::store

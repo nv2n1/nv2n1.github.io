@@ -5,6 +5,7 @@ name: "usbguard"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-usbguard/"
+description: "usbguard -- USBGuard command-line interface"
 ---
 
 usbguard -- USBGuard command-line interface
@@ -13,21 +14,21 @@ usbguard -- USBGuard command-line interface
 
  
 
- usbguard&nbsp;<wbr>[OPTIONS]&nbsp;<wbr>command&nbsp;<wbr>[COMMAND-OPTIONS]&nbsp;<wbr>... 
+ usbguard&nbsp;[OPTIONS]&nbsp;command&nbsp;[COMMAND-OPTIONS]&nbsp;... 
 
  usbguard list-devices 
 
- usbguard allow-device&nbsp;<wbr>&lt;id&gt; 
+ usbguard allow-device&nbsp;&lt;id&gt; 
 
- usbguard block-device&nbsp;<wbr>&lt;id&gt; 
+ usbguard block-device&nbsp;&lt;id&gt; 
 
- usbguard reject-device&nbsp;<wbr>&lt;id&gt; 
+ usbguard reject-device&nbsp;&lt;id&gt; 
 
  usbguard list-rules 
 
- usbguard append-rule&nbsp;<wbr>&lt;rule&gt; 
+ usbguard append-rule&nbsp;&lt;rule&gt; 
 
- usbguard remove-rule&nbsp;<wbr>&lt;id&gt; 
+ usbguard remove-rule&nbsp;&lt;id&gt; 
 
  usbguard generate-policy 
 
@@ -253,8 +254,7 @@ usbguard -- USBGuard command-line interface
 
  Creating an initial policy
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 &amp;nbsp;
 &amp;nbsp;
 &amp;nbsp;

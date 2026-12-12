@@ -10,15 +10,15 @@ description: "prtstat – print statistics of a process"
 
 <p> prtstat &#8211; print statistics of a process </p>
 <h2>SYNOPSIS</h2>
-<p> <code>prtstat</code> [<code>-r</code>|<code>&#8211;raw</code>] <i>pid</i><br/>
- <code>prtstat</code> <code>-V</code>|<code>&#8211;version</code></p>
+<p> <code>prtstat</code> [<code>-r</code>|<code>--raw</code>] <i>pid</i><br/>
+ <code>prtstat</code> <code>-V</code>|<code>--version</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>prtstat</code> prints the statistics of the specified process. This information comes from the <code>/proc/</code><i>pid</i><code>/stat</code> file.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-r</code>,<code>&nbsp;&#8211;raw</code></dt>
+<dt><code>-r</code>,<code>&nbsp;--raw</code></dt>
 <dd> Print the information in raw format.</dd>
-<dt><code>-V</code>,<code>&nbsp;&#8211;version</code></dt>
+<dt><code>-V</code>,<code>&nbsp;--version</code></dt>
 <dd> Show the version information for <code>prtstat</code>.</dd></dl>
 <h2>FILES</h2>
 <dl>

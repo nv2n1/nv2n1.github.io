@@ -4,6 +4,7 @@ name: "dpkgexit"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgexit/"
+description: "Dpkg::Exit - program exit handlers"
 ---
 
 Dpkg::Exit - program exit handlers 

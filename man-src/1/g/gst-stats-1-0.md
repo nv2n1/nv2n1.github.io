@@ -17,11 +17,11 @@ description: "gst-stats-1.0 – print info gathered from a GStreamer log file"
 <dl>
 <dt><code>FILE</code></dt>
 <dd>Name of a file</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Print help synopsis and available FLAGS</dd>
-<dt><code>&#8211;gst-help-all</code></dt>
+<dt><code>--gst-help-all</code></dt>
 <dd>Show all help options</dd>
-<dt><code>&#8211;gst-help-gst</code></dt>
+<dt><code>--gst-help-gst</code></dt>
 <dd>Show FIGstreamer options</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-gst-launch-1-0/">gst-launch-1.0</a></code>(1)</p>

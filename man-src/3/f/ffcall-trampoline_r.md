@@ -25,8 +25,7 @@ description: "trampoline – closures as first-class C functions"
 <p> This is much like <code>gcc</code>&#8216;s local functions, except that the GNU C local functions have dynamic extent (i.e. are deallocated when the creating function returns), while <i>trampoline</i> provides functions with indefinite extent: <i>function</i> is only deallocated when <code>free_trampoline_r(</code><i>function</i><code>)</code> is called. </p>
 <p> <code>is_trampoline_r(</code><i>function</i><code>)</code> checks whether the C function <i>function</i> was produced by a call to <i>alloc_trampoline_r</i>. If this returns true, the arguments given to <i>alloc_trampoline_r</i> can be retrieved:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>trampoline_r_address(</code><i>function</i><code>)</code> returns <i>address</i>, </p>
 <p> <code>trampoline_r_data0(</code><i>function</i><code>)</code> returns <i>data0</i>, </p>
 <p> <code>trampoline_r_data1(</code><i>function</i><code>)</code> returns <i>data1</i>.</dd></dl>

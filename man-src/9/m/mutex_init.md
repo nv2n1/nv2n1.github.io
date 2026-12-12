@@ -14,8 +14,7 @@ description: "mutex_init – initialize the mutex"
 <h2>Arguments</h2>
 <p><i>mutex</i></p>
 <dl>
-<dd>
-</dd><dd>the mutex to be initialized</dd></dl>
+<dd>the mutex to be initialized</dd></dl>
 <h2>Description</h2>
 <p>Initialize the mutex to unlocked state. </p>
 <p> It is not allowed to initialize an already locked mutex.</p>

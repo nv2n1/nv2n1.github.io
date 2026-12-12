@@ -50,11 +50,9 @@ description: "perl5144delta – what is new for perl v5.14.4"
 <p> The following modules have just the minor code fixes as listed above in &#8220;Security&#8221; (version numbers have not changed):</p>
 <dl>
 <dt>Socket</dt>
-<dd>
-</dd><dt>SDBM_File</dt>
-<dd>
-</dd><dt>List::Util</dt>
-<dd></dd></dl>
+<dt>SDBM_File</dt>
+<dt>List::Util</dt>
+</dl>
 <p> Encode has been upgraded from version 2.42_01 to version 2.42_02. </p>
 <p> Module::CoreList has been updated to version 2.49_06 to add data for this release.</p>
 <h3>Removed Modules and Pragmata</h3>

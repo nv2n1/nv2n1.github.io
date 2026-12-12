@@ -13,8 +13,7 @@ description: "devm_iio_trigger_register – Resource-managed iio_trigger_registe
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device this trigger was allocated for</dd></dl>
+<dd>device this trigger was allocated for</dd></dl>
 <p> <i>trig_info</i></p>
 <dl>
 <dd>trigger to register</dd></dl>

@@ -4,11 +4,12 @@ name: "ncl_cpsps2"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpsps2/"
+description: "CPSPS2 - Interpolates from an array of data on a \"sparse\" rectangular grid which is irregularly spaced in X and Y to an array of data on a \"dense\"..."
 ---
 
 CPSPS2 - Interpolates from an array of data on a &quot;sparse&quot; rectangular grid which is irregularly spaced in X and Y to an array of data on a &quot;dense&quot; rectangular grid and initializes contouring from the array on the dense grid. (By a &quot;sparse&quot; grid is meant one whose dimensions are smaller than one would like, so that contour lines constructed directly on it are composed of long straight segments.) CPSPS2 may be viewed as a data smoothing routine. 
 
-<h2>Synopsis</h2>&nbsp;<wbr>CALL CPSPS2&nbsp;<wbr>(XSPS, YSPS, ZSPS, KSPS, MSPS, NSPS, RWRK,&nbsp;<wbr> 
+<h2>Synopsis</h2>&nbsp;CALL CPSPS2&nbsp;(XSPS, YSPS, ZSPS, KSPS, MSPS, NSPS, RWRK,&nbsp; 
  + LRWK, IWRK, LIWK, ZDAT, LZDT)
 <h2>C-Binding Synopsis</h2>#include &lt;ncarg/ncargC.h&gt; 
 

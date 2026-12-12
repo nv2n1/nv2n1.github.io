@@ -4,6 +4,7 @@ name: "qdstat"
 section: "8"
 letter: "q"
 url: "/docs/linux/man/8-qdstat/"
+description: "qdstat - dispatch router status"
 ---
 
 qdstat - dispatch router status

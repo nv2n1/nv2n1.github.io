@@ -132,6 +132,6 @@ Provide a function version of talloc_realloc_size.</code></pre>
 <pre>* ptr = talloc_array(ctx, type, count);
 * if (ptr) memset(ptr, sizeof(type) * count);
 * </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for talloc from the source code.</p>

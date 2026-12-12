@@ -4,6 +4,7 @@ name: "clk_set_phase"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-clk_set_phase/"
+description: "clk_set_phase - adjust the phase shift of a clock signal"
 ---
 
 clk_set_phase - adjust the phase shift of a clock signal
@@ -15,7 +16,7 @@ clk_set_phase - adjust the phase shift of a clock signal
 <h2>Arguments</h2>
 
 <i>clk</i>
-<dl><dd></dd><dd>clock signal source</dd></dl>
+<dl><dd>clock signal source</dd></dl>
  
 
  <i>degrees</i>

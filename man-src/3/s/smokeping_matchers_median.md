@@ -4,6 +4,7 @@ name: "smokeping_matchers_median"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_matchers_median/"
+description: "Smokeping::matchers::Median - Find persistant changes in latency"
 ---
 
 Smokeping::matchers::Median - Find persistant changes in latency 

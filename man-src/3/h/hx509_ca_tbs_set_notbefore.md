@@ -5,6 +5,7 @@ name: "hx509_ca_tbs_set_notbefore"
 section: "3"
 letter: "h"
 url: "/docs/linux/man/3-hx509_ca_tbs_set_notbefore/"
+description: "hx509 CA functions – Functions int hx509_ca_tbs_init (hx509_context context, hx509_ca_tbs *tbs) void hx509_ca_tbs_free (hx509_ca_tbs *tbs) int..."
 ---
 
 <p> hx509 CA functions &#8211; </p>

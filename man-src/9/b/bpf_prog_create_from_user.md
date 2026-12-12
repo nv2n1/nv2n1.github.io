@@ -13,8 +13,7 @@ description: "bpf_prog_create_from_user – create an unattached filter from use
 <h2>Arguments</h2>
 <p><i>pfp</i></p>
 <dl>
-<dd>
-</dd><dd>the unattached filter that is created</dd></dl>
+<dd>the unattached filter that is created</dd></dl>
 <p> <i>fprog</i></p>
 <dl>
 <dd>the filter program</dd></dl>

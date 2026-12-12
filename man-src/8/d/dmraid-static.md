@@ -10,60 +10,60 @@ description: "dmraid – discover, configure and activate software (ATA)RAID"
 <p>dmraid &#8211; discover, configure and activate software (ATA)RAID</p>
 <h2>Synopsis</h2>
 <p><code>dmraid</code><br/>
-&nbsp;<wbr>{-a|&#8211;activate}&nbsp;<wbr>{y|n|yes|no}&nbsp;<wbr><br/>
-&nbsp;<wbr>[-d|&#8211;debug]&#8230;&nbsp;<wbr>[-v|&#8211;verbose]&#8230;&nbsp;<wbr>[-i|&#8211;ignorelocking]<br/>
-&nbsp;<wbr>[-f|&#8211;format FORMAT[,FORMAT&#8230;]]<br/>
-&nbsp;<wbr>[{-P|&#8211;partchar}&nbsp;<wbr>CHAR]<br/>
-&nbsp;<wbr>[-p|&#8211;no_partitions]<br/>
-&nbsp;<wbr>[-Z|&#8211;rm_partitions]<br/>
-&nbsp;<wbr>[&#8211;separator SEPARATOR]<br/>
-&nbsp;<wbr>[-t|&#8211;test]<br/>
-&nbsp;<wbr>[-u|&#8211;update_defer]<br/>
-&nbsp;<wbr>[RAID-set&#8230;] <code>dmraid</code><br/>
-&nbsp;<wbr>{-b|&#8211;block_devices}<br/>
-&nbsp;<wbr>[-c|&#8211;display_columns][FIELD[,FIELD&#8230;]]&#8230;<br/>
-&nbsp;<wbr>[-d|&#8211;debug]&#8230;&nbsp;<wbr>[-v|&#8211;verbose]&#8230;<br/>
-&nbsp;<wbr>[&#8211;separator SEPARATOR]<br/>
-&nbsp;<wbr>[device-path&#8230;] <code>dmraid</code><br/>
-&nbsp;<wbr>{-h|&#8211;help} <code>dmraid</code><br/>
-&nbsp;<wbr>{-l|&#8211;list_formats}<br/>
-&nbsp;<wbr>[-d|&#8211;debug]&#8230;&nbsp;<wbr>[-v|&#8211;verbose]&#8230; <code>dmraid</code><br/>
-&nbsp;<wbr>{-n|&#8211;native_log}<br/>
-&nbsp;<wbr>[-d|&#8211;debug]&#8230;&nbsp;<wbr>[-v|&#8211;verbose]&#8230;&nbsp;<wbr>[-i|&#8211;ignorelocking]<br/>
-&nbsp;<wbr>[-f|&#8211;format FORMAT[,FORMAT&#8230;]]<br/>
-&nbsp;<wbr>[&#8211;separator SEPARATOR]<br/>
-&nbsp;<wbr>[device-path&#8230;] <code>dmraid</code><br/>
-&nbsp;<wbr>{-R| &#8211;rebuild}<br/>
-&nbsp;<wbr>RAID-set<br/>
-&nbsp;<wbr>[device-path]<br/>
-&nbsp;<wbr>[-u|&#8211;update_defer] <code>dmraid</code><br/>
-&nbsp;<wbr>{-x| &#8211;remove}<br/>
-&nbsp;<wbr>[RAID-set] <code>dmraid</code><br/>
-&nbsp;<wbr>-f FORMAT-handler {-C| &#8211;create} set<br/>
-&nbsp;<wbr>&#8211;type raidlevel<br/>
-&nbsp;<wbr>[&#8211;size setsize &#8211;str[ide]&nbsp;<wbr>stridesize]&nbsp;<wbr><br/>
-&nbsp;<wbr>&#8211;disk&nbsp;<wbr>&quot;device-path, device-path&nbsp;<wbr>[, device-path &#8230;]&quot; <code>dmraid</code> [ -f|&#8211;format FORMAT-handler] -S|&#8211;spare [RAID-set] -M|&#8211;media &quot;device-path&quot; <code>dmraid</code><br/>
-&nbsp;<wbr>{-r|&#8211;raid_devices}<br/>
-&nbsp;<wbr>[-c|&#8211;display_columns][FIELD[,FIELD&#8230;]]&#8230;<br/>
-&nbsp;<wbr>[-d|&#8211;debug]&#8230;&nbsp;<wbr>[-v|&#8211;verbose]&#8230;&nbsp;<wbr>[-i|&#8211;ignorelocking]<br/>
-&nbsp;<wbr>[-D|&#8211;dump_metadata]<br/>
-&nbsp;<wbr>[-f|&#8211;format FORMAT[,FORMAT&#8230;]]<br/>
-&nbsp;<wbr>[&#8211;separator SEPARATOR]<br/>
-&nbsp;<wbr>[device-path&#8230;] <code>dmraid</code><br/>
-&nbsp;<wbr>{-r|&#8211;raid_devices}<br/>
-&nbsp;<wbr>[-d|&#8211;debug]&#8230;&nbsp;<wbr>[-v|&#8211;verbose]&#8230;&nbsp;<wbr>[-i|&#8211;ignorelocking]<br/>
-&nbsp;<wbr>[-E|&#8211;erase_metadata]<br/>
-&nbsp;<wbr>[-f|&#8211;format FORMAT[,FORMAT&#8230;]]<br/>
-&nbsp;<wbr>[&#8211;separator SEPARATOR]<br/>
-&nbsp;<wbr>[device-path&#8230;] <code>dmraid</code><br/>
-&nbsp;<wbr>{-s|&#8211;sets}&#8230;[a|i|active|inactive]<br/>
-&nbsp;<wbr>[-c|&#8211;display_columns][FIELD[,FIELD&#8230;]]&#8230;<br/>
-&nbsp;<wbr>[-d|&#8211;debug]&#8230;&nbsp;<wbr>[-v|&#8211;verbose]&#8230;&nbsp;<wbr>[-i|&#8211;ignorelocking]<br/>
-&nbsp;<wbr>[-f|&#8211;format FORMAT[,FORMAT&#8230;]]<br/>
-&nbsp;<wbr>[-g|&#8211;display_group]<br/>
-&nbsp;<wbr>[&#8211;separator SEPARATOR]<br/>
-&nbsp;<wbr>[RAID-set&#8230;] <code>dmraid</code><br/>
-&nbsp;<wbr>{-V/&#8211;version} </p>
+&nbsp;{-a|&#8211;activate}&nbsp;{y|n|yes|no}&nbsp;<br/>
+&nbsp;[-d|&#8211;debug]&#8230;&nbsp;[-v|&#8211;verbose]&#8230;&nbsp;[-i|&#8211;ignorelocking]<br/>
+&nbsp;[-f|&#8211;format FORMAT[,FORMAT&#8230;]]<br/>
+&nbsp;[{-P|&#8211;partchar}&nbsp;CHAR]<br/>
+&nbsp;[-p|&#8211;no_partitions]<br/>
+&nbsp;[-Z|&#8211;rm_partitions]<br/>
+&nbsp;[&#8211;separator SEPARATOR]<br/>
+&nbsp;[-t|&#8211;test]<br/>
+&nbsp;[-u|&#8211;update_defer]<br/>
+&nbsp;[RAID-set&#8230;] <code>dmraid</code><br/>
+&nbsp;{-b|&#8211;block_devices}<br/>
+&nbsp;[-c|&#8211;display_columns][FIELD[,FIELD&#8230;]]&#8230;<br/>
+&nbsp;[-d|&#8211;debug]&#8230;&nbsp;[-v|&#8211;verbose]&#8230;<br/>
+&nbsp;[&#8211;separator SEPARATOR]<br/>
+&nbsp;[device-path&#8230;] <code>dmraid</code><br/>
+&nbsp;{-h|&#8211;help} <code>dmraid</code><br/>
+&nbsp;{-l|&#8211;list_formats}<br/>
+&nbsp;[-d|&#8211;debug]&#8230;&nbsp;[-v|&#8211;verbose]&#8230; <code>dmraid</code><br/>
+&nbsp;{-n|&#8211;native_log}<br/>
+&nbsp;[-d|&#8211;debug]&#8230;&nbsp;[-v|&#8211;verbose]&#8230;&nbsp;[-i|&#8211;ignorelocking]<br/>
+&nbsp;[-f|&#8211;format FORMAT[,FORMAT&#8230;]]<br/>
+&nbsp;[&#8211;separator SEPARATOR]<br/>
+&nbsp;[device-path&#8230;] <code>dmraid</code><br/>
+&nbsp;{-R| &#8211;rebuild}<br/>
+&nbsp;RAID-set<br/>
+&nbsp;[device-path]<br/>
+&nbsp;[-u|&#8211;update_defer] <code>dmraid</code><br/>
+&nbsp;{-x| &#8211;remove}<br/>
+&nbsp;[RAID-set] <code>dmraid</code><br/>
+&nbsp;-f FORMAT-handler {-C| &#8211;create} set<br/>
+&nbsp;&#8211;type raidlevel<br/>
+&nbsp;[&#8211;size setsize &#8211;str[ide]&nbsp;stridesize]&nbsp;<br/>
+&nbsp;&#8211;disk&nbsp;&quot;device-path, device-path&nbsp;[, device-path &#8230;]&quot; <code>dmraid</code> [ -f|&#8211;format FORMAT-handler] -S|&#8211;spare [RAID-set] -M|&#8211;media &quot;device-path&quot; <code>dmraid</code><br/>
+&nbsp;{-r|&#8211;raid_devices}<br/>
+&nbsp;[-c|&#8211;display_columns][FIELD[,FIELD&#8230;]]&#8230;<br/>
+&nbsp;[-d|&#8211;debug]&#8230;&nbsp;[-v|&#8211;verbose]&#8230;&nbsp;[-i|&#8211;ignorelocking]<br/>
+&nbsp;[-D|&#8211;dump_metadata]<br/>
+&nbsp;[-f|&#8211;format FORMAT[,FORMAT&#8230;]]<br/>
+&nbsp;[&#8211;separator SEPARATOR]<br/>
+&nbsp;[device-path&#8230;] <code>dmraid</code><br/>
+&nbsp;{-r|&#8211;raid_devices}<br/>
+&nbsp;[-d|&#8211;debug]&#8230;&nbsp;[-v|&#8211;verbose]&#8230;&nbsp;[-i|&#8211;ignorelocking]<br/>
+&nbsp;[-E|&#8211;erase_metadata]<br/>
+&nbsp;[-f|&#8211;format FORMAT[,FORMAT&#8230;]]<br/>
+&nbsp;[&#8211;separator SEPARATOR]<br/>
+&nbsp;[device-path&#8230;] <code>dmraid</code><br/>
+&nbsp;{-s|&#8211;sets}&#8230;[a|i|active|inactive]<br/>
+&nbsp;[-c|&#8211;display_columns][FIELD[,FIELD&#8230;]]&#8230;<br/>
+&nbsp;[-d|&#8211;debug]&#8230;&nbsp;[-v|&#8211;verbose]&#8230;&nbsp;[-i|&#8211;ignorelocking]<br/>
+&nbsp;[-f|&#8211;format FORMAT[,FORMAT&#8230;]]<br/>
+&nbsp;[-g|&#8211;display_group]<br/>
+&nbsp;[&#8211;separator SEPARATOR]<br/>
+&nbsp;[RAID-set&#8230;] <code>dmraid</code><br/>
+&nbsp;{-V/&#8211;version} </p>
 <h2>Description</h2>
 <p>dmraid discovers block and software RAID devices (e.g., ATARAID) by using multiple different metadata format handlers which support various formats (e.g., Highpoint 37x series). It offers activating RAID sets made up by 2 or more discovered RAID devices, display properties of devices and sets (see option <code>-l</code> for supported metadata formats). Block device access to activated RAID sets occurs via device-mapper nodes /dev/mapper/RaidSetName. RaidSetName starts with the format name (see <code>-l</code> option) which can be used to access all RAID sets of a specific format easily with certain options (e.g., <code>-a</code> below).</p>
 <h3>Options</h3>
@@ -101,36 +101,36 @@ description: "dmraid – discover, configure and activate software (ATA)RAID"
 <dd>Use CHAR as the separator between the device name and the partition number.</dd>
 <dt><i>{-R| &#8211;rebuild} RAID-set [device-path]</i></dt>
 <dd>Rebuild raid array after a drive has failed and a new drive is added. For Intel chipset based systems, there are two methods in which a new drive is added to the system. Option <code>-u</code> defers metadata update in case of rebuild is triggered. Avoids metadata update to &quot;OK&quot; state if volume is not registered to the event monitoring. 1. Using OROM to identify a new drive<br/>
-&nbsp;<wbr>During system reboot, enter OROM and mark the new drive as the rebuild drive.&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>After booting to the OS, use the dmraid command to rebuild.<br/>
-&nbsp;<wbr>Example: dmraid -R raid_set&nbsp;<wbr> 2. Using dmraid to identify a new drive<br/>
-&nbsp;<wbr>Boot to the OS and use the dmraid command with the new drive as the second parameter.<br/>
-&nbsp;<wbr>Example: dmraid -R raid_set&nbsp;<wbr>/dev/sdc 3. Using hot spare drive<br/>
-&nbsp;<wbr>Mark a drive as hot spare using the&nbsp;<wbr>&quot;dmraid -f isw -S&quot;&nbsp;<wbr>command. Then use the dmraid command to start the rebuild.<br/>
-&nbsp;<wbr>Example: dmraid -R raid_set</dd>
+&nbsp;During system reboot, enter OROM and mark the new drive as the rebuild drive.&nbsp;&nbsp;<br/>
+&nbsp;After booting to the OS, use the dmraid command to rebuild.<br/>
+&nbsp;Example: dmraid -R raid_set&nbsp; 2. Using dmraid to identify a new drive<br/>
+&nbsp;Boot to the OS and use the dmraid command with the new drive as the second parameter.<br/>
+&nbsp;Example: dmraid -R raid_set&nbsp;/dev/sdc 3. Using hot spare drive<br/>
+&nbsp;Mark a drive as hot spare using the&nbsp;&quot;dmraid -f isw -S&quot;&nbsp;command. Then use the dmraid command to start the rebuild.<br/>
+&nbsp;Example: dmraid -R raid_set</dd>
 <dt><i>{-x|&#8211;remove} [RAID-set]</i></dt>
 <dd>Delete one or all existing software RAID devices from the metadata.</dd>
 <dt><i>-f FORMAT-handler {-C|&#8211;create} &#8211;type raidlevel [&#8211;size=setsize &#8211;strip stripsize] &#8211;disk[s] device-path, device-path [,device-path]</i></dt>
 <dd>Delete one or all existing Configure a software RAID device and store the configuration data in a group of hard drive devices consisting of this array. This command requires the following options: -f FORMAT-handler<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>metadata format (see &quot;dmraid -l&quot;)</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>metadata format (see &quot;dmraid -l&quot;)</dd>
 <p> &#8211;type digit[digit&#8230;]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>specify the raid level of the software RAID set. </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0: raid0</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1: raid1</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>5: raid5</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>01: raid01 (isw raid10)</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>specify the raid level of the software RAID set. </p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0: raid0</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1: raid1</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>5: raid5</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>01: raid01 (isw raid10)</p>
 <p> &#8211;size: [digits[k|K|m|M|g|G][b|B]]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>specify the size of the RAID set.The number is an integer followed by [kKmMgG] and/or [bB].</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>b: byte (default)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>B: block (512 bytes)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>K or K: on the base of 1024</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>m or M: on the base of 1024*1024</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>g or G: on the base of 1024*1024*1024</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>specify the size of the RAID set.The number is an integer followed by [kKmMgG] and/or [bB].</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>b: byte (default)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>B: block (512 bytes)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>K or K: on the base of 1024</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>m or M: on the base of 1024*1024</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>g or G: on the base of 1024*1024*1024</p>
 <p> If this option is missing, it&#8217;s set to the default value pre-configured by the vendor. Note that different vendors may apply different constraints on the granularity of the size or the minimal value.<br/>
  &#8211;strip: [digits[k|K|m|M|g|G][b|B]]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>specify the strip size of a RAID1, RAID5, and RAID10 RAID set (as above)</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>specify the strip size of a RAID1, RAID5, and RAID10 RAID set (as above)</p>
 <p> &#8211;disk: device-path[{,| }device-path&#8230;]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>specify the array of the hard drives, e.g. /dev/sda.</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>specify the array of the hard drives, e.g. /dev/sda.</p>
 <dt><i>-f FORMAT-handler -S -M device-path</i></dt>
 <dd><i>-S -M device-path</i> This command adds hot spare support for one or more RAID sets. 1. When used with a format handler, which supports hot spare sets (e.g. isw), a hot spare is marked to be used when rebuilding any RAID set of that format. 2. When used when specifying a RAID set, the drive is added to that RAID set and will be used only to rebuild that set. Note: If the specified name does not match an existing RAID-set, a set with the new name will be created.</dd>
 <dt><i>{-r|&#8211;raid_devices} [device-path&#8230;]</i></dt>

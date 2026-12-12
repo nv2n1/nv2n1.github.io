@@ -14,18 +14,18 @@ description: "fcrls – Fibre Channel Read Link Error Status Block (RLS) tool"
 <p> <code>fcrls</code> &#8211;help</p>
 <h2>Description</h2>
 <p>The <code>fcrls</code> command performs Fibre Channel Read Link Error Status Block (RLS) ELS request (see FC-LS-2) via BSG over a given rport bsg name or FC-ID. </p>
-<p> <code>fcrls</code> takes either a rport bsg name or a rport port FC-ID as the input. To disable verbose output, use the <code>&#8211;quiet</code> option.</p>
+<p> <code>fcrls</code> takes either a rport bsg name or a rport port FC-ID as the input. To disable verbose output, use the <code>--quiet</code> option.</p>
 <h2>Options</h2>
-<p><code>&#8211;port</code> <i>rport_bsg_name</i></p>
+<p><code>--port</code> <i>rport_bsg_name</i></p>
 <dl>
 <dd>Send RLS to a rport by FC remote port bsg name, e.g., rport-7:0-1.</dd></dl>
-<p> <code>&#8211;fcid</code> <i>rport_port_FC-ID</i></p>
+<p> <code>--fcid</code> <i>rport_port_FC-ID</i></p>
 <dl>
 <dd>Send RLS to a rport by port FC-ID, e.g., 0xce000d.</dd></dl>
-<p> <code>&#8211;quiet</code></p>
+<p> <code>--quiet</code></p>
 <dl>
 <dd>Disable verbose output.</dd></dl>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
 <dd>Display a help message with basic usage instructions.</dd></dl>
 <h2>Examples</h2>

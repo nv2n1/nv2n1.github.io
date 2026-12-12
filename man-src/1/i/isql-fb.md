@@ -20,65 +20,50 @@ description: "isql — Firebird Interactive SQL shell"
 <dt><code>-a</code></dt>
 <dd> Extract DDL (Data definition language) statements necessary to re-create database&#8217;s structure, triggers and other metadata. The <tt>&quot;CREATE DATABASE&quot;</tt> statement is in a comment. Statements are printed to standard output unless -output is used. See also -extract.</dd>
 <dt><code>-c</code> <i>buffers</i></dt>
-<dd>
-</dd><dt><code>-cache</code> <i>number</i></dt>
+<dt><code>-cache</code> <i>number</i></dt>
 <dd> Specify default size of the buffers to be used in database pages.</dd>
 <dt><code>-d</code> <i>path</i></dt>
-<dd>
-</dd><dt><code>-database</code> <i>path</i></dt>
+<dt><code>-database</code> <i>path</i></dt>
 <dd> Specifies target database name when extracting the metadata with the -extract option.</dd>
 <dt><code>-e</code></dt>
-<dd>
-</dd><dt><code>-echo</code></dt>
+<dt><code>-echo</code></dt>
 <dd> Prints each statement before executing it.</dd>
 <dt><code>-x</code></dt>
-<dd>
-</dd><dt><code>-ex</code></dt>
-<dd>
-</dd><dt><code>-extract</code></dt>
+<dt><code>-ex</code></dt>
+<dt><code>-extract</code></dt>
 <dd> Extracts DDL statements to recreate database metadata. </dd>
 <p> If no -database option is given, <code>-extract</code> behaves exactly as -a. If -database is given, the <tt>&quot;CREATE DATABASE&quot;</tt> statement is not commented and the database name is replaced with <i>path</i>.</p>
 <dt><code>-i</code> <i>file</i></dt>
-<dd>
-</dd><dt><code>-input</code> <i>file</i></dt>
+<dt><code>-input</code> <i>file</i></dt>
 <dd> Reads commands from <i>file</i> instead of standard input. Exits with commit after the last command.</dd>
 <dt><code>-m</code></dt>
-<dd>
-</dd><dt><code>-merge_stderr</code></dt>
+<dt><code>-merge_stderr</code></dt>
 <dd> Merges standard error to standard output. Useful for redirecting both streams.</dd>
 <dt><code>-n</code></dt>
-<dd>
-</dd><dt><code>-noautocommit</code></dt>
+<dt><code>-noautocommit</code></dt>
 <dd> Normally, all DDL statements like <tt>&quot;CREATE TABLE&quot;</tt> are automatically committed in a separate transaction. This option disables the automatic commit of DDL statements.</dd>
 <dt><code>-nowarnings</code></dt>
 <dd> Disables displaying of SQL warnings.</dd>
 <dt><code>-o</code> <i>file</i></dt>
-<dd>
-</dd><dt><code>-output</code> <i>file</i></dt>
+<dt><code>-output</code> <i>file</i></dt>
 <dd> All output is redirected to the given <i>file</i>.</dd>
 <dt><code>-page</code> <i>number</i></dt>
-<dd>
-</dd><dt><code>-pagelength</code> <i>number</i></dt>
+<dt><code>-pagelength</code> <i>number</i></dt>
 <dd> Prints column headers every <i>number</i> output lines. Default is <tt>20</tt>.</dd>
 <dt><code>-pas</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>-password</code> <i>string</i></dt>
+<dt><code>-password</code> <i>string</i></dt>
 <dd> Uses given password as a default when connecting to databases.</dd>
 <dt><code>-r</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>-role</code> <i>string</i></dt>
+<dt><code>-role</code> <i>string</i></dt>
 <dd> Uses given SQL role as a default when connecting to databases.</dd>
 <dt><code>-s</code> <i>number</i></dt>
-<dd>
-</dd><dt><code>-sqldialect</code> <i>number</i></dt>
+<dt><code>-sqldialect</code> <i>number</i></dt>
 <dd> Uses given SQL dialect as a default when connecting to databases. The default is <tt>1</tt>.</dd>
 <dt><code>-t</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>-terminator</code> <i>string</i></dt>
+<dt><code>-terminator</code> <i>string</i></dt>
 <dd> Set command line terminator. Default is semicolon <tt>&quot;;&quot;</tt>.</dd>
 <dt><code>-u</code> <i>string</i></dt>
-<dd>
-</dd><dt><code>-user</code> <i>string</i></dt>
+<dt><code>-user</code> <i>string</i></dt>
 <dd> Uses given user name as a default when connecting to databases.</dd>
 <dt><code>-z</code></dt>
 <dd> Prints program version string before doing anything else. Prints server version after connecting to a database.</dd></dl>

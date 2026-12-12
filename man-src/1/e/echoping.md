@@ -75,9 +75,9 @@ description: "echoping – tests a remote host with TCP or UDP"
 <dd> Tests the remote machine with TCP echo (one test).</dd>
 <dt>echoping -n 5 -w 10 foobar.example.com</dt>
 <dd> Tests the remote machine with TCP echo (five tests, every ten seconds).</dd>
-<dt>echoping -h&nbsp;<wbr>/&nbsp;<wbr>foobar.example.com</dt>
+<dt>echoping -h&nbsp;/&nbsp;foobar.example.com</dt>
 <dd> Tests the remote Web server and asks its home page. Note you don&#8217;t indicate the whole URL.</dd>
-<dt>echoping -h&nbsp;<wbr><a rel="nofollow" href="http://www.example.com/">http://www.example.com/</a>&nbsp;<wbr>cache.example.com:3128</dt>
+<dt>echoping -h&nbsp;<a rel="nofollow" href="http://www.example.com/">http://www.example.com/</a>&nbsp;cache.example.com:3128</dt>
 <dd> Tests the remote Web proxy-cache and asks a Web page. Note that you must indicate the whole URL.</dd>
 <dt>echoping -n 3 -m whois foobar.example.com -d tao.example.org</dt>
 <dd> Loads the whois plugin and query the host foobar.example.com. &quot;-d tao.example.org&quot; are options specific to the whois plugin.</dd>

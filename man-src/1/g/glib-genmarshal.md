@@ -20,8 +20,7 @@ description: "glib-genmarshal – C code marshaller generation utility for GLib 
 <p> The marshaller lists are processed line by line, a line can contain a comment in the form of </p>
 <p> or a marshaller specification of the form </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>RTYPE</i>:<i>PTYPE</i>
 <i>RTYPE</i>:<i>PTYPE</i>,<i>PTYPE</i>
@@ -33,179 +32,136 @@ description: "glib-genmarshal – C code marshaller generation utility for GLib 
 <p> Currently, the following types are supported: </p>
 <p> <i>VOID</i></p>
 <dl>
-<dt>
-</dt><dd> indicates no return type, or no extra parameters. If <i>VOID</i> is used as the parameter list, no additional parameters may be present.</dd></dl>
+<dd> indicates no return type, or no extra parameters. If <i>VOID</i> is used as the parameter list, no additional parameters may be present.</dd></dl>
 <p> <i>BOOLEAN</i></p>
 <dl>
-<dt>
-</dt><dd> for boolean types (gboolean)</dd></dl>
+<dd> for boolean types (gboolean)</dd></dl>
 <p> <i>CHAR</i></p>
 <dl>
-<dt>
-</dt><dd> for signed char types (gchar)</dd></dl>
+<dd> for signed char types (gchar)</dd></dl>
 <p> <i>UCHAR</i></p>
 <dl>
-<dt>
-</dt><dd> for unsigned char types (guchar)</dd></dl>
+<dd> for unsigned char types (guchar)</dd></dl>
 <p> <i>INT</i></p>
 <dl>
-<dt>
-</dt><dd> for signed integer types (gint)</dd></dl>
+<dd> for signed integer types (gint)</dd></dl>
 <p> <i>UINT</i></p>
 <dl>
-<dt>
-</dt><dd> for unsigned integer types (guint)</dd></dl>
+<dd> for unsigned integer types (guint)</dd></dl>
 <p> <i>LONG</i></p>
 <dl>
-<dt>
-</dt><dd> for signed long integer types (glong)</dd></dl>
+<dd> for signed long integer types (glong)</dd></dl>
 <p> <i>ULONG</i></p>
 <dl>
-<dt>
-</dt><dd> for unsigned long integer types (gulong)</dd></dl>
+<dd> for unsigned long integer types (gulong)</dd></dl>
 <p> <i>INT64</i></p>
 <dl>
-<dt>
-</dt><dd> for signed 64bit integer types (gint64)</dd></dl>
+<dd> for signed 64bit integer types (gint64)</dd></dl>
 <p> <i>UINT64</i></p>
 <dl>
-<dt>
-</dt><dd> for unsigned 64bit integer types (guint64)</dd></dl>
+<dd> for unsigned 64bit integer types (guint64)</dd></dl>
 <p> <i>ENUM</i></p>
 <dl>
-<dt>
-</dt><dd> for enumeration types (gint)</dd></dl>
+<dd> for enumeration types (gint)</dd></dl>
 <p> <i>FLAGS</i></p>
 <dl>
-<dt>
-</dt><dd> for flag enumeration types (guint)</dd></dl>
+<dd> for flag enumeration types (guint)</dd></dl>
 <p> <i>FLOAT</i></p>
 <dl>
-<dt>
-</dt><dd> for single-precision float types (gfloat)</dd></dl>
+<dd> for single-precision float types (gfloat)</dd></dl>
 <p> <i>DOUBLE</i></p>
 <dl>
-<dt>
-</dt><dd> for double-precision float types (gdouble)</dd></dl>
+<dd> for double-precision float types (gdouble)</dd></dl>
 <p> <i>STRING</i></p>
 <dl>
-<dt>
-</dt><dd> for string types (gchar*)</dd></dl>
+<dd> for string types (gchar*)</dd></dl>
 <p> <i>BOXED</i></p>
 <dl>
-<dt>
-</dt><dd> for boxed (anonymous but reference counted) types (GBoxed*)</dd></dl>
+<dd> for boxed (anonymous but reference counted) types (GBoxed*)</dd></dl>
 <p> <i>PARAM</i></p>
 <dl>
-<dt>
-</dt><dd> for GParamSpec or derived types (GParamSpec*)</dd></dl>
+<dd> for GParamSpec or derived types (GParamSpec*)</dd></dl>
 <p> <i>POINTER</i></p>
 <dl>
-<dt>
-</dt><dd> for anonymous pointer types (gpointer)</dd></dl>
+<dd> for anonymous pointer types (gpointer)</dd></dl>
 <p> <i>OBJECT</i></p>
 <dl>
-<dt>
-</dt><dd> for GObject or derived types (GObject*)</dd></dl>
+<dd> for GObject or derived types (GObject*)</dd></dl>
 <p> <i>VARIANT</i></p>
 <dl>
-<dt>
-</dt><dd> for GVariant types (GVariant*)</dd></dl>
+<dd> for GVariant types (GVariant*)</dd></dl>
 <p> <i>NONE</i></p>
 <dl>
-<dt>
-</dt><dd> deprecated alias for <i>VOID</i></dd></dl>
+<dd> deprecated alias for <i>VOID</i></dd></dl>
 <p> <i>BOOL</i></p>
 <dl>
-<dt>
-</dt><dd> deprecated alias for <i>BOOLEAN</i></dd></dl>
+<dd> deprecated alias for <i>BOOLEAN</i></dd></dl>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;header</code></p>
+<p> <code>--header</code></p>
 <dl>
-<dt>
-</dt><dd> Generate header file contents of the marshallers. This option is mutually exclusive with the <code>&#8211;body</code> option.</dd></dl>
-<p> <code>&#8211;body</code></p>
+<dd> Generate header file contents of the marshallers. This option is mutually exclusive with the <code>--body</code> option.</dd></dl>
+<p> <code>--body</code></p>
 <dl>
-<dt>
-</dt><dd> Generate C code file contents of the marshallers. This option is mutually exclusive with the <code>&#8211;header</code> option.</dd></dl>
-<p> <code>&#8211;prefix=</code><i>PREFIX</i></p>
+<dd> Generate C code file contents of the marshallers. This option is mutually exclusive with the <code>--header</code> option.</dd></dl>
+<p> <code>--prefix=</code><i>PREFIX</i></p>
 <dl>
-<dt>
-</dt><dd> Specify marshaller prefix. The default prefix is `g_cclosure_user_marshal&#8217;.</dd></dl>
-<p> <code>&#8211;skip-source</code></p>
+<dd> Specify marshaller prefix. The default prefix is `g_cclosure_user_marshal&#8217;.</dd></dl>
+<p> <code>--skip-source</code></p>
 <dl>
-<dt>
-</dt><dd> Skip source location remarks in generated comments.</dd></dl>
-<p> <code>&#8211;stdinc</code></p>
+<dd> Skip source location remarks in generated comments.</dd></dl>
+<p> <code>--stdinc</code></p>
 <dl>
-<dt>
-</dt><dd> Use the standard marshallers of the GObject library, and include glib-object.h in generated header files. This option is mutually exclusive with the <code>&#8211;nostdinc</code> option.</dd></dl>
-<p> <code>&#8211;nostdinc</code></p>
+<dd> Use the standard marshallers of the GObject library, and include glib-object.h in generated header files. This option is mutually exclusive with the <code>--nostdinc</code> option.</dd></dl>
+<p> <code>--nostdinc</code></p>
 <dl>
-<dt>
-</dt><dd> Do not use the standard marshallers of the GObject library, and skip glib-object.h include directive in generated header files. This option is mutually exclusive with the <code>&#8211;stdinc</code> option.</dd></dl>
-<p> <code>&#8211;internal</code></p>
+<dd> Do not use the standard marshallers of the GObject library, and skip glib-object.h include directive in generated header files. This option is mutually exclusive with the <code>--stdinc</code> option.</dd></dl>
+<p> <code>--internal</code></p>
 <dl>
-<dt>
-</dt><dd> Mark generated functions as internal, using G_GNUC_INTERNAL.</dd></dl>
-<p> <code>&#8211;valist-marshallers</code></p>
+<dd> Mark generated functions as internal, using G_GNUC_INTERNAL.</dd></dl>
+<p> <code>--valist-marshallers</code></p>
 <dl>
-<dt>
-</dt><dd> Generate valist marshallers, for use with <code>g_signal_set_va_marshaller()</code>.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<dd> Generate valist marshallers, for use with <code>g_signal_set_va_marshaller()</code>.</dd></dl>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print version information.</dd></dl>
-<p> <code>&#8211;g-fatal-warnings</code></p>
+<dd> Print version information.</dd></dl>
+<p> <code>--g-fatal-warnings</code></p>
 <dl>
-<dt>
-</dt><dd> Make warnings fatal, that is, exit immediately once a warning occurs.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd> Make warnings fatal, that is, exit immediately once a warning occurs.</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Print brief help and exit.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<dd> Print brief help and exit.</dd></dl>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print version and exit.</dd></dl>
-<p> <code>&#8211;output=FILE</code></p>
+<dd> Print version and exit.</dd></dl>
+<p> <code>--output=FILE</code></p>
 <dl>
-<dt>
-</dt><dd> Write output to <i>FILE</i> instead of the standard output.</dd></dl>
-<p> <code>&#8211;prototypes</code></p>
+<dd> Write output to <i>FILE</i> instead of the standard output.</dd></dl>
+<p> <code>--prototypes</code></p>
 <dl>
-<dt>
-</dt><dd> Generate function prototypes before the function definition in the C source file, in order to avoid a missing-prototypes compiler warning. This option is only useful when using the <code>&#8211;body</code> option.</dd></dl>
-<p> <code>&#8211;pragma-once</code></p>
+<dd> Generate function prototypes before the function definition in the C source file, in order to avoid a missing-prototypes compiler warning. This option is only useful when using the <code>--body</code> option.</dd></dl>
+<p> <code>--pragma-once</code></p>
 <dl>
-<dt>
-</dt><dd> Use the once pragma instead of an old style header guard when generating the C header file. This option is only useful when using the <code>&#8211;header</code> option.</dd></dl>
-<p> <code>&#8211;include-header=</code><i>HEADER</i></p>
+<dd> Use the once pragma instead of an old style header guard when generating the C header file. This option is only useful when using the <code>--header</code> option.</dd></dl>
+<p> <code>--include-header=</code><i>HEADER</i></p>
 <dl>
-<dt>
-</dt><dd> Adds a #include directive for the given file in the C source file. This option is only useful when using the <code>&#8211;body</code> option.</dd></dl>
+<dd> Adds a #include directive for the given file in the C source file. This option is only useful when using the <code>--body</code> option.</dd></dl>
 <p> <code>-D </code><i>SYMBOL[=VALUE]</i></p>
 <dl>
-<dt>
-</dt><dd> Adds a #define C pre-processor directive for <i>SYMBOL</i> and its given <i>VALUE</i>, or &quot;1&quot; if the value is unset. You can use this option multiple times; if you do, all the symbols will be defined in the same order given on the command line, before the symbols undefined using the <code>-U</code> option. This option is only useful when using the <code>&#8211;body</code> option.</dd></dl>
+<dd> Adds a #define C pre-processor directive for <i>SYMBOL</i> and its given <i>VALUE</i>, or &quot;1&quot; if the value is unset. You can use this option multiple times; if you do, all the symbols will be defined in the same order given on the command line, before the symbols undefined using the <code>-U</code> option. This option is only useful when using the <code>--body</code> option.</dd></dl>
 <p> <code>-U </code><i>SYMBOL</i></p>
 <dl>
-<dt>
-</dt><dd> Adds a #undef C pre-processor directive to undefine the given <i>SYMBOL</i>. You can use this option multiple times; if you do, all the symbols will be undefined in the same order given on the command line, after the symbols defined using the <code>-D</code> option. This option is only useful when using the <code>&#8211;body</code> option.</dd></dl>
-<p> <code>&#8211;quiet</code></p>
+<dd> Adds a #undef C pre-processor directive to undefine the given <i>SYMBOL</i>. You can use this option multiple times; if you do, all the symbols will be undefined in the same order given on the command line, after the symbols defined using the <code>-D</code> option. This option is only useful when using the <code>--body</code> option.</dd></dl>
+<p> <code>--quiet</code></p>
 <dl>
-<dt>
-</dt><dd> Minimizes the output of <code>glib-genmarshal</code>, by printing only warnings and errors. This option is mutually exclusive with the <code>&#8211;verbose</code> option.</dd></dl>
-<p> <code>&#8211;verbose</code></p>
+<dd> Minimizes the output of <code>glib-genmarshal</code>, by printing only warnings and errors. This option is mutually exclusive with the <code>--verbose</code> option.</dd></dl>
+<p> <code>--verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Increases the verbosity of <code>glib-genmarshal</code>, by printing debugging information. This option is mutually exclusive with the <code>&#8211;quiet</code> option.</dd></dl>
+<dd> Increases the verbosity of <code>glib-genmarshal</code>, by printing debugging information. This option is mutually exclusive with the <code>--quiet</code> option.</dd></dl>
 <h2>USING GLIB-GENMARSHAL WITH MESON</h2>
 <p> Meson supports generating closure marshallers using <code>glib-genmarshal</code> out of the box in its &quot;gnome&quot; module. </p>
 <p> In your meson.build file you will typically call the gnome.genmarshal() method with the source list of marshallers to generate: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 gnome = import('gnome')
 marshal_files = gnome.genmarshal('marshal',
@@ -216,15 +172,12 @@ marshal_files = gnome.genmarshal('marshal',
 </dd></dl>
 <p> The marshal_files variable will contain an array of two elements in the following order: </p>
 <dl>
-<dt>
-</dt><dd> &bull; a build target for the source file</dd></dl>
+<dd> &bull; a build target for the source file</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; a build target for the header file</dd></dl>
+<dd> &bull; a build target for the header file</dd></dl>
 <p> You should use the returned objects to provide a dependency on every other build target that references the source or header file; for instance, if you are using the source to build a library: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 mainlib = library('project',
   sources: project_sources + marshal_files,
@@ -234,8 +187,7 @@ mainlib = library('project',
 </dd></dl>
 <p> Additionally, if you are including the generated header file inside a build target that depends on the library you just built, you must ensure that the internal dependency includes the generated header as a required source file: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 mainlib_dep = declare_dependency(sources: marshal_files[1], link_with: mainlib)
 </pre>
@@ -245,8 +197,7 @@ mainlib_dep = declare_dependency(sources: marshal_files[1], link_with: mainlib)
 <h2>USING GLIB-GENMARSHAL WITH AUTOTOOLS</h2>
 <p> In order to use <code>glib-genmarshal</code> in your project when using Autotools as the build system, you will first need to modify your configure.ac file to ensure you find the appropriate command using <code>pkg-config</code>, similarly as to how you discover the compiler and linker flags for GLib. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 PKG_PROG_PKG_CONFIG([0.28])
 PKG_CHECK_VAR([GLIB_GENMARSHAL], [glib - 2.0], [glib_genmarshal])
@@ -254,8 +205,7 @@ PKG_CHECK_VAR([GLIB_GENMARSHAL], [glib - 2.0], [glib_genmarshal])
 </dd></dl>
 <p> In your Makefile.am file you will typically need very simple rules to generate the C files needed for the build. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 marshal.h : marshal.list<br/>
             $(AM_V_GEN) $(GLIB_GENMARSHAL)&#8211; header<br/>
             &#8212; output = $ @$ &lt;<br/>
@@ -275,8 +225,7 @@ marshal.h : marshal.list<br/>
 <h2>EXAMPLE</h2>
 <p> To generate marshallers for the following callback functions: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 void foo(gpointer data1,<br/>
          gpointer data2);<br/>
 void bar(gpointer data1,<br/>
@@ -289,8 +238,7 @@ gfloat baz(gpointer data1,<br/>
 </dd></dl>
 <p> The marshaller.list file has to look like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 VOID:VOID
 VOID:INT
@@ -299,8 +247,7 @@ FLOAT:BOOLEAN,UCHAR
 </dd></dl>
 <p> and you call glib-genmarshal like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 glib-genmarshal --header marshaller.list &gt; marshaller.h
 glib-genmarshal --body marshaller.list &gt; marshaller.c
@@ -308,8 +255,7 @@ glib-genmarshal --body marshaller.list &gt; marshaller.c
 </dd></dl>
 <p> The generated marshallers have the arguments encoded in their function name. For this particular list, they are </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 g_cclosure_user_marshal_VOID__VOID(...),
 g_cclosure_user_marshal_VOID__INT(...),
@@ -318,8 +264,7 @@ g_cclosure_user_marshal_FLOAT__BOOLEAN_UCHAR(...).
 </dd></dl>
 <p> They can be used directly for GClosures or be passed in as the GSignalCMarshaller c_marshaller; argument upon creation of signals: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 GClosure *cc_foo, *cc_bar, *cc_baz;
 cc_foo = g_cclosure_new(NULL, foo, NULL);
@@ -337,11 +282,9 @@ g_closure_set_marshal(cc_baz, g_cclosure_user_marshal_FLOAT__BOOLEAN_UCHAR);
 <dt> 1.</dt>
 <dd> corresponding Meson FAQ entry</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="https://mesonbuild.com/FAQ.html#how-do-i-tell-meson-that-my-sources-use-generated-headers">https://mesonbuild.com/FAQ.html#how-do-i-tell-meson-that-my-sources-use-generated-headers</a></dd></dl>
+<dd> <a rel="nofollow" href="https://mesonbuild.com/FAQ.html#how-do-i-tell-meson-that-my-sources-use-generated-headers">https://mesonbuild.com/FAQ.html#how-do-i-tell-meson-that-my-sources-use-generated-headers</a></dd></dl>
 <dt> 2.</dt>
 <dd> Meson documentation for gnome.genmarshal()</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="https://mesonbuild.com/Gnome-module.html#gnomegenmarshal">https://mesonbuild.com/Gnome-module.html#gnomegenmarshal</a></dd></dl>
+<dd> <a rel="nofollow" href="https://mesonbuild.com/Gnome-module.html#gnomegenmarshal">https://mesonbuild.com/Gnome-module.html#gnomegenmarshal</a></dd></dl>
 </dl>

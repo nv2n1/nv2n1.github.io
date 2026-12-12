@@ -13,8 +13,7 @@ description: "blk_peek_request – peek at the top of a request queue"
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>request queue to peek at</dd></dl>
+<dd>request queue to peek at</dd></dl>
 <h2>Description</h2>
 <p>Return the request at the top of <i>q</i>. The returned request should be started using <code>blk_start_request</code> before LLD starts processing it.</p>
 <h2>Return</h2>

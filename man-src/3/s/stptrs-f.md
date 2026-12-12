@@ -23,7 +23,7 @@ description: "stptrs.f –"
  where A is a triangular matrix of order N stored in packed format,
  and B is an N-by-NRHS matrix. A check is made to verify that A is
  nonsingular.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -68,7 +68,7 @@ description: "stptrs.f –"
  &gt; 0: if INFO = i, the i-th diagonal element of A is zero,
  indicating that the matrix is singular and the
  solutions X have not been computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -30,8 +30,7 @@ description: "git-info – Returns information on current repository"
 <h2>EXAMPLES</h2>
 <p> Outputs info about a repo:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ git info
 ## Remote URLs:

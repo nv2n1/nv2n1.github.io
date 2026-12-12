@@ -13,8 +13,7 @@ description: "strcpy – Copy a NUL terminated string"
 <h2>Arguments</h2>
 <p><i>dest</i></p>
 <dl>
-<dd>
-</dd><dd>Where to copy the string to</dd></dl>
+<dd>Where to copy the string to</dd></dl>
 <p> <i>src</i></p>
 <dl>
 <dd>Where to copy the string from</dd></dl>

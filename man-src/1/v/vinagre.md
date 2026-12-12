@@ -21,21 +21,21 @@ description: "vinagre – a remote desktop viewer for the GNOME Desktop"
 <h2>OPTIONS</h2>
 <h3>Help Options:</h3>
 <dl>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd> Show help options</dd></dl>
 <h3>Application Options:</h3>
 <dl>
-<dt><code>-F</code>, <code>&#8211;file</code>=<i>filename</i></dt>
+<dt><code>-F</code>, <code>--file</code>=<i>filename</i></dt>
 <dd> Opens a .vnc file</dd>
-<dt><code>-f</code>, <code>&#8211;fullscreen</code></dt>
+<dt><code>-f</code>, <code>--fullscreen</code></dt>
 <dd> Open Vinagre in fullscreen mode</dd>
-<dt><code>&#8211;geometry</code>=<i>GEOMETRY</i></dt>
+<dt><code>--geometry</code>=<i>GEOMETRY</i></dt>
 <dd> Specify geometry of the Vinagre window in X11 format</dd>
-<dt>-n, <code>&#8211;new-window</code></dt>
+<dt>-n, <code>--new-window</code></dt>
 <dd> Create a new toplevel window in an existing instance of Vinagre</dd>
-<dt><code>&#8211;display</code>=<i>DISPLAY</i></dt>
+<dt><code>--display</code>=<i>DISPLAY</i></dt>
 <dd> X display to use</dd></dl>
-<p> Run &#8216;vinagre <code>&#8211;help</code>&#8216; to see a full list of available command line options</p>
+<p> Run &#8216;vinagre <code>--help</code>&#8216; to see a full list of available command line options</p>
 <h2>OPERANDS</h2>
 <p> The following operands are supported:</p>
 <dl>
@@ -76,5 +76,4 @@ example% <code>vinagre -f ::5900
 <p> Vinagre was written by Jonh Wendell &lt;wendell [at] bani.com.br&gt; and David King &lt;amigadave [at] amigadave.com&gt;</p>
 <dl>
 <dt>This manual page was written by Emilio Pozuelo Monfort &lt;pochu [at] ubuntu.com&gt; and Halton Huo &lt;halton.huo [at] sun.com&gt;.</dt>
-<dd>
-</dd></dl>
+</dl>

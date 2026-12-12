@@ -4,6 +4,7 @@ name: "snd_pcm_gettime"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_gettime/"
+description: "snd_pcm_gettime - Fill the timespec depending on the timestamp mode"
 ---
 
 snd_pcm_gettime - Fill the timespec depending on the timestamp mode
@@ -15,7 +16,7 @@ snd_pcm_gettime - Fill the timespec depending on the timestamp mode
 <h2>Arguments</h2>
 
 <i>runtime</i>
-<dl><dd></dd><dd>PCM runtime instance</dd></dl>
+<dl><dd>PCM runtime instance</dd></dl>
  
 
  <i>tv</i>

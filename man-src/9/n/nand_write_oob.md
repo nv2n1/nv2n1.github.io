@@ -13,8 +13,7 @@ description: "nand_write_oob – [MTD Interface] NAND write data and/or out-of-b
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>to</i></p>
 <dl>
 <dd>offset to write to</dd></dl>

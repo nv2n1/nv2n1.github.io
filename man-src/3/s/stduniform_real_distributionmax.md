@@ -4,6 +4,7 @@ name: "stduniform_real_distributionmax"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stduniform_real_distributionmax/"
+description: "std::uniform_real_distribution<RealType>::max - std::uniform_real_distribution<RealType>::max"
 ---
 
 std::uniform_real_distribution&lt;RealType&gt;::max - std::uniform_real_distribution&lt;RealType&gt;::max
@@ -27,5 +28,5 @@ Constant.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the minimum potentially generated value 
+&nbsp;&nbsp;&nbsp;&nbsp;returns the minimum potentially generated value 
 min <i>(public member function)</i> 

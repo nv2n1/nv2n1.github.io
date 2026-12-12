@@ -13,8 +13,7 @@ description: "jsadebugd – Serviceability Agent Debug Daemon"
 <code>jsadebugd</code> executable core [ server-id ]</pre>
 <h2>Parameters</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>pid</dt>
 <dd>process id of the process to which the debug server should attach. The process must be a Java process. To get a list of Java processes running on a machine, <a href="/docs/linux/man/1-jps/">jps</a>(1) may be used. At most one instance of the debug server may be attached to a single process.</dd>
 <dt>executable</dt>

@@ -13,8 +13,7 @@ description: "gadget_avoids_skb_reserve – return true iff the hardware would l
 <h2>Arguments</h2>
 <p><i>g</i></p>
 <dl>
-<dd>
-</dd><dd>controller to check for quirk</dd></dl>
+<dd>controller to check for quirk</dd></dl>
 <h2>Author</h2>
 <p><code>David Brownell</code> &lt;dbrownell [at] users.sourceforge.net&gt;</p>
 <dl>

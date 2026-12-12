@@ -16,8 +16,7 @@ description: "stapref – systemtap language reference"
 <h2>LANGUAGE</h2>
 <p> Keywords </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 &amp;bull;
 break
@@ -54,8 +53,7 @@ while
 </dd></dl>
 <p> Data Types and Operators </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 Integers<br/>
     &amp;bull;<br/>
 var1 = 5 &amp; bull;<br/>
@@ -97,8 +95,7 @@ var &lt; &lt; &lt; value
 </dd></dl>
 <p> Statements </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 Jump Statements<br/>
     &amp;bull;<br/>
 continue<br/>
@@ -111,8 +108,7 @@ return expression &amp; bull;<br/>
 try statement catch (message)
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 Selection Statements<br/>
     &amp;bull;<br/>
 if (expression)<br/>
@@ -122,8 +118,7 @@ else<br/>
     statement
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 Iteration Statements<br/>
     &amp;bull;<br/>
 foreach (variable in array)<br/>
@@ -139,8 +134,7 @@ while (expression)<br/>
 statement
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 Declaration Statements<br/>
     &amp;bull;<br/>
 function name(variable<br/>
@@ -161,8 +155,7 @@ probe label = probepoint<br/>
 </dd></dl>
 <p> Lexical Structure </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Comments
 &bull; <code>#</code> ... comment
@@ -171,8 +164,7 @@ Comments
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 Preprocessor<br/>
     &amp;bull;<br/>
 % (expression % ? true_tokens % : false_tokens %) &amp; bull;<br/>
@@ -183,8 +175,7 @@ Preprocessor<br/>
 </dd></dl>
 <p> Builtin Functions </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 Aggregation Builtin Functions<br/>
     &amp;bull;<br/>
 @avg(variable) &amp; bull;<br/>
@@ -196,8 +187,7 @@ Aggregation Builtin Functions<br/>
 @sum(variable)
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 Output Builtin Functions<br/>
     &amp;bull;<br/>
 print(variable) &amp; bull;<br/>
@@ -218,8 +208,7 @@ sprintf : string(format<br/>
                  : string, variable, &#8230;)
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 Variable Access Builtin Functions<br/>
     &amp;bull;<br/>
 @cast(variable, &#8220;type_name&#8221;[, &#8220;module&#8221;]) &amp; bull;<br/>
@@ -227,8 +216,7 @@ Variable Access Builtin Functions<br/>
 </dd></dl>
 <p> Probepoints </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 Some of the more commonly used probepoints<br/>
     &amp;bull;<br/>
 kernel.function(PATTERN) kernel.function(PATTERN).call<br/>
@@ -297,8 +285,7 @@ python3.module(&#8220;MODULENAME&#8221;).function(&#8220;PATTERN&#8221;).return
 </dd></dl>
 <p> Tapset Functions </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Some of the more commonly used tapset functions
     &amp;bull;

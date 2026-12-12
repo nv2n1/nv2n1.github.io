@@ -13,8 +13,7 @@ description: "sil_set_mode – wrap set_mode functions"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>link to set up</dd></dl>
+<dd>link to set up</dd></dl>
 <p> <i>r_failed</i></p>
 <dl>
 <dd>returned device when we fail</dd></dl>

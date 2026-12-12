@@ -13,8 +13,7 @@ description: "seq_open – initialize sequential file"
 <h2>Arguments</h2>
 <p><i>file</i></p>
 <dl>
-<dd>
-</dd><dd>file we initialize</dd></dl>
+<dd>file we initialize</dd></dl>
 <p> <i>op</i></p>
 <dl>
 <dd>method table describing the sequence</dd></dl>

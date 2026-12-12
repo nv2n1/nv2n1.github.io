@@ -13,8 +13,7 @@ description: "fc_remote_port_add – notify fc transport of the existence of a r
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>scsi host the remote port is connected to.</dd></dl>
+<dd>scsi host the remote port is connected to.</dd></dl>
 <p> <i>channel</i></p>
 <dl>
 <dd>Channel on shost port connected to.</dd></dl>

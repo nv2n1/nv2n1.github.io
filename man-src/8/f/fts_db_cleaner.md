@@ -4,6 +4,7 @@ name: "fts_db_cleaner"
 section: "8"
 letter: "f"
 url: "/docs/linux/man/8-fts_db_cleaner/"
+description: "fts_db_cleaner"
 ---
 
 fts_db_cleaner

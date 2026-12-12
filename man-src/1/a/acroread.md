@@ -17,11 +17,11 @@ description: "acroread – Adobe PDF Viewer for viewing PDF files on X Window Sy
 <p> A summary of the options supported by <code>acroread</code> is included below. </p>
 <h3>acroread options</h3>
 <dl>
-<dt><code>&#8211;display=</code><i>DISPLAY</i></dt>
+<dt><code>--display=</code><i>DISPLAY</i></dt>
 <dd> X display to use</dd>
-<dt><code>&#8211;screen=</code><i>SCREEN</i></dt>
+<dt><code>--screen=</code><i>SCREEN</i></dt>
 <dd> X screen to use. Use this options to override the screen part of the DISPLAY environment variable.</dd>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd> Make X calls synchronous</dd>
 <dt><code>-h, -help</code></dt>
 <dd> Prints the common command-line options.</dd>
@@ -49,8 +49,7 @@ description: "acroread – Adobe PDF Viewer for viewing PDF files on X Window Sy
 <dd> Switch used to pass the file open parameters. To use more than one file open parameter, use &amp; as the separator and the options should be within quotes. See the example below:<br/>
  acroread /a &quot;page=NUM &amp; zoom=NUM&quot; PDF_FILE.pdf</dd>
 <dl>
-<dt>
-</dt><dd> <code>nameddest=name</code> &#8211; Specifies a named destination in the PDF.<br/>
+<dd> <code>nameddest=name</code> &#8211; Specifies a named destination in the PDF.<br/>
  <code>page=pagenum</code> &#8211; Specifies a numbered page in the document, using an integer value.<br/>
  <code>zoom=scale</code> &#8211; Sets the zoom and scroll factors, using float or integer values.<br/>
  <code>zoom=scale,left,top</code> &#8211; Scroll values left and top are in a coordinate system where 0,0 is the top left of the visible page, regardless of document rotation.<br/>
@@ -76,10 +75,8 @@ description: "acroread – Adobe PDF Viewer for viewing PDF files on X Window Sy
  <code>highlight=lt,rt,top,btm</code> &#8211; Highlights a specified rectangle on the displayed page. (Use the page command before this command.) The rectangle values are integers in a coordinate system where 0,0 is the top left of the visible page, regardless of document rotation.<br/>
  <code>help=indexcontentssearch</code> &#8211; Used only when opening a file from the command line or an Apple Event. Opens the document in the Help window, with the specified navigation panel selected.</dd></dl>
 <dt><code>-toPostScript</code> <i>options</i> <i>pdf-file</i> &#8230; <i>ps-dir</i></dt>
-<dd>
-</dd><dt><code>-toPostScript</code> <i>options</i> <i>-pairs</i> <i>pdf-file1</i> <i>ps-file1</i> &#8230;</dt>
-<dd>
-</dd><dt><code>-toPostScript </code><i>options</i></dt>
+<dt><code>-toPostScript</code> <i>options</i> <i>-pairs</i> <i>pdf-file1</i> <i>ps-file1</i> &#8230;</dt>
+<dt><code>-toPostScript </code><i>options</i></dt>
 <dd> Converts the given pdf_files to PostScript. </dd>
 <p> In the first form, if the last file specified is a directory, then all preceding files will be converted to PostScript and the generated PostScript files will be placed into ps-dir. If a directory is not specified, then the PostScript files will be placed in the same directory as the original file. </p>
 <p> In the second form, the file list contains pairs, each consisting of a PDF filename and a corresponding PostScript filename. </p>
@@ -87,31 +84,30 @@ description: "acroread – Adobe PDF Viewer for viewing PDF files on X Window Sy
 <p> Note: When using <code>-toPostScript</code> it must be the first argument passed in on the command line. </p>
 <p> The following are valid options for the conversion of PDF to PostScript:</p>
 <dl>
-<dt>
-</dt><dd> <code>-printerName</code> &lt;name&gt; &#8211; this is to print device-dependent PS.<br/>
+<dd> <code>-printerName</code> &lt;name&gt; &#8211; this is to print device-dependent PS.<br/>
  <code>-rotateAndCenter</code>&#8211; auto-rotate and center the pages.<br/>
  <code>-choosePaperByPDFPageSize</code>&#8211; use the pdf page size to determine the output tray.<br/>
  <code>-nUp</code>&#8211; &lt;hpage&gt; &lt;vpage&gt; &lt;pageorder&gt; border rotate &#8211; print multiple pages on the same sheet of paper.<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>hpage,vpage: can take numbers upto 99.</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>pageorder: how the pages are ordered on paper. Possible page orders are:</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 (Horizontal)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 (HorizontalReversed)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>2 (Vertical)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>3 (VerticalReversed)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>border: draws the crop-box of PDF pages</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>rotate: automatically rotates each page</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>hpage,vpage: can take numbers upto 99.</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>pageorder: how the pages are ordered on paper. Possible page orders are:</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 (Horizontal)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 (HorizontalReversed)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>2 (Vertical)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>3 (VerticalReversed)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>border: draws the crop-box of PDF pages</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>rotate: automatically rotates each page</p>
 <p> <code>-booklet</code> &lt;subset&gt; &lt;binding&gt; rotate &lt;from&gt; &lt;to&gt; &#8211; prints multiple pages on the same sheet of paper in the order required to read correctly when folded.<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> subset: determines which side of the paper print. Possible options are :</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 (PrintBothSides)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 (PrintFrontSideOnly)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>2 (PrintBackSideOnly)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>from,to: specifies the first and last sheet to print.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>rotate: automatically rotates each page.</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>binding: determines the orientation for the binding. Possible options are:</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>0 (BookletBinding_Left)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1 (BookletBinding_Right)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>2 (BookletBinding_LeftTall)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>3 (BookletBinding_RightTall)</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> subset: determines which side of the paper print. Possible options are :</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 (PrintBothSides)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 (PrintFrontSideOnly)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>2 (PrintBackSideOnly)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>from,to: specifies the first and last sheet to print.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>rotate: automatically rotates each page.</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>binding: determines the orientation for the binding. Possible options are:</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>0 (BookletBinding_Left)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1 (BookletBinding_Right)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>2 (BookletBinding_LeftTall)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>3 (BookletBinding_RightTall)</p>
 <p> <code>-binary</code> &#8211; emit binary PostScript where possible<br/>
  <code>-start</code> <i>int</i> &#8211; identify the first page in the document to be converted (default is the first page of the document)<br/>
  <code>-end</code> <i>int</i> &#8211; identify the last page in the document to be converted (default is the last page of the document)<br/>
@@ -132,25 +128,25 @@ description: "acroread – Adobe PDF Viewer for viewing PDF files on X Window Sy
  <code>-shrink</code> &#8211; shrink the pages to fit the page size<br/>
  <code>-expand</code> &#8211; expand the pages to fit the page size<br/>
  <code>-size</code> &lt;pagesize&gt; &#8211; set the page size. The following page sizes are recognized:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>letter &#8211; letter size paper</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>tabloid &#8211; tabloid size paper</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ledger &#8211; ledger size paper</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>legal &#8211; legal size paper</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>executive &#8211; executive size paper</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>a3 &#8211; ISO standard A3 size</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>a4 &#8211; ISO standard A4 size</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>a5 &#8211; ISO standard A5 size</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>b4 &#8211; ISO standard B4 size</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>b5 &#8211; ISO standard B5 size</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>wxh &#8211; custom size paper where w is the integer width in points and h is the integer height in points</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>letter &#8211; letter size paper</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>tabloid &#8211; tabloid size paper</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ledger &#8211; ledger size paper</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>legal &#8211; legal size paper</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>executive &#8211; executive size paper</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>a3 &#8211; ISO standard A3 size</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>a4 &#8211; ISO standard A4 size</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>a5 &#8211; ISO standard A5 size</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>b4 &#8211; ISO standard B4 size</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>b5 &#8211; ISO standard B5 size</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>wxh &#8211; custom size paper where w is the integer width in points and h is the integer height in points</p>
 <p> <code>-transQuality</code> <i>level</i> &#8211; set the transparency flattening level Value from 1-5, where 1 means rasterize everything, 5 means rasterize as little as possible, default is 3.</dl>
 <dl>
 <dl>
 <dt><code>Mutually exclusive options</code></dt>
 <dd> The following are the mutually exclusive print options, their usage together can lead to undesired results:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1. expand, shrink, nUp and booklet</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>2. annotsOff, commentsOff, markupsOn and stampsOff</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>3. landscape and choosePaperByPDFPageSize</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1. expand, shrink, nUp and booklet</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>2. annotsOff, commentsOff, markupsOn and stampsOff</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>3. landscape and choosePaperByPDFPageSize</p>
 </dl>
 </dl>
 </dl>

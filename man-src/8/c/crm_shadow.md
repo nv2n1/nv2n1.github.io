@@ -15,47 +15,47 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <p> Sets up an environment in which configuration tools (cibadmin, crm_resource, etc) work offline instead of against a live cluster, allowing changes to be previewed and tested for side-effects.</p>
 <h2>Options</h2>
 <dl>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd>This text</dd>
-<dt>-$, <code>&#8211;version</code></dt>
+<dt>-$, <code>--version</code></dt>
 <dd>Version information</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd>Increase debug output</dd></dl>
 <h3>Queries:</h3>
 <dl>
-<dt><code>-w</code>, <code>&#8211;which</code></dt>
+<dt><code>-w</code>, <code>--which</code></dt>
 <dd>Indicate the active shadow copy</dd>
-<dt><code>-p</code>, <code>&#8211;display</code></dt>
+<dt><code>-p</code>, <code>--display</code></dt>
 <dd>Display the contents of the active shadow copy</dd>
-<dt><code>-E</code>, <code>&#8211;edit</code></dt>
+<dt><code>-E</code>, <code>--edit</code></dt>
 <dd>Edit the contents of the active shadow copy with your favorite $EDITOR</dd>
-<dt><code>-d</code>, <code>&#8211;diff</code></dt>
+<dt><code>-d</code>, <code>--diff</code></dt>
 <dd>Display the changes in the active shadow copy</dd>
-<dt><code>-F</code>, <code>&#8211;file</code></dt>
+<dt><code>-F</code>, <code>--file</code></dt>
 <dd>Display the location of the active shadow copy file</dd></dl>
 <h3>Commands:</h3>
 <dl>
-<dt><code>-c</code>, <code>&#8211;create</code>=<i>value</i></dt>
+<dt><code>-c</code>, <code>--create</code>=<i>value</i></dt>
 <dd>Create the named shadow copy of the active cluster configuration</dd>
-<dt><code>-e</code>, <code>&#8211;create-empty</code>=<i>value</i></dt>
-<dd>Create the named shadow copy with an empty cluster configuration. Optional: <code>&#8211;validate-with</code></dd>
-<dt><code>-C</code>, <code>&#8211;commit</code>=<i>value</i></dt>
+<dt><code>-e</code>, <code>--create-empty</code>=<i>value</i></dt>
+<dd>Create the named shadow copy with an empty cluster configuration. Optional: <code>--validate-with</code></dd>
+<dt><code>-C</code>, <code>--commit</code>=<i>value</i></dt>
 <dd>Upload the contents of the named shadow copy to the cluster</dd>
-<dt><code>-D</code>, <code>&#8211;delete</code>=<i>value</i></dt>
+<dt><code>-D</code>, <code>--delete</code>=<i>value</i></dt>
 <dd>Delete the contents of the named shadow copy</dd>
-<dt><code>-r</code>, <code>&#8211;reset</code>=<i>value</i></dt>
+<dt><code>-r</code>, <code>--reset</code>=<i>value</i></dt>
 <dd>Recreate the named shadow copy from the active cluster configuration</dd>
-<dt><code>-s</code>, <code>&#8211;switch</code>=<i>value</i></dt>
+<dt><code>-s</code>, <code>--switch</code>=<i>value</i></dt>
 <dd>(Advanced) Switch to the named shadow copy</dd></dl>
 <h3>Additional Options:</h3>
 <dl>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd>(Advanced) Force the action to be performed</dd>
-<dt><code>-b</code>, <code>&#8211;batch</code></dt>
+<dt><code>-b</code>, <code>--batch</code></dt>
 <dd>(Advanced) Don&#8217;t spawn a new shell</dd>
-<dt><code>-a</code>, <code>&#8211;all</code></dt>
-<dd>(Advanced) Upload the entire CIB, including status, with <code>&#8211;commit</code></dd>
-<dt><code>-v</code>, <code>&#8211;validate-with</code>=<i>value</i></dt>
+<dt><code>-a</code>, <code>--all</code></dt>
+<dd>(Advanced) Upload the entire CIB, including status, with <code>--commit</code></dd>
+<dt><code>-v</code>, <code>--validate-with</code>=<i>value</i></dt>
 <dd>(Advanced) Create an older configuration version</dd></dl>
 <h2>Examples</h2>
 <p>Create a blank shadow configuration:</p>

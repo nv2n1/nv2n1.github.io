@@ -4,6 +4,7 @@ name: "phy_error"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_error/"
+description: "phy_error - enter HALTED state for this PHY device"
 ---
 
 phy_error - enter HALTED state for this PHY device
@@ -15,7 +16,7 @@ phy_error - enter HALTED state for this PHY device
 <h2>Arguments</h2>
 
 <i>phydev</i>
-<dl><dd></dd><dd>target phy_device struct</dd></dl>
+<dl><dd>target phy_device struct</dd></dl>
 
 <h2>Description</h2>
 

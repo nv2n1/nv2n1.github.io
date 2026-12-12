@@ -16,20 +16,16 @@ description: "system-config-printer – configure a CUPS server"
 <p> <code>system-config-printer</code></p>
 <dd>configures a CUPS server. It uses the CUPS API (bound to Python with pycups) to do this. The communication with the server is performed using IPP. As a result, it is equally able to configure a remote CUPS server as a local one.</dd>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Display a short usage message.</dd></dl>
-<p> <code>&#8211;show-jobs </code><i>printer</i></p>
+<dd> Display a short usage message.</dd></dl>
+<p> <code>--show-jobs </code><i>printer</i></p>
 <dl>
-<dt>
-</dt><dd> Show the named print queue.</dd></dl>
-<p> <code>&#8211;debug</code></p>
+<dd> Show the named print queue.</dd></dl>
+<p> <code>--debug</code></p>
 <dl>
-<dt>
-</dt><dd> Enable debugging output.</dd></dl>
+<dd> Enable debugging output.</dd></dl>
 <h2>AUTHOR</h2>
 <p> <code>Tim Waugh</code> &lt;twaugh [at] redhat.com&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>

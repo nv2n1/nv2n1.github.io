@@ -39,7 +39,7 @@ description: "cbbcsd.f –"
  The unitary matrices U1, U2, V1T, and V2T are input/output.
  The input matrices are pre- or post-multiplied by the appropriate
  singular vector matrices.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>JOBU1</i> </dd>
@@ -179,7 +179,7 @@ description: "cbbcsd.f –"
  &gt; 0: if CBBCSD did not converge, INFO specifies the number
  of nonzero entries in PHI, and B11D, B11E, etc.,
  contain the partially reduced matrix.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Internal Parameters: </code></p>
 <dl COMPACT>
 <dd>
@@ -187,7 +187,7 @@ description: "cbbcsd.f –"
  TOLMUL controls the convergence criterion of the QR loop.
  Angles THETA(i), PHI(i) are rounded to 0 or PI/2 when they
  are within TOLMUL*EPS of either bound.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>References: </code></p>
 <dl COMPACT>
 <dd>[1] Brian D. Sutton. Computing the complete CS decomposition. Numer. Algorithms, 50(1):33-65, 2009.</dd></dl>

@@ -4,6 +4,7 @@ name: "ncl_gqmksc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqmksc/"
+description: "GQMKSC (Inquire marker size scale factor) - retrieves the current value for the polymarker size scale factor."
 ---
 
 GQMKSC (Inquire marker size scale factor) - retrieves the current value for the polymarker size scale factor.

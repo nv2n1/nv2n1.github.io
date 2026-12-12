@@ -4,6 +4,7 @@ name: "opaextractstat"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-opaextractstat/"
+description: "opaextractstat Performs an error analysis of a fabric and provides augmented information from a topology_file. The report provides cable information as well..."
 ---
 
 opaextractstat 
@@ -29,8 +30,8 @@ opaextractstat topology_file [ <i>opareport options</i>]
 </dd><dt>topology_file
 </dt><dd>Specifies topology_file to use. 
 </dd><dt>
-&nbsp;<wbr><i>opareport options</i>&nbsp;<wbr>
-</dt><dd>&nbsp;<wbr><i>Options</i>&nbsp;<wbr>are passed to opareport. See <i>opareport</i> for the full set of options.</dd></dl>
+&nbsp;<i>opareport options</i>&nbsp;
+</dt><dd>&nbsp;<i>Options</i>&nbsp;are passed to opareport. See <i>opareport</i> for the full set of options.</dd></dl>
  
 
  The portion of the script that calls opareport and opaxmlextract follows: 

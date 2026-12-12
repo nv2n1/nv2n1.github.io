@@ -4,6 +4,7 @@ name: "mongoc_socket_t"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_socket_t/"
+description: "mongoc_socket_t - Portable socket abstraction"
 ---
 
 mongoc_socket_t - Portable socket abstraction

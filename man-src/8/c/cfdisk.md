@@ -18,22 +18,22 @@ description: "cfdisk – display or manipulate a disk partition table"
 <p> Since version 2.25 <code>cfdisk</code> also does not provide a &#8216;print&#8217; command any more. This functionality is provided by the utilities <code><a href="/docs/linux/man/8-partx/">partx</a></code>(8) and <code><a href="/docs/linux/man/8-lsblk/">lsblk</a></code>(8) in a very comfortable and rich way. </p>
 <p> If you want to remove an old partition table from a device, use <code><a href="/docs/linux/man/8-wipefs/">wipefs</a></code>(8).</p>
 <h2>Options</h2>
-<p><code>-h</code>, <code>&#8211;help</code></p>
+<p><code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help text and exit.</dd></dl>
-<p> <code>-L</code>, <code>&#8211;color</code>[<code>=</code><i>when</i>]</p>
+<p> <code>-L</code>, <code>--color</code>[<code>=</code><i>when</i>]</p>
 <dl>
-<dd>Colorize the output. The optional argument <i>when</i> can be <code>auto</code>, <code>never</code> or <code>always</code>. If the <i>when</i> argument is omitted, it defaults to <code>auto</code>. The colors can be disabled, for the current built-in default see <code>&#8211;help</code> output. See also the COLORS section.</dd></dl>
-<p> <code>&#8211;lock</code>[=<i>mode</i>]</p>
+<dd>Colorize the output. The optional argument <i>when</i> can be <code>auto</code>, <code>never</code> or <code>always</code>. If the <i>when</i> argument is omitted, it defaults to <code>auto</code>. The colors can be disabled, for the current built-in default see <code>--help</code> output. See also the COLORS section.</dd></dl>
+<p> <code>--lock</code>[=<i>mode</i>]</p>
 <dl>
 <dd>Use exclusive BSD lock for device or file it operates. The optional argument <i>mode</i> can be <code>yes</code>, <code>no</code> (or 1 and 0) or <code>nonblock</code>. If the <i>mode</i> argument is omitted, it defaults to <code>&quot;yes&quot;</code>. This option overwrites environment variable <code>$LOCK_BLOCK_DEVICE</code>. The default is not to use any lock at all, but it&#8217;s recommended to avoid collisions with udevd or other tools.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;read-only</code></p>
+<p> <code>-r</code>, <code>--read-only</code></p>
 <dl>
 <dd>Forced open in read-only mode.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
 <dd>Display version information and exit.</dd></dl>
-<p> <code>-z</code>, <code>&#8211;zero</code></p>
+<p> <code>-z</code>, <code>--zero</code></p>
 <dl>
 <dd>Start with an in-memory zeroed partition table. This option does not zero the partition table on the disk; rather, it simply starts the program without reading the existing partition table. This option allows you to create a new partition table from scratch or from an <code><a href="/docs/linux/man/8-sfdisk/">sfdisk</a></code>(8)-compatible script.</dd></dl>
 <h2>Commands</h2>
@@ -68,7 +68,7 @@ description: "cfdisk – display or manipulate a disk partition table"
 <dl>
 <dd>Dump the current in-memory partition table to an sfdisk-compatible script file. </dd>
 <p> The script files are compatible between <code>cfdisk</code>, <code><a href="/docs/linux/man/8-fdisk/">fdisk</a></code>(8) <code><a href="/docs/linux/man/8-sfdisk/">sfdisk</a></code>(8) and other libfdisk applications. For more details see <code><a href="/docs/linux/man/8-sfdisk/">sfdisk</a></code>(8). </p>
-<p> It is also possible to load an sfdisk-script into <code>cfdisk</code> if there is no partition table on the device or when you start <code>cfdisk</code> with the <code>&#8211;zero</code> command-line option.</dl>
+<p> It is also possible to load an sfdisk-script into <code>cfdisk</code> if there is no partition table on the device or when you start <code>cfdisk</code> with the <code>--zero</code> command-line option.</dl>
 <p> <code>W</code></p>
 <dl>
 <dd>Write the partition table to disk (you must enter an uppercase W). Since this might destroy data on the disk, you must either confirm or deny the write by entering `yes&#8217; or `no&#8217;. If you enter `yes&#8217;, <code>cfdisk</code> will write the partition table to disk and then tell the kernel to re-read the partition table from the disk. </dd>
@@ -105,7 +105,7 @@ description: "cfdisk – display or manipulate a disk partition table"
 <dd>use visible padding characters. Requires enabled <code>LIBSMARTCOLS_DEBUG</code>.</dd></dl>
 <p> <code>LOCK_BLOCK_DEVICE</code>=&lt;mode&gt;</p>
 <dl>
-<dd>use exclusive BSD lock. The mode is &quot;1&quot; or &quot;0&quot;. See <code>&#8211;lock</code> for more details.</dd></dl>
+<dd>use exclusive BSD lock. The mode is &quot;1&quot; or &quot;0&quot;. See <code>--lock</code> for more details.</dd></dl>
 <h2>Authors</h2>
 <p>The current <code>cfdisk</code> implementation is based on the original <code>cfdisk</code> from</p>
 <h2>See Also</h2>

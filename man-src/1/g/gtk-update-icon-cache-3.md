@@ -11,7 +11,7 @@ description: "gtk-update-icon-cache – Icon theme caching utility"
 <p> gtk-update-icon-cache &#8211; Icon theme caching utility </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>gtk-update-icon-cache</code> [&#8211;force] [&#8211;ignore-theme-index] [&#8211;index-only] [&#8211;source&nbsp;<wbr><i>NAME</i>] [&#8211;quiet] [&#8211;validate] <i>PATH</i></dt></dl>
+<dt> <code>gtk-update-icon-cache</code> [&#8211;force] [&#8211;ignore-theme-index] [&#8211;index-only] [&#8211;source&nbsp;<i>NAME</i>] [&#8211;quiet] [&#8211;validate] <i>PATH</i></dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>gtk-update-icon-cache</code></p>
 <dd>creates mmapable cache files for icon themes. </dd>
@@ -20,25 +20,19 @@ description: "gtk-update-icon-cache – Icon theme caching utility"
 <h2>OPTIONS</h2>
 <p> &#8211;force, -f</p>
 <dl>
-<dt>
-</dt><dd> Overwrite an existing cache file even if it appears to be uptodate.</dd></dl>
+<dd> Overwrite an existing cache file even if it appears to be uptodate.</dd></dl>
 <p> &#8211;ignore-theme-index, -t</p>
 <dl>
-<dt>
-</dt><dd> Don&#8217;t check for the existence of index.theme in the icon theme directory. Without this option, <code>gtk-update-icon-cache</code> refuses to create an icon cache in a directory which does not appear to be the toplevel directory of an icon theme.</dd></dl>
+<dd> Don&#8217;t check for the existence of index.theme in the icon theme directory. Without this option, <code>gtk-update-icon-cache</code> refuses to create an icon cache in a directory which does not appear to be the toplevel directory of an icon theme.</dd></dl>
 <p> &#8211;index-only, -i</p>
 <dl>
-<dt>
-</dt><dd> Don&#8217;t include image data in the cache.</dd></dl>
+<dd> Don&#8217;t include image data in the cache.</dd></dl>
 <p> &#8211;source, -c</p>
 <dl>
-<dt>
-</dt><dd> Output a C header file declaring a constant <i>NAME</i> with the contents of the icon cache.</dd></dl>
+<dd> Output a C header file declaring a constant <i>NAME</i> with the contents of the icon cache.</dd></dl>
 <p> &#8211;quiet, -q</p>
 <dl>
-<dt>
-</dt><dd> Turn off verbose output.</dd></dl>
+<dd> Turn off verbose output.</dd></dl>
 <p> &#8211;validate, -v</p>
 <dl>
-<dt>
-</dt><dd> Validate existing icon cache.</dd></dl>
+<dd> Validate existing icon cache.</dd></dl>

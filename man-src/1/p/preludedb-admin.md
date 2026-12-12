@@ -29,8 +29,7 @@ description: "preludedb-admin – tool to copy, move, delete, save or restore a 
 <h2>EXAMPLES</h2>
 <p> Obtaining help on a specific command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 #preludedb - admin save
 Usage : save&lt;alert | heartbeat&gt;&lt;database&gt;&lt;filename&gt;[options] Example : preludedb - admin save alert "type=mysql name=dbname user=prelude" outputfile
@@ -42,16 +41,14 @@ Usage : save&lt;alert | heartbeat&gt;&lt;database&gt;&lt;filename&gt;[options] E
 </dd></dl>
 <p> Preludedb-admin can be useful to delete events from a prelude database : </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 preludedb-admin delete alert --criteria &lt;criteria&gt; &quot;type=&lt;mysql&gt; name=&lt;dbname&gt; user=&lt;prelude-user&gt; pass=&lt;pass&gt;&quot;
 </pre>
 </dd></dl>
 <p> where <i>criteria</i> is an IDMEF criteria : </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 preludedb-admin delete alert --criteria &quot;alert.classification.text == 'UDP packet dropped'&quot; &quot;type=mysql name=prelude user=prelude-user pass=prelude-pass&quot;
 </pre>

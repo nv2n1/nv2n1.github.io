@@ -21,16 +21,16 @@ description: "pwhois – Perl written whois client"
 <p> etc etc&#8230;..</p>
 <h2>DESCRIPTION</h2>
 <p> Just invoke with a domain name, optionally with a whois server name. Switches:<br/>
-&nbsp;<wbr><code>-s</code>&nbsp;<wbr>attempt to strip the copyright message or disclaimer.<br/>
-&nbsp;<wbr><code>-c</code>&nbsp;<wbr>attempts to return an empty answer for failed searches.<br/>
-&nbsp;<wbr><code>-e</code>&nbsp;<wbr>forces die if connection rate to server have been exceeded.<br/>
-&nbsp;<wbr><code>-T</code>&nbsp;<wbr>set timeout for connection attempts<br/>
-&nbsp;<wbr><code>-t</code>&nbsp;<wbr>enables caching.<br/>
-&nbsp;<wbr><code>-a</code>&nbsp;<wbr>specify an ip address that should be used as source address<br/>
-&nbsp;<wbr><code>-d</code>&nbsp;<wbr>enables debugging messages.<br/>
-&nbsp;<wbr><code>-F</code>&nbsp;<wbr>returns results of the first query of recursive whois requests<br/>
-&nbsp;<wbr><code>-L</code>&nbsp;<wbr>returns results of the last query of recursive whois requests&nbsp;<wbr>(the default)<br/>
-&nbsp;<wbr><code>-A</code>&nbsp;<wbr>returns results of the all queries of recursive whois requests</p>
+&nbsp;<code>-s</code>&nbsp;attempt to strip the copyright message or disclaimer.<br/>
+&nbsp;<code>-c</code>&nbsp;attempts to return an empty answer for failed searches.<br/>
+&nbsp;<code>-e</code>&nbsp;forces die if connection rate to server have been exceeded.<br/>
+&nbsp;<code>-T</code>&nbsp;set timeout for connection attempts<br/>
+&nbsp;<code>-t</code>&nbsp;enables caching.<br/>
+&nbsp;<code>-a</code>&nbsp;specify an ip address that should be used as source address<br/>
+&nbsp;<code>-d</code>&nbsp;enables debugging messages.<br/>
+&nbsp;<code>-F</code>&nbsp;returns results of the first query of recursive whois requests<br/>
+&nbsp;<code>-L</code>&nbsp;returns results of the last query of recursive whois requests&nbsp;(the default)<br/>
+&nbsp;<code>-A</code>&nbsp;returns results of the all queries of recursive whois requests</p>
 <h2>AUTHORS</h2>
 <p> Ariel Brosh <code>schop [at] cpan.org</code> </p>
 <p> Current Maintainer: Walery Studennikov <code>despair [at] cpan.org</code></p>

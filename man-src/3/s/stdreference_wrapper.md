@@ -4,6 +4,7 @@ name: "stdreference_wrapper"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdreference_wrapper/"
+description: "std::reference_wrapper - std::reference_wrapper"
 ---
 
 std::reference_wrapper - std::reference_wrapper
@@ -26,26 +27,26 @@ T may be an incomplete type. <i>(since C++20)</i>
 type definition 
 type T 
 result_type(deprecated in C++17)(removed in C++20) The return type of T if T is a function. Otherwise, not defined 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;1) if T is a function or pointer to function that takes one argument of type A1, then argument_type is A1. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1) if T is a function or pointer to function that takes one argument of type A1, then argument_type is A1. 
 argument_type(deprecated in C++17)(removed in C++20) 2) if T is a pointer to member function of class T0 that takes no arguments, then argument_type is T0*, possibly cv-qualified 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;3) if T is a class type with a member type T::argument_type, then argument_type is an alias of that 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;1) if T is a function or pointer to function that takes two arguments of types A1 and A2, then first_argument_type is A1. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3) if T is a class type with a member type T::argument_type, then argument_type is an alias of that 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1) if T is a function or pointer to function that takes two arguments of types A1 and A2, then first_argument_type is A1. 
 first_argument_type(deprecated in C++17)(removed in C++20) 2) if T is a pointer to member function of class T0 that takes one argument, then first_argument_type is T0*, possibly cv-qualified 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;3) if T is a class type with a member type T::first_argument_type, then first_argument_type is an alias of that 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;1) if T is a function or pointer to function that takes two arguments of type s A1 and A2, then second_argument_type is A2. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3) if T is a class type with a member type T::first_argument_type, then first_argument_type is an alias of that 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1) if T is a function or pointer to function that takes two arguments of type s A1 and A2, then second_argument_type is A2. 
 second_argument_type(deprecated in C++17)(removed in C++20) 2) if T is a pointer to member function of class T0 that takes one argument A1, then second_argument_type is A1, possibly cv-qualified 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;3) if T is a class type with a member type T::second_argument_type, then second_argument_type is an alias of that
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3) if T is a class type with a member type T::second_argument_type, then second_argument_type is an alias of that
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;stores a reference in a new std::reference_wrapper object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stores a reference in a new std::reference_wrapper object 
 constructor <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rebinds a std::reference_wrapper 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rebinds a std::reference_wrapper 
 operator= <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;accesses the stored reference 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;accesses the stored reference 
 get <i>(public member function)</i> 
 operator_T&amp; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;calls the stored function 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;calls the stored function 
 operator() <i>(public member function)</i> 
 
  
@@ -55,53 +56,53 @@ Deduction_guides<i>(since C++17)</i>
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;namespace detail { 
-&nbsp;<wbr>&nbsp;template &lt;class T&gt; T&amp; FUN(T&amp; t) noexcept { return t; } 
-&nbsp;<wbr>&nbsp;template &lt;class T&gt; void FUN(T&amp;&amp;) = delete; 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;namespace detail { 
+&nbsp;&nbsp;template &lt;class T&gt; T&amp; FUN(T&amp; t) noexcept { return t; } 
+&nbsp;&nbsp;template &lt;class T&gt; void FUN(T&amp;&amp;) = delete; 
+&nbsp;&nbsp;} 
 
  
-&nbsp;<wbr>&nbsp;template &lt;class T&gt; 
-&nbsp;<wbr>&nbsp;class reference_wrapper { 
-&nbsp;<wbr>&nbsp;public: 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// types 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;typedef T type; 
+&nbsp;&nbsp;template &lt;class T&gt; 
+&nbsp;&nbsp;class reference_wrapper { 
+&nbsp;&nbsp;public: 
+&nbsp;&nbsp;&nbsp;&nbsp;// types 
+&nbsp;&nbsp;&nbsp;&nbsp;typedef T type; 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// construct/copy/destroy 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template &lt;class U, class = decltype( 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;detail::FUN&lt;T&gt;(std::declval&lt;U&gt;()), 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::enable_if_t&lt;!std::is_same_v&lt;reference_wrapper, remove_cvref_t&lt;U&gt;&gt;&gt;() 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;)&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;reference_wrapper(U&amp;&amp; u) noexcept(noexcept(detail::FUN&lt;T&gt;(std::forward&lt;U&gt;(u)))) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;: _ptr(std::addressof(detail::FUN&lt;T&gt;(std::forward&lt;U&gt;(u)))) {} 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;reference_wrapper(const reference_wrapper&amp;) noexcept = default; 
+&nbsp;&nbsp;&nbsp;&nbsp;// construct/copy/destroy 
+&nbsp;&nbsp;&nbsp;&nbsp;template &lt;class U, class = decltype( 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;detail::FUN&lt;T&gt;(std::declval&lt;U&gt;()), 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::enable_if_t&lt;!std::is_same_v&lt;reference_wrapper, remove_cvref_t&lt;U&gt;&gt;&gt;() 
+&nbsp;&nbsp;&nbsp;&nbsp;)&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;reference_wrapper(U&amp;&amp; u) noexcept(noexcept(detail::FUN&lt;T&gt;(std::forward&lt;U&gt;(u)))) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: _ptr(std::addressof(detail::FUN&lt;T&gt;(std::forward&lt;U&gt;(u)))) {} 
+&nbsp;&nbsp;&nbsp;&nbsp;reference_wrapper(const reference_wrapper&amp;) noexcept = default; 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// assignment 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;reference_wrapper&amp; operator=(const reference_wrapper&amp; x) noexcept = default; 
+&nbsp;&nbsp;&nbsp;&nbsp;// assignment 
+&nbsp;&nbsp;&nbsp;&nbsp;reference_wrapper&amp; operator=(const reference_wrapper&amp; x) noexcept = default; 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;// access 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;operator T&amp; () const noexcept { return *_ptr; } 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;T&amp; get() const noexcept { return *_ptr; } 
+&nbsp;&nbsp;&nbsp;&nbsp;// access 
+&nbsp;&nbsp;&nbsp;&nbsp;operator T&amp; () const noexcept { return *_ptr; } 
+&nbsp;&nbsp;&nbsp;&nbsp;T&amp; get() const noexcept { return *_ptr; } 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;template&lt; class... ArgTypes &gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::invoke_result_t&lt;T&amp;, ArgTypes...&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;operator() ( ArgTypes&amp;&amp;... args ) const { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::invoke(get(), std::forward&lt;ArgTypes&gt;(args)...); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;&nbsp;&nbsp;template&lt; class... ArgTypes &gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;std::invoke_result_t&lt;T&amp;, ArgTypes...&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;operator() ( ArgTypes&amp;&amp;... args ) const { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::invoke(get(), std::forward&lt;ArgTypes&gt;(args)...); 
+&nbsp;&nbsp;&nbsp;&nbsp;} 
 
  
-&nbsp;<wbr>&nbsp;private: 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;T* _ptr; 
-&nbsp;<wbr>&nbsp;}; 
+&nbsp;&nbsp;private: 
+&nbsp;&nbsp;&nbsp;&nbsp;T* _ptr; 
+&nbsp;&nbsp;}; 
 
  
-&nbsp;<wbr>&nbsp;// deduction guides 
-&nbsp;<wbr>&nbsp;template&lt;class T&gt; 
-&nbsp;<wbr>&nbsp;reference_wrapper(T&amp;) -&gt; reference_wrapper&lt;T&gt;;
+&nbsp;&nbsp;// deduction guides 
+&nbsp;&nbsp;template&lt;class T&gt; 
+&nbsp;&nbsp;reference_wrapper(T&amp;) -&gt; reference_wrapper&lt;T&gt;;
 
 <h2>Example</h2>
 
@@ -141,18 +142,18 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Contents of the list: -4 -3 -2 -1 0 1 2 3 4 5 
-&nbsp;<wbr>&nbsp;Contents of the list, as seen through a shuffled vector: -1 2 -2 1 5 0 3 -3 -4 4 
-&nbsp;<wbr>&nbsp;Doubling the values in the initial list... 
-&nbsp;<wbr>&nbsp;Contents of the list, as seen through a shuffled vector: -2 4 -4 2 10 0 6 -6 -8 8
+&nbsp;&nbsp;Contents of the list: -4 -3 -2 -1 0 1 2 3 4 5 
+&nbsp;&nbsp;Contents of the list, as seen through a shuffled vector: -1 2 -2 1 5 0 3 -3 -4 4 
+&nbsp;&nbsp;Doubling the values in the initial list... 
+&nbsp;&nbsp;Contents of the list, as seen through a shuffled vector: -2 4 -4 2 10 0 6 -6 -8 8
 
 <h2>See also</h2>
 
 ref 
 cref creates a std::reference_wrapper with a type deduced from its argument 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 
 bind binds one or more arguments to a function object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

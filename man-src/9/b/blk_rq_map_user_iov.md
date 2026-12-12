@@ -13,8 +13,7 @@ description: "blk_rq_map_user_iov – map user data to a request, for REQ_TYPE_B
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>request queue where request should be inserted</dd></dl>
+<dd>request queue where request should be inserted</dd></dl>
 <p> <i>rq</i></p>
 <dl>
 <dd>request to map data to</dd></dl>

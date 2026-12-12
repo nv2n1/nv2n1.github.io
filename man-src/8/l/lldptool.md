@@ -111,8 +111,7 @@ description: "lldptool – manage the LLDP settings and status of lldpad"
  Copyright(c) 2007-2012 Intel Corporation. Portions of lldptool are based on:</p>
 <dl>
 <dt>hostapd-0.5.7</dt>
-<dd>
-</dd><dt>Copyright</dt>
+<dt>Copyright</dt>
 <dd>(c) 2004-2008, Jouni Malinen &lt;j@w1.fi&gt; </dd>
 </dl>
 <h2>License</h2>

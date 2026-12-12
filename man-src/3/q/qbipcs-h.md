@@ -138,15 +138,11 @@ Typedefs</code></pre>
 <p><code>Enumerator</code></p>
 <dl>
 <dt><i>QB_IPCS_RATE_FAST </i></dt>
-<dd>
-</dd><dt><i>QB_IPCS_RATE_NORMAL </i></dt>
-<dd>
-</dd><dt><i>QB_IPCS_RATE_SLOW </i></dt>
-<dd>
-</dd><dt><i>QB_IPCS_RATE_OFF </i></dt>
-<dd>
-</dd><dt><i>QB_IPCS_RATE_OFF_2 </i></dt>
-<dd></dd></dl>
+<dt><i>QB_IPCS_RATE_NORMAL </i></dt>
+<dt><i>QB_IPCS_RATE_SLOW </i></dt>
+<dt><i>QB_IPCS_RATE_OFF </i></dt>
+<dt><i>QB_IPCS_RATE_OFF_2 </i></dt>
+</dl>
 <h2>Function Documentation</h2>
 <h3>void qb_ipcs_connection_auth_set (<code>qb_ipcs_connection_t</code> *conn, uid_tuid, gid_tgid, mode_tmode)</h3>
 <p>Set the permissions on and shared memory files so that both processes can read and write to them. </p>

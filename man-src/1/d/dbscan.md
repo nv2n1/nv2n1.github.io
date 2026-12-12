@@ -22,8 +22,7 @@ description: "dbscan – scans a Directory Server database index file and dumps 
 <dd> dump as raw data</dd>
 <dt><code>-t</code> &lt;size&gt;</dt>
 <dd> entry truncate size (bytes)</dd>
-<dt>
-</dt><dd> entry file options:</dd>
+<dd> entry file options:</dd>
 <dt><code>-K</code> &lt;entry_id&gt;</dt>
 <dd> lookup only a specific entry id index file options:</dd>
 <dt><code>-k</code> &lt;key&gt;</dt>

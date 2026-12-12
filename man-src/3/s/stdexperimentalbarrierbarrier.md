@@ -4,6 +4,7 @@ name: "stdexperimentalbarrierbarrier"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalbarrierbarrier/"
+description: "std::experimental::barrier::~barrier - std::experimental::barrier::~barrier"
 ---
 
 std::experimental::barrier::~barrier - std::experimental::barrier::~barrier

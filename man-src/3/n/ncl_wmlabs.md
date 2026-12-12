@@ -4,6 +4,7 @@ name: "ncl_wmlabs"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_wmlabs/"
+description: "WMLABS - plots weather map special symbols and daily weather icons."
 ---
 
 WMLABS - plots weather map special symbols and daily weather icons.
@@ -26,22 +27,22 @@ CALL WMLABS (X, Y, SYMTYP)
 </dt><dd>(Real, Input) - A Y coordinate (specified in world coordinates) of a point that specifies a position for the symbol type in SYMTYP.
 </dd><dt>SYMTYP
 </dt><dd>(Character, Input) - A character variable that indicates the desired symbol.
-</dd><dl><dd></dd><dl><dt>Legal values for SYMTYP are:
-</dt><dd>&nbsp;<wbr>'HI'&nbsp;<wbr>for high pressure symbols. 
-&nbsp;<wbr>'LOW'&nbsp;<wbr>for low pressure symbols. 
-&nbsp;<wbr>'ARROW'&nbsp;<wbr>for arrows. 
-&nbsp;<wbr>'DOT'&nbsp;<wbr>for dots. 
-&nbsp;<wbr>'CLOUD'&nbsp;<wbr>for a cloud daily weather icon. 
-&nbsp;<wbr>'ICE'&nbsp;<wbr>for an ice daily weather icon. 
-&nbsp;<wbr>'IS'&nbsp;<wbr>for the intermittent shower daily weather icon. 
-&nbsp;<wbr>'IT'&nbsp;<wbr>for the sunny, chance of T-storms daily weather icon. 
-&nbsp;<wbr>'MC'&nbsp;<wbr>for the mostly cloudy daily weather icon. 
-&nbsp;<wbr>'RAIN'&nbsp;<wbr>for the daily weather icon indicating rain. 
-&nbsp;<wbr>'RS'&nbsp;<wbr>for the daily weather icon indicating rain and snow. 
-&nbsp;<wbr>'SNOWFLAKES'&nbsp;<wbr>for the daily weather icon indicating snow. 
-&nbsp;<wbr>'SUN'&nbsp;<wbr>for the sunny daily weather icon. 
-&nbsp;<wbr>'THUNDERSTROM'&nbsp;<wbr>for the daily weather icon indicating thunderstorms. 
-&nbsp;<wbr>'WIND'&nbsp;<wbr>for the windy daily weather icon.</dd></dl></dl>
+</dd><dl><dl><dt>Legal values for SYMTYP are:
+</dt><dd>&nbsp;'HI'&nbsp;for high pressure symbols. 
+&nbsp;'LOW'&nbsp;for low pressure symbols. 
+&nbsp;'ARROW'&nbsp;for arrows. 
+&nbsp;'DOT'&nbsp;for dots. 
+&nbsp;'CLOUD'&nbsp;for a cloud daily weather icon. 
+&nbsp;'ICE'&nbsp;for an ice daily weather icon. 
+&nbsp;'IS'&nbsp;for the intermittent shower daily weather icon. 
+&nbsp;'IT'&nbsp;for the sunny, chance of T-storms daily weather icon. 
+&nbsp;'MC'&nbsp;for the mostly cloudy daily weather icon. 
+&nbsp;'RAIN'&nbsp;for the daily weather icon indicating rain. 
+&nbsp;'RS'&nbsp;for the daily weather icon indicating rain and snow. 
+&nbsp;'SNOWFLAKES'&nbsp;for the daily weather icon indicating snow. 
+&nbsp;'SUN'&nbsp;for the sunny daily weather icon. 
+&nbsp;'THUNDERSTROM'&nbsp;for the daily weather icon indicating thunderstorms. 
+&nbsp;'WIND'&nbsp;for the windy daily weather icon.</dd></dl></dl>
 </dl>
 
 <h2>Usage</h2>

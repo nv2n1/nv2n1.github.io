@@ -4,6 +4,7 @@ name: "stdchronoweekdayweekday"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoweekdayweekday/"
+description: "std::chrono::weekday::weekday - std::chrono::weekday::weekday"
 ---
 
 std::chrono::weekday::weekday - std::chrono::weekday::weekday

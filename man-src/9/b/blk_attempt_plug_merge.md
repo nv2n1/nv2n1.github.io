@@ -10,12 +10,11 @@ description: "blk_attempt_plug_merge – try to merge with current's plugged lis
 <p>blk_attempt_plug_merge &#8211; try to merge with <code>current</code>&#8216;s plugged list</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool blk_attempt_plug_merge(struct request_queue&nbsp;<wbr>*&nbsp;<wbr></code><i>q</i><code>, struct bio&nbsp;<wbr>*&nbsp;<wbr></code><i>bio</i><code>, unsigned int&nbsp;<wbr>*&nbsp;<wbr></code><i>request_count</i><code>, struct request&nbsp;<wbr>**&nbsp;<wbr></code><i>same_queue_rq</i><code>);</code></dt></dl>
+<dt> <code>bool blk_attempt_plug_merge(struct request_queue&nbsp;*&nbsp;</code><i>q</i><code>, struct bio&nbsp;*&nbsp;</code><i>bio</i><code>, unsigned int&nbsp;*&nbsp;</code><i>request_count</i><code>, struct request&nbsp;**&nbsp;</code><i>same_queue_rq</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>request_queue new bio is being queued at</dd></dl>
+<dd>request_queue new bio is being queued at</dd></dl>
 <p> <i>bio</i></p>
 <dl>
 <dd>new bio being queued</dd></dl>

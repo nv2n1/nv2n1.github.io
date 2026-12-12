@@ -4,6 +4,7 @@ name: "stdget_deleter"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdget_deleter/"
+description: "std::get_deleter - std::get_deleter"
 ---
 
 std::get_deleter - std::get_deleter
@@ -62,11 +63,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;shared_ptr&lt;int&gt; owns a deleter 
-&nbsp;<wbr>&nbsp;...and it equals &amp;foo_deleter 
-&nbsp;<wbr>&nbsp;foo_deleter called!
+&nbsp;&nbsp;shared_ptr&lt;int&gt; owns a deleter 
+&nbsp;&nbsp;...and it equals &amp;foo_deleter 
+&nbsp;&nbsp;foo_deleter called!
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::shared_ptr constructors 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::shared_ptr constructors 
 constructor <i>(public member function)</i> 

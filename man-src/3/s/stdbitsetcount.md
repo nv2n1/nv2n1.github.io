@@ -4,6 +4,7 @@ name: "stdbitsetcount"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbitsetcount/"
+description: "std::bitset<N>::count - std::bitset<N>::count"
 ---
 
 std::bitset&lt;N&gt;::count - std::bitset&lt;N&gt;::count
@@ -46,11 +47,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;initial value: 00010010 
-&nbsp;<wbr>&nbsp;setting bit 0: 00010011 
-&nbsp;<wbr>&nbsp;setting bit 2: 00010111
+&nbsp;&nbsp;initial value: 00010010 
+&nbsp;&nbsp;setting bit 0: 00010011 
+&nbsp;&nbsp;setting bit 2: 00010111
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the size number of bits that the bitset can hold 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the size number of bits that the bitset can hold 
 size <i>(public member function)</i> 

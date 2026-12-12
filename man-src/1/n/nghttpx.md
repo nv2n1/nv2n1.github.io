@@ -22,7 +22,7 @@ description: "nghttpx – HTTP/2 proxy"
 <p> The options are categorized into several groups.</p>
 <h3>Connections</h3>
 <dl>
-<dt><code>-b, &#8211;backend=(&lt;HOST&gt;,&lt;PORT&gt;|unix:&lt;PATH&gt;)[;&lt;PATTERN&gt;[:&#8230;]]</code></dt>
+<dt><code>-b, --backend=(&lt;HOST&gt;,&lt;PORT&gt;|unix:&lt;PATH&gt;)[;&lt;PATTERN&gt;[:&#8230;]]</code></dt>
 <dd> Set backend host and port. The multiple backend addresses are accepted by repeating this option. UNIX domain socket can be specified by prefixing path name with &quot;unix:&quot; (e.g., unix:/var/run/backend.sock). </dd>
 <p> Optionally, if &lt;PATTERN&gt;s are given, the backend address is only used if request matches the pattern. If <i>-s</i> or <i>-p</i> is used, &lt;PATTERN&gt;s are ignored. The pattern matching is closely designed to ServeMux in net/http package of Go programming language. &lt;PATTERN&gt; consists of path, host + path or just host. The path must start with &quot;<i>/</i>&quot;. If it ends with &quot;<i>/</i>&quot;, it matches all request path in its subtree. To deal with the request to the directory without trailing slash, the path which ends with &quot;<i>/</i>&quot; also matches the request path which only lacks trailing &#8216;<i>/</i>&#8216; (e.g., path &quot;<i>/foo/</i>&quot; matches request path &quot;<i>/foo</i>&quot;). If it does not end with &quot;<i>/</i>&quot;, it performs exact match against the request path. If host is given, it performs exact match against the request host. If host alone is given, &quot;<i>/</i>&quot; is appended to it, so that it matches all request paths under the host (e.g., specifying &quot;nghttp2.org&quot; equals to &quot;nghttp2.org/&quot;). </p>
 <p> Patterns with host take precedence over patterns with just path. Then, longer patterns take precedence over shorter ones, breaking a tie by the order of the appearance in the configuration. </p>
@@ -33,211 +33,211 @@ description: "nghttpx – HTTP/2 proxy"
 <p> The backend addresses sharing same &lt;PATTERN&gt; are grouped together forming load balancing group. </p>
 <p> Since &quot;;&quot; and &quot;:&quot; are used as delimiter, &lt;PATTERN&gt; must not contain these characters. Since &quot;;&quot; has special meaning in shell, the option value must be quoted. </p>
 <p> Default: <code>127.0.0.1,80</code></p>
-<dt><code>-f, &#8211;frontend=(&lt;HOST&gt;,&lt;PORT&gt;|unix:&lt;PATH&gt;)</code></dt>
+<dt><code>-f, --frontend=(&lt;HOST&gt;,&lt;PORT&gt;|unix:&lt;PATH&gt;)</code></dt>
 <dd> Set frontend host and port. If &lt;HOST&gt; is &#8216;*&#8217;, it assumes all addresses including both IPv4 and IPv6. UNIX domain socket can be specified by prefixing path name with &quot;unix:&quot; (e.g., unix:/var/run/nghttpx.sock) </dd>
 <p> Default: <code>*,3000</code></p>
-<dt><code>&#8211;backlog=&lt;N&gt;</code></dt>
+<dt><code>--backlog=&lt;N&gt;</code></dt>
 <dd> Set listen backlog size. </dd>
 <p> Default: <code>512</code></p>
-<dt><code>&#8211;backend-ipv4</code></dt>
+<dt><code>--backend-ipv4</code></dt>
 <dd> Resolve backend hostname to IPv4 address only.</dd>
-<dt><code>&#8211;backend-ipv6</code></dt>
+<dt><code>--backend-ipv6</code></dt>
 <dd> Resolve backend hostname to IPv6 address only.</dd>
-<dt><code>&#8211;backend-http-proxy-uri=&lt;URI&gt;</code></dt>
+<dt><code>--backend-http-proxy-uri=&lt;URI&gt;</code></dt>
 <dd> Specify proxy URI in the form <i>http:/</i>/[&lt;USER&gt;:&lt;PASS&gt;@]&lt;PROXY&gt;:&lt;PORT&gt;. If a proxy requires authentication, specify &lt;USER&gt; and &lt;PASS&gt;. Note that they must be properly percent-encoded. This proxy is used when the backend connection is HTTP/2. First, make a CONNECT request to the proxy and it connects to the backend on behalf of nghttpx. This forms tunnel. After that, nghttpx performs SSL/TLS handshake with the downstream through the tunnel. The timeouts when connecting and making CONNECT request can be specified by <i>&#8211;backend-read-timeout</i> and <i>&#8211;backend-write-timeout</i> options.</dd>
-<dt><code>&#8211;accept-proxy-protocol</code></dt>
+<dt><code>--accept-proxy-protocol</code></dt>
 <dd> Accept PROXY protocol version 1 on frontend connection.</dd></dl>
 <h3>Performance</h3>
 <dl>
-<dt><code>-n, &#8211;workers=&lt;N&gt;</code></dt>
+<dt><code>-n, --workers=&lt;N&gt;</code></dt>
 <dd> Set the number of worker threads. </dd>
 <p> Default: <code>1</code></p>
-<dt><code>&#8211;read-rate=&lt;SIZE&gt;</code></dt>
+<dt><code>--read-rate=&lt;SIZE&gt;</code></dt>
 <dd> Set maximum average read rate on frontend connection. Setting 0 to this option means read rate is unlimited. </dd>
 <p> Default: <code>0</code></p>
-<dt><code>&#8211;read-burst=&lt;SIZE&gt;</code></dt>
+<dt><code>--read-burst=&lt;SIZE&gt;</code></dt>
 <dd> Set maximum read burst size on frontend connection. Setting 0 to this option means read burst size is unlimited. </dd>
 <p> Default: <code>0</code></p>
-<dt><code>&#8211;write-rate=&lt;SIZE&gt;</code></dt>
+<dt><code>--write-rate=&lt;SIZE&gt;</code></dt>
 <dd> Set maximum average write rate on frontend connection. Setting 0 to this option means write rate is unlimited. </dd>
 <p> Default: <code>0</code></p>
-<dt><code>&#8211;write-burst=&lt;SIZE&gt;</code></dt>
+<dt><code>--write-burst=&lt;SIZE&gt;</code></dt>
 <dd> Set maximum write burst size on frontend connection. Setting 0 to this option means write burst size is unlimited. </dd>
 <p> Default: <code>0</code></p>
-<dt><code>&#8211;worker-read-rate=&lt;SIZE&gt;</code></dt>
+<dt><code>--worker-read-rate=&lt;SIZE&gt;</code></dt>
 <dd> Set maximum average read rate on frontend connection per worker. Setting 0 to this option means read rate is unlimited. Not implemented yet. </dd>
 <p> Default: <code>0</code></p>
-<dt><code>&#8211;worker-read-burst=&lt;SIZE&gt;</code></dt>
+<dt><code>--worker-read-burst=&lt;SIZE&gt;</code></dt>
 <dd> Set maximum read burst size on frontend connection per worker. Setting 0 to this option means read burst size is unlimited. Not implemented yet. </dd>
 <p> Default: <code>0</code></p>
-<dt><code>&#8211;worker-write-rate=&lt;SIZE&gt;</code></dt>
+<dt><code>--worker-write-rate=&lt;SIZE&gt;</code></dt>
 <dd> Set maximum average write rate on frontend connection per worker. Setting 0 to this option means write rate is unlimited. Not implemented yet. </dd>
 <p> Default: <code>0</code></p>
-<dt><code>&#8211;worker-write-burst=&lt;SIZE&gt;</code></dt>
+<dt><code>--worker-write-burst=&lt;SIZE&gt;</code></dt>
 <dd> Set maximum write burst size on frontend connection per worker. Setting 0 to this option means write burst size is unlimited. Not implemented yet. </dd>
 <p> Default: <code>0</code></p>
-<dt><code>&#8211;worker-frontend-connections=&lt;N&gt;</code></dt>
+<dt><code>--worker-frontend-connections=&lt;N&gt;</code></dt>
 <dd> Set maximum number of simultaneous connections frontend accepts. Setting 0 means unlimited. </dd>
 <p> Default: <code>0</code></p>
-<dt><code>&#8211;backend-http2-connections-per-worker=&lt;N&gt;</code></dt>
+<dt><code>--backend-http2-connections-per-worker=&lt;N&gt;</code></dt>
 <dd> Set maximum number of backend HTTP/2 physical connections per worker. If pattern is used in <i>-b</i> option, this limit is applied to each pattern group (in other words, each pattern group can have maximum &lt;N&gt; HTTP/2 connections). The default value is 0, which means that the value is adjusted to the number of backend addresses. If pattern is used, this adjustment is done for each pattern group.</dd>
-<dt><code>&#8211;backend-http1-connections-per-host=&lt;N&gt;</code></dt>
+<dt><code>--backend-http1-connections-per-host=&lt;N&gt;</code></dt>
 <dd> Set maximum number of backend concurrent HTTP/1 connections per origin host. This option is meaningful when <i>-s</i> option is used. The origin host is determined by authority portion of request URI (or :authority header field for HTTP/2). To limit the number of connections per frontend for default mode, use <i>&#8211;backend-http1-connections-per-frontend</i>. </dd>
 <p> Default: <code>8</code></p>
-<dt><code>&#8211;backend-http1-connections-per-frontend=&lt;N&gt;</code></dt>
+<dt><code>--backend-http1-connections-per-frontend=&lt;N&gt;</code></dt>
 <dd> Set maximum number of backend concurrent HTTP/1 connections per frontend. This option is only used for default mode. 0 means unlimited. To limit the number of connections per host for HTTP/2 or SPDY proxy mode (-s option), use <i>&#8211;backend-http1-connections-per-host</i>. </dd>
 <p> Default: <code>0</code></p>
-<dt><code>&#8211;rlimit-nofile=&lt;N&gt;</code></dt>
+<dt><code>--rlimit-nofile=&lt;N&gt;</code></dt>
 <dd> Set maximum number of open files (RLIMIT_NOFILE) to &lt;N&gt;. If 0 is given, nghttpx does not set the limit. </dd>
 <p> Default: <code>0</code></p>
-<dt><code>&#8211;backend-request-buffer=&lt;SIZE&gt;</code></dt>
+<dt><code>--backend-request-buffer=&lt;SIZE&gt;</code></dt>
 <dd> Set buffer size used to store backend request. </dd>
 <p> Default: <code>16K</code></p>
-<dt><code>&#8211;backend-response-buffer=&lt;SIZE&gt;</code></dt>
+<dt><code>--backend-response-buffer=&lt;SIZE&gt;</code></dt>
 <dd> Set buffer size used to store backend response. </dd>
 <p> Default: <code>128K</code></p>
-<dt><code>&#8211;fastopen=&lt;N&gt;</code></dt>
+<dt><code>--fastopen=&lt;N&gt;</code></dt>
 <dd> Enables &quot;TCP Fast Open&quot; for the listening socket and limits the maximum length for the queue of connections that have not yet completed the three-way handshake. If value is 0 then fast open is disabled. </dd>
 <p> Default: <code>0</code></dl>
 <h3>Timeout</h3>
 <dl>
-<dt><code>&#8211;frontend-http2-read-timeout=&lt;DURATION&gt;</code></dt>
+<dt><code>--frontend-http2-read-timeout=&lt;DURATION&gt;</code></dt>
 <dd> Specify read timeout for HTTP/2 and SPDY frontend connection. </dd>
 <p> Default: <code>3m</code></p>
-<dt><code>&#8211;frontend-read-timeout=&lt;DURATION&gt;</code></dt>
+<dt><code>--frontend-read-timeout=&lt;DURATION&gt;</code></dt>
 <dd> Specify read timeout for HTTP/1.1 frontend connection. </dd>
 <p> Default: <code>1m</code></p>
-<dt><code>&#8211;frontend-write-timeout=&lt;DURATION&gt;</code></dt>
+<dt><code>--frontend-write-timeout=&lt;DURATION&gt;</code></dt>
 <dd> Specify write timeout for all frontend connections. </dd>
 <p> Default: <code>30s</code></p>
-<dt><code>&#8211;stream-read-timeout=&lt;DURATION&gt;</code></dt>
+<dt><code>--stream-read-timeout=&lt;DURATION&gt;</code></dt>
 <dd> Specify read timeout for HTTP/2 and SPDY streams. 0 means no timeout. </dd>
 <p> Default: <code>0</code></p>
-<dt><code>&#8211;stream-write-timeout=&lt;DURATION&gt;</code></dt>
+<dt><code>--stream-write-timeout=&lt;DURATION&gt;</code></dt>
 <dd> Specify write timeout for HTTP/2 and SPDY streams. 0 means no timeout. </dd>
 <p> Default: <code>0</code></p>
-<dt><code>&#8211;backend-read-timeout=&lt;DURATION&gt;</code></dt>
+<dt><code>--backend-read-timeout=&lt;DURATION&gt;</code></dt>
 <dd> Specify read timeout for backend connection. </dd>
 <p> Default: <code>1m</code></p>
-<dt><code>&#8211;backend-write-timeout=&lt;DURATION&gt;</code></dt>
+<dt><code>--backend-write-timeout=&lt;DURATION&gt;</code></dt>
 <dd> Specify write timeout for backend connection. </dd>
 <p> Default: <code>30s</code></p>
-<dt><code>&#8211;backend-keep-alive-timeout=&lt;DURATION&gt;</code></dt>
+<dt><code>--backend-keep-alive-timeout=&lt;DURATION&gt;</code></dt>
 <dd> Specify keep-alive timeout for backend connection. </dd>
 <p> Default: <code>2s</code></p>
-<dt><code>&#8211;listener-disable-timeout=&lt;DURATION&gt;</code></dt>
+<dt><code>--listener-disable-timeout=&lt;DURATION&gt;</code></dt>
 <dd> After accepting connection failed, connection listener is disabled for a given amount of time. Specifying 0 disables this feature. </dd>
 <p> Default: <code>30s</code></dl>
 <h3>SSL/TLS</h3>
 <dl>
-<dt><code>&#8211;ciphers=&lt;SUITE&gt;</code></dt>
+<dt><code>--ciphers=&lt;SUITE&gt;</code></dt>
 <dd> Set allowed cipher list. The format of the string is described in OpenSSL ciphers(1).</dd>
-<dt><code>-k, &#8211;insecure</code></dt>
+<dt><code>-k, --insecure</code></dt>
 <dd> Don&#8217;t verify backend server&#8217;s certificate if <i>-p</i>, <i>&#8211;client</i> or <i>&#8211;http2-bridge</i> are given and <i>&#8211;backend-no-tls</i> is not given.</dd>
-<dt><code>&#8211;cacert=&lt;PATH&gt;</code></dt>
+<dt><code>--cacert=&lt;PATH&gt;</code></dt>
 <dd> Set path to trusted CA certificate file if <i>-p</i>, <i>&#8211;client</i> or <i>&#8211;http2-bridge</i> are given and <i>&#8211;backend-no-tls</i> is not given. The file must be in PEM format. It can contain multiple certificates. If the linked OpenSSL is configured to load system wide certificates, they are loaded at startup regardless of this option.</dd>
-<dt><code>&#8211;private-key-passwd-file=&lt;PATH&gt;</code></dt>
+<dt><code>--private-key-passwd-file=&lt;PATH&gt;</code></dt>
 <dd> Path to file that contains password for the server&#8217;s private key. If none is given and the private key is password protected it&#8217;ll be requested interactively.</dd>
-<dt><code>&#8211;subcert=&lt;KEYPATH&gt;:&lt;CERTPATH&gt;</code></dt>
+<dt><code>--subcert=&lt;KEYPATH&gt;:&lt;CERTPATH&gt;</code></dt>
 <dd> Specify additional certificate and private key file. nghttpx will choose certificates based on the hostname indicated by client using TLS SNI extension. This option can be used multiple times. To make OCSP stapling work, &lt;CERTPATH&gt; must be absolute path.</dd>
-<dt><code>&#8211;backend-tls-sni-field=&lt;HOST&gt;</code></dt>
+<dt><code>--backend-tls-sni-field=&lt;HOST&gt;</code></dt>
 <dd> Explicitly set the content of the TLS SNI extension. This will default to the backend HOST name.</dd>
-<dt><code>&#8211;dh-param-file=&lt;PATH&gt;</code></dt>
+<dt><code>--dh-param-file=&lt;PATH&gt;</code></dt>
 <dd> Path to file that contains DH parameters in PEM format. Without this option, DHE cipher suites are not available.</dd>
-<dt><code>&#8211;npn-list=&lt;LIST&gt;</code></dt>
+<dt><code>--npn-list=&lt;LIST&gt;</code></dt>
 <dd> Comma delimited list of ALPN protocol identifier sorted in the order of preference. That means most desirable protocol comes first. This is used in both ALPN and NPN. The parameter must be delimited by a single comma only and any white spaces are treated as a part of protocol string. </dd>
 <p> Default: <code>h2,h2-16,h2-14,spdy/3.1,http/1.1</code></p>
-<dt><code>&#8211;verify-client</code></dt>
+<dt><code>--verify-client</code></dt>
 <dd> Require and verify client certificate.</dd>
-<dt><code>&#8211;verify-client-cacert=&lt;PATH&gt;</code></dt>
+<dt><code>--verify-client-cacert=&lt;PATH&gt;</code></dt>
 <dd> Path to file that contains CA certificates to verify client certificate. The file must be in PEM format. It can contain multiple certificates.</dd>
-<dt><code>&#8211;client-private-key-file=&lt;PATH&gt;</code></dt>
+<dt><code>--client-private-key-file=&lt;PATH&gt;</code></dt>
 <dd> Path to file that contains client private key used in backend client authentication.</dd>
-<dt><code>&#8211;client-cert-file=&lt;PATH&gt;</code></dt>
+<dt><code>--client-cert-file=&lt;PATH&gt;</code></dt>
 <dd> Path to file that contains client certificate used in backend client authentication.</dd>
-<dt><code>&#8211;tls-proto-list=&lt;LIST&gt;</code></dt>
+<dt><code>--tls-proto-list=&lt;LIST&gt;</code></dt>
 <dd> Comma delimited list of SSL/TLS protocol to be enabled. The following protocols are available: TLSv1.2, TLSv1.1 and TLSv1.0. The name matching is done in case-insensitive manner. The parameter must be delimited by a single comma only and any white spaces are treated as a part of protocol string. If the protocol list advertised by client does not overlap this list, you will receive the error message &quot;unknown protocol&quot;. </dd>
 <p> Default: <code>TLSv1.2,TLSv1.1</code></p>
-<dt><code>&#8211;tls-ticket-key-file=&lt;PATH&gt;</code></dt>
+<dt><code>--tls-ticket-key-file=&lt;PATH&gt;</code></dt>
 <dd> Path to file that contains random data to construct TLS session ticket parameters. If aes-128-cbc is given in <i>&#8211;tls-ticket-key-cipher</i>, the file must contain exactly 48 bytes. If aes-256-cbc is given in <i>&#8211;tls-ticket-key-cipher</i>, the file must contain exactly 80 bytes. This options can be used repeatedly to specify multiple ticket parameters. If several files are given, only the first key is used to encrypt TLS session tickets. Other keys are accepted but server will issue new session ticket with first key. This allows session key rotation. Please note that key rotation does not occur automatically. User should rearrange files or change options values and restart nghttpx gracefully. If opening or reading given file fails, all loaded keys are discarded and it is treated as if none of this option is given. If this option is not given or an error occurred while opening or reading a file, key is generated every 1 hour internally and they are valid for 12 hours. This is recommended if ticket key sharing between nghttpx instances is not required.</dd>
-<dt><code>&#8211;tls-ticket-key-memcached=&lt;HOST&gt;,&lt;PORT&gt;</code></dt>
+<dt><code>--tls-ticket-key-memcached=&lt;HOST&gt;,&lt;PORT&gt;</code></dt>
 <dd> Specify address of memcached server to store session cache. This enables shared TLS ticket key between multiple nghttpx instances. nghttpx does not set TLS ticket key to memcached. The external ticket key generator is required. nghttpx just gets TLS ticket keys from memcached, and use them, possibly replacing current set of keys. It is up to extern TLS ticket key generator to rotate keys frequently. See &quot;TLS SESSION TICKET RESUMPTION&quot; section in manual page to know the data format in memcached entry.</dd>
-<dt><code>&#8211;tls-ticket-key-memcached-interval=&lt;DURATION&gt;</code></dt>
+<dt><code>--tls-ticket-key-memcached-interval=&lt;DURATION&gt;</code></dt>
 <dd> Set interval to get TLS ticket keys from memcached. </dd>
 <p> Default: <code>10m</code></p>
-<dt><code>&#8211;tls-ticket-key-memcached-max-retry=&lt;N&gt;</code></dt>
+<dt><code>--tls-ticket-key-memcached-max-retry=&lt;N&gt;</code></dt>
 <dd> Set maximum number of consecutive retries before abandoning TLS ticket key retrieval. If this number is reached, the attempt is considered as failure, and &quot;failure&quot; count is incremented by 1, which contributed to the value controlled <i>&#8211;tls-ticket-key-memcached-max-fail</i> option. </dd>
 <p> Default: <code>3</code></p>
-<dt><code>&#8211;tls-ticket-key-memcached-max-fail=&lt;N&gt;</code></dt>
+<dt><code>--tls-ticket-key-memcached-max-fail=&lt;N&gt;</code></dt>
 <dd> Set maximum number of consecutive failure before disabling TLS ticket until next scheduled key retrieval. </dd>
 <p> Default: <code>2</code></p>
-<dt><code>&#8211;tls-ticket-key-cipher=&lt;CIPHER&gt;</code></dt>
+<dt><code>--tls-ticket-key-cipher=&lt;CIPHER&gt;</code></dt>
 <dd> Specify cipher to encrypt TLS session ticket. Specify either aes-128-cbc or aes-256-cbc. By default, aes-128-cbc is used.</dd>
-<dt><code>&#8211;fetch-ocsp-response-file=&lt;PATH&gt;</code></dt>
+<dt><code>--fetch-ocsp-response-file=&lt;PATH&gt;</code></dt>
 <dd> Path to fetch-ocsp-response script file. It should be absolute path. </dd>
 <p> Default: <code>/usr/local/share/nghttp2/fetch-ocsp-response</code></p>
-<dt><code>&#8211;ocsp-update-interval=&lt;DURATION&gt;</code></dt>
+<dt><code>--ocsp-update-interval=&lt;DURATION&gt;</code></dt>
 <dd> Set interval to update OCSP response cache. </dd>
 <p> Default: <code>4h</code></p>
-<dt><code>&#8211;no-ocsp</code></dt>
+<dt><code>--no-ocsp</code></dt>
 <dd> Disable OCSP stapling.</dd>
-<dt><code>&#8211;tls-session-cache-memcached=&lt;HOST&gt;,&lt;PORT&gt;</code></dt>
+<dt><code>--tls-session-cache-memcached=&lt;HOST&gt;,&lt;PORT&gt;</code></dt>
 <dd> Specify address of memcached server to store session cache. This enables shared session cache between multiple nghttpx instances.</dd>
-<dt><code>&#8211;tls-dyn-rec-warmup-threshold=&lt;SIZE&gt;</code></dt>
+<dt><code>--tls-dyn-rec-warmup-threshold=&lt;SIZE&gt;</code></dt>
 <dd> Specify the threshold size for TLS dynamic record size behaviour. During a TLS session, after the threshold number of bytes have been written, the TLS record size will be increased to the maximum allowed (16K). The max record size will continue to be used on the active TLS session. After <i>&#8211;tls-dyn-rec-idle-timeout</i> has elapsed, the record size is reduced to 1300 bytes. Specify 0 to always use the maximum record size, regardless of idle period. This behaviour applies to all TLS based frontends, and TLS HTTP/2 backends. </dd>
 <p> Default: <code>1M</code></p>
-<dt><code>&#8211;tls-dyn-rec-idle-timeout=&lt;DURATION&gt;</code></dt>
+<dt><code>--tls-dyn-rec-idle-timeout=&lt;DURATION&gt;</code></dt>
 <dd> Specify TLS dynamic record size behaviour timeout. See <i>&#8211;tls-dyn-rec-warmup-threshold</i> for more information. This behaviour applies to all TLS based frontends, and TLS HTTP/2 backends. </dd>
 <p> Default: <code>1s</code></dl>
 <h3>HTTP/2 and SPDY</h3>
 <dl>
-<dt><code>-c, &#8211;http2-max-concurrent-streams=&lt;N&gt;</code></dt>
+<dt><code>-c, --http2-max-concurrent-streams=&lt;N&gt;</code></dt>
 <dd> Set the maximum number of the concurrent streams in one HTTP/2 and SPDY session. </dd>
 <p> Default: <code>100</code></p>
-<dt><code>&#8211;frontend-http2-window-bits=&lt;N&gt;</code></dt>
+<dt><code>--frontend-http2-window-bits=&lt;N&gt;</code></dt>
 <dd> Sets the per-stream initial window size of HTTP/2 SPDY frontend connection. For HTTP/2, the size is 2**&lt;N&gt;-1. For SPDY, the size is 2**&lt;N&gt;. </dd>
 <p> Default: <code>16</code></p>
-<dt><code>&#8211;frontend-http2-connection-window-bits=&lt;N&gt;</code></dt>
+<dt><code>--frontend-http2-connection-window-bits=&lt;N&gt;</code></dt>
 <dd> Sets the per-connection window size of HTTP/2 and SPDY frontend connection. For HTTP/2, the size is 2**&lt;N&gt;-1. For SPDY, the size is 2**&lt;N&gt;. </dd>
 <p> Default: <code>16</code></p>
-<dt><code>&#8211;frontend-no-tls</code></dt>
+<dt><code>--frontend-no-tls</code></dt>
 <dd> Disable SSL/TLS on frontend connections.</dd>
-<dt><code>&#8211;backend-http2-window-bits=&lt;N&gt;</code></dt>
+<dt><code>--backend-http2-window-bits=&lt;N&gt;</code></dt>
 <dd> Sets the initial window size of HTTP/2 backend connection to 2**&lt;N&gt;-1. </dd>
 <p> Default: <code>16</code></p>
-<dt><code>&#8211;backend-http2-connection-window-bits=&lt;N&gt;</code></dt>
+<dt><code>--backend-http2-connection-window-bits=&lt;N&gt;</code></dt>
 <dd> Sets the per-connection window size of HTTP/2 backend connection to 2**&lt;N&gt;-1. </dd>
 <p> Default: <code>16</code></p>
-<dt><code>&#8211;backend-no-tls</code></dt>
+<dt><code>--backend-no-tls</code></dt>
 <dd> Disable SSL/TLS on backend connections.</dd>
-<dt><code>&#8211;http2-no-cookie-crumbling</code></dt>
+<dt><code>--http2-no-cookie-crumbling</code></dt>
 <dd> Don&#8217;t crumble cookie header field.</dd>
-<dt><code>&#8211;padding=&lt;N&gt;</code></dt>
+<dt><code>--padding=&lt;N&gt;</code></dt>
 <dd> Add at most &lt;N&gt; bytes to a HTTP/2 frame payload as padding. Specify 0 to disable padding. This option is meant for debugging purpose and not intended to enhance protocol security.</dd>
-<dt><code>&#8211;no-server-push</code></dt>
+<dt><code>--no-server-push</code></dt>
 <dd> Disable HTTP/2 server push. Server push is supported by default mode and HTTP/2 frontend via Link header field. It is also supported if both frontend and backend are HTTP/2 (which implies <i>&#8211;http2-bridge</i> or <i>&#8211;client</i> mode). In this case, server push from backend session is relayed to frontend, and server push via Link header field is also supported. HTTP SPDY frontend does not support server push.</dd></dl>
 <h3>Mode</h3>
 <dl>
 <dt><code>(default mode)</code></dt>
 <dd> Accept HTTP/2, SPDY and HTTP/1.1 over SSL/TLS. If <i>&#8211;frontend-no-tls</i> is used, accept HTTP/2 and HTTP/1.1. The incoming HTTP/1.1 connection can be upgraded to HTTP/2 through HTTP Upgrade. The protocol to the backend is HTTP/1.1.</dd>
-<dt><code>-s, &#8211;http2-proxy</code></dt>
+<dt><code>-s, --http2-proxy</code></dt>
 <dd> Like default mode, but enable secure proxy mode.</dd>
-<dt><code>&#8211;http2-bridge</code></dt>
+<dt><code>--http2-bridge</code></dt>
 <dd> Like default mode, but communicate with the backend in HTTP/2 over SSL/TLS. Thus the incoming all connections are converted to HTTP/2 connection and relayed to the backend. See <i>&#8211;backend-http-proxy-uri</i> option if you are behind the proxy and want to connect to the outside HTTP/2 proxy.</dd>
-<dt><code>&#8211;client</code></dt>
+<dt><code>--client</code></dt>
 <dd> Accept HTTP/2 and HTTP/1.1 without SSL/TLS. The incoming HTTP/1.1 connection can be upgraded to HTTP/2 connection through HTTP Upgrade. The protocol to the backend is HTTP/2. To use nghttpx as a forward proxy, use <i>-p</i> option instead.</dd>
-<dt><code>-p, &#8211;client-proxy</code></dt>
+<dt><code>-p, --client-proxy</code></dt>
 <dd> Like <i>&#8211;client</i> option, but it also requires the request path from frontend must be an absolute URI, suitable for use as a forward proxy.</dd></dl>
 <h3>Logging</h3>
 <dl>
-<dt><code>-L, &#8211;log-level=&lt;LEVEL&gt;</code></dt>
+<dt><code>-L, --log-level=&lt;LEVEL&gt;</code></dt>
 <dd> Set the severity level of log output. &lt;LEVEL&gt; must be one of INFO, NOTICE, WARN, ERROR and FATAL. </dd>
 <p> Default: <code>NOTICE</code></p>
-<dt><code>&#8211;accesslog-file=&lt;PATH&gt;</code></dt>
+<dt><code>--accesslog-file=&lt;PATH&gt;</code></dt>
 <dd> Set path to write access log. To reopen file, send USR1 signal to nghttpx.</dd>
-<dt><code>&#8211;accesslog-syslog</code></dt>
+<dt><code>--accesslog-syslog</code></dt>
 <dd> Send access log to syslog. If this option is used, <i>&#8211;accesslog-file</i> option is ignored.</dd>
-<dt><code>&#8211;accesslog-format=&lt;FORMAT&gt;</code></dt>
+<dt><code>--accesslog-format=&lt;FORMAT&gt;</code></dt>
 <dd> Specify format string for access log. The default format is combined format. The following variables are available:</dd>
 <dt>&bull;</dt>
 <dd> $remote_addr: client IP address.</dd>
@@ -272,79 +272,79 @@ description: "nghttpx – HTTP/2 proxy"
 <dt>&bull;</dt>
 <dd> $ssl_session_reused: &quot;r&quot; if SSL/TLS session was reused. Otherwise, &quot;.&quot; </dd>
 <p> The variable can be enclosed by &quot;{&quot; and &quot;}&quot; for disambiguation (e.g., ${remote_addr}). </p>
-<p> Default: <code>$remote_addr &#8211; &#8211; [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot;</code></p>
-<dt><code>&#8211;errorlog-file=&lt;PATH&gt;</code></dt>
+<p> Default: <code>$remote_addr -- -- [$time_local] &quot;$request&quot; $status $body_bytes_sent &quot;$http_referer&quot; &quot;$http_user_agent&quot;</code></p>
+<dt><code>--errorlog-file=&lt;PATH&gt;</code></dt>
 <dd> Set path to write error log. To reopen file, send USR1 signal to nghttpx. stderr will be redirected to the error log file unless <i>&#8211;errorlog-syslog</i> is used. </dd>
 <p> Default: <code>/dev/stderr</code></p>
-<dt><code>&#8211;errorlog-syslog</code></dt>
+<dt><code>--errorlog-syslog</code></dt>
 <dd> Send error log to syslog. If this option is used, <i>&#8211;errorlog-file</i> option is ignored.</dd>
-<dt><code>&#8211;syslog-facility=&lt;FACILITY&gt;</code></dt>
+<dt><code>--syslog-facility=&lt;FACILITY&gt;</code></dt>
 <dd> Set syslog facility to &lt;FACILITY&gt;. </dd>
 <p> Default: <code>daemon</code></dl>
 <h3>HTTP</h3>
 <dl>
-<dt><code>&#8211;add-x-forwarded-for</code></dt>
+<dt><code>--add-x-forwarded-for</code></dt>
 <dd> Append X-Forwarded-For header field to the downstream request.</dd>
-<dt><code>&#8211;strip-incoming-x-forwarded-for</code></dt>
+<dt><code>--strip-incoming-x-forwarded-for</code></dt>
 <dd> Strip X-Forwarded-For header field from inbound client requests.</dd>
-<dt><code>&#8211;add-forwarded=&lt;LIST&gt;</code></dt>
+<dt><code>--add-forwarded=&lt;LIST&gt;</code></dt>
 <dd> Append RFC 7239 Forwarded header field with parameters specified in comma delimited list &lt;LIST&gt;. The supported parameters are &quot;by&quot;, &quot;for&quot;, &quot;host&quot;, and &quot;proto&quot;. By default, the value of &quot;by&quot; and &quot;for&quot; parameters are obfuscated string. See <i>&#8211;forwarded-by</i> and <i>&#8211;forwarded-for</i> options respectively. Note that nghttpx does not translate non-standard X-Forwarded-* header fields into Forwarded header field, and vice versa.</dd>
-<dt><code>&#8211;strip-incoming-forwarded</code></dt>
+<dt><code>--strip-incoming-forwarded</code></dt>
 <dd> Strip Forwarded header field from inbound client requests.</dd>
-<dt><code>&#8211;forwarded-by=(obfuscated|ip|&lt;VALUE&gt;)</code></dt>
+<dt><code>--forwarded-by=(obfuscated|ip|&lt;VALUE&gt;)</code></dt>
 <dd> Specify the parameter value sent out with &quot;by&quot; parameter of Forwarded header field. If &quot;obfuscated&quot; is given, the string is randomly generated at startup. If &quot;ip&quot; is given, the interface address of the connection, including port number, is sent with &quot;by&quot; parameter. User can also specify the static obfuscated string. The limitation is that it must start with &quot;_&quot;, and only consists of character set [A-Za-z0-9._-], as described in RFC 7239. </dd>
 <p> Default: <code>obfuscated</code></p>
-<dt><code>&#8211;forwarded-for=(obfuscated|ip)</code></dt>
+<dt><code>--forwarded-for=(obfuscated|ip)</code></dt>
 <dd> Specify the parameter value sent out with &quot;for&quot; parameter of Forwarded header field. If &quot;obfuscated&quot; is given, the string is randomly generated for each client connection. If &quot;ip&quot; is given, the remote client address of the connection, without port number, is sent with &quot;for&quot; parameter. </dd>
 <p> Default: <code>obfuscated</code></p>
-<dt><code>&#8211;no-via</code></dt>
+<dt><code>--no-via</code></dt>
 <dd> Don&#8217;t append to Via header field. If Via header field is received, it is left unaltered.</dd>
-<dt><code>&#8211;no-location-rewrite</code></dt>
+<dt><code>--no-location-rewrite</code></dt>
 <dd> Don&#8217;t rewrite location header field on <i>&#8211;http2-bridge</i>, <i>&#8211;client</i> and default mode. For <i>&#8211;http2-proxy</i> and <i>&#8211;client-proxy</i> mode, location header field will not be altered regardless of this option.</dd>
-<dt><code>&#8211;host-rewrite</code></dt>
+<dt><code>--host-rewrite</code></dt>
 <dd> Rewrite host and :authority header fields on <i>&#8211;http2-bridge</i>, <i>&#8211;client</i> and default mode. For <i>&#8211;http2-proxy</i> and <i>&#8211;client-proxy</i> mode, these headers will not be altered regardless of this option.</dd>
-<dt><code>&#8211;altsvc=&lt;PROTOID,PORT[,HOST,[ORIGIN]]&gt;</code></dt>
+<dt><code>--altsvc=&lt;PROTOID,PORT[,HOST,[ORIGIN]]&gt;</code></dt>
 <dd> Specify protocol ID, port, host and origin of alternative service. &lt;HOST&gt; and &lt;ORIGIN&gt; are optional. They are advertised in alt-svc header field only in HTTP/1.1 frontend. This option can be used multiple times to specify multiple alternative services. Example: <i>&#8211;altsvc</i>=h2,443</dd>
-<dt><code>&#8211;add-request-header=&lt;HEADER&gt;</code></dt>
+<dt><code>--add-request-header=&lt;HEADER&gt;</code></dt>
 <dd> Specify additional header field to add to request header set. This option just appends header field and won&#8217;t replace anything already set. This option can be used several times to specify multiple header fields. Example: <i>&#8211;add-request-header</i>=&quot;foo: bar&quot;</dd>
-<dt><code>&#8211;add-response-header=&lt;HEADER&gt;</code></dt>
+<dt><code>--add-response-header=&lt;HEADER&gt;</code></dt>
 <dd> Specify additional header field to add to response header set. This option just appends header field and won&#8217;t replace anything already set. This option can be used several times to specify multiple header fields. Example: <i>&#8211;add-response-header</i>=&quot;foo: bar&quot;</dd>
-<dt><code>&#8211;header-field-buffer=&lt;SIZE&gt;</code></dt>
+<dt><code>--header-field-buffer=&lt;SIZE&gt;</code></dt>
 <dd> Set maximum buffer size for incoming HTTP request header field list. This is the sum of header name and value in bytes. </dd>
 <p> Default: <code>64K</code></p>
-<dt><code>&#8211;max-header-fields=&lt;N&gt;</code></dt>
+<dt><code>--max-header-fields=&lt;N&gt;</code></dt>
 <dd> Set maximum number of incoming HTTP request header fields, which appear in one request or response header field list. </dd>
 <p> Default: <code>100</code></dl>
 <h3>Debug</h3>
 <dl>
-<dt><code>&#8211;frontend-http2-dump-request-header=&lt;PATH&gt;</code></dt>
+<dt><code>--frontend-http2-dump-request-header=&lt;PATH&gt;</code></dt>
 <dd> Dumps request headers received by HTTP/2 frontend to the file denoted in &lt;PATH&gt;. The output is done in HTTP/1 header field format and each header block is followed by an empty line. This option is not thread safe and MUST NOT be used with option <i>-n</i>&lt;N&gt;, where &lt;N&gt; &gt;= 2.</dd>
-<dt><code>&#8211;frontend-http2-dump-response-header=&lt;PATH&gt;</code></dt>
+<dt><code>--frontend-http2-dump-response-header=&lt;PATH&gt;</code></dt>
 <dd> Dumps response headers sent from HTTP/2 frontend to the file denoted in &lt;PATH&gt;. The output is done in HTTP/1 header field format and each header block is followed by an empty line. This option is not thread safe and MUST NOT be used with option <i>-n</i>&lt;N&gt;, where &lt;N&gt; &gt;= 2.</dd>
-<dt><code>-o, &#8211;frontend-frame-debug</code></dt>
+<dt><code>-o, --frontend-frame-debug</code></dt>
 <dd> Print HTTP/2 frames in frontend to stderr. This option is not thread safe and MUST NOT be used with option <i>-n</i>=N, where N &gt;= 2.</dd></dl>
 <h3>Process</h3>
 <dl>
-<dt><code>-D, &#8211;daemon</code></dt>
+<dt><code>-D, --daemon</code></dt>
 <dd> Run in a background. If <i>-D</i> is used, the current working directory is changed to &#8216;<i>/</i>&#8216;.</dd>
-<dt><code>&#8211;pid-file=&lt;PATH&gt;</code></dt>
+<dt><code>--pid-file=&lt;PATH&gt;</code></dt>
 <dd> Set path to save PID of this program.</dd>
-<dt><code>&#8211;user=&lt;USER&gt;</code></dt>
+<dt><code>--user=&lt;USER&gt;</code></dt>
 <dd> Run this program as &lt;USER&gt;. This option is intended to be used to drop root privileges.</dd></dl>
 <h3>Scripting</h3>
 <dl>
-<dt><code>&#8211;mruby-file=&lt;PATH&gt;</code></dt>
+<dt><code>--mruby-file=&lt;PATH&gt;</code></dt>
 <dd> Set mruby script file</dd></dl>
 <h3>Misc</h3>
 <dl>
-<dt><code>&#8211;conf=&lt;PATH&gt;</code></dt>
+<dt><code>--conf=&lt;PATH&gt;</code></dt>
 <dd> Load configuration from &lt;PATH&gt;. </dd>
 <p> Default: <code>/etc/nghttpx/nghttpx.conf</code></p>
-<dt><code>&#8211;include=&lt;PATH&gt;</code></dt>
+<dt><code>--include=&lt;PATH&gt;</code></dt>
 <dd> Load additional configurations from &lt;PATH&gt;. File &lt;PATH&gt; is read when configuration parser encountered this option. This option can be used multiple times, or even recursively.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Print version and exit.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print this help and exit. </dd>
 <p> The &lt;SIZE&gt; argument is an integer and an optional unit (e.g., 10K is 10 * 1024). Units are K, M and G (powers of 1024). </p>
 <p> The &lt;DURATION&gt; argument is an integer and an optional unit (e.g., 1s is 1 second and 500ms is 500 milliseconds). Units are h, m, s or ms (hours, minutes, seconds and milliseconds, respectively). If a unit is omitted, a second is used as unit.</dl>

@@ -5,6 +5,7 @@ name: "alter_text_search_dictionary"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-alter_text_search_dictionary/"
+description: "ALTER TEXT SEARCH DICTIONARY – change the definition of a text search dictionary"
 ---
 
 <p> ALTER TEXT SEARCH DICTIONARY &#8211; change the definition of a text search dictionary </p>

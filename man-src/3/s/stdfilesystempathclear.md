@@ -4,6 +4,7 @@ name: "stdfilesystempathclear"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystempathclear/"
+description: "std::filesystem::path::clear - std::filesystem::path::clear"
 ---
 
 std::filesystem::path::clear - std::filesystem::path::clear

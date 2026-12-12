@@ -20,23 +20,23 @@ description: "xmonad – a tiling window manager"
 <h3>Flags</h3>
 <p> xmonad has several flags which you may pass to the executable. These flags are:</p>
 <dl>
-<dt><code>&#8211;recompile</code></dt>
+<dt><code>--recompile</code></dt>
 <dd> Recompiles your configuration in ~/.xmonad/xmonad.hs</dd>
 <dl>
 </dl>
-<dt><code>&#8211;restart</code></dt>
+<dt><code>--restart</code></dt>
 <dd> Causes the currently running xmonad process to restart</dd>
 <dl>
 </dl>
-<dt><code>&#8211;replace</code></dt>
+<dt><code>--replace</code></dt>
 <dd> Replace the current window manager with xmonad</dd>
 <dl>
 </dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version of xmonad</dd>
 <dl>
 </dl>
-<dt><code>&#8211;verbose-version</code></dt>
+<dt><code>--verbose-version</code></dt>
 <dd> Display detailed version of xmonad</dd>
 <dl>
 </dl>
@@ -167,8 +167,7 @@ description: "xmonad – a tiling window manager"
 <h2>Examples</h2>
 <p> To use xmonad as your window manager add to your ~/.xinitrc file:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 exec xmonad
 </pre>
@@ -179,8 +178,7 @@ exec xmonad
 <h3>Modular Configuration</h3>
 <p> As of xmonad-0.9, any additional Haskell modules may be placed in ~/.xmonad/lib/ are available in GHC&#8217;s searchpath. Hierarchical modules are supported: for example, the file ~/.xmonad/lib/XMonad/Stack/MyAdditions.hs could contain:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 module XMonad.Stack.MyAdditions &amp;nbsp;
 (function1) &amp; nbsp;

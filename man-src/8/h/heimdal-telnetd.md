@@ -50,16 +50,14 @@ description: "telnetd – DARPA TELNET protocol server"
 <dt><code>-h</code></dt>
 <dd>Disables the printing of host-specific information before login has been completed.</dd>
 <dt><code>-k</code></dt>
-<dd>
-</dd><dt><code>-l</code></dt>
+<dt><code>-l</code></dt>
 <dd>Ignored.</dd>
 <dt><code>-n</code></dt>
 <dd>Disable <code>TCP</code> keep-alives. Normally <code>telnetd</code> enables the <code>TCP</code> keep-alive mechanism to probe connections that have been idle for some period of time to determine if the client is still there, so that idle connections from machines that have crashed or can no longer be reached may be cleaned up.</dd>
 <dt><code>-r </code><i>lowpty-highpty</i></dt>
 <dd>This option is only enabled when <code>telnetd</code> is compiled for <code>UNICOS</code> It specifies an inclusive range of pseudo-terminal devices to use. If the system has sysconf variable <code>_SC_CRAY_NPTY</code> configured, the default pty search range is 0 to <code>_SC_CRAY_NPTY</code> otherwise, the default range is 0 to 128. Either <i>lowpty</i> or <i>highpty</i> may be omitted to allow changing either end of the search range. If <i>lowpty</i> is omitted, the &#8211; character is still required so that <code>telnetd</code> can differentiate <i>highpty</i> from <i>lowpty</i></dd>
 <dt><code>-S </code><i>tos</i></dt>
-<dd>
-</dd><dt><code>-u </code><i>len</i></dt>
+<dt><code>-u </code><i>len</i></dt>
 <dd>This option is used to specify the size of the field in the <code>utmp</code> structure that holds the remote host name. If the resolved host name is longer than <i>len</i> the dotted decimal value will be used instead. This allows hosts with very long host names that overflow this field to still be uniquely identified. Specifying &#8211;<code>u0</code> indicates that only dotted decimal addresses should be put into the utmp file.</dd>
 <dt><code>-U</code></dt>
 <dd>This option causes <code>telnetd</code> to refuse connections from addresses that cannot be mapped back into a symbolic name via the <a href="/docs/linux/man/3-gethostbyaddr/">gethostbyaddr</a>(3) routine.</dd>
@@ -135,8 +133,7 @@ DO TIMING-MARK</pre>
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/services </code></dt>
-<dd>
-</dd><dt><code>/etc/inittab </code></dt>
+<dt><code>/etc/inittab </code></dt>
 <dd>(UNICOS systems only)</dd>
 <dt><code>/etc/iptos </code></dt>
 <dd>(if supported)</dd></dl>

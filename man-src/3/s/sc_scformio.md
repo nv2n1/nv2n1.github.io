@@ -4,6 +4,7 @@ name: "sc_scformio"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_scformio/"
+description: "sc::SCFormIO - This utility class is used to print only on node 0 and to provide attractive indentation of output."
 ---
 
 sc::SCFormIO - 

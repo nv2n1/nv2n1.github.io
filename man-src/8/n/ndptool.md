@@ -12,25 +12,24 @@ description: "ndptool — Neighbor Discovery Protocol tool"
 <p><code>ndptool</code> <code>-h</code></p>
 <dl>
 <dt><code>ndptool [OPTIONS] COMMAND</code></dt>
-<dd>
-</dd><dt></dt></dl>
+</dl>
 <h2>Description</h2>
 <p> ndptool is a tool which provides wrapper over Neighbor Discovery Protocol messages. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Print help text to console and exit. </dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Increase output verbosity. </dd>
-<dt><code>-t type, &#8211;msg-type type</code></dt>
+<dt><code>-t type, --msg-type type</code></dt>
 <dd>Specified message type. Following are supported: </dd>
-<p> <code>rs &#8211;</code> Router Solicitation. </p>
-<p> <code>ra &#8211;</code> Router Advertisement. </p>
-<p> <code>ns &#8211;</code> Neighbor Solicitation. </p>
-<p> <code>na &#8211;</code> Neighbor Advertisement. </p>
-<dt><code>-i ifname, &#8211;ifname ifname</code></dt>
+<p> <code>rs --</code> Router Solicitation. </p>
+<p> <code>ra --</code> Router Advertisement. </p>
+<p> <code>ns --</code> Neighbor Solicitation. </p>
+<p> <code>na --</code> Neighbor Advertisement. </p>
+<dt><code>-i ifname, --ifname ifname</code></dt>
 <dd>Specified interface name. </dd>
-<dt><code>-U, &#8211;unsolicited</code></dt>
+<dt><code>-U, --unsolicited</code></dt>
 <dd>Send Unsolicited NA. </dd>
 </dl>
 <h2>Command</h2>

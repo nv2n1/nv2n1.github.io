@@ -4,6 +4,7 @@ name: "stdterminate"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdterminate/"
+description: "std::terminate - std::terminate"
 ---
 
 std::terminate - std::terminate
@@ -44,5 +45,5 @@ LWG_2111 C++11 effect of calling set_terminate during stack unwinding differs fr
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the type of the function called by std::terminate 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the type of the function called by std::terminate 
 terminate_handler <i>(typedef)</i> 

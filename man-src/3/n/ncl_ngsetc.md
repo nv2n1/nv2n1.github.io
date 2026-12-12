@@ -4,6 +4,7 @@ name: "ncl_ngsetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ngsetc/"
+description: "NGSETC - Used to set the character value of a specified internal parameter."
 ---
 
 NGSETC - Used to set the character value of a specified internal parameter.

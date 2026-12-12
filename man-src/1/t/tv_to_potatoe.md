@@ -13,8 +13,8 @@ description: "tv_to_potatoe – Convert XMLTV listings to potatoe format."
 <p> tv_to_potatoe [&#8211;help] [&#8211;outdir PATH] [&#8211;lang LANGUAGE] [FILE&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> Read XMLTV data and output potatoe files to either the current working directory or the specified one. </p>
-<p> <code>&#8211;outdir </code><code>PATH</code> write to PATH rather than current working directory </p>
-<p> <code>&#8211;lang </code><code>LANGUAGE</code> the LANGUAGE you prefer. This argument may be specified multiple times. If no <code>&#8211;lang</code> arguments are provided, German is used as the language of choice, followed by English.</p>
+<p> <code>--outdir </code><code>PATH</code> write to PATH rather than current working directory </p>
+<p> <code>--lang </code><code>LANGUAGE</code> the LANGUAGE you prefer. This argument may be specified multiple times. If no <code>--lang</code> arguments are provided, German is used as the language of choice, followed by English.</p>
 <h2>SEE ALSO</h2>
 <p> <i>xmltv</i>(5).</p>
 <h2>AUTHOR</h2>

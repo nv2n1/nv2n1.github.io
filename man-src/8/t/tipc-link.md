@@ -33,8 +33,8 @@ tipc link monitor get
 <h2>Options</h2>
 <p>Options (flags) that can be passed anywhere in the command chain.</p>
 <dl>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
-<dd>Show help about last valid command. For example <code>tipc link &#8211;help</code> will show link help and <code>tipc &#8211;help</code> will show general help. The position of the option in the string is irrelevant. </dd>
+<dt><code>-h</code>,<code> --help</code></dt>
+<dd>Show help about last valid command. For example <code>tipc link --help</code> will show link help and <code>tipc --help</code> will show general help. The position of the option in the string is irrelevant. </dd>
 <dt><code>-j,</code> -json</dt>
 <dd>Output results in JavaScript Object Notation (JSON). </dd>
 <dt><code>-p,</code> -pretty</dt>

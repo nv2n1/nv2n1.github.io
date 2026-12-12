@@ -38,10 +38,8 @@ int unshare(int flags);
 <dd> Unshare the time namespace, so that the calling process has a new time namespace for its children which is not shared with any previously existing process. The calling process is <i>not</i> moved into the new namespace. Use of <code>CLONE_NEWTIME</code> requires the <code>CAP_SYS_ADMIN</code> capability. For further information, see <code><a href="/docs/linux/man/7-time_namespaces/">time_namespaces</a></code>(7).</dd>
 <dt><code>CLONE_NEWUSER</code> (since Linux 3.8)</dt>
 <dd> This flag has the same effect as the <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) <code>CLONE_NEWUSER</code> flag. Unshare the user namespace, so that the calling process is moved into a new user namespace which is not shared with any previously existing process. As with the child process created by <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) with the <code>CLONE_NEWUSER</code> flag, the caller obtains a full set of capabilities in the new namespace.</dd>
-<dt>
-</dt><dd> <code>CLONE_NEWUSER</code> requires that the calling process is not threaded; specifying <code>CLONE_NEWUSER</code> automatically implies <code>CLONE_THREAD</code>. Since Linux 3.9, <code>CLONE_NEWUSER</code> also automatically implies <code>CLONE_FS</code>. <code>CLONE_NEWUSER</code> requires that the user ID and group ID of the calling process are mapped to user IDs and group IDs in the user namespace of the calling process at the time of the call.</dd>
-<dt>
-</dt><dd> For further information on user namespaces, see <code><a href="/docs/linux/man/7-user_namespaces/">user_namespaces</a></code>(7).</dd>
+<dd> <code>CLONE_NEWUSER</code> requires that the calling process is not threaded; specifying <code>CLONE_NEWUSER</code> automatically implies <code>CLONE_THREAD</code>. Since Linux 3.9, <code>CLONE_NEWUSER</code> also automatically implies <code>CLONE_FS</code>. <code>CLONE_NEWUSER</code> requires that the user ID and group ID of the calling process are mapped to user IDs and group IDs in the user namespace of the calling process at the time of the call.</dd>
+<dd> For further information on user namespaces, see <code><a href="/docs/linux/man/7-user_namespaces/">user_namespaces</a></code>(7).</dd>
 <dt><code>CLONE_NEWUTS</code> (since Linux 2.6.19)</dt>
 <dd> This flag has the same effect as the <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) <code>CLONE_NEWUTS</code> flag. Unshare the UTS IPC namespace, so that the calling process has a private copy of the UTS namespace which is not shared with any other process. Use of <code>CLONE_NEWUTS</code> requires the <code>CAP_SYS_ADMIN</code> capability.</dd>
 <dt><code>CLONE_SYSVSEM</code> (since Linux 2.6.26)</dt>
@@ -74,8 +72,7 @@ int unshare(int flags);
 <dd> <code>CLONE_NEWPID</code> was specified in flags, but the limit on the nesting depth of PID namespaces would have been exceeded; see <code><a href="/docs/linux/man/7-pid_namespaces/">pid_namespaces</a></code>(7).</dd>
 <dt><code>ENOSPC</code> (since Linux 4.9; beforehand <code>EUSERS</code>)</dt>
 <dd> <code>CLONE_NEWUSER</code> was specified in <i>flags</i>, and the call would cause the limit on the number of nested user namespaces to be exceeded. See <code><a href="/docs/linux/man/7-user_namespaces/">user_namespaces</a></code>(7).</dd>
-<dt>
-</dt><dd> From Linux 3.11 to Linux 4.8, the error diagnosed in this case was <code>EUSERS</code>.</dd>
+<dd> From Linux 3.11 to Linux 4.8, the error diagnosed in this case was <code>EUSERS</code>.</dd>
 <dt><code>ENOSPC</code> (since Linux 4.9)</dt>
 <dd> One of the values in <i>flags</i> specified the creation of a new user namespace, but doing so would have caused the limit defined by the corresponding file in <i>/proc/sys/user</i> to be exceeded. For further details, see <code><a href="/docs/linux/man/7-namespaces/">namespaces</a></code>(7).</dd>
 <dt><code>EPERM</code></dt>
@@ -98,56 +95,56 @@ int unshare(int flags);
 <p> The differing output of the two <code><a href="/docs/linux/man/1-readlink/">readlink</a></code>(1) commands shows that the two shells are in different mount namespaces.</p>
 <h3>Program source</h3>
 <p> /* unshare.c </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;A simple implementation of the&nbsp;<a href="/docs/linux/man/1-unshare/">unshare</a>(1)&nbsp;command: unshare<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;namespaces and execute a command. */ #define _GNU_SOURCE #include &lt;sched.h&gt; #include &lt;unistd.h&gt; #include &lt;stdlib.h&gt; #include &lt;stdio.h&gt; </p>
+<p>&nbsp;&nbsp;&nbsp;A simple implementation of the&nbsp;<a href="/docs/linux/man/1-unshare/">unshare</a>(1)&nbsp;command: unshare<br/>
+&nbsp;&nbsp;&nbsp;namespaces and execute a command. */ #define _GNU_SOURCE #include &lt;sched.h&gt; #include &lt;unistd.h&gt; #include &lt;stdlib.h&gt; #include &lt;stdio.h&gt; </p>
 <p> /* A simple error-handling function: print an error message based<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;on the value in&nbsp;&#8216;errno&#8217;&nbsp;and terminate the calling process&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;on the value in&nbsp;&#8216;errno&#8217;&nbsp;and terminate the calling process&nbsp;*/ </p>
 <p> #define errExit(msg) do { perror(msg); exit(EXIT_FAILURE); \<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;while&nbsp;(0) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;while&nbsp;(0) </p>
 <p> static void usage(char *pname) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;[options]&nbsp;program&nbsp;[arg&#8230;]
+&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;Usage:&nbsp;%s&nbsp;[options]&nbsp;program&nbsp;[arg&#8230;]
 &quot;, pname);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;Options can be:
+&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;Options can be:
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-C&nbsp;<wbr>&nbsp;<wbr>&nbsp;unshare cgroup namespace
+&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;&nbsp;&nbsp;&nbsp;-C&nbsp;&nbsp;&nbsp;unshare cgroup namespace
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-i&nbsp;<wbr>&nbsp;<wbr>&nbsp;unshare IPC namespace
+&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;&nbsp;&nbsp;&nbsp;-i&nbsp;&nbsp;&nbsp;unshare IPC namespace
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-m&nbsp;<wbr>&nbsp;<wbr>&nbsp;unshare mount namespace
+&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;&nbsp;&nbsp;&nbsp;-m&nbsp;&nbsp;&nbsp;unshare mount namespace
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-n&nbsp;<wbr>&nbsp;<wbr>&nbsp;unshare network namespace
+&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;&nbsp;&nbsp;&nbsp;-n&nbsp;&nbsp;&nbsp;unshare network namespace
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-p&nbsp;<wbr>&nbsp;<wbr>&nbsp;unshare PID namespace
+&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;&nbsp;&nbsp;&nbsp;-p&nbsp;&nbsp;&nbsp;unshare PID namespace
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-t&nbsp;<wbr>&nbsp;<wbr>&nbsp;unshare time namespace
+&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;&nbsp;&nbsp;&nbsp;-t&nbsp;&nbsp;&nbsp;unshare time namespace
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-u&nbsp;<wbr>&nbsp;<wbr>&nbsp;unshare UTS namespace
+&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;&nbsp;&nbsp;&nbsp;-u&nbsp;&nbsp;&nbsp;unshare UTS namespace
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-U&nbsp;<wbr>&nbsp;<wbr>&nbsp;unshare user namespace
+&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;&nbsp;&nbsp;&nbsp;&nbsp;-U&nbsp;&nbsp;&nbsp;unshare user namespace
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); } </p>
 <p> int main(int argc, char *argv[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int flags, opt; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;flags&nbsp;=&nbsp;0; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;while&nbsp;((opt&nbsp;=&nbsp;getopt(argc, argv,&nbsp;&quot;CimnptuU&quot;))&nbsp;!=&nbsp;-1)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;switch&nbsp;(opt)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;case&nbsp;&#8216;C&#8217;: flags |=&nbsp;CLONE_NEWCGROUP;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;case&nbsp;&#8216;i&#8217;: flags |=&nbsp;CLONE_NEWIPC;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;case&nbsp;&#8216;m&#8217;: flags |=&nbsp;CLONE_NEWNS;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;case&nbsp;&#8216;n&#8217;: flags |=&nbsp;CLONE_NEWNET;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;case&nbsp;&#8216;p&#8217;: flags |=&nbsp;CLONE_NEWPID;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;case&nbsp;&#8216;t&#8217;: flags |=&nbsp;CLONE_NEWTIME;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;case&nbsp;&#8216;u&#8217;: flags |=&nbsp;CLONE_NEWUTS;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;case&nbsp;&#8216;U&#8217;: flags |=&nbsp;CLONE_NEWUSER;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;default:&nbsp;<wbr>&nbsp;usage(argv[0]);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(optind&nbsp;&gt;=&nbsp;argc)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;usage(argv[0]); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(unshare(flags)&nbsp;==&nbsp;-1)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;unshare&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;execvp(argv[optind],&nbsp;&amp;argv[optind]);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;execvp&quot;); }</p>
+&nbsp;&nbsp;&nbsp;&nbsp;int flags, opt; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;flags&nbsp;=&nbsp;0; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;while&nbsp;((opt&nbsp;=&nbsp;getopt(argc, argv,&nbsp;&quot;CimnptuU&quot;))&nbsp;!=&nbsp;-1)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;switch&nbsp;(opt)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#8216;C&#8217;: flags |=&nbsp;CLONE_NEWCGROUP;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#8216;i&#8217;: flags |=&nbsp;CLONE_NEWIPC;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#8216;m&#8217;: flags |=&nbsp;CLONE_NEWNS;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#8216;n&#8217;: flags |=&nbsp;CLONE_NEWNET;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#8216;p&#8217;: flags |=&nbsp;CLONE_NEWPID;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#8216;t&#8217;: flags |=&nbsp;CLONE_NEWTIME;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#8216;u&#8217;: flags |=&nbsp;CLONE_NEWUTS;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case&nbsp;&#8216;U&#8217;: flags |=&nbsp;CLONE_NEWUSER;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;default:&nbsp;&nbsp;usage(argv[0]);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(optind&nbsp;&gt;=&nbsp;argc)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;usage(argv[0]); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(unshare(flags)&nbsp;==&nbsp;-1)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;unshare&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;execvp(argv[optind],&nbsp;&amp;argv[optind]);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;execvp&quot;); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-unshare/">unshare</a></code>(1), <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2), <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2), <code><a href="/docs/linux/man/2-kcmp/">kcmp</a></code>(2), <code><a href="/docs/linux/man/2-setns/">setns</a></code>(2), <code><a href="/docs/linux/man/2-vfork/">vfork</a></code>(2), <code><a href="/docs/linux/man/7-namespaces/">namespaces</a></code>(7) </p>
 <p> <i>Documentation/userspace-api/unshare.rst</i> in the Linux kernel source tree (or <i>Documentation/unshare.txt</i> before Linux 4.12)</p>

@@ -8,12 +8,12 @@ url: "/docs/linux/man/8-notifyd/"
 description: "notifyd – Cyrus notification server"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>notifyd &#8211; Cyrus notification server</p>
 <h2>Synopsis</h2>
 <p><code>notifyd</code> [ <code>-C</code> <i>config-file</i> ] [ <code>-U</code> <i>uses</i> ] [ <code>-T</code> <i>timeout</i> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>[ <code>-D</code> ]</p>
+<p>&nbsp;&nbsp;[ <code>-D</code> ]</p>
 <h2>Description</h2>
 <p><code>Notifyd</code> is a daemon started from <a href="/docs/linux/man/8-cyrus-master/">cyrus-master</a>(8) that handles notification requests on behalf of <a href="/docs/linux/man/8-lmtpd/">lmtpd</a>(8). <code>Notifyd</code> accepts the request and performs the notification using the method specified in the request. </p>
 <p> Note that for <code>notifyd</code> to run properly you must set proto=udp in its cyrus.conf services entry. prefork=1 is also recommended. </p>

@@ -18,56 +18,43 @@ description: "locktest – Find differences in locking between two SMB servers"
 <h2>OPTIONS</h2>
 <p> -U user%pass</p>
 <dl>
-<dt>
-</dt><dd> Specify the user and password to use when logging on on the shares. This parameter can be specified twice (once for the first server, once for the second).</dd></dl>
+<dd> Specify the user and password to use when logging on on the shares. This parameter can be specified twice (once for the first server, once for the second).</dd></dl>
 <p> -s seed</p>
 <dl>
-<dt>
-</dt><dd> Seed the random number generator with the specified value.</dd></dl>
+<dd> Seed the random number generator with the specified value.</dd></dl>
 <p> -o numops</p>
 <dl>
-<dt>
-</dt><dd> Set the number of operations to perform.</dd></dl>
+<dd> Set the number of operations to perform.</dd></dl>
 <p> -a</p>
 <dl>
-<dt>
-</dt><dd> Print the operations that are performed.</dd></dl>
+<dd> Print the operations that are performed.</dd></dl>
 <p> -A</p>
 <dl>
-<dt>
-</dt><dd> Backtrack to find minimal number of operations required to make the response to a certain call differ.</dd></dl>
+<dd> Backtrack to find minimal number of operations required to make the response to a certain call differ.</dd></dl>
 <p> -O</p>
 <dl>
-<dt>
-</dt><dd> Enable oplocks.</dd></dl>
+<dd> Enable oplocks.</dd></dl>
 <p> -u</p>
 <dl>
-<dt>
-</dt><dd> Hide unlock fails.</dd></dl>
+<dd> Hide unlock fails.</dd></dl>
 <p> -E</p>
 <dl>
-<dt>
-</dt><dd> enable exact error code checking</dd></dl>
+<dd> enable exact error code checking</dd></dl>
 <p> -Z</p>
 <dl>
-<dt>
-</dt><dd> enable the zero/zero lock</dd></dl>
+<dd> enable the zero/zero lock</dd></dl>
 <p> -R range</p>
 <dl>
-<dt>
-</dt><dd> set lock range</dd></dl>
+<dd> set lock range</dd></dl>
 <p> -B base</p>
 <dl>
-<dt>
-</dt><dd> set lock base</dd></dl>
+<dd> set lock base</dd></dl>
 <p> -M min</p>
 <dl>
-<dt>
-</dt><dd> set min lock length</dd></dl>
+<dd> set min lock length</dd></dl>
 <p> -k</p>
 <dl>
-<dt>
-</dt><dd> Use kerberos</dd></dl>
+<dd> Use kerberos</dd></dl>
 <h2>VERSION</h2>
 <p> This man page is correct for version 4.0 of the Samba suite.</p>
 <h2>SEE ALSO</h2>
@@ -81,11 +68,9 @@ description: "locktest – Find differences in locking between two SMB servers"
 <dt> 1.</dt>
 <dd> Samba</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.samba.org/">http://www.samba.org/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.samba.org/">http://www.samba.org/</a></dd></dl>
 <dt> 2.</dt>
 <dd> Samba Team</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.samba.org/samba/team/">http://www.samba.org/samba/team/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.samba.org/samba/team/">http://www.samba.org/samba/team/</a></dd></dl>
 </dl>

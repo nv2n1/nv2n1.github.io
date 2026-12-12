@@ -4,6 +4,7 @@ name: "stdfilesystemspace_info"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemspace_info/"
+description: "std::filesystem::space_info - std::filesystem::space_info"
 ---
 
 std::filesystem::space_info - std::filesystem::space_info
@@ -42,12 +43,12 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;. Capacity Free Available 
-&nbsp;<wbr>&nbsp;/dev: 4175114240 4175110144 4175110144 
-&nbsp;<wbr>&nbsp;/tmp: 420651237376 411962273792 390570749952
+&nbsp;&nbsp;. Capacity Free Available 
+&nbsp;&nbsp;/dev: 4175114240 4175110144 4175110144 
+&nbsp;&nbsp;/tmp: 420651237376 411962273792 390570749952
 
 <h2>See also</h2>
 
 space determines available free space on the file system 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 

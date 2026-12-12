@@ -4,6 +4,7 @@ name: "strnlen"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-strnlen/"
+description: "strnlen - Find the length of a length-limited string"
 ---
 
 strnlen - Find the length of a length-limited string
@@ -15,7 +16,7 @@ strnlen - Find the length of a length-limited string
 <h2>Arguments</h2>
 
 <i>s</i>
-<dl><dd></dd><dd>The string to be sized</dd></dl>
+<dl><dd>The string to be sized</dd></dl>
  
 
  <i>count</i>

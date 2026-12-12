@@ -5,6 +5,7 @@ name: "gsm"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-gsm/"
+description: "gsm_create, gsm_destroy, gsm_encode, gsm_decode --- GSM 06.10 lossy sound compression"
 ---
 
 gsm_create, gsm_destroy, gsm_encode, gsm_decode --- GSM 06.10 lossy sound compression
@@ -48,7 +49,7 @@ gsm_create, gsm_destroy, gsm_encode, gsm_decode --- GSM 06.10 lossy sound compre
  <pre>
    0  1                             11 12
    S..v..v..v..v..v..v..v..v..v..v..v..v..*..*..*
-<br>
+<br/>
 Only the top 13 bits are used as a signed input value.
 The output of gsm_decode() has the three lower bits set to zero.
 </pre>

@@ -24,6 +24,5 @@ description: "stg-clone – Make a local clone of a remote repository"
 <dt> 1.</dt>
 <dd> 1</dd>
 <dl>
-<dt>
-</dt><dd> [set $man.base.url.for.relative.links]/stg</dd></dl>
+<dd> [set $man.base.url.for.relative.links]/stg</dd></dl>
 </dl>

@@ -24,7 +24,7 @@ description: "zhsein.f –"
  corresponding to an eigenvalue w are defined by:
  H * x = w * x, y**h * H = w * y**h
  where y**h denotes the conjugate transpose of the vector y.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>SIDE</i> </dd>
@@ -133,7 +133,7 @@ description: "zhsein.f –"
  &gt; 0: if INFO = i, i is the number of eigenvectors which
  failed to converge; see IFAILL and IFAILR for further
  details.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -149,7 +149,7 @@ description: "zhsein.f –"
 <pre> Each eigenvector is normalized so that the element of largest
  magnitude has magnitude 1; here the magnitude of a complex number
  (x,y) is taken to be |x|+|y|.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 243 of file zhsein.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

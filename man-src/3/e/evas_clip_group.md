@@ -32,7 +32,7 @@ description: "Clip Functions – Functions that manage the clipping of objects b
  Evas_Object *clipper;
  clipper = evas_object_clip_get(obj);
  if (clipper) evas_object_show(clipper);</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>EAPI void evas_object_clip_set (<code>Evas_Object</code> * obj, <code>Evas_Object</code> * clip)</h3>
 <p>Clip one object to another. </p>
 <p> <code>Parameters:</code></p>
@@ -52,7 +52,7 @@ description: "Clip Functions – Functions that manage the clipping of objects b
  evas_object_resize(clipper, 20, 50);
  evas_object_clip_set(obj, clipper);
  evas_object_show(clipper);</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References evas_list_append(), evas_list_remove(), and evas_object_clip_unset(). </p>
 <p> Referenced by evas_object_smart_clipped_member_add().</p>
 <h3>EAPI void evas_object_clip_unset (<code>Evas_Object</code> * obj)</h3>
@@ -71,7 +71,7 @@ description: "Clip Functions – Functions that manage the clipping of objects b
  evas_object_clip_unset(obj);
  evas_object_hide(obj);
  }</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References evas_list_remove(). </p>
 <p> Referenced by evas_object_clip_set(), evas_object_del(), and evas_object_smart_clipped_member_del().</p>
 <h3>EAPI const <code>Evas_List</code>* evas_object_clipees_get (const <code>Evas_Object</code> * obj)</h3>
@@ -97,7 +97,7 @@ description: "Clip Functions – Functions that manage the clipping of objects b
  evas_object_show(obj_tmp);
  }
  }</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> Referenced by evas_object_smart_clipped_member_del().</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for Evas from the source code.</p>

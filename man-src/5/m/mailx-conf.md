@@ -4,6 +4,7 @@ name: "mailx-conf"
 section: "5"
 letter: "m"
 url: "/docs/linux/man/5-mailx-conf/"
+description: "mailx.conf - configuration file for libreport."
 ---
 
 mailx.conf - configuration file for libreport.

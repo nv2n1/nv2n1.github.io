@@ -15,36 +15,36 @@ description: "tv_grab_uk_rt – Grab TV listings for United Kingdom/Republic of 
 <p> tv_grab_uk_rt &#8211;capabilities </p>
 <p> tv_grab_uk_rt &#8211;description </p>
 <p> tv_grab_uk_rt [&#8211;config-file FILE]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&#8211;days N]&nbsp;<wbr>[&#8211;offset N]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&#8211;output&nbsp;<wbr>FILE]&nbsp;<wbr>[&#8211;quiet]&nbsp;<wbr>[&#8211;debug] </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;days N]&nbsp;[&#8211;offset N]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug] </p>
 <p> tv_grab_uk_rt &#8211;configure [&#8211;config-file FILE] </p>
 <p> tv_grab_uk_rt &#8211;configure-api [&#8211;stage NAME]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&#8211;config-file&nbsp;<wbr>FILE]&nbsp;<wbr>[&#8211;output&nbsp;<wbr>FILE] </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;config-file&nbsp;FILE]&nbsp;[&#8211;output&nbsp;FILE] </p>
 <p> tv_grab_uk_rt &#8211;list-channels [&#8211;config-file FILE]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&#8211;output&nbsp;<wbr>FILE]&nbsp;<wbr>[&#8211;quiet]&nbsp;<wbr>[&#8211;debug] </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;output&nbsp;FILE]&nbsp;[&#8211;quiet]&nbsp;[&#8211;debug] </p>
 <p> tv_grab_uk_rt &#8211;list-lineups </p>
 <p> tv_grab_uk_rt &#8211;get-lineup [&#8211;config-file FILE]</p>
 <h2>DESCRIPTION</h2>
 <p> Output TV listings in XMLTV format for many channels available in the United Kingdom and Republic of Ireland. Source data comes from machine-readable files made available from the Radio Times website.</p>
 <h2>USAGE</h2>
-<p> First run <code>tv_grab_uk_rt &#8211;configure</code> to choose which channels you want to receive listings for. Then run <code>tv_grab_uk_rt</code> (with optional arguments) to get around 14 days of listings for your configured channels.</p>
+<p> First run <code>tv_grab_uk_rt --configure</code> to choose which channels you want to receive listings for. Then run <code>tv_grab_uk_rt</code> (with optional arguments) to get around 14 days of listings for your configured channels.</p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code> Print a help message and exit. </p>
-<p> <code>&#8211;version</code> Show the versions of the XMLTV libraries, the grabber and of key modules used for processing listings. </p>
-<p> <code>&#8211;capabilities</code> Show which capabilities the grabber supports. For more information, see &lt;<a rel="nofollow" href="http://wiki.xmltv.org/index.php/XmltvCapabilities">http://wiki.xmltv.org/index.php/XmltvCapabilities</a>&gt; </p>
-<p> <code>&#8211;description</code> Show a brief description of the grabber. </p>
-<p> <code>&#8211;config-file </code><code>FILE</code> Specify the name of the configuration file to use. If not specified, a default of <code>~/.xmltv/tv_grab_uk_rt.conf</code> is used. This is also the default file written by <code>&#8211;configure</code> and read when grabbing. </p>
-<p> <code>&#8211;output </code><code>FILE</code> When grabbing, write output to FILE rather than to standard output. </p>
-<p> <code>&#8211;days N</code> When grabbing, grab N days of data instead of all available. Supported values are 1-15. </p>
-<p> <code>&#8211;offset N</code> Start grabbing at today + N days. Supported values are 0-14. </p>
+<p> <code>--help</code> Print a help message and exit. </p>
+<p> <code>--version</code> Show the versions of the XMLTV libraries, the grabber and of key modules used for processing listings. </p>
+<p> <code>--capabilities</code> Show which capabilities the grabber supports. For more information, see &lt;<a rel="nofollow" href="http://wiki.xmltv.org/index.php/XmltvCapabilities">http://wiki.xmltv.org/index.php/XmltvCapabilities</a>&gt; </p>
+<p> <code>--description</code> Show a brief description of the grabber. </p>
+<p> <code>--config-file </code><code>FILE</code> Specify the name of the configuration file to use. If not specified, a default of <code>~/.xmltv/tv_grab_uk_rt.conf</code> is used. This is also the default file written by <code>--configure</code> and read when grabbing. </p>
+<p> <code>--output </code><code>FILE</code> When grabbing, write output to FILE rather than to standard output. </p>
+<p> <code>--days N</code> When grabbing, grab N days of data instead of all available. Supported values are 1-15. </p>
+<p> <code>--offset N</code> Start grabbing at today + N days. Supported values are 0-14. </p>
 <p> Note that due to the format of the source data, tv_grab_uk_rt always downloads data for all available days and then filters for days specified with &#8211;days and &#8211;offset. Specifying &#8211;days and/or &#8211;offset in order to speed up downloads or reduce data transfer will therefore have no effect. </p>
-<p> <code>&#8211;quiet</code> Suppress all progress messages normally written to standard error. </p>
-<p> <code>&#8211;debug</code> Provide detailed progress messages to standard error. Due to the volume of debug information produced, it is not advised to use this option during normal grabber use. </p>
-<p> <code>&#8211;gui </code><code>OPTION</code> Use this option to enable a graphical interface to be used. OPTION may be &#8216;Tk&#8217;, or left blank for the best available choice. Additional allowed values of OPTION are &#8216;Term&#8217; for normal terminal output (default) and &#8216;TermNoProgressBar&#8217; to disable the use of Term::ProgressBar. </p>
-<p> <code>&#8211;configure</code> Prompt for which channels/lineup to download listings for, where to store the cache directory for retrieved listings, what character encoding to use for output, and whether to enable programme title and bad character fixups. </p>
-<p> <code>&#8211;list-channels</code> Outputs an XML document containing all channels available to the grabber. </p>
-<p> <code>&#8211;list-lineups</code> Outputs an XML document containing all channel lineups available to the grabber. </p>
-<p> <code>&#8211;get-lineup</code> Outputs an XML document containing the configured channel lineup.</p>
+<p> <code>--quiet</code> Suppress all progress messages normally written to standard error. </p>
+<p> <code>--debug</code> Provide detailed progress messages to standard error. Due to the volume of debug information produced, it is not advised to use this option during normal grabber use. </p>
+<p> <code>--gui </code><code>OPTION</code> Use this option to enable a graphical interface to be used. OPTION may be &#8216;Tk&#8217;, or left blank for the best available choice. Additional allowed values of OPTION are &#8216;Term&#8217; for normal terminal output (default) and &#8216;TermNoProgressBar&#8217; to disable the use of Term::ProgressBar. </p>
+<p> <code>--configure</code> Prompt for which channels/lineup to download listings for, where to store the cache directory for retrieved listings, what character encoding to use for output, and whether to enable programme title and bad character fixups. </p>
+<p> <code>--list-channels</code> Outputs an XML document containing all channels available to the grabber. </p>
+<p> <code>--list-lineups</code> Outputs an XML document containing all channel lineups available to the grabber. </p>
+<p> <code>--get-lineup</code> Outputs an XML document containing the configured channel lineup.</p>
 <h2>SOURCE DATA TERMS OF USE</h2>
 <p> All data is the copyright of the Radio Times and the use of this data is restricted to personal use only. Commercial use of this data is forbidden. &lt;<a rel="nofollow" href="http://www.radiotimes.com/">http://www.radiotimes.com/</a>&gt; </p>
 <p> In accessing this XML feed, you agree that you will only access its contents for your own personal and non-commercial use and not for any commercial or other purposes, including advertising or selling any goods or services, including any third-party software applications available to the general public.</p>

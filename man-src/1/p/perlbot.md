@@ -5,6 +5,7 @@ name: "perlbot"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlbot/"
+description: "perlbot - Links to information on object-oriented programming in Perl"
 ---
 
 perlbot - Links to information on object-oriented programming in Perl 

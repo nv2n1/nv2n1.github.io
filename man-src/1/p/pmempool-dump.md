@@ -17,45 +17,36 @@ description: "pmempool-dump – Dump user data from specified pool"
 <p> By default data is dumped to standard output. It is possible to dump data to other file by specifying <code>-o</code> option. In this case data will be appended to this file. </p>
 <p> Using <code>-r</code> option you can specify number of blocks/bytes/data chunks using special text format. See <code>RANGE</code> section for details. </p>
 <h3>Available options:</h3>
-<p> <code>-b, &#8211;binary</code></p>
+<p> <code>-b, --binary</code></p>
 <dl>
-<dt>
-</dt><dd> Dump data in binary format.</dd></dl>
-<p> <code>-r, &#8211;range</code> &lt;range&gt;</p>
+<dd> Dump data in binary format.</dd></dl>
+<p> <code>-r, --range</code> &lt;range&gt;</p>
 <dl>
-<dt>
-</dt><dd> Range of pool file to dump. This may be number of blocks for <code>blk</code> pool type or either number of bytes or number of data chunks for <code>log</code> pool type.</dd></dl>
-<p> <code>-c, &#8211;chunk</code> &lt;size&gt;</p>
+<dd> Range of pool file to dump. This may be number of blocks for <code>blk</code> pool type or either number of bytes or number of data chunks for <code>log</code> pool type.</dd></dl>
+<p> <code>-c, --chunk</code> &lt;size&gt;</p>
 <dl>
-<dt>
-</dt><dd> Size of chunk for <code>log</code> pool type. See <code>pmemlog_walk</code>() in <code>libpmemlog(3)</code> for details.</dd></dl>
-<p> <code>-o, &#8211;output</code> &lt;file&gt;</p>
+<dd> Size of chunk for <code>log</code> pool type. See <code>pmemlog_walk</code>() in <code>libpmemlog(3)</code> for details.</dd></dl>
+<p> <code>-o, --output</code> &lt;file&gt;</p>
 <dl>
-<dt>
-</dt><dd> Name of output file.</dd></dl>
-<p> <code>-h, &#8211;help</code></p>
+<dd> Name of output file.</dd></dl>
+<p> <code>-h, --help</code></p>
 <dl>
-<dt>
-</dt><dd> Display help message and exit.</dd></dl>
+<dd> Display help message and exit.</dd></dl>
 <h2>RANGE</h2>
-<p> Using <code>-r, &#8211;range</code> option it is possible to dump only a range of user data. This section describes valid format of <i>&lt;range&gt;</i> string. </p>
+<p> Using <code>-r, --range</code> option it is possible to dump only a range of user data. This section describes valid format of <i>&lt;range&gt;</i> string. </p>
 <p> You can specify multiple ranges separated by commas. </p>
 <p> <code>&lt;first&gt;-&lt;last&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> All blocks/bytes/data chunks from <code>&lt;first&gt;</code> to <code>&lt;last&gt;</code> will be dumped.</dd></dl>
+<dd> All blocks/bytes/data chunks from <code>&lt;first&gt;</code> to <code>&lt;last&gt;</code> will be dumped.</dd></dl>
 <p> <code>-&lt;last&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> All blocks/bytes/data chunks up to <code>&lt;last&gt;</code> will be dumped.</dd></dl>
+<dd> All blocks/bytes/data chunks up to <code>&lt;last&gt;</code> will be dumped.</dd></dl>
 <p> <code>&lt;first&gt;-</code></p>
 <dl>
-<dt>
-</dt><dd> All blocks/bytes/data chunks starting from <code>&lt;first&gt;</code> will be dumped.</dd></dl>
+<dd> All blocks/bytes/data chunks starting from <code>&lt;first&gt;</code> will be dumped.</dd></dl>
 <p> <code>&lt;number&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> Only <code>&lt;number&gt;</code> block/byte/data chunk will be dumped.</dd></dl>
+<dd> Only <code>&lt;number&gt;</code> block/byte/data chunk will be dumped.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>pmempool dump pool.bin</dt>

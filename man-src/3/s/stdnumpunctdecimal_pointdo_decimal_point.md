@@ -4,6 +4,7 @@ name: "stdnumpunctdecimal_pointdo_decimal_point"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnumpunctdecimal_pointdo_decimal_point/"
+description: "std::numpunct<CharT>::decimal_point,do_decimal_point - std::numpunct<CharT>::decimal_point,do_decimal_point"
 ---
 
 std::numpunct&lt;CharT&gt;::decimal_point,do_decimal_point - std::numpunct&lt;CharT&gt;::decimal_point,do_decimal_point
@@ -44,5 +45,5 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;default locale: 1234.5678 
-&nbsp;<wbr>&nbsp;locale with modified numpunct: 1234/5678
+&nbsp;&nbsp;default locale: 1234.5678 
+&nbsp;&nbsp;locale with modified numpunct: 1234/5678

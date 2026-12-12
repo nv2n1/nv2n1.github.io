@@ -4,6 +4,7 @@ name: "get_option"
 section: "9"
 letter: "g"
 url: "/docs/linux/man/9-get_option/"
+description: "get_option - Parse integer from an option string"
 ---
 
 get_option - Parse integer from an option string
@@ -15,7 +16,7 @@ get_option - Parse integer from an option string
 <h2>Arguments</h2>
 
 <i>str</i>
-<dl><dd></dd><dd>option string</dd></dl>
+<dl><dd>option string</dd></dl>
  
 
  <i>pint</i>

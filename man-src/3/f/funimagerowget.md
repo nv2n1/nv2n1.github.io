@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-funimagerowget/"
 description: "FunImageRowGet – get row(s) of an image"
 ---
 
-<p> <code>FunImageRowGet &#8211; get row(s) of an image</code></p>
+<p> <code>FunImageRowGet -- get row(s) of an image</code></p>
 <h2>SYNOPSIS</h2>
 <pre><code>
 #include &lt;funtools.h&gt;

@@ -50,7 +50,7 @@ Some examples of different formats:
 <code>-T '@ 11:30' </code>
 </pre>
 <p> From this it can be seen that <code>-T 10mins</code> and <code>-s 10mins</code> perform identical actions. </p>
-<p> Alternatively, <code>pmlogger</code> runtime may be limited to the lifetime of another process by using the <code>-p</code> or <code>&#8211;PID</code> option to nominate the PID of the process of interest. In this case the <code>pmlogger</code> will exit when the other process no longer exists. </p>
+<p> Alternatively, <code>pmlogger</code> runtime may be limited to the lifetime of another process by using the <code>-p</code> or <code>--PID</code> option to nominate the PID of the process of interest. In this case the <code>pmlogger</code> will exit when the other process no longer exists. </p>
 <p> When <code>pmlogger</code> receives a SIGHUP signal, the current volume of the log is closed, and a new volume is opened. This mechanism (or the alternative mechanism via <code><a href="/docs/linux/man/1-pmlc/">pmlc</a></code>(1)) may be used to manage the growth of the log files &#8211; once a log volume is closed, that file may be archived without ill-effect on the continued operation of <code>pmlogger</code>. See also the <code>-v</code> option above. </p>
 <p> Historically the buffers for the current log may be flushed to disk using the <code>flush</code> command of <code><a href="/docs/linux/man/1-pmlc/">pmlc</a></code>(1), or by sending <code>pmlogger</code> a SIGUSR1 signal or by using the <code>-u</code> option. The current version of <i>pmlogger</i> and the <i>libpcp</i> routines that underpin <i>pmlogger</i> unconditionally use unbuffered writes and a single <code><a href="/docs/linux/man/3-fwrite/">fwrite</a></code>(3) for each logical record written, and so &#8220;flushing&#8221; does not force any additional data to be written to the file system. The <code>-u</code> option, the SIGUSR1 handling and the <code><a href="/docs/linux/man/1-pmlc/">pmlc</a></code>(1) <code>flush</code> command are retained for backwards compatibility. </p>
 <p> When launched with the <code>-x </code> option, pmlogger will accept asynchronous control requests on the file descriptor <i>fd</i>. This option is only expected to be used internally by PCP applications that support &#8220;live record mode&#8221;. </p>
@@ -71,23 +71,20 @@ Some examples of different formats:
 <dt>5.</dt>
 <dd> For the <code>on</code> states, a logging interval must follow using the syntax &#8220;<code>once</code>&#8221;, or &#8220;<code>default</code>&#8221;, or &#8220;<code>every</code> <i>N timeunits</i>&#8221;, or simply &#8220;<i>N timeunits</i>&#8221; &#8211; <i>N</i> is an unsigned integer, and <i>timeunits</i> is one of the keywords <code>msec</code>, <code>millisecond</code>, <code>sec</code>, <code>second</code>, <code>min</code>, <code>minute</code>, <code>hour</code> or the plural form of one of the above. </dd>
 <p> Internal limitations require the interval to be smaller than (approximately) 74 hours. An interval value of zero is a synonym for <code>once</code>. An interval of <code>default</code> means to use the default logging interval of 60 seconds; this default value may be changed to <i>interval</i> with the <code>-t</code> command line option.</p>
-<dt>
-</dt><dd> The <i>interval</i> argument follows the syntax described in <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1), and in the simplest form may be an unsigned integer (the implied units in this case are seconds).</dd>
+<dd> The <i>interval</i> argument follows the syntax described in <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1), and in the simplest form may be an unsigned integer (the implied units in this case are seconds).</dd>
 <dt>6.</dt>
 <dd> Following the state and possible interval specifications comes a &#8220;{&#8221;, followed by a list of one or more metric specifications and a closing &#8220;}&#8221;. The list is white space (or comma) separated. If there is only one metric specification in the list, the braces are optional.</dd>
 <dt>7.</dt>
 <dd> A metric specification consists of a metric name optionally followed by a set of instance names. The metric name follows the standard PCP naming conventions, see <code><a href="/docs/linux/man/5-pmns/">pmns</a></code>(5), and if the metric name is a non-leaf node in the PMNS (see <code><a href="/docs/linux/man/5-pmns/">pmns</a></code>(5)), then <code>pmlogger</code> will recursively descend the PMNS and apply the logging specification to all descendent metric names that are leaf nodes in the PMNS. The set of instance names is a &#8220;[&#8221;, followed by a list of one or more space (or comma) separated names, numbers or strings, and a closing &#8220;]&#8221;. Elements in the list that are numbers are assumed to be internal instance identifiers, other elements are assumed to be external instance identifiers &#8211; see <code><a href="/docs/linux/man/3-pmgetindom/">pmGetInDom</a></code>(3) for more information.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If no instances are given, then the logging specification is applied to all instances of the associated metric.</dd></dl>
 <dt>8.</dt>
 <dd> There may be an arbitrary number of logging specifications.</dd>
 <dt>9.</dt>
 <dd> Following all of the logging specifications, there may be an optional access control section, introduced by the literal token <code>[access]</code>. Thereafter come access control rules that allow or disallow operations from particular hosts or groups of hosts.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The operations may be used to interrogate or control a running <code>pmlogger</code> using <code><a href="/docs/linux/man/1-pmlc/">pmlc</a></code>(1) and fall into the following classes:</p>
 </dd><dl>
 <dt><code>enquire</code></dt>

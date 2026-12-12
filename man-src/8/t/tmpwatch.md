@@ -10,44 +10,44 @@ description: "tmpwatch – removes files which haven't been accessed for a perio
 <p>tmpwatch &#8211; removes files which haven&#8217;t been accessed for a period of time</p>
 <h2>Synopsis</h2>
 <p><code>tmpwatch</code> [-u|-m|-c] [-MUXadfqstvx] [&#8211;verbose] [&#8211;force] [&#8211;all]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&#8211;nodirs]&nbsp;<wbr>[&#8211;nosymlinks]&nbsp;<wbr>[&#8211;test]&nbsp;<wbr>[&#8211;fuser]&nbsp;<wbr>[&#8211;quiet]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&#8211;atime|&#8211;mtime|&#8211;ctime]&nbsp;<wbr>[&#8211;dirmtime]&nbsp;<wbr>[&#8211;exclude&nbsp;<wbr><i>path</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&#8211;exclude-user&nbsp;<wbr><i>user</i>]&nbsp;<wbr>[&#8211;exclude-pattern&nbsp;<wbr><i>pattern</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>time</i>&nbsp;<wbr><i>dirs</i> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;nodirs]&nbsp;[&#8211;nosymlinks]&nbsp;[&#8211;test]&nbsp;[&#8211;fuser]&nbsp;[&#8211;quiet]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;atime|&#8211;mtime|&#8211;ctime]&nbsp;[&#8211;dirmtime]&nbsp;[&#8211;exclude&nbsp;<i>path</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&#8211;exclude-user&nbsp;<i>user</i>]&nbsp;[&#8211;exclude-pattern&nbsp;<i>pattern</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>time</i>&nbsp;<i>dirs</i> </p>
 <h2>Description</h2>
 <p><code>tmpwatch</code> recursively removes files which haven&#8217;t been accessed for a given time. Normally, it&#8217;s used to clean up directories which are used for temporary holding space such as /tmp. When changing directories, <code>tmpwatch</code> is very sensitive to possible race conditions and will exit with an error if one is detected. It does not follow symbolic links in the directories it&#8217;s cleaning (even if a symbolic link is given as its argument), does not switch filesystems (including non-trivial bind mounts), skips <i>lost+found</i> directories owned by the root user, and only removes empty directories, regular files, symbolic links, and on some systems also unused sockets. By default, <code>tmpwatch</code> dates files by their atime (access time), not their mtime (modification time). If files aren&#8217;t being removed when <code>ls -l</code> implies they should be, use <code>ls -u</code> to examine their atime to see if that explains the problem. If the &#8211;atime, &#8211;ctime or &#8211;mtime options are used in combination, the decision about deleting a file will be based on the maximum of these times. The &#8211;dirmtime option implies ignoring atime of directories, even if the &#8211;atime option is used. The <i>time</i> parameter defines the threshold for removing files. If the file has not been accessed for <i>time</i>, the file is removed. The <i>time</i> argument is a number with an optional single-character suffix specifying the units: <code>m</code> for minutes, <code>h</code> for hours, <code>d</code> for days. If no suffix is specified, <i>time</i> is in hours. Following this, one or more directories may be given for <code>tmpwatch</code> to clean up. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-u, &#8211;atime</code></dt>
+<dt><code>-u, --atime</code></dt>
 <dd>Make the decision about deleting a file based on the file&#8217;s atime (access time). This is the default. </dd>
 <p> Note that the periodic <code>updatedb</code> file system scans keep the atime of directories recent. </p>
-<dt><code>-m, &#8211;mtime</code></dt>
+<dt><code>-m, --mtime</code></dt>
 <dd>Make the decision about deleting a file based on the file&#8217;s mtime (modification time) instead of the atime. </dd>
-<dt><code>-c, &#8211;ctime</code></dt>
+<dt><code>-c, --ctime</code></dt>
 <dd>Make the decision about deleting a file based on the file&#8217;s ctime (inode change time) instead of the atime; for directories, make the decision based on the mtime. </dd>
-<dt><code>-M, &#8211;dirmtime</code></dt>
+<dt><code>-M, --dirmtime</code></dt>
 <dd>Make the decision about deleting a directory based on the directory&#8217;s mtime (modification time) instead of the atime; completely ignore atime for directories. </dd>
-<dt><code>-a, &#8211;all</code></dt>
+<dt><code>-a, --all</code></dt>
 <dd>Remove all file types, not just regular files, symbolic links and directories. On systems where <code>tmpwatch</code> can remove unused sockets, make the decision only based on file times, ignoring possible use of the socket. </dd>
-<dt><code>-d, &#8211;nodirs</code></dt>
+<dt><code>-d, --nodirs</code></dt>
 <dd>Do not attempt to remove directories, even if they are empty. </dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd>Remove root-owned files even if root doesn&#8217;t have write access (akin to <code>rm -f</code>). </dd>
-<dt><code>-l, &#8211;nosymlinks</code></dt>
+<dt><code>-l, --nosymlinks</code></dt>
 <dd>Do not attempt to remove symbolic links. </dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd>Report only fatal errors. </dd>
-<dt><code>-s, &#8211;fuser</code></dt>
+<dt><code>-s, --fuser</code></dt>
 <dd>Attempt to use the &quot;fuser&quot; command to see if a file is already open before removing it. Not enabled by default. Does help in some circumstances, but not all. Dependent on fuser being installed in /sbin. Not supported on HP-UX or Solaris. </dd>
-<dt><code>-t, &#8211;test</code></dt>
+<dt><code>-t, --test</code></dt>
 <dd>Don&#8217;t remove files, but go through the motions of removing them. This implies <code>-v</code>. </dd>
-<dt><code>-U, &#8211;exclude-user=</code><i>user</i></dt>
+<dt><code>-U, --exclude-user=</code><i>user</i></dt>
 <dd>Don&#8217;t remove files owned by <i>user</i>, which can be an user name or numeric user ID. </dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Print a verbose display. Two levels of verboseness are available &#8212; use this option twice to get the most verbose output. </dd>
-<dt><code>-x, &#8211;exclude=</code><i>path</i></dt>
+<dt><code>-x, --exclude=</code><i>path</i></dt>
 <dd>Skip <i>path</i>; if <i>path</i> is a directory, all files contained in it are skipped too. If <i>path</i> does not exist, it must be an absolute path that contains no symbolic links. </dd>
-<dt><code>-X</code>, <code>&#8211;exclude-pattern=</code><i>pattern</i></dt>
+<dt><code>-X</code>, <code>--exclude-pattern=</code><i>pattern</i></dt>
 <dd>Skip paths matching <i>pattern</i>; if a directory matches <i>pattern</i>, all files contained in it are skipped too. <i>pattern</i> must match an absolute path that contains no symbolic links. </dd>
 </dl>
 <h2>See Also</h2>

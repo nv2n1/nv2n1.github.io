@@ -29,7 +29,7 @@ description: "mkinitramfs – low-level tool for generating an initramfs image"
 <dd>Set the verbose mode output. </dd>
 <dt></code><i>version</dt>
 <dd>Set the kernel version of the initramfs image (defaults to the running kernel). </dd>
-<dt></i><code>-h</code>, <code>&#8211;help</code></dt>
+<dt></i><code>-h</code>, <code>--help</code></dt>
 <dd>Display usage information and exit. </dd>
 </dl>
 <h2>Environment</h2>

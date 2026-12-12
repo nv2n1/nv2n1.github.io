@@ -5,6 +5,7 @@ name: "dbilogstrip"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dbilogstrip/"
+description: "dbilogstrip - filter to normalize DBI trace logs for diff'ing"
 ---
 
 dbilogstrip - filter to normalize DBI trace logs for diff'ing 

@@ -231,7 +231,7 @@ description: "cgroups – Linux control groups"
 <h3>Cgroups v2 delegation: nsdelegate and cgroup namespaces</h3>
 <p>Starting with Linux 4.13, there is a second way to perform cgroup delegation in the cgroups v2 hierarchy. This is done by mounting or remounting the cgroup v2 filesystem with the <i>nsdelegate</i> mount option. For example, if the cgroup v2 filesystem has already been mounted, we can remount it with the <i>nsdelegate</i> option as follows: </p>
 <p> mount -t cgroup2 -o remount,nsdelegate \<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;none&nbsp;/sys/fs/cgroup/unified </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;none&nbsp;/sys/fs/cgroup/unified </p>
 <p> The effect of this mount option is to cause cgroup namespaces to automatically become delegation boundaries. More specifically, the following restrictions apply for processes inside the cgroup namespace:</p>
 <dl>
 <dt>*</dt>
@@ -302,8 +302,7 @@ description: "cgroups – Linux control groups"
 <dt>1.</dt>
 <dd>We write the string <i>&quot;threaded&quot;</i> to the <i>cgroup.type</i> file of a cgroup <i>y/z</i> that currently has the type <i>domain</i>. This has the following effects:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>The type of the cgroup <i>y/z</i> becomes <i>threaded</i>.</dd>
 <dt>*</dt>
@@ -318,8 +317,7 @@ description: "cgroups – Linux control groups"
 <dt>1.</dt>
 <dd>In an existing cgroup, <i>z</i>, that currently has the type <i>domain</i>, we (1) enable one or more threaded controllers and (2) make a process a member of <i>z</i>. (These two steps can be done in either order.) This has the following consequences:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>The type of <i>z</i> becomes <i>domain threaded</i>.</dd>
 <dt>*</dt>
@@ -351,8 +349,7 @@ description: "cgroups – Linux control groups"
 <dt>*</dt>
 <dd>The effect of writing <i>&quot;threaded&quot;</i> depends on the current value in <i>cgroup.type</i>, as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><i>domain</i> or <i>domain threaded</i>: start the creation of a threaded subtree (whose root is the parent of this cgroup) via the first of the pathways described above;</dd>
 <dt>&bull;</dt>
@@ -410,15 +407,13 @@ description: "cgroups – Linux control groups"
 <dd>#subsys_name hierarchy num_cgroups enabled cpuset 4 1 1 cpu 8 1 1 cpuacct 8 1 1 blkio 6 1 1 memory 3 1 1 devices 10 84 1 freezer 7 1 1 net_cls 9 1 1 perf_event 5 1 1 net_prio 9 1 1 hugetlb 0 1 0 pids 2 1 1</dd>
 <dd>The fields in this file are, from left to right:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>The name of the controller.</dd>
 <dt>2.</dt>
 <dd>The unique ID of the cgroup hierarchy on which this controller is mounted. If multiple cgroups v1 controllers are bound to the same hierarchy, then each will show the same hierarchy ID in this field. The value in this field will be 0 if:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>a)</dt>
 <dd>the controller is not mounted on a cgroups v1 hierarchy;</dd>
 <dt>b)</dt>
@@ -439,8 +434,7 @@ description: "cgroups – Linux control groups"
 <dd>5:cpuacct,cpu,cpuset:/daemons</dd>
 <dd>The colon-separated fields are, from left to right:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>For cgroups version 1 hierarchies, this field contains a unique hierarchy ID number that can be matched to a hierarchy ID in <i>/proc/cgroups</i>. For the cgroups version 2 hierarchy, this field contains the value 0.</dd>
 <dt>2.</dt>
@@ -459,8 +453,7 @@ description: "cgroups – Linux control groups"
 <dd>$ <code>cat /sys/kernel/cgroup/features</code> nsdelegate memory_localevents</dd>
 <dd>The entries that can appear in this file are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>memory_localevents</i> (since Linux 5.2)</dt>
 <dd>The kernel supports the <i>memory_localevents</i> mount option.</dd>
 <dt><i>nsdelegate</i> (since Linux 4.15)</dt>

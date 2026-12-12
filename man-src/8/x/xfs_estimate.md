@@ -11,7 +11,7 @@ description: "xfs_estimate – estimate the space that an XFS filesystem will ta
 <h2>Synopsis</h2>
 <pre><code>xfs_estimate</code> [ <code>-h</code> ] [ <code>-b</code> blocksize ] [ <code>-i</code> logsize ]
  [ <code>-e</code> logsize ] [ <code>-v</code> ] directory ...
-<br>
+<br/>
 <code>xfs_estimate -V</code></pre>
 <h2>Description</h2>
 <p>For each <i>directory</i> argument, <i>xfs_estimate</i> estimates the space that directory would take if it were copied to an XFS filesystem. <i>xfs_estimate</i> does not cross mount points. The following definitions are used:</p>
@@ -24,7 +24,7 @@ description: "xfs_estimate – estimate the space that an XFS filesystem will ta
 <dt><code>-b</code> <i>blocksize</i></dt>
 <dd>Use <i>blocksize</i> instead of the default blocksize of 4096 bytes. The modifier <code>k</code> can be used after the number to indicate multiplication by 1024. For example, </dd>
 <dl>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>xfs_estimate -b 64k /</tt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>xfs_estimate -b 64k /</tt>
 </dd></dl>
 <dd>requests an estimate of the space required by the directory / on an XFS filesystem using a blocksize of 64K (65536) bytes.</dd>
 <dt><code>-v</code></dt>
@@ -35,7 +35,7 @@ description: "xfs_estimate – estimate the space that an XFS filesystem will ta
 <dd>Use <i>logsize</i> instead of the default log size of 1000 blocks. <code>-i</code> refers to an internal log, while <code>-e</code> refers to an external log. The modifiers <code>k</code> or <code>m</code> can be used after the number to indicate multiplication by 1024 or 1048576, respectively.</dd>
 <dd>For example, </dd>
 <dl>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>xfs_estimate -i 1m /</tt>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>xfs_estimate -i 1m /</tt>
 </dd></dl>
 <dd>requests an estimate of the space required by the directory / on an XFS filesystem using an internal log of 1 megabyte.</dd>
 <dt><code>-V</code></dt>

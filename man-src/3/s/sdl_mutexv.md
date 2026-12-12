@@ -4,6 +4,7 @@ name: "sdl_mutexv"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_mutexv/"
+description: "SDL_mutexV - Unlock a mutex"
 ---
 
 SDL_mutexV - Unlock a mutex

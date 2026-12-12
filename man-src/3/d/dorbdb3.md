@@ -111,22 +111,19 @@ DORBDB3 simultaneously bidiagonalizes the blocks of a tall and skinny
            = 0:  successful exit.
            &lt; 0:  if INFO = -i, the i-th argument had an illegal value.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> July 2012</dd></dl>
+<dd> July 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
   The upper-bidiagonal blocks B11, B21 are represented implicitly by
   angles THETA(1), ..., THETA(Q) and PHI(1), ..., PHI(Q-1). Every entry
@@ -136,11 +133,10 @@ DORBDB3 simultaneously bidiagonalizes the blocks of a tall and skinny
   See DORCSD2BY1 for details on generating P1, P2, and Q1 using DORGQR
   and DORGLQ.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>References: </code></p>
 <dl>
-<dt>
-</dt><dd> [1] Brian D. Sutton. Computing the complete CS decomposition. Numer. Algorithms, 50(1):33-65, 2009.</dd></dl>
+<dd> [1] Brian D. Sutton. Computing the complete CS decomposition. Numer. Algorithms, 50(1):33-65, 2009.</dd></dl>
 <p> Definition at line 201 of file dorbdb3.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

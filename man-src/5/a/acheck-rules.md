@@ -28,19 +28,15 @@ description: "set.rules – Rules set for acheck"
 <p> Mandatory fields:</p>
 <dl>
 <dt><i>type</i> type</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>until</i>, perform the list until the current line matches `<i>test</i>&#8216;</dt>
-<dd>
-</dd><dt><i>while</i>, perform the lint while the current line matches `<i>test</i>&#8216;</dt>
-<dd>
-</dd><dt><i>loop</i>, perform the list `<i>test</i>&#8216; times</dt>
-<dd></dd></dl>
+<dt><i>while</i>, perform the lint while the current line matches `<i>test</i>&#8216;</dt>
+<dt><i>loop</i>, perform the list `<i>test</i>&#8216; times</dt>
+</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>test</i> regex / number</dt>
 <dd>A regex for `<i>until</i>&#8216; and `<i>while</i>&#8216; lists. The number of times the list must be performed for `<i>loop</i>&#8216;, or `<i>0</i>&#8216; for infinite loop.</dd></dl>
 <p> Optional fields:</p>
@@ -52,33 +48,25 @@ description: "set.rules – Rules set for acheck"
 <p> Sub-rules:</p>
 <dl>
 <dt><i>list</i> [name]</dt>
-<dd>
-</dd><dt><i>rule</i> [name]</dt>
-<dd>
-</dd><dt><i>comment</i> [name]</dt>
+<dt><i>rule</i> [name]</dt>
+<dt><i>comment</i> [name]</dt>
 <dd>Followed by the name of the sub-rule or its definition for an anonymous sub-rule.</dd></dl>
 <h2>rule</h2>
 <p>A rule starts at a `<i>rule</i>&#8216; statement, and stops at the first `<i>end_rule</i>&#8216; or at the beginning of a comment or a list. </p>
 <p> Mandatory fields:</p>
 <dl>
 <dt><i>type</i> type</dt>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>fix</i>, rule provides fixes and hints thought a menu</dt>
-<dd>
-</dd><dt><i>autofix</i>, rule fixes the mistake with no interaction</dt>
-<dd>
-</dd><dt><i>warning</i>, rule issues a warning</dt>
-<dd>
-</dd><dt><i>error</i>, rule issues an error</dt>
-<dd>
-</dd><dt><i>nop</i>, special rule that do nothing, no other field is required</dt>
-<dd></dd></dl>
+<dt><i>autofix</i>, rule fixes the mistake with no interaction</dt>
+<dt><i>warning</i>, rule issues a warning</dt>
+<dt><i>error</i>, rule issues an error</dt>
+<dt><i>nop</i>, special rule that do nothing, no other field is required</dt>
+</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>regex</i> regex</dt>
 <dd>The regex to be match to found this error. Patterns can be captures and then used in the `<i>fix</i>&#8216; expression.</dd>
 <dt><i>fix</i> expr</dt>
@@ -96,10 +84,8 @@ description: "set.rules – Rules set for acheck"
 <p> Mandatory field:</p>
 <dl>
 <dt><i>pre</i> regex</dt>
-<dd>
-</dd><dt><i>in</i> regex&gt;</dt>
-<dd>
-</dd><dt><i>post</i> regex</dt>
+<dt><i>in</i> regex&gt;</dt>
+<dt><i>post</i> regex</dt>
 <dd>Try the regex before, in or after the match of the regex rule. At least one of these test must be provided. If all tests are successful, the rule won&#8217;t apply.</dd></dl>
 <p> Optional field:</p>
 <dl>
@@ -113,16 +99,14 @@ description: "set.rules – Rules set for acheck"
 <dt><i>skip</i> regex</dt>
 <dd>A regex matching the text of the comment. Do not use `<i>start</i>&#8216; and `<i>stop</i>&#8216; with this.</dd>
 <dt><i>start</i> regex</dt>
-<dd>
-</dd><dt><i>stop</i> regex</dt>
+<dt><i>stop</i> regex</dt>
 <dd>Regexs defining the beginning and the end of the comment, all the text between will be considered as comment. Do not use `<i>skip</i>&#8216; with this.</dd></dl>
 <p> Optional fields:</p>
 <dl>
 <dt><i>name</i> name</dt>
 <dd>Use this to give the comment a name.</dd>
 <dt><i>start_offset</i></dt>
-<dd>
-</dd><dt><i>stop_offset</i></dt>
+<dt><i>stop_offset</i></dt>
 <dd>Defines where the comment really starts or end. Values are `<i>s</i>&#8216; for the place the match starts, `<i>s+&lt;n&gt;</i>&#8216; for <i>n</i> characters after the match starts, `<i>e</i>&#8216; for the place the match ends, or `<i>e-&lt;n&gt;</i>&#8216; for <i>n</i> characters before the match ends. Defaults are `<i>s</i>&#8216; for `<i>start</i>&#8216; matches and `<i>e</i>&#8216; for `<i>stop</i>&#8216; matches.</dd></dl>
 <h2>See Also</h2>
 <p><i><a href="/docs/linux/man/1-acheck/">acheck</a></i>(1), <i><a href="/docs/linux/man/5-acheck/">acheck</a></i>(5)</p>

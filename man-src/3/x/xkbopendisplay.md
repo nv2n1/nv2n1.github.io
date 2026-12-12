@@ -11,12 +11,11 @@ description: "XkbOpenDisplay – Checks for a compatible version of the Xkb exte
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Display *XkbOpenDisplay</code> <code>(char *</code><i>display_name</i><code>,</code> <code>int *</code><i>event_rtrn</i><code>,</code> <code>int *</code><i>error_rtrn</i><code>,</code> <code>int *</code><i>major_in_out</i><code>,</code> <code>int *</code><i>minor_in_out</i><code>,</code> <code>int *</code><i>reason_rtrn</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>display_name</i></dt>
-<dd>
-</dd><dd>hardware display name, which determines the display and communications domain to be used</dd>
+<dd>hardware display name, which determines the display and communications domain to be used</dd>
 <dt><i>event_rtrn</i></dt>
 <dd>backfilled with the extension base event code</dd>
 <dt><i>error_rtrn</i></dt>

@@ -5,6 +5,7 @@ name: "tgatoppm"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tgatoppm/"
+description: "tgatoppm – convert TrueVision Targa file into a portable pixmap"
 ---
 
 <p> tgatoppm &#8211; convert TrueVision Targa file into a portable pixmap  </p>

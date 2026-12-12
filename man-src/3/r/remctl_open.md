@@ -4,6 +4,7 @@ name: "remctl_open"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-remctl_open/"
+description: "remctl_open - Connect to a remote remctl server"
 ---
 
 remctl_open - Connect to a remote remctl server

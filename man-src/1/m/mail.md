@@ -10,90 +10,87 @@ description: "mail.mailutils – process mail messages"
 
 <p> mail.mailutils &#8211; process mail messages </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mail.mailutils</code> [<i>,OPTION/</i>&#8230;] [<i>,address/</i>&#8230;]<br/>
- <code>mail.mailutils</code> [<i>,OPTION/</i>&#8230;] [<i>,OPTION/</i>&#8230;] [<i>,file/</i>]<br/>
- <code>mail.mailutils</code> [<i>,OPTION/</i>&#8230;] <i>,&#8211;file /</i>[<i>,OPTION/</i>&#8230;] [<i>,file/</i>]<br/>
- <code>mail.mailutils</code> [<i>,OPTION/</i>&#8230;] <i>,&#8211;file=file /</i>[<i>,OPTION/</i>&#8230;]</p>
+<p> <code>mail.mailutils</code> [<i>OPTION</i>&#8230;] [<i>address</i>&#8230;]<br/>
+ <code>mail.mailutils</code> [<i>OPTION</i>&#8230;] [<i>OPTION</i>&#8230;] [<i>file</i>]<br/>
+ <code>mail.mailutils</code> [<i>OPTION</i>&#8230;] <i>&#8211;file </i>[<i>OPTION</i>&#8230;] [<i>file</i>]<br/>
+ <code>mail.mailutils</code> [<i>OPTION</i>&#8230;] <i>&#8211;file=file </i>[<i>OPTION</i>&#8230;]</p>
 <h2>DESCRIPTION</h2>
-<p> GNU mail <code>&#8212;</code> process mail messages. If <code>-f</code> or <code>&#8211;file</code> is given, mail operates on the mailbox named by the first argument, or the user&#8217;s mbox, if no argument given.</p>
+<p> GNU mail <code>&#8212;</code> process mail messages. If <code>-f</code> or <code>--file</code> is given, mail operates on the mailbox named by the first argument, or the user&#8217;s mbox, if no argument given.</p>
 <dl>
-<dt><code>-A</code>, <code>&#8211;attach</code>=<i>,FILE/</i></dt>
+<dt><code>-A</code>, <code>--attach</code>=<i>FILE</i></dt>
 <dd> attach FILE</dd>
-<dt> <code>-a</code>, <code>&#8211;append</code>=<i>,HEADER/</i>: VALUE append given header to the message being sent</dt>
-<dt><code>&#8211;[no-]alternative</code></dt>
-<dd>
-</dd><dd>force multipart/alternative content type</dd>
-<dt><code>&#8211;attach-fd</code>=<i>,FD/</i></dt>
+<dt> <code>-a</code>, <code>--append</code>=<i>HEADER</i>: VALUE append given header to the message being sent</dt>
+<dt><code>--[no-]alternative</code></dt>
+<dd>force multipart/alternative content type</dd>
+<dt><code>--attach-fd</code>=<i>FD</i></dt>
 <dd> attach from file descriptor FD</dd>
-<dt><code>&#8211;content-filename</code>=<i>,NAME/</i></dt>
-<dd> set the Content-Disposition filename parameter for the next <code>&#8211;attach</code> option</dd>
-<dt><code>&#8211;content-name</code>=<i>,NAME/</i></dt>
-<dd> set the Content-Type name parameter for the next <code>&#8211;attach</code> option</dd>
-<dt><code>&#8211;content-type</code>=<i>,TYPE/</i></dt>
-<dd> set content type for subsequent <code>&#8211;attach</code> options</dd>
-<dt><code>-E</code>, <code>&#8211;exec</code>=<i>,COMMAND/</i></dt>
+<dt><code>--content-filename</code>=<i>NAME</i></dt>
+<dd> set the Content-Disposition filename parameter for the next <code>--attach</code> option</dd>
+<dt><code>--content-name</code>=<i>NAME</i></dt>
+<dd> set the Content-Type name parameter for the next <code>--attach</code> option</dd>
+<dt><code>--content-type</code>=<i>TYPE</i></dt>
+<dd> set content type for subsequent <code>--attach</code> options</dd>
+<dt><code>-E</code>, <code>--exec</code>=<i>COMMAND</i></dt>
 <dd> execute COMMAND</dd>
-<dt><code>-e</code>, <code>&#8211;exist</code></dt>
+<dt><code>-e</code>, <code>--exist</code></dt>
 <dd> return true if mail exists</dd>
-<dt><code>&#8211;encoding</code>=<i>,NAME/</i></dt>
-<dd> set encoding for subsequent <code>&#8211;attach</code> options</dd>
-<dt><code>-F</code>, <code>&#8211;byname</code></dt>
+<dt><code>--encoding</code>=<i>NAME</i></dt>
+<dd> set encoding for subsequent <code>--attach</code> options</dd>
+<dt><code>-F</code>, <code>--byname</code></dt>
 <dd> save messages according to sender</dd>
-<dt><code>-H</code>, <code>&#8211;headers</code></dt>
+<dt><code>-H</code>, <code>--headers</code></dt>
 <dd> write a header summary and exit</dd>
-<dt><code>-i</code>, <code>&#8211;ignore</code></dt>
+<dt><code>-i</code>, <code>--ignore</code></dt>
 <dd> ignore interrupts</dd>
-<dt><code>-M</code>, <code>&#8211;[no-]mime</code></dt>
+<dt><code>-M</code>, <code>--[no-]mime</code></dt>
 <dd> compose MIME messages</dd>
-<dt><code>-N</code>, <code>&#8211;nosum</code></dt>
+<dt><code>-N</code>, <code>--nosum</code></dt>
 <dd> do not display initial header summary</dd>
-<dt><code>-n</code>, <code>&#8211;norc</code></dt>
+<dt><code>-n</code>, <code>--norc</code></dt>
 <dd> do not read the system mailrc file</dd>
-<dt><code>-p</code>, <code>&#8211;print</code>, <code>&#8211;read</code></dt>
+<dt><code>-p</code>, <code>--print</code>, <code>--read</code></dt>
 <dd> print all mail to standard output</dd>
-<dt><code>-q</code>, <code>&#8211;quit</code></dt>
+<dt><code>-q</code>, <code>--quit</code></dt>
 <dd> cause interrupts to terminate program</dd>
-<dt><code>-r</code>, <code>&#8211;return-address</code>=<i>,ADDRESS/</i></dt>
+<dt><code>-r</code>, <code>--return-address</code>=<i>ADDRESS</i></dt>
 <dd> use address as the return address when sending mail</dd>
-<dt><code>-s</code>, <code>&#8211;subject</code>=<i>,SUBJ/</i></dt>
+<dt><code>-s</code>, <code>--subject</code>=<i>SUBJ</i></dt>
 <dd> send a message with the given SUBJECT</dd>
-<dt><code>&#8211;[no-]skip-empty-attachments</code></dt>
+<dt><code>--[no-]skip-empty-attachments</code></dt>
 <dd> skip attachments with empty body</dd>
-<dt><code>-t</code>, <code>&#8211;to</code></dt>
+<dt><code>-t</code>, <code>--to</code></dt>
 <dd> read recipients from the message header</dd>
-<dt><code>-u</code>, <code>&#8211;user</code>=<i>,USER/</i></dt>
+<dt><code>-u</code>, <code>--user</code>=<i>USER</i></dt>
 <dd> operate on USER&#8217;s mailbox</dd>
-<dt>
-</dt><dd> Global debugging settings</dd>
-<dt><code>&#8211;debug-level</code>=<i>,LEVEL/</i></dt>
+<dd> Global debugging settings</dd>
+<dt><code>--debug-level</code>=<i>LEVEL</i></dt>
 <dd> set Mailutils debugging level</dd>
-<dt> <code>&#8211;[no-]debug-line-info</code> show source info with debugging messages</dt>
+<dt> <code>--[no-]debug-line-info</code> show source info with debugging messages</dt>
 <dd>Configuration handling</dd>
-<dt><code>&#8211;config-file</code>=<i>,FILE/</i></dt>
-<dd> load this configuration file; implies <code>&#8211;no-config</code></dd>
-<dt><code>&#8211;config-lint</code></dt>
+<dt><code>--config-file</code>=<i>FILE</i></dt>
+<dd> load this configuration file; implies <code>--no-config</code></dd>
+<dt><code>--config-lint</code></dt>
 <dd> check configuration file syntax and exit</dd>
-<dt><code>&#8211;config-verbose</code></dt>
+<dt><code>--config-verbose</code></dt>
 <dd> verbosely log parsing of the configuration files</dd>
-<dt><code>&#8211;no-config</code></dt>
+<dt><code>--no-config</code></dt>
 <dd> do not load site and user configuration files</dd>
-<dt><code>&#8211;no-site-config</code></dt>
+<dt><code>--no-site-config</code></dt>
 <dd> do not load site-wide configuration file</dd>
-<dt><code>&#8211;no-user-config</code></dt>
+<dt><code>--no-user-config</code></dt>
 <dd> do not load user configuration file</dd>
-<dt><code>&#8211;set</code>=<i>,PARAM=VALUE/</i></dt>
+<dt><code>--set</code>=<i>PARAM=VALUE</i></dt>
 <dd> set configuration parameter</dd>
-<dt>
-</dt><dd> Informational options</dd>
-<dt><code>&#8211;config-help</code></dt>
+<dd> Informational options</dd>
+<dt><code>--config-help</code></dt>
 <dd> show configuration file summary</dd>
-<dt><code>&#8211;show-config-options</code></dt>
+<dt><code>--show-config-options</code></dt>
 <dd> show compilation options</dd>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd> give this help list</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> give a short usage message</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> print program version</dd></dl>
 <p> Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options.</p>
 <h2>REPORTING BUGS</h2>
@@ -106,8 +103,7 @@ description: "mail.mailutils – process mail messages"
 <h2>SEE ALSO</h2>
 <p> The complete GNU mailutils documentation is maintained as a Texinfo manual. If the <code>mailutils-doc</code> package is installed, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info mailutils</code></dd></dl>
+<dd> <code>info mailutils</code></dd></dl>
 <p> should give you access to the complete manual.<br/>
  You can also find this manual online in the GNU mailutils webpage:<br/>
  <a rel="nofollow" href="https://www.gnu.org/software/mailutils/manual/index.html.">https://www.gnu.org/software/mailutils/manual/index.html.</a><br/>

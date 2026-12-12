@@ -12,19 +12,15 @@ description: "grub-syslinux2cfg — Transform a syslinux config file into a GRUB
 <h2>SYNOPSIS</h2>
 <p> <code>grub-syslinux2cfg</code> [-c | &#8211;cwd=DIR<i>] [-r | &#8211;root=DIR</i>] [-v | &#8211;verbose]</p>
 <dl>
-<dt>
-</dt><dd> [-t | &#8211;target-root=<i>DIR</i>] [-T | &#8211;target-cwd=<i>DIR</i>]</dd></dl>
+<dd> [-t | &#8211;target-root=<i>DIR</i>] [-T | &#8211;target-cwd=<i>DIR</i>]</dd></dl>
 <dl>
-<dt>
-</dt><dd> [-o | &#8211;output=<i>FILE</i>] [[-i | &#8211;isolinux] |</dd></dl>
+<dd> [-o | &#8211;output=<i>FILE</i>] [[-i | &#8211;isolinux] |</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>[-s | &#8211;syslinux]&nbsp;<wbr>|</dd></dl>
+<dd>
+&nbsp;[-s | &#8211;syslinux]&nbsp;|</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>[-p | &#8211;pxelinux]]&nbsp;<wbr><i>FILE</i> </dd>
+<dd>
+&nbsp;[-p | &#8211;pxelinux]]&nbsp;<i>FILE</i> </dd>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>grub-syslinux2cfg</code> builds a GRUB configuration file out of an existing syslinux configuration file. </p>

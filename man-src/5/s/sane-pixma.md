@@ -140,8 +140,7 @@ description: "sane-pixma – SANE backend for Canon Multi-Function Printers and 
 </dl>
 <p> If so desired networking can be disabled as follows:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>If the first non-commented line contains <code>networking=no</code> all networking will be disabled. This will cause all further statements in the configuration file to be ignored.</dd>
 <dt>&#8211;</dt>

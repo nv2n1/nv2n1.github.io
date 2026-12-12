@@ -5,6 +5,7 @@ name: "modemtest"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-modemtest/"
+description: "modemtest - Tool to examining your modem through Perl's Device::SerialPort"
 ---
 
 modemtest - Tool to examining your modem through Perl's Device::SerialPort 

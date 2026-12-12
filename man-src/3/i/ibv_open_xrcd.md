@@ -42,5 +42,4 @@ struct ibv_xrcd_init_attr {
 <h2>AUTHORS</h2>
 <dl>
 <dt>Sean Hefty &lt;sean.hefty [at] intel.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

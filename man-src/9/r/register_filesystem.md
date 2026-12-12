@@ -4,6 +4,7 @@ name: "register_filesystem"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-register_filesystem/"
+description: "register_filesystem - register a new filesystem"
 ---
 
 register_filesystem - register a new filesystem
@@ -15,7 +16,7 @@ register_filesystem - register a new filesystem
 <h2>Arguments</h2>
 
 <i>fs</i>
-<dl><dd></dd><dd>the file system structure</dd></dl>
+<dl><dd>the file system structure</dd></dl>
 
 <h2>Description</h2>
 

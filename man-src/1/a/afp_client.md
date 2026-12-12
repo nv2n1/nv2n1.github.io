@@ -31,20 +31,19 @@ description: "afp_client- Mount, unmount and control Apple Filing Protocol (AFP)
 <dd> Resumes all suspended server connections. Currently unsupported. Enable or disable the <code>promiscuous</code> mode of the interface. If selected, all packets on the network will be received by the interface.</dd></dl>
 <h2>MOUNT FLAGS</h2>
 <dl>
-<dt><code>-u, &#8211;user &lt;username&gt;</code></dt>
+<dt><code>-u, --user &lt;username&gt;</code></dt>
 <dd> Log in using &lt;username&gt;</dd>
-<dt><code>-p, &#8211;pass &lt;password&gt;</code></dt>
+<dt><code>-p, --pass &lt;password&gt;</code></dt>
 <dd> If you specify a &#8216;-&#8216; as the password, you will be prompted for it. This allows you to use a password without having to expose it on the command line.</dd>
-<dt><code>-o, &#8211;port &lt;portnum&gt;</code></dt>
+<dt><code>-o, --port &lt;portnum&gt;</code></dt>
 <dd> Use TCP portnum instead of the default, 548.</dd>
-<dt><code>-V, &#8211;volumepassword &lt;volumepassword&gt;</code></dt>
+<dt><code>-V, --volumepassword &lt;volumepassword&gt;</code></dt>
 <dd> Use this if the volume you&#8217;re accessing uses a volume password (a very weak form of protection as it is transferred as clear text). If you specify a &#8216;-&#8216; as the password, you will be prompted for it. This allows you to use a password without having to expose it on the command line. </dd>
 <p> If you specify a &#8216;-&#8216; as the password, you will be prompted for it. This allows you to use a password without having to expose it on the command line.</p>
-<dt><code>-v, &#8211;version &lt;afp version&gt;</code></dt>
-<dd> Specify the AFP version that will be used for a mount. For AFP 2.2, use &#8217;22&#8217;, for 3.2, use &#8217;32&#8217;, etc. By default afpfs-ng will choose the highest AFP version shared between the client and server. afpfs-ng supports AFP 2.0 up to 3.2. <code>-a, &#8211;uam &lt;uam&gt;</code> Set the authentication method, to one of:</dd>
+<dt><code>-v, --version &lt;afp version&gt;</code></dt>
+<dd> Specify the AFP version that will be used for a mount. For AFP 2.2, use &#8217;22&#8217;, for 3.2, use &#8217;32&#8217;, etc. By default afpfs-ng will choose the highest AFP version shared between the client and server. afpfs-ng supports AFP 2.0 up to 3.2. <code>-a, --uam &lt;uam&gt;</code> Set the authentication method, to one of:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <i>No User Authent</i> </p>
 <p> <i>Cleartxt Passwrd</i> </p>
 <p> <i>Randnum Exchange</i> </p>
@@ -53,15 +52,14 @@ description: "afp_client- Mount, unmount and control Apple Filing Protocol (AFP)
 <p> <i>Client Krb v2</i> </p>
 <p> <i>DHX2</i></dd></dl>
 <p> If you do not specify a UAM, the most secure one common to both the server and client (afpfs-ng) will be chosen.</p>
-<dt><code>-m, &#8211;map &lt;uam&gt;</code></dt>
+<dt><code>-m, --map &lt;uam&gt;</code></dt>
 <dd> Set the method used to map local to server UID and GIDs. Posible values are:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <i>Common user directory</i> This should be used in an environment where the UID and GID of the client and server are expected to match perfectly. An example of this is where there is an NIS or open directory server. </p>
 <p> <i>Login ids</i> Use this when you want all files to appear to be owned by the uid and gid of the userid that you used for your authentication information.</p>
 </dd><dl>
-<dt></dt></dl>
+</dl>
 </dl>
 </dl>
 <h2>HISTORY</h2>

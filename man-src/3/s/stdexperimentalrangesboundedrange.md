@@ -4,6 +4,7 @@ name: "stdexperimentalrangesboundedrange"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesboundedrange/"
+description: "std::experimental::ranges::BoundedRange - std::experimental::ranges::BoundedRange"
 ---
 
 std::experimental::ranges::BoundedRange - std::experimental::ranges::BoundedRange

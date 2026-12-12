@@ -852,7 +852,7 @@ description: "perl5101delta – what is new for perl v5.10.1"
 <p> Two flag bits are currently supported. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&quot;SVf_UTF8&quot;</dt>
 <dd> <p> This will call <code>&quot;SvUTF8_on()&quot;</code> for you. (Note that this does not convert an sequence of ISO 8859-1 characters to UTF-8). A wrapper, <code>&quot;newSVpvn_utf8()&quot;</code> is available for this. </p>

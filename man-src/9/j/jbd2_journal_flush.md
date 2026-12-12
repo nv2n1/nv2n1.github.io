@@ -13,8 +13,7 @@ description: "jbd2_journal_flush – Flush journal"
 <h2>Arguments</h2>
 <p><i>journal</i></p>
 <dl>
-<dd>
-</dd><dd>Journal to act on.</dd></dl>
+<dd>Journal to act on.</dd></dl>
 <h2>Description</h2>
 <p>Flush all data for a given journal to disk and empty the journal. Filesystems can use this when remounting readonly to ensure that recovery does not need to happen on remount.</p>
 <h2>Authors</h2>

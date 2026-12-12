@@ -15,5 +15,5 @@ Compare *this with other for identity &#8211; memory allocated using a synchroni
 <p>this == dynamic_cast&lt;const synchronized_pool_resource*&gt;(&amp;other) </p>
 <h2>See also</h2>
 <p>do_is_equal compare for equality with another memory_resource<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::experimental::pmr::memory_resource)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::experimental::pmr::memory_resource)</i><br/>
 <code>[virtual]</code> </p>

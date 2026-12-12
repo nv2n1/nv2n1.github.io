@@ -4,6 +4,7 @@ name: "grass-sqlite"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-grass-sqlite/"
+description: "grass-sqlite(1) Linux manual page"
 ---
 
 <h2>Creating a SQLite database</h2>

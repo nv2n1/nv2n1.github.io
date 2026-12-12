@@ -13,8 +13,7 @@ description: "usb_register_driver – register a USB interface driver"
 <h2>Arguments</h2>
 <p><i>new_driver</i></p>
 <dl>
-<dd>
-</dd><dd>USB operations for the interface driver</dd></dl>
+<dd>USB operations for the interface driver</dd></dl>
 <p> <i>owner</i></p>
 <dl>
 <dd>module owner of this driver.</dd></dl>

@@ -27,17 +27,17 @@ description: "fedfs-lookup-replication – send a FEDFS_LOOKUP_REPLICATION ADMIN
 <dd>The remote server performs a fresh replication lookup, and the results are returned. This includes an UUID, the name and port of an NSDB, and a list of fileset locations matching the UUID in the replication marker.</dd></dl>
 <h2>Options</h2>
 <dl>
-<dt><code>-d, &#8211;debug</dt>
+<dt><code>-d, --debug</dt>
 <dd>Enables debugging messages during operation.</dd>
-<dt>-?, &#8211;help</dt>
+<dt>-?, --help</dt>
 <dd>Displays <a href="/docs/linux/man/8-fedfs-lookup-replication/">fedfs-lookup-replication</a></code>(8) version information and a usage message on <i>stderr</i>.</dd>
-<dt><code>-h, &#8211;hostname=</code><i>hostname</i></dt>
+<dt><code>-h, --hostname=</code><i>hostname</i></dt>
 <dd>Specifies the hostname of a remote FedFS ADMIN service. If this option is not specified, the default value is <code>localhost</code>.</dd>
-<dt><code>-n, &#8211;nettype=</code><i>nettype</i></dt>
+<dt><code>-n, --nettype=</code><i>nettype</i></dt>
 <dd>Specifies the transport to use when contacting the remote FedFS ADMIN service. Typically the <i>nettype</i> is one of <code>tcp</code> or <code>udp</code>. If this option is not specified, the default value is <code>netpath</code>. See <code>rpc</code>(3t) for details.</dd>
-<dt><code>-t, &#8211;resolvetype=</code><i>type</i></dt>
+<dt><code>-t, --resolvetype=</code><i>type</i></dt>
 <dd>Specifies the desired type of resolution. Valid values for <i>type</i> are <code>0</code>, <code>none</code>, <code>fedfs_resolve_none</code>, <code>1</code>, <code>cache</code>, <code>fedfs_resolve_cache</code>, <code>2</code>, <code>nsdb</code>, or <code>fedfs_resolve_nsdb</code>. The value is not case-sensitive. If this option is not specified, the default value is <code>none</code>.</dd>
-<dt><code>-s, &#8211;security=</code><i>flavor</i></dt>
+<dt><code>-s, --security=</code><i>flavor</i></dt>
 <dd>Specifies the security flavor to use when contacting the remote FedFS ADMIN service. Valid flavors are <code>sys</code>, <code>unix</code>, <code>krb5</code>, <code>krb5i</code>, and <code>krb5p</code>. If this option is not specified, the <code>unix</code> flavor is used. See the <code>SECURITY</code> section of this man page for details.</dd></dl>
 <h2>Examples</h2>
 <p>Suppose you are the FedFS administrator of the <i>example.net</i> FedFS domain and that your domain&#8217;s NSDB hostname is <i>nsdb.example.net</i>. You have created a FedFS replication on file server <i>fs.example.net</i>. To see how the replication appears on the remote server, use:</p>
@@ -54,7 +54,7 @@ description: "fedfs-lookup-replication – send a FEDFS_LOOKUP_REPLICATION ADMIN
 </dl>
 <p> In this example, the replication marker exists on the file server, but the domain&#8217;s NSDB has not yet been updated to contain a list of fileset locations for the UUID contained in the replication marker. The file server is therefore not able to resolve the replication.</p>
 <h2>Security</h2>
-<p>By default, or if the <code>sys</code> and <code>unix</code> flavors are specified with the <code>&#8211;security=</code><i>flavor</i> option, the <code><a href="/docs/linux/man/8-fedfs-create-junction/">fedfs-create-junction</a></code>(8) command uses AUTH_SYS security for the Remote Procedure Call. AUTH_SYS has known weaknesses and should be avoided on untrusted networks. </p>
+<p>By default, or if the <code>sys</code> and <code>unix</code> flavors are specified with the <code>--security=</code><i>flavor</i> option, the <code><a href="/docs/linux/man/8-fedfs-create-junction/">fedfs-create-junction</a></code>(8) command uses AUTH_SYS security for the Remote Procedure Call. AUTH_SYS has known weaknesses and should be avoided on untrusted networks. </p>
 <p> The RPC client uses the Kerberos v5 GSS mechanism if a Kerberos security flavor is specified. When specifying a Kerberos security flavor, the user must first obtain a valid Kerberos ticket using <code><a href="/docs/linux/man/1-kinit/">kinit</a></code>(1) before running <code><a href="/docs/linux/man/8-fedfs-create-junction/">fedfs-create-junction</a></code>(8). </p>
 <p> The AUTH_NONE security flavor is no longer supported by this implementation.</p>
 <h2>See Also</h2>

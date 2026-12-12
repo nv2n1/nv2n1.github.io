@@ -4,6 +4,7 @@ name: "stdexperimentalsource_locationcurrent"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalsource_locationcurrent/"
+description: "std::experimental::source_location::current - std::experimental::source_location::current"
 ---
 
 std::experimental::source_location::current - std::experimental::source_location::current
@@ -30,5 +31,5 @@ When current() is used in a default argument, the return value will correspond t
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a new source_location with implementation-defined values 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a new source_location with implementation-defined values 
 constructor <i>(public member function)</i> 

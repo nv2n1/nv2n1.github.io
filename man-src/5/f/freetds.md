@@ -60,8 +60,7 @@ description: "freetds.conf – configuration file for FreeTDS"
 <dt><code>Default:</code></dt>
 <dd>no</dd></dl>
 <dt><code>encryption</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>off</i></dt>
 <dd>disables encryption (default)</dd>
 <dt><i>request</i></dt>
@@ -123,29 +122,18 @@ description: "freetds.conf – configuration file for FreeTDS"
 <p>The log&#8217;s granularity can be controlled with the <i>debug flags</i> property.</p>
 <dl>
 <dt><code>Value Ta </code><code>Meaning</code></dt>
-<dd>
-</dd><dt><code>&nbsp;<wbr>&nbsp;<wbr>0x02<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>severe error</code></dt>
-<dd>
-</dd><dt><code>&nbsp;<wbr>&nbsp;<wbr>0x04<tt>&nbsp;<wbr>&nbsp;<wbr></tt>error</code></dt>
-<dd>
-</dd><dt><code>&nbsp;<wbr>&nbsp;<wbr>0x08<tt>&nbsp;<wbr></tt>warning</code></dt>
-<dd>
-</dd><dt><code>&nbsp;<wbr>&nbsp;<wbr>0x10<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>network</code></dt>
-<dd>
-</dd><dt><code>&nbsp;<wbr>&nbsp;<wbr>0x20information level 1</code></dt>
-<dd>
-</dd><dt><code>&nbsp;<wbr>&nbsp;<wbr>0x40information level 2</code></dt>
-<dd>
-</dd><dt><code>&nbsp;<wbr>&nbsp;<wbr>0x80function trace and info</code></dt>
-<dd>
-</dd><dt><code>0x1000show pid</code></dt>
-<dd>
-</dd><dt><code>0x2000show time</code></dt>
-<dd>
-</dd><dt><code>0x4000show source level info (source file and line)</code></dt>
-<dd>
-</dd><dt><code>0x8000thread id (not implemented).</code></dt>
-<dd></dd></dl>
+<dt><code>&nbsp;&nbsp;0x02<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>severe error</code></dt>
+<dt><code>&nbsp;&nbsp;0x04<tt>&nbsp;&nbsp;</tt>error</code></dt>
+<dt><code>&nbsp;&nbsp;0x08<tt>&nbsp;</tt>warning</code></dt>
+<dt><code>&nbsp;&nbsp;0x10<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>network</code></dt>
+<dt><code>&nbsp;&nbsp;0x20information level 1</code></dt>
+<dt><code>&nbsp;&nbsp;0x40information level 2</code></dt>
+<dt><code>&nbsp;&nbsp;0x80function trace and info</code></dt>
+<dt><code>0x1000show pid</code></dt>
+<dt><code>0x2000show time</code></dt>
+<dt><code>0x4000show source level info (source file and line)</code></dt>
+<dt><code>0x8000thread id (not implemented).</code></dt>
+</dl>
 <h2>Names And Locations</h2>
 <p>The file is normally named<br/>
  /etc/freetds.conf or ${HOME}/.freetds.conf That name can be overridden with the FREETDSCONF environment variable. </p>

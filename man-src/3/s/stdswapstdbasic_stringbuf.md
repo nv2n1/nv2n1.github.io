@@ -4,6 +4,7 @@ name: "stdswapstdbasic_stringbuf"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdswapstdbasic_stringbuf/"
+description: "std::swap(std::basic_stringbuf) - std::swap(std::basic_stringbuf)"
 ---
 
 std::swap(std::basic_stringbuf) - std::swap(std::basic_stringbuf)
@@ -31,7 +32,7 @@ lhs, rhs - std::basic_stringbuf objects whose states to swap
 <h2>See also</h2>
 
 swap swaps two basic_stringbuf objects 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i> 
 <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps the values of two objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps the values of two objects 
 swap <i>(function template)</i> 

@@ -10,27 +10,27 @@ description: "privoxy – Privacy Enhancing Proxy"
 
 <p> privoxy &#8211; Privacy Enhancing Proxy</p>
 <h2>SYNOPSIS</h2>
-<p> <code>privoxy</code> [<code>&#8211;chroot</code> ] [<code>&#8211;config-test</code> ] [<code>&#8211;help</code> ] [<code>&#8211;no-daemon</code> ] [<code>&#8211;pidfile </code><i>pidfile</i> ] [<code>&#8211;pre-chroot-nslookup </code><i>hostname</i> ] [<code>&#8211;user </code><i>user[.group]</i> ] [<code>&#8211;version</code> ] [<i>configfile</i> ] </p>
+<p> <code>privoxy</code> [<code>--chroot</code> ] [<code>--config-test</code> ] [<code>--help</code> ] [<code>--no-daemon</code> ] [<code>--pidfile </code><i>pidfile</i> ] [<code>--pre-chroot-nslookup </code><i>hostname</i> ] [<code>--user </code><i>user[.group]</i> ] [<code>--version</code> ] [<i>configfile</i> ] </p>
 <h2>OPTIONS</h2>
 <p> <code>Privoxy</code> may be invoked with the following command line options:</p>
 <dl>
-<dt><code>&#8211;chroot</code></dt>
+<dt><code>--chroot</code></dt>
 <dd> Before changing to the user ID given in the &#8211;user option, chroot to that user&#8217;s home directory, i.e. make the kernel pretend to the <code>Privoxy</code> process that the directory tree starts there. If set up carefully, this can limit the impact of possible vulnerabilities in <code>Privoxy</code> to the files contained in that hierarchy.</dd>
-<dt><code>&#8211;config-test</code></dt>
+<dt><code>--config-test</code></dt>
 <dd> Exit after loading the configuration files before binding to the listen address. The exit code signals whether or not the configuration files have been successfully loaded. </dd>
 <p> If the exit code is 1, at least one of the configuration files is invalid, if it is 0, all the configuration files have been successfully loaded (but may still contain errors that can currently only be detected at run time). </p>
 <p> This option doesn&#8217;t affect the log setting, combination with &quot;&#8211;no-daemon&quot; is recommended if a configured log file shouldn&#8217;t be used.</p>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print brief usage info and exit.</dd>
-<dt><code>&#8211;no-daemon</code></dt>
+<dt><code>--no-daemon</code></dt>
 <dd> Don&#8217;t become a daemon, i.e. don&#8217;t fork and become process group leader, don&#8217;t detach from controlling tty, and do all logging there.</dd>
-<dt><code>&#8211;pidfile </code><i>pidfile</i></dt>
-<dd> On startup, write the process ID to <i>pidfile</i>. Delete the <i>pidfile</i> on exit. Failure to create or delete the <i>pidfile</i> is non-fatal. If no <code>&#8211;pidfile</code> option is given, no PID file will be used.</dd>
-<dt><code>&#8211;pre-chroot-nslookup </code><i>hostname</i></dt>
+<dt><code>--pidfile </code><i>pidfile</i></dt>
+<dd> On startup, write the process ID to <i>pidfile</i>. Delete the <i>pidfile</i> on exit. Failure to create or delete the <i>pidfile</i> is non-fatal. If no <code>--pidfile</code> option is given, no PID file will be used.</dd>
+<dt><code>--pre-chroot-nslookup </code><i>hostname</i></dt>
 <dd> Initialize the resolver library using <i>hostname</i> before chroot&#8217;ing. On some systems this reduces the number of files that must be copied into the chroot tree.</dd>
-<dt><code>&#8211;user </code><i>user[.group]</i></dt>
+<dt><code>--user </code><i>user[.group]</i></dt>
 <dd> After (optionally) writing the PID file, assume the user ID of <i>user</i> and the GID of <i>group</i>, or, if the optional <i>group</i> was not given, the default group of <i>user</i>. Exit if the privileges are not sufficient to do so.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version info and exit.</dd></dl>
 <p> If the <i>configfile</i> is not specified on the command line, <code>Privoxy</code> will look for a file named <i>config</i> in the current directory. If no <i>configfile</i> is found, <code>Privoxy</code> will fail to start.</p>
 <h2>DESCRIPTION</h2>

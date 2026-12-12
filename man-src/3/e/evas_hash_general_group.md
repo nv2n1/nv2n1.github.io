@@ -39,7 +39,7 @@ description: "Hash General Functions – Miscellaneous functions that operate on
  {
  printf('My Data inserted and successfully found.);
  }</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>EAPI void evas_hash_foreach (const <code>Evas_Hash</code> * hash, Evas_Bool(*)(const <code>Evas_Hash</code> *hash, const char *key, void *data, void *fdata) func, const void * fdata)</h3>
 <p>Call a function on every member stored in the hash table. </p>
 <p> <code>Parameters:</code></p>
@@ -62,7 +62,7 @@ description: "Hash General Functions – Miscellaneous functions that operate on
  evas_hash_foreach(hash, hash_fn, hash_fn_data);
  free(hash_fn_data);
  }</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References evas_hash_size().</p>
 <h3>EAPI void evas_hash_free (<code>Evas_Hash</code> * hash)</h3>
 <p>Free an entire hash table. </p>
@@ -77,7 +77,7 @@ description: "Hash General Functions – Miscellaneous functions that operate on
 <pre> extern Evas_Hash *hash;
  evas_hash_free(hash);
  hash = NULL;</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References evas_hash_size(). </p>
 <p> Referenced by evas_free().</p>
 <h3>EAPI int evas_hash_size (const <code>Evas_Hash</code> * hash)</h3>

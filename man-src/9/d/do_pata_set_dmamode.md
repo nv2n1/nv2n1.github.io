@@ -13,8 +13,7 @@ description: "do_pata_set_dmamode – Initialize host controller PATA PIO timing
 <h2>Arguments</h2>
 <p><i>ap</i></p>
 <dl>
-<dd>
-</dd><dd>Port whose timings we are configuring</dd></dl>
+<dd>Port whose timings we are configuring</dd></dl>
 <p> <i>adev</i></p>
 <dl>
 <dd>Drive in question</dd></dl>

@@ -4,6 +4,7 @@ name: "ncl_conrec_family"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_conrec_family/"
+description: "Conrec_family - is a set of two dimensional contour mapping routines. There are options for generating standard contours, smoothing contour lines, labeling..."
 ---
 
 Conrec_family - is a set of two dimensional contour mapping routines. There are options for generating standard contours, smoothing contour lines, labeling the contours, and removing crowded lines. 

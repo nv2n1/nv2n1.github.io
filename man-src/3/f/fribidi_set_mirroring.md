@@ -5,6 +5,7 @@ name: "fribidi_set_mirroring"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fribidi_set_mirroring/"
+description: "fribidi_set_mirroring - set mirroring on or off"
 ---
 
 fribidi_set_mirroring - set mirroring on or off 

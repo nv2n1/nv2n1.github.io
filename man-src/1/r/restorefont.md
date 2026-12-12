@@ -16,11 +16,10 @@ description: "restorefont – save or restore the SVGA font for textmode."
 <h2>FILE FORMAT</h2>
 <p> The VGA font file <i>filename</i> has the following format: </p>
 <dl>
-<dt>
-</dt><dd> <code>Offset:</code><br/>
- <code> 0 &#8211; 31 </code>Character 0<br/>
+<dd> <code>Offset:</code><br/>
+ <code> 0 -- 31 </code>Character 0<br/>
  <code> &#8230; </code> &#8230;<br/>
- <code>8164 &#8211; 8195 </code>Character 255</dd></dl>
+ <code>8164 -- 8195 </code>Character 255</dd></dl>
 <p> Each row of a character bitmap is stored as a byte (8 pixels). The space that is left from the 32-byte buffer for each character is ignored, e.g. a 16 line font uses only offsets 0 &#8211; 15 of each character. </p>
 <p> Linux textmode screen resolutions: </p>
 <p> <code>80&#215;25</code> 16 line font 400 scanlines<br/>

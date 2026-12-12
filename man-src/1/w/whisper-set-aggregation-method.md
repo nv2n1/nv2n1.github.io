@@ -18,7 +18,7 @@ whisper-set-aggregation-method path &lt;average|sum|last|max|min&gt;
 <p> The options are described below.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show the embedded help.</dd></dl>
 <h2>AUTHOR</h2>
 <p> <code>whisper</code> is a fixed size database, created by Chris Davis. </p>

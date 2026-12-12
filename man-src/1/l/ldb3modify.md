@@ -4,6 +4,7 @@ name: "ldb3modify"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-ldb3modify/"
+description: "ldbmodify - Modify records in a LDB database"
 ---
 
 ldbmodify - Modify records in a LDB database
@@ -27,8 +28,7 @@ ldbmodify - Modify records in a LDB database
 
  -H &lt;ldb-url&gt;
 </dd><dl>
-<dt>
-</dt><dd> LDB URL to connect to. See ldb(7) for details.</dd></dl>
+<dd> LDB URL to connect to. See ldb(7) for details.</dd></dl>
 
 <h2>ENVIRONMENT</h2>
 
@@ -36,8 +36,7 @@ ldbmodify - Modify records in a LDB database
 
  LDB_URL
 <dl>
-<dt>
-</dt><dd> LDB URL to connect to (can be overrided by using the -H command-line option.)</dd></dl>
+<dd> LDB URL to connect to (can be overrided by using the -H command-line option.)</dd></dl>
 
 <h2>VERSION</h2>
 

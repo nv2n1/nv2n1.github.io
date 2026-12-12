@@ -13,8 +13,7 @@ description: "w1_touch_block – Touches a series of bytes."
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the master device</dd></dl>
+<dd>the master device</dd></dl>
 <p> <i>buf</i></p>
 <dl>
 <dd>pointer to the data to write</dd></dl>

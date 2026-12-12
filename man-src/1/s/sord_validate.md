@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-sord_validate/"
 description: "sord_validate – Validate RDF data"
 ---
 
-<p> <code>sord_validate &#8211; Validate RDF data</code></p>
+<p> <code>sord_validate -- Validate RDF data</code></p>
 <h2>SYNOPSIS</h2>
 <p> sord_validate [OPTION]&#8230; INPUT&#8230; </p>
 <h2>OPTIONS</h2>

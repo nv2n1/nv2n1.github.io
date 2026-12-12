@@ -7,7 +7,7 @@ url: "/docs/linux/man/8-bregex/"
 description: "bregex – Bacula's 'regex' engine"
 ---
 
-<p>&nbsp;<wbr>bregex &#8211; Bacula&#8217;s&nbsp;<wbr>&#8216;regex&#8217;&nbsp;<wbr>engine</p>
+<p>&nbsp;bregex &#8211; Bacula&#8217;s&nbsp;&#8216;regex&#8217;&nbsp;engine</p>
 <h2>Synopsis</h2>
 <p><code>bregex</code> [<i>options</i>] <i>-f &lt;data-file&gt;</i></p>
 <h2>Description</h2>
@@ -18,11 +18,11 @@ description: "bregex – Bacula's 'regex' engine"
 <dl>
 <dt><code>-?</code></dt>
 <dd>Show version and usage of program.</dd>
-<dt><code>-d&nbsp;<wbr></code><i>nn</i></dt>
+<dt><code>-d&nbsp;</code><i>nn</i></dt>
 <dd>Set debug level to <i>nn</i>.</dd>
 <dt><code>-dt</code></dt>
 <dd>Print timestamp in debug output</dd>
-<dt><code>-f&nbsp;<wbr>&lt;data-file&gt;</code></dt>
+<dt><code>-f&nbsp;&lt;data-file&gt;</code></dt>
 <dd>The data-file is a filename that contains lines of data to be matched (or not) against one or more patterns. When the program is run, it will prompt you for a regular expression pattern, then apply it one line at a time against the data in the file. Each line that matches will be printed preceded by its line number. You will then be prompted again for another pattern.</dd>
 <dt><code>-n</code></dt>
 <dd>Print lines that do not match</dd>

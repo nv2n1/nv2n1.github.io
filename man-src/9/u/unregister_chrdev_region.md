@@ -4,6 +4,7 @@ name: "unregister_chrdev_region"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-unregister_chrdev_region/"
+description: "unregister_chrdev_region - unregister a range of device numbers"
 ---
 
 unregister_chrdev_region - unregister a range of device numbers
@@ -15,7 +16,7 @@ unregister_chrdev_region - unregister a range of device numbers
 <h2>Arguments</h2>
 
 <i>from</i>
-<dl><dd></dd><dd>the first in the range of numbers to unregister</dd></dl>
+<dl><dd>the first in the range of numbers to unregister</dd></dl>
  
 
  <i>count</i>

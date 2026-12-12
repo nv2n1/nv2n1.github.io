@@ -16,7 +16,7 @@ description: "yum-fs-snapshot.conf(5)"
 <p><code><a href="/docs/linux/man/5-yum-fs-snapshot-conf/">yum-fs-snapshot.conf</a>(5)</code> utilizes configuration options in the form of</p>
 <dl>
 <dt>OPTION=VALUE</dt>
-<dd></dd></dl>
+</dl>
 <h2>Option</h2>
 <dl>
 <dt>exclude</dt>
@@ -38,7 +38,7 @@ description: "yum-fs-snapshot.conf(5)"
 <dd>Josef Bacik &lt;josef [at] toxicpanda.com&gt;<br/>
  Mike Snitzer &lt;msnitzer [at] fedoraproject.org&gt;</dd>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-yum-fs-snapshot/">yum-fs-snapshot</a>(1)</code> </p>

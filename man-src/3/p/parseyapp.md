@@ -40,11 +40,9 @@ description: "Parse::Yapp – Perl extension for generating and using LALR parse
  %%
  footer section</pre>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>The Header Section</code> section may optionally contain:</dt>
-<dd>
-</dd><dt>*</dt>
+<dt>*</dt>
 <dd>One or more code blocks enclosed inside <tt>&quot;%{&quot;</tt> and <tt>&quot;%}&quot;</tt> just like in yacc. They may contain any valid Perl code and will be copied verbatim at the very beginning of the parser module. They are not as useful as they are in yacc, but you can use them, for example, for global variable declarations, though you will notice later that such global variables can be avoided to make a reentrant parser module.</dd>
 <dt>*</dt>
 <dd>Precedence declarations, introduced by <tt>%left</tt>, <tt>%right</tt> and <tt>%nonassoc</tt> specifying associativity, followed by the list of tokens or litterals having the same precedence and associativity. The precedence beeing the latter declared will be having the highest level. (see the yacc or bison manuals for a full explanation of how they work, as they are implemented exactly the same way in Parse::Yapp)</dd>
@@ -56,7 +54,7 @@ description: "Parse::Yapp – Perl extension for generating and using LALR parse
 <dd><tt>%expect</tt> followed by a number, suppress warnings about number of Shift/Reduce conflicts when both numbers match, a la bison.</dd></dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <dt><code>The Rule Section</code> contains your grammar rules:</dt>
 <dd>A rule is made of a left-hand-side symbol, followed by a <tt>':'</tt> and one or more right-hand-sides separated by <tt>'|'</tt> and terminated by a <tt>';'</tt>: </dd>
 <pre> exp: exp '+' exp
@@ -118,9 +116,9 @@ description: "Parse::Yapp – Perl extension for generating and using LALR parse
 <p>which returns a reference to an anonymous hash, which let you have all of your parsing data held inside the object (see the Calc.yp or ParseYapp.yp files in the distribution for some examples). That&#8217;s how you can make you parser module reentrant: all of your module states and variables are held inside the parser object. </p>
 <p> Note: unfortunatly, method calls in Perl have a lot of overhead,<br/>
 and when YYData is used, it may be called a huge number<br/>
-of times. If your are not a&nbsp;<wbr>*real*&nbsp;<wbr>purist and efficiency<br/>
+of times. If your are not a&nbsp;*real*&nbsp;purist and efficiency<br/>
 is your concern, you may access directly the user-space<br/>
-in the object:&nbsp;<wbr><tt>$parser</tt>-&gt;{USER}&nbsp;<wbr>wich is a reference to an<br/>
+in the object:&nbsp;<tt>$parser</tt>-&gt;{USER}&nbsp;wich is a reference to an<br/>
 anonymous hash array, and then benchmark. </p>
 <p> If no action is specified for a rule, the equivalant of a default action is run, which returns the first parameter: </p>
 <pre> { $_[1] }</pre>

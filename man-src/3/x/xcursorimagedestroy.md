@@ -5,6 +5,7 @@ name: "xcursorimagedestroy"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xcursorimagedestroy/"
+description: "XCURSOR – Cursor management library"
 ---
 
 <p> XCURSOR &#8211; Cursor management library  </p>

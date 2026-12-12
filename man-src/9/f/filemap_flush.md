@@ -4,6 +4,7 @@ name: "filemap_flush"
 section: "9"
 letter: "f"
 url: "/docs/linux/man/9-filemap_flush/"
+description: "filemap_flush - mostly a non-blocking flush"
 ---
 
 filemap_flush - mostly a non-blocking flush
@@ -15,7 +16,7 @@ filemap_flush - mostly a non-blocking flush
 <h2>Arguments</h2>
 
 <i>mapping</i>
-<dl><dd></dd><dd>target address_space</dd></dl>
+<dl><dd>target address_space</dd></dl>
 
 <h2>Description</h2>
 

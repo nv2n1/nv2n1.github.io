@@ -4,6 +4,7 @@ name: "eventfd_ctx_get"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-eventfd_ctx_get/"
+description: "eventfd_ctx_get - Acquires a reference to the internal eventfd context."
 ---
 
 eventfd_ctx_get - Acquires a reference to the internal eventfd context.

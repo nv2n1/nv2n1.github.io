@@ -16,14 +16,14 @@ description: "glutWireTetrahedron – Draw a wireframe tetrahedron."
 <p>This function draws a regular, wireframe 4-sided polyhedron centered at the origin. The distance from the origin to the vertices is 1. </p>
 <h2>Todo</h2>
 <p>Merge Bf Sy<br/>
-&nbsp;<wbr>r0 Ef<br/>
-&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>r1 Ef<br/>
-&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>r2 Ef<br/>
-&nbsp;<wbr>and&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>r3 Ef<br/>
-&nbsp;<wbr>into one array. </p>
+&nbsp;r0 Ef<br/>
+&nbsp; Bf Sy<br/>
+&nbsp;r1 Ef<br/>
+&nbsp; Bf Sy<br/>
+&nbsp;r2 Ef<br/>
+&nbsp;and&nbsp; Bf Sy<br/>
+&nbsp;r3 Ef<br/>
+&nbsp;into one array. </p>
 <p> Put the normals into the (or an) array. </p>
 <p> Make the array static const, with file scope, and share with glutSolidTetrahedron(). </p>
 <p> Maybe consolidate with the SierpinskySponge? </p>

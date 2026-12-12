@@ -121,5 +121,4 @@ struct ibv_pci_atomic_caps {
 <h2>AUTHORS</h2>
 <dl>
 <dt>Majd Dibbiny &lt;majd [at] mellanox.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

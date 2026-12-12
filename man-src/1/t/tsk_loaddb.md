@@ -36,7 +36,7 @@ description: "tsk_loaddb – populate a SQLite database with metadata from a dis
 </dl>
 <h2>EXAMPLES</h2>
 <p> To load image data from image.dd to image.dd.db: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt># tsk_loaddb ./image.dd</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt># tsk_loaddb ./image.dd</p>
 <h2>AUTHOR</h2>
 <p> Brian Carrier &lt;carrier at sleuthkit dot org&gt; </p>
 <p> Send documentation updates to &lt;doc-updates at sleuthkit dot org&gt; </p>

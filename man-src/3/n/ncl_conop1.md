@@ -4,6 +4,7 @@ name: "ncl_conop1"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_conop1/"
+description: "CONOP1 - sets option switches for the Conran_family utility."
 ---
 
 CONOP1 - sets option switches for the Conran_family utility. 

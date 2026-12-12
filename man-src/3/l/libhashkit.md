@@ -5,6 +5,7 @@ name: "libhashkit"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-libhashkit/"
+description: "libhashkit - libhashkit Documentation cc[flag...] file... - lhashkit #include <libhashkit/hashkit.h>"
 ---
 
 libhashkit - libhashkit Documentation 

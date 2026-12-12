@@ -27,7 +27,7 @@ The extent E of the span returned by <code>(1)</code> is determined as follows:<
 <h2>Return value</h2>
 <p>The requested subspan r, such that r.data() == this-&gt;data() + Offset. If Count is std::dynamic_extent, r.size() == this-&gt;size() &#8211; Offset; otherwise r.size() == Count. </p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains a subspan consisting of the first N elements of the sequence<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains a subspan consisting of the first N elements of the sequence<br/>
 first <i>(public member function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains a subspan consisting of the last N elements of the sequence<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains a subspan consisting of the last N elements of the sequence<br/>
 last <i>(public member function)</i> </p>

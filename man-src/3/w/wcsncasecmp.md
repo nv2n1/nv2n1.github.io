@@ -13,8 +13,7 @@ description: "wcsncasecmp – compare two fixed-size wide-character strings, ign
 int wcsncasecmp(const wchar_t *s1, const wchar_t *s2, size_t n);</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>wcsncasecmp</code>():</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Since glibc 2.10:</dt>
 <dd>_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L</dd>
 <dt>Before glibc 2.10:</dt>

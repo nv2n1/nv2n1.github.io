@@ -637,41 +637,41 @@ undersized...]}</pre>
 <dd>will specify an input file to be passed along as a payload with the command to the monitor cluster. This is only used for specific monitor commands.</dd>
 <dt><code>-o outfile</code></dt>
 <dd>will write any payload returned by the monitor cluster with its reply to outfile. Only specific monitor commands (e.g. osd getmap) return a payload.</dd>
-<dt><code>-c ceph.conf, &#8211;conf=ceph.conf</code></dt>
+<dt><code>-c ceph.conf, --conf=ceph.conf</code></dt>
 <dd>Use ceph.conf configuration file instead of the default <code>/etc/ceph/ceph.conf</code> to determine monitor addresses during startup.</dd>
-<dt><code>&#8211;id CLIENT_ID, &#8211;user CLIENT_ID</code></dt>
+<dt><code>--id CLIENT_ID, --user CLIENT_ID</code></dt>
 <dd>Client id for authentication.</dd>
-<dt><code>&#8211;name CLIENT_NAME, -n CLIENT_NAME</code></dt>
+<dt><code>--name CLIENT_NAME, -n CLIENT_NAME</code></dt>
 <dd>Client name for authentication.</dd>
-<dt><code>&#8211;cluster CLUSTER</code></dt>
+<dt><code>--cluster CLUSTER</code></dt>
 <dd>Name of the Ceph cluster.</dd>
-<dt><code>&#8211;admin-daemon ADMIN_SOCKET</code></dt>
+<dt><code>--admin-daemon ADMIN_SOCKET</code></dt>
 <dd>Submit admin-socket commands.</dd>
-<dt><code>&#8211;admin-socket ADMIN_SOCKET_NOPE</code></dt>
+<dt><code>--admin-socket ADMIN_SOCKET_NOPE</code></dt>
 <dd>You probably mean &#8211;admin-daemon</dd>
-<dt><code>-s, &#8211;status</code></dt>
+<dt><code>-s, --status</code></dt>
 <dd>Show cluster status.</dd>
-<dt><code>-w, &#8211;watch</code></dt>
+<dt><code>-w, --watch</code></dt>
 <dd>Watch live cluster changes.</dd>
-<dt><code>&#8211;watch-debug</code></dt>
+<dt><code>--watch-debug</code></dt>
 <dd>Watch debug events.</dd>
-<dt><code>&#8211;watch-info</code></dt>
+<dt><code>--watch-info</code></dt>
 <dd>Watch info events.</dd>
-<dt><code>&#8211;watch-sec</code></dt>
+<dt><code>--watch-sec</code></dt>
 <dd>Watch security events.</dd>
-<dt><code>&#8211;watch-warn</code></dt>
+<dt><code>--watch-warn</code></dt>
 <dd>Watch warning events.</dd>
-<dt><code>&#8211;watch-error</code></dt>
+<dt><code>--watch-error</code></dt>
 <dd>Watch error events.</dd>
-<dt><code>&#8211;version, -v</code></dt>
+<dt><code>--version, -v</code></dt>
 <dd>Display version.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>Make verbose.</dd>
-<dt><code>&#8211;concise</code></dt>
+<dt><code>--concise</code></dt>
 <dd>Make less verbose.</dd>
-<dt><code>-f {json,json-pretty,xml,xml-pretty,plain}, &#8211;format</code></dt>
+<dt><code>-f {json,json-pretty,xml,xml-pretty,plain}, --format</code></dt>
 <dd>Format of output.</dd>
-<dt><code>&#8211;connect-timeout CLUSTER_TIMEOUT</code></dt>
+<dt><code>--connect-timeout CLUSTER_TIMEOUT</code></dt>
 <dd>Set a timeout for connecting to the cluster.</dd></dl>
 <h2>Availability</h2>
 <p><code>ceph</code> is part of Ceph, a massively scalable, open-source, distributed storage system. Please refer to the Ceph documentation at <i><a rel="nofollow" href="http://ceph.com/docs">http://ceph.com/docs</a></i> for more information.</p>

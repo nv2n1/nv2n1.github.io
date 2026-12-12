@@ -23,7 +23,7 @@ description: "npm-removal – Cleaning the Slate"
 <p>Usually, the above instructions are sufficient. That will remove npm, but leave behind anything you&#8217;ve installed. </p>
 <p> If that doesn&#8217;t work, or if you require more drastic measures, continue reading. </p>
 <p> Note that this is only necessary for globally-installed packages. Local installs are completely contained within a project&#8217;s <code>node_modules</code> folder. Delete that folder, and everything is gone (unless a package&#8217;s install script is particularly ill-behaved). </p>
-<p> This assumes that you installed node and npm in the default place. If you configured node with a different <code>&#8211;prefix</code>, or installed npm with a different prefix setting, then adjust the paths accordingly, replacing <code>/usr/local</code> with your install prefix. </p>
+<p> This assumes that you installed node and npm in the default place. If you configured node with a different <code>--prefix</code>, or installed npm with a different prefix setting, then adjust the paths accordingly, replacing <code>/usr/local</code> with your install prefix. </p>
 <p> To remove everything npm-related manually: </p>
 <dl>
 <dd>
@@ -42,8 +42,7 @@ description: "npm-removal – Cleaning the Slate"
 <p> (This is also in the README file.)</p>
 <h2>See Also</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>README</dd>
 <dt>&bull;</dt>

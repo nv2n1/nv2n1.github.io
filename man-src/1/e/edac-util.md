@@ -15,15 +15,15 @@ description: "edac-util – EDAC error reporting utility."
 <p> The <code>edac-util</code> program reads information from EDAC (Error Detection and Correction) drivers in the kernel, using files exported by these drivers in sysfs. With no options, <code>edac-util</code> will report any uncorrected error (UE) or corrected error (CE) information recorded by EDAC, along with any DIMM label information registered with EDAC. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display a summary of the command-line options.</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Quiet mode. For some reports, <code>edac-util</code> will report corrected and uncorrected error counts for all MC, csrow, and channel combinations, even if the current count of errors is zero. The <i>&#8211;quiet</i> flag will suppress the display of any locations with zero errors, thus creating a more terse report. No output will be generated if there are zero total errors currently recorded by EDAC. Additionally, the use of <i>&#8211;quiet</i> will suppress all informational and debug messages, displaying only fatal errors.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Increase verbosity. Multiple <i>-v</i>&#8216;s may be used.</dd>
-<dt><code>-s, &#8211;status</code></dt>
+<dt><code>-s, --status</code></dt>
 <dd> Displays the current status of EDAC drivers. <code>edac-util</code> will report whether it detects that EDAC drivers are loaded, and the number of memory controllers (MCs) found in sysfs. In verbose mode, the MC id and name of each controller will also be printed.</dd>
-<dt><code>-r, &#8211;report=</code><i>report,&#8230;</i></dt>
+<dt><code>-r, --report=</code><i>report,&#8230;</i></dt>
 <dd> Specify the report to generate. Currently, the available reports are <i>default</i>, <i>simple</i>, <i>full</i>, <i>ue</i>, and <i>ce</i>. These reports are detailed in the <code>EDAC REPORTS</code> section below. More than one report may be specified in a comma-separated list. </dd>
 </dl>
 <h2>EDAC REPORTS</h2>

@@ -4,6 +4,7 @@ name: "zmq_msg_init_data"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zmq_msg_init_data/"
+description: "zmq_msg_init_data - initialise 0MQ message from a supplied buffer"
 ---
 
 zmq_msg_init_data - initialise 0MQ message from a supplied buffer

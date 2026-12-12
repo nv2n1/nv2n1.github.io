@@ -20,7 +20,7 @@ description: "slamch.f –"
 <pre> SLAMC3 is intended to force A and B to be stored prior to doing
  the addition of A and B , for use in situations where optimizers
  might hold one of these in a register.</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Author:</code></p>
 <dl>
 <dd>LAPACK is a software package provided by Univ. of Tennessee, Univ. of California Berkeley, Univ. of Colorado Denver and NAG Ltd..</dd></dl>
@@ -32,14 +32,14 @@ description: "slamch.f –"
 <dd><i>A</i> </dd>
 <p> <i>B</i> </p>
 <pre> The values A and B.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> Definition at line 171 of file slamch.f.</p>
 <h3>REAL function slamch (characterCMACH)</h3>
 <p><code>SLAMCH</code> <code>Purpose: </code></p>
 <dl>
 <dd>
 <pre> SLAMCH determines single precision machine parameters.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>CMACH</i> </dd>
@@ -65,7 +65,7 @@ description: "slamch.f –"
  rmin = underflow threshold - base**(emin-1)
  emax = largest exponent before overflow
  rmax = overflow threshold - (base**emax)*(1-eps)</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

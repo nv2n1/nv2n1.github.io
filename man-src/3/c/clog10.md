@@ -18,9 +18,9 @@ description: "clog10, clog10f, clog10l – base-10 logarithm of a complex number
 <p> Link with <i>-lm</i>.</p>
 <h2>DESCRIPTION</h2>
 <p> The call <i>clog10(z)</i> is equivalent to: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;clog(z)/log(10) </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;clog(z)/log(10) </p>
 <p> or equally: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;log10(cabs(c))&nbsp;+&nbsp;I&nbsp;*&nbsp;carg(c)&nbsp;/&nbsp;log(10) </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;log10(cabs(c))&nbsp;+&nbsp;I&nbsp;*&nbsp;carg(c)&nbsp;/&nbsp;log(10) </p>
 <p> The other functions perform the same task for <i>float</i> and <i>long double</i>. </p>
 <p> Note that <i>z</i> close to zero will cause an overflow.</p>
 <h2>VERSIONS</h2>

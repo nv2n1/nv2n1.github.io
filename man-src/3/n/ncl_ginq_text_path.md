@@ -18,8 +18,7 @@ description: "ginq_text_path (Inquire text path) – retrieves the current text 
 <dt>text_path</dt>
 <dd>(Output) &#8211; Returns the current text path as set by default or by a call to gset_text_path. Legal values are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>GPATH_RIGHT</dt>
 <dd>Draw successive characters in the string such that character n+l appears to the right of character n. This is text path &quot;right&quot; and is the default.</dd>
 <dt>GPATH_LEFT</dt>

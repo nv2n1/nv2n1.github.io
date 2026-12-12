@@ -13,8 +13,7 @@ description: "maple_driver_register – register a maple driver"
 <h2>Arguments</h2>
 <p><i>drv</i></p>
 <dl>
-<dd>
-</dd><dd>maple driver to be registered.</dd></dl>
+<dd>maple driver to be registered.</dd></dl>
 <h2>Description</h2>
 <p>Registers the passed in <i>drv</i>, while updating the bus type. Devices with matching function IDs will be automatically probed.</p>
 <h2>Author</h2>

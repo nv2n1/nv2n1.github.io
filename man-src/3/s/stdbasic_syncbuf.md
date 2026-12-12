@@ -4,6 +4,7 @@ name: "stdbasic_syncbuf"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbasic_syncbuf/"
+description: "std::basic_syncbuf<CharT,Traits,Allocator>::~basic_syncbuf - std::basic_syncbuf<CharT,Traits,Allocator>::~basic_syncbuf"
 ---
 
 std::basic_syncbuf&lt;CharT,Traits,Allocator&gt;::~basic_syncbuf - std::basic_syncbuf&lt;CharT,Traits,Allocator&gt;::~basic_syncbuf
@@ -28,7 +29,7 @@ Normally called by the destructor of the owning std::basic_osyncstream.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;destroys the basic_osyncstream and emits its internal buffer 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;destroys the basic_osyncstream and emits its internal buffer 
 destructor <i>(public member function of std::basic_osyncstream&lt;CharT,Traits,Allocator&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a basic_syncbuf object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a basic_syncbuf object 
 constructor <i>(public member function)</i> 

@@ -4,6 +4,7 @@ name: "phy_trigger_machine"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_trigger_machine/"
+description: "phy_trigger_machine - trigger the state machine to run"
 ---
 
 phy_trigger_machine - trigger the state machine to run
@@ -15,7 +16,7 @@ phy_trigger_machine - trigger the state machine to run
 <h2>Arguments</h2>
 
 <i>phydev</i>
-<dl><dd></dd><dd>the phy_device struct</dd></dl>
+<dl><dd>the phy_device struct</dd></dl>
 
 <h2>Description</h2>
 

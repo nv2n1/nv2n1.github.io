@@ -11,12 +11,11 @@ description: "XkbSASetScreen – Sets the screenXXX field of act from s"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>void XkbSASetScreen</code> <code>(XkbSwitchScreenAction </code><i>act</i><code>,</code> <code>int </code><i>s</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; act</i></dt>
-<dd>
-</dd><dd>action in which to set screenXXX</dd>
+<dd>action in which to set screenXXX</dd>
 <dt><i>&#8211; s</i></dt>
 <dd>value to set in screenXXX</dd></dl>
 <h2>Description</h2>

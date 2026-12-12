@@ -13,8 +13,7 @@ description: "srp_release_transport – release SRP transport template instance"
 <h2>Arguments</h2>
 <p><i>t</i></p>
 <dl>
-<dd>
-</dd><dd>transport template instance</dd></dl>
+<dd>transport template instance</dd></dl>
 <h2>Authors</h2>
 <p><code>James Bottomley</code> &lt;James.Bottomley [at] hansenpartnership.com&gt;</p>
 <dl>

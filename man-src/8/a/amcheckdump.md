@@ -10,7 +10,7 @@ description: "amcheckdump – check the results of an Amanda dump"
 <p>amcheckdump &#8211; check the results of an Amanda dump</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amcheckdump</code> [&#8211;timestamp|-t&nbsp;<wbr><i>timestamp</i>] [&#8211;verbose] [<code>-o</code>&nbsp;<wbr><i>configoption</i>&#8230;] <i>config</i></dt></dl>
+<dt> <code>amcheckdump</code> [&#8211;timestamp|-t&nbsp;<i>timestamp</i>] [&#8211;verbose] [<code>-o</code>&nbsp;<i>configoption</i>&#8230;] <i>config</i></dt></dl>
 <h2>Description</h2>
 <p><code>Amcheckdump</code></p>
 <dd>verifies Amanda dump images by reading them from storage volume(s) and verifying that the images can be parsed by the appropriate application (if available). For example, a GNUTAR image is passed to GNU Tar for parsing, and any errors (e.g., corrupt or missing data) are noted. </dd>

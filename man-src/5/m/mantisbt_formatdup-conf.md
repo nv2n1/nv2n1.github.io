@@ -4,6 +4,7 @@ name: "mantisbt_formatdup-conf"
 section: "5"
 letter: "m"
 url: "/docs/linux/man/5-mantisbt_formatdup-conf/"
+description: "mantisbt_formatdup.conf - configuration file for libreport."
 ---
 
 mantisbt_formatdup.conf - configuration file for libreport.

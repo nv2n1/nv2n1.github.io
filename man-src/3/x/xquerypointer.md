@@ -22,14 +22,12 @@ description: "XQueryPointer – get pointer coordinates"
 <dt><i>root_return</i></dt>
 <dd>Returns the root window that the pointer is in.</dd>
 <dt><i>root_x_return</i></dt>
-<dd>
-</dd><dt><i>root_y_return</i></dt>
+<dt><i>root_y_return</i></dt>
 <dd>Return the pointer coordinates relative to the root window&#8217;s origin.</dd>
 <dt><i>w</i></dt>
 <dd>Specifies the window.</dd>
 <dt><i>win_x_return</i></dt>
-<dd>
-</dd><dt><i>win_y_return</i></dt>
+<dt><i>win_y_return</i></dt>
 <dd>Return the pointer coordinates relative to the specified window.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XQueryPointer</code> function returns the root window the pointer is logically on and the pointer coordinates relative to the root window&#8217;s origin. If <code>XQueryPointer</code> returns <code>False</code>, the pointer is not on the same screen as the specified window, and <code>XQueryPointer</code> returns <code>None</code> to child_return and zero to win_x_return and win_y_return. If <code>XQueryPointer</code> returns <code>True</code>, the pointer coordinates returned to win_x_return and win_y_return are relative to the origin of the specified window. In this case, <code>XQueryPointer</code> returns the child that contains the pointer, if any, or else <code>None</code> to child_return. </p>

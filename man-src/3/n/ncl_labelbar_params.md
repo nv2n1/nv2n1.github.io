@@ -4,6 +4,7 @@ name: "ncl_labelbar_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_labelbar_params/"
+description: "Labelbar_params - This document briefly describes all Labelbar internal parameters."
 ---
 
 Labelbar_params - This document briefly describes all Labelbar internal parameters. 

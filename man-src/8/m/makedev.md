@@ -196,7 +196,7 @@ description: "MAKEDEV – create devices"
 <dd>SCSI tape devices. This creates the rewinding tape device <code>st</code><i>x</i> and the non-rewinding tape device <code>nst</code><i>x</i><code>,</code> for each of modes 0 through 3.</dd>
 <dt><i>qic</i></dt>
 <dd>QIC-11, -24, -120, and -150 tapes. The devices created are <code>ntpqic11 tpqic11 ntpqic24 tpqic24 ntpqic120 tpqic120 ntpqic150</code> and <code>tpqic150</code> tape devices, along with <code>rmt8</code>, <code>rmt16</code>, <code>tape-d</code>, and <code>tape-reset</code>.</dd>
-<dt><i>ftape <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></i></dt>
+<dt><i>ftape <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></i></dt>
 <dd>Floppy driver tapes (QIC-117). There are 4 methods of access depending on<br/>
  the floppy tape drive. For each of access methods 0, 1, 2 and 3, the devices <code>qft</code><i>x</i> <code>zqft</code><i>x</i> and <code>rawqftx</code> (rewinding) and <code>nqft</code><i>x</i> <code>nzqft</code><i>x</i> <code>nrawqdt</code><i>x</i> (non-rewinding) are created. For compatibility, devices <code>ftape</code> and <code>nftape</code> are symlinks to <code>qft0</code> and <code>nqft0</code> respectively.</dd>
 <dt><code>ht0</code></dt>
@@ -300,8 +300,7 @@ description: "MAKEDEV – create devices"
 <h2>Other Devices</h2>
 <dl>
 <dt>Many of these devices are architecture-specific.</dt>
-<dd>
-</dd><dt><i>scc</i></dt>
+<dt><i>scc</i></dt>
 <dd>Z8530 HDLC driver (HAM radio)</dd>
 <dt><i>bc</i></dt>
 <dd>Baycom radio modem (HAM radio)</dd>

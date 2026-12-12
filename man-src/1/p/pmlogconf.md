@@ -61,8 +61,7 @@ description: "pmlogconf – create/edit a pmlogger configuration file"
 <dt>&bull;</dt>
 <dd> <code>probe</code> control lines have the format:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  <center> <code>probe</code> <i>metric</i> [<i>condition</i> [<i>state_rule</i>] ]<br/>
  </center><br/>
  where <i>metric</i> is the name of a PCP metric (must be a leaf node in the PMNS and no instance specification is allowed) and the optional <i>condition</i> is the keyword <code>exists</code> (true if <i>metric</i> exists, i.e. is defined in the PMNS) or the keyword <code>values</code> (true if <i>metric</i> exists in the PMNS and has one or more current values) or an expression of the form<br/>

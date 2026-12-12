@@ -46,8 +46,7 @@ description: "rmid – Starts the activation system daemon that enables objects 
 <dt>-J-Dsun.rmi.activation.execPolicy=<i>policy</i></dt>
 <dd>Specifies the policy that RMID employs to check commands and command-line options used to start the JVM in which an activation group runs. Please note that this option exists only in Oracle&#8217;s implementation of the Java RMI activation daemon. If this property is not specified on the command line, then the result is the same as though <code>-J-Dsun.rmi.activation.execPolicy=default</code> were specified. The possible values of <code>policy</code> can be <code>default</code>, <code>policyClassName</code>, or <code>none</code>.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>default </dd>
 <p> The <code>default</code> or unspecified value <code>execPolicy</code> allows the <code>rmid</code> command to execute commands with specific command-line options only when the <code>rmid</code> command was granted permission to execute those commands and options in the security policy file that the <code>rmid</code> command uses. Only the default activation group implementation can be used with the default execution policy. </p>

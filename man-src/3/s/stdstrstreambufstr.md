@@ -4,6 +4,7 @@ name: "stdstrstreambufstr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstrstreambufstr/"
+description: "std::strstreambuf::str - std::strstreambuf::str"
 ---
 
 std::strstreambuf::str - std::strstreambuf::str
@@ -54,15 +55,15 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;R/W buffer holds &quot;Test: 1.23&quot; 
-&nbsp;<wbr>&nbsp;Write-only buffer holds &quot;1.23&quot; 
-&nbsp;<wbr>&nbsp;Read-only buffer holds &quot;1 2 31 2 3&quot;
+&nbsp;&nbsp;R/W buffer holds &quot;Test: 1.23&quot; 
+&nbsp;&nbsp;Write-only buffer holds &quot;1.23&quot; 
+&nbsp;&nbsp;Read-only buffer holds &quot;1 2 31 2 3&quot;
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;accesses the output buffer 
+&nbsp;&nbsp;&nbsp;&nbsp;accesses the output buffer 
 str <i>(public member function of std::strstream)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;accesses the output buffer 
+&nbsp;&nbsp;&nbsp;&nbsp;accesses the output buffer 
 str <i>(public member function of std::ostrstream)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;accesses the output buffer 
+&nbsp;&nbsp;&nbsp;&nbsp;accesses the output buffer 
 str <i>(public member function of std::istrstream)</i> 

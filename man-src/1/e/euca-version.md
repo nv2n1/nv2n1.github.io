@@ -5,6 +5,7 @@ name: "euca-version"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-euca-version/"
+description: "euca-version - Display the euca2ools suite's version"
 ---
 
 euca-version - Display the euca2ools suite's version

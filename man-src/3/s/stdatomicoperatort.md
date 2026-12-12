@@ -4,6 +4,7 @@ name: "stdatomicoperatort"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomicoperatort/"
+description: "std::atomic<T>::operatorT - std::atomic<T>::operatorT"
 ---
 
 std::atomic&lt;T&gt;::operatorT - std::atomic&lt;T&gt;::operatorT
@@ -25,5 +26,5 @@ The current value of the atomic variable.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;atomically obtains the value of the atomic object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;atomically obtains the value of the atomic object 
 load <i>(public member function)</i> 

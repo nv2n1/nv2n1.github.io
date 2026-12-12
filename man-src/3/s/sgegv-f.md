@@ -39,7 +39,7 @@ description: "sgegv.f –"
  u**H*A = lambda*u**H*B or mu*v**H*A = v**H*B
  are left eigenvectors of (A,B).
  Note: this routine performs &quot;full balancing&quot; on A and B</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOBVL</i> </dd>
@@ -172,7 +172,7 @@ description: "sgegv.f –"
  =N+8: error return from SGGBAK (computing VL)
  =N+9: error return from SGGBAK (computing VR)
  =N+10: error return from SLASCL (various calls)</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -206,7 +206,7 @@ description: "sgegv.f –"
  are computed, then only the diagonal blocks will be correct.
  [*] See SHGEQZ, SGEGS, or read the book &quot;Matrix Computations&quot;,
  by Golub &amp; van Loan, pub. by Johns Hopkins U. Press.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 306 of file sgegv.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

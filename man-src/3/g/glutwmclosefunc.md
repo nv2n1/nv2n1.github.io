@@ -14,8 +14,8 @@ description: "glutWMCloseFunc – Window destruction callback."
 <p>In openglut.h Ft void Fn glutWMCloseFunc void( *callback )( void )</p>
 <h2>Parameters</h2>
 <p>Bf Em<br/>
-&nbsp;<wbr>callback Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Client window destruction hook.</p>
+&nbsp;callback Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Client window destruction hook.</p>
 <h2>Description</h2>
 <h2>See Also</h2>
 <p><a href="/docs/linux/man/3-glutclosefunc/">glutCloseFunc</a>(3)</p>

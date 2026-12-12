@@ -15,39 +15,39 @@ description: "stellarium – A real-time realistic planetarium"
 <p> Stellarium is a free GPL software which renders realistic skies in real time with OpenGL. It is available for Linux/Unix, Windows and MacOSX. With Stellarium, you really see what you can see with your eyes, binoculars or a small telescope.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Print program name and version and exit.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print a brief synopsis of program options and exit.</dd>
-<dt><code>&#8211;safe-mode</code></dt>
+<dt><code>--safe-mode</code></dt>
 <dd> Do not use OpenGL2 features (such as shaders). Useful on systems that report support for OpenGL 2, but its implementation is buggy. Used as a work-around for the &#8220;broken fonts&#8221; bug.</dd>
-<dt><code>-c, &#8211;config-file</code> <i>file</i></dt>
+<dt><code>-c, --config-file</code> <i>file</i></dt>
 <dd> Use <i>file</i> for the config filename instead of the default <i>config.ini</i>.</dd>
-<dt><code>-u, &#8211;user-dir</code> <i>dir</i></dt>
+<dt><code>-u, --user-dir</code> <i>dir</i></dt>
 <dd> Use <i>dir</i> instead of the default user data directory (<i></i>$HOME<i>/.stellarium/</i> on *nix operating systems).</dd>
-<dt><code>-f, &#8211;full-screen</code> <i>yes|no</i></dt>
+<dt><code>-f, --full-screen</code> <i>yes|no</i></dt>
 <dd> With argument <i>yes</i> or <i>no</i> over-rides the full screen setting in the config file. The setting is saved in the config-file and as such will be the default for subsequent invocations of Stellarium.</dd>
-<dt><code>&#8211;screenshot-dir</code> <i>dir</i></dt>
+<dt><code>--screenshot-dir</code> <i>dir</i></dt>
 <dd> Set the directory into which screenshots will be saved to <i>dir</i>, instead of the default (which is <tt>$HOME</tt> on *nix operating systems).</dd>
-<dt><code>&#8211;home-planet</code> <i>planet-name</i></dt>
+<dt><code>--home-planet</code> <i>planet-name</i></dt>
 <dd> Specify observer planet. <i>planet-name</i> is an English name, and should refer to an object defined in the <i>ssystem.ini</i> file.</dd>
-<dt><code>&#8211;altitude</code> <i>alt</i></dt>
+<dt><code>--altitude</code> <i>alt</i></dt>
 <dd> Specify the initial observer altitude, where <i>alt</i> is the altitude in meters.</dd>
-<dt><code>&#8211;longitude</code> <i>lon</i></dt>
+<dt><code>--longitude</code> <i>lon</i></dt>
 <dd> Specify the initial observer longitude, where <i>lon</i> is the longitude. The format is illustrated by this example: +4d16&#8217;12&quot; which refers to 4 degrees, 16 minutes and 12 arc seconds East. Westerly longitudes should be prefixed with <tt>&quot;-&quot;</tt>.</dd>
-<dt><code>&#8211;latitude</code> <i>lat</i></dt>
+<dt><code>--latitude</code> <i>lat</i></dt>
 <dd> Specify the initial observer latitude, where <i>lat</i> is the latitude. The format is illustrated by this example: +53d58&#8217;16.65&quot; which refers to 53 degrees, 58 minutes and 16.65 arc seconds North. Southerly latitudes should be prefixed with <tt>&quot;-&quot;</tt>.</dd>
-<dt><code>&#8211;list-landscapes</code></dt>
+<dt><code>--list-landscapes</code></dt>
 <dd> Print a list of landscape names and exit.</dd>
-<dt><code>&#8211;landscape</code> <i>name</i></dt>
-<dd> Start Stellarium using landscape <i>name</i>. Refer to <code>&#8211;list-landscapes</code> for possible names.</dd>
-<dt><code>&#8211;sky-date</code> <i>date</i></dt>
+<dt><code>--landscape</code> <i>name</i></dt>
+<dd> Start Stellarium using landscape <i>name</i>. Refer to <code>--list-landscapes</code> for possible names.</dd>
+<dt><code>--sky-date</code> <i>date</i></dt>
 <dd> Specify sky date in format yyyymmdd.</dd>
-<dt><code>&#8211;sky-time</code> <i>time</i></dt>
+<dt><code>--sky-time</code> <i>time</i></dt>
 <dd> Specify sky time in format hh:mm:ss.</dd>
-<dt><code>&#8211;fov</code> <i>fov</i></dt>
+<dt><code>--fov</code> <i>fov</i></dt>
 <dd> Specify the field of view (<i>fov</i> degrees).</dd>
-<dt><code>&#8211;projection-type</code> <i>p</i></dt>
+<dt><code>--projection-type</code> <i>p</i></dt>
 <dd> Specify projection type, <i>p</i>. Permitted values of <i>p</i> are: equalarea, stereographic, fisheye, cylinder, mercator, perspective, and orthographic.</dd></dl>
 <h2>RETURN VALUE</h2>
 <dl>
@@ -65,7 +65,7 @@ description: "stellarium – A real-time realistic planetarium"
 <dt><i>$HOME/.stellarium/config.ini</i></dt>
 <dd> The default main configuration file is <i>config.ini</i>. Refer to <code>-c</code> above to use a different filename and to <code>-u</code> to use a different User Data Directory.</dd>
 <dt><i>$HOME/</i></dt>
-<dd> The default screenshot directory. Refer to <code>&#8211;screenshot-dir</code> to use a different path.</dd></dl>
+<dd> The default screenshot directory. Refer to <code>--screenshot-dir</code> to use a different path.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i>celestia</i>(1).</p>
 <h2>NOTES</h2>

@@ -11,8 +11,8 @@ description: "pbs_submit – submit a pbs batch job"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<pre>char *pbs_submit(int connect, struct attropl&nbsp;<wbr>*attrib,
-char&nbsp;<wbr>*script, char&nbsp;<wbr>*destination, char&nbsp;<wbr>*extend)</pre>
+<pre>char *pbs_submit(int connect, struct attropl&nbsp;*attrib,
+char&nbsp;*script, char&nbsp;*destination, char&nbsp;*extend)</pre>
 <h2>Description</h2>
 <p>Issue a batch request to submit a new batch job. A <i>Queue Job</i> batch request is generated and sent to the server over the connection specified by <i> which is the return value of </i><code>pbs_connect</code>(). The job will be submitted to the queue specified by <i> The parameter, is a list of attropl</i> structures which is defined in pbs_ifl.h as: </p>
 <pre><code>struct attrl {
@@ -24,8 +24,7 @@ char&nbsp;<wbr>*script, char&nbsp;<wbr>*destination, char&nbsp;<wbr>*extend)</pr
 };</code></pre>
 <p> The <i> list is terminated by the first entry where </i><code> is a null pointer. The member points to a string which is the name of the attribute. The member points to a string which is the value of the attribute. The attribute names are defined in pbs_ifl.h: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>#define ATTR_a Execution_Time</dt>
 <dd>Defines the job&#8217;s execution time.</dd>
 <dt>#define ATTR_A Account_Name</dt>

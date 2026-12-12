@@ -38,8 +38,7 @@ SET [ SESSION | LOCAL ] TIME ZONE { timezone | LOCAL | DEFAULT }</code></pre>
 <dt><code>TIME ZONE</code></dt>
 <dd>SET TIME ZONE <i>value</i> is an alias for SET timezone TO <i>value</i>. The syntax SET TIME ZONE allows special syntax for the time zone specification. Here are examples of valid values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>&#8216;PST8PDT&#8217;</code></dt>
 <dd>The time zone for Berkeley, California.</dd>
 <dt><code>&#8216;Europe/Rome&#8217;</code></dt>
@@ -49,8 +48,7 @@ SET [ SESSION | LOCAL ] TIME ZONE { timezone | LOCAL | DEFAULT }</code></pre>
 <dt><code>INTERVAL &#8216;-08:00&#8217; HOUR TO MINUTE</code></dt>
 <dd>The time zone 8 hours west from UTC (equivalent to PST).</dd>
 <dt><code>LOCAL</code></dt>
-<dd>
-</dd><dt><code>DEFAULT</code></dt>
+<dt><code>DEFAULT</code></dt>
 <dd>Set the time zone to your local time zone (that is, the server&#8217;s default value of timezone; if this has not been explicitly set anywhere, it will be the zone that the server&#8217;s operating system defaults to).</dd></dl>
 </dl>
 </dl>

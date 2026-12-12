@@ -13,8 +13,7 @@ description: "akcipher_request_set_callback – Sets an asynchronous callback."
 <h2>Arguments</h2>
 <p><i>req</i></p>
 <dl>
-<dd>
-</dd><dd>request that the callback will be set for</dd></dl>
+<dd>request that the callback will be set for</dd></dl>
 <p> <i>flgs</i></p>
 <dl>
 <dd>specify for instance if the operation may backlog</dd></dl>

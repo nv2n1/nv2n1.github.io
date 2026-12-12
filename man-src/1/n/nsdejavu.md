@@ -19,20 +19,17 @@ description: "nsdejavu – DjVu browser plugin"
 <p> Typing the URL of a recognized DjVu document in your web browser should automatically invoke the DjVu browser plugin. Each browser uses different methods to determine that a particular URL is in fact a DjVu document. Web server normally provide a MIME type to web browsers. The official MIME  type for DjVu documents is <code>image/vnd.djvu</code>. For compatibility with ancient versions of the DjVu viewer, it is common to use instead the experimental MIME  type <code>image/x-djvu</code> or <code>image/x.djvu</code>. Web servers should be configured to send the proper MIME  type for DjVu documents. Most web browsers also recognize files ending with <code>.djvu</code> or <code>.djv</code> as DjVu files. </p>
 <p> An easy way to check if an http server is giving an appropriate content-type is to invoke the following command with a URL corresponding to an actual DjVu file on the server.</p>
 <dl>
-<dt>
-</dt><dd> <code>curl -u </code><i>URL</i><code> | grep Content-Type</code></dd></dl>
+<dd> <code>curl -u </code><i>URL</i><code> | grep Content-Type</code></dd></dl>
 <p> The result should be one of the following, preferably the first.</p>
 <dl>
-<dt>
-</dt><dd> <code>Content-Type: image/vnd.djvu</code><br/>
+<dd> <code>Content-Type: image/vnd.djvu</code><br/>
  <code>Content-Type: image/x.djvu</code><br/>
  <code>Content-Type: image/x-djvu</code></dd></dl>
 <p> Any other MIME  type indicates a server misconfiguration. </p>
 <h2>CGI-STYLE FLAGS</h2>
 <p> The behavior of the DjVu browser plugin can be specified by augmenting the URL using a syntax similar to that used by the CGI programs. This syntax is described by the following template:</p>
 <dl>
-<dt>
-</dt><dd> <code><a rel="nofollow" href="http://.../file.djvu?djvuopts">http://&#8230;/file.djvu?djvuopts</a>&amp;</code><i>keyword=value</i><code>&amp;</code><i>keyword=value</i><code>&amp;</code><i>&#8230;</i></dd></dl>
+<dd> <code><a rel="nofollow" href="http://.../file.djvu?djvuopts">http://&#8230;/file.djvu?djvuopts</a>&amp;</code><i>keyword=value</i><code>&amp;</code><i>keyword=value</i><code>&amp;</code><i>&#8230;</i></dd></dl>
 <p> The DjVu browser plugin only recognizes keywords that appear after the word <code>djvuopts</code>. The keywords recognized by each viewer are listed in the man pages for <code><a href="/docs/linux/man/1-djview3/">djview3</a></code>(1) and <code>djview4</code>(1) Unrecognized keywords are ignored. The most common keywords are:</p>
 <dl>
 <dt><code>page=</code><i>pagenum_or_pagename</i></dt>
@@ -76,19 +73,17 @@ description: "nsdejavu – DjVu browser plugin"
 <h2>EMBEDDING DJVU IMAGES IN HTML PAGES</h2>
 <p> You can integrate DjVu content on an HTML web page with the &lt;embed&gt; tag. This method is that it will work even if your web server does not support the DjVu MIME type. The CGI style flags can be directly used as attributes of the embedding tag. The following example shows the W3C standard syntax with the OBJECT  tag:</p>
 <dl>
-<dt>
-</dt><dd> <code>&lt;object data=myfile.djvu type=image/x-djvu</code><br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> width=100% height=100% &gt;</code><br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> &lt;param name=page value=iii&gt;</code><br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> &lt;param name=zoom value=stretch&gt;</code><br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> This browser cannot render djvu data.</code><br/>
+<dd> <code>&lt;object data=myfile.djvu type=image/x-djvu</code><br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; width=100% height=100% &gt;</code><br/>
+ <code>&nbsp;&nbsp;&nbsp; &lt;param name=page value=iii&gt;</code><br/>
+ <code>&nbsp;&nbsp;&nbsp; &lt;param name=zoom value=stretch&gt;</code><br/>
+ <code>&nbsp;&nbsp;&nbsp; This browser cannot render djvu data.</code><br/>
  <code>&lt;/object&gt;</code></dd></dl>
 <p> And this is the customary syntax with the EMBED tag:</p>
 <dl>
-<dt>
-</dt><dd> <code>&lt;embed src=myfile.djvu type=image/x-djvu</code><br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> width=100% height=100%</code><br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> page=iii zoom=stretch&gt;&lt;/embed&gt;</code></dd></dl>
+<dd> <code>&lt;embed src=myfile.djvu type=image/x-djvu</code><br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; width=100% height=100%</code><br/>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; page=iii zoom=stretch&gt;&lt;/embed&gt;</code></dd></dl>
 <h2>BROWSER COMPATIBILITY</h2>
 <p> The DjVu browser plugin has been tested with several popular web browsers:</p>
 <h3>MOZILLA</h3>
@@ -102,8 +97,7 @@ description: "nsdejavu – DjVu browser plugin"
 <h3>NETSCAPE 6</h3>
 <p> The DjVuLibre plugin works nicely with Netscape 6.1 or better. It seems that Netscape 6 only recognize plugins installed inside its own plugin directory. This can be done using a symbolic link. Let us assume that Netscape 6 is installed in <i>/usr/local/netscape6</i>. The following commands should do the trick:</p>
 <dl>
-<dt>
-</dt><dd> <code>cd </code><i>/usr/local/netscape6/plugins</i><br/>
+<dd> <code>cd </code><i>/usr/local/netscape6/plugins</i><br/>
  <code>ln -s /usr/lib/mozilla/plugins/nsdejavu.so .</code><br/>
  ( or <code>ln -s /usr/lib64/mozilla/plugins/nsdejavu.so .</code> )</dd></dl>
 <h3>KONQUEROR</h3>

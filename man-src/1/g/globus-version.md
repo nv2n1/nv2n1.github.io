@@ -16,15 +16,12 @@ description: "globus-version – Display the Globus Toolkit version"
 <p> The full set of command-line options to <code>globus-version</code> are: </p>
 <p> <code>-help</code></p>
 <dl>
-<dt>
-</dt><dd> Print help and exit</dd></dl>
+<dd> Print help and exit</dd></dl>
 <p> <code>-full</code></p>
 <dl>
-<dt>
-</dt><dd> Show expanded version information</dd></dl>
+<dd> Show expanded version information</dd></dl>
 <p> <code>-dirt</code></p>
 <dl>
-<dt>
-</dt><dd> Show source code branch and timestamp</dd></dl>
+<dd> Show source code branch and timestamp</dd></dl>
 <h2>AUTHOR</h2>
 <p> Copyright &#169; 1999-2016 University of Chicago </p>

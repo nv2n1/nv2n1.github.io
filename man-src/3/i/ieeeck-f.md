@@ -20,7 +20,7 @@ description: "ieeeck.f –"
 <dd>
 <pre> IEEECK is called from the ILAENV to verify that Infinity and
  possibly NaN arithmetic is safe (i.e. will not trap).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>ISPEC</i> </dd>
@@ -42,7 +42,7 @@ description: "ieeeck.f –"
  RETURN VALUE: INTEGER
  = 0: Arithmetic failed to produce the correct answers
  = 1: Arithmetic produced the correct answers</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

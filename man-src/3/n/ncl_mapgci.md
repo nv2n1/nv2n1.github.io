@@ -4,6 +4,7 @@ name: "ncl_mapgci"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapgci/"
+description: "MAPGCI - Returns a set of points on the shortest great circle route between two user-specified points on the globe."
 ---
 
 MAPGCI - Returns a set of points on the shortest great circle route between two user-specified points on the globe. 

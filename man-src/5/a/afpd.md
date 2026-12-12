@@ -11,7 +11,7 @@ description: "afpd.conf – Configuration file used by"
 <p><a href="/docs/linux/man/8-afpd/">afpd</a>(8) to determine the setup of its file sharing services</p>
 <h2>Description</h2>
 <p>/etc/atalk//afpd.conf is the configuration file used by <code>afpd</code> to determine the behavior and configuration of the different virtual file servers that it provides. </p>
-<p> Any line not prefixed with # is interpreted. The configuration lines are composed like: server name [ options ] If a <code>&#8211;</code> is used instead of a server name, the default server is specified. Server names must be quoted if they contain spaces. They must not contain &quot;:&quot; or &quot;@&quot;. The path name must be a fully qualified path name, or a path name using either the ~ shell shorthand or any of the substitution variables, which are listed below. </p>
+<p> Any line not prefixed with # is interpreted. The configuration lines are composed like: server name [ options ] If a <code>--</code> is used instead of a server name, the default server is specified. Server names must be quoted if they contain spaces. They must not contain &quot;:&quot; or &quot;@&quot;. The path name must be a fully qualified path name, or a path name using either the ~ shell shorthand or any of the substitution variables, which are listed below. </p>
 <dl>
 <dd> <code>Note</code>  </dd>
 <p> Each server has to be configured on a <code>single</code> line. Though newline escaping is supported. </p>
@@ -178,7 +178,7 @@ third -signature user:ADMINS</pre>
 <h2>Logging Options</h2>
 <dl>
 <dd> <code>Note</code>  </dd>
-<p> Extended logging capabilities are only available if Netatalk was built using <code>&#8211;with-logfile</code>. As of Netatalk 2.0, the default is <code>&#8211;without-logfile</code> since the logger code is partially broken and needs a complete rewrite (the <code>-setuplog</code> option might not work as expected). If Netatalk was built without logger support then the daemons log to syslog. </p>
+<p> Extended logging capabilities are only available if Netatalk was built using <code>--with-logfile</code>. As of Netatalk 2.0, the default is <code>--without-logfile</code> since the logger code is partially broken and needs a complete rewrite (the <code>-setuplog</code> option might not work as expected). If Netatalk was built without logger support then the daemons log to syslog. </p>
 </dl>
 <p> -[un]setuplog &quot;<i>&lt;logtype&gt; &lt;loglevel&gt; [&lt;filename&gt;]</i>&quot;</p>
 <dl>

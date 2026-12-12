@@ -4,6 +4,7 @@ name: "stdweibull_distributionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdweibull_distributionoperator/"
+description: "std::weibull_distribution<RealType>::operator() - std::weibull_distribution<RealType>::operator()"
 ---
 
 std::weibull_distribution&lt;RealType&gt;::operator() - std::weibull_distribution&lt;RealType&gt;::operator()

@@ -16,21 +16,21 @@ description: "cmp – compare two files byte by byte"
 <p> The optional SKIP1 and SKIP2 specify the number of bytes to skip at the beginning of each file (zero by default). </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-b</code>, <code>&#8211;print-bytes</code></dt>
+<dt><code>-b</code>, <code>--print-bytes</code></dt>
 <dd> print differing bytes</dd>
-<dt><code>-i</code>, <code>&#8211;ignore-initial</code>=<i>SKIP</i></dt>
+<dt><code>-i</code>, <code>--ignore-initial</code>=<i>SKIP</i></dt>
 <dd> skip first SKIP bytes of both inputs</dd>
-<dt><code>-i</code>, <code>&#8211;ignore-initial</code>=<i>SKIP1</i>:SKIP2</dt>
+<dt><code>-i</code>, <code>--ignore-initial</code>=<i>SKIP1</i>:SKIP2</dt>
 <dd> skip first SKIP1 bytes of FILE1 and first SKIP2 bytes of FILE2</dd>
-<dt><code>-l</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-l</code>, <code>--verbose</code></dt>
 <dd> output byte numbers and differing byte values</dd>
-<dt><code>-n</code>, <code>&#8211;bytes</code>=<i>LIMIT</i></dt>
+<dt><code>-n</code>, <code>--bytes</code>=<i>LIMIT</i></dt>
 <dd> compare at most LIMIT bytes</dd>
-<dt><code>-s</code>, <code>&#8211;quiet</code>, <code>&#8211;silent</code></dt>
+<dt><code>-s</code>, <code>--quiet</code>, <code>--silent</code></dt>
 <dd> suppress all normal output</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> SKIP values may be followed by the following multiplicative suffixes: kB 1000, K 1024, MB 1,000,000, M 1,048,576, GB 1,000,000,000, G 1,073,741,824, and so on for T, P, E, Z, Y. </p>
 <p> If a FILE is &#8216;-&#8216; or missing, read standard input. Exit status is 0 if inputs are the same, 1 if different, 2 if trouble.</p>
@@ -47,6 +47,5 @@ description: "cmp – compare two files byte by byte"
 <p> <a href="/docs/linux/man/1-diff/">diff</a>(1), <a href="/docs/linux/man/1-diff3/">diff3</a>(1), <a href="/docs/linux/man/1-sdiff/">sdiff</a>(1) </p>
 <p> The full documentation for <code>cmp</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>cmp</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info cmp</code></dd></dl>
+<dd> <code>info cmp</code></dd></dl>
 <p> should give you access to the complete manual. </p>

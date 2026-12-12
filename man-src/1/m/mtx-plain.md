@@ -10,22 +10,22 @@ description: "mtx-plain – Plain TeX Runner"
 
 <p>&nbsp;mtx-plain &#8211; Plain TeX Runner </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script plain [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script plain [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>Plain TeX Runner</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;make</code></dt>
+<dt><code>--make</code></dt>
 <dd> create format file</dd>
-<dt><code>&#8211;fonts</code></dt>
+<dt><code>--fonts</code></dt>
 <dd> create plain font database</dd>
-<dt><code>&#8211;run</code></dt>
+<dt><code>--run</code></dt>
 <dd> process file</dd>
-<dt><code>&#8211;format=string</code></dt>
+<dt><code>--format=string</code></dt>
 <dd> format name (default: luatex-plain)</dd>
-<dt><code>&#8211;engine=string</code></dt>
+<dt><code>--engine=string</code></dt>
 <dd> engine to use (default: luatex)</dd>
-<dt><code>&#8211;jit</code></dt>
+<dt><code>--jit</code></dt>
 <dd> use luajittex</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

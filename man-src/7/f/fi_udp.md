@@ -4,6 +4,7 @@ name: "fi_udp"
 section: "7"
 letter: "f"
 url: "/docs/linux/man/7-fi_udp/"
+description: "fi_udp - The UDP Fabric Provider"
 ---
 
 fi_udp - The UDP Fabric Provider

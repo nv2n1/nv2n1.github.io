@@ -47,7 +47,7 @@ description: "pam_namespace – PAM module for configuring namespace for a sessi
 <dd>Useful for services which do not use pam_selinux for changing the SELinux context with setexeccon call. The module will use the default SELinux context of the user for the level and context polyinstantiation.</dd></dl>
 <p> <code>mount_private</code></p>
 <dl>
-<dd>This option can be used on systems where the / mount point or its submounts are made shared (for example with a <code>mount &#8211;make-rshared /</code> command). The module will mark the whole directory tree so any mount and unmount operations in the polyinstantiation namespace are private. Normally the pam_namespace will try to detect the shared / mount point and make the polyinstantiated directories private automatically. This option has to be used just when only a subtree is shared and / is not. </dd>
+<dd>This option can be used on systems where the / mount point or its submounts are made shared (for example with a <code>mount --make-rshared /</code> command). The module will mark the whole directory tree so any mount and unmount operations in the polyinstantiation namespace are private. Normally the pam_namespace will try to detect the shared / mount point and make the polyinstantiated directories private automatically. This option has to be used just when only a subtree is shared and / is not. </dd>
 <p> Note that mounts and unmounts done in the private namespace will not affect the parent namespace if this option is used or when the shared / mount point is autodetected.</dl>
 <h2>Module Types Provided</h2>
 <p>Only the <code>session</code> module type is provided. The module must not be called from multithreaded processes.</p>

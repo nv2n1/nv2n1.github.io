@@ -4,6 +4,7 @@ name: "stdexperimentalrangesinvocablestdexperimentalrangesregularinvocable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesinvocablestdexperimentalrangesregularinvocable/"
+description: "std::experimental::ranges::Invocable,std::experimental::ranges::RegularInvocable -..."
 ---
 
 std::experimental::ranges::Invocable,std::experimental::ranges::RegularInvocable - std::experimental::ranges::Invocable,std::experimental::ranges::RegularInvocable

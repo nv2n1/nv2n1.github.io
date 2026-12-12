@@ -5,6 +5,7 @@ name: "gkermit"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gkermit/"
+description: "gkermit - G-Kermit (GNU Kermit) 1.00 file transfer software."
 ---
 
 gkermit - G-Kermit (GNU Kermit) 1.00 file transfer software.
@@ -82,11 +83,11 @@ $ gkermit - s hello.c &lt; --Send the hello.c file
 </pre> it pauses for a second and then sends its first packet. What happens next depends on the capabilities of your terminal emulator: 
 
  
- &bull;<tt>&nbsp;<wbr>&nbsp;<wbr></tt>If your emulator supports Kermit &quot;autodownloads&quot; then it receives the
+ &bull;<tt>&nbsp;&nbsp;</tt>If your emulator supports Kermit &quot;autodownloads&quot; then it receives the
  file automatically and puts you back in the terminal screen when done. 
 
  
- &bull;<tt>&nbsp;<wbr>&nbsp;<wbr></tt>Otherwise, you'll need to take whatever action is required by your
+ &bull;<tt>&nbsp;&nbsp;</tt>Otherwise, you'll need to take whatever action is required by your
  emulator to get its attention: a mouse action, a keystroke like Alt-x, or a character sequence like Ctrl-\ or Ctrl-] followed by the letter &quot;c&quot; (this is called &quot;escaping back&quot;) and then tell it to receive the file. When the transfer is complete, you must instruct your emulator to go back to its terminal screen. 
 
  During file transfer, most terminal emulators put up some kind of running display of the file transfer progress. 
@@ -174,21 +175,21 @@ $ gkermit - s hello.c &lt; --Send the hello.c file
  File transfers can fail for a number of reasons: 
 
  
- &bull;<tt>&nbsp;<wbr>&nbsp;<wbr></tt>Lack of read access to a source file.
+ &bull;<tt>&nbsp;&nbsp;</tt>Lack of read access to a source file.
  
- &bull;<tt>&nbsp;<wbr>&nbsp;<wbr></tt>Lack of write access to a target directory.
+ &bull;<tt>&nbsp;&nbsp;</tt>Lack of write access to a target directory.
  
- &bull;<tt>&nbsp;<wbr>&nbsp;<wbr></tt>Lack of adequate flow control.
+ &bull;<tt>&nbsp;&nbsp;</tt>Lack of adequate flow control.
  
- &bull;<tt>&nbsp;<wbr>&nbsp;<wbr></tt>Use of streaming on an unreliable connection.
+ &bull;<tt>&nbsp;&nbsp;</tt>Use of streaming on an unreliable connection.
  
- &bull;<tt>&nbsp;<wbr>&nbsp;<wbr></tt>Excessive unprefixing of control characters.
+ &bull;<tt>&nbsp;&nbsp;</tt>Excessive unprefixing of control characters.
  
- &bull;<tt>&nbsp;<wbr>&nbsp;<wbr></tt>Sending bare 8-bit data on a 7-bit connection.
+ &bull;<tt>&nbsp;&nbsp;</tt>Sending bare 8-bit data on a 7-bit connection.
  
- &bull;<tt>&nbsp;<wbr>&nbsp;<wbr></tt>Packets too long for receiver's buffers.
+ &bull;<tt>&nbsp;&nbsp;</tt>Packets too long for receiver's buffers.
  
- &bull;<tt>&nbsp;<wbr>&nbsp;<wbr></tt>Timeout interval too short for connection.
+ &bull;<tt>&nbsp;&nbsp;</tt>Timeout interval too short for connection.
  
  
 

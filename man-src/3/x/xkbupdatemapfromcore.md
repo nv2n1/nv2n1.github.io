@@ -11,12 +11,11 @@ description: "XkbUpdateMapFromCore – Update a local Xkb keyboard map to reflec
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Bool XkbUpdateMapFromCore</code> <code>(XkbDescPtr </code><i>xkb</i><code>,</code> <code>KeyCode </code><i>first_key</i><code>,</code> <code>int </code><i>num_keys</i><code>,</code> <code>int </code><i>map_width</i><code>,</code> <code>KeySym *</code><i>core_keysyms</i><code>,</code> <code>XkbChangesPtr </code><i>changes</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; xkb</i></dt>
-<dd>
-</dd><dd>keyboard description to update</dd>
+<dd>keyboard description to update</dd>
 <dt><i>&#8211; first_key</i></dt>
 <dd>keycode of first key description to update</dd>
 <dt><i>&#8211; num_keys</i></dt>

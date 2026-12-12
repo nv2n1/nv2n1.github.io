@@ -19,8 +19,7 @@ mongoc_bulk_operation_update (mongoc_bulk_operation_t *bulk,
 <p> This function queues an update as part of a bulk operation. This does not execute the operation. To execute the entirety of the bulk operation call <code><a href="/docs/linux/man/3-mongoc_bulk_operation_execute/">mongoc_bulk_operation_execute</a>(3)</code> \&amp;. </p>
 <p> <code>NOTE</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> <code>document</code> MUST only contain fields whose key starts with <code>$</code> \&amp;. See the update document specification for more details.</dd></dl>
+<dd> <code>document</code> MUST only contain fields whose key starts with <code>$</code> \&amp;. See the update document specification for more details.</dd></dl>
 <h2>Parameters</h2>
 <dl COMPACT>
 <dt><code>bulk</code></dt>

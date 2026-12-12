@@ -15,11 +15,11 @@ description: "clamdtop – monitor the Clam AntiVirus Daemon"
 <p> clamdtop is a tool to monitor one or multiple clamd(s). It has a (color) ncurses interface, that shows the jobs in clamd&#8217;s queue, memory usage, and information about the loaded signature database. You can specify on the command-line to which clamd(s) it should connect to. By default it will attempt to connect to the local clamd as defined in clamd.conf. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display help information and exit.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Print version number and exit.</dd>
-<dt><code>&#8211;config-file=FILE</code></dt>
+<dt><code>--config-file=FILE</code></dt>
 <dd> Read clamd settings from FILE, to determine how to connect to it.</dd>
 <dt><code>clamdspec</code></dt>
 <dd> Specifies the clamd to connect to: either a path to the local (unix domain) socket of clamd, or an IP address and an port number (that defaults to 3310) to connect to a local or remote clamd using TCP/IP. </dd>
@@ -115,7 +115,7 @@ description: "clamdtop – monitor the Clam AntiVirus Daemon"
 <p> <code>clamdtop</code></p>
 </dd><dt>(2) To connect to the clamd configured in another clamd.conf:</dt>
 <dd>
-<p> <code>clamdtop &#8211;config-file=/path/to/clamd.conf </p>
+<p> <code>clamdtop --config-file=/path/to/clamd.conf </p>
 </dd><dt>(3) To connect to a clamd running on another machine (192.168.0.3) on the LAN:</dt>
 <dd>
 <p> clamdtop 192.168.0.3</code> </p>
@@ -131,7 +131,7 @@ description: "clamdtop – monitor the Clam AntiVirus Daemon"
 <p> 0 : Normal terminator</p>
 <dl>
 <dt>&gt;0: Error occured.</dt>
-<dd></dd></dl>
+</dl>
 <h2>CREDITS</h2>
 <p> Please check the full documentation for credits.</p>
 <h2>AUTHOR</h2>

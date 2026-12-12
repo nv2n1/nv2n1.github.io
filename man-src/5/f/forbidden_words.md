@@ -4,6 +4,7 @@ name: "forbidden_words"
 section: "5"
 letter: "f"
 url: "/docs/linux/man/5-forbidden_words/"
+description: "forbidden_words.conf - configuration file for libreport."
 ---
 
 forbidden_words.conf - configuration file for libreport.

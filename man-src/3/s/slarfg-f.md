@@ -31,7 +31,7 @@ description: "slarfg.f –"
  If the elements of x are all zero, then tau = 0 and H is taken to be
  the unit matrix.
  Otherwise 1 &lt;= tau &lt;= 2.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -52,7 +52,7 @@ description: "slarfg.f –"
 <p><i>TAU</i> </p>
 <pre> TAU is REAL
  The value tau.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

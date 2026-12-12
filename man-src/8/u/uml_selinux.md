@@ -48,7 +48,7 @@ description: "uml_selinux – Security Enhanced Linux Policy for the uml process
 <p> <code>cifs_t</code> </p>
 <p> <code>nfs_t</code> </p>
 <p> <code>uml_rw_t</code> </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/home/[^/]+/.uml(/.*)?</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/home/[^/]+/.uml(/.*)?</p>
 <p> <code>uml_tmp_t</code> </p>
 <p> <code>uml_tmpfs_t</code></p>
 <h2>File Contexts</h2>

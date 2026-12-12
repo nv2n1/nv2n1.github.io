@@ -11,7 +11,7 @@ description: "xfs_fsr – filesystem reorganizer for XFS"
 <h2>Synopsis</h2>
 <pre><code>xfs_fsr</code> [<code>-vdg</code>] [<code>-t</code> seconds] [<code>-p</code> passes] [<code>-f</code> leftoff] [<code>-m</code> mtab]
 <code>xfs_fsr</code> [<code>-vdg</code>] [xfsdev | file] ...
-<br>
+<br/>
 <code>xfs_fsr -V</code></pre>
 <h2>Description</h2>
 <p><i>xfs_fsr</i> is applicable only to XFS filesystems. <i>xfs_fsr</i> improves the organization of mounted filesystems. The reorganization algorithm operates on one file at a time, compacting or otherwise improving the layout of the file extents (contiguous blocks of file data). The following options are accepted by <i>xfs_fsr</i>. The <code>-m</code>, <code>-t</code>, and <code>-f</code> options have no meaning if any filesystems or files are specified on the command line.</p>

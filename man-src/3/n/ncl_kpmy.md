@@ -4,6 +4,7 @@ name: "ncl_kpmy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_kpmy/"
+description: "KPMY - Converts from plotter address unit coordinates to metacode coordinates."
 ---
 
 KPMY - Converts from plotter address unit coordinates to metacode coordinates.

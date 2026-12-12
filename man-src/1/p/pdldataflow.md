@@ -4,6 +4,7 @@ name: "pdldataflow"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pdldataflow/"
+description: "PDL::Dataflow -- description of the dataflow philosophy"
 ---
 
 PDL::Dataflow -- description of the dataflow philosophy 
@@ -119,10 +120,10 @@ PDL::Dataflow -- description of the dataflow philosophy
  Blah blah blah XXX more explanation
 <h2>Limitations</h2>Dataflow as such is a fairly limited addition on top of Perl. To get a more refined addition, the internals of Perl need to be hacked a little. A true implementation would enable flow of everything, including
 <dl><dt>data
-</dt><dd></dd><dt>data size
-</dt><dd></dd><dt>datatype
-</dt><dd></dd><dt>operations
-</dt><dd></dd></dl>
+</dt><dt>data size
+</dt><dt>datatype
+</dt><dt>operations
+</dt></dl>
  
 
  At the moment we only have the first two (hey, 50% in a couple of months is not bad ;) but even this is useful by itself. However, especially the last one is desirable since it would add the possibility of flowing closures from place to place and would make many things more flexible. 

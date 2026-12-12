@@ -32,26 +32,19 @@ description: "pdffonts – Portable Document Format (PDF) font analyzer (version
 <dd> the font dictionary object ID (number and generation)</dd></dl>
 <p> PDF files can contain the following types of fonts: </p>
 <dl>
-<dt>
-</dt><dd> Type 1</dd></dl>
+<dd> Type 1</dd></dl>
 <dl>
-<dt>
-</dt><dd> Type 1C &#8211; aka Compact Font Format (CFF)</dd></dl>
+<dd> Type 1C &#8211; aka Compact Font Format (CFF)</dd></dl>
 <dl>
-<dt>
-</dt><dd> Type 3</dd></dl>
+<dd> Type 3</dd></dl>
 <dl>
-<dt>
-</dt><dd> TrueType</dd></dl>
+<dd> TrueType</dd></dl>
 <dl>
-<dt>
-</dt><dd> CID Type 0 &#8211; 16-bit font with no specified type</dd></dl>
+<dd> CID Type 0 &#8211; 16-bit font with no specified type</dd></dl>
 <dl>
-<dt>
-</dt><dd> CID Type 0C &#8211; 16-bit PostScript CFF font</dd></dl>
+<dd> CID Type 0C &#8211; 16-bit PostScript CFF font</dd></dl>
 <dl>
-<dt>
-</dt><dd> CID TrueType &#8211; 16-bit TrueType font</dd></dl>
+<dd> CID TrueType &#8211; 16-bit TrueType font</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-f</code><i> number</i></dt>
@@ -67,7 +60,7 @@ description: "pdffonts – Portable Document Format (PDF) font analyzer (version
 <dt><code>-v</code></dt>
 <dd> Print copyright and version information.</dd>
 <dt><code>-h</code></dt>
-<dd> Print usage information. (<code>-help</code> and <code>&#8211;help</code> are equivalent.)</dd></dl>
+<dd> Print usage information. (<code>-help</code> and <code>--help</code> are equivalent.)</dd></dl>
 <h2>EXIT CODES</h2>
 <p> The Xpdf tools use the following exit codes:</p>
 <dl>

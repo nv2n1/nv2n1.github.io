@@ -13,8 +13,7 @@ description: "wimax_msg_data_len – Return a pointer and size of a message's pa
 <h2>Arguments</h2>
 <p><i>msg</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to a message created with <code>wimax_msg_alloc</code></dd></dl>
+<dd>Pointer to a message created with <code>wimax_msg_alloc</code></dd></dl>
 <p> <i>size</i></p>
 <dl>
 <dd>Pointer to where to store the message&#8217;s size</dd></dl>

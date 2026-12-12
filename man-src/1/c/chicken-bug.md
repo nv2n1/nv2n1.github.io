@@ -17,11 +17,11 @@ description: "chicken-bug – generates a bug report from user input"
 <dd> Show usage information. </dd>
 <dt><code>-to-stdout</code></dt>
 <dd> Write bug report to standard output instead of writing it to a file. </dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Read user input from standard input, even if files are given on the command line. </dd>
 </dl>
 <h2>DESCRIPTION</h2>
-<p> <i>chicken-bug</i> generates a bug report file that collects user-input, optional files and system information obtained from the installed CHICKEN executables and libraries. Non-option arguments given on the command line are inserted into the bug report. If no option is given, or if <code>&#8211;</code> has been passed on the command line, then a description of the problem is read from standard input, until EOF (CTRL-D) or a line consisting only of &quot;.&quot; (period) is read. </p>
+<p> <i>chicken-bug</i> generates a bug report file that collects user-input, optional files and system information obtained from the installed CHICKEN executables and libraries. Non-option arguments given on the command line are inserted into the bug report. If no option is given, or if <code>--</code> has been passed on the command line, then a description of the problem is read from standard input, until EOF (CTRL-D) or a line consisting only of &quot;.&quot; (period) is read. </p>
 <p> The bug report will be written to a file in the current directory, which should be sent to CHICKEN maintainers as it contains various useful bits of information that make it easier to classify the problem described. </p>
 <p> Bug reports should be as detailed as possible. It is also very helpful to include code that reproduces the problem. The more detailed the input and the more thorough the description is, the easier you make it for the CHICKEN developers to help you. </p>
 <h2>BUGS</h2>

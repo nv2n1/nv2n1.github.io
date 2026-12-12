@@ -97,50 +97,43 @@ then
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-a image</code></dt>
-<dd>
-</dd><dt><code>&#8211;add image</code></dt>
+<dt><code>--add image</code></dt>
 <dd> Add a block device or virtual machine image. </dd>
 <p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format=..</i> option.</p>
 <dt><code>-a </code><code>URI</code></dt>
-<dd>
-</dd><dt><code>&#8211;add </code><code>URI</code></dt>
+<dt><code>--add </code><code>URI</code></dt>
 <dd> Add a remote disk. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
 <dt><code>-c </code><code>URI</code></dt>
-<dd>
-</dd><dt><code>&#8211;connect </code><code>URI</code></dt>
+<dt><code>--connect </code><code>URI</code></dt>
 <dd> When used in conjunction with the <i>-d</i> option, this specifies the libvirt URI to use. The default is to use the default libvirt connection.</dd>
 <dt><code>-d libvirt-domain</code></dt>
-<dd>
-</dd><dt><code>&#8211;domain libvirt-domain</code></dt>
+<dt><code>--domain libvirt-domain</code></dt>
 <dd> Add disks from the named libvirt domain. If the <i>&#8211;ro</i> option is also used, then any libvirt domain can be used. However in write mode, only libvirt domains which are shut down can be named here. </dd>
 <p> Domain UUIDs can be used instead of names.</p>
-<dt><code>&#8211;dir-cache-timeout N</code></dt>
+<dt><code>--dir-cache-timeout N</code></dt>
 <dd> Set the readdir cache timeout to <i>N</i> seconds, the default being 60 seconds. The readdir cache [actually, there are several semi-independent caches] is populated after a <i><a href="/docs/linux/man/2-readdir/">readdir</a></i>(2) call with the stat and extended attributes of the files in the directory, in anticipation that they will be requested soon after. </dd>
 <p> There is also a different attribute cache implemented by FUSE (see the FUSE option <i>-o attr_timeout</i>), but the FUSE cache does not anticipate future requests, only cache existing ones.</p>
-<dt><code>&#8211;echo-keys</code></dt>
+<dt><code>--echo-keys</code></dt>
 <dd> When prompting for keys and passphrases, guestfish normally turns echoing off so you cannot see what you are typing. If you are not worried about Tempest attacks and there is no one else in the room you can specify this flag to see what you are typing.</dd>
-<dt><code>&#8211;fd=FD</code></dt>
+<dt><code>--fd=FD</code></dt>
 <dd> Specify a pipe or eventfd file descriptor. When the mountpoint is ready to be used, guestmount writes a single byte to this file descriptor. This can be used in conjunction with <i>&#8211;no-fork</i> in order to run guestmount captive under another process.</dd>
-<dt><code>&#8211;format=raw|qcow2|..</code></dt>
-<dd>
-</dd><dt><code>&#8211;format</code></dt>
+<dt><code>--format=raw|qcow2|..</code></dt>
+<dt><code>--format</code></dt>
 <dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>&#8211;format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
 <p> If you have untrusted raw-format guest disk images, you should use this option to specify the disk format. This avoids a possible security problem with malicious guests (CVE-2010-3851). See also &#8220;guestfs_add_drive_opts&#8221; in <i>guestfs</i>(3).</p>
-<dt><code>&#8211;fuse-help</code></dt>
+<dt><code>--fuse-help</code></dt>
 <dd> Display help on special FUSE options (see <i>-o</i> below).</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display brief help and exit.</dd>
 <dt><code>-i</code></dt>
-<dd>
-</dd><dt><code>&#8211;inspector</code></dt>
+<dt><code>--inspector</code></dt>
 <dd> Using <i><a href="/docs/linux/man/1-virt-inspector/">virt-inspector</a></i>(1) code, inspect the disks looking for an operating system and mount filesystems as they would be mounted on the real virtual machine.</dd>
-<dt><code>&#8211;keys-from-stdin</code></dt>
+<dt><code>--keys-from-stdin</code></dt>
 <dd> Read key or passphrase parameters from stdin. The default is to try to read passphrases from the user by opening <i>/dev/tty</i>.</dd>
-<dt><code>&#8211;live</code></dt>
+<dt><code>--live</code></dt>
 <dd> Connect to a live virtual machine. (Experimental, see &#8220;ATTACHING TO RUNNING DAEMONS&#8221; in <i>guestfs</i>(3)).</dd>
 <dt><code>-m dev[:mountpoint[:options[:fstype]]</code></dt>
-<dd>
-</dd><dt><code>&#8211;mount dev[:mountpoint[:options[:fstype]]]</code></dt>
+<dt><code>--mount dev[:mountpoint[:options[:fstype]]]</code></dt>
 <dd> Mount the named partition or logical volume on the given mountpoint <code>in the guest</code> (this has nothing to do with mountpoints in the host). </dd>
 <p> If the mountpoint is omitted, it defaults to <i>/</i>. You have to mount something on <i>/</i>. </p>
 <p> The third (and rarely used) part of the mount parameter is the list of mount options used to mount the underlying filesystem. If this is not given, then the mount options are either the empty string or <tt>&quot;ro&quot;</tt> (the latter if the <i>&#8211;ro</i> flag is used). By specifying the mount options, you override this default choice. Probably the only time you would use this is to enable ACLs and/or extended attributes if the filesystem can support them: </p>
@@ -148,15 +141,13 @@ then
  -m /dev/sda1:/:acl,user_xattr
 </pre>
 <p> The fourth part of the parameter is the filesystem driver to use, such as <tt>&quot;ext3&quot;</tt> or <tt>&quot;ntfs&quot;</tt>. This is rarely needed, but can be useful if multiple drivers are valid for a filesystem (eg: <tt>&quot;ext2&quot;</tt> and <tt>&quot;ext3&quot;</tt>), or if libguestfs misidentifies a filesystem.</p>
-<dt><code>&#8211;no-fork</code></dt>
+<dt><code>--no-fork</code></dt>
 <dd> Don&#8217;t daemonize (or fork into the background).</dd>
 <dt><code>-n</code></dt>
-<dd>
-</dd><dt><code>&#8211;no-sync</code></dt>
+<dt><code>--no-sync</code></dt>
 <dd> By default, we attempt to sync the guest disk when the FUSE mountpoint is unmounted. If you specify this option, then we don&#8217;t attempt to sync the disk. See the discussion of autosync in the <i>guestfs</i>(3) manpage.</dd>
 <dt><code>-o option</code></dt>
-<dd>
-</dd><dt><code>&#8211;option option</code></dt>
+<dt><code>--option option</code></dt>
 <dd> Pass extra options to FUSE. </dd>
 <p> To get a list of all the extra options supported by FUSE, use the command below. Note that only the FUSE <i>-o</i> options can be passed, and only some of them are a good idea. </p>
 <pre>
@@ -180,43 +171,35 @@ then
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;pid-file filename</code></dt>
+<dt><code>--pid-file filename</code></dt>
 <dd> Write the PID of the guestmount worker process to <tt>&quot;filename&quot;</tt>.</dd>
 <dt><code>-r</code></dt>
-<dd>
-</dd><dt><code>&#8211;ro</code></dt>
+<dt><code>--ro</code></dt>
 <dd> Add devices and mount everything read-only. Also disallow writes and make the disk appear read-only to FUSE. </dd>
 <p> This is highly recommended if you are not going to edit the guest disk. If the guest is running and this option is <i>not</i> supplied, then there is a strong risk of disk corruption in the guest. We try to prevent this from happening, but it is not always possible. </p>
 <p> See also &#8220;OPENING DISKS FOR READ AND WRITE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</p>
-<dt><code>&#8211;selinux</code></dt>
+<dt><code>--selinux</code></dt>
 <dd> This option is provided for backwards compatibility and does nothing.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Enable verbose messages from underlying libguestfs.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display the program version and exit.</dd>
 <dt><code>-w</code></dt>
-<dd>
-</dd><dt><code>&#8211;rw</code></dt>
+<dt><code>--rw</code></dt>
 <dd> This changes the <i>-a</i>, <i>-d</i> and <i>-m</i> options so that disks are added and mounts are done read-write. </dd>
 <p> See &#8220;OPENING DISKS FOR READ AND WRITE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</p>
 <dt><code>-x</code></dt>
-<dd>
-</dd><dt><code>&#8211;trace</code></dt>
+<dt><code>--trace</code></dt>
 <dd> Trace libguestfs calls and entry into each FUSE function. </dd>
 <p> This also stops the daemon from forking into the background (see <i>&#8211;no-fork</i>).</dl>
 <h2>FILES</h2>
 <dl>
 <dt>$XDG_CONFIG_HOME/libguestfs/libguestfs-tools.conf</dt>
-<dd>
-</dd><dt>$HOME/.libguestfs-tools.rc</dt>
-<dd>
-</dd><dt>$XDG_CONFIG_DIRS/libguestfs/libguestfs-tools.conf</dt>
-<dd>
-</dd><dt>/etc/libguestfs-tools.conf</dt>
+<dt>$HOME/.libguestfs-tools.rc</dt>
+<dt>$XDG_CONFIG_DIRS/libguestfs/libguestfs-tools.conf</dt>
+<dt>/etc/libguestfs-tools.conf</dt>
 <dd> This configuration file controls the default read-only or read-write mode (<i>&#8211;ro</i> or <i>&#8211;rw</i>). </dd>
 <p> See <i><a href="/docs/linux/man/5-libguestfs-tools-conf/">libguestfs-tools.conf</a></i>(5).</dl>
 <h2>EXIT STATUS</h2>

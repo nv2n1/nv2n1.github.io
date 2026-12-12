@@ -75,8 +75,7 @@ GRANT <i>role</i> [, ...] TO <i>rolename</i> [, ...] [ WITH ADMIN OPTION ]</pre>
 <dt><code>CONNECT</code></dt>
 <dd>Allows the user to connect to the specified database. This privilege is checked at connection startup (in addition to checking any restrictions imposed by <i>pg_hba.conf</i>).</dd>
 <dt><code>TEMPORARY</code></dt>
-<dd>
-</dd><dt><code>TEMP</code></dt>
+<dt><code>TEMP</code></dt>
 <dd>Allows temporary tables to be created while using the specified database.</dd>
 <dt><code>EXECUTE</code></dt>
 <dd>Allows the use of the specified function and the use of any operators that are implemented on top of the function. This is the only type of privilege that is applicable to functions. (This syntax works for aggregate functions, as well.)</dd>

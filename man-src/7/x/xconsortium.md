@@ -4,6 +4,7 @@ name: "xconsortium"
 section: "7"
 letter: "x"
 url: "/docs/linux/man/7-xconsortium/"
+description: "XConsortium - X Consortium information"
 ---
 
 XConsortium - X Consortium information

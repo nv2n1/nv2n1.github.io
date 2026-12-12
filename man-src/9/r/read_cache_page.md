@@ -13,8 +13,7 @@ description: "read_cache_page – read into page cache, fill it if needed"
 <h2>Arguments</h2>
 <p><i>mapping</i></p>
 <dl>
-<dd>
-</dd><dd>the page&#8217;s address_space</dd></dl>
+<dd>the page&#8217;s address_space</dd></dl>
 <p> <i>index</i></p>
 <dl>
 <dd>the page index</dd></dl>

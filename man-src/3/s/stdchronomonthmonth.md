@@ -4,6 +4,7 @@ name: "stdchronomonthmonth"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronomonthmonth/"
+description: "std::chrono::month::month - std::chrono::month::month"
 ---
 
 std::chrono::month::month - std::chrono::month::month

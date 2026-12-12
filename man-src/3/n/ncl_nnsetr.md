@@ -4,6 +4,7 @@ name: "ncl_nnsetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_nnsetr/"
+description: "NNSETR - Sets the value of an internal parameter of type REAL."
 ---
 
 NNSETR - Sets the value of an internal parameter of type REAL.

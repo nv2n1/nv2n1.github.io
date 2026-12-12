@@ -13,8 +13,7 @@ description: "ata_link_next – link iteration helper"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>the previous link, NULL to start</dd></dl>
+<dd>the previous link, NULL to start</dd></dl>
 <p> <i>ap</i></p>
 <dl>
 <dd>ATA port containing links to iterate</dd></dl>

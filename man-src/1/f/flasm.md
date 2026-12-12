@@ -49,5 +49,5 @@ description: "flasm – A swf bytecode assembler/disassembler"
 <p> <i><a rel="nofollow" href="http://www.nowrap.de/flasm.html">http://www.nowrap.de/flasm.html</a></i></p>
 <h2>AUTHORS</h2>
 <p> Copyright (c) 2001 Opaque Industries<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(c)&nbsp;<wbr>2002-2004 Igor Kogan </p>
+&nbsp;&nbsp;&nbsp;&nbsp;(c)&nbsp;2002-2004 Igor Kogan </p>
 <p> All rights reserved. See LICENSE.TXT for terms of use. </p>

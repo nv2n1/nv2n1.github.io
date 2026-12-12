@@ -15,12 +15,10 @@ description: "guilt-commit – Commit specified number of patches"
 <h2>OPTIONS</h2>
 <p> &#8211;all, -a</p>
 <dl>
-<dt>
-</dt><dd> Commit all applied patches</dd></dl>
+<dd> Commit all applied patches</dd></dl>
 <p> -n &lt;num&gt;</p>
 <dl>
-<dt>
-</dt><dd> Commit &lt;num&gt; bottom most patches</dd></dl>
+<dd> Commit &lt;num&gt; bottom most patches</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[][1]&gt;</p>
 <h2>DOCUMENTATION</h2>
@@ -32,6 +30,5 @@ description: "guilt-commit – Commit specified number of patches"
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 </dl>

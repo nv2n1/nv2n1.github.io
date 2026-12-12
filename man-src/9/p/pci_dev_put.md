@@ -4,6 +4,7 @@ name: "pci_dev_put"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_dev_put/"
+description: "pci_dev_put - release a use of the pci device structure"
 ---
 
 pci_dev_put - release a use of the pci device structure
@@ -15,7 +16,7 @@ pci_dev_put - release a use of the pci device structure
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device that's been disconnected</dd></dl>
+<dl><dd>device that's been disconnected</dd></dl>
 
 <h2>Description</h2>
 

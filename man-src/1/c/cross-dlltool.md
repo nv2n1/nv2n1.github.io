@@ -10,30 +10,30 @@ description: "dlltool – Create files needed to build and use DLLs."
 
 <p> dlltool &#8211; Create files needed to build and use DLLs. </p>
 <h2>SYNOPSIS</h2>
-<p> dlltool [<code>-d</code>|<code>&#8211;input-def</code> <i>def-file-name</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-b</code>|<code>&#8211;base-file</code>&nbsp;<wbr><i>base-file-name</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-e</code>|<code>&#8211;output-exp</code>&nbsp;<wbr><i>exports-file-name</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-z</code>|<code>&#8211;output-def</code>&nbsp;<wbr><i>def-file-name</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-l</code>|<code>&#8211;output-lib</code>&nbsp;<wbr><i>library-file-name</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-y</code>|<code>&#8211;output-delaylib</code>&nbsp;<wbr><i>library-file-name</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;export-all-symbols</code>]&nbsp;<wbr>[<code>&#8211;no-export-all-symbols</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;exclude-symbols</code>&nbsp;<wbr><i>list</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;no-default-excludes</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-S</code>|<code>&#8211;as</code>&nbsp;<wbr><i>path-to-assembler</i>]&nbsp;<wbr>[<code>-f</code>|<code>&#8211;as-flags</code>&nbsp;<wbr><i>options</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-D</code>|<code>&#8211;dllname</code>&nbsp;<wbr><i>name</i>]&nbsp;<wbr>[<code>-m</code>|<code>&#8211;machine</code>&nbsp;<wbr><i>machine</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-a</code>|<code>&#8211;add-indirect</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-U</code>|<code>&#8211;add-underscore</code>]&nbsp;<wbr>[<code>&#8211;add-stdcall-underscore</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-k</code>|<code>&#8211;kill-at</code>]&nbsp;<wbr>[<code>-A</code>|<code>&#8211;add-stdcall-alias</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-p</code>|<code>&#8211;ext-prefix-alias</code>&nbsp;<wbr><i>prefix</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-x</code>|<code>&#8211;no-idata4</code>]&nbsp;<wbr>[<code>-c</code>|<code>&#8211;no-idata5</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;use-nul-prefixed-import-tables</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-I</code>|<code>&#8211;identify</code>&nbsp;<wbr><i>library-file-name</i>]&nbsp;<wbr>[<code>&#8211;identify-strict</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-i</code>|<code>&#8211;interwork</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-n</code>|<code>&#8211;nodelete</code>]&nbsp;<wbr>[<code>-t</code>|<code>&#8211;temp-prefix</code>&nbsp;<wbr><i>prefix</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-v</code>|<code>&#8211;verbose</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-h</code>|<code>&#8211;help</code>]&nbsp;<wbr>[<code>-V</code>|<code>&#8211;version</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>&#8211;no-leading-underscore</code>]&nbsp;<wbr>[<code>&#8211;leading-underscore</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[object-file &#8230;]</p>
+<p> dlltool [<code>-d</code>|<code>--input-def</code> <i>def-file-name</i>]<br/>
+&nbsp;&nbsp;[<code>-b</code>|<code>--base-file</code>&nbsp;<i>base-file-name</i>]<br/>
+&nbsp;&nbsp;[<code>-e</code>|<code>--output-exp</code>&nbsp;<i>exports-file-name</i>]<br/>
+&nbsp;&nbsp;[<code>-z</code>|<code>--output-def</code>&nbsp;<i>def-file-name</i>]<br/>
+&nbsp;&nbsp;[<code>-l</code>|<code>--output-lib</code>&nbsp;<i>library-file-name</i>]<br/>
+&nbsp;&nbsp;[<code>-y</code>|<code>--output-delaylib</code>&nbsp;<i>library-file-name</i>]<br/>
+&nbsp;&nbsp;[<code>--export-all-symbols</code>]&nbsp;[<code>--no-export-all-symbols</code>]<br/>
+&nbsp;&nbsp;[<code>--exclude-symbols</code>&nbsp;<i>list</i>]<br/>
+&nbsp;&nbsp;[<code>--no-default-excludes</code>]<br/>
+&nbsp;&nbsp;[<code>-S</code>|<code>--as</code>&nbsp;<i>path-to-assembler</i>]&nbsp;[<code>-f</code>|<code>--as-flags</code>&nbsp;<i>options</i>]<br/>
+&nbsp;&nbsp;[<code>-D</code>|<code>--dllname</code>&nbsp;<i>name</i>]&nbsp;[<code>-m</code>|<code>--machine</code>&nbsp;<i>machine</i>]<br/>
+&nbsp;&nbsp;[<code>-a</code>|<code>--add-indirect</code>]<br/>
+&nbsp;&nbsp;[<code>-U</code>|<code>--add-underscore</code>]&nbsp;[<code>--add-stdcall-underscore</code>]<br/>
+&nbsp;&nbsp;[<code>-k</code>|<code>--kill-at</code>]&nbsp;[<code>-A</code>|<code>--add-stdcall-alias</code>]<br/>
+&nbsp;&nbsp;[<code>-p</code>|<code>--ext-prefix-alias</code>&nbsp;<i>prefix</i>]<br/>
+&nbsp;&nbsp;[<code>-x</code>|<code>--no-idata4</code>]&nbsp;[<code>-c</code>|<code>--no-idata5</code>]<br/>
+&nbsp;&nbsp;[<code>--use-nul-prefixed-import-tables</code>]<br/>
+&nbsp;&nbsp;[<code>-I</code>|<code>--identify</code>&nbsp;<i>library-file-name</i>]&nbsp;[<code>--identify-strict</code>]<br/>
+&nbsp;&nbsp;[<code>-i</code>|<code>--interwork</code>]<br/>
+&nbsp;&nbsp;[<code>-n</code>|<code>--nodelete</code>]&nbsp;[<code>-t</code>|<code>--temp-prefix</code>&nbsp;<i>prefix</i>]<br/>
+&nbsp;&nbsp;[<code>-v</code>|<code>--verbose</code>]<br/>
+&nbsp;&nbsp;[<code>-h</code>|<code>--help</code>]&nbsp;[<code>-V</code>|<code>--version</code>]<br/>
+&nbsp;&nbsp;[<code>--no-leading-underscore</code>]&nbsp;[<code>--leading-underscore</code>]<br/>
+&nbsp;&nbsp;[object-file &#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dlltool</code> reads its inputs, which can come from the <code>-d</code> and <code>-b</code> options as well as object files specified on the command line. It then processes these inputs and if the <code>-e</code> option has been specified it creates a exports file. If the <code>-l</code> option has been specified it creates a library file and if the <code>-z</code> option has been specified it creates a def file. Any or all of the <code>-e</code>, <code>-l</code> and <code>-z</code> options can be present in one invocation of dlltool. </p>
 <p> When creating a DLL, along with the source for the DLL, it is necessary to have three other files. <code>dlltool</code> can help with the creation of these files. </p>
@@ -58,124 +58,99 @@ int my_func(void)
           gcc dll.o exports.o -o dll.dll
           gcc program.o dll.lib -o program
 </pre>
-<p> <code>dlltool</code> may also be used to query an existing import library to determine the name of the DLL to which it is associated. See the description of the <code>-I</code> or <code>&#8211;identify</code> option.</p>
+<p> <code>dlltool</code> may also be used to query an existing import library to determine the name of the DLL to which it is associated. See the description of the <code>-I</code> or <code>--identify</code> option.</p>
 <h2>OPTIONS</h2>
 <p> The command line options have the following meanings:</p>
 <dl>
 <dt><code>-d</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>&#8211;input-def</code> <i>filename</i></dt>
+<dt><code>--input-def</code> <i>filename</i></dt>
 <dd> Specifies the name of a <i>.def</i> file to be read in and processed.</dd>
 <dt><code>-b</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>&#8211;base-file</code> <i>filename</i></dt>
+<dt><code>--base-file</code> <i>filename</i></dt>
 <dd> Specifies the name of a base file to be read in and processed. The contents of this file will be added to the relocation section in the exports file generated by dlltool.</dd>
 <dt><code>-e</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>&#8211;output-exp</code> <i>filename</i></dt>
+<dt><code>--output-exp</code> <i>filename</i></dt>
 <dd> Specifies the name of the export file to be created by dlltool.</dd>
 <dt><code>-z</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>&#8211;output-def</code> <i>filename</i></dt>
+<dt><code>--output-def</code> <i>filename</i></dt>
 <dd> Specifies the name of the <i>.def</i> file to be created by dlltool.</dd>
 <dt><code>-l</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>&#8211;output-lib</code> <i>filename</i></dt>
+<dt><code>--output-lib</code> <i>filename</i></dt>
 <dd> Specifies the name of the library file to be created by dlltool.</dd>
 <dt><code>-y</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>&#8211;output-delaylib</code> <i>filename</i></dt>
+<dt><code>--output-delaylib</code> <i>filename</i></dt>
 <dd> Specifies the name of the delay-import library file to be created by dlltool.</dd>
-<dt><code>&#8211;export-all-symbols</code></dt>
-<dd> Treat all global and weak defined symbols found in the input object files as symbols to be exported. There is a small list of symbols which are not exported by default; see the <code>&#8211;no-default-excludes</code> option. You may add to the list of symbols to not export by using the <code>&#8211;exclude-symbols</code> option.</dd>
-<dt><code>&#8211;no-export-all-symbols</code></dt>
+<dt><code>--export-all-symbols</code></dt>
+<dd> Treat all global and weak defined symbols found in the input object files as symbols to be exported. There is a small list of symbols which are not exported by default; see the <code>--no-default-excludes</code> option. You may add to the list of symbols to not export by using the <code>--exclude-symbols</code> option.</dd>
+<dt><code>--no-export-all-symbols</code></dt>
 <dd> Only export symbols explicitly listed in an input <i>.def</i> file or in <code>.drectve</code> sections in the input object files. This is the default behaviour. The <code>.drectve</code> sections are created by <code>dllexport</code> attributes in the source code.</dd>
-<dt><code>&#8211;exclude-symbols</code> <i>list</i></dt>
-<dd> Do not export the symbols in <i>list</i>. This is a list of symbol names separated by comma or colon characters. The symbol names should not contain a leading underscore. This is only meaningful when <code>&#8211;export-all-symbols</code> is used.</dd>
-<dt><code>&#8211;no-default-excludes</code></dt>
-<dd> When <code>&#8211;export-all-symbols</code> is used, it will by default avoid exporting certain special symbols. The current list of symbols to avoid exporting is <code>DllMain@12</code>, <code>DllEntryPoint@0</code>, <code>impure_ptr</code>. You may use the <code>&#8211;no-default-excludes</code> option to go ahead and export these special symbols. This is only meaningful when <code>&#8211;export-all-symbols</code> is used.</dd>
+<dt><code>--exclude-symbols</code> <i>list</i></dt>
+<dd> Do not export the symbols in <i>list</i>. This is a list of symbol names separated by comma or colon characters. The symbol names should not contain a leading underscore. This is only meaningful when <code>--export-all-symbols</code> is used.</dd>
+<dt><code>--no-default-excludes</code></dt>
+<dd> When <code>--export-all-symbols</code> is used, it will by default avoid exporting certain special symbols. The current list of symbols to avoid exporting is <code>DllMain@12</code>, <code>DllEntryPoint@0</code>, <code>impure_ptr</code>. You may use the <code>--no-default-excludes</code> option to go ahead and export these special symbols. This is only meaningful when <code>--export-all-symbols</code> is used.</dd>
 <dt><code>-S</code> <i>path</i></dt>
-<dd>
-</dd><dt><code>&#8211;as</code> <i>path</i></dt>
+<dt><code>--as</code> <i>path</i></dt>
 <dd> Specifies the path, including the filename, of the assembler to be used to create the exports file.</dd>
 <dt><code>-f</code> <i>options</i></dt>
-<dd>
-</dd><dt><code>&#8211;as-flags</code> <i>options</i></dt>
+<dt><code>--as-flags</code> <i>options</i></dt>
 <dd> Specifies any specific command line options to be passed to the assembler when building the exports file. This option will work even if the <code>-S</code> option is not used. This option only takes one argument, and if it occurs more than once on the command line, then later occurrences will override earlier occurrences. So if it is necessary to pass multiple options to the assembler they should be enclosed in double quotes.</dd>
 <dt><code>-D</code> <i>name</i></dt>
-<dd>
-</dd><dt><code>&#8211;dll-name</code> <i>name</i></dt>
+<dt><code>--dll-name</code> <i>name</i></dt>
 <dd> Specifies the name to be stored in the <i>.def</i> file as the name of the DLL when the <code>-e</code> option is used. If this option is not present, then the filename given to the <code>-e</code> option will be used as the name of the DLL.</dd>
 <dt><code>-m</code> <i>machine</i></dt>
-<dd>
-</dd><dt><code>-machine</code> <i>machine</i></dt>
+<dt><code>-machine</code> <i>machine</i></dt>
 <dd> Specifies the type of machine for which the library file should be built. <code>dlltool</code> has a built in default type, depending upon how it was created, but this option can be used to override that. This is normally only useful when creating DLLs for an ARM processor, when the contents of the DLL are actually encode using Thumb instructions.</dd>
 <dt><code>-a</code></dt>
-<dd>
-</dd><dt><code>&#8211;add-indirect</code></dt>
+<dt><code>--add-indirect</code></dt>
 <dd> Specifies that when <code>dlltool</code> is creating the exports file it should add a section which allows the exported functions to be referenced without using the import library. Whatever the hell that means!</dd>
 <dt><code>-U</code></dt>
-<dd>
-</dd><dt><code>&#8211;add-underscore</code></dt>
+<dt><code>--add-underscore</code></dt>
 <dd> Specifies that when <code>dlltool</code> is creating the exports file it should prepend an underscore to the names of <i>all</i> exported symbols.</dd>
-<dt><code>&#8211;no-leading-underscore</code></dt>
-<dd>
-</dd><dt><code>&#8211;leading-underscore</code></dt>
+<dt><code>--no-leading-underscore</code></dt>
+<dt><code>--leading-underscore</code></dt>
 <dd> Specifies whether standard symbol should be forced to be prefixed, or not.</dd>
-<dt><code>&#8211;add-stdcall-underscore</code></dt>
+<dt><code>--add-stdcall-underscore</code></dt>
 <dd> Specifies that when <code>dlltool</code> is creating the exports file it should prepend an underscore to the names of exported <i>stdcall</i> functions. Variable names and non-stdcall function names are not modified. This option is useful when creating GNU-compatible import libs for third party DLLs that were built with MS-Windows tools.</dd>
 <dt><code>-k</code></dt>
-<dd>
-</dd><dt><code>&#8211;kill-at</code></dt>
+<dt><code>--kill-at</code></dt>
 <dd> Specifies that <code>@&lt;number&gt;</code> suffixes should be omitted from the names of stdcall functions that will be imported from the DLL.  This is useful when creating an import library for a DLL which exports stdcall functions but without the usual <code>@&lt;number&gt;</code> symbol name suffix. </dd>
 <p> This does not change the naming of symbols provided by the import library to programs linked against it, but only the entries in the import table (ie the .idata section).</p>
 <dt><code>-A</code></dt>
-<dd>
-</dd><dt><code>&#8211;add-stdcall-alias</code></dt>
+<dt><code>--add-stdcall-alias</code></dt>
 <dd> Specifies that when <code>dlltool</code> is creating the exports file it should add aliases for stdcall symbols without <code>@ &lt;number&gt;</code> in addition to the symbols with <code>@ &lt;number&gt;</code>.</dd>
 <dt><code>-p</code></dt>
-<dd>
-</dd><dt><code>&#8211;ext-prefix-alias</code> <i>prefix</i></dt>
+<dt><code>--ext-prefix-alias</code> <i>prefix</i></dt>
 <dd> Causes <code>dlltool</code> to create external aliases for all DLL imports with the specified prefix. The aliases are created for both external and import symbols with no leading underscore.</dd>
 <dt><code>-x</code></dt>
-<dd>
-</dd><dt><code>&#8211;no-idata4</code></dt>
+<dt><code>--no-idata4</code></dt>
 <dd> Specifies that when <code>dlltool</code> is creating the exports and library files it should omit the <tt>&quot;.idata4&quot;</tt> section. This is for compatibility with certain operating systems.</dd>
-<dt><code>&#8211;use-nul-prefixed-import-tables</code></dt>
+<dt><code>--use-nul-prefixed-import-tables</code></dt>
 <dd> Specifies that when <code>dlltool</code> is creating the exports and library files it should prefix the <tt>&quot;.idata4&quot;</tt> and <tt>&quot;.idata5&quot;</tt> by zero an element. This emulates old gnu import library generation of <tt>&quot;dlltool&quot;</tt>. By default this option is turned off.</dd>
 <dt><code>-c</code></dt>
-<dd>
-</dd><dt><code>&#8211;no-idata5</code></dt>
+<dt><code>--no-idata5</code></dt>
 <dd> Specifies that when <code>dlltool</code> is creating the exports and library files it should omit the <tt>&quot;.idata5&quot;</tt> section. This is for compatibility with certain operating systems.</dd>
 <dt><code>-I</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>&#8211;identify</code> <i>filename</i></dt>
-<dd> Specifies that <code>dlltool</code> should inspect the import library indicated by <i>filename</i> and report, on <tt>&quot;stdout&quot;</tt>, the name(s) of the associated DLL(s). This can be performed in addition to any other operations indicated by the other options and arguments. <code>dlltool</code> fails if the import library does not exist or is not actually an import library. See also <code>&#8211;identify-strict</code>.</dd>
-<dt><code>&#8211;identify-strict</code></dt>
-<dd> Modifies the behavior of the <code>&#8211;identify</code> option, such that an error is reported if <i>filename</i> is associated with more than one DLL.</dd>
+<dt><code>--identify</code> <i>filename</i></dt>
+<dd> Specifies that <code>dlltool</code> should inspect the import library indicated by <i>filename</i> and report, on <tt>&quot;stdout&quot;</tt>, the name(s) of the associated DLL(s). This can be performed in addition to any other operations indicated by the other options and arguments. <code>dlltool</code> fails if the import library does not exist or is not actually an import library. See also <code>--identify-strict</code>.</dd>
+<dt><code>--identify-strict</code></dt>
+<dd> Modifies the behavior of the <code>--identify</code> option, such that an error is reported if <i>filename</i> is associated with more than one DLL.</dd>
 <dt><code>-i</code></dt>
-<dd>
-</dd><dt><code>&#8211;interwork</code></dt>
+<dt><code>--interwork</code></dt>
 <dd> Specifies that <code>dlltool</code> should mark the objects in the library file and exports file that it produces as supporting interworking between ARM and Thumb code.</dd>
 <dt><code>-n</code></dt>
-<dd>
-</dd><dt><code>&#8211;nodelete</code></dt>
+<dt><code>--nodelete</code></dt>
 <dd> Makes <code>dlltool</code> preserve the temporary assembler files it used to create the exports file. If this option is repeated then dlltool will also preserve the temporary object files it uses to create the library file.</dd>
 <dt><code>-t</code> <i>prefix</i></dt>
-<dd>
-</dd><dt><code>&#8211;temp-prefix</code> <i>prefix</i></dt>
+<dt><code>--temp-prefix</code> <i>prefix</i></dt>
 <dd> Makes <code>dlltool</code> use <i>prefix</i> when constructing the names of temporary assembler and object files. By default, the temp file prefix is generated from the pid.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Make dlltool describe what it is doing.</dd>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Displays a list of command line options and then exits.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Displays dlltool&#8217;s version number and then exits.</dd>
 <dt><code>@</code><i>file</i></dt>
 <dd> Read command-line options from <i>file</i>. The options read are inserted in place of the original @<i>file</i> option. If <i>file</i> does not exist, or cannot be read, then the option will be treated literally, and not removed. </dd>

@@ -15,43 +15,43 @@ description: "cargo-metadata – Machine-readable metadata about the current pro
 <p> Output the resolved dependencies of a project, the concrete used versions including overrides, in machine-readable format.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print this message.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;features </code>FEATURES</dt>
+<dt><code>--features </code>FEATURES</dt>
 <dd> Space-separated list of features.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;all-features</code></dt>
+<dt><code>--all-features</code></dt>
 <dd> Build all available features.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;no-default-features</code></dt>
+<dt><code>--no-default-features</code></dt>
 <dd> Do not include the default feature.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;no-deps</code></dt>
+<dt><code>--no-deps</code></dt>
 <dd> Output information only about the root package and don&#8217;t fetch dependencies.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;manifest-path </code>PATH</dt>
+<dt><code>--manifest-path </code>PATH</dt>
 <dd> Path to the manifest.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;format-version </code>VERSION</dt>
+<dt><code>--format-version </code>VERSION</dt>
 <dd> Format version [default: 1]. Valid values: 1.</dd>
 <dl>
 </dl>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Use verbose output.</dd>
 <dl>
 </dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> No output printed to stdout.</dd>
 <dl>
 </dl>
-<dt><code>&#8211;color </code>WHEN</dt>
+<dt><code>--color </code>WHEN</dt>
 <dd> Coloring: auto, always, never.</dd>
 <dl>
 </dl>

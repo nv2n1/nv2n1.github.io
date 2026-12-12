@@ -25,7 +25,7 @@ description: "gsi – Gambit-C Scheme Interpreter and Compiler"
 <h2>OPTIONS</h2>
 <p> A summary of options is included below. For a complete description, see the Info files.</p>
 <dl>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Initiate a REPL at this point. (Continue by issuing a <code>,c</code> command at the interpreter prompt)</dd>
 <dt><code>-:</code></dt>
 <dd> Comma separated list of run-time options</dd>

@@ -44,7 +44,7 @@ description: "dlaed1.f –"
  directly using the updated eigenvalues. The eigenvectors for
  the current problem are multiplied with the eigenvectors from
  the overall problem.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>N</i> </dd>
@@ -84,7 +84,7 @@ description: "dlaed1.f –"
  = 0: successful exit.
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.
  &gt; 0: if INFO = 1, an eigenvalue did not converge</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -97,7 +97,7 @@ description: "dlaed1.f –"
 <p> <code>Contributors: </code></p>
 <dl COMPACT>
 <dd>Jeff Rutter, Computer Science Division, University of California at Berkeley, USA </dd>
-<p>&nbsp;<wbr>Modified by Francoise Tisseur, University of Tennessee&nbsp;<wbr></dl>
+<p>&nbsp;Modified by Francoise Tisseur, University of Tennessee&nbsp;</dl>
 <p> Definition at line 163 of file dlaed1.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

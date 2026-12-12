@@ -51,7 +51,7 @@ description: "pcp2graphite – pcp-to-graphite metrics exporter"
 <dl>
 <dl>
 <dt>The default is <code>0</code>.</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dt><code>-u </code><i>units</i></dt>
 <dd> Rescale the metrics to the given UNITS string, as parsed by the <i><a href="/docs/linux/man/3-pmparseunitsstr/">pmParseUnitsStr</a></i>(3) function. This must be dimensionally consistent with the underlying PCP metric. The default is to perform no scaling.</dd>

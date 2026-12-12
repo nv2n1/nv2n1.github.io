@@ -13,8 +13,7 @@ description: "rio_map_inb_region – – Map inbound memory region."
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>Master port.</dd></dl>
+<dd>Master port.</dd></dl>
 <p> <i>local</i></p>
 <dl>
 <dd>physical address of memory region to be mapped</dd></dl>

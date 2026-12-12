@@ -20,5 +20,5 @@ ranges::subrange&lt;ranges::iterator_t&lt;R&gt;&gt;, ranges::dangling&gt;;</code
 2) Similar to <code>(1)</code>, but it yields a specialization of ranges::subrange when the the same condition is met.<br/>
 These two alias templates are used by some constrained_algorithms to avoid returning potentially dangling iterators or views. </p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;a placeholder type indicating that an iterator or a subrange should not be returned since it would be dangling<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a placeholder type indicating that an iterator or a subrange should not be returned since it would be dangling<br/>
 dangling <i>(class)</i> </p>

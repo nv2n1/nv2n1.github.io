@@ -43,8 +43,7 @@ description: "xfs_io – debug the I/O path of an XFS filesystem"
 <dt><code>open [[ -acdfrstRT ] </code><i>path</i><code> ]</code></dt>
 <dd>Closes the current file, and opens the file specified by <i>path</i> instead. Without any arguments, displays statistics about the current file &#8211; see the <code>stat</code> command.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-a</code></dt>
 <dd>opens append-only (O_APPEND).</dd>
 <dt><code>-d</code></dt>
@@ -73,8 +72,7 @@ description: "xfs_io – debug the I/O path of an XFS filesystem"
 <dt><code>pread [ -b </code><i>bsize</i><code> ] [ -v ] [ -FBR [ -Z </code><i>seed</i><code> ] ] [ -V </code><i>vectors</i><code> ] </code><i>offset length</i></dt>
 <dd>Reads a range of bytes in a specified blocksize from the given <i>offset</i>.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-b</code></dt>
 <dd>can be used to set the blocksize into which the <code><a href="/docs/linux/man/2-read/">read</a></code>(2) requests will be split. The default blocksize is 4096 bytes.</dd>
 <dt><code>-v</code></dt>
@@ -95,8 +93,7 @@ description: "xfs_io – debug the I/O path of an XFS filesystem"
 <dt><code>pwrite [ -i </code><i>file</i><code> ] [ -d ] [ -s </code><i>skip</i><code> ] [ -b </code><i>size</i><code> ] [ -S </code><i>seed</i><code> ] [ -FBR [ -Z </code><i>zeed</i><code> ] ] [ -wW ] [ -V </code><i>vectors</i><code> ] </code><i>offset length</i></dt>
 <dd>Writes a range of bytes in a specified blocksize from the given <i>offset</i>. The bytes written can be either a set pattern or read in from another file before writing.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-i</code></dt>
 <dd>allows an input <i>file</i> to be specified as the source of the data to be written.</dd>
 <dt><code>-d</code></dt>
@@ -139,8 +136,7 @@ description: "xfs_io – debug the I/O path of an XFS filesystem"
 <dt><code>fadvise [ -r | -s | [[ -d | -n | -w ] </code><i>offset length </i><code>]]</code></dt>
 <dd>On platforms which support it, allows hints be given to the system regarding the expected I/O patterns on the file. The range arguments are required by some advise commands ([*] below), and the others must have no range arguments. With no arguments, the POSIX_FADV_NORMAL advice is implied (default readahead).</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-d</code></dt>
 <dd>the data will not be accessed again in the near future (POSIX_FADV_DONTNEED[*]).</dd>
 <dt><code>-n</code></dt>
@@ -161,8 +157,7 @@ description: "xfs_io – debug the I/O path of an XFS filesystem"
 <dt><code>sync_range [ -a | -b | -w ] offset length </code></dt>
 <dd>On platforms which support it, allows control of syncing a range of the file to disk. With no options, SYNC_FILE_RANGE_WRITE is implied on the range supplied.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-a</code></dt>
 <dd>wait for IO in the given range to finish after writing (SYNC_FILE_RANGE_WAIT_AFTER).</dd>
 <dt><code>-b</code></dt>
@@ -181,8 +176,7 @@ description: "xfs_io – debug the I/O path of an XFS filesystem"
 <dt><code>falloc [ -k ]</code><i> offset length</i></dt>
 <dd>Allocates reserved, unwritten space for part of a file using the fallocate routine as described in the <code><a href="/docs/linux/man/2-fallocate/">fallocate</a></code>(2) manual page.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-k</code></dt>
 <dd>will set the FALLOC_FL_KEEP_SIZE flag as described in <code><a href="/docs/linux/man/2-fallocate/">fallocate</a></code>(2).</dd></dl>
 </dl>
@@ -205,8 +199,7 @@ description: "xfs_io – debug the I/O path of an XFS filesystem"
 <dt><code>readdir [ -v ] [ -o </code><i>offset</i><code> ] [ -l </code><i>length</i><code> ] </code></dt>
 <dd>Read a range of directory entries from a given offset of a directory.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-v</code></dt>
 <dd>verbose mode &#8211; dump dirent content as defined in <code><a href="/docs/linux/man/3-readdir/">readdir</a></code>(3)</dd>
 <dt><code>-o</code></dt>
@@ -214,13 +207,10 @@ description: "xfs_io – debug the I/O path of an XFS filesystem"
 <dt><code>-l</code></dt>
 <dd>specify total <i>length</i> to read (in bytes)</dd></dl>
 </dl>
-<dt>
-</dt><dt><code>seek -a | -d | -h [ -r ] [ -s ] offset</code></dt>
-<dd>
-</dd><dd>On platforms that support the <code><a href="/docs/linux/man/2-lseek/">lseek</a></code>(2) <code>SEEK_DATA</code> and <code>SEEK_HOLE</code> options, display the offsets of the specified segments.</dd>
+<dt><code>seek -a | -d | -h [ -r ] [ -s ] offset</code></dt>
+<dd>On platforms that support the <code><a href="/docs/linux/man/2-lseek/">lseek</a></code>(2) <code>SEEK_DATA</code> and <code>SEEK_HOLE</code> options, display the offsets of the specified segments.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-a</code></dt>
 <dd>Display both <code>data</code> and <code>hole</code> segments starting at the specified <code>offset.</code></dd>
 <dt><code>-d</code></dt>
@@ -232,37 +222,28 @@ description: "xfs_io – debug the I/O path of an XFS filesystem"
 <dt><code>-s</code></dt>
 <dd>Display the starting <a href="/docs/linux/man/2-lseek/">lseek</a>(2) offset. This offset will be a calculated value when both data and holes are displayed together or performing a recusively display.</dd></dl>
 </dl>
-<dt>
-</dt><dt><code>reflink [ -C ] [ -q ] src_file [src_offset dst_offset length]</code></dt>
-<dd>
-</dd><dd>On filesystems that support the <code>XFS_IOC_CLONE_RANGE</code> or <code>BTRFS_IOC_CLONE_RANGE</code> ioctls, map <i>length</i> bytes at offset <i>dst_offset</i> in the open file to the same physical blocks that are mapped at offset <i>src_offset</i> in the file <i>src_file</i> , replacing any contents that may already have been there. If a program writes into a reflinked block range of either file, the dirty blocks will be cloned, written to, and remapped (&quot;copy on write&quot;) in the affected file, leaving the other file(s) unchanged. If src_offset, dst_offset, and length are omitted, all contents of src_file will be reflinked into the open file.</dd>
+<dt><code>reflink [ -C ] [ -q ] src_file [src_offset dst_offset length]</code></dt>
+<dd>On filesystems that support the <code>XFS_IOC_CLONE_RANGE</code> or <code>BTRFS_IOC_CLONE_RANGE</code> ioctls, map <i>length</i> bytes at offset <i>dst_offset</i> in the open file to the same physical blocks that are mapped at offset <i>src_offset</i> in the file <i>src_file</i> , replacing any contents that may already have been there. If a program writes into a reflinked block range of either file, the dirty blocks will be cloned, written to, and remapped (&quot;copy on write&quot;) in the affected file, leaving the other file(s) unchanged. If src_offset, dst_offset, and length are omitted, all contents of src_file will be reflinked into the open file.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-C</code></dt>
 <dd>Print timing statistics in a condensed format.</dd>
 <dt><code>-q</code></dt>
 <dd>Do not print timing statistics at all.</dd></dl>
 </dl>
-<dt>
-</dt><dt><code>dedupe [ -C ] [ -q ] src_file src_offset dst_offset length</code></dt>
-<dd>
-</dd><dd>On filesystems that support the <code>XFS_IOC_FILE_EXTENT_SAME</code> or <code>BTRFS_IOC_FILE_EXTENT_SAME</code> ioctls, map <i>length</i> bytes at offset <i>dst_offset</i> in the open file to the same physical blocks that are mapped at offset <i>src_offset</i> in the file <i>src_file</i> , but only if the contents of both ranges are identical. This is known as block-based deduplication. If a program writes into a reflinked block range of either file, the dirty blocks will be cloned, written to, and remapped (&quot;copy on write&quot;) in the affected file, leaving the other file(s) unchanged.</dd>
+<dt><code>dedupe [ -C ] [ -q ] src_file src_offset dst_offset length</code></dt>
+<dd>On filesystems that support the <code>XFS_IOC_FILE_EXTENT_SAME</code> or <code>BTRFS_IOC_FILE_EXTENT_SAME</code> ioctls, map <i>length</i> bytes at offset <i>dst_offset</i> in the open file to the same physical blocks that are mapped at offset <i>src_offset</i> in the file <i>src_file</i> , but only if the contents of both ranges are identical. This is known as block-based deduplication. If a program writes into a reflinked block range of either file, the dirty blocks will be cloned, written to, and remapped (&quot;copy on write&quot;) in the affected file, leaving the other file(s) unchanged.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-C</code></dt>
 <dd>Print timing statistics in a condensed format.</dd>
 <dt><code>-q</code></dt>
 <dd>Do not print timing statistics at all.</dd></dl>
 </dl>
-<dt>
-</dt><dt><code>copy_range [ -s </code><i>src_offset</i><code> ] [ -d </code><i>dst_offset</i><code> ] [ -l </code><i>length</i><code> ] src_file</code></dt>
-<dd>
-</dd><dd>On filesystems that support the <code><a href="/docs/linux/man/2-copy_file_range/">copy_file_range</a></code>(2) system call, copies data from the <i>src_file</i> into the open file. If <i>src_offset</i>, <i>dst_offset</i>, and <i>length</i> are omitted the contents of src_file will be copied to the beginning of the open file, overwriting any data already there.</dd>
+<dt><code>copy_range [ -s </code><i>src_offset</i><code> ] [ -d </code><i>dst_offset</i><code> ] [ -l </code><i>length</i><code> ] src_file</code></dt>
+<dd>On filesystems that support the <code><a href="/docs/linux/man/2-copy_file_range/">copy_file_range</a></code>(2) system call, copies data from the <i>src_file</i> into the open file. If <i>src_offset</i>, <i>dst_offset</i>, and <i>length</i> are omitted the contents of src_file will be copied to the beginning of the open file, overwriting any data already there.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-s</code></dt>
 <dd>Copy data from <i>src_file</i> beginning from <i>src_offset</i>.</dd>
 <dt><code>-d</code></dt>
@@ -301,8 +282,7 @@ description: "xfs_io – debug the I/O path of an XFS filesystem"
 <dt><code>madvise [ -d | -r | -s | -w ] [ </code><i>offset length </i><code>]</code></dt>
 <dd>Modifies page cache behavior when operating on the current mapping. The range arguments are required by some advise commands ([*] below). With no arguments, the POSIX_MADV_NORMAL advice is implied (default readahead).</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-d</code></dt>
 <dd>the pages will not be needed (POSIX_MADV_DONTNEED[*]).</dd>
 <dt><code>-r</code></dt>
@@ -354,8 +334,7 @@ description: "xfs_io – debug the I/O path of an XFS filesystem"
 <dt><code>parent</code> [ <code>-cpv</code> ]</dt>
 <dd>By default this command prints out the parent inode numbers, inode generation numbers and basenames of all the hardlinks which point to the inode of the current file.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-p</code></dt>
 <dd>the output is similar to the default output except pathnames up to the mount-point are printed out instead of the component name.</dd>
 <dt><code>-c</code></dt>

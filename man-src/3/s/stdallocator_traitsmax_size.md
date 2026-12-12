@@ -4,6 +4,7 @@ name: "stdallocator_traitsmax_size"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdallocator_traitsmax_size/"
+description: "std::allocator_traits<Alloc>::max_size - std::allocator_traits<Alloc>::max_size"
 ---
 
 std::allocator_traits&lt;Alloc&gt;::max_size - std::allocator_traits&lt;Alloc&gt;::max_size
@@ -31,6 +32,6 @@ Theoretical maximum allocation size
 <h2>See also</h2>
 
 max_size returns the largest supported allocation size 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function of std::allocator&lt;T&gt;)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function of std::allocator&lt;T&gt;)</i> 
 (deprecated in C++17) 
 (removed in C++20) 

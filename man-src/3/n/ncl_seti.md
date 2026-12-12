@@ -4,6 +4,7 @@ name: "ncl_seti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_seti/"
+description: "SETI - sets the exponents which define the plotting range in the plotter address unit coordinate system."
 ---
 
 SETI - sets the exponents which define the plotting range in the plotter address unit coordinate system.

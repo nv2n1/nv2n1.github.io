@@ -169,7 +169,7 @@ description: "pscoupe – Plot cross-sections of focal mechanisms"
 <dd> Draw GMT time stamp logo on plot.</dd>
 <dt><code>-V</code>[<i>level</i>] <i>(more &#8230;)</i></dt>
 <dd> Select verbosity level [c].</dd>
-<dt><code>-W</code>[<code>&#8211;</code>|<code>+</code>][<i>pen</i>][<i>attr</i>] <i>(more &#8230;)</i></dt>
+<dt><code>-W</code>[<code>--</code>|<code>+</code>][<i>pen</i>][<i>attr</i>] <i>(more &#8230;)</i></dt>
 <dd> set pen attributes for text string or default pen attributes for fault plane edges. [Defaults: width = default, color = black, style = solid]. </dd>
 <p> <code>-X</code>[<code>a</code>|<code>c</code>|<code>f</code>|<code>r</code>][<i>x-shift</i>[<code>u</code>]]</p>
 <dt><code>-Y</code>[<code>a</code>|<code>c</code>|<code>f</code>|<code>r</code>][<i>y-shift</i>[<code>u</code>]] <i>(more &#8230;)</i></dt>
@@ -186,15 +186,15 @@ description: "pscoupe – Plot cross-sections of focal mechanisms"
 <dd> Select input columns (0 is first column).</dd>
 <dt><code>-:</code>[<code>i</code>|<code>o</code>] <i>(more &#8230;)</i></dt>
 <dd> Swap 1st and 2nd column on input and/or output.</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code>psmeca</code>, <code>psvelo</code>, <code>pspolar</code>, <code>gmt</code>, <code>psbasemap</code>, <code>psxy</code></p>

@@ -4,6 +4,7 @@ name: "ncl_threed"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_threed/"
+description: "THREED - 3-d line drawing package."
 ---
 
 THREED - 3-d line drawing package.

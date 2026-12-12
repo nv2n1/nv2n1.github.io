@@ -5,6 +5,7 @@ name: "globus_xio_data_descriptors"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_xio_data_descriptors/"
+description: "Data descriptors - globus_xio uses data descriptors to associate meta data with the data being written or the data read. Data descriptors flow into the..."
 ---
 
 Data descriptors - globus_xio uses data descriptors to associate meta data with the data being written or the data read. 

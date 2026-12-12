@@ -30,8 +30,7 @@ description: "time_namespaces – overview of Linux time namespaces"
 <dt><code>ERANGE</code></dt>
 <dd>An <i>offset-secs</i> value is out of range. In particular;</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd><i>offset-secs</i> can&#8217;t be set to a value which would make the current time on the corresponding clock inside the namespace a negative value; and</dd>
 <dt>&bull;</dt>
@@ -48,19 +47,19 @@ description: "time_namespaces – overview of Linux time namespaces"
 <p>The following shell session demonstrates the operation of time namespaces. We begin by displaying the inode number of the time namespace of a shell in the initial time namespace: </p>
 <p> $ <code>readlink /proc/$$/ns/time</code> time:[4026531834] </p>
 <p> Continuing in the initial time namespace, we display the system uptime using <code><a href="/docs/linux/man/1-uptime/">uptime</a></code>(1) and use the <i>clock_times</i> example program shown in <code><a href="/docs/linux/man/2-clock_getres/">clock_getres</a></code>(2) to display the values of various clocks: </p>
-<p> $ <code>uptime &#8211;pretty</code> up 21 hours, 17 minutes $ <code>./clock_times</code> CLOCK_REALTIME : 1585989401.971 (18356 days + 8h 36m 41s) CLOCK_TAI : 1585989438.972 (18356 days + 8h 37m 18s) CLOCK_MONOTONIC: 56338.247 (15h 38m 58s) CLOCK_BOOTTIME : 76633.544 (21h 17m 13s) </p>
+<p> $ <code>uptime --pretty</code> up 21 hours, 17 minutes $ <code>./clock_times</code> CLOCK_REALTIME : 1585989401.971 (18356 days + 8h 36m 41s) CLOCK_TAI : 1585989438.972 (18356 days + 8h 37m 18s) CLOCK_MONOTONIC: 56338.247 (15h 38m 58s) CLOCK_BOOTTIME : 76633.544 (21h 17m 13s) </p>
 <p> We then use <code><a href="/docs/linux/man/1-unshare/">unshare</a></code>(1) to create a time namespace and execute a <code><a href="/docs/linux/man/1-bash/">bash</a></code>(1) shell. From the new shell, we use the built-in <code>echo</code> command to write records to the <i>timens_offsets</i> file adjusting the offset for the <code>CLOCK_MONOTONIC</code> clock forward 2 days and the offset for the <code>CLOCK_BOOTTIME</code> clock forward 7 days: </p>
-<p> $ <code>PS1=&quot;ns2# &quot; sudo unshare -T &#8212; bash &#8211;norc</code> ns2# <code>echo &quot;monotonic $((2*24*60*60)) 0&quot; &gt; /proc/$$/timens_offsets</code> ns2# <code>echo &quot;boottime $((7*24*60*60)) 0&quot; &gt; /proc/$$/timens_offsets</code> </p>
-<p> Above, we started the <code><a href="/docs/linux/man/1-bash/">bash</a></code>(1) shell with the <code>&#8211;norc</code> options so that no start-up scripts were executed. This ensures that no child processes are created from the shell before we have a chance to update the <i>timens_offsets</i> file. </p>
+<p> $ <code>PS1=&quot;ns2# &quot; sudo unshare -T &#8212; bash --norc</code> ns2# <code>echo &quot;monotonic $((2*24*60*60)) 0&quot; &gt; /proc/$$/timens_offsets</code> ns2# <code>echo &quot;boottime $((7*24*60*60)) 0&quot; &gt; /proc/$$/timens_offsets</code> </p>
+<p> Above, we started the <code><a href="/docs/linux/man/1-bash/">bash</a></code>(1) shell with the <code>--norc</code> options so that no start-up scripts were executed. This ensures that no child processes are created from the shell before we have a chance to update the <i>timens_offsets</i> file. </p>
 <p> We then use <code><a href="/docs/linux/man/1-cat/">cat</a></code>(1) to display the contents of the <i>timens_offsets</i> file. The execution of <code><a href="/docs/linux/man/1-cat/">cat</a></code>(1) creates the first process in the new time namespace, after which further attempts to update the <i>timens_offsets</i> file produce an error. </p>
 <p> ns2# <code>cat /proc/$$/timens_offsets</code> monotonic 172800 0 boottime 604800 0 ns2# <code>echo &quot;boottime $((9*24*60*60)) 0&quot; &gt; /proc/$$/timens_offsets</code> bash: echo: write error: Permission denied </p>
 <p> Continuing in the new namespace, we execute <code><a href="/docs/linux/man/1-uptime/">uptime</a></code>(1) and the <i>clock_times</i> example program: </p>
-<p> ns2# <code>uptime &#8211;pretty</code> up 1 week, 21 hours, 18 minutes ns2# <code>./clock_times</code> CLOCK_REALTIME : 1585989457.056 (18356 days + 8h 37m 37s) CLOCK_TAI : 1585989494.057 (18356 days + 8h 38m 14s) CLOCK_MONOTONIC: 229193.332 (2 days + 15h 39m 53s) CLOCK_BOOTTIME : 681488.629 (7 days + 21h 18m 8s) </p>
+<p> ns2# <code>uptime --pretty</code> up 1 week, 21 hours, 18 minutes ns2# <code>./clock_times</code> CLOCK_REALTIME : 1585989457.056 (18356 days + 8h 37m 37s) CLOCK_TAI : 1585989494.057 (18356 days + 8h 38m 14s) CLOCK_MONOTONIC: 229193.332 (2 days + 15h 39m 53s) CLOCK_BOOTTIME : 681488.629 (7 days + 21h 18m 8s) </p>
 <p> From the above output, we can see that the monotonic and boot-time clocks have different values in the new time namespace. </p>
 <p> Examining the <i>/proc/[pid]/ns/time</i> and <i>/proc/[pid]/ns/time_for_children</i> symbolic links, we see that the shell is a member of the initial time namespace, but its children are created in the new namespace. </p>
 <p> ns2# <code>readlink /proc/$$/ns/time</code> time:[4026531834] ns2# <code>readlink /proc/$$/ns/time_for_children</code> time:[4026532900] ns2# <code>readlink /proc/self/ns/time</code> # Creates a child process time:[4026532900] </p>
 <p> Returning to the shell in the initial time namespace, we see that the monotonic and boot-time clocks are unaffected by the <i>timens_offsets</i> changes that were made in the other time namespace: </p>
-<p> $ <code>uptime &#8211;pretty</code> up 21 hours, 19 minutes $ <code>./clock_times</code> CLOCK_REALTIME : 1585989401.971 (18356 days + 8h 38m 51s) CLOCK_TAI : 1585989438.972 (18356 days + 8h 39m 28s) CLOCK_MONOTONIC: 56338.247 (15h 41m 8s) CLOCK_BOOTTIME : 76633.544 (21h 19m 23s)</p>
+<p> $ <code>uptime --pretty</code> up 21 hours, 19 minutes $ <code>./clock_times</code> CLOCK_REALTIME : 1585989401.971 (18356 days + 8h 38m 51s) CLOCK_TAI : 1585989438.972 (18356 days + 8h 39m 28s) CLOCK_MONOTONIC: 56338.247 (15h 41m 8s) CLOCK_BOOTTIME : 76633.544 (21h 19m 23s)</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-nsenter/">nsenter</a></code>(1), <code><a href="/docs/linux/man/1-unshare/">unshare</a></code>(1), <code><a href="/docs/linux/man/2-clock_settime/">clock_settime</a></code>(2), <code><a href="/docs/linux/man/2-setns/">setns</a></code>(2), <code><a href="/docs/linux/man/2-unshare/">unshare</a></code>(2), <code><a href="/docs/linux/man/7-namespaces/">namespaces</a></code>(7), <code><a href="/docs/linux/man/7-time/">time</a></code>(7)</p>
 <h2>Colophon</h2>

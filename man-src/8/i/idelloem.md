@@ -39,93 +39,76 @@ description: "ipmiutil_delloem – OEM commands for Dell servers"
 </dl>
 <h2>Commands</h2>
 <dl>
-<dd></dd></dl>
+</dl>
 <dl>
 <dt><i>mac</i> <i>list</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Lists the MAC address of LOMs </dd>
 </dl>
 <dt><i>mac</i> <i>get</i> &lt;<code>NIC number</code>&gt;</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Shows the MAC address of specified LOM. 0-7 System LOM, 8- DRAC/iDRAC. </dd>
 </dl>
 <dt><i>lan</i> <i>set</i> &lt;<code>Mode</code>&gt;</dt>
-<dd>
-</dd><dl>
-<dd>Sets the NIC Selection Mode&nbsp;<wbr>(dedicated, shared,<br/>
-&nbsp;<wbr>shared with failover lom2, shared with Failover all loms). </dd>
+<dl>
+<dd>Sets the NIC Selection Mode&nbsp;(dedicated, shared,<br/>
+&nbsp;shared with failover lom2, shared with Failover all loms). </dd>
 </dl>
 <dt><i>lan</i> <i>get</i></dt>
-<dd>
-</dd><dl>
-<dd>Returns the current NIC Selection Mode&nbsp;<wbr>(dedicated, shared,<br/>
-&nbsp;<wbr>shared with failover lom2, shared with Failover all loms). </dd>
+<dl>
+<dd>Returns the current NIC Selection Mode&nbsp;(dedicated, shared,<br/>
+&nbsp;shared with failover lom2, shared with Failover all loms). </dd>
 </dl>
 <dt><i>lan</i> <i>get</i> <i>active</i></dt>
-<dd>
-</dd><dl>
-<dd>Returns the current active NIC&nbsp;<wbr>(dedicated, LOM1, LOM2, LOM3, LOM4). </dd>
+<dl>
+<dd>Returns the current active NIC&nbsp;(dedicated, LOM1, LOM2, LOM3, LOM4). </dd>
 </dl>
 <dt><i>powermonitor</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Shows power tracking statistics </dd>
 </dl>
 <dt><i>powermonitor</i> <i>clear</i> <i>cumulativepower</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Reset cumulative power reading </dd>
 </dl>
 <dt><i>powermonitor</i> <i>clear</i> <i>peakpower</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Reset peak power reading </dd>
 </dl>
 <dt><i>powermonitor</i> <i>powerconsumption</i></dt>
-<dd>
-</dd><dl>
-<dd>Displays power consumption in&nbsp;<wbr>&lt;watt|btuphr&gt; </dd>
+<dl>
+<dd>Displays power consumption in&nbsp;&lt;watt|btuphr&gt; </dd>
 </dl>
 <dt><i>powermonitor</i> <i>powerconsumptionhistory</i> &lt;<code>watt|btuphr</code>&gt;</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Displays power consumption history </dd>
 </dl>
 <dt><i>powermonitor</i> <i>getpowerbudget</i></dt>
-<dd>
-</dd><dl>
-<dd>Displays power cap in&nbsp;<wbr>&lt;watt|btuphr&gt; </dd>
+<dl>
+<dd>Displays power cap in&nbsp;&lt;watt|btuphr&gt; </dd>
 </dl>
 <dt><i>powermonitor</i> <i>setpowerbudget</i> &lt;<code>val</code>&gt; &lt;<code>watt|btuphr|percent</code>&gt;</dt>
-<dd>
-</dd><dl>
-<dd>Allows user to set the&nbsp;<wbr>&nbsp;<wbr>power cap in&nbsp;<wbr>&lt;watt|BTU/hr|percentage&gt; </dd>
+<dl>
+<dd>Allows user to set the&nbsp;&nbsp;power cap in&nbsp;&lt;watt|BTU/hr|percentage&gt; </dd>
 </dl>
 <dt><i>powermonitor</i> <i>enablepowercap</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>To enable set power cap </dd>
 </dl>
 <dt><i>powermonitor</i> <i>disablepowercap</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>To disable set power cap </dd>
 </dl>
 <dt><i>windbg</i> <i>start</i></dt>
-<dd>
-</dd><dl>
-<dd>Starts the windbg session&nbsp;<wbr>(Cold Reset&nbsp;<wbr>&amp;&nbsp;<wbr>SOL Activation) </dd>
+<dl>
+<dd>Starts the windbg session&nbsp;(Cold Reset&nbsp;&amp;&nbsp;SOL Activation) </dd>
 </dl>
 <dt><i>windbg</i> <i>end</i></dt>
-<dd>
-</dd><dl>
-<dd>Ends the windbg session&nbsp;<wbr>(SOL Deactivation) </dd>
+<dl>
+<dd>Ends the windbg session&nbsp;(SOL Deactivation) </dd>
 </dl>
 <dt><i>vFlash</i> <i>info</i> <i>Card</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Shows Extended SD Card information</dd></dl>
 </dl>
 <h2>See Also</h2>

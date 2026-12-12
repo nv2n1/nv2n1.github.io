@@ -27,11 +27,10 @@ description: "nilfs_cleanerd – NILFS2 garbage collector"
 <h2>Signals</h2>
 <p><code>nilfs_cleanerd</code> reacts to a set of signals. You may send a signal to <code>nilfs_cleanerd</code> using the <i>PID</i> shown by the mount command (or in <i>/etc/mtab</i>):</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code># mount -t nilfs2</code></dt>
 <dd>/dev/sdb1 on /nilfs type nilfs2 (rw,gcpid=<i>PID</i>)<br/>
- <code># kill &#8211;</code><i>SIGNAL</i> <i>PID</i></dd></dl>
+ <code># kill --</code><i>SIGNAL</i> <i>PID</i></dd></dl>
 </dl>
 <dl>
 <dt><code>SIGHUP</code></dt>

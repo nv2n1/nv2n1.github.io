@@ -4,6 +4,7 @@ name: "smokeping_sorters_loss"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_sorters_loss/"
+description: "Smokeping::sorters::Loss - Order the target charts by loss"
 ---
 
 Smokeping::sorters::Loss - Order the target charts by loss 

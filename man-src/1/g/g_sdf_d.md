@@ -23,36 +23,36 @@ description: "g_sdf – calculates the spatial distribution function (faster tha
 <p> For further information about SDF&#8217;s have a look at: A. Vishnyakov, JPC A, 105, 2001, 1702 and the references cited within.</p>
 <h2>FILES</h2>
 <p> <code>-f</code><i> traj.xtc</i> <code>Input</code><br/>
-&nbsp;<wbr>Trajectory: xtc trr trj gro g96 pdb cpt&nbsp;<wbr> </p>
+&nbsp;Trajectory: xtc trr trj gro g96 pdb cpt&nbsp; </p>
 <p> <code>-n</code><i> index.ndx</i> <code>Input</code><br/>
-&nbsp;<wbr>Index file&nbsp;<wbr> </p>
+&nbsp;Index file&nbsp; </p>
 <p> <code>-s</code><i> topol.tpr</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Structure+mass(db): tpr tpb tpa gro g96 pdb&nbsp;<wbr> </p>
+&nbsp;Structure+mass(db): tpr tpb tpa gro g96 pdb&nbsp; </p>
 <p> <code>-o</code><i> gom_plt.dat</i> <code>Output</code><br/>
-&nbsp;<wbr>Generic data file&nbsp;<wbr> </p>
+&nbsp;Generic data file&nbsp; </p>
 <p> <code>-r</code><i> refmol.gro</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Structure file: gro g96 pdb&nbsp;<wbr> </p>
+&nbsp;Structure file: gro g96 pdb&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-b</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>First frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;First frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-e</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Last frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;Last frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-dt</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Only use frame when t MOD dt&nbsp;<wbr>=&nbsp;<wbr>first time&nbsp;<wbr>(ps) </p>
+&nbsp;Only use frame when t MOD dt&nbsp;=&nbsp;first time&nbsp;(ps) </p>
 <p> <code>-mode</code><i> int</i><code> 1</code><br/>
-&nbsp;<wbr>SDF in&nbsp;<wbr>[1,2,3]&nbsp;<wbr>particle mode </p>
+&nbsp;SDF in&nbsp;[1,2,3]&nbsp;particle mode </p>
 <p> <code>-triangle</code><i> vector</i><code> 0 0 0</code><br/>
-&nbsp;<wbr>r(1,3), r(2,3), r(1,2) </p>
+&nbsp;r(1,3), r(2,3), r(1,2) </p>
 <p> <code>-dtri</code><i> vector</i><code> 0.03 0.03 0.03</code><br/>
-&nbsp;<wbr>dr(1,3), dr(2,3), dr(1,2) </p>
+&nbsp;dr(1,3), dr(2,3), dr(1,2) </p>
 <p> <code>-bin</code><i> real</i><code> 0.05 </code><br/>
-&nbsp;<wbr>Binwidth for the 3D-grid&nbsp;<wbr>(nm) </p>
+&nbsp;Binwidth for the 3D-grid&nbsp;(nm) </p>
 <p> <code>-grid</code><i> vector</i><code> 1 1 1</code><br/>
-&nbsp;<wbr>Size of the 3D-grid&nbsp;<wbr>(nm,nm,nm) </p>
+&nbsp;Size of the 3D-grid&nbsp;(nm,nm,nm) </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

@@ -18,51 +18,39 @@ description: "ndb_show_tables – display list of NDB tables"
 <p> The following table includes options that are specific to the MySQL Cluster program <code>ndb_show_tables</code>. Additional descriptions follow the table. For options common to all MySQL Cluster programs, see Section 17.4.2, lqOptions Common to MySQL Cluster Programsrq. </p>
 <p> <code>Usage</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ndb_show_tables [-c <i>connect_string</i>]
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;database</code>, <code>-d</code> </dd>
+<dd> * <code>--database</code>, <code>-d</code> </dd>
 <p> Specifies the name of the database in which the tables are found.</dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;loops</code>, <code>-l</code> </dd>
+<dd> * <code>--loops</code>, <code>-l</code> </dd>
 <p> Specifies the number of times the utility should execute. This is 1 when this option is not specified, but if you do use the option, you must supply an integer argument for it.</dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;parsable</code>, <code>-p</code> </dd>
+<dd> * <code>--parsable</code>, <code>-p</code> </dd>
 <p> Using this option causes the output to be in a format suitable for use with LOAD DATA INFILE.</dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;show-temp-status</code> </dd>
+<dd> * <code>--show-temp-status</code> </dd>
 <p> If specified, this causes temporary tables to be displayed.</dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;type</code>, <code>-t</code> </dd>
+<dd> * <code>--type</code>, <code>-t</code> </dd>
 <p> Can be used to restrict the output to one type of object, specified by an integer type code as shown here: </p>
 <dl>
-<dt>
-</dt><dd> * <code>1</code>: System table</dd></dl>
+<dd> * <code>1</code>: System table</dd></dl>
 <dl>
-<dt>
-</dt><dd> * <code>2</code>: User-created table</dd></dl>
+<dd> * <code>2</code>: User-created table</dd></dl>
 <dl>
-<dt>
-</dt><dd> * <code>3</code>: Unique hash index</dd></dl>
+<dd> * <code>3</code>: Unique hash index</dd></dl>
 <dl>
-<dt>
-</dt><dd> Any other value causes all NDB database objects to be listed (the default).</dd></dl>
+<dd> Any other value causes all NDB database objects to be listed (the default).</dd></dl>
 <dl>
-<dt>
-</dt><dd> * <code>&#8211;unqualified</code>, <code>-u</code> </dd>
+<dd> * <code>--unqualified</code>, <code>-u</code> </dd>
 <p> If specified, this causes unqualified object names to be displayed.</dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
   <code>Note</code>  </dd>
 <p> Only user-created Cluster tables may be accessed from MySQL; system tables such as SYSTAB_0 are not visible to <code>mysqld</code>. However, you can examine the contents of system tables using NDB API applications such as <code>ndb_select_all</code> (see <code><a href="/docs/linux/man/1-ndb_select_all/">ndb_select_all</a></code>(1)). </p>
 </dl>

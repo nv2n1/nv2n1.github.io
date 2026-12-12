@@ -5,6 +5,7 @@ name: "po4a-gettextize"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-po4a-gettextize/"
+description: "po4a-gettextize - convert an original file (and its translation) to a po file"
 ---
 
 po4a-gettextize - convert an original file (and its translation) to a po file 

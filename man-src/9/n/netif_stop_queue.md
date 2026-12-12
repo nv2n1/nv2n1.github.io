@@ -4,6 +4,7 @@ name: "netif_stop_queue"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netif_stop_queue/"
+description: "netif_stop_queue - stop transmitted packets"
 ---
 
 netif_stop_queue - stop transmitted packets
@@ -15,7 +16,7 @@ netif_stop_queue - stop transmitted packets
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
 
 <h2>Description</h2>
 

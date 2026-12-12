@@ -4,6 +4,7 @@ name: "rdma_connect"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_connect/"
+description: "rdma_connect - Initiate an active connection request."
 ---
 
 rdma_connect - Initiate an active connection request.

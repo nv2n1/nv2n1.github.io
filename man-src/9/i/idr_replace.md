@@ -13,8 +13,7 @@ description: "idr_replace – replace pointer for given id"
 <h2>Arguments</h2>
 <p><i>idp</i></p>
 <dl>
-<dd>
-</dd><dd>idr handle</dd></dl>
+<dd>idr handle</dd></dl>
 <p> <i>ptr</i></p>
 <dl>
 <dd>pointer you want associated with the id</dd></dl>

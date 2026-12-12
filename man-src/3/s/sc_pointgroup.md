@@ -70,7 +70,7 @@ description: "sc::PointGroup –"
  [ 1 0 0 ]
  ]
  )</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Member Function Documentation</h2>
 <h3>void sc::PointGroup::save_data_state (<code>StateOut</code> &amp;) [virtual]</h3>
 <p>Save the base classes (with save_data_state) and the members in the same order that the <code>StateIn</code> CTOR initializes them. This must be implemented by the derived class if the class has data. </p>

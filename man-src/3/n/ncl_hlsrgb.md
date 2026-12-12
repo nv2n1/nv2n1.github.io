@@ -4,6 +4,7 @@ name: "ncl_hlsrgb"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_hlsrgb/"
+description: "HLSRGB - Converts a color specification given as Hue, Lightness, and Saturation (HLS) values to Red, Green, and Blue (RGB) intensity values."
 ---
 
 HLSRGB - Converts a color specification given as Hue, Lightness, and Saturation (HLS) values to Red, Green, and Blue (RGB) intensity values. 

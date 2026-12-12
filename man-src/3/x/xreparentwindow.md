@@ -20,8 +20,7 @@ description: "XReparentWindow – reparent windows"
 <dt><i>w</i></dt>
 <dd>Specifies the window.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the x and y coordinates of the position in the new parent window.</dd></dl>
 <h2>Description</h2>
 <p>If the specified window is mapped, <code>XReparentWindow</code> automatically performs an <code>UnmapWindow</code> request on it, removes it from its current position in the hierarchy, and inserts it as the child of the specified parent. The window is placed in the stacking order on top with respect to sibling windows. </p>

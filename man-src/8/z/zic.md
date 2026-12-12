@@ -14,9 +14,9 @@ description: "zic – timezone compiler"
 <p>The <code>zic</code> program reads text from the file(s) named on the command line and creates the time conversion information files specified in this input. If a <i>filename</i> is standard input is read.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Output version information and exit.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Output short usage message and exit.</dd>
 <dt><code>-b </code><i>bloat</i></dt>
 <dd>Output backward-compatibility data as specified by <i>bloat</i>. If <i>bloat</i> is <code>fat</code>, generate additional data entries that work around potential bugs or incompatibilities in older software, such as software that mishandles the 64-bit generated data. If <i>bloat</i> is <code>slim</code>, keep the output files small; this can help check for the bugs and incompatibilities. Although the default is currently <code>fat</code>, this is intended to change in future <code>zic</code> versions, as software that mishandles the 64-bit data typically mishandles timestamps after the year 2038 anyway. Also see the <code>-r</code> option for another way to shrink output size.</dd>
@@ -24,12 +24,12 @@ description: "zic – timezone compiler"
 <dd>Create time conversion information files in the named directory rather than in the standard directory named below.</dd>
 <dt><code>-l </code><i>timezone</i></dt>
 <dd>Use <i>timezone</i> as local time. <code>zic</code> will act as if the input contained a link line of the form </dd>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; Link<tt>&nbsp;<wbr>&nbsp;</tt><i>timezone</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>localtime</p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Link<tt>&nbsp;&nbsp;</tt><i>timezone</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>localtime</p>
 <dt><code>-L </code><i>leapsecondfilename</i></dt>
 <dd>Read leap second information from the file with the given name. If this option is not used, no leap second information appears in output files.</dd>
 <dt><code>-p </code><i>timezone</i></dt>
 <dd>Use <i>timezone</i>&#8216;s rules when handling nonstandard TZ strings like &quot;EET-2EEST&quot; that lack transition rules. <code>zic</code> will act as if the input contained a link line of the form </dd>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; Link<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><i>timezone</i>posixrules</p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Link<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>timezone</i>posixrules</p>
 <p> This feature is obsolete and poorly supported. Among other things it should not be used for timestamps after the year 2037, and it should not be combined with <code>-b slim</code> if <i>timezone</i>&#8216;s transitions are at standard time or Universal Time (UT) instead of local time.</p>
 <dt><code>-r </code>[<code>@</code><i>lo</i>][<code>/@</code><i>hi</i>]</dt>
 <dd>Reduce the size of output files by limiting their applicability to timestamps in the range from <i>lo</i> (inclusive) to <i>hi</i> (exclusive), where <i>lo</i> and <i>hi</i> are possibly-signed decimal counts of seconds since the Epoch (1970-01-01 00:00:00 UTC). Omitted counts default to extreme values. For example, omits data intended for negative timestamps (i.e., before the Epoch), and outputs data intended only for nonnegative timestamps that fit into 31-bit signed integers. On platforms with GNU <code>date</code>, omits data intended for past timestamps. Also see the <code>-b slim</code> option for another way to shrink output size.</dd>
@@ -57,12 +57,12 @@ description: "zic – timezone compiler"
 <p> Input lines are made up of fields. Fields are separated from one another by one or more white space characters. The white space characters are space, form feed, carriage return, newline, tab, and vertical tab. Leading and trailing white space on input lines is ignored. An unquoted sharp character (#) in the input introduces a comment which extends to the end of the line the sharp character appears on. White space characters and sharp characters may be enclosed in double quotes (&quot;) if they&#8217;re to be used as part of a field. Any line that is blank (after comment stripping) is ignored. Nonblank lines are expected to be of one of three types: rule lines, zone lines, and link lines. </p>
 <p> Names must be in English and are case insensitive. They appear in several contexts, and include month and weekday names and keywords such as <code>maximum</code>, <code>only</code>, <code>Rolling</code>, and <code>Zone</code>. A name can be abbreviated by omitting all but an initial prefix; any abbreviation must be unambiguous in context. </p>
 <p> A rule line has the form </p>
-<pre><br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;
+<pre><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 Rule NAME FROM TO TYPE IN ON AT SAVE LETTER/S
 For example:
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 Rule US 1967 1973 - Apr lastSun 2:00w 1:00d D</pre>
 <p>The fields that make up a rule line are:</p>
 <dl>
@@ -102,12 +102,12 @@ Sun&lt;=25 last Sunday on or before the 25th</pre>
 <dt><code>LETTER/S</code></dt>
 <dd>Gives the (for example, the or in or of time zone abbreviations to be used when this rule is in effect. If this field is the variable part is null.</dd></dl>
 <p> A zone line has the form </p>
-<pre><br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;
+<pre><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 Zone NAME STDOFF RULES FORMAT [UNTIL]
 For example:
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Zone Asia/Amman 2:00 JordanEE%sT2017 Oct 27 01:00</pre>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Zone Asia/Amman 2:00 JordanEE%sT2017 Oct 27 01:00</pre>
 <p>The fields that make up a zone line are:</p>
 <dl>
 <dt><code>NAME</code></dt>
@@ -115,7 +115,7 @@ For example:
 <dt><code>STDOFF</code></dt>
 <dd>The amount of time to add to UT to get standard time, without any adjustment for daylight saving. This field has the same format as the <code>AT</code> and <code>SAVE</code> fields of rule lines; begin the field with a minus sign if time must be subtracted from UT.</dd>
 <dt><code>RULES</code></dt>
-<dd>The name of the rules that apply in the timezone or, alternatively, a field in the same format as a rule-line SAVE column, giving of the amount of time to be added to local standard time effect, and whether the resulting time is standard or daylight saving. If this field is <code>&#8211;</code> then standard time always applies. When an amount of time is given, only the sum of standard time and this amount matters.</dd>
+<dd>The name of the rules that apply in the timezone or, alternatively, a field in the same format as a rule-line SAVE column, giving of the amount of time to be added to local standard time effect, and whether the resulting time is standard or daylight saving. If this field is <code>--</code> then standard time always applies. When an amount of time is given, only the sum of standard time and this amount matters.</dd>
 <dt><code>FORMAT</code></dt>
 <dd>The format for time zone abbreviations. The pair of characters <code>%s</code> is used to show where the of the time zone abbreviation goes. Alternatively, a format can use the pair of characters <code>%z</code> to stand for the UT offset in the form &plusmn;<i>hh</i>, &plusmn;<i>hhmm</i>, or &plusmn;<i>hhmmss</i>, using the shortest form that does not lose information, where <i>hh</i>, <i>mm</i>, and <i>ss</i> are the hours, minutes, and seconds east (+) or west (-) of UT. Alternatively, a slash (/) separates standard and daylight abbreviations. To conform to POSIX, a time zone abbreviation should contain only alphanumeric ASCII characters, and</dd>
 <dt><code>UNTIL</code></dt>
@@ -123,30 +123,30 @@ For example:
 <dd>The next line must be a line; this has the same form as a zone line except that the string and the name are omitted, as the continuation line will place information starting at the time specified as the information in the previous line in the file used by the previous line. Continuation lines may contain information, just as zone lines do, indicating that the next line is a further continuation.</dd></dl>
 <p> If a zone changes at the same instant that a rule would otherwise take effect in the earlier zone or continuation line, the rule is ignored. A zone or continuation line <i>L</i> with a named rule set starts with standard time by default: that is, any of <i>L</i>&#8216;s timestamps preceding <i>L</i>&#8216;s earliest rule use the rule in effect after <i>L</i>&#8216;s first transition into standard time. In a single zone it is an error if two rules take effect at the same instant, or if two zone changes take effect at the same instant. </p>
 <p> A link line has the form </p>
-<pre><br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;
+<pre><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 Link TARGET LINK-NAME
 For example:
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Link Europe/IstanbulAsia/Istanbul</pre>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Link Europe/IstanbulAsia/Istanbul</pre>
 <p>The <code>TARGET</code> field should appear as the <code>NAME</code> field in some zone line. The <code>LINK-NAME</code> field is used as an alternative name for that zone; it has the same syntax as a zone line&#8217;s <code>NAME</code> field. </p>
 <p> Except for continuation lines, lines may appear in any order in the input. However, the behavior is unspecified if multiple zone or link lines define the same name, or if the source of one link line is the target of another. </p>
 <p> The file that describes leap seconds can have leap lines and an expiration line. Leap lines have the following form: </p>
-<pre><br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;
+<pre><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 Leap YEAR MONTH DAY HH:MM:SS CORR R/S
 For example:
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 Leap 2016 Dec 31 23:59:60 + S</pre>
 <p>The <code>YEAR</code>, <code>MONTH</code>, <code>DAY</code>, and <code>HH:MM:SS</code> fields tell when the leap second happened. The <code>CORR</code> field should be if a second was added or if a second was skipped. The <code>R/S</code> field should be (an abbreviation of) if the leap second time given by the other fields should be interpreted as UTC or (an abbreviation of) if the leap second time given by the other fields should be interpreted as local (wall clock) time. </p>
 <p> The expiration line, if present, has the form: </p>
-<pre><br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;
+<pre><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 Expires YEAR MONTH DAY HH:MM:SS
 For example:
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 Expires 2020 Dec 28 00:00:00</pre>
 <p>The <code>YEAR</code>, <code>MONTH</code>, <code>DAY</code>, and <code>HH:MM:SS</code> fields give the expiration timestamp in UTC for the leap second table; <code>zic</code> outputs this expiration timestamp by truncating the end of the output file to the timestamp. If there is no expiration line, <code>zic</code> also accepts a comment where <i>E</i> is the expiration timestamp as a decimal integer count of seconds since the Epoch, not counting leap seconds. However, the comment is an obsolescent feature, and the leap second file should use an expiration line instead of relying on a comment.</p>
 <h2>Extended Example</h2>

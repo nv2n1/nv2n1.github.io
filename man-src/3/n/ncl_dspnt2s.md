@@ -4,6 +4,7 @@ name: "ncl_dspnt2s"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dspnt2s/"
+description: "DSPNT2S- Interpolate at a single point (or points) in 2D in single precision"
 ---
 
 DSPNT2S- Interpolate at a single point (or points) in 2D in single precision

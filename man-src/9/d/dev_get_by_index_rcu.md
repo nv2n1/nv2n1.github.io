@@ -13,8 +13,7 @@ description: "dev_get_by_index_rcu – find a device by its ifindex"
 <h2>Arguments</h2>
 <p><i>net</i></p>
 <dl>
-<dd>
-</dd><dd>the applicable net namespace</dd></dl>
+<dd>the applicable net namespace</dd></dl>
 <p> <i>ifindex</i></p>
 <dl>
 <dd>index of device</dd></dl>

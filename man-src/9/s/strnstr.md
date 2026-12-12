@@ -4,6 +4,7 @@ name: "strnstr"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-strnstr/"
+description: "strnstr - Find the first substring in a length-limited string"
 ---
 
 strnstr - Find the first substring in a length-limited string
@@ -15,7 +16,7 @@ strnstr - Find the first substring in a length-limited string
 <h2>Arguments</h2>
 
 <i>s1</i>
-<dl><dd></dd><dd>The string to be searched</dd></dl>
+<dl><dd>The string to be searched</dd></dl>
  
 
  <i>s2</i>

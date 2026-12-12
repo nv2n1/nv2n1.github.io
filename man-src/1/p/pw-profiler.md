@@ -19,13 +19,13 @@ description: "pw-profiler – The PipeWire profiler"
 <p> When this program is stopped, a set of <code>gnuplot</code> files and a script to generate SVG files from the .plot files is generated, along with a .html file to visualize the profiling results in a browser.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-r | &#8211;remote=NAME</code></dt>
+<dt><code>-r | --remote=NAME</code></dt>
 <dd> The name the remote instance to monitor. If left unspecified, a connection is made to the default PipeWire instance.</dd>
-<dt><code>-h | &#8211;help</code></dt>
+<dt><code>-h | --help</code></dt>
 <dd> Show help.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version information.</dd>
-<dt><code>-o | &#8211;output=FILE</code></dt>
+<dt><code>-o | --output=FILE</code></dt>
 <dd> Profiler output name (default &quot;profiler.log&quot;).</dd></dl>
 <h2>AUTHORS</h2>
 <p> The PipeWire Developers &lt;<i><a rel="nofollow" href="https://gitlab.freedesktop.org/pipewire/pipewire/issues">https://gitlab.freedesktop.org/pipewire/pipewire/issues</a></i>&gt;; PipeWire is available from <i><a rel="nofollow" href="https://pipewire.org">https://pipewire.org</a></i></p>

@@ -33,14 +33,12 @@ description: "CREATE TABLE AS – define a new table from the results of a query
 <dt><code>WITH ( </code><i>storage_parameter</i><code> [= </code><i>value</i><code>] [, &#8230; ] )</code></dt>
 <dd>This clause specifies optional storage parameters for the new table; see Storage Parameters [<code><a href="/docs/linux/man/7-create_table/">create_table</a></code>(7)] for more information. The WITH clause can also include OIDS=TRUE (or just OIDS) to specify that rows of the new table should have OIDs (object identifiers) assigned to them, or OIDS=FALSE to specify that the rows should not have OIDs. See CREATE TABLE [<code><a href="/docs/linux/man/7-create_table/">create_table</a></code>(7)] for more information.</dd>
 <dt><code>WITH OIDS</code></dt>
-<dd>
-</dd><dt><code>WITHOUT OIDS</code></dt>
+<dt><code>WITHOUT OIDS</code></dt>
 <dd>These are obsolescent syntaxes equivalent to WITH (OIDS) and WITH (OIDS=FALSE), respectively. If you wish to give both an OIDS setting and storage parameters, you must use the WITH ( &#8230; ) syntax; see above.</dd>
 <dt><code>ON COMMIT</code></dt>
 <dd>The behavior of temporary tables at the end of a transaction block can be controlled using ON COMMIT. The three options are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>PRESERVE ROWS</code></dt>
 <dd>No special action is taken at the ends of transactions. This is the default behavior.</dd>
 <dt><code>DELETE ROWS</code></dt>

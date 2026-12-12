@@ -15,7 +15,7 @@ description: "gnutls_pkcs11_deinit – API function"
 <h2>ARGUMENTS</h2>
 <dl>
 <dt> void</dt>
-<dd></dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> This function will deinitialize the PKCS 11 subsystem in gnutls. This function is only needed if you need to deinitialize the subsystem without calling <code>gnutls_global_deinit()</code>.</p>
 <h2>SINCE</h2>

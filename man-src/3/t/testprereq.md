@@ -4,6 +4,7 @@ name: "testprereq"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-testprereq/"
+description: "Test::Prereq - check if Makefile.PL has the right pre-requisites"
 ---
 
 Test::Prereq - check if Makefile.PL has the right pre-requisites 

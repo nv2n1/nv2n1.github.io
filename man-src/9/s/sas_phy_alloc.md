@@ -13,8 +13,7 @@ description: "sas_phy_alloc – allocates and initialize a SAS PHY structure"
 <h2>Arguments</h2>
 <p><i>parent</i></p>
 <dl>
-<dd>
-</dd><dd>Parent device</dd></dl>
+<dd>Parent device</dd></dl>
 <p> <i>number</i></p>
 <dl>
 <dd>Phy index</dd></dl>

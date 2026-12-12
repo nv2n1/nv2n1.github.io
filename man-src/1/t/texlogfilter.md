@@ -4,6 +4,7 @@ name: "texlogfilter"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-texlogfilter/"
+description: "texlogfilter(1) Linux manual page"
 ---
 
 <h2>texlogfilter</h2>

@@ -16,35 +16,35 @@ description: "josm – Java OpenStreetMap Editor"
 <p> <code>OpenStreetMap </code> is a project aimed squarely at creating and providing free geographic data such as street maps to anyone who wants them. It allows you to view, edit and use geographical data in a collaborative way from anywhere on earth. The project was started because most maps you think of as free actually have legal or technical restrictions on their use, holding back people from using them in creative, productive or unexpected ways.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, -?, &#8211;help</code></dt>
+<dt><code>-h, -?, --help</code></dt>
 <dd> Show help</dd>
-<dt><code>&#8211;geometry=&lt;width&gt;x&lt;height&gt;(+|-)x(+|-)y</code></dt>
+<dt><code>--geometry=&lt;width&gt;x&lt;height&gt;(+|-)x(+|-)y</code></dt>
 <dd> Standard X geometry argument</dd>
-<dt><code>[&#8211;download=]minlat,minlon,maxlat,maxlon</code></dt>
+<dt><code>[--download=]minlat,minlon,maxlat,maxlon</code></dt>
 <dd> Download the bounding box</dd>
-<dt><code>[&#8211;download=]&lt;url&gt;</code></dt>
+<dt><code>[--download=]&lt;url&gt;</code></dt>
 <dd> Download the location at the url (with lat=x&amp;lon=y&amp;zoom=z)</dd>
-<dt><code>[&#8211;download=]&lt;filename&gt;</code></dt>
+<dt><code>[--download=]&lt;filename&gt;</code></dt>
 <dd> Open file (any file type that can be opened with File/Open)</dd>
-<dt><code>&#8211;downloadgps=minlat,minlon,maxlat,maxlon</code></dt>
+<dt><code>--downloadgps=minlat,minlon,maxlat,maxlon</code></dt>
 <dd> Download the bounding box as raw gps</dd>
-<dt><code>&#8211;selection=&lt;searchstring&gt;</code></dt>
+<dt><code>--selection=&lt;searchstring&gt;</code></dt>
 <dd> Select with the given search</dd>
-<dt><code>&#8211;[no-]maximize</code></dt>
+<dt><code>--[no-]maximize</code></dt>
 <dd> Do [not] launch in maximized mode</dd>
-<dt><code>&#8211;reset-preferences</code></dt>
+<dt><code>--reset-preferences</code></dt>
 <dd> Reset the preferences to the default</dd>
-<dt><code>&#8211;load-preferences=&lt;url-to-xml&gt;</code></dt>
+<dt><code>--load-preferences=&lt;url-to-xml&gt;</code></dt>
 <dd> Change preferences according to the XML file</dd>
-<dt><code>&#8211;set=&lt;key&gt;=&lt;value&gt;</code></dt>
+<dt><code>--set=&lt;key&gt;=&lt;value&gt;</code></dt>
 <dd> Set preference key to value</dd>
-<dt><code>&#8211;language=&lt;language&gt;</code></dt>
+<dt><code>--language=&lt;language&gt;</code></dt>
 <dd> Set the language</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display the JOSM version</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Print debugging messages to console</dd>
-<dt><code>&#8211;offline=&lt;osm_api|josm_website|all&gt;</code></dt>
+<dt><code>--offline=&lt;osm_api|josm_website|all&gt;</code></dt>
 <dd> Disable access to the given resource(s), separated by comma</dd></dl>
 <h2>JAVA PROPERTIES</h2>
 <p> The following options can be set by using Java system properties (i.e. -Dkey=value passed to java, or specified inside JAVA_OPTS).</p>

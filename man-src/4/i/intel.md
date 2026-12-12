@@ -12,7 +12,7 @@ description: "intel – Intel integrated graphics chipsets"
 <pre><code>Section &#34;Device&#34;</code>
 <code> Identifier &#34;</code><i>devname</i><code>&#34;</code>
 <code> Driver &#34;intel&#34;</code>
-&nbsp;<wbr>&nbsp;...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>intel</code> is an Xorg driver for Intel integrated graphics chipsets. The driver supports depths 8, 15, 16 and 24. All visual types are supported in depth 8. For the i810/i815 other depths support the TrueColor and DirectColor visuals. For the i830M and later, only the TrueColor visual is supported for depths greater than 8. The driver supports hardware accelerated 3D via the Direct Rendering Infrastructure (DRI), but only in depth 16 for the i810/i815 and depths 16 and 24 for the 830M and later.</p>
@@ -130,8 +130,7 @@ description: "intel – Intel integrated graphics chipsets"
 <dd>This option controls specifies the number of fake outputs to create in addition to the normal outputs detected on your hardware. These outputs cannot be assigned to the regular displays attached to the GPU, but do otherwise act as any other xrandr output and share a portion of the regular framebuffer. One use case for these extra heads is for extending your desktop onto a discrete GPU using the Bumblebee project. However, the recommendation here is to use PRIME instead to create a single Xserver that can addresses and coordinate between multiple GPUs.</dd>
 <dd>Default: 0</dd>
 <dt><code>Option &#34;ZaphodHeads&#34; &#34;</code><i>string</i><code>&#34;</code></dt>
-<dd>
-</dd><dd>Specify the randr output(s) to use with zaphod mode for a particular driver instance. If you set this option you must use it with all instances of the driver. By default, each head is assigned only one CRTC (which limits using multiple outputs with that head to cloned mode). CRTC can be manually assigned to individual heads by preceding the output names with a comma delimited list of pipe numbers followed by a colon. Note that different pipes may be limited in their functionality and some outputs may only work with different pipes.<br/>
+<dd>Specify the randr output(s) to use with zaphod mode for a particular driver instance. If you set this option you must use it with all instances of the driver. By default, each head is assigned only one CRTC (which limits using multiple outputs with that head to cloned mode). CRTC can be manually assigned to individual heads by preceding the output names with a comma delimited list of pipe numbers followed by a colon. Note that different pipes may be limited in their functionality and some outputs may only work with different pipes.<br/>
  For example: </dd>
 <dl>
 <dd><code>Option &#34;ZaphodHeads&#34; &#34;LVDS1,VGA1&#34;</code> </dd>
@@ -143,20 +142,19 @@ description: "intel – Intel integrated graphics chipsets"
 <h2>Output Configuration</h2>
 <p>On 830M and better chipsets, the driver supports runtime configuration of detected outputs. You can use the <code>xrandr</code> tool to control outputs on the command line as follows: </p>
 <dl>
-<dd><code>xrandr &#8211;output</code> <i>output</i> <code>&#8211;set</code> <i>property value</i></dd></dl>
+<dd><code>xrandr --output</code> <i>output</i> <code>--set</code> <i>property value</i></dd></dl>
 <p> Note that you may need to quote property and value arguments that contain spaces. Each output listed below may have one or more properties associated with it (like a binary EDID block if one is found). Some outputs have unique properties which are described below. See the &quot;MULTIHEAD CONFIGURATIONS&quot; section below for additional information.</p>
 <h3>Vga</h3>
 <p>VGA output port (typically exposed via an HD15 connector).</p>
 <h3>Lvds</h3>
 <p>Low Voltage Differential Signalling output (typically a laptop LCD panel). Available properties: </p>
 <dl>
-<dt><code>BACKLIGHT &#8211; current backlight level (adjustable)</dt>
+<dt><code>BACKLIGHT -- current backlight level (adjustable)</dt>
 <dd>By adjusting the BACKLIGHT property, the brightness on the LVDS output can be adjusted. In some cases, this property may be unavailable (for example if your platform uses an external microcontroller to control the backlight).</dd>
 <dt>scaling mode</code> &#8211; control LCD panel scaling mode</dt>
 <dd>When the currently selected display mode differs from the native panel resolution, various scaling options are available. These include</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Center</code></dt>
 <dd>Simply center the image on-screen without scaling. This is the only scaling mode that guarantees a one-to-one correspondence between native and displayed pixels, but some portions of the panel may be unused (so-called &quot;letterboxing&quot;).</dd>
 <dt><code>Full aspect</code></dt>
@@ -164,7 +162,7 @@ description: "intel – Intel integrated graphics chipsets"
 <dt><code>Full</code></dt>
 <dd>Scale the image to the panel size without regard to aspect ratio. This is the only mode which guarantees that every pixel of the panel will be used. But the displayed image may be distorted by stretching either horizontally or vertically, and pixels may not be displayed one-to-one (there may be some blurriness).</dd></dl>
 </dl>
-<p> The precise names of these options may differ depending on the kernel video driver, (but the functionality should be similar). See the output of <code>xrandr &#8211;prop</code> for a list of currently available scaling modes.</dl>
+<p> The precise names of these options may differ depending on the kernel video driver, (but the functionality should be similar). See the output of <code>xrandr --prop</code> for a list of currently available scaling modes.</dl>
 <h3>Tv</h3>
 <p>Integrated TV output. Available properties include:</p>
 <dl>
@@ -217,9 +215,9 @@ description: "intel – Intel integrated graphics chipsets"
 <h3>Xv_Sync_To_Vblank</h3>
 <p>XV_SYNC_TO_VBLANK is used to control whether textured adapter synchronizes the screen update to the vblank to eliminate tearing. It is a Boolean attribute with values of 0 (never sync) or 1 (always sync). An historic value of -1 (sync for large windows only) will now be interpreted as 1, (since the current approach for sync is not costly even with small video windows).</p>
 <h3>Xv_Brightness</h3>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
 <h3>Xv_Contrast</h3>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
 <h2>Reporting Bugs</h2>
 <p>The xf86-video-intel driver is part of the X.Org and Freedesktop.org umbrella projects. Details on bug reporting can be found at <a rel="nofollow" href="https://01.org/linuxgraphics/documentation/how-report-bugs.">https://01.org/linuxgraphics/documentation/how-report-bugs.</a> Mailing lists are also commonly used to report experiences and ask questions about configuration and other topics. See lists.freedesktop.org for more information (the xorg [at] lists.freedesktop.org mailing list is the most appropriate place to ask X.Org and driver related questions).</p>
 <h2>See Also</h2>

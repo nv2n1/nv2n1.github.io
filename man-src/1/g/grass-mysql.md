@@ -4,6 +4,7 @@ name: "grass-mysql"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-grass-mysql/"
+description: "MySQL database driver in GRASS enables GRASS to store vector attributes in MySQL server. Because vector attribute tables are created automaticaly when a new..."
 ---
 
 MySQL database driver in GRASS enables GRASS to store vector attributes in MySQL server. 
@@ -21,49 +22,40 @@ MySQL database driver in GRASS enables GRASS to store vector attributes in MySQL
  GRASS modules require 2 parameters to connect to a database. Those parameters are 'driver' and 'database'. For MySQL driver the parameter 'driver' should be set to value 'mysql'. The parameter 'database' can be given in two formats:
 <dl>
 <dl>
-<dt>
-</dt><dd> 
-&nbsp;<wbr>Database name - in case of connection from localhost
-</dd><dt>
-</dt><dd> 
-&nbsp;<wbr>String of comma separated list of kye=value options.&nbsp;<wbr> Supported options are:
+<dd> 
+&nbsp;Database name - in case of connection from localhost
+</dd><dd> 
+&nbsp;String of comma separated list of kye=value options.&nbsp; Supported options are:
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> 
-&nbsp;<wbr>dbname - database name
-</dd><dt>
-</dt><dd> 
-&nbsp;<wbr>host - host name or IP address
-</dd><dt>
-</dt><dd> 
-&nbsp;<wbr>port - server port number&nbsp;<wbr></dd></dl>
+<dd> 
+&nbsp;dbname - database name
+</dd><dd> 
+&nbsp;host - host name or IP address
+</dd><dd> 
+&nbsp;port - server port number&nbsp;</dd></dl>
 </dl>
 </dl>
 </dl>
  Examples of connection parameters: 
  
-&nbsp;<wbr>&nbsp;<wbr>db.connect driver=mysql database=mytest 
+&nbsp;&nbsp;db.connect driver=mysql database=mytest 
  
-&nbsp;<wbr>&nbsp;<wbr>db.connect driver=mysql database='dbname=mytest,host=test.grass.org' 
+&nbsp;&nbsp;db.connect driver=mysql database='dbname=mytest,host=test.grass.org' 
 
 <h2>Data types</h2>
 
  GRASS supports almost all MySQL data types with following limitations:
 <dl>
 <dl>
-<dt>
-</dt><dd> 
-&nbsp;<wbr>Binary columns&nbsp;<wbr>(BINARY, VARBINARY, TINYBLOB, MEDIUMBLOB, BLOB, LONGBLOB) are not not supported. If a table with binary column(s) is used in GRASS a warning is printed and only the supported columns are returned in query results.
-</dd><dt>
-</dt><dd> 
-&nbsp;<wbr>Columns of type SET and ENUM are represented as string&nbsp;<wbr>(VARCHAR).&nbsp;<wbr>
-</dd><dt>
-</dt><dd> 
-&nbsp;<wbr>Very large integers in columns of type BIGINT can be lost&nbsp;<wbr> or corrupted because GRASS does not support 64 bin integeres on most platforms.
-</dd><dt>
-</dt><dd> 
-&nbsp;<wbr>GRASS does not currently distinguish types TIMESTAMP and&nbsp;<wbr> DATETIME. Both types are in GRASS interpreted as TIMESTAMP.</dd></dl>
+<dd> 
+&nbsp;Binary columns&nbsp;(BINARY, VARBINARY, TINYBLOB, MEDIUMBLOB, BLOB, LONGBLOB) are not not supported. If a table with binary column(s) is used in GRASS a warning is printed and only the supported columns are returned in query results.
+</dd><dd> 
+&nbsp;Columns of type SET and ENUM are represented as string&nbsp;(VARCHAR).&nbsp;
+</dd><dd> 
+&nbsp;Very large integers in columns of type BIGINT can be lost&nbsp; or corrupted because GRASS does not support 64 bin integeres on most platforms.
+</dd><dd> 
+&nbsp;GRASS does not currently distinguish types TIMESTAMP and&nbsp; DATETIME. Both types are in GRASS interpreted as TIMESTAMP.</dd></dl>
 </dl>
 
 <h2>Indexes</h2>

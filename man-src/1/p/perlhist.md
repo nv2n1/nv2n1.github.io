@@ -5,6 +5,7 @@ name: "perlhist"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlhist/"
+description: "perlhist - the Perl history records"
 ---
 
 perlhist - the Perl history records 
@@ -695,8 +696,5 @@ Pump - Release Date diff lines kB
 
 
 <dt><a HREF="#lbAG">THE RECORDS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAJ">THE KEEPERS OF THE RECORDS</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAJ">THE KEEPERS OF THE RECORDS</a>
+</dt></dl>

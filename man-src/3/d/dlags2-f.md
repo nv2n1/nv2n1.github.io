@@ -35,7 +35,7 @@ description: "dlags2.f –"
  U = ( CSU SNU ), V = ( CSV SNV ), Q = ( CSQ SNQ )
  ( -SNU CSU ) ( -SNV CSV ) ( -SNQ CSQ )
  Z**T denotes the transpose of Z.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPPER</i> </dd>
@@ -73,7 +73,7 @@ description: "dlags2.f –"
 <p><i>SNQ</i> </p>
 <pre> SNQ is DOUBLE PRECISION
  The desired orthogonal matrix Q.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

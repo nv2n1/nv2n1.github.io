@@ -66,8 +66,7 @@ description: "Netlogger Throughput Plugin –"
 <dd><i>plugin</i> plugin previously initialized with init (above)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>GLOBUS_SUCCESS</dd>
 <dt>&bull;</dt>
@@ -84,8 +83,7 @@ description: "Netlogger Throughput Plugin –"
  <i>opaque_string</i> this is an opaque string that will be inserted into all logged statements. (may be NULL)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>Error on NULL plugin or failure to init throughput plugin</dd>
 <dt>&bull;</dt>
@@ -103,8 +101,7 @@ description: "Netlogger Throughput Plugin –"
  <i>opaque_string</i> this is an opaque string that will be inserted into all logged statements. (may be NULL)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>Error on NULL plugin or failure to init throughput plugin</dd>
 <dt>&bull;</dt>
@@ -125,8 +122,7 @@ description: "Netlogger Throughput Plugin –"
  <i>user_specific</i> a pointer to some user specific data that will be provided to all callbacks</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>Error on NULL or invalid plugin</dd>
 <dt>&bull;</dt>

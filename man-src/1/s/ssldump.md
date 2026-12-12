@@ -11,8 +11,8 @@ description: "ssldump – dump SSL traffic on a network"
 <p> ssldump &#8211; dump SSL traffic on a network</p>
 <h2>SYNOPSIS</h2>
 <p> <code>ssldump</code> [ <code>-vTshVq</code> <code>-aAdeHnNqTxXvy</code> ] [ <code>-i</code> <i>interface</i> ] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>-k</code> <i>keyfile</i> ] [ <code>-p</code> <i>password</i> ] [ <code>-r</code> <i>dumpfile</i> ] </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> [ <code>-S</code> [<i>crypto</i>|<i>d</i>|<i>ht</i>|<i>H</i>|<i>nroff</i>] ] [ <i>expression</i> ] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-k</code> <i>keyfile</i> ] [ <code>-p</code> <i>password</i> ] [ <code>-r</code> <i>dumpfile</i> ] </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [ <code>-S</code> [<i>crypto</i>|<i>d</i>|<i>ht</i>|<i>H</i>|<i>nroff</i>] ] [ <i>expression</i> ] </p>
 <h2>DESCRIPTION</h2>
 <p> <i>ssldump</i> is an SSL/TLS network protocol analyzer. It identifies TCP connections on the chosen network interface and attempts to interpret them as SSL/TLS traffic. When it identifies SSL/TLS traffic, it decodes the records and displays them in a textual form to stdout. If provided with the appropriate keying material, it will also decrypt the connections and display the application data traffic. </p>
 <p> ssldump has been tested on FreeBSD, Linux, Solaris, and HP/UX. Since it&#8217;s based on PCAP, it should work on most platforms. However, unlike tcpdump, ssldump needs to be able to see both sides of the data transmission so you may have trouble using it with network taps such as SunOS nit that don&#8217;t permit you to see transmitted data. <code>Under SunOS with nit or bpf:</code> To run <i>tcpdump</i> you must have read access to <i>/dev/nit</i> or <i>/dev/bpf*</i>. <code>Under Solaris with dlpi:</code> You must have read access to the network pseudo device, e.g. <i>/dev/le</i>. <code>Under HP-UX with dlpi:</code> You must be root or it must be installed setuid to root. <code>Under IRIX with snoop:</code> You must be root or it must be installed setuid to root. <code>Under Linux:</code> You must be root or it must be installed setuid to root. <code>Under Ultrix and Digital UNIX:</code> Once the super-user has enabled promiscuous-mode operation using <i>pfconfig</i>(8), any user may run <code>ssldump</code> <code>Under BSD:</code> You must have read access to <i>/dev/bpf*</i>.</p>
@@ -70,10 +70,8 @@ description: "ssldump – dump SSL traffic on a network"
 <dd> Print handshake type and highlights.</dd></dl>
 </dl>
 <dt><i>expression</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Selects what packets ssldump will examine. Technically speaking, ssldump supports the full expression syntax from PCAP and tcpdump. In fact, the description here is cribbed from the tcpdump man page. However, since ssldump needs to examine full TCP streams, most of the tcpdump expressions will select traffic mixes that ssldump will simply ignore. Only the expressions which don&#8217;t result in incomplete TCP streams are listed here. </dd>
+<dl>
+<dd> Selects what packets ssldump will examine. Technically speaking, ssldump supports the full expression syntax from PCAP and tcpdump. In fact, the description here is cribbed from the tcpdump man page. However, since ssldump needs to examine full TCP streams, most of the tcpdump expressions will select traffic mixes that ssldump will simply ignore. Only the expressions which don&#8217;t result in incomplete TCP streams are listed here. </dd>
 <p> The <i>expression</i> consists of one or more <i>primitives</i>. Primitives usually consist of an <i>id</i> (name or number) preceded by one or more qualifiers. There are three different kinds of qualifier:</p>
 <dl>
 <dt><i>type</i></dt>
@@ -131,14 +129,10 @@ description: "ssldump – dump SSL traffic on a network"
 <p> which matches only tcp packets whose source port is <i>port</i>.</dl>
 <p> Primitives may be combined using:</p>
 <dl>
-<dt>
-</dt><dd> A parenthesized group of primitives and operators (parentheses are special to the Shell and must be escaped).</dd>
-<dt>
-</dt><dd> Negation (`<code>!</code>&#8216; or `<code>not</code>&#8216;).</dd>
-<dt>
-</dt><dd> Concatenation (`<code>&amp;&amp;</code>&#8216; or `<code>and</code>&#8216;).</dd>
-<dt>
-</dt><dd> Alternation (`<code>||</code>&#8216; or `<code>or</code>&#8216;).</dd></dl>
+<dd> A parenthesized group of primitives and operators (parentheses are special to the Shell and must be escaped).</dd>
+<dd> Negation (`<code>!</code>&#8216; or `<code>not</code>&#8216;).</dd>
+<dd> Concatenation (`<code>&amp;&amp;</code>&#8216; or `<code>and</code>&#8216;).</dd>
+<dd> Alternation (`<code>||</code>&#8216; or `<code>or</code>&#8216;).</dd></dl>
 <p> Negation has highest precedence. Alternation and concatenation have equal precedence and associate left to right. Note that explicit <code>and</code> tokens, not juxtaposition, are now required for concatenation. </p>
 <p> If an identifier is given without a keyword, the most recent keyword is assumed. For example, </p>
 <pre>
@@ -157,24 +151,21 @@ description: "ssldump – dump SSL traffic on a network"
 <h2>EXAMPLES</h2>
 <p> To listen to traffic on interface <i>le0</i> port <i>443</i></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>ssldump -i le0 port 443</code>
 </pre>
 </dd></dl>
 <p> To listen to traffic to the server <i>romeo</i> on port <i>443</i>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>ssldump -i le0 port 443 and host romeo</code>
 </pre>
 </dd></dl>
 <p> To decrypt traffic to to host <i>romeo</i> <i>server.pem</i> and the password <i>foobar</i></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>ssldump -Ad -k ~/server.pem -p foobar -i le0 host romeo
 </code></pre>
@@ -205,8 +196,7 @@ description: "ssldump – dump SSL traffic on a network"
 <h2>DECRYPTION</h2>
 <p> ssldump can decrypt traffic between two hosts if the following two conditions are met:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 1. ssldump has the keys.
 2. Static RSA was used.

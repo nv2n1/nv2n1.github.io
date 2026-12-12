@@ -25,7 +25,7 @@ description: "clar2v.f –"
  ( conjg(z(i)) y(i) )
  ( c(i) conjg(s(i)) ) ( x(i) z(i) ) ( c(i) -conjg(s(i)) )
  ( -s(i) c(i) ) ( conjg(z(i)) y(i) ) ( s(i) c(i) )</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>N</i> </dd>
@@ -52,7 +52,7 @@ description: "clar2v.f –"
 <p><i>INCC</i> </p>
 <pre> INCC is INTEGER
  The increment between elements of C and S. INCC &gt; 0.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

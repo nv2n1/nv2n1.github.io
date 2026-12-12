@@ -4,6 +4,7 @@ name: "stdsetlocale"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdsetlocale/"
+description: "std::setlocale - std::setlocale"
 ---
 
 std::setlocale - std::setlocale
@@ -55,8 +56,8 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Number: 3,14 
-&nbsp;<wbr>&nbsp;Date: 月曜日 2011年12月19日 18時04分40秒
+&nbsp;&nbsp;Number: 3,14 
+&nbsp;&nbsp;Date: 月曜日 2011年12月19日 18時04分40秒
 
 <h2>See also</h2>
 
@@ -66,5 +67,5 @@ LC_CTYPE (macro constant)
 LC_MONETARY 
 LC_NUMERIC 
 LC_TIME 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;set of polymorphic facets that encapsulate cultural differences 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set of polymorphic facets that encapsulate cultural differences 
 locale <i>(class)</i> 

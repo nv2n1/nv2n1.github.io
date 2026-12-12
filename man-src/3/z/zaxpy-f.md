@@ -18,7 +18,7 @@ description: "zaxpy.f –"
 <dl>
 <dd>
 <pre> ZAXPY constant times a vector plus a vector.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -33,7 +33,7 @@ description: "zaxpy.f –"
 <dd>
 <pre> jack dongarra, 3/11/78.
  modified 12/3/93, array(1) declarations changed to array(*)</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 52 of file zaxpy.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

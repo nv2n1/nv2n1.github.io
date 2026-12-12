@@ -13,8 +13,7 @@ description: "regulator_get_drvdata – get regulator driver data"
 <h2>Arguments</h2>
 <p><i>regulator</i></p>
 <dl>
-<dd>
-</dd><dd>regulator</dd></dl>
+<dd>regulator</dd></dl>
 <h2>Description</h2>
 <p>Get regulator driver private data. This call can be used in the consumer driver context when non API regulator specific functions need to be called.</p>
 <h2>Authors</h2>
@@ -23,7 +22,7 @@ description: "regulator_get_drvdata – get regulator driver data"
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

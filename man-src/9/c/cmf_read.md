@@ -10,12 +10,11 @@ description: "cmf_read – read one value from the current channel measurement b
 <p>cmf_read &#8211; read one value from the current channel measurement block</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>u64 cmf_read(struct ccw_device&nbsp;<wbr>*&nbsp;<wbr></code><i>cdev</i><code>, int&nbsp;<wbr></code><i>index</i><code>);</code></dt></dl>
+<dt> <code>u64 cmf_read(struct ccw_device&nbsp;*&nbsp;</code><i>cdev</i><code>, int&nbsp;</code><i>index</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>the channel to be read</dd></dl>
+<dd>the channel to be read</dd></dl>
 <p> <i>index</i></p>
 <dl>
 <dd>the index of the value to be read</dd></dl>

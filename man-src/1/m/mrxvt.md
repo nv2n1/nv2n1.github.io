@@ -60,7 +60,7 @@ Mrxvt.transparentTabbar:        False
 <dt><code>-od %d</code></dt>
 <dd> Translucent window opacity degree increase/decrease interval. <i>%d</i> is an integer between 0 and 100 [<code>opacityDegree</code> ]</dd>
 <dt><code>-tr | +tr</code></dt>
-<dd> Enable / disable background pseudo-transparency. To use this feature you must set your desktop wallpaper using an Esetroot compatible program ( i.e. a program that publishes the wallpaper using the <code>_XROOTPMAP_ID</code> atom). Some programs that will do this are Esetroot(1), <a href="/docs/linux/man/1-feh/">feh</a>(1), fvwm-root1 with the `<code>&#8211;retain-pixmap</code> &#8216; option, or KDE. Note: To use your precious <code>backgroundFade , tinting</code> or <code>shading</code> options, you MUST set the desktop wallpaper in an Esetroot way. [<code>transparent</code> ]</dd>
+<dd> Enable / disable background pseudo-transparency. To use this feature you must set your desktop wallpaper using an Esetroot compatible program ( i.e. a program that publishes the wallpaper using the <code>_XROOTPMAP_ID</code> atom). Some programs that will do this are Esetroot(1), <a href="/docs/linux/man/1-feh/">feh</a>(1), fvwm-root1 with the `<code>--retain-pixmap</code> &#8216; option, or KDE. Note: To use your precious <code>backgroundFade , tinting</code> or <code>shading</code> options, you MUST set the desktop wallpaper in an Esetroot way. [<code>transparent</code> ]</dd>
 <dt><code>-trf | +trf</code></dt>
 <dd> If you choose NOT to set the background in an Esetroot compatible way, then you can still have transparency using this option. (You must also enable the <code>transparent</code> option). Background changes made by FvwmBacker, xsetbg (xli) or Esetroot compatible programs, will be automatically detected. However changes made by <a href="/docs/linux/man/1-xv/">xv</a>(1), <a href="/docs/linux/man/1-xsetroot/">xsetroot</a>(1) or other non-Esetroot compatible programs will not be detected. If you&#8217;re hell bent on non-Esetroot compatible programs to set your background, then do something like </dd>
 <pre>
@@ -280,8 +280,8 @@ xsetroot -solid &quot;#202040&quot; &amp;&amp; fvwm-root -d
 <dt><code>-bl | +bl</code></dt>
 <dd> Use a borderless window. [<code>borderLess</code> ]</dd>
 <dt><code>-blc </code><i>cmd</i></dt>
-<dd> Bell command instead of beeping. If <i>cmd</i> begins with `!&#8217; then it is passed to <code>/bin/sh -c</code> for execution. Otherwise it is split into words at spaces or tabs only, and executed via <a href="/docs/linux/man/3-execvp/">execvp</a>(3). If you don&#8217;t want a space or tab to cause word splitting, then precede it with a `<code>\</code> &#8216; If you want to pass `\&nbsp;<wbr>&#8216; as an argument, double the `\&#8217; </dd>
-<p> Note: Only backslashes (or chains of backslashes) that precede a space or tab character are treated specially. That is `\a&#8217; will be left untouched, however `\&nbsp;<wbr>&#8216; will expand to a `\&#8217; and the `&nbsp;<wbr>&#8216; will cause a word break, and `\&nbsp;<wbr>&#8216; will expand to a `&nbsp;<wbr>&#8216; which does not cause a word break. [<code>bellCommand</code> ]</p>
+<dd> Bell command instead of beeping. If <i>cmd</i> begins with `!&#8217; then it is passed to <code>/bin/sh -c</code> for execution. Otherwise it is split into words at spaces or tabs only, and executed via <a href="/docs/linux/man/3-execvp/">execvp</a>(3). If you don&#8217;t want a space or tab to cause word splitting, then precede it with a `<code>\</code> &#8216; If you want to pass `\&nbsp;&#8216; as an argument, double the `\&#8217; </dd>
+<p> Note: Only backslashes (or chains of backslashes) that precede a space or tab character are treated specially. That is `\a&#8217; will be left untouched, however `\&nbsp;&#8216; will expand to a `\&#8217; and the `&nbsp;&#8216; will cause a word break, and `\&nbsp;&#8216; will expand to a `&nbsp;&#8216; which does not cause a word break. [<code>bellCommand</code> ]</p>
 <dt><code>-bw | -w </code><i>number</i></dt>
 <dd> external border width [<code>externalBorder</code> ]</dd>
 <dt><code>-desktop </code><i>number</i></dt>
@@ -434,8 +434,7 @@ Mrxvt.background:               black
 <dl>
 <dt><code>The menus can use a proportionally spaced font under Xft (</code></dt>
 <dd> &#8211;<code>xftpfn</code> which is significantly less ugly than a mono-spaced font.</dd>
-<dt>
-</dt><dd> supports pop-up menus. If you create a menu named <code>PopupButton </code><i>N </i><code>(where </code><i>N </i><code>is 1, 2, or 3) then that menu is popped up when you control click (with the appropriate mouse button) on the terminal window. Additionally if you right click on the Tab bar, then the menu PopupButton1 is popped up.</code></dd>
+<dd> supports pop-up menus. If you create a menu named <code>PopupButton </code><i>N </i><code>(where </code><i>N </i><code>is 1, 2, or 3) then that menu is popped up when you control click (with the appropriate mouse button) on the terminal window. Additionally if you right click on the Tab bar, then the menu PopupButton1 is popped up.</code></dd>
 <dt><code>To create a menu containing a list of all open tabs, create an empty menu called</code></dt>
 <dd> <code>PopupButton </code><i>N</i> (which will be popped on control click&#8217;s as described above). To include a list of all open tabs as a sub menu, create a sub-menu called `Switch to tab&#8217;</dd>
 <dt><code>Menu actions are completely different in</code></dt>
@@ -455,14 +454,11 @@ Mrxvt.background:               black
 <dt><code>Ctrl+Shift+w</code></dt>
 <dd> Close active tab, and do not hold it open if it exits abnormally.</dd>
 <dt><code>Ctrl+PgUp </code>activate left tab</dt>
-<dd>
-</dd><dt><code>Ctrl+PgDn </code>activate right tab</dt>
-<dd>
-</dd><dt><code>Meta+1</code></dt>
+<dt><code>Ctrl+PgDn </code>activate right tab</dt>
+<dt><code>Meta+1</code></dt>
 <dd> activate 1st tab</dd>
 <dt><code>&#8230;</code></dt>
-<dd>
-</dd><dt><code>Meta+0</code></dt>
+<dt><code>Meta+0</code></dt>
 <dd> activate 10th tab</dd>
 <dt><code>Ctrl+equal</code></dt>
 <dd> increase font size (next font)</dd>
@@ -499,8 +495,7 @@ Mrxvt.background:               black
 <dt><code>Ctrl+Shift+1</code></dt>
 <dd> Move tab to 1st position</dd>
 <dt><code>&#8230;</code></dt>
-<dd>
-</dd><dt><code>Ctrl+Shift+0</code></dt>
+<dt><code>Ctrl+Shift+0</code></dt>
 <dd> Move tab to 10th position</dd>
 <dt><code>Ctrl+Tab</code></dt>
 <dd> activate previous active tab</dd>
@@ -545,14 +540,10 @@ Mrxvt.background:               black
 <dt><code>Ctrl+Shift+v</code></dt>
 <dd> Paste X selection into active tab.</dd>
 <dt><code>Shift+Up </code>Scroll up one line (Primary screen only)</dt>
-<dd>
-</dd><dt><code>Shift+Dn </code>scroll down one line (Primary screen only)</dt>
-<dd>
-</dd><dt><code>Shift+PgUp </code>scroll up one page (Primary screen only)</dt>
-<dd>
-</dd><dt><code>Shift+PgDn </code>scroll down one page (Primary screen only)</dt>
-<dd>
-</dd><dt><code>Shift+Home</code></dt>
+<dt><code>Shift+Dn </code>scroll down one line (Primary screen only)</dt>
+<dt><code>Shift+PgUp </code>scroll up one page (Primary screen only)</dt>
+<dt><code>Shift+PgDn </code>scroll down one page (Primary screen only)</dt>
+<dt><code>Shift+Home</code></dt>
 <dd> Scroll to beginning of scroll-back buffer (Primary screen only)</dd>
 <dt><code>Shift+End</code></dt>
 <dd> Scroll to end of scroll-back buffer (Primary screen only)</dd>
@@ -594,7 +585,7 @@ Mrxvt.macro.Ctrl+Shift+t:       Dummy
 <dd> Send the string <i>str</i> to the child process.</dd>
 <dt><code>Exec </code><i>command</i></dt>
 <dd> Executes <i>command</i> asynchronously. The command run without any controlling shell or TTY. This is generally used to launch X11 programs (e.g. open the selected text in firefox). If you want a command run in a new tab, see the <code>NewTab</code> macro). </dd>
-<p> The argument <i>command</i> is word split exactly as described in the &#8211;<code>blc</code> option (thus for instance beginning it with `!&#8217; will pass it to <code>/bin/sh -c</code> for word splitting and execution). However keep in mind that like all macro arguments, <i>command</i> is first `<code>\</code> &#8216; interpolated. Thus if on the rare occasion you want `\&nbsp;<wbr>&#8216; to be part of <i>command</i> then you will have to do something like `\\\&nbsp;<wbr>&#8216; and not `\\&nbsp;<wbr>&#8216; as you would with the argument of &#8211;<code>blc</code></p>
+<p> The argument <i>command</i> is word split exactly as described in the &#8211;<code>blc</code> option (thus for instance beginning it with `!&#8217; will pass it to <code>/bin/sh -c</code> for word splitting and execution). However keep in mind that like all macro arguments, <i>command</i> is first `<code>\</code> &#8216; interpolated. Thus if on the rare occasion you want `\&nbsp;&#8216; to be part of <i>command</i> then you will have to do something like `\\\&nbsp;&#8216; and not `\\&nbsp;&#8216; as you would with the argument of &#8211;<code>blc</code></p>
 <dt><code>NewTab </code>[<i>-N </i>[<i>title </i>[[! <i>command</i> ] ] ] ]</dt>
 <dd> Open a new tab. <i>N</i> specifies the profile number. If omitted, profile 0 is used. If only `-&#8216; (with no number) is specified, then the profile of the current active tab is used (i.e. this can be used to duplicate the current tab). <i>title</i> is specified (needs to be double quoted), use that for the tab title. If <i>command</i> is specified, execute that command in the new tab (instead of the one specified by the resource file, or the shell). </dd>
 <p> <i>command</i> is word split as described in the <code>Exec</code> macro. However if command begins with an So ! Sc then run a shell first, and execute the command in the shell as if the user had typed <i>command</i> at the shell prompt. If instead you want <i>command</i> to be passed to <code>/bin/sh -c</code> for word splitting and execution, then begin <i>command</i> with `\!&#8217;</p>
@@ -621,7 +612,7 @@ Mrxvt.macro.Ctrl+Shift+t:       Dummy
 <dt><code>ToggleBroadcast</code></dt>
 <dd> Toggle broadcasting of input to all tabs.</dd>
 <dt><code>ToggleHold </code>[<i>mask</i> ]</dt>
-<dd> If <i>mask</i> is not specified, then just close all tabs who&#8217;s child processes have exited. (This is almost compatible with the behaviour of 0.5.1 and earlier). If <i>mask</i> is specified, then change the hold status of the current tab. <i>mask</i> must begin with `<code>+</code> &#8216; `<code>&#8211;</code> &#8216; or `<code>!</code> &#8216; and be followed by a bit mask (as in the <code>holdExit</code> option). `<code>+</code> &#8216; will add bits to the <code>holdExit</code> option for this tab, `<code>&#8211;</code> &#8216; will subtract, and `<code>!</code> &#8216; will toggle. Remember that if the lowest bit of the current tabs <code>holdExit</code> option is set, then the tab will always be held open and everything else will be ignored.</dd>
+<dd> If <i>mask</i> is not specified, then just close all tabs who&#8217;s child processes have exited. (This is almost compatible with the behaviour of 0.5.1 and earlier). If <i>mask</i> is specified, then change the hold status of the current tab. <i>mask</i> must begin with `<code>+</code> &#8216; `<code>--</code> &#8216; or `<code>!</code> &#8216; and be followed by a bit mask (as in the <code>holdExit</code> option). `<code>+</code> &#8216; will add bits to the <code>holdExit</code> option for this tab, `<code>--</code> &#8216; will subtract, and `<code>!</code> &#8216; will toggle. Remember that if the lowest bit of the current tabs <code>holdExit</code> option is set, then the tab will always be held open and everything else will be ignored.</dd>
 <dt><code>ToggleFullscreen</code></dt>
 <dd> Toggle between full screen and regular mode. Also enable &#8211;<code>-smoothResize</code> to get true full screen. This will only work if you are running an EWMH compatible window manager (e.g. Fvwm / OpenBox / KDE / Gnome).</dd>
 <dt><code>Raise</code></dt>
@@ -739,11 +730,9 @@ Mrxvt.macro.Ctrl+Shift+t:       Dummy
 <h3>Known bugs</h3>
 <dl>
 <dt><code>Tabs don&#8217;t work properly when running under Xnest.</code></dt>
-<dd>
-</dd><dt><code>Transparency and tinting are global, not specific to a terminal.</code></dt>
-<dd>
-</dd><dt><code>The transparentForce option does not work well with all window managers (e.g. OpenBox).</code></dt>
-<dd></dd></dl>
+<dt><code>Transparency and tinting are global, not specific to a terminal.</code></dt>
+<dt><code>The transparentForce option does not work well with all window managers (e.g. OpenBox).</code></dt>
+</dl>
 <h2>SEE ALSO</h2>
 <p> rxvt(1), <a href="/docs/linux/man/1-xterm/">xterm</a>(1), <a href="/docs/linux/man/1-resize/">resize</a>(1), mrxvt_seq.txt <i>Xterm control sequences</i> (this is the file ctlseqs.ms or ctlseqs.txt ) console_codes4 </p>
 <p> <i><a rel="nofollow" href="http://materm.sourceforge.net">http://materm.sourceforge.net</a></i></p>

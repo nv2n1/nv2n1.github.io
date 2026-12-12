@@ -19,7 +19,7 @@ description: "luac – Lua compiler"
 <p> The binary files created by <code>luac</code> are portable only among architectures with the same word size and byte order. </p>
 <p> <code>luac</code> produces a single output file containing the bytecodes for all source files given. By default, the output file is named <code>luac.out</code>, but you can change this with the <code>-o</code> option. </p>
 <p> In the command line, you can mix text files containing Lua source and binary files containing precompiled chunks. This is useful to combine several precompiled chunks, even from different (but compatible) platforms, into a single precompiled chunk. </p>
-<p> You can use <code>&#8216;-&#8216;</code> to indicate the standard input as a source file and <code>&#8216;&#8211;&#8216;</code> to signal the end of options (that is, all remaining arguments will be treated as files even if they start with <code>&#8216;-&#8216;</code>). </p>
+<p> You can use <code>&#8216;-&#8216;</code> to indicate the standard input as a source file and <code>&#8216;--&#8216;</code> to signal the end of options (that is, all remaining arguments will be treated as files even if they start with <code>&#8216;-&#8216;</code>). </p>
 <p> The internal format of the binary files produced by <code>luac</code> is likely to change when a new version of Lua is released. So, save the source files of all Lua programs that you precompile. </p>
 <h2>OPTIONS</h2>
 <p> Options must be separate.</p>

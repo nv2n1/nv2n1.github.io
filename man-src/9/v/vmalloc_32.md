@@ -4,6 +4,7 @@ name: "vmalloc_32"
 section: "9"
 letter: "v"
 url: "/docs/linux/man/9-vmalloc_32/"
+description: "vmalloc_32 - allocate virtually contiguous memory (32bit addressable)"
 ---
 
 vmalloc_32 - allocate virtually contiguous memory (32bit addressable)
@@ -15,7 +16,7 @@ vmalloc_32 - allocate virtually contiguous memory (32bit addressable)
 <h2>Arguments</h2>
 
 <i>size</i>
-<dl><dd></dd><dd>allocation size</dd></dl>
+<dl><dd>allocation size</dd></dl>
 
 <h2>Description</h2>
 

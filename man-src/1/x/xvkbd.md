@@ -40,12 +40,12 @@ description: "xvkbd – virtual keyboard for X window system"
 <p> Choosing ``<i>Word Completion...</i>&#8216;&#8216; in the main menu will popup the <i>Word Completion</i> panel. </p>
 <p> When you entered characters by clicked keys on the <i>xvkbd</i> window as usual while the <i>Word Completion</i> panel open, words started with the characters will be listed in the panel, and you can enter the remaining characters of the selected word by clicking one of the words in the list. </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;When&nbsp;``<i>Integrate Completion Panel?</i>&#8216;&#8216;&nbsp;on the property panel is set on, <br/>
-&nbsp;<wbr>&nbsp;completion panel will be displayed on the main window when required. <br/>
-&nbsp;<wbr>&nbsp;.PP The dictionary (list of words) file is <code>/usr/share/xvkbd/words.english</code> by default, but it can be changed with <i>Static Dictionary</i> on the property panel. </p>
+&nbsp;&nbsp;When&nbsp;``<i>Integrate Completion Panel?</i>&#8216;&#8216;&nbsp;on the property panel is set on, <br/>
+&nbsp;&nbsp;completion panel will be displayed on the main window when required. <br/>
+&nbsp;&nbsp;.PP The dictionary (list of words) file is <code>/usr/share/xvkbd/words.english</code> by default, but it can be changed with <i>Static Dictionary</i> on the property panel. </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;In addition,&nbsp;<i>xvkbd</i>&nbsp;records the used words and those scores in&nbsp;<code>$HOME/.xvkbd.words</code>. <br/>
-&nbsp;<wbr>&nbsp;  </p>
+&nbsp;&nbsp;In addition,&nbsp;<i>xvkbd</i>&nbsp;records the used words and those scores in&nbsp;<code>$HOME/.xvkbd.words</code>. <br/>
+&nbsp;&nbsp;  </p>
 <h2>Main Menu</h2>
 <p> Pressing the ``xvkbd&#8217;&#8216; logo on the main keyboard (placed near left-bottom corner in the default configuration) will popup the main menu. </p>
 <p> The menu contains following items: </p>
@@ -123,38 +123,38 @@ description: "xvkbd – virtual keyboard for X window system"
 <dd> <p> Set on/off of the automatic click feature and the delay before automatic click is activated. If this feature is set, <i>xvkbd</i> will work as if left mouse button is clicked when mouse pointer is moved on a button and stays long enough. You may want to set <i>Jump Pointer?</i> to OFF to avoid auto-repeating. </p>
  </dd>
 <dt><i>Completion:</i></dt>
-<dd>  </dd>
+
 <dt><br/>
-&nbsp;<wbr>&nbsp;<i>Static Dictionary</i></dt>
+&nbsp;&nbsp;<i>Static Dictionary</i></dt>
 <dd> <p> <br/>
-&nbsp;<wbr>&nbsp;Set the filename to be used for word completion. <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;This setting take precedence over the&nbsp;`<code>xvkbd.dictFile</code>&#8216;&nbsp;resource <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;and the&nbsp;<code>-dict</code>&nbsp;option. <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Default:&nbsp;<code>/usr/share/xvkbd/words.english</code> </p>
+&nbsp;&nbsp;Set the filename to be used for word completion. <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;This setting take precedence over the&nbsp;`<code>xvkbd.dictFile</code>&#8216;&nbsp;resource <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;and the&nbsp;<code>-dict</code>&nbsp;option. <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Default:&nbsp;<code>/usr/share/xvkbd/words.english</code> </p>
  </dd>
 <dt><br/>
-&nbsp;<wbr>&nbsp;<i>Dynamic Dictionary Weight</i></dt>
+&nbsp;&nbsp;<i>Dynamic Dictionary Weight</i></dt>
 <dd> <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;This parameter controls&nbsp;&quot;learning&quot;&nbsp;of recently used words. <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;When this value is set 0,&nbsp;<i>xvkbd</i>&nbsp;will not learn used words. <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;With higher value setting,&nbsp;<i>xvkbd</i>&nbsp;will quickly <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;learn the used words and effectively ignores frequency information <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;in the Static Dictionary. <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Default: 1. </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This parameter controls&nbsp;&quot;learning&quot;&nbsp;of recently used words. <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;When this value is set 0,&nbsp;<i>xvkbd</i>&nbsp;will not learn used words. <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;With higher value setting,&nbsp;<i>xvkbd</i>&nbsp;will quickly <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;learn the used words and effectively ignores frequency information <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;in the Static Dictionary. <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Default: 1. </p>
  </dd>
 <dt><br/>
-&nbsp;<wbr>&nbsp;<i>Insert Blank after Completion?&quot;</i></dt>
+&nbsp;&nbsp;<i>Insert Blank after Completion?&quot;</i></dt>
 <dd> <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;If this button is set on, <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>xvkbd</i>&nbsp;will insert blank&nbsp;(&#8216;&nbsp;&#8216;)&nbsp;automatically after word completion <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if the next character is not blank nor punctuations. </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If this button is set on, <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<i>xvkbd</i>&nbsp;will insert blank&nbsp;(&#8216;&nbsp;&#8216;)&nbsp;automatically after word completion <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if the next character is not blank nor punctuations. </p>
  </dd>
 <dt><br/>
-&nbsp;<wbr>&nbsp;<i>Integrate Completion Panel?&quot;</i></dt>
+&nbsp;&nbsp;<i>Integrate Completion Panel?&quot;</i></dt>
 <dd> <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;If this button is set on, <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;word completion panel will be inegrated at top of the main window <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;and will be activated when required. </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If this button is set on, <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;word completion panel will be inegrated at top of the main window <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;and will be activated when required. </p>
  </dd></dl>
 <h2>Options</h2>
 <p> <i>xvkbd</i> accept following command line options, in addition to general options such as `<code>-display</code>&#8216;. </p>
@@ -248,7 +248,7 @@ description: "xvkbd – virtual keyboard for X window system"
  </dd>
 <dt> - </dt>
 <dd> <p> <code>\W</code> - Super (modify the next character) <br/>
-&nbsp;<wbr>&nbsp;.IP&nbsp;&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-&nbsp;&quot;&nbsp;6 <code>\[</code><i>keysym</i><code>]</code> - the keysym <i>keysym</i> (e.g., <code>\[Left]</code>), which will be processed in the similar matter with other general characters </p>
+&nbsp;&nbsp;.IP&nbsp;&quot;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&quot;&nbsp;6 <code>\[</code><i>keysym</i><code>]</code> - the keysym <i>keysym</i> (e.g., <code>\[Left]</code>), which will be processed in the similar matter with other general characters </p>
  </dd>
 <dt> - </dt>
 <dd> <p> <code>\{</code><i>keysym</i><code>}</code> - the keysym <i>keysym</i> (e.g., <code>\{Left}</code>), which will be processed in more primitive matter and can also be used for modofier keys such as <i>Control_L</i>, <i>Meta_L</i>, etc.; also, <code>\{+</code><i>keysym</i><code>}</code> and <code>\{+</code><i>keysym</i><code>}</code> will simulate press and release of the key, respectively </p>
@@ -290,7 +290,7 @@ description: "xvkbd – virtual keyboard for X window system"
  </dd>
 <dt><code>-remote-display </code><i>display</i></dt>
 <dd> <p> Specify the display (in the meaning of the X Window System) to connect; <br/>
-&nbsp;<wbr>&nbsp;see also&nbsp;<i>Connect to Remote Display...</i>. </p>
+&nbsp;&nbsp;see also&nbsp;<i>Connect to Remote Display...</i>. </p>
  </dd>
 <dt><code>-true-keypad</code></dt>
 <dd> <p> If this option is specified, <i>xvkbd</i> will attempt to use <i>keysym</i>s such as <i>XK_KP_1</i> instead of <i>XK_1</i>. </p>
@@ -402,7 +402,7 @@ description: "xvkbd – virtual keyboard for X window system"
 <dl>
 <dt><i>Latest Official Release</i></dt>
 <dd> <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; <i><a rel="nofollow" href="http://t-sato.in.coocan.jp/xvkbd/xvkbd-4.0.tar.gz">http://t-sato.in.coocan.jp/xvkbd/xvkbd-4.0.tar.gz</a></i> <br/>
+&nbsp;&nbsp;&nbsp;&nbsp; <i><a rel="nofollow" href="http://t-sato.in.coocan.jp/xvkbd/xvkbd-4.0.tar.gz">http://t-sato.in.coocan.jp/xvkbd/xvkbd-4.0.tar.gz</a></i> <br/>
  - source of version 4.0 (2019-08-31) </p>
  </dd>
 <dt>previous release</dt>
@@ -507,19 +507,19 @@ description: "xvkbd – virtual keyboard for X window system"
  </dd>
 <dt><code>xvkbd.NormalKeyLabels</code></dt>
 <dd> <p> list of labels displayed on the keys <br/>
-&nbsp;<wbr>&nbsp;when neither of&nbsp;<i>Shift</i>&nbsp;and&nbsp;<i>AltGr</i>&nbsp;are selected. </p>
+&nbsp;&nbsp;when neither of&nbsp;<i>Shift</i>&nbsp;and&nbsp;<i>AltGr</i>&nbsp;are selected. </p>
  </dd>
 <dt><code>xvkbd.ShiftKeyLabels</code></dt>
 <dd> <p> list of labels displayed on the keys <br/>
-&nbsp;<wbr>&nbsp;when&nbsp;<i>Shift</i>&nbsp;is selected </p>
+&nbsp;&nbsp;when&nbsp;<i>Shift</i>&nbsp;is selected </p>
  </dd>
 <dt><code>xvkbd.AltgrKeyLabels</code></dt>
 <dd> <p> list of labels displayed on the keys <br/>
-&nbsp;<wbr>&nbsp;when&nbsp;<i>AltGr</i>&nbsp;is selected </p>
+&nbsp;&nbsp;when&nbsp;<i>AltGr</i>&nbsp;is selected </p>
  </dd>
 <dt><code>xvkbd.ShiftAltgrKeyLabels</code></dt>
 <dd> <p> list of labels displayed on the keys <br/>
-&nbsp;<wbr>&nbsp;when both&nbsp;<i>AltGr</i>&nbsp;and&nbsp;<i>Shift</i>&nbsp;are selected </p>
+&nbsp;&nbsp;when both&nbsp;<i>AltGr</i>&nbsp;and&nbsp;<i>Shift</i>&nbsp;are selected </p>
  </dd></dl>
 <p> Four resources to set labels on the keys (<code>xvkbd.NormalKeyLabels</code>, <code>xvkbd.ShiftKeyLabels</code>, <code>xvkbd.AltgrKeyLabels</code> and <code>xvkbd.ShiftAltgrKeyLabels</code>) will be used instead of <code>xvkbd.KeyLabels</code> when <code>xvkbd.modalKeytop</code> resoruce is set <code>true</code>. </p>
 <p> In all of those resources, each keys are separated by spaces, and rows of keys are terminated with `<code> \n\</code>&#8216; (note that `<code>\n</code>&#8216; must have space before it). Please refer <code>XVkbd-german.ad</code> and <code>XVkbd-latin1.ad</code> in the <i>xvkbd</i> distribution for more about these resources. </p>

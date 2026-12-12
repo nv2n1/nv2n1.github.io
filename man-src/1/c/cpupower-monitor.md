@@ -19,8 +19,7 @@ description: "cpupower-monitor – Report processor frequency and idle statistic
 <h2>Options</h2>
 <p> -l</p>
 <dl>
-<dt>
-</dt><dd> List available monitors on your system. Additional details about each monitor are shown:</dd>
+<dd> List available monitors on your system. Additional details about each monitor are shown:</dd>
 <dl>
 <dl>
 <dt>&bull;</dt>
@@ -47,24 +46,19 @@ description: "cpupower-monitor – Report processor frequency and idle statistic
 </dl>
 <p> -m &lt;mon1&gt;,&lt;mon2&gt;,&#8230;</p>
 <dl>
-<dt>
-</dt><dd> Only display specific monitors. Use the monitor string(s) provided by -l option.</dd></dl>
+<dd> Only display specific monitors. Use the monitor string(s) provided by -l option.</dd></dl>
 <p> -i seconds</p>
 <dl>
-<dt>
-</dt><dd> Measure intervall.</dd></dl>
+<dd> Measure intervall.</dd></dl>
 <p> -c</p>
 <dl>
-<dt>
-</dt><dd> Schedule the process on every core before starting and ending measuring. This could be needed for the Idle_Stats monitor when no other MSR based monitor (has to be run on the core that is measured) is run in parallel. This is to wake up the processors from deeper sleep states and let the kernel re -account its cpuidle (C-state) information before reading the cpuidle timings from sysfs.</dd></dl>
+<dd> Schedule the process on every core before starting and ending measuring. This could be needed for the Idle_Stats monitor when no other MSR based monitor (has to be run on the core that is measured) is run in parallel. This is to wake up the processors from deeper sleep states and let the kernel re -account its cpuidle (C-state) information before reading the cpuidle timings from sysfs.</dd></dl>
 <p> command</p>
 <dl>
-<dt>
-</dt><dd> Measure idle and frequency characteristics of an arbitrary command/workload. The executable <code>command</code> is forked and upon its exit, statistics gathered since it was forked are displayed.</dd></dl>
+<dd> Measure idle and frequency characteristics of an arbitrary command/workload. The executable <code>command</code> is forked and upon its exit, statistics gathered since it was forked are displayed.</dd></dl>
 <p> -v</p>
 <dl>
-<dt>
-</dt><dd> Increase verbosity if the binary was compiled with the DEBUG option set.</dd></dl>
+<dd> Increase verbosity if the binary was compiled with the DEBUG option set.</dd></dl>
 <h2>MONITOR DESCRIPTIONS</h2>
 <h3>Idle_Stats</h3>
 <p> Shows statistics of the cpuidle kernel subsystem. Values are retrieved from /sys/devices/system/cpu/cpu*/cpuidle/state*/. The kernel updates these values every time an idle state is entered or left. Therefore there can be some inaccuracy when cores are in an idle state for some time when the measure starts or ends. In worst case it can happen that one core stayed in an idle state for the whole measure time and the idle state usage time as exported by the kernel did not get updated. In this case a state residency of 0 percent is shown while it was 100. </p>
@@ -78,8 +72,7 @@ description: "cpupower-monitor – Report processor frequency and idle statistic
 <h2>EXAMPLES</h2>
 <p> cpupower monitor -l&quot; may show:</p>
 <dl>
-<dt>
-</dt><dd> Monitor &quot;Mperf&quot; (3 states) &#8211; Might overflow after 922000000 s </dd>
+<dd> Monitor &quot;Mperf&quot; (3 states) &#8211; Might overflow after 922000000 s </dd>
 <p>&#8230; </p>
 <p> Monitor &quot;Idle_Stats&quot; (3 states) &#8211; Might overflow after 4294967295 s </p>
 <p>&#8230; </p>

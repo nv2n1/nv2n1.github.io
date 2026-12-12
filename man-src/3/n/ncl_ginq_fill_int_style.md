@@ -18,8 +18,7 @@ description: "ginq_fill_int_style (Inquire fill area interior style) – retriev
 <dt>fill_int_style</dt>
 <dd>(Output) &#8211; Returns the current value for fill style as set by default or by a call to gset_fill_int_style. Possible return values include:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>GSTYLE_HOLLOW</dt>
 <dd>Hollow fill (the default)</dd>
 <dt>GSTYLE_SOLID</dt>

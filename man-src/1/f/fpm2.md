@@ -22,14 +22,11 @@ description: "fpm2 – Figaro's Password Manager 2"
 <dt><code>launchers</code></dt>
 <dd> Arbitrary launchers can be defined, in order to automatically launch progammes with parameters from the password entry, eg:</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>xterm -title $u@$a -e ssh -X $a -l $u</code>.</dd></dl>
+<dd> <code>xterm -title $u@$a -e ssh -X $a -l $u</code>.</dd></dl>
 <dl>
-<dt>
-</dt><dd> Possible variables are:</dd></dl>
+<dd> Possible variables are:</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>$a</code> &#8211; an arbitrary argument associated with the password entry &#8211; typically a hostname. </dd>
+<dd> <code>$a</code> &#8211; an arbitrary argument associated with the password entry &#8211; typically a hostname. </dd>
 <p> <code>$u</code> &#8211; the username associated with the password entry </p>
 <p> <code>$p</code> &#8211; the password associated with the password entry</dl>
 <dl>

@@ -16,11 +16,11 @@ description: "ext2sim – convert hierarchical"
 <p> Ext2sim will convert an extracted circuit from the hierarchical <i><a href="/docs/linux/man/5-ext/">ext</a></i>(5) representation produced by Magic to the flat <i><a href="/docs/linux/man/5-sim/">sim</a></i>(5) representation required by many simulation tools. The root of the tree to be extracted is the file <i>root</i><code>.ext</code>; it and all the files it references are recursively flattened. The result is a single, flat representation of the circuit that is written to the file <i>root</i><code>.sim</code>, a list of node aliases written to the file <i>root</i><code>.al</code>, and a list of the locations of all nodenames in CIF format, suitable for plotting, to the file <i>root</i><code>.nodes</code>. The file <i>root</i><code>.sim</code> is suitable for use with programs such as <i>crystal</i>(1), <i>esim</i>(1), or <i>sim2spice</i>(1). </p>
 <p> The following options are recognized:</p>
 <dl>
-<dt><code>-a&nbsp;<wbr></code><i>aliasfile</i></dt>
+<dt><code>-a&nbsp;</code><i>aliasfile</i></dt>
 <dd> Instead of leaving node aliases in the file <i>root</i><code>.al</code>, leave it in <i>aliasfile</i>.</dd>
-<dt><code>-l&nbsp;<wbr></code><i>labelfile</i></dt>
+<dt><code>-l&nbsp;</code><i>labelfile</i></dt>
 <dd> Instead of leaving a CIF file with the locations of all node names in the file <i>root</i><code>.nodes</code>, leave it in <i>labelfile</i>.</dd>
-<dt><code>-o&nbsp;<wbr></code><i>outfile</i></dt>
+<dt><code>-o&nbsp;</code><i>outfile</i></dt>
 <dd> Instead of leaving output in the file <i>root</i><code>.sim</code>, leave it in <i>outfile</i>.</dd>
 <dt><code>-A</code></dt>
 <dd> Don&#8217;t produce the aliases file.</dd>

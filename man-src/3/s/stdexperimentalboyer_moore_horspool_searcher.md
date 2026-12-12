@@ -4,6 +4,7 @@ name: "stdexperimentalboyer_moore_horspool_searcher"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalboyer_moore_horspool_searcher/"
+description: "std::experimental::boyer_moore_horspool_searcher,std::experimental::make_boyer_moore_horspool_searcher -..."
 ---
 
 std::experimental::boyer_moore_horspool_searcher,std::experimental::make_boyer_moore_horspool_searcher - std::experimental::boyer_moore_horspool_searcher,std::experimental::make_boyer_moore_horspool_searcher
@@ -131,9 +132,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;The string pisci found at offset 43
+&nbsp;&nbsp;The string pisci found at offset 43
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;searches for a range of elements 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;searches for a range of elements 
 search <i>(function template)</i> 

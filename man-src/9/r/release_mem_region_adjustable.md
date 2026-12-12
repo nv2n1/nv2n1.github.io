@@ -4,6 +4,7 @@ name: "release_mem_region_adjustable"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-release_mem_region_adjustable/"
+description: "release_mem_region_adjustable - release a previously reserved memory region"
 ---
 
 release_mem_region_adjustable - release a previously reserved memory region
@@ -15,7 +16,7 @@ release_mem_region_adjustable - release a previously reserved memory region
 <h2>Arguments</h2>
 
 <i>parent</i>
-<dl><dd></dd><dd>parent resource descriptor</dd></dl>
+<dl><dd>parent resource descriptor</dd></dl>
  
 
  <i>start</i>

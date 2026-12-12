@@ -13,7 +13,7 @@ description: "mutouch – Microtouch input driver"
  <code> Identifier N&#8217;34&#8217;</code><i>idevname</i><code>N&#8217;34&#8217;</code><br/>
  <code> Driver N&#8217;34&#8217;mutouchN&#8217;34&#8217;</code><br/>
  <code> Option N&#8217;34&#8217;DeviceN&#8217;34&#8217; N&#8217;34&#8217;</code><i>devpath</i><code>N&#8217;34&#8217;</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&#8230;<br/>
+ &nbsp;&nbsp;&#8230;<br/>
  <code>EndSection</code></p>
 <h2>Description</h2>
 <p><code>mutouch </code> is an Xorg input driver for Microtouch devices&#8230; </p>
@@ -27,4 +27,4 @@ description: "mutouch – Microtouch input driver"
 <p><a href="/docs/linux/man/1-xorg/">Xorg</a>(1), <a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a>(5), xorgconfig(1), <a href="/docs/linux/man/1-xserver/">Xserver</a>(1), <a href="/docs/linux/man/7-x/">X</a>(7).</p>
 <h2>Authors</h2>
 <p>Authors include&#8230;<br/>
-&nbsp;<wbr>Patrick Lecoanet</p>
+&nbsp;Patrick Lecoanet</p>

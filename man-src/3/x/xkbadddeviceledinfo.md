@@ -11,12 +11,11 @@ description: "XkbAddDeviceLedInfo – Initialize an XkbDeviceLedInfoRec structur
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>XkbDeviceLedInfoPtr XkbAddDeviceLedInfo</code> <code>(XkbDeviceInfoPtr </code><i>device_info</i><code>,</code> <code>unsigned int </code><i>led_class</i><code>,</code> <code>unsigned int </code><i>led_id</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; device_info</i></dt>
-<dd>
-</dd><dd>structure in which to add LED info</dd>
+<dd>structure in which to add LED info</dd>
 <dt><i>&#8211; led_class</i></dt>
 <dd>input extension class for LED device of interest</dd>
 <dt><i>&#8211; led_id</i></dt>

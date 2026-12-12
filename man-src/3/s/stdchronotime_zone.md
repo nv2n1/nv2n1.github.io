@@ -4,6 +4,7 @@ name: "stdchronotime_zone"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronotime_zone/"
+description: "std::chrono::time_zone - std::chrono::time_zone"
 ---
 
 std::chrono::time_zone - std::chrono::time_zone
@@ -18,13 +19,13 @@ time_zone is not copyable but does have a defaulted move constructor and a defau
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains the name of this time_zone 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains the name of this time_zone 
 name <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtain information associated with a sys_time or local_time 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtain information associated with a sys_time or local_time 
 get_info <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a local_time in this time zone to a sys_time 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a local_time in this time zone to a sys_time 
 to_sys <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a sys_time to a local_time in this time zone 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a sys_time to a local_time in this time zone 
 to_local <i>(public member function)</i> 
 
  

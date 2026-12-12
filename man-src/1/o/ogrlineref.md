@@ -34,7 +34,7 @@ ogrlineref[--help - general][-progress][-quiet]
 <h2>DESCRIPTION</h2>
 <p> The ogrlineref program can be used to create a linear reference &#8211; a file containing a segments of special length (e.g. 1 km in reference units) and get coordinates, linear referenced distances or sublines (subpaths) from this file. The utility not required the M or Z values in geometry. The results can be stored in any OGR supported format. Also some information writed to the stdout. </p>
 <dl>
-<dt><code>&#8211;help-general</code>:</dt>
+<dt><code>--help-general</code>:</dt>
 <dd> Show the usage.</dd>
 <dt><code>-progress</code>:</dt>
 <dd> Show progress.</dd>

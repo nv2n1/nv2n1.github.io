@@ -149,6 +149,6 @@ description: "The talloc reference function. –"
 * talloc_reference(b, c);
 * talloc_unlink(b, c);
 * </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for talloc from the source code.</p>

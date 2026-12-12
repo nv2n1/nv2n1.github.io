@@ -13,8 +13,7 @@ description: "usleep – suspend execution for microsecond intervals"
 int usleep(useconds_t usec);</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>usleep</code>():</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Since glibc 2.12:</dt>
 <dd>
 <pre>(_XOPEN_SOURCE&nbsp;&gt;=&nbsp;500) &amp;&amp; ! (_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L)

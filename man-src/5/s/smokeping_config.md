@@ -76,8 +76,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dt><code>linkstyle</code></dt>
 <dd>How the CGI self-referring links are created. The possible values are</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>absolute</dt>
 <dd>Full hostname and path derived from the &#8216;cgiurl&#8217; variable </dd>
 <p> &lt;a href=&#8220;<a rel="nofollow" href="http://hostname/path/smokeping.cgi?foo=bar''">http://hostname/path/smokeping.cgi?foo=bar&#8221;</a>&gt;</p>
@@ -135,8 +134,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>The Overview section defines how the Overview graphs should look. </dd>
 <p> The following variables can be set in this section:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>width</code> <i>(mandatory setting)</i></dt>
 <dd>Width of the Overview Graphs.</dd>
 <dt><code>height</code> <i>(mandatory setting)</i></dt>
@@ -151,12 +149,11 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>Use posix strftime to format the timestamp in the left hand lower corner of the overview graph</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>+detail</code> <i>(mandatory section)</i></dt>
 <dd>The following variables can be set in this section:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>width</code> <i>(mandatory setting)</i></dt>
 <dd>How many pixels wide should detail graphs be</dd>
 <dt><code>height</code> <i>(mandatory setting)</i></dt>
@@ -199,8 +196,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
  3 0000ff &quot;&lt;3&quot;
  1000 ff0000 &quot;&gt;=3&quot;</pre>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>column 0</dt>
 <dd>Activate when the number of losst pings is larger or equal to this number</dd>
 <dt>column 1</dt>
@@ -209,7 +205,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>Description for this range.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>++uptime_colors</code></dt>
 <dd>When monitoring a host with DYNAMIC addressing, SmokePing will keep track of how long the machine is able to keep the same IP address. This time is plotted as a color in the graphs background. SmokePing comes with a reasonable default setting, but you may choose to disagree. The table below lets you specify your own coloring </dd>
 <p> Example: </p>
@@ -220,8 +216,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
  1000000000000 ffff00 &quot;&gt;1w&quot;</pre>
 <p>Uptime is in days!</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>column 0</dt>
 <dd>Activate when uptime in days is larger of equal to this number</dd>
 <dt>column 1</dt>
@@ -230,11 +225,11 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>Description for this range.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>+charts</code></dt>
 <dd>The SmokePing Charts feature allow you to have Top X lists created according to various criteria. </dd>
 <p> Each type of Chart must live in its own subsection. </p>
@@ -248,8 +243,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
  format = Median RTT %e s</pre>
 <p>The following variables can be set in this section:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>menu</code> <i>(mandatory setting)</i></dt>
 <dd>Menu entry for the Charts Section.</dd>
 <dt><code>title</code> <i>(mandatory setting)</i></dt>
@@ -261,8 +255,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dt><code>++/[-_0-9a-zA-Z]+/</code></dt>
 <dd>The following variables can be set in this section:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>menu</code> <i>(mandatory setting)</i></dt>
 <dd>Menu entry</dd>
 <dt><code>title</code> <i>(mandatory setting)</i></dt>
@@ -273,44 +266,41 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>sprintf format string to format curent value</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>+multihost</code></dt>
 <dd>Settings for the multihost graphs. At the moment this is only used for the color setting. Check the documentation on the host property of the target section for more. </dd>
 <p> The following variables can be set in this section:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>colors</code></dt>
 <dd>Space separated list of colors for multihost graphs </dd>
 <p> Example: colors = ff0000 00ff00 0000ff</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>+hierarchies</code></dt>
 <dd>Provide an alternative presentation hierarchy for your smokeping data. After setting up a hierarchy in this section. You can use it in each tagets parent property. A drop-down menu in the smokeping website lets the user switch presentation hierarchy. </dd>
 <p> The following sections are valid on level 2:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>++/[-_0-9a-zA-Z]+/</code></dt>
 <dd>Identifier of the hierarchie. Use this as prefix in the targets parent property </dd>
 <p> The following variables can be set in this section:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>title</code> <i>(mandatory setting)</i></dt>
 <dd>Title for this hierarchy</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>*** Probes *** <i>(mandatory section)</i></h3>
 <p>The Probes Section configures Probe modules. Probe modules integrate an external ping command into SmokePing. Check the documentation of each module for more information about it. </p>
@@ -322,8 +312,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> The grammar of this section is <i>dynamically</i> modified based on its name. </p>
 <p> The following sections are valid on level 2:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>++/[-_0-9a-zA-Z]+/</code></dt>
 <dd>You can define multiple instances of the same probe with subsections. These instances can have different values for their variables, so you can eg. have one instance of the FPing probe with packet size 1000 and step 300 and another instance with packet size 64 and step 30. The name of the subsection determines what the probe will be called, so you can write descriptive names for the probes. </dd>
 <p> If there are any subsections defined, the main section for this probe will just provide default parameter values for the probe instances, ie. it will not become a probe instance itself. </p>
@@ -346,8 +335,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dt><code>AnotherDNS</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>forks</code></dt>
 <dd>see above </dd>
 <p> Default value: forks = 5</p>
@@ -423,15 +411,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> Default value: timeout = 5</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;AnotherDNS&quot;</tt>.)</dd></dl>
 <dt><code>AnotherSSH</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>forks</code></dt>
 <dd>see above </dd>
 <p> Default value: forks = 5</p>
@@ -491,15 +478,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> Default value: timeout = 5</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;AnotherSSH&quot;</tt>.)</dd></dl>
 <dt><code>CiscoRTTMonDNS</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>forks</code></dt>
 <dd>see above </dd>
 <p> Default value: forks = 5</p>
@@ -549,15 +535,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> Default value: timeout = 15</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;CiscoRTTMonDNS&quot;</tt>.)</dd></dl>
 <dt><code>CiscoRTTMonEchoICMP</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>forks</code></dt>
 <dd>see above </dd>
 <p> Default value: forks = 5</p>
@@ -616,15 +601,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;CiscoRTTMonEchoICMP&quot;</tt>.)</dd></dl>
 <dt><code>CiscoRTTMonTcpConnect</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>forks</code></dt>
 <dd>see above </dd>
 <p> Default value: forks = 5</p>
@@ -679,15 +663,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;CiscoRTTMonTcpConnect&quot;</tt>.)</dd></dl>
 <dt><code>Curl</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code></dt>
 <dd>see above </dd>
 <p> Default value: binary = /usr/bin/curl</p>
@@ -777,15 +760,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;Curl&quot;</tt>.)</dd></dl>
 <dt><code>DNS</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code> <i>(mandatory setting)</i></dt>
 <dd>see above</dd>
 <dt><code>forks</code></dt>
@@ -835,15 +817,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;DNS&quot;</tt>.)</dd></dl>
 <dt><code>DismanPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>offset</code></dt>
 <dd>see above</dd>
 <dt><code>pings</code></dt>
@@ -888,15 +869,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;DismanPing&quot;</tt>.)</dd></dl>
 <dt><code>EchoPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code></dt>
 <dd>see above </dd>
 <p> Default value: binary = /usr/bin/echoping</p>
@@ -971,15 +951,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;EchoPing&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingChargen</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code></dt>
 <dd>see above </dd>
 <p> Default value: binary = /usr/bin/echoping</p>
@@ -1050,15 +1029,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;EchoPingChargen&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingDNS</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code></dt>
 <dd>see above </dd>
 <p> Default value: binary = /usr/bin/echoping</p>
@@ -1146,15 +1124,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;EchoPingDNS&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingDiscard</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code></dt>
 <dd>see above </dd>
 <p> Default value: binary = /usr/bin/echoping</p>
@@ -1229,15 +1206,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;EchoPingDiscard&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingHttp</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code></dt>
 <dd>see above </dd>
 <p> Default value: binary = /usr/bin/echoping</p>
@@ -1322,15 +1298,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;EchoPingHttp&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingHttps</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code></dt>
 <dd>see above </dd>
 <p> Default value: binary = /usr/bin/echoping</p>
@@ -1421,15 +1396,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;EchoPingHttps&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingIcp</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code></dt>
 <dd>see above </dd>
 <p> Default value: binary = /usr/bin/echoping</p>
@@ -1497,15 +1471,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;EchoPingIcp&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingLDAP</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code></dt>
 <dd>see above </dd>
 <p> Default value: binary = /usr/bin/echoping</p>
@@ -1590,15 +1563,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;EchoPingLDAP&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingPlugin</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code></dt>
 <dd>see above </dd>
 <p> Default value: binary = /usr/bin/echoping</p>
@@ -1670,15 +1642,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;EchoPingPlugin&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingSmtp</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code></dt>
 <dd>see above </dd>
 <p> Default value: binary = /usr/bin/echoping</p>
@@ -1741,15 +1712,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;EchoPingSmtp&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingWhois</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code></dt>
 <dd>see above </dd>
 <p> Default value: binary = /usr/bin/echoping</p>
@@ -1827,15 +1797,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;EchoPingWhois&quot;</tt>.)</dd></dl>
 <dt><code>FPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code> <i>(mandatory setting)</i></dt>
 <dd>see above</dd>
 <dt><code>blazemode</code></dt>
@@ -1906,15 +1875,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;FPing&quot;</tt>.)</dd></dl>
 <dt><code>FPing6</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code> <i>(mandatory setting)</i></dt>
 <dd>see above</dd>
 <dt><code>blazemode</code></dt>
@@ -1985,15 +1953,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;FPing6&quot;</tt>.)</dd></dl>
 <dt><code>FTPtransfer</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>destfile</code></dt>
 <dd>see above</dd>
 <dt><code>forks</code></dt>
@@ -2074,15 +2041,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;FTPtransfer&quot;</tt>.)</dd></dl>
 <dt><code>IOSPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code> <i>(mandatory setting)</i></dt>
 <dd>see above</dd>
 <dt><code>forks</code></dt>
@@ -2144,15 +2110,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;IOSPing&quot;</tt>.)</dd></dl>
 <dt><code>LDAP</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>forks</code></dt>
 <dd>see above </dd>
 <p> Default value: forks = 5</p>
@@ -2238,15 +2203,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;LDAP&quot;</tt>.)</dd></dl>
 <dt><code>NFSping</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code> <i>(mandatory setting)</i></dt>
 <dd>see above</dd>
 <dt><code>blazemode</code></dt>
@@ -2297,15 +2261,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;NFSping&quot;</tt>.)</dd></dl>
 <dt><code>OpenSSHEOSPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>forks</code></dt>
 <dd>see above </dd>
 <p> Default value: forks = 5</p>
@@ -2372,15 +2335,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;OpenSSHEOSPing&quot;</tt>.)</dd></dl>
 <dt><code>OpenSSHJunOSPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>forks</code></dt>
 <dd>see above </dd>
 <p> Default value: forks = 5</p>
@@ -2443,15 +2405,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;OpenSSHJunOSPing&quot;</tt>.)</dd></dl>
 <dt><code>Qstat</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code> <i>(mandatory setting)</i></dt>
 <dd>see above</dd>
 <dt><code>forks</code></dt>
@@ -2522,15 +2483,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;Qstat&quot;</tt>.)</dd></dl>
 <dt><code>Radius</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>forks</code></dt>
 <dd>see above </dd>
 <p> Default value: forks = 5</p>
@@ -2607,15 +2567,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;Radius&quot;</tt>.)</dd></dl>
 <dt><code>RemoteFPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code> <i>(mandatory setting)</i></dt>
 <dd>see above</dd>
 <dt><code>blazemode</code></dt>
@@ -2701,15 +2660,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;RemoteFPing&quot;</tt>.)</dd></dl>
 <dt><code>SSH</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code> <i>(mandatory setting)</i></dt>
 <dd>see above</dd>
 <dt><code>forks</code></dt>
@@ -2763,15 +2721,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> Default value: port = 22</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;SSH&quot;</tt>.)</dd></dl>
 <dt><code>SendEmail</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>bodysize</code></dt>
 <dd>see above</dd>
 <dt><code>forks</code></dt>
@@ -2836,15 +2793,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> Default value: port = 25</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;SendEmail&quot;</tt>.)</dd></dl>
 <dt><code>SipSak</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code></dt>
 <dd>see above </dd>
 <p> Default value: binary = /usr/bin/sipsak</p>
@@ -2904,15 +2860,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;SipSak&quot;</tt>.)</dd></dl>
 <dt><code>TCPPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>binary</code> <i>(mandatory setting)</i></dt>
 <dd>see above</dd>
 <dt><code>forks</code></dt>
@@ -2963,15 +2918,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;TCPPing&quot;</tt>.)</dd></dl>
 <dt><code>TacacsPlus</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>forks</code></dt>
 <dd>see above </dd>
 <p> Default value: forks = 5</p>
@@ -3048,15 +3002,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;TacacsPlus&quot;</tt>.)</dd></dl>
 <dt><code>TelnetIOSPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>forks</code></dt>
 <dd>see above </dd>
 <p> Default value: forks = 5</p>
@@ -3119,15 +3072,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;TelnetIOSPing&quot;</tt>.)</dd></dl>
 <dt><code>TelnetJunOSPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>forks</code></dt>
 <dd>see above </dd>
 <p> Default value: forks = 5</p>
@@ -3190,15 +3142,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;TelnetJunOSPing&quot;</tt>.)</dd></dl>
 <dt><code>WebProxyFilter</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>forks</code></dt>
 <dd>see above </dd>
 <p> Default value: forks = 5</p>
@@ -3263,7 +3214,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> Default value: timeout = 2</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for example instance <tt>&quot;WebProxyFilter&quot;</tt>.)</dd></dl>
@@ -3292,7 +3243,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dt><code>menuextra</code></dt>
 <dd>HTML String to be added to the end of each menu entry. The <tt>&quot;{HOST}&quot;</tt> entry will be replaced by the host property of the relevant section. The <tt>&quot;{CLASS}&quot;</tt> entry will be replaced by the same class as the other tags in the manu line.</dd>
 <dt><code>parents</code></dt>
-<dd></dd></dl>
+</dl>
 <p> The following sections are valid on level 1:</p>
 <dl>
 <dt><code>+/[-_0-9a-zA-Z]+/</code></dt>
@@ -3300,16 +3251,13 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This section is <i>recursive</i>: it can contain subsection(s) with the same syntax. </p>
 <p> The following variables can be set in this section:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>probe</code></dt>
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here. </dd>
 <p> This variable <i>dynamically</i> modifies the grammar based on its value.</p>
 <dt><code>menu</code></dt>
-<dd>
-</dd><dt><code>title</code></dt>
-<dd>
-</dd><dt><code>alerts</code></dt>
+<dt><code>title</code></dt>
+<dt><code>alerts</code></dt>
 <dd>Comma separated list of alert names </dd>
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</p>
 <dt><code>note</code></dt>
@@ -3319,23 +3267,21 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dt><code>host</code></dt>
 <dd>There are three types of &#8220;hosts&#8221; in smokeping.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>The &#8216;hostname&#8217; is a name of a host you want to target from smokeping</dd>
 <dt>2.</dt>
 <dd>The string <code>DYNAMIC</code>. Is for machines that have a dynamic IP address. These boxes are required to regularly contact the SmokePing server to confirm their IP address.<br/>
-&nbsp;<wbr>When starting SmokePing with the commandline argument <code>&#8211;email</code> it will add a secret password to each of the <code>DYNAMIC</code> host lines and send a script to the owner of each host. This script must be started periodically (cron) on the host in question to let smokeping know where the host is curently located. If the target machine supports SNMP SmokePing will also query the hosts sysContact, sysName and sysLocation properties to make sure it is still the same host.</dd>
+&nbsp;When starting SmokePing with the commandline argument <code>--email</code> it will add a secret password to each of the <code>DYNAMIC</code> host lines and send a script to the owner of each host. This script must be started periodically (cron) on the host in question to let smokeping know where the host is curently located. If the target machine supports SNMP SmokePing will also query the hosts sysContact, sysName and sysLocation properties to make sure it is still the same host.</dd>
 <dt>3.</dt>
 <dd>A space separated list of &#8216;target-path&#8217; entries (multihost target). All targets mentioned in this list will be displayed in one graph. Note that the graph will look different from the normal smokeping graphs. The syntax for multihost targets is as follows: </dd>
 <pre> host = /world/town/host1 /world/town2/host33 /world/town2/host1~slave</pre>
 </dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>remark</code></dt>
-<dd>
-</dd><dt><code>rawlog</code></dt>
+<dt><code>rawlog</code></dt>
 <dd>Log the raw data, gathered for this target, in tab separated format, to a file with the same basename as the corresponding RRD file. Use posix strftime to format the timestamp to be put into the file name. The filename is built like this: </dd>
 <pre> basename.strftime.csv</pre>
 <p>Example: </p>
@@ -3375,15 +3321,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>This section is <i>recursive</i>: it can contain subsection(s) with the same syntax.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> Dynamical grammar changes for example values of variable <tt>&quot;probe&quot;</tt>:</p>
 <dl>
 <dt><code>AnotherDNS</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ipversion</code></dt>
 <dd>see above</dd>
 <dt><code>lookup</code></dt>
@@ -3442,15 +3387,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;AnotherDNS&quot;</tt>.)</dd></dl>
 <dt><code>AnotherSSH</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>greeting</code></dt>
 <dd>see above</dd>
 <dt><code>interval</code></dt>
@@ -3489,15 +3433,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;AnotherSSH&quot;</tt>.)</dd></dl>
 <dt><code>CiscoRTTMonDNS</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ioshost</code></dt>
 <dd>see above</dd>
 <dt><code>iosint</code></dt>
@@ -3531,15 +3474,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;CiscoRTTMonDNS&quot;</tt>.)</dd></dl>
 <dt><code>CiscoRTTMonEchoICMP</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ioshost</code></dt>
 <dd>see above</dd>
 <dt><code>iosint</code></dt>
@@ -3583,15 +3525,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;CiscoRTTMonEchoICMP&quot;</tt>.)</dd></dl>
 <dt><code>CiscoRTTMonTcpConnect</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ioshost</code></dt>
 <dd>see above</dd>
 <dt><code>iosint</code></dt>
@@ -3630,15 +3571,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;CiscoRTTMonTcpConnect&quot;</tt>.)</dd></dl>
 <dt><code>Curl</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>agent</code></dt>
 <dd>see above</dd>
 <dt><code>expect</code></dt>
@@ -3707,15 +3647,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;Curl&quot;</tt>.)</dd></dl>
 <dt><code>DNS</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>lookup</code></dt>
 <dd>see above</dd>
 <dt><code>pings</code></dt>
@@ -3739,15 +3678,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;DNS&quot;</tt>.)</dd></dl>
 <dt><code>DismanPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ownerindex</code></dt>
 <dd>see above</dd>
 <dt><code>packetsize</code></dt>
@@ -3776,15 +3714,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;DismanPing&quot;</tt>.)</dd></dl>
 <dt><code>EchoPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>extraopts</code></dt>
 <dd>see above</dd>
 <dt><code>fill</code></dt>
@@ -3843,15 +3780,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;EchoPing&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingChargen</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>extraopts</code></dt>
 <dd>see above</dd>
 <dt><code>fill</code></dt>
@@ -3905,15 +3841,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;EchoPingChargen&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingDNS</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>dns_request</code></dt>
 <dd>see above</dd>
 <dt><code>dns_tcp</code></dt>
@@ -3982,15 +3917,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;EchoPingDNS&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingDiscard</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>extraopts</code></dt>
 <dd>see above</dd>
 <dt><code>fill</code></dt>
@@ -4049,15 +3983,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;EchoPingDiscard&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingHttp</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>accept_redirects</code></dt>
 <dd>see above</dd>
 <dt><code>extraopts</code></dt>
@@ -4126,15 +4059,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;EchoPingHttp&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingHttps</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>accept_redirects</code></dt>
 <dd>see above</dd>
 <dt><code>extraopts</code></dt>
@@ -4208,15 +4140,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;EchoPingHttps&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingIcp</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>extraopts</code></dt>
 <dd>see above</dd>
 <dt><code>ipversion</code></dt>
@@ -4265,15 +4196,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;EchoPingIcp&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingLDAP</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>extraopts</code></dt>
 <dd>see above</dd>
 <dt><code>ipversion</code></dt>
@@ -4342,15 +4272,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;EchoPingLDAP&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingPlugin</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>extraopts</code></dt>
 <dd>see above</dd>
 <dt><code>ipversion</code></dt>
@@ -4404,15 +4333,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;EchoPingPlugin&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingSmtp</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>extraopts</code></dt>
 <dd>see above</dd>
 <dt><code>ipversion</code></dt>
@@ -4456,15 +4384,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;EchoPingSmtp&quot;</tt>.)</dd></dl>
 <dt><code>EchoPingWhois</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>extraopts</code></dt>
 <dd>see above</dd>
 <dt><code>ipversion</code></dt>
@@ -4523,7 +4450,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;EchoPingWhois&quot;</tt>.)</dd></dl>
@@ -4536,8 +4463,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dt><code>FTPtransfer</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>localaddr</code></dt>
 <dd>see above</dd>
 <dt><code>passive</code></dt>
@@ -4581,15 +4507,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;FTPtransfer&quot;</tt>.)</dd></dl>
 <dt><code>IOSPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ioshost</code></dt>
 <dd>see above</dd>
 <dt><code>iosint</code></dt>
@@ -4618,15 +4543,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;IOSPing&quot;</tt>.)</dd></dl>
 <dt><code>LDAP</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>attrs</code></dt>
 <dd>see above</dd>
 <dt><code>base</code></dt>
@@ -4695,7 +4619,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;LDAP&quot;</tt>.)</dd></dl>
@@ -4705,8 +4629,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dt><code>OpenSSHEOSPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>eospass</code></dt>
 <dd>see above</dd>
 <dt><code>eosuser</code></dt>
@@ -4745,15 +4668,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;OpenSSHEOSPing&quot;</tt>.)</dd></dl>
 <dt><code>OpenSSHJunOSPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>junospass</code></dt>
 <dd>see above</dd>
 <dt><code>junosuser</code></dt>
@@ -4787,15 +4709,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;OpenSSHJunOSPing&quot;</tt>.)</dd></dl>
 <dt><code>Qstat</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>pings</code></dt>
 <dd>see above</dd></dl>
 </dl>
@@ -4809,15 +4730,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;Qstat&quot;</tt>.)</dd></dl>
 <dt><code>Radius</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>allowreject</code></dt>
 <dd>see above</dd>
 <dt><code>mininterval</code></dt>
@@ -4871,7 +4791,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;Radius&quot;</tt>.)</dd></dl>
@@ -4881,8 +4801,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dt><code>SSH</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>keytype</code></dt>
 <dd>see above</dd>
 <dt><code>pings</code></dt>
@@ -4906,15 +4825,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;SSH&quot;</tt>.)</dd></dl>
 <dt><code>SendEmail</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>pings</code></dt>
 <dd>see above</dd>
 <dt><code>port</code></dt>
@@ -4933,15 +4851,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;SendEmail&quot;</tt>.)</dd></dl>
 <dt><code>SipSak</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>keep_second</code></dt>
 <dd>see above</dd>
 <dt><code>params</code></dt>
@@ -4975,15 +4892,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;SipSak&quot;</tt>.)</dd></dl>
 <dt><code>TCPPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>pings</code></dt>
 <dd>see above</dd>
 <dt><code>port</code></dt>
@@ -5002,15 +4918,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;TCPPing&quot;</tt>.)</dd></dl>
 <dt><code>TacacsPlus</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>authtype</code></dt>
 <dd>see above</dd>
 <dt><code>mininterval</code></dt>
@@ -5059,15 +4974,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;TacacsPlus&quot;</tt>.)</dd></dl>
 <dt><code>TelnetIOSPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>iospass</code></dt>
 <dd>see above</dd>
 <dt><code>iosuser</code></dt>
@@ -5101,15 +5015,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;TelnetIOSPing&quot;</tt>.)</dd></dl>
 <dt><code>TelnetJunOSPing</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>junospass</code></dt>
 <dd>see above</dd>
 <dt><code>junosuser</code></dt>
@@ -5143,15 +5056,14 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;TelnetJunOSPing&quot;</tt>.)</dd></dl>
 <dt><code>WebProxyFilter</code>: (See the separate module documentation for details about each variable.)</dt>
 <dd>The following new variables are valid:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>deny_re</code></dt>
 <dd>see above</dd>
 <dt><code>more_hosts</code></dt>
@@ -5180,7 +5092,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <p> This variable <i>inherits</i> its value from the parent section if nothing is specified here.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>(End of dynamical grammar changes for variable <tt>&quot;probe&quot;</tt> example value <tt>&quot;WebProxyFilter&quot;</tt>.)</dd></dl>
@@ -5257,8 +5169,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dt><code>+/[^\s,]+/</code></dt>
 <dd>The following variables can be set in this section:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>type</code> <i>(mandatory setting)</i></dt>
 <dd>Currently the pattern types <code>rtt</code> and <code>loss</code> and <code>matcher</code> are known. </dd>
 <p> Matchers are plugin modules that extend the alert conditions. Known matchers are Avgratio, CheckLatency, CheckLoss, ExpLoss, Median, Medratio. </p>
@@ -5266,8 +5177,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dt><code>pattern</code> <i>(mandatory setting)</i></dt>
 <dd>a comma separated list of comparison operators and numbers. rtt patterns are in milliseconds, loss patterns are in percents</dd>
 <dt><code>comment</code> <i>(mandatory setting)</i></dt>
-<dd>
-</dd><dt><code>to</code></dt>
+<dt><code>to</code></dt>
 <dd>Similar to the &#8220;to&#8221; parameter on the top-level except that it will only be used IN ADDITION to the value of the toplevel parameter. Same rules apply.</dd>
 <dt><code>edgetrigger</code></dt>
 <dd>This variable <i>inherits</i> its value from the parent section if nothing is specified here. </dd>
@@ -5278,7 +5188,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>if multiple alerts &#8216;match&#8217; only the one with the highest priority (lowest number) will cause and alert to be sent. Alerts without priority will be sent in any case.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h3>*** Slaves ***</h3>
 <p>Your smokeping can remote control other somkeping instances running in slave mode on different hosts. Use this section to tell your master smokeping about the slaves you are going to use. </p>
@@ -5296,8 +5206,7 @@ description: "smokeping_config – Reference for the SmokePing Config File"
 <dd>Define some basic properties for the slave. </dd>
 <p> The following variables can be set in this section:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>display_name</code> <i>(mandatory setting)</i></dt>
 <dd>Name of the Slave host.</dd>
 <dt><code>location</code></dt>
@@ -5318,17 +5227,16 @@ description: "smokeping_config – Reference for the SmokePing Config File"
  Probes.FPing.binary = /usr/bin/fping</pre>
 <p>The following variables can be set in this section:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>/\S+/</code></dt>
-<dd></dd></dl>
-</dl>
-<dl>
-<dd></dd></dl>
 </dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
+</dl>
+</dl>
+<dl>
+</dl>
 </dl>
 <h2>Copyright</h2>
 <p>Copyright (c) 2001-2007 by Tobias Oetiker. All right reserved.</p>

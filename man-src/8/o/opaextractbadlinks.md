@@ -4,6 +4,7 @@ name: "opaextractbadlinks"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-opaextractbadlinks/"
+description: "opaextractbadlinks Produces a CSV file listing all or some of the links that exceed opareport -o error thresholds. opaextractbadlinks is a front end to the..."
 ---
 
 opaextractbadlinks 

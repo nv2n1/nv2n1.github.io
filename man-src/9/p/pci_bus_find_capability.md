@@ -13,8 +13,7 @@ description: "pci_bus_find_capability – query for devices' capabilities"
 <h2>Arguments</h2>
 <p><i>bus</i></p>
 <dl>
-<dd>
-</dd><dd>the PCI bus to query</dd></dl>
+<dd>the PCI bus to query</dd></dl>
 <p> <i>devfn</i></p>
 <dl>
 <dd>PCI device to query</dd></dl>

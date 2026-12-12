@@ -34,22 +34,22 @@ std::add_lvalue_reference&lt;T&amp;&amp;&gt;::type is T&amp;<br/>
 std::add_rvalue_reference&lt;T&amp;&gt;::type is T&amp;<br/>
 std::add_rvalue_reference&lt;T&amp;&amp;&gt;::type is T&amp;&amp; </p>
 <h2>Possible implementation</h2>
-<p>&nbsp;<wbr>&nbsp;namespace detail { </p>
-<p>&nbsp;<wbr>&nbsp;template &lt;class T&gt;<br/>
-&nbsp;<wbr>&nbsp;struct type_identity { using type = T; }; // or use std::type_identity <i>(since C++20)</i> </p>
-<p>&nbsp;<wbr>&nbsp;template &lt;class T&gt;<br/>
-&nbsp;<wbr>&nbsp;auto try_add_lvalue_reference(int) -&gt; type_identity&lt;T&amp;&gt;;<br/>
-&nbsp;<wbr>&nbsp;template &lt;class T&gt;<br/>
-&nbsp;<wbr>&nbsp;auto try_add_lvalue_reference(&#8230;) -&gt; type_identity&lt;T&gt;; </p>
-<p>&nbsp;<wbr>&nbsp;template &lt;class T&gt;<br/>
-&nbsp;<wbr>&nbsp;auto try_add_rvalue_reference(int) -&gt; type_identity&lt;T&amp;&amp;&gt;;<br/>
-&nbsp;<wbr>&nbsp;template &lt;class T&gt;<br/>
-&nbsp;<wbr>&nbsp;auto try_add_rvalue_reference(&#8230;) -&gt; type_identity&lt;T&gt;; </p>
-<p>&nbsp;<wbr>&nbsp;} // namespace detail </p>
-<p>&nbsp;<wbr>&nbsp;template &lt;class T&gt;<br/>
-&nbsp;<wbr>&nbsp;struct add_lvalue_reference : decltype(detail::try_add_lvalue_reference&lt;T&gt;<code>(0)</code>) {}; </p>
-<p>&nbsp;<wbr>&nbsp;template &lt;class T&gt;<br/>
-&nbsp;<wbr>&nbsp;struct add_rvalue_reference : decltype(detail::try_add_rvalue_reference&lt;T&gt;<code>(0)</code>) {};</p>
+<p>&nbsp;&nbsp;namespace detail { </p>
+<p>&nbsp;&nbsp;template &lt;class T&gt;<br/>
+&nbsp;&nbsp;struct type_identity { using type = T; }; // or use std::type_identity <i>(since C++20)</i> </p>
+<p>&nbsp;&nbsp;template &lt;class T&gt;<br/>
+&nbsp;&nbsp;auto try_add_lvalue_reference(int) -&gt; type_identity&lt;T&amp;&gt;;<br/>
+&nbsp;&nbsp;template &lt;class T&gt;<br/>
+&nbsp;&nbsp;auto try_add_lvalue_reference(&#8230;) -&gt; type_identity&lt;T&gt;; </p>
+<p>&nbsp;&nbsp;template &lt;class T&gt;<br/>
+&nbsp;&nbsp;auto try_add_rvalue_reference(int) -&gt; type_identity&lt;T&amp;&amp;&gt;;<br/>
+&nbsp;&nbsp;template &lt;class T&gt;<br/>
+&nbsp;&nbsp;auto try_add_rvalue_reference(&#8230;) -&gt; type_identity&lt;T&gt;; </p>
+<p>&nbsp;&nbsp;} // namespace detail </p>
+<p>&nbsp;&nbsp;template &lt;class T&gt;<br/>
+&nbsp;&nbsp;struct add_lvalue_reference : decltype(detail::try_add_lvalue_reference&lt;T&gt;<code>(0)</code>) {}; </p>
+<p>&nbsp;&nbsp;template &lt;class T&gt;<br/>
+&nbsp;&nbsp;struct add_rvalue_reference : decltype(detail::try_add_rvalue_reference&lt;T&gt;<code>(0)</code>) {};</p>
 <h2>Example</h2>
 <p>// Run this code </p>
 <pre><code>#include &lt;iostream&gt;
@@ -69,21 +69,21 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;false<br/>
-&nbsp;<wbr>&nbsp;true<br/>
-&nbsp;<wbr>&nbsp;true </p>
+<p>&nbsp;&nbsp;false<br/>
+&nbsp;&nbsp;true<br/>
+&nbsp;&nbsp;true </p>
 <p>Defect reports </p>
 <p>The following behavior-changing defect reports were applied retroactively to previously published C++ standards. </p>
 <p>DR Applied to Behavior as published Correct behavior<br/>
 LWG_2101 C++11 These transformation traits were required Produce cv-/ref-qualified function types themselves.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;to produce reference to cv-/ref-qualified function types.</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to produce reference to cv-/ref-qualified function types.</p>
 <h2>See also</h2>
 <p>is_reference checks if a type is either a lvalue reference or rvalue reference<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i><br/>
 remove_reference removes a reference from the given type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i><br/>
 remove_cvref combines std::remove_cv and std::remove_reference<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 (C++20) </p>

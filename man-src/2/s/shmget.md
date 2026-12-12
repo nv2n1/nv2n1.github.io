@@ -27,12 +27,9 @@ description: "shmget – allocates a System V shared memory segment"
 <dd> Allocate the segment using &quot;huge pages.&quot; See the Linux kernel source file <i>Documentation/admin-guide/mm/hugetlbpage.rst</i> for further information.</dd>
 <dt><code>SHM_HUGE_2MB</code>, <code>SHM_HUGE_1GB</code> (since Linux 3.8)</dt>
 <dd> Used in conjunction with <code>SHM_HUGETLB</code> to select alternative hugetlb page sizes (respectively, 2 MB and 1 GB) on systems that support multiple hugetlb page sizes.</dd>
-<dt>
-</dt><dd> More generally, the desired huge page size can be configured by encoding the base-2 logarithm of the desired page size in the six bits at the offset <code>SHM_HUGE_SHIFT</code>. Thus, the above two constants are defined as:</dd>
-<dt>
-</dt><dd> #define SHM_HUGE_2MB (21 &lt;&lt; SHM_HUGE_SHIFT) #define SHM_HUGE_1GB (30 &lt;&lt; SHM_HUGE_SHIFT)</dd>
-<dt>
-</dt><dd> For some additional details, see the discussion of the similarly named constants in <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2).</dd>
+<dd> More generally, the desired huge page size can be configured by encoding the base-2 logarithm of the desired page size in the six bits at the offset <code>SHM_HUGE_SHIFT</code>. Thus, the above two constants are defined as:</dd>
+<dd> #define SHM_HUGE_2MB (21 &lt;&lt; SHM_HUGE_SHIFT) #define SHM_HUGE_1GB (30 &lt;&lt; SHM_HUGE_SHIFT)</dd>
+<dd> For some additional details, see the discussion of the similarly named constants in <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2).</dd>
 <dt><code>SHM_NORESERVE</code> (since Linux 2.6.15)</dt>
 <dd> This flag serves the same purpose as the <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2) <code>MAP_NORESERVE</code> flag. Do not reserve swap space for this segment. When swap space is reserved, one has the guarantee that it is possible to modify the segment. When swap space is not reserved one might get <code>SIGSEGV</code> upon a write if no physical memory is available. See also the discussion of the file <i>/proc/sys/vm/overcommit_memory</i> in <code><a href="/docs/linux/man/5-proc/">proc</a></code>(5).</dd></dl>
 <p> In addition to the above flags, the least significant 9 bits of <i>shmflg</i> specify the permissions granted to the owner, group, and others. These bits have the same format, and the same meaning, as the <i>mode</i> argument of <code><a href="/docs/linux/man/2-open/">open</a></code>(2). Presently, execute permissions are not used by the system. </p>
@@ -85,39 +82,27 @@ description: "shmget – allocates a System V shared memory segment"
 <dl>
 <dt><code>SHMALL</code></dt>
 <dd> System-wide limit on the total amount of shared memory, measured in units of the system page size.</dd>
-<dt>
-</dt><dd> On Linux, this limit can be read and modified via <i>/proc/sys/kernel/shmall</i>. Since Linux 3.16, the default value for this limit is:</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ULONG_MAX &#8211; 2^24</dd>
-<dt>
-</dt><dd> The effect of this value (which is suitable for both 32-bit and 64-bit systems) is to impose no limitation on allocations. This value, rather than <code>ULONG_MAX</code>, was chosen as the default to prevent some cases where historical applications simply raised the existing limit without first checking its current value. Such applications would cause the value to overflow if the limit was set at <code>ULONG_MAX</code>.</dd>
-<dt>
-</dt><dd> From Linux 2.4 up to Linux 3.15, the default value for this limit was:</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SHMMAX&nbsp;/&nbsp;PAGE_SIZE&nbsp;*&nbsp;(SHMMNI&nbsp;/&nbsp;16)</dd>
-<dt>
-</dt><dd> If <code>SHMMAX</code> and <code>SHMMNI</code> were not modified, then multiplying the result of this formula by the page size (to get a value in bytes) yielded a value of 8 GB as the limit on the total memory used by all shared memory segments.</dd>
+<dd> On Linux, this limit can be read and modified via <i>/proc/sys/kernel/shmall</i>. Since Linux 3.16, the default value for this limit is:</dd>
+<dd>
+&nbsp;&nbsp;&nbsp;&nbsp;ULONG_MAX &#8211; 2^24</dd>
+<dd> The effect of this value (which is suitable for both 32-bit and 64-bit systems) is to impose no limitation on allocations. This value, rather than <code>ULONG_MAX</code>, was chosen as the default to prevent some cases where historical applications simply raised the existing limit without first checking its current value. Such applications would cause the value to overflow if the limit was set at <code>ULONG_MAX</code>.</dd>
+<dd> From Linux 2.4 up to Linux 3.15, the default value for this limit was:</dd>
+<dd>
+&nbsp;&nbsp;&nbsp;&nbsp;SHMMAX&nbsp;/&nbsp;PAGE_SIZE&nbsp;*&nbsp;(SHMMNI&nbsp;/&nbsp;16)</dd>
+<dd> If <code>SHMMAX</code> and <code>SHMMNI</code> were not modified, then multiplying the result of this formula by the page size (to get a value in bytes) yielded a value of 8 GB as the limit on the total memory used by all shared memory segments.</dd>
 <dt><code>SHMMAX</code></dt>
 <dd> Maximum size in bytes for a shared memory segment.</dd>
-<dt>
-</dt><dd> On Linux, this limit can be read and modified via <i>/proc/sys/kernel/shmmax</i>. Since Linux 3.16, the default value for this limit is:</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ULONG_MAX &#8211; 2^24</dd>
-<dt>
-</dt><dd> The effect of this value (which is suitable for both 32-bit and 64-bit systems) is to impose no limitation on allocations. See the description of <code>SHMALL</code> for a discussion of why this default value (rather than <code>ULONG_MAX</code>) is used.</dd>
-<dt>
-</dt><dd> From Linux 2.2 up to Linux 3.15, the default value of this limit was 0x2000000 (32 MB).</dd>
-<dt>
-</dt><dd> Because it is not possible to map just part of a shared memory segment, the amount of virtual memory places another limit on the maximum size of a usable segment: for example, on i386 the largest segments that can be mapped have a size of around 2.8 GB, and on x86-64 the limit is around 127 TB.</dd>
+<dd> On Linux, this limit can be read and modified via <i>/proc/sys/kernel/shmmax</i>. Since Linux 3.16, the default value for this limit is:</dd>
+<dd>
+&nbsp;&nbsp;&nbsp;&nbsp;ULONG_MAX &#8211; 2^24</dd>
+<dd> The effect of this value (which is suitable for both 32-bit and 64-bit systems) is to impose no limitation on allocations. See the description of <code>SHMALL</code> for a discussion of why this default value (rather than <code>ULONG_MAX</code>) is used.</dd>
+<dd> From Linux 2.2 up to Linux 3.15, the default value of this limit was 0x2000000 (32 MB).</dd>
+<dd> Because it is not possible to map just part of a shared memory segment, the amount of virtual memory places another limit on the maximum size of a usable segment: for example, on i386 the largest segments that can be mapped have a size of around 2.8 GB, and on x86-64 the limit is around 127 TB.</dd>
 <dt><code>SHMMIN</code></dt>
 <dd> Minimum size in bytes for a shared memory segment: implementation dependent (currently 1 byte, though <code>PAGE_SIZE</code> is the effective minimum size).</dd>
 <dt><code>SHMMNI</code></dt>
 <dd> System-wide limit on the number of shared memory segments. In Linux 2.2, the default value for this limit was 128; since Linux 2.4, the default value is 4096.</dd>
-<dt>
-</dt><dd> On Linux, this limit can be read and modified via <i>/proc/sys/kernel/shmmni</i>.</dd></dl>
+<dd> On Linux, this limit can be read and modified via <i>/proc/sys/kernel/shmmni</i>.</dd></dl>
 <p> The implementation has no specific limits for the per-process maximum number of shared memory segments (<code>SHMSEG</code>).</p>
 <h3>Linux notes</h3>
 <p> Until version 2.3.30, Linux would return <code>EIDRM</code> for a <code>shmget</code>() on a shared memory segment scheduled for deletion.</p>

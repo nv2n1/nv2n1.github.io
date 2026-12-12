@@ -13,8 +13,7 @@ description: "init_rs – Find a matching or allocate a new rs control structure
 <h2>Arguments</h2>
 <p><i>symsize</i></p>
 <dl>
-<dd>
-</dd><dd>the symbol size (number of bits)</dd></dl>
+<dd>the symbol size (number of bits)</dd></dl>
 <p> <i>gfpoly</i></p>
 <dl>
 <dd>the extended Galois field generator polynomial coefficients, with the 0th coefficient in the low order bit. The polynomial must be primitive;</dd></dl>

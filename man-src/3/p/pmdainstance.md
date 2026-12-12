@@ -12,7 +12,7 @@ description: "pmdaInstance – return instance descriptions for a PMDA"
 <p><code> #include &lt;pcp/pmapi.h&gt;<br/>
  #include &lt;pcp/impl.h&gt;<br/>
  #include &lt;pcp/pmda.h&gt; </p>
-<p> int pmdaInstance(pmInDom </code><i>indom</i>, int <i>inst</i>, char *<i>name</i>, __pmInResult&nbsp;<wbr>**<i>result</i>, pmdaExt&nbsp;<wbr>*<i>pmda</i>); </p>
+<p> int pmdaInstance(pmInDom </code><i>indom</i>, int <i>inst</i>, char *<i>name</i>, __pmInResult&nbsp;**<i>result</i>, pmdaExt&nbsp;*<i>pmda</i>); </p>
 <p> cc &#8230; -lpcp_pmda -lpcp</p>
 <h2>Description</h2>
 <p><code>pmdaInstance</code> uses the standard <code><a href="/docs/linux/man/3-pmda/">PMDA</a></code>(3) data structures to return information concerning the instance domain <i>indom</i>. </p>

@@ -13,8 +13,7 @@ description: "rpc_clnt_setup_test_and_add_xprt –"
 <h2>Arguments</h2>
 <p><i>clnt</i></p>
 <dl>
-<dd>
-</dd><dd>struct rpc_clnt to get the new transport</dd></dl>
+<dd>struct rpc_clnt to get the new transport</dd></dl>
 <p> <i>xps</i></p>
 <dl>
 <dd>the rpc_xprt_switch to hold the new transport</dd></dl>

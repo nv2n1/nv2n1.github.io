@@ -4,6 +4,7 @@ name: "stdallocator_traitsdestroy"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdallocator_traitsdestroy/"
+description: "std::allocator_traits<Alloc>::destroy - std::allocator_traits<Alloc>::destroy"
 ---
 
 std::allocator_traits&lt;Alloc&gt;::destroy - std::allocator_traits&lt;Alloc&gt;::destroy
@@ -32,6 +33,6 @@ Because this function provides the automatic fall back to direct call to the des
 <h2>See also</h2>
 
 destroy destructs an object in allocated storage 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function of std::allocator&lt;T&gt;)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function of std::allocator&lt;T&gt;)</i> 
 (deprecated in C++17) 
 (removed in C++20) 

@@ -4,6 +4,7 @@ name: "ncl_mpiola"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mpiola/"
+description: "MPIOLA - Given the area identifier of one of the areas defined by whatever database was last read by one of the EZMAPB routines MPLNAM, MPLNDM, MPLNDR, and..."
 ---
 
 MPIOLA - Given the area identifier of one of the areas defined by whatever database was last read by one of the EZMAPB routines MPLNAM, MPLNDM, MPLNDR, and MPLNRI, this function returns the area identifier of the largest area, at a specified level, that contains it. 

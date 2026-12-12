@@ -7,7 +7,7 @@ url: "/docs/linux/man/8-semanage-import/"
 description: "semanage-import – SELinux Policy Management import tool"
 ---
 
-<p><code>semanage-import &#8211; SELinux Policy Management import tool</code></p>
+<p><code>semanage-import -- SELinux Policy Management import tool</code></p>
 <h2>Synopsis</h2>
 <p><code>semanage import [-h] [-N] [-S STORE] [-f INPUT_FILE]</code> </p>
 <h2>Description</h2>

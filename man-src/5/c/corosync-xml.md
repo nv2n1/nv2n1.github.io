@@ -14,13 +14,10 @@ description: "corosync.xml – XML version of corosync executive configuration f
 <p>The corosync.xml is XML version of corosync.conf file. It is processed by <code>corosync-xmlproc (8)</code> to generate valid conf file. File must be valid XML. File starts with root element <code>corosync</code> which can contain same arguments as described in <code>corosync.conf (5).</code> Within corosync tag are other tags which are processed as follows:</p>
 <dl>
 <dt>&#8211; Every tag is start of new directive</dt>
-<dd>
-</dd><dt>&#8211; Every tag attribute is one of options in directive</dt>
-<dd>
-</dd><dt>&#8211; Directive is automatically closed</dt>
-<dd>
-</dd><dt>&#8211; Sub-tags are processed same and stays within directive</dt>
-<dd></dd></dl>
+<dt>&#8211; Every tag attribute is one of options in directive</dt>
+<dt>&#8211; Directive is automatically closed</dt>
+<dt>&#8211; Sub-tags are processed same and stays within directive</dt>
+</dl>
 <p> For example, see /etc/corosync/corosync.xml.example </p>
 <h2>Files</h2>
 <dl>

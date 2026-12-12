@@ -32,12 +32,9 @@ description: "XDrawLine, XDrawLines, XDrawSegments, XSegment – draw lines, pol
 <dt><i>segments</i></dt>
 <dd>Specifies an array of segments.</dd>
 <dt><i>x1</i></dt>
-<dd>
-</dd><dt><i>y1</i></dt>
-<dd>
-</dd><dt><i>x2</i></dt>
-<dd>
-</dd><dt><i>y2</i></dt>
+<dt><i>y1</i></dt>
+<dt><i>x2</i></dt>
+<dt><i>y2</i></dt>
 <dd>Specify the points (x1, y1) and (x2, y2) to be connected.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XDrawLine</code> function uses the components of the specified GC to draw a line between the specified set of points (x1, y1) and (x2, y2). It does not perform joining at coincident endpoints. For any given line, <code>XDrawLine</code> does not draw a pixel more than once. If lines intersect, the intersecting pixels are drawn multiple times. </p>
@@ -48,7 +45,7 @@ description: "XDrawLine, XDrawLines, XDrawSegments, XSegment – draw lines, pol
 <h2>Structures</h2>
 <p>The <code>XSegment</code> structure contains: </p>
 <p> typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;short x1, y1, x2, y2; } XSegment; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;short x1, y1, x2, y2; } XSegment; </p>
 <p> All x and y members are signed integers. The width and height members are 16-bit unsigned integers. You should be careful not to generate coordinates and sizes out of the 16-bit ranges, because the protocol only has 16-bit fields for these values.</p>
 <h2>Diagnostics</h2>
 <dl COMPACT>

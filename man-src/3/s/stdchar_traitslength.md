@@ -4,6 +4,7 @@ name: "stdchar_traitslength"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchar_traitslength/"
+description: "std::char_traits<CharT>::length - std::char_traits<CharT>::length"
 ---
 
 std::char_traits&lt;CharT&gt;::length - std::char_traits&lt;CharT&gt;::length
@@ -50,5 +51,5 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;string 'foo' length = 3 
-&nbsp;<wbr>&nbsp;string 'booo' length = 4
+&nbsp;&nbsp;string 'foo' length = 3 
+&nbsp;&nbsp;string 'booo' length = 4

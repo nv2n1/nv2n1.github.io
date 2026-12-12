@@ -4,6 +4,7 @@ name: "ncl_slseti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_slseti/"
+description: "SLSETI - Provides a new integer value for an internal parameter of Scrolled_title of type INTEGER or REAL. See the scrolled_title_params man page for a..."
 ---
 
 SLSETI - Provides a new integer value for an internal parameter of Scrolled_title of type INTEGER or REAL. See the scrolled_title_params man page for a complete list of all the Scrolled_title internal parameters.

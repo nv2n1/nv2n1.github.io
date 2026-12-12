@@ -30,24 +30,20 @@ description: "opafabricanalysis"
 <dt>-p ports</dt>
 <dd>List of local HFI ports used to access fabric(s) for analysis. Default is the first active port. Specified as HFI:port as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0:0 First active port in system</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0: <i>y</i> Port <i>y</i> within system</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
-<dd>&nbsp;<wbr><i>x</i>:0&nbsp;<wbr> First active port on HFI <i>x</i></dd></dl>
+<dl>
+<dd>&nbsp;<i>x</i>:0&nbsp; First active port on HFI <i>x</i></dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
-<dd>&nbsp;<wbr><i>x</i>:&nbsp;<wbr><i>y</i>&nbsp;<wbr> HFI <i>x</i>, port <i>y</i></dd></dl>
+<dl>
+<dd>&nbsp;<i>x</i>:&nbsp;<i>y</i>&nbsp; HFI <i>x</i>, port <i>y</i></dd></dl>
 </dl>
 <dt>-T <i>topology_input</i></dt>
 <dd>Name of topology input file to use. Any %P markers in this filename are replaced with the HFI:port being operated on (such as 0:0 or 1:2). Default = /etc/sysconfig/opa/topology.%P.xml. If -T NONE is specified, no topology input file is used. See <i>opareport</i> for more information.</dd></dl>

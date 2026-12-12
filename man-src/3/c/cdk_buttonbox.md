@@ -154,8 +154,7 @@ void setCDKButtonboxVerticalChar(
 <dt><code>ypos</code></dt>
 <dd> controls the placement of the object along the vertical axis. It be an integer value or one of the pre-defined values <i>TOP</i>, <i>BOTTOM</i>, and <i>CENTER</i>.</dd>
 <dt><code>height</code> and</dt>
-<dd>
-</dd><dt><code>width</code></dt>
+<dt><code>width</code></dt>
 <dd> control the height and width of the widget.</dd>
 <dt><code>title</code></dt>
 <dd> is the title of the widget.</dd>
@@ -174,8 +173,7 @@ void setCDKButtonboxVerticalChar(
 <dt><code>shadow</code></dt>
 <dd> turns the shadow on or off around this widget.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
+<dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
 <dt><code>positionCDKButtonbox</code></dt>
 <dd> allows the user to move the widget around the screen via the cursor/keypad keys. See <code>cdk_position (3)</code> for key bindings.</dd>
 <dt><code>setCDKButtonbox</code></dt>

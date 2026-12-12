@@ -4,6 +4,7 @@ name: "ncl_kupy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_kupy/"
+description: "KUPY - Converts from user coordinates to plotter address unit coordinates."
 ---
 
 KUPY - Converts from user coordinates to plotter address unit coordinates.

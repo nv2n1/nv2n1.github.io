@@ -10,7 +10,7 @@ description: "kea-lfc – Lease File Cleanup process in Kea"
 <p>kea-lfc &#8211; Lease File Cleanup process in Kea</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>kea-lfc</code> [<code>-4|-6</code>] [<code>-c&nbsp;<wbr></code><i>config-file</i>] [<code>-p&nbsp;<wbr></code><i>pid-file</i>] [<code>-x&nbsp;<wbr></code><i>previous-file</i>] [<code>-i&nbsp;<wbr></code><i>copy-file</i>] [<code>-o&nbsp;<wbr></code><i>output-file</i>] [<code>-f&nbsp;<wbr></code><i>finish-file</i>] [<code>-v</code>] [<code>-V</code>] [<code>-W</code>] [<code>-d</code>] [<code>-h</code>]</dt></dl>
+<dt> <code>kea-lfc</code> [<code>-4|-6</code>] [<code>-c&nbsp;</code><i>config-file</i>] [<code>-p&nbsp;</code><i>pid-file</i>] [<code>-x&nbsp;</code><i>previous-file</i>] [<code>-i&nbsp;</code><i>copy-file</i>] [<code>-o&nbsp;</code><i>output-file</i>] [<code>-f&nbsp;</code><i>finish-file</i>] [<code>-v</code>] [<code>-V</code>] [<code>-W</code>] [<code>-d</code>] [<code>-h</code>]</dt></dl>
 <h2>Description</h2>
 <dd>The <code>kea-lfc</code> service process removes redundant information from the files used to provide persistent storage for the memfile data base backend. The service is written to run as a stand alone process. While it can be started externally, there is usually no need to do this. It will be run on a periodic basis by the Kea DHCP servers.</dd>
 <h2>Arguments</h2>

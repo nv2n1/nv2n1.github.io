@@ -32,7 +32,7 @@ description: "nash – script interpretor to interpret linuxrc images"
 <dt><code>mkrootdev </code><i>path</i></dt>
 <dd>Makes <i>path</i> a block inode for the device which should be mounted as root. To determine this device nash uses the device suggested by the root= kernel command line argument (if root=LABEL is used devices are probed to find one with that label). If no root= argument is available, /proc/sys/kernel/real-root-dev provides the device number.</dd>
 <dt><code>mount </code><i>[&#8211;ro]</i> -o <i>opts</i> -t <i>type</i> <i>device</i> <i>mntpoint</i></dt>
-<dd>Mounts a filesystem. It does not support NFS, and it must be used in the form given above (arguments must go first). If <i>device</i> is of the form <code>LABEL=</code><i>foo</i> the devices listed in /fB/proc/partitions will be searched, and the first device with a volume label of <i>foo</i> will be mounted. Normal <code><a href="/docs/linux/man/2-mount/">mount</a></code>(2) options are supported, and <code>&#8211;ro</code> will mount the filesystem read only for compatibility with older versions of nash. The <code>defaults</code> mount option is silently ignored.</dd>
+<dd>Mounts a filesystem. It does not support NFS, and it must be used in the form given above (arguments must go first). If <i>device</i> is of the form <code>LABEL=</code><i>foo</i> the devices listed in /fB/proc/partitions will be searched, and the first device with a volume label of <i>foo</i> will be mounted. Normal <code><a href="/docs/linux/man/2-mount/">mount</a></code>(2) options are supported, and <code>--ro</code> will mount the filesystem read only for compatibility with older versions of nash. The <code>defaults</code> mount option is silently ignored.</dd>
 <dt><code>pivot_root </code><i>newrootpath</i> <i>oldrootpath</i></dt>
 <dd>Makes the filesystem mounted at <i>newrootpath</i> the new root filesystem, and mounts the current root filesystem as <i>oldrootpath</i>.</dd>
 <dt><code>readlink </code><i>path</i></dt>
@@ -53,7 +53,7 @@ description: "nash – script interpretor to interpret linuxrc images"
 <p>Returns 0 is the last command succeeded or 1 if it failed. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd>Allows <code>force</code> really execute the script, even though <code>nash</code> doesn&#8217;t appear to be running from an initrd image. </dd>
 </dl>
 <h2>Bugs</h2>

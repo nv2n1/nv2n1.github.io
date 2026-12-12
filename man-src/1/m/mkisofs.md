@@ -24,12 +24,10 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <p> <code>pathspec</code> is the path of the directory tree to be copied into the ISO9660 filesystem. Multiple paths can be specified, and <code>genisoimage</code> will merge the files found in all of the specified path components to form the filesystem image. </p>
 <p> If the option <code>-graft-points</code> has been specified, it is possible to graft the paths at points other than the root directory, and it is possible to graft files or directories onto the cdrom image with names different than what they have in the source filesystem. This is easiest to illustrate with a couple of examples. Let&#8217;s start by assuming that a local file <i>../old.lis</i> exists, and you wish to include it in the cdrom image.</p>
 <dl>
-<dt>
-</dt><dd> foo/bar/=../old.lis</dd></dl>
+<dd> foo/bar/=../old.lis</dd></dl>
 <p> will include <i>old.lis</i> in the cdrom image at <i>/foo/bar/old.lis</i>, while</p>
 <dl>
-<dt>
-</dt><dd> foo/bar/xxx=../old.lis</dd></dl>
+<dd> foo/bar/xxx=../old.lis</dd></dl>
 <p> will include <i>old.lis</i> in the cdrom image at <i>/foo/bar/xxx</i>. The same sort of syntax can be used with directories as well. <code>genisoimage</code> will create any directories required such that the graft points exist on the cdrom image &#8212; the directories do not need to appear in one of the paths. By default, any directories that are created on the fly like this will have permissions 0555 and appear to be owned by the person running <code>genisoimage</code>. If you wish other permissions or owners of the intermediate directories, see <code>-uid</code>, <code>-gid</code>, <code>-dir-mode</code>, <code>-file-mode</code> and <code>-new-dir-mode</code>. </p>
 <p> <code>genisoimage</code> will also run on Windows machines when compiled with Cygnus&#8217; cygwin (available from <i><a rel="nofollow" href="http://www.cygwin.com/">http://www.cygwin.com/</a></i>). Therefore most references in this man page to <i>Unix</i> can be replaced with <i>Win32</i>.</p>
 <h2>OPTIONS</h2>
@@ -42,8 +40,7 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dt><code>-allow-limited-size</code></dt>
 <dd> When processing files larger than 2GiB which cannot be easily represented in ISO9660, add them with a shrunk visible file size to ISO9660 and with the correct visible file size to the UDF system. The result is an inconsistent filesystem and users need to make sure that they really use UDF rather than ISO9660 driver to read a such disk. Implies enabling <code>-udf.</code></dd>
 <dt><code>-allow-leading-dots</code></dt>
-<dd>
-</dd><dt><code>-ldots</code></dt>
+<dt><code>-ldots</code></dt>
 <dd> Allow ISO9660 filenames to begin with a period. Usually, a leading dot is replaced with an underscore in order to maintain MS-DOS compatibility.<br/>
  This violates the ISO9660 standard, but it happens to work on many systems. Use with caution.</dd>
 <dt><code>-allow-lowercase</code></dt>
@@ -55,8 +52,7 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dt><code>-biblio</code><i> file</i></dt>
 <dd> Specifies the bibliographic filename. There is space for 37 characters. Equivalent to <code>BIBL</code> in the <i>.genisoimagerc</i> file.</dd>
 <dt><code>-cache-inodes</code></dt>
-<dd>
-</dd><dt><code>-no-cache-inodes</code></dt>
+<dt><code>-no-cache-inodes</code></dt>
 <dd> Enable or disable caching inode and device numbers to find hard links to files. If <code>genisoimage</code> finds a hard link (a file with multiple names), the file will also be hard-linked on the CD, so the file contents only appear once. This helps to save space. <code>-cache-inodes</code> is default on Unix-like operating systems, but <code>-no-cache-inodes</code> is default on some other systems such as Cygwin, because it is not safe to assume that inode numbers are unique on those systems. (Some versions of Cygwin create fake inode numbers using a weak hashing algorithm, which may produce duplicates.) If two files have the same inode number but are not hard links to the same file, <code>genisoimage -cache-inodes</code> will not behave correctly. <code>-no-cache-inodes</code> is safe in all situations, but in that case <code>genisoimage</code> cannot detect hard links, so the resulting CD image may be larger than necessary.</dd>
 <dt><code>-alpha-boot</code><i> alpha_boot_image</i></dt>
 <dd> Specifies the path and filename of the boot image to be used when making an Alpha/SRM bootable CD. The pathname must be relative to the source path specified to <code>genisoimage</code>.</dd>
@@ -65,8 +61,7 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dt><code>-hppa-cmdline</code><i> hppa_boot_command_line</i></dt>
 <dd> Specifies the command line to be passed to the HPPA boot loader when making a bootable CD. Separate the parameters with spaces or commas. More options must be passed to <code>genisoimage,</code> at the very least a kernel filename and the boot loader filename. See the <code>HPPA NOTES</code> section below for more information.</dd>
 <dt><code>-hppa-kernel-32</code><i> hppa_kernel_32</i></dt>
-<dd>
-</dd><dt><code>-hppa-kernel-64</code><i> hppa_kernel_64</i></dt>
+<dt><code>-hppa-kernel-64</code><i> hppa_kernel_64</i></dt>
 <dd> Specifies the path and filename of the 32-bit and/or 64-bit kernel images to be used when making an HPPA bootable CD. The pathnames must be relative to the source path specified to <code>genisoimage</code>. Other options are required, at the very least the boot loader filename and the boot command line. See the <code>HPPA NOTES</code> section below for more information.</dd>
 <dt><code>-hppa-ramdisk</code><i> hppa_ramdisk_image</i></dt>
 <dd> Specifies the path and filename of the ramdisk image to be used when making an HPPA bootable CD. The pathname must be relative to the source path specified to <code>genisoimage</code>. This parameter is optional. Other options are required, at the very least a kernel filename and the boot command line. See the <code>HPPA NOTES</code> section below for more information.</dd>
@@ -75,21 +70,16 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dt><code>-mipsel-boot</code><i> mipsel_boot_image</i></dt>
 <dd> Specifies the path and filename of the boot image to be used when making an DEC/little-endian MIPS bootable CD. The pathname must be relative to the source path specified to <code>genisoimage</code>.</dd>
 <dt><code>-B</code><i> img_sun4,img_sun4c,img_sun4m,img_sun4d,img_sun4e</i></dt>
-<dd>
-</dd><dt><code>-sparc-boot</code><i> img_sun4,img_sun4c,img_sun4m,img_sun4d,img_sun4e</i></dt>
+<dt><code>-sparc-boot</code><i> img_sun4,img_sun4c,img_sun4m,img_sun4d,img_sun4e</i></dt>
 <dd> Specifies a comma-separated list of boot images that are needed to make a bootable CD for SPARC systems. Partition 0 is used for the ISO9660 image, the first image file is mapped to partition 1. The comma-separated list may have up to 7 fields, including empty fields. This option is required to make a bootable CD for Sun SPARC systems. If <code>-B</code> or <code>-sparc-boot</code> has been specified, the first sector of the resulting image will contain a Sun disk label. This disk label specifies slice 0 for the ISO9660 image and slices 1 to 7 for the boot images that have been specified with this option. Byte offsets 512 to 8191 within each of the additional boot images must contain a primary boot that works for the appropriate SPARC architecture. The rest of each of the images usually contains a UFS filesystem used for the primary kernel boot stage.</dd>
-<dt>
-</dt><dd> The implemented boot method is the one found with SunOS 4.x and SunOS 5.x. However, it does not depend on SunOS internals but only on properties of the Open Boot prom, so it should be usable for any OS for SPARC systems. For more information also see the <code>NOTES</code> section below.</dd>
-<dt>
-</dt><dd> If the special filename <code>&#8230;</code> is used, the actual and all following boot partitions are mapped to the previous partition. If <code>genisoimage</code> is called with <code>-G</code><i> image </i><code>-B</code><i> &#8230;</i> all boot partitions are mapped to the partition that contains the ISO9660 filesystem image and the generic boot image that is located in the first 16 sectors of the disc is used for all architectures.</dd>
+<dd> The implemented boot method is the one found with SunOS 4.x and SunOS 5.x. However, it does not depend on SunOS internals but only on properties of the Open Boot prom, so it should be usable for any OS for SPARC systems. For more information also see the <code>NOTES</code> section below.</dd>
+<dd> If the special filename <code>&#8230;</code> is used, the actual and all following boot partitions are mapped to the previous partition. If <code>genisoimage</code> is called with <code>-G</code><i> image </i><code>-B</code><i> &#8230;</i> all boot partitions are mapped to the partition that contains the ISO9660 filesystem image and the generic boot image that is located in the first 16 sectors of the disc is used for all architectures.</dd>
 <dt><code>-G</code><i> generic_boot_image</i></dt>
 <dd> Specifies the path and filename of the generic boot image to be used when making a generic bootable CD. The boot image will be placed on the first 16 sectors of the CD, before the ISO9660 primary volume descriptor. If this option is used together with <code>-sparc-boot</code>, the Sun disk label will overlay the first 512 bytes of the generic boot image.</dd>
 <dt><code>-b</code><i> eltorito_boot_image</i></dt>
 <dd> Specifies the path and filename of the boot image to be used when making an El Torito bootable CD for x86 PCs. The pathname must be relative to the source path specified to <code>genisoimage</code>. This option is required to make an El Torito bootable CD. The boot image must be exactly 1200 kB, 1440 kB or 2880 kB, and <code>genisoimage</code> will use this size when creating the output ISO9660 filesystem. The PC BIOS will use the image to emulate a floppy disk, so the first 512-byte sector should contain PC boot code. This will work, for example, if the boot image is a LILO-based boot floppy.</dd>
-<dt>
-</dt><dd> If the boot image is not an image of a floppy, you need to add either <code>-hard-disk-boot</code> or <code>-no-emul-boot</code>. If the system should not boot off the emulated disk, use <code>-no-boot</code>.</dd>
-<dt>
-</dt><dd> If <code>-sort</code> has not been specified, the boot images are sorted with low priority (+2) to the beginning of the medium. If you don&#8217;t like this, you need to specify a sort weight of 0 for the boot images.</dd>
+<dd> If the boot image is not an image of a floppy, you need to add either <code>-hard-disk-boot</code> or <code>-no-emul-boot</code>. If the system should not boot off the emulated disk, use <code>-no-boot</code>.</dd>
+<dd> If <code>-sort</code> has not been specified, the boot images are sorted with low priority (+2) to the beginning of the medium. If you don&#8217;t like this, you need to specify a sort weight of 0 for the boot images.</dd>
 <dt><code>-eltorito-alt-boot</code></dt>
 <dd> Start with a new set of El Torito boot parameters. Up to 63 El Torito boot entries may be stored on a single CD.</dd>
 <dt><code>-hard-disk-boot</code></dt>
@@ -108,8 +98,7 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dd> This option is needed to create a CD Extra or the image of a second session or a higher-level session for a multisession disc. <code>-C</code> takes two numbers separated by a comma. The first is the first sector in the last session of the disc that should be appended to. The second number is the starting sector number of the new session. The correct numbers may be retrieved by calling <code>wodim -msinfo &#8230;</code> If <code>-C</code> is used in conjunction with <code>-M</code>, <code>genisoimage</code> will create a filesystem image that is intended to be a continuation of the previous session. If <code>-C</code> is used without <code>-M</code>, <code>genisoimage</code> will create a filesystem image that is intended to be used for a second session on a CD Extra. This is a multisession CD that holds audio data in the first session and an ISO9660 filesystem in the second session.</dd>
 <dt><code>-c</code><i> boot_catalog</i></dt>
 <dd> Specifies the path and filename of the boot catalog, which is required for an El Torito bootable CD. The pathname must be relative to the source path specified to <code>genisoimage</code>. This file will be inserted into the output tree and not created in the source filesystem, so be sure the specified filename does not conflict with an existing file, or it will be excluded. Usually a name like <i>boot.catalog</i> is chosen.</dd>
-<dt>
-</dt><dd> If <code>-sort</code> has not been specified, the boot catalog sorted with low priority (+1) to the beginning of the medium. If you don&#8217;t like this, you need to specify a sort weight of 0 for the boot catalog.</dd>
+<dd> If <code>-sort</code> has not been specified, the boot catalog sorted with low priority (+1) to the beginning of the medium. If you don&#8217;t like this, you need to specify a sort weight of 0 for the boot catalog.</dd>
 <dt><code>-check-oldnames</code></dt>
 <dd> Check all filenames imported from the old session for compliance with the ISO9660 file naming rules. Without this option, only names longer than 31 characters are checked, as these files are a serious violation of the ISO9660 standard.</dd>
 <dt><code>-check-session</code><i> file</i></dt>
@@ -126,8 +115,7 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dd> Overrides the mode of directories used to create the image to <i>mode</i>, specified as 4 digits of permission bits as in <code><a href="/docs/linux/man/1-chmod/">chmod</a></code>(1). This option automatically enables Rock Ridge extensions.</dd>
 <dt><code>-dvd-video</code></dt>
 <dd> Generate a DVD-Video compliant UDF filesystem. This is done by sorting the order of the content of the appropriate files and by adding padding between the files if needed. Note that the sorting only works if the DVD-Video filenames include uppercase characters only.</dd>
-<dt>
-</dt><dd> Note that in order to get a DVD-Video compliant filesystem image, you need to prepare a DVD-Video compliant directory tree. This requires a directory <code>VIDEO_TS</code> (all caps) in the root directory of the resulting DVD, and usually another directory <code>AUDIO_TS</code>. <code>VIDEO_TS</code> needs to include all needed files (filenames must be all caps) for a compliant DVD-Video filesystem.</dd>
+<dd> Note that in order to get a DVD-Video compliant filesystem image, you need to prepare a DVD-Video compliant directory tree. This requires a directory <code>VIDEO_TS</code> (all caps) in the root directory of the resulting DVD, and usually another directory <code>AUDIO_TS</code>. <code>VIDEO_TS</code> needs to include all needed files (filenames must be all caps) for a compliant DVD-Video filesystem.</dd>
 <dt><code>-f</code></dt>
 <dd> Follow symbolic links when generating the filesystem. When this option is not in use, symbolic links will be entered using Rock Ridge if enabled, otherwise they will be ignored.</dd>
 <dt><code>-file-mode</code><i> mode</i></dt>
@@ -160,20 +148,13 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dd> Output charset that defines the characters that will be used in Rock Ridge filenames. Defaults to the input charset. See <code>CHARACTER SETS</code> section below for more details.</dd>
 <dt><code>-iso-level</code><i> level</i></dt>
 <dd> Set the ISO9660 conformance level. Valid numbers are 1 to 4.</dd>
-<dt>
-</dt><dd> With level 1, files may only consist of one section and filenames are restricted to 8.3 characters.</dd>
-<dt>
-</dt><dd> With level 2, files may only consist of one section.</dd>
-<dt>
-</dt><dd> With level 3, no restrictions (other than ISO-9660:1988) do apply.</dd>
-<dt>
-</dt><dd> With all ISO9660 levels from 1 to 3, all filenames are restricted to uppercase letters, numbers and underscores (_). Filenames are limited to 31 characters, directory nesting is limited to 8 levels, and pathnames are limited to 255 characters.</dd>
-<dt>
-</dt><dd> Level 4 officially does not exist but <code>genisoimage</code> maps it to ISO-9660:1999, which is ISO9660 version 2.</dd>
-<dt>
-</dt><dd> With level 4, an enhanced volume descriptor with version number and file structure version number set to 2 is emitted. Directory nesting is not limited to 8 levels, there is no need for a file to contain a dot and the dot has no special meaning, filenames do not have version numbers, and filenames can be up to 207 characters long, or 197 characters if Rock Ridge is used.</dd>
-<dt>
-</dt><dd> When creating Version 2 images, <code>genisoimage</code> emits an enhanced volume descriptor, similar but not identical to a primary volume descriptor. Be careful not to use broken software to make ISO9660 images bootable by assuming a second PVD copy and patching this putative PVD copy into an El Torito VD.</dd>
+<dd> With level 1, files may only consist of one section and filenames are restricted to 8.3 characters.</dd>
+<dd> With level 2, files may only consist of one section.</dd>
+<dd> With level 3, no restrictions (other than ISO-9660:1988) do apply.</dd>
+<dd> With all ISO9660 levels from 1 to 3, all filenames are restricted to uppercase letters, numbers and underscores (_). Filenames are limited to 31 characters, directory nesting is limited to 8 levels, and pathnames are limited to 255 characters.</dd>
+<dd> Level 4 officially does not exist but <code>genisoimage</code> maps it to ISO-9660:1999, which is ISO9660 version 2.</dd>
+<dd> With level 4, an enhanced volume descriptor with version number and file structure version number set to 2 is emitted. Directory nesting is not limited to 8 levels, there is no need for a file to contain a dot and the dot has no special meaning, filenames do not have version numbers, and filenames can be up to 207 characters long, or 197 characters if Rock Ridge is used.</dd>
+<dd> When creating Version 2 images, <code>genisoimage</code> emits an enhanced volume descriptor, similar but not identical to a primary volume descriptor. Be careful not to use broken software to make ISO9660 images bootable by assuming a second PVD copy and patching this putative PVD copy into an El Torito VD.</dd>
 <dt><code>-J</code></dt>
 <dd> Generate Joliet directory records in addition to regular ISO9660 filenames. This is primarily useful when the discs are to be used on Windows machines. Joliet filenames are specified in Unicode and each path component can be up to 64 Unicode characters long. Note that Joliet is not a standard &#8212; only Microsoft Windows and Linux systems can read Joliet extensions. For greater portability, consider using both Joliet and Rock Ridge extensions.</dd>
 <dt><code>-joliet-long</code></dt>
@@ -204,7 +185,7 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dd> Redirect all error, warning and informational messages to <i>log_file</i> instead of the standard error.</dd>
 <dt><code>-m</code><i> glob</i></dt>
 <dd> Exclude files matching <i>glob</i>, a shell wildcard pattern, from being written to CD-ROM. <i>glob</i> may match either the filename component or the full pathname. This option may be used multiple times. For example: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;genisoimage -o rom -m&nbsp;&#8216;*.o&#8217;&nbsp;-m core -m foobar </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;genisoimage -o rom -m&nbsp;&#8216;*.o&#8217;&nbsp;-m core -m foobar </p>
 <p> would exclude all files ending in `.o&#8217;, or called <i>core</i> or <i>foobar</i> from the image. Note that if you had a directory called <i>foobar</i>, it too (and of course all its descendants) would be excluded.</p>
 <dt><code>-exclude-list</code><i> file</i></dt>
 <dd> A file containing a list of shell wildcards to be excluded. See <code>-m</code>.</dd>
@@ -212,10 +193,8 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dd> Allow ISO9660 filenames to be up to 37 characters long. This option enables <code>-N</code> as the extra name space is taken from the space reserved for file version numbers.<br/>
  This violates the ISO9660 standard, but it happens to work on many systems. Although a conforming application needs to provide a buffer space of at least 37 characters, discs created with this option may cause a buffer overflow in the reading operating system. Use with extreme care.</dd>
 <dt><code>-M</code><i> path</i></dt>
-<dd>
-</dd><dt><code>-M</code><i> device</i></dt>
-<dd>
-</dd><dt><code>-dev</code><i> device</i></dt>
+<dt><code>-M</code><i> device</i></dt>
+<dt><code>-dev</code><i> device</i></dt>
 <dd> Specifies path to existing ISO9660 image to be merged. The alternate form takes a SCSI device specifier that uses the same syntax as the <code>dev=</code> parameter of <code>wodim</code>. The output of <code>genisoimage</code> will be a new session which should get written to the end of the image specified in <code>-M</code>. Typically this requires multisession capability for the CD recorder used to write the image. This option may only be used in conjunction with <code>-C</code>.</dd>
 <dt><code>-N</code></dt>
 <dd> Omit version numbers from ISO9660 filenames.<br/>
@@ -223,8 +202,7 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dt><code>-new-dir-mode</code><i> mode</i></dt>
 <dd> Specify the mode, a 4-digit number as used in <code><a href="/docs/linux/man/1-chmod/">chmod</a></code>(1), to use when creating new directories in the filesystem image. The default is 0555.</dd>
 <dt><code>-nobak</code></dt>
-<dd>
-</dd><dt><code>-no-bak</code></dt>
+<dt><code>-no-bak</code></dt>
 <dd> Exclude backup files files on the ISO9660 filesystem; that is, filenames that contain the characters `~&#8217; or `#&#8217; or end in <i>.bak</i>. These are typically backup files for Unix text editors.</dd>
 <dt><code>-force-rr</code></dt>
 <dd> Do not use the automatic Rock Ridge attributes recognition for previous sessions. This can work around problems with images created by, e.g., NERO Burning ROM.</dd>
@@ -232,18 +210,15 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dd> Do not use the Rock Ridge attributes from previous sessions. This may help to avoid problems when <code>genisoimage</code> finds illegal Rock Ridge signatures on an old session.</dd>
 <dt><code>-no-split-symlink-components</code></dt>
 <dd> Don&#8217;t split the symlink components, but begin a new Continuation Area (CE) instead. This may waste some space, but the SunOS 4.1.4 cdrom driver has a bug in reading split symlink components.</dd>
-<dt>
-</dt><dd> It is questionable whether this option is useful nowadays.</dd>
+<dd> It is questionable whether this option is useful nowadays.</dd>
 <dt><code>-no-split-symlink-fields</code></dt>
 <dd> Don&#8217;t split the symlink fields, but begin a new Continuation Area (CE) instead. This may waste some space, but the SunOS 4.1.4 and Solaris 2.5.1 cdrom driver have a bug in reading split symlink fields (a `/&#8217; can be dropped).</dd>
-<dt>
-</dt><dd> It is questionable whether this option is useful nowadays.</dd>
+<dd> It is questionable whether this option is useful nowadays.</dd>
 <dt><code>-o</code><i> filename</i></dt>
 <dd> Specify the output file for the the ISO9660 filesystem image. This can be a disk file, a tape drive, or it can correspond directly to the device name of the optical disc writer. If not specified, stdout is used. Note that the output can also be a block device for a regular disk partition, in which case the ISO9660 filesystem can be mounted normally to verify that it was generated correctly.</dd>
 <dt><code>-pad</code></dt>
 <dd> Pad the end of the whole image by 150 sectors (300 kB). This option is enabled by default. If used in combination with <code>-B</code>, padding is inserted between the ISO9660 partition and the boot partitions, such that the first boot partition starts on a sector number that is a multiple of 16.</dd>
-<dt>
-</dt><dd> The padding is needed as many operating systems (e.g. Linux) implement read-ahead bugs in their filesystem I/O. These bugs result in read errors on files that are located near the end of a track, particularly if the disc is written in Track At Once mode, or where a CD audio track follows the data track.</dd>
+<dd> The padding is needed as many operating systems (e.g. Linux) implement read-ahead bugs in their filesystem I/O. These bugs result in read errors on files that are located near the end of a track, particularly if the disc is written in Track At Once mode, or where a CD audio track follows the data track.</dd>
 <dt><code>-no-pad</code></dt>
 <dd> Do not pad the end by 150 sectors (300 kB) and do not make the the boot partitions start on a multiple of 16 sectors.</dd>
 <dt><code>-path-list</code><i> file</i></dt>
@@ -256,8 +231,8 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dd> Specifies a text string that will be written into the volume header. This should describe the preparer of the CD-ROM, usually with a mailing address and phone number. There is space for 128 characters. Equivalent to <code>PREP</code> in the <i>.genisoimagerc</i> file.</dd>
 <dt><code>-print-size</code></dt>
 <dd> Print estimated filesystem size in multiples of the sector size (2048 bytes) and exit. This option is needed for Disk At Once mode and with some CD-R drives when piping directly into <code>wodim</code>, cases where <code>wodim</code> needs to know the size of the filesystem image in advance. Old versions of <code>mkisofs</code> wrote this information (among other information) to <i>stderr</i>. As this turns out to be hard to parse, the number without any other information is now printed on <i>stdout</i> too. If you like to write a simple shell script, redirect <i>stderr</i> and catch the number from <i>stdout</i>. This may be done with: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cdblocks=`&nbsp;genisoimage -print-size -quiet &#8230;&nbsp;` </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;genisoimage &#8230; | wodim &#8230; tsize=${cdblocks}s &#8211;</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cdblocks=`&nbsp;genisoimage -print-size -quiet &#8230;&nbsp;` </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;genisoimage &#8230; | wodim &#8230; tsize=${cdblocks}s &#8211;</p>
 <dt><code>-quiet</code></dt>
 <dd> This makes <code>genisoimage</code> even less verbose. No progress output will be provided.</dd>
 <dt><code>-R</code></dt>
@@ -281,18 +256,14 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dd> Split the output image into several files of approximately 1 GB each. This helps to create DVD-sized ISO9660 images on operating systems without large file support. <code>wodim</code> will concatenate more than one file into a single track if writing to a DVD. To make <code>-split-output</code> work, <code>-o</code><i> filename</i> must be specified. The resulting output images will be named: <i>filename_00</i>, <i>filename_01</i>, <i>filename_02</i>&#8230;.</dd>
 <dt><code>-stream-media-size</code><i> #</i></dt>
 <dd> Select streaming operation and set the media size to # sectors. This allows you to pipe the output of the <code><a href="/docs/linux/man/1-tar/">tar</a></code>(1) program into <code>genisoimage</code> and to create an ISO9660 filesystem without the need of an intermediate tar archive file. If this option has been specified, <code>genisoimage</code> reads from <i>stdin </i> and creates a file with the name <i>STREAM.IMG</i>. The maximum size of the file (with padding) is 200 sectors less than the specified media size. If <code>-no-pad</code> has been specified, the file size is 50 sectors less than the specified media size. If the file is smaller, <code>genisoimage</code> will write padding. This may take awhile.</dd>
-<dt>
-</dt><dd> The option <code>-stream-media-size</code> creates simple ISO9660 filesystems only and may not used together with multisession or hybrid filesystem options.</dd>
+<dd> The option <code>-stream-media-size</code> creates simple ISO9660 filesystems only and may not used together with multisession or hybrid filesystem options.</dd>
 <dt><code>-stream-file-name</code><i> name</i></dt>
 <dd> Reserved for future use.</dd>
 <dt><code>-sunx86-boot</code><i> UFS_img,,,AUX1_img</i></dt>
 <dd> Specifies a comma-separated list of filesystem images that are needed to make a bootable CD for Solaris x86 systems.</dd>
-<dt>
-</dt><dd> Note that partition 1 is used for the ISO9660 image and that partition 2 is the whole disk, so partition 1 and 2 may not be used by external partition data. The first image file is mapped to partition 0. There may be empty fields in the comma-separated list, and list entries for partition 1 and 2 must be empty. The maximum number of supported partitions is 8 (although the Solaris x86 partition table could support up to 16 partitions), so it is impossible to specify more than 6 partition images. This option is required to make a bootable CD for Solaris x86 systems.</dd>
-<dt>
-</dt><dd> If <code>-sunx86-boot</code> has been specified, the first sector of the resulting image will contain a PC fdisk label with a Solaris type 0x82 fdisk partition that starts at offset 512 and spans the whole CD. In addition, for the Solaris type 0x82 fdisk partition, there is a SVr4 disk label at offset 1024 in the first sector of the CD. This disk label specifies slice 0 for the first (usually UFS type) filesystem image that is used to boot the PC and slice 1 for the ISO9660 image. Slice 2 spans the whole CD slice 3 &#8230; slice 7 may be used for additional filesystem images that have been specified with this option.</dd>
-<dt>
-</dt><dd> A Solaris x86 boot CD uses a 1024 byte sized primary boot that uses the <code>El-Torito no-emulation</code> boot mode and a secondary generic boot that is in CD sectors 1..15. For this reason, both <code>-b </code><i>bootimage</i><code> -no-emul-boot</code> and <code>-G</code><i> genboot</i> must be specified.</dd>
+<dd> Note that partition 1 is used for the ISO9660 image and that partition 2 is the whole disk, so partition 1 and 2 may not be used by external partition data. The first image file is mapped to partition 0. There may be empty fields in the comma-separated list, and list entries for partition 1 and 2 must be empty. The maximum number of supported partitions is 8 (although the Solaris x86 partition table could support up to 16 partitions), so it is impossible to specify more than 6 partition images. This option is required to make a bootable CD for Solaris x86 systems.</dd>
+<dd> If <code>-sunx86-boot</code> has been specified, the first sector of the resulting image will contain a PC fdisk label with a Solaris type 0x82 fdisk partition that starts at offset 512 and spans the whole CD. In addition, for the Solaris type 0x82 fdisk partition, there is a SVr4 disk label at offset 1024 in the first sector of the CD. This disk label specifies slice 0 for the first (usually UFS type) filesystem image that is used to boot the PC and slice 1 for the ISO9660 image. Slice 2 spans the whole CD slice 3 &#8230; slice 7 may be used for additional filesystem images that have been specified with this option.</dd>
+<dd> A Solaris x86 boot CD uses a 1024 byte sized primary boot that uses the <code>El-Torito no-emulation</code> boot mode and a secondary generic boot that is in CD sectors 1..15. For this reason, both <code>-b </code><i>bootimage</i><code> -no-emul-boot</code> and <code>-G</code><i> genboot</i> must be specified.</dd>
 <dt><code>-sunx86-label</code><i> label</i></dt>
 <dd> Set the SVr4 disk label name for the SVr4 disk label that is created with <code>-sunx86-boot</code>.</dd>
 <dt><code>-sysid</code><i> ID</i></dt>
@@ -320,12 +291,9 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dd> Specifies the volume set ID. There is space for 128 characters. Equivalent to <code>VOLS</code> in the <i>.genisoimagerc</i> file.</dd>
 <dt><code>-volset-size</code><i> #</i></dt>
 <dd> Sets the volume set size to #. The volume set size is the number of CDs that are in a CD volume set. A volume set is a collection of one or more volumes, on which a set of files is recorded.</dd>
-<dt>
-</dt><dd> Volume Sets are not intended to be used to create a set numbered CDs that are part of e.g. a Operation System installation set of CDs. Volume Sets are rather used to record a big directory tree that would not fit on a single volume. Each volume of a Volume Set contains a description of all the directories and files that are recorded on the volumes where the sequence numbers are less than, or equal to, the assigned Volume Set Size of the current volume.</dd>
-<dt>
-</dt><dd> <code>genisoimage</code> currently does not support a <code>-volset-size</code> that is larger than 1.</dd>
-<dt>
-</dt><dd> The option <code>-volset-size</code> must be specified before <code>-volset-seqno</code> on each command line.</dd>
+<dd> Volume Sets are not intended to be used to create a set numbered CDs that are part of e.g. a Operation System installation set of CDs. Volume Sets are rather used to record a big directory tree that would not fit on a single volume. Each volume of a Volume Set contains a description of all the directories and files that are recorded on the volumes where the sequence numbers are less than, or equal to, the assigned Volume Set Size of the current volume.</dd>
+<dd> <code>genisoimage</code> currently does not support a <code>-volset-size</code> that is larger than 1.</dd>
+<dd> The option <code>-volset-size</code> must be specified before <code>-volset-seqno</code> on each command line.</dd>
 <dt><code>-volset-seqno</code><i> #</i></dt>
 <dd> Sets the volume set sequence number to #. The volume set sequence number is the index number of the current CD in a CD set. The option <code>-volset-size</code> must be specified before <code>-volset-seqno</code> on each command line.</dd>
 <dt><code>-v</code></dt>
@@ -361,12 +329,12 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dt><code>-auto</code><i> AutoStart_file</i></dt>
 <dd> Make the HFS CD use the QuickTime 2.0 Autostart feature to launch an application or document. The given filename must be the name of a document or application located at the top level of the CD. The filename must be less than 12 characters. (Alpha).</dd>
 <dt><code>-cluster-size</code><i> size</i></dt>
-<dd> Set the size in bytes of the cluster or allocation units of PC Exchange files. Implies <code>&#8211;exchange</code>. See the <code>HFS MACINTOSH FILE FORMATS</code> section below.</dd>
+<dd> Set the size in bytes of the cluster or allocation units of PC Exchange files. Implies <code>--exchange</code>. See the <code>HFS MACINTOSH FILE FORMATS</code> section below.</dd>
 <dt><code>-hide-hfs</code><i> glob</i></dt>
 <dd> Hide <i>glob</i>, a shell wildcard pattern, from the HFS volume. The file or directory will still exist in the ISO9660 and/or Joliet directory. <i>glob</i> may match any part of the filename. Multiple globs may be excluded. Example: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;genisoimage -o rom -hfs -hide-hfs&nbsp;&#8216;*.o&#8217;&nbsp;-hide-hfs foobar </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;genisoimage -o rom -hfs -hide-hfs&nbsp;&#8216;*.o&#8217;&nbsp;-hide-hfs foobar </p>
 <p> would exclude all files ending in `.o&#8217; or called <i>foobar</i> from the HFS volume. Note that if you had a directory called <i>foobar</i>, it too (and of course all its descendants) would be excluded. The <i>glob</i> can also be a path name relative to the source directories given on the command line. Example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;genisoimage -o rom -hfs -hide-hfs src/html src </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;genisoimage -o rom -hfs -hide-hfs src/html src </p>
 <p> would exclude just the file or directory called <i>html</i> from the <i>src</i> directory. Any other file or directory called <i>html</i> in the tree will not be excluded. Should be used with <code>-hide</code> and/or <code>-hide-joliet</code>. In order to match a directory name, make sure the pattern does not include a trailing `/&#8217; character. See <i>README.hide</i> for more details.</p>
 <dt><code>-hide-hfs-list</code><i> file</i></dt>
 <dd> Specify a file containing a list of wildcard patterns to be hidden as in <code>-hide-hfs</code>.</dd>
@@ -390,33 +358,33 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dd> &quot;Bless&quot; the given directory (folder). This is usually the <i>System Folder</i> and is used in creating HFS bootable CDs. The name of the directory must be the whole path name as <code>genisoimage</code> sees it. E.g., if the given pathspec is <i>./cddata</i> and the required folder is called <i>System Folder</i>, the whole path name is <i>&quot;/cddata/System Folder&quot;</i> (remember to use quotes if the name contains spaces).</dd>
 <dt><code>-hfs-parms</code><i> parameters</i></dt>
 <dd> Override certain parameters used to create the HFS filesystem. Unlikely to be used in normal circumstances. See the <i>libhfs_iso/hybrid.h</i> source file for details.</dd>
-<dt><code>&#8211;cap</code></dt>
+<dt><code>--cap</code></dt>
 <dd> Look for AUFS CAP Macintosh files. Search for CAP Apple/Unix file formats only. Searching for the other possible Apple/Unix file formats is disabled, unless other <i>double dash</i> options are given.</dd>
-<dt><code>&#8211;netatalk</code></dt>
+<dt><code>--netatalk</code></dt>
 <dd> Look for NETATALK Macintosh files</dd>
-<dt><code>&#8211;double</code></dt>
+<dt><code>--double</code></dt>
 <dd> Look for AppleDouble Macintosh files</dd>
-<dt><code>&#8211;ethershare</code></dt>
+<dt><code>--ethershare</code></dt>
 <dd> Look for Helios EtherShare Macintosh files</dd>
-<dt><code>&#8211;ushare</code></dt>
+<dt><code>--ushare</code></dt>
 <dd> Look for IPT UShare Macintosh files</dd>
-<dt><code>&#8211;exchange</code></dt>
+<dt><code>--exchange</code></dt>
 <dd> Look for PC Exchange Macintosh files</dd>
-<dt><code>&#8211;sgi</code></dt>
+<dt><code>--sgi</code></dt>
 <dd> Look for SGI Macintosh files</dd>
-<dt><code>&#8211;xinet</code></dt>
+<dt><code>--xinet</code></dt>
 <dd> Look for XINET Macintosh files</dd>
-<dt><code>&#8211;macbin</code></dt>
+<dt><code>--macbin</code></dt>
 <dd> Look for MacBinary Macintosh files</dd>
-<dt><code>&#8211;single</code></dt>
+<dt><code>--single</code></dt>
 <dd> Look for AppleSingle Macintosh files</dd>
-<dt><code>&#8211;dave</code></dt>
+<dt><code>--dave</code></dt>
 <dd> Look for Thursby Software Systems DAVE Macintosh files</dd>
-<dt><code>&#8211;sfm</code></dt>
+<dt><code>--sfm</code></dt>
 <dd> Look for Microsoft&#8217;s Services for Macintosh files (NT only) (Alpha)</dd>
-<dt><code>&#8211;osx-double</code></dt>
+<dt><code>--osx-double</code></dt>
 <dd> Look for Mac OS X AppleDouble Macintosh files</dd>
-<dt><code>&#8211;osx-hfs</code></dt>
+<dt><code>--osx-hfs</code></dt>
 <dd> Look for Mac OS X HFS Macintosh files</dd></dl>
 <h2>CHARACTER SETS</h2>
 <p> <code>genisoimage</code> processes filenames in a POSIX-compliant way as strings of 8-bit characters. To represent all codings for all languages, 8-bit characters are not sufficient. Unicode or ISO-10646 define character codings that need at least 21 bits to represent all known languages. They may be represented with <i>UTF-32</i>, <i>UTF-16</i> or <i>UTF-8</i> coding. UTF-32 uses a plain 32-bit coding but seems to be uncommon. UTF-16 is used by Microsoft with Win32 with the disadvantage that 16-bit characters are not compliant with the POSIX filesystem interface. </p>
@@ -441,8 +409,7 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <p> Additional character sets can be read from file for any of the character set options by giving a filename as the argument to the options. The given file will only be read if its name does not match one of the built-in character sets. </p>
 <p> The format of the character set files is the same as the mapping files available from <i><a rel="nofollow" href="http://www.unicode.org/Public/MAPPINGS">http://www.unicode.org/Public/MAPPINGS</a></i>. This format is:</p>
 <dl>
-<dt>
-</dt><dd> Column #1 is the input byte code (in hex as 0xXX)<br/>
+<dd> Column #1 is the input byte code (in hex as 0xXX)<br/>
  Column #2 is the Unicode (in hex as 0xXXXX)<br/>
  The rest of the line is ignored.</dd></dl>
 <p> Any blank line, line without two (or more) columns in the above format or comments lines (starting with the # character) are ignored without any warnings. Any missing input code is mapped to Unicode character 0x0000. </p>
@@ -515,14 +482,10 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 </table>
 <p> Where:</p>
 <dl>
-<dt>
-</dt><dd> The first column <i>EXTN</i> defines the Unix filename extension to be mapped. The default mapping for any filename extension that doesn&#8217;t match is defined with the `*&#8217; character.</dd>
-<dt>
-</dt><dd> The <i>Xlate</i> column defines the type of text translation between the Unix and Macintosh file it is ignored by <code>genisoimage</code>, but is kept to be compatible with <code>aufs</code>(1). Although <code>genisoimage</code> does not alter the contents of a file, if a binary file has its TYPE set as <i>TEXT</i>, it <i>may</i> be read incorrectly on a Macintosh. Therefore a better choice for the default TYPE may be <i>????</i>.</dd>
-<dt>
-</dt><dd> The <i>CREATOR</i> and <i>TYPE</i> keywords must be 4 characters long and enclosed in single quotes.</dd>
-<dt>
-</dt><dd> The comment field is enclosed in double quotes &#8212; it is ignored by <code>genisoimage</code>, but is kept to be compatible with <code>aufs</code>.</dd></dl>
+<dd> The first column <i>EXTN</i> defines the Unix filename extension to be mapped. The default mapping for any filename extension that doesn&#8217;t match is defined with the `*&#8217; character.</dd>
+<dd> The <i>Xlate</i> column defines the type of text translation between the Unix and Macintosh file it is ignored by <code>genisoimage</code>, but is kept to be compatible with <code>aufs</code>(1). Although <code>genisoimage</code> does not alter the contents of a file, if a binary file has its TYPE set as <i>TEXT</i>, it <i>may</i> be read incorrectly on a Macintosh. Therefore a better choice for the default TYPE may be <i>????</i>.</dd>
+<dd> The <i>CREATOR</i> and <i>TYPE</i> keywords must be 4 characters long and enclosed in single quotes.</dd>
+<dd> The comment field is enclosed in double quotes &#8212; it is ignored by <code>genisoimage</code>, but is kept to be compatible with <code>aufs</code>.</dd></dl>
 <p> The format of the <i>magic</i> file is almost identical to the <code><a href="/docs/linux/man/5-magic/">magic</a></code>(5) file used by the <code><a href="/docs/linux/man/1-file/">file</a></code>(1) command. </p>
 <p> This file has four tab-separated columns for the <i>byte offset</i>, <i>type</i>, <i>test</i> and <i>message</i>. Lines starting with the `#&#8217; character are comment lines and are ignored. An example file would be like: </p>
 <table>
@@ -631,30 +594,23 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <dd> Both forks and Finder info stored in one file.</dd>
 <dt>Apple PC Exchange</dt>
 <dd> Used by Macintoshes to store Apple files on DOS (FAT) disks. Data fork stored in a file. Resource fork in subdirectory <i>resource.frk</i> (or <i>RESOURCE.FRK</i>). Finder info as one record in file <i>finder.dat</i> (or <i>FINDER.DAT</i>). Separate <i>finder.dat</i> for each data fork directory.</dd>
-<dt>
-</dt><dd> Note: <code>genisoimage</code> needs to know the native FAT cluster size of the disk that the PC Exchange files are on (or have been copied from). This size is given by <code>-cluster-size</code>. The cluster or allocation size can be found by using the DOS utility <code>chkdsk</code>.</dd>
-<dt>
-</dt><dd> May not work with PC Exchange v2.2 or higher files (available with MacOS 8.1). DOS media containing PC Exchange files should be mounted as type <i>msdos</i> (not <i>vfat</i>) when using Linux.</dd>
+<dd> Note: <code>genisoimage</code> needs to know the native FAT cluster size of the disk that the PC Exchange files are on (or have been copied from). This size is given by <code>-cluster-size</code>. The cluster or allocation size can be found by using the DOS utility <code>chkdsk</code>.</dd>
+<dd> May not work with PC Exchange v2.2 or higher files (available with MacOS 8.1). DOS media containing PC Exchange files should be mounted as type <i>msdos</i> (not <i>vfat</i>) when using Linux.</dd>
 <dt>SGI/XINET</dt>
 <dd> Used by SGI machines when they mount HFS disks. Data fork stored in a file. Resource fork in subdirectory <i>.HSResource</i> with same filename. Finder info as one record in file <i>.HSancillary</i>. Separate <i>.HSancillary</i> for each data fork directory.</dd>
 <dt>Thursby Software Systems DAVE</dt>
 <dd> Allows Macintoshes to store Apple files on SMB servers. Data fork stored in a file. Resource fork in subdirectory <i>resource.frk</i>. Uses the AppleDouble format to store resource fork.</dd>
 <dt>Services for Macintosh</dt>
 <dd> Format of files stored by NT Servers on NTFS filesystems. Data fork is stored as <i>filename</i>. Resource fork stored as a NTFS stream called <i>filename:AFP_Resource</i>. The Finder info is stored as a NTFS stream called <i>filename:Afp_AfpInfo</i>. NTFS streams are normally invisible to the user.</dd>
-<dt>
-</dt><dd> Warning: <code>genisoimage</code> only partially supports the SFM format. If an HFS file or folder stored on the NT server contains an illegal NT character in its name, NT converts these characters to <i>Private Use Unicode</i> characters. The characters are: &quot; * / &lt; &gt; ? \ | and a space or period if it is the last character of the filename, character codes 0x01 to 0x1f (control characters) and Apple&#8217;s apple logo.</dd>
-<dt>
-</dt><dd> Unfortunately, these private Unicode characters are not readable by the <code>genisoimage</code> NT executable. Therefore any file or directory name containing these characters will be ignored &#8212; including the contents of any such directory.</dd>
+<dd> Warning: <code>genisoimage</code> only partially supports the SFM format. If an HFS file or folder stored on the NT server contains an illegal NT character in its name, NT converts these characters to <i>Private Use Unicode</i> characters. The characters are: &quot; * / &lt; &gt; ? \ | and a space or period if it is the last character of the filename, character codes 0x01 to 0x1f (control characters) and Apple&#8217;s apple logo.</dd>
+<dd> Unfortunately, these private Unicode characters are not readable by the <code>genisoimage</code> NT executable. Therefore any file or directory name containing these characters will be ignored &#8212; including the contents of any such directory.</dd>
 <dt>Mac OS X AppleDouble</dt>
 <dd> When HFS/HFS+ files are copied or saved by Mac OS X on to a non-HFS filesystem (e.g. UFS, NFS etc.), the files are stored in AppleDouble format. Data fork stored in a file. Resource fork stored in a file with same name prefixed with `._&#8217;. Finder info also stored in same `._&#8217; file.</dd>
 <dt>Mac OS X HFS (Alpha)</dt>
 <dd> Not really an Apple/Unix encoding, but actual HFS/HFS+ files on a Mac OS X system. Data fork stored in a file. Resource fork stored in a pseudo file with the same name with the suffix <i>/rsrc</i>. The Finder info is only available via a Mac OS X library call.</dd>
-<dt>
-</dt><dd> See also <i>README.macosx</i>.</dd>
-<dt>
-</dt><dd> Only works when used on Mac OS X.</dd>
-<dt>
-</dt><dd> If a file is found with a zero length resource fork and empty finderinfo, it is assumed not to have any Apple/Unix encoding &#8212; therefore a TYPE and CREATOR can be set using other methods.</dd></dl>
+<dd> See also <i>README.macosx</i>.</dd>
+<dd> Only works when used on Mac OS X.</dd>
+<dd> If a file is found with a zero length resource fork and empty finderinfo, it is assumed not to have any Apple/Unix encoding &#8212; therefore a TYPE and CREATOR can be set using other methods.</dd></dl>
 <p> <code>genisoimage</code> will attempt to set the CREATOR, TYPE, date and possibly other flags from the finder info. Additionally, if it exists, the Macintosh filename is set from the finder info, otherwise the Macintosh name is based on the Unix filename &#8212; see the <code>HFS MACINTOSH FILENAMES</code> section below. </p>
 <p> When using <code>-apple</code>, the TYPE and CREATOR are stored in the optional System Use or <i>SUSP</i> field in the ISO9660 Directory Record &#8212; in much the same way as the Rock Ridge attributes are. In fact to make life easy, the Apple extensions are added at the beginning of the existing Rock Ridge attributes (i.e., to get the Apple extensions you get the Rock Ridge extensions as well). </p>
 <p> The Apple extensions require the resource fork to be stored as an ISO9660 <i>associated</i> file. This is just like any normal file stored in the ISO9660 filesystem except that the associated file flag is set in the Directory Record (bit 2). This file has the same name as the data fork (the file seen by non-Apple machines). Associated files are normally ignored by other OSs </p>
@@ -705,22 +661,18 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 </i> exists in the folder itself. </p>
 <p> Probably the easiest way to create a custom icon that <code>genisoimage</code> can use is to format a blank HFS floppy disk on a Mac and paste an icon to its &quot;Get Info&quot; box. If using Linux with the HFS module installed, mount the floppy:</p>
 <dl>
-<dt>
-</dt><dd> mount -t hfs /dev/fd0 /mnt/floppy</dd></dl>
+<dd> mount -t hfs /dev/fd0 /mnt/floppy</dd></dl>
 <p> The floppy will be mounted as a CAP filesystem by default. Then run <code>genisoimage</code> using something like:</p>
 <dl>
-<dt>
-</dt><dd> genisoimage &#8211;cap -o output source_dir /mnt/floppy</dd></dl>
+<dd> genisoimage &#8211;cap -o output source_dir /mnt/floppy</dd></dl>
 <p> If you are not using Linux, you can use <code>hfsutils</code> to copy the icon file from the floppy. However, care has to be taken, as the icon file contains a control character. For example:</p>
 <dl>
-<dt>
-</dt><dd> hmount /dev/fd0<br/>
+<dd> hmount /dev/fd0<br/>
  hdir -a<br/>
  hcopy -m Icon^V^M icon_dir/icon</dd></dl>
 <p> Where `^V^M&#8217; is control-V followed by control-M. Then run <code>genisoimage</code> by using something like:</p>
 <dl>
-<dt>
-</dt><dd> genisoimage &#8211;macbin -o output source_dir icon_dir</dd></dl>
+<dd> genisoimage &#8211;macbin -o output source_dir icon_dir</dd></dl>
 <p> The procedure for creating/using custom folder icons is very similar &#8212; paste an icon to folder&#8217;s &quot;Get Info&quot; box and transfer the resulting <i>Icon
 </i> file to the relevant directory in the <code>genisoimage</code> source tree. </p>
 <p> You may want to hide the icon files from the ISO9660 and Joliet trees. </p>
@@ -737,8 +689,7 @@ description: "genisoimage – create ISO9660/Joliet/HFS filesystem with optional
 <p> When <code>-boot-info-table</code> is given, <code>genisoimage</code> will modify the boot file specified by <code>-b</code> by inserting a 56-byte <i>boot information table</i> at offset 8 in the file. This modification is done in the source filesystem, so make sure you use a copy if this file is not easily recreated! This file contains pointers which may not be easily or reliably obtained at boot time. </p>
 <p> The format of this table is as follows; all integers are in section 7.3.1 (&quot;little endian&quot;) format. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Offset    Name           Size      Meaning
  8        bi_pvd         4 bytes   LBA of primary volume descriptor
@@ -749,16 +700,14 @@ Offset    Name           Size      Meaning
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd> The 32-bit checksum is the sum of all the 32-bit words in the boot file starting at byte offset 64. All linear block addresses (LBAs) are given in CD sectors (normally 2048 bytes).</dd></dl>
+<dd> The 32-bit checksum is the sum of all the 32-bit words in the boot file starting at byte offset 64. All linear block addresses (LBAs) are given in CD sectors (normally 2048 bytes).</dd></dl>
 <h2>HPPA NOTES</h2>
 <p> To make a bootable CD for HPPA, at the very least a boot loader file (<code>-hppa-bootloader</code>), a kernel image file (32-bit, 64-bit, or both, depending on hardware) and a boot command line (<code>-hppa-cmdline</code>) must be specified. Some systems can boot either a 32- or a 64-bit kernel, and the firmware will choose one if both are present. Optionally, a ramdisk can be used for the root filesystem using <code>-hppa-cmdline</code>.</p>
 <h2>JIGDO NOTES</h2>
 <p> Jigdo is a tool to help in the distribution of large files like CD and DVD images; see <i><a rel="nofollow" href="http://atterer.org/jigdo/">http://atterer.org/jigdo/</a></i> for more details. Debian CDs and DVD ISO images are published on the web in jigdo format to allow end users to download them more efficiently. </p>
 <p> To create jigdo and template files alongside the ISO image from <code>genisoimage</code>, you must first generate a list of the files that will be used, in the following format: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 MD5sum   File size  Path
 32 chars 12 chars   to end of line
@@ -778,53 +727,43 @@ MD5sum   File size  Path
 <h2>EXAMPLES</h2>
 <p> To create a vanilla ISO9660 filesystem image in the file <i>cd.iso</i>, where the directory <i>cd_dir</i> will become the root directory of the CD, call:</p>
 <dl>
-<dt>
-</dt><dd> % genisoimage -o cd.iso cd_dir</dd></dl>
+<dd> % genisoimage -o cd.iso cd_dir</dd></dl>
 <p> To create a CD with Rock Ridge extensions of the source directory <i>cd_dir</i>:</p>
 <dl>
-<dt>
-</dt><dd> % genisoimage -o cd.iso -R cd_dir</dd></dl>
+<dd> % genisoimage -o cd.iso -R cd_dir</dd></dl>
 <p> To create a CD with Rock Ridge extensions of the source directory <i>cd_dir</i> where all files have at least read permission and all files are owned by <i>root</i>, call:</p>
 <dl>
-<dt>
-</dt><dd> % genisoimage -o cd.iso -r cd_dir</dd></dl>
+<dd> % genisoimage -o cd.iso -r cd_dir</dd></dl>
 <p> To write a tar archive directly to a CD that will later contain a simple ISO9660 filesystem with the tar archive call:</p>
 <dl>
-<dt>
-</dt><dd> % tar cf &#8211; . | genisoimage -stream-media-size 333000 | \ </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;wodim dev=b,t,l -dao tsize=333000s &#8211;</dl>
+<dd> % tar cf &#8211; . | genisoimage -stream-media-size 333000 | \ </dd>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;wodim dev=b,t,l -dao tsize=333000s &#8211;</dl>
 <p> To create a HFS hybrid CD with the Joliet and Rock Ridge extensions of the source directory <i>cd_dir</i>:</p>
 <dl>
-<dt>
-</dt><dd> % genisoimage -o cd.iso -R -J -hfs cd_dir</dd></dl>
+<dd> % genisoimage -o cd.iso -R -J -hfs cd_dir</dd></dl>
 <p> To create a HFS hybrid CD from the source directory <i>cd_dir</i> that contains Netatalk Apple/Unix files:</p>
 <dl>
-<dt>
-</dt><dd> % genisoimage -o cd.iso &#8211;netatalk cd_dir</dd></dl>
+<dd> % genisoimage -o cd.iso &#8211;netatalk cd_dir</dd></dl>
 <p> To create a HFS hybrid CD from the source directory <i>cd_dir</i>, giving all files CREATOR and TYPES based on just their filename extensions listed in the file &quot;mapping&quot;.:</p>
 <dl>
-<dt>
-</dt><dd> % genisoimage -o cd.iso -map mapping cd_dir</dd></dl>
+<dd> % genisoimage -o cd.iso -map mapping cd_dir</dd></dl>
 <p> To create a CD with the Apple Extensions to ISO9660, from the source directories <i>cd_dir</i> and <i>another_dir</i>. Files in all the known Apple/Unix format are decoded and any other files are given CREATOR and TYPE based on their magic number given in the file <i>magic</i>:</p>
 <dl>
-<dt>
-</dt><dd> % genisoimage -o cd.iso -apple -magic magic -probe \ </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cd_dir another_dir</dl>
+<dd> % genisoimage -o cd.iso -apple -magic magic -probe \ </dd>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cd_dir another_dir</dl>
 <p> The following example puts different files on the CD that all have the name README, but have different contents when seen as a ISO9660/Rock Ridge, Joliet or HFS CD. </p>
 <p> Current directory contains:</p>
 <dl>
-<dt>
-</dt><dd> % ls -F<br/>
+<dd> % ls -F<br/>
  README.hfs README.joliet README.Unix cd_dir/</dd></dl>
 <p> The following command puts the contents of the directory <i>cd_dir</i> on the CD along with the three README files &#8212; but only one will be seen from each of the three filesystems:</p>
 <dl>
-<dt>
-</dt><dd> % genisoimage -o cd.iso -hfs -J -r -graft-points \ </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-hide README.hfs -hide README.joliet&nbsp;\ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-hide-joliet README.hfs -hide-joliet README.Unix&nbsp;\ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-hide-hfs README.joliet -hide-hfs README.Unix&nbsp;\ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;README=README.hfs README=README.joliet&nbsp;\ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;README=README.Unix cd_dir</dl>
+<dd> % genisoimage -o cd.iso -hfs -J -r -graft-points \ </dd>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-hide README.hfs -hide README.joliet&nbsp;\ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-hide-joliet README.hfs -hide-joliet README.Unix&nbsp;\ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-hide-hfs README.joliet -hide-hfs README.Unix&nbsp;\ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;README=README.hfs README=README.joliet&nbsp;\ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;README=README.Unix cd_dir</dl>
 <p> i.e. the file README.hfs will be seen as README on the HFS CD and the other two README files will be hidden. Similarly for the Joliet and ISO9660/Rock Ridge CD. </p>
 <p> There are probably all sorts of strange results possible with combinations of the hide options &#8230;</p>
 <h2>NOTES</h2>
@@ -844,8 +783,7 @@ MD5sum   File size  Path
 <p> HFS file/directory names that share the first 31 characters have `_N&#8217; (a decimal number) substituted for the last few characters to generate unique names. </p>
 <p> Care must be taken when &quot;grafting&quot; Apple/Unix files or directories (see above for the method and syntax involved). It is not possible to use a new name for an Apple/Unix encoded file/directory. e.g. If a Apple/Unix encoded file called <i>oldname</i> is to added to the CD, you cannot use the command line:</p>
 <dl>
-<dt>
-</dt><dd> genisoimage -o output.raw -hfs -graft-points newname=oldname cd_dir</dd></dl>
+<dd> genisoimage -o output.raw -hfs -graft-points newname=oldname cd_dir</dd></dl>
 <p> <code>genisoimage</code> will be unable to decode <i>oldname</i>. However, you can graft Apple/Unix encoded files or directories as long as you do not attempt to give them new names as above. </p>
 <p> When creating an HFS volume with the multisession options, <code>-M</code> and <code>-C</code>, only files in the last session will be in the HFS volume. i.e. <code>genisoimage</code> cannot <i>add</i> existing files from previous sessions to the HFS volume. </p>
 <p> However, if each session is created with <code>-part</code>, each session will appear as separate volumes when mounted on a Mac. In this case, it is worth using <code>-V</code> or <code>-hfs-volid</code> to give each session a unique volume name, otherwise each &quot;volume&quot; will appear on the Desktop with the same name. </p>

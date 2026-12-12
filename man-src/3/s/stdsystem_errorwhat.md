@@ -4,6 +4,7 @@ name: "stdsystem_errorwhat"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdsystem_errorwhat/"
+description: "std::system_error::what - std::system_error::what"
 ---
 
 std::system_error::what - std::system_error::what
@@ -23,5 +24,5 @@ Pointer to a null-terminated string with explanatory information.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns error code 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns error code 
 code <i>(public member function)</i> 

@@ -24,25 +24,25 @@ description: "gDesklets – provides an advanced architecture for desktop applet
 <p> <code>$ gdesklets stop</code> </p>
 <p> Usage of the command line frontend: </p>
 <p> <code>gdesklets [option] &lt;command&gt; [arguments&#8230;]</code> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&lt;command&gt;: open&nbsp;<wbr>&lt;files&gt;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(Opens the given display files)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>start&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(Runs the gDesklets daemon)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>stop&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(Stops the gDesklets daemon)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(Lists open displays)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>restart&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(Restarts the gDesklets daemon)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>profile&nbsp;<wbr>&lt;profile&gt;&nbsp;<wbr>(Switches to the given profile)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>profile&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(Shows the current and the available<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>profiles)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>shell&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(Opens the graphical shell)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>slay&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(Kills the daemon &#8212; use in emergency)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>status&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(Checks daemon status)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>about&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(Prints information about gDesklets)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>version&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(Prints gDesklets version)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>configure&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(Opens the configuration dialog)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>help&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(Displays this text)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>check&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(Dependency check for python bindings) </p>
-<p>&nbsp;<wbr>[option]: &#8211;no-tray-icon&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(disables the systray icon) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>If you don&#8217;t pass a command, the script will fall back to<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>gdesklets start</code>&nbsp;<wbr>which is the default. </p>
+<p>&nbsp;&nbsp;&lt;command&gt;: open&nbsp;&lt;files&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Opens the given display files)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;start&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Runs the gDesklets daemon)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;stop&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Stops the gDesklets daemon)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Lists open displays)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;restart&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Restarts the gDesklets daemon)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;profile&nbsp;&lt;profile&gt;&nbsp;(Switches to the given profile)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;profile&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Shows the current and the available<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;profiles)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;shell&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Opens the graphical shell)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;slay&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Kills the daemon &#8212; use in emergency)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;status&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Checks daemon status)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;about&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Prints information about gDesklets)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;version&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Prints gDesklets version)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;configure&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Opens the configuration dialog)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Displays this text)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;check&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Dependency check for python bindings) </p>
+<p>&nbsp;[option]: &#8211;no-tray-icon&nbsp;&nbsp;&nbsp;(disables the systray icon) </p>
+<p>&nbsp;&nbsp;If you don&#8217;t pass a command, the script will fall back to<br/>
+&nbsp;&nbsp;<code>gdesklets start</code>&nbsp;which is the default. </p>
 <h2>GDESKLETS-SHELL</h2>
 <p> The shell is a graphical frontend for managing your desklets. You can start it either by selecting it from the GNOME menu (Accessories -&gt; gDesklets), by selecting it from the tray icon popup menu, or by calling: </p>
 <p> <code>$ gdesklets shell</code> </p>
@@ -94,22 +94,22 @@ description: "gDesklets – provides an advanced architecture for desktop applet
 <p> You can meet the &#8216;gDesklets&#8217; developers and other fans on the IRC channel #gdesklets on GIMPnet (irc.gimp.org). </p>
 <h2>AUTHOR</h2>
 <p> <code>gDesklets</code> was written by </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Martin Grimme&nbsp;<wbr>&lt;martin [at] pycage.de&gt;. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Christian Meyer&nbsp;<wbr>&lt;chrisime [at] gnome.org&gt;. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Jesse Andrews&nbsp;<wbr>&lt;jdandr2 [at] cs.uky.edu&gt;. </p>
+<p>&nbsp;&nbsp;*&nbsp;Martin Grimme&nbsp;&lt;martin [at] pycage.de&gt;. </p>
+<p>&nbsp;&nbsp;*&nbsp;Christian Meyer&nbsp;&lt;chrisime [at] gnome.org&gt;. </p>
+<p>&nbsp;&nbsp;*&nbsp;Jesse Andrews&nbsp;&lt;jdandr2 [at] cs.uky.edu&gt;. </p>
 <h2>THANKS</h2>
 <p> I&#8217;d like to thank all people who supported (and are still supporting) me so well with &#8216;gDesklets&#8217;. Please complain if I forgot you&#8230; ;) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Christian Meyer &#8212; ideas and sensor programming </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Jesse Andrews &#8212; sensor programming </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Johannes&nbsp;<wbr>&quot;Waldgeist&quot;&nbsp;<wbr>Rebhan &#8212; artwork </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Christian Neumair &#8212; installation </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Sebastien Bacher &#8212; man page and lots of other stuff </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Luke Stroven &#8212; gdesklets.gnomedesktop.org and&nbsp;<wbr>&#8216;gDesklets&#8217;&nbsp;<wbr>forum </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>James Henstridge &#8212; excellent GTK bindings for Python </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Joe Sapp&nbsp;<wbr>&nbsp;<wbr>&#8212; documentation </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Bjoern Koch&nbsp;<wbr>&nbsp;<wbr>&#8212; additional programming, documentation </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Robert Pastierovic&nbsp;<wbr>&nbsp;<wbr>&#8212; additional programming, documentation </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Lauri Kainulainen&nbsp;<wbr>&nbsp;<wbr>&#8212; additional programming, gdesklets website </p>
+<p>&nbsp;&nbsp;*&nbsp;Christian Meyer &#8212; ideas and sensor programming </p>
+<p>&nbsp;&nbsp;*&nbsp;Jesse Andrews &#8212; sensor programming </p>
+<p>&nbsp;&nbsp;*&nbsp;Johannes&nbsp;&quot;Waldgeist&quot;&nbsp;Rebhan &#8212; artwork </p>
+<p>&nbsp;&nbsp;*&nbsp;Christian Neumair &#8212; installation </p>
+<p>&nbsp;&nbsp;*&nbsp;Sebastien Bacher &#8212; man page and lots of other stuff </p>
+<p>&nbsp;&nbsp;*&nbsp;Luke Stroven &#8212; gdesklets.gnomedesktop.org and&nbsp;&#8216;gDesklets&#8217;&nbsp;forum </p>
+<p>&nbsp;&nbsp;*&nbsp;James Henstridge &#8212; excellent GTK bindings for Python </p>
+<p>&nbsp;&nbsp;*&nbsp;Joe Sapp&nbsp;&nbsp;&#8212; documentation </p>
+<p>&nbsp;&nbsp;*&nbsp;Bjoern Koch&nbsp;&nbsp;&#8212; additional programming, documentation </p>
+<p>&nbsp;&nbsp;*&nbsp;Robert Pastierovic&nbsp;&nbsp;&#8212; additional programming, documentation </p>
+<p>&nbsp;&nbsp;*&nbsp;Lauri Kainulainen&nbsp;&nbsp;&#8212; additional programming, gdesklets website </p>
 <h2>BUGS</h2>
 <p> If you encounter bugs which are not listed here, please post a bug report at <a rel="nofollow" href="https://launchpad.net/gdesklets/+filebug">https://launchpad.net/gdesklets/+filebug</a> for <code>gDesklets</code>. Please don&#8217;t report useless bug reports, like &quot;gDesklets crashes&quot; without checking the log file first, because that doesn&#8217;t tell us much. Also make sure, that you have all the necessary dependencies installed. </p>
 <p> If the log says: &quot;ImportError: No module named X&quot; then you clearly don&#8217;t have the python module &quot;X&quot; installed on your system. We are going to close useless bug reports immediately(!), so please save your time and ours and be smart! </p>

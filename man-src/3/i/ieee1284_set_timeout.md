@@ -14,7 +14,7 @@ description: "ieee1284_set_timeout – modify inactivity timeout"
 #include &lt;ieee1284.h&gt;
 </code></pre>
 <dl>
-<dt> <code>struct timeval *ieee1284_set_timeout(struct parport&nbsp;<wbr>*</code><i>port</i><code>, struct timeval&nbsp;<wbr>*</code><i>timeout</i><code>);</code></dt></dl>
+<dt> <code>struct timeval *ieee1284_set_timeout(struct parport&nbsp;*</code><i>port</i><code>, struct timeval&nbsp;*</code><i>timeout</i><code>);</code></dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>This function sets a new value for the inactivity timeout (used for block transfer functions), and returns the old value. </dd>
 <p> The <i>port</i> must be claimed. </p>
@@ -27,7 +27,6 @@ description: "ieee1284_set_timeout – modify inactivity timeout"
 <h2>AUTHOR</h2>
 <p> <code>Tim Waugh</code> &lt;twaugh [at] redhat.com&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright &#169; 2001-2003 Tim Waugh </p>

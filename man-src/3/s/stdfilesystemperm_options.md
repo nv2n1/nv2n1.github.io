@@ -4,6 +4,7 @@ name: "stdfilesystemperm_options"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemperm_options/"
+description: "std::filesystem::perm_options - std::filesystem::perm_options"
 ---
 
 std::filesystem::perm_options - std::filesystem::perm_options
@@ -67,14 +68,14 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Created file with permissions: rw-r--r-- 
-&nbsp;<wbr>&nbsp;After adding o+rwx and g+wrx: rwxrwxr--
+&nbsp;&nbsp;Created file with permissions: rw-r--r-- 
+&nbsp;&nbsp;After adding o+rwx and g+wrx: rwxrwxr--
 
 <h2>See also</h2>
 
 permissions modifies file access permissions 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 
 perms identifies file system permissions 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(enum)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(enum)</i> 
 <i>(C++17)</i> 

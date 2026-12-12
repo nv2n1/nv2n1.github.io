@@ -4,6 +4,7 @@ name: "ncl_cprset"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cprset/"
+description: "CPRSET - Resets all parameters to their initial default values."
 ---
 
 CPRSET - Resets all parameters to their initial default values. 

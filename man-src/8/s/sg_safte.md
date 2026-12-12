@@ -16,27 +16,27 @@ description: "sg_safte – access SCSI Accessed Fault-Tolerant Enclosure (SAF-TE
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well. The options are arranged in alphabetical order based on the long option name.</p>
 <dl>
-<dt><code>-c</code>, <code>&#8211;config</code></dt>
+<dt><code>-c</code>, <code>--config</code></dt>
 <dd>will issues a <i>Read Enclosure Configuration</i> (READ BUFFER ID 0) cdb to the device, which returns a list of the enclosure hardware resources.</dd>
-<dt><code>-d</code>, <code>&#8211;devstatus</code></dt>
+<dt><code>-d</code>, <code>--devstatus</code></dt>
 <dd>will issue a <i>Read Device Slot Status</i> (READ BUFFER ID 4) cdb to the device, which returns information about the current state of each drive or slot.</dd>
-<dt><code>-s</code>, <code>&#8211;encstatus</code></dt>
+<dt><code>-s</code>, <code>--encstatus</code></dt>
 <dd>will issue a <i>Read Enclosure Status</i> (READ BUFFER ID 1) cdb to the device, which returns the operational state of the components.</dd>
-<dt><code>-f</code>, <code>&#8211;flags</code></dt>
+<dt><code>-f</code>, <code>--flags</code></dt>
 <dd>will issue a <i>Read Global Flags</i> (READ BUFFER ID 5) cdb to the device, which read the most recent state of the global flags of the RAID processor device.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>output the usage message then exit.</dd>
-<dt><code>-H</code>, <code>&#8211;hex</code></dt>
+<dt><code>-H</code>, <code>--hex</code></dt>
 <dd>output the response to a READ BUFFER command in ASCII hex to stdout. If used once, output the response to the first READ BUFFER command (i.e. with buffer_id=0). This should be the enclosure configuration. If used twice (or more often), the response to subsequent READ BUFFER commands is output.</dd>
-<dt><code>-i</code>, <code>&#8211;insertions</code></dt>
+<dt><code>-i</code>, <code>--insertions</code></dt>
 <dd>will issue a <i>Read Device Insertions</i> (READ BUFFER ID 3) cdb to the device, which returns information about the number of times devices have been inserted whilst the RAID system was powered on.</dd>
-<dt><code>-r</code>, <code>&#8211;raw</code></dt>
+<dt><code>-r</code>, <code>--raw</code></dt>
 <dd>output the response to a READ BUFFER command in binary to stdout. If used once, output the response to the first READ BUFFER command (i.e. with buffer_id=0). This should be the enclosure configuration. If used twice (or more often), the response to subsequent READ BUFFER commands is output.</dd>
-<dt><code>-u</code>, <code>&#8211;usage</code></dt>
+<dt><code>-u</code>, <code>--usage</code></dt>
 <dd>will issue a <i>Read Usage Statistics</i> (READ BUFFER ID 2) cdb to the device, which returns the information on total usage time and number of power-on cycles of the RAID device.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase the level of verbosity, (i.e. debug output).</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print the version string and then exit.</dd></dl>
 <h2>Notes</h2>
 <p>The implementation is based on the intermediate review document eg as found at </p>
@@ -45,8 +45,8 @@ description: "sg_safte – access SCSI Accessed Fault-Tolerant Enclosure (SAF-TE
 <p> Similar functionality is provided by SPC-4 SCSI Enclosure Services devices (Peripheral device type 0xd), which can be queried with the sg_ses utility.</p>
 <h2>Examples</h2>
 <p>To view the configuration:<br/>
-sg_safte&nbsp;<wbr>/dev/sg1 To view the device slot status:<br/>
-sg_safte &#8211;devstatus&nbsp;<wbr>/dev/sg1 </p>
+sg_safte&nbsp;/dev/sg1 To view the device slot status:<br/>
+sg_safte &#8211;devstatus&nbsp;/dev/sg1 </p>
 <h2>Exit Status</h2>
 <p>The exit status of sg_safte is 0 when it is successful. Otherwise see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p>
 <h2>Authors</h2>

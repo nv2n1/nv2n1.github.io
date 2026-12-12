@@ -23,8 +23,7 @@ description: "Lintian::Processable::Source::Relation – Lintian interface to so
 <dt>binary_relation (PACKAGE, FIELD)</dt>
 <dd>Returns a Lintian::Relation object for the specified FIELD in the binary package PACKAGE in the <i>debian/control</i> file. FIELD should be one of the possible relationship fields of a Debian package or one of the following special values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>all</dt>
 <dd>The concatenation of Pre-Depends, Depends, Recommends, and Suggests.</dd>
 <dt>strong</dt>
@@ -37,12 +36,10 @@ description: "Lintian::Processable::Source::Relation – Lintian interface to so
 <p> Any substvars in <i>debian/control</i> will be represented in the returned relation as packages named after the substvar. </p>
 <p> Needs-Info requirements for using <i>binary_relation</i>: Same as binary_field</dl>
 <dt>saved_binary_relations</dt>
-<dd>
-</dd><dt>relation (FIELD)</dt>
+<dt>relation (FIELD)</dt>
 <dd>Returns a Lintian::Relation object for the given build relationship field FIELD. In addition to the normal build relationship fields, the following special field names are supported:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>build-depends-all</dt>
 <dd>The concatenation of Build-Depends, Build-Depends-Arch and Build-Depends-Indep.</dd>
 <dt>build-conflicts-all</dt>
@@ -51,11 +48,10 @@ description: "Lintian::Processable::Source::Relation – Lintian interface to so
 <dl COMPACT>
 <dd>If FIELD isn&#8217;t present in the package, the returned Lintian::Relation object will be empty (always satisfied and implies nothing).</dd></dl>
 <dt>saved_relation</dt>
-<dd>
-</dd><dt>relation_noarch (FIELD)</dt>
+<dt>relation_noarch (FIELD)</dt>
 <dd>The same as &#8220;relation (FIELD)&#8221;, but ignores architecture restrictions and build profile restrictions in the FIELD field.</dd>
 <dt>saved_relations_noarch</dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p>Originally written by Russ Allbery &lt;rra [at] debian.org&gt; for Lintian. Amended by Felix Lechner &lt;felix.lechner [at] lease-up.com&gt; for Lintian.</p>
 <h2>See Also</h2>

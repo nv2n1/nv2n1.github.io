@@ -31,30 +31,30 @@ description: "arcproxy – ARC Credentials Proxy generation utility"
 <dd> path to VOMS server configuration file, only needed for VOMS client functionality if the path is a directory rather than a file, all of the files under this directory will be searched </dd>
 <dt><code>-S</code></dt>
 <dd> voms&lt;:command&gt;. Specify VOMS server.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>:command is optional, and is used to ask for specific attributes(e.g: roles)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>command option is:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>all &#8212; put all of this DN&#8217;s attributes into AC;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>list &#8212;list all of the DN&#8217;s attribute,will not create AC extension;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/Role=yourRole &#8212; specify the role, if this DN<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>has such a role, the role will be put into AC<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>/voname/groupname/Role=yourRole &#8212; specify the vo,group and role if this DN<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>has such a role, the role will be put into AC </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:command is optional, and is used to ask for specific attributes(e.g: roles)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;command option is:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;all &#8212; put all of this DN&#8217;s attributes into AC;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;list &#8212;list all of the DN&#8217;s attribute,will not create AC extension;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/Role=yourRole &#8212; specify the role, if this DN<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;has such a role, the role will be put into AC<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/voname/groupname/Role=yourRole &#8212; specify the vo,group and role if this DN<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;has such a role, the role will be put into AC </dd>
 <dt><code>-o</code></dt>
 <dd> group&lt;:role&gt;. Specify ordering of attributes.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Example: &#8211;order&nbsp;<wbr>/knowarc.eu/coredev:Developer,/knowarc.eu/testers:Tester<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>or: &#8211;order&nbsp;<wbr>/knowarc.eu/coredev:Developer &#8211;order&nbsp;<wbr>/knowarc.eu/testers:Tester<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Note that it does not make sense to specify the order if you have two or more different VOMS server specified </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Example: &#8211;order&nbsp;/knowarc.eu/coredev:Developer,/knowarc.eu/testers:Tester<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or: &#8211;order&nbsp;/knowarc.eu/coredev:Developer &#8211;order&nbsp;/knowarc.eu/testers:Tester<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Note that it does not make sense to specify the order if you have two or more different VOMS server specified </dd>
 <dt><code>-G</code></dt>
 <dd> use GSI communication protocol for contacting VOMS services </dd>
 <dt><code>-H</code></dt>
 <dd> use HTTP communication protocol for contacting VOMS services that provide RESTful access<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Note for RESTful access,&nbsp;<wbr>&#8216;list&#8217;&nbsp;<wbr>command and multiple VOMS server are not supported </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Note for RESTful access,&nbsp;&#8216;list&#8217;&nbsp;command and multiple VOMS server are not supported </dd>
 <dt><code>-O</code></dt>
 <dd> use GSI proxy (RFC 3820 compliant proxy is default) </dd>
 <dt><code>-I</code></dt>
 <dd> print all information about this proxy.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>In order to show the Identity&nbsp;<wbr>(DN without CN as subfix for proxy)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>of the certificate, the&nbsp;<wbr>&#8216;trusted certdir&#8217;&nbsp;<wbr>is needed. </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;In order to show the Identity&nbsp;(DN without CN as subfix for proxy)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of the certificate, the&nbsp;&#8216;trusted certdir&#8217;&nbsp;is needed. </dd>
 <dt><code>-i</code></dt>
 <dd> print selected information about this proxy. Currently following information items are supported: </dd>
 <p> <code>subject</code> &#8211; subject name of proxy certificate. </p>
@@ -84,25 +84,25 @@ description: "arcproxy – ARC Credentials Proxy generation utility"
 <dd> Username to myproxy server. </dd>
 <dt><code>-N</code></dt>
 <dd> don&#8217;t prompt for a credential passphrase, when retrieve a credential from on MyProxy server.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>The precondition of this choice is the credential is PUT onto&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>the MyProxy server without a passphrase by using -R&nbsp;<wbr>(&#8211;retrievable_by_cert)&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>option when being PUTing onto Myproxy server.&nbsp;<wbr><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>This option is specific for the GET command when contacting Myproxy server. </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The precondition of this choice is the credential is PUT onto&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the MyProxy server without a passphrase by using -R&nbsp;(&#8211;retrievable_by_cert)&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;option when being PUTing onto Myproxy server.&nbsp;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This option is specific for the GET command when contacting Myproxy server. </dd>
 <dt><code>-R</code></dt>
 <dd> Allow specified entity to retrieve credential without passphrase.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>This option is specific for the PUT command when contacting Myproxy server. </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;This option is specific for the PUT command when contacting Myproxy server. </dd>
 <dt><code>-L</code></dt>
 <dd> hostname of myproxy server optionally followed by colon and port number, e.g.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>example.org:7512. If the port number has not<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>been specified, 7512 is used by default. </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;example.org:7512. If the port number has not<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;been specified, 7512 is used by default. </dd>
 <dt><code>-M</code></dt>
 <dd> command to myproxy server. The command can be PUT and GET.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PUT/put &#8212; put a delegated credential to myproxy server;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>GET/get &#8212; get a delegated credential from myproxy server,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>credential&nbsp;<wbr>(certificate and key)&nbsp;<wbr>is not needed in this case;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>myproxy functionality can be used together with VOMS functionality.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>voms and vomses can be used for Get command if VOMS attributes<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>is required to be included in the proxy. </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PUT/put &#8212; put a delegated credential to myproxy server;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;GET/get &#8212; get a delegated credential from myproxy server,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;credential&nbsp;(certificate and key)&nbsp;is not needed in this case;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;myproxy functionality can be used together with VOMS functionality.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;voms and vomses can be used for Get command if VOMS attributes<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;is required to be included in the proxy. </dd>
 <dt><code>-F</code></dt>
 <dd> use NSS credential DB in default Mozilla profiles, including Firefox, Seamonkey and Thunderbird. </dd>
 <dt><code>-c</code></dt>
@@ -160,48 +160,36 @@ description: "arcproxy – ARC Credentials Proxy generation utility"
 <dl>
 <dl>
 <dt>&quot;gin&quot; &quot;kuiken.nikhef.nl&quot; &quot;15050&quot; &quot;/O=dutchgrid/O=hosts/OU=nikhef.nl/CN=kuiken.nikhef.nl&quot; &quot;gin.ggf.org&quot;</dt>
-<dd>
-</dd><dt>&quot;nordugrid.org&quot; &quot;voms.uninett.no&quot; &quot;15015&quot; &quot;/O=Grid/O=NorduGrid/CN=host/voms.ndgf.org&quot; &quot;nordugrid.org&quot;</dt>
-<dd></dd></dl>
+<dt>&quot;nordugrid.org&quot; &quot;voms.uninett.no&quot; &quot;15015&quot; &quot;/O=Grid/O=NorduGrid/CN=host/voms.ndgf.org&quot; &quot;nordugrid.org&quot;</dt>
+</dl>
 </dl>
 <dt><code>~/.voms/vomses</code></dt>
 <dd> Same as <code>/etc/vomses</code> but located in user&#8217;s home area. If exists, has precedence over <code>/etc/vomses</code> </dd>
 <dl>
-<dt>
-</dt><dd> The order of the parsing of vomses location is: </dd>
+<dd> The order of the parsing of vomses location is: </dd>
 <dl>
-<dt>
-</dt><dd> 1. command line options</dd></dl>
+<dd> 1. command line options</dd></dl>
 <dl>
-<dt>
-</dt><dd> 2. client configuration file ~/.arc/client.conf</dd></dl>
+<dd> 2. client configuration file ~/.arc/client.conf</dd></dl>
 <dl>
-<dt>
-</dt><dd> 3. $X509_VOMSES or $X509_VOMS_FILE</dd></dl>
+<dd> 3. $X509_VOMSES or $X509_VOMS_FILE</dd></dl>
 <dl>
-<dt>
-</dt><dd> 4. ~/.arc/vomses</dd></dl>
+<dd> 4. ~/.arc/vomses</dd></dl>
 <dl>
-<dt>
-</dt><dd> 5. ~/.voms/vomses</dd></dl>
+<dd> 5. ~/.voms/vomses</dd></dl>
 <dl>
-<dt>
-</dt><dd> 6. $ARC_LOCATION/etc/vomses (this is for Windows environment)</dd></dl>
+<dd> 6. $ARC_LOCATION/etc/vomses (this is for Windows environment)</dd></dl>
 <dl>
-<dt>
-</dt><dd> 7. $ARC_LOCATION/etc/grid-security/vomses (this is for Windows environment)</dd></dl>
+<dd> 7. $ARC_LOCATION/etc/grid-security/vomses (this is for Windows environment)</dd></dl>
 <dl>
-<dt>
-</dt><dd> 8. $PWD/vomses</dd></dl>
+<dd> 8. $PWD/vomses</dd></dl>
 <dl>
-<dt>
-</dt><dd> 9. /etc/vomses</dd></dl>
+<dd> 9. /etc/vomses</dd></dl>
 <dl>
-<dt>
-</dt><dd> 10. /etc/grid-security/vomses</dd></dl>
+<dd> 10. /etc/grid-security/vomses</dd></dl>
 </dl>
 <dt><code>~/.arc/client.conf</code></dt>
-<dd> Some options can be given default values by specifying them in the ARC client configuration file. By using the <code>&#8211;conffile</code> option a different configuration file can be used than the default. </dd>
+<dd> Some options can be given default values by specifying them in the ARC client configuration file. By using the <code>--conffile</code> option a different configuration file can be used than the default. </dd>
 </dl>
 <h2>AUTHOR</h2>
 <p> ARC software is developed by the NorduGrid Collaboration (<a rel="nofollow" href="http://www.nordugrid.org">http://www.nordugrid.org</a>), please consult the AUTHORS file distributed with ARC. Please report bugs and feature requests to <a rel="nofollow" href="http://bugzilla.nordugrid.org">http://bugzilla.nordugrid.org</a> </p>

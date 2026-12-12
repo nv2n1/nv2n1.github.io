@@ -18,81 +18,66 @@ description: "systemd-delta – Find overridden configuration files"
 <p> The command line argument will be split into a prefix and a suffix. Either is optional. The prefix must be one of the directories containing configuration files (/etc/, /run/, /lib/, &#8230;). If it is given, only overriding files contained in this directory will be shown. Otherwise, all overriding files will be shown. The suffix must be a name of a subdirectory containing configuration files like tmpfiles.d, sysctl.d or systemd/system. If it is given, only configuration files in this subdirectory (across all configuration paths) will be analyzed. Otherwise, all configuration files will be analyzed. If the command line argument is not given at all, all configuration files will be analyzed. See below for some examples.</p>
 <h2>OPTIONS</h2>
 <p> The following options are understood: </p>
-<p> <code>-t</code>, <code>&#8211;type=</code></p>
+<p> <code>-t</code>, <code>--type=</code></p>
 <dl>
-<dt>
-</dt><dd> When listing the differences, only list those that are asked for. The list itself is a comma-separated list of desired difference types. </dd>
+<dd> When listing the differences, only list those that are asked for. The list itself is a comma-separated list of desired difference types. </dd>
 <p> Recognized types are: </p>
 <p> <i>masked</i></p>
 <dl>
-<dt>
-</dt><dd> Show masked files</dd></dl>
+<dd> Show masked files</dd></dl>
 <p> <i>equivalent</i></p>
 <dl>
-<dt>
-</dt><dd> Show overridden files that while overridden, do not differ in content.</dd></dl>
+<dd> Show overridden files that while overridden, do not differ in content.</dd></dl>
 <p> <i>redirected</i></p>
 <dl>
-<dt>
-</dt><dd> Show files that are redirected to another.</dd></dl>
+<dd> Show files that are redirected to another.</dd></dl>
 <p> <i>overridden</i></p>
 <dl>
-<dt>
-</dt><dd> Show overridden, and changed files.</dd></dl>
+<dd> Show overridden, and changed files.</dd></dl>
 <p> <i>extended</i></p>
 <dl>
-<dt>
-</dt><dd> Show *.conf files in drop-in directories for units.</dd></dl>
+<dd> Show *.conf files in drop-in directories for units.</dd></dl>
 <p> <i>unchanged</i></p>
 <dl>
-<dt>
-</dt><dd> Show unmodified files too.</dd></dl>
+<dd> Show unmodified files too.</dd></dl>
 </dl>
-<p> <code>&#8211;diff=</code></p>
+<p> <code>--diff=</code></p>
 <dl>
-<dt>
-</dt><dd> When showing modified files, when a file is overridden show a diff as well. This option takes a boolean argument. If omitted, it defaults to <code>true</code>.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd> When showing modified files, when a file is overridden show a diff as well. This option takes a boolean argument. If omitted, it defaults to <code>true</code>.</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Print a short help text and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> Print a short help text and exit.</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print a short version string and exit.</dd></dl>
-<p> <code>&#8211;no-pager</code></p>
+<dd> Print a short version string and exit.</dd></dl>
+<p> <code>--no-pager</code></p>
 <dl>
-<dt>
-</dt><dd> Do not pipe output into a pager.</dd></dl>
+<dd> Do not pipe output into a pager.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To see all local configuration: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 systemd-delta
 </pre>
 </dd></dl>
 <p> To see all runtime configuration: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 systemd-delta /run
 </pre>
 </dd></dl>
 <p> To see all system unit configuration changes: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 systemd-delta systemd/system
 </pre>
 </dd></dl>
 <p> To see all runtime &quot;drop-in&quot; changes for system units: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 systemd-delta --type=extended /run/systemd/system
 </pre>

@@ -73,30 +73,30 @@ nsiswrapper[options][roots...] nsiswrapper myprogram.exe anotherprog.exe docs / 
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print brief help message and exit.</dd>
-<dt><code>&#8211;man</code></dt>
+<dt><code>--man</code></dt>
 <dd> Print the full manual page for the command and exit.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Print verbose messages while running. If this is not given then we try to operate quietly.</dd>
-<dt><code>&#8211;run</code></dt>
+<dt><code>--run</code></dt>
 <dd> Normally this program just prints out the NSIS installer command script. However if you supply this option, then we run <tt>&quot;makensis&quot;</tt> and attempt to generate an actual Windows installer.</dd>
-<dt><code>&#8211;with-gtk</code></dt>
+<dt><code>--with-gtk</code></dt>
 <dd> GTK programs should normally supply this option. It ensures that the correct files are copied and/or created by the installer for GTK programs to work.</dd>
-<dt><code>&#8211;name Name</code></dt>
+<dt><code>--name Name</code></dt>
 <dd> Set the long name of the installer. </dd>
 <p> If not set, the script tries to invent a suitable name based on the first root file given on the command line. </p>
-<p> See also <code>&#8211;outfile</code>.</p>
-<dt><code>&#8211;outfile myinstaller.exe</code></dt>
+<p> See also <code>--outfile</code>.</p>
+<dt><code>--outfile myinstaller.exe</code></dt>
 <dd> Set the output filename for the installer. </dd>
 <p> If not set, this defaults to <tt>&quot;installer.exe&quot;</tt>. </p>
 <p> This is the same as the <tt>&quot;OutFile&quot;</tt> option to NSIS.</p>
-<dt><code>&#8211;installdir &#8216;C:oo&#8217;</code></dt>
+<dt><code>--installdir &#8216;C:oo&#8217;</code></dt>
 <dd> Set the default Windows installation directory. If not set, this program will choose a suitable default based on the name. </dd>
 <p> In any case, the end user can override this when they run the installer. </p>
 <p> Note that since this string will contain backslashes, you should single-quote it to protect it from the shell. </p>
 <p> This is the same as the <tt>&quot;InstallDir&quot;</tt> option to NSIS.</p>
-<dt><code>&#8211;installdirregkey &#8216;</code><code>HKLM</code><code> SOFTWARE\FOO&#8217;</code></dt>
+<dt><code>--installdirregkey &#8216;</code><code>HKLM</code><code> SOFTWARE\FOO&#8217;</code></dt>
 <dd> Set the name of the registry key used to save the installation directory. This has two purposes: Firstly it is used to automagically remember the installation directory between installs. Secondly your program can use this as one method to find its own installation directory (there are other ways to do this). </dd>
 <p> The default is <tt>&quot;HKLM SOFTWARE\Name&quot;</tt> where <tt>&quot;Name&quot;</tt> is derived from the name of the installer. </p>
 <p> Note that since this string will contain backslashes and spaces, you should single-quote it to protect it from the shell. </p>

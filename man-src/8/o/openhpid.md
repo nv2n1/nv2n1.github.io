@@ -18,25 +18,25 @@ description: "openhpid – HPI instance to which multiple clients can connect."
 <p> The client and the daemon do not have to be on the same hardware architecture. The daemon could be running on a P-series processor and the client running on an x86-series processor. The client library and daemon use a marshaling technique to resolve architecture and structure padding conflicts. The user does not need to concern themselves with architectureal differences between the client and daemon. The one exception to this rule is 64-bit architectures. The client and daemon currently cannot resolve differences between 32-bit and 64-bit architectures.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-c</code>, <code>&#8211;cfg</code>=<i>conf_file</i></dt>
+<dt><code>-c</code>, <code>--cfg</code>=<i>conf_file</i></dt>
 <dd>Sets path/name of the configuration file. This option is required unless the environment variable OPENHPI_CONF has been set to a valid configuration file.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>This option causes the daemon to display verbose messages. This option is optional.</dd>
-<dt><code>-b</code>, <code>&#8211;bind</code>=<i>bind_address</i></dt>
+<dt><code>-b</code>, <code>--bind</code>=<i>bind_address</i></dt>
 <dd>Bind address for the daemon socket. Also bind address can be specified with OPENHPI_DAEMON_BIND_ADDRESS environment variable. No bind address is used by default.</dd>
-<dt><code>-p</code>, <code>&#8211;port</code>=<i>port</i></dt>
+<dt><code>-p</code>, <code>--port</code>=<i>port</i></dt>
 <dd>Overrides the default listening port (4743) of the daemon. The option is optional.</dd>
-<dt><code>-f</code>, <code>&#8211;pidfile</code>=<i>pidfile</i></dt>
+<dt><code>-f</code>, <code>--pidfile</code>=<i>pidfile</i></dt>
 <dd>Overrides the default path/name for the daemon pid file. The option is optional.</dd>
-<dt><code>-s</code>, <code>&#8211;timeout</code>=<i>seconds</i></dt>
+<dt><code>-s</code>, <code>--timeout</code>=<i>seconds</i></dt>
 <dd>Overrides the default socket read timeout of 30 minutes. The option is optional.</dd>
-<dt><code>-t</code>, <code>&#8211;threads</code>=<i>threads</i></dt>
+<dt><code>-t</code>, <code>--threads</code>=<i>threads</i></dt>
 <dd>Sets the maximum number of connection threads. The default is umlimited. The option is optional.</dd>
-<dt><code>-n</code>, <code>&#8211;nondaemon</code></dt>
+<dt><code>-n</code>, <code>--nondaemon</code></dt>
 <dd>Forces the code to run as a foreground process and NOT as a daemon. The default is to run as a daemon. The option is optional.</dd>
-<dt><code>-6</code>, <code>&#8211;ipv6</code></dt>
+<dt><code>-6</code>, <code>--ipv6</code></dt>
 <dd>The daemon will try to bind IPv6 socket.</dd>
-<dt><code>-4</code>, <code>&#8211;ipv4</code></dt>
+<dt><code>-4</code>, <code>--ipv4</code></dt>
 <dd>The daemon will try to bind IPv4 socket (default). IPv6 option takes precedence over IPv6 option.</dd>
 <dt><code>-4 -6</code></dt>
 <dd>The daemon will try to bind IPv4 or IPv6 socket.</dd></dl>

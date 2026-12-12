@@ -10,17 +10,17 @@ description: "nproc – print the number of processing units available"
 
 <p> nproc &#8211; print the number of processing units available </p>
 <h2>SYNOPSIS</h2>
-<p> <code>nproc</code> [<i>,OPTION/</i>]&#8230;</p>
+<p> <code>nproc</code> [<i>OPTION</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Print the number of processing units available to the current process, which may be less than the number of online processors</p>
 <dl>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> print the number of installed processors</dd>
-<dt><code>&#8211;ignore</code>=<i>,N/</i></dt>
+<dt><code>--ignore</code>=<i>N</i></dt>
 <dd> if possible, exclude N processing units</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Giuseppe Scrivano.</p>

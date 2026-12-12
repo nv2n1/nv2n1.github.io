@@ -17,12 +17,11 @@ description: "htsserver – offline browser server : copy websites to a local di
 <dl>
 <dt><code>htsserver /usr/share/httrack/ path $HOME/websites lang 1</code></dt>
 <dd>
-&nbsp;<wbr>then, browse&nbsp;<wbr><a rel="nofollow" href="http://localhost:8080/">http://localhost:8080/</a></dd></dl>
+&nbsp;then, browse&nbsp;<a rel="nofollow" href="http://localhost:8080/">http://localhost:8080/</a></dd></dl>
 <h2>FILES</h2>
 <p> <i>/etc/httrack.conf</i></p>
 <dl>
-<dt>
-</dt><dd> The system wide configuration file.</dd></dl>
+<dd> The system wide configuration file.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt>HOME</dt>

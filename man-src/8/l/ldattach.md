@@ -57,47 +57,47 @@ description: "ldattach – attach a line discipline to a serial line"
 <dl>
 <dd>Driver for GSM 07.10 multiplexing protocol modem (CMUX).</dd></dl>
 <h2>Options</h2>
-<p><code>-1</code>, <code>&#8211;onestopbit</code></p>
+<p><code>-1</code>, <code>--onestopbit</code></p>
 <dl>
 <dd>Set the number of stop bits of the serial line to one.</dd></dl>
-<p> <code>-2</code>, <code>&#8211;twostopbits</code></p>
+<p> <code>-2</code>, <code>--twostopbits</code></p>
 <dl>
 <dd>Set the number of stop bits of the serial line to two.</dd></dl>
-<p> <code>-7</code>, <code>&#8211;sevenbits</code></p>
+<p> <code>-7</code>, <code>--sevenbits</code></p>
 <dl>
 <dd>Set the character size of the serial line to 7 bits.</dd></dl>
-<p> <code>-8</code>, <code>&#8211;eightbits</code></p>
+<p> <code>-8</code>, <code>--eightbits</code></p>
 <dl>
 <dd>Set the character size of the serial line to 8 bits.</dd></dl>
-<p> <code>-d</code>, <code>&#8211;debug</code></p>
+<p> <code>-d</code>, <code>--debug</code></p>
 <dl>
 <dd>Keep <code>ldattach</code> in the foreground so that it can be interrupted or debugged, and to print verbose messages about its progress to standard error output.</dd></dl>
-<p> <code>-e</code>, <code>&#8211;evenparity</code></p>
+<p> <code>-e</code>, <code>--evenparity</code></p>
 <dl>
 <dd>Set the parity of the serial line to even.</dd></dl>
-<p> <code>-i</code>, <code>&#8211;iflag</code> <i>value</i>&#8230;</p>
+<p> <code>-i</code>, <code>--iflag</code> <i>value</i>&#8230;</p>
 <dl>
 <dd>Set the specified bits in the c_iflag word of the serial line. The given <i>value</i> may be a number or a symbolic name. If <i>value</i> is prefixed by a minus sign, the specified bits are cleared instead. Several comma-separated values may be given in order to set and clear multiple bits.</dd></dl>
-<p> <code>-n</code>, <code>&#8211;noparity</code></p>
+<p> <code>-n</code>, <code>--noparity</code></p>
 <dl>
 <dd>Set the parity of the serial line to none.</dd></dl>
-<p> <code>-o</code>, <code>&#8211;oddparity</code></p>
+<p> <code>-o</code>, <code>--oddparity</code></p>
 <dl>
 <dd>Set the parity of the serial line to odd.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;speed</code> <i>value</i></p>
+<p> <code>-s</code>, <code>--speed</code> <i>value</i></p>
 <dl>
 <dd>Set the speed (the baud rate) of the serial line to the specified <i>value</i>.</dd></dl>
-<p> <code>-c</code>, <code>&#8211;intro-command</code> <i>string</i></p>
+<p> <code>-c</code>, <code>--intro-command</code> <i>string</i></p>
 <dl>
 <dd>Define an intro command that is sent through the serial line before the invocation of ldattach. E.g. in conjunction with line discipline GSM0710, the command &#8216;AT+CMUX=0
 &#8217; is commonly suitable to switch the modem into the CMUX mode.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;pause</code> <i>value</i></p>
+<p> <code>-p</code>, <code>--pause</code> <i>value</i></p>
 <dl>
 <dd>Sleep for <i>value</i> seconds before the invocation of ldattach. Default is one second.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
 <dd>Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help text and exit.</dd></dl>
 <h2>Authors</h2>

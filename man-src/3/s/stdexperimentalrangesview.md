@@ -4,6 +4,7 @@ name: "stdexperimentalrangesview"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesview/"
+description: "std::experimental::ranges::View - std::experimental::ranges::View"
 ---
 
 std::experimental::ranges::View - std::experimental::ranges::View

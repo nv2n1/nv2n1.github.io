@@ -4,6 +4,7 @@ name: "rdma_create_ep"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_create_ep/"
+description: "rdma_create_ep - Allocate a communication identifier and optional QP."
 ---
 
 rdma_create_ep - Allocate a communication identifier and optional QP.

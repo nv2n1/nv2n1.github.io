@@ -42,8 +42,7 @@ description: "pbs_sched_cc – pbs C scheduler"
 <dt>clienthost</dt>
 <dd>One or more servers, one per line, may be specified:</dd>
 <dd><code> +.IP restricted Allows connections from non-priviledged ports on the named hosts. Typically only used with Mac OSX:</dd>
-<dd>
-</dd><dd>Two host names are always allowed to connection to pbs_sched, &quot;localhost&quot; and the name returned to pbs_sched by the system call gethostname(). These names need not be specified in the configuration file.</dd></dl>
+<dd>Two host names are always allowed to connection to pbs_sched, &quot;localhost&quot; and the name returned to pbs_sched by the system call gethostname(). These names need not be specified in the configuration file.</dd></dl>
 <p> The configuration file must be &quot;secure&quot;. It must be owned by a user id and group id less than 10 and not be world writable. </p>
 <p> </code></p>
 <h2>Files</h2>

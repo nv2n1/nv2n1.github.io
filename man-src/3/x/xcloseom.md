@@ -10,18 +10,12 @@ description: "XOpenOM, XCloseOM, XSetOMValues, XGetOMValues, XDisplayOfOM, XLoca
 <p>XOpenOM, XCloseOM, XSetOMValues, XGetOMValues, XDisplayOfOM, XLocaleOfOM &#8211; open output methods </p>
 <h2>Syntax</h2>
 <dl COMPACT>
-<dt>
-</dt><dd>XOM XOpenOM(Display *<i>display</i>, XrmDatabase <i>db</i>, char *<i>res_name</i>, char *<i>res_class</i>);</dd>
-<dt>
-</dt><dd>Status XCloseOM(XOM <i>om</i>);</dd>
-<dt>
-</dt><dd>char *XSetOMValues(XOM <i>om</i>);</dd>
-<dt>
-</dt><dd>char *XGetOMValues(XOM <i>om</i>);</dd>
-<dt>
-</dt><dd>Display *XDisplayOfOM(XOM <i>om</i>);</dd>
-<dt>
-</dt><dd>char *XLocaleOfOM(XOM <i>om</i>);</dd></dl>
+<dd>XOM XOpenOM(Display *<i>display</i>, XrmDatabase <i>db</i>, char *<i>res_name</i>, char *<i>res_class</i>);</dd>
+<dd>Status XCloseOM(XOM <i>om</i>);</dd>
+<dd>char *XSetOMValues(XOM <i>om</i>);</dd>
+<dd>char *XGetOMValues(XOM <i>om</i>);</dd>
+<dd>Display *XDisplayOfOM(XOM <i>om</i>);</dd>
+<dd>char *XLocaleOfOM(XOM <i>om</i>);</dd></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>display</i></dt>

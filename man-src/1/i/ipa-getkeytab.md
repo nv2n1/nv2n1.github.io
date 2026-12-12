@@ -10,7 +10,7 @@ description: "ipa-getkeytab – Get a keytab for a Kerberos principal"
 
 <p> ipa-getkeytab &#8211; Get a keytab for a Kerberos principal</p>
 <h2>SYNOPSIS</h2>
-<p> ipa-getkeytab <code>-p</code> <i>principal-name</i> <code>-k</code> <i>keytab-file</i> [ <code>-e</code> <i>encryption-types</i> ] [ <code>-s</code> <i>ipaserver</i> ] [ <code>-q</code> ] [ <code>-D</code>|<code>&#8211;binddn</code> <i>BINDDN</i> ] [ <code>-w|&#8211;bindpw</code> ] [ <code>-P</code>|<code>&#8211;password</code> <i>PASSWORD</i> ] [ <code>&#8211;cacert </code><i>CACERT</i> ] [ <code>-H|&#8211;ldapuri </code><i>URI</i> ] [ <code>-Y|&#8211;mech </code><i>GSSAPI|EXTERNAL</i> ] [ <code>-r</code> ] </p>
+<p> ipa-getkeytab <code>-p</code> <i>principal-name</i> <code>-k</code> <i>keytab-file</i> [ <code>-e</code> <i>encryption-types</i> ] [ <code>-s</code> <i>ipaserver</i> ] [ <code>-q</code> ] [ <code>-D</code>|<code>--binddn</code> <i>BINDDN</i> ] [ <code>-w|--bindpw</code> ] [ <code>-P</code>|<code>--password</code> <i>PASSWORD</i> ] [ <code>--cacert </code><i>CACERT</i> ] [ <code>-H|--ldapuri </code><i>URI</i> ] [ <code>-Y|--mech </code><i>GSSAPI|EXTERNAL</i> ] [ <code>-r</code> ] </p>
 <h2>DESCRIPTION</h2>
 <p> Retrieves a Kerberos <i>keytab</i>. </p>
 <p> Kerberos keytabs are used for services (like sshd) to perform Kerberos authentication. A keytab is a file with one or more secrets (or keys) for a Kerberos principal. </p>
@@ -18,7 +18,7 @@ description: "ipa-getkeytab – Get a keytab for a Kerberos principal"
 <p>ldap/foo.example.com [at] EXAMPLE.COM </p>
 <p> When using ipa-getkeytab the realm name is already provided, so the principal name is just the service name and hostname (ldap/foo.example.com from the example above). </p>
 <p> <code>WARNING:</code> retrieving the keytab resets the secret for the Kerberos principal. This renders all other keytabs for that principal invalid. </p>
-<p> This is used during IPA client enrollment to retrieve a host service principal and store it in /etc/krb5.keytab. It is possible to retrieve the keytab without Kerberos credentials if the host was pre-created with a one-time password. The keytab can be retrieved by binding as the host and authenticating with this one-time password. The <code>-D|&#8211;binddn</code> and <code>-w|&#8211;bindpw</code> options are used for this authentication.</p>
+<p> This is used during IPA client enrollment to retrieve a host service principal and store it in /etc/krb5.keytab. It is possible to retrieve the keytab without Kerberos credentials if the host was pre-created with a one-time password. The keytab can be retrieved by binding as the host and authenticating with this one-time password. The <code>-D|--binddn</code> and <code>-w|--bindpw</code> options are used for this authentication.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-p principal-name</code></dt>
@@ -31,29 +31,29 @@ description: "ipa-getkeytab – Get a keytab for a Kerberos principal"
 <dd> The IPA server to retrieve the keytab from (FQDN). If this option is not provided the server name is read from the IPA configuration file (/etc/ipa/default.conf). Cannot be used together with <code>-H</code>.</dd>
 <dt><code>-q</code></dt>
 <dd> Quiet mode. Only errors are displayed.</dd>
-<dt><code>&#8211;permitted-enctypes</code></dt>
+<dt><code>--permitted-enctypes</code></dt>
 <dd> This options returns a description of the permitted encryption types, like this: Supported encryption types: AES-256 CTS mode with 96-bit SHA-1 HMAC AES-128 CTS mode with 96-bit SHA-1 HMAC Triple DES cbc mode with HMAC/sha1 ArcFour with HMAC/md5 DES cbc mode with CRC-32 DES cbc mode with RSA-MD5 DES cbc mode with RSA-MD4</dd>
-<dt><code>-P, &#8211;password</code></dt>
+<dt><code>-P, --password</code></dt>
 <dd> Use this password for the key instead of one randomly generated.</dd>
-<dt><code>-D, &#8211;binddn</code></dt>
+<dt><code>-D, --binddn</code></dt>
 <dd> The LDAP DN to bind as when retrieving a keytab without Kerberos credentials. Generally used with the <code>-w</code> option.</dd>
-<dt><code>-w, &#8211;bindpw</code></dt>
+<dt><code>-w, --bindpw</code></dt>
 <dd> The LDAP password to use when not binding with Kerberos. <code>-D</code> and <code>-w</code> can not be used together with <code>-Y</code>.</dd>
-<dt><code>&#8211;cacert</code></dt>
+<dt><code>--cacert</code></dt>
 <dd> The path to the IPA CA certificate used to validate LDAPS/STARTTLS connections. Defaults to /etc/ipa/ca.crt</dd>
-<dt><code>-H, &#8211;ldapuri</code></dt>
+<dt><code>-H, --ldapuri</code></dt>
 <dd> LDAP URI. If ldap:// is specified, STARTTLS is initiated by default. Can not be used with <code>-s</code>.</dd>
-<dt><code>-Y, &#8211;mech</code></dt>
+<dt><code>-Y, --mech</code></dt>
 <dd> SASL mechanism to use if <code>-D</code> and <code>-w</code> are not specified. Use either GSSAPI or EXTERNAL.</dd>
 <dt><code>-r</code></dt>
 <dd> Retrieve mode. Retrieve an existing key from the server instead of generating a new one. This is incompatibile with the &#8211;password option, and will work only against a IPA server more recent than version 3.3. The user requesting the keytab must have access to the keys for this operation to succeed.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Add and retrieve a keytab for the NFS service principal on the host foo.example.com and save it in the file /tmp/nfs.keytab and retrieve just the des-cbc-crc key. </p>
-<p>#&nbsp;<wbr>ipa-getkeytab -p nfs/foo.example.com -k&nbsp;<wbr>/tmp/nfs.keytab -e des-cbc-crc </p>
+<p>#&nbsp;ipa-getkeytab -p nfs/foo.example.com -k&nbsp;/tmp/nfs.keytab -e des-cbc-crc </p>
 <p> Add and retrieve a keytab for the ldap service principal on the host foo.example.com and save it in the file /tmp/ldap.keytab. </p>
-<p>#&nbsp;<wbr>ipa-getkeytab -s ipaserver.example.com -p ldap/foo.example.com -k&nbsp;<wbr>/tmp/ldap.keytab </p>
+<p>#&nbsp;ipa-getkeytab -s ipaserver.example.com -p ldap/foo.example.com -k&nbsp;/tmp/ldap.keytab </p>
 <p> Retrieve a keytab using LDAP credentials (this will typically be done by <code><a href="/docs/linux/man/1-ipa-join/">ipa-join</a>(1)</code> when enrolling a client using the <code><a href="/docs/linux/man/1-ipa-client-install/">ipa-client-install</a>(1)</code> command: </p>
-<p>#&nbsp;<wbr>ipa-getkeytab -s ipaserver.example.com -p host/foo.example.com -k&nbsp;<wbr>/etc/krb5.keytab -D fqdn=foo.example.com,cn=computers,cn=accounts,dc=example,dc=com -w password</p>
+<p>#&nbsp;ipa-getkeytab -s ipaserver.example.com -p host/foo.example.com -k&nbsp;/etc/krb5.keytab -D fqdn=foo.example.com,cn=computers,cn=accounts,dc=example,dc=com -w password</p>
 <h2>EXIT STATUS</h2>
 <p> The exit status is 0 on success, nonzero on error. </p>
 <p> 0 Success </p>

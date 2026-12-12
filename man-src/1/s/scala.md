@@ -45,7 +45,7 @@ description: "scala – Run code in the Scala 2 language"
 <p> If an object is specified to run, then that object must be a top-level Scala object with the specified name. The object must define a method <code>main</code> with the following signature:</p>
 <dl>
 <dt><code>def</code> main(args: Array[String]): Unit</dt>
-<dd></dd></dl>
+</dl>
 <p> The method must return a <code>Unit</code> value, and it must accept a <code>String</code> array as a parameter. All arguments specified on the command line will be passed as arguments to the <code>main</code> method. </p>
 <p> If a script file is specified to run, then the file is read and all Scala statements and declarations in the file are processed in order. Any arguments specified will be available via the argsvariable. </p>
 <p> Script files may have an optional header that is ignored if present. There are two ways to format the header: either beginning with #! and ending with !#, or beginning with ::#! and ending with ::!#. </p>
@@ -61,10 +61,8 @@ description: "scala – Run code in the Scala 2 language"
 <dd> Specify JDK/JRE home directory. This directory is used to locate the <code>java</code> command unless <code>JAVACMD</code> variable set.</dd>
 <dt><code>JAVA_OPTS</code></dt>
 <dd> Specify the options to be passed to the <code>java</code> command defined by <code>JAVACMD</code>.</dd>
-<dt>
-</dt><dd> With Java 1.5 (or newer) one may for example configure the memory usage of the JVM as follows: JAVA_OPTS=&quot;-Xmx512M -Xms16M -Xss16M&quot;</dd>
-<dt>
-</dt><dd> With GNU Java one may configure the memory usage of the GIJ as follows: JAVA_OPTS=&quot;&#8211;mx512m &#8211;ms16m&quot;</dd>
+<dd> With Java 1.5 (or newer) one may for example configure the memory usage of the JVM as follows: JAVA_OPTS=&quot;-Xmx512M -Xms16M -Xss16M&quot;</dd>
+<dd> With GNU Java one may configure the memory usage of the GIJ as follows: JAVA_OPTS=&quot;&#8211;mx512m &#8211;ms16m&quot;</dd>
 </dl>
 <h2>EXAMPLES</h2>
 <p> Here are some examples of running Scala code: </p>

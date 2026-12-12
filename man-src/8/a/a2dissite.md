@@ -17,11 +17,11 @@ description: "a2ensite, a2dissite – enable or disable an apache2 site / virtua
 <p> Apache treats the very first virtual host enabled specially as every request not matching any actual directive is being redirected there. Thus it should be called <code>000-default</code> in order to sort before the remaining hosts to be loaded first.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd>Don&#8217;t show informative messages.</dd>
-<dt><code>-m, &#8211;maintmode</code></dt>
+<dt><code>-m, --maintmode</code></dt>
 <dd>Enables the maintainer mode, that is the program invocation is effectuated automatically by a maintainer script. This switch should not be used by end users.</dd>
-<dt><code>-p, &#8211;purge</code></dt>
+<dt><code>-p, --purge</code></dt>
 <dd>When disabling a module, purge all traces of the module in the internal state data base.</dd></dl>
 <h2>Exit Status</h2>
 <p><code>a2ensite</code> and <code>a2dissite</code> exit with status 0 if all <i>site</i>s are processed successfully, 1 if errors occur, 2 if an invalid option was used.</p>

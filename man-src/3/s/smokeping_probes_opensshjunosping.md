@@ -4,6 +4,7 @@ name: "smokeping_probes_opensshjunosping"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_opensshjunosping/"
+description: "Smokeping::probes::OpenSSHJunOSPing - Juniper SSH JunOS Probe for SmokePing"
 ---
 
 Smokeping::probes::OpenSSHJunOSPing - Juniper SSH JunOS Probe for SmokePing 

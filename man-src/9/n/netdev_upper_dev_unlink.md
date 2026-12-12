@@ -4,6 +4,7 @@ name: "netdev_upper_dev_unlink"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netdev_upper_dev_unlink/"
+description: "netdev_upper_dev_unlink - Removes a link to upper device"
 ---
 
 netdev_upper_dev_unlink - Removes a link to upper device
@@ -15,7 +16,7 @@ netdev_upper_dev_unlink - Removes a link to upper device
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
  
 
  <i>upper_dev</i>

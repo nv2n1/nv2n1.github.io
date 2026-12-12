@@ -14,7 +14,7 @@ description: "synaptics – touchpad input driver"
 <code> Driver &#34;synaptics&#34;</code>
 <code> Option &#34;Device&#34; &#34;</code><i>devpath</i><code>&#34;</code>
 <code> Option &#34;Path&#34; &#34;</code><i>path</i><code>&#34;</code>
-&nbsp;<wbr>&nbsp;...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>synaptics</code> is an Xorg input driver for touchpads. Even though touchpads can be handled by the normal evdev or mouse drivers, this driver allows more advanced features of the touchpad to become available. Some benefits would be:</p>
@@ -165,8 +165,7 @@ description: "synaptics – touchpad input driver"
 </table>
 <p> When the touchpad is switched off, button events caused by a physical button press are still interpreted. On a ClickPad, this includes software-emulated middle and right buttons as defined by the SoftButtonAreas setting.</p>
 <dt>Property: &quot;Synaptics Off&quot;</dt>
-<dd>
-</dd><dt><code>Option &#34;LockedDrags&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
+<dt><code>Option &#34;LockedDrags&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
 <dd>If off, a tap-and-drag gesture ends when you release the finger. If on, the gesture is active until you tap a second time, or until LockedDragTimeout expires. Property: &quot;Synaptics Locked Drags&quot;</dd>
 <dt><code>Option &#34;LockedDragTimeout&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
 <dd>This parameter specifies how long it takes (in milliseconds) for the LockedDrags mode to be automatically turned off after the finger is released from the touchpad. Property: &quot;Synaptics Locked Drags Timeout&quot;</dd>
@@ -458,30 +457,18 @@ description: "synaptics – touchpad input driver"
 <p>The following options are no longer part of the driver configuration:</p>
 <dl>
 <dt><code>Option &#34;Repeater&#34; &#34;</code><i>string</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;HistorySize&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;SpecialScrollAreaRight&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;GuestMouseOff&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;SHMConfig&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;FingerPress&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;TrackstickSpeed&#34; &#34;</code><i>float</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;EdgeMotionMinZ&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;EdgeMotionMaxZ&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;EdgeMotionMinSpeed&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;EdgeMotionMaxSpeed&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
-<dd>
-</dd><dt><code>Option &#34;EdgeMotionUseAlways&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>
-</dd><dd></dd></dl>
+<dt><code>Option &#34;HistorySize&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
+<dt><code>Option &#34;SpecialScrollAreaRight&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
+<dt><code>Option &#34;GuestMouseOff&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
+<dt><code>Option &#34;SHMConfig&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
+<dt><code>Option &#34;FingerPress&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
+<dt><code>Option &#34;TrackstickSpeed&#34; &#34;</code><i>float</i><code>&#34;</code></dt>
+<dt><code>Option &#34;EdgeMotionMinZ&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
+<dt><code>Option &#34;EdgeMotionMaxZ&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
+<dt><code>Option &#34;EdgeMotionMinSpeed&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
+<dt><code>Option &#34;EdgeMotionMaxSpeed&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
+<dt><code>Option &#34;EdgeMotionUseAlways&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
+</dl>
 <h2>Authors</h2>
 <p>Peter Osterlund &lt;petero2 [at] telia.com&gt; and many others.</p>
 <h2>See Also</h2>

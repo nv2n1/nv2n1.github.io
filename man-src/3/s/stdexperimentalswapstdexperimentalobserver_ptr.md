@@ -4,6 +4,7 @@ name: "stdexperimentalswapstdexperimentalobserver_ptr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalswapstdexperimentalobserver_ptr/"
+description: "std::experimental::swap(std::experimental::observer_ptr) - std::experimental::swap(std::experimental::observer_ptr)"
 ---
 
 std::experimental::swap(std::experimental::observer_ptr) - std::experimental::swap(std::experimental::observer_ptr)
@@ -29,7 +30,7 @@ Constant
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps the values of two objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps the values of two objects 
 swap <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps the watched objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps the watched objects 
 swap <i>(public member function)</i> 

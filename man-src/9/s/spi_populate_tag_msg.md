@@ -13,8 +13,7 @@ description: "spi_populate_tag_msg – place a tag message in a buffer"
 <h2>Arguments</h2>
 <p><i>msg</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to the area to place the tag</dd></dl>
+<dd>pointer to the area to place the tag</dd></dl>
 <p> <i>cmd</i></p>
 <dl>
 <dd>pointer to the scsi command for the tag</dd></dl>

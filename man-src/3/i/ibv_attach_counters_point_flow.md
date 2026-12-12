@@ -11,8 +11,7 @@ description: "ibv_attach_counters_point_flow – attach individual counter defin
 <p> ibv_attach_counters_point_flow &#8211; attach individual counter definition to a flow object </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 int ibv_attach_counters_point_flow(struct ibv_counters *counters,
@@ -39,8 +38,7 @@ int ibv_attach_counters_point_flow(struct ibv_counters *counters,
 <dd> Existing flow to attach a new counters point on (in static mode it must be NULL).</dd></dl>
 <h3>counter_attach_attr Argument</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 struct ibv_counter_attach_attr {<br/>
     enum ibv_counter_description counter_desc;<br/>
     uint32_t index;<br/>
@@ -49,8 +47,7 @@ struct ibv_counter_attach_attr {<br/>
 </dd></dl>
 <h3>counter_desc Argument</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 enum ibv_counter_description {
     IBV_COUNTER_PACKETS,

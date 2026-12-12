@@ -4,6 +4,7 @@ name: "ncl_mpifnb"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mpifnb/"
+description: "MPIFNB - A simple utility function that finds the index of the first non-blank character in a character string."
 ---
 
 MPIFNB - A simple utility function that finds the index of the first non-blank character in a character string. 

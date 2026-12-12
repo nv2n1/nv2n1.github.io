@@ -4,6 +4,7 @@ name: "phy_probe"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_probe/"
+description: "phy_probe - probe and init a PHY device"
 ---
 
 phy_probe - probe and init a PHY device
@@ -15,7 +16,7 @@ phy_probe - probe and init a PHY device
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device to probe and init</dd></dl>
+<dl><dd>device to probe and init</dd></dl>
 
 <h2>Description</h2>
 

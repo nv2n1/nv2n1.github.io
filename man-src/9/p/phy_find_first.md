@@ -4,6 +4,7 @@ name: "phy_find_first"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_find_first/"
+description: "phy_find_first - finds the first PHY device on the bus"
 ---
 
 phy_find_first - finds the first PHY device on the bus
@@ -15,7 +16,7 @@ phy_find_first - finds the first PHY device on the bus
 <h2>Arguments</h2>
 
 <i>bus</i>
-<dl><dd></dd><dd>the target MII bus</dd></dl>
+<dl><dd>the target MII bus</dd></dl>
 
 <h2>Copyright</h2>
 

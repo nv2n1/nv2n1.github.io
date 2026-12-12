@@ -4,6 +4,7 @@ name: "stdrangesgreater"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrangesgreater/"
+description: "std::ranges::greater - std::ranges::greater"
 ---
 
 std::ranges::greater - std::ranges::greater
@@ -21,7 +22,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if the first argument is greater than the second 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if the first argument is greater than the second 
 operator() <i>(public member function)</i> 
 
  
@@ -52,5 +53,5 @@ Unlike std::greater, std::ranges::greater requires all six comparison operators 
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;function object implementing x &gt; y 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function object implementing x &gt; y 
 greater <i>(class template)</i> 

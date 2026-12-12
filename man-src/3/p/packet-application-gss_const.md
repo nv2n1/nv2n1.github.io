@@ -4,6 +4,7 @@ name: "packet-application-gss_const"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-packet-application-gss_const/"
+description: "packet.application.gss_const - GSS constants module"
 ---
 
 packet.application.gss_const - GSS constants module

@@ -4,6 +4,7 @@ name: "relay_mmap_buf"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-relay_mmap_buf/"
+description: "relay_mmap_buf - mmap channel buffer to process address space"
 ---
 
 relay_mmap_buf - mmap channel buffer to process address space
@@ -15,7 +16,7 @@ relay_mmap_buf - mmap channel buffer to process address space
 <h2>Arguments</h2>
 
 <i>buf</i>
-<dl><dd></dd><dd>relay channel buffer</dd></dl>
+<dl><dd>relay channel buffer</dd></dl>
  
 
  <i>vma</i>

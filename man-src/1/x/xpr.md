@@ -34,8 +34,7 @@ description: "xpr – print an X window dump"
 <dt><code>ps</code></dt>
 <dd> PostScript printer</dd></dl>
 </dl>
-<dt>
-</dt><dd> The default is PostScript. <code>-device lw</code> (LaserWriter) is equivalent to -device ps and is provided only for backwards compatibility.</dd>
+<dd> The default is PostScript. <code>-device lw</code> (LaserWriter) is equivalent to -device ps and is provided only for backwards compatibility.</dd>
 <dt><code>-scale</code> <i>scale</i></dt>
 <dd> Affects the size of the window on the page. The PostScript, LN03, and HP printers are able to translate each bit in a window pixel map into a grid of a specified size. For example each bit might translate into a 3&#215;3 grid. This would be specified by <code>-scale</code> <i>3</i>. By default a window is printed with the largest scale that will fit onto the page for the specified orientation.</dd>
 <dt><code>-height</code> <i>inches</i></dt>
@@ -100,12 +99,10 @@ description: "xpr – print an X window dump"
 <p> Note that a 1024&#215;768 image fits the default printable area when processed at 100 dpi with scale=1, the same image can also be printed using 300 dpi with scale=3 but will require considerably more data be transferred to the printer. </p>
 <p> <i>xpr</i> may be tailored for use with monochrome PCL printers other than the LaserJet. To print on a ThinkJet (HP2225A) <i>xpr</i> could be invoked as: </p>
 <dl>
-<dt>
-</dt><dd> xpr -density 96 -width 6.667 <i>filename</i></dd></dl>
+<dd> xpr -density 96 -width 6.667 <i>filename</i></dd></dl>
 <p> or for black-and-white output to a PaintJet: </p>
 <dl>
-<dt>
-</dt><dd> xpr -density 180 <i>filename</i></dd></dl>
+<dd> xpr -density 180 <i>filename</i></dd></dl>
 <p> The monochrome intensity of a pixel is computed as 0.30*R + 0.59*G + 0.11*B. If a pixel&#8217;s computed intensity is less than the <code>-cutoff</code> level it will print as white. This maps light-on-dark display images to black-on-white hardcopy. The default cutoff intensity is 50% of full brightness. Example: specifying <code>-cutoff 87.5</code> moves the white/black intensity point to 87.5% of full brightness. </p>
 <p> A LaserJet printer must be configured with sufficient memory to handle the image. For a full page at 300 dots per inch approximately 2MB of printer memory is required. </p>
 <p> Color images are produced on the PaintJet at 90 dots per inch. The PaintJet is limited to sixteen colors from its 330 color palette on each horizontal print line. <i>xpr</i> will issue a warning message if more than sixteen colors are encountered on a line. <i>xpr</i> will program the PaintJet for the first sixteen colors encountered on each line and use the nearest matching programmed value for other colors present on the line. </p>

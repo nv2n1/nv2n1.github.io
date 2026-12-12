@@ -12,29 +12,28 @@ description: "pidgin – Instant Messaging client"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt><code>pidgin </code><i>[options]</i></dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> <code>pidgin</code> is a graphical modular messaging client based on libpurple which is capable of connecting to AIM, MSN, Yahoo!, XMPP, ICQ, IRC, SILC, Novell GroupWise, Lotus Sametime, Zephyr, Gadu-Gadu, and QQ all at once. It has many common features found in other clients, as well as many unique features. Pidgin is not endorsed by or affiliated with America Online, ICQ, Microsoft, or Yahoo. </p>
 <p> Pidgin can be extended by plugins written in multiple programming languages and controlled through DBus or <code>purple-remote</code>. </p>
 <h2>OPTIONS</h2>
 <p> The following options are provided by Pidgin using the standard GNU command line syntax:</p>
 <dl>
-<dt><code>-c, &#8211;config=</code><i>DIR</i></dt>
+<dt><code>-c, --config=</code><i>DIR</i></dt>
 <dd> Use <i>DIR</i> as the directory for config files instead of <i>~/.purple</i>.</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> Print debugging messages to stdout. These are the same debugging messages that are displayed in the <code>Debug Window</code>.</dd>
-<dt><code>-f, &#8211;force-online</code></dt>
+<dt><code>-f, --force-online</code></dt>
 <dd> Try to be online even if the network is reported (by Windows, or NetworkManager on Linux) to be unavailable.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print a summary of command line options and exit.</dd>
-<dt><code>-m, &#8211;multiple</code></dt>
+<dt><code>-m, --multiple</code></dt>
 <dd> Allow multiple instances of Pidgin to run.</dd>
-<dt><code>-n, &#8211;nologin</code></dt>
+<dt><code>-n, --nologin</code></dt>
 <dd> Don&#8217;t automatically login when Pidgin starts. Sets the global status to <code>Offline</code>.</dd>
-<dt><code>-l, &#8211;login[=</code><i>NAME</i>,<i>NAME</i>,&#8230;]</dt>
+<dt><code>-l, --login[=</code><i>NAME</i>,<i>NAME</i>,&#8230;]</dt>
 <dd> Enable the comma-separated list of accounts provided, disabling all other accounts. If the user does not specify such a comma-separated list, the first account in accounts.xml will be enabled.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Print the current version and exit. </dd>
 </dl>
 <h2>TERMS</h2>
@@ -223,18 +222,18 @@ description: "pidgin – Instant Messaging client"
 <h2>D-Bus</h2>
 <p> Pidgin allows for interaction via D-Bus. Currently very little documentation about this interaction exists. </p>
 <h2>FILES</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr><i>/usr/bin/pidgin</i>: Pidgin&#8217;s location. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><i>~/.purple/blist.xml</i>: the buddy list. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><i>~/.purple/accounts.xml</i>: information about the user&#8217;s accounts. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><i>~/.purple/pounces.xml</i>: stores the user&#8217;s buddy pounces. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><i>~/.purple/prefs.xml</i>: Pidgin&#8217;s configuration file. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><i>~/.purple/status.xml</i>: stores the user&#8217;s away messages. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><i>~/.purple/logs/PROTOCOL/ACCOUNT/BUDDYNAME/DATE.{html,txt}</i>: conversation logs. </p>
+<p>&nbsp;&nbsp;<i>/usr/bin/pidgin</i>: Pidgin&#8217;s location. </p>
+<p>&nbsp;&nbsp;<i>~/.purple/blist.xml</i>: the buddy list. </p>
+<p>&nbsp;&nbsp;<i>~/.purple/accounts.xml</i>: information about the user&#8217;s accounts. </p>
+<p>&nbsp;&nbsp;<i>~/.purple/pounces.xml</i>: stores the user&#8217;s buddy pounces. </p>
+<p>&nbsp;&nbsp;<i>~/.purple/prefs.xml</i>: Pidgin&#8217;s configuration file. </p>
+<p>&nbsp;&nbsp;<i>~/.purple/status.xml</i>: stores the user&#8217;s away messages. </p>
+<p>&nbsp;&nbsp;<i>~/.purple/logs/PROTOCOL/ACCOUNT/BUDDYNAME/DATE.{html,txt}</i>: conversation logs. </p>
 <h2>DIRECTORIES</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr><i>/usr/lib/pidgin/</i>: Pidgin&#8217;s plugins directory. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><i>/usr/lib/purple-2/</i>: libpurple&#8217;s plugins directory. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><i>~/.purple</i>: users&#8217;&nbsp;<wbr>local settings </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><i>~/.purple/plugins/</i>: users&#8217;&nbsp;<wbr>local plugins </p>
+<p>&nbsp;&nbsp;<i>/usr/lib/pidgin/</i>: Pidgin&#8217;s plugins directory. </p>
+<p>&nbsp;&nbsp;<i>/usr/lib/purple-2/</i>: libpurple&#8217;s plugins directory. </p>
+<p>&nbsp;&nbsp;<i>~/.purple</i>: users&#8217;&nbsp;local settings </p>
+<p>&nbsp;&nbsp;<i>~/.purple/plugins/</i>: users&#8217;&nbsp;local plugins </p>
 <h2>BUGS</h2>
 <p> The bug tracker can be reached by visiting <i><a rel="nofollow" href="http://developer.pidgin.im/query">http://developer.pidgin.im/query</a></i> </p>
 <p> Before sending a bug report, please verify that you have the latest version of Pidgin. Many bugs (major and minor) are fixed at each release, and if yours is out of date, the problem may already have been solved. </p>
@@ -252,56 +251,56 @@ description: "pidgin – Instant Messaging client"
 <p> You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02111-1301 USA </p>
 <h2>AUTHORS</h2>
 <p> Pidgin&#8217;s active developers are: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Daniel&nbsp;<wbr>&#8216;datallah&#8217;&nbsp;<wbr>Atallah&nbsp;<wbr>(developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Paul&nbsp;<wbr>&#8216;darkrain42&#8217;&nbsp;<wbr>Aurich&nbsp;<wbr>(developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>John&nbsp;<wbr>&#8216;rekkanoryo&#8217;&nbsp;<wbr>Bailey&nbsp;<wbr>(developer and bugmaster) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Ethan&nbsp;<wbr>&#8216;Paco-Paco&#8217;&nbsp;<wbr>Blanton&nbsp;<wbr>(developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Thomas Butter&nbsp;<wbr>(developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Ka-Hing Cheung&nbsp;<wbr>(developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Sadrul Habib Chowdhury&nbsp;<wbr>(developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Mark&nbsp;<wbr>&#8216;KingAnt&#8217;&nbsp;<wbr>Doliner&nbsp;<wbr>(developer)&nbsp;<wbr>&lt;<i>thekingant [at] users.sourceforge.net</i>&gt; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Sean Egan&nbsp;<wbr>(developer)&nbsp;<wbr>&lt;<i>seanegan [at] gmail.com</i>&gt; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Casey Harkins&nbsp;<wbr>(developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Ivan Komarov </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Gary&nbsp;<wbr>&#8216;grim&#8217;&nbsp;<wbr>Kramlich&nbsp;<wbr>(developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Richard&nbsp;<wbr>&#8216;rlaager&#8217;&nbsp;<wbr>Laager&nbsp;<wbr>(developer)&nbsp;<wbr>&lt;<i>rlaager [at] pidgin.im</i>&gt; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Sulabh&nbsp;<wbr>&#8216;sulabh_m&#8217;&nbsp;<wbr>Mahajan&nbsp;<wbr>(developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Richard&nbsp;<wbr>&#8216;wabz&#8217;&nbsp;<wbr>Nelson&nbsp;<wbr>(developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Christopher&nbsp;<wbr>&#8216;siege&#8217;&nbsp;<wbr>O&#8217;Brien&nbsp;<wbr>(developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Bartosz Oler&nbsp;<wbr>(developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Etan&nbsp;<wbr>&#8216;deryni&#8217;&nbsp;<wbr>Reisner&nbsp;<wbr>(developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Tim&nbsp;<wbr>&#8216;marv&#8217;&nbsp;<wbr>Ringenbach&nbsp;<wbr>(developer)&nbsp;<wbr>&lt;<i>marv_sf [at] users.sf.net</i>&gt; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Michael&nbsp;<wbr>&#8216;Maiku&#8217;&nbsp;<wbr>Ruprecht&nbsp;<wbr>(developer, voice and video) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Elliott&nbsp;<wbr>&#8216;QuLogic&#8217;&nbsp;<wbr>Sales de Andrade&nbsp;<wbr>(developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Luke&nbsp;<wbr>&#8216;LSchiere&#8217;&nbsp;<wbr>Schierer&nbsp;<wbr>(support) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Megan&nbsp;<wbr>&#8216;Cae&#8217;&nbsp;<wbr>Schneider&nbsp;<wbr>(support/QA) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Evan Schoenberg&nbsp;<wbr>(developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Kevin&nbsp;<wbr>&#8216;SimGuy&#8217;&nbsp;<wbr>Stange&nbsp;<wbr>(developer and webmaster) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Will&nbsp;<wbr>&#8216;resiak&#8217;&nbsp;<wbr>Thompson&nbsp;<wbr>(developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Stu&nbsp;<wbr>&#8216;nosnilmot&#8217;&nbsp;<wbr>Tomlinson&nbsp;<wbr>(developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Nathan&nbsp;<wbr>&#8216;faceprint&#8217;&nbsp;<wbr>Walp&nbsp;<wbr>(developer) </p>
+<p>&nbsp;&nbsp;Daniel&nbsp;&#8216;datallah&#8217;&nbsp;Atallah&nbsp;(developer) </p>
+<p>&nbsp;&nbsp;Paul&nbsp;&#8216;darkrain42&#8217;&nbsp;Aurich&nbsp;(developer) </p>
+<p>&nbsp;&nbsp;John&nbsp;&#8216;rekkanoryo&#8217;&nbsp;Bailey&nbsp;(developer and bugmaster) </p>
+<p>&nbsp;&nbsp;Ethan&nbsp;&#8216;Paco-Paco&#8217;&nbsp;Blanton&nbsp;(developer) </p>
+<p>&nbsp;&nbsp;Thomas Butter&nbsp;(developer) </p>
+<p>&nbsp;&nbsp;Ka-Hing Cheung&nbsp;(developer) </p>
+<p>&nbsp;&nbsp;Sadrul Habib Chowdhury&nbsp;(developer) </p>
+<p>&nbsp;&nbsp;Mark&nbsp;&#8216;KingAnt&#8217;&nbsp;Doliner&nbsp;(developer)&nbsp;&lt;<i>thekingant [at] users.sourceforge.net</i>&gt; </p>
+<p>&nbsp;&nbsp;Sean Egan&nbsp;(developer)&nbsp;&lt;<i>seanegan [at] gmail.com</i>&gt; </p>
+<p>&nbsp;&nbsp;Casey Harkins&nbsp;(developer) </p>
+<p>&nbsp;&nbsp;Ivan Komarov </p>
+<p>&nbsp;&nbsp;Gary&nbsp;&#8216;grim&#8217;&nbsp;Kramlich&nbsp;(developer) </p>
+<p>&nbsp;&nbsp;Richard&nbsp;&#8216;rlaager&#8217;&nbsp;Laager&nbsp;(developer)&nbsp;&lt;<i>rlaager [at] pidgin.im</i>&gt; </p>
+<p>&nbsp;&nbsp;Sulabh&nbsp;&#8216;sulabh_m&#8217;&nbsp;Mahajan&nbsp;(developer) </p>
+<p>&nbsp;&nbsp;Richard&nbsp;&#8216;wabz&#8217;&nbsp;Nelson&nbsp;(developer) </p>
+<p>&nbsp;&nbsp;Christopher&nbsp;&#8216;siege&#8217;&nbsp;O&#8217;Brien&nbsp;(developer) </p>
+<p>&nbsp;&nbsp;Bartosz Oler&nbsp;(developer) </p>
+<p>&nbsp;&nbsp;Etan&nbsp;&#8216;deryni&#8217;&nbsp;Reisner&nbsp;(developer) </p>
+<p>&nbsp;&nbsp;Tim&nbsp;&#8216;marv&#8217;&nbsp;Ringenbach&nbsp;(developer)&nbsp;&lt;<i>marv_sf [at] users.sf.net</i>&gt; </p>
+<p>&nbsp;&nbsp;Michael&nbsp;&#8216;Maiku&#8217;&nbsp;Ruprecht&nbsp;(developer, voice and video) </p>
+<p>&nbsp;&nbsp;Elliott&nbsp;&#8216;QuLogic&#8217;&nbsp;Sales de Andrade&nbsp;(developer) </p>
+<p>&nbsp;&nbsp;Luke&nbsp;&#8216;LSchiere&#8217;&nbsp;Schierer&nbsp;(support) </p>
+<p>&nbsp;&nbsp;Megan&nbsp;&#8216;Cae&#8217;&nbsp;Schneider&nbsp;(support/QA) </p>
+<p>&nbsp;&nbsp;Evan Schoenberg&nbsp;(developer) </p>
+<p>&nbsp;&nbsp;Kevin&nbsp;&#8216;SimGuy&#8217;&nbsp;Stange&nbsp;(developer and webmaster) </p>
+<p>&nbsp;&nbsp;Will&nbsp;&#8216;resiak&#8217;&nbsp;Thompson&nbsp;(developer) </p>
+<p>&nbsp;&nbsp;Stu&nbsp;&#8216;nosnilmot&#8217;&nbsp;Tomlinson&nbsp;(developer) </p>
+<p>&nbsp;&nbsp;Nathan&nbsp;&#8216;faceprint&#8217;&nbsp;Walp&nbsp;(developer) </p>
 <p> Our crazy patch writers include: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Marcus&nbsp;<wbr>&#8216;malu&#8217;&nbsp;<wbr>Lundblad </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Dennis&nbsp;<wbr>&#8216;EvilDennisR&#8217;&nbsp;<wbr>Ristuccia </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Peter&nbsp;<wbr>&#8216;fmoo&#8217;&nbsp;<wbr>Ruibal </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Gabriel&nbsp;<wbr>&#8216;Nix&#8217;&nbsp;<wbr>Schulhof </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Jorge&nbsp;<wbr>&#8216;Masca&#8217;&nbsp;<wbr>Villaseñor </p>
+<p>&nbsp;&nbsp;Marcus&nbsp;&#8216;malu&#8217;&nbsp;Lundblad </p>
+<p>&nbsp;&nbsp;Dennis&nbsp;&#8216;EvilDennisR&#8217;&nbsp;Ristuccia </p>
+<p>&nbsp;&nbsp;Peter&nbsp;&#8216;fmoo&#8217;&nbsp;Ruibal </p>
+<p>&nbsp;&nbsp;Gabriel&nbsp;&#8216;Nix&#8217;&nbsp;Schulhof </p>
+<p>&nbsp;&nbsp;Jorge&nbsp;&#8216;Masca&#8217;&nbsp;Villaseñor </p>
 <p> Our artists are: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Hylke Bons&nbsp;<wbr>&lt;<i>h.bons [at] student.rug.nl</i>&gt; </p>
+<p>&nbsp;&nbsp;Hylke Bons&nbsp;&lt;<i>h.bons [at] student.rug.nl</i>&gt; </p>
 <p> Our retired developers are: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Herman Bloggs&nbsp;<wbr>(win32 port)&nbsp;<wbr>&lt;<i>herman [at] bluedigits.com</i>&gt; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Jim Duchek&nbsp;<wbr>&lt;<i>jim [at] linuxpimps.com</i>&gt;&nbsp;<wbr>(maintainer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Rob Flynn&nbsp;<wbr>&lt;<i>gaim [at] robflynn.com</i>&gt;&nbsp;<wbr>(maintainer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Adam Fritzler&nbsp;<wbr>(libfaim maintainer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Christian&nbsp;<wbr>&#8216;ChipX86&#8217;&nbsp;<wbr>Hammond&nbsp;<wbr>(developer&nbsp;<wbr>&amp;&nbsp;<wbr>webmaster)&nbsp;<wbr>&lt;<i>chipx86 [at] chipx86.com</i>&gt; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Syd Logan&nbsp;<wbr>(hacker and designated driver&nbsp;<wbr>[lazy bum]) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Jim Seymour&nbsp;<wbr>(XMPP developer) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Mark Spencer&nbsp;<wbr>(original author)&nbsp;<wbr>&lt;<i>markster [at] marko.net</i>&gt; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Eric Warmenhoven&nbsp;<wbr>(former lead developer)&nbsp;<wbr>&lt;<i>eric [at] warmenhoven.org</i>&gt; </p>
+<p>&nbsp;&nbsp;Herman Bloggs&nbsp;(win32 port)&nbsp;&lt;<i>herman [at] bluedigits.com</i>&gt; </p>
+<p>&nbsp;&nbsp;Jim Duchek&nbsp;&lt;<i>jim [at] linuxpimps.com</i>&gt;&nbsp;(maintainer) </p>
+<p>&nbsp;&nbsp;Rob Flynn&nbsp;&lt;<i>gaim [at] robflynn.com</i>&gt;&nbsp;(maintainer) </p>
+<p>&nbsp;&nbsp;Adam Fritzler&nbsp;(libfaim maintainer) </p>
+<p>&nbsp;&nbsp;Christian&nbsp;&#8216;ChipX86&#8217;&nbsp;Hammond&nbsp;(developer&nbsp;&amp;&nbsp;webmaster)&nbsp;&lt;<i>chipx86 [at] chipx86.com</i>&gt; </p>
+<p>&nbsp;&nbsp;Syd Logan&nbsp;(hacker and designated driver&nbsp;[lazy bum]) </p>
+<p>&nbsp;&nbsp;Jim Seymour&nbsp;(XMPP developer) </p>
+<p>&nbsp;&nbsp;Mark Spencer&nbsp;(original author)&nbsp;&lt;<i>markster [at] marko.net</i>&gt; </p>
+<p>&nbsp;&nbsp;Eric Warmenhoven&nbsp;(former lead developer)&nbsp;&lt;<i>eric [at] warmenhoven.org</i>&gt; </p>
 <p> Our retired crazy patch writers include: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Felipe&nbsp;<wbr>&#8216;shx&#8217;&nbsp;<wbr>Contreras </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Decklin Foster </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Peter&nbsp;<wbr>&#8216;Bleeter&#8217;&nbsp;<wbr>Lawler </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Robert&nbsp;<wbr>&#8216;Robot101&#8217;&nbsp;<wbr>McQueen </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Benjamin Miller </p>
+<p>&nbsp;&nbsp;Felipe&nbsp;&#8216;shx&#8217;&nbsp;Contreras </p>
+<p>&nbsp;&nbsp;Decklin Foster </p>
+<p>&nbsp;&nbsp;Peter&nbsp;&#8216;Bleeter&#8217;&nbsp;Lawler </p>
+<p>&nbsp;&nbsp;Robert&nbsp;&#8216;Robot101&#8217;&nbsp;McQueen </p>
+<p>&nbsp;&nbsp;Benjamin Miller </p>
 <p> This manpage was originally written by Dennis Ristuccia &lt;<i>dennis [at] dennisr.net</i>&gt;. It has been updated and largely rewritten by Sean Egan &lt;<i>seanegan [at] gmail.com</i>&gt;, Ben Tegarden &lt;<i>tegarden [at] uclink.berkeley.edu</i>&gt;, and John Bailey &lt;<i>rekkanoryo [at] pidgin.im</i>&gt;. </p>

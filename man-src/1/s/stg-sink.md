@@ -20,15 +20,12 @@ stg sink[-t&lt;target patch&gt;][-n][--][&lt;patches&gt;]
 <h2>OPTIONS</h2>
 <p> -n, &#8211;nopush</p>
 <dl>
-<dt>
-</dt><dd> Do not push back on the stack the formerly-applied patches. Only the patches to sink are pushed.</dd></dl>
+<dd> Do not push back on the stack the formerly-applied patches. Only the patches to sink are pushed.</dd></dl>
 <p> -t TARGET, &#8211;to TARGET</p>
 <dl>
-<dt>
-</dt><dd> Specify a target patch to place the patches below, instead of sinking them to the bottom of the stack.</dd></dl>
+<dd> Specify a target patch to place the patches below, instead of sinking them to the bottom of the stack.</dd></dl>
 <p> -k, &#8211;keep</p>
 <dl>
-<dt>
-</dt><dd> Keep the local changes.</dd></dl>
+<dd> Keep the local changes.</dd></dl>
 <h2>STGIT</h2>
 <p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>

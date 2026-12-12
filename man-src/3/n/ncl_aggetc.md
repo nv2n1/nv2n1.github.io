@@ -4,6 +4,7 @@ name: "ncl_aggetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_aggetc/"
+description: "AGGETC - Allows a user program to retrieve (in effect) the character-string values of certain single parameters."
 ---
 
 AGGETC - Allows a user program to retrieve (in effect) the character-string values of certain single parameters. 

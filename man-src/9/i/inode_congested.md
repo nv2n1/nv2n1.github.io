@@ -4,6 +4,7 @@ name: "inode_congested"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-inode_congested/"
+description: "inode_congested - test whether an inode is congested"
 ---
 
 inode_congested - test whether an inode is congested
@@ -15,7 +16,7 @@ inode_congested - test whether an inode is congested
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>inode to test for congestion (may be NULL)</dd></dl>
+<dl><dd>inode to test for congestion (may be NULL)</dd></dl>
  
 
  <i>cong_bits</i>

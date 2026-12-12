@@ -4,6 +4,7 @@ name: "stdgmtime"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdgmtime/"
+description: "std::gmtime - std::gmtime"
 ---
 
 std::gmtime - std::gmtime
@@ -42,10 +43,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;UTC: Wed Dec 28 11:44:28 2011 GMT 
-&nbsp;<wbr>&nbsp;local: Wed Dec 28 06:44:28 2011 EST
+&nbsp;&nbsp;UTC: Wed Dec 28 11:44:28 2011 GMT 
+&nbsp;&nbsp;local: Wed Dec 28 06:44:28 2011 EST
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts time since epoch to calendar time expressed as local time 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts time since epoch to calendar time expressed as local time 
 localtime <i>(function)</i> 

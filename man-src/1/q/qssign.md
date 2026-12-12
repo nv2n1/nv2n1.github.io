@@ -5,6 +5,7 @@ name: "qssign"
 section: "1"
 letter: "q"
 url: "/docs/linux/man/1-qssign/"
+description: "qssign - an utility to sign and verify the integrity of log data."
 ---
 
 qssign - an utility to sign and verify the integrity of log data. 
@@ -34,14 +35,14 @@ qssign - an utility to sign and verify the integrity of log data.
  Sign: 
 
  
-&nbsp;<wbr>TransferLog&nbsp;<wbr>&quot;|/bin/qssign -s password -e |/bin/qsrotate -o&nbsp;<wbr>/var/log/apache/access_log&quot; 
+&nbsp;TransferLog&nbsp;&quot;|/bin/qssign -s password -e |/bin/qsrotate -o&nbsp;/var/log/apache/access_log&quot; 
 
  
 
  Verify: 
 
  
-&nbsp;<wbr>cat access_log | qssign -s password -v 
+&nbsp;cat access_log | qssign -s password -v 
 
 <h2>SEE ALSO</h2>
 

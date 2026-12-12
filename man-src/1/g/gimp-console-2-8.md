@@ -19,58 +19,58 @@ description: "gimp – an image manipulation and paint program."
 <h2>Options</h2>
 <p>GIMP accepts the following options:</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show GIMP command-line options.</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd>Show all command-line options.</dd>
-<dt><code>&#8211;help-gtk</code></dt>
+<dt><code>--help-gtk</code></dt>
 <dd>Show GTK+ command-line options.</dd>
-<dt><code>&#8211;help-gegl</code></dt>
+<dt><code>--help-gegl</code></dt>
 <dd>Show GEGL command-line options.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd>Output version information and exit. When combined with the &#8211;verbose option, version information about libraries used by GIMP is shown as well.</dd>
-<dt><code>&#8211;license</code></dt>
+<dt><code>--license</code></dt>
 <dd>Output license information and exit.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>Be verbose and create information on standard output.</dd>
-<dt><code>-n, &#8211;new-instance</code></dt>
+<dt><code>-n, --new-instance</code></dt>
 <dd>Do not attempt to reuse an already running GIMP instance. Always start a new one.</dd>
-<dt><code>-a, &#8211;as-new</code></dt>
+<dt><code>-a, --as-new</code></dt>
 <dd>Open filenames passed on the command-line as new images, don&#8217;t set the filename on them.</dd>
-<dt><code>-i, &#8211;no-interface</code></dt>
+<dt><code>-i, --no-interface</code></dt>
 <dd>Run without a user interface.</dd>
-<dt><code>-d, &#8211;no-data</code></dt>
+<dt><code>-d, --no-data</code></dt>
 <dd>Do not load patterns, gradients, palettes, or brushes. Often useful in non-interactive situations where startup time is to be minimized.</dd>
-<dt><code>-f, &#8211;no-fonts</code></dt>
+<dt><code>-f, --no-fonts</code></dt>
 <dd>Do not load any fonts. No text functionality will be available if this option is used.</dd>
-<dt><code>&#8211;display </code><i>display</i></dt>
+<dt><code>--display </code><i>display</i></dt>
 <dd>Use the designated X display.</dd>
-<dt><code>-s, &#8211;no-splash</code></dt>
+<dt><code>-s, --no-splash</code></dt>
 <dd>Do not show the splash screen.</dd>
-<dt><code>&#8211;no-shm</code></dt>
+<dt><code>--no-shm</code></dt>
 <dd>Do not use shared memory between GIMP and its plug-ins. Instead of using shared memory, GIMP will send the data via pipe. This will result in slower performance than using shared memory.</dd>
-<dt><code>&#8211;no-cpu-accel</code></dt>
+<dt><code>--no-cpu-accel</code></dt>
 <dd>Do not use CPU accelerations such as MMX or SSE even if GIMP detects that your CPU provides this functionality.</dd>
-<dt><code>&#8211;session </code><i>&lt;name&gt;</i></dt>
+<dt><code>--session </code><i>&lt;name&gt;</i></dt>
 <dd>Use a different sessionrc for this GIMP session. The given session name is appended to the default sessionrc filename.</dd>
-<dt><code>-g, &#8211;gimprc </code><i>&lt;gimprc&gt;</i></dt>
+<dt><code>-g, --gimprc </code><i>&lt;gimprc&gt;</i></dt>
 <dd>Use an alternative gimprc instead of the default one. Useful in cases where plug-in paths or machine specs may be different.</dd>
-<dt><code>&#8211;system-gimprc </code><i>&lt;gimprc&gt;</i></dt>
+<dt><code>--system-gimprc </code><i>&lt;gimprc&gt;</i></dt>
 <dd>Use an alternate system gimprc file.</dd>
-<dt><code>&#8211;dump-gimprc</code></dt>
+<dt><code>--dump-gimprc</code></dt>
 <dd>Output a gimprc file with default settings.</dd>
-<dt><code>&#8211;debug-handlers</code></dt>
+<dt><code>--debug-handlers</code></dt>
 <dd>Enable debugging signal handlers.</dd>
-<dt><code>-c, &#8211;console-messages</code></dt>
+<dt><code>-c, --console-messages</code></dt>
 <dd>Do not popup dialog boxes on errors or warnings. Print the messages on the console instead.</dd>
-<dt><code>&#8211;stack-trace-mode </code><i>{never|query|always}</i></dt>
+<dt><code>--stack-trace-mode </code><i>{never|query|always}</i></dt>
 <dd>If a stack-trace should be generated in case of fatal signals.</dd>
-<dt><code>&#8211;pdb-compat-mode </code><i>{off|on|warn}</i></dt>
+<dt><code>--pdb-compat-mode </code><i>{off|on|warn}</i></dt>
 <dd>If the PDB should provide aliases for deprecated functions.</dd>
-<dt><code>&#8211;batch-interpreter </code><i>&lt;procedure&gt;</i></dt>
+<dt><code>--batch-interpreter </code><i>&lt;procedure&gt;</i></dt>
 <dd>Specifies the procedure to use to process batch events. The default is to let Script-Fu evaluate the commands.</dd>
-<dt><code>-b, &#8211;batch </code><i>&lt;command&gt;</i></dt>
-<dd>Execute <i>&lt;command&gt;</i> non-interactively. This option may appear multiple times. The <i>&lt;command&gt;</i> is passed to the batch interpreter. When <i>&lt;command&gt;</i> is <code>&#8211;</code> the commands are read from standard input. </dd>
+<dt><code>-b, --batch </code><i>&lt;command&gt;</i></dt>
+<dd>Execute <i>&lt;command&gt;</i> non-interactively. This option may appear multiple times. The <i>&lt;command&gt;</i> is passed to the batch interpreter. When <i>&lt;command&gt;</i> is <code>--</code> the commands are read from standard input. </dd>
 </dl>
 <h2>Environment</h2>
 <p>GIMP respects a number of environment variables. </p>

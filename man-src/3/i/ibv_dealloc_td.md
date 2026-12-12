@@ -30,7 +30,5 @@ int ibv_dealloc_td(struct ibv_td *td);
 <h2>AUTHORS</h2>
 <dl>
 <dt>Alex Rosenbaum &lt;alexr [at] mellanox.com&gt;</dt>
-<dd>
-</dd><dt>Yishai Hadas &lt;yishaih [at] mellanox.com&gt;</dt>
-<dd>
-</dd></dl>
+<dt>Yishai Hadas &lt;yishaih [at] mellanox.com&gt;</dt>
+</dl>

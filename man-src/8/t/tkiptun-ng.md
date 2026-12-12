@@ -17,8 +17,7 @@ description: "tkiptun-ng – inject a few frames into a WPA TKIP network with Qo
 <dt><i>-H, &#8211;help</i></dt>
 <dd>Shows the help screen.</dd>
 <dt><code>Filter options:</code></dt>
-<dd>
-</dd><dt><i>-d &lt;dmac&gt;</i></dt>
+<dt><i>-d &lt;dmac&gt;</i></dt>
 <dd>MAC address of destination.</dd>
 <dt><i>-s &lt;smac&gt;</i></dt>
 <dd>MAC address of source.</dd>
@@ -34,8 +33,7 @@ description: "tkiptun-ng – inject a few frames into a WPA TKIP network with Qo
 <dd>Disable AP Detection.</dd></dl>
 <dl>
 <dt><code>Replay options:</code></dt>
-<dd>
-</dd><dt><i>-x &lt;nbpps&gt;</i></dt>
+<dt><i>-x &lt;nbpps&gt;</i></dt>
 <dd>Number of packets per second.</dd>
 <dt><i>-p &lt;fctrl&gt;</i></dt>
 <dd>Set frame control word (hex).</dd>
@@ -51,8 +49,7 @@ description: "tkiptun-ng – inject a few frames into a WPA TKIP network with Qo
 <dd>Set target SSID.</dd></dl>
 <dl>
 <dt><code>Debug options:</code></dt>
-<dd>
-</dd><dt><i>-K &lt;prga&gt;</i></dt>
+<dt><i>-K &lt;prga&gt;</i></dt>
 <dd>Keystream for continuation.</dd>
 <dt><i>-y &lt;file&gt;</i></dt>
 <dd>Keystream file for continuation.</dd>
@@ -64,8 +61,7 @@ description: "tkiptun-ng – inject a few frames into a WPA TKIP network with Qo
 <dd>Preshared key (PSK) to calculate PMK with essid.</dd></dl>
 <dl>
 <dt><code>Source options:</code></dt>
-<dd>
-</dd><dt><i>-i &lt;iface&gt;</i></dt>
+<dt><i>-i &lt;iface&gt;</i></dt>
 <dd>Capture packets from this interface.</dd>
 <dt><i>-r &lt;file&gt;</i></dt>
 <dd>Extract packets from this pcap file.</dd></dl>

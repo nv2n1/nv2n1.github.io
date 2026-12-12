@@ -31,34 +31,34 @@ description: "speexdec – The reference implementation speex decoder."
 <dd> Will be played to soundcard</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;enh</code></dt>
+<dt><code>--enh</code></dt>
 <dd> Enable perceptual enhancement (default)</dd>
-<dt><code>&#8211;no-enh</code></dt>
+<dt><code>--no-enh</code></dt>
 <dd> Disable perceptual enhancement</dd>
-<dt><code>&#8211;force-nb</code></dt>
+<dt><code>--force-nb</code></dt>
 <dd> Force decoding in narrowband</dd>
-<dt><code>&#8211;force-wb</code></dt>
+<dt><code>--force-wb</code></dt>
 <dd> Force decoding in wideband</dd>
-<dt><code>&#8211;force-uwb</code></dt>
+<dt><code>--force-uwb</code></dt>
 <dd> Force decoding in ultra-wideband</dd>
-<dt><code>&#8211;mono</code></dt>
+<dt><code>--mono</code></dt>
 <dd> Force decoding in mono</dd>
-<dt><code>&#8211;stereo</code></dt>
+<dt><code>--stereo</code></dt>
 <dd> Force decoding in stereo</dd>
-<dt><code>&#8211;rate</code> n</dt>
+<dt><code>--rate</code> n</dt>
 <dd> Force decoding at sampling rate n Hz</dd>
-<dt><code>&#8211;packet-loss</code> n</dt>
+<dt><code>--packet-loss</code> n</dt>
 <dd> Simulate n % random packet loss</dd>
 <dt><code>-V</code></dt>
 <dd> Verbose mode (show bit-rate)</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> This help</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Version information</dd>
-<dt><code>&#8211;pf</code></dt>
-<dd> Deprecated, use <code>&#8211;enh</code> instead</dd>
-<dt><code>&#8211;no-pf</code></dt>
-<dd> Deprecated, use <code>&#8211;no-enh</code> instead</dd></dl>
+<dt><code>--pf</code></dt>
+<dd> Deprecated, use <code>--enh</code> instead</dd>
+<dt><code>--no-pf</code></dt>
+<dd> Deprecated, use <code>--no-enh</code> instead</dd></dl>
 <p> More information is available from the Speex site: <a rel="nofollow" href="http://www.speex.org">http://www.speex.org</a> </p>
 <p> Please report bugs to the mailing list `speex-dev [at] xiph.org&#8217;.</p>
 <h2>COPYRIGHT</h2>

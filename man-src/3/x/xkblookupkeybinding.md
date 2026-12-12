@@ -11,12 +11,11 @@ description: "XkbLookupKeyBinding – Find the string bound to a key by XRebindK
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>int XkbLookupKeyBinding</code> <code>(Display *</code><i>dpy</i><code>,</code> <code>KeySym </code><i>sym</i><code>,</code> <code>unsigned int </code><i>state</i><code>,</code> <code>char *</code><i>buf</i><code>,</code> <code>int </code><i>nbytes</i><code>,</code> <code>int *</code><i>extra_rtrn</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; dpy</i></dt>
-<dd>
-</dd><dd>connection to server</dd>
+<dd>connection to server</dd>
 <dt><i>&#8211; sym</i></dt>
 <dd>connection to server</dd>
 <dt><i>&#8211; state</i></dt>

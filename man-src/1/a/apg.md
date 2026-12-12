@@ -23,8 +23,7 @@ description: "apg – generates several random passwords"
 <dt><code>-a algorithm</code></dt>
 <dd> Use <code>algorithm</code> for password generation.</dd>
 <dl>
-<dt>
-</dt><dd> <code>0</code> &#8211; pronounceable password generation (default)<br/>
+<dd> <code>0</code> &#8211; pronounceable password generation (default)<br/>
  <code>1</code> &#8211; random character password generation</dd></dl>
 <dt><code>-n num_of_pass</code></dt>
 <dd> Generate <code>num_of_pass</code> number of passwords. Default is 6.</dd>
@@ -56,8 +55,7 @@ description: "apg – generates several random passwords"
 <dd> Not supported any more. Use <code>-E char_string</code> option instead.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  <code>mode</code> can not be more than 4 characters in length. </dd>
 <p> <code>Note:</code><br/>
  Usage of L, M, S, C will slow down password generation process. </p>
@@ -68,8 +66,7 @@ description: "apg – generates several random passwords"
 <dt><code>-E char_string</code></dt>
 <dd> Exclude characters in <code>char_string</code> from password generation process (in pronounceable password generation mode you can not exclude small letters). To include special symbols that can be recognized by shell (apostrophe, quotes, dollar sign, etc.) in <code>char_string</code> use the backslashed versions.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>Examples:</code> </p>
 <p> Command <code>apg -a 1 -M n -n 3 -m 8 -E 23456789</code> will generate a set of passwords that will look like this:<br/>
  <code>10100110</code><br/>
@@ -96,8 +93,7 @@ description: "apg – generates several random passwords"
 <dt><code>-c cl_seed</code></dt>
 <dd> Use <code>cl_seed</code> as a random seed for password generation. I use it when i have to generate passwords in a shell script.</dd>
 <dl>
-<dt>
-</dt><dd> <code>Examples:</code><br/>
+<dd> <code>Examples:</code><br/>
  <code>-c /dev/urandom</code><br/>
  <code>-c /tmp/seed_file</code></dd></dl>
 </dl>
@@ -112,8 +108,7 @@ description: "apg – generates several random passwords"
 <dt><code>-l</code></dt>
 <dd> Spell generated passwords. Useful when you want to read generated password by telephone.</dd>
 <dl>
-<dt>
-</dt><dd> <code>WARNING:</code> Think twice before read your password by phone.</dd></dl>
+<dd> <code>WARNING:</code> Think twice before read your password by phone.</dd></dl>
 <dt><code>-t</code></dt>
 <dd> Print pronunciation for generated pronounceable password. Ignored if <code>-a 1</code> is set.</dd>
 <dt><code>-h</code></dt>

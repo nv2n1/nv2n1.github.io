@@ -32,7 +32,7 @@ if(CD_INDRIVE(SDL_CDStatus(cdrom)))
 /* Play first 15 seconds of the 2nd track */
 if(CD_INDRIVE(SDL_CDStatus(cdrom)))
  SDL_CDPlayTracks(cdrom, 1, 0, 0, CD_FPS*15);</tt></pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>See Also</h2>
 <p><i></i><code>SDL_CDPlay</code>, <i></i><code>SDL_CDStatus</code>, <i></i><code>SDL_CD</code></p>
 </p>

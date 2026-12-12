@@ -80,8 +80,7 @@ typedef struct {
 <p> The device field of the structure points to dynamically allocated storage which should be freed by the caller. </p>
 <p> Any of the fields of the structure can be altered and then passed to the <i>XF86MiscSetMouseSettings</i> function to change their value in the server, with the following restrictions:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>1)</dt>
 <dd>The device can not be changed</dd>
 <dt>2)</dt>

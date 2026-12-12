@@ -10,28 +10,28 @@ description: "slsh – Interpreter for S-Lang scripts"
 
 <p> slsh &#8211; Interpreter for S-Lang scripts </p>
 <h2>SYNOPSIS</h2>
-<p> <code>slsh</code> [ <code>&#8211;help</code> ] [ <code>&#8211;version</code> ] [ <code>-g</code> ] [ <code>-n</code> ] [ <code>&#8211;init </code><i>file</i> ] [ <code>&#8211;no-readline</code> ] [ <code>-e </code><i>string</i> ] [ <code>-i</code> ] [ <code>-q, &#8211;quiet</code> ] [ <code>-t</code> ] [ <code>-v</code> ] [ <code>-|</code><i>script-file args&#8230;</i> ] </p>
+<p> <code>slsh</code> [ <code>--help</code> ] [ <code>--version</code> ] [ <code>-g</code> ] [ <code>-n</code> ] [ <code>--init </code><i>file</i> ] [ <code>--no-readline</code> ] [ <code>-e </code><i>string</i> ] [ <code>-i</code> ] [ <code>-q, --quiet</code> ] [ <code>-t</code> ] [ <code>-v</code> ] [ <code>-|</code><i>script-file args&#8230;</i> ] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>slsh</code> is a simple program for interpreting S-Lang scripts. It supports dynamic loading of S-Lang modules and includes a readline interface for interactive use.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show a summary of options</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show <code>slsh</code> version information</dd>
 <dt><code>-g</code></dt>
 <dd> Compile with debugging code, tracebacks, etc</dd>
 <dt><code>-n</code></dt>
 <dd> Don&#8217;t load the personal initialization file</dd>
-<dt><code>&#8211;init </code><i>file</i></dt>
+<dt><code>--init </code><i>file</i></dt>
 <dd> Use this file instead of ~/.slshrc</dd>
-<dt><code>&#8211;no-readline</code></dt>
+<dt><code>--no-readline</code></dt>
 <dd> Do not use a readline interface for the interactive mode</dd>
 <dt><code>-e </code><i>string</i></dt>
 <dd> Execute &#8220;string&#8221; as S-Lang code.</dd>
 <dt><code>-i</code></dt>
 <dd> Force interactive mode. Normally <code>slsh</code> will go into interactive mode if both stdin and stdout are attached to a terminal.</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Startup quietly by not printing the version and copyright information.</dd>
 <dt><code>-t</code></dt>
 <dd> Normally, <code>slsh</code> will call slsh_main if it is defined. This option prevents that from happening making it useful for checking for syntax error.</dd>

@@ -10,12 +10,11 @@ description: "rio_get_device – Begin or continue searching for a RIO device by
 <p>rio_get_device &#8211; Begin or continue searching for a RIO device by vid/did</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>struct rio_dev * rio_get_device(u16&nbsp;<wbr></code><i>vid</i><code>, u16&nbsp;<wbr></code><i>did</i><code>, struct rio_dev&nbsp;<wbr>*&nbsp;<wbr></code><i>from</i><code>);</code></dt></dl>
+<dt> <code>struct rio_dev * rio_get_device(u16&nbsp;</code><i>vid</i><code>, u16&nbsp;</code><i>did</i><code>, struct rio_dev&nbsp;*&nbsp;</code><i>from</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>vid</i></p>
 <dl>
-<dd>
-</dd><dd>RIO vid to match or <code>RIO_ANY_ID</code> to match all vids</dd></dl>
+<dd>RIO vid to match or <code>RIO_ANY_ID</code> to match all vids</dd></dl>
 <p> <i>did</i></p>
 <dl>
 <dd>RIO did to match or <code>RIO_ANY_ID</code> to match all dids</dd></dl>

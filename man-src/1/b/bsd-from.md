@@ -29,7 +29,7 @@ description: "from – print names of those who have sent mail"
 <h2>FILES</h2>
 <dl>
 <dt><code>/var/mail/* </code></dt>
-<dd></dd></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <p> biff(1), <a href="/docs/linux/man/1-mail/">mail</a>(1)</p>
 <h2>HISTORY</h2>

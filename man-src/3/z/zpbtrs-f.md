@@ -21,7 +21,7 @@ description: "zpbtrs.f –"
 <pre> ZPBTRS solves a system of linear equations A*X = B with a Hermitian
  positive definite band matrix A using the Cholesky factorization
  A = U**H *U or A = L*L**H computed by ZPBTRF.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -61,7 +61,7 @@ description: "zpbtrs.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

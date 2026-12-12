@@ -4,6 +4,7 @@ name: "opaextracterror"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-opaextracterror/"
+description: "opaextracterror Produces a CSV file listing all or some of the errors in the current fabric. opaextracterror is a front end to the opareport tool. The..."
 ---
 
 opaextracterror 

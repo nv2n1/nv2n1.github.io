@@ -13,8 +13,7 @@ description: "irq_chip_retrigger_hierarchy – Retrigger an interrupt in hardwar
 <h2>Arguments</h2>
 <p><i>data</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to interrupt specific data</dd></dl>
+<dd>Pointer to interrupt specific data</dd></dl>
 <h2>Description</h2>
 <p>Iterate through the domain hierarchy of the interrupt and check whether a hw retrigger function exists. If yes, invoke it.</p>
 <h2>Authors</h2>

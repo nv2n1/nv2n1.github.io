@@ -4,6 +4,7 @@ name: "ncl_c_shseti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_shseti/"
+description: "c_shseti - set int valued parameters"
 ---
 
 c_shseti - set int valued parameters

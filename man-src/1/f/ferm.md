@@ -1098,32 +1098,32 @@ table nat chain PREROUTING interface $DEV_WORLD daddr $HOST_STATIC proto $proto 
 </pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;noexec</code></dt>
-<dd> Do not execute the <i><a href="/docs/linux/man/8-iptables/">iptables</a></i>(8) commands, but skip instead. This way you can parse your data, use <code>&#8211;lines</code> to view the output.</dd>
-<dt><code>&#8211;flush</code></dt>
+<dt><code>--noexec</code></dt>
+<dd> Do not execute the <i><a href="/docs/linux/man/8-iptables/">iptables</a></i>(8) commands, but skip instead. This way you can parse your data, use <code>--lines</code> to view the output.</dd>
+<dt><code>--flush</code></dt>
 <dd> Clears the firewall rules and sets the policy of all chains to ACCEPT. <code>ferm</code> needs a configuration file for that to determine which domains and tables are affected.</dd>
-<dt><code>&#8211;lines</code></dt>
+<dt><code>--lines</code></dt>
 <dd> Show the firewall lines that were generated from the rules. They will be shown just before they are executed, so if you get error messages from <i><a href="/docs/linux/man/8-iptables/">iptables</a></i>(8) etc., you can see which rule caused the error.</dd>
-<dt><code>&#8211;interactive</code></dt>
-<dd> Apply the firewall rules and ask the user for confirmation. Reverts to the previous ruleset if there is no valid user response within 30 seconds (see <code>&#8211;timeout</code>). This is useful for remote firewall administration: you can test the rules without fearing to lock yourself out.</dd>
-<dt><code>&#8211;timeout S</code></dt>
-<dd> If <code>&#8211;interactive</code> is used, then roll back if there is no valid user response after this number of seconds. The default is 30.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--interactive</code></dt>
+<dd> Apply the firewall rules and ask the user for confirmation. Reverts to the previous ruleset if there is no valid user response within 30 seconds (see <code>--timeout</code>). This is useful for remote firewall administration: you can test the rules without fearing to lock yourself out.</dd>
+<dt><code>--timeout S</code></dt>
+<dd> If <code>--interactive</code> is used, then roll back if there is no valid user response after this number of seconds. The default is 30.</dd>
+<dt><code>--help</code></dt>
 <dd> Show a brief list of available commandline options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Shows the version number of the program.</dd>
-<dt><code>&#8211;fast</code></dt>
+<dt><code>--fast</code></dt>
 <dd> Enable fast mode: ferm generates an <i><a href="/docs/linux/man/8-iptables-save/">iptables-save</a></i>(8) file, and installs it with <i><a href="/docs/linux/man/8-iptables-restore/">iptables-restore</a></i>(8). This is much faster, because ferm calls <i><a href="/docs/linux/man/8-iptables/">iptables</a></i>(8) once for every rule by default. </dd>
 <p> Fast mode is enabled by default since <code>ferm</code> 2.0, deprecating this option.</p>
-<dt><code>&#8211;slow</code></dt>
+<dt><code>--slow</code></dt>
 <dd> Disable fast mode, i.e. run <i><a href="/docs/linux/man/8-iptables/">iptables</a></i>(8) for every rule, and don&#8217;t use <i><a href="/docs/linux/man/8-iptables-restore/">iptables-restore</a></i>(8).</dd>
-<dt><code>&#8211;shell</code></dt>
+<dt><code>--shell</code></dt>
 <dd> Generate a shell script which calls <i><a href="/docs/linux/man/8-iptables-restore/">iptables-restore</a></i>(8) and prints it. Implies &#8211;fast &#8211;lines.</dd>
-<dt><code>&#8211;remote</code></dt>
-<dd> Generate rules for a remote machine. Implies <code>&#8211;noexec</code> and <code>&#8211;lines</code>. Can be combined with <code>&#8211;shell</code>.</dd>
-<dt><code>&#8211;domain {ip|ip6}</code></dt>
+<dt><code>--remote</code></dt>
+<dd> Generate rules for a remote machine. Implies <code>--noexec</code> and <code>--lines</code>. Can be combined with <code>--shell</code>.</dd>
+<dt><code>--domain {ip|ip6}</code></dt>
 <dd> Handle only the specified domain. <code>ferm</code> output may be empty if the domain is not configured in the input file.</dd>
-<dt><code>&#8211;def &#8216;$name=value&#8217;</code></dt>
+<dt><code>--def &#8216;$name=value&#8217;</code></dt>
 <dd> Override a variable defined in the configuration file.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/8-iptables/">iptables</a></i>(8)</p>

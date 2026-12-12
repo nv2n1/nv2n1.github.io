@@ -4,6 +4,7 @@ name: "stdfilesystempathpath"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystempathpath/"
+description: "std::filesystem::path::~path - std::filesystem::path::~path"
 ---
 
 std::filesystem::path::~path - std::filesystem::path::~path

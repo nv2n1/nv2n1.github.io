@@ -13,8 +13,7 @@ description: "strncat – Append a length-limited, C-string to another"
 <h2>Arguments</h2>
 <p><i>dest</i></p>
 <dl>
-<dd>
-</dd><dd>The string to be appended to</dd></dl>
+<dd>The string to be appended to</dd></dl>
 <p> <i>src</i></p>
 <dl>
 <dd>The string to append to it</dd></dl>

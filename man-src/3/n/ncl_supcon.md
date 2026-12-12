@@ -4,6 +4,7 @@ name: "ncl_supcon"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_supcon/"
+description: "MAPTRN - Projects points. SUPCON is an alternate name for the routine MAPTRN."
 ---
 
 MAPTRN - Projects points. 

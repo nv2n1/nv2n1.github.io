@@ -13,8 +13,7 @@ description: "vfs_lock_file – file byte range lock"
 <h2>Arguments</h2>
 <p><i>filp</i></p>
 <dl>
-<dd>
-</dd><dd>The file to apply the lock to</dd></dl>
+<dd>The file to apply the lock to</dd></dl>
 <p> <i>cmd</i></p>
 <dl>
 <dd>type of locking operation (F_SETLK, F_GETLK, etc.)</dd></dl>

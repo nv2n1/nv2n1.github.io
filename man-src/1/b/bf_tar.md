@@ -22,16 +22,13 @@ description: "bf_tar – shell script to write a tar file of a bogofilter direct
 <p> The script exits with status code 0 if everything went well, and nonzero if it encountered trouble.</p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd> &bull; <code>bf_tar ~/.bogofilter &gt; outfile.tar</code> </dd>
+<dd> &bull; <code>bf_tar ~/.bogofilter &gt; outfile.tar</code> </dd>
 <p> Writes a standard .tar file containing the essential files from ~/.bogofilter to outfile.tar.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>bf_tar ~/.bogofilter | gzip -9 -c &gt; outfile.tar.gz</code> </dd>
+<dd> &bull; <code>bf_tar ~/.bogofilter | gzip -9 -c &gt; outfile.tar.gz</code> </dd>
 <p> Writes a gzipped .tar.gz file containing the essential files from ~/.bogofilter to outfile.tar.gz.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>bf_tar `pwd`/mydirectory &gt; outfile.tar</code> </dd>
+<dd> &bull; <code>bf_tar `pwd`/mydirectory &gt; outfile.tar</code> </dd>
 <p> Prepend <code>$(pwd)/</code> or <code>`pwd`/</code> if you want to specify an absolute path instead of a relative path.</dl>
 <h2>NOTES</h2>
 <p> This script is meant for use with Berkeley DB based bogofilter versions. </p>

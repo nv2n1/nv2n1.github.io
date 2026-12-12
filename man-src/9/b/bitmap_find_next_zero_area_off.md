@@ -4,6 +4,7 @@ name: "bitmap_find_next_zero_area_off"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bitmap_find_next_zero_area_off/"
+description: "bitmap_find_next_zero_area_off - find a contiguous aligned zero area"
 ---
 
 bitmap_find_next_zero_area_off - find a contiguous aligned zero area
@@ -15,7 +16,7 @@ bitmap_find_next_zero_area_off - find a contiguous aligned zero area
 <h2>Arguments</h2>
 
 <i>map</i>
-<dl><dd></dd><dd>The address to base the search on</dd></dl>
+<dl><dd>The address to base the search on</dd></dl>
  
 
  <i>size</i>

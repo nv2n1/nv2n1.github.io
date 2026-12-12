@@ -5,6 +5,7 @@ name: "libssh2_userauth_hostbased_fromfile_ex"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-libssh2_userauth_hostbased_fromfile_ex/"
+description: "libssh2_userauth_hostbased_fromfile_ex - TODO"
 ---
 
 libssh2_userauth_hostbased_fromfile_ex - TODO

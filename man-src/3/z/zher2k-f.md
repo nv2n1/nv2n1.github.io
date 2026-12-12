@@ -24,7 +24,7 @@ description: "zher2k.f –"
  where alpha and beta are scalars with beta real, C is an n by n
  hermitian matrix and A and B are n by k matrices in the first case
  and k by n matrices in the second case.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -111,7 +111,7 @@ description: "zher2k.f –"
  On entry, LDC specifies the first dimension of C as declared
  in the calling (sub) program. LDC must be at least
  max( 1, n ).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -132,7 +132,7 @@ description: "zher2k.f –"
  Sven Hammarling, Numerical Algorithms Group Ltd.
  -- Modified 8-Nov-93 to set C(J,J) to DBLE( C(J,J) ) when BETA = 1.
  Ed Anderson, Cray Research Inc.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 199 of file zher2k.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

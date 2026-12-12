@@ -10,7 +10,7 @@ description: "cmake-presets – CMakePresets.json"
 <p>cmake-presets &#8211; CMakePresets.json</p>
 <h2>Introduction</h2>
 <p>One problem that CMake users often face is sharing settings with other people for common ways to configure a project. This may be done to support CI builds, or for users who frequently use the same build. CMake supports two files, <code>CMakePresets.json</code> and <code>CMakeUserPresets.json</code>, that allow users to specify common configure options and share them with others. </p>
-<p> <code>CMakePresets.json</code> and <code>CMakeUserPresets.json</code> live in the project&#8217;s root directory. They both have exactly the same format, and both are optional (though at least one must be present if <code>&#8211;preset</code> is specified.) <code>CMakePresets.json</code> is meant to save project-wide builds, while <code>CMakeUserPresets.json</code> is meant for developers to save their own local builds. <code>CMakePresets.json</code> may be checked into a version control system, and <code>CMakeUserPresets.json</code> should NOT be checked in. For example, if a project is using Git, <code>CMakePresets.json</code> may be tracked, and <code>CMakeUserPresets.json</code> should be added to the <code>.gitignore</code>.</p>
+<p> <code>CMakePresets.json</code> and <code>CMakeUserPresets.json</code> live in the project&#8217;s root directory. They both have exactly the same format, and both are optional (though at least one must be present if <code>--preset</code> is specified.) <code>CMakePresets.json</code> is meant to save project-wide builds, while <code>CMakeUserPresets.json</code> is meant for developers to save their own local builds. <code>CMakePresets.json</code> may be checked into a version control system, and <code>CMakeUserPresets.json</code> should NOT be checked in. For example, if a project is using Git, <code>CMakePresets.json</code> may be tracked, and <code>CMakeUserPresets.json</code> should be added to the <code>.gitignore</code>.</p>
 <h2>Format</h2>
 <p>The files are a JSON document with an object as the root: </p>
 <pre>{
@@ -96,7 +96,7 @@ description: "cmake-presets – CMakePresets.json"
 <h3>Configure Preset</h3>
 <p>Each entry of the <code>configurePresets</code> array is a JSON object that may contain the following fields: </p>
 <p> <code>name</code> A required string representing the machine-friendly name of the preset. This identifier is used in the cmake &#8211;preset option. There must not be two configure presets in the union of <code>CMakePresets.json</code> and <code>CMakeUserPresets.json</code> in the same directory with the same name. However, a configure preset may have the same name as a build or test preset. </p>
-<p> <code>hidden</code> An optional boolean specifying whether or not a preset should be hidden. If a preset is hidden, it cannot be used in the <code>&#8211;preset=</code> argument, will not show up in the <code>CMake GUI</code>, and does not have to have a valid <code>generator</code> or <code>binaryDir</code>, even from inheritance. <code>hidden</code> presets are intended to be used as a base for other presets to inherit via the <code>inherits</code> field. </p>
+<p> <code>hidden</code> An optional boolean specifying whether or not a preset should be hidden. If a preset is hidden, it cannot be used in the <code>--preset=</code> argument, will not show up in the <code>CMake GUI</code>, and does not have to have a valid <code>generator</code> or <code>binaryDir</code>, even from inheritance. <code>hidden</code> presets are intended to be used as a base for other presets to inherit via the <code>inherits</code> field. </p>
 <p> <code>inherits</code> An optional array of strings representing the names of presets to inherit from. The preset will inherit all of the fields from the <code>inherits</code> presets by default (except <code>name</code>, <code>hidden</code>, <code>inherits</code>, <code>description</code>, and <code>displayName</code>), but can override them as desired. If multiple <code>inherits</code> presets provide conflicting values for the same field, the earlier preset in the <code>inherits</code> list will be preferred. Presets in <code>CMakePresets.json</code> may not inherit from presets in <code>CMakeUserPresets.json</code>. </p>
 <p> This field can also be a string, which is equivalent to an array containing one string. </p>
 <p> <code>condition</code> An optional <i>Condition</i> object. This is allowed in preset files specifying version <code>3</code> or above. </p>
@@ -123,20 +123,20 @@ description: "cmake-presets – CMakePresets.json"
 <p> <code>warnings</code> An optional object specifying the warnings to enable. The object may contain the following fields: </p>
 <p> <code>dev</code> An optional boolean. Equivalent to passing <code>-Wdev</code> or <code>-Wno-dev</code> on the command line. This may not be set to <code>false</code> if <code>errors.dev</code> is set to <code>true</code>. </p>
 <p> <code>deprecated</code> An optional boolean. Equivalent to passing <code>-Wdeprecated</code> or <code>-Wno-deprecated</code> on the command line. This may not be set to <code>false</code> if <code>errors.deprecated</code> is set to <code>true</code>. </p>
-<p> <code>uninitialized</code> An optional boolean. Setting this to <code>true</code> is equivalent to passing <code>&#8211;warn-uninitialized</code> on the command line. </p>
-<p> <code>unusedCli</code> An optional boolean. Setting this to <code>false</code> is equivalent to passing <code>&#8211;no-warn-unused-cli</code> on the command line. </p>
-<p> <code>systemVars</code> An optional boolean. Setting this to <code>true</code> is equivalent to passing <code>&#8211;check-system-vars</code> on the command line. </p>
+<p> <code>uninitialized</code> An optional boolean. Setting this to <code>true</code> is equivalent to passing <code>--warn-uninitialized</code> on the command line. </p>
+<p> <code>unusedCli</code> An optional boolean. Setting this to <code>false</code> is equivalent to passing <code>--no-warn-unused-cli</code> on the command line. </p>
+<p> <code>systemVars</code> An optional boolean. Setting this to <code>true</code> is equivalent to passing <code>--check-system-vars</code> on the command line. </p>
 <p> <code>errors</code> An optional object specifying the errors to enable. The object may contain the following fields: </p>
 <p> <code>dev</code> An optional boolean. Equivalent to passing <code>-Werror=dev</code> or <code>-Wno-error=dev</code> on the command line. This may not be set to <code>true</code> if <code>warnings.dev</code> is set to <code>false</code>. </p>
 <p> <code>deprecated</code> An optional boolean. Equivalent to passing <code>-Werror=deprecated</code> or <code>-Wno-error=deprecated</code> on the command line. This may not be set to <code>true</code> if <code>warnings.deprecated</code> is set to <code>false</code>. </p>
 <p> <code>debug</code> An optional object specifying debug options. The object may contain the following fields: </p>
-<p> <code>output</code> An optional boolean. Setting this to <code>true</code> is equivalent to passing <code>&#8211;debug-output</code> on the command line. </p>
-<p> <code>tryCompile</code> An optional boolean. Setting this to <code>true</code> is equivalent to passing <code>&#8211;debug-trycompile</code> on the command line. </p>
-<p> <code>find</code> An optional boolean. Setting this to <code>true</code> is equivalent to passing <code>&#8211;debug-find</code> on the command line.</p>
+<p> <code>output</code> An optional boolean. Setting this to <code>true</code> is equivalent to passing <code>--debug-output</code> on the command line. </p>
+<p> <code>tryCompile</code> An optional boolean. Setting this to <code>true</code> is equivalent to passing <code>--debug-trycompile</code> on the command line. </p>
+<p> <code>find</code> An optional boolean. Setting this to <code>true</code> is equivalent to passing <code>--debug-find</code> on the command line.</p>
 <h3>Build Preset</h3>
 <p>Each entry of the <code>buildPresets</code> array is a JSON object that may contain the following fields: </p>
 <p> <code>name</code> A required string representing the machine-friendly name of the preset. This identifier is used in the cmake &#8211;build &#8211;preset option. There must not be two build presets in the union of <code>CMakePresets.json</code> and <code>CMakeUserPresets.json</code> in the same directory with the same name. However, a build preset may have the same name as a configure or test preset. </p>
-<p> <code>hidden</code> An optional boolean specifying whether or not a preset should be hidden. If a preset is hidden, it cannot be used in the <code>&#8211;preset</code> argument and does not have to have a valid <code>configurePreset</code>, even from inheritance. <code>hidden</code> presets are intended to be used as a base for other presets to inherit via the <code>inherits</code> field. </p>
+<p> <code>hidden</code> An optional boolean specifying whether or not a preset should be hidden. If a preset is hidden, it cannot be used in the <code>--preset</code> argument and does not have to have a valid <code>configurePreset</code>, even from inheritance. <code>hidden</code> presets are intended to be used as a base for other presets to inherit via the <code>inherits</code> field. </p>
 <p> <code>inherits</code> An optional array of strings representing the names of presets to inherit from. The preset will inherit all of the fields from the <code>inherits</code> presets by default (except <code>name</code>, <code>hidden</code>, <code>inherits</code>, <code>description</code>, and <code>displayName</code>), but can override them as desired. If multiple <code>inherits</code> presets provide conflicting values for the same field, the earlier preset in the <code>inherits</code> list will be preferred. Presets in <code>CMakePresets.json</code> may not inherit from presets in <code>CMakeUserPresets.json</code>. </p>
 <p> This field can also be a string, which is equivalent to an array containing one string. </p>
 <p> <code>condition</code> An optional <i>Condition</i> object. This is allowed in preset files specifying version <code>3</code> or above. </p>
@@ -148,16 +148,16 @@ description: "cmake-presets – CMakePresets.json"
 <p> <code>NOTE:</code> For a CMake project using ExternalProject with a configuration preset having environment variables needed in the ExternalProject, use a build preset that inherits that configuration preset or the ExternalProject will not have the environment variables set in the configuration preset. Example: suppose the host defaults to one compiler (say Clang) and the user wishes to use another compiler (say GCC). Set configuration preset environment variables <code>CC</code> and <code>CXX</code> and use a build preset that inherits that configuration preset. Otherwise the ExternalProject may use a different (system default) compiler than the top-level CMake project. </p>
 <p> <code>configurePreset</code> An optional string specifying the name of a configure preset to associate with this build preset. If <code>configurePreset</code> is not specified, it must be inherited from the inherits preset (unless this preset is hidden). The build directory is inferred from the configure preset, so the build will take place in the same <code>binaryDir</code> that the configuration did. </p>
 <p> <code>inheritConfigureEnvironment</code> An optional boolean that defaults to true. If true, the environment variables from the associated configure preset are inherited after all inherited build preset environments, but before environment variables explicitly specified in this build preset. </p>
-<p> <code>jobs</code> An optional integer. Equivalent to passing <code>&#8211;parallel</code> or <code>-j</code> on the command line. </p>
-<p> <code>targets</code> An optional string or array of strings. Equivalent to passing <code>&#8211;target</code> or <code>-t</code> on the command line. Vendors may ignore the targets property or hide build presets that explicitly specify targets. This field supports macro expansion. </p>
-<p> <code>configuration</code> An optional string. Equivalent to passing <code>&#8211;config</code> on the command line. </p>
-<p> <code>cleanFirst</code> An optional bool. If true, equivalent to passing <code>&#8211;clean-first</code> on the command line. </p>
-<p> <code>verbose</code> An optional bool. If true, equivalent to passing <code>&#8211;verbose</code> on the command line. </p>
+<p> <code>jobs</code> An optional integer. Equivalent to passing <code>--parallel</code> or <code>-j</code> on the command line. </p>
+<p> <code>targets</code> An optional string or array of strings. Equivalent to passing <code>--target</code> or <code>-t</code> on the command line. Vendors may ignore the targets property or hide build presets that explicitly specify targets. This field supports macro expansion. </p>
+<p> <code>configuration</code> An optional string. Equivalent to passing <code>--config</code> on the command line. </p>
+<p> <code>cleanFirst</code> An optional bool. If true, equivalent to passing <code>--clean-first</code> on the command line. </p>
+<p> <code>verbose</code> An optional bool. If true, equivalent to passing <code>--verbose</code> on the command line. </p>
 <p> <code>nativeToolOptions</code> An optional array of strings. Equivalent to passing options after <code>&#8212;</code> on the command line. The array values support macro expansion.</p>
 <h3>Test Preset</h3>
 <p>Each entry of the <code>testPresets</code> array is a JSON object that may contain the following fields: </p>
 <p> <code>name</code> A required string representing the machine-friendly name of the preset. This identifier is used in the ctest &#8211;preset option. There must not be two test presets in the union of <code>CMakePresets.json</code> and <code>CMakeUserPresets.json</code> in the same directory with the same name. However, a test preset may have the same name as a configure or build preset. </p>
-<p> <code>hidden</code> An optional boolean specifying whether or not a preset should be hidden. If a preset is hidden, it cannot be used in the <code>&#8211;preset</code> argument and does not have to have a valid <code>configurePreset</code>, even from inheritance. <code>hidden</code> presets are intended to be used as a base for other presets to inherit via the <code>inherits</code> field. </p>
+<p> <code>hidden</code> An optional boolean specifying whether or not a preset should be hidden. If a preset is hidden, it cannot be used in the <code>--preset</code> argument and does not have to have a valid <code>configurePreset</code>, even from inheritance. <code>hidden</code> presets are intended to be used as a base for other presets to inherit via the <code>inherits</code> field. </p>
 <p> <code>inherits</code> An optional array of strings representing the names of presets to inherit from. The preset will inherit all of the fields from the <code>inherits</code> presets by default (except <code>name</code>, <code>hidden</code>, <code>inherits</code>, <code>description</code>, and <code>displayName</code>), but can override them as desired. If multiple <code>inherits</code> presets provide conflicting values for the same field, the earlier preset in the <code>inherits</code> list will be preferred. Presets in <code>CMakePresets.json</code> may not inherit from presets in <code>CMakeUserPresets.json</code>. </p>
 <p> This field can also be a string, which is equivalent to an array containing one string. </p>
 <p> <code>condition</code> An optional <i>Condition</i> object. This is allowed in preset files specifying version <code>3</code> or above. </p>
@@ -168,62 +168,62 @@ description: "cmake-presets – CMakePresets.json"
 <p> Environment variables are inherited through the <code>inherits</code> field, and the preset&#8217;s environment will be the union of its own <code>environment</code> and the <code>environment</code> from all its parents. If multiple presets in this union define the same variable, the standard rules of <code>inherits</code> are applied. Setting a variable to <code>null</code> causes it to not be set, even if a value was inherited from another preset. </p>
 <p> <code>configurePreset</code> An optional string specifying the name of a configure preset to associate with this test preset. If <code>configurePreset</code> is not specified, it must be inherited from the inherits preset (unless this preset is hidden). The build directory is inferred from the configure preset, so tests will run in the same <code>binaryDir</code> that the configuration did and build did. </p>
 <p> <code>inheritConfigureEnvironment</code> An optional boolean that defaults to true. If true, the environment variables from the associated configure preset are inherited after all inherited test preset environments, but before environment variables explicitly specified in this test preset. </p>
-<p> <code>configuration</code> An optional string. Equivalent to passing <code>&#8211;build-config</code> on the command line. </p>
-<p> <code>overwriteConfigurationFile</code> An optional array of configuration options to overwrite options specified in the CTest configuration file. Equivalent to passing <code>&#8211;overwrite</code> for each value in the array. The array values support macro expansion. </p>
+<p> <code>configuration</code> An optional string. Equivalent to passing <code>--build-config</code> on the command line. </p>
+<p> <code>overwriteConfigurationFile</code> An optional array of configuration options to overwrite options specified in the CTest configuration file. Equivalent to passing <code>--overwrite</code> for each value in the array. The array values support macro expansion. </p>
 <p> <code>output</code> An optional object specifying output options. The object may contain the following fields. </p>
-<p> <code>shortProgress</code> An optional bool. If true, equivalent to passing <code>&#8211;progress</code> on the command line. </p>
+<p> <code>shortProgress</code> An optional bool. If true, equivalent to passing <code>--progress</code> on the command line. </p>
 <p> <code>verbosity</code> An optional string specifying verbosity level. Must be one of the following: </p>
 <p> <code>default</code> Equivalent to passing no verbosity flags on the command line. </p>
-<p> <code>verbose</code> Equivalent to passing <code>&#8211;verbose</code> on the command line. </p>
-<p> <code>extra</code> Equivalent to passing <code>&#8211;extra-verbose</code> on the command line. </p>
-<p> <code>debug</code> An optional bool. If true, equivalent to passing <code>&#8211;debug</code> on the command line. </p>
-<p> <code>outputOnFailure</code> An optional bool. If true, equivalent to passing <code>&#8211;output-on-failure</code> on the command line. </p>
-<p> <code>quiet</code> An optional bool. If true, equivalent to passing <code>&#8211;quiet</code> on the command line. </p>
-<p> <code>outputLogFile</code> An optional string specifying a path to a log file. Equivalent to passing <code>&#8211;output-log</code> on the command line. This field supports macro expansion. </p>
-<p> <code>labelSummary</code> An optional bool. If false, equivalent to passing <code>&#8211;no-label-summary</code> on the command line. </p>
-<p> <code>subprojectSummary</code> An optional bool. If false, equivalent to passing <code>&#8211;no-subproject-summary</code> on the command line. </p>
-<p> <code>maxPassedTestOutputSize</code> An optional integer specifying the maximum output for passed tests in bytes. Equivalent to passing <code>&#8211;test-output-size-passed</code> on the command line. </p>
-<p> <code>maxFailedTestOutputSize</code> An optional integer specifying the maximum output for failed tests in bytes. Equivalent to passing <code>&#8211;test-output-size-failed</code> on the command line. </p>
-<p> <code>maxTestNameWidth</code> An optional integer specifying the maximum width of a test name to output. Equivalent to passing <code>&#8211;max-width</code> on the command line. </p>
+<p> <code>verbose</code> Equivalent to passing <code>--verbose</code> on the command line. </p>
+<p> <code>extra</code> Equivalent to passing <code>--extra-verbose</code> on the command line. </p>
+<p> <code>debug</code> An optional bool. If true, equivalent to passing <code>--debug</code> on the command line. </p>
+<p> <code>outputOnFailure</code> An optional bool. If true, equivalent to passing <code>--output-on-failure</code> on the command line. </p>
+<p> <code>quiet</code> An optional bool. If true, equivalent to passing <code>--quiet</code> on the command line. </p>
+<p> <code>outputLogFile</code> An optional string specifying a path to a log file. Equivalent to passing <code>--output-log</code> on the command line. This field supports macro expansion. </p>
+<p> <code>labelSummary</code> An optional bool. If false, equivalent to passing <code>--no-label-summary</code> on the command line. </p>
+<p> <code>subprojectSummary</code> An optional bool. If false, equivalent to passing <code>--no-subproject-summary</code> on the command line. </p>
+<p> <code>maxPassedTestOutputSize</code> An optional integer specifying the maximum output for passed tests in bytes. Equivalent to passing <code>--test-output-size-passed</code> on the command line. </p>
+<p> <code>maxFailedTestOutputSize</code> An optional integer specifying the maximum output for failed tests in bytes. Equivalent to passing <code>--test-output-size-failed</code> on the command line. </p>
+<p> <code>maxTestNameWidth</code> An optional integer specifying the maximum width of a test name to output. Equivalent to passing <code>--max-width</code> on the command line. </p>
 <p> <code>filter</code> An optional object specifying how to filter the tests to run. The object may contain the following fields. </p>
 <p> <code>include</code> An optional object specifying which tests to include. The object may contain the following fields. </p>
-<p> <code>name</code> An optional string specifying a regex for test names. Equivalent to passing <code>&#8211;tests-regex</code> on the command line. This field supports macro expansion. CMake regex syntax is described under string(REGEX). </p>
-<p> <code>label</code> An optional string specifying a regex for test labels. Equivalent to passing <code>&#8211;label-regex</code> on the command line. This field supports macro expansion. </p>
-<p> <code>useUnion</code> An optional bool. Equivalent to passing <code>&#8211;union</code> on the command line. </p>
-<p> <code>index</code> An optional object specifying tests to include by test index. The object may contain the following fields. Can also be an optional string specifying a file with the command line syntax for <code>&#8211;tests-information</code>. If specified as a string, this field supports macro expansion. </p>
+<p> <code>name</code> An optional string specifying a regex for test names. Equivalent to passing <code>--tests-regex</code> on the command line. This field supports macro expansion. CMake regex syntax is described under string(REGEX). </p>
+<p> <code>label</code> An optional string specifying a regex for test labels. Equivalent to passing <code>--label-regex</code> on the command line. This field supports macro expansion. </p>
+<p> <code>useUnion</code> An optional bool. Equivalent to passing <code>--union</code> on the command line. </p>
+<p> <code>index</code> An optional object specifying tests to include by test index. The object may contain the following fields. Can also be an optional string specifying a file with the command line syntax for <code>--tests-information</code>. If specified as a string, this field supports macro expansion. </p>
 <p> <code>start</code> An optional integer specifying a test index to start testing at. </p>
 <p> <code>end</code> An optional integer specifying a test index to stop testing at. </p>
 <p> <code>stride</code> An optional integer specifying the increment. </p>
 <p> <code>specificTests</code> An optional array of integers specifying specific test indices to run. </p>
 <p> <code>exclude</code> An optional object specifying which tests to exclude. The object may contain the following fields. </p>
-<p> <code>name</code> An optional string specifying a regex for test names. Equivalent to passing <code>&#8211;exclude-regex</code> on the command line. This field supports macro expansion. </p>
-<p> <code>label</code> An optional string specifying a regex for test labels. Equivalent to passing <code>&#8211;label-exclude</code> on the command line. This field supports macro expansion. </p>
+<p> <code>name</code> An optional string specifying a regex for test names. Equivalent to passing <code>--exclude-regex</code> on the command line. This field supports macro expansion. </p>
+<p> <code>label</code> An optional string specifying a regex for test labels. Equivalent to passing <code>--label-exclude</code> on the command line. This field supports macro expansion. </p>
 <p> <code>fixtures</code> An optional object specifying which fixtures to exclude from adding tests. The object may contain the following fields. </p>
-<p> <code>any</code> An optional string specifying a regex for text fixtures to exclude from adding any tests. Equivalent to <code>&#8211;fixture-exclude-any</code> on the command line. This field supports macro expansion. </p>
-<p> <code>setup</code> An optional string specifying a regex for text fixtures to exclude from adding setup tests. Equivalent to <code>&#8211;fixture-exclude-setup</code> on the command line. This field supports macro expansion. </p>
-<p> <code>cleanup</code> An optional string specifying a regex for text fixtures to exclude from adding cleanup tests. Equivalent to <code>&#8211;fixture-exclude-cleanup</code> on the command line. This field supports macro expansion. </p>
+<p> <code>any</code> An optional string specifying a regex for text fixtures to exclude from adding any tests. Equivalent to <code>--fixture-exclude-any</code> on the command line. This field supports macro expansion. </p>
+<p> <code>setup</code> An optional string specifying a regex for text fixtures to exclude from adding setup tests. Equivalent to <code>--fixture-exclude-setup</code> on the command line. This field supports macro expansion. </p>
+<p> <code>cleanup</code> An optional string specifying a regex for text fixtures to exclude from adding cleanup tests. Equivalent to <code>--fixture-exclude-cleanup</code> on the command line. This field supports macro expansion. </p>
 <p> <code>execution</code> An optional object specifying options for test execution. The object may contain the following fields. </p>
-<p> <code>stopOnFailure</code> An optional bool. If true, equivalent to passing <code>&#8211;stop-on-failure</code> on the command line. </p>
+<p> <code>stopOnFailure</code> An optional bool. If true, equivalent to passing <code>--stop-on-failure</code> on the command line. </p>
 <p> <code>enableFailover</code> An optional bool. If true, equivalent to passing <code>-F</code> on the command line. </p>
-<p> <code>jobs</code> An optional integer. Equivalent to passing <code>&#8211;parallel</code> on the command line. </p>
-<p> <code>resourceSpecFile</code> An optional string. Equivalent to passing <code>&#8211;resource-spec-file</code> on the command line. This field supports macro expansion. </p>
-<p> <code>testLoad</code> An optional integer. Equivalent to passing <code>&#8211;test-load</code> on the command line. </p>
-<p> <code>showOnly</code> An optional string. Equivalent to passing <code>&#8211;show-only</code> on the command line. The string must be one of the following values: </p>
+<p> <code>jobs</code> An optional integer. Equivalent to passing <code>--parallel</code> on the command line. </p>
+<p> <code>resourceSpecFile</code> An optional string. Equivalent to passing <code>--resource-spec-file</code> on the command line. This field supports macro expansion. </p>
+<p> <code>testLoad</code> An optional integer. Equivalent to passing <code>--test-load</code> on the command line. </p>
+<p> <code>showOnly</code> An optional string. Equivalent to passing <code>--show-only</code> on the command line. The string must be one of the following values: </p>
 <p> <code>human</code> </p>
 <p> <code>json-v1</code> </p>
-<p> <code>repeat</code> An optional object specifying how to repeat tests. Equivalent to passing <code>&#8211;repeat</code> on the command line. The object must have the following fields. </p>
+<p> <code>repeat</code> An optional object specifying how to repeat tests. Equivalent to passing <code>--repeat</code> on the command line. The object must have the following fields. </p>
 <p> <code>mode</code> A required string. Must be one of the following values: </p>
 <p> <code>until-fail</code> </p>
 <p> <code>until-pass</code> </p>
 <p> <code>after-timeout</code> </p>
 <p> <code>count</code> A required integer. </p>
-<p> <code>interactiveDebugging</code> An optional bool. If true, equivalent to passing <code>&#8211;interactive-debug-mode 1</code> on the command line. If false, equivalent to passing <code>&#8211;interactive-debug-mode 0</code> on the command line. </p>
-<p> <code>scheduleRandom</code> An optional bool. If true, equivalent to passing <code>&#8211;schedule-random</code> on the command line. </p>
-<p> <code>timeout</code> An optional integer. Equivalent to passing <code>&#8211;timeout</code> on the command line. </p>
+<p> <code>interactiveDebugging</code> An optional bool. If true, equivalent to passing <code>--interactive-debug-mode 1</code> on the command line. If false, equivalent to passing <code>--interactive-debug-mode 0</code> on the command line. </p>
+<p> <code>scheduleRandom</code> An optional bool. If true, equivalent to passing <code>--schedule-random</code> on the command line. </p>
+<p> <code>timeout</code> An optional integer. Equivalent to passing <code>--timeout</code> on the command line. </p>
 <p> <code>noTestsAction</code> An optional string specifying the behavior if no tests are found. Must be one of the following values: </p>
 <p> <code>default</code> Equivalent to not passing any value on the command line. </p>
-<p> <code>error</code> Equivalent to passing <code>&#8211;no-tests=error</code> on the command line. </p>
-<p> <code>ignore</code> Equivalent to passing <code>&#8211;no-tests=ignore</code> on the command line.</p>
+<p> <code>error</code> Equivalent to passing <code>--no-tests=error</code> on the command line. </p>
+<p> <code>ignore</code> Equivalent to passing <code>--no-tests=ignore</code> on the command line.</p>
 <h3>Condition</h3>
 <p>The <code>condition</code> field of a preset, allowed in preset files specifying version <code>3</code> or above, is used to determine whether or not the preset is enabled. For example, this can be used to disable a preset on platforms other than Windows. <code>condition</code> may be either a boolean, <code>null</code>, or an object. If it is a boolean, the boolean indicates whether the preset is enabled or disabled. If it is <code>null</code>, the preset is enabled, but the <code>null</code> condition is not inherited by any presets that may inherit from the preset. Sub-conditions (for example in a <code>not</code>, <code>anyOf</code>, or <code>allOf</code> condition) may not be <code>null</code>. If it is an object, it has the following fields: </p>
 <p> <code>type</code> A required string with one of the following values: </p>

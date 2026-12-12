@@ -4,6 +4,7 @@ name: "remap_pfn_range"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-remap_pfn_range/"
+description: "remap_pfn_range - remap kernel memory to userspace"
 ---
 
 remap_pfn_range - remap kernel memory to userspace
@@ -15,7 +16,7 @@ remap_pfn_range - remap kernel memory to userspace
 <h2>Arguments</h2>
 
 <i>vma</i>
-<dl><dd></dd><dd>user vma to map to</dd></dl>
+<dl><dd>user vma to map to</dd></dl>
  
 
  <i>addr</i>

@@ -19,38 +19,38 @@ description: "vmstat – Report virtual memory statistics"
 <dd>The <i>delay</i> between updates in seconds. If no <i>delay</i> is specified, only one report is printed with the average values since boot.</dd>
 <dt><i>count</i></dt>
 <dd>Number of updates. In absence of <i>count</i>, when <i>delay</i> is defined, default is infinite.</dd>
-<dt><code>-a</code>, <code>&#8211;active</code></dt>
+<dt><code>-a</code>, <code>--active</code></dt>
 <dd>Display active and inactive memory, given a 2.5.41 kernel or better.</dd>
-<dt><code>-f</code>, <code>&#8211;forks</code></dt>
+<dt><code>-f</code>, <code>--forks</code></dt>
 <dd>The <code>-f</code> switch displays the number of forks since boot. This includes the fork, vfork, and clone system calls, and is equivalent to the total number of tasks created. Each process is represented by one or more tasks, depending on thread usage. This display does not repeat.</dd>
-<dt><code>-m</code>, <code>&#8211;slabs</code></dt>
+<dt><code>-m</code>, <code>--slabs</code></dt>
 <dd>Displays slabinfo.</dd>
-<dt><code>-n</code>, <code>&#8211;one-header</code></dt>
+<dt><code>-n</code>, <code>--one-header</code></dt>
 <dd>Display the header only once rather than periodically.</dd>
-<dt><code>-s</code>, <code>&#8211;stats</code></dt>
+<dt><code>-s</code>, <code>--stats</code></dt>
 <dd>Displays a table of various event counters and memory statistics. This display does not repeat.</dd>
-<dt><code>-d</code>, <code>&#8211;disk</code></dt>
+<dt><code>-d</code>, <code>--disk</code></dt>
 <dd>Report disk statistics (2.5.70 or above required).</dd>
-<dt><code>-D</code>, <code>&#8211;disk-sum</code></dt>
+<dt><code>-D</code>, <code>--disk-sum</code></dt>
 <dd>Report some summary statistics about disk activity.</dd>
-<dt><code>-p</code>, <code>&#8211;partition</code> <i>device</i></dt>
+<dt><code>-p</code>, <code>--partition</code> <i>device</i></dt>
 <dd>Detailed statistics about partition (2.5.70 or above required).</dd>
-<dt><code>-S</code>, <code>&#8211;unit</code> <i>character</i></dt>
+<dt><code>-S</code>, <code>--unit</code> <i>character</i></dt>
 <dd>Switches outputs between 1000 (<i>k</i>), 1024 (<i>K</i>), 1000000 (<i>m</i>), or 1048576 (<i>M</i>) bytes. Note this does not change the block (bi/bo) fields, which are always measured in blocks.</dd>
-<dt><code>-t</code>, <code>&#8211;timestamp</code></dt>
+<dt><code>-t</code>, <code>--timestamp</code></dt>
 <dd>Append timestamp to each line</dd>
-<dt><code>-w</code>, <code>&#8211;wide</code></dt>
+<dt><code>-w</code>, <code>--wide</code></dt>
 <dd>Wide output mode (useful for systems with higher amount of memory, where the default output mode suffers from unwanted column breakage). The output is wider than 80 characters per line.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Display version information and exit.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Display help and exit.</dd></dl>
 <h2>Field Description For Vm Mode</h2>
 <h3><code>Procs</code></h3>
 <pre>r: The number of runnable processes (running or waiting for run time).
 b: The number of processes blocked waiting for I/O to complete.</pre>
 <h3><code>Memory</code></h3>
-<p>These are affected by the <code>&#8211;unit</code> option. </p>
+<p>These are affected by the <code>--unit</code> option. </p>
 <pre>swpd: the amount of swap memory used.
 free: the amount of idle memory.
 buff: the amount of memory used as buffers.
@@ -58,7 +58,7 @@ cache: the amount of memory used as cache.
 inact: the amount of inactive memory. (<code>-a</code> option)
 active: the amount of active memory. (<code>-a</code> option)</pre>
 <h3><code>Swap</code></h3>
-<p>These are affected by the <code>&#8211;unit</code> option. </p>
+<p>These are affected by the <code>--unit</code> option. </p>
 <pre>si: Amount of memory swapped in from disk (/s).
 so: Amount of memory swapped to disk (/s).</pre>
 <h3><code>IO</code></h3>

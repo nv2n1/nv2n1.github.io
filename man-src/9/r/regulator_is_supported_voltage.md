@@ -13,8 +13,7 @@ description: "regulator_is_supported_voltage – check if a voltage range can be
 <h2>Arguments</h2>
 <p><i>regulator</i></p>
 <dl>
-<dd>
-</dd><dd>Regulator to check.</dd></dl>
+<dd>Regulator to check.</dd></dl>
 <p> <i>min_uV</i></p>
 <dl>
 <dd>Minimum required voltage in uV.</dd></dl>
@@ -29,7 +28,7 @@ description: "regulator_is_supported_voltage – check if a voltage range can be
 <dd>Author.</dd></dl>
 <p> <code>Mark Brown</code> &lt;broonie [at] opensource.wolfsonmicro.com&gt;<br/>
  Wolfson Microelectronics, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;</p>
 <dl>
 <dd>Author.</dd></dl>
 <h2>Copyright</h2>

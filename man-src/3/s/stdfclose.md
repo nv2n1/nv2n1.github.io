@@ -4,6 +4,7 @@ name: "stdfclose"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfclose/"
+description: "std::fclose - std::fclose"
 ---
 
 std::fclose - std::fclose
@@ -49,9 +50,9 @@ int main()
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;opens a file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;opens a file 
 fopen <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;open an existing stream with a different name 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;open an existing stream with a different name 
 freopen <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;flushes the put area buffer and closes the associated file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;flushes the put area buffer and closes the associated file 
 close <i>(public member function of std::basic_filebuf&lt;CharT,Traits&gt;)</i> 

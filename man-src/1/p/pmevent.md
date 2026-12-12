@@ -33,8 +33,7 @@ description: "pmval, pmevent – arbitrary performance metrics value dumper"
 <dt><code>-i</code></dt>
 <dd> <i>instances</i> is a list of one or more instance names for the nominated performance metric &#8211; just these instances will be retrieved and reported (the default is to report all instances). The list must be a single argument, with elements of the list separated by commas and/or white space.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The instance name may be quoted with single (&#8216;) or double (&quot;) quotes for those cases where the instance name contains white space or commas. </p>
 <p> Multiple <code>-i</code> options are allowed as an alternative way of specifying more than one instance of interest. </p>
 <p> As an example, the following are all equivalent: <code> </p>
@@ -62,16 +61,14 @@ $ pmval 'localhost:kernel.all.load[&quot;1 minute&quot;,&quot;5 minute&quot;]'
 <dt><code>-U</code></dt>
 <dd> Performance metric values are retrieved from the set of Performance Co-Pilot (PCP) archive logs identified. The argument is a comma-separated list of names, each of which may be the base name of an archive or the name of a directory containing one or more archives. However, unlike <code>-a</code> every recorded value in the archive for the selected metric and instances is reported (so no interpolation mode, and the sample interval (<code>-t</code> option) is ignored. See also <code>-a</code>.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> At most one of the options <code>-a</code> and <code>-U</code> may be specified.</dd></dl>
 <dt><code>-w</code></dt>
 <dd> Set the width of each column of output to be <i>width</i> columns. If not specified columns are wide enough to accommodate the largest value of the type being printed.</dd>
 <dt><code>-x</code></dt>
 <dd> The given <i>pattern</i> is sent to the performance metric domain agent for the requested <i>metricname</i> before any values are requested. This serves two purposes. Firstly, it provides a mechanism for server-side event filtering that is customisable for individual event streams. In addition, some performance metrics domain agents also use the PMCD store mechanism to provide a basic security model (e.g. for sensitive log files, only a client host with <code><a href="/docs/linux/man/3-pmstore/">pmStore</a></code>(3) access would be able to access the event stream).</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> As <i>pattern</i> may be processed by <code><a href="/docs/linux/man/3-regcomp/">regcomp</a></code>(3) it should be a non-empty string. Use . (dot) for a &#8220;match all&#8221; <i>pattern</i>.</dd></dl>
 <dt><code>-Z</code></dt>
 <dd> By default, <code>pmval</code> reports the time of day according to the local timezone on the system where <code>pmval</code> is run. The <code>-Z</code> option changes the timezone to <i>timezone</i> in the format of the environment variable <code>TZ</code> as described in <code><a href="/docs/linux/man/7-environ/">environ</a></code>(7).</dd>
@@ -117,7 +114,7 @@ $ pmval 'localhost:kernel.all.load[&quot;1 minute&quot;,&quot;5 minute&quot;]'
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>0.0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>0.0&nbsp;&nbsp;&nbsp;</td>
 <td>0
 </td>
 </tr>
@@ -127,22 +124,22 @@ $ pmval 'localhost:kernel.all.load[&quot;1 minute&quot;,&quot;5 minute&quot;]'
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>9.999&nbsp;<wbr></td>
+<td ALIGN=right>9.999&nbsp;</td>
 <td>&gt; 0.9999 and &lt; 9.999
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>99.99&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>99.99&nbsp;&nbsp;</td>
 <td>&gt; 9.999 and &lt; 99.99
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>999.9&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>999.9&nbsp;&nbsp;&nbsp;</td>
 <td>&gt; 99.99 and &lt; 999.9
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>9999.&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>9999.&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>&gt; 999.9 and &lt; 9999
 </td>
 </tr>

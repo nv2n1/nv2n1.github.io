@@ -13,8 +13,7 @@ description: "pci_get_slot – locate PCI device for a given PCI slot"
 <h2>Arguments</h2>
 <p><i>bus</i></p>
 <dl>
-<dd>
-</dd><dd>PCI bus on which desired PCI device resides</dd></dl>
+<dd>PCI bus on which desired PCI device resides</dd></dl>
 <p> <i>devfn</i></p>
 <dl>
 <dd>encodes number of PCI slot in which the desired PCI device resides and the logical device number within that slot in case of multi-function devices.</dd></dl>

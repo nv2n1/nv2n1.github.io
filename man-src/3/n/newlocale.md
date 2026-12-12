@@ -15,8 +15,7 @@ locale_t newlocale(int category_mask, const char *locale,
 void freelocale(locale_t locobj);</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>newlocale</code>(), <code>freelocale</code>():</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Since glibc 2.10:</dt>
 <dd>_XOPEN_SOURCE&nbsp;&gt;=&nbsp;700</dd>
 <dt>Before glibc 2.10:</dt>

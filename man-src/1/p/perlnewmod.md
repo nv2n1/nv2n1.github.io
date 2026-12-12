@@ -5,6 +5,7 @@ name: "perlnewmod"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlnewmod/"
+description: "perlnewmod - preparing a new module for distribution"
 ---
 
 perlnewmod - preparing a new module for distribution 

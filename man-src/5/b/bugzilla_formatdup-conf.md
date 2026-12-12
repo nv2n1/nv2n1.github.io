@@ -4,6 +4,7 @@ name: "bugzilla_formatdup-conf"
 section: "5"
 letter: "b"
 url: "/docs/linux/man/5-bugzilla_formatdup-conf/"
+description: "bugzilla_formatdup.conf - configuration file for libreport."
 ---
 
 bugzilla_formatdup.conf - configuration file for libreport.

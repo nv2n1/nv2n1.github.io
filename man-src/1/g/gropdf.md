@@ -10,9 +10,9 @@ description: "gropdf – PDF driver for groff"
 
 <p> gropdf &#8211; PDF driver for groff </p>
 <h2>SYNOPSIS</h2>
-<p> [ <code>-dels</code> ] [ <code>-F </code><i>dir</i> ] [ <code>-I </code><i>dir</i> ] [ <code>-p </code><i>paper-size</i> ] #.OP -w n [<code>-u</code> [<i>cmapfile</i>]] [ <code>-y </code><i>foundry</i> ] [<i>file</i> &#8230;] <code>-v</code> <code>&#8211;version</code></p>
+<p> [ <code>-dels</code> ] [ <code>-F </code><i>dir</i> ] [ <code>-I </code><i>dir</i> ] [ <code>-p </code><i>paper-size</i> ] #.OP -w n [<code>-u</code> [<i>cmapfile</i>]] [ <code>-y </code><i>foundry</i> ] [<i>file</i> &#8230;] <code>-v</code> <code>--version</code></p>
 <h2>DESCRIPTION</h2>
-<p> <code>gropdf</code> translates the output of GNU <code>troff</code> to PDF. Normally <code>gropdf</code> should be invoked by using the groff command with a <code>-Tpdf</code> option. If no files are given, <code>gropdf</code> reads the standard input. A filename of <code>&#8211;</code> also causes <code>gropdf</code> to read the standard input. PDF output is written to the standard output. When <code>gropdf</code> is run by <code>groff</code> options can be passed to <code>gropdf</code> using <code>groff</code>&#8216;s <code>-P</code> option. </p>
+<p> <code>gropdf</code> translates the output of GNU <code>troff</code> to PDF. Normally <code>gropdf</code> should be invoked by using the groff command with a <code>-Tpdf</code> option. If no files are given, <code>gropdf</code> reads the standard input. A filename of <code>--</code> also causes <code>gropdf</code> to read the standard input. PDF output is written to the standard output. When <code>gropdf</code> is run by <code>groff</code> options can be passed to <code>gropdf</code> using <code>groff</code>&#8216;s <code>-P</code> option. </p>
 <p> See section &#8220;Font Installation&#8221; below for a guide how to install fonts for <code>gropdf</code>.</p>
 <h2>OPTIONS</h2>
 <p> Whitespace is permitted between a command-line option and its argument.</p>
@@ -25,8 +25,7 @@ description: "gropdf – PDF driver for groff"
 <dd> Prepend directory <i>dir</i>/dev<i>name</i> to the search path for font, and device description files; <i>name</i> is the name of the device, usually <code>pdf</code>.</dd>
 <dt><code>-I</code><i> dir</i></dt>
 <dd> This option may be used to add a directory to the search path for files named in <code>\X&#8217;pdf: pdfpic&#8217;</code> escape. The current directory is always searched first. This option may be specified more than once; the directories are then searched in the order specified.</dd>
-<dt>
-</dt><dd> No directory search is performed for files with an absolute file name.</dd>
+<dd> No directory search is performed for files with an absolute file name.</dd>
 <dt><code>-l</code></dt>
 <dd> Orient the document in landscape format.</dd>
 <dt><code>-p</code><i> paper-size</i></dt>
@@ -36,7 +35,7 @@ description: "gropdf – PDF driver for groff"
 <dt><code>-u</code></dt>
 <dd> [<i>cmapfile</i>] <code>Gropdf</code> normally includes a ToUnicode CMap with any font created using <i>text.enc</i> as the encoding file, this makes it easier to search for words which contain ligatures. You can include your own CMap by specifying a <i>cmapfile</i> or have no CMap at all by omitting the argument.</dd>
 <dt><code>-v</code></dt>
-<dd> <code>&#8211;version</code> Print the version number and exit.</dd>
+<dd> <code>--version</code> Print the version number and exit.</dd>
 <dt><code>-y</code><i> foundry</i></dt>
 <dd> Set the foundry to use for selecting fonts of the same name.</dd></dl>
 <h2>USAGE</h2>
@@ -46,15 +45,13 @@ description: "gropdf – PDF driver for groff"
 <p> <code>gropdf</code> supports the concept of foundries, that is different versions of basically the same font. During install a <i>Foundry</i> file controls where fonts are found and builds <code>groff</code> fonts from the files it discovers on your system. </p>
 <p> Each font description file must contain a command</p>
 <dl>
-<dt>
-</dt><dd> <code>internalname&nbsp;</code><i>psname</i></dd></dl>
+<dd> <code>internalname&nbsp;</code><i>psname</i></dd></dl>
 <p> which says that the PostScript name of the font is <i>psname</i>. Lines starting with <code>#</code> and blank lines are ignored. The code for each character given in the font file must correspond to the code in the default encoding for the font. This code can be used with the <code>\N</code> escape sequence in <code>troff</code> to select the character, even if the character does not have a groff name. Every character in the font file must exist in the PostScript font, and the widths given in the font file must match the widths used in the PostScript font. </p>
 <p> Note that <code>gropdf</code> is currently only able to display the first 256 glyphs in any font. This restriction will be lifted in a later version. </p>
 <p> <code>gropdf</code> can automatically include the downloadable fonts necessary to print the document. Fonts may be in PFA or PFB format. </p>
 <p> Any downloadable fonts which should, when required, be included by <code>gropdf</code> must be listed in the file <i>/usr/:share/:groff/:1.22.4/:font/devpdf/download</i>; this should consist of lines of the form</p>
 <dl>
-<dt>
-</dt><dd> <i>foundry font filename</i></dd></dl>
+<dd> <i>foundry font filename</i></dd></dl>
 <p> where <i>foundry</i> is the foundry name or blank for the default foundry. <i>font</i> is the PostScript name of the font, and <i>filename</i> is the name of the file containing the font; lines beginning with <code>#</code> and blank lines are ignored; fields must be separated by tabs (spaces are <code>not</code> allowed); <i>filename</i> is searched for using the same mechanism that is used for groff font metric files. The <i>download</i> file itself is also searched for using this mechanism; currently, only the first found file in the font path is used. Foundry names are usually a single character (such as &#8216;U&#8217; for the URW Foundry) or blank for the default foundry. This default uses the same fonts as <code>ghostscript</code> uses when it embeds fonts in a PDF file. </p>
 <p> In the default setup there are styles called <code>R</code>, <code>I</code>, <code>B</code>, and <code>BI</code> mounted at font positions 1 to~4. The fonts are grouped into families <code>A</code>, <code>BM</code>, <code>C</code>, <code>H</code>, <code>HN</code>, <code>N</code>, <code>P</code>, and~<code>T</code> having members in each of these styles:</p>
 <dl>
@@ -82,14 +79,12 @@ description: "gropdf – PDF driver for groff"
 <dd> Again used by <code>gpic</code> to restore after rotation.</dd>
 <dt><code>\X&#8217;ps: exec </code><i>n </i><code>setlinejoin&#8217;</code></dt>
 <dd> where <i>n</i> can be one of the following values.</dd>
-<dt>
-</dt><dd> 0 = Miter join<br/>
+<dd> 0 = Miter join<br/>
  1 = Round join<br/>
  2 = Bevel join</dd>
 <dt><code>\X&#8217;ps: exec </code><i>n </i><code>setlinecap&#8217;</code></dt>
 <dd> where <i>n</i> can be one of the following values.</dd>
-<dt>
-</dt><dd> 0 = Butt cap<br/>
+<dd> 0 = Butt cap<br/>
  1 = Round cap, and<br/>
  2 = Projecting square cap</dd></dl>
 <dl>
@@ -97,8 +92,7 @@ description: "gropdf – PDF driver for groff"
 <dd> All the <i>pdfmark</i> macros installed by using <i>-m pdfmark</i> or <i>-m mspdf</i> (see documentation in <i>pdfmark.pdf</i>). A subset of these macros are installed automatically when you use <code>-Tpdf</code> so you should not need to use &#8216;-m pdfmark&#8217; for using most of the PDF functionality.</dd></dl>
 <p> <code>gropdf</code> also supports a subset of the commands introduced in present.tmac. Specifically it supports:-</p>
 <dl>
-<dt>
-</dt><dd> PAUSE<br/>
+<dd> PAUSE<br/>
  BLOCKS<br/>
  BLOCKE</dd></dl>
 <p> Which allows you to create presentation type PDFs. Many of the other commands are already available in other macro packages. </p>
@@ -132,13 +126,11 @@ description: "gropdf – PDF driver for groff"
 <dd> <code>\X&#8217;pdf: markrestart&#8217;</code> If you are using page traps to produce headings, footings, etc., you need to use these in case a &#8216;hot spot&#8217; crosses a page boundary, otherwise any text output by the heading or footing macro will be marked as part of the &#8216;hot spot&#8217;. To stop this happening just place &#8216;.pdfmarksuspend&#8217; and &#8216;.pdfmarkrestart&#8217; at the start and end of the page trap macro, respectively. (These are just convenience macros which emit the \X code. These macros must only be used within page traps.)</dd>
 <dt><code>\X&#8217;pdf: transition&#8217;</code>feature mode duration dimension motion direction scale bool</dt>
 <dd> where</dd>
-<dt>
-</dt><dd> <i>feature</i> can be either SLIDE or BLOCK. When it is SLIDE the transition is used when a new slide is introduced to the screen, if BLOCK then this transition is used for the individual blocks which make up the slide.<br/>
+<dd> <i>feature</i> can be either SLIDE or BLOCK. When it is SLIDE the transition is used when a new slide is introduced to the screen, if BLOCK then this transition is used for the individual blocks which make up the slide.<br/>
  <i>mode</i> is the transition type between slides:-</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>Split</code> &#8211; Two lines sweep across the screen, revealing the new page. The lines may be either horizontal or vertical and may move inward from the edges of the page or outward from the center, as specified by the <i>dimension</i> and <i>motion</i> entries, respectively.<br/>
+<dd> <code>Split</code> &#8211; Two lines sweep across the screen, revealing the new page. The lines may be either horizontal or vertical and may move inward from the edges of the page or outward from the center, as specified by the <i>dimension</i> and <i>motion</i> entries, respectively.<br/>
  <code>Blinds</code> &#8211; Multiple lines, evenly spaced across the screen, synchronously sweep in the same direction to reveal the new page. The lines may be either horizontal or vertical, as specified by the <i>dimension</i><br/>
 &nbsp;entry. Horizontal lines move downward; vertical lines move to the right.<br/>
  <code>Box</code> &#8211; A rectangular box sweeps inward from the edges of the page or outward from the center, as specified by the <i>motion</i> entry, revealing the new page.<br/>
@@ -152,35 +144,26 @@ description: "gropdf – PDF driver for groff"
  <code>Uncover</code> &#8211; (PDF 1.5) The old page slides off the screen in the direction specified by <i>direction</i>, uncovering the new page in the direction specified by <i>direction</i>.<br/>
  <code>Fade</code> &#8211; (PDF 1.5) The new page gradually becomes visible through the old one.</dd></dl>
 </dl>
-<dt>
-</dt><dd> <i>duration</i> is the length of the transition in seconds (default 1).</dd></dl>
+<dd> <i>duration</i> is the length of the transition in seconds (default 1).</dd></dl>
 <dl>
-<dt>
-</dt><dd> <i>dimension</i> (Optional; <code>Split</code> and <code>Blinds</code> transition styles only) The dimension in which the specified transition effect shall occur: <code>H</code> Horizontal, or <code>V</code> Vertical.</dd></dl>
+<dd> <i>dimension</i> (Optional; <code>Split</code> and <code>Blinds</code> transition styles only) The dimension in which the specified transition effect shall occur: <code>H</code> Horizontal, or <code>V</code> Vertical.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <i>motion</i> (Optional; <code>Split</code>, <code>Box</code> and <code>Fly</code> transition styles only) The direction of motion for the specified transition effect: <code>I</code> Inward from the edges of the page, or <code>O</code> Outward from the center of the page.</dd></dl>
+<dd> <i>motion</i> (Optional; <code>Split</code>, <code>Box</code> and <code>Fly</code> transition styles only) The direction of motion for the specified transition effect: <code>I</code> Inward from the edges of the page, or <code>O</code> Outward from the center of the page.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <i>direction</i> (Optional; <code>Wipe</code>, <code>Glitter</code>, <code>Fly</code>, <code>Cover</code>, <code>Uncover</code> and <code>Push</code> transition styles only) The direction in which the specified transition effect shall moves, expressed in degrees counterclockwise starting from a left-to-right direction. If the value is a number, it shall be one of: <code>0</code> = Left to right, <code>90</code> = Bottom to top (Wipe only), <code>180</code> = Right to left (Wipe only), <code>270</code> = Top to bottom, <code>315</code> = Top-left to bottom-right (Glitter only) The value can be <code>None</code>, which is relevant only for the <code>Fly</code> transition when the value of <i>scale</i> is not 1.0.</dd></dl>
+<dd> <i>direction</i> (Optional; <code>Wipe</code>, <code>Glitter</code>, <code>Fly</code>, <code>Cover</code>, <code>Uncover</code> and <code>Push</code> transition styles only) The direction in which the specified transition effect shall moves, expressed in degrees counterclockwise starting from a left-to-right direction. If the value is a number, it shall be one of: <code>0</code> = Left to right, <code>90</code> = Bottom to top (Wipe only), <code>180</code> = Right to left (Wipe only), <code>270</code> = Top to bottom, <code>315</code> = Top-left to bottom-right (Glitter only) The value can be <code>None</code>, which is relevant only for the <code>Fly</code> transition when the value of <i>scale</i> is not 1.0.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <i>scale</i> (Optional; PDF 1.5; <code>Fly</code> transition style only) The starting or ending scale at which the changes shall be drawn. If <i>motion</i> specifies an inward transition, the scale of the changes drawn shall progress from <i>scale</i> to 1.0 over the course of the transition. If <i>motion</i> specifies an outward transition, the scale of the changes drawn shall progress from 1.0 to <i>scale</i> over the course of the transition</dd></dl>
+<dd> <i>scale</i> (Optional; PDF 1.5; <code>Fly</code> transition style only) The starting or ending scale at which the changes shall be drawn. If <i>motion</i> specifies an inward transition, the scale of the changes drawn shall progress from <i>scale</i> to 1.0 over the course of the transition. If <i>motion</i> specifies an outward transition, the scale of the changes drawn shall progress from 1.0 to <i>scale</i> over the course of the transition</dd></dl>
 <dl>
-<dt>
-</dt><dd> <i>bool</i> (Optional; PDF 1.5; <code>Fly</code> transition style only) If <code>true</code>, the area that shall be flown in is rectangular and opaque.</dd></dl>
+<dd> <i>bool</i> (Optional; PDF 1.5; <code>Fly</code> transition style only) If <code>true</code>, the area that shall be flown in is rectangular and opaque.</dd></dl>
 <dl>
-<dt>
-</dt><dd> This command can be used by calling the macro <code>.pdftransition</code> using the parameters described above. Any of the parameters may be replaced with a &quot;.&quot; which signifies the parameter retains its previous value, also any trailing missing parameters are ignored.</dd></dl>
+<dd> This command can be used by calling the macro <code>.pdftransition</code> using the parameters described above. Any of the parameters may be replaced with a &quot;.&quot; which signifies the parameter retains its previous value, also any trailing missing parameters are ignored.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <code>Note:</code> not all PDF Readers support any or all these transitions.</dd></dl>
+<dd> <code>Note:</code> not all PDF Readers support any or all these transitions.</dd></dl>
 <h3>Importing graphics</h3>
 <p> <code>gropdf</code> only supports importing other PDF files as graphics. But that PDF file may contain any of the graphic formats supported by the PDF standard (such as JPEG, PNG, GIF, etc.). So any application which outputs PDF can be used as an embedded file in <code>gropdf</code>. The PDF file you wish to insert must be a single page and the drawing must just fit inside the media size of the PDF file. So, in <code><a href="/docs/linux/man/1-inkscape/">inkscape</a></code>(1) or <code><a href="/docs/linux/man/1-gimp/">gimp</a></code>(1) (for example) make sure the canvas size just fits the image. </p>
 <p> The PDF parser used in <code>gropdf</code> has not been rigorously tested with all possible applications which produce PDFs. If you find a single page PDF which fails to import properly, it is worth running it through the <code>pdftk</code>(1) program by issuing the command:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>pdftk</code> <i>oldfile.pdf</i> <code>output</code> <i>newfile.pdf</i></dd></dl>
 <p> You may find that <i>newfile.pdf</i> will now load successfully.</p>
 <h3>TrueType and other font formats</h3>
@@ -188,34 +171,24 @@ description: "gropdf – PDF driver for groff"
 <h2>FONT INSTALLATION</h2>
 <p> This section gives a summary of the above explanations; it can serve as a step-by-step font installation guide for <code>gropdf</code>.</p>
 <dl>
-<dt>
-</dt><dd> &bull;&nbsp;<wbr>&nbsp; Convert your font to something groff understands. This is either a PostScript Type~1 font in either PFA or PFB, together with an AFM file.</dd>
-<dt>
-</dt><dd> The very first line in a PFA/PFB file contains this:</dd>
+<dd> &bull;&nbsp;&nbsp; Convert your font to something groff understands. This is either a PostScript Type~1 font in either PFA or PFB, together with an AFM file.</dd>
+<dd> The very first line in a PFA/PFB file contains this:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>%!PS-AdobeFont-1.0:</code></dd></dl>
+<dd> <code>%!PS-AdobeFont-1.0:</code></dd></dl>
 </dl>
-<dt>
-</dt><dd> A PFB file has this also in the first line, but the string is preceded with some binary bytes.</dd>
-<dt>
-</dt><dd> &bull;&nbsp;<wbr>&nbsp; Convert the AFM file to a groff font description file with the <code><a href="/docs/linux/man/1-afmtodit/">afmtodit</a></code>(1) program. An example call is</dd>
+<dd> A PFB file has this also in the first line, but the string is preceded with some binary bytes.</dd>
+<dd> &bull;&nbsp;&nbsp; Convert the AFM file to a groff font description file with the <code><a href="/docs/linux/man/1-afmtodit/">afmtodit</a></code>(1) program. An example call is</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> afmtodit Foo-Bar-Bold.afm map/textmap FBB</dd></dl>
+<dd> afmtodit Foo-Bar-Bold.afm map/textmap FBB</dd></dl>
 </dl>
-<dt>
-</dt><dd> which converts the metric file &#8216;Foo-Bar-Bold.afm&#8217; to the groff font &#8216;FBB&#8217;. If you have a font family which comes with normal, bold, italic, and bold italic faces, it is recommended to use the letters <code>R</code>, <code>B</code>, <code>I</code>, and <code>BI</code>, respectively, as postfixes in the groff font names to make groff&#8217;s &#8216;.fam&#8217; request work. An example is groff&#8217;s built-in Times-Roman font: The font family name is <code>T</code>, and the groff font names are <code>TR</code>, <code>TB</code>, <code>TI</code>, and <code>TBI</code>.</dd>
-<dt>
-</dt><dd> &bull;&nbsp;<wbr>&nbsp; Install both the groff font description files and the fonts in a &#8216;devpdf&#8217; subdirectory of the font path which groff finds. See section &#8220;Environment&#8221; in <code><a href="/docs/linux/man/1-troff/">troff</a></code>(1) for the actual value of the font path. Note that groff doesn&#8217;t use the AFM files (but it is a good idea to store them anyway).</dd>
-<dt>
-</dt><dd> &bull;&nbsp;<wbr>&nbsp; Register all fonts which must be downloaded to the printer in the <i>devpdf/download</i> file. Only the first occurrence of this file in the font path is read. This means that you should copy the default <i>download</i> file to the first directory in your font path and add your fonts there. To continue the above example we assume that the PS font name for Foo-Bar-Bold.pfa is &#8216;XY-Foo-Bar-Bold&#8217; (the PS font name is stored in the <code>internalname</code> field in the <i>FBB</i> file) and belongs to foundry &#8216;F&#8217; thus the following line should be added to <i>download</i>:</dd>
+<dd> which converts the metric file &#8216;Foo-Bar-Bold.afm&#8217; to the groff font &#8216;FBB&#8217;. If you have a font family which comes with normal, bold, italic, and bold italic faces, it is recommended to use the letters <code>R</code>, <code>B</code>, <code>I</code>, and <code>BI</code>, respectively, as postfixes in the groff font names to make groff&#8217;s &#8216;.fam&#8217; request work. An example is groff&#8217;s built-in Times-Roman font: The font family name is <code>T</code>, and the groff font names are <code>TR</code>, <code>TB</code>, <code>TI</code>, and <code>TBI</code>.</dd>
+<dd> &bull;&nbsp;&nbsp; Install both the groff font description files and the fonts in a &#8216;devpdf&#8217; subdirectory of the font path which groff finds. See section &#8220;Environment&#8221; in <code><a href="/docs/linux/man/1-troff/">troff</a></code>(1) for the actual value of the font path. Note that groff doesn&#8217;t use the AFM files (but it is a good idea to store them anyway).</dd>
+<dd> &bull;&nbsp;&nbsp; Register all fonts which must be downloaded to the printer in the <i>devpdf/download</i> file. Only the first occurrence of this file in the font path is read. This means that you should copy the default <i>download</i> file to the first directory in your font path and add your fonts there. To continue the above example we assume that the PS font name for Foo-Bar-Bold.pfa is &#8216;XY-Foo-Bar-Bold&#8217; (the PS font name is stored in the <code>internalname</code> field in the <i>FBB</i> file) and belongs to foundry &#8216;F&#8217; thus the following line should be added to <i>download</i>:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>F XY-Foo-Bar-Bold Foo-Bar-Bold.pfa</code></dd></dl>
+<dd> <code>F XY-Foo-Bar-Bold Foo-Bar-Bold.pfa</code></dd></dl>
 <p> Use a tab character to separate the fields, and the &#8216;foundry&#8217; field should be null for the default foundry.</dl>
 </dl>
 <h2>ENVIRONMENT</h2>

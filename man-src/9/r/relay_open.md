@@ -13,8 +13,7 @@ description: "relay_open – create a new relay channel"
 <h2>Arguments</h2>
 <p><i>base_filename</i></p>
 <dl>
-<dd>
-</dd><dd>base name of files to create, <code>NULL</code> for buffering only</dd></dl>
+<dd>base name of files to create, <code>NULL</code> for buffering only</dd></dl>
 <p> <i>parent</i></p>
 <dl>
 <dd>dentry of parent directory, <code>NULL</code> for root directory or buffer</dd></dl>

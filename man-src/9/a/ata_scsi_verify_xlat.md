@@ -13,8 +13,7 @@ description: "ata_scsi_verify_xlat – Translate SCSI VERIFY command into an ATA
 <h2>Arguments</h2>
 <p><i>qc</i></p>
 <dl>
-<dd>
-</dd><dd>Storage for translated ATA taskfile</dd></dl>
+<dd>Storage for translated ATA taskfile</dd></dl>
 <h2>Description</h2>
 <p>Converts SCSI VERIFY command to an ATA READ VERIFY command. </p>
 <p> LOCKING: spin_lock_irqsave(host lock)</p>

@@ -4,6 +4,7 @@ name: "ncl_agdshn"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_agdshn/"
+description: "AGDSHN - Provides an easy way to generate the names of parameters in the group 'DASH/PATTERN.', for use in calls to AGSETC and AGGETC."
 ---
 
 AGDSHN - Provides an easy way to generate the names of parameters in the group 'DASH/PATTERN.', for use in calls to AGSETC and AGGETC. 

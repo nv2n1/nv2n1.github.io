@@ -4,6 +4,7 @@ name: "skb_store_bits"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_store_bits/"
+description: "skb_store_bits - store bits from kernel buffer to skb"
 ---
 
 skb_store_bits - store bits from kernel buffer to skb
@@ -15,7 +16,7 @@ skb_store_bits - store bits from kernel buffer to skb
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>destination buffer</dd></dl>
+<dl><dd>destination buffer</dd></dl>
  
 
  <i>offset</i>

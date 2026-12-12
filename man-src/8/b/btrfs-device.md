@@ -121,7 +121,7 @@ description: "btrfs-device – manage devices of btrfs filesystems"
 <dl>
 <dd>We want to increase the total size of the filesystem and keep the profiles. The size of the new device <i>/dev/sdb</i> is 100GiB. </dd>
 <dl>
-<dd></dd>
+
 <pre>$ btrfs device add /dev/sdb /mnt</pre>
 </dl>
 <p> The amount of free data space increases by less than 100GiB, some space is allocated for metadata.</dl>
@@ -131,7 +131,7 @@ description: "btrfs-device – manage devices of btrfs filesystems"
 <p> The constraint for RAID1 gives us at most 50GiB of usable space and exactly 2 copies will be stored on the devices. </p>
 <p> First we&#8217;ll convert the metadata. As the metadata occupy less than 50GiB and there&#8217;s enough workspace for the conversion process, we can do: </p>
 <dl>
-<dd></dd>
+
 <pre>$ btrfs balance start -mconvert=raid1 /mnt</pre>
 </dl>
 <p> This operation can take a while, because all metadata have to be moved and all block pointers updated. Depending on the physical locations of the old and new blocks, the disk seeking is the key factor affecting performance. </p>
@@ -152,7 +152,7 @@ description: "btrfs-device – manage devices of btrfs filesystems"
 <dl>
 <dd>Device removal must satisfy the profile constraints, otherwise the command fails. For example: </dd>
 <dl>
-<dd></dd>
+
 <pre>$ btrfs device remove /dev/sda /mnt
 ERROR: error removing device '/dev/sda': unable to go below two devices on raid1</pre>
 </dl>

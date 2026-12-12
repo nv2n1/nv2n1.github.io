@@ -22,8 +22,7 @@ description: "kbookmarkmerger – A program for merging a given set of bookmarks
 <p> m[blue]<code>Konqueror manual</code>m[][1]</p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 joe [at] hal9000:~&gt; <code>kbookmarkmerger </code><code>/usr/local/extra-bookmarks</code>
 </pre>
@@ -31,8 +30,7 @@ joe [at] hal9000:~&gt; <code>kbookmarkmerger </code><code>/usr/local/extra-bookm
 <p> Merges all bookmark files stored in /usr/local/extra-bookmarks into joe&#8217;s list of bookmarks.</p>
 <h2>STANDARDS</h2>
 <dl>
-<dt>
-</dt><dd> m[blue]<code>XBEL specification</code>m[][2]</dd></dl>
+<dd> m[blue]<code>XBEL specification</code>m[][2]</dd></dl>
 <h2>RESTRICTIONS</h2>
 <p> When determining whether a given bookmark file has been merged into the user&#8217;s bookmarks already or not, <code>kbookmarkmerger</code> merely looks at the filename of the bookmark file &#8211; the contents are not checked at all. This means that changing a bookmark file which was already merged into a user&#8217;s bookmarks will not trigger merging it once again. </p>
 <p> Also note that in case a user modifies a bookmark which was merged into his setup, the original bookmark file will be left unmodified.</p>
@@ -41,18 +39,15 @@ joe [at] hal9000:~&gt; <code>kbookmarkmerger </code><code>/usr/local/extra-bookm
 <h2>AUTHOR</h2>
 <p> <code>Frerich Raabe</code> &lt;raabe [at] kde.org&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>
 <h2>NOTES</h2>
 <dl>
 <dt> 1.</dt>
 <dd> Konqueror manual</dd>
 <dl>
-<dt>
-</dt><dd> help:/konqueror/index.html</dd></dl>
+<dd> help:/konqueror/index.html</dd></dl>
 <dt> 2.</dt>
 <dd> XBEL specification</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://pyxml.sourceforge.net/topics/xbel/">http://pyxml.sourceforge.net/topics/xbel/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://pyxml.sourceforge.net/topics/xbel/">http://pyxml.sourceforge.net/topics/xbel/</a></dd></dl>
 </dl>

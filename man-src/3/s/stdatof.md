@@ -4,6 +4,7 @@ name: "stdatof"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatof/"
+description: "std::atof - std::atof"
 ---
 
 std::atof - std::atof
@@ -15,20 +16,20 @@ std::atof - std::atof
 Interprets a floating point value in a byte string pointed to by str. 
 Function discards any whitespace characters (as determined by std::isspace()) until first non-whitespace character is found. Then it takes as many characters as possible to form a valid floating-point representation and converts them to a floating-point value. The valid floating-point value can be one of the following: 
 * decimal floating-point expression. It consists of the following parts: 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* (optional) plus or minus sign 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* nonempty sequence of decimal digits optionally containing decimal-point character (as determined by the current C locale) (defines significand) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* (optional) e or E followed with optional minus or plus sign and nonempty sequence of decimal digits (defines exponent) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* (optional) plus or minus sign 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* nonempty sequence of decimal digits optionally containing decimal-point character (as determined by the current C locale) (defines significand) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* (optional) e or E followed with optional minus or plus sign and nonempty sequence of decimal digits (defines exponent) 
 * binary floating-point expression. It consists of the following parts: 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* (optional) plus or minus sign 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* 0x or 0X 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* nonempty sequence of hexadecimal digits optionally containing a decimal-point character (as determined by the current C locale) (defines significand) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* (optional) p or P followed with optional minus or plus sign and nonempty sequence of decimal digits (defines exponent) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* (optional) plus or minus sign 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* 0x or 0X 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* nonempty sequence of hexadecimal digits optionally containing a decimal-point character (as determined by the current C locale) (defines significand) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* (optional) p or P followed with optional minus or plus sign and nonempty sequence of decimal digits (defines exponent) 
 * infinity expression. It consists of the following parts: 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* (optional) plus or minus sign 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* INF or INFINITY ignoring case 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* (optional) plus or minus sign 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* INF or INFINITY ignoring case 
 * not-a-number expression. It consists of the following parts: 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* (optional) plus or minus sign 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;* NAN or NAN(char_sequence) ignoring case of the NAN part. char_sequence can only contain digits, Latin letters, and underscores. The result is a quiet NaN floating-point value. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* (optional) plus or minus sign 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;* NAN or NAN(char_sequence) ignoring case of the NAN part. char_sequence can only contain digits, Latin letters, and underscores. The result is a quiet NaN floating-point value. 
 * any other expression that may be accepted by the currently installed C locale 
 
 <h2>Parameters</h2>
@@ -56,12 +57,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;1.23e-08 
-&nbsp;<wbr>&nbsp;0.012 
-&nbsp;<wbr>&nbsp;1.5e+17 
-&nbsp;<wbr>&nbsp;-107.75 
-&nbsp;<wbr>&nbsp;inf 
-&nbsp;<wbr>&nbsp;nan
+&nbsp;&nbsp;1.23e-08 
+&nbsp;&nbsp;0.012 
+&nbsp;&nbsp;1.5e+17 
+&nbsp;&nbsp;-107.75 
+&nbsp;&nbsp;inf 
+&nbsp;&nbsp;nan
 
 <h2>See also</h2>
 

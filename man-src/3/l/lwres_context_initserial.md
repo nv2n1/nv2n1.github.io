@@ -14,13 +14,13 @@ description: "lwres_context_create, lwres_context_destroy, lwres_context_nextser
 #include &lt;lwres/lwres.h&gt;
 </code></pre>
 <dl>
-<dt> <code>lwres_result_t lwres_context_create(lwres_context_t&nbsp;<wbr>**</code><i>contextp</i><code>, void&nbsp;<wbr>*</code><i>arg</i><code>, lwres_malloc_t&nbsp;<wbr></code><i>malloc_function</i><code>, lwres_free_t&nbsp;<wbr></code><i>free_function</i><code>);</code></dt>
-<dt> <code>lwres_result_t lwres_context_destroy(lwres_context_t&nbsp;<wbr>**</code><i>contextp</i><code>);</code></dt>
-<dt> <code>void lwres_context_initserial(lwres_context_t&nbsp;<wbr>*</code><i>ctx</i><code>, lwres_uint32_t&nbsp;<wbr></code><i>serial</i><code>);</code></dt>
-<dt> <code>lwres_uint32_t lwres_context_nextserial(lwres_context_t&nbsp;<wbr>*</code><i>ctx</i><code>);</code></dt>
-<dt> <code>void lwres_context_freemem(lwres_context_t&nbsp;<wbr>*</code><i>ctx</i><code>, void&nbsp;<wbr>*</code><i>mem</i><code>, size_t&nbsp;<wbr></code><i>len</i><code>);</code></dt>
-<dt> <code>void lwres_context_allocmem(lwres_context_t&nbsp;<wbr>*</code><i>ctx</i><code>, size_t&nbsp;<wbr></code><i>len</i><code>);</code></dt>
-<dt> <code>void * lwres_context_sendrecv(lwres_context_t&nbsp;<wbr>*</code><i>ctx</i><code>, void&nbsp;<wbr>*</code><i>sendbase</i><code>, int&nbsp;<wbr></code><i>sendlen</i><code>, void&nbsp;<wbr>*</code><i>recvbase</i><code>, int&nbsp;<wbr></code><i>recvlen</i><code>, int&nbsp;<wbr>*</code><i>recvd_len</i><code>);</code></dt></dl>
+<dt> <code>lwres_result_t lwres_context_create(lwres_context_t&nbsp;**</code><i>contextp</i><code>, void&nbsp;*</code><i>arg</i><code>, lwres_malloc_t&nbsp;</code><i>malloc_function</i><code>, lwres_free_t&nbsp;</code><i>free_function</i><code>);</code></dt>
+<dt> <code>lwres_result_t lwres_context_destroy(lwres_context_t&nbsp;**</code><i>contextp</i><code>);</code></dt>
+<dt> <code>void lwres_context_initserial(lwres_context_t&nbsp;*</code><i>ctx</i><code>, lwres_uint32_t&nbsp;</code><i>serial</i><code>);</code></dt>
+<dt> <code>lwres_uint32_t lwres_context_nextserial(lwres_context_t&nbsp;*</code><i>ctx</i><code>);</code></dt>
+<dt> <code>void lwres_context_freemem(lwres_context_t&nbsp;*</code><i>ctx</i><code>, void&nbsp;*</code><i>mem</i><code>, size_t&nbsp;</code><i>len</i><code>);</code></dt>
+<dt> <code>void lwres_context_allocmem(lwres_context_t&nbsp;*</code><i>ctx</i><code>, size_t&nbsp;</code><i>len</i><code>);</code></dt>
+<dt> <code>void * lwres_context_sendrecv(lwres_context_t&nbsp;*</code><i>ctx</i><code>, void&nbsp;*</code><i>sendbase</i><code>, int&nbsp;</code><i>sendlen</i><code>, void&nbsp;*</code><i>recvbase</i><code>, int&nbsp;</code><i>recvlen</i><code>, int&nbsp;*</code><i>recvd_len</i><code>);</code></dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>lwres_context_create()</code></p>
 <dd>creates a <code>lwres_context_t</code> structure for use in lightweight resolver operations. It holds a socket and other data needed for communicating with a resolver daemon. The new <code>lwres_context_t</code> is returned through <i>contextp</i>, a pointer to a <code>lwres_context_t</code> pointer. This <code>lwres_context_t</code> pointer must initially be NULL, and is modified to point to the newly created <code>lwres_context_t</code>. </dd>

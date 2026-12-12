@@ -4,6 +4,7 @@ name: "stderror_conditionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stderror_conditionoperator/"
+description: "std::error_condition::operator= - std::error_condition::operator="
 ---
 
 std::error_condition::operator= - std::error_condition::operator=

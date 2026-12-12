@@ -11,8 +11,7 @@ description: "npm-owner – Manage package owners"
 <p> <code>npm-owner</code> &#8211; Manage package owners </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm owner add&lt;user&gt;[&lt;@scope&gt; / ]&lt;pkg&gt;
     npm owner rm&lt;user&gt;[&lt;@scope&gt; / ]&lt;pkg&gt;
@@ -33,7 +32,7 @@ npm owner add&lt;user&gt;[&lt;@scope&gt; / ]&lt;pkg&gt;
 </dl>
 </dl>
 <p> Note that there is only one level of access. Either you can modify a package, or you can&#8217;t. Future versions may contain more fine-grained access levels, but that is not implemented at this time. </p>
-<p> If you have two-factor authentication enabled with <code>auth-and-writes</code> then you&#8217;ll need to include an otp on the command line when changing ownership with <code>&#8211;otp</code>.</p>
+<p> If you have two-factor authentication enabled with <code>auth-and-writes</code> then you&#8217;ll need to include an otp on the command line when changing ownership with <code>--otp</code>.</p>
 <h3>See Also</h3>
 <dl>
 <dl>

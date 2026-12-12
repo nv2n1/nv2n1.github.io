@@ -32,8 +32,7 @@ description: "qsub, qsh, qlogin, qrsh, qalter, qresub – submit jobs to xxQS_NA
 <p> For <i>qsub</i>, <i>qsh</i>, <i>qrsh</i>, and <i>qlogin</i> the administrator and the user may define default request files (see which can contain any of the options described below. If an option in a default request file is understood by <i>qsub</i> and <i>qlogin</i> but not by <i>qsh</i> the option is silently ignored if <i>qsh</i> is invoked. Thus you can maintain shared default request files for both <i>qsub</i> and <i>qsh</i>. </p>
 <p> A cluster-wide default request file may be placed under <i>$xxQS_NAME_Sxx_ROOT/$xxQS_NAME_Sxx_CELL/common/xxqs_name_sxx_request</i>. User private default request files are processed under the locations <i>$HOME/.xxqs_name_sxx_request</i> and <i>$cwd/.xxqs_name_sxx_request</i>. The working directory local default request file has the highest precedence, then the home directory file and then the cluster global file. The option arguments, the embedded script flags and the options in the default request files are processed in the following order: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 left to right in the script line,
 left to right in the default request files,
@@ -125,8 +124,7 @@ linear : [number[:socket, core]] striding : number : n[:socket, core] explicit :
 <dt><i>interval</i></dt>
 <dd> Checkpoint in the specified interval (a <code>time_specifier</code> per</dd></dl>
 </dl>
-<dt>
-</dt><dd> The minimum CPU interval is defined in the queue configuration (see for details). If <i>interval</i> is specified, the maximum of that and the queue&#8217;s minimum CPU interval is used (to ensure that a machine is not overloaded by checkpoints being generated too frequently). </dd>
+<dd> The minimum CPU interval is defined in the queue configuration (see for details). If <i>interval</i> is specified, the maximum of that and the queue&#8217;s minimum CPU interval is used (to ensure that a machine is not overloaded by checkpoints being generated too frequently). </dd>
 <p> The value specified with this option or the corresponding value specified in <i>qmon</i> will be passed to defined JSV instances. The <i>interval</i> will be available as parameter with the name <code>c_interval</code>. The character sequence specified will be available as parameter with the name <code>c_occasion</code>. Please note that if you change <code>c_occasion</code> via JSV, then the last setting of <code>c_interval</code> will be overwritten, and vice versa. (See <code>-jsv</code> option below or find more information concerning JSV in</p>
 <dt><code>-ckpt</code> <i>ckpt_name</i></dt>
 <dd> Available for <i>qsub</i> and <i>qalter</i> only. </dd>
@@ -335,7 +333,7 @@ $TASK_ID    array job task index number
 <p> Defines or redefines the priority of the job relative to other jobs. <i>priority</i> is an integer in the range -1023 to 1024. The default priority value for jobs is 0. </p>
 <p> Users may only decrease the priority of their jobs. xxQS_NAMExx managers and administrators may also increase the priority associated with jobs. If a pending job has higher priority, it is eligible for being dispatched earlier by the xxQS_NAMExx scheduler. </p>
 <p> If this option or a corresponding value in <i>qmon</i> is specified and the priority is not 0 then this value will be passed to defined JSV instances as parameter with the name <code>p</code>. (See <code>-jsv</code> option above or find more information concerning JSV in</p>
-<dt><code>-pe</code> <i>parallel_environment n</i>[<code>&#8211;</code>[<i>m</i>]]|[<code>&#8211;</code>]<i>m</i><code>,</code>&#8230;</dt>
+<dt><code>-pe</code> <i>parallel_environment n</i>[<code>--</code>[<i>m</i>]]|[<code>--</code>]<i>m</i><code>,</code>&#8230;</dt>
 <dd> Available for <i>qsub</i>, <i>qsh</i>, <i>qrsh</i>, <i>qlogin</i> and <i>qalter</i> only. </dd>
 <p> Parallel programming environment (PE) to instantiate. For more detail about PEs, please see <code>parallel_env</code> in </p>
 <p> <i>Qalter</i> allows changing this option even while the job executes. The modified parameter will only be in effect after a restart or migration of the job, however. </p>
@@ -394,7 +392,7 @@ $TASK_ID    array job task index number
 <p> Furthermore, the pathname can be constructed with pseudo environment variables as described for the <code>-e</code> option above. </p>
 <p> In the case of <i>qsh</i> the specified shell path is used to execute the corresponding command interpreter in the (via its <i>-e</i> option) started on behalf of the interactive job. <i>Qalter</i> allows changing this option even while the job executes. The modified parameter will only be in effect after a restart or migration of the job, however. </p>
 <p> If this option or a corresponding value in <i>qmon</i> is specified then this value will be passed to defined JSV instances as parameter with the name <code>S</code>. (See <code>-jsv</code> option above or find more information concerning JSV in</p>
-<dt><code>-t</code> <i>n</i>[<code>&#8211;</code><i>m</i>[<code>:</code><i>s</i>]]</dt>
+<dt><code>-t</code> <i>n</i>[<code>--</code><i>m</i>[<code>:</code><i>s</i>]]</dt>
 <dd> Available for <i>qsub</i> only. </dd>
 <p> Submits a so called <i>Array Job</i>, i.e. an array of identical tasks being differentiated only by an index number and being treated by xxQS_NAMExx almost like a series of jobs. The argument of <code>-t</code> specifies the number of array job tasks and the index number which will be associated with the tasks in terms of the range&#8217;s start (<i>n</i>), default 1, its end (<i>m</i>), and stride (s), default 1. The index numbers will be exported to the job tasks via the environment variable <code>xxQS_NAME_Sxx_TASK_ID</code>. The arguments <i>n</i>,&nbsp;<i>m</i>, and <i>s</i> will be available through the environment variables <code>xxQS_NAME_Sxx_TASK_FIRST</code>, <code>xxQS_NAME_Sxx_TASK_LAST</code> and <code>xxQS_NAME_Sxx_TASK_STEPSIZE</code>. </p>
 <p> The following restrictions apply to the values <i>n</i> and <i>m</i>: </p>
@@ -402,7 +400,7 @@ $TASK_ID    array job task index number
                                                       n<br/>
     &lt;= m</p>
 <p> <i>max_aj_tasks</i> is defined in the cluster configuration (see </p>
-<p> The task id range specified in the option argument may be a single number, a simple range of the form <i>n</i><code>&#8211;</code><i>m</i> or a range with a step size. Hence, the task id range specified by 2-10:2 would result in the task id indexes 2, 4, 6, 8, and 10, for a total of 5 identical tasks, each with the environment variable xxQS_NAME_Sxx_TASK_ID containing one of the 5 index numbers. </p>
+<p> The task id range specified in the option argument may be a single number, a simple range of the form <i>n</i><code>--</code><i>m</i> or a range with a step size. Hence, the task id range specified by 2-10:2 would result in the task id indexes 2, 4, 6, 8, and 10, for a total of 5 identical tasks, each with the environment variable xxQS_NAME_Sxx_TASK_ID containing one of the 5 index numbers. </p>
 <p> All array job tasks inherit the same resource requests and attribute definitions as specified in the <i>qsub</i> or <i>qalter</i> command line, except for the <code>-t</code> option. The tasks are scheduled independently and, provided enough resources exist, concurrently, very much like separate jobs. However, an array job or a sub-array there of can be accessed as a single unit by commands like or See the corresponding manual pages for further detail. </p>
 <p> Array jobs are commonly used to execute the same type of operation on varying input data sets correlated with the task index number. The number of tasks in an array job is unlimited. </p>
 <p> STDOUT and STDERR of array job tasks will be written into different files with the default location </p>
@@ -584,8 +582,8 @@ $TASK_ID    array job task index number
 <p> Without <code>-pty y</code>, there is no controlling terminal for batch jobs under xxQS_NAMExx, and any tests or actions on a controlling terminal will fail. If these operations are in your <i>.login</i> or <i>.cshrc</i> file, they may cause your job to abort. </p>
 <p> Insert the following test before any commands that are not pertinent to batch jobs in your .login: </p>
 <pre>
-<dl><dt></dt><dd>if ( $?JOB_NAME) then
-</dd><dl><dt></dt><dd>echo &quot;xxQS_NAMExx spooled job&quot;
+<dl><dd>if ( $?JOB_NAME) then
+</dd><dl><dd>echo &quot;xxQS_NAMExx spooled job&quot;
 exit 0
 </dd></dl>
 endif
@@ -593,8 +591,8 @@ endif
 </pre>
 <p> or in your .profile: </p>
 <pre>
-<dl><dt></dt><dd>if [ ! -z &quot;$JOB_NAME&quot; ] then
-</dd><dl><dt></dt><dd>echo &quot;xxQS_NAMExx spooled job&quot;
+<dl><dd>if [ ! -z &quot;$JOB_NAME&quot; ] then
+</dd><dl><dd>echo &quot;xxQS_NAMExx spooled job&quot;
 exit 0
 </dd></dl>
 fi
@@ -613,8 +611,7 @@ fi
 <h2>EXAMPLES</h2>
 <p> The following is the simplest form of a xxQS_NAMExx script file. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 #!/bin/sh
    ./a.out
@@ -622,8 +619,7 @@ fi
 </dd></dl>
 <p> The next example is a more complex xxQS_NAMExx script. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 #!/ bin / sh<br/>
 #Which account to be charged cpu time<br/>
 #$ &#8211; A santa_claus<br/>

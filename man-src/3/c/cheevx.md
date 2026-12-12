@@ -18,19 +18,17 @@ description: "cheevx.f –"
 <p> <code> CHEEVX computes the eigenvalues and, optionally, the left and/or right eigenvectors for HE matrices</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CHEEVX computes selected eigenvalues and, optionally, eigenvectors
  of a complex Hermitian matrix A.  Eigenvalues and eigenvectors can
  be selected by specifying either a range of values or a range of
  indices for the desired eigenvalues.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOBZ</i> </dd>
+<dd> <i>JOBZ</i> </dd>
 <pre>
           JOBZ is CHARACTER*1
           = 'N':  Compute eigenvalues only;
@@ -194,18 +192,16 @@ LWORK is INTEGER
           &gt; 0:  if INFO = i, then i eigenvectors failed to converge.
                 Their indices are stored in array IFAIL.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 251 of file cheevx.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

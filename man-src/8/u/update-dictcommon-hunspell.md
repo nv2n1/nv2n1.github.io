@@ -4,6 +4,7 @@ name: "update-dictcommon-hunspell"
 section: "8"
 letter: "u"
 url: "/docs/linux/man/8-update-dictcommon-hunspell/"
+description: "update-dictcommon-hunspell - rebuild hunspell database and emacsen stuff"
 ---
 
 update-dictcommon-hunspell - rebuild hunspell database and emacsen stuff

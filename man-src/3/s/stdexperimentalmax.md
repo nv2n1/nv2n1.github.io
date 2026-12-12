@@ -4,6 +4,7 @@ name: "stdexperimentalmax"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalmax/"
+description: "std::experimental::max - std::experimental::max"
 ---
 
 std::experimental::max - std::experimental::max

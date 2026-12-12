@@ -20,7 +20,7 @@ description: "zlaqsp.f –"
 <dd>
 <pre> ZLAQSP equilibrates a symmetric matrix A using the scaling factors
  in the vector S.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -56,7 +56,7 @@ description: "zlaqsp.f –"
  = 'N': No equilibration.
  = 'Y': Equilibration was done, i.e., A has been replaced by
  diag(S) * A * diag(S).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Internal Parameters: </code></p>
 <dl>
 <dd>
@@ -66,7 +66,7 @@ description: "zlaqsp.f –"
  LARGE and SMALL are threshold values used to decide if scaling should
  be done based on the absolute size of the largest matrix element.
  If AMAX &gt; LARGE or AMAX &lt; SMALL, scaling is done.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -49,8 +49,7 @@ description: "netplan – YAML network configuration abstraction for various bac
 <dt>match (mapping)</dt>
 <dd>This selects a subset of available physical devices by various hardware properties. The following configuration will then apply to all matching devices, as soon as they appear. All specified properties must match.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>name (scalar)</dt>
 <dd>Current interface name. Globs are supported, and the primary use case for matching on names, as selecting one fixed name can be more easily achieved with having no match: at all and just using the ID (see above). Note that currently only networkd supports globbing, NetworkManager does not.</dd>
 <dt>macaddress (scalar)</dt>
@@ -62,8 +61,7 @@ description: "netplan – YAML network configuration abstraction for various bac
 <dt>&bull;</dt>
 <dd>all cards on second PCI bus:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre> match:
  name: enp2*</pre>
@@ -72,8 +70,7 @@ description: "netplan – YAML network configuration abstraction for various bac
 <dt>&bull;</dt>
 <dd>fixed MAC address:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre> match:
  macaddress: 11:22:33:AA:BB:FF</pre>
@@ -82,8 +79,7 @@ description: "netplan – YAML network configuration abstraction for various bac
 <dt>&bull;</dt>
 <dd>first card of driver ixgbe:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre> match:
  driver: ixgbe
@@ -385,13 +381,11 @@ description: "netplan – YAML network configuration abstraction for various bac
 <dt>access-points (mapping)</dt>
 <dd>This provides pre-configured connections to NetworkManager. Note that users can of course select other access points/SSIDs. The keys of the mapping are the SSIDs, and the values are mappings with the following supported properties:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>password (scalar)</dt>
 <dd>Enable WPA2 authentication and set the passphrase for it. If neither this nor an auth block are given, the network is assumed to be open. The setting</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre> password: &quot;S3kr1t&quot;</pre>
 </dd></dl>
@@ -434,8 +428,7 @@ description: "netplan – YAML network configuration abstraction for various bac
 <dt>parameters (mapping)</dt>
 <dd>Customization parameters for special bridging options. Time intervals may need to be expressed as a number of seconds or milliseconds: the default value type is specified below. If necessary, time intervals can be qualified using a time suffix (such as &#8220;s&#8221; for seconds, &#8220;ms&#8221; for milliseconds) to allow for more control over its behavior.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>ageing-time (scalar)</dt>
 <dd>Set the period of time to keep a MAC address in the forwarding database after a packet is received. This maps to the AgeingTimeSec= property when the networkd renderer is used. If no time suffix is specified, the value will be interpreted as seconds.</dd>
 <dt>priority (scalar)</dt>
@@ -474,8 +467,7 @@ description: "netplan – YAML network configuration abstraction for various bac
 <dt>parameters (mapping)</dt>
 <dd>Customization parameters for special bonding options. Time intervals may need to be expressed as a number of seconds or milliseconds: the default value type is specified below. If necessary, time intervals can be qualified using a time suffix (such as &#8220;s&#8221; for seconds, &#8220;ms&#8221; for milliseconds) to allow for more control over its behavior.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>mode (scalar)</dt>
 <dd>Set the bonding mode used for the interfaces. The default is balance-rr (round robin). Possible values are balance-rr, active-backup, balance-xor, broadcast, 802.3ad, balance-tlb, and balance-alb.</dd>
 <dt>lacp-rate (scalar)</dt>
@@ -588,8 +580,7 @@ vlans:
 <dt>networkmanager (mapping)</dt>
 <dd>Keeps the NetworkManager-specific configuration parameters used by the daemon to recognize connections.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>name (scalar)</dt>
 <dd>Set the display name for the connection.</dd>
 <dt>uuid (scalar)</dt>

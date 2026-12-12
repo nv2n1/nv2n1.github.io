@@ -92,29 +92,29 @@ description: "amanda.conf – Main configuration file for Amanda, the Advanced M
 <p> Both strings are quoted; the first string contains the name of the property to set, and the second contains its value. For example, to set a fixed block size of 128k, do: </p>
 <pre>device_property &quot;BLOCK_SIZE&quot; &quot;131072&quot;.fi
 The order in which device properties are set is as follows:
-<dl><dt></dt><dd>1.Tapetype parameters, including length, blocksize, readblocksize, file-pad, are translated into device properties and set accordingly.
-</dd></dl><dl><dt></dt><dd>2.Device properties from any device_property configuration directives are set, in the order they appear in the configuration file.
+<dl><dd>1.Tapetype parameters, including length, blocksize, readblocksize, file-pad, are translated into device properties and set accordingly.
+</dd></dl><dl><dd>2.Device properties from any device_property configuration directives are set, in the order they appear in the configuration file.
 </dd></dl></dl>
 <code>tpchanger</code> string
-<dl><dt></dt><dd>Default:
+<dl><dd>Default:
 <i>none</i>. The name of the tape changer. If a tape changer is not configured, this option is not used and should be commented out of the configuration file.
 If a tape changer is configured, choose one of the changer scripts (e.g.
 <code>chg-scsi</code>) and enter that here.
 </dd></dl>
 <code>changerdev</code> string
-<dl><dt></dt><dd>Default:
+<dl><dd>Default:
 <i>/dev/null</i>. A tape changer configuration parameter. Usage depends on the particular changer defined with the
 <code>tpchanger</code>
 option.
 </dd></dl>
 <code>changerfile</code> string
-<dl><dt></dt><dd>Default:
+<dl><dd>Default:
 <i>/usr/adm/amanda/log/changer-status</i>. A tape changer configuration parameter. Usage depends on the particular changer defined with the
 <code>tpchanger</code>
 option.
 </dd></dl>
 <code>runtapes</code> int
-<dl><dt></dt><dd>Default:
+<dl><dd>Default:
 1. The maximum number of tapes used in a single run. If a tape changer is not configured, this option is not used and should be commented out of the configuration file.
 If a tape changer is configured, this may be set larger than one to let
 <i>Amanda</i>
@@ -129,37 +129,37 @@ does not support true tape overflow. When it reaches the end of one tape, the ba
 was processing starts over again on the next tape.
 </dd></dl>
 <code>maxdumpsize</code> int
-<dl><dt></dt><dd>Default:
+<dl><dd>Default:
 <i>runtapes</i>*<i>tape_length</i>. Maximum number of bytes the planner will schedule for a run.
 </dd></dl>
 <code>taperalgo</code> [first|firstfit|largest|largestfit|smallest|last]
-<dl><dt></dt><dd>Default:
+<dl><dd>Default:
 <i>first</i>. The algorithm used to choose which dump image to send to the taper.
 <code>first</code>
-</dd><dl><dt></dt><dd>First in, first out.
+</dd><dl><dd>First in, first out.
 </dd></dl>
 <code>firstfit</code>
-<dl><dt></dt><dd>The first dump image that will fit on the current tape.
+<dl><dd>The first dump image that will fit on the current tape.
 </dd></dl>
 <code>largest</code>
-<dl><dt></dt><dd>The largest dump image.
+<dl><dd>The largest dump image.
 </dd></dl>
 <code>largestfit</code>
-<dl><dt></dt><dd>The largest dump image that will fit on the current tape.
+<dl><dd>The largest dump image that will fit on the current tape.
 </dd></dl>
 <code>smallest</code>
-<dl><dt></dt><dd>The smallest dump image.
+<dl><dd>The smallest dump image.
 </dd></dl>
 <code>last</code>
-<dl><dt></dt><dd>Last in, first out.
+<dl><dd>Last in, first out.
 </dd></dl></dl>
 <code>labelstr</code> <i> string</i>
-<dl><dt></dt><dd>Default:
+<dl><dd>Default:
 <i>.*</i>. The tape label constraint regular expression. All tape labels generated (see
 <code><a href="//www.systutorials.com/docs/linux/man/8-amlabel/">amlabel</a></code>(8)) and used by this configuration must match the regular expression. If multiple configurations are run from the same tape server host, it is helpful to set their labels to different strings (for example, &quot;DAILY[0-9][0-9]*&quot; vs. &quot;ARCHIVE[0-9][0-9]*&quot;) to avoid overwriting each other's tapes.
 </dd></dl>
 <code>tapetype</code> <i> string</i>
-<dl><dt></dt><dd>Default:
+<dl><dd>Default:
 <i>EXABYTE</i>. The type of tape drive associated with
 <code>tapedev</code>
 or
@@ -175,13 +175,13 @@ First character of a
 string must be an alphabetic character
 </dd></dl>
 <code>ctimeout</code> int
-<dl><dt></dt><dd>Default:
+<dl><dd>Default:
 <i>30 seconds</i>. Maximum amount of time that
 <code>amcheck</code>
 will wait for each client host.
 </dd></dl>
 <code>dtimeout</code> int
-<dl><dt></dt><dd>Default:
+<dl><dd>Default:
 <i>1800 seconds</i>. Amount of idle time per disk on a given client that a
 <code>dumper</code>
 running from within
@@ -189,7 +189,7 @@ running from within
 will wait before it fails with a data timeout error.
 </dd></dl>
 <code>etimeout</code> int
-<dl><dt></dt><dd>Default:
+<dl><dd>Default:
 <i>300 seconds</i>. Amount of time per estimate on a given client that the
 <code>planner</code>
 step of
@@ -199,22 +199,22 @@ will wait to get the dump size estimates (note: Amanda runs up to 3 estimates fo
 will wait up to 40 minutes for that machine. A negative value will be interpreted as a total amount of time to wait per client instead of per disk.
 </dd></dl>
 <code>connect_tries</code> int
-<dl><dt></dt><dd>Default:
+<dl><dd>Default:
 <i>3</i>. How many times the server will try a connection.
 </dd></dl>
 <code>req_tries</code> int
-<dl><dt></dt><dd>Default:
+<dl><dd>Default:
 <i>3</i>. How many times the server will resend a REQ packet if it doesn't get the ACK packet.
 </dd></dl>
 <code>netusage</code> int
-<dl><dt></dt><dd>Default:
+<dl><dd>Default:
 <i>8000 Kbps</i>. The maximum network bandwidth allocated to
 <i>Amanda</i>, in Kbytes per second. See also the
 <code>interface</code>
 section.
 </dd></dl>
 <code>inparallel</code> int
-<dl><dt></dt><dd>Default:
+<dl><dd>Default:
 10. The maximum number of backups that
 <i>Amanda</i>
 will attempt to run in parallel.
@@ -222,11 +222,11 @@ will attempt to run in parallel.
 will stay within the constraints of network bandwidth and holding disk space available, so it doesn't hurt to set this number a bit high. Some contention can occur with larger numbers of backups, but this effect is relatively small on most systems.
 </dd></dl>
 <code>displayunit</code> &quot;k|m|g|t&quot;
-<dl><dt></dt><dd>Default:
+<dl><dd>Default:
 &quot;k&quot;. The unit used to print many numbers, k=kilo, m=mega, g=giga, t=tera.
 </dd></dl>
 <code>dumporder</code> string
-<dl><dt></dt><dd>Default:
+<dl><dd>Default:
 <i>tttTTTTTTT</i>. The priority order of each dumper:
 s: smallest size
 S: largest size
@@ -310,9 +310,9 @@ B: largest bandwidth</pre>
  TapeRate (tape writing rate in KBytes/sec)
  TapeTime (total tape time in hours:minutes)
  .fi
-</dl><dl><dt></dt><dd>2.the amount of space to display before the column (used to get whitespace between columns).
-</dd></dl><dl><dt></dt><dd>3.the width of the column itself. If set to a negative value, the width will be calculated on demand to fit the largest entry in this column.
-</dd></dl><dl><dt></dt><dd>Here is an example:
+</dl><dl><dd>2.the amount of space to display before the column (used to get whitespace between columns).
+</dd></dl><dl><dd>3.the width of the column itself. If set to a negative value, the width will be calculated on demand to fit the largest entry in this column.
+</dd></dl><dl><dd>Here is an example:
 columnspec &quot;Disk=1:18,HostName=0:10,OutKB=1:7&quot;</pre>
 <p>The above will display the disk information in 18 characters and put one space before it. The hostname column will be 10 characters wide with no space to the left. The output KBytes column is seven characters wide with one space before it.</dd></dl>
 </dl>
@@ -447,23 +447,23 @@ columnspec &quot;Disk=1:18,HostName=0:10,OutKB=1:7&quot;</pre>
 <p> So the <code>compress</code> options line may be one of: </p>
 <p> compress none</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> compress client fast</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> compress client best</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> compress client custom</p>
 <dl>
 <dd>Specify <i>client_custom_compress</i> &quot;PROG&quot; </dd>
 <p> PROG must not contain white space and it must accept -d for uncompress.</dl>
 <p> compress server fast</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> compress server best</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> compress server custom</p>
 <dl>
 <dd>Specify <i>server_custom_compress</i> &quot;PROG&quot; </dd>
@@ -478,7 +478,7 @@ columnspec &quot;Disk=1:18,HostName=0:10,OutKB=1:7&quot;</pre>
 <p> So the <code>encrypt</code> options line may be one of: </p>
 <p> encrypt none</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> encrypt client</p>
 <dl>
 <dd>Specify client_encrypt &quot;PROG&quot; </dd>
@@ -510,7 +510,7 @@ columnspec &quot;Disk=1:18,HostName=0:10,OutKB=1:7&quot;</pre>
 <p> <code>exclude</code> [ list|file ][[optional][ append ][ <i>string</i> ]+]</p>
 <dl>
 <dd>Default: <i>file</i>. There are two exclude lists, <code>exclude file</code> and <code>exclude list.</code> With <code>exclude file</code> , the <i>string</i> is a <code>GNU-tar</code> exclude expression. With <code>exclude list</code> , the <i>string</i> is a file name on the client containing <code>GNU-tar</code> exclude expressions. The path to the specified exclude list file, if present (see description of &#8216;optional&#8217; below), must be readable by the <i>Amanda</i> user. </dd>
-<p> All exclude expressions are concatenated in one file and passed to <code>GNU-tar</code> as an <code>&#8211;exclude-from</code> argument. </p>
+<p> All exclude expressions are concatenated in one file and passed to <code>GNU-tar</code> as an <code>--exclude-from</code> argument. </p>
 <p> Exclude expressions must always be specified as relative to the head directory of the DLE. </p>
 <p> With the <code>append</code> keyword, the <i>string</i> is appended to the current list, without it, the <i>string</i> overwrites the list. </p>
 <p> If <code>optional</code> is specified for <code>exclude list</code>, then amcheck will not complain if the file doesn&#8217;t exist or is not readable. </p>
@@ -536,7 +536,7 @@ columnspec &quot;Disk=1:18,HostName=0:10,OutKB=1:7&quot;</pre>
 <p> <code>include</code> [ list|file ][[optional][ append ][ <i>string</i> ]+]</p>
 <dl>
 <dd>Default: <i>file</i> &quot;.&quot;. There are two include lists, <code>include file</code> and <code>include list.</code> With <code>include file</code> , the <i>string</i> is a glob expression. With <code>include list</code> , the <i>string</i> is a file name on the client containing glob expressions. </dd>
-<p> All include expressions are expanded by <i>Amanda</i>, concatenated in one file and passed to <code>GNU-tar</code> as a <code>&#8211;files-from</code> argument. They must start with &quot;./&quot; and contain no other &quot;/&quot;. </p>
+<p> All include expressions are expanded by <i>Amanda</i>, concatenated in one file and passed to <code>GNU-tar</code> as a <code>--files-from</code> argument. They must start with &quot;./&quot; and contain no other &quot;/&quot;. </p>
 <p> Include expressions must always be specified as relative to the head directory of the DLE. </p>
 <p> Note For globbing to work at all, even the limited single level, the top level directory of the DLE must be readable by the <i>Amanda</i> user. </p>
 <p> With the <code>append</code> keyword, the <i>string</i> is appended to the current list, without it, the <i>string</i> overwrites the list. </p>

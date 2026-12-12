@@ -5,6 +5,7 @@ name: "mlx5dv_create_cq"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_create_cq/"
+description: "mlx5dv_create_cq - creates a completion queue (CQ)"
 ---
 
 mlx5dv_create_cq - creates a completion queue (CQ) 
@@ -12,8 +13,7 @@ mlx5dv_create_cq - creates a completion queue (CQ)
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 struct ibv_cq_ex *mlx5dv_create_cq(struct ibv_context *context,
                                    struct ibv_cq_init_attr_ex *cq_attr,
@@ -35,8 +35,7 @@ struct ibv_cq_ex *mlx5dv_create_cq(struct ibv_context *context,
 <h3>mlx5_cq_attr</h3>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 struct mlx5dv_cq_init_attr {
     uint64_t comp_mask;
     uint8_t cqe_comp_res_format;
@@ -47,8 +46,7 @@ struct mlx5dv_cq_init_attr {
 </dd><dt>comp_mask
 </dt><dd> Bitmask specifying what fields in the structure are valid:
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  MLX5DV_CQ_INIT_ATTR_MASK_COMPRESSED_CQE enables creating a CQ in a mode that few CQEs may be compressed into a single CQE, valid values in cqe_comp_res_format 
  MLX5DV_CQ_INIT_ATTR_MASK_FLAGS valid values in flags 
  MLX5DV_CQ_INIT_ATTR_MASK_CQE_SIZE valid values in cqe_size</dd></dl>
@@ -56,8 +54,7 @@ struct mlx5dv_cq_init_attr {
 <dt>cqe_comp_res_format
 </dt><dd> A bitwise OR of the various CQE response formats of the responder side:
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  MLX5DV_CQE_RES_FORMAT_HASH CQE compression with hash 
  MLX5DV_CQE_RES_FORMAT_CSUM CQE compression with RX checksum 
  MLX5DV_CQE_RES_FORMAT_CSUM_STRIDX CQE compression with stride index</dd></dl>
@@ -65,8 +62,7 @@ struct mlx5dv_cq_init_attr {
 <dt>flags
 </dt><dd> A bitwise OR of the various values described below:
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  MLX5DV_CQ_INIT_ATTR_FLAGS_CQE_PAD create a padded 128B CQE</dd></dl>
 
 <dt>cqe_size

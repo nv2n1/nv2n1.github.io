@@ -5,6 +5,7 @@ name: "drmaa_attr_values_s"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-drmaa_attr_values_s/"
+description: "drmaa_attr_values_s -"
 ---
 
 drmaa_attr_values_s - 

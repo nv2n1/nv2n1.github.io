@@ -11,7 +11,7 @@ description: "qstat – show status of pbs batch jobs"
 <p> qstat &#8211; show status of pbs batch jobs </p>
 <h2>SYNOPSIS</h2>
 <p> qstat [-f [-1]] [-l] [-W site_specific] [-x] [job_identifier&#8230; | destination&#8230;] </p>
-<p> qstat [-a|-i|-r|-e] [-l] [-n [-1]] [-s] [-G|-M] [-R] [-u user_list] [job_identifier&#8230; |&nbsp;<wbr> destination&#8230;] </p>
+<p> qstat [-a|-i|-r|-e] [-l] [-n [-1]] [-s] [-G|-M] [-R] [-u user_list] [job_identifier&#8230; |&nbsp; destination&#8230;] </p>
 <p> qstat -Q [-f [-1]][-W site_specific] [-l] [destination&#8230;] </p>
 <p> qstat -q [-G|-M] [-l] [destination&#8230;] </p>
 <p> qstat -B [-f [-1]][-W site_specific] [-l] [server_name&#8230;] </p>
@@ -68,8 +68,7 @@ description: "qstat – show status of pbs batch jobs"
 <p> If neither the <i> nor the option is given, the operands on the qstat command must be either job identifiers or destinations identifiers. </p>
 <p> If the operand is a job identifier, it must be in the following form:</p>
 <dl>
-<dt>
-</dt><dd> </i><code></dd></dl>
+<dd> </i><code></dd></dl>
 <p> where is the job identifier assigned at submittal time, see qsub</code>. If the <code> is omitted, the name of the default server will be used. If is supplied, the request will be for the job identifier currently at that Server. </p>
 <p> If the operand is a destination identifier, it is one of the following three forms:</p>
 <dl>
@@ -93,16 +92,15 @@ description: "qstat – show status of pbs batch jobs"
 <dt>&#8211;</dt>
 <dd> the job state:</dd>
 <dl>
-<dt>
-</dt><dd> C &#8211; Job is completed after having run/<br/>
- E &#8211;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Job is exiting after having run.</dd>
-<p> H &#8211;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Job is held.</p>
-<p> Q &#8211;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>job is queued, eligible to run or routed.</p>
-<p> R &#8211;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>job is running.</p>
-<p> T &#8211;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>job is being moved to new location.</p>
-<p> W &#8211;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>job is waiting for its execution time</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>(-a option) to be reached.</p>
-<p> S &#8211;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>(Unicos only) job is suspend.</p>
+<dd> C &#8211; Job is completed after having run/<br/>
+ E &#8211;<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Job is exiting after having run.</dd>
+<p> H &#8211;<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Job is held.</p>
+<p> Q &#8211;<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>job is queued, eligible to run or routed.</p>
+<p> R &#8211;<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>job is running.</p>
+<p> T &#8211;<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>job is being moved to new location.</p>
+<p> W &#8211;<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>job is waiting for its execution time</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>(-a option) to be reached.</p>
+<p> S &#8211;<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>(Unicos only) job is suspend.</p>
 </dl>
 <dt>&#8211;</dt>
 <dd> the queue in which the job resides</dd></dl>
@@ -113,55 +111,55 @@ description: "qstat – show status of pbs batch jobs"
 <p> If any of the options -a, -i, -r, -u, -n, -s, -G or -M are provided, the alternative display format for jobs is used. The following items are displayed on a single line, in the specified order, separated by white space:</p>
 <dl>
 <dl>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> the job identifier assigned by PBS.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> the job owner.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> The queue in which the job currently resides.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> The job name given by the submitter.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> The session id (if the job is running).</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> The number of nodes requested by the job.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> The number of cpus or tasks requested by the job.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> The amount of memory requested by the job.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> Either the cpu time, if specified, or wall time requested by the job, (hh:mm).</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> The job&#8217;s current state.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> The amount of cpu time or wall time used by the job (hh:mm).</dd></dl>
 </dl>
 <p> If the -R option is provided, the line contains:</p>
 <dl>
 <dl>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> the job identifier assigned by PBS.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> the job owner.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> The queue in which the job currently resides.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> The number of nodes requested by the job.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> The number of cpus or tasks requested by the job.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> The amount of memory requested by the job.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> Either the cpu time or wall time requested by the job.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> The job&#8217;s current state.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> The amount of cpu time or wall time used by the job.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> The amount of SRFS space requested on the big file system.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> The amount of SRFS space requested on the fast file system.</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> The amount of space requested on the parallel I/O file system.</dd></dl>
 </dl>
 <p> The last three fields may not contain useful information at all sites or on all systems.<br/>
@@ -191,26 +189,26 @@ description: "qstat – show status of pbs batch jobs"
 <p> If the -q option is specified, queue information is displayed in the alternative format: The following information is displayed on a single line:</p>
 <dl>
 <dl>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> the queue name</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> the maximum amount of memory a job in the queue may request</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> the maximum amount of cpu time a job in the queue may request</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> the maximum amount of wall time a job in the queue may request</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> the maximum amount of nodes a job in the queue may request</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> the number of jobs in the queue in the running state</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> the number of jobs in the queue in the queued state</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> the maximum number (limit) of jobs that may be run in the queue concurrently</dd>
-<dt>&#8211;</dt>
+<dt>--</dt>
 <dd> the state of the queue given by a pair of letters:<br/>
- &#8211; either the letter E if the queue is Enabled or D if Disabled, and<br/>
- &#8211; either the letter R if the queue is Running (started) or S if Stopped.</dd></dl>
+ -- either the letter E if the queue is Enabled or D if Disabled, and<br/>
+ -- either the letter R if the queue is Running (started) or S if Stopped.</dd></dl>
 </dl>
 <p> Displaying Server Status </p>
 <p> If batch server status is being displayed and the </code><i> option is not specified, the following items are displayed on a single line, in the specified order, separated by white space:</p>

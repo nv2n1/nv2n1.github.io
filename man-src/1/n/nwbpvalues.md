@@ -17,47 +17,36 @@ description: "nwbpvalues – Print a NetWare Bindery Propery's contents"
 <h2>OPTIONS</h2>
 <p> <code>-h</code></p>
 <dl>
-<dt>
-</dt><dd> <code>-h</code> is used to print out a short help text.</dd></dl>
+<dd> <code>-h</code> is used to print out a short help text.</dd></dl>
 <p> <code>-S</code> <i>server</i></p>
 <dl>
-<dt>
-</dt><dd> <code>server</code> is the name of the server you want to use.</dd></dl>
+<dd> <code>server</code> is the name of the server you want to use.</dd></dl>
 <p> <code>-U</code> <i>user</i></p>
 <dl>
-<dt>
-</dt><dd> <code>user</code> is the user name to use for login.</dd></dl>
+<dd> <code>user</code> is the user name to use for login.</dd></dl>
 <p> <code>-P</code> <i>password</i></p>
 <dl>
-<dt>
-</dt><dd> <code>password</code> is the password to use for login. If neither <code>-n</code> nor <code>-P</code> are given, and the user has no open connection to the server, nwbpvalues prompts for a password.</dd></dl>
+<dd> <code>password</code> is the password to use for login. If neither <code>-n</code> nor <code>-P</code> are given, and the user has no open connection to the server, nwbpvalues prompts for a password.</dd></dl>
 <p> <code>-n</code></p>
 <dl>
-<dt>
-</dt><dd> <code>-n</code> should be given if no password is required for the login.</dd></dl>
+<dd> <code>-n</code> should be given if no password is required for the login.</dd></dl>
 <p> <code>-C</code></p>
 <dl>
-<dt>
-</dt><dd> By default, passwords are converted to uppercase before they are sent to the server, because most servers require this. You can turn off this conversion by <code>-C.</code></dd></dl>
+<dd> By default, passwords are converted to uppercase before they are sent to the server, because most servers require this. You can turn off this conversion by <code>-C.</code></dd></dl>
 <p> <code>-o</code> <i>object name</i></p>
 <dl>
-<dt>
-</dt><dd> The name of the object to be looked up.</dd></dl>
+<dd> The name of the object to be looked up.</dd></dl>
 <p> <code>-t</code> <i>object type</i></p>
 <dl>
-<dt>
-</dt><dd> The type of the object. <i>Object type</i> must be specified as a decimal value. Common values are 1 for user objects, 2 for group objects and 3 for print queues. Other values are allowed, but are usually used for specialized applications.</dd></dl>
+<dd> The type of the object. <i>Object type</i> must be specified as a decimal value. Common values are 1 for user objects, 2 for group objects and 3 for print queues. Other values are allowed, but are usually used for specialized applications.</dd></dl>
 <p> <code>-p</code> <i>property</i></p>
 <dl>
-<dt>
-</dt><dd> The name of the property to be printed.</dd></dl>
+<dd> The name of the property to be printed.</dd></dl>
 <p> <code>-v</code></p>
 <dl>
-<dt>
-</dt><dd> For set values, this lists the object id and type of each set member in addition to the object&#8217;s name. Without this flag, only the name is listed.</dd></dl>
+<dd> For set values, this lists the object id and type of each set member in addition to the object&#8217;s name. Without this flag, only the name is listed.</dd></dl>
 <p> <code>-c</code></p>
 <dl>
-<dt>
-</dt><dd> Use canonical output, to be used with nwbpset.</dd></dl>
+<dd> Use canonical output, to be used with nwbpset.</dd></dl>
 <h2>AUTHORS</h2>
 <p> nwbpvalues was written by Volker Lendecke with the corresponding Caldera utility in mind. See the Changes file of ncpfs for other contributors. </p>

@@ -31,37 +31,29 @@ FILE *fopencookie(void *cookie, const char *mode,
 <p> The <i>mode</i> argument serves the same purpose as for <code><a href="/docs/linux/man/3-fopen/">fopen</a></code>(3). The following modes are supported: <i>r</i>, <i>w</i>, <i>a</i>, <i>r+</i>, <i>w+</i>, and <i>a+</i>. See <code><a href="/docs/linux/man/3-fopen/">fopen</a></code>(3) for details. </p>
 <p> The <i>io_funcs</i> argument is a structure that contains four fields pointing to the programmer-defined hook functions that are used to implement this stream. The structure is defined as follows </p>
 <p> typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cookie_read_function_t&nbsp;<wbr>&nbsp;*read;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cookie_write_function_t&nbsp;*write;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cookie_seek_function_t&nbsp;<wbr>&nbsp;*seek;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cookie_close_function_t&nbsp;*close; } cookie_io_functions_t; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;cookie_read_function_t&nbsp;&nbsp;*read;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;cookie_write_function_t&nbsp;*write;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;cookie_seek_function_t&nbsp;&nbsp;*seek;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;cookie_close_function_t&nbsp;*close; } cookie_io_functions_t; </p>
 <p> The four fields are as follows:</p>
 <dl>
 <dt><i>cookie_read_function_t *read</i></dt>
 <dd> This function implements read operations for the stream. When called, it receives three arguments:</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ssize_t read(void&nbsp;*cookie, char&nbsp;*buf, size_t size);</dd>
-<dt>
-</dt><dd> The <i>buf</i> and <i>size</i> arguments are, respectively, a buffer into which input data can be placed and the size of that buffer. As its function result, the <i>read</i> function should return the number of bytes copied into <i>buf</i>, 0 on end of file, or -1 on error. The <i>read</i> function should update the stream offset appropriately.</dd>
-<dt>
-</dt><dd> If <i>*read</i> is a null pointer, then reads from the custom stream always return end of file.</dd>
+<dd>
+&nbsp;&nbsp;&nbsp;&nbsp;ssize_t read(void&nbsp;*cookie, char&nbsp;*buf, size_t size);</dd>
+<dd> The <i>buf</i> and <i>size</i> arguments are, respectively, a buffer into which input data can be placed and the size of that buffer. As its function result, the <i>read</i> function should return the number of bytes copied into <i>buf</i>, 0 on end of file, or -1 on error. The <i>read</i> function should update the stream offset appropriately.</dd>
+<dd> If <i>*read</i> is a null pointer, then reads from the custom stream always return end of file.</dd>
 <dt><i>cookie_write_function_t *write</i></dt>
 <dd> This function implements write operations for the stream. When called, it receives three arguments:</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ssize_t write(void&nbsp;*cookie, const char&nbsp;*buf, size_t size);</dd>
-<dt>
-</dt><dd> The <i>buf</i> and <i>size</i> arguments are, respectively, a buffer of data to be output to the stream and the size of that buffer. As its function result, the <i>write</i> function should return the number of bytes copied from <i>buf</i>, or 0 on error. (The function must not return a negative value.) The <i>write</i> function should update the stream offset appropriately.</dd>
-<dt>
-</dt><dd> If <i>*write</i> is a null pointer, then output to the stream is discarded.</dd>
+<dd>
+&nbsp;&nbsp;&nbsp;&nbsp;ssize_t write(void&nbsp;*cookie, const char&nbsp;*buf, size_t size);</dd>
+<dd> The <i>buf</i> and <i>size</i> arguments are, respectively, a buffer of data to be output to the stream and the size of that buffer. As its function result, the <i>write</i> function should return the number of bytes copied from <i>buf</i>, or 0 on error. (The function must not return a negative value.) The <i>write</i> function should update the stream offset appropriately.</dd>
+<dd> If <i>*write</i> is a null pointer, then output to the stream is discarded.</dd>
 <dt><i>cookie_seek_function_t *seek</i></dt>
 <dd> This function implements seek operations on the stream. When called, it receives three arguments:</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int seek(void&nbsp;*cookie, off64_t&nbsp;*offset, int whence);</dd>
-<dt>
-</dt><dd> The <i>*offset</i> argument specifies the new file offset depending on which of the following three values is supplied in <i>whence</i>:</dd>
+<dd>
+&nbsp;&nbsp;&nbsp;&nbsp;int seek(void&nbsp;*cookie, off64_t&nbsp;*offset, int whence);</dd>
+<dd> The <i>*offset</i> argument specifies the new file offset depending on which of the following three values is supplied in <i>whence</i>:</dd>
 <dl>
 <dl>
 <dt><code>SEEK_SET</code></dt>
@@ -71,23 +63,16 @@ FILE *fopencookie(void *cookie, const char *mode,
 <dt><code>SEEK_END</code></dt>
 <dd> The stream offset should be set to the size of the stream plus <i>*offset</i>.</dd></dl>
 </dl>
-<dt>
-</dt><dd> Before returning, the <i>seek</i> function should update <i>*offset</i> to indicate the new stream offset.</dd>
-<dt>
-</dt><dd> As its function result, the <i>seek</i> function should return 0 on success, and -1 on error.</dd>
-<dt>
-</dt><dd> If <i>*seek</i> is a null pointer, then it is not possible to perform seek operations on the stream.</dd>
+<dd> Before returning, the <i>seek</i> function should update <i>*offset</i> to indicate the new stream offset.</dd>
+<dd> As its function result, the <i>seek</i> function should return 0 on success, and -1 on error.</dd>
+<dd> If <i>*seek</i> is a null pointer, then it is not possible to perform seek operations on the stream.</dd>
 <dt><i>cookie_close_function_t *close</i></dt>
 <dd> This function closes the stream. The hook function can do things such as freeing buffers allocated for the stream. When called, it receives one argument:</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int close(void&nbsp;*cookie);</dd>
-<dt>
-</dt><dd> The <i>cookie</i> argument is the cookie that the programmer supplied when calling <code>fopencookie</code>().</dd>
-<dt>
-</dt><dd> As its function result, the <i>close</i> function should return 0 on success, and <code>EOF</code> on error.</dd>
-<dt>
-</dt><dd> If <i>*close</i> is NULL, then no special action is performed when the stream is closed.</dd></dl>
+<dd>
+&nbsp;&nbsp;&nbsp;&nbsp;int close(void&nbsp;*cookie);</dd>
+<dd> The <i>cookie</i> argument is the cookie that the programmer supplied when calling <code>fopencookie</code>().</dd>
+<dd> As its function result, the <i>close</i> function should return 0 on success, and <code>EOF</code> on error.</dd>
+<dd> If <i>*close</i> is NULL, then no special action is performed when the stream is closed.</dd></dl>
 <h2>RETURN VALUE</h2>
 <p> On success <code>fopencookie</code>() returns a pointer to the new stream. On error, NULL is returned.</p>
 <h2>ATTRIBUTES</h2>
@@ -116,114 +101,114 @@ FILE *fopencookie(void *cookie, const char *mode,
 <p> #define _GNU_SOURCE #include &lt;sys/types.h&gt; #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; #include &lt;unistd.h&gt; #include &lt;string.h&gt; </p>
 <p> #define INIT_BUF_SIZE 4 </p>
 <p> struct memfile_cookie {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;<wbr>&nbsp;*buf;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Dynamically sized buffer for data&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size_t&nbsp;<wbr>&nbsp;allocated;&nbsp;<wbr>&nbsp;/*&nbsp;Size of buf&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size_t&nbsp;<wbr>&nbsp;endpos;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Number of characters in buf&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;off_t&nbsp;<wbr>&nbsp;<wbr>&nbsp;offset;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Current file offset in buf&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;&nbsp;*buf;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Dynamically sized buffer for data&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;size_t&nbsp;&nbsp;allocated;&nbsp;&nbsp;/*&nbsp;Size of buf&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;size_t&nbsp;&nbsp;endpos;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Number of characters in buf&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;off_t&nbsp;&nbsp;&nbsp;offset;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Current file offset in buf&nbsp;*/ }; </p>
 <p> ssize_t memfile_write(void *c, const char *buf, size_t size) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;*new_buff;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct memfile_cookie&nbsp;*cookie&nbsp;=&nbsp;c; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Buffer too small?&nbsp;Keep doubling size until big enough&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;while&nbsp;(size&nbsp;+&nbsp;cookie-&gt;offset&nbsp;&gt;&nbsp;cookie-&gt;allocated)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;new_buff&nbsp;=&nbsp;realloc(cookie-&gt;buf, cookie-&gt;allocated&nbsp;*&nbsp;2);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(new_buff&nbsp;==&nbsp;NULL)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return -1;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;else&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cookie-&gt;allocated&nbsp;*=&nbsp;2;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cookie-&gt;buf&nbsp;=&nbsp;new_buff;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;memcpy(cookie-&gt;buf&nbsp;+&nbsp;cookie-&gt;offset, buf, size); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cookie-&gt;offset&nbsp;+=&nbsp;size;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(cookie-&gt;offset&nbsp;&gt;&nbsp;cookie-&gt;endpos)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cookie-&gt;endpos&nbsp;=&nbsp;cookie-&gt;offset; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return size; } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;*new_buff;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct memfile_cookie&nbsp;*cookie&nbsp;=&nbsp;c; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Buffer too small?&nbsp;Keep doubling size until big enough&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;while&nbsp;(size&nbsp;+&nbsp;cookie-&gt;offset&nbsp;&gt;&nbsp;cookie-&gt;allocated)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new_buff&nbsp;=&nbsp;realloc(cookie-&gt;buf, cookie-&gt;allocated&nbsp;*&nbsp;2);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(new_buff&nbsp;==&nbsp;NULL)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return -1;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;else&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cookie-&gt;allocated&nbsp;*=&nbsp;2;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cookie-&gt;buf&nbsp;=&nbsp;new_buff;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;memcpy(cookie-&gt;buf&nbsp;+&nbsp;cookie-&gt;offset, buf, size); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;cookie-&gt;offset&nbsp;+=&nbsp;size;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(cookie-&gt;offset&nbsp;&gt;&nbsp;cookie-&gt;endpos)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cookie-&gt;endpos&nbsp;=&nbsp;cookie-&gt;offset; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;return size; } </p>
 <p> ssize_t memfile_read(void *c, char *buf, size_t size) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ssize_t xbytes;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct memfile_cookie&nbsp;*cookie&nbsp;=&nbsp;c; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Fetch minimum of bytes requested and bytes available&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;xbytes&nbsp;=&nbsp;size;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(cookie-&gt;offset&nbsp;+&nbsp;size&nbsp;&gt;&nbsp;cookie-&gt;endpos)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;xbytes&nbsp;=&nbsp;cookie-&gt;endpos &#8211; cookie-&gt;offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(xbytes&nbsp;&lt;&nbsp;0)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;offset may be past endpos&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;xbytes&nbsp;=&nbsp;0; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;memcpy(buf, cookie-&gt;buf&nbsp;+&nbsp;cookie-&gt;offset, xbytes); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cookie-&gt;offset&nbsp;+=&nbsp;xbytes;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return xbytes; } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;ssize_t xbytes;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct memfile_cookie&nbsp;*cookie&nbsp;=&nbsp;c; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Fetch minimum of bytes requested and bytes available&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;xbytes&nbsp;=&nbsp;size;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(cookie-&gt;offset&nbsp;+&nbsp;size&nbsp;&gt;&nbsp;cookie-&gt;endpos)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xbytes&nbsp;=&nbsp;cookie-&gt;endpos &#8211; cookie-&gt;offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(xbytes&nbsp;&lt;&nbsp;0)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;offset may be past endpos&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xbytes&nbsp;=&nbsp;0; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;memcpy(buf, cookie-&gt;buf&nbsp;+&nbsp;cookie-&gt;offset, xbytes); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;cookie-&gt;offset&nbsp;+=&nbsp;xbytes;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;return xbytes; } </p>
 <p> int memfile_seek(void *c, off64_t *offset, int whence) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;off64_t new_offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct memfile_cookie&nbsp;*cookie&nbsp;=&nbsp;c; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(whence&nbsp;==&nbsp;SEEK_SET)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;new_offset&nbsp;=&nbsp;*offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;else if&nbsp;(whence&nbsp;==&nbsp;SEEK_END)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;new_offset&nbsp;=&nbsp;cookie-&gt;endpos&nbsp;+&nbsp;*offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;else if&nbsp;(whence&nbsp;==&nbsp;SEEK_CUR)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;new_offset&nbsp;=&nbsp;cookie-&gt;offset&nbsp;+&nbsp;*offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;else<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return -1; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(new_offset&nbsp;&lt;&nbsp;0)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return -1; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cookie-&gt;offset&nbsp;=&nbsp;new_offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*offset&nbsp;=&nbsp;new_offset;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return 0; } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;off64_t new_offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct memfile_cookie&nbsp;*cookie&nbsp;=&nbsp;c; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(whence&nbsp;==&nbsp;SEEK_SET)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new_offset&nbsp;=&nbsp;*offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;else if&nbsp;(whence&nbsp;==&nbsp;SEEK_END)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new_offset&nbsp;=&nbsp;cookie-&gt;endpos&nbsp;+&nbsp;*offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;else if&nbsp;(whence&nbsp;==&nbsp;SEEK_CUR)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new_offset&nbsp;=&nbsp;cookie-&gt;offset&nbsp;+&nbsp;*offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;else<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return -1; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(new_offset&nbsp;&lt;&nbsp;0)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return -1; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;cookie-&gt;offset&nbsp;=&nbsp;new_offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;*offset&nbsp;=&nbsp;new_offset;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;return 0; } </p>
 <p> int memfile_close(void *c) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct memfile_cookie&nbsp;*cookie&nbsp;=&nbsp;c; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;free(cookie-&gt;buf);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cookie-&gt;allocated&nbsp;=&nbsp;0;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cookie-&gt;buf&nbsp;=&nbsp;NULL; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return 0; } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;struct memfile_cookie&nbsp;*cookie&nbsp;=&nbsp;c; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;free(cookie-&gt;buf);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;cookie-&gt;allocated&nbsp;=&nbsp;0;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;cookie-&gt;buf&nbsp;=&nbsp;NULL; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;return 0; } </p>
 <p> int main(int argc, char *argv[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cookie_io_functions_t&nbsp;<wbr>&nbsp;memfile_func&nbsp;=&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.read&nbsp;<wbr>&nbsp;=&nbsp;memfile_read,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.write&nbsp;=&nbsp;memfile_write,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.seek&nbsp;<wbr>&nbsp;=&nbsp;memfile_seek,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.close&nbsp;=&nbsp;memfile_close<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;};<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FILE&nbsp;*stream;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct memfile_cookie mycookie;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size_t nread;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char buf[1000]; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Set up the cookie before calling fopencookie()&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mycookie.buf&nbsp;=&nbsp;malloc(INIT_BUF_SIZE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(mycookie.buf&nbsp;==&nbsp;NULL)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;malloc&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mycookie.allocated&nbsp;=&nbsp;INIT_BUF_SIZE;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mycookie.offset&nbsp;=&nbsp;0;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;mycookie.endpos&nbsp;=&nbsp;0; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;stream&nbsp;=&nbsp;fopencookie(&amp;mycookie,&quot;w+&quot;, memfile_func);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(stream&nbsp;==&nbsp;NULL)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;fopencookie&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Write command-line arguments to our file&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for&nbsp;(int j&nbsp;=&nbsp;1;&nbsp;j&nbsp;&lt;&nbsp;argc;&nbsp;j++)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(fputs(argv[j], stream)&nbsp;==&nbsp;EOF)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;fputs&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Read two bytes out of every five, until EOF&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for&nbsp;(long p&nbsp;=&nbsp;0;&nbsp;;&nbsp;p&nbsp;+=&nbsp;5)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(fseek(stream, p, SEEK_SET)&nbsp;==&nbsp;-1)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;fseek&quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nread&nbsp;=&nbsp;fread(buf, 1, 2, stream);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(nread&nbsp;==&nbsp;0)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(ferror(stream)&nbsp;!=&nbsp;0)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;fread failed
+&nbsp;&nbsp;&nbsp;&nbsp;cookie_io_functions_t&nbsp;&nbsp;memfile_func&nbsp;=&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.read&nbsp;&nbsp;=&nbsp;memfile_read,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.write&nbsp;=&nbsp;memfile_write,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.seek&nbsp;&nbsp;=&nbsp;memfile_seek,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.close&nbsp;=&nbsp;memfile_close<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;};<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;FILE&nbsp;*stream;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct memfile_cookie mycookie;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;size_t nread;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char buf[1000]; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Set up the cookie before calling fopencookie()&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;mycookie.buf&nbsp;=&nbsp;malloc(INIT_BUF_SIZE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(mycookie.buf&nbsp;==&nbsp;NULL)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;malloc&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;mycookie.allocated&nbsp;=&nbsp;INIT_BUF_SIZE;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;mycookie.offset&nbsp;=&nbsp;0;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;mycookie.endpos&nbsp;=&nbsp;0; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;stream&nbsp;=&nbsp;fopencookie(&amp;mycookie,&quot;w+&quot;, memfile_func);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(stream&nbsp;==&nbsp;NULL)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;fopencookie&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Write command-line arguments to our file&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(int j&nbsp;=&nbsp;1;&nbsp;j&nbsp;&lt;&nbsp;argc;&nbsp;j++)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(fputs(argv[j], stream)&nbsp;==&nbsp;EOF)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;fputs&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Read two bytes out of every five, until EOF&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(long p&nbsp;=&nbsp;0;&nbsp;;&nbsp;p&nbsp;+=&nbsp;5)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(fseek(stream, p, SEEK_SET)&nbsp;==&nbsp;-1)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;fseek&quot;);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nread&nbsp;=&nbsp;fread(buf, 1, 2, stream);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(nread&nbsp;==&nbsp;0)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(ferror(stream)&nbsp;!=&nbsp;0)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;fread failed
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;Reached end of file
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;Reached end of file
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;/%.*s/
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;/%.*s/
 &quot;,&nbsp;(int)&nbsp;nread, buf);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }</p>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-fclose/">fclose</a></code>(3), <code><a href="/docs/linux/man/3-fmemopen/">fmemopen</a></code>(3), <code><a href="/docs/linux/man/3-fopen/">fopen</a></code>(3), <code><a href="/docs/linux/man/3-fseek/">fseek</a></code>(3)</p>
 <h2>COLOPHON</h2>

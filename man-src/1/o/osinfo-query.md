@@ -29,9 +29,9 @@ $ osinfo - query-- fields = short - id, version os vendor = "Fedora Project" Sho
 </code></pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-s </code><code>PROPERTY</code>, <code>&#8211;sort-key </code><code>PROPERTY</code></dt>
+<dt><code>-s </code><code>PROPERTY</code>, <code>--sort-key </code><code>PROPERTY</code></dt>
 <dd> Set the data sorting key. Defaults sorting the first column</dd>
-<dt><code>-f </code><code>PROPERTY1,PROPERTY2,&#8230;</code>, <code>&#8211;fields </code><code>PROPERTY1,PROPERTY2,&#8230;</code></dt>
+<dt><code>-f </code><code>PROPERTY1,PROPERTY2,&#8230;</code>, <code>--fields </code><code>PROPERTY1,PROPERTY2,&#8230;</code></dt>
 <dd> Set the visibility of properties in output</dd></dl>
 <h2>PROPERTY NAMES</h2>
 <h3>OS</h3>

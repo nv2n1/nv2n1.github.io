@@ -4,6 +4,7 @@ name: "copy_from_user_toio"
 section: "9"
 letter: "c"
 url: "/docs/linux/man/9-copy_from_user_toio/"
+description: "copy_from_user_toio - copy data from user-space to mmio-space"
 ---
 
 copy_from_user_toio - copy data from user-space to mmio-space
@@ -15,7 +16,7 @@ copy_from_user_toio - copy data from user-space to mmio-space
 <h2>Arguments</h2>
 
 <i>dst</i>
-<dl><dd></dd><dd>the destination pointer on mmio-space</dd></dl>
+<dl><dd>the destination pointer on mmio-space</dd></dl>
  
 
  <i>src</i>

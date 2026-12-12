@@ -4,6 +4,7 @@ name: "stdpmroperatorstdpmroperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpmroperatorstdpmroperator/"
+description: "std::pmr::operator==,std::pmr::operator!= - std::pmr::operator==,std::pmr::operator!="
 ---
 
 std::pmr::operator==,std::pmr::operator!= - std::pmr::operator==,std::pmr::operator!=
@@ -23,5 +24,5 @@ Compares the memory_resources a and b for equality. Two memory_resources compare
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compare for equality with another memory_resource 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compare for equality with another memory_resource 
 is_equal <i>(public member function)</i> 

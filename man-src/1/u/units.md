@@ -144,7 +144,7 @@ You want: inch
 <h2>UNIT EXPRESSIONS</h2>
 <h3>Operators</h3>
 <p> You can enter more complicated units by combining units with operations such as powers, multiplication, division, addition, subtraction, and parentheses for grouping. You can use the customary symbols for these operators when &#8216;units&#8217; is invoked with its default options. Additionally, &#8216;units&#8217; supports some extensions, including high priority multiplication using a space, and a high priority numerical<br/>
-&nbsp;<wbr>division operator &#8216;(&#8216;| that can simplify some expressions. </p>
+&nbsp;division operator &#8216;(&#8216;| that can simplify some expressions. </p>
 <p> Powers of units can be specified using the &#8216;^&#8217; character as shown in the following example, or by simple concatenation of a unit and its exponent: &#8216;cm3&#8217; is equivalent to &#8216;cm^3&#8217;; if the exponent is more than one digit, the &#8216;^&#8217; is required. An exponent like &#8216;2^3^2&#8217; is evaluated right to left as usual. The &#8216;^&#8217; operator has the second highest precedence. You can also use &#8216;**&#8217; as an exponent operator. </p>
 <pre>
 You have: cm^3
@@ -253,13 +253,11 @@ Unit not a root
 <h3>Complicated Unit Expressions</h3>
 <p> The &#8216;units&#8217; program is especially helpful in ensuring accuracy and dimensional consistency when converting lengthy unit expressions. For example, one form of the Darcy-Weisbach fluid-flow equation is</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Delta <i>P</i> = (8 / pi)^2 (rho <i>fLQ</i>^2) / <i>d</i>^5,</dd></dl>
 <p> where Delta <i>P</i> is the pressure drop, rho is the mass density, <i>f</i> is the (dimensionless) friction factor, <i>L</i> is the length of the pipe, <i>Q</i> is the volumetric flow rate, and <i>d</i> is the pipe diameter. It might be desired to have the equation in the form</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Delta <i>P</i> = A1 rho <i>fLQ</i>^2 / <i>d</i>^5</dd></dl>
 <p> that accepted the user&#8217;s normal units; for typical units used in the US, the required conversion could be something like </p>
 <pre>
@@ -544,67 +542,67 @@ tbsp 4;<br/>
 <p> If the <i>from-unit</i> and <i>to-unit</i> are omitted, then the program will use interactive prompts to determine which conversions to perform. See <i>Interactive Use</i>. If both <i>from-unit</i> and <i>to-unit</i> are given, &#8216;units&#8217; will print the result of that single conversion and then exit. If only <i>from-unit</i> appears on the command line, &#8216;units&#8217; will display the definition of that unit and exit. Units specified on the command line may need to be quoted to protect them from shell interpretation and to group them into two arguments. See <i>Command Line Use</i>. </p>
 <p> The following options allow you to read in an alternative units file, check your units file, or change the output format: </p>
 <dl>
-<dt><code>-c</code>, <code>&#8211;check</code></dt>
+<dt><code>-c</code>, <code>--check</code></dt>
 <dd> Check that all units and prefixes defined in the units data file reduce to primitive units. Print a list of all units that cannot be reduced. Also display some other diagnostics about suspicious definitions in the units data file. Only definitions active in the current locale are checked. You should always run &#8216;units&#8217; with this option after modifying a units data file.</dd></dl>
 <dl>
-<dt><code>&#8211;check-verbose</code>, <code>&#8211;verbose-check</code></dt>
+<dt><code>--check-verbose</code>, <code>--verbose-check</code></dt>
 <dd> Like the &#8216;&#8211;check&#8217; option, this option prints a list of units that cannot be reduced. But to help find unit definitions that cause endless loops, it lists the units as they are checked. If &#8216;units&#8217; hangs, then the last unit to be printed has a bad definition. Only definitions active in the current locale are checked.</dd></dl>
 <dl>
-<dt><code>-o </code><i>format</i>, <code>&#8211;output-format </code><i>format</i></dt>
+<dt><code>-o </code><i>format</i>, <code>--output-format </code><i>format</i></dt>
 <dd> Use the specified <i>format</i> for numeric output; the format is a subset of that for the printf function in the ANSI C standard. Only a numeric format &#8216;(&#8216;E or &#8216;e&#8217; for scientific notation, &#8216;f&#8217; for fixed-point decimal, or &#8216;G&#8217; or &#8216;g&#8217; to specify the number of significant figures) is allowed. The default format is &#8216;%.8g&#8217;; for greater precision, you could specify &#8216;-o %.15g&#8217;. See <i>Numeric Output Format</i> and the documentation for printf() for more detailed descriptions of the format specification.</dd></dl>
 <dl>
-<dt><code>-e</code>, <code>&#8211;exponential</code></dt>
+<dt><code>-e</code>, <code>--exponential</code></dt>
 <dd> Set the numeric output format to exponential (i.e., scientific notation), like that used in the Unix &#8216;units&#8217; program.</dd></dl>
 <dl>
-<dt><code>-f </code><i>filename</i>, <code>&#8211;file </code><i>filename</i></dt>
+<dt><code>-f </code><i>filename</i>, <code>--file </code><i>filename</i></dt>
 <dd> Instruct &#8216;units&#8217; to load the units file &#8216;filename&#8217;. You can specify up to 25 units files on the command line. When you use this option, &#8216;units&#8217; will load <i>only</i> the files you list on the command line; it will not load the standard file or your personal units file unless you explicitly list them. If <i>filename</i> is the empty string &#8216;(&#8216;-f &quot;&quot; the default units file (or that specified by &#8216;UNITSFILE&#8217;) will be loaded in addition to any others specified with &#8216;-f&#8217;.</dd></dl>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print out a summary of the options for &#8216;units&#8217;.</dd></dl>
 <dl>
-<dt><code>-m</code>, <code>&#8211;minus</code></dt>
+<dt><code>-m</code>, <code>--minus</code></dt>
 <dd> Causes &#8216;-&#8216; to be interpreted as a subtraction operator. This is the default behavior.</dd></dl>
 <dl>
-<dt><code>-p</code>, <code>&#8211;product</code></dt>
+<dt><code>-p</code>, <code>--product</code></dt>
 <dd> Causes &#8216;-&#8216; to be interpreted as a multiplication operator when it has two operands. It will act as a negation operator when it has only one operand: &#8216;(-3)&#8217;. By default &#8216;-&#8216; is treated as a subtraction operator.</dd></dl>
 <dl>
-<dt><code>&#8211;oldstar</code></dt>
+<dt><code>--oldstar</code></dt>
 <dd> Causes &#8216;*&#8217; to have the old-style precedence, higher than the precedence of division so that &#8216;1/2*3&#8217; will equal &#8216;1/6&#8217;.</dd></dl>
 <dl>
-<dt><code>&#8211;newstar</code></dt>
+<dt><code>--newstar</code></dt>
 <dd> Forces &#8216;*&#8217; to have the new (default) precedence that follows the usual rules of algebra: the precedence of &#8216;*&#8217; is the same as the precedence of &#8216;/&#8217;, so that &#8216;1/2*3&#8217; will equal &#8216;3/2&#8217;.</dd></dl>
 <dl>
-<dt><code>&#8211;compact</code></dt>
+<dt><code>--compact</code></dt>
 <dd> Give compact output featuring only the conversion factor. This turns off the &#8216;&#8211;verbose&#8217; option.</dd></dl>
 <dl>
-<dt><code>-q</code>, <code>&#8211;quiet</code>, <code>&#8211;silent</code></dt>
+<dt><code>-q</code>, <code>--quiet</code>, <code>--silent</code></dt>
 <dd> Suppress prompting of the user for units and the display of statistics about the number of units loaded.</dd></dl>
 <dl>
-<dt><code>-n</code>, <code>&#8211;nolists</code></dt>
+<dt><code>-n</code>, <code>--nolists</code></dt>
 <dd> Disable conversion to unit lists.</dd></dl>
 <dl>
-<dt><code>-r</code>, <code>&#8211;round</code></dt>
+<dt><code>-r</code>, <code>--round</code></dt>
 <dd> When converting to a combination of units given by a unit list, round the value of the last unit in the list to the nearest integer.</dd></dl>
 <dl>
-<dt><code>-S</code>, <code>&#8211;show-factor</code></dt>
+<dt><code>-S</code>, <code>--show-factor</code></dt>
 <dd> When converting to a combination of units specified in a list, always show a non-unity factor before a unit that begins with a fraction with a unity denominator. By default, if the unit in a list begins with fraction of the form 1|<i>x</i> and its multiplier is an integer other than 1, the fraction is given as the product of the multiplier and the numerator (e.g., &#8216;3|8 in&#8217; rather than &#8216;3 * 1|8 in&#8217;). In some cases, this is not what is wanted; for example, the results for a cooking recipe might show &#8216;3 * 1|2 cup&#8217; as &#8216;3|2 cup&#8217;. With the &#8216;&#8211;show-factor&#8217; option, a result equivalent to 1.5 cups will display as &#8216;3 * 1|2 cup&#8217; rather than &#8216;3|2 cup&#8217;. A user-specified fractional unit with a numerator other than 1 is never overridden, however&#8212;if a unit list specifies &#8216;3|4 cup;1|2 cup&#8217;, a result equivalent to 1 1/2 cups will always be shown as &#8216;2 * 3|4 cup&#8217; whether or not the &#8216;&#8211;show-factor&#8217; option is given.</dd></dl>
 <dl>
-<dt><code>-s</code>, <code>&#8211;strict</code></dt>
+<dt><code>-s</code>, <code>--strict</code></dt>
 <dd> Suppress conversion of units to their reciprocal units. For example, &#8216;units&#8217; will normally convert hertz to seconds because these units are reciprocals of each other. The strict option requires that units be strictly conformable to perform a conversion, and will give an error if you attempt to convert hertz to seconds.</dd></dl>
 <dl>
-<dt><code>-1</code>, <code>&#8211;one-line</code></dt>
+<dt><code>-1</code>, <code>--one-line</code></dt>
 <dd> Give only one line of output (the forward conversion). Do not print the reverse conversion. If a reciprocal conversion is performed then &#8216;units&#8217; will still print the &#8220;reciprocal conversion&#8221; line.</dd></dl>
 <dl>
-<dt><code>-t</code>, <code>&#8211;terse</code></dt>
+<dt><code>-t</code>, <code>--terse</code></dt>
 <dd> Give terse output when converting units. This option can be used when calling &#8216;units&#8217; from another program so that the output is easy to parse. This option has the combined effect of these options: &#8216;&#8211;strict&#8217; &#8216;&#8211;quiet&#8217; &#8216;&#8211;one-line&#8217; &#8216;&#8211;compact&#8217;.</dd></dl>
 <dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Give slightly more verbose output when converting units. When combined with the &#8216;-c&#8217; option this gives the same effect as &#8216;&#8211;check-verbose&#8217;.</dd></dl>
 <dl>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print program version number, tell whether the &#8216;readline&#8217; library has been included, and give the location of the default units data file.</dd></dl>
 <dl>
-<dt><code>-l </code><i>locale</i>, <code>&#8211;locale </code><i>locale</i></dt>
+<dt><code>-l </code><i>locale</i>, <code>--locale </code><i>locale</i></dt>
 <dd> Force a specified locale such as &#8216;en_GB&#8217; to get British definitions by default. This overrides the locale determined from system settings or environment variables. See <i>Locale</i> for a description of locale format.</dd></dl>
 <h2>ADDING YOUR OWN DEFINITIONS</h2>
 <h3>Units Data Files</h3>
@@ -816,7 +814,7 @@ line          1|12 inch
 <dd> Set to either &#8216;US&#8217; or &#8216;GB&#8217; to choose United States or British volume definitions, overriding the default from your locale.</dd></dl>
 <dl>
 <dt><code>UNITSFILE</code></dt>
-<dd> Specifies the units data file to use (instead of the default). You can only specify a single units data file using this environment variable. If units data files are given using the &#8216;-f&#8217; option, the file specified by &#8216;UNITSFILE&#8217; will be not be loaded unless the &#8216;-f&#8217; option is given with the empty string &#8216;(&#8216;units -f&nbsp;<wbr>&quot;&quot;</dd></dl>
+<dd> Specifies the units data file to use (instead of the default). You can only specify a single units data file using this environment variable. If units data files are given using the &#8216;-f&#8217; option, the file specified by &#8216;UNITSFILE&#8217; will be not be loaded unless the &#8216;-f&#8217; option is given with the empty string &#8216;(&#8216;units -f&nbsp;&quot;&quot;</dd></dl>
 <h2>UNICODE SUPPORT</h2>
 <p> The standard units data file is written in Unicode using the UTF-8 encoding. Portions of the file that are not plain ASCII begin with &#8216;!utf8&#8217; and end with &#8216;!endutf8&#8217;. As usual, the &#8216;!&#8217; must appear as the first character on the line. If a line of a data file contains byte sequences that are invalid UTF-8 or non-printing UTF-8 then &#8216;units&#8217; ignores the entire line. </p>
 <p> When &#8216;units&#8217; runs it checks the locale to determine the character set. If UTF-8 is listed, then &#8216;units&#8217; reads the utf8 definitions. If any other character set is in use, then &#8216;units&#8217; works in plain ASCII without support for extended characters. </p>

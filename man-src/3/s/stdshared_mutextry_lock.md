@@ -4,6 +4,7 @@ name: "stdshared_mutextry_lock"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_mutextry_lock/"
+description: "std::shared_mutex::try_lock - std::shared_mutex::try_lock"
 ---
 
 std::shared_mutex::try_lock - std::shared_mutex::try_lock
@@ -35,7 +36,7 @@ true if the lock was acquired successfully, otherwise false.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;locks the mutex, blocks if the mutex is not available 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;locks the mutex, blocks if the mutex is not available 
 lock <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unlocks the mutex 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unlocks the mutex 
 unlock <i>(public member function)</i> 

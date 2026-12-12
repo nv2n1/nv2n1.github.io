@@ -47,8 +47,7 @@ description: "QuantLib::SobolRsg – Sobol low-discrepancy sequence generator."
 <h3><code>SobolRsg</code> (Size dimensionality, unsigned long seed = 0, DirectionIntegers directionIntegers = Jaeckel)</h3>
 <p> <code>Precondition:</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> dimensionality must be &lt;= PPMT_MAX_DIM</dd></dl>
+<dd> dimensionality must be &lt;= PPMT_MAX_DIM</dd></dl>
 <h2>Member Function Documentation</h2>
 <h3>void skipTo (unsigned long n)</h3>
 <p> skip to the n-th sample in the low-discrepancy sequence </p>

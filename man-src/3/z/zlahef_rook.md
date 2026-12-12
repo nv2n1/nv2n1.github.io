@@ -14,7 +14,7 @@ description: "zlahef_rook.f –"
  <i> </i></p>
 <h2>Function/Subroutine Documentation</h2>
 <h3>subroutine zlahef_rook (characterUPLO, integerN, integerNB, integerKB, complex*16, dimension( lda, * )A, integerLDA, integer, dimension( * )IPIV, complex*16, dimension( ldw, * )W, integerLDW, integerINFO)</h3>
-<p>&nbsp;<wbr><code>Purpose:&nbsp;<wbr></code></p>
+<p>&nbsp;<code>Purpose:&nbsp;</code></p>
 <dl>
 <dd>
 <pre> ZLAHEF_ROOK computes a partial factorization of a complex Hermitian
@@ -30,7 +30,7 @@ description: "zlahef_rook.f –"
  ZLAHEF_ROOK is an auxiliary routine called by ZHETRF_ROOK. It uses
  blocked code (calling Level 3 BLAS) to update the submatrix
  A11 (if UPLO = 'U') or A22 (if UPLO = 'L').</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -94,7 +94,7 @@ description: "zlahef_rook.f –"
  &gt; 0: if INFO = k, D(k,k) is exactly zero. The factorization
  has been completed, but the block diagonal matrix D is
  exactly singular.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -113,7 +113,7 @@ description: "zlahef_rook.f –"
  September 2007, Sven Hammarling, Nicholas J. Higham, Craig Lucas,
  School of Mathematics,
  University of Manchester</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 184 of file zlahef_rook.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

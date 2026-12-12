@@ -4,6 +4,7 @@ name: "xmlrpc"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmlrpc/"
+description: "xmlrpc(3) Linux manual page"
 ---
 
 <h2>Module</h2>
@@ -16,8 +17,7 @@ url: "/docs/linux/man/3-xmlrpc/"
  <code>call(</code><i>Socket</i><code>, </code><i>URI</i><code>, </code><i>Payload</i><code>, </code><i>KeepAlive</i><code>, </code><i>Timeout</i><code>)</code><br/>
  <code>call(</code><i>Host</i><code>, </code><i>Port</i><code>, </code><i>URI</i><code>, </code><i>Payload</i><code>, </code><i>KeepAlive</i><code>, </code><i>Timeout</i><code>) -&gt; </code><i>Result</i></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Types</dt>
 <dd>Socket = socket()<br/>
  URI = string()<br/>
@@ -48,8 +48,7 @@ url: "/docs/linux/man/3-xmlrpc/"
  <code>start_link(</code><i>Port</i><code>, </code><i>MaxSessions</i><code>, </code><i>Timeout</i><code>, </code><i>Handler</i><code>, </code><i>State</i><code>)</code><br/>
  <code>start_link(</code><i>IP</i><code>, </code><i>Port</i><code>, </code><i>MaxSessions</i><code>, </code><i>Timeout</i><code>, </code><i>Handler</i><code>, </code><i>State</i><code>) -&gt; </code><i>Result</i></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Types</dt>
 <dd>Handler = {Module, Function}<br/>
  Module = Function = atom()<br/>
@@ -65,16 +64,14 @@ url: "/docs/linux/man/3-xmlrpc/"
 <p> See <code>Module:Function/2</code> and <code>EXAMPLES</code> below.</dl>
 <p> <code>stop(</code><i>Pid</i><code>) -&gt; </code><i>Result</i></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Types</dt>
 <dd>Pid = pid()<br/>
  Result = void()</dd></dl>
 <p> Stops a running XML-RPC server.</dl>
 <p> <i>Module</i><code>:</code><i>Function</i><code>(</code><i>State</i><code>, </code><i>Payload</i><code>) -&gt; </code><i>Result</i></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Types</dt>
 <dd>State = term()<br/>
  Payload = &lt;See above&gt;<br/>

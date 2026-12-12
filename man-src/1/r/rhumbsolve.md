@@ -9,7 +9,7 @@ description: "RhumbSolve — perform rhumb line calculations"
 
 <p>RhumbSolve &#8212; perform rhumb line calculations </p>
 <h2>Synopsis</h2>
-<p><code>RhumbSolve</code> [ <code>-i</code> | <code>-l</code> <i>lat1</i> <i>lon1</i> <i>azi12</i> ] [ <code>-e</code> <i>a</i> <i>f</i> ] [ <code>-d</code> | <code>-:</code> ] [ <code>-p</code> <i>prec</i> ] [ <code>-s</code> ] [ <code>&#8211;comment-delimiter</code> <i>commentdelim</i> ] [ <code>&#8211;version</code> | <code>-h</code> | <code>&#8211;help</code> ] [ <code>&#8211;input-file</code> <i>infile</i> | <code>&#8211;input-string</code> <i>instring</i> ] [ <code>&#8211;line-separator</code> <i>linesep</i> ] [ <code>&#8211;output-file</code> <i>outfile</i> ]</p>
+<p><code>RhumbSolve</code> [ <code>-i</code> | <code>-l</code> <i>lat1</i> <i>lon1</i> <i>azi12</i> ] [ <code>-e</code> <i>a</i> <i>f</i> ] [ <code>-d</code> | <code>-:</code> ] [ <code>-p</code> <i>prec</i> ] [ <code>-s</code> ] [ <code>--comment-delimiter</code> <i>commentdelim</i> ] [ <code>--version</code> | <code>-h</code> | <code>--help</code> ] [ <code>--input-file</code> <i>infile</i> | <code>--input-string</code> <i>instring</i> ] [ <code>--line-separator</code> <i>linesep</i> ] [ <code>--output-file</code> <i>outfile</i> ]</p>
 <h2>Description</h2>
 <p>The path with constant heading between two points on the ellipsoid at (<i>lat1</i>, <i>lon1</i>) and (<i>lat2</i>, <i>lon2</i>) is called the rhumb line or loxodrome. Its length is <i>s12</i> and the rhumb line has a forward azimuth <i>azi12</i> along its length. Also computed is <i>S12</i> is the area between the rhumb line from point 1 to point 2 and the equator; i.e., it is the area, measured counter-clockwise, of the geodesic quadrilateral with corners (<i>lat1</i>,<i>lon1</i>), (0,<i>lon1</i>), (0,<i>lon2</i>), and (<i>lat2</i>,<i>lon2</i>). A point at a pole is treated as a point a tiny distance away from the pole on the given line of longitude. The longitude becomes indeterminate when a rhumb line passes through a pole, and <code>RhumbSolve</code> reports NaNs for the longitude and the area in this case. </p>
 <p> <code>NOTE:</code> the rhumb line is <code>not</code> the shortest path between two points; that is the geodesic and it is calculated by <i><a href="/docs/linux/man/1-geodsolve/">GeodSolve</a></i>(1). </p>
@@ -37,21 +37,21 @@ description: "RhumbSolve — perform rhumb line calculations"
 <dd>set the output precision to <i>prec</i> (default 3); <i>prec</i> is the precision relative to 1 m. See &#8220;PRECISION&#8221;.</dd>
 <dt><code>-s</code></dt>
 <dd>By default, the rhumb line calculations are carried out exactly in terms of elliptic integrals. This includes the use of the addition theorem for elliptic integrals to compute the divided difference of the isometric and rectifying latitudes. If <code>-s</code> is supplied this divided difference is computed using Krueger series for the transverse Mercator projection which is only accurate for |<i>f</i>| &lt; 0.01. See &#8220;ACCURACY&#8221;.</dd>
-<dt><code>&#8211;comment-delimiter</code></dt>
+<dt><code>--comment-delimiter</code></dt>
 <dd>set the comment delimiter to <i>commentdelim</i> (e.g., &#8220;#&#8221; or &#8220;//&#8221;). If set, the input lines will be scanned for this delimiter and, if found, the delimiter and the rest of the line will be removed prior to processing and subsequently appended to the output line (separated by a space).</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>print version and exit.</dd>
 <dt><code>-h</code></dt>
 <dd>print usage and exit.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>print full documentation and exit.</dd>
-<dt><code>&#8211;input-file</code></dt>
+<dt><code>--input-file</code></dt>
 <dd>read input from the file <i>infile</i> instead of from standard input; a file name of &#8220;-&#8221; stands for standard input.</dd>
-<dt><code>&#8211;input-string</code></dt>
+<dt><code>--input-string</code></dt>
 <dd>read input from the string <i>instring</i> instead of from standard input. All occurrences of the line separator character (default is a semicolon) in <i>instring</i> are converted to newlines before the reading begins.</dd>
-<dt><code>&#8211;line-separator</code></dt>
+<dt><code>--line-separator</code></dt>
 <dd>set the line separator character to <i>linesep</i>. By default this is a semicolon.</dd>
-<dt><code>&#8211;output-file</code></dt>
+<dt><code>--output-file</code></dt>
 <dd>write output to the file <i>outfile</i> instead of to standard output; a file name of &#8220;-&#8221; stands for standard output.</dd></dl>
 <h2>Input</h2>
 <p><code>RhumbSolve</code> measures all angles in degrees, all lengths (<i>s12</i>) in meters, and all areas (<i>S12</i>) in meters^2. On input angles (latitude, longitude, azimuth) can be as decimal degrees or degrees (d), minutes (&#8216;), seconds (&#8220;). A decimal point can only appear in the least significant component and the designator (d, &#8216;, or &#8221;) for this component is optional; thus <tt>&quot;40d30&quot;</tt>, <tt>&quot;40d30'&quot;</tt>, <tt>&quot;40.5d&quot;</tt>, and <tt>40.5</tt> are all equivalent. By default, latitude precedes longitude for each point; however on input either may be given first by appending (or prepending) <i>N</i> or <i>S</i> to the latitude and <i>E</i> or <i>W</i> to the longitude. Azimuths are measured clockwise from north; however this may be overridden with <i>E</i> or <i>W</i>. </p>

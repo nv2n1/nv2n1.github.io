@@ -4,6 +4,7 @@ name: "stdrealstdcomplex"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrealstdcomplex/"
+description: "std::real(std::complex) - std::real(std::complex)"
 ---
 
 std::real(std::complex) - std::real(std::complex)
@@ -42,7 +43,7 @@ the real component of z
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;accesses the real part of the complex number 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;accesses the real part of the complex number 
 real <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the imaginary component 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the imaginary component 
 imag <i>(function template)</i> 

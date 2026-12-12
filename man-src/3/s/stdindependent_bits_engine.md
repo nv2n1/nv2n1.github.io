@@ -4,6 +4,7 @@ name: "stdindependent_bits_engine"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdindependent_bits_engine/"
+description: "std::independent_bits_engine<Engine,W,UIntType>::seed - std::independent_bits_engine<Engine,W,UIntType>::seed"
 ---
 
 std::independent_bits_engine&lt;Engine,W,UIntType&gt;::seed - std::independent_bits_engine&lt;Engine,W,UIntType&gt;::seed

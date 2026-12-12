@@ -14,7 +14,7 @@ description: "PAPIF_is_initialized –"
 <p><code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_is_initialized(&nbsp;<wbr>C_INT level&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_is_initialized(&nbsp;C_INT level&nbsp;)</code></dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_is_initialized</code></dd></dl>

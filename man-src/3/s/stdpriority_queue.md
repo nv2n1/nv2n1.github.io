@@ -4,6 +4,7 @@ name: "stdpriority_queue"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpriority_queue/"
+description: "std::priority_queue<T,Container,Compare>::~priority_queue - std::priority_queue<T,Container,Compare>::~priority_queue"
 ---
 
 std::priority_queue&lt;T,Container,Compare&gt;::~priority_queue - std::priority_queue&lt;T,Container,Compare&gt;::~priority_queue

@@ -30,7 +30,6 @@ void bson_copy_to_excluding(const bson_t *src,
 <p> The <code><a href="/docs/linux/man/3-bson_copy_to_excluding/">bson_copy_to_excluding</a>(3)</code> function shall copy all fields from <code>src</code> to <code>dst</code> except those speified by the variadic, NULL terminated list of keys starting from <code>first_exclude</code> \&amp;. </p>
 <p> <code>NOTE</code></p>
 <dl>
-<dt>
-</dt><dd> This is generally not needed except in very special situations.</dd></dl>
+<dd> This is generally not needed except in very special situations.</dd></dl>
 <h2>COLOPHON</h2>
 <p> This page is part of libbson. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a> </p>

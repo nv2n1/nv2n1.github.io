@@ -11,20 +11,17 @@ description: "javap – Disassembles one or more class files."
 <p> javap &#8211; Disassembles one or more class files. </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>javap</code> [<i>options</i>] <i>classfile</i>...
 </pre>
 </dd></dl>
 <p> <i>options</i></p>
 <dl>
-<dt>
-</dt><dd> The command-line options. See Options.</dd></dl>
+<dd> The command-line options. See Options.</dd></dl>
 <p> <i>classfile</i></p>
 <dl>
-<dt>
-</dt><dd> One or more classes separated by spaces to be processed for annotations such as DocFooter.class. You can specify a class that can be found in the class path, by its file name or with a URL such as <code>file:///home/user/myproject/src/DocFooter.class</code>.</dd></dl>
+<dd> One or more classes separated by spaces to be processed for annotations such as DocFooter.class. You can specify a class that can be found in the class path, by its file name or with a URL such as <code>file:///home/user/myproject/src/DocFooter.class</code>.</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> The <code>javap</code> command disassembles one or more class files. The output depends on the options used. When no options are used, then the <code>javap</code> command prints the package, protected and public fields, and methods of the classes passed to it. The <code>javap</code> command prints its output to <code>stdout</code>.</p>
 <h2>OPTIONS</h2>
@@ -32,36 +29,28 @@ description: "javap – Disassembles one or more class files."
  &#8211;help<br/>
  -?</p>
 <dl>
-<dt>
-</dt><dd> Prints a help message for the <code>javap</code> command.</dd></dl>
+<dd> Prints a help message for the <code>javap</code> command.</dd></dl>
 <p> -version</p>
 <dl>
-<dt>
-</dt><dd> Prints release information.</dd></dl>
+<dd> Prints release information.</dd></dl>
 <p> -l</p>
 <dl>
-<dt>
-</dt><dd> Prints line and local variable tables.</dd></dl>
+<dd> Prints line and local variable tables.</dd></dl>
 <p> -public</p>
 <dl>
-<dt>
-</dt><dd> Shows only public classes and members.</dd></dl>
+<dd> Shows only public classes and members.</dd></dl>
 <p> -protected</p>
 <dl>
-<dt>
-</dt><dd> Shows only protected and public classes and members.</dd></dl>
+<dd> Shows only protected and public classes and members.</dd></dl>
 <p> -private<br/>
  -p</p>
 <dl>
-<dt>
-</dt><dd> Shows all classes and members.</dd></dl>
+<dd> Shows all classes and members.</dd></dl>
 <p> -J<i>option</i></p>
 <dl>
-<dt>
-</dt><dd> Passes the specified option to the JVM. For example: </dd>
+<dd> Passes the specified option to the JVM. For example: </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>javap -J-version</code>
 <code>javap -J-Djava.security.manager -J-Djava.security.policy=MyPolicy MyClassName</code>
@@ -70,41 +59,32 @@ description: "javap – Disassembles one or more class files."
 <p> For more information about JVM options, see the command documentation.</dl>
 <p> -s</p>
 <dl>
-<dt>
-</dt><dd> Prints internal type signatures.</dd></dl>
+<dd> Prints internal type signatures.</dd></dl>
 <p> -sysinfo</p>
 <dl>
-<dt>
-</dt><dd> Shows system information (path, size, date, MD5 hash) of the class being processed.</dd></dl>
+<dd> Shows system information (path, size, date, MD5 hash) of the class being processed.</dd></dl>
 <p> -constants</p>
 <dl>
-<dt>
-</dt><dd> Shows <code>static final</code> constants.</dd></dl>
+<dd> Shows <code>static final</code> constants.</dd></dl>
 <p> -c</p>
 <dl>
-<dt>
-</dt><dd> Prints disassembled code, for example, the instructions that comprise the Java bytecodes, for each of the methods in the class.</dd></dl>
+<dd> Prints disassembled code, for example, the instructions that comprise the Java bytecodes, for each of the methods in the class.</dd></dl>
 <p> -verbose</p>
 <dl>
-<dt>
-</dt><dd> Prints stack size, number of locals and arguments for methods.</dd></dl>
+<dd> Prints stack size, number of locals and arguments for methods.</dd></dl>
 <p> -classpath <i>path</i></p>
 <dl>
-<dt>
-</dt><dd> Specifies the path the <code>javap</code> command uses to look up classes. Overrides the default or the <code>CLASSPATH</code> environment variable when it is set.</dd></dl>
+<dd> Specifies the path the <code>javap</code> command uses to look up classes. Overrides the default or the <code>CLASSPATH</code> environment variable when it is set.</dd></dl>
 <p> -bootclasspath <i>path</i></p>
 <dl>
-<dt>
-</dt><dd> Specifies the path from which to load bootstrap classes. By default, the bootstrap classes are the classes that implement the core Java platform located in <code>jre/lib/rt.jar</code> and several other JAR files.</dd></dl>
+<dd> Specifies the path from which to load bootstrap classes. By default, the bootstrap classes are the classes that implement the core Java platform located in <code>jre/lib/rt.jar</code> and several other JAR files.</dd></dl>
 <p> -extdir <i>dirs</i></p>
 <dl>
-<dt>
-</dt><dd> Overrides the location at which installed extensions are searched for. The default location for extensions is the value of <code>java.ext.dirs</code>.</dd></dl>
+<dd> Overrides the location at which installed extensions are searched for. The default location for extensions is the value of <code>java.ext.dirs</code>.</dd></dl>
 <h2>EXAMPLE</h2>
 <p> Compile the following <code>DocFooter</code> class: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 import java.awt.*;
 import java.applet.*;
@@ -131,8 +111,7 @@ class DocFooter extends Applet
 </dd></dl>
 <p> The output from the <code>javap DocFooter.class</code> command yields the following: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 Compiled from &#8220;DocFooter.java&#8221; public class DocFooter extends java.applet.Applet<br/>
 {<br/>
     java.lang.String date;<br/>
@@ -147,8 +126,7 @@ Compiled from &#8220;DocFooter.java&#8221; public class DocFooter extends java.a
 </dd></dl>
 <p> The output from <code>javap -c DocFooter.class</code> command yields the following: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Compiled from "DocFooter.java" public class DocFooter extends java.applet.Applet
 {
@@ -202,17 +180,12 @@ Code:
 </dd></dl>
 <h2>SEE ALSO</h2>
 <dl>
-<dt>
-</dt><dd> &bull; <a href="/docs/linux/man/1-java/">java</a>(1)</dd></dl>
+<dd> &bull; <a href="/docs/linux/man/1-java/">java</a>(1)</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <a href="/docs/linux/man/1-javac/">javac</a>(1)</dd></dl>
+<dd> &bull; <a href="/docs/linux/man/1-javac/">javac</a>(1)</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <a href="/docs/linux/man/1-javadoc/">javadoc</a>(1)</dd></dl>
+<dd> &bull; <a href="/docs/linux/man/1-javadoc/">javadoc</a>(1)</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <a href="/docs/linux/man/1-jdb/">jdb</a>(1)</dd></dl>
+<dd> &bull; <a href="/docs/linux/man/1-jdb/">jdb</a>(1)</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <a href="/docs/linux/man/1-jdeps/">jdeps</a>(1)</dd></dl>
+<dd> &bull; <a href="/docs/linux/man/1-jdeps/">jdeps</a>(1)</dd></dl>

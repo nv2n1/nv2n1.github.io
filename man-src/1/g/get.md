@@ -10,8 +10,8 @@ description: "lwp-request, GET, POST, HEAD – Simple command line user agent"
 <p>lwp-request, GET, POST, HEAD &#8211; Simple command line user agent </p>
 <h2>Synopsis</h2>
 <p><code>lwp-request</code> [<code>-afPuUsSedvhx</code>] [<code>-m</code> <i>method</i>] [<code>-b</code> <i>base </i><i>URL</i><i></i>] [<code>-t</code> <i>timeout</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>-i</code>&nbsp;<wbr><i>if-modified-since</i>]&nbsp;<wbr>[<code>-c</code>&nbsp;<wbr><i>content-type</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>-C</code>&nbsp;<wbr><i>credentials</i>]&nbsp;<wbr>[<code>-p</code>&nbsp;<wbr><i>proxy-url</i>]&nbsp;<wbr>[<code>-o</code>&nbsp;<wbr><i>format</i>]&nbsp;<wbr><i>url</i>&#8230;</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-i</code>&nbsp;<i>if-modified-since</i>]&nbsp;[<code>-c</code>&nbsp;<i>content-type</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-C</code>&nbsp;<i>credentials</i>]&nbsp;[<code>-p</code>&nbsp;<i>proxy-url</i>]&nbsp;[<code>-o</code>&nbsp;<i>format</i>]&nbsp;<i>url</i>&#8230;</p>
 <h2>Description</h2>
 <p>This program can be used to send requests to WWW servers and your local file system. The request content for POST and PUT methods is read from stdin. The content of the response is printed on stdout. Error messages are printed on stderr. The program returns a status value indicating the number of URLs that failed. </p>
 <p> The options are:</p>

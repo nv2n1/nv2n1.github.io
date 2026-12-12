@@ -4,6 +4,7 @@ name: "stdstreamsize"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstreamsize/"
+description: "std::streamsize - std::streamsize"
 ---
 
 std::streamsize - std::streamsize
@@ -17,11 +18,11 @@ Except in the constructors of std::strstreambuf, negative values of std::streams
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns number of characters extracted by last unformatted input operation 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns number of characters extracted by last unformatted input operation 
 gcount <i>(public member function of std::basic_istream&lt;CharT,Traits&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;extracts and discards characters until the given character is found 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;extracts and discards characters until the given character is found 
 ignore <i>(public member function of std::basic_istream&lt;CharT,Traits&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;extracts blocks of characters 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;extracts blocks of characters 
 read <i>(public member function of std::basic_istream&lt;CharT,Traits&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;inserts blocks of characters 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;inserts blocks of characters 
 write <i>(public member function of std::basic_ostream&lt;CharT,Traits&gt;)</i> 

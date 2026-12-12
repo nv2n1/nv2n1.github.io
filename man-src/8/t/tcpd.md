@@ -4,6 +4,7 @@ name: "tcpd"
 section: "8"
 letter: "t"
 url: "/docs/linux/man/8-tcpd/"
+description: "tcpd - access control facility for internet services"
 ---
 
 tcpd - access control facility for internet services
@@ -60,11 +61,11 @@ This example applies when <i>tcpd</i> expects that the original network daemons 
 
 This example applies when <i>tcpd</i> expects that the network daemons are left in their original place. 
 
- In order to monitor access to the <i>finger</i> service, perform the following edits on the <i>inetd</i> configuration file (usually <i>/etc/inetd.conf</i> or <i>/etc/inet/inetd.conf</i>): <pre><br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>finger stream tcp nowait nobody /usr/etc/in.fingerd in.fingerd
+ In order to monitor access to the <i>finger</i> service, perform the following edits on the <i>inetd</i> configuration file (usually <i>/etc/inetd.conf</i> or <i>/etc/inet/inetd.conf</i>): <pre><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finger stream tcp nowait nobody /usr/etc/in.fingerd in.fingerd
 becomes:
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>finger stream tcp nowait nobody /some/where/tcpd in.fingerd</pre>The example assumes that the network daemons live in /usr/etc. On some systems, network daemons live in /usr/sbin or in /usr/libexec, the daemons have no `in.' prefix to their name, or there is no userid field in the inetd configuration file. 
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finger stream tcp nowait nobody /some/where/tcpd in.fingerd</pre>The example assumes that the network daemons live in /usr/etc. On some systems, network daemons live in /usr/sbin or in /usr/libexec, the daemons have no `in.' prefix to their name, or there is no userid field in the inetd configuration file. 
 
  Similar changes will be needed for the other services that are to be covered by <i>tcpd</i>. Send a `kill -HUP' to the <i>inetd</i>(8) process to make the changes effective. AIX users may also have to execute the `inetimp' command.
 

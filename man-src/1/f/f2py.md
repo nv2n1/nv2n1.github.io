@@ -32,79 +32,76 @@ description: "f2py – Fortran to Python interface generator"
 <dd> Get back to &lt;fortran files&gt; mode.</dd>
 <dt><code>-m &lt;modulename&gt;</code></dt>
 <dd> Name of the module; f2py generates a Python/C API file &lt;modulename&gt;module.c or extension module &lt;modulename&gt;. Default is &#8216;untitled&#8217;.</dd>
-<dt><code>&#8211;[no-]lower</code></dt>
+<dt><code>--[no-]lower</code></dt>
 <dd> Do [not] lower the cases in &lt;fortran files&gt;. By default, &#8211;lower is assumed with -h key, and &#8211;no-lower without -h key.</dd>
-<dt><code>&#8211;build-dir &lt;dirname&gt;</code></dt>
+<dt><code>--build-dir &lt;dirname&gt;</code></dt>
 <dd> All f2py generated files are created in &lt;dirname&gt;. Default is tempfile.mkdtemp().</dd>
-<dt><code>&#8211;overwrite-signature</code></dt>
+<dt><code>--overwrite-signature</code></dt>
 <dd> Overwrite existing signature file.</dd>
-<dt><code>&#8211;[no-]latex-doc</code></dt>
+<dt><code>--[no-]latex-doc</code></dt>
 <dd> Create (or not) &lt;modulename&gt;module.tex. Default is &#8211;no-latex-doc.</dd>
-<dt><code>&#8211;short-latex</code></dt>
+<dt><code>--short-latex</code></dt>
 <dd> Create &#8216;incomplete&#8217; LaTeX document (without commands \documentclass, 	ableofcontents, and egin{document}, nd{document}).</dd>
-<dt><code>&#8211;[no-]rest-doc</code></dt>
+<dt><code>--[no-]rest-doc</code></dt>
 <dd> Create (or not) &lt;modulename&gt;module.rst. Default is &#8211;no-rest-doc.</dd>
-<dt><code>&#8211;debug-capi</code></dt>
+<dt><code>--debug-capi</code></dt>
 <dd> Create C/API code that reports the state of the wrappers during runtime. Useful for debugging.</dd>
 <dt><code>-include'&lt;includefile&gt;&#8217;</code></dt>
 <dd> Add CPP #include statement to the C/API code. &lt;includefile&gt; should be in the format of either `&quot;filename.ext&quot;&#8217; or `&lt;filename.ext&gt;&#8217;. As a result &lt;includefile&gt; will be included just before wrapper functions part in the C/API code. The option is depreciated, use `usercode` statement in signature files instead.</dd>
-<dt><code>&#8211;[no-]wrap-functions</code></dt>
+<dt><code>--[no-]wrap-functions</code></dt>
 <dd> Create Fortran subroutine wrappers to Fortran 77 functions. &#8211;wrap-functions is default because it ensures maximum portability/compiler independence.</dd>
-<dt><code>&#8211;help-link [..]</code></dt>
+<dt><code>--help-link [..]</code></dt>
 <dd> List system resources found by system_info.py. [..] may contain a list of resources names. See also &#8211;link-&lt;resource&gt; switch below.</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Run quietly.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Run with extra verbosity.</dd>
 <dt><code>-v</code></dt>
 <dd> Print f2py version ID and exit.</dd>
-<dt><code>&#8211;include_paths path1:path2:&#8230;</code></dt>
+<dt><code>--include_paths path1:path2:&#8230;</code></dt>
 <dd> Search include files (that f2py will scan) from the given directories.</dd></dl>
 <h2>CONFIG_FC OPTIONS</h2>
 <p> The following options are effective only when -c switch is used.</p>
 <dl>
-<dt><code>&#8211;help-compiler</code></dt>
+<dt><code>--help-compiler</code></dt>
 <dd> List available Fortran compilers [DEPRECIATED].</dd>
-<dt><code>&#8211;fcompiler=&lt;name&gt;</code></dt>
+<dt><code>--fcompiler=&lt;name&gt;</code></dt>
 <dd> Specify Fortran compiler type by vendor.</dd>
-<dt><code>&#8211;compiler=&lt;name&gt;</code></dt>
+<dt><code>--compiler=&lt;name&gt;</code></dt>
 <dd> Specify C compiler type (as defined by distutils)</dd>
-<dt><code>&#8211;fcompiler-exec=&lt;path&gt;</code></dt>
+<dt><code>--fcompiler-exec=&lt;path&gt;</code></dt>
 <dd> Specify the path to F77 compiler [DEPRECIATED].</dd>
-<dt><code>&#8211;f90compiler-exec=&lt;path&gt;</code></dt>
+<dt><code>--f90compiler-exec=&lt;path&gt;</code></dt>
 <dd> Specify the path to F90 compiler [DEPRECIATED].</dd>
-<dt><code>&#8211;help-fcompiler</code></dt>
+<dt><code>--help-fcompiler</code></dt>
 <dd> List available Fortran compilers and exit.</dd>
-<dt><code>&#8211;f77exec=&lt;path&gt;</code></dt>
+<dt><code>--f77exec=&lt;path&gt;</code></dt>
 <dd> Specify the path to F77 compiler.</dd>
-<dt><code>&#8211;f90exec=&lt;path&gt;</code></dt>
+<dt><code>--f90exec=&lt;path&gt;</code></dt>
 <dd> Specify the path to F90 compiler.</dd>
-<dt><code>&#8211;f77flags=&#8230;</code></dt>
+<dt><code>--f77flags=&#8230;</code></dt>
 <dd> Specify F77 compiler flags.</dd>
-<dt><code>&#8211;f90flags=&#8230;</code></dt>
+<dt><code>--f90flags=&#8230;</code></dt>
 <dd> Specify F90 compiler flags.</dd>
-<dt><code>&#8211;opt=&#8230;</code></dt>
+<dt><code>--opt=&#8230;</code></dt>
 <dd> Specify optimization flags.</dd>
-<dt><code>&#8211;arch=&#8230;</code></dt>
+<dt><code>--arch=&#8230;</code></dt>
 <dd> Specify architecture specific optimization flags.</dd>
-<dt><code>&#8211;noopt</code></dt>
+<dt><code>--noopt</code></dt>
 <dd> Compile without optimization.</dd>
-<dt><code>&#8211;noarch</code></dt>
+<dt><code>--noarch</code></dt>
 <dd> Compile without arch-dependent optimization.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Compile with debugging information.</dd></dl>
 <h2>EXTRA OPTIONS</h2>
 <p> The following options are effective only when -c switch is used.</p>
 <dl>
-<dt><code>&#8211;link-&lt;resource&gt; </code></dt>
+<dt><code>--link-&lt;resource&gt; </code></dt>
 <dd> Link extension module with &lt;resource&gt; as defined by numpy_distutils/system_info.py. E.g. to link with optimized LAPACK libraries (vecLib on MacOSX, ATLAS elsewhere), use &#8211;link-lapack_opt. See also &#8211;help-link switch. </dd>
 <dt><code>-L/path/to/lib/ -l&lt;libname&gt;</code></dt>
-<dd>
-</dd><dt><code>-D&lt;define&gt; -U&lt;name&gt; -I/path/to/include/ </code></dt>
-<dd>
-</dd><dt><code>&lt;filename&gt;.o &lt;filename&gt;.so &lt;filename&gt;.a</code></dt>
-<dd>
-</dd><dt><code>-DPREPEND_FORTRAN -DNO_APPEND_FORTRAN -DUPPERCASE_FORTRAN -DUNDERSCORE_G77</code></dt>
+<dt><code>-D&lt;define&gt; -U&lt;name&gt; -I/path/to/include/ </code></dt>
+<dt><code>&lt;filename&gt;.o &lt;filename&gt;.so &lt;filename&gt;.a</code></dt>
+<dt><code>-DPREPEND_FORTRAN -DNO_APPEND_FORTRAN -DUPPERCASE_FORTRAN -DUNDERSCORE_G77</code></dt>
 <dd> Macros that might be required with non-gcc Fortran compilers. </dd>
 <dt><code>-DF2PY_REPORT_ATEXIT</code></dt>
 <dd> To print out a performance report of F2PY interface when python exits. Available for Linux. </dd>
@@ -120,7 +117,7 @@ description: "f2py – Fortran to Python interface generator"
 <p> <a href="/docs/linux/man/1-python/">python</a>(1)</p>
 <h2>BUGS</h2>
 <p> For instructions on reporting bugs, see </p>
-<p>&nbsp;<wbr>&nbsp;<a rel="nofollow" href="http://cens.ioc.ee/projects/f2py2e/FAQ.html">http://cens.ioc.ee/projects/f2py2e/FAQ.html</a></p>
+<p>&nbsp;&nbsp;<a rel="nofollow" href="http://cens.ioc.ee/projects/f2py2e/FAQ.html">http://cens.ioc.ee/projects/f2py2e/FAQ.html</a></p>
 <h2>AUTHOR</h2>
 <p> Pearu Peterson &lt;pearu [at] cens.ioc.ee&gt;</p>
 <h2>INTERNET RESOURCES</h2>

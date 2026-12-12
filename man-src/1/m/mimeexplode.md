@@ -5,6 +5,7 @@ name: "mimeexplode"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mimeexplode/"
+description: "mimeexplode - explode one or more MIME messages"
 ---
 
 mimeexplode - explode one or more MIME messages 

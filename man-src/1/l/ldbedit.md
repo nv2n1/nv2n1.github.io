@@ -17,45 +17,35 @@ description: "ldbedit – Edit LDB databases using your preferred editor"
 <h2>OPTIONS</h2>
 <p> -?, &#8211;help</p>
 <dl>
-<dt>
-</dt><dd> Show list of available options, and a phrase describing what that option does.</dd></dl>
+<dd> Show list of available options, and a phrase describing what that option does.</dd></dl>
 <p> &#8211;usage</p>
 <dl>
-<dt>
-</dt><dd> Show list of available options. This is similar to the help option, however it does not provide any description, and is hence shorter.</dd></dl>
+<dd> Show list of available options. This is similar to the help option, however it does not provide any description, and is hence shorter.</dd></dl>
 <p> -H &lt;ldb-url&gt;</p>
 <dl>
-<dt>
-</dt><dd> LDB URL to connect to. For a tdb database, this will be of the form tdb://<i>filename</i>. For a LDAP connection over unix domain sockets, this will be of the form ldapi://<i>socket</i>. For a (potentially remote) LDAP connection over TCP, this will be of the form ldap://<i>hostname</i>. For an SQLite database, this will be of the form sqlite://<i>filename</i>.</dd></dl>
+<dd> LDB URL to connect to. For a tdb database, this will be of the form tdb://<i>filename</i>. For a LDAP connection over unix domain sockets, this will be of the form ldapi://<i>socket</i>. For a (potentially remote) LDAP connection over TCP, this will be of the form ldap://<i>hostname</i>. For an SQLite database, this will be of the form sqlite://<i>filename</i>.</dd></dl>
 <p> -s one|sub|base</p>
 <dl>
-<dt>
-</dt><dd> Search scope to use. One-level, subtree or base.</dd></dl>
+<dd> Search scope to use. One-level, subtree or base.</dd></dl>
 <p> -a, -all</p>
 <dl>
-<dt>
-</dt><dd> Edit all records. This allows you to apply the same change to a number of records at once. You probably want to combine this with an expression of the form &quot;objectclass=*&quot;.</dd></dl>
+<dd> Edit all records. This allows you to apply the same change to a number of records at once. You probably want to combine this with an expression of the form &quot;objectclass=*&quot;.</dd></dl>
 <p> -e editor, &#8211;editor editor</p>
 <dl>
-<dt>
-</dt><dd> Specify the editor that should be used (overrides the VISUAL and EDITOR environment variables). If this option is not used, and neither VISUAL nor EDITOR environment variables are set, then the vi editor will be used.</dd></dl>
+<dd> Specify the editor that should be used (overrides the VISUAL and EDITOR environment variables). If this option is not used, and neither VISUAL nor EDITOR environment variables are set, then the vi editor will be used.</dd></dl>
 <p> -b basedn</p>
 <dl>
-<dt>
-</dt><dd> Specify Base Distinguished Name to use.</dd></dl>
+<dd> Specify Base Distinguished Name to use.</dd></dl>
 <p> -v, &#8211;verbose</p>
 <dl>
-<dt>
-</dt><dd> Make ldbedit more verbose about the operations that are being performed. Without this option, ldbedit will only provide a summary change line.</dd></dl>
+<dd> Make ldbedit more verbose about the operations that are being performed. Without this option, ldbedit will only provide a summary change line.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> LDB_URL</p>
 <dl>
-<dt>
-</dt><dd> LDB URL to connect to. This can be overridden by using the -H command-line option.)</dd></dl>
+<dd> LDB URL to connect to. This can be overridden by using the -H command-line option.)</dd></dl>
 <p> VISUAL and EDITOR</p>
 <dl>
-<dt>
-</dt><dd> Environment variables used to determine what editor to use. VISUAL takes precedence over EDITOR, and both are overridden by the -e command-line option.</dd></dl>
+<dd> Environment variables used to determine what editor to use. VISUAL takes precedence over EDITOR, and both are overridden by the -e command-line option.</dd></dl>
 <h2>VERSION</h2>
 <p> This man page is correct for version 1.1 of LDB.</p>
 <h2>SEE ALSO</h2>
@@ -69,6 +59,5 @@ description: "ldbedit – Edit LDB databases using your preferred editor"
 <dt> 1.</dt>
 <dd> Andrew Tridgell</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://samba.org/~tridge/">http://samba.org/~tridge/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://samba.org/~tridge/">http://samba.org/~tridge/</a></dd></dl>
 </dl>

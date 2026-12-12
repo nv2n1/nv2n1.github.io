@@ -32,7 +32,7 @@ dos2unix[options][FILE...][-n INFILE OUTFILE...] unix2dos[options][FILE...][-n I
 <pre>
     dos2unix -n -- -foo out.txt
 </pre>
-<dt><code>&#8211;allow-chown</code></dt>
+<dt><code>--allow-chown</code></dt>
 <dd> Allow file ownership change in old file mode. </dd>
 <p> When this option is used, the conversion will not be aborted when the user and/or group ownership of the original file can&#8217;t be preserved in old file mode. Conversion will continue and the converted file will get the same new ownership as if it was converted in new file mode. See also options <tt>&quot;-o&quot;</tt> and <tt>&quot;-n&quot;</tt>. This option is only available if dos2unix has support for preserving the user and group ownership of files.</p>
 <dt><code>-ascii</code></dt>
@@ -53,11 +53,11 @@ dos2unix[options][FILE...][-n INFILE OUTFILE...] unix2dos[options][FILE...][-n I
 <dd> Use DOS code page 865 (Nordic).</dd>
 <dt><code>-7</code></dt>
 <dd> Convert 8 bit characters to 7 bit space.</dd>
-<dt><code>-b, &#8211;keep-bom</code></dt>
+<dt><code>-b, --keep-bom</code></dt>
 <dd> Keep Byte Order Mark (BOM). When the input file has a BOM, write a BOM in the output file. This is the default behavior when converting to DOS line breaks. See also option <tt>&quot;-r&quot;</tt>.</dd>
-<dt><code>-c, &#8211;convmode </code><code>CONVMODE</code></dt>
+<dt><code>-c, --convmode </code><code>CONVMODE</code></dt>
 <dd> Set conversion mode. Where CONVMODE is one of: <i>ascii</i>, <i>7bit</i>, <i>iso</i>, <i>mac</i> with ascii being the default.</dd>
-<dt><code>-D, &#8211;display-enc </code><code>ENCODING</code></dt>
+<dt><code>-D, --display-enc </code><code>ENCODING</code></dt>
 <dd> Set encoding of displayed text. Where ENCODING is one of: <i>ansi</i>, <i>unicode</i>, <i>unicodebom</i>, <i>utf8</i>, <i>utf8bom</i> with ansi being the default. </dd>
 <p> This option is only available in dos2unix for Windows with Unicode file name support. This option has no effect on the actual file names read and written, only on how they are displayed. </p>
 <p> There are several methods for displaying text in a Windows console based on the encoding of the text. They all have their own advantages and disadvantages.</p>
@@ -78,16 +78,15 @@ dos2unix[options][FILE...][-n INFILE OUTFILE...] unix2dos[options][FILE...][-n I
 <p> When method <tt>&quot;utf8bom&quot;</tt> is used the UTF-8 text will be preceded with a BOM (Byte Order Mark). A BOM is required for correct redirection or piping in PowerShell.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The default encoding can be changed with environment variable DOS2UNIX_DISPLAY_ENC by setting it to <tt>&quot;unicode&quot;</tt>, <tt>&quot;unicodebom&quot;</tt>, <tt>&quot;utf8&quot;</tt>, or <tt>&quot;utf8bom&quot;</tt>.</dd></dl>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> Force conversion of binary files.</dd>
-<dt><code>-gb, &#8211;gb18030</code></dt>
+<dt><code>-gb, --gb18030</code></dt>
 <dd> On Windows UTF-16 files are by default converted to UTF-8, regardless of the locale setting. Use this option to convert UTF-16 files to GB18030. This option is only available on Windows. See also section GB18030.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display help and exit.</dd>
-<dt><code>-i[</code><code>FLAGS</code><code>], &#8211;info[=FLAGS] </code><code>FILE &#8230;</code></dt>
+<dt><code>-i[</code><code>FLAGS</code><code>], --info[=FLAGS] </code><code>FILE &#8230;</code></dt>
 <dd> Display file information. No conversion is done. </dd>
 <p> The following information is printed, in this order: number of DOS line breaks, number of Unix line breaks, number of Mac line breaks, byte order mark, text or binary, file name. </p>
 <p> Example output: </p>
@@ -126,8 +125,7 @@ dos2unix[options][FILE...][-n INFILE OUTFILE...] unix2dos[options][FILE...][-n I
 <dd> Show file names without path.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Examples: </p>
 <p> Show information for all *.txt files: </p>
 <pre>
@@ -158,25 +156,25 @@ dos2unix[options][FILE...][-n INFILE OUTFILE...] unix2dos[options][FILE...][-n I
     find -name '*.txt' -print0 | xargs -0 dos2unix -ic
 </pre>
 </dd></dl>
-<dt><code>-k, &#8211;keepdate</code></dt>
+<dt><code>-k, --keepdate</code></dt>
 <dd> Keep the date stamp of output file same as input file.</dd>
-<dt><code>-L, &#8211;license</code></dt>
+<dt><code>-L, --license</code></dt>
 <dd> Display program&#8217;s license.</dd>
-<dt><code>-l, &#8211;newline</code></dt>
+<dt><code>-l, --newline</code></dt>
 <dd> Add additional newline. </dd>
 <p> <code>dos2unix</code>: Only DOS line breaks are changed to two Unix line breaks. In Mac mode only Mac line breaks are changed to two Unix line breaks. </p>
 <p> <code>unix2dos</code>: Only Unix line breaks are changed to two DOS line breaks. In Mac mode Unix line breaks are changed to two Mac line breaks.</p>
-<dt><code>-m, &#8211;add-bom</code></dt>
+<dt><code>-m, --add-bom</code></dt>
 <dd> Write a Byte Order Mark (BOM) in the output file. By default an UTF-8 BOM is written. </dd>
 <p> When the input file is UTF-16, and the option <tt>&quot;-u&quot;</tt> is used, an UTF-16 BOM will be written. </p>
 <p> Never use this option when the output encoding is other than UTF-8, UTF-16, or GB18030. See also section UNICODE.</p>
-<dt><code>-n, &#8211;newfile </code><code>INFILE OUTFILE &#8230;</code></dt>
+<dt><code>-n, --newfile </code><code>INFILE OUTFILE &#8230;</code></dt>
 <dd> New file mode. Convert file INFILE and write output to file OUTFILE. File names must be given in pairs and wildcard names should <i>not</i> be used or you <i>will</i> lose your files. </dd>
 <p> The person who starts the conversion in new file (paired) mode will be the owner of the converted file. The read/write permissions of the new file will be the permissions of the original file minus the <code><a href="/docs/linux/man/1-umask/">umask</a></code>(1) of the person who runs the conversion.</p>
-<dt><code>&#8211;no-allow-chown</code></dt>
+<dt><code>--no-allow-chown</code></dt>
 <dd> Don&#8217;t allow file ownership change in old file mode (default). </dd>
 <p> Abort conversion when the user and/or group ownership of the original file can&#8217;t be preserved in old file mode. See also options <tt>&quot;-o&quot;</tt> and <tt>&quot;-n&quot;</tt>. This option is only available if dos2unix has support for preserving the user and group ownership of files.</p>
-<dt><code>-o, &#8211;oldfile </code><code>FILE &#8230;</code></dt>
+<dt><code>-o, --oldfile </code><code>FILE &#8230;</code></dt>
 <dd> Old file mode. Convert file FILE and overwrite output to it. The program defaults to run in this mode. Wildcard names may be used. </dd>
 <p> In old file (in-place) mode the converted file gets the same owner, group, and read/write permissions as the original file. Also when the file is converted by another user who has write permissions on the file (e.g. user root). The conversion will be aborted when it is not possible to preserve the original values. Change of owner could mean that the original owner is not able to read the file any more. Change of group could be a security risk, the file could be made readable for persons for whom it is not intended. Preservation of owner, group, and read/write permissions is only supported on Unix. </p>
 <p> To check if dos2unix has support for preserving the user and group ownership of files type <tt>&quot;dos2unix -V&quot;</tt>. </p>
@@ -189,32 +187,32 @@ dos2unix[options][FILE...][-n INFILE OUTFILE...] unix2dos[options][FILE...][-n I
     dos2unix -n foo.txt foo.txt
 </pre>
 <p> The advantage of the <tt>&quot;--allow-chown&quot;</tt> option is that you can use wildcards, and the ownership properties will be preserved when possible.</p>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Quiet mode. Suppress all warnings and messages. The return value is zero. Except when wrong command-line options are used.</dd>
-<dt><code>-r, &#8211;remove-bom</code></dt>
+<dt><code>-r, --remove-bom</code></dt>
 <dd> Remove Byte Order Mark (BOM). Do not write a BOM in the output file. This is the default behavior when converting to Unix line breaks. See also option <tt>&quot;-b&quot;</tt>.</dd>
-<dt><code>-s, &#8211;safe</code></dt>
+<dt><code>-s, --safe</code></dt>
 <dd> Skip binary files (default). </dd>
 <p> The skipping of binary files is done to avoid accidental mistakes. Be aware that the detection of binary files is not 100% foolproof. Input files are scanned for binary symbols which are typically not found in text files. It is possible that a binary file contains only normal text characters. Such a binary file will mistakenly be seen as a text file.</p>
-<dt><code>-u, &#8211;keep-utf16</code></dt>
+<dt><code>-u, --keep-utf16</code></dt>
 <dd> Keep the original UTF-16 encoding of the input file. The output file will be written in the same UTF-16 encoding, little or big endian, as the input file. This prevents transformation to UTF-8. An UTF-16 BOM will be written accordingly. This option can be disabled with the <tt>&quot;-ascii&quot;</tt> option.</dd>
-<dt><code>-ul, &#8211;assume-utf16le</code></dt>
+<dt><code>-ul, --assume-utf16le</code></dt>
 <dd> Assume that the input file format is UTF-16LE. </dd>
 <p> When there is a Byte Order Mark in the input file the BOM has priority over this option. </p>
 <p> When you made a wrong assumption (the input file was not in UTF-16LE format) and the conversion succeeded, you will get an UTF-8 output file with wrong text. You can undo the wrong conversion with <code><a href="/docs/linux/man/1-iconv/">iconv</a></code>(1) by converting the UTF-8 output file back to UTF-16LE. This will bring back the original file. </p>
 <p> The assumption of UTF-16LE works as a <i>conversion mode</i>. By switching to the default <i>ascii</i> mode the UTF-16LE assumption is turned off.</p>
-<dt><code>-ub, &#8211;assume-utf16be</code></dt>
+<dt><code>-ub, --assume-utf16be</code></dt>
 <dd> Assume that the input file format is UTF-16BE. </dd>
 <p> This option works the same as option <tt>&quot;-ul&quot;</tt>.</p>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Display verbose messages. Extra information is displayed about Byte Order Marks and the amount of converted line breaks.</dd>
-<dt><code>-F, &#8211;follow-symlink</code></dt>
+<dt><code>-F, --follow-symlink</code></dt>
 <dd> Follow symbolic links and convert the targets.</dd>
-<dt><code>-R, &#8211;replace-symlink</code></dt>
+<dt><code>-R, --replace-symlink</code></dt>
 <dd> Replace symbolic links with converted files (original target files remain unchanged).</dd>
-<dt><code>-S, &#8211;skip-symlink</code></dt>
+<dt><code>-S, --skip-symlink</code></dt>
 <dd> Keep symbolic links and targets unchanged (default).</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Display version information and exit.</dd></dl>
 <h2>MAC MODE</h2>
 <p> In normal mode line breaks are converted from DOS to Unix and vice versa. Mac line breaks are not converted. </p>
@@ -401,7 +399,7 @@ dos2unix[options][FILE...][-n INFILE OUTFILE...] unix2dos[options][FILE...][-n I
 <dd> With the LANGUAGE environment variable you can specify a priority list of languages, separated by colons. Dos2unix gives preference to LANGUAGE over LANG. For instance, first Dutch and then German: <tt>&quot;LANGUAGE=nl:de&quot;</tt>. You have to first enable localization, by setting LANG (or LC_ALL) to a value other than &#8220;C&#8221;, before you can use a language priority list through the LANGUAGE variable. See also the gettext manual: &lt;<a rel="nofollow" href="http://www.gnu.org/software/gettext/manual/html_node/The-LANGUAGE-variable.html">http://www.gnu.org/software/gettext/manual/html_node/The-LANGUAGE-variable.html</a>&gt; </dd>
 <p> If you select a language which is not available you will get the standard English messages.</p>
 <dt><code>DOS2UNIX_LOCALEDIR</code></dt>
-<dd> With the environment variable DOS2UNIX_LOCALEDIR the LOCALEDIR set during compilation can be overruled. LOCALEDIR is used to find the language files. The GNU default value is <tt>&quot;/usr/local/share/locale&quot;</tt>. Option <code>&#8211;version</code> will display the LOCALEDIR that is used. </dd>
+<dd> With the environment variable DOS2UNIX_LOCALEDIR the LOCALEDIR set during compilation can be overruled. LOCALEDIR is used to find the language files. The GNU default value is <tt>&quot;/usr/local/share/locale&quot;</tt>. Option <code>--version</code> will display the LOCALEDIR that is used. </dd>
 <p> Example (POSIX shell): </p>
 <pre>
     export DOS2UNIX_LOCALEDIR=$HOME/share/locale

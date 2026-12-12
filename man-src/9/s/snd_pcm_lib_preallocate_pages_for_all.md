@@ -4,6 +4,7 @@ name: "snd_pcm_lib_preallocate_pages_for_all"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_lib_preallocate_pages_for_all/"
+description: "snd_pcm_lib_preallocate_pages_for_all - pre-allocation for continuous memory type (all substreams)"
 ---
 
 snd_pcm_lib_preallocate_pages_for_all - pre-allocation for continuous memory type (all substreams)
@@ -15,7 +16,7 @@ snd_pcm_lib_preallocate_pages_for_all - pre-allocation for continuous memory typ
 <h2>Arguments</h2>
 
 <i>pcm</i>
-<dl><dd></dd><dd>the pcm instance</dd></dl>
+<dl><dd>the pcm instance</dd></dl>
  
 
  <i>type</i>

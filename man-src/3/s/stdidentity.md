@@ -4,6 +4,7 @@ name: "stdidentity"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdidentity/"
+description: "std::identity - std::identity"
 ---
 
 std::identity - std::identity
@@ -21,7 +22,7 @@ is_transparent /* unspecified */
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the argument unchanged 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the argument unchanged 
 operator() <i>(public member function)</i> 
 
  

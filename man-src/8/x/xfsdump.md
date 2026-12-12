@@ -31,7 +31,7 @@ description: "xfsdump – XFS filesystem incremental dump utility"
 <dt><code>-e</code></dt>
 <dd>Allow files to be excluded from the dump. This will cause xfsdump to skip files which have the &quot;no dump&quot; file attribute set. See the &quot;Excluding individual files&quot; section below for details on setting this file attribute.</dd>
 <dt><code>-f</code> <i>dest</i> [ <code>-f</code> <i>dest</i> &#8230; ]</dt>
-<dd>Specifies a dump destination. A dump destination can be the pathname of a device (such as a tape drive), a regular file or a remote tape drive (see <i><a href="/docs/linux/man/8-rmt/">rmt</a></i>(8)). This option must be omitted if the standard output option (a lone <code>&#8211;</code> preceding the source filesystem specification) is specified.</dd>
+<dd>Specifies a dump destination. A dump destination can be the pathname of a device (such as a tape drive), a regular file or a remote tape drive (see <i><a href="/docs/linux/man/8-rmt/">rmt</a></i>(8)). This option must be omitted if the standard output option (a lone <code>--</code> preceding the source filesystem specification) is specified.</dd>
 <dt><code>-l</code> <i>level</i></dt>
 <dd>Specifies a dump level of 0 to 9. The dump level determines the base dump to which this dump is relative. The base dump is the most recent dump at a lesser level. A level 0 dump is absolute &#8211; all files are dumped. A dump level where 1 &lt;= <i>level</i> &lt;= 9 is referred to as an incremental dump. Only files that have been changed since the base dump are dumped. Subtree dumps (see the <code>-s</code> option below) cannot be used as the base for incremental dumps.</dd>
 <dt><code>-m</code></dt>
@@ -47,8 +47,7 @@ description: "xfsdump – XFS filesystem incremental dump utility"
 <dt><code>-t</code> <i>file</i></dt>
 <dd>Sets the dump time to the modification time of <i>file</i> rather than using the current time. <i>xfsdump</i> uses the dump time to determine what files need to be backed up during an incremental dump. This option should be used when dumping snapshots so that the dump time matches the time the snapshot was taken. Otherwise files modified after a snapshot is taken may be skipped in the next incremental dump.</dd>
 <dt><code>-v</code> <i>verbosity</i></dt>
-<dd>
-</dd><dt><code>-v</code> <i>subsys</i>=<i>verbosity</i>[,<i>subsys</i>=<i>verbosity</i>,&#8230;]</dt>
+<dt><code>-v</code> <i>subsys</i>=<i>verbosity</i>[,<i>subsys</i>=<i>verbosity</i>,&#8230;]</dt>
 <dd>Specifies the level of detail used for messages displayed during the course of the dump. The <i>verbosity</i> argument can be passed as either a string or an integer. If passed as a string the following values may be used: <code>silent</code>, <code>verbose</code>, <code>trace</code>, <code>debug</code>, or <code>nitty</code>. If passed as an integer, values from 0-5 may be used. The values 0-4 correspond to the strings already listed. The value 5 can be used to produce even more verbose debug output. </dd>
 <p> The first form of this option activates message logging across all dump subsystems. The second form allows the message logging level to be controlled on a per-subsystem basis. The two forms can be combined (see the example below). The argument <i>subsys</i> can take one of the following values: <code>general</code>, <code>proc</code>, <code>drive</code>, <code>media</code>, <code>inventory</code>, <code>inomap</code> and <code>excluded_files</code>. </p>
 <p> For example, to dump the root filesystem with tracing activated for all subsystems: <code> </p>
@@ -95,8 +94,8 @@ description: "xfsdump – XFS filesystem incremental dump utility"
 <dd>Inhibits interactive dialogue timeouts. When the <code>-F</code> option is not specified, <i>xfsdump</i> prompts the operator for labels and media changes. Each dialogue normally times out if no response is supplied. This option prevents the timeout.</dd>
 <dt><code>-Y</code> <i>length</i></dt>
 <dd>Specify I/O buffer ring length. <i>xfsdump</i> uses a ring of output buffers to achieve maximum throughput when dumping to tape drives. The default ring length is 3. However, this is not currently enabled on Linux yet, making this option benign.</dd>
-<dt><code>&#8211;</code></dt>
-<dd>A lone <code>&#8211;</code> causes the dump stream to be sent to the standard output, where it can be piped to another utility such as <i><a href="/docs/linux/man/8-xfsrestore/">xfsrestore</a></i>(8) or redirected to a file. This option cannot be used with the <code>-f</code> option. The <code>&#8211;</code> must follow all other options and precede the filesystem specification.</dd></dl>
+<dt><code>--</code></dt>
+<dd>A lone <code>--</code> causes the dump stream to be sent to the standard output, where it can be piped to another utility such as <i><a href="/docs/linux/man/8-xfsrestore/">xfsrestore</a></i>(8) or redirected to a file. This option cannot be used with the <code>-f</code> option. The <code>--</code> must follow all other options and precede the filesystem specification.</dd></dl>
 <p> The filesystem, <i>filesystem</i>, can be specified either as a mount point or as a special device file (for example, <i>/dev/dsk/dks0d1s0</i>). The filesystem must be mounted to be dumped.</p>
 <h2>Notes</h2>
 <h3>Dump Interruption</h3>

@@ -12,12 +12,12 @@ description: "start-ds-admin – start script for Admin Server"
 <p><code>start-ds-admin</code></p>
 <h2>Description</h2>
 <p>start-ds-admin starts the Admin Server instance NOTE: On systems that provide the <i>service</i> command or <i>systemctl</i> or other similar command, that command should be used instead of this script. This script is only for those installations that do not support such mechanisms. e.g.<br/>
-&nbsp;<wbr>service dirsrv-admin start </p>
+&nbsp;service dirsrv-admin start </p>
 <h2>Usage</h2>
 <p>Sample usage:</p>
 <dl>
 <dt><code>start-ds-admin</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p>start-ds-admin was written by the 389 Project.</p>
 <h2>Reporting Bugs</h2>

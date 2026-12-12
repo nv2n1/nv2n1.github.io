@@ -4,6 +4,7 @@ name: "stdregular"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdregular/"
+description: "std::Regular - std::Regular"
 ---
 
 std::Regular - std::Regular

@@ -27,33 +27,33 @@ description: "varnishtop – Varnish log entry ranking"
 <dd> Start processing log records at the head of the log instead of the tail.</dd>
 <dt><code>-f</code></dt>
 <dd> Sort and group only on the first field of each log entry. This is useful when displaying e.g. stataddr entries, where the first field is the client IP address.</dd>
-<dt><code>-g</code><i>&nbsp;<wbr>&lt;session|request|vxid|raw&gt;</i></dt>
+<dt><code>-g</code><i>&nbsp;&lt;session|request|vxid|raw&gt;</i></dt>
 <dd> The grouping of the log records. The default is to group by vxid.</dd>
 <dt><code>-h</code></dt>
 <dd> Print program usage and exit</dd>
-<dt><code>-i</code><i>&nbsp;<wbr>taglist</i></dt>
+<dt><code>-i</code><i>&nbsp;taglist</i></dt>
 <dd> Include log records of these tags in output. Taglist is a comma-separated list of tag globs. Multiple -i options may be given. </dd>
 <p> If a tag include option is the first of any tag selection options, all tags are first marked excluded.</p>
-<dt><code>-I</code><i>&nbsp;<wbr>&lt;[taglist:]regex&gt;</i></dt>
+<dt><code>-I</code><i>&nbsp;&lt;[taglist:]regex&gt;</i></dt>
 <dd> Include by regex matching. Output only records matching taglist and regular expression. Applies to any tag if taglist is absent. </dd>
 <p> If a tag include option is the first of any tag selection options, all tags are first marked excluded.</p>
-<dt><code>-L</code><i>&nbsp;<wbr>limit</i></dt>
+<dt><code>-L</code><i>&nbsp;limit</i></dt>
 <dd> Sets the upper limit of incomplete transactions kept before the oldest transaction is force completed. A warning record is synthesized when this happens. This setting keeps an upper bound on the memory usage of running queries. Defaults to 1000 transactions.</dd>
-<dt><code>-n</code><i>&nbsp;<wbr>name</i></dt>
+<dt><code>-n</code><i>&nbsp;name</i></dt>
 <dd> Specify the name of the varnishd instance to get logs from. If -n is not specified, the host name is used.</dd>
-<dt><code>-N</code><i>&nbsp;<wbr>filename</i></dt>
+<dt><code>-N</code><i>&nbsp;filename</i></dt>
 <dd> Specify the filename of a stale VSM instance. When using this option the abandonment checking is disabled.</dd>
-<dt><code>-p</code><i>&nbsp;<wbr>period</i></dt>
+<dt><code>-p</code><i>&nbsp;period</i></dt>
 <dd> Specified the number of seconds to measure over, the default is 60 seconds. The first number in the list is the average number of requests seen over this time period.</dd>
-<dt><code>-q</code><i>&nbsp;<wbr>query</i></dt>
+<dt><code>-q</code><i>&nbsp;query</i></dt>
 <dd> Specifies the VSL query to use.</dd>
-<dt><code>-r</code><i>&nbsp;<wbr>filename</i></dt>
+<dt><code>-r</code><i>&nbsp;filename</i></dt>
 <dd> Read log in binary file format from this file. The file can be created with <code>varnishlog -B -w filename</code>.</dd>
-<dt><code>-T</code><i>&nbsp;<wbr>seconds</i></dt>
+<dt><code>-T</code><i>&nbsp;seconds</i></dt>
 <dd> Sets the transaction timeout in seconds. This defines the maximum number of seconds elapsed between a Begin tag and the End tag. If the timeout expires, a warning record is synthesized and the transaction is force completed. Defaults to 120 seconds.</dd>
-<dt><code>-x</code><i>&nbsp;<wbr>taglist</i></dt>
+<dt><code>-x</code><i>&nbsp;taglist</i></dt>
 <dd> Exclude log records of these tags in output. Taglist is a comma-separated list of tag globs. Multiple -x options may be given.</dd>
-<dt><code>-X</code><i>&nbsp;<wbr>&lt;[taglist:]regex&gt;</i></dt>
+<dt><code>-X</code><i>&nbsp;&lt;[taglist:]regex&gt;</i></dt>
 <dd> Exclude by regex matching. Do not output records matching taglist and regular expression. Applies to any tag if taglist is absent.</dd>
 <dt><code>-V</code></dt>
 <dd> Print version information and exit.</dd></dl>

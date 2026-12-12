@@ -14,12 +14,9 @@ description: "exiftran – transform digital camera jpeg images # #"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt><code>exiftran</code> [<i>options</i>] <i>file1 file2 &#8230; fileN</i></dt>
-<dd>
-</dd><dt><code>exiftran</code> -i [<i>transform options</i>] [<i>others options</i>] <i>file1 file2 &#8230; fileN</i></dt>
-<dd>
-</dd><dt><code>exiftran</code> -o <i>outputfile</i> [<i>transform options</i>] [<i>other options</i>] <i>inputfile</i></dt>
-<dd>
-</dd><dt><code>exiftran</code> -d <i>file1 file2 &#8230; fileN</i> &gt; <i>exifinfo</i></dt>
+<dt><code>exiftran</code> -i [<i>transform options</i>] [<i>others options</i>] <i>file1 file2 &#8230; fileN</i></dt>
+<dt><code>exiftran</code> -o <i>outputfile</i> [<i>transform options</i>] [<i>other options</i>] <i>inputfile</i></dt>
+<dt><code>exiftran</code> -d <i>file1 file2 &#8230; fileN</i> &gt; <i>exifinfo</i></dt>
 <dd> # #</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>Exiftran</code> is a command line utility to transform digital camera <i>jpeg</i> images. It can do lossless rotations like <code><a href="/docs/linux/man/1-jpegtran/">jpegtran</a></code>(1), but unlike <code><a href="/docs/linux/man/1-jpegtran/">jpegtran</a></code>(1) it cares about the <i>EXIF</i> data: It can rotate images automatically by checking the exif orientation tag; it updates the exif informations if needed (image dimension, orientation); it also rotates the exif thumbnail. It can process multiple images at once. # #</p>
@@ -53,11 +50,11 @@ description: "exiftran – transform digital camera jpeg images # #"
 <dd> Print a short help text.</dd>
 <dt><code>-d</code></dt>
 <dd> Dump exif data for the file(s).</dd>
-<dt><code>-c</code><i>&nbsp;<wbr>text</i></dt>
+<dt><code>-c</code><i>&nbsp;text</i></dt>
 <dd> Set jpeg comment tag to <i>text</i>.</dd>
 <dt><code>-g</code></dt>
 <dd> (re)generate exif thumbnail.</dd>
-<dt><code>-o</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>-o</code><i>&nbsp;file</i></dt>
 <dd> Specify output <i>file</i>. Only one input file is allowed in this mode.</dd>
 <dt><code>-i</code></dt>
 <dd> Enable inplace editing of the images. <code>Exiftran</code> allows multiple input files then. You must specify either this option or a output file with <code>-o</code> for all operations which modify the image (i.e. everything but <code>-d</code> right now).</dd>
@@ -67,7 +64,7 @@ description: "exiftran – transform digital camera jpeg images # #"
 <dd> Preserve timestamps (atime + mtime) when doing inplace editing (imply <code>-i</code>). # #</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Autorotate all jpeg files in the current directory: </p>
-<p><i>exiftran -ai&nbsp;<wbr>*.jpeg</i> # #</p>
+<p><i>exiftran -ai&nbsp;*.jpeg</i> # #</p>
 <h2>SEE ALSO</h2>
 <p> <code>exif</code>(1), <code>exiftags</code>(1), <code><a href="/docs/linux/man/1-jpegtran/">jpegtran</a></code>(1) # #</p>
 <h2>AUTHOR</h2>

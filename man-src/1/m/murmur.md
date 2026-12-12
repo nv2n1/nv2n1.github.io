@@ -21,11 +21,11 @@ description: "Murmur – PyGTK2 client for museek"
 <dd> Use a different config file.</dd>
 <dt><code>-l &lt;</code><i>directory</i>&gt;, &#8211;log &lt;<i>directory</i>&gt;</dt>
 <dd> Use a different chat log directory.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Display Version and exit.</dd>
 <dt><code>-d</code></dt>
 <dd> Display debug messages while running.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display Help and exit. </dd>
 </dl>
 <h2>EXAMPLE</h2>
@@ -38,19 +38,19 @@ description: "Murmur – PyGTK2 client for museek"
 <h2>FILES</h2>
 <dl>
 <dt>
-&nbsp;<wbr><i>~/.murmur/config</i></dt>
+&nbsp;<i>~/.murmur/config</i></dt>
 <dd> The default location for the <code>mucous</code> config file.</dd>
 <dt>
-&nbsp;<wbr><i>~/.murmur/logs/</i></dt>
+&nbsp;<i>~/.murmur/logs/</i></dt>
 <dd> The default directory for chat logs.</dd>
 <dt>
-&nbsp;<wbr><i>~/.murmur/logs/room/</i></dt>
+&nbsp;<i>~/.murmur/logs/room/</i></dt>
 <dd> The directory where chat room logs are stored.</dd>
 <dt>
-&nbsp;<wbr><i>~/.murmur/logs/private/</i></dt>
+&nbsp;<i>~/.murmur/logs/private/</i></dt>
 <dd> The directory where private chat logs are stored.</dd>
 <dt>
-&nbsp;<wbr><i>~/.murmur/$USER.$EXT</i></dt>
+&nbsp;<i>~/.murmur/$USER.$EXT</i></dt>
 <dd> The file where a user&#8217;s userinfo image is saved.</dd></dl>
 <h2>AUTHORS</h2>
 <p> daelstorm &lt;daelstorm [at] gmail.com&gt;</p>

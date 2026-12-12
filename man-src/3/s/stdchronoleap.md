@@ -4,6 +4,7 @@ name: "stdchronoleap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoleap/"
+description: "std::chrono::leap - std::chrono::leap"
 ---
 
 std::chrono::leap - std::chrono::leap
@@ -18,7 +19,7 @@ leap has a defaulted copy constructor and a defaulted copy assignment operator.
 
 <h2>Member functions</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;obtains the time of leap second insertion 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;obtains the time of leap second insertion 
 date <i>(public member function)</i> 
 
  

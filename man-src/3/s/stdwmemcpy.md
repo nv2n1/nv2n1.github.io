@@ -4,6 +4,7 @@ name: "stdwmemcpy"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdwmemcpy/"
+description: "std::wmemcpy - std::wmemcpy"
 ---
 
 std::wmemcpy - std::wmemcpy
@@ -58,11 +59,11 @@ int main(void)
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Wide array contains: नमस्ते\0Բարև\0
+&nbsp;&nbsp;Wide array contains: नमस्ते\0Բարև\0
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copies a certain amount of characters from one string to another 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copies a certain amount of characters from one string to another 
 strncpy <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copies a certain amount of wide characters between two, possibly overlapping, arrays 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copies a certain amount of wide characters between two, possibly overlapping, arrays 
 wmemmove <i>(function)</i> 

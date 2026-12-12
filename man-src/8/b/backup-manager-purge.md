@@ -15,11 +15,11 @@ description: "backup-manager-purge – backup-manager's wrapper for outdating fi
 <p> Given a <i>time to live (</i><i>TTL</i><i>)</i> and a list of archives, <code>backup-manager-purge</code> will return another list of archives, corresponding to the ones that are outdated by the TTL. </p>
 <h2>Required Args</h2>
 <dl>
-<dt><code>&#8211;ttl=</code><i>time-to-live</i></dt>
+<dt><code>--ttl=</code><i>time-to-live</i></dt>
 <dd>Specify the time to live (in days) for the archives. Any archive that is older than <i>ttl</i> days will be outdated.</dd></dl>
 <h2>Optional Args</h2>
 <dl>
-<dt><code>&#8211;files-from=</code>file</dt>
+<dt><code>--files-from=</code>file</dt>
 <dd>A file containing a list of archives to parse, one archive per line. If this option is not used, STDIN will be used for catching the files to parse.</dd></dl>
 <h2>Return</h2>
 <p><code>backup-manager-purge</code> will return the list of outdated files on STDOUT, one file per line.</p>
@@ -28,9 +28,8 @@ description: "backup-manager-purge – backup-manager's wrapper for outdating fi
 <p> Here are the possible error codes:</p>
 <dl>
 <dt>bad command line (wrong arguments) : 10</dt>
-<dd>
-</dd><dt>internal error (should be reported as a bug) : 20</dt>
-<dd></dd></dl>
+<dt>internal error (should be reported as a bug) : 20</dt>
+</dl>
 <h2>See Also</h2>
 <p><i><a href="/docs/linux/man/8-backup-manager/">backup-manager</a></i>(8) <i><a href="/docs/linux/man/8-backup-manager-upload/">backup-manager-upload</a></i>(8)</p>
 <h2>Authors</h2>

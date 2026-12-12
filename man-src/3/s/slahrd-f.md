@@ -26,7 +26,7 @@ description: "slahrd.f –"
  This is an OBSOLETE auxiliary routine. 
  This routine will be 'deprecated' in a future release.
  Please use the new routine SLAHR2 instead.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -67,7 +67,7 @@ description: "slahrd.f –"
 <p><i>LDY</i> </p>
 <pre> LDY is INTEGER
  The leading dimension of the array Y. LDY &gt;= N.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -103,7 +103,7 @@ description: "slahrd.f –"
  where a denotes an element of the original matrix A, h denotes a
  modified element of the upper Hessenberg matrix H, and vi denotes an
  element of the vector defining H(i).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 170 of file slahrd.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

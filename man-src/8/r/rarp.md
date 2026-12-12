@@ -9,7 +9,7 @@ description: "rarp – manipulate the system RARP table"
 
 <p>rarp &#8211; manipulate the system RARP table</p>
 <h2>Synopsis</h2>
-<p><code>rarp [-V] [&#8211;version] [-h] [&#8211;help]</code><br/>
+<p><code>rarp [-V] [--version] [-h] [--help]</code><br/>
  <code>rarp -a</code><br/>
  <code>rarp [-v] -d hostname &#8230;</code><br/>
  <code>rarp [-v] [-t type] -s hostname hw_addr</code></p>
@@ -26,16 +26,13 @@ description: "rarp – manipulate the system RARP table"
 <dt><code>-t type</code></dt>
 <dd>When setting or reading the RARP table, this optional parameter tells <code>rarp</code> which class of entries it should check for. The default value of this parameter is <code>ether</code> (i.e. hardware code <code>0x01</code> for <code>IEEE 802.3 10Mbps Ethernet.</code> Other values might include network technologies such as <code>AX.25 (ax25)</code> and <code>NET/ROM (netrom).</code></dd>
 <dt><code>-a</code></dt>
-<dd>
-</dd><dt><code>&#8211;list</code></dt>
+<dt><code>--list</code></dt>
 <dd>Lists the entries in the RARP table.</dd>
 <dt><code>-d hostname</code></dt>
-<dd>
-</dd><dt><code>&#8211;delete hostname</code></dt>
+<dt><code>--delete hostname</code></dt>
 <dd>Remove all RARP entries for the specified host.</dd>
 <dt><code>-s hostname hw_addr</code></dt>
-<dd>
-</dd><dt><code>&#8211;set hostname hw_addr</code></dt>
+<dt><code>--set hostname hw_addr</code></dt>
 <dd>Create a RARP address mapping entry for host <code>hostname</code> with hardware address set to <code>hw_addr</code>. The format of the hardware address is dependent on the hardware class, but for most classes one can assume that the usual presentation can be used. For the Ethernet class, this is 6 bytes in hexadecimal, separated by colons.</dd></dl>
 <h2>Warning</h2>
 <p>Some systems (notably older Suns) assume that the host replying to a RARP query can also provide other remote boot services. Therefore never gratuitously add rarp entries unless you wish to meet the wrath of the network administrator.</p>

@@ -11,8 +11,8 @@ description: "pbs_msgjob – record a message for a running pbs batch job"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<pre><code>int pbs_msgjob(int connect, char&nbsp;<wbr>*job_id, int file, char&nbsp;<wbr>*message,
-char&nbsp;<wbr>*extend)
+<pre><code>int pbs_msgjob(int connect, char&nbsp;*job_id, int file, char&nbsp;*message,
+char&nbsp;*extend)
 </code></pre>
 <h2>Description</h2>
 <p>Issue a batch request to write a message in an output file of a batch job. </p>
@@ -20,8 +20,7 @@ char&nbsp;<wbr>*extend)
 <p> The argument, <i> identifies the job to which the message is to be sent; it is specified in the form: </i><code> </p>
 <p> The parameter, </code><i> indicates the file or files to which the message string is to be written. The following values are defined in pbs_ifl.h:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>#define MSG_ERR 2</dt>
 <dd>directs the message to the standard error stream of the job.</dd>
 <dt>#define MSG_OUT 1</dt>

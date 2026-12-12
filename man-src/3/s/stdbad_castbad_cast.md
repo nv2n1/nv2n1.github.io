@@ -4,6 +4,7 @@ name: "stdbad_castbad_cast"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbad_castbad_cast/"
+description: "std::bad_cast::bad_cast - std::bad_cast::bad_cast"
 ---
 
 std::bad_cast::bad_cast - std::bad_cast::bad_cast

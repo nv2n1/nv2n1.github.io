@@ -24,7 +24,7 @@ description: "getdefs – AutoGen Definition Extraction Tool"
 <dt><code>subblock</code>=<i>sub-def</i></dt>
 <dd> subblock definition names. This option may appear an unlimited number of times. </dd>
 <p> This option is used to create shorthand entries for nested definitions. For example, with: </p>
-<p> <i>using subblock thus</i> <code>&#8211;subblock=arg=argname,type,null</code> </p>
+<p> <i>using subblock thus</i> <code>--subblock=arg=argname,type,null</code> </p>
 <p> <i>and defining an </i><code>arg</code> thus <code>arg: this, char *</code> </p>
 <p> <i>will then expand to:</i> <code>arg = { argname = this; type = &quot;char *&quot;; @</code>;}<br/>
  The &quot;this, char *&quot; string is separated at the commas, with the white space removed. You may use characters other than commas by starting the value string with a punctuation character other than a single or double quote character. You may also omit intermediate values by placing the commas next to each other with no intervening white space. For example, &quot;+mumble++yes+&quot; will expand to:<br/>
@@ -43,8 +43,8 @@ description: "getdefs – AutoGen Definition Extraction Tool"
 <p> By default, ordering is alphabetical by the entry name. Use, <code>no-ordering</code> if order is unimportant. Use <code>ordering</code> with no argument to order without case sensitivity. Use <code>ordering=&lt;file-name&gt;</code> if chronological order is important. getdefs will maintain the text content of <code>file-name</code>. <code>file-name</code> need not exist.</p>
 <dt><code>first-index</code>=<i>first-index</i></dt>
 <dd> The first index to apply to groups. This option takes an integer number as its argument. The default <i>first-index</i> for this option is:<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>0 </dd>
+ &nbsp;&nbsp;&nbsp;&nbsp;<br/>
+&nbsp;0 </dd>
 <p> By default, the first occurrence of a named definition will have an index of zero. Sometimes, that needs to be a reserved value. Provide this option to specify a different starting point.</dl>
 <h3>Definition insertion options</h3>
 <dl>

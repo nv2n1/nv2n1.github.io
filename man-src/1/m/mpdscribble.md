@@ -19,27 +19,27 @@ description: "mpdscribble – A Music Player Daemon (MPD) client which submits i
 <p> If you want to use mpdscribble with a password-protected MPD, set the environment variable MPD_HOST to password [at] host, or specify the host in the configuration file similarly. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version information and exit.</dd>
-<dt><code>&#8211;no-daemon</code></dt>
+<dt><code>--no-daemon</code></dt>
 <dd> Don&#8217;t daemonize mpdscribble, run it in foreground.</dd>
-<dt><code>&#8211;pidfile FILE</code></dt>
+<dt><code>--pidfile FILE</code></dt>
 <dd> Write the process id to this file.</dd>
-<dt><code>&#8211;daemon-user USERNAME</code></dt>
+<dt><code>--daemon-user USERNAME</code></dt>
 <dd> Change to this system user after daemonization.</dd>
-<dt><code>&#8211;log FILE</code></dt>
+<dt><code>--log FILE</code></dt>
 <dd> Specify log file. The special value &quot;syslog&quot; makes mpdscribble use the local syslog daemon (which is the default). &quot;-&quot; means log to stderr.</dd>
-<dt><code>&#8211;conf FILE</code></dt>
+<dt><code>--conf FILE</code></dt>
 <dd> Read configuration options from file. /etc/mpdscribble.conf is used by default (if &#8211;sysconfdir=/etc).</dd>
-<dt><code>&#8211;host [PASSWORD@]HOSTNAME</code></dt>
+<dt><code>--host [PASSWORD@]HOSTNAME</code></dt>
 <dd> Specify host protected by password. To connect via Unix Domain Socket, specify an absolute path here.</dd>
-<dt><code>&#8211;port PORT</code></dt>
+<dt><code>--port PORT</code></dt>
 <dd> Specify which port the MPD listens on.</dd>
-<dt><code>&#8211;proxy URL</code></dt>
+<dt><code>--proxy URL</code></dt>
 <dd> HTTP proxy URL.</dd>
-<dt><code>&#8211;verbose LEVEL</code></dt>
+<dt><code>--verbose LEVEL</code></dt>
 <dd> Specify how verbosely mpdscribble should log. Possible values are 0 to 3, defaulting to 1.</dd></dl>
 <h2>CONFIGURATION</h2>
 <p> mpdscribble looks for its configuration file first at ~/.mpdscribble/mpdscribble.conf and then at /etc/mpdscribble.conf (if &#8211;sysconfdir=/etc) but this can be overridden by specifying an alternate configuration file using the command line option &#8211;conf. </p>
@@ -71,51 +71,40 @@ description: "mpdscribble – A Music Player Daemon (MPD) client which submits i
 <h2>FILES</h2>
 <p> <i>/etc/mpdscribble.conf</i></p>
 <dl>
-<dt>
-</dt><dd> The system wide configuration file.</dd></dl>
+<dd> The system wide configuration file.</dd></dl>
 <p> <i>~/.mpdscribble/mpdscribble.conf</i></p>
 <dl>
-<dt>
-</dt><dd> Per user configuration file.</dd></dl>
+<dd> Per user configuration file.</dd></dl>
 <p> <i>/var/cache/mpdscribble/mpdscribble.cache</i></p>
 <dl>
-<dt>
-</dt><dd> The system wide Last.fm cache file.</dd></dl>
+<dd> The system wide Last.fm cache file.</dd></dl>
 <p> <i>~/.mpdscribble/mpdscribble.cache</i></p>
 <dl>
-<dt>
-</dt><dd> Per user Last.fm cache file.</dd></dl>
+<dd> Per user Last.fm cache file.</dd></dl>
 <p> <i>/var/log/mpdscribble/mpdscribble.log</i></p>
 <dl>
-<dt>
-</dt><dd> The system wide log file.</dd></dl>
+<dd> The system wide log file.</dd></dl>
 <p> <i>~/.mpdscribble/mpdscribble.log</i></p>
 <dl>
-<dt>
-</dt><dd> Per user log file.</dd></dl>
+<dd> Per user log file.</dd></dl>
 <h2>BUGS</h2>
 <p> File permissions on cache/log file may be insecure by default. </p>
 <p> Please report new bugs to the MPD bug tracker: <a rel="nofollow" href="http://www.musicpd.org/mantis">http://www.musicpd.org/mantis</a> </p>
 <h2>CREDITS</h2>
 <p> Current maintainer: Max Kellermann &lt;max [at] duempel.org&gt;</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://max.kellermann.name/">http://max.kellermann.name/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://max.kellermann.name/">http://max.kellermann.name/</a></dd></dl>
 <p> Original author: Kuno Woudt &lt;kuno [at] frob.nl&gt;</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.audioscrobbler.com/user/warp/">http://www.audioscrobbler.com/user/warp/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.audioscrobbler.com/user/warp/">http://www.audioscrobbler.com/user/warp/</a></dd></dl>
 <p> Various patches: Nikki</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.audioscrobbler.com/user/cikkolata/">http://www.audioscrobbler.com/user/cikkolata/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.audioscrobbler.com/user/cikkolata/">http://www.audioscrobbler.com/user/cikkolata/</a></dd></dl>
 <p> The name mpdscribble coined by: honey in #audioscrobbler</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.audioscrobbler.com/user/honeypea/">http://www.audioscrobbler.com/user/honeypea/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.audioscrobbler.com/user/honeypea/">http://www.audioscrobbler.com/user/honeypea/</a></dd></dl>
 <p> Manpage written by: Trevor Caira &lt;trevor.caira [at] gmail.com&gt;</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.audioscrobbler.com/user/TrevorCaira/">http://www.audioscrobbler.com/user/TrevorCaira/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.audioscrobbler.com/user/TrevorCaira/">http://www.audioscrobbler.com/user/TrevorCaira/</a></dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-mpd/">mpd</a></code>(1), <code><a href="/docs/linux/man/1-mpc/">mpc</a></code>(1) </p>

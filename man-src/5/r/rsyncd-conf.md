@@ -20,9 +20,9 @@ description: "rsyncd.conf – configuration file for rsync in daemon mode"
 <p> Any line ending in a <code>\</code> is &quot;continued&quot; on the next line in the customary UNIX fashion. </p>
 <p> The values following the equals sign in parameters are all either a string (no quotes needed) or a boolean, which may be given as yes/no, 0/1 or true/false. Case is not significant in boolean values, but is preserved in string values.</p>
 <h2>Launching The Rsync Daemon</h2>
-<p>The rsync daemon is launched by specifying the <code>&#8211;daemon</code> option to rsync. </p>
+<p>The rsync daemon is launched by specifying the <code>--daemon</code> option to rsync. </p>
 <p> The daemon must run with root privileges if you wish to use chroot, to bind to a port numbered under 1024 (as is the default 873), or to set file ownership. Otherwise, it must just have permission to read and write the appropriate data, log, and lock files. </p>
-<p> You can launch it either via inetd, as a stand-alone daemon, or from an rsync client via a remote shell. If run as a stand-alone daemon then just run the command &quot;<code>rsync &#8211;daemon</code>&quot; from a suitable startup script. </p>
+<p> You can launch it either via inetd, as a stand-alone daemon, or from an rsync client via a remote shell. If run as a stand-alone daemon then just run the command &quot;<code>rsync --daemon</code>&quot; from a suitable startup script. </p>
 <p> When run via inetd you should add a line like this to /etc/services:</p>
 <dl>
 <dd>
@@ -41,16 +41,16 @@ description: "rsyncd.conf – configuration file for rsync in daemon mode"
 <p> You may use references to environment variables in the values of parameters. String parameters will have %VAR% references expanded as late as possible (when the string is first used in the program), allowing for the use of variables that rsync sets at connection time, such as RSYNC_USER_NAME. Non-string parameters (such as true/false settings) are expanded when read from the config file. If a variable does not exist in the environment, or if a sequence of characters is not a valid reference (such as an un-paired percent sign), the raw characters are passed through unchanged. This helps with backward compatibility and safety (e.g. expanding a non-existent %VAR% to an empty string in a path could result in a very unsafe path). The safest way to insert a literal % into a value is to use %%. </p>
 <dl>
 <dt><code>motd file</code></dt>
-<dd>This parameter allows you to specify a &quot;message of the day&quot; (MOTD) to display to clients on each connect. This usually contains site information and any legal notices. The default is no MOTD file. This can be overridden by the <code>&#8211;dparam=motdfile=FILE</code> command-line option when starting the daemon.</dd>
+<dd>This parameter allows you to specify a &quot;message of the day&quot; (MOTD) to display to clients on each connect. This usually contains site information and any legal notices. The default is no MOTD file. This can be overridden by the <code>--dparam=motdfile=FILE</code> command-line option when starting the daemon.</dd>
 <dt><code>pid file</code></dt>
 <dd>This parameter tells the rsync daemon to write its process ID to that file. The rsync keeps the file locked so that it can know when it is safe to overwrite an existing file.</dd>
-<dd>The filename can be overridden by the <code>&#8211;dparam=pidfile=FILE</code> command-line option when starting the daemon.</dd>
+<dd>The filename can be overridden by the <code>--dparam=pidfile=FILE</code> command-line option when starting the daemon.</dd>
 <dt><code>port</code></dt>
-<dd>You can override the default port the daemon will listen on by specifying this value (defaults to 873). This is ignored if the daemon is being run by inetd, and is superseded by the <code>&#8211;port</code> command-line option.</dd>
+<dd>You can override the default port the daemon will listen on by specifying this value (defaults to 873). This is ignored if the daemon is being run by inetd, and is superseded by the <code>--port</code> command-line option.</dd>
 <dt><code>address</code></dt>
-<dd>You can override the default IP address the daemon will listen on by specifying this value. This is ignored if the daemon is being run by inetd, and is superseded by the <code>&#8211;address</code> command-line option.</dd>
+<dd>You can override the default IP address the daemon will listen on by specifying this value. This is ignored if the daemon is being run by inetd, and is superseded by the <code>--address</code> command-line option.</dd>
 <dt><code>socket options</code></dt>
-<dd>This parameter can provide endless fun for people who like to tune their systems to the utmost degree. You can set all sorts of socket options which may make transfers faster (or slower!). Read the manpage for the <code>setsockopt()</code> system call for details on some of the options you may be able to set. By default no special socket options are set. These settings can also be specified via the <code>&#8211;sockopts</code> command-line option.</dd>
+<dd>This parameter can provide endless fun for people who like to tune their systems to the utmost degree. You can set all sorts of socket options which may make transfers faster (or slower!). Read the manpage for the <code>setsockopt()</code> system call for details on some of the options you may be able to set. By default no special socket options are set. These settings can also be specified via the <code>--sockopts</code> command-line option.</dd>
 <dt><code>listen backlog</code></dt>
 <dd>You can override the default backlog value when the daemon listens for connections. It defaults to 5.</dd></dl>
 <h2>Module Parameters</h2>
@@ -63,8 +63,7 @@ description: "rsyncd.conf – configuration file for rsync in daemon mode"
 <dd>This parameter specifies the directory in the daemon&#8217;s filesystem to make available in this module. You must specify this parameter for each module in <code>rsyncd.conf</code>.</dd>
 <dd>If the value contains a &quot;/./&quot; element then the path will be divided at that point into a chroot dir and an inner-chroot subdir. If <code>use chroot</code> is set to false, though, the extraneous dot dir is just cleaned out of the path. An example of this idiom is:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>path = /var/rsync/./module1</pre>
 </dd></dl>
@@ -72,8 +71,7 @@ description: "rsyncd.conf – configuration file for rsync in daemon mode"
 <dd>This will (when chrooting) chroot to &quot;/var/rsync&quot; and set the inside-chroot path to &quot;/module1&quot;.</dd>
 <dd>You may base the path&#8217;s value off of an environment variable by surrounding the variable name with percent signs. You can even reference a variable that is set by rsync when the user connects. For example, this would use the authorizing user&#8217;s name in the path:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>path = /home/%RSYNC_USER_NAME%</pre>
 </dd></dl>
@@ -86,7 +84,7 @@ description: "rsyncd.conf – configuration file for rsync in daemon mode"
 <dd>It is also possible to specify a dot-dir in the module&#8217;s &quot;path&quot; to indicate that you want to chdir to the earlier part of the path and then serve files from inside the latter part of the path (with sanitizing and default symlink munging). This can be useful if you need some library dirs inside the chroot (typically for uid &amp; gid lookups) but don&#8217;t want to put the lib dir into the top of the served path (even though they can be hidden with an <code>exclude</code> directive). However, a better choice for a modern rsync setup is to use a <code>name converter</code>&quot; and try to avoid inner lib dirs altogether. See also the <code>daemon chroot</code> parameter, which causes rsync to chroot into its own chroot area before doing any path-related chrooting.</dd>
 <dd>If the daemon is serving the &quot;/&quot; dir (either directly or due to being chrooted to the module&#8217;s path), rsync does not do any path sanitizing or (default) munging.</dd>
 <dd>When it has to limit access to a particular subdir (either due to chroot being disabled or having an inside-chroot path set), rsync will munge symlinks (by default) and sanitize paths. Those that dislike munged symlinks (and really, really trust their users to not break out of the subdir) can disable the symlink munging via the &quot;munge symlinks&quot; parameter.</dd>
-<dd>When rsync is sanitizing paths, it trims &quot;..&quot; path elements from args that it believes would escape the module hierarchy. It also substitutes leading slashes in absolute paths with the module&#8217;s path (so that options such as <code>&#8211;backup-dir</code> &amp; <code>&#8211;compare-dest</code> interpret an absolute path as rooted in the module&#8217;s &quot;path&quot; dir).</dd>
+<dd>When rsync is sanitizing paths, it trims &quot;..&quot; path elements from args that it believes would escape the module hierarchy. It also substitutes leading slashes in absolute paths with the module&#8217;s path (so that options such as <code>--backup-dir</code> &amp; <code>--compare-dest</code> interpret an absolute path as rooted in the module&#8217;s &quot;path&quot; dir).</dd>
 <dd>When a chroot is in effect <i>and</i> the &quot;name converter&quot; parameter is <i>not</i> set, the &quot;numeric ids&quot; parameter will default to being enabled (disabling name lookups). This means that if you manually setup name-lookup libraries in your chroot (instead of using a name converter) that you need to explicitly set <code>numeric ids&nbsp;=&nbsp;false</code> for rsync to do name lookups.</dd>
 <dd>If you copy library resources into the module&#8217;s chroot area, you should protect them through your OS&#8217;s normal user/group or ACL settings (to prevent the rsync module&#8217;s user from being able to change them), and then hide them from the user&#8217;s view via &quot;exclude&quot; (see how in the discussion of that parameter). However, it&#8217;s easier and safer to setup a name converter.</dd>
 <dt><code>daemon chroot</code></dt>
@@ -102,38 +100,37 @@ description: "rsyncd.conf – configuration file for rsync in daemon mode"
 <dd>The nameconvert program has access to all of the environment variables that are described in the section on <code>pre-xfer exec</code>. This is useful if you want to customize the conversion using information about the module and/or the copy request.</dd>
 <dd>There is a sample python script in the support dir named &quot;nameconvert&quot; that implements the normal user &amp; group lookups. Feel free to customize it or just use it as documentation to implement your own.</dd>
 <dt><code>numeric ids</code></dt>
-<dd>Enabling this parameter disables the mapping of users and groups by name for the current daemon module. This prevents the daemon from trying to load any user/group-related files or libraries. This enabling makes the transfer behave as if the client had passed the <code>&#8211;numeric-ids</code> command-line option. By default, this parameter is enabled for chroot modules and disabled for non-chroot modules. Also keep in mind that uid/gid preservation requires the module to be running as root (see &quot;uid&quot;) or for &quot;fake super&quot; to be configured.</dd>
+<dd>Enabling this parameter disables the mapping of users and groups by name for the current daemon module. This prevents the daemon from trying to load any user/group-related files or libraries. This enabling makes the transfer behave as if the client had passed the <code>--numeric-ids</code> command-line option. By default, this parameter is enabled for chroot modules and disabled for non-chroot modules. Also keep in mind that uid/gid preservation requires the module to be running as root (see &quot;uid&quot;) or for &quot;fake super&quot; to be configured.</dd>
 <dd>A chroot-enabled module should not have this parameter set to false unless you&#8217;re using a &quot;name converter&quot; program <i>or</i> you&#8217;ve taken steps to ensure that the module has the necessary resources it needs to translate names and that it is not possible for a user to change those resources.</dd>
 <dt><code>munge symlinks</code></dt>
-<dd>This parameter tells rsync to modify all symlinks in the same way as the (non-daemon-affecting) <code>&#8211;munge-links</code> command-line option (using a method described below). This should help protect your files from user trickery when your daemon module is writable. The default is disabled when &quot;use chroot&quot; is on with an inside-chroot path of &quot;/&quot;, OR if &quot;daemon chroot&quot; is on, otherwise it is enabled.</dd>
+<dd>This parameter tells rsync to modify all symlinks in the same way as the (non-daemon-affecting) <code>--munge-links</code> command-line option (using a method described below). This should help protect your files from user trickery when your daemon module is writable. The default is disabled when &quot;use chroot&quot; is on with an inside-chroot path of &quot;/&quot;, OR if &quot;daemon chroot&quot; is on, otherwise it is enabled.</dd>
 <dd>If you disable this parameter on a daemon that is not read-only, there are tricks that a user can play with uploaded symlinks to access daemon-excluded items (if your module has any), and, if &quot;use chroot&quot; is off, rsync can even be tricked into showing or changing data that is outside the module&#8217;s path (as access-permissions allow).</dd>
 <dd>The way rsync disables the use of symlinks is to prefix each one with the string &quot;/rsyncd-munged/&quot;. This prevents the links from being used as long as that directory does not exist. When this parameter is enabled, rsync will refuse to run if that path is a directory or a symlink to a directory. When using the &quot;munge symlinks&quot; parameter in a chroot area that has an inside-chroot path of &quot;/&quot;, you should add &quot;/rsyncd-munged/&quot; to the exclude setting for the module so that a user can&#8217;t try to create it.</dd>
 <dd>Note: rsync makes no attempt to verify that any pre-existing symlinks in the module&#8217;s hierarchy are as safe as you want them to be (unless, of course, it just copied in the whole hierarchy). If you setup an rsync daemon on a new area or locally add symlinks, you can manually protect your symlinks from being abused by prefixing &quot;/rsyncd-munged/&quot; to the start of every symlink&#8217;s value. There is a perl script in the support directory of the source code named &quot;munge-symlinks&quot; that can be used to add or remove this prefix from your symlinks.</dd>
 <dd>When this parameter is disabled on a writable module and &quot;use chroot&quot; is off (or the inside-chroot path is not &quot;/&quot;), incoming symlinks will be modified to drop a leading slash and to remove &quot;..&quot; path elements that rsync believes will allow a symlink to escape the module&#8217;s hierarchy. There are tricky ways to work around this, though, so you had better trust your users if you choose this combination of parameters.</dd>
 <dt><code>charset</code></dt>
-<dd>This specifies the name of the character set in which the module&#8217;s filenames are stored. If the client uses an <code>&#8211;iconv</code> option, the daemon will use the value of the &quot;charset&quot; parameter regardless of the character set the client actually passed. This allows the daemon to support charset conversion in a chroot module without extra files in the chroot area, and also ensures that name-translation is done in a consistent manner. If the &quot;charset&quot; parameter is not set, the <code>&#8211;iconv</code> option is refused, just as if &quot;iconv&quot; had been specified via &quot;refuse options&quot;.</dd>
-<dd>If you wish to force users to always use <code>&#8211;iconv</code> for a particular module, add &quot;no-iconv&quot; to the &quot;refuse options&quot; parameter. Keep in mind that this will restrict access to your module to very new rsync clients.</dd>
+<dd>This specifies the name of the character set in which the module&#8217;s filenames are stored. If the client uses an <code>--iconv</code> option, the daemon will use the value of the &quot;charset&quot; parameter regardless of the character set the client actually passed. This allows the daemon to support charset conversion in a chroot module without extra files in the chroot area, and also ensures that name-translation is done in a consistent manner. If the &quot;charset&quot; parameter is not set, the <code>--iconv</code> option is refused, just as if &quot;iconv&quot; had been specified via &quot;refuse options&quot;.</dd>
+<dd>If you wish to force users to always use <code>--iconv</code> for a particular module, add &quot;no-iconv&quot; to the &quot;refuse options&quot; parameter. Keep in mind that this will restrict access to your module to very new rsync clients.</dd>
 <dt><code>max connections</code></dt>
 <dd>This parameter allows you to specify the maximum number of simultaneous connections you will allow. Any clients connecting when the maximum has been reached will receive a message telling them to try later. The default is 0, which means no limit. A negative value disables the module. See also the &quot;lock file&quot; parameter.</dd>
 <dt><code>log file</code></dt>
 <dd>When the &quot;log file&quot; parameter is set to a non-empty string, the rsync daemon will log messages to the indicated file rather than using syslog. This is particularly useful on systems (such as AIX) where <code>syslog()</code> doesn&#8217;t work for chrooted programs. The file is opened before <code>chroot()</code> is called, allowing it to be placed outside the transfer. If this value is set on a per-module basis instead of globally, the global log will still contain any authorization failures or config-file error messages.</dd>
 <dd>If the daemon fails to open the specified file, it will fall back to using syslog and output an error about the failure. (Note that the failure to open the specified log file used to be a fatal error.)</dd>
-<dd>This setting can be overridden by using the <code>&#8211;log-file=FILE</code> or <code>&#8211;dparam=logfile=FILE</code> command-line options. The former overrides all the log-file parameters of the daemon and all module settings. The latter sets the daemon&#8217;s log file and the default for all the modules, which still allows modules to override the default setting.</dd>
+<dd>This setting can be overridden by using the <code>--log-file=FILE</code> or <code>--dparam=logfile=FILE</code> command-line options. The former overrides all the log-file parameters of the daemon and all module settings. The latter sets the daemon&#8217;s log file and the default for all the modules, which still allows modules to override the default setting.</dd>
 <dt><code>syslog facility</code></dt>
 <dd>This parameter allows you to specify the syslog facility name to use when logging messages from the rsync daemon. You may use any standard syslog facility name which is defined on your system. Common names are auth, authpriv, cron, daemon, ftp, kern, lpr, mail, news, security, syslog, user, uucp, local0, local1, local2, local3, local4, local5, local6 and local7. The default is daemon. This setting has no effect if the &quot;log file&quot; setting is a non-empty string (either set in the per-modules settings, or inherited from the global settings).</dd>
 <dt><code>syslog tag</code></dt>
 <dd>This parameter allows you to specify the syslog tag to use when logging messages from the rsync daemon. The default is &quot;rsyncd&quot;. This setting has no effect if the &quot;log file&quot; setting is a non-empty string (either set in the per-modules settings, or inherited from the global settings).</dd>
 <dd>For example, if you wanted each authenticated user&#8217;s name to be included in the syslog tag, you could do something like this:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>syslog tag = rsyncd.%RSYNC_USER_NAME%</pre>
 </dd></dl>
 </dl>
 <dt><code>max verbosity</code></dt>
 <dd>This parameter allows you to control the maximum amount of verbose information that you&#8217;ll allow the daemon to generate (since the information goes into the log file). The default is 1, which allows the client to request one level of verbosity.</dd>
-<dd>This also affects the user&#8217;s ability to request higher levels of <code>&#8211;info</code> and <code>&#8211;debug</code> logging. If the max value is 2, then no info and/or debug value that is higher than what would be set by <code>-vv</code> will be honored by the daemon in its logging. To see how high of a verbosity level you need to accept for a particular info/debug level, refer to <code>rsync &#8211;info=help</code> and <code>rsync &#8211;debug=help</code>. For instance, it takes max-verbosity 4 to be able to output debug TIME2 and FLIST3.</dd>
+<dd>This also affects the user&#8217;s ability to request higher levels of <code>--info</code> and <code>--debug</code> logging. If the max value is 2, then no info and/or debug value that is higher than what would be set by <code>-vv</code> will be honored by the daemon in its logging. To see how high of a verbosity level you need to accept for a particular info/debug level, refer to <code>rsync --info=help</code> and <code>rsync --debug=help</code>. For instance, it takes max-verbosity 4 to be able to output debug TIME2 and FLIST3.</dd>
 <dt><code>lock file</code></dt>
 <dd>This parameter specifies the file to use to support the &quot;max connections&quot; parameter. The rsync daemon uses record locking on this file to ensure that the max connections limit is not exceeded for the modules sharing the lock file. The default is <code>/var/run/rsyncd.lock</code>.</dd>
 <dt><code>read only</code></dt>
@@ -145,15 +142,14 @@ description: "rsyncd.conf – configuration file for rsync in daemon mode"
 <dt><code>open noatime</code></dt>
 <dd>When set to True, this parameter tells the rsync daemon to open files with the O_NOATIME flag (on systems that support it) to avoid changing the access time of the files that are being transferred. If your OS does not support the O_NOATIME flag then rsync will silently ignore this option. Note also that some filesystems are mounted to avoid updating the atime on read access even without the O_NOATIME flag being set.</dd>
 <dd>When set to False, this parameters ensures that files on the server are not opened with O_NOATIME.</dd>
-<dd>When set to Unset (the default) the user controls the setting via <code>&#8211;open-noatime</code>.</dd>
+<dd>When set to Unset (the default) the user controls the setting via <code>--open-noatime</code>.</dd>
 <dt><code>list</code></dt>
 <dd>This parameter determines whether this module is listed when the client asks for a listing of available modules. In addition, if this is false, the daemon will pretend the module does not exist when a client denied by &quot;hosts allow&quot; or &quot;hosts deny&quot; attempts to access it. Realize that if &quot;reverse lookup&quot; is disabled globally but enabled for the module, the resulting reverse lookup to a potentially client-controlled DNS server may still reveal to the client that it hit an existing module. The default is for modules to be listable.</dd>
 <dt><code>uid</code></dt>
 <dd>This parameter specifies the user name or user ID that file transfers to and from that module should take place as when the daemon was run as root. In combination with the &quot;gid&quot; parameter this determines what file permissions are available. The default when run by a super-user is to switch to the system&#8217;s &quot;nobody&quot; user. The default for a non-super-user is to not try to change the user. See also the &quot;gid&quot; parameter.</dd>
 <dd>The RSYNC_USER_NAME environment variable may be used to request that rsync run as the authorizing user. For example, if you want a rsync to run as the same user that was received for the rsync authentication, this setup is useful:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>uid = %RSYNC_USER_NAME%
 gid = *</pre>
@@ -167,13 +163,13 @@ gid = *</pre>
 <dt><code>daemon gid</code></dt>
 <dd>This parameter specifies a gid under which the daemon will run. The daemon usually runs as group root, and when this is left unset, the group is left unchanged. See also the &quot;gid&quot; parameter.</dd>
 <dt><code>fake super</code></dt>
-<dd>Setting &quot;fake super = yes&quot; for a module causes the daemon side to behave as if the <code>&#8211;fake-super</code> command-line option had been specified. This allows the full attributes of a file to be stored without having to have the daemon actually running as root.</dd>
+<dd>Setting &quot;fake super = yes&quot; for a module causes the daemon side to behave as if the <code>--fake-super</code> command-line option had been specified. This allows the full attributes of a file to be stored without having to have the daemon actually running as root.</dd>
 <dt><code>filter</code></dt>
 <dd>The daemon has its own filter chain that determines what files it will let the client access. This chain is not sent to the client and is independent of any filters the client may have specified. Files excluded by the daemon filter chain (<code>daemon-excluded</code> files) are treated as non-existent if the client tries to pull them, are skipped with an error message if the client tries to push them (triggering exit code 23), and are never deleted from the module. You can use daemon filters to prevent clients from downloading or tampering with private administrative files, such as files you may add to support uid/gid name translations.</dd>
 <dd>The daemon filter chain is built from the &quot;filter&quot;, &quot;include from&quot;, &quot;include&quot;, &quot;exclude from&quot;, and &quot;exclude&quot; parameters, in that order of priority. Anchored patterns are anchored at the root of the module. To prevent access to an entire subtree, for example, &quot;<code>/secret</code>&quot;, you <code>must</code> exclude everything in the subtree; the easiest way to do this is with a triple-star pattern like &quot;<code>/secret/***</code>&quot;.</dd>
-<dd>The &quot;filter&quot; parameter takes a space-separated list of daemon filter rules, though it is smart enough to know not to split a token at an internal space in a rule (e.g. &quot;<code>&#8211;&nbsp;/foo&nbsp;<wbr>&nbsp;&#8211;&nbsp;/bar</code>&quot; is parsed as two rules). You may specify one or more merge-file rules using the normal syntax. Only one &quot;filter&quot; parameter can apply to a given module in the config file, so put all the rules you want in a single parameter. Note that per-directory merge-file rules do not provide as much protection as global rules, but they can be used to make <code>&#8211;delete</code> work better during a client download operation if the per-dir merge files are included in the transfer and the client requests that they be used.</dd>
+<dd>The &quot;filter&quot; parameter takes a space-separated list of daemon filter rules, though it is smart enough to know not to split a token at an internal space in a rule (e.g. &quot;<code>--&nbsp;/foo&nbsp;&nbsp;--&nbsp;/bar</code>&quot; is parsed as two rules). You may specify one or more merge-file rules using the normal syntax. Only one &quot;filter&quot; parameter can apply to a given module in the config file, so put all the rules you want in a single parameter. Note that per-directory merge-file rules do not provide as much protection as global rules, but they can be used to make <code>--delete</code> work better during a client download operation if the per-dir merge files are included in the transfer and the client requests that they be used.</dd>
 <dt><code>exclude</code></dt>
-<dd>This parameter takes a space-separated list of daemon exclude patterns. As with the client <code>&#8211;exclude</code> option, patterns can be qualified with &quot;<code>&#8211;&nbsp;</code>&quot; or &quot;<code>+&nbsp;</code>&quot; to explicitly indicate exclude/include. Only one &quot;exclude&quot; parameter can apply to a given module. See the &quot;filter&quot; parameter for a description of how excluded files affect the daemon.</dd>
+<dd>This parameter takes a space-separated list of daemon exclude patterns. As with the client <code>--exclude</code> option, patterns can be qualified with &quot;<code>--&nbsp;</code>&quot; or &quot;<code>+&nbsp;</code>&quot; to explicitly indicate exclude/include. Only one &quot;exclude&quot; parameter can apply to a given module. See the &quot;filter&quot; parameter for a description of how excluded files affect the daemon.</dd>
 <dt><code>include</code></dt>
 <dd>Use an &quot;include&quot; to override the effects of the &quot;exclude&quot; parameter. Only one &quot;include&quot; parameter can apply to a given module. See the &quot;filter&quot; parameter for a description of how excluded files affect the daemon.</dd>
 <dt><code>exclude from</code></dt>
@@ -181,17 +177,16 @@ gid = *</pre>
 <dt><code>include from</code></dt>
 <dd>Analogue of &quot;exclude from&quot; for a file of daemon include patterns. Only one &quot;include from&quot; parameter can apply to a given module. See the &quot;filter&quot; parameter for a description of how excluded files affect the daemon.</dd>
 <dt><code>incoming chmod</code></dt>
-<dd>This parameter allows you to specify a set of comma-separated chmod strings that will affect the permissions of all incoming files (files that are being received by the daemon). These changes happen after all other permission calculations, and this will even override destination-default and/or existing permissions when the client does not specify <code>&#8211;perms</code>. See the description of the <code>&#8211;chmod</code> rsync option and the <code><a href="/docs/linux/man/1-chmod/">chmod</a></code>(1) manpage for information on the format of this string.</dd>
+<dd>This parameter allows you to specify a set of comma-separated chmod strings that will affect the permissions of all incoming files (files that are being received by the daemon). These changes happen after all other permission calculations, and this will even override destination-default and/or existing permissions when the client does not specify <code>--perms</code>. See the description of the <code>--chmod</code> rsync option and the <code><a href="/docs/linux/man/1-chmod/">chmod</a></code>(1) manpage for information on the format of this string.</dd>
 <dt><code>outgoing chmod</code></dt>
-<dd>This parameter allows you to specify a set of comma-separated chmod strings that will affect the permissions of all outgoing files (files that are being sent out from the daemon). These changes happen first, making the sent permissions appear to be different than those stored in the filesystem itself. For instance, you could disable group write permissions on the server while having it appear to be on to the clients. See the description of the <code>&#8211;chmod</code> rsync option and the <code><a href="/docs/linux/man/1-chmod/">chmod</a></code>(1) manpage for information on the format of this string.</dd>
+<dd>This parameter allows you to specify a set of comma-separated chmod strings that will affect the permissions of all outgoing files (files that are being sent out from the daemon). These changes happen first, making the sent permissions appear to be different than those stored in the filesystem itself. For instance, you could disable group write permissions on the server while having it appear to be on to the clients. See the description of the <code>--chmod</code> rsync option and the <code><a href="/docs/linux/man/1-chmod/">chmod</a></code>(1) manpage for information on the format of this string.</dd>
 <dt><code>auth users</code></dt>
 <dd>This parameter specifies a comma and/or space-separated list of authorization rules. In its simplest form, you list the usernames that will be allowed to connect to this module. The usernames do not need to exist on the local system. The rules may contain shell wildcard characters that will be matched against the username provided by the client for authentication. If &quot;auth users&quot; is set then the client will be challenged to supply a username and password to connect to the module. A challenge response authentication protocol is used for this exchange. The plain text usernames and passwords are stored in the file specified by the &quot;secrets file&quot; parameter. The default is for all users to be able to connect without a password (this is called &quot;anonymous rsync&quot;).</dd>
 <dd>In addition to username matching, you can specify groupname matching via a &#8216;@&#8217; prefix. When using groupname matching, the authenticating username must be a real user on the system, or it will be assumed to be a member of no groups. For example, specifying &quot;@rsync&quot; will match the authenticating user if the named user is a member of the rsync group.</dd>
 <dd>Finally, options may be specified after a colon (:). The options allow you to &quot;deny&quot; a user or a group, set the access to &quot;ro&quot; (read-only), or set the access to &quot;rw&quot; (read/write). Setting an auth-rule-specific ro/rw setting overrides the module&#8217;s &quot;read only&quot; setting.</dd>
 <dd>Be sure to put the rules in the order you want them to be matched, because the checking stops at the first matching user or group, and that is the only auth that is checked. For example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>auth users = joe:deny @guest:deny admin:rw @rsync:ro susan joe sam</pre>
 </dd></dl>
@@ -199,8 +194,7 @@ gid = *</pre>
 <dd>In the above rule, user joe will be denied access no matter what. Any user that is in the group &quot;guest&quot; is also denied access. The user &quot;admin&quot; gets access in read/write mode, but only if the admin user is not in group &quot;guest&quot; (because the admin user-matching rule would never be reached if the user is in group &quot;guest&quot;). Any other user who is in group &quot;rsync&quot; will get read-only access. Finally, users susan, joe, and sam get the ro/rw setting of the module, but only if the user didn&#8217;t match an earlier group-matching rule.</dd>
 <dd>If you need to specify a user or group name with a space in it, start your list with a comma to indicate that the list should only be split on commas (though leading and trailing whitespace will also be removed, and empty entries are just ignored). For example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>auth users = , joe:deny, @Some Group:deny, admin:rw, @RO Group:ro</pre>
 </dd></dl>
@@ -217,10 +211,8 @@ gid = *</pre>
 <dt><code>hosts allow</code></dt>
 <dd>This parameter allows you to specify a list of comma- and/or whitespace-separated patterns that are matched against a connecting client&#8217;s hostname and IP address. If none of the patterns match, then the connection is rejected.</dd>
 <dd>Each pattern can be in one of six forms:</dd>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>o</dt>
 <dd>a dotted decimal IPv4 address of the form a.b.c.d, or an IPv6 address of the form a:b:c::d:e:f. In this case the incoming machine&#8217;s IP address must match exactly.</dd>
 <dt>o</dt>
@@ -236,8 +228,7 @@ gid = *</pre>
 </dl>
 <dd>Note IPv6 link-local addresses can have a scope in the address specification:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>fe80::1%link1
 fe80::%link1/64
@@ -255,20 +246,18 @@ fe80::%link1/ffff:ffff:ffff:ffff::</pre>
 <dt><code>forward lookup</code></dt>
 <dd>Controls whether the daemon performs a forward lookup on any hostname specified in an hosts allow/deny setting. By default this is enabled, allowing the use of an explicit hostname that would not be returned by reverse DNS of the connecting IP.</dd>
 <dt><code>ignore errors</code></dt>
-<dd>This parameter tells rsyncd to ignore I/O errors on the daemon when deciding whether to run the delete phase of the transfer. Normally rsync skips the <code>&#8211;delete</code> step if any I/O errors have occurred in order to prevent disastrous deletion due to a temporary resource shortage or other I/O error. In some cases this test is counter productive so you can use this parameter to turn off this behavior.</dd>
+<dd>This parameter tells rsyncd to ignore I/O errors on the daemon when deciding whether to run the delete phase of the transfer. Normally rsync skips the <code>--delete</code> step if any I/O errors have occurred in order to prevent disastrous deletion due to a temporary resource shortage or other I/O error. In some cases this test is counter productive so you can use this parameter to turn off this behavior.</dd>
 <dt><code>ignore nonreadable</code></dt>
 <dd>This tells the rsync daemon to completely ignore files that are not readable by the user. This is useful for public archives that may have some non-readable files among the directories, and the sysadmin doesn&#8217;t want those files to be seen at all.</dd>
 <dt><code>transfer logging</code></dt>
 <dd>This parameter enables per-file logging of downloads and uploads in a format somewhat similar to that used by ftp daemons. The daemon always logs the transfer at the end, so if a transfer is aborted, no mention will be made in the log file.</dd>
 <dd>If you want to customize the log lines, see the &quot;log format&quot; parameter.</dd>
 <dt><code>log format</code></dt>
-<dd>This parameter allows you to specify the format used for logging file transfers when transfer logging is enabled. The format is a text string containing embedded single-character escape sequences prefixed with a percent (%) character. An optional numeric field width may also be specified between the percent and the escape letter (e.g. &quot;<code>%-50n&nbsp;%8l&nbsp;%07p</code>&quot;). In addition, one or more apostrophes may be specified prior to a numerical escape to indicate that the numerical value should be made more human-readable. The 3 supported levels are the same as for the <code>&#8211;human-readable</code> command-line option, though the default is for human-readability to be off. Each added apostrophe increases the level (e.g. &quot;<code>%&#8221;l&nbsp;%&#8217;b&nbsp;%f</code>&quot;).</dd>
+<dd>This parameter allows you to specify the format used for logging file transfers when transfer logging is enabled. The format is a text string containing embedded single-character escape sequences prefixed with a percent (%) character. An optional numeric field width may also be specified between the percent and the escape letter (e.g. &quot;<code>%-50n&nbsp;%8l&nbsp;%07p</code>&quot;). In addition, one or more apostrophes may be specified prior to a numerical escape to indicate that the numerical value should be made more human-readable. The 3 supported levels are the same as for the <code>--human-readable</code> command-line option, though the default is for human-readability to be off. Each added apostrophe increases the level (e.g. &quot;<code>%&#8221;l&nbsp;%&#8217;b&nbsp;%f</code>&quot;).</dd>
 <dd>The default log format is &quot;<code>%o&nbsp;%h&nbsp;[%a]&nbsp;%m&nbsp;(%u)&nbsp;%f&nbsp;%l</code>&quot;, and a &quot;<code>%t&nbsp;[%p]&nbsp;</code>&quot; is always prefixed when using the &quot;log file&quot; parameter. (A perl script that will summarize this default log format is included in the rsync source code distribution in the &quot;support&quot; subdirectory: rsyncstats.)</dd>
 <dd>The single-character escapes that are understood are as follows:</dd>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>o</dt>
 <dd>%a the remote IP address (only available for a daemon)</dd>
 <dt>o</dt>
@@ -278,7 +267,7 @@ fe80::%link1/ffff:ffff:ffff:ffff::</pre>
 <dt>o</dt>
 <dd>%c the total size of the block checksums received for the basis file (only when sending)</dd>
 <dt>o</dt>
-<dd>%C the full-file checksum if it is known for the file. For older rsync protocols/versions, the checksum was salted, and is thus not a useful value (and is not displayed when that is the case). For the checksum to output for a file, either the <code>&#8211;checksum</code> option must be in-effect or the file must have been transferred without a salted checksum being used. See the <code>&#8211;checksum-choice</code> option for a way to choose the algorithm.</dd>
+<dd>%C the full-file checksum if it is known for the file. For older rsync protocols/versions, the checksum was salted, and is thus not a useful value (and is not displayed when that is the case). For the checksum to output for a file, either the <code>--checksum</code> option must be in-effect or the file must have been transferred without a salted checksum being used. See the <code>--checksum-choice</code> option for a way to choose the algorithm.</dd>
 <dt>o</dt>
 <dd>%f the filename (long form on sender; no trailing &quot;/&quot;)</dd>
 <dt>o</dt>
@@ -310,109 +299,99 @@ fe80::%link1/ffff:ffff:ffff:ffff::</pre>
 <dt>o</dt>
 <dd>%U the uid of the file (decimal)</dd></dl>
 </dl>
-<dd>For a list of what the characters mean that are output by &quot;%i&quot;, see the <code>&#8211;itemize-changes</code> option in the rsync manpage.</dd>
+<dd>For a list of what the characters mean that are output by &quot;%i&quot;, see the <code>--itemize-changes</code> option in the rsync manpage.</dd>
 <dd>Note that some of the logged output changes when talking with older rsync versions. For instance, deleted files were only output as verbose messages prior to rsync 2.6.4.</dd>
 <dt><code>timeout</code></dt>
 <dd>This parameter allows you to override the clients choice for I/O timeout for this module. Using this parameter you can ensure that rsync won&#8217;t wait on a dead client forever. The timeout is specified in seconds. A value of zero means no timeout and is the default. A good choice for anonymous rsync daemons may be 600 (giving a 10 minute timeout).</dd>
 <dt><code>refuse options</code></dt>
 <dd>This parameter allows you to specify a space-separated list of rsync command-line options that will be refused by your rsync daemon. You may specify the full option name, its one-letter abbreviation, or a wild-card string that matches multiple options. Beginning in 3.2.0, you can also negate a match term by starting it with a &quot;!&quot;.</dd>
 <dd>When an option is refused, the daemon prints an error message and exits.</dd>
-<dd>For example, this would refuse <code>&#8211;checksum</code> (<code>-c</code>) and all the various delete options:</dd>
+<dd>For example, this would refuse <code>--checksum</code> (<code>-c</code>) and all the various delete options:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>refuse options = c delete</pre>
 </dd></dl>
 </dl>
-<dd>The reason the above refuses all delete options is that the options imply <code>&#8211;delete</code>, and implied options are refused just like explicit options.</dd>
+<dd>The reason the above refuses all delete options is that the options imply <code>--delete</code>, and implied options are refused just like explicit options.</dd>
 <dd>The use of a negated match allows you to fine-tune your refusals after a wild-card, such as this:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>refuse options = delete-* !delete-during</pre>
 </dd></dl>
 </dl>
 <dd>Negated matching can also turn your list of refused options into a list of accepted options. To do this, begin the list with a &quot;<code>*</code>&quot; (to refuse all options) and then specify one or more negated matches to accept. For example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>refuse options = * !a !v !compress*</pre>
 </dd></dl>
 </dl>
-<dd>Don&#8217;t worry that the &quot;<code>*</code>&quot; will refuse certain vital options such as <code>&#8211;dry-run</code>, <code>&#8211;server</code>, <code>&#8211;no-iconv</code>, <code>&#8211;seclude-args</code>, etc. These important options are not matched by wild-card, so they must be overridden by their exact name. For instance, if you&#8217;re forcing iconv transfers you could use something like this:</dd>
+<dd>Don&#8217;t worry that the &quot;<code>*</code>&quot; will refuse certain vital options such as <code>--dry-run</code>, <code>--server</code>, <code>--no-iconv</code>, <code>--seclude-args</code>, etc. These important options are not matched by wild-card, so they must be overridden by their exact name. For instance, if you&#8217;re forcing iconv transfers you could use something like this:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>refuse options = * no-iconv !a !v</pre>
 </dd></dl>
 </dl>
-<dd>As an additional aid (beginning in 3.2.0), refusing (or &quot;<code>!refusing</code>&quot;) the &quot;a&quot; or &quot;archive&quot; option also affects all the options that the <code>&#8211;archive</code> option implies (<code>-rdlptgoD</code>), but only if the option is matched explicitly (not using a wildcard). If you want to do something tricky, you can use &quot;<code>archive*</code>&quot; to avoid this side-effect, but keep in mind that no normal rsync client ever sends the actual archive option to the server.</dd>
-<dd>As an additional safety feature, the refusal of &quot;delete&quot; also refuses <code>remove-source-files</code> when the daemon is the sender; if you want the latter without the former, instead refuse &quot;<code>delete-*</code>&quot; as that refuses all the delete modes without affecting <code>&#8211;remove-source-files</code>. (Keep in mind that the client&#8217;s <code>&#8211;delete</code> option typically results in <code>&#8211;delete-during</code>.)</dd>
+<dd>As an additional aid (beginning in 3.2.0), refusing (or &quot;<code>!refusing</code>&quot;) the &quot;a&quot; or &quot;archive&quot; option also affects all the options that the <code>--archive</code> option implies (<code>-rdlptgoD</code>), but only if the option is matched explicitly (not using a wildcard). If you want to do something tricky, you can use &quot;<code>archive*</code>&quot; to avoid this side-effect, but keep in mind that no normal rsync client ever sends the actual archive option to the server.</dd>
+<dd>As an additional safety feature, the refusal of &quot;delete&quot; also refuses <code>remove-source-files</code> when the daemon is the sender; if you want the latter without the former, instead refuse &quot;<code>delete-*</code>&quot; as that refuses all the delete modes without affecting <code>--remove-source-files</code>. (Keep in mind that the client&#8217;s <code>--delete</code> option typically results in <code>--delete-during</code>.)</dd>
 <dd>When un-refusing delete options, you should either specify &quot;<code>!delete*</code>&quot; (to accept all delete options) or specify a limited set that includes &quot;delete&quot;, such as:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>refuse options = * !a !delete !delete-during</pre>
 </dd></dl>
 </dl>
-<dd>&#8230; whereas this accepts any delete option except <code>&#8211;delete-after</code>:</dd>
+<dd>&#8230; whereas this accepts any delete option except <code>--delete-after</code>:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>
 <pre>refuse options = * !a !delete* delete-after</pre>
 </dd></dl>
 </dl>
 <dd>A note on refusing &quot;compress&quot;: it may be better to set the &quot;dont compress&quot; daemon parameter to &quot;<code>*</code>&quot; and ensure that <code>RSYNC_COMPRESS_LIST=zlib</code> is set in the environment of the daemon in order to disable compression silently instead of returning an error that forces the client to remove the <code>-z</code> option.</dd>
-<dd>If you are un-refusing the compress option, you may want to match &quot;<code>!compress*</code>&quot; if you also want to allow the <code>&#8211;compress-level</code> option.</dd>
+<dd>If you are un-refusing the compress option, you may want to match &quot;<code>!compress*</code>&quot; if you also want to allow the <code>--compress-level</code> option.</dd>
 <dd>Note that the &quot;copy-devices&quot; &amp; &quot;write-devices&quot; options are refused by default, but they can be explicitly accepted with &quot;<code>!copy-devices</code>&quot; and/or &quot;<code>!write-devices</code>&quot;. The options &quot;log-file&quot; and &quot;log-file-format&quot; are forcibly refused and cannot be accepted.</dd>
 <dd>Here are all the options that are not matched by wild-cards:</dd>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>o</dt>
-<dd><code>&#8211;server</code>: Required for rsync to even work.</dd>
+<dd><code>--server</code>: Required for rsync to even work.</dd>
 <dt>o</dt>
-<dd><code>&#8211;rsh</code>, <code>-e</code>: Required to convey compatibility flags to the server.</dd>
+<dd><code>--rsh</code>, <code>-e</code>: Required to convey compatibility flags to the server.</dd>
 <dt>o</dt>
-<dd><code>&#8211;out-format</code>: This is required to convey output behavior to a remote receiver. While rsync passes the older alias <code>&#8211;log-format</code> for compatibility reasons, this options should not be confused with <code>&#8211;log-file-format</code>.</dd>
+<dd><code>--out-format</code>: This is required to convey output behavior to a remote receiver. While rsync passes the older alias <code>--log-format</code> for compatibility reasons, this options should not be confused with <code>--log-file-format</code>.</dd>
 <dt>o</dt>
-<dd><code>&#8211;sender</code>: Use &quot;write only&quot; parameter instead of refusing this.</dd>
+<dd><code>--sender</code>: Use &quot;write only&quot; parameter instead of refusing this.</dd>
 <dt>o</dt>
-<dd><code>&#8211;dry-run</code>, <code>-n</code>: Who would want to disable this?</dd>
+<dd><code>--dry-run</code>, <code>-n</code>: Who would want to disable this?</dd>
 <dt>o</dt>
-<dd><code>&#8211;seclude-args</code>, <code>-s</code>: Is the oldest arg-protection method.</dd>
+<dd><code>--seclude-args</code>, <code>-s</code>: Is the oldest arg-protection method.</dd>
 <dt>o</dt>
-<dd><code>&#8211;from0</code>, <code>-0</code>: Makes it easier to accept/refuse <code>&#8211;files-from</code> without affecting this helpful modifier.</dd>
+<dd><code>--from0</code>, <code>-0</code>: Makes it easier to accept/refuse <code>--files-from</code> without affecting this helpful modifier.</dd>
 <dt>o</dt>
-<dd><code>&#8211;iconv</code>: This is auto-disabled based on &quot;charset&quot; parameter.</dd>
+<dd><code>--iconv</code>: This is auto-disabled based on &quot;charset&quot; parameter.</dd>
 <dt>o</dt>
-<dd><code>&#8211;no-iconv</code>: Most transfers use this option.</dd>
+<dd><code>--no-iconv</code>: Most transfers use this option.</dd>
 <dt>o</dt>
-<dd><code>&#8211;checksum-seed</code>: Is a fairly rare, safe option.</dd>
+<dd><code>--checksum-seed</code>: Is a fairly rare, safe option.</dd>
 <dt>o</dt>
-<dd><code>&#8211;write-devices</code>: Is non-wild but also auto-disabled.</dd></dl>
+<dd><code>--write-devices</code>: Is non-wild but also auto-disabled.</dd></dl>
 </dl>
 <dt><code>dont compress</code></dt>
-<dd><code>NOTE:</code> This parameter currently has no effect except in one instance: if it is set to &quot;<code>*</code>&quot; then it minimizes or disables compression for all files (for those that don&#8217;t want to refuse the <code>&#8211;compress</code> option completely).</dd>
+<dd><code>NOTE:</code> This parameter currently has no effect except in one instance: if it is set to &quot;<code>*</code>&quot; then it minimizes or disables compression for all files (for those that don&#8217;t want to refuse the <code>--compress</code> option completely).</dd>
 <dd>This parameter allows you to select filenames based on wildcard patterns that should not be compressed when pulling files from the daemon (no analogous parameter exists to govern the pushing of files to a daemon). Compression can be expensive in terms of CPU usage, so it is usually good to not try to compress files that won&#8217;t compress well, such as already compressed files.</dd>
 <dd>The &quot;dont compress&quot; parameter takes a space-separated list of case-insensitive wildcard patterns. Any source filename matching one of the patterns will be compressed as little as possible during the transfer. If the compression algorithm has an &quot;off&quot; level, then no compression occurs for those files. If an algorithms has the ability to change the level in mid-stream, it will be minimized to reduce the CPU usage as much as possible.</dd>
-<dd>See the <code>&#8211;skip-compress</code> parameter in the <code><a href="/docs/linux/man/1-rsync/">rsync</a></code>(1) manpage for the list of file suffixes that are skipped by default if this parameter is not set.</dd>
+<dd>See the <code>--skip-compress</code> parameter in the <code><a href="/docs/linux/man/1-rsync/">rsync</a></code>(1) manpage for the list of file suffixes that are skipped by default if this parameter is not set.</dd>
 <dt><code>early exec</code>, <code>pre-xfer exec</code>, <code>post-xfer exec</code></dt>
-<dd>You may specify a command to be run in the early stages of the connection, or right before and/or after the transfer. If the <code>early exec</code> or <code>pre-xfer exec</code> command returns an error code, the transfer is aborted before it begins. Any output from the <code>pre-xfer exec</code> command on stdout (up to several KB) will be displayed to the user when aborting, but is <i>not</i> displayed if the script returns success. The other programs cannot send any text to the user. All output except for the <code>pre-xfer exec</code> stdout goes to the corresponding daemon&#8217;s stdout/stderr, which is typically discarded. See the <code>&#8211;no-detatch</code> option for a way to see the daemon&#8217;s output, which can assist with debugging.</dd>
-<dd>Note that the <code>early exec</code> command runs before any part of the transfer request is known except for the module name. This helper script can be used to setup a disk mount or decrypt some data into a module dir, but you may need to use <code>lock file</code> and <code>max connections</code> to avoid concurrency issues. If the client rsync specified the <code>&#8211;early-input=FILE</code> option, it can send up to about 5K of data to the stdin of the early script. The stdin will otherwise be empty.</dd>
+<dd>You may specify a command to be run in the early stages of the connection, or right before and/or after the transfer. If the <code>early exec</code> or <code>pre-xfer exec</code> command returns an error code, the transfer is aborted before it begins. Any output from the <code>pre-xfer exec</code> command on stdout (up to several KB) will be displayed to the user when aborting, but is <i>not</i> displayed if the script returns success. The other programs cannot send any text to the user. All output except for the <code>pre-xfer exec</code> stdout goes to the corresponding daemon&#8217;s stdout/stderr, which is typically discarded. See the <code>--no-detatch</code> option for a way to see the daemon&#8217;s output, which can assist with debugging.</dd>
+<dd>Note that the <code>early exec</code> command runs before any part of the transfer request is known except for the module name. This helper script can be used to setup a disk mount or decrypt some data into a module dir, but you may need to use <code>lock file</code> and <code>max connections</code> to avoid concurrency issues. If the client rsync specified the <code>--early-input=FILE</code> option, it can send up to about 5K of data to the stdin of the early script. The stdin will otherwise be empty.</dd>
 <dd>Note that the <code>post-xfer exec</code> command is still run even if one of the other scripts returns an error code. The <code>pre-xfer exec</code> command will <i>not</i> be run, however, if the <code>early exec</code> command fails.</dd>
 <dd>The following environment variables will be set, though some are specific to the pre-xfer or the post-xfer environment:</dd>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>o</dt>
 <dd><code>RSYNC_MODULE_NAME</code>: The name of the module being accessed.</dd>
 <dt>o</dt>

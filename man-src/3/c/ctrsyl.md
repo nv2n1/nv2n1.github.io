@@ -18,8 +18,7 @@ description: "ctrsyl.f –"
 <p> <code>CTRSYL</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CTRSYL solves the complex Sylvester matrix equation:
     op(A)*X + X*op(B) = scale*C or
@@ -29,11 +28,10 @@ description: "ctrsyl.f –"
  M-by-N; and scale is an output scale factor, set &lt;= 1 to avoid
  overflow in X.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>TRANA</i> </dd>
+<dd> <i>TRANA</i> </dd>
 <pre>
           TRANA is CHARACTER*1
           Specifies the option op(A):
@@ -111,18 +109,16 @@ description: "ctrsyl.f –"
                values were used to solve the equation (but the matrices
                A and B are unchanged).
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 157 of file ctrsyl.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

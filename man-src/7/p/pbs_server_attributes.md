@@ -61,7 +61,7 @@ description: "pbs_server_attributes – pbs server attributes"
 <dd>Specifies the pbs_server to pbs_mom TCP socket timeout in seconds that is used when the pbs_server sends a job start to the pbs_mom. It is useful when the mom has extra overhead involved in starting jobs. If not specified then the tcp_timeout value is used. <i></dd>
 <dt>job_stat_rate</i></dt>
 <dd>Moderates how often job stat requests will be issued from pbs_server to the MOM daemons. If poll_jobs is unset or false, then all jobs that haven&#8217;t been updated in job_stat_rate seconds will trigger a stat request. If poll_jobs is true, then all jobs will be updated every job_stat_rate.<br/>
-&nbsp;<wbr>(see poll_jobs)&nbsp;<wbr>&nbsp;<wbr>On active clusters, 60 or 120 might be reasonable. Default value: 45 seconds (PBS_RESTAT_JOB in server_limits.h) Minimum value: 4 seconds (PBS_JOBSTAT_MIN in server_limits.h) <i></dd>
+&nbsp;(see poll_jobs)&nbsp;&nbsp;On active clusters, 60 or 120 might be reasonable. Default value: 45 seconds (PBS_RESTAT_JOB in server_limits.h) Minimum value: 4 seconds (PBS_JOBSTAT_MIN in server_limits.h) <i></dd>
 <dt>keep_completed</i></dt>
 <dd>Number of seconds to retain completed jobs in the C state. This is overridden by the execution queue attribute of the same name. Format: integer; default value: 0. <i></dd>
 <dt>kill_delay</i></dt>
@@ -85,10 +85,9 @@ description: "pbs_server_attributes – pbs server attributes"
 <dd>Controls the verbosity of server logs. This value ranges from 0 to 7 with 7 representing maximum verbosity. Format: integer; default value: 0, minimum verbosity. <i></dd>
 <dt>mail_body_fmt</i></dt>
 <dd>Override the default format for the body of outgoing mail messages. A number of printf-like format specifiers and escape sequences can be used:</dd>
-<dt>
-</dt>
+
 <dd>new line</dd>
-<dt>	</dt>
+
 <dd>horizontal tab</dd>
 <dt>\</dt>
 <dd>backslash</dd>
@@ -123,10 +122,9 @@ Exec host: %h
 <dd>Set the From: header for all outgoing emails from pbs_server. Format: an email address; Default value: &quot;adm&quot;. <i></dd>
 <dt>mail_subject_fmt</i></dt>
 <dd>Override the default format for the subject of outgoing mail messages. A number of printf-like format specifiers and escape sequences can be used:</dd>
-<dt>
-</dt>
+
 <dd>new line</dd>
-<dt>	</dt>
+
 <dd>horizontal tab</dd>
 <dt>\</dt>
 <dd>backslash</dd>
@@ -203,7 +201,7 @@ Exec host: %h
 <dt>scheduler_iteration</i></dt>
 <dd>The time, in seconds, between iterations of attempts by the batch server to schedule jobs. On each iteration, the server examines the available resources and runnable jobs to see if a job can be initiated. This examination also occurs whenever a running batch job terminates or a new job is placed in the queued state in an execution queue. Format: integer seconds; default value: 10 minutes, set by <code>{PBS_SCHEDULE_CYCLE}</code> in server_limits.h. <i></dd>
 <dt>scheduling</i></dt>
-<dd>Controls if the server will request job scheduling by the PBS job scheduler. If true, the scheduler will be called as required; if false, the scheduler will not be called and no job will be placed into execution unless the server is directed to do so by an operator or administrator. Setting or resetting this attribute to true results in an immediate call to the scheduler. For more information, see the section <code>Scheduler &#8211; Server Interaction</code> in the PBS Administrator Guide. Format: boolean (see acl_host_enable); default value: value of -a option when server is invoked, if -a is not specified, the value is recovered from the prior server run. If it has never been set, the value is &quot;false&quot;. <i></dd>
+<dd>Controls if the server will request job scheduling by the PBS job scheduler. If true, the scheduler will be called as required; if false, the scheduler will not be called and no job will be placed into execution unless the server is directed to do so by an operator or administrator. Setting or resetting this attribute to true results in an immediate call to the scheduler. For more information, see the section <code>Scheduler -- Server Interaction</code> in the PBS Administrator Guide. Format: boolean (see acl_host_enable); default value: value of -a option when server is invoked, if -a is not specified, the value is recovered from the prior server run. If it has never been set, the value is &quot;false&quot;. <i></dd>
 <dt>server_name</i></dt>
 <dd>The name of the server which is the same as the host name. If the hostname resolves to an external IP address, then set this to a name that resolves to the internal IP. <i></dd>
 <dt>submit_hosts</i></dt>
@@ -224,8 +222,7 @@ Exec host: %h
 <dt>server_state</i></dt>
 <dd>The current state of the server:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Active</dt>
 <dd>The server is running and will invoke the job scheduler as required to schedule jobs for execution.</dd>
 <dt>Idle</dt>

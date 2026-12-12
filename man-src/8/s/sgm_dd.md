@@ -50,9 +50,9 @@ description: "sgm_dd – copy data to and from files and devices, especially SCS
 <dd>when 1, times transfer and does throughput calculation, outputting the results (to stderr) at completion. When 0 (default) doesn&#8217;t perform timing.</dd>
 <dt><code>verbose</code>=<i>VERB</i></dt>
 <dd>as <i>VERB</i> increases so does the amount of debug output sent to stderr. Default value is zero which yields the minimum amount of debug output. A value of 1 reports extra information that is not repetitive. A value 2 reports cdbs and responses for SCSI commands that are not repetitive (i.e. other that READ and WRITE). Error processing is not considered repetitive. Values of 3 and 4 yield output for all SCSI commands (and Unix read() and write() calls) so there can be a lot of output.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>outputs usage message and exits.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>outputs version number information and exits.</dd></dl>
 <h2>Flags</h2>
 <p>Here is a list of flags and their meanings:</p>

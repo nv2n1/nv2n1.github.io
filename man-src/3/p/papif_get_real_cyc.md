@@ -14,7 +14,7 @@ description: "PAPIF_get_real_cyc –"
 <p><code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_get_real_cyc(&nbsp;<wbr>C_LONG_LONG real_cyc&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_get_real_cyc(&nbsp;C_LONG_LONG real_cyc&nbsp;)</code></dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_get_real_cyc</code></dd></dl>

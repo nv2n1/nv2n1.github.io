@@ -5,6 +5,7 @@ name: "esdplay"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-esdplay/"
+description: "esddsp - attempt to reroute audio device to esd"
 ---
 
 esddsp - attempt to reroute audio device to esd 

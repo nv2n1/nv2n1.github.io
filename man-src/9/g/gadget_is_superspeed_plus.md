@@ -13,8 +13,7 @@ description: "gadget_is_superspeed_plus – return true if the hardware handles 
 <h2>Arguments</h2>
 <p><i>g</i></p>
 <dl>
-<dd>
-</dd><dd>controller that might support superspeed plus</dd></dl>
+<dd>controller that might support superspeed plus</dd></dl>
 <h2>Author</h2>
 <p><code>David Brownell</code> &lt;dbrownell [at] users.sourceforge.net&gt;</p>
 <dl>

@@ -16,5 +16,4 @@ description: "peicon — extract icon resources from PE files"
 <h2>Options</h2>
 <dl>
 <dt><code>-L</code></dt>
-<dd>
-</dd></dl>
+</dl>

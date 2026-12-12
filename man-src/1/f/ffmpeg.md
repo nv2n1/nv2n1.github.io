@@ -209,7 +209,7 @@ _______ ______________ | | | |
 <dl>
 <dt><code>-L</code></dt>
 <dd> Show license.</dd>
-<dt><code>-h, -?, -help, &#8211;help [</code><i>arg</i><code>]</code></dt>
+<dt><code>-h, -?, -help, --help [</code><i>arg</i><code>]</code></dt>
 <dd> Show help. An optional parameter may be specified to print help about a specific item. If no argument is specified, only basic (non advanced) tool options are shown. </dd>
 <p> Possible values of <i>arg</i> are:</p>
 <dl>
@@ -289,8 +289,7 @@ _______ ______________ | | | |
 <dd> Indicates that log output should add a <tt>&quot;[level]&quot;</tt> prefix to each message line. This can be used as an alternative to log coloring, e.g. when dumping the log to file.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Flags can also be used alone by adding a &#8216;+&#8217;/&#8217;-&#8216; prefix to set/reset a single flag without affecting other <i>flags</i> or changing <i>loglevel</i>. When setting both <i>flags</i> and <i>loglevel</i>, a &#8216;+&#8217; separator is expected between the last <i>flags</i> value and before <i>loglevel</i>. </p>
 <p> <i>loglevel</i> is a string or a number containing one of the following values:</p>
 </dd><dl>
@@ -311,11 +310,10 @@ _______ ______________ | | | |
 <dt><code>debug, 48</code></dt>
 <dd> Show everything, including debugging information.</dd>
 <dt><code>trace, 56</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example to enable repeated log output, add the <tt>&quot;level&quot;</tt> prefix, and set <i>loglevel</i> to <tt>&quot;verbose&quot;</tt>: </p>
 <pre>
         ffmpeg -loglevel repeat+level+verbose -i input output
@@ -337,8 +335,7 @@ _______ ______________ | | | |
 <dd> set the log verbosity level using a numerical value (see <tt>&quot;-loglevel&quot;</tt>).</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example, to output a report to a file named <i>ffreport.log</i> using a log level of <tt>32</tt> (alias for log level <tt>&quot;info&quot;</tt>): </p>
 <pre>
         FFREPORT=file=ffreport.log:level=32 ffmpeg -i input output
@@ -358,117 +355,77 @@ _______ ______________ | | | |
 <dl>
 <dl>
 <dt><code>x86</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>mmx</code></dt>
-<dd>
-</dd><dt><code>mmxext</code></dt>
-<dd>
-</dd><dt><code>sse</code></dt>
-<dd>
-</dd><dt><code>sse2</code></dt>
-<dd>
-</dd><dt><code>sse2slow</code></dt>
-<dd>
-</dd><dt><code>sse3</code></dt>
-<dd>
-</dd><dt><code>sse3slow</code></dt>
-<dd>
-</dd><dt><code>ssse3</code></dt>
-<dd>
-</dd><dt><code>atom</code></dt>
-<dd>
-</dd><dt><code>sse4.1</code></dt>
-<dd>
-</dd><dt><code>sse4.2</code></dt>
-<dd>
-</dd><dt><code>avx</code></dt>
-<dd>
-</dd><dt><code>avx2</code></dt>
-<dd>
-</dd><dt><code>xop</code></dt>
-<dd>
-</dd><dt><code>fma3</code></dt>
-<dd>
-</dd><dt><code>fma4</code></dt>
-<dd>
-</dd><dt><code>3dnow</code></dt>
-<dd>
-</dd><dt><code>3dnowext</code></dt>
-<dd>
-</dd><dt><code>bmi1</code></dt>
-<dd>
-</dd><dt><code>bmi2</code></dt>
-<dd>
-</dd><dt><code>cmov</code></dt>
-<dd></dd></dl>
+<dt><code>mmxext</code></dt>
+<dt><code>sse</code></dt>
+<dt><code>sse2</code></dt>
+<dt><code>sse2slow</code></dt>
+<dt><code>sse3</code></dt>
+<dt><code>sse3slow</code></dt>
+<dt><code>ssse3</code></dt>
+<dt><code>atom</code></dt>
+<dt><code>sse4.1</code></dt>
+<dt><code>sse4.2</code></dt>
+<dt><code>avx</code></dt>
+<dt><code>avx2</code></dt>
+<dt><code>xop</code></dt>
+<dt><code>fma3</code></dt>
+<dt><code>fma4</code></dt>
+<dt><code>3dnow</code></dt>
+<dt><code>3dnowext</code></dt>
+<dt><code>bmi1</code></dt>
+<dt><code>bmi2</code></dt>
+<dt><code>cmov</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>ARM</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>armv5te</code></dt>
-<dd>
-</dd><dt><code>armv6</code></dt>
-<dd>
-</dd><dt><code>armv6t2</code></dt>
-<dd>
-</dd><dt><code>vfp</code></dt>
-<dd>
-</dd><dt><code>vfpv3</code></dt>
-<dd>
-</dd><dt><code>neon</code></dt>
-<dd>
-</dd><dt><code>setend</code></dt>
-<dd></dd></dl>
+<dt><code>armv6</code></dt>
+<dt><code>armv6t2</code></dt>
+<dt><code>vfp</code></dt>
+<dt><code>vfpv3</code></dt>
+<dt><code>neon</code></dt>
+<dt><code>setend</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>AArch64</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>armv8</code></dt>
-<dd>
-</dd><dt><code>vfp</code></dt>
-<dd>
-</dd><dt><code>neon</code></dt>
-<dd></dd></dl>
+<dt><code>vfp</code></dt>
+<dt><code>neon</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>PowerPC</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>altivec</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>Specific Processors</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>pentium2</code></dt>
-<dd>
-</dd><dt><code>pentium3</code></dt>
-<dd>
-</dd><dt><code>pentium4</code></dt>
-<dd>
-</dd><dt><code>k6</code></dt>
-<dd>
-</dd><dt><code>k62</code></dt>
-<dd>
-</dd><dt><code>athlon</code></dt>
-<dd>
-</dd><dt><code>athlonxp</code></dt>
-<dd>
-</dd><dt><code>k8</code></dt>
-<dd></dd></dl>
+<dt><code>pentium3</code></dt>
+<dt><code>pentium4</code></dt>
+<dt><code>k6</code></dt>
+<dt><code>k62</code></dt>
+<dt><code>athlon</code></dt>
+<dt><code>athlonxp</code></dt>
+<dt><code>k8</code></dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -509,8 +466,7 @@ _______ ______________ | | | |
 <dt><code>-stream_loop</code> <i>number</i> <code>(</code><i>input</i><code>)</code></dt>
 <dd> Set number of times input stream shall be looped. Loop 0 means no loop, loop -1 means infinite loop.</dd>
 <dt><code>-c[:</code><i>stream_specifier</i><code>]</code> <i>codec</i> <code>(</code><i>input/output,per-stream</i><code>)</code></dt>
-<dd>
-</dd><dt><code>-codec[:</code><i>stream_specifier</i><code>]</code> <i>codec</i> <code>(</code><i>input/output,per-stream</i><code>)</code></dt>
+<dt><code>-codec[:</code><i>stream_specifier</i><code>]</code> <i>codec</i> <code>(</code><i>input/output,per-stream</i><code>)</code></dt>
 <dd> Select an encoder (when used before an output file) or a decoder (when used before an input file) for one or more streams. <i>codec</i> is the name of a decoder/encoder or a special value <tt>&quot;copy&quot;</tt> (output only) to indicate that the stream is not to be re-encoded. </dd>
 <p> For example </p>
 <pre>
@@ -566,39 +522,24 @@ _______ ______________ | | | |
 <dl>
 <dl>
 <dt><code>default</code></dt>
-<dd>
-</dd><dt><code>dub</code></dt>
-<dd>
-</dd><dt><code>original</code></dt>
-<dd>
-</dd><dt><code>comment</code></dt>
-<dd>
-</dd><dt><code>lyrics</code></dt>
-<dd>
-</dd><dt><code>karaoke</code></dt>
-<dd>
-</dd><dt><code>forced</code></dt>
-<dd>
-</dd><dt><code>hearing_impaired</code></dt>
-<dd>
-</dd><dt><code>visual_impaired</code></dt>
-<dd>
-</dd><dt><code>clean_effects</code></dt>
-<dd>
-</dd><dt><code>attached_pic</code></dt>
-<dd>
-</dd><dt><code>captions</code></dt>
-<dd>
-</dd><dt><code>descriptions</code></dt>
-<dd>
-</dd><dt><code>dependent</code></dt>
-<dd>
-</dd><dt><code>metadata</code></dt>
-<dd></dd></dl>
+<dt><code>dub</code></dt>
+<dt><code>original</code></dt>
+<dt><code>comment</code></dt>
+<dt><code>lyrics</code></dt>
+<dt><code>karaoke</code></dt>
+<dt><code>forced</code></dt>
+<dt><code>hearing_impaired</code></dt>
+<dt><code>visual_impaired</code></dt>
+<dt><code>clean_effects</code></dt>
+<dt><code>attached_pic</code></dt>
+<dt><code>captions</code></dt>
+<dt><code>descriptions</code></dt>
+<dt><code>dependent</code></dt>
+<dt><code>metadata</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example, to make the second audio stream the default stream: </p>
 <pre>
         ffmpeg -i in.mkv -c copy -disposition:a:1 default out.mkv
@@ -712,8 +653,7 @@ _______ ______________ | | | |
 <dt><code>-frames[:</code><i>stream_specifier</i><code>]</code> <i>framecount</i> <code>(</code><i>output,per-stream</i><code>)</code></dt>
 <dd> Stop writing to the stream after <i>framecount</i> frames.</dd>
 <dt><code>-q[:</code><i>stream_specifier</i><code>]</code> <i>q</i> <code>(</code><i>output,per-stream</i><code>)</code></dt>
-<dd>
-</dd><dt><code>-qscale[:</code><i>stream_specifier</i><code>]</code> <i>q</i> <code>(</code><i>output,per-stream</i><code>)</code></dt>
+<dt><code>-qscale[:</code><i>stream_specifier</i><code>]</code> <i>q</i> <code>(</code><i>output,per-stream</i><code>)</code></dt>
 <dd> Use fixed quality scale (VBR). The meaning of <i>q</i>/<i>qscale</i> is codec-dependent. If <i>qscale</i> is used without a <i>stream_specifier</i> then it applies only to the video stream, this is to maintain compatibility with previous behavior and as specifying the same codec specific value to 2 different codecs that is audio and video generally is not what is intended when no stream_specifier is used.</dd>
 <dt><code>-filter[:</code><i>stream_specifier</i><code>]</code> <i>filtergraph</i> <code>(</code><i>output,per-stream</i><code>)</code></dt>
 <dd> Create the filtergraph specified by <i>filtergraph</i> and use it to filter the stream. </dd>
@@ -830,10 +770,8 @@ _______ ______________ | | | |
 <dt><code>-vbsf</code> <i>bitstream_filter</i></dt>
 <dd> Deprecated see -bsf</dd>
 <dt><code>-force_key_frames[:</code><i>stream_specifier</i><code>]</code> <i>time</i><code>[,</code><i>time</i><code>&#8230;] (</code><i>output,per-stream</i><code>)</code></dt>
-<dd>
-</dd><dt><code>-force_key_frames[:</code><i>stream_specifier</i><code>] expr:</code><i>expr</i> <code>(</code><i>output,per-stream</i><code>)</code></dt>
-<dd>
-</dd><dt><code>-force_key_frames[:</code><i>stream_specifier</i><code>] source (</code><i>output,per-stream</i><code>)</code></dt>
+<dt><code>-force_key_frames[:</code><i>stream_specifier</i><code>] expr:</code><i>expr</i> <code>(</code><i>output,per-stream</i><code>)</code></dt>
+<dt><code>-force_key_frames[:</code><i>stream_specifier</i><code>] source (</code><i>output,per-stream</i><code>)</code></dt>
 <dd> <i>force_key_frames</i> can take arguments of the following form:</dd>
 <dl>
 <dl>
@@ -861,8 +799,7 @@ _______ ______________ | | | |
 <dd> the time of the current processed frame</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For example to force a key frame every 5 seconds, you can specify: </p>
 <pre>
         -force_key_frames expr:gte(t,n_forced*5)
@@ -876,8 +813,7 @@ _______ ______________ | | | |
 <dd> If the argument is <tt>&quot;source&quot;</tt>, ffmpeg will force a key frame if the current frame being encoded is marked as a key frame in its source.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that forcing too many keyframes is very harmful for the lookahead algorithms of certain encoders: using fixed-GOP options or similar would be more efficient.</dd></dl>
 <dt><code>-copyinkf[:</code><i>stream_specifier</i><code>] (</code><i>output,per-stream</i><code>)</code></dt>
 <dd> When doing stream copy, copy also non-key frames found at the beginning.</dd>
@@ -899,25 +835,17 @@ _______ ______________ | | | |
 <dl>
 <dl>
 <dt><code>auto</code></dt>
-<dd>
-</dd><dt><code>sw</code></dt>
-<dd>
-</dd><dt><code>hw</code></dt>
-<dd>
-</dd><dt><code>auto_any</code></dt>
-<dd>
-</dd><dt><code>hw_any</code></dt>
-<dd>
-</dd><dt><code>hw2</code></dt>
-<dd>
-</dd><dt><code>hw3</code></dt>
-<dd>
-</dd><dt><code>hw4</code></dt>
-<dd></dd></dl>
+<dt><code>sw</code></dt>
+<dt><code>hw</code></dt>
+<dt><code>auto_any</code></dt>
+<dt><code>hw_any</code></dt>
+<dt><code>hw2</code></dt>
+<dt><code>hw3</code></dt>
+<dt><code>hw4</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If not specified, <code>auto_any</code> is used. (Note that it may be easier to achieve the desired result for QSV by creating the platform-appropriate subdevice (<code>dxva2</code> or <code>vaapi</code>) and then deriving a QSV device from that.)</dd></dl>
 <dt><code>opencl</code></dt>
 <dd> <i>device</i> selects the platform and device as <i>platform_index.device_index</i>. </dd>
@@ -926,33 +854,21 @@ _______ ______________ | | | |
 <dl>
 <dl>
 <dt><code>platform_profile</code></dt>
-<dd>
-</dd><dt><code>platform_version</code></dt>
-<dd>
-</dd><dt><code>platform_name</code></dt>
-<dd>
-</dd><dt><code>platform_vendor</code></dt>
-<dd>
-</dd><dt><code>platform_extensions</code></dt>
-<dd>
-</dd><dt><code>device_name</code></dt>
-<dd>
-</dd><dt><code>device_vendor</code></dt>
-<dd>
-</dd><dt><code>driver_version</code></dt>
-<dd>
-</dd><dt><code>device_version</code></dt>
-<dd>
-</dd><dt><code>device_profile</code></dt>
-<dd>
-</dd><dt><code>device_extensions</code></dt>
-<dd>
-</dd><dt><code>device_type</code></dt>
-<dd></dd></dl>
+<dt><code>platform_version</code></dt>
+<dt><code>platform_name</code></dt>
+<dt><code>platform_vendor</code></dt>
+<dt><code>platform_extensions</code></dt>
+<dt><code>device_name</code></dt>
+<dt><code>device_vendor</code></dt>
+<dt><code>driver_version</code></dt>
+<dt><code>device_version</code></dt>
+<dt><code>device_profile</code></dt>
+<dt><code>device_extensions</code></dt>
+<dt><code>device_type</code></dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The indices and filters must together uniquely select a device. </p>
 <p> Examples:</p>
 </dd><dl>
@@ -980,8 +896,7 @@ _______ ______________ | | | |
 <dd> A plus separated list of additional device extensions to enable.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Examples:</p>
 </dd><dl>
 <dt><i>-init_hw_device vulkan:1</i></dt>
@@ -1024,8 +939,7 @@ _______ ______________ | | | |
 <p> For it to work, both the decoder and the encoder must support QSV acceleration and no filters must be used.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This option has no effect if the selected hwaccel is not available or not supported by the chosen decoder. </p>
 <p> Note that most acceleration methods are intended for playback and will not be faster than software decoding on modern CPUs. Additionally, <code>ffmpeg</code> will usually need to copy the decoded frames from the GPU memory into the system memory, resulting in further performance loss. This option is thus mainly useful for testing.</dd></dl>
 <dt><code>-hwaccel_device[:</code><i>stream_specifier</i><code>]</code> <i>hwaccel_device</i> <code>(</code><i>input,per-stream</i><code>)</code></dt>
@@ -1161,8 +1075,7 @@ _______ ______________ | | | |
 <dd> per-program metadata. <i>program_index</i> is the zero-based program index.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If metadata specifier is omitted, it defaults to global. </p>
 <p> By default, global metadata is copied from the first input file, per-stream and per-chapter metadata is copied along with streams/chapters. These default mappings are disabled by creating any mapping of the relevant type. A negative file index can be used to create a dummy mapping that just disables automatic copying. </p>
 <p> For example to copy metadata from the first stream of the input file to global metadata of the output file: </p>
@@ -1204,8 +1117,7 @@ _______ ______________ | | | |
 <dd> Chooses between 1 and 2 depending on muxer capabilities. This is the default method.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that the timestamps may be further modified by the muxer, after this. For example, in the case that the format option <code>avoid_negative_ts</code> is enabled. </p>
 <p> With -map you can select from which stream the timestamps should be taken. You can leave either video or audio unchanged and sync the remaining stream(s) to the unchanged one.</dd></dl>
 <dt><code>-frame_drop_threshold</code> <i>parameter</i></dt>
@@ -1238,8 +1150,7 @@ _______ ______________ | | | |
 <dd> Try to make the choice automatically, in order to generate a sane output.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is -1.</dd></dl>
 <dt><code>-enc_time_base[:</code><i>stream_specifier</i><code>]</code> <i>timebase</i> <code>(</code><i>output,per-stream</i><code>)</code></dt>
 <dd> Set the encoder timebase. <i>timebase</i> is a floating point number, and can assume one of the following values:</dd>
@@ -1256,8 +1167,7 @@ _______ ______________ | | | |
 <p> This field can be provided as a ratio of two integers (e.g. 1:24, 1:48000) or as a floating point number (e.g. 0.04166, 2.0833e-5)</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Default value is 0.</dd></dl>
 <dt><code>-bitexact (</code><i>input/output</i><code>)</code></dt>
 <dd> Enable bitexact mode for (de)muxer and (de/en)coder</dd>

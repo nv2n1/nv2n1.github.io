@@ -184,12 +184,12 @@ http_only - Restricts cookie access from other non-HTTP APIs.</pre>
 <dd>This function will parse the query part of the URL. It will return a {Key, Value} list of the items supplied in the query part of the URL. </dd>
 <dt><code>queryvar(Arg, VarName)</code></dt>
 <dd>This function is automatically included from yaws_api in all<br/>
-&nbsp;<wbr>.yaws pages. It is used to search for a variable in the querypart of the url. Returns {ok, Val} or undefined. If a variable is defined multiple times, the function may also return <i>{Val1, &#8230;.}</i>. </dd>
+&nbsp;.yaws pages. It is used to search for a variable in the querypart of the url. Returns {ok, Val} or undefined. If a variable is defined multiple times, the function may also return <i>{Val1, &#8230;.}</i>. </dd>
 <dt><code>parse_post(Arg)</code></dt>
 <dd>This function will parse the POST data as supplied from the browser. It will return a {Key, Value} list of the items set by the browser. </dd>
 <dt><code>postvar(Arg, VarName)</code></dt>
 <dd>This function is automatically included from yaws_api in all<br/>
-&nbsp;<wbr>.yaws pages. It is used to search for a variable in the POSTed data from the client. Returns {ok, Val} or undefined. If a variable is defined multiple times, the function may also return <i>{Val1, &#8230;.}</i>. </dd>
+&nbsp;.yaws pages. It is used to search for a variable in the POSTed data from the client. Returns {ok, Val} or undefined. If a variable is defined multiple times, the function may also return <i>{Val1, &#8230;.}</i>. </dd>
 <dt><code>getvar(Arg, VarName)</code></dt>
 <dd>This function looks at the HTTP request method from the client and invokes postvar/2 if it is a POST from the client and queryvar/2 if it is a GET request from the client. </dd>
 <dt><code>parse_multipart_post(Arg)</code></dt>
@@ -230,14 +230,10 @@ http_only - Restricts cookie access from other non-HTTP APIs.</pre>
 <dt><code>new_cookie_session(Opaque, TTL, CleanupPid)</code></dt>
 <dd>As above, but also sends a message <i>{yaws_session_end, Reason, Cookie, Opaque}</i> to the provided CleanuPid where Reason can be either of <i>timeout</i> or <i>normal</i>. The <i>Cookie</i> is the HTTP cookie as returned by <i>new_session()</i> and the Opaque is the user provided Opaque parameter to <i>new_session()</i>. The purpose of the feature is to cleanup resources assigned to the session. </dd>
 <dt><code>cookieval_to_opaque(CookieVal)</code></dt>
-<dd>
-</dd><dt><code>print_cookie_sessions() </code></dt>
-<dd>
-</dd><dt><code>replace_cookie_session(Cookie, NewOpaque)</code></dt>
-<dd>
-</dd><dt><code>delete_cookie_session(Cookie)</code></dt>
-<dd>
-</dd><dt><code>setconf(Gconf, Groups)</code></dt>
+<dt><code>print_cookie_sessions() </code></dt>
+<dt><code>replace_cookie_session(Cookie, NewOpaque)</code></dt>
+<dt><code>delete_cookie_session(Cookie)</code></dt>
+<dt><code>setconf(Gconf, Groups)</code></dt>
 <dd>This function is intended for embedded mode in yaws. It makes it possible to load a yaws configuration from another data source than /etc/yaws.conf, such as a database. If yaws is started with the environment <i>{embedded, true}</i>, yaws will start with an empty default configuration, and wait for some other program to execute a <i>setconf/2</i> The Gconf is a <i>#gconf{}</i> record and the Group variable is a list of lists of <i>#sconf{}</i> records. Each sublist must contain <i>#sconf{}</i> records with the same IP/Port listen address. To create a suitable initial #gconf{} record see the code in yaws_config:make_default_gconf/2. Especially the <i>yaws_dir</i> parameter is important to get right. </dd>
 <dt><code>url_decode(Str)</code></dt>
 <dd>Decode url-encoded string. A URL encoded string is a string where all alfa numeric characters and the the character _ are preserved and all other characters are encode as &quot;%XY&quot; where X and Y are the hex values of the least respective most significant 4 bits in the 8 bit character. </dd>

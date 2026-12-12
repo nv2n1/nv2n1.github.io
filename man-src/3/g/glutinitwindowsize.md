@@ -14,11 +14,11 @@ description: "glutInitWindowSize – Requests future windows to open at a given 
 <p>In openglut.h Ft void Fn glutInitWindowSize int width int height</p>
 <h2>Parameters</h2>
 <p>Bf Em<br/>
-&nbsp;<wbr>width Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Width of future windows. </p>
+&nbsp;width Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Width of future windows. </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>height Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Height of future windows.</p>
+&nbsp;height Ef<br/>
+&nbsp;&nbsp;&nbsp;Height of future windows.</p>
 <h2>Description</h2>
 <p>This function allows you to request initial dimensions for future windows. </p>
 <p> There is a callback function to inform you of the new window shape (whether initially opened, changed by your glutReshapeWindow() request, or changed directly by the user).</p>

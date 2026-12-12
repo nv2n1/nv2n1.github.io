@@ -13,16 +13,14 @@ description: "accton – turns process accounting on or off"
 <dt><code>accton</code></dt>
 <dd>[<i>OPTION</i>] on<code>|</code>off<code>|</code>filename</dd>
 <dt><code>accton</code></dt>
-<dd>[ <code>-V</code> | <code>&#8211;version </code> ] [ <code>-h</code> | <code>&#8211;help</code> ]</dd></dl>
+<dd>[ <code>-V</code> | <code>--version </code> ] [ <code>-h</code> | <code>--help</code> ]</dd></dl>
 <h2>Description</h2>
 <p><code>accton</code> <i>filename</i> turns on process accounting.</p>
 <h2>Options</h2>
 <dl>
-<dt>
-</dt><dt><code>-V, &#8211;version</code></dt>
-<dd>
-</dd><dd>Print the version number of <code>ac</code> to standard output and quit.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-V, --version</code></dt>
+<dd>Print the version number of <code>ac</code> to standard output and quit.</dd>
+<dt><code>-h, --help</code></dt>
 <dd>Prints the usage string and default locations of system files to standard output and exits.</dd>
 <dt><code>on</code></dt>
 <dd>Turns on process accounting using the default accounting file name.</dd>

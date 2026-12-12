@@ -4,6 +4,7 @@ name: "ncl_cpchll"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpchll/"
+description: "CPCHLL - Called by Conpack routines as contour line labels are drawn. The default version does nothing. A user-written version may be supplied to provide..."
 ---
 
 CPCHLL - Called by Conpack routines as contour line labels are drawn. The default version does nothing. A user-written version may be supplied to provide control as the labels are drawn. 
@@ -11,7 +12,7 @@ CPCHLL - Called by Conpack routines as contour line labels are drawn. The defaul
 <h2>Synopsis</h2>CALL CPCHLL (IFLG)
 <h2>Description</h2><dl COMPACT><dt>IFLG
 </dt><dd>(INTEGER, input) is positive if an action is about to be taken, negative if an action has just been completed. The action in question is defined by the absolute value of IFLG, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The value 1 implies the determination of the size of the label (by means of a call to PLCHHQ, in the package Plotchar, with ANGD=360.).
 </dd><dt>&bull;
 </dt><dd>The value 2 implies the filling of the box around the label, which is done before the drawing of the label itself.

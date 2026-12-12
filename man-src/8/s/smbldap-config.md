@@ -4,6 +4,7 @@ name: "smbldap-config"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-smbldap-config/"
+description: "smbldap-config - Configure the smbldap-tools"
 ---
 
 smbldap-config - Configure the smbldap-tools

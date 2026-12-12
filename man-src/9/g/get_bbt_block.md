@@ -13,8 +13,7 @@ description: "get_bbt_block – Get the first valid eraseblock suitable to store
 <h2>Arguments</h2>
 <p><i>this</i></p>
 <dl>
-<dd>
-</dd><dd>the NAND device</dd></dl>
+<dd>the NAND device</dd></dl>
 <p> <i>td</i></p>
 <dl>
 <dd>the BBT description</dd></dl>

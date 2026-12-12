@@ -4,6 +4,7 @@ name: "globus_debug-h"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_debug-h/"
+description: "globus_debug.h - Debugging Routines."
 ---
 
 globus_debug.h - 

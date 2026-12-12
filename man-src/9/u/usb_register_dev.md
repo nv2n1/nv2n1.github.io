@@ -13,8 +13,7 @@ description: "usb_register_dev – register a USB device, and ask for a minor nu
 <h2>Arguments</h2>
 <p><i>intf</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to the usb_interface that is being registered</dd></dl>
+<dd>pointer to the usb_interface that is being registered</dd></dl>
 <p> <i>class_driver</i></p>
 <dl>
 <dd>pointer to the usb_class_driver for this device</dd></dl>

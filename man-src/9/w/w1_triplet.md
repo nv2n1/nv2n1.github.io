@@ -10,12 +10,11 @@ description: "w1_triplet – * Does a triplet – used for searching ROM address
 <p>w1_triplet &#8211; * Does a triplet &#8211; used for searching ROM addresses.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>u8 w1_triplet(struct w1_master&nbsp;<wbr>*&nbsp;<wbr></code><i>dev</i><code>, int&nbsp;<wbr></code><i>bdir</i><code>);</code></dt></dl>
+<dt> <code>u8 w1_triplet(struct w1_master&nbsp;*&nbsp;</code><i>dev</i><code>, int&nbsp;</code><i>bdir</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the master device</dd></dl>
+<dd>the master device</dd></dl>
 <p> <i>bdir</i></p>
 <dl>
 <dd>the bit to write if both id_bit and comp_bit are 0</dd></dl>

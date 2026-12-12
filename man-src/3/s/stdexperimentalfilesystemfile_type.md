@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemfile_type"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemfile_type/"
+description: "std::experimental::filesystem::file_type - std::experimental::filesystem::file_type"
 ---
 
 std::experimental::filesystem::file_type - std::experimental::filesystem::file_type

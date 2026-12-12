@@ -4,6 +4,7 @@ name: "ncl_c_ftsetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_ftsetr/"
+description: "c_ftsetr - set float valued parameters"
 ---
 
 c_ftsetr - set float valued parameters

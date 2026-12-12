@@ -4,6 +4,7 @@ name: "stdexecutionseqstdexecutionparstdexecutionpar_unseqstdexecutionunseq"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexecutionseqstdexecutionparstdexecutionpar_unseqstdexecutionunseq/"
+description: "std::execution::seq,std::execution::par,std::execution::par_unseq,std::execution::unseq -..."
 ---
 
 std::execution::seq,std::execution::par,std::execution::par_unseq,std::execution::unseq - std::execution::seq,std::execution::par,std::execution::par_unseq,std::execution::unseq
@@ -24,7 +25,7 @@ sequenced_policy
 parallel_policy 
 parallel_unsequenced_policy 
 unsequenced_policy execution policy types 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i> 
 <i>(C++17)</i> 
 <i>(C++17)</i> 
 <i>(C++17)</i> 

@@ -13,8 +13,7 @@ description: "config_ep_by_speed – configures the given endpoint according to 
 <h2>Arguments</h2>
 <p><i>g</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to the gadget</dd></dl>
+<dd>pointer to the gadget</dd></dl>
 <p> <i>f</i></p>
 <dl>
 <dd>usb function</dd></dl>

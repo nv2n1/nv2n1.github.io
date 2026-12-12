@@ -4,6 +4,7 @@ name: "snd_ctl_notify"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_ctl_notify/"
+description: "snd_ctl_notify - Send notification to user-space for a control change"
 ---
 
 snd_ctl_notify - Send notification to user-space for a control change
@@ -15,7 +16,7 @@ snd_ctl_notify - Send notification to user-space for a control change
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>the card to send notification</dd></dl>
+<dl><dd>the card to send notification</dd></dl>
  
 
  <i>mask</i>

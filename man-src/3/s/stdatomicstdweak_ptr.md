@@ -71,5 +71,5 @@ std::memory_order order = std::memory_order_seq_cst) noexcept; </p>
 &nbsp;Reason: no example </p>
 <h2>See also</h2>
 <p>atomic atomic class template and specializations for bool, integral, and pointer types<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i> </p>

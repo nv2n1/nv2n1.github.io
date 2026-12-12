@@ -13,8 +13,7 @@ description: "ata_hpa_resize – Resize a device with an HPA set"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>Device to resize</dd></dl>
+<dd>Device to resize</dd></dl>
 <h2>Description</h2>
 <p>Read the size of an LBA28 or LBA48 disk with HPA features and resize it if required to the full size of the media. The caller must check the drive has the HPA feature set enabled.</p>
 <h2>Return</h2>

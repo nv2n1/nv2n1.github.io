@@ -17,12 +17,12 @@ description: "ncidrotate.conf – ncidrotate configuration file"
 <dt><code>comment line, beginning with &#8216;#&#8217;</code></dt>
 <dd>skip it</dd>
 <dt><code>Variable=Argument</code></dt>
-<dd></dd></dl>
+</dl>
 <p> There is only one variable expected to change: Lines2keep. The other variables should not be changed. See ncidrotate.conf for a complete list of variables to set and what the default values are.</p>
 <h2>Examples</h2>
 <p>Keep 10 lines in cidcall.log after rotation</p>
 <dl>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Lines2keep=10
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Lines2keep=10
 </dd></dl>
 <h2>See Also</h2>
 <p>ncidrotate.1, ncidd.8, sip2ncid.8 </p>

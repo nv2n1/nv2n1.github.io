@@ -4,6 +4,7 @@ name: "dlasq1-f"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dlasq1-f/"
+description: "dlasq1-f(3) Linux manual page"
 ---
 
 dlasq1.f - 
@@ -22,7 +23,7 @@ dlasq1.f -
  Fernando and B. N. Parlett, Numer. Math., Vol-67, No. 2, pp. 191-230,
  1994,
  and the present implementation is described in &quot;An implementation of
- the dqds Algorithm (Positive Case)&quot;, LAPACK Working Note.</pre>&nbsp;<wbr></dd></dl>
+ the dqds Algorithm (Positive Case)&quot;, LAPACK Working Note.</pre>&nbsp;</dd></dl>
  
 
  <b>Parameters:</b>
@@ -49,7 +50,7 @@ dlasq1.f -
  which the calling subroutine could use to finish the
  computation, or even feed back into DLASQ1
  = 3, termination criterion of outer while loop not met 
- (program created more than N unreduced blocks)</pre>&nbsp;<wbr></dd></dl>
+ (program created more than N unreduced blocks)</pre>&nbsp;</dd></dl>
  
 
  <b>Author:</b>

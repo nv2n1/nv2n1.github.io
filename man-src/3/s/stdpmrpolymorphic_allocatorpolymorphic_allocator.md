@@ -4,6 +4,7 @@ name: "stdpmrpolymorphic_allocatorpolymorphic_allocator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpmrpolymorphic_allocatorpolymorphic_allocator/"
+description: "std::pmr::polymorphic_allocator<T>::polymorphic_allocator - std::pmr::polymorphic_allocator<T>::polymorphic_allocator"
 ---
 
 std::pmr::polymorphic_allocator&lt;T&gt;::polymorphic_allocator - std::pmr::polymorphic_allocator&lt;T&gt;::polymorphic_allocator
@@ -39,5 +40,5 @@ Copying a container using a polymorphic_allocator will not call the allocator's 
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Create a new polymorphic_allocator for use by a container's copy constructor 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Create a new polymorphic_allocator for use by a container's copy constructor 
 select_on_container_copy_construction <i>(public member function)</i> 

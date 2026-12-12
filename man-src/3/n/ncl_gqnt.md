@@ -4,6 +4,7 @@ name: "ncl_gqnt"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqnt/"
+description: "GQNT (Inquire normalization transformation) - retrieves the window and viewport associated with a given normalization transformation. Users of NCAR Graphics..."
 ---
 
 GQNT (Inquire normalization transformation) - retrieves the window and viewport associated with a given normalization transformation. Users of NCAR Graphics are encouraged to use the SPPS routines SET and GETSET to handle normalization transformations instead of the GKS entries GSWN, GSVP, GSELNT, and GQNT.

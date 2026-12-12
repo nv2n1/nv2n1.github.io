@@ -16,17 +16,17 @@ description: "gnubiff – a mail notification program supporting GTK+ and GNOME"
 <h2>OPTIONS</h2>
 <p> gnubiff accepts the following command line options:</p>
 <dl>
-<dt><code>-c </code><i>filename,</i><code> &#8211;config </code><i>filename</i></dt>
+<dt><code>-c </code><i>filename,</i><code> --config </code><i>filename</i></dt>
 <dd> Use the specified file as configuration file (default is ~/.gnubiffrc)</dd>
-<dt><code>-n, &#8211;noconfigure</code></dt>
+<dt><code>-n, --noconfigure</code></dt>
 <dd> Skip the configure process</dd>
-<dt><code>&#8211;nogui</code></dt>
+<dt><code>--nogui</code></dt>
 <dd> Start gnubiff without GUI</dd>
-<dt><code>&#8211;systemtray</code></dt>
+<dt><code>--systemtray</code></dt>
 <dd> Start gnubiff in the system tray</dd>
-<dt><code>-?, &#8211;help</code></dt>
+<dt><code>-?, --help</code></dt>
 <dd> Show summary of options</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Print version information</dd></dl>
 <h2>FILES</h2>
 <dl>

@@ -27,7 +27,7 @@ description: "ssbevd.f –"
  digits which subtract like the Cray X-MP, Cray Y-MP, Cray C-90, or
  Cray-2. It could conceivably fail on hexadecimal or decimal machines
  without guard digits, but we know of none.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOBZ</i> </dd>
@@ -111,7 +111,7 @@ description: "ssbevd.f –"
  &gt; 0: if INFO = i, the algorithm failed to converge; i
  off-diagonal elements of an intermediate tridiagonal
  form did not converge to zero.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

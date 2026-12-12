@@ -21,7 +21,7 @@ description: "zpftri.f –"
 <pre> ZPFTRI computes the inverse of a complex Hermitian positive definite
  matrix A using the Cholesky factorization A = U**H*U or A = L*L**H
  computed by ZPFTRF.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>TRANSR</i> </dd>
@@ -56,7 +56,7 @@ description: "zpftri.f –"
  &lt; 0: if INFO = -i, the i-th argument had an illegal value
  &gt; 0: if INFO = i, the (i,i) element of the factor U or L is
  zero, and the inverse could not be computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -146,7 +146,7 @@ description: "zpftri.f –"
  03 13 23 33 11 33 11 21 31 41 51
  -- -- -- -- -- -- -- -- --
  04 14 24 34 44 43 44 22 32 42 52</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 213 of file zpftri.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

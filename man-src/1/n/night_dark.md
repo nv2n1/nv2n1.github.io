@@ -5,6 +5,7 @@ name: "night_dark"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-night_dark/"
+description: "night_dark - subtract dark from image"
 ---
 
 night_dark - subtract dark from image
@@ -12,7 +13,7 @@ night_dark - subtract dark from image
 <h2>SYNOPSIS</h2>
 
  
-&nbsp;<wbr>night_dark&nbsp;<wbr>[result image dark]
+&nbsp;night_dark&nbsp;[result image dark]
 
 <h2>DESCRIPTION</h2>
 

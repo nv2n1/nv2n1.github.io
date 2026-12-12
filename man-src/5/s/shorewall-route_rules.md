@@ -14,10 +14,10 @@ description: "route_rules – Shorewall Routing Rules file"
 <h2>Description</h2>
 <dd>Entries in this file cause traffic to be routed to one of the providers listed in <i>shorewall-providers</i>[1](5). </dd>
 <p> The columns in the file are as follows. </p>
-<p> <code>SOURCE</code> (Optional) &#8211; {<code>&#8211;</code>|<i>interface</i>|<i>address</i>|<i>interface</i>:<i>address</i>}</p>
+<p> <code>SOURCE</code> (Optional) &#8211; {<code>--</code>|<i>interface</i>|<i>address</i>|<i>interface</i>:<i>address</i>}</p>
 <dl>
 <dd>An ip <i>address</i> (network or host) that matches the source IP address in a packet. May also be specified as an <i>interface</i> name optionally followed by &quot;:&quot; and an address. If the device <code>lo</code> is specified, the packet must originate from the firewall itself.</dd></dl>
-<p> <code>DEST</code> (Optional) &#8211; {<code>&#8211;</code>|<i>address</i>}</p>
+<p> <code>DEST</code> (Optional) &#8211; {<code>--</code>|<i>address</i>}</p>
 <dl>
 <dd>An ip address (network or host) that matches the destination IP address in a packet. </dd>
 <p> If you choose to omit either <code>SOURCE</code> or <code>DEST</code>, place &quot;-&quot; in that column. Note that you may not omit both <code>SOURCE</code> and <code>DEST</code>.</dl>

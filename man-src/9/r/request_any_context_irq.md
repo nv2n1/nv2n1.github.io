@@ -4,6 +4,7 @@ name: "request_any_context_irq"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-request_any_context_irq/"
+description: "request_any_context_irq - allocate an interrupt line"
 ---
 
 request_any_context_irq - allocate an interrupt line
@@ -15,7 +16,7 @@ request_any_context_irq - allocate an interrupt line
 <h2>Arguments</h2>
 
 <i>irq</i>
-<dl><dd></dd><dd>Interrupt line to allocate</dd></dl>
+<dl><dd>Interrupt line to allocate</dd></dl>
  
 
  <i>handler</i>

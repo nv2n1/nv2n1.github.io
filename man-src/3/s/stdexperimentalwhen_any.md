@@ -4,6 +4,7 @@ name: "stdexperimentalwhen_any"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalwhen_any/"
+description: "std::experimental::when_any - std::experimental::when_any"
 ---
 
 std::experimental::when_any - std::experimental::when_any

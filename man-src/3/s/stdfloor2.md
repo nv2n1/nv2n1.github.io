@@ -4,6 +4,7 @@ name: "stdfloor2"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfloor2/"
+description: "std::floor2 - std::floor2"
 ---
 
 std::floor2 - std::floor2

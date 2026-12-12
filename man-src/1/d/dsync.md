@@ -10,8 +10,8 @@ description: "dsync – Dovecot's mailbox synchronization utility"
 
 <p> dsync &#8211; Dovecot&#8217;s mailbox synchronization utility</p>
 <h2>SYNOPSIS</h2>
-<p> <code>dsync</code> [<i>options</i>] <code>mirror&nbsp;<wbr></code><i>location2</i><br/>
- <code>dsync</code> [<i>options</i>] <code>backup&nbsp;<wbr></code><i>location2</i></p>
+<p> <code>dsync</code> [<i>options</i>] <code>mirror&nbsp;</code><i>location2</i><br/>
+ <code>dsync</code> [<i>options</i>] <code>backup&nbsp;</code><i>location2</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>dsync</code> is Dovecot&#8217;s mailbox synchronization utility. It can be used for several different use cases: Two-way synchronization of mailboxes in different servers (via <code><a href="/docs/linux/man/1-ssh/">ssh</a></code>(1)), creating backups of mails to a remote server, and convert mailboxes from/to different mailbox formats. </p>
 <p> The syncing is done as perfectly as possible: an IMAP or a POP3 client shouldn&#8217;t be able to notice any differences between the two mailboxes. Two-way syncing means that it&#8217;s safe to do any kind of modifications in both sides, and <code>dsync</code> will merge the changes without losing any changes done on either side. This is possible because <code>dsync</code> can access Dovecot&#8217;s index logs that keep track of changes. It&#8217;s of course possible to have conflicts during merging, these are resolved in a safe way. See the <code>dsync</code> design document for more information. </p>
@@ -22,19 +22,19 @@ description: "dsync – Dovecot's mailbox synchronization utility"
 <h2>OPTIONS</h2>
 <p> <code>dsync</code> recognizes the following command line options:</p>
 <dl>
-<dt><code>-c</code><i>&nbsp;<wbr>config-file</i></dt>
-<dd> read configuration from the given <i>config-file</i>. By default <i>/etc/dovecot/dovecot.conf</i> will be used. <code>-C&nbsp;<wbr></code><i>alt_char</i> Specifies an alternative mailbox name character. If source and destination mailbox formats are different, it&#8217;s possible that on one side there exists a mailbox name that isn&#8217;t valid for the other side. These invalid mailbox names are fixed by replacing such invalid characters with the given <i>alt_char</i>. The default is &#8216;<code>_</code>&#8216;.</dd>
+<dt><code>-c</code><i>&nbsp;config-file</i></dt>
+<dd> read configuration from the given <i>config-file</i>. By default <i>/etc/dovecot/dovecot.conf</i> will be used. <code>-C&nbsp;</code><i>alt_char</i> Specifies an alternative mailbox name character. If source and destination mailbox formats are different, it&#8217;s possible that on one side there exists a mailbox name that isn&#8217;t valid for the other side. These invalid mailbox names are fixed by replacing such invalid characters with the given <i>alt_char</i>. The default is &#8216;<code>_</code>&#8216;.</dd>
 <dt><code>-D</code></dt>
 <dd> Activates debug messages and makes <code>dsync</code> more verbose.</dd>
 <dt><code>-f</code></dt>
 <dd> Makes <code>dsync</code> run in &quot;full sync&quot; mode rather than &quot;fast sync&quot; mode. In fast sync mode <code>dsync</code> might skip syncing a mailbox, if both locations had modified it equally many times (i.e. highest-modseqs were equal), but with different changes.</dd>
-<dt><code>-m&nbsp;<wbr></code><i>mailbox</i></dt>
+<dt><code>-m&nbsp;</code><i>mailbox</i></dt>
 <dd> Specifies the <i>mailbox</i> that should be synchronized or from which mails should be converted. The default is to synchronize all respectively convert from all mailboxes.</dd>
-<dt><code>-o&nbsp;<wbr></code><i>setting</i><code>=</code><i>value</i></dt>
+<dt><code>-o&nbsp;</code><i>setting</i><code>=</code><i>value</i></dt>
 <dd> Overrides the configuration <i>setting</i> from <i>/etc/dovecot/dovecot.conf</i> and from the userdb with the given <i>value</i>. In order to override multiple settings, the <code>-o</code> option may be specified multiple times.</dd>
 <dt><code>-R</code></dt>
 <dd> Reverse backup direction, so mails in <i>location2</i> are backed up to default mail location.</dd>
-<dt><code>-u&nbsp;<wbr></code><i>user</i></dt>
+<dt><code>-u&nbsp;</code><i>user</i></dt>
 <dd> Specifies that the userdb lookup for the given <i>user</i> should be done and used to set up the environment (uid, gid, home, etc.). By default the system user&#8217;s current environment will be used.</dd>
 <dt><code>-v</code></dt>
 <dd> Makes <code>dsync</code> more verbose.</dd></dl>
@@ -68,16 +68,14 @@ ssh mailuser [at] host dsync -u user
 <h3>MIRRORING</h3>
 <p> Mirror mailboxes to a remote server. Any errors are written to stderr. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>dsync -u username mirror username [at] example.com</code>
 </pre>
 </dd></dl>
 <p> If you need more complex parameters to ssh, you can use e.g.: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>dsync -u username mirror ssh -i id_dsa.dovecot mailuser [at] example.com dsync -u username</code>
 </pre>
@@ -85,8 +83,7 @@ ssh mailuser [at] host dsync -u user
 <h3>CONVERTING</h3>
 <p> Assuming that the <i>mail_location</i> setting in <i>/etc/dovecot/conf.d/10-mail.conf</i> is set to: <code>mail_location = mdbox:~/mdbox</code>, a logged in system user may convert her/his mails from its Maildir in her/his home directory to the mdbox mailbox format. The user has to execute the command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>dsync mirror maildir:~/Maildir</code>
 </pre>

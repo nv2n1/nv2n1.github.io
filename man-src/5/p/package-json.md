@@ -15,7 +15,7 @@ description: "The most important things in your package.json are the name and ve
 <p>The name is what your thing is called. </p>
 <p>Some rules: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> The name must be less than or equal to 214 characters. This includes the scope for scoped packages. </p>
@@ -32,7 +32,7 @@ description: "The most important things in your package.json are the name and ve
 </dl>
 <p>Some tips: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Don&#8217;t use the same name as a core Node module. </p>
@@ -175,7 +175,7 @@ description: "The most important things in your package.json are the name and ve
 <p>Files included with the &quot;package.json#files&quot; field <i>cannot</i> be excluded through <code>.npmignore</code> or <code>.gitignore</code>. </p>
 <p>Certain files are always included, regardless of settings: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <code>package.json</code> </p>
@@ -199,7 +199,7 @@ description: "The most important things in your package.json are the name and ve
 <p> <code>README</code>, <code>CHANGES</code>, <code>LICENSE</code> &amp; <code>NOTICE</code> can have any case and extension. </p>
 <p>Conversely, some files are always ignored: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <code>.git</code> </p>
@@ -378,7 +378,7 @@ description: "The most important things in your package.json are the name and ve
 <p> <code>Please do not put test harnesses or transpilers in your dependencies</code> object. See <code>devDependencies</code>, below. </p>
 <p>See npm help semver for more details about specifying version ranges. </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <code>version</code> Must match <code>version</code> exactly </p>
@@ -637,7 +637,7 @@ if (foo) {
 <h3>DEFAULT VALUES</h3>
 <p>npm will default some values based on package contents. </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <code>&quot;scripts&quot;: {&quot;start&quot;: &quot;node server.js&quot;}</code> If there is a <code>server.js</code> file in the root of your package, then npm will default the <code>start</code> command to <code>node server.js</code>. </p>
@@ -651,7 +651,7 @@ if (foo) {
 </dl>
 <h3>SEE ALSO</h3>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> npm help semver </p>

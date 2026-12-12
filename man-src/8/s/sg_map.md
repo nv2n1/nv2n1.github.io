@@ -44,29 +44,29 @@ description: "sg_map – displays mapping between Linux sg and other SCSI device
 <p> In the Linux kernel 2.6 series, this utility uses sysfs to find which sg device nodes are active and only checks those. Hence there can be large &quot;holes&quot; in the numbering of sg device nodes (e.g. after an adapter has been removed) and still all active sg device nodes will be listed. This utility assumes that sg device nodes are named using the normal conventions and searches from /dev/sg0 to /dev/sg4095 inclusive.</p>
 <h2>Examples</h2>
 <p>My system has a SCSI disk, a cd writer and a dvd player: </p>
-<p>$&nbsp;<wbr>sg_map </p>
-<p>#&nbsp;<wbr>Note: the devfs pseudo file system is present </p>
-<p>/dev/sg0&nbsp;<wbr>&nbsp;<wbr>/dev/sda </p>
-<p>/dev/sg1&nbsp;<wbr>&nbsp;<wbr>/dev/sr0 </p>
-<p>/dev/sg2&nbsp;<wbr>&nbsp;<wbr>/dev/sr1 </p>
+<p>$&nbsp;sg_map </p>
+<p>#&nbsp;Note: the devfs pseudo file system is present </p>
+<p>/dev/sg0&nbsp;&nbsp;/dev/sda </p>
+<p>/dev/sg1&nbsp;&nbsp;/dev/sr0 </p>
+<p>/dev/sg2&nbsp;&nbsp;/dev/sr1 </p>
 <p> In order to find which sg device name corresponds to the disk: </p>
-<p>$&nbsp;<wbr>sg_map -sd </p>
-<p>#&nbsp;<wbr>Note: the devfs pseudo file system is present </p>
-<p>/dev/sg0&nbsp;<wbr>&nbsp;<wbr>/dev/sda </p>
+<p>$&nbsp;sg_map -sd </p>
+<p>#&nbsp;Note: the devfs pseudo file system is present </p>
+<p>/dev/sg0&nbsp;&nbsp;/dev/sda </p>
 <p>/dev/sg1 </p>
 <p>/dev/sg2 </p>
 <p> The &quot;-x&quot; option gives the following output: </p>
 <p>sg_map -x </p>
-<p>#&nbsp;<wbr>Note: the devfs pseudo file system is present </p>
-<p>/dev/sg0&nbsp;<wbr>&nbsp;<wbr>1 0 1 0&nbsp;<wbr>&nbsp;<wbr>0&nbsp;<wbr>&nbsp;<wbr>/dev/sda </p>
-<p>/dev/sg1&nbsp;<wbr>&nbsp;<wbr>2 0 4 0&nbsp;<wbr>&nbsp;<wbr>5&nbsp;<wbr>&nbsp;<wbr>/dev/sr0 </p>
-<p>/dev/sg2&nbsp;<wbr>&nbsp;<wbr>2 0 6 0&nbsp;<wbr>&nbsp;<wbr>5&nbsp;<wbr>&nbsp;<wbr>/dev/sr1 </p>
+<p>#&nbsp;Note: the devfs pseudo file system is present </p>
+<p>/dev/sg0&nbsp;&nbsp;1 0 1 0&nbsp;&nbsp;0&nbsp;&nbsp;/dev/sda </p>
+<p>/dev/sg1&nbsp;&nbsp;2 0 4 0&nbsp;&nbsp;5&nbsp;&nbsp;/dev/sr0 </p>
+<p>/dev/sg2&nbsp;&nbsp;2 0 6 0&nbsp;&nbsp;5&nbsp;&nbsp;/dev/sr1 </p>
 <p> When a SCSI scanner is added the output becomes: </p>
-<p>$&nbsp;<wbr>sg_map </p>
-<p>#&nbsp;<wbr>Note: the devfs pseudo file system is present </p>
-<p>/dev/sg0&nbsp;<wbr>&nbsp;<wbr>/dev/sda </p>
-<p>/dev/sg1&nbsp;<wbr>&nbsp;<wbr>/dev/sr0 </p>
-<p>/dev/sg2&nbsp;<wbr>&nbsp;<wbr>/dev/sr1 </p>
+<p>$&nbsp;sg_map </p>
+<p>#&nbsp;Note: the devfs pseudo file system is present </p>
+<p>/dev/sg0&nbsp;&nbsp;/dev/sda </p>
+<p>/dev/sg1&nbsp;&nbsp;/dev/sr0 </p>
+<p>/dev/sg2&nbsp;&nbsp;/dev/sr1 </p>
 <p>/dev/sg3 </p>
 <p> By process of elimination /dev/sg3 must be the scanner.</p>
 <h2>Exit Status</h2>

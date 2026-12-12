@@ -22,7 +22,7 @@ description: "apcupsd – a daemon for controlling most APC UPSes"
 <dd>Set debugging output level where level is a number greater than zero.</dd>
 <dt><code>-f </code><i>file &#8211;</i><code>-config-file </code><i>file</i></dt>
 <dd>Load the specified configuration file. The default configuration file is /etc/apcupsd/apcupsd.conf It must be changed when running more than one copy of on the same computer to control multiple UPSes.</dd>
-<dt><code>-k | &#8211;killpower | -hibernate</code></dt>
+<dt><code>-k | --killpower | -hibernate</code></dt>
 <dd>Power down the UPS in hibernate mode after a 10 second delay. This option is normally only used by itself to power down the UPS after a system shutdown has almost completed. In hibernate mode, the UPS will again supply power to the system when the utility power returns.</dd>
 <dt><code>-o | -power-off</code></dt>
 <dd>Power down UPS completely. The UPS will not supply power to the system when the utility power returns.</dd>

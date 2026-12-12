@@ -4,6 +4,7 @@ name: "xpp_sync"
 section: "8"
 letter: "x"
 url: "/docs/linux/man/8-xpp_sync/"
+description: "xpp_sync - Handle sync selection of Xorcom Astribanks."
 ---
 
 xpp_sync - Handle sync selection of Xorcom Astribanks.

@@ -15,8 +15,7 @@ description: "voms-proxy-info – prints informations about a proxy with VOMS ex
 <p> The voms-proxy-info command prints information about a proxy, including information about the VOMS extension. </p>
 <p> The default location of the proxy is </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  /tmp/x509up_u&lt;user_id&gt;
 </pre>
@@ -24,234 +23,205 @@ description: "voms-proxy-info – prints informations about a proxy with VOMS ex
 <p> where user_id is the effective user id of the user running the command. A non-standard location for the proxy can be specified using the <code>-file</code> option.</p>
 <h2>OPTIONS</h2>
 <p> Options may be specified indifferently with either a &quot;-&quot; or &quot;&#8211;&quot; prefix. </p>
-<p> <code>&#8211;acexists &lt;voname&gt;</code> </p>
+<p> <code>--acexists &lt;voname&gt;</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Returns 0 if AC exists corresponding to voname, 1 otherwise
 </pre>
 </dd></dl>
-<p> <code>&#8211;acissuer</code> </p>
+<p> <code>--acissuer</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Prints the DN of AC issuer (certificate signer)
 </pre>
 </dd></dl>
-<p> <code>&#8211;acsubject</code> </p>
+<p> <code>--acsubject</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Prints the distinguished name (DN) of AC subject
 </pre>
 </dd></dl>
-<p> <code>&#8211;actimeleft</code> </p>
+<p> <code>--actimeleft</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Prints time (in seconds) until AC expires
 </pre>
 </dd></dl>
-<p> <code>&#8211;all</code> </p>
+<p> <code>--all</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 All proxy options in a human readable format
 </pre>
 </dd></dl>
-<p> <code>-b,&#8211;bits &lt;B&gt;</code> </p>
+<p> <code>-b,--bits &lt;B&gt;</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 [option to -exists] strength requirement for proxy to be valid
 </pre>
 </dd></dl>
-<p> <code>&#8211;chain</code> </p>
+<p> <code>--chain</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Prints information about the whole proxy certificate chain (CA excluded)
 </pre>
 </dd></dl>
-<p> <code>&#8211;conf &lt;file&gt;</code> </p>
+<p> <code>--conf &lt;file&gt;</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Read options from &lt;file&gt;
 </pre>
 </dd></dl>
-<p> <code>&#8211;debug</code> </p>
+<p> <code>--debug</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Enables extra debug output
 </pre>
 </dd></dl>
-<p> <code>-e,&#8211;exists</code> </p>
+<p> <code>-e,--exists</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Returns 0 if valid proxy exists, 1 otherwise
 </pre>
 </dd></dl>
-<p> <code>&#8211;file &lt;proxyfile&gt;</code> </p>
+<p> <code>--file &lt;proxyfile&gt;</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Reads information from file &lt;proxyfile&gt;
 </pre>
 </dd></dl>
-<p> <code>&#8211;fqan</code> </p>
+<p> <code>--fqan</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Prints VOMS fully qualified attribute names (FQANs)
 </pre>
 </dd></dl>
-<p> <code>&#8211;help</code> </p>
+<p> <code>--help</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Displays helps and exits
 </pre>
 </dd></dl>
-<p> <code>&#8211;hours &lt;H&gt;</code> </p>
+<p> <code>--hours &lt;H&gt;</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 [option to -exists] time requirement for proxy to be valid (deprecated, use -valid instead)
 </pre>
 </dd></dl>
-<p> <code>&#8211;identity</code> </p>
+<p> <code>--identity</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Prints the DN of the identity represented by the proxy
 </pre>
 </dd></dl>
-<p> <code>&#8211;issuer</code> </p>
+<p> <code>--issuer</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Prints the proxy issuer DN
 </pre>
 </dd></dl>
-<p> <code>-k,&#8211;keyusage</code> </p>
+<p> <code>-k,--keyusage</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Prints content of the KeyUsage extension
 </pre>
 </dd></dl>
-<p> <code>-p,&#8211;path</code> </p>
+<p> <code>-p,--path</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Prints the proxy file pathname
 </pre>
 </dd></dl>
-<p> <code>&#8211;serial</code> </p>
+<p> <code>--serial</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Prints the AC serial number
 </pre>
 </dd></dl>
-<p> <code>&#8211;strength</code> </p>
+<p> <code>--strength</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Prints the proxy key size (in bits)
 </pre>
 </dd></dl>
-<p> <code>&#8211;subject</code> </p>
+<p> <code>--subject</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Prints the proxy subject Distinguished name (DN)
 </pre>
 </dd></dl>
-<p> <code>&#8211;text</code> </p>
+<p> <code>--text</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Prints all information regarding the certificate
 </pre>
 </dd></dl>
-<p> <code>&#8211;timeleft</code> </p>
+<p> <code>--timeleft</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Prints time (in seconds) until proxy expires
 </pre>
 </dd></dl>
-<p> <code>&#8211;type</code> </p>
+<p> <code>--type</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Prints the proxy type (full or limited)
 </pre>
 </dd></dl>
-<p> <code>&#8211;uri</code> </p>
+<p> <code>--uri</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Prints the URI of the VOMS server that issued the attributes
 </pre>
 </dd></dl>
-<p> <code>&#8211;usage</code> </p>
+<p> <code>--usage</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Displays helps and exits
 </pre>
 </dd></dl>
-<p> <code>&#8211;valid &lt;H:M&gt;</code> </p>
+<p> <code>--valid &lt;H:M&gt;</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 [option to -exists] time requirement for proxy to be valid
 </pre>
 </dd></dl>
-<p> <code>&#8211;version</code> </p>
+<p> <code>--version</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Displays version
 </pre>
 </dd></dl>
-<p> <code>&#8211;vo</code> </p>
+<p> <code>--vo</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Prints the vo name
 </pre>
@@ -268,8 +238,7 @@ Prints the vo name
 <p> Copyright 2012 Istituto Nazionale di Fisica Nucleare </p>
 <p> Licensed under the Apache License, Version 2.0 (the &quot;License&quot;); you may not use this file except in compliance with the License. You may obtain a copy of the License at </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <a rel="nofollow" href="http://www.apache.org/licenses/LICENSE-2.0">http://www.apache.org/licenses/LICENSE-2.0</a>
 </pre>

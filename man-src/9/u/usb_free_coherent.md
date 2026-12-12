@@ -13,8 +13,7 @@ description: "usb_free_coherent – free memory allocated with usb_alloc_coheren
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device the buffer was used with</dd></dl>
+<dd>device the buffer was used with</dd></dl>
 <p> <i>size</i></p>
 <dl>
 <dd>requested buffer size</dd></dl>

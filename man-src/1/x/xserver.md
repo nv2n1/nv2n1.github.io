@@ -160,8 +160,7 @@ description: "Xserver – X Window System display server"
 <dt><code>-render</code></dt>
 <dd><code>default</code>|<code>mono</code>|<code>gray</code>|<code>color</code> sets the color allocation policy that will be used by the render extension.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>default</i></dt>
 <dd>selects the default policy defined for the display depth of the X server.</dd>
 <dt><i>mono</i></dt>

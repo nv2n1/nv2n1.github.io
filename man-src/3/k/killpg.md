@@ -16,8 +16,8 @@ description: "killpg – send signal to a process group"
 <dl>
 <dt><code>killpg</code>():</dt>
 <dd> _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Since glibc 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Since glibc 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>killpg</code>() sends the signal <i>sig</i> to the process group <i>pgrp</i>. See <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7) for a list of signals. </p>
 <p> If <i>pgrp</i> is 0, <code>killpg</code>() sends the signal to the calling process&#8217;s process group. (POSIX says: if <i>pgrp</i> is less than or equal to 1, the behavior is undefined.) </p>

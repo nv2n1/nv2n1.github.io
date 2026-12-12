@@ -21,8 +21,7 @@ description: "ip-addrlabel – protocol address label management"
 <p>add an address label entry to the kernel.</p>
 <dl>
 <dt><code>prefix</code><i> PREFIX</i></dt>
-<dd>
-</dd><dt><code>dev</code><i> DEV</i></dt>
+<dt><code>dev</code><i> DEV</i></dt>
 <dd>the outgoing interface.</dd>
 <dt><code>label</code><i> NUMBER</i></dt>
 <dd>the label for the prefix. 0xffffffff is reserved.</dd></dl>

@@ -43,9 +43,9 @@ The memory models for the read-modify-write and load operations are success and 
 <p>expected &#8211; reference to the value expected to be found in the atomic object<br/>
 desired &#8211; the value to store in the atomic object if it is as expected<br/>
 success &#8211; the memory synchronization ordering for the read-modify-write operation if the comparison succeeds. All values are permitted.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the memory synchronization ordering for the load operation if the comparison fails. Cannot be std::memory_order_release or std::memory_order_acq_rel<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the memory synchronization ordering for the load operation if the comparison fails. Cannot be std::memory_order_release or std::memory_order_acq_rel<br/>
 failure &#8211; and cannot specify stronger ordering than success<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(until C++17)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(until C++17)</i><br/>
 order &#8211; the memory synchronization ordering for both operations</p>
 <h2>Return value</h2>
 <p>true if the underlying atomic value was successfully changed, false otherwise. </p>
@@ -138,15 +138,15 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;ai= 3 tst_val= 4 new_val= 5 exchanged= false<br/>
-&nbsp;<wbr>&nbsp;ai= 3 tst_val= 3 new_val= 5 exchanged= false<br/>
-&nbsp;<wbr>&nbsp;ai= 5 tst_val= 3 new_val= 5 exchanged= true</p>
+<p>&nbsp;&nbsp;ai= 3 tst_val= 4 new_val= 5 exchanged= false<br/>
+&nbsp;&nbsp;ai= 3 tst_val= 3 new_val= 5 exchanged= false<br/>
+&nbsp;&nbsp;ai= 5 tst_val= 3 new_val= 5 exchanged= true</p>
 <h2>See also</h2>
 <p>atomic_compare_exchange_weak<br/>
 atomic_compare_exchange_weak_explicit<br/>
 atomic_compare_exchange_strong<br/>
 atomic_compare_exchange_strong_explicit atomically compares the value of the atomic object with non-atomic argument and performs atomic exchange if equal or atomic load if not<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>

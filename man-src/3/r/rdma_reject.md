@@ -4,6 +4,7 @@ name: "rdma_reject"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_reject/"
+description: "rdma_reject - Called to reject a connection request."
 ---
 
 rdma_reject - Called to reject a connection request.

@@ -13,8 +13,7 @@ description: "cmf_readall – read the current channel measurement block"
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>the channel to be read</dd></dl>
+<dd>the channel to be read</dd></dl>
 <p> <i>data</i></p>
 <dl>
 <dd>a pointer to a data block that will be filled</dd></dl>

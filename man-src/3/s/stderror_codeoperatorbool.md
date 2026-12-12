@@ -4,6 +4,7 @@ name: "stderror_codeoperatorbool"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stderror_codeoperatorbool/"
+description: "std::error_code::operatorbool - std::error_code::operatorbool"
 ---
 
 std::error_code::operatorbool - std::error_code::operatorbool

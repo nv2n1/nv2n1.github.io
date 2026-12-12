@@ -17,65 +17,65 @@ description: "smp_phy_control – invoke PHY CONTROL SMP function"
 <h2>Options</h2>
 <p>Mandatory arguments to long options are mandatory for short options as well.</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;attached</code>=<i>ADN</i></dt>
+<dt><code>-a</code>, <code>--attached</code>=<i>ADN</i></dt>
 <dd>specifies the attached device name (<i>ADN</i>). The default value is 0 . The <i>ADN</i> is in decimal but is likely to be a SAS address which is typically shown in hexadecimal. To specify a number in hexadecimal either prefix it with &#8216;0x&#8217; or put a trailing &#8216;h&#8217; on it. This option is ignored by the expander unless the &#8216;&#8211;op=sadn&#8217; option is also given.</dd>
-<dt><code>-E</code>, <code>&#8211;expected</code>=<i>EX</i></dt>
+<dt><code>-E</code>, <code>--expected</code>=<i>EX</i></dt>
 <dd>set the &#8216;expected expander change count&#8217; field in the SMP request. The value <i>EX</i> is from 0 to 65535 inclusive with 0 being the default value. When <i>EX</i> is greater than zero then if the value doesn&#8217;t match the expander change count of the SMP target (i.e. the expander) when the request arrives then the target ignores the request and sets a function result of &quot;invalid expander change count&quot; in the response.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>output the usage message then exit.</dd>
-<dt><code>-H</code>, <code>&#8211;hex</code></dt>
+<dt><code>-H</code>, <code>--hex</code></dt>
 <dd>output the response (less the CRC field) in hexadecimal.</dd>
-<dt><code>-I</code>, <code>&#8211;interface</code>=<i>PARAMS</i></dt>
+<dt><code>-I</code>, <code>--interface</code>=<i>PARAMS</i></dt>
 <dd>interface specific parameters. In this case &quot;interface&quot; refers to the path through the operating system to the SMP initiator. See the smp_utils man page for more information.</dd>
-<dt><code>-M</code>, <code>&#8211;max</code>=<i>MA</i></dt>
+<dt><code>-M</code>, <code>--max</code>=<i>MA</i></dt>
 <dd>permits the programmed maximum physical link rate to be changed on the gven phy. Permitted values are: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>0</code>&nbsp;<wbr>&nbsp;<wbr>: no change </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>8</code>&nbsp;<wbr>&nbsp;<wbr>: 1.5 Gbps </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>9</code>&nbsp;<wbr>&nbsp;<wbr>: 3 Gbps </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>10</code>&nbsp;<wbr>: 6 Gbps </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>11</code>&nbsp;<wbr>: 12 Gbps<br/>
+<p>&nbsp;&nbsp;<code>0</code>&nbsp;&nbsp;: no change </p>
+<p>&nbsp;&nbsp;<code>8</code>&nbsp;&nbsp;: 1.5 Gbps </p>
+<p>&nbsp;&nbsp;<code>9</code>&nbsp;&nbsp;: 3 Gbps </p>
+<p>&nbsp;&nbsp;<code>10</code>&nbsp;: 6 Gbps </p>
+<p>&nbsp;&nbsp;<code>11</code>&nbsp;: 12 Gbps<br/>
  Default value is 0.</p>
-<dt><code>-m</code>, <code>&#8211;min</code>=<i>MI</i></dt>
+<dt><code>-m</code>, <code>--min</code>=<i>MI</i></dt>
 <dd>permits the programmed minimum physical link rate to be changed on the given phy. Permitted values are: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>0</code>&nbsp;<wbr>&nbsp;<wbr>: no change </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>8</code>&nbsp;<wbr>&nbsp;<wbr>: 1.5 Gbps </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>9</code>&nbsp;<wbr>&nbsp;<wbr>: 3 Gbps </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>10</code>&nbsp;<wbr>: 6 Gbps </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>11</code>&nbsp;<wbr>: 12 Gbps<br/>
+<p>&nbsp;&nbsp;<code>0</code>&nbsp;&nbsp;: no change </p>
+<p>&nbsp;&nbsp;<code>8</code>&nbsp;&nbsp;: 1.5 Gbps </p>
+<p>&nbsp;&nbsp;<code>9</code>&nbsp;&nbsp;: 3 Gbps </p>
+<p>&nbsp;&nbsp;<code>10</code>&nbsp;: 6 Gbps </p>
+<p>&nbsp;&nbsp;<code>11</code>&nbsp;: 12 Gbps<br/>
  Default value is 0.</p>
-<dt><code>-o</code>, <code>&#8211;op</code>=<i>OP</i></dt>
+<dt><code>-o</code>, <code>--op</code>=<i>OP</i></dt>
 <dd>specifies the operation to be performed on the given phy. The <i>OP</i> argument can be either numeric or a string. If a number is given, it is put into the &#8216;phy operation&#8217; field of the request. Allowable strings are abbreviations of which only the first two characters need to match. Each line in the following list contains a numeric value, a string and then a brief explanation: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>0</code>&nbsp;<wbr>:&nbsp;<wbr><code>nop</code>&nbsp;<wbr>&nbsp;<wbr>: no operation </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>1</code>&nbsp;<wbr>:&nbsp;<wbr><code>lr</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: link reset </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>2</code>&nbsp;<wbr>:&nbsp;<wbr><code>hr</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: hard reset </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>3</code>&nbsp;<wbr>:&nbsp;<wbr><code>dis</code>&nbsp;<wbr>&nbsp;<wbr>: disable phy </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>5</code>&nbsp;<wbr>:&nbsp;<wbr><code>cel</code>&nbsp;<wbr>&nbsp;<wbr>: clear error log </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>6</code>&nbsp;<wbr>:&nbsp;<wbr><code>ca</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: clear affiliation </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>7</code>&nbsp;<wbr>:&nbsp;<wbr><code>tspss</code>: transmit SATA port selection signal </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>8</code>&nbsp;<wbr>:&nbsp;<wbr><code>citnl</code>: clear STP I_T nexus loss&nbsp;<wbr>(bit) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>9</code>&nbsp;<wbr>:&nbsp;<wbr><code>sadn</code>&nbsp;<wbr>: set attached device name<br/>
+<p>&nbsp;&nbsp;<code>0</code>&nbsp;:&nbsp;<code>nop</code>&nbsp;&nbsp;: no operation </p>
+<p>&nbsp;&nbsp;<code>1</code>&nbsp;:&nbsp;<code>lr</code>&nbsp;&nbsp;&nbsp;: link reset </p>
+<p>&nbsp;&nbsp;<code>2</code>&nbsp;:&nbsp;<code>hr</code>&nbsp;&nbsp;&nbsp;: hard reset </p>
+<p>&nbsp;&nbsp;<code>3</code>&nbsp;:&nbsp;<code>dis</code>&nbsp;&nbsp;: disable phy </p>
+<p>&nbsp;&nbsp;<code>5</code>&nbsp;:&nbsp;<code>cel</code>&nbsp;&nbsp;: clear error log </p>
+<p>&nbsp;&nbsp;<code>6</code>&nbsp;:&nbsp;<code>ca</code>&nbsp;&nbsp;&nbsp;: clear affiliation </p>
+<p>&nbsp;&nbsp;<code>7</code>&nbsp;:&nbsp;<code>tspss</code>: transmit SATA port selection signal </p>
+<p>&nbsp;&nbsp;<code>8</code>&nbsp;:&nbsp;<code>citnl</code>: clear STP I_T nexus loss&nbsp;(bit) </p>
+<p>&nbsp;&nbsp;<code>9</code>&nbsp;:&nbsp;<code>sadn</code>&nbsp;: set attached device name<br/>
  The default value is 0 (no operation).</p>
-<dt><code>-p</code>, <code>&#8211;phy</code>=<i>ID</i></dt>
+<dt><code>-p</code>, <code>--phy</code>=<i>ID</i></dt>
 <dd>phy identifier. <i>ID</i> is a value between 0 and 254. Default is 0.</dd>
-<dt><code>-P</code>, <code>&#8211;pptv</code>=<i>TI</i></dt>
+<dt><code>-P</code>, <code>--pptv</code>=<i>TI</i></dt>
 <dd>partial pathway timeout value. The units are microseconds and the permitted values are between 0 and 15 inclusive. 7 microseconds is recommended by sas2r07.</dd>
-<dt><code>-D</code>, <code>&#8211;pwrdis</code>=<i>PDC</i></dt>
+<dt><code>-D</code>, <code>--pwrdis</code>=<i>PDC</i></dt>
 <dd>where <i>PDC</i> is the power disable control value. The default value is 0 which means no change. The value of 1 is reserved; 2, if supported, instructs the management device server to negate the POWER DISABLE signal; while 3, if supported, instructs it to assert that signal. This applies to the phy given by <i>ID</i> (which defaults to 0).</dd>
-<dt><code>-r</code>, <code>&#8211;raw</code></dt>
+<dt><code>-r</code>, <code>--raw</code></dt>
 <dd>send the response (less the CRC field) to stdout in binary. All error messages are sent to stderr.</dd>
-<dt><code>-s</code>, <code>&#8211;sa</code>=<i>SAS_ADDR</i></dt>
+<dt><code>-s</code>, <code>--sa</code>=<i>SAS_ADDR</i></dt>
 <dd>specifies the SAS address of the SMP target device. Typically this is an expander. This option may not be needed if the <i>SMP_DEVICE</i> has the target&#8217;s SAS address within it. The <i>SAS_ADDR</i> is in decimal but most SAS addresses are shown in hexadecimal. To give a number in hexadecimal either prefix it with &#8216;0x&#8217; or put a trailing &#8216;h&#8217; on it.</dd>
-<dt><code>-q</code>, <code>&#8211;sas_pa</code>=<i>CO</i></dt>
+<dt><code>-q</code>, <code>--sas_pa</code>=<i>CO</i></dt>
 <dd>set the Enable SAS Partial field to <i>CO</i> which is two bits wide. The defined values for <i>CO</i> are 0 for no change; 1 for manage partial phy power conditions; 2 for disable partial phy power conditions.</dd>
-<dt><code>-l</code>, <code>&#8211;sas_sl</code>=<i>CO</i></dt>
+<dt><code>-l</code>, <code>--sas_sl</code>=<i>CO</i></dt>
 <dd>set the Enable SAS Slumber field to <i>CO</i> which is two bits wide. The defined values for <i>CO</i> are 0 for no change; 1 for manage slumber phy power conditions; 2 for disable slumber phy power conditions.</dd>
-<dt><code>-Q</code>, <code>&#8211;sata_pa</code>=<i>CO</i></dt>
+<dt><code>-Q</code>, <code>--sata_pa</code>=<i>CO</i></dt>
 <dd>set the Enable SATA Partial field to <i>CO</i> which is two bits wide. The defined values for <i>CO</i> are 0 for no change; 1 for manage partial phy power conditions; 2 for disable partial phy power conditions.</dd>
-<dt><code>-L</code>, <code>&#8211;sata_sl</code>=<i>CO</i></dt>
+<dt><code>-L</code>, <code>--sata_sl</code>=<i>CO</i></dt>
 <dd>set the Enable SATA Slumber field to <i>CO</i> which is two bits wide. The defined values for <i>CO</i> are 0 for no change; 1 for manage slumber phy power conditions; 2 for disable slumber phy power conditions.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase the verbosity of the output. Can be used multiple times</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print the version string and then exit.</dd></dl>
 <h2>Notes</h2>
 <p>Once an expander phy has been disabled with <i>&#8211;op=dis</i> then it can be later re-enabled with a link reset or hard reset (e.g. <i>&#8211;op=lr</i>).</p>

@@ -36,8 +36,7 @@ description: "lintian-lab-tool – perform common operations on/involving labora
 <dd> A process updated the laboratory but was killed / crashed before it properly close the laboratory.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that Lintian tools will fix these issues automatically as the tools happen to run into the issues.</dd></dl>
 </dl>
 <h2>CAVEAT</h2>

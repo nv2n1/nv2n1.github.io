@@ -11,8 +11,7 @@ description: "npm-start – Start a package"
 <p> <code>npm-start</code> &#8211; Start a package </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm start [-- &lt;args&gt;]
 </pre>

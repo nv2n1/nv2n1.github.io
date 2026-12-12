@@ -14,12 +14,10 @@ description: "vpRenderRawVolume, vpRenderClassifiedVolume – render a volume"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpRenderRawVolume(</code><i>vpc</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i>  vpResult</dd>
+<dd>vpContext *<i>vpc;</i>  vpResult</dd>
 <dl>
 <dt> <code>vpRenderClassifiedVolume(</code><i>vpc</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd></dl>
+<dd>vpContext *<i>vpc;</i></dd></dl>
 <h2>Arguments</h2>
 <dl>
 <dt><i>vpc</i></dt>

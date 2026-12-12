@@ -11,8 +11,7 @@ description: "config – The SELinux sub-system configuration file."
 <h2>Description</h2>
 <p>The SELinux <i>config</i> file controls the state of SELinux regarding:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>The policy enforcement status &#8211; <i>enforcing</i>, <i>permissive</i> or <i>disabled</i>.</dd>
 <dt>2.</dt>
@@ -38,8 +37,7 @@ description: "config – The SELinux sub-system configuration file."
 <dl>
 <dd>This entry can contain one of three values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>enforcing</i></dt>
 <dd>SELinux security policy is enforced.</dd>
 <dt><i>permissive</i></dt>

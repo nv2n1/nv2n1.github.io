@@ -4,6 +4,7 @@ name: "stdnested_exceptionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdnested_exceptionoperator/"
+description: "std::nested_exception::operator= - std::nested_exception::operator="
 ---
 
 std::nested_exception::operator= - std::nested_exception::operator=

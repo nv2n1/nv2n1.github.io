@@ -96,8 +96,8 @@ sockfd = socket(int socket_family, int socket_type, int protocol);</code></pre>
 <dd>Attach a classic BPF (<code>SO_ATTACH_FILTER</code>) or an extended BPF (<code>SO_ATTACH_BPF</code>) program to the socket for use as a filter of incoming packets. A packet will be dropped if the filter program returns zero. If the filter program returns a nonzero value which is less than the packet&#8217;s data length, the packet will be truncated to the length returned. If the value returned by the filter is greater than or equal to the packet&#8217;s data length, the packet is allowed to proceed unmodified.</dd>
 <dd>The argument for <code>SO_ATTACH_FILTER</code> is a <i>sock_fprog</i> structure, defined in <i>&lt;linux/filter.h&gt;</i>:</dd>
 <dd>struct sock_fprog {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned short&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;len;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sock_filter&nbsp;*filter; };</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned short&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;len;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;struct sock_filter&nbsp;*filter; };</dd>
 <dd>The argument for <code>SO_ATTACH_BPF</code> is a file descriptor returned by the <code><a href="/docs/linux/man/2-bpf/">bpf</a></code>(2) system call and must refer to a program of type <code>BPF_PROG_TYPE_SOCKET_FILTER</code>.</dd>
 <dd>These options may be set multiple times for a given socket, each time replacing the previous filter program. The classic and extended versions may be called on the same socket, but the previous filter will always be replaced such that a socket never has more than one filter defined.</dd>
 <dd>Both classic and extended BPF are explained in the kernel source file <i>Documentation/networking/filter.txt</i></dd>
@@ -128,7 +128,7 @@ sockfd = socket(int socket_family, int socket_type, int protocol);</code></pre>
 <dt><code>SO_INCOMING_CPU</code> (gettable since Linux 3.19, settable since Linux 4.4)</dt>
 <dd>Sets or gets the CPU affinity of a socket. Expects an integer flag.</dd>
 <dd>int cpu = 1; setsockopt(fd, SOL_SOCKET, SO_INCOMING_CPU, &amp;cpu,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sizeof(cpu));</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sizeof(cpu));</dd>
 <dd>Because all of the packets for a single stream (i.e., all packets for the same 4-tuple) arrive on the single RX queue that is associated with a particular CPU, the typical use case is to employ one listening process per RX queue, with the incoming flow being handled by a listener on the same CPU that is handling the RX queue. This provides optimal NUMA behavior and keeps CPU caches hot.</dd>
 <dt><code>SO_INCOMING_NAPI_ID</code> (gettable since Linux 4.12)</dt>
 <dd>Returns a system-level unique ID called NAPI ID that is associated with a RX queue on which the last packet associated with that socket is received.</dd>
@@ -138,8 +138,8 @@ sockfd = socket(int socket_family, int socket_type, int protocol);</code></pre>
 <dt><code>SO_LINGER</code></dt>
 <dd>Sets or gets the <code>SO_LINGER</code> option. The argument is a <i>linger</i> structure.</dd>
 <dd>struct linger {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int l_onoff;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;linger active&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int l_linger;&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;how many seconds to linger for&nbsp;*/ };</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;int l_onoff;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;linger active&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int l_linger;&nbsp;&nbsp;&nbsp;/*&nbsp;how many seconds to linger for&nbsp;*/ };</dd>
 <dd>When enabled, a <code><a href="/docs/linux/man/2-close/">close</a></code>(2) or <code><a href="/docs/linux/man/2-shutdown/">shutdown</a></code>(2) will not return until all queued messages for the socket have been successfully sent or the linger timeout has been reached. Otherwise, the call returns immediately and the closing is done in the background. When the socket is closed as part of <code><a href="/docs/linux/man/2-exit/">exit</a></code>(2), it always lingers in the background.</dd>
 <dt><code>SO_LOCK_FILTER</code></dt>
 <dd>When set, this option will prevent changing the filters associated with the socket. These filters include any set using the socket options <code>SO_ATTACH_FILTER</code>, <code>SO_ATTACH_BPF</code>, <code>SO_ATTACH_REUSEPORT_CBPF</code>, and <code>SO_ATTACH_REUSEPORT_EBPF</code>.</dd>
@@ -160,7 +160,7 @@ sockfd = socket(int socket_family, int socket_type, int protocol);</code></pre>
 <dd>If data is removed from the front of the queue via a call to <code><a href="/docs/linux/man/2-recv/">recv</a></code>(2) (or similar) without the <code>MSG_PEEK</code> flag, the &quot;peek offset&quot; will be decreased by the number of bytes removed. In other words, receiving data without the <code>MSG_PEEK</code> flag will cause the &quot;peek offset&quot; to be adjusted to maintain the correct relative position in the queued data, so that a subsequent peek will retrieve the data that would have been retrieved had the data not been removed.</dd>
 <dd>For datagram sockets, if the &quot;peek offset&quot; points to the middle of a packet, the data returned will be marked with the <code>MSG_TRUNC</code> flag.</dd>
 <dd>The following example serves to illustrate the use of <code>SO_PEEK_OFF</code>. Suppose a stream socket has the following queued input data:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;aabbccddeeff</dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;aabbccddeeff</dd>
 <dd>The following sequence of <code><a href="/docs/linux/man/2-recv/">recv</a></code>(2) calls would have the effect noted in the comments:</dd>
 <dd>int ov = 4; // Set peek offset to 4 setsockopt(fd, SOL_SOCKET, SO_PEEK_OFF, &amp;ov, sizeof(ov)); recv(fd, buf, 2, MSG_PEEK); // Peeks &quot;cc&quot;; offset set to 6 recv(fd, buf, 2, MSG_PEEK); // Peeks &quot;dd&quot;; offset set to 8 recv(fd, buf, 2, 0); // Reads &quot;aa&quot;; offset set to 6 recv(fd, buf, 2, MSG_PEEK); // Peeks &quot;ee&quot;; offset set to 8</dd>
 <dt><code>SO_PEERCRED</code></dt>

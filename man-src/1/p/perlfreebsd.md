@@ -5,6 +5,7 @@ name: "perlfreebsd"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlfreebsd/"
+description: "perlfreebsd - Perl version 5 on FreeBSD systems"
 ---
 
 perlfreebsd - Perl version 5 on FreeBSD systems 

@@ -34,7 +34,7 @@ description: "pass – stores, retrieves, generates, and synchronizes passwords 
 <dt><code>rm</code> [ <i>&#8211;recursive</i>, <i>-r</i> ] [ <i>&#8211;force</i>, <i>-f</i> ] <i>pass-name</i></dt>
 <dd> Remove the password named <i>pass-name</i> from the password store. This command is alternatively named <code>remove</code> or <code>delete</code>. If <i>&#8211;recursive</i> or <i>-r</i> is specified, delete pass-name recursively if it is a directory. If <i>&#8211;force</i> or <i>-f</i> is specified, do not interactively prompt before removal.</dd>
 <dt><code>git</code> <i>git-command-args</i>&#8230;</dt>
-<dd> If the password store is a git repository, pass <i>git-command-args</i> as arguments to <code><a href="/docs/linux/man/1-git/">git</a></code>(1) using the password store as the git repository. If <i>git-command-args</i> is <code>init</code>, in addition to initializing the git repository, add the current contents of the password store to the repository in an initial commit. If the git config key <i>pass.signcommits</i> is set to <i>true</i>, then all commits will be signed using <i>user.signingkey</i> or the default git signing key. This config key may be turned on using: <code>`pass git config &#8211;bool &#8211;add pass.signcommits true`</code></dd>
+<dd> If the password store is a git repository, pass <i>git-command-args</i> as arguments to <code><a href="/docs/linux/man/1-git/">git</a></code>(1) using the password store as the git repository. If <i>git-command-args</i> is <code>init</code>, in addition to initializing the git repository, add the current contents of the password store to the repository in an initial commit. If the git config key <i>pass.signcommits</i> is set to <i>true</i>, then all commits will be signed using <i>user.signingkey</i> or the default git signing key. This config key may be turned on using: <code>`pass git config --bool --add pass.signcommits true`</code></dd>
 <dt><code>help</code></dt>
 <dd> Show usage message.</dd>
 <dt><code>version</code></dt>
@@ -56,9 +56,9 @@ description: "pass – stores, retrieves, generates, and synchronizes passwords 
  02 1C0000 donenfeld.com<br/>
  02 140000 zx2c4.com<br/>
  140000 France </dd>
-<p>&nbsp;<wbr>1C0000 bank&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>1C0000 freebox&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>140000 mobilephone&nbsp;<wbr>&nbsp;<wbr> </p>
+<p>&nbsp;1C0000 bank&nbsp; </p>
+<p>&nbsp;1C0000 freebox&nbsp; </p>
+<p>&nbsp;140000 mobilephone&nbsp;&nbsp; </p>
 <p> Alternatively, &quot;<code>pass ls</code>&quot;.</p>
 <dt>Show existing password</dt>
 <dd> <code>zx2c4 [at] laptop ~ $ pass Email/zx2c4.com </code><br/>
@@ -72,7 +72,7 @@ description: "pass – stores, retrieves, generates, and synchronizes passwords 
 <dt>Add multiline password to store</dt>
 <dd> <code>zx2c4 [at] laptop ~ $ pass insert -m Business/cheese-whiz-factory </code><br/>
  Enter contents of Business/cheese-whiz-factory and press Ctrl+D when finished: </dd>
-<p>&nbsp;<wbr><br/>
+<p>&nbsp;<br/>
  Hey this is my<br/>
  awesome<br/>
  multi<br/>
@@ -103,8 +103,8 @@ description: "pass – stores, retrieves, generates, and synchronizes passwords 
 <p> <code>zx2c4 [at] laptop ~ $ pass git init </code><br/>
  Initialized empty Git repository in /home/zx2c4/.password-store/.git/<br/>
  [master (root-commit) 998c8fd] Added current contents of password store. </p>
-<p>&nbsp;<wbr>1 file changed, 1 insertion(+) </p>
-<p>&nbsp;<wbr>create mode 100644 .gpg-id </p>
+<p>&nbsp;1 file changed, 1 insertion(+) </p>
+<p>&nbsp;create mode 100644 .gpg-id </p>
 <p> <code>zx2c4 [at] laptop ~ $ pass git remote add origin kexec.com:pass-store </code> </p>
 <p> <code>zx2c4 [at] laptop ~ $ pass generate Amazon/amazonemail [at] email.com 21 </code><br/>
  mkdir: created directory 18/home/zx2c4/.password-store/Amazon19<br/>
@@ -113,7 +113,7 @@ description: "pass – stores, retrieves, generates, and synchronizes passwords 
  create mode 100644 Amazon/amazonemail [at] email.com.gpg<br/>
  The generated password to Amazon/amazonemail [at] email.com is:<br/>
  &lt;5m,_BrZY`antNDxKN&lt;0A </p>
-<p> <code>zx2c4 [at] laptop ~ $ pass git push -u &#8211;all</code><br/>
+<p> <code>zx2c4 [at] laptop ~ $ pass git push -u --all</code><br/>
  Counting objects: 4, done.<br/>
  Delta compression using up to 2 threads.<br/>
  Compressing objects: 100% (3/3), done.<br/>

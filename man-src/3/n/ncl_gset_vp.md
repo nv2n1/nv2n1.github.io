@@ -16,8 +16,7 @@ description: "gset_vp (Set viewport) – establishes a rectangular subspace of n
 <dt>tran_num</dt>
 <dd>(Input) A normalization transformation number. The number of available transformations is implementation specific. In the case of NCAR GKS-0A, two normalization transformations are provided:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>0</dt>
 <dd>Selects the identity transformation in which both the window and viewport have the range of 0. to 1. in both coordinate directions. This is the default normalization transformation for GKS. It is also fixed within GKS; that is, it is illegal to call gset_vp with tran_num = 0.</dd>
 <dt>1</dt>

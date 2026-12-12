@@ -19,16 +19,13 @@ description: "gtk-builder-convert – Glade file conversion utility"
 <h2>OPTIONS</h2>
 <p> &#8211;skip-windows, -w</p>
 <dl>
-<dt>
-</dt><dd> Convert everything but GtkWindow subclasses.</dd></dl>
+<dd> Convert everything but GtkWindow subclasses.</dd></dl>
 <p> &#8211;target-version, -t</p>
 <dl>
-<dt>
-</dt><dd> Some widgets and properties are different between GTK+ versions 2.0 and 3.0, so this option allows to set the desired GTK+ target version.</dd></dl>
+<dd> Some widgets and properties are different between GTK+ versions 2.0 and 3.0, so this option allows to set the desired GTK+ target version.</dd></dl>
 <p> &#8211;root, -r</p>
 <dl>
-<dt>
-</dt><dd> Convert only the widget named <i>name</i> and its children.</dd></dl>
+<dd> Convert only the widget named <i>name</i> and its children.</dd></dl>
 <h2>BUGS</h2>
 <p> Toolbars are not handled. </p>
 <p> Support for accessibility is not yet implemented. </p>

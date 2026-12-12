@@ -49,9 +49,9 @@ description: "WildMidi_GetInfo – get information on a midi"
  </dd></dl>
 <dl>
 <dt><i>mixer_options</i></dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>WM_MO_LOG_VOLUME</dt>
 <dd> <p> Using curved volume settings instead of linear ones. </p>

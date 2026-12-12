@@ -16,17 +16,17 @@ description: "lnst-slave – Linux Network Stack Test slave daemon"
 <p> <code>lnst-slave</code> is a daemon script that runs in the background and waits for incomming commands from a controller.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> Toggle emitting debugging messages.</dd>
-<dt><code>-e, &#8211;daemonize</code></dt>
+<dt><code>-e, --daemonize</code></dt>
 <dd> Detach from parent process and run in background.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display usage of this command.</dd>
-<dt><code>-i, &#8211;pidfile</code><i>=file</i></dt>
+<dt><code>-i, --pidfile</code><i>=file</i></dt>
 <dd> File to write damonized process&#8217; PID to.</dd>
-<dt><code>-m, &#8211;no-colours</code></dt>
+<dt><code>-m, --no-colours</code></dt>
 <dd> Disable coloured terminal output.</dd>
-<dt><code>-p, &#8211;port</code><i>=port_number</i></dt>
+<dt><code>-p, --port</code><i>=port_number</i></dt>
 <dd> The port number <code>lnst-slave</code> should listen on for incomming commands.</dd></dl>
 <h2>CONFIGURATION</h2>
 <p> <code>lnst-slave</code> will look for configuration in the following location: </p>

@@ -19,7 +19,7 @@ description: "echoping_whois – echoping plugin which connects to a whois serve
 <dd> The request to the whois server (typically a domain name)</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d, &#8211;dump</code></dt>
+<dt><code>-d, --dump</code></dt>
 <dd> Dumps the result of the request</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-echoping/">echoping</a></code>(1),</p>

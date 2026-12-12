@@ -13,8 +13,7 @@ description: "wsimport – JAX-WS 2.0 Beta"
 <h2>Description</h2>
 <p>The <i>wsimport</i> tool generates JAX-WS portable artifacts, such as: </p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>o</dt>
 <dd>Service Endpoint Interface (SEI)</dd>
 <dt>o</dt>
@@ -31,18 +30,18 @@ description: "wsimport – JAX-WS 2.0 Beta"
 <h2>Options</h2>
 <p>The following table lists the <i>wsimport</i> options. </p>
 <p> Table 1-1 wsimport Options </p>
-<pre><br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+<pre><br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
 <code>Option</code><code>Description</code>
 <i>-d &lt;directory&gt;</i>
 <i>-b &lt;path&gt;</i>
@@ -55,73 +54,73 @@ description: "wsimport – JAX-WS 2.0 Beta"
 <i>-verbose</i>
 <i>-version</i>
 Multiple JAX-WS and JAXB binding files can be specified using <i>-b</i> option and they can be used to customize various things like package names, bean names, etc. More information on JAX-WS and JAXB binding files can be found in the customization documentation.
-<br></pre>
+<br/></pre>
 <h3>Ant task</h3>
 <p>An Ant task for the <i>wsimport</i> tool is provided along with the tool. The attributes and elements supported by the Ant task are listed below: </p>
 <pre><code> &lt;wsimport </code>
-<br>
+<br/>
 <code>
  wsdl=&quot;...&quot; </code>
-<br>
+<br/>
 <code>
  destdir=&quot;directory for generated class files&quot;</code>
-<br>
+<br/>
 <code>
  sourcedestdir=&quot;directory for generated source files&quot;</code>
-<br>
+<br/>
 <code>
  keep=&quot;true|false&quot;</code>
-<br>
+<br/>
 <code>
  extension=&quot;true|false&quot;</code>
-<br>
+<br/>
 <code>
  verbose=&quot;true|false&quot;</code>
-<br>
+<br/>
 <code>
  version=&quot;true|false&quot;</code>
-<br>
+<br/>
 <code>
  wsdlLocation=&quot;...&quot;</code>
-<br>
+<br/>
 <code>
  catalog=&quot;catalog file&quot;</code>
-<br>
+<br/>
 <code>
  package=&quot;package name&quot;</code>
-<br>
+<br/>
 <code>
  &lt;binding dir=&quot;...&quot; includes=&quot;...&quot; /&gt;</code>
-<br>
+<br/>
 <code>
  &lt;/wsimport&gt;</code></pre>
-<pre><br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+<pre><br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
 <code>Attribute</code><code>Description</code><code>Command line</code>
 <i>wsdl</i>WSDL fileWSDL
 <i>destdir</i><i>-d</i>
@@ -130,49 +129,49 @@ sourcedestdir<i>-s</i>
 <i>verbose</i><i>-verbose</i>
 <i>binding</i><i>-b</i>
 <i>extension</i>
-<br>
+<br/>
 <i>-extension</i>
 The <i>binding</i> attributes is like a 
 <i>path-like structure</i> @</pre>
 <p><a rel="nofollow" href="http://ant.apache.org/manual/using.html#path">http://ant.apache.org/manual/using.html#path</a> and can also be set via nested <i>&lt;binding&gt;</i> elements, respectively. Before this task can be used, a <i>&lt;taskdef&gt;</i> element needs to be added to the project as given below: </p>
 <pre><code> &lt;taskdef name=&quot;wsimport&quot; classname=&quot;com.sun.tools.ws.ant.WsImport&quot;&gt;</code>
-<br>
+<br/>
 <code>
  &lt;classpath path=&quot;jaxws.classpath&quot;/&gt;</code>
-<br>
+<br/>
 <code>
  &lt;/taskdef&gt;</code></pre>
 <p>where <i>jaxws.classpath</i> is a reference to a <i>path-like structure</i> @ <a rel="nofollow" href="http://ant.apache.org/manual/using.html#path,">http://ant.apache.org/manual/using.html#path,</a> defined elsewhere in the build environment, and contains the list of classes required by the JAX-WS tools. </p>
 <h2>Examples</h2>
 <pre><code> &lt;wsimport</code>
-<br>
+<br/>
 <tt>destdir</tt><code>=&quot;${build.classes.home}&quot;</code>
-<br>
+<br/>
 <code>
  debug=&quot;true&quot;</code>
-<br>
+<br/>
 <code>
  wsdl=&quot;AddNumbers.wsdl&quot;</code>
-<br>
+<br/>
 <code>
  binding=&quot;custom.xml&quot;/&gt;</code></pre>
 <p>The above example generates client-side artifacts for <i>AddNumbers.wsdl</i>, stores <i>.class</i> files in the <i>${build.classes.home}</i> directory using the <i>custom.xml</i> customization file. The classpath used is <i>xyz.jar</i> and compiles with debug information on. </p>
 <pre><code> &lt;wsimport</code>
-<br>
+<br/>
 <code>
  keep=&quot;true&quot;</code>
-<br>
+<br/>
 <code>
  sourcedestdir=&quot;${source.dir}&quot;</code>
-<br>
+<br/>
 <tt>destdir</tt><code>=&quot;${build.classes.home}&quot;</code>
-<br>
+<br/>
 <code>
  wsdl=&quot;AddNumbers.wsdl&quot;&gt;</code>
-<br>
+<br/>
 <code>
  &lt;binding dir=&quot;${basedir}/etc&quot; includes=&quot;custom.xml&quot;/&gt;</code>
-<br>
+<br/>
 <code>
  &lt;/wsimport&gt;</code></pre>
 <p>The above example generates portable artifacts for <i>AddNumbers.wsdl</i>, stores <i>.java</i> files in the <i>${source.dir}</i> directory, stores <i>.class</i> files in the <i>${build.classes.home}</i> directory. </p>
@@ -183,4 +182,4 @@ The <i>binding</i> attributes is like a
 <p> <code>wsdlFile</code> is replaced by <code>wsdl</code> </p>
 <p> <code>httpProxy</code> is removed. Use ant&#8217;s setproxy task instead for proxy configuration. </p>
 <p> <code>version</code> is removed </p>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

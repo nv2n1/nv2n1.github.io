@@ -36,17 +36,12 @@ description: "Tspi_GetAttribData – get a non 32bit attribute of the object."
 <p><code>Tspi_GetAttribData</code> returns TSS_SUCCESS on success, otherwise one of the following values are returned:</p>
 <dl COMPACT>
 <dt>TSS_E_INVALID_HANDLE &#8211; Either <i>hObject</i>, <i>attribFlag</i>, or <i>subFlag</i> are invalid.</dt>
-<dd>
-</dd><dt>TSS_E_ATTRIB_FLAG</dt>
-<dd>
-</dd><dt>TSS_E_ATTRIB_SUBFLAG</dt>
-<dd>
-</dd><dt>TSS_E_ATTRIB_DATA</dt>
-<dd>
-</dd><dt>TSS_E_BAD_PARAMETER</dt>
-<dd>
-</dd><dt>TSS_E_INTERNAL_ERROR &#8211; An error occurred internal to the TSS.</dt>
-<dd></dd></dl>
+<dt>TSS_E_ATTRIB_FLAG</dt>
+<dt>TSS_E_ATTRIB_SUBFLAG</dt>
+<dt>TSS_E_ATTRIB_DATA</dt>
+<dt>TSS_E_BAD_PARAMETER</dt>
+<dt>TSS_E_INTERNAL_ERROR &#8211; An error occurred internal to the TSS.</dt>
+</dl>
 <h2>Conforming To</h2>
 <p><code>Tspi_GetAttribData</code> conforms to the Trusted Computing Group Software Specification version 1.1 Golden</p>
 <h2>See Also</h2>

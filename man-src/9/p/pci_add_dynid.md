@@ -4,6 +4,7 @@ name: "pci_add_dynid"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_add_dynid/"
+description: "pci_add_dynid - add a new PCI device ID to this driver and re-probe devices"
 ---
 
 pci_add_dynid - add a new PCI device ID to this driver and re-probe devices
@@ -15,7 +16,7 @@ pci_add_dynid - add a new PCI device ID to this driver and re-probe devices
 <h2>Arguments</h2>
 
 <i>drv</i>
-<dl><dd></dd><dd>target pci driver</dd></dl>
+<dl><dd>target pci driver</dd></dl>
  
 
  <i>vendor</i>

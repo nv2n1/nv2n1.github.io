@@ -52,8 +52,7 @@ description: "redshift – set color temperature of display according to time of
 <p> The neutral temperature is 6500K. Using this value will not change the color temperature of the display. Setting the color temperature to a value higher than this results in more blue light, and setting a lower value will result in more red light. </p>
 <p> Default temperature values:</p>
 <dl>
-<dt>
-</dt><dd> Daytime: 6500K, night: 4500K</dd></dl>
+<dd> Daytime: 6500K, night: 4500K</dd></dl>
 <h2>CONFIGURATION FILE</h2>
 <p> A configuration file with the name <i>redshift.conf</i> can optionally be placed in <i>~/.config/</i>. The file has standard INI format. General program options are placed under the <code>redshift</code> header, while options for location providers and adjustment methods are placed under a header with the name of that provider or method. General options are:</p>
 <dl>
@@ -71,9 +70,9 @@ description: "redshift – set color temperature of display according to time of
 <dd> The solar elevation in degrees for the transition to daytime</dd>
 <dt><code>elevation-low</code> = <i>decimal</i></dt>
 <dd> The solar elevation in degrees for the transition to night</dd>
-<dt><code>dawn-time</code> = <i>HH</i><code>:</code><i>MM</i>[<code>&#8211;</code><i>HH</i><code>:</code><i>MM</i>]</dt>
+<dt><code>dawn-time</code> = <i>HH</i><code>:</code><i>MM</i>[<code>--</code><i>HH</i><code>:</code><i>MM</i>]</dt>
 <dd> The custom time interval for the transition from night to day in the morning. When specified, the solar elevation will not be used to determine the current daytime/night period. If this option is set, dusk-time must also be specified.</dd>
-<dt><code>dusk-time</code> = <i>HH</i><code>:</code><i>MM</i>[<code>&#8211;</code><i>HH</i><code>:</code><i>MM</i>]</dt>
+<dt><code>dusk-time</code> = <i>HH</i><code>:</code><i>MM</i>[<code>--</code><i>HH</i><code>:</code><i>MM</i>]</dt>
 <dd> The custom time interval for the transition from day to night in the evening. When specified, the solar elevation will not be used to determine the current daytime/night period. If this option is set, dawn-time must also be specified.</dd>
 <dt><code>gamma</code> = <i>R</i><code>:</code><i>G</i><code>:</code><i>B</i></dt>
 <dd> Gamma adjustment to apply (day and night)</dd>
@@ -89,12 +88,10 @@ description: "redshift – set color temperature of display according to time of
 <h2>EXAMPLE</h2>
 <p> Example for Copenhagen, Denmark:</p>
 <dl>
-<dt>
-</dt><dd> <code>$</code> redshift -l 55.7:12.6 -t 5700:3600 -g 0.8 -m randr -v</dd></dl>
+<dd> <code>$</code> redshift -l 55.7:12.6 -t 5700:3600 -g 0.8 -m randr -v</dd></dl>
 <p> An example configuration file with the same effect as the above command line:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 [redshift] temp - day = 5700 temp - night = 3600 gamma = 0.8 adjustment - method = randr
                                                                                        location -
@@ -106,8 +103,7 @@ description: "redshift – set color temperature of display according to time of
 <p> Executables (e.g. scripts) placed in folder <i>~/.config/redshift/hooks</i> will be run when a certain event happens. The first parameter to the script indicates the event and further parameters may indicate more details about the event. The event <code>period-changed</code> is indicated when the period changes (<code>night</code>, <code>daytime</code>, <code>transition</code>). The second parameter is the old period and the third is the new period. The event is also signaled when Redshift starts up with the old period set to <code>none</code>. Any dotfiles in the folder are skipped. </p>
 <p> A simple script to handle these events can be written like this:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 #!/bin/sh
 case <code>$1</code> in

@@ -4,6 +4,7 @@ name: "snd_dmaengine_pcm_close_release_chan"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_dmaengine_pcm_close_release_chan/"
+description: "snd_dmaengine_pcm_close_release_chan - Close a dmaengine based PCM substream and release channel"
 ---
 
 snd_dmaengine_pcm_close_release_chan - Close a dmaengine based PCM substream and release channel
@@ -15,7 +16,7 @@ snd_dmaengine_pcm_close_release_chan - Close a dmaengine based PCM substream and
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>PCM substream</dd></dl>
+<dl><dd>PCM substream</dd></dl>
 
 <h2>Description</h2>
 

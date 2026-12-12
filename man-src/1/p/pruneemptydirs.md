@@ -21,13 +21,11 @@ description: "pruneemptydirs – Detects stale source directories in a CVS tree"
 <h2>OPTIONS</h2>
 <p> <code>-f</code></p>
 <dl>
-<dt>
-</dt><dd> Actually perform the deletions instead of just printing them out. Use this option with care.</dd></dl>
+<dd> Actually perform the deletions instead of just printing them out. Use this option with care.</dd></dl>
 <h2>AUTHORS</h2>
 <p> <code>pruneemptydirs</code> was written by David Faure&lt;faure [at] kde.org&gt; </p>
 <p> This manual page was prepared by Ben Burton&lt;bab [at] debian.org&gt;</p>
 <h2>AUTHOR</h2>
 <p> <code>Ben Burton</code> &lt;bab [at] debian.org&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>

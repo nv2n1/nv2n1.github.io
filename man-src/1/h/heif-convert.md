@@ -20,12 +20,10 @@ description: "heif-convert – convert HEIC/HEIF image"
 <h2>EXIT STATUS</h2>
 <p> <code>0</code></p>
 <dl>
-<dt>
-</dt><dd> Success</dd></dl>
+<dd> Success</dd></dl>
 <p> <code>1</code></p>
 <dl>
-<dt>
-</dt><dd> Failure (syntax or usage error; error while loading, converting or writing image).</dd></dl>
+<dd> Failure (syntax or usage error; error while loading, converting or writing image).</dd></dl>
 <h2>NOTES</h2>
 <p> The available output formats depend on the libraries that were available at compile time. Supported are JPEG, PNG and Y4M, the file type is determined based on the extension of the output file.</p>
 <h2>BUGS</h2>

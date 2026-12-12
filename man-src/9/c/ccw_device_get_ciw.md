@@ -13,8 +13,7 @@ description: "ccw_device_get_ciw – Search for CIW command in extended sense da
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>ccw device to inspect</dd></dl>
+<dd>ccw device to inspect</dd></dl>
 <p> <i>ct</i></p>
 <dl>
 <dd>command type to look for</dd></dl>

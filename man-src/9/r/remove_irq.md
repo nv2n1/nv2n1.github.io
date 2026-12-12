@@ -4,6 +4,7 @@ name: "remove_irq"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-remove_irq/"
+description: "remove_irq - free an interrupt"
 ---
 
 remove_irq - free an interrupt
@@ -15,7 +16,7 @@ remove_irq - free an interrupt
 <h2>Arguments</h2>
 
 <i>irq</i>
-<dl><dd></dd><dd>Interrupt line to free</dd></dl>
+<dl><dd>Interrupt line to free</dd></dl>
  
 
  <i>act</i>

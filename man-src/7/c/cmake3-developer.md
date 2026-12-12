@@ -27,7 +27,7 @@ description: "cmake-developer – CMake Developer Reference"
 <h2>Help</h2>
 <p>The <code>Help</code> directory contains CMake help manual source files. They are written using the <i>reStructuredText</i> markup syntax and processed by <i>Sphinx</i> to generate the CMake help manuals.</p>
 <h3>Markup Constructs</h3>
-<p>In addition to using Sphinx to generate the CMake help manuals, we also use a C++-implemented document processor to print documents for the <code>&#8211;help-*</code> command-line help options. It supports a subset of reStructuredText markup. When authoring or modifying documents, please verify that the command-line help looks good in addition to the Sphinx-generated html and man pages. </p>
+<p>In addition to using Sphinx to generate the CMake help manuals, we also use a C++-implemented document processor to print documents for the <code>--help-*</code> command-line help options. It supports a subset of reStructuredText markup. When authoring or modifying documents, please verify that the command-line help looks good in addition to the Sphinx-generated html and man pages. </p>
 <p> The command-line help processor supports the following constructs defined by reStructuredText, Sphinx, and a CMake extension to Sphinx.</p>
 <dl>
 <dt><code>CMake Domain directives</code></dt>
@@ -128,7 +128,7 @@ description: "cmake-developer – CMake Developer Reference"
 <dt>&bull;</dt>
 <dd><code>=</code>: Section within a manual</dd>
 <dt>&bull;</dt>
-<dd><code>&#8211;</code>: Subsection or <i>CMake Domain</i> object document title</dd>
+<dd><code>--</code>: Subsection or <i>CMake Domain</i> object document title</dd>
 <dt>&bull;</dt>
 <dd><code>^</code>: Subsubsection or <i>CMake Domain</i> object document section</dd>
 <dt>&bull;</dt>
@@ -240,7 +240,7 @@ endmacro()</pre>
 #=============================================================================
 # (To distribute this file outside of CMake, substitute the full
 # License text for the above reference.)</pre>
-<p>Test the documentation formatting by running <code>cmake3 &#8211;help-module &lt;module-name&gt;</code>, and also by enabling the <code>SPHINX_HTML</code> and <code>SPHINX_MAN</code> options to build the documentation. Edit the comments until generated documentation looks satisfactory. To have a .cmake file in this directory NOT show up in the modules documentation, simply leave out the <code>Help/module/&lt;module-name&gt;.rst</code> file and the <code>Help/manual/cmake-modules.7.rst</code> toctree entry.</p>
+<p>Test the documentation formatting by running <code>cmake3 --help-module &lt;module-name&gt;</code>, and also by enabling the <code>SPHINX_HTML</code> and <code>SPHINX_MAN</code> options to build the documentation. Edit the comments until generated documentation looks satisfactory. To have a .cmake file in this directory NOT show up in the modules documentation, simply leave out the <code>Help/module/&lt;module-name&gt;.rst</code> file and the <code>Help/manual/cmake-modules.7.rst</code> toctree entry.</p>
 <h3>Find Modules</h3>
 <p>A &quot;find module&quot; is a <code>Modules/Find&lt;package&gt;.cmake</code> file to be loaded by the <code>find_package()</code> command when invoked for <code>&lt;package&gt;</code>. </p>
 <p> The primary task of a find module is to determine whether a package exists on the system, set the <code>&lt;package&gt;_FOUND</code> variable to reflect this and provide any variables, macros and imported targets required to use the package. A find module is useful in cases where an upstream library does not provide a <i>config file package</i>. </p>

@@ -11,7 +11,7 @@ description: "remctl – Remote execution tool"
 <p> remctl &#8211; Remote execution tool </p>
 <h2>SYNOPSIS</h2>
 <p> remctl [<code>-dhv</code>] [<code>-b</code> <i>source-ip</i>] [<code>-p</code> <i>port</i>] [<code>-s</code> <i>service</i>]<br/>
-&nbsp;<wbr><i>host</i>&nbsp;<wbr><i>command</i>&nbsp;<wbr>[<i>subcommand</i>&nbsp;<wbr>[<i>parameters</i>&nbsp;<wbr>&#8230;]]</p>
+&nbsp;<i>host</i>&nbsp;<i>command</i>&nbsp;[<i>subcommand</i>&nbsp;[<i>parameters</i>&nbsp;&#8230;]]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>remctl</code> is a program that allows a user to execute commands remotely on a server that is running the remctld daemon. <code>remctl</code> does not interpret the commands given to it. It passes them to the server and displays the return message. The commands must be defined on the server-side before a <code>remctl</code> client can execute them, and the user running <code>remctl</code> must be authorized to execute the particular command on the server. </p>
 <p> Access to remote commands is authenticated via Kerberos GSS-API, so a user must have a ticket granting ticket to use <code>remctl</code>. All transmissions to and from the remctld server are encrypted using GSS-API&#8217;s security layer. </p>

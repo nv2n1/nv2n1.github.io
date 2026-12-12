@@ -10,22 +10,22 @@ description: "mtx-evohome – Evohome Fetcher"
 
 <p>&nbsp;mtx-evohome &#8211; Evohome Fetcher </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script evohome [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script evohome [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>Evohome Fetcher</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;collect</code></dt>
+<dt><code>--collect</code></dt>
 <dd> collect data from device</dd>
-<dt><code>&#8211;update</code></dt>
+<dt><code>--update</code></dt>
 <dd> update data from device</dd>
-<dt><code>&#8211;presets</code></dt>
+<dt><code>--presets</code></dt>
 <dd> file with authentication data</dd>
-<dt><code>&#8211;auto</code></dt>
+<dt><code>--auto</code></dt>
 <dd> fetch temperature data every hour</dd>
-<dt><code>&#8211;port</code></dt>
+<dt><code>--port</code></dt>
 <dd> server port when running the service, default: 8068</dd>
-<dt><code>&#8211;host</code></dt>
+<dt><code>--host</code></dt>
 <dd> server host when running the service, default: localhost</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

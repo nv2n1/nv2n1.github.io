@@ -15,11 +15,11 @@ description: "bundle – Ruby Dependency Management"
 <p> See the bundler website <i><a rel="nofollow" href="https://bundler.io">https://bundler.io</a></i> for information on getting started, and Gemfile(5) for more information on the <code>Gemfile</code> format.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;no-color</code></dt>
+<dt><code>--no-color</code></dt>
 <dd>Print all output without color</dd>
-<dt><code>&#8211;retry</code>, <code>-r</code></dt>
+<dt><code>--retry</code>, <code>-r</code></dt>
 <dd>Specify the number of times you wish to attempt network commands</dd>
-<dt><code>&#8211;verbose</code>, <code>-V</code></dt>
+<dt><code>--verbose</code>, <code>-V</code></dt>
 <dd>Print out additional logging information</dd></dl>
 <h2>Bundle Commands</h2>
 <p>We divide <code>bundle</code> subcommands into primary commands and utilities:</p>
@@ -78,4 +78,4 @@ description: "bundle – Ruby Dependency Management"
 <dd><code>bundle cache(1)</code></dd>
 <dt>&bull;</dt>
 <dd><code>bundle <a href="/docs/linux/man/1-show/">show</a>(1)</code></dd>
-<dd></dd></dl>
+</dl>

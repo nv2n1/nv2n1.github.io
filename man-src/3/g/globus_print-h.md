@@ -4,6 +4,7 @@ name: "globus_print-h"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_print-h/"
+description: "globus_print.h - Error Message Printing."
 ---
 
 globus_print.h - 

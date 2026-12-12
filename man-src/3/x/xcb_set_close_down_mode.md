@@ -19,8 +19,7 @@ xcb_void_cookie_t xcb_set_close_down_mode(xcb_connection_t *conn, uint8_t mode);
 <dt><i>mode</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_CLOSE_DOWN_DESTROY_ALL</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_CLOSE_DOWN_RETAIN_PERMANENT</i></dt>

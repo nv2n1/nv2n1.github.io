@@ -4,6 +4,7 @@ name: "skb_headroom"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_headroom/"
+description: "skb_headroom - bytes at buffer head"
 ---
 
 skb_headroom - bytes at buffer head
@@ -15,7 +16,7 @@ skb_headroom - bytes at buffer head
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to check</dd></dl>
+<dl><dd>buffer to check</dd></dl>
 
 <h2>Description</h2>
 

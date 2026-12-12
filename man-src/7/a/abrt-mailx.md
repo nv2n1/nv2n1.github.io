@@ -4,6 +4,7 @@ name: "abrt-mailx"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-abrt-mailx/"
+description: "Mailx plugin for abrt(8)"
 ---
 
 Mailx plugin for abrt(8)

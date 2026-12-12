@@ -11,32 +11,27 @@ description: "gimplut – convert GIMP gradient (ggr) files to binary lookup tab
 <p> gimplut &#8211; convert GIMP gradient (ggr) files to binary lookup tables (lut). </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>gimplut</code> [-h] [-o&nbsp;<wbr><i>file</i>] [-s&nbsp;<wbr><i>samples</i>] [-v] [-V] [<i>file</i>]</dt></dl>
+<dt> <code>gimplut</code> [-h] [-o&nbsp;<i>file</i>] [-s&nbsp;<i>samples</i>] [-v] [-V] [<i>file</i>]</dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>The <code>gimplut</code> utility converts gradient files from the <code><a href="/docs/linux/man/1-gimp/">GIMP</a></code>(1), the GNU Image Manipulation Program, to a binary lookup table format commonly used by medical imaging software; in particular the <code>Medcon</code>(1) package. </dd>
 <p> The LUT format consists of <code>n</code> red, <code>n</code> green and <code>n</code> blue bytes, interpreted as integers from 0 to 255. </p>
 <p> The program will read from stdin if a file is not specified as the final argument, and write to stdout if the <code>-o</code> option is not specified.</p>
 <h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Brief help.</dd></dl>
-<p> <code>-o</code>, <code>&#8211;output</code> <i>file</i></p>
+<dd> Brief help.</dd></dl>
+<p> <code>-o</code>, <code>--output</code> <i>file</i></p>
 <dl>
-<dt>
-</dt><dd> Write the output to <i>file</i>, rather than stdout.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;samples</code> <i>number</i></p>
+<dd> Write the output to <i>file</i>, rather than stdout.</dd></dl>
+<p> <code>-s</code>, <code>--samples</code> <i>number</i></p>
 <dl>
-<dt>
-</dt><dd> Use the specified <i>number</i> of samples rather than 256.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;verbose</code></p>
+<dd> Use the specified <i>number</i> of samples rather than 256.</dd></dl>
+<p> <code>-v</code>, <code>--verbose</code></p>
 <dl>
-<dt>
-</dt><dd> Verbose operation.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<dd> Verbose operation.</dd></dl>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Version information.</dd></dl>
+<dd> Version information.</dd></dl>
 <h2>CAVEATS</h2>
 <p> The alpha channel of the input is completely ignored in the output. </p>
 <p> At some point in the future the functionality of this program will be transferred to the <code><a href="/docs/linux/man/1-svgx/">svgx</a></code>(1) program.</p>

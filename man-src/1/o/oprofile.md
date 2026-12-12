@@ -78,8 +78,7 @@ description: "oprofile – a system-wide profiler"
 <h2>VERSION</h2>
 <dl>
 <dt>This man page is current for oprofile-0.9.9.</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <p> <code>/usr/share/doc/oprofile/,</code> <code><a href="/docs/linux/man/1-opcontrol/">opcontrol</a>(1),</code> <code><a href="/docs/linux/man/1-opreport/">opreport</a>(1),</code> <code><a href="/docs/linux/man/1-opannotate/">opannotate</a>(1),</code> <code><a href="/docs/linux/man/1-oparchive/">oparchive</a>(1),</code> <code><a href="/docs/linux/man/1-opgprof/">opgprof</a>(1),</code> <code><a href="/docs/linux/man/1-gprof/">gprof</a>(1),</code> <code><a href="/docs/linux/man/1-readprofile/">readprofile</a>(1),</code> <code>CPU vendor architecture manuals</code> </p>
 <h2>COPYRIGHT</h2>

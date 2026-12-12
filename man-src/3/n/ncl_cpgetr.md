@@ -4,6 +4,7 @@ name: "ncl_cpgetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpgetr/"
+description: "CPGETR - Retrieves the real value of an internal parameter of type REAL or INTEGER."
 ---
 
 CPGETR - Retrieves the real value of an internal parameter of type REAL or INTEGER. 

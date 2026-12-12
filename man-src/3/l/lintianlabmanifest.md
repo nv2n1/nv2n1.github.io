@@ -4,6 +4,7 @@ name: "lintianlabmanifest"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintianlabmanifest/"
+description: "Lintian::Lab::Manifest -- Lintian Lab manifest"
 ---
 
 Lintian::Lab::Manifest -- Lintian Lab manifest 
@@ -54,10 +55,10 @@ Lintian::Lab::Manifest -- Lintian Lab manifest
 </dd><dt>get (KEYS...)
 </dt><dd>Fetches the entry for KEYS (if any). Returns <tt>&quot;undef&quot;</tt> if the entry is not known. If KEYS is exactly one item, it is assumed to be a Lintian::Processable and the correct keys are extracted from it. 
  Otherwise, the keys are (in general and in order):
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>package/source
-</dt><dd></dd><dt>version
-</dt><dd></dd><dt>architecture
-</dt><dd>except for source packages</dd></dl></dl><dl COMPACT><dd></dd></dl><dt>set (ENTRY)
+</dd><dl COMPACT><dl COMPACT><dt>package/source
+</dt><dt>version
+</dt><dt>architecture
+</dt><dd>except for source packages</dd></dl></dl><dl COMPACT></dl><dt>set (ENTRY)
 </dt><dd>Inserts ENTRY into the manifest. This may replace an existing entry. 
 
  Note: The interesting fields from ENTRY are copied, so later changes to ENTRY will not affect the data in the manifest.

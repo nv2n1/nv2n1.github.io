@@ -5,6 +5,7 @@ name: "pdfjam"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pdfjam/"
+description: "pdfjam - A shell script for manipulating PDF files"
 ---
 
 pdfjam - A shell script for manipulating PDF files

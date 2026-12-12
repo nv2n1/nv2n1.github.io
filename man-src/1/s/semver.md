@@ -11,8 +11,7 @@ description: "semver – The semantic versioner for npm"
 <p> <code>semver</code> &#8211; The semantic versioner for npm </p>
 <h2>Install</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm install semver
 `
@@ -21,8 +20,7 @@ npm install semver
 <h2>Usage</h2>
 <p> As a node module: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 const semver = require('semver')
                    semver.valid('1.2.3')                                    // '1.2.3'
@@ -38,8 +36,7 @@ const semver = require('semver')
 </dd></dl>
 <p> You can also just load the module for the function that you care about, if you&#8217;d like to minimize your footprint. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 // load the whole API at once in a single object<br/>
 const semver = require(&#8216;semver&#8217;)<br/>
     // or just load the bits you need<br/>
@@ -87,8 +84,7 @@ const semver = require(&#8216;semver&#8217;)<br/>
 </dd></dl>
 <p> As a command-line utility: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 $ semver &#8211; h A JavaScript implementation of the https : // semver.org/ specification<br/>
                                                         Copyright Isaac Z.Schlueter Usage : semver[options]&lt;version&gt;[&lt;version&gt;[&#8230;]] Prints valid versions sorted by SemVer precedence Options : -r&#8211; range&lt;range&gt;<br/>
                                                                                                                                                                                                      Print versions that match the specified range.-<br/>
@@ -134,8 +130,7 @@ $ semver &#8211; h A JavaScript implementation of the https : // semver.org/ spe
 <h3>Prerelease Identifiers</h3>
 <p> The method <code>.inc</code> takes an additional <code>identifier</code> string argument that will append the value of the string as a prerelease identifier: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 semver.inc('1.2.3', 'prerelease', 'beta')
 // '1.2.4-beta.0'
@@ -143,8 +138,7 @@ semver.inc('1.2.3', 'prerelease', 'beta')
 </dd></dl>
 <p> command-line example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ semver 1.2.3 -i prerelease --preid beta
 1.2.4-beta.0
@@ -152,8 +146,7 @@ $ semver 1.2.3 -i prerelease --preid beta
 </dd></dl>
 <p> Which then can be used to increment further: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ semver 1.2.4-beta.0 -i prerelease
 1.2.4-beta.1
@@ -162,28 +155,28 @@ $ semver 1.2.4-beta.0 -i prerelease
 <h3>Advanced Range Syntax</h3>
 <p> Advanced range syntax desugars to primitive comparators in deterministic ways. </p>
 <p> Advanced ranges may be combined in the same way as primitive comparators using white space or <code>||</code>.</p>
-<h3>Hyphen Ranges <code>X.Y.Z &#8211; A.B.C</code></h3>
+<h3>Hyphen Ranges <code>X.Y.Z -- A.B.C</code></h3>
 <p> Specifies an inclusive set.</p>
 <dl>
 <dl>
 <dt>&bull;</dt>
-<dd> <code>1.2.3 &#8211; 2.3.4</code> := <code>&gt;=1.2.3 &lt;=2.3.4</code> </dd>
+<dd> <code>1.2.3 -- 2.3.4</code> := <code>&gt;=1.2.3 &lt;=2.3.4</code> </dd>
 </dl>
 </dl>
 <p> If a partial version is provided as the first version in the inclusive range, then the missing pieces are replaced with zeroes.</p>
 <dl>
 <dl>
 <dt>&bull;</dt>
-<dd> <code>1.2 &#8211; 2.3.4</code> := <code>&gt;=1.2.0 &lt;=2.3.4</code> </dd>
+<dd> <code>1.2 -- 2.3.4</code> := <code>&gt;=1.2.0 &lt;=2.3.4</code> </dd>
 </dl>
 </dl>
 <p> If a partial version is provided as the second version in the inclusive range, then all versions that start with the supplied parts of the tuple are accepted, but nothing that would be greater than the provided tuple parts.</p>
 <dl>
 <dl>
 <dt>&bull;</dt>
-<dd> <code>1.2.3 &#8211; 2.3</code> := <code>&gt;=1.2.3 &lt;2.4.0</code></dd>
+<dd> <code>1.2.3 -- 2.3</code> := <code>&gt;=1.2.3 &lt;2.4.0</code></dd>
 <dt>&bull;</dt>
-<dd> <code>1.2.3 &#8211; 2</code> := <code>&gt;=1.2.3 &lt;3.0.0</code> </dd>
+<dd> <code>1.2.3 -- 2</code> := <code>&gt;=1.2.3 &lt;3.0.0</code> </dd>
 </dl>
 </dl>
 <h3>X-Ranges <code>1.2.x</code> <code>1.X</code> <code>1.2.*</code> <code>*</code></h3>
@@ -270,8 +263,7 @@ $ semver 1.2.4-beta.0 -i prerelease
 <h3>Range Grammar</h3>
 <p> Putting all this together, here is a Backus-Naur grammar for ranges, for the benefit of parser authors: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 range-set  ::= range ( logical-or range ) *
 logical-or ::= ( ' ' ) * '||' ( ' ' ) *
@@ -396,7 +388,7 @@ part       ::= nr | [-0-9A-Za-z]+
 <dd> <code>coerce(version, options)</code>: Coerces a string to semver if possible </dd>
 </dl>
 </dl>
-<p> This aims to provide a very forgiving translation of a non-semver string to semver. It looks for the first digit in a string, and consumes all remaining characters which satisfy at least a partial semver (e.g., <code>1</code>, <code>1.2</code>, <code>1.2.3</code>) up to the max permitted length (256 characters). Longer versions are simply truncated (<code>4.6.3.9.2-alpha2</code> becomes <code>4.6.3</code>). All surrounding text is simply ignored (<code>v3.4 replaces v3.3.1</code> becomes <code>3.4.0</code>). Only text which lacks digits will fail coercion (<code>version one</code> is not valid). The maximum length for any semver component considered for coercion is 16 characters; longer components will be ignored (<code>10000000000000000.4.7.4</code> becomes <code>4.7.4</code>). The maximum value for any semver component is <code>Number.MAX_SAFE_INTEGER || (2**53 &#8211; 1)</code>; higher value components are invalid (<code>9999999999999999.4.7.4</code> is likely invalid). </p>
+<p> This aims to provide a very forgiving translation of a non-semver string to semver. It looks for the first digit in a string, and consumes all remaining characters which satisfy at least a partial semver (e.g., <code>1</code>, <code>1.2</code>, <code>1.2.3</code>) up to the max permitted length (256 characters). Longer versions are simply truncated (<code>4.6.3.9.2-alpha2</code> becomes <code>4.6.3</code>). All surrounding text is simply ignored (<code>v3.4 replaces v3.3.1</code> becomes <code>3.4.0</code>). Only text which lacks digits will fail coercion (<code>version one</code> is not valid). The maximum length for any semver component considered for coercion is 16 characters; longer components will be ignored (<code>10000000000000000.4.7.4</code> becomes <code>4.7.4</code>). The maximum value for any semver component is <code>Number.MAX_SAFE_INTEGER || (2**53 -- 1)</code>; higher value components are invalid (<code>9999999999999999.4.7.4</code> is likely invalid). </p>
 <p> If the <code>options.rtl</code> flag is set, then <code>coerce</code> will return the right-most coercible tuple that does not share an ending index with a longer coercible tuple. For example, <code>1.2.3.4</code> will return <code>2.3.4</code> in rtl mode, not <code>4.0.0</code>. <code>1.2.3/4</code> will return <code>4.0.0</code>, because the <code>4</code> is not a part of any other overlapping SemVer tuple.</p>
 <h3>Clean</h3>
 <dl>

@@ -17,23 +17,19 @@ description: "condor_version print HTCondor version and platform information"
 <h2>Options</h2>
 <p> <code>help</code></p>
 <dl>
-<dt>
-</dt><dd> Print usage information</dd>
+<dd> Print usage information</dd>
 </dl>
 <p> <code>arch</code></p>
 <dl>
-<dt>
-</dt><dd> Print this machine&#8217;s ClassAd value for Arch</dd>
+<dd> Print this machine&#8217;s ClassAd value for Arch</dd>
 </dl>
 <p> <code>opsys</code></p>
 <dl>
-<dt>
-</dt><dd> Print this machine&#8217;s ClassAd value for OpSys</dd>
+<dd> Print this machine&#8217;s ClassAd value for OpSys</dd>
 </dl>
 <p> <code>syscall</code></p>
 <dl>
-<dt>
-</dt><dd> Get any requested version and/or platform information from the libcondorsyscall.a that this HTCondor pool is configured to use, instead of using the values that are compiled into the tool itself. This option may be used in combination with any other options to modify where the information is coming from.</dd>
+<dd> Get any requested version and/or platform information from the libcondorsyscall.a that this HTCondor pool is configured to use, instead of using the values that are compiled into the tool itself. This option may be used in combination with any other options to modify where the information is coming from.</dd>
 </dl>
 <h2>Exit Status</h2>
 <p> <i>condor_version</i> will exit with a status value of 0 (zero) upon success, and it should never exit with a failing value. </p>

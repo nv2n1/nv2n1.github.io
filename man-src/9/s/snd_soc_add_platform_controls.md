@@ -4,6 +4,7 @@ name: "snd_soc_add_platform_controls"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_add_platform_controls/"
+description: "snd_soc_add_platform_controls - add an array of controls to a platform. Convenience function to add a list of controls."
 ---
 
 snd_soc_add_platform_controls - add an array of controls to a platform. Convenience function to add a list of controls.
@@ -15,7 +16,7 @@ snd_soc_add_platform_controls - add an array of controls to a platform. Convenie
 <h2>Arguments</h2>
 
 <i>platform</i>
-<dl><dd></dd><dd>platform to add controls to</dd></dl>
+<dl><dd>platform to add controls to</dd></dl>
  
 
  <i>controls</i>

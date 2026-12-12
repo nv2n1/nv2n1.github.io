@@ -12,15 +12,15 @@ description: "CMCIClientFT.getClass() – Get class as reference"
 <pre><code>#include &lt;cmci.h&gt;</code>
 <code>CMPIConstClass</code><i>*</i>
 <code>CMCIClientFT.getClass</code><i>(CMCIClient*</i><code>cl,</code>
-<br>
+<br/>
 <code>CMPIObjectPath*</code><i>op,</i>
-<br>
+<br/>
 <code>CMPIFlags</code><i>flags,</i>
-<br>
+<br/>
 <code>char**</code><i>properties,</i>
-<br>
+<br/>
 <code>CMPIStatus*</code><i>rc);</i>
-<br></pre>
+<br/></pre>
 <h2>Description</h2>
 <p>Get Class using <i>op</i> as reference. The content of the returned class structure can be controled using the <i>flags</i> parameter. </p>
 <p> Arguments are the client object pointer <i>cl</i>, ObjectPath object pointer <i>op</i> that contains namespace and classname components, <i>flags</i> to affect the returned class structure content, <i>properties</i> array, where if not NULL the members of the array define one or more Property names, and <i>rc</i> the CMPI return status (suppressed when NULL). </p>
@@ -30,19 +30,19 @@ description: "CMCIClientFT.getClass() – Get class as reference"
 <p>When successful the <code>CMCIClientFT.getClass()</code> function returns a pointer to a CMPIConstClass object and sets a successful status code in <i>rc</i>. When unsuccessful it returns NULL and sets the <i>rc</i> argument with the error code and and corresponding error string.</p>
 <h2>Errors</h2>
 <h2>Examples</h2>
-<p>CMCIClient&nbsp;<wbr>*cc;<br/>
-CMPIObjectPath&nbsp;<wbr>*&nbsp;<wbr>objectpath;<br/>
-CMPIInstance&nbsp;<wbr>*&nbsp;<wbr>instance;<br/>
-CMPIEnumeration&nbsp;<wbr>*&nbsp;<wbr>enumeration;<br/>
-CMPIClass&nbsp;<wbr>*class;<br/>
+<p>CMCIClient&nbsp;*cc;<br/>
+CMPIObjectPath&nbsp;*&nbsp;objectpath;<br/>
+CMPIInstance&nbsp;*&nbsp;instance;<br/>
+CMPIEnumeration&nbsp;*&nbsp;enumeration;<br/>
+CMPIClass&nbsp;*class;<br/>
 CMPIStatus status; </p>
-<p>/*&nbsp;<wbr>Setup a conncetion to the CIMOM&nbsp;<wbr>*/&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><br/>
-cc&nbsp;<wbr>=&nbsp;<wbr>cmciConnect(&quot;localhost&quot;, NULL, NULL, NULL, NULL, NULL); </p>
-<p>objectpath&nbsp;<wbr>=&nbsp;<wbr>newCMPIObjectPath(&quot;root/cimv2&quot;,&nbsp;<wbr>&quot;Linux_ComputerSystem&quot;, NULL);<br/>
-class&nbsp;<wbr>=&nbsp;<wbr>cc-&gt;ft-&gt;getClass(cc, objectpath, 0, NULL,&nbsp;<wbr>&amp;status); </p>
-<p>if&nbsp;<wbr>(!status.rc)&nbsp;<wbr>{ <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>fprintf(stderr, &quot;operation error code %d description %s,<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>status.rc, status.msg-&gt;hdl);<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>abort();</p>
+<p>/*&nbsp;Setup a conncetion to the CIMOM&nbsp;*/&nbsp;&nbsp;&nbsp;<br/>
+cc&nbsp;=&nbsp;cmciConnect(&quot;localhost&quot;, NULL, NULL, NULL, NULL, NULL); </p>
+<p>objectpath&nbsp;=&nbsp;newCMPIObjectPath(&quot;root/cimv2&quot;,&nbsp;&quot;Linux_ComputerSystem&quot;, NULL);<br/>
+class&nbsp;=&nbsp;cc-&gt;ft-&gt;getClass(cc, objectpath, 0, NULL,&nbsp;&amp;status); </p>
+<p>if&nbsp;(!status.rc)&nbsp;{ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fprintf(stderr, &quot;operation error code %d description %s,<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>status.rc, status.msg-&gt;hdl);<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>abort();</p>
 <p>}</p>
 <h2>Conforming To</h2>
 <h2>See Also</h2>

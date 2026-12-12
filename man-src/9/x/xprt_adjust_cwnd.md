@@ -4,6 +4,7 @@ name: "xprt_adjust_cwnd"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xprt_adjust_cwnd/"
+description: "xprt_adjust_cwnd - adjust transport congestion window"
 ---
 
 xprt_adjust_cwnd - adjust transport congestion window
@@ -15,7 +16,7 @@ xprt_adjust_cwnd - adjust transport congestion window
 <h2>Arguments</h2>
 
 <i>xprt</i>
-<dl><dd></dd><dd>pointer to xprt</dd></dl>
+<dl><dd>pointer to xprt</dd></dl>
  
 
  <i>task</i>

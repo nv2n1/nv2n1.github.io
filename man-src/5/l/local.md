@@ -44,7 +44,7 @@ description: "local.users – The SELinux local users configuration file"
 <dd>If MLS/MCS is configured, the range keyword.</dd></dl>
 <p> <i>range</i></p>
 <dl>
-<dd>The current and clearance levels that the user can run. These are separated by a hyphen &#8216;<code>&#8211;</code>&#8216; as shown in the <code>EXAMPLE</code> section.</dd></dl>
+<dd>The current and clearance levels that the user can run. These are separated by a hyphen &#8216;<code>--</code>&#8216; as shown in the <code>EXAMPLE</code> section.</dd></dl>
 </dl>
 <h2>Example</h2>
 <p># ./users/local.users<br/>

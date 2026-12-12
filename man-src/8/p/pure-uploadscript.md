@@ -11,7 +11,7 @@ description: "pure-uploadscript – Automatically run an external program after 
 <h2>Syntax</h2>
 <p>pure-uploadscript [<i>-p</i> &lt;<i>/path/to/pidfile</i>&gt;] [<i>-B</i>] [<i>-g</i> &lt;<i>gid</i>&gt;] [<i>-h</i>] <i>-r</i> &lt;<i>program to run</i>&gt; [<i>-u</i> &lt;<i>uid</i>&gt;]</p>
 <h2>Description</h2>
-<p>If Pure-FTPd is compiled with <code>&#8211;with-uploadscript</code> (default in binary distributions), and if the <code>-o</code> (or <code>&#8211;uploadscript</code>) is passed to the server, a named pipe called <code>/var/run/pure-ftpd.upload.pipe</code> is created. You will also notice an important file called <code>/var/run/pure-ftpd.upload.lock</code>, used for locking.<br/>
+<p>If Pure-FTPd is compiled with <code>--with-uploadscript</code> (default in binary distributions), and if the <code>-o</code> (or <code>--uploadscript</code>) is passed to the server, a named pipe called <code>/var/run/pure-ftpd.upload.pipe</code> is created. You will also notice an important file called <code>/var/run/pure-ftpd.upload.lock</code>, used for locking.<br/>
  After a successful upload, the file name is written to the pipe.<br/>
  <code>pure-uploadscript</code> reads this pipe to automatically run any program or script to process the newly uploaded file.</p>
 <h2>Options</h2>
@@ -20,7 +20,7 @@ description: "pure-uploadscript – Automatically run an external program after 
 <dd>Daemonize the process and fork it in background.</dd>
 <dt><code>-g</code> &lt;<i>gid</i>&gt;</dt>
 <dd>Switch the group ID to &lt;<i>gid</i>&gt;.</dd>
-<dt><code>-h</code> or <code>&#8211;help</code></dt>
+<dt><code>-h</code> or <code>--help</code></dt>
 <dd>Display available options.</dd>
 <dt><code>-r</code> &lt;<i>program to run</i>&gt;</dt>
 <dd>Tell what program/script to run. It has to be <i>an absolute filename</i>, the <code>PATH</code> environment variable is ignored. The first argument of that program will be the <i>unquoted</i> name of the newly uploaded file. Environment variables aren&#8217;t cleared. So don&#8217;t put sensitive data in them before calling pure-uploadscript if you switch uid.</dd>
@@ -34,17 +34,12 @@ description: "pure-uploadscript – Automatically run an external program after 
 <p><code>pure-ftpd</code> and <code>pure-uploadscript</code> are trying to limit security implications of such a feature.</p>
 <dl>
 <dt>&#8211; The pipe can only be created and opened by root. It must have perms 600, with uid 0, or it will be ignored.</dt>
-<dd>
-</dd><dt>&#8211; The argument passed to an external program/script is always an exact absolute path name. It doesn&#8217;t get fooled by <code>chroot()</code>ed environments, and by absolute or relative paths added to the STOR command.</dt>
-<dd>
-</dd><dt>&#8211; UID and GID are set just after parsing command-line options, and <code>pure-uploadscript</code> never gets back supervisor privileges.</dt>
-<dd>
-</dd><dt>&#8211; Descriptors to the pipe are never passed to external programs/scripts. So when UID switched, the target user can&#8217;t mess the pipe.</dt>
-<dd>
-</dd><dt>&#8211; Only regular files are processed, control characters are rejected, and a header+footer avoid partial file names.</dt>
-<dd>
-</dd><dt>&#8211; Two external programs/scripts can&#8217;t run at the same time. Uploads are always processed sequentially, in chronological order. This is to avoid denial-of-services by issuing a lot of simultaneous STOR commands in order to launch a fork bomb on the server. For this reason, your programs shouldn&#8217;t take a long time to complete (but they can run themselves in background) .</dt>
-<dd></dd></dl>
+<dt>&#8211; The argument passed to an external program/script is always an exact absolute path name. It doesn&#8217;t get fooled by <code>chroot()</code>ed environments, and by absolute or relative paths added to the STOR command.</dt>
+<dt>&#8211; UID and GID are set just after parsing command-line options, and <code>pure-uploadscript</code> never gets back supervisor privileges.</dt>
+<dt>&#8211; Descriptors to the pipe are never passed to external programs/scripts. So when UID switched, the target user can&#8217;t mess the pipe.</dt>
+<dt>&#8211; Only regular files are processed, control characters are rejected, and a header+footer avoid partial file names.</dt>
+<dt>&#8211; Two external programs/scripts can&#8217;t run at the same time. Uploads are always processed sequentially, in chronological order. This is to avoid denial-of-services by issuing a lot of simultaneous STOR commands in order to launch a fork bomb on the server. For this reason, your programs shouldn&#8217;t take a long time to complete (but they can run themselves in background) .</dt>
+</dl>
 <h2>Examples</h2>
 <p>A sample script could be : #! /bin/sh<br/>
  echo &quot;$1 uploaded&quot; | /usr/bin/mutt -s &quot;New upload : $1&quot; \ ftpadmin [at] dom.ai.n Never forget to quote (<code>&quot;variable&quot;</code>) all variables in all your shell scripts to avoid security flaws. </p>

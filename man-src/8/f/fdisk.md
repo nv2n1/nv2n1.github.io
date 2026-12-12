@@ -18,63 +18,63 @@ description: "fdisk – manipulate disk partition table"
 <p> CHS (Cylinder-Head-Sector) addressing is deprecated and not used by default. Please, do not follow old articles and recommendations with <code>fdisk -S &lt;n&gt; -H &lt;n&gt;</code> advices for SSD or 4K-sector devices. </p>
 <p> Note that <code><a href="/docs/linux/man/8-partx/">partx</a></code>(8) provides a rich interface for scripts to print disk layouts, <code>fdisk</code> is mostly designed for humans. Backward compatibility in the output of <code>fdisk</code> is not guaranteed. The input (the commands) should always be backward compatible.</p>
 <h2>Options</h2>
-<p><code>-b</code>, <code>&#8211;sector-size</code> <i>sectorsize</i></p>
+<p><code>-b</code>, <code>--sector-size</code> <i>sectorsize</i></p>
 <dl>
 <dd>Specify the sector size of the disk. Valid values are 512, 1024, 2048, and 4096. (Recent kernels know the sector size. Use this option only on old kernels or to override the kernel&#8217;s ideas.) Since util-linux-2.17, <code>fdisk</code> differentiates between logical and physical sector size. This option changes both sector sizes to <i>sectorsize</i>.</dd></dl>
-<p> <code>-B</code>, <code>&#8211;protect-boot</code></p>
+<p> <code>-B</code>, <code>--protect-boot</code></p>
 <dl>
 <dd>Don&#8217;t erase the beginning of the first disk sector when creating a new disk label. This feature is supported for GPT and MBR.</dd></dl>
-<p> <code>-c</code>, <code>&#8211;compatibility</code>[=<i>mode</i>]</p>
+<p> <code>-c</code>, <code>--compatibility</code>[=<i>mode</i>]</p>
 <dl>
 <dd>Specify the compatibility mode, &#8216;dos&#8217; or &#8216;nondos&#8217;. The default is non-DOS mode. For backward compatibility, it is possible to use the option without the <i>mode</i> argument &#8212; then the default is used. Note that the optional <i>mode</i> argument cannot be separated from the <code>-c</code> option by a space, the correct form is for example <code>-c</code>=<i>dos</i>.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display a help text and exit.</dd></dl>
-<p> <code>-L</code>, <code>&#8211;color</code>[=<i>when</i>]</p>
+<p> <code>-L</code>, <code>--color</code>[=<i>when</i>]</p>
 <dl>
-<dd>Colorize the output. The optional argument <i>when</i> can be <code>auto</code>, <code>never</code> or <code>always</code>. If the <i>when</i> argument is omitted, it defaults to <code>auto</code>. The colors can be disabled; for the current built-in default see the <code>&#8211;help</code> output. See also the <code>COLORS</code> section.</dd></dl>
-<p> <code>-l</code>, <code>&#8211;list</code></p>
+<dd>Colorize the output. The optional argument <i>when</i> can be <code>auto</code>, <code>never</code> or <code>always</code>. If the <i>when</i> argument is omitted, it defaults to <code>auto</code>. The colors can be disabled; for the current built-in default see the <code>--help</code> output. See also the <code>COLORS</code> section.</dd></dl>
+<p> <code>-l</code>, <code>--list</code></p>
 <dl>
 <dd>List the partition tables for the specified devices and then exit. </dd>
 <p> If no devices are given, the devices mentioned in <i>/proc/partitions</i> (if this file exists) are used. Devices are always listed in the order in which they are specified on the command-line, or by the kernel listed in <i>/proc/partitions</i>.</dl>
-<p> <code>-x</code>, <code>&#8211;list-details</code></p>
+<p> <code>-x</code>, <code>--list-details</code></p>
 <dl>
-<dd>Like <code>&#8211;list</code>, but provides more details.</dd></dl>
-<p> <code>&#8211;lock</code>[=<i>mode</i>]</p>
+<dd>Like <code>--list</code>, but provides more details.</dd></dl>
+<p> <code>--lock</code>[=<i>mode</i>]</p>
 <dl>
 <dd>Use exclusive BSD lock for device or file it operates. The optional argument <i>mode</i> can be <code>yes</code>, <code>no</code> (or 1 and 0) or <code>nonblock</code>. If the <i>mode</i> argument is omitted, it defaults to <code>&quot;yes&quot;</code>. This option overwrites environment variable <code>$LOCK_BLOCK_DEVICE</code>. The default is not to use any lock at all, but it&#8217;s recommended to avoid collisions with udevd or other tools.</dd></dl>
-<p> <code>-n</code>, <code>&#8211;noauto-pt</code></p>
+<p> <code>-n</code>, <code>--noauto-pt</code></p>
 <dl>
 <dd>Don&#8217;t automatically create a default partition table on empty device. The partition table has to be explicitly created by user (by command like &#8216;o&#8217;, &#8216;g&#8217;, etc.).</dd></dl>
-<p> <code>-o</code>, <code>&#8211;output</code> <i>list</i></p>
+<p> <code>-o</code>, <code>--output</code> <i>list</i></p>
 <dl>
-<dd>Specify which output columns to print. Use <code>&#8211;help</code> to get a list of all supported columns. </dd>
+<dd>Specify which output columns to print. Use <code>--help</code> to get a list of all supported columns. </dd>
 <p> The default list of columns may be extended if <i>list</i> is specified in the format <i>+list</i> (e.g., <code>-o +UUID</code>).</dl>
-<p> <code>-s</code>, <code>&#8211;getsz</code></p>
+<p> <code>-s</code>, <code>--getsz</code></p>
 <dl>
 <dd>Print the size in 512-byte sectors of each given block device. This option is DEPRECATED in favour of <code><a href="/docs/linux/man/8-blockdev/">blockdev</a></code>(8).</dd></dl>
-<p> <code>-t</code>, <code>&#8211;type</code> <i>type</i></p>
+<p> <code>-t</code>, <code>--type</code> <i>type</i></p>
 <dl>
 <dd>Enable support only for disklabels of the specified <i>type</i>, and disable support for all other types.</dd></dl>
-<p> <code>-u</code>, <code>&#8211;units</code>[=<i>unit</i>]</p>
+<p> <code>-u</code>, <code>--units</code>[=<i>unit</i>]</p>
 <dl>
 <dd>When listing partition tables, show sizes in &#8216;sectors&#8217; or in &#8216;cylinders&#8217;. The default is to show sizes in sectors. For backward compatibility, it is possible to use the option without the <i>unit</i> argument &#8212; then the default is used. Note that the optional <i>unit</i> argument cannot be separated from the <code>-u</code> option by a space, the correct form is for example &#8216;*-u=*<i>cylinders</i>&#8216;.</dd></dl>
-<p> <code>-C</code>, <code>&#8211;cylinders</code> <i>number</i></p>
+<p> <code>-C</code>, <code>--cylinders</code> <i>number</i></p>
 <dl>
 <dd>Specify the number of cylinders of the disk. I have no idea why anybody would want to do so.</dd></dl>
-<p> <code>-H</code>, <code>&#8211;heads</code> <i>number</i></p>
+<p> <code>-H</code>, <code>--heads</code> <i>number</i></p>
 <dl>
 <dd>Specify the number of heads of the disk. (Not the physical number, of course, but the number used for partition tables.) Reasonable values are 255 and 16.</dd></dl>
-<p> <code>-S</code>, <code>&#8211;sectors</code> <i>number</i></p>
+<p> <code>-S</code>, <code>--sectors</code> <i>number</i></p>
 <dl>
 <dd>Specify the number of sectors per track of the disk. (Not the physical number, of course, but the number used for partition tables.) A reasonable value is 63.</dd></dl>
-<p> <code>-w</code>, <code>&#8211;wipe</code> <i>when</i></p>
+<p> <code>-w</code>, <code>--wipe</code> <i>when</i></p>
 <dl>
 <dd>Wipe filesystem, RAID and partition-table signatures from the device, in order to avoid possible collisions. The argument <i>when</i> can be <code>auto</code>, <code>never</code> or <code>always</code>. When this option is not given, the default is <code>auto</code>, in which case signatures are wiped only when in interactive mode. In all cases detected signatures are reported by warning messages before a new partition table is created. See also <code><a href="/docs/linux/man/8-wipefs/">wipefs</a></code>(8) command.</dd></dl>
-<p> <code>-W</code>, <code>&#8211;wipe-partitions</code> <i>when</i></p>
+<p> <code>-W</code>, <code>--wipe-partitions</code> <i>when</i></p>
 <dl>
 <dd>Wipe filesystem, RAID and partition-table signatures from a newly created partitions, in order to avoid possible collisions. The argument <i>when</i> can be <code>auto</code>, <code>never</code> or <code>always</code>. When this option is not given, the default is <code>auto</code>, in which case signatures are wiped only when in interactive mode and after confirmation by user. In all cases detected signatures are reported by warning messages before a new partition is created. See also <code><a href="/docs/linux/man/8-wipefs/">wipefs</a></code>(8) command.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
 <dd>Display version information and exit.</dd></dl>
 <h2>Devices</h2>
@@ -150,7 +150,7 @@ description: "fdisk – manipulate disk partition table"
 <dd>use visible padding characters.</dd></dl>
 <p> <code>LOCK_BLOCK_DEVICE</code>=&lt;mode&gt;</p>
 <dl>
-<dd>use exclusive BSD lock. The mode is &quot;1&quot; or &quot;0&quot;. See <code>&#8211;lock</code> for more details.</dd></dl>
+<dd>use exclusive BSD lock. The mode is &quot;1&quot; or &quot;0&quot;. See <code>--lock</code> for more details.</dd></dl>
 <h2>Authors</h2>
 <p>The original version was written by Andries E. Brouwer, A. V. Le Blanc and others.</p>
 <h2>See Also</h2>

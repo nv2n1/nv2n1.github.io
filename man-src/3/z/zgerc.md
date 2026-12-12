@@ -21,7 +21,7 @@ description: "zgerc.f –"
  A := alpha*x*y**H + A,
  where alpha is a scalar, x is an m element vector, y is an n element
  vector and A is an m by n matrix.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>M</i> </dd>
@@ -63,7 +63,7 @@ description: "zgerc.f –"
  On entry, LDA specifies the first dimension of A as declared
  in the calling (sub) program. LDA must be at least
  max( 1, m ).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -82,7 +82,7 @@ description: "zgerc.f –"
  Jeremy Du Croz, Nag Central Office.
  Sven Hammarling, Nag Central Office.
  Richard Hanson, Sandia National Labs.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 131 of file zgerc.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

@@ -25,8 +25,7 @@ description: "XDrawString, XDrawString16 – draw text characters"
 <dt><i>string</i></dt>
 <dd>Specifies the character string.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the x and y coordinates, which are relative to the origin of the specified drawable and define the origin of the first character.</dd></dl>
 <h2>Description</h2>
 <p>Each character image, as defined by the font in the GC, is treated as an additional mask for a fill operation on the drawable. The drawable is modified only where the font character has a bit set to 1. For fonts defined with 2-byte matrix indexing and used with <code>XDrawString16</code>, each byte is used as a byte2 with a byte1 of zero. </p>

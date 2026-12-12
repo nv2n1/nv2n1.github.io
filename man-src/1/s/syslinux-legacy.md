@@ -15,8 +15,7 @@ description: "syslinux – install the SYSLINUX bootloader on a FAT filesystem"
 <p> <code>Syslinux</code> is a boot loader for the Linux operating system which operates off an MS-DOS/Windows FAT filesystem. It is intended to simplify first-time installation of Linux, and for creation of rescue and other special-purpose boot disks. </p>
 <p> In order to create a bootable Linux floppy using <code>Syslinux</code>, prepare a normal MS-DOS formatted floppy. Copy one or more Linux kernel files to it, then execute the command:</p>
 <dl>
-<dt>
-</dt><dd> <code>syslinux /dev/fd0</code></dd></dl>
+<dd> <code>syslinux /dev/fd0</code></dd></dl>
 <p> This will alter the boot sector on the disk and copy a file named LDLINUX.SYS into its root directory. </p>
 <p> On boot time, by default, the kernel will be loaded from the image named LINUX on the boot floppy. This default can be changed, see the section on the <code>syslinux</code> configuration file. </p>
 <p> If the Shift or Alt keys are held down during boot, or the Caps or Scroll locks are set, <code>syslinux</code> will display a <code>lilo</code>(8) -style &quot;boot:&quot; prompt. The user can then type a kernel file name followed by any kernel parameters. The <code>syslinux</code> loader does not need to know about the kernel file in advance; all that is required is that it is a file located in the root directory on the disk. </p>
@@ -40,8 +39,7 @@ description: "syslinux – install the SYSLINUX bootloader on a FAT filesystem"
 <dl>
 <dt><code>default</code> <i>kernel</i> [ <i>options &#8230;</i> ]</dt>
 <dd> Sets the default command line. If <code>syslinux</code> boots automatically, it will act just as if the entries after &quot;default&quot; had been typed in at the &quot;boot:&quot; prompt.</dd>
-<dt>
-</dt><dd> If no configuration file is present, or no &quot;default&quot; entry is present in the configuration file, the default is &quot;linux auto&quot;.</dd>
+<dd> If no configuration file is present, or no &quot;default&quot; entry is present in the configuration file, the default is &quot;linux auto&quot;.</dd>
 <dt>NOTE: Earlier versions of SYSLINUX used to automatically</dt>
 <dd> append the string &quot;auto&quot; to whatever the user specified using the DEFAULT command. As of version 1.54, this is no longer true, as it caused problems when using a shell as a substitute for &quot;init.&quot; You may want to include this option manually.</dd>
 <dt><code>append</code><i> options &#8230;</i></dt>
@@ -49,18 +47,16 @@ description: "syslinux – install the SYSLINUX bootloader on a FAT filesystem"
 &nbsp;&quot;append&quot;&nbsp;option.</dd></dl>
 <pre>
 <code>label&nbsp;</code><i>label</i>
-<dl><dt></dt><dd><code>kernel&nbsp;</code><i>image</i>
+<dl><dd><code>kernel&nbsp;</code><i>image</i>
 <code>append&nbsp;</code><i>options ...</i>
 </dd></dl>
 </pre>
 <dl>
-<dt>
-</dt><dd> Indicates that if <i>label</i> is entered as the kernel to boot, <code>syslinux</code> should instead boot <i>image</i>, and the specified &quot;append&quot; options should be used instead of the ones specified in the global section of the file (before the first &quot;label&quot; command.) The default for <i>image</i> is the same as <i>label</i>, and if no &quot;append&quot; is given the default is to use the global entry (if any). Use &quot;append -&quot; to use no options at all. Up to 128 &quot;label&quot; entries are permitted.</dd>
+<dd> Indicates that if <i>label</i> is entered as the kernel to boot, <code>syslinux</code> should instead boot <i>image</i>, and the specified &quot;append&quot; options should be used instead of the ones specified in the global section of the file (before the first &quot;label&quot; command.) The default for <i>image</i> is the same as <i>label</i>, and if no &quot;append&quot; is given the default is to use the global entry (if any). Use &quot;append -&quot; to use no options at all. Up to 128 &quot;label&quot; entries are permitted.</dd>
 <dl>
 <dt><code>Notes:</code></dt>
 <dd> Labels are mangled as if they were DOS filenames, and must be unique after mangling. For example, two labels &quot;v2.1.30&quot; and &quot;v2.1.31&quot; will not be distinguishable.</dd>
-<dt>
-</dt><dd> The &quot;image&quot; doesn&#8217;t have to be a Linux kernel; it can be a boot sector or a COMBOOT file (see below.)</dd></dl>
+<dd> The &quot;image&quot; doesn&#8217;t have to be a Linux kernel; it can be a boot sector or a COMBOOT file (see below.)</dd></dl>
 </dl>
 <dl>
 <dt><code>implicit&nbsp;</code><i>flag_val</i></dt>
@@ -69,14 +65,12 @@ description: "syslinux – install the SYSLINUX bootloader on a FAT filesystem"
 <dd> Indicates how long to wait at the &quot;boot:&quot; prompt until booting automatically, in units of 1/10 s. The timeout is cancelled as soon as the user types anything on the keyboard, the assumption being that the user will complete the command line already begun. A timeout of zero will disable the timeout completely, this is also the default. The maximum possible timeout value is 35996; corresponding to just below one hour.</dd>
 <dt><code>serial</code> <i>port</i> [ <i>baudrate</i> ]</dt>
 <dd> Enables a serial port to act as the console. &quot;port&quot; is a number (0 = /dev/ttyS0 = COM1, etc.); if &quot;baudrate&quot; is omitted, the baud rate defaults to 9600 bps. The serial parameters are hardcoded to be 8 bits, no parity, 1 stop bit.</dd>
-<dt>
-</dt><dd> For this directive to be guaranteed to work properly, it should be the first directive in the configuration file.</dd>
+<dd> For this directive to be guaranteed to work properly, it should be the first directive in the configuration file.</dd>
 <dt><code>font&nbsp;</code><i>filename</i></dt>
 <dd> Load a font in .psf format before displaying any output (except the copyright line, which is output as ldlinux.sys itself is loaded.) <code>syslinux</code> only loads the font onto the video card; if the .psf file contains a Unicode table it is ignored. This only works on EGA and VGA cards; hopefully it should do nothing on others.</dd>
 <dt><code>kbdmap&nbsp;</code><i>keymap</i></dt>
 <dd> Install a simple keyboard map. The keyboard remapper used is <i>very</i> simplistic (it simply remaps the keycodes received from the BIOS, which means that only the key combinations relevant in the default layout &#8211; usually U.S. English &#8211; can be mapped) but should at least help people with AZERTY keyboard layout and the locations of = and , (two special characters used heavily on the Linux kernel command line.)</dd>
-<dt>
-</dt><dd> The included program <code>keytab-lilo.pl</code>(8) from the <code>lilo</code>(8)<br/>
+<dd> The included program <code>keytab-lilo.pl</code>(8) from the <code>lilo</code>(8)<br/>
 &nbsp;distribution can be used to create such keymaps.</dd>
 <dt><code>display&nbsp;</code><i>filename</i></dt>
 <dd> Displays the indicated file on the screen at boot time (before the boot: prompt, if displayed). Please see the section below on DISPLAY files. If the file is missing, this option is simply ignored.</dd>
@@ -96,11 +90,9 @@ filename
 filename
 </code></pre>
 <dl>
-<dt>
-</dt><dd> Displays the indicated file on the screen when a function key is pressed at the &quot;boot:&quot; prompt. This can be used to implement pre-boot online help (presumably for the kernel command line options.)</dd></dl>
+<dd> Displays the indicated file on the screen when a function key is pressed at the &quot;boot:&quot; prompt. This can be used to implement pre-boot online help (presumably for the kernel command line options.)</dd></dl>
 <dl>
-<dt>
-</dt><dd> When using the serial console, press <i>&lt;Ctrl-F&gt;&lt;digit&gt;</i> to get to the help screens, e.g. <i>&lt;Ctrl-F&gt;2</i> to get to the f2 screen. For f10-f12, hit <i>&lt;Ctrl-F&gt;A</i>, <i>&lt;Ctrl-F&gt;B</i>, <i>&lt;Ctrl-F&gt;C</i>. For compatiblity with earlier versions, f10 can also be entered as <i>&lt;Ctrl-F&gt;0</i>.</dd></dl>
+<dd> When using the serial console, press <i>&lt;Ctrl-F&gt;&lt;digit&gt;</i> to get to the help screens, e.g. <i>&lt;Ctrl-F&gt;2</i> to get to the f2 screen. For f10-f12, hit <i>&lt;Ctrl-F&gt;A</i>, <i>&lt;Ctrl-F&gt;B</i>, <i>&lt;Ctrl-F&gt;C</i>. For compatiblity with earlier versions, f10 can also be entered as <i>&lt;Ctrl-F&gt;0</i>.</dd></dl>
 <h3>Display file format</h3>
 <p> DISPLAY and function-key help files are text files in either DOS or UNIX format (with or without <i>&lt;CR&gt;</i>). In addition, the following special codes are interpreted:</p>
 <dl>
@@ -108,8 +100,7 @@ filename
 <dd> Clear the screen, home the cursor. Note that the screen is filled with the current display color.</dd>
 <dt><i>&lt;SI&gt;&lt;bg&gt;&lt;fg&gt;</i>, <i>&lt;SI&gt;</i> = <i>&lt;Ctrl-O&gt;</i> = ASCII 15</dt>
 <dd> Set the display colors to the specified background and foreground colors, where <i>&lt;bg&gt;</i> and <i>&lt;fg&gt;</i> are hex digits, corresponding to the standard PC display attributes:</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 0 = black          8 = dark grey
 1 = dark blue      9 = bright blue
@@ -120,27 +111,21 @@ filename
 6 = brown          e = yellow
 7 = light grey     f = white
 </pre>
-</dd><dt>
-</dt><dd> Picking a bright color (8-f) for the background results in the corresponding dark color (0-7), with the foreground flashing.</dd>
-<dt>
-</dt><dd> colors are not visible over the serial console.</dd>
+</dd><dd> Picking a bright color (8-f) for the background results in the corresponding dark color (0-7), with the foreground flashing.</dd>
+<dd> colors are not visible over the serial console.</dd>
 <dt><i>&lt;CAN&gt;</i>filename<i>&lt;newline&gt;</i>, <i>&lt;CAN&gt;</i> = <i>&lt;Ctrl-X&gt;</i> = ASCII 24</dt>
 <dd> If a VGA display is present, enter graphics mode and display the graphic included in the specified file. The file format is an ad hoc format called LSS16; the included Perl program &quot;ppmtolss16&quot; can be used to produce these images. This Perl program also includes the file format specification.</dd>
-<dt>
-</dt><dd> The image is displayed in 640&#215;480 16-color mode. Once in graphics mode, the display attributes (set by <i>&lt;SI&gt;</i> code sequences) work slightly differently: the background color is ignored, and the foreground colors are the 16 colors specified in the image file. For that reason, ppmtolss16 allows you to specify that certain colors should be assigned to specific color indicies.</dd>
-<dt>
-</dt><dd> Color indicies 0 and 7, in particular, should be chosen with care: 0 is the background color, and 7 is the color used for the text printed by SYSLINUX itself.</dd>
+<dd> The image is displayed in 640&#215;480 16-color mode. Once in graphics mode, the display attributes (set by <i>&lt;SI&gt;</i> code sequences) work slightly differently: the background color is ignored, and the foreground colors are the 16 colors specified in the image file. For that reason, ppmtolss16 allows you to specify that certain colors should be assigned to specific color indicies.</dd>
+<dd> Color indicies 0 and 7, in particular, should be chosen with care: 0 is the background color, and 7 is the color used for the text printed by SYSLINUX itself.</dd>
 <dt><i>&lt;EM&gt;</i>, <i>&lt;EM&gt;</i> = <i>&lt;Ctrl-U&gt;</i> = ASCII 25</dt>
 <dd> If we are currently in graphics mode, return to text mode.</dd>
 <dt><i>&lt;DLE&gt;</i>..<i>&lt;ETB&gt;</i><code>, </code><i>&lt;Ctrl-P&gt;</i>..<i>&lt;Ctrl-W&gt;</i> = ASCII 16-23</dt>
 <dd> These codes can be used to select which modes to print a certain part of the message file in. Each of these control characters select a specific set of modes (text screen, graphics screen, serial port) for which the output is actually displayed:</dd>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Character Text Graph Serial-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --&lt;DLE&gt; = &lt;Ctrl - P&gt; = ASCII 16 No No No&lt;DC1&gt; = &lt;Ctrl - Q&gt; = ASCII 17 Yes No No&lt;DC2&gt; = &lt;Ctrl - R&gt; = ASCII 18 No Yes No&lt;DC3&gt; = &lt;Ctrl - S&gt; = ASCII 19 Yes Yes No&lt;DC4&gt; = &lt;Ctrl - T&gt; = ASCII 20 No No Yes&lt;NAK&gt; = &lt;Ctrl - U&gt; = ASCII 21 Yes No Yes&lt;SYN&gt; = &lt;Ctrl - V&gt; = ASCII 22 No Yes Yes&lt;ETB&gt; = &lt;Ctrl - W&gt; = ASCII 23 Yes Yes Yes
 </code></pre>
-</dd><dt>
-</dt><dd> For example: </dd>
+</dd><dd> For example: </dd>
 <pre>
 &lt;DC1&gt;Text mode&lt;DC2&gt;Graphics mode&lt;DC4&gt;Serial port&lt;ETB&gt;
 </pre>

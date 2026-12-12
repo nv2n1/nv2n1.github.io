@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemfile_size"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemfile_size/"
+description: "std::experimental::filesystem::file_size - std::experimental::filesystem::file_size"
 ---
 
 std::experimental::filesystem::file_size - std::experimental::filesystem::file_size
@@ -55,12 +56,12 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;File size = 1 
-&nbsp;<wbr>&nbsp;filesystem error: cannot get file size: Is a directory [/dev]
+&nbsp;&nbsp;File size = 1 
+&nbsp;&nbsp;filesystem error: cannot get file size: Is a directory [/dev]
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;changes the size of a regular file by truncation or zero-fill 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;changes the size of a regular file by truncation or zero-fill 
 resize_file <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;determines available free space on the file system 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;determines available free space on the file system 
 space <i>(function)</i> 

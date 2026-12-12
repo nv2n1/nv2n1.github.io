@@ -34,8 +34,7 @@ description: "Test::Lintian — Check Lintian files for issues"
 <p> This sub uses a Data file (see &#8220;load_profile_for_test ([PROFNAME[, INC&#8230;]])&#8221;). </p>
 <p> OPTS may contain the following key/value pairs:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>filter</dt>
 <dd>If defined, it is a filter function that examines <tt>$_</tt> (or its first argument) and returns a truth value if <tt>$_</tt> should be considered or false otherwise. <tt>$_</tt> will be the path to the current file (or dir) in question; it may be relative or absolute. </dd>
 <p> NB: <i>all</i> elements in CHECKS are subject to the filter. </p>
@@ -44,7 +43,7 @@ description: "Test::Lintian — Check Lintian files for issues"
 <dd>If defined and a truth value, the desc files are expected to contain translations. Otherwise, they must be regular checks.</dd></dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <dt>test_load_profiles(ROOT, INC&#8230;)</dt>
 <dd>Test that all profiles in <i>ROOT/profiles</i> are loadable. INC will be the INC path used as include path for the profile. </dd>
 <p> If INC is omitted, then the include path will consist of (ROOT, &#8216;/usr/share/lintian&#8217;). Otherwise, INC will be used as is (and should include ROOT). </p>
@@ -58,15 +57,14 @@ description: "Test::Lintian — Check Lintian files for issues"
 <p> All data files created at compile time or in the file scope will be loaded immediately (instead of lazily as done during the regular runs). This is done to spot missing data files or typos in their names. Therefore, this sub will load a profile if one hasn&#8217;t been loaded already. (see &#8220;load_profile_for_test ([PROFNAME[, INC&#8230;]])&#8221;) </p>
 <p> OPTS may contain the following key/value pairs:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>filter</dt>
 <dd>If defined, it is a filter function that examines <tt>$_</tt> (or its first argument) and returns a truth value if <tt>$_</tt> should be considered or false otherwise. <tt>$_</tt> will be the path to the current file (or dir) in question; it may be relative or absolute. </dd>
 <p> NB: filter is <i>not</i> used if CHECKNAMES is given. </p>
 <p> CAVEAT: If the filter rejects a directory, none of the files in it will be considered either. Even if the filter accepts a file, that file will only be processed if it has the proper extension (i.e. with <i>.desc</i>).</dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <dt>test_tags_implemented ([OPTS, ]DIR[, CHECKNAMES&#8230;])</dt>
 <dd>Test a given check implements all the tags listed in its desc file. For planning purposes, each check counts as one test and the call itself do one additional check. So if 10 checks are tested, the plan should account for 11 tests. </dd>
 <p> This is a simple scan of the source code looking asserting that the tag names <i>appear</i> (in the actual code part). For a vast majority of Lintian&#8217;s tags it is reliable enough to be useful. However it has false-positives and false-negatives &#8211; the former can be handled via &#8220;exclude-pattern&#8221; (see below). </p>
@@ -74,8 +72,7 @@ description: "Test::Lintian — Check Lintian files for issues"
 <p> CHECKNAMES is a list of the check names. If CHECKNAMES is given, only the checks in this list will be processed. Otherwise, all the checks in DIR will be processed. </p>
 <p> The optional parameter OPTS is a hashref. If passed it must be the first argument. The following key/value pairs are defined:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>exclude-pattern</dt>
 <dd>The value is assumed to be a regex (or a string describing a regex). Any tag matching this regex will be excluded from this test and is assumed to be implemented (regardless of whether that is true or not). </dd>
 <p> This is useful for avoiding false-positives with cases like: </p>

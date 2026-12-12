@@ -1088,8 +1088,7 @@ description: "XmRowColumn — The RowColumn widget class"
 <dt><code>XmNentryAlignment</code></dt>
 <dd>Specifies the alignment type for children that are subclasses of <code>XmLabel</code> or <code>XmLabelGadget</code> when <code>XmNisAligned</code> is enabled. The following are textual alignment types:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmALIGNMENT_BEGINNING</code> (default)</dd>
 <dt> &bull;</dt>
@@ -1109,8 +1108,7 @@ description: "XmRowColumn — The RowColumn widget class"
 <dt><code>XmNentryVerticalAlignment</code></dt>
 <dd>Specifies the type of vertical alignment for children that are subclasses of <code>XmLabel</code>, <code>XmLabelGadget, and</code> <code>XmText</code>. This resource is invalid if <code>XmNorientation</code> is <code>XmVERTICAL</code> and <code>XmNpacking</code> is <code>XmPACK_TIGHT</code>, because this layout preserves variable heights among the children. The vertical alignment types include:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmALIGNMENT_BASELINE_BOTTOM</code></dt>
 <dd>Causes the bottom baseline of all children in a row to be aligned. This resource is applicable only when all children in a row contain textual data.</dd>
 <dt><code>XmALIGNMENT_BASELINE_TOP</code></dt>
@@ -1165,8 +1163,7 @@ description: "XmRowColumn — The RowColumn widget class"
 <dt><code>XmNpopupEnabled</code></dt>
 <dd>Allows the menu system to enable keyboard input (accelerators and mnemonics) defined for the Popup menu pane and any of its submenus. The Popup menu pane needs to be informed whenever its accessibility to the user changes because posting of the Popup menu pane is controlled by the application. This resource can take four values, including:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmPOPUP_KEYBOARD</code></dt>
 <dd>Specifies that the keyboard input&#8212;accelerators and mnemonics&#8212;defined for the Popup menu pane and any of its submenus is enabled. This is the default.</dd>
 <dt><code>XmPOPUP_DISABLED</code></dt>
@@ -1191,8 +1188,7 @@ description: "XmRowColumn — The RowColumn widget class"
 <dt><code>XmNrowColumnType</code></dt>
 <dd>Specifies the type of RowColumn widget to be created. It is a nonstandard resource that cannot be changed after it is set. If an application uses any of the convenience routines, except <code>XmCreateRowColumn</code>, this resource is automatically forced to the appropriate value by the convenience routine. If an application uses the Xt Intrinsics API to create its RowColumn widgets, it must specify this resource itself. The set of possible settings for this resource are</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmWORK_AREA</code> (default)</dd>
 <dt> &bull;</dt>
@@ -1641,8 +1637,7 @@ description: "XmRowColumn — The RowColumn widget class"
 <dt><code>XmNbuttonType</code></dt>
 <dd>This resource is for use with the simple menu creation routines. It specifies a list of button types associated with the buttons to be created. The list contains one element for each button, separator, and title created. If this resource is not specified, each button in a MenuBar is a CascadeButtonGadget, each button in a RadioBox or CheckBox is a ToggleButtonGadget, and each button in any other type of RowColumn widget is a PushButtonGadget. Each button type is of type <code>XmButtonType</code>, an enumeration with the following possible values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmCASCADEBUTTON</code></dt>
 <dd>Specifies a CascadeButtonGadget for a MenuBar, Popup menu pane, or Pulldown menu pane.</dd>
 <dt><code>XmCHECKBUTTON</code></dt>

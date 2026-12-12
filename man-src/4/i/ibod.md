@@ -4,6 +4,7 @@ name: "ibod"
 section: "4"
 letter: "i"
 url: "/docs/linux/man/4-ibod/"
+description: "ibod.cf - configuration file for ibod (ISDN Bandwidth On Demand)"
 ---
 
 ibod.cf - configuration file for ibod (ISDN Bandwidth On Demand) 

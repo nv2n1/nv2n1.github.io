@@ -10,13 +10,13 @@ description: "whoami – print effective userid"
 
 <p> whoami &#8211; print effective userid </p>
 <h2>SYNOPSIS</h2>
-<p> <code>whoami</code> [<i>,OPTION/</i>]&#8230;</p>
+<p> <code>whoami</code> [<i>OPTION</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Print the user name associated with the current effective user ID. Same as id <code>-un</code>.</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Richard Mlynarik.</p>

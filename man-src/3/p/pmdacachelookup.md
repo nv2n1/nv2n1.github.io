@@ -11,11 +11,11 @@ description: "pmdaCacheStore, pmdaCacheStoreKey, pmdaCacheLookup, pmdaCacheLooku
 <h2>C Synopsis</h2>
 <p><code> #include &lt;pcp/pmapi.h&gt;<br/>
  #include &lt;pcp/pmda.h&gt; </p>
-<p> int pmdaCacheStore(pmInDom </code><i>indom</i>, int <i>flags</i>, const char&nbsp;<wbr>*<i>name</i>, void&nbsp;<wbr>*<i>private</i>); </p>
-<p> int pmdaCacheStoreKey(pmInDom <i>indom</i>, int <i>flags</i>, const char&nbsp;<wbr>*<i>name</i>, int&nbsp;<wbr><i>keylen</i>, const void&nbsp;<wbr>*<i>key</i>, void&nbsp;<wbr>*<i>private</i>); </p>
-<p> int pmdaCacheLookup(pmInDom <i>indom</i>, int <i>inst</i>, char **<i>name</i>, void&nbsp;<wbr>**<i>private</i>); </p>
-<p> int pmdaCacheLookupName(pmInDom <i>indom</i>, const char *<i>name</i>, int&nbsp;<wbr>*<i>inst</i>, void&nbsp;<wbr>**<i>private</i>); </p>
-<p> int pmdaCacheLookupKey(pmInDom <i>indom</i>, const char *<i>name</i>, int&nbsp;<wbr><i>keylen</i>, const void&nbsp;<wbr>*<i>key</i>, char **<i>oname</i>, int&nbsp;<wbr>*<i>inst</i>, void&nbsp;<wbr>**<i>private</i>); </p>
+<p> int pmdaCacheStore(pmInDom </code><i>indom</i>, int <i>flags</i>, const char&nbsp;*<i>name</i>, void&nbsp;*<i>private</i>); </p>
+<p> int pmdaCacheStoreKey(pmInDom <i>indom</i>, int <i>flags</i>, const char&nbsp;*<i>name</i>, int&nbsp;<i>keylen</i>, const void&nbsp;*<i>key</i>, void&nbsp;*<i>private</i>); </p>
+<p> int pmdaCacheLookup(pmInDom <i>indom</i>, int <i>inst</i>, char **<i>name</i>, void&nbsp;**<i>private</i>); </p>
+<p> int pmdaCacheLookupName(pmInDom <i>indom</i>, const char *<i>name</i>, int&nbsp;*<i>inst</i>, void&nbsp;**<i>private</i>); </p>
+<p> int pmdaCacheLookupKey(pmInDom <i>indom</i>, const char *<i>name</i>, int&nbsp;<i>keylen</i>, const void&nbsp;*<i>key</i>, char **<i>oname</i>, int&nbsp;*<i>inst</i>, void&nbsp;**<i>private</i>); </p>
 <p> int pmdaCacheOp(pmInDom <i>indom</i>, int <i>op</i>); </p>
 <p> int pmdaCachePurge(pmInDom <i>indom</i>, time_t <i>recent</i>); </p>
 <p> int pmdaCacheResize(pmInDom <i>indom</i>, int <i>maximum</i>); </p>

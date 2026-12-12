@@ -11,8 +11,8 @@ description: "postsuper – Postfix superintendent"
 <p> postsuper &#8211; Postfix superintendent </p>
 <h2>SYNOPSIS</h2>
 <p> <code>postsuper</code> [<code>-psSv</code>] [<code>-c </code><i>config_dir</i>] [<code>-d </code><i>queue_id</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-h&nbsp;</code><i>queue_id</i>]&nbsp;[<code>-H&nbsp;</code><i>queue_id</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-r&nbsp;</code><i>queue_id</i>]&nbsp;[<i>directory &#8230;</i>]</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-h&nbsp;</code><i>queue_id</i>]&nbsp;[<code>-H&nbsp;</code><i>queue_id</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-r&nbsp;</code><i>queue_id</i>]&nbsp;[<i>directory &#8230;</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code><a href="/docs/linux/man/1-postsuper/">postsuper</a></code>(1) command does maintenance jobs on the Postfix queue. Use of the command is restricted to the superuser. See the <code><a href="/docs/linux/man/1-postqueue/">postqueue</a></code>(1) command for unprivileged queue operations such as listing or flushing the mail queue. </p>
 <p> By default, <code><a href="/docs/linux/man/1-postsuper/">postsuper</a></code>(1) performs the operations requested with the <code>-s</code> and <code>-p</code> command-line options on all Postfix queue directories &#8211; this includes the <code>incoming</code>, <code>active</code> and <code>deferred</code> directories with mail files and the <code>bounce</code>, <code>defer</code>, <code>trace</code> and <code>flush</code> directories with log files. </p>
@@ -22,7 +22,7 @@ description: "postsuper – Postfix superintendent"
 <dd> The <code>main.cf</code> configuration file is in the named directory instead of the default configuration directory. See also the MAIL_CONFIG environment setting below.</dd>
 <dt><code>-d </code><i>queue_id</i></dt>
 <dd> Delete one message with the named queue ID from the named mail queue(s) (default: <code>hold</code>, <code>incoming</code>, <code>active</code> and <code>deferred</code>). </dd>
-<p> To delete multiple files, specify the <code>-d</code> option multiple times, or specify a <i>queue_id</i> of <code>&#8211;</code> to read queue IDs from standard input. For example, to delete all mail with exactly one recipient <code>user [at] example.com</code>: </p>
+<p> To delete multiple files, specify the <code>-d</code> option multiple times, or specify a <i>queue_id</i> of <code>--</code> to read queue IDs from standard input. For example, to delete all mail with exactly one recipient <code>user [at] example.com</code>: </p>
 <pre><code>
 mailq | tail - n + 2 | grep - v '^ *(' | awk  'BEGIN { RS = "" }
 #$7 = sender, $8 = recipient1, $9 = recipient2
@@ -46,13 +46,13 @@ mailq | tail - n + 2 | grep - v '^ *(' | awk  'BEGIN { RS = "" }
 </dl>
 <dt><code>-h </code><i>queue_id</i></dt>
 <dd> Put mail &quot;on hold&quot; so that no attempt is made to deliver it. Move one message with the named queue ID from the named mail queue(s) (default: <code>incoming</code>, <code>active</code> and <code>deferred</code>) to the <code>hold</code> queue. </dd>
-<p> To hold multiple files, specify the <code>-h</code> option multiple times, or specify a <i>queue_id</i> of <code>&#8211;</code> to read queue IDs from standard input. </p>
+<p> To hold multiple files, specify the <code>-h</code> option multiple times, or specify a <i>queue_id</i> of <code>--</code> to read queue IDs from standard input. </p>
 <p> Specify &quot;<code>-h ALL</code>&quot; to hold all messages; for example, specify &quot;<code>-h ALL deferred</code>&quot; to hold all mail in the <code>deferred</code> queue. As a safety measure, the word <code>ALL</code> must be specified in upper case. </p>
 <p> Note: while mail is &quot;on hold&quot; it will not expire when its time in the queue exceeds the <code>maximal_queue_lifetime</code> or <code>bounce_queue_lifetime</code> setting. It becomes subject to expiration after it is released from &quot;hold&quot;. </p>
 <p> This feature is available in Postfix 2.0 and later.</p>
 <dt><code>-H </code><i>queue_id</i></dt>
 <dd> Release mail that was put &quot;on hold&quot;. Move one message with the named queue ID from the named mail queue(s) (default: <code>hold</code>) to the <code>deferred</code> queue. </dd>
-<p> To release multiple files, specify the <code>-H</code> option multiple times, or specify a <i>queue_id</i> of <code>&#8211;</code> to read queue IDs from standard input. </p>
+<p> To release multiple files, specify the <code>-H</code> option multiple times, or specify a <i>queue_id</i> of <code>--</code> to read queue IDs from standard input. </p>
 <p> Note: specify &quot;<code>postsuper -r</code>&quot; to release mail that was kept on hold for a significant fraction of <code>$maximal_queue_lifetime</code> or <code>$bounce_queue_lifetime</code>, or longer. </p>
 <p> Specify &quot;<code>-H ALL</code>&quot; to release all mail that is &quot;on hold&quot;. As a safety measure, the word <code>ALL</code> must be specified in upper case. </p>
 <p> This feature is available in Postfix 2.0 and later.</p>
@@ -60,7 +60,7 @@ mailq | tail - n + 2 | grep - v '^ *(' | awk  'BEGIN { RS = "" }
 <dd> Purge old temporary files that are left over after system or software crashes.</dd>
 <dt><code>-r </code><i>queue_id</i></dt>
 <dd> Requeue the message with the named queue ID from the named mail queue(s) (default: <code>hold</code>, <code>incoming</code>, <code>active</code> and <code>deferred</code>). </dd>
-<p> To requeue multiple files, specify the <code>-r</code> option multiple times, or specify a <i>queue_id</i> of <code>&#8211;</code> to read queue IDs from standard input. </p>
+<p> To requeue multiple files, specify the <code>-r</code> option multiple times, or specify a <i>queue_id</i> of <code>--</code> to read queue IDs from standard input. </p>
 <p> Specify &quot;<code>-r ALL</code>&quot; to requeue all messages. As a safety measure, the word <code>ALL</code> must be specified in upper case. </p>
 <p> A requeued message is moved to the <code>maildrop</code> queue, from where it is copied by the <code><a href="/docs/linux/man/8-pickup/">pickup</a></code>(8) and <code><a href="/docs/linux/man/8-cleanup/">cleanup</a></code>(8) daemons to a new queue file. In many respects its handling differs from that of a new local submission.</p>
 <dl>
@@ -73,8 +73,7 @@ mailq | tail - n + 2 | grep - v '^ *(' | awk  'BEGIN { RS = "" }
 <dt>&bull;</dt>
 <dd> The message is subjected to the same content_filter settings (if any) as used for new local mail submissions. This is useful when content_filter settings have changed.</dd></dl>
 </dl>
-<dt>
-</dt><dd> Warning: Postfix queue IDs are reused (always with Postfix &lt;= 2.8; and with Postfix &gt;= 2.9 when enable_long_queue_ids=no). There is a very small possibility that <code><a href="/docs/linux/man/1-postsuper/">postsuper</a></code>(1) requeues the wrong message file when it is executed while the Postfix mail system is running, but no harm should be done. </dd>
+<dd> Warning: Postfix queue IDs are reused (always with Postfix &lt;= 2.8; and with Postfix &gt;= 2.9 when enable_long_queue_ids=no). There is a very small possibility that <code><a href="/docs/linux/man/1-postsuper/">postsuper</a></code>(1) requeues the wrong message file when it is executed while the Postfix mail system is running, but no harm should be done. </dd>
 <p> This feature is available in Postfix 1.1 and later.</p>
 <dt><code>-s</code></dt>
 <dd> Structure check and structure repair. This should be done once before Postfix startup.</dd>

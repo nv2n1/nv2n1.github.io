@@ -17,8 +17,7 @@ description: "sucrack is a multithreaded Linux/UNIX tool for brute-force crackin
 <p> <code>sucrack</code> allows reading passwords from stdin. In that case, use &#8216;-&#8216; instead of a filename as wordlist parameter.</p>
 <dl>
 <dt><code>Common options:</code></dt>
-<dd>
-</dd><dt><i>-h</i></dt>
+<dt><i>-h</i></dt>
 <dd> print help message</dd>
 <dt><i>-a</i></dt>
 <dd> use ansi escape codes for nice looking statistics (requires &#8211;enable-statistics configuration flag)</dd>
@@ -38,8 +37,7 @@ description: "sucrack is a multithreaded Linux/UNIX tool for brute-force crackin
 <dd> specify certain rules for the rewriting process</dd></dl>
 <dl>
 <dt><code>Rewriting rules:</code></dt>
-<dd>
-</dd><dt><i>A</i></dt>
+<dt><i>A</i></dt>
 <dd> Rewrite word with only upper case characters</dd>
 <dt><i>F</i></dt>
 <dd> Rewrite word with first character as upper case</dd>
@@ -77,5 +75,4 @@ description: "sucrack is a multithreaded Linux/UNIX tool for brute-force crackin
 <h2>SEE ALSO</h2>
 <dl>
 <dt><code><a href="/docs/linux/man/1-su/">su</a>(1)</code></dt>
-<dd>
-</dd></dl>
+</dl>

@@ -80,21 +80,19 @@ description: "virt-v2v – Convert a guest to use KVM"
 <p> Since <i>guest-domain.xml</i> contains the path(s) to the guest disk image(s) you do not need to specify the name of the disk image on the command line.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help.</dd>
 <dt><code>-b</code> &#8230;</dt>
-<dd>
-</dd><dt><code>&#8211;bridge</code> &#8230;</dt>
+<dt><code>--bridge</code> &#8230;</dt>
 <dd> See <i>&#8211;network</i> below.</dd>
-<dt><code>&#8211;colors</code></dt>
-<dd>
-</dd><dt><code>&#8211;colours</code></dt>
+<dt><code>--colors</code></dt>
+<dt><code>--colours</code></dt>
 <dd> Use ANSI colour sequences to colourize messages. This is the default when the output is a tty. If the output of the program is redirected to a file, ANSI colour sequences are disabled unless you use this option.</dd>
-<dt><code>&#8211;compressed</code></dt>
+<dt><code>--compressed</code></dt>
 <dd> Write a compressed output file. This is only allowed if the output format is qcow2 (see <i>-of</i> below), and is equivalent to the <i>-c</i> option of <i><a href="/docs/linux/man/1-qemu-img/">qemu-img</a></i>(1).</dd>
-<dt><code>&#8211;debug-gc</code></dt>
+<dt><code>--debug-gc</code></dt>
 <dd> Debug garbage collection and memory allocation. This is only useful when debugging memory problems in virt-v2v or the OCaml libguestfs bindings.</dd>
-<dt><code>&#8211;debug-overlays</code></dt>
+<dt><code>--debug-overlays</code></dt>
 <dd> Save the overlay file(s) created during conversion. This option is only used for debugging virt-v2v and may be removed in a future version.</dd>
 <dt><code>-i disk</code></dt>
 <dd> Set the input method to <i>disk</i>. </dd>
@@ -116,33 +114,25 @@ description: "virt-v2v – Convert a guest to use KVM"
 <p> See also &#8220;INPUT FROM VMWARE VCENTER SERVER&#8221;, &#8220;INPUT FROM RHEL 5 XEN&#8221; below.</p>
 <dt><code>-if</code> format</dt>
 <dd> For <i>-i disk</i> only, this specifies the format of the input disk image. For other input methods you should specify the input format in the metadata.</dd>
-<dt><code>&#8211;machine-readable</code></dt>
+<dt><code>--machine-readable</code></dt>
 <dd> This option is used to make the output more machine friendly when being parsed by other programs. See &#8220;MACHINE READABLE OUTPUT&#8221; below.</dd>
 <dt><code>-n</code> in:out</dt>
-<dd>
-</dd><dt><code>-n</code> out</dt>
-<dd>
-</dd><dt><code>&#8211;network</code> in:out</dt>
-<dd>
-</dd><dt><code>&#8211;network</code> out</dt>
-<dd>
-</dd><dt><code>-b</code> in:out</dt>
-<dd>
-</dd><dt><code>-b</code> out</dt>
-<dd>
-</dd><dt><code>&#8211;bridge</code> in:out</dt>
-<dd>
-</dd><dt><code>&#8211;bridge</code> out</dt>
+<dt><code>-n</code> out</dt>
+<dt><code>--network</code> in:out</dt>
+<dt><code>--network</code> out</dt>
+<dt><code>-b</code> in:out</dt>
+<dt><code>-b</code> out</dt>
+<dt><code>--bridge</code> in:out</dt>
+<dt><code>--bridge</code> out</dt>
 <dd> Map network (or bridge) called <tt>&quot;in&quot;</tt> to network (or bridge) called <tt>&quot;out&quot;</tt>. If no <tt>&quot;in:&quot;</tt> prefix is given, all other networks (or bridges) are mapped to <tt>&quot;out&quot;</tt>. </dd>
 <p> See &#8220;NETWORKS AND BRIDGES&#8221; below.</p>
-<dt><code>&#8211;no-copy</code></dt>
+<dt><code>--no-copy</code></dt>
 <dd> Don&#8217;t copy the disks. Instead, conversion is performed (and thrown away), and metadata is written, but no disks are created. See also discussion of <i>-o null</i> below. </dd>
 <p> This is useful in two cases: Either you want to test if conversion is likely to succeed, without the long copying process. Or you are only interested in looking at the metadata. </p>
 <p> This option is not compatible with <i>-o libvirt</i> since it would create a faulty guest (one with no disks). </p>
 <p> This option is not compatible with <i>-o glance</i> for technical reasons.</p>
-<dt><code>&#8211;no-trim all</code></dt>
-<dd>
-</dd><dt><code>&#8211;no-trim</code> mp[,mp&#8230;]</dt>
+<dt><code>--no-trim all</code></dt>
+<dt><code>--no-trim</code> mp[,mp&#8230;]</dt>
 <dd> By default virt-v2v runs <i><a href="/docs/linux/man/8-fstrim/">fstrim</a></i>(8) to reduce the amount of data that needs to be copied. This is known to break some buggy bootloaders causing boot failures after conversion (see for example <a rel="nofollow" href="https://bugzilla.redhat.com/show_bug.cgi?id=1141145#c27">https://bugzilla.redhat.com/show_bug.cgi?id=1141145#c27</a>). </dd>
 <p> You can use <i>&#8211;no-trim all</i> to disable all trimming. Note this will greatly increase the amount of data that has to be copied and can make virt-v2v run much more slowly. </p>
 <p> You can also disable trimming on selected filesystems only (specified by a comma-separated list of their mount point(s) in the guest). Typically you would use <i>&#8211;no-trim /boot</i> to work around the grub bug mentioned above. </p>
@@ -184,8 +174,7 @@ description: "virt-v2v – Convert a guest to use KVM"
 <dd> Set the output method to <i>vdsm</i>. </dd>
 <p> This mode is similar to <i>-o rhev</i>, but the full path to the data domain must be given: <i>/rhev/data-center/&lt;data-center-uuid&gt;/&lt;data-domain-uuid&gt;</i>. This mode is only used when virt-v2v runs under VDSM control.</p>
 <dt><code>-oa sparse</code></dt>
-<dd>
-</dd><dt><code>-oa preallocated</code></dt>
+<dt><code>-oa preallocated</code></dt>
 <dd> Set the output file allocation mode. The default is <tt>&quot;sparse&quot;</tt>.</dd>
 <dt><code>-oc</code> libvirtURI</dt>
 <dd> Specify a libvirt connection to use when writing the converted guest. This is only used when <i>-o libvirt</i>. See &#8220;OUTPUT TO LIBVIRT&#8221; below. </dd>
@@ -206,23 +195,18 @@ description: "virt-v2v – Convert a guest to use KVM"
 <p> The NFS export must be mountable and writable by the user and host running virt-v2v, since the virt-v2v program has to actually mount it when it runs. So you probably have to run virt-v2v as <tt>&quot;root&quot;</tt>. </p>
 <p> <code>Or:</code> You can mount the Export Storage Domain yourself, and point <i>-os</i> to the mountpoint. Note that virt-v2v will still need to write to this remote directory, so virt-v2v will still need to run as <tt>&quot;root&quot;</tt>. </p>
 <p> You will get an error if virt-v2v is unable to mount/write to the Export Storage Domain.</p>
-<dt><code>&#8211;password-file</code> file</dt>
+<dt><code>--password-file</code> file</dt>
 <dd> Instead of asking for password(s) interactively, pass the password through a file. Note the file should contain the whole password, <code>without any trailing newline</code>, and for security the file should have mode <tt>0600</tt> so that others cannot read it.</dd>
-<dt><code>&#8211;print-source</code></dt>
+<dt><code>--print-source</code></dt>
 <dd> Print information about the source guest and stop. This option is useful when you are setting up network and bridge maps. See &#8220;NETWORKS AND BRIDGES&#8221;.</dd>
 <dt><code>-q</code></dt>
-<dd>
-</dd><dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> This disables progress bars and other unnecessary output.</dd>
-<dt><code>&#8211;root ask</code></dt>
-<dd>
-</dd><dt><code>&#8211;root single</code></dt>
-<dd>
-</dd><dt><code>&#8211;root first</code></dt>
-<dd>
-</dd><dt><code>&#8211;root</code> /dev/sdX</dt>
-<dd>
-</dd><dt><code>&#8211;root</code> /dev/VG/LV</dt>
+<dt><code>--root ask</code></dt>
+<dt><code>--root single</code></dt>
+<dt><code>--root first</code></dt>
+<dt><code>--root</code> /dev/sdX</dt>
+<dt><code>--root</code> /dev/VG/LV</dt>
 <dd> Choose the root filesystem to be converted. </dd>
 <p> In the case where the virtual machine is dual-boot or multi-boot, or where the VM has other filesystems that look like operating systems, this option can be used to select the root filesystem (a.k.a. <tt>&quot;C:&quot;</tt> drive or <i>/</i>) of the operating system that is to be converted. The Windows Recovery Console, certain attached DVD drives, and bugs in libguestfs inspection heuristics, can make a guest look like a multi-boot operating system. </p>
 <p> The default in virt-v2v ≤ 0.7.1 was <i>&#8211;root single</i>, which causes virt-v2v to die if a multi-boot operating system is found. </p>
@@ -230,20 +214,16 @@ description: "virt-v2v – Convert a guest to use KVM"
 <p> <i>&#8211;root first</i> means to choose the first root device in the case of a multi-boot operating system. Since this is a heuristic, it may sometimes choose the wrong one. </p>
 <p> You can also name a specific root device, eg. <i>&#8211;root /dev/sda2</i> would mean to use the second partition on the first hard drive. If the named root device does not exist or was not detected as a root device, then virt-v2v will fail. </p>
 <p> Note that there is a bug in grub which prevents it from successfully booting a multiboot system if VirtIO is enabled. Grub is only able to boot an operating system from the first VirtIO disk. Specifically, <i>/boot</i> must be on the first VirtIO disk, and it cannot chainload an OS which is not in the first VirtIO disk.</p>
-<dt><code>&#8211;vdsm-compat=0.10</code></dt>
-<dd>
-</dd><dt><code>&#8211;vdsm-compat=1.1</code></dt>
+<dt><code>--vdsm-compat=0.10</code></dt>
+<dt><code>--vdsm-compat=1.1</code></dt>
 <dd> If <i>-o vdsm</i> and the output format is qcow2, then we add the qcow2 <i>compat=0.10</i> option to the output file for compatibility with RHEL 6 (see <a rel="nofollow" href="https://bugzilla.redhat.com/1145582">https://bugzilla.redhat.com/1145582</a>). </dd>
 <p> If <i>&#8211;vdsm-compat=1.1</i> is used then modern qcow2 (<i>compat=1.1</i>) files are generated instead. </p>
 <p> Currently <i>&#8211;vdsm-compat=0.10</i> is the default, but this will change to <i>&#8211;vdsm-compat=1.1</i> in a future version of virt-v2v (when we can assume that everyone is using a modern version of qemu). </p>
 <p> <code>Note this option only affects </code>-o vdsm<code> output</code>. All other output modes (including <i>-o rhev</i>) generate modern qcow2 <i>compat=1.1</i> files, always.</p>
-<dt><code>&#8211;vdsm-image-uuid</code> UUID</dt>
-<dd>
-</dd><dt><code>&#8211;vdsm-vol-uuid</code> UUID</dt>
-<dd>
-</dd><dt><code>&#8211;vdsm-vm-uuid</code> UUID</dt>
-<dd>
-</dd><dt><code>&#8211;vdsm-ovf-output</code></dt>
+<dt><code>--vdsm-image-uuid</code> UUID</dt>
+<dt><code>--vdsm-vol-uuid</code> UUID</dt>
+<dt><code>--vdsm-vm-uuid</code> UUID</dt>
+<dt><code>--vdsm-ovf-output</code></dt>
 <dd> Normally the RHEV output mode chooses random UUIDs for the target guest. However VDSM needs to control the UUIDs and passes these parameters when virt-v2v runs under VDSM control. The parameters control:</dd>
 <dl>
 <dl>
@@ -257,21 +237,17 @@ description: "virt-v2v – Convert a guest to use KVM"
 <dd> the OVF output directory (default current directory) (<i>&#8211;vdsm-ovf-output</i>).</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The format of UUIDs is: <tt>&quot;12345678-1234-1234-1234-123456789abc&quot;</tt> (each hex digit can be <tt>&quot;0-9&quot;</tt> or <tt>&quot;a-f&quot;</tt>), conforming to OSF DCE 1.1. </p>
 <p> These options can only be used with <i>-o vdsm</i>.</dd></dl>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Enable verbose messages for debugging.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version number and exit.</dd>
-<dt><code>&#8211;vmtype desktop</code></dt>
-<dd>
-</dd><dt><code>&#8211;vmtype server</code></dt>
+<dt><code>--vmtype desktop</code></dt>
+<dt><code>--vmtype server</code></dt>
 <dd> For the <i>-o rhev</i> or <i>-o vdsm</i> targets only, specify the type of guest. You can set this to <tt>&quot;desktop&quot;</tt> or <tt>&quot;server&quot;</tt>. If the option is not given, then a suitable default is chosen based on the detected guest operating system.</dd>
 <dt><code>-x</code></dt>
 <dd> Enable tracing of libguestfs API calls.</dd></dl>
@@ -723,7 +699,7 @@ RHEL 3 No virtio drivers are available
 <dd> <p> This temporarily places a full copy of the output disks in <code>$TMPDIR</code>. </p>
  </dd>
 <dt><i>-o local</i></dt>
-<dd>  </dd>
+
 <dt><i>-o qemu</i></dt>
 <dd> <p> You must ensure there is sufficient space in the output directory for the converted guest. </p>
  </dd>
@@ -879,7 +855,7 @@ RHEL 3 No virtio drivers are available
 <p> This directory may contain the following files: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>rhsrvany.exe</i></dt>
 <dd> <p> (Required when doing conversions of Windows guests) </p>
@@ -893,7 +869,7 @@ RHEL 3 No virtio drivers are available
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&quot;VIRTIO_WIN&quot;</dt>
 <dd> <p> This is where VirtIO drivers for Windows are searched for (<i>/usr/share/virtio-win</i> if unset). It can be a directory <i>or</i> point to <i>virtio-win.iso</i> (CD ROM image containing drivers). </p>
 <p> See ``ENABLING VIRTIO&#8217;&#8216;. </p>

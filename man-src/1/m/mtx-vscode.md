@@ -10,14 +10,14 @@ description: "mtx-vscode – vscode extension generator"
 
 <p>&nbsp;mtx-vscode &#8211; vscode extension generator </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script vscode [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script vscode [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>vscode extension generator</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;generate</code></dt>
+<dt><code>--generate</code></dt>
 <dd> generate extension in sync with current version</dd>
-<dt><code>&#8211;start</code></dt>
+<dt><code>--start</code></dt>
 <dd> start vscode with extension context</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

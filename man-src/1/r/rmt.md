@@ -19,13 +19,11 @@ description: "rmt – remote magnetic tape protocol server"
 <p> All responses are send back in ASCII. They are in one of the following two forms. </p>
 <p> Successful commands have responses of</p>
 <dl>
-<dt>
-</dt><dd> <code>A</code><i>number
+<dd> <code>A</code><i>number
 </i></dd></dl>
 <p> where <i>number</i> is the ASCII representation of a decimal number that usually is the return code of the corresponding system call. Unsuccessful commands are responded to with</p>
 <dl>
-<dt>
-</dt><dd> <code>E</code><i>error-number</i><code>
+<dd> <code>E</code><i>error-number</i><code>
 </code><i>error-message</i><code>
 </code></dd></dl>
 <p> where <i>error-number</i> is one of the possible error numbers described in <code><a href="/docs/linux/man/2-intro/">intro</a></code>(2), and <i>error-message</i> is the corresponding error string as retrieved by <code><a href="/docs/linux/man/3-strerror/">strerror</a></code>(3). Note that the error number is valid on the remote system where the <code>rmt</code> code runs and may have a different meaning on the local system. </p>
@@ -35,8 +33,7 @@ description: "rmt – remote magnetic tape protocol server"
 <dt><code>O</code><i>device</i><code>
 </code><i>mode</i><code>
 </code></dt>
-<dd>
-</dd><dt><code>O</code><i>device</i><code>
+<dt><code>O</code><i>device</i><code>
 </code><i>mode symbolic_mode</i><code>
 </code></dt>
 <dd> Open the specified <i>device</i> or file using the indicated <i>mode</i>. <i>device</i> is a full path name, and <i>mode</i> is an ASCII representation of a decimal number suitable for being passed as second parameter to <code><a href="/docs/linux/man/2-open/">open</a></code>(2). A variant of the <code>open </code> command includes the <code>symbolic_mode</code> string which is a <code>GNU</code> extension. If both, <i>mode</i> and <i>symbolic_mode</i> are present, they are separated by a space character; <i>symbolic_mode</i> appears on the same line as the numeric mode. It is send using the same notation as used in a C source (e.g. <code>O_RDWR|O_CREAT</code>). If the <i>symbolic_mode</i> is send to the server, the numeric <code>mode</code> is ignored. The symbolic notation allows to send the expected open mode over the wire, using a system independent method. This is needed because different operating systems usually define all bits in a different way. An exception are the lowest two bits. The lowest two bits allow to code <i>O_RDONLY</i>,<i>O_WRONLY</i> and <i>O_RDWR</i>. To prevent unexpected behavior, <code>rmt</code> masks the numeric open mode with <code>0x03 </code> before using it as argument to the <code><a href="/docs/linux/man/2-open/">open</a></code>(2) call. If you need more bits in the second parameter ot <code><a href="/docs/linux/man/2-open/">open</a></code>(2), you need to use the symbolic mode. </dd>
@@ -63,8 +60,7 @@ description: "rmt – remote magnetic tape protocol server"
 <dd> Perform an <code><a href="/docs/linux/man/2-lseek/">lseek</a></code>(2) operation on the open device or file using the specified parameters. The return value from the <code><a href="/docs/linux/man/2-lseek/">lseek</a></code>(2) operation is returned as reply. </dd>
 <p> On large file aware operating systems, <code>rmt</code> will correctly handle large <code><a href="/docs/linux/man/2-lseek/">lseek</a></code>(2) requests.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The following whence values are supported:</p>
 </dd><dl>
 <dt>0</dt>
@@ -159,7 +155,7 @@ description: "rmt – remote magnetic tape protocol server"
 <p> Default values can be set for the following options in /etc/default/rmt. For example: </p>
 <p> <code>DEBUG=</code>/tmp/rmt.debug<br/>
  <code>USER=</code>tape<br/>
- <code>ACCESS=</code>tape<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>myhost.mydomain.org<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/dev/rmt/* </p>
+ <code>ACCESS=</code>tape<tt>&nbsp;&nbsp;&nbsp;</tt>myhost.mydomain.org<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/dev/rmt/* </p>
 <p> All keywords must be on the beginning of a line.</p>
 <dl>
 <dl>

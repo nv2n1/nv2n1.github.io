@@ -1147,9 +1147,9 @@ description: "perl5220delta – what is new for perl v5.22.0"
 <dd> <p> Build support has been improved for cross-compiling in general and for Android in particular. </p>
  </dd>
 <dt>VMS</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> When spawning a subprocess without waiting, the return value is now the correct PID. </p>
@@ -1162,11 +1162,11 @@ description: "perl5220delta – what is new for perl v5.22.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>Win32</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <i>miniperl.exe</i> is now built with <code>&quot;-fno-strict-aliasing&quot;</code>, allowing 64-bit builds to complete on GCC 4.8. [perl #123976] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=123976">https://rt.perl.org/Ticket/Display.html?id=123976</a>&gt; </p>
@@ -1206,15 +1206,15 @@ description: "perl5220delta – what is new for perl v5.22.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>OpenBSD</dt>
 <dd> <p> On OpenBSD, Perl will now default to using the system <code>&quot;malloc&quot;</code> due to the security features it provides. Perl&#8217;s own malloc wrapper has been in use since v5.14 due to performance reasons, but the OpenBSD project believes the tradeoff is worth it and would prefer that users who need the speed specifically ask for it. </p>
 <p> [perl #122000] &lt;<a rel="nofollow" href="https://rt.perl.org/Ticket/Display.html?id=122000">https://rt.perl.org/Ticket/Display.html?id=122000</a>&gt;. </p>
  </dd>
 <dt>Solaris</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> We now look for the Sun Studio compiler in both <i>/opt/solstudio*</i> and <i>/opt/solarisstudio*</i>. </p>
@@ -1227,7 +1227,7 @@ description: "perl5220delta – what is new for perl v5.22.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h2>Internal Changes</h2>
 <dl>
@@ -1247,7 +1247,7 @@ description: "perl5220delta – what is new for perl v5.22.0"
 <p> <code>&quot;PERL_OP_PARENT&quot;</code> was introduced in 5.21.2, but the interface was changed considerably in 5.21.11. If you updated your code before the 5.21.11 changes, it may require further revision. The main changes after 5.21.2 were: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> The <code>&quot;OP_SIBLING&quot;</code> and <code>&quot;OP_HAS_SIBLING&quot;</code> macros have been renamed <code>&quot;OpSIBLING&quot;</code> and <code>&quot;OpHAS_SIBLING&quot;</code> for consistency with other op-manipulating macros. </p>
@@ -1263,7 +1263,7 @@ description: "perl5220delta – what is new for perl v5.22.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> Macros have been created to allow XS code to better manipulate the POSIX locale category <code>&quot;LC_NUMERIC&quot;</code>. See ``Locale-related functions and macros&#8217;&#8216; in perlapi. </p>
  </dd>
@@ -1767,7 +1767,7 @@ description: "perl5220delta – what is new for perl v5.22.0"
 <dd> <p> EBCDIC platforms </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> The <code>&quot;cmp&quot;</code> (and hence <code>&quot;sort&quot;</code>) operators do not necessarily give the correct results when both operands are UTF-EBCDIC encoded strings and there is a mixture of ASCII and/or control characters, along with other characters. </p>
@@ -1786,12 +1786,12 @@ description: "perl5220delta – what is new for perl v5.22.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>&bull;</dt>
 <dd> <p> The following modules are known to have test failures with this version of Perl. In many cases, patches have been submitted, so there will hopefully be new releases soon: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> B::Generate version 1.50 </p>
@@ -1840,7 +1840,7 @@ description: "perl5220delta – what is new for perl v5.22.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h2>Obituary</h2>
 <p> Brian McCauley died on May 8, 2015. He was a frequent poster to Usenet, Perl Monks, and other Perl forums, and made several CPAN contributions under the nick NOBULL, including to the Perl FAQ. He attended almost every YAPC::Europe, and indeed, helped organise YAPC::Europe 2006 and the QA Hackathon 2009. His wit and his delight in intricate systems were particularly apparent in his love of board games; many Perl mongers will have fond memories of playing Fluxx and other games with Brian. He will be missed.  </p>

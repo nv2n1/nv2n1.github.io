@@ -31,8 +31,7 @@ description: "ucs2any – generate BDF fonts containing subsets of ISO 10646-1 c
 <h2>EXAMPLE</h2>
 <p> The command</p>
 <dl>
-<dt>
-</dt><dd> ucs2any 6&#215;13.bdf 8859-1.TXT iso8859-1 8859-2.TXT iso8859-2</dd></dl>
+<dd> ucs2any 6&#215;13.bdf 8859-1.TXT iso8859-1 8859-2.TXT iso8859-2</dd></dl>
 <p> will generate the files <i>6&#215;13-iso8859-1.bdf</i> and <i>6&#215;13-iso8859-2.bdf</i>.</p>
 <h2>FUTURE DIRECTIONS</h2>
 <p> Hopefully a future release will have a facility similar to <code>ucs2any</code> built into the server, and reencode ISO 10646-1 on the fly, because storing the same fonts in many different encodings is clearly a waste of storage capacity.</p>

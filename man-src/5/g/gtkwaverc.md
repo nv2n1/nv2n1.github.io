@@ -12,7 +12,7 @@ description: "gtkwaverc – GTKWave Configuration File"
 <p>option &lt;<i>value</i>&gt;</p>
 <dl>
 <dt>The configuration file is a series of option and value pairs. Comment lines marked with an initial &#8216;#&#8217; character are permissible. Blank lines are ignored.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Description</h2>
 <p>Configuration file for <i><a href="/docs/linux/man/1-gtkwave/">gtkwave</a></i>(1). The search path for the configuration file (if unspecified) is the current working directory followed by the user&#8217;s home directory.</p>
 <h2>Options</h2>

@@ -4,6 +4,7 @@ name: "skb_kill_datagram"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_kill_datagram/"
+description: "skb_kill_datagram - Free a datagram skbuff forcibly"
 ---
 
 skb_kill_datagram - Free a datagram skbuff forcibly
@@ -15,7 +16,7 @@ skb_kill_datagram - Free a datagram skbuff forcibly
 <h2>Arguments</h2>
 
 <i>sk</i>
-<dl><dd></dd><dd>socket</dd></dl>
+<dl><dd>socket</dd></dl>
  
 
  <i>skb</i>

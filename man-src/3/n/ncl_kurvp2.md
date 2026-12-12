@@ -4,6 +4,7 @@ name: "ncl_kurvp2"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_kurvp2/"
+description: "KURVP2 - does interpolation for closed parametric curves"
 ---
 
 KURVP2 - does interpolation for closed parametric curves

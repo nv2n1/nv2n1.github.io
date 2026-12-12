@@ -4,6 +4,7 @@ name: "nnrpd-track"
 section: "5"
 letter: "n"
 url: "/docs/linux/man/5-nnrpd-track/"
+description: "nnrpd.track - file to specify hosts to be tracked by nnrpd."
 ---
 
 nnrpd.track - file to specify hosts to be tracked by nnrpd.

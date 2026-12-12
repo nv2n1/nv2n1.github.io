@@ -13,8 +13,7 @@ description: "ioremap_nocache – map bus memory into CPU space"
 <h2>Arguments</h2>
 <p><i>offset</i></p>
 <dl>
-<dd>
-</dd><dd>bus address of the memory</dd></dl>
+<dd>bus address of the memory</dd></dl>
 <p> <i>size</i></p>
 <dl>
 <dd>size of the resource to map</dd></dl>

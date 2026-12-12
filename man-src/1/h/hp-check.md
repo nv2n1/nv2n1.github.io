@@ -32,14 +32,10 @@ description: "hp-check – Dependency/Version Check Utility"
 <h2>NOTES</h2>
 <dl>
 <dt>1. For checking for the proper build environment for the HPLIP supplied tarball (.tar.gz or .run),</dt>
-<dd>
-</dd><dt>use the &#8211;compile or &#8211;both switches.</dt>
-<dd>
-</dd><dt>2. For checking for the proper runtime environment for a distro supplied package (.deb, .rpm, etc),</dt>
-<dd>
-</dd><dt>use the &#8211;runtime switch.</dt>
-<dd>
-</dd></dl>
+<dt>use the &#8211;compile or &#8211;both switches.</dt>
+<dt>2. For checking for the proper runtime environment for a distro supplied package (.deb, .rpm, etc),</dt>
+<dt>use the &#8211;runtime switch.</dt>
+</dl>
 <h2>AUTHOR</h2>
 <p> HPLIP (HP Linux Imaging and Printing) is an HP developed solution for printing, scanning, and faxing with HP inkjet and laser based printers in Linux.</p>
 <h2>REPORTING BUGS</h2>

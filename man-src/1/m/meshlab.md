@@ -5,6 +5,7 @@ name: "meshlab"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-meshlab/"
+description: "MeshLab - a tool for mesh inspection, processing, and conversion"
 ---
 
 MeshLab - a tool for mesh inspection, processing, and conversion

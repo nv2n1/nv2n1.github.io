@@ -20,8 +20,7 @@ description: "cpg_join – Joins one or more groups in the CPG library"
 <p> The <i>groups</i> argument is of the type struct cpg_name which is defined by the structure: </p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 struct cpg_name {
     int length;

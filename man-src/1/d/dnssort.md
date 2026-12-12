@@ -15,11 +15,11 @@ description: "dnssort – sort DNS hostnames"
 <p> Write sorted concatenation of all specified files to standard output. If none are specified, the standard input is used. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display some help and exit. </dd>
 <dt><code>-r</code></dt>
 <dd> Reverse the sorting comparisons. </dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display program version and license and exit. </dd>
 </dl>
 <h2>SEE ALSO</h2>

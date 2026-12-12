@@ -14,8 +14,7 @@ description: "vpIdentityMatrix – load the identity matrix into the current tra
 <p> vpResult</p>
 <dl>
 <dt> <code>vpIdentityMatrix(</code><i>vpc</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext <i>*vpc;</i></dd></dl>
+<dd>vpContext <i>*vpc;</i></dd></dl>
 <h2>Arguments</h2>
 <dl>
 <dt><i>vpc</i></dt>

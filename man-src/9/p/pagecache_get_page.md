@@ -13,8 +13,7 @@ description: "pagecache_get_page – find and get a page reference"
 <h2>Arguments</h2>
 <p><i>mapping</i></p>
 <dl>
-<dd>
-</dd><dd>the address_space to search</dd></dl>
+<dd>the address_space to search</dd></dl>
 <p> <i>offset</i></p>
 <dl>
 <dd>the page index</dd></dl>

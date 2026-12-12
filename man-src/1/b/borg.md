@@ -42,14 +42,14 @@ export BORG_REPO='<a href="ssh://user@host:port/path/to/repo'">ssh://user@host:p
 <h3>Type of log output</h3>
 <p> The log level of the builtin logging configuration defaults to WARNING. This is because we want Borg to be mostly silent and only output warnings, errors and critical messages. </p>
 <p> Log levels: DEBUG &lt; INFO &lt; WARNING &lt; ERROR &lt; CRITICAL </p>
-<p> Use <code>&#8211;debug</code> to set DEBUG log level &#8211; to get debug, info, warning, error and critical level output. </p>
-<p> Use <code>&#8211;info</code> (or <code>-v</code> or <code>&#8211;verbose</code>) to set INFO log level &#8211; to get info, warning, error and critical level output. </p>
-<p> Use <code>&#8211;warning</code> (default) to set WARNING log level &#8211; to get warning, error and critical level output. </p>
-<p> Use <code>&#8211;error</code> to set ERROR log level &#8211; to get error and critical level output. </p>
-<p> Use <code>&#8211;critical</code> to set CRITICAL log level &#8211; to get critical level output. </p>
+<p> Use <code>--debug</code> to set DEBUG log level &#8211; to get debug, info, warning, error and critical level output. </p>
+<p> Use <code>--info</code> (or <code>-v</code> or <code>--verbose</code>) to set INFO log level &#8211; to get info, warning, error and critical level output. </p>
+<p> Use <code>--warning</code> (default) to set WARNING log level &#8211; to get warning, error and critical level output. </p>
+<p> Use <code>--error</code> to set ERROR log level &#8211; to get error and critical level output. </p>
+<p> Use <code>--critical</code> to set CRITICAL log level &#8211; to get critical level output. </p>
 <p> While you can set misc. log levels, do not expect that every command will give different output on different log levels &#8211; it&#8217;s just a possibility. </p>
 <p> <code>WARNING:</code> Options &#8211;critical and &#8211;error are provided for completeness, their usage is not recommended as you might miss important information. </p>
-<p> <code>WARNING:</code> While some options (like <code>&#8211;stats</code> or <code>&#8211;list</code>) will emit more informational messages, you have to use INFO (or lower) log level to make them show up in log output. Use <code>-v</code> or a logging configuration.</p>
+<p> <code>WARNING:</code> While some options (like <code>--stats</code> or <code>--list</code>) will emit more informational messages, you have to use INFO (or lower) log level to make them show up in log output. Use <code>-v</code> or a logging configuration.</p>
 <h3>Return codes</h3>
 <p> Borg can exit with the following return codes (rc): </p>
 <pre>
@@ -60,13 +60,12 @@ export BORG_REPO='<a href="ssh://user@host:port/path/to/repo'">ssh://user@host:p
     did not reach its normal end, logged as ERROR)
 128+N = killed by signal N (e.g. 137 == kill -9)
 </pre>
-<p> If you use <code>&#8211;show-rc</code>, the return code is also logged at the indicated level as the last log entry.</p>
+<p> If you use <code>--show-rc</code>, the return code is also logged at the indicated level as the last log entry.</p>
 <h3>Environment Variables</h3>
 <p> Borg uses some environment variables for automation:</p>
 <dl>
 <dt><code>General:</code></dt>
-<dd>
-</dd><dt><code>BORG_REPO</code></dt>
+<dt><code>BORG_REPO</code></dt>
 <dd> When set, use the value to give the default repository location. If a command needs an archive parameter, you can abbreviate as <i>::archive</i>. If a command needs a repository parameter, you can either leave it away or abbreviate as <i>::</i>, if a positional parameter is required.</dd>
 <dt><code>BORG_PASSPHRASE</code></dt>
 <dd> When set, use the value to answer the passphrase question for encrypted repositories.</dd>
@@ -77,14 +76,13 @@ export BORG_REPO='<a href="ssh://user@host:port/path/to/repo'">ssh://user@host:p
 <dt><code>BORG_RSH</code></dt>
 <dd> When set, use this command instead of <code>ssh</code>. This can be used to specify ssh options, such as a custom identity file <code>ssh -i /path/to/private/key</code>. See <code>man ssh</code> for other options.</dd>
 <dt><code>BORG_REMOTE_PATH</code></dt>
-<dd> When set, use the given path/filename as remote path (default is &quot;borg&quot;). Using <code>&#8211;remote-path PATH</code> commandline option overrides the environment variable.</dd>
+<dd> When set, use the given path/filename as remote path (default is &quot;borg&quot;). Using <code>--remote-path PATH</code> commandline option overrides the environment variable.</dd>
 <dt><code>BORG_FILES_CACHE_TTL</code></dt>
 <dd> When set to a numeric value, this determines the maximum &quot;time to live&quot; for the files cache entries (default: 20). The files cache is used to quickly determine whether a file is unchanged. The FAQ explains this more detailed in: <i>always_chunking</i></dd>
 <dt><code>TMPDIR</code></dt>
 <dd> where temporary files are stored (might need a lot of temporary space for some operations)</dd>
 <dt><code>Some automatic answerers (if set, they automatically answer confirmation questions):</code></dt>
-<dd>
-</dd><dt><code>BORG_UNKNOWN_UNENCRYPTED_REPO_ACCESS_IS_OK=no (or =yes)</code></dt>
+<dt><code>BORG_UNKNOWN_UNENCRYPTED_REPO_ACCESS_IS_OK=no (or =yes)</code></dt>
 <dd> For &quot;Warning: Attempting to access a previously unknown unencrypted repository&quot;</dd>
 <dt><code>BORG_RELOCATED_REPO_ACCESS_IS_OK=no (or =yes)</code></dt>
 <dd> For &quot;Warning: The repository at location &#8230; was previously located at &#8230;&quot;</dd>
@@ -94,16 +92,14 @@ export BORG_REPO='<a href="ssh://user@host:port/path/to/repo'">ssh://user@host:p
 <dd> For &quot;You requested to completely DELETE the repository <i>including</i> all archives it contains:&quot; </dd>
 <p> Note: answers are case sensitive. setting an invalid answer value might either give the default answer or ask you interactively, depending on whether retries are allowed (they by default are allowed). So please test your scripts interactively before making them a non-interactive script.</p>
 <dt><code>Directories:</code></dt>
-<dd>
-</dd><dt><code>BORG_KEYS_DIR</code></dt>
+<dt><code>BORG_KEYS_DIR</code></dt>
 <dd> Default to &#8216;~/.config/borg/keys&#8217;. This directory contains keys for encrypted repositories.</dd>
 <dt><code>BORG_SECURITY_DIR</code></dt>
 <dd> Default to &#8216;~/.config/borg/security&#8217;. This directory is used by Borg to track various pieces of security-related data.</dd>
 <dt><code>BORG_CACHE_DIR</code></dt>
 <dd> Default to &#8216;~/.cache/borg&#8217;. This directory contains the local cache and might need a lot of space for dealing with big repositories).</dd>
 <dt><code>Building:</code></dt>
-<dd>
-</dd><dt><code>BORG_OPENSSL_PREFIX</code></dt>
+<dt><code>BORG_OPENSSL_PREFIX</code></dt>
 <dd> Adds given OpenSSL header file directory to the default locations (setup.py).</dd>
 <dt><code>BORG_LZ4_PREFIX</code></dt>
 <dd> Adds given LZ4 header file directory to the default locations (setup.py). </dd>
@@ -390,7 +386,7 @@ optional arguments:<br/>
   &#8211;sparse              create holes in output sparse file from all-zero<br/>
                         chunks</p>
 <h3>Description</h3>
-<p> This command extracts the contents of an archive. By default the entire archive is extracted but a subset of files and directories can be selected by passing a list of <code>PATHs</code> as arguments. The file selection can further be restricted by using the <code>&#8211;exclude</code> option. </p>
+<p> This command extracts the contents of an archive. By default the entire archive is extracted but a subset of files and directories can be selected by passing a list of <code>PATHs</code> as arguments. The file selection can further be restricted by using the <code>--exclude</code> option. </p>
 <p> See the output of the &quot;borg help patterns&quot; command for more help on exclude patterns.</p>
 <h3>Examples</h3>
 <p>#Extract entire archive<br/>
@@ -641,8 +637,8 @@ optional arguments:<br/>
 <p> If a prefix is set with -P, then only archives that start with the prefix are considered for deletion and only those archives count towards the totals specified by the rules. Otherwise, <i>all</i> archives in the repository are candidates for deletion! There is no automatic distinction between archives representing different contents. These need to be distinguished by specifying matching prefixes.</p>
 <h3>Examples</h3>
 <p> Be careful, prune is a potentially dangerous command, it will remove backup archives. </p>
-<p> The default of prune is to apply to <code>all archives in the repository</code> unless you restrict its operation to a subset of the archives using <code>&#8211;prefix</code>. When using <code>&#8211;prefix</code>, be careful to choose a good prefix &#8211; e.g. do not use a prefix &quot;foo&quot; if you do not also want to match &quot;foobar&quot;. </p>
-<p> It is strongly recommended to always run <code>prune -v &#8211;list &#8211;dry-run &#8230;</code> first so you will see what it would do without it actually doing anything. </p>
+<p> The default of prune is to apply to <code>all archives in the repository</code> unless you restrict its operation to a subset of the archives using <code>--prefix</code>. When using <code>--prefix</code>, be careful to choose a good prefix &#8211; e.g. do not use a prefix &quot;foo&quot; if you do not also want to match &quot;foobar&quot;. </p>
+<p> It is strongly recommended to always run <code>prune -v --list --dry-run &#8230;</code> first so you will see what it would do without it actually doing anything. </p>
 <p> There is also a visualized prune example in <code>docs/misc/prune-example.txt</code>. </p>
 <p>#Keep 7 end of day and 4 additional end of week archives.<br/>
 #Do a dry &#8211; run without actually deleting anything.<br/>
@@ -733,7 +729,7 @@ optional arguments:<br/>
   -f, &#8211;foreground      stay in foreground, do not daemonize<br/>
   -o OPTIONS            Extra mount options</p>
 <h3>Description</h3>
-<p> This command mounts an archive as a FUSE filesystem. This can be useful for browsing an archive or restoring individual files. Unless the <code>&#8211;foreground</code> option is given the command will run in the background until the filesystem is <code>umounted</code>. </p>
+<p> This command mounts an archive as a FUSE filesystem. This can be useful for browsing an archive or restoring individual files. Unless the <code>--foreground</code> option is given the command will run in the background until the filesystem is <code>umounted</code>. </p>
 <p> The BORG_MOUNT_DATA_CACHE_ENTRIES environment variable is meant for advanced users to tweak the performance. It sets the number of cached data chunks; additional memory usage can be up to ~8 MiB times this number. The default is the number of CPU cores. </p>
 <p> For mount options, see the fuse(8) manual page. Additional mount options supported by borg:</p>
 <dl>
@@ -803,7 +799,7 @@ optional arguments:<br/>
                         type-in or qr scan</p>
 <h3>Description</h3>
 <p> If repository encryption is used, the repository is inaccessible without the key. This command allows to backup this essential key. </p>
-<p> There are two backup formats. The normal backup format is suitable for digital storage as a file. The <code>&#8211;paper</code> backup format is optimized for printing and typing in while importing, with per line checks to reduce problems with manual input. </p>
+<p> There are two backup formats. The normal backup format is suitable for digital storage as a file. The <code>--paper</code> backup format is optimized for printing and typing in while importing, with per line checks to reduce problems with manual input. </p>
 <p> For repositories using keyfile encryption the key is saved locally on the system that is capable of doing backups. To guard against loss of this key, the key needs to be backed up independently of the main data backup. </p>
 <p> For repositories using the repokey encryption the key is saved in the repository in the config file. A backup is thus not strictly needed, but guards against the repository becoming inaccessible if the file is damaged for some reason.</p>
 <h2>BORG KEY IMPORT</h2>
@@ -833,7 +829,7 @@ optional arguments:<br/>
   &#8211;paper               interactively import from a backup done with &#8211;paper</p>
 <h3>Description</h3>
 <p> This command allows to restore a key previously backed up with the export command. </p>
-<p> If the <code>&#8211;paper</code> option is given, the import will be an interactive process in which each line is checked for plausibility before proceeding to the next line. For this format PATH must not be given.</p>
+<p> If the <code>--paper</code> option is given, the import will be an interactive process in which each line is checked for plausibility before proceeding to the next line. For this format PATH must not be given.</p>
 <h2>BORG CHANGE-PASSPHRASE</h2>
 <p>usage: borg change-passphrase [-h] [&#8211;critical] [&#8211;error] [&#8211;warning] [&#8211;info]<br/>
                               [&#8211;debug] [&#8211;lock-wait N] [&#8211;show-rc]<br/>
@@ -909,7 +905,7 @@ PATH doesn&#8217;t need to directly point to a repository.&#8211;append &#8211; 
 <h3>Description</h3>
 <p> This command starts a repository server process. This command is usually not used manually.</p>
 <h3>Examples</h3>
-<p> borg serve has special support for ssh forced commands (see <code>authorized_keys</code> example below): it will detect that you use such a forced command and extract the value of the <code>&#8211;restrict-to-path</code> option(s). It will then parse the original command that came from the client, makes sure that it is also <code>borg serve</code> and enforce path restriction(s) as given by the forced command. That way, other options given by the client (like <code>&#8211;info</code> or <code>&#8211;umask</code>) are preserved (and are not fixed by the forced command). </p>
+<p> borg serve has special support for ssh forced commands (see <code>authorized_keys</code> example below): it will detect that you use such a forced command and extract the value of the <code>--restrict-to-path</code> option(s). It will then parse the original command that came from the client, makes sure that it is also <code>borg serve</code> and enforce path restriction(s) as given by the forced command. That way, other options given by the client (like <code>--info</code> or <code>--umask</code>) are preserved (and are not fixed by the forced command). </p>
 <pre>
 # Allow an SSH keypair to only run borg, and only have access to /path/to/repo.
 # Use key options to disable unneeded and potentially dangerous SSH functionality.
@@ -951,10 +947,10 @@ optional arguments:<br/>
 <h3>Description</h3>
 <p> Upgrade an existing Borg repository.</p>
 <h3>Borg 1.x.y upgrades</h3>
-<p> Use <code>borg upgrade &#8211;tam REPO</code> to require manifest authentication introduced with Borg 1.0.9 to address security issues. This means that modifying the repository after doing this with a version prior to 1.0.9 will raise a validation error, so only perform this upgrade after updating all clients using the repository to 1.0.9 or newer. </p>
+<p> Use <code>borg upgrade --tam REPO</code> to require manifest authentication introduced with Borg 1.0.9 to address security issues. This means that modifying the repository after doing this with a version prior to 1.0.9 will raise a validation error, so only perform this upgrade after updating all clients using the repository to 1.0.9 or newer. </p>
 <p> This upgrade should be done on each client for safety reasons. </p>
-<p> If a repository is accidentally modified with a pre-1.0.9 client after this upgrade, use <code>borg upgrade &#8211;tam &#8211;force REPO</code> to remedy it. </p>
-<p> If you routinely do this you might not want to enable this upgrade (which will leave you exposed to the security issue). You can reverse the upgrade by issuing <code>borg upgrade &#8211;disable-tam REPO</code>. </p>
+<p> If a repository is accidentally modified with a pre-1.0.9 client after this upgrade, use <code>borg upgrade --tam --force REPO</code> to remedy it. </p>
+<p> If you routinely do this you might not want to enable this upgrade (which will leave you exposed to the security issue). You can reverse the upgrade by issuing <code>borg upgrade --disable-tam REPO</code>. </p>
 <p> See <i><a rel="nofollow" href="https://borgbackup.readthedocs.io/en/stable/changes.html#pre-1-0-9-manifest-spoofing-vulnerability">https://borgbackup.readthedocs.io/en/stable/changes.html#pre-1-0-9-manifest-spoofing-vulnerability</a></i> for details.</p>
 <h3>Attic and Borg 0.xx to Borg 1.x</h3>
 <p> This currently supports converting an Attic repository to Borg and also helps with converting Borg 0.xx to 1.0. </p>
@@ -962,7 +958,7 @@ optional arguments:<br/>
 <p> It will change the magic strings in the repository&#8217;s segments to match the new Borg magic strings. The keyfiles found in $ATTIC_KEYS_DIR or ~/.attic/keys/ will also be converted and copied to $BORG_KEYS_DIR or ~/.config/borg/keys. </p>
 <p> The cache files are converted, from $ATTIC_CACHE_DIR or ~/.cache/attic to $BORG_CACHE_DIR or ~/.cache/borg, but the cache layout between Borg and Attic changed, so it is possible the first backup after the conversion takes longer than expected due to the cache resync. </p>
 <p> Upgrade should be able to resume if interrupted, although it will still iterate over all segments. If you want to start from scratch, use <i>borg delete</i> over the copied repository to make sure the cache files are also removed: borg delete borg </p>
-<p> Unless <code>&#8211;inplace</code> is specified, the upgrade process first creates a backup copy of the repository, in REPOSITORY.upgrade-DATETIME, using hardlinks. This takes longer than in place upgrades, but is much safer and gives progress information (as opposed to <code>cp -al</code>). Once you are satisfied with the conversion, you can safely destroy the backup copy. </p>
+<p> Unless <code>--inplace</code> is specified, the upgrade process first creates a backup copy of the repository, in REPOSITORY.upgrade-DATETIME, using hardlinks. This takes longer than in place upgrades, but is much safer and gives progress information (as opposed to <code>cp -al</code>). Once you are satisfied with the conversion, you can safely destroy the backup copy. </p>
 <p> WARNING: Running the upgrade in place will make the current copy unusable with older version, with no way of going back to previous versions. This can PERMANENTLY DAMAGE YOUR REPOSITORY! Attic CAN NOT READ BORG REPOSITORIES, as the magic strings have changed. You have been warned.</p>
 <h3>Examples</h3>
 <pre>
@@ -1079,8 +1075,8 @@ borg create / path / to / repo::{hostname} - {user} - {utcnow}... borg create / 
 <h2>ADDITIONAL NOTES</h2>
 <p> Here are misc. notes about topics that are maybe not covered in enough detail in the usage section.</p>
 <h3>Item flags</h3>
-<p> <code>borg create -v &#8211;list</code> outputs a verbose list of all files, directories and other file system items it considered (no matter whether they had content changes or not). For each item, it prefixes a single-letter flag that indicates type and/or status of the item. </p>
-<p> If you are interested only in a subset of that output, you can give e.g. <code>&#8211;filter=AME</code> and it will only show regular files with A, M or E status (see below). </p>
+<p> <code>borg create -v --list</code> outputs a verbose list of all files, directories and other file system items it considered (no matter whether they had content changes or not). For each item, it prefixes a single-letter flag that indicates type and/or status of the item. </p>
+<p> If you are interested only in a subset of that output, you can give e.g. <code>--filter=AME</code> and it will only show regular files with A, M or E status (see below). </p>
 <p> A uppercase character represents the status of a regular file relative to the &quot;files&quot; cache (not relative to the repo &#8212; this is an issue if the files cache is not used). Metadata is stored in any case and for &#8216;A&#8217; and &#8216;M&#8217; also new data chunks are stored. For &#8216;U&#8217; all data chunks refer to already existing chunks.</p>
 <dl>
 <dt>&bull;</dt>
@@ -1113,8 +1109,8 @@ borg create / path / to / repo::{hostname} - {user} - {utcnow}... borg create / 
 <dd> &#8216;?&#8217; = missing status code (if you see this, please file a bug report!)</dd></dl>
 <h3>&#8211;chunker-params</h3>
 <p> The chunker params influence how input files are cut into pieces (chunks) which are then considered for deduplication. They also have a big impact on resource usage (RAM and disk space) as the amount of resources needed is (also) determined by the total amount of chunks in the repository (see <i>Indexes / Caches memory usage</i> for details). </p>
-<p> <code>&#8211;chunker-params=10,23,16,4095</code> results in a fine-grained deduplication and creates a big amount of chunks and thus uses a lot of resources to manage them. This is good for relatively small data volumes and if the machine has a good amount of free RAM and disk space. </p>
-<p> <code>&#8211;chunker-params=19,23,21,4095</code> (default) results in a coarse-grained deduplication and creates a much smaller amount of chunks and thus uses less resources. This is good for relatively big data volumes and if the machine has a relatively low amount of free RAM and disk space. </p>
+<p> <code>--chunker-params=10,23,16,4095</code> results in a fine-grained deduplication and creates a big amount of chunks and thus uses a lot of resources to manage them. This is good for relatively small data volumes and if the machine has a good amount of free RAM and disk space. </p>
+<p> <code>--chunker-params=19,23,21,4095</code> (default) results in a coarse-grained deduplication and creates a much smaller amount of chunks and thus uses less resources. This is good for relatively big data volumes and if the machine has a relatively low amount of free RAM and disk space. </p>
 <p> If you already have made some archives in a repository and you then change chunker params, this of course impacts deduplication as the chunks will be cut differently. </p>
 <p> In the worst case (all files are big and were touched in between backups), this will store all content into the repository again. </p>
 <p> Usually, it is not that bad though:</p>
@@ -1127,15 +1123,15 @@ borg create / path / to / repo::{hostname} - {user} - {utcnow}... borg create / 
 <p> If you want to see an immediate big effect on resource usage, you better start a new repository when changing chunker params. </p>
 <p> For more details, see <i>chunker_details</i>.</dl>
 <h3>&#8211;umask</h3>
-<p> If you use <code>&#8211;umask</code>, make sure that all repository-modifying borg commands (create, delete, prune) that access the repository in question use the same <code>&#8211;umask</code> value. </p>
+<p> If you use <code>--umask</code>, make sure that all repository-modifying borg commands (create, delete, prune) that access the repository in question use the same <code>--umask</code> value. </p>
 <p> If multiple machines access the same repository, this should hold true for all of them.</p>
 <h3>&#8211;read-special</h3>
 <p> The &#8211;read-special option is special &#8211; you do not want to use it for normal full-filesystem backups, but rather after carefully picking some targets for it. </p>
-<p> The option <code>&#8211;read-special</code> triggers special treatment for block and char device files as well as FIFOs. Instead of storing them as such a device (or FIFO), they will get opened, their content will be read and in the backup archive they will show up like a regular file. </p>
+<p> The option <code>--read-special</code> triggers special treatment for block and char device files as well as FIFOs. Instead of storing them as such a device (or FIFO), they will get opened, their content will be read and in the backup archive they will show up like a regular file. </p>
 <p> Symlinks will also get special treatment if (and only if) they point to such a special file: instead of storing them as a symlink, the target special file will get processed as described above. </p>
 <p> One intended use case of this is backing up the contents of one or multiple block devices, like e.g. LVM snapshots or inactive LVs or disk partitions. </p>
-<p> You need to be careful about what you include when using <code>&#8211;read-special</code>, e.g. if you include <code>/dev/zero</code>, your backup will never terminate. </p>
-<p> Restoring such files&#8217; content is currently only supported one at a time via <code>&#8211;stdout</code> option (and you have to redirect stdout to where ever it shall go, maybe directly into an existing device file of your choice or indirectly via <code>dd</code>). </p>
+<p> You need to be careful about what you include when using <code>--read-special</code>, e.g. if you include <code>/dev/zero</code>, your backup will never terminate. </p>
+<p> Restoring such files&#8217; content is currently only supported one at a time via <code>--stdout</code> option (and you have to redirect stdout to where ever it shall go, maybe directly into an existing device file of your choice or indirectly via <code>dd</code>). </p>
 <p> To some extent, mounting a backup archive with the backups of special files via <code>borg mount</code> and then loop-mounting the image files from inside the mount point will work. If you plan to access a lot of data in there, it likely will scale and perform better if you do not work via the FUSE mount.</p>
 <h3>Example</h3>
 <p> Imagine you have made some snapshots of logical volumes (LVs) you want to backup. </p>
@@ -1161,7 +1157,7 @@ $ borg extract --stdout /path/to/repo::arch dev/vg0/home-snapshot &gt; /dev/vg0/
 <p> A repository can be made &quot;append-only&quot;, which means that Borg will never overwrite or delete committed data. This is useful for scenarios where multiple machines back up to a central backup server using <code>borg serve</code>, since a hacked machine cannot delete backups permanently. </p>
 <p> To activate append-only mode, edit the repository <code>config</code> file and add a line <code>append_only=1</code> to the <code>[repository]</code> section (or edit the line if it exists). </p>
 <p> In append-only mode Borg will create a transaction log in the <code>transactions</code> file, where each line is a transaction and a UTC timestamp. </p>
-<p> In addition, <code>borg serve</code> can act as if a repository is in append-only mode with its option <code>&#8211;append-only</code>. This can be very useful for fine-tuning access control in <code>.ssh/authorized_keys</code> </p>
+<p> In addition, <code>borg serve</code> can act as if a repository is in append-only mode with its option <code>--append-only</code>. This can be very useful for fine-tuning access control in <code>.ssh/authorized_keys</code> </p>
 <pre>
 command=&quot;borg serve --append-only ...&quot; ssh-rsa &lt;key used for not-always-trustable backup clients&gt;
 command=&quot;borg serve ...&quot; ssh-rsa &lt;key used for backup management&gt;

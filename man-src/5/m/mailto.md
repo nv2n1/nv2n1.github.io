@@ -4,6 +4,7 @@ name: "mailto"
 section: "5"
 letter: "m"
 url: "/docs/linux/man/5-mailto/"
+description: "mailto.conf - configuration file for cups email notifier"
 ---
 
 mailto.conf - configuration file for cups email notifier

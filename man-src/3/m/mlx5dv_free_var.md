@@ -4,6 +4,7 @@ name: "mlx5dv_free_var"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_free_var/"
+description: "mlx5dv_alloc_var - Allocates a VAR mlx5dv_free_var - Frees a VAR"
 ---
 
 mlx5dv_alloc_var - Allocates a VAR 

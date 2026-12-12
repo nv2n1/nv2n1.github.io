@@ -4,6 +4,7 @@ name: "rdma_get_recv_comp"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_get_recv_comp/"
+description: "rdma_get_recv_comp - retrieves a completed receive request."
 ---
 
 rdma_get_recv_comp - retrieves a completed receive request.

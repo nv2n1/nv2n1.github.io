@@ -16,23 +16,23 @@ description: "lexgrog – parse header information in man pages"
 <p> If its input is badly formatted, <code>lexgrog</code> will print &#8220;parse failed&#8221;; this may be useful for external programs that need to check man pages for correctness. If one of <code>lexgrog</code>&#8216;s input files is &#8220;-&#8220;, it will read from standard input; if any input file is compressed, a decompressed version will be read automatically.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Print debugging information.</dd>
-<dt><code>-m</code>, <code>&#8211;man</code></dt>
-<dd> Parse input as man page source files. This is the default if neither <code>&#8211;man</code> nor <code>&#8211;cat</code> is given.</dd>
-<dt><code>-c</code>, <code>&#8211;cat</code></dt>
-<dd> Parse input as preformatted man pages (&#8220;cat pages&#8221;). <code>&#8211;man</code> and <code>&#8211;cat</code> may not be given simultaneously.</dd>
-<dt><code>-w</code>, <code>&#8211;whatis</code></dt>
-<dd> Display the name and description from the man page&#8217;s header, as used by <code>apropos</code> and <code>whatis</code>. This is the default if neither <code>&#8211;whatis</code> nor <code>&#8211;filters</code> is given.</dd>
-<dt><code>-f</code>, <code>&#8211;filters</code></dt>
+<dt><code>-m</code>, <code>--man</code></dt>
+<dd> Parse input as man page source files. This is the default if neither <code>--man</code> nor <code>--cat</code> is given.</dd>
+<dt><code>-c</code>, <code>--cat</code></dt>
+<dd> Parse input as preformatted man pages (&#8220;cat pages&#8221;). <code>--man</code> and <code>--cat</code> may not be given simultaneously.</dd>
+<dt><code>-w</code>, <code>--whatis</code></dt>
+<dd> Display the name and description from the man page&#8217;s header, as used by <code>apropos</code> and <code>whatis</code>. This is the default if neither <code>--whatis</code> nor <code>--filters</code> is given.</dd>
+<dt><code>-f</code>, <code>--filters</code></dt>
 <dd> Display the list of filters needed to preprocess the man page before formatting with <code>nroff</code> or <code>troff</code>.</dd>
-<dt><code>-E</code> <i>encoding</i>, <code>&#8211;encoding</code> <i>encoding</i></dt>
+<dt><code>-E</code> <i>encoding</i>, <code>--encoding</code> <i>encoding</i></dt>
 <dd> Override the guessed character set for the page to <i>encoding</i>.</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Print a help message and exit.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Print a short usage message and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Display version information.</dd></dl>
 <h2>EXIT STATUS</h2>
 <dl>
@@ -57,8 +57,7 @@ description: "lexgrog – parse header information in man pages"
 <p> <code>mandb</code> (which uses the same code as <code>lexgrog</code>) parses the <code>NAME</code> section at the top of each manual page looking for names and descriptions of the features documented in each. While the parser is quite tolerant, as it has to cope with a number of different forms that have historically been used, it may sometimes fail to extract the required information. </p>
 <p> When using the traditional <i>man</i> macro set, a correct <code>NAME</code> section looks something like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 .SH NAME
 foo \- program to do something
@@ -67,8 +66,7 @@ foo \- program to do something
 <p> Some manual pagers require the &#8216;\-&#8216; to be exactly as shown; <code>mandb</code> is more tolerant, but for compatibility with other systems it is nevertheless a good idea to retain the backslash. </p>
 <p> On the left-hand side, there may be several names, separated by commas. Names containing whitespace will be ignored to avoid pathological behaviour on certain ill-formed <code>NAME</code> sections. The text on the right-hand side is free-form, and may be spread over multiple lines. If several features with different descriptions are being documented in the same manual page, the following form is therefore used: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 .SH NAME
 foo, bar \- programs to do something
@@ -79,8 +77,7 @@ baz \- program to do nothing
 <p> (A macro which starts a new paragraph, like <tt>.PP</tt>, may be used instead of the break macro <tt>.br</tt>.) </p>
 <p> When using the BSD-derived <i>mdoc</i> macro set, a correct <code>NAME</code> section looks something like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 .Sh NAME
 .Nm foo

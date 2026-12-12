@@ -4,6 +4,7 @@ name: "generic_pipe_buf_release"
 section: "9"
 letter: "g"
 url: "/docs/linux/man/9-generic_pipe_buf_release/"
+description: "generic_pipe_buf_release - put a reference to a struct pipe_buffer"
 ---
 
 generic_pipe_buf_release - put a reference to a struct pipe_buffer
@@ -15,7 +16,7 @@ generic_pipe_buf_release - put a reference to a struct pipe_buffer
 <h2>Arguments</h2>
 
 <i>pipe</i>
-<dl><dd></dd><dd>the pipe that the buffer belongs to</dd></dl>
+<dl><dd>the pipe that the buffer belongs to</dd></dl>
  
 
  <i>buf</i>

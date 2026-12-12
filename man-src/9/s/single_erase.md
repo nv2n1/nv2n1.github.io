@@ -13,8 +13,7 @@ description: "single_erase – [GENERIC] NAND standard block erase command funct
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>page</i></p>
 <dl>
 <dd>the page address of the block which will be erased</dd></dl>

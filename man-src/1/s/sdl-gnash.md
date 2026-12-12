@@ -5,6 +5,7 @@ name: "sdl-gnash"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sdl-gnash/"
+description: "gnash, gtk-gnash, qt4-gnash, dump-gnash, fb-gnash, sdl-gnash, gnash-gtk-launcher, gnash-qt-launcher - GNU Flash (SWF) Player"
 ---
 
 gnash, gtk-gnash, qt4-gnash, dump-gnash, fb-gnash, sdl-gnash, gnash-gtk-launcher, gnash-qt-launcher - GNU Flash (SWF) Player

@@ -4,6 +4,7 @@ name: "stdtype_indextype_index"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtype_indextype_index/"
+description: "std::type_index::type_index - std::type_index::type_index"
 ---
 
 std::type_index::type_index - std::type_index::type_index

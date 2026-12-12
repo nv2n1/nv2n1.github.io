@@ -16,36 +16,28 @@ description: "nwdir – Lists files in directory"
 <h2>OPTIONS</h2>
 <p> <code>-h</code></p>
 <dl>
-<dt>
-</dt><dd> <code>-h</code> is used to print out a short help text.</dd></dl>
+<dd> <code>-h</code> is used to print out a short help text.</dd></dl>
 <p> <code>-d</code></p>
 <dl>
-<dt>
-</dt><dd> List directories like other files, rather than listing their contents.</dd></dl>
+<dd> List directories like other files, rather than listing their contents.</dd></dl>
 <p> <code>-l</code></p>
 <dl>
-<dt>
-</dt><dd> Show filename in all available namespaces.</dd></dl>
+<dd> Show filename in all available namespaces.</dd></dl>
 <p> <code>-v</code></p>
 <dl>
-<dt>
-</dt><dd> Verbose listing, display everything possible.</dd></dl>
+<dd> Verbose listing, display everything possible.</dd></dl>
 <p> <code>-e</code></p>
 <dl>
-<dt>
-</dt><dd> Display <i>OS/2</i> Extended Attributes.</dd></dl>
+<dd> Display <i>OS/2</i> Extended Attributes.</dd></dl>
 <p> <code>-f</code></p>
 <dl>
-<dt>
-</dt><dd> List connections using each file.</dd></dl>
+<dd> List connections using each file.</dd></dl>
 <p> <code>-t</code></p>
 <dl>
-<dt>
-</dt><dd> Show all informations (rights, attributes, file inodes) also as hexadecimal numbers.</dd></dl>
+<dd> Show all informations (rights, attributes, file inodes) also as hexadecimal numbers.</dd></dl>
 <p> <code>directory</code></p>
 <dl>
-<dt>
-</dt><dd> You can specify the directory to list. Current working directory is used by default. You have to specify path in Linux format, not in NetWare format. </dd>
+<dd> You can specify the directory to list. Current working directory is used by default. You have to specify path in Linux format, not in NetWare format. </dd>
 </dl>
 <h2>EXAMPLES</h2>
 <p> nwdir -t -v /NetWare/server/sys </p>

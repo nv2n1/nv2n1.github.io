@@ -4,6 +4,7 @@ name: "netdev_rx_handler_register"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netdev_rx_handler_register/"
+description: "netdev_rx_handler_register - register receive handler"
 ---
 
 netdev_rx_handler_register - register receive handler
@@ -15,7 +16,7 @@ netdev_rx_handler_register - register receive handler
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device to register a handler for</dd></dl>
+<dl><dd>device to register a handler for</dd></dl>
  
 
  <i>rx_handler</i>

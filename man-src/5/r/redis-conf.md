@@ -11,9 +11,8 @@ description: "redis.conf, sentinel.conf – redis server configuration files."
 <h2>Parameters</h2>
 <dl>
 <dt>All empty lines or lines beginning with &#8216;#&#8217; are ignored.</dt>
-<dd>
-</dd><dt>See inline comments for parameters description.</dt>
-<dd></dd></dl>
+<dt>See inline comments for parameters description.</dt>
+</dl>
 <h2>Description</h2>
 <dl>
 <dt><code>redis-server</code> read the configuration file passed as first argument.</dt>

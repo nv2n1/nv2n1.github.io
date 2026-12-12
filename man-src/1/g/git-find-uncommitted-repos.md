@@ -15,11 +15,11 @@ description: "git-find-uncommitted-repos – Recursively list repositories with 
 <p> Recursively list repositories with uncommitted changes.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>,<code>&nbsp;<wbr>&#8211;help</code></dt>
+<dt><code>-h</code>,<code>&nbsp;--help</code></dt>
 <dd> show usage information.</dd>
-<dt><code>-v</code>,<code>&nbsp;<wbr>&#8211;verbose</code></dt>
+<dt><code>-v</code>,<code>&nbsp;--verbose</code></dt>
 <dd> print more details about what is being done.</dd>
-<dt><code>-u</code>,<code>&nbsp;<wbr>&#8211;untracked</code></dt>
+<dt><code>-u</code>,<code>&nbsp;--untracked</code></dt>
 <dd> count untracked files as &#8216;uncommitted&#8217;</dd>
 <dt><i>DIR</i>&#8230;</dt>
 <dd> the directories to scan, or current directory if none is specified.</dd></dl>

@@ -13,8 +13,7 @@ description: "usb_hcd_check_unlink_urb – check whether an URB may be unlinked"
 <h2>Arguments</h2>
 <p><i>hcd</i></p>
 <dl>
-<dd>
-</dd><dd>host controller to which <i>urb</i> was submitted</dd></dl>
+<dd>host controller to which <i>urb</i> was submitted</dd></dl>
 <p> <i>urb</i></p>
 <dl>
 <dd>URB being checked for unlinkability</dd></dl>

@@ -26,17 +26,14 @@ description: "Callout Invocation –"
 <p> This function looks up the callouts corresponding to the given type and invokes them with the passed arguments. If a invoked callout returns an error it will be chained to a error of the type GLOBUS_CALLOUT_ERROR_CALLOUT_ERROR and no more callouts will be called. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> A configured callout handle<br/>
+<dd> <i>handle</i> A configured callout handle<br/>
  <i>type</i> The abstract type of the callout that is to be invoked</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> This function returns GLOBUS_SUCCESS or a globus_result_t referring to an error object of one of the following types</dd></dl>
+<dd> This function returns GLOBUS_SUCCESS or a globus_result_t referring to an error object of one of the following types</dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>GLOBUS_CALLOUT_ERROR_TYPE_NOT_REGISTERED</i> Callout type not registered<br/>
+<dd> <i>GLOBUS_CALLOUT_ERROR_TYPE_NOT_REGISTERED</i> Callout type not registered<br/>
  <i>GLOBUS_CALLOUT_ERROR_CALLOUT_ERROR</i> Callout function error<br/>
  <i>GLOBUS_CALLOUT_ERROR_WITH_DL</i> Error with dlopen or dlsym<br/>
  <i>GLOBUS_CALLOUT_ERROR_WITH_HASHTABLE</i> Error caching dlopen handle<br/>

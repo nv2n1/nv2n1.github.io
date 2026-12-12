@@ -44,8 +44,7 @@ description: "xxqs_name_sxx_resource_quota – xxQS_NAMExx resource quota file f
 <dt>to</dt>
 <dd>This mandatory field defines the quota for resource attributes for this rule. The quota is expressed by one or more comma-separated limit definitions referring to fixed or consumable resources (not load values). Two kinds of limit definition may be used:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>static limits</dt>
 <dd>Static limits set static values as quotas. Each limit consists of a complex attribute followed by an &quot;=&quot; sign and a value specification consistent with the complex attribute&#8217;s type (see</dd>
 <dt>dynamic limits</dt>
@@ -218,19 +217,19 @@ limit users b ... to ...</pre>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td> ruleset_attributes
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td> rule+
 </td>
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td> &quot;}&quot; NL
 </td>
 </tr>

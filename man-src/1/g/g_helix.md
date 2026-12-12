@@ -26,46 +26,46 @@ description: "g_helix – calculates basic properties of alpha helices"
 <p> <code> 10.</code> Ellipticity at 222 nm according to <i> Hirst and Brooks</i> </p>
 <h2>FILES</h2>
 <p> <code>-s</code><i> topol.tpr</i> <code>Input</code><br/>
-&nbsp;<wbr>Run input file: tpr tpb tpa&nbsp;<wbr> </p>
+&nbsp;Run input file: tpr tpb tpa&nbsp; </p>
 <p> <code>-n</code><i> index.ndx</i> <code>Input</code><br/>
-&nbsp;<wbr>Index file&nbsp;<wbr> </p>
+&nbsp;Index file&nbsp; </p>
 <p> <code>-f</code><i> traj.xtc</i> <code>Input</code><br/>
-&nbsp;<wbr>Trajectory: xtc trr trj gro g96 pdb cpt&nbsp;<wbr> </p>
+&nbsp;Trajectory: xtc trr trj gro g96 pdb cpt&nbsp; </p>
 <p> <code>-to</code><i> gtraj.g87</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Gromos-87 ASCII trajectory format&nbsp;<wbr> </p>
+&nbsp;Gromos-87 ASCII trajectory format&nbsp; </p>
 <p> <code>-cz</code><i> zconf.gro</i> <code>Output</code><br/>
-&nbsp;<wbr>Structure file: gro g96 pdb&nbsp;<wbr> </p>
+&nbsp;Structure file: gro g96 pdb&nbsp; </p>
 <p> <code>-co</code><i> waver.gro</i> <code>Output</code><br/>
-&nbsp;<wbr>Structure file: gro g96 pdb&nbsp;<wbr> </p>
+&nbsp;Structure file: gro g96 pdb&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-b</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>First frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;First frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-e</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Last frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;Last frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-dt</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Only use frame when t MOD dt&nbsp;<wbr>=&nbsp;<wbr>first time&nbsp;<wbr>(ps) </p>
+&nbsp;Only use frame when t MOD dt&nbsp;=&nbsp;first time&nbsp;(ps) </p>
 <p> <code>-[no]w</code><i>no </i><br/>
-&nbsp;<wbr>View output xvg, xpm, eps and pdb files </p>
+&nbsp;View output xvg, xpm, eps and pdb files </p>
 <p> <code>-r0</code><i> int</i><code> 1</code><br/>
-&nbsp;<wbr>The first residue number in the sequence </p>
+&nbsp;The first residue number in the sequence </p>
 <p> <code>-[no]q</code><i>no </i><br/>
-&nbsp;<wbr>Check at every step which part of the sequence is helical </p>
+&nbsp;Check at every step which part of the sequence is helical </p>
 <p> <code>-[no]F</code><i>yes </i><br/>
-&nbsp;<wbr>Toggle fit to a perfect helix </p>
+&nbsp;Toggle fit to a perfect helix </p>
 <p> <code>-[no]db</code><i>no </i><br/>
-&nbsp;<wbr>Print debug info </p>
+&nbsp;Print debug info </p>
 <p> <code>-prop</code><i> enum</i><code> RAD</code><br/>
-&nbsp;<wbr>Select property to weight eigenvectors with. WARNING experimental stuff:&nbsp;<wbr><code>&nbsp;<wbr>RAD</code>,&nbsp;<wbr><code>&nbsp;<wbr>TWIST</code>,&nbsp;<wbr><code>&nbsp;<wbr>RISE</code>,&nbsp;<wbr><code>&nbsp;<wbr>LEN</code>,&nbsp;<wbr><code>&nbsp;<wbr>NHX</code>,&nbsp;<wbr><code>&nbsp;<wbr>DIP</code>,&nbsp;<wbr><code>&nbsp;<wbr>RMS</code>,&nbsp;<wbr><code>&nbsp;<wbr>CPHI</code>,&nbsp;<wbr><code>&nbsp;<wbr>RMSA</code>,&nbsp;<wbr><code>&nbsp;<wbr>PHI</code>,&nbsp;<wbr><code>&nbsp;<wbr>PSI</code>,&nbsp;<wbr><code>&nbsp;<wbr>HB3</code>,&nbsp;<wbr><code>&nbsp;<wbr>HB4</code>,&nbsp;<wbr><code>&nbsp;<wbr>HB5</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>CD222</code> </p>
+&nbsp;Select property to weight eigenvectors with. WARNING experimental stuff:&nbsp;<code>&nbsp;RAD</code>,&nbsp;<code>&nbsp;TWIST</code>,&nbsp;<code>&nbsp;RISE</code>,&nbsp;<code>&nbsp;LEN</code>,&nbsp;<code>&nbsp;NHX</code>,&nbsp;<code>&nbsp;DIP</code>,&nbsp;<code>&nbsp;RMS</code>,&nbsp;<code>&nbsp;CPHI</code>,&nbsp;<code>&nbsp;RMSA</code>,&nbsp;<code>&nbsp;PHI</code>,&nbsp;<code>&nbsp;PSI</code>,&nbsp;<code>&nbsp;HB3</code>,&nbsp;<code>&nbsp;HB4</code>,&nbsp;<code>&nbsp;HB5</code>&nbsp;or&nbsp;<code>&nbsp;CD222</code> </p>
 <p> <code>-[no]ev</code><i>no </i><br/>
-&nbsp;<wbr>Write a new&nbsp;<wbr>&#8216;trajectory&#8217;&nbsp;<wbr>file for ED </p>
+&nbsp;Write a new&nbsp;&#8216;trajectory&#8217;&nbsp;file for ED </p>
 <p> <code>-ahxstart</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>First residue in helix </p>
+&nbsp;First residue in helix </p>
 <p> <code>-ahxend</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>Last residue in helix </p>
+&nbsp;Last residue in helix </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

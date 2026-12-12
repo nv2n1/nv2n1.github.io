@@ -63,11 +63,11 @@ description: "perl5131delta – what is new for perl v5.13.1"
 <p> The following modules have been removed from the core distribution, and if needed should be installed from CPAN instead. </p>
 <dl>
 <dt>&quot;Class::ISA&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;Pod::Plainer&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;Switch&quot;</dt>
-<dd>  </dd></dl>
+</dl>
 <p> The removal of <code>&quot;Shell&quot;</code> has been deferred until after 5.14, as the implementation of <code>&quot;Shell&quot;</code> shipped with 5.12.0 did not correctly issue the warning that it was to be removed from core.  </p>
 <h2>New Documentation</h2>
 <dl>

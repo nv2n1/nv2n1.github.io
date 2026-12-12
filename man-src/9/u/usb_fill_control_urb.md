@@ -4,6 +4,7 @@ name: "usb_fill_control_urb"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_fill_control_urb/"
+description: "usb_fill_control_urb - initializes a control urb"
 ---
 
 usb_fill_control_urb - initializes a control urb
@@ -15,7 +16,7 @@ usb_fill_control_urb - initializes a control urb
 <h2>Arguments</h2>
 
 <i>urb</i>
-<dl><dd></dd><dd>pointer to the urb to initialize.</dd></dl>
+<dl><dd>pointer to the urb to initialize.</dd></dl>
  
 
  <i>dev</i>

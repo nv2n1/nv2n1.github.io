@@ -58,16 +58,13 @@ description: "odbcinst – An unixODBC tool for manipulating configuration files
 <h2>FILES</h2>
 <p> <i>/etc/odbinst.ini</i></p>
 <dl>
-<dt>
-</dt><dd> Configuration file containing all the database drivers specifications. See <code><a href="/docs/linux/man/5-odbcinst-ini/">odbcinst.ini</a></code>(5) for more details.</dd></dl>
+<dd> Configuration file containing all the database drivers specifications. See <code><a href="/docs/linux/man/5-odbcinst-ini/">odbcinst.ini</a></code>(5) for more details.</dd></dl>
 <p> <i>/etc/odbc.ini</i></p>
 <dl>
-<dt>
-</dt><dd> System-wide data sources specifications. See <code><a href="/docs/linux/man/5-odbc-ini/">odbc.ini</a></code>(5) for more details.</dd></dl>
+<dd> System-wide data sources specifications. See <code><a href="/docs/linux/man/5-odbc-ini/">odbc.ini</a></code>(5) for more details.</dd></dl>
 <p> <i>$HOME/.odbc.ini</i></p>
 <dl>
-<dt>
-</dt><dd> User-specific data sources specifications. See <code><a href="/docs/linux/man/5-odbc-ini/">odbc.ini</a></code>(5) for more details.</dd></dl>
+<dd> User-specific data sources specifications. See <code><a href="/docs/linux/man/5-odbc-ini/">odbc.ini</a></code>(5) for more details.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/5-odbcinst-ini/">odbcinst.ini</a></code>(5), <code><a href="/docs/linux/man/5-odbc-ini/">odbc.ini</a></code>(5) </p>
 <h2>AUTHORS</h2>

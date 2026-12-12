@@ -4,6 +4,7 @@ name: "snd_ctl_sync_vmaster"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_ctl_sync_vmaster/"
+description: "snd_ctl_sync_vmaster - Sync the vmaster slaves and hook"
 ---
 
 snd_ctl_sync_vmaster - Sync the vmaster slaves and hook
@@ -15,7 +16,7 @@ snd_ctl_sync_vmaster - Sync the vmaster slaves and hook
 <h2>Arguments</h2>
 
 <i>kcontrol</i>
-<dl><dd></dd><dd>vmaster kctl element</dd></dl>
+<dl><dd>vmaster kctl element</dd></dl>
  
 
  <i>hook_only</i>

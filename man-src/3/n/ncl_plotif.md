@@ -4,6 +4,7 @@ name: "ncl_plotif"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_plotif/"
+description: "PLOTIF - A line-drawing routine, described in terms of \"pen moves\". Most calls to PLOTIF specify whether the \"pen\" should be up (not drawing) or down..."
 ---
 
 PLOTIF - A line-drawing routine, described in terms of &quot;pen moves&quot;. Most calls to PLOTIF specify whether the &quot;pen&quot; should be up (not drawing) or down (drawing) and then move it to a designated position in the fractional coordinate system. The polylines resulting from the pen moves are buffered; some calls to PLOTIF just cause the SPPS polyline buffer to be flushed.

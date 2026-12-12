@@ -13,8 +13,7 @@ description: "ccwgroup_set_online – enable a ccwgroup device"
 <h2>Arguments</h2>
 <p><i>gdev</i></p>
 <dl>
-<dd>
-</dd><dd>target ccwgroup device</dd></dl>
+<dd>target ccwgroup device</dd></dl>
 <h2>Description</h2>
 <p>This function attempts to put the ccwgroup device into the online state.</p>
 <h2>Return</h2>

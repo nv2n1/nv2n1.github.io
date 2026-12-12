@@ -16,13 +16,13 @@ description: "munin-sched – A daemon to gather information in cooperation with
 <p> It doesn&#8217;t produce these itself, but instead relies on a number of plugins which are responsible for gathering the data they require, and describing how this should be graphed. In fact, it does little more than fielding requests from the Munin master, running the appropriate plugins, and returning the output they produce.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;config &lt;configfile&gt;</code></dt>
+<dt><code>--config &lt;configfile&gt;</code></dt>
 <dd> Use &lt;file&gt; as configuration file. [/etc/munin/munin-node.conf]</dd>
-<dt><code> &#8211;[no]paranoia </code></dt>
+<dt><code> --[no]paranoia </code></dt>
 <dd> Only run plugins owned by root. Check permissions as well. [&#8211;noparanoia]</dd>
-<dt><code> &#8211;help </code></dt>
+<dt><code> --help </code></dt>
 <dd> View this help message.</dd>
-<dt><code> &#8211;debug </code></dt>
+<dt><code> --debug </code></dt>
 <dd> View debug messages. This can be very verbose.</dd></dl>
 <h2>FILES</h2>
 <pre>

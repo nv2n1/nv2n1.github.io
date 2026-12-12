@@ -428,7 +428,7 @@ rsync -avrsync://targethost2/module/src/ /dest/
 <dd> <p> This option lets you have fine-grained control over the information output you want to see. An individual flag name may be followed by a level number, with 0 meaning to silence that output, 1 being the default output level, and higher numbers increasing the output of that flag (for those that support higher levels). Use <code>--info=help</code> to see all the available flag names, what they output, and what flag names are added for each increase in the verbose level. Some examples: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -a --info=progress2 src/ dest/
 rsync -avv --info=stats2,misc1,flist0 src/ dest/
@@ -443,7 +443,7 @@ rsync -avv --info=stats2,misc1,flist0 src/ dest/
 <dd> <p> This option lets you have fine-grained control over the debug output you want to see. An individual flag name may be followed by a level number, with 0 meaning to silence that output, 1 being the default output level, and higher numbers increasing the output of that flag (for those that support higher levels). Use <code>--debug=help</code> to see all the available flag names, what they output, and what flag names are added for each increase in the verbose level. Some examples: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -avvv --debug=none src/ dest/
 rsync -avA --del --debug=del2,acl src/ dest/
@@ -455,7 +455,7 @@ rsync -avA --del --debug=del2,acl src/ dest/
 <dd> <p> Beginning in 3.2.0, this option is no longer auto-forwarded to the server side in order to allow you to specify different debug values for each side of the transfer, as well as to specify a new debug option that is only present in one of the rsync versions. If you want to duplicate the same option on both sides, using brace expansion is an easy way to save you some typing. This works in zsh and bash: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -aiv {-M,}--debug=del2 src/ dest/
 </code></pre>
@@ -464,9 +464,9 @@ rsync -avA --del --debug=del2,acl src/ dest/
 <dt><code>--stderr=errors|all|client</code></dt>
 <dd> <p> This option controls which processes output to stderr and if info messages are also changed to stderr. The mode strings can be abbreviated, so feel free to use a single letter value. The 3 possible choices are: </p>
  </dd>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> <code>errors</code> - (the default) causes all the rsync processes to send an error directly to stderr, even if the process is on the remote side of the transfer. Info messages are sent to the client side via the protocol stream. If stderr is not available (i.e. when directly connecting with a daemon via a socket) errors fall back to being sent via the protocol stream. </p>
@@ -500,7 +500,7 @@ rsync -avA --del --debug=del2,acl src/ dest/
 <dd> <p> If you want all your transfers to default to comparing nanoseconds, you can create a <code>~/.popt</code> file and put these lines in it: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync alias -a -a@-1
 rsync alias -t -t@-1
@@ -542,9 +542,9 @@ rsync alias -t -t@-1
  </dd>
 <dd> <p> Some options require rsync to know the full file list, so these options disable the incremental recursion mode. These include: </p>
  </dd>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> <code>--delete-before</code> (the old default of <code>--delete</code>) </p>
@@ -572,7 +572,7 @@ rsync alias -t -t@-1
 <dd> <p> Use relative paths. This means that the full path names specified on the command line are sent to the server rather than just the last parts of the filenames. This is particularly useful when you want to send several different directories at the same time. For example, if you used this command: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -av /foo/bar/baz.c remote:/tmp/
 </code></pre>
@@ -581,7 +581,7 @@ rsync alias -t -t@-1
 <dd> <p> would create a file named baz.c in /tmp/ on the remote machine. If instead you used </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -avR /foo/bar/baz.c remote:/tmp/
 </code></pre>
@@ -594,7 +594,7 @@ rsync alias -t -t@-1
 <dd> <p> It is also possible to limit the amount of path information that is sent as implied directories for each path you specify. With a modern rsync on the sending side (beginning with 2.6.7), you can insert a dot and a slash into the source path, like this: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -avR /foo/./bar/baz.c remote:/tmp/
 </code></pre>
@@ -603,7 +603,7 @@ rsync alias -t -t@-1
 <dd> <p> That would create /tmp/bar/baz.c on the remote machine. (Note that the dot must be followed by a slash, so &quot;/foo/.&quot; would not be abbreviated.) For older rsync versions, you would need to use a chdir to limit the source path. For example, when pushing files: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>(cd /foo; rsync -avR bar/baz.c remote:/tmp/)
 </code></pre>
@@ -612,7 +612,7 @@ rsync alias -t -t@-1
 <dd> <p> (Note that the parens put the two commands into a sub-shell, so that the &quot;cd&quot; command doesn&#8217;t remain in effect for future commands.) If you&#8217;re pulling files from an older rsync, use this idiom (but only for a non-daemon transfer): </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -avR --rsync-path=&quot;cd /foo; rsync&quot; \
      remote:bar/baz.c /tmp/
@@ -632,9 +632,9 @@ rsync alias -t -t@-1
 <dd> <p> If you don&#8217;t specify <code>--backup-dir</code>: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dt>1.</dt>
 <dd> <p> the <code>--omit-dir-times</code> option will be forced on </p>
  </dd>
@@ -666,9 +666,9 @@ rsync alias -t -t@-1
  </dd>
 <dd> <p> This has several effects: </p>
  </dd>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> Hard links are not broken. This means the new data will be visible through other hard links to the destination file. Moreover, attempts to copy differing source files onto a multiply-linked destination file will result in a &quot;tug of war&quot; with the destination data changing back and forth. </p>
@@ -721,7 +721,7 @@ rsync alias -t -t@-1
 <dd> <p> If you would like the newly-created destination dirs to match the dirs on the sending side, you should be using <code>--relative</code> (<code>-R</code>) instead of <code>--mkpath</code>. For instance, the following two commands result in the same destination tree, but only the second command ensures that the &quot;some/extra/path&quot; components match the dirs on the sending side: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -ai --mkpath host:some/extra/path/*.c some/extra/path/
 rsync -aiR host:some/extra/path/*.c ./
@@ -787,7 +787,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> <code>--copy-dirlinks</code> applies to all symlinks to directories in the source. If you want to follow only a few specified symlinks, a trick you can use is to pass them as additional source args with a trailing slash, using <code>--relative</code> to make the paths match up right. For example: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -r --relative src/./ src/./follow-me/ dest/
 </code></pre>
@@ -813,9 +813,9 @@ rsync -aiR host:some/extra/path/*.c ./
  </dd>
 <dd> <p> This option does NOT necessarily ensure that the pattern of hard links on the destination exactly matches that on the source. Cases in which the destination may end up with extra hard links include the following: </p>
  </dd>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> If the destination contains extraneous hard-links (more linking than what is present in the source file list), the copying algorithm will not break them explicitly. However, if one or more of the paths have content differences, the normal file-update process will break those extra links (unless you are using the <code>--inplace</code> option). </p>
@@ -833,9 +833,9 @@ rsync -aiR host:some/extra/path/*.c ./
  </dd>
 <dd> <p> When this option is <i>off</i>, permissions are set as follows: </p>
  </dd>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> Existing files (including updated files) retain their existing permissions, though the <code>--executability</code> option might change just the execute permission for the file. </p>
@@ -849,7 +849,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> In summary: to give destination files (both old and new) the source permissions, use <code>--perms</code>. To give new files the destination-default permissions (while leaving existing files unchanged), make sure that the <code>--perms</code> option is off and use <code>--chmod=ugo=rwX</code> (which ensures that all non-masked bits get enabled). If you&#8217;d care to make this latter behavior easier to type, you could define a popt alias for it, such as putting this line in the file <code>~/.popt</code> (the following defines the <code>-Z</code> option, and includes <code>--no-g</code> to use the default group of the destination dir): </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync alias -Z --no-p --no-g --chmod=ugo=rwX
 </code></pre>
@@ -858,7 +858,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> You could then use this new option in a command such as this one: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -avZ src/ dest/
 </code></pre>
@@ -871,9 +871,9 @@ rsync -aiR host:some/extra/path/*.c ./
 <dt><code>--executability</code>, <code>-E</code></dt>
 <dd> <p> This option causes rsync to preserve the executability (or non-executability) of regular files when <code>--perms</code> is not enabled. A regular file is considered to be executable if at least one &#8216;x&#8217; is turned on in its permissions. When an existing destination file&#8217;s executability differs from that of the corresponding source file, rsync modifies the destination file&#8217;s permissions as follows: </p>
  </dd>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> To make a file non-executable, rsync turns off all its &#8216;x&#8217; permissions. </p>
@@ -897,7 +897,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> The above name filtering can be overridden by using one or more filter options with the <code>x</code> modifier. When you specify an xattr-affecting filter rule, rsync requires that you do your own system/user filtering, as well as any additional filtering for what xattr names are copied and what names are allowed to be deleted. For example, to skip the system namespace, you could specify: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>--filter='-x system.*'
 </code></pre>
@@ -906,7 +906,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> To skip all namespaces except the user namespace, you could specify a negated-user match: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>--filter='-x! user.*'
 </code></pre>
@@ -915,7 +915,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> To prevent any attributes from being deleted, you could specify a receiver-only rule that excludes all names: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>--filter='-xr *'
 </code></pre>
@@ -929,7 +929,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> In addition to the normal parsing rules specified in the <code><a href="/docs/linux/man/1-chmod/">chmod</a></code>(1) manpage, you can specify an item that should only apply to a directory by prefixing it with a &#8216;D&#8217;, or specify an item that should only apply to a file by prefixing it with a &#8216;F&#8217;. For example, the following will ensure that all directories get marked set-gid, that no files are other-writable, that both are user-writable and group-writable, and that both have consistent executability across all bits: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>--chmod=Dg+s,ug+w,Fo-w,+X
 </code></pre>
@@ -938,7 +938,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> Using octal mode numbers is also allowed: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>--chmod=D2775,F664
 </code></pre>
@@ -1022,7 +1022,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> The <code>--fake-super</code> option only affects the side where the option is used. To affect the remote side of a remote-shell connection, use the <code>--remote-option</code> (<code>-M</code>) option: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -av -M--fake-super /src/ host:/dest/
 </code></pre>
@@ -1064,9 +1064,9 @@ rsync -aiR host:some/extra/path/*.c ./
  </dd>
 <dd> <p> The checksum options that you may be able to use are: </p>
  </dd>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> <code>auto</code> (the default automatic choice) </p>
@@ -1236,7 +1236,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> Command-line arguments are permitted in COMMAND provided that COMMAND is presented to rsync as a single argument. You must use spaces (not tabs or other whitespace) to separate the command and args from each other, and you can use single- and/or double-quotes to preserve spaces in an argument (but not backslashes). Note that doubling a single-quote inside a single-quoted string gives you a single-quote; likewise for double-quotes (though you need to pay attention to which quotes your shell is parsing and which quotes rsync is parsing). Some examples: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>-e 'ssh -p 2234'
 -e 'ssh -o &quot;ProxyCommand nohup ssh firewall nc -w1 %h %p&quot;'
@@ -1255,7 +1255,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> One tricky example is to set a different default directory on the remote machine for use with the <code>--relative</code> option. For instance: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -avR --rsync-path=&quot;cd /a/b &amp;&amp; rsync&quot; host:c/d /e/
 </code></pre>
@@ -1265,7 +1265,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> This option is used for more advanced situations where you want certain effects to be limited to one side of the transfer only. For instance, if you want to pass <code>--log-file=FILE</code> and <code>--fake-super</code> to the remote system, specify it like this: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -av -M --log-file=foo -M--fake-super src/ dest/
 </code></pre>
@@ -1274,7 +1274,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> If you want to have an option affect only the local side of a transfer when it normally affects both sides, send its negation to the remote side. Like this: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -av -x -M--no-x src/ dest/
 </code></pre>
@@ -1294,7 +1294,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> The exclude list is initialized to exclude the following items (these initial items are marked as perishable -- see the FILTER RULES section): </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>RCS</code> <code>SCCS</code> <code>CVS</code> <code>CVS.adm</code> <code>RCSLOG</code> <code>cvslog.*</code> <code>tags</code> <code>TAGS</code> <code>.make.state</code> <code>.nse_depinfo</code> <code>*~</code> <code>#*</code> <code>.#*</code> <code>,*</code> <code>_$*</code> <code>*$</code> <code>*.old</code> <code>*.bak</code> <code>*.BAK</code> <code>*.orig</code> <code>*.rej</code> <code>.del-*</code> <code>*.a</code> <code>*.olb</code> <code>*.o</code> <code>*.obj</code> <code>*.so</code> <code>*.exe</code> <code>*.Z</code> <code>*.elc</code> <code>*.ln</code> <code>core</code> <code>.svn/</code> <code>.git/</code> <code>.hg/</code> <code>.bzr/</code> </p>
  </dd></dl>
@@ -1316,7 +1316,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> The <code>-F</code> option is a shorthand for adding two <code>--filter</code> rules to your command. The first time it is used is a shorthand for this rule: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>--filter='dir-merge /.rsync-filter'
 </code></pre>
@@ -1325,7 +1325,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> This tells rsync to look for per-directory .rsync-filter files that have been sprinkled through the hierarchy and use their rules to filter the files in the transfer. If <code>-F</code> is repeated, it is a shorthand for this rule: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>--filter='exclude .rsync-filter'
 </code></pre>
@@ -1366,9 +1366,9 @@ rsync -aiR host:some/extra/path/*.c ./
 <dt><code>--files-from=FILE</code></dt>
 <dd> <p> Using this option allows you to specify the exact list of files to transfer (as read from the specified FILE or &#8216;<code>-</code>&#8216; for standard input). It also tweaks the default behavior of rsync to make transferring just the specified files and directories easier: </p>
  </dd>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> The <code>--relative</code> (<code>-R</code>) option is implied, which preserves the path information that is specified for each item in the file (use <code>--no-relative</code> or <code>--no-R</code> if you want to turn that off). </p>
@@ -1386,7 +1386,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> The filenames that are read from the FILE are all relative to the source dir -- any leading slashes are removed and no &quot;..&quot; references are allowed to go higher than the source dir. For example, take this command: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -a --files-from=/tmp/foo /usr remote:/backup
 </code></pre>
@@ -1397,7 +1397,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> In addition, the <code>--files-from</code> file can be read from the remote host instead of the local host if you specify a &quot;host:&quot; in front of the file (the host must match one end of the transfer). As a short-cut, you can specify just a prefix of &quot;:&quot; to mean &quot;use the remote end of the transfer&quot;. For example: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -a --files-from=:/path/file-list src:/ /tmp/copy
 </code></pre>
@@ -1445,9 +1445,9 @@ rsync -aiR host:some/extra/path/*.c ./
  </dd>
 <dd> <p> Normally, the rsync client (as of version 3.2.5) runs two extra validation checks when pulling files from a remote rsync: </p>
  </dd>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> It verifies that additional arg items didn&#8217;t get added at the top of the transfer. </p>
@@ -1458,9 +1458,9 @@ rsync -aiR host:some/extra/path/*.c ./
 </dl>
 <dd> <p> Note that various options can turn off one or both of these checks if the option interferes with the validation. For instance: </p>
  </dd>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> Using a per-directory filter file reads filter rules that only the server knows about, so the filter checking is disabled. </p>
@@ -1489,7 +1489,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> For example, the following rsync writes the local files as user &quot;joe&quot;: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>sudo rsync -aiv --copy-as=joe host1:backups/joe/ /home/joe/
 </code></pre>
@@ -1500,7 +1500,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> The following command does a local copy into the &quot;dest/&quot; dir as user &quot;joe&quot; (assuming you&#8217;ve installed support/lsh into a dir on your $PATH): </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>sudo rsync -aive lsh -M--copy-as=joe src/ lh:dest/
 </code></pre>
@@ -1540,7 +1540,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> This option behaves like <code>--copy-dest</code>, but unchanged files are hard linked from <i>DIR</i> to the destination directory. The files must be identical in all preserved attributes (e.g. permissions, possibly ownership) in order for the files to be linked together. An example: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -av --link-dest=$PWD/prior_dir host:src_dir/ new_dir/
 </code></pre>
@@ -1576,9 +1576,9 @@ rsync -aiR host:some/extra/path/*.c ./
  </dd>
 <dd> <p> The compression options that you may be able to use are: </p>
  </dd>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> <code>zstd</code> </p>
@@ -1608,7 +1608,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> The level values vary depending on the checksum in effect. Because rsync will negotiate a checksum choice by default (when the remote rsync is new enough), it can be good to combine this option with a <code>--compress-choice</code> (<code>--zc</code>) option unless you&#8217;re sure of the choice in effect. For example: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -aiv --zc=zstd --zl=22 host:src/ dest/
 </code></pre>
@@ -1638,7 +1638,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> Here&#8217;s an example that specifies 6 suffixes to skip (since 1 of the 5 rules matches 2 suffixes): </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>--skip-compress=gz/jpg/mp[34]/7z/bz2
 </code></pre>
@@ -1647,7 +1647,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> The default file suffixes in the skip-compress list in this version of rsync are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> 3g2 3gp 7z aac ace apk avi bz2 deb dmg ear f4v flac flv gpg gz iso jar jpeg jpg lrz lz lz4 lzma lzo m1a m1v m2a m2ts m2v m4a m4b m4p m4r m4v mka mkv mov mp1 mp2 mp3 mp4 mpa mpeg mpg mpv mts odb odf odg odi odm odp ods odt oga ogg ogm ogv ogx opus otg oth otp ots ott oxt png qt rar rpm rz rzip spx squashfs sxc sxd sxg sxm sxw sz tbz tbz2 tgz tlz ts txz tzo vob war webm webp xz z zip zst </p>
  </dd></dl>
@@ -1665,7 +1665,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> These options allow you to specify users and groups that should be mapped to other values by the receiving side. The <code>STRING</code> is one or more <code>FROM</code>:<code>TO</code> pairs of values separated by commas. Any matching <code>FROM</code> value from the sender is replaced with a <code>TO</code> value from the receiver. You may specify usernames or user IDs for the <code>FROM</code> and <code>TO</code> values, and the <code>FROM</code> value may also be a wild-card string, which will be matched against the sender&#8217;s names (wild-cards do NOT match against ID numbers, though see below for why a &#8216;<code>*</code>&#8216; matches everything). You may instead specify a range of ID numbers via an inclusive range: LOW-HIGH. For example: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>--usermap=0-99:nobody,wayne:admin,*:normal --groupmap=usr:1,1:usr
 </code></pre>
@@ -1678,7 +1678,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> Any IDs that do not have a name on the sending side are treated as having an empty name for the purpose of matching. This allows them to be matched via a &quot;<code>*</code>&quot; or using an empty name. For instance: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>--usermap=:nobody --groupmap=*:nobody
 </code></pre>
@@ -1735,9 +1735,9 @@ rsync -aiR host:some/extra/path/*.c ./
  </dd>
 <dd> <p> The update types that replace the <code>Y</code> are as follows: </p>
  </dd>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> A <code>&lt;</code> means that a file is being transferred to the remote host (sent). </p>
@@ -1762,9 +1762,9 @@ rsync -aiR host:some/extra/path/*.c ./
  </dd>
 <dd> <p> The other letters in the string indicate if some attributes of the file have changed, as follows: </p>
  </dd>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> &quot;<code>.</code>&quot; - the attribute is unchanged. </p>
@@ -1784,9 +1784,9 @@ rsync -aiR host:some/extra/path/*.c ./
 </dl>
 <dd> <p> The attribute that is associated with each letter is as follows: </p>
  </dd>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> A <code>c</code> means either that a regular file has a different checksum (requires <code>--checksum</code>) or that a symlink, device, or special file has a changed value. Note that if you are sending files to an rsync prior to 3.0.1, this change flag will be present only for checksum-differing regular files. </p>
@@ -1807,10 +1807,10 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> A <code>g</code> means the group is different and is being updated to the sender&#8217;s value (requires <code>--group</code> and the authority to set the group). </p>
  </dd>
 <dt>o</dt>
-<dd>  </dd>
-<dd>  </dd>
+
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> A <code>u</code>|<code>n</code>|<code>b</code> indicates the following information: </p>
@@ -1845,7 +1845,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> Here&#8217;s an example command that requests the remote side to log what is happening: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -av --remote-option=--log-file=/tmp/rlog src/ dest/
 </code></pre>
@@ -1867,9 +1867,9 @@ rsync -aiR host:some/extra/path/*.c ./
  </dd>
 <dd> <p> The current statistics are as follows: </p>
  </dd>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> <code>Number of files</code> is the count of all &quot;files&quot; (in the generic sense), which includes directories, symlinks, etc. The total count will be followed by a list of counts by filetype (if the total is non-zero). For example: &quot;(reg: 5, dir: 3, link: 2, dev: 1, special: 1)&quot; lists the totals for regular files, directories, symlinks, devices, and special files. If any of value is 0, it is completely omitted from the list. </p>
@@ -1920,9 +1920,9 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> Output numbers in a more human-readable format. There are 3 possible levels: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dt>1.</dt>
 <dd> <p> output numbers with a separator between each set of 3 digits (either a comma or a period, depending on if the decimal point is represented by a period or a comma). </p>
  </dd>
@@ -1954,9 +1954,9 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> If you are supplying your own exclude rules, you may need to add your own exclude/hide/protect rule for the partial-dir because: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dt>1.</dt>
 <dd> <p> the auto-added rule may be ineffective at the end of your other rules, or </p>
  </dd>
@@ -1971,9 +1971,9 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> You can also set the partial-dir value the <code>RSYNC_PARTIAL_DIR</code> environment variable. Setting this in the environment does not force <code>--partial</code> to be enabled, but rather it affects where partial files go when <code>--partial</code> is specified. For instance, instead of using <code>--partial-dir=.rsync-tmp</code> along with <code>--progress</code>, you could set <code>RSYNC_PARTIAL_DIR=.rsync-tmp</code> in your environment and then use the <code>-P</code> option to turn on the use of the .rsync-tmp dir for partial transfers. The only times that the <code>--partial</code> option does not look for this environment value are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dt>1.</dt>
 <dd> <p> when <code>--inplace</code> was specified (since <code>--inplace</code> conflicts with <code>--partial-dir</code>), and </p>
  </dd>
@@ -1993,9 +1993,9 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> This option uses more memory on the receiving side (one bit per file transferred) and also requires enough free disk space on the receiving side to hold an additional copy of all the updated files. Note also that you should not use an absolute path to <code>--partial-dir</code> unless: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dt>1.</dt>
 <dd> <p> there is no chance of any of the files in the transfer having the same name (since all the updated files will be put into a single directory if the path is absolute), and </p>
  </dd>
@@ -2015,7 +2015,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> You can prevent the pruning of certain empty directories from the file-list by using a global &quot;protect&quot; filter. For instance, this option would ensure that the directory &quot;emptydir&quot; was kept in the file-list: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>--filter 'protect emptydir/'
 </code></pre>
@@ -2024,7 +2024,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> Here&#8217;s an example that copies all .pdf files in a hierarchy, only creating the necessary destination directories to hold the .pdf files, and ensures that any superfluous files and directories in the destination are removed (note the hide filter of non-directories being used instead of an exclude): </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -avm --del --include='*.pdf' -f 'hide,! */' src/ dest
 </code></pre>
@@ -2038,7 +2038,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> While rsync is transferring a regular file, it updates a progress line that looks like this: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>782448 63% 110.64kB/s 0:00:04
 </code></pre>
@@ -2051,7 +2051,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> When the file transfer finishes, rsync replaces the progress line with a summary line that looks like this: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>1,238,099 100% 146.38kB/s 0:00:08 (xfr#5, to-chk=169/396)
 </code></pre>
@@ -2084,9 +2084,9 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> This option will cause the source files to be listed instead of transferred. This option is inferred if there is a single source arg and no destination specified, so its main uses are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dt>1.</dt>
 <dd> <p> to turn a copy command that includes a destination arg into a file-listing command, or </p>
  </dd>
@@ -2097,7 +2097,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> CAUTION: keep in mind that a source arg with a wild-card is expanded by the shell into multiple args, so it is never safe to try to specify a single wild-card arg to try to infer this option. A safe example is: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync -av --list-only foo* dest/
 </code></pre>
@@ -2106,7 +2106,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> This option always uses an output format that looks similar to this: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>drwxrwxr-x 4,096 2022/09/30 12:53:11 support
 -rw-rw-r-- 80 2005/01/11 10:37:37 support/Makefile
@@ -2213,7 +2213,7 @@ rsync -aiR host:some/extra/path/*.c ./
 <dd> <p> This option can be used to set a daemon-config parameter when starting up rsync in daemon mode. It is equivalent to adding the parameter at the end of the global settings prior to the first module&#8217;s definition. The parameter names can be specified without spaces, if you so desire. For instance: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>rsync --daemon -M pidfile=/path/rsync.pid
 </code></pre>
@@ -2671,9 +2671,9 @@ $ ssh remote rsync --read-batch=- -a /bdest/dir/ &lt;foo
 <dd> <p> <code>3</code> - Errors selecting input/output files, dirs </p>
  </dd>
 <dt>o</dt>
-<dd>  </dd></dl>
+</dl>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> <code>4</code> - Requested action not supported. Either: </p>

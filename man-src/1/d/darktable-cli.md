@@ -29,24 +29,24 @@ darktable - cli IMG_1234.{RAW, ...}[&lt;xmp file&gt;]&lt;output file&gt;[options
 <dd> The optional name of an XMP sidecar file containing the history stack data to be applied during export. If this option is not given darktable will search for an XMP file that belongs to the given input file.</dd>
 <dt><code>&lt;output file&gt;</code></dt>
 <dd> The name of the output file. darktable derives the export file format from the file extension. You can also use all the variables available in <code>darktable</code>&#8216;s export module in the output filename.</dd>
-<dt><code>&#8211;width &lt;max width&gt;</code></dt>
+<dt><code>--width &lt;max width&gt;</code></dt>
 <dd> This optional parameter allows one to limit the width of the exported image to that number of pixels.</dd>
-<dt><code>&#8211;height &lt;max height&gt;</code></dt>
+<dt><code>--height &lt;max height&gt;</code></dt>
 <dd> This optional parameter allows one to limit the height of the exported image to that number of pixels.</dd>
-<dt><code>&#8211;bpp &lt;bpp&gt;</code></dt>
+<dt><code>--bpp &lt;bpp&gt;</code></dt>
 <dd> An optional parameter to define the bit depth of the exported image; allowed values depend on the file format. Currently this option is not yet functional. If you need to define the bit depth you need to use the following workaround: </dd>
 <pre>
     --core --conf plugins/imageio/format/&lt;FORMAT&gt;/bpp=&lt;VALUE&gt;
 </pre>
 <p> where <code>FORMAT</code> is the name of the selected output format, for example <code>png</code>.</p>
-<dt><code>&#8211;hq &lt;0|1|true|false&gt;</code></dt>
+<dt><code>--hq &lt;0|1|true|false&gt;</code></dt>
 <dd> A flag that defines whether to use high quality resampling during export. Defaults to true.</dd>
-<dt><code>&#8211;upscale &lt;0|1|true|false&gt;</code></dt>
+<dt><code>--upscale &lt;0|1|true|false&gt;</code></dt>
 <dd> A flag that defines whether to allow upscaling during export. Defaults to false.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Enables verbose output.</dd>
-<dt><code>&#8211;core &lt;darktable options&gt;</code></dt>
-<dd> All command line parameters following <code>&#8211;core</code> are passed to the darktable core and handled as standard parameters. See <i><a href="/docs/linux/man/1-darktable/">darktable</a></i>(1) for a detailed description of the options.</dd></dl>
+<dt><code>--core &lt;darktable options&gt;</code></dt>
+<dd> All command line parameters following <code>--core</code> are passed to the darktable core and handled as standard parameters. See <i><a href="/docs/linux/man/1-darktable/">darktable</a></i>(1) for a detailed description of the options.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/1-darktable/">darktable</a></i>(1)</p>
 <h2>AUTHORS</h2>

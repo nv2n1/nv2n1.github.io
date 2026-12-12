@@ -18,8 +18,7 @@ description: "cgeev.f –"
 <p> <code> CGEEV computes the eigenvalues and, optionally, the left and/or right eigenvectors for GE matrices</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CGEEV computes for an N-by-N complex nonsymmetric matrix A, the
  eigenvalues and, optionally, the left and/or right eigenvectors.
@@ -32,11 +31,10 @@ description: "cgeev.f –"
  The computed eigenvectors are normalized to have Euclidean norm
  equal to 1 and largest component real.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOBVL</i> </dd>
+<dd> <i>JOBVL</i> </dd>
 <pre>
           JOBVL is CHARACTER*1
           = 'N': left eigenvectors of A are not computed;
@@ -130,18 +128,16 @@ if JOBVR
                 elements and i+1:N of W contain eigenvalues which have
                 converged.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 177 of file cgeev.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -16,17 +16,17 @@ description: "vboxtoau – isdn voice box (sound converter)"
 <h2>OPTIONS</h2>
 <p> Vboxtoau reads from stdin and writes to stdout.</p>
 <dl>
-<dt><code>-r, &#8211;samplerate RATE</code></dt>
+<dt><code>-r, --samplerate RATE</code></dt>
 <dd> Samplerate to write into the header of the output file. There is no sound conversion! Default is 8000.</dd>
-<dt><code>-u, &#8211;ulaw</code></dt>
+<dt><code>-u, --ulaw</code></dt>
 <dd> Convert to 8-bit ulaw.</dd>
-<dt><code>-1, &#8211;linear8</code></dt>
+<dt><code>-1, --linear8</code></dt>
 <dd> Convert to 8-bit linear.</dd>
-<dt><code>-2, &#8211;linear16</code></dt>
+<dt><code>-2, --linear16</code></dt>
 <dd> Convert to 16-bit linear. (Default)</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Show version of program.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-autovbox/">autovbox</a>(1), <a href="/docs/linux/man/1-rmdtovbox/">rmdtovbox</a>(1), <a href="/docs/linux/man/1-vboxmode/">vboxmode</a>(1), <a href="/docs/linux/man/1-vboxcnvt/">vboxcnvt</a>(1), <a href="/docs/linux/man/5-vbox/">vbox</a>(5)</code></p>

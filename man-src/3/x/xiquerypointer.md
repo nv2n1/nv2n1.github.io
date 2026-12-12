@@ -4,6 +4,7 @@ name: "xiquerypointer"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xiquerypointer/"
+description: "XIQueryPointer - get device pointer coordinates."
 ---
 
 XIQueryPointer - get device pointer coordinates. 

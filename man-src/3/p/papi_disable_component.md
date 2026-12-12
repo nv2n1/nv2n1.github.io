@@ -18,7 +18,7 @@ description: "PAPI_disable_component –"
 @param cidx
  component index of component to be disabled
 @par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre> int cidx, result;
  cidx = PAPI_get_component_index(&quot;example&quot;);
  if (cidx&gt;=0) {
@@ -29,7 +29,7 @@ description: "PAPI_disable_component –"
  // ... 
  PAPI_library_init();
 * </pre>
-<p>&nbsp;<wbr><code>PAPI_disable_component()</code>&nbsp;<wbr>allows the user to disable components before&nbsp;<wbr><code>PAPI_library_init()</code>&nbsp;<wbr>time. This is useful if the user knows they do not wish to use events from that component and want to reduce the PAPI library overhead. </p>
+<p>&nbsp;<code>PAPI_disable_component()</code>&nbsp;allows the user to disable components before&nbsp;<code>PAPI_library_init()</code>&nbsp;time. This is useful if the user knows they do not wish to use events from that component and want to reduce the PAPI library overhead. </p>
 <p> <code>PAPI_disable_component()</code> must be called before <code>PAPI_library_init()</code>. </p>
 <p> <code>See Also:</code></p>
 <dl COMPACT>

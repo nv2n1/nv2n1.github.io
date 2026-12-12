@@ -13,8 +13,7 @@ description: "scsi_cmd_get_serial – Assign a serial number to a command"
 <h2>Arguments</h2>
 <p><i>host</i></p>
 <dl>
-<dd>
-</dd><dd>the scsi host</dd></dl>
+<dd>the scsi host</dd></dl>
 <p> <i>cmd</i></p>
 <dl>
 <dd>command to assign serial number to</dd></dl>

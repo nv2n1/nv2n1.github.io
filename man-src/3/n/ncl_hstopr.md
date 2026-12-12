@@ -4,6 +4,7 @@ name: "ncl_hstopr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_hstopr/"
+description: "HSTOPR - Specifies various REAL arrays to be used by the the Histogram utility."
 ---
 
 HSTOPR - Specifies various REAL arrays to be used by the the Histogram utility. 
@@ -14,9 +15,9 @@ HSTOPR - Specifies various REAL arrays to be used by the the Histogram utility.
  void c_hstopr (char *string, float *array, int larr)
 <h2>Description</h2><dl COMPACT><dt>STRING
 </dt><dd>Character, input -- Selects an internal parameter. The possibilities are: 
-&nbsp;<wbr>&nbsp;<wbr>'WIN=ON'&nbsp;<wbr>or&nbsp;<wbr>'WIN=OFF' 
-&nbsp;<wbr>&nbsp;<wbr>'SPA=ON'&nbsp;<wbr>or&nbsp;<wbr>'SPA=OFF' 
-&nbsp;<wbr>&nbsp;<wbr>'MVA=ON'&nbsp;<wbr>or&nbsp;<wbr>'MVA=OFF' 
+&nbsp;&nbsp;'WIN=ON'&nbsp;or&nbsp;'WIN=OFF' 
+&nbsp;&nbsp;'SPA=ON'&nbsp;or&nbsp;'SPA=OFF' 
+&nbsp;&nbsp;'MVA=ON'&nbsp;or&nbsp;'MVA=OFF' 
  WIN defines the portion of the frame that will receive the histogram. SPA determines the spacing between histogram bars. MVA requests a test to detect input special values which denote missing data.
 </dd><dt>ARRAY
 </dt><dd>Real, input -- It has a different use depending upon which parameter is specified by argument STRING. See the examples following argument LARR.

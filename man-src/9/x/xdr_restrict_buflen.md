@@ -4,6 +4,7 @@ name: "xdr_restrict_buflen"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xdr_restrict_buflen/"
+description: "xdr_restrict_buflen - decrease available buffer space"
 ---
 
 xdr_restrict_buflen - decrease available buffer space
@@ -15,7 +16,7 @@ xdr_restrict_buflen - decrease available buffer space
 <h2>Arguments</h2>
 
 <i>xdr</i>
-<dl><dd></dd><dd>pointer to xdr_stream</dd></dl>
+<dl><dd>pointer to xdr_stream</dd></dl>
  
 
  <i>newbuflen</i>

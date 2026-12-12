@@ -86,13 +86,13 @@ description: "gitremote-helpers – Helper programs to interact with remote repo
 <dd>This modifies the <i>import</i> capability. The fast-import commands <i>cat-blob</i> and <i>ls</i> can be used by remote-helpers to retrieve information about blobs and trees that already exist in fast-import&#8217;s memory. This requires a channel from fast-import to the remote-helper. If it is advertised in addition to &quot;import&quot;, Git establishes a pipe from fast-import to the remote-helper&#8217;s stdin. It follows that Git and fast-import are both connected to the remote-helper&#8217;s stdin. Because Git can send multiple commands to the remote-helper it is required that helpers that use <i>bidi-import</i> buffer all <i>import</i> commands of a batch before sending data to fast-import. This is to prevent mixing commands and fast-import responses on the helper&#8217;s stdin.</dd></dl>
 <p> <i>export-marks</i> &lt;file&gt;</p>
 <dl>
-<dd>This modifies the <i>export</i> capability, instructing Git to dump the internal marks table to &lt;file&gt; when complete. For details, read up on <code>&#8211;export-marks=&lt;file&gt;</code> in <code><a href="/docs/linux/man/1-git-fast-export/">git-fast-export</a></code>(1).</dd></dl>
+<dd>This modifies the <i>export</i> capability, instructing Git to dump the internal marks table to &lt;file&gt; when complete. For details, read up on <code>--export-marks=&lt;file&gt;</code> in <code><a href="/docs/linux/man/1-git-fast-export/">git-fast-export</a></code>(1).</dd></dl>
 <p> <i>import-marks</i> &lt;file&gt;</p>
 <dl>
-<dd>This modifies the <i>export</i> capability, instructing Git to load the marks specified in &lt;file&gt; before processing any input. For details, read up on <code>&#8211;import-marks=&lt;file&gt;</code> in <code><a href="/docs/linux/man/1-git-fast-export/">git-fast-export</a></code>(1).</dd></dl>
+<dd>This modifies the <i>export</i> capability, instructing Git to load the marks specified in &lt;file&gt; before processing any input. For details, read up on <code>--import-marks=&lt;file&gt;</code> in <code><a href="/docs/linux/man/1-git-fast-export/">git-fast-export</a></code>(1).</dd></dl>
 <p> <i>signed-tags</i></p>
 <dl>
-<dd>This modifies the <i>export</i> capability, instructing Git to pass <code>&#8211;signed-tags=verbatim</code> to <code><a href="/docs/linux/man/1-git-fast-export/">git-fast-export</a></code>(1). In the absence of this capability, Git will use <code>&#8211;signed-tags=warn-strip</code>.</dd></dl>
+<dd>This modifies the <i>export</i> capability, instructing Git to pass <code>--signed-tags=verbatim</code> to <code><a href="/docs/linux/man/1-git-fast-export/">git-fast-export</a></code>(1). In the absence of this capability, Git will use <code>--signed-tags=warn-strip</code>.</dd></dl>
 <p> <i>object-format</i></p>
 <dl>
 <dd>This indicates that the helper is able to interact with the remote side using an explicit hash algorithm extension.</dd></dl>

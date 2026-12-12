@@ -94,8 +94,7 @@ description: "fluxbox-keys – keyboard shortcuts configuration for"
 <dd>CMD1 / CMD2</dd></dl>
 <p> The commands are broken up into sections as follows</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; Mouse Commands</dd></dl>
 <dl>
 <dd>&bull; Window Commands</dd></dl>
@@ -217,7 +216,7 @@ description: "fluxbox-keys – keyboard shortcuts configuration for"
 <p> <code>SetAlpha</code> [<i>alpha</i> [<i>unfocused-alpha</i>]]</p>
 <dl>
 <dd>Sets the alpha value of a window. </dd>
-<p> Putting a <code>+</code> or <code>&#8211;</code> in front of the value adds or subtracts from the current value. A plain integer sets the value explicitly. </p>
+<p> Putting a <code>+</code> or <code>--</code> in front of the value adds or subtracts from the current value. A plain integer sets the value explicitly. </p>
 <p> no arguments</p>
 <dl>
 <dd>Resets both focused and unfocused settings to default opacity.</dd></dl>

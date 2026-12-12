@@ -4,6 +4,7 @@ name: "ncl_setr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_setr/"
+description: "SETR - Establishes certain constants so that SRFACE produces a picture whose size changes with respect to the viewer's distance from the object. It can also..."
 ---
 
 SETR - Establishes certain constants so that SRFACE produces a picture whose size changes with respect to the viewer's distance from the object. It can also be used when making a movie of an object evolving in time to keep it positioned properly on the screen, saving computer time in the bargin. Call it with r0 negative to turn off this feature.

@@ -4,6 +4,7 @@ name: "ncl_mxmy"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mxmy/"
+description: "MXMY - Retrieves the current pen position in the Plotter Address Unit (PAU) coordinate system."
 ---
 
 MXMY - Retrieves the current pen position in the Plotter Address Unit (PAU) coordinate system. 

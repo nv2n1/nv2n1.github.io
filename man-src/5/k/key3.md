@@ -4,6 +4,7 @@ name: "key3"
 section: "5"
 letter: "k"
 url: "/docs/linux/man/5-key3/"
+description: "key3.db - Legacy NSS certificate database"
 ---
 
 key3.db - Legacy NSS certificate database

@@ -20,9 +20,9 @@ description: "snmpget – communicates with a network entity using SNMP GET requ
 <p> In addition to this option, <code>snmpget</code> takes the common options described in the <i><a href="/docs/linux/man/1-snmpcmd/">snmpcmd</a>(1)</i> manual page. Note that <code>snmpget</code> REQUIRES an argument specifying the agent to query and at least one OID argument, as described there.</p>
 <h2>EXAMPLES</h2>
 <p> The command: </p>
-<p>&nbsp;<wbr>snmpget -c public zeus system.sysDescr.0 </p>
+<p>&nbsp;snmpget -c public zeus system.sysDescr.0 </p>
 <p> will retrieve the variable system.sysDescr.0 from the host <code>zeus </code> using the community string <code>public</code> : </p>
-<p>&nbsp;<wbr>system.sysDescr.0&nbsp;<wbr>=&nbsp;<wbr>&quot;SunOS zeus.net.cmu.edu 4.1.3_U1 1 sun4m&quot; </p>
+<p>&nbsp;system.sysDescr.0&nbsp;=&nbsp;&quot;SunOS zeus.net.cmu.edu 4.1.3_U1 1 sun4m&quot; </p>
 <p> If the network entity has an error processing the request packet, an error packet will be returned and a message will be shown, helping to pinpoint in what way the request was malformed. If there were other variables in the request, the request will be resent without the bad variable. </p>
 <p> Here is another example. The -c and -v options are defined in the <i><a href="/docs/linux/man/1-snmpcmd/">snmpcmd</a>(1)</i> manual page. (Note that system.sysUpTime is an incomplete OID, as it needs the .0 index appended to it): </p>
 <pre>

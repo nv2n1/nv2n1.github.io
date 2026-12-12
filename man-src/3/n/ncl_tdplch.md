@@ -4,6 +4,7 @@ name: "ncl_tdplch"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdplch/"
+description: "TDPLCH - Draw a character string at a specified position in the plane of the reference parallelogram."
 ---
 
 TDPLCH - Draw a character string at a specified position in the plane of the reference parallelogram.

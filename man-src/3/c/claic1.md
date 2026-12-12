@@ -18,8 +18,7 @@ description: "claic1.f –"
 <p> <code>CLAIC1</code> applies one step of incremental condition estimation. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  CLAIC1 applies one step of incremental condition estimation in
  its simplest version:
@@ -42,11 +41,10 @@ description: "claic1.f –"
                                            [ conjg(gamma) ]
  where  alpha =  x**H*w.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOB</i> </dd>
+<dd> <i>JOB</i> </dd>
 <pre>
           JOB is INTEGER
           = 1: an estimate for the largest singular value is computed.
@@ -92,18 +90,16 @@ description: "claic1.f –"
           C is COMPLEX
           Cosine needed in forming xhat.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 136 of file claic1.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

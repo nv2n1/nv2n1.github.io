@@ -4,6 +4,7 @@ name: "dpkgcontrolinfo"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgcontrolinfo/"
+description: "Dpkg::Control::Info - parse files like debian/control"
 ---
 
 Dpkg::Control::Info - parse files like debian/control 
@@ -18,7 +19,7 @@ Dpkg::Control::Info - parse files like debian/control
 </dd><dt>$c-&gt;parse($fh, $description)
 </dt><dd>Parse a control file from the given filehandle. Exits in case of errors. <tt>$description</tt> is used to describe the filehandle, ideally it's a filename or a description of where the data comes from. It's used in error messages.
 </dd><dt>$c-&gt;[0]
-</dt><dd></dd><dt>$c-&gt;<i>get_source()</i>
+</dt><dt>$c-&gt;<i>get_source()</i>
 </dt><dd>Returns a Dpkg::Control object containing the fields concerning the source package.
 </dd><dt>$c-&gt;get_pkg_by_idx($idx)
 </dt><dd>Returns a Dpkg::Control object containing the fields concerning the binary package numbered <tt>$idx</tt> (starting at 1).

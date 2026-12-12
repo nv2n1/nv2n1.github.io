@@ -88,11 +88,11 @@ description: "irsim-analyzer"
 <dd>
 <p> The <i>cursor</i> is moved to the time-step where the mouse is clicked. Some lack of accuracy in selecting the time may become apparent due to screen resolution round off. </p>
 <p> Holding down the <i>shift</i> key simultaneously with the mouse button will <code>not</code> move the <i>cursor,</i> but rather show the value of the signal at the time-step where the mouse is clicked. The value is printed in the text window using the following format:</p>
-</dd><dt> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><i>name </i><code>@ </code><i> time:</i><code>value=</code><i>value</i><code>,input=</code><i>status</i></dt>
+</dd><dt> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>name </i><code>@ </code><i> time:</i><code>value=</code><i>value</i><code>,input=</code><i>status</i></dt>
 <dd>The <i>value</i> is always shown in binary, regardless of the base selected for that signal. The <i>status</i> is a string showing which nodes where inputs at that time. Nodes that were inputs have an <code>i</code> in their respective position, otherwise an <code>-.</code></dd>
 <dt><code>Cursor Values:</code></dt>
 <dd> The selected signal value is highlighted and, when the button is released, the value of the signal is <i>expanded</i> in the text window. This is useful for displaying each of the bits that make up a vector. The information printed has the following format: </dd>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> <i>name</i><code>:value=</code><i>value</i><code> input=</code><i>status</i> </p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <i>name</i><code>:value=</code><i>value</i><code> input=</code><i>status</i> </p>
 <p> where <i>value</i> and <i>status</i> have the same meaning as above.</p>
 <dt><code>Banner:</code></dt>
 <dd> Clicking on the banner brings the window to the foreground.</dd>
@@ -104,9 +104,8 @@ description: "irsim-analyzer"
 <h2>X DEFAULTS</h2>
 <p> The analyzer application uses the appropriate resource specification at startup time to customize the appearance of its window. The format for a resource specification in the .Xdefaults file is:</p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>[name.]resource:&nbsp;<wbr>&nbsp;<wbr>value</dd></dl>
+<dd>
+&nbsp;&nbsp;[name.]resource:&nbsp;&nbsp;value</dd></dl>
 <p> For the analyzer, the available names are <code>irsim</code> and <code>analyzer.</code> The available resources are: </p>
 <dl>
 <dt><code>background</code></dt>

@@ -19,21 +19,21 @@ description: "Muscan – File scanner for Museek"
 <dl>
 <dt><code>-c &lt;</code><i>filename</i>&gt;, &#8211;config &lt;<i>filename</i>&gt;</dt>
 <dd> Use a different config file.</dd>
-<dt><code>-b, &#8211;buddy</code></dt>
+<dt><code>-b, --buddy</code></dt>
 <dd> Select Buddy-Only Shares.</dd>
 <dt><code>-s &lt;</code><i>directory</i>&gt;, &#8211;share &lt;<i>directory</i>&gt;</dt>
 <dd> Add directory to shares.</dd>
 <dt><code>-u &lt;</code><i>directory</i>&gt;, &#8211;unshare &lt;<i>directory</i>&gt;</dt>
 <dd> Remove directory from shares.</dd>
-<dt><code>-r, &#8211;rescan</code></dt>
+<dt><code>-r, --rescan</code></dt>
 <dd> Rescan shares.</dd>
-<dt><code>-n, &#8211;noscan</code></dt>
+<dt><code>-n, --noscan</code></dt>
 <dd> Do not rescan shares.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Be verbose while scanning shares.</dd>
-<dt><code>-l, &#8211;list</code></dt>
+<dt><code>-l, --list</code></dt>
 <dd> Display list of shared directories.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display Help, version and exit.</dd></dl>
 <h2>EXAMPLE</h2>
 <p> To run a quick shares update, run: </p>
@@ -41,23 +41,23 @@ description: "Muscan – File scanner for Museek"
 <p> To rescan everything, run: </p>
 <p> <code>muscan -r</code> or <code>muscan -b -r</code> </p>
 <p> Alternatively you use a different config file with: </p>
-<p> <code>muscan &#8211;config config.xml</code> </p>
+<p> <code>muscan --config config.xml</code> </p>
 <h2>FILES</h2>
 <dl>
 <dt>
-&nbsp;<wbr><i>~/.museekd/config.xml</i></dt>
+&nbsp;<i>~/.museekd/config.xml</i></dt>
 <dd> The default location for the <code>museekd</code> config file.</dd>
 <dt>
-&nbsp;<wbr><i>~/.museekd/config.shares</i></dt>
+&nbsp;<i>~/.museekd/config.shares</i></dt>
 <dd> The default location for the Normal shares database.</dd>
 <dt>
-&nbsp;<wbr><i>~/.museekd/config.shares.state</i></dt>
+&nbsp;<i>~/.museekd/config.shares.state</i></dt>
 <dd> The default location for the active Normal shares database.</dd>
 <dt>
-&nbsp;<wbr><i>~/.museekd/config.buddyshares</i></dt>
+&nbsp;<i>~/.museekd/config.buddyshares</i></dt>
 <dd> The default location for the Buddy shares database.</dd>
 <dt>
-&nbsp;<wbr><i>~/.museekd/config.buddyshares.state</i></dt>
+&nbsp;<i>~/.museekd/config.buddyshares.state</i></dt>
 <dd> The default location for the active Buddy shares database&#8217;s.</dd></dl>
 <h2>AUTHORS</h2>
 <p> Hyriand &lt;hyriand [at] thegraveyard.org&gt; </p>

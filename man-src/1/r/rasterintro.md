@@ -4,6 +4,7 @@ name: "rasterintro"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rasterintro/"
+description: "rasterintro(1) Linux manual page"
 ---
 
 <h2>Raster data processing in GRASS GIS</h2>
@@ -13,13 +14,13 @@ url: "/docs/linux/man/1-rasterintro/"
 <dl>
 <dt><code>1</code></dt>
 <dd>
-&nbsp;<wbr>Raster output maps have their bounds and resolution equal to those of the current region.</dd>
+&nbsp;Raster output maps have their bounds and resolution equal to those of the current region.</dd>
 <dt><code>2</code></dt>
 <dd>
-&nbsp;<wbr>Raster input maps are automatically cropped/padded and rescaled (using nearest-neighbour resampling) to match the current region.</dd>
+&nbsp;Raster input maps are automatically cropped/padded and rescaled (using nearest-neighbour resampling) to match the current region.</dd>
 <dt><code>3</code></dt>
 <dd>
-&nbsp;<wbr>Raster input maps are automatically masked if a raster map named MASK exists.</dd></dl>
+&nbsp;Raster input maps are automatically masked if a raster map named MASK exists.</dd></dl>
 <p> There are a few exceptions to this: r.in.* programs read the data cell-for-cell, with no resampling. When reading non-georeferenced data, the imported map will usually have its lower-left corner at (0,0) in the location&#8217;s coordinate system; the user needs to use r.region to &quot;place&quot; the imported map. </p>
 <p> Some programs which need to perform specific types of resampling (e.g. r.resamp.rst) read the input maps at their original resolution then do the resampling themselves. </p>
 <p> r.proj has to deal with two regions (source and destination) simultaneously; both will have an impact upon the final result.</p>
@@ -40,21 +41,16 @@ url: "/docs/linux/man/1-rasterintro/"
 <p> GRASS offers various raster resampling and interpolation methods:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>Resampling with nearest neighbor, bilinear, and bicubic method (r.resamp.interp)</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>Inverse distance weighted average&nbsp;<wbr>(IDW)&nbsp;<wbr>interpolation (r.surf.idw2)</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>Regularized spline with tension&nbsp;<wbr>(RST)&nbsp;<wbr>interpolation 2D (r.resamp.rst)</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>Bilinear interpolation&nbsp;<wbr>(r.bilinear)</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>Interpolating from contour lines&nbsp;<wbr>(r.contour)</dd></dl>
+<dd>
+&nbsp;Resampling with nearest neighbor, bilinear, and bicubic method (r.resamp.interp)</dd>
+<dd>
+&nbsp;Inverse distance weighted average&nbsp;(IDW)&nbsp;interpolation (r.surf.idw2)</dd>
+<dd>
+&nbsp;Regularized spline with tension&nbsp;(RST)&nbsp;interpolation 2D (r.resamp.rst)</dd>
+<dd>
+&nbsp;Bilinear interpolation&nbsp;(r.bilinear)</dd>
+<dd>
+&nbsp;Interpolating from contour lines&nbsp;(r.contour)</dd></dl>
 </dl>
 <h3>Hydrologic modeling toolbox</h3>
 <p> Watershed modeling related modules are r.basins.fill, r.water.outlet, r.watershed, and r.terraflow. Water flow related modules are r.carve, r.drain, r.fill.dir, r.fillnulls, r.flow, and r.topidx. Flooding can be simulated with r.lake. Hydrologic simulation model are available as r.sim.sediment, r.sim.water, and r.topmodel.</p>
@@ -64,9 +60,7 @@ url: "/docs/linux/man/1-rasterintro/"
 <h3>See also</h3>
 <dl>
 <dl>
-<dt>
-</dt><dd> Introduction to GRASS vector map processing</dd>
-<dt>
-</dt><dd> Introduction to GRASS 3D raster map (voxel) processing</dd></dl>
+<dd> Introduction to GRASS vector map processing</dd>
+<dd> Introduction to GRASS 3D raster map (voxel) processing</dd></dl>
 </dl>
 <p> raster index &#8211; full index </p>

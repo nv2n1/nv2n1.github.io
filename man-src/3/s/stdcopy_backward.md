@@ -4,6 +4,7 @@ name: "stdcopy_backward"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcopy_backward/"
+description: "std::copy_backward - std::copy_backward"
 ---
 
 std::copy_backward - std::copy_backward
@@ -42,14 +43,14 @@ When copying overlapping ranges, std::copy is appropriate when copying to the le
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class BidirIt1, class BidirIt2 &gt; 
-&nbsp;<wbr>&nbsp;BidirIt2 copy_backward(BidirIt1 first, BidirIt1 last, BidirIt2 d_last) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;while (first != last) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*(--d_last) = *(--last); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return d_last; 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt; class BidirIt1, class BidirIt2 &gt; 
+&nbsp;&nbsp;BidirIt2 copy_backward(BidirIt1 first, BidirIt1 last, BidirIt2 d_last) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while (first != last) { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*(--d_last) = *(--last); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return d_last; 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -73,11 +74,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;to_vector contains: 0 0 0 0 0 0 1 2 3 4 5 6 7 8 9
+&nbsp;&nbsp;to_vector contains: 0 0 0 0 0 0 1 2 3 4 5 6 7 8 9
 
 <h2>See also</h2>
 
 copy 
 copy_if copies a range of elements to a new location 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

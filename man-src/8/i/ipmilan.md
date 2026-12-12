@@ -14,15 +14,15 @@ description: "ipmilan – IPMI LAN to System Interface Converter"
 <p>The <code>ipmilan</code> daemon allows an IPMI system interface using the OpenIPMI device driver to be accessed using the IPMI 1.5 LAN protocol. <code>ipmilan</code> supports the full authentication capabilities of the IPMI LAN protocol. <code>ipmilan</code> supports multiple IP addresses for fault-tolerance. Note that messages coming in on an address are always sent back out on the same address they came in. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-c</code> file,&nbsp;<wbr><code>&#8211;config-file</code> file</dt>
+<dt><code>-c</code> file,&nbsp;<code>--config-file</code> file</dt>
 <dd>Set the configuration file to one other than the default of <i>/etc/ipmi_lan.conf</i></dd>
-<dt><code>-i</code> device,&nbsp;<wbr><code>&#8211;ipmi-dev</code> device</dt>
+<dt><code>-i</code> device,&nbsp;<code>--ipmi-dev</code> device</dt>
 <dd>Sets the desired device</dd>
-<dt><code>-n</code>,&nbsp;<wbr><code>&#8211;daemonize</code></dt>
+<dt><code>-n</code>,&nbsp;<code>--daemonize</code></dt>
 <dd>Stops the daemon from forking and detaching from the controlling terminal. This is useful for running from init.</dd>
-<dt><code>-d</code>,&nbsp;<wbr><code>&#8211;debug</code></dt>
+<dt><code>-d</code>,&nbsp;<code>--debug</code></dt>
 <dd>Turns on debugging to standard output. You generally have to use <code>-n</code> with this.</dd>
-<dt><code>-?</code>,&nbsp;<wbr><code>&#8211;help</code>,&nbsp;<wbr><code>&#8211;usage</code></dt>
+<dt><code>-?</code>,&nbsp;<code>--help</code>,&nbsp;<code>--usage</code></dt>
 <dd>Prints brief usage hints message. </dd>
 </dl>
 <h2>Configuration</h2>
@@ -35,11 +35,11 @@ description: "ipmilan – IPMI LAN to System Interface Converter"
 <dt><code>addr</code> <i>IP-address</i> [<i>UDP-port</i>]</dt>
 <dd><i>IP-address</i> specifies the IP address to use for an IP port. Up to 4 addresses may be specified. If no address is specified, it defaults to one port at <code>0.0.0.0</code> (for every address on the machine) at port <code>623</code>. </dd>
 <p> <i>UDP-port</i> specifies an optional port to listen on. It defaults to <code>623</code> (the standard port). </p>
-<dt><code>PEF_alerting&nbsp;<wbr></code><i>boolean</i></dt>
+<dt><code>PEF_alerting&nbsp;</code><i>boolean</i></dt>
 <dd>Turn PEF alerting on or off (not currently supported). </dd>
-<dt><code>per_msg_auth&nbsp;<wbr></code><i>boolean</i></dt>
+<dt><code>per_msg_auth&nbsp;</code><i>boolean</i></dt>
 <dd>Turn per-message authentication on or off. </dd>
-<dt><code>priv_limit&nbsp;<wbr></code><i>priv</i></dt>
+<dt><code>priv_limit&nbsp;</code><i>priv</i></dt>
 <dd>The maximum privilege allowed on this interface. </dd>
 <dt><code>allowed_auths_callback</code> [<i>auth</i> [<i>auth</i> [&#8230;]]]</dt>
 <dd><i>auth</i> specifies allowed authorization levels for the callback privilege level. Only the levels specified on this line are allowed for the authorization level. If this line is not present, callback authorization cannot be used. </dd>

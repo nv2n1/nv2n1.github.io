@@ -18,8 +18,7 @@ description: "chgeqz.f –"
 <p> <code>CHGEQZ</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 CHGEQZ computes the eigenvalues of a complex matrix pair(H, T),
     where H is an upper Hessenberg matrix and T is upper triangular,
@@ -60,11 +59,10 @@ to generalized Hessenberg form, then the output matrices Q1 *Q and Z1 *Z are the
       Eigenvalue Problems", SIAM J. Numer. Anal., 10(1973),
       pp. 241--256.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOB</i> </dd>
+<dd> <i>JOB</i> </dd>
 <pre>
           JOB is CHARACTER*1
           = 'E': Compute eigenvalues only;
@@ -202,27 +200,24 @@ to generalized Hessenberg form.On exit, if COMPZ = 'I', the unitary matrix of ri
                      in Schur form, but ALPHA(i) and BETA(i),
                      i=INFO-N+1,...,N should be correct.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> April 2012</dd></dl>
+<dd> April 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   We assume that complex ABS works as long as its value is less than
   overflow.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 283 of file chgeqz.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

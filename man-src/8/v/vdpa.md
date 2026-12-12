@@ -15,11 +15,11 @@ description: "vdpa – vdpa management tool"
 </code></pre>
 <h2>Options</h2>
 <dl>
-<dt><code>-V</code>,<code> &#8211;Version</code></dt>
+<dt><code>-V</code>,<code> --Version</code></dt>
 <dd>Print the version of the <code>vdpa</code> utility and exit. </dd>
-<dt><code>-j</code>,<code> &#8211;json</code></dt>
+<dt><code>-j</code>,<code> --json</code></dt>
 <dd>Generate JSON output. </dd>
-<dt><code>-p</code>,<code> &#8211;pretty</code></dt>
+<dt><code>-p</code>,<code> --pretty</code></dt>
 <dd>When combined with -j generate a pretty JSON output. </dd>
 </dl>
 <h3><i>OBJECT</i></h3>

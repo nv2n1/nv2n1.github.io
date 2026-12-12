@@ -4,6 +4,7 @@ name: "stdgeneric_category"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdgeneric_category/"
+description: "std::generic_category - std::generic_category"
 ---
 
 std::generic_category - std::generic_category
@@ -39,15 +40,15 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Category: generic 
-&nbsp;<wbr>&nbsp;Value: 33 
-&nbsp;<wbr>&nbsp;Message: Numerical argument out of domain
+&nbsp;&nbsp;Category: generic 
+&nbsp;&nbsp;Value: 33 
+&nbsp;&nbsp;Message: Numerical argument out of domain
 
 <h2>See also</h2>
 
 system_category identifies the operating system error category 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 
 errc the std::error_condition enumeration listing all standard &lt;cerrno&gt; macro constants 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i> 
 <i>(C++11)</i> 

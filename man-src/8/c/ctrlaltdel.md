@@ -21,10 +21,10 @@ description: "ctrlaltdel – set the function of the Ctrl-Alt-Del combination"
 <p> When the command is run without any argument, it will display the current setting. </p>
 <p> The function of <code>ctrlaltdel</code> is usually set in the <i>/etc/rc.local</i> file.</p>
 <h2>Options</h2>
-<p><code>-V</code>, <code>&#8211;version</code></p>
+<p><code>-V</code>, <code>--version</code></p>
 <dl>
 <dd>Display version information and exit.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help text and exit.</dd></dl>
 <h2>Files</h2>

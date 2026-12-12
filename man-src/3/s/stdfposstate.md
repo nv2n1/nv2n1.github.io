@@ -35,7 +35,7 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;The stream is in the initial shift state</p>
+<p>&nbsp;&nbsp;The stream is in the initial shift state</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;conversion state information necessary to iterate multibyte character strings<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;conversion state information necessary to iterate multibyte character strings<br/>
 mbstate_t <i>(class)</i> </p>

@@ -4,6 +4,7 @@ name: "ncl_dsgetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dsgetc/"
+description: "DSGETC - Retrieves the value of an internal parameter of type CHARACTER."
 ---
 
 DSGETC - Retrieves the value of an internal parameter of type CHARACTER. 

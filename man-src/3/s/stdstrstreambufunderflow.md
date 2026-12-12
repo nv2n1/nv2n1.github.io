@@ -69,29 +69,29 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;Before underflow(): size of the get area is 0 size of the put area is 0<br/>
-&nbsp;<wbr>&nbsp;After underflow(): size of the get area is 0 size of the put area is 0<br/>
-&nbsp;<wbr>&nbsp;underflow() returns EOF<br/>
-&nbsp;<wbr>&nbsp;Before overflow(): size of the get area is 0 size of the put area is 0<br/>
-&nbsp;<wbr>&nbsp;After overflow(): size of the get area is 0 size of the put area is 32<br/>
-&nbsp;<wbr>&nbsp;Before underflow(): size of the get area is 0 size of the put area is 32<br/>
-&nbsp;<wbr>&nbsp;After underflow(): size of the get area is 3 size of the put area is 32<br/>
-&nbsp;<wbr>&nbsp;underflow() returns &#8216;1&#8217;<br/>
-&nbsp;<wbr>&nbsp;Before underflow(): size of the get area is 3 size of the put area is 32<br/>
-&nbsp;<wbr>&nbsp;After underflow(): size of the get area is 3 size of the put area is 32<br/>
-&nbsp;<wbr>&nbsp;underflow() returns EOF<br/>
-&nbsp;<wbr>&nbsp;123</p>
+<p>&nbsp;&nbsp;Before underflow(): size of the get area is 0 size of the put area is 0<br/>
+&nbsp;&nbsp;After underflow(): size of the get area is 0 size of the put area is 0<br/>
+&nbsp;&nbsp;underflow() returns EOF<br/>
+&nbsp;&nbsp;Before overflow(): size of the get area is 0 size of the put area is 0<br/>
+&nbsp;&nbsp;After overflow(): size of the get area is 0 size of the put area is 32<br/>
+&nbsp;&nbsp;Before underflow(): size of the get area is 0 size of the put area is 32<br/>
+&nbsp;&nbsp;After underflow(): size of the get area is 3 size of the put area is 32<br/>
+&nbsp;&nbsp;underflow() returns &#8216;1&#8217;<br/>
+&nbsp;&nbsp;Before underflow(): size of the get area is 3 size of the put area is 32<br/>
+&nbsp;&nbsp;After underflow(): size of the get area is 3 size of the put area is 32<br/>
+&nbsp;&nbsp;underflow() returns EOF<br/>
+&nbsp;&nbsp;123</p>
 <h2>See also</h2>
 <p>underflow reads characters from the associated input sequence to the get area<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::basic_streambuf&lt;CharT,Traits&gt;)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::basic_streambuf&lt;CharT,Traits&gt;)</i><br/>
 <code>[virtual]</code><br/>
 underflow returns the next character available in the input sequence<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::basic_stringbuf&lt;CharT,Traits,Allocator&gt;)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::basic_stringbuf&lt;CharT,Traits,Allocator&gt;)</i><br/>
 <code>[virtual]</code><br/>
 underflow reads from the associated file<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::basic_filebuf&lt;CharT,Traits&gt;)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::basic_filebuf&lt;CharT,Traits&gt;)</i><br/>
 <code>[virtual]</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;reads one character from the input sequence without advancing the sequence<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reads one character from the input sequence without advancing the sequence<br/>
 sgetc <i>(public member function of std::basic_streambuf&lt;CharT,Traits&gt;)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;extracts characters<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;extracts characters<br/>
 get <i>(public member function of std::basic_istream&lt;CharT,Traits&gt;)</i> </p>

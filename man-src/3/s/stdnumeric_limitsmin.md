@@ -66,18 +66,18 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;short: -32768 or 0x8000<br/>
-&nbsp;<wbr>&nbsp;int: -2147483648 or 0x80000000<br/>
-&nbsp;<wbr>&nbsp;ptrdiff_t: -9223372036854775808 or 0x8000000000000000<br/>
-&nbsp;<wbr>&nbsp;float: 1.17549e-38 or 0x1p-126<br/>
-&nbsp;<wbr>&nbsp;double: 2.22507e-308 or 0x1p-1022</p>
+<p>&nbsp;&nbsp;short: -32768 or 0x8000<br/>
+&nbsp;&nbsp;int: -2147483648 or 0x80000000<br/>
+&nbsp;&nbsp;ptrdiff_t: -9223372036854775808 or 0x8000000000000000<br/>
+&nbsp;&nbsp;float: 1.17549e-38 or 0x1p-126<br/>
+&nbsp;&nbsp;double: 2.22507e-308 or 0x1p-1022</p>
 <h2>See also</h2>
 <p>lowest returns the lowest finite value of the given type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member function)</i><br/>
 <code>[static]</code> <i>(C++11)</i><br/>
 denorm_min returns the smallest positive subnormal value of the given floating-point type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member function)</i><br/>
 <code>[static]</code><br/>
 max returns the largest finite value of the given type<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member function)</i><br/>
 <code>[static]</code> </p>

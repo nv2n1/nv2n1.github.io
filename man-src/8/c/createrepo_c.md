@@ -4,6 +4,7 @@ name: "createrepo_c"
 section: "8"
 letter: "c"
 url: "/docs/linux/man/8-createrepo_c/"
+description: "createrepo_c - Create rpm-md format (xml-rpm-metadata) repository"
 ---
 
 createrepo_c - Create rpm-md format (xml-rpm-metadata) repository

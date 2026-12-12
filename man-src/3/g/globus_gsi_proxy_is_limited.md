@@ -122,73 +122,60 @@ Free the memory used by a GSI proxy handle.
 </pre>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle to be destroyed.</dd></dl>
+<dd> <i>handle</i> The handle to be destroyed.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> GLOBUS_SUCCESS unless an error occurred, in which case, a globus error object ID is returned</dd></dl>
+<dd> GLOBUS_SUCCESS unless an error occurred, in which case, a globus error object ID is returned</dd></dl>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>globus_gsi_proxy_handle_init()</code></dd></dl>
+<dd> <code>globus_gsi_proxy_handle_init()</code></dd></dl>
 <h3>globus_result_t globus_gsi_proxy_handle_set_common_name (<code>globus_gsi_proxy_handle_t</code>handle, const char *common_name)</h3>
 <p> Set the proxy common name stored in the GSI Proxy handle. </p>
 <p> This function sets the proxy common name in the GSI Proxy handle. Note that the common name is only used for draft compliant proxies. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle for which to set the proxy common name.<br/>
+<dd> <i>handle</i> The handle for which to set the proxy common name.<br/>
  <i>common_name</i> The proxy common name to set.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> GLOBUS_SUCCESS upon success GLOBUS_GSI_PROXY_ERROR_WITH_HANDLE if handle is invalid</dd></dl>
+<dd> GLOBUS_SUCCESS upon success GLOBUS_GSI_PROXY_ERROR_WITH_HANDLE if handle is invalid</dd></dl>
 <h3>globus_result_t globus_gsi_proxy_handle_set_private_key (<code>globus_gsi_proxy_handle_t</code>handle, const EVP_PKEY *proxy_key)</h3>
 <p> Set the private key in a GSI Proxy handle. </p>
 <pre>
 Copies the private key pointed to by proxy_key to the 
 handle.
 </pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle for which to set the private key<br/>
+<dd> <i>handle</i> The handle for which to set the private key<br/>
  <i>proxy_key</i> Parameter used to pass the key</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> GLOBUS_SUCCESS unless an error occurred, in which case, a globus error object ID is returned</dd></dl>
+<dd> GLOBUS_SUCCESS unless an error occurred, in which case, a globus error object ID is returned</dd></dl>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>globus_gsi_proxy_handle_get_private_key()</code></dd></dl>
+<dd> <code>globus_gsi_proxy_handle_get_private_key()</code></dd></dl>
 <h3>globus_result_t globus_gsi_proxy_handle_set_req (<code>globus_gsi_proxy_handle_t</code>handle, X509_REQ *req)</h3>
 <p> Set Request Set the certificate request in a GSI Proxy handle. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle for which to set the certificate request<br/>
+<dd> <i>handle</i> The handle for which to set the certificate request<br/>
  <i>req</i> Request to be copied to handle.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> GLOBUS_SUCCESS unless an error occurred, in which case, a globus error object ID is returned</dd></dl>
+<dd> GLOBUS_SUCCESS unless an error occurred, in which case, a globus error object ID is returned</dd></dl>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>globus_gsi_proxy_handle_get_req()</code></dd></dl>
+<dd> <code>globus_gsi_proxy_handle_get_req()</code></dd></dl>
 <h3>globus_result_t globus_gsi_proxy_is_limited (<code>globus_gsi_proxy_handle_t</code>handle, globus_bool_t *is_limited)</h3>
 <p> Check to see the proxy is a limited proxy </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> the proxy handle to check<br/>
+<dd> <i>handle</i> the proxy handle to check<br/>
  <i>is_limited</i> boolean value to set depending on the type of proxy</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> GLOBUS_SUCCESS unless an error occurred, in which case, a globus error object ID is returned</dd></dl>
+<dd> GLOBUS_SUCCESS unless an error occurred, in which case, a globus error object ID is returned</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for globus_gsi_proxy_core from the source code. </p>

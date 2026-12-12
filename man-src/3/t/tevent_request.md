@@ -82,7 +82,7 @@ description: "The tevent request functions. –"
 * int local_var;
 * };
 * </pre>
-<p>&nbsp;<wbr>Even if no local variables are required, such a state struct should be created containing a dummy variable. Quite a few helper functions and macros&nbsp;<wbr>(for example&nbsp;<wbr><code>tevent_req_create()</code>)&nbsp;<wbr>assume such a state struct. </p>
+<p>&nbsp;Even if no local variables are required, such a state struct should be created containing a dummy variable. Quite a few helper functions and macros&nbsp;(for example&nbsp;<code>tevent_req_create()</code>)&nbsp;assume such a state struct. </p>
 <p> An async computation is started by a computation_send function. When it is finished, its result can be received by a computation_recv function. For an example how to set up an async computation, see the code example in the documentation for <code>tevent_req_create()</code> and <code>tevent_req_post()</code>. The prototypes for _send and _recv functions should follow some conventions: </p>
 <pre>* struct tevent_req *computation_send(TALLOC_CTX *mem_ctx,
 * struct tevent_req *ev,
@@ -141,7 +141,7 @@ description: "The tevent request functions. –"
 * data-&gt;foo, data-&gt;bar);
 * }
 * </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Enumeration Type Documentation</h2>
 <h3>enum <code>tevent_req_state</code></h3>
 <p>An async request moves from TEVENT_REQ_INIT to TEVENT_REQ_IN_PROGRESS. All other states are valid after a request has finished. </p>
@@ -285,7 +285,7 @@ description: "The tevent request functions. –"
 * tevent_req_done(req);
 * return;
 * </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>bool tevent_req_is_error (struct tevent_req *req, enum <code>tevent_req_state</code> *state, uint64_t *error)</h3>
 <p>Get the tevent request state and the actual error set by tevent_req_error. </p>
 <pre>* int computation_recv(struct tevent_req *req, uint64_t *perr)
@@ -329,7 +329,7 @@ description: "The tevent request functions. –"
 * return;
 * }
 * </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>void tevent_req_notify_callback (struct tevent_req *req)</h3>
 <p>Call the notify callback of the given tevent request manually. </p>
 <p> <code>Parameters:</code></p>
@@ -364,7 +364,7 @@ description: "The tevent request functions. –"
 * rc = tstream_writev_queue_recv(req, &amp;sys_errno);
 * TALLOC_FREE(req);
 * </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>struct tevent_req* tevent_req_post (struct tevent_req *req, struct tevent_context *ev)</h3>
 <p>Finish a request before the caller had the change to set the callback. An implementation of an async request might find that it can either finish the request without waiting for an external event, or it can not even start the engine. To present the illusion of a callback to the user of the API, the implementation can call this helper function which triggers an immediate event. This way the caller can use the same calling conventions, independent of whether the request was actually deferred. </p>
 <pre>* struct tevent_req *computation_send(TALLOC_CTX *mem_ctx,

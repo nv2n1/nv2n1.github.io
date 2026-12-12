@@ -13,8 +13,7 @@ description: "crypto_shash_final – calculate message digest"
 <h2>Arguments</h2>
 <p><i>desc</i></p>
 <dl>
-<dd>
-</dd><dd>operational state handle that is already filled with data</dd></dl>
+<dd>operational state handle that is already filled with data</dd></dl>
 <p> <i>out</i></p>
 <dl>
 <dd>output buffer filled with the message digest</dd></dl>

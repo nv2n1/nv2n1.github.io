@@ -46,8 +46,7 @@ description: "root – Interpretor of C++ for the ROOT framework"
 <h2>ORIGINAL AUTHORS</h2>
 <p> The ROOT team (see web page above):</p>
 <dl>
-<dt>
-</dt><dd> <code>Rene Brun</code> and <code>Fons Rademakers</code></dd></dl>
+<dd> <code>Rene Brun</code> and <code>Fons Rademakers</code></dd></dl>
 <h2>COPYRIGHT</h2>
 <p> This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version. </p>
 <p> This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details. </p>

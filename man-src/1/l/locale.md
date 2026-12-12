@@ -18,9 +18,9 @@ locale[option] locale[option] - a locale[option] - m locale[option] name...
 <p> When invoked without arguments, <code>locale</code> displays the current locale settings for each locale category (see <code><a href="/docs/linux/man/5-locale/">locale</a></code>(5)), based on the settings of the environment variables that control the locale (see <code><a href="/docs/linux/man/7-locale/">locale</a></code>(7)). Values for variables set in the environment are printed without double quotes, implied values are printed with double quotes. </p>
 <p> If either the <code>-a</code> or the <code>-m</code> option (or one of their long-format equivalents) is specified, the behavior is as follows:</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;all-locales</code></dt>
+<dt><code>-a</code>, <code>--all-locales</code></dt>
 <dd> Display a list of all available locales. The <code>-v</code> option causes the <code>LC_IDENTIFICATION</code> metadata about each locale to be included in the output.</dd>
-<dt><code>-m</code>, <code>&#8211;charmaps</code></dt>
+<dt><code>-m</code>, <code>--charmaps</code></dt>
 <dd> Display the available charmaps (character set description files). To display the current character set for the locale, use <code>locale -c charmap</code>.</dd></dl>
 <p> The <code>locale</code> command can also be provided with one or more arguments, which are the names of locale keywords (for example, <i>date_fmt</i>, <i>ctype-class-names</i>, <i>yesexpr</i>, or <i>decimal_point</i>) or locale categories (for example, <code>LC_CTYPE</code> or <code>LC_TIME</code>). For each argument, the following is displayed:</p>
 <dl>
@@ -30,26 +30,23 @@ locale[option] locale[option] - a locale[option] - m locale[option] name...
 <dd> For a locale category, the values of all keywords in that category are displayed.</dd></dl>
 <p> When arguments are supplied, the following options are meaningful:</p>
 <dl>
-<dt><code>-c</code>, <code>&#8211;category-name</code></dt>
+<dt><code>-c</code>, <code>--category-name</code></dt>
 <dd> For a category name argument, write the name of the locale category on a separate line preceding the list of keyword values for that category.</dd>
-<dt>
-</dt><dd> For a keyword name argument, write the name of the locale category for this keyword on a separate line preceding the keyword value.</dd>
-<dt>
-</dt><dd> This option improves readability when multiple name arguments are specified. It can be combined with the <code>-k</code> option.</dd>
-<dt><code>-k</code>, <code>&#8211;keyword-name</code></dt>
+<dd> For a keyword name argument, write the name of the locale category for this keyword on a separate line preceding the keyword value.</dd>
+<dd> This option improves readability when multiple name arguments are specified. It can be combined with the <code>-k</code> option.</dd>
+<dt><code>-k</code>, <code>--keyword-name</code></dt>
 <dd> For each keyword whose value is being displayed, include also the name of that keyword, so that the output has the format:</dd>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>keyword</i>=&quot;<i>value</i>&quot;</dd></dl>
+<dd>
+&nbsp;&nbsp;&nbsp;&nbsp;<i>keyword</i>=&quot;<i>value</i>&quot;</dd></dl>
 <p> The <code>locale</code> command also knows about the following options:</p>
 <dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Display additional information for some command-line option and argument combinations.</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Display a summary of command-line options and arguments and exit.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Display a short usage message and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Display the program version and exit.</dd></dl>
 <h2>FILES</h2>
 <dl>

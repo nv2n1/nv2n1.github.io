@@ -17,11 +17,11 @@ description: "qemu-img – QEMU disk image utility"
 <h2>OPTIONS</h2>
 <p> Standard options:</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display this help and exit</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Display version information and exit</dd>
-<dt><code>-T, &#8211;trace [[enable=]</code><i>pattern</i><code>][,events=</code><i>file</i><code>][,file=</code><i>file</i><code>]</code></dt>
+<dt><code>-T, --trace [[enable=]</code><i>pattern</i><code>][,events=</code><i>file</i><code>][,file=</code><i>file</i><code>]</code></dt>
 <dd> Specify tracing options.</dd>
 <dl>
 <dl>
@@ -38,34 +38,21 @@ description: "qemu-img – QEMU disk image utility"
 </dl>
 <p> The following commands are supported:</p>
 <dl>
-<dt><code>amend [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-p] [-q] [-f</code> <i>fmt</i><code>] [-t</code> <i>cache</i><code>] -o</code> <i>options</i><i>filename</i></dt>
-<dd>
-</dd><dt><code>bench [-c</code> <i>count</i><code>] [-d</code> <i>depth</i><code>] [-f</code> <i>fmt</i><code>] [&#8211;flush-interval=</code><i>flush_interval</i><code>] [-n] [&#8211;no-drain] [-o</code> <i>offset</i><code>] [&#8211;pattern=</code><i>pattern</i><code>] [-q] [-s</code> <i>buffer_size</i><code>] [-S</code> <i>step_size</i><code>] [-t</code> <i>cache</i><code>] [-w] [-U]</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>check [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-q] [-f</code> <i>fmt</i><code>] [&#8211;output=</code><i>ofmt</i><code>] [-r [leaks | all]] [-T</code> <i>src_cache</i><code>] [-U]</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>commit [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-q] [-f</code> <i>fmt</i><code>] [-t</code> <i>cache</i><code>] [-b</code> <i>base</i><code>] [-d] [-p]</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>compare [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-f</code> <i>fmt</i><code>] [-F</code> <i>fmt</i><code>] [-T</code> <i>src_cache</i><code>] [-p] [-q] [-s] [-U]</code> <i>filename1</i><i>filename2</i></dt>
-<dd>
-</dd><dt><code>convert [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [&#8211;target-image-opts] [-U] [-C] [-c] [-p] [-q] [-n] [-f</code> <i>fmt</i><code>] [-t</code> <i>cache</i><code>] [-T</code> <i>src_cache</i><code>] [-O</code> <i>output_fmt</i><code>] [-B</code> <i>backing_file</i><code>] [-o</code> <i>options</i><code>] [-l</code> <i>snapshot_param</i><code>] [-S</code> <i>sparse_size</i><code>] [-m</code> <i>num_coroutines</i><code>] [-W] [&#8211;salvage]</code> <i>filename</i> <code>[</code><i>filename2</i> <code>[&#8230;]]</code> <i>output_filename</i></dt>
-<dd>
-</dd><dt><code>create [&#8211;object</code> <i>objectdef</i><code>] [-q] [-f</code> <i>fmt</i><code>] [-b</code> <i>backing_file</i><code>] [-F</code> <i>backing_fmt</i><code>] [-u] [-o</code> <i>options</i><code>]</code> <i>filename</i> <code>[</code><i>size</i><code>]</code></dt>
-<dd>
-</dd><dt><code>dd [&#8211;image-opts] [-U] [-f</code> <i>fmt</i><code>] [-O</code> <i>output_fmt</i><code>] [bs=</code><i>block_size</i><code>] [count=</code><i>blocks</i><code>] [skip=</code><i>blocks</i><code>] if=</code><i>input</i> <code>of=</code><i>output</i></dt>
-<dd>
-</dd><dt><code>info [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-f</code> <i>fmt</i><code>] [&#8211;output=</code><i>ofmt</i><code>] [&#8211;backing-chain] [-U]</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>map [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-f</code> <i>fmt</i><code>] [&#8211;output=</code><i>ofmt</i><code>] [-U]</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>measure [&#8211;output=</code><i>ofmt</i><code>] [-O</code> <i>output_fmt</i><code>] [-o</code> <i>options</i><code>] [&#8211;size</code> <i>N</i> <code>| [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-f</code> <i>fmt</i><code>] [-l</code> <i>snapshot_param</i><code>]</code> <i>filename</i><code>]</code></dt>
-<dd>
-</dd><dt><code>snapshot [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-U] [-q] [-l | -a</code> <i>snapshot</i> <code>| -c</code> <i>snapshot</i> <code>| -d</code> <i>snapshot</i><code>]</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>rebase [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-U] [-q] [-f</code> <i>fmt</i><code>] [-t</code> <i>cache</i><code>] [-T</code> <i>src_cache</i><code>] [-p] [-u] -b</code> <i>backing_file</i> <code>[-F</code> <i>backing_fmt</i><code>]</code> <i>filename</i></dt>
-<dd>
-</dd><dt><code>resize [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-f</code> <i>fmt</i><code>] [&#8211;preallocation=</code><i>prealloc</i><code>] [-q] [&#8211;shrink]</code> <i>filename</i> <code>[+ | -]</code><i>size</i></dt>
-<dd></dd></dl>
+<dt><code>amend [--object</code> <i>objectdef</i><code>] [--image-opts] [-p] [-q] [-f</code> <i>fmt</i><code>] [-t</code> <i>cache</i><code>] -o</code> <i>options</i><i>filename</i></dt>
+<dt><code>bench [-c</code> <i>count</i><code>] [-d</code> <i>depth</i><code>] [-f</code> <i>fmt</i><code>] [--flush-interval=</code><i>flush_interval</i><code>] [-n] [--no-drain] [-o</code> <i>offset</i><code>] [--pattern=</code><i>pattern</i><code>] [-q] [-s</code> <i>buffer_size</i><code>] [-S</code> <i>step_size</i><code>] [-t</code> <i>cache</i><code>] [-w] [-U]</code> <i>filename</i></dt>
+<dt><code>check [--object</code> <i>objectdef</i><code>] [--image-opts] [-q] [-f</code> <i>fmt</i><code>] [--output=</code><i>ofmt</i><code>] [-r [leaks | all]] [-T</code> <i>src_cache</i><code>] [-U]</code> <i>filename</i></dt>
+<dt><code>commit [--object</code> <i>objectdef</i><code>] [--image-opts] [-q] [-f</code> <i>fmt</i><code>] [-t</code> <i>cache</i><code>] [-b</code> <i>base</i><code>] [-d] [-p]</code> <i>filename</i></dt>
+<dt><code>compare [--object</code> <i>objectdef</i><code>] [--image-opts] [-f</code> <i>fmt</i><code>] [-F</code> <i>fmt</i><code>] [-T</code> <i>src_cache</i><code>] [-p] [-q] [-s] [-U]</code> <i>filename1</i><i>filename2</i></dt>
+<dt><code>convert [--object</code> <i>objectdef</i><code>] [--image-opts] [--target-image-opts] [-U] [-C] [-c] [-p] [-q] [-n] [-f</code> <i>fmt</i><code>] [-t</code> <i>cache</i><code>] [-T</code> <i>src_cache</i><code>] [-O</code> <i>output_fmt</i><code>] [-B</code> <i>backing_file</i><code>] [-o</code> <i>options</i><code>] [-l</code> <i>snapshot_param</i><code>] [-S</code> <i>sparse_size</i><code>] [-m</code> <i>num_coroutines</i><code>] [-W] [--salvage]</code> <i>filename</i> <code>[</code><i>filename2</i> <code>[&#8230;]]</code> <i>output_filename</i></dt>
+<dt><code>create [--object</code> <i>objectdef</i><code>] [-q] [-f</code> <i>fmt</i><code>] [-b</code> <i>backing_file</i><code>] [-F</code> <i>backing_fmt</i><code>] [-u] [-o</code> <i>options</i><code>]</code> <i>filename</i> <code>[</code><i>size</i><code>]</code></dt>
+<dt><code>dd [--image-opts] [-U] [-f</code> <i>fmt</i><code>] [-O</code> <i>output_fmt</i><code>] [bs=</code><i>block_size</i><code>] [count=</code><i>blocks</i><code>] [skip=</code><i>blocks</i><code>] if=</code><i>input</i> <code>of=</code><i>output</i></dt>
+<dt><code>info [--object</code> <i>objectdef</i><code>] [--image-opts] [-f</code> <i>fmt</i><code>] [--output=</code><i>ofmt</i><code>] [--backing-chain] [-U]</code> <i>filename</i></dt>
+<dt><code>map [--object</code> <i>objectdef</i><code>] [--image-opts] [-f</code> <i>fmt</i><code>] [--output=</code><i>ofmt</i><code>] [-U]</code> <i>filename</i></dt>
+<dt><code>measure [--output=</code><i>ofmt</i><code>] [-O</code> <i>output_fmt</i><code>] [-o</code> <i>options</i><code>] [--size</code> <i>N</i> <code>| [--object</code> <i>objectdef</i><code>] [--image-opts] [-f</code> <i>fmt</i><code>] [-l</code> <i>snapshot_param</i><code>]</code> <i>filename</i><code>]</code></dt>
+<dt><code>snapshot [--object</code> <i>objectdef</i><code>] [--image-opts] [-U] [-q] [-l | -a</code> <i>snapshot</i> <code>| -c</code> <i>snapshot</i> <code>| -d</code> <i>snapshot</i><code>]</code> <i>filename</i></dt>
+<dt><code>rebase [--object</code> <i>objectdef</i><code>] [--image-opts] [-U] [-q] [-f</code> <i>fmt</i><code>] [-t</code> <i>cache</i><code>] [-T</code> <i>src_cache</i><code>] [-p] [-u] -b</code> <i>backing_file</i> <code>[-F</code> <i>backing_fmt</i><code>]</code> <i>filename</i></dt>
+<dt><code>resize [--object</code> <i>objectdef</i><code>] [--image-opts] [-f</code> <i>fmt</i><code>] [--preallocation=</code><i>prealloc</i><code>] [-q] [--shrink]</code> <i>filename</i> <code>[+ | -]</code><i>size</i></dt>
+</dl>
 <p> Command parameters:</p>
 <dl>
 <dt><i>filename</i></dt>
@@ -82,15 +69,15 @@ description: "qemu-img – QEMU disk image utility"
 <dd> is a comma separated list of format specific options in a name=value format. Use <tt>&quot;-o ?&quot;</tt> for an overview of the options supported by the used format or see the format descriptions below for details.</dd>
 <dt><i>snapshot_param</i></dt>
 <dd> is param used for internal snapshot, format is &#8216;snapshot.id=[ID],snapshot.name=[NAME]&#8217; or &#8216;[ID_OR_NAME]&#8217;</dd>
-<dt><code>&#8211;object</code> <i>objectdef</i></dt>
+<dt><code>--object</code> <i>objectdef</i></dt>
 <dd> is a QEMU user creatable object definition. See the <tt><a href="/docs/linux/man/1-qemu/">qemu</a>(1)</tt> manual page for a description of the object properties. The most common object type is a <tt>&quot;secret&quot;</tt>, which is used to supply passwords and/or encryption keys.</dd>
-<dt><code>&#8211;image-opts</code></dt>
+<dt><code>--image-opts</code></dt>
 <dd> Indicates that the source <i>filename</i> parameter is to be interpreted as a full option string, not a plain filename. This parameter is mutually exclusive with the <i>-f</i> parameter.</dd>
-<dt><code>&#8211;target-image-opts</code></dt>
+<dt><code>--target-image-opts</code></dt>
 <dd> Indicates that the <i>output_filename</i> parameter(s) are to be interpreted as a full option string, not a plain filename. This parameter is mutually exclusive with the <i>-O</i> parameters. It is currently required to also use the <i>-n</i> parameter to skip image creation. This restriction may be relaxed in a future release.</dd>
-<dt><code>&#8211;force-share (-U)</code></dt>
+<dt><code>--force-share (-U)</code></dt>
 <dd> If specified, <tt>&quot;qemu-img&quot;</tt> will open the image in shared mode, allowing other QEMU processes to open it in write mode. For example, this can be used to get the image information (with &#8216;info&#8217; subcommand) when the image is used by a running guest. Note that this could produce inconsistent results because of concurrent metadata changes, etc. This option is only allowed when opening images in read-only mode.</dd>
-<dt><code>&#8211;backing-chain</code></dt>
+<dt><code>--backing-chain</code></dt>
 <dd> will enumerate information about backing files in a disk image chain. Refer below for further description.</dd>
 <dt><code>-c</code></dt>
 <dd> indicates that target image must be compressed (qcow format only)</dd>
@@ -136,7 +123,7 @@ description: "qemu-img – QEMU disk image utility"
 <dd> Allow out-of-order writes to the destination. This option improves performance, but is only recommended for preallocated devices like host devices or other raw block devices.</dd>
 <dt><code>-C</code></dt>
 <dd> Try to use copy offloading to move data from source image to target. This may improve performance if the data is remote, such as with NFS or iSCSI backends, but will not automatically sparsify zero sectors, and may result in a fully allocated target image depending on the host support for getting allocation information.</dd>
-<dt><code>&#8211;salvage</code></dt>
+<dt><code>--salvage</code></dt>
 <dd> Try to ignore I/O errors when reading. Unless in quiet mode (<tt>&quot;-q&quot;</tt>), errors will still be printed. Areas that cannot be read from the source will be treated as containing only zeroes.</dd></dl>
 <p> Parameters to dd subcommand:</p>
 <dl>
@@ -152,15 +139,15 @@ description: "qemu-img – QEMU disk image utility"
 <dd> sets the number of input blocks to skip</dd></dl>
 <p> Command description:</p>
 <dl>
-<dt><code>amend [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-p] [-q] [-f</code> <i>fmt</i><code>] [-t</code> <i>cache</i><code>] -o</code> <i>options</i><i>filename</i></dt>
+<dt><code>amend [--object</code> <i>objectdef</i><code>] [--image-opts] [-p] [-q] [-f</code> <i>fmt</i><code>] [-t</code> <i>cache</i><code>] -o</code> <i>options</i><i>filename</i></dt>
 <dd> Amends the image format specific <i>options</i> for the image file <i>filename</i>. Not all file formats support this operation.</dd>
-<dt><code>bench [-c</code> <i>count</i><code>] [-d</code> <i>depth</i><code>] [-f</code> <i>fmt</i><code>] [&#8211;flush-interval=</code><i>flush_interval</i><code>] [-n] [&#8211;no-drain] [-o</code> <i>offset</i><code>] [&#8211;pattern=</code><i>pattern</i><code>] [-q] [-s</code> <i>buffer_size</i><code>] [-S</code> <i>step_size</i><code>] [-t</code> <i>cache</i><code>] [-w] [-U]</code> <i>filename</i></dt>
+<dt><code>bench [-c</code> <i>count</i><code>] [-d</code> <i>depth</i><code>] [-f</code> <i>fmt</i><code>] [--flush-interval=</code><i>flush_interval</i><code>] [-n] [--no-drain] [-o</code> <i>offset</i><code>] [--pattern=</code><i>pattern</i><code>] [-q] [-s</code> <i>buffer_size</i><code>] [-S</code> <i>step_size</i><code>] [-t</code> <i>cache</i><code>] [-w] [-U]</code> <i>filename</i></dt>
 <dd> Run a simple sequential I/O benchmark on the specified image. If <tt>&quot;-w&quot;</tt> is specified, a write test is performed, otherwise a read test is performed. </dd>
 <p> A total number of <i>count</i> I/O requests is performed, each <i>buffer_size</i> bytes in size, and with <i>depth</i> requests in parallel. The first request starts at the position given by <i>offset</i>, each following request increases the current position by <i>step_size</i>. If <i>step_size</i> is not given, <i>buffer_size</i> is used for its value. </p>
 <p> If <i>flush_interval</i> is specified for a write test, the request queue is drained and a flush is issued before new writes are made whenever the number of remaining requests is a multiple of <i>flush_interval</i>. If additionally <tt>&quot;--no-drain&quot;</tt> is specified, a flush is issued without draining the request queue first. </p>
 <p> If <tt>&quot;-n&quot;</tt> is specified, the native AIO backend is used if possible. On Linux, this option only works if <tt>&quot;-t none&quot;</tt> or <tt>&quot;-t directsync&quot;</tt> is specified as well. </p>
 <p> For write tests, by default a buffer filled with zeros is written. This can be overridden with a pattern byte specified by <i>pattern</i>.</p>
-<dt><code>check [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-q] [-f</code> <i>fmt</i><code>] [&#8211;output=</code><i>ofmt</i><code>] [-r [leaks | all]] [-T</code> <i>src_cache</i><code>] [-U]</code> <i>filename</i></dt>
+<dt><code>check [--object</code> <i>objectdef</i><code>] [--image-opts] [-q] [-f</code> <i>fmt</i><code>] [--output=</code><i>ofmt</i><code>] [-r [leaks | all]] [-T</code> <i>src_cache</i><code>] [-U]</code> <i>filename</i></dt>
 <dd> Perform a consistency check on the disk image <i>filename</i>. The command can output in the format <i>ofmt</i> which is either <tt>&quot;human&quot;</tt> or <tt>&quot;json&quot;</tt>. The JSON output is an object of QAPI type <tt>&quot;ImageCheck&quot;</tt>. </dd>
 <p> If <tt>&quot;-r&quot;</tt> is specified, qemu-img tries to repair any inconsistencies found during the check. <tt>&quot;-r leaks&quot;</tt> repairs only cluster leaks, whereas <tt>&quot;-r all&quot;</tt> fixes all kinds of errors, with a higher risk of choosing the wrong fix or hiding corruption that has already occurred. </p>
 <p> Only the formats <tt>&quot;qcow2&quot;</tt>, <tt>&quot;qed&quot;</tt> and <tt>&quot;vdi&quot;</tt> support consistency checks. </p>
@@ -179,14 +166,13 @@ description: "qemu-img – QEMU disk image utility"
 <dd> Checks are not supported by the image format</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If <tt>&quot;-r&quot;</tt> is specified, exit codes representing the image state refer to the state after (the attempt at) repairing it. That is, a successful <tt>&quot;-r all&quot;</tt> will yield the exit code 0, independently of the image state before.</dd></dl>
-<dt><code>commit [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-q] [-f</code> <i>fmt</i><code>] [-t</code> <i>cache</i><code>] [-b</code> <i>base</i><code>] [-d] [-p]</code> <i>filename</i></dt>
+<dt><code>commit [--object</code> <i>objectdef</i><code>] [--image-opts] [-q] [-f</code> <i>fmt</i><code>] [-t</code> <i>cache</i><code>] [-b</code> <i>base</i><code>] [-d] [-p]</code> <i>filename</i></dt>
 <dd> Commit the changes recorded in <i>filename</i> in its base image or backing file. If the backing file is smaller than the snapshot, then the backing file will be resized to be the same size as the snapshot. If the snapshot is smaller than the backing file, the backing file will not be truncated. If you want the backing file to match the size of the smaller snapshot, you can safely truncate it yourself once the commit operation successfully completes. </dd>
 <p> The image <i>filename</i> is emptied after the operation has succeeded. If you do not need <i>filename</i> afterwards and intend to drop it, you may skip emptying <i>filename</i> by specifying the <tt>&quot;-d&quot;</tt> flag. </p>
 <p> If the backing chain of the given image file <i>filename</i> has more than one layer, the backing file into which the changes will be committed may be specified as <i>base</i> (which has to be part of <i>filename</i>&#8216;s backing chain). If <i>base</i> is not specified, the immediate backing file of the top image (which is <i>filename</i>) will be used. Note that after a commit operation all images between <i>base</i> and the top image will be invalid and may return garbage data when read. For this reason, <tt>&quot;-b&quot;</tt> implies <tt>&quot;-d&quot;</tt> (so that the top image stays valid).</p>
-<dt><code>compare [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-f</code> <i>fmt</i><code>] [-F</code> <i>fmt</i><code>] [-T</code> <i>src_cache</i><code>] [-p] [-q] [-s] [-U]</code> <i>filename1</i><i>filename2</i></dt>
+<dt><code>compare [--object</code> <i>objectdef</i><code>] [--image-opts] [-f</code> <i>fmt</i><code>] [-F</code> <i>fmt</i><code>] [-T</code> <i>src_cache</i><code>] [-p] [-q] [-s] [-U]</code> <i>filename1</i><i>filename2</i></dt>
 <dd> Check if two images have the same content. You can compare images with different format or settings. </dd>
 <p> The format is probed unless you specify it by <i>-f</i> (used for <i>filename1</i>) and/or <i>-F</i> (used for <i>filename2</i>) option. </p>
 <p> By default, images with different size are considered identical if the larger image contains only unallocated and/or zeroed sectors in the area after the end of the other image. In addition, if any sector is not allocated in one image and contains only zero bytes in the second one, it is evaluated as equal. You can use Strict mode by specifying the <i>-s</i> option. When compare runs in Strict mode, it fails in case image size differs or a sector is allocated in one image and is not allocated in the second one. </p>
@@ -207,7 +193,7 @@ description: "qemu-img – QEMU disk image utility"
 </dl>
 <dl>
 </dl>
-<dt><code>convert [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [&#8211;target-image-opts] [-U] [-C] [-c] [-p] [-q] [-n] [-f</code> <i>fmt</i><code>] [-t</code> <i>cache</i><code>] [-T</code> <i>src_cache</i><code>] [-O</code> <i>output_fmt</i><code>] [-B</code> <i>backing_file</i><code>] [-o</code> <i>options</i><code>] [-l</code> <i>snapshot_param</i><code>] [-S</code> <i>sparse_size</i><code>] [-m</code> <i>num_coroutines</i><code>] [-W]</code> <i>filename</i> <code>[</code><i>filename2</i> <code>[&#8230;]]</code> <i>output_filename</i></dt>
+<dt><code>convert [--object</code> <i>objectdef</i><code>] [--image-opts] [--target-image-opts] [-U] [-C] [-c] [-p] [-q] [-n] [-f</code> <i>fmt</i><code>] [-t</code> <i>cache</i><code>] [-T</code> <i>src_cache</i><code>] [-O</code> <i>output_fmt</i><code>] [-B</code> <i>backing_file</i><code>] [-o</code> <i>options</i><code>] [-l</code> <i>snapshot_param</i><code>] [-S</code> <i>sparse_size</i><code>] [-m</code> <i>num_coroutines</i><code>] [-W]</code> <i>filename</i> <code>[</code><i>filename2</i> <code>[&#8230;]]</code> <i>output_filename</i></dt>
 <dd> Convert the disk image <i>filename</i> or a snapshot <i>snapshot_param</i> to disk image <i>output_filename</i> using format <i>output_fmt</i>. It can be optionally compressed (<tt>&quot;-c&quot;</tt> option) or use any format specific options like encryption (<tt>&quot;-o&quot;</tt> option). </dd>
 <p> Only the formats <tt>&quot;qcow&quot;</tt> and <tt>&quot;qcow2&quot;</tt> support compression. The compression is read-only. It means that if a compressed sector is rewritten, then it is rewritten as uncompressed data. </p>
 <p> Image conversion is also useful to get smaller image when using a growable format such as <tt>&quot;qcow&quot;</tt>: the empty sectors are detected and suppressed from the destination image. </p>
@@ -217,17 +203,17 @@ description: "qemu-img – QEMU disk image utility"
 <p> If the <tt>&quot;-n&quot;</tt> option is specified, the target volume creation will be skipped. This is useful for formats such as <tt>&quot;rbd&quot;</tt> if the target volume has already been created with site specific options that cannot be supplied through qemu-img. </p>
 <p> Out of order writes can be enabled with <tt>&quot;-W&quot;</tt> to improve performance. This is only recommended for preallocated devices like host devices or other raw block devices. Out of order write does not work in combination with creating compressed images. </p>
 <p> <i>num_coroutines</i> specifies how many coroutines work in parallel during the convert process (defaults to 8).</p>
-<dt><code>create [&#8211;object</code> <i>objectdef</i><code>] [-q] [-f</code> <i>fmt</i><code>] [-b</code> <i>backing_file</i><code>] [-F</code> <i>backing_fmt</i><code>] [-u] [-o</code> <i>options</i><code>]</code> <i>filename</i> <code>[</code><i>size</i><code>]</code></dt>
+<dt><code>create [--object</code> <i>objectdef</i><code>] [-q] [-f</code> <i>fmt</i><code>] [-b</code> <i>backing_file</i><code>] [-F</code> <i>backing_fmt</i><code>] [-u] [-o</code> <i>options</i><code>]</code> <i>filename</i> <code>[</code><i>size</i><code>]</code></dt>
 <dd> Create the new disk image <i>filename</i> of size <i>size</i> and format <i>fmt</i>. Depending on the file format, you can add one or more <i>options</i> that enable additional features of this format. </dd>
 <p> If the option <i>backing_file</i> is specified, then the image will record only the differences from <i>backing_file</i>. No size needs to be specified in this case. <i>backing_file</i> will never be modified unless you use the <tt>&quot;commit&quot;</tt> monitor command (or qemu-img commit). </p>
 <p> If a relative path name is given, the backing file is looked up relative to the directory containing <i>filename</i>. </p>
 <p> Note that a given backing file will be opened to check that it is valid. Use the <tt>&quot;-u&quot;</tt> option to enable unsafe backing file mode, which means that the image will be created even if the associated backing file cannot be opened. A matching backing file must be created or additional options be used to make the backing file specification valid when you want to use an image created this way. </p>
 <p> The size can also be specified using the <i>size</i> option with <tt>&quot;-o&quot;</tt>, it doesn&#8217;t need to be specified separately in this case.</p>
-<dt><code>dd [&#8211;image-opts] [-U] [-f</code> <i>fmt</i><code>] [-O</code> <i>output_fmt</i><code>] [bs=</code><i>block_size</i><code>] [count=</code><i>blocks</i><code>] [skip=</code><i>blocks</i><code>] if=</code><i>input</i> <code>of=</code><i>output</i></dt>
+<dt><code>dd [--image-opts] [-U] [-f</code> <i>fmt</i><code>] [-O</code> <i>output_fmt</i><code>] [bs=</code><i>block_size</i><code>] [count=</code><i>blocks</i><code>] [skip=</code><i>blocks</i><code>] if=</code><i>input</i> <code>of=</code><i>output</i></dt>
 <dd> Dd copies from <i>input</i> file to <i>output</i> file converting it from <i>fmt</i> format to <i>output_fmt</i> format. </dd>
 <p> The data is by default read and written using blocks of 512 bytes but can be modified by specifying <i>block_size</i>. If count=<i>blocks</i> is specified dd will stop reading input after reading <i>blocks</i> input blocks. </p>
 <p> The size syntax is similar to <code><a href="/docs/linux/man/1-dd/">dd</a></code>(1)&#8217;s size syntax.</p>
-<dt><code>info [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-f</code> <i>fmt</i><code>] [&#8211;output=</code><i>ofmt</i><code>] [&#8211;backing-chain] [-U]</code> <i>filename</i></dt>
+<dt><code>info [--object</code> <i>objectdef</i><code>] [--image-opts] [-f</code> <i>fmt</i><code>] [--output=</code><i>ofmt</i><code>] [--backing-chain] [-U]</code> <i>filename</i></dt>
 <dd> Give information about the disk image <i>filename</i>. Use it in particular to know the size reserved on disk which can be different from the displayed size. If VM snapshots are stored in the disk image, they are displayed too. </dd>
 <p> If a disk image has a backing file chain, information about each disk image in the chain can be recursively enumerated by using the option <tt>&quot;--backing-chain&quot;</tt>. </p>
 <p> For instance, if you have an image chain like: </p>
@@ -267,7 +253,7 @@ description: "qemu-img – QEMU disk image utility"
 </dl>
 <dl>
 </dl>
-<dt><code>map [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-f</code> <i>fmt</i><code>] [&#8211;output=</code><i>ofmt</i><code>] [-U]</code> <i>filename</i></dt>
+<dt><code>map [--object</code> <i>objectdef</i><code>] [--image-opts] [-f</code> <i>fmt</i><code>] [--output=</code><i>ofmt</i><code>] [-U]</code> <i>filename</i></dt>
 <dd> Dump the metadata of image <i>filename</i> and its backing file chain. In particular, this commands dumps the allocation state of every sector of <i>filename</i>, together with the topmost file that allocates it in the backing file chain. </dd>
 <p> Two option formats are possible. The default format (<tt>&quot;human&quot;</tt>) only dumps known-nonzero areas of the file. Known-zero parts of the file are omitted altogether, and likewise for parts that are not allocated throughout the chain. <code>qemu-img</code> output will identify a file from where the data can be read, and the offset in the file. Each line will include four fields, the first three of which are hexadecimal numbers. For example the first line of: </p>
 <pre>
@@ -287,11 +273,10 @@ description: "qemu-img – QEMU disk image utility"
 <dd> in order to make the output shorter, the target file is expressed as a <tt>&quot;depth&quot;</tt>; for example, a depth of 2 refers to the backing file of the backing file of <i>filename</i>.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> In JSON format, the <tt>&quot;offset&quot;</tt> field is optional; it is absent in cases where <tt>&quot;human&quot;</tt> format would omit the entry or exit with an error. If <tt>&quot;data&quot;</tt> is false and the <tt>&quot;offset&quot;</tt> field is present, the corresponding sectors in the file are not yet in use, but they are preallocated. </p>
 <p> For more information, consult <i>include/block/block.h</i> in QEMU&#8216;s source code.</dd></dl>
-<dt><code>measure [&#8211;output=</code><i>ofmt</i><code>] [-O</code> <i>output_fmt</i><code>] [-o</code> <i>options</i><code>] [&#8211;size</code> <i>N</i> <code>| [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-f</code> <i>fmt</i><code>] [-l</code> <i>snapshot_param</i><code>]</code> <i>filename</i><code>]</code></dt>
+<dt><code>measure [--output=</code><i>ofmt</i><code>] [-O</code> <i>output_fmt</i><code>] [-o</code> <i>options</i><code>] [--size</code> <i>N</i> <code>| [--object</code> <i>objectdef</i><code>] [--image-opts] [-f</code> <i>fmt</i><code>] [-l</code> <i>snapshot_param</i><code>]</code> <i>filename</i><code>]</code></dt>
 <dd> Calculate the file size required for a new image. This information can be used to size logical volumes or SAN LUNs appropriately for the image that will be placed in them. The values reported are guaranteed to be large enough to fit the image. The command can output in the format <i>ofmt</i> which is either <tt>&quot;human&quot;</tt> or <tt>&quot;json&quot;</tt>. The JSON output is an object of QAPI type <tt>&quot;BlockMeasureInfo&quot;</tt>. </dd>
 <p> If the size <i>N</i> is given then act as if creating a new empty image file using <code>qemu-img create</code>. If <i>filename</i> is given then act as if converting an existing image file using <code>qemu-img convert</code>. The format of the new file is given by <i>output_fmt</i> while the format of an existing file is given by <i>fmt</i>. </p>
 <p> A snapshot in an existing image can be specified using <i>snapshot_param</i>. </p>
@@ -302,9 +287,9 @@ description: "qemu-img – QEMU disk image utility"
 </pre>
 <p> The <tt>&quot;required size&quot;</tt> is the file size of the new image. It may be smaller than the virtual disk size if the image format supports compact representation. </p>
 <p> The <tt>&quot;fully allocated size&quot;</tt> is the file size of the new image once data has been written to all sectors. This is the maximum size that the image file can occupy with the exception of internal snapshots, dirty bitmaps, vmstate data, and other advanced image format features.</p>
-<dt><code>snapshot [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-U] [-q] [-l | -a</code> <i>snapshot</i> <code>| -c</code> <i>snapshot</i> <code>| -d</code> <i>snapshot</i><code>]</code> <i>filename</i></dt>
+<dt><code>snapshot [--object</code> <i>objectdef</i><code>] [--image-opts] [-U] [-q] [-l | -a</code> <i>snapshot</i> <code>| -c</code> <i>snapshot</i> <code>| -d</code> <i>snapshot</i><code>]</code> <i>filename</i></dt>
 <dd> List, apply, create or delete snapshots in image <i>filename</i>.</dd>
-<dt><code>rebase [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-U] [-q] [-f</code> <i>fmt</i><code>] [-t</code> <i>cache</i><code>] [-T</code> <i>src_cache</i><code>] [-p] [-u] -b</code> <i>backing_file</i> <code>[-F</code> <i>backing_fmt</i><code>]</code> <i>filename</i></dt>
+<dt><code>rebase [--object</code> <i>objectdef</i><code>] [--image-opts] [-U] [-q] [-f</code> <i>fmt</i><code>] [-t</code> <i>cache</i><code>] [-T</code> <i>src_cache</i><code>] [-p] [-u] -b</code> <i>backing_file</i> <code>[-F</code> <i>backing_fmt</i><code>]</code> <i>filename</i></dt>
 <dd> Changes the backing file of an image. Only the formats <tt>&quot;qcow2&quot;</tt> and <tt>&quot;qed&quot;</tt> support changing the backing file. </dd>
 <p> The backing file is changed to <i>backing_file</i> and (if the image format of <i>filename</i> supports this) the backing file format is changed to <i>backing_fmt</i>. If <i>backing_file</i> is specified as &quot;&quot; (the empty string), then the image is rebased onto no backing file (i.e. it will exist independently of any backing file). </p>
 <p> If a relative path name is given, the backing file is looked up relative to the directory containing <i>filename</i>. </p>
@@ -321,8 +306,7 @@ description: "qemu-img – QEMU disk image utility"
 <p> This mode is useful for renaming or moving the backing file to somewhere else. It can be used without an accessible old backing file, i.e. you can use it to fix an image whose backing file has already been moved/renamed.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> You can use <tt>&quot;rebase&quot;</tt> to perform a &#8220;diff&#8221; operation on two disk images. This can be useful when you have copied or cloned a guest, and you want to get back to a thin image on top of a template or base image. </p>
 <p> Say that <tt>&quot;base.img&quot;</tt> has been cloned as <tt>&quot;modified.img&quot;</tt> by copying it, and that the <tt>&quot;modified.img&quot;</tt> guest has run so there are now some changes compared to <tt>&quot;base.img&quot;</tt>. To construct a thin image called <tt>&quot;diff.qcow2&quot;</tt> that contains just the differences, do: </p>
 <pre>
@@ -330,7 +314,7 @@ description: "qemu-img – QEMU disk image utility"
         qemu-img rebase -b base.img diff.qcow2
 </pre>
 <p> At this point, <tt>&quot;modified.img&quot;</tt> can be discarded, since <tt>&quot;base.img + diff.qcow2&quot;</tt> contains the same information.</dd></dl>
-<dt><code>resize [&#8211;object</code> <i>objectdef</i><code>] [&#8211;image-opts] [-f</code> <i>fmt</i><code>] [&#8211;preallocation=</code><i>prealloc</i><code>] [-q] [&#8211;shrink]</code> <i>filename</i> <code>[+ | -]</code><i>size</i></dt>
+<dt><code>resize [--object</code> <i>objectdef</i><code>] [--image-opts] [-f</code> <i>fmt</i><code>] [--preallocation=</code><i>prealloc</i><code>] [-q] [--shrink]</code> <i>filename</i> <code>[+ | -]</code><i>size</i></dt>
 <dd> Change the disk image as if it had been created with <i>size</i>. </dd>
 <p> Before using this command to shrink a disk image, you MUST use file system and partitioning tools inside the VM to reduce allocated file systems and partition sizes accordingly. Failure to do so will result in data loss! </p>
 <p> When shrinking images, the <tt>&quot;--shrink&quot;</tt> option must be given. This informs qemu-img that the user acknowledges all loss of data beyond the truncated image&#8217;s end. </p>
@@ -375,8 +359,7 @@ description: "qemu-img – QEMU disk image utility"
 <dd> Initialization vectors used to encrypt sectors are based on the guest virtual sector number, instead of the host physical sector. When a disk image has multiple internal snapshots this means that data in multiple physical sectors is encrypted with the same initialization vector. With the CBC mode, this opens the possibility of watermarking attacks if the attack can collect multiple sectors encrypted with the same IV and some predictable data. Having multiple qcow2 images with the same passphrase also exposes this weakness since the passphrase is directly used as the key.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Use of qcow / qcow2 encryption is thus strongly discouraged. Users are recommended to use an alternative encryption technology such as the Linux dm-crypt / LUKS system.</dd></dl>
 <dt>&quot;cluster_size&quot;</dt>
 <dd> Changes the qcow2 cluster size (must be between 512 and 2M). Smaller cluster sizes can improve the image file size whereas larger cluster sizes generally provide better performance.</dd>

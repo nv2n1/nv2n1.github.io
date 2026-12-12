@@ -13,8 +13,7 @@ description: "snd_pcm_lib_alloc_vmalloc_32_buffer – allocate 32-bit-addressabl
 <h2>Arguments</h2>
 <p><i>substream</i></p>
 <dl>
-<dd>
-</dd><dd>the substream to allocate the buffer to</dd></dl>
+<dd>the substream to allocate the buffer to</dd></dl>
 <p> <i>size</i></p>
 <dl>
 <dd>the requested buffer size, in bytes</dd></dl>

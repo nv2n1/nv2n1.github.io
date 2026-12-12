@@ -13,8 +13,7 @@ description: "scsi_alloc_sdev – allocate and setup a scsi_Device"
 <h2>Arguments</h2>
 <p><i>starget</i></p>
 <dl>
-<dd>
-</dd><dd>which target to allocate a scsi_device for</dd></dl>
+<dd>which target to allocate a scsi_device for</dd></dl>
 <p> <i>lun</i></p>
 <dl>
 <dd>which lun</dd></dl>

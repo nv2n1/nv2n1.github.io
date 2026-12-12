@@ -5,6 +5,7 @@ name: "pflogsumm"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pflogsumm/"
+description: "pflogsumm.pl - Produce Postfix MTA logfile summary Copyright (C) 1998-2010 by James S. Seymour, Release 1.1.3."
 ---
 
 pflogsumm.pl - Produce Postfix MTA logfile summary 

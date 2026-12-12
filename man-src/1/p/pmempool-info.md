@@ -21,152 +21,119 @@ description: "pmempool-info – Print basic information about Persistent Memory 
 <h3>Common options:</h3>
 <p> By default the <code>info</code> command of <code>pmempool</code> prints information about the most important internal data structures from pool. The particular set of headers and meta-data depend on pool type. The pool type is recognized automatically and appropriate information is displayed in human-readable format. </p>
 <p> To force processing specified file(s) as desired pool type use <code>-f</code> option with appropriate name of pool type. The valid names off pool types are <i>blk ,</i> <i>log ,</i> <i>obj</i> or <i>btt.</i> This option may be useful when the pool header is corrupted and automatic recognition of pool type fails. </p>
-<p> <code>-f, &#8211;force</code> blk|log|obj|btt</p>
+<p> <code>-f, --force</code> blk|log|obj|btt</p>
 <dl>
-<dt>
-</dt><dd> Force parsing pool as specified pool type.</dd></dl>
+<dd> Force parsing pool as specified pool type.</dd></dl>
 <p> By default only pool headers and internal meta-data are displayed. To display user data use <code>-d</code> option. Using <code>-r</code> option you can specify number of blocks/bytes/data chunks or objects using special text format. See <code>RANGE</code> section for details. The range refers to <i>block numbers</i> in case of pmem blk pool type, to <i>chunk numbers</i> in case of pmem log pool type and to <i>object numbers</i> in case of pmem obj pool type. See <code>EXAMPLES</code> section for an example of usage of these options. </p>
-<p> <code>-d, &#8211;data</code></p>
+<p> <code>-d, --data</code></p>
 <dl>
-<dt>
-</dt><dd> Dump user data in hexadecimal format. In case of pmem <i>blk</i> pool type data is dumped in <i>blocks.</i> In case of pmem <i>log</i> pool type data is dumped as a whole or in <i>chunks</i> if <code>-w</code> option is used (See <code>Options for PMEMLOG</code> section for details).</dd></dl>
-<p> <code>-r, &#8211;range</code> &lt;range&gt;</p>
+<dd> Dump user data in hexadecimal format. In case of pmem <i>blk</i> pool type data is dumped in <i>blocks.</i> In case of pmem <i>log</i> pool type data is dumped as a whole or in <i>chunks</i> if <code>-w</code> option is used (See <code>Options for PMEMLOG</code> section for details).</dd></dl>
+<p> <code>-r, --range</code> &lt;range&gt;</p>
 <dl>
-<dt>
-</dt><dd> Range of blocks/data chunks/objects/zone headers/chunk headers/lanes. See <code>RANGE</code> section for details about range format.</dd></dl>
-<p> <code>-n, &#8211;human</code></p>
+<dd> Range of blocks/data chunks/objects/zone headers/chunk headers/lanes. See <code>RANGE</code> section for details about range format.</dd></dl>
+<p> <code>-n, --human</code></p>
 <dl>
-<dt>
-</dt><dd> Print sizes in human-readable format with appropriate units (e.g. 4k, 8M, 16G).</dd></dl>
-<p> <code>-x, &#8211;headers-hex</code></p>
+<dd> Print sizes in human-readable format with appropriate units (e.g. 4k, 8M, 16G).</dd></dl>
+<p> <code>-x, --headers-hex</code></p>
 <dl>
-<dt>
-</dt><dd> Print pool&#8217;s internal data in mixed format which consists of hexadecimal dump of header&#8217;s data and parsed format displayed in human-readable format. This allows to see how data is stored in file.</dd></dl>
-<p> <code>-s, &#8211;stats</code></p>
+<dd> Print pool&#8217;s internal data in mixed format which consists of hexadecimal dump of header&#8217;s data and parsed format displayed in human-readable format. This allows to see how data is stored in file.</dd></dl>
+<p> <code>-s, --stats</code></p>
 <dl>
-<dt>
-</dt><dd> Print pool&#8217;s statistics. See <code>STATISTICS</code> section for details.</dd></dl>
-<p> <code>-h, &#8211;help</code></p>
+<dd> Print pool&#8217;s statistics. See <code>STATISTICS</code> section for details.</dd></dl>
+<p> <code>-h, --help</code></p>
 <dl>
-<dt>
-</dt><dd> Display help message and exit.</dd></dl>
+<dd> Display help message and exit.</dd></dl>
 <h3>Options for PMEMLOG:</h3>
-<p> <code>-w, &#8211;walk</code> &lt;size&gt;</p>
+<p> <code>-w, --walk</code> &lt;size&gt;</p>
 <dl>
-<dt>
-</dt><dd> Use this option to walk through used data with fixed data chunk size. See <code>pmemlog_walk</code>() in <code>libpmemlog(3)</code> for details.</dd></dl>
+<dd> Use this option to walk through used data with fixed data chunk size. See <code>pmemlog_walk</code>() in <code>libpmemlog(3)</code> for details.</dd></dl>
 <h3>Options for PMEMBLK:</h3>
 <p> By default the <code>info</code> command displays the pmem blk header and BTT (Block Translation Table) Info header in case of pmem blk pool type. </p>
 <p> To display BTT Map and/or BTT FLOG (Free List and Log) use <code>-m</code> and <code>-g</code> options respectively or increase verbosity level. </p>
 <p> In order to display BTT Info header backup use <code>-B</code> option. </p>
-<p> <code>-m, &#8211;map</code></p>
+<p> <code>-m, --map</code></p>
 <dl>
-<dt>
-</dt><dd> Print BTT Map entries.</dd></dl>
-<p> <code>-g, &#8211;flog</code></p>
+<dd> Print BTT Map entries.</dd></dl>
+<p> <code>-g, --flog</code></p>
 <dl>
-<dt>
-</dt><dd> Print BTT FLOG entries.</dd></dl>
-<p> <code>-B, &#8211;backup</code></p>
+<dd> Print BTT FLOG entries.</dd></dl>
+<p> <code>-B, --backup</code></p>
 <dl>
-<dt>
-</dt><dd> Print BTT Info header backup.</dd></dl>
+<dd> Print BTT Info header backup.</dd></dl>
 <p> By default the <code>info</code> command displays all data blocks when <code>-d</code> options is used. However it is possible to skip blocks marked with <i>zero</i> and/or <i>error</i> flags. It is also possible to skip blocks which are <i>not</i> marked with any flag. Skipping blocks has impact on blocks ranges (e.g. display 10 blocks marked with error flag in the range from 0 to 10000) and statistics. </p>
-<p> <code>-z, &#8211;skip-zeros</code></p>
+<p> <code>-z, --skip-zeros</code></p>
 <dl>
-<dt>
-</dt><dd> Skip blocks marked with <i>zero</i> flag.</dd></dl>
-<p> <code>-e, &#8211;skip-error</code></p>
+<dd> Skip blocks marked with <i>zero</i> flag.</dd></dl>
+<p> <code>-e, --skip-error</code></p>
 <dl>
-<dt>
-</dt><dd> Skip blocks marked with <i>error</i> flag.</dd></dl>
-<p> <code>-u, &#8211;skip-no-flag</code></p>
+<dd> Skip blocks marked with <i>error</i> flag.</dd></dl>
+<p> <code>-u, --skip-no-flag</code></p>
 <dl>
-<dt>
-</dt><dd> Skip blocks <i>not</i> marked with any flag.</dd></dl>
+<dd> Skip blocks <i>not</i> marked with any flag.</dd></dl>
 <h3>Options for PMEMOBJ:</h3>
 <p> By default the <code>info</code> command displays pool header and <code>pmem obj</code> pool descriptor. In order to print information about other data structures one of the following options may be used. </p>
-<p> <code>-l, &#8211;lanes [&lt;range&gt;]</code></p>
+<p> <code>-l, --lanes [&lt;range&gt;]</code></p>
 <dl>
-<dt>
-</dt><dd> Print information about lanes. If range is not specified all lanes are displayed. The range can be specified using <code>-r</code> option right after the <code>-l</code> option. See <code>RANGE</code> section for details about range format.</dd></dl>
-<p> <code>-R, &#8211;recovery</code></p>
+<dd> Print information about lanes. If range is not specified all lanes are displayed. The range can be specified using <code>-r</code> option right after the <code>-l</code> option. See <code>RANGE</code> section for details about range format.</dd></dl>
+<p> <code>-R, --recovery</code></p>
 <dl>
-<dt>
-</dt><dd> Print information about only those lanes which require recovery process. This option requires <code>-l, &#8211;lanes</code> option.</dd></dl>
-<p> <code>-S, &#8211;section tx,allocator,list</code></p>
+<dd> Print information about only those lanes which require recovery process. This option requires <code>-l, --lanes</code> option.</dd></dl>
+<p> <code>-S, --section tx,allocator,list</code></p>
 <dl>
-<dt>
-</dt><dd> Print information only about specified sections from lane. The section types may be separated by comma. This option requires <code>-l, &#8211;lanes</code> option.</dd></dl>
-<p> <code>-O, &#8211;object-store</code></p>
+<dd> Print information only about specified sections from lane. The section types may be separated by comma. This option requires <code>-l, --lanes</code> option.</dd></dl>
+<p> <code>-O, --object-store</code></p>
 <dl>
-<dt>
-</dt><dd> Print information about all allocated objects.</dd></dl>
-<p> <code>-t, &#8211;types &lt;range&gt;</code></p>
+<dd> Print information about all allocated objects.</dd></dl>
+<p> <code>-t, --types &lt;range&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> Print information about allocated objects only from specified range of type numbers. If <code>-s, &#8211;stats</code> option is specified the objects statistics refer to objects from specified range of type numbers. This option requires <code>-O, &#8211;object-store</code> or <code>-s, &#8211;stats</code> options. See <code>RANGE</code> section for details about range format.</dd></dl>
-<p> <code>-E, &#8211;no-empty</code></p>
+<dd> Print information about allocated objects only from specified range of type numbers. If <code>-s, --stats</code> option is specified the objects statistics refer to objects from specified range of type numbers. This option requires <code>-O, --object-store</code> or <code>-s, --stats</code> options. See <code>RANGE</code> section for details about range format.</dd></dl>
+<p> <code>-E, --no-empty</code></p>
 <dl>
-<dt>
-</dt><dd> Ignore empty lists of objects. This option requires <code>-O, &#8211;object-store</code> option.</dd></dl>
-<p> <code>-o, &#8211;root</code></p>
+<dd> Ignore empty lists of objects. This option requires <code>-O, --object-store</code> option.</dd></dl>
+<p> <code>-o, --root</code></p>
 <dl>
-<dt>
-</dt><dd> Print information about a root object.</dd></dl>
-<p> <code>-A, &#8211;alloc-header</code></p>
+<dd> Print information about a root object.</dd></dl>
+<p> <code>-A, --alloc-header</code></p>
 <dl>
-<dt>
-</dt><dd> Print object&#8217;s allocation header. This option requires <code>-O, &#8211;object-store</code> or <code>-l, &#8211;lanes</code> or <code>-o, &#8211;root</code> options. <code></dd></dl>
+<dd> Print object&#8217;s allocation header. This option requires <code>-O, --object-store</code> or <code>-l, --lanes</code> or <code>-o, --root</code> options. <code></dd></dl>
 <p> </code> </p>
-<p> <code>-a, &#8211;oob-header</code></p>
+<p> <code>-a, --oob-header</code></p>
 <dl>
-<dt>
-</dt><dd> Print object&#8217;s out of band header. This option requires <code>-O, &#8211;object-store</code> or <code>-l, &#8211;lanes</code> or <code>-o, &#8211;root</code> options. <code></dd></dl>
+<dd> Print object&#8217;s out of band header. This option requires <code>-O, --object-store</code> or <code>-l, --lanes</code> or <code>-o, --root</code> options. <code></dd></dl>
 <p> </code> </p>
-<p> <code>-H, &#8211;heap</code></p>
+<p> <code>-H, --heap</code></p>
 <dl>
-<dt>
-</dt><dd> Print information about <code>pmemobj</code> heap. By default only a heap header is displayed.</dd></dl>
-<p> <code>-Z, &#8211;zones</code></p>
+<dd> Print information about <code>pmemobj</code> heap. By default only a heap header is displayed.</dd></dl>
+<p> <code>-Z, --zones</code></p>
 <dl>
-<dt>
-</dt><dd> If the <code>-H, &#8211;heap</code> option is used, print information about zones from specified range. If the <code>-O, &#8211;object-store</code> option is used, print information about objects only from specified range of zones. This option requires <code>-O, &#8211;object-store</code> , <code>-H, &#8211;heap</code> or <code>-s, &#8211;stats</code> options. The range can be specified using <code>-r</code> option right after the <code>-Z</code> option. See <code>RANGE</code> section for details about range format.</dd></dl>
-<p> <code>-C, &#8211;chunks [&lt;range&gt;]</code></p>
+<dd> If the <code>-H, --heap</code> option is used, print information about zones from specified range. If the <code>-O, --object-store</code> option is used, print information about objects only from specified range of zones. This option requires <code>-O, --object-store</code> , <code>-H, --heap</code> or <code>-s, --stats</code> options. The range can be specified using <code>-r</code> option right after the <code>-Z</code> option. See <code>RANGE</code> section for details about range format.</dd></dl>
+<p> <code>-C, --chunks [&lt;range&gt;]</code></p>
 <dl>
-<dt>
-</dt><dd> If the <code>-H, &#8211;heap</code> option is used, print information about chunks from specified range. By default information about chunks of types <code>used ,</code> <code>free</code> and <code>run</code> are displayed. If the <code>-O, &#8211;object-store</code> option is used, print information about objects from specified range of chunks within a zone. This option requires <code>-O, &#8211;object-store</code> , <code>-H, &#8211;heap</code> or <code>-s, &#8211;stats</code> options. The range can be specified using <code>-r</code> option right after the <code>-C</code> option. See <code>RANGE</code> section for details about range format.</dd></dl>
-<p> <code>-T, &#8211;chunk-type used,free,run,footer</code></p>
+<dd> If the <code>-H, --heap</code> option is used, print information about chunks from specified range. By default information about chunks of types <code>used ,</code> <code>free</code> and <code>run</code> are displayed. If the <code>-O, --object-store</code> option is used, print information about objects from specified range of chunks within a zone. This option requires <code>-O, --object-store</code> , <code>-H, --heap</code> or <code>-s, --stats</code> options. The range can be specified using <code>-r</code> option right after the <code>-C</code> option. See <code>RANGE</code> section for details about range format.</dd></dl>
+<p> <code>-T, --chunk-type used,free,run,footer</code></p>
 <dl>
-<dt>
-</dt><dd> Print only specified type(s) of chunks. The multiple types may be specified separated by comma. This option requires <code>-H, &#8211;heap</code> and <code>-C, &#8211;chunks</code> options.</dd></dl>
-<p> <code>-b, &#8211;bitmap</code></p>
+<dd> Print only specified type(s) of chunks. The multiple types may be specified separated by comma. This option requires <code>-H, --heap</code> and <code>-C, --chunks</code> options.</dd></dl>
+<p> <code>-b, --bitmap</code></p>
 <dl>
-<dt>
-</dt><dd> Print bitmap of used blocks in chunks of type run. This option requires <code>-H, &#8211;heap</code> and <code>-C, &#8211;chunks</code> options.</dd></dl>
-<p> <code>-p, &#8211;replica &lt;num&gt;</code></p>
+<dd> Print bitmap of used blocks in chunks of type run. This option requires <code>-H, --heap</code> and <code>-C, --chunks</code> options.</dd></dl>
+<p> <code>-p, --replica &lt;num&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> Print information from <code>&lt;num&gt;</code> replica. The 0 value means the master pool file.</dd></dl>
+<dd> Print information from <code>&lt;num&gt;</code> replica. The 0 value means the master pool file.</dd></dl>
 <h2>RANGE</h2>
-<p> Using <code>-r, &#8211;range</code> option it is possible to dump only a range of user data. This section describes valid format of <i>&lt;range&gt;</i> string. </p>
+<p> Using <code>-r, --range</code> option it is possible to dump only a range of user data. This section describes valid format of <i>&lt;range&gt;</i> string. </p>
 <p> You can specify multiple ranges separated by commas. </p>
 <p> <code>&lt;first&gt;-&lt;last&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> All blocks/bytes/data chunks from <code>&lt;first&gt;</code> to <code>&lt;last&gt;</code> will be dumped.</dd></dl>
+<dd> All blocks/bytes/data chunks from <code>&lt;first&gt;</code> to <code>&lt;last&gt;</code> will be dumped.</dd></dl>
 <p> <code>-&lt;last&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> All blocks/bytes/data chunks up to <code>&lt;last&gt;</code> will be dumped.</dd></dl>
+<dd> All blocks/bytes/data chunks up to <code>&lt;last&gt;</code> will be dumped.</dd></dl>
 <p> <code>&lt;first&gt;-</code></p>
 <dl>
-<dt>
-</dt><dd> All blocks/bytes/data chunks starting from <code>&lt;first&gt;</code> will be dumped.</dd></dl>
+<dd> All blocks/bytes/data chunks starting from <code>&lt;first&gt;</code> will be dumped.</dd></dl>
 <p> <code>&lt;number&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> Only <code>&lt;number&gt;</code> block/byte/data chunk will be dumped.</dd></dl>
+<dd> Only <code>&lt;number&gt;</code> block/byte/data chunk will be dumped.</dd></dl>
 <h2>STATISTICS</h2>
 <p> Below is the description of statistical measures for specific pool types.</p>
 <h3>PMEMLOG</h3>
@@ -194,8 +161,7 @@ description: "pmempool-info – Print basic information about Persistent Memory 
 <h3>PMEMOBJ</h3>
 <dl>
 <dt><code>Object store</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>Number of objects</code></dt>
 <dd> Total number of objects and number of objects per type number.</dd>
@@ -203,8 +169,7 @@ description: "pmempool-info – Print basic information about Persistent Memory 
 <dd> Total number of bytes and number of bytes per type number.</dd></dl>
 </dl>
 <dt><code>Heap</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>Number of zones</code></dt>
 <dd> Total number of zones in the pool.</dd>
@@ -221,8 +186,7 @@ description: "pmempool-info – Print basic information about Persistent Memory 
 <dd> Total size of all chunks in the zone and sum of sizes of chunks of specified type.</dd></dl>
 </dl>
 <dt><code>Allocation classes</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>Units</code></dt>
 <dd> Total number of units of specified class.</dd>

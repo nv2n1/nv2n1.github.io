@@ -10,22 +10,22 @@ description: "heif-enc – convert image to HEIC/HEIF"
 
 <p> heif-enc &#8211; convert image to HEIC/HEIF </p>
 <h2>SYNOPSIS</h2>
-<p> <code>heif-enc</code> [<code>-h</code>|<code>&#8211;help</code>] [<code>-q</code> <i>QUALITY</i>|<code>&#8211;quality</code> <i>QUALITY</i>] [<code>-L</code>|<code>&#8211;lossless</code>] [<code>-t</code> <i>SIZE</i>|<code>&#8211;thumb</code> <i>SIZE</i>] [<code>&#8211;no-alpha</code>] [<code>&#8211;no-thumb-alpha</code>] [<code>-o</code> <i>FILENAME</i>|<code>&#8211;output</code> <i>FILENAME</i>] [<code>-v</code>|<code>&#8211;verbose</code>] [<code>-P</code>|<code>&#8211;params</code>] [<code>-b</code> <i>DEPTH</i>] [<code>-p</code> <i>NAME</i><code>=</code><i>VALUE</i>] <i>filename[.jpg|.png|.y4m]</i></p>
+<p> <code>heif-enc</code> [<code>-h</code>|<code>--help</code>] [<code>-q</code> <i>QUALITY</i>|<code>--quality</code> <i>QUALITY</i>] [<code>-L</code>|<code>--lossless</code>] [<code>-t</code> <i>SIZE</i>|<code>--thumb</code> <i>SIZE</i>] [<code>--no-alpha</code>] [<code>--no-thumb-alpha</code>] [<code>-o</code> <i>FILENAME</i>|<code>--output</code> <i>FILENAME</i>] [<code>-v</code>|<code>--verbose</code>] [<code>-P</code>|<code>--params</code>] [<code>-b</code> <i>DEPTH</i>] [<code>-p</code> <i>NAME</i><code>=</code><i>VALUE</i>] <i>filename[.jpg|.png|.y4m]</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>heif-enc</code> Convert image to HEIC/HEIF.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-q</code>&nbsp;<i>QUALITY</i>, <code>&#8211;quality</code>&nbsp;<i>QUALITY</i></dt>
+<dt><code>-q</code>&nbsp;<i>QUALITY</i>, <code>--quality</code>&nbsp;<i>QUALITY</i></dt>
 <dd> Defines quality level between 0 and 100 for the generated output file.</dd>
 <dt><code>-L</code>, &#8211;lossless</dt>
 <dd> Generate lossless output (<code>-q</code> has no effect)</dd>
-<dt><code>-t</code>&nbsp;<i>SIZE</i>, <code>&#8211;thumb</code>&nbsp;<i>SIZE</i></dt>
+<dt><code>-t</code>&nbsp;<i>SIZE</i>, <code>--thumb</code>&nbsp;<i>SIZE</i></dt>
 <dd> Generate thumbnail with maximum size <i>SIZE</i> pixels (default: off).</dd>
-<dt><code>&#8211;no-alpha</code></dt>
+<dt><code>--no-alpha</code></dt>
 <dd> Do not save alpha channel.</dd>
-<dt><code>&#8211;no-thumb-alpha</code></dt>
+<dt><code>--no-thumb-alpha</code></dt>
 <dd> Do not save alpha channel in thumbnail image.</dd>
-<dt><code>-o</code>&nbsp;<i>FILENAME</i>, <code>&#8211;output</code>&nbsp;<i>FILENAME</i></dt>
+<dt><code>-o</code>&nbsp;<i>FILENAME</i>, <code>--output</code>&nbsp;<i>FILENAME</i></dt>
 <dd> Output filename (optional).</dd>
 <dt><code>-v</code>, &#8211;verbose</dt>
 <dd> Enable logging output (more <code>-v</code> will increase logging level).</dd>
@@ -38,12 +38,10 @@ description: "heif-enc – convert image to HEIC/HEIF"
 <h2>EXIT STATUS</h2>
 <p> <code>0</code></p>
 <dl>
-<dt>
-</dt><dd> Success</dd></dl>
+<dd> Success</dd></dl>
 <p> <code>1</code></p>
 <dl>
-<dt>
-</dt><dd> Failure (syntax or usage error; error while loading, converting or writing image).</dd></dl>
+<dd> Failure (syntax or usage error; error while loading, converting or writing image).</dd></dl>
 <h2>NOTES</h2>
 <p> The available input formats depend on the libraries that were available at compile time. Supported are JPEG, PNG and Y4M, the file type is determined based on the extension of the input file. </p>
 <p> When specifying multiple source images, they will all be saved into the same HEIF file. </p>

@@ -17,29 +17,23 @@ description: "ldbsearch – Search for records in a LDB database"
 <h2>OPTIONS</h2>
 <p> -h</p>
 <dl>
-<dt>
-</dt><dd> Show list of available options.</dd></dl>
+<dd> Show list of available options.</dd></dl>
 <p> -H &lt;ldb-url&gt;</p>
 <dl>
-<dt>
-</dt><dd> LDB URL to connect to. See <a href="/docs/linux/man/3-ldb/">ldb</a>(3) for details.</dd></dl>
+<dd> LDB URL to connect to. See <a href="/docs/linux/man/3-ldb/">ldb</a>(3) for details.</dd></dl>
 <p> -s one|sub|base</p>
 <dl>
-<dt>
-</dt><dd> Search scope to use. One-level, subtree or base.</dd></dl>
+<dd> Search scope to use. One-level, subtree or base.</dd></dl>
 <p> -i</p>
 <dl>
-<dt>
-</dt><dd> Read search expressions from stdin.</dd></dl>
+<dd> Read search expressions from stdin.</dd></dl>
 <p> -b basedn</p>
 <dl>
-<dt>
-</dt><dd> Specify Base DN to use.</dd></dl>
+<dd> Specify Base DN to use.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> LDB_URL</p>
 <dl>
-<dt>
-</dt><dd> LDB URL to connect to (can be overrided by using the -H command-line option.)</dd></dl>
+<dd> LDB URL to connect to (can be overrided by using the -H command-line option.)</dd></dl>
 <h2>VERSION</h2>
 <p> This man page is correct for version 1.1 of LDB.</p>
 <h2>SEE ALSO</h2>
@@ -53,6 +47,5 @@ description: "ldbsearch – Search for records in a LDB database"
 <dt> 1.</dt>
 <dd> Andrew Tridgell</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://samba.org/~tridge/">http://samba.org/~tridge/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://samba.org/~tridge/">http://samba.org/~tridge/</a></dd></dl>
 </dl>

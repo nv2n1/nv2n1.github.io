@@ -15,10 +15,10 @@ description: "kodi-j2meremote – Java Bluetooth Phone Remote Control Client for
 <p> Usage for kodi-j2meremote</p>
 <h3>Arguments:</h3>
 <dl>
-<dt><code>&#8211;address</code> ADDRESS</dt>
+<dt><code>--address</code> ADDRESS</dt>
 <dd> (default: localhost)</dd>
-<dt><code>&#8211;port</code> PORT</dt>
+<dt><code>--port</code> PORT</dt>
 <dd> (default: 9777)</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> (Brings up this message) </dd>
 </dl>

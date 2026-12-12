@@ -16,31 +16,26 @@ description: "firewalld – Dynamic Firewall Manager"
 <dd>firewalld provides a dynamically managed firewall with support for network/firewall zones to define the trust level of network connections or interfaces. It has support for IPv4, IPv6 firewall settings and for ethernet bridges and has a separation of runtime and permanent configuration options. It also supports an interface for services or applications to add firewall rules directly.</dd>
 <h2>OPTIONS</h2>
 <p> These are the command line options of firewalld: </p>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Prints a short help text and exists.</dd></dl>
-<p> <code>&#8211;debug</code>[=<i>level</i>]</p>
+<dd> Prints a short help text and exists.</dd></dl>
+<p> <code>--debug</code>[=<i>level</i>]</p>
 <dl>
-<dt>
-</dt><dd> Set the debug level for firewalld to <i>level</i>. The range of the debug level is 1 (lowest level) to 10 (highest level). The debug output will be written to the firewalld log file <i>/var/log/firewalld</i>.</dd></dl>
-<p> <code>&#8211;debug-gc</code></p>
+<dd> Set the debug level for firewalld to <i>level</i>. The range of the debug level is 1 (lowest level) to 10 (highest level). The debug output will be written to the firewalld log file <i>/var/log/firewalld</i>.</dd></dl>
+<p> <code>--debug-gc</code></p>
 <dl>
-<dt>
-</dt><dd> Print garbage collector leak information. The collector runs every 10 seconds and if there are leaks, it prints information about the leaks.</dd></dl>
-<p> <code>&#8211;nofork</code></p>
+<dd> Print garbage collector leak information. The collector runs every 10 seconds and if there are leaks, it prints information about the leaks.</dd></dl>
+<p> <code>--nofork</code></p>
 <dl>
-<dt>
-</dt><dd> Turn off daemon forking. Force firewalld to run as a foreground process instead of as a daemon in the background.</dd></dl>
-<p> <code>&#8211;nopid</code></p>
+<dd> Turn off daemon forking. Force firewalld to run as a foreground process instead of as a daemon in the background.</dd></dl>
+<p> <code>--nopid</code></p>
 <dl>
-<dt>
-</dt><dd> Disable writing pid file. By default the program will write a pid file. If the program is invoked with this option it will not check for an existing server process.</dd></dl>
+<dd> Disable writing pid file. By default the program will write a pid file. If the program is invoked with this option it will not check for an existing server process.</dd></dl>
 <h2>CONCEPTS</h2>
 <p> firewalld has a D-Bus interface for firewall configuration of services and applications. It also has a command line client for the user. Services or applications already using D-Bus can request changes to the firewall with the D-Bus interface directly. For more information on the firewalld D-Bus interface, please have a look at <code><a href="/docs/linux/man/5-firewalld-dbus/">firewalld.dbus</a></code>(5). </p>
 <p> firewalld provides support for zones, predefined services and ICMP types and has a separation of runtime and permanent configuration options. Permanent configuration is loaded from XML files in <i>/usr/lib/firewalld</i> or <i>/etc/firewalld</i> (see the section called &#8220;DIRECTORIES&#8221;). </p>
 <p> If NetworkManager is not in use and firewalld gets started after the network is already up, the connections and manually created interfaces are not bound to the zone specified in the ifcfg file. The interfaces will automatically be handled by the default zone. firewalld will also not get notified about network device renames. All this also applies to interfaces that are not controlled by NetworkManager if <i>NM_CONTROLLED=no</i> is set. </p>
-<p> You can add these interfaces to a zone with <code>firewall-cmd [&#8211;permanent] &#8211;zone=</code><i>zone</i><code> &#8211;add-interface=</code><i>interface</i>. If there is a /etc/sysconfig/network-scripts/ifcfg-<i>interface</i> file, firewalld tries to change the ZONE=<i>zone</i> setting in this file. </p>
+<p> You can add these interfaces to a zone with <code>firewall-cmd [--permanent] --zone=</code><i>zone</i><code> --add-interface=</code><i>interface</i>. If there is a /etc/sysconfig/network-scripts/ifcfg-<i>interface</i> file, firewalld tries to change the ZONE=<i>zone</i> setting in this file. </p>
 <p> If firewalld gets reloaded, it will restore the interface bindings that were in place before reloading to keep interface bindings stable in the case of NetworkManager uncontrolled interfaces. This mechanism is not possible in the case of a firewalld service restart. </p>
 <p> It is essential to keep the ZONE= setting in the ifcfg file consistent to the binding in firewalld in the case of NetworkManager uncontrolled interfaces.</p>
 <h3>Zones</h3>
@@ -66,24 +61,20 @@ description: "firewalld – Dynamic Firewall Manager"
 <h2>SIGNALS</h2>
 <p> Currently only SIGHUP is supported.</p>
 <h3>SIGHUP</h3>
-<p> Reloads the complete firewall configuration. You can also use <code>firewall-cmd &#8211;reload</code>. All runtime configuration settings will be restored. Permanent configuration will change according to options defined in the configuration files.</p>
+<p> Reloads the complete firewall configuration. You can also use <code>firewall-cmd --reload</code>. All runtime configuration settings will be restored. Permanent configuration will change according to options defined in the configuration files.</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-firewall-applet/">firewall-applet</a></code>(1), <code><a href="/docs/linux/man/1-firewalld/">firewalld</a></code>(1), <code><a href="/docs/linux/man/1-firewall-cmd/">firewall-cmd</a></code>(1), <code><a href="/docs/linux/man/1-firewall-config/">firewall-config</a></code>(1), <code><a href="/docs/linux/man/5-firewalld-conf/">firewalld.conf</a></code>(5), <code><a href="/docs/linux/man/5-firewalld-direct/">firewalld.direct</a></code>(5), <code><a href="/docs/linux/man/5-firewalld-dbus/">firewalld.dbus</a></code>(5), <code><a href="/docs/linux/man/5-firewalld-icmptype/">firewalld.icmptype</a></code>(5), <code><a href="/docs/linux/man/5-firewalld-lockdown-whitelist/">firewalld.lockdown-whitelist</a></code>(5), <code><a href="/docs/linux/man/1-firewall-offline-cmd/">firewall-offline-cmd</a></code>(1), <code><a href="/docs/linux/man/5-firewalld-richlanguage/">firewalld.richlanguage</a></code>(5), <code><a href="/docs/linux/man/5-firewalld-service/">firewalld.service</a></code>(5), <code><a href="/docs/linux/man/5-firewalld-zone/">firewalld.zone</a></code>(5), <code><a href="/docs/linux/man/5-firewalld-zones/">firewalld.zones</a></code>(5), <code><a href="/docs/linux/man/5-firewalld-ipset/">firewalld.ipset</a></code>(5), <code><a href="/docs/linux/man/5-firewalld-helper/">firewalld.helper</a></code>(5)</p>
 <h2>NOTES</h2>
 <p> firewalld home page:</p>
 <dl>
-<dt>
-</dt><dd> m[blue]<code><a rel="nofollow" href="http://www.firewalld.org">http://www.firewalld.org</a></code>m[]</dd></dl>
+<dd> m[blue]<code><a rel="nofollow" href="http://www.firewalld.org">http://www.firewalld.org</a></code>m[]</dd></dl>
 <p> More documentation with examples:</p>
 <dl>
-<dt>
-</dt><dd> m[blue]<code><a rel="nofollow" href="http://fedoraproject.org/wiki/FirewallD">http://fedoraproject.org/wiki/FirewallD</a></code>m[]</dd></dl>
+<dd> m[blue]<code><a rel="nofollow" href="http://fedoraproject.org/wiki/FirewallD">http://fedoraproject.org/wiki/FirewallD</a></code>m[]</dd></dl>
 <h2>AUTHORS</h2>
 <p> <code>Thomas Woerner</code> &lt;twoerner [at] redhat.com&gt;</p>
 <dl>
-<dt>
-</dt><dd> Developer</dd></dl>
+<dd> Developer</dd></dl>
 <p> <code>Jiri Popelka</code> &lt;jpopelka [at] redhat.com&gt;</p>
 <dl>
-<dt>
-</dt><dd> Developer</dd></dl>
+<dd> Developer</dd></dl>

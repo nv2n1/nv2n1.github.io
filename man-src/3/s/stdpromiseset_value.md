@@ -4,6 +4,7 @@ name: "stdpromiseset_value"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpromiseset_value/"
+description: "std::promise<R>::set_value - std::promise<R>::set_value"
 ---
 
 std::promise&lt;R&gt;::set_value - std::promise&lt;R&gt;::set_value
@@ -107,10 +108,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;-289 -23 1 2 3 4 23 42 93 93 
-&nbsp;<wbr>&nbsp;a a a a b c e i k k k s s
+&nbsp;&nbsp;-289 -23 1 2 3 4 23 42 93 93 
+&nbsp;&nbsp;a a a a b c e i k k k s s
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets the result to indicate an exception 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets the result to indicate an exception 
 set_exception <i>(public member function)</i> 

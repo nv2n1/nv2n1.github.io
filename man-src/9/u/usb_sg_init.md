@@ -13,8 +13,7 @@ description: "usb_sg_init – initializes scatterlist-based bulk/interrupt I/O r
 <h2>Arguments</h2>
 <p><i>io</i></p>
 <dl>
-<dd>
-</dd><dd>request block being initialized. until <code>usb_sg_wait</code> returns, treat this as a pointer to an opaque block of memory,</dd></dl>
+<dd>request block being initialized. until <code>usb_sg_wait</code> returns, treat this as a pointer to an opaque block of memory,</dd></dl>
 <p> <i>dev</i></p>
 <dl>
 <dd>the usb device that will send or receive the data</dd></dl>

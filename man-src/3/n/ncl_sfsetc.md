@@ -4,6 +4,7 @@ name: "ncl_sfsetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_sfsetc/"
+description: "SFSETC - Used to set the character value of a specified internal parameter."
 ---
 
 SFSETC - Used to set the character value of a specified internal parameter.

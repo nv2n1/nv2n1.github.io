@@ -49,7 +49,7 @@ description: "luaotfload.conf – Luaotfload configuration file"
  quux = xyzzy
  ...</pre>
 <dt>&bull;</dt>
-<dd>Section and variable names may contain only uppercase and lowercase letters as well as dashes (<code>&#8211;</code>).</dd></dl>
+<dd>Section and variable names may contain only uppercase and lowercase letters as well as dashes (<code>--</code>).</dd></dl>
 <h2>Variables</h2>
 <p>Variables in belong into a configuration section and their values must be of a certain type. Some of them have further constraints. For example, the "color callback" must be a string of one of the values <code>post_linebreak_filter</code>, <code>pre_linebreak_filter</code>, or <code>pre_output_filter</code>, defined in the section <i>run</i> of the configuration file. </p>
 <p> Currently, the configuration is organized into four sections:</p>
@@ -172,7 +172,7 @@ description: "luaotfload.conf – Luaotfload configuration file"
 </tr>
 </table>
 <p></center> </p>
-<p> The flag <code>compress</code> determines whether the font index (usually <code>luaotfload-names.lua[.gz]</code> will be stored in compressed forms. If unset it is equivalent of passing <code>&#8211;no-compress</code> to <code>luaotfload-tool</code>. Since the file is only created for convenience and has no effect on the runtime behavior of Luaotfload, the flag should remain set. Most editors come with zlib support anyways. </p>
+<p> The flag <code>compress</code> determines whether the font index (usually <code>luaotfload-names.lua[.gz]</code> will be stored in compressed forms. If unset it is equivalent of passing <code>--no-compress</code> to <code>luaotfload-tool</code>. Since the file is only created for convenience and has no effect on the runtime behavior of Luaotfload, the flag should remain set. Most editors come with zlib support anyways. </p>
 <p> The setting <code>designsize-dimen</code> applies when looking up fonts from families with design sizes. In Opentype, these are specified as "decipoints" where one decipoint equals ten DTP style "big points". When indexing fonts these values are converted to <code>sp</code>. In order to treat the values as though they were specified in TeX points or Didot points, set <code>designsize-dimen</code> to <code>pt</code> or <code>dd</code>. </p>
 <p> The list of <code>formats</code> must be a comma separated sequence of strings containing one or more of these elements:</p>
 <dl>
@@ -182,8 +182,8 @@ description: "luaotfload.conf – Luaotfload configuration file"
 <dd><code>ttf</code> and <code>ttc</code> (TrueType format),</dd>
 <dt>&bull;</dt>
 <dd><code>afm</code> (Adobe Font Metrics), </dd>
-<p> It corresponds loosely to the <code>&#8211;formats</code> option to <code>luaotfload-tool</code>. Invalid or duplicate members are ignored; if the list does not contain any useful identifiers, the default list <code>&quot;otf,ttf,ttc&quot;</code> will be used. </p>
-<p> The variable <code>max-fonts</code> determines after processing how many font files the font scanner will terminate the search. This is useful for debugging issues with the font index and has the same effect as the option <code>&#8211;max-fonts</code> to <code>luaotfload-tools</code>. </p>
+<p> It corresponds loosely to the <code>--formats</code> option to <code>luaotfload-tool</code>. Invalid or duplicate members are ignored; if the list does not contain any useful identifiers, the default list <code>&quot;otf,ttf,ttc&quot;</code> will be used. </p>
+<p> The variable <code>max-fonts</code> determines after processing how many font files the font scanner will terminate the search. This is useful for debugging issues with the font index and has the same effect as the option <code>--max-fonts</code> to <code>luaotfload-tools</code>. </p>
 <p> The <code>scan-local</code> flag, if set, will incorporate the current working directory as a font search location. NB: This will potentially slow down document processing because a font index with local fonts will not be saved to disk, so these fonts will have to be re-indexed whenever the document is built. </p>
 <p> The <code>skip-read</code> flag is only useful for debugging: It makes Luaotfload skip reading fonts. The font information for rebuilding the index is taken from the presently existing one. </p>
 <p> Unsetting the <code>strip</code> flag prevents Luaotfload from removing data from the index that is only useful when processing font files. NB: this can increase the size of the index files significantly and has no effect on the runtime behavior. </p>

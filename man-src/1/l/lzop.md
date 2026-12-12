@@ -12,14 +12,14 @@ description: "lzop – compress or expand files"
 <h2>ABSTRACT</h2>
 <p> <code>lzop</code> is a file compressor very similar to <code>gzip</code>. <code>lzop</code> favors speed over compression ratio.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>lzop</code> [&nbsp;<i>command</i>&nbsp;] [&nbsp;<i>options</i>&nbsp;] [&nbsp;<i>filename</i>&nbsp;&#8230;&nbsp;<wbr>&nbsp;] </p>
+<p> <code>lzop</code> [&nbsp;<i>command</i>&nbsp;] [&nbsp;<i>options</i>&nbsp;] [&nbsp;<i>filename</i>&nbsp;&#8230;&nbsp;&nbsp;] </p>
 <p> <code>lzop</code> [<code>-dxlthIVL19</code>] [<code>-qvcfFnNPkU</code>] [<code>-o</code>&nbsp;<i>file</i>] [<code>-p</code>[<i>path</i>]] [<code>-S</code>&nbsp;<i>suffix</i>] [<i>filename</i>&nbsp;&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>lzop</code> reduces the size of the named files. Whenever possible, each file is compressed into one with the extension <code>.lzo</code>, while keeping the same ownership modes, access and modification times. If no files are specified, or if a file name is &#8220;-&#8221;, lzop tries to compress the standard input to the standard output. lzop will only attempt to compress regular files or symbolic links to regular files. In particular, it will ignore directories. </p>
 <p> If the compressed file name is too long for its file system, <code>lzop</code> truncates it. </p>
 <p> Compressed files can be restored to their original form using <code>lzop -d</code>. <code>lzop -d</code> takes a list of files on its command line and decompresses each file whose name ends with <code>.lzo</code> and which begins with the correct magic number to an uncompressed file without the original extension. <code>lzop -d</code> also recognizes the special extension <code>.tzo</code> as shorthand for <code>.tar.lzo</code>. When compressing, lzop uses the <code>.tzo</code> extension if necessary instead of truncating a file with a <code>.tar</code> extension. </p>
 <p> <code>lzop</code> stores the original file name, mode and time stamp in the compressed file. These can be used when decompressing the file with the <code>-d</code> option. This is useful when the compressed file name was truncated or when the time stamp was not preserved after a file transfer. </p>
-<p> <code>lzop</code> preserves the ownership, mode and time stamp of files when compressing. When decompressing lzop restores the mode and time stamp if present in the compressed files. See the options <code>-n</code>, <code>-N</code>, <code>&#8211;no-mode</code> and <code>&#8211;no-time</code> for more information. </p>
+<p> <code>lzop</code> preserves the ownership, mode and time stamp of files when compressing. When decompressing lzop restores the mode and time stamp if present in the compressed files. See the options <code>-n</code>, <code>-N</code>, <code>--no-mode</code> and <code>--no-time</code> for more information. </p>
 <p> <code>lzop</code> always keeps original files unchanged unless you use the option <code>-U</code>. </p>
 <p> <code>lzop</code> uses the <i></i><i>LZO</i><i> data compression library</i> for compression services. The amount of compression obtained depends on the size of the input and the distribution of common substrings. Typically, text such as source code or English is compressed into 40-50% of the original size, and large files usually compress much better than small ones. Compression and decompression speed is generally much faster than that achieved by <code>gzip</code>, but compression ratio is worse.</p>
 <h3>COMPRESSION LEVELS</h3>
@@ -62,9 +62,9 @@ description: "lzop – compress or expand files"
 <dt>&#8211;ls, &#8211;ls=<i></i><i>FLAGS</i><i></i></dt>
 <dd> List each compressed file in a format similar to <code>ls -ln</code>. </dd>
 <p> The following flags are currently honoured:<br/>
-&nbsp;<wbr>&nbsp;F&nbsp;<wbr>&nbsp;Append a&nbsp;&#8216;*&#8217;&nbsp;for executable files.<br/>
-&nbsp;<wbr>&nbsp;G&nbsp;<wbr>&nbsp;Inhibit display of group information.<br/>
-&nbsp;<wbr>&nbsp;Q&nbsp;<wbr>&nbsp;Enclose file names in double quotes.</p>
+&nbsp;&nbsp;F&nbsp;&nbsp;Append a&nbsp;&#8216;*&#8217;&nbsp;for executable files.<br/>
+&nbsp;&nbsp;G&nbsp;&nbsp;Inhibit display of group information.<br/>
+&nbsp;&nbsp;Q&nbsp;&nbsp;Enclose file names in double quotes.</p>
 <dt>&#8211;info</dt>
 <dd> For each compressed file, list the internal header fields.</dd>
 <dt>-I, &#8211;sysinfo</dt>
@@ -125,9 +125,9 @@ description: "lzop – compress or expand files"
 <dt>&#8211;ignore-warn</dt>
 <dd> Suppress all warnings, and never exit with exit status 2.</dd>
 <dt>-q, &#8211;quiet, &#8211;silent</dt>
-<dd> Suppress all warnings and decrease the verbosity of some commands like <code>&#8211;list</code> or <code>&#8211;test</code>.</dd>
+<dd> Suppress all warnings and decrease the verbosity of some commands like <code>--list</code> or <code>--test</code>.</dd>
 <dt>-v, &#8211;verbose</dt>
-<dd> Verbose. Display the name for each file compressed or decompressed. Multiple <code>-v</code> can be used to increase the verbosity of some commands like <code>&#8211;list</code> or <code>&#8211;test</code>.</dd>
+<dd> Verbose. Display the name for each file compressed or decompressed. Multiple <code>-v</code> can be used to increase the verbosity of some commands like <code>--list</code> or <code>--test</code>.</dd>
 <dt>&#8212;</dt>
 <dd> Specifies that this is the end of the options. Any file name after <code>&#8212;</code> will not be interpreted as an option even if it starts with a hyphen.</dd></dl>
 <h2>OTHER OPTIONS</h2>
@@ -235,7 +235,7 @@ create<br/>
    lzop -t sources.lzo<br/>
    lzop -tvv sources.lzo                -&gt; be very verbose
 </dd></dl>
-<p> If you wish to create a single archive file with multiple members so that members can later be extracted independently, you should prefer a full-featured archiver such as tar. The latest version of GNU tar supports the <code>&#8211;use-compress-program=lzop</code> option to invoke lzop transparently. lzop is designed as a complement to tar, not as a replacement.</p>
+<p> If you wish to create a single archive file with multiple members so that members can later be extracted independently, you should prefer a full-featured archiver such as tar. The latest version of GNU tar supports the <code>--use-compress-program=lzop</code> option to invoke lzop transparently. lzop is designed as a complement to tar, not as a replacement.</p>
 <h2>ENVIRONMENT</h2>
 <p> The environment variable <code>LZOP</code> can hold a set of default options for lzop. These options are interpreted first and can be overwritten by explicit command line parameters. For example: </p>
 <pre><code>
@@ -257,7 +257,7 @@ create<br/>
     see <a rel="nofollow" href="http://www.oberhumer.com/opensource/lzo/">http://www.oberhumer.com/opensource/lzo/</a>
 </pre>
 <h2>DIAGNOSTICS</h2>
-<p> Exit status is normally 0; if an error occurs, exit status is 1. If a warning occurs, exit status is 2 (unless option <code>&#8211;ignore-warn</code> is in effect). </p>
+<p> Exit status is normally 0; if an error occurs, exit status is 1. If a warning occurs, exit status is 2 (unless option <code>--ignore-warn</code> is in effect). </p>
 <p> <code>lzop&#8217;s</code> diagnostics are intended to be self-explanatory.</p>
 <h2>BUGS</h2>
 <p> No bugs are known. Please report all problems immediately to the author.</p>

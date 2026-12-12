@@ -15,41 +15,36 @@ description: "deghosting_mask – Creates mask for removing ghosting in images"
 <p> Takes a series of aligned photos, usually three or more, and generates masks for removal of ghosts &#8211; Data that only appears in a minority of photos.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-o|&#8211;output</code> &lt;path&gt;</dt>
+<dt><code>-o|--output</code> &lt;path&gt;</dt>
 <dd> Prefix for output masks</dd>
-<dt><code>-s|&#8211;sigma</code> &lt;float&gt;</dt>
+<dt><code>-s|--sigma</code> &lt;float&gt;</dt>
 <dd> Standard deviation of Gaussian weighting function (SIGMA &gt; 0); default: 30</dd>
-<dt><code>-i|&#8211;iterations</code> &lt;int&gt;</dt>
+<dt><code>-i|--iterations</code> &lt;int&gt;</dt>
 <dd> Number of iterations, default is (ITER &gt; 0) default: 4</dd>
-<dt><code>-t|&#8211;threshold</code> &lt;float&gt;</dt>
+<dt><code>-t|--threshold</code> &lt;float&gt;</dt>
 <dd> Threshold; default: 150</dd>
-<dt><code>-c|&#8211;contrast</code> &lt;float&gt;</dt>
+<dt><code>-c|--contrast</code> &lt;float&gt;</dt>
 <dd> Change constrast before applying threshold; default: 1.3</dd>
-<dt><code>-a|&#8211;advanced</code> &lt;f|g|m|t|w&gt;</dt>
+<dt><code>-a|--advanced</code> &lt;f|g|m|t|w&gt;</dt>
 <dd> Advanced settings. Possible options are:</dd>
 <dl>
 <dl>
 <dt><code>f</code> Use gray images for computation. It&#8217;s about two times faster but it usually returns worse results. You also have to change threshold to smaller value (around 100)</dt>
-<dd>
-</dd><dt><code>g</code> Use gamma 2.2 correction instead of logarithm if input images are HDR</dt>
-<dd>
-</dd><dt><code>m</code> Do not scale image, NOTE: slows down process</dt>
-<dd>
-</dd><dt><code>t</code> Use simple threshold, may result in holes in images</dt>
-<dd>
-</dd><dt><code>w</code> Compute &quot;complete&quot; weights, not only probabilities</dt>
-<dd></dd></dl>
+<dt><code>g</code> Use gamma 2.2 correction instead of logarithm if input images are HDR</dt>
+<dt><code>m</code> Do not scale image, NOTE: slows down process</dt>
+<dt><code>t</code> Use simple threshold, may result in holes in images</dt>
+<dt><code>w</code> Compute &quot;complete&quot; weights, not only probabilities</dt>
+</dl>
 </dl>
 <dl>
 </dl>
-<dt><code>-w|&#8211;save</code> &lt;i|w&gt;</dt>
+<dt><code>-w|--save</code> &lt;i|w&gt;</dt>
 <dd> Advanced save settings</dd>
 <dl>
 <dl>
 <dt><code>i</code> Save initial weigths</dt>
-<dd>
-</dd><dt><code>w</code> Save generated weigths</dt>
-<dd></dd></dl>
+<dt><code>w</code> Save generated weigths</dt>
+</dl>
 </dl>
 <dl>
 </dl>
@@ -57,9 +52,9 @@ description: "deghosting_mask – Creates mask for removing ghosting in images"
 <dd> Image cache BLOCKSIZE in kilobytes; default: 2048KB</dd>
 <dt><code>-m</code> &lt;int&gt;</dt>
 <dd> Set image CACHESIZE in megabytes; default: 1024MB</dd>
-<dt><code>-h|&#8211;help</code></dt>
+<dt><code>-h|--help</code></dt>
 <dd> Display this help</dd>
-<dt><code>-v|&#8211;verbose</code> &lt;0|1&gt;</dt>
+<dt><code>-v|--verbose</code> &lt;0|1&gt;</dt>
 <dd> Verbose, repeat for more verbose output</dd></dl>
 <h2>AUTHORS</h2>
 <p> LukaX Jirkovsky </p>

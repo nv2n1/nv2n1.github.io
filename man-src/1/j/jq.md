@@ -25,129 +25,96 @@ description: "jq – Command-line JSON processor"
 <p> You can affect how jq reads and writes its input and output using some command-line options:</p>
 <dl>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;version</code>:</dd>
-<dt>
-</dt><dd> Output the jq version and exit with zero.</dd>
+<dd> <code>--version</code>:</dd>
+<dd> Output the jq version and exit with zero.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;seq</code>:</dd>
-<dt>
-</dt><dd> Use the <code>application/json-seq</code> MIME type scheme for separating JSON texts in jq&#8217;s input and output. This means that an ASCII RS (record separator) character is printed before each value on output and an ASCII LF (line feed) is printed after every output. Input JSON texts that fail to parse are ignored (but warned about), discarding all subsequent input until the next RS. This mode also parses the output of jq without the <code>&#8211;seq</code> option.</dd>
+<dd> <code>--seq</code>:</dd>
+<dd> Use the <code>application/json-seq</code> MIME type scheme for separating JSON texts in jq&#8217;s input and output. This means that an ASCII RS (record separator) character is printed before each value on output and an ASCII LF (line feed) is printed after every output. Input JSON texts that fail to parse are ignored (but warned about), discarding all subsequent input until the next RS. This mode also parses the output of jq without the <code>--seq</code> option.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;stream</code>:</dd>
-<dt>
-</dt><dd> Parse the input in streaming fashion, outputing arrays of path and leaf values (scalars and empty arrays or empty objects). For example, <code>&quot;a&quot;</code> becomes <code>[[],&quot;a&quot;]</code>, and <code>[[],&quot;a&quot;,[&quot;b&quot;]]</code> becomes <code>[[0],[]]</code>, <code>[[1],&quot;a&quot;]</code>, and <code>[[1,0],&quot;b&quot;]</code>.</dd>
-<dt>
-</dt><dd> This is useful for processing very large inputs. Use this in conjunction with filtering and the <code>reduce</code> and <code>foreach</code> syntax to reduce large inputs incrementally.</dd>
+<dd> <code>--stream</code>:</dd>
+<dd> Parse the input in streaming fashion, outputing arrays of path and leaf values (scalars and empty arrays or empty objects). For example, <code>&quot;a&quot;</code> becomes <code>[[],&quot;a&quot;]</code>, and <code>[[],&quot;a&quot;,[&quot;b&quot;]]</code> becomes <code>[[0],[]]</code>, <code>[[1],&quot;a&quot;]</code>, and <code>[[1,0],&quot;b&quot;]</code>.</dd>
+<dd> This is useful for processing very large inputs. Use this in conjunction with filtering and the <code>reduce</code> and <code>foreach</code> syntax to reduce large inputs incrementally.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;slurp</code>/<code>-s</code>:</dd>
-<dt>
-</dt><dd> Instead of running the filter for each JSON object in the input, read the entire input stream into a large array and run the filter just once.</dd>
+<dd> <code>--slurp</code>/<code>-s</code>:</dd>
+<dd> Instead of running the filter for each JSON object in the input, read the entire input stream into a large array and run the filter just once.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;raw-input</code>/<code>-R</code>:</dd>
-<dt>
-</dt><dd> Don&#8217;t parse the input as JSON. Instead, each line of text is passed to the filter as a string. If combined with <code>&#8211;slurp</code>, then the entire input is passed to the filter as a single long string.</dd>
+<dd> <code>--raw-input</code>/<code>-R</code>:</dd>
+<dd> Don&#8217;t parse the input as JSON. Instead, each line of text is passed to the filter as a string. If combined with <code>--slurp</code>, then the entire input is passed to the filter as a single long string.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;null-input</code>/<code>-n</code>:</dd>
-<dt>
-</dt><dd> Don&#8217;t read any input at all! Instead, the filter is run once using <code>null</code> as the input. This is useful when using jq as a simple calculator or to construct JSON data from scratch.</dd>
+<dd> <code>--null-input</code>/<code>-n</code>:</dd>
+<dd> Don&#8217;t read any input at all! Instead, the filter is run once using <code>null</code> as the input. This is useful when using jq as a simple calculator or to construct JSON data from scratch.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;compact-output</code> / <code>-c</code>:</dd>
-<dt>
-</dt><dd> By default, jq pretty-prints JSON output. Using this option will result in more compact output by instead putting each JSON object on a single line.</dd>
+<dd> <code>--compact-output</code> / <code>-c</code>:</dd>
+<dd> By default, jq pretty-prints JSON output. Using this option will result in more compact output by instead putting each JSON object on a single line.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;tab</code>:</dd>
-<dt>
-</dt><dd> Use a tab for each indentation level instead of two spaces.</dd>
+<dd> <code>--tab</code>:</dd>
+<dd> Use a tab for each indentation level instead of two spaces.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;indent n</code>:</dd>
-<dt>
-</dt><dd> Use the given number of spaces (no more than 8) for indentation.</dd>
+<dd> <code>--indent n</code>:</dd>
+<dd> Use the given number of spaces (no more than 8) for indentation.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;color-output</code> / <code>-C</code> and <code>&#8211;monochrome-output</code> / <code>-M</code>:</dd>
-<dt>
-</dt><dd> By default, jq outputs colored JSON if writing to a terminal. You can force it to produce color even if writing to a pipe or a file using <code>-C</code>, and disable color with <code>-M</code>.</dd>
-<dt>
-</dt><dd> Colors can be configured with the <code>JQ_COLORS</code> environment variable (see below).</dd>
+<dd> <code>--color-output</code> / <code>-C</code> and <code>--monochrome-output</code> / <code>-M</code>:</dd>
+<dd> By default, jq outputs colored JSON if writing to a terminal. You can force it to produce color even if writing to a pipe or a file using <code>-C</code>, and disable color with <code>-M</code>.</dd>
+<dd> Colors can be configured with the <code>JQ_COLORS</code> environment variable (see below).</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;ascii-output</code> / <code>-a</code>:</dd>
-<dt>
-</dt><dd> jq usually outputs non-ASCII Unicode codepoints as UTF-8, even if the input specified them as escape sequences (like &quot;μ&quot;). Using this option, you can force jq to produce pure ASCII output with every non-ASCII character replaced with the equivalent escape sequence.</dd>
+<dd> <code>--ascii-output</code> / <code>-a</code>:</dd>
+<dd> jq usually outputs non-ASCII Unicode codepoints as UTF-8, even if the input specified them as escape sequences (like &quot;μ&quot;). Using this option, you can force jq to produce pure ASCII output with every non-ASCII character replaced with the equivalent escape sequence.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;unbuffered</code></dd>
-<dt>
-</dt><dd> Flush the output after each JSON object is printed (useful if you&#8217;re piping a slow data source into jq and piping jq&#8217;s output elsewhere).</dd>
+<dd> <code>--unbuffered</code></dd>
+<dd> Flush the output after each JSON object is printed (useful if you&#8217;re piping a slow data source into jq and piping jq&#8217;s output elsewhere).</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;sort-keys</code> / <code>-S</code>:</dd>
-<dt>
-</dt><dd> Output the fields of each object with the keys in sorted order.</dd>
+<dd> <code>--sort-keys</code> / <code>-S</code>:</dd>
+<dd> Output the fields of each object with the keys in sorted order.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;raw-output</code> / <code>-r</code>:</dd>
-<dt>
-</dt><dd> With this option, if the filter&#8217;s result is a string then it will be written directly to standard output rather than being formatted as a JSON string with quotes. This can be useful for making jq filters talk to non-JSON-based systems.</dd>
+<dd> <code>--raw-output</code> / <code>-r</code>:</dd>
+<dd> With this option, if the filter&#8217;s result is a string then it will be written directly to standard output rather than being formatted as a JSON string with quotes. This can be useful for making jq filters talk to non-JSON-based systems.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;join-output</code> / <code>-j</code>:</dd>
-<dt>
-</dt><dd> Like <code>-r</code> but jq won&#8217;t print a newline after each output.</dd>
+<dd> <code>--join-output</code> / <code>-j</code>:</dd>
+<dd> Like <code>-r</code> but jq won&#8217;t print a newline after each output.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>-f filename</code> / <code>&#8211;from-file filename</code>:</dd>
-<dt>
-</dt><dd> Read filter from the file rather than from a command line, like awk&#8217;s -f option. You can also use &#8216;#&#8217; to make comments.</dd>
+<dd> <code>-f filename</code> / <code>--from-file filename</code>:</dd>
+<dd> Read filter from the file rather than from a command line, like awk&#8217;s -f option. You can also use &#8216;#&#8217; to make comments.</dd>
 <dt>&#x25cb;</dt>
 <dd> <code>-Ldirectory</code> / <code>-L directory</code>:</dd>
-<dt>
-</dt><dd> Prepend <code>directory</code> to the search list for modules. If this option is used then no builtin search list is used. See the section on modules below.</dd>
+<dd> Prepend <code>directory</code> to the search list for modules. If this option is used then no builtin search list is used. See the section on modules below.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>-e</code> / <code>&#8211;exit-status</code>:</dd>
-<dt>
-</dt><dd> Sets the exit status of jq to 0 if the last output values was neither <code>false</code> nor <code>null</code>, 1 if the last output value was either <code>false</code> or <code>null</code>, or 4 if no valid result was ever produced. Normally jq exits with 2 if there was any usage problem or system error, 3 if there was a jq program compile error, or 0 if the jq program ran.</dd>
-<dt>
-</dt><dd> Another way to set the exit status is with the <code>halt_error</code> builtin function.</dd>
+<dd> <code>-e</code> / <code>--exit-status</code>:</dd>
+<dd> Sets the exit status of jq to 0 if the last output values was neither <code>false</code> nor <code>null</code>, 1 if the last output value was either <code>false</code> or <code>null</code>, or 4 if no valid result was ever produced. Normally jq exits with 2 if there was any usage problem or system error, 3 if there was a jq program compile error, or 0 if the jq program ran.</dd>
+<dd> Another way to set the exit status is with the <code>halt_error</code> builtin function.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;arg name value</code>:</dd>
-<dt>
-</dt><dd> This option passes a value to the jq program as a predefined variable. If you run jq with <code>&#8211;arg foo bar</code>, then <code>$foo</code> is available in the program and has the value <code>&quot;bar&quot;</code>. Note that <code>value</code> will be treated as a string, so <code>&#8211;arg foo 123</code> will bind <code>$foo</code> to <code>&quot;123&quot;</code>.</dd>
-<dt>
-</dt><dd> Named arguments are also available to the jq program as <code>$ARGS.named</code>.</dd>
+<dd> <code>--arg name value</code>:</dd>
+<dd> This option passes a value to the jq program as a predefined variable. If you run jq with <code>--arg foo bar</code>, then <code>$foo</code> is available in the program and has the value <code>&quot;bar&quot;</code>. Note that <code>value</code> will be treated as a string, so <code>--arg foo 123</code> will bind <code>$foo</code> to <code>&quot;123&quot;</code>.</dd>
+<dd> Named arguments are also available to the jq program as <code>$ARGS.named</code>.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;argjson name JSON-text</code>:</dd>
-<dt>
-</dt><dd> This option passes a JSON-encoded value to the jq program as a predefined variable. If you run jq with <code>&#8211;argjson foo 123</code>, then <code>$foo</code> is available in the program and has the value <code>123</code>.</dd>
+<dd> <code>--argjson name JSON-text</code>:</dd>
+<dd> This option passes a JSON-encoded value to the jq program as a predefined variable. If you run jq with <code>--argjson foo 123</code>, then <code>$foo</code> is available in the program and has the value <code>123</code>.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;slurpfile variable-name filename</code>:</dd>
-<dt>
-</dt><dd> This option reads all the JSON texts in the named file and binds an array of the parsed JSON values to the given global variable. If you run jq with <code>&#8211;slurpfile foo bar</code>, then <code>$foo</code> is available in the program and has an array whose elements correspond to the texts in the file named <code>bar</code>.</dd>
+<dd> <code>--slurpfile variable-name filename</code>:</dd>
+<dd> This option reads all the JSON texts in the named file and binds an array of the parsed JSON values to the given global variable. If you run jq with <code>--slurpfile foo bar</code>, then <code>$foo</code> is available in the program and has an array whose elements correspond to the texts in the file named <code>bar</code>.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;rawfile variable-name filename</code>:</dd>
-<dt>
-</dt><dd> This option reads in the named file and binds its contents to the given global variable. If you run jq with <code>&#8211;rawfile foo bar</code>, then <code>$foo</code> is available in the program and has a string whose contents are to the texs in the file named <code>bar</code>.</dd>
+<dd> <code>--rawfile variable-name filename</code>:</dd>
+<dd> This option reads in the named file and binds its contents to the given global variable. If you run jq with <code>--rawfile foo bar</code>, then <code>$foo</code> is available in the program and has a string whose contents are to the texs in the file named <code>bar</code>.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;argfile variable-name filename</code>:</dd>
-<dt>
-</dt><dd> Do not use. Use <code>&#8211;slurpfile</code> instead.</dd>
-<dt>
-</dt><dd> (This option is like <code>&#8211;slurpfile</code>, but when the file has just one text, then that is used, else an array of texts is used as in <code>&#8211;slurpfile</code>.)</dd>
+<dd> <code>--argfile variable-name filename</code>:</dd>
+<dd> Do not use. Use <code>--slurpfile</code> instead.</dd>
+<dd> (This option is like <code>--slurpfile</code>, but when the file has just one text, then that is used, else an array of texts is used as in <code>--slurpfile</code>.)</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;args</code>:</dd>
-<dt>
-</dt><dd> Remaining arguments are positional string arguments. These are available to the jq program as <code>$ARGS.positional[]</code>.</dd>
+<dd> <code>--args</code>:</dd>
+<dd> Remaining arguments are positional string arguments. These are available to the jq program as <code>$ARGS.positional[]</code>.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;jsonargs</code>:</dd>
-<dt>
-</dt><dd> Remaining arguments are positional JSON text arguments. These are available to the jq program as <code>$ARGS.positional[]</code>.</dd>
+<dd> <code>--jsonargs</code>:</dd>
+<dd> Remaining arguments are positional JSON text arguments. These are available to the jq program as <code>$ARGS.positional[]</code>.</dd>
 <dt>&#x25cb;</dt>
-<dd> <code>&#8211;run-tests [filename]</code>:</dd>
-<dt>
-</dt><dd> Runs the tests in the given file or standard input. This must be the last option given and does not honor all preceding options. The input consists of comment lines, empty lines, and program lines followed by one input line, as many lines of output as are expected (one per output), and a terminating empty line. Compilation failure tests start with a line containing only &quot;%%FAIL&quot;, then a line containing the program to compile, then a line containing an error message to compare to the actual.</dd>
-<dt>
-</dt><dd> Be warned that this option can change backwards-incompatibly.</dd>
+<dd> <code>--run-tests [filename]</code>:</dd>
+<dd> Runs the tests in the given file or standard input. This must be the last option given and does not honor all preceding options. The input consists of comment lines, empty lines, and program lines followed by one input line, as many lines of output as are expected (one per output), and a terminating empty line. Compilation failure tests start with a line containing only &quot;%%FAIL&quot;, then a line containing the program to compile, then a line containing an error message to compare to the actual.</dd>
+<dd> Be warned that this option can change backwards-incompatibly.</dd>
 </dl>
 <h2>BASIC FILTERS</h2>
 <h3>Identity: .</h3>
 <p> The absolute simplest filter is <code>.</code> . This is a filter that takes its input and produces it unchanged as output. That is, this is the identity operator. </p>
 <p> Since jq by default pretty-prints all output, this trivial program can be a useful way of formatting JSON output from, say, <code>curl</code>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 jq '.'
    &quot;Hello, world!&quot;
@@ -161,8 +128,7 @@ jq '.'
 <p> If the key contains special characters, you need to surround it with double quotes like this: <code>.&quot;foo$&quot;</code>, or else <code>.[&quot;foo$&quot;]</code>. </p>
 <p> For example <code>.[&quot;foo::bar&quot;]</code> and <code>.[&quot;foo.bar&quot;]</code> work while <code>.foo::bar</code> does not, and <code>.foo.bar</code> means <code>.[&quot;foo&quot;].[&quot;bar&quot;]</code>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 jq '.foo' {"foo" : 42, "bar" : "less interesting data"} = &gt; 42 jq '.foo' {"notfoo" : true, "alsonotfoo" : false} = &gt; null
                                                                                                                          jq '.["foo"]' {"foo" : 42} = &gt; 42
@@ -171,8 +137,7 @@ jq '.foo' {"foo" : 42, "bar" : "less interesting data"} = &gt; 42 jq '.foo' {"no
 <h3>Optional Object Identifier-Index: .foo?</h3>
 <p> Just like <code>.foo</code>, but does not output even an error when <code>.</code> is not an array or an object.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;.foo?&#8217; {&#8220;foo&#8221; : 42, &#8220;bar&#8221; : &#8220;less interesting data&#8221;} = &gt; 42 jq &#8216;.foo?&#8217; {&#8220;notfoo&#8221; : true, &#8220;alsonotfoo&#8221; : false} = &gt; null<br/>
                                                                                                                            jq &#8216;.[&#8220;foo&#8221;]?&#8217; {&#8220;foo&#8221; : 42} = &gt; 42 jq &#8216;[.foo?]&#8217;<br/>
                                                                                                                                                                [1, 2] = &gt; []</dd>
@@ -183,8 +148,7 @@ jq &#8216;.foo?&#8217; {&#8220;foo&#8221; : 42, &#8220;bar&#8221; : &#8220;less 
 <p> When the index value is an integer, <code>.[&lt;value&gt;]</code> can index arrays. Arrays are zero-based, so <code>.[2]</code> returns the third element. </p>
 <p> Negative indices are allowed, with -1 referring to the last element, -2 referring to the next to last element, and so on.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;.[0]&#8217;<br/>
     [{&#8220;name&#8221; : &#8220;JSON&#8221;, &#8220;good&#8221; : true}, {&#8220;name&#8221; : &#8220;XML&#8221;, &#8220;good&#8221; : false}] = &gt; {&#8220;name&#8221; : &#8220;JSON&#8221;, &#8220;good&#8221; : true} jq &#8216;.[2]&#8217;<br/>
                                                                                  [{&#8220;name&#8221; : &#8220;JSON&#8221;, &#8220;good&#8221; : true}, {&#8220;name&#8221; : &#8220;XML&#8221;, &#8220;good&#8221; : false}] = &gt; null<br/>
@@ -194,8 +158,7 @@ jq &#8216;.[0]&#8217;<br/>
 <h3>Array/String Slice: .[10:15]</h3>
 <p> The <code>.[10:15]</code> syntax can be used to return a subarray of an array or substring of a string. The array returned by <code>.[10:15]</code> will be of length 5, containing the elements from index 10 (inclusive) to index 15 (exclusive). Either index may be negative (in which case it counts backwards from the end of the array), or omitted (in which case it refers to the start or end of the array).</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;.[2:4]&#8217;<br/>
     [&#8220;a&#8221;, &#8220;b&#8221;, &#8220;c&#8221;, &#8220;d&#8221;, &#8220;e&#8221;] = &gt; [ &#8220;c&#8221;, &#8220;d&#8221; ] jq &#8216;.[2:4]&#8217; &#8220;abcdefghi&#8221; = &gt; &#8220;cd&#8221; jq &#8216;.[:3]&#8217;<br/>
                                                                                [&#8220;a&#8221;, &#8220;b&#8221;, &#8220;c&#8221;, &#8220;d&#8221;, &#8220;e&#8221;] = &gt; [ &#8220;a&#8221;, &#8220;b&#8221;, &#8220;c&#8221; ] jq &#8216;.[-2:]&#8217;<br/>
@@ -205,8 +168,7 @@ jq &#8216;.[2:4]&#8217;<br/>
 <p> If you use the <code>.[index]</code> syntax, but omit the index entirely, it will return <i>all</i> of the elements of an array. Running <code>.[]</code> with the input <code>[1,2,3]</code> will produce the numbers as three separate results, rather than as a single array. </p>
 <p> You can also use this on an object, and it will return all the values of the object.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;.[]&#8217;<br/>
     [{&#8220;name&#8221; : &#8220;JSON&#8221;, &#8220;good&#8221; : true}, {&#8220;name&#8221; : &#8220;XML&#8221;, &#8220;good&#8221; : false}] = &gt; {&#8220;name&#8221; : &#8220;JSON&#8221;, &#8220;good&#8221; : true},<br/>
                                                                  {&#8220;name&#8221; : &#8220;XML&#8221;, &#8220;good&#8221; : false} jq &#8216;.[]&#8217;<br/>
@@ -219,8 +181,7 @@ jq &#8216;.[]&#8217;<br/>
 <h3>Comma: ,</h3>
 <p> If two filters are separated by a comma, then the same input will be fed into both and the two filters&#8217; output value streams will be concatenated in order: first, all of the outputs produced by the left expression, and then all of the outputs produced by the right. For instance, filter <code>.foo, .bar</code>, produces both the &quot;foo&quot; fields and &quot;bar&quot; fields as separate outputs.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;.foo, .bar&#8217; {&#8220;foo&#8221; : 42, &#8220;bar&#8221; : &#8220;something else&#8221;, &#8220;baz&#8221; : true} = &gt; 42, &#8220;something else&#8221; jq &#8216;.user, .projects[]&#8217; {&#8220;user&#8221; : &#8220;stedolan&#8221;, &#8220;projects&#8221; : [ &#8220;jq&#8221;, &#8220;wikiflow&#8221; ]} = &gt; &#8220;stedolan&#8221;, &#8220;jq&#8221;, &#8220;wikiflow&#8221; jq &#8216;.[4,2]'[&#8220;a&#8221;, &#8220;b&#8221;, &#8220;c&#8221;, &#8220;d&#8221;, &#8220;e&#8221;] = &gt; &#8220;e&#8221;, &#8220;c&#8221;</dd>
 </dl>
 <h3>Pipe: |</h3>
@@ -229,8 +190,7 @@ jq &#8216;.foo, .bar&#8217; {&#8220;foo&#8221; : 42, &#8220;bar&#8221; : &#8220;
 <p> Note that <code>.a.b.c</code> is the same as <code>.a | .b | .c</code>. </p>
 <p> Note too that <code>.</code> is the input value at the particular stage in a &quot;pipeline&quot;, specifically: where the <code>.</code> expression appears. Thus <code>.a | . | .b</code> is the same as <code>.a.b</code>, as the <code>.</code> in the middle refers to whatever value <code>.a</code> produced.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;.[] | .name&#8217;<br/>
     [{&#8220;name&#8221; : &#8220;JSON&#8221;, &#8220;good&#8221; : true}, {&#8220;name&#8221; : &#8220;XML&#8221;, &#8220;good&#8221; : false}] = &gt; &#8220;JSON&#8221;,<br/>
                                                                  &#8220;XML&#8221;</dd>
@@ -238,8 +198,7 @@ jq &#8216;.[] | .name&#8217;<br/>
 <h3>Parenthesis</h3>
 <p> Parenthesis work as a grouping operator just as in any typical programming language.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 jq '(. + 2) * 5'
    1
@@ -254,8 +213,7 @@ jq '(. + 2) * 5'
 <p> Once you understand the &quot;,&quot; operator, you can look at jq&#8217;s array syntax in a different light: the expression <code>[1,2,3]</code> is not using a built-in syntax for comma-separated arrays, but is instead applying the <code>[]</code> operator (collect results) to the expression 1,2,3 (which produces three different results). </p>
 <p> If you have a filter <code>X</code> that produces four results, then the expression <code>[X]</code> will produce a single result, an array of four elements.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;[.user, .projects[]]&#8217; {&#8220;user&#8221; : &#8220;stedolan&#8221;, &#8220;projects&#8221; : [ &#8220;jq&#8221;, &#8220;wikiflow&#8221; ]} = &gt; [ &#8220;stedolan&#8221;, &#8220;jq&#8221;, &#8220;wikiflow&#8221; ] jq &#8216;[ .[] | . * 2]&#8217;<br/>
                                                                                            [1, 2, 3] = &gt; [ 2, 4, 6 ]</dd>
 </dl>
@@ -264,16 +222,14 @@ jq &#8216;[.user, .projects[]]&#8217; {&#8220;user&#8221; : &#8220;stedolan&#822
 <p> If the keys are &quot;identifier-like&quot;, then the quotes can be left off, as in <code>{a:42, b:17}</code>. Keys generated by expressions need to be parenthesized, e.g., <code>{(&quot;a&quot;+&quot;b&quot;):59}</code>. </p>
 <p> The value can be any expression (although you may need to wrap it in parentheses if it&#8217;s a complicated one), which gets applied to the {} expression&#8217;s input (remember, all filters have an input and an output).</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 {foo: .bar}
 </pre>
 </dd></dl>
 <p> will produce the JSON object <code>{&quot;foo&quot;: 42}</code> if given the JSON object <code>{&quot;bar&quot;:42, &quot;baz&quot;:43}</code> as its input. You can use this to select particular fields of an object: if the input is an object with &quot;user&quot;, &quot;title&quot;, &quot;id&quot;, and &quot;content&quot; fields and you just want &quot;user&quot; and &quot;title&quot;, you can write</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 {user: .user, title: .title}
 </pre>
@@ -281,40 +237,35 @@ jq &#8216;[.user, .projects[]]&#8217; {&#8220;user&#8221; : &#8220;stedolan&#822
 <p> Because that is so common, there&#8217;s a shortcut syntax for it: <code>{user, title}</code>. </p>
 <p> If one of the expressions produces multiple results, multiple dictionaries will be produced. If the input&#8217;s</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 {<br/>
     &#8220;user&#8221; : &#8220;stedolan&#8221;, &#8220;titles&#8221; : [ &#8220;JQ Primer&#8221;, &#8220;More JQ&#8221; ]<br/>
 }</dd>
 </dl>
 <p> then the expression</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 {<br/>
     user, title :.titles[]<br/>
 }</dd>
 </dl>
 <p> will produce two outputs:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 {&#8220;user&#8221; : &#8220;stedolan&#8221;, &#8220;title&#8221; : &#8220;JQ Primer&#8221;} {<br/>
     &#8220;user&#8221; : &#8220;stedolan&#8221;, &#8220;title&#8221; : &#8220;More JQ&#8221;<br/>
 }</dd>
 </dl>
 <p> Putting parentheses around the key means it will be evaluated as an expression. With the same input as above,</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 {(.user): .titles}
 </pre>
 </dd></dl>
 <p> produces</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 {&#8220;stedolan&#8221; : [ &#8220;JQ Primer&#8221;, &#8220;More JQ&#8221; ]} jq &#8216;{user, title: .titles[]}&#8217; {&#8220;user&#8221; : &#8220;stedolan&#8221;, &#8220;titles&#8221; : [ &#8220;JQ Primer&#8221;, &#8220;More JQ&#8221; ]} = &gt; {&#8220;user&#8221; : &#8220;stedolan&#8221;, &#8220;title&#8221; : &#8220;JQ Primer&#8221;}, {&#8220;user&#8221; : &#8220;stedolan&#8221;, &#8220;title&#8221; : &#8220;More JQ&#8221;} jq &#8216;{(.user): .titles}&#8217; {&#8220;user&#8221; : &#8220;stedolan&#8221;, &#8220;titles&#8221; : [ &#8220;JQ Primer&#8221;, &#8220;More JQ&#8221; ]} = &gt;<br/>
 {<br/>
     &#8220;stedolan&#8221; : [ &#8220;JQ Primer&#8221;, &#8220;More JQ&#8221; ]<br/>
@@ -324,8 +275,7 @@ jq &#8216;[.user, .projects[]]&#8217; {&#8220;user&#8221; : &#8220;stedolan&#822
 <p> Recursively descends <code>.</code>, producing every value. This is the same as the zero-argument <code>recurse</code> builtin (see below). This is intended to resemble the XPath <code>//</code> operator. Note that <code>..a</code> does not work; use <code>..|.a</code> instead. In the example below we use <code>..|.a?</code> to find all the values of object keys &quot;a&quot; in any object found &quot;below&quot; <code>.</code>. </p>
 <p> This is particularly useful in conjunction with <code>path(EXP)</code> (also see below) and the <code>?</code> operator.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;..|.a?&#8217;<br/>
     [[ {&#8220;a&#8221; : 1} ]] = &gt; 1</dd>
 </dl>
@@ -345,18 +295,16 @@ jq &#8216;..|.a?&#8217;<br/>
 </dl>
 <p> <code>null</code> can be added to any value, and returns the other value unchanged.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;.a + 1&#8217; {&#8220;a&#8221; : 7} = &gt; 8 jq &#8216;.a + .b&#8217; {&#8220;a&#8221; : [ 1, 2 ], &#8220;b&#8221; : [ 3, 4 ]} = &gt; [ 1, 2, 3, 4 ] jq &#8216;.a + null&#8217; {&#8220;a&#8221; : 1} = &gt; 1 jq &#8216;.a + 1&#8217; {} = &gt; 1 jq &#8216;{a: 1} + {b: 2} + {c: 3} + {a: 42}&#8217; null = &gt;<br/>
 {<br/>
     &#8220;a&#8221; : 42, &#8220;b&#8221; : 2, &#8220;c&#8221; : 3<br/>
 }</dd>
 </dl>
 <h3>Subtraction: &#8211;</h3>
-<p> As well as normal arithmetic subtraction on numbers, the <code>&#8211;</code> operator can be used on arrays to remove all occurrences of the second array&#8217;s elements from the first array.</p>
+<p> As well as normal arithmetic subtraction on numbers, the <code>--</code> operator can be used on arrays to remove all occurrences of the second array&#8217;s elements from the first array.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;4 &#8211; .a&#8217; {&#8220;a&#8221; : 3} = &gt; 1 jq &#8216;. &#8211; [&#8220;xml&#8221;, &#8220;yaml&#8221;]&#8217;<br/>
                               [&#8220;xml&#8221;, &#8220;yaml&#8221;, &#8220;json&#8221;] = &gt; [&#8220;json&#8221;]</dd>
 </dl>
@@ -366,8 +314,7 @@ jq &#8216;4 &#8211; .a&#8217; {&#8220;a&#8221; : 3} = &gt; 1 jq &#8216;. &#8211;
 <p> Dividing a string by another splits the first using the second as separators. </p>
 <p> Multiplying two objects will merge them recursively: this works like addition but if both objects contain a value for the same key, and the values are objects, the two are merged with the same strategy.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8217;10 / . * 3&#8242; 5 = &gt; 6 jq &#8216;. / &#8220;, &#8220;&#8216; &#8220;a, b,c,d, e&#8221; = &gt; [ &#8220;a&#8221;, &#8220;b,c,d&#8221;, &#8220;e&#8221; ] jq &#8216;{&#8220;k&#8221;: {&#8220;a&#8221;: 1, &#8220;b&#8221;: 2}} * {&#8220;k&#8221;: {&#8220;a&#8221;: 0,&#8221;c&#8221;: 3}}&#8217; null = &gt;<br/>
 {<br/>
     &#8220;k&#8221;:<br/>
@@ -390,14 +337,12 @@ jq &#8216;.[] | (1 / .)?&#8217;<br/>
 <dd> The length of an <code>object</code> is the number of key-value pairs.</dd>
 <dt>&#x25cb;</dt>
 <dd> The length of <code>null</code> is zero.</dd>
-<dt>
-</dt><dd> jq &#8216;.[] | length&#8217; [[1,2], &quot;string&quot;, {&quot;a&quot;:2}, null] =&gt; 2, 6, 1, 0</dd>
+<dd> jq &#8216;.[] | length&#8217; [[1,2], &quot;string&quot;, {&quot;a&quot;:2}, null] =&gt; 2, 6, 1, 0</dd>
 </dl>
 <h3>utf8bytelength</h3>
 <p> The builtin function <code>utf8bytelength</code> outputs the number of bytes used to encode a string in UTF-8.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 jq 'utf8bytelength'
    &quot;μ&quot;
@@ -410,8 +355,7 @@ jq 'utf8bytelength'
 <p> When <code>keys</code> is given an array, it returns the valid indices for that array: the integers from 0 to length-1. </p>
 <p> The <code>keys_unsorted</code> function is just like <code>keys</code>, but if the input is an object then the keys will not be sorted, instead the keys will roughly be in insertion order.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;keys&#8217; {&#8220;abc&#8221; : 1, &#8220;abcd&#8221; : 2, &#8220;Foo&#8221; : 3} = &gt; [ &#8220;Foo&#8221;, &#8220;abc&#8221;, &#8220;abcd&#8221; ] jq &#8216;keys&#8217;<br/>
                                                      [42, 3, 35] = &gt; [ 0, 1, 2 ]</dd>
 </dl>
@@ -419,8 +363,7 @@ jq &#8216;keys&#8217; {&#8220;abc&#8221; : 1, &#8220;abcd&#8221; : 2, &#8220;Foo
 <p> The builtin function <code>has</code> returns whether the input object has the given key, or the input array has an element at the given index. </p>
 <p> <code>has($key)</code> has the same effect as checking whether <code>$key</code> is a member of the array returned by <code>keys</code>, although <code>has</code> will be faster.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;map(has(&#8220;foo&#8221;))&#8217;<br/>
     [{&#8220;foo&#8221; : 42}, {}] = &gt; [ true, false ] jq &#8216;map(has(2))&#8217;<br/>
                                [[ 0, 1 ], [ &#8220;a&#8221;, &#8220;b&#8221;, &#8220;c&#8221; ]] = &gt; [ false, true ]</dd>
@@ -428,8 +371,7 @@ jq &#8216;map(has(&#8220;foo&#8221;))&#8217;<br/>
 <h3>in</h3>
 <p> The builtin function <code>in</code> returns whether or not the input key is in the given object, or the input index corresponds to an element in the given array. It is, essentially, an inversed version of <code>has</code>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;.[] | in({&#8220;foo&#8221;: 42})&#8217;<br/>
     [&#8220;foo&#8221;, &#8220;bar&#8221;] = &gt; true,<br/>
             false jq &#8216;map(in([0,1]))&#8217;<br/>
@@ -440,8 +382,7 @@ jq &#8216;.[] | in({&#8220;foo&#8221;: 42})&#8217;<br/>
 <p> Similarly, <code>map_values(x)</code> will run that filter for each element, but it will return an object when an object is passed. </p>
 <p> <code>map(x)</code> is equivalent to <code>[.[] | x]</code>. In fact, this is how it&#8217;s defined. Similarly, <code>map_values(x)</code> is defined as <code>.[] |= x</code>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;map(.+1)&#8217;<br/>
     [1, 2, 3] = &gt; [ 2, 3, 4 ] jq &#8216;map_values(.+1)&#8217; {&#8220;a&#8221; : 1, &#8220;b&#8221; : 2, &#8220;c&#8221; : 3} = &gt;<br/>
 {<br/>
@@ -455,31 +396,27 @@ jq &#8216;map(.+1)&#8217;<br/>
 <p> <code>path(pattern)</code> will produce array representations of the paths matching <code>pattern</code> if the paths exist in <code>.</code>. </p>
 <p> Note that the path expressions are not different from normal expressions. The expression <code>path(..|select(type==&quot;boolean&quot;))</code> outputs all the paths to boolean values in <code>.</code>, and only those paths.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;path(.a[0].b)&#8217; null = &gt; [ &#8220;a&#8221;, 0, &#8220;b&#8221; ] jq &#8216;[path(..)]&#8217; {&#8220;a&#8221; : [ {&#8220;b&#8221; : 1} ]} = &gt; [ [], [&#8220;a&#8221;], [ &#8220;a&#8221;, 0 ], [ &#8220;a&#8221;, 0, &#8220;b&#8221; ] ]</dd>
 </dl>
 <h3>del(path_expression)</h3>
 <p> The builtin function <code>del</code> removes a key and its corresponding value from an object.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;del(.foo)&#8217; {&#8220;foo&#8221; : 42, &#8220;bar&#8221; : 9001, &#8220;baz&#8221; : 42} = &gt; {&#8220;bar&#8221; : 9001, &#8220;baz&#8221; : 42} jq &#8216;del(.[1, 2])&#8217;<br/>
                                                               [&#8220;foo&#8221;, &#8220;bar&#8221;, &#8220;baz&#8221;] = &gt; [&#8220;foo&#8221;]</dd>
 </dl>
 <h3>getpath(PATHS)</h3>
 <p> The builtin function <code>getpath</code> outputs the values in <code>.</code> found at each path in <code>PATHS</code>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;getpath([&#8220;a&#8221;,&#8221;b&#8221;])&#8217; null = &gt; null<br/>
                                      jq &#8216;[getpath([&#8220;a&#8221;,&#8221;b&#8221;], [&#8220;a&#8221;,&#8221;c&#8221;])]&#8217; {&#8220;a&#8221; : {&#8220;b&#8221; : 0, &#8220;c&#8221; : 1}} = &gt; [ 0, 1 ]</dd>
 </dl>
 <h3>setpath(PATHS; VALUE)</h3>
 <p> The builtin function <code>setpath</code> sets the <code>PATHS</code> in <code>.</code> to <code>VALUE</code>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;setpath([&#8220;a&#8221;,&#8221;b&#8221;]; 1)&#8217; null = &gt;<br/>
 {<br/>
     &#8220;a&#8221;:<br/>
@@ -499,8 +436,7 @@ jq &#8216;setpath([0,&#8221;a&#8221;]; 1)&#8217; null = &gt; [ {&#8220;a&#8221; 
 <h3>delpaths(PATHS)</h3>
 <p> The builtin function <code>delpaths</code> sets the <code>PATHS</code> in <code>.</code>. <code>PATHS</code> must be an array of paths, where each path is an array of strings and numbers.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;delpaths([[&#8220;a&#8221;,&#8221;b&#8221;]])&#8217; {&#8220;a&#8221; : {&#8220;b&#8221; : 1}, &#8220;x&#8221; : {&#8220;y&#8221; : 2}} = &gt;<br/>
 {<br/>
     &#8220;a&#8221; : {}, &#8220;x&#8221;:<br/>
@@ -513,8 +449,7 @@ jq &#8216;delpaths([[&#8220;a&#8221;,&#8221;b&#8221;]])&#8217; {&#8220;a&#8221; 
 <p> These functions convert between an object and an array of key-value pairs. If <code>to_entries</code> is passed an object, then for each <code>k: v</code> entry in the input, the output array includes <code>{&quot;key&quot;: k, &quot;value&quot;: v}</code>. </p>
 <p> <code>from_entries</code> does the opposite conversion, and <code>with_entries(foo)</code> is a shorthand for <code>to_entries | map(foo) | from_entries</code>, useful for doing some operation to all keys and values of an object. <code>from_entries</code> accepts key, Key, name, Name, value and Value as keys.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;to_entries&#8217; {&#8220;a&#8221; : 1, &#8220;b&#8221; : 2} = &gt; [ {&#8220;key&#8221; : &#8220;a&#8221;, &#8220;value&#8221; : 1}, {&#8220;key&#8221; : &#8220;b&#8221;, &#8220;value&#8221; : 2} ] jq &#8216;from_entries&#8217;<br/>
                                            [{&#8220;key&#8221; : &#8220;a&#8221;, &#8220;value&#8221; : 1}, {&#8220;key&#8221; : &#8220;b&#8221;, &#8220;value&#8221; : 2}] = &gt; {&#8220;a&#8221; : 1, &#8220;b&#8221; : 2} jq &#8216;with_entries(.key |= &#8220;KEY_&#8221; + .)&#8217; {&#8220;a&#8221; : 1, &#8220;b&#8221; : 2} = &gt;<br/>
 {<br/>
@@ -525,8 +460,7 @@ jq &#8216;to_entries&#8217; {&#8220;a&#8221; : 1, &#8220;b&#8221; : 2} = &gt; [ 
 <p> The function <code>select(foo)</code> produces its input unchanged if <code>foo</code> returns true for that input, and produces no output otherwise. </p>
 <p> It&#8217;s useful for filtering lists: <code>[1,2,3] | map(select(. &gt;= 2))</code> will give you <code>[2,3]</code>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;map(select(. &gt;= 2))&#8217;<br/>
     [1, 5, 3, 0, 7] = &gt; [ 5, 3, 7 ] jq &#8216;.[] | select(.id == &#8220;second&#8221;)&#8217;<br/>
                             [{&#8220;id&#8221; : &#8220;first&#8221;, &#8220;val&#8221; : 1}, {&#8220;id&#8221; : &#8220;second&#8221;, &#8220;val&#8221; : 2}] = &gt;<br/>
@@ -537,8 +471,7 @@ jq &#8216;map(select(. &gt;= 2))&#8217;<br/>
 <h3>arrays, objects, iterables, booleans, numbers, normals, finites, strings, nulls, values, scalars</h3>
 <p> These built-ins select only inputs that are arrays, objects, iterables (arrays or objects), booleans, numbers, normal numbers, finite numbers, strings, null, non-null values, and non-iterables, respectively.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;.[]|numbers&#8217;<br/>
     [[], {}, 1, &#8220;foo&#8221;, null, true, false] = &gt; 1</dd>
 </dl>
@@ -546,8 +479,7 @@ jq &#8216;.[]|numbers&#8217;<br/>
 <p> <code>empty</code> returns no results. None at all. Not even <code>null</code>. </p>
 <p> It&#8217;s useful on occasion. You&#8217;ll know if you need it :)</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;1, empty, 2&#8217; null = &gt; 1, 2 jq &#8216;[1,2,empty,3]&#8217; null = &gt; [ 1, 2, 3 ]</dd>
 </dl>
 <h3>error(message)</h3>
@@ -562,8 +494,7 @@ jq &#8216;1, empty, 2&#8217; null = &gt; 1, 2 jq &#8216;[1,2,empty,3]&#8217; nul
 <h3>$__loc__</h3>
 <p> Produces an object with a &quot;file&quot; key and a &quot;line&quot; key, with the filename and line number where <code>$__loc__</code> occurs, as values.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 jq 'try error(&quot;\($__loc__)&quot;) catch .'
    null
@@ -575,8 +506,7 @@ jq 'try error(&quot;\($__loc__)&quot;) catch .'
 <p> <code>paths(f)</code> outputs the paths to any values for which <code>f</code> is true. That is, <code>paths(numbers)</code> outputs the paths to all numeric values. </p>
 <p> <code>leaf_paths</code> is an alias of <code>paths(scalars)</code>; <code>leaf_paths</code> is <i>deprecated</i> and will be removed in the next major release.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;[paths]&#8217;<br/>
     [1, [ [], {&#8220;a&#8221; : 2} ]] = &gt; [ [0], [1], [ 1, 0 ], [ 1, 1 ], [ 1, 1, &#8220;a&#8221; ] ] jq &#8216;[paths(scalars)]&#8217;<br/>
                                    [1, [ [], {&#8220;a&#8221; : 2} ]] = &gt; [ [0], [ 1, 1, &#8220;a&#8221; ] ]</dd>
@@ -585,8 +515,7 @@ jq &#8216;[paths]&#8217;<br/>
 <p> The filter <code>add</code> takes as input an array, and produces as output the elements of the array added together. This might mean summed, concatenated or merged depending on the types of the elements of the input array &#8211; the rules are the same as those for the <code>+</code> operator (described above). </p>
 <p> If the input is an empty array, <code>add</code> returns <code>null</code>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;add&#8217;<br/>
     [&#8220;a&#8221;, &#8220;b&#8221;, &#8220;c&#8221;] = &gt; &#8220;abc&#8221; jq &#8216;add&#8217;<br/>
                             [1, 2, 3] = &gt; 6 jq &#8216;add&#8217;<br/>
@@ -598,8 +527,7 @@ jq &#8216;add&#8217;<br/>
 <p> The <code>any(condition)</code> form applies the given condition to the elements of the input array. </p>
 <p> The <code>any(generator; condition)</code> form applies the given condition to all the outputs of the given generator.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;any&#8217;<br/>
     [true, false] = &gt; true jq &#8216;any&#8217;<br/>
                           [false, false] = &gt; false jq &#8216;any&#8217;<br/>
@@ -611,8 +539,7 @@ jq &#8216;any&#8217;<br/>
 <p> The <code>all(generator; condition)</code> form applies the given condition to all the outputs of the given generator. </p>
 <p> If the input is an empty array, <code>all</code> returns <code>true</code>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;all&#8217;<br/>
     [true, false] = &gt; false jq &#8216;all&#8217;<br/>
                           [true, true] = &gt; true jq &#8216;all&#8217;<br/>
@@ -622,8 +549,7 @@ jq &#8216;all&#8217;<br/>
 <p> The filter <code>flatten</code> takes as input an array of nested arrays, and produces a flat array in which all arrays inside the original array have been recursively replaced by their values. You can pass an argument to it to specify how many levels of nesting to flatten. </p>
 <p> <code>flatten(2)</code> is like <code>flatten</code>, but going only up to two levels deep.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;flatten&#8217;<br/>
     [1, [2], [[3]]] = &gt; [ 1, 2, 3 ] jq &#8216;flatten(1)&#8217;<br/>
                             [1, [2], [[3]]] = &gt; [ 1, 2, [3] ] jq &#8216;flatten&#8217;<br/>
@@ -636,15 +562,13 @@ jq &#8216;flatten&#8217;<br/>
 <p> The two argument form generates numbers from <code>from</code> to <code>upto</code> with an increment of 1. </p>
 <p> The three argument form generates numbers <code>from</code> to <code>upto</code> with an increment of <code>by</code>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;range(2;4)&#8217; null = &gt; 2, 3 jq &#8216;[range(2;4)]&#8217; null = &gt; [ 2, 3 ] jq &#8216;[range(4)]&#8217; null = &gt; [ 0, 1, 2, 3 ] jq &#8216;[range(0;10;3)]&#8217; null = &gt; [ 0, 3, 6, 9 ] jq &#8216;[range(0;10;-1)]&#8217; null = &gt; [] jq &#8216;[range(0;-5;-1)]&#8217; null = &gt; [ 0, -1, -2, -3, -4 ]</dd>
 </dl>
 <h3>floor</h3>
 <p> The <code>floor</code> function returns the floor of its numeric input.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 jq 'floor'
    3.14159
@@ -654,8 +578,7 @@ jq 'floor'
 <h3>sqrt</h3>
 <p> The <code>sqrt</code> function returns the square root of its numeric input.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 jq 'sqrt'
    9
@@ -665,8 +588,7 @@ jq 'sqrt'
 <h3>tonumber</h3>
 <p> The <code>tonumber</code> function parses its input as a number. It will convert correctly-formatted strings to their numeric equivalent, leave numbers alone, and give an error on all other input.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;.[] | tonumber&#8217;<br/>
     [1, &#8220;1&#8221;] = &gt; 1,<br/>
         1</dd>
@@ -674,8 +596,7 @@ jq &#8216;.[] | tonumber&#8217;<br/>
 <h3>tostring</h3>
 <p> The <code>tostring</code> function prints its input as a string. Strings are left unchanged, and all other values are JSON-encoded.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;.[] | tostring&#8217;<br/>
     [1, &#8220;1&#8221;, [1]] = &gt; &#8220;1&#8221;,<br/>
              &#8220;1&#8221;, &#8220;[1]&#8221;</dd>
@@ -683,8 +604,7 @@ jq &#8216;.[] | tostring&#8217;<br/>
 <h3>type</h3>
 <p> The <code>type</code> function returns the type of its argument as a string, which is one of null, boolean, number, string, array or object.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;map(type)&#8217;<br/>
     [0, false, [], {}, null, &#8220;hello&#8221;] = &gt; [ &#8220;number&#8221;, &#8220;boolean&#8221;, &#8220;array&#8221;, &#8220;object&#8221;, &#8220;null&#8221;, &#8220;string&#8221; ]</dd>
 </dl>
@@ -693,8 +613,7 @@ jq &#8216;map(type)&#8217;<br/>
 <p> Note that division by zero raises an error. </p>
 <p> Currently most arithmetic operations operating on infinities, NaNs, and sub-normals do not raise errors.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;.[] | (infinite * .) &lt; 0&#8217;<br/>
     [-1, 1] = &gt; true,<br/>
          false jq &#8216;infinite, nan | type&#8217; null = &gt; &#8220;number&#8221;, &#8220;number&#8221;</dd>
@@ -721,8 +640,7 @@ jq &#8216;.[] | (infinite * .) &lt; 0&#8217;<br/>
 <p> <code>sort</code> may be used to sort by a particular field of an object, or by applying any jq filter. </p>
 <p> <code>sort_by(foo)</code> compares two elements by comparing the result of <code>foo</code> on each element.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;sort&#8217;<br/>
     [8, 3, null, 6] = &gt; [ null, 3, 6, 8 ] jq &#8216;sort_by(.foo)&#8217;<br/>
                             [{&#8220;foo&#8221; : 4, &#8220;bar&#8221; : 10}, {&#8220;foo&#8221; : 3, &#8220;bar&#8221; : 100}, {&#8220;foo&#8221; : 2, &#8220;bar&#8221; : 1}] = &gt; [ {&#8220;foo&#8221; : 2, &#8220;bar&#8221; : 1}, {&#8220;foo&#8221; : 3, &#8220;bar&#8221; : 100}, {&#8220;foo&#8221; : 4, &#8220;bar&#8221; : 10} ]</dd>
@@ -731,8 +649,7 @@ jq &#8216;sort&#8217;<br/>
 <p> <code>group_by(.foo)</code> takes as input an array, groups the elements having the same <code>.foo</code> field into separate arrays, and produces all of these arrays as elements of a larger array, sorted by the value of the <code>.foo</code> field. </p>
 <p> Any jq expression, not just a field access, may be used in place of <code>.foo</code>. The sorting order is the same as described in the <code>sort</code> function above.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;group_by(.foo)&#8217;<br/>
     [{&#8220;foo&#8221; : 1, &#8220;bar&#8221; : 10}, {&#8220;foo&#8221; : 3, &#8220;bar&#8221; : 100}, {&#8220;foo&#8221; : 1, &#8220;bar&#8221; : 1}] = &gt; [ [ {&#8220;foo&#8221; : 1, &#8220;bar&#8221; : 10}, {&#8220;foo&#8221; : 1, &#8220;bar&#8221; : 1} ], [ {&#8220;foo&#8221; : 3, &#8220;bar&#8221; : 100} ] ]</dd>
 </dl>
@@ -740,8 +657,7 @@ jq &#8216;group_by(.foo)&#8217;<br/>
 <p> Find the minimum or maximum element of the input array. </p>
 <p> The <code>min_by(path_exp)</code> and <code>max_by(path_exp)</code> functions allow you to specify a particular field or property to examine, e.g. <code>min_by(.foo)</code> finds the object with the smallest <code>foo</code> field.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;min&#8217;<br/>
     [5, 4, 2, 7] = &gt; 2 jq &#8216;max_by(.foo)&#8217;<br/>
                          [{&#8220;foo&#8221; : 1, &#8220;bar&#8221; : 14}, {&#8220;foo&#8221; : 2, &#8220;bar&#8221; : 3}] = &gt;<br/>
@@ -753,8 +669,7 @@ jq &#8216;min&#8217;<br/>
 <p> The <code>unique</code> function takes as input an array and produces an array of the same elements, in sorted order, with duplicates removed. </p>
 <p> The <code>unique_by(path_exp)</code> function will keep only one element for each value obtained by applying the argument. Think of it as making an array by taking one element out of every group produced by <code>group</code>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;unique&#8217;<br/>
     [1, 2, 5, 3, 5, 3, 1, 3] = &gt; [ 1, 2, 3, 5 ] jq &#8216;unique_by(.foo)&#8217;<br/>
                                      [{&#8220;foo&#8221; : 1, &#8220;bar&#8221; : 2}, {&#8220;foo&#8221; : 1, &#8220;bar&#8221; : 3}, {&#8220;foo&#8221; : 4, &#8220;bar&#8221; : 5}] = &gt; [ {&#8220;foo&#8221; : 1, &#8220;bar&#8221; : 2}, {&#8220;foo&#8221; : 4, &#8220;bar&#8221; : 5} ] jq &#8216;unique_by(length)&#8217;<br/>
@@ -763,16 +678,14 @@ jq &#8216;unique&#8217;<br/>
 <h3>reverse</h3>
 <p> This function reverses an array.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;reverse&#8217;<br/>
     [1, 2, 3, 4] = &gt; [ 4, 3, 2, 1 ]</dd>
 </dl>
 <h3>contains(element)</h3>
 <p> The filter <code>contains(b)</code> will produce true if b is completely contained within the input. A string B is contained in a string A if B is a substring of A. An array B is contained in an array A if all elements in B are contained in any element in A. An object B is contained in object A if all of the values in B are contained in the value in A with the same key. All other types are assumed to be contained in each other if they are equal.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;contains(&#8220;bar&#8221;)&#8217; &#8220;foobar&#8221; = &gt; true jq &#8216;contains([&#8220;baz&#8221;, &#8220;bar&#8221;])&#8217;<br/>
                                       [&#8220;foobar&#8221;, &#8220;foobaz&#8221;, &#8220;blarp&#8221;] = &gt; true jq &#8216;contains([&#8220;bazzzzz&#8221;, &#8220;bar&#8221;])&#8217;<br/>
                                                                             [&#8220;foobar&#8221;, &#8220;foobaz&#8221;, &#8220;blarp&#8221;] = &gt; false jq &#8216;contains({foo: 12, bar: [{barp: 12}]})&#8217; {&#8220;foo&#8221; : 12, &#8220;bar&#8221; : [ 1, 2, {&#8220;barp&#8221; : 12, &#8220;blip&#8221; : 13} ]} = &gt; true jq &#8216;contains({foo: 12, bar: [{barp: 15}]})&#8217; {&#8220;foo&#8221; : 12, &#8220;bar&#8221; : [ 1, 2, {&#8220;barp&#8221; : 12, &#8220;blip&#8221; : 13} ]} = &gt; false</dd>
@@ -780,8 +693,7 @@ jq &#8216;contains(&#8220;bar&#8221;)&#8217; &#8220;foobar&#8221; = &gt; true jq
 <h3>indices(s)</h3>
 <p> Outputs an array containing the indices in <code>.</code> where <code>s</code> occurs. The input may be an array, in which case if <code>s</code> is an array then the indices output will be those where all elements in <code>.</code> match those of <code>s</code>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;indices(&#8220;, &#8220;)&#8217; &#8220;a,b, cd, efg, hijk&#8221; = &gt; [ 3, 7, 12 ] jq &#8216;indices(1)&#8217;<br/>
                                                 [0, 1, 2, 1, 3, 1, 4] = &gt; [ 1, 3, 5 ] jq &#8216;indices([1,2])&#8217;<br/>
                                                                               [0, 1, 2, 3, 1, 4, 2, 5, 1, 2, 6, 7] = &gt; [ 1, 8 ]</dd>
@@ -789,8 +701,7 @@ jq &#8216;indices(&#8220;, &#8220;)&#8217; &#8220;a,b, cd, efg, hijk&#8221; = &g
 <h3>index(s), rindex(s)</h3>
 <p> Outputs the index of the first (<code>index</code>) or last (<code>rindex</code>) occurrence of <code>s</code> in the input.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 jq 'index(&quot;, &quot;)'
    &quot;a,b, cd, efg, hijk&quot;
@@ -803,8 +714,7 @@ jq 'rindex(&quot;, &quot;)'
 <h3>inside</h3>
 <p> The filter <code>inside(b)</code> will produce true if the input is completely contained within b. It is, essentially, an inversed version of <code>contains</code>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;inside(&#8220;foobar&#8221;)&#8217; &#8220;bar&#8221; = &gt; true jq &#8216;inside([&#8220;foobar&#8221;, &#8220;foobaz&#8221;, &#8220;blarp&#8221;])&#8217;<br/>
                                     [&#8220;baz&#8221;, &#8220;bar&#8221;] = &gt; true jq &#8216;inside([&#8220;foobar&#8221;, &#8220;foobaz&#8221;, &#8220;blarp&#8221;])&#8217;<br/>
                                                            [&#8220;bazzzzz&#8221;, &#8220;bar&#8221;] = &gt; false jq &#8216;inside({&#8220;foo&#8221;: 12, &#8220;bar&#8221;:[1,2,{&#8220;barp&#8221;:12, &#8220;blip&#8221;:13}]})&#8217; {&#8220;foo&#8221; : 12, &#8220;bar&#8221; : [ {&#8220;barp&#8221; : 12} ]} = &gt; true jq &#8216;inside({&#8220;foo&#8221;: 12, &#8220;bar&#8221;:[1,2,{&#8220;barp&#8221;:12, &#8220;blip&#8221;:13}]})&#8217; {&#8220;foo&#8221; : 12, &#8220;bar&#8221; : [ {&#8220;barp&#8221; : 15} ]} = &gt; false</dd>
@@ -812,24 +722,21 @@ jq &#8216;inside(&#8220;foobar&#8221;)&#8217; &#8220;bar&#8221; = &gt; true jq &
 <h3>startswith(str)</h3>
 <p> Outputs <code>true</code> if . starts with the given string argument.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;[.[]|startswith(&#8220;foo&#8221;)]&#8217;<br/>
     [&#8220;fo&#8221;, &#8220;foo&#8221;, &#8220;barfoo&#8221;, &#8220;foobar&#8221;, &#8220;barfoob&#8221;] = &gt; [ false, true, false, true, false ]</dd>
 </dl>
 <h3>endswith(str)</h3>
 <p> Outputs <code>true</code> if . ends with the given string argument.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;[.[]|endswith(&#8220;foo&#8221;)]&#8217;<br/>
     [&#8220;foobar&#8221;, &#8220;barfoo&#8221;] = &gt; [ false, true ]</dd>
 </dl>
 <h3>combinations, combinations(n)</h3>
 <p> Outputs all combinations of the elements of the arrays in the input array. If given an argument <code>n</code>, it outputs all combinations of <code>n</code> repetitions of the input array.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;combinations&#8217;<br/>
     [[ 1, 2 ], [ 3, 4 ]] = &gt; [ 1, 3 ],<br/>
                       [ 1, 4 ], [ 2, 3 ], [ 2, 4 ] jq &#8216;combinations(2)'[0, 1] = &gt; [ 0, 0 ], [ 0, 1 ], [ 1, 0 ], [ 1, 1 ]</dd>
@@ -837,24 +744,21 @@ jq &#8216;combinations&#8217;<br/>
 <h3>ltrimstr(str)</h3>
 <p> Outputs its input with the given prefix string removed, if it starts with it.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;[.[]|ltrimstr(&#8220;foo&#8221;)]&#8217;<br/>
     [&#8220;fo&#8221;, &#8220;foo&#8221;, &#8220;barfoo&#8221;, &#8220;foobar&#8221;, &#8220;afoo&#8221;] = &gt; [ &#8220;fo&#8221;, &#8220;&#8221;, &#8220;barfoo&#8221;, &#8220;bar&#8221;, &#8220;afoo&#8221; ]</dd>
 </dl>
 <h3>rtrimstr(str)</h3>
 <p> Outputs its input with the given suffix string removed, if it ends with it.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;[.[]|rtrimstr(&#8220;foo&#8221;)]&#8217;<br/>
     [&#8220;fo&#8221;, &#8220;foo&#8221;, &#8220;barfoo&#8221;, &#8220;foobar&#8221;, &#8220;foob&#8221;] = &gt; [ &#8220;fo&#8221;, &#8220;&#8221;, &#8220;bar&#8221;, &#8220;foobar&#8221;, &#8220;foob&#8221; ]</dd>
 </dl>
 <h3>explode</h3>
 <p> Converts an input string into an array of the string&#8217;s codepoint numbers.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 jq 'explode'
    &quot;foobar&quot;
@@ -864,8 +768,7 @@ jq 'explode'
 <h3>implode</h3>
 <p> The inverse of explode.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 jq 'implode'
    [65, 66, 67]
@@ -875,8 +778,7 @@ jq 'implode'
 <h3>split(str)</h3>
 <p> Splits an input string on the separator argument.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 jq 'split(&quot;, &quot;)'
    &quot;a, b,c,d, e, &quot;
@@ -887,8 +789,7 @@ jq 'split(&quot;, &quot;)'
 <p> Joins the array of elements given as input, using the argument as separator. It is the inverse of <code>split</code>: that is, running <code>split(&quot;foo&quot;) | join(&quot;foo&quot;)</code> over any input string returns said input string. </p>
 <p> Numbers and booleans in the input are converted to strings. Null values are treated as empty strings. Arrays and objects in the input are not supported.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;join(&#8220;, &#8220;)&#8217;<br/>
     [&#8220;a&#8221;, &#8220;b,c,d&#8221;, &#8220;e&#8221;] = &gt; &#8220;a, b,c,d, e&#8221; jq &#8216;join(&#8221; &#8220;)&#8217;<br/>
                                 [&#8220;a&#8221;, 1, 2.3, true, null, false] = &gt; &#8220;a 1 2.3 true  false&#8221;</dd>
@@ -899,23 +800,20 @@ jq &#8216;join(&#8220;, &#8220;)&#8217;<br/>
 <p> The <code>while(cond; update)</code> function allows you to repeatedly apply an update to <code>.</code> until <code>cond</code> is false. </p>
 <p> Note that <code>while(cond; update)</code> is internally defined as a recursive jq function. Recursive calls within <code>while</code> will not consume additional memory if <code>update</code> produces at most one output for each input. See advanced topics below.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;[while(.&lt;100; .*2)]&#8217; 1 = &gt; [ 1, 2, 4, 8, 16, 32, 64 ]</dd>
 </dl>
 <h3>until(cond; next)</h3>
 <p> The <code>until(cond; next)</code> function allows you to repeatedly apply the expression <code>next</code>, initially to <code>.</code> then to its own output, until <code>cond</code> is true. For example, this can be used to implement a factorial function (see below). </p>
 <p> Note that <code>until(cond; next)</code> is internally defined as a recursive jq function. Recursive calls within <code>until()</code> will not consume additional memory if <code>next</code> produces at most one output for each input. See advanced topics below.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;[.,1]|until(.[0] &lt; 1; [.[0] &#8211; 1, .[1] * .[0]])|.[1]&#8217; 4 = &gt; 24</dd>
 </dl>
 <h3>recurse(f), recurse, recurse(f; condition), recurse_down</h3>
 <p> The <code>recurse(f)</code> function allows you to search through a recursive structure, and extract interesting data from all levels. Suppose your input represents a filesystem:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 {<br/>
     &#8220;name&#8221; : &#8220;/&#8221;, &#8220;children&#8221; : [<br/>
         {&#8220;name&#8221; : &#8220;/bin&#8221;, &#8220;children&#8221; : [<br/>
@@ -932,8 +830,7 @@ jq &#8216;[.,1]|until(.[0] &lt; 1; [.[0] &#8211; 1, .[1] * .[0]])|.[1]&#8217; 4 
 </dl>
 <p> Now suppose you want to extract all of the filenames present. You need to retrieve <code>.name</code>, <code>.children[].name</code>, <code>.children[].children[].name</code>, and so on. You can do this with:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 recurse(.children[]) | .name
 </pre>
@@ -944,15 +841,13 @@ recurse(.children[]) | .name
 <p> For legacy reasons, <code>recurse_down</code> exists as an alias to calling <code>recurse</code> without arguments. This alias is considered <i>deprecated</i> and will be removed in the next major release. </p>
 <p> The recursive calls in <code>recurse</code> will not consume additional memory whenever <code>f</code> produces at most a single output for each input.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;recurse(.foo[])&#8217; {&#8220;foo&#8221; : [ {&#8220;foo&#8221; : []}, {&#8220;foo&#8221; : [ {&#8220;foo&#8221; : []} ]} ]} = &gt; {&#8220;foo&#8221; : [ {&#8220;foo&#8221; : []}, {&#8220;foo&#8221; : [ {&#8220;foo&#8221; : []} ]} ]}, {&#8220;foo&#8221; : []}, {&#8220;foo&#8221; : [ {&#8220;foo&#8221; : []} ]}, {&#8220;foo&#8221; : []} jq &#8216;recurse&#8217; {&#8220;a&#8221; : 0, &#8220;b&#8221; : [1]} = &gt; {&#8220;a&#8221; : 0, &#8220;b&#8221; : [1]}, 0, [1], 1 jq &#8216;recurse(. * .; . &lt; 20)&#8217; 2 = &gt; 2, 4, 16</dd>
 </dl>
 <h3>walk(f)</h3>
 <p> The <code>walk(f)</code> function applies f recursively to every component of the input entity. When an array is encountered, f is first applied to its elements and then to the array itself; when an object is encountered, f is first applied to all the values and then to the object. In practice, f will usually test the type of its input, as illustrated in the following examples. The first example highlights the usefulness of processing the elements of an array of arrays before processing the array itself. The second example shows how all the keys of all the objects within the input can be considered for alteration.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;walk(if type == &#8220;array&#8221; then sort else . end)&#8217;<br/>
     [[ 4, 1, 7 ], [ 8, 5, 2 ], [ 3, 6, 9 ]] = &gt; [ [ 1, 4, 7 ], [ 2, 5, 8 ], [ 3, 6, 9 ] ] jq &#8216;walk( if type == &#8220;object&#8221; then with_entries( .key |= sub( &#8220;^_+&#8221;; &#8220;&#8221;) ) else . end )&#8217;<br/>
                                                     [{&#8220;_a&#8221; : {&#8220;__b&#8221; : 2}}] = &gt; [ {&#8220;a&#8221; : {&#8220;b&#8221; : 2}} ]</dd>
@@ -962,8 +857,7 @@ jq &#8216;walk(if type == &#8220;array&#8221; then sort else . end)&#8217;<br/>
 <p> <code>env</code> outputs an object representing jq&#8217;s current environment. </p>
 <p> At the moment there is no builtin for setting environment variables.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 jq '$ENV.PAGER'
    null
@@ -976,16 +870,14 @@ jq 'env.PAGER'
 <h3>transpose</h3>
 <p> Transpose a possibly jagged matrix (an array of arrays). Rows are padded with nulls so the result is always rectangular.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;transpose&#8217;<br/>
     [[1], [ 2, 3 ]] = &gt; [ [ 1, 2 ], [ null, 3 ] ]</dd>
 </dl>
 <h3>bsearch(x)</h3>
 <p> bsearch(x) conducts a binary search for x in the input array. If the input is sorted and contains x, then bsearch(x) will return its index in the array; otherwise, if the array is sorted, it will return (-1 &#8211; ix) where ix is an insertion point such that the array would still be sorted after the insertion of x at ix. If the array is not sorted, bsearch(x) will return an integer that is probably of no interest.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;bsearch(0)&#8217;<br/>
     [0, 1] = &gt; 0 jq &#8216;bsearch(0)&#8217;<br/>
                    [1, 2, 3] = &gt; -1 jq &#8216;bsearch(4) as $ix | if $ix &lt; 0 then .[-(1+$ix)] = 4 else . end&#8217;<br/>
@@ -994,8 +886,7 @@ jq &#8216;bsearch(0)&#8217;<br/>
 <h3>String interpolation &#8211; \(foo)</h3>
 <p> Inside a string, you can put an expression inside parens after a backslash. Whatever the expression returns will be interpolated into the string.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 jq '&quot;The input was \(.), which is one less than \(.+1)&quot;'
    42
@@ -1005,8 +896,7 @@ jq '&quot;The input was \(.), which is one less than \(.+1)&quot;'
 <h3>Convert to/from JSON</h3>
 <p> The <code>tojson</code> and <code>fromjson</code> builtins dump values as JSON texts or parse JSON texts into values, respectively. The tojson builtin differs from tostring in that tostring returns strings unmodified, while tojson encodes strings as JSON strings.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;[.[]|tostring]&#8217;<br/>
     [1, &#8220;foo&#8221;, [&#8220;foo&#8221;]] = &gt; [ &#8220;1&#8221;, &#8220;foo&#8221;, &#8220;[\&#8221;foo\&#8221;]&#8221; ] jq &#8216;[.[]|tojson]&#8217;<br/>
                                 [1, &#8220;foo&#8221;, [&#8220;foo&#8221;]] = &gt; [ &#8220;1&#8221;, &#8220;\&#8221;foo\&#8221;&#8221;, &#8220;[\&#8221;foo\&#8221;]&#8221; ] jq &#8216;[.[]|tojson|fromjson]&#8217;<br/>
@@ -1016,44 +906,32 @@ jq &#8216;[.[]|tostring]&#8217;<br/>
 <p> The <code>@foo</code> syntax is used to format and escape strings, which is useful for building URLs, documents in a language like HTML or XML, and so forth. <code>@foo</code> can be used as a filter on its own, the possible escapings are:</p>
 <dl>
 <dt><code>@text</code>:</dt>
-<dd>
-</dd><dt><code>@json</code>:</dt>
-<dd>
-</dd><dt><code>@html</code>:</dt>
-<dd>
-</dd><dt><code>@uri</code>:</dt>
-<dd>
-</dd><dt><code>@csv</code>:</dt>
-<dd>
-</dd><dt><code>@tsv</code>:</dt>
-<dd>
-</dd><dt><code>@sh</code>:</dt>
-<dd>
-</dd><dt><code>@base64</code>:</dt>
-<dd>
-</dd><dt><code>@base64d</code>:</dt>
-<dd>
-</dd></dl>
+<dt><code>@json</code>:</dt>
+<dt><code>@html</code>:</dt>
+<dt><code>@uri</code>:</dt>
+<dt><code>@csv</code>:</dt>
+<dt><code>@tsv</code>:</dt>
+<dt><code>@sh</code>:</dt>
+<dt><code>@base64</code>:</dt>
+<dt><code>@base64d</code>:</dt>
+</dl>
 <p> This syntax can be combined with string interpolation in a useful way. You can follow a <code>@foo</code> token with a string literal. The contents of the string literal will <i>not</i> be escaped. However, all interpolations made inside that string literal will be escaped. For instance,</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 @uri &quot;<a rel="nofollow" href="https://www.google.com/search?q=\(.search)">https://www.google.com/search?q=\(.search)</a>&quot;
 </pre>
 </dd></dl>
 <p> will produce the following output for the input <code>{&quot;search&quot;:&quot;what is jq?&quot;}</code>:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 &quot;<a rel="nofollow" href="https://www.google.com/search?q=what%20is%20jq%3F">https://www.google.com/search?q=what%20is%20jq%3F</a>&quot;
 </pre>
 </dd></dl>
 <p> Note that the slashes, question mark, etc. in the URL are not escaped, as they were part of the string literal.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 jq '@html'
    &quot;This works if x &lt; y&quot;
@@ -1084,8 +962,7 @@ jq '@base64d'
 <p> The format strings for <code>strptime</code> and <code>strftime</code> are described in typical C library documentation. The format string for ISO 8601 datetime is <code>&quot;%Y-%m-%dT%H:%M:%SZ&quot;</code>. </p>
 <p> jq may not support some or all of this date functionality on some systems. In particular, the <code>%u</code> and <code>%j</code> specifiers for <code>strptime(fmt)</code> are not supported on macOS.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 jq 'fromdate'
    &quot;2015-03-05T23:51:47Z&quot;
@@ -1102,18 +979,12 @@ jq 'strptime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;)|mktime'
 <p> jq provides a few SQL-style operators.</p>
 <dl>
 <dt>INDEX(stream; index_expression):</dt>
-<dd>
-</dd><dt>JOIN($idx; stream; idx_expr; join_expr):</dt>
-<dd>
-</dd><dt>JOIN($idx; stream; idx_expr):</dt>
-<dd>
-</dd><dt>JOIN($idx; idx_expr):</dt>
-<dd>
-</dd><dt>IN(s):</dt>
-<dd>
-</dd><dt>IN(source; s):</dt>
-<dd>
-</dd></dl>
+<dt>JOIN($idx; stream; idx_expr; join_expr):</dt>
+<dt>JOIN($idx; stream; idx_expr):</dt>
+<dt>JOIN($idx; idx_expr):</dt>
+<dt>IN(s):</dt>
+<dt>IN(source; s):</dt>
+</dl>
 <h3>builtins</h3>
 <p> Returns a list of all builtin functions in the format <code>name/arity</code>. Since functions with the same name but different arities are considered separate functions, <code>all/0</code>, <code>all/1</code>, and <code>all/2</code> would all be present in the list.</p>
 <h2>CONDITIONALS AND COMPARISONS</h2>
@@ -1121,8 +992,7 @@ jq 'strptime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;)|mktime'
 <p> The expression &#8216;a == b&#8217; will produce &#8216;true&#8217; if the result of a and b are equal (that is, if they represent equivalent JSON documents) and &#8216;false&#8217; otherwise. In particular, strings are never considered equal to numbers. If you&#8217;re coming from Javascript, jq&#8217;s == is like Javascript&#8217;s === &#8211; considering values equal only when they have the same type as well as the same value. </p>
 <p> != is &quot;not equal&quot;, and &#8216;a != b&#8217; returns the opposite value of &#8216;a == b&#8217;</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;.[] == 1&#8217;<br/>
     [1, 1.0, &#8220;1&#8221;, &#8220;banana&#8221;] = &gt; true,<br/>
                   true, false, false</dd>
@@ -1133,16 +1003,14 @@ jq &#8216;.[] == 1&#8217;<br/>
 <p> If the condition <code>A</code> produces multiple results, then <code>B</code> is evaluated once for each result that is not false or null, and <code>C</code> is evaluated once for each false or null. </p>
 <p> More cases can be added to an if using <code>elif A then B</code> syntax.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;if . == 0 then   &#8220;zero&#8221; elif . == 1 then   &#8220;one&#8221; else   &#8220;many&#8221; end&#8217; 2 = &gt; &#8220;many&#8221;</dd>
 </dl>
 <h3>&gt;, &gt;=, &lt;=, &lt;</h3>
 <p> The comparison operators <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>&lt;</code> return whether their left argument is greater than, greater than or equal to, less than or equal to or less than their right argument (respectively). </p>
 <p> The ordering is the same as that described for <code>sort</code>, above.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 jq '. &lt; 5'
    2
@@ -1155,24 +1023,21 @@ jq '. &lt; 5'
 <p> <code>not</code> is in fact a builtin function rather than an operator, so it is called as a filter to which things can be piped rather than with special syntax, as in <code>.foo and .bar | not</code>. </p>
 <p> These three only produce the values &quot;true&quot; and &quot;false&quot;, and so are only useful for genuine Boolean operations, rather than the common Perl/Python/Ruby idiom of &quot;value_that_may_be_null or default&quot;. If you want to use this form of &quot;or&quot;, picking between two values rather than evaluating a condition, see the &quot;//&quot; operator below.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8217;42 and &#8220;a string&#8221;&#8216; null = &gt; true jq &#8216;(true, false) or false&#8217; null = &gt; true, false jq &#8216;(true, true) and (true, false)&#8217; null = &gt; true, false, true, false jq &#8216;[true, false | not]&#8217; null = &gt; [ false, true ]</dd>
 </dl>
 <h3>Alternative operator: //</h3>
 <p> A filter of the form <code>a // b</code> produces the same results as <code>a</code>, if <code>a</code> produces results other than <code>false</code> and <code>null</code>. Otherwise, <code>a // b</code> produces the same results as <code>b</code>. </p>
 <p> This is useful for providing defaults: <code>.foo // 1</code> will evaluate to <code>1</code> if there&#8217;s no <code>.foo</code> element in the input. It&#8217;s similar to how <code>or</code> is sometimes used in Python (jq&#8217;s <code>or</code> operator is reserved for strictly Boolean operations).</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;.foo // 42&#8217; {&#8220;foo&#8221; : 19} = &gt; 19 jq &#8216;.foo // 42&#8217; {} = &gt; 42</dd>
 </dl>
 <h3>try-catch</h3>
 <p> Errors can be caught by using <code>try EXP catch EXP</code>. The first expression is executed, and if it fails then the second is executed with the error message. The output of the handler, if any, is output as if it had been the output of the expression to try. </p>
 <p> The <code>try EXP</code> form uses <code>empty</code> as the exception handler.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;try .a catch &#8220;. is not an object&#8221;&#8216; true = &gt; &#8220;. is not an object&#8221; jq &#8216;[.[]|try .a]&#8217;<br/>
                                                     [{}, true, {&#8220;a&#8221; : 1}] = &gt; [ null, 1 ] jq &#8216;try error(&#8220;some exception&#8221;) catch .&#8217; true = &gt; &#8220;some exception&#8221;</dd>
 </dl>
@@ -1180,8 +1045,7 @@ jq &#8216;try .a catch &#8220;. is not an object&#8221;&#8216; true = &gt; &#822
 <p> A convenient use of try/catch is to break out of control structures like <code>reduce</code>, <code>foreach</code>, <code>while</code>, and so on. </p>
 <p> For example:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 #Repeat an expression until it raises &#8220;break&#8221; as an<br/>
 #error, then stop repeating without re-raising the error.<br/>
 #But if the error caught is not &#8220;break&#8221; then re &#8211; raise it.<br/>
@@ -1189,8 +1053,7 @@ try repeat(exp) catch.== &#8220;break&#8221; then empty else error;</dd>
 </dl>
 <p> jq has a syntax for named lexical labels to &quot;break&quot; or &quot;go (back) to&quot;:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 label $out | ... break $out ...
 </pre>
@@ -1199,14 +1062,12 @@ label $out | ... break $out ...
 <p> The relationship between the <code>break</code> and corresponding <code>label</code> is lexical: the label has to be &quot;visible&quot; from the break. </p>
 <p> To break out of a <code>reduce</code>, for example:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 label $out | reduce.[] as $item(null; if.== false then break $out else&#8230; end)</dd>
 </dl>
 <p> The following jq program produces a syntax error:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 break $out
 </pre>
@@ -1215,8 +1076,7 @@ break $out
 <h3>Error Suppression / Optional Operator: ?</h3>
 <p> The <code>?</code> operator, used as <code>EXP?</code>, is shorthand for <code>try EXP</code>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;[.[]|(.a)?]&#8217;<br/>
     [{}, true, {&#8220;a&#8221; : 1}] = &gt; [ null, 1 ]</dd>
 </dl>
@@ -1224,8 +1084,7 @@ jq &#8216;[.[]|(.a)?]&#8217;<br/>
 <p> jq uses the Oniguruma regular expression library, as do php, ruby, TextMate, Sublime Text, etc, so the description here will focus on jq specifics. </p>
 <p> The jq regex filters are defined so that they can be used using one of these patterns:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 STRING | FILTER(REGEX) STRING | FILTER(REGEX; FLAGS) STRING | FILTER([REGEX]) STRING | FILTER([ REGEX, FLAGS ])</dd>
 </dl>
 <p> where: * STRING, REGEX and FLAGS are jq strings and subject to jq string interpolation; * REGEX, after string interpolation, should be a valid PCRE regex; * FILTER is one of <code>test</code>, <code>match</code>, or <code>capture</code>, as described below. </p>
@@ -1256,14 +1115,12 @@ STRING | FILTER(REGEX) STRING | FILTER(REGEX; FLAGS) STRING | FILTER([REGEX]) ST
 <p> Note that certain flags may also be specified within REGEX, e.g.</p>
 <dl>
 <dt>&#x25cb;</dt>
-<dd>
-</dd></dl>
+</dl>
 <p> evaluates to: true, true, false, false.</p>
 <h3>test(val), test(regex; flags)</h3>
 <p> Like <code>match</code>, but does not return match objects, only <code>true</code> or <code>false</code> for whether or not the regex matches the input.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;test(&#8220;foo&#8221;)&#8217; &#8220;foo&#8221; = &gt; true jq &#8216;.[] | test(&#8220;a b c # spaces are ignored&#8221;; &#8220;ix&#8221;)&#8217;<br/>
                                [&#8220;xabcd&#8221;, &#8220;ABC&#8221;] = &gt; true,<br/>
                  true</dd>
@@ -1293,15 +1150,13 @@ jq &#8216;test(&#8220;foo&#8221;)&#8217; &#8220;foo&#8221; = &gt; true jq &#8216
 </dl>
 <p> Capturing groups that did not match anything return an offset of -1</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;match(&#8220;(abc)+&#8221;; &#8220;g&#8221;)&#8217; &#8220;abc abc&#8221; = &gt; {&#8220;offset&#8221; : 0, &#8220;length&#8221; : 3, &#8220;string&#8221; : &#8220;abc&#8221;, &#8220;captures&#8221; : [ {&#8220;offset&#8221; : 0, &#8220;length&#8221; : 3, &#8220;string&#8221; : &#8220;abc&#8221;, &#8220;name&#8221; : null} ]}, {&#8220;offset&#8221; : 4, &#8220;length&#8221; : 3, &#8220;string&#8221; : &#8220;abc&#8221;, &#8220;captures&#8221; : [ {&#8220;offset&#8221; : 4, &#8220;length&#8221; : 3, &#8220;string&#8221; : &#8220;abc&#8221;, &#8220;name&#8221; : null} ]} jq &#8216;match(&#8220;foo&#8221;)&#8217; &#8220;foo bar foo&#8221; = &gt; {&#8220;offset&#8221; : 0, &#8220;length&#8221; : 3, &#8220;string&#8221; : &#8220;foo&#8221;, &#8220;captures&#8221; : []} jq &#8216;match([&#8220;foo&#8221;, &#8220;ig&#8221;])&#8217; &#8220;foo bar FOO&#8221; = &gt; {&#8220;offset&#8221; : 0, &#8220;length&#8221; : 3, &#8220;string&#8221; : &#8220;foo&#8221;, &#8220;captures&#8221; : []}, {&#8220;offset&#8221; : 8, &#8220;length&#8221; : 3, &#8220;string&#8221; : &#8220;FOO&#8221;, &#8220;captures&#8221; : []} jq &#8216;match(&#8220;foo (?&lt;bar123&gt;bar)? foo&#8221;; &#8220;ig&#8221;)&#8217; &#8220;foo bar foo foo  foo&#8221; = &gt; {&#8220;offset&#8221; : 0, &#8220;length&#8221; : 11, &#8220;string&#8221; : &#8220;foo bar foo&#8221;, &#8220;captures&#8221; : [ {&#8220;offset&#8221; : 4, &#8220;length&#8221; : 3, &#8220;string&#8221; : &#8220;bar&#8221;, &#8220;name&#8221; : &#8220;bar123&#8221;} ]}, {&#8220;offset&#8221; : 12, &#8220;length&#8221; : 8, &#8220;string&#8221; : &#8220;foo  foo&#8221;, &#8220;captures&#8221; : [ {&#8220;offset&#8221; : -1, &#8220;length&#8221; : 0, &#8220;string&#8221; : null, &#8220;name&#8221; : &#8220;bar123&#8221;} ]} jq &#8216;[ match(&#8220;.&#8221;; &#8220;g&#8221;)] | length&#8217; &#8220;abc&#8221; = &gt; 3</dd>
 </dl>
 <h3>capture(val), capture(regex; flags)</h3>
 <p> Collects the named captures in a JSON object, with the name of each capture as the key, and the matched string as the corresponding value.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;capture(&#8220;(?&lt;a&gt;[a-z]+)-(?&lt;n&gt;[0-9]+)&#8221;)&#8217; &#8220;xyzzy-14&#8221; = &gt;<br/>
 {<br/>
     &#8220;a&#8221; : &#8220;xyzzy&#8221;, &#8220;n&#8221; : &#8220;14&#8221;<br/>
@@ -1330,8 +1185,7 @@ jq &#8216;capture(&#8220;(?&lt;a&gt;[a-z]+)-(?&lt;n&gt;[0-9]+)&#8221;)&#8217; &#
 <p> For instance, calculating the average value of an array of numbers requires a few variables in most languages &#8211; at least one to hold the array, perhaps one for each element or for a loop counter. In jq, it&#8217;s simply <code>add / length</code> &#8211; the <code>add</code> expression is given the array and produces its sum, and the <code>length</code> expression is given the array and produces its length. </p>
 <p> So, there&#8217;s generally a cleaner way to solve most problems in jq than defining variables. Still, sometimes they do make things easier, so jq lets you define variables using <code>expression as $variable</code>. All variable names start with <code>$</code>. Here&#8217;s a slightly uglier version of the array-averaging example:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 length as $array_length | add / $array_length
 </pre>
@@ -1339,8 +1193,7 @@ length as $array_length | add / $array_length
 <p> We&#8217;ll need a more complicated problem to find a situation where using variables actually makes our lives easier. </p>
 <p> Suppose we have an array of blog posts, with &quot;author&quot; and &quot;title&quot; fields, and another object which is used to map author usernames to real names. Our input looks like:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 {<br/>
     &#8220;posts&#8221; : [ {&#8220;title&#8221; : &#8220;Frist psot&#8221;, &#8220;author&#8221; : &#8220;anon&#8221;},<br/>
                 {&#8220;title&#8221; : &#8220;A well-written article&#8221;, &#8220;author&#8221; : &#8220;person1&#8221;} ],<br/>
@@ -1353,16 +1206,14 @@ length as $array_length | add / $array_length
 </dl>
 <p> We want to produce the posts with the author field containing a real name, as in:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 {&#8220;title&#8221; : &#8220;Frist psot&#8221;, &#8220;author&#8221; : &#8220;Anonymous Coward&#8221;} {<br/>
     &#8220;title&#8221; : &#8220;A well-written article&#8221;, &#8220;author&#8221; : &#8220;Person McPherson&#8221;<br/>
 }</dd>
 </dl>
 <p> We use a variable, $names, to store the realnames object, so that we can refer to it later when looking up author usernames:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 .realnames as $names |.posts[] |<br/>
 {<br/>
     title, author : $names[.author]<br/>
@@ -1372,21 +1223,18 @@ length as $array_length | add / $array_length
 <p> Just as <code>{foo}</code> is a handy way of writing <code>{foo: .foo}</code>, so <code>{$foo}</code> is a handy way of writing <code>{foo:$foo}</code>. </p>
 <p> Multiple variables may be declared using a single <code>as</code> expression by providing a pattern that matches the structure of the input (this is known as &quot;destructuring&quot;):</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 .as{realnames : $names, posts : [ $first, $second ]} | &#8230;</dd>
 </dl>
 <p> The variable declarations in array patterns (e.g., <code>. as [$first, $second]</code>) bind to the elements of the array in from the element at index zero on up, in order. When there is no value at the index for an array pattern element, <code>null</code> is bound to that variable. </p>
 <p> Variables are scoped over the rest of the expression that defines them, so</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 .realnames as $names | (.posts[] | {title, author : $names[.author]})</dd>
 </dl>
 <p> will work, but</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 (.realnames as $names |.posts[]) |<br/>
 {<br/>
     title, author : $names[.author]<br/>
@@ -1395,8 +1243,7 @@ length as $array_length | add / $array_length
 <p> won&#8217;t. </p>
 <p> For programming language theorists, it&#8217;s more accurate to say that jq variables are lexically-scoped bindings. In particular there&#8217;s no way to change the value of a binding; one can only setup a new binding with the same name, but which will not be visible where the old one was.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;.bar as $x | .foo | . + $x&#8217; {&#8220;foo&#8221; : 10, &#8220;bar&#8221; : 200} = &gt; 210 jq &#8216;. as $i|[(.*2|. as $i| $i), $i]&#8217; 5 = &gt; [ 10, 5 ] jq &#8216;. as [$a, $b, {c: $c}] | $a + $b + $c&#8217;<br/>
                                                                                                                  [2, 3, {&#8220;c&#8221; : 4, &#8220;d&#8221; : 5}] = &gt; 9 jq &#8216;.[] as [$a, $b] | {a: $a, b: $b}&#8217;<br/>
                                                                                                                                                     [[0], [ 0, 1 ], [ 2, 1, 0 ]] = &gt; {&#8220;a&#8221; : 0, &#8220;b&#8221; : null},<br/>
@@ -1409,8 +1256,7 @@ jq &#8216;.bar as $x | .foo | . + $x&#8217; {&#8220;foo&#8221; : 10, &#8220;bar&
 <p> The destructuring alternative operator provides a concise mechanism for destructuring an input that can take one of several forms. </p>
 <p> Suppose we have an API that returns a list of resources and events associated with them, and we want to get the user_id and timestamp of the first event for each resource. The API (having been clumsily converted from XML) will only wrap the events in an array if the resource has multiple events:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 {<br/>
     &#8220;resources&#8221; : [ {&#8220;id&#8221; : 1, &#8220;kind&#8221; : &#8220;widget&#8221;, &#8220;events&#8221; : {&#8220;action&#8221; : &#8220;create&#8221;, &#8220;user_id&#8221; : 1, &#8220;ts&#8221; : 13}},<br/>
                     {&#8220;id&#8221; : 2, &#8220;kind&#8221; : &#8220;widget&#8221;, &#8220;events&#8221; : [ {&#8220;action&#8221; : &#8220;create&#8221;, &#8220;user_id&#8221; : 1, &#8220;ts&#8221; : 14}, {&#8220;action&#8221; : &#8220;destroy&#8221;, &#8220;user_id&#8221; : 1, &#8220;ts&#8221; : 15} ]} ]<br/>
@@ -1418,26 +1264,22 @@ jq &#8216;.bar as $x | .foo | . + $x&#8217; {&#8220;foo&#8221; : 10, &#8220;bar&
 </dl>
 <p> We can use the destructuring alternative operator to handle this structural change simply:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 .resources[] as{$id, $kind, events : {$user_id, $ts}} ? // {$id, $kind, events: [{$user_id, $ts}]} | {$user_id, $kind, $id, $ts}</dd>
 </dl>
 <p> Or, if we aren&#8217;t sure if the input is an array of values or an object:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 .[] as[$id, $kind, $user_id, $ts] ? // {$id, $kind, $user_id, $ts} | &#8230;</dd>
 </dl>
 <p> Each alternative need not define all of the same variables, but all named variables will be available to the subsequent expression. Variables not matched in the alternative that succeeded will be <code>null</code>:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 .resources[] as{$id, $kind, events : {$user_id, $ts}} ? // {$id, $kind, events: [{$first_user_id, $first_ts}]} | {$user_id, $first_user_id, $kind, $id, $ts, $first_ts}</dd>
 </dl>
 <p> Additionally, if the subsequent expression returns an error, the alternative operator will attempt to try the next binding. Errors that occur during the final alternative are passed through.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 [[3]] |.[] as[$a] ? // [$b] | if $a != null then error(&#8220;err: \($a)&#8221;) else {$a,$b} end<br/>
     jq &#8216;.[] as {$a, $b, c: {$d, $e}} ?// {$a, $b, c: [{$d, $e}]} | {$a, $b, $d, $e}&#8217;<br/>
         [{&#8220;a&#8221; : 1, &#8220;b&#8221; : 2, &#8220;c&#8221; : {&#8220;d&#8221; : 3, &#8220;e&#8221; : 4}}, {&#8220;a&#8221; : 1, &#8220;b&#8221; : 2, &#8220;c&#8221; : [ {&#8220;d&#8221; : 3, &#8220;e&#8221; : 4} ]}] = &gt; {&#8220;a&#8221; : 1, &#8220;b&#8221; : 2, &#8220;d&#8221; : 3, &#8220;e&#8221; : 4},<br/>
@@ -1452,24 +1294,21 @@ jq &#8216;.bar as $x | .foo | . + $x&#8217; {&#8220;foo&#8221; : 10, &#8220;bar&
 <h3>Defining Functions</h3>
 <p> You can give a filter a name using &quot;def&quot; syntax:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 def increment: . + 1;
 </pre>
 </dd></dl>
 <p> From then on, <code>increment</code> is usable as a filter just like a builtin function (in fact, this is how many of the builtins are defined). A function may take arguments:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 def map(f): [.[] | f];
 </pre>
 </dd></dl>
 <p> Arguments are passed as <i>filters</i> (functions with no arguments), <i>not</i> as values. The same argument may be referenced multiple times with different inputs (here <code>f</code> is run for each element of the input array). Arguments to a function work more like callbacks than like value arguments. This is important to understand. Consider:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 def foo(f): f|f;
 5|foo(.*2)
@@ -1478,16 +1317,14 @@ def foo(f): f|f;
 <p> The result will be 20 because <code>f</code> is <code>.*2</code>, and during the first invocation of <code>f</code> <code>.</code> will be 5, and the second time it will be 10 (5 * 2), so the result will be 20. Function arguments are filters, and filters expect an input when invoked. </p>
 <p> If you want the value-argument behaviour for defining simple functions, you can just use a variable:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 def addvalue(f): f as $f | map(. + $f);
 </pre>
 </dd></dl>
 <p> Or use the short-hand:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 def addvalue($f): ...;
 </pre>
@@ -1495,8 +1332,7 @@ def addvalue($f): ...;
 <p> With either definition, <code>addvalue(.foo)</code> will add the current input&#8217;s <code>.foo</code> field to each element of the array. Do note that calling <code>addvalue(.[])</code> will cause the <code>map(. + $f)</code> part to be evaluated once per value in the value of <code>.</code> at the call site. </p>
 <p> Multiple definitions using the same function name are allowed. Each re-definition replaces the previous one for the same number of function arguments, but only for references from functions (or main program) subsequent to the re-definition. See also the section below on scoping.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;def addvalue(f): . + [f]; map(addvalue(.[0]))&#8217;<br/>
     [[ 1, 2 ], [ 10, 20 ]] = &gt; [ [ 1, 2, 1 ], [ 10, 20, 10 ] ] jq &#8216;def addvalue(f): f as $x | map(. + $x); addvalue(.[0])&#8217;<br/>
                                    [[ 1, 2 ], [ 10, 20 ]] = &gt; [ [ 1, 2, 1, 2 ], [ 10, 20, 1, 2 ] ]</dd>
@@ -1507,16 +1343,14 @@ jq &#8216;def addvalue(f): . + [f]; map(addvalue(.[0]))&#8217;<br/>
 <h3>Reduce</h3>
 <p> The <code>reduce</code> syntax in jq allows you to combine all of the results of an expression by accumulating them into a single answer. As an example, we&#8217;ll pass <code>[3,2,1]</code> to this expression:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 reduce .[] as $item (0; . + $item)
 </pre>
 </dd></dl>
 <p> For each result that <code>.[]</code> produces, <code>. + $item</code> is run to accumulate a running total, starting from 0. In this example, <code>.[]</code> produces the results 3, 2, and 1, so the effect is similar to running something like this:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 0 | (3 as $item |.+ $item) |<br/>
     (2 as $item |.+ $item) |<br/>
     (1 as $item |.+ $item)<br/>
@@ -1526,8 +1360,7 @@ reduce .[] as $item (0; . + $item)
 <h3>isempty(exp)</h3>
 <p> Returns true if <code>exp</code> produces no outputs, false otherwise.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 jq 'isempty(empty)'
    null
@@ -1537,8 +1370,7 @@ jq 'isempty(empty)'
 <h3>limit(n; exp)</h3>
 <p> The <code>limit</code> function extracts up to <code>n</code> outputs from <code>exp</code>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;[limit(3;.[])]&#8217;<br/>
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] = &gt; [ 0, 1, 2 ]</dd>
 </dl>
@@ -1546,16 +1378,14 @@ jq &#8216;[limit(3;.[])]&#8217;<br/>
 <p> The <code>first(expr)</code> and <code>last(expr)</code> functions extract the first and last values from <code>expr</code>, respectively. </p>
 <p> The <code>nth(n; expr)</code> function extracts the nth value output by <code>expr</code>. This can be defined as <code>def nth(n; expr): last(limit(n + 1; expr));</code>. Note that <code>nth(n; expr)</code> doesn&#8217;t support negative values of <code>n</code>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;[first(range(.)), last(range(.)), nth(./2; range(.))]&#8217; 10 = &gt; [ 0, 9, 5 ]</dd>
 </dl>
 <h3>first, last, nth(n)</h3>
 <p> The <code>first</code> and <code>last</code> functions extract the first and last values from any array at <code>.</code>. </p>
 <p> The <code>nth(n)</code> function extracts the nth value of any array at <code>.</code>.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;[range(.)]|[first, last, nth(5)]&#8217; 10 = &gt; [ 0, 9, 5 ]</dd>
 </dl>
 <h3>foreach</h3>
@@ -1563,8 +1393,7 @@ jq &#8216;[range(.)]|[first, last, nth(5)]&#8217; 10 = &gt; [ 0, 9, 5 ]</dd>
 <p> The form is <code>foreach EXP as $var (INIT; UPDATE; EXTRACT)</code>. Like <code>reduce</code>, <code>INIT</code> is evaluated once to produce a state value, then each output of <code>EXP</code> is bound to <code>$var</code>, <code>UPDATE</code> is evaluated for each output of <code>EXP</code> with the current state and with <code>$var</code> visible. Each value output by <code>UPDATE</code> replaces the previous state. Finally, <code>EXTRACT</code> is evaluated for each new state to extract an output of <code>foreach</code>. </p>
 <p> This is mostly useful only for constructing <code>reduce</code>&#8211; and <code>limit</code>-like functions. But it is much more general, as it allows for partial reductions (see the example below).</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;[foreach .[] as $item ([[],[]]; if $item == null then [[],.[0]] else [(.[0] + [$item]),[]] end; if $item == null then .[1] else empty end)]&#8217;<br/>
     [1, 2, 3, 4, null, &#8220;a&#8221;, &#8220;b&#8221;, null] = &gt; [ [ 1, 2, 3, 4 ], [ &#8220;a&#8221;, &#8220;b&#8221; ] ]</dd>
 </dl>
@@ -1573,8 +1402,7 @@ jq &#8216;[foreach .[] as $item ([[],[]]; if $item == null then [[],.[0]] else [
 <p> Tail calls are optimized whenever the expression to the left of the recursive call outputs its last value. In practice this means that the expression to the left of the recursive call should not produce more than one output for each input. </p>
 <p> For example:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 def recurse(f)<br/>
     : def r :.,<br/>
 (f | select(.!= null) | r);<br/>
@@ -1593,8 +1421,7 @@ _repeat;</dd>
 <p> The <code>empty</code> builtin is the generator that produces zero outputs. The <code>empty</code> builtin backtracks to the preceding generator expression. </p>
 <p> All jq functions can be generators just by using builtin generators. It is also possible to define new generators using only recursion and the comma operator. If the recursive call(s) is(are) &quot;in tail position&quot; then the generator will be efficient. In the example below the recursive call by <code>_range</code> to itself is in tail position. The example shows off three advanced topics: tail recursion, generator construction, and sub-functions.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;def range(init; upto; by): def _range: if (by &gt; 0 and . &lt; upto) or (by &lt; 0 and . &gt; upto) then ., ((.+by)|_range) else . end; if by == 0 then init else init|_range end | select((by &gt; 0 and . &lt; upto) or (by &lt; 0 and . &gt; upto)); range(0; 10; 3)&#8217; null = &gt; 0, 3, 6, 9 jq &#8216;def while(cond; update): def _while: if cond then ., (update | _while) else empty end; _while; [while(.&lt;100; .*2)]&#8217; 1 = &gt; [ 1, 2, 4, 8, 16, 32, 64 ]</dd>
 </dl>
 <h2>MATH</h2>
@@ -1623,30 +1450,27 @@ jq &#8216;def range(init; upto; by): def _range: if (by &gt; 0 and . &lt; upto) 
 <h3>input_line_number</h3>
 <p> Returns the line number of the input currently being filtered.</p>
 <h2>STREAMING</h2>
-<p> With the <code>&#8211;stream</code> option jq can parse input texts in a streaming fashion, allowing jq programs to start processing large JSON texts immediately rather than after the parse completes. If you have a single JSON text that is 1GB in size, streaming it will allow you to process it much more quickly. </p>
+<p> With the <code>--stream</code> option jq can parse input texts in a streaming fashion, allowing jq programs to start processing large JSON texts immediately rather than after the parse completes. If you have a single JSON text that is 1GB in size, streaming it will allow you to process it much more quickly. </p>
 <p> However, streaming isn&#8217;t easy to deal with as the jq program will have <code>[&lt;path&gt;, &lt;leaf-value&gt;]</code> (and a few other forms) as inputs. </p>
 <p> Several builtins are provided to make handling streams easier. </p>
 <p> The examples below use the streamed form of <code>[0,[1]]</code>, which is <code>[[0],0],[[1,0],1],[[1,0]],[[1]]</code>. </p>
-<p> Streaming forms include <code>[&lt;path&gt;, &lt;leaf-value&gt;]</code> (to indicate any scalar value, empty array, or empty object), and <code>[&lt;path&gt;]</code> (to indicate the end of an array or object). Future versions of jq run with <code>&#8211;stream</code> and <code>-seq</code> may output additional forms such as <code>[&quot;error message&quot;]</code> when an input text fails to parse.</p>
+<p> Streaming forms include <code>[&lt;path&gt;, &lt;leaf-value&gt;]</code> (to indicate any scalar value, empty array, or empty object), and <code>[&lt;path&gt;]</code> (to indicate the end of an array or object). Future versions of jq run with <code>--stream</code> and <code>-seq</code> may output additional forms such as <code>[&quot;error message&quot;]</code> when an input text fails to parse.</p>
 <h3>truncate_stream(stream_expression)</h3>
 <p> Consumes a number as input and truncates the corresponding number of path elements from the left of the outputs of the given streaming expression.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;[1|truncate_stream([[0],1],[[1,0],2],[[1,0]],[[1]])]&#8217; 1 = &gt; [ [ [0], 2 ], [[0]] ]</dd>
 </dl>
 <h3>fromstream(stream_expression)</h3>
 <p> Outputs values corresponding to the stream expression&#8217;s outputs.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 jq &#8216;fromstream(1|truncate_stream([[0],1],[[1,0],2],[[1,0]],[[1]]))&#8217; null = &gt; [2]</dd>
 </dl>
 <h3>tostream</h3>
 <p> The <code>tostream</code> builtin outputs the streamed form of its input.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 jq '. as $dot|fromstream($dot|tostream)|.==$dot'
     [0, [ 1, {"a" : 1}, {"b" : 2} ]] = &gt; true

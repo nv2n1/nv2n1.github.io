@@ -32,19 +32,19 @@ description: "collectd-unixsock – Documentation of collectd's \"unixsock plugi
 <dt><code>GETVAL</code> <i>Identifier</i></dt>
 <dd>If the value identified by <i>Identifier</i> (see below) is found the complete value-list is returned. The response is a list of name-value-pairs, each pair on its own line (the number of lines is indicated by the status line &#8211; see above). Each name-value-pair is of the form <i>name</i><code>=</code><i>value</i>. Counter-values are converted to a rate, e. g. bytes per second. Undefined values are returned as <code>NaN</code>. </dd>
 <p> Example:<br/>
-&nbsp;<wbr>&nbsp;<wbr>-&gt;&nbsp;<wbr>|&nbsp;<wbr>GETVAL&nbsp;<wbr>myhost/cpu-0/cpu-user<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;- | 1 Value found<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;- | value=1.260000e+00</p>
+&nbsp;&nbsp;-&gt;&nbsp;|&nbsp;GETVAL&nbsp;myhost/cpu-0/cpu-user<br/>
+&nbsp;&nbsp;&lt;- | 1 Value found<br/>
+&nbsp;&nbsp;&lt;- | value=1.260000e+00</p>
 <dt><code>LISTVAL</code></dt>
 <dd>Returns a list of the values available in the value cache together with the time of the last update, so that querying applications can issue a <code>GETVAL</code> command for the values that have changed. Each return value consists of the update time as an epoch value and the identifier, separated by a space. The update time is the time of the last value, as provided by the collecting instance and may be very different from the time the server considers to be &#8220;now&#8221;. </dd>
 <p> Example:<br/>
-&nbsp;<wbr>&nbsp;<wbr>-&gt;&nbsp;<wbr>|&nbsp;<wbr>LISTVAL<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;- | 69 Values found<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;- | 1182204284 myhost/cpu-0/cpu-idle<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;- | 1182204284 myhost/cpu-0/cpu-nice<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;- | 1182204284 myhost/cpu-0/cpu-system<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;- | 1182204284 myhost/cpu-0/cpu-user<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8230;</p>
+&nbsp;&nbsp;-&gt;&nbsp;|&nbsp;LISTVAL<br/>
+&nbsp;&nbsp;&lt;- | 69 Values found<br/>
+&nbsp;&nbsp;&lt;- | 1182204284 myhost/cpu-0/cpu-idle<br/>
+&nbsp;&nbsp;&lt;- | 1182204284 myhost/cpu-0/cpu-nice<br/>
+&nbsp;&nbsp;&lt;- | 1182204284 myhost/cpu-0/cpu-system<br/>
+&nbsp;&nbsp;&lt;- | 1182204284 myhost/cpu-0/cpu-user<br/>
+&nbsp;&nbsp;&#8230;</p>
 <dt><code>PUTVAL</code> <i>Identifier</i> [<i>OptionList</i>] <i>Valuelist</i></dt>
 <dd>Submits one or more values (identified by <i>Identifier</i>, see below) to the daemon which will dispatch it to all it&#8217;s write-plugins. </dd>
 <p> An <i>Identifier</i> is of the form <tt>&quot;</tt>host<tt></tt>/<tt></tt>plugin<tt></tt>&#8211;<tt></tt>instance<tt></tt>/<tt></tt>type<tt></tt>&#8211;<tt></tt>instance<tt>&quot;</tt> with both <i>instance</i>-parts being optional. If they&#8217;re omitted the hyphen must be omitted, too. <i>plugin</i> and each <i>instance</i>-part may be chosen freely as long as the tuple (plugin, plugin instance, type instance) uniquely identifies the plugin within collectd. <i>type</i> identifies the type and number of values (i. e. data-set) passed to collectd. A large list of predefined data-sets is available in the <code>types.db</code> file. </p>
@@ -53,23 +53,21 @@ description: "collectd-unixsock – Documentation of collectd's \"unixsock plugi
 <p> You can mix options and values, but the order is important: Options only effect following values, so specifying an option as last field is allowed, but useless. Also, an option applies to <code>all</code> following values, so you don&#8217;t need to re-set an option over and over again. </p>
 <p> The currently defined <code>Options</code> are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>interval=</code><i>seconds</i></dt>
 <dd>Gives the interval in which the data identified by <i>Identifier</i> is being collected.</dd></dl>
 </dl>
 <dl>
 <dd>Please note that this is the same format as used in the <code>exec plugin</code>, see <i><a href="/docs/linux/man/5-collectd-exec/">collectd-exec</a></i>(5). </dd>
 <p> Example:<br/>
-&nbsp;<wbr>&nbsp;<wbr>-&gt;&nbsp;<wbr>|&nbsp;<wbr>PUTVAL&nbsp;<wbr>testhost/interface/if_octets-test0 interval=10 1179574444:123:456<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;- | 0 Success</dl>
+&nbsp;&nbsp;-&gt;&nbsp;|&nbsp;PUTVAL&nbsp;testhost/interface/if_octets-test0 interval=10 1179574444:123:456<br/>
+&nbsp;&nbsp;&lt;- | 0 Success</dl>
 <dt><code>PUTNOTIF</code> [<i>OptionList</i>] <code>message=</code><i>Message</i></dt>
 <dd>Submits a notification to the daemon which will then dispatch it to all plugins which have registered for receiving notifications. </dd>
 <p> The <code>PUTNOTIF</code> command is followed by a list of options which further describe the notification. The <code>message</code> option is special in that it will consume the rest of the line as its value. The <code>message</code>, <code>severity</code>, and <code>time</code> options are mandatory. </p>
 <p> Valid options are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>message=</code><i>Message</i> (<code>REQUIRED</code>)</dt>
 <dd>Sets the message of the notification. This is the message that will be made accessible to the user, so it should contain some useful information. As with all options: If the message includes spaces, it must be quoted with double quotes. This option is mandatory.</dd>
 <dt><code>severity=failure</code>|<code>warning</code>|<code>okay</code> (<code>REQUIRED</code>)</dt>
@@ -77,40 +75,35 @@ description: "collectd-unixsock – Documentation of collectd's \"unixsock plugi
 <dt><code>time=</code><i>Time</i> (<code>REQUIRED</code>)</dt>
 <dd>Sets the time of the notification. The time is given as &#8220;epoch&#8221;, i. e. as seconds since January 1st, 1970, 00:00:00. This option is mandatory.</dd>
 <dt><code>host=</code><i>Hostname</i></dt>
-<dd>
-</dd><dt><code>plugin=</code><i>Plugin</i></dt>
-<dd>
-</dd><dt><code>plugin_instance=</code><i>Plugin-Instance</i></dt>
-<dd>
-</dd><dt><code>type=</code><i>Type</i></dt>
-<dd>
-</dd><dt><code>type_instance=</code><i>Type-Instance</i></dt>
+<dt><code>plugin=</code><i>Plugin</i></dt>
+<dt><code>plugin_instance=</code><i>Plugin-Instance</i></dt>
+<dt><code>type=</code><i>Type</i></dt>
+<dt><code>type_instance=</code><i>Type-Instance</i></dt>
 <dd>These &#8220;associative&#8221; options establish a relation between this notification and collected performance data. This connection is purely informal, i. e. the daemon itself doesn&#8217;t do anything with this information. However, websites or GUIs may use this information to place notifications near the affected graph or table. All the options are optional, but <code>plugin_instance</code> without <code>plugin</code> or <code>type_instance</code> without <code>type</code> doesn&#8217;t make much sense and should be avoided.</dd>
 <dt><code>type:key=</code><i>value</i></dt>
 <dd>Sets user defined meta information. The <code>type</code> key is a single character defining the type of the meta information. </dd>
 <p> The current supported types are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>s</code> A string passed as-is.</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 </dl>
 <dl>
 <dd>Please note that this is the same format as used in the <code>exec plugin</code>, see <i><a href="/docs/linux/man/5-collectd-exec/">collectd-exec</a></i>(5). </dd>
 <p> Example:<br/>
-&nbsp;<wbr>&nbsp;<wbr>-&gt;&nbsp;<wbr>|&nbsp;<wbr>PUTNOTIF&nbsp;<wbr>type=temperature severity=warning time=1201094702 message=The roof is on fire!<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;- | 0 Success</dl>
+&nbsp;&nbsp;-&gt;&nbsp;|&nbsp;PUTNOTIF&nbsp;type=temperature severity=warning time=1201094702 message=The roof is on fire!<br/>
+&nbsp;&nbsp;&lt;- | 0 Success</dl>
 <dt><code>FLUSH</code> [<code>timeout=</code><i>Timeout</i>] [<code>plugin=</code><i>Plugin</i> [&#8230;]] [<code>identifier=</code><i>Ident</i> [&#8230;]]</dt>
 <dd>Flushes all cached data older than <i>Timeout</i> seconds. If no timeout has been specified, it defaults to -1 which causes all data to be flushed. </dd>
 <p> If the <code>plugin</code> option has been specified, only the <i>Plugin</i> plugin will be flushed. You can have multiple <code>plugin</code> options to flush multiple plugins in one go. If the <code>plugin</code> option is not given all plugins providing a flush callback will be flushed. </p>
 <p> If the <code>identifier</code> option is given only the specified values will be flushed. This is meant to be used by graphing or displaying frontends which want to have the latest values for a specific graph. Again, you can specify the <code>identifier</code> option multiple times to flush several values. If this option is not specified at all, all values will be flushed. </p>
 <p> Example:<br/>
-&nbsp;<wbr>&nbsp;<wbr>-&gt;&nbsp;<wbr>|&nbsp;<wbr>FLUSH&nbsp;<wbr>plugin=rrdtool identifier=localhost/df/df-root identifier=localhost/df/df-var<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;- | 0 Done: 2 successful, 0 errors</dl>
+&nbsp;&nbsp;-&gt;&nbsp;|&nbsp;FLUSH&nbsp;plugin=rrdtool identifier=localhost/df/df-root identifier=localhost/df/df-var<br/>
+&nbsp;&nbsp;&lt;- | 0 Done: 2 successful, 0 errors</dl>
 <h3>Identifiers</h3>
 <p>Value or value-lists are identified in a uniform fashion: </p>
 <p> <i>Hostname</i>/<i>Plugin</i>/<i>Type</i> </p>

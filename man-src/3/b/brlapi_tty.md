@@ -31,8 +31,7 @@ description: "Entering & leaving tty mode –"
 <dd> commands means that applications will get exactly the same values as <i>brltty</i>. This allows driver-independent clients, which will hopefully be nice to use with a lot of different terminals.</dd></dl>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>brlapi_readKey()</code></dd></dl>
+<dd> <code>brlapi_readKey()</code></dd></dl>
 <h2>Macro Definition Documentation</h2>
 <h3>#define BRLAPI_TTY_DEFAULT -1</h3>
 <p> Select the default tty. </p>
@@ -46,8 +45,7 @@ description: "Entering & leaving tty mode –"
 <dd> Read /proc/self/stat (on Linux).</dd></dl>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>brlapi_enterTtyMode()</code></dd></dl>
+<dd> <code>brlapi_enterTtyMode()</code></dd></dl>
 <h2>Function Documentation</h2>
 <h3>int <code>BRLAPI_STDCALL</code> brlapi__enterTtyMode (<code>brlapi_handle_t</code> *handle, inttty, const char *driver)</h3>
 <h3>int <code>BRLAPI_STDCALL</code> brlapi__enterTtyModeWithPath (<code>brlapi_handle_t</code> *handle, int *ttys, intcount, const char *driver)</h3>
@@ -57,8 +55,7 @@ description: "Entering & leaving tty mode –"
 <p> Ask for some tty, with some key mechanism </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>tty</i></dd>
+<dd> <i>tty</i></dd>
 <dl>
 <dt>&bull;</dt>
 <dd> If tty&gt;=0 then take control of the specified tty.</dd>
@@ -68,45 +65,37 @@ description: "Entering & leaving tty mode –"
 <p> WINDOWPATH and WINDOWID should be propagated when running remote applications via ssh, for instance, along with BRLAPI_HOST and the authorization key (see SendEnv in <a href="/docs/linux/man/5-ssh_config/">ssh_config</a>(5) and AcceptEnv in <a href="/docs/linux/man/5-sshd_config/">sshd_config</a>(5)) </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> the used tty number on success, -1 on error</dd></dl>
+<dd> the used tty number on success, -1 on error</dd></dl>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>brlapi_leaveTtyMode()</code> <code>brlapi_readKey()</code></dd></dl>
+<dd> <code>brlapi_leaveTtyMode()</code> <code>brlapi_readKey()</code></dd></dl>
 <h3>int <code>BRLAPI_STDCALL</code> brlapi_enterTtyModeWithPath (int *ttys, intcount, const char *driver)</h3>
 <p> Ask for some tty specified by its path in the tty tree, with some key mechanism </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ttys</i> points on the array of ttys representing the tty path to be got. Can be NULL if nttys is 0.<br/>
+<dd> <i>ttys</i> points on the array of ttys representing the tty path to be got. Can be NULL if nttys is 0.<br/>
  <i>count</i> gives the number of elements in ttys.<br/>
  <i>driver</i> has the same meaning as in <code>brlapi_enterTtyMode()</code></dd></dl>
 <p> Providing nttys == 0 means to get the root. </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>brlapi_enterTtyMode()</code></dd></dl>
+<dd> <code>brlapi_enterTtyMode()</code></dd></dl>
 <h3>int <code>BRLAPI_STDCALL</code> brlapi_leaveTtyMode (void)</h3>
 <p> Stop controlling the tty </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> 0 on success, -1 on error.</dd></dl>
+<dd> 0 on success, -1 on error.</dd></dl>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>brlapi_enterTtyMode()</code></dd></dl>
+<dd> <code>brlapi_enterTtyMode()</code></dd></dl>
 <h3>int <code>BRLAPI_STDCALL</code> brlapi_setFocus (inttty)</h3>
 <p> Tell the current tty to brltty </p>
 <p> This is intended for focus tellers, such as brltty, xbrlapi, screen, &#8230; <code>brlapi_enterTtyMode()</code> must have been called beforehand to tell where this focus applies in the tty tree. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> 0 on success, -1 on error.</dd></dl>
+<dd> 0 on success, -1 on error.</dd></dl>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>brlapi_enterTtyMode()</code> <code>brlapi_leaveTtyMode()</code></dd></dl>
+<dd> <code>brlapi_enterTtyMode()</code> <code>brlapi_leaveTtyMode()</code></dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for BrlAPI from the source code. </p>

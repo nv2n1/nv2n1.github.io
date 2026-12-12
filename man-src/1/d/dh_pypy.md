@@ -44,54 +44,54 @@ description: "dh_pypy – calculates PyPy dependencies, adds maintainer scripts 
 <p> If you want to override system&#8217;s list of supported PyPy versions or the default one (f.e. to build a package that includes symlinks for older version of PyPy or compile .py files only for given interpreter version), you can do that via <i>DEBPYPY_SUPPORTED</i> and/or <i>DEBPYPY_DEFAULT</i> env. variables.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show program&#8217;s version number and exit</dd>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd> show help message and exit</dd>
-<dt><code>&#8211;no-guessing-deps</code></dt>
+<dt><code>--no-guessing-deps</code></dt>
 <dd> disable guessing dependencies</dd>
-<dt><code>&#8211;no-dbg-cleaning</code></dt>
+<dt><code>--no-dbg-cleaning</code></dt>
 <dd> do not remove any files from debug packages </dd>
 <p> &#8211;no-ext-rename do not add magic tags nor multiarch tuples to extension file names</p>
-<dt><code>&#8211;no-shebang-rewrite</code></dt>
+<dt><code>--no-shebang-rewrite</code></dt>
 <dd> do not rewrite shebangs</dd>
-<dt><code>&#8211;skip-private</code></dt>
+<dt><code>--skip-private</code></dt>
 <dd> don&#8217;t check private directories</dd>
-<dt><code>-v</code>,<code> &#8211;verbose</code></dt>
+<dt><code>-v</code>,<code> --verbose</code></dt>
 <dd> turn verbose mode on</dd>
-<dt><code>-i</code>,<code> &#8211;indep</code></dt>
+<dt><code>-i</code>,<code> --indep</code></dt>
 <dd> act on architecture independent packages</dd>
-<dt><code>-a</code>,<code> &#8211;arch</code></dt>
+<dt><code>-a</code>,<code> --arch</code></dt>
 <dd> act on architecture dependent packages</dd>
-<dt><code>-q</code>,<code> &#8211;quiet</code></dt>
+<dt><code>-q</code>,<code> --quiet</code></dt>
 <dd> be quiet</dd>
-<dt><code>-p</code><i>&nbsp;PACKAGE</i>,<code>&nbsp;&#8211;package=</code><i>PACKAGE</i></dt>
+<dt><code>-p</code><i>&nbsp;PACKAGE</i>,<code>&nbsp;--package=</code><i>PACKAGE</i></dt>
 <dd> act on the package named PACKAGE</dd>
-<dt><code>-N</code><i>&nbsp;NO_PACKAGE</i>,<code>&nbsp;&#8211;no-package=</code><i>NO_PACKAGE</i></dt>
+<dt><code>-N</code><i>&nbsp;NO_PACKAGE</i>,<code>&nbsp;--no-package=</code><i>NO_PACKAGE</i></dt>
 <dd> do not act on the specified package</dd>
-<dt><code>-X</code><i>&nbsp;REGEXPR</i>,<code>&nbsp;&#8211;exclude=</code><i>REGEXPR</i></dt>
+<dt><code>-X</code><i>&nbsp;REGEXPR</i>,<code>&nbsp;--exclude=</code><i>REGEXPR</i></dt>
 <dd> exclude items that match given REGEXPR. You may use this option multiple times to build up a list of things to exclude.</dd>
-<dt><code>&#8211;compile-all</code></dt>
+<dt><code>--compile-all</code></dt>
 <dd> compile all files from given private directory in postinst/rtupdate not just the ones provided by the package (i.e. do not pass the &#8211;package parameter to py3compile/py3clean)</dd>
-<dt><code>&#8211;accept-upstream-versions</code></dt>
+<dt><code>--accept-upstream-versions</code></dt>
 <dd> accept upstream versions while translating Python dependencies into Debian ones</dd>
-<dt><code>&#8211;depends=</code><i>DEPENDS</i></dt>
+<dt><code>--depends=</code><i>DEPENDS</i></dt>
 <dd> translate given requirements into Debian dependencies and add them to ${pypy:Depends}. Use it for missing items in requires.txt</dd>
-<dt><code>&#8211;depends-sections=</code><i>SECTIONS</i></dt>
+<dt><code>--depends-sections=</code><i>SECTIONS</i></dt>
 <dd> translate requirements from given sections of requres.txt file into Debian dependencies and add them to ${pypy:Depends}.</dd>
-<dt><code>&#8211;recommends=</code><i>RECOMMENDS</i></dt>
+<dt><code>--recommends=</code><i>RECOMMENDS</i></dt>
 <dd> translate given requirements into Debian dependencies and add them to ${pypy:Recommends}</dd>
-<dt><code>&#8211;recommends-sections=</code><i>SECTIONS</i></dt>
+<dt><code>--recommends-sections=</code><i>SECTIONS</i></dt>
 <dd> translate requirements from given sections of requres.txt file into Debian dependencies and add them to ${pypy:Recommends}.</dd>
-<dt><code>&#8211;suggests=</code><i>SUGGESTS</i></dt>
+<dt><code>--suggests=</code><i>SUGGESTS</i></dt>
 <dd> translate given requirements into Debian dependencies and add them to ${pypy:Suggests}</dd>
-<dt><code>&#8211;suggests-sections=</code><i>SECTIONS</i></dt>
+<dt><code>--suggests-sections=</code><i>SECTIONS</i></dt>
 <dd> translate requirements from given sections of requres.txt file into Debian dependencies and add them to ${pypy:Suggests}.</dd>
-<dt><code>&#8211;requires=</code><i>FILENAME</i></dt>
+<dt><code>--requires=</code><i>FILENAME</i></dt>
 <dd> translate requirements from given file(s) into Debian dependencies and add them to ${pypy:Depends}</dd>
-<dt><code>&#8211;shebang=</code><i>COMMAND</i></dt>
+<dt><code>--shebang=</code><i>COMMAND</i></dt>
 <dd> use given command as shebang in scripts</dd>
-<dt><code>&#8211;ignore-shebangs</code></dt>
+<dt><code>--ignore-shebangs</code></dt>
 <dd> do not translate shebangs into Debian dependencies</dd></dl>
 <h2>SEE ALSO</h2>
 <dl>

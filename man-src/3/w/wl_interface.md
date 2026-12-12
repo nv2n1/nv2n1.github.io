@@ -4,6 +4,7 @@ name: "wl_interface"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-wl_interface/"
+description: "wl_interface -"
 ---
 
 wl_interface -

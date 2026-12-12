@@ -19,14 +19,14 @@ description: "jstack – Stack Trace"
 <h2>PARAMETERS</h2>
 <p>Options are mutually exclusive. Option, if used, should follow immediately after the command name. See OPTIONS. </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>pid </dt>
 <dd> <p> process id for which the stack trace is to be printed. The process must be a Java process. To get a list of Java processes running on a machine, <a href="/docs/linux/man/1-jps/">jps</a>(1) may be used. </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>executable </dt>
 <dd> <p> Java executable from which the core dump was produced. <br/>
@@ -54,7 +54,7 @@ description: "jstack – Stack Trace"
 <p>For example, <i>set PATH=&lt;jdk&gt;\jre\bin\client;%PATH%</i> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>-F </dt>
 <dd> <p> Force a stack dump when &#8216;jstack [-l] pid&#8217; does not respond. </p>
@@ -77,7 +77,7 @@ description: "jstack – Stack Trace"
 </dl>
 <h2>SEE ALSO</h2>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>o</dt>
 <dd> <p> pstack(1) </p>
@@ -95,4 +95,4 @@ description: "jstack – Stack Trace"
 <h2>KNOWN BUGS</h2>
 <p>Mixed mode stack trace, the -m option, does not work with the remote debug server. </p>
 <p> <br/>
-&nbsp;<wbr> </p>
+&nbsp; </p>

@@ -13,8 +13,7 @@ description: "crypto_blkcipher_encrypt_iv – encrypt plaintext with dedicated I
 <h2>Arguments</h2>
 <p><i>desc</i></p>
 <dl>
-<dd>
-</dd><dd>reference to the block cipher handle with meta data</dd></dl>
+<dd>reference to the block cipher handle with meta data</dd></dl>
 <p> <i>dst</i></p>
 <dl>
 <dd>scatter/gather list that is filled by the cipher operation with the ciphertext</dd></dl>

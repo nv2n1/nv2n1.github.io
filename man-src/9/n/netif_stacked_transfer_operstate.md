@@ -4,6 +4,7 @@ name: "netif_stacked_transfer_operstate"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netif_stacked_transfer_operstate/"
+description: "netif_stacked_transfer_operstate - transfer operstate"
 ---
 
 netif_stacked_transfer_operstate - transfer operstate
@@ -15,7 +16,7 @@ netif_stacked_transfer_operstate - transfer operstate
 <h2>Arguments</h2>
 
 <i>rootdev</i>
-<dl><dd></dd><dd>the root or lower level device to transfer state from</dd></dl>
+<dl><dd>the root or lower level device to transfer state from</dd></dl>
  
 
  <i>dev</i>

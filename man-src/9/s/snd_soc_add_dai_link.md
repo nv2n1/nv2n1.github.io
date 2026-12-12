@@ -4,6 +4,7 @@ name: "snd_soc_add_dai_link"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_add_dai_link/"
+description: "snd_soc_add_dai_link - Add a DAI link dynamically"
 ---
 
 snd_soc_add_dai_link - Add a DAI link dynamically
@@ -15,7 +16,7 @@ snd_soc_add_dai_link - Add a DAI link dynamically
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>The ASoC card to which the DAI link is added</dd></dl>
+<dl><dd>The ASoC card to which the DAI link is added</dd></dl>
  
 
  <i>dai_link</i>

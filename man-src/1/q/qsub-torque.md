@@ -43,8 +43,7 @@ description: "qsub – submit pbs job"
 <dt>-a date_time</dt>
 <dd> Declares the time after which the job is eligible for execution.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <i> argument is in the form: </i><code> </p>
 <p> Where CC is the first two digits of the year (the century), YY is the second two digits of the year, MM is the two digits for the month, DD is the day of the month, hh is the hour, mm is the minute, and the optional SS is the seconds. </p>
 <p> If the month, is not specified, it will default to the current month if the specified day is in the future. Otherwise, the month will be set to next month. Likewise, if the day, is not specified, it will default to today if the time is in the future. Otherwise, the day will be set to tomorrow. For example, if you submit a job at 11:15am with a time of the job will be eligible to run at 11:10am tomorrow.</dd></dl>
@@ -54,8 +53,7 @@ description: "qsub – submit pbs job"
 <dd> Defines the maximum number of seconds qsub will block attempting to contact pbs_server. If pbs_server is down, or for a variety of communication failures, qsub will continually retry connecting to pbs_server for job submission. This value overrides the </i><code>CLIENTRETRY</code> parameter in <code>torque.cfg.</code> This is a non-portable TORQUE extension. Portability-minded users can use the <code>PBS_CLIENTRETRY</code> environmental variable. A negative value is interpreted as infinity. The default is 0.</dd>
 <dt>-c checkpoint_options</dt>
 <dd> Defines the options that will apply to the job. If the job executes upon a host which does not support checkpoint, these options will be ignored.</dd>
-<dt>
-</dt><dd> Valid checkpoint options are:</dd>
+<dd> Valid checkpoint options are:</dd>
 <dl>
 <dl>
 <dt>none</dt>
@@ -75,8 +73,7 @@ description: "qsub – submit pbs job"
 </dl>
 <dt>-C directive_prefix</dt>
 <dd> Defines the prefix that declares a directive to the qsub command within the script file. See the paragraph on script directives in the Extended Description section.</dd>
-<dt>
-</dt><dd> If the option is presented with a argument that is the null string, qsub will not scan the script file for directives.</dd>
+<dd> If the option is presented with a argument that is the null string, qsub will not scan the script file for directives.</dd>
 <dt>-d path</dt>
 <dd> Defines the working directory path to be used for the job. If the option is not specified, the default working directory is the home directory. This option sets the environment variable PBS_O_INITDIR.</dd>
 <dt>-D path</dt>
@@ -98,9 +95,8 @@ description: "qsub – submit pbs job"
 <dt></i><code>hostname:</code></dt>
 <dd> Where hostname specifies the name of the host that the file should be returned to. The path will be the default file name.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the <i> option is not specified or the </i><code>path_name</code> is not specified or is specified and is a directory, the default file name for the standard error stream will be used. The default name has the following form:<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>job_name.esequence_number</code><br/>
+<dd> If the <i> option is not specified or the </i><code>path_name</code> is not specified or is specified and is a directory, the default file name for the standard error stream will be used. The default name has the following form:<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;<code>job_name.esequence_number</code><br/>
  where <code>job_name</code> is the name of the job, see <i> option, and </i><code>sequence_number</code> is the job number assigned when the job is submitted.</dd>
 <dt>-f</dt>
 <dd> Specifies that the job is fault tolerant. The <i> </i><i> attribute will be set to true, which indicates that the job can survive the loss of a mom other than the &quot;mother superior&quot; mom (the first node in the exec hosts )</dd>
@@ -110,14 +106,11 @@ description: "qsub – submit pbs job"
 <dd> Declares that the job is to be run &quot;interactively&quot;. The job will be queued and scheduled as any PBS batch job, but when executed, the standard input, output, and error streams of the job are connected through qsub to the terminal session in which qsub is running. Interactive jobs are forced to not rerunable. See the &quot;Extended Description&quot; paragraph for addition information of interactive jobs.</dd>
 <dt>-j join</dt>
 <dd> Declares if the standard error stream of the job will be merged with the standard output stream of the job.</dd>
-<dt>
-</dt><dd> An option argument value of </i><code> directs that the two streams will be merged, intermixed, as standard output. An option argument value of directs that the two streams will be merged, intermixed, as standard error.</dd>
-<dt>
-</dt><dd> If the </code><i> argument is </i><code> or the option is not specified, the two streams will be two separate files.</dd>
+<dd> An option argument value of </i><code> directs that the two streams will be merged, intermixed, as standard output. An option argument value of directs that the two streams will be merged, intermixed, as standard error.</dd>
+<dd> If the </code><i> argument is </i><code> or the option is not specified, the two streams will be two separate files.</dd>
 <dt>-k keep</dt>
 <dd> Defines which (if either) of standard output or standard error will be retained on the execution host. If set for a stream, this option overrides the path name for that stream. If not set, neither stream is retained on the execution host.</dd>
-<dt>
-</dt><dd> The argument is either the single letter &quot;e&quot; or &quot;o&quot;, or the letters &quot;e&quot; and &quot;o&quot; combined in either order. Or the argument is the letter &quot;n&quot;.</dd>
+<dd> The argument is either the single letter &quot;e&quot; or &quot;o&quot;, or the letters &quot;e&quot; and &quot;o&quot; combined in either order. Or the argument is the letter &quot;n&quot;.</dd>
 <dl>
 <dl>
 <dt>e</dt>
@@ -136,10 +129,8 @@ description: "qsub – submit pbs job"
  </i><code></dd>
 <dt>-m mail_options</dt>
 <dd> Defines the set of conditions under which the execution server will send a mail message about the job. The </code><i> argument is a string which consists of either the single character &quot;</i><code>n</code>&quot;, or one or more of the characters &quot;<code>a</code>&quot;, &quot;<code>b</code>&quot;, and &quot;<code>e</code>&quot;.</dd>
-<dt>
-</dt><dd> If the character &quot;<code>n</code>&quot; is specified, no mail will be sent.</dd>
-<dt>
-</dt><dd> For the letters &quot;<code>a</code>&quot;, &quot;<code>b</code>&quot;, and &quot;<code>e</code>&quot;:</dd>
+<dd> If the character &quot;<code>n</code>&quot; is specified, no mail will be sent.</dd>
+<dd> For the letters &quot;<code>a</code>&quot;, &quot;<code>b</code>&quot;, and &quot;<code>e</code>&quot;:</dd>
 <dl>
 <dl>
 <dt>a</dt>
@@ -149,20 +140,17 @@ description: "qsub – submit pbs job"
 <dt>e</dt>
 <dd> mail is sent when the job terminates.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the <i> option is not specified, mail will be sent if the job is aborted.</dd>
+<dd> If the <i> option is not specified, mail will be sent if the job is aborted.</dd>
 <dt>-M user_list</dt>
 <dd> Declares the list of users to whom mail is sent by the execution server when it sends mail about the job.</dd>
-<dt>
-</dt><dd> The argument is of the form:<br/>
+<dd> The argument is of the form:<br/>
  </i><code><br/>
  If unset, the list defaults to the submitting user at the qsub host, i.e. the job owner.</dd>
 <dt>-n</dt>
 <dd> Specifies that the job has exclusive access to the nodes it is executing on. This is intended to be used in conjunction with a scheduler that enforces exclusive access, and it tells the cpuset to give the job access to all of that node&#8217;s resources.</dd>
 <dt>-N name</dt>
 <dd> Declares a name for the job. The name specified may be up to and including 15 characters in length. It must consist of printable, non white space characters with the first character alphabetic.</dd>
-<dt>
-</dt><dd> If the </code><i> option is not specified, the job name will be the base name of the job script file specified on the command line. If no script file name was specified and the script was read from the standard input, then the job name will be set to </i><code></dd>
+<dd> If the </code><i> option is not specified, the job name will be the base name of the job script file specified on the command line. If no script file name was specified and the script was read from the standard input, then the job name will be set to </i><code></dd>
 <dt>-o path</dt>
 <dd> Defines the path to be used for the standard output stream of the batch job. The </code><i> argument is of the form:<br/>
  </i><code><br/>
@@ -180,9 +168,8 @@ description: "qsub – submit pbs job"
 <dt></i><code>hostname:</code></dt>
 <dd> Where hostname specifies the name of the host that the file should be returned to. The path will be the default file name.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the <i> option is not specified or the </i><code>path_name</code> is not specified or is specified and is a directory, the default file name for the standard output stream will be used. The default name has the following form:<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>job_name.osequence_number</code><br/>
+<dd> If the <i> option is not specified or the </i><code>path_name</code> is not specified or is specified and is a directory, the default file name for the standard output stream will be used. The default name has the following form:<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp;<code>job_name.osequence_number</code><br/>
  where <code>job_name</code> is the name of the job, see <i> option, and </i><code>sequence_number</code> is the job number assigned when the job is submitted.</dd>
 <dt>-p priority</dt>
 <dd> Defines the priority of the job. The <i> argument must be a integer between -1024 and +1023 inclusive. The default is no priority which is equivalent to a priority of zero.</dd>
@@ -190,58 +177,41 @@ description: "qsub – submit pbs job"
 <dd> Proxy user for whom the job should be submitted. This option is only available for the super user.</dd>
 <dt>-q destination</dt>
 <dd> Defines the destination of the job. The names a queue, a server, or a queue at a server.</dd>
-<dt>
-</dt><dd> The qsub command will submit the script to the server defined by the argument. If the destination is a routing queue,</i> the job may be routed by the server to a new destination.</dd>
-<dt>
-</dt><dd> If the <i> option is not specified, the qsub command will submit the script to the default server. See PBS_DEFAULT under the Environment Variables section on this man page and the PBS ERS section 2.7.4, &quot;Default Server&quot;.</dd>
-<dt>
-</dt><dd> If the option is specified, it is in one of the following three forms:<br/>
+<dd> The qsub command will submit the script to the server defined by the argument. If the destination is a routing queue,</i> the job may be routed by the server to a new destination.</dd>
+<dd> If the <i> option is not specified, the qsub command will submit the script to the default server. See PBS_DEFAULT under the Environment Variables section on this man page and the PBS ERS section 2.7.4, &quot;Default Server&quot;.</dd>
+<dd> If the option is specified, it is in one of the following three forms:<br/>
  </i><code> </dd>
-<dt>
-</dt><dd> If the </code><i> argument names a queue and does not name a server, the job will be submitted to the named queue at the default server.</dd>
-<dt>
-</dt><dd> If the argument names a server and does not name a queue, the job will be submitted to the default queue at the named server.</dd>
-<dt>
-</dt><dd> If the argument names both a queue and a server, the job will be submitted to the named queue at the named server.</dd>
+<dd> If the </code><i> argument names a queue and does not name a server, the job will be submitted to the named queue at the default server.</dd>
+<dd> If the argument names a server and does not name a queue, the job will be submitted to the default queue at the named server.</dd>
+<dd> If the argument names both a queue and a server, the job will be submitted to the named queue at the named server.</dd>
 <dt>-r y|n</dt>
 <dd> Declares whether the job is rerunable. See the </i><code>qrerun</code> command. The option argument is a single character, either <code> or</dd>
-<dt>
-</dt><dd> If the argument is &quot;y</code>&quot;, the job is rerunable. If the argument is &quot;<code>n</code>&quot;, the job is not rerunable. The default value is &#8216;y&#8217;, rerunable.</dd>
+<dd> If the argument is &quot;y</code>&quot;, the job is rerunable. If the argument is &quot;<code>n</code>&quot;, the job is not rerunable. The default value is &#8216;y&#8217;, rerunable.</dd>
 <dt>-S path_list</dt>
 <dd> Declares the shell that interprets the job script.</dd>
-<dt>
-</dt><dd> The option argument <i> is in the form:<br/>
+<dd> The option argument <i> is in the form:<br/>
  </i><code><br/>
  Only one path may be specified for any host named. Only one path may be specified without the corresponding host name. The path selected will be the one with the host name that matched the name of the execution host. If no matching host is found, then the path specified without a host will be selected, if present.</dd>
-<dt>
-</dt><dd> If the </code><i> option is not specified, the option argument is the null string, or no entry from the is selected, the execution will use the user&#8217;s login shell on the execution host.</dd>
+<dd> If the </code><i> option is not specified, the option argument is the null string, or no entry from the is selected, the execution will use the user&#8217;s login shell on the execution host.</dd>
 <dt>-t array_request</dt>
 <dd> Specifies the task ids of a job array. Single task arrays are allowed.</dd>
-<dt>
-</dt><dd> The argument is an integer id or a range of integers. Multiple ids or id ranges can be combined in a comma delimted list. Examples : -t 1-100 or -t 1,10,50-100</dd>
-<dt>
-</dt><dd> An optional slot limit can be specified to limit the amount of jobs that can run concurrently in the job array. The default value is unlimited. The slot limit must be the last thing specified in the array_request and is delimited from the array by a percent sign (%).</dd>
-<dt>
-</dt><dd> qsub script.sh -t 0-299%5</dd>
-<dt>
-</dt><dd> This sets the slot limit to 5. Only 5 jobs from this array can run at the same time.</dd>
-<dt>
-</dt><dd> Note: You can use qalter to modify slot limits on an array. The server parameter max_slot_limit can be used to set a global slot limit policy.</dd>
+<dd> The argument is an integer id or a range of integers. Multiple ids or id ranges can be combined in a comma delimted list. Examples : -t 1-100 or -t 1,10,50-100</dd>
+<dd> An optional slot limit can be specified to limit the amount of jobs that can run concurrently in the job array. The default value is unlimited. The slot limit must be the last thing specified in the array_request and is delimited from the array by a percent sign (%).</dd>
+<dd> qsub script.sh -t 0-299%5</dd>
+<dd> This sets the slot limit to 5. Only 5 jobs from this array can run at the same time.</dd>
+<dd> Note: You can use qalter to modify slot limits on an array. The server parameter max_slot_limit can be used to set a global slot limit policy.</dd>
 <dt>-T script_name</dt>
 <dd> Allows for per job prologue and epilogue scripts. The full script name will be prologue.[name] or epilogue.[name]. For the job submission, only request the name of the prologue or epilogue script.</dd>
-<dt>
-</dt><dd> Example: </i><code><br/>
+<dd> Example: </i><code><br/>
  Specifies to use the script prologue.prescript</dd>
 <dt>-u user_list</dt>
 <dd> Defines the user name under which the job is to run on the execution system.</dd>
-<dt>
-</dt><dd> The </code><i> argument is of the form:<br/>
+<dd> The </code><i> argument is of the form:<br/>
  </i><code><br/>
  Only one user name may be given per specified host. Only one of the specifications may be supplied without the corresponding specification. That user name will used for execution on any host not named in the argument list. If unset, the user list defaults to the user who is running qsub.</dd>
 <dt>-v variable_list</dt>
 <dd> Expands the list of environment variables that are exported to the job.</dd>
-<dt>
-</dt><dd> In addition to the variables described in the &quot;Description&quot; section above, </code><i> names environment variables from the qsub command environment which are made available to the job when it executes. The is a comma separated list of strings of the form </i><code> or These variables and their values are passed to the job.</dd>
+<dd> In addition to the variables described in the &quot;Description&quot; section above, </code><i> names environment variables from the qsub command environment which are made available to the job when it executes. The is a comma separated list of strings of the form </i><code> or These variables and their values are passed to the job.</dd>
 <dt>-V</dt>
 <dd> Declares that all environment variables in the qsub command&#8217;s environment are to be exported to the batch job.</dd>
 <dt>-w path</dt>
@@ -250,10 +220,8 @@ description: "qsub – submit pbs job"
 <dd> The -W option allows for the specification of additional job attributes. The general syntax of the -W is in the form:<br/>
  </i><code><br/>
  Note if white space occurs anywhere within the option argument string or the equal sign, &quot;=&quot;, occurs within an </code><i> string, then the string must be enclosed with either single or double quote marks.</dd>
-<dt>
-</dt><dd> PBS currently supports the following attributes within the -W option.</dd>
-<dt>
-</dt><dd> </i><code><br/>
+<dd> PBS currently supports the following attributes within the -W option.</dd>
+<dd> </i><code><br/>
  Defines the dependency between this and other jobs. The </code><i> is in the form:<br/>
  </i><code><br/>
  The </code><i>argument</i> is either a numeric count or a PBS job id according to <i>type .</i> If argument is a count, it must be greater than 0. If it is a job id and not fully specified in the form <code> it will be expanded according to the default server rules which apply to job IDs on most commands. If </code><i>argument</i> is null (the preceding colon need not be specified), the dependency of the corresponding type is cleared (unset).</dd>
@@ -281,8 +249,7 @@ description: "qsub – submit pbs job"
 <dd> If this job terminates execution with errors, then jobs <code>jobid&#8230;</code> may begin. See the csh warning under &quot;Extended Description&quot;.</dd>
 <dt><code>beforeany:jobid[:jobid&#8230;]</code></dt>
 <dd> When this job terminates execution, jobs <code>jobid&#8230;</code> may begin.</dd>
-<dt>
-</dt><dd> If any of the <code>before</code> forms are used, the jobs referenced by <code>jobid</code> must have been submitted with a dependency type of <code>on</code>.</dd>
+<dd> If any of the <code>before</code> forms are used, the jobs referenced by <code>jobid</code> must have been submitted with a dependency type of <code>on</code>.</dd>
 <dt><code>Array Dependencies</code></dt>
 <dd> It is now possible to have a job depend on an array. These dependencies are in the form depend=arraydep:arrayid[num]. If [num] is not present, then the dependencies applies to the entire array. If [num] is present, then num means the number of jobs that must meet the condition for the dependency to be satisfied.</dd>
 <dt><code>afterstartarray:arrayid[count]</code></dt>
@@ -301,22 +268,18 @@ description: "qsub – submit pbs job"
 <dd> This job may be scheduled for execution only before jobs in <i>arrayid</i> have terminated with errors.</dd>
 <dt><code>beforeanyarray:arrayid[count]</code></dt>
 <dd> This job may be scheduled for execution before jobs in <i>array id</i> have terminated, with or without errors.</dd>
-<dt>
-</dt><dd> If any of the <code>before</code> forms are used, the jobs referenced by <code>jobid</code> must have the same owner as the job being submitted. Otherwise, the dependency is ignored.</dd></dl>
+<dd> If any of the <code>before</code> forms are used, the jobs referenced by <code>jobid</code> must have the same owner as the job being submitted. Otherwise, the dependency is ignored.</dd></dl>
 <p> Error processing of the existence, state, or condition of the job on which the newly submitted job is a deferred service, i.e. the check is performed after the job is queued. If an error is detected, the new job will be deleted by the server. Mail will be sent to the job submitter stating the error. </p>
 <p> Dependency examples:<br/>
  <code> </p>
 </dl>
-<dt>
-</dt><dd>
+<dd>
  Defines the group name under which the job is to run on the execution system. The </code><i> argument is of the form:<br/>
  </i><code><br/>
  Only one group name may be given per specified host. Only one of the specifications may be supplied without the corresponding specification. That group name will used for execution on any host not named in the argument list. If not set, the </code><i> </i><i> defaults to the primary group of the user under which the job will be run.</dd>
-<dt>
-</dt><dd> </i><code><br/>
+<dd> </i><code><br/>
  If the interactive attribute is specified, the job is an interactive job. The -I option is a alternative method of specifying this attribute.</dd>
-<dt>
-</dt><dd>
+<dd>
 <p> Specifies which files are staged (copied) in before job start or staged out after the job completes execution. On completion of the job, all staged-in and staged-out files are removed from the execution system. The </code><i> is in the form<br/>
  </i><code><br/>
  regardless of the direction of the copy. The name is the name of the file on the system where the job executed. It may be an absolute path or relative to the home directory of the user. The name is the destination name on the host specified by The name may be absolute or relative to the user&#8217;s home directory on the destination host. The use of wildcards in the file name is not recommended. The file names map to a remote copy program (rcp) call on the execution system in the follow manner:<br/>
@@ -324,8 +287,7 @@ description: "qsub – submit pbs job"
  For stageout: rcp local_file hostname:remote_file<br/>
  Data staging examples: </p>
 <p> If TORQUE has been compiled with wordexp support, then variables can be used in the specified paths. Currently only $PBS_JOBID, $HOME, and $TMPDIR are supported for stagein.</p>
-</dd><dt>
-</dt><dd>
+</dd><dd>
  Sets umask used to create stdout and stderr spool files in pbs_mom spool directory. Values starting with 0 are treated as octal values, otherwise the value is treated as a decimal umask value. </dd>
 <dt>-x</dt>
 <dd> When running an interactive job, the -x flag makes it so that the script won&#8217;t be parsed for PBS directives, but instead will be a command that is launched once the interactive job has started. The job will terminate at the completion of this command.</dd>
@@ -380,8 +342,7 @@ description: "qsub – submit pbs job"
 <p> If an option is present in a directive and not on the command line, that option and its argument, if any, will be processed as if it had occurred on the command line. </p>
 <p> The directive prefix string will be determined in order of preference from:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The value of the <i> option argument if the option is specified on the command line. </p>
 <p> The value of the environment variable </i><code>PBS_DPREFIX </code> if it is defined. </p>
 <p> The four character string <code> </p>

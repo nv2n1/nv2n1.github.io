@@ -15,7 +15,7 @@ description: "gksu-properties – Configure the behaviour of gksu"
 <p> This manual page documents briefly the <code>gksu-properties</code> command. </p>
 <p> <code>gksu-properties </code> allows you to define how <code><a href="/docs/linux/man/1-gksu/">gksu</a></code>(1) grants the privileges and locks your input devices (mouse, keyboard&#8230;). </p>
 <h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-gksu/">gksu</a></code>(1),&nbsp;<wbr><code>su</code>&nbsp;<wbr>(1),<code>&nbsp;<wbr><a href="/docs/linux/man/1-sudo/">sudo</a></code>(1) </p>
+<p> <code><a href="/docs/linux/man/1-gksu/">gksu</a></code>(1),&nbsp;<code>su</code>&nbsp;(1),<code>&nbsp;<a href="/docs/linux/man/1-sudo/">sudo</a></code>(1) </p>
 <h2>AUTHORS</h2>
 <p> Gustavo Noronha Silva &lt;kov [at] debian.org&gt;<br/>
  Allan Douglas &lt;allan_douglas [at] gmx.net&gt; </p>

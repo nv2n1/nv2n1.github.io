@@ -39,7 +39,7 @@ description: "alsa-info.sh – command-line utility to gather information about 
 </dl>
 <h2>Examples</h2>
 <dl>
-<dt><code>alsa-info.sh &#8211;no-upload</code></dt>
+<dt><code>alsa-info.sh --no-upload</code></dt>
 <dd>Will gather all information and show the output file. </dd>
 </dl>
 <h2>See Also</h2>

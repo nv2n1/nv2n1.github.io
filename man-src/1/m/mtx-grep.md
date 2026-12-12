@@ -10,24 +10,24 @@ description: "mtx-grep – Simple Grepper"
 
 <p>&nbsp;mtx-grep &#8211; Simple Grepper </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script grep [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script grep [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>Simple Grepper</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;pattern</code></dt>
+<dt><code>--pattern</code></dt>
 <dd> search for pattern (optional)</dd>
-<dt><code>&#8211;count</code></dt>
+<dt><code>--count</code></dt>
 <dd> count matches only</dd>
-<dt><code>&#8211;nocomment</code></dt>
+<dt><code>--nocomment</code></dt>
 <dd> skip lines that start with %% or #</dd>
-<dt><code>&#8211;n</code></dt>
+<dt><code>--n</code></dt>
 <dd> show at most n matches</dd>
-<dt><code>&#8211;first</code></dt>
+<dt><code>--first</code></dt>
 <dd> only show first match</dd>
-<dt><code>&#8211;match</code></dt>
+<dt><code>--match</code></dt>
 <dd> return the match (if it is one)</dd>
-<dt><code>&#8211;xml</code></dt>
+<dt><code>--xml</code></dt>
 <dd> pattern is lpath expression</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

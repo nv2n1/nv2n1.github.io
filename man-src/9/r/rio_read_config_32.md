@@ -13,8 +13,7 @@ description: "rio_read_config_32 – Read 32 bits from configuration space"
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device</dd></dl>
+<dd>RIO device</dd></dl>
 <p> <i>offset</i></p>
 <dl>
 <dd>Offset into device configuration space</dd></dl>

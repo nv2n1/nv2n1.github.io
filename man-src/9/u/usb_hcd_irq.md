@@ -10,12 +10,11 @@ description: "usb_hcd_irq – hook IRQs to HCD framework (bus glue)"
 <p>usb_hcd_irq &#8211; hook IRQs to HCD framework (bus glue)</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>irqreturn_t usb_hcd_irq(int&nbsp;<wbr></code><i>irq</i><code>, void&nbsp;<wbr>*&nbsp;<wbr></code><i>__hcd</i><code>);</code></dt></dl>
+<dt> <code>irqreturn_t usb_hcd_irq(int&nbsp;</code><i>irq</i><code>, void&nbsp;*&nbsp;</code><i>__hcd</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>irq</i></p>
 <dl>
-<dd>
-</dd><dd>the IRQ being raised</dd></dl>
+<dd>the IRQ being raised</dd></dl>
 <p> <i>__hcd</i></p>
 <dl>
 <dd>pointer to the HCD whose IRQ is being signaled</dd></dl>

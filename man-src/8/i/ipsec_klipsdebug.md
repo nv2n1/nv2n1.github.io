@@ -19,7 +19,7 @@ description: "ipsec_klipsdebug – set KLIPS and MAST debug features and level. 
 <dd><i>ipsec klipsdebug</i> &#8211;version</dd></dl>
 <h2>Description</h2>
 <p><i>Klipsdebug</i></p>
-<dd>sets and clears flags that control various parts of the debugging output of Klips (the kernel portion of FreeS/WAN IPSEC). The form with no additional arguments lists the present contents of /proc/net/ipsec_klipsdebug. The <code>&#8211;set</code> form turns the specified flag on, while the <code>&#8211;clear</code> form turns the specified flag off. The <code>&#8211;all</code> form turns all flags on except verbose, while the <code>&#8211;none</code> form turns all flags off. </dd>
+<dd>sets and clears flags that control various parts of the debugging output of Klips (the kernel portion of FreeS/WAN IPSEC). The form with no additional arguments lists the present contents of /proc/net/ipsec_klipsdebug. The <code>--set</code> form turns the specified flag on, while the <code>--clear</code> form turns the specified flag off. The <code>--all</code> form turns all flags on except verbose, while the <code>--none</code> form turns all flags off. </dd>
 <p> The current flag names are: </p>
 <p> <code>tunnel</code></p>
 <dl>
@@ -54,13 +54,13 @@ description: "ipsec_klipsdebug – set KLIPS and MAST debug features and level. 
 <p> <code>verbose</code></p>
 <dl>
 <dd>give even more information, BEWARE: a)this will print authentication and encryption keys in the logs b)this will probably trample the 4k kernel printk buffer giving inaccurate output</dd></dl>
-<p> All Klips debug output appears as <code>kernel.info</code> messages to <code>syslogd</code>(8). Most systems are set up to log these messages to /var/log/messages. Beware that <code>klipsdebug</code><code>&#8211;all</code> produces a lot of output and the log file will grow quickly. </p>
+<p> All Klips debug output appears as <code>kernel.info</code> messages to <code>syslogd</code>(8). Most systems are set up to log these messages to /var/log/messages. Beware that <code>klipsdebug</code><code>--all</code> produces a lot of output and the log file will grow quickly. </p>
 <p> The file format for /proc/net/ipsec_klipsdebug is discussed in <a href="/docs/linux/man/5-ipsec_klipsdebug/">ipsec_klipsdebug</a>(5).</p>
 <h2>Examples</h2>
-<p><code>klipsdebug &#8211;all</code></p>
+<p><code>klipsdebug --all</code></p>
 <dl>
 <dd>turns on all KLIPS debugging except verbose.</dd></dl>
-<p> <code>klipsdebug &#8211;clear tunnel</code></p>
+<p> <code>klipsdebug --clear tunnel</code></p>
 <dl>
 <dd>turns off only the <code>tunnel</code> debugging messages.</dd></dl>
 <h2>Files</h2>

@@ -5,6 +5,7 @@ name: "perlbeos"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlbeos/"
+description: "perlbeos - Perl version 5.8+ on BeOS"
 ---
 
 perlbeos - Perl version 5.8+ on BeOS 

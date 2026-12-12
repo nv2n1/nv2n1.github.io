@@ -10,7 +10,7 @@ description: "ipsec__stackmanager – internal script to bring up kernel compone
 <p>ipsec__stackmanager &#8211; internal script to bring up kernel components for Libreswan</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ipsec</code> <i>_stackmanager start</i>&nbsp;<wbr>[&#8211;netkey]</dt>
+<dt> <code>ipsec</code> <i>_stackmanager start</i>&nbsp;[&#8211;netkey]</dt>
 <dt> <code>ipsec</code> <i>_stackmanager stop</i></dt></dl>
 <h2>Description</h2>
 <p><i>ipsec _stackmanager</i></p>

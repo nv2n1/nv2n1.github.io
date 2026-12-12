@@ -4,6 +4,7 @@ name: "stdbad_exceptionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbad_exceptionoperator/"
+description: "std::bad_exception::operator= - std::bad_exception::operator="
 ---
 
 std::bad_exception::operator= - std::bad_exception::operator=

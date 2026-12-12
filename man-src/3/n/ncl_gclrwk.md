@@ -4,6 +4,7 @@ name: "ncl_gclrwk"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gclrwk/"
+description: "GCLRWK (Clear workstation) - clears a workstation."
 ---
 
 GCLRWK (Clear workstation) - clears a workstation.
@@ -15,7 +16,7 @@ GCLRWK (Clear workstation) - clears a workstation.
 </dt><dd>(Integer, Input) - A number identifying the workstation to be cleared. WKID must be the same as that used in some previous GOPWK call.
 </dd><dt>COFL
 </dt><dd>(Integer, Input) - Clear the workstation display surface. Options are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>0
+</dd><dl COMPACT><dl COMPACT><dt>0
 </dt><dd>Check to see if the display surface is empty. If so, do not issue a clear surface command.
 </dd><dt>1
 </dt><dd>Issue a clear surface command whether the surface has been written to or not.</dd></dl></dl>

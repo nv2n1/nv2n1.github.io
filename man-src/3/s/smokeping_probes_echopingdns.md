@@ -4,6 +4,7 @@ name: "smokeping_probes_echopingdns"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_echopingdns/"
+description: "Smokeping::probes::EchoPingDNS - an echoping (1) probe for SmokePing"
 ---
 
 Smokeping::probes::EchoPingDNS - an 

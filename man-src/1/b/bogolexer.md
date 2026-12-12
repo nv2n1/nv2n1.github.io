@@ -11,7 +11,7 @@ description: "bogolexer – Utility program for separating email messages into t
 <p> bogolexer &#8211; Utility program for separating email messages into tokens </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>bogolexer</code> [-p] [-q] [-h] [-n] [-v] [-x&nbsp;<wbr><i>flags</i>] [-c&nbsp;<wbr><i>file</i>] [-C] [-D] [-I&nbsp;<wbr><i>file</i>] [-O&nbsp;<wbr><i>file</i>] [-V]</dt></dl>
+<dt> <code>bogolexer</code> [-p] [-q] [-h] [-n] [-v] [-x&nbsp;<i>flags</i>] [-c&nbsp;<i>file</i>] [-C] [-D] [-I&nbsp;<i>file</i>] [-O&nbsp;<i>file</i>] [-V]</dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>Bogolexer is part of the bogofilter Bayesian spam filter package. </dd>
 <p> It is used to separate messages into tokens and to test new versions of the lexer.l code.</p>
@@ -38,6 +38,5 @@ description: "bogolexer – Utility program for separating email messages into t
 <dt> 1.</dt>
 <dd> the bogofilter project page</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://bogofilter.sourceforge.net/">http://bogofilter.sourceforge.net/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://bogofilter.sourceforge.net/">http://bogofilter.sourceforge.net/</a></dd></dl>
 </dl>

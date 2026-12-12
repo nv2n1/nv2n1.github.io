@@ -4,6 +4,7 @@ name: "ncl_lbseti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_lbseti/"
+description: "LBSETI - Gives an integer value to an internal parameter of Labelbar."
 ---
 
 LBSETI - Gives an integer value to an internal parameter of Labelbar. 

@@ -4,6 +4,7 @@ name: "stdchars_format"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchars_format/"
+description: "std::chars_format - std::chars_format"
 ---
 
 std::chars_format - std::chars_format
@@ -22,8 +23,8 @@ A BitmaskType used to specify floating-point formatting for std::to_chars and st
 <h2>See also</h2>
 
 to_chars converts an integer or floating-point value to a character sequence 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 
 from_chars converts a character sequence to an integer or floating-point value 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 

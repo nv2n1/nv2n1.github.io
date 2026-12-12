@@ -11,12 +11,11 @@ description: "XkbCopyKeyType – Copy one XkbKeyTypeRec structures"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Status XkbCopyKeyType</code> <code>(XkbKeyTypePtr </code><i>from</i><code>,</code> <code>XkbKeyTypePtr </code><i>into</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; from</i></dt>
-<dd>
-</dd><dd>pointer to XkbKeyTypeRec to be copied</dd>
+<dd>pointer to XkbKeyTypeRec to be copied</dd>
 <dt><i>&#8211; into</i></dt>
 <dd>pointer to XkbKeyTypeRec to be changed</dd></dl>
 <h2>Description</h2>

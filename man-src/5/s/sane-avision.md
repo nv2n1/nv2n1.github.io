@@ -9,7 +9,7 @@ description: "sane-avision – SANE backend for Avision branded and Avision OEM 
 
 <p>sane-avision &#8211; SANE backend for Avision branded and Avision OEM (HP, Minolta, Mitsubishi, UMAX and possibly more) flatbed and film scanners.</p>
 <h2>Description</h2>
-<p>The <code>sane-avision</code> library implements a SANE (Scanner Access Now Easy) backend that provides access to various Avision scanners and the Avision OEM scanners labelled by HP, Minolta, Mitsubishi or Fujitsu. It is fully big-endian aware and in everyday use on PowerPC and SPARC systems. <code>I suggest you hold one hand on the power-button of the scanner while</code> <code>you try the first scans &#8211; especially with film-scanners!</code> </p>
+<p>The <code>sane-avision</code> library implements a SANE (Scanner Access Now Easy) backend that provides access to various Avision scanners and the Avision OEM scanners labelled by HP, Minolta, Mitsubishi or Fujitsu. It is fully big-endian aware and in everyday use on PowerPC and SPARC systems. <code>I suggest you hold one hand on the power-button of the scanner while</code> <code>you try the first scans -- especially with film-scanners!</code> </p>
 <h2>Configuration</h2>
 <p>The configuration file for this backend resides in <i>/etc/sane.d/avision.conf</i>. </p>
 <p> Its contents is a list of device names that correspond to Avision and Avision compatible scanners and backend-options. Empty lines and lines starting with a hash mark (#) are ignored. A sample configuration file is shown below: </p>

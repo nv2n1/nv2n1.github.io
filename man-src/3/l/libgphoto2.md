@@ -20,7 +20,7 @@ description: "libgphoto2 – cross-platform digital camera library"
 <dl>
 <dt><i>~/.gphoto/settings</i></dt>
 <dd> Here gphoto2 applications may store their configuration used to access gphoto2.</dd></dl>
-<p> To track down errors, you can add the <code>&#8211;debug</code> parameter to the <code>gphoto2</code> command line and, if dealing with USB problems, setting the environment variable <code>USB_DEBUG</code><i>=1</i>.</p>
+<p> To track down errors, you can add the <code>--debug</code> parameter to the <code>gphoto2</code> command line and, if dealing with USB problems, setting the environment variable <code>USB_DEBUG</code><i>=1</i>.</p>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>
 <dt><code>CAMLIBS</code></dt>

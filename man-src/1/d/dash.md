@@ -106,11 +106,11 @@ description: "dash – command interpreter (shell)"
 <p> Reserved words are words that have special meaning to the shell and are recognized at the beginning of a line and after a control operator. The following are reserved words: </p>
 <dl>
 <dt><code>! Ta </code>elif Ta fi Ta while Ta case </dt>
-<dd>  </dd>
+
 <dt><code>else Ta </code>for Ta then Ta { Ta } </dt>
-<dd>  </dd>
+
 <dt><code>do Ta </code>done Ta until Ta if Ta esac </dt>
-<dd>  </dd></dl>
+</dl>
 <p> Their meaning is discussed later.  </p>
 <h3>Aliases</h3>
 <p> An alias is a name and corresponding value set using the <a href="/docs/linux/man/1-alias/">alias</a>(1) builtin command. Whenever a reserved word may occur (see above), and after checking for reserved words, the shell checks the word to see if it matches an alias. If it does, it replaces it in the input stream with its value. For example, if there is an alias called ``lf&#8217;&#8216; with the value ``ls -F&#8217;&#8216; then the input: </p>
@@ -412,7 +412,7 @@ esac
 <p> This section lists the builtin commands which are builtin because they need to perform some operation that can&#8217;t be performed by a separate process. In addition to these, there are several other commands that may be builtin for efficiency (e.g. <a href="/docs/linux/man/1-printf/">printf</a>(1), <a href="/docs/linux/man/1-echo/">echo</a>(1), <a href="/docs/linux/man/1-test/">test</a>(1), etc). </p>
 <dl>
 <dt><code>:</code></dt>
-<dd>  </dd>
+
 <dt><code>true</code></dt>
 <dd> <p> A null command that returns a 0 (true) exit value. </p>
  </dd>
@@ -426,7 +426,7 @@ esac
 <dd> <p> Continue the specified jobs (or the current job if no jobs are given) in the background. </p>
  </dd>
 <dt><code> command</code> [-<code>p</code> ] [-<code>v</code> ] [-<code>V</code> ] <i>command</i> [<i>arg ...</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Execute the specified command but ignore shell functions when searching for it. (This is useful when you have a shell function with the same name as a builtin command.) </p>
  </dd>
 <dl>
@@ -440,13 +440,13 @@ esac
 <dd> <p> Do not execute the command but search for the command and print the absolute pathname of utilities, the name for builtins or the expansion of aliases. </p>
  </dd></dl>
 <dt><code>cd </code><i>file ...</i></dt>
-<dd>  </dd>
+
 <dt><code> cd </code>[-<code>LP</code> ] [<i>directory</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Switch to the specified directory (default <code>HOME )</code> If an entry for <code>CDPATH</code> appears in the environment of the <code>cd</code> command or the shell variable <code>CDPATH</code> is set and the directory name does not begin with a slash, then the directories listed in <code>CDPATH</code> will be searched for the specified directory. The format of <code>CDPATH</code> is the same as that of <code>PATH</code> If a single dash is specified as the argument, it will be replaced by the value of <code>OLDPWD</code> The <code>cd</code> command will print out the name of the directory that it actually switched to if this is different from the name that the user gave. These may be different either because the <code>CDPATH</code> mechanism was used or because the argument is a single dash. The -<code>P</code> option causes the physical directory structure to be used, that is, all symbolic links are resolved to their respective values. The -<code>L</code> option turns off the effect of any preceding -<code>P</code> options. </p>
  </dd>
 <dt><code> echo </code>[-<code>n</code> ] <i>args...</i></dt>
-<dd>  </dd>
+
 <dd> <p> Print the arguments on the standard output, separated by spaces. Unless the -<code>n</code> option is present, a newline is output following the arguments. </p>
 <p> If any of the following sequences of characters is encountered during output, the sequence is not output. Instead, the specified action is performed: </p>
  </dd>
@@ -492,7 +492,7 @@ esac
 <dd> <p> Terminate the shell process. If <i>exitstatus</i> is given it is used as the exit status of the shell; otherwise the exit status of the preceding command is used. </p>
  </dd>
 <dt><code>export </code><i>name ...</i></dt>
-<dd>  </dd>
+
 <dt><code>export -p</code></dt>
 <dd> <p> The specified names are exported so that they will appear in the environment of subsequent commands. The only way to un-export a variable is to unset it. The shell allows the value of a variable to be set at the same time it is exported by writing </p>
 <blockquote><p> <code>export name=value</code> </p>
@@ -500,11 +500,11 @@ esac
 <p> With no arguments the export command lists the names of all exported variables. With the -<code>p</code> option specified the output will be formatted suitably for non-interactive use. </p>
  </dd>
 <dt><code> fc </code>[-<code>e </code><i>editor</i> ] [<i>first </i>[<i>last</i> ] ] </dt>
-<dd>  </dd>
+
 <dt><code> fc -l</code> [-<code>nr</code> ] [<i>first </i>[<i>last</i> ] ] </dt>
-<dd>  </dd>
+
 <dt><code> fc -s </code>[<i>old=new</i> ] [<i>first</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> The <code>fc</code> builtin lists, or edits and re-executes, commands previously entered to an interactive shell. </p>
  </dd>
 <dl>
@@ -524,7 +524,7 @@ esac
 <dd> <p> Re-execute the command without invoking an editor. </p>
  </dd>
 <dt><code>first</code></dt>
-<dd>  </dd>
+
 <dt><code>last</code></dt>
 <dd> <p> Select the commands to list or edit. The number of previous commands that can be accessed are determined by the value of the <code>HISTSIZE</code> variable. The value of first or last or both are one of the following: </p>
  </dd>
@@ -584,12 +584,12 @@ cmd -a -carg -- file file
 <dd> <p> builtin command remembers what the current directory is rather than recomputing it each time. This makes it faster. However, if the current directory is renamed, the builtin version of <code>pwd</code> will continue to print the old name for the directory. The -<code>P</code> option causes the physical value of the current working directory to be shown, that is, all symbolic links are resolved to their respective values. The -<code>L</code> option turns off the effect of any preceding -<code>P</code> options. </p>
  </dd>
 <dt><code> read </code>[-<code>p </code><i>prompt</i> ] [-<code>r</code> ] <i>variable</i> [<i>...</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> The prompt is printed if the -<code>p</code> option is specified and the standard input is a terminal. Then a line is read from the standard input. The trailing newline is deleted from the line and the line is split as described in the section on word splitting above, and the pieces are assigned to the variables in order. At least one variable must be specified. If there are more pieces than variables, the remaining pieces (along with the characters in <code>IFS</code> that separated them) are assigned to the last variable. If there are more variables than pieces, the remaining variables are assigned the null string. The <code>read</code> builtin will indicate success unless EOF is encountered on input, in which case failure is returned. </p>
 <p> By default, unless the -<code>r</code> option is specified, the backslash ``\&#8216;&#8216; acts as an escape character, causing the following character to be treated literally. If a backslash is followed by a newline, the backslash and the newline will be deleted. </p>
  </dd>
 <dt><code>readonly </code><i>name ...</i></dt>
-<dd>  </dd>
+
 <dt><code>readonly -p</code></dt>
 <dd> <p> The specified names are marked as read only, so that they cannot be subsequently modified or unset. The shell allows the value of a variable to be set at the same time it is marked read only by writing </p>
 <blockquote><p> <code>readonly name=value</code> </p>
@@ -643,7 +643,7 @@ cmd -a -carg -- file file
 <p> Each format specification is introduced by the percent character (``%&#8216;&#8216;). The remainder of the format specification includes, in the following order: </p>
 <dl>
 <dt><code>&quot;Zero or more of the following flags:&quot;</code></dt>
-<dd>  </dd>
+
 <dl>
 <dt><code>#</code></dt>
 <dd> <p> A `#&#8216; character specifying that the value should be printed in an ``alternative form&#8217;&#8216;. For <code>b</code> <code>c</code> <code>d</code> and <code>s</code> formats, this option has no effect. For the <code>o</code> format the precision of the number is increased to force the first character of the output string to a zero. For the <code>x</code> (<code>X</code> ) format, a non-zero result has the string <code>0x</code> (<code>0X</code> ) prepended to it. For <code>e </code> <code>E</code> <code>f </code> <code>g</code> and <code>G</code> formats, the result will always contain a decimal point, even if no digits follow the point (normally, a decimal point only appears in the results of those formats if a digit follows the decimal point). For <code>g</code> and <code>G</code> formats, trailing zeros are not removed from the result as they would otherwise be. </p>
@@ -706,7 +706,7 @@ cmd -a -carg -- file file
  </dd></dl>
 <p> In no case does a non-existent or small field width cause truncation of a field; padding takes place only if the specified field width exceeds the actual width. </p>
 <dt><code> set</code> [{ -<code>options | +options | --</code><i>arg ...</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> The <code>set</code> command performs three different functions. </p>
 <p> With no arguments, it lists the values of all shell variables. </p>
 <p> If options are given, it sets the specified option flags, or clears them as described in the section called Sx Argument List Processing . As a special case, if the option is -o or +o and no argument is supplied, the shell prints the settings of all its options. If the option is -o, the settings are printed in a human-readable format; if the option is +o, the settings are printed in a format suitable for reinput to the shell to affect the same option settings. </p>
@@ -716,7 +716,7 @@ cmd -a -carg -- file file
 <dd> <p> Shift the positional parameters n times. A <code>shift</code> sets the value of <i>$1</i> to the value of <i>$2</i> the value of <i>$2</i> to the value of <i>$3</i> and so on, decreasing the value of <i>$#</i> by one. If n is greater than the number of positional parameters, <code>shift</code> will issue an error message, and exit with return status 2. </p>
  </dd>
 <dt><code>test </code><i>expression</i></dt>
-<dd>  </dd>
+
 <dt><code>[ </code><i>expression </i><code>]</code></dt>
 <dd> <p> The <code>test</code> utility evaluates the expression and, if it evaluates to true, returns a zero (true) exit status; otherwise it returns 1 (false). If there is no expression, test also returns 1 (false). </p>
 <p> All operators and flags are separate arguments to the <code>test</code> utility. </p>
@@ -847,7 +847,7 @@ cmd -a -carg -- file file
 <dd> <p> Print the accumulated user and system times for the shell and for processes run from the shell. The return status is 0. </p>
  </dd>
 <dt><code> trap</code> [<i>action signal ...</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Cause the shell to parse and execute action when any of the specified signals are received. The signals are specified by signal number or as the name of the signal. If <i>signal</i> is <code>0</code> or <code>EXIT</code> the action is executed when the shell exits. <i>action</i> may be empty <code>( &#8216;&#8216; )</code> which causes the specified signals to be ignored. With <i>action</i> omitted or set to `-&#8216; the specified signals are set to their default action. When the shell forks off a subshell, it resets trapped (but not ignored) signals to the default action. The <code>trap</code> command has no effect on signals that were ignored on entry to the shell. <code>trap</code> without any arguments cause it to write a list of signals and their associated action to the standard output in a format that is suitable as an input to the shell that achieves the same trapping results. </p>
 <p> Examples: </p>
 <blockquote><p> <code>trap</code> </p>
@@ -864,7 +864,7 @@ cmd -a -carg -- file file
 <dd> <p> Interpret each name as a command and print the resolution of the command search. Possible resolutions are: shell keyword, alias, shell builtin, command, tracked alias and not found. For aliases the alias expansion is printed; for commands and tracked aliases the complete pathname of the command is printed. </p>
  </dd>
 <dt><code>ulimit </code> [-<code>H | -S</code> ] [-<code>a | -tfdscmlpnv </code>[<i>value</i> ] ] </dt>
-<dd>  </dd>
+
 <dd> <p> Inquire about or set the hard or soft limits on processes or set new limits. The choice between hard limit (which no process is allowed to violate, and which may not be raised once it has been lowered) and soft limit (which causes processes to be signaled but not necessarily killed, and which may be raised) is made with these flags: </p>
  </dd>
 <dl>
@@ -918,11 +918,11 @@ cmd -a -carg -- file file
 <dd> <p> Set the value of umask (see <a href="/docs/linux/man/2-umask/">umask</a>(2)) to the specified octal value. If the argument is omitted, the umask value is printed. </p>
  </dd>
 <dt><code>unalias </code> [-<code>a</code> ] [<i>name</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If <i>name</i> is specified, the shell removes that alias. If -<code>a</code> is specified, all aliases are removed. </p>
  </dd>
 <dt><code>unset </code> [-<code>fv</code> ] <i>name ...</i></dt>
-<dd>  </dd>
+
 <dd> <p> The specified variables and functions are unset and unexported. If -<code>f</code> or -<code>v</code> is specified, the corresponding function or variable is unset, respectively. If a given name corresponds to both a variable and a function, and no options are given, only the variable is unset. </p>
  </dd>
 <dt><code>wait </code>[<i>job</i> ] </dt>
@@ -982,9 +982,9 @@ cmd -a -carg -- file file
 <h2>FILES</h2>
 <dl>
 <dt><code>$HOME/.profile </code></dt>
-<dd>  </dd>
+
 <dt><code>/etc/profile </code></dt>
-<dd>  </dd></dl>
+</dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-csh/">csh</a>(1), <a href="/docs/linux/man/1-echo/">echo</a>(1), <a href="/docs/linux/man/1-getopt/">getopt</a>(1), ksh(1), <a href="/docs/linux/man/1-login/">login</a>(1), <a href="/docs/linux/man/1-printf/">printf</a>(1), <a href="/docs/linux/man/1-test/">test</a>(1), <a href="/docs/linux/man/3-getopt/">getopt</a>(3), <a href="/docs/linux/man/5-passwd/">passwd</a>(5), <a href="/docs/linux/man/7-environ/">environ</a>(7), <a href="/docs/linux/man/8-sysctl/">sysctl</a>(8)  </p>
 <h2>HISTORY</h2>

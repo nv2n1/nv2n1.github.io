@@ -56,5 +56,4 @@ struct ibv_ops_wr {
 <h2>AUTHORS</h2>
 <dl>
 <dt>Artemy Kovalyov &lt;artemyko [at] mellanox.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

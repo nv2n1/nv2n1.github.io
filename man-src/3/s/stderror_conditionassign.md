@@ -4,6 +4,7 @@ name: "stderror_conditionassign"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stderror_conditionassign/"
+description: "std::error_condition::assign - std::error_condition::assign"
 ---
 
 std::error_condition::assign - std::error_condition::assign

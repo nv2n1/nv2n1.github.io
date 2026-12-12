@@ -52,14 +52,13 @@ description: "ldap_table – Postfix LDAP client configuration"
 <pre> server_port = 778</pre>
 <dt><code>timeout (default: 10 seconds)</code></dt>
 <dd>The number of seconds a search can take before timing out, e.g. </dd>
-<p>&nbsp;<wbr>timeout&nbsp;<wbr>=&nbsp;<wbr>5</p>
+<p>&nbsp;timeout&nbsp;=&nbsp;5</p>
 <dt><code>search_base (No default; you must configure this)</code></dt>
 <dd>The RFC2253 base DN at which to conduct the search, e.g. </dd>
 <pre> search_base = dc=your, dc=com</pre>
 <dd>With Postfix 2.2 and later this parameter supports the following &#8216;%&#8217; expansions:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>%%</code></dt>
 <dd>This is replaced by a literal &#8216;%&#8217; character.</dd>
 <dt><code>%s</code></dt>
@@ -78,8 +77,7 @@ description: "ldap_table – Postfix LDAP client configuration"
 <pre> query_filter = (&amp;(mail=%s)(paid_up=true))</pre>
 <p>This parameter supports the following &#8216;%&#8217; expansions:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>%%</code></dt>
 <dd>This is replaced by a literal &#8216;%&#8217; character. (Postfix 2.2 and later).</dd>
 <dt><code>%s</code></dt>
@@ -100,8 +98,7 @@ description: "ldap_table – Postfix LDAP client configuration"
 <dt><code>result_format (default: %s</code>)</dt>
 <dd>Called <code>result_filter</code> in Postfix releases prior to 2.2. Format template applied to result attributes. Most commonly used to append (or prepend) text to the result. This parameter supports the following &#8216;%&#8217; expansions:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>%%</code></dt>
 <dd>This is replaced by a literal &#8216;%&#8217; character. (Postfix 2.2 and later).</dd>
 <dt><code>%s</code></dt>
@@ -169,10 +166,8 @@ description: "ldap_table – Postfix LDAP client configuration"
 <pre> bind_pw = postfixpw</pre>
 <p>With &quot;bind = sasl&quot; (see above) the password may be optional for some SASL mechanisms, don&#8217;t specify a password if not needed.</p>
 <dt><code>cache (IGNORED with a warning)</code></dt>
-<dd>
-</dd><dt><code>cache_expiry (IGNORED with a warning)</code></dt>
-<dd>
-</dd><dt><code>cache_size (IGNORED with a warning)</code></dt>
+<dt><code>cache_expiry (IGNORED with a warning)</code></dt>
+<dt><code>cache_size (IGNORED with a warning)</code></dt>
 <dd>The above parameters are NO LONGER SUPPORTED by Postfix. Cache support has been dropped from OpenLDAP as of release 2.1.13.</dd>
 <dt><code>recursion_limit (default: 1000)</code></dt>
 <dd>A limit on the nesting depth of DN and URL special result attribute evaluation. The limit must be a non-zero positive number.</dd>
@@ -184,8 +179,7 @@ description: "ldap_table – Postfix LDAP client configuration"
 <dt><code>dereference (default: 0)</code></dt>
 <dd>When to dereference LDAP aliases. (Note that this has nothing do with Postfix aliases.) The permitted values are those legal for the OpenLDAP/UM LDAP implementations:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>0</dt>
 <dd>never</dd>
 <dt>1</dt>

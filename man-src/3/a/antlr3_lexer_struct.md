@@ -4,6 +4,7 @@ name: "antlr3_lexer_struct"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-antlr3_lexer_struct/"
+description: "ANTLR3_LEXER_struct -"
 ---
 
 ANTLR3_LEXER_struct - 

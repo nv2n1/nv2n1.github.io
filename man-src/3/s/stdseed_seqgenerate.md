@@ -4,6 +4,7 @@ name: "stdseed_seqgenerate"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdseed_seqgenerate/"
+description: "std::seed_seq::generate - std::seed_seq::generate"
 ---
 
 std::seed_seq::generate - std::seed_seq::generate
@@ -119,13 +120,13 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;4204997637 
-&nbsp;<wbr>&nbsp;4246533866 
-&nbsp;<wbr>&nbsp;1856049002 
-&nbsp;<wbr>&nbsp;1129615051 
-&nbsp;<wbr>&nbsp;690460811 
-&nbsp;<wbr>&nbsp;1075771511 
-&nbsp;<wbr>&nbsp;46783058 
-&nbsp;<wbr>&nbsp;3904109078 
-&nbsp;<wbr>&nbsp;1534123438 
-&nbsp;<wbr>&nbsp;1495905678
+&nbsp;&nbsp;4204997637 
+&nbsp;&nbsp;4246533866 
+&nbsp;&nbsp;1856049002 
+&nbsp;&nbsp;1129615051 
+&nbsp;&nbsp;690460811 
+&nbsp;&nbsp;1075771511 
+&nbsp;&nbsp;46783058 
+&nbsp;&nbsp;3904109078 
+&nbsp;&nbsp;1534123438 
+&nbsp;&nbsp;1495905678

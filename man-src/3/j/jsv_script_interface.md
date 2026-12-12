@@ -99,12 +99,10 @@ description: "jsv_is_param, jsv_get_param, jsv_del_param, jsv_sub_is_param, jsv_
 <p> Note that Bourne shell server JSVs are discouraged because any problems with unintended expansion of job parameters represent a security hazard (with the qmaster running as the sgeadmin user). Also they may be relatively slow, and constitute a bottleneck in high-throughput clusters. However, shell JSVs may be faster using even compared with a generally faster shell, since fewer external commands are invoked. </p>
 <p> In the descriptions of routines here, a calling sequence like</p>
 <dl>
-<dt>
-</dt><dd> <code>function</code>(<i>arg1</i>, <i>arg2</i>)</dd></dl>
+<dd> <code>function</code>(<i>arg1</i>, <i>arg2</i>)</dd></dl>
 <p> should be interpreted for Bourne shell and Tcl scripts as</p>
 <dl>
-<dt>
-</dt><dd> <code>function</code> <i>arg1</i> <i>arg2</i></dd></dl>
+<dd> <code>function</code> <i>arg1</i> <i>arg2</i></dd></dl>
 <h3>jsv_clear_params()</h3>
 <p> This function clears all received job parameters that were stored during the last job verification process.</p>
 <h3>jsv_clear_envs()</h3>
@@ -232,7 +230,7 @@ description: "jsv_is_param, jsv_get_param, jsv_del_param, jsv_sub_is_param, jsv_
 <tr VALIGN=top>
 <td>
 &nbsp;</td>
-<td> queue instance name<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt> </td>
+<td> queue instance name<tt>&nbsp;&nbsp;&nbsp;</tt> </td>
 <td>
 </td>
 </tr>
@@ -342,8 +340,7 @@ description: "jsv_is_param, jsv_get_param, jsv_del_param, jsv_sub_is_param, jsv_
 <h2>EXAMPLES</h2>
 <p> Find in the table below the returned values for the &quot;*is*&quot; and &quot;*get*&quot; functions when following job is submitted:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 qsub -l mem=1G,mem2=200M -l a=lx-amd64 ...
 </pre>

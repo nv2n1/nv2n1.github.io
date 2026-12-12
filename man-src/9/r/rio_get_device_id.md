@@ -10,12 +10,11 @@ description: "rio_get_device_id – Get the base/extended device id for a device
 <p>rio_get_device_id &#8211; Get the base/extended device id for a device</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>u16 rio_get_device_id(struct rio_mport&nbsp;<wbr>*&nbsp;<wbr></code><i>port</i><code>, u16&nbsp;<wbr></code><i>destid</i><code>, u8&nbsp;<wbr></code><i>hopcount</i><code>);</code></dt></dl>
+<dt> <code>u16 rio_get_device_id(struct rio_mport&nbsp;*&nbsp;</code><i>port</i><code>, u16&nbsp;</code><i>destid</i><code>, u8&nbsp;</code><i>hopcount</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>port</i></p>
 <dl>
-<dd>
-</dd><dd>RIO master port</dd></dl>
+<dd>RIO master port</dd></dl>
 <p> <i>destid</i></p>
 <dl>
 <dd>Destination ID of device</dd></dl>

@@ -4,6 +4,7 @@ name: "pci_clear_master"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_clear_master/"
+description: "pci_clear_master - disables bus-mastering for device dev"
 ---
 
 pci_clear_master - disables bus-mastering for device dev
@@ -15,7 +16,7 @@ pci_clear_master - disables bus-mastering for device dev
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>the PCI device to disable</dd></dl>
+<dl><dd>the PCI device to disable</dd></dl>
 
 <h2>Copyright</h2>
 

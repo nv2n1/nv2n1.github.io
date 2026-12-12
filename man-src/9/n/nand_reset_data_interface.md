@@ -13,8 +13,7 @@ description: "nand_reset_data_interface – Reset data interface and timings"
 <h2>Arguments</h2>
 <p><i>chip</i></p>
 <dl>
-<dd>
-</dd><dd>The NAND chip</dd></dl>
+<dd>The NAND chip</dd></dl>
 <h2>Description</h2>
 <p>Reset the Data interface and timings to ONFI mode 0. </p>
 <p> Returns 0 for success or negative error code otherwise.</p>

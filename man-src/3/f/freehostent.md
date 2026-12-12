@@ -5,6 +5,7 @@ name: "freehostent"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-freehostent/"
+description: "getipnodebyname, getipnodebyaddr, freehostent - get network hostnames and addresses"
 ---
 
 getipnodebyname, getipnodebyaddr, freehostent - get network hostnames and addresses 
@@ -29,11 +30,11 @@ void freehostent(struct hostent *ip);
  The <b>getipnodebyname</b>() and <b>getipnodebyaddr</b>() functions return the names and addresses of a network host. These functions return a pointer to the following structure: 
 
  struct hostent { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;*h_name; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;**h_aliases; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;h_addrtype; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;h_length; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;**h_addr_list; }; 
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;*h_name; 
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;**h_aliases; 
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;h_addrtype; 
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;h_length; 
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;**h_addr_list; }; 
 
  These functions replace the <b><a HREF="/docs/linux/man/3-gethostbyname/">gethostbyname</a></b>(3) and <b><a HREF="/docs/linux/man/3-gethostbyaddr/">gethostbyaddr</a></b>(3) functions, which could access only the IPv4 network address family. The <b>getipnodebyname</b>() and <b>getipnodebyaddr</b>() functions can access multiple network address families. 
 

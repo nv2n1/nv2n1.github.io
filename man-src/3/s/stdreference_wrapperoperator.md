@@ -4,6 +4,7 @@ name: "stdreference_wrapperoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdreference_wrapperoperator/"
+description: "std::reference_wrapper<T>::operator= - std::reference_wrapper<T>::operator="
 ---
 
 std::reference_wrapper&lt;T&gt;::operator= - std::reference_wrapper&lt;T&gt;::operator=

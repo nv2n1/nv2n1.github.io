@@ -48,8 +48,7 @@ description: "sendfax – send group 3 fax files (G3 files) with a class 2 faxmo
 <p><i>sendfax</i> returns an error code, according to the reason why the program terminated. If everything went OK, <i>sendfax</i> returns 0. If &#8220;harmless&#8221; errors (didn&#8217;t cost money) occured, an error code below 10 is returned. If a dial attempt failed after the remote end picked up (it will cost money), a return code of 10 or higher is returned. </p>
 <p> In Detail, the return codes are as follows:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>0</dt>
 <dd>all pages have been transmitted successfully</dd>
 <dt>1</dt>

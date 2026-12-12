@@ -22,8 +22,7 @@ description: "deb-prerm – package pre-removal maintainer script"
 <dd>If the above <code>upgrade</code> fails. </dd>
 <p> The <i>new-version</i> is passed only since dpkg 1.18.5.</p>
 <dt><i>prerm</i> <code>deconfigure in-favour</code> <i>new-package new-version</i></dt>
-<dd>
-</dd><dt>    [ <code>removing</code> <i>old-package old-version</i> ]</dt>
+<dt>    [ <code>removing</code> <i>old-package old-version</i> ]</dt>
 <dd>Before package is deconfigured while dependency is replaced due to conflict.</dd>
 <dt><i>prerm</i> <code>remove in-favour</code> <i>new-package new-version</i></dt>
 <dd>Before the package is replaced due to conflict.</dd></dl>

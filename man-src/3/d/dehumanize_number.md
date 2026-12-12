@@ -19,19 +19,13 @@ description: "dehumanize_number humanize_number – format a number into a human
 <p> The prefixes are:</p>
 <dl>
 <dt><code>Prefix Ta </code><code>Description Ta </code><code>Multiplier</code></dt>
-<dd>
-</dd><dt><code>k<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>kilo<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1024</code></dt>
-<dd>
-</dd><dt><code>M<tt>&nbsp;<wbr></tt>mega<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1048576</code></dt>
-<dd>
-</dd><dt><code>G<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>giga1073741824</code></dt>
-<dd>
-</dd><dt><code>Ttera1099511627776</code></dt>
-<dd>
-</dd><dt><code>Ppeta1125899906842624</code></dt>
-<dd>
-</dd><dt><code>Eexa1152921504606846976</code></dt>
-<dd></dd></dl>
+<dt><code>k<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>kilo<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>1024</code></dt>
+<dt><code>M<tt>&nbsp;</tt>mega<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>1048576</code></dt>
+<dt><code>G<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>giga1073741824</code></dt>
+<dt><code>Ttera1099511627776</code></dt>
+<dt><code>Ppeta1125899906842624</code></dt>
+<dt><code>Eexa1152921504606846976</code></dt>
+</dl>
 <p> Fa len must be at least 4 plus the length of<br/>
  Fa suffix , in order to ensure a useful result is generated into Fa buffer . To use a specific prefix, specify this as Fa scale (Multiplier = 1024 ^ scale). This can not be combined with any of the Fa scale flags below. </p>
 <p> The following flags may be passed in scale</p>

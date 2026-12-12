@@ -4,6 +4,7 @@ name: "abrt-filetransfer"
 section: "7"
 letter: "a"
 url: "/docs/linux/man/7-abrt-filetransfer/"
+description: "FileTransfer plugin for abrt(8)"
 ---
 
 FileTransfer plugin for abrt(8)

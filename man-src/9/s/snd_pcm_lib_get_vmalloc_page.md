@@ -13,8 +13,7 @@ description: "snd_pcm_lib_get_vmalloc_page – map vmalloc buffer offset to page
 <h2>Arguments</h2>
 <p><i>substream</i></p>
 <dl>
-<dd>
-</dd><dd>the substream with a buffer allocated by <code>snd_pcm_lib_alloc_vmalloc_buffer</code></dd></dl>
+<dd>the substream with a buffer allocated by <code>snd_pcm_lib_alloc_vmalloc_buffer</code></dd></dl>
 <p> <i>offset</i></p>
 <dl>
 <dd>offset in the buffer</dd></dl>

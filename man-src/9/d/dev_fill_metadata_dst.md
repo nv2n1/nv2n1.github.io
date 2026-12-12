@@ -4,6 +4,7 @@ name: "dev_fill_metadata_dst"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_fill_metadata_dst/"
+description: "dev_fill_metadata_dst - Retrieve tunnel egress information."
 ---
 
 dev_fill_metadata_dst - Retrieve tunnel egress information.
@@ -15,7 +16,7 @@ dev_fill_metadata_dst - Retrieve tunnel egress information.
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>targeted interface</dd></dl>
+<dl><dd>targeted interface</dd></dl>
  
 
  <i>skb</i>

@@ -42,7 +42,7 @@ description: "lvmvdo — EXPERIMENTAL LVM Virtual Data Optimizer support"
 <p><i>Example</i> </p>
 <pre># lvconvert --type vdo-pool -n vdo0 -V10G vg/existinglv</pre>
 <h3>3. Change default setting used for creating VDOPoolLV</h3>
-<p>VDO allows to set large variety of option. Lots of these setting can be specified by lvm.conf or profile settings. User can prepare number of different profiles and just specify profile file name. Check output of <code>lvmconfig &#8211;type full</code> for detailed description of all individual vdo settings. </p>
+<p>VDO allows to set large variety of option. Lots of these setting can be specified by lvm.conf or profile settings. User can prepare number of different profiles and just specify profile file name. Check output of <code>lvmconfig --type full</code> for detailed description of all individual vdo settings. </p>
 <p> <i>Example</i> </p>
 <pre># cat &lt;&lt;EOF &gt; vdo.profile
 allocation {

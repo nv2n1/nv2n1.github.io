@@ -8,13 +8,13 @@ description: "mongoc_ssl_opt_t – typedef struct { const char *pem_file; const 
 ---
 
 <p>mongoc_ssl_opt_t &#8211; typedef struct {<br/>
-const char&nbsp;<wbr>*pem_file;<br/>
-const char&nbsp;<wbr>*pem_pwd;<br/>
-const char&nbsp;<wbr>*ca_file;<br/>
-const char&nbsp;<wbr>*ca_dir;<br/>
-const char&nbsp;<wbr>*crl_file;<br/>
-bool&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>weak_cert_validation;<br/>
-void&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*padding&nbsp;<wbr>[8]; } mongoc_ssl_opt_t;</p>
+const char&nbsp;*pem_file;<br/>
+const char&nbsp;*pem_pwd;<br/>
+const char&nbsp;*ca_file;<br/>
+const char&nbsp;*ca_dir;<br/>
+const char&nbsp;*crl_file;<br/>
+bool&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;weak_cert_validation;<br/>
+void&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*padding&nbsp;[8]; } mongoc_ssl_opt_t;</p>
 <h2>Synopsis</h2>
 <pre>typedef struct
 {
@@ -32,8 +32,7 @@ void&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr
 <h2>See Also</h2>
 <dl COMPACT>
 <dt>\[bu]</dt>
-<dd>
-</dd><dt>\[bu]</dt>
+<dt>\[bu]</dt>
 <dd><code></dd></dl>
 <p> </code></p>
 <h2>Colophon</h2>

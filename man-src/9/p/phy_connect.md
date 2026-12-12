@@ -4,6 +4,7 @@ name: "phy_connect"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_connect/"
+description: "phy_connect - connect an ethernet device to a PHY device"
 ---
 
 phy_connect - connect an ethernet device to a PHY device
@@ -15,7 +16,7 @@ phy_connect - connect an ethernet device to a PHY device
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>the network device to connect</dd></dl>
+<dl><dd>the network device to connect</dd></dl>
  
 
  <i>bus_id</i>

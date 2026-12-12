@@ -547,7 +547,7 @@ description: "msgpuck.h – MsgPuck is a simple and efficient MsgPack encoder/de
 * }
 * assert (r == w);
 * </pre>
-<p>&nbsp;<wbr>It is your responsibility to ensure that&nbsp;<wbr><i>data</i>&nbsp;<wbr>has enough space.&nbsp;<wbr> </p>
+<p>&nbsp;It is your responsibility to ensure that&nbsp;<i>data</i>&nbsp;has enough space.&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>data</i> &#8211; a buffer<br/>
@@ -662,7 +662,7 @@ description: "msgpuck.h – MsgPuck is a simple and efficient MsgPack encoder/de
 * }
 * assert (r == w);
 * </pre>
-<p>&nbsp;<wbr>It is your responsibility to ensure that&nbsp;<wbr><i>data</i>&nbsp;<wbr>has enough space.&nbsp;<wbr> </p>
+<p>&nbsp;It is your responsibility to ensure that&nbsp;<i>data</i>&nbsp;has enough space.&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>data</i> &#8211; a buffer<br/>

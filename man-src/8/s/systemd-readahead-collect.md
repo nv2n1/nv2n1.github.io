@@ -22,19 +22,19 @@ description: "systemd-readahead-replay.service, systemd-readahead-collect.servic
 <p> On rotating media, when replaying disk accesses at early boot, systemd-readahead-replay.service will order read requests by their location on disk. On non-rotating media, they will be ordered by their original access timestamp. If the file system supports it, systemd-readahead-collect.service will also defragment and rearrange files on disk to optimize subsequent boot times.</p>
 <h2>Options</h2>
 <p>systemd-readahead understands the following options: </p>
-<p> <code>&#8211;files-max=</code></p>
+<p> <code>--files-max=</code></p>
 <dl>
 <dd>Maximum number of files to read ahead. Only valid for thes <code>collect</code> command.</dd></dl>
-<p> <code>&#8211;file-size-max=</code></p>
+<p> <code>--file-size-max=</code></p>
 <dl>
 <dd>Maximum size of files in bytes to read ahead. Only valid for the <code>collect</code> and <code>replay</code> commands.</dd></dl>
-<p> <code>&#8211;timeout=</code></p>
+<p> <code>--timeout=</code></p>
 <dl>
 <dd>Maximum time in microseconds to spend collecting data. Only valid for the <code>collect</code> command.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Print a short help text and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Print a short version string and exit.</dd></dl>
 <h2>Commands</h2>

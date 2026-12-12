@@ -13,8 +13,7 @@ description: "iget5_locked – obtain an inode from a mounted file system"
 <h2>Arguments</h2>
 <p><i>sb</i></p>
 <dl>
-<dd>
-</dd><dd>super block of file system</dd></dl>
+<dd>super block of file system</dd></dl>
 <p> <i>hashval</i></p>
 <dl>
 <dd>hash value (usually inode number) to get</dd></dl>

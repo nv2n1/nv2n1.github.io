@@ -19,17 +19,14 @@ git config credential.helper 'cache [&lt;options&gt;]'
 <h2>OPTIONS</h2>
 <p> &#8211;timeout &lt;seconds&gt;</p>
 <dl>
-<dt>
-</dt><dd> Number of seconds to cache credentials (default: 900).</dd></dl>
+<dd> Number of seconds to cache credentials (default: 900).</dd></dl>
 <p> &#8211;socket &lt;path&gt;</p>
 <dl>
-<dt>
-</dt><dd> Use <code>&lt;path&gt;</code> to contact a running cache daemon (or start a new cache daemon if one is not started). Defaults to <code>$XDG_CACHE_HOME/git/credential/socket</code> unless <code>~/.git-credential-cache/</code> exists in which case <code>~/.git-credential-cache/socket</code> is used instead. If your home directory is on a network-mounted filesystem, you may need to change this to a local filesystem. You must specify an absolute path.</dd></dl>
+<dd> Use <code>&lt;path&gt;</code> to contact a running cache daemon (or start a new cache daemon if one is not started). Defaults to <code>$XDG_CACHE_HOME/git/credential/socket</code> unless <code>~/.git-credential-cache/</code> exists in which case <code>~/.git-credential-cache/socket</code> is used instead. If your home directory is on a network-mounted filesystem, you may need to change this to a local filesystem. You must specify an absolute path.</dd></dl>
 <h2>CONTROLLING THE DAEMON</h2>
 <p> If you would like the daemon to exit early, forgetting all cached credentials before their timeout, you can issue an <code>exit</code> action: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 git credential-cache exit
 </pre>
@@ -37,8 +34,7 @@ git credential-cache exit
 <h2>EXAMPLES</h2>
 <p> The point of this helper is to reduce the number of times you must type your username or password. For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ git config credential.helper cache
 $ git push http://example.com/repo.git
@@ -51,8 +47,7 @@ $ git push http://example.com/repo.git
 </dd></dl>
 <p> You can provide options via the credential.helper configuration variable (this example drops the cache time to 5 minutes): </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git config credential.helper 'cache --timeout=300'
 </pre>

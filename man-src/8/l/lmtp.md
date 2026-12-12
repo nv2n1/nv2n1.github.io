@@ -21,16 +21,13 @@ description: "smtp – Postfix SMTP+LMTP client"
 <p>SMTP destinations have the following form:</p>
 <dl>
 <dt><i>domainname</i></dt>
-<dd>
-</dd><dt><i>domainname</i>:<i>port</i></dt>
+<dt><i>domainname</i>:<i>port</i></dt>
 <dd>Look up the mail exchangers for the specified domain, and connect to the specified port (default: <code>smtp</code>).</dd>
 <dt>[<i>hostname</i>]</dt>
-<dd>
-</dd><dt>[<i>hostname</i>]:<i>port</i></dt>
+<dt>[<i>hostname</i>]:<i>port</i></dt>
 <dd>Look up the address(es) of the specified host, and connect to the specified port (default: <code>smtp</code>).</dd>
 <dt>[<i>address</i>]</dt>
-<dd>
-</dd><dt>[<i>address</i>]:<i>port</i></dt>
+<dt>[<i>address</i>]:<i>port</i></dt>
 <dd>Connect to the host at the specified address, and connect to the specified port (default: <code>smtp</code>). An IPv6 address must be formatted as [<code>ipv6</code>:<i>address</i>].</dd></dl>
 <h2>Lmtp Destination Syntax</h2>
 <p>LMTP destinations have the following form:</p>
@@ -38,12 +35,9 @@ description: "smtp – Postfix SMTP+LMTP client"
 <dt><code>unix</code>:<i>pathname</i></dt>
 <dd>Connect to the local UNIX-domain server that is bound to the specified <i>pathname</i>. If the process runs chrooted, an absolute pathname is interpreted relative to the Postfix queue directory.</dd>
 <dt><code>inet</code>:<i>hostname</i></dt>
-<dd>
-</dd><dt><code>inet:</code><i>hostname</i>:<i>port</i></dt>
-<dd>
-</dd><dt><code>inet</code>:[<i>address</i>]</dt>
-<dd>
-</dd><dt><code>inet</code>:[<i>address</i>]:<i>port</i></dt>
+<dt><code>inet:</code><i>hostname</i>:<i>port</i></dt>
+<dt><code>inet</code>:[<i>address</i>]</dt>
+<dt><code>inet</code>:[<i>address</i>]:<i>port</i></dt>
 <dd>Connect to the specified TCP port on the specified local or remote host. If no port is specified, connect to the port defined as <code>lmtp</code> in <code>services</code>(4). If no such service is found, the <code>lmtp_tcp_port</code> configuration parameter (default value of 24) will be used. An IPv6 address must be formatted as [<code>ipv6</code>:<i>address</i>].</dd></dl>
 <h2>Security</h2>
 <p>The SMTP+LMTP client is moderately security-sensitive. It talks to SMTP or LMTP servers and to DNS servers on the network. The SMTP+LMTP client can be run chrooted at fixed low privilege.</p>

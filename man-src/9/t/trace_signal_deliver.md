@@ -13,8 +13,7 @@ description: "trace_signal_deliver – called when a signal is delivered"
 <h2>Arguments</h2>
 <p><i>sig</i></p>
 <dl>
-<dd>
-</dd><dd>signal number</dd></dl>
+<dd>signal number</dd></dl>
 <p> <i>info</i></p>
 <dl>
 <dd>pointer to struct siginfo</dd></dl>

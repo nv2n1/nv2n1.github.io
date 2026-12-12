@@ -4,6 +4,7 @@ name: "stdclearerr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdclearerr/"
+description: "std::clearerr - std::clearerr"
 ---
 
 std::clearerr - std::clearerr
@@ -29,9 +30,9 @@ stream - the file to reset the error flags for
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks for the end-of-file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks for the end-of-file 
 feof <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;displays a character string corresponding of the current error to stderr 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;displays a character string corresponding of the current error to stderr 
 perror <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks for a file error 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks for a file error 
 ferror <i>(function)</i> 

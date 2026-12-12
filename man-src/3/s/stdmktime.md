@@ -4,6 +4,7 @@ name: "stdmktime"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmktime/"
+description: "std::mktime - std::mktime"
 ---
 
 std::mktime - std::mktime
@@ -51,10 +52,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Today is Fri Apr 22 11:40:36 2016 EDT and DST is in effect 
-&nbsp;<wbr>&nbsp;100 months ago was Sat Dec 22 10:40:36 2007 EST and DST was not in effect
+&nbsp;&nbsp;Today is Fri Apr 22 11:40:36 2016 EDT and DST is in effect 
+&nbsp;&nbsp;100 months ago was Sat Dec 22 10:40:36 2007 EST and DST was not in effect
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts time since epoch to calendar time expressed as local time 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts time since epoch to calendar time expressed as local time 
 localtime <i>(function)</i> 

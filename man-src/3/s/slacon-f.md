@@ -20,7 +20,7 @@ description: "slacon.f –"
 <dd>
 <pre> SLACON estimates the 1-norm of a square, real matrix A.
  Reverse communication is used for evaluating matrix-vector products.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -50,7 +50,7 @@ description: "slacon.f –"
  On an intermediate return, KASE will be 1 or 2, indicating
  whether X should be overwritten by A * X or A**T * X.
  On the final return from SLACON, KASE will again be 0.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -63,11 +63,11 @@ description: "slacon.f –"
 <p> <code>Contributors: </code></p>
 <dl>
 <dd>Nick Higham, University of Manchester. </dd>
-<p>&nbsp;<wbr>Originally named SONEST, dated March 16, 1988.&nbsp;<wbr></dl>
+<p>&nbsp;Originally named SONEST, dated March 16, 1988.&nbsp;</dl>
 <p> <code>References: </code></p>
 <dl>
 <dd>N.J. Higham, &#8216;FORTRAN codes for estimating the one-norm of<br/>
-&nbsp;<wbr>&nbsp;<wbr>a real or complex matrix, with applications to condition estimation&#8217;, ACM Trans. Math. Soft., vol. 14, no. 4, pp. 381-396, December 1988.&nbsp;<wbr></dd></dl>
+&nbsp;&nbsp;a real or complex matrix, with applications to condition estimation&#8217;, ACM Trans. Math. Soft., vol. 14, no. 4, pp. 381-396, December 1988.&nbsp;</dd></dl>
 <p> Definition at line 116 of file slacon.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

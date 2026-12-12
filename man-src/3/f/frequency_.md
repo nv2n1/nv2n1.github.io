@@ -5,6 +5,7 @@ name: "frequency_"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-frequency_/"
+description: "QuantLib::AmortizingFixedRateBond - amortizing fixed-rate bond"
 ---
 
 QuantLib::AmortizingFixedRateBond - amortizing fixed-rate bond 
@@ -69,4 +70,4 @@ QuantLib::AmortizingFixedRateBond - amortizing fixed-rate bond
 
 
 <dt><a HREF="#lbAI">Author</a>
-</dt><dd></dd></dl>
+</dt></dl>

@@ -4,6 +4,7 @@ name: "stdpmrmemory_resourcememory_resource"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpmrmemory_resourcememory_resource/"
+description: "std::pmr::memory_resource::memory_resource - std::pmr::memory_resource::memory_resource"
 ---
 
 std::pmr::memory_resource::memory_resource - std::pmr::memory_resource::memory_resource

@@ -4,6 +4,7 @@ name: "kmemdup"
 section: "9"
 letter: "k"
 url: "/docs/linux/man/9-kmemdup/"
+description: "kmemdup - duplicate region of memory"
 ---
 
 kmemdup - duplicate region of memory
@@ -15,7 +16,7 @@ kmemdup - duplicate region of memory
 <h2>Arguments</h2>
 
 <i>src</i>
-<dl><dd></dd><dd>memory region to duplicate</dd></dl>
+<dl><dd>memory region to duplicate</dd></dl>
  
 
  <i>len</i>

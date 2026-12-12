@@ -25,7 +25,7 @@ xcb_glx_get_integerv_cookie_t xcb_glx_get_integerv(xcb_connection_t *conn, xcb_g
 } <code>xcb_glx_get_integerv_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_glx_get_integerv_reply_t *<code>xcb_glx_get_integerv_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_glx_get_integerv_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_glx_get_integerv_reply_t *<code>xcb_glx_get_integerv_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_glx_get_integerv_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>int32_t *<code>xcb_glx_get_integerv_data</code>(const xcb_glx_get_integerv_request_t *<i>reply</i>);</dd>

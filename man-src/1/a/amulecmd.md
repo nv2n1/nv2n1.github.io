@@ -11,36 +11,31 @@ description: "amulecmd – Console-based program to control aMule"
 <p> amulecmd &#8211; Console-based program to control aMule </p>
 <h2>SYNOPSIS</h2>
 <p> [<code>-h</code> <i>&lt;host&gt;</i>] [<code>-p</code> <i>&lt;port&gt;</i>] [<code>-P</code> <i>&lt;password&gt;</i>] [<code>-f</code> <i>&lt;path&gt;</i>] _untranslated<code>[</code>-q<code>]</code> _untranslated<code>[</code>-v<code>]</code> [<code>-l</code> <i>&lt;lang&gt;</i>] {[<code>-w</code>]|[<code>-c</code> <i>&lt;command&gt;</i>]} </p>
-<p> [<code>&#8211;create-config-from</code>=<i>&lt;path&gt;</i>] </p>
+<p> [<code>--create-config-from</code>=<i>&lt;path&gt;</i>] </p>
 <p> _untranslated<code>[</code>&#8211;version<code>]</code> </p>
 <p> _untranslated<code>[</code>&#8211;help<code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>amulecmd</code> is a console-based client to control aMule.</p>
 <dl>
-<dt><code>[ -h</code> <i>&lt;host&gt;</i>, <code>&#8211;host</code>=<i>&lt;host&gt;</i> <code>]</code></dt>
+<dt><code>[ -h</code> <i>&lt;host&gt;</i>, <code>--host</code>=<i>&lt;host&gt;</i> <code>]</code></dt>
 <dd> Host where aMule is running (default: <i>localhost</i>). <i>&lt;host&gt;</i> might be an IP address or a DNS name</dd>
-<dt><code>[ -p</code> <i>&lt;port&gt;</i>, <code>&#8211;port</code>=<i>&lt;port&gt;</i> <code>]</code></dt>
+<dt><code>[ -p</code> <i>&lt;port&gt;</i>, <code>--port</code>=<i>&lt;port&gt;</i> <code>]</code></dt>
 <dd> aMule&#8217;s port for External Connections, as set in Preferences-&gt;Remote Controls (default: <i>4712</i>)</dd>
-<dt><code>[ -P</code> <i>&lt;password&gt;</i>, <code>&#8211;password</code>=<i>&lt;password&gt;</i> <code>]</code></dt>
+<dt><code>[ -P</code> <i>&lt;password&gt;</i>, <code>--password</code>=<i>&lt;password&gt;</i> <code>]</code></dt>
 <dd> External Connections password.</dd>
-<dt><code>[ -f</code> <i>&lt;path&gt;</i>, <code>&#8211;config-file</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
+<dt><code>[ -f</code> <i>&lt;path&gt;</i>, <code>--config-file</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
 <dd> Use the given configuration file. Default configuration file is <i>~/.aMule/remote.conf</i></dd>
-<dt>
-</dt><dd> Do not print any output to stdout.</dd>
-<dt>
-</dt><dd> Be verbose &#8211; show also debug messages.</dd>
-<dt><code>[ -l</code> <i>&lt;lang&gt;</i>, <code>&#8211;locale</code>=<i>&lt;lang&gt;</i> <code>]</code></dt>
+<dd> Do not print any output to stdout.</dd>
+<dd> Be verbose &#8211; show also debug messages.</dd>
+<dt><code>[ -l</code> <i>&lt;lang&gt;</i>, <code>--locale</code>=<i>&lt;lang&gt;</i> <code>]</code></dt>
 <dd> Sets program locale (language). See the <code>NOTES</code> section for the description of the <i>&lt;lang&gt;</i> parameter.</dd>
-<dt>
-</dt><dd> Write command line options to config file and exit</dd>
-<dt><code>[ -c</code> <i>&lt;command&gt;</i>, <code>&#8211;command</code>=<i>&lt;command&gt;</i> <code>]</code></dt>
+<dd> Write command line options to config file and exit</dd>
+<dt><code>[ -c</code> <i>&lt;command&gt;</i>, <code>--command</code>=<i>&lt;command&gt;</i> <code>]</code></dt>
 <dd> Execute <i>&lt;command&gt;</i> as if it was entered at amulecmd&#8217;s prompt and exit.</dd>
-<dt><code>[ &#8211;create-config-from</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
+<dt><code>[ --create-config-from</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
 <dd> Create config file based upon <i>&lt;path&gt;</i>, which must point to a valid aMule config file, and then exit.</dd>
-<dt>
-</dt><dd> Displays the current version number.</dd>
-<dt>
-</dt><dd> Prints a short usage description.</dd></dl>
+<dd> Displays the current version number.</dd>
+<dd> Prints a short usage description.</dd></dl>
 <h2>COMMANDS</h2>
 <p> All commands are case insensitive.</p>
 <h3>Add <i>&lt;eD2k-link&gt;</i> | <i>&lt;magnet-link&gt;</i></h3>
@@ -168,8 +163,7 @@ description: "amulecmd – Console-based program to control aMule"
 <p> The <i>&lt;lang&gt;</i> parameter for the <code>-l</code> option has the following form: <i>lang</i>[<code>_</code><i>LANG</i>][<code>.</code><i>encoding</i>][<code>@</code><i>modifier</i>] where <i>lang</i> is the primary language, <i>LANG</i> is a sublanguage/territory, <i>encoding</i> is the character set to use and <i>modifier</i> allows the user to select a specific instance of localization data within a single category. </p>
 <p> For example, the following strings are valid:</p>
 <dl>
-<dt>
-</dt><dd> _untranslated<code>de</code><br/>
+<dd> _untranslated<code>de</code><br/>
  _untranslated<code>de_DE</code><br/>
  _untranslated<code>de_DE.iso88591</code><br/>
  _untranslated<code>de_DE [at] euro</code><br/>
@@ -183,7 +177,7 @@ description: "amulecmd – Console-based program to control aMule"
 <p> Typically amulecmd will be first run as: </p>
 <p> <code>amulecmd</code> <code>-h</code> <i>hostname</i> <code>-p</code> <i>ECport</i> <code>-P</code> <i>ECpassword</i> <code>-w</code> </p>
 <p> or </p>
-<p> <code>amulecmd</code> <code>&#8211;create-config-from</code>=<i>/home/username/.aMule/amule.conf</i> </p>
+<p> <code>amulecmd</code> <code>--create-config-from</code>=<i>/home/username/.aMule/amule.conf</i> </p>
 <p> These will save settings to <i>$HOME/.aMule/remote.conf</i>, and later you only need to type: </p>
 <p> Of course, you don&#8217;t have to follow this example.</p>
 <h2>REPORTING BUGS</h2>

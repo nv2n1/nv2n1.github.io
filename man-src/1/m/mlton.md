@@ -47,7 +47,7 @@ description: "mlton – whole-program compiler for the Standard ML (SML) program
  <code>o</code> object (<code>.o</code>) files<br/>
  <code>sml</code> SML file </dd>
 <dt><code>-link-opt </code><i>option</i></dt>
-<dd> Pass <i>option</i> to <code>gcc</code> when linking. You can use this to specify library search paths, e.g. <code>-link-opt -Lpath</code>, and libraries to link with, e.g. <code>-link-opt -lfoo</code>, or even both at the same time, e.g. <code>-link-opt &#8216;-Lpath -lfoo&#8217;</code>. If you wish to pass an option to the linker, you must use <code>gcc</code>&#8216;s <code>-Wl,</code> syntax, e.g., <code>-link-opt &#8216;-Wl,&#8211;export-dynamic&#8217;</code>. </dd>
+<dd> Pass <i>option</i> to <code>gcc</code> when linking. You can use this to specify library search paths, e.g. <code>-link-opt -Lpath</code>, and libraries to link with, e.g. <code>-link-opt -lfoo</code>, or even both at the same time, e.g. <code>-link-opt &#8216;-Lpath -lfoo&#8217;</code>. If you wish to pass an option to the linker, you must use <code>gcc</code>&#8216;s <code>-Wl,</code> syntax, e.g., <code>-link-opt &#8216;-Wl,--export-dynamic&#8217;</code>. </dd>
 <dt><code>-mlb-path-map </code><i>file</i></dt>
 <dd> Use <i>file</i> as an ML Basis path map to define additional MLB path variables. Multiple uses of <code>-mlb-path-map</code> are allowed, with variable definitions in later path maps taking precendence over earlier ones. </dd>
 <dt><code>-output </code><i>file</i></dt>

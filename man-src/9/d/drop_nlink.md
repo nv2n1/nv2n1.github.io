@@ -4,6 +4,7 @@ name: "drop_nlink"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-drop_nlink/"
+description: "drop_nlink - directly drop an inode's link count"
 ---
 
 drop_nlink - directly drop an inode's link count
@@ -15,7 +16,7 @@ drop_nlink - directly drop an inode's link count
 <h2>Arguments</h2>
 
 <i>inode</i>
-<dl><dd></dd><dd>inode</dd></dl>
+<dl><dd>inode</dd></dl>
 
 <h2>Description</h2>
 

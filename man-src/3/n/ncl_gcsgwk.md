@@ -4,6 +4,7 @@ name: "ncl_gcsgwk"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gcsgwk/"
+description: "GCSGWK (Copy segment to workstation) - copies a GKS segment to a GKS workstation."
 ---
 
 GCSGWK (Copy segment to workstation) - copies a GKS segment to a GKS workstation.

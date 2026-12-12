@@ -4,6 +4,7 @@ name: "ledctl-conf"
 section: "5"
 letter: "l"
 url: "/docs/linux/man/5-ledctl-conf/"
+description: "ledctl.conf - Configuration file for Intel(R) Enclosure LED Utilities."
 ---
 
 ledctl.conf - Configuration file for Intel(R) Enclosure LED Utilities.

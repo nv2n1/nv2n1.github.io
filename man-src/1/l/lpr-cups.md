@@ -25,10 +25,8 @@ description: "lpr – print files"
 <dd>
  Specifies an alternate server.</dd>
 <dt>-C &quot;name&quot;</dt>
-<dd>
-</dd><dt>-J &quot;name&quot;</dt>
-<dd>
-</dd><dt>-T &quot;name&quot;</dt>
+<dt>-J &quot;name&quot;</dt>
+<dt>-T &quot;name&quot;</dt>
 <dd>
  Sets the job name.</dd>
 <dt>-P destination[/instance]</dt>

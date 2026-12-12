@@ -4,6 +4,7 @@ name: "pskb_put"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pskb_put/"
+description: "pskb_put - add data to the tail of a potentially fragmented buffer"
 ---
 
 pskb_put - add data to the tail of a potentially fragmented buffer
@@ -15,7 +16,7 @@ pskb_put - add data to the tail of a potentially fragmented buffer
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>start of the buffer to use</dd></dl>
+<dl><dd>start of the buffer to use</dd></dl>
  
 
  <i>tail</i>

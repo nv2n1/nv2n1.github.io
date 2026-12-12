@@ -15,25 +15,23 @@ description: "ipcalc – perform simple manipulation of IP addresses"
 <p> <code>ipcalc</code> provides a simple way to calculate IP information for a host. The various options specify what information <code>ipcalc</code> should display on standard out. Multiple options may be specified. An IP address to operate on must always be specified. Most operations also require a netmask or a CIDR prefix as well. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>
-</dt><dt><code>-c</code>, <code>&#8211;check</code></dt>
-<dd>
-</dd><dd> Validate the IP address under the specified family. If no address family is specified, IPv4 is assumed. </dd>
-<dt><code>-4</code>, <code>&#8211;ipv4</code></dt>
+<dt><code>-c</code>, <code>--check</code></dt>
+<dd> Validate the IP address under the specified family. If no address family is specified, IPv4 is assumed. </dd>
+<dt><code>-4</code>, <code>--ipv4</code></dt>
 <dd> Specify IPv4 address family (default). </dd>
-<dt><code>-6</code>, <code>&#8211;ipv6</code></dt>
+<dt><code>-6</code>, <code>--ipv6</code></dt>
 <dd> Specify IPv6 address family. </dd>
-<dt><code>-b</code>, <code>&#8211;broadcast</code></dt>
+<dt><code>-b</code>, <code>--broadcast</code></dt>
 <dd> Display the broadcast address for the given IP address and netmask. </dd>
-<dt><code>-h</code>, <code>&#8211;hostname</code></dt>
+<dt><code>-h</code>, <code>--hostname</code></dt>
 <dd> Display the hostname for the given IP address. </dd>
-<dt><code>-m</code>, <code>&#8211;netmask</code></dt>
+<dt><code>-m</code>, <code>--netmask</code></dt>
 <dd> Calculate the netmask for the given IP address. It assumes that the IP address is in a complete class A, B, or C network. Many networks do not use the default netmasks, in which case an inappropriate value will be returned. </dd>
-<dt><code>-p</code>, <code>&#8211;prefix</code></dt>
+<dt><code>-p</code>, <code>--prefix</code></dt>
 <dd> Show the prefix for the given mask/IP address. </dd>
-<dt><code>-n</code>, <code>&#8211;network</code></dt>
+<dt><code>-n</code>, <code>--network</code></dt>
 <dd> Display the network address for the given IP address and netmask. </dd>
-<dt><code>-s</code>, <code>&#8211;silent</code></dt>
+<dt><code>-s</code>, <code>--silent</code></dt>
 <dd> Don&#8217;t ever display error messages. </dd>
 </dl>
 <h2>AUTHORS</h2>

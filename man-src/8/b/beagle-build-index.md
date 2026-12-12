@@ -18,17 +18,17 @@ description: "beagle-build-index"
 <h2>Options</h2>
 <p><code>beagle-build-index</code> takes the following options</p>
 <dl>
-<dt><code>&#8211;recursive</code></dt>
-<dd>If specified, do recursive crawling on the paths specified<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--recursive</code></dt>
+<dd>If specified, do recursive crawling on the paths specified<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
+<dt><code>--debug</code></dt>
 <dd>If specified, echo verbose debugging information</dd>
-<dt><code>&#8211;cache-text</code></dt>
+<dt><code>--cache-text</code></dt>
 <dd>If specified, build text-cache of documents used for snippets</dd>
-<dt><code>&#8211;allow-pattern [pattern]</code></dt>
+<dt><code>--allow-pattern [pattern]</code></dt>
 <dd>Only allow files that match the pattern to be indexed.</dd>
-<dt><code>&#8211;deny-pattern [pattern]</code></dt>
+<dt><code>--deny-pattern [pattern]</code></dt>
 <dd>Keep any files that match the pattern from being indexed.</dd>
-<dt><code>&#8211;remap </code>[<i>path1</i>:<i>path2</i>]</dt>
+<dt><code>--remap </code>[<i>path1</i>:<i>path2</i>]</dt>
 <dd>If specified, remap the target path by prefix. <i>path1</i> will be replaced with <i>path2</i>. This option is intended to be used when generating pre-built indexes, where the final path will be differ from the current one.</dd></dl>
 <h2>Author</h2>
 <p>Novell, Inc.</p>

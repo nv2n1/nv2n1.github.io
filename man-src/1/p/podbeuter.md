@@ -5,6 +5,7 @@ name: "podbeuter"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-podbeuter/"
+description: "podbeuter - a podcast download manage for text terminals"
 ---
 
 podbeuter - a podcast download manage for text terminals 
@@ -23,26 +24,22 @@ podbeuter - a podcast download manage for text terminals
 
  -h
 <dl>
-<dt>
-</dt><dd> Display help</dd></dl>
+<dd> Display help</dd></dl>
  
 
  -C configfile
 <dl>
-<dt>
-</dt><dd> Use an alternative configuration file</dd></dl>
+<dd> Use an alternative configuration file</dd></dl>
  
 
  -q queuefile
 <dl>
-<dt>
-</dt><dd> Use an alternative queue file</dd></dl>
+<dd> Use an alternative queue file</dd></dl>
  
 
  -a
 <dl>
-<dt>
-</dt><dd> Start automatic download of all queued files on startup</dd></dl>
+<dd> Start automatic download of all queued files on startup</dd></dl>
 
 <h2>PODCAST SUPPORT</h2>
 
@@ -60,20 +57,17 @@ podbeuter - a podcast download manage for text terminals
 
  <i>download-path</i> (parameters: &lt;path&gt;; default value: <i>~/</i>)
 <dl>
-<dt>
-</dt><dd> Specifies the directory where podbeuter shall download the files to. Optionally, the placeholders &quot;%n&quot; (for the podcast feed's name) and &quot;%h&quot; (for the podcast feed's hostname) can be used to place downloads in a directory structure. (example: download-path &quot;~/Downloads/%h/%n&quot;)</dd></dl>
+<dd> Specifies the directory where podbeuter shall download the files to. Optionally, the placeholders &quot;%n&quot; (for the podcast feed's name) and &quot;%h&quot; (for the podcast feed's hostname) can be used to place downloads in a directory structure. (example: download-path &quot;~/Downloads/%h/%n&quot;)</dd></dl>
  
 
  <i>max-downloads</i> (parameters: &lt;number&gt;; default value: <i>1</i>)
 <dl>
-<dt>
-</dt><dd> Specifies the maximum number of parallel downloads when automatic download is enabled. (example: max-downloads 3)</dd></dl>
+<dd> Specifies the maximum number of parallel downloads when automatic download is enabled. (example: max-downloads 3)</dd></dl>
  
 
  <i>player</i> (parameters: &lt;player command&gt;; default value: <i>&quot;&quot;</i>)
 <dl>
-<dt>
-</dt><dd> Specifies the player that shall be used for playback of downloaded files. (example: player &quot;mp3blaster&quot;)</dd></dl>
+<dd> Specifies the player that shall be used for playback of downloaded files. (example: player &quot;mp3blaster&quot;)</dd></dl>
 
 <h2>FILES</h2>
 
@@ -95,8 +89,7 @@ podbeuter - a podcast download manage for text terminals
 <dt> 1.
 </dt><dd> ak [at] newsbeuter.org
 </dd><dl>
-<dt>
-</dt><dd> mailto:ak [at] newsbeuter.org</dd></dl>
+<dd> mailto:ak [at] newsbeuter.org</dd></dl>
  
 
 </dl>

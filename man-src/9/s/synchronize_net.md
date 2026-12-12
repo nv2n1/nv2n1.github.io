@@ -4,6 +4,7 @@ name: "synchronize_net"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-synchronize_net/"
+description: "synchronize_net - Synchronize with packet receive processing"
 ---
 
 synchronize_net - Synchronize with packet receive processing
@@ -15,7 +16,7 @@ synchronize_net - Synchronize with packet receive processing
 <h2>Arguments</h2>
 
 <i>void</i>
-<dl><dd></dd><dd>no arguments</dd></dl>
+<dl><dd>no arguments</dd></dl>
 
 <h2>Description</h2>
 

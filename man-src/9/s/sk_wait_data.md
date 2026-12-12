@@ -13,8 +13,7 @@ description: "sk_wait_data – wait for data to arrive at sk_receive_queue"
 <h2>Arguments</h2>
 <p><i>sk</i></p>
 <dl>
-<dd>
-</dd><dd>sock to wait on</dd></dl>
+<dd>sock to wait on</dd></dl>
 <p> <i>timeo</i></p>
 <dl>
 <dd>for how long</dd></dl>

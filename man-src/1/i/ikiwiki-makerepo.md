@@ -5,6 +5,7 @@ name: "ikiwiki-makerepo"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-ikiwiki-makerepo/"
+description: "ikiwiki-makerepo - check an ikiwiki srcdir into revision control"
 ---
 
 ikiwiki-makerepo - check an ikiwiki srcdir into revision control 

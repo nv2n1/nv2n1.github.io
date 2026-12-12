@@ -4,6 +4,7 @@ name: "stdcodecvt_base"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcodecvt_base/"
+description: "std::codecvt_base - std::codecvt_base"
 ---
 
 std::codecvt_base - std::codecvt_base
@@ -34,5 +35,5 @@ The value std::codecvt_base::partial is used to indicate that either the destina
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts between character encodings, including UTF-8, UTF-16, UTF-32 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts between character encodings, including UTF-8, UTF-16, UTF-32 
 codecvt <i>(class template)</i> 

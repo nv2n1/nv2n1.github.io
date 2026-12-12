@@ -19,29 +19,29 @@ description: "clubak – format output from clush/pdsh-like output and more"
 <p> <code>clubak</code> should be started with connected standard input.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show <code>clubak</code> version number and exit</dd>
 <dt><code>-b</code>,<code> -c</code></dt>
 <dd> gather nodes with same output (-c is provided for <code><a href="/docs/linux/man/1-dshbak/">dshbak</a></code>(1) compatibility)</dd>
-<dt><code>-d</code>,<code> &#8211;debug</code></dt>
+<dt><code>-d</code>,<code> --debug</code></dt>
 <dd> output more messages for debugging purpose</dd>
 <dt><code>-L</code></dt>
 <dd> disable header block and order output by nodes</dd>
-<dt><code>-r</code>,<code> &#8211;regroup</code></dt>
+<dt><code>-r</code>,<code> --regroup</code></dt>
 <dd> fold nodeset using node groups</dd>
-<dt><code>-s</code><i>&nbsp;<wbr>GROUPSOURCE</i>,<code>&nbsp;<wbr>&#8211;groupsource=</code><i>GROUPSOURCE</i></dt>
+<dt><code>-s</code><i>&nbsp;GROUPSOURCE</i>,<code>&nbsp;--groupsource=</code><i>GROUPSOURCE</i></dt>
 <dd> optional <code><a href="/docs/linux/man/5-groups-conf/">groups.conf</a></code>(5) group source to use</dd>
-<dt><code>-G</code>,<code> &#8211;groupbase</code></dt>
+<dt><code>-G</code>,<code> --groupbase</code></dt>
 <dd> do not display group source prefix (always <i>@groupname</i>)</dd>
-<dt><code>-S</code><i>&nbsp;<wbr>SEPARATOR</i>,<code>&nbsp;<wbr>&#8211;separator=</code><i>SEPARATOR</i></dt>
+<dt><code>-S</code><i>&nbsp;SEPARATOR</i>,<code>&nbsp;--separator=</code><i>SEPARATOR</i></dt>
 <dd> node / line content separator string (default: <i>:</i>)</dd>
-<dt><code>-F</code>,<code> &#8211;fast</code></dt>
+<dt><code>-F</code>,<code> --fast</code></dt>
 <dd> faster but memory hungry mode (preload all messages per node)</dd>
-<dt><code>-T</code>,<code> &#8211;tree</code></dt>
+<dt><code>-T</code>,<code> --tree</code></dt>
 <dd> message tree trace mode; switch to enable <code>ClusterShell.MsgTree</code> trace mode, all keys/nodes being kept for each message element of the tree, thus allowing special output gathering</dd>
-<dt><code>&#8211;color=</code><i>WHENCOLOR</i></dt>
+<dt><code>--color=</code><i>WHENCOLOR</i></dt>
 <dd> whether to use ANSI colors to surround node or nodeset prefix/header with escape sequences to display them in color on the terminal. <i>WHENCOLOR</i> is <code>never</code>, <code>always</code> or <code>auto</code> (which use color if standard output refers to a terminal). Color is set to [34m (blue foreground text) and cannot be modified.</dd>
-<dt><code>&#8211;diff</code></dt>
+<dt><code>--diff</code></dt>
 <dd> show diff between gathered outputs</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> An exit status of zero indicates success of the <code>clubak</code> command.</p>

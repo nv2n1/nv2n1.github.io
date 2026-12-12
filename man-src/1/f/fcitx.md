@@ -24,11 +24,11 @@ description: "fcitx – Free Chinese Input Toy of X – a Chinese IME for XIM"
 <dd> don&#8217;t run as daemon</dd>
 <dt><code>-s</code>[<i>sleep time</i>]</dt>
 <dd> override delay start time in config file, 0 for immediate start</dd>
-<dt><code>-u, &#8211;ui</code>[<i>ui name</i>]</dt>
+<dt><code>-u, --ui</code>[<i>ui name</i>]</dt>
 <dd> force to use specified user interface</dd>
-<dt><code>&#8211;enable</code>[<i>addon A,addon B</i>]</dt>
+<dt><code>--enable</code>[<i>addon A,addon B</i>]</dt>
 <dd> specify a comma separated list for addon that will override the enable option</dd>
-<dt><code>&#8211;disable</code>[<i>addon A,addon B</i>]</dt>
+<dt><code>--disable</code>[<i>addon A,addon B</i>]</dt>
 <dd> specify a comma separated list for addon that will explicitly disabled, priority is higher than &#8211;enable</dd>
 <dt><code>-v</code></dt>
 <dd> display the version information and exit</dd>

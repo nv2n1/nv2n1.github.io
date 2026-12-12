@@ -4,6 +4,7 @@ name: "stdexperimentalsplit"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalsplit/"
+description: "std::experimental::split - std::experimental::split"
 ---
 
 std::experimental::split - std::experimental::split

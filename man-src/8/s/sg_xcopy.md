@@ -57,15 +57,15 @@ description: "sg_xcopy – copy data to and from files and devices using SCSI EX
 <dd>when 1, times transfer and does throughput calculation, outputting the results (to stderr) at completion. When 0 (default) doesn&#8217;t perform timing.</dd>
 <dt><code>verbose</code>=<i>VERB</i></dt>
 <dd>as <i>VERB</i> increases so does the amount of debug output sent to stderr. Default value is zero which yields the minimum amount of debug output. A value of 1 reports extra information that is not repetitive. A value 2 reports cdbs and responses for SCSI commands that are not repetitive (i.e. other that READ and WRITE). Error processing is not considered repetitive. Values of 3 and 4 yield output for all SCSI commands (and Unix read() and write() calls) so there can be a lot of output.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>outputs usage message and exits.</dd>
-<dt><code>&#8211;on_dst</code></dt>
+<dt><code>--on_dst</code></dt>
 <dd>send the XCOPY command to the output file/device.</dd>
-<dt><code>&#8211;on_src</code></dt>
+<dt><code>--on_src</code></dt>
 <dd>send the XCOPY command to the input file/device. This is the default when this option and <i>&#8211;on_dst</i> are not given.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>equivalent to <i>verbose=1</i>. When used twice, equivalent to <i>verbose=2</i>, etc.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>outputs version number information and exits.</dd></dl>
 <h2>Flags</h2>
 <p>Here is a list of flags and their meanings:</p>
@@ -112,11 +112,11 @@ description: "sg_xcopy – copy data to and from files and devices using SCSI EX
 <p> Check the status of the EXTENDED COPY command: </p>
 <p> # sg_copy_results &#8211;status &#8211;list_id=2 /dev/sdp<br/>
  Receive copy results (copy status):<br/>
-&nbsp;<wbr>Held data discarded: Yes<br/>
-&nbsp;<wbr>Copy manager status: Operation completed without errors<br/>
-&nbsp;<wbr>Segments processed: 1<br/>
-&nbsp;<wbr>Transfer count units: 0<br/>
-&nbsp;<wbr>Transfer count: 0</p>
+&nbsp;Held data discarded: Yes<br/>
+&nbsp;Copy manager status: Operation completed without errors<br/>
+&nbsp;Segments processed: 1<br/>
+&nbsp;Transfer count units: 0<br/>
+&nbsp;Transfer count: 0</p>
 <h2>Signals</h2>
 <p>The signal handling has been borrowed from dd: SIGINT, SIGQUIT and SIGPIPE output the number of remaining blocks to be transferred and the records in + out counts; then they have their default action. SIGUSR1 causes the same information to be output yet the copy continues. All output caused by signals is sent to stderr.</p>
 <h2>Exit Status</h2>

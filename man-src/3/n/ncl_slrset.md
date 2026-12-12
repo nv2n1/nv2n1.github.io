@@ -4,6 +4,7 @@ name: "ncl_slrset"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_slrset/"
+description: "SLRSET - Resets all parameters of Scrolled_title to the initial default values."
 ---
 
 SLRSET - Resets all parameters of Scrolled_title to the initial default values.

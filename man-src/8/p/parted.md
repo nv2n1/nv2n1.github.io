@@ -15,21 +15,20 @@ description: "parted – a partition manipulation program"
 <p> This manual page documents <code>parted</code> briefly. Complete documentation is distributed with the package in GNU Info format.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>displays a help message</dd>
-<dt><code>-l, &#8211;list</code></dt>
+<dt><code>-l, --list</code></dt>
 <dd>lists partition layout on all block devices</dd>
-<dt><code>-m, &#8211;machine</code></dt>
+<dt><code>-m, --machine</code></dt>
 <dd>displays machine parseable output</dd>
-<dt><code>-s, &#8211;script</code></dt>
+<dt><code>-s, --script</code></dt>
 <dd>never prompts for user intervention</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd>displays the version</dd>
 <dt><code>-a </code><i>alignment-type</i>, &#8211;align <i>alignment-type</i></dt>
 <dd>Set alignment for newly created partitions, valid alignment types are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>none</dt>
 <dd>Use the minimum alignment allowed by the disk type.</dd>
 <dt>cylinder</dt>
@@ -47,8 +46,7 @@ description: "parted – a partition manipulation program"
 <dt><code>[command [options]]</code></dt>
 <dd>Specifies the command to be executed. If no command is given, <code>parted</code> will present a command prompt. Possible commands are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>help </code><i>[command]</i></dt>
 <dd>Print general help, or help on <i>command</i> if specified.</dd>
 <dt><code>align-check </code><i>type</i> <i>partition</i></dt>

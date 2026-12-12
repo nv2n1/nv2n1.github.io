@@ -4,6 +4,7 @@ name: "part_round_stats"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-part_round_stats/"
+description: "part_round_stats - Round off the performance stats on a struct disk_stats."
 ---
 
 part_round_stats - Round off the performance stats on a struct disk_stats.
@@ -15,7 +16,7 @@ part_round_stats - Round off the performance stats on a struct disk_stats.
 <h2>Arguments</h2>
 
 <i>cpu</i>
-<dl><dd></dd><dd>cpu number for stats access</dd></dl>
+<dl><dd>cpu number for stats access</dd></dl>
  
 
  <i>part</i>

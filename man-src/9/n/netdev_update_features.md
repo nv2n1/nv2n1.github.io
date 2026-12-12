@@ -4,6 +4,7 @@ name: "netdev_update_features"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netdev_update_features/"
+description: "netdev_update_features - recalculate device features"
 ---
 
 netdev_update_features - recalculate device features
@@ -15,7 +16,7 @@ netdev_update_features - recalculate device features
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>the device to check</dd></dl>
+<dl><dd>the device to check</dd></dl>
 
 <h2>Description</h2>
 

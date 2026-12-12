@@ -4,6 +4,7 @@ name: "stdregex_search"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdregex_search/"
+description: "std::regex_search - std::regex_search"
 ---
 
 std::regex_search - std::regex_search
@@ -166,47 +167,47 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Roses are #ff0000: true 
-&nbsp;<wbr>&nbsp;violets are #0000ff: true 
-&nbsp;<wbr>&nbsp;all of my base are belong to you: false 
+&nbsp;&nbsp;Roses are #ff0000: true 
+&nbsp;&nbsp;violets are #0000ff: true 
+&nbsp;&nbsp;all of my base are belong to you: false 
 
  
-&nbsp;<wbr>&nbsp;matches for 'Roses are #ff0000' 
-&nbsp;<wbr>&nbsp;Prefix: 'Roses are ' 
-&nbsp;<wbr>&nbsp;0: #ff0000 
-&nbsp;<wbr>&nbsp;1: ff 
-&nbsp;<wbr>&nbsp;2: 00 
-&nbsp;<wbr>&nbsp;3: 00 
-&nbsp;<wbr>&nbsp;Suffix: '' 
+&nbsp;&nbsp;matches for 'Roses are #ff0000' 
+&nbsp;&nbsp;Prefix: 'Roses are ' 
+&nbsp;&nbsp;0: #ff0000 
+&nbsp;&nbsp;1: ff 
+&nbsp;&nbsp;2: 00 
+&nbsp;&nbsp;3: 00 
+&nbsp;&nbsp;Suffix: '' 
 
  
-&nbsp;<wbr>&nbsp;matches for 'violets are #0000ff' 
-&nbsp;<wbr>&nbsp;Prefix: 'violets are ' 
-&nbsp;<wbr>&nbsp;0: #0000ff 
-&nbsp;<wbr>&nbsp;1: 00 
-&nbsp;<wbr>&nbsp;2: 00 
-&nbsp;<wbr>&nbsp;3: ff 
-&nbsp;<wbr>&nbsp;Suffix: '' 
+&nbsp;&nbsp;matches for 'violets are #0000ff' 
+&nbsp;&nbsp;Prefix: 'violets are ' 
+&nbsp;&nbsp;0: #0000ff 
+&nbsp;&nbsp;1: 00 
+&nbsp;&nbsp;2: 00 
+&nbsp;&nbsp;3: ff 
+&nbsp;&nbsp;Suffix: '' 
 
  
-&nbsp;<wbr>&nbsp;Speed:<tt> </tt>366
+&nbsp;&nbsp;Speed:<tt> </tt>366
  
-&nbsp;<wbr>&nbsp;Speed:<tt> </tt>378
+&nbsp;&nbsp;Speed:<tt> </tt>378
  
-&nbsp;<wbr>&nbsp;Speed:<tt> </tt>400
+&nbsp;&nbsp;Speed:<tt> </tt>400
  
 
  
-&nbsp;<wbr>&nbsp;Found test at position 10
+&nbsp;&nbsp;Found test at position 10
 
 <h2>See also</h2>
 
 basic_regex regular expression object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 match_results identifies one regular expression match, including all sub-expression matches 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 regex_match attempts to match a regular expression to an entire character sequence 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

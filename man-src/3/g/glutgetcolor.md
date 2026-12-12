@@ -14,27 +14,27 @@ description: "glutGetColor – Gets an indexed color-mode entry's Red, Green, or
 <p>In openglut.h Ft GLfloat Fn glutGetColor int color int component</p>
 <h2>Parameters</h2>
 <p>Bf Em<br/>
-&nbsp;<wbr>color Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>The palette entry to fetch. </p>
+&nbsp;color Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The palette entry to fetch. </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>component Ef<br/>
-&nbsp;<wbr>Whether to fetch Red, Green, or Blue.</p>
+&nbsp;component Ef<br/>
+&nbsp;Whether to fetch Red, Green, or Blue.</p>
 <h2>Description</h2>
 <p>Allows you to get individual color-map entries in a Bf Sy<br/>
-&nbsp;<wbr>GLUT_INDEX Ef<br/>
-&nbsp;<wbr>type of display.&nbsp;<wbr>&nbsp;<wbr>Respects the current layer setting. </p>
+&nbsp;GLUT_INDEX Ef<br/>
+&nbsp;type of display.&nbsp;&nbsp;Respects the current layer setting. </p>
 <p> Bf Sy<br/>
-&nbsp;<wbr>component Ef<br/>
-&nbsp;<wbr>may be any of: </p>
-<p>&nbsp;<wbr>&#8211;&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>GLUT_RED Ef<br/>
-&nbsp;<wbr><br/>
-&nbsp;<wbr>&#8211;&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>GLUT_GREEN Ef<br/>
-&nbsp;<wbr><br/>
-&nbsp;<wbr>&#8211;&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>GLUT_BLUE Ef<br/>
-&nbsp;<wbr> </p>
+&nbsp;component Ef<br/>
+&nbsp;may be any of: </p>
+<p>&nbsp;&#8211;&nbsp; Bf Sy<br/>
+&nbsp;GLUT_RED Ef<br/>
+&nbsp;<br/>
+&nbsp;&#8211;&nbsp; Bf Sy<br/>
+&nbsp;GLUT_GREEN Ef<br/>
+&nbsp;<br/>
+&nbsp;&#8211;&nbsp; Bf Sy<br/>
+&nbsp;GLUT_BLUE Ef<br/>
+&nbsp; </p>
 <h2>Bugs</h2>
 <p>Unimplemented. </p>
 <h2>See Also</h2>

@@ -19,23 +19,23 @@ description: "rhsm-debug – Compiles information about system's entitlements, p
 </dl>
 <h3>Common Options</h3>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Prints the specific help information for the given command. </dd>
-<dt><code>&#8211;proxy=PROXY</code></dt>
+<dt><code>--proxy=PROXY</code></dt>
 <dd>Uses an HTTP proxy. The <i>PROXY</i> name has the format <i>hostname:port.</i> </dd>
-<dt><code>&#8211;proxyuser=PROXYUSERNAME</code></dt>
+<dt><code>--proxyuser=PROXYUSERNAME</code></dt>
 <dd>Gives the username to use to authenticate to the HTTP proxy. </dd>
-<dt><code>&#8211;proxypassword=PROXYPASSWORD</code></dt>
+<dt><code>--proxypassword=PROXYPASSWORD</code></dt>
 <dd>Gives the password to use to authenticate to the HTTP proxy. </dd>
 </dl>
 <h3>System Options</h3>
 <p>The <code>system</code> command pulls in debug information off of the current system </p>
 <dl>
-<dt><code>&#8211;destination=DESTINATION</code></dt>
+<dt><code>--destination=DESTINATION</code></dt>
 <dd>The directory to place the resulting debug data. The default is /tmp. </dd>
-<dt><code>&#8211;no-archive</code></dt>
+<dt><code>--no-archive</code></dt>
 <dd>Generates an uncompressed directory instead of a gzipped file. </dd>
-<dt><code>&#8211;sos</code></dt>
+<dt><code>--sos</code></dt>
 <dd>Excludes data files that are also collected by the sosreport tool. </dd>
 </dl>
 <h2>Bugs</h2>

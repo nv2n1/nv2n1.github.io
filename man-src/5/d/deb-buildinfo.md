@@ -28,16 +28,12 @@ description: "deb-buildinfo – Debian build information file format"
 <dt><code>Version:</code> <i>version-string</i> (required)</dt>
 <dd>Typically, this is the original package&#8217;s version number in whatever form the program&#8217;s author uses. It may also include a Debian revision number (for non-native packages). The exact format and sorting algorithm are described in <code><a href="/docs/linux/man/7-deb-version/">deb-version</a></code>(7).</dd>
 <dt><code>Binary-Only-Changes:</code></dt>
-<dd>
-</dd><dt> <i>changelog-entry</i></dt>
+<dt> <i>changelog-entry</i></dt>
 <dd>This multiline field contains the concatenated text of the changelog entry for a binary-only non-maintainer upload (binNMU) if that is the case. To make this a valid multiline field empty lines are replaced with a single full stop (&#8216;.&#8217;) and all lines are indented by one space character. The exact content depends on the changelog format.</dd>
 <dt><code>Checksums-Md5:</code> (required)</dt>
-<dd>
-</dd><dt><code>Checksums-Sha1:</code> (required)</dt>
-<dd>
-</dd><dt><code>Checksums-Sha256:</code> (required)</dt>
-<dd>
-</dd><dt> <i>checksum</i> <i>size</i> <i>filename</i></dt>
+<dt><code>Checksums-Sha1:</code> (required)</dt>
+<dt><code>Checksums-Sha256:</code> (required)</dt>
+<dt> <i>checksum</i> <i>size</i> <i>filename</i></dt>
 <dd>These multiline fields contain a list of files with a checksum and size for each one. These fields have the same syntax and differ only in the checksum algorithm used: MD5 for <code>Checksums-Md5</code>, SHA-1 for <code>Checksums-Sha1</code> and SHA-256 for <code>Checksums-Sha256</code>. </dd>
 <p> The first line of the field value (the part on the same line as the field name followed by a colon) is always empty. The content of the field is expressed as continuation lines, one line per file. Each line consists of space-separated entries describing the file: the checksum, the file size, and the file name. </p>
 <p> These fields list all files that make up the build.</p>
@@ -53,13 +49,11 @@ description: "deb-buildinfo – Debian build information file format"
 <dd>The absolute build path, which correspond to the unpacked source tree. This field is only going to be present if the vendor has allowed it via some pattern match to avoid leaking possibly sensitive information. </dd>
 <p> On Debian and derivatives only build paths starting with <i>/build/</i> will emit this field.</p>
 <dt><code>Build-Tainted-By:</code></dt>
-<dd>
-</dd><dt> <i>taint-reason-list</i></dt>
+<dt> <i>taint-reason-list</i></dt>
 <dd>This folded field contains a space-separated list of non-exhaustive reason tags (formed by alphanumeric and dash characters) which identify why the current build has been tainted (since dpkg 1.19.5). </dd>
 <p> On Debian and derivatives the following reason tags can be emitted:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>merged-usr-via-aliased-dirs</code></dt>
 <dd>The system has a merged <i>/usr</i> via aliased directories (previously known as <code>merged-usr-via-symlinks</code>). This will confuse <code>dpkg-query</code>, <code>dpkg-statoverride</code>, <code>dpkg-trigger</code>, <code>update-alternatives</code> and any other tool using pathnames as keys into their databases, as it creates filesystem aliasing problems, and messes with the understanding of the filesystem that <code>dpkg</code> has recorded in its database. For build systems that hardcode pathnames to specific binaries or libraries on the resulting artifacts, it can also produce packages that will be incompatible with non-/usr-merged filesystems.</dd>
 <dt><code>usr-local-has-configs</code></dt>
@@ -72,17 +66,15 @@ description: "deb-buildinfo – Debian build information file format"
 <dd>The system has libraries, either static or shared under <i>/usr/local/lib</i>.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>Installed-Build-Depends:</code> (required)</dt>
-<dd>
-</dd><dt> <i>package-list</i></dt>
+<dt> <i>package-list</i></dt>
 <dd>The list of installed and configured packages that might affect the package build process. </dd>
 <p> The list consists of each package name, optionally arch-qualified for foreign architectures, with an exact version restriction, separated by commas. </p>
 <p> The list includes all essential packages, packages listed in <code>Build-Depends</code>, <code>Build-Depends-Arch</code>, <code>Build-Depends-Indep</code> source control fields, any vendor specific builtin dependencies, and all their recursive dependencies. On Debian and derivatives the dependency builtin is <code>build-essential</code>. </p>
 <p> For dependencies coming from the source control fields, all dependency alternatives and all providers of virtual packages depended on will be included.</p>
 <dt><code>Environment:</code></dt>
-<dd>
-</dd><dt> <i>variable-list</i></dt>
+<dt> <i>variable-list</i></dt>
 <dd>The list of environment variables that are known to affect the package build process, with each environment variable followed by an equal sign (&#8216;=&#8217;) and the variable&#8217;s quoted value, using double quotes (&#8216;&quot;&#8217;), and backslashes escaped (&#8216;\&#8217;).</dd></dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/5-deb822/">deb822</a></code>(5), <code><a href="/docs/linux/man/5-deb-changes/">deb-changes</a></code>(5), <code><a href="/docs/linux/man/7-deb-version/">deb-version</a></code>(7), <code><a href="/docs/linux/man/1-dpkg-genbuildinfo/">dpkg-genbuildinfo</a></code>(1). </p>

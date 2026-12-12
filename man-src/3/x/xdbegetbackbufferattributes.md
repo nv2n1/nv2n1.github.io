@@ -11,8 +11,8 @@ description: "XdbeGetBackBufferAttributes – returns attributes of a DBE buffer
 <h2>Synopsis</h2>
 <p>#include &lt;X11/extensions/Xdbe.h&gt; </p>
 <p> XdbeBackBufferAttributes *XdbeGetBackBufferAttributes(<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Display&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*dpy,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;XdbeBackBuffer buffer)</p>
+&nbsp;&nbsp;&nbsp;&nbsp;Display&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*dpy,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;XdbeBackBuffer buffer)</p>
 <h2>Description</h2>
 <p>This function returns the attributes associated with the specified buffer. </p>
 <p> The <i>XdbeBackBufferAttributes</i> structure has the following fields: </p>

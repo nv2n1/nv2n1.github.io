@@ -13,8 +13,7 @@ description: "scsi_dma_map – perform DMA mapping against command's sg lists"
 <h2>Arguments</h2>
 <p><i>cmd</i></p>
 <dl>
-<dd>
-</dd><dd>scsi command</dd></dl>
+<dd>scsi command</dd></dl>
 <h2>Description</h2>
 <p>Returns the number of sg lists actually used, zero if the sg lists is NULL, or -ENOMEM if the mapping failed.</p>
 <h2>Authors</h2>

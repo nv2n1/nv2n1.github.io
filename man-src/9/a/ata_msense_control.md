@@ -13,8 +13,7 @@ description: "ata_msense_control – Simulate MODE SENSE control mode page"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>ATA device of interest</dd></dl>
+<dd>ATA device of interest</dd></dl>
 <p> <i>buf</i></p>
 <dl>
 <dd>output buffer</dd></dl>

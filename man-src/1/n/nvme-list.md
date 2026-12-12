@@ -5,6 +5,7 @@ name: "nvme-list"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-list/"
+description: "nvme-list - List all recognized NVMe devices"
 ---
 
 nvme-list - List all recognized NVMe devices 

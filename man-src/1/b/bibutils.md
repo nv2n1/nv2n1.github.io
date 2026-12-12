@@ -190,8 +190,7 @@ description: "bibutils – bibliography conversion utilities"
 <h3>bib2xml</h3>
 <p> <code>bib2xml</code> converts a bibtex-formatted reference file to an XML-intermediate bibliography file. Specify file(s) to be converted on the command line. Files containing bibtex substitutions strings should be specified before the files where substitutions are specified (or in the same file before their use). If no files are specified, then bibtex information will be read from standard input. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 bib2xml bibtex_file.bib &gt; output_file.xml
 </pre>
@@ -199,8 +198,7 @@ bib2xml bibtex_file.bib &gt; output_file.xml
 <h3>biblatex2xml</h3>
 <p> <code>biblatex2xml</code> converts a biblatex (not to be confused with bibtex) formatted reference file to an MODS XML-intermediate bibliography file. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 biblatex2xml biblatex_file.bib &gt; outputfile.xml
 </pre>
@@ -211,8 +209,7 @@ biblatex2xml biblatex_file.bib &gt; outputfile.xml
 <p> <code>end2xml</code> converts a text endnote-formatted reference file to an XML-intermediate bibliography file. This program will not work on the binary library; the file needs to be exported first. Endnote tagged formats (&quot;Refer&quot; format export) look like Example 1, &#8220;Example refer format file&#8221;. There are very nice instructions for making sure that you are properly exporting this at m[blue]<code><a rel="nofollow" href="http://www.sonnysoftware.com/endnoteimport.html">http://www.sonnysoftware.com/endnoteimport.html</a></code>m[][5] </p>
 <p> Usage for <code>end2xml</code> is the same as <code>bib2xml</code>. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 end2xml endnote_file.end &gt; output_file.xml
 </pre>
@@ -225,8 +222,7 @@ end2xml endnote_file.end &gt; output_file.xml
 <p> <code>isi2xml</code> converts an ISI-web-of-science-formatted reference file to an XML-intermediate bibliography file. </p>
 <p> Usage for <code>isi2xml</code> is the same as <code>bib2xml</code>. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 isi2xml input_file.isi &gt; output_file.xml
 </pre>
@@ -234,8 +230,7 @@ isi2xml input_file.isi &gt; output_file.xml
 <h3>ris2xml</h3>
 <p> <code>ris2xml</code> converts a RIS-formatted reference file to an XML-intermediate bibliography file. <code>ris2xml</code> usage is as <code>end2xml</code> and <code>bib2xml</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 ris2xml ris_file.ris &gt;  output_file.xml
 </pre>
@@ -324,8 +319,7 @@ ris2xml ris_file.ris &gt;  output_file.xml
 <h3>xml2bib</h3>
 <p> <code>xml2bib</code> converts the MODS XML bibliography into a bibtex-formatted reference file. <code>xml2bib</code> usage is as for other tools </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 xml2bib xml_file.xml &gt; output_file.bib
 </pre>
@@ -334,8 +328,7 @@ xml2bib xml_file.xml &gt; output_file.bib
 <p> Starting with 3.24, xml2bib output uses lowercase tags and mixed case reference types for better interaction with other software. The older behavior with all uppercase tags/reference types can still be generated using the command-line switch -U/&#8211;uppercase. </p>
 <p>  <code>xml2bib-specific Options:</code></p>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <table>
 <tr VALIGN=top>
 <td></td>
@@ -386,8 +379,7 @@ xml2bib xml_file.xml &gt; output_file.bib
 <h3>xml2ads</h3>
 <p> <code>xml2ads</code> converts the MODS XML bibliography to the Smithsonian Astrophysical Observatory (SAO)/National Aeronautics and Space Administration (NASA) Astrophyics Data System or m[blue]<code>ADS reference format</code>m[][6] (which is very similar to the tagged Endnote style). <code>xml2ads</code> usage is as for other tools </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 xml2ads xml_file.xml &gt; output_file.ads
 </pre>
@@ -395,8 +387,7 @@ xml2ads xml_file.xml &gt; output_file.ads
 <h3>xml2ris</h3>
 <p> <code>xml2ris</code> converts the MODS XML bibliography to RIS-formatted bibliography file. <code>xml2ris</code> usage is as for other tools </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 xml2ris xml_file.xml &gt; output_file.ris
 </pre>
@@ -404,8 +395,7 @@ xml2ris xml_file.xml &gt; output_file.ris
 <h3>xml2end</h3>
 <p> <code>xml2end</code> converts the MODS XML bibliography to tagged Endnote (refer-format) bibliography file. <code>xml2end</code> usage is as for other tools </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 xml2end xml_file.xml &gt;  output_file.end
 </pre>
@@ -413,8 +403,7 @@ xml2end xml_file.xml &gt;  output_file.end
 <h3>xml2wordbib</h3>
 <p> <code>xml2wordbib</code> converts the MODS XML bibliography to Word 2007-formatted XML bibliography file. <code>xml2wordbib</code> usage is as for other tools </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 xml2wordbib xml_file.xml &gt;  output_file.word.xml
 </pre>
@@ -423,8 +412,7 @@ xml2wordbib xml_file.xml &gt;  output_file.word.xml
 <h2>EXAMPLES</h2>
 <p> <code>Example 1. Example refer format file</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 %0 Journal Article 
 %A C. D. Putnam
@@ -441,8 +429,7 @@ xml2wordbib xml_file.xml &gt;  output_file.word.xml
 <h3>xml2bib Output Variations</h3>
 <p> <code>Example 2. Default</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
               @Article{Putnam1992, 
               author=&quot;C. D. Putnam
@@ -461,8 +448,7 @@ xml2wordbib xml_file.xml &gt;  output_file.word.xml
 </dd></dl>
 <p> <code>Example 3. Final Comma</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
               @Article{Putnam1992,
               author=&quot;C. D. Putnam
@@ -481,8 +467,7 @@ xml2wordbib xml_file.xml &gt;  output_file.word.xml
 </dd></dl>
 <p> <code>Example 4. Single Dash</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
               @Article{Putnam1992,
               author=&quot;C. D. Putnam
@@ -501,8 +486,7 @@ xml2wordbib xml_file.xml &gt;  output_file.word.xml
 </dd></dl>
 <p> <code>Example 5. Whitespace</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 @Article{Putnam1992,
   author =      &quot;C. D. Putnam
@@ -521,8 +505,7 @@ enhancers&quot;,
 </dd></dl>
 <p> <code>Example 6. Brackets</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 @Article
 {
@@ -542,8 +525,7 @@ enhancers&quot;,
 </dd></dl>
 <p> <code>Example 7. Uppercase</code> </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
               @ARTICLE{Putnam1992,
               AUTHOR=&quot;Putnam, C. D.
@@ -572,36 +554,29 @@ enhancers&quot;,
 <dt> 1.</dt>
 <dd> Library of Congress</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.loc.gov">http://www.loc.gov</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.loc.gov">http://www.loc.gov</a></dd></dl>
 <dt> 2.</dt>
 <dd> Metadata Object Description Schema (MODS)</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.loc.gov/standards/mods/">http://www.loc.gov/standards/mods/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.loc.gov/standards/mods/">http://www.loc.gov/standards/mods/</a></dd></dl>
 <dt> 3.</dt>
 <dd> COPAC</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://copac.ac.uk/">http://copac.ac.uk/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://copac.ac.uk/">http://copac.ac.uk/</a></dd></dl>
 <dt> 4.</dt>
 <dd> <a rel="nofollow" href="http://www.kostis.net">www.kostis.net</a></dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.kostis.net/">http://www.kostis.net/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.kostis.net/">http://www.kostis.net/</a></dd></dl>
 <dt> 5.</dt>
 <dd> <a rel="nofollow" href="http://www.sonnysoftware.com/endnoteimport.html">http://www.sonnysoftware.com/endnoteimport.html</a></dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.sonnysoftware.com/endnoteimport.html">http://www.sonnysoftware.com/endnoteimport.html</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.sonnysoftware.com/endnoteimport.html">http://www.sonnysoftware.com/endnoteimport.html</a></dd></dl>
 <dt> 6.</dt>
 <dd> ADS reference format</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://doc.adsabs.harvard.edu/abs_doc/help_pages/taggedformat.html">http://doc.adsabs.harvard.edu/abs_doc/help_pages/taggedformat.html</a></dd></dl>
+<dd> <a rel="nofollow" href="http://doc.adsabs.harvard.edu/abs_doc/help_pages/taggedformat.html">http://doc.adsabs.harvard.edu/abs_doc/help_pages/taggedformat.html</a></dd></dl>
 <dt> 7.</dt>
 <dd> Chris Putnam, Ludwig Institute for Cancer Research</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.sourceforge.net/p/bibutils/home/Bibutils">http://www.sourceforge.net/p/bibutils/home/Bibutils</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.sourceforge.net/p/bibutils/home/Bibutils">http://www.sourceforge.net/p/bibutils/home/Bibutils</a></dd></dl>
 </dl>

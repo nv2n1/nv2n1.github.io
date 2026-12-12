@@ -13,8 +13,7 @@ description: "rio_alloc_net – Allocate and initialize a new RIO network data s
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>Master port associated with the RIO network</dd></dl>
+<dd>Master port associated with the RIO network</dd></dl>
 <h2>Description</h2>
 <p>Allocates a RIO network structure, initializes per-network list heads, and adds the associated master port to the network list of associated master ports. Returns a RIO network pointer on success or <code>NULL</code> on failure.</p>
 <h2>Author</h2>

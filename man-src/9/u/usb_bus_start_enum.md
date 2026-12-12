@@ -13,8 +13,7 @@ description: "usb_bus_start_enum – start immediate enumeration (for OTG)"
 <h2>Arguments</h2>
 <p><i>bus</i></p>
 <dl>
-<dd>
-</dd><dd>the bus (must use hcd framework)</dd></dl>
+<dd>the bus (must use hcd framework)</dd></dl>
 <p> <i>port_num</i></p>
 <dl>
 <dd>1-based number of port; usually bus-&gt;otg_port</dd></dl>

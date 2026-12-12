@@ -31,11 +31,10 @@ description: "Lintian::Processable::Binary::Relation – Lintian interface to bi
 <dd> The concatenation of Recommends and Suggests.</dd></dl>
 </dl>
 <dl COMPACT>
-<dt>
-</dt><dd>
+<dd>
 <p> If FIELD isn&#8217;t present in the package, the returned Lintian::Relation object will be empty (always satisfied and implies nothing).</dd></dl>
 <dt>saved_relations</dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p> Originally written by Frank Lichtenheld &lt;djpig [at] debian.org&gt; for Lintian. Amended by Felix Lechner &lt;felix.lechner [at] lease-up.com&gt; for Lintian.</p>
 <h2>See Also</h2>

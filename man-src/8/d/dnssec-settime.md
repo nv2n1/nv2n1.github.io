@@ -10,7 +10,7 @@ description: "dnssec-settime – Set the key timing metadata for a DNSSEC key"
 <p>dnssec-settime &#8211; Set the key timing metadata for a DNSSEC key</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>dnssec-settime</code> [<code>-f</code>] [<code>-K&nbsp;<wbr></code><i>directory</i>] [<code>-L&nbsp;<wbr></code><i>ttl</i>] [<code>-P&nbsp;<wbr></code><i>date/offset</i>] [<code>-A&nbsp;<wbr></code><i>date/offset</i>] [<code>-R&nbsp;<wbr></code><i>date/offset</i>] [<code>-I&nbsp;<wbr></code><i>date/offset</i>] [<code>-D&nbsp;<wbr></code><i>date/offset</i>] [<code>-h</code>] [<code>-v&nbsp;<wbr></code><i>level</i>] [<code>-E&nbsp;<wbr></code><i>engine</i>] {keyfile}</dt></dl>
+<dt> <code>dnssec-settime</code> [<code>-f</code>] [<code>-K&nbsp;</code><i>directory</i>] [<code>-L&nbsp;</code><i>ttl</i>] [<code>-P&nbsp;</code><i>date/offset</i>] [<code>-A&nbsp;</code><i>date/offset</i>] [<code>-R&nbsp;</code><i>date/offset</i>] [<code>-I&nbsp;</code><i>date/offset</i>] [<code>-D&nbsp;</code><i>date/offset</i>] [<code>-h</code>] [<code>-v&nbsp;</code><i>level</i>] [<code>-E&nbsp;</code><i>engine</i>] {keyfile}</dt></dl>
 <h2>Description</h2>
 <p><code>dnssec-settime</code></p>
 <dd>reads a DNSSEC private key file and sets the key timing metadata as specified by the <code>-P</code>, <code>-A</code>, <code>-R</code>, <code>-I</code>, and <code>-D</code> options. The metadata can then be used by <code>dnssec-signzone</code> or other signing software to determine when a key is to be published, whether it should be used for signing a zone, etc. </dd>

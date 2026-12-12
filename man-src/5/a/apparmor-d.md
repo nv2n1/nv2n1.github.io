@@ -18,7 +18,7 @@ description: "apparmor.d – syntax of security profiles for AppArmor."
 <dl>
 <dd><code>PROFILE FILE</code> = ( [ <i></i><i>PREAMBLE</i><i></i> ] [ <i></i><i>PROFILE</i><i></i> ] )* </dd>
 <p> <code>PREAMBLE</code> = ( <i></i><i>COMMENT</i><i></i> | <i></i><i>VARIABLE ASSIGNMENT</i><i></i> | <i></i><i>ALIAS RULE</i><i></i> | <i></i><i>INCLUDE</i><i></i> | <i></i><i>ABI</i><i></i> )*<br/>
-&nbsp;<wbr>&nbsp;Variable assignment and alias rules must come before the profile. </p>
+&nbsp;&nbsp;Variable assignment and alias rules must come before the profile. </p>
 <p> <code>VARIABLE ASSIGNMENT</code> = <i></i><i>VARIABLE</i><i></i> (&#8216;=&#8217; | &#8216;+=&#8217;) (space separated values) </p>
 <p> <code>VARIABLE</code> = &#8216;@{&#8216; <i></i><i>ALPHA</i><i></i> [ ( <i></i><i>ALPHANUMERIC</i><i></i> | &#8216;_&#8217; ) &#8230; ] &#8216;}&#8217; </p>
 <p> <code>ALIAS RULE</code> = &#8216;alias&#8217; <i></i><i>ABS PATH</i><i></i> &#8216;-&gt;&#8217; <i></i><i>REWRITTEN ABS PATH</i><i></i> &#8216;,&#8217; </p>
@@ -26,7 +26,7 @@ description: "apparmor.d – syntax of security profiles for AppArmor."
 <p> <code>ABI</code> = ( &#8216;abi&#8217; ) ( <i></i><i>ABS PATH</i><i></i> | <i></i><i>MAGIC PATH</i><i></i> ) &#8216;,&#8217; </p>
 <p> <code>ABS PATH</code> = &#8216;&#8220;&#8217; path &#8221;&#8221; (the path is passed to <code><a href="/docs/linux/man/2-open/">open</a></code>(2)) </p>
 <p> <code>MAGIC PATH</code> = &#8216;&lt;&#8216; relative path &#8216;&gt;&#8217;<br/>
-&nbsp;<wbr>&nbsp;The path is relative to&nbsp;<i>/etc/apparmor.d/</i>. </p>
+&nbsp;&nbsp;The path is relative to&nbsp;<i>/etc/apparmor.d/</i>. </p>
 <p> <code>COMMENT</code> = &#8216;#&#8217; <i></i><i>TEXT</i><i></i> [ &#8216;
 &#8217; ] &#8216;
 &#8217; </p>
@@ -114,22 +114,22 @@ description: "apparmor.d – syntax of security profiles for AppArmor."
 <p> <code>DBUS LABEL</code> = &#8216;label&#8217; &#8216;=&#8217; &#8216;(&#8216; &#8216;&quot;&#8217; <i></i><i>AARE</i><i></i> &#8216;&quot;&#8217; | <i></i><i>AARE</i><i></i> &#8216;)&#8217; </p>
 <p> <code>DBUS ACCESS LIST</code> = Comma separated list of <i></i><i>DBUS ACCESS</i><i></i> </p>
 <p> <code>DBUS ACCESS</code> = ( &#8216;send&#8217; | &#8216;receive&#8217; | &#8216;bind&#8217; | &#8216;eavesdrop&#8217; | &#8216;r&#8217; | &#8216;read&#8217; | &#8216;w&#8217; | &#8216;write&#8217; | &#8216;rw&#8217; )<br/>
-&nbsp;<wbr>&nbsp;Some accesses are incompatible with some rules;&nbsp;see below. </p>
+&nbsp;&nbsp;Some accesses are incompatible with some rules;&nbsp;see below. </p>
 <p> <code>AARE</code> = <code>?*[]{}^</code><br/>
-&nbsp;<wbr>&nbsp;See below for meanings. </p>
+&nbsp;&nbsp;See below for meanings. </p>
 <p> <code>UNIX RULE</code> = [ <i></i><i>QUALIFIERS</i><i></i> ] &#8216;unix&#8217; [ <i></i><i>UNIX ACCESS EXPR</i><i></i> ] [ <i></i><i>UNIX RULE CONDS</i><i></i> ] [ <i></i><i>UNIX LOCAL EXPR</i><i></i> ] [ <i></i><i>UNIX PEER EXPR</i><i></i> ] </p>
 <p> <code>UNIX ACCESS EXPR</code> = ( <i></i><i>UNIX ACCESS</i><i></i> | <i></i><i>UNIX ACCESS LIST</i><i></i> ) </p>
 <p> <code>UNIX ACCESS</code> = ( &#8216;create&#8217; | &#8216;bind&#8217; | &#8216;listen&#8217; | &#8216;accept&#8217; | &#8216;connect&#8217; | &#8216;shutdown&#8217; | &#8216;getattr&#8217; | &#8216;setattr&#8217; | &#8216;getopt&#8217; | &#8216;setopt&#8217; | &#8216;send&#8217; | &#8216;receive&#8217; | &#8216;r&#8217; | &#8216;w&#8217; | &#8216;rw&#8217; )<br/>
-&nbsp;<wbr>&nbsp;Some access modes are incompatible with some rules or require additional parameters. </p>
+&nbsp;&nbsp;Some access modes are incompatible with some rules or require additional parameters. </p>
 <p> <code>UNIX ACCESS LIST</code> = &#8216;(&#8216; <i></i><i>UNIX ACCESS</i><i></i> ( [&#8216;,&#8217;] <i></i><i>UNIX ACCESS</i><i></i> )* &#8216;)&#8217; </p>
 <p> <code>UNIX RULE CONDS</code> = ( <i></i><i>TYPE COND</i><i></i> | <i></i><i>PROTO COND</i><i></i> )<br/>
-&nbsp;<wbr>&nbsp;Each cond can appear at most once. </p>
+&nbsp;&nbsp;Each cond can appear at most once. </p>
 <p> <code>TYPE COND</code> = &#8216;type&#8217; &#8216;=&#8217; ( <i></i><i>AARE</i><i></i> | &#8216;(&#8216; ( &#8216;&quot;&#8217; <i></i><i>AARE</i><i></i> &#8216;&quot;&#8217; | <i></i><i>AARE</i><i></i> )+ &#8216;)&#8217; ) </p>
 <p> <code>PROTO COND</code> = &#8216;protocol&#8217; &#8216;=&#8217; ( <i></i><i>AARE</i><i></i> | &#8216;(&#8216; ( &#8216;&quot;&#8217; <i></i><i>AARE</i><i></i> &#8216;&quot;&#8217; | <i></i><i>AARE</i><i></i> )+ &#8216;)&#8217; ) </p>
 <p> <code>UNIX LOCAL EXPR</code> = ( <i></i><i>UNIX ADDRESS COND</i><i></i> | <i></i><i>UNIX LABEL COND</i><i></i> | <i></i><i>UNIX ATTR COND</i><i></i> | <i></i><i>UNIX OPT COND</i><i></i> )*<br/>
-&nbsp;<wbr>&nbsp;Each cond can appear at most once. </p>
+&nbsp;&nbsp;Each cond can appear at most once. </p>
 <p> <code>UNIX PEER EXPR</code> = &#8216;peer&#8217; &#8216;=&#8217; ( <i></i><i>UNIX ADDRESS COND</i><i></i> | <i></i><i>UNIX LABEL COND</i><i></i> )+<br/>
-&nbsp;<wbr>&nbsp;Each cond can appear at most once. </p>
+&nbsp;&nbsp;Each cond can appear at most once. </p>
 <p> <code>UNIX ADDRESS COND</code> &#8216;addr&#8217; &#8216;=&#8217; ( <i></i><i>AARE</i><i></i> | &#8216;(&#8216; &#8216;&quot;&#8217; <i></i><i>AARE</i><i></i> &#8216;&quot;&#8217; | <i></i><i>AARE</i><i></i> &#8216;)&#8217; ) </p>
 <p> <code>UNIX LABEL COND</code> &#8216;label&#8217; &#8216;=&#8217; ( <i></i><i>AARE</i><i></i> | &#8216;(&#8216; &#8216;&quot;&#8217; <i></i><i>AARE</i><i></i> &#8216;&quot;&#8217; | <i></i><i>AARE</i><i></i> &#8216;)&#8217; ) </p>
 <p> <code>UNIX ATTR COND</code> &#8216;attr&#8217; &#8216;=&#8217; ( <i></i><i>AARE</i><i></i> | &#8216;(&#8216; &#8216;&quot;&#8217; <i></i><i>AARE</i><i></i> &#8216;&quot;&#8217; | <i></i><i>AARE</i><i></i> &#8216;)&#8217; ) </p>
@@ -138,22 +138,22 @@ description: "apparmor.d – syntax of security profiles for AppArmor."
 <p> <code>RLIMIT</code> = ( &#8216;cpu&#8217; | &#8216;fsize&#8217; | &#8216;data&#8217; | &#8216;stack&#8217; | &#8216;core&#8217; | &#8216;rss&#8217; | &#8216;nofile&#8217; | &#8216;ofile&#8217; | &#8216;as&#8217; | &#8216;nproc&#8217; | &#8216;memlock&#8217; | &#8216;locks&#8217; | &#8216;sigpending&#8217; | &#8216;msgqueue&#8217; | &#8216;nice&#8217; | &#8216;rtprio&#8217; | &#8216;rttime&#8217; ) </p>
 <p> <code>RLIMIT VALUE</code> = ( <i></i><i>RLIMIT SIZE</i><i></i> | <i></i><i>RLIMIT NUMBER</i><i></i> | <i></i><i>RLIMIT TIME</i><i></i> | <i></i><i>RLIMIT NICE</i><i></i> ) </p>
 <p> <code>RLIMIT SIZE</code> = <i></i><i>NUMBER</i><i></i> ( &#8216;K&#8217; | &#8216;M&#8217; | &#8216;G&#8217; )<br/>
-&nbsp;<wbr>&nbsp;Only applies to&nbsp;RLIMIT&nbsp;of&nbsp;&#8216;fsize&#8217;,&nbsp;&#8216;data&#8217;,&nbsp;&#8216;stack&#8217;,&nbsp;&#8216;core&#8217;,&nbsp;&#8216;rss&#8217;,&nbsp;&#8216;as&#8217;,&nbsp;&#8216;memlock&#8217;,&nbsp;&#8216;msgqueue&#8217;. </p>
+&nbsp;&nbsp;Only applies to&nbsp;RLIMIT&nbsp;of&nbsp;&#8216;fsize&#8217;,&nbsp;&#8216;data&#8217;,&nbsp;&#8216;stack&#8217;,&nbsp;&#8216;core&#8217;,&nbsp;&#8216;rss&#8217;,&nbsp;&#8216;as&#8217;,&nbsp;&#8216;memlock&#8217;,&nbsp;&#8216;msgqueue&#8217;. </p>
 <p> <code>RLIMIT NUMBER</code> = number from 0 to max rlimit value.<br/>
-&nbsp;<wbr>&nbsp;Only applies to&nbsp;RLIMIT&nbsp;of&nbsp;&#8216;ofile&#8217;,&nbsp;&#8216;nofile&#8217;,&nbsp;&#8216;locks&#8217;,&nbsp;&#8216;sigpending&#8217;,&nbsp;&#8216;nproc&#8217;,&nbsp;&#8216;rtprio&#8217;. </p>
+&nbsp;&nbsp;Only applies to&nbsp;RLIMIT&nbsp;of&nbsp;&#8216;ofile&#8217;,&nbsp;&#8216;nofile&#8217;,&nbsp;&#8216;locks&#8217;,&nbsp;&#8216;sigpending&#8217;,&nbsp;&#8216;nproc&#8217;,&nbsp;&#8216;rtprio&#8217;. </p>
 <p> <code>RLIMIT TIME</code> = <i></i><i>NUMBER</i><i></i> ( &#8216;us&#8217; | &#8216;microsecond&#8217; | &#8216;microseconds&#8217; | &#8216;ms&#8217; | &#8216;millisecond&#8217; | &#8216;milliseconds&#8217; | &#8216;s&#8217; | &#8216;sec&#8217; | &#8216;second&#8217; | &#8216;seconds&#8217; | &#8216;min&#8217; | &#8216;minute&#8217; | &#8216;minutes&#8217; | &#8216;h&#8217; | &#8216;hour&#8217; | &#8216;hours&#8217; | &#8216;d&#8217; | &#8216;day&#8217; | &#8216;days&#8217; | &#8216;week&#8217; | &#8216;weeks&#8217; )<br/>
-&nbsp;<wbr>&nbsp;Only applies to&nbsp;RLIMIT&nbsp;of&nbsp;&#8216;cpu&#8217;&nbsp;and&nbsp;&#8216;rttime&#8217;.&nbsp;RLIMIT&nbsp;&#8216;cpu&#8217;&nbsp;only allows units&nbsp;&gt;=&nbsp;&#8216;seconds&#8217;. </p>
+&nbsp;&nbsp;Only applies to&nbsp;RLIMIT&nbsp;of&nbsp;&#8216;cpu&#8217;&nbsp;and&nbsp;&#8216;rttime&#8217;.&nbsp;RLIMIT&nbsp;&#8216;cpu&#8217;&nbsp;only allows units&nbsp;&gt;=&nbsp;&#8216;seconds&#8217;. </p>
 <p> <code>RLIMIT NICE</code> = a number between -20 and 19.<br/>
-&nbsp;<wbr>&nbsp;Only applies to&nbsp;RLIMIT&nbsp;of&nbsp;&#8216;nice&#8217;. </p>
+&nbsp;&nbsp;Only applies to&nbsp;RLIMIT&nbsp;of&nbsp;&#8216;nice&#8217;. </p>
 <p> <code>FILE RULE</code> = [ <i></i><i>QUALIFIERS</i><i></i> ] [ &#8216;owner&#8217; ] ( &#8216;file&#8217; | [ &#8216;file&#8217; ] ( <i></i><i>FILEGLOB</i><i></i> <i></i><i>ACCESS</i><i></i> | <i></i><i>ACCESS</i><i></i> <i></i><i>FILEGLOB</i><i></i> ) [ &#8216;-&gt;&#8217; <i></i><i>EXEC TARGET</i><i></i> ] ) </p>
 <p> <code>FILEGLOB</code> = ( <i></i><i>QUOTED FILEGLOB</i><i></i> | <i></i><i>UNQUOTED FILEGLOB</i><i></i> ) </p>
 <p> <code>QUOTED FILEGLOB</code> = &#8216;&quot;&#8217; <i></i><i>UNQUOTED FILEGLOB</i><i></i> &#8216;&quot;&#8217; </p>
 <p> <code>UNQUOTED FILEGLOB</code> = (must start with &#8216;/&#8217; (after variable expansion), <code>AARE</code> have special meanings; see below. May include <i></i><i>VARIABLE</i><i></i>. Rules with embedded spaces or tabs must be quoted. Rules must end with &#8216;/&#8217; to apply to directories.) </p>
 <p> <code>ACCESS</code> = ( &#8216;r&#8217; | &#8216;w&#8217; | &#8216;a&#8217; | &#8216;l&#8217; | &#8216;k&#8217; | &#8216;m&#8217; | <i></i><i>EXEC TRANSITION</i><i></i> )+ (not all combinations are allowed; see below.) </p>
 <p> <code>EXEC TRANSITION</code> = ( &#8216;ix&#8217; | &#8216;ux&#8217; | &#8216;Ux&#8217; | &#8216;px&#8217; | &#8216;Px&#8217; | &#8216;cx&#8217; | &#8216;Cx&#8217; | &#8216;pix&#8217; | &#8216;Pix&#8217; | &#8216;cix&#8217; | &#8216;Cix&#8217; | &#8216;pux&#8217; | &#8216;PUx&#8217; | &#8216;cux&#8217; | &#8216;CUx&#8217; | &#8216;x&#8217; )<br/>
-&nbsp;<wbr>&nbsp;A bare&nbsp;&#8216;x&#8217;&nbsp;is only allowed in rules with the deny qualifier, everything else only without the deny qualifier. </p>
+&nbsp;&nbsp;A bare&nbsp;&#8216;x&#8217;&nbsp;is only allowed in rules with the deny qualifier, everything else only without the deny qualifier. </p>
 <p> <code>EXEC TARGET</code> = name<br/>
-&nbsp;<wbr>&nbsp;Requires&nbsp;<i></i><i>EXEC TRANSITION</i><i></i>&nbsp;specified. </p>
+&nbsp;&nbsp;Requires&nbsp;<i></i><i>EXEC TRANSITION</i><i></i>&nbsp;specified. </p>
 <p> <code>LINK RULE</code> = <i></i><i>QUALIFIERS</i><i></i> [ &#8216;owner&#8217; ] &#8216;link&#8217; [ &#8216;subset&#8217; ] <i></i><i>FILEGLOB</i><i></i> &#8216;-&gt;&#8217; <i></i><i>FILEGLOB</i><i></i> </p>
 <p> <code>ALPHA</code> = (&#8216;a&#8217;, &#8216;b&#8217;, &#8216;c&#8217;, &#8230; &#8216;z&#8217;, &#8216;A&#8217;, &#8216;B&#8217;, &#8230; &#8216;Z&#8217;) </p>
 <p> <code>ALPHANUMERIC</code> = (&#8216;0&#8217;, &#8216;1&#8217;, &#8216;2&#8217;, &#8230; &#8216;9&#8217;, &#8216;a&#8217;, &#8216;b&#8217;, &#8216;c&#8217;, &#8230; &#8216;z&#8217;, &#8216;A&#8217;, &#8216;B&#8217;, &#8230; &#8216;Z&#8217;) </p>
@@ -188,26 +188,21 @@ description: "apparmor.d – syntax of security profiles for AppArmor."
 <p> If no mode is specified the profile defaults to <i>enforce</i> mode.</p>
 <dl>
 <dt><code>enforce</code> For a given action, if the profile rules do not grant permission the action will be denied, with an <i></i><i>EACCES</i><i></i> or <i></i><i>EPERM</i><i></i> error code returned to userspace, and the violation will be logged with a tag of the access being <code>DENIED</code>.</dt>
-<dd>
-</dd><dt><code>kill</code> This is a variant of enforce mode where in addition to returning <i></i><i>EACCES</i><i></i> or <i></i><i>EPERM</i><i></i> for a violation, the task is also sent a signal to kill it.</dt>
-<dd>
-</dd><dt><code>complain</code> For a given action, if the profile rules do not grant permission the action will be allowed, but the violation will be logged with a tag of the access being <code>ALLOWED</code>.</dt>
-<dd>
-</dd><dt><code>unconfined</code> This mode allows a task confined by the profile to behave as though they are <i>unconfined</i>. This mode allow for an unconfined behavior that can be later changed to confinement by using profile replacement. This mode is should not be used under regular deployment but can be useful during debugging and some system initialization scenarios.</dt>
-<dd></dd></dl>
+<dt><code>kill</code> This is a variant of enforce mode where in addition to returning <i></i><i>EACCES</i><i></i> or <i></i><i>EPERM</i><i></i> for a violation, the task is also sent a signal to kill it.</dt>
+<dt><code>complain</code> For a given action, if the profile rules do not grant permission the action will be allowed, but the violation will be logged with a tag of the access being <code>ALLOWED</code>.</dt>
+<dt><code>unconfined</code> This mode allows a task confined by the profile to behave as though they are <i>unconfined</i>. This mode allow for an unconfined behavior that can be later changed to confinement by using profile replacement. This mode is should not be used under regular deployment but can be useful during debugging and some system initialization scenarios.</dt>
+</dl>
 <p> Audit Mode </p>
 <p> The audit mode allows control of how AppArmor messages are are logged to the audit system.</p>
 <dl>
 <dt><code>audit</code> This flag causes all actions whether allowed or denied to be logged.</dt>
-<dd></dd></dl>
+</dl>
 <p> Misc modes</p>
 <dl>
 <dt><code>mediate_deleted</code> This forces AppArmor to mediate deleted files as if they still exist in the file system.</dt>
-<dd>
-</dd><dt><code>attach_disconnected</code> This forces AppArmor to attach disconnected objects to the task&#8217;s namespace and mediate them as though they are part of the namespace. WARNING this mode is unsafe and can result in aliasing and access to objects that should not be allowed. Its intent is a debug and policy development tool.</dt>
-<dd>
-</dd><dt><code>chroot_relative</code> This forces file names to be relative to a chroot and behave as if the chroot is a mount namespace.</dt>
-<dd></dd></dl>
+<dt><code>attach_disconnected</code> This forces AppArmor to attach disconnected objects to the task&#8217;s namespace and mediate them as though they are part of the namespace. WARNING this mode is unsafe and can result in aliasing and access to objects that should not be allowed. Its intent is a debug and policy development tool.</dt>
+<dt><code>chroot_relative</code> This forces file names to be relative to a chroot and behave as if the chroot is a mount namespace.</dt>
+</dl>
 <h3>Access Modes</h3>
 <p>File permission access modes consists of combinations of the following modes:</p>
 <dl>
@@ -257,38 +252,38 @@ description: "apparmor.d – syntax of security profiles for AppArmor."
 <dd>&#8211; lock</dd></dl>
 <h3>Access Modes Details</h3>
 <dl>
-<dt><code>r &#8211; Read mode</code></dt>
+<dt><code>r -- Read mode</code></dt>
 <dd>Allows the program to have read access to the file or directory listing. Read access is required for shell scripts and other interpreted content.</dd>
-<dt><code>w &#8211; Write mode</code></dt>
+<dt><code>w -- Write mode</code></dt>
 <dd>Allows the program to have write access to the file. Files and directories must have this permission if they are to be unlinked (removed.) Write mode is not required on a directory to rename or create files within the directory. </dd>
 <p> This mode conflicts with append mode.</p>
-<dt><code>a &#8211; Append mode</code></dt>
+<dt><code>a -- Append mode</code></dt>
 <dd>Allows the program to have a limited appending only write access to the file. Append mode will prevent an application from opening the file for write unless it passes the O_APPEND parameter flag on open. </dd>
 <p> The mode conflicts with Write mode.</p>
-<dt><code>ux &#8211; Unconfined execute mode</code></dt>
+<dt><code>ux -- Unconfined execute mode</code></dt>
 <dd>Allows the program to execute the program without any AppArmor profile being applied to the program. </dd>
 <p> This mode is useful when a confined program needs to be able to perform a privileged operation, such as rebooting the machine. By placing the privileged section in another executable and granting unconfined execution rights, it is possible to bypass the mandatory constraints imposed on all confined processes. For more information on what is constrained, see the <code><a href="/docs/linux/man/7-apparmor/">apparmor</a></code>(7) man page. </p>
 <p> <code>WARNING</code> &#8216;ux&#8217; should only be used in very special cases. It enables the designated child processes to be run without any AppArmor protection. &#8216;ux&#8217; does not scrub the environment of variables such as LD_PRELOAD; as a result, the calling domain may have an undue amount of influence over the callee. Use this mode only if the child absolutely must be run unconfined and LD_PRELOAD must be used. Any profile using this mode provides negligible security. Use at your own risk. </p>
 <p> Incompatible with other exec transition modes and the deny qualifier.</p>
-<dt><code>Ux &#8211; unconfined execute &#8212; scrub the environment</code></dt>
+<dt><code>Ux -- unconfined execute &#8212; scrub the environment</code></dt>
 <dd>&#8216;Ux&#8217; allows the named program to run in &#8216;ux&#8217; mode, but AppArmor will invoke the Linux Kernel&#8217;s <code>unsafe_exec</code> routines to scrub the environment, similar to setuid programs. (See <code><a href="/docs/linux/man/8-ld-so/">ld.so</a></code>(8) for some information on setuid/setgid environment scrubbing.) </dd>
 <p> <code>WARNING</code> &#8216;Ux&#8217; should only be used in very special cases. It enables the designated child processes to be run without any AppArmor protection. Use this mode only if the child absolutely must be run unconfined. Use at your own risk. </p>
 <p> Incompatible with other exec transition modes and the deny qualifier.</p>
-<dt><code>px &#8211; Discrete Profile execute mode</code></dt>
+<dt><code>px -- Discrete Profile execute mode</code></dt>
 <dd>This mode requires that a discrete security profile is defined for a program executed and forces an AppArmor domain transition. If there is no profile defined then the access will be denied. </dd>
 <p> <code>WARNING</code> &#8216;px&#8217; does not scrub the environment of variables such as LD_PRELOAD; as a result, the calling domain may have an undue amount of influence over the callee. </p>
 <p> Incompatible with other exec transition modes and the deny qualifier.</p>
-<dt><code>Px &#8211; Discrete Profile execute mode &#8212; scrub the environment</code></dt>
+<dt><code>Px -- Discrete Profile execute mode &#8212; scrub the environment</code></dt>
 <dd>&#8216;Px&#8217; allows the named program to run in &#8216;px&#8217; mode, but AppArmor will invoke the Linux Kernel&#8217;s <code>unsafe_exec</code> routines to scrub the environment, similar to setuid programs. (See <code><a href="/docs/linux/man/8-ld-so/">ld.so</a></code>(8) for some information on setuid/setgid environment scrubbing.) </dd>
 <p> Incompatible with other exec transition modes and the deny qualifier.</p>
-<dt><code>cx &#8211; Transition to Subprofile execute mode</code></dt>
+<dt><code>cx -- Transition to Subprofile execute mode</code></dt>
 <dd>This mode requires that a local security profile is defined and forces an AppArmor domain transition to the named profile. If there is no profile defined then the access will be denied. </dd>
 <p> <code>WARNING</code> &#8216;cx&#8217; does not scrub the environment of variables such as LD_PRELOAD; as a result, the calling domain may have an undue amount of influence over the callee. </p>
 <p> Incompatible with other exec transition modes and the deny qualifier.</p>
-<dt><code>Cx &#8211; Transition to Subprofile execute mode &#8212; scrub the environment</code></dt>
+<dt><code>Cx -- Transition to Subprofile execute mode &#8212; scrub the environment</code></dt>
 <dd>&#8216;Cx&#8217; allows the named program to run in &#8216;cx&#8217; mode, but AppArmor will invoke the Linux Kernel&#8217;s <code>unsafe_exec</code> routines to scrub the environment, similar to setuid programs. (See <code><a href="/docs/linux/man/8-ld-so/">ld.so</a></code>(8) for some information on setuid/setgid environment scrubbing.) </dd>
 <p> Incompatible with other exec transition modes and the deny qualifier.</p>
-<dt><code>ix &#8211; Inherit execute mode</code></dt>
+<dt><code>ix -- Inherit execute mode</code></dt>
 <dd>Prevent the normal AppArmor domain transition on <code><a href="/docs/linux/man/2-execve/">execve</a></code>(2) when the profiled program executes the named program. Instead, the executed resource will inherit the current profile. </dd>
 <p> This mode is useful when a confined program needs to call another confined program without gaining the permissions of the target&#8217;s profile, or losing the permissions of the current profile. There is no version to scrub the environment because &#8216;ix&#8217; executions don&#8217;t change privileges. </p>
 <p> Incompatible with other exec transition modes and the deny qualifier.</p>
@@ -306,7 +301,7 @@ description: "apparmor.d – syntax of security profiles for AppArmor."
  'CUx' == 'Cx' with fallback to 'Ux'
  'cux' == 'cx' with fallback to 'ux'</pre>
 <p>Incompatible with other exec transition modes and the deny qualifier.</p>
-<dt><code>deny x &#8211; Deny execute</code></dt>
+<dt><code>deny x -- Deny execute</code></dt>
 <dd>For rules including the deny modifier, only &#8216;x&#8217; is allowed to deny execute. </dd>
 <p> The &#8216;ix&#8217;, &#8216;Px&#8217;, &#8216;px&#8217;, &#8216;Cx&#8217;, &#8216;cx&#8217; and the fallback modes conflict with the deny modifier.</p>
 <dt><code>Directed profile transitions</code></dt>
@@ -314,11 +309,11 @@ description: "apparmor.d – syntax of security profiles for AppArmor."
 <p> The name of the profile to transition to is specified using the &#8216;-&gt;&#8217; followed by the name of the profile to transition to. Eg. </p>
 <pre> /bin/** px -&gt; profile,</pre>
 <p>Incompatible with other exec transition modes.</p>
-<dt><code>m &#8211; Allow executable mapping</code></dt>
+<dt><code>m -- Allow executable mapping</code></dt>
 <dd>This mode allows a file to be mapped into memory using <code><a href="/docs/linux/man/2-mmap/">mmap</a></code>(2)&#8217;s PROT_EXEC flag. This flag marks the pages executable; it is used on some architectures to provide non-executable data pages, which can complicate exploit attempts. AppArmor uses this mode to limit which files a well-behaved program (or all programs on architectures that enforce non-executable memory access controls) may use as libraries, to limit the effect of invalid <code>-L</code> flags given to <code><a href="/docs/linux/man/1-ld/">ld</a></code>(1) and <code>LD_PRELOAD</code>, <code>LD_LIBRARY_PATH</code>, given to <code><a href="/docs/linux/man/8-ld-so/">ld.so</a></code>(8).</dd>
-<dt><code>l &#8211; Link mode</code></dt>
+<dt><code>l -- Link mode</code></dt>
 <dd>Allows the program to be able to create a link with this name. When a link is created, the new link <code>MUST</code> have a subset of permissions as the original file (with the exception that the destination does not have to have link access.) If there is an &#8216;x&#8217; rule on the new link, it must match the original file exactly.</dd>
-<dt><code>k &#8211; lock mode</code></dt>
+<dt><code>k -- lock mode</code></dt>
 <dd>Allows the program to be able lock a file with this name. This permission covers both advisory and mandatory locking.</dd>
 <dt><code>leading </code><code>OR</code><code> trailing access permissions</code></dt>
 <dd>File rules can be specified with the access permission either leading or trailing the file glob. Eg. </dd>

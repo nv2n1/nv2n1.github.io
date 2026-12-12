@@ -4,6 +4,7 @@ name: "ida_destroy"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ida_destroy/"
+description: "ida_destroy - release all cached layers within an ida tree"
 ---
 
 ida_destroy - release all cached layers within an ida tree
@@ -15,7 +16,7 @@ ida_destroy - release all cached layers within an ida tree
 <h2>Arguments</h2>
 
 <i>ida</i>
-<dl><dd></dd><dd>ida handle</dd></dl>
+<dl><dd>ida handle</dd></dl>
 
 <h2>Copyright</h2>
 

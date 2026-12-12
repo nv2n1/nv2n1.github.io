@@ -40,14 +40,14 @@ description: "growisofs – combined genisoimage frontend/DVD recording program.
 <h2>EXAMPLES</h2>
 <p> Actual device names vary from one operating system to another. We use <i>/dev/dvd</i> as a collective name or as symbolic link to the actual device if you wish. Under Linux it will most likely be an ide-scsi device such as &quot;/dev/scd0.&quot; Under NetBSD/OpenBSD it has to be a <i>character</i> SCSI CD-ROM device such as &quot;/dev/rcd0c.&quot; Under Solaris it also has to be a <i>character</i> SCSI/ATAPI CD-ROM device, e.g. &quot;/dev/rdsk/c0t1d0s2&quot; or &quot;/vol/dev/aliases/cdrom0.&quot; And likewise in HP-UX, IRIX and Mac OS X&#8230; </p>
 <p> To master and burn an ISO9660 volume with Joliet and Rock-Ridge extensions on a DVD or Blu-ray Disc: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>growisofs <code>-Z</code> /dev/dvd <code>-R -J</code> /some/files</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>growisofs <code>-Z</code> /dev/dvd <code>-R -J</code> /some/files</p>
 <p> To append more data to same media: </p>
-<p>&nbsp;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>growisofs&nbsp;<code>-M</code>&nbsp;/dev/dvd&nbsp;<code>-R -J</code>&nbsp;/more/files</p>
+<p>&nbsp;<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>growisofs&nbsp;<code>-M</code>&nbsp;/dev/dvd&nbsp;<code>-R -J</code>&nbsp;/more/files</p>
 <p> Make sure to use <i>the same options</i> for both initial burning and when appending data. </p>
 <p> To finalize the multisession DVD maintaining maximum compatibility: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>growisofs <code>-M</code> /dev/dvd<code>=</code>/dev/zero</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>growisofs <code>-M</code> /dev/dvd<code>=</code>/dev/zero</p>
 <p> To use <code>growisofs</code> to write a pre-mastered ISO-image to a DVD: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>growisofs -dvd-compat -Z /dev/dvd<code>=</code>image.iso</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>growisofs -dvd-compat -Z /dev/dvd<code>=</code>image.iso</p>
 <p> where image.iso represents an arbitrary object in the filesystem, such as file, named pipe or device entry. Nothing is growing here and command name is not intuitive in this context. </p>
 <h2>NOTES</h2>
 <p> If executed under <a href="/docs/linux/man/8-sudo/">sudo</a>(8) growisofs refuses to start. This is done for the following reason. Naturally growisofs has to access the data set to be recorded to optical media, either indirectly by letting genisoimage generate ISO9660 layout on-the-fly or directly if a pre-mastered image is to be recorded. Being executed under <a href="/docs/linux/man/8-sudo/">sudo</a>(8), growisofs effectively grants sudoers read access to <i>any</i> file in the file system. The situation is intensified by the fact that growisofs parses GENISOIMAGE environment variable in order to determine alternative path to genisoimage executable image. This means that being executed under <a href="/docs/linux/man/8-sudo/">sudo</a>(8), growisofs effectively grants sudoers right to execute program of their choice with elevated privileges. If you for any reason still find the above acceptable and are willing to take the consequences, then consider running following wrapper script under <a href="/docs/linux/man/8-sudo/">sudo</a>(8) in place for real growisofs binary. </p>

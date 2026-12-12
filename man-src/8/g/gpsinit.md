@@ -10,7 +10,7 @@ description: "gpsinit – initialize CAN kernel modules for GPSD"
 <p>gpsinit &#8211; initialize CAN kernel modules for GPSD</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>gpsinit</code> [-n&nbsp;<wbr><i>control</i>] [-s&nbsp;<wbr><i>speed</i>] <i>module_name</i> [<i>interface_name</i>]</dt>
+<dt> <code>gpsinit</code> [-n&nbsp;<i>control</i>] [-s&nbsp;<i>speed</i>] <i>module_name</i> [<i>interface_name</i>]</dt>
 <dt> <code>gpsinit</code> -h</dt>
 <dt> <code>gpsinit</code> -v</dt></dl>
 <h2>Description</h2>

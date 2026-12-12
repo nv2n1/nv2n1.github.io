@@ -60,22 +60,22 @@ description: "isdnctrl_conf – isdnctrl configuration"
 <dd>Binds the current interface to the ippp device <code>/dev/ippp</code><i>X</i><code>.</code> This works only for synchronous PPP. The value must be a number. <code>Example:</code> PPPBIND = 0</dd>
 <dt><code>Example for a configuration file</code></dt>
 <dd>[ISDNCTRL]<br/>
-&nbsp;<wbr>&nbsp;<wbr>INTERFACES&nbsp;<wbr>=&nbsp;<wbr>{<br/>
-&nbsp;<wbr>[INTERFACE]<br/>
-&nbsp;<wbr>NAME&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>isdn0<br/>
-&nbsp;<wbr>EAZ&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>4711<br/>
-&nbsp;<wbr>PHONE_IN&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>08151234<br/>
-&nbsp;<wbr>PHONE_OUT&nbsp;<wbr>=&nbsp;<wbr>08151234<br/>
-&nbsp;<wbr>SECURE&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>on<br/>
-&nbsp;<wbr>DIALMAX&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>1<br/>
-&nbsp;<wbr>HUPTIMEOUT=&nbsp;<wbr>20<br/>
-&nbsp;<wbr>IHUP&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>on<br/>
-&nbsp;<wbr>CHARGEHUP&nbsp;<wbr>=&nbsp;<wbr>on<br/>
-&nbsp;<wbr>L2_PROT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>hdlc<br/>
-&nbsp;<wbr>L3_PROT&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>trans<br/>
-&nbsp;<wbr>ENCAP&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>rawip<br/>
-&nbsp;<wbr>ADDSLAVE&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>s-isdn0<br/>
-&nbsp;<wbr>SDELAY&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>10 </dd>
+&nbsp;&nbsp;INTERFACES&nbsp;=&nbsp;{<br/>
+&nbsp;[INTERFACE]<br/>
+&nbsp;NAME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;isdn0<br/>
+&nbsp;EAZ&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;4711<br/>
+&nbsp;PHONE_IN&nbsp;&nbsp;=&nbsp;08151234<br/>
+&nbsp;PHONE_OUT&nbsp;=&nbsp;08151234<br/>
+&nbsp;SECURE&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;on<br/>
+&nbsp;DIALMAX&nbsp;&nbsp;&nbsp;=&nbsp;1<br/>
+&nbsp;HUPTIMEOUT=&nbsp;20<br/>
+&nbsp;IHUP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;on<br/>
+&nbsp;CHARGEHUP&nbsp;=&nbsp;on<br/>
+&nbsp;L2_PROT&nbsp;&nbsp;&nbsp;=&nbsp;hdlc<br/>
+&nbsp;L3_PROT&nbsp;&nbsp;&nbsp;=&nbsp;trans<br/>
+&nbsp;ENCAP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;rawip<br/>
+&nbsp;ADDSLAVE&nbsp;&nbsp;=&nbsp;s-isdn0<br/>
+&nbsp;SDELAY&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;10 </dd>
 <pre><code>[SLAVE]
 NAME      = s-isdn0
 EAZ       = 4711

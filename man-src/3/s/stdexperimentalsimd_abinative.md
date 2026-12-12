@@ -4,6 +4,7 @@ name: "stdexperimentalsimd_abinative"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalsimd_abinative/"
+description: "std::experimental::simd_abi::native - std::experimental::simd_abi::native"
 ---
 
 std::experimental::simd_abi::native - std::experimental::simd_abi::native

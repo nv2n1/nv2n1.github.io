@@ -4,6 +4,7 @@ name: "ncl_mplndr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mplndr/"
+description: "MPLNDR - Reads a specified EZMAP database and draws boundary lines from it."
 ---
 
 MPLNDR - Reads a specified EZMAP database and draws boundary lines from it. 

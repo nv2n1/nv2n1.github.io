@@ -12,7 +12,7 @@ description: "bashdb – bash debugger script"
 <h2>SYNOPSIS</h2>
 <p> <code>bashdb</code> [<i>options</i>] [&#8211;] <i>script-name</i> [<i>script options</i>] </p>
 <p> <code>bashdb</code> [<i>options</i>] -c <i>execution-string</i> </p>
-<p> <code>bash &#8211;debugger</code> [<i>bash-options</i>&#8230;] <i>script-name</i> [<i>script options</i>]</p>
+<p> <code>bash --debugger</code> [<i>bash-options</i>&#8230;] <i>script-name</i> [<i>script options</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <tt>&quot;bashdb&quot;</tt> is a bash script to which arranges for another bash script to be debugged. The debugger has a similar command interface as <tt><a href="/docs/linux/man/1-gdb/">gdb</a>(1)</tt>. </p>
 <p> The way this script arranges debugging to occur is by including (or actually &#8220;source&#8221;-ing) some debug-support code and then sourcing the given script or command string. </p>

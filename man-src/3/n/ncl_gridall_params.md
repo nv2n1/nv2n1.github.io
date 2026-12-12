@@ -4,6 +4,7 @@ name: "ncl_gridall_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gridall_params/"
+description: "Gridall_params - This document briefly describes all Gridall internal parameters."
 ---
 
 Gridall_params - This document briefly describes all Gridall internal parameters. 

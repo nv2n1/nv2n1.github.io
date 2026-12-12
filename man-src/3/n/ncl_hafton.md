@@ -4,6 +4,7 @@ name: "ncl_hafton"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_hafton/"
+description: "HAFTON - draws a half-tone picture from data stored in a rectangular array with the intensity in the picture proportional to the data value."
 ---
 
 HAFTON - draws a half-tone picture from data stored in a rectangular array with the intensity in the picture proportional to the data value. 
@@ -33,26 +34,26 @@ HAFTON - draws a half-tone picture from data stored in a rectangular array with 
  NOPT negative yields inverse mapping. The smallest values of Z produce the most dense dots resulting in dark areas on the paper. 
  The absolute value of NOPT determines the mapping of Z onto the intensities. For IABS(NOPT) 
  = 0 The mapping is linear. For 
-&nbsp;<wbr>&nbsp;<wbr>each intensity there is an equal 
-&nbsp;<wbr>&nbsp;<wbr>range in Z value. 
+&nbsp;&nbsp;each intensity there is an equal 
+&nbsp;&nbsp;range in Z value. 
  = 1 The mapping is linear. For 
-&nbsp;<wbr>&nbsp;<wbr>each intensity there is an equal 
-&nbsp;<wbr>&nbsp;<wbr>range in Z value. 
+&nbsp;&nbsp;each intensity there is an equal 
+&nbsp;&nbsp;range in Z value. 
  = 2 The mapping is exponential. For 
-&nbsp;<wbr>&nbsp;<wbr>larger values of Z, there is a 
-&nbsp;<wbr>&nbsp;<wbr>larger difference in intensity for 
-&nbsp;<wbr>&nbsp;<wbr>relatively close values of Z.&nbsp;<wbr>&nbsp;<wbr>Details 
-&nbsp;<wbr>&nbsp;<wbr>in the larger values of Z are displayed 
-&nbsp;<wbr>&nbsp;<wbr>at the expense of the smaller values 
-&nbsp;<wbr>&nbsp;<wbr>of Z. 
+&nbsp;&nbsp;larger values of Z, there is a 
+&nbsp;&nbsp;larger difference in intensity for 
+&nbsp;&nbsp;relatively close values of Z.&nbsp;&nbsp;Details 
+&nbsp;&nbsp;in the larger values of Z are displayed 
+&nbsp;&nbsp;at the expense of the smaller values 
+&nbsp;&nbsp;of Z. 
  = 3 The mapping is logarithmic, so 
-&nbsp;<wbr>&nbsp;<wbr>details of smaller values of Z are show 
-&nbsp;<wbr>&nbsp;<wbr>at the expense of larger values of Z. 
+&nbsp;&nbsp;details of smaller values of Z are show 
+&nbsp;&nbsp;at the expense of larger values of Z. 
  = 4 Sinusoidal mapping, so mid-range values 
-&nbsp;<wbr>&nbsp;<wbr>of Z show details at the expense of 
-&nbsp;<wbr>&nbsp;<wbr>extreme values of Z. 
+&nbsp;&nbsp;of Z show details at the expense of 
+&nbsp;&nbsp;extreme values of Z. 
  = 5 Arcsine mapping, so extreme values of 
-&nbsp;<wbr>&nbsp;<wbr>Z are shown at the expense of mid-range
+&nbsp;&nbsp;Z are shown at the expense of mid-range
 </dd><dt>NPRM
 </dt><dd>(an input parameter of type INTEGER) used to control the drawing of a perimeter around the half-tone picture. 
  NPRM=0: The perimeter is drawn with ticks pointing at data locations. (Side lengths are proportional to number of data values.) 
@@ -63,15 +64,15 @@ HAFTON - draws a half-tone picture from data stored in a rectangular array with 
  ISPV = 0: Special value feature not in use. SPVAL is ignored. 
  ISPV non-zero: Special value feature in use. SPVAL defines the special value. Where Z contains the special value, no half-tone is drawn. If ISPV 
  = 0 Special value feature not in use. 
-&nbsp;<wbr>&nbsp;<wbr>SPVAL is ignored. 
+&nbsp;&nbsp;SPVAL is ignored. 
  = 1 Nothing is drawn in special value 
-&nbsp;<wbr>&nbsp;<wbr>area. 
+&nbsp;&nbsp;area. 
  = 2 Contiguous special value areas are 
-&nbsp;<wbr>&nbsp;<wbr>surrounded by a polygonal line. 
+&nbsp;&nbsp;surrounded by a polygonal line. 
  = 3 Special value areas are filled 
-&nbsp;<wbr>&nbsp;<wbr>with X(s). 
+&nbsp;&nbsp;with X(s). 
  = 4 Special value areas are filled in 
-&nbsp;<wbr>&nbsp;<wbr>with the highest intensity.
+&nbsp;&nbsp;with the highest intensity.
 </dd><dt>SPVAL
 </dt><dd>(an iput parameter of type REAL) used to denote missing values in the Z array. This argument is ignored if ISPV = 0.</dd></dl><h2>Access</h2>To use HAFTON, load the NCAR Graphics libraries ncarg, ncarg_gks, and ncarg_c, preferably in that order.
 <h2>See Also</h2>Online: halftone, ezhftn, halftone_params, conpack, conpack_params, cpcica 

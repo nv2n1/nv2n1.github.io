@@ -38,7 +38,7 @@ description: "Lintian::SlidingWindow – Lintian interface to sliding window mat
 <h2>Diagnostics</h2>
 <dl COMPACT>
 <dt>no data type specified</dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p>Originally written by Bastien ROUCARIES for Lintian.</p>
 <h2>See Also</h2>

@@ -38,7 +38,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <p> For example: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>% timidity file.zip#file.mid</dt>
 <dd> <p> Plays <code>file.mid</code> in <code>file.zip</code> </p>
@@ -53,11 +53,11 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <p> <code>TiMidity++</code> can handle the following archive formats: </p>
 <dl>
 <dt><code>tar (*.tar)</code></dt>
-<dd>  </dd>
+
 <dt><code>tar+gzip (*.tar.gz, *.tgz)</code></dt>
-<dd>  </dd>
+
 <dt><code>zip (*.zip)</code></dt>
-<dd>  </dd>
+
 <dt><code>lzh (*.lzh, *.lha)</code></dt>
 <dd> <p> (lh0, lh1, lh2, lh3, lh4, lh5, lh6, lz4, lzs and lz5 are available) </p>
  </dd></dl>
@@ -73,7 +73,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <p> The following MIME-types are allowed: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>uu-encoded file</code></dt>
 <dd> <p> <code>begin</code> <br/>
@@ -100,7 +100,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <p> For example: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>% timidity <a rel="nofollow" href="http://www.goice.co.jp/member/mo/dist/midi/impromptu.mid">http://www.goice.co.jp/member/mo/dist/midi/impromptu.mid</a></dt>
 <dd> <p> plays the specified MIDI-file directly from the network. </p>
@@ -124,9 +124,9 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <dd> <p> Displays the lyrics as a Lyric Meta Event message. </p>
  </dd>
 <dt><code>.mod, mod.* (Module file)</code></dt>
-<dd>  </dd>
+
 <dt><code>.wrd (WRD format)</code></dt>
-<dd>  </dd></dl>
+</dl>
 <h2>OPTIONS</h2>
 <p> The following command line options are accepted by <code>TiMidity++</code>: </p>
 <dl>
@@ -148,7 +148,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <p> For example: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-A90</code></dt>
 <dd> <p> volume 90%, drum power 100%, compensation is off </p>
@@ -194,7 +194,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <dd> <p> Set <code>TiMidity++</code> extend modes. The following modes are available (capitalized switch means disable this feature): </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>w/W, --[no-]mod-wheel</code></dt>
 <dd> <p> Enable/disable modulation controlling. </p>
@@ -245,13 +245,13 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <dd> <p> For effects. See below. In <i>args</i> option, you can specify following effect options: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>delay=</code><i>(d|l|r|b)[,msec]</i><code>, --delay=</code><i>(d|l|r|b)[,msec]</i></dt>
 <dd> <p> Sets delay type. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>d, 0</code></dt>
 <dd> <p> Disabled delay effect. </p>
@@ -268,9 +268,9 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <p> Optional <i>msec</i> is the delay time. </dl>
  </p>
 <dt><code>chorus=</code><i>(d|n|s)[,level]</i><code>, --chorus=</code><i>(d|n|s)[,level]</i></dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>d, 0</code></dt>
 <dd> <p> Disable this effect. </p>
@@ -284,13 +284,13 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <p> The optional parameter <i>level</i> specifies the chorus level <code>0</code> to <code>127</code>. </dl>
  </p>
 <dt><code>reverb=</code><i>(d|n|g)[,level]</i><code>, --reverb=</code><i>(d|n|g)[,level]</i></dt>
-<dd>  </dd>
+
 <dt><code>reverb=</code><i>(f|G)[,level,scaleroom,offsetroom,predelay]</i></dt>
-<dd>  </dd>
+
 <dt><code>--reverb=</code><i>(f|G)[,level,scaleroom,offsetroom,predelay]</i></dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>d, 0</code></dt>
 <dd> <p> Disable MIDI reverb effect control. </p>
@@ -313,9 +313,9 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
  where C is the reverberation character. <i>predelay</i> specifies the factor for pre-delay time of reverberation in percent. Any of the optional parameters can be omitted. Default values are <code>0.28</code>, <code>0.7</code> and <code>100</code> respectively. </dl>
  </p>
 <dt><code>vlpf=</code><i>(d|c|m)</i><code>, --voice-lpf=</code><i>(d|c|m)</i></dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>d, 0</code></dt>
 <dd> <p> Disable LPF effect. </p>
@@ -331,7 +331,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <dd> <p> Enable the <i>n</i> th degree noiseshaping filter. The distortion at decay stage is improved, but the noise on human auditory feeling increases because it shifts to a high frequency. In case of 8-bit linear encoding, valid values of <i>n</i> are in the interval from <code>0</code> (min) to <code>4</code> (max). Default value is <code>4</code>. In case of 16-bit linear encoding, valid values of n are in the interval from <code>0</code> to <code>4</code>. According to the value, it works as following. Default value is <code>4</code>. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>0</code></dt>
 <dd> <p> No noise shaping. </p>
@@ -350,9 +350,9 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
  </dd></dl>
 </dl>
 <dt><code>resamp=</code><i>(d|l|c|L|n|g)</i><code>, --resample=</code><i>(d|l|c|L|n|g)</i></dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>d, 0</code></dt>
 <dd> <p> No interpolation. </p>
@@ -411,7 +411,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
  The following identifiers may be available: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-id</code></dt>
 <dd> <p> dumb interface </p>
@@ -467,7 +467,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <dd> <p> Option characters may be added immediately after the interface identifier. The following options are recognized: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>v, --verbose=</code><i>n</i></dt>
 <dd> <p> Increases verbosity level. This option is cumulative. </p>
@@ -512,7 +512,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <dd> <p> Modify envelope volume decay time. <i>msec</i> is the minimum number of milliseconds to sustain a sustained note. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-m</code><i>0</i></dt>
 <dd> <p> Disable sustain ramping, causes constant volume sustains (default). </p>
@@ -528,7 +528,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <dd> <p> Sets interpolation parameter. This option depends on the <code>-EFresamp</code> option&#8217;s value. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>cspline, lagrange</code></dt>
 <dd> <p> Toggles 4-point linear interpolation (default is on). </p>
@@ -592,7 +592,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
  The following identifiers are available in all versions: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-Od</code></dt>
 <dd> <p> Outputs via audio device (default) </p>
@@ -604,7 +604,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <dd> <p> Generate raw waveform data. All format options are supported. Common formats include: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-OrU</code></dt>
 <dd> <p> u-Law </p>
@@ -662,7 +662,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <dd> <p> Option characters may be added immediately after the mode identifier to change the output format. The following options are recognized: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>S, --output-stereo</code></dt>
 <dd> <p> Stereo </p>
@@ -750,7 +750,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <dd> <p> Sets output coding of Japanese text. Possible values of <i>code</i> are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>auto</code></dt>
 <dd> <p> determined by the LANG environment variable. </p>
@@ -788,7 +788,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <p> Allowed values of <i>mode</i> are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>x</code></dt>
 <dd> <p> X Window System mode </p>
@@ -809,7 +809,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <dd> <p> Sets WRD options: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>a1=</code><i>b1</i><code>,a2=</code><i>b2</i><code>,...</code></dt>
 <dd> <p> Sets the WRD options. <code>an</code> is the name of option and <i>bn</i> is the value. </p>
@@ -818,7 +818,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <dd> <p> Emulates timing (@WAIT, @WMODE) bugs of the original MIMPI player. The emulation levels are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-WRd=</code><i>0</i></dt>
 <dd> <p> do not emulate any bugs of MIMPI </p>
@@ -844,7 +844,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <dd> <p> Extended mode for MS Windows. The following options are available: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-w </code><i>r</i></dt>
 <dd> <p> Use rcpcv.dll to play RCP/R36 files. </p>
@@ -864,7 +864,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <dd> <p> Cause the table of frequencies to be read from <i>file</i>. This is useful to define a tuning different from 12-equal temperament. If ``pure&#8217;&#8216; is specified, TiMidity++ plays in trial pure intonation. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>-Zpure</code><i>[n(m)]</i><code>, --pure-intonation=</code><i>[n(m)]</i></dt>
 <dd> <p> Play in trial pure intonation by Key Signature meta-event in the MIDI file. You can specify the initial keysig by hand, in case the MIDI file does not contains the meta-event. Optionally, <i>n</i> is the number of key signature. In case of sharp, <i>n</i> is positive. In case of flat, <i>n</i> is negative. Valid values of <i>n</i> are in the interval from <code>-7</code> to <code>7</code>. In case of minor mode, you should put `m&#8217; character along with <code>-Zpure</code> option. </p>
@@ -874,7 +874,7 @@ description: "TiMidity++ – MIDI-to-WAVE converter and player"
 <dd> <p> Simulate behavior of specific synthesizer module as much as possible. For the moment, the value of <i>n</i> defined is as follows: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>0</code></dt>
 <dd> <p> <code>TiMidity++</code> Default </p>

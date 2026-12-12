@@ -4,6 +4,7 @@ name: "sysfs_create_file_ns"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sysfs_create_file_ns/"
+description: "sysfs_create_file_ns - create an attribute file for an object with custom ns"
 ---
 
 sysfs_create_file_ns - create an attribute file for an object with custom ns
@@ -15,7 +16,7 @@ sysfs_create_file_ns - create an attribute file for an object with custom ns
 <h2>Arguments</h2>
 
 <i>kobj</i>
-<dl><dd></dd><dd>object we're creating for</dd></dl>
+<dl><dd>object we're creating for</dd></dl>
  
 
  <i>attr</i>

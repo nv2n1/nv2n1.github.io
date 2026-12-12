@@ -20,8 +20,7 @@ description: "tzfile – timezone information"
 <dt>*</dt>
 <dd>Six four-byte integer values, in the following order:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>tzh_ttisutcnt</i></dt>
 <dd>The number of UT/local indicators stored in the file. (UT is Universal Time.)</dd>
 <dt><i>tzh_ttisstdcnt</i></dt>

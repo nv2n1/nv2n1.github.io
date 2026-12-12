@@ -29,6 +29,5 @@ description: "codepage – extract a codepage from an MSDOS codepage file"
 <h2>EXAMPLE</h2>
 <p> To create a file 850.cp, with codepage 850 from a file ega.cpi, execute: </p>
 <dl>
-<dt>
-</dt><dd> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>codepage ega.cpi 850
+<dd> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>codepage ega.cpi 850
 </dd></dl>

@@ -4,6 +4,7 @@ name: "snd_jack_add_new_kctl"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_jack_add_new_kctl/"
+description: "snd_jack_add_new_kctl - Create a new snd_jack_kctl and add it to jack"
 ---
 
 snd_jack_add_new_kctl - Create a new snd_jack_kctl and add it to jack
@@ -15,7 +16,7 @@ snd_jack_add_new_kctl - Create a new snd_jack_kctl and add it to jack
 <h2>Arguments</h2>
 
 <i>jack</i>
-<dl><dd></dd><dd>the jack instance which the kctl will attaching to</dd></dl>
+<dl><dd>the jack instance which the kctl will attaching to</dd></dl>
  
 
  <i>name</i>

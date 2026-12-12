@@ -4,6 +4,7 @@ name: "mongoc_get_version"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_get_version/"
+description: "mongoc_get_version() - None"
 ---
 
 mongoc_get_version() - None

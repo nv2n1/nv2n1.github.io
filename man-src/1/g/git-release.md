@@ -26,24 +26,19 @@ description: "git-release – Commit, tag and push changes to the repository"
 <dl>
 <dt>&bull;</dt>
 <dd> Release commit with the given &lt;tagname&gt;.</dd>
-<dt>
-</dt><dd> $ git release 0.1.0</dd>
+<dd> $ git release 0.1.0</dd>
 <dt>&bull;</dt>
 <dd> Release commit with the given &lt;tagname&gt; and custom commit message.</dd>
-<dt>
-</dt><dd> $ git release 0.1.0 -m &quot;+ powerful feature added.&quot;</dd>
+<dd> $ git release 0.1.0 -m &quot;+ powerful feature added.&quot;</dd>
 <dt>&bull;</dt>
 <dd> Release commit with the given &lt;tagname&gt; and push to specific remote.</dd>
-<dt>
-</dt><dd> $ git release 0.1.0 -r github</dd>
+<dd> $ git release 0.1.0 -r github</dd>
 <dt>&bull;</dt>
 <dd> Release commit with the given &lt;tagname&gt; and populate changelog.</dd>
-<dt>
-</dt><dd> $ git release 0.1.0 -c</dd>
+<dd> $ git release 0.1.0 -c</dd>
 <dt>&bull;</dt>
 <dd> Release commit with the given &lt;tagname&gt;, populate changelog, and push to specific remote.</dd>
-<dt>
-</dt><dd> $ git release 0.1.0 -r github -c</dd>
+<dd> $ git release 0.1.0 -r github -c</dd>
 </dl>
 <h2>AUTHOR</h2>
 <p> Written by Tj Holowaychuk &lt;<i>tj [at] vision-media.ca</i>&gt; Extended by David Hartmann &lt;<i>dh [at] tsl.io</i>&gt;</p>

@@ -4,6 +4,7 @@ name: "snd_card_set_id"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_card_set_id/"
+description: "snd_card_set_id - set card identification name"
 ---
 
 snd_card_set_id - set card identification name
@@ -15,7 +16,7 @@ snd_card_set_id - set card identification name
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>soundcard structure</dd></dl>
+<dl><dd>soundcard structure</dd></dl>
  
 
  <i>nid</i>

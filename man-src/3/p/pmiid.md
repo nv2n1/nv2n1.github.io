@@ -13,7 +13,7 @@ description: "pmiUnits, pmiID, pmiInDom – construct core metric data structure
  #include &lt;pcp/import.h&gt; </p>
 <p> pmID pmiID(int </code><i>domain</i>, int <i>cluster</i>, int <i>item</i>);<br/>
  pmInDom pmiInDom(int <i>domain</i>, int <i>serial</i>);<br/>
- pmUnits pmiUnits(int <i>dimSpace</i>, int <i>dimTime</i>, int <i>dimCount</i>, int&nbsp;<wbr><i>scaleSpace</i>, int&nbsp;<wbr><i>scaleTime</i>, int&nbsp;<wbr><i>scaleCount</i>); </p>
+ pmUnits pmiUnits(int <i>dimSpace</i>, int <i>dimTime</i>, int <i>dimCount</i>, int&nbsp;<i>scaleSpace</i>, int&nbsp;<i>scaleTime</i>, int&nbsp;<i>scaleCount</i>); </p>
 <p> cc &#8230; -lpcp_import -lpcp</p>
 <h2>Perl SYNOPSIS</h2>
 <p><code> use PCP::LogImport; </p>

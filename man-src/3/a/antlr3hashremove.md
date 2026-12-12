@@ -135,8 +135,7 @@ description: "src/antlr3collections.c –"
  <i>data</i> Pointer to void pointer where the data pointer is returned.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>ANTLR3_SUCCESS if there was a next key</dd>
 <dt>*</dt>
@@ -153,8 +152,7 @@ description: "src/antlr3collections.c –"
 <dd><i>enum</i> Pointer to ANTLR3 enumeration structure returned by <code>antlr3EnumNew()</code></dd></dl>
 <p> <code>Remarks:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>The function always leaves the pointers pointing at a valid entry if there is one, so if the entry pointer is NULL when this function exits, there were no more entries in the table.</dd></dl>
 </dl>

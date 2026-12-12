@@ -16,29 +16,29 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <p> This program should normally only be invoked from inside an OCF resource agent</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>This text</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Version information</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd>Increase debug output</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd>Print only the value on stdout</dd></dl>
 <h3>Commands:</h3>
 <dl>
-<dt><code>-G</code>, <code>&#8211;query</code></dt>
+<dt><code>-G</code>, <code>--query</code></dt>
 <dd>Query the current value of the attribute/option</dd>
-<dt><code>-v</code>, <code>&#8211;update</code>=<i>value</i></dt>
+<dt><code>-v</code>, <code>--update</code>=<i>value</i></dt>
 <dd>Update the value of the attribute/option</dd>
-<dt><code>-D</code>, <code>&#8211;delete</code></dt>
+<dt><code>-D</code>, <code>--delete</code></dt>
 <dd>Delete the attribute/option</dd></dl>
 <h3>Additional Options:</h3>
 <dl>
-<dt><code>-N</code>, <code>&#8211;node</code>=<i>value</i></dt>
+<dt><code>-N</code>, <code>--node</code>=<i>value</i></dt>
 <dd>Set an attribute for the named node (instead of the current one).</dd>
-<dt><code>-l</code>, <code>&#8211;lifetime</code>=<i>value</i></dt>
+<dt><code>-l</code>, <code>--lifetime</code>=<i>value</i></dt>
 <dd>Until when should the setting take affect. Valid values: reboot, forever</dd>
-<dt><code>-i</code>, <code>&#8211;id</code>=<i>value</i></dt>
+<dt><code>-i</code>, <code>--id</code>=<i>value</i></dt>
 <dd>(Advanced) The ID used to identify the attribute</dd></dl>
 <h2>Author</h2>
 <p>Written by Andrew Beekhof</p>

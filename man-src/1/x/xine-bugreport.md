@@ -20,17 +20,17 @@ description: "xine-check – a checker for the xine video player"
 <h2>OPTIONS</h2>
 <p> The program follows usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options are included below. For a complete description, see <i>README</i> and <i>FAQ</i> in <i>/usr/share/doc/xine-ui-0.99.9</i> or on the xine home page. <code></p>
 <dl>
-<dt>-h, &#8211;help</dt>
+<dt>-h, --help</dt>
 <dd> </code> Show summary of options and version number.</dd></dl>
 <p> The remaining options, labelled <code>XINE-CHECK options:</code> when listed with &quot;xine-check &#8211;help&quot;, are explained here. <code></p>
 <dl>
-<dt>-q, &#8211;quiet</dt>
+<dt>-q, --quiet</dt>
 <dd> </code> Only give a single one-line messages, even if problems are found. Normally <code>xine-check</code> provides hints for every problem found to help solve the problem. <code></dd>
-<dt>-v, &#8211;verbose</dt>
+<dt>-v, --verbose</dt>
 <dd> </code> Enable extended output describing each check in detail, which produces a kind of frequently asked questions (FAQ) list. <code></dd>
-<dt>-B, &#8211;batch</dt>
+<dt>-B, --batch</dt>
 <dd> </code> Turn off pause after long messages. Normally <code>xine-check</code> waits for confirmation after a problem was found or a long message was printed. <code></dd>
-<dt>-b, &#8211;bug</dt>
+<dt>-b, --bug</dt>
 <dd> </code> Produce a bug report. This is the same as calling <code>xine-bugreport</code> directly. </dd>
 </dl>
 <h2>BUGS</h2>

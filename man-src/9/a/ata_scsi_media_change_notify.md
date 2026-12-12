@@ -13,8 +13,7 @@ description: "ata_scsi_media_change_notify – send media change event"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to the disk device with media change event</dd></dl>
+<dd>Pointer to the disk device with media change event</dd></dl>
 <h2>Description</h2>
 <p>Tell the block layer to send a media change notification event. </p>
 <p> LOCKING: spin_lock_irqsave(host lock)</p>

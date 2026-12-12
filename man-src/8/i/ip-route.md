@@ -196,17 +196,14 @@ fibmatch
 <dt>ip route replace</dt>
 <dd>change or add new one</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>to</code><i> TYPE PREFIX </i><code>(default)</code></dt>
 <dd>the destination prefix of the route. If <i>TYPE</i> is omitted, <code>ip</code> assumes type <code>unicast</code>. Other values of <i>TYPE</i> are listed above. <i>PREFIX</i> is an IP or IPv6 address optionally followed by a slash and the prefix length. If the length of the prefix is missing, <code>ip</code> assumes a full-length host route. There is also a special <i>PREFIX</i> <code>default</code> &#8211; which is equivalent to IP <code>0/0</code> or to IPv6 <code>::/0</code>.</dd>
 <dt><code>tos</code><i> TOS</i></dt>
-<dd>
-</dd><dt><code>dsfield</code><i> TOS</i></dt>
+<dt><code>dsfield</code><i> TOS</i></dt>
 <dd>the Type Of Service (TOS) key. This key has no associated mask and the longest match is understood as: First, compare the TOS of the route and of the packet. If they are not equal, then the packet may still match a route with a zero TOS. <i>TOS</i> is either an 8 bit hexadecimal number or an identifier from <code>/etc/iproute2/rt_dsfield</code>.</dd>
 <dt><code>metric</code><i> NUMBER</i></dt>
-<dd>
-</dd><dt><code>preference</code><i> NUMBER</i></dt>
+<dt><code>preference</code><i> NUMBER</i></dt>
 <dd>the preference value of the route. <i>NUMBER</i> is an arbitrary 32bit number, where routes with lower values are preferred.</dd>
 <dt><code>table</code><i> TABLEID</i></dt>
 <dd>the table to add this route to. <i>TABLEID</i> may be a number or a string from the file <code>/etc/iproute2/rt_tables</code>. If this parameter is omitted, <code>ip</code> assumes the <code>main</code> table, with the exception of <code>local</code>, <code>broadcast</code> and <code>nat</code> routes, which are put into the <code>local</code> table by default.</dd>
@@ -221,8 +218,7 @@ fibmatch
 <dt><code>realm</code><i> REALMID</i></dt>
 <dd>the realm to which this route is assigned. <i>REALMID</i> may be a number or a string from the file <code>/etc/iproute2/rt_realms</code>.</dd>
 <dt><code>mtu</code><i> MTU</i></dt>
-<dd>
-</dd><dt><code>mtu lock</code><i> MTU</i></dt>
+<dt><code>mtu lock</code><i> MTU</i></dt>
 <dd>the MTU along the path to the destination. If the modifier <code>lock</code> is not used, the MTU may be updated by the kernel due to Path MTU Discovery. If the modifier <code>lock</code> is used, no path MTU discovery will be tried, all packets will be sent without the DF bit in IPv4 case or fragmented to MTU for IPv6.</dd>
 <dt><code>window</code><i> NUMBER</i></dt>
 <dd>the maximal window for TCP to advertise to these destinations, measured in bytes. It limits maximal data bursts that our TCP peers are allowed to send to us.</dd>
@@ -247,8 +243,7 @@ fibmatch
 <dt><code>fastopen_no_cookie</code><i> BOOL </i><code>(Linux 4.15+ only)</code></dt>
 <dd>Enable TCP Fastopen without a cookie for connections to this destination.</dd>
 <dt><code>congctl</code><i> NAME </i><code>(Linux 3.20+ only)</code></dt>
-<dd>
-</dd><dt><code>congctl lock</code><i> NAME </i><code>(Linux 3.20+ only)</code></dt>
+<dt><code>congctl lock</code><i> NAME </i><code>(Linux 3.20+ only)</code></dt>
 <dd>Sets a specific TCP congestion control algorithm only for a given destination. If not specified, Linux keeps the current global default TCP congestion control algorithm, or the one set from the application. If the modifier <code>lock</code> is not used, an application may nevertheless overwrite the suggested congestion control algorithm for that destination. If the modifier <code>lock</code> is used, then an application is not allowed to overwrite the specified congestion control algorithm for that destination, thus it will be enforced/guaranteed to use the proposed algorithm.</dd>
 <dt><code>advmss</code><i> NUMBER </i><code>(Linux 2.3.15+ only)</code></dt>
 <dd>the MSS (&#8216;Maximal Segment Size&#8217;) to advertise to these destinations when establishing TCP connections. If it is not given, Linux uses a default value calculated from the first hop device MTU. (If the path to these destination is asymmetric, this guess may be wrong.)</dd>
@@ -285,16 +280,14 @@ fibmatch
 <dt><code>to</code><i> SELECTOR </i><code>(default)</code></dt>
 <dd>only select routes from the given range of destinations. <i>SELECTOR</i> consists of an optional modifier (<code>root</code>, <code>match</code> or <code>exact</code>) and a prefix. <code>root</code><i> PREFIX</i> selects routes with prefixes not shorter than <i>PREFIX</i>. F.e. <code>root</code><i> 0/0</i> selects the entire routing table. <code>match</code><i> PREFIX</i> selects routes with prefixes not longer than <i>PREFIX</i>. F.e. <code>match</code><i> 10.0/16</i> selects <i>10.0/16</i>, <i>10/8</i> and <i>0/0</i>, but it does not select <i>10.1/16</i> and <i>10.0.0/24</i>. And <code>exact</code><i> PREFIX</i> (or just <i>PREFIX</i>) selects routes with this exact prefix. If neither of these options are present, <code>ip</code> assumes <code>root</code><i> 0/0</i> i.e. it lists the entire table.</dd>
 <dt><code>tos</code><i> TOS</i></dt>
-<dd>
-</dd><dt><code>dsfield</code><i> TOS</i></dt>
+<dt><code>dsfield</code><i> TOS</i></dt>
 <dd>only select routes with the given TOS.</dd>
 <dt><code>table</code><i> TABLEID</i></dt>
 <dd>show the routes from this table(s). The default setting is to show table <code>main</code>. <i>TABLEID</i> may either be the ID of a real table or one of the special values: <code>all</code> &#8211; list all of the tables. <code>cache</code> &#8211; dump the routing cache.</dd>
 <dt><code>vrf</code><i> NAME</i></dt>
 <dd>show the routes for the table associated with the vrf name</dd>
 <dt><code>cloned</code></dt>
-<dd>
-</dd><dt><code>cached</code></dt>
+<dt><code>cached</code></dt>
 <dd>list cloned routes i.e. routes which were dynamically forked from other routes because some route attribute (f.e. MTU) was updated. Actually, it is equivalent to <code>table cache</code>.</dd>
 <dt><code>from</code><i> SELECTOR</i></dt>
 <dd>the same syntax as for <code>to</code>, but it binds the source address range rather than destinations. Note that the <code>from</code> option only works with cloned routes.</dd>
@@ -311,8 +304,7 @@ fibmatch
 <dt><code>src</code><i> PREFIX</i></dt>
 <dd>only list routes with preferred source addresses selected by <i>PREFIX</i>.</dd>
 <dt><code>realm</code><i> REALMID</i></dt>
-<dd>
-</dd><dt><code>realms</code><i> FROMREALM/TOREALM</i></dt>
+<dt><code>realms</code><i> FROMREALM/TOREALM</i></dt>
 <dd>only list routes with these realms.</dd></dl>
 </dl>
 <dt>ip route flush</dt>
@@ -331,8 +323,7 @@ fibmatch
 <dt><code>from</code><i> ADDRESS</i></dt>
 <dd>the source address.</dd>
 <dt><code>tos</code><i> TOS</i></dt>
-<dd>
-</dd><dt><code>dsfield</code><i> TOS</i></dt>
+<dt><code>dsfield</code><i> TOS</i></dt>
 <dd>the Type Of Service.</dd>
 <dt><code>iif</code><i> NAME</i></dt>
 <dd>the device from which this packet is expected to arrive.</dd>

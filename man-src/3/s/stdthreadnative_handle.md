@@ -4,6 +4,7 @@ name: "stdthreadnative_handle"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdthreadnative_handle/"
+description: "std::thread::native_handle - std::thread::native_handle"
 ---
 
 std::thread::native_handle - std::thread::native_handle
@@ -62,5 +63,5 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Thread 2 is executing at priority 0 
-&nbsp;<wbr>&nbsp;Thread 1 is executing at priority 20
+&nbsp;&nbsp;Thread 2 is executing at priority 0 
+&nbsp;&nbsp;Thread 1 is executing at priority 20

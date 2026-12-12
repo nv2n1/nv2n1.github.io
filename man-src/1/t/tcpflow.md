@@ -10,7 +10,7 @@ description: "tcpflow – TCP flow recorder"
 
 <p> tcpflow &#8211; TCP flow recorder</p>
 <h2>SYNOPSIS</h2>
-<p> <code>tcpflow</code> [<code>-aBcCDhpsvVZ</code>] [<code>-b</code><i>&nbsp;<wbr>max_bytes</i>] [<code>-d</code><i>&nbsp;<wbr>debug_level</i>] [<code>-[eE]</code><i>&nbsp;<wbr>scanner</i>] [<code>-f</code><i>&nbsp;<wbr>max_fds</i>] [<code>-F[ctTXMkmg]</code>] [<code>-i</code><i>&nbsp;<wbr>iface</i>] [<code>-L</code><i>&nbsp;<wbr>semlock</i>] [<code>-m</code><i>&nbsp;<wbr>min_bytes</i>] [<code>-o</code><i>&nbsp;<wbr>outdir</i>] [<code>-r</code><i>&nbsp;<wbr>file1.pcap</i>] [<code>-R</code><i>&nbsp;<wbr>file0.pcap</i>] [<code>-S</code><i>name=value</i>] [<code>-T[filename template]</code>] [<code>-w</code><i>file</i>] [<code>-x scanner</code>] [<code>-X</code><i>&nbsp;<wbr>file.xml</i>] [<code>expression</code>]</p>
+<p> <code>tcpflow</code> [<code>-aBcCDhpsvVZ</code>] [<code>-b</code><i>&nbsp;max_bytes</i>] [<code>-d</code><i>&nbsp;debug_level</i>] [<code>-[eE]</code><i>&nbsp;scanner</i>] [<code>-f</code><i>&nbsp;max_fds</i>] [<code>-F[ctTXMkmg]</code>] [<code>-i</code><i>&nbsp;iface</i>] [<code>-L</code><i>&nbsp;semlock</i>] [<code>-m</code><i>&nbsp;min_bytes</i>] [<code>-o</code><i>&nbsp;outdir</i>] [<code>-r</code><i>&nbsp;file1.pcap</i>] [<code>-R</code><i>&nbsp;file0.pcap</i>] [<code>-S</code><i>name=value</i>] [<code>-T[filename template]</code>] [<code>-w</code><i>file</i>] [<code>-x scanner</code>] [<code>-X</code><i>&nbsp;file.xml</i>] [<code>expression</code>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>tcpflow</code> is a program that captures data transmitted as part of TCP connections (flows), and stores the data in a way that is convenient for protocol analysis or debugging. Rather than showing packet-by-packet information, tcpflow reconstructs the actual data streams and stores each flow in a separate file for later analysis. tcpflow understands TCP sequence numbers and will correctly reconstruct data streams regardless of retransmissions or out-of-order delivery. tcpflow provides control over filenames for automatic binning of connections by protocol, IP adress or connection number, and has a sophisticated plug-in system for decompressing compressed HTTP connections, undoing MIME encoding, or calling user-provided programs for post-processing. </p>
 <p> By default tcpflow stores all captured data in files that have names of the form: </p>
@@ -120,16 +120,14 @@ description: "tcpflow – TCP flow recorder"
 <h2>EXAMPLES</h2>
 <p> To record all packets arriving at or departing from <i>sundown</i> and extract all of the HTTP attachments:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>tcpflow -e scan_http -o outdir host sundown</code>
 </pre>
 </dd></dl>
 <p> To record traffic between <i>helios</i> and either <i>hot</i> or <i>ace</i> and bin the results into 1000 files per directory and calculate the MD5 of each flow:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>tcpflow -X report.xml -e scan_md5 -o outdir -Fk host helios and \( hot or ace \)</code>
 </pre>
@@ -141,12 +139,10 @@ description: "tcpflow – TCP flow recorder"
 <p> Originally by Jeremy Elson &lt;jelson [at] circlemud.org&gt;. Substantially modified and maintained by Simson L. Garfinkel &lt;simsong [at] acm.org&gt;. Network visualization code by Michael Shick &lt;mike [at] shick.in&gt; </p>
 <p> The current version of this software is available at</p>
 <dl>
-<dt>
-</dt><dd> <i><a rel="nofollow" href="http://www.digitalcorpora.org/downloads/tcpflow/">http://www.digitalcorpora.org/downloads/tcpflow/</a></i> </dd>
+<dd> <i><a rel="nofollow" href="http://www.digitalcorpora.org/downloads/tcpflow/">http://www.digitalcorpora.org/downloads/tcpflow/</a></i> </dd>
 </dl>
 <p> An announcement mailing list for this program is at:</p>
 <dl>
-<dt>
-</dt><dd> <i><a rel="nofollow" href="http://groups.google.com/group/tcpflow-users">http://groups.google.com/group/tcpflow-users</a></i></dd></dl>
+<dd> <i><a rel="nofollow" href="http://groups.google.com/group/tcpflow-users">http://groups.google.com/group/tcpflow-users</a></i></dd></dl>
 <h2>SEE ALSO</h2>
 <p> tcpdump(1), nit(4P), bpf(4), pcap(3), <a href="/docs/linux/man/5-pcap-savefile/">pcap-savefile</a>(5), <a href="/docs/linux/man/7-pcap-filter/">pcap-filter</a>(7) </p>

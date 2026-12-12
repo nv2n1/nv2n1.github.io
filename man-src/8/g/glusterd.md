@@ -15,21 +15,21 @@ description: "Glusterd – Gluster elastic volume management daemon"
 <h2>Options</h2>
 <h3>Basic options</h3>
 <dl>
-<dd><code>-l &lt;LOGFILE&gt;, &#8211;log-file=&lt;LOGFILE&gt;</code> File to use for logging.</dd>
-<dt><code>-L &lt;LOGLEVEL&gt;, &#8211;log-level=&lt;LOGLEVEL&gt;</code></dt>
+<dd><code>-l &lt;LOGFILE&gt;, --log-file=&lt;LOGFILE&gt;</code> File to use for logging.</dd>
+<dt><code>-L &lt;LOGLEVEL&gt;, --log-level=&lt;LOGLEVEL&gt;</code></dt>
 <dd>Logging severity. Valid options are TRACE, DEBUG, INFO, WARNING, ERROR and CRITICAL (the default is INFO).</dd>
-<dt><code>&#8211;debug</code></dt>
-<dd>Run the program in debug mode. This option sets <code>&#8211;no-daemon</code>, <code>&#8211;log-level</code> to DEBUG and <code>&#8211;log-file</code> to console.</dd>
-<dt><code>-N, &#8211;no-daemon</code></dt>
+<dt><code>--debug</code></dt>
+<dd>Run the program in debug mode. This option sets <code>--no-daemon</code>, <code>--log-level</code> to DEBUG and <code>--log-file</code> to console.</dd>
+<dt><code>-N, --no-daemon</code></dt>
 <dd>Run the program in the foreground. </dd>
 </dl>
 <h3>Miscellaneous Options:</h3>
 <dl>
-<dt><code>-?, &#8211;help</code></dt>
+<dt><code>-?, --help</code></dt>
 <dd>Display this help.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd>Display a short usage message.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd>Print the program version. </dd>
 </dl>
 <h2>Files</h2>

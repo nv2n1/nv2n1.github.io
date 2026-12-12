@@ -28,7 +28,7 @@ description: "dgejsv.f –"
  the right singular vectors of [A], respectively. The matrices [U] and [V]
  are computed and stored in the arrays U and V, respectively. The diagonal
  of [SIGMA] is computed and stored in the array SVA.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>JOBA</i> </dd>
@@ -292,7 +292,7 @@ description: "dgejsv.f –"
  = 0 : successfull exit;
  &gt; 0 : DGEJSV did not converge in the maximal allowed number
  of sweeps. The computed values may be inaccurate.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -343,7 +343,7 @@ description: "dgejsv.f –"
  this extra QRF step easily. The implementer can also improve data movement
  (matrix transpose, matrix copy, matrix transposed copy) - this
  implementation of DGEJSV uses only the simplest, naive data movement.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl COMPACT>
 <dd>Zlatko Drmac (Zagreb, Croatia) and Kresimir Veselic (Hagen, Germany)</dd></dl>
@@ -363,7 +363,7 @@ description: "dgejsv.f –"
  [4] Z. Drmac: SIGMA - mathematical software library for accurate SVD, PSV,
  QSVD, (H,K)-SVD computations.
  Department of Mathematics, University of Zagreb, 2008.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Bugs, examples and comments: </code></p>
 <dl COMPACT>
 <dd>Please report all bugs and send interesting examples and/or comments to drmac [at] math.hr. Thank you.</dd></dl>

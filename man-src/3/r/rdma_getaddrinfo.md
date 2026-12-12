@@ -4,6 +4,7 @@ name: "rdma_getaddrinfo"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_getaddrinfo/"
+description: "rdma_getaddrinfo - Provides transport independent address translation."
 ---
 
 rdma_getaddrinfo - Provides transport independent address translation.

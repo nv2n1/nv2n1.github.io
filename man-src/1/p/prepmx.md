@@ -13,8 +13,8 @@ description: "prepmx – preprocessor for PMX, easy music typesetting program"
 <p> <code>prepmx</code> [<i>options</i>] <i>jobname</i> [<i>outdir/</i>] [<i>stylefile</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>M-Tx</code> is an easy to use preprocessor language for the <code>PMX</code> music typesetting program, aimed at people who are not experts. For an easy example, have a look at the following example: </p>
-<p>&nbsp;<wbr>&nbsp;c2+&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;e4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;g&nbsp;<wbr>&nbsp;<wbr>&nbsp;| b4d-&nbsp;<wbr>&nbsp;c1 d c2&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;|<br/>
-&nbsp;<wbr>&nbsp;c8 g+&nbsp;e g c- g+&nbsp;e g | d g f g&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;c- g+&nbsp;e g | </p>
+<p>&nbsp;&nbsp;c2+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e4&nbsp;&nbsp;&nbsp;&nbsp;g&nbsp;&nbsp;&nbsp;| b4d-&nbsp;&nbsp;c1 d c2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|<br/>
+&nbsp;&nbsp;c8 g+&nbsp;e g c- g+&nbsp;e g | d g f g&nbsp;&nbsp;&nbsp;&nbsp;c- g+&nbsp;e g | </p>
 <p> For syntax reference, please look at the M-Tx manual written by Dirk Laurie, the creator of the M-Tx language and the author of <code><a href="/docs/linux/man/1-prepmx/">prepmx</a></code>(1), its command-line utility. </p>
 <p> <code>prepmx</code> processes the file <i>jobname</i>.mtx to generate <i>jobname</i>.pmx. You can then process this file using the <code><a href="/docs/linux/man/1-pmxab/">pmxab</a></code>(1) command, which is a preprocessor for MusiXTeX. </p>
 <p> <i>outdir/</i> is the directory where `pmx&#8217; will put the final .tex file. Note that the trailing slash is mandatory. You can provide a <i>stylefile</i> for M-Tx. If omitted, the file `mtxstyle.txt&#8217; in the current directory is used, if there is one.</p>
@@ -43,7 +43,7 @@ description: "prepmx – preprocessor for PMX, easy music typesetting program"
 <dd> enable beVerbose</dd>
 <dt><code>-w</code></dt>
 <dd> enable pedanticWarnings</dd>
-<dt><code>&#8211;</code><i>n</i></dt>
+<dt><code>--</code><i>n</i></dt>
 <dd> select Special Case <i>n</i></dd>
 <dt><code>-H</code></dt>
 <dd> print enabled status of all options</dd></dl>

@@ -31,8 +31,7 @@ description: "Restart Marker Plugin –"
 <p> In any case, this is also an opportunity for the user to set up any storage in anticipation of restart markers for this transfer. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> this the client handle that this transfer will be occurring on<br/>
+<dd> <i>handle</i> this the client handle that this transfer will be occurring on<br/>
  <i>user_arg</i> this is the user_arg passed to the init func<br/>
  <i>source_url</i> source of the transfer (GLOBUS_NULL if &#8216;put&#8217;)<br/>
  <i>dest_url</i> dest of the transfer (GLOBUS_NULL if &#8216;get&#8217;)<br/>
@@ -50,8 +49,7 @@ description: "Restart Marker Plugin –"
 <p> This callback will be called upon transfer completion (successful or otherwise) </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> this the client handle that this transfer was occurring on<br/>
+<dd> <i>handle</i> this the client handle that this transfer was occurring on<br/>
  <i>user_arg</i> this is the user_arg passed to the init func<br/>
  <i>error</i> the error object indicating what went wrong (GLOBUS_NULL on success)<br/>
  <i>error_url</i> the url which is the source of the above error (GLOBUS_NULL on success)</dd></dl>
@@ -68,8 +66,7 @@ description: "Restart Marker Plugin –"
 <p> The intended use for this callback is to allow the user to store this marker (most likely in place of any previous marker) in a format that the &#8216;begin_cb&#8217; can parse and pass back. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> this the client handle that this transfer is occurring on<br/>
+<dd> <i>handle</i> this the client handle that this transfer is occurring on<br/>
  <i>user_arg</i> this is the user_arg passed to the init func<br/>
  <i>marker</i> the restart marker that has been received. Thsi marker is owned by the caller. The user must use the copy method to keep it. Note: this restart marker currently contains all ranges received as of yet. Should I instead only pass a marker with the ranges just made available? If so, the user may need a way to combine restart markers (globus_ftp_client_restart_marker_combine)</dd></dl>
 <p> <code>Returns:</code></p>
@@ -84,8 +81,7 @@ description: "Restart Marker Plugin –"
 <p> Frees up memory associated with plugin </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> plugin previously initialized with init (above)</dd></dl>
+<dd> <i>plugin</i> plugin previously initialized with init (above)</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
 <dl>
@@ -99,8 +95,7 @@ description: "Restart Marker Plugin –"
 <p> This function initializes a restart marker plugin. Any params except for the plugin may be GLOBUS_NULL </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>plugin</i> a pointer to a plugin type to be initialized<br/>
+<dd> <i>plugin</i> a pointer to a plugin type to be initialized<br/>
  <i>user_arg</i> a pointer to some user specific data that will be provided to all callbacks<br/>
  <i>begin_cb</i> the callback to be called upon the start of a transfer<br/>
  <i>marker_cb</i> the callback to be called with every restart marker received<br/>

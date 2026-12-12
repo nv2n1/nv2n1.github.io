@@ -4,6 +4,7 @@ name: "projectionintro"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-projectionintro/"
+description: "projectionintro(1) Linux manual page"
 ---
 
 <h2>Projections and spatial transformations in GRASS GIS</h2>
@@ -38,30 +39,23 @@ url: "/docs/linux/man/1-projectionintro/"
 
 <dl>
 <dl>
-<dt>
-</dt><dd> 
-&nbsp;<wbr>ASPRS Grids and Datum
-</dd><dt>
-</dt><dd> 
-&nbsp;<wbr>Projections Transform List&nbsp;<wbr>(PROJ4)
-</dd><dt>
-</dt><dd> 
-&nbsp;<wbr>MapRef - The Collection of Map Projections and Reference Systems for Europe
-</dd><dt>
-</dt><dd> 
-&nbsp;<wbr>Information and Service System for European Coordinate Reference Systems - CRS</dd></dl>
+<dd> 
+&nbsp;ASPRS Grids and Datum
+</dd><dd> 
+&nbsp;Projections Transform List&nbsp;(PROJ4)
+</dd><dd> 
+&nbsp;MapRef - The Collection of Map Projections and Reference Systems for Europe
+</dd><dd> 
+&nbsp;Information and Service System for European Coordinate Reference Systems - CRS</dd></dl>
 </dl>
 
 <h3>See also</h3>
 
 <dl>
 <dl>
-<dt>
-</dt><dd> Introduction to GRASS raster map processing
-</dd><dt>
-</dt><dd> Introduction to GRASS image processing
-</dd><dt>
-</dt><dd> Introduction to GRASS vector map processing</dd></dl>
+<dd> Introduction to GRASS raster map processing
+</dd><dd> Introduction to GRASS image processing
+</dd><dd> Introduction to GRASS vector map processing</dd></dl>
 </dl>
  
 

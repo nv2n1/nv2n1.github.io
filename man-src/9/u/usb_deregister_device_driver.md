@@ -4,6 +4,7 @@ name: "usb_deregister_device_driver"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_deregister_device_driver/"
+description: "usb_deregister_device_driver - unregister a USB device (not interface) driver"
 ---
 
 usb_deregister_device_driver - unregister a USB device (not interface) driver
@@ -15,7 +16,7 @@ usb_deregister_device_driver - unregister a USB device (not interface) driver
 <h2>Arguments</h2>
 
 <i>udriver</i>
-<dl><dd></dd><dd>USB operations of the device driver to unregister</dd></dl>
+<dl><dd>USB operations of the device driver to unregister</dd></dl>
 
 <h2>Context</h2>
 

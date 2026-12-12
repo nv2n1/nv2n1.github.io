@@ -4,6 +4,7 @@ name: "stdrecursive_timed_mutexnative_handle"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrecursive_timed_mutexnative_handle/"
+description: "std::recursive_timed_mutex::native_handle - std::recursive_timed_mutex::native_handle"
 ---
 
 std::recursive_timed_mutex::native_handle - std::recursive_timed_mutex::native_handle
@@ -11,7 +12,7 @@ std::recursive_timed_mutex::native_handle - std::recursive_timed_mutex::native_h
 <h2>Synopsis</h2>
 
 native_handle_type native_handle(); <i>(since C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(optional) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(optional) 
 Returns the underlying implementation-defined native handle object. 
 
 <h2>Parameters</h2>

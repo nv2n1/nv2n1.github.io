@@ -5,6 +5,7 @@ name: "i3-msg"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-i3-msg/"
+description: "i3-msg - send messages to i3 window manager"
 ---
 
 i3-msg - send messages to i3 window manager 
@@ -26,8 +27,7 @@ i3-msg - send messages to i3 window manager
  
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 i3-msg &quot;bp&quot; # Use 1-px border for current client
 </pre></dd></dl>
 

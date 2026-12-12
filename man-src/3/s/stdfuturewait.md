@@ -4,6 +4,7 @@ name: "stdfuturewait"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfuturewait/"
+description: "std::future<T>::wait - std::future<T>::wait"
 ---
 
 std::future&lt;T&gt;::wait - std::future&lt;T&gt;::wait
@@ -61,13 +62,13 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;waiting... 
-&nbsp;<wbr>&nbsp;f1: 6765 
-&nbsp;<wbr>&nbsp;f2: 75025
+&nbsp;&nbsp;waiting... 
+&nbsp;&nbsp;f1: 6765 
+&nbsp;&nbsp;f2: 75025
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;waits for the result, returns if it is not available for the specified timeout duration 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;waits for the result, returns if it is not available for the specified timeout duration 
 wait_for <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;waits for the result, returns if it is not available until specified time point has been reached 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;waits for the result, returns if it is not available until specified time point has been reached 
 wait_until <i>(public member function)</i> 

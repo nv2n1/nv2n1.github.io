@@ -4,6 +4,7 @@ name: "rdma_join_multicast"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_join_multicast/"
+description: "rdma_join_multicast - Joins a multicast group."
 ---
 
 rdma_join_multicast - Joins a multicast group.

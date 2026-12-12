@@ -79,7 +79,7 @@ Visual Studio &gt;= 8
 <dt><code>-L[A][H]</code></dt>
 <dd> List non-advanced cached variables. </dd>
 <p> List cache variables will run CMake and list all the variables from the CMake cache that are not marked as INTERNAL or ADVANCED. This will effectively display current CMake settings, which can then be changed with -D option. Changing some of the variables may result in more variables being created. If A is specified, then it will display also advanced variables. If H is specified, it will also display help for each variable.</p>
-<dt><code>&#8211;build &lt;dir&gt;</code></dt>
+<dt><code>--build &lt;dir&gt;</code></dt>
 <dd> See <i>Build Tool Mode</i>.</dd>
 <dt><code>-N</code></dt>
 <dd> View mode only. </dd>
@@ -87,96 +87,96 @@ Visual Studio &gt;= 8
 <dt><code>-P &lt;file&gt;</code></dt>
 <dd> Process script mode. </dd>
 <p> Process the given cmake file as a script written in the CMake language. No configure or generate step is performed and the cache is not modified. If variables are defined using -D, this must be done before the -P argument.</p>
-<dt><code>&#8211;find-package</code></dt>
+<dt><code>--find-package</code></dt>
 <dd> See <i>Find-Package Tool Mode</i>.</dd>
-<dt><code>&#8211;graphviz=[file]</code></dt>
+<dt><code>--graphviz=[file]</code></dt>
 <dd> Generate graphviz of dependencies, see CMakeGraphVizOptions.cmake for more. </dd>
 <p> Generate a graphviz input file that will contain all the library and executable dependencies in the project. See the documentation for CMakeGraphVizOptions.cmake for more details.</p>
-<dt><code>&#8211;system-information [file]</code></dt>
+<dt><code>--system-information [file]</code></dt>
 <dd> Dump information about this system. </dd>
 <p> Dump a wide range of information about the current system. If run from the top of a binary tree for a CMake project it will dump additional information such as the cache, log files etc.</p>
-<dt><code>&#8211;debug-trycompile</code></dt>
+<dt><code>--debug-trycompile</code></dt>
 <dd> Do not delete the try_compile build tree. Only useful on one try_compile at a time. </dd>
 <p> Do not delete the files and directories created for try_compile calls. This is useful in debugging failed try_compiles. It may however change the results of the try-compiles as old junk from a previous try-compile may cause a different test to either pass or fail incorrectly. This option is best used for one try-compile at a time, and only when debugging.</p>
-<dt><code>&#8211;debug-output</code></dt>
+<dt><code>--debug-output</code></dt>
 <dd> Put cmake in a debug mode. </dd>
 <p> Print extra information during the cmake run like stack traces with message(send_error ) calls.</p>
-<dt><code>&#8211;trace</code></dt>
+<dt><code>--trace</code></dt>
 <dd> Put cmake in trace mode. </dd>
 <p> Print a trace of all calls made and from where.</p>
-<dt><code>&#8211;trace-expand</code></dt>
+<dt><code>--trace-expand</code></dt>
 <dd> Put cmake in trace mode. </dd>
-<p> Like <code>&#8211;trace</code>, but with variables expanded.</p>
-<dt><code>&#8211;warn-uninitialized</code></dt>
+<p> Like <code>--trace</code>, but with variables expanded.</p>
+<dt><code>--warn-uninitialized</code></dt>
 <dd> Warn about uninitialized values. </dd>
 <p> Print a warning when an uninitialized variable is used.</p>
-<dt><code>&#8211;warn-unused-vars</code></dt>
+<dt><code>--warn-unused-vars</code></dt>
 <dd> Warn about unused variables. </dd>
 <p> Find variables that are declared or set, but not used.</p>
-<dt><code>&#8211;no-warn-unused-cli</code></dt>
+<dt><code>--no-warn-unused-cli</code></dt>
 <dd> Don&#8217;t warn about command line options. </dd>
 <p> Don&#8217;t find variables that are declared on the command line, but not used.</p>
-<dt><code>&#8211;check-system-vars</code></dt>
+<dt><code>--check-system-vars</code></dt>
 <dd> Find problems with variable usage in system files. </dd>
 <p> Normally, unused and uninitialized variables are searched for only in CMAKE_SOURCE_DIR and CMAKE_BINARY_DIR. This flag tells CMake to warn about other files as well.</p>
-<dt><code>&#8211;help,-help,-usage,-h,-H,/?</code></dt>
+<dt><code>--help,-help,-usage,-h,-H,/?</code></dt>
 <dd> Print usage information and exit. </dd>
 <p> Usage describes the basic command line interface and its options.</p>
-<dt><code>&#8211;version,-version,/V [&lt;f&gt;]</code></dt>
+<dt><code>--version,-version,/V [&lt;f&gt;]</code></dt>
 <dd> Show program name/version banner and exit. </dd>
 <p> If a file is specified, the version is written into it. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-full [&lt;f&gt;]</code></dt>
+<dt><code>--help-full [&lt;f&gt;]</code></dt>
 <dd> Print all help manuals and exit. </dd>
 <p> All manuals are printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-manual &lt;man&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-manual &lt;man&gt; [&lt;f&gt;]</code></dt>
 <dd> Print one help manual and exit. </dd>
 <p> The specified manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-manual-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-manual-list [&lt;f&gt;]</code></dt>
 <dd> List help manuals available and exit. </dd>
-<p> The list contains all manuals for which help may be obtained by using the <code>&#8211;help-manual</code> option followed by a manual name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-command &lt;cmd&gt; [&lt;f&gt;]</code></dt>
+<p> The list contains all manuals for which help may be obtained by using the <code>--help-manual</code> option followed by a manual name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-command &lt;cmd&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one command and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-commands/">cmake-commands</a>(7)</code> manual entry for <code>&lt;cmd&gt;</code> is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-command-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-command-list [&lt;f&gt;]</code></dt>
 <dd> List commands with help available and exit. </dd>
-<p> The list contains all commands for which help may be obtained by using the <code>&#8211;help-command</code> option followed by a command name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-commands [&lt;f&gt;]</code></dt>
+<p> The list contains all commands for which help may be obtained by using the <code>--help-command</code> option followed by a command name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-commands [&lt;f&gt;]</code></dt>
 <dd> Print cmake-commands manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-commands/">cmake-commands</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-module &lt;mod&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-module &lt;mod&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one module and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-modules/">cmake-modules</a>(7)</code> manual entry for <code>&lt;mod&gt;</code> is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-module-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-module-list [&lt;f&gt;]</code></dt>
 <dd> List modules with help available and exit. </dd>
-<p> The list contains all modules for which help may be obtained by using the <code>&#8211;help-module</code> option followed by a module name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-modules [&lt;f&gt;]</code></dt>
+<p> The list contains all modules for which help may be obtained by using the <code>--help-module</code> option followed by a module name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-modules [&lt;f&gt;]</code></dt>
 <dd> Print cmake-modules manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-modules/">cmake-modules</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-policy &lt;cmp&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-policy &lt;cmp&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one policy and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-policies/">cmake-policies</a>(7)</code> manual entry for <code>&lt;cmp&gt;</code> is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-policy-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-policy-list [&lt;f&gt;]</code></dt>
 <dd> List policies with help available and exit. </dd>
-<p> The list contains all policies for which help may be obtained by using the <code>&#8211;help-policy</code> option followed by a policy name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-policies [&lt;f&gt;]</code></dt>
+<p> The list contains all policies for which help may be obtained by using the <code>--help-policy</code> option followed by a policy name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-policies [&lt;f&gt;]</code></dt>
 <dd> Print cmake-policies manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-policies/">cmake-policies</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-property &lt;prop&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-property &lt;prop&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one property and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-properties/">cmake-properties</a>(7)</code> manual entries for <code>&lt;prop&gt;</code> are printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-property-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-property-list [&lt;f&gt;]</code></dt>
 <dd> List properties with help available and exit. </dd>
-<p> The list contains all properties for which help may be obtained by using the <code>&#8211;help-property</code> option followed by a property name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-properties [&lt;f&gt;]</code></dt>
+<p> The list contains all properties for which help may be obtained by using the <code>--help-property</code> option followed by a property name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-properties [&lt;f&gt;]</code></dt>
 <dd> Print cmake-properties manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-properties/">cmake-properties</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-variable &lt;var&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-variable &lt;var&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one variable and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-variables/">cmake-variables</a>(7)</code> manual entry for <code>&lt;var&gt;</code> is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-variable-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-variable-list [&lt;f&gt;]</code></dt>
 <dd> List variables with help available and exit. </dd>
-<p> The list contains all variables for which help may be obtained by using the <code>&#8211;help-variable</code> option followed by a variable name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-variables [&lt;f&gt;]</code></dt>
+<p> The list contains all variables for which help may be obtained by using the <code>--help-variable</code> option followed by a variable name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-variables [&lt;f&gt;]</code></dt>
 <dd> Print cmake-variables manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-variables/">cmake-variables</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</dl>
 <h2>BUILD TOOL MODE</h2>
@@ -186,19 +186,19 @@ cmake3-- build&lt;dir&gt;[&lt;options&gt;...][--&lt;build - tool - options&gt;..
 </code></pre>
 <p> This abstracts a native build tool&#8217;s command-line interface with the following options:</p>
 <dl>
-<dt><code>&#8211;build &lt;dir&gt;</code></dt>
+<dt><code>--build &lt;dir&gt;</code></dt>
 <dd> Project binary directory to be built. This is required and must be first.</dd>
-<dt><code>&#8211;target &lt;tgt&gt;</code></dt>
+<dt><code>--target &lt;tgt&gt;</code></dt>
 <dd> Build <code>&lt;tgt&gt;</code> instead of default targets. May only be specified once.</dd>
-<dt><code>&#8211;config &lt;cfg&gt;</code></dt>
+<dt><code>--config &lt;cfg&gt;</code></dt>
 <dd> For multi-configuration tools, choose configuration <code>&lt;cfg&gt;</code>.</dd>
-<dt><code>&#8211;clean-first</code></dt>
-<dd> Build target <code>clean</code> first, then build. (To clean only, use <code>&#8211;target clean</code>.)</dd>
-<dt><code>&#8211;use-stderr</code></dt>
+<dt><code>--clean-first</code></dt>
+<dd> Build target <code>clean</code> first, then build. (To clean only, use <code>--target clean</code>.)</dd>
+<dt><code>--use-stderr</code></dt>
 <dd> Ignored. Behavior is default in CMake &gt;= 3.0.</dd>
 <dt><code>&#8212;</code></dt>
 <dd> Pass remaining options to the native tool. </dd>
-<p> Run <code>cmake3 &#8211;build</code> with no options for quick help.</dl>
+<p> Run <code>cmake3 --build</code> with no options for quick help.</dl>
 <h2>COMMAND-LINE TOOL MODE</h2>
 <p> CMake provides builtin command-line tools through the signature: </p>
 <pre>
@@ -220,7 +220,7 @@ cmake3 -E &lt;command&gt; [&lt;options&gt;...]
 <dd> Displays arguments as text.</dd>
 <dt><code>echo_append [&lt;string&gt;&#8230;]</code></dt>
 <dd> Displays arguments as text but no new line.</dd>
-<dt><code>env [&#8211;unset=NAME]&#8230; [NAME=VALUE]&#8230; COMMAND [ARG]&#8230;</code></dt>
+<dt><code>env [--unset=NAME]&#8230; [NAME=VALUE]&#8230; COMMAND [ARG]&#8230;</code></dt>
 <dd> Run command in a modified environment.</dd>
 <dt><code>environment</code></dt>
 <dd> Display the current environment variables.</dd>
@@ -240,15 +240,15 @@ cmake3 -E &lt;command&gt; [&lt;options&gt;...]
 <dd> Rename a file or directory (on one volume).</dd>
 <dt><code>sleep &lt;number&gt;&#8230;</code></dt>
 <dd> Sleep for given number of seconds.</dd>
-<dt><code>tar [cxt][vf][zjJ] file.tar [&lt;options&gt;&#8230;] [&#8211;] [&lt;file&gt;&#8230;]</code></dt>
+<dt><code>tar [cxt][vf][zjJ] file.tar [&lt;options&gt;&#8230;] [--] [&lt;file&gt;&#8230;]</code></dt>
 <dd> Create or extract a tar or zip archive. Options are:</dd>
 <dt><code>&#8212;</code></dt>
-<dd> Stop interpreting options and treat all remaining arguments as file names even if they start in <code>&#8211;</code>.</dd>
-<dt><code>&#8211;files-from=&lt;file&gt;</code></dt>
-<dd> Read file names from the given file, one per line. Blank lines are ignored. Lines may not start in <code>&#8211;</code> except for <code>&#8211;add-file=&lt;name&gt;</code> to add files whose names start in <code>&#8211;</code>.</dd>
-<dt><code>&#8211;mtime=&lt;date&gt;</code></dt>
+<dd> Stop interpreting options and treat all remaining arguments as file names even if they start in <code>--</code>.</dd>
+<dt><code>--files-from=&lt;file&gt;</code></dt>
+<dd> Read file names from the given file, one per line. Blank lines are ignored. Lines may not start in <code>--</code> except for <code>--add-file=&lt;name&gt;</code> to add files whose names start in <code>--</code>.</dd>
+<dt><code>--mtime=&lt;date&gt;</code></dt>
 <dd> Specify modification time recorded in tarball entries.</dd>
-<dt><code>&#8211;format=&lt;format&gt;</code></dt>
+<dt><code>--format=&lt;format&gt;</code></dt>
 <dd> Specify the format of the archive to be created. Supported formats are: <code>7zip</code>, <code>gnutar</code>, <code>pax</code>, <code>paxr</code> (restricted pax, default), and <code>zip</code>.</dd>
 <dt><code>time &lt;command&gt; [&lt;args&gt;&#8230;]</code></dt>
 <dd> Run command and return elapsed time.</dd>

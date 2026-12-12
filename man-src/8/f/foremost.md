@@ -16,40 +16,31 @@ description: "foremost – Recover files using their headers, footers, and data 
 <dt><code>jpg</code></dt>
 <dd>Support for the JFIF and Exif formats including implementations used in modern digital cameras. </dd>
 <dt><code>gif</code></dt>
-<dd>
-</dd><dt><code>png</code></dt>
-<dd>
-</dd><dt><code>bmp</code></dt>
+<dt><code>png</code></dt>
+<dt><code>bmp</code></dt>
 <dd>Support for windows bmp format.</dd>
 <dt><code>avi</code></dt>
-<dd>
-</dd><dt><code>exe </code></dt>
+<dt><code>exe </code></dt>
 <dd>Support for Windows PE binaries, will extract DLL and EXE files along with their compile times.</dd>
 <dt><code>mpg </code></dt>
 <dd>Support for most MPEG files (must begin with 0x000001BA)</dd>
 <dt><code>mp4</code></dt>
-<dd>
-</dd><dt><code>wav</code></dt>
-<dd>
-</dd><dt><code>riff </code></dt>
+<dt><code>wav</code></dt>
+<dt><code>riff </code></dt>
 <dd>This will extract AVI and RIFF since they use the same file format (RIFF). note faster than running each separately.</dd>
 <dt><code>wmv</code></dt>
 <dd>Note may also extract -wma files as they have similar format.</dd>
 <dt><code>mov</code></dt>
-<dd>
-</dd><dt><code>pdf</code></dt>
-<dd>
-</dd><dt><code>ole</code></dt>
+<dt><code>pdf</code></dt>
+<dt><code>ole</code></dt>
 <dd>This will grab any file using the OLE file structure. This includes PowerPoint, Word, Excel, Access, and StarWriter</dd>
 <dt><code>doc</code></dt>
 <dd>Note it is more efficient to run OLE as you get more bang for your buck. If you wish to ignore all other ole files then use this.</dd>
 <dt><code>zip</code></dt>
 <dd>Note is will extract .jar files as well because they use a similar format. Open Office docs are just zip&#8217;d XML files so they are extracted as well. These include SXW, SXC, SXI, and SX? for undetermined OpenOffice files. Office 2007 files are also XML based (PPTX,DOCX,XLSX)</dd>
 <dt><code>rar</code></dt>
-<dd>
-</dd><dt><code>htm</code></dt>
-<dd>
-</dd><dt><code>cpp</code></dt>
+<dt><code>htm</code></dt>
+<dt><code>cpp</code></dt>
 <dd>C source code detection, note this is primitive and may generate documents other than C code.</dd>
 <dt><code>all</code></dt>
 <dd>Run all pre-defined extraction methods. [Default if no -t is specified] </dd>
@@ -74,16 +65,16 @@ description: "foremost – Recover files using their headers, footers, and data 
 <dt><code>-a</code></dt>
 <dd>Enables write all headers, perform no error detection in terms of corrupted files. </dd>
 <dt><code>-b</code> <i>number</i></dt>
-<dd>Allows you to specify the block size used in foremost. This is relevant for file naming and quick searches. The default is 512. <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ie.<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>foremost -b 1024 image.dd</dd>
+<dd>Allows you to specify the block size used in foremost. This is relevant for file naming and quick searches. The default is 512. <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ie.<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>foremost -b 1024 image.dd</dd>
 <dt><code>-k</code> <i>number</i></dt>
-<dd>Allows you to specify the chunk size used in foremost. This can improve speed if you have enough RAM to fit the image in. It reduces the checking that occurs between chunks of the buffer. For example if you had &gt; 500MB of RAM. <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ie.<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>foremost -k 500 image.dd</dd>
+<dd>Allows you to specify the chunk size used in foremost. This can improve speed if you have enough RAM to fit the image in. It reduces the checking that occurs between chunks of the buffer. For example if you had &gt; 500MB of RAM. <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ie.<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>foremost -k 500 image.dd</dd>
 <dt><code>-i</code> <i>file</i></dt>
 <dd>The <i>file</i> is used as the input file. If no input file is specified or the input file cannot be read then stdin is used.</dd>
 <dt><code>-o</code> <i>directory</i></dt>
 <dd>Recovered files are written to the directory <i>directory</i>.</dd>
 <dt><code>-c</code> <i>file</i></dt>
 <dd>Sets the configuration file to use. If none is specified, the file &quot;foremost.conf&quot; from the current directory is used, if that doesn&#8217;t exist then &quot;/etc/foremost.conf&quot; is used. The format for the configuration file is described in the default configuration file included with this program. See the <i>CONFIGURATION FILE</i> section below for more information.</dd>
-<dd><code>-s</code> <i>number</i> Skips <i>number</i> blocks in the input file before beginning the search for headers. <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ie. foremost -s 512 -t jpeg -i /dev/hda1</dd>
+<dd><code>-s</code> <i>number</i> Skips <i>number</i> blocks in the input file before beginning the search for headers. <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ie. foremost -s 512 -t jpeg -i /dev/hda1</dd>
 <dd>
 <h2>Configuration File</h2>
 <p>The configuration file is used to control what types of files foremost searches for. A sample configuration file, foremost.conf, is included with this distribution. For each file type, the configuration file describes the file&#8217;s extension, whether the header and footer are case sensitive, the maximum file size, and the header and footer for the file. The footer field is optional, but header, size, case sensitivity, and extension are not! </p>

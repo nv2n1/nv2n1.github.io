@@ -19,36 +19,36 @@ description: "llvm-strip – object stripping tool"
 <h2>GENERIC AND CROSS-PLATFORM OPTIONS</h2>
 <p> The following options are either agnostic of the file format, or apply to multiple file formats.</p>
 <dl>
-<dt><code>&#8211;disable-deterministic-archives, -U</code></dt>
+<dt><code>--disable-deterministic-archives, -U</code></dt>
 <dd> Use real values for UIDs, GIDs and timestamps when updating archive member headers.</dd>
-<dt><code>&#8211;discard-all, -x</code></dt>
+<dt><code>--discard-all, -x</code></dt>
 <dd> Remove most local symbols from the output. Different file formats may limit this to a subset of the local symbols. For example, file and section symbols in ELF objects will not be discarded. Additionally, remove all debug sections.</dd>
-<dt><code>&#8211;enable-deterministic-archives, -D</code></dt>
+<dt><code>--enable-deterministic-archives, -D</code></dt>
 <dd> Enable deterministic mode when stripping archives, i.e. use 0 for archive member header UIDs, GIDs and timestamp fields. On by default.</dd>
-<dt><code>&#8211;help, -h</code></dt>
+<dt><code>--help, -h</code></dt>
 <dd> Print a summary of command line options.</dd>
-<dt><code>&#8211;no-strip-all</code></dt>
+<dt><code>--no-strip-all</code></dt>
 <dd> Disable <i>&#8211;strip-all</i>.</dd>
 <dt><code>-o &lt;file&gt;</code></dt>
 <dd> Write output to &lt;file&gt;. Multiple input files cannot be used in combination with -o.</dd>
-<dt><code>&#8211;regex</code></dt>
+<dt><code>--regex</code></dt>
 <dd> If specified, symbol and section names specified by other switches are treated as extended POSIX regular expression patterns.</dd>
-<dt><code>&#8211;remove-section &lt;section&gt;, -R</code></dt>
+<dt><code>--remove-section &lt;section&gt;, -R</code></dt>
 <dd> Remove the specified section from the output. Can be specified multiple times to remove multiple sections simultaneously.</dd>
-<dt><code>&#8211;strip-all-gnu</code></dt>
-<dd> Remove all symbols, debug sections and relocations from the output. This option is equivalent to GNU <code>strip</code>'s <code>&#8211;strip-all</code> switch.</dd>
-<dt><code>&#8211;strip-all, -s</code></dt>
+<dt><code>--strip-all-gnu</code></dt>
+<dd> Remove all symbols, debug sections and relocations from the output. This option is equivalent to GNU <code>strip</code>'s <code>--strip-all</code> switch.</dd>
+<dt><code>--strip-all, -s</code></dt>
 <dd> For ELF objects, remove from the output all symbols and non-alloc sections not within segments, except for .gnu.warning, .ARM.attribute sections and the section name table. </dd>
 <p> For COFF objects, remove all symbols, debug sections, and relocations from the output.</p>
-<dt><code>&#8211;strip-debug, -d, -g, -S</code></dt>
+<dt><code>--strip-debug, -d, -g, -S</code></dt>
 <dd> Remove all debug sections from the output.</dd>
-<dt><code>&#8211;strip-symbol &lt;symbol&gt;, -N</code></dt>
+<dt><code>--strip-symbol &lt;symbol&gt;, -N</code></dt>
 <dd> Remove all symbols named <code>&lt;symbol&gt;</code> from the output. Can be specified multiple times to remove multiple symbols.</dd>
-<dt><code>&#8211;strip-unneeded</code></dt>
+<dt><code>--strip-unneeded</code></dt>
 <dd> Remove from the output all local or undefined symbols that are not required by relocations. Also remove all debug sections.</dd>
-<dt><code>&#8211;version, -V</code></dt>
+<dt><code>--version, -V</code></dt>
 <dd> Display the version of the <code>llvm-strip</code> executable.</dd>
-<dt><code>&#8211;wildcard, -w</code></dt>
+<dt><code>--wildcard, -w</code></dt>
 <dd> Allow wildcard syntax for symbol-related flags. On by default for section-related flags. Incompatible with –regex. </dd>
 <p> Wildcard syntax allows the following special symbols: <center></p>
 <table>
@@ -132,24 +132,24 @@ description: "llvm-strip – object stripping tool"
 <h2>COFF-SPECIFIC OPTIONS</h2>
 <p> The following options are implemented only for COFF objects. If used with other objects, <code>llvm-strip</code> will either emit an error or silently ignore them.</p>
 <dl>
-<dt><code>&#8211;only-keep-debug</code></dt>
+<dt><code>--only-keep-debug</code></dt>
 <dd> Remove the contents of non-debug sections from the output, but keep the section headers.</dd></dl>
 <h2>ELF-SPECIFIC OPTIONS</h2>
 <p> The following options are implemented only for ELF objects. If used with other objects, <code>llvm-strip</code> will either emit an error or silently ignore them.</p>
 <dl>
-<dt><code>&#8211;allow-broken-links</code></dt>
+<dt><code>--allow-broken-links</code></dt>
 <dd> Allow <code>llvm-strip</code> to remove sections even if it would leave invalid section references. Any invalid sh_link fields will be set to zero.</dd>
-<dt><code>&#8211;discard-locals, -X</code></dt>
+<dt><code>--discard-locals, -X</code></dt>
 <dd> Remove local symbols starting with ".L" from the output.</dd>
-<dt><code>&#8211;keep-file-symbols</code></dt>
+<dt><code>--keep-file-symbols</code></dt>
 <dd> Keep symbols of type <i>STT_FILE</i>, even if they would otherwise be stripped.</dd>
-<dt><code>&#8211;keep-section &lt;section&gt;</code></dt>
+<dt><code>--keep-section &lt;section&gt;</code></dt>
 <dd> When removing sections from the output, do not remove sections named <code>&lt;section&gt;</code>. Can be specified multiple times to keep multiple sections.</dd>
-<dt><code>&#8211;keep-symbol &lt;symbol&gt;, -K</code></dt>
+<dt><code>--keep-symbol &lt;symbol&gt;, -K</code></dt>
 <dd> When removing symbols from the output, do not remove symbols named <code>&lt;symbol&gt;</code>. Can be specified multiple times to keep multiple symbols.</dd>
-<dt><code>&#8211;preserve-dates, -p</code></dt>
+<dt><code>--preserve-dates, -p</code></dt>
 <dd> Preserve access and modification timestamps in the output.</dd>
-<dt><code>&#8211;strip-sections</code></dt>
+<dt><code>--strip-sections</code></dt>
 <dd> Remove from the output all section headers and all section data not within segments. Note that many tools will not be able to use an object without section headers.</dd>
 <dt><code>-T</code></dt>
 <dd> Remove Swift symbols.</dd></dl>

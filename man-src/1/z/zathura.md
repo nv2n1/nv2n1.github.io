@@ -17,31 +17,31 @@ zathura[OPTION]... zathura[OPTION]... FILE[FILE...] zathura-- syntex - forward I
 <p> zathura is a highly customizable and functional document viewer. It provides a minimalistic and space saving interface as well as an easy usage that mainly focuses on keyboard interaction.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-e [xid], &#8211;reparent [xid]</code></dt>
+<dt><code>-e [xid], --reparent [xid]</code></dt>
 <dd> Reparents to window specified by xid</dd>
-<dt><code>-c [path], &#8211;config-dir [path]</code></dt>
+<dt><code>-c [path], --config-dir [path]</code></dt>
 <dd> Path to the config directory</dd>
-<dt><code>-d [path], &#8211;data-dir [path]</code></dt>
+<dt><code>-d [path], --data-dir [path]</code></dt>
 <dd> Path to the data directory</dd>
-<dt><code>-p [path], &#8211;plugins-dir [path]</code></dt>
+<dt><code>-p [path], --plugins-dir [path]</code></dt>
 <dd> Path to the directory containing plugins</dd>
-<dt><code>-w [password], &#8211;password [password]</code></dt>
+<dt><code>-w [password], --password [password]</code></dt>
 <dd> The documents password. If multiple documents are opened at once, the password will be used for the first one and zathura will ask for the passwords of the remaining files if needed.</dd>
-<dt><code>-P [number], &#8211;page [number]</code></dt>
+<dt><code>-P [number], --page [number]</code></dt>
 <dd> Open the document at the given page number. Pages are numbered starting with 1, and negative numbers indicate page numbers starting from the end of the document, -1 being the last page.</dd>
-<dt><code>&#8211;fork</code></dt>
+<dt><code>--fork</code></dt>
 <dd> Fork into the background</dd>
-<dt><code>-l [level], &#8211;debug [level]</code></dt>
+<dt><code>-l [level], --debug [level]</code></dt>
 <dd> Set log debug level (debug, info, warning, error)</dd>
-<dt><code>-s</code>,<code> &#8211;synctex</code></dt>
+<dt><code>-s</code>,<code> --synctex</code></dt>
 <dd> Enable synctex support for backwards synchronization.</dd>
-<dt><code>-x [cmd], &#8211;synctex-editor-command [cmd]</code></dt>
+<dt><code>-x [cmd], --synctex-editor-command [cmd]</code></dt>
 <dd> Set the synctex editor command for backwards synchronization.</dd>
-<dt><code>&#8211;synctex-forward [input]</code></dt>
+<dt><code>--synctex-forward [input]</code></dt>
 <dd> Jump to the given position. The switch expcects the same format as specified for syntex&#8217;s view -i.</dd>
-<dt><code>&#8211;synctex-pid [pid]</code></dt>
+<dt><code>--synctex-pid [pid]</code></dt>
 <dd> If not -1, forward synctex input to process with the given pid. Otherwise, try all zathura process to find the correct one.</dd>
-<dt><code>&#8211;mode [mode]</code></dt>
+<dt><code>--mode [mode]</code></dt>
 <dd> Switch to mode (presentation, fullscreen) after opening a document.</dd></dl>
 <h2>MOUSE AND KEY BINDINGS</h2>
 <dl>

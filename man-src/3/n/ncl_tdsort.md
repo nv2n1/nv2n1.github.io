@@ -4,6 +4,7 @@ name: "ncl_tdsort"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdsort/"
+description: "TDSORT - A generic sorting routine, normally used indirectly (by calling the routine TDOTRI)."
 ---
 
 TDSORT - A generic sorting routine, normally used indirectly (by calling the routine TDOTRI).

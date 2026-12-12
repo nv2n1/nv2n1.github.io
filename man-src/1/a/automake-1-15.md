@@ -9,46 +9,46 @@ description: "automake – manual page for automake 1.15.1"
 
 <p>automake &#8211; manual page for automake 1.15.1 </p>
 <h2>Synopsis</h2>
-<p><code>automake-1.15</code> [<i>,OPTION/</i>]&#8230; [<i>,Makefile/</i>]&#8230;</p>
+<p><code>automake-1.15</code> [<i>OPTION</i>]&#8230; [<i>Makefile</i>]&#8230;</p>
 <h2>Description</h2>
 <p>Generate Makefile.in for configure from Makefile.am.</p>
 <h3>Operation modes:</h3>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>print this help, then exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>print version number, then exit</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>verbosely list files processed</dd>
-<dt><code>&#8211;no-force</code></dt>
+<dt><code>--no-force</code></dt>
 <dd>only update Makefile.in&#8217;s that are out of date</dd>
-<dt><code>-W</code>, <code>&#8211;warnings</code>=<i>,CATEGORY/</i></dt>
+<dt><code>-W</code>, <code>--warnings</code>=<i>CATEGORY</i></dt>
 <dd>report the warnings falling in CATEGORY</dd></dl>
 <h3>Dependency tracking:</h3>
 <dl>
-<dt><code>-i</code>, <code>&#8211;ignore-deps</code></dt>
+<dt><code>-i</code>, <code>--ignore-deps</code></dt>
 <dd>disable dependency tracking code</dd>
-<dt><code>&#8211;include-deps</code></dt>
+<dt><code>--include-deps</code></dt>
 <dd>enable dependency tracking code</dd></dl>
 <h3>Flavors:</h3>
 <dl>
-<dt><code>&#8211;foreign</code></dt>
+<dt><code>--foreign</code></dt>
 <dd>set strictness to foreign</dd>
-<dt><code>&#8211;gnits</code></dt>
+<dt><code>--gnits</code></dt>
 <dd>set strictness to gnits</dd>
-<dt><code>&#8211;gnu</code></dt>
+<dt><code>--gnu</code></dt>
 <dd>set strictness to gnu</dd></dl>
 <h3>Library files:</h3>
 <dl>
-<dt><code>-a</code>, <code>&#8211;add-missing</code></dt>
+<dt><code>-a</code>, <code>--add-missing</code></dt>
 <dd>add missing standard files to package</dd>
-<dt><code>&#8211;libdir</code>=<i>,DIR/</i></dt>
+<dt><code>--libdir</code>=<i>DIR</i></dt>
 <dd>set directory storing library files</dd>
-<dt><code>&#8211;print-libdir</code></dt>
+<dt><code>--print-libdir</code></dt>
 <dd>print directory storing library files</dd>
-<dt><code>-c</code>, <code>&#8211;copy</code></dt>
+<dt><code>-c</code>, <code>--copy</code></dt>
 <dd>with <code>-a</code>, copy missing files (default is symlink)</dd>
-<dt><code>-f</code>, <code>&#8211;force-missing</code></dt>
+<dt><code>-f</code>, <code>--force-missing</code></dt>
 <dd>force update of standard files</dd></dl>
 <h3>Warning categories include:</h3>
 <dl>

@@ -68,17 +68,16 @@ supermin-- build-- if - newer-- lock / run / user /`id - u`/ supermin.lock-- for
 <p> In all cases supermin can only build a supermin appliance which is identical in distro, version and architecture to the host. It does <i>not</i> do cross-builds.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display brief command line usage, and exit.</dd>
-<dt><code>&#8211;build</code></dt>
+<dt><code>--build</code></dt>
 <dd> Build the full appliance from the supermin appliance. This used to be a separate program called <tt>&quot;supermin-helper&quot;</tt>.</dd>
-<dt><code>&#8211;copy-kernel</code></dt>
+<dt><code>--copy-kernel</code></dt>
 <dd> (<i>&#8211;build</i> mode only) </dd>
 <p> Copy the kernel (and device tree, if created) instead of symlinking to the kernel in <i>/boot</i>. </p>
 <p> This is fractionally slower, but is necessary if you want to change the permissions or SELinux label on the kernel or device tree.</p>
 <dt><code>-f</code> FORMAT</dt>
-<dd>
-</dd><dt><code>&#8211;format</code> FORMAT</dt>
+<dt><code>--format</code> FORMAT</dt>
 <dd> (<i>&#8211;build</i> mode only) </dd>
 <p> Select the output format for the full appliance. </p>
 <p> There is no default. When using <i>&#8211;build</i> you must specify the <i>&#8211;format</i> option. </p>
@@ -97,21 +96,21 @@ supermin-- build-- if - newer-- lock / run / user /`id - u`/ supermin.lock-- for
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;host-cpu</code> CPU</dt>
+<dt><code>--host-cpu</code> CPU</dt>
 <dd> (<i>&#8211;build</i> mode only) </dd>
 <p> Specify the host CPU (eg. <tt>&quot;i686&quot;</tt>, <tt>&quot;x86_64&quot;</tt>). This is used as a substring match when searching for compatible kernels. If not specified, it defaults to the host CPU that supermin was compiled on.</p>
-<dt><code>&#8211;if-newer</code></dt>
+<dt><code>--if-newer</code></dt>
 <dd> (<i>&#8211;build</i> mode only) </dd>
 <p> The output directory is checked and it is <i>not</i> rebuilt unless it needs to be. </p>
 <p> This is done by consulting the dates of the host package database (<i>/var/lib/rpm</i> etc), the input supermin files, and the output directory. The operation is only carried out if either the host package database or the input supermin files are newer than the output directory. </p>
 <p> See also <i>&#8211;lock</i> below.</p>
-<dt><code>&#8211;include-packagelist</code></dt>
+<dt><code>--include-packagelist</code></dt>
 <dd> (<i>&#8211;build</i> mode only) </dd>
 <p> Add a <i>/packagelist</i> file inside the generated chroot or ext2 filesystem, containing a sorted list of all the packages used to build the appliance. </p>
 <p> Mostly useful for debugging, as it makes it easier to find out e.g. which version of a package was copied in the appliance.</p>
-<dt><code>&#8211;list-drivers</code></dt>
+<dt><code>--list-drivers</code></dt>
 <dd> List the package manager drivers compiled into supermin, and whether the corresponding package manager is detected on the current system.</dd>
-<dt><code>&#8211;lock</code> LOCKFILE</dt>
+<dt><code>--lock</code> LOCKFILE</dt>
 <dd> (<i>&#8211;build</i> mode only) </dd>
 <p> If multiple parallel runs of supermin need to build a full appliance, then you can use the <i>&#8211;lock</i> option to ensure they do not stomp on each other. </p>
 <p> The lock file is used to provide mutual exclusion so only one instance of supermin will run at a time. </p>
@@ -121,26 +120,25 @@ supermin-- build-- if - newer-- lock / run / user /`id - u`/ supermin.lock-- for
 <p> When using <i>&#8211;prepare</i>, this is the directory where the supermin appliance will be written. When using <i>&#8211;build</i>, this is the directory where the full appliance, kernel etc will be written. </p>
 <p> <code>Any previous contents of the output directory are deleted</code>, and a new output directory is created. </p>
 <p> The output directory is created (nearly) atomically by constructing a temporary directory called something like <i></i><i>OUTPUTDIR</i><i>.abc543</i>, then renaming the old output directory (if present) and deleting it, and then renaming the temporary directory to <i></i><i>OUTPUTDIR</i><i></i>. By combining this option with <i>&#8211;lock</i> you can ensure that multiple parallel runs of supermin do not conflict with each other.</p>
-<dt><code>&#8211;packager-config</code> CONFIGFILE</dt>
+<dt><code>--packager-config</code> CONFIGFILE</dt>
 <dd> (<i>&#8211;prepare</i> mode only) </dd>
 <p> Set the configuration file for the package manager. This allows you to specify alternate software repositories. </p>
 <p> For ArchLinux, this sets the pacman configuration file (default <i>/etc/pacman.conf</i>). See <i>pacman.conf</i>(5). </p>
 <p> For Yum/RPM distributions, this sets the yum configuration file (default <i>/etc/yum.conf</i>). See <i>yum.conf</i>(5).</p>
-<dt><code>&#8211;prepare</code></dt>
+<dt><code>--prepare</code></dt>
 <dd> Prepare the supermin appliance.</dd>
-<dt><code>&#8211;use-installed</code></dt>
+<dt><code>--use-installed</code></dt>
 <dd> (<i>&#8211;prepare</i> mode only) </dd>
 <p> If packages are already installed, use the contents (from the local filesystem) instead of downloading them. </p>
 <p> Note that this can cause malformed appliances if local files have been changed from what was originally in the package. This is particularly a problem for configuration files. </p>
 <p> However this option is useful in some controlled situations: for example when using supermin inside a freshly installed chroot, or if you have no network access during the build.</p>
-<dt><code>&#8211;size</code> SIZE</dt>
+<dt><code>--size</code> SIZE</dt>
 <dd> (<i>&#8211;build</i> mode only) </dd>
 <p> Select the size of the output ext2 filesystem, where the size can be specified using common names such as <tt>&quot;32G&quot;</tt> (32 gigabytes) etc. </p>
 <p> If the size is not specified, a default size of 4 GB is used. </p>
 <p> To specify size in bytes, the number must be followed by the lowercase letter <i>b</i>, eg: <tt>&quot;--size 10737418240b&quot;</tt>.</p>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Enable verbose messages. </dd>
 <p> You can give this option multiple times to enable even more messages:</p>
 <dl>
@@ -155,8 +153,7 @@ supermin-- build-- if - newer-- lock / run / user /`id - u`/ supermin.lock-- for
 <dl>
 </dl>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the package name and version number, and exit.</dd></dl>
 <h2>SUPERMIN APPLIANCES</h2>
 <p> Supermin appliances consist of just enough information to be able to build an appliance containing the same operating system (Linux version, distro, release etc) as the host OS. Since the host and appliance share many common files such as <i>/bin/bash</i> and <i>/lib/libc.so</i> there is no reason to ship these files in the appliance. They can simply be read from the host on demand when the appliance is launched. Therefore to save space we just store the names of the packages we want from the host, and copy those in (plus dependencies) at build time. </p>
@@ -167,8 +164,7 @@ supermin-- build-- if - newer-- lock / run / user /`id - u`/ supermin.lock-- for
 <dd> The list of packages to be copied from the host. Dependencies are resolved automatically. </dd>
 <p> The file is plain text, one package name per line.</p>
 <dt><i>base.tar</i></dt>
-<dd>
-</dd><dt><i>base.tar.gz</i></dt>
+<dt><i>base.tar.gz</i></dt>
 <dd> This tar file (which may be compressed) contains the skeleton filesystem. Mostly it contains directories and a few configuration files. </dd>
 <p> All paths in the tar file should be relative to the root directory of the appliance.</p>
 <dt><i>hostfiles</i></dt>

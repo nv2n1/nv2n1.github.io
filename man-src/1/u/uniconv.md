@@ -11,47 +11,38 @@ description: "uniconv – convert Netatalk volume encoding"
 <p> uniconv &#8211; convert Netatalk volume encoding </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>uniconv</code> [-ndv] -c&nbsp;<wbr><i>cnidbackend</i> -f&nbsp;<wbr><i>fromcode</i> -t&nbsp;<wbr><i>tocode</i> [-m&nbsp;<wbr><i>maccode</i>] <i>volumepath</i></dt></dl>
+<dt> <code>uniconv</code> [-ndv] -c&nbsp;<i>cnidbackend</i> -f&nbsp;<i>fromcode</i> -t&nbsp;<i>tocode</i> [-m&nbsp;<i>maccode</i>] <i>volumepath</i></dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>uniconv</code></p>
 <dd>converts the volume encoding of <i>volumepath</i> from the <i>fromcode</i> to the <i>tocode</i> encoding.</dd>
 <h2>OPTIONS</h2>
 <p> -c</p>
 <dl>
-<dt>
-</dt><dd> CNID backend used on this volume, usually cdb or dbd. Should match the backend selected with afpd for this volume. If not specified, the default CNID backend `cdb&#8217; is used</dd></dl>
+<dd> CNID backend used on this volume, usually cdb or dbd. Should match the backend selected with afpd for this volume. If not specified, the default CNID backend `cdb&#8217; is used</dd></dl>
 <p> -d</p>
 <dl>
-<dt>
-</dt><dd> don&#8217;t CAP encode leading dots (:2e), equivalent to <code>usedots</code> in <code>AppleVolumes.default</code>(5)</dd></dl>
+<dd> don&#8217;t CAP encode leading dots (:2e), equivalent to <code>usedots</code> in <code>AppleVolumes.default</code>(5)</dd></dl>
 <p> -f</p>
 <dl>
-<dt>
-</dt><dd> encoding to convert from, use ASCII for CAP encoded volumes</dd></dl>
+<dd> encoding to convert from, use ASCII for CAP encoded volumes</dd></dl>
 <p> -h</p>
 <dl>
-<dt>
-</dt><dd> display help</dd></dl>
+<dd> display help</dd></dl>
 <p> -m</p>
 <dl>
-<dt>
-</dt><dd> Macintosh client codepage, required for CAP encoded volumes. Defaults to `MAC_ROMAN&#8217;</dd></dl>
+<dd> Macintosh client codepage, required for CAP encoded volumes. Defaults to `MAC_ROMAN&#8217;</dd></dl>
 <p> -n</p>
 <dl>
-<dt>
-</dt><dd> `dry run&#8217;, don&#8217;t do any real changes</dd></dl>
+<dd> `dry run&#8217;, don&#8217;t do any real changes</dd></dl>
 <p> -t</p>
 <dl>
-<dt>
-</dt><dd> volume encoding to convert to, e.g. UTF8</dd></dl>
+<dd> volume encoding to convert to, e.g. UTF8</dd></dl>
 <p> -v</p>
 <dl>
-<dt>
-</dt><dd> verbose output, use twice for maximum logging.</dd></dl>
+<dd> verbose output, use twice for maximum logging.</dd></dl>
 <p> -V</p>
 <dl>
-<dt>
-</dt><dd> print version and exit</dd></dl>
+<dd> print version and exit</dd></dl>
 <h2>WARNING</h2>
 <p> Setting the wrong options might render your data unusable!!! Make sure you know what you are doing. Always backup your data first. </p>
 <p> It is <code>*strongly*</code> recommended to do a `dry run&#8217; first and to check the output for conversion errors. </p>
@@ -68,32 +59,28 @@ description: "uniconv – convert Netatalk volume encoding"
 <h2>EXAMPLES</h2>
 <p> convert 1.x CAP encoded volume to UTF-8, clients used MacRoman codepage, cnidscheme is dbd: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 example%<code> uniconv -c dbd -f ASCII -t UTF8 -m MAC_ROMAN /path/to/share</code>
 </pre>
 </dd></dl>
 <p> convert iso8859-1 volume to UTF-8, cnidscheme is cdb: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 example%<code> uniconv -c cdb -f ISO-8859-1 -t UTF8 -m MAC_ROMAN /path/to/share</code>
 </pre>
 </dd></dl>
 <p> convert 1.x volume using iso8859-1 adapted NLS to CAP encoding: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 example%<code> uniconv -f ISO-8859-ADAPTED -t ASCII -m MAC_ROMAN/path/to/share</code>
 </pre>
 </dd></dl>
 <p> convert UTF-8 volume to CAP, for MacCyrillic clients: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 example%<code> uniconv -f UTF8 -t ASCII -m MAC_CYRILLIC /path/to/share</code>
 </pre>

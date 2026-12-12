@@ -33,8 +33,7 @@ description: "cbtest – test cases for QDBM Cabin"
 <dd> Perform test of miscellaneous routines.</dd></dl>
 <p> Options feature the following. </p>
 <dl>
-<dt>
-</dt><dd> <code>-d</code> : read and show data of the result.</dd></dl>
+<dd> <code>-d</code> : read and show data of the result.</dd></dl>
 <p> This command returns 0 on success, another on failure. </p>
 <h2>SEE ALSO</h2>
 <p> <code>qdbm</code>(3), <code>cabin</code>(3) </p>

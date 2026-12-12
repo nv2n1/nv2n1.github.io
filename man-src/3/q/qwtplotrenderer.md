@@ -151,16 +151,16 @@ description: "QwtPlotRenderer –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>pdf </dd>
-<p>&nbsp;<wbr>Portable Document Format PDF</p>
+<p>&nbsp;Portable Document Format PDF</p>
 <dt>&bull;</dt>
 <dd>ps </dd>
-<p>&nbsp;<wbr>Postcript</p>
+<p>&nbsp;Postcript</p>
 <dt>&bull;</dt>
 <dd>svg </dd>
-<p>&nbsp;<wbr>Scalable Vector Graphics SVG</p>
+<p>&nbsp;Scalable Vector Graphics SVG</p>
 <dt>&bull;</dt>
 <dd>all image formats supported by Qt </dd>
-<p>&nbsp;<wbr>see QImageWriter::supportedImageFormats()</dl>
+<p>&nbsp;see QImageWriter::supportedImageFormats()</dl>
 <p> Scalable vector graphic formats like PDF or SVG are superior to raster graphics formats. </p>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>

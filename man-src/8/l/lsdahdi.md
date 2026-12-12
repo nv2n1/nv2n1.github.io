@@ -4,6 +4,7 @@ name: "lsdahdi"
 section: "8"
 letter: "l"
 url: "/docs/linux/man/8-lsdahdi/"
+description: "lsdahdi - List all dahdi channels with their types and spans."
 ---
 
 lsdahdi - List all dahdi channels with their types and spans.

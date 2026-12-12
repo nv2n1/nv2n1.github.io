@@ -18,8 +18,7 @@ description: "ctfsm.f –"
 <p> <code>CTFSM</code> solves a matrix equation (one operand is a triangular matrix in RFP format). </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  Level 3 BLAS like routine for A in RFP Format.
  CTFSM solves the matrix equation
@@ -30,11 +29,10 @@ description: "ctfsm.f –"
  A is in Rectangular Full Packed (RFP) Format.
  The matrix X is overwritten on B.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>TRANSR</i> </dd>
+<dd> <i>TRANSR</i> </dd>
 <pre>
           TRANSR is CHARACTER*1
           = 'N':  The Normal Form of RFP A is stored;
@@ -133,22 +131,19 @@ K = N / 2. RFP A is(0
            max( 1, m ).
            Unchanged on exit.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 We first consider Standard Packed Format when N is even.We give an example where N = 6. AP is Upper AP is Lower 00 01 02 03 04 05 00 11 12 13 14 15 10 11 22 23 24 25 20 21 22 33 34 35 30 31 32 33 44 45 40 41 42 43 44 55 50 51 52 53 54 55 Let TRANSR = 'N'.RFP holds AP as follows : For UPLO = 'U' the upper trapezoid A(0 : 5, 0 : 2) consists of the last
                                                                                                                                                                                                                                                                                                         three columns of AP upper.The lower triangle A(4 : 6, 0 : 2) consists of
@@ -166,7 +161,7 @@ We first consider Standard Packed Format when N is even.We give an example where
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             transpose of the last two columns of AP lower.To denote conjugate we place-- above the element.This covers the case N odd and TRANSR = 'N'.RFP A RFP A-- --02 03 04 00 33 43 --12 13 14 10 11 44 22 23 24 20 21 22 --00 33 34 30 31 32 -- --01 11 44 40 41 42 Now let TRANSR = 'C'.RFP A in both UPLO cases is just the conjugate -
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            transpose of RFP A above.One therefore gets : RFP A RFP A-- -- -- -- -- -- -- -- --02 12 22 00 01 00 10 20 30 40 50 -- -- -- -- -- -- -- -- --03 13 23 33 11 33 11 21 31 41 51 -- -- -- -- -- -- -- -- --04 14 24 34 44 43 44 22 32 42 52
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 298 of file ctfsm.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

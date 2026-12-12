@@ -10,29 +10,29 @@ description: "csplit – split a file into sections determined by context lines"
 
 <p> csplit &#8211; split a file into sections determined by context lines </p>
 <h2>SYNOPSIS</h2>
-<p> <code>csplit</code> [<i>,OPTION/</i>]&#8230; <i>,FILE PATTERN/</i>&#8230;</p>
+<p> <code>csplit</code> [<i>OPTION</i>]&#8230; <i>FILE PATTERN</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Output pieces of FILE separated by PATTERN(s) to files &#8216;xx00&#8217;, &#8216;xx01&#8217;, &#8230;, and output byte counts of each piece to standard output. </p>
 <p> Read standard input if FILE is &#8211; </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-b</code>, <code>&#8211;suffix-format</code>=<i>,FORMAT/</i></dt>
+<dt><code>-b</code>, <code>--suffix-format</code>=<i>FORMAT</i></dt>
 <dd> use sprintf FORMAT instead of %02d</dd>
-<dt><code>-f</code>, <code>&#8211;prefix</code>=<i>,PREFIX/</i></dt>
+<dt><code>-f</code>, <code>--prefix</code>=<i>PREFIX</i></dt>
 <dd> use PREFIX instead of &#8216;xx&#8217;</dd>
-<dt><code>-k</code>, <code>&#8211;keep-files</code></dt>
+<dt><code>-k</code>, <code>--keep-files</code></dt>
 <dd> do not remove output files on errors</dd>
-<dt><code>&#8211;suppress-matched</code></dt>
+<dt><code>--suppress-matched</code></dt>
 <dd> suppress the lines matching PATTERN</dd>
-<dt><code>-n</code>, <code>&#8211;digits</code>=<i>,DIGITS/</i></dt>
+<dt><code>-n</code>, <code>--digits</code>=<i>DIGITS</i></dt>
 <dd> use specified number of digits instead of 2</dd>
-<dt><code>-s</code>, <code>&#8211;quiet</code>, <code>&#8211;silent</code></dt>
+<dt><code>-s</code>, <code>--quiet</code>, <code>--silent</code></dt>
 <dd> do not print counts of output file sizes</dd>
-<dt><code>-z</code>, <code>&#8211;elide-empty-files</code></dt>
+<dt><code>-z</code>, <code>--elide-empty-files</code></dt>
 <dd> remove empty output files</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h3>Each PATTERN may be:</h3>
 <dl>

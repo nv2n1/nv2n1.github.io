@@ -4,6 +4,7 @@ name: "rdma_get_request"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_get_request/"
+description: "rdma_get_request - Retrieves the next pending connection request event."
 ---
 
 rdma_get_request - Retrieves the next pending connection request event.

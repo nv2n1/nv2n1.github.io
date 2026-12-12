@@ -13,8 +13,7 @@ description: "rio_pw_enable – Enables/disables port-write handling by a master
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>Master port associated with port-write handling</dd></dl>
+<dd>Master port associated with port-write handling</dd></dl>
 <p> <i>enable</i></p>
 <dl>
 <dd>1=enable, 0=disable</dd></dl>

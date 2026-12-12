@@ -43,8 +43,7 @@ description: "ipmiutil_fwum – Update IPMC using Kontron OEM Firmware Update Ma
 <h2>Parameters</h2>
 <p><i>fwum</i> <code>parameters</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>info</i></dt>
 <dd>Show information about current firmware. </dd>
 <dt><i>status</i></dt>

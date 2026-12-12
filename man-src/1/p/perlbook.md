@@ -5,6 +5,7 @@ name: "perlbook"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlbook/"
+description: "perlbook - Books about and related to Perl"
 ---
 
 perlbook - Books about and related to Perl 

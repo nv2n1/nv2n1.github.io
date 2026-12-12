@@ -4,6 +4,7 @@ name: "xdevicebell"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xdevicebell/"
+description: "XDeviceBell - ring a bell on a device supported through the input extension"
 ---
 
 XDeviceBell - ring a bell on a device supported through the input extension 

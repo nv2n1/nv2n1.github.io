@@ -4,6 +4,7 @@ name: "ncl_shgrid_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_shgrid_params/"
+description: "shgrid_params - This document briefly describes all the internal parameters of Shgrid."
 ---
 
 shgrid_params - This document briefly describes all the internal parameters of Shgrid.

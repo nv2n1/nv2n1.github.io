@@ -37,11 +37,9 @@ description: "gftp – file transfer client for *NIX based machines."
 <h2>FILES</h2>
 <p> <i>~/.gftp/gftprc</i></p>
 <dl>
-<dt>
-</dt><dd> Per user configuration file. Most of these options can be edited inside gFTP. This file is also commented very well. <i>~/.gftp/bookmarks</i></dd>
+<dd> Per user configuration file. Most of these options can be edited inside gFTP. This file is also commented very well. <i>~/.gftp/bookmarks</i></dd>
 <dl>
-<dt>
-</dt><dd> Per user bookmarks file.</dd></dl>
+<dd> Per user bookmarks file.</dd></dl>
 </dl>
 <h2>BUGS</h2>
 <p> If you find any bugs in gFTP, please report them to GNOME&#8217;s Bugzilla at <a rel="nofollow" href="http://bugzilla.gnome.org/">http://bugzilla.gnome.org/</a></p>

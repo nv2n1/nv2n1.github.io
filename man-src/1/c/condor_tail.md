@@ -17,53 +17,43 @@ description: "condor_tail Display the last contents of a running job's standard 
 <h2>Options</h2>
 <p> <code>-help</code></p>
 <dl>
-<dt>
-</dt><dd> Display usage information and exit.</dd>
+<dd> Display usage information and exit.</dd>
 </dl>
 <p> <code>-version</code></p>
 <dl>
-<dt>
-</dt><dd> Display version information and exit.</dd>
+<dd> Display version information and exit.</dd>
 </dl>
 <p> <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i></p>
 <dl>
-<dt>
-</dt><dd> Specify a pool by giving the central manager&#8217;s host name and an optional port number.</dd>
+<dd> Specify a pool by giving the central manager&#8217;s host name and an optional port number.</dd>
 </dl>
 <p> <code>-name </code> <i>name</i></p>
 <dl>
-<dt>
-</dt><dd> Query the <i>condor_schedd</i> daemon identified with <i>name</i> .</dd>
+<dd> Query the <i>condor_schedd</i> daemon identified with <i>name</i> .</dd>
 </dl>
 <p> <code>-debug</code></p>
 <dl>
-<dt>
-</dt><dd> Display extra debugging information.</dd>
+<dd> Display extra debugging information.</dd>
 </dl>
 <p> <code>-maxbytes </code> <i>numbytes</i></p>
 <dl>
-<dt>
-</dt><dd> Limits the maximum number of bytes transferred per tail access. If not specified, the maximum number of bytes is 1024.</dd>
+<dd> Limits the maximum number of bytes transferred per tail access. If not specified, the maximum number of bytes is 1024.</dd>
 </dl>
 <p> <code>-auto-retry</code></p>
 <dl>
-<dt>
-</dt><dd> Retry the tail of the file(s) every 2 seconds, if the job is not yet running.</dd>
+<dd> Retry the tail of the file(s) every 2 seconds, if the job is not yet running.</dd>
 </dl>
 <p> <code>-follow</code></p>
 <dl>
-<dt>
-</dt><dd> Repetitively tail the file(s), until interrupted.</dd>
+<dd> Repetitively tail the file(s), until interrupted.</dd>
 </dl>
 <p> <code>-no-stdout</code></p>
 <dl>
-<dt>
-</dt><dd> Do not tail stdout .</dd>
+<dd> Do not tail stdout .</dd>
 </dl>
 <p> <code>-stderr</code></p>
 <dl>
-<dt>
-</dt><dd> Tail stderr instead of stdout .</dd>
+<dd> Tail stderr instead of stdout .</dd>
 </dl>
 <h2>Exit Status</h2>
 <p> The exit status of <i>condor_tail</i> is zero on success. </p>

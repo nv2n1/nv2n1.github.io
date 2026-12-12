@@ -4,6 +4,7 @@ name: "ncl_pcrset"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_pcrset/"
+description: "PCRSET - Resets all parameters to their initial default values."
 ---
 
 PCRSET - Resets all parameters to their initial default values.

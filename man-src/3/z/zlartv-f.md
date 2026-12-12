@@ -22,7 +22,7 @@ description: "zlartv.f –"
  to elements of the complex vectors x and y. For i = 1,2,...,n
  ( x(i) ) := ( c(i) s(i) ) ( x(i) )
  ( y(i) ) ( -conjg(s(i)) c(i) ) ( y(i) )</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -49,7 +49,7 @@ description: "zlartv.f –"
 <p><i>INCC</i> </p>
 <pre> INCC is INTEGER
  The increment between elements of C and S. INCC &gt; 0.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

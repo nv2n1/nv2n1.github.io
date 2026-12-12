@@ -15,7 +15,7 @@ description: "unopkg – LibreOffice Extension Manager"
  <code>unopkg</code> [<code>list</code>] &lt;<i>options</i>&gt; <i>extension-identifier&#8230;</i><br/>
  <code>unopkg</code> [<code>reinstall</code>] &lt;<i>options</i>&gt;<br/>
  <code>unopkg</code> [<code>gui</code>]<br/>
- <code>unopkg</code> [<code>&#8211;help</code>|<code>-h</code>] </p>
+ <code>unopkg</code> [<code>--help</code>|<code>-h</code>] </p>
 <h2>DESCRIPTION</h2>
 <p> LibreOffice is a fully featured office suite for the daily use with all features you would normally expect in an office suite. </p>
 <p> There exists many LibreOffice extensions all over the world. For example, see <code><a rel="nofollow" href="https://extensions.libreoffice.org/">https://extensions.libreoffice.org/</a></code> </p>
@@ -35,19 +35,19 @@ description: "unopkg – LibreOffice Extension Manager"
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code>|<code>-h</code></dt>
+<dt><code>--help</code>|<code>-h</code></dt>
 <dd> display help and exit</dd>
-<dt><code>&#8211;version</code>|<code>-V</code></dt>
+<dt><code>--version</code>|<code>-V</code></dt>
 <dd> output version information and exit</dd>
-<dt><code>&#8211;verbose</code>|<code>-v</code></dt>
+<dt><code>--verbose</code>|<code>-v</code></dt>
 <dd> verbose output</dd>
-<dt><code>&#8211;force</code>|<code>-f</code></dt>
+<dt><code>--force</code>|<code>-f</code></dt>
 <dd> force overwriting existing extensions</dd>
-<dt><code>&#8211;log-file</code> &lt;<i>file</i>&gt;</dt>
+<dt><code>--log-file</code> &lt;<i>file</i>&gt;</dt>
 <dd> custom log file; the default one is &lt;cache-dir&gt;/log.txt</dd>
-<dt><code>&#8211;shared</code>|<code>-f</code></dt>
+<dt><code>--shared</code>|<code>-f</code></dt>
 <dd> operate on the system installation deployment context; use only when no concurrent Office process(es) are running! (only for experts)</dd>
-<dt><code>&#8211;deployment-context</code> &lt;<i>context</i>&gt;</dt>
+<dt><code>--deployment-context</code> &lt;<i>context</i>&gt;</dt>
 <dd> operate on explicit deployment context (only for experts) </dd>
 </dl>
 <h2>TROUBLESHOOTING PROBLEMS</h2>

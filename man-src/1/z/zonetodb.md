@@ -15,20 +15,16 @@ description: "zonetodb – Generate a PostgreSQL table from a zone."
 <p> zonetodb parses DNS zone file and creates table in selected database for use with PostgreSQL BIND SDB driver. </p>
 <p> <code>zone</code></p>
 <dl>
-<dt>
-</dt><dd> Zone origin, eg &quot;pgdb.net.&quot;</dd></dl>
+<dd> Zone origin, eg &quot;pgdb.net.&quot;</dd></dl>
 <p> <code>file</code></p>
 <dl>
-<dt>
-</dt><dd> Master zone database file, eg. pgdb.net.db</dd></dl>
+<dd> Master zone database file, eg. pgdb.net.db</dd></dl>
 <p> <code>dbname</code></p>
 <dl>
-<dt>
-</dt><dd> Name of PostgreSQL database (database must exist)</dd></dl>
+<dd> Name of PostgreSQL database (database must exist)</dd></dl>
 <p> <code>dbtable</code></p>
 <dl>
-<dt>
-</dt><dd> Name of table in database</dd></dl>
+<dd> Name of table in database</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> Exits with 0 on success or 1 on failure.</p>
 <h2>SEE ALSO</h2>

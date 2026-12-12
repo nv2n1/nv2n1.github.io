@@ -4,6 +4,7 @@ name: "stdexperimentalpmrmemory_resourcedo_is_equal"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpmrmemory_resourcedo_is_equal/"
+description: "std::experimental::pmr::memory_resource::do_is_equal - std::experimental::pmr::memory_resource::do_is_equal"
 ---
 
 std::experimental::pmr::memory_resource::do_is_equal - std::experimental::pmr::memory_resource::do_is_equal
@@ -21,5 +22,5 @@ The most-derived type of other may not match the most derived type of *this. A d
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compare for equality with another memory_resource 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compare for equality with another memory_resource 
 is_equal <i>(public member function)</i> 

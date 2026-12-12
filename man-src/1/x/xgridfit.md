@@ -14,9 +14,9 @@ description: "xgridfit – a program for gridfitting, or \"hinting,\" TrueType f
 <h2>DESCRIPTION</h2>
 <p> <code>Xgridfit</code> is a simple program that implements an XML-based language for gridfitting, or &quot;hinting,&quot; TrueType fonts. It compiles an XML source file into tables and instructions that relate to the gridfitting of glyphs. <code>Xgridfit</code> does not insert these elements into a font itself, but rather relies on FontForge, the Open Source font editor, to do this. </p>
 <p> For each input file specified on the command line, the <code>xgridfit</code> command generates a script named <i>file.pe.</i> You may run this script in <i>FontForge</i> thus: </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>fontforge -script file.pe </p>
+<p>&nbsp;$&nbsp;fontforge -script file.pe </p>
 <p> Alternatively, you can skip generation of a script file and pipe Xgridfit&#8217;s output directly to FontForge: </p>
-<p>&nbsp;<wbr>$&nbsp;<wbr>xgridfit -f file.xgf </p>
+<p>&nbsp;$&nbsp;xgridfit -f file.xgf </p>
 <p> For more information about <code>Xgridfit,</code> point your browser to <i>file:///usr/share/doc/xgridfit/html/index.html</i> or <i><a rel="nofollow" href="http://xgridfit.sourceforge.net">http://xgridfit.sourceforge.net</a></i></p>
 <h2>OPTIONS</h2>
 <p> Note that options that set TrueType values can also be specified by &quot;default&quot; elements in the program file. However, command-line options always override these defaults.</p>

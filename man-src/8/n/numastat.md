@@ -4,6 +4,7 @@ name: "numastat"
 section: "8"
 letter: "n"
 url: "/docs/linux/man/8-numastat/"
+description: "numastat(8) Linux manual page"
 ---
 
 <h2>numastat</h2>
@@ -45,7 +46,7 @@ url: "/docs/linux/man/8-numastat/"
 <h2>Environment Variables</h2>
 <dl>
 <dt>NUMASTAT_WIDTH</dt>
-<dd></dd></dl>
+</dl>
 <h2>Files</h2>
 <p><i>/proc/*/numa_maps</i><br/>
  <i>/sys/devices/system/node/node*/meminfo</i><br/>

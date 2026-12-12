@@ -14,9 +14,9 @@ description: "autoexpect – generate an Expect script from watching a session"
 <h2>INTRODUCTION</h2>
 <p> autoexpect watches you interacting with another program and creates an Expect script that reproduces your interactions. For straightline scripts, autoexpect saves substantial time over writing scripts by hand. Even if you are an Expect expert, you will find it convenient to use autoexpect to automate the more mindless parts of interactions. It is much easier to cut/paste hunks of autoexpect scripts together than to write them from scratch. And if you are a beginner, you may be able to get away with learning nothing more about Expect than how to call autoexpect. </p>
 <p> The simplest way to use autoexpect is to call it from the command line with no arguments. For example: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>% autoexpect</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>% autoexpect</p>
 <p> By default, autoexpect spawns a shell for you. Given a program name and arguments, autoexpect spawns that program. For example: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>% autoexpect ftp <a href="ftp://ftp.cme.nist.gov">ftp.cme.nist.gov</a></p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>% autoexpect ftp <a href="ftp://ftp.cme.nist.gov">ftp.cme.nist.gov</a></p>
 <p> Once your spawned program is running, interact normally. When you have exited the shell (or program that you specified), autoexpect will create a new script for you. By default, autoexpect writes the new script to &quot;script.exp&quot;. You can override this with the -f flag followed by a new script name. </p>
 <p> The following example runs &quot;ftp <a href="ftp://ftp.cme.nist.gov">ftp.cme.nist.gov</a>&quot; and stores the resulting Expect script in the file &quot;nist&quot;. </p>
 <pre>

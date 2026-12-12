@@ -10,18 +10,16 @@ description: "tfmtodit – create font files for use with groff -Tdvi"
 
 <p> tfmtodit &#8211; create font files for use with groff -Tdvi </p>
 <h2>SYNOPSIS</h2>
-<p> [ <code>-s</code> ] [ <code>-g </code><i>gf_file</i> ] [ <code>-k </code><i>skewchar</i> ] <i>tfm_file</i> <i>map_file</i> <i>font</i> <code>&#8211;help</code> <code>-v</code> <code>&#8211;version</code></p>
+<p> [ <code>-s</code> ] [ <code>-g </code><i>gf_file</i> ] [ <code>-k </code><i>skewchar</i> ] <i>tfm_file</i> <i>map_file</i> <i>font</i> <code>--help</code> <code>-v</code> <code>--version</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>tfmtodit</code> creates a font file for use with <code>groff -Tdvi</code>. <i>tfm_file</i> is the name of the TeX font metric file for the font. <i>map_file</i> is a file giving the groff names for characters in the font; this file should consist of a sequence of lines of the form:</p>
 <dl>
-<dt>
-</dt><dd> <i>n c1 c2 </i>&#8230;</dd></dl>
+<dd> <i>n c1 c2 </i>&#8230;</dd></dl>
 <p> where <i>n</i> is a decimal integer giving the position of the character in the font, and <i>c1</i>, <i>c2</i>,&#8230; are the groff names of the character. If a character has no groff names but exists in the tfm file, then it will be put in the groff font file as an unnamed character. <i>font</i> is the name of the groff font file. The groff font file is written to <i>font</i>. </p>
 <p> The <code>-s</code> option should be given if the font is special (a font is <i>special</i> if <code>troff</code> should search it whenever a character is not found in the current font.) If the font is special, it should be listed in the <code>fonts</code> command in the DESC file; if it is not special, there is no need to list it, since <code>troff</code> can automatically mount it when it&#8217;s first used. </p>
 <p> To do a good job of math typesetting, groff requires font metric information not present in the tfm file. The reason for this is that TeX has separate math italic fonts whereas groff uses normal italic fonts for math. The additional information required by groff is given by the two arguments to the <code>math_fit</code> macro in the Metafont programs for the Computer Modern fonts. In a text font (a font for which <code>math_fitting</code> is false), Metafont normally ignores these two arguments. Metafont can be made to put this information in the gf file by loading the following definition after <code>cmbase</code> when creating <i>cm.base</i>:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 def ignore_math_fit(expr left_adjustment, right_adjustment) =
     special "adjustment";
@@ -32,8 +30,7 @@ enddef;
 </dd></dl>
 <p> For the EC font family, load the following definition after <code>exbase</code> (it is probably easiest to patch <i>exbase.mf</i> locally):</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 def ignore_math_fit(expr left_adjustment, right_adjustment) =
     ori_special "adjustment";

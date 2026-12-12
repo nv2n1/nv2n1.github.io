@@ -40,22 +40,21 @@ description: "konve – CCD image conversion"
 <dd> Prints short header informations of source files and does not generate output files.</dd>
 <dt><code>-details</code></dt>
 <dd> Prints full header informations of source files and does not generate output files.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Prints short help.</dd>
-<dt><code>&#8211;license</code></dt>
+<dt><code>--license</code></dt>
 <dd> Prints the license.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Prints the program name and its version.</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Quiet mode &#8212; inhibits the screen printouts.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Debug mode &#8212; extends the screen printouts. </dd>
 </dl>
 <h2>EXAMPLES</h2>
 <p> The following command converts files &#8216;crcas01.st7&#8217;, &#8216;crcas02.st7&#8217; and &#8216;crcas03.st7&#8217; and writes the output to files &#8216;kout0001.fts&#8217;, &#8216;kout0002.fts&#8217; and &#8216;kout0003.fts&#8217;.</p>
 <dl>
-<dt>
-</dt><dd> <code>konve crcas01.st7 crcas02.st7 crcas03.st7</code> </dd>
+<dd> <code>konve crcas01.st7 crcas02.st7 crcas03.st7</code> </dd>
 </dl>
 <h2>EXIT STATUS</h2>
 <p> konve returns a zero exist status if it succeeds to convert all specified file. Otherwise, it will stop immediately when the error occurs and returns nonzero code. </p>

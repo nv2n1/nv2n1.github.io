@@ -5,6 +5,7 @@ name: "lrzcat"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-lrzcat/"
+description: "lrzcat - Uncompress LRZ files to STDOUT"
 ---
 
 lrzcat - Uncompress LRZ files to STDOUT 

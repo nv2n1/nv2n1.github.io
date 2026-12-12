@@ -5,6 +5,7 @@ name: "perlos390"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlos390/"
+description: "perlos390 - building and installing Perl for OS/390 and z/OS"
 ---
 
 perlos390 - building and installing Perl for OS/390 and z/OS 
@@ -337,10 +338,6 @@ main()
 
 
 <dt><a HREF="#lbAP">AUTHORS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAQ">SEE ALSO</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAS">HISTORY</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAQ">SEE ALSO</a>
+</dt><dt><a HREF="#lbAS">HISTORY</a>
+</dt></dl>

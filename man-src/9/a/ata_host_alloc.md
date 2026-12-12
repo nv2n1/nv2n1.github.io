@@ -13,8 +13,7 @@ description: "ata_host_alloc – allocate and init basic ATA host resources"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>generic device this host is associated with</dd></dl>
+<dd>generic device this host is associated with</dd></dl>
 <p> <i>max_ports</i></p>
 <dl>
 <dd>maximum number of ATA ports associated with this host</dd></dl>

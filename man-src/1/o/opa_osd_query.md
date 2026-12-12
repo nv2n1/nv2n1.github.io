@@ -5,6 +5,7 @@ name: "opa_osd_query"
 section: "1"
 letter: "o"
 url: "/docs/linux/man/1-opa_osd_query/"
+description: "opa_osd_query Queries the opasadb for path records. This tool allows you to create an arbitrary path query and view the result."
 ---
 
 opa_osd_query 
@@ -32,12 +33,11 @@ opa_osd_query
  Numbers can be in decimal, hex, or octal.
 <dl>
 <dt>
-&nbsp;<wbr><i>options</i>&nbsp;<wbr>
+&nbsp;<i>options</i>&nbsp;
 </dt><dd> Options. Values include: 
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  -v/--verbose <i>arg</i> Sets debugging level. Range = 1 - 7. 
 </dd></dl>
 </dl>
@@ -45,72 +45,63 @@ opa_osd_query
 
 <dl>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  -s/--slid <i>arg</i> Specifies source LID.</dd></dl>
 </dl>
  
 
 <dl>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  -d/--dlid <i>arg</i> Specifies destination LID.</dd></dl>
 </dl>
  
 
 <dl>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  -S/--sgid <i>arg</i> Specifies source GID in GID format (0x00000000:0x00000000) or in Inet6 format (x:x:x:x:x:x:x:x).</dd></dl>
 </dl>
  
 
 <dl>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  -D/--dgid <i>arg</i> Specifies destination GID in GID format (0x00000000:0x00000000) or in Inet6 format (x:x:x:x:x:x:x:x).</dd></dl>
 </dl>
  
 
 <dl>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  -k/--pkey <i>arg</i> Specifies partition key.</dd></dl>
 </dl>
  
 
 <dl>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  -i/--sid <i>arg</i> Specifies service ID.</dd></dl>
 </dl>
  
 
 <dl>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  -h/--hfi <i>arg</i> Specifies the HFI to use. Default = first HFI. The HFI can be identified by name, for example, mthfi0 or by number, for example, 1.</dd></dl>
 </dl>
  
 
 <dl>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  -p/--port <i>arg</i> Specifies the port to use. Default = first port.</dd></dl>
 </dl>
  
 
 <dl>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  -H/--help Provides this help text.</dd></dl>
 </dl>
  

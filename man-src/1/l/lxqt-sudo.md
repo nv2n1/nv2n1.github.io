@@ -18,10 +18,10 @@ description: "lxqt-sudo, lxsu – execute a command as privileged user"
  When invoked it simply spawns child <i>sudo</i> or <i>su</i> process with requested <i>command</i> (and optional <i>arguments</i>). If <i>sudo</i>/<i>su</i> requests user&#8217;s password, the GUI password dialog is shown and (after submit) the password is provided to backend. </p>
 <h2>OPTIONS</h2>
 <p> <code>option</code> is one of: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>-h|&#8211;help&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Print help. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>-v|&#8211;version&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Print version information. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>-s|&#8211;su&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Use&nbsp;<wbr><i>su</i>&nbsp;<wbr>as backend&nbsp;<wbr>(default for&nbsp;<wbr><code>lxqt-sudo</code>&nbsp;<wbr>&amp;&nbsp;<wbr><code>lxsudo</code>&nbsp;<wbr>is&nbsp;<wbr><i>sudo</i>, for&nbsp;<wbr><code>lxsu</code>&nbsp;<wbr>is&nbsp;<wbr><i>su</i>). </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>-d|&#8211;sudo&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Use&nbsp;<wbr><i>sudo</i>&nbsp;<wbr>as backend&nbsp;<wbr>(default for&nbsp;<wbr><code>lxqt-sudo</code>&nbsp;<wbr>&amp;&nbsp;<wbr><code>lxsudo</code>&nbsp;<wbr>is&nbsp;<wbr><i>sudo</i>, for&nbsp;<wbr><code>lxsu</code>&nbsp;<wbr>is&nbsp;<wbr><i>su</i>).</p>
+<p>&nbsp;&nbsp;-h|&#8211;help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print help. </p>
+<p>&nbsp;&nbsp;-v|&#8211;version&nbsp;&nbsp;&nbsp;Print version information. </p>
+<p>&nbsp;&nbsp;-s|&#8211;su&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use&nbsp;<i>su</i>&nbsp;as backend&nbsp;(default for&nbsp;<code>lxqt-sudo</code>&nbsp;&amp;&nbsp;<code>lxsudo</code>&nbsp;is&nbsp;<i>sudo</i>, for&nbsp;<code>lxsu</code>&nbsp;is&nbsp;<i>su</i>). </p>
+<p>&nbsp;&nbsp;-d|&#8211;sudo&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Use&nbsp;<i>sudo</i>&nbsp;as backend&nbsp;(default for&nbsp;<code>lxqt-sudo</code>&nbsp;&amp;&nbsp;<code>lxsudo</code>&nbsp;is&nbsp;<i>sudo</i>, for&nbsp;<code>lxsu</code>&nbsp;is&nbsp;<i>su</i>).</p>
 <h2>REPORTING BUGS</h2>
 <p> Report bugs to <a rel="nofollow" href="https://github.com/lxde/lxqt/issues">https://github.com/lxde/lxqt/issues</a></p>
 <h2>SEE ALSO</h2>

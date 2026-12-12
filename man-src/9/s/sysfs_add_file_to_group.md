@@ -4,6 +4,7 @@ name: "sysfs_add_file_to_group"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sysfs_add_file_to_group/"
+description: "sysfs_add_file_to_group - add an attribute file to a pre-existing group."
 ---
 
 sysfs_add_file_to_group - add an attribute file to a pre-existing group.
@@ -15,7 +16,7 @@ sysfs_add_file_to_group - add an attribute file to a pre-existing group.
 <h2>Arguments</h2>
 
 <i>kobj</i>
-<dl><dd></dd><dd>object we're acting for.</dd></dl>
+<dl><dd>object we're acting for.</dd></dl>
  
 
  <i>attr</i>

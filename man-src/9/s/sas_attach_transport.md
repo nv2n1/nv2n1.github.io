@@ -13,8 +13,7 @@ description: "sas_attach_transport – instantiate SAS transport template"
 <h2>Arguments</h2>
 <p><i>ft</i></p>
 <dl>
-<dd>
-</dd><dd>SAS transport class function template</dd></dl>
+<dd>SAS transport class function template</dd></dl>
 <h2>Authors</h2>
 <p><code>James Bottomley</code> &lt;James.Bottomley [at] hansenpartnership.com&gt;</p>
 <dl>

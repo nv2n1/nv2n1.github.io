@@ -17,28 +17,24 @@ description: "libgetdns — an implementation of a modern asynchronous DNS API b
 <h2>DESCRIPTION</h2>
 <p> getdns is modern asynchronous DNS API intended to be useful to application developers and operating system distributors as a way of making all types of DNS information easily available in many types of programs. The major features of this new API are: </p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>Full support for event-driven programming<br/>
-&nbsp;<wbr>Supports DNSSEC in multiple ways<br/>
-&nbsp;<wbr>Mirroring of the resolution in getaddrinfo()<br/>
-&nbsp;<wbr>Easily supports all RRtypes, even those yet to be defined</dd></dl>
+<dd>
+&nbsp;Full support for event-driven programming<br/>
+&nbsp;Supports DNSSEC in multiple ways<br/>
+&nbsp;Mirroring of the resolution in getaddrinfo()<br/>
+&nbsp;Easily supports all RRtypes, even those yet to be defined</dd></dl>
 <p> Each of the entry points is offered with both asynchronous and synchronous signatures. The asynchronous functions rely on event handling and callback via libevent. Functions are thread safe. </p>
 <p> A context structure maintains DNS query and response data and is used to maintain state during calls to the public entry points. </p>
 <p> The project page for this implementation is at</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://getdnsapi.net">http://getdnsapi.net</a> </dd>
+<dd> <a rel="nofollow" href="http://getdnsapi.net">http://getdnsapi.net</a> </dd>
 </dl>
 <p> The specification is maintained at</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://getdnsapi.net/spec">http://getdnsapi.net/spec</a> </dd>
+<dd> <a rel="nofollow" href="http://getdnsapi.net/spec">http://getdnsapi.net/spec</a> </dd>
 </dl>
 <p> The git repository for this implementation is at</p>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://github.com/getdnsapi/getdns">http://github.com/getdnsapi/getdns</a> </dd>
+<dd> <a rel="nofollow" href="http://github.com/getdnsapi/getdns">http://github.com/getdnsapi/getdns</a> </dd>
 </dl>
 <h2>DATA STRUCTURES</h2>
 <p> The API uses a few data structures to pass data into and return data from the public entry points. </p>
@@ -56,12 +52,10 @@ description: "libgetdns — an implementation of a modern asynchronous DNS API b
 <p> The getdns specification emphasizes the asynchronous nature of the API and allows implementations to define their own approach. This page documents this implementation&#8217;s decisions and facilities provided to the developer. </p>
 <p> This implementation provides asynchronous support via the following mechanisms: </p>
 <dl>
-<dt>
-</dt><dd> File Descriptor Polling<br/>
+<dd> File Descriptor Polling<br/>
  Event Loop Integrations:</dd>
 <dl>
-<dt>
-</dt><dd> libevent<br/>
+<dd> libevent<br/>
  libuv<br/>
  libev</dd></dl>
 <p> Custom Event Loop Integrations</dl>
@@ -69,14 +63,11 @@ description: "libgetdns — an implementation of a modern asynchronous DNS API b
 <h3>Build-in Event loop</h3>
 <p> The library has an built in event loop that can be used if none of the extensions for external event loops are used. The library will execute requests and dispatch callbacks with a call to <i>getdns_context_run().</i> If an event loop extension is used, this will run the extension&#8217;s eventloop. </p>
 <dl>
-<dt>
-</dt><dd>void getdns_context_run(getdns_context *context) </dd>
+<dd>void getdns_context_run(getdns_context *context) </dd>
 <p> Run the context&#8217;s event loop until nothing more to do. </p>
-<dt>
-</dt><dd>uint32_t getdns_context_get_num_pending_requests(getdns_context* context, struct timeval* next_timeout) </dd>
+<dd>uint32_t getdns_context_get_num_pending_requests(getdns_context* context, struct timeval* next_timeout) </dd>
 <p> Get the number of outstanding asynchronous requests for a given context as well as the the amount of time until the next timeout. The next_timeout struct can be NULL. If supplied and the number of outstanding requests is &gt; 0, then the timeout represents the relative time until the next timeout. </p>
-<dt>
-</dt><dd>getdns_return_t getdns_context_process_async(getdns_context* context) </dd>
+<dd>getdns_return_t getdns_context_process_async(getdns_context* context) </dd>
 <p> Inform the context to process its outstanding requests. Users should call this when either a timeout has occurred or the file descriptor signals that it is ready. User callbacks are fired during this call. </p>
 </dl>
 <h3>Included Event Loop Integrations</h3>
@@ -85,37 +76,31 @@ description: "libgetdns — an implementation of a modern asynchronous DNS API b
 <p> The libevent extension allows a context to attach to a event_base. The event loop is then run like any other application using libevent via event_base_dispatch or event_base_loop and expect getdns callbacks to fire. </p>
 <p> Note that if both libevent1 and libevent2 reside on system, the extension uses libevent2. </p>
 <dl>
-<dt>
-</dt><dd> Extension library: libgetdns_ext_event.[shared_lib_ext]<br/>
+<dd> Extension library: libgetdns_ext_event.[shared_lib_ext]<br/>
  Extension header: getdns/getdns_ext_libevent.h</dd></dl>
 <p> <code>libuv</code> </p>
 <p> The libuv extension allows a context to attach to a uv_loop_s. The event loop can then be run like any other application using libuv via uv_run and expect getdns callbacks to fire. </p>
 <dl>
-<dt>
-</dt><dd> Extension library: libgetdns_ext_uv.[shared_lib_ext]<br/>
+<dd> Extension library: libgetdns_ext_uv.[shared_lib_ext]<br/>
  Extension header: getdns_ext_libuv.h</dd></dl>
 <p> <code>libev</code> </p>
 <p> The libev extension allows a context to attach to a ev_loop. The event loop can then be run like any other application using libev via ev_run and expect getdns callbacks to fire. </p>
 <dl>
-<dt>
-</dt><dd> Extension library: libgetdns_ext_ev.[shared_lib_ext]<br/>
+<dd> Extension library: libgetdns_ext_ev.[shared_lib_ext]<br/>
  Extension header: getdns_ext_libev.h</dd></dl>
 <h3>getdns_context event loop extension functions</h3>
 <p> The following are functions used by the extension entry point to attach to a particular context. </p>
 <p> The application sets an event loop extension on a context. The extension_data is optional data that is passed into the extension methods. If an event loop is already set on a context then it is cleaned up. All outstanding requests are also canceled. </p>
 <dl>
-<dt>
-</dt><dd> getdns_return_t getdns_extension_set_eventloop(struct getdns_context* context, getdns_eventloop_extension* extension, void* extension_data); </dd>
+<dd> getdns_return_t getdns_extension_set_eventloop(struct getdns_context* context, getdns_eventloop_extension* extension, void* extension_data); </dd>
 </dl>
 <p> The application gets the extension data associated with a context. </p>
 <dl>
-<dt>
-</dt><dd> void* getdns_context_get_extension_data(struct getdns_context* context); </dd>
+<dd> void* getdns_context_get_extension_data(struct getdns_context* context); </dd>
 </dl>
 <p> When no more work must be done the application detaches an event loop from a context </p>
 <dl>
-<dt>
-</dt><dd> getdns_return_t getdns_extension_detach_eventloop(struct getdns_context* context); </dd>
+<dd> getdns_return_t getdns_extension_detach_eventloop(struct getdns_context* context); </dd>
 </dl>
 <h2>SYNCHRONOUS USE</h2>
 <p> There are four synchronous functions parallel to the four getdns async functions, except that there is no callback parameter. When an application calls one of these synchronous functions, the API gathers all the required information and then returns the result. The value returned is exactly the same as the response returned in the callback if you had used the async version of the function. </p>
@@ -136,8 +121,7 @@ description: "libgetdns — an implementation of a modern asynchronous DNS API b
 <dt> &quot;add_warning_for_bad_dns&quot; </dt>
 <dd>Set to GETDNS_EXTENSION_TRUE to cause each reply in the <i>replies_tree</i> to contain an additional name whose data type is a list, <i>bad_dns</i> which contains zero or more ints that indicate the types of bad DNS found in the reply.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  GETDNS_BAD_DNS_CNAME_IN_TARGET: query type does not allow a CNAME pointed to a CNAME<br/>
  GETDNS_BAD_DNS_ALL_NUMERIC_LABEL: one or more labels is all numeric<br/>
  GETDNS_BAD_DNS_CNAME_RETURNED_FOR_OTHER_TYPE: query type for other than CNAME returned a CNAME</dd></dl>
@@ -152,81 +136,81 @@ description: "libgetdns — an implementation of a modern asynchronous DNS API b
 <p> To return the DNSSEC status for each DNS record in the replies_tree list, use the dnssec_return_status extension. The extension&#8217;s value (an int) is set to GETDNS_EXTENSION_TRUE to cause the returned status to have the name dnssec_status (an int) added to the other names in the record&#8217;s dict (&quot;header&quot;, &quot;question&quot;, and so on). The values for that name are GETDNS_DNSSEC_SECURE, GETDNS_DNSSEC_BOGUS, GETDNS_DNSSEC_INDETERMINATE, and GETDNS_DNSSEC_INSECURE. Thus, a reply might look like: </p>
 <p> { # This is the first reply<br/>
 &quot;dnssec_status&quot;: GETDNS_DNSSEC_INDETERMINATE,<br/>
-&quot;header&quot;:&nbsp;<wbr>{&nbsp;<wbr>&quot;id&quot;: 23456,&nbsp;<wbr>&quot;qr&quot;: 1,&nbsp;<wbr>&quot;opcode&quot;: 0, &#8230;&nbsp;<wbr>},<br/>
+&quot;header&quot;:&nbsp;{&nbsp;&quot;id&quot;: 23456,&nbsp;&quot;qr&quot;: 1,&nbsp;&quot;opcode&quot;: 0, &#8230;&nbsp;},<br/>
 . . . </p>
 <p> If instead of returning the status, you want to only see secure results, use the dnssec_return_only_secure extension. The extension&#8217;s value (an int) is set to GETDNS_EXTENSION_TRUE to cause only records that the API can validate as secure with DNSSEC to be returned in the replies_tree and replies_full lists. No additional names are added to the dict of the record; the change is that some records might not appear in the results. When this context option is set, if the API receives DNS replies but none are determined to be secure, the error code at the top level of the response object is GETDNS_RESPSTATUS_NO_SECURE_ANSWERS. </p>
 <p> Applications that want to do their own validation will want to have the DNSSEC-related records for a particular response. Use the dnssec_return_validation_chain extension. The extension&#8217;s value (an int) is set to GETDNS_EXTENSION_TRUE to cause a set of additional DNSSEC-related records needed for validation to be returned in the response object. This set comes as validation_chain (a list) at the top level of the response object. This list includes all resource record dicts for all the resource records (DS, DNSKEY and their RRSIGs) that are needed to perform the validation from the root up. Thus, a reply might look like: </p>
 <p> { # This is the response object<br/>
-&nbsp;<wbr>&quot;validation_chain&quot;:<br/>
-&nbsp;<wbr>[&nbsp;<wbr>{&nbsp;<wbr>&quot;name&quot;:&nbsp;<wbr>&lt;bindata for .&gt;,<br/>
-&nbsp;<wbr>&quot;type&quot;: GETDNS_RRTYPE_DNSKEY,<br/>
-&nbsp;<wbr>&quot;rdata&quot;:&nbsp;<wbr>{&nbsp;<wbr>&quot;flags&quot;: 256, . . .&nbsp;<wbr>},<br/>
-. . .&nbsp;<wbr><br/>
-&nbsp;<wbr>},<br/>
-&nbsp;<wbr>{&nbsp;<wbr>&quot;name&quot;:&nbsp;<wbr>&lt;bindata for .&gt;,<br/>
+&nbsp;&quot;validation_chain&quot;:<br/>
+&nbsp;[&nbsp;{&nbsp;&quot;name&quot;:&nbsp;&lt;bindata for .&gt;,<br/>
+&nbsp;&quot;type&quot;: GETDNS_RRTYPE_DNSKEY,<br/>
+&nbsp;&quot;rdata&quot;:&nbsp;{&nbsp;&quot;flags&quot;: 256, . . .&nbsp;},<br/>
+. . .&nbsp;<br/>
+&nbsp;},<br/>
+&nbsp;{&nbsp;&quot;name&quot;:&nbsp;&lt;bindata for .&gt;,<br/>
 &quot;type&quot;: GETDNS_RRTYPE_DNSKEY,<br/>
-&quot;rdata&quot;:&nbsp;<wbr>{&nbsp;<wbr>&quot;flags&quot;: 257, . . .&nbsp;<wbr>},<br/>
+&quot;rdata&quot;:&nbsp;{&nbsp;&quot;flags&quot;: 257, . . .&nbsp;},<br/>
 . . .<br/>
-&nbsp;<wbr>},<br/>
-&nbsp;<wbr>{&nbsp;<wbr>&quot;name&quot;:&nbsp;<wbr>&lt;bindata for .&gt;,<br/>
+&nbsp;},<br/>
+&nbsp;{&nbsp;&quot;name&quot;:&nbsp;&lt;bindata for .&gt;,<br/>
 &quot;type&quot;: GETDNS_RRTYPE_RRSIG,<br/>
-&quot;rdata&quot;:&nbsp;<wbr>{&nbsp;<wbr>&quot;signers_name&quot;:&nbsp;<wbr>&lt;bindata for .&gt;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;type_covered&quot;: GETDNS_RRTYPE_DNSKEY,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>. . .<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>},<br/>
-&nbsp;<wbr>},<br/>
-&nbsp;<wbr>{&nbsp;<wbr>&quot;name&quot;:&nbsp;<wbr>&lt;bindata for com.&gt;,<br/>
+&quot;rdata&quot;:&nbsp;{&nbsp;&quot;signers_name&quot;:&nbsp;&lt;bindata for .&gt;,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type_covered&quot;: GETDNS_RRTYPE_DNSKEY,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},<br/>
+&nbsp;},<br/>
+&nbsp;{&nbsp;&quot;name&quot;:&nbsp;&lt;bindata for com.&gt;,<br/>
 &quot;type&quot;: GETDNS_RRTYPE_DS,<br/>
 . . .<br/>
-&nbsp;<wbr>},<br/>
-&nbsp;<wbr>{&nbsp;<wbr>&quot;name&quot;:&nbsp;<wbr>&lt;bindata for com.&gt;,<br/>
+&nbsp;},<br/>
+&nbsp;{&nbsp;&quot;name&quot;:&nbsp;&lt;bindata for com.&gt;,<br/>
 &quot;type&quot;: GETDNS_RRTYPE_RRSIG<br/>
-&quot;rdata&quot;:&nbsp;<wbr>{&nbsp;<wbr>&quot;signers_name&quot;:&nbsp;<wbr>&lt;bindata for .&gt;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;type_covered&quot;: GETDNS_RRTYPE_DS,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>. . .<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>},<br/>
+&quot;rdata&quot;:&nbsp;{&nbsp;&quot;signers_name&quot;:&nbsp;&lt;bindata for .&gt;,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type_covered&quot;: GETDNS_RRTYPE_DS,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},<br/>
 . . .<br/>
-&nbsp;<wbr>},<br/>
-&nbsp;<wbr>{&nbsp;<wbr>&quot;name&quot;:&nbsp;<wbr>&lt;bindata for com.&gt;,<br/>
+&nbsp;},<br/>
+&nbsp;{&nbsp;&quot;name&quot;:&nbsp;&lt;bindata for com.&gt;,<br/>
 &quot;type&quot;: GETDNS_RRTYPE_DNSKEY<br/>
-&quot;rdata&quot;:&nbsp;<wbr>{&nbsp;<wbr>&quot;flags&quot;: 256, . . .&nbsp;<wbr>},<br/>
+&quot;rdata&quot;:&nbsp;{&nbsp;&quot;flags&quot;: 256, . . .&nbsp;},<br/>
 . . .<br/>
-&nbsp;<wbr>},<br/>
-&nbsp;<wbr>{&nbsp;<wbr>&quot;name&quot;:&nbsp;<wbr>&lt;bindata for com.&gt;,<br/>
+&nbsp;},<br/>
+&nbsp;{&nbsp;&quot;name&quot;:&nbsp;&lt;bindata for com.&gt;,<br/>
 &quot;type&quot;: GETDNS_RRTYPE_DNSKEY<br/>
-&quot;rdata&quot;:&nbsp;<wbr>{&nbsp;<wbr>&quot;flags&quot;: 257, . . .&nbsp;<wbr>},<br/>
+&quot;rdata&quot;:&nbsp;{&nbsp;&quot;flags&quot;: 257, . . .&nbsp;},<br/>
 . . .<br/>
-&nbsp;<wbr>},<br/>
-&nbsp;<wbr>{&nbsp;<wbr>&quot;name&quot;:&nbsp;<wbr>&lt;bindata for com.&gt;,<br/>
+&nbsp;},<br/>
+&nbsp;{&nbsp;&quot;name&quot;:&nbsp;&lt;bindata for com.&gt;,<br/>
 &quot;type&quot;: GETDNS_RRTYPE_RRSIG<br/>
-&quot;rdata&quot;:&nbsp;<wbr>{&nbsp;<wbr>&quot;signers_name&quot;:&nbsp;<wbr>&lt;bindata for com.&gt;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;type_covered&quot;: GETDNS_RRTYPE_DNSKEY,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>. . .<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>},<br/>
+&quot;rdata&quot;:&nbsp;{&nbsp;&quot;signers_name&quot;:&nbsp;&lt;bindata for com.&gt;,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type_covered&quot;: GETDNS_RRTYPE_DNSKEY,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},<br/>
 . . .<br/>
-&nbsp;<wbr>},<br/>
-&nbsp;<wbr>{&nbsp;<wbr>&quot;name&quot;:&nbsp;<wbr>&lt;bindata for example.com.&gt;,<br/>
+&nbsp;},<br/>
+&nbsp;{&nbsp;&quot;name&quot;:&nbsp;&lt;bindata for example.com.&gt;,<br/>
 &quot;type&quot;: GETDNS_RRTYPE_DS,<br/>
 . . .<br/>
-&nbsp;<wbr>},<br/>
-&nbsp;<wbr>{&nbsp;<wbr>&quot;name&quot;:&nbsp;<wbr>&lt;bindata for example.com.&gt;,<br/>
+&nbsp;},<br/>
+&nbsp;{&nbsp;&quot;name&quot;:&nbsp;&lt;bindata for example.com.&gt;,<br/>
 &quot;type&quot;: GETDNS_RRTYPE_RRSIG<br/>
-&quot;rdata&quot;:&nbsp;<wbr>{&nbsp;<wbr>&quot;signers_name&quot;:&nbsp;<wbr>&lt;bindata for com.&gt;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;type_covered&quot;: GETDNS_RRTYPE_DS,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>. . .<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>},<br/>
+&quot;rdata&quot;:&nbsp;{&nbsp;&quot;signers_name&quot;:&nbsp;&lt;bindata for com.&gt;,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type_covered&quot;: GETDNS_RRTYPE_DS,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},<br/>
 . . .<br/>
-&nbsp;<wbr>},<br/>
-&nbsp;<wbr>{&nbsp;<wbr>&quot;name&quot;:&nbsp;<wbr>&lt;bindata for example.com.&gt;,<br/>
+&nbsp;},<br/>
+&nbsp;{&nbsp;&quot;name&quot;:&nbsp;&lt;bindata for example.com.&gt;,<br/>
 &quot;type&quot;: GETDNS_RRTYPE_DNSKEY<br/>
-&quot;rdata&quot;:&nbsp;<wbr>{&nbsp;<wbr>&quot;flags&quot;: 257, &#8230;&nbsp;<wbr>},<br/>
+&quot;rdata&quot;:&nbsp;{&nbsp;&quot;flags&quot;: 257, &#8230;&nbsp;},<br/>
 . . .<br/>
-&nbsp;<wbr>},<br/>
-&nbsp;<wbr>. . .<br/>
-&nbsp;<wbr>&nbsp;<wbr>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;replies_tree&quot;:<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<br/>
-&nbsp;<wbr>&nbsp;<wbr>. . . </p>
+&nbsp;},<br/>
+&nbsp;. . .<br/>
+&nbsp;&nbsp;]<br/>
+&nbsp;&nbsp;&quot;replies_tree&quot;:<br/>
+&nbsp;&nbsp;[<br/>
+&nbsp;&nbsp;. . . </p>
 <p> If a request is using a context in which stub resolution is set, and that request also has any of the dnssec_return_status, dnssec_return_only_secure, or dnssec_return_validation_chain extensions specified, the API will not perform the request and will instead return an error of GETDNS_RETURN_DNSSEC_WITH_STUB_DISALLOWED. </p>
 <h2>OPT RESOURCE RECORDS</h2>
 <p> For lookups that need an OPT resource record in the Additional Data section, use the add_opt_parameters extension. The extension&#8217;s value (a dict) contains the parameters; these are described in more detail in RFC 2671. They are: </p>
@@ -257,12 +241,11 @@ description: "libgetdns — an implementation of a modern asynchronous DNS API b
 <p> The top level of replies_tree can optionally have the following names: canonical_name (a bindata), intermediate_aliases (a list), answer_ipv4_address (a bindata), answer_ipv6_address (a bindata), and answer_type (an int). </p>
 <p> The value of canonical_name is the name that the API used for its lookup. It is in FQDN presentation format. The values in the intermediate_aliases list are domain names from any CNAME or unsynthesized DNAME found when resolving the original query. The list might have zero entries if there were no CNAMEs in the path. These may be useful, for example, for name comparisons when following the rules in RFC 6125. The value of answer_ipv4_address and answer_ipv6_address are the addresses of the server from which the answer was received. The value of answer_type is the type of name service that generated the response. The values are: </p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>GETDNS_NAMETYPE_DNS<br/>
-&nbsp;<wbr>Normal DNS&nbsp;<wbr>(RFC 1035)<br/>
-&nbsp;<wbr>GETDNS_NAMETYPE_WINS<br/>
-&nbsp;<wbr>The WINS name service&nbsp;<wbr>(some reference needed)</dd></dl>
+<dd>
+&nbsp;GETDNS_NAMETYPE_DNS<br/>
+&nbsp;Normal DNS&nbsp;(RFC 1035)<br/>
+&nbsp;GETDNS_NAMETYPE_WINS<br/>
+&nbsp;The WINS name service&nbsp;(some reference needed)</dd></dl>
 <p> If the call was getdns_address or getdns_address_sync, the top level of replies_tree has an additional name, just_address_answers (a list). The value of just_address_answers is a list that contains all of the A and AAAA records from the answer sections of any of the replies, in the order they appear in the replies. Each item in the list is a dict with at least two names: address_type (whose value is a bindata; it is currently either &quot;IPv4&quot; or &quot;IPv6&quot;) and address_data (whose value is a bindata). Note that the dnssec_return_only_secure extension affects what will appear in the just_address_answers list. If the DNS returns other address types, those types will appear in this list as well. </p>
 <p> The API can make service discovery through SRV records easier. If the call was getdns_service or getdns_service_sync, the top level of replies_tree has an additional name, srv_addresses (a list). The list is ordered by priority and weight based on the weighting algorithm in RFC 2782, lowest priority value first. Each element of the list is dict has at least two names: port and domain_name. If the API was able to determine the address of the target domain name (such as from its cache or from the Additional section of responses), the dict for an element will also contain address_type (whose value is a bindata; it is currently either &quot;IPv4&quot; or &quot;IPv6&quot;) and address_data (whose value is a bindata). Note that the dnssec_return_only_secure extension affects what will appear in the srv_addresses list. </p>
 <h2>STRUCTURE OF DNS REPLIES_TREE</h2>
@@ -278,8 +261,7 @@ description: "libgetdns — an implementation of a modern asynchronous DNS API b
 <p> The getdns calling function calls the callback with the parameters defined as follows: </p>
 <p> typedef void (*getdns_callback_t)(</p>
 <dl>
-<dt>
-</dt><dd> getdns_context_t context,<br/>
+<dd> getdns_context_t context,<br/>
  uint16_t callback_type,<br/>
  getdns_dict *response,<br/>
  void *userarg,<br/>
@@ -290,8 +272,7 @@ description: "libgetdns — an implementation of a modern asynchronous DNS API b
 <dt> <i>callback_type</i></dt>
 <dd>Supplies the reason for the callback.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>GETDNS_CALLBACK_COMPLETE</code> The response has the requested data in it </p>
 <p> <code>GETDNS_CALLBACK_CANCEL</code> The calling program canceled the callback; response is NULL </p>
 <p> <code>GETDNS_CALLBACK_TIMEOUT</code> The requested action timed out; response is NULL </p>
@@ -305,8 +286,7 @@ description: "libgetdns — an implementation of a modern asynchronous DNS API b
 </dl>
 <p> To cancel an outstanding callback, use the following function. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  getdns_return_t<br/>
  <code>getdns_cancel_callback</code> (getdns_context_t context, getdns_transaction_t transaction_id)</dd></dl>
 <p> This causes the API to call the callback with a callback_type of GETDNS_CALLBACK_CANCEL if the callback for this transaction_id has not already been called. The callback code for cancellation should clean up any memory related to the identified call, such as to deallocate the memory for the userarg. getdns_cancel_callback() may return immediately, even before the callback finishes its work and returns. Calling getdns_cancel_callback() with a transaction_id of a callback that has already been called or an unknown transaction_id returns GETDNS_RETURN_UNKNOWN_TRANSACTION; otherwise, getdns_cancel_callback() returns GETDNS_RETURN_GOOD. </p>
@@ -322,8 +302,7 @@ description: "libgetdns — an implementation of a modern asynchronous DNS API b
 <h2>AUTHORS</h2>
 <p> The getdns API was documented by Paul Hoffman. This implementation of the getdns API was written by: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  Craig Despeaux, Verisign Inc.<br/>
  John Dickinson, Sinodun<br/>
  Sara Dickinson, Sinodun<br/>

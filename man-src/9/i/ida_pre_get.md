@@ -13,8 +13,7 @@ description: "ida_pre_get – reserve resources for ida allocation"
 <h2>Arguments</h2>
 <p><i>ida</i></p>
 <dl>
-<dd>
-</dd><dd>ida handle</dd></dl>
+<dd>ida handle</dd></dl>
 <p> <i>gfp_mask</i></p>
 <dl>
 <dd>memory allocation flag</dd></dl>

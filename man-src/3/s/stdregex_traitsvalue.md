@@ -4,6 +4,7 @@ name: "stdregex_traitsvalue"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdregex_traitsvalue/"
+description: "std::regex_traits<CharT>::value - std::regex_traits<CharT>::value"
 ---
 
 std::regex_traits&lt;CharT&gt;::value - std::regex_traits&lt;CharT&gt;::value
@@ -55,5 +56,5 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;\u98a8 matched 風 
-&nbsp;<wbr>&nbsp;\u九八ａ八 with custom traits matched 風
+&nbsp;&nbsp;\u98a8 matched 風 
+&nbsp;&nbsp;\u九八ａ八 with custom traits matched 風

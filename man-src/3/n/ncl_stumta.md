@@ -4,6 +4,7 @@ name: "ncl_stumta"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_stumta/"
+description: "STUMTA - Given the coordinates of a point on the streamline in data, user, and NDC space, and the interpolated, normalized components of the vector at the..."
 ---
 
 STUMTA - Given the coordinates of a point on the streamline in data, user, and NDC space, and the interpolated, normalized components of the vector at the point relative to data coordinate space, the user-modifiable routine STUMTA finds the directional angle of the streamline relative to NDC space at the point.

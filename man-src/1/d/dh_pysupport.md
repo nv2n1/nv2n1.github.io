@@ -20,13 +20,13 @@ description: "dh_pysupport – use the python-support framework to handle Python
 <dl>
 <dt><i>module dirs</i></dt>
 <dd> If your package installs private python modules in non-standard directories, you can make dh_pysupport check those directories by passing their names on the command line. By default, it will check /usr/lib/$PACKAGE, /usr/share/$PACKAGE, /usr/lib/games/$PACKAGE and /usr/share/games/$PACKAGE</dd>
-<dt><code>-n</code>, <code>&#8211;noscripts</code></dt>
+<dt><code>-n</code>, <code>--noscripts</code></dt>
 <dd> Do not modify postinst/postrm scripts.</dd>
 <dt><code>-d</code></dt>
 <dd> This option is deprecated.</dd>
 <dt><code>-V</code> <i>X.Y</i></dt>
 <dd> Force private modules to be bytecompiled with the specific <i>X.Y</i> python version, regardless of the default python version on the system.</dd>
-<dt><code>-X</code> <i>item</i>, <code>&#8211;exclude=</code><i>item</i></dt>
+<dt><code>-X</code> <i>item</i>, <code>--exclude=</code><i>item</i></dt>
 <dd> Exclude files that contain &#8220;item&#8221; anywhere in their filename from being taken into account to generate the python dependency. It also excludes them from byte-compilation. You may use this option multiple times to build up a list of things to exclude.</dd></dl>
 <h2>CONFORMS TO</h2>
 <p> Python policy as of 2006-08-10</p>

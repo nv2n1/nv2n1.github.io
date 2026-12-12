@@ -4,6 +4,7 @@ name: "seklibor"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-seklibor/"
+description: "QuantLib::SEKLibor - SEK LIBOR rate"
 ---
 
 QuantLib::SEKLibor - SEK LIBOR rate 

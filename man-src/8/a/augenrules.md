@@ -9,7 +9,7 @@ description: "augenrules – a script that merges component audit rule files"
 
 <p>augenrules &#8211; a script that merges component audit rule files</p>
 <h2>Synopsis</h2>
-<p><code>augenrules</code> [<i>&#8211;check</i>]&nbsp;<wbr>[<i>&#8211;load</i>]</p>
+<p><code>augenrules</code> [<i>&#8211;check</i>]&nbsp;[<i>&#8211;load</i>]</p>
 <h2>Description</h2>
 <p><code>augenrules</code> is a script that merges all component audit rules files, found in the audit rules directory, <i>/etc/audit/rules.d</i>, placing the merged file in <i>/etc/audit/audit.rules</i>. Component audit rule files, must end in <i>.rules</i> in order to be processed. All other files in <i>/etc/audit/rules.d</i> are ignored. </p>
 <p> The files are concatenated in order, based on their natural sort (see -v option of <a href="/docs/linux/man/1-ls/">ls</a>(1)) and stripped of empty and comment (#) lines. </p>
@@ -17,9 +17,9 @@ description: "augenrules – a script that merges component audit rule files"
 <p> The generated file is only copied to <i>/etc/audit/audit.rules</i>, if it differs.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;check</code></dt>
+<dt><code>--check</code></dt>
 <dd>test if rules have changed and need updating without overwriting audit.rules.</dd>
-<dt><code>&#8211;load</code></dt>
+<dt><code>--load</code></dt>
 <dd>load old or newly built rules into the kernel. </dd>
 </dl>
 <h2>Files</h2>

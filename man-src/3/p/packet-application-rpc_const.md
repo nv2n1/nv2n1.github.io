@@ -4,6 +4,7 @@ name: "packet-application-rpc_const"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-packet-application-rpc_const/"
+description: "packet.application.rpc_const - RPC constants module"
 ---
 
 packet.application.rpc_const - RPC constants module

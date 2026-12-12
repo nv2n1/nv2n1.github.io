@@ -29,27 +29,25 @@ description: "sane-teco3 – SANE backend for TECO / RELISYS scanners"
 <dd>scanimage &#8211;help -d teco3</dd></dl>
 <dl>
 <dt><code>Scan Mode</code></dt>
-<dd>
-</dd><dt><code>&#8211;mode Black &amp; White|Grayscale|Color</code></dt>
+<dt><code>--mode Black &amp; White|Grayscale|Color</code></dt>
 <dd>Selects the basic mode of operation of the scanner. The <i>Black &amp; White</i> mode is black and white only (1 bit). <i>Grayscale</i> will produce 256 levels of gray (8 bits). <i>Color</i> will produce a 24-bit color image. </dd>
-<dt><code>&#8211;resolution 1..1200</code></dt>
+<dt><code>--resolution 1..1200</code></dt>
 <dd>Selects the resolution for a scan. The scanner can do all resolutions between 1 and 1200, in increments of 1. </dd>
-<dt><code>&#8211;preview</code></dt>
+<dt><code>--preview</code></dt>
 <dd>Requests a preview scan. The resolution used for that scan is 22 dpi and the scan area is the maximum allowed. The scan mode is user selected. The default is &quot;no&quot;. </dd>
 <dt><code>Geometry options</code></dt>
-<dd>
-</dd><dt><code>-l -t -x -y</code></dt>
+<dt><code>-l -t -x -y</code></dt>
 <dd>Control the scan area: <code>-l</code> sets the top left x coordinate, <code>-t</code> the top left y coordinate, <code>-x</code> selects the width and <code>-y</code> the height of the scan area. All parameters are specified in millimeters by default. </dd>
 </dl>
 <h2>Options For Color Mode Only</h2>
 <dl>
-<dt><code>&#8211;custom-gamma</code></dt>
+<dt><code>--custom-gamma</code></dt>
 <dd>Allows the user to specify a gamma table (see the next 3 parameters). </dd>
-<dt><code>&#8211;red-gamma-table</code></dt>
+<dt><code>--red-gamma-table</code></dt>
 <dd>Can be used to download a user defined gamma table for the red channel. The table must be 1024 bytes long. </dd>
-<dt><code>&#8211;green-gamma-table</code></dt>
+<dt><code>--green-gamma-table</code></dt>
 <dd>Can be used to download a user defined gamma table for the green channel. The table must be 1024 bytes long. </dd>
-<dt><code>&#8211;blue-gamma-table</code></dt>
+<dt><code>--blue-gamma-table</code></dt>
 <dd>Can be used to download a user defined gamma table for the blue channel. The table must be 1024 bytes long. </dd>
 </dl>
 <h2>Configuration File</h2>

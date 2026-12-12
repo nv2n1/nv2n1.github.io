@@ -34,8 +34,7 @@ description: "editres – a dynamic resource editor for X Toolkit applications"
 <dd> Allows the user to click on any application that speaks the editres protocol and receive its widget tree.</dd>
 <dt>Refresh Current Widget Tree</dt>
 <dd> Editres only knows about the widgets that exist at the present time. Many applications create and destroy widgets on the fly. Selecting this menu item will cause editres to ask the application to resend its widget tree, thus updating its information to the new state of the application.</dd>
-<dt>
-</dt><dd> For example, xman only creates the widgets for its <i>topbox</i> when it starts up. None of the widgets for the manual page window are created until the user actually clicks on the <i>Manual Page</i> button. If you retrieved xman&#8217;s widget tree before the the manual page is active, you may wish to refresh the widget tree after the manual page has been displayed. This will allow you to also edit the manual page&#8217;s resources.</dd>
+<dd> For example, xman only creates the widgets for its <i>topbox</i> when it starts up. None of the widgets for the manual page window are created until the user actually clicks on the <i>Manual Page</i> button. If you retrieved xman&#8217;s widget tree before the the manual page is active, you may wish to refresh the widget tree after the manual page has been displayed. This will allow you to also edit the manual page&#8217;s resources.</dd>
 <dt>Dump Widget Tree to a File</dt>
 <dd> For documenting applications it is often useful to be able to dump the entire application widget tree to an ASCII file. This file can then be included in the manual page. When this menu item is selected a popup dialog is activated. Type the name of the file in this dialog, and either select <i>okay</i>, or type a carriage-return. Editres will now dump the widget tree to this file. To cancel the file dialog, select the <i>cancel</i> button.</dd>
 <dt>Show Resource Box</dt>
@@ -50,26 +49,19 @@ description: "editres – a dynamic resource editor for X Toolkit applications"
 <dt>Select Widget in Client</dt>
 <dd> This menu item allows you to select any widget in the application; editres will then highlight the corresponding element the widget tree display. Once this menu item is selected the pointer cursor will again turn to a crosshair, and you must click any pointer button in the widget you wish to have displayed. Since some widgets are fully obscured by their children, it is not possible to get to every widget this way, but this mechanism does give very useful feedback between the elements in the widget tree and those in the actual application.</dd>
 <dt>Select All</dt>
-<dd>
-</dd><dt>Unselect All</dt>
-<dd>
-</dd><dt>Invert All</dt>
+<dt>Unselect All</dt>
+<dt>Invert All</dt>
 <dd> These functions allow the user to select, unselect, or invert all widgets in the widget tree.</dd>
 <dt>Select Children</dt>
-<dd>
-</dd><dt>Select Parents</dt>
+<dt>Select Parents</dt>
 <dd> These functions select the immediate parent or children of each of the currently selected widgets.</dd>
 <dt>Select Descendants</dt>
-<dd>
-</dd><dt>Select Ancestors</dt>
+<dt>Select Ancestors</dt>
 <dd> These functions select all parents or children of each of the currently selected widgets. This is a recursive search.</dd>
 <dt>Show Widget Names</dt>
-<dd>
-</dd><dt>Show Class Names</dt>
-<dd>
-</dd><dt>Show Widget IDs</dt>
-<dd>
-</dd><dt>Show Widget Windows</dt>
+<dt>Show Class Names</dt>
+<dt>Show Widget IDs</dt>
+<dt>Show Widget Windows</dt>
 <dd> When the tree widget is initially displayed the labels of each widget in the tree correspond to the widget names. These functions will cause the label of <code>all</code> widgets in the tree to be changed to show the class name, IDs, or window associated with each widget in the application. The widget IDs, and windows are shown as hex numbers.</dd></dl>
 <p> In addition there are keyboard accelerators for each of the Tree operations. If the input focus is over an individual widget in the tree, then that operation will only effect that widget. If the input focus is in the Tree background it will have exactly the same effect as the corresponding menu item. </p>
 <p> The translation entries shown may be applied to any widget in the application. If that widget is a child of the Tree widget, then it will only affect that widget, otherwise it will have the same effect as the commands in the tree menu.</p>

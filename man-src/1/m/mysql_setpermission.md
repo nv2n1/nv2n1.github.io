@@ -17,39 +17,32 @@ description: "mysql_setpermission – interactively set permissions in grant tab
 <dd>is a Perl script that was originally written and contributed by Luuk de Boer. It interactively sets permissions in the MariaDB grant tables. <code>mysql_setpermission</code> is written in Perl and requires that the DBI and DBD::mysql Perl modules be installed. </dd>
 <p> Invoke <code>mysql_setpermission</code> like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>mysql_setpermission [</code><i>options</i><code>]</code>
 </pre>
 </dd></dl>
-<p> <i>options</i> should be either <code>&#8211;help</code> to display the help message, or options that indicate how to connect to the MariaDB server. The account used when you connect determines which permissions you have when attempting to modify existing permissions in the grant tables. </p>
+<p> <i>options</i> should be either <code>--help</code> to display the help message, or options that indicate how to connect to the MariaDB server. The account used when you connect determines which permissions you have when attempting to modify existing permissions in the grant tables. </p>
 <p> <code>mysql_setpermission</code> also reads options from the [client] and [perl] groups in the .my.cnf file in your home directory, if the file exists. </p>
 <p> <code>mysql_setpermission</code> supports the following options: </p>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;help</code> </dd>
+<dd> &bull; <code>--help</code> </dd>
 <p> Display a help message and exit.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;host=</code><i>host_name</i> </dd>
+<dd> &bull; <code>--host=</code><i>host_name</i> </dd>
 <p> Connect to the MariaDB server on the given host.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;password=</code><i>password</i> </dd>
+<dd> &bull; <code>--password=</code><i>password</i> </dd>
 <p> The password to use when connecting to the server. Note that the password value is not optional for this option, unlike for other MariaDB programs. </p>
 <p> Specifying a password on the command line should be considered insecure. You can use an option file to avoid giving the password on the command line.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;port=</code><i>port_num</i> </dd>
+<dd> &bull; <code>--port=</code><i>port_num</i> </dd>
 <p> The TCP/IP port number to use for the connection.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;socket=</code><i>path</i> </dd>
+<dd> &bull; <code>--socket=</code><i>path</i> </dd>
 <p> For connections to localhost, the Unix socket file to use.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;user=</code><i>user_name</i> </dd>
+<dd> &bull; <code>--user=</code><i>user_name</i> </dd>
 <p> The MariaDB user name to use when connecting to the server.</dl>
 <h2>COPYRIGHT</h2>
 <p> Copyright 2007-2008 MySQL AB, 2008-2010 Sun Microsystems, Inc., 2010-2015 MariaDB Foundation </p>

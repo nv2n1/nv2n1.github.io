@@ -10,12 +10,11 @@ description: "seq_lseek – ->llseek method for sequential files."
 <p>seq_lseek &#8211; -&gt;<code>llseek</code> method for sequential files.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>loff_t seq_lseek(struct file&nbsp;<wbr>*&nbsp;<wbr></code><i>file</i><code>, loff_t&nbsp;<wbr></code><i>offset</i><code>, int&nbsp;<wbr></code><i>whence</i><code>);</code></dt></dl>
+<dt> <code>loff_t seq_lseek(struct file&nbsp;*&nbsp;</code><i>file</i><code>, loff_t&nbsp;</code><i>offset</i><code>, int&nbsp;</code><i>whence</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>file</i></p>
 <dl>
-<dd>
-</dd><dd>the file in question</dd></dl>
+<dd>the file in question</dd></dl>
 <p> <i>offset</i></p>
 <dl>
 <dd>new position</dd></dl>

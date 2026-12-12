@@ -32,8 +32,7 @@ description: "URL String Parser –"
 <p> The Globus URL library supports a set of URL schemes (protocols). This enumeration can be used to quickly dispatch a parsed URL based on a constant value. </p>
 <p> <code>See Also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>globus_url_t::scheme_type</code></dd></dl>
+<dd> <code>globus_url_t::scheme_type</code></dd></dl>
 <p> <code>Enumerator</code></p>
 <dl>
 <dt><i>GLOBUS_URL_SCHEME_FTP </i></dt>
@@ -62,13 +61,11 @@ description: "URL String Parser –"
 <p> This function copies the contents of a url structure into another. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>dst</i> The URL structure to be populated with a copy of the contents of src.<br/>
+<dd> <i>dst</i> The URL structure to be populated with a copy of the contents of src.<br/>
  <i>src</i> The original URL.</dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>GLOBUS_SUCCESS</i> The URL was successfully copied.<br/>
+<dd> <i>GLOBUS_SUCCESS</i> The URL was successfully copied.<br/>
  <i>GLOBUS_URL_ERROR_NULL_URL</i> One of the URLs was GLOBUS_NULL.<br/>
  <i>GLOBUS_URL_ERROR_OUT_OF_MEMORY;</i> The library was unable to allocate memory to create the the <code>globus_url_t</code> contents.</dd></dl>
 <h3>int globus_url_destroy (<code>globus_url_t</code> *url)</h3>
@@ -76,36 +73,30 @@ description: "URL String Parser –"
 <p> This function frees all memory associated with a <code>globus_url_t</code> structure. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>url</i> The url structure to destroy</dd></dl>
+<dd> <i>url</i> The url structure to destroy</dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>GLOBUS_SUCCESS</i> The URL was successfully destroyed.</dd></dl>
+<dd> <i>GLOBUS_SUCCESS</i> The URL was successfully destroyed.</dd></dl>
 <h3>int globus_url_get_scheme (const char *url_string, <code>globus_url_scheme_t</code> *scheme_type)</h3>
 <p> Get the scheme of an URL. </p>
 <p> This function determines the scheme type of the url string, and populates the variable pointed to by second parameter with that value. This performs a less expensive parsing than <code>globus_url_parse()</code> and is suitable for applications which need only to choose a handler based on the URL scheme. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>url_string</i> The string containing the URL.<br/>
+<dd> <i>url_string</i> The string containing the URL.<br/>
  <i>scheme_type</i> A pointer to a globus_url_scheme_t which will be set to the scheme.</dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>GLOBUS_SUCCESS</i> The URL scheme was recogized, and scheme_type has been updated.<br/>
+<dd> <i>GLOBUS_SUCCESS</i> The URL scheme was recogized, and scheme_type has been updated.<br/>
  <i>GLOBUS_URL_ERROR_BAD_SCHEME</i> The URL scheme was not recogized.</dd></dl>
 <h3>int globus_url_parse (const char *url_string, <code>globus_url_t</code> *url)</h3>
 <p> Parse a string containing a URL into a <code>globus_url_t</code> </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>url_string</i> String to parse<br/>
+<dd> <i>url_string</i> String to parse<br/>
  <i>url</i> Pointer to <code>globus_url_t</code> to be filled with the fields of the url</dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>GLOBUS_SUCCESS</i> The string was successfully parsed.<br/>
+<dd> <i>GLOBUS_SUCCESS</i> The string was successfully parsed.<br/>
  <i>GLOBUS_URL_ERROR_NULL_STRING</i> The url_string was GLOBUS_NULL.<br/>
  <i>GLOBUS_URL_ERROR_NULL_URL</i> The URL pointer was GLOBUS_NULL.<br/>
  <i>GLOBUS_URL_ERROR_BAD_SCHEME</i> The URL scheme (protocol) contained invalid characters.<br/>
@@ -124,13 +115,11 @@ description: "URL String Parser –"
 <p> Parse a string containing a URL into a <code>globus_url_t</code> Looser restrictions on characters allowed in the path part of the URL. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>url_string</i> String to parse<br/>
+<dd> <i>url_string</i> String to parse<br/>
  <i>url</i> Pointer to <code>globus_url_t</code> to be filled with the fields of the url</dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>GLOBUS_SUCCESS</i> The string was successfully parsed.<br/>
+<dd> <i>GLOBUS_SUCCESS</i> The string was successfully parsed.<br/>
  <i>GLOBUS_URL_ERROR_NULL_STRING</i> The url_string was GLOBUS_NULL.<br/>
  <i>GLOBUS_URL_ERROR_NULL_URL</i> The URL pointer was GLOBUS_NULL.<br/>
  <i>GLOBUS_URL_ERROR_BAD_SCHEME</i> The URL scheme (protocol) contained invalid characters.<br/>
@@ -149,13 +138,11 @@ description: "URL String Parser –"
 <p> Parse a string containing a URL into a <code>globus_url_t</code> </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>url_string</i> String to parse<br/>
+<dd> <i>url_string</i> String to parse<br/>
  <i>url</i> Pointer to <code>globus_url_t</code> to be filled with the fields of the url</dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>GLOBUS_SUCCESS</i> The string was successfully parsed.<br/>
+<dd> <i>GLOBUS_SUCCESS</i> The string was successfully parsed.<br/>
  <i>GLOBUS_URL_ERROR_NULL_STRING</i> The url_string was GLOBUS_NULL.<br/>
  <i>GLOBUS_URL_ERROR_NULL_URL</i> The URL pointer was GLOBUS_NULL.<br/>
  <i>GLOBUS_URL_ERROR_BAD_SCHEME</i> The URL scheme (protocol) contained invalid characters.<br/>

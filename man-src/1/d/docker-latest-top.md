@@ -10,18 +10,17 @@ description: "docker-top – Display the running processes of a container"
 
 <p> docker-top &#8211; Display the running processes of a container </p>
 <h2>SYNOPSIS</h2>
-<p> <code>docker top</code> [<code>&#8211;help</code>] CONTAINER [ps OPTIONS] </p>
+<p> <code>docker top</code> [<code>--help</code>] CONTAINER [ps OPTIONS] </p>
 <h2>DESCRIPTION</h2>
 <p> Display the running process of the container. ps-OPTION can be any of the options you would pass to a Linux ps command. </p>
 <p> All displayed information is from host&#8217;s point of view. </p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Print usage statement </p>
+<p> <code>--help</code><br/>
+&nbsp;&nbsp;Print usage statement </p>
 <h2>EXAMPLES</h2>
 <p> Run <code>docker top</code> with the ps option of -x: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker top 8601afda2b -x
 PID      TTY       STAT       TIME         COMMAND

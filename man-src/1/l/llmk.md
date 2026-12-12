@@ -16,25 +16,25 @@ description: "llmk – Light LaTeX Make"
 <p> If one or more FILE(s) are specified, <code>llmk</code> reads the TOML fields or other supported magic comments in the files. Otherwise, it will read the special configuration file <i>llmk.toml</i> in the working directory. Then, <code>llmk</code> will execute the specified workflow to typeset the LaTeX documents.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c</code>, <code>&#8211;clean</code></dt>
+<dt><code>-c</code>, <code>--clean</code></dt>
 <dd> Remove the temporary files such as <code>*.aux</code> and <code>*.log</code>.</dd>
-<dt><code>-C</code>, <code>&#8211;clobber</code></dt>
+<dt><code>-C</code>, <code>--clobber</code></dt>
 <dd> Remove all generated files including final PDFs.</dd>
-<dt><code>-d</code>CAT, <code>&#8211;debug</code>=CAT</dt>
+<dt><code>-d</code>CAT, <code>--debug</code>=CAT</dt>
 <dd> Activate debug output restricted to CAT.</dd>
-<dt><code>-D</code>, <code>&#8211;debug</code></dt>
+<dt><code>-D</code>, <code>--debug</code></dt>
 <dd> Activate all debug output (equal to &quot;&#8211;debug=all&quot;).</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Print this help message.</dd>
-<dt><code>-n</code>, <code>&#8211;dry-run</code></dt>
+<dt><code>-n</code>, <code>--dry-run</code></dt>
 <dd> Show what would have been executed.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Suppress warnings and most error messages.</dd>
-<dt><code>-s</code>, <code>&#8211;silent</code></dt>
+<dt><code>-s</code>, <code>--silent</code></dt>
 <dd> Silence messages from called programs.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Print additional information (e.g., running commands).</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print the version number.</dd></dl>
 <h2>EXIT STATUS</h2>
 <dl>
@@ -58,8 +58,7 @@ description: "llmk – Light LaTeX Make"
 <h2>SEE ALSO</h2>
 <p> The full documentation is maintained as a PDF manual. The command</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 texdoc llmk
 </pre>

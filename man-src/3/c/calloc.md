@@ -20,10 +20,10 @@ void *reallocarray(void *ptr, size_t nmemb, size_t size);
 </code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>reallocarray</code>():<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Since glibc 2.29:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Glibc 2.28 and earlier:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_GNU_SOURCE</p>
+&nbsp;&nbsp;&nbsp;&nbsp;Since glibc 2.29:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Glibc 2.28 and earlier:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_GNU_SOURCE</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>malloc</code>() function allocates <i>size</i> bytes and returns a pointer to the allocated memory. <i>The memory is not initialized</i>. If <i>size</i> is 0, then <code>malloc</code>() returns either NULL, or a unique pointer value that can later be successfully passed to <code>free</code>(). </p>
 <p> The <code>free</code>() function frees the memory space pointed to by <i>ptr</i>, which must have been returned by a previous call to <code>malloc</code>(), <code>calloc</code>(), or <code>realloc</code>(). Otherwise, or if <i>free(ptr)</i> has already been called before, undefined behavior occurs. If <i>ptr</i> is NULL, no operation is performed. </p>
@@ -31,7 +31,7 @@ void *reallocarray(void *ptr, size_t nmemb, size_t size);
 <p> malloc(nmemb * size); </p>
 <p> The <code>realloc</code>() function changes the size of the memory block pointed to by <i>ptr</i> to <i>size</i> bytes. The contents will be unchanged in the range from the start of the region up to the minimum of the old and new sizes. If the new size is larger than the old size, the added memory will <i>not</i> be initialized. If <i>ptr</i> is NULL, then the call is equivalent to <i>malloc(size)</i>, for all values of <i>size</i>; if <i>size</i> is equal to zero, and <i>ptr</i> is not NULL, then the call is equivalent to <i>free(ptr)</i>. Unless <i>ptr</i> is NULL, it must have been returned by an earlier call to <code>malloc</code>(), <code>calloc</code>(), or <code>realloc</code>(). If the area pointed to was moved, a <i>free(ptr)</i> is done. </p>
 <p> The <code>reallocarray</code>() function changes the size of the memory block pointed to by <i>ptr</i> to be large enough for an array of <i>nmemb</i> elements, each of which is <i>size</i> bytes. It is equivalent to the call </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;realloc(ptr, nmemb&nbsp;*&nbsp;size); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;realloc(ptr, nmemb&nbsp;*&nbsp;size); </p>
 <p> However, unlike that <code>realloc</code>() call, <code>reallocarray</code>() fails safely in the case where the multiplication would overflow. If such an overflow occurs, <code>reallocarray</code>() returns NULL, sets <i>errno</i> to <code>ENOMEM</code>, and leaves the original block of memory unchanged.</p>
 <h2>RETURN VALUE</h2>
 <p> The <code>malloc</code>() and <code>calloc</code>() functions return a pointer to the allocated memory, which is suitably aligned for any built-in type. On error, these functions return NULL. NULL may also be returned by a successful call to <code>malloc</code>() with a <i>size</i> of zero, or by a successful call to <code>calloc</code>() with <i>nmemb</i> or <i>size</i> equal to zero. </p>

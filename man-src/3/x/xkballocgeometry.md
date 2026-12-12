@@ -11,12 +11,11 @@ description: "XkbAllocGeometry – Allocate an entire geometry"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Status XkbAllocGeometry</code> <code>(XkbDescPtr </code><i>xkb</i><code>,</code> <code>XkbGeometrySizesPtr </code><i>sizes</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; xkb</i></dt>
-<dd>
-</dd><dd>keyboard description for which geometry is to be allocated</dd>
+<dd>keyboard description for which geometry is to be allocated</dd>
 <dt><i>&#8211; sizes</i></dt>
 <dd>initial sizes for all geometry components</dd></dl>
 <h2>Description</h2>

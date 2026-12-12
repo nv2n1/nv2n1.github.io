@@ -53,8 +53,8 @@ description: "srp_daemon – Discovers SRP targets in an InfiniBand Fabric"
 <p> /etc/srp_daemon.conf &#8211; Default rules configuration file that indicates to which targets to connect. Can be overridden using the <code>-f</code> <i>rules-File</i> option. Each line in this file is a rule which can be either an allow connection or a disallow connection according to the first character in the line (a or d accordingly). The rest of the line is values for id_ext, ioc_guid, dgid, service_id. Please take a look at the example section for an example of the file. srp_daemon decide whether to allow or disallow each target according to first rule that match the target. If no rule matches the target, the target is allowed and will be connected. In an allow rule it is possible to set attributes for the connection to the target. Supported attributes are max_cmd_per_lun and max_sect. </p>
 <h2>EXAMPLES</h2>
 <p> srp_daemon -e -i mthca0 -p 1 -R 60 (Connects to the targets accessible through port 1 of mthca0. Performs a complete rescan every minute) </p>
-<p> srp_daemon -o -c -a<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> (Prints the connection commands for the targets in the fabric and exits &#8211; similar to ibsrpdm)</p>
-<p> srp_daemon -e -f rules.txt<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> (Connects to the targets allowed in the rules file rules.txt)</p>
+<p> srp_daemon -o -c -a<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> (Prints the connection commands for the targets in the fabric and exits &#8211; similar to ibsrpdm)</p>
+<p> srp_daemon -e -f rules.txt<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> (Connects to the targets allowed in the rules file rules.txt)</p>
 <pre><code>
 An example for a rules configuration file (such as /etc/srp_daemon.conf)
 ------------------------------------------------------------------------

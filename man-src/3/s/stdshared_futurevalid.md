@@ -4,6 +4,7 @@ name: "stdshared_futurevalid"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_futurevalid/"
+description: "std::shared_future<T>::valid - std::shared_future<T>::valid"
 ---
 
 std::shared_future&lt;T&gt;::valid - std::shared_future&lt;T&gt;::valid
@@ -30,5 +31,5 @@ true if *this refers to a shared state, otherwise false.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;waits for the result to become available 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;waits for the result to become available 
 wait <i>(public member function)</i> 

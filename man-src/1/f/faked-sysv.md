@@ -10,26 +10,26 @@ description: "faked – daemon that remembers fake ownership/permissions of file
 
 <p> faked &#8211; daemon that remembers fake ownership/permissions of files manipulated by fakeroot processes. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>faked</code> <code>[&#8211;debug] [&#8211;foreground] [&#8211;cleanup] [&#8211;key</code> <i>msg-key</i><code>]</code> <code>[&#8211;load] [&#8211;save-file</code> <i>save-file</i><code>]</code> <code>[&#8211;port</code> <i>TCP-port</i><code>]</code></p>
+<p> <code>faked</code> <code>[--debug] [--foreground] [--cleanup] [--key</code> <i>msg-key</i><code>]</code> <code>[--load] [--save-file</code> <i>save-file</i><code>]</code> <code>[--port</code> <i>TCP-port</i><code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> If a fakeroot process wants to change the ownership of a file, then <code>faked</code> is the process that remembers that new owner. If later the same fakeroot process does a stat() for that filename, then the libfakeroot wrapped stat() call will first ask faked for the fake ownership etc of that file, and then report it. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Print debugging information on stderr.</dd>
-<dt><code>&#8211;foreground</code></dt>
+<dt><code>--foreground</code></dt>
 <dd> Don&#8217;t fork into the background.</dd>
-<dt><code>&#8211;cleanup &nbsp;number</code></dt>
+<dt><code>--cleanup &nbsp;number</code></dt>
 <dd> Cleanup the semaphores.</dd>
-<dt><code>&#8211;key &nbsp;key-number</code></dt>
+<dt><code>--key &nbsp;key-number</code></dt>
 <dd> Don&#8217;t allocate a new communication channel, but use channel specified by key. (If the specified channel doesn&#8217;t exist, it&#8217;s created).</dd>
-<dt><code>&#8211;save-file &nbsp;save-file</code></dt>
+<dt><code>--save-file &nbsp;save-file</code></dt>
 <dd> Save the environment to save-file on exit.</dd>
-<dt><code>&#8211;load</code></dt>
+<dt><code>--load</code></dt>
 <dd> Load a previously saved environment from the standard input.</dd>
-<dt><code>&#8211;unknown-is-real</code></dt>
+<dt><code>--unknown-is-real</code></dt>
 <dd> Use real ownership of previously-unknown files instead of setting them to root:root.</dd>
-<dt><code>&#8211;port &nbsp;tcp-port</code></dt>
+<dt><code>--port &nbsp;tcp-port</code></dt>
 <dd> Use TCP port tcp-port. </dd>
 </dl>
 <h2>BUGS</h2>
@@ -43,7 +43,7 @@ description: "faked – daemon that remembers fake ownership/permissions of file
 <dt>Clint Adams</dt>
 <dd> &lt;<i>clint [at] debian.org</i>&gt;</dd>
 <dt>Timo Savola</dt>
-<dd></dd></dl>
+</dl>
 <h2>MANUAL PAGE</h2>
 <p> mostly by J.H.M. Dassen &lt;jdassen [at] debian.org&gt; mods/additions by joost and Clint.</p>
 <h2>SEE ALSO</h2>

@@ -10,18 +10,18 @@ description: "ipsec_rsasigkey – generate RSA signature key"
 <p>ipsec_rsasigkey &#8211; generate RSA signature key</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ipsec</code> <i>rsasigkey</i> [&#8211;verbose] [&#8211;seeddev&nbsp;<wbr><i>device</i>] [&#8211;seed&nbsp;<wbr><i>numbits</i>] [&#8211;nssdir&nbsp;<wbr><i>nssdir</i>] [&#8211;password&nbsp;<wbr><i>nsspassword</i>] [&#8211;hostname&nbsp;<wbr><i>hostname</i>] [nbits]</dt></dl>
+<dt> <code>ipsec</code> <i>rsasigkey</i> [&#8211;verbose] [&#8211;seeddev&nbsp;<i>device</i>] [&#8211;seed&nbsp;<i>numbits</i>] [&#8211;nssdir&nbsp;<i>nssdir</i>] [&#8211;password&nbsp;<i>nsspassword</i>] [&#8211;hostname&nbsp;<i>hostname</i>] [nbits]</dt></dl>
 <h2>Description</h2>
 <p><i>rsasigkey</i></p>
 <dd>generates an RSA public/private key pair, suitable for digital signatures, of (exactly) <i>nbits</i> bits (that is, two primes each of exactly <i>nbits</i>/2 bits, and related numbers) and emits it on standard output as ASCII (mostly hex) data. <i>nbits</i> must be a multiple of 16. </dd>
 <p> The public exponent is forced to the value <code>3</code>, which has important speed advantages for signature checking. Beware that the resulting keys have known weaknesses as encryption keys <code>and should not be used for that purpose</code>. </p>
-<p> The <code>&#8211;verbose</code> option makes <i>rsasigkey</i> give a running commentary on standard error. By default, it works in silence until it is ready to generate output. </p>
-<p> The <code>&#8211;seeddev</code> option specifies a source for random bits used to seed the crypto library&#8217;s RNG. The default is /dev/random (see <code><a href="/docs/linux/man/4-random/">random</a></code>(4)). FreeS/WAN and Openswan without NSS support used this option to specify the random source used to directly create keys. Libreswan only uses it to seed the NSS crypto libraries RNG. Under Linux with hardware random support, special devices might show up as /dev/*rng* devices. However, these should never be accessed directly using this option, as hardware failures could lead to extremely non-random values (streams of zeroes have been observed in the wild) </p>
-<p> The <code>&#8211;seedbits</code> option specifies how many seed bits are pulled from the random device to seed the NSS PRNG. The default of 480bit comes from FIPS requirements. Seed bits are rounded up to a multiple of 8. </p>
+<p> The <code>--verbose</code> option makes <i>rsasigkey</i> give a running commentary on standard error. By default, it works in silence until it is ready to generate output. </p>
+<p> The <code>--seeddev</code> option specifies a source for random bits used to seed the crypto library&#8217;s RNG. The default is /dev/random (see <code><a href="/docs/linux/man/4-random/">random</a></code>(4)). FreeS/WAN and Openswan without NSS support used this option to specify the random source used to directly create keys. Libreswan only uses it to seed the NSS crypto libraries RNG. Under Linux with hardware random support, special devices might show up as /dev/*rng* devices. However, these should never be accessed directly using this option, as hardware failures could lead to extremely non-random values (streams of zeroes have been observed in the wild) </p>
+<p> The <code>--seedbits</code> option specifies how many seed bits are pulled from the random device to seed the NSS PRNG. The default of 480bit comes from FIPS requirements. Seed bits are rounded up to a multiple of 8. </p>
 <p> The use of a different random device or a reduction of seedbits from the default value is prevented when the system is running in FIPS mode. </p>
-<p> The <code>&#8211;nssdir</code> option specifies the directory to use for the nss database. This is the directory where the NSS certificate, key and security modules databases reside. The default value is /etc/ipsec.d. </p>
-<p> The <code>&#8211;password</code> option specifies the nss cryptographic module authentication password if the NSS module has been configured to require it. A password is required by hardware tokens and also by the internal software token module when configured to run in FIPS mode. If the argument is <i>/etc/ipsec.d</i>/nsspassword, the password comes from that file; otherwise argument is the password. </p>
-<p> The <code>&#8211;hostname</code> option specifies what host name to use in the first line of the output (see below); the default is what <code><a href="/docs/linux/man/2-gethostname/">gethostname</a></code>(2) returns. </p>
+<p> The <code>--nssdir</code> option specifies the directory to use for the nss database. This is the directory where the NSS certificate, key and security modules databases reside. The default value is /etc/ipsec.d. </p>
+<p> The <code>--password</code> option specifies the nss cryptographic module authentication password if the NSS module has been configured to require it. A password is required by hardware tokens and also by the internal software token module when configured to run in FIPS mode. If the argument is <i>/etc/ipsec.d</i>/nsspassword, the password comes from that file; otherwise argument is the password. </p>
+<p> The <code>--hostname</code> option specifies what host name to use in the first line of the output (see below); the default is what <code><a href="/docs/linux/man/2-gethostname/">gethostname</a></code>(2) returns. </p>
 <p> The output format looks like this (with long numbers trimmed down for clarity): </p>
 <dl>
 <dd>
@@ -39,7 +39,7 @@ description: "ipsec_rsasigkey – generate RSA signature key"
 <p> No attempt is made to break long lines. </p>
 <p> The US patent on the RSA algorithm expired 20 Sept 2000.</p>
 <h2>Examples</h2>
-<p><code>ipsec rsasigkey &#8211;verbose 4096 &gt;mykey.txt</code></p>
+<p><code>ipsec rsasigkey --verbose 4096 &gt;mykey.txt</code></p>
 <dl>
 <dd>generates a 4096-bit signature key and puts it in the file mykey.txt, with running commentary on standard error. The file contents can be inserted verbatim into a suitable entry in the ipsec.secrets file (see <code>ipsec_secrets</code>(5)), and the public key can then be extracted and edited into the ipsec.conf (see <code><a href="/docs/linux/man/8-ipsec_showhostkey/">ipsec_showhostkey</a></code>(8)).</dd></dl>
 <h2>Files</h2>

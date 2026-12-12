@@ -34,7 +34,7 @@ description: "Globus Callout API –"
 <pre>
       abstract type           library         symbol
 </pre>
-<p>&nbsp;<wbr>where&nbsp;<wbr><i>abstract type</i>&nbsp;<wbr>denotes the type of callout, e.g. globus_gram_jobmanager_authz,&nbsp;<wbr><i>library</i>&nbsp;<wbr>denotes the library the callout can be found in and&nbsp;<wbr><i>symbol</i>&nbsp;<wbr>denotes the function name of the callout. </p>
+<p>&nbsp;where&nbsp;<i>abstract type</i>&nbsp;denotes the type of callout, e.g. globus_gram_jobmanager_authz,&nbsp;<i>library</i>&nbsp;denotes the library the callout can be found in and&nbsp;<i>symbol</i>&nbsp;denotes the function name of the callout. </p>
 <dl>
 <dt>&bull;</dt>
 <dd> It provides a API function for registering callouts</dd>

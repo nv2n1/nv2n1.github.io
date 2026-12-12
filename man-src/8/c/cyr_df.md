@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-cyr_df/"
 description: "cyr_df – report Cyrus spool partition disk space usage"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>cyr_df &#8211; report Cyrus spool partition disk space usage</p>
 <h2>Synopsis</h2>

@@ -25,13 +25,13 @@ description: "rapt-file – APT package searching utility — search remotely"
 <dd> Alias for <code>list</code>.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code> -a, &#8211;architecture architecture </code></dt>
+<dt><code> -a, --architecture architecture </code></dt>
 <dd> Sets architecture to architecture. This option is useful if you search a package for a different architecture from the one installed on your system. It determines how the $ARCH variable in sources.list is expanded (but it does not influence the search in any other way).</dd>
-<dt><code> -l, &#8211;package-only </code></dt>
+<dt><code> -l, --package-only </code></dt>
 <dd> Only display package name; do not display file names.</dd>
-<dt><code> -v, &#8211;verbose </code></dt>
+<dt><code> -v, --verbose </code></dt>
 <dd> Run <code>rapt-file</code> in verbose mode.</dd>
-<dt><code> -h, &#8211;help </code></dt>
+<dt><code> -h, --help </code></dt>
 <dd> Display a short help screen.</dd></dl>
 <h2>FILES</h2>
 <dl>

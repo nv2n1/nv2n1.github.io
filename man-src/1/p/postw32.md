@@ -19,20 +19,19 @@ description: "postw32 – Free Pascal Windows 32-bit executable post processor."
 <p> takes the following options at this time:</p>
 <dl>
 <dt><code>-i file</code></dt>
-<dd> specifies the input file to process. This option is a short notation for the <code>&#8211;input</code> option.</dd>
+<dd> specifies the input file to process. This option is a short notation for the <code>--input</code> option.</dd>
 <dt><code>-h </code></dt>
-<dd> Displays a short help message. This option is a short notation for the <code>&#8211;help</code> option.</dd>
+<dd> Displays a short help message. This option is a short notation for the <code>--help</code> option.</dd>
 <dt><code>-m subsystem</code></dt>
-<dd> Set the subsystem (the application type) to either or Note that a gui application which writes to the command-line will cause an error. This option is a short notation for the <code>&#8211;subsystem</code> option.</dd>
+<dd> Set the subsystem (the application type) to either or Note that a gui application which writes to the command-line will cause an error. This option is a short notation for the <code>--subsystem</code> option.</dd>
 <dt><code>-s size</code></dt>
-<dd> Set the stack size to <i>size</i> bytes. This option is a short notation for the <code>&#8211;stack </code> option.</dd>
+<dd> Set the stack size to <i>size</i> bytes. This option is a short notation for the <code>--stack </code> option.</dd>
 <dt><code>-v</code></dt>
-<dd> Be verbose about the operations that are performed. This option is a short notation for the <code>&#8211;verbose</code> option.</dd>
+<dd> Be verbose about the operations that are performed. This option is a short notation for the <code>--verbose</code> option.</dd>
 <dt><code>-V M.N</code></dt>
-<dd> Set the version of the file to <i>M.N</i> , where <i>M</i> and <i>N</i> are 16 bit unsigned values. This option is a short notation for the <code>&#8211;version</code> option. </dd>
+<dd> Set the version of the file to <i>M.N</i> , where <i>M</i> and <i>N</i> are 16 bit unsigned values. This option is a short notation for the <code>--version</code> option. </dd>
 </dl>
 <h2>SEE ALSO</h2>
 <dl>
-<dt>
-</dt><dd> <code><a href="/docs/linux/man/1-fpc/">fpc</a></code>(1) <code><a href="/docs/linux/man/1-ppc386/">ppc386</a></code>(1) </dd>
+<dd> <code><a href="/docs/linux/man/1-fpc/">fpc</a></code>(1) <code><a href="/docs/linux/man/1-ppc386/">ppc386</a></code>(1) </dd>
 </dl>

@@ -4,6 +4,7 @@ name: "stdconditional"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdconditional/"
+description: "std::conditional - std::conditional"
 ---
 
 std::conditional - std::conditional
@@ -28,12 +29,12 @@ using conditional_t = typename conditional&lt;B,T,F&gt;::type;
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;bool B, class T, class F&gt; 
-&nbsp;<wbr>&nbsp;struct conditional { typedef T type; }; 
+&nbsp;&nbsp;template&lt;bool B, class T, class F&gt; 
+&nbsp;&nbsp;struct conditional { typedef T type; }; 
 
  
-&nbsp;<wbr>&nbsp;template&lt;class T, class F&gt; 
-&nbsp;<wbr>&nbsp;struct conditional&lt;false, T, F&gt; { typedef F type; };
+&nbsp;&nbsp;template&lt;class T, class F&gt; 
+&nbsp;&nbsp;struct conditional&lt;false, T, F&gt; { typedef F type; };
 
 <h2>Example</h2>
 
@@ -53,12 +54,12 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;int 
-&nbsp;<wbr>&nbsp;double 
-&nbsp;<wbr>&nbsp;double
+&nbsp;&nbsp;int 
+&nbsp;&nbsp;double 
+&nbsp;&nbsp;double
 
 <h2>See also</h2>
 
 enable_if hides a function overload or template specialization based on compile-time boolean 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

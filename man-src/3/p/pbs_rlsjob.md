@@ -11,15 +11,14 @@ description: "pbs_rlsjob – release a hold on a pbs batch job"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<pre>int pbs_rlsjob(int connect, char&nbsp;<wbr>*job_id, char&nbsp;<wbr>*hold_type, char&nbsp;<wbr>*extend)</pre>
+<pre>int pbs_rlsjob(int connect, char&nbsp;*job_id, char&nbsp;*hold_type, char&nbsp;*extend)</pre>
 <h2>Description</h2>
 <p>Issue a batch request to release a hold from a job. </p>
 <p> A <i>Release Job</i> batch request is generated and sent to the server over the connection specified by <i> which is the return value of </i><code>pbs_connect</code>(). </p>
 <p> The argument, <i> identifies the job from which the hold is to be released, it is specified in the form: </i><code> </p>
 <p> The parameter, </code><i> contains the type of hold to be released. The possible values are defined in pbs_ifl.h as:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>#define USER_HOLD u</dt>
 <dd>Available to the owner of the job, the batch operator, and the batch administrator.</dd>
 <dt>#define OTHER_HOLD o</dt>

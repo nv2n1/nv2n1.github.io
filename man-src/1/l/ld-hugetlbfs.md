@@ -13,17 +13,17 @@ description: "ld.hugetlbfs – link a program for huge pages"
 <h2>Description</h2>
 <p><code>ld.hugetlbfs</code> replaces the normal <code>ld</code> command for linking programs to use hugepages. Under gcc, you should use the option <code>-B /usr/share/libhugetlbfs</code> which tells gcc to look in a non-standard location for the linker. This could be set in the <code>CFLAGS</code> environment variable. </p>
 <dl>
-<dt><code>-Wl,&#8211;hugetlbfs-align</code></dt>
+<dt><code>-Wl,--hugetlbfs-align</code></dt>
 <dd>This method of linking an application permits greater flexibility at runtime. Using HUGETLB_ELFMAP, it is possible to control which program segments are placed in hugepages. The following four settings will cause the indicated segments to be placed in hugepages: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>HUGETLB_ELFMAP=R&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Read-only segments&nbsp;<wbr>(text)<br/>
-&nbsp;<wbr>&nbsp;<wbr>HUGETLB_ELFMAP=W&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Writable segments&nbsp;<wbr>(data/BSS)<br/>
-&nbsp;<wbr>&nbsp;<wbr>HUGETLB_ELFMAP=RW&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>All segments&nbsp;<wbr>(text/data/BSS)<br/>
-&nbsp;<wbr>&nbsp;<wbr>HUGETLB_ELFMAP=no&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>No segments </p>
+<p>&nbsp;&nbsp;HUGETLB_ELFMAP=R&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Read-only segments&nbsp;(text)<br/>
+&nbsp;&nbsp;HUGETLB_ELFMAP=W&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Writable segments&nbsp;(data/BSS)<br/>
+&nbsp;&nbsp;HUGETLB_ELFMAP=RW&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;All segments&nbsp;(text/data/BSS)<br/>
+&nbsp;&nbsp;HUGETLB_ELFMAP=no&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;No segments </p>
 <p> It is possible to select specific huge page sizes for read-only and writable segments by using the following advanced syntax: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>HUGETLB_ELFMAP=[R[=&lt;pagesize&gt;]:[W[=&lt;pagesize&gt;]] </p>
-<p> <code>-Wl,&#8211;hugetlbfs-link=B</code> </p>
+<p>&nbsp;&nbsp;HUGETLB_ELFMAP=[R[=&lt;pagesize&gt;]:[W[=&lt;pagesize&gt;]] </p>
+<p> <code>-Wl,--hugetlbfs-link=B</code> </p>
 <p> Under binutils 2.16 or older, this option will link the application to store BSS data (only) into hugepages. </p>
-<p> <code>-Wl,&#8211;hugetlbfs-link=BDT</code> </p>
+<p> <code>-Wl,--hugetlbfs-link=BDT</code> </p>
 <p> Under binutils 2.16 or older, this option will link the application to store text, initialized data and BSS data into hugepages. </p>
 </dl>
 <h2>Files</h2>

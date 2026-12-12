@@ -18,13 +18,12 @@ description: "DPMSGetTimeouts – retrieves the timeout values used by the X ser
 </dd><dd>CARD16 *<i>suspend</i>,
 </dd><dd>CARD16 *<i>off</i>
 );
-<br>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dd></dl></pre>
+<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dd></dl></pre>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>display</i></dt>
-<dd>
-</dd><dd>Specifies the connection to the X server</dd>
+<dd>Specifies the connection to the X server</dd>
 <dt><i>standby</i></dt>
 <dd>Specifies the current standby timeout in seconds</dd>
 <dt><i>suspend</i></dt>

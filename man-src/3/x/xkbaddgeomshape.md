@@ -11,12 +11,11 @@ description: "XkbAddGeomShape – Add a shape to a keyboard geometry"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>XkbShapePtr XkbAddGeomShape</code> <code>(XkbGeometryPtr </code><i>geom</i><code>,</code> <code>Atom </code><i>name</i><code>,</code> <code>int </code><i>sz_outlines</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; geom</i></dt>
-<dd>
-</dd><dd>geometry to be updated</dd>
+<dd>geometry to be updated</dd>
 <dt><i>&#8211; name</i></dt>
 <dd>name of the new shape</dd>
 <dt><i>&#8211; sz_outlines</i></dt>

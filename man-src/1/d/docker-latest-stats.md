@@ -10,21 +10,20 @@ description: "docker-stats – Display a live stream of one or more containers' 
 
 <p> docker-stats &#8211; Display a live stream of one or more containers&#8217; resource usage statistics </p>
 <h2>SYNOPSIS</h2>
-<p> <code>docker stats</code> [<code>-a</code>|<code>&#8211;all</code>] [<code>&#8211;help</code>] [<code>&#8211;no-stream</code>] [CONTAINER&#8230;] </p>
+<p> <code>docker stats</code> [<code>-a</code>|<code>--all</code>] [<code>--help</code>] [<code>--no-stream</code>] [CONTAINER&#8230;] </p>
 <h2>DESCRIPTION</h2>
 <p> Display a live stream of one or more containers&#8217; resource usage statistics </p>
 <h2>OPTIONS</h2>
-<p> <code>-a</code>, <code>&#8211;all</code>=<i>true</i>|<i>false</i><br/>
-Show all containers. Only running containers are shown by default. The default is&nbsp;<wbr><i>false</i>. </p>
-<p> <code>&#8211;help</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Print usage statement </p>
-<p> <code>&#8211;no-stream</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>Disable streaming stats and only pull the first result, default setting is false. </p>
+<p> <code>-a</code>, <code>--all</code>=<i>true</i>|<i>false</i><br/>
+Show all containers. Only running containers are shown by default. The default is&nbsp;<i>false</i>. </p>
+<p> <code>--help</code><br/>
+&nbsp;&nbsp;Print usage statement </p>
+<p> <code>--no-stream</code>=<i>true</i>|<i>false</i><br/>
+&nbsp;&nbsp;Disable streaming stats and only pull the first result, default setting is false. </p>
 <h2>EXAMPLES</h2>
 <p> Running docker stats on all running containers </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker stats
 CONTAINER           CPU %               MEM USAGE / LIMIT     MEM %               NET I/O             BLOCK I/O
@@ -35,8 +34,7 @@ d1ea048f04e4        0.03%               4.583 MiB / 64 MiB      6.30%           
 </dd></dl>
 <p> Running docker stats on multiple containers by name and id. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker stats fervent_panini 5acfcb1b4fd1
 CONTAINER           CPU %               MEM USAGE/LIMIT     MEM %               NET I/O

@@ -16,7 +16,7 @@ description: "complex – Grid Engine complexes configuration file format"
 <p>Before a user can request a resource attribute it has to be attached to the global, host, or cqueue object. The resource attribute exists only for the objects, it got attached to ( if it is attached to the global object(qconf -me global), it exits system wide, host object: only on that host (qconf -me NAME): cqueue object: only on that cqueue (qconf -mq NAME)). When the user attached a resource attribute to an object, one also has to assign a value to it; the resource limit. Another way to get a resource attribute value is done by configuring a load sensor for that attribute.</p>
 <h3><code>Default queue resource attributes</code></h3>
 <p>In its default form it contains a selection of parameters in the queue configuration as defined in The queue configuration parameters being requestable for a job by the user in principal are: </p>
-<pre><dl><dt></dt><dd>qname
+<pre><dl><dd>qname
 hostname
 notify
 calendar
@@ -38,7 +38,7 @@ h_rss
 </dd></dl></pre>
 <h3><code>Default host resource attributes</code></h3>
 <p>The standard set of host related attributes consists of two categories. he first category is built by several queue configuration attributes which are particularly suitable to be managed on a host basis. These attributes are: </p>
-<pre><dl><dt></dt><dd>slots
+<pre><dl><dd>slots
 s_vmem
 h_vmem
 s_fsize
@@ -71,7 +71,7 @@ ewline) characters. The backslash and the newline are replaced with a space (&qu
 <dd>With <code>BOOL</code> the strings TRUE and FALSE are allowed. When used in a load formula (refer to ) TRUE and FALSE get mapped into &#8216;1&#8217; and &#8216;0&#8217;.</dd>
 <dt>*</dt>
 <dd>With <code>STRING</code> all strings are allowed and is used for wildcard regular boolean expression matching. Please see manpage for <code>expression</code> definition. </dd>
-<pre><dl><dt></dt><dd>Examples:
+<pre><dl><dd>Examples:
  -l arch=&quot;*x24*|sol*&quot; : 
  results in &quot;arch=lx24-x86&quot; OR &quot;arch=lx24-amd64&quot; 
  OR &quot;arch=sol-sparc&quot; OR &quot;arch=sol-sparc64&quot; 
@@ -92,7 +92,7 @@ ewline) characters. The backslash and the newline are replaced with a space (&qu
  -l arch=&quot;lx2[4|6]-x86&quot; : 
  results in &quot;arch=lx2[4&quot; OR &quot;arch=6&quot; 
 </dd></dl></pre>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
 <dt>*</dt>
 <dd><code>CSTRING</code> is like <code>STRING</code> except comparisons are case insensitive.</dd>
 <dt>*</dt>

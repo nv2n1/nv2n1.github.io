@@ -13,8 +13,7 @@ description: "futex_requeue – Requeue waiters from uaddr1 to uaddr2"
 <h2>Arguments</h2>
 <p><i>uaddr1</i></p>
 <dl>
-<dd>
-</dd><dd>source futex user address</dd></dl>
+<dd>source futex user address</dd></dl>
 <p> <i>flags</i></p>
 <dl>
 <dd>futex flags (FLAGS_SHARED, etc.)</dd></dl>

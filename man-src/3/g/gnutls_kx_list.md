@@ -15,7 +15,7 @@ description: "gnutls_kx_list – API function"
 <h2>ARGUMENTS</h2>
 <dl>
 <dt> void</dt>
-<dd></dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> Get a list of supported key exchange algorithms. </p>
 <p> This function is not thread safe.</p>

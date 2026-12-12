@@ -10,7 +10,7 @@ description: "nbp_name – NBP name parsing"
 <p>nbp_name &#8211; NBP name parsing </p>
 <h2>Synopsis</h2>
 <dl COMPACT>
-<dt> <code>int nbp_name(char&nbsp;<wbr>*</code><i>name</i><code>, char&nbsp;<wbr>**</code><i>obj</i><code>, char&nbsp;<wbr>**</code><i>type</i><code>, char&nbsp;<wbr>**</code><i>zone</i><code>);</code></dt></dl>
+<dt> <code>int nbp_name(char&nbsp;*</code><i>name</i><code>, char&nbsp;**</code><i>obj</i><code>, char&nbsp;**</code><i>type</i><code>, char&nbsp;**</code><i>zone</i><code>);</code></dt></dl>
 <h2>Description</h2>
 <p><code>nbp_name()</code></p>
 <dd>parses user supplied names into their component object, type, and zone. <code>obj</code>, <code>type</code>, and <i>zone</i> should be passed by reference, and should point to the caller&#8217;s default values. <code>nbp_name()</code> will change the pointers to the parsed-out values. <code>name</code> is of the form <i>object</i><code>:</code><i>type</i><code>@</code><i>zone</i>, where each of <i>object</i>, <code>:</code><i>type</i><code>,</code> and <code>@</code><i>zone</i> replace <code>obj</code>, <code>type</code>, and <code>zone,</code> respectively. <i>type</i> must be proceeded by `<code>:</code>&#8216;, and <i>zone</i> must be preceded by `<code>@</code>&#8216;.</dd>

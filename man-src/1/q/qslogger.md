@@ -5,6 +5,7 @@ name: "qslogger"
 section: "1"
 letter: "q"
 url: "/docs/linux/man/1-qslogger/"
+description: "qslogger - another shell command interface to the system log module (syslog)."
 ---
 
 qslogger - another shell command interface to the system log module (syslog). 
@@ -38,7 +39,7 @@ qslogger - another shell command interface to the system log module (syslog).
 <h2>EXAMPLE</h2>
 
  
-&nbsp;<wbr>&nbsp;<wbr>ErrorLog&nbsp;<wbr>&quot;|./qslogger -t apache -f local7&quot; 
+&nbsp;&nbsp;ErrorLog&nbsp;&quot;|./qslogger -t apache -f local7&quot; 
 
 <h2>SEE ALSO</h2>
 

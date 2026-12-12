@@ -4,6 +4,7 @@ name: "stdstrstr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstrstr/"
+description: "std::strstr - std::strstr"
 ---
 
 std::strstr - std::strstr
@@ -44,16 +45,16 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Found 'not' starting at 'not. Do, or do not. There is no try.' 
-&nbsp;<wbr>&nbsp;Found 'not' starting at 'not. There is no try.'
+&nbsp;&nbsp;Found 'not' starting at 'not. Do, or do not. There is no try.' 
+&nbsp;&nbsp;Found 'not' starting at 'not. There is no try.'
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;find characters in the string 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;find characters in the string 
 find <i>(public member function of std::basic_string&lt;CharT,Traits,Allocator&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;finds the first occurrence of a wide string within another wide string 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finds the first occurrence of a wide string within another wide string 
 wcsstr <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;finds the first occurrence of a character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finds the first occurrence of a character 
 strchr <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;finds the last occurrence of a character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finds the last occurrence of a character 
 strrchr <i>(function)</i> 

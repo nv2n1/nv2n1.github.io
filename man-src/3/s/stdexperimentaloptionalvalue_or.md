@@ -4,6 +4,7 @@ name: "stdexperimentaloptionalvalue_or"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentaloptionalvalue_or/"
+description: "std::experimental::optional<T>::value_or - std::experimental::optional<T>::value_or"
 ---
 
 std::experimental::optional&lt;T&gt;::value_or - std::experimental::optional&lt;T&gt;::value_or
@@ -61,9 +62,9 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;<i>(none)</i>
+&nbsp;&nbsp;<i>(none)</i>
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the contained value 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the contained value 
 value <i>(public member function)</i> 

@@ -28,7 +28,7 @@ description: "g3cat – concatenate multiple g3 documents"
 <dt><code>-w &lt;width&gt;</code></dt>
 <dd> specifies the desired page width in pixels per line. Default is 1728 PELs, and this is mandatory if you want to send the fax to a standard fax machine. If one of the input files doesn&#8217;t match this line width (for example because it was created by a broken G3 creator), a warning is printed, and the line width is transparently fixed.</dd>
 <dt><code>-a </code></dt>
-<dd> byte-align the end-of-line codes (EOL) in the file. Every EOL will end at a byte boundary, that is, with a &nbsp;<wbr>01 byte.</dd>
+<dd> byte-align the end-of-line codes (EOL) in the file. Every EOL will end at a byte boundary, that is, with a &nbsp;01 byte.</dd>
 <dt><code>-p &lt;pad&gt;</code></dt>
 <dd> specifies a minimum number of bytes that each output line must be padded to. Padding is done with 0-bits before the EOL code.</dd>
 <dt><code>-R</code></dt>

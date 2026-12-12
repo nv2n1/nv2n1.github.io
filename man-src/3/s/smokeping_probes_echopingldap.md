@@ -4,6 +4,7 @@ name: "smokeping_probes_echopingldap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_echopingldap/"
+description: "Smokeping::probes::EchoPingLDAP - an echoping (1) probe for SmokePing"
 ---
 
 Smokeping::probes::EchoPingLDAP - an 

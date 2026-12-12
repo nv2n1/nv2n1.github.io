@@ -13,8 +13,7 @@ description: "snd_card_file_remove – remove the file from the file list"
 <h2>Arguments</h2>
 <p><i>card</i></p>
 <dl>
-<dd>
-</dd><dd>soundcard structure</dd></dl>
+<dd>soundcard structure</dd></dl>
 <p> <i>file</i></p>
 <dl>
 <dd>file pointer</dd></dl>

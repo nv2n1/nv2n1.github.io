@@ -13,8 +13,7 @@ description: "aica_rtc_settimeofday – Set the AICA RTC to the current time"
 <h2>Arguments</h2>
 <p><i>secs</i></p>
 <dl>
-<dd>
-</dd><dd>contains the time_t to set</dd></dl>
+<dd>contains the time_t to set</dd></dl>
 <h2>Description</h2>
 <p>Adjusts the given <i>tv</i> to the AICA Epoch and sets the RTC seconds counter.</p>
 <h2>Author</h2>

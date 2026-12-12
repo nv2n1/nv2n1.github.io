@@ -48,7 +48,7 @@ description: "winicontopam – convert a Microsoft Windows icon file into a Netp
 </dd><dt>&bull;</dt>
 <dd>
 <p> <code>pam</code>(1)<br/>
-&nbsp;<wbr></p>
+&nbsp;</p>
 </dd><dt>&bull;</dt>
 <dd>
 <p> <code><a href="/docs/linux/man/1-winicon/">winicon</a></code>(1) </p>

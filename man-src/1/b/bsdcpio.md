@@ -26,7 +26,7 @@ description: "cpio – copy files to and from archives"
 <h2>OPTIONS</h2>
 <p> Unless specifically stated otherwise, options are applicable in all operating modes.</p>
 <dl>
-<dt><code>-0 , &#8211;null</code></dt>
+<dt><code>-0 , --null</code></dt>
 <dd> Read filenames separated by NUL characters instead of newlines. This is necessary if any of the filenames being read might contain newlines.</dd>
 <dt><code>-A</code></dt>
 <dd> (o mode only) Append to the specified archive. (Not yet implemented.)</dd>
@@ -38,7 +38,7 @@ description: "cpio – copy files to and from archives"
 <dd> (o mode only) Block output to records of <i>size</i> bytes.</dd>
 <dt><code>-c</code></dt>
 <dd> (o mode only) Use the old POSIX portable character format. Equivalent to &#8211;<code>-format </code><i>odc</i></dd>
-<dt><code>-d , &#8211;make-directories</code></dt>
+<dt><code>-d , --make-directories</code></dt>
 <dd> (i and p modes) Create directories as necessary.</dd>
 <dt><code>-E </code><i>file</i></dt>
 <dd> (i mode only) Read list of file name patterns from <i>file</i> to list and extract.</dd>
@@ -60,57 +60,57 @@ description: "cpio – copy files to and from archives"
 <dt><i>ustar</i></dt>
 <dd> The POSIX.1 tar format.</dd></dl>
 <p> The default format is <i>odc</i> See libarchive-formats5 for more complete information about the formats currently supported by the underlying libarchive(3) library.</p>
-<dt><code>-h , &#8211;help</code></dt>
+<dt><code>-h , --help</code></dt>
 <dd> Print usage information.</dd>
 <dt><code>-I </code><i>file</i></dt>
 <dd> Read archive from <i>file</i></dd>
-<dt><code>-i , &#8211;extract</code></dt>
+<dt><code>-i , --extract</code></dt>
 <dd> Input mode. See above for description.</dd>
-<dt><code>&#8211;insecure</code></dt>
+<dt><code>--insecure</code></dt>
 <dd> (i and p mode only) Disable security checks during extraction or copying. This allows extraction via symbolic links and path names containing `..&#8217; in the name.</dd>
-<dt><code>-J , &#8211;xz</code></dt>
+<dt><code>-J , --xz</code></dt>
 <dd> (o mode only) Compress the file with xz-compatible compression before writing it. In input mode, this option is ignored; xz compression is recognized automatically on input.</dd>
 <dt><code>-j</code></dt>
 <dd> Synonym for &#8211;<code>y</code></dd>
 <dt><code>-L</code></dt>
 <dd> (o and p modes) All symbolic links will be followed. Normally, symbolic links are archived and copied as symbolic links. With this option, the target of the link will be archived or copied instead.</dd>
-<dt><code>-l , &#8211;link</code></dt>
+<dt><code>-l , --link</code></dt>
 <dd> (p mode only) Create links from the target directory to the original files, instead of copying.</dd>
-<dt><code>&#8211;lrzip</code></dt>
+<dt><code>--lrzip</code></dt>
 <dd> (o mode only) Compress the resulting archive with <a href="/docs/linux/man/1-lrzip/">lrzip</a>(1). In input mode, this option is ignored.</dd>
-<dt><code>&#8211;lzma</code></dt>
+<dt><code>--lzma</code></dt>
 <dd> (o mode only) Compress the file with lzma-compatible compression before writing it. In input mode, this option is ignored; lzma compression is recognized automatically on input.</dd>
-<dt><code>&#8211;lzop</code></dt>
+<dt><code>--lzop</code></dt>
 <dd> (o mode only) Compress the resulting archive with <a href="/docs/linux/man/1-lzop/">lzop</a>(1). In input mode, this option is ignored.</dd>
-<dt><code>-m , &#8211;preserve-modification-time</code></dt>
+<dt><code>-m , --preserve-modification-time</code></dt>
 <dd> (i and p modes) Set file modification time on created files to match those in the source.</dd>
-<dt><code>-n , &#8211;numeric-uid-gid</code></dt>
+<dt><code>-n , --numeric-uid-gid</code></dt>
 <dd> (i mode, only with &#8211;<code>t</code> Display numeric uid and gid. By default, displays the user and group names when they are provided in the archive, or looks up the user and group names in the system password database.</dd>
-<dt><code>&#8211;no-preserve-owner</code></dt>
+<dt><code>--no-preserve-owner</code></dt>
 <dd> (i mode only) Do not attempt to restore file ownership. This is the default when run by non-root users.</dd>
 <dt><code>-O </code><i>file</i></dt>
 <dd> Write archive to <i>file</i></dd>
-<dt><code>-o , &#8211;create</code></dt>
+<dt><code>-o , --create</code></dt>
 <dd> Output mode. See above for description.</dd>
-<dt><code>-p , &#8211;pass-through</code></dt>
+<dt><code>-p , --pass-through</code></dt>
 <dd> Pass-through mode. See above for description.</dd>
-<dt><code>&#8211;preserve-owner</code></dt>
+<dt><code>--preserve-owner</code></dt>
 <dd> (i mode only) Restore file ownership. This is the default when run by the root user.</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd> Suppress unnecessary messages.</dd>
 <dt><code>-R </code>[user [: [group , &#8211;<code>-owner </code>[user [: [group ] ] ] ] ] ]</dt>
 <dd> Set the owner and/or group on files in the output. If group is specified with no user (for example, &#8211;<code>R </code><i>:wheel</i> then the group will be set but not the user. If the user is specified with a trailing colon and no group (for example, &#8211;<code>R </code><i>root:</i> then the group will be set to the user&#8217;s default group. If the user is specified with no trailing colon, then the user will be set but not the group. In &#8211;<code>i</code> and &#8211;<code>p</code> modes, this option can only be used by the super-user. (For compatibility, a period can be used in place of the colon.)</dd>
 <dt><code>-r</code></dt>
 <dd> (All modes.) Rename files interactively. For each file, a prompt is written to /dev/tty containing the name of the file and a line is read from /dev/tty If the line read is blank, the file is skipped. If the line contains a single period, the file is processed normally. Otherwise, the line is taken to be the new name of the file.</dd>
-<dt><code>-t , &#8211;list</code></dt>
+<dt><code>-t , --list</code></dt>
 <dd> (i mode only) List the contents of the archive to stdout; do not restore the contents to disk.</dd>
-<dt><code>-u , &#8211;unconditional</code></dt>
+<dt><code>-u , --unconditional</code></dt>
 <dd> (i and p modes) Unconditionally overwrite existing files. Ordinarily, an older file will not overwrite a newer file on disk.</dd>
-<dt><code>-V , &#8211;dot</code></dt>
+<dt><code>-V , --dot</code></dt>
 <dd> Print a dot to stderr for each file as it is processed. Superseded by &#8211;<code>v</code></dd>
-<dt><code>-v , &#8211;verbose</code></dt>
+<dt><code>-v , --verbose</code></dt>
 <dd> Print the name of each file to stderr as it is processed. With &#8211;<code>t</code> provide a detailed listing of each file.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the program version information and exit.</dd>
 <dt><code>-y</code></dt>
 <dd> (o mode only) Compress the archive with bzip2-compatible compression before writing it. In input mode, this option is ignored; bzip2 compression is recognized automatically on input.</dd>

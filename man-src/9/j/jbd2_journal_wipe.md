@@ -13,8 +13,7 @@ description: "jbd2_journal_wipe – Wipe journal contents"
 <h2>Arguments</h2>
 <p><i>journal</i></p>
 <dl>
-<dd>
-</dd><dd>Journal to act on.</dd></dl>
+<dd>Journal to act on.</dd></dl>
 <p> <i>write</i></p>
 <dl>
 <dd>flag (see below)</dd></dl>

@@ -4,13 +4,14 @@ name: "ncl_cpsprs"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpsprs/"
+description: "CPSPS1 - Interpolates from an array of data on a \"sparse\" rectangular grid which is regularly spaced in X and Y to an array of data on a \"dense\" rectangular..."
 ---
 
 CPSPS1 - Interpolates from an array of data on a &quot;sparse&quot; rectangular grid which is regularly spaced in X and Y to an array of data on a &quot;dense&quot; rectangular grid and initializes contouring from the array on the dense grid. (By a &quot;sparse&quot; grid is meant one whose dimensions are smaller than one would like, so that contour lines constructed directly on it are composed of long straight segments.) CPSPS1 may be viewed as a data smoothing routine. 
 
  CPSPRS is an alternate name for the routine CPSPS1. 
 
-<h2>Synopsis</h2>&nbsp;<wbr>CALL CPSPS1&nbsp;<wbr>(ZSPS, KSPS, MSPS, NSPS, RWRK, LRWK, IWRK,&nbsp;<wbr> 
+<h2>Synopsis</h2>&nbsp;CALL CPSPS1&nbsp;(ZSPS, KSPS, MSPS, NSPS, RWRK, LRWK, IWRK,&nbsp; 
  + LIWK, ZDAT, LZDT)
 <h2>C-Binding Synopsis</h2>#include &lt;ncarg/ncargC.h&gt; 
 

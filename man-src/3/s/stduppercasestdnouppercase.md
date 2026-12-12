@@ -37,12 +37,12 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;0x2a with uppercase: 0X2A<br/>
-&nbsp;<wbr>&nbsp;0x2a with nouppercase: 0x2a<br/>
-&nbsp;<wbr>&nbsp;1e-10 with uppercase: 1E-10<br/>
-&nbsp;<wbr>&nbsp;1e-10 with nouppercase: 1e-10</p>
+<p>&nbsp;&nbsp;0x2a with uppercase: 0X2A<br/>
+&nbsp;&nbsp;0x2a with nouppercase: 0x2a<br/>
+&nbsp;&nbsp;1e-10 with uppercase: 1E-10<br/>
+&nbsp;&nbsp;1e-10 with nouppercase: 1e-10</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;clears the specified ios_base flags<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clears the specified ios_base flags<br/>
 resetiosflags <i>(function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets the specified ios_base flags<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets the specified ios_base flags<br/>
 setiosflags <i>(function)</i> </p>

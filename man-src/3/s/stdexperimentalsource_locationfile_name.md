@@ -4,6 +4,7 @@ name: "stdexperimentalsource_locationfile_name"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalsource_locationfile_name/"
+description: "std::experimental::source_location::file_name - std::experimental::source_location::file_name"
 ---
 
 std::experimental::source_location::file_name - std::experimental::source_location::file_name

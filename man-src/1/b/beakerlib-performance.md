@@ -5,6 +5,7 @@ name: "beakerlib-performance"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-beakerlib-performance/"
+description: "BeakerLib - performance - Performance measuring routines"
 ---
 
 BeakerLib - performance - Performance measuring routines 

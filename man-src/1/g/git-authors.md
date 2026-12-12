@@ -20,15 +20,10 @@ description: "git-authors – Generate authors report"
 <h2>EXAMPLES</h2>
 <dl>
 <dt>Updating AUTHORS file:</dt>
-<dd>
-</dd><dt>
-</dt><dd> $ git authors</dd>
+<dd> $ git authors</dd>
 <dt>Listing authors:</dt>
+<dd> $ git authors &#8211;list</dd>
 <dd>
-</dd><dt>
-</dt><dd> $ git authors &#8211;list</dd>
-<dt>
-</dt><dd>
 <pre><code>
 TJ Holowaychuk&lt;tj[at] vision - media.ca&gt;
         Tj Holowaychuk&lt;tj[at] vision - media.ca&gt;

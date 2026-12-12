@@ -4,6 +4,7 @@ name: "stdws"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdws/"
+description: "std::ws - std::ws"
 ---
 
 std::ws - std::ws
@@ -48,9 +49,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;ws + getline returns: &quot;this is a test&quot;
+&nbsp;&nbsp;ws + getline returns: &quot;this is a test&quot;
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;extracts and discards characters until the given character is found 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;extracts and discards characters until the given character is found 
 ignore <i>(public member function of std::basic_istream&lt;CharT,Traits&gt;)</i> 

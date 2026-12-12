@@ -4,6 +4,7 @@ name: "ncl_bivar"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_bivar/"
+description: "Bivar - Provides bivariate interpolation and smooth surface fitting for values given at irregularly distributed points. The resulting interpolating function..."
 ---
 
 Bivar - Provides bivariate interpolation and smooth surface fitting for values given at irregularly distributed points. The resulting interpolating function and its first-order partial derivatives are continuous. The method employed is local, i.e. a change in the data in one area of the plane does not affect the interpolating function except in that local area. Also, the method gives exact results when all points lie in a plane. 

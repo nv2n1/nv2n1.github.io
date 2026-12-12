@@ -53,17 +53,17 @@ description: "dpa – DNS Packet Analyzer. Analyze DNS packets in ip trace files
 <h2>LIST AND MATCHES</h2>
 <p> A &lt;matchnamelist&gt; is a comma separated list of match names (use -s to see possible match names). A &lt;expressionlist&gt; is a comma separated list of expressions. </p>
 <p> An expression has the following form: &lt;expr&gt;: (&lt;expr&gt;)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;expr&gt;&nbsp;<wbr>|&nbsp;<wbr>&lt;expr&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;expr&gt;&nbsp;<wbr>&amp;&nbsp;<wbr>&lt;expr&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;match&gt; </p>
+&nbsp;&nbsp;&lt;expr&gt;&nbsp;|&nbsp;&lt;expr&gt;<br/>
+&nbsp;&nbsp;&lt;expr&gt;&nbsp;&amp;&nbsp;&lt;expr&gt;<br/>
+&nbsp;&nbsp;&lt;match&gt; </p>
 <p> &lt;match&gt;: &lt;matchname&gt; &lt;operator&gt; &lt;value&gt; </p>
-<p> &lt;operator&gt;: <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>=<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>equal to &lt;value&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>!=<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>not equal to &lt;value&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&gt;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>greater than &lt;value&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>lesser than &lt;value&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&gt;=<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>greater than or equal to &lt;value&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;=<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>lesser than or equal to &lt;value&gt;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>~=<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>contains &lt;value&gt;</p>
+<p> &lt;operator&gt;: <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>=<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>equal to &lt;value&gt;<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>!=<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>not equal to &lt;value&gt;<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&gt;<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>greater than &lt;value&gt;<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>lesser than &lt;value&gt;<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&gt;=<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>greater than or equal to &lt;value&gt;<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;=<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>lesser than or equal to &lt;value&gt;<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>~=<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>contains &lt;value&gt;</p>
 <p> See the -s option for possible matchnames, operators and values. </p>
 <h2>EXAMPLES</h2>
 <dl>

@@ -4,6 +4,7 @@ name: "ncl_mapsti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapsti/"
+description: "MAPSTI - Sets the values of certain EZMAP parameters of type INTEGER. MPSETI is an alternate name for the routine MAPSTI."
 ---
 
 MAPSTI - Sets the values of certain EZMAP parameters of type INTEGER. <pre><code>MPSETI is an alternate name for the routine MAPSTI.</code></pre>

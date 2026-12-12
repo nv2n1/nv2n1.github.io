@@ -10,44 +10,37 @@ description: "nlmconv – converts object code into an NLM."
 
 <p> nlmconv &#8211; converts object code into an NLM. </p>
 <h2>SYNOPSIS</h2>
-<p> nlmconv [<code>-I</code> <i>bfdname</i>|<code>&#8211;input-target=</code><i>bfdname</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-O</code>&nbsp;<wbr><i>bfdname</i>|<code>&#8211;output-target=</code><i>bfdname</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-T</code>&nbsp;<wbr><i>headerfile</i>|<code>&#8211;header-file=</code><i>headerfile</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-d</code>|<code>&#8211;debug</code>]&nbsp;<wbr>[<code>-l</code>&nbsp;<wbr><i>linker</i>|<code>&#8211;linker=</code><i>linker</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-h</code>|<code>&#8211;help</code>]&nbsp;<wbr>[<code>-V</code>|<code>&#8211;version</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr><i>infile</i>&nbsp;<wbr><i>outfile</i></p>
+<p> nlmconv [<code>-I</code> <i>bfdname</i>|<code>--input-target=</code><i>bfdname</i>]<br/>
+&nbsp;&nbsp;[<code>-O</code>&nbsp;<i>bfdname</i>|<code>--output-target=</code><i>bfdname</i>]<br/>
+&nbsp;&nbsp;[<code>-T</code>&nbsp;<i>headerfile</i>|<code>--header-file=</code><i>headerfile</i>]<br/>
+&nbsp;&nbsp;[<code>-d</code>|<code>--debug</code>]&nbsp;[<code>-l</code>&nbsp;<i>linker</i>|<code>--linker=</code><i>linker</i>]<br/>
+&nbsp;&nbsp;[<code>-h</code>|<code>--help</code>]&nbsp;[<code>-V</code>|<code>--version</code>]<br/>
+&nbsp;&nbsp;<i>infile</i>&nbsp;<i>outfile</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>nlmconv</code> converts the relocatable <code>i386</code> object file <i>infile</i> into the NetWare Loadable Module <i>outfile</i>, optionally reading <i>headerfile</i> for NLM header information. For instructions on writing the NLM command file language used in header files, see the <code>linkers</code> section, <code>NLMLINK</code> in particular, of the <i></i><i>NLM</i><i> Development and Tools Overview</i>, which is part of the NLM Software Developer&#8217;s Kit (&#8220;NLM SDK&#8221;), available from Novell, Inc. <code>nlmconv</code> uses the GNU Binary File Descriptor library to read <i>infile</i>; </p>
 <p> <code>nlmconv</code> can perform a link step. In other words, you can list more than one object file for input if you list them in the definitions file (rather than simply specifying one input file on the command line). In this case, <code>nlmconv</code> calls the linker for you.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-I</code> <i>bfdname</i></dt>
-<dd>
-</dd><dt><code>&#8211;input-target=</code><i>bfdname</i></dt>
+<dt><code>--input-target=</code><i>bfdname</i></dt>
 <dd> Object format of the input file. <code>nlmconv</code> can usually determine the format of a given file (so no default is necessary).</dd>
 <dt><code>-O</code> <i>bfdname</i></dt>
-<dd>
-</dd><dt><code>&#8211;output-target=</code><i>bfdname</i></dt>
+<dt><code>--output-target=</code><i>bfdname</i></dt>
 <dd> Object format of the output file. <code>nlmconv</code> infers the output format based on the input format, e.g. for a <code>i386</code> input file the output format is <code>nlm32-i386</code>.</dd>
 <dt><code>-T</code> <i>headerfile</i></dt>
-<dd>
-</dd><dt><code>&#8211;header-file=</code><i>headerfile</i></dt>
+<dt><code>--header-file=</code><i>headerfile</i></dt>
 <dd> Reads <i>headerfile</i> for NLM header information. For instructions on writing the NLM command file language used in header files, see see the <code>linkers</code> section, of the <i></i><i>NLM</i><i> Development and Tools Overview</i>, which is part of the NLM Software Developer&#8217;s Kit, available from Novell, Inc.</dd>
 <dt><code>-d</code></dt>
-<dd>
-</dd><dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Displays (on standard error) the linker command line used by <code>nlmconv</code>.</dd>
 <dt><code>-l</code> <i>linker</i></dt>
-<dd>
-</dd><dt><code>&#8211;linker=</code><i>linker</i></dt>
+<dt><code>--linker=</code><i>linker</i></dt>
 <dd> Use <i>linker</i> for any linking. <i>linker</i> can be an absolute or a relative pathname.</dd>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Prints a usage summary.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Prints the version number for <code>nlmconv</code>.</dd>
 <dt><code>@</code><i>file</i></dt>
 <dd> Read command-line options from <i>file</i>. The options read are inserted in place of the original @<i>file</i> option. If <i>file</i> does not exist, or cannot be read, then the option will be treated literally, and not removed. </dd>

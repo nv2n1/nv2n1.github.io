@@ -9,7 +9,7 @@ description: "yadifad – an authoritative Internet domain name server."
 
 <p>yadifad &#8211; an authoritative Internet domain name server. </p>
 <h2>Synopsis</h2>
-<p>yadifad [<code>&#8211;config|-c</code><i> configfile</i>] [<code>&#8211;daemon|-d</code>] [<code>-u</code><i> uid</i>] [<code>-g</code><i> gid</i>] [<code>-V</code>] [<code>-h</code>] </p>
+<p>yadifad [<code>--config|-c</code><i> configfile</i>] [<code>--daemon|-d</code>] [<code>-u</code><i> uid</i>] [<code>-g</code><i> gid</i>] [<code>-V</code>] [<code>-h</code>] </p>
 <h2>Description</h2>
 <p>yadifad is a Domain Name System (DNS) server, part of the YADIFA distribution from EURid vzw/asbl. The latest version of YADIFA can be found on:<br/>
  <center> <code><a rel="nofollow" href="http://www.yadifa.eu/download">http://www.yadifa.eu/download</a></code></p>
@@ -32,58 +32,54 @@ description: "yadifad – an authoritative Internet domain name server."
 </dd></dl>
 <p> yadifad<br/>
  works only with 1 CLASS:</p>
-<pre><br>
-<br>
-Class Value Definition<br>
-IN 1 (Internet class)<br>
-<br>
-yadifad supports following TYPES:<br>
-<br>
-Type Value Defining RFC<br>
-<br>
-A 1 1035<br>
-AAAA 28 3596<br>
-CNAME 5 1035<br>
-DNSKEY 48 4034<br>
-DS 43 4034<br>
-HINFO 12 1035<br>
-MX 15 1035<br>
-NAPTR 35 3403<br>
-NS 2 1035<br>
-NSEC 47 4034<br>
-NSEC3 50 5155<br>
-NSEC3PARAM 51 5155<br>
-PTR 12 1035<br>
-RRSIG 46 4034<br>
-SOA 6 1035<br>
-SRV 33 2782<br>
-SSHFP 44 4255<br>
-TLSA 52 6698<br>
-TXT 16 1035<br>
-<br>
-Other tyes and pseudo resource records: <br>
-<br>
-* 255 1035<br>
-AXFR 252 1035<br>
-IXFR 251 1035<br>
-OPT 41 6891<br>
-<br>
-<br></pre>
+<pre><br/>
+<br/>
+Class Value Definition<br/>
+IN 1 (Internet class)<br/>
+<br/>
+yadifad supports following TYPES:<br/>
+<br/>
+Type Value Defining RFC<br/>
+<br/>
+A 1 1035<br/>
+AAAA 28 3596<br/>
+CNAME 5 1035<br/>
+DNSKEY 48 4034<br/>
+DS 43 4034<br/>
+HINFO 12 1035<br/>
+MX 15 1035<br/>
+NAPTR 35 3403<br/>
+NS 2 1035<br/>
+NSEC 47 4034<br/>
+NSEC3 50 5155<br/>
+NSEC3PARAM 51 5155<br/>
+PTR 12 1035<br/>
+RRSIG 46 4034<br/>
+SOA 6 1035<br/>
+SRV 33 2782<br/>
+SSHFP 44 4255<br/>
+TLSA 52 6698<br/>
+TXT 16 1035<br/>
+<br/>
+Other tyes and pseudo resource records: <br/>
+<br/>
+* 255 1035<br/>
+AXFR 252 1035<br/>
+IXFR 251 1035<br/>
+OPT 41 6891<br/>
+<br/>
+<br/></pre>
 <h2>Options</h2>
 <dl>
-<dt>[<code>&#8211;config|-c</code><i> configfile</i>]</dt>
-<dd>
-</dd><dt>[<code>&#8211;daemon|-d</code>]</dt>
-<dd>
-</dd><dt>[<code>&#8211;uid|-u</code><i> uid</i>]</dt>
-<dd>
-</dd><dt>[<code>&#8211;gid|-g</code><i> gid</i>]</dt>
-<dd></dd></dl>
+<dt>[<code>--config|-c</code><i> configfile</i>]</dt>
+<dt>[<code>--daemon|-d</code>]</dt>
+<dt>[<code>--uid|-u</code><i> uid</i>]</dt>
+<dt>[<code>--gid|-g</code><i> gid</i>]</dt>
+</dl>
 <dl>
 <dt>[<code>-V</code>]</dt>
-<dd>
-</dd><dt>[<code>&#8211;help|-h</code>]</dt>
-<dd></dd></dl>
+<dt>[<code>--help|-h</code>]</dt>
+</dl>
 <h2>Signals</h2>
 <dl>
 <dt>SIGHUP</dt>
@@ -98,11 +94,9 @@ OPT 41 6891<br>
 <dt>yadifad.conf</dt>
 <dd>configuration file. </dd>
 <dt>yadifad</dt>
-<dd>
-</dd><dt>yadifad.8</dt>
-<dd>
-</dd><dt>yadifad.conf.5</dt>
-<dd></dd></dl>
+<dt>yadifad.8</dt>
+<dt>yadifad.conf.5</dt>
+</dl>
 <h2>See Also</h2>
 <p> <i><a href="/docs/linux/man/5-yadifad-conf/">yadifad.conf</a></i>(5)</p>
 <h2>Requirements</h2>

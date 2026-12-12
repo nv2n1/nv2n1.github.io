@@ -16,11 +16,9 @@ description: "globus-domainname – Print the local system's DNS domain name"
 <p> The full set of options to <code>globus-dommainname</code> are </p>
 <p> <code>-help</code></p>
 <dl>
-<dt>
-</dt><dd> Show usage information and exit.</dd></dl>
+<dd> Show usage information and exit.</dd></dl>
 <p> <code>-version</code></p>
 <dl>
-<dt>
-</dt><dd> Show version information and exit.</dd></dl>
+<dd> Show version information and exit.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Copyright &#169; 1999-2016 University of Chicago </p>

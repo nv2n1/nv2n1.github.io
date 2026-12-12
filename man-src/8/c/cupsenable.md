@@ -9,8 +9,8 @@ description: "cupsdisable, cupsenable – stop/start printers and classes"
 
 <p>cupsdisable, cupsenable &#8211; stop/start printers and classes</p>
 <h2>Synopsis</h2>
-<p><code>cupsdisable</code> [ <code>-E</code> ] [ <code>-U</code> <i>username</i> ] [ <code>-c</code> ] [ <code>-h </code><i>server</i>[<code>:</code><i>port</i>] ] [ <code>-r</code> <i>reason</i> ] [ <code>&#8211;hold</code> ] <i>destination(s)</i><br/>
- <code>cupsenable</code> [ <code>-E</code> ] [ <code>-U</code> <i>username</i> ] [ <code>-c</code> ] [ <code>-h </code><i>server</i>[<code>:</code><i>port</i>] ] [ <code>&#8211;release</code> ] <i>destination(s)</i></p>
+<p><code>cupsdisable</code> [ <code>-E</code> ] [ <code>-U</code> <i>username</i> ] [ <code>-c</code> ] [ <code>-h </code><i>server</i>[<code>:</code><i>port</i>] ] [ <code>-r</code> <i>reason</i> ] [ <code>--hold</code> ] <i>destination(s)</i><br/>
+ <code>cupsenable</code> [ <code>-E</code> ] [ <code>-U</code> <i>username</i> ] [ <code>-c</code> ] [ <code>-h </code><i>server</i>[<code>:</code><i>port</i>] ] [ <code>--release</code> ] <i>destination(s)</i></p>
 <h2>Description</h2>
 <p><code>cupsenable</code> starts the named printers or classes while <code>cupsdisable</code> stops the named printers or classes.</p>
 <h2>Options</h2>
@@ -24,11 +24,11 @@ description: "cupsdisable, cupsenable – stop/start printers and classes"
 <dd>Cancels all jobs on the named destination.</dd>
 <dt><code>-h </code><i>server</i>[<code>:</code><i>port</i>]</dt>
 <dd>Uses the specified server and port.</dd>
-<dt><code>&#8211;hold</code></dt>
+<dt><code>--hold</code></dt>
 <dd>Holds remaining jobs on the named printer. Useful for allowing the current job to complete before performing maintenance.</dd>
 <dt><code>-r &quot;</code><i>reason</i><code>&quot;</code></dt>
 <dd>Sets the message associated with the stopped state. If no reason is specified then the message is set to &quot;Reason Unknown&quot;.</dd>
-<dt><code>&#8211;release</code></dt>
+<dt><code>--release</code></dt>
 <dd>Releases pending jobs for printing. Use after running <code>cupsdisable</code> with the <i>&#8211;hold</i> option to resume printing.</dd></dl>
 <h2>Conforming To</h2>
 <p>Unlike the System V printing system, CUPS allows printer names to contain any printable character except SPACE, TAB, &quot;/&quot;, or &quot;#&quot;. Also, printer and class names are <i>not</i> case-sensitive. </p>

@@ -18,43 +18,43 @@ description: "djvudigital – creates DjVu files from PS or PDF files."
 <p> This program depends on a specific GhostScript driver. If your GhostScript program does not provide this driver, please check <code><a rel="nofollow" href="http://djvu.sourceforge.net/gsdjvu.html">http://djvu.sourceforge.net/gsdjvu.html</a></code>. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;verbose</code>, <code>-v</code></dt>
+<dt><code>--verbose</code>, <code>-v</code></dt>
 <dd> Displays more informational messages while converting the file.</dd>
-<dt><code>&#8211;quiet</code>, <code>-q</code></dt>
+<dt><code>--quiet</code>, <code>-q</code></dt>
 <dd> Do not display informational messages while converting the file.</dd>
-<dt><code>&#8211;dpi=</code><i>resolution</i></dt>
+<dt><code>--dpi=</code><i>resolution</i></dt>
 <dd> Specify the desired resolution to <i>resolution</i> dots per inch. The default is 300 dpi.</dd>
-<dt><code>&#8211;psrotate=</code><i>angle</i></dt>
+<dt><code>--psrotate=</code><i>angle</i></dt>
 <dd> Rotate the PostScript file by <i>angle</i> degrees clockwise. Only the values <code>0</code>, <code>90</code>, <code>180</code>, and <code>270</code> are supported. This option only applies to PostScript files. PDF files are always converted according to their native orientation.</dd>
-<dt><code>&#8211;epsf=</code><i>disposition</i></dt>
+<dt><code>--epsf=</code><i>disposition</i></dt>
 <dd> Specify how to handle Encapsulated PostScript files. Argument <i>disposition</i> can take the values <code>crop</code>, <code>fit</code>, and <code>ignore</code>. The default disposition <code>crop</code> creates a DjVu file whose size matches the bounding box of the Encapsulated PostScript file. Value <code>fit</code> rescales the graphics to the default page size. Value <code>ignore</code> disables all Encapsulated PostScript specific code. This option requires Ghostscript 7.07 or better.</dd>
-<dt><code>&#8211;exact-color</code></dt>
+<dt><code>--exact-color</code></dt>
 <dd> Enables a more accurate rendering of the colors. This option requires GhostScript 6.52 or better.</dd>
-<dt><code>&#8211;threshold=</code><i>thres</i></dt>
+<dt><code>--threshold=</code><i>thres</i></dt>
 <dd> Specify a threshold for the foreground/background separation code. Acceptable values of <i>thres</i> range from 0 to 100. Larger values place more information into the foreground layer. The default threshold value is 80.</dd>
-<dt><code>&#8211;bg-subsample=</code><i>sub</i></dt>
+<dt><code>--bg-subsample=</code><i>sub</i></dt>
 <dd> Specify the background subsampling ratio. Argument <i>sub</i> must be an integer between 1 and 6. The default value is 3.</dd>
-<dt><code>&#8211;bg-slices=</code><i>n</i><code>+&#8230;+</code><i>n</i></dt>
+<dt><code>--bg-slices=</code><i>n</i><code>+&#8230;+</code><i>n</i></dt>
 <dd> Specify the encoding quality of the background layer. The syntax for the argument is similar to that described for the <code>-slice</code> option of command <code>c44</code>. The default is <code>72+11+10+10</code>.</dd>
-<dt><code>&#8211;fg-colors=</code><i>ncolors</i></dt>
+<dt><code>--fg-colors=</code><i>ncolors</i></dt>
 <dd> Specify the maximum number of distinct colors in the foreground layer. Argument <i>ncolors</i> can take integer values between 1 and 4000. The default value is 256.</dd>
-<dt><code>&#8211;fg-image-colors=</code><i>ncolors</i></dt>
+<dt><code>--fg-image-colors=</code><i>ncolors</i></dt>
 <dd> Specify the maximum number of distinct colors in an image for considering encoding it into the foreground layer. Argument <i>ncolors</i> can take integer values between 1 and 4000. The default value is 256.</dd>
-<dt><code>&#8211;words</code></dt>
+<dt><code>--words</code></dt>
 <dd> Extract the text from the PostScript code and incorporates this information into the DjVu file. This option records the location of every word.</dd>
-<dt><code>&#8211;lines</code></dt>
+<dt><code>--lines</code></dt>
 <dd> Extract the text from the PostScript code and incorporates this information into the DjVu file. This option saves a few bytes by only recording the location of each line.</dd>
-<dt><code>&#8211;gsarg=</code><i>arg1</i><code>[,</code><i>arg2</i><code>,&#8230;,</code><i>argN</i><code>]</code></dt>
+<dt><code>--gsarg=</code><i>arg1</i><code>[,</code><i>arg2</i><code>,&#8230;,</code><i>argN</i><code>]</code></dt>
 <dd> Insert extra arguments on the GhostScript command line.</dd>
-<dt><code>&#8211;cseparg=</code><i>arg1</i><code>[,</code><i>arg2</i><code>,&#8230;,</code><i>argN</i><code>]</code></dt>
+<dt><code>--cseparg=</code><i>arg1</i><code>[,</code><i>arg2</i><code>,&#8230;,</code><i>argN</i><code>]</code></dt>
 <dd> Insert extra arguments on the command line of program <code>csepdjvu</code> or <code>msepdjvu</code>.</dd>
-<dt><code>&#8211;sepfile</code></dt>
+<dt><code>--sepfile</code></dt>
 <dd> Produces a separated data file instead of a DjVu file. Program <code>csepdjvu</code> can then convert the separated data file into a DjVu file.</dd>
-<dt><code>&#8211;check</code></dt>
+<dt><code>--check</code></dt>
 <dd> Display the names of the two auxiliary programs found by <code>djvudigital</code>, namely a suitable ghostscript interpreter and a suitable backend encoder. See the next two section for details.</dd>
-<dt><code>&#8211;dryrun</code></dt>
+<dt><code>--dryrun</code></dt>
 <dd> Simply display the ghostscript command line generated by <code>djvudigital</code> without running it. No output file is produced</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display the manual page for <code>djvudigital</code>.</dd></dl>
 <h2>GHOSTSCRIPT ISSUES</h2>
 <p> Program <code>djvudigital </code> internally relies on a specific Ghostscript driver named <code>djvusep</code>. This driver analyzes the logical structure of the sequence of PostScript rendering commands and decides to execute each command into either the foreground or the background layer. The GhostScript driver produces a separated data file that is then compressed using the DjVuLibre program <code>csepdjvu</code>. </p>

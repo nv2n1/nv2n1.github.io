@@ -4,6 +4,7 @@ name: "cert9-db"
 section: "5"
 letter: "c"
 url: "/docs/linux/man/5-cert9-db/"
+description: "cert9.db - Legacy NSS certificate database"
 ---
 
 cert9.db - Legacy NSS certificate database

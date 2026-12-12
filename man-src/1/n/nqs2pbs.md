@@ -5,6 +5,7 @@ name: "nqs2pbs"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nqs2pbs/"
+description: "nqs2pbs - convert NQS job scripts to PBS"
 ---
 
 nqs2pbs - convert NQS job scripts to PBS 

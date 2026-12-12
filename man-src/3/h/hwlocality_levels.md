@@ -45,8 +45,7 @@ description: "hwlocality_levels – Object levels, depths and types"
 <p> Returns the type of objects at depth depth. depth should between 0 and <code>hwloc_topology_get_depth()</code>-1. </p>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> -1 if depth depth does not exist.</dd></dl>
+<dd> -1 if depth depth does not exist.</dd></dl>
 <h3>unsigned hwloc_get_nbobjs_by_depth (<code>hwloc_topology_t</code> topology, unsigned depth)</h3>
 <p> Returns the width of level at depth depth.</p>
 <h3>static int hwloc_get_nbobjs_by_type (<code>hwloc_topology_t</code> topology, <code>hwloc_obj_type_t</code> type) [inline], [static]</h3>

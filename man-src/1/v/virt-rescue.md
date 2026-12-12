@@ -63,31 +63,26 @@ virt - rescue[--options] - d domname virt - rescue[--options] - a disk.img[-a di
 <p> This tool is just designed for quick interactive hacking on a virtual machine. For more structured access to a virtual machine disk image, you should use <i>guestfs</i>(3). To get a structured shell that you can use to make scripted changes to guests, use <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display brief help.</dd>
 <dt><code>-a</code> file</dt>
-<dd>
-</dd><dt><code>&#8211;add</code> file</dt>
+<dt><code>--add</code> file</dt>
 <dd> Add <i>file</i> which should be a disk image from a virtual machine. If the virtual machine has multiple block devices, you must supply all of them with separate <i>-a</i> options. </dd>
 <p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>&#8211;format=..</i> option.</p>
 <dt><code>-a </code><code>URI</code></dt>
-<dd>
-</dd><dt><code>&#8211;add </code><code>URI</code></dt>
+<dt><code>--add </code><code>URI</code></dt>
 <dd> Add a remote disk. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
-<dt><code>&#8211;append kernelopts</code></dt>
+<dt><code>--append kernelopts</code></dt>
 <dd> Pass additional options to the rescue kernel.</dd>
 <dt><code>-c</code> URI</dt>
-<dd>
-</dd><dt><code>&#8211;connect</code> URI</dt>
+<dt><code>--connect</code> URI</dt>
 <dd> If using libvirt, connect to the given <i></i><i>URI</i><i></i>. If omitted, then we connect to the default libvirt hypervisor. </dd>
 <p> If you specify guest block devices directly (<i>-a</i>), then libvirt is not used at all.</p>
 <dt><code>-d</code> guest</dt>
-<dd>
-</dd><dt><code>&#8211;domain</code> guest</dt>
+<dt><code>--domain</code> guest</dt>
 <dd> Add all the disks from the named libvirt guest. Domain UUIDs can be used instead of names.</dd>
-<dt><code>&#8211;format=raw|qcow2|..</code></dt>
-<dd>
-</dd><dt><code>&#8211;format</code></dt>
+<dt><code>--format=raw|qcow2|..</code></dt>
+<dt><code>--format</code></dt>
 <dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>&#8211;format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
 <p> For example: </p>
 <pre>
@@ -100,40 +95,34 @@ virt - rescue[--options] - d domname virt - rescue[--options] - a disk.img[-a di
 <p> forces raw format (no auto-detection) for <i>disk.img</i> and reverts to auto-detection for <i>another.img</i>. </p>
 <p> If you have untrusted raw-format guest disk images, you should use this option to specify the disk format. This avoids a possible security problem with malicious guests (CVE-2010-3851).</p>
 <dt><code>-m </code><code>MB</code></dt>
-<dd>
-</dd><dt><code>&#8211;memsize </code><code>MB</code></dt>
+<dt><code>--memsize </code><code>MB</code></dt>
 <dd> Change the amount of memory allocated to the rescue system. The default is set by libguestfs and is small but adequate for running system tools. The occasional program might need more memory. The parameter is specified in megabytes.</dd>
-<dt><code>&#8211;network</code></dt>
+<dt><code>--network</code></dt>
 <dd> Enable QEMU user networking in the guest. See &#8220;NETWORK&#8221;.</dd>
 <dt><code>-r</code></dt>
-<dd>
-</dd><dt><code>&#8211;ro</code></dt>
+<dt><code>--ro</code></dt>
 <dd> Open the image read-only. </dd>
 <p> The option must always be used if the disk image or virtual machine might be running, and is generally recommended in cases where you don&#8217;t need write access to the disk. </p>
 <p> See also &#8220;OPENING DISKS FOR READ AND WRITE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</p>
-<dt><code>&#8211;scratch</code></dt>
-<dd>
-</dd><dt><code>&#8211;scratch=N</code></dt>
+<dt><code>--scratch</code></dt>
+<dt><code>--scratch=N</code></dt>
 <dd> The <i>&#8211;scratch</i> option adds a large scratch disk to the rescue appliance. <i>&#8211;scratch=N</i> adds <tt>&quot;N&quot;</tt> scratch disks. The scratch disk(s) are deleted automatically when virt-rescue exits. </dd>
 <p> You can also mix <i>-a</i>, <i>-d</i> and <i>&#8211;scratch</i> options. The scratch disk(s) are added to the appliance in the order they appear on the command line.</p>
-<dt><code>&#8211;selinux</code></dt>
+<dt><code>--selinux</code></dt>
 <dd> This option is provided for backwards compatibility and does nothing.</dd>
-<dt><code>&#8211;smp</code> N</dt>
+<dt><code>--smp</code> N</dt>
 <dd> Enable N ≥ 2 virtual CPUs in the rescue appliance.</dd>
-<dt><code>&#8211;suggest</code></dt>
+<dt><code>--suggest</code></dt>
 <dd> Inspect the disk image and suggest what mount commands should be used to mount the disks. You should use the <i>&#8211;suggest</i> option in a second terminal, then paste the commands into another virt-rescue. </dd>
 <p> This option implies <i>&#8211;ro</i> and is safe to use even if the guest is up or if another virt-rescue is running.</p>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Enable verbose messages for debugging.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version number and exit.</dd>
 <dt><code>-w</code></dt>
-<dd>
-</dd><dt><code>&#8211;rw</code></dt>
+<dt><code>--rw</code></dt>
 <dd> This changes the <i>-a</i> and <i>-d</i> options so that disks are added and mounts are done read-write. </dd>
 <p> See &#8220;OPENING DISKS FOR READ AND WRITE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</p>
 <dt><code>-x</code></dt>
@@ -213,12 +202,9 @@ virt - rescue[--options] - d domname virt - rescue[--options] - a disk.img[-a di
 <h2>FILES</h2>
 <dl>
 <dt>$XDG_CONFIG_HOME/libguestfs/libguestfs-tools.conf</dt>
-<dd>
-</dd><dt>$HOME/.libguestfs-tools.rc</dt>
-<dd>
-</dd><dt>$XDG_CONFIG_DIRS/libguestfs/libguestfs-tools.conf</dt>
-<dd>
-</dd><dt>/etc/libguestfs-tools.conf</dt>
+<dt>$HOME/.libguestfs-tools.rc</dt>
+<dt>$XDG_CONFIG_DIRS/libguestfs/libguestfs-tools.conf</dt>
+<dt>/etc/libguestfs-tools.conf</dt>
 <dd> This configuration file controls the default read-only or read-write mode (<i>&#8211;ro</i> or <i>&#8211;rw</i>). </dd>
 <p> See <i><a href="/docs/linux/man/5-libguestfs-tools-conf/">libguestfs-tools.conf</a></i>(5).</dl>
 <h2>SEE ALSO</h2>

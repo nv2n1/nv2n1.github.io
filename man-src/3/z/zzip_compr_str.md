@@ -4,6 +4,7 @@ name: "zzip_compr_str"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_compr_str/"
+description: "zzip_compr_str - ..."
 ---
 
 zzip_compr_str - ...

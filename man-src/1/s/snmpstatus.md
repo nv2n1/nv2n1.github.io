@@ -17,8 +17,7 @@ description: "snmpstatus – retrieves a fixed set of management information fro
 <p> See the <i><a href="/docs/linux/man/1-snmpcmd/">snmpcmd</a>(1)</i> manual page for a full list of the possible formats for AGENT. </p>
 <p> The information returned is:</p>
 <dl>
-<dt>
-</dt><dd> The IP address of the entity.<br/>
+<dd> The IP address of the entity.<br/>
  A textual description of the entity (sysDescr.0)<br/>
  The uptime of the entity&#8217;s SNMP agent (sysUpTime.0)<br/>
  The sum of received packets on all interfaces (ifInUCastPkts.* + ifInNUCastPkts.*)<br/>

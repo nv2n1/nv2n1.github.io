@@ -13,7 +13,7 @@ description: "pki-server – Command-Line Interface for performing administrativ
 <h2>Description</h2>
 <p>The <code>pki-server</code> command provides a command-line interface allowing administrators to perform various administrative operations on the Certificate System instances. These services include starting/stopping instances, enabling/disabling subsystems, performing certain migrations and enabling/disabling startup using <code>nuxwdog</code>. Operations are performed using file system utilities, and can only be performed by an administrative user on the local host. This utility does not connect to any of the subsystem&#8217;s WEB or REST interfaces. </p>
 <h2>Cli Options</h2>
-<p><code>&#8211;help</code> Prints additional help information.</p>
+<p><code>--help</code> Prints additional help information.</p>
 <dl>
 <dt><code>-d</code></dt>
 <dd>Displays debug information.</dd>
@@ -22,7 +22,7 @@ description: "pki-server – Command-Line Interface for performing administrativ
 </dl>
 <h2>Operations</h2>
 <p>To view available commands and options, simply type <code>pki-server</code>. </p>
-<p> Some commands have sub-commands. To view the sub-commands, type <code>pki-server &lt;command&gt;</code>. To view each command&#8217;s usage, type <code> pki-server &lt;command&gt; &#8211;help</code>.</p>
+<p> Some commands have sub-commands. To view the sub-commands, type <code>pki-server &lt;command&gt;</code>. To view each command&#8217;s usage, type <code> pki-server &lt;command&gt; --help</code>.</p>
 <h2>Files</h2>
 <p><i>/usr/sbin/pki-server</i></p>
 <h2>See Also</h2>

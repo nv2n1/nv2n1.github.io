@@ -4,6 +4,7 @@ name: "stdfilesystempathstringstdfilesystempathwstringstdfilesystempathu8strings
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystempathstringstdfilesystempathwstringstdfilesystempathu8stringstdfilesystempathu16stringstdfilesystempathu32string/"
+description: "std::filesystem::path::string,std::filesystem::path::wstring,std::filesystem::path::u8string,std::filesystem::path::u16string,std::filesystem::path::u32strin..."
 ---
 
 std::filesystem::path::string,std::filesystem::path::wstring,std::filesystem::path::u8string,std::filesystem::path::u16string,std::filesystem::path::u32string - std::filesystem::path::string,std::filesystem::path::wstring,std::filesystem::path::u8string,std::filesystem::path::u16string,std::filesystem::path::u32string
@@ -96,9 +97,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;File contents 
-&nbsp;<wbr>&nbsp;File name in narrow multibyte encoding: 要らない.txt 
-&nbsp;<wbr>&nbsp;File name in wide encoding: 要らない.txt
+&nbsp;&nbsp;File contents 
+&nbsp;&nbsp;File name in narrow multibyte encoding: 要らない.txt 
+&nbsp;&nbsp;File name in wide encoding: 要らない.txt
 
 <h2>See also</h2>
 

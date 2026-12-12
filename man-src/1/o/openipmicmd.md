@@ -15,7 +15,7 @@ description: "openipmicmd – An IPMI Command Interface"
 <p> The <code>openipmicmd</code> program allows a user to execute direct IPMI commands. It can work with direct interface with the OpenIPMI driver or with IPMI LAN interfaces. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-k&nbsp;<wbr></code><i>entry-to-execute</i></dt>
+<dt><code>-k&nbsp;</code><i>entry-to-execute</i></dt>
 <dd> Execute a single command an exit. </dd>
 <dt><code>&lt;connection parms&gt;</code></dt>
 <dd> The parameters for the connection depend on the connection type. These are all described in openipmi_conparms (7) </dd>

@@ -15,13 +15,13 @@ description: "monodevelop – Free GNOME Development Environment"
 <p> <code>monodevelop</code> Free GNOME Development Environment</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Run mono in debug mode</dd>
-<dt><code>&#8211;trace</code></dt>
+<dt><code>--trace</code></dt>
 <dd> Run mono in trace mode</dd>
-<dt><code>&#8211;profile</code></dt>
+<dt><code>--profile</code></dt>
 <dd> Run mono in profile mode</dd>
-<dt><code>&#8211;new-window</code></dt>
+<dt><code>--new-window</code></dt>
 <dd> force MD to open a new instance instead of passing to a running one. This option is forced if opening a combine.</dd></dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <dl>

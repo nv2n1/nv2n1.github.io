@@ -25,7 +25,7 @@ description: "delve – Inspect the contents of a Xapian database"
 <dd> for posting list(s)</dd>
 <dt><code>-t</code> &lt;term&gt; <code>-r</code> &lt;recno&gt;</dt>
 <dd> for position list(s)</dd>
-<dt><code>-s</code>, <code>&#8211;stemmer</code>=<i>LANG</i></dt>
+<dt><code>-s</code>, <code>--stemmer</code>=<i>LANG</i></dt>
 <dd> set the stemming language, the default is &#8216;none&#8217;</dd>
 <dt><code>-1</code></dt>
 <dd> output one list entry per line</dd>
@@ -41,8 +41,8 @@ description: "delve – Inspect the contents of a Xapian database"
 <dd> extra info (wdf and len for postlist; wdf and termfreq for termlist; number of terms for db; termfreq when showing all terms)</dd>
 <dt><code>-vv</code></dt>
 <dd> even more info (also show collection freq and wdf upper bound for terms)</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit </dd>
 </dl>

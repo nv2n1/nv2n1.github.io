@@ -120,8 +120,7 @@ filter = test[test.method=POST, baduseragents=&quot;badagent|&lt;known/baduserag
 <dd>action(s) from <i>/etc/fail2ban/action.d/</i> without the <i>.conf</i>/<i>.local</i> extension.<br/>
  Arguments can be passed to actions to override the default values from the [Init] section in the action file. Arguments are specified by:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>[name=value,name2=value,name3=&quot;values,values&quot;] </dd>
 </dl>
 <p> Values can also be quoted (required when value includes a &quot;,&quot;). More that one action can be specified (in separate lines).</dl>
@@ -188,8 +187,8 @@ action = smtp.py[dest=chris [at] example.com, actname=smtp-chris]
 <p> Commands specified in the [Definition] section are executed through a system shell so shell redirection and process control is allowed. The commands should return 0, otherwise error would be logged. Moreover if <code>actioncheck</code> exits with non-0 status, it is taken as indication that firewall status has changed and fail2ban needs to reinitialize itself (i.e. issue <code>actionstop</code> and <code>actionstart</code> commands). Tags are enclosed in &lt;&gt;. All the elements of [Init] are tags that are replaced in all action commands. Tags can be added by the <code>fail2ban-client</code> using the &quot;set &lt;JAIL&gt; action &lt;ACT&gt;&quot; command. <code>&lt;br&gt;</code> is a tag that is always a new line (
 ). </p>
 <p> More than a single command is allowed to be specified. Each command needs to be on a separate line and indented with whitespace(s) without blank lines. The following example defines two commands to be executed. </p>
-<p>&nbsp;<wbr>actionban&nbsp;<wbr>=&nbsp;<wbr>iptables -I fail2ban-&lt;name&gt;&nbsp;<wbr>&#8211;source&nbsp;<wbr>&lt;ip&gt;&nbsp;<wbr>-j DROP<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>echo ip=&lt;ip&gt;, match=&lt;match&gt;, time=&lt;time&gt;&nbsp;<wbr>&gt;&gt;&nbsp;<wbr>/var/log/fail2ban.log</p>
+<p>&nbsp;actionban&nbsp;=&nbsp;iptables -I fail2ban-&lt;name&gt;&nbsp;&#8211;source&nbsp;&lt;ip&gt;&nbsp;-j DROP<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;echo ip=&lt;ip&gt;, match=&lt;match&gt;, time=&lt;time&gt;&nbsp;&gt;&gt;&nbsp;/var/log/fail2ban.log</p>
 <h3>Action Tags</h3>
 <p>The following tags are substituted in the actionban, actionunban and actioncheck (when called before actionban/actionunban) commands.</p>
 <dl>

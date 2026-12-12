@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-funimageget/"
 description: "FunImageGet – get an image or image section"
 ---
 
-<p> <code>FunImageGet &#8211; get an image or image section</code></p>
+<p> <code>FunImageGet -- get an image or image section</code></p>
 <h2>SYNOPSIS</h2>
 <pre><code>
 #include &lt;funtools.h&gt;

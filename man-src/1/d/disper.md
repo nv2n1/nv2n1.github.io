@@ -16,54 +16,51 @@ description: "disper – on-the-fly display switcher"
 <p> There is the option to either clone all detected displays, or extend the desktop to them. Resolutions are automatically detected by default. For cloning, the highest resolution supported by all displays devices is chosen; for extending every display device gets its preferred or highest supported resolution. For special setups requiring more detailed control, one can still use the vendor-supplied display configuration utilities.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show program&#8217;s version number and exit</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> show this help message and exit</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> show what&#8217;s happening</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> be quiet and only show errors</dd>
-<dt><code>-r</code> RESOLUTION, <code>&#8211;resolution</code>=<i>RESOLUTION</i></dt>
+<dt><code>-r</code> RESOLUTION, <code>--resolution</code>=<i>RESOLUTION</i></dt>
 <dd> set resolution, e.g. &quot;800&#215;600&quot;, or &quot;auto&quot; to detect the display&#8217;s preferred resolution, &quot;max&quot; to use the maximum resolution advertised, or &quot;off&quot; to disable the display entirely. For extend it is possible to enter a single resolution for all displays or a commaseparated list of resolutions (one for each display). Beware that many displays advertise resolutions they can not fully show, so &quot;max&quot; is not advised.</dd>
-<dt><code>-d</code> DISPLAYS, <code>&#8211;displays</code>=<i>DISPLAYS</i></dt>
+<dt><code>-d</code> DISPLAYS, <code>--displays</code>=<i>DISPLAYS</i></dt>
 <dd> comma-separated list of displays to operate on, or &quot;auto&quot; to detect; the first is the primary display.</dd>
-<dt><code>-t</code> DIRECTION, <code>&#8211;direction</code>=<i>DIRECTION</i></dt>
+<dt><code>-t</code> DIRECTION, <code>--direction</code>=<i>DIRECTION</i></dt>
 <dd> where to extend displays: &quot;left&quot;, &quot;right&quot;, &quot;top&quot;, or &quot;bottom&quot;</dd>
-<dt><code>&#8211;scaling</code>=<i>SCALING</i></dt>
+<dt><code>--scaling</code>=<i>SCALING</i></dt>
 <dd> flat-panel scaling mode: &quot;default&quot;, &quot;native&quot;, &quot;scaled&quot;, &quot;centered&quot;, or &quot;aspect-scaled&quot;</dd>
-<dt><code>&#8211;plugins</code>=<i>PLUGINS</i></dt>
+<dt><code>--plugins</code>=<i>PLUGINS</i></dt>
 <dd> comma-separated list of plugins to enable. Special names: &quot;user&quot; for all user plugins in ~/.config/disper/hooks; &quot;all&quot; for all plugins found; &quot;none&quot; for no plugins.</dd>
-<dt><code>&#8211;cycle-stages</code>=<i>CYCLE_STAGES</i></dt>
+<dt><code>--cycle-stages</code>=<i>CYCLE_STAGES</i></dt>
 <dd> colon-separated list command-line arguments to cycle through; &quot;-S:-c:-s&quot; by default</dd></dl>
 <h2>ACTIONS</h2>
 <dl>
 <dt>Select exactly one of the following actions</dt>
-<dd>
-</dd><dt><code>-l</code>, <code>&#8211;list</code></dt>
+<dt><code>-l</code>, <code>--list</code></dt>
 <dd> list the attached displays</dd>
-<dt><code>-s</code>, <code>&#8211;single</code></dt>
+<dt><code>-s</code>, <code>--single</code></dt>
 <dd> only enable the primary display</dd>
-<dt><code>-S</code>, <code>&#8211;secondary</code></dt>
+<dt><code>-S</code>, <code>--secondary</code></dt>
 <dd> only enable the secondary display</dd>
-<dt><code>-c</code>, <code>&#8211;clone</code></dt>
+<dt><code>-c</code>, <code>--clone</code></dt>
 <dd> clone displays</dd>
-<dt><code>-e</code>, <code>&#8211;extend</code></dt>
+<dt><code>-e</code>, <code>--extend</code></dt>
 <dd> extend displays</dd>
-<dt><code>-p</code>, <code>&#8211;export</code></dt>
+<dt><code>-p</code>, <code>--export</code></dt>
 <dd> export current settings to standard output</dd>
-<dt><code>-i</code>, <code>&#8211;import</code></dt>
+<dt><code>-i</code>, <code>--import</code></dt>
 <dd> import current settings from standard input</dd>
-<dt><code>-C</code>, <code>&#8211;cycle</code></dt>
+<dt><code>-C</code>, <code>--cycle</code></dt>
 <dd> cycle through the list of cycle stages</dd></dl>
 <h2>FILES</h2>
 <p> <i>$XDG_CONFIG_HOME/disper/config</i> or <i>~/.config/disper/config</i> or <i>~/.disper/config</i></p>
 <dl>
-<dt>
-</dt><dd> Default command-line options to include at each disper invocation. Multiple lines are concatenated, and lines starting with <code>#</code> are ignored. A typical example might include:</dd>
+<dd> Default command-line options to include at each disper invocation. Multiple lines are concatenated, and lines starting with <code>#</code> are ignored. A typical example might include:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # enable all plugins in ~/.config/disper/hooks
 --plugins=user
@@ -74,24 +71,21 @@ description: "disper – on-the-fly display switcher"
 </dl>
 <p> <i>$XDG_CONFIG_HOME/disper/hooks/</i> or <i>~/.config/disper/hooks/</i> or <i>~/.disper/hooks/</i></p>
 <dl>
-<dt>
-</dt><dd> Directory containing user hooks. These can be enabled with the <code>&#8211;plugins</code> option.</dd></dl>
+<dd> Directory containing user hooks. These can be enabled with the <code>--plugins</code> option.</dd></dl>
 <p> <i>/usr/share/disper/hooks/</i></p>
 <dl>
-<dt>
-</dt><dd> Directory containing system hooks. User hooks take preference of system hooks or plugins.</dd></dl>
+<dd> Directory containing system hooks. User hooks take preference of system hooks or plugins.</dd></dl>
 <h2>CYCLE</h2>
-<p> There is a possibility to cycle between different setups with a single disper invocation using the option <code>&#8211;cycle</code>. The options to cycle through are specified by the option <code>&#8211;cycle-stages</code>, which consists of a colon-separated list of disper options. To alternate, for example, between clone and extend, one could use</p>
+<p> There is a possibility to cycle between different setups with a single disper invocation using the option <code>--cycle</code>. The options to cycle through are specified by the option <code>--cycle-stages</code>, which consists of a colon-separated list of disper options. To alternate, for example, between clone and extend, one could use</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>disper --cycle-stages='-e : -c' --cycle</code>
 </pre>
 </dd></dl>
 <p> Currently the last selected stage is stored in the file <i>$XDG_CONFIG_HOME/disper/last_cycle_stage</i> (actually the file <i>last_cycle_stage</i> in the directory of the last configuration file read). This means that when display configuration is modified by something else than disper (for example by restarting the computer), cycling will continue from where it was last time, not necessarily from the current display configuration. This is something that may change in the future.</p>
 <h2>PLUGINS</h2>
-<p> It is possible to execute user-supplied hooks on display switch, for example to display a notification or change the wallpaper. Which ones are enabled is specified by the <code>&#8211;plugins</code> option. System hooks are located in <code>/usr/share/disper/hooks/</code> while user hooks should be placed in <code>$XDG_CONFIG_HOME/disper/hooks</code> (or <code>~/.config/disper/hooks/</code> or <code>~/.disper/hooks/</code>). </p>
+<p> It is possible to execute user-supplied hooks on display switch, for example to display a notification or change the wallpaper. Which ones are enabled is specified by the <code>--plugins</code> option. System hooks are located in <code>/usr/share/disper/hooks/</code> while user hooks should be placed in <code>$XDG_CONFIG_HOME/disper/hooks</code> (or <code>~/.config/disper/hooks/</code> or <code>~/.disper/hooks/</code>). </p>
 <p> Each hook is an executable file (which includes scripts). The following environment variables are available when invoked:</p>
 <dl>
 <dt><i>DISPER_VERSION</i></dt>

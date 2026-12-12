@@ -31,7 +31,7 @@ description: "traceroute – trace the route to a host"
 <dd> Use the destination <i>port</i> port (default is 33434).</dd>
 <dt><code>-q , -tries = </code><i>num</i></dt>
 <dd> Send <i>num</i> probe packets per hop (default is 3).</dd>
-<dt><code>&#8211;resolve-hostnames</code></dt>
+<dt><code>--resolve-hostnames</code></dt>
 <dd> Resolve hostnames.</dd>
 <dt><code>-t , -tos = </code><i>class</i></dt>
 <dd> Set the type of service (TOS) to <i>class</i></dd>
@@ -39,7 +39,7 @@ description: "traceroute – trace the route to a host"
 <dd> Wait <i>timeout</i> seconds for responses (default is 3).</dd>
 <dt><code>-? , -help</code></dt>
 <dd> Give this help list.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Give a short usage message.</dd>
 <dt><code>-V , -version</code></dt>
 <dd> Print program version.</dd></dl>

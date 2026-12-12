@@ -11,8 +11,7 @@ description: "Java IDL: Transient Naming Service – tnameserv"
 <p> This document discusses using the Java IDL Transient Naming Service, <i>tnameserv</i>. Java IDL also includes the Object Request Broker Daemon (ORBD). ORBD is a daemon process containing a Bootstrap Service, a Transient Naming Service, a <code>Persistent</code> Naming Service, and a Server Manager. The Java IDL tutorials all use ORBD, however, you can substitute <i>tnameserv</i> for <i>orbd</i> in any of the examples that use a Transient Naming Service. For documentation on the <i>orbd</i> tool, link to its orbd(1) or the <i>Java IDL Naming Service Included with ORBD</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/idl/jidlNaming.html">http://docs.oracle.com/javase/7/docs/technotes/guides/idl/jidlNaming.html</a> topic. </p>
 <p> Topics in this section include: </p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>o</dt>
 <dd>Java IDL Transient Naming Service</dd>
 <dt>o</dt>
@@ -42,8 +41,7 @@ description: "Java IDL: Transient Naming Service – tnameserv"
 <p> For the client and server to find the Naming Service, they must be made aware of the port number and host on which the naming service is running. Do this by setting the <i>org.omg.CORBA.ORBInitialPort</i> and <i>org.omg.CORBA.ORBInitialHost</i> properties in the client and server files to the machine name and port number on which the Naming Service is running. An example of this is shown in <i>The Hello World Example Using RMI-IIOP</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/rmi-iiop/rmiiiopexample.html.">http://docs.oracle.com/javase/7/docs/technotes/guides/rmi-iiop/rmiiiopexample.html.</a> You could also use the command line options <i>-ORBInitialPort</i> <i>nameserverport#</i> and <i>-ORBInitialHost</i> <i>nameserverhostname</i> to tell the client and server where to find the Naming Service. <i>Java IDL: Running the Hello World Example on TWO Machines</i> @ <a rel="nofollow" href="http://docs.oracle.com/javase/7/docs/technotes/guides/idl/tutorial/jidl2machines.html">http://docs.oracle.com/javase/7/docs/technotes/guides/idl/tutorial/jidl2machines.html</a> shows one way of doing this using the command line option. </p>
 <p> For example, suppose the Transient Naming Service, <i>tnameserv</i> is running on port 1050 on host <i>nameserverhost</i>. The client is running on host <i>clienthost</i> and the server is running on host <i>serverhost</i>. </p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>o</dt>
 <dd>Start <i>tnameserv</i> on the host <i>nameserverhost</i>, as follows: </dd>
 <pre><code> tnameserv -ORBInitialPort 1050</code></pre>
@@ -58,8 +56,7 @@ description: "Java IDL: Transient Naming Service – tnameserv"
 <h3>The -J option</h3>
 <p>This command-line option is available for use with <i>tnameserve</i>:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>-Joption</dt>
 <dd>Pass <i>option</i> to the Java virtual machine, where <i>option</i> is one of the options described on the reference page for <a href="/docs/linux/man/1-java/">java</a>(1). For example, <code>-J-Xms48m</code> sets the startup memory to 48 megabytes. It is a common convention for <code>-J</code> to pass options to the underlying virtual machine.</dd></dl>
 </dl>
@@ -68,20 +65,17 @@ description: "Java IDL: Transient Naming Service – tnameserv"
 <h2>Sample Client: Adding Objects to the Namespace</h2>
 <p>The following sample program illustrates how to add names to the namespace. It is a self-contained Transient Naming Service client that creates the following simple tree. </p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>o</dt>
 <dd><tt>Initial Naming Context</tt></dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd><code>plans</code></dd>
 <dt>*</dt>
 <dd><tt>Personal</tt></dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&#8211;</dt>
 <dd><code>calendar</code></dd>
 <dt>&#8211;</dt>
@@ -176,4 +170,4 @@ bindings[i].binding_name[lastIx].id);
  }
  }
 }</code></pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

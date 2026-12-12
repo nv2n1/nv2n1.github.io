@@ -4,6 +4,7 @@ name: "pipe_buf_release"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pipe_buf_release/"
+description: "pipe_buf_release - put a reference to a pipe_buffer"
 ---
 
 pipe_buf_release - put a reference to a pipe_buffer
@@ -15,7 +16,7 @@ pipe_buf_release - put a reference to a pipe_buffer
 <h2>Arguments</h2>
 
 <i>pipe</i>
-<dl><dd></dd><dd>the pipe that the buffer belongs to</dd></dl>
+<dl><dd>the pipe that the buffer belongs to</dd></dl>
  
 
  <i>buf</i>

@@ -26,25 +26,23 @@ description: "xpbsmon – GUI for displaying, monitoring the nodes/execution hos
 <p> <code>xpbsmon</code> can be run either as a regular user or superuser. If you run it with less privilege, you may not be able to see all the information for a node. If it is executed as a regular user, you should still be able to see what jobs are running on what nodes, possibly state and properties as these information are obtained by xpbsmon talking directly to the specified server. If you want other system resource values, it may require special privilege since xpbsmon will have to talk directly to the pbs_mom of a node. In addition, the host where xpbsmon was running must also have been given explicit access permission by the mom (unless the GUI is running on the same host where mom is running). This is done done by updating the $clienthost and/or the $restricted parameter on the mom&#8217;s configuration file. </p>
 <p> To run <code>xpbsmon</code>, type:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code> </p>
 </dd></dl>
 <p> If you are running the GUI and only interested in jobs data, then be sure to set all the nodes&#8217; type to NOMOM in the Pref</code> dialog box.</p>
 <h2>THE XPBSMON DISPLAY</h2>
 <p> This section describes the main parts of the <code>xpbsmon</code> display. The main window is composed of 3 distinct areas (subwindows) arranged vertically (one on top of another) in the following order:</p>
 <dl>
-<dt>
-</dt><dd> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1) Menu<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>2) Site Information<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>3) Info
+<dd> &nbsp;&nbsp;&nbsp;1) Menu<br/>
+ &nbsp;&nbsp;&nbsp;2) Site Information<br/>
+ &nbsp;&nbsp;&nbsp;3) Info
 </dd></dl>
 <p> <code>Menu</code>. The Menu area is composed of a row of command buttons that signal some action with a click of the left mouse button. The buttons are:</p>
 <dl>
 <dl>
 <dt>Site..</dt>
 <dd>
-&nbsp;<wbr>displays a popup menu containing the list of PBS sites that have been added using the Sites Preferences window. Simply drag your mouse and release to the site name whose servers/nodes information you would like to see.</dd>
+&nbsp;displays a popup menu containing the list of PBS sites that have been added using the Sites Preferences window. Simply drag your mouse and release to the site name whose servers/nodes information you would like to see.</dd>
 <dt>Pref..</dt>
 <dd> brings up various dialog boxes for specifying the list of sites, servers on each site, nodes that are known to a server, and the system resource queries to be sent to a node&#8217;s pbs_mom daemon.</dd>
 <dt>Auto Update..</dt>
@@ -114,20 +112,16 @@ description: "xpbsmon – GUI for displaying, monitoring the nodes/execution hos
 <dt>6.</dt>
 <dd> If you need to monitor certain system resource parameters for each of the nodes, you need to specify query expressions containing resource queries to be sent to the individual PBS moms. For example, if you want to obtain memory usage, then select a node from the Nodes list, click on the <code>query..</code> button that accompanies the Nodes list, and this would bring up the Query Table dialog. Specify the following input: </dd>
 <dl>
-<dt>
-</dt><dd> Query_Expr: (availmem/totmem) * 100<br/>
+<dd> Query_Expr: (availmem/totmem) * 100<br/>
  Display_Info: Memory Usage:<br/>
  Display_Type: SCALE</dd></dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The above says to display the result of the &quot;Query_Expr&quot; in a scale widget calibrated over 100. The queries &quot;availmem&quot; and &quot;totmem&quot; will be sent to the PBS mom, and the expression is evaluated upon receiving all results from the mom. If you want to display the result of another query, say &quot;loadave&quot;, directly, then specify the following: </p>
 </dd><dl>
-<dt>
-</dt><dd> Query_Expr: loadave<br/>
+<dd> Query_Expr: loadave<br/>
  Display_Info: Load Average:<br/>
  Display_Type: TEXT</dd></dl>
-<dt>
-</dt><dd>
+<dd>
 <p> NOTE: For a list of queries that can be sent to a pbs_mom, please click on the <code>Help</code> button on the Query table window.</dd></dl>
 </dl>
 <dt>CASE 2: Jobs Exclusive Environment</dt>
@@ -214,16 +208,13 @@ description: "xpbsmon – GUI for displaying, monitoring the nodes/execution hos
 <dt>*nodeScaleFactor</dt>
 <dd> tells how much bigger you want the scale item on the canvas to appear. (1 means to keep size as is)</dd>
 <dt>*nodeBoxFullMaxWidth</dt>
-<dd>
-</dd><dt>*nodeBoxFullMaxHeight</dt>
+<dt>*nodeBoxFullMaxHeight</dt>
 <dd> maximum width and height (in pixels) of a node box in FULL mode.</dd>
 <dt>*nodeBoxIconMaxWidth</dt>
-<dd>
-</dd><dt>*nodeBoxIconMaxHeight</dt>
+<dt>*nodeBoxIconMaxHeight</dt>
 <dd> maximum width and height (in pixels) of a node box in ICON mode.</dd>
 <dt>*nodeBoxMirrorMaxWidth</dt>
-<dd>
-</dd><dt>*nodeBoxMirrorMaxHeight</dt>
+<dt>*nodeBoxMirrorMaxHeight</dt>
 <dd> maximum width and height (in pixels) of a node box displayed on a separate window (after it has been clicked with the mouse to obtain a bigger view)</dd>
 <dt>*nodeBoxMirrorScaleFactor</dt>
 <dd> tells how much bigger you want the scale item on the canvas to appear while the node box is displayed on a separate window (1 means to keep size as is)</dd></dl>
@@ -263,8 +254,7 @@ description: "xpbsmon – GUI for displaying, monitoring the nodes/execution hos
 <dt>*mediumRelief</dt>
 <dd> how the server box appears visually (style).</dd>
 <dt>*serverBoxMaxWidth</dt>
-<dd>
-</dd><dt>*serverBoxMaxHeight</dt>
+<dt>*serverBoxMaxHeight</dt>
 <dd> maximum width and height (in pixels) of a server box.</dd>
 <dt>*serverBoxMaxNumNodeBoxesPerRow</dt>
 <dd> maximum # of node boxes to appear in a row within a canvas.</dd></dl>
@@ -333,7 +323,7 @@ description: "xpbsmon – GUI for displaying, monitoring the nodes/execution hos
 <dd> the separator character for each input within a curly-bracketed line of input of *siteInfo.</dd>
 <dt>*sitesInfo</dt>
 <dd> {&lt;site1name&gt;&lt;sep&gt;&lt;site1-display-type&gt;&lt;sep&gt;&lt;server-name&gt;&lt;sep&gt;&lt;server-display-label&gt;&lt;sep&gt;&lt;nodename&gt;&lt;sep&gt;&lt;nodetype&gt;&lt;sep&gt;&lt;node-query-expr&gt;} </dd>
-<p>&nbsp;<wbr>. . .<br/>
+<p>&nbsp;. . .<br/>
  {&lt;site2name&gt;&lt;sep&gt;&lt;site2-display-type&gt;&lt;sep&gt;&lt;server-name&gt;&lt;sep&gt;&lt;server-display-label&gt;&lt;sep&gt;&lt;nodename&gt;&lt;sep&gt;&lt;nodetype&gt;&lt;sep&gt;&lt;node-query-expr&gt;} </p>
 <p> information about a site where &lt;site1-display-type&gt; can be either {FULL,ICON}, &lt;nodetype&gt; can be {MOM, NOMOM}, and &lt;node-query-expr&gt; has the format: </p>
 <p> { {&lt;expr&gt;} {expr-label} &lt;output-format&gt;} </p>
@@ -346,8 +336,7 @@ description: "xpbsmon – GUI for displaying, monitoring the nodes/execution hos
 <p> If the xpbsmon command fails, the command exits with a value greater than zero. </p>
 <p> If xpbsmon is querying a host running a server with an incompatible version, you may see the following messages:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Internal error: pbsstatnode: End of File (15031) </p>
 </dd></dl>
 <p> The above message can be safely ignored.</p>

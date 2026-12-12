@@ -13,8 +13,7 @@ description: "iscsi_block_scsi_eh – block scsi eh until session state has tran
 <h2>Arguments</h2>
 <p><i>cmd</i></p>
 <dl>
-<dd>
-</dd><dd>scsi cmd passed to scsi eh handler</dd></dl>
+<dd>scsi cmd passed to scsi eh handler</dd></dl>
 <h2>Description</h2>
 <p>If the session is down this function will wait for the recovery timer to fire or for the session to be logged back in. If the recovery timer fires then FAST_IO_FAIL is returned. The caller should pass this error value to the scsi eh.</p>
 <h2>Authors</h2>

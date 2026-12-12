@@ -13,8 +13,7 @@ description: "proc_scsi_open – glue function"
 <h2>Arguments</h2>
 <p><i>inode</i></p>
 <dl>
-<dd>
-</dd><dd>not used</dd></dl>
+<dd>not used</dd></dl>
 <p> <i>file</i></p>
 <dl>
 <dd>passed to <code>single_open</code></dd></dl>

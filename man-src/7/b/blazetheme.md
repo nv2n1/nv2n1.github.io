@@ -18,40 +18,40 @@ description: "blazetheme – an introduction to BlazeBlogger theme creation"
 <p> <i>List of Head Placeholders</i> </p>
 <p> These are the placeholders that usually appear in the HEAD section of the HTML/XHTML document.</p>
 <dl>
-<dt><code>&lt;!&#8211; content-type &#8211;&gt;</code></dt>
+<dt><code>&lt;!-- content-type --&gt;</code></dt>
 <dd>The Content-Type META tag.</dd>
-<dt><code>&lt;!&#8211; generator &#8211;&gt;</code></dt>
+<dt><code>&lt;!-- generator --&gt;</code></dt>
 <dd>The Generator META tag.</dd>
-<dt><code>&lt;!&#8211; date &#8211;&gt;</code></dt>
+<dt><code>&lt;!-- date --&gt;</code></dt>
 <dd>The Date META tag.</dd>
-<dt><code>&lt;!&#8211; stylesheet &#8211;&gt;</code></dt>
+<dt><code>&lt;!-- stylesheet --&gt;</code></dt>
 <dd>The Stylesheet LINK tag.</dd>
-<dt><code>&lt;!&#8211; rss &#8211;&gt;</code></dt>
+<dt><code>&lt;!-- rss --&gt;</code></dt>
 <dd>The RSS feed LINK tag.</dd>
-<dt><code>&lt;!&#8211; page-title &#8211;&gt;</code></dt>
+<dt><code>&lt;!-- page-title --&gt;</code></dt>
 <dd>Current page title, usually used inside TITLE element.</dd></dl>
 <p> <i>List of Body Placeholders</i> </p>
 <p> These are the placeholders that usually appear in the BODY section of the HTML/XHTML document.</p>
 <dl>
-<dt><code>&lt;!&#8211; title &#8211;&gt;</code></dt>
+<dt><code>&lt;!-- title --&gt;</code></dt>
 <dd>The blog title, see <tt>&quot;blog.title&quot;</tt> in the BlazeBlogger configuration.</dd>
-<dt><code>&lt;!&#8211; subtitle &#8211;&gt;</code></dt>
+<dt><code>&lt;!-- subtitle --&gt;</code></dt>
 <dd>The blog title, see <tt>&quot;blog.subtitle&quot;</tt> in the BlazeBlogger configuration.</dd>
-<dt><code>&lt;!&#8211; name &#8211;&gt;</code></dt>
+<dt><code>&lt;!-- name --&gt;</code></dt>
 <dd>The user&#8217;s name, see <tt>&quot;user.name&quot;</tt> in the BlazeBlogger configuration.</dd>
-<dt><code>&lt;!&#8211; e-mail &#8211;&gt;</code></dt>
+<dt><code>&lt;!-- e-mail --&gt;</code></dt>
 <dd>The user&#8217;s e-mail, see <tt>&quot;user.email&quot;</tt> in the BlazeBlogger configuration.</dd>
-<dt><code>&lt;!&#8211; year &#8211;&gt;</code></dt>
+<dt><code>&lt;!-- year --&gt;</code></dt>
 <dd>The current year.</dd>
-<dt><code>&lt;!&#8211; tags &#8211;&gt;</code></dt>
+<dt><code>&lt;!-- tags --&gt;</code></dt>
 <dd>List of tags.</dd>
-<dt><code>&lt;!&#8211; archive &#8211;&gt;</code></dt>
+<dt><code>&lt;!-- archive --&gt;</code></dt>
 <dd>List of months.</dd>
-<dt><code>&lt;!&#8211; pages &#8211;&gt;</code></dt>
+<dt><code>&lt;!-- pages --&gt;</code></dt>
 <dd>List of pages.</dd>
-<dt><code>&lt;!&#8211; posts &#8211;&gt;</code></dt>
+<dt><code>&lt;!-- posts --&gt;</code></dt>
 <dd>List of recent blog posts.</dd>
-<dt><code>&lt;!&#8211; content &#8211;&gt;</code></dt>
+<dt><code>&lt;!-- content --&gt;</code></dt>
 <dd>Main content (e.g. post or page body, posts listing etc.).</dd>
 <dt><code>%root%</code></dt>
 <dd>Relative path to the root directory of the blog; to be used inside links. Note that this placeholder can safely appear in the post/page body as well and will be still taken into account.</dd>

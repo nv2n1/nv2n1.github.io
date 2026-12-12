@@ -14,9 +14,9 @@ description: "ntfscat – print NTFS files and streams on the standard output"
 <p><code>ntfscat</code> will read a file or stream from an NTFS volume and display the contents on the standard output. </p>
 <p> The case of the filename passed to <code>ntfscat</code> is ignored.</p>
 <h2>Options</h2>
-<p>Below is a summary of all the options that <code>ntfscat</code> accepts. Nearly all options have two equivalent names. The short name is preceded by <code>&#8211;</code> and the long name is preceded by <code>&#8212;</code>. Any single letter options, that don&#8217;t take an argument, can be combined into a single command, e.g. <code>-fv</code> is equivalent to <code>-f -v</code>. Long named options can be abbreviated to any unique prefix of their name.</p>
+<p>Below is a summary of all the options that <code>ntfscat</code> accepts. Nearly all options have two equivalent names. The short name is preceded by <code>--</code> and the long name is preceded by <code>&#8212;</code>. Any single letter options, that don&#8217;t take an argument, can be combined into a single command, e.g. <code>-fv</code> is equivalent to <code>-f -v</code>. Long named options can be abbreviated to any unique prefix of their name.</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;attribute</code> TYPE</dt>
+<dt><code>-a</code>, <code>--attribute</code> TYPE</dt>
 <dd>Display the contents of a particular attribute type. By default, the unnamed $DATA attribute will be shown. The attribute can be specified by a number in decimal or hexadecimal, or by name. </dd>
 <table BORDER>
 <tr>
@@ -128,19 +128,19 @@ description: "ntfscat – print NTFS files and streams on the standard output"
 </table>
 <p> <code>Notes</code> The attribute names may be given without the leading $ symbol.<br/>
  If you use the $ symbol, you must quote the name to prevent the shell interpreting the name.</p>
-<dt><code>-n</code>, <code>&#8211;attribute-name</code> NAME</dt>
+<dt><code>-n</code>, <code>--attribute-name</code> NAME</dt>
 <dd>Display this named attribute, stream.</dd>
-<dt><code>-i</code>, <code>&#8211;inode</code> NUM</dt>
+<dt><code>-i</code>, <code>--inode</code> NUM</dt>
 <dd>Specify a file by its inode number instead of its name.</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd>This will override some sensible defaults, such as not using a mounted volume. Use this option with caution.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Show a list of options with a brief description of each one.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd>Suppress some debug/warning/error messages.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Show the version number, copyright and license <code>ntfscat</code>.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Display more debug/warning/error messages.</dd></dl>
 <h2>Examples</h2>
 <p>Display the contents of a file in the root of an NTFS volume.</p>

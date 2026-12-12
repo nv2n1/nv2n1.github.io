@@ -4,6 +4,7 @@ name: "ncl_stgetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_stgetc/"
+description: "STGETC - Gets the current value of a Streamlines parameter of type CHARACTER."
 ---
 
 STGETC - Gets the current value of a Streamlines parameter of type CHARACTER.

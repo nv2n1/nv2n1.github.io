@@ -4,6 +4,7 @@ name: "snd_pcm_lib_preallocate_pages"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_lib_preallocate_pages/"
+description: "snd_pcm_lib_preallocate_pages - pre-allocation for the given DMA type"
 ---
 
 snd_pcm_lib_preallocate_pages - pre-allocation for the given DMA type
@@ -15,7 +16,7 @@ snd_pcm_lib_preallocate_pages - pre-allocation for the given DMA type
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>the pcm substream instance</dd></dl>
+<dl><dd>the pcm substream instance</dd></dl>
  
 
  <i>type</i>

@@ -23,7 +23,7 @@ hpialarms[-D id][-N host[:port]][-C&lt;cfgfile&gt;]
 <p> (No Option) Display alarm states</p>
 <h3>Help Options:</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show help options</dd></dl>
 <h3>Application Options:</h3>
 <dl>
@@ -43,13 +43,13 @@ hpialarms[-D id][-N host[:port]][-C&lt;cfgfile&gt;]
 <dd> Set chassis id on for <i>n</i> seconds</dd>
 <dt><code>-o</code>, &#8211;<code>-all</code></dt>
 <dd> Set all alarms off</dd>
-<dt><code>-D</code> <i>nn</i>, <code>&#8211;domain</code>=<i>nn</i></dt>
+<dt><code>-D</code> <i>nn</i>, <code>--domain</code>=<i>nn</i></dt>
 <dd> Select domain id <i>nn</i></dd>
-<dt><code>-X</code>, <code>&#8211;debug</code></dt>
+<dt><code>-X</code>, <code>--debug</code></dt>
 <dd> Display debug messages</dd>
-<dt><code>-N</code> <i>&quot;host[:port]&quot;</i>, <code>&#8211;host</code>=<i>&quot;host[:port]&quot;</i></dt>
+<dt><code>-N</code> <i>&quot;host[:port]&quot;</i>, <code>--host</code>=<i>&quot;host[:port]&quot;</i></dt>
 <dd> Open session to the domain served by the daemon at the specified URL (host:port). This option overrides the OPENHPI_DAEMON_HOST and OPENHPI_DAEMON_PORT environment variables. If host contains &#8216;:&#8217; (for example IPv6 address) then enclose it in square brackets. For example: <i>&#8220;[::1]&#8221;</i> or <i>&#8220;[::1]:4743&#8221;</i>.</dd>
-<dt><code>-C</code> <i>&quot;file&quot;</i>, <code>&#8211;cfgfile</code>=<i>&quot;file&quot;</i></dt>
+<dt><code>-C</code> <i>&quot;file&quot;</i>, <code>--cfgfile</code>=<i>&quot;file&quot;</i></dt>
 <dd> Use passed file as client configuration file. This option overrides the OPENHPICLIENT_CONf environment variable.</dd></dl>
 <h2>SAMPLE OUTPUT</h2>
 <p>hpialarmpanel ver 0.6 RptInfo : UpdateCount = 5, UpdateTime = 8a2dc6c0 rptentry[0] resourceid = 1 tag : Mullins<br/>

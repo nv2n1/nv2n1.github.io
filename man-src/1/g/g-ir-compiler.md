@@ -15,21 +15,21 @@ description: "g-ir-compiler – typelib compiler."
 <p> g-ir-compiler converts one or more GIR files into one or more typelib. The output will be written to standard output unless the &#8211;output is specified.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show help options</dd>
-<dt><code>&#8211;output=FILENAME</code></dt>
+<dt><code>--output=FILENAME</code></dt>
 <dd> Save the resulting output in FILENAME.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Show verbose messages</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Show debug messages</dd>
-<dt><code>&#8211;includedir=DIRECTORY</code></dt>
+<dt><code>--includedir=DIRECTORY</code></dt>
 <dd> Adds a directory which will be used to find includes inside the GIR format.</dd>
-<dt><code>&#8211;module=MODULE</code></dt>
+<dt><code>--module=MODULE</code></dt>
 <dd> FIXME</dd>
-<dt><code>&#8211;shared-library=FILENAME</code></dt>
+<dt><code>--shared-library=FILENAME</code></dt>
 <dd> Specifies the shared library where the symbols in the typelib can be found. The name of the library should not contain the leading lib prefix nor the ending shared library suffix.</dd>
-<dt></dt></dl>
+</dl>
 <h2>BUGS</h2>
 <dd> Report bugs at <a rel="nofollow" href="http://bugzilla.gnome.org/">http://bugzilla.gnome.org/</a> in the gobject-introspection product.</dd>
 <h2>HOMEPAGE and CONTACT</h2>

@@ -11,7 +11,7 @@ description: "xferlog – ProFTPD server logfile"
 <h2>Description</h2>
 <p>The <code>xferlog</code> file contains logging information from the FTP server daemon, <code><a href="/docs/linux/man/8-proftpd/">proftpd</a></code>(8). This file usually is found in <code>/var/log</code> but can be located anywhere by using a <code><a href="/docs/linux/man/8-proftpd/">proftpd</a></code>(8) configuration directive. Each server entry is composed of a single line of the following form, with all fields being separated by spaces.</p>
 <dl>
-<dd><i>current-time&nbsp;<wbr>&nbsp;<wbr> transfer-time&nbsp;<wbr>&nbsp;<wbr> remote-host&nbsp;<wbr>&nbsp;<wbr> file-size&nbsp;<wbr>&nbsp;<wbr> filename&nbsp;<wbr>&nbsp;<wbr> transfer-type&nbsp;<wbr>&nbsp;<wbr> special-action-flag&nbsp;<wbr>&nbsp;<wbr> direction&nbsp;<wbr>&nbsp;<wbr> access-mode&nbsp;<wbr>&nbsp;<wbr> username&nbsp;<wbr>&nbsp;<wbr> service-name&nbsp;<wbr>&nbsp;<wbr> authentication-method&nbsp;<wbr>&nbsp;<wbr> authenticated-user-id&nbsp;<wbr>&nbsp;<wbr>completion-status</i></dd></dl>
+<dd><i>current-time&nbsp;&nbsp; transfer-time&nbsp;&nbsp; remote-host&nbsp;&nbsp; file-size&nbsp;&nbsp; filename&nbsp;&nbsp; transfer-type&nbsp;&nbsp; special-action-flag&nbsp;&nbsp; direction&nbsp;&nbsp; access-mode&nbsp;&nbsp; username&nbsp;&nbsp; service-name&nbsp;&nbsp; authentication-method&nbsp;&nbsp; authenticated-user-id&nbsp;&nbsp;completion-status</i></dd></dl>
 <dl>
 <dt><i>current-time</i></dt>
 <dd>is the current local time in the form &quot;DDD MMM dd hh:mm:ss YYYY&quot;. Where DDD is the day of the week, MMM is the month, dd is the day of the month, hh is the hour, mm is the minutes, ss is the seconds, and YYYY is the year.</dd>
@@ -26,10 +26,8 @@ description: "xferlog – ProFTPD server logfile"
 <dt><i>transfer-type</i></dt>
 <dd>is a single character indicating the type of transfer. Can be one of:</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>a</code></dt>
 <dd>for an ascii transfer</dd>
 <dt><code>b</code></dt>
@@ -39,10 +37,8 @@ description: "xferlog – ProFTPD server logfile"
 <dt><i>special-action-flag</i></dt>
 <dd>is one or more single character flags indicating any special action taken. Can be one or more of:</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>C</code></dt>
 <dd>file was compressed</dd>
 <dt><code>U</code></dt>
@@ -56,10 +52,8 @@ description: "xferlog – ProFTPD server logfile"
 <dt><i>direction</i></dt>
 <dd>is the direction of the transfer. Can be one of:</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>o</code></dt>
 <dd>outgoing</dd>
 <dt><code>i</code></dt>
@@ -71,10 +65,8 @@ description: "xferlog – ProFTPD server logfile"
 <dt><i>access-mode</i></dt>
 <dd>is the method by which the user is logged in. Can be one of:</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>a</code></dt>
 <dd>(anonymous) is for an anonymous guest user.</dd>
 <dt><code>r</code></dt>
@@ -88,10 +80,8 @@ description: "xferlog – ProFTPD server logfile"
 <dt><i>authentication-method</i></dt>
 <dd>is the method of authentication used. Can be one of:</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>0</code></dt>
 <dd>none</dd>
 <dt><code>1</code></dt>
@@ -103,10 +93,8 @@ description: "xferlog – ProFTPD server logfile"
 <dt><i>completion-status</i></dt>
 <dd>is a single character indicating the status of the transfer. Can be one of:</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>c</code></dt>
 <dd>complete transfer</dd>
 <dt><code>i</code></dt>
@@ -117,7 +105,7 @@ description: "xferlog – ProFTPD server logfile"
 <h2>Files</h2>
 <dl>
 <dt><code>/var/log/xferlog</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>Authors</h2>
 <p>ProFTPD is written and maintained by a number of people, full credits can be found on <code><a rel="nofollow" href="http://www.proftpd.org/credits.html">http://www.proftpd.org/credits.html</a></code></p>
 <h2>See Also</h2>

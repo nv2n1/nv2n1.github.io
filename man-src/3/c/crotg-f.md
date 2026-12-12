@@ -18,7 +18,7 @@ description: "crotg.f –"
 <dl COMPACT>
 <dd>
 <pre> CROTG determines a complex Givens rotation.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

@@ -13,8 +13,7 @@ description: "crypto_ahash_final – calculate message digest"
 <h2>Arguments</h2>
 <p><i>req</i></p>
 <dl>
-<dd>
-</dd><dd>reference to the ahash_request handle that holds all information needed to perform the cipher operation</dd></dl>
+<dd>reference to the ahash_request handle that holds all information needed to perform the cipher operation</dd></dl>
 <h2>Description</h2>
 <p>Finalize the message digest operation and create the message digest based on all data added to the cipher handle. The message digest is placed into the output buffer registered with the ahash_request handle.</p>
 <h2>Return</h2>

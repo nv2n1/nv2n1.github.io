@@ -10,7 +10,7 @@ description: "cmake-generators – CMake Generators Reference"
 <p>cmake-generators &#8211; CMake Generators Reference</p>
 <h2>Introduction</h2>
 <p>A <i>CMake Generator</i> is responsible for writing the input files for a native build system. Exactly one of the <i>CMake Generators</i> must be selected for a build tree to determine what native build system is to be used. Optionally one of the <i>Extra Generators</i> may be selected as a variant of some of the <i>Command-Line Build Tool Generators</i> to produce project files for an auxiliary IDE. </p>
-<p> CMake Generators are platform-specific so each may be available only on certain platforms. The <code><a href="/docs/linux/man/1-cmake/">cmake</a>(1)</code> command-line tool <code>&#8211;help</code> output lists available generators on the current platform. Use its <code>-G</code> option to specify the generator for a new build tree. The <code><a href="/docs/linux/man/1-cmake-gui/">cmake-gui</a>(1)</code> offers interactive selection of a generator when creating a new build tree.</p>
+<p> CMake Generators are platform-specific so each may be available only on certain platforms. The <code><a href="/docs/linux/man/1-cmake/">cmake</a>(1)</code> command-line tool <code>--help</code> output lists available generators on the current platform. Use its <code>-G</code> option to specify the generator for a new build tree. The <code><a href="/docs/linux/man/1-cmake-gui/">cmake-gui</a>(1)</code> offers interactive selection of a generator when creating a new build tree.</p>
 <h2>Cmake Generators</h2>
 <h3>Command-Line Build Tool Generators</h3>
 <p>These generators support command-line build tools. In order to use them, one must launch CMake from a command-line prompt whose environment is already configured for the chosen compiler and build tool.</p>
@@ -72,7 +72,7 @@ description: "cmake-generators – CMake Generators Reference"
 <p> Generates multiple <code>build-&lt;Config&gt;.ninja</code> files. </p>
 <p> This generator is very much like the <code>Ninja</code> generator, but with some key differences. Only these differences will be discussed in this document. </p>
 <p> Unlike the <code>Ninja</code> generator, <code>Ninja Multi-Config</code> generates multiple configurations at once with <code>CMAKE_CONFIGURATION_TYPES</code> instead of only one configuration with <code>CMAKE_BUILD_TYPE</code>. One <code>build-&lt;Config&gt;.ninja</code> file will be generated for each of these configurations (with <code>&lt;Config&gt;</code> being the configuration name.) These files are intended to be run with <code>ninja -f build-&lt;Config&gt;.ninja</code>. A <code>build.ninja</code> file is also generated, using the configuration from either <code>CMAKE_DEFAULT_BUILD_TYPE</code> or the first item from <code>CMAKE_CONFIGURATION_TYPES</code>. </p>
-<p> <code>cmake &#8211;build . &#8211;config &lt;Config&gt;</code> will always use <code>build-&lt;Config&gt;.ninja</code> to build. If no <code>&#8211;config</code> argument is specified, <code>cmake &#8211;build .</code> will use <code>build.ninja</code>. </p>
+<p> <code>cmake --build . --config &lt;Config&gt;</code> will always use <code>build-&lt;Config&gt;.ninja</code> to build. If no <code>--config</code> argument is specified, <code>cmake --build .</code> will use <code>build.ninja</code>. </p>
 <p> Each <code>build-&lt;Config&gt;.ninja</code> file contains <code>&lt;target&gt;</code> targets as well as <code>&lt;target&gt;:&lt;Config&gt;</code> targets, where <code>&lt;Config&gt;</code> is the same as the configuration specified in <code>build-&lt;Config&gt;.ninja</code> Additionally, if cross-config mode is enabled, <code>build-&lt;Config&gt;.ninja</code> may contain <code>&lt;target&gt;:&lt;OtherConfig&gt;</code> targets, where <code>&lt;OtherConfig&gt;</code> is a cross-config, as well as <code>&lt;target&gt;:all</code>, which builds the target in all cross-configs. See below for how to enable cross-config mode. </p>
 <p> The <code>Ninja Multi-Config</code> generator recognizes the following variables:</p>
 <dl>
@@ -422,22 +422,22 @@ Defaults to <code>sim&lt;arch&gt;</code> for <code>integrity</code> platforms.</
 <p>New in version 3.4. </p>
 <p> When using the <i>Xcode</i> generator with Xcode 6.1 or higher, one may enable the <code>Swift</code> language with the <code>enable_language()</code> command or the <code>project()</code>.</p>
 <h2>Extra Generators</h2>
-<p>Some of the <i>CMake Generators</i> listed in the <code><a href="/docs/linux/man/1-cmake/">cmake</a>(1)</code> command-line tool <code>&#8211;help</code> output may have variants that specify an extra generator for an auxiliary IDE tool. Such generator names have the form <code>&lt;extra-generator&gt; &#8211; &lt;main-generator&gt;</code>. The following extra generators are known to CMake.</p>
+<p>Some of the <i>CMake Generators</i> listed in the <code><a href="/docs/linux/man/1-cmake/">cmake</a>(1)</code> command-line tool <code>--help</code> output may have variants that specify an extra generator for an auxiliary IDE tool. Such generator names have the form <code>&lt;extra-generator&gt; -- &lt;main-generator&gt;</code>. The following extra generators are known to CMake.</p>
 <h3>CodeBlocks</h3>
 <p>Generates CodeBlocks project files. </p>
 <p> Project files for CodeBlocks will be created in the top directory and in every subdirectory which features a <code>CMakeLists.txt</code> file containing a <code>project()</code> call. Additionally a hierarchy of makefiles is generated into the build tree. The appropriate make program can build the project through the default <code>all</code> target. An <code>install</code> target is also provided. </p>
 <p> New in version 3.10: The <code>CMAKE_CODEBLOCKS_EXCLUDE_EXTERNAL_FILES</code> variable may be set to <code>ON</code> to exclude any files which are located outside of the project root directory. </p>
 <p> This &quot;extra&quot; generator may be specified as:</p>
 <dl>
-<dt><code>CodeBlocks &#8211; MinGW Makefiles</code></dt>
+<dt><code>CodeBlocks -- MinGW Makefiles</code></dt>
 <dd>Generate with <code>MinGW Makefiles</code>.</dd>
-<dt><code>CodeBlocks &#8211; NMake Makefiles</code></dt>
+<dt><code>CodeBlocks -- NMake Makefiles</code></dt>
 <dd>Generate with <code>NMake Makefiles</code>.</dd>
-<dt><code>CodeBlocks &#8211; NMake Makefiles JOM</code></dt>
+<dt><code>CodeBlocks -- NMake Makefiles JOM</code></dt>
 <dd>New in version 3.8: Generate with <code>NMake Makefiles JOM</code>. </dd>
-<dt><code>CodeBlocks &#8211; Ninja</code></dt>
+<dt><code>CodeBlocks -- Ninja</code></dt>
 <dd>Generate with <code>Ninja</code>.</dd>
-<dt><code>CodeBlocks &#8211; Unix Makefiles</code></dt>
+<dt><code>CodeBlocks -- Unix Makefiles</code></dt>
 <dd>Generate with <code>Unix Makefiles</code>.</dd></dl>
 <h3>CodeLite</h3>
 <p>Generates CodeLite project files. </p>
@@ -445,52 +445,52 @@ Defaults to <code>sim&lt;arch&gt;</code> for <code>integrity</code> platforms.</
 <p> New in version 3.7: The <code>CMAKE_CODELITE_USE_TARGETS</code> variable may be set to <code>ON</code> to change the default behavior from projects to targets as the basis for project files. </p>
 <p> This &quot;extra&quot; generator may be specified as:</p>
 <dl>
-<dt><code>CodeLite &#8211; MinGW Makefiles</code></dt>
+<dt><code>CodeLite -- MinGW Makefiles</code></dt>
 <dd>Generate with <code>MinGW Makefiles</code>.</dd>
-<dt><code>CodeLite &#8211; NMake Makefiles</code></dt>
+<dt><code>CodeLite -- NMake Makefiles</code></dt>
 <dd>Generate with <code>NMake Makefiles</code>.</dd>
-<dt><code>CodeLite &#8211; Ninja</code></dt>
+<dt><code>CodeLite -- Ninja</code></dt>
 <dd>Generate with <code>Ninja</code>.</dd>
-<dt><code>CodeLite &#8211; Unix Makefiles</code></dt>
+<dt><code>CodeLite -- Unix Makefiles</code></dt>
 <dd>Generate with <code>Unix Makefiles</code>.</dd></dl>
 <h3>Eclipse CDT4</h3>
 <p>Generates Eclipse CDT 4.0 project files. </p>
 <p> Project files for Eclipse will be created in the top directory. In out of source builds, a linked resource to the top level source directory will be created. Additionally a hierarchy of makefiles is generated into the build tree. The appropriate make program can build the project through the default <code>all</code> target. An <code>install</code> target is also provided. </p>
 <p> This &quot;extra&quot; generator may be specified as:</p>
 <dl>
-<dt><code>Eclipse CDT4 &#8211; MinGW Makefiles</code></dt>
+<dt><code>Eclipse CDT4 -- MinGW Makefiles</code></dt>
 <dd>Generate with <code>MinGW Makefiles</code>.</dd>
-<dt><code>Eclipse CDT4 &#8211; NMake Makefiles</code></dt>
+<dt><code>Eclipse CDT4 -- NMake Makefiles</code></dt>
 <dd>Generate with <code>NMake Makefiles</code>.</dd>
-<dt><code>Eclipse CDT4 &#8211; Ninja</code></dt>
+<dt><code>Eclipse CDT4 -- Ninja</code></dt>
 <dd>Generate with <code>Ninja</code>.</dd>
-<dt><code>Eclipse CDT4 &#8211; Unix Makefiles</code></dt>
+<dt><code>Eclipse CDT4 -- Unix Makefiles</code></dt>
 <dd>Generate with <code>Unix Makefiles</code>.</dd></dl>
 <h3>Kate</h3>
 <p>Generates Kate project files. </p>
 <p> A project file for Kate will be created in the top directory in the top level build directory. To use it in Kate, the Project plugin must be enabled. The project file is loaded in Kate by opening the <code>ProjectName.kateproject</code> file in the editor. If the Kate Build-plugin is enabled, all targets generated by CMake are available for building. </p>
 <p> This &quot;extra&quot; generator may be specified as:</p>
 <dl>
-<dt><code>Kate &#8211; MinGW Makefiles</code></dt>
+<dt><code>Kate -- MinGW Makefiles</code></dt>
 <dd>Generate with <code>MinGW Makefiles</code>.</dd>
-<dt><code>Kate &#8211; NMake Makefiles</code></dt>
+<dt><code>Kate -- NMake Makefiles</code></dt>
 <dd>Generate with <code>NMake Makefiles</code>.</dd>
-<dt><code>Kate &#8211; Ninja</code></dt>
+<dt><code>Kate -- Ninja</code></dt>
 <dd>Generate with <code>Ninja</code>.</dd>
-<dt><code>Kate &#8211; Unix Makefiles</code></dt>
+<dt><code>Kate -- Unix Makefiles</code></dt>
 <dd>Generate with <code>Unix Makefiles</code>.</dd></dl>
 <h3>Sublime Text 2</h3>
 <p>Generates Sublime Text 2 project files. </p>
 <p> Project files for Sublime Text 2 will be created in the top directory and in every subdirectory which features a <code>CMakeLists.txt</code> file containing a <code>project()</code> call. Additionally <code>Makefiles</code> (or <code>build.ninja</code> files) are generated into the build tree. The appropriate make program can build the project through the default <code>all</code> target. An <code>install</code> target is also provided. </p>
 <p> This &quot;extra&quot; generator may be specified as:</p>
 <dl>
-<dt><code>Sublime Text 2 &#8211; MinGW Makefiles</code></dt>
+<dt><code>Sublime Text 2 -- MinGW Makefiles</code></dt>
 <dd>Generate with <code>MinGW Makefiles</code>.</dd>
-<dt><code>Sublime Text 2 &#8211; NMake Makefiles</code></dt>
+<dt><code>Sublime Text 2 -- NMake Makefiles</code></dt>
 <dd>Generate with <code>NMake Makefiles</code>.</dd>
-<dt><code>Sublime Text 2 &#8211; Ninja</code></dt>
+<dt><code>Sublime Text 2 -- Ninja</code></dt>
 <dd>Generate with <code>Ninja</code>.</dd>
-<dt><code>Sublime Text 2 &#8211; Unix Makefiles</code></dt>
+<dt><code>Sublime Text 2 -- Unix Makefiles</code></dt>
 <dd>Generate with <code>Unix Makefiles</code>.</dd></dl>
 <h2>Copyright</h2>
 <p>2000-2022 Kitware, Inc. and Contributors</p>

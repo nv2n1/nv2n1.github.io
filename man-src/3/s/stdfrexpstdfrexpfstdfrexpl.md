@@ -70,34 +70,34 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;Given the number 123.45 or 0x1.edccccccccccdp+6 in hex,<br/>
-&nbsp;<wbr>&nbsp;modf() makes 123 + 0.45<br/>
-&nbsp;<wbr>&nbsp;frexp() makes 0.964453 * 2^7<br/>
-&nbsp;<wbr>&nbsp;logb()/ilogb() make 1.92891 * 2^6</p>
+<p>&nbsp;&nbsp;Given the number 123.45 or 0x1.edccccccccccdp+6 in hex,<br/>
+&nbsp;&nbsp;modf() makes 123 + 0.45<br/>
+&nbsp;&nbsp;frexp() makes 0.964453 * 2^7<br/>
+&nbsp;&nbsp;logb()/ilogb() make 1.92891 * 2^6</p>
 <h2>See also</h2>
 <p>ldexp<br/>
 ldexpf<br/>
 ldexpl multiplies a number by 2 raised to a power<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 logb<br/>
 logbf<br/>
 logbl extracts exponent of the number<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 ilogb<br/>
 ilogbf<br/>
 ilogbl extracts exponent of the number<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 modf<br/>
 modff<br/>
 modfl decomposes a number into integer and fractional parts<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

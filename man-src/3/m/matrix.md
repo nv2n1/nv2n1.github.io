@@ -138,8 +138,7 @@ description: "QuantLib::Matrix – Matrix used in linear algebra."
 <dd>Higham algorithm only works for correlation matrices.</dd></dl>
 <p> <code>Tests</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>*</dt>
 <dd>the correctness of the results is tested by reproducing known good data.</dd>
 <dt>*</dt>

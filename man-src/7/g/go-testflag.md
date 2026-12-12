@@ -29,10 +29,10 @@ description: "go – tool for managing Go source code"
 <dt><code>-covermode</code> set,count,atomic</dt>
 <dd>Set the mode for coverage analysis for the package[s] being tested. The default is &quot;set&quot; unless -race is enabled, in which case it is &quot;atomic&quot;.<br/>
  The values:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;set: bool: does this statement run?<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;count: int: how many times does this statement run?<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;atomic: int: count, but correct in multithreaded tests;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;significantly more expensive.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;set: bool: does this statement run?<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;count: int: how many times does this statement run?<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;atomic: int: count, but correct in multithreaded tests;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;significantly more expensive.<br/>
  Sets -cover.</dd>
 <dt><code>-coverpkg </code><i>pattern1</i><code>,</code><i>pattern2</i><code>,</code><i>pattern3</i></dt>
 <dd>Apply coverage analysis in each test to packages matching the patterns. The default is for each test to analyze only the package being tested.<br/>
@@ -96,9 +96,9 @@ description: "go – tool for managing Go source code"
 <p> Each of these flags is also recognized with an optional &#8216;test.&#8217; prefix, as in -test.v. When invoking the generated test binary (the result of &#8216;go test -c&#8217;) directly, however, the prefix is mandatory. </p>
 <p> The &#8216;go test&#8217; command rewrites or removes recognized flags, as appropriate, both before and after the optional package list, before invoking the test binary. </p>
 <p> For instance, the command </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>go test -v -myflag testdata -cpuprofile=prof.out -x</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>go test -v -myflag testdata -cpuprofile=prof.out -x</p>
 <p> will compile the test binary and then run it as </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>pkg.test -test.v -myflag testdata -test.cpuprofile=prof.out</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>pkg.test -test.v -myflag testdata -test.cpuprofile=prof.out</p>
 <p> (The -x flag is removed because it applies only to the go command&#8217;s execution, not to the test itself.) </p>
 <p> The test flags that generate profiles (other than for coverage) also leave the test binary in pkg.test for use when analyzing the profiles. </p>
 <p> When &#8216;go test&#8217; runs a test binary, it does so from within the corresponding package&#8217;s source code directory. Depending on the test, it may be necessary to do the same when invoking a generated test binary directly. </p>
@@ -106,13 +106,13 @@ description: "go – tool for managing Go source code"
 <p> When &#8216;go test&#8217; runs in package list mode, &#8216;go test&#8217; caches successful package test results to avoid unnecessary repeated running of tests. To disable test caching, use any test flag or argument other than the cacheable flags. The idiomatic way to disable test caching explicitly is to use -count=1. </p>
 <p> To keep an argument for a test binary from being interpreted as a known flag or a package name, use -args (see &#8216;go help test&#8217;) which passes the remainder of the command line through to the test binary uninterpreted and unaltered. </p>
 <p> For instance, the command </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>go test -v -args -x -v</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>go test -v -args -x -v</p>
 <p> will compile the test binary and then run it as </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>pkg.test -test.v -x -v</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>pkg.test -test.v -x -v</p>
 <p> Similarly, </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>go test -args math</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>go test -args math</p>
 <p> will compile the test binary and then run it as </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>pkg.test math</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>pkg.test math</p>
 <p> In the first example, the -x and the second -v are passed through to the test binary unchanged and with no effect on the go command itself. In the second example, the argument math is passed through to the test binary, instead of being interpreted as the package list.</p>
 <h2>Author</h2>
 <p>This manual page was written by Michael Stapelberg &lt;stapelberg [at] debian.org&gt; and is maintained by the Debian Go Compiler Team &lt;team+go-compiler [at] tracker.debian.org&gt; based on the output of &#8216;go help testflag&#8217; for the Debian project (and may be used by others).</p>

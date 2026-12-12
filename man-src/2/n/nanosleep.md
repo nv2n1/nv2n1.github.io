@@ -19,8 +19,8 @@ description: "nanosleep – high-resolution sleep"
 <p> If the call is interrupted by a signal handler, <code>nanosleep</code>() returns -1, sets <i>errno</i> to <code>EINTR</code>, and writes the remaining time into the structure pointed to by <i>rem</i> unless <i>rem</i> is NULL. The value of <i>*rem</i> can then be used to call <code>nanosleep</code>() again and complete the specified pause (but see NOTES). </p>
 <p> The structure <i>timespec</i> is used to specify intervals of time with nanosecond precision. It is defined as follows: </p>
 <p> struct timespec {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;time_t tv_sec;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;seconds&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;long&nbsp;<wbr>&nbsp;<wbr>&nbsp;tv_nsec;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;nanoseconds&nbsp;*/ }; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;time_t tv_sec;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;seconds&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;long&nbsp;&nbsp;&nbsp;tv_nsec;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;nanoseconds&nbsp;*/ }; </p>
 <p> The value of the nanoseconds field must be in the range 0 to 999999999. </p>
 <p> Compared to <code><a href="/docs/linux/man/3-sleep/">sleep</a></code>(3) and <code><a href="/docs/linux/man/3-usleep/">usleep</a></code>(3), <code>nanosleep</code>() has the following advantages: it provides a higher resolution for specifying the sleep interval; POSIX.1 explicitly specifies that it does not interact with signals; and it makes the task of resuming a sleep that has been interrupted by a signal handler easier.</p>
 <h2>RETURN VALUE</h2>
@@ -40,8 +40,7 @@ description: "nanosleep – high-resolution sleep"
 <p> The fact that <code>nanosleep</code>() sleeps for a relative interval can be problematic if the call is repeatedly restarted after being interrupted by signals, since the time between the interruptions and restarts of the call will lead to drift in the time when the sleep finally completes. This problem can be avoided by using <code><a href="/docs/linux/man/2-clock_nanosleep/">clock_nanosleep</a></code>(2) with an absolute time value. </p>
 <p> POSIX.1 specifies that <code>nanosleep</code>() should measure time against the <code>CLOCK_REALTIME</code> clock. However, Linux measures the time using the <code>CLOCK_MONOTONIC</code> clock. This probably does not matter, since the POSIX.1 specification for <code><a href="/docs/linux/man/2-clock_settime/">clock_settime</a></code>(2) says that discontinuous changes in <code>CLOCK_REALTIME</code> should not affect <code>nanosleep</code>():</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Setting the value of the <code>CLOCK_REALTIME</code> clock via <code><a href="/docs/linux/man/2-clock_settime/">clock_settime</a></code>(2) shall have no effect on threads that are blocked waiting for a relative time service based upon this clock, including the <code>nanosleep</code>() function; &#8230; Consequently, these time services shall expire when the requested relative interval elapses, independently of the new or old value of the clock.</dd></dl>
 <h3>Old behavior</h3>
 <p> In order to support applications requiring much more precise pauses (e.g., in order to control some time-critical hardware), <code>nanosleep</code>() would handle pauses of up to 2 milliseconds by busy waiting with microsecond precision when called from a thread scheduled under a real-time policy like <code>SCHED_FIFO</code> or <code>SCHED_RR</code>. This special extension was removed in kernel 2.5.39, and is thus not available in Linux 2.6.0 and later kernels.</p>

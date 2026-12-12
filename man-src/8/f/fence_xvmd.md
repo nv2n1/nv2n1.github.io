@@ -66,6 +66,6 @@ description: "fence_xvmd – Libvirt-based, general purpose fencing host for vir
 <dd>Same as the -k option.</dd>
 <dt><i>use_uuid=&quot;1&quot;</i></dt>
 <dd>Same as the -u option.</dd>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p>fence(8), <a href="/docs/linux/man/8-fence_node/">fence_node</a>(8), <a href="/docs/linux/man/8-fence_xvm/">fence_xvm</a>(8) </p>

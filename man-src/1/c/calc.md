@@ -13,8 +13,8 @@ description: "calc – arbitrary precision calculator"
 <p> <i>calc</i> [<code>-c</code>] [<code>-C</code>] [<code>-d</code>]<br/>
  [<code>-D calc_debug[:resource_debug[:user_debug]]</code>]<br/>
  [<code>-e</code>] [<code>-h</code>] [<code>-i</code>] [<code>-m mode</code>] [<code>-O</code>]<br/>
- [<code>-p</code>] [<code>-q</code>] [<code>-s</code>] [<code>-u</code>] [<code>-v</code>] [<code>[&#8211;]&nbsp;<wbr>calc_cmd &#8230;</code>] </p>
-<p> <i>#!/usr/bin/calc</i>&nbsp;<wbr>[other_flags &#8230;] <code>-f</code></p>
+ [<code>-p</code>] [<code>-q</code>] [<code>-s</code>] [<code>-u</code>] [<code>-v</code>] [<code>[--]&nbsp;calc_cmd &#8230;</code>] </p>
+<p> <i>#!/usr/bin/calc</i>&nbsp;[other_flags &#8230;] <code>-f</code></p>
 <h2>DESCRIPTION</h2>
 <p> CALC OPTIONS </p>
 <dl>
@@ -65,7 +65,7 @@ help config
 <dd> This flag is required when using calc in <code>shell script mode</code>. It must be at the end of the initial <code>#!</code> line of the script. </dd>
 <p> This flag is normally only at the end of a calc shell script. If the first line of an executable file begins <code>#!</code> followed by the absolute pathname of the <code>calc</code> program and the flag <code>-f</code> as in: </p>
 <pre>
-<i>#!/usr/bin/calc</i>&nbsp;<wbr>[other_flags ...] <code>-f</code>
+<i>#!/usr/bin/calc</i>&nbsp;[other_flags ...] <code>-f</code>
 </pre>
 <p> the rest of the file will be processed in <code>shell script mode</code>. See <code>SHELL SCRIPT MODE</code> section of this man page below for details. </p>
 <p> The actual form of this flag is: </p>
@@ -73,7 +73,7 @@ help config
 <p> On systems that treat an executable that begins with <code>#!</code> as a script, the path of the executable is appended by the kernel as the final argument to the exec() system call. This is why the <code>-f</code> flag at the very end of the <code>#!</code> line. </p>
 <p> It is possible use <code>-f filename</code> on the command line: </p>
 <pre>
-<i>calc</i>&nbsp;<wbr>[other_flags ...] <code>-f</code> filename
+<i>calc</i>&nbsp;[other_flags ...] <code>-f</code> filename
 </pre>
 <p> This will cause calc to process lines in <code>filename</code> in <code>shell script mode</code>. </p>
 <p> Use of <code>-f</code> implies <code>-s</code>. In addition, <code>-d</code> and <code>-p</code> are implied if <code>-i</code> is not given. </p>
@@ -196,7 +196,7 @@ help config
 <p> SHELL SCRIPT MODE </p>
 <p> If the first line of an executable file begins <code>#!</code> followed by the absolute pathname of the <code>calc</code> program and the flag <code>-f</code> as in: </p>
 <pre>
-<i>#!/usr/bin/calc</i>&nbsp;<wbr>[other_flags ...] <code>-f</code>
+<i>#!/usr/bin/calc</i>&nbsp;[other_flags ...] <code>-f</code>
 </pre>
 <p> the rest of the file will be processed in <code>shell script mode</code>. Note that <code>-f</code> must at the end of the initial &#8220;#!&#8221; line. Any other optional <code>other_flags</code> must come before the <code>-f</code>. </p>
 <p> In <code>shell script mode</code> the contents of the file are read and executed as if they were in a file being processed by a read command, except that a &quot;command&quot; beginning with &#8216;#&#8217; followed by whitespace and ending at the next newline is treated as a comment. Any optional <code>other_flags</code> will be parsed first followed by the later lines within the script itself. </p>

@@ -13,8 +13,7 @@ description: "fc_vport_terminate – Admin App or LLDD requests termination of a
 <h2>Arguments</h2>
 <p><i>vport</i></p>
 <dl>
-<dd>
-</dd><dd>fc_vport to be terminated</dd></dl>
+<dd>fc_vport to be terminated</dd></dl>
 <h2>Description</h2>
 <p>Calls the LLDD <code>vport_delete</code> function, then deallocates and removes the vport from the shost and object tree.</p>
 <h2>Notes</h2>

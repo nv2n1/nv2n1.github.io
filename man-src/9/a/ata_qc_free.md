@@ -13,8 +13,7 @@ description: "ata_qc_free – free unused ata_queued_cmd"
 <h2>Arguments</h2>
 <p><i>qc</i></p>
 <dl>
-<dd>
-</dd><dd>Command to complete</dd></dl>
+<dd>Command to complete</dd></dl>
 <h2>Description</h2>
 <p>Designed to free unused ata_queued_cmd object in case something prevents using it. </p>
 <p> LOCKING: spin_lock_irqsave(host lock)</p>

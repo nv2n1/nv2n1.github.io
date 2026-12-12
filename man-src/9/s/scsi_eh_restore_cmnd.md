@@ -13,8 +13,7 @@ description: "scsi_eh_restore_cmnd – Restore a scsi command info as part of er
 <h2>Arguments</h2>
 <p><i>scmd</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI command structure to restore</dd></dl>
+<dd>SCSI command structure to restore</dd></dl>
 <p> <i>ses</i></p>
 <dl>
 <dd>saved information from a coresponding call to scsi_eh_prep_cmnd</dd></dl>

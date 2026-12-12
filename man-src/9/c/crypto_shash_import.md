@@ -13,8 +13,7 @@ description: "crypto_shash_import – import operational state"
 <h2>Arguments</h2>
 <p><i>desc</i></p>
 <dl>
-<dd>
-</dd><dd>reference to the operational state handle the state imported into</dd></dl>
+<dd>reference to the operational state handle the state imported into</dd></dl>
 <p> <i>in</i></p>
 <dl>
 <dd>buffer holding the state</dd></dl>

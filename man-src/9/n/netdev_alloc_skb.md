@@ -13,8 +13,7 @@ description: "netdev_alloc_skb – allocate an skbuff for rx on a specific devic
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>network device to receive on</dd></dl>
+<dd>network device to receive on</dd></dl>
 <p> <i>length</i></p>
 <dl>
 <dd>length to allocate</dd></dl>

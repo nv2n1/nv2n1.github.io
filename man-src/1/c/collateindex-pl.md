@@ -10,8 +10,8 @@ description: "collateindex.pl – generate DocBook index files"
 <p>collateindex.pl &#8211; generate DocBook index files</p>
 <h2>Synopsis</h2>
 <p><code>collateindex.pl</code> [<code>-f</code>] [<code>-g</code>] [<code>-i</code> <i>id</i>] [<code>-I</code> <i>scope</i>] [<code>-N</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>-o</code>&nbsp;<wbr><i>file</i>]&nbsp;<wbr>[<code>-p</code>]&nbsp;<wbr>[<code>-P</code>&nbsp;<wbr><i>file</i>]&nbsp;<wbr>[<code>-q</code>]&nbsp;<wbr>[<code>-s</code>&nbsp;<wbr><i>name</i>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[<code>-S</code>&nbsp;<wbr><i>scope</i>]&nbsp;<wbr>[<code>-t</code>&nbsp;<wbr><i>name</i>]&nbsp;<wbr>[<code>-x</code>]&nbsp;<wbr><i>file</i></p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-o</code>&nbsp;<i>file</i>]&nbsp;[<code>-p</code>]&nbsp;[<code>-P</code>&nbsp;<i>file</i>]&nbsp;[<code>-q</code>]&nbsp;[<code>-s</code>&nbsp;<i>name</i>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-S</code>&nbsp;<i>scope</i>]&nbsp;[<code>-t</code>&nbsp;<i>name</i>]&nbsp;[<code>-x</code>]&nbsp;<i>file</i></p>
 <h2>Description</h2>
 <p><code>collateindex.pl</code> creates index data for DocBook XML or SGML files.</p>
 <h2>Options</h2>

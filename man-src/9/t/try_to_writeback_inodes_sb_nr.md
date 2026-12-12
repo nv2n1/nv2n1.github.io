@@ -10,12 +10,11 @@ description: "try_to_writeback_inodes_sb_nr – try to start writeback if none u
 <p>try_to_writeback_inodes_sb_nr &#8211; try to start writeback if none underway</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>bool try_to_writeback_inodes_sb_nr(struct super_block&nbsp;<wbr>*&nbsp;<wbr></code><i>sb</i><code>, unsigned long&nbsp;<wbr></code><i>nr</i><code>, enum wb_reason&nbsp;<wbr></code><i>reason</i><code>);</code></dt></dl>
+<dt> <code>bool try_to_writeback_inodes_sb_nr(struct super_block&nbsp;*&nbsp;</code><i>sb</i><code>, unsigned long&nbsp;</code><i>nr</i><code>, enum wb_reason&nbsp;</code><i>reason</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>sb</i></p>
 <dl>
-<dd>
-</dd><dd>the superblock</dd></dl>
+<dd>the superblock</dd></dl>
 <p> <i>nr</i></p>
 <dl>
 <dd>the number of pages to write</dd></dl>

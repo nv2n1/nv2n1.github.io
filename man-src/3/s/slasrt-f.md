@@ -22,7 +22,7 @@ description: "slasrt.f –"
  in decreasing order (if ID = 'D' ).
  Use Quick Sort, reverting to Insertion sort on arrays of
  size &lt;= 20. Dimension of STACK limits N to about 2**32.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>ID</i> </dd>
@@ -42,7 +42,7 @@ description: "slasrt.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

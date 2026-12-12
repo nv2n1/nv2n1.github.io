@@ -18,8 +18,7 @@ description: "cg_merge – merges multiple Cachegrind output files into one"
 <h2>OPTIONS</h2>
 <p> <code>-o outfile</code></p>
 <dl>
-<dt>
-</dt><dd> Write the profile data to outfile rather than to standard output.</dd></dl>
+<dd> Write the profile data to outfile rather than to standard output.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-cg_annotate/">cg_annotate</a>(1), <a href="/docs/linux/man/1-valgrind/">valgrind</a>(1), $INSTALL/share/doc/valgrind/html/index.html or <a rel="nofollow" href="http://www.valgrind.org/docs/manual/index.html.">http://www.valgrind.org/docs/manual/index.html.</a></p>
 <h2>AUTHOR</h2>

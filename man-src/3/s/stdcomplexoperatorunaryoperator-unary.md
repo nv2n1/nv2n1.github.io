@@ -4,6 +4,7 @@ name: "stdcomplexoperatorunaryoperator-unary"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcomplexoperatorunaryoperator-unary/"
+description: "std::complex<T>::operator+(unary),operator-(unary) - std::complex<T>::operator+(unary),operator-(unary)"
 ---
 
 std::complex&lt;T&gt;::operator+(unary),operator-(unary) - std::complex&lt;T&gt;::operator+(unary),operator-(unary)

@@ -4,6 +4,7 @@ name: "ncl_conpack_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_conpack_params/"
+description: "Conpack_params - This document briefly describes all Conpack internal parameters."
 ---
 
 Conpack_params - This document briefly describes all Conpack internal parameters. 
@@ -18,7 +19,7 @@ Conpack_params - This document briefly describes all Conpack internal parameters
 </dt><dd>See the description of 'AIA', above.
 </dd><dt>'CAF' - Cell Array Flag - Integer
 </dt><dd>The parameter 'CAF' determines the way in which the routine CPCICA (which is called to store color indices in a user cell array), gets from an area identifier associated with a particular cell to a color index for that cell. Let IAID be the area identifier that is associated with a given cell. Then:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If 'CAF' is negative, the routine CPSCAE is called. The default version of CPSCAE behaves as follows: if the value of IAID is greater than or equal to zero, it itself is stored in the cell array as a color index; otherwise, the cell array is unchanged. A user version of CPSCAE may be supplied to do something more complicated; since the value of 'CAF' is one of the arguments of CPSCAE, its value may be used to select one of a number of color-setting schemes built into the routine.
 </dd><dt>&bull;
 </dt><dd>If 'CAF' is positive, the value &quot;'CAF'+IAID&quot; is computed. If that value is positive, it is stored in the cell array as a color index; otherwise, the cell array is unchanged. In this case, 'CAF' acts as an offset, mapping the area identifiers to a unique portion of the color table.</dd></dl></dl><dd>The default value of 'CAF' is 0.
@@ -115,7 +116,7 @@ Conpack_params - This document briefly describes all Conpack internal parameters
  When Conpack picks the contour levels, the default value supplied for each associated line width is 0. This is also the default value for each of the three special elements.
 </dd><dt>'CLS' - Contour Level Selection Flag - Integer
 </dt><dd>This parameter must be set prior to the call to CPRECT, CPSPS1, or CPSPS2 which initiates the process of drawing a particular contour plot; it specifies how contour levels are to be selected, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If 'CLS' has the value &quot;0&quot;, Conpack will not pick contour levels at all; the current values of the parameters 'NCL', 'CLV', and associated arrays will not be changed. They will thus retain the values chosen by Conpack during a previous call or the values supplied by the user.
 </dd><dt>&bull;
 </dt><dd>If 'CLS' has a negative value of the form &quot;-n&quot;, Conpack will generate &quot;n&quot; contour levels, splitting the range from the minimum field value to the maximum field value into &quot;n+1&quot; equal intervals.
@@ -137,7 +138,7 @@ Conpack_params - This document briefly describes all Conpack internal parameters
  Only elements 1 through 'NCL' may be accessed via the parameter-setting routines. Thus, code to set the contour levels and associated quantities must begin with a call to set 'NCL'. 
 
  A side effect of setting the element numbered 'PAI' of 'CLV' is that the associated element number 'PAI' in each of the parameter arrays 'AIA', 'AIB', 'CLC', 'CLD', 'CLL', 'CLU', 'LLC', and 'LLT' is also given a default value, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>'AIA'
+</dd><dl COMPACT><dl COMPACT><dt>'AIA'
 </dt><dd>'PAI'+1
 </dd><dt>'AIB'
 </dt><dd>'PAI'
@@ -203,7 +204,7 @@ Conpack_params - This document briefly describes all Conpack internal parameters
  The default value of 'HCS' is .01.
 </dd><dt>'HCF' - Hachuring Flag - Integer
 </dt><dd>The parameter 'HCF' is the hachuring flag, with one of the following values:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If 'HCF' = 0, hachuring is turned off (the default).
 </dd><dt>&bull;
 </dt><dd>If 'HCF' = 1, all contours will be hachured.
@@ -280,7 +281,7 @@ Conpack_params - This document briefly describes all Conpack internal parameters
 </td></tr><tr VALIGN=top><td>'H($ZDV$)''L($ZDV$)'</td><td>H(1.362)</td><td>L(0.764)
 </td></tr><tr VALIGN=top><td>'H:B:$ZDV$:E:''L:B:$ZDV$:E:'</td><td>H</td><td>L
 </td></tr><tr VALIGN=top><td>
-&nbsp;<wbr></td><td> 1.362</td><td> 0.764
+&nbsp;</td><td> 1.362</td><td> 0.764
 </td></tr> </table></dd><dd>Note that, in the final example, the subscripting capability of the utility Plotchar is used. The terminating function code &quot;E&quot; ensures that the &quot;H&quot; or the &quot;L&quot; will be centered on the high or low; to center the whole thing, either remove the 'E's or change them to 'N's. 
 
  Neither of the character strings 'HIT' and 'LOT' may contain more than 20 characters. 
@@ -413,7 +414,7 @@ Conpack_params - This document briefly describes all Conpack internal parameters
  The default value of 'LLO' is 0.
 </dd><dt>'LLP' - Line Label Positioning - Integer
 </dt><dd>The parameter 'LLP' says whether or not labels should be produced and, if so, how, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If 'LLP' is 0, it says that no line labels should be produced.
 </dd><dt>&bull;
 </dt><dd>If ABS('LLP') is 1, it says that labels should be positioned along contour lines by using the old Conrec_family scheme of setting up a character dash pattern including the label and using the software dash package to draw the labels (which requires having 'DPU' set non-zero). This scheme has the disadvantages that one cannot control the orientation and one cannot shield the labels from having contour lines drawn through them.
@@ -586,7 +587,7 @@ Conpack_params - This document briefly describes all Conpack internal parameters
  The default value of 'SET' is 1.
 </dd><dt>'SFS' - Scale Factor Selector - Real
 </dt><dd>The scale factor is that value (usually, but not necessarily, a power of 10) by which the actual values of contour field values are to be divided to get the value of a numeric label. If 'SFS' is given a value greater than zero, that value is the scale factor to be used. If 'SFS' is given a value less than or equal to zero, it is truncated to form an integer directing Conpack to select a scale factor, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>0
+</dd><dl COMPACT><dl COMPACT><dt>0
 </dt><dd>Implies that the scale factor should be selected in such a way as to reduce the ZDAT element having the largest absolute value to the range from 0.1 to 0.999...
 </dd><dt>-1
 </dt><dd>Implies that the scale factor should be selected in such a way as to reduce the ZDAT element having the largest absolute value to the range from 1. to 9.999...
@@ -622,7 +623,7 @@ Conpack_params - This document briefly describes all Conpack internal parameters
  The default value of 'VPR' is 0.95.
 </dd><dt>'VPS' - Viewport Shape - Real
 </dt><dd>The parameter 'VPS' is only used when 'SET' is non-zero, saying that Conpack should do the call to SET; it specifies the desired viewport shape, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>A negative value specifies the exact shape of the viewport; the absolute value is the ratio of the width of the viewport to its height.
 </dd><dt>&bull;
 </dt><dd>The value 0 specifies a viewport completely filling the area specified by 'VPL', 'VPR', 'VPB', and 'VPT'.
@@ -654,7 +655,7 @@ Conpack_params - This document briefly describes all Conpack internal parameters
  The default value of 'WDT' is 0.
 </dd><dt>'WSO' - Workspace Overflow Flag - Integer
 </dt><dd>The parameter 'WSO' says what to do when a real or integer workspace overflow occurs, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>The value 0 indicates that execution will terminate with a fatal-error call to SETER.
 </dd><dt>&bull;
 </dt><dd>The value 1 indicates that an error message will be written to the error file, after which execution will continue.

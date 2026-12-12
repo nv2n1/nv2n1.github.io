@@ -66,16 +66,14 @@ ncargex[-A][-E][-F][-P][-T]
 <dd> &#8211; monochrome Encapsulated PostScript (EPS) in landscape mode.</dd>
 <dt> 31</dt>
 <dd> &#8211; monochrome Encapsulated PostScript Interchange format (EPSI) in landscape mode. </dd>
-<dt>
-</dt><dd> If you want to specify the workstation as a string, then there are a few ways this can be done. For example, the following workstation types are valid:</dd>
+<dd> If you want to specify the workstation as a string, then there are a few ways this can be done. For example, the following workstation types are valid:</dd>
 <dt> ncgm</dt>
 <dd> &#8211; NCGM</dd>
 <dt> x11</dt>
 <dd> &#8211; X11 window</dd>
 <dt> text</dt>
 <dd> &#8211; text dump of graphics output </dd>
-<dt>
-</dt><dd> For PostScript output, there are more attributes: the type of PostScript you file want (&quot;ps&quot;, &quot;eps&quot;, or &quot;epsi&quot;), whether you want color or monochrome (&quot;color&quot; or &quot;mono&quot;), and whether you want portrait or landscape mode (&quot;port&quot; or &quot;land&quot;). The orientation and the color preference can be omitted (as they will will default to &quot;port&quot; and &quot;color&quot; respectively), but you must specify the PostScript file type. Each attribute can be entered in any order, separated by periods. The following are examples of valid PostScript workstation types:</dd>
+<dd> For PostScript output, there are more attributes: the type of PostScript you file want (&quot;ps&quot;, &quot;eps&quot;, or &quot;epsi&quot;), whether you want color or monochrome (&quot;color&quot; or &quot;mono&quot;), and whether you want portrait or landscape mode (&quot;port&quot; or &quot;land&quot;). The orientation and the color preference can be omitted (as they will will default to &quot;port&quot; and &quot;color&quot; respectively), but you must specify the PostScript file type. Each attribute can be entered in any order, separated by periods. The following are examples of valid PostScript workstation types:</dd>
 <dt>ps.color</dt>
 <dd> &#8211; color PostScript in portrait mode.</dd>
 <dt>land.eps.mono</dt>

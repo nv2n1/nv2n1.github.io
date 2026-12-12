@@ -10,12 +10,11 @@ description: "generic_file_splice_read – splice data from file to a pipe"
 <p>generic_file_splice_read &#8211; splice data from file to a pipe</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ssize_t generic_file_splice_read(struct file&nbsp;<wbr>*&nbsp;<wbr></code><i>in</i><code>, loff_t&nbsp;<wbr>*&nbsp;<wbr></code><i>ppos</i><code>, struct pipe_inode_info&nbsp;<wbr>*&nbsp;<wbr></code><i>pipe</i><code>, size_t&nbsp;<wbr></code><i>len</i><code>, unsigned int&nbsp;<wbr></code><i>flags</i><code>);</code></dt></dl>
+<dt> <code>ssize_t generic_file_splice_read(struct file&nbsp;*&nbsp;</code><i>in</i><code>, loff_t&nbsp;*&nbsp;</code><i>ppos</i><code>, struct pipe_inode_info&nbsp;*&nbsp;</code><i>pipe</i><code>, size_t&nbsp;</code><i>len</i><code>, unsigned int&nbsp;</code><i>flags</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>in</i></p>
 <dl>
-<dd>
-</dd><dd>file to splice from</dd></dl>
+<dd>file to splice from</dd></dl>
 <p> <i>ppos</i></p>
 <dl>
 <dd>position in <i>in</i></dd></dl>

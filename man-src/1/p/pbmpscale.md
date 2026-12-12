@@ -5,6 +5,7 @@ name: "pbmpscale"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pbmpscale/"
+description: "pbmpscale - enlarge a portable bitmap with edge smoothing"
 ---
 
 pbmpscale - enlarge a portable bitmap with edge smoothing 

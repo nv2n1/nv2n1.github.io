@@ -4,6 +4,7 @@ name: "inkscape-fr"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-inkscape-fr/"
+description: "inkscape-fr(1) Linux manual page"
 ---
 
 <h2>Nom</h2>
@@ -59,90 +60,90 @@ url: "/docs/linux/man/1-inkscape-fr/"
 <p> <code>Inkscape</code> utilise le SVG comme format natif de ses documents, et a pour but de devenir le plus conforme des programmes de dessin SVG, disponible pour la communauté du logiciel libre.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd>Affiche un message d&#8217;aide.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Affiche la version d&#8217;Inkscape et la date de compilation.</dd>
-<dt><code>-a</code> <i>x0:y0:x1:y1</i>, <code>&#8211;export-area</code>=<i>x0:y0:x1:y1</i></dt>
+<dt><code>-a</code> <i>x0:y0:x1:y1</i>, <code>--export-area</code>=<i>x0:y0:x1:y1</i></dt>
 <dd>Pour l&#8217;export en PNG, définit la zone à exporter en pixels SVG (unité anonyme de longueur utilisée normalement par le format SVG Inkscape). Le comportement par défaut est d&#8217;exporter la page du document. Le point (0,0) est le coin inférieur gauche.</dd>
-<dt><code>-C</code>, <code>&#8211;export-area-page</code></dt>
+<dt><code>-C</code>, <code>--export-area-page</code></dt>
 <dd>Pour l&#8217;export en PNG, PDF, PS et EPS, la zone exportée est la page. C&#8217;est habituellement le comportement par défaut pour les formats PNG, PDF et PS, aussi spécifier cette option n&#8217;est pas nécessaire pour ces formats sauf si l&#8217;option &#8211;export-id est utilisée pour exporter un objet spécifique. En EPS, cependant, il ne s&#8217;agit pas du comportement par défaut. De plus, pour l&#8217;EPS, la spécification du format n&#8217;autorise pas sa boîte englobante à s&#8217;étendre au-delà de son contenu, ce qui signifie que lorsque l&#8217;option &#8211;export-area-page est utilisée pour l&#8217;export EPS, la boîte englobante de la page sera redimensionnée pour s&#8217;adapter à la boîte englobante de son contenu si elle est plus petite.</dd>
-<dt><code>-D</code>, <code>&#8211;export-area-drawing</code></dt>
+<dt><code>-D</code>, <code>--export-area-drawing</code></dt>
 <dd>Pour l&#8217;export en PNG, PDF, PS et EPS, la zone à exporter est le dessin entier (pas la page), c&#8217;est à dire la boîte englobante de l&#8217;ensemble des objets du document (ou des objets exportés lorsque l&#8217;option &#8211;export-id est utilisée). Avec cette option, l&#8217;image exportée n&#8217;affichera que les objets visibles du document sans marge ni massicotage. Il s&#8217;agit de l&#8217;option par défaut pour l&#8217;export au format EPS. Peut être combiné, lors de l&#8217;export en PNG, avec &#8211;export-use-hints.</dd>
-<dt><code>&#8211;export-area-snap</code></dt>
+<dt><code>--export-area-snap</code></dt>
 <dd>Arrondi les dimensions de la zone à exporter aux valeurs entières supérieures en unités SVG utilisateur (px). Si vous utilisez une résolution d&#8217;export de 90 ppp et que vos objets sont alignés aux pixels afin de minimiser l&#8217;anti-crénelage, cette option permet de préserver cet alignement même si l&#8217;export se fait selon des boîtes de contour (avec &#8211;export-id ou &#8211;export-area-drawing) qui ne sont pas correctement alignées sur les pixels.</dd>
-<dt><code>-b</code> <i></i><i>COULEUR</i><i></i>, <code>&#8211;export-background</code>=<i></i><i>COULEUR</i><i></i></dt>
+<dt><code>-b</code> <i></i><i>COULEUR</i><i></i>, <code>--export-background</code>=<i></i><i>COULEUR</i><i></i></dt>
 <dd>Couleur de fond du PNG exporté. Cette valeur peut être n&#8217;importe quelle chaîne de couleur supportée par le format SVG, par exemple &#8220;#ff007f&#8221; ou &#8220;rgb(255, 0, 128)&#8221;. Si cette couleur n&#8217;est pas définie, la couleur de page définie dans Inkscape via la boîte de dialogue Préférences du document sera utilisée (enregistrée dans l&#8217;attribut pagecolor= de sodipodi:namedview).</dd>
-<dt><code>-d</code> <i></i><i>PPP</i><i></i>, <code>&#8211;export-dpi</code>=<i></i><i>PPP</i><i></i></dt>
+<dt><code>-d</code> <i></i><i>PPP</i><i></i>, <code>--export-dpi</code>=<i></i><i>PPP</i><i></i></dt>
 <dd>La résolution utilisée pour l&#8217;export en PNG. Elle est également utilisée pour définir le niveau de rastérisation des objets filtrés lors de l&#8217;export en PS, EPS ou PDF (sauf si l&#8217;option &#8211;export-ignore-filters est utilisée). Elle est de 90 par défaut, correspondant à 1 pixel SVG (px, aussi appelé « unité utilisateur ») s&#8217;exportant vers 1 pixel bitmap. Cette valeur préempte la PPP enregistrée avec le document si la commande est utilisée avec &#8211;export-use-hints.</dd>
-<dt><code>-e</code> <i></i><i>NOMDEFICHIER</i><i></i>, <code>&#8211;export-png</code>=<i></i><i>NOMDEFICHIER</i><i></i></dt>
+<dt><code>-e</code> <i></i><i>NOMDEFICHIER</i><i></i>, <code>--export-png</code>=<i></i><i>NOMDEFICHIER</i><i></i></dt>
 <dd>Spécifie le nom de fichier pour l&#8217;export en PNG. S&#8216;il existe déjà, il sera écrasé sans demande de confirmation.</dd>
-<dt><code>-f</code> <i></i><i>NOMDEFICHIER</i><i></i>, <code>&#8211;file</code>=<i></i><i>NOMDEFICHIER</i><i></i></dt>
+<dt><code>-f</code> <i></i><i>NOMDEFICHIER</i><i></i>, <code>--file</code>=<i></i><i>NOMDEFICHIER</i><i></i></dt>
 <dd>Ouvre le(s) document(s) spécifié(s). La chaîne d&#8217;option peut être omise, c&#8217;est à dire que vous pouvez lister les noms de fichier sans -f.</dd>
-<dt><code>-g</code>, <code>&#8211;with-gui</code></dt>
+<dt><code>-g</code>, <code>--with-gui</code></dt>
 <dd>Tente d&#8217;utiliser l&#8217;interface graphique (sous Unix, utilise le serveur X, même si <tt>$DISPLAY</tt> n&#8217;est pas défini).</dd>
-<dt><code>-h</code> <i></i><i>HAUTEUR</i><i></i>, <code>&#8211;export-height</code>=<i></i><i>HAUTEUR</i><i></i></dt>
+<dt><code>-h</code> <i></i><i>HAUTEUR</i><i></i>, <code>--export-height</code>=<i></i><i>HAUTEUR</i><i></i></dt>
 <dd>Hauteur du bitmap généré en pixels. Cette valeur préempte l&#8217;option &#8211;export-dpi (ou la PPP enregistrée avec le document si &#8211;export-use-hints est aussi utilisé).</dd>
-<dt><code>-i</code> <i></i><i>ID</i><i></i>, <code>&#8211;export-id</code>=<i></i><i>ID</i><i></i></dt>
+<dt><code>-i</code> <i></i><i>ID</i><i></i>, <code>--export-id</code>=<i></i><i>ID</i><i></i></dt>
 <dd>Lors des exportations PNG, PS, EPS, PDF et SVG simple, valeur de l&#8217;attribut id de l&#8217;objet que vous voulez exporter depuis le document (aucun autre objet n&#8217;est exporté). Par défaut la zone exportée est la boîte englobante de l&#8217;objet ; vous pouvez préempter ce comportement en utilisant &#8211;export-area (pour le PNG seulement) ou &#8211;export-area-page.</dd>
-<dt><code>-j</code>, <code>&#8211;export-id-only</code></dt>
+<dt><code>-j</code>, <code>--export-id-only</code></dt>
 <dd>Pour les formats PNG et SVG simple, n&#8217;exporte que l&#8217;objet dont l&#8217;id est spécifiée avec avec l&#8217;option &#8211;export-id. Tout les autres objets seront cachés et n&#8217;apparaîtront pas dans le fichier exporté même s&#8217;ils chevauchent l&#8217;objet effectivement exporté. Cette option est ignorée si &#8211;export-id n&#8217;est pas aussi utilisé.</dd>
-<dt><code>-l</code>, <code>&#8211;export-plain-svg</code>=<i></i><i>NOMDEFICHIER</i><i></i></dt>
+<dt><code>-l</code>, <code>--export-plain-svg</code>=<i></i><i>NOMDEFICHIER</i><i></i></dt>
 <dd>Exporte le(s) document(s) en SVG brut, sans espace de nom sodipodi: ou inkscape: et sans métadonnées RDF.</dd>
-<dt><code>-x</code>, <code>&#8211;extension-directory</code></dt>
+<dt><code>-x</code>, <code>--extension-directory</code></dt>
 <dd>Liste le contenu du répertoire d&#8217;extensions configuré en tant que tel par Inkscape, puis sort. Cette option est utilisée afin que les extensions externes utilisent la configuration originale générée à l&#8217;installation d&#8217;Inkscape.</dd>
-<dt><code>&#8211;verb-list</code></dt>
+<dt><code>--verb-list</code></dt>
 <dd>Liste tous les verbes disponibles dans Inkscape par identifiant. Cet identifiant peut être utilisé pour définir les actions du clavier ou les menus. Il peut également être utilisé avec l&#8217;option de ligne de commande &#8211;verb.</dd>
-<dt><code>&#8211;verb</code>=<i>VERB-ID</i>, <code>&#8211;select</code>=<i>OBJECT-ID</i></dt>
+<dt><code>--verb</code>=<i>VERB-ID</i>, <code>--select</code>=<i>OBJECT-ID</i></dt>
 <dd>Ces deux options fonctionnent de concert pour offrir la possibilité d&#8217;écrire des scripts simples pour Inkscape depuis la ligne de commande. Il peuvent apparaître sur la ligne de commande aussi souvent que nécessaire et sont exécutés dans l&#8217;ordre pour tous les documents spécifiés. </dd>
 <p> La commande &#8211;verb exécute une action spécifique comme si elle était appelée depuis un menu ou un bouton. Un boîte de dialogue apparaît lorsqu&#8217;elle fait partie de l&#8217;action. Utilisez l&#8217;option &#8211;verb-list pour lister les identifiants d&#8217;action disponibles. </p>
 <p> La commande &#8211;select sélectionne les objects correspondants à l&#8217;identifiant spécifié. Les actions suivantes ne s&#8217;appliquent alors qu&#8217;à cette sélection. Pour désélectionner tous les objets, utilisez &#8211;verb=EditDeselect. Les identifiants d&#8217;objet disponibles dépendent du document ouvert.</p>
-<dt><code>-p</code> <i></i><i>IMPRIMANTE</i><i></i>, <code>&#8211;print</code>=<i></i><i>IMPRIMANTE</i><i></i></dt>
+<dt><code>-p</code> <i></i><i>IMPRIMANTE</i><i></i>, <code>--print</code>=<i></i><i>IMPRIMANTE</i><i></i></dt>
 <dd>Imprime le(s) document(s) vers l&#8217;imprimante spécifiée en utilisant `lpr -P IMPRIMANTE&#8216;. Vous pouvez aussi utiliser `| COMMANDE&#8216; pour spécifier un tube de commande différent, ou utiliser `&gt; NOMDEFICHIER&#8216; pour écrire le résultat PostScript dans un fichier au lieu de l&#8217;imprimer. N&#8217;oubliez pas d&#8217;utiliser les guillemets appropriés pour votre shell, par exemple : </dd>
 <p> inkscape &#8211;print=&#8217;| ps2pdf &#8211; mondoc.pdf&#8217; mondoc.svg</p>
-<dt><code>-t</code>, <code>&#8211;export-use-hints</code></dt>
+<dt><code>-t</code>, <code>--export-use-hints</code></dt>
 <dd>Utilise le nom de fichier et la PPP enregistrés avec l&#8217;objet exporté (uniquement si &#8211;export-id est spécifié). Ces valeurs sont automatiquement spécifiées si vous exportez la sélection depuis Inkscape. Donc, si par exemple, vous exportez la forme id=&#8220;path231&#8221; en tant que /home/me/shape.png avec une résolution de 300 ppp depuis document.svg en utilisant l&#8217;interface graphique d&#8217;Inkscape, et sauvez le document, vous pourrez réexporter plus tard cette forme vers le même fichier et avec la même résolution en utilisant simplement la commande : </dd>
 <p> inkscape -i path231 -t document.svg </p>
 <p> Si vous utilisez &#8211;export-dpi, &#8211;export-width, ou &#8211;export-height avec cette option, la PPP enregistrée avec le document sera ignorée et la valeur fournie à la ligne de commande utilisée. Si vous utilisez &#8211;export-png avec cette option, le nom de fichier enregistré avec le document sera ignoré et le nom de fichier fourni à la ligne de commande utilisé.</p>
-<dt><code>-w</code> <i></i><i>LARGEUR</i><i></i>, <code>&#8211;export-width</code>=<i></i><i>LARGEUR</i><i></i></dt>
+<dt><code>-w</code> <i></i><i>LARGEUR</i><i></i>, <code>--export-width</code>=<i></i><i>LARGEUR</i><i></i></dt>
 <dd>Largeur du bitmap généré en pixels. Cette valeur préempte l&#8217;option &#8211;export-dpi setting (ou la PPP enregistrée avec le document si &#8211;export-use-hints est aussi utilisé).</dd>
-<dt><code>-y</code> <i></i><i>VALEUR</i><i></i>, <code>&#8211;export-background-opacity</code>=<i></i><i>VALEUR</i><i></i></dt>
+<dt><code>-y</code> <i></i><i>VALEUR</i><i></i>, <code>--export-background-opacity</code>=<i></i><i>VALEUR</i><i></i></dt>
 <dd>Opacité du fond du PNG exporté. Cela peut être une valeur entre 0.0 et 1.0 (0.0 : complètement transparent, 1.0 complètement opaque) ou supérieure à 1 et inférieure à 255 (255 : complètement opaque). Si cette valeur n&#8217;est pas spécifiée et si l&#8217;option -b n&#8217;est pas utilisée, l&#8217;opacité de la page enregistrée avec le document (dans l&#8217;attribut inkscape:pageopacity= de sodipodi:namedview) sera utilisée. Si cette valeur n&#8217;est pas spécifiée mais que l&#8217;option -b est utilisée, la valeur 255 (opacité complète) sera utilisée.</dd>
-<dt><code>-P</code> <i></i><i>NOMDEFICHIER</i><i></i>, <code>&#8211;export-ps</code>=<i></i><i>NOMDEFICHIER</i><i></i></dt>
+<dt><code>-P</code> <i></i><i>NOMDEFICHIER</i><i></i>, <code>--export-ps</code>=<i></i><i>NOMDEFICHIER</i><i></i></dt>
 <dd>Exporte le ou les documents au format PostScript. Notez que PostScript ne supporte pas la transparence, et que tout objet transparent dans le SVG original sera automatiquement rastérisé. Les polices utilisés sont incorporées en tant que sous-ensemble. La zone d&#8217;exportation par défaut est la page, mais vous pouvez choisir de limiter cette zone au dessin avec l&#8217;option &#8211;export-area-drawing. Il est également possible de n&#8217;exporter qu&#8217;un objet en spécifiant &#8211;export-id (tous les autres objets sont cachés). Dans ce cas, la zone d&#8217;exportation correspond à celle de l&#8217;objet choisi, à moins que vous n&#8217;ajoutiez l&#8217;option &#8211;export-area-page pour que cette zone prenne la taille de la page.</dd>
-<dt><code>-E</code> <i></i><i>NOMDEFICHIER</i><i></i>, <code>&#8211;export-eps</code>=<i></i><i>NOMDEFICHIER</i><i></i></dt>
+<dt><code>-E</code> <i></i><i>NOMDEFICHIER</i><i></i>, <code>--export-eps</code>=<i></i><i>NOMDEFICHIER</i><i></i></dt>
 <dd>Exporte le ou les documents au format Encapsulated PostScript. Notez que PostScript ne supporte pas la transparence, et que tout objet transparent dans le SVG original sera automatiquement rastérisé. Les polices utilisés sont incorporées en tant que sous-ensemble. La zone d&#8217;exportation par défaut est la page, mais vous pouvez choisir de limiter cette zone au dessin avec l&#8217;option &#8211;export-area-drawing. Il est également possible de n&#8217;exporter qu&#8217;un objet en spécifiant &#8211;export-id (tous les autres objets sont cachés).</dd>
-<dt><code>-A</code> <i></i><i>FILENAME</i><i></i>, <code>&#8211;export-pdf</code>=<i></i><i>FILENAME</i><i></i></dt>
+<dt><code>-A</code> <i></i><i>FILENAME</i><i></i>, <code>--export-pdf</code>=<i></i><i>FILENAME</i><i></i></dt>
 <dd>Exporte le ou les documents au format PDF. Ce format préserve la transparence des objets présents dans le SVG original. Les polices utilisés sont incorporées en tant que sous-ensemble. La zone d&#8217;exportation par défaut est la page, mais vous pouvez choisir de limiter cette zone au dessin avec l&#8217;option &#8211;export-area-drawing. Il est également possible de n&#8217;exporter qu&#8217;un objet en spécifiant &#8211;export-id (tous les autres objets sont cachés). Dans ce cas, la zone d&#8217;exportation correspond à celle de l&#8217;objet choisi, à moins que vous n&#8217;ajoutiez l&#8217;option &#8211;export-area-page pour que cette zone prenne la taille de la page.</dd>
-<dt><code>&#8211;export-pdf-version</code>=<i>VERSION-PDF</i></dt>
+<dt><code>--export-pdf-version</code>=<i>VERSION-PDF</i></dt>
 <dd>Sélectionne la version PDF utilisée pour exporter le fichier. Cette option ne fait que réutiliser le sélecteur de version PDF présent dans la boîte de dialogue d&#8217;exportation en PDF de l&#8217;interface graphique. Vous devez donc fournir une des versions proposées par ce sélecteur (par exemple « 1.4 ». La version par défaut est « 1.4 ».</dd>
-<dt><code>&#8211;export-latex</code></dt>
+<dt><code>--export-latex</code></dt>
 <dd>Pour l&#8217;exportation en PS, EPS ou PDF. Utilisé pour créer des images pour les documents LaTeX, pour lesquels les textes sont composés par LaTeX. Lors de l&#8217;exportation PS, EPS ou PDF, cette option sépare la sortie en un fichier PS, EPS ou PDF (lorsque, par exemple, l&#8217;option &#8211;export-pdf est positionnée) et en un fichier LaTeX. Le text n&#8217;est pas enregistré dans le PS, EPS ou PDF, mais apparaît dans le fichier LaTex, qui lui-même inclut le PS, EPS ou PDF. Inclure le fichier LaTeX (\input{image.tex}) dans un document LaTeX fait alors apparaître l&#8217;image, et tout le texte composé par LaTeX. Se référer au document LaTeX généré pour de plus amples informations (voir également la sortie terminal de la commande GNUPlot `epslatex&#8217;).</dd>
-<dt><code>-T</code>, <code>&#8211;export-text-to-path</code></dt>
+<dt><code>-T</code>, <code>--export-text-to-path</code></dt>
 <dd>Convertit les objets texte en chemins lors de l&#8217;export, si applicable (pour l&#8217;exportation en PS, EPS, PDF ou SVG).</dd>
-<dt><code>&#8211;export-ignore-filters</code></dt>
+<dt><code>--export-ignore-filters</code></dt>
 <dd>Exporte les objets filtrés (avec du flou, par exemple) comme des vecteurs, en ignorant les filtres (pour l&#8217;exportation en PS, EPS ou PDF). Par défaut, tous les objets filtrés sont rastérisés à une définition choisie par &#8211;export-dpi (par défaut 90 ppp), en préservant son apparence.</dd>
-<dt><code>-I</code>, <code>&#8211;query-id</code></dt>
+<dt><code>-I</code>, <code>--query-id</code></dt>
 <dd>Identifiant de l&#8217;objet dont les dimensions sont demandées. Si cette option n&#8217;est pas utilisée, la commande retournera les dimensions du dessin, pas de la page ou de la zone affichée.</dd>
-<dt><code>-X</code>, <code>&#8211;query-x</code></dt>
+<dt><code>-X</code>, <code>--query-x</code></dt>
 <dd>Demande l&#8217;abscisse (coordonnée X) du dessin ou, si spécifié avec &#8211;query-id, de l&#8217;objet. La valeur retournée est en pixels (unité utilisateur SVG).</dd>
-<dt><code>-Y</code>, <code>&#8211;query-y</code></dt>
+<dt><code>-Y</code>, <code>--query-y</code></dt>
 <dd>Demande l&#8217;ordonnée (coordonnée Y) du dessin ou, si spécifié avec &#8211;query-id de l&#8217;objet. La valeur retournée est en pixels (unité utilisateur SVG).</dd>
-<dt><code>-W</code>, <code>&#8211;query-width</code></dt>
+<dt><code>-W</code>, <code>--query-width</code></dt>
 <dd>Demande la largeur du dessin ou, si spécifié avec &#8211;query-id, de l&#8217;objet. La valeur retournée est en pixels (unité utilisateur SVG).</dd>
-<dt><code>-H</code>, <code>&#8211;query-height</code></dt>
+<dt><code>-H</code>, <code>--query-height</code></dt>
 <dd>Demande la hauteur du dessin ou, si spécifié avec &#8211;query-id, de l&#8217;objet. La valeur retournée est en pixels (unité utilisateur SVG).</dd>
-<dt><code>-S</code>, <code>&#8211;query-all</code></dt>
+<dt><code>-S</code>, <code>--query-all</code></dt>
 <dd>Affiche un liste délimitée par des virgules des tous les objets du document SVG comprenant leur identifiant, et les valeurs x, y, largeur et hauteur.</dd>
-<dt><code>&#8211;shell</code></dt>
+<dt><code>--shell</code></dt>
 <dd>Avec ce paramètre, Inkscape entre en mode de ligne de commande interactif. Dans ce mode, vous pouvez envoyer des commandes à Inkscape par le prompt, sans avoir à lancer une nouvelle instance du logiciel à chaque commande. Cette fonctionnalité est particulièrement utile pour une utilisation en scripts et en serveur. Elle permet d&#8217;améliorer la vitesse d&#8217;exécution et l&#8217;occupation en mémoire des scripts utilisés de façon répétée. Chaque commande, dans ce mode, doit contenir tous les paramètres d&#8217;une ligne de commande classique, à l&#8217;exception du nom du programme (inkscape), comme dans l&#8217;exemple suivant : &#8220;fichier.svg &#8211;export-pdf=fichier.pdf&#8221;.</dd>
-<dt><code>&#8211;vacuum-defs</code></dt>
+<dt><code>--vacuum-defs</code></dt>
 <dd>Supprime tous les éléments inutilisés de la section &lt;lt&gt;defs&lt;gt&gt; du fichier SVG. Si cette option est utilisée avec &#8211;export-plain-svg, seul le fichier exporté sera affecté. Si cette option est utilisée seule, le fichier spécifié sera modifié.</dd>
-<dt><code>-z</code>, <code>&#8211;without-gui</code></dt>
+<dt><code>-z</code>, <code>--without-gui</code></dt>
 <dd>Ne lance pas l&#8217;interface graphique (sous Unix, n&#8217;utilise pas le server X) ; ne traite les fichiers que depuis la console. Ceci est présupposé pour les options -p, -e, -l et &#8211;vacuum-defs.</dd>
-<dt><code>&#8211;g-fatal-warnings</code></dt>
+<dt><code>--g-fatal-warnings</code></dt>
 <dd>Cette option GTK standard force l&#8217;arrêt d&#8217;Inkscape dès qu&#8217;un message d&#8217;avertssement (généralement sans gravité) est envoyé (utilisée à des fins de déboggage).</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd>Affiche un bref message sur l&#8217;utilisation d&#8217;Inkscape.</dd></dl>
 <h2>Configuration</h2>
 <p>Le fichier de configuration principal est placé dans ~/.config/Inkscape/preferences.xml. Il contient plusieurs types de paramétrages dont vous pouvez changer la valeur dans Inkscape (la plupart dans la boîte de dialogue Préférences d&#8217;Inkscape). Vous pouvez ajouter des configurations spécifiques dans les sous-répertoires suivants : </p>

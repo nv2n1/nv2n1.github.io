@@ -21,7 +21,7 @@ description: "zhetri2x.f –"
 <pre> ZHETRI2X computes the inverse of a COMPLEX*16 Hermitian indefinite matrix
  A using the factorization A = U*D*U**H or A = L*D*L**H computed by
  ZHETRF.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -61,7 +61,7 @@ description: "zhetri2x.f –"
  &lt; 0: if INFO = -i, the i-th argument had an illegal value
  &gt; 0: if INFO = i, D(i,i) = 0; the matrix is singular and its
  inverse could not be computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

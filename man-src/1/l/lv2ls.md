@@ -8,16 +8,16 @@ url: "/docs/linux/man/1-lv2ls/"
 description: "lv2ls – List all installed LV2 plugins."
 ---
 
-<p> <code>lv2ls &#8211; List all installed LV2 plugins.</code></p>
+<p> <code>lv2ls -- List all installed LV2 plugins.</code></p>
 <h2>SYNOPSIS</h2>
 <p> <code>lv2ls [OPTION]&#8230;</code> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-n</code>, <code>&#8211;names</code></dt>
+<dt><code>-n</code>, <code>--names</code></dt>
 <dd> Show names instead of URIs </dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display help and exit </dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Display version information and exit </dd>
 </dl>
 <h2>SEE ALSO</h2>

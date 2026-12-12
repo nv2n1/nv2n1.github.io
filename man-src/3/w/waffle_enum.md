@@ -15,8 +15,7 @@ const char *waffle_enum_to_string(int32_t e);</code></pre>
 <h2>Description</h2>
 <p><code>waffle_enum_to_string()</code></p>
 <dl>
-<dd>
-</dd><dd>Convert an <code>waffle_enum</code> token to a string. For example, convert <code>WAFFLE_DONT_CARE</code> to &quot;WAFFLE_DONT_CARE&quot;. Return null if the token is not a valid <code>waffle_enum</code>. This function always sets the error code to <code>WAFFLE_NO_ERROR</code>. It can be called before waffle has been successfully initialized with <code><a href="/docs/linux/man/3-waffle_init/">waffle_init</a></code>(3)</dd></dl>
+<dd>Convert an <code>waffle_enum</code> token to a string. For example, convert <code>WAFFLE_DONT_CARE</code> to &quot;WAFFLE_DONT_CARE&quot;. Return null if the token is not a valid <code>waffle_enum</code>. This function always sets the error code to <code>WAFFLE_NO_ERROR</code>. It can be called before waffle has been successfully initialized with <code><a href="/docs/linux/man/3-waffle_init/">waffle_init</a></code>(3)</dd></dl>
 <p> <code>enum waffle_enum</code></p>
 <dl>
 <dd>For reference, below is the complete list of waffle&#8217;s non-error enums. </dd>

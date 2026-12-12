@@ -5,6 +5,7 @@ name: "mimedump"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mimedump/"
+description: "mimedump - dump out the contents of a parsed MIME message"
 ---
 
 mimedump - dump out the contents of a parsed MIME message 

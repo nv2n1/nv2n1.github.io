@@ -13,8 +13,7 @@ description: "srp_rport_add – add a SRP remote port to the device hierarchy"
 <h2>Arguments</h2>
 <p><i>shost</i></p>
 <dl>
-<dd>
-</dd><dd>scsi host the remote port is connected to.</dd></dl>
+<dd>scsi host the remote port is connected to.</dd></dl>
 <p> <i>ids</i></p>
 <dl>
 <dd>The port id for the remote port.</dd></dl>

@@ -17,8 +17,7 @@ description: "getfacl – get file access control lists"
 <p> If getfacl is used on a file system that does not support ACLs, getfacl displays the access permissions defined by the traditional file mode permission bits. </p>
 <p> The output format of getfacl is as follows:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  1:  # file: somedir/
  2:  # owner: lisa

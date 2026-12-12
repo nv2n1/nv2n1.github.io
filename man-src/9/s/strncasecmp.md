@@ -4,6 +4,7 @@ name: "strncasecmp"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-strncasecmp/"
+description: "strncasecmp - Case insensitive, length-limited string comparison"
 ---
 
 strncasecmp - Case insensitive, length-limited string comparison
@@ -15,7 +16,7 @@ strncasecmp - Case insensitive, length-limited string comparison
 <h2>Arguments</h2>
 
 <i>s1</i>
-<dl><dd></dd><dd>One string</dd></dl>
+<dl><dd>One string</dd></dl>
  
 
  <i>s2</i>

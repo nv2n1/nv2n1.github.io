@@ -4,6 +4,7 @@ name: "alloc_chrdev_region"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-alloc_chrdev_region/"
+description: "alloc_chrdev_region - register a range of char device numbers"
 ---
 
 alloc_chrdev_region - register a range of char device numbers
@@ -15,7 +16,7 @@ alloc_chrdev_region - register a range of char device numbers
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>output parameter for first assigned number</dd></dl>
+<dl><dd>output parameter for first assigned number</dd></dl>
  
 
  <i>baseminor</i>

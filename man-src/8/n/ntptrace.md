@@ -8,7 +8,7 @@ description: "ntptrace – trace a chain of NTP servers back to the primary sour
 ---
 
 <p>ntptrace &#8211; trace a chain of NTP servers back to the primary source</p>
-<h2>&nbsp;<wbr></h2>
+<h2>&nbsp;</h2>
 <h2>Synopsis</h2>
 <p><code>ntptrace [ -n ] [ -m </code><i>maxhosts</i><code> ] [ </code><i>server</i><code> ]</code> </p>
 <h2>Description</h2>
@@ -20,8 +20,7 @@ usndh.edu: stratum 1, offset 0.0019298, synch distance 0.011993, refid 'WWVB'</p
 <p>On each line, the fields are (left to right): the host name, the host stratum, the time offset between that host and the local host (as measured by <code>ntptrace</code>; this is why it is not always zero for &quot;<code>localhost</code>&quot;), the host synchronization distance, and (only for stratum-1 servers) the reference clock ID. All times are given in seconds. Note that the stratum is the server hop count to the primary source, while the synchronization distance is the estimated error relative to the primary source. These terms are precisely defined in RFC-1305. </p>
 <h2>Options</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-n</code></dt>
 <dd>Turns off the printing of host names; instead, host IP addresses are given. This may be useful if a nameserver is down.</dd></dl>
 </dl>

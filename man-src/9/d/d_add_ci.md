@@ -4,6 +4,7 @@ name: "d_add_ci"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-d_add_ci/"
+description: "d_add_ci - lookup or allocate new dentry with case-exact name"
 ---
 
 d_add_ci - lookup or allocate new dentry with case-exact name
@@ -15,7 +16,7 @@ d_add_ci - lookup or allocate new dentry with case-exact name
 <h2>Arguments</h2>
 
 <i>dentry</i>
-<dl><dd></dd><dd>the negative dentry that was passed to the parent's lookup func</dd></dl>
+<dl><dd>the negative dentry that was passed to the parent's lookup func</dd></dl>
  
 
  <i>inode</i>

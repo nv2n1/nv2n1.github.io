@@ -4,6 +4,7 @@ name: "stdexperimentalpropagate_constget"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpropagate_constget/"
+description: "std::experimental::propagate_const<T>::get - std::experimental::propagate_const<T>::get"
 ---
 
 std::experimental::propagate_const&lt;T&gt;::get - std::experimental::propagate_const&lt;T&gt;::get

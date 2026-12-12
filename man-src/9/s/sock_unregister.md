@@ -4,6 +4,7 @@ name: "sock_unregister"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sock_unregister/"
+description: "sock_unregister - remove a protocol handler"
 ---
 
 sock_unregister - remove a protocol handler
@@ -15,7 +16,7 @@ sock_unregister - remove a protocol handler
 <h2>Arguments</h2>
 
 <i>family</i>
-<dl><dd></dd><dd>protocol family to remove</dd></dl>
+<dl><dd>protocol family to remove</dd></dl>
 
 <h2>Description</h2>
 

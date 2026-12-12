@@ -4,6 +4,7 @@ name: "stdexperimentalshared_ptrget"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalshared_ptrget/"
+description: "std::experimental::shared_ptr<T>::get - std::experimental::shared_ptr<T>::get"
 ---
 
 std::experimental::shared_ptr&lt;T&gt;::get - std::experimental::shared_ptr&lt;T&gt;::get
@@ -32,6 +33,6 @@ A shared_ptr may share ownership of an object while storing a pointer to another
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;dereferences the stored pointer 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dereferences the stored pointer 
 operator* <i>(public member function)</i> 
 operator-&gt; 

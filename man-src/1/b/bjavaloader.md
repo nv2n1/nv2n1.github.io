@@ -13,27 +13,17 @@ description: "bjavaloader – Barry Project's program to manage BlackBerry appli
 <p> <code>bjavaloader [-h][-p pin][-P pass][-v]</code></p>
 <dl>
 <dt><code>bjavaloader dir [-s]</code></dt>
-<dd>
-</dd><dt><code>bjavaloader deviceinfo</code></dt>
-<dd>
-</dd><dt><code>bjavaloader load &lt;.codfile&gt;</code></dt>
-<dd>
-</dd><dt><code>bjavaloader save &lt;module_name&gt;</code></dt>
-<dd>
-</dd><dt><code>bjavaloader wipe [-a | -i]</code></dt>
-<dd>
-</dd><dt><code>bjavaloader erase [-f] &lt;module_name&gt;</code></dt>
-<dd>
-</dd><dt><code>bjavaloader eventlog</code></dt>
-<dd>
-</dd><dt><code>bjavaloader cleareventlog</code></dt>
-<dd>
-</dd><dt><code>bjavaloader logstacktraces</code></dt>
-<dd>
-</dd><dt><code>bjavaloader screenshot &lt;.bmp file&gt;</code></dt>
-<dd>
-</dd><dt><code>bjavaloader settime [yyyy-mm-dd HH:MM:SS]</code></dt>
-<dd></dd></dl>
+<dt><code>bjavaloader deviceinfo</code></dt>
+<dt><code>bjavaloader load &lt;.codfile&gt;</code></dt>
+<dt><code>bjavaloader save &lt;module_name&gt;</code></dt>
+<dt><code>bjavaloader wipe [-a | -i]</code></dt>
+<dt><code>bjavaloader erase [-f] &lt;module_name&gt;</code></dt>
+<dt><code>bjavaloader eventlog</code></dt>
+<dt><code>bjavaloader cleareventlog</code></dt>
+<dt><code>bjavaloader logstacktraces</code></dt>
+<dt><code>bjavaloader screenshot &lt;.bmp file&gt;</code></dt>
+<dt><code>bjavaloader settime [yyyy-mm-dd HH:MM:SS]</code></dt>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> <code>bjavaloader</code> is a tool for loading, listing, and deleting applications on a BlackBerry device. It has a few other features as well, not pertaining to application management. The command syntax is intentionally similar to the Windows program &#8216;javaloader.exe&#8217; provided by Research In Motion, in order to make it easy to use the same build scripts on Linux and Windows.</p>
 <h2>OPTIONS</h2>

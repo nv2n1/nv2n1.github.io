@@ -5,6 +5,7 @@ name: "freopen"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-freopen/"
+description: "fopen, fdopen, freopen - stream open functions"
 ---
 
 fopen, fdopen, freopen - stream open functions 
@@ -56,8 +57,7 @@ FILE *freopen(const char *pathname, const char *mode, FILE *stream);
 
  The file descriptor associated with the stream is opened as if by a call to <b><a HREF="/docs/linux/man/2-open/">open</a></b>(2) with the following flags:
 <dl>
-<dt>
-</dt><dd> <table BORDER> <tr VALIGN=top><td><b>fopen() mode</b></td><td><b>open() flags</b>
+<dd> <table BORDER> <tr VALIGN=top><td><b>fopen() mode</b></td><td><b>open() flags</b>
 </td></tr> <tr VALIGN=top><td ALIGN=center><i>r</i></td><td>O_RDONLY
 </td></tr> <tr VALIGN=top><td ALIGN=center><i>w</i></td><td>O_WRONLY | O_CREAT | O_TRUNC
 </td></tr> <tr VALIGN=top><td ALIGN=center><i>a</i></td><td>O_WRONLY | O_CREAT | O_APPEND
@@ -77,8 +77,7 @@ FILE *freopen(const char *pathname, const char *mode, FILE *stream);
  If the <i>pathname</i> argument is a null pointer, <b>freopen</b>() changes the mode of the stream to that specified in <i>mode</i>; that is, <b>freopen</b>() reopens the pathname that is associated with the stream. The specification for this behavior was added in the C99 standard, which says: 
 
 <dl>
-<dt>
-</dt><dd> In this case, the file descriptor associated with the stream need not be closed if the call to <b>freopen</b>() succeeds. It is implementation-defined which changes of mode are permitted (if any), and under what circumstances.</dd></dl>
+<dd> In this case, the file descriptor associated with the stream need not be closed if the call to <b>freopen</b>() succeeds. It is implementation-defined which changes of mode are permitted (if any), and under what circumstances.</dd></dl>
  
 
  The primary use of the <b>freopen</b>() function is to change the file associated with a standard text stream (<i>stderr</i>, <i>stdin</i>, or <i>stdout</i>).

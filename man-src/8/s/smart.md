@@ -35,23 +35,23 @@ stats</pre>
 <p>Run &quot;smart command &#8211;help&quot; for more information.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Show program&#8217;s version number and exit</dd>
-<dt><code>&#8211;config-file=FILE</code></dt>
+<dt><code>--config-file=FILE</code></dt>
 <dd>Configuration file (default is &lt;data-dir&gt;/config)</dd>
-<dt><code>&#8211;data-dir=DIR</code></dt>
+<dt><code>--data-dir=DIR</code></dt>
 <dd>Specifies the config file location &#8211; can take http, ftp urls and local file Data directory (default is /var/lib/smart/)</dd>
-<dt><code>&#8211;log-level=LEVEL</code></dt>
+<dt><code>--log-level=LEVEL</code></dt>
 <dd>Set the log level to level (debug, info, warning, error)</dd>
-<dt><code>&#8211;gui</code></dt>
+<dt><code>--gui</code></dt>
 <dd>Use the default graphic interface</dd>
-<dt><code>&#8211;shell</code></dt>
+<dt><code>--shell</code></dt>
 <dd>Use the default shell interface</dd>
-<dt><code>&#8211;interface=NAME</code></dt>
+<dt><code>--interface=NAME</code></dt>
 <dd>Use the given interface</dd>
-<dt><code>&#8211;ignore-locks</code></dt>
+<dt><code>--ignore-locks</code></dt>
 <dd>Don&#8217;t respect locking</dd>
-<dt><code>-o OPT, &#8211;option=OPT</code></dt>
+<dt><code>-o OPT, --option=OPT</code></dt>
 <dd>Set the option given by a name=value pair</dd></dl>
 <h2>Examples</h2>
 <pre>smart install --help

@@ -10,15 +10,15 @@ description: "da – setup development environment and create basic projects in 
 
 <p> da &#8211; setup development environment and create basic projects in various languages </p>
 <h2>SYNOPSIS</h2>
-<p> <code>da [&#8211;debug] [&#8211;no-cache] [ ASSISTANT_TYPE ] [ OPTIONS ] [[ SUBASSISTANT ] [OPTIONS] &#8230;] </p>
-<p> da [&#8211;debug] [&#8211;no-cache] [ ACTION ] [ OPTIONS ] </p>
+<p> <code>da [--debug] [--no-cache] [ ASSISTANT_TYPE ] [ OPTIONS ] [[ SUBASSISTANT ] [OPTIONS] &#8230;] </p>
+<p> da [--debug] [--no-cache] [ ACTION ] [ OPTIONS ] </p>
 <p> </code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>da</code> is the main command of DevAssistant. It is responsible for dispatching commandline calls to assistants or actions. It accepts some optional flags: </p>
 <dl>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> makes DevAssistant log lots of debugging information</dd>
-<dt><code>&#8211;no-cache</code></dt>
+<dt><code>--no-cache</code></dt>
 <dd> makes DevAssistant read all individual assistants and completely ignore cache </dd>
 </dl>
 <h2>DESCRIPTION &#8211; ASSISTANT_TYPE</h2>
@@ -38,17 +38,17 @@ description: "da – setup development environment and create basic projects in 
 <h2>COMMON OPTIONS</h2>
 <p> There are some commonly used options shared among many assistants. Their usual meaning is explained below:</p>
 <dl>
-<dt><code>-h &#8211;help</code></dt>
+<dt><code>-h --help</code></dt>
 <dd> print help for selected assistant.</dd>
-<dt><code>-n &#8211;name</code></dt>
+<dt><code>-n --name</code></dt>
 <dd> name of the project (relative or absolute path).</dd>
-<dt><code>-e &#8211;eclipse</code></dt>
+<dt><code>-e --eclipse</code></dt>
 <dd> import project into <i>eclipse</i> environment. Uses ~/workspace workspace by default, can be overriden by specifying another path.</dd>
-<dt><code>-g &#8211;github &lt;username&gt;</code></dt>
+<dt><code>-g --github &lt;username&gt;</code></dt>
 <dd> create a GitHub repo and push the initial sources there. Uses current system username as GitHub username, unless specified otherwise. The GitHub projectname is taken from the <code>name</code> parameter.</dd>
-<dt><code>-b &#8211;build</code></dt>
+<dt><code>-b --build</code></dt>
 <dd> generate a SPEC file, SRPM and mock-build RPM.</dd>
-<dt><code>-v &#8211;vim</code></dt>
+<dt><code>-v --vim</code></dt>
 <dd> install vim settings specific for this language (backs up your original vim settings) </dd>
 </dl>
 <h2>ENVIRONMENT</h2>

@@ -13,8 +13,7 @@ description: "airq_iv_create – create an interrupt vector"
 <h2>Arguments</h2>
 <p><i>bits</i></p>
 <dl>
-<dd>
-</dd><dd>number of bits in the interrupt vector</dd></dl>
+<dd>number of bits in the interrupt vector</dd></dl>
 <p> <i>flags</i></p>
 <dl>
 <dd>allocation flags</dd></dl>

@@ -14,31 +14,31 @@ description: "tlp-stat – show power management settings"
 <p>This command shows the configuration, affected power management settings and additional system info. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-b, &#8211;battery</code></dt>
+<dt><code>-b, --battery</code></dt>
 <dd>Show battery data. </dd>
-<dt><code>-c, &#8211;config</code></dt>
+<dt><code>-c, --config</code></dt>
 <dd>Show configuration. </dd>
-<dt><code>-d, &#8211;disk</code></dt>
+<dt><code>-d, --disk</code></dt>
 <dd>Show disk data. </dd>
-<dt><code>-e, &#8211;pcie</code></dt>
+<dt><code>-e, --pcie</code></dt>
 <dd>Show PCI(e) device data. </dd>
-<dt><code>-p, &#8211;processor</code></dt>
+<dt><code>-p, --processor</code></dt>
 <dd>Show processor data. </dd>
-<dt><code>-r, &#8211;rfkill</code></dt>
+<dt><code>-r, --rfkill</code></dt>
 <dd>Show radio device data. </dd>
-<dt><code>-s, &#8211;system</code></dt>
+<dt><code>-s, --system</code></dt>
 <dd>Show system information. </dd>
-<dt><code>-t, &#8211;temp</code></dt>
+<dt><code>-t, --temp</code></dt>
 <dd>Show temperatures and fan speed. </dd>
-<dt><code>-u, &#8211;usb</code></dt>
+<dt><code>-u, --usb</code></dt>
 <dd>Show USB device data. </dd>
-<dt><code>-w, &#8211;warn</code></dt>
+<dt><code>-w, --warn</code></dt>
 <dd>Show warnings. </dd>
-<dt><code>-P, &#8211;pev</code></dt>
+<dt><code>-P, --pev</code></dt>
 <dd>Monitor power supply udev events. </dd>
-<dt><code>-T, &#8211;trace</code></dt>
+<dt><code>-T, --trace</code></dt>
 <dd>Show trace output. </dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Be more verbose. </dd>
 </dl>
 <h2>Files</h2>

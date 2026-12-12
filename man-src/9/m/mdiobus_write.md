@@ -4,6 +4,7 @@ name: "mdiobus_write"
 section: "9"
 letter: "m"
 url: "/docs/linux/man/9-mdiobus_write/"
+description: "mdiobus_write - Convenience function for writing a given MII mgmt register"
 ---
 
 mdiobus_write - Convenience function for writing a given MII mgmt register
@@ -15,7 +16,7 @@ mdiobus_write - Convenience function for writing a given MII mgmt register
 <h2>Arguments</h2>
 
 <i>bus</i>
-<dl><dd></dd><dd>the mii_bus struct</dd></dl>
+<dl><dd>the mii_bus struct</dd></dl>
  
 
  <i>addr</i>

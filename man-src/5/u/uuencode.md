@@ -4,6 +4,7 @@ name: "uuencode"
 section: "5"
 letter: "u"
 url: "/docs/linux/man/5-uuencode/"
+description: "uuencode - format of an encoded uuencode file"
 ---
 
 uuencode - format of an encoded uuencode file

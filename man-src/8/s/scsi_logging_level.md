@@ -16,43 +16,43 @@ description: "scsi_logging_level – access Linux SCSI logging level information
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;all</code>=<i>LEV</i></dt>
+<dt><code>-a</code>, <code>--all</code>=<i>LEV</i></dt>
 <dd><i>LEV</i> is used for all SCSI_LOG fields.</dd>
-<dt><code>-c</code>, <code>&#8211;create</code></dt>
+<dt><code>-c</code>, <code>--create</code></dt>
 <dd>Options are parsed and placed in internal fields that are displayed but no logging levels are changed within the Linux kernel.</dd>
-<dt><code>-E</code>, <code>&#8211;error</code>=<i>LEV</i></dt>
+<dt><code>-E</code>, <code>--error</code>=<i>LEV</i></dt>
 <dd><i>LEV</i> is placed in the SCSI_LOG_ERROR field.</dd>
-<dt><code>-g</code>, <code>&#8211;get</code></dt>
+<dt><code>-g</code>, <code>--get</code></dt>
 <dd>Fetches the current SCSI logging levels from the Linux kernel and displays them.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>print out the usage message then exit.</dd>
-<dt><code>-H</code>, <code>&#8211;highlevel</code>=<i>LEV</i></dt>
+<dt><code>-H</code>, <code>--highlevel</code>=<i>LEV</i></dt>
 <dd><i>LEV</i> is placed in the SCSI_LOG_HLQUEUE and SCSI_LOG_HLCOMPLETE fields.</dd>
-<dt><code>&#8211;hlcomplete</code>=<i>LEV</i></dt>
+<dt><code>--hlcomplete</code>=<i>LEV</i></dt>
 <dd><i>LEV</i> is placed in the SCSI_LOG_HLCOMPLETE field.</dd>
-<dt><code>&#8211;hlqueue</code>=<i>LEV</i></dt>
+<dt><code>--hlqueue</code>=<i>LEV</i></dt>
 <dd><i>LEV</i> is placed in the SCSI_LOG_HLQUEUE field.</dd>
-<dt><code>-I</code>, <code>&#8211;ioctl</code>=<i>LEV</i></dt>
+<dt><code>-I</code>, <code>--ioctl</code>=<i>LEV</i></dt>
 <dd><i>LEV</i> is placed in the SCSI_LOG_IOCTL field.</dd>
-<dt><code>&#8211;llcomplete</code>=<i>LEV</i></dt>
+<dt><code>--llcomplete</code>=<i>LEV</i></dt>
 <dd><i>LEV</i> is placed in the SCSI_LOG_LLCOMPLETE field.</dd>
-<dt><code>&#8211;llqueue</code>=<i>LEV</i></dt>
+<dt><code>--llqueue</code>=<i>LEV</i></dt>
 <dd><i>LEV</i> is placed in the SCSI_LOG_LLQUEUE field.</dd>
-<dt><code>-L</code>, <code>&#8211;lowlevel</code>=<i>LEV</i></dt>
+<dt><code>-L</code>, <code>--lowlevel</code>=<i>LEV</i></dt>
 <dd><i>LEV</i> is placed in the SCSI_LOG_LLQUEUE and SCSI_LOG_LLCOMPLETE fields.</dd>
-<dt><code>-M</code>, <code>&#8211;midlevel</code>=<i>LEV</i></dt>
+<dt><code>-M</code>, <code>--midlevel</code>=<i>LEV</i></dt>
 <dd><i>LEV</i> is placed in the SCSI_LOG_MLQUEUE and SCSI_LOG_MLCOMPLETE fields.</dd>
-<dt><code>&#8211;mlcomplete</code>=<i>LEV</i></dt>
+<dt><code>--mlcomplete</code>=<i>LEV</i></dt>
 <dd><i>LEV</i> is placed in the SCSI_LOG_MLCOMPLETE field.</dd>
-<dt><code>&#8211;mlqueue</code>=<i>LEV</i></dt>
+<dt><code>--mlqueue</code>=<i>LEV</i></dt>
 <dd><i>LEV</i> is placed in the SCSI_LOG_MLQUEUE field.</dd>
-<dt><code>-S</code>, <code>&#8211;scan</code>=<i>LEV</i></dt>
+<dt><code>-S</code>, <code>--scan</code>=<i>LEV</i></dt>
 <dd><i>LEV</i> is placed in the SCSI_LOG_SCAN field.</dd>
-<dt><code>-s</code>, <code>&#8211;set</code></dt>
+<dt><code>-s</code>, <code>--set</code></dt>
 <dd>Uses the fields specified in this command&#8217;s options and attempts to apply them to the Linux SCSI subsystem logging levels. Typically superuser permissions will be required to do this.</dd>
-<dt><code>-T</code>, <code>&#8211;timeout</code>=<i>LEV</i></dt>
+<dt><code>-T</code>, <code>--timeout</code>=<i>LEV</i></dt>
 <dd><i>LEV</i> is placed in the SCSI_LOG_TIMEOUT field.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd>Outputs the version information and then exits.</dd></dl>
 <h2>Notes</h2>
 <p>The <i>&#8211;get</i> and <i>&#8211;set</i> options access the /proc/sys/dev/scsi/logging_level pseudo file.</p>

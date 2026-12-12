@@ -4,6 +4,7 @@ name: "struct_snd_compr_codec_caps"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_snd_compr_codec_caps/"
+description: "struct_snd_compr_codec_caps - query capability of codec"
 ---
 
 struct_snd_compr_codec_caps - query capability of codec

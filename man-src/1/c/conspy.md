@@ -16,9 +16,9 @@ description: "conspy – virtual console spy tool"
 <p> To exit from <i>conspy</i> press the escape key three times in quick succession. </p>
 <h2>COMMAND LINE</h2>
 <dl>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Print the program&#8217;s version and exit.</dd>
-<dt><code>-v</code>, <code>&#8211;viewonly</code></dt>
+<dt><code>-v</code>, <code>--viewonly</code></dt>
 <dd> Don&#8217;t send keystrokes to the virtual console.</dd>
 <dt><i>console</i></dt>
 <dd> If supplied, <i>console</i> must be a number in the range 1 .. 63, corresponding to the virtual console device /dev/tty1 .. /dev/tty63. If not supplied the currently active virtual console is opened and tracked.</dd></dl>

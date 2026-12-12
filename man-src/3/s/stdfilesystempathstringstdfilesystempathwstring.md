@@ -4,13 +4,14 @@ name: "stdfilesystempathstringstdfilesystempathwstring"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystempathstringstdfilesystempathwstring/"
+description: "std::filesystem::path::string,std::filesystem::path::wstring, - std::filesystem::path::string,std::filesystem::path::wstring,"
 ---
 
 std::filesystem::path::string,std::filesystem::path::wstring, - std::filesystem::path::string,std::filesystem::path::wstring,
 
 <h2>Synopsis</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>std::filesystem::path::u32string <pre><code>template &lt;class CharT, class Traits =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::filesystem::path::u32string <pre><code>template &lt;class CharT, class Traits =
                            std::char_traits&lt;CharT&gt;,
           (since
            class Alloc = std::allocator&lt;CharT&gt; &gt; (1)C++ 17)
@@ -29,20 +30,20 @@ std::u32string u32string() const;
      C++ 20)</code></pre> 
 Returns the internal pathname in native pathname format, converted to specific 
 string type. Conversion, if any, is performed as follows: 
-&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>If path::value_type is char, conversion, if any, is system-dependent. This is 
-&nbsp;<wbr>the case on typical POSIX systems&nbsp;<wbr>(such as Linux), where native encoding is 
-&nbsp;<wbr>UTF-8 and string()&nbsp;<wbr>performs no conversion. 
-&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Otherwise, if path::value_type is wchar_t, conversion, if any, is unspecified. 
-&nbsp;<wbr>This is the case on Windows, where wchar_t is 16 bit and the native encoding is 
-&nbsp;<wbr>UTF-16. 
-&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Otherwise, if path::value_type is char16_t, native encoding is UTF-16 and the 
-&nbsp;<wbr>conversion method is unspecified. 
-&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Otherwise, if path::value_type is char32_t, native encoding is UTF-32 and the 
-&nbsp;<wbr>conversion method is unspecified. 
-&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>Otherwise, if path::value_type is char8_t, native encoding is UTF-8 and the 
-&nbsp;<wbr>conversion method is unspecified. 
-1)&nbsp;<wbr>All memory allocations are performed by a. 
-3)&nbsp;<wbr>The result encoding in the case of u8string()&nbsp;<wbr>is always UTF-8. 
+&nbsp;&nbsp;*&nbsp;If path::value_type is char, conversion, if any, is system-dependent. This is 
+&nbsp;the case on typical POSIX systems&nbsp;(such as Linux), where native encoding is 
+&nbsp;UTF-8 and string()&nbsp;performs no conversion. 
+&nbsp;&nbsp;*&nbsp;Otherwise, if path::value_type is wchar_t, conversion, if any, is unspecified. 
+&nbsp;This is the case on Windows, where wchar_t is 16 bit and the native encoding is 
+&nbsp;UTF-16. 
+&nbsp;&nbsp;*&nbsp;Otherwise, if path::value_type is char16_t, native encoding is UTF-16 and the 
+&nbsp;conversion method is unspecified. 
+&nbsp;&nbsp;*&nbsp;Otherwise, if path::value_type is char32_t, native encoding is UTF-32 and the 
+&nbsp;conversion method is unspecified. 
+&nbsp;&nbsp;*&nbsp;Otherwise, if path::value_type is char8_t, native encoding is UTF-8 and the 
+&nbsp;conversion method is unspecified. 
+1)&nbsp;All memory allocations are performed by a. 
+3)&nbsp;The result encoding in the case of u8string()&nbsp;is always UTF-8. 
 
 <h2>Parameters</h2>
 
@@ -107,14 +108,14 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>File contents 
-&nbsp;<wbr>File name in narrow multibyte encoding:&nbsp;<wbr>要らない.txt 
-&nbsp;<wbr>File name in wide encoding:&nbsp;<wbr>要らない.txt
+&nbsp;File contents 
+&nbsp;File name in narrow multibyte encoding:&nbsp;要らない.txt 
+&nbsp;File name in wide encoding:&nbsp;要らない.txt
 
 <h2>See also</h2>
 
 generic_string 
-generic_wstring&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>returns the path in generic pathname format converted to a string 
-generic_u8string&nbsp;<wbr>&nbsp;<wbr><i>(public member function)</i> 
+generic_wstring&nbsp;&nbsp;&nbsp;returns the path in generic pathname format converted to a string 
+generic_u8string&nbsp;&nbsp;<i>(public member function)</i> 
 generic_u16string 
 generic_u32string 

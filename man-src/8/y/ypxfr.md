@@ -10,7 +10,7 @@ description: "ypxfr – transfer NIS database from remote server to local host"
 <p>ypxfr &#8211; transfer NIS database from remote server to local host</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>/usr/lib/yp/ypxfr</code> [-f] [-c] [-d&nbsp;<wbr><i>target</i>&nbsp;<wbr><i>domain</i>] [-h&nbsp;<wbr><i>source</i>&nbsp;<wbr><i>host</i>] [-s&nbsp;<wbr><i>source</i>&nbsp;<wbr><i>domain</i>] [-C&nbsp;<wbr><i>taskid</i>&nbsp;<wbr><i>program-number</i>&nbsp;<wbr><i>ipaddr</i>&nbsp;<wbr><i>port</i>] [-p&nbsp;<wbr><i>yp_path</i>] <i>mapname</i>&#8230;</dt>
+<dt> <code>/usr/lib/yp/ypxfr</code> [-f] [-c] [-d&nbsp;<i>target</i>&nbsp;<i>domain</i>] [-h&nbsp;<i>source</i>&nbsp;<i>host</i>] [-s&nbsp;<i>source</i>&nbsp;<i>domain</i>] [-C&nbsp;<i>taskid</i>&nbsp;<i>program-number</i>&nbsp;<i>ipaddr</i>&nbsp;<i>port</i>] [-p&nbsp;<i>yp_path</i>] <i>mapname</i>&#8230;</dt>
 <dd>
 <h2>Description</h2>
 <p><code>ypxfr</code></p>

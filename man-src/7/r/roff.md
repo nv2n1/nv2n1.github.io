@@ -172,8 +172,7 @@ description: "roff – concepts and history of roff typesetting"
 <dt>&bull;</dt>
 <dd>The most general method is to include the following 3 comment lines at the end of the file.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>.\&quot; Local Variables: .\&quot; mode: nroff .\&quot; End:</dd></dl>
 </dl>
 <dt>&bull;</dt>
@@ -181,16 +180,14 @@ description: "roff – concepts and history of roff typesetting"
 <dt>&bull;</dt>
 <dd>Theoretically, it is possible to write the sequence</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>.\&quot; -*- nroff -*-</dd></dl>
 </dl>
 <dd>as the first line of a file to have it started in <i>nroff</i> mode when loaded. Unfortunately, some applications such as the <code>man</code> program are confused by this; so this is deprecated.</dd></dl>
 <h3>Editing with Vim</h3>
 <p>Besides Emacs, some other editors provide <i>nroff</i> style files too, e.g. <code><a href="/docs/linux/man/1-vim/">vim</a></code>(1), an extension of the <code><a href="/docs/linux/man/1-vi/">vi</a></code>(1) program. Vim&#8217;s highlighting can be made to recognize <i>roff</i> files by setting the <i>filetype</i> option in a Vim <i>modeline</i>. For this feature to work, your copy of <code>vim</code> must be built with support for, and configured to enable, several features; consult the editor&#8217;s online help topics &#8220;auto-setting&#8221;, &#8220;filetype&#8221;, and &#8220;syntax&#8221;. Then put the following at the end of your <i>roff</i> files, after any Emacs configuration: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>.\&quot; vim: set filetype=groff:</dd></dl>
 </dl>
 <p> Replace &#8220;groff&#8221; in the above with &#8220;nroff&#8221; if you want highlighing that does <i>not</i> recognize many of the GNU extensions to <i>roff</i>, such as request, register, and string names longer than two characters.</p>

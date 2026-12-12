@@ -11,8 +11,7 @@ description: "npm-edit – Edit an installed package"
 <p> <code>npm-edit</code> &#8211; Edit an installed package </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm edit &lt;pkg&gt;[/&lt;subpkg&gt;...]
 </pre>

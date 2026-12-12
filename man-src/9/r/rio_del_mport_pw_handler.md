@@ -13,8 +13,7 @@ description: "rio_del_mport_pw_handler – remove port-write message handler fro
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>RIO master port to bind the portwrite callback</dd></dl>
+<dd>RIO master port to bind the portwrite callback</dd></dl>
 <p> <i>context</i></p>
 <dl>
 <dd>Registered handler specific context to pass on event</dd></dl>

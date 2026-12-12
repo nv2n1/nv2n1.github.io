@@ -10,12 +10,11 @@ description: "jbd2__journal_start – Obtain a new handle."
 <p>jbd2__journal_start &#8211; Obtain a new handle.</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>handle_t * jbd2__journal_start(journal_t&nbsp;<wbr>*&nbsp;<wbr></code><i>journal</i><code>, int&nbsp;<wbr></code><i>nblocks</i><code>, int&nbsp;<wbr></code><i>rsv_blocks</i><code>, gfp_t&nbsp;<wbr></code><i>gfp_mask</i><code>, unsigned int&nbsp;<wbr></code><i>type</i><code>, unsigned int&nbsp;<wbr></code><i>line_no</i><code>);</code></dt></dl>
+<dt> <code>handle_t * jbd2__journal_start(journal_t&nbsp;*&nbsp;</code><i>journal</i><code>, int&nbsp;</code><i>nblocks</i><code>, int&nbsp;</code><i>rsv_blocks</i><code>, gfp_t&nbsp;</code><i>gfp_mask</i><code>, unsigned int&nbsp;</code><i>type</i><code>, unsigned int&nbsp;</code><i>line_no</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>journal</i></p>
 <dl>
-<dd>
-</dd><dd>Journal to start transaction on.</dd></dl>
+<dd>Journal to start transaction on.</dd></dl>
 <p> <i>nblocks</i></p>
 <dl>
 <dd>number of block buffer we might modify</dd></dl>

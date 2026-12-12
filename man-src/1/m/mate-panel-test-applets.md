@@ -15,19 +15,19 @@ description: "mate-panel-test-applets – display and test installed applets"
 <p> <code>mate-panel-test-applets</code> display installed applets in a dialog box and allow you to test them.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;iid</code></dt>
+<dt><code>--iid</code></dt>
 <dd> Specify an applet IID to load</dd>
-<dt><code>&#8211;prefs-path</code></dt>
+<dt><code>--prefs-path</code></dt>
 <dd> Specify a gsettings path in which the applet preferences should be stored</dd>
-<dt><code>&#8211;size</code></dt>
+<dt><code>--size</code></dt>
 <dd> Specify the initial size of the applet (xx-small, medium, large etc.)</dd>
-<dt><code>&#8211;orient</code></dt>
+<dt><code>--orient</code></dt>
 <dd> Specify the initial orientation of the applet (top, bottom, left or right)</dd>
-<dt><code>&#8211;display=DISPLAY</code></dt>
+<dt><code>--display=DISPLAY</code></dt>
 <dd> X display to use.</dd>
-<dt><code>-?, -h, &#8211;help</code></dt>
+<dt><code>-?, -h, --help</code></dt>
 <dd> Print standard command line options.</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Print all command line options.</dd></dl>
 <p> This program also accepts the standard GTK options.</p>
 <h2>BUGS</h2>

@@ -24,14 +24,14 @@ description: "doveadm-mount – Manage the list of mountpoints where mails are s
 <dl>
 <dt><code>-D</code></dt>
 <dd> Enables verbosity and debug messages.</dd>
-<dt><code>-f&nbsp;<wbr></code><i>formatter</i></dt>
+<dt><code>-f&nbsp;</code><i>formatter</i></dt>
 <dd> Specifies the <i>formatter</i> for formatting the output. Supported formatters are:</dd>
 <dl>
 <dl>
 <dt><code>flow</code></dt>
 <dd> prints each line with <i>key</i><code>=</code><i>value</i> pairs.</dd>
 <dt><code>pager</code></dt>
-<dd> prints each <i>key</i>:&nbsp;<wbr><i>value</i> pair on its own line and separates records with form feed character (<code>^L</code>).</dd>
+<dd> prints each <i>key</i>:&nbsp;<i>value</i> pair on its own line and separates records with form feed character (<code>^L</code>).</dd>
 <dt><code>tab</code></dt>
 <dd> prints a table header followed by tab separated value lines.</dd>
 <dt><code>table</code></dt>

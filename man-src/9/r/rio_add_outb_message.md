@@ -13,8 +13,7 @@ description: "rio_add_outb_message – Add RIO message to an outbound mailbox qu
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>RIO master port containing the outbound queue</dd></dl>
+<dd>RIO master port containing the outbound queue</dd></dl>
 <p> <i>rdev</i></p>
 <dl>
 <dd>RIO device the message is be sent to</dd></dl>

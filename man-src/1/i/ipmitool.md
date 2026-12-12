@@ -14,15 +14,15 @@ description: "ipmitool – utility for controlling IPMI-enabled devices"
 <p> &lt;options&gt; := [ &lt;general-options&gt; | &lt;conditional-opts&gt; ]<br/>
  Any recognized option is accepted. Conditional options may be ignored or it&#8217;s usage postponed until shell or exec processes relevant command. </p>
 <p> &lt;general-options&gt; := [ -h | -V | -v | -I &lt;interface&gt; | -H &lt;address&gt; |<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-d&nbsp;<wbr>&lt;N&gt;&nbsp;<wbr>| -p&nbsp;<wbr>&lt;port&gt;&nbsp;<wbr>| -c | -U&nbsp;<wbr>&lt;username&gt;&nbsp;<wbr>|<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-L&nbsp;<wbr>&lt;privlvl&gt;&nbsp;<wbr>| -l&nbsp;<wbr>&lt;lun&gt;&nbsp;<wbr>| -m&nbsp;<wbr>&lt;local_address&gt;&nbsp;<wbr>|<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-N&nbsp;<wbr>&lt;sec&gt;&nbsp;<wbr>| -R&nbsp;<wbr>&lt;count&gt;&nbsp;<wbr>|&nbsp;<wbr>&lt;password-option&gt;&nbsp;<wbr>|<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&lt;oem-option&gt;&nbsp;<wbr>|&nbsp;<wbr>&lt;bridge-options&gt;&nbsp;<wbr>] </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-d&nbsp;&lt;N&gt;&nbsp;| -p&nbsp;&lt;port&gt;&nbsp;| -c | -U&nbsp;&lt;username&gt;&nbsp;|<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-L&nbsp;&lt;privlvl&gt;&nbsp;| -l&nbsp;&lt;lun&gt;&nbsp;| -m&nbsp;&lt;local_address&gt;&nbsp;|<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-N&nbsp;&lt;sec&gt;&nbsp;| -R&nbsp;&lt;count&gt;&nbsp;|&nbsp;&lt;password-option&gt;&nbsp;|<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;oem-option&gt;&nbsp;|&nbsp;&lt;bridge-options&gt;&nbsp;] </p>
 <p> &lt;conditional-opts&gt; := [ &lt;lan-options&gt; | &lt;lanplus-options&gt; |<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&lt;command-options&gt;&nbsp;<wbr>]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;command-options&gt;&nbsp;]<br/>
  Bridging:<br/>
  &lt;bridge-options&gt; := -t &lt;target_address&gt; [ -b &lt;channel&gt; |<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[&nbsp;<wbr>-T&nbsp;<wbr>&lt;address&gt;&nbsp;<wbr>| -B&nbsp;<wbr>&lt;channel&gt;&nbsp;<wbr>]&nbsp;<wbr>] </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&nbsp;-T&nbsp;&lt;address&gt;&nbsp;| -B&nbsp;&lt;channel&gt;&nbsp;]&nbsp;] </p>
 <p> Options used with -I lan:<br/>
  &lt;lan-options&gt; := [ -A &lt;authtype&gt; ] </p>
 <p> Options used with -I lanplus:<br/>
@@ -130,45 +130,44 @@ description: "ipmitool – utility for controlling IPMI-enabled devices"
 <dd> This can be used to get command-line help on ipmitool commands. It may also be placed at the end of commands to get option usage help. </dd>
 <p> ipmitool help<br/>
  Commands:<br/>
-&nbsp;<wbr>&nbsp;<wbr>bmc&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Deprecated. Use mc<br/>
-&nbsp;<wbr>&nbsp;<wbr>channel&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Configure Management Controller channels<br/>
-&nbsp;<wbr>&nbsp;<wbr>chassis&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Get chassis status and set power state<br/>
-&nbsp;<wbr>&nbsp;<wbr>dcmi&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Data Center Management Interface<br/>
-&nbsp;<wbr>&nbsp;<wbr>delloem&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Manage Dell OEM Extensions.<br/>
-&nbsp;<wbr>&nbsp;<wbr>echo&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Used to echo lines to stdout in scripts<br/>
-&nbsp;<wbr>&nbsp;<wbr>ekanalyzer&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>run FRU-Ekeying analyzer using FRU files<br/>
-&nbsp;<wbr>&nbsp;<wbr>event&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Send events to MC<br/>
-&nbsp;<wbr>&nbsp;<wbr>exec&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Run list of commands from file<br/>
-&nbsp;<wbr>&nbsp;<wbr>firewall&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Configure Firmware Firewall<br/>
-&nbsp;<wbr>&nbsp;<wbr>fru&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Print built-in FRU and scan for FRU locators<br/>
-&nbsp;<wbr>&nbsp;<wbr>fwum&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Update IPMC using Kontron OEM Firmware Update Manager<br/>
-&nbsp;<wbr>&nbsp;<wbr>gendev&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Read/Write Device associated with Generic Device locators sdr<br/>
-&nbsp;<wbr>&nbsp;<wbr>hpm&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Update HPM components using PICMG HPM.1 file<br/>
-&nbsp;<wbr>&nbsp;<wbr>i2c&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Send an I2C Master Write-Read command and print response<br/>
-&nbsp;<wbr>&nbsp;<wbr>ime&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Upgrade/Query Intel ME firmware<br/>
-&nbsp;<wbr>&nbsp;<wbr>isol&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Configure and connect Intel IPMIv1.5 Serial-over-LAN<br/>
-&nbsp;<wbr>&nbsp;<wbr>kontronoem&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Manage Kontron OEM Extensions<br/>
-&nbsp;<wbr>&nbsp;<wbr>lan&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Configure LAN Channels<br/>
-&nbsp;<wbr>&nbsp;<wbr>mc&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Management Controller status and global enables<br/>
-&nbsp;<wbr>&nbsp;<wbr>nm&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Node Manager<br/>
-&nbsp;<wbr>&nbsp;<wbr>pef&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Configure Platform Event Filtering&nbsp;<wbr>(PEF)<br/>
-&nbsp;<wbr>&nbsp;<wbr>picmg&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Run a PICMG/ATA extended command<br/>
-&nbsp;<wbr>&nbsp;<wbr>power&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Shortcut to chassis power commands<br/>
-&nbsp;<wbr>&nbsp;<wbr>raw&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Send a RAW IPMI request and print response<br/>
-&nbsp;<wbr>&nbsp;<wbr>sdr&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Print Sensor Data Repository entries and readings<br/>
-&nbsp;<wbr>&nbsp;<wbr>sel&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Print System Event Log&nbsp;<wbr>(SEL)<br/>
-&nbsp;<wbr>&nbsp;<wbr>sensor&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Print detailed sensor information<br/>
-&nbsp;<wbr>&nbsp;<wbr>session&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Print session information<br/>
-&nbsp;<wbr>&nbsp;<wbr>set&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Set runtime variable for shell and exec<br/>
-&nbsp;<wbr>&nbsp;<wbr>shell&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Launch interactive IPMI shell<br/>
-&nbsp;<wbr>&nbsp;<wbr>sol&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Configure and connect IPMIv2.0 Serial-over-LAN<br/>
-&nbsp;<wbr>&nbsp;<wbr>spd&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Print SPD info from remote I2C device<br/>
-&nbsp;<wbr>&nbsp;<wbr>sunoem&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Manage Sun OEM Extensions<br/>
-&nbsp;<wbr>&nbsp;<wbr>tsol&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Configure and connect Tyan IPMIv1.5 Serial-over-LAN<br/>
-&nbsp;<wbr>&nbsp;<wbr>user&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Configure Management Controller users </p>
+&nbsp;&nbsp;bmc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Deprecated. Use mc<br/>
+&nbsp;&nbsp;channel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Configure Management Controller channels<br/>
+&nbsp;&nbsp;chassis&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Get chassis status and set power state<br/>
+&nbsp;&nbsp;dcmi&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Data Center Management Interface<br/>
+&nbsp;&nbsp;delloem&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Manage Dell OEM Extensions.<br/>
+&nbsp;&nbsp;echo&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Used to echo lines to stdout in scripts<br/>
+&nbsp;&nbsp;ekanalyzer&nbsp;&nbsp;&nbsp;run FRU-Ekeying analyzer using FRU files<br/>
+&nbsp;&nbsp;event&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Send events to MC<br/>
+&nbsp;&nbsp;exec&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Run list of commands from file<br/>
+&nbsp;&nbsp;firewall&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Configure Firmware Firewall<br/>
+&nbsp;&nbsp;fru&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print built-in FRU and scan for FRU locators<br/>
+&nbsp;&nbsp;fwum&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Update IPMC using Kontron OEM Firmware Update Manager<br/>
+&nbsp;&nbsp;gendev&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Read/Write Device associated with Generic Device locators sdr<br/>
+&nbsp;&nbsp;hpm&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Update HPM components using PICMG HPM.1 file<br/>
+&nbsp;&nbsp;i2c&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Send an I2C Master Write-Read command and print response<br/>
+&nbsp;&nbsp;ime&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Upgrade/Query Intel ME firmware<br/>
+&nbsp;&nbsp;isol&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Configure and connect Intel IPMIv1.5 Serial-over-LAN<br/>
+&nbsp;&nbsp;kontronoem&nbsp;&nbsp;&nbsp;Manage Kontron OEM Extensions<br/>
+&nbsp;&nbsp;lan&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Configure LAN Channels<br/>
+&nbsp;&nbsp;mc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Management Controller status and global enables<br/>
+&nbsp;&nbsp;nm&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Node Manager<br/>
+&nbsp;&nbsp;pef&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Configure Platform Event Filtering&nbsp;(PEF)<br/>
+&nbsp;&nbsp;picmg&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Run a PICMG/ATA extended command<br/>
+&nbsp;&nbsp;power&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Shortcut to chassis power commands<br/>
+&nbsp;&nbsp;raw&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Send a RAW IPMI request and print response<br/>
+&nbsp;&nbsp;sdr&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print Sensor Data Repository entries and readings<br/>
+&nbsp;&nbsp;sel&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print System Event Log&nbsp;(SEL)<br/>
+&nbsp;&nbsp;sensor&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print detailed sensor information<br/>
+&nbsp;&nbsp;session&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print session information<br/>
+&nbsp;&nbsp;set&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Set runtime variable for shell and exec<br/>
+&nbsp;&nbsp;shell&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Launch interactive IPMI shell<br/>
+&nbsp;&nbsp;sol&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Configure and connect IPMIv2.0 Serial-over-LAN<br/>
+&nbsp;&nbsp;spd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Print SPD info from remote I2C device<br/>
+&nbsp;&nbsp;sunoem&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Manage Sun OEM Extensions<br/>
+&nbsp;&nbsp;tsol&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Configure and connect Tyan IPMIv1.5 Serial-over-LAN<br/>
+&nbsp;&nbsp;user&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Configure Management Controller users </p>
 <dt><i>channel</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>authcap</i> &lt;<code>channel number</code>&gt; &lt;<code>max priv</code>&gt;</dt>
 <dd>
@@ -188,20 +187,17 @@ description: "ipmitool – utility for controlling IPMI-enabled devices"
 <dd>
 <p> Displays information about the selected channel. If no channel is given it will display information about the currently used channel.</p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <p> &gt; ipmitool channel info<br/>
  Channel 0xf info: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Channel Medium Type&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: System Interface </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Channel Protocol Type : KCS </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Session Support&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: session-less </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Active Session Count&nbsp;<wbr>&nbsp;<wbr>: 0 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Protocol Vendor ID&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: 7154</dd></dl>
+<p>&nbsp;&nbsp;Channel Medium Type&nbsp;&nbsp;&nbsp;: System Interface </p>
+<p>&nbsp;&nbsp;Channel Protocol Type : KCS </p>
+<p>&nbsp;&nbsp;Session Support&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: session-less </p>
+<p>&nbsp;&nbsp;Active Session Count&nbsp;&nbsp;: 0 </p>
+<p>&nbsp;&nbsp;Protocol Vendor ID&nbsp;&nbsp;&nbsp;&nbsp;: 7154</dd></dl>
 <dt><i>getaccess</i> &lt;<code>channel number</code>&gt; [&lt;<code>userid</code>&gt;]</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Configure the given userid as the default on the given channel number. When the given channel is subsequently used, the user is identified implicitly by the given userid.</p>
 </dd><dl>
 <dt><i>setaccess</i> &lt;<code>channel number</code>&gt; &lt;<code>userid</code>&gt; [&lt;<i>callin</i>=<code>on</code>|<code>off</code>&gt;]</dt>
@@ -214,16 +210,14 @@ description: "ipmitool – utility for controlling IPMI-enabled devices"
 <dd>
 <p> Sets K_g key to given value. Use <i>plain</i> to specify <code>key</code> as simple ASCII string. Use <i>hex</i> to specify <code>key</code> as sequence of hexadecimal codes of ASCII charactes. I.e. following two examples are equivalent: </p>
 </dd><dl>
-<dt>
-</dt><dd> ipmitool channel setkg plain PASSWORD </dd>
+<dd> ipmitool channel setkg plain PASSWORD </dd>
 <p> ipmitool channel setkg hex 50415353574F5244</dl>
 </dl>
 </dl>
 </dl>
 </dl>
 <dt><i>chassis</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>status</i></dt>
 <dd>
@@ -231,36 +225,28 @@ description: "ipmitool – utility for controlling IPMI-enabled devices"
 </dd><dl>
 </dl>
 <dt><i>power</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>status</i></dt>
-<dd>
-</dd><dl>
+<dl>
 </dl>
 <dt><i>on</i></dt>
-<dd>
-</dd><dl>
+<dl>
 </dl>
 <dt><i>off</i></dt>
-<dd>
-</dd><dl>
+<dl>
 </dl>
 <dt><i>cycle</i></dt>
-<dd>
-</dd><dl>
+<dl>
 </dl>
 <dt><i>reset</i></dt>
-<dd>
-</dd><dl>
+<dl>
 </dl>
 <dt><i>diag</i></dt>
-<dd>
-</dd><dl>
+<dl>
 </dl>
 <dt><i>soft</i></dt>
-<dd>
-</dd><dl>
+<dl>
 </dl>
 </dl>
 </dl>
@@ -283,16 +269,13 @@ description: "ipmitool – utility for controlling IPMI-enabled devices"
 </dd><dl>
 </dl>
 <dt><i>always-on</i></dt>
-<dd>
-</dd><dl>
+<dl>
 </dl>
 <dt><i>previous</i></dt>
-<dd>
-</dd><dl>
+<dl>
 </dl>
 <dt><i>always-off</i></dt>
-<dd>
-</dd><dl>
+<dl>
 </dl>
 </dl>
 </dl>
@@ -307,8 +290,7 @@ description: "ipmitool – utility for controlling IPMI-enabled devices"
 </dd><dl>
 </dl>
 <dt><i>bootdev</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>none</i></dt>
 <dd>
@@ -353,8 +335,7 @@ description: "ipmitool – utility for controlling IPMI-enabled devices"
 </dl>
 </dl>
 <dt><i>bootparam</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>force_pxe</i></dt>
 <dd>
@@ -389,14 +370,12 @@ description: "ipmitool – utility for controlling IPMI-enabled devices"
 </dl>
 </dl>
 <dt><i>selftest</i></dt>
-<dd>
-</dd><dl>
+<dl>
 </dl>
 </dl>
 </dl>
 <dt><i>dcmi</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>discover</i></dt>
 <dd>
@@ -418,8 +397,7 @@ description: "ipmitool – utility for controlling IPMI-enabled devices"
 </dd><dl>
 <dl>
 <dt>Possible parameters/values are:</dt>
-<dd>
-</dd><dt><i>action</i> &lt;<code>No Action | Hard Power Off &amp; Log Event to SEL | Log Event to SEL</code>&gt;</dt>
+<dt><i>action</i> &lt;<code>No Action | Hard Power Off &amp; Log Event to SEL | Log Event to SEL</code>&gt;</dt>
 <dd>
 <p> Exception Actions are taken as &quot;No Action&quot;, &quot;Hard Power Off system and log events to SEL&quot;, or &quot;Log event to SEL only&quot;.</p>
 </dd><dt><i>limit</i> &lt;<code>number in Watts</code>&gt;</dt>
@@ -461,8 +439,7 @@ description: "ipmitool – utility for controlling IPMI-enabled devices"
 </dd><dl>
 <dl>
 <dt>The commands are:</dt>
-<dd>
-</dd><dt><i>Get</i> &lt;<code>entityID</code>&gt; &lt;<code>instanceID</code>&gt;</dt>
+<dt><i>Get</i> &lt;<code>entityID</code>&gt; &lt;<code>instanceID</code>&gt;</dt>
 <dd>
 <p> Get Thermal Limit values. </p>
 <p> <code>entityID</code> is the physical entity that a sensor or device is associated with. <code>instanceID</code> is a particular instance of an entity. Entity Instance can be in one of two ranges, system-relative or device-relative. For example, a system with four processors could use an Entity Instance value of &quot;0&quot; to identify the first processor.</p>
@@ -483,8 +460,7 @@ description: "ipmitool – utility for controlling IPMI-enabled devices"
 </dd><dl>
 <dl>
 <dt>The Configuration Parameters are:</dt>
-<dd>
-</dd><dt><i>activate_dhcp</i></dt>
+<dt><i>activate_dhcp</i></dt>
 <dd>
 <p> Activate/restart DHCP</p>
 </dd><dt><i>dhcp_config</i></dt>
@@ -506,41 +482,31 @@ description: "ipmitool – utility for controlling IPMI-enabled devices"
 </dd></dl>
 </dl>
 <dt><i>delloem</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> The delloem commands provide information on Dell-specific features.</p>
 </dd><dl>
 <dt><i>setled {b:d.f} {state..}</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Sets the drive backplane LEDs for a device.<br/>
  {b:d.f} = PCI Address of device (eg. 06:00.0)<br/>
  {state} = one or more of the following:</p>
 </dd><dl>
-<dt>
-</dt><dd> <i>online | present | hotspare | identify | rebuilding | fault | predict | critical | failed</i>
+<dd> <i>online | present | hotspare | identify | rebuilding | fault | predict | critical | failed</i>
 </dd></dl>
 </dl>
 <dt><i>lcd</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
  <i>set {mode}</i>|<i>{lcdqualifier}</i>|<i>{errordisplay}</i></dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Allows you to set the LCD mode and user-defined string.</dd></dl>
 <dl>
 <dt><i>lcd set mode</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
  <i>{none}</i>|<i>{modelname}</i>|<i>{ipv4address}</i>|<i>{macaddress}</i>|<br/>
  <i>{systemname}</i>|<i>{servicetag}</i>|<i>{ipv6address}</i>|<br/>
  <i>{ambienttemp}</i>|<i>{systemwatt}</i>|<i>{assettag}</i>|<br/>
@@ -548,71 +514,53 @@ description: "ipmitool – utility for controlling IPMI-enabled devices"
 <p> Allows you to set the LCD display mode to any of the preceding parameters. </p>
 </dl>
 <dt><i>lcd set lcdqualifier</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
  <i>{watt}</i>|<i>{btuphr}</i>|<br/>
  <i>{celsius}</i>|<i>{fahrenheit}</i> </dd>
 <p> Allows you to set the unit for the system ambient temperature mode. </p>
 </dl>
 <dt><i>lcd set errordisplay</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
  <i>{sel}</i>|<i>{simple}</i> </dd>
 <p> Allows you to set the error display.</dl>
 <dt><i>lcd info</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Displays the LCD screen information.</dd></dl>
 <dt><i>lcd set vkvm</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <i>{active}</i>|<i>{inactive}</i> </dd>
+<dl>
+<dd> <i>{active}</i>|<i>{inactive}</i> </dd>
 <p> Allows you to set the vKVM status to active or inactive. When it is active and session is in progress, a message appears on LCD.</dl>
 <dt><i>lcd status</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Displays the LCD status for vKVM display active or inactive and Front Panel access mode (viewandmodify, view-only or disabled).</dd></dl>
 </dl>
 </dl>
 <dt><i>mac</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Displays the information about the system NICs.</p>
 </dd><dl>
 <dt><i>mac list</i></dt>
 <dd>
 <p> Displays the NIC MAC address and status of all NICs. It also displays the DRAC/iDRAC MAC address. </p>
 </dd><dt><i>mac get</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <i>&lt;NIC number&gt;</i> </dd>
+<dl>
+<dd> <i>&lt;NIC number&gt;</i> </dd>
 <p> Displays the selected NICs MAC address and status.</dl>
 </dl>
 </dl>
 <dt><i>lan</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
  Displays the information of Lan. </dd>
 <dl>
 <dt><i>lan set</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <i>&lt;Mode&gt;</i> </dd>
+<dl>
+<dd> <i>&lt;Mode&gt;</i> </dd>
 <p> Sets the NIC selection mode (dedicated, shared with lom1, shared with lom2,shared with lom3,shared with lom4,shared with failover lom1,shared with failover lom2,shared with failover lom3,shared with failover lom4,shared with Failover all loms, shared with Failover None).</dl>
 <dt><i>lan get</i></dt>
 <dd>
@@ -622,59 +570,41 @@ description: "ipmitool – utility for controlling IPMI-enabled devices"
 <p> Returns the current active NIC (dedicated, LOM1, LOM2, LOM3 or LOM4).</dd></dl>
 </dl>
 <dt><i>powermonitor</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Displays power tracking statistics. </p>
 </dd><dl>
 <dt><i>powermonitor clear cumulativepower</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Reset cumulative power reading.</dd></dl>
 <dt><i>powermonitor clear peakpower</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Reset peak power reading.</dd></dl>
 <dt><i>powermonitor powerconsumption</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <i>&lt;watt&gt;</i>|<i>&lt;btuphr&gt;</i><br/>
+<dl>
+<dd> <i>&lt;watt&gt;</i>|<i>&lt;btuphr&gt;</i><br/>
  Displays the power consumption in watt or btuphr.</dd></dl>
 <dt><i>powermonitor powerconsumptionhistory</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <i>&lt;watt&gt;</i>|<i>&lt;btuphr&gt;</i><br/>
+<dl>
+<dd> <i>&lt;watt&gt;</i>|<i>&lt;btuphr&gt;</i><br/>
  Displays the power consumption history in watt or btuphr.</dd></dl>
 <dt><i>powermonitor getpowerbudget</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <i>&lt;watt&gt;</i>|<i>&lt;btuphr&gt;</i><br/>
+<dl>
+<dd> <i>&lt;watt&gt;</i>|<i>&lt;btuphr&gt;</i><br/>
  Displays the power cap in watt or btuphr.</dd></dl>
 <dt><i>powermonitor setpowerbudget</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <i>&lt;val&gt;</i><i>&lt;watt</i>|<i>btuphr</i>|<i>percent&gt;</i><br/>
+<dl>
+<dd> <i>&lt;val&gt;</i><i>&lt;watt</i>|<i>btuphr</i>|<i>percent&gt;</i><br/>
  Allows you to set the power cap in watt, BTU/hr or percentage.</dd></dl>
 <dt><i>powermonitor enablepowercap</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
  Enables set power cap.</dd></dl>
 <dt><i>powermonitor disablepowercap</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Disables set power cap.</dd></dl>
 </dl>
 </dl>
@@ -683,10 +613,8 @@ description: "ipmitool – utility for controlling IPMI-enabled devices"
 <dl>
 <dl>
 <dt><i>vFlash info Card</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Shows Extended SD Card information.</dd></dl>
 </dl>
 </dl>
@@ -696,80 +624,62 @@ description: "ipmitool – utility for controlling IPMI-enabled devices"
 </dd><dl>
 </dl>
 <dt><i>ekanalyzer</i> &lt;<code>command</code>&gt; &lt;<code>xx=filename1</code>&gt; &lt;<code>xx=filename2</code>&gt; [&lt;<code>rc=filename3</code>&gt;] <code>&#8230;</code></dt>
-<dd>
-</dd><dl>
 <dl>
-<dt>
-</dt><dd> <i>NOTE</i> : This command can support a maximum of 8 files per command line</dd>
-<dt>
-</dt><dd> <i>filename1</i> : binary file that stores FRU data of a Carrier or an AMC module</dd>
-<dt>
-</dt><dd> <i>filename2</i> : binary file that stores FRU data of an AMC module.<br/>
+<dl>
+<dd> <i>NOTE</i> : This command can support a maximum of 8 files per command line</dd>
+<dd> <i>filename1</i> : binary file that stores FRU data of a Carrier or an AMC module</dd>
+<dd> <i>filename2</i> : binary file that stores FRU data of an AMC module.<br/>
 These binary files can be generated from command:<br/>
-<i>ipmitool fru read&nbsp;<wbr>&lt;id&gt;&nbsp;<wbr>&lt;filename&gt;</i></dd>
-<dt>
-</dt><dd> <i>filename3</i> : configuration file used for configuring On-Carrier Device ID or OEM GUID. This file is optional.</dd>
-<dt>
-</dt><dd> <i>xx</i> : indicates the type of the file. It can take the following value:</dd>
+<i>ipmitool fru read&nbsp;&lt;id&gt;&nbsp;&lt;filename&gt;</i></dd>
+<dd> <i>filename3</i> : configuration file used for configuring On-Carrier Device ID or OEM GUID. This file is optional.</dd>
+<dd> <i>xx</i> : indicates the type of the file. It can take the following value:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <i>oc</i> : On-Carrier device</dd>
-<dt>
-</dt><dd> <i>a1</i> : AMC slot A1</dd>
-<dt>
-</dt><dd> <i>a2</i> : AMC slot A2</dd>
-<dt>
-</dt><dd> <i>a3</i> : AMC slot A3</dd>
-<dt>
-</dt><dd> <i>a4</i> : AMC slot A4</dd>
-<dt>
-</dt><dd> <i>b1</i> : AMC slot B1</dd>
-<dt>
-</dt><dd> <i>b2</i> : AMC slot B2</dd>
-<dt>
-</dt><dd> <i>b3</i> : AMC slot B3</dd>
-<dt>
-</dt><dd> <i>b4</i> : AMC slot B4</dd>
-<dt>
-</dt><dd> <i>sm</i> : Shelf Manager </dd>
+<dd> <i>oc</i> : On-Carrier device</dd>
+<dd> <i>a1</i> : AMC slot A1</dd>
+<dd> <i>a2</i> : AMC slot A2</dd>
+<dd> <i>a3</i> : AMC slot A3</dd>
+<dd> <i>a4</i> : AMC slot A4</dd>
+<dd> <i>b1</i> : AMC slot B1</dd>
+<dd> <i>b2</i> : AMC slot B2</dd>
+<dd> <i>b3</i> : AMC slot B3</dd>
+<dd> <i>b4</i> : AMC slot B4</dd>
+<dd> <i>sm</i> : Shelf Manager </dd>
 </dl>
 </dl>
-<dt>
-</dt><dd> The available commands for ekanalyzer are: </dd>
+<dd> The available commands for ekanalyzer are: </dd>
 </dl>
 </dl>
 <dl>
 <dl>
 <dt><i>print</i> [&lt;<code>carrier</code> | <code>power</code> | <code>all</code>&gt;]</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>carrier</i> (default) &lt;<code>oc=filename1</code>&gt; &lt;<code>oc=filename2</code>&gt; <code>&#8230;</code></dt>
 <dd>
 <p> Display point to point physical connectivity between carriers and AMC modules.<br/>
-&nbsp;<wbr>Example:<br/>
-&gt;&nbsp;<wbr>ipmitool ekanalyzer print carrier oc=fru oc=carrierfru<br/>
+&nbsp;Example:<br/>
+&gt;&nbsp;ipmitool ekanalyzer print carrier oc=fru oc=carrierfru<br/>
 From Carrier file: fru<br/>
-Number of AMC bays supported by Carrier: 2&nbsp;<wbr><br/>
+Number of AMC bays supported by Carrier: 2&nbsp;<br/>
 AMC slot B1 topology:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Port 0&nbsp;<wbr>=====&gt;&nbsp;<wbr>On Carrier Device ID 0, Port 16<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Port 1&nbsp;<wbr>=====&gt;&nbsp;<wbr>On Carrier Device ID 0, Port 12<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Port 2&nbsp;<wbr>=====&gt;&nbsp;<wbr>AMC slot B2, Port 2<br/>
+&nbsp;&nbsp;&nbsp;Port 0&nbsp;=====&gt;&nbsp;On Carrier Device ID 0, Port 16<br/>
+&nbsp;&nbsp;&nbsp;Port 1&nbsp;=====&gt;&nbsp;On Carrier Device ID 0, Port 12<br/>
+&nbsp;&nbsp;&nbsp;Port 2&nbsp;=====&gt;&nbsp;AMC slot B2, Port 2<br/>
 AMC slot B2 topology:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Port 0&nbsp;<wbr>=====&gt;&nbsp;<wbr>On Carrier Device ID 0, Port 3<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Port 2&nbsp;<wbr>=====&gt;&nbsp;<wbr>AMC slot B1, Port 2<br/>
+&nbsp;&nbsp;&nbsp;Port 0&nbsp;=====&gt;&nbsp;On Carrier Device ID 0, Port 3<br/>
+&nbsp;&nbsp;&nbsp;Port 2&nbsp;=====&gt;&nbsp;AMC slot B1, Port 2<br/>
 *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*<br/>
 From Carrier file: carrierfru<br/>
 On Carrier Device ID 0 topology:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Port 0&nbsp;<wbr>=====&gt;&nbsp;<wbr>AMC slot B1, Port 4<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Port 1&nbsp;<wbr>=====&gt;&nbsp;<wbr>AMC slot B1, Port 5<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Port 2&nbsp;<wbr>=====&gt;&nbsp;<wbr>AMC slot B2, Port 6<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Port 3&nbsp;<wbr>=====&gt;&nbsp;<wbr>AMC slot B2, Port 7<br/>
+&nbsp;&nbsp;&nbsp;Port 0&nbsp;=====&gt;&nbsp;AMC slot B1, Port 4<br/>
+&nbsp;&nbsp;&nbsp;Port 1&nbsp;=====&gt;&nbsp;AMC slot B1, Port 5<br/>
+&nbsp;&nbsp;&nbsp;Port 2&nbsp;=====&gt;&nbsp;AMC slot B2, Port 6<br/>
+&nbsp;&nbsp;&nbsp;Port 3&nbsp;=====&gt;&nbsp;AMC slot B2, Port 7<br/>
 AMC slot B1 topology:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Port 0&nbsp;<wbr>=====&gt;&nbsp;<wbr>AMC slot B2, Port 0<br/>
+&nbsp;&nbsp;&nbsp;Port 0&nbsp;=====&gt;&nbsp;AMC slot B2, Port 0<br/>
 AMC slot B1 topology:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Port 1&nbsp;<wbr>=====&gt;&nbsp;<wbr>AMC slot B2, Port 1<br/>
+&nbsp;&nbsp;&nbsp;Port 1&nbsp;=====&gt;&nbsp;AMC slot B2, Port 1<br/>
 Number of AMC bays supported by Carrier: 2 </p>
 </dd><dt><i>power</i> &lt;<code>xx=filename1</code>&gt; &lt;<code>xx=filename2</code>&gt; <code>&#8230;</code></dt>
 <dd>
@@ -787,68 +697,67 @@ Number of AMC bays supported by Carrier: 2 </p>
 <dl>
 <dl>
 <dt><i>summary</i> [&lt;<code>match</code> | <code>unmatch</code> | <code>all</code>&gt;]</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>match</i> (default) &lt;<code>xx=filename</code>&gt; &lt;<code>xx=filename</code>&gt; <code>&#8230;</code></dt>
 <dd>
  Display only matched results of Ekeying match between an On-Carrier device and an AMC module or between 2 AMC modules. Example:<br/>
-&nbsp;<wbr>&gt;&nbsp;<wbr>ipmitool ekanalyzer summary match oc=fru b1=amcB1 a2=amcA2<br/>
-&nbsp;<wbr>On-Carrier Device vs AMC slot B1<br/>
-&nbsp;<wbr>&nbsp;<wbr>AMC slot B1 port 0&nbsp;<wbr>==&gt;&nbsp;<wbr>On-Carrier Device 0 port 16<br/>
+&nbsp;&gt;&nbsp;ipmitool ekanalyzer summary match oc=fru b1=amcB1 a2=amcA2<br/>
+&nbsp;On-Carrier Device vs AMC slot B1<br/>
+&nbsp;&nbsp;AMC slot B1 port 0&nbsp;==&gt;&nbsp;On-Carrier Device 0 port 16<br/>
 Matching Result<br/>
 &#8211; From On-Carrier Device ID 0<br/>
-&nbsp;<wbr>-Channel ID 11 || Lane 0: enable<br/>
-&nbsp;<wbr>-Link Type: AMC.2 Ethernet<br/>
-&nbsp;<wbr>-Link Type extension: 1000BASE-BX&nbsp;<wbr>(SerDES Gigabit)&nbsp;<wbr>Ethernet link<br/>
-&nbsp;<wbr>-Link Group ID: 0 || Link Asym. Match: exact match<br/>
+&nbsp;-Channel ID 11 || Lane 0: enable<br/>
+&nbsp;-Link Type: AMC.2 Ethernet<br/>
+&nbsp;-Link Type extension: 1000BASE-BX&nbsp;(SerDES Gigabit)&nbsp;Ethernet link<br/>
+&nbsp;-Link Group ID: 0 || Link Asym. Match: exact match<br/>
 &#8211; To AMC slot B1<br/>
-&nbsp;<wbr>-Channel ID 0 || Lane 0: enable<br/>
-&nbsp;<wbr>-Link Type: AMC.2 Ethernet<br/>
-&nbsp;<wbr>-Link Type extension: 1000BASE-BX&nbsp;<wbr>(SerDES Gigabit)&nbsp;<wbr>Ethernet link<br/>
-&nbsp;<wbr>-Link Group ID: 0 || Link Asym. Match: exact match<br/>
+&nbsp;-Channel ID 0 || Lane 0: enable<br/>
+&nbsp;-Link Type: AMC.2 Ethernet<br/>
+&nbsp;-Link Type extension: 1000BASE-BX&nbsp;(SerDES Gigabit)&nbsp;Ethernet link<br/>
+&nbsp;-Link Group ID: 0 || Link Asym. Match: exact match<br/>
 *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*<br/>
-&nbsp;<wbr>&nbsp;<wbr>AMC slot B1 port 1&nbsp;<wbr>==&gt;&nbsp;<wbr>On-Carrier Device 0 port 12<br/>
+&nbsp;&nbsp;AMC slot B1 port 1&nbsp;==&gt;&nbsp;On-Carrier Device 0 port 12<br/>
 Matching Result<br/>
 &#8211; From On-Carrier Device ID 0<br/>
-&nbsp;<wbr>-Channel ID 6 || Lane 0: enable<br/>
-&nbsp;<wbr>-Link Type: AMC.2 Ethernet<br/>
-&nbsp;<wbr>-Link Type extension: 1000BASE-BX&nbsp;<wbr>(SerDES Gigabit)&nbsp;<wbr>Ethernet link<br/>
-&nbsp;<wbr>-Link Group ID: 0 || Link Asym. Match: exact match<br/>
+&nbsp;-Channel ID 6 || Lane 0: enable<br/>
+&nbsp;-Link Type: AMC.2 Ethernet<br/>
+&nbsp;-Link Type extension: 1000BASE-BX&nbsp;(SerDES Gigabit)&nbsp;Ethernet link<br/>
+&nbsp;-Link Group ID: 0 || Link Asym. Match: exact match<br/>
 &#8211; To AMC slot B1<br/>
-&nbsp;<wbr>-Channel ID 1 || Lane 0: enable<br/>
-&nbsp;<wbr>-Link Type: AMC.2 Ethernet<br/>
-&nbsp;<wbr>-Link Type extension: 1000BASE-BX&nbsp;<wbr>(SerDES Gigabit)&nbsp;<wbr>Ethernet link<br/>
-&nbsp;<wbr>-Link Group ID: 0 || Link Asym. Match: exact match<br/>
+&nbsp;-Channel ID 1 || Lane 0: enable<br/>
+&nbsp;-Link Type: AMC.2 Ethernet<br/>
+&nbsp;-Link Type extension: 1000BASE-BX&nbsp;(SerDES Gigabit)&nbsp;Ethernet link<br/>
+&nbsp;-Link Group ID: 0 || Link Asym. Match: exact match<br/>
 *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*<br/>
-&nbsp;<wbr>On-Carrier Device vs AMC slot A2<br/>
-&nbsp;<wbr>&nbsp;<wbr>AMC slot A2 port 0&nbsp;<wbr>==&gt;&nbsp;<wbr>On-Carrier Device 0 port 3<br/>
+&nbsp;On-Carrier Device vs AMC slot A2<br/>
+&nbsp;&nbsp;AMC slot A2 port 0&nbsp;==&gt;&nbsp;On-Carrier Device 0 port 3<br/>
 Matching Result<br/>
 &#8211; From On-Carrier Device ID 0<br/>
-&nbsp;<wbr>-Channel ID 9 || Lane 0: enable<br/>
-&nbsp;<wbr>-Link Type: AMC.2 Ethernet<br/>
-&nbsp;<wbr>-Link Type extension: 1000BASE-BX&nbsp;<wbr>(SerDES Gigabit)&nbsp;<wbr>Ethernet link<br/>
-&nbsp;<wbr>-Link Group ID: 0 || Link Asym. Match: exact match<br/>
+&nbsp;-Channel ID 9 || Lane 0: enable<br/>
+&nbsp;-Link Type: AMC.2 Ethernet<br/>
+&nbsp;-Link Type extension: 1000BASE-BX&nbsp;(SerDES Gigabit)&nbsp;Ethernet link<br/>
+&nbsp;-Link Group ID: 0 || Link Asym. Match: exact match<br/>
 &#8211; To AMC slot A2<br/>
-&nbsp;<wbr>-Channel ID 0 || Lane 0: enable<br/>
-&nbsp;<wbr>-Link Type: AMC.2 Ethernet<br/>
-&nbsp;<wbr>-Link Type extension: 1000BASE-BX&nbsp;<wbr>(SerDES Gigabit)&nbsp;<wbr>Ethernet link<br/>
-&nbsp;<wbr>-Link Group ID: 0 || Link Asym. Match: exact match<br/>
+&nbsp;-Channel ID 0 || Lane 0: enable<br/>
+&nbsp;-Link Type: AMC.2 Ethernet<br/>
+&nbsp;-Link Type extension: 1000BASE-BX&nbsp;(SerDES Gigabit)&nbsp;Ethernet link<br/>
+&nbsp;-Link Group ID: 0 || Link Asym. Match: exact match<br/>
 *-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*<br/>
-&nbsp;<wbr>AMC slot B1 vs AMC slot A2<br/>
-&nbsp;<wbr>&nbsp;<wbr>AMC slot A2 port 2&nbsp;<wbr>==&gt;&nbsp;<wbr>AMC slot B1 port 2<br/>
+&nbsp;AMC slot B1 vs AMC slot A2<br/>
+&nbsp;&nbsp;AMC slot A2 port 2&nbsp;==&gt;&nbsp;AMC slot B1 port 2<br/>
 Matching Result<br/>
 &#8211; From AMC slot B1<br/>
-&nbsp;<wbr>-Channel ID 2 || Lane 0: enable<br/>
-&nbsp;<wbr>-Link Type: AMC.3 Storage<br/>
-&nbsp;<wbr>-Link Type extension: Serial Attached SCSI&nbsp;<wbr>(SAS/SATA)<br/>
-&nbsp;<wbr>-Link Group ID: 0 || Link Asym. Match: FC or SAS interface&nbsp;<wbr>{exact match}<br/>
+&nbsp;-Channel ID 2 || Lane 0: enable<br/>
+&nbsp;-Link Type: AMC.3 Storage<br/>
+&nbsp;-Link Type extension: Serial Attached SCSI&nbsp;(SAS/SATA)<br/>
+&nbsp;-Link Group ID: 0 || Link Asym. Match: FC or SAS interface&nbsp;{exact match}<br/>
 &#8211; To AMC slot A2<br/>
-&nbsp;<wbr>-Channel ID 2 || Lane 0: enable<br/>
-&nbsp;<wbr>-Link Type: AMC.3 Storage<br/>
-&nbsp;<wbr>-Link Type extension: Serial Attached SCSI&nbsp;<wbr>(SAS/SATA)<br/>
-&nbsp;<wbr>-Link Group ID: 0 || Link Asym. Match: FC or SAS interface&nbsp;<wbr>{exact match}<br/>
-&nbsp;<wbr>*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*</dd>
+&nbsp;-Channel ID 2 || Lane 0: enable<br/>
+&nbsp;-Link Type: AMC.3 Storage<br/>
+&nbsp;-Link Type extension: Serial Attached SCSI&nbsp;(SAS/SATA)<br/>
+&nbsp;-Link Group ID: 0 || Link Asym. Match: FC or SAS interface&nbsp;{exact match}<br/>
+&nbsp;*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*</dd>
 <dt><i>unmatch</i> &lt;<code>xx=filename</code>&gt; &lt;<code>xx=filename</code>&gt; <code>&#8230;</code></dt>
 <dd>
 <p> Display the unmatched results of Ekeying match between an On-Carrier device and an AMC module or between 2 AMC modules</p>
@@ -859,16 +768,15 @@ Matching Result<br/>
 </dl>
 </dl>
 <dt><i>event</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>&lt;<code>predefined event number</code> <i>N</i>&gt;</dt>
 <dd>
 <p> Send a pre-defined test event to the System Event Log. The following events are included as a means to test the functionality of the System Event Log component of the BMC (an entry will be added each time the event <i>N</i> command is executed). </p>
 <p> Currently supported values for <i>N</i> are:<br/>
- <i>1</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Temperature: Upper Critical: Going High</p>
-<p> <i>2</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Voltage Threshold: Lower Critical: Going Low</p>
-<p> <i>3</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Memory: Correctable ECC </p>
+ <i>1</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Temperature: Upper Critical: Going High</p>
+<p> <i>2</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Voltage Threshold: Lower Critical: Going Low</p>
+<p> <i>3</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Memory: Correctable ECC </p>
 <p> <code>NOTE</code>: These pre-defined events will likely not produce &quot;accurate&quot; SEL records for a particular system because they will not be correctly tied to a valid sensor number, but they are sufficient to verify correct operation of the SEL. </p>
 </dd><dt><i>file</i> &lt;<code>filename</code>&gt;</dt>
 <dd>
@@ -885,46 +793,41 @@ Matching Result<br/>
 <dd>
 <p> Get a list of all the possible Sensor States and pre-defined Sensor State Shortcuts available for a particular sensor. <code>sensorid</code> is the character string representation of the sensor and must be enclosed in double quotes if it includes white space. Several different commands including <i>ipmitool sensor list</i> may be used to obtain a list that includes the <code>sensorid</code> strings representing the sensors on a given system.</p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <p> &gt; ipmitool -I open event &quot;PS 2T Fan Fault&quot; list<br/>
  Finding sensor PS 2T Fan Fault&#8230; ok<br/>
  Sensor States: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>State Deasserted </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>State Asserted<br/>
+<p>&nbsp;&nbsp;State Deasserted </p>
+<p>&nbsp;&nbsp;State Asserted<br/>
  Sensor State Shortcuts: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>present&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>absent </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>assert&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>deassert </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>limit&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>nolimit </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>fail&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>nofail </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>yes&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>no </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>on&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>off </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>up&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>down </p>
+<p>&nbsp;&nbsp;present&nbsp;&nbsp;&nbsp;&nbsp;absent </p>
+<p>&nbsp;&nbsp;assert&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;deassert </p>
+<p>&nbsp;&nbsp;limit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nolimit </p>
+<p>&nbsp;&nbsp;fail&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nofail </p>
+<p>&nbsp;&nbsp;yes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no </p>
+<p>&nbsp;&nbsp;on&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;off </p>
+<p>&nbsp;&nbsp;up&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;down </p>
 </dd></dl>
 <dt>&lt;<code>sensorid</code>&gt; &lt;<code>sensor state</code>&gt; [&lt;<code>direction</code>&gt;]</dt>
 <dd>
 <p> Generate a custom event based on existing sensor information. The optional event <code>direction can be either </code><i>assert</i> (the default) or <i>deassert</i>. </p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <p> &gt; ipmitool event &quot;PS 2T Fan Fault&quot; &quot;State Asserted&quot;<br/>
  Finding sensor PS 2T Fan Fault&#8230; ok </p>
-<p>0 | Pre-Init Time-stamp&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>| Fan PS 2T Fan Fault | State Asserted</dd></dl>
+<p>0 | Pre-Init Time-stamp&nbsp;&nbsp;&nbsp;| Fan PS 2T Fan Fault | State Asserted</dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> &gt; ipmitool event &quot;PS 2T Fan Fault&quot; &quot;State Deasserted&quot;<br/>
  Finding sensor PS 2T Fan Fault&#8230; ok </p>
-<p>0 | Pre-Init Time-stamp&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>| Fan PS 2T Fan Fault | State Desserted</dd></dl>
+<p>0 | Pre-Init Time-stamp&nbsp;&nbsp;&nbsp;| Fan PS 2T Fan Fault | State Desserted</dd></dl>
 <dl>
 </dl>
 </dl>
 </dl>
 <dt><i>exec</i> &lt;<code>filename</code>&gt;</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Execute ipmitool commands from <i>filename</i>. Each line is a complete command. The syntax of the commands are defined by the COMMANDS section in this manpage. Each line may have an optional comment at the end of the line, delimited with a `#&#8217; symbol. </dd>
+<dl>
+<dd> Execute ipmitool commands from <i>filename</i>. Each line is a complete command. The syntax of the commands are defined by the COMMANDS section in this manpage. Each line may have an optional comment at the end of the line, delimited with a `#&#8217; symbol. </dd>
 <p> e.g., a command file with two lines: </p>
 <p> sdr list # get a list of sdr records<br/>
  sel list # get a list of sel records</dl>
@@ -968,8 +871,7 @@ Matching Result<br/>
 <p> This command may be used to reset the firmware firewall back to a state where all commands and command sub-functions are enabled.</dd></dl>
 </dl>
 <dt><i>fru</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>print</i></dt>
 <dd>
@@ -992,34 +894,26 @@ Matching Result<br/>
 </dd><dl>
 <dl>
 <dt><code>fru id</code> is the digit ID of the FRU (see output of &#8216;fru print&#8217;).</dt>
-<dd>
-</dd><dt>&lt;<code>section</code>&gt; is a string which refers to FRU Inventory Information</dt>
+<dt>&lt;<code>section</code>&gt; is a string which refers to FRU Inventory Information</dt>
 <dd> Storage Areas and may be refer to:</dd>
 <dl>
 <dl>
 <dt><i>c</i> FRU Inventory Chassis Info Area</dt>
-<dd>
-</dd><dt><i>b</i> FRU Inventory Board Info Area</dt>
-<dd>
-</dd><dt><i>p</i> FRU Inventory Product Info Area</dt>
-<dd>
-</dd></dl>
+<dt><i>b</i> FRU Inventory Board Info Area</dt>
+<dt><i>p</i> FRU Inventory Product Info Area</dt>
+</dl>
 </dl>
 <dt>&lt;<code>index</code>&gt; specifies the field number. Field numbering starts on the first &#8216;english text&#8217; field type. For instance in the &lt;<code>board</code>&gt; info area field &#8216;0&#8217; is &lt;<code>Board Manufacturer</code>&gt; and field &#8216;2&#8217; is &lt;<code>Board Serial Number</code>&gt;; see IPMI Platform Management FRU Information Storage Definition v1.0 R1.1 for field locations.</dt>
-<dd>
-</dd><dt>&lt;<code>string</code>&gt; must be the same length as the string being replaced and must be 8-bit ASCII (0xCx).</dt>
-<dd>
-</dd></dl>
+<dt>&lt;<code>string</code>&gt; must be the same length as the string being replaced and must be 8-bit ASCII (0xCx).</dt>
+</dl>
 </dl>
 <dt><i>edit</i> &lt;<code>fru id</code>&gt; <code>oem</code> <code>iana</code> &lt;<code>record</code>&gt; &lt;<code>format</code>&gt; [&lt;<code>args</code>&gt;]</dt>
 <dd>
 <p> This command edits the data found in the multirecord area. Support for OEM specific records is limited.</dd></dl>
 </dl>
 <dt><i>fwum</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> Update IPMC using Kontron OEM Firmware Update Manager.</dd>
+<dl>
+<dd> Update IPMC using Kontron OEM Firmware Update Manager.</dd>
 <dl>
 <dt><i>info</i></dt>
 <dd>
@@ -1042,8 +936,7 @@ Matching Result<br/>
 </dd></dl>
 </dl>
 <dt><i>gendev</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>list</i></dt>
 <dd>
@@ -1063,10 +956,8 @@ Matching Result<br/>
 </dl>
 </dl>
 <dt><i>hpm</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> PICMG HPM.1 Upgrade Agent</dd>
+<dl>
+<dd> PICMG HPM.1 Upgrade Agent</dd>
 <dl>
 <dt><i>check</i></dt>
 <dd>
@@ -1130,8 +1021,7 @@ Matching Result<br/>
 <dd>
 <p> This command may be used to execute raw I2C commands with the Master Write-Read IPMI command.</p>
 </dd><dt><i>ime</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>help</i></dt>
 <dd>
@@ -1149,8 +1039,7 @@ Matching Result<br/>
 </dd></dl>
 </dl>
 <dt><i>isol</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>info</i></dt>
 <dd>
@@ -1161,8 +1050,7 @@ Matching Result<br/>
 </dd><dl>
 <dl>
 <dt>Valid parameters and values are:</dt>
-<dd>
-</dd><dt><i>enabled</i></dt>
+<dt><i>enabled</i></dt>
 <dd> true, false.</dd>
 <dt><i>privilege-level</i></dt>
 <dd> user, operator, admin, oem.</dd>
@@ -1173,32 +1061,24 @@ Matching Result<br/>
 <dd>
 <p> Causes ipmitool to enter Intel IPMI v1.5 Serial Over LAN mode. An RMCP+ connection is made to the BMC, the terminal is set to raw mode, and user input is sent to the serial console on the remote server. On exit, the SOL payload mode is deactivated and the terminal is reset to its original settings.</p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Special escape sequences are provided to control the SOL session:</p>
 </dd><dl>
 <dl>
 <dt><i>~.</i> Terminate connection</dt>
-<dd>
-</dd><dt><i>~^Z</i> Suspend ipmitool</dt>
-<dd>
-</dd><dt><i>~^X</i> Suspend ipmitool, but don&#8217;t restore tty on restart</dt>
-<dd>
-</dd><dt><i>~B</i> Send break</dt>
-<dd>
-</dd><dt><i>~~</i> Send the escape character by typing it twice</dt>
-<dd>
-</dd><dt><i>~?</i> Print the supported escape sequences</dt>
-<dd></dd></dl>
+<dt><i>~^Z</i> Suspend ipmitool</dt>
+<dt><i>~^X</i> Suspend ipmitool, but don&#8217;t restore tty on restart</dt>
+<dt><i>~B</i> Send break</dt>
+<dt><i>~~</i> Send the escape character by typing it twice</dt>
+<dt><i>~?</i> Print the supported escape sequences</dt>
+</dl>
 </dl>
 <p> Note that escapes are only recognized immediately after newline.</dl>
 </dl>
 </dl>
 <dt><i>kontronoem</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> OEM commands specific to Kontron devices.</p>
 </dd><dl>
 <dt><i>setsn</i></dt>
@@ -1212,18 +1092,16 @@ Matching Result<br/>
 <p> Select the next boot order on the Kontron CP6012.</dd></dl>
 </dl>
 <dt><i>lan</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> These commands will allow you to configure IPMI LAN channels with network information so they can be used with the ipmitool <i>lan</i> and <i>lanplus</i> interfaces. <i>NOTE</i>: To determine on which channel the LAN interface is located, issue the `channel info <i>number</i>&#8216; command until you come across a valid 802.3 LAN channel. For example: </p>
 <p> &gt; ipmitool -I open channel info 1<br/>
  Channel 0x1 info: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Channel Medium Type&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: 802.3 LAN<br/>
-&nbsp;<wbr>&nbsp;<wbr>Channel Protocol Type : IPMB-1.0<br/>
-&nbsp;<wbr>&nbsp;<wbr>Session Support&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: session-based<br/>
-&nbsp;<wbr>&nbsp;<wbr>Active Session Count&nbsp;<wbr>&nbsp;<wbr>: 8<br/>
-&nbsp;<wbr>&nbsp;<wbr>Protocol Vendor ID&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>: 7154 </p>
+<p>&nbsp;&nbsp;Channel Medium Type&nbsp;&nbsp;&nbsp;: 802.3 LAN<br/>
+&nbsp;&nbsp;Channel Protocol Type : IPMB-1.0<br/>
+&nbsp;&nbsp;Session Support&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: session-based<br/>
+&nbsp;&nbsp;Active Session Count&nbsp;&nbsp;: 8<br/>
+&nbsp;&nbsp;Protocol Vendor ID&nbsp;&nbsp;&nbsp;&nbsp;: 7154 </p>
 </dd><dl>
 <dt><i>print</i> [&lt;<code>channel</code>&gt;]</dt>
 <dd>
@@ -1272,10 +1150,10 @@ Matching Result<br/>
 </dd><dt><i>ipsrc</i> &lt;<code>source</code>&gt;</dt>
 <dd>
 <p> Set the IP address source:<br/>
- <i>none</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>unspecified</p>
-<p> <i>static</i><tt>&nbsp;<wbr></tt>manually configured static IP address</p>
-<p> <i>dhcp</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>address obtained by BMC running DHCP</p>
-<p> <i>bios</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>address loaded by BIOS or system software</p>
+ <i>none</i><tt>&nbsp;&nbsp;&nbsp;</tt>unspecified</p>
+<p> <i>static</i><tt>&nbsp;</tt>manually configured static IP address</p>
+<p> <i>dhcp</i><tt>&nbsp;&nbsp;&nbsp;</tt>address obtained by BMC running DHCP</p>
+<p> <i>bios</i><tt>&nbsp;&nbsp;&nbsp;</tt>address loaded by BIOS or system software</p>
 </dd><dt><i>arp respond</i> &lt;<code>on</code>|<code>off</code>&gt;</dt>
 <dd>
 <p> Set BMC generated ARP responses.</p>
@@ -1303,16 +1181,15 @@ Matching Result<br/>
 <p> Correlates cipher suite numbers with the maximum privilege level that is allowed to use it. In this way, cipher suites can restricted to users with a given privilege level, so that, for example, administrators are required to use a stronger cipher suite than normal users. </p>
 <p> The format of <i>privlist</i> is as follows. Each character represents a privilege level and the character position identifies the cipher suite number. For example, the first character represents cipher suite 0, the second represents cipher suite 1, and so on. <i>privlist</i> must be 15 characters in length. </p>
 <p> Characters used in <i>privlist</i> and their associated privilege levels are: </p>
-<p> <i>X</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Cipher Suite Unused</p>
-<p> <i>c</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>CALLBACK</p>
-<p> <i>u</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>USER</p>
-<p> <i>o</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>OPERATOR</p>
-<p> <i>a</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ADMIN</p>
-<p> <i>O</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>OEM</p>
+<p> <i>X</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Cipher Suite Unused</p>
+<p> <i>c</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>CALLBACK</p>
+<p> <i>u</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>USER</p>
+<p> <i>o</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>OPERATOR</p>
+<p> <i>a</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ADMIN</p>
+<p> <i>O</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>OEM</p>
 <p> So, to set the maximum privilege for cipher suite 0 to USER and suite 1 to ADMIN, issue the following command: </p>
 <p> &gt; ipmitool -I <i>interface</i> lan set <i>channel</i> cipher_privs uaXXXXXXXXXXXXX </p>
-</dd><dt>
-</dt><dd> <i>bad_pass_thresh</i> &lt;<code>thresh_num</code>&gt; &lt;<code>1|0</code>&gt; &lt;<code>reset_interval</code>&gt; &lt;<code>lockout_interval</code>&gt; </dd>
+</dd><dd> <i>bad_pass_thresh</i> &lt;<code>thresh_num</code>&gt; &lt;<code>1|0</code>&gt; &lt;<code>reset_interval</code>&gt; &lt;<code>lockout_interval</code>&gt; </dd>
 <p> Sets the Bad Password Threshold. </p>
 <p> &lt;<code>thresh_num</code>&gt; If non-zero, this value determines the number of sequential bad passwords that will be allowed to be entered for the identified user before the user is automatically disabled from access on the channel. </p>
 <p> &lt;<code>1|0</code>&gt; 1 = generate a Session Audit sensor &quot;Invalid password disable&quot; event message. 0 = do not generate an event message when the user is disabled. </p>
@@ -1358,8 +1235,7 @@ Matching Result<br/>
 <p> Clear all IP/UDP/RMCP Statistics to 0 on the specified channel. The default will clear statistics on the first found LAN channel.</dd></dl>
 </dl>
 <dt><i>mc | bmc</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>reset</i> &lt;<code>warm</code>|<code>cold</code>&gt;</dt>
 <dd>
@@ -1427,25 +1303,19 @@ Matching Result<br/>
 <dl>
 <dl>
 <dt>Possible arguments are:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>primary_os_name</i> Primary Operating System Name</dt>
-<dd>
-</dd><dt><i>os_name</i> Operating System Name</dt>
-<dd>
-</dd><dt><i>system_name</i> System Name of Server</dt>
-<dd>
-</dd><dt><i>delloem_os_version</i> Running version of operating system</dt>
-<dd>
-</dd><dt><i>delloem_URL</i> URL of BMC Webserver</dt>
-<dd></dd></dl>
+<dt><i>os_name</i> Operating System Name</dt>
+<dt><i>system_name</i> System Name of Server</dt>
+<dt><i>delloem_os_version</i> Running version of operating system</dt>
+<dt><i>delloem_URL</i> URL of BMC Webserver</dt>
+</dl>
 </dl>
 </dl>
 </dl>
 <dt><i>chassis</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>status</i></dt>
 <dd>
@@ -1513,8 +1383,7 @@ Matching Result<br/>
 </dd><dl>
 <dl>
 <dt>Currently supported values for &lt;device&gt; are:</dt>
-<dd>
-</dd><dt><i>none</i></dt>
+<dt><i>none</i></dt>
 <dd>
 <p> Do not change boot device</p>
 </dd><dt><i>pxe</i></dt>
@@ -1561,8 +1430,7 @@ Matching Result<br/>
 </dd><dl>
 <dl>
 <dt>Currently supported bootparam <code>device</code> settings are:</dt>
-<dd>
-</dd><dt><i>force_pxe</i></dt>
+<dt><i>force_pxe</i></dt>
 <dd>
 <p> Force PXE boot</p>
 </dd><dt><i>force_disk</i></dt>
@@ -1585,8 +1453,7 @@ Matching Result<br/>
 <dl>
 <dl>
 <dt>Currently supported bootparam <code>options</code> settings are associated with BMC Boot Valid Bit Clearing and are as follows: Any option can be prefixed with &quot;no-&quot; to invert the sense of the operation.</dt>
-<dd>
-</dd><dt><i>PEF</i></dt>
+<dt><i>PEF</i></dt>
 <dd>
 <p> Clear valid bit on reset/power cycle caused by PEF</p>
 </dd><dt><i>timeout</i></dt>
@@ -1610,12 +1477,10 @@ Matching Result<br/>
 </dl>
 </dl>
 <dt><i>nm</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>alert</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>clear dest</i> &lt;<code>dest</code>&gt;</dt>
 <dd>
@@ -1640,12 +1505,10 @@ Matching Result<br/>
 <dd>
 <p> Obtain the Node Manager power control capabilities and ranges. </p>
 </dd><dt><i>control</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>enable</i>|<i>disable </i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>global</i></dt>
 <dd>
@@ -1663,12 +1526,10 @@ Matching Result<br/>
 <dd>
 <p> Discover Node Manager presence as well as the Node Manager version, revision, and patch number. </p>
 </dd><dt><i>policy</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>add</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>power</i> &lt;watts&gt; <i>policy_id</i> &lt;0-7&gt; [<i>correction</i> auto|soft|hard] <i>trig_lim</i> &lt;seconds&gt; <i>stats</i> &lt;seconds&gt; [<i>domain</i> &lt;platform|CPU|Memory&gt;] <i>enable</i>|<i>disable</i></dt>
 <dd>
@@ -1696,8 +1557,7 @@ Matching Result<br/>
 <dl>
 <dl>
 <dt><i>reset</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>comm</i> <i>policy_id</i> &lt;0-7&gt; [<i>domain</i> &lt;platform|CPU|Memory&gt;]</dt>
 <dd>
@@ -1723,8 +1583,7 @@ Matching Result<br/>
 </dd></dl>
 </dl>
 <dt><i>statistics</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>comm_fail</i></dt>
 <dd>
@@ -1753,8 +1612,7 @@ Matching Result<br/>
 </dd></dl>
 </dl>
 <dt><i>suspend</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>get</i> <i>policy_id</i> &lt;0-7&gt; [<i>domain</i> &lt;platform|CPU|Memory&gt;]</dt>
 <dd>
@@ -1765,8 +1623,7 @@ Matching Result<br/>
 </dd></dl>
 </dl>
 <dt><i>threshold</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>get</i> <i>policy_id</i> &lt;0-7&gt; [<i>domain</i> &lt;platform|CPU|Memory&gt;]</dt>
 <dd>
@@ -1779,8 +1636,7 @@ Matching Result<br/>
 </dl>
 </dl>
 <dt><i>pef</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>info</i></dt>
 <dd>
@@ -1796,10 +1652,8 @@ Matching Result<br/>
 <p> This command lists the PEF table entries. Each PEF entry relates a sensor event to an action. When PEF is active, each platform event causes the BMC to scan this table for entries matching the event, and possible actions to be taken. Actions are performed in priority order (higher criticality first).</dd></dl>
 </dl>
 <dt><i>picmg</i> &lt;<code>properties</code>&gt;</dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> Run a PICMG/ATA extended command. Get PICMG properties may be used to obtain and print Extension major version information, PICMG identifier, FRU Device ID and Max FRU Device ID.</p>
 </dd><dl>
 <dt><i>addrinfo</i></dt>
@@ -1811,18 +1665,12 @@ Matching Result<br/>
 </dd><dl>
 <dl>
 <dt><i>0x00</i> &#8211; Cold Reset</dt>
-<dd>
-</dd><dt><i>0x01</i> &#8211; Warm Reset</dt>
-<dd>
-</dd><dt><i>0x02</i> &#8211; Graceful Reboot</dt>
-<dd>
-</dd><dt><i>0x03</i> &#8211; Issue Diagnostic Interrupt</dt>
-<dd>
-</dd><dt><i>0x04</i> &#8211; Quiesce [AMC only]</dt>
-<dd>
-</dd><dt><i>0x05-0xFF</i> &#8211; Cold Reset</dt>
-<dd>
-</dd></dl>
+<dt><i>0x01</i> &#8211; Warm Reset</dt>
+<dt><i>0x02</i> &#8211; Graceful Reboot</dt>
+<dt><i>0x03</i> &#8211; Issue Diagnostic Interrupt</dt>
+<dt><i>0x04</i> &#8211; Quiesce [AMC only]</dt>
+<dt><i>0x05-0xFF</i> &#8211; Cold Reset</dt>
+</dl>
 </dl>
 <dt><i>activate</i> &lt;<code>fru id</code>&gt;</dt>
 <dd>
@@ -1852,8 +1700,7 @@ Matching Result<br/>
  3c 72 0c 00 00 </p>
 <p> <code>Note</code> that the OpenIPMI driver provided by the Linux kernel will reject the Get Message, Send Message and Read Event Message Buffer commands because it handles the message sequencing internally.</p>
 </dd><dt><i>sdr</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>get</i> &lt;<code>id</code>&gt; &#8230; [&lt;<code>id</code>&gt;]</dt>
 <dd>
@@ -1876,8 +1723,7 @@ Matching Result<br/>
 </dd><dl>
 <dl>
 <dt>Valid types are:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>all</i></dt>
 <dd>
@@ -1958,8 +1804,7 @@ Matching Result<br/>
 <dd>
 <p> Read and display SEL records from a binary file. Such a file can be created using the <i>sel writeraw</i> ipmitool command.</p>
 </dd><dt><i>time</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>get</i></dt>
 <dd>
@@ -1971,8 +1816,7 @@ Matching Result<br/>
 </dl>
 </dl>
 <dt><i>sensor</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>list</i></dt>
 <dd>
@@ -1987,12 +1831,12 @@ Matching Result<br/>
 <dl>
 <dt>Valid <i>thresholds</i> are:</dt>
 <dd>
- <i>unr</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Upper Non-Recoverable</dd>
-<p> <i>ucr</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Upper Critical</p>
-<p> <i>unc</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Upper Non-Critical</p>
-<p> <i>lnc</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Lower Non-Critical</p>
-<p> <i>lcr</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Lower Critical</p>
-<p> <i>lnr</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Lower Non-Recoverable
+ <i>unr</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Upper Non-Recoverable</dd>
+<p> <i>ucr</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Upper Critical</p>
+<p> <i>unc</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Upper Non-Critical</p>
+<p> <i>lnc</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Lower Non-Critical</p>
+<p> <i>lcr</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Lower Critical</p>
+<p> <i>lnr</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Lower Non-Recoverable
 </dl>
 </dl>
 <dt><i>thresh</i> &lt;<code>id</code>&gt; <i>lower</i> &lt;<code>lnr</code>&gt; &lt;<code>lcr</code>&gt; &lt;<code>lnc</code>&gt;</dt>
@@ -2003,16 +1847,14 @@ Matching Result<br/>
 <p> This allows you to set all upper thresholds for a sensor at the same time. The sensor is specified by name and the thresholds are listed in order of Upper Non-Critical, Upper Critical, and Upper Non-Recoverable.</dd></dl>
 </dl>
 <dt><i>session</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>info</i> &lt;<code>active</code>|<code>all</code>|<code>id 0xnnnnnnnn</code>|<code>handle 0xnn</code>&gt;</dt>
 <dd>
 <p> Get information about the specified session(s). You may identify sessions by their id, by their handle number, by their active status, or by using the keyword `all&#8217; to specify all sessions.</dd></dl>
 </dl>
 <dt><i>set</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>hostname</i> &lt;<code>host</code>&gt;</dt>
 <dd>
@@ -2067,13 +1909,10 @@ Matching Result<br/>
 </dl>
 </dl>
 <dt><i>shell</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> This command will launch an interactive shell which you can use to send multiple ipmitool commands to a BMC and see the responses. This can be useful instead of running the full ipmitool command each time. Some commands will make use of a Sensor Data Record cache and you will see marked improvement in speed if these commands are able to reuse the same cache in a shell session. LAN sessions will send a periodic keepalive command to keep the IPMI session from timing out.</dd></dl>
+<dl>
+<dd> This command will launch an interactive shell which you can use to send multiple ipmitool commands to a BMC and see the responses. This can be useful instead of running the full ipmitool command each time. Some commands will make use of a Sensor Data Record cache and you will see marked improvement in speed if these commands are able to reuse the same cache in a shell session. LAN sessions will send a periodic keepalive command to keep the IPMI session from timing out.</dd></dl>
 <dt><i>sol</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>info</i> [&lt;<code>channel number</code>&gt;]</dt>
 <dd>
@@ -2087,8 +1926,7 @@ Matching Result<br/>
 </dd><dl>
 <dl>
 <dt>Valid parameters and values are:</dt>
-<dd>
-</dd><dt><i>set-in-progress</i></dt>
+<dt><i>set-in-progress</i></dt>
 <dd> set-complete set-in-progress commit-write</dd>
 <dt><i>enabled</i></dt>
 <dd> true false</dd>
@@ -2116,23 +1954,17 @@ Matching Result<br/>
 <p> Causes ipmitool to enter Serial Over LAN mode, and is only available when using the lanplus interface. An RMCP+ connection is made to the BMC, the terminal is set to raw mode, and user input is sent to the serial console on the remote server. On exit, the the SOL payload mode is deactivated and the terminal is reset to its original settings. </p>
 <p> If the instance is given, it will activate using the given instance number. The default is 1.</p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Special escape sequences are provided to control the SOL session:</p>
 </dd><dl>
 <dl>
-<dt><i>~.</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Terminate connection</dt>
-<dd>
-</dd><dt><i>~^Z</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Suspend ipmitool</dt>
-<dd>
-</dd><dt><i>~^X</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Suspend ipmitool, but don&#8217;t restore tty on restart</dt>
-<dd>
-</dd><dt><i>~B</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Send break</dt>
-<dd>
-</dd><dt><i>~~</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Send the escape character by typing it twice</dt>
-<dd>
-</dd><dt><i>~?</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Print the supported escape sequences</dt>
-<dd></dd></dl>
+<dt><i>~.</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Terminate connection</dt>
+<dt><i>~^Z</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Suspend ipmitool</dt>
+<dt><i>~^X</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Suspend ipmitool, but don&#8217;t restore tty on restart</dt>
+<dt><i>~B</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Send break</dt>
+<dt><i>~~</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Send the escape character by typing it twice</dt>
+<dt><i>~?</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Print the supported escape sequences</dt>
+</dl>
 </dl>
 <p> Note that escapes are only recognized immediately after newline.</dl>
 <dt><i>deactivate</i> [<i>instance=&lt;number&gt;</i>]</dt>
@@ -2144,17 +1976,14 @@ Matching Result<br/>
 <dd>
 <p> This command may be used to read SPD (Serial Presence Detect) data using the I2C Master Write-Read IPMI command. </p>
 </dd><dt><i>sunoem</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>cli</i> [&lt;<code>command string</code>&gt; &#8230;]</dt>
 <dd>
 <p> Execute the service processor command line interface commands. Without any command string, an interactive session is started in the service processor command line environment. If a command string is specified, the command string is executed on the service processor and the connection is closed.</p>
 </dd><dt><i>led</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> These commands provide a way to get and set the status of LEDs on a Sun Microsystems server. Use &#8216;sdr list generic&#8217; to get a list of devices that are controllable LEDs. The <i>ledtype</i> parameter is optional and not necessary to provide on the command line unless it is required by hardware.</p>
 </dd><dl>
 <dt><i>get</i> &lt;<code>sensorid</code>&gt; [&lt;<code>ledtype</code>&gt;]</dt>
@@ -2192,8 +2021,7 @@ Matching Result<br/>
 <dd>
 <p> Sets value of ILOM property. If timeout is not specified, the default value is 5 seconds. NOTE: setval must be executed locally on host!</p>
 </dd><dt><i>sshkey</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>set</i> &lt;<code>userid</code>&gt; &lt;<code>keyfile</code>&gt;</dt>
 <dd>
@@ -2209,11 +2037,9 @@ Matching Result<br/>
 <dd>
 <p> This command will return various files from service processor and store them in specified destination file. Note that some files may not be present or be supported by your SP. </p>
 </dd><dl>
-<dt>
-</dt><dd> File identifiers:</dd>
+<dd> File identifiers:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  <i>SSH_PUBKEYS</i><br/>
  <i>DIAG_PASSED</i><br/>
  <i>DIAG_FAILED</i><br/>
@@ -2230,21 +2056,17 @@ Matching Result<br/>
 <dd>
 <p> This command will test if various ILOM features are enabled. </p>
 </dd><dl>
-<dt>
-</dt><dd> Feature identifiers:</dd>
+<dd> Feature identifiers:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  <i>SUPPORTS_SIGNED_PACKAGES</i><br/>
  <i>REQUIRES_SIGNED_PACKAGES</i></dd></dl>
 </dl>
 </dl>
 </dl>
 <dt><i>tsol</i></dt>
+<dl>
 <dd>
-</dd><dl>
-<dt>
-</dt><dd>
 <p> This command allows Serial-over-LAN sessions to be established with Tyan IPMIv1.5 SMDC such as the M3289 or M3290. The default command run with no arguments will establish default SOL session back to local IP address. Optional arguments may be supplied in any order. </p>
 </dd><dl>
 <dt><i>&lt;ipaddr&gt;</i></dt>
@@ -2259,8 +2081,7 @@ Matching Result<br/>
 </dd></dl>
 </dl>
 <dt><i>user</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>summary</i></dt>
 <dd>
@@ -2269,8 +2090,7 @@ Matching Result<br/>
 <dd>
 <p> Displays a list of user information for all defined userids.</p>
 </dd><dt><i>set</i></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><i>name</i> &lt;<code>userid</code>&gt; &lt;<code>username</code>&gt;</dt>
 <dd>
@@ -2383,7 +2203,7 @@ Matching Result<br/>
 </dd><dt><i>Example 4</i>: Controlling the power on a remote chassis</dt>
 <dd>
 <p> &gt; ipmitool -I lan -H 1.2.3.4 -f passfile chassis power on<br/>
- Chassis Power Control: Up/On <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>
+ Chassis Power Control: Up/On <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>
 </dd></dl>
 <h2>AUTHOR</h2>
 <p> Duncan Laurie &lt;duncan [at] iceblink.org&gt;</p>

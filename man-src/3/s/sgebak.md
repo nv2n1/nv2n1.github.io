@@ -5,6 +5,7 @@ name: "sgebak"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sgebak/"
+description: "sgebak(3) Linux manual page"
 ---
 
 sgebak.f - 
@@ -36,20 +37,18 @@ sgebak.f -
 
  <b>Purpose: </b>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <pre>
  SGEBAK forms the right or left eigenvectors of a real general matrix
  by backward transformation on the computed eigenvectors of the
  balanced matrix output by SGEBAL.
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>JOB</i> 
+<dd> <i>JOB</i> 
  <pre><code>
 JOB is CHARACTER * 1 Specifies the type of backward transformation required : = 'N', do nothing, return immediately;
           = 'P', do backward transformation for permutation only;
@@ -109,13 +108,12 @@ ILO = 1 and IHI = 0, if N = 0.
           = 0:  successful exit
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value.
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Author:</b>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee 
+<dd> Univ. of Tennessee 
  Univ. of California Berkeley 
  Univ. of Colorado Denver 
  NAG Ltd.</dd></dl>
@@ -123,8 +121,7 @@ ILO = 1 and IHI = 0, if N = 0.
 
  <b>Date:</b>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
  
 
  

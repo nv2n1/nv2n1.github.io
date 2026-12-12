@@ -29,11 +29,11 @@ description: "QuantLib::Disposable – generic disposable object with move seman
 <pre> Disposable&lt;Foo&gt; bar(Foo&amp; f) {
  return f;
  }</pre>
-<p>&nbsp;<wbr>which would likely render the passed object unusable. The correct way to obtain the desired behavior would be:&nbsp;<wbr> </p>
+<p>&nbsp;which would likely render the passed object unusable. The correct way to obtain the desired behavior would be:&nbsp; </p>
 <pre> Disposable&lt;Foo&gt; bar(Foo&amp; f) {
  Foo temp = f;
  return temp;
  }</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for QuantLib from the source code.</p>

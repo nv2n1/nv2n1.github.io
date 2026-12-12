@@ -5,6 +5,7 @@ name: "pm_which"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pm_which/"
+description: "pm_which - find installed modules"
 ---
 
 pm_which - find installed modules 

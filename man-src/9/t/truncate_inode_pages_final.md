@@ -4,6 +4,7 @@ name: "truncate_inode_pages_final"
 section: "9"
 letter: "t"
 url: "/docs/linux/man/9-truncate_inode_pages_final/"
+description: "truncate_inode_pages_final - truncate *all* pages before inode dies"
 ---
 
 truncate_inode_pages_final - truncate *all* pages before inode dies
@@ -15,7 +16,7 @@ truncate_inode_pages_final - truncate *all* pages before inode dies
 <h2>Arguments</h2>
 
 <i>mapping</i>
-<dl><dd></dd><dd>mapping to truncate</dd></dl>
+<dl><dd>mapping to truncate</dd></dl>
 
 <h2>Description</h2>
 

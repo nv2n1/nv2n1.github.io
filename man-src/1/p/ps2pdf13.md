@@ -36,16 +36,13 @@ description: "ps2pdf â€“ Convert PostScript to PDF using ghostscript ps2pdf12 â€
 <h2>EXAMPLES</h2>
 <p> Converting a figure.ps to figure.pdf:</p>
 <dl>
-<dt>
-</dt><dd> <code>ps2pdf</code> <i>figure.ps</i></dd></dl>
+<dd> <code>ps2pdf</code> <i>figure.ps</i></dd></dl>
 <p> A conversion with more specifics:</p>
 <dl>
-<dt>
-</dt><dd> <code>ps2pdf</code> -dPDFSETTINGS=/prepress <i>figure.ps proof.pdf</i></dd></dl>
+<dd> <code>ps2pdf</code> -dPDFSETTINGS=/prepress <i>figure.ps proof.pdf</i></dd></dl>
 <p> Converting as part of a pipe:</p>
 <dl>
-<dt>
-</dt><dd> <code>make_report.pl </code> -t ps | <code>ps2pdf</code> -dCompatibilityLevel=1.3 &#8211; &#8211; | <code>lpr</code></dd></dl>
+<dd> <code>make_report.pl </code> -t ps | <code>ps2pdf</code> -dCompatibilityLevel=1.3 &#8211; &#8211; | <code>lpr</code></dd></dl>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-gs/">gs</a>(1), <a href="/docs/linux/man/1-ps2pdfwr/">ps2pdfwr</a>(1),<br/>
  VectorDevices.htm in the Ghostscript documentation</p>

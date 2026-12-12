@@ -4,6 +4,7 @@ name: "stderror_codeassign"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stderror_codeassign/"
+description: "std::error_code::assign - std::error_code::assign"
 ---
 
 std::error_code::assign - std::error_code::assign

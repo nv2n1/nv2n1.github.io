@@ -20,21 +20,21 @@ description: "dpkg-scanpackages – create Packages index files"
 <p> If more than one version of a package is found only the newest one is included in the output. If they have the same version and only differ in architecture only the first one found is used.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-t</code>, <code>&#8211;type</code> <i>type</i></dt>
+<dt><code>-t</code>, <code>--type</code> <i>type</i></dt>
 <dd> Scan for *.<i>type</i> packages, instead of *.deb.</dd>
-<dt><code>-e</code>, <code>&#8211;extra-override</code> <i>file</i></dt>
+<dt><code>-e</code>, <code>--extra-override</code> <i>file</i></dt>
 <dd> Scan <i>file</i> to find supplementary overrides (the file can be compressed since dpkg 1.15.5). See <code><a href="/docs/linux/man/5-deb-extra-override/">deb-extra-override</a></code>(5) for more information on its format.</dd>
-<dt><code>-a</code>, <code>&#8211;arch</code> <i>arch</i></dt>
+<dt><code>-a</code>, <code>--arch</code> <i>arch</i></dt>
 <dd> Use a pattern consisting of <i>*_all.deb</i> and <i>*_arch.deb</i> instead of scanning for all debs.</dd>
-<dt><code>-h</code>, <code>&#8211;hash</code> <i>hash-list</i></dt>
+<dt><code>-h</code>, <code>--hash</code> <i>hash-list</i></dt>
 <dd> Only generate file hashes for the comma-specified list specified (since dpkg 1.17.14). The default is to generate all currently supported hashes. Supported values: <code>md5</code>, <code>sha1</code>, <code>sha256</code>.</dd>
-<dt><code>-m</code>, <code>&#8211;multiversion</code></dt>
+<dt><code>-m</code>, <code>--multiversion</code></dt>
 <dd> Include all found packages in the output.</dd>
-<dt><code>-M</code>, <code>&#8211;medium</code> <i>id-string</i></dt>
+<dt><code>-M</code>, <code>--medium</code> <i>id-string</i></dt>
 <dd> Add an <code>X-Medium</code> field containing the value <i>id-string</i> (since dpkg 1.15.5). This field is required if you want to generate <code>Packages.cd</code> files for use by the multicd access method of dselect.</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Show the usage message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version and exit.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>

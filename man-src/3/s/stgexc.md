@@ -18,8 +18,7 @@ description: "stgexc.f –"
 <p> <code>STGEXC</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  STGEXC reorders the generalized real Schur decomposition of a real
  matrix pair (A,B) using an orthogonal equivalence transformation
@@ -34,11 +33,10 @@ description: "stgexc.f –"
         Q(in) * A(in) * Z(in)**T = Q(out) * A(out) * Z(out)**T
         Q(in) * B(in) * Z(in)**T = Q(out) * B(out) * Z(out)**T
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>WANTQ</i> </dd>
+<dd> <i>WANTQ</i> </dd>
 <pre>
           WANTQ is LOGICAL
           .TRUE. : update the left transformation matrix Q;
@@ -151,33 +149,29 @@ the routine<br/>
                 and ILST points to the first row of the current
                 position of the block being moved.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Bo Kagstrom and Peter Poromaa, Department of Computing Science, Umea University, S-901 87 Umea, Sweden.</dd></dl>
+<dd> Bo Kagstrom and Peter Poromaa, Department of Computing Science, Umea University, S-901 87 Umea, Sweden.</dd></dl>
 <p> <code>References: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 [1] B.Kagstrom; A Direct Method for Reordering Eigenvalues in the
       Generalized Real Schur Form of a Regular Matrix Pair (A, B), in
       M.S. Moonen et al (eds), Linear Algebra for Large Scale and
       Real-Time Applications, Kluwer Academic Publ. 1993, pp 195-218.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 220 of file stgexc.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

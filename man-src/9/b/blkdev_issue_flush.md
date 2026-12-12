@@ -4,6 +4,7 @@ name: "blkdev_issue_flush"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blkdev_issue_flush/"
+description: "blkdev_issue_flush - queue a flush"
 ---
 
 blkdev_issue_flush - queue a flush
@@ -15,7 +16,7 @@ blkdev_issue_flush - queue a flush
 <h2>Arguments</h2>
 
 <i>bdev</i>
-<dl><dd></dd><dd>blockdev to issue flush for</dd></dl>
+<dl><dd>blockdev to issue flush for</dd></dl>
  
 
  <i>gfp_mask</i>

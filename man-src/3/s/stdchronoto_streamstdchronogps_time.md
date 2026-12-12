@@ -4,6 +4,7 @@ name: "stdchronoto_streamstdchronogps_time"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoto_streamstdchronogps_time/"
+description: "std::chrono::to_stream(std::chrono::gps_time) - std::chrono::to_stream(std::chrono::gps_time)"
 ---
 
 std::chrono::to_stream(std::chrono::gps_time) - std::chrono::to_stream(std::chrono::gps_time)
@@ -75,7 +76,7 @@ Time of day
 %OM The modified command %OM writes the locale's alternative representation. 
 %S Writes the second as a decimal number. If the number of seconds is less than 10, the result is prefixed with 0. 
 %OS If the precision of the input cannot be exactly represented with seconds, then the format is a decimal floating point number with a fixed format and a precision matching that of the precision of the input (or to a microseconds precision if the conversion to floating point decimal seconds cannot be made within 18 fractional digits). The character for the decimal point is localized according to the locale. 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;The modified command %OS writes the locale's alternative representation. 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The modified command %OS writes the locale's alternative representation. 
 %p Writes the locale's equivalent of the AM/PM designations associated with a 12-hour clock. 
 %R Equivalent to &quot;%H:%M&quot;. 
 %T Equivalent to &quot;%H:%M:%S&quot;. 
@@ -99,5 +100,5 @@ os.
 <h2>See also</h2>
 
 format formats a streamable chrono object for insertion 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 (C++20) 

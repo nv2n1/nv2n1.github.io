@@ -4,6 +4,7 @@ name: "stdfilesystemdirectory_entryis_fifo"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemdirectory_entryis_fifo/"
+description: "std::filesystem::directory_entry::is_fifo - std::filesystem::directory_entry::is_fifo"
 ---
 
 std::filesystem::directory_entry::is_fifo - std::filesystem::directory_entry::is_fifo
@@ -35,5 +36,5 @@ The overload that does not take a std::error_code&amp; parameter throws filesyst
 <h2>See also</h2>
 
 is_fifo checks whether the given path refers to a named pipe 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 

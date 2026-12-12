@@ -4,6 +4,7 @@ name: "ncl_kpmx"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_kpmx/"
+description: "KPMX - Converts from plotter address unit coordinates to metacode coordinates."
 ---
 
 KPMX - Converts from plotter address unit coordinates to metacode coordinates.

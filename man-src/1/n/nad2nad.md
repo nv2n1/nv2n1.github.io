@@ -34,8 +34,7 @@ description: "nad2nad – North American Datum conversion filter"
 <dt><code>hp=</code><i>ss</i></dt>
 <dd> use high precision conversion zone <i>ss.</i> Certain States have ancillary correction tables to further refine the basic conus table. <i>Ss</i> key and States are:</dd>
 <dl>
-<dt>
-</dt><dd> FL Florida<br/>
+<dd> FL Florida<br/>
  MD Maryland<br/>
  TN Tennessee<br/>
  WI Wisconsin<br/>
@@ -49,8 +48,7 @@ description: "nad2nad – North American Datum conversion filter"
 <dt><code>-r</code><i> region</i></dt>
 <dd> specifies which regional conversion table to employ which are identified by the following:</dd>
 <dl>
-<dt>
-</dt><dd> conus &#8211; conterminous 48 States<br/>
+<dd> conus &#8211; conterminous 48 States<br/>
  alaska &#8211; State of Alaska<br/>
  hawaii &#8211; State of Hawaii<br/>
  prvi &#8211; Puerto Rico and Virgin Islands<br/>

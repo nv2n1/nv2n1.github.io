@@ -5,6 +5,7 @@ name: "nytprofmerge"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nytprofmerge/"
+description: "nytprofmerge - Reads multiple NYTProf profiles and outputs a merged one"
 ---
 
 nytprofmerge - Reads multiple NYTProf profiles and outputs a merged one 

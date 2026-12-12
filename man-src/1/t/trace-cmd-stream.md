@@ -16,8 +16,7 @@ description: "trace-cmd-stream – stream a trace to stdout as it is happening"
 <p> This is basically the same as <a href="/docs/linux/man/1-trace-cmd-start/">trace-cmd-start</a>(1) and then doing a <a href="/docs/linux/man/1-trace-cmd-show/">trace-cmd-show</a>(1) with the <code>-p</code> option. trace-cmd-stream is not as efficient as reading from the pipe file as most of the stream work is done in userspace. This is useful if it is needed to do the work mostly in userspace instead of the kernel, and stream also helps to debug <a href="/docs/linux/man/1-trace-cmd-profile/">trace-cmd-profile</a>(1) which uses the stream code to perform the live data analysis for the profile.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 These are the same as <a href="//www.systutorials.com/docs/linux/man/1-trace-cmd-record/">trace-cmd-record</a>(1), except that it does not take
 the *-o* option.
@@ -36,6 +35,5 @@ the *-o* option.
 <dt> 1.</dt>
 <dd> rostedt [at] goodmis.org</dd>
 <dl>
-<dt>
-</dt><dd> mailto:rostedt [at] goodmis.org</dd></dl>
+<dd> mailto:rostedt [at] goodmis.org</dd></dl>
 </dl>

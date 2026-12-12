@@ -4,6 +4,7 @@ name: "rdma_post_read"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_post_read/"
+description: "rdma_post_read - post an RDMA read work request."
 ---
 
 rdma_post_read - post an RDMA read work request.

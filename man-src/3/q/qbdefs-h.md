@@ -37,7 +37,7 @@ description: "qbdefs.h –"
 <dd>Angus Salkeld asalkeld [at] redhat.com</dd></dl>
 <p> These are some convience macros and defines.</p>
 <h2>Macro Definition Documentation</h2>
-<h3>#define HZ 100<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>/* 10ms */</h3>
+<h3>#define HZ 100<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/* 10ms */</h3>
 <h3>#define QB_ABS(i) (((i) &lt; 0) ? -(i) : (i))</h3>
 <h3>#define qb_bit_clear(barray, bit) (barray &amp;= ~(<code>qb_bit_value</code>(bit)))</h3>
 <h3>#define qb_bit_is_clear(barray, bit) (!(barray &amp; <code>qb_bit_value</code>(bit)))</h3>

@@ -35,19 +35,15 @@ struct ibv_mw_bind_info {
 <p> The attribute send_flags describes the properties of the WR. It is either 0 or the bitwise OR of one or more of the following flags: </p>
 <dl>
 <dt><code>IBV_SEND_FENCE </code> Set the fence indicator.</dt>
-<dd>
-</dd><dt><code>IBV_SEND_SIGNALED </code> Set the completion notification indicator. Relevant only if QP was created with sq_sig_all=0</dt>
-<dd></dd></dl>
+<dt><code>IBV_SEND_SIGNALED </code> Set the completion notification indicator. Relevant only if QP was created with sq_sig_all=0</dt>
+</dl>
 <p> The mw_access_flags define the allowed access to the MW after the bind completes successfully. It is either 0 or the bitwise OR of one or more of the following flags:</p>
 <dl>
 <dt><code>IBV_ACCESS_REMOTE_WRITE </code> Enable Remote Write Access. Requires local write access to the MR.</dt>
-<dd>
-</dd><dt><code>IBV_ACCESS_REMOTE_READ</code> Enable Remote Read Access</dt>
-<dd>
-</dd><dt><code>IBV_ACCESS_REMOTE_ATOMIC</code> Enable Remote Atomic Operation Access (if supported). Requires local write access to the MR.</dt>
-<dd>
-</dd><dt><code>IBV_ACCESS_ZERO_BASED</code> If set, the address set on the &#8216;remote_addr&#8217; field on the WR will be an offset from the MW&#8217;s start address.</dt>
-<dd></dd></dl>
+<dt><code>IBV_ACCESS_REMOTE_READ</code> Enable Remote Read Access</dt>
+<dt><code>IBV_ACCESS_REMOTE_ATOMIC</code> Enable Remote Atomic Operation Access (if supported). Requires local write access to the MR.</dt>
+<dt><code>IBV_ACCESS_ZERO_BASED</code> If set, the address set on the &#8216;remote_addr&#8217; field on the WR will be an offset from the MW&#8217;s start address.</dt>
+</dl>
 <h2>RETURN VALUE</h2>
 <p> <code>ibv_bind_mw()</code> returns 0 on success, or the value of errno on failure (which indicates the failure reason). In case of a success, the R_key of the memory window after the bind is returned in the mw_bind-&gt;mw-&gt;rkey field.</p>
 <h2>NOTES</h2>
@@ -58,7 +54,5 @@ struct ibv_mw_bind_info {
 <h2>AUTHORS</h2>
 <dl>
 <dt>Majd Dibbiny &lt;majd [at] mellanox.com&gt;</dt>
-<dd>
-</dd><dt>Yishai Hadas &lt;yishaih [at] mellanox.com&gt;</dt>
-<dd>
-</dd></dl>
+<dt>Yishai Hadas &lt;yishaih [at] mellanox.com&gt;</dt>
+</dl>

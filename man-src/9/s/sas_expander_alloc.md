@@ -13,8 +13,7 @@ description: "sas_expander_alloc – allocate an rphy for an end device"
 <h2>Arguments</h2>
 <p><i>parent</i></p>
 <dl>
-<dd>
-</dd><dd>which port</dd></dl>
+<dd>which port</dd></dl>
 <p> <i>type</i></p>
 <dl>
 <dd>SAS_EDGE_EXPANDER_DEVICE or SAS_FANOUT_EXPANDER_DEVICE</dd></dl>

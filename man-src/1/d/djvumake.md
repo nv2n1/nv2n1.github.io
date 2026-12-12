@@ -77,8 +77,7 @@ description: "djvumake – Assemble DjVu image files."
 <dt><code>PPM=</code><i>ppmfile</i></dt>
 <dd> Create a IW44 background chunk and a IW44  foreground color chunk by masking and subsampling the PPM file <i>ppmfile.</i> </dd>
 <p> Assume, for instance, that we have a PPM  image <code>myimage.ppm</code> and an identically sized PBM bitonal image <code>mymask.pbm</code> whose black pixels indicate which pixels belong to the foreground. Such a bitonal file might have been obtained by thresholding or color-keying the PPM  image. We can then produce a DjVuDocument image using the following two commands:</p>
-<dt>
-</dt><dd> <code>cjb2 mymask.pbm mymask.djvu</code><br/>
+<dd> <code>cjb2 mymask.pbm mymask.djvu</code><br/>
  <code>djvumake my.djvu Sjbz=mymask.djvu PPM=myimage.ppm</code> </dd>
 </dl>
 <p> The DjVu specification documents in the directory <code>doc</code> of the DjVuLibre distribution provide the authoritative information about the composition of a legal DjVu image file. </p>

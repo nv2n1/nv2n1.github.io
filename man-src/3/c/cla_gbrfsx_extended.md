@@ -18,8 +18,7 @@ description: "cla_gbrfsx_extended.f –"
 <p> <code>CLA_GBRFSX_EXTENDED</code> improves the computed solution to a system of linear equations for general banded matrices by performing extra-precise iterative refinement and provides error bounds and backward error estimates for the solution. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  CLA_GBRFSX_EXTENDED improves the computed solution to a system of
  linear equations by performing extra-precise iterative refinement
@@ -31,11 +30,10 @@ description: "cla_gbrfsx_extended.f –"
  subroutine is only resonsible for setting the second fields of
  ERR_BNDS_NORM and ERR_BNDS_COMP.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>PREC_TYPE</i> </dd>
+<dd> <i>PREC_TYPE</i> </dd>
 <pre>
           PREC_TYPE is INTEGER
      Specifies the intermediate precision to be used in refinement.
@@ -305,18 +303,16 @@ where norm(Z) is
        &lt; 0:  if INFO = -i, the ith argument to CGBTRS had an illegal
              value
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 407 of file cla_gbrfsx_extended.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

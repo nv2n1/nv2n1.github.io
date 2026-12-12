@@ -4,6 +4,7 @@ name: "ncl_maprs"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_maprs/"
+description: "MAPRS - Re-calls SET."
 ---
 
 MAPRS - Re-calls SET. 

@@ -89,7 +89,7 @@ description: "opasaquery"
 </dl>
 <h2>GIDs</h2>
 <p> Specify a 64-bit subnet and 64-bit interface ID in the form: </p>
-<p>&nbsp;<wbr><i>subnet</i>:&nbsp;<wbr><i>interface</i>&nbsp;<wbr> </p>
+<p>&nbsp;<i>subnet</i>:&nbsp;<i>interface</i>&nbsp; </p>
 <p> <code>NOTE:</code> In the following example, the GID corresponds to a PortGID. In this case, the interface ID coincides with the lower 64-bits of the GUID of the card. The interface ID will be different if the GID is a MGID (that is, multicast GID). See opafm.xml for MGID examples. </p>
 <p> 0xfe80000000000000:0x00117500a0000380 </p>
 <h2>Output Types</h2>
@@ -186,66 +186,54 @@ description: "opasaquery"
 <p> The following list shows the input (assorted query by options) and outputs (-o) that are permitted.</p>
 <dl>
 <dt>None</dt>
-<dd>
-</dd><dl>
 <dl>
-<dt>
-</dt><dd>
+<dl>
+<dd>
 <p> -o output permitted systemguid, nodeguid, portguid, lid, desc, path, node, portinfo, sminfo, swinfo, link, vlarb, pkey, service, mcmember, inform, linfdb, mcfdb, vfinfo, vfinfocsv, vfinfocsv2, scsc, slsc, scvlt, scnlmt, linfdb, classportinfo, fabricinfo, quarantine, conginfo, swcongset, swportcong, hficongset, hficongcon, bfrctl, cableinfo, portgroup, portgroupfdb </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output not permitted trace </p>
 </dd></dl>
 </dl>
 <dt>-t <i>node_type</i></dt>
-<dd>
-</dd><dl>
 <dl>
-<dt>
-</dt><dd>
+<dl>
+<dd>
 <p> -o output permitted systemguid, nodeguid, portguid, lid, desc, node </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output not permitted portinfo, sminfo, swinfo, vlarb, pkey, service, mcmember, inform, linfdb, mcfdb, trace, vfinfo, vfinfocsv, vfinfocsv2 </p>
 </dd></dl>
 </dl>
 <dt>-l <i>lid</i></dt>
-<dd>
-</dd><dl>
 <dl>
-<dt>
-</dt><dd>
+<dl>
+<dd>
 <p> -o output permitted systemguid, nodeguid, portguid, lid, desc, path, node, portinfo, swinfo, slvl, vlarb, pkey, service, mcmember, linfdb, mcfdb </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output not permitted sminfo, link, inform, trace, vfinfo, vfinfocsv, vfinfocsv2 </p>
 </dd></dl>
 </dl>
 <dt>-k <i>pkey</i></dt>
-<dd>
-</dd><dl>
 <dl>
-<dt>
-</dt><dd>
+<dl>
+<dd>
 <p> -o output permitted mcmember, path, vfinfo, vfinfocsv, vfinfocsv2 </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output not permitted systemimageguid, nodeguid, portguid, lid, desc, node, portinfo, sminfo, swinfo, link, vlarb, pkey, service, mcmember, inform, linfdb, mcfdb </p>
 </dd></dl>
 </dl>
@@ -253,207 +241,169 @@ description: "opasaquery"
 <dd> <i>vfindex</i> </dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output permitted vfinfo, vfinfocsv, vfinfocsv2 </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output not permitted systemimageguid, nodeguid, portguid, lid, desc, node, portinfo, sminfo, swinfo, link, vlarb, pkey, service, mcmember, inform, linfdb, mcfdb </p>
 </dd></dl>
 </dl>
 <dt>-s <i>system_image_guid</i></dt>
-<dd>
-</dd><dl>
 <dl>
-<dt>
-</dt><dd>
+<dl>
+<dd>
 <p> -o output permitted systemguid, nodeguid, portguid, lid, desc, node </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output not permitted portinfo, sminfo, swinfo, link, vlarb, pkey, service, mcmember, inform, linfdb, mcfdb, trace, vfinfo, vfinfocsv, vfinfocsv2 </p>
 </dd></dl>
 </dl>
 <dt>-n <i>node_guid</i></dt>
-<dd>
-</dd><dl>
 <dl>
-<dt>
-</dt><dd>
+<dl>
+<dd>
 <p> -o output permitted systemguid, nodeguid, portguid, lid, desc, node </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output not permitted portinfo, sminfo, swinfo, link, vlarb, pkey, service, mcmember, inform, linfdb, mcfdb, trace, vfinfo, vfinfocsv, vfinfocsv2 </p>
 </dd></dl>
 </dl>
 <dt>-g <i>port_guid</i></dt>
-<dd>
-</dd><dl>
 <dl>
-<dt>
-</dt><dd>
+<dl>
+<dd>
 <p> -o output permitted systemguid, nodeguid, portguid, lid, desc, path, node, service, mcmember, inform, trace </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output not permitted portinfo, sminfo, swinfo, link, vlarb, pkey, linfdb, mcfdb, vfinfo, vfinfocsv, vfinfocsv2 </p>
 </dd></dl>
 </dl>
 <dt>-u <i>port_gid</i></dt>
-<dd>
-</dd><dl>
 <dl>
-<dt>
-</dt><dd>
+<dl>
+<dd>
 <p> -o output permitted path, service, mcmember, inform, trace </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output not permitted systemguid, nodeguid, portguid, lid, desc, node, portinfo, sminfo, swinfo, link, vlarb, pkey, linfdb, mcfdb, vfinfo, vfinfocsv, vfinfocsv2 </p>
 </dd></dl>
 </dl>
 <dt>-m <i>multicast_gid</i></dt>
-<dd>
-</dd><dl>
 <dl>
-<dt>
-</dt><dd>
+<dl>
+<dd>
 <p> -o output permitted mcmember, vfinfo, vfinfocsv, vfinfocsv2 </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output not permitted systemguid, nodeguid, portguid, lid, desc, path, node, portinfo, sminfo, swinfo, link, vlarb, pkey, service, inform, linfdb, mcfdb, trace </p>
 </dd></dl>
 </dl>
 <dt>-d <i>name</i></dt>
-<dd>
-</dd><dl>
 <dl>
-<dt>
-</dt><dd>
+<dl>
+<dd>
 <p> -o output permitted systemguid, nodeguid, portguid, lid, desc, node </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output not permitted trace </p>
 </dd></dl>
 </dl>
 <dt>-P <i>port_guid_pair</i></dt>
-<dd>
-</dd><dl>
 <dl>
-<dt>
-</dt><dd>
+<dl>
+<dd>
 <p> -o output permitted path, trace </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output not permitted systemguid, nodeguid, portguid, lid, desc, node, portinfo, sminfo, swinfo, link, vlarb, pkey, service, mcmember, inform, linfdb, mcfdb </p>
 </dd></dl>
 </dl>
 <dt>-S <i>serviceId</i></dt>
-<dd>
-</dd><dl>
 <dl>
-<dt>
-</dt><dd>
+<dl>
+<dd>
 <p> -o output permitted path, vfinfo, vfinfocsv, vfinfocsv2 </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output not permitted systemimageguid, nodeguid, portguid, lid, desc, node, portinfo, sminfo, swinfo, link, vlarb, pkey, service, mcmember, inform, linfdb, mcfdb </p>
 </dd></dl>
 </dl>
 <dt>-L <i>SL</i></dt>
-<dd>
-</dd><dl>
 <dl>
-<dt>
-</dt><dd>
+<dl>
+<dd>
 <p> -o output permitted path, vfinfo, vfinfocsv, vfinfocsv2 </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output not permitted systemimageguid, nodeguid, portguid, lid, desc, node, portinfo, sminfo, swinfo, link, vlarb, pkey, service, mcmember, inform, linfdb, mcfdb </p>
 </dd></dl>
 </dl>
 <dt>-G <i>gid_pair</i></dt>
-<dd>
-</dd><dl>
 <dl>
-<dt>
-</dt><dd>
+<dl>
+<dd>
 <p> -o output permitted path, trace </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output not permitted systemguid, nodeguid, portguid, lid, desc, node, portinfo, sminfo, swinfo, link, vlarb, pkey, service, mcmember, inform, linfdb, mcfdb </p>
 </dd></dl>
 </dl>
 <dt>-a <i>port_guid_list</i></dt>
-<dd>
-</dd><dl>
 <dl>
-<dt>
-</dt><dd>
+<dl>
+<dd>
 <p> -o output permitted path </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output not permitted systemguid, nodeguid, portguid, lid, desc, node, portinfo, sminfo, swinfo, link, vlarb, pkey, service, mcmember, inform, linfdb, mcfdb, trace </p>
 </dd></dl>
 </dl>
 <dt>-A <i>gid_list</i></dt>
-<dd>
-</dd><dl>
 <dl>
-<dt>
-</dt><dd>
+<dl>
+<dd>
 <p> -o output permitted path </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> -o output not permitted systemguid, nodeguid, portguid, lid, desc, node, portinfo, sminfo, swinfo, link, vlarb, pkey, service, mcmember, inform, linfdb, mcfdb, trace </p>
 </dd></dl>
 </dl>

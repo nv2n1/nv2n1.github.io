@@ -18,16 +18,16 @@ description: "kdeinit5 – Launcher for applications built with kdeinit support,
 <h2>Disadvantages</h2>
 <p>The process name of applications started via kdeinit5 is &quot;kdeinit5&quot;. This problem can be corrected to a degree by changing the application name as shown by <code>ps</code>. However, applications like <code>killall</code> will only see kdeinit5 as the process name. To workaround this, use <code>kdekillall</code> (from kdesdk/scripts) for applications started via kdeinit5.</p>
 <h2>Options</h2>
-<p><code>&#8211;help</code></p>
+<p><code>--help</code></p>
 <dl>
 <dd>Show help about options</dd></dl>
-<p> <code>&#8211;no-fork</code></p>
+<p> <code>--no-fork</code></p>
 <dl>
 <dd>Do not fork, i.e. do not exit until all the executed programs ends</dd></dl>
-<p> <code>&#8211;no-kded</code></p>
+<p> <code>--no-kded</code></p>
 <dl>
 <dd>Do not start kded</dd></dl>
-<p> <code>&#8211;suicide</code></p>
+<p> <code>--suicide</code></p>
 <dl>
 <dd>Terminate when no KDE applications are left running</dd></dl>
 <p> <code>+programs</code></p>

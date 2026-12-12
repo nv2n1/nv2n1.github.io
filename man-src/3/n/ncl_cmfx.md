@@ -4,6 +4,7 @@ name: "ncl_cmfx"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cmfx/"
+description: "CMFX - Converts from metacode coordinates to fractional coordinates."
 ---
 
 CMFX - Converts from metacode coordinates to fractional coordinates.

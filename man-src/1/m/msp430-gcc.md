@@ -11,12 +11,12 @@ description: "gcc – GNU project C and C++ compiler"
 <p> gcc - GNU project C and C++ compiler </p>
 <h2>SYNOPSIS</h2>
 <p> gcc [<code>-c</code>|<code>-S</code>|<code>-E</code>] [<code>-std=</code><i>standard</i>] <br/>
-&nbsp;<wbr>[<code>-g</code>]&nbsp;<wbr>[<code>-pg</code>]&nbsp;<wbr>[<code>-O</code><i>level</i>] <br/>
-&nbsp;<wbr>[<code>-W</code><i>warn</i>...]&nbsp;<wbr>[<code>-pedantic</code>] <br/>
-&nbsp;<wbr>[<code>-I</code><i>dir</i>...]&nbsp;<wbr>[<code>-L</code><i>dir</i>...] <br/>
-&nbsp;<wbr>[<code>-D</code><i>macro</i>[=<i>defn</i>]...]&nbsp;<wbr>[<code>-U</code><i>macro</i>] <br/>
-&nbsp;<wbr>[<code>-f</code><i>option</i>...]&nbsp;<wbr>[<code>-m</code><i>machine-option</i>...] <br/>
-&nbsp;<wbr>[<code>-o</code>&nbsp;<wbr><i>outfile</i>]&nbsp;<wbr><i>infile</i>... </p>
+&nbsp;[<code>-g</code>]&nbsp;[<code>-pg</code>]&nbsp;[<code>-O</code><i>level</i>] <br/>
+&nbsp;[<code>-W</code><i>warn</i>...]&nbsp;[<code>-pedantic</code>] <br/>
+&nbsp;[<code>-I</code><i>dir</i>...]&nbsp;[<code>-L</code><i>dir</i>...] <br/>
+&nbsp;[<code>-D</code><i>macro</i>[=<i>defn</i>]...]&nbsp;[<code>-U</code><i>macro</i>] <br/>
+&nbsp;[<code>-f</code><i>option</i>...]&nbsp;[<code>-m</code><i>machine-option</i>...] <br/>
+&nbsp;[<code>-o</code>&nbsp;<i>outfile</i>]&nbsp;<i>infile</i>... </p>
 <p> Only the most useful options are listed here; see below for the remainder. <code>g++</code> accepts mostly the same options as <code>gcc</code>.  </p>
 <h2>DESCRIPTION</h2>
 <p> When you invoke GCC, it normally does preprocessing, compilation, assembly and linking. The ``overall options&#8217;&#8216; allow you to stop this process at an intermediate stage. For example, the <code>-c</code> option says not to run the linker. Then the output consists of object files output by the assembler. </p>
@@ -680,7 +680,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dl>
 <dt><code>-fno-default-inline</code></dt>
 <dd> <p> Do not assume <code>inline</code> for functions defined inside a class scope. <br/>
-&nbsp;<wbr>&nbsp;<wbr>Note that these functions will have linkage like inline functions; they just won&#8217;t be inlined by default. <br/>
+&nbsp;&nbsp;Note that these functions will have linkage like inline functions; they just won&#8217;t be inlined by default. <br/>
  </p>
  </dd>
 <dt><code>-Wabi</code> (C++ only)</dt>
@@ -711,7 +711,7 @@ description: "gcc – GNU project C and C++ compiler"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> <br/>
  </p>
 <dt><code>-Wctor-dtor-privacy</code> (C++ only)</dt>
@@ -767,7 +767,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dd> <p> and about violations of the following style guidelines from Scott Meyers&#8217; <i>More Effective C++</i> book: </p>
  </dd>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> <br/>
  </p>
 <dl>
@@ -1175,7 +1175,7 @@ description: "gcc – GNU project C and C++ compiler"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> <br/>
  </p>
 <dt><code>-Wfloat-equal</code></dt>
@@ -1248,7 +1248,7 @@ description: "gcc – GNU project C and C++ compiler"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> <br/>
  </p>
 <dt><code>-Wundef</code></dt>
@@ -1495,7 +1495,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dd> <p> Use <code>-ftest-coverage</code> with <code>-fprofile-arcs</code>; the latter option adds instrumentation to the program, which then writes execution counts to another data file: </p>
  </dd>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> <br/>
  </p>
 <dl>
@@ -1673,7 +1673,7 @@ description: "gcc – GNU project C and C++ compiler"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> <br/>
  </p>
 <dt><code>-fdump-unnumbered</code></dt>
@@ -1724,7 +1724,7 @@ description: "gcc – GNU project C and C++ compiler"
 <dd> <p> The following tree dumps are possible: </p>
  </dd>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> <br/>
  </p>
 <dl>
@@ -1741,7 +1741,7 @@ description: "gcc – GNU project C and C++ compiler"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> <br/>
  </p>
 <dt><code>-fsched-verbose=</code><i>n</i></dt>
@@ -2213,7 +2213,7 @@ description: "gcc – GNU project C and C++ compiler"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h2>Options Controlling the Preprocessor</h2>
 <p> These options control the C preprocessor, which is run on each C source file before actual compilation. </p>
@@ -2331,14 +2331,14 @@ description: "gcc – GNU project C and C++ compiler"
 <dt><code>-MT</code><i>target</i></dt>
 <dd> <p> Change the target of the rule emitted by dependency generation. By default CPP takes the name of the main input file, including any path, deletes any file suffix such as <code>.c</code>, and appends the platform&#8217;s usual object suffix. The result is the target. </p>
 <p> An <code>-MT</code> option will set the target to be exactly the string you specify. If you want multiple targets, you can specify them as a single argument to <code>-MT</code>, or use multiple <code>-MT</code> options. </p>
-<p> For example, <code>-MT&nbsp;<wbr>&#8216;$(objpfx)foo.o&#8217;</code> might give </p>
+<p> For example, <code>-MT&nbsp;&#8216;$(objpfx)foo.o&#8217;</code> might give </p>
 <pre><code>        $(objpfx)foo.o: foo.c
 </code></pre>
 <p> <br/>
  </p>
  </dd>
 <dt><code>-MQ</code><i>target</i></dt>
-<dd> <p> Same as <code>-MT</code>, but it quotes any characters which are special to Make. <code>-MQ&nbsp;<wbr>&#8216;$(objpfx)foo.o&#8217;</code> gives </p>
+<dd> <p> Same as <code>-MT</code>, but it quotes any characters which are special to Make. <code>-MQ&nbsp;&#8216;$(objpfx)foo.o&#8217;</code> gives </p>
 <pre><code>        $$(objpfx)foo.o: foo.c
 </code></pre>
 <p> The default target is automatically quoted, as if it were given with <code>-MQ</code>. <br/>
@@ -2466,12 +2466,12 @@ description: "gcc – GNU project C and C++ compiler"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> <br/>
  </p>
 <dt><code>-I-</code></dt>
-<dd> <p> Split the include path. Any directories specified with <code>-I</code> options before <code>-I-</code> are searched only for headers requested with <code>&quot;#include&nbsp;<wbr>&quot;</code>file <code>&quot;&quot;</code>; they are not searched for <code>&quot;#include&nbsp;<wbr>&lt;</code>file <code>&gt;&quot;</code>. If additional directories are specified with <code>-I</code> options after the <code>-I-</code>, those directories are searched for all <code>#include</code> directives. </p>
-<p> In addition, <code>-I-</code> inhibits the use of the directory of the current file directory as the first search directory for <code>&quot;#include&nbsp;<wbr>&quot;</code>file <code>&quot;&quot;</code>. <br/>
+<dd> <p> Split the include path. Any directories specified with <code>-I</code> options before <code>-I-</code> are searched only for headers requested with <code>&quot;#include&nbsp;&quot;</code>file <code>&quot;&quot;</code>; they are not searched for <code>&quot;#include&nbsp;&lt;</code>file <code>&gt;&quot;</code>. If additional directories are specified with <code>-I</code> options after the <code>-I-</code>, those directories are searched for all <code>#include</code> directives. </p>
+<p> In addition, <code>-I-</code> inhibits the use of the directory of the current file directory as the first search directory for <code>&quot;#include&nbsp;&quot;</code>file <code>&quot;&quot;</code>. <br/>
  </p>
  </dd>
 <dt><code>-nostdinc</code></dt>
@@ -2566,7 +2566,7 @@ description: "gcc – GNU project C and C++ compiler"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> <br/>
  </p>
 <dt><code>-P</code></dt>
@@ -3780,7 +3780,7 @@ description: "gcc – GNU project C and C++ compiler"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> <br/>
  </p>
 <dt><code>-mtune=</code><i>cpu_type</i></dt>
@@ -4415,7 +4415,7 @@ description: "gcc – GNU project C and C++ compiler"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> <br/>
  </p>
 <dt><code>-masm=</code><i>dialect</i></dt>
@@ -4790,7 +4790,7 @@ description: "gcc – GNU project C and C++ compiler"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> <br/>
  </p>
 <dt><code>-mfp-rounding-mode=</code><i>rounding-mode</i></dt>
@@ -4818,7 +4818,7 @@ description: "gcc – GNU project C and C++ compiler"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> <br/>
  </p>
 <dt><code>-mtrap-precision=</code><i>trap-precision</i></dt>
@@ -4988,7 +4988,7 @@ description: "gcc – GNU project C and C++ compiler"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p> <br/>
  </p>
 <dt><code>-mtune=</code><i>cpu_type</i></dt>
@@ -5025,7 +5025,7 @@ description: "gcc – GNU project C and C++ compiler"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <p> <i></i><i>DEC</i><i> Alpha/VMS Options</i>  </p>
 <p> These <code>-m</code> options are defined for the DEC Alpha/VMS implementations: <br/>
@@ -5796,7 +5796,7 @@ description: "gcc – GNU project C and C++ compiler"
  </p>
  </dd>
 <dt><code>-mcpu=</code><i>architecture-type</i></dt>
-<dd> <p> Generate code for the specified architecture. The choices for <i>architecture-type</i> are <code>v3</code>, <code>v8</code> and <code>v10</code> for respectively ETRAX&nbsp;<wbr>4, ETRAX&nbsp;<wbr>100, and ETRAX&nbsp;<wbr>100&nbsp;<wbr>LX. Default is <code>v0</code> except for cris-axis-linux-gnu, where the default is <code>v10</code>. <br/>
+<dd> <p> Generate code for the specified architecture. The choices for <i>architecture-type</i> are <code>v3</code>, <code>v8</code> and <code>v10</code> for respectively ETRAX&nbsp;4, ETRAX&nbsp;100, and ETRAX&nbsp;100&nbsp;LX. Default is <code>v0</code> except for cris-axis-linux-gnu, where the default is <code>v10</code>. <br/>
  </p>
  </dd>
 <dt><code>-mtune=</code><i>architecture-type</i></dt>

@@ -22,4 +22,4 @@ const char * umad_sa_mad_status_str(be16_t status)</code></pre>
 <h2>Author</h2>
 <dl>
 <dt>Ira Weiny &lt;weiny2 [at] llnl.gov&gt;</dt>
-<dd></dd></dl>
+</dl>

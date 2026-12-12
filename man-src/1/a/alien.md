@@ -37,53 +37,53 @@ alien[--to - deb][--to - rpm][--to - tgz][--to - slp][options] file[...]
 <dl>
 <dt>file [&#8230;]</dt>
 <dd> The list of package files to convert.</dd>
-<dt><code>-d</code>, <code>&#8211;to-deb</code></dt>
+<dt><code>-d</code>, <code>--to-deb</code></dt>
 <dd> Make debian packages. This is the default.</dd>
-<dt><code>-r</code>, <code>&#8211;to-rpm</code></dt>
+<dt><code>-r</code>, <code>--to-rpm</code></dt>
 <dd> Make rpm packages.</dd>
-<dt><code>-t</code>, <code>&#8211;to-tgz</code></dt>
+<dt><code>-t</code>, <code>--to-tgz</code></dt>
 <dd> Make tgz packages.</dd>
-<dt><code>&#8211;to-slp</code></dt>
+<dt><code>--to-slp</code></dt>
 <dd> Make slp packages.</dd>
-<dt><code>-p</code>, <code>&#8211;to-pkg</code></dt>
+<dt><code>-p</code>, <code>--to-pkg</code></dt>
 <dd> Make Solaris pkg packages.</dd>
-<dt><code>-i</code>, <code>&#8211;install</code></dt>
+<dt><code>-i</code>, <code>--install</code></dt>
 <dd> Automatically install each generated package, and remove the package file after it has been installed.</dd>
-<dt><code>-g</code>, <code>&#8211;generate</code></dt>
+<dt><code>-g</code>, <code>--generate</code></dt>
 <dd> Generate a temporary directory suitable for building a package from, but do not actually create the package. This is useful if you want to move files around in the package before building it. The package can be built from this temporary directory by running &#8220;debian/rules binary&#8221;, if you were creating a Debian package, or by running &#8220;rpmbuild -bb &lt;packagename&gt;.spec&#8221; if you were creating a Red Hat package.</dd>
-<dt><code>-s</code>, <code>&#8211;single</code></dt>
+<dt><code>-s</code>, <code>--single</code></dt>
 <dd> Like <code>-g</code>, but do not generate the packagename.orig directory. This is only useful when you are very low on disk space and are generating a debian package.</dd>
-<dt><code>-c</code>, <code>&#8211;scripts</code></dt>
+<dt><code>-c</code>, <code>--scripts</code></dt>
 <dd> Try to convert the scripts that are meant to be run when the package is installed and removed. Use this with caution, because these scripts might be designed to work on a system unlike your own, and could cause problems. It is recommended that you examine the scripts by hand and check to see what they do before using this option. </dd>
 <p> This is enabled by default when converting from lsb packages.</p>
-<dt><code>&#8211;patch=</code><i>patch</i></dt>
+<dt><code>--patch=</code><i>patch</i></dt>
 <dd> Specify the patch to be used instead of automatically looking the patch up in <code>/var/lib/alien</code>. This has no effect unless a debian package is being built.</dd>
-<dt><code>&#8211;anypatch</code></dt>
+<dt><code>--anypatch</code></dt>
 <dd> Be less strict about which patch file is used, perhaps attempting to use a patch file for an older version of the package. This is not guaranteed to always work; older patches may not necessarily work with newer packages.</dd>
-<dt><code>&#8211;nopatch</code></dt>
+<dt><code>--nopatch</code></dt>
 <dd> Do not use any patch files.</dd>
-<dt><code>&#8211;description=</code><i>desc</i></dt>
+<dt><code>--description=</code><i>desc</i></dt>
 <dd> Specifiy a description for the package. This only has an effect when converting from the tgz package format, which lacks descriptions.</dd>
-<dt><code>&#8211;version=</code><i>version</i></dt>
+<dt><code>--version=</code><i>version</i></dt>
 <dd> Specifiy a version for the package. This only has an effect when converting from the tgz package format, which may lack version information. </dd>
 <p> Note that without an argument, this displays the version of <code>alien</code> instead.</p>
-<dt><code>-T</code>, <code>&#8211;test</code></dt>
+<dt><code>-T</code>, <code>--test</code></dt>
 <dd> Test the generated packages. Currently this is only supported for debian packages, which, if lintian is installed, will be tested with lintian and lintian&#8217;s output displayed.</dd>
-<dt><code>-k</code>, <code>&#8211;keep-version</code></dt>
+<dt><code>-k</code>, <code>--keep-version</code></dt>
 <dd> By default, <code>alien</code> adds one to the minor version number of each package it converts. If this option is given, <code>alien</code> will not do this.</dd>
-<dt><code>&#8211;bump=</code><i>number</i></dt>
+<dt><code>--bump=</code><i>number</i></dt>
 <dd> Instead of incrementing the version number of the converted package by 1, increment it by the given number.</dd>
-<dt><code>&#8211;fixperms</code></dt>
+<dt><code>--fixperms</code></dt>
 <dd> Sanitize all file owners and permissions when building a deb. This may be useful if the original package is a mess. On the other hand, it may break some things to mess with their permissions and owners to the degree this does, so it defaults to off. This can only be used when converting to debian packages.</dd>
-<dt><code>&#8211;target=</code><i>architecture</i></dt>
+<dt><code>--target=</code><i>architecture</i></dt>
 <dd> Force the architecture of the generated package to the given string.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Be verbose: Display each command <code>alien</code> runs in the process of converting a package.</dd>
-<dt><code>&#8211;veryverbose</code></dt>
+<dt><code>--veryverbose</code></dt>
 <dd> Be verbose as with &#8211;verbose, but also display the output of each command run. Some commands may generate a lot of output.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display a short usage summary.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Display the version of <code>alien</code>.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Here are some examples of the use of <code>alien</code>:</p>

@@ -13,7 +13,7 @@ description: "memtest-setup – Install Memtest86+ into your GRUB boot loader me
 <dt> <code>memtest-setup</code> [<i>OPTIONS</i>]</dt></dl>
 <h2>Description</h2>
 <p><code>memtest-setup</code></p>
-<dd>installs Memtest86+ into your GRUB boot loader menu. It supports both GRUB 2 and GRUB Legacy (i.e. GRUB 0.9x). In case of GRUB 2 it installs GRUB 2 template into <i>/etc/grub.d</i> and GRUB 2 config needs to be regenerated manually by running <code>grub2-mkconfig -o&nbsp;<wbr></code><i>/boot/grub2/grub.cfg</i> under root. This is not done automatically because it could overwrite any custom changes in <i>/boot/grub2/grub.cfg</i>.</dd>
+<dd>installs Memtest86+ into your GRUB boot loader menu. It supports both GRUB 2 and GRUB Legacy (i.e. GRUB 0.9x). In case of GRUB 2 it installs GRUB 2 template into <i>/etc/grub.d</i> and GRUB 2 config needs to be regenerated manually by running <code>grub2-mkconfig -o&nbsp;</code><i>/boot/grub2/grub.cfg</i> under root. This is not done automatically because it could overwrite any custom changes in <i>/boot/grub2/grub.cfg</i>.</dd>
 <h2>Options</h2>
 <h3>
 <dt><code>-h</code>,&#8211;help</dt>

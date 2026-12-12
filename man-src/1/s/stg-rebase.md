@@ -17,8 +17,7 @@ stg rebase[options][--]&lt;new - base - id&gt;
 <p> Pop all patches from current stack, move the stack base to the given &lt;new-base-id&gt; and push the patches back. </p>
 <p> If you experience merge conflicts, resolve the problem and continue the rebase by executing the following sequence: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git add --update
 $ stg refresh
@@ -27,8 +26,7 @@ $ stg goto top-patch
 </dd></dl>
 <p> Or if you want to skip that patch: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ stg undo --hard
 $ stg push next-patch..top-patch
@@ -37,11 +35,9 @@ $ stg push next-patch..top-patch
 <h2>OPTIONS</h2>
 <p> -n, &#8211;nopush</p>
 <dl>
-<dt>
-</dt><dd> Do not push the patches back after rebasing.</dd></dl>
+<dd> Do not push the patches back after rebasing.</dd></dl>
 <p> -m, &#8211;merged</p>
 <dl>
-<dt>
-</dt><dd> Check for patches merged upstream.</dd></dl>
+<dd> Check for patches merged upstream.</dd></dl>
 <h2>STGIT</h2>
 <p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>

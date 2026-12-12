@@ -14,11 +14,10 @@ description: "htpurge – remove unused odocuments from the database (general ma
 <h2>DESCRIPTION</h2>
 <p> Htpurge functions to remove specified URLs from the databases as well as bad URLs, unretrieved URLs, obsolete documents, etc. It is recommended that htpurge be run after htdig to clean out any documents of this sort.</p>
 <dl>
-<dt></dt></dl>
+</dl>
 <h2>OPTIONS</h2>
-<dd>
-</dd><dl>
-<dt><code>&#8211;</code></dt>
+<dl>
+<dt><code>--</code></dt>
 <dd> Take <i>URL</i> list from standard input (rather than specified with <i>-u</i>). Format of input file is one URL per line. <code>-a</code> Use alternate work files. Tells htpurge to append <i>.work</i> to database files, causing a second copy of the database to be built. This allows the original files to be used by htsearch during the run.</dd>
 <dt><code>-c </code><i>configfile</i></dt>
 <dd> Use the specified <i>configfile</i> instead of the default.</dd>

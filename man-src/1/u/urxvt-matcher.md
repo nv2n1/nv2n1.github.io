@@ -5,6 +5,7 @@ name: "urxvt-matcher"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt-matcher/"
+description: "matcher - match strings in terminal output and change their rendition"
 ---
 
 matcher - match strings in terminal output and change their rendition 

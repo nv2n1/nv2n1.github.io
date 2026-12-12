@@ -5,6 +5,7 @@ name: "dvidvi"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dvidvi/"
+description: "dvidvi - selects and/or re-arranges pages in a TeX dvi file"
 ---
 
 dvidvi - selects and/or re-arranges pages in a TeX dvi file 

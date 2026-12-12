@@ -34,14 +34,12 @@ Instrument   velocity range 2
 <p> In addition to the extra sets of samples for various velocity (loudness) ranges and for left and right channels, sf2 instruments have parameters for controlling an extra low frequency modulator and a bandpass filter. These parameters are also carried over into the extended GUS patches produced by unsf. My reference version of timidity does not interpret and use all this extra information, by any means, but it does understand velocity ranges, stereo instruments, and a couple of the extra sf2 parameters: volume-envelope-delay and exclusive-class. The first delays the beginning of note volume envelopes by a variable amount, and the second causes notes of certain instruments to be terminated when a new note of that instrument or an instrument in the same class is begun. </p>
 <p> My reference version of timidity is the one contained the the SDL_mixer library of the gaming program library SDL (Simple Direct Layer), <a rel="nofollow" href="http://www.libsdl.org.">http://www.libsdl.org.</a> As of now (Sept 2004) only the CVS version of SDL_mixer has my version of timidity. My patches for the latest released version are in the archive:</p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr><a href="ftp://ling.lll.hawaii.edu/pub/greg/Surround-SDL.tgz">ftp://ling.lll.hawaii.edu/pub/greg/Surround-SDL.tgz</a></dd></dl>
+<dd>
+&nbsp;&nbsp;<a href="ftp://ling.lll.hawaii.edu/pub/greg/Surround-SDL.tgz">ftp://ling.lll.hawaii.edu/pub/greg/Surround-SDL.tgz</a></dd></dl>
 <p> I have also made a free standing demo version of timidity, which is in:</p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr><a href="ftp://ling.lll.hawaii.edu/pub/greg/gt-0.3.tar.gz">ftp://ling.lll.hawaii.edu/pub/greg/gt-0.3.tar.gz</a></dd></dl>
+<dd>
+&nbsp;&nbsp;<a href="ftp://ling.lll.hawaii.edu/pub/greg/gt-0.3.tar.gz">ftp://ling.lll.hawaii.edu/pub/greg/gt-0.3.tar.gz</a></dd></dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-s</code></dt>

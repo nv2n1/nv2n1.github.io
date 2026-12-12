@@ -4,6 +4,7 @@ name: "disk_map_sector_rcu"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-disk_map_sector_rcu/"
+description: "disk_map_sector_rcu - map sector to partition"
 ---
 
 disk_map_sector_rcu - map sector to partition
@@ -15,7 +16,7 @@ disk_map_sector_rcu - map sector to partition
 <h2>Arguments</h2>
 
 <i>disk</i>
-<dl><dd></dd><dd>gendisk of interest</dd></dl>
+<dl><dd>gendisk of interest</dd></dl>
  
 
  <i>sector</i>

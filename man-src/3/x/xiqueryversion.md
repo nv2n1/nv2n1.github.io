@@ -4,6 +4,7 @@ name: "xiqueryversion"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xiqueryversion/"
+description: "XIQueryVersion - announce and query the support XI2 version."
 ---
 
 XIQueryVersion - announce and query the support XI2 version. 

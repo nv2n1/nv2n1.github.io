@@ -4,6 +4,7 @@ name: "shorewall6-proxyndp"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-shorewall6-proxyndp/"
+description: "proxyndp - Shorewall6 Proxy NDP file"
 ---
 
 proxyndp - Shorewall6 Proxy NDP file

@@ -29,7 +29,7 @@ description: "slaisnan.f –"
  Interprocedural or whole-program optimization may delete this
  test. The ISNAN functions will be replaced by the correct
  Fortran 03 intrinsic once the intrinsic is widely available.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>SIN1</i> </dd>
@@ -37,7 +37,7 @@ description: "slaisnan.f –"
 <p><i>SIN2</i> </p>
 <pre> SIN2 is REAL
  Two numbers to compare for inequality.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

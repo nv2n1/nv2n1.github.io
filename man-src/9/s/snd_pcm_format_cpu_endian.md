@@ -4,6 +4,7 @@ name: "snd_pcm_format_cpu_endian"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_format_cpu_endian/"
+description: "snd_pcm_format_cpu_endian - Check the PCM format is CPU-endian"
 ---
 
 snd_pcm_format_cpu_endian - Check the PCM format is CPU-endian
@@ -15,7 +16,7 @@ snd_pcm_format_cpu_endian - Check the PCM format is CPU-endian
 <h2>Arguments</h2>
 
 <i>format</i>
-<dl><dd></dd><dd>the format to check</dd></dl>
+<dl><dd>the format to check</dd></dl>
 
 <h2>Return</h2>
 

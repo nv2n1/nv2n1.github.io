@@ -10,22 +10,22 @@ description: "mtx-server – Simple Webserver For Helpers"
 
 <p>&nbsp;mtx-server &#8211; Simple Webserver For Helpers </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script server [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script server [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>Simple Webserver For Helpers</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;start</code></dt>
+<dt><code>--start</code></dt>
 <dd> start server</dd>
-<dt><code>&#8211;port</code></dt>
+<dt><code>--port</code></dt>
 <dd> port to listen to</dd>
-<dt><code>&#8211;root</code></dt>
+<dt><code>--root</code></dt>
 <dd> server root</dd>
-<dt><code>&#8211;scripts</code></dt>
+<dt><code>--scripts</code></dt>
 <dd> scripts sub path</dd>
-<dt><code>&#8211;index</code></dt>
+<dt><code>--index</code></dt>
 <dd> index file</dd>
-<dt><code>&#8211;auto</code></dt>
+<dt><code>--auto</code></dt>
 <dd> start on own path</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

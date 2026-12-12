@@ -20,16 +20,13 @@ description: "gnome-keyring – The gnome-keyring commandline tool"
 <p> The following commands can be used: </p>
 <p> <code>import </code><code>FILE</code></p>
 <dl>
-<dt>
-</dt><dd> Import keys or certificates from a PKCS file.</dd></dl>
+<dd> Import keys or certificates from a PKCS file.</dd></dl>
 <p> <code>certificate-exception</code></p>
 <dl>
-<dt>
-</dt><dd> Not implemented.</dd></dl>
+<dd> Not implemented.</dd></dl>
 <p> <code>version</code></p>
 <dl>
-<dt>
-</dt><dd> Print the version number and exit.</dd></dl>
+<dd> Print the version number and exit.</dd></dl>
 <h2>BUGS</h2>
 <p> Please send bug reports to either the distribution bug tracker or the upstream bug tracker at m[blue]<code><a rel="nofollow" href="https://bugzilla.gnome.org/enter_bug.cgi?product=gnome-keyring">https://bugzilla.gnome.org/enter_bug.cgi?product=gnome-keyring</a></code>m[]</p>
 <h2>SEE ALSO</h2>

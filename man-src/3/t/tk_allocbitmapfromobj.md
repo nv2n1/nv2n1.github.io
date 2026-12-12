@@ -47,8 +47,7 @@ const char *
 <dt><i>name</i></dt>
 <dd><i>Name</i> must be the name of a bitmap defined previously with a call to <code>Tk_DefineBitmap</code>. The following names are pre-defined by Tk:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>error</code></dt>
 <dd>The international &#8220;don&#8217;t&#8221; symbol: a circle with a diagonal line across it.</dd>
 <dt><code>gray75</code></dt>

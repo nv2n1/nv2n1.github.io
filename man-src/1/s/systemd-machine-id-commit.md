@@ -19,18 +19,15 @@ description: "systemd-machine-id-commit – Commit transient machine ID to /etc/
 <p> Note that the traditional way to initialize the machine ID in /etc/machine-id is to use <code>systemd-machine-id-setup</code> by system installer tools. You can also use <code><a href="/docs/linux/man/1-systemd-firstboot/">systemd-firstboot</a></code>(1) to initialize the machine ID on mounted (but not booted) system images.</p>
 <h2>OPTIONS</h2>
 <p> The following options are understood: </p>
-<p> <code>&#8211;root=</code><i>root</i></p>
+<p> <code>--root=</code><i>root</i></p>
 <dl>
-<dt>
-</dt><dd> Takes a directory path as an argument. All paths will be prefixed with the given alternate <i>root</i> path, including config search paths.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd> Takes a directory path as an argument. All paths will be prefixed with the given alternate <i>root</i> path, including config search paths.</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Print a short help text and exit.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> Print a short help text and exit.</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print a short version string and exit.</dd></dl>
+<dd> Print a short version string and exit.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> On success, 0 is returned, a non-zero failure code otherwise.</p>
 <h2>SEE ALSO</h2>

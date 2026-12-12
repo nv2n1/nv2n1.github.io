@@ -28,7 +28,7 @@ $ ruby -e &quot;$(curl -fsS <a rel="nofollow" href="http://gist.github.com/raw/3
 <pre>
 $ brew install python --framework
 </pre>
-<p> The <code>&#8211;framework</code> option tells Homebrew to compile a Framework-style Python build, rather than a UNIX-style build. The outdated version of Python that Snow Leopard comes packaged with is built as a Framework, so this helps avoid some future module installation bugs. </p>
+<p> The <code>--framework</code> option tells Homebrew to compile a Framework-style Python build, rather than a UNIX-style build. The outdated version of Python that Snow Leopard comes packaged with is built as a Framework, so this helps avoid some future module installation bugs. </p>
 <p> <i>Don&#8217;t forget to update your environment PATH.</i></p>
 <h3>Distribute &amp; Pip</h3>
 <p> <i>Distribute</i> is a fantastic drop-in replacement for <i>easy_install</i> and <i>setuptools</i>. It allows you to install and manage python packages from pypi.python.org, amongst a few other sources. It also plays well with <i>virtualenv</i> and user-enviornments. </p>

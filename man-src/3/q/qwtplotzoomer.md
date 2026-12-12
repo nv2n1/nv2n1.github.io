@@ -58,24 +58,24 @@ description: "QwtPlotZoomer –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd><code>QwtEventPattern::MouseSelect1</code> </dd>
-<p>&nbsp;<wbr>The first point of the zoom rectangle is selected by a mouse press, the second point from the position, where the mouse is released.</p>
+<p>&nbsp;The first point of the zoom rectangle is selected by a mouse press, the second point from the position, where the mouse is released.</p>
 <dt>&bull;</dt>
 <dd><code>QwtEventPattern::KeySelect1</code> </dd>
-<p>&nbsp;<wbr>The first key press selects the first, the second key press selects the second point.</p>
+<p>&nbsp;The first key press selects the first, the second key press selects the second point.</p>
 <dt>&bull;</dt>
 <dd><code>QwtEventPattern::KeyAbort</code> </dd>
-<p>&nbsp;<wbr>Discard the selection in the state, where the first point is selected.</dl>
+<p>&nbsp;Discard the selection in the state, where the first point is selected.</dl>
 <p> To traverse the zoom stack the following bindings are used: </p>
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd><code>QwtEventPattern::MouseSelect3</code>, <code>QwtEventPattern::KeyUndo</code> </dd>
-<p>&nbsp;<wbr>Zoom out one position on the zoom stack</p>
+<p>&nbsp;Zoom out one position on the zoom stack</p>
 <dt>&bull;</dt>
 <dd><code>QwtEventPattern::MouseSelect6</code>, <code>QwtEventPattern::KeyRedo</code> </dd>
-<p>&nbsp;<wbr>Zoom in one position on the zoom stack</p>
+<p>&nbsp;Zoom in one position on the zoom stack</p>
 <dt>&bull;</dt>
 <dd><code>QwtEventPattern::MouseSelect2</code>, <code>QwtEventPattern::KeyHome</code> </dd>
-<p>&nbsp;<wbr>Zoom to the zoom base</dl>
+<p>&nbsp;Zoom to the zoom base</dl>
 <p> The <code>setKeyPattern()</code> and <code>setMousePattern()</code> functions can be used to configure the zoomer actions. The following example shows, how to configure the &#8216;I&#8217; and &#8216;O&#8217; keys for zooming in and out one position on the zoom stack. The &#8216;Home&#8217; key is used to &#8216;unzoom&#8217; the plot. </p>
 <pre>zoomer = new QwtPlotZoomer( plot );
 zoomer-&gt;setKeyPattern( QwtEventPattern::KeyRedo, Qt::Key_I, Qt::ShiftModifier );

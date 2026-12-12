@@ -13,7 +13,7 @@ description: "drmaa_get_attribute_names, drmaa_get_vector_attribute_names, drmaa
 <p> <code>#include drmaa.h</code> </p>
 <pre>
 <code>int drmaa_get_attribute_names(
-<dl><dt></dt><dd>drmaa_attr_names_t **values,
+<dl><dd>drmaa_attr_names_t **values,
 char *error_diagnosis,
 size_t error_diag_len
 </dd></dl>
@@ -22,7 +22,7 @@ size_t error_diag_len
 <p> </code></p>
 <pre>
 <code>int drmaa_get_vector_attribute_names(
-<dl><dt></dt><dd>drmaa_attr_names_t **values,
+<dl><dd>drmaa_attr_names_t **values,
 char *error_diagnosis,
 size_t error_diag_len
 </dd></dl>
@@ -31,7 +31,7 @@ size_t error_diag_len
 <p> </code></p>
 <pre>
 <code>int drmaa_get_next_attr_name(
-<dl><dt></dt><dd>drmaa_attr_names_t* values,
+<dl><dd>drmaa_attr_names_t* values,
 char *value,
 int value_len
 </dd></dl>
@@ -40,7 +40,7 @@ int value_len
 <p> </code></p>
 <pre>
 <code>int drmaa_get_next_attr_value(
-<dl><dt></dt><dd>drmaa_attr_values_t* values,
+<dl><dd>drmaa_attr_values_t* values,
 char *value,
 int value_len
 </dd></dl>
@@ -49,7 +49,7 @@ int value_len
 <p> </code></p>
 <pre>
 <code>int drmaa_get_num_attr_names(
-<dl><dt></dt><dd>drmaa_attr_names_t* values,
+<dl><dd>drmaa_attr_names_t* values,
 int *size
 </dd></dl>
 </code></pre>
@@ -57,7 +57,7 @@ int *size
 <p> </code></p>
 <pre>
 <code>void drmaa_release_attr_names(
-<dl><dt></dt><dd>drmaa_attr_names_t* values
+<dl><dd>drmaa_attr_names_t* values
 </dd></dl>
 </code></pre>
 <p> );<code> </p>
@@ -84,8 +84,7 @@ int *size
 <h3>Attribute Correlations</h3>
 <p> The following DRMAA attributes correspond to the listed options: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <table>
 <tr VALIGN=top>
 <td>DRMAA Attribute </td>
@@ -242,8 +241,7 @@ UTC
 <dd> If set, specifies the default xxQS_NAMExx cell to be used. To address a xxQS_NAMExx cell xxQS_NAMExx uses (in the order of precedence): </dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
+<dd> The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
 <p> The name of the default cell, i.e. <code>default</code>. </p>
 </dl>
 </dl>

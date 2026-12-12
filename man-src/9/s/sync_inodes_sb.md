@@ -4,6 +4,7 @@ name: "sync_inodes_sb"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sync_inodes_sb/"
+description: "sync_inodes_sb - sync sb inode pages"
 ---
 
 sync_inodes_sb - sync sb inode pages
@@ -15,7 +16,7 @@ sync_inodes_sb - sync sb inode pages
 <h2>Arguments</h2>
 
 <i>sb</i>
-<dl><dd></dd><dd>the superblock</dd></dl>
+<dl><dd>the superblock</dd></dl>
 
 <h2>Description</h2>
 

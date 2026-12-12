@@ -4,6 +4,7 @@ name: "xibarrierreleasepointers"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xibarrierreleasepointers/"
+description: "XIBarrierReleasePointer, XIBarrierReleasePointers - allow pointer movement across a pointer barrier"
 ---
 
 XIBarrierReleasePointer, XIBarrierReleasePointers - allow pointer movement across a pointer barrier 

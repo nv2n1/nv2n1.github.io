@@ -33,7 +33,7 @@ description: "apt-mark – show, set and unset various settings for a package"
 <dl>
 <dd>showmanual can be used in the same way as showauto except that it will print a list of manually installed packages instead.</dd></dl>
 <h3>Options</h3>
-<p><code>-f=</code><i>filename</i>, <code>&#8211;file=</code><i>filename</i></p>
+<p><code>-f=</code><i>filename</i>, <code>--file=</code><i>filename</i></p>
 <dl>
 <dd>Read/Write package stats from the filename given with the parameter <i>filename</i> instead of from the default location, which is extended_states in the directory defined by the Configuration Item: Dir::State.</dd></dl>
 <h2>Prevent Changes For A Package</h2>
@@ -49,18 +49,18 @@ description: "apt-mark – show, set and unset various settings for a package"
 <h2>Schedule Packages For Install, Remove And Purge</h2>
 <p>Some front-ends like <code>apt-get dselect-upgrade</code> can be used to apply previously scheduled changes to the install state of packages. Such changes can be scheduled with the <code>install</code>, <code>remove</code> (also known as <code>deinstall</code>) and <code>purge</code> commands. Packages with a specific selection can be displayed with <code>showinstall</code>, <code>showremove</code> and <code>showpurge</code> respectively. More information about these so called dpkg selections can be found in <code><a href="/docs/linux/man/1-dpkg/">dpkg</a></code>(1).</p>
 <h2>Options</h2>
-<p><code>-h</code>, <code>&#8211;help</code></p>
+<p><code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Show a short usage summary.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
 <dd>Show the program version.</dd></dl>
-<p> <code>-c</code>, <code>&#8211;config-file</code></p>
+<p> <code>-c</code>, <code>--config-file</code></p>
 <dl>
 <dd>Configuration File; Specify a configuration file to use. The program will read the default configuration file and then this configuration file. If configuration settings need to be set before the default configuration files are parsed specify a file with the <code>APT_CONFIG</code> environment variable. See <code><a href="/docs/linux/man/5-apt-conf/">apt.conf</a></code>(5) for syntax information.</dd></dl>
-<p> <code>-o</code>, <code>&#8211;option</code></p>
+<p> <code>-o</code>, <code>--option</code></p>
 <dl>
-<dd>Set a Configuration Option; This will set an arbitrary configuration option. The syntax is <code>-o Foo::Bar=bar</code>. <code>-o</code> and <code>&#8211;option</code> can be used multiple times to set different options.</dd></dl>
+<dd>Set a Configuration Option; This will set an arbitrary configuration option. The syntax is <code>-o Foo::Bar=bar</code>. <code>-o</code> and <code>--option</code> can be used multiple times to set different options.</dd></dl>
 <h2>Files</h2>
 <p>/var/lib/apt/extended_states</p>
 <dl>
@@ -74,10 +74,10 @@ description: "apt-mark – show, set and unset various settings for a package"
 <h2>Authors</h2>
 <p><code>Mike O&#8217;Connor</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>APT team</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>Notes</h2>
 <dl>
 <dt> 1.</dt>

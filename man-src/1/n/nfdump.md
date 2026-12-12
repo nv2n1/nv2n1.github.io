@@ -22,8 +22,7 @@ description: "nfdump – netflow display and analyze program"
 <dt><code>-R </code><i>expr</i></dt>
 <dd> Read input from a sequence of files in the same directory. <i>expr</i> may be one of:</dd>
 <dl>
-<dt>
-</dt><dd> /any/<i>dir</i> Read recursively all files in directory <i>dir</i>. </dd>
+<dd> /any/<i>dir</i> Read recursively all files in directory <i>dir</i>. </dd>
 <p> /dir/<i>file</i> Read all files beginning with <i>file</i>. </p>
 <p> /dir/<i>file1:file2</i> Read all files from <i>file1</i> to <i>file2</i>. </p>
 <p> When using in combination with a sub hierarchy: </p>
@@ -37,8 +36,7 @@ description: "nfdump – netflow display and analyze program"
 <dt><code>-O </code><i>order</i></dt>
 <dd> Set sort order to print flows or aggregated flows. <i>order</i> can be:</dd>
 <dl>
-<dt>
-</dt><dd> flows Sort according the number of flows<br/>
+<dd> flows Sort according the number of flows<br/>
  packets Sort according to (in)packets<br/>
  ipkg Same as packets<br/>
  opkg Sort according to output packets<br/>
@@ -69,8 +67,7 @@ description: "nfdump – netflow display and analyze program"
 <dt><code>-A </code><i>aggregation </i></dt>
 <dd> Similar to Flexible Netflow (FNF), netflow records can be aggregated by any number of given v9 fields. <i>aggregation</i> is a &#8216;,&#8217; separated list of recognised tags of the following list:</dd>
 <dl>
-<dt>
-</dt><dd> proto IP protocol<br/>
+<dd> proto IP protocol<br/>
  srcip Source IP address<br/>
  dstip Destination IP address<br/>
  srcip4/net IPv4 source IP address with applied netmask<br/>
@@ -112,13 +109,11 @@ description: "nfdump – netflow display and analyze program"
  mpls10 MPLS label 10<br/>
  router Exporting router IP</dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> nfdump automatically compiles an appropriate output format for the selected aggregation unless an explicit output format is given. The automatic output format is identical to <code>-o &#8216;fmt:%ts %td &lt;fields&gt; %pkt %byt %bps %bpp %fl&#8217;</code> where &lt;fields&gt; represents the selected aggregation tags. </p>
 <p> Example:</p>
 </dd><dl>
-<dt>
-</dt><dd> <code> -A proto,srcip,dstport</code> </dd>
+<dd> <code> -A proto,srcip,dstport</code> </dd>
 <p> <code> -A srcas,dstas</code> </p>
 </dl>
 </dl>
@@ -133,8 +128,7 @@ description: "nfdump – netflow display and analyze program"
 <dt><code>-s </code><i>statistic[:p][/orderby]</i></dt>
 <dd> Generate the Top N flow or flow element statistic. <i>statistic</i> can be:</dd>
 <dl>
-<dt>
-</dt><dd> record Statistic about arregated netflow records.<br/>
+<dd> record Statistic about arregated netflow records.<br/>
  srcip Statistic about source IP addresses<br/>
  dstip Statistic about destination IP addresses<br/>
  ip Statistic about any (source or destination) IP addresses<br/>
@@ -203,14 +197,12 @@ description: "nfdump – netflow display and analyze program"
  ndstport NAT dst port
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> By adding <i>:p</i> to the statistic name, the resulting statistic is split up into transport layer protocols. Default is transport protocol independent statistics. </p>
 <p> <i>orderby</i> is optional and specifies the order by which the statistics is ordered and can be <i>flows</i>, <i>packets</i>, <i>bytes</i>, <i>pps</i>, <i>bps</i> or <i>bpp</i>. You may specify more than one <i>orderby</i> which results in the same statistic but ordered differently. If no <i>orderby</i> is given, statistics are ordered by <i>flows</i>. You can specify as many -s flow element statistics on the command line for the same run. </p>
 <p> Example:</p>
 </dd><dl>
-<dt>
-</dt><dd> <code>-s srcip -s ip/flows -s dstport/pps/packets/bytes -s record/bytes</code></dd></dl>
+<dd> <code>-s srcip -s ip/flows -s dstport/pps/packets/bytes -s record/bytes</code></dd></dl>
 </dl>
 </dl>
 <dl>
@@ -226,8 +218,7 @@ description: "nfdump – netflow display and analyze program"
 <dt><code>-o </code><i>format</i></dt>
 <dd> Selects the output format to print flows or flow record statistics (-s record). The following formats are available:</dd>
 <dl>
-<dt>
-</dt><dd> raw Print each file flow record on multiple lines.<br/>
+<dd> raw Print each file flow record on multiple lines.<br/>
  line Print each flow on one line. Default format.<br/>
  long Print each flow on one line with more details<br/>
  biline Same as line, but for bidir flows<br/>
@@ -239,8 +230,7 @@ description: "nfdump – netflow display and analyze program"
  pipe Legacy machine readable format: fields &#8216;|&#8217; separated.<br/>
  fmt:<i>format</i> User defined output format.</dd></dl>
 <dl>
-<dt>
-</dt><dd> For each defined output format except -o fmt:&lt;format&gt; an IPv6 long output format exists. <code>line6, long6 and extended6</code>. See <i>output formats</i> below for more information.</dd></dl>
+<dd> For each defined output format except -o fmt:&lt;format&gt; an IPv6 long output format exists. <code>line6, long6 and extended6</code>. See <i>output formats</i> below for more information.</dd></dl>
 <dt><code>-q</code></dt>
 <dd> Suppress the header line and the statistics at the bottom.</dd>
 <dt><code>-N</code></dt>
@@ -270,8 +260,7 @@ description: "nfdump – netflow display and analyze program"
 <h2>RETURN VALUE</h2>
 <p> Returns</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 0 No error. </p>
 <p> 255 Initialization failed. </p>
 <p> 254 Error in filter syntax. </p>
@@ -283,8 +272,7 @@ description: "nfdump – netflow display and analyze program"
 <p> The output format <code>extended</code> is identical to the format <code>long</code>, and includes additional computed information such as <code>pps</code>, <code>bps</code> and <code>bpp</code>. </p>
 <p> <i>Fields:</i> </p>
 <dl>
-<dt>
-</dt><dd> <code>Date flow start:</code> Start time flow first seen. ISO 8601 format including miliseconds. </dd>
+<dd> <code>Date flow start:</code> Start time flow first seen. ISO 8601 format including miliseconds. </dd>
 <p> <code>Duration:</code> Duration of the flow in seconds and miliseconds. If flows are aggregated, <i>duration</i> is the time span over the entire periode of time from first seen to last seen. </p>
 <p> <code>Proto:</code> Protocol used in the connection. </p>
 <p> <code>Src IP Addr:Port:</code> Source IP address and source port. </p>
@@ -302,8 +290,7 @@ description: "nfdump – netflow display and analyze program"
 <p> Example: <code>-o line</code> displays an IPv6 address as <code>2001:23..80:d01e</code> where as the format <code>-o line6</code> displays the IPv6 address in full length <code>2001:234:aabb::211:24ff:fe80:d01e</code>. The combination of <code>-o line -6</code> is equivalent to <code>-o line6</code>. </p>
 <p> The output format <code>fmt:&lt;format&gt;</code> allows you to define your own output format. A format description <code>format</code> consists of a single line containing arbitrary strings and format specifier as described below </p>
 <dl>
-<dt>
-</dt><dd> <code>%&lt;format&gt;</code> Inserts the predefined <code>format</code> at this position. e.g. <code>%line</code><br/>
+<dd> <code>%&lt;format&gt;</code> Inserts the predefined <code>format</code> at this position. e.g. <code>%line</code><br/>
  <code>%ff</code> flow record flags in hex.<br/>
  <code>%ts</code> Start Time &#8211; first seen<br/>
  <code>%te</code> End Time &#8211; last seen<br/>
@@ -397,43 +384,39 @@ description: "nfdump – netflow display and analyze program"
 </dl>
 <p> The &quot;flow flags&quot; format (%ff) prints the internal record flags as a single hexadecimal number, consisting of any of these flag values or-ed together: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  1 Record contains IPv6 addresses<br/>
  2 Packet counters are 64-bit<br/>
  4 Byte counters are 64-bit<br/>
  8 IP next hop is an IPv6 address<br/>
- 16<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>BGP next hop is an IPv6 address</dd>
+ 16<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>BGP next hop is an IPv6 address</dd>
 <p> 32 Exporting router is an IPv6 address<br/>
  64 Record is an EVENT record<br/>
  128 Record is sampled</dl>
 <p> Example: the standard output format <code>long</code> can be created as</p>
 <dl>
-<dt>
-</dt><dd> <code>-o &quot;fmt:%ts %td %pr %sap -&gt; %dap %flg %tos %pkt %byt %fl&quot;</code></dd></dl>
+<dd> <code>-o &quot;fmt:%ts %td %pr %sap -&gt; %dap %flg %tos %pkt %byt %fl&quot;</code></dd></dl>
 <p> You may also define your own output format and have it compiled into nfdump. See nfdump.c section <code>Output Formats</code> for more details. </p>
 <p> The <code>csv</code> output format is intended to be read by another program for further processing. As an example, see the parse_csv.pl Perl program. The cvs output format consists of one or more output blocks and one summary block. Each output block starts with a cvs index line followed by the cvs record lines. The index lines describes the order, how each following record is composed. </p>
 <p> Example:</p>
 <dl>
-<dt>
-</dt><dd> Index line: ts,te,td,sa,da,sp,dp,pr,&#8230;<br/>
+<dd> Index line: ts,te,td,sa,da,sp,dp,pr,&#8230;<br/>
  Record line: 2004-07-11 10:30:00,2004-07-11 10:30:10,10.010,&#8230;
 </dd></dl>
 <p> All records are in ASCII readable form. Numbers are not scaled, so each line can easily be parsed. </p>
 <p> Indices used in nfdump 1.6: </p>
 <dl>
-<dt>
-</dt><dd> ts,te,td time records: t-start, t-end, duration<br/>
+<dd> ts,te,td time records: t-start, t-end, duration<br/>
  sa,da src dst address sp,dp src, dst port<br/>
  pr protocol PF_INET or PF_INET6<br/>
  flg TCP Flags: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>000001 FIN. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>000010 SYN </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>000100 RESET </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>001000 PUSH </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>010000 ACK </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>100000 URGENT </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>e.g. 6&nbsp;<wbr>=&gt;&nbsp;<wbr>SYN&nbsp;<wbr>+&nbsp;<wbr>RESET<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;000001 FIN. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;000010 SYN </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;000100 RESET </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;001000 PUSH </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;010000 ACK </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;100000 URGENT </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e.g. 6&nbsp;=&gt;&nbsp;SYN&nbsp;+&nbsp;RESET<br/>
  fwd forwarding status<br/>
  stos src tos<br/>
  ipkt,ibyt input packets/bytes<br/>
@@ -473,10 +456,8 @@ description: "nfdump – netflow display and analyze program"
  <code>proto &lt;number&gt;</code><br/>
  where <code>&lt;protocol&gt;</code> is known protocol such as <code>tcp</code>, <code>udp</code>, <code>icmp</code>, <code>icmp6</code>, <code>gre</code>, <code>esp</code>, <code>ah</code>, etc. or a valid protocol number: <code>6</code>, <code>17</code> etc.</dd>
 <dt><i>IP address</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <code>[src|dst] ip &lt;ipaddr&gt;</code><br/>
+<dl>
+<dd> <code>[src|dst] ip &lt;ipaddr&gt;</code><br/>
  <code>[src|dst] host &lt;ipaddr&gt;</code><br/>
  with <i>&lt;ipaddr&gt;</i> as any valid IPv4, IPv6 address, or a full qualified hostname. In case of a hostname, the IP address is looked up in DNS. If more than a single IP address is found, all IP addresses are chained together. <code>(ip1 or ip2 or ip3 &#8230; )</code> </dd>
 <p> To check if an IP address is in a known IP list, use<br/>
@@ -491,26 +472,20 @@ description: "nfdump – netflow display and analyze program"
 <p> <code>[src|dst] net &lt;net&gt;/&lt;num&gt;</code><br/>
  with <i>&lt;net&gt;</i> as a valid IPv4 or IPv6 network and <i>&lt;num&gt;</i> as maskbits. The number of mask bits must match the appropriate address familiy in IPv4 or IPv6. Networks may be abreviated such as 172.16/16 if they are unambiguous.</p>
 <dt><i>Port</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <code>[src|dst] port [comp] &lt;num&gt;</code><br/>
+<dl>
+<dd> <code>[src|dst] port [comp] &lt;num&gt;</code><br/>
  with <i>&lt;num&gt;</i> as any valid port number. If <i>comp</i> is omitted,<br/>
-&nbsp;<wbr>&#8216;=&#8217;&nbsp;<wbr>is assumed.&nbsp;<wbr><i>comp</i>&nbsp;<wbr>is explained more detailed below.<br/>
+&nbsp;&#8216;=&#8217;&nbsp;is assumed.&nbsp;<i>comp</i>&nbsp;is explained more detailed below.<br/>
  <code>[src|dst] port in [ &lt;portlist&gt; ] </code><br/>
  A port can be compared against a know list, where <code>&lt;portlist&gt;</code> is a space separated list of individual port numbers.</dd></dl>
 <dt><i>ICMP</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <code>icmp-type &lt;num&gt;</code><br/>
+<dl>
+<dd> <code>icmp-type &lt;num&gt;</code><br/>
  <code>icmp-code &lt;num&gt;</code><br/>
  with <i>&lt;num&gt;</i> as a valid icmp type/code. This automatically implies <code>proto icmp</code>.</dd></dl>
 <dt><i>Router ID</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <code>engine-type &lt;num&gt;</code><br/>
+<dl>
+<dd> <code>engine-type &lt;num&gt;</code><br/>
  <code>engine-id &lt;num&gt;</code><br/>
  <code>sysid &lt;num&gt;</code><br/>
  with <i>&lt;num&gt;</i> as a valid router engine type/id or exporter ID(0..255).</dd></dl>
@@ -533,8 +508,7 @@ description: "nfdump – netflow display and analyze program"
 <dd> <code>flags &lt;tcpflags&gt;</code><br/>
  with <i>&lt;tcpflags&gt;</i> as a combination of:</dd>
 <dl>
-<dt>
-</dt><dd> A ACK.<br/>
+<dd> A ACK.<br/>
  S SYN.<br/>
  F FIN.<br/>
  R Reset.<br/>
@@ -589,66 +563,53 @@ description: "nfdump – netflow display and analyze program"
 <dd> <code>bpp</code> <i>[comp]</i> <i>num</i> <i>[scale]</i><br/>
  To filter for flows with specific bytes per packet.</dd>
 <dt><i>scale</i> scaling factor. Maybe <i>k</i> <i>m</i> <i>g</i>. Factor is 1000</dt>
-<dd>
-</dd><dt><i>comp</i> The following comparators are supported:</dt>
+<dt><i>comp</i> The following comparators are supported:</dt>
 <dd> <code>=, ==, &gt;, &lt;, EQ, LT, GT .</code> If <i>comp</i> is omitted, &#8216;=&#8217; is assumed.</dd></dl>
 <dl>
 <dt><code>NSEL/ASA specific filters:</code></dt>
-<dd></dd></dl>
+</dl>
 <p> <i>NSEL/ASA Event</i></p>
 <dl>
-<dt>
-</dt><dd> <code>asa event &lt;ignore|create|term|delete|deny&gt;</code><br/>
+<dd> <code>asa event &lt;ignore|create|term|delete|deny&gt;</code><br/>
  <code>asa event [comp] &lt;number&gt;</code><br/>
  select NSEL/ASA event by name or number. If given as number it can be compared with a number
 </dd></dl>
 <dl>
 <dt><i>NSEL/ASA denied reason</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <code>asa event denied &lt;ingress|egress|interface|nosyn&gt;</code><br/>
+<dl>
+<dd> <code>asa event denied &lt;ingress|egress|interface|nosyn&gt;</code><br/>
  Select a NSEL/ASA denied event by type</dd></dl>
 <dt><i>NSEL/ASA extended events</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <code>asa xevent [comp] &lt;num&gt;</code><br/>
+<dl>
+<dd> <code>asa xevent [comp] &lt;num&gt;</code><br/>
  Select an extended NSELL ASA event by number, or optionally compared by a number.</dd></dl>
 <dt><i>X-late IP addresses and ports</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <code>[src|dst] xip &lt;ip&gt;</code><br/>
+<dl>
+<dd> <code>[src|dst] xip &lt;ip&gt;</code><br/>
  Select the translated IP address </dd>
 <p> <code>[src|dst] xnet &lt;net&gt;/&lt;num&gt;</code><br/>
  with <i>&lt;net&gt;</i> as a valid translated IPv4 or IPv6 network and <i>&lt;num&gt;</i> as maskbits. The number of mask bits must match the appropriate address familiy in IPv4 or IPv6. Networks may be abreviated such as 172.16/16 if they are unambiguous. </p>
 <p> <code>[src|dst] xport &lt;port&gt;</code><br/>
  Select the translated port</dl>
 <dt><i>NSEL/ASA ingress/egress</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <code>ingress &lt;ACL|ACE|XACE&gt; [comp] number<br/>
+<dl>
+<dd> <code>ingress &lt;ACL|ACE|XACE&gt; [comp] number<br/>
  Select/compare an ingress ACL </dd>
 <p> egress ACL [comp] &lt;number&gt;</code><br/>
  Select/compare an egress ACL </p>
 </dl>
 <dt><code>NEL specific NAT filters:</code></dt>
-<dd></dd></dl>
+</dl>
 <p> <i>NAT Event</i></p>
 <dl>
-<dt>
-</dt><dd> <code>nat event &lt;add|delete&gt;</code><br/>
+<dd> <code>nat event &lt;add|delete&gt;</code><br/>
  <code>nat event [comp] &lt;number&gt;</code><br/>
  select NEL NAT event by name or number. If given as number it can be compared with a number
 </dd></dl>
 <dl>
 <dt><i>NEL NAT ip addresses and ports</i></dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <code>[src|dst] nip &lt;ip&gt;<br/>
+<dl>
+<dd> <code>[src|dst] nip &lt;ip&gt;<br/>
  Select the NAT IP address </dd>
 <p> [src|dst] nport &lt;port&gt;<br/>
  Select the NAT port</dl>

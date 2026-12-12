@@ -11,7 +11,7 @@ description: "pure-ftpwho – Report current FTP sessions"
 <h2>Syntax</h2>
 <p>pure-ftpwho [<i>-c</i>] [<i>-h</i>] [<i>-H</i>] [<i>-n</i>] [<i>-p</i>] [<i>-s</i>] [<i>-v</i>] [<i>-w</i>] [<i>-W</i>] [<i>-x</i>]</p>
 <h2>Description</h2>
-<p>pure-ftpwho shows current Pure-FTPd client sessions. Only the system administrator may run this. Output can be text (default), HTML, XML data and parser-optimized. The server has to be compiled with <code>&#8211;with-ftpwho</code> to support this command.</p>
+<p>pure-ftpwho shows current Pure-FTPd client sessions. Only the system administrator may run this. Output can be text (default), HTML, XML data and parser-optimized. The server has to be compiled with <code>--with-ftpwho</code> to support this command.</p>
 <h2>Options</h2>
 <dl>
 <dt><code>-c</code></dt>

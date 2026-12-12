@@ -4,6 +4,7 @@ name: "stdispow2"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdispow2/"
+description: "std::ispow2 - std::ispow2"
 ---
 
 std::ispow2 - std::ispow2

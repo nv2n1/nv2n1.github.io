@@ -4,6 +4,7 @@ name: "bio_advance"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bio_advance/"
+description: "bio_advance - increment/complete a bio by some number of bytes"
 ---
 
 bio_advance - increment/complete a bio by some number of bytes
@@ -15,7 +16,7 @@ bio_advance - increment/complete a bio by some number of bytes
 <h2>Arguments</h2>
 
 <i>bio</i>
-<dl><dd></dd><dd>bio to advance</dd></dl>
+<dl><dd>bio to advance</dd></dl>
  
 
  <i>bytes</i>

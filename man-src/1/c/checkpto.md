@@ -16,7 +16,7 @@ description: "checkpto – Helper program for Hugin's Makefile assistant"
 <p> <code>checkpto</code> is used by the Assistant Makefile when creating a new project.</p>
 <h2>FURTHER SWITCHES</h2>
 <dl>
-<dt><code>&#8211;print-output-info</code></dt>
+<dt><code>--print-output-info</code></dt>
 <dd> Print more information about the output</dd>
 <dt><code>-generate-argfile=file</code></dt>
 <dd> Generate Exiftool argfile</dd>

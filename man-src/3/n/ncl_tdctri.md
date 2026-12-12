@@ -4,6 +4,7 @@ name: "ncl_tdctri"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_tdctri/"
+description: "TDCTRI - Cut triangles defined by a triangle list."
 ---
 
 TDCTRI - Cut triangles defined by a triangle list.

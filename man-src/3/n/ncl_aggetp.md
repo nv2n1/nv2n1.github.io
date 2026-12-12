@@ -4,6 +4,7 @@ name: "ncl_aggetp"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_aggetp/"
+description: "AGGETP - Allows a user program to get the values of a group of parameters containing one or more elements."
 ---
 
 AGGETP - Allows a user program to get the values of a group of parameters containing one or more elements. 

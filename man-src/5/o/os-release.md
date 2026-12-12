@@ -216,7 +216,7 @@ if 'debian' in [os_release.get('ID', 'linux'),
 <dl>
 <dd><a rel="nofollow" href="http://standards.freedesktop.org/icon-theme-spec/latest">http://standards.freedesktop.org/icon-theme-spec/latest</a></dd></dl>
 <dt> 6.</dt>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<code>platform.freedesktop_os_release</code></dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>platform.freedesktop_os_release</code></dd>
 <dl>
 <dd><a rel="nofollow" href="https://docs.python.org/3/library/platform.html#platform.freedesktop_os_release">https://docs.python.org/3/library/platform.html#platform.freedesktop_os_release</a></dd></dl>
 </dl>

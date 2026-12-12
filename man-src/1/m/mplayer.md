@@ -43,8 +43,7 @@ description: "mplayer – movie player mencoder – movie encoder"
 <p> MPlayer has a fully configurable, command-driven control layer which allows you to control MPlayer using keyboard, mouse, joystick or remote control (with LIRC). See the -input option for ways to customize it.</p>
 <dl>
 <dt><code>keyboard control</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>LEFT and RIGHT</dt>
 <dd> Seek backward/forward 10 seconds.</dd>
@@ -68,11 +67,11 @@ description: "mplayer – movie player mencoder – movie encoder"
 <dd> next/previous alternative source.</dd>
 <dt>p / SPACE</dt>
 <dd> Pause (pressing again unpauses).</dd>
-<dt>.&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>.&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Step forward. Pressing once will pause movie, every consecutive press will play one frame and then go into pause mode again (any other key unpauses).</dd>
 <dt>q / ESC</dt>
 <dd> Stop playing and quit.</dd>
-<dt>U&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>U&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Stop playing (and quit if -idle is not used).</dd>
 <dt>+ and &#8211;</dt>
 <dd> Adjust audio delay by +/- 0.1 seconds.</dd>
@@ -82,7 +81,7 @@ description: "mplayer – movie player mencoder – movie encoder"
 <dd> Decrease/increase volume.</dd>
 <dt>( and )</dt>
 <dd> Adjust audio balance in favor of left/right channel.</dd>
-<dt>m&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>m&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Mute sound.</dd>
 <dt>_ (MPEG-TS, AVI and libavformat only)</dt>
 <dd> Cycle through the available video tracks.</dd>
@@ -90,25 +89,25 @@ description: "mplayer – movie player mencoder – movie encoder"
 <dd> Cycle through the available audio tracks.</dd>
 <dt>TAB (MPEG-TS and libavformat only)</dt>
 <dd> Cycle through the available programs.</dd>
-<dt>f&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>f&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Toggle fullscreen (also see -fs).</dd>
-<dt>T&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>T&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Toggle stay-on-top (also see -ontop).</dd>
 <dt>w and e</dt>
 <dd> Decrease/increase pan-and-scan range.</dd>
-<dt>o&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>o&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Toggle OSD states: none / seek / seek + timer / seek + timer + total time.</dd>
-<dt>d&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>d&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Toggle frame dropping states: none / skip display / skip decoding (see -framedrop and -hardframedrop).</dd>
-<dt>v&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>v&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Toggle subtitle visibility.</dd>
 <dt>j and J</dt>
 <dd> Cycle through the available subtitles.</dd>
 <dt>y and g</dt>
 <dd> Step forward/backward in the subtitle list.</dd>
-<dt>F&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>F&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Toggle displaying &quot;forced subtitles&quot;.</dd>
-<dt>a&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>a&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Toggle subtitle alignment: top / middle / bottom.</dd>
 <dt>x and z</dt>
 <dd> Adjust subtitle delay by +/- 0.1 seconds.</dd>
@@ -122,9 +121,9 @@ description: "mplayer – movie player mencoder – movie encoder"
 <dd> Take a screenshot.</dd>
 <dt>S (-vf screenshot only)</dt>
 <dd> Start/stop taking screenshots.</dd>
-<dt>I&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>I&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Show filename on the OSD.</dd>
-<dt>P&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>P&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Show progression bar, elapsed time and total duration on the OSD.</dd>
 <dt>! and @</dt>
 <dd> Seek to the beginning of the previous/next chapter.</dd>
@@ -135,8 +134,7 @@ description: "mplayer – movie player mencoder – movie encoder"
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> (The following keys are valid only when using a hardware accelerated video output (xv, (x)vidix, (x)mga, etc), the software equalizer (-vf eq or -vf eq2) or hue filter (-vf hue).)</dd></dl>
+<dd> (The following keys are valid only when using a hardware accelerated video output (xv, (x)vidix, (x)mga, etc), the software equalizer (-vf eq or -vf eq2) or hue filter (-vf hue).)</dd></dl>
 <dl>
 <dl>
 <dt>1 and 2</dt>
@@ -149,8 +147,7 @@ description: "mplayer – movie player mencoder – movie encoder"
 <dd> Adjust saturation.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> (The following keys are valid only when using the quartz or corevideo video output driver.)</dd></dl>
+<dd> (The following keys are valid only when using the quartz or corevideo video output driver.)</dd></dl>
 <dl>
 <dl>
 <dt>command + 0</dt>
@@ -165,18 +162,16 @@ description: "mplayer – movie player mencoder – movie encoder"
 <dd> Set movie window alpha.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> (The following keys are valid only when using the sdl video output driver.)</dd></dl>
+<dd> (The following keys are valid only when using the sdl video output driver.)</dd></dl>
 <dl>
 <dl>
-<dt>c&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>c&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Cycle through available fullscreen modes.</dd>
-<dt>n&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>n&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Restore original mode.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> (The following keys are valid if you have a keyboard with multimedia keys.)</dd></dl>
+<dd> (The following keys are valid if you have a keyboard with multimedia keys.)</dd></dl>
 <dl>
 <dl>
 <dt>PAUSE</dt>
@@ -187,20 +182,18 @@ description: "mplayer – movie player mencoder – movie encoder"
 <dd> Seek backward/forward 1 minute.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> (The following keys are only valid if you compiled with TV or DVB input support and will take precedence over the keys defined above.)</dd></dl>
+<dd> (The following keys are only valid if you compiled with TV or DVB input support and will take precedence over the keys defined above.)</dd></dl>
 <dl>
 <dl>
 <dt>h and k</dt>
 <dd> Select previous/next channel.</dd>
-<dt>n&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>n&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Change norm.</dd>
-<dt>u&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>u&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Change channel list.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> (The following keys are only valid if you compiled with dvdnav support: They are used to navigate the menus.)</dd></dl>
+<dd> (The following keys are only valid if you compiled with dvdnav support: They are used to navigate the menus.)</dd></dl>
 <dl>
 <dl>
 <dt>keypad 8</dt>
@@ -219,19 +212,17 @@ description: "mplayer – movie player mencoder – movie encoder"
 <dd> Confirm choice.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> (The following keys are used for controlling TV teletext. The data may come from either an analog TV source or an MPEG transport stream.)</dd></dl>
+<dd> (The following keys are used for controlling TV teletext. The data may come from either an analog TV source or an MPEG transport stream.)</dd></dl>
 <dl>
 <dl>
-<dt>X&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>X&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Switch teletext on/off.</dd>
 <dt>Q and W</dt>
 <dd> Go to next/prev teletext page.</dd></dl>
 </dl>
 <dl>
 <dt><code>mouse control</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>button 3 and button 4</dt>
 <dd> Seek backward/forward 1 minute.</dd>
@@ -239,8 +230,7 @@ description: "mplayer – movie player mencoder – movie encoder"
 <dd> Decrease/increase volume.</dd></dl>
 </dl>
 <dt><code>joystick control</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>left and right</dt>
 <dd> Seek backward/forward 10 seconds.</dd>
@@ -380,7 +370,7 @@ spuaa=20
 <p> Available options are:</p>
 <dl>
 <dl>
-<dt>all&nbsp;<wbr>&nbsp;</dt>
+<dt>all&nbsp;&nbsp;</dt>
 <dd> all configuration files</dd>
 <dt>gui (GUI only)</dt>
 <dd> GUI configuration file</dd>
@@ -395,11 +385,9 @@ spuaa=20
 <dt><code>-priority &lt;prio&gt; (Windows and OS/2 only)</code></dt>
 <dd> Set process priority for MPlayer according to the predefined priorities available under Windows and OS/2. Possible values of &lt;prio&gt;:</dd>
 <dl>
-<dt>
-</dt><dd> idle|belownormal|normal|abovenormal|high|realtime</dd></dl>
+<dd> idle|belownormal|normal|abovenormal|high|realtime</dd></dl>
 <dl>
-<dt>
-</dt><dd> <i>WARNING:</i> Using realtime priority can cause system lockup.</dd></dl>
+<dd> <i>WARNING:</i> Using realtime priority can cause system lockup.</dd></dl>
 <dt><code>-profile &lt;profile1,profile2,&#8230;&gt;</code></dt>
 <dd> Use the given profile(s), -profile help displays a list of the defined profiles.</dd>
 <dt><code>-really-quiet (also see -quiet)</code></dt>
@@ -409,7 +397,7 @@ spuaa=20
 <dt><code>-use-filedir-conf</code></dt>
 <dd> Look for a file-specific configuration file in the same directory as the file that is being played.<br/>
  <i>WARNING:</i> May be dangerous if playing from untrusted media.</dd>
-<dt><code>-v&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>-v&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Increment verbosity level, one level for each -v found on the command line.</dd></dl>
 <h2>PLAYER OPTIONS (MPLAYER ONLY)</h2>
 <dl>
@@ -449,7 +437,7 @@ spuaa=20
 <dd> Enable or disable the GUI interface (default depends on binary name). Only works as the first argument on the command line. Does not work as a config-file option.</dd>
 <dt><code>-gui-include &lt;GUI configuration file&gt; (also see -include) (GUI only)</code></dt>
 <dd> Specify a GUI configuration file to be parsed after the default gui.conf.</dd>
-<dt><code>-h, -help, &#8211;help</code></dt>
+<dt><code>-h, -help, --help</code></dt>
 <dd> Show short summary of options.</dd>
 <dt><code>-hardframedrop (experimental without -nocorrect-pts)</code></dt>
 <dd> More intense frame dropping (breaks decoding). Leads to image distortion! Note that especially the libmpeg2 decoder may crash with this, so consider using &quot;-vc ffmpeg12,&quot;.</dd>
@@ -647,8 +635,7 @@ spuaa=20
 <dt>paranoia=&lt;0-2&gt;</dt>
 <dd> Set paranoia level. Values other than 0 seem to break playback of anything but the first track.</dd>
 <dl>
-<dt>
-</dt><dd> 0: disable checking (default)<br/>
+<dd> 0: disable checking (default)<br/>
  1: overlap checking only<br/>
  2: full data correction and verification</dd></dl>
 <dt>generic-dev=&lt;value&gt;</dt>
@@ -754,12 +741,10 @@ spuaa=20
 <p> <i>EXAMPLE:</i></p>
 <dl>
 <dl>
-<dt>
-</dt><dd> mplayer -http-header-fields &#8216;Field1: value1&#8242;,&#8217;Field2: value2&#8217; <a rel="nofollow" href="http://localhost:1234">http://localhost:1234</a><br/>
+<dd> mplayer -http-header-fields &#8216;Field1: value1&#8242;,&#8217;Field2: value2&#8217; <a rel="nofollow" href="http://localhost:1234">http://localhost:1234</a><br/>
  Will generate HTTP request:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  GET / HTTP/1.0<br/>
  Host: localhost:1234<br/>
  User-Agent: MPlayer<br/>
@@ -818,8 +803,7 @@ spuaa=20
 <dt>aspect=&lt;0-3&gt;</dt>
 <dd> Specify input aspect ratio:</dd>
 <dl>
-<dt>
-</dt><dd> 0: 1:1<br/>
+<dd> 0: 1:1<br/>
  1: 4:3 (default)<br/>
  2: 16:9<br/>
  3: 2.21:1</dd></dl>
@@ -836,16 +820,14 @@ spuaa=20
 <dt>vmode=&lt;value&gt;</dt>
 <dd> Specify video encoding mode:</dd>
 <dl>
-<dt>
-</dt><dd> vbr: Variable BitRate (default)<br/>
+<dd> vbr: Variable BitRate (default)<br/>
  cbr: Constant BitRate</dd></dl>
 <dt>vpeak=&lt;value&gt;</dt>
 <dd> Specify peak video bitrate encoding in Mbps (only useful for VBR encoding, default: 9.6).</dd>
 <dt>fmt=&lt;value&gt;</dt>
 <dd> Choose an MPEG format for encoding:</dd>
 <dl>
-<dt>
-</dt><dd> ps: MPEG-2 Program Stream (default)<br/>
+<dd> ps: MPEG-2 Program Stream (default)<br/>
  ts: MPEG-2 Transport Stream<br/>
  mpeg1: MPEG-1 System Stream<br/>
  vcd: Video CD compatible stream<br/>
@@ -916,8 +898,7 @@ spuaa=20
 <dd> frame size in Bytes</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>mplayer foreman.qcif -demuxer rawvideo -rawvideo qcif</dt>
@@ -1011,8 +992,7 @@ spuaa=20
 <dt>amode=&lt;0-3&gt;</dt>
 <dd> Choose an audio mode:</dd>
 <dl>
-<dt>
-</dt><dd> 0: mono<br/>
+<dd> 0: mono<br/>
  1: stereo<br/>
  2: language 1<br/>
  3: language 2</dd></dl>
@@ -1023,8 +1003,7 @@ spuaa=20
 <dt>audioid=&lt;value&gt;</dt>
 <dd> Choose an audio output of the capture card, if it has more than one.</dd>
 <dt>[volume|bass|treble|balance]=&lt;0-65535&gt; (v4l1)</dt>
-<dd>
-</dd><dt>[volume|bass|treble|balance]=&lt;0-100&gt; (v4l2)</dt>
+<dt>[volume|bass|treble|balance]=&lt;0-100&gt; (v4l2)</dt>
 <dd> These options set parameters of the mixer on the video capture card. They will have no effect, if your card does not have one. For v4l2 50 maps to the default value of the control, as reported by the driver.</dd>
 <dt>gain=&lt;0-100&gt; (v4l2)</dt>
 <dd> Set gain control for video devices (usually webcams) to the desired value and switch off automatic control. A value of 0 enables automatic control. If this option is omitted, gain control will not be modified.</dd>
@@ -1035,16 +1014,15 @@ spuaa=20
 <dt>decimation=&lt;1|2|4&gt;</dt>
 <dd> choose the size of the picture that will be compressed by hardware MJPEG compression:</dd>
 <dl>
-<dt>
-</dt><dd> 1: full size<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;704&#215;576&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;PAL<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;704&#215;480&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;NTSC<br/>
+<dd> 1: full size<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;704&#215;576&nbsp;&nbsp;&nbsp;&nbsp;PAL<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;704&#215;480&nbsp;&nbsp;&nbsp;&nbsp;NTSC<br/>
  2: medium size<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;352&#215;288&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;PAL<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;352&#215;240&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;NTSC<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;352&#215;288&nbsp;&nbsp;&nbsp;&nbsp;PAL<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;352&#215;240&nbsp;&nbsp;&nbsp;&nbsp;NTSC<br/>
  4: small size<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;176&#215;144&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;PAL<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;176&#215;120&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;NTSC</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;176&#215;144&nbsp;&nbsp;&nbsp;&nbsp;PAL<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;176&#215;120&nbsp;&nbsp;&nbsp;&nbsp;NTSC</dd></dl>
 <dt>quality=&lt;0-100&gt;</dt>
 <dd> Choose the quality of the JPEG compression (&lt; 60 recommended for full size).</dd>
 <dt>tdevice=&lt;value&gt;</dt>
@@ -1052,8 +1030,7 @@ spuaa=20
 <dt>tformat=&lt;format&gt;</dt>
 <dd> Specify TV teletext display format (default: 0):</dd>
 <dl>
-<dt>
-</dt><dd> 0: opaque<br/>
+<dd> 0: opaque<br/>
  1: transparent<br/>
  2: opaque with inverted colors<br/>
  3: transparent with inverted colors</dd></dl>
@@ -1108,8 +1085,7 @@ spuaa=20
 <dd> Override some style or script info parameters. </dd>
 <p> <i>EXAMPLE:</i></p>
 <dl>
-<dt>
-</dt><dd> -ass-force-style FontName=Arial,Default.Bold=1<br/>
+<dd> -ass-force-style FontName=Arial,Default.Bold=1<br/>
  -ass-force-style PlayResY=768</dd></dl>
 <dt><code>-ass-hinting &lt;type&gt;</code></dt>
 <dd> Set hinting type. &lt;type&gt; can be:</dd>
@@ -1127,8 +1103,7 @@ spuaa=20
 <dd> The same, but hinting will only be performed if the OSD is rendered at screen resolution and will therefore not be scaled.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> The default value is 7 (use native hinter for unscaled OSD and no hinting otherwise).</dd></dl>
+<dd> The default value is 7 (use native hinter for unscaled OSD and no hinting otherwise).</dd></dl>
 <dt><code>-ass-line-spacing &lt;value&gt;</code></dt>
 <dd> Set line spacing value for SSA/ASS renderer.</dd>
 <dt><code>-ass-styles &lt;filename&gt;</code></dt>
@@ -1175,8 +1150,7 @@ spuaa=20
  <i>NOTE:</i> With FreeType, this option determines the path to the font file. With Fontconfig, this option determines the Fontconfig font pattern. </dd>
 <p> <i>EXAMPLE:</i></p>
 <dl>
-<dt>
-</dt><dd> -font ~/.mplayer/arial-14/font.desc<br/>
+<dd> -font ~/.mplayer/arial-14/font.desc<br/>
  -font ~/.mplayer/arialuni.ttf<br/>
  -font &#8216;Bitstream Vera Sans&#8217;<br/>
  -font &#8216;Bitstream Vera Sans:style=Bold&#8217;</dd></dl>
@@ -1303,8 +1277,7 @@ spuaa=20
 <dd> If your system supports iconv(3), you can use this option to specify the subtitle codepage. It takes priority over both -utf8 and -unicode. </dd>
 <p> <i>EXAMPLE:</i></p>
 <dl>
-<dt>
-</dt><dd> -subcp latin2<br/>
+<dd> -subcp latin2<br/>
  -subcp cp1250</dd></dl>
 <dt><code>-subcp enca:&lt;language&gt;:&lt;fallback codepage&gt; (ENCA only)</code></dt>
 <dd> You can specify your language using a two letter language code to make ENCA detect the codepage automatically. If unsure, enter anything and watch mplayer -v output for available languages. Use __ (two underscores) if your language is not supported. Fallback codepage specifies the codepage to use, when autodetection fails. </dd>
@@ -1322,8 +1295,7 @@ spuaa=20
 <dd> Specify extra subtitle paths to track in the media directory. </dd>
 <p> <i>EXAMPLE:</i> Assuming that /path/to/movie/movie.avi is played and -sub-paths sub,subtitles,/tmp/subs is specified, MPlayer searches for subtitle files in these directories:</p>
 <dl>
-<dt>
-</dt><dd> /path/to/movie/<br/>
+<dd> /path/to/movie/<br/>
  /path/to/movie/sub/<br/>
  /path/to/movie/subtitles/<br/>
  /tmp/subs/<br/>
@@ -1375,7 +1347,7 @@ spuaa=20
 <dd> Tells MPlayer to handle the subtitle file as unicode. (It will only take effect if neither -subcp nor -utf8 is given.)</dd>
 <dt><code>-unrarexec &lt;path to unrar executable&gt; (not supported on MingW)</code></dt>
 <dd> Specify the path to the unrar executable so MPlayer can use it to access rar-compressed VOBsub files (default: not set, so the feature is off). The path must include the executable&#8217;s filename, i.e. /usr/local/bin/unrar.</dd>
-<dt><code>-utf8 &nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>-utf8 &nbsp;&nbsp;</code></dt>
 <dd> Tells MPlayer to handle the subtitle file as UTF-8. (It will only take effect if -subcp isn&#8217;t given, and it takes priority over -unicode.)</dd>
 <dt><code>-vobsub &lt;VOBsub file without extension&gt;</code></dt>
 <dd> Specify a VOBsub file to use for subtitles. Has to be the full pathname without extension, i.e. without the &#8216;.idx&#8217;, &#8216;.ifo&#8217; or &#8216;.sub&#8217;.</dd>
@@ -1417,7 +1389,7 @@ spuaa=20
 </dl>
 <p> Available audio output drivers are:</p>
 <dl>
-<dt><code>alsa&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>alsa&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> ALSA 0.9/1.x audio output driver</dd>
 <dl>
 <dl>
@@ -1426,7 +1398,7 @@ spuaa=20
 <dt>device=&lt;device&gt;</dt>
 <dd> Sets the device name. Replace any &#8216;,&#8217; with &#8216;.&#8217; and any &#8216;:&#8217; with &#8216;=&#8217; in the ALSA device name. For hwac3 output via S/PDIF, use an &quot;iec958&quot; or &quot;spdif&quot; device, unless you really know how to set it correctly.</dd></dl>
 </dl>
-<dt><code>oss&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>oss&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> OSS audio output driver</dd>
 <dl>
 <dl>
@@ -1444,16 +1416,16 @@ spuaa=20
 <dt>&lt;driver&gt;</dt>
 <dd> Explicitly choose the SDL audio driver to use (default: let SDL choose).</dd></dl>
 </dl>
-<dt><code>arts&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>arts&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> audio output through the aRts daemon</dd>
-<dt><code>esd&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>esd&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> audio output through the ESD daemon</dd>
 <dl>
 <dl>
 <dt>&lt;server&gt;</dt>
 <dd> Explicitly choose the ESD server to use (default: localhost).</dd></dl>
 </dl>
-<dt><code>jack&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>jack&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> audio output through JACK (Jack Audio Connection Kit)</dd>
 <dl>
 <dl>
@@ -1468,7 +1440,7 @@ spuaa=20
 <dt>(no)autostart</dt>
 <dd> Automatically start jackd if necessary (default: disabled). Note that this seems unreliable and will spam stdout with server messages.</dd></dl>
 </dl>
-<dt><code>nas&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>nas&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> audio output through NAS</dd>
 <dt><code>coreaudio (Mac OS X only)</code></dt>
 <dd> native Mac OS X audio output driver</dd>
@@ -1481,7 +1453,7 @@ spuaa=20
 </dl>
 <dt><code>openal&nbsp;</code></dt>
 <dd> Experimental OpenAL audio output driver</dd>
-<dt><code>pulse&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>pulse&nbsp;&nbsp;</code></dt>
 <dd> PulseAudio audio output driver</dd>
 <dl>
 <dl>
@@ -1548,9 +1520,9 @@ spuaa=20
 <dt>file=&lt;filename&gt;</dt>
 <dd> output filename</dd></dl>
 </dl>
-<dt><code>null&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>null&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Produces no audio output but maintains video playback speed. Use -nosound for benchmarking.</dd>
-<dt><code>pcm&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>pcm&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> raw PCM/wave file writer audio output</dd>
 <dl>
 <dl>
@@ -1561,7 +1533,7 @@ spuaa=20
 <dt>fast&nbsp;</dt>
 <dd> Try to dump faster than realtime. Make sure the output does not get truncated (usually with &quot;Too many video packets in buffer&quot; message). It is normal that you get a &quot;Your system is too SLOW to play this!&quot; message.</dd></dl>
 </dl>
-<dt><code>plugin&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>plugin&nbsp;&nbsp;</code></dt>
 <dd> plugin audio output driver</dd></dl>
 <h2>VIDEO OUTPUT OPTIONS (MPLAYER ONLY)</h2>
 <dl>
@@ -1579,9 +1551,8 @@ spuaa=20
 <dd> Specify the hostname and display number of the X server you want to display on. </dd>
 <p> <i>EXAMPLE:</i></p>
 <dl>
-<dt>
-</dt><dd> -display xtest.localdomain:0</dd></dl>
-<dt><code>-dr &nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dd> -display xtest.localdomain:0</dd></dl>
+<dt><code>-dr &nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Turns on direct rendering (not supported by all codecs and video outputs). This can result in significantly faster blitting on some systems, on most the difference will be minimal. In some cases, particularly with decoders specifying their buffer requirements badly, it can be vastly slower.<br/>
  <i>WARNING:</i> May cause OSD/SUB corruption!</dd>
 <dt><code>-dxr2 &lt;option1:option2:&#8230;&gt;</code></dt>
@@ -1604,8 +1575,7 @@ spuaa=20
 <dd> path to the microcode</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <i>TV output</i></dd></dl>
 <dl>
 <dl>
@@ -1613,7 +1583,7 @@ spuaa=20
 <dd> enable 7.5 IRE output mode</dd>
 <dt>no75ire</dt>
 <dd> disable 7.5 IRE output mode (default)</dd>
-<dt>bw&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>bw&nbsp;&nbsp;&nbsp;</dt>
 <dd> b/w TV output</dd>
 <dt>color</dt>
 <dd> color TV output (default)</dd>
@@ -1629,8 +1599,7 @@ spuaa=20
 <dd> set pixel mode to ccir601</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <i>overlay</i></dd></dl>
 <dl>
 <dl>
@@ -1698,8 +1667,7 @@ spuaa=20
 <dd> Use _NETWM_STATE_STAYS_ON_TOP hint if available.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>layer,stays_on_top,above,fullscreen</dt>
@@ -1708,12 +1676,9 @@ spuaa=20
 <dd> Fixes fullscreen switching on OpenBox 1.x.</dd></dl>
 </dl>
 <dt><code>-fs-border-left &lt;pixels&gt;</code></dt>
-<dd>
-</dd><dt><code>-fs-border-right &lt;pixels&gt;</code></dt>
-<dd>
-</dd><dt><code>-fs-border-top &lt;pixels&gt;</code></dt>
-<dd>
-</dd><dt><code>-fs-border-bottom &lt;pixels&gt;</code></dt>
+<dt><code>-fs-border-right &lt;pixels&gt;</code></dt>
+<dt><code>-fs-border-top &lt;pixels&gt;</code></dt>
+<dt><code>-fs-border-bottom &lt;pixels&gt;</code></dt>
 <dd> Specify extra borders in full screen mode. The borders apply to all displayed elements: video, OSD and EOSD. The number of pixels is specified in terms of screen resolution. Currently only supported with by the gl video output driver.</dd>
 <dt><code>-gamma &lt;-100-100&gt;</code></dt>
 <dd> Adjust the gamma of the video signal (default: 0). Not supported by all video output drivers.</dd>
@@ -1746,8 +1711,7 @@ spuaa=20
 <dd> Set the aspect ratio of your monitor or TV screen. A value of 0 disables a previous setting (e.g. in the config file). Overrides the -monitorpixelaspect setting if enabled. </dd>
 <p> <i>EXAMPLE:</i></p>
 <dl>
-<dt>
-</dt><dd> -monitoraspect 4:3 or 1.3333<br/>
+<dd> -monitoraspect 4:3 or 1.3333<br/>
  -monitoraspect 16:9 or 1.7777</dd></dl>
 <dt><code>-monitorpixelaspect &lt;ratio&gt; (also see -aspect)</code></dt>
 <dd> Set the aspect of a single pixel of your monitor or TV screen (default: 1). A value of 1 means square pixels (correct for (almost?) all LCDs).</dd>
@@ -1788,9 +1752,9 @@ spuaa=20
 <dd> Set the window title. Supported by X11-based video output drivers.</dd>
 <dt><code>-use-filename-title (also see -title)</code></dt>
 <dd> Set the window title using the media filename, when not set with -title. Supported by X11-based video output drivers.</dd>
-<dt><code>-vm &nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>-vm &nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Try to change to a different video mode. Supported by the dga, x11, xv, sdl and directx video output drivers. If used with the directx video output driver the -screenw, -screenh, -bpp and -refreshrate options can be used to set the new display mode.</dd>
-<dt><code>-vsync &nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>-vsync &nbsp;&nbsp;</code></dt>
 <dd> Enables VBI for the vesa, dfbmga and svga video output drivers.</dd>
 <dt><code>-wid &lt;window ID&gt; (also see -gui-wid) (X11, OpenGL and DirectX only)</code></dt>
 <dd> This tells MPlayer to attach to an existing window. Useful to embed MPlayer in a browser (e.g. the plugger extension). This option fills the given window completely, thus aspect scaling, panscan, etc are no longer handled by MPlayer but must be managed by the application that created the window.</dd>
@@ -1917,8 +1881,7 @@ spuaa=20
 <dd> Use SMPTE-240M color space.</dd></dl>
 </dl>
 <dt>hqscaling</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>0</dt>
 <dd> Use default VDPAU scaling (default).</dd>
@@ -1962,7 +1925,7 @@ spuaa=20
 <dt>(no)hwaccel</dt>
 <dd> Use hardware accelerated scaler (default: hwaccel).</dd></dl>
 </dl>
-<dt><code>vidix&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>vidix&nbsp;&nbsp;</code></dt>
 <dd> VIDIX (VIDeo Interface for *niX) is an interface to the video acceleration features of different graphics cards. Very fast video output driver on cards that support it.</dd>
 <dl>
 <dl>
@@ -2046,7 +2009,7 @@ spuaa=20
 <dt>&lt;device&gt;</dt>
 <dd> Explicitly choose the fbdev device name to use (default: /dev/fb0).</dd></dl>
 </dl>
-<dt><code>vesa&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>vesa&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Very general video output driver that should work on any VESA VBE 2.0 compatible card.</dd>
 <dl>
 <dl>
@@ -2058,10 +2021,10 @@ spuaa=20
 <dd> Activate the NeoMagic TV out and set it to NTSC norm.</dd>
 <dt>vidix</dt>
 <dd> Use the VIDIX driver.</dd>
-<dt>lvo:&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>lvo:&nbsp;&nbsp;&nbsp;</dt>
 <dd> Activate the Linux Video Overlay on top of VESA mode.</dd></dl>
 </dl>
-<dt><code>svga&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>svga&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Play video using the SVGA library.</dd>
 <dl>
 <dl>
@@ -2073,12 +2036,12 @@ spuaa=20
 <dd> Use only native drawing functions. This avoids direct rendering, OSD and hardware acceleration.</dd>
 <dt>retrace</dt>
 <dd> Force frame switch on vertical retrace. Usable only with -double. It has the same effect as the -vsync option.</dd>
-<dt>sq&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>sq&nbsp;&nbsp;&nbsp;</dt>
 <dd> Try to select a video mode with square pixels.</dd>
 <dt>vidix</dt>
 <dd> Use svga with VIDIX.</dd></dl>
 </dl>
-<dt><code>gl&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>gl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> OpenGL video output driver, simple version. Video size must be smaller than the maximum texture size of your OpenGL implementation. Intended to work even with the most basic OpenGL implementations, but also makes use of newer extensions, which allow support for more colorspaces and direct rendering. For optimal speed try adding the options<br/>
  -dr -noslices<br/>
  The code performs very few checks, so if a feature does not work, this might be because it is not supported by your card/OpenGL implementation even if you do not get any error message. Use glxinfo or a similar tool to display the supported OpenGL extensions.</dd>
@@ -2087,8 +2050,7 @@ spuaa=20
 <dt>backend=&lt;n&gt;</dt>
 <dd> Select the backend/OpenGL implementation to use (default: -1).</dd>
 <dl>
-<dt>
-</dt><dd> -1: Autoselect<br/>
+<dd> -1: Autoselect<br/>
  0: Win32/WGL<br/>
  1: X11/GLX<br/>
  2: SDL<br/>
@@ -2106,8 +2068,7 @@ spuaa=20
 <dt>rectangle=&lt;0,1,2&gt;</dt>
 <dd> Select usage of rectangular textures which saves video RAM, but often is slower (default: 0).</dd>
 <dl>
-<dt>
-</dt><dd> 0: Use power-of-two textures (default).<br/>
+<dd> 0: Use power-of-two textures (default).<br/>
  1: Use the GL_ARB_texture_rectangle extension.<br/>
  2: Use the GL_ARB_texture_non_power_of_two extension. In some cases only supported in software and thus very slow.</dd></dl>
 <dt>swapinterval=&lt;n&gt;</dt>
@@ -2117,8 +2078,7 @@ spuaa=20
 <dt>yuv=&lt;n&gt;</dt>
 <dd> Select the type of YUV to RGB conversion. The default is auto-detection deciding between values 0 and 2.</dd>
 <dl>
-<dt>
-</dt><dd> 0: Use software conversion. Compatible with all OpenGL versions. Provides brightness, contrast and saturation control.<br/>
+<dd> 0: Use software conversion. Compatible with all OpenGL versions. Provides brightness, contrast and saturation control.<br/>
  1: Use register combiners. This uses an nVidia-specific extension (GL_NV_register_combiners). At least three texture units are needed. Provides saturation and hue control. This method is fast but inexact.<br/>
  2: Use a fragment program using the POW instruction. Needs the GL_ARB_fragment_program extension and at least three texture units. Provides brightness, contrast, saturation, hue and gamma control. Gamma can also be set independently for red, green and blue. Method 4 is usually faster.<br/>
  3: Same as 2. They exist as distinct values for legacy reasons, MPlayer now inserts the extra instructions for gamma control on-demand.<br/>
@@ -2193,8 +2153,7 @@ spuaa=20
 <dd> Lowest 16 bit give the 4&#215;4 pattern to use (default: 0x0f0f). Examples to try: 0x0f0f, 0xf0f0: horizontal lines; 0xaaaa, 0x5555: vertical lines; 0xa5a5, 0x5a5a: checkerboard pattern</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> The following options are only useful if writing your own fragment programs.</dd></dl>
+<dd> The following options are only useful if writing your own fragment programs.</dd></dl>
 <dl>
 <dl>
 <dt>customprog=&lt;filename&gt;</dt>
@@ -2209,8 +2168,7 @@ spuaa=20
 <dd> If enabled, mipmaps for the video are automatically generated. This should be useful together with the customprog and the TXB instruction to implement blur filters with a large radius. For most OpenGL implementations this is very slow for any non-RGB formats. Default is disabled.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> Normally there is no reason to use the following options, they mostly exist for testing purposes.</dd></dl>
+<dd> Normally there is no reason to use the following options, they mostly exist for testing purposes.</dd></dl>
 <dl>
 <dl>
 <dt>(no)glfinish</dt>
@@ -2221,8 +2179,7 @@ spuaa=20
 <dd> Number of lines copied to texture in one piece (default: 0). 0 for whole image.<br/>
  <i>NOTE:</i> If YUV colorspace is used (see yuv suboption), special rules apply:</dd>
 <dl>
-<dt>
-</dt><dd> If the decoder uses slice rendering (see -noslices), this setting has no effect, the size of the slices as provided by the decoder is used.<br/>
+<dd> If the decoder uses slice rendering (see -noslices), this setting has no effect, the size of the slices as provided by the decoder is used.<br/>
  If the decoder does not use slice rendering, the default is 16.</dd></dl>
 <dt>(no)osd</dt>
 <dd> Enable or disable support for OSD rendering via OpenGL (default: enabled). This option is for testing; to disable the OSD use -osdlevel 0 instead.</dd>
@@ -2247,22 +2204,22 @@ spuaa=20
 <dt>rows=&lt;n&gt;</dt>
 <dd> Number of text rows to display. Very low values (&lt; 16) will probably fail due to scaler limitations. Values not divisible by 16 may cause issues as well.</dd></dl>
 </dl>
-<dt><code>null&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>null&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Produces no video output. Useful for benchmarking.</dd>
-<dt><code>aa&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>aa&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> ASCII art video output driver that works on a text console.<br/>
  <i>NOTE:</i> The driver does not handle -aspect correctly.<br/>
  <i>HINT:</i> You probably have to specify -monitorpixelaspect. Try &#8216;mplayer -vo aa -monitorpixelaspect 0.5&#8217;.</dd>
-<dt><code>caca&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>caca&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Color ASCII art video output driver that works on a text console.</dd>
-<dt><code>bl&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>bl&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Video playback using the Blinkenlights UDP protocol. This driver is highly hardware specific.</dd>
 <dl>
 <dl>
 <dt>&lt;subdevice&gt;</dt>
 <dd> Explicitly choose the Blinkenlights subdevice driver to use. It is something like arcade:host=localhost:2323 or hdl:file=name1,file=name2. You must specify a subdevice.</dd></dl>
 </dl>
-<dt><code>ggi&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>ggi&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> GGI graphics system video output driver</dd>
 <dl>
 <dl>
@@ -2362,8 +2319,7 @@ spuaa=20
 <dt>norm=&lt;norm&gt;</dt>
 <dd> Specifies the TV norm.</dd>
 <dl>
-<dt>
-</dt><dd> 0: Does not change current norm (default).<br/>
+<dd> 0: Does not change current norm (default).<br/>
  1: Auto-adjust using PAL/NTSC.<br/>
  2: Auto-adjust using PAL/PAL-60.<br/>
  3: PAL<br/>
@@ -2431,8 +2387,7 @@ spuaa=20
 <dd> Write the output to &lt;filename&gt; instead of the default stream.yuv.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <i>NOTE:</i> If you do not specify any option the output is progressive (i.e. not interlaced).</dd></dl>
 <dt><code>gif89a&nbsp;</code></dt>
 <dd> Output each frame into a single animated GIF file in the current directory. It supports only RGB format with 24 bpp and the output is converted to 256 colors.</dd>
@@ -2444,14 +2399,12 @@ spuaa=20
 <dd> Specify the output filename (default: ./out.gif).</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <i>NOTE:</i> You must specify the framerate before the filename or the framerate will be part of the filename. </p>
 <p> <i>EXAMPLE:</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> mplayer video.nut -vo gif89a:fps=15:output=test.gif</dd></dl>
-<dt><code>jpeg&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dd> mplayer video.nut -vo gif89a:fps=15:output=test.gif</dd></dl>
+<dt><code>jpeg&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Output each frame into a JPEG file in the current directory. Each file takes the frame number padded with leading zeros as name.</dd>
 <dl>
 <dl>
@@ -2472,17 +2425,17 @@ spuaa=20
 <dt>maxfiles=&lt;value&gt; (subdirs only)</dt>
 <dd> Maximum number of files to be saved per subdirectory. Must be equal to or larger than 1 (default: 1000).</dd></dl>
 </dl>
-<dt><code>pnm&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>pnm&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Output each frame into a PNM file in the current directory. Each file takes the frame number padded with leading zeros as name. It supports PPM, PGM and PGMYUV files in both raw and ASCII mode. Also see <a href="/docs/linux/man/5-pnm/">pnm</a>(5), <a href="/docs/linux/man/5-ppm/">ppm</a>(5) and <a href="/docs/linux/man/5-pgm/">pgm</a>(5).</dd>
 <dl>
 <dl>
-<dt>ppm&nbsp;<wbr>&nbsp;</dt>
+<dt>ppm&nbsp;&nbsp;</dt>
 <dd> Write PPM files (default).</dd>
-<dt>pgm&nbsp;<wbr>&nbsp;</dt>
+<dt>pgm&nbsp;&nbsp;</dt>
 <dd> Write PGM files.</dd>
 <dt>pgmyuv</dt>
 <dd> Write PGMYUV files. PGMYUV is like PGM, but it also contains the U and V plane, appended at the bottom of the picture.</dd>
-<dt>raw&nbsp;<wbr>&nbsp;</dt>
+<dt>raw&nbsp;&nbsp;</dt>
 <dd> Write PNM files in raw mode (default).</dd>
 <dt>ascii</dt>
 <dd> Write PNM files in ASCII mode.</dd>
@@ -2493,7 +2446,7 @@ spuaa=20
 <dt>maxfiles=&lt;value&gt; (subdirs only)</dt>
 <dd> Maximum number of files to be saved per subdirectory. Must be equal to or larger than 1 (default: 1000).</dd></dl>
 </dl>
-<dt><code>png&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>png&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Output each frame into a PNG file in the current directory. Each file takes the frame number padded with leading zeros as name. 24bpp RGB and BGR formats are supported.</dd>
 <dl>
 <dl>
@@ -2506,7 +2459,7 @@ spuaa=20
 <dt>alpha</dt>
 <dd> Create PNG files with an alpha channel. Note that MPlayer in general does not support alpha, so this will only be useful in some rare cases.</dd></dl>
 </dl>
-<dt><code>mng&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>mng&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Output video into an animated MNG file using 24 bpp RGB images with lossless compression.</dd>
 <dl>
 <dl>
@@ -2514,18 +2467,15 @@ spuaa=20
 <dd> Specify the output filename (default: out.mng).</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <i>EXAMPLE:</i></dd></dl>
 <dl>
-<dt>
-</dt><dd> mplayer video.mkv -vo mng:output=test.mng</dd></dl>
-<dt><code>tga&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dd> mplayer video.mkv -vo mng:output=test.mng</dd></dl>
+<dt><code>tga&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Output each frame into a Targa file in the current directory. Each file takes the frame number padded with leading zeros as name. The purpose of this video output driver is to have a simple lossless image writer to use without any external library. It supports the BGR[A] color format, with 15, 24 and 32 bpp. You can force a particular format with the format video filter. </dd>
 <p> <i>EXAMPLE:</i></p>
 <dl>
-<dt>
-</dt><dd> mplayer video.nut -vf format=bgr15 -vo tga</dd></dl>
+<dd> mplayer video.nut -vf format=bgr15 -vo tga</dd></dl>
 </dl>
 <h2>DECODING/FILTERING OPTIONS</h2>
 <dl>
@@ -2553,8 +2503,7 @@ spuaa=20
 <dt>force=&lt;0-7&gt;</dt>
 <dd> Forces the insertion of audio filters to one of the following:</dd>
 <dl>
-<dt>
-</dt><dd> 0: Use completely automatic filter insertion (currently identical to 1).<br/>
+<dd> 0: Use completely automatic filter insertion (currently identical to 1).<br/>
  1: Optimize for accuracy (default).<br/>
  2: Optimize for speed. <i>Warning:</i> Some features in the audio filters may silently fail, and the sound quality may drop.<br/>
  3: Use no automatic insertion of filters and no optimization. <i>Warning:</i> It may be possible to crash MPlayer using this setting.<br/>
@@ -2580,8 +2529,7 @@ spuaa=20
 <dd> Override movie aspect ratio, in case aspect information is incorrect or missing in the file being played. </dd>
 <p> <i>EXAMPLE:</i></p>
 <dl>
-<dt>
-</dt><dd> -aspect 4:3 or -aspect 1.3333<br/>
+<dd> -aspect 4:3 or -aspect 1.3333<br/>
  -aspect 16:9 or -aspect 1.7777</dd></dl>
 <dt><code>-noaspect</code></dt>
 <dd> Disable automatic movie aspect ratio compensation.</dd>
@@ -2602,11 +2550,9 @@ spuaa=20
 <dd> Specify libavcodec decoding parameters. Separate multiple options with a colon. </dd>
 <p> <i>EXAMPLE:</i></p>
 <dl>
-<dt>
-</dt><dd> -lavdopts gray:skiploopfilter=all:skipframe=nonref</dd></dl>
+<dd> -lavdopts gray:skiploopfilter=all:skipframe=nonref</dd></dl>
 <dl>
-<dt>
-</dt><dd> Available options are:</dd></dl>
+<dd> Available options are:</dd></dl>
 <dl>
 <dl>
 <dt>bitexact</dt>
@@ -2614,8 +2560,7 @@ spuaa=20
 <dt>bug=&lt;value&gt;</dt>
 <dd> Manually work around encoder bugs.</dd>
 <dl>
-<dt>
-</dt><dd> 0: nothing<br/>
+<dd> 0: nothing<br/>
  1: autodetect bugs (default)<br/>
  2 (msmpeg4v3): some old lavc generated msmpeg4v3 files (no autodetection)<br/>
  4 (mpeg4): Xvid interlacing bug (autodetected if fourcc==XVIX)<br/>
@@ -2630,8 +2575,7 @@ spuaa=20
 <dt>debug=&lt;value&gt;</dt>
 <dd> Display debugging information.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  0: disabled<br/>
  1: picture info<br/>
  2: rate control<br/>
@@ -2651,15 +2595,13 @@ spuaa=20
 <dt>ec=&lt;value&gt;</dt>
 <dd> Set error concealment strategy.</dd>
 <dl>
-<dt>
-</dt><dd> 1: Use strong deblock filter for damaged MBs.<br/>
+<dd> 1: Use strong deblock filter for damaged MBs.<br/>
  2: iterative motion vector (MV) search (slow)<br/>
  3: all (default)</dd></dl>
 <dt>er=&lt;value&gt;</dt>
 <dd> Set error resilience strategy.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  0: disabled<br/>
  1: careful (Should work with broken encoders.)<br/>
  2: normal (default) (Works with compliant encoders.)<br/>
@@ -2674,23 +2616,20 @@ spuaa=20
 <dt>lowres=&lt;number&gt;[,&lt;w&gt;]</dt>
 <dd> Decode at lower resolutions. Low resolution decoding is not supported by all codecs, and it will often result in ugly artifacts. This is not a bug, but a side effect of not decoding at full resolution.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  0: disabled<br/>
  1: 1/2 resolution<br/>
  2: 1/4 resolution<br/>
  3: 1/8 resolution</dd></dl>
 <dl>
-<dt>
-</dt><dd> If &lt;w&gt; is specified lowres decoding will be used only if the width of the video is major than or equal to &lt;w&gt;.</dd></dl>
+<dd> If &lt;w&gt; is specified lowres decoding will be used only if the width of the video is major than or equal to &lt;w&gt;.</dd></dl>
 <p> <code>o=&lt;key&gt;=&lt;value&gt;[,&lt;key&gt;=&lt;value&gt;[,&#8230;]]</code> Pass AVOptions to libavcodec decoder. Note, a patch to make the o= unneeded and pass all unknown options through the AVOption system is welcome. A full list of AVOptions can be found in the FFmpeg manual. Note that some options may conflict with MEncoder options. </p>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>o=debug=pict</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dt>sb=&lt;number&gt; (MPEG-2 only)</dt>
 <dd> Skip the given number of macroblock rows at the bottom.</dd>
@@ -2700,8 +2639,7 @@ spuaa=20
 <dd> Skips the loop filter (AKA deblocking) during H.264 decoding. Since the filtered frame is supposed to be used as reference for decoding dependent frames this has a worse effect on quality than not doing deblocking on e.g. MPEG-2 video. But at least for high bitrate HDTV this provides a big speedup with no visible quality loss. </dd>
 <p> &lt;skipvalue&gt; can be either one of the following:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  none: Never skip.<br/>
  default: Skip useless processing steps (e.g. 0 size packets in AVI).<br/>
  nonref: Skip frames that are not referenced (i.e. not used for decoding other frames, the error cannot &quot;build up&quot;).<br/>
@@ -2717,8 +2655,7 @@ spuaa=20
 <dt>vismv=&lt;value&gt;</dt>
 <dd> Visualize motion vectors.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  0: disabled<br/>
  1: Visualize forward predicted MVs of P-frames.<br/>
  2: Visualize forward predicted MVs of B-frames.<br/>
@@ -2742,8 +2679,7 @@ spuaa=20
 <dd> Specifies software scaler parameters. </dd>
 <p> <i>EXAMPLE:</i></p>
 <dl>
-<dt>
-</dt><dd> -vf scale -ssf lgb=3.0</dd></dl>
+<dd> -vf scale -ssf lgb=3.0</dd></dl>
 <dl>
 <dl>
 <dt>lgb=&lt;0-100&gt;</dt>
@@ -2799,8 +2735,7 @@ spuaa=20
 <dd> natural bicubic spline</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>NOTE:</i> Some -sws options are tunable. The description of the scale video filter has further information.</dd></dl>
+<dd> <i>NOTE:</i> Some -sws options are tunable. The description of the scale video filter has further information.</dd></dl>
 <dt><code>-vc &lt;[-|+]codec1,[-|+]codec2,&#8230;[,]&gt;</code></dt>
 <dd> Specify a priority list of video codecs to be used, according to their codec name in codecs.conf. Use a &#8216;-&#8216; before the codec name to omit it. Use a &#8216;+&#8217; before the codec name to force it, this will likely crash! If the list has a trailing &#8216;,&#8217; MPlayer will fall back on codecs not contained in the list.<br/>
  <i>NOTE:</i> See -vc help for a full list of available codecs. </dd>
@@ -2845,18 +2780,16 @@ spuaa=20
 <dd> Adds artificial film grain to the video. May increase perceived quality, while lowering true quality.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> rendering methods:</dd></dl>
+<dd> rendering methods:</dd></dl>
 <dl>
 <dl>
-<dt>dr2&nbsp;<wbr>&nbsp;</dt>
+<dt>dr2&nbsp;&nbsp;</dt>
 <dd> Activate direct rendering method 2.</dd>
 <dt>nodr2</dt>
 <dd> Deactivate direct rendering method 2.</dd></dl>
 </dl>
 <dt><code>-xy &lt;value&gt; (also see -zoom)</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>value&lt;=8</dt>
 <dd> Scale image by factor &lt;value&gt;.</dd>
@@ -2865,7 +2798,7 @@ spuaa=20
 </dl>
 <dt><code>-y &lt;y&gt; (also see -zoom) (MPlayer only)</code></dt>
 <dd> Scale image to height &lt;y&gt; (if software/hardware scaling is available). Disables aspect calculations.</dd>
-<dt><code>-zoom&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>-zoom&nbsp;&nbsp;</code></dt>
 <dd> Allow software scaling, where available. This will allow scaling with output drivers (like x11, fbdev) that do not support hardware scaling where MPlayer disables scaling by default for performance reasons.</dd></dl>
 <h2>AUDIO FILTERS</h2>
 <p> Audio filters allow you to modify the audio stream and its properties. The syntax is:</p>
@@ -2897,15 +2830,13 @@ spuaa=20
 <dt>&lt;type&gt;</dt>
 <dd> Select which resampling method to use.</dd>
 <dl>
-<dt>
-</dt><dd> 0: linear interpolation (fast, poor quality especially when upsampling)<br/>
+<dd> 0: linear interpolation (fast, poor quality especially when upsampling)<br/>
  1: polyphase filterbank and integer processing<br/>
  2: polyphase filterbank and floating point processing (slow, best quality)</dd></dl>
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>mplayer -af resample=44100:0:0</dt>
@@ -2935,7 +2866,7 @@ spuaa=20
 <dd> Output raw AC-3 stream if zero or not set, output to S/PDIF for passthrough when &lt;tospdif&gt; is set non-zero.</dd>
 <dt>&lt;bitrate&gt;</dt>
 <dd> The bitrate to encode the AC-3 stream. Set it to either 384 or 384000 to get 384kbits. Valid values: 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;320, 384, 448, 512, 576, 640 Default bitrate is based on the input channel number: 1ch: 96, 2ch: 192, 3ch: 224, 4ch: 384, 5ch: 448, 6ch: 448</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;320, 384, 448, 512, 576, 640 Default bitrate is based on the input channel number: 1ch: 96, 2ch: 192, 3ch: 224, 4ch: 384, 5ch: 448, 6ch: 448</dd>
 <dt>&lt;minchn&gt;</dt>
 <dd> If the input channel number is less than &lt;minchn&gt;, the filter will detach itself (default: 5).</dd></dl>
 </dl>
@@ -2977,59 +2908,43 @@ spuaa=20
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> If fcut or feed options are specified together with a profile, they will be applied on top of the selected profile.</dd></dl>
+<dd> If fcut or feed options are specified together with a profile, they will be applied on top of the selected profile.</dd></dl>
 <dt><code>hrtf[=flag]</code></dt>
 <dd> Head-related transfer function: Converts multichannel audio to 2 channel output for headphones, preserving the spatiality of the sound. </dd>
 <dl>
 <dl>
 <dt>Flag Meaning</dt>
-<dd>
-</dd><dt>m matrix decoding of the rear channel</dt>
-<dd>
-</dd><dt>s 2-channel matrix decoding</dt>
-<dd>
-</dd><dt>0 no matrix decoding (default)</dt>
-<dd></dd></dl>
+<dt>m matrix decoding of the rear channel</dt>
+<dt>s 2-channel matrix decoding</dt>
+<dt>0 no matrix decoding (default)</dt>
+</dl>
 </dl>
 <dt><code>equalizer=[g1:g2:g3:&#8230;:g10]</code></dt>
 <dd> 10 octave band graphic equalizer, implemented using 10 IIR band pass filters. This means that it works regardless of what type of audio is being played back. The center frequencies for the 10 bands are: </dd>
 <dl>
 <dl>
 <dt>No. frequency</dt>
-<dd>
-</dd><dt>0 31.25 Hz</dt>
-<dd>
-</dd><dt>1 62.50 Hz</dt>
-<dd>
-</dd><dt>2 125.00 Hz</dt>
-<dd>
-</dd><dt>3 250.00 Hz</dt>
-<dd>
-</dd><dt>4 500.00 Hz</dt>
-<dd>
-</dd><dt>5 1.00 kHz</dt>
-<dd>
-</dd><dt>6 2.00 kHz</dt>
-<dd>
-</dd><dt>7 4.00 kHz</dt>
-<dd>
-</dd><dt>8 8.00 kHz</dt>
-<dd>
-</dd><dt>9 16.00 kHz</dt>
-<dd></dd></dl>
+<dt>0 31.25 Hz</dt>
+<dt>1 62.50 Hz</dt>
+<dt>2 125.00 Hz</dt>
+<dt>3 250.00 Hz</dt>
+<dt>4 500.00 Hz</dt>
+<dt>5 1.00 kHz</dt>
+<dt>6 2.00 kHz</dt>
+<dt>7 4.00 kHz</dt>
+<dt>8 8.00 kHz</dt>
+<dt>9 16.00 kHz</dt>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> If the sample rate of the sound being played is lower than the center frequency for a frequency band, then that band will be disabled. A known bug with this filter is that the characteristics for the uppermost band are not completely symmetric if the sample rate is close to the center frequency of that band. This problem can be worked around by upsampling the sound using the resample filter before it reaches this filter.</dd></dl>
+<dd> If the sample rate of the sound being played is lower than the center frequency for a frequency band, then that band will be disabled. A known bug with this filter is that the characteristics for the uppermost band are not completely symmetric if the sample rate is close to the center frequency of that band. This problem can be worked around by upsampling the sound using the resample filter before it reaches this filter.</dd></dl>
 <dl>
 <dl>
 <dt>&lt;g1&gt;:&lt;g2&gt;:&lt;g3&gt;:&#8230;:&lt;g10&gt;</dt>
 <dd> floating point numbers representing the gain in dB for each frequency band (-12-12)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>mplayer -af equalizer=11:11:10:5:0:-12:0:5:12:12 media.avi</dt>
@@ -3047,8 +2962,7 @@ spuaa=20
 <dd> Pairs of numbers between 0 and 7 that define where to route each channel.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>mplayer -af channels=4:4:0:1:1:0:2:2:3:3 media.avi</dt>
@@ -3069,15 +2983,14 @@ spuaa=20
  <i>NOTE:</i> This filter is not reentrant and can therefore only be enabled once for every audio stream.</dd>
 <dl>
 <dl>
-<dt>&lt;v&gt;&nbsp;<wbr>&nbsp;</dt>
+<dt>&lt;v&gt;&nbsp;&nbsp;</dt>
 <dd> Sets the desired gain in dB for all channels in the stream from -200dB to +60dB, where -200dB mutes the sound completely and +60dB equals a gain of 1000 (default: 0).</dd>
 <dt>&lt;sc&gt;&nbsp;</dt>
 <dd> Turns soft clipping on (1) or off (0). Soft-clipping can make the sound more smooth if very high volume levels are used. Enable this option if the dynamic range of the loudspeakers is very low.<br/>
  <i>WARNING:</i> This feature creates distortion and should be considered a last resort.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>mplayer -af volume=10.1:0 media.avi</dt>
@@ -3087,14 +3000,13 @@ spuaa=20
 <dd> Mixes channels arbitrarily. Basically a combination of the volume and the channels filter that can be used to down-mix many channels to only a few, e.g. stereo to mono or vary the &quot;width&quot; of the center speaker in a surround sound system. This filter is hard to use, and will require some tinkering before the desired result is obtained. The number of options for this filter depends on the number of output channels. An example how to downmix a six-channel file to two channels with this filter can be found in the examples section near the end.</dd>
 <dl>
 <dl>
-<dt>&lt;n&gt;&nbsp;<wbr>&nbsp;</dt>
+<dt>&lt;n&gt;&nbsp;&nbsp;</dt>
 <dd> number of output channels (1-8)</dd>
 <dt>&lt;Lij&gt;</dt>
 <dd> How much of input channel i is mixed into output channel j (0-1). So in principle you first have n numbers saying what to do with the first input channel, then n numbers that act on the second input channel etc. If you do not specify any numbers for some input channels, 0 is assumed.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>mplayer -af pan=1:0.5:0.5 media.avi</dt>
@@ -3113,8 +3025,7 @@ spuaa=20
 <dd> Determines the channel number in which to insert the sub-channel audio. Channel number can be between 0 and 7 (default: 5). Observe that the number of channels will automatically be increased to &lt;ch&gt; if necessary.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>mplayer -af sub=100:4 -channels 5 media.avi</dt>
@@ -3135,8 +3046,7 @@ spuaa=20
 <dd> delay time in ms for the rear speakers (0 to 1000) (default: 20) This delay should be set as follows: If d1 is the distance from the listening position to the front speakers and d2 is the distance from the listening position to the rear speakers, then the delay should be set to 15ms if d1 &lt;= d2 and to 15 + 5*(d1-d2) if d1 &gt; d2.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>mplayer -af surround=15 -channels 4 media.avi</dt>
@@ -3150,8 +3060,7 @@ spuaa=20
 <dd> The delay in ms that should be imposed on each channel (floating point number between 0 and 1000).</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> To calculate the required delay for the different channels do as follows:</dd>
+<dd> To calculate the required delay for the different channels do as follows:</dd>
 <dl>
 <dt>1.</dt>
 <dd> Measure the distance to the loudspeakers in meters in relation to your listening position, giving you the distances s1 to s5 (for a 5.1 system). There is no point in compensating for the subwoofer (you will not hear the difference anyway).</dd>
@@ -3161,8 +3070,7 @@ spuaa=20
 <dd> Calculate the required delays in ms as d[i] = 1000*s[i]/342; i = 1&#8230;5.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>mplayer -af delay=10.5:10.5:0:0:7:0 media.avi</dt>
@@ -3185,8 +3093,7 @@ int nch                        /*number of channels*/
 <dd> number of samples per channel (default: 512)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>mplayer -af export=/tmp/mplayer-af_export:1024 media.avi</dt>
@@ -3206,8 +3113,7 @@ int nch                        /*number of channels*/
 <dt>&lt;method&gt;</dt>
 <dd> Sets the used method.</dd>
 <dl>
-<dt>
-</dt><dd> 1: Use a single sample to smooth the variations via the standard weighted mean over past samples (default).<br/>
+<dd> 1: Use a single sample to smooth the variations via the standard weighted mean over past samples (default).<br/>
  2: Use several samples to smooth the variations via the standard weighted mean over past samples.</dd></dl>
 <dt>&lt;target&gt;</dt>
 <dd> Sets the target amplitude as a fraction of the maximum for the sample type (default: 0.25).</dd></dl>
@@ -3223,9 +3129,9 @@ int nch                        /*number of channels*/
 <dt>&lt;controls&gt;</dt>
 <dd> Controls are zero or more floating point values that determine the behavior of the loaded plugin (for example delay, threshold or gain). In verbose mode (add -v to the MPlayer command line), all available controls and their valid ranges are printed. This eliminates the use of &#8216;analyseplugin&#8217; from the LADSPA SDK.</dd></dl>
 </dl>
-<dt><code>comp&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>comp&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Compressor/expander filter usable for microphone input. Prevents artifacts on very loud sound and raises the volume on very low sound. This filter is untested, maybe even unusable.</dd>
-<dt><code>gate&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>gate&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Noise gate filter similar to the comp audio filter. This filter is untested, maybe even unusable.</dd>
 <dt><code>karaoke</code></dt>
 <dd> Simple voice removal filter exploiting the fact that voice is usually recorded with mono gear and later &#8216;center&#8217; mixed onto the final audio stream. Beware that this filter will turn your signal into mono. Works well for 2 channel tracks; do not bother trying it on anything but 2 channel stereo.</dd>
@@ -3258,8 +3164,7 @@ int nch                        /*number of channels*/
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>mplayer -af scaletempo -speed 1.2 media.ogg</dt>
@@ -3273,7 +3178,7 @@ int nch                        /*number of channels*/
 <dt>mplayer -af scaletempo=scale=1.2:speed=pitch audio.ogg</dt>
 <dd> Would playback audio file at 1.2x normal speed, with audio at normal pitch. Changing playback speed, would change pitch, leaving audio tempo at 1.2x.</dd></dl>
 </dl>
-<dt><code>stats&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>stats&nbsp;&nbsp;</code></dt>
 <dd> Collects and prints statistics about the audio stream, especially the volume. These statistics are especially intended to help adjusting the volume while avoiding clipping. The volumes are printed in dB and compatible with the volume audio filter, they are always rounded towards -0dB. </dd>
 <p> The &#8216;n_samples&#8217; field is the total number of samples seen by the filter. The &#8216;mean_volume&#8217; field is the root mean square. The &#8216;max_volume&#8217; field is exactly what it says. The &#8216;histogram_Xdb&#8217; fields count how many samples were at -XdB, for X just below max_volume. </p>
 <p> For example, if max_volume is -7dB and histogram_7dB is 19, &#8216;volume=7&#8217; will not cause clipping and &#8216;volume=8&#8217; will cause clipping on exactly 19 samples.</dl>
@@ -3345,13 +3250,12 @@ int nch                        /*number of channels*/
 </dl>
 <dt>&lt;x&gt;,&lt;y&gt;</dt>
 <dd> position of original image on the expanded image (default: center)</dd>
-<dt>&lt;o&gt;&nbsp;<wbr>&nbsp;</dt>
+<dt>&lt;o&gt;&nbsp;&nbsp;</dt>
 <dd> OSD/subtitle rendering</dd>
 <dl>
-<dt>
-</dt><dd> 0: disable (default)<br/>
+<dd> 0: disable (default)<br/>
  1: enable</dd></dl>
-<dt>&lt;a&gt;&nbsp;<wbr>&nbsp;</dt>
+<dt>&lt;a&gt;&nbsp;&nbsp;</dt>
 <dd> Expands to fit an aspect instead of a resolution (default: 0). </dd>
 <p> <i>EXAMPLE:</i></p>
 <dl>
@@ -3359,7 +3263,7 @@ int nch                        /*number of channels*/
 <dt>expand=800:::::4/3</dt>
 <dd> Expands to 800&#215;600, unless the source is higher resolution, in which case it expands to fill a 4/3 aspect.</dd></dl>
 </dl>
-<dt>&lt;r&gt;&nbsp;<wbr>&nbsp;</dt>
+<dt>&lt;r&gt;&nbsp;&nbsp;</dt>
 <dd> Rounds up to make both width and height divisible by &lt;r&gt; (default: 1).</dd></dl>
 </dl>
 <dt><code>flip (also see -flip)</code></dt>
@@ -3387,9 +3291,8 @@ int nch                        /*number of channels*/
 <dd> scaled width/height (default: original width/height)<br/>
  <i>NOTE:</i> If -zoom is used, and underlying filters (including libvo) are incapable of scaling, it defaults to d_width/d_height!</dd>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;0:&nbsp;<wbr>&nbsp;<wbr>&nbsp;scaled d_width/d_height<br/>
+<dd>
+&nbsp;0:&nbsp;&nbsp;&nbsp;scaled d_width/d_height<br/>
  -1: original width/height<br/>
  -2: Calculate w/h using the other dimension and the prescaled aspect ratio.<br/>
  -3: Calculate w/h using the other dimension and the original aspect ratio.<br/>
@@ -3397,22 +3300,19 @@ int nch                        /*number of channels*/
 <dt>&lt;interlaced&gt;</dt>
 <dd> Toggle interlaced scaling.</dd>
 <dl>
-<dt>
-</dt><dd> 0: off (default)<br/>
+<dd> 0: off (default)<br/>
  1: on</dd></dl>
 <dt>&lt;chr_drop&gt;</dt>
 <dd> chroma skipping</dd>
 <dl>
-<dt>
-</dt><dd> 0: Use all available input lines for chroma.<br/>
+<dd> 0: Use all available input lines for chroma.<br/>
  1: Use only every 2. input line for chroma.<br/>
  2: Use only every 4. input line for chroma.<br/>
  3: Use only every 8. input line for chroma.</dd></dl>
 <dt>&lt;par&gt;[:&lt;par2&gt;] (also see -sws)</dt>
 <dd> Set some scaling parameters depending on the type of scaler selected with -sws.</dd>
 <dl>
-<dt>
-</dt><dd> -sws 2 (bicubic): B (blurring) and C (ringing)<br/>
+<dd> -sws 2 (bicubic): B (blurring) and C (ringing)<br/>
  0.00:0.60 default<br/>
  0.00:0.75 VirtualDub&#8217;s &quot;precise bicubic&quot;<br/>
  0.00:0.50 Catmull-Rom spline<br/>
@@ -3423,8 +3323,7 @@ int nch                        /*number of channels*/
 <dt>&lt;presize&gt;</dt>
 <dd> Scale to preset sizes.</dd>
 <dl>
-<dt>
-</dt><dd> qntsc: 352&#215;240 (NTSC quarter screen)<br/>
+<dd> qntsc: 352&#215;240 (NTSC quarter screen)<br/>
  qpal: 352&#215;288 (PAL quarter screen)<br/>
  ntsc: 720&#215;480 (standard NTSC)<br/>
  pal: 720&#215;576 (standard PAL)<br/>
@@ -3433,15 +3332,13 @@ int nch                        /*number of channels*/
 <dt>&lt;noup&gt;</dt>
 <dd> Disallow upscaling past the original dimensions.</dd>
 <dl>
-<dt>
-</dt><dd> 0: Allow upscaling (default).<br/>
+<dd> 0: Allow upscaling (default).<br/>
  1: Disallow upscaling if one dimension exceeds its original value.<br/>
  2: Disallow upscaling if both dimensions exceed their original values.</dd></dl>
 <dt>&lt;arnd&gt;</dt>
 <dd> Accurate rounding for the vertical scaler, which may be faster or slower than the default rounding.</dd>
 <dl>
-<dt>
-</dt><dd> 0: Disable accurate rounding (default).<br/>
+<dd> 0: Disable accurate rounding (default).<br/>
  1: Enable accurate rounding.</dd></dl>
 </dl>
 </dl>
@@ -3452,9 +3349,8 @@ int nch                        /*number of channels*/
 <dt>&lt;w&gt;,&lt;h&gt;</dt>
 <dd> New display width and height. Can also be these special values:</dd>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;0:&nbsp;<wbr>&nbsp;<wbr>&nbsp;original display width and height<br/>
+<dd>
+&nbsp;0:&nbsp;&nbsp;&nbsp;original display width and height<br/>
  -1: original video width and height (default)<br/>
  -2: Calculate w/h using the other dimension and the original display aspect ratio.<br/>
  -3: Calculate w/h using the other dimension and the original video aspect ratio.</dd></dl>
@@ -3467,8 +3363,7 @@ int nch                        /*number of channels*/
 <dt>&lt;aspect-method&gt;</dt>
 <dd> Modifies width and height according to original aspect ratios.</dd>
 <dl>
-<dt>
-</dt><dd> -1: Ignore original aspect ratio (default). </dd>
+<dd> -1: Ignore original aspect ratio (default). </dd>
 <p>&nbsp;0: Keep display aspect ratio by using&nbsp;&lt;w&gt;&nbsp;and&nbsp;&lt;h&gt;&nbsp;as maximum resolution. </p>
 <p>&nbsp;1: Keep display aspect ratio by using&nbsp;&lt;w&gt;&nbsp;and&nbsp;&lt;h&gt;&nbsp;as minimum resolution. </p>
 <p>&nbsp;2: Keep video aspect ratio by using&nbsp;&lt;w&gt;&nbsp;and&nbsp;&lt;h&gt;&nbsp;as maximum resolution. </p>
@@ -3479,10 +3374,10 @@ int nch                        /*number of channels*/
 <dt>dsize=800:600:0</dt>
 <dd> Specifies a display resolution of at most 800&#215;600, or smaller, in order to keep aspect.</dd></dl>
 </dl>
-<dt>&lt;r&gt;&nbsp;<wbr>&nbsp;</dt>
+<dt>&lt;r&gt;&nbsp;&nbsp;</dt>
 <dd> Rounds up to make both width and height divisible by &lt;r&gt; (default: 1).</dd></dl>
 </dl>
-<dt><code>yvu9&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>yvu9&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Forces software YVU9 to YV12 colorspace conversion. Deprecated in favor of the software scaler.</dd>
 <dt><code>yuvcsp&nbsp;</code></dt>
 <dd> Clamps YUV color values to the CCIR 601 range without doing real conversion.</dd>
@@ -3524,8 +3419,7 @@ int nch                        /*number of channels*/
 <dd> Do chrominance filtering only (no luminance).</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  <i>NOTE:</i> -pphelp shows a list of available subfilters. </dd>
 <p> Available subfilters are</dl>
 <dl>
@@ -3533,26 +3427,22 @@ int nch                        /*number of channels*/
 <dt>hb/hdeblock[:difference[:flatness]]</dt>
 <dd> horizontal deblocking filter</dd>
 <dl>
-<dt>
-</dt><dd> &lt;difference&gt;: Difference factor where higher values mean more deblocking (default: 32).<br/>
+<dd> &lt;difference&gt;: Difference factor where higher values mean more deblocking (default: 32).<br/>
  &lt;flatness&gt;: Flatness threshold where lower values mean more deblocking (default: 39).</dd></dl>
 <dt>vb/vdeblock[:difference[:flatness]]</dt>
 <dd> vertical deblocking filter</dd>
 <dl>
-<dt>
-</dt><dd> &lt;difference&gt;: Difference factor where higher values mean more deblocking (default: 32).<br/>
+<dd> &lt;difference&gt;: Difference factor where higher values mean more deblocking (default: 32).<br/>
  &lt;flatness&gt;: Flatness threshold where lower values mean more deblocking (default: 39).</dd></dl>
 <dt>ha/hadeblock[:difference[:flatness]]</dt>
 <dd> accurate horizontal deblocking filter</dd>
 <dl>
-<dt>
-</dt><dd> &lt;difference&gt;: Difference factor where higher values mean more deblocking (default: 32).<br/>
+<dd> &lt;difference&gt;: Difference factor where higher values mean more deblocking (default: 32).<br/>
  &lt;flatness&gt;: Flatness threshold where lower values mean more deblocking (default: 39).</dd></dl>
 <dt>va/vadeblock[:difference[:flatness]]</dt>
 <dd> accurate vertical deblocking filter</dd>
 <dl>
-<dt>
-</dt><dd> &lt;difference&gt;: Difference factor where higher values mean more deblocking (default: 32).<br/>
+<dd> &lt;difference&gt;: Difference factor where higher values mean more deblocking (default: 32).<br/>
  &lt;flatness&gt;: Flatness threshold where lower values mean more deblocking (default: 39).</dd></dl>
 <p> The horizontal and vertical deblocking filters share the difference and flatness values so you cannot set different horizontal and vertical thresholds. </p>
 <dt>h1/x1hdeblock</dt>
@@ -3564,15 +3454,13 @@ int nch                        /*number of channels*/
 <dt>tn/tmpnoise[:threshold1[:threshold2[:threshold3]]]</dt>
 <dd> temporal noise reducer</dd>
 <dl>
-<dt>
-</dt><dd> &lt;threshold1&gt;: larger -&gt; stronger filtering<br/>
+<dd> &lt;threshold1&gt;: larger -&gt; stronger filtering<br/>
  &lt;threshold2&gt;: larger -&gt; stronger filtering<br/>
  &lt;threshold3&gt;: larger -&gt; stronger filtering</dd></dl>
 <dt>al/autolevels[:f/fullyrange]</dt>
 <dd> automatic brightness / contrast correction</dd>
 <dl>
-<dt>
-</dt><dd> f/fullyrange: Stretch luminance to (0-255).</dd></dl>
+<dd> f/fullyrange: Stretch luminance to (0-255).</dd></dl>
 <dt>lb/linblenddeint</dt>
 <dd> Linear blend deinterlacing filter that deinterlaces the given block by filtering all lines with a (1 2 1) filter.</dd>
 <dt>li/linipoldeint</dt>
@@ -3588,18 +3476,16 @@ int nch                        /*number of channels*/
 <dt>fq/forceQuant[:quantizer]</dt>
 <dd> Overrides the quantizer table from the input with the constant quantizer you specify.</dd>
 <dl>
-<dt>
-</dt><dd> &lt;quantizer&gt;: quantizer to use</dd></dl>
+<dd> &lt;quantizer&gt;: quantizer to use</dd></dl>
 <dt>de/default</dt>
 <dd> default pp filter combination (hb:a,vb:a,dr:a)</dd>
 <dt>fa/fast</dt>
 <dd> fast pp filter combination (h1:a,v1:a,dr:a)</dd>
-<dt>ac&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>ac&nbsp;&nbsp;&nbsp;</dt>
 <dd> high quality pp filter combination (ha:a:128:7,va:a,dr:a)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
@@ -3674,8 +3560,7 @@ int nch                        /*number of channels*/
 <dt>&lt;equation&gt;</dt>
 <dd> Some equation, e.g. &#8216;p(W-X\,Y)&#8217; to flip the image horizontally. You can use whitespace to make the equation more readable. There are a couple of constants that can be used in the equation:</dd>
 <dl>
-<dt>
-</dt><dd> PI: the number pi<br/>
+<dd> PI: the number pi<br/>
  E: the number e<br/>
  X / Y: the coordinates of the current sample<br/>
  W / H: width and height of the image<br/>
@@ -3683,7 +3568,7 @@ int nch                        /*number of channels*/
  p(x,y): returns the value of the pixel at location x/y of the current plane.</dd></dl>
 </dl>
 </dl>
-<dt><code>test&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>test&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Generate various test patterns.</dd>
 <dt><code>rgbtest[=width:height]</code></dt>
 <dd> Generate an RGB test pattern useful for detecting RGB vs BGR issues. You should see a red, green and blue stripe from top to bottom.</dd>
@@ -3712,8 +3597,7 @@ int nch                        /*number of channels*/
 <dd> Control aspect ratio, calculate as DVB_HEIGHT*ASPECTRATIO (default: 576*4/3=768), set it to 576*(16/9)=1024 for a 16:9 TV.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>-vf dvbscale,scale=-1:0,expand=-1:576:-1:-1:1,lavc</dt>
@@ -3807,11 +3691,10 @@ int nch                        /*number of channels*/
 <dd> Convert planar YUV 4:2:0 to half-height packed 4:2:2, downsampling luma but keeping all chroma samples. Useful for output to low-resolution display devices when hardware downscaling is poor quality or is not available. Can also be used as a primitive luma-only deinterlacer with very low CPU usage.</dd>
 <dl>
 <dl>
-<dt>&lt;f&gt;&nbsp;<wbr>&nbsp;</dt>
+<dt>&lt;f&gt;&nbsp;&nbsp;</dt>
 <dd> By default, halfpack averages pairs of lines when downsampling. Any value different from 0 or 1 gives the default (averaging) behavior.</dd>
 <dl>
-<dt>
-</dt><dd> 0: Only use even lines when downsampling.<br/>
+<dd> 0: Only use even lines when downsampling.<br/>
  1: Only use odd lines when downsampling.</dd></dl>
 </dl>
 </dl>
@@ -3822,8 +3705,7 @@ int nch                        /*number of channels*/
 <dt>&lt;mode&gt;</dt>
 <dd> Select the sampling mode.</dd>
 <dl>
-<dt>
-</dt><dd> 0: nearest-neighbor sampling, fast but incorrect<br/>
+<dd> 0: nearest-neighbor sampling, fast but incorrect<br/>
  1: linear interpolation (default)</dd></dl>
 </dl>
 </dl>
@@ -3864,28 +3746,20 @@ int nch                        /*number of channels*/
 <dt>&lt;0-255&gt;</dt>
 <dd> threshold (default: 10)</dd>
 <dt>&lt;map&gt;</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> 0: Ignore pixels exceeding the threshold (default).<br/>
+<dl>
+<dd> 0: Ignore pixels exceeding the threshold (default).<br/>
  1: Paint pixels exceeding the threshold white.</dd></dl>
 <dt>&lt;order&gt;</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> 0: Leave fields alone (default).<br/>
+<dl>
+<dd> 0: Leave fields alone (default).<br/>
  1: Swap fields.</dd></dl>
 <dt>&lt;sharp&gt;</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> 0: Disable additional sharpening (default).<br/>
+<dl>
+<dd> 0: Disable additional sharpening (default).<br/>
  1: Enable additional sharpening.</dd></dl>
 <dt>&lt;twoway&gt;</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> 0: Disable twoway sharpening (default).<br/>
+<dl>
+<dd> 0: Disable twoway sharpening (default).<br/>
  1: Enable twoway sharpening.</dd></dl>
 </dl>
 </dl>
@@ -3893,17 +3767,16 @@ int nch                        /*number of channels*/
 <dd> unsharp mask / gaussian blur</dd>
 <dl>
 <dl>
-<dt>l&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>l&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Apply effect on luma component.</dd>
-<dt>c&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>c&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> Apply effect on chroma components.</dd>
 <dt>&lt;width&gt;x&lt;height&gt;</dt>
 <dd> width and height of the matrix, odd sized in both directions (min = 3&#215;3, max = 13&#215;11 or 11&#215;13, usually something between 3&#215;3 and 7&#215;7)</dd>
 <dt>amount</dt>
 <dd> Relative amount of sharpness/blur to add to the image (a sane range should be -1.5-1.5).</dd>
 <dl>
-<dt>
-</dt><dd> &lt;0: blur<br/>
+<dd> &lt;0: blur<br/>
  &gt;0: sharpen</dd></dl>
 </dl>
 </dl>
@@ -3938,16 +3811,14 @@ int nch                        /*number of channels*/
 <dt>&lt;dr&gt;&nbsp;</dt>
 <dd> Set the frame dropping mode.</dd>
 <dl>
-<dt>
-</dt><dd> 0: Do not drop frames to maintain fixed output framerate (default).<br/>
+<dd> 0: Do not drop frames to maintain fixed output framerate (default).<br/>
  1: Always drop a frame when there have been no drops or telecine merges in the past 5 frames.<br/>
  2: Always maintain exact 5:4 input to output frame ratio.<br/>
  <i>NOTE:</i> Use mode 1 or 2 with MEncoder.</dd></dl>
 <dt>&lt;am&gt;&nbsp;</dt>
 <dd> Analysis mode.</dd>
 <dl>
-<dt>
-</dt><dd> 0: Fixed pattern with initial frame number specified by &lt;fr&gt;.<br/>
+<dd> 0: Fixed pattern with initial frame number specified by &lt;fr&gt;.<br/>
  1: aggressive search for telecine pattern (default)</dd></dl>
 <dt>&lt;fr&gt;&nbsp;</dt>
 <dd> Set initial frame number in sequence. 0-2 are the three clean progressive frames; 3 and 4 are the two interlaced frames. The default, -1, means &#8216;not in telecine sequence&#8217;. The number specified here is the type for the imaginary previous frame before the movie starts.</dd>
@@ -3968,8 +3839,7 @@ int nch                        /*number of channels*/
 <dd> This option may be set to 1 or 2 to use a chroma plane instead of the luma plane for doing pullup&#8217;s computations. This may improve accuracy on very clean source material, but more likely will decrease accuracy, especially if there is chroma noise (rainbow effect) or any grayscale video. The main purpose of setting mp to a chroma plane is to reduce CPU load and make pullup usable in realtime on slow machines.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <i>NOTE:</i> Always follow pullup with the softskip filter when encoding to ensure that pullup is able to see each frame. Failure to do so will lead to incorrect output and will usually crash, due to design limitations in the codec/filter layer.</dd></dl>
 <dt><code>filmdint[=options]</code></dt>
 <dd> Inverse telecine filter, similar to the pullup filter above. It is designed to handle any pulldown pattern, including mixed soft and hard telecine and limited support for movies that are slowed down or sped up from their original framerate for TV. Only the luma plane is used to find the frame breaks. If a field has no match, it is deinterlaced with simple linear approximation. If the source is MPEG-2, this must be the first filter to allow access to the field-flags set by the MPEG-2 decoder. Depending on the source MPEG, you may be fine ignoring this advice, as long as you do not see lots of &quot;Bottom-first field&quot; warnings. With no options it does normal inverse telecine, and should be used together with mencoder -fps 30000/1001 -ofps 24000/1001. When this filter is used with MPlayer, it will result in an uneven framerate during playback, but it is still generally better than using pp=lb or no deinterlacing at all. Multiple options can be specified separated by /.</dd>
@@ -4136,12 +4006,12 @@ int nch                        /*number of channels*/
 <dl>
 <dt>&lt;x0&gt;,&lt;y0&gt;,&#8230;</dt>
 <dd> coordinates of the top left, top right, bottom left, bottom right corners</dd>
-<dt>&lt;t&gt;&nbsp;<wbr>&nbsp;</dt>
+<dt>&lt;t&gt;&nbsp;&nbsp;</dt>
 <dd> linear (0) or cubic resampling (1)</dd></dl>
 </dl>
-<dt><code>2xsai&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>2xsai&nbsp;&nbsp;</code></dt>
 <dd> Scale and smooth the image with the 2x scale and interpolate algorithm.</dd>
-<dt><code>1bpp&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>1bpp&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> 1bpp bitmap to YUV/BGR 8/15/16/32 conversion</dd>
 <dt><code>down3dright[=lines]</code></dt>
 <dd> Reposition and resize stereoscopic images. Extracts both stereo fields and places them side by side, resizing them to maintain the original movie aspect.</dd>
@@ -4162,8 +4032,7 @@ int nch                        /*number of channels*/
 <dd> path/filename for the FIFO (named pipe connecting &#8216;mplayer -vf bmovl&#8217; to the controlling application)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> FIFO commands are:</dd></dl>
+<dd> FIFO commands are:</dd></dl>
 <dl>
 <dl>
 <dt>RGBA32 width height xpos ypos alpha clear</dt>
@@ -4186,8 +4055,7 @@ int nch                        /*number of channels*/
 <dd> Show bitmap.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> Arguments are:</dd></dl>
+<dd> Arguments are:</dd></dl>
 <dl>
 <dl>
 <dt>&lt;width&gt;, &lt;height&gt;</dt>
@@ -4197,15 +4065,13 @@ int nch                        /*number of channels*/
 <dt>&lt;alpha&gt;</dt>
 <dd> Set alpha difference. If you set this to -255 you can then send a sequence of ALPHA-commands to set the area to -225, -200, -175 etc for a nice fade-in-effect! ;)</dd>
 <dl>
-<dt>
-</dt><dd> 0: same as original<br/>
+<dd> 0: same as original<br/>
  255: Make everything opaque.<br/>
  -255: Make everything transparent.</dd></dl>
 <dt>&lt;clear&gt;</dt>
 <dd> Clear the framebuffer before blitting.</dd>
 <dl>
-<dt>
-</dt><dd> 0: The image will just be blitted on top of the old one, so you do not need to send 1.8MB of RGBA32 data every time a small part of the screen is updated.<br/>
+<dd> 0: The image will just be blitted on top of the old one, so you do not need to send 1.8MB of RGBA32 data every time a small part of the screen is updated.<br/>
  1: clear</dd></dl>
 </dl>
 </dl>
@@ -4273,7 +4139,7 @@ int nch                        /*number of channels*/
 </dl>
 <dt><code>screenshot=prefix</code></dt>
 <dd> Allows acquiring screenshots of the movie using slave mode commands that can be bound to keypresses. See the slave mode documentation and the INTERACTIVE CONTROL section for details. By default files named &#8216;shotNNNN.png&#8217; will be saved in the working directory, using the first available number &#8211; no files will be overwritten. Specify a prefix to change the name or location, e.g. -vf screenshot=shots/now will save the files in the directory shots with nowNNNN.png as name. The filter has no overhead when not used and accepts an arbitrary colorspace, so it is safe to add it to the configuration file. Make sure that the screenshot filter is added after all other filters whose effect you want to record on the saved image. E.g. it should be the last filter if you want to have an exact screenshot of what you see on the monitor.</dd>
-<dt><code>ass&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>ass&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Moves SSA/ASS subtitle rendering to an arbitrary point in the filter chain. Only useful with the -ass option. </dd>
 <p> <i>EXAMPLE:</i></p>
 <dl>
@@ -4297,100 +4163,76 @@ int nch                        /*number of channels*/
 <dt>&lt;in&gt;</dt>
 <dd> Stereoscopic image format of input. Possible values:</dd>
 <dl>
-<dt>
-</dt><dd> <code>sbsl or side_by_side_left_first</code></dd>
+<dd> <code>sbsl or side_by_side_left_first</code></dd>
 <dl>
-<dt>
-</dt><dd> side by side parallel (left eye left, right eye right)</dd></dl>
+<dd> side by side parallel (left eye left, right eye right)</dd></dl>
 <p> <code>sbsr or side_by_side_right_first</code></p>
 <dl>
-<dt>
-</dt><dd> side by side crosseye (right eye left, left eye right)</dd></dl>
+<dd> side by side crosseye (right eye left, left eye right)</dd></dl>
 <p> <code>sbs2l or side_by_side_half_width_left_first</code></p>
 <dl>
-<dt>
-</dt><dd> side by side with half width resolution (left eye left, right eye right)</dd></dl>
+<dd> side by side with half width resolution (left eye left, right eye right)</dd></dl>
 <p> <code>sbs2r or side_by_side_half_width_right_first</code></p>
 <dl>
-<dt>
-</dt><dd> side by side with half width resolution (right eye left, left eye right)</dd></dl>
+<dd> side by side with half width resolution (right eye left, left eye right)</dd></dl>
 <p> <code>abl or above_below_left_first</code></p>
 <dl>
-<dt>
-</dt><dd> above-below (left eye above, right eye below)</dd></dl>
+<dd> above-below (left eye above, right eye below)</dd></dl>
 <p> <code>abl or above_below_right_first</code></p>
 <dl>
-<dt>
-</dt><dd> above-below (right eye above, left eye below)</dd></dl>
+<dd> above-below (right eye above, left eye below)</dd></dl>
 <p> <code>ab2l or above_below_half_height_left_first</code></p>
 <dl>
-<dt>
-</dt><dd> above-below with half height resolution (left eye above, right eye below)</dd></dl>
+<dd> above-below with half height resolution (left eye above, right eye below)</dd></dl>
 <p> <code>ab2r or above_below_half_height_right_first</code></p>
 <dl>
-<dt>
-</dt><dd> above-below with half height resolution (right eye above, left eye below)</dd></dl>
+<dd> above-below with half height resolution (right eye above, left eye below)</dd></dl>
 </dl>
 <dt>&lt;out&gt;</dt>
 <dd> Stereoscopic image format of output. Possible values are all the input formats as well as:</dd>
 <dl>
-<dt>
-</dt><dd> <code>arcg or anaglyph_red_cyan_gray</code></dd>
+<dd> <code>arcg or anaglyph_red_cyan_gray</code></dd>
 <dl>
-<dt>
-</dt><dd> anaglyph red/cyan gray (red filter on left eye, cyan filter on right eye)</dd></dl>
+<dd> anaglyph red/cyan gray (red filter on left eye, cyan filter on right eye)</dd></dl>
 <p> <code>arch or anaglyph_red_cyan_half_color</code></p>
 <dl>
-<dt>
-</dt><dd> anaglyph red/cyan half colored (red filter on left eye, cyan filter on right eye)</dd></dl>
+<dd> anaglyph red/cyan half colored (red filter on left eye, cyan filter on right eye)</dd></dl>
 <p> <code>arcc or anaglyph_red_cyan_color</code></p>
 <dl>
-<dt>
-</dt><dd> anaglyph red/cyan color (red filter on left eye, cyan filter on right eye)</dd></dl>
+<dd> anaglyph red/cyan color (red filter on left eye, cyan filter on right eye)</dd></dl>
 <p> <code>arcd or anaglyph_red_cyan_dubois</code></p>
 <dl>
-<dt>
-</dt><dd> anaglyph red/cyan color optimized with the least squares projection of dubois (red filter on left eye, cyan filter on right eye)</dd></dl>
+<dd> anaglyph red/cyan color optimized with the least squares projection of dubois (red filter on left eye, cyan filter on right eye)</dd></dl>
 <p> <code>agmg or anaglyph_green_magenta_gray</code></p>
 <dl>
-<dt>
-</dt><dd> anaglyph green/magenta gray (green filter on left eye, magenta filter on right eye)</dd></dl>
+<dd> anaglyph green/magenta gray (green filter on left eye, magenta filter on right eye)</dd></dl>
 <p> <code>agmh or anaglyph_green_magenta_half_color</code></p>
 <dl>
-<dt>
-</dt><dd> anaglyph green/magenta half colored (green filter on left eye, magenta filter on right eye)</dd></dl>
+<dd> anaglyph green/magenta half colored (green filter on left eye, magenta filter on right eye)</dd></dl>
 <p> <code>agmc or anaglyph_green_magenta_color</code></p>
 <dl>
-<dt>
-</dt><dd> anaglyph green/magenta colored (green filter on left eye, magenta filter on right eye)</dd></dl>
+<dd> anaglyph green/magenta colored (green filter on left eye, magenta filter on right eye)</dd></dl>
 <p> <code>aybg or anaglyph_yellow_blue_gray</code></p>
 <dl>
-<dt>
-</dt><dd> anaglyph yellow/blue gray (yellow filter on left eye, blue filter on right eye)</dd></dl>
+<dd> anaglyph yellow/blue gray (yellow filter on left eye, blue filter on right eye)</dd></dl>
 <p> <code>aybh or anaglyph_yellow_blue_half_color</code></p>
 <dl>
-<dt>
-</dt><dd> anaglyph yellow/blue half colored (yellow filter on left eye, blue filter on right eye)</dd></dl>
+<dd> anaglyph yellow/blue half colored (yellow filter on left eye, blue filter on right eye)</dd></dl>
 <p> <code>aybc or anaglyph_yellow_blue_color</code></p>
 <dl>
-<dt>
-</dt><dd> anaglyph yellow/blue colored (yellow filter on left eye, blue filter on right eye)</dd></dl>
+<dd> anaglyph yellow/blue colored (yellow filter on left eye, blue filter on right eye)</dd></dl>
 <p> <code>irl or interleave_rows_left_first</code></p>
 <dl>
-<dt>
-</dt><dd> Interleaved rows (left eye has top row, right eye starts on next row)</dd></dl>
+<dd> Interleaved rows (left eye has top row, right eye starts on next row)</dd></dl>
 <p> <code>irr or interleave_rows_right_first</code></p>
 <dl>
-<dt>
-</dt><dd> Interleaved rows (right eye has top row, left eye starts on next row)</dd></dl>
+<dd> Interleaved rows (right eye has top row, left eye starts on next row)</dd></dl>
 <p> <code>ml or mono_left</code></p>
 <dl>
-<dt>
-</dt><dd> mono output (left eye only)</dd></dl>
+<dd> mono output (left eye only)</dd></dl>
 <p> <code>mr or mono_right</code></p>
 <dl>
-<dt>
-</dt><dd> mono output (right eye only)</dd></dl>
+<dd> mono output (right eye only)</dd></dl>
 </dl>
 <p> <i>NOTE:</i> To use either of the interleaved-rows output formats to display full-screen on a row-interleaved 3D display, you will need to scale the video to the correct height first using the &quot;scale&quot; filter, if it is not already the right height. Typically, that is 1080 rows (so use e.g. &quot;-vf scale=1440:1080,stereo3d=sbsl:irl&quot; for a 720p side-by-side encoded movie).</dl>
 </dl>
@@ -4420,16 +4262,14 @@ int nch                        /*number of channels*/
 <dd> Uses the <i>n</i>th incoming PTS after the end of autostart to determine the framerate.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>-vf fixpts=fps=24000/1001,ass,fixpts</dt>
 <dd> Generates a new sequence of PTS, uses it for ASS subtitles, then drops it. Generating a new sequence is useful when the timestamps are reset during the program; this is frequent on DVDs. Dropping it may be necessary to avoid confusing encoders.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>NOTE:</i> Using this filter together with any sort of seeking (including -ss and EDLs) may make demons fly out of your nose.</dd></dl>
+<dd> <i>NOTE:</i> Using this filter together with any sort of seeking (including -ss and EDLs) may make demons fly out of your nose.</dd></dl>
 </dl>
 <h2>GENERAL ENCODING OPTIONS (MENCODER ONLY)</h2>
 <dl>
@@ -4565,11 +4405,11 @@ int nch                        /*number of channels*/
 <p> You can specify codec specific encoding parameters using the following syntax:</p>
 <dl>
 <dt><code>-&lt;codec&gt;opts &lt;option1[=value1]:option2[=value2]:&#8230;&gt;</code></dt>
-<dd></dd></dl>
+</dl>
 <p> Where &lt;codec&gt; may be: lavc, xvidenc, mp3lame, toolame, twolame, nuv, xvfw, faac, x264enc, mpeg, lavf.</p>
 <h3>mp3lame (-lameopts)</h3>
 <dl>
-<dt><code>help&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>help&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> get help</dd>
 <dt><code>vbr=&lt;0-4&gt;</code></dt>
 <dd> variable bitrate method</dd>
@@ -4586,9 +4426,9 @@ int nch                        /*number of channels*/
 <dt>4</dt>
 <dd> mtrh</dd></dl>
 </dl>
-<dt><code>abr&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>abr&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> average bitrate</dd>
-<dt><code>cbr&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>cbr&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> constant bitrate Also forces CBR mode encoding on subsequent ABR presets modes.</dd>
 <dt><code>br=&lt;0-1024&gt;</code></dt>
 <dd> bitrate in kbps (CBR and ABR only)</dd>
@@ -4614,8 +4454,7 @@ int nch                        /*number of channels*/
 <dd> mono</dd></dl>
 </dl>
 <dt><code>padding=&lt;0-2&gt;</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>0</dt>
 <dd> none</dd>
@@ -4624,7 +4463,7 @@ int nch                        /*number of channels*/
 <dt>2</dt>
 <dd> adjust</dd></dl>
 </dl>
-<dt><code>fast&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>fast&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Switch on faster encoding on subsequent VBR presets modes. This results in slightly lower quality and higher bitrates.</dd>
 <dt><code>highpassfreq=&lt;freq&gt;</code></dt>
 <dd> Set a highpass filtering frequency in Hz. Frequencies below the specified one will be cut off. A value of -1 will disable filtering, a value of 0 will let LAME choose values automatically.</dd>
@@ -4648,8 +4487,7 @@ int nch                        /*number of channels*/
 <dd> ABR encoding at average given kbps bitrate</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLES:</i></dd></dl>
+<dd> <i>EXAMPLES:</i></dd></dl>
 <dl>
 <dl>
 <dt>fast:preset=standard</dt>
@@ -4699,11 +4537,11 @@ int nch                        /*number of channels*/
 </dl>
 <dt><code>mpeg=&lt;2|4&gt;</code></dt>
 <dd> MPEG version (default: 4)</dd>
-<dt><code>tns&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>tns&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Enables temporal noise shaping.</dd>
 <dt><code>cutoff=&lt;0-sampling_rate/2&gt;</code></dt>
 <dd> cutoff frequency (default: sampling_rate/2)</dd>
-<dt><code>raw&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>raw&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Stores the bitstream as raw payload with extradata in the container header (default: 0, corresponds to ADTS). Do not set this flag if not explicitly required or you will not be able to remux the audio stream later on.</dd></dl>
 <h3>lavc (-lavcopts)</h3>
 <p> Many libavcodec (lavc for short) options are tersely documented. Read the source for full details. </p>
@@ -4711,24 +4549,23 @@ int nch                        /*number of channels*/
 <dl>
 <dl>
 <dt>vcodec=msmpeg4:vbitrate=1800:vhq:keyint=250</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dt><code>o=&lt;key&gt;=&lt;value&gt;[,&lt;key&gt;=&lt;value&gt;[,&#8230;]]</code></dt>
 <dd> Pass AVOptions to libavcodec encoder. Note, a patch to make the o= unneeded and pass all unknown options through the AVOption system is welcome. A full list of AVOptions can be found in the FFmpeg manual. Note that some AVOptions may conflict with MEncoder options. </dd>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>o=bt=100k</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dt><code>acodec=&lt;value&gt;</code></dt>
 <dd> audio codec (default: mp2)</dd>
 <dl>
 <dl>
-<dt>ac3&nbsp;<wbr>&nbsp;</dt>
+<dt>ac3&nbsp;&nbsp;</dt>
 <dd> Dolby Digital (AC-3)</dd>
 <dt>adpcm_*</dt>
 <dd> Adaptive PCM formats &#8211; see the HTML documentation for details.</dd>
@@ -4740,7 +4577,7 @@ int nch                        /*number of channels*/
 <dd> Advanced Audio Coding (AAC) &#8211; using FAAC</dd>
 <dt>libmp3lame</dt>
 <dd> MPEG-1 audio layer 3 (MP3) &#8211; using LAME</dd>
-<dt>mp2&nbsp;<wbr>&nbsp;</dt>
+<dt>mp2&nbsp;&nbsp;</dt>
 <dd> MPEG-1 audio layer 2 (MP2)</dd>
 <dt>pcm_*</dt>
 <dd> PCM formats &#8211; see the HTML documentation for details.</dd>
@@ -4779,7 +4616,7 @@ int nch                        /*number of channels*/
 <dd> FFmpeg&#8217;s lossless video codec</dd>
 <dt>ffvhuff</dt>
 <dd> nonstandard 20% smaller HuffYUV using YV12</dd>
-<dt>flv&nbsp;<wbr>&nbsp;</dt>
+<dt>flv&nbsp;&nbsp;</dt>
 <dd> Sorenson H.263 used in Flash Video</dd>
 <dt>h261&nbsp;</dt>
 <dd> H.261</dd>
@@ -4876,8 +4713,7 @@ int nch                        /*number of channels*/
 <dd> iter (iterative overlapped block, only used in snow)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
  <i>NOTE:</i> 0-3 currently ignores the amount of bits spent, so quality may be low.</dd></dl>
 <dt><code>me_range=&lt;0-9999&gt;</code></dt>
 <dd> motion estimation search range (default: 0 (unlimited))</dd>
@@ -4892,13 +4728,13 @@ int nch                        /*number of channels*/
 <dt>2</dt>
 <dd> Select the MB mode which has the best rate distortion.</dd></dl>
 </dl>
-<dt><code>vhq&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>vhq&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Same as mbd=1, kept for compatibility reasons.</dd>
-<dt><code>v4mv&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>v4mv&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Allow 4 motion vectors per macroblock (slightly better quality). Works better if used with mbd&gt;0.</dd>
-<dt><code>obmc&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>obmc&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> overlapped block motion compensation (H.263+)</dd>
-<dt><code>loop&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>loop&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> loop filter (H.263+) note, this is broken</dd>
 <dt><code>keyint=&lt;0-300&gt;</code></dt>
 <dd> maximum interval between keyframes in frames (default: 250 or one keyframe every ten seconds in a 25fps movie. This is the recommended default for MPEG-4). Most codecs require regular keyframes in order to limit the accumulation of mismatch error. Keyframes are also needed for seeking, as seeking is only possible to a keyframe &#8211; but keyframes need more space than other frames, so larger numbers here mean slightly smaller files but less precise seeking. 0 is equivalent to 1, which makes every frame a keyframe. Values &gt;300 are not recommended as the quality might be bad depending upon decoder, encoder and luck. It is common for MPEG-1/2 to use values &lt;=30.</dd>
@@ -4942,8 +4778,7 @@ int nch                        /*number of channels*/
 <dd> Nth pass (second and subsequent passes of N-pass encoding)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> Here is how it works, and how to use it:<br/>
+<dd> Here is how it works, and how to use it:<br/>
  The first pass (vpass=1) writes the statistics file. You might want to deactivate some CPU-hungry options, like &quot;turbo&quot; mode does.<br/>
  In two pass mode, the second pass (vpass=2) reads the statistics file and bases ratecontrol decisions on it.<br/>
  In N-pass mode, the second pass (vpass=3, that is not a typo) does both: It first reads the statistics, then overwrites them. You might want to backup divx2pass.log before doing this if there is any possibility that you will have to cancel MEncoder. You can use all encoding options, except very CPU-hungry options like &quot;qns&quot;.<br/>
@@ -4951,8 +4786,7 @@ int nch                        /*number of channels*/
  If you want a 2 pass encode, use first vpass=1, and then vpass=2.<br/>
  If you want a 3 or more pass encode, use vpass=1 for the first pass and then vpass=3 and then vpass=3 again and again until you are satisfied with the encode.</dd></dl>
 <dl>
-<dt>
-</dt><dd> huffyuv:</dd></dl>
+<dd> huffyuv:</dd></dl>
 <dl>
 <dl>
 <dt>pass 1</dt>
@@ -4965,12 +4799,11 @@ int nch                        /*number of channels*/
 <dt><code>aspect=&lt;x/y&gt;</code></dt>
 <dd> Store movie aspect internally, just like with MPEG files. Much nicer than rescaling, because quality is not decreased. Only MPlayer will play these files correctly, other players will display them with wrong aspect. The aspect parameter can be given as a ratio or a floating point number. </dd>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>aspect=16/9 or aspect=1.78</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dt><code>autoaspect</code></dt>
 <dd> Same as the aspect option, but automatically computes aspect, taking into account all the adjustments (crop/expand/scale/etc.) made in the filter chain. Does not incur a performance penalty, so you can safely leave it always on.</dd>
@@ -5041,19 +4874,17 @@ int nch                        /*number of channels*/
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> infix operators:</dd></dl>
+<dd> infix operators:</dd></dl>
 <dl>
 <dl>
 <dt>+,-,*,/,^</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> variables:</dd></dl>
+<dd> variables:</dd></dl>
 <dl>
 <dl>
-<dt>tex&nbsp;<wbr>&nbsp;</dt>
+<dt>tex&nbsp;&nbsp;</dt>
 <dd> texture complexity</dd>
 <dt>iTex,pTex</dt>
 <dd> intra, non-intra texture complexity</dd>
@@ -5067,13 +4898,13 @@ int nch                        /*number of channels*/
 <dd> average non-intra texture complexity in P-frames</dd>
 <dt>avgBPTex</dt>
 <dd> average non-intra texture complexity in B-frames</dd>
-<dt>mv&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>mv&nbsp;&nbsp;&nbsp;</dt>
 <dd> bits used for motion vectors</dd>
 <dt>fCode</dt>
 <dd> maximum length of motion vector in log2 scale</dd>
 <dt>iCount</dt>
 <dd> number of intra macroblocks / number of macroblocks</dd>
-<dt>var&nbsp;<wbr>&nbsp;</dt>
+<dt>var&nbsp;&nbsp;</dt>
 <dd> spatial complexity</dd>
 <dt>mcVar</dt>
 <dd> temporal complexity</dd>
@@ -5085,8 +4916,7 @@ int nch                        /*number of channels*/
 <dd> See your favorite math book.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> functions:</dd></dl>
+<dd> functions:</dd></dl>
 <dl>
 <dl>
 <dt>max(a,b),min(a,b)</dt>
@@ -5098,7 +4928,7 @@ int nch                        /*number of channels*/
 <dt>eq(a,b)</dt>
 <dd> is 1 if a==b, 0 otherwise</dd>
 <dt>sin, cos, tan, sinh, cosh, tanh, exp, log, abs</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dt><code>vrc_override=&lt;options&gt;</code></dt>
@@ -5166,20 +4996,19 @@ int nch                        /*number of channels*/
 <dd> details</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> MV &amp; DC are most important, losing them looks far worse than losing the AC and the 1. &amp; 2. partition. (MV &amp; DC) are far smaller than the 3. partition (AC) meaning that errors will hit the AC partition much more often than the MV &amp; DC partitions. Thus, the picture will look better with partitioning than without, as without partitioning an error will trash AC/DC/MV equally.</dd></dl>
+<dd> MV &amp; DC are most important, losing them looks far worse than losing the AC and the 1. &amp; 2. partition. (MV &amp; DC) are far smaller than the 3. partition (AC) meaning that errors will hit the AC partition much more often than the MV &amp; DC partitions. Thus, the picture will look better with partitioning than without, as without partitioning an error will trash AC/DC/MV equally.</dd></dl>
 <dt><code>vpsize=&lt;0-10000&gt; (also see vdpart)</code></dt>
 <dd> Video packet size, improves error-resistance.</dd>
 <dl>
 <dl>
-<dt>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>0&nbsp;&nbsp;&nbsp;&nbsp;</dt>
 <dd> disabled (default)</dd>
 <dt>100-1000</dt>
 <dd> good choice</dd></dl>
 </dl>
-<dt><code>ss&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>ss&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> slice structured mode for H.263+</dd>
-<dt><code>gray&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>gray&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> grayscale only encoding (faster)</dd>
 <dt><code>vfdct=&lt;0-10&gt;</code></dt>
 <dd> DCT algorithm</dd>
@@ -5248,7 +5077,7 @@ int nch                        /*number of channels*/
  <i>WARNING:</i> Large values might look good on some monitors but may look horrible on other monitors.</dd>
 <dl>
 <dl>
-<dt>0.0&nbsp;<wbr>&nbsp;</dt>
+<dt>0.0&nbsp;&nbsp;</dt>
 <dd> disabled (default)</dd>
 <dt>0.0-0.3</dt>
 <dd> sane range</dd></dl>
@@ -5259,7 +5088,7 @@ int nch                        /*number of channels*/
  <i>WARNING:</i> Large values might look good on some monitors but may look horrible on other monitors / TV / TFT.</dd>
 <dl>
 <dl>
-<dt>0.0&nbsp;<wbr>&nbsp;</dt>
+<dt>0.0&nbsp;&nbsp;</dt>
 <dd> disabled (default)</dd>
 <dt>0.0-0.3</dt>
 <dd> sane range</dd></dl>
@@ -5272,29 +5101,27 @@ int nch                        /*number of channels*/
  <i>HINT:</i> Crop any black borders completely as they will reduce the quality of the macroblocks (also applies without scplx_mask).</dd>
 <dl>
 <dl>
-<dt>0.0&nbsp;<wbr>&nbsp;</dt>
+<dt>0.0&nbsp;&nbsp;</dt>
 <dd> disabled (default)</dd>
 <dt>0.0-0.5</dt>
 <dd> sane range</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>NOTE:</i> This setting does not have the same effect as using a custom matrix that would compress high frequencies harder, as scplx_mask will reduce the quality of P blocks even if only DC is changing. The result of scplx_mask will probably not look as good.</dd></dl>
+<dd> <i>NOTE:</i> This setting does not have the same effect as using a custom matrix that would compress high frequencies harder, as scplx_mask will reduce the quality of P blocks even if only DC is changing. The result of scplx_mask will probably not look as good.</dd></dl>
 <dt><code>p_mask=&lt;0.0-1.0&gt; (also see vi_qfactor)</code></dt>
 <dd> Reduces the quality of inter blocks. This is equivalent to increasing the quality of intra blocks, because the same average bitrate will be distributed by the rate controller to the whole video sequence (default: 0.0 (disabled)). p_mask=1.0 doubles the bits allocated to each intra block.</dd>
 <dt><code>border_mask=&lt;0.0-1.0&gt;</code></dt>
 <dd> border-processing for MPEG-style encoders. Border processing increases the quantizer for macroblocks which are less than 1/5th of the frame width/height away from the frame border, since they are often visually less important.</dd>
-<dt><code>naq&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>naq&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Normalize adaptive quantization (experimental). When using adaptive quantization (*_mask), the average per-MB quantizer may no longer match the requested frame-level quantizer. Naq will attempt to adjust the per-MB quantizers to maintain the proper average.</dd>
-<dt><code>ildct&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>ildct&nbsp;&nbsp;</code></dt>
 <dd> Use interlaced DCT.</dd>
-<dt><code>ilme&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>ilme&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Use interlaced motion estimation (mutually exclusive with qpel).</dd>
-<dt><code>alt&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>alt&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Use alternative scantable.</dd>
-<dt><code>top=&lt;-1-1&gt;&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
-<dd>
-</dd><dl>
+<dt><code>top=&lt;-1-1&gt;&nbsp;&nbsp;&nbsp;</code></dt>
+<dl>
 <dl>
 <dt>-1</dt>
 <dd> automatic</dd>
@@ -5304,8 +5131,7 @@ int nch                        /*number of channels*/
 <dd> top field first</dd></dl>
 </dl>
 <dt><code>format=&lt;value&gt;</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>YV12&nbsp;</dt>
 <dd> default</dd>
@@ -5320,7 +5146,7 @@ int nch                        /*number of channels*/
 <dt>BGR32</dt>
 <dd> for lossless JPEG and ffv1</dd></dl>
 </dl>
-<dt><code>pred&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>pred&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> (for HuffYUV)</dd>
 <dl>
 <dl>
@@ -5331,7 +5157,7 @@ int nch                        /*number of channels*/
 <dt>2</dt>
 <dd> median prediction</dd></dl>
 </dl>
-<dt><code>pred&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>pred&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> (for lossless JPEG)</dd>
 <dl>
 <dl>
@@ -5346,7 +5172,7 @@ int nch                        /*number of channels*/
 <dt>6</dt>
 <dd> mean prediction</dd></dl>
 </dl>
-<dt><code>coder&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>coder&nbsp;&nbsp;</code></dt>
 <dd> (for ffv1)</dd>
 <dl>
 <dl>
@@ -5365,8 +5191,7 @@ int nch                        /*number of channels*/
 <dd> large context model</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> (for ffvhuff)</dd></dl>
+<dd> (for ffvhuff)</dd></dl>
 <dl>
 <dl>
 <dt>0</dt>
@@ -5374,7 +5199,7 @@ int nch                        /*number of channels*/
 <dt>1</dt>
 <dd> adaptive Huffman tables</dd></dl>
 </dl>
-<dt><code>qpel&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>qpel&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Use quarter pel motion compensation (mutually exclusive with ilme).<br/>
  <i>HINT:</i> This seems only useful for high bitrate encodings.</dd>
 <dt><code>mbcmp=&lt;0-2000&gt;</code></dt>
@@ -5455,7 +5280,7 @@ int nch                        /*number of channels*/
 </pre>
 </dl>
 </dl>
-<dt><code>trell&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>trell&nbsp;&nbsp;</code></dt>
 <dd> Trellis searched quantization. This will find the optimal encoding for each 8&#215;8 block. Trellis searched quantization is quite simply an optimal quantization in the PSNR versus bitrate sense (Assuming that there would be no rounding errors introduced by the IDCT, which is obviously not the case.). It simply finds a block for the minimum of error and lambda*bits.</dd>
 <dl>
 <dl>
@@ -5466,9 +5291,9 @@ int nch                        /*number of channels*/
 <dt>error</dt>
 <dd> sum of squared errors of the quantization</dd></dl>
 </dl>
-<dt><code>cbp&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>cbp&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Rate distorted optimal coded block pattern. Will select the coded block pattern which minimizes distortion + lambda*rate. This can only be used together with trellis quantization.</dd>
-<dt><code>mv0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>mv0&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Try to encode each MB with MV=&lt;0,0&gt; and choose the better one. This has no effect if mbd=0.</dd>
 <dt><code>mv0_threshold=&lt;any non-negative integer&gt;</code></dt>
 <dd> When surrounding motion vectors are &lt;0,0&gt; and the motion estimation score of the current block is less than mv0_threshold, &lt;0,0&gt; is used for the motion vector and further motion estimation is skipped (default: 256). Lowering mv0_threshold to 0 can give a slight (0.01dB) PSNR increase and possibly make the encoded video look slightly better; raising mv0_threshold past 320 results in diminished PSNR and visual quality. Higher values speed up encoding very slightly (usually less than 1%, depending on the other options used).<br/>
@@ -5500,16 +5325,16 @@ int nch                        /*number of channels*/
  <i>NOTE:</i> This has a significant effect on speed.</dd>
 <dt><code>refs=&lt;1-8&gt;</code></dt>
 <dd> number of reference frames to consider for motion compensation (Snow only) (default: 1)</dd>
-<dt><code>psnr&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>psnr&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> print the PSNR (peak signal to noise ratio) for the whole video after encoding and store the per frame PSNR in a file with a name like &#8216;psnr_hhmmss.log&#8217;. Returned values are in dB (decibel), the higher the better.</dd>
 <dt><code>mpeg_quant</code></dt>
 <dd> Use MPEG quantizers instead of H.263.</dd>
-<dt><code>aic&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>aic&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Enable AC prediction for MPEG-4 or advanced intra prediction for H.263+. This will improve quality very slightly (around 0.02 dB PSNR) and slow down encoding very slightly (about 1%).<br/>
  <i>NOTE:</i> vqmin should be 8 or larger for H.263+ AIC.</dd>
-<dt><code>aiv&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>aiv&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> alternative inter vlc for H.263+</dd>
-<dt><code>umv&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>umv&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> unlimited MVs (H.263+ only) Allows encoding of arbitrarily long MVs.</dd>
 <dt><code>ibias=&lt;-256-256&gt;</code></dt>
 <dd> intra quantizer bias (256 equals 1.0, MPEG style quantizer default: 96, H.263 style quantizer default: 0)<br/>
@@ -5541,11 +5366,11 @@ int nch                        /*number of channels*/
 <dd> experimental quantizer modulation</dd>
 <dt><code>vqmod_freq</code></dt>
 <dd> experimental quantizer modulation</dd>
-<dt><code>dc&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>dc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> intra DC precision in bits (default: 8). If you specify vcodec=mpeg2video this value can be 8, 9, 10 or 11.</dd>
 <dt><code>cgop (also see sc_threshold)</code></dt>
 <dd> Close all GOPs. Currently it only works if scene change detection is disabled (sc_threshold=1000000000).</dd>
-<dt><code>gmc&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>gmc&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Enable Global Motion Compensation.</dd>
 <dt><code>(no)lowdelay</code></dt>
 <dd> Sets the low delay flag for MPEG-1/2 (disables B-frames).</dd>
@@ -5580,13 +5405,13 @@ int nch                        /*number of channels*/
 <dd> chrominance threshold (default: 1)</dd>
 <dt><code>l=&lt;0-20&gt;</code></dt>
 <dd> luminance threshold (default: 1)</dd>
-<dt><code>lzo&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>lzo&nbsp;&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Enable LZO compression (default).</dd>
-<dt><code>nolzo&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>nolzo&nbsp;&nbsp;</code></dt>
 <dd> Disable LZO compression.</dd>
 <dt><code>q=&lt;3-255&gt;</code></dt>
 <dd> quality level (default: 255)</dd>
-<dt><code>raw &nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>raw &nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Disable RTJPEG encoding.</dd>
 <dt><code>rtjpeg&nbsp;</code></dt>
 <dd> Enable RTJPEG encoding (default).</dd></dl>
@@ -5611,8 +5436,7 @@ int nch                        /*number of channels*/
 <dd> Ratecontrol weight override, where value=&lt;0.01-2.00&gt; represents the quality correction in %.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>zones=90000,q,20</dt>
@@ -5728,19 +5552,19 @@ int nch                        /*number of channels*/
 <dl>
 <dt>unrestricted</dt>
 <dd> no restrictions (default)</dd>
-<dt>sp0&nbsp;<wbr>&nbsp;</dt>
+<dt>sp0&nbsp;&nbsp;</dt>
 <dd> simple profile at level 0</dd>
-<dt>sp1&nbsp;<wbr>&nbsp;</dt>
+<dt>sp1&nbsp;&nbsp;</dt>
 <dd> simple profile at level 1</dd>
-<dt>sp2&nbsp;<wbr>&nbsp;</dt>
+<dt>sp2&nbsp;&nbsp;</dt>
 <dd> simple profile at level 2</dd>
-<dt>sp3&nbsp;<wbr>&nbsp;</dt>
+<dt>sp3&nbsp;&nbsp;</dt>
 <dd> simple profile at level 3</dd>
-<dt>sp4a&nbsp;<wbr>&nbsp;</dt>
+<dt>sp4a&nbsp;&nbsp;</dt>
 <dd> simple profile at level 4a</dd>
-<dt>sp5&nbsp;<wbr>&nbsp;</dt>
+<dt>sp5&nbsp;&nbsp;</dt>
 <dd> simple profile at level 5</dd>
-<dt>sp6&nbsp;<wbr>&nbsp;</dt>
+<dt>sp6&nbsp;&nbsp;</dt>
 <dd> simple profile at level 6</dd>
 <dt>asp0&nbsp;</dt>
 <dd> advanced simple profile at level 0</dd>
@@ -5768,8 +5592,7 @@ int nch                        /*number of channels*/
 <dd> DXN HDTV profile</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>NOTE:</i> These profiles should be used in conjunction with an appropriate -ffourcc. Generally DX50 is applicable, as some players do not recognize Xvid but most recognize DivX.</dd></dl>
+<dd> <i>NOTE:</i> These profiles should be used in conjunction with an appropriate -ffourcc. Generally DX50 is applicable, as some players do not recognize Xvid but most recognize DivX.</dd></dl>
 <dt><code>par=&lt;mode&gt;</code></dt>
 <dd> Specifies the Pixel Aspect Ratio mode (not to be confused with DAR, the Display Aspect Ratio). PAR is the ratio of the width and height of a single pixel. So both are related like this: DAR = PAR * (width/height).<br/>
  MPEG-4 defines 5 pixel aspect ratios and one extended one, giving the opportunity to specify a specific pixel aspect ratio. 5 standard modes can be specified:</dd>
@@ -5785,12 +5608,11 @@ int nch                        /*number of channels*/
 <dd> same as above</dd>
 <dt>ntsc169</dt>
 <dd> same as above (Do not forget to give the exact ratio.)</dd>
-<dt>ext&nbsp;<wbr>&nbsp;</dt>
+<dt>ext&nbsp;&nbsp;</dt>
 <dd> Allows you to specify your own pixel aspect ratio with par_width and par_height.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>NOTE:</i> In general, setting aspect and autoaspect options is enough.</dd></dl>
+<dd> <i>NOTE:</i> In general, setting aspect and autoaspect options is enough.</dd></dl>
 <dt><code>par_width=&lt;1-255&gt; (par=ext only)</code></dt>
 <dd> Specifies the width of the custom pixel aspect ratio.</dd>
 <dt><code>par_height=&lt;1-255&gt; (par=ext only)</code></dt>
@@ -5799,9 +5621,9 @@ int nch                        /*number of channels*/
 <dd> Store movie aspect internally, just like MPEG files. Much nicer solution than rescaling, because quality is not decreased. MPlayer and a few others players will play these files correctly, others will display them with the wrong aspect. The aspect parameter can be given as a ratio or a floating point number.</dd>
 <dt><code>(no)autoaspect</code></dt>
 <dd> Same as the aspect option, but automatically computes aspect, taking into account all the adjustments (crop/expand/scale/etc.) made in the filter chain.</dd>
-<dt><code>psnr&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>psnr&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Print the PSNR (peak signal to noise ratio) for the whole video after encoding and store the per frame PSNR in a file with a name like &#8216;psnr_hhmmss.log&#8217; in the current directory. Returned values are in dB (decibel), the higher the better.</dd>
-<dt><code>debug&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>debug&nbsp;&nbsp;</code></dt>
 <dd> Save per-frame statistics in ./xvid.dbg. (This is not the two pass control file.)</dd></dl>
 <p> The following options are only available in Xvid 1.1.x and later.</p>
 <dl>
@@ -5839,8 +5661,7 @@ int nch                        /*number of channels*/
 <dd> Nth pass (second and third passes of three pass encoding)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> Here is how it works, and how to use it:<br/>
+<dd> Here is how it works, and how to use it:<br/>
  The first pass (pass=1) collects statistics on the video and writes them to a file. You might want to deactivate some CPU-hungry options, apart from the ones that are on by default.<br/>
  In two pass mode, the second pass (pass=2) reads the statistics file and bases ratecontrol decisions on it.<br/>
  In three pass mode, the second pass (pass=3, that is not a typo) does both: It first reads the statistics, then overwrites them. You can use all encoding options, except very CPU-hungry options.<br/>
@@ -6002,8 +5823,7 @@ int nch                        /*number of channels*/
 <dd> bitrate multiplier</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>NOTE:</i> The quantizer option is not strictly enforced. It affects only the planning stage of ratecontrol, and is still subject to overflow compensation and qp_min/qp_max.</dd></dl>
+<dd> <i>NOTE:</i> The quantizer option is not strictly enforced. It affects only the planning stage of ratecontrol, and is still subject to overflow compensation and qp_min/qp_max.</dd></dl>
 <dt><code>direct_pred=&lt;name&gt;</code></dt>
 <dd> Determines the type of motion prediction used for direct macroblocks in B-frames.</dd>
 <dl>
@@ -6018,8 +5838,7 @@ int nch                        /*number of channels*/
 <dd> The codec selects between spatial and temporal for each frame.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> Spatial and temporal are approximately the same speed and PSNR, the choice between them depends on the video content. Auto is slightly better, but slower. Auto is most effective when combined with multipass. direct_pred=none is both slower and lower quality.</dd></dl>
+<dd> Spatial and temporal are approximately the same speed and PSNR, the choice between them depends on the video content. Auto is slightly better, but slower. Auto is most effective when combined with multipass. direct_pred=none is both slower and lower quality.</dd></dl>
 <dt><code>weightp</code></dt>
 <dd> Weighted P-frame prediction mode (default: 2).</dd>
 <dl>
@@ -6053,8 +5872,7 @@ int nch                        /*number of channels*/
 <dd> Disable all of the above types.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> Regardless of this option, macroblock types p16x16, b16x16, and i16x16 are always enabled.<br/>
+<dd> Regardless of this option, macroblock types p16x16, b16x16, and i16x16 are always enabled.<br/>
  The idea is to find the type and size that best describe a certain area of the picture. For example, a global pan is better represented by 16&#215;16 blocks, while small moving objects are better represented by smaller blocks.</dd></dl>
 <dt><code>(no)8x8dct</code></dt>
 <dd> Adaptive spatial transform size: allows macroblocks to choose between 4&#215;4 and 8&#215;8 DCT. Also allows the i8x8 macroblock type. Without this option, only 4&#215;4 DCT is used.</dd>
@@ -6103,8 +5921,7 @@ int nch                        /*number of channels*/
 <dd> Full RD; disable all early terminations.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> In the above, &quot;all candidates&quot; does not exactly mean all enabled types: 4&#215;4, 4&#215;8, 8&#215;4 are tried only if 8&#215;8 is better than 16&#215;16.</dd></dl>
+<dd> In the above, &quot;all candidates&quot; does not exactly mean all enabled types: 4&#215;4, 4&#215;8, 8&#215;4 are tried only if 8&#215;8 is better than 16&#215;16.</dd></dl>
 <dt><code>(no)chroma_me</code></dt>
 <dd> Takes into account chroma information during subpixel motion search (default: enabled). Requires subq&gt;=5.</dd>
 <dt><code>(no)mixed_refs</code></dt>
@@ -6162,14 +5979,13 @@ int nch                        /*number of channels*/
 <dl>
 <dt>flat&nbsp;</dt>
 <dd> Use the predefined flat 16 matrix (default).</dd>
-<dt>jvt&nbsp;<wbr>&nbsp;</dt>
+<dt>jvt&nbsp;&nbsp;</dt>
 <dd> Use the predefined JVT matrix.</dd>
 <dt>&lt;filename&gt;</dt>
 <dd> Use the provided JM format matrix file.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> <i>NOTE:</i> Windows CMD.EXE users may experience problems with parsing the command line if they attempt to use all the CQM lists. This is due to a command line length limitation. In this case it is recommended the lists be put into a JM format CQM file and loaded as specified above.</dd></dl>
+<dd> <i>NOTE:</i> Windows CMD.EXE users may experience problems with parsing the command line if they attempt to use all the CQM lists. This is due to a command line length limitation. In this case it is recommended the lists be put into a JM format CQM file and loaded as specified above.</dd></dl>
 <dt><code>cqm4iy=&lt;list&gt; (also see cqm)</code></dt>
 <dd> Custom 4&#215;4 intra luminance matrix, given as a list of 16 comma separated values in the 1-255 range.</dd>
 <dt><code>cqm4ic=&lt;list&gt; (also see cqm)</code></dt>
@@ -6266,8 +6082,7 @@ int nch                        /*number of channels*/
 <dd> B-block</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> This feature can be considered experimental and subject to change. In particular, it depends on x264 being compiled with visualizations enabled. Note that as of writing this, x264 pauses after encoding and visualizing each frame, waiting for the user to press a key, at which point the next frame will be encoded.</dd></dl>
+<dd> This feature can be considered experimental and subject to change. In particular, it depends on x264 being compiled with visualizations enabled. Note that as of writing this, x264 pauses after encoding and visualizing each frame, waiting for the user to press a key, at which point the next frame will be encoded.</dd></dl>
 </dl>
 <h3>xvfw (-xvfwopts)</h3>
 <p> Encoding with Video for Windows codecs is mostly obsolete unless you wish to encode to some obscure fringe codec.</p>
@@ -6282,7 +6097,7 @@ int nch                        /*number of channels*/
 <dl>
 <dl>
 <dt>format=mpeg2:tsaf:vbitrate=8000</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dt><code>format=&lt;mpeg1 | mpeg2 | xvcd | xsvcd | dvd | pes1 | pes2&gt;</code></dt>
@@ -6291,7 +6106,7 @@ int nch                        /*number of channels*/
 <dd> Pack size in bytes, do not change unless you know exactly what you are doing (default: 2048).</dd>
 <dt><code>muxrate=&lt;int&gt;</code></dt>
 <dd> Nominal muxrate in kbit/s used in the pack headers (default: 1800 kb/s). Will be updated as necessary in the case of &#8216;format=mpeg1&#8217; or &#8216;mpeg2&#8217;.</dd>
-<dt><code>tsaf&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>tsaf&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> Sets timestamps on all frames, if possible; recommended when format=dvd. If dvdauthor complains with a message like &quot;..audio sector out of range&#8230;&quot;, you probably did not enable this option.</dd>
 <dt><code>interleaving2</code></dt>
 <dd> Uses a better algorithm to interleave audio and video packets, based on the principle that the muxer will always try to fill the stream with the largest percentage of free space.</dd>
@@ -6299,7 +6114,7 @@ int nch                        /*number of channels*/
 <dd> Initial video delay time, in milliseconds (default: 0), use it if you want to delay video with respect to audio. It doesn&#8217;t work with :drop.</dd>
 <dt><code>adelay=&lt;1-32760&gt;</code></dt>
 <dd> Initial audio delay time, in milliseconds (default: 0), use it if you want to delay audio with respect to video.</dd>
-<dt><code>drop&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code></dt>
+<dt><code>drop&nbsp;&nbsp;&nbsp;</code></dt>
 <dd> When used with vdelay the muxer drops the part of audio that was anticipated.</dd>
 <dt><code>vwidth, vheight=&lt;1-4095&gt;</code></dt>
 <dd> Set the video width and height when video is MPEG-1/2.</dd>
@@ -6318,8 +6133,7 @@ int nch                        /*number of channels*/
 <dt><code>tele_src and tele_dest</code></dt>
 <dd> Enables arbitrary telecining using Donand Graft&#8217;s DGPulldown code. You need to specify the original and the desired framerate; the muxer will make the video stream look like it was encoded at the desired framerate. It only works with MPEG-2 video when the input framerate is smaller than the output framerate and the framerate increase is &lt;= 1.5. </dd>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>tele_src=25,tele_dest=30000/1001</dt>
@@ -6338,12 +6152,11 @@ int nch                        /*number of channels*/
 <dt><code>o=&lt;key&gt;=&lt;value&gt;[,&lt;key&gt;=&lt;value&gt;[,&#8230;]]</code></dt>
 <dd> Pass AVOptions to libavformat demuxer. Note, a patch to make the o= unneeded and pass all unknown options through the AVOption system is welcome. A full list of AVOptions can be found in the FFmpeg manual. Note that some options may conflict with MPlayer/MEncoder options. </dd>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>o=ignidx</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dt><code>probesize=&lt;value&gt;</code></dt>
 <dd> Maximum amount of data to probe during the detection phase. In the case of MPEG-TS this value identifies the maximum number of TS packets to scan.</dd>
@@ -6357,33 +6170,33 @@ int nch                        /*number of channels*/
 <dd> Override which container format to mux into (default: autodetect from output file extension).</dd>
 <dl>
 <dl>
-<dt>mpg&nbsp;<wbr>&nbsp;</dt>
+<dt>mpg&nbsp;&nbsp;</dt>
 <dd> MPEG-1 systems and MPEG-2 PS</dd>
-<dt>asf&nbsp;<wbr>&nbsp;</dt>
+<dt>asf&nbsp;&nbsp;</dt>
 <dd> Advanced Streaming Format</dd>
-<dt>avi&nbsp;<wbr>&nbsp;</dt>
+<dt>avi&nbsp;&nbsp;</dt>
 <dd> Audio Video Interleave file</dd>
-<dt>wav&nbsp;<wbr>&nbsp;</dt>
+<dt>wav&nbsp;&nbsp;</dt>
 <dd> Waveform Audio</dd>
-<dt>swf&nbsp;<wbr>&nbsp;</dt>
+<dt>swf&nbsp;&nbsp;</dt>
 <dd> Macromedia Flash</dd>
-<dt>flv&nbsp;<wbr>&nbsp;</dt>
+<dt>flv&nbsp;&nbsp;</dt>
 <dd> Macromedia Flash video files</dd>
-<dt>rm&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>rm&nbsp;&nbsp;&nbsp;</dt>
 <dd> RealAudio and RealVideo</dd>
-<dt>au&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>au&nbsp;&nbsp;&nbsp;</dt>
 <dd> SUN AU format</dd>
-<dt>nut&nbsp;<wbr>&nbsp;</dt>
+<dt>nut&nbsp;&nbsp;</dt>
 <dd> NUT open container format (experimental)</dd>
-<dt>mov&nbsp;<wbr>&nbsp;</dt>
+<dt>mov&nbsp;&nbsp;</dt>
 <dd> QuickTime</dd>
-<dt>mp4&nbsp;<wbr>&nbsp;</dt>
+<dt>mp4&nbsp;&nbsp;</dt>
 <dd> MPEG-4 format</dd>
 <dt>ipod&nbsp;</dt>
 <dd> MPEG-4 format with extra header flags required by Apple iPod firmware</dd>
-<dt>dv&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>dv&nbsp;&nbsp;&nbsp;</dt>
 <dd> Sony Digital Video container</dd>
-<dt>matroska&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt>
+<dt>matroska&nbsp;&nbsp;&nbsp;</dt>
 <dd> Matroska</dd></dl>
 </dl>
 <dt><code>muxrate=&lt;rate&gt;</code></dt>
@@ -6391,12 +6204,11 @@ int nch                        /*number of channels*/
 <dt><code>o=&lt;key&gt;=&lt;value&gt;[,&lt;key&gt;=&lt;value&gt;[,&#8230;]]</code></dt>
 <dd> Pass AVOptions to libavformat muxer. Note, a patch to make the o= unneeded and pass all unknown options through the AVOption system is welcome. A full list of AVOptions can be found in the FFmpeg manual. Note that some options may conflict with MEncoder options. </dd>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLE:</i></dd></dl>
+<dd> <i>EXAMPLE:</i></dd></dl>
 <dl>
 <dl>
 <dt>o=packetsize=100</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dt><code>packetsize=&lt;size&gt;</code></dt>
 <dd> Size, expressed in bytes, of the unitary packet for the chosen format. When muxing to MPEG[12] implementations the default values are: 2324 for [S]VCD, 2048 for all others formats.</dd>
@@ -6423,7 +6235,7 @@ int nch                        /*number of channels*/
 <dd> Sets the authentication and decryption method that libdvdcss will use to read scrambled discs. Can be one of title, key or disc.</dd>
 <dl>
 <dl>
-<dt>key&nbsp;<wbr>&nbsp;</dt>
+<dt>key&nbsp;&nbsp;</dt>
 <dd> is the default method. libdvdcss will use a set of calculated player keys to try and get the disc key. This can fail if the drive does not recognize any of the player keys.</dd>
 <dt>disc&nbsp;</dt>
 <dd> is a fallback method when key has failed. Instead of using player keys, libdvdcss will crack the disc key using a brute force algorithm. This process is CPU intensive and requires 64 MB of memory to store temporary data.</dd>
@@ -6456,8 +6268,7 @@ int nch                        /*number of channels*/
 <dt><code>AUDIOSERVER</code></dt>
 <dd> Specifies the Network Audio System server to which the nas audio output driver should connect and the transport that should be used. If unset DISPLAY is used instead. The transport can be one of tcp and unix. Syntax is tcp/&lt;somehost&gt;:&lt;someport&gt;, &lt;somehost&gt;:&lt;instancenumber&gt; or [unix]:&lt;instancenumber&gt;. The NAS base port is 8000 and &lt;instancenumber&gt; is added to that. </dd>
 <dl>
-<dt>
-</dt><dd> <i>EXAMPLES:</i></dd></dl>
+<dd> <i>EXAMPLES:</i></dd></dl>
 <dl>
 <dl>
 <dt>AUDIOSERVER=somehost:0</dt>

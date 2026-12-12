@@ -19,7 +19,7 @@ description: "saxpy.f –"
 <dd>
 <pre> SAXPY constant times a vector plus a vector.
  uses unrolled loops for increments equal to one.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -34,7 +34,7 @@ description: "saxpy.f –"
 <dd>
 <pre> jack dongarra, linpack, 3/11/78.
  modified 12/3/93, array(1) declarations changed to array(*)</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 53 of file saxpy.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

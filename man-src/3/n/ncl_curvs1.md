@@ -4,11 +4,12 @@ name: "ncl_curvs1"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_curvs1/"
+description: "CURVS1 - calculate values for a smoothing spline for data in the plane."
 ---
 
 CURVS1 - calculate values for a smoothing spline for data in the plane.
 <h2>Synopsis</h2>CALL CURVS1 (N,X,Y,D,ISW,S,EPS,PARAM,XS,YS,XSP,YSP, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>SIGMA,TEMP,IERR) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SIGMA,TEMP,IERR) 
 
  This subroutine calculates certain values that are used by CURVS2 in order to compute an interpolatory smoothing spline under tension through a sequence of data values in the plane. In general this curve will not pass through the original data points. The actual computation of the interpolated values must be done using CURVS2. 
 

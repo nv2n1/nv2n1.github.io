@@ -40,7 +40,7 @@ description: "pnmmercator – transform a worldmap from rectangular projection t
 </dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code>pnm</code>(1)<br/>
-&nbsp;<wbr>and <code><a href="/docs/linux/man/1-pamscale/">pamscale</a></code>(1) </p>
+&nbsp;and <code><a href="/docs/linux/man/1-pamscale/">pamscale</a></code>(1) </p>
 <p> <code><a href="/docs/linux/man/1-ppmglobe/">ppmglobe</a></code>(1) </p>
 <h2>HISTORY</h2>
 <p> <code>pnmmercator</code> was new in Netpbm 10.49 (December 2009). </p>

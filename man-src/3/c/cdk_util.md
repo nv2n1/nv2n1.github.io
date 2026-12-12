@@ -119,10 +119,8 @@ int viewInfo(
 <dt><code>checkForLink</code></dt>
 <dd> Check if the given <i>line</i> is of the form</dd>
 <dl>
-<dt>
-</dt><dd> &lt;F=<i>filename</i>&gt;</dd></dl>
-<dt>
-</dt><dd> If so, extract the filename from the line, storing it in the <i>filename</i> buffer (which must hold at least CDK_PATHMAX characters). Return nonzero if a filename is extracted.</dd>
+<dd> &lt;F=<i>filename</i>&gt;</dd></dl>
+<dd> If so, extract the filename from the line, storing it in the <i>filename</i> buffer (which must hold at least CDK_PATHMAX characters). Return nonzero if a filename is extracted.</dd>
 <dt><code>chtype2String</code></dt>
 <dd> Extract the characters and formatting information from a null-terminated array of chtype&#8217;s <i>string</i>. A dynamically allocated string is returned.</dd>
 <dt><code>deleteCursesWindow</code></dt>

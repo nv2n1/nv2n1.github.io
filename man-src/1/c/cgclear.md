@@ -15,9 +15,9 @@ description: "cgclear – unload the cgroup filesystem"
 <p> Without parameters, this command moves all the tasks inside the various cgroups to the root cgroup, deletes all the cgroups and finally unmounts the cgroup filesystem from the system. </p>
 <p> If one or more config files are specified, only groups defined in the config files are removed. The files are processed in reverse order, i.e. the last file on command line is processed first, so <code>cgclear</code> can have the same command line arguments as appropriate <code>cgconfigparser</code>. </p>
 <dl>
-<dt><code>-l, &#8211;load=&lt;filename&gt;</code></dt>
+<dt><code>-l, --load=&lt;filename&gt;</code></dt>
 <dd> specifies the config file to read. This option can be used multiple times and can be mixed with <code>-L</code> option. </dd>
-<dt><code>-L, &#8211;load-directory=&lt;directory&gt;</code></dt>
+<dt><code>-L, --load-directory=&lt;directory&gt;</code></dt>
 <dd> specifies the directory, which is searched for configuration files. All files in this directory will be processed in alphabetical order as they were specified by <code>-l</code> option. This option can be used multiple times and can be mixed with <code>-l</code> option. </dd>
 <dt><code>-e</code></dt>
 <dd> specifies that only empty groups should be removed. If a group defined in a config file has tasks inside or has a subgroup, it won&#8217;t be removed. This option works only with <code>-l</code> or <code>-L</code> options. </dd>

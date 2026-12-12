@@ -16,7 +16,7 @@ register_blkdev - register a new block device
 <h2>Arguments</h2>
 
 <i>major</i>
-<dl><dd></dd><dd>the requested major device number [1..255]. If <i>major</i>=0, try to allocate any unused major number.</dd></dl>
+<dl><dd>the requested major device number [1..255]. If <i>major</i>=0, try to allocate any unused major number.</dd></dl>
  
 
  <i>name</i>

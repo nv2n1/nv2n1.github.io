@@ -45,7 +45,7 @@ description: "unrar – extract files from rar archives"
 <h2>OPTIONS</h2>
 <p> <code>NOTE:</code> Every switch must be separated by a whitespace. You cannot put them together.</p>
 <dl>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Stop switches scanning.</dd>
 <dt><code>@[+]</code></dt>
 <dd> Disable [enable] file lists.</dd>
@@ -138,16 +138,11 @@ description: "unrar – extract files from rar archives"
 <h2>FILES</h2>
 <dl>
 <dt>$HOME/.rarrc</dt>
-<dd>
-</dd><dt>/etc/.rarrc</dt>
-<dd>
-</dd><dt>/etc/rar/.rarrc</dt>
-<dd>
-</dd><dt>/usr/lib/.rarrc</dt>
-<dd>
-</dd><dt>/usr/local/lib/.rarrc</dt>
-<dd>
-</dd><dt>/usr/local/etc/.rarrc</dt>
+<dt>/etc/.rarrc</dt>
+<dt>/etc/rar/.rarrc</dt>
+<dt>/usr/lib/.rarrc</dt>
+<dt>/usr/local/lib/.rarrc</dt>
+<dt>/usr/local/etc/.rarrc</dt>
 <dd> UnRAR (and RAR) configuration file.</dd>
 <dt>Syntax: (switches for all commands)</dt>
 <dd> switches=&lt;any RAR switches separated by spaces&gt;</dd>

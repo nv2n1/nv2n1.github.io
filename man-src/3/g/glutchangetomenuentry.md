@@ -14,19 +14,19 @@ description: "glutChangeToMenuEntry – Replace a menu entry with an item."
 <p>In openglut.h Ft void Fn glutChangeToMenuEntry int item const char *label int value</p>
 <h2>Parameters</h2>
 <p>Bf Em<br/>
-&nbsp;<wbr>item Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Integer position down the list </p>
+&nbsp;item Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Integer position down the list </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>label Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Menu item text </p>
+&nbsp;label Ef<br/>
+&nbsp;&nbsp;&nbsp;Menu item text </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>value Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Menu item callback value</p>
+&nbsp;value Ef<br/>
+&nbsp;&nbsp;&nbsp;Menu item callback value</p>
 <h2>Description</h2>
 <p>Walks the list of the menu items and replaces the numbered Bf Sy<br/>
-&nbsp;<wbr>item Ef<br/>
-&nbsp;<wbr>in the list with the given definition. Except that it replaces a pre-existing Bf Sy<br/>
-&nbsp;<wbr>item, Ef<br/>
-&nbsp;<wbr>this function is much like glutAddMenuEntry(). </p>
+&nbsp;item Ef<br/>
+&nbsp;in the list with the given definition. Except that it replaces a pre-existing Bf Sy<br/>
+&nbsp;item, Ef<br/>
+&nbsp;this function is much like glutAddMenuEntry(). </p>
 <h2>See Also</h2>
 <p><a href="/docs/linux/man/3-glutaddmenuentry/">glutAddMenuEntry</a>(3) <a href="/docs/linux/man/3-glutaddsubmenu/">glutAddSubMenu</a>(3) <a href="/docs/linux/man/3-glutchangetosubmenu/">glutChangeToSubMenu</a>(3) <a href="/docs/linux/man/3-glutremovemenuitem/">glutRemoveMenuItem</a>(3)</p>

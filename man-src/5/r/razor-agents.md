@@ -22,7 +22,7 @@ description: "Razor-Agents – Collection of files for checking, reporting, and 
  /etc/razor/razor-agent.conf used if readable, else
  all defaults are used.</pre>
 <p>To see configuration defaults, do<br/>
-&nbsp;<wbr>&nbsp;<wbr>razor-admin -create -conf=/tmp/razor2-defaults.conf</p>
+&nbsp;&nbsp;razor-admin -create -conf=/tmp/razor2-defaults.conf</p>
 <h2>Razorhome</h2>
 <p>All Razor-Agents also share a razorhome directory, where identity, logging, and cached information about servers is stored. Razorhome is computed after configuration file, in the following order. </p>
 <pre> -home=/tmp/razor/ used if readable, else

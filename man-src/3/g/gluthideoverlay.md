@@ -14,8 +14,8 @@ description: "glutHideOverlay – Make an overlay invisible."
 <p>In openglut.h Ft void Fn glutHideOverlay void</p>
 <h2>Description</h2>
 <p>Causes a visible overlay to become invisible. Applies to the Bf Li<br/>
-&nbsp;<wbr>current window Ef<br/>
-&nbsp;<wbr>. </p>
+&nbsp;current window Ef<br/>
+&nbsp;. </p>
 <h2>Caveats</h2>
 <p>Unimplemented. </p>
 <h2>See Also</h2>

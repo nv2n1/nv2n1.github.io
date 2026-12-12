@@ -4,6 +4,7 @@ name: "blk_limits_io_opt"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_limits_io_opt/"
+description: "blk_limits_io_opt - set optimal request size for a device"
 ---
 
 blk_limits_io_opt - set optimal request size for a device
@@ -15,7 +16,7 @@ blk_limits_io_opt - set optimal request size for a device
 <h2>Arguments</h2>
 
 <i>limits</i>
-<dl><dd></dd><dd>the queue limits</dd></dl>
+<dl><dd>the queue limits</dd></dl>
  
 
  <i>opt</i>

@@ -5,6 +5,7 @@ name: "gsm_explode"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-gsm_explode/"
+description: "gsm_explode, gsm_implode --- GSM 06.10 supplementary functions for testing"
 ---
 
 gsm_explode, gsm_implode --- GSM 06.10 supplementary functions for testing

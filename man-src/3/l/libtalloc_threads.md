@@ -158,4 +158,4 @@ static bool test_pthread_talloc_passing(void)
     return true;
 }
 </code></pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

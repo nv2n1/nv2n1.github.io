@@ -9,7 +9,7 @@ description: "guile – a Scheme interpreter"
 
 <p>guile &#8211; a Scheme interpreter</p>
 <h2>Synopsis</h2>
-<p><code>guile [-q] [-ds] [&#8211;help] [&#8211;version] [&#8211;emacs] [&#8211;debug]</code> <code>[-l FILE] [-e FUNCTION] []</code> <code>[-c EXPR] [-s SCRIPT] [&#8211;]</code></p>
+<p><code>guile [-q] [-ds] [--help] [--version] [--emacs] [--debug]</code> <code>[-l FILE] [-e FUNCTION] []</code> <code>[-c EXPR] [-s SCRIPT] [--]</code></p>
 <h2>Description</h2>
 <p>GNU Guile is an interpreter for the Scheme programming language. It implements R5RS, providing additional features necessary for real-world use. It is extremely simple to embed guile into a C program, calling C from Scheme and Scheme from C. Guile&#8217;s design makes it very suitable for use as an &quot;extension&quot; or &quot;glue&quot; language, but it also works well as a stand-alone scheme development environment. </p>
 <p> The <code>guile</code> executable itself provides a stand-alone interpreter for scheme programs, for either interactive use or executing scripts. </p>

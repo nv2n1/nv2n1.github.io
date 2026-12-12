@@ -4,6 +4,7 @@ name: "stdwbuffer_convert"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdwbuffer_convert/"
+description: "std::wbuffer_convert<Codecvt,Elem,Tr>::~wbuffer_convert - std::wbuffer_convert<Codecvt,Elem,Tr>::~wbuffer_convert"
 ---
 
 std::wbuffer_convert&lt;Codecvt,Elem,Tr&gt;::~wbuffer_convert - std::wbuffer_convert&lt;Codecvt,Elem,Tr&gt;::~wbuffer_convert
@@ -53,5 +54,5 @@ int main()
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;destructs the wstring_convert and its conversion facet 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;destructs the wstring_convert and its conversion facet 
 destructor <i>(public member function of std::wstring_convert&lt;Codecvt,Elem,Wide_alloc,Byte_alloc&gt;)</i> 

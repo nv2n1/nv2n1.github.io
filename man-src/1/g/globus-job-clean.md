@@ -18,37 +18,29 @@ description: "globus-job-clean – Cancel and clean up a GRAM batch job"
 <h2>OPTIONS</h2>
 <p> <code>-help, -usage</code></p>
 <dl>
-<dt>
-</dt><dd> Display a help message to standard error and exit.</dd></dl>
+<dd> Display a help message to standard error and exit.</dd></dl>
 <p> <code>-version</code></p>
 <dl>
-<dt>
-</dt><dd> Display the software version of the <code>globus-job-clean</code> program to standard output.</dd></dl>
+<dd> Display the software version of the <code>globus-job-clean</code> program to standard output.</dd></dl>
 <p> <code>-versions</code></p>
 <dl>
-<dt>
-</dt><dd> Display the software version of the <code>globus-job-clean</code> program including DiRT information to standard output.</dd></dl>
+<dd> Display the software version of the <code>globus-job-clean</code> program including DiRT information to standard output.</dd></dl>
 <p> <code>-resource </code><i>RESOURCE</i><code>, -resource </code><i>RESOURCE</i></p>
 <dl>
-<dt>
-</dt><dd> Submit the clean-up job to the resource named by <i>RESOURCE</i> instead of the default GRAM service on the same host as the job contact.</dd></dl>
+<dd> Submit the clean-up job to the resource named by <i>RESOURCE</i> instead of the default GRAM service on the same host as the job contact.</dd></dl>
 <p> <code>-force, -f</code></p>
 <dl>
-<dt>
-</dt><dd> Do not prompt to confirm job cancel and clean-up.</dd></dl>
+<dd> Do not prompt to confirm job cancel and clean-up.</dd></dl>
 <p> <code>-quiet, -q</code></p>
 <dl>
-<dt>
-</dt><dd> Do not print diagnostics for successful clean-up. Implies <i>-f</i>.</dd></dl>
+<dd> Do not print diagnostics for successful clean-up. Implies <i>-f</i>.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> The following variables affect the execution of <code>globus-job-clean</code>. </p>
 <p> <code>X509_USER_PROXY</code></p>
 <dl>
-<dt>
-</dt><dd> Path to proxy credential.</dd></dl>
+<dd> Path to proxy credential.</dd></dl>
 <p> <code>X509_CERT_DIR</code></p>
 <dl>
-<dt>
-</dt><dd> Path to trusted certificate directory.</dd></dl>
+<dd> Path to trusted certificate directory.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Copyright &#169; 1999-2014 University of Chicago </p>

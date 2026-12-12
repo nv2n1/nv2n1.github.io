@@ -5,6 +5,7 @@ name: "clipfilter"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-clipfilter/"
+description: "clipfilter - Run various conversions for your clipboard data."
 ---
 
 clipfilter - Run various conversions for your clipboard data. 

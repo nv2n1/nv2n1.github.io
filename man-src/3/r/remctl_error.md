@@ -4,6 +4,7 @@ name: "remctl_error"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-remctl_error/"
+description: "remctl_error - Retrieve the error from a failed remctl operation"
 ---
 
 remctl_error - Retrieve the error from a failed remctl operation

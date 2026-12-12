@@ -40,6 +40,6 @@ description: "kateenc – create Kate streams from text input"
 </dl>
 <h2>EXAMPLES</h2>
 <p> Create a Kate stream for Welsh subtitles from a SubRip file: </p>
-<p>&nbsp;<wbr>kateenc -t srt -l cy -c SUB -o output.ogg input.srt </p>
+<p>&nbsp;kateenc -t srt -l cy -c SUB -o output.ogg input.srt </p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-katedec/">katedec</a></code>(1), <code><a href="/docs/linux/man/1-katalyzer/">katalyzer</a></code>(1) </p>

@@ -4,6 +4,7 @@ name: "dev_get_by_index"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_get_by_index/"
+description: "dev_get_by_index - find a device by its ifindex"
 ---
 
 dev_get_by_index - find a device by its ifindex
@@ -15,7 +16,7 @@ dev_get_by_index - find a device by its ifindex
 <h2>Arguments</h2>
 
 <i>net</i>
-<dl><dd></dd><dd>the applicable net namespace</dd></dl>
+<dl><dd>the applicable net namespace</dd></dl>
  
 
  <i>ifindex</i>

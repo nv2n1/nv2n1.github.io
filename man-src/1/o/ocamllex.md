@@ -10,7 +10,7 @@ description: "ocamllex – The OCaml lexer generator"
 
 <p> ocamllex &#8211; The OCaml lexer generator</p>
 <h2>SYNOPSIS</h2>
-<p> <code>ocamllex</code> [ <code>-o</code><i>&nbsp;<wbr>output-file</i> ] [ <code>-ml</code> ] <i>filename.mll</i> </p>
+<p> <code>ocamllex</code> [ <code>-o</code><i>&nbsp;output-file</i> ] [ <code>-ml</code> ] <i>filename.mll</i> </p>
 <h2>DESCRIPTION</h2>
 <p> The <code><a href="/docs/linux/man/1-ocamllex/">ocamllex</a></code>(1) command generates OCaml lexers from a set of regular expressions with associated semantic actions, in the style of <code>lex</code>(1). </p>
 <p> Running <code><a href="/docs/linux/man/1-ocamllex/">ocamllex</a></code>(1) on the input file <i>lexer</i>.mll produces OCaml code for a lexical analyzer in file <i>lexer</i>.ml. </p>
@@ -22,15 +22,15 @@ description: "ocamllex – The OCaml lexer generator"
 <dl>
 <dt><code>-ml</code></dt>
 <dd> Output code that does not use OCaml&#8217;s built-in automata interpreter. Instead, the automaton is encoded by OCaml functions. This option is mainly useful for debugging <code><a href="/docs/linux/man/1-ocamllex/">ocamllex</a></code>(1), using it for production lexers is not recommended.</dd>
-<dt><code>-o</code><i>&nbsp;<wbr>output-file</i></dt>
+<dt><code>-o</code><i>&nbsp;output-file</i></dt>
 <dd> Specify the name of the output file produced by <code><a href="/docs/linux/man/1-ocamllex/">ocamllex</a></code>(1). The default is the input file name, with its extension replaced by .ml.</dd>
 <dt><code>-q</code></dt>
 <dd> Quiet mode. <code><a href="/docs/linux/man/1-ocamllex/">ocamllex</a></code>(1) normally outputs informational messages to standard output. They are suppressed if option <code>-q</code> is used.</dd>
-<dt><code>-v</code>&nbsp;<wbr>or<code>&nbsp;<wbr>-version</code></dt>
+<dt><code>-v</code>&nbsp;or<code>&nbsp;-version</code></dt>
 <dd> Print version string and exit.</dd>
 <dt><code>-vnum</code></dt>
 <dd> Print short version number and exit.</dd>
-<dt><code>-help</code>&nbsp;<wbr>or<code>&nbsp;<wbr>&#8211;help</code></dt>
+<dt><code>-help</code>&nbsp;or<code>&nbsp;--help</code></dt>
 <dd> Display a short usage summary and exit. </dd>
 </dl>
 <h2>SEE ALSO</h2>

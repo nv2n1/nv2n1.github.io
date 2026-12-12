@@ -4,6 +4,7 @@ name: "testlintianhooks"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-testlintianhooks/"
+description: "Test::Lintian::Hooks -- hook routines for the test runners"
 ---
 
 Test::Lintian::Hooks -- hook routines for the test runners 

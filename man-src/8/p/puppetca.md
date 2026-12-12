@@ -8,12 +8,12 @@ url: "/docs/linux/man/8-puppetca/"
 description: "–"
 ---
 
-<p>&nbsp;<wbr>&#8211;&nbsp;<wbr></p>
+<p>&nbsp;&#8211;&nbsp;</p>
 
 <p>Stand-alone certificate authority. Capable of generating certificates but mostly meant for signing certificate requests from puppet clients.</p>
 <h2>Usage</h2>
 <dl>
-<dt><code>puppetca [-h|&#8211;help] [-V|&#8211;version] [-d|&#8211;debug] [-v|&#8211;verbose]</code></dt>
+<dt><code>puppetca [-h|--help] [-V|--version] [-d|--debug] [-v|--verbose]</code></dt>
 <dd>[-g|&#8211;generate] [-l|&#8211;list] [-s|&#8211;sign] [-r|&#8211;revoke] [-p|&#8211;print] [-c|&#8211;clean] [&#8211;verify] [host]</dd></dl>
 <h2>Description</h2>
 <p>Because the puppetmasterd daemon defaults to not signing client certificate requests, this script is available for signing outstanding requests. It can be used to list outstanding requests and then either sign them individually or sign all of them.</p>
@@ -29,12 +29,12 @@ description: "–"
 <dt><code>generate: Generate a certificate for a named client. A</code></dt>
 <dd>certificate/keypair will be generated for each client named on the command line. </dd>
 <p> help: Print this help message</p>
-<dt><code>list: List outstanding certificate requests. If aq&#8211;allaq is</code></dt>
+<dt><code>list: List outstanding certificate requests. If aq--allaq is</code></dt>
 <dd>specified, signed certificates are also listed, prefixed by aq+aq, and revoked or invalid certificates are prefixed by aq-aq (the verification outcome is printed in parenthesis). </dd>
 <p> print: Print the full-text version of a hostaqs certificate.</p>
 <dt><code>revoke: Revoke the certificate of a client. The certificate can be</code></dt>
 <dd>specified either by its serial number, given as a decimal number or a hexadecimal number prefixed by aq0xaq, or by its hostname. The certificate is revoked by adding it to the Certificate Revocation List given by the aqcacrlaq config parameter. Note that the puppetmasterd needs to be restarted after revoking certificates.</dd>
-<dt><code>sign: Sign an outstanding certificate request. Unless aq&#8211;allaq is</code></dt>
+<dt><code>sign: Sign an outstanding certificate request. Unless aq--allaq is</code></dt>
 <dd>specified, hosts must be listed after all flags. </dd>
 <p> verbose: Enable verbosity. </p>
 <p> version: Print the puppet version number and exit. </p>

@@ -4,6 +4,7 @@ name: "ncl_c_dsgeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_dsgeti/"
+description: "c_dsgeti - Retrieves the value of an internal parameter of type int."
 ---
 
 c_dsgeti - Retrieves the value of an internal parameter of type int. 

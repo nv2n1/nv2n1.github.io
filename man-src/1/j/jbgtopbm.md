@@ -18,7 +18,7 @@ description: "jbgtopbm – JBIG1 to portable bitmap file converter"
 <p> If more than one bit per pixel is stored in the JBIG1 file, then a PGM file will be produced.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> A single hyphen instead of an input file name will cause <i>jbgtopbm</i> to read the data from standard input instead from a file.</dd>
 <dt><code>-x</code><i> number</i></dt>
 <dd> Decode only up to the largest resolution layer which is still not more than <i>number</i> pixels wide. If no such resolution layer exists, then use the smallest one available.</dd>

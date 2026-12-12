@@ -11,14 +11,13 @@ description: "mysqluc – Command line client for running MySQL Utilities"
 <p> mysqluc &#8211; Command line client for running MySQL Utilities </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>mysqluc [&#8211;help | &#8211;version | [ | &#8211;verbose | &#8211;quiet |] &#8211;width=&lt;num&gt; | &#8211;utildir=&lt;path&gt; | &#8211;execute &lt;command list&gt; &lt;variable&gt;=&lt;value&gt;]</code></dt></dl>
+<dt> <code>mysqluc [--help | --version | [ | --verbose | --quiet |] --width=&lt;num&gt; | --utildir=&lt;path&gt; | --execute &lt;command list&gt; &lt;variable&gt;=&lt;value&gt;]</code></dt></dl>
 <h2>DESCRIPTION</h2>
 <dd>This utility provides a command line environment for running MySQL Utilities. </dd>
-<p> The mysqluc utility, hence console, allows users to execute any of the currently installed MySQL Utilities command. The option <code>&#8211;utildir</code> is used to provide a path to the MySQL Utilities if the location is different from when the utility is executed. </p>
+<p> The mysqluc utility, hence console, allows users to execute any of the currently installed MySQL Utilities command. The option <code>--utildir</code> is used to provide a path to the MySQL Utilities if the location is different from when the utility is executed. </p>
 <p> The console has a list of console or base commands. These allow the user to interact with the features of the console itself. The list of base commands is shown below along with a brief description.: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Command                 Description
 ----------------------  ---------------------------------------------------
@@ -46,14 +45,13 @@ show variables          Display list of variables.
 <p> Tab completion for variables works the same as that for options. In this case, the user must first type the &#8216;$&#8217; character then press TAB. For example, if a variable $SERVER1 exists, when the user types &#8211;server=$SER&lt;TAB&gt;, the console will complete the $SERVER variable name. For cases where there are multiple variables, pressing TAB twice will display a list of all matches to the first $+N characters. Pressing TAB twice after typing only the $ character will display a list of all variables. </p>
 <p> Note: the console does not require typing the &#8216;mysql&#8217; prefix for the utility. For example, if the user types &#8216;disku&lt;TAB&gt;&#8217; the console will complete the command with &#8216;diskusage &#8216;. </p>
 <p> Executing utilities is accomplished by typing the complete command and pressing ENTER. The user does not have to type &#8216;python&#8217; or provide the &#8216;.py&#8217; file extension. The console will add these if needed. </p>
-<p> The user can also run commands using the option <code>&#8211;execute</code>. The value for this option is a semi-colon separated list of commands to execute. These can be base commands or MySQL Utility commands. The console will execute each command and display the output. All commands to be run by the console must appear inside a quoted string and separated by semi-colons. Commands outside of the quoted string will be treated as arguments for the mysqluc utility itself and thus ignored for execution. </p>
+<p> The user can also run commands using the option <code>--execute</code>. The value for this option is a semi-colon separated list of commands to execute. These can be base commands or MySQL Utility commands. The console will execute each command and display the output. All commands to be run by the console must appear inside a quoted string and separated by semi-colons. Commands outside of the quoted string will be treated as arguments for the mysqluc utility itself and thus ignored for execution. </p>
 <p> Note: if there is an error in the console or related code, the console will stop executing commands at the point of failure. Commands may also be piped into the console using a mechanism like &#8216;echo &#8220;&lt;commands&gt;&#8221; | mysqluc&#8221;. </p>
 <p> The console also allows users to set user-defined variables for commonly used values in options. The syntax is simply &#8216;set VARNAME=VALUE&#8217;. The user can see a list of all variables by entering the &#8216;show variables&#8217; command. To use the values of these variables in utility commands, the user must prefix the value with a &#8216;$&#8217;. For example, &#8211;server=$SERVER1 will substitute the value of the SERVER1 user-defined variable when the utility is executed. </p>
 <p> Note: user-defined variables have a session lifetime. They are not saved from one execution to another of the users console. </p>
 <p> User-defined variables may also be set by passing them as arguments to the mysqluc command. For example, to set the SERVER1 variable and launch the console, the user can launch the console using this command.: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ mysqluc SERVER1=root [at] localhost
 </pre>
@@ -61,48 +59,39 @@ $ mysqluc SERVER1=root [at] localhost
 <p> The user can provide any number of user-defined variables but they must contain a value and no spaces around the &#8216;=&#8217; character. Once the console is launched, the user can see all variables using the &#8216;show variables&#8217; command.<br/>
 OPTIONS </p>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;version </dd>
+<dd> &bull; &#8211;version </dd>
 <p> show program&#8217;s version number and exit</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;help </dd>
+<dd> &bull; &#8211;help </dd>
 <p> show the program&#8217;s help page</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;verbose, -v </dd>
+<dd> &bull; &#8211;verbose, -v </dd>
 <p> control how much information is displayed. For example, <code>-v</code> = verbose, <code>-vv</code> = more verbose, <code>-vvv</code> = debug</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;quiet </dd>
+<dd> &bull; &#8211;quiet </dd>
 <p> suppress all informational messages</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;execute &lt;commands&gt;, -e &lt;commands&gt; </dd>
+<dd> &bull; &#8211;execute &lt;commands&gt;, -e &lt;commands&gt; </dd>
 <p> Execute commands and exit. Multiple commands are separated with semi-colons. Note: some platforms may require double quotes around command list.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;utildir &lt;path&gt; </dd>
+<dd> &bull; &#8211;utildir &lt;path&gt; </dd>
 <p> location of utilities</dl>
 <dl>
-<dt>
-</dt><dd> &bull; &#8211;width &lt;number&gt; </dd>
+<dd> &bull; &#8211;width &lt;number&gt; </dd>
 <p> Display width</dl>
 <p>NOTES </p>
-<p> Using the <code>&#8211;execute</code> option or piping commands to the console may require quotes or double quotes (for example, on Windows).<br/>
+<p> Using the <code>--execute</code> option or piping commands to the console may require quotes or double quotes (for example, on Windows).<br/>
 EXAMPLES </p>
 <p> To launch the console, use this command: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ mysqluc
 </pre>
 </dd></dl>
 <p> The following demonstrates launching the console and running the console command &#8216;help utilities&#8217; to see a list of all utilities supported. The console will execute the command then exit.: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 $ mysqluc -e &#8220;help utilities&#8221;<br/>
 Utility           Description<br/>
 &#8212;&#8212;&#8212;&#8212;&#8212;-  &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;<br/>
@@ -124,8 +113,7 @@ mysqlserverclone  start another instance of a running server
 </dd></dl>
 <p> The following demonstrates launching the console to run several commands using the &#8211;execute option to including setting a variable for a server connection and executing a utility using variable substitution. Note: it may be necessary to escape the &#8216;$&#8217; on some platforms (for example, Linux). Output below is an excerpt and is representational only.: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 $ mysqluc &#8211; e &#8220;set SERVER=root [at] host123; mysqldiskusage &#8211;server=\$SERVER&#8221;<br/>
 #Source on host123 : &#8230; connected.<br/>
             NOTICE : Your user account does not have read access to the datadir.Data sizes will be calculated and actual file sizes may be omitted.Some features may be unavailable.<br/>
@@ -139,14 +127,12 @@ $ mysqluc &#8211; e &#8220;set SERVER=root [at] host123; mysqldiskusage &#8211;s
 </dd></dl>
 <p> The following demonstrates launching the console using the commands shown above but piped into the console on the command line. The results are the same as above.: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 $ echo &#8220;set SERVER=root [at] host123; mysqldiskusage &#8211;server=\$SERVER&#8221; | mysqluc
 </dd></dl>
 <p> The following demonstrates launching the console and setting variables via the command line.: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ mysqluc SERVER = root[at] host123 VAR_A = 57 - e "show variables" Variable Value-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -SERVER root[at] host123
                                                      VAR_A 57

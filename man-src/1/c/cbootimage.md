@@ -38,20 +38,20 @@ description: "cbootimage – tegra BCT compiler"
 <dl>
 <dt><code>-gbct</code></dt>
 <dd> Generate the new bct file from the given config file.</dd>
-<dt><code>-h, &#8211;help, -?</code></dt>
+<dt><code>-h, --help, -?</code></dt>
 <dd> Print help text and exit. </dd>
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> Output debugging information.</dd>
 <dt><code>-o</code><i>odm_data</i></dt>
 <dd> Specify the odm_data value (in hex).</dd>
-<dt><code>-t, &#8211;tegra </code><i>NN</i></dt>
+<dt><code>-t, --tegra </code><i>NN</i></dt>
 <dd> Select target device. Must be one of: 20, 30, 114, 124, 132, 210.</dd>
-<dt><code>-s, &#8211;ssoc </code><i>tegraNN</i></dt>
+<dt><code>-s, --ssoc </code><i>tegraNN</i></dt>
 <dd> Select target device. Must be one of: tegra20, tegra30, tegra114, tegra124, tegra32, tegra210.</dd>
-<dt><code>-u &#8211;update</code></dt>
+<dt><code>-u --update</code></dt>
 <dd> Copy input image data and update bct configs into new image file </dd>
 </dl>
 <h2>EXAMPLES</h2>

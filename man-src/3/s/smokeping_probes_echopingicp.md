@@ -4,6 +4,7 @@ name: "smokeping_probes_echopingicp"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_echopingicp/"
+description: "Smokeping::probes::EchoPingIcp - an echoping (1) probe for SmokePing"
 ---
 
 Smokeping::probes::EchoPingIcp - an 

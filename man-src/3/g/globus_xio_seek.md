@@ -228,7 +228,7 @@ description: "Globus XIO API –"
  <i>scheme</i> A string containing the protocol which the handle should be initialized to. The string can either be a protocol by itself, for example, &#8216;http&#8217;, or a complete scheme such as &#8216;<a rel="nofollow" href="http://www.example.com'.">http://www.example.com&#8217;.</a><br/>
  <i>attr</i> Attribute to be used for setting parameter string. It is initialized by the function. Can be NULL if attributes are not being used.<br/>
  <i>param_string</i> A string containing attributes to be set for the drivers associated with the scheme. This should be in the form &#8216;protocol1:option1=value1;option2=value2,protocol2:option1=value1;<br/>
-&nbsp;<wbr>option2=value2&#8242;&nbsp;<wbr>Can be NULL if attributes are not being used.&nbsp;<wbr></dd></dl>
+&nbsp;option2=value2&#8242;&nbsp;Can be NULL if attributes are not being used.&nbsp;</dd></dl>
 <h3>globus_result_t globus_xio_open (globus_xio_handle_thandle, const char *contact_string, globus_xio_attr_tattr)</h3>
 <p>blocking open</p>
 <h3>globus_result_t globus_xio_read (globus_xio_handle_thandle, globus_byte_t *buffer, globus_size_tbuffer_length, globus_size_twaitforbytes, globus_size_t *nbytes, globus_xio_data_descriptor_tdata_desc)</h3>
@@ -274,7 +274,7 @@ description: "Globus XIO API –"
  '&lt;' and '&gt;' in location
  ':' everywhere except ipv6 address and subject
  '%' everywhere (can be encoded with %HH or %%)</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>globus_result_t globus_xio_register_read (globus_xio_handle_thandle, globus_byte_t *buffer, globus_size_tbuffer_length, globus_size_twaitforbytes, globus_xio_data_descriptor_tdata_desc, <code>globus_xio_data_callback_t</code>cb, void *user_arg)</h3>
 <p>Read data from a handle</p>
 <h3>globus_result_t globus_xio_register_readv (globus_xio_handle_thandle, globus_xio_iovec_t *iovec, intiovec_count, globus_size_twaitforbytes, globus_xio_data_descriptor_tdata_desc, <code>globus_xio_iovec_callback_t</code>cb, void *user_arg)</h3>

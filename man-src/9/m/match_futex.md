@@ -13,8 +13,7 @@ description: "match_futex – Check whether two futex keys are equal"
 <h2>Arguments</h2>
 <p><i>key1</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to key1</dd></dl>
+<dd>Pointer to key1</dd></dl>
 <p> <i>key2</i></p>
 <dl>
 <dd>Pointer to key2</dd></dl>

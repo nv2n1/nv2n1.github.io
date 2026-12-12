@@ -11,9 +11,9 @@ description: "infocmp – compare or print out terminfo descriptions"
 <p> <code>infocmp</code> &#8211; compare or print out <i>terminfo</i> descriptions </p>
 <h2>SYNOPSIS</h2>
 <p> <code>infocmp</code> [<code>-1CDEFGIKLTUVWcdegilnpqrtux</code>] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-v</code>&nbsp;<i>n</i>]&nbsp;[<code>-s d</code>|&nbsp;<code>i</code>|&nbsp;<code>l</code>|&nbsp;<code>c</code>]&nbsp;[<code>-Q</code>&nbsp;<i>n</i>]&nbsp;[<code>-R&nbsp;</code><code>subset</code>] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<code>-w</code>&nbsp;<i>width</i>]&nbsp;[<code>-A</code>&nbsp;<i>directory</i>]&nbsp;[<code>-B</code>&nbsp;<i>directory</i>] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[<i>termname</i>&#8230;]</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-v</code>&nbsp;<i>n</i>]&nbsp;[<code>-s d</code>|&nbsp;<code>i</code>|&nbsp;<code>l</code>|&nbsp;<code>c</code>]&nbsp;[<code>-Q</code>&nbsp;<i>n</i>]&nbsp;[<code>-R&nbsp;</code><code>subset</code>] </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-w</code>&nbsp;<i>width</i>]&nbsp;[<code>-A</code>&nbsp;<i>directory</i>]&nbsp;[<code>-B</code>&nbsp;<i>directory</i>] </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<i>termname</i>&#8230;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>infocmp</code> can be used to compare a binary <code>terminfo</code> entry with other terminfo entries, rewrite a <code>terminfo</code> description to take advantage of the <code>use=</code> terminfo field, or print out a <code>terminfo</code> description from the binary file (<code>term</code>) in a variety of formats. In all cases, the boolean fields will be printed first, followed by the numeric fields, followed by the string fields.</p>
 <h3>Default Options</h3>
@@ -29,14 +29,11 @@ description: "infocmp – compare or print out terminfo descriptions"
 <dd> produces a list of each capability that is <i>different</i> between two entries. Each item in the list shows &#8220;:&#8221; after the capability name, followed by the capability values, separated by a comma.</dd>
 <dt><code>-c</code></dt>
 <dd> produces a list of each capability that is <i>common</i> between two or more entries. Missing capabilities are ignored. Each item in the list shows &#8220;=&#8221; after the capability name, followed by the capability value.</dd>
-<dt>
-</dt><dd> The <code>-u</code> option provides a related output, showing the first terminal description rewritten to use the second as a building block via the &#8220;use=&#8221; clause.</dd>
+<dd> The <code>-u</code> option provides a related output, showing the first terminal description rewritten to use the second as a building block via the &#8220;use=&#8221; clause.</dd>
 <dt><code>-n</code></dt>
 <dd> produces a list of each capability that is in <i>none</i> of the given entries. Each item in the list shows &#8220;!&#8221; before the capability name.</dd>
-<dt>
-</dt><dd> Normally only the conventional capabilities are shown. Use the <code>-x</code> option to add the BSD-compatibility capabilities (names prefixed with &#8220;OT&#8221;).</dd>
-<dt>
-</dt><dd> If no <i>termnames</i> are given, <code>infocmp</code> uses the environment variable <code>TERM</code> for each of the <i>termnames</i>.</dd></dl>
+<dd> Normally only the conventional capabilities are shown. Use the <code>-x</code> option to add the BSD-compatibility capabilities (names prefixed with &#8220;OT&#8221;).</dd>
+<dd> If no <i>termnames</i> are given, <code>infocmp</code> uses the environment variable <code>TERM</code> for each of the <i>termnames</i>.</dd></dl>
 <h3>Source Listing Options [-I] [-L] [-C] [-r]</h3>
 <p> The <code>-I</code>, <code>-L</code>, and <code>-C</code> options will produce a source listing for each terminal named. <center></p>
 <table>
@@ -162,10 +159,8 @@ description: "infocmp – compare or print out terminfo descriptions"
 <dd> Display constant character literals in quoted form rather than their decimal equivalents.</dd>
 <dt><code>-i</code></dt>
 <dd> Analyze the initialization (<code>is1</code>, <code>is2</code>, <code>is3</code>), and reset (<code>rs1</code>, <code>rs2</code>, <code>rs3</code>), strings in the entry, as well as those used for starting/stopping cursor-positioning mode (<code>smcup</code>, <code>rmcup</code>) as well as starting/stopping keymap mode (<code>smkx</code>, <code>rmkx</code>).</dd>
-<dt>
-</dt><dd> For each string, the code tries to analyze it into actions in terms of the other capabilities in the entry, certain X3.64/ISO 6429/ECMA-48 capabilities, and certain DEC VT-series private modes (the set of recognized special sequences has been selected for completeness over the existing terminfo database). Each report line consists of the capability name, followed by a colon and space, followed by a printable expansion of the capability string with sections matching recognized actions translated into {}-bracketed descriptions.</dd>
-<dt>
-</dt><dd> Here is a list of the DEC/ANSI special sequences recognized: <center></dd>
+<dd> For each string, the code tries to analyze it into actions in terms of the other capabilities in the entry, certain X3.64/ISO 6429/ECMA-48 capabilities, and certain DEC VT-series private modes (the set of recognized special sequences has been selected for completeness over the existing terminfo database). Each report line consists of the capability name, followed by a colon and space, followed by a printable expansion of the capability string with sections matching recognized actions translated into {}-bracketed descriptions.</dd>
+<dd> Here is a list of the DEC/ANSI special sequences recognized: <center></dd>
 <table>
 <tr VALIGN=top>
 <td>Action</td>
@@ -352,12 +347,10 @@ description: "infocmp – compare or print out terminfo descriptions"
 <p></center> </p>
 <p> It also recognizes a SGR action corresponding to ANSI/ISO 6429/ECMA Set Graphics Rendition, with the values NORMAL, BOLD, UNDERLINE, BLINK, and REVERSE. All but NORMAL may be prefixed with</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 &#8220;+&#8221; (turn on) or<br/>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 &#8220;-&#8221; (turn off).</dd></dl>
-<dt>
-</dt><dd> An SGR0 designates an empty highlight sequence (equivalent to {SGR:NORMAL}).</dd>
+<dd> An SGR0 designates an empty highlight sequence (equivalent to {SGR:NORMAL}).</dd>
 <dt><code>-l</code></dt>
 <dd> Set output format to terminfo.</dd>
 <dt><code>-p</code></dt>
@@ -373,8 +366,7 @@ description: "infocmp – compare or print out terminfo descriptions"
 <dt>3</dt>
 <dd> hexadecimal and base64</dd></dl>
 </dl>
-<dt>
-</dt><dd> For example, this prints the compiled terminfo value as a string which could be assigned to the <code>TERMINFO</code> environment variable:<br/>
+<dd> For example, this prints the compiled terminfo value as a string which could be assigned to the <code>TERMINFO</code> environment variable:<br/>
 &nbsp;.sp<br/>
 &nbsp;.in&nbsp;+4 </dd>
 <pre>
@@ -384,16 +376,14 @@ infocmp -0 -q -Q2
 <dt><code>-q</code></dt>
 <dd> This makes the output a little shorter:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 Make the comparison listing shorter by omitting subheadings, and using &#8220;-&#8221; for absent capabilities, &#8220;@&#8221; for canceled rather than &#8220;NULL&#8221;.<br/>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 However, show differences between absent and cancelled capabilities.<br/>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 Omit the &#8220;Reconstructed from&#8221; comment for source listings.</dd></dl>
 <dt><code>-R</code><i>subset</i></dt>
 <dd> Restrict output to a given subset. This option is for use with archaic versions of terminfo like those on SVr1, Ultrix, or HP-UX that do not support the full set of SVR4/XSI Curses terminfo; and variants such as AIX that have their own extensions incompatible with SVr4/XSI.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 Available terminfo subsets are &#8220;SVr1&#8221;, &#8220;Ultrix&#8221;, &#8220;HP&#8221;, and &#8220;AIX&#8221;; see <code><a href="/docs/linux/man/5-terminfo/">terminfo</a></code>(5) for details.<br/>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 You can also choose the subset &#8220;BSD&#8221; which selects only capabilities with termcap equivalents recognized by 4.4BSD. The <code>-C</code> option sets the &#8220;BSD&#8221; subset as a side-effect.<br/>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 If you select any other value for <code>-R</code>, it is the same as no subset, i.e., all capabilities are used. The <code>-I</code> option likewise selects no subset as a side-effect.</dd></dl>
@@ -410,8 +400,7 @@ infocmp -0 -q -Q2
 <dt><code>c</code></dt>
 <dd> sort by the <i>termcap</i> name.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the <code>-s</code> option is not given, the fields printed out will be sorted alphabetically by the <code>terminfo</code> name within each type, except in the case of the <code>-C</code> or the <code>-L</code> options, which cause the sorting to be done by the <code>termcap</code> name or the long C variable name, respectively.</dd>
+<dd> If the <code>-s</code> option is not given, the fields printed out will be sorted alphabetically by the <code>terminfo</code> name within each type, except in the case of the <code>-C</code> or the <code>-L</code> options, which cause the sorting to be done by the <code>termcap</code> name or the long C variable name, respectively.</dd>
 <dt><code>-T</code></dt>
 <dd> eliminates size-restrictions on the generated text. This is mainly useful for testing and analysis, since the compiled descriptions are limited (e.g., 1023 for termcap, 4096 for terminfo).</dd>
 <dt><code>-t</code></dt>
@@ -422,8 +411,7 @@ infocmp -0 -q -Q2
 <dd> reports the version of ncurses which was used in this program, and exits.</dd>
 <dt><code>-v</code> <i>n</i></dt>
 <dd> prints out tracing information on standard error as the program runs.</dd>
-<dt>
-</dt><dd> The optional parameter <i>n</i> is a number from 1 to 10, inclusive, indicating the desired level of detail of information. If ncurses is built without tracing support, the optional parameter is ignored.</dd>
+<dd> The optional parameter <i>n</i> is a number from 1 to 10, inclusive, indicating the desired level of detail of information. If ncurses is built without tracing support, the optional parameter is ignored.</dd>
 <dt><code>-W</code></dt>
 <dd> By itself, the <code>-w</code> option will not force long strings to be wrapped. Use the <code>-W</code> option to do this.</dd>
 <dt><code>-w</code> <i>width</i></dt>

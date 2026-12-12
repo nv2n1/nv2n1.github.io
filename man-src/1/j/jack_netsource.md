@@ -18,8 +18,7 @@ description: "jack_netsource – Netjack Master client for one slave"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-h</code> this help text</dt>
-<dd>
-</dd><dt><code>-H</code> <i>slave host</i></dt>
+<dt><code>-H</code> <i>slave host</i></dt>
 <dd>
  Host name of the slave JACK</dd>
 <dt><code>-o</code> <i>num channels</i></dt>
@@ -64,15 +63,13 @@ description: "jack_netsource – Netjack Master client for one slave"
 <dt><code>-N</code> <i>jack name</i></dt>
 <dd>
  Reports a different client name to jack</dd>
-<dt>
-</dt><dt><code>-s</code>, <code>&#8211;server</code> <i>servername</i></dt>
+<dt><code>-s</code>, <code>--server</code> <i>servername</i></dt>
 <dd>
-</dd><dd>
  Connect to the jack server named <i>servername</i></dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>
  Display help/usage message</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd>
  Output version information and exit </dd>
 </dl>
@@ -80,11 +77,9 @@ description: "jack_netsource – Netjack Master client for one slave"
 <p> run a 4 audio channel bidirectional link with one period of latency and no midi channels. Audio data is flowing uncompressed over the wire:<br/>
  On <i>hostA</i>:</p>
 <dl>
-<dt>
-</dt><dd> <code>jackd -d alsa </code><br/>
+<dd> <code>jackd -d alsa </code><br/>
  <code>jack_netsource -H hostB -n1 -i4 -o4 -I0 -O0 </code></dd></dl>
 <p> On <i>hostB</i>:</p>
 <dl>
-<dt>
-</dt><dd> <code>jackd -d net </code> </dd>
+<dd> <code>jackd -d net </code> </dd>
 </dl>

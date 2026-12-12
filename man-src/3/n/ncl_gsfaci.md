@@ -4,6 +4,7 @@ name: "ncl_gsfaci"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gsfaci/"
+description: "GSFACI (Set fill area color index) - sets the fill area color index."
 ---
 
 GSFACI (Set fill area color index) - sets the fill area color index.

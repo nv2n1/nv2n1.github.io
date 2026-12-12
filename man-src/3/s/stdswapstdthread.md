@@ -4,6 +4,7 @@ name: "stdswapstdthread"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdswapstdthread/"
+description: "std::swap(std::thread) - std::swap(std::thread)"
 ---
 
 std::swap(std::thread) - std::swap(std::thread)
@@ -56,16 +57,16 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;thread 1 id: 1892 
-&nbsp;<wbr>&nbsp;thread 2 id: 2584 
-&nbsp;<wbr>&nbsp;after std::swap(t1, t2): 
-&nbsp;<wbr>&nbsp;thread 1 id: 2584 
-&nbsp;<wbr>&nbsp;thread 2 id: 1892 
-&nbsp;<wbr>&nbsp;after t1.swap(t2): 
-&nbsp;<wbr>&nbsp;thread 1 id: 1892 
-&nbsp;<wbr>&nbsp;thread 2 id: 2584
+&nbsp;&nbsp;thread 1 id: 1892 
+&nbsp;&nbsp;thread 2 id: 2584 
+&nbsp;&nbsp;after std::swap(t1, t2): 
+&nbsp;&nbsp;thread 1 id: 2584 
+&nbsp;&nbsp;thread 2 id: 1892 
+&nbsp;&nbsp;after t1.swap(t2): 
+&nbsp;&nbsp;thread 1 id: 1892 
+&nbsp;&nbsp;thread 2 id: 2584
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps two thread objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps two thread objects 
 swap <i>(public member function)</i> 

@@ -4,6 +4,7 @@ name: "uploader_event-conf"
 section: "5"
 letter: "u"
 url: "/docs/linux/man/5-uploader_event-conf/"
+description: "uploader_event.conf - configuration file for libreport."
 ---
 
 uploader_event.conf - configuration file for libreport.

@@ -34,7 +34,7 @@ ZSYSV_ROOK computes the solution to system of linear equations A * X = B for SY 
  pivoting method.
  The factored form of A is then used to solve the system 
  of equations A * X = B by calling ZSYTRS_ROOK.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -110,7 +110,7 @@ ZSYSV_ROOK computes the solution to system of linear equations A * X = B for SY 
  &gt; 0: if INFO = i, D(i,i) is exactly zero. The factorization
  has been completed, but the block diagonal matrix D is
  exactly singular, so the solution could not be computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -129,7 +129,7 @@ ZSYSV_ROOK computes the solution to system of linear equations A * X = B for SY 
  September 2007, Sven Hammarling, Nicholas J. Higham, Craig Lucas,
  School of Mathematics,
  University of Manchester</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 204 of file zsysv_rook.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

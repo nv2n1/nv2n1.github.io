@@ -4,6 +4,7 @@ name: "struct_sk_buff"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-struct_sk_buff/"
+description: "struct_sk_buff - socket buffer"
 ---
 
 struct_sk_buff - socket buffer

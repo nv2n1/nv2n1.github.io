@@ -16,29 +16,24 @@ description: "apt-extracttemplates – Utility to extract debconf config and tem
 <p> <code>apt-extracttemplates</code></p>
 <dd>will take one or more Debian package files as input and write out (to a temporary directory) all associated config scripts and template files. For each passed in package that contains config scripts and templates, one line of output will be generated in the format: </dd>
 <p> package version template-file config-script </p>
-<p> template-file and config-script are written to the temporary directory specified by the <code>-t</code> or <code>&#8211;tempdir</code> (APT::ExtractTemplates::TempDir) directory, with filenames of the form package.template.XXXXXX and package.config.XXXXXX</p>
+<p> template-file and config-script are written to the temporary directory specified by the <code>-t</code> or <code>--tempdir</code> (APT::ExtractTemplates::TempDir) directory, with filenames of the form package.template.XXXXXX and package.config.XXXXXX</p>
 <h2>OPTIONS</h2>
-<p> All command line options may be set using the configuration file, the descriptions indicate the configuration option to set. For boolean options you can override the config file by using something like <code>-f-</code>,<code>&#8211;no-f</code>, <code>-f=no</code> or several other variations. </p>
-<p> <code>-t</code>, <code>&#8211;tempdir</code></p>
+<p> All command line options may be set using the configuration file, the descriptions indicate the configuration option to set. For boolean options you can override the config file by using something like <code>-f-</code>,<code>--no-f</code>, <code>-f=no</code> or several other variations. </p>
+<p> <code>-t</code>, <code>--tempdir</code></p>
 <dl>
-<dt>
-</dt><dd> Temporary directory in which to write extracted <code>debconf</code> template files and config scripts. Configuration Item: APT::ExtractTemplates::TempDir</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd> Temporary directory in which to write extracted <code>debconf</code> template files and config scripts. Configuration Item: APT::ExtractTemplates::TempDir</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show a short usage summary.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<dd> Show a short usage summary.</dd></dl>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Show the program version.</dd></dl>
-<p> <code>-c</code>, <code>&#8211;config-file</code></p>
+<dd> Show the program version.</dd></dl>
+<p> <code>-c</code>, <code>--config-file</code></p>
 <dl>
-<dt>
-</dt><dd> Configuration File; Specify a configuration file to use. The program will read the default configuration file and then this configuration file. If configuration settings need to be set before the default configuration files are parsed specify a file with the <code>APT_CONFIG</code> environment variable. See <code><a href="/docs/linux/man/5-apt-conf/">apt.conf</a></code>(5) for syntax information.</dd></dl>
-<p> <code>-o</code>, <code>&#8211;option</code></p>
+<dd> Configuration File; Specify a configuration file to use. The program will read the default configuration file and then this configuration file. If configuration settings need to be set before the default configuration files are parsed specify a file with the <code>APT_CONFIG</code> environment variable. See <code><a href="/docs/linux/man/5-apt-conf/">apt.conf</a></code>(5) for syntax information.</dd></dl>
+<p> <code>-o</code>, <code>--option</code></p>
 <dl>
-<dt>
-</dt><dd> Set a Configuration Option; This will set an arbitrary configuration option. The syntax is <code>-o Foo::Bar=bar</code>. <code>-o</code> and <code>&#8211;option</code> can be used multiple times to set different options.</dd></dl>
+<dd> Set a Configuration Option; This will set an arbitrary configuration option. The syntax is <code>-o Foo::Bar=bar</code>. <code>-o</code> and <code>--option</code> can be used multiple times to set different options.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/5-apt-conf/">apt.conf</a></code>(5)</p>
 <h2>DIAGNOSTICS</h2>
@@ -57,6 +52,5 @@ description: "apt-extracttemplates – Utility to extract debconf config and tem
 <dt> 1.</dt>
 <dd> APT bug page</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://bugs.debian.org/src:apt">http://bugs.debian.org/src:apt</a></dd></dl>
+<dd> <a rel="nofollow" href="http://bugs.debian.org/src:apt">http://bugs.debian.org/src:apt</a></dd></dl>
 </dl>

@@ -4,6 +4,7 @@ name: "printers"
 section: "5"
 letter: "p"
 url: "/docs/linux/man/5-printers/"
+description: "printers.conf - printer configuration file for cups"
 ---
 
 printers.conf - printer configuration file for cups
@@ -21,7 +22,7 @@ The <i>printers.conf</i> file defines the local printers that are available. It 
 </dd><dt>&lt;DefaultPrinter name&gt; ... &lt;/Printer&gt;
 </dt><dd>Defines a default printer.
 </dd><dt>Accepting Yes
-</dt><dd></dd><dt>Accepting No
+</dt><dt>Accepting No
 </dt><dd>Specifies whether the printer is accepting new jobs.
 </dd><dt>AllowUser [ user @group ... ]
 </dt><dd>Allows specific users and groups to print to the printer.
@@ -30,9 +31,9 @@ The <i>printers.conf</i> file defines the local printers that are available. It 
 </dd><dt>DeviceURI uri
 </dt><dd>Specifies the device URI for a printer.
 </dd><dt>ErrorPolicy abort-job
-</dt><dd></dd><dt>ErrorPolicy retry-current-job
-</dt><dd></dd><dt>ErrorPolicy retry-job
-</dt><dd></dd><dt>ErrorPolicy stop-printer
+</dt><dt>ErrorPolicy retry-current-job
+</dt><dt>ErrorPolicy retry-job
+</dt><dt>ErrorPolicy stop-printer
 </dt><dd>Specifies the error policy for the printer.
 </dd><dt>Info text
 </dt><dd>Specifies human-readable text describing the printer.
@@ -51,10 +52,10 @@ The <i>printers.conf</i> file defines the local printers that are available. It 
 </dd><dt>QuotaPeriod seconds
 </dt><dd>Specifies the job-quota-period value for the printer.
 </dd><dt>Shared Yes
-</dt><dd></dd><dt>Shared No
+</dt><dt>Shared No
 </dt><dd>Specifies whether the printer is shared.
 </dd><dt>State idle
-</dt><dd></dd><dt>State stopped
+</dt><dt>State stopped
 </dt><dd>Specifies the initial state of the printer (Idle or Stopped)
 </dd><dt>StateMessage text
 </dt><dd>Specifies the message associated with the state.

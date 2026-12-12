@@ -14,14 +14,12 @@ description: "vpSeti, vpSetd – set the value of an option"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpSeti(</code><i>vpc, option, value</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>option;</i></dd>
 <dd>int <i>value;</i>  vpResult</dd>
 <dl>
 <dt> <code>vpSetd(</code><i>vpc, option, value</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>option;</i></dd>
 <dd>double <i>value;</i></dd></dl>
 <h2>Arguments</h2>

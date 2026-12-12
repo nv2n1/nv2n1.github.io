@@ -5,6 +5,7 @@ name: "xml_spellcheck"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xml_spellcheck/"
+description: "xml_spellcheck - spellcheck XML files"
 ---
 
 xml_spellcheck - spellcheck XML files 
@@ -54,9 +55,8 @@ xml_spellcheck - spellcheck XML files
 
 <dl>
 <dt>--conf option
-</dt><dd>
-</dd><dt>--attribute option
-</dt><dd></dd></dl>
+</dt><dt>--attribute option
+</dt></dl>
 
 <h2>PRE-REQUISITE</h2>
 

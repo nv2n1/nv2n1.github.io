@@ -40,8 +40,7 @@ description: "zsyncmake – Build control file for"
 <dt><code>-z</code></dt>
 <dd> Compress the file to transfer. Note that this overwrites any file called <i>filename</i>.gz without warning (if you don&#8217;t give a filename, e.g. because you are reading from stdin, then zsync will use the name supplied with -f, or as a last fallback, zsync-target.gz).</dd>
 <dt>zsync can work with compressed data, and, in most cases where the data is not already compressed, it is more efficient to compress it first. While you can just compress the file to transfer with gzip, if you use this option then zsyncmake will compress the file for you, producing a .gz file which is optimised for zsync. This can be 30% more efficient at download time than compressing with gzip &#8211;best &#8211; but the compressed file will not be as small at that produced by gzip.</dt>
-<dd>
-</dd><dt><code>-Z</code></dt>
+<dt><code>-Z</code></dt>
 <dd> zsyncmake automatically looks inside gzip compressed files and exports the underlying, uncompressed data to the zsyncmake file. In testing this has proved to provide greater download efficiency. -Z overrides the default behaviour and treats gzip files as just binary data. Use this if it is essential that the user receives the compressed data (for instance because a cryptographic signature is available only for the compressed data). zsync is typically no use if you specify -Z, unless the gzip file was compressed with the special &#8211;rsync option to make it friendly to differential transfers.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> zsyncmake -C -u <a rel="nofollow" href="http://ftp.uk.debian.org/debian/dists/sarge/main/binary-i386/Packages.gz">http://ftp.uk.debian.org/debian/dists/sarge/main/binary-i386/Packages.gz</a> Packages.gz </p>

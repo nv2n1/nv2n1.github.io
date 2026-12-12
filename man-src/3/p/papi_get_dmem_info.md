@@ -14,7 +14,7 @@ description: "PAPI_get_dmem_info –"
 <p><code>C Prototype:</code></p>
 <dl COMPACT>
 <dd>#include &lt;<code>papi.h</code>&gt; </dd>
-<p>&nbsp;<wbr>int&nbsp;<wbr><code>PAPI_get_dmem_info(&nbsp;<wbr>PAPI_dmem_info_t&nbsp;<wbr>*dest&nbsp;<wbr>)</code>;</dl>
+<p>&nbsp;int&nbsp;<code>PAPI_get_dmem_info(&nbsp;PAPI_dmem_info_t&nbsp;*dest&nbsp;)</code>;</dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>dest</i> structure to be filled in <code>PAPI_dmem_info_t</code></dd></dl>

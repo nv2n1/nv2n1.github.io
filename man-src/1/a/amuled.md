@@ -15,30 +15,22 @@ description: "amuled – the all-platform eMule p2p client – daemonized versio
 <p> _untranslated<code>[</code>-h<code>]</code></p>
 <h2>DESCRIPTION</h2>
 <dl>
-<dt><code>[ -c</code> <i>&lt;path&gt;</i>, <code>&#8211;config-dir</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
+<dt><code>[ -c</code> <i>&lt;path&gt;</i>, <code>--config-dir</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
 <dd> Read config from <i>&lt;path&gt;</i> instead of home</dd>
-<dt>
-</dt><dd> Forks to background.</dd>
-<dt><code>[ -p</code> <i>&lt;path&gt;</i>, <code>&#8211;pid-file</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
+<dd> Forks to background.</dd>
+<dt><code>[ -p</code> <i>&lt;path&gt;</i>, <code>--pid-file</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
 <dd> After fork, create a pid-file in the <i>&lt;path&gt;</i>. <i>&lt;path&gt;</i> has to contain the filename.</dd>
-<dt>
-</dt><dd> Configure EC (External Connections).</dd>
-<dt>
-</dt><dd> Prints log messages to stdout.</dd>
-<dt>
-</dt><dd> Resets config to default values.</dd>
-<dt><code>[ -w</code> <i>&lt;path&gt;</i>, <code>&#8211;use-amuleweb</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
+<dd> Configure EC (External Connections).</dd>
+<dd> Prints log messages to stdout.</dd>
+<dd> Resets config to default values.</dd>
+<dt><code>[ -w</code> <i>&lt;path&gt;</i>, <code>--use-amuleweb</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
 <dd> Specify location of amuleweb binary to <i>&lt;path&gt;</i>.</dd>
-<dt>
-</dt><dd> Does not handle fatal exception.</dd>
-<dt>
-</dt><dd> Does not disable stdin.</dd>
-<dt><code>[ -t</code>, <code>&#8211;category</code>=<i>&lt;num&gt;</i> <code>]</code></dt>
+<dd> Does not handle fatal exception.</dd>
+<dd> Does not disable stdin.</dd>
+<dt><code>[ -t</code>, <code>--category</code>=<i>&lt;num&gt;</i> <code>]</code></dt>
 <dd> Set category for passed eD2k links to <i>&lt;num&gt;</i></dd>
-<dt>
-</dt><dd> Displays the current version number.</dd>
-<dt>
-</dt><dd> Prints a short usage description.</dd>
+<dd> Displays the current version number.</dd>
+<dd> Prints a short usage description.</dd>
 <dt><code>[ eD2k-link ]</code></dt>
 <dd> Adds an eD2k-link to the core.</dd></dl>
 <p> The eD2k link to be added can be:</p>

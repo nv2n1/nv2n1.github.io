@@ -4,11 +4,12 @@ name: "sslh"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-sslh/"
+description: "sslh - protocol demultiplexer"
 ---
 
 <pre> sslh - protocol demultiplexer</pre>
 <h2>Synopsis</h2>
-<p>sslh [<code>-F</code> <i>config file</i>] [ <code>-t</code> <i>num</i> ] [<code>&#8211;transparent</code>] [<code>-p</code> <i>listening address</i> [<code>-p</code> <i>listening address</i> &#8230;] [<code>&#8211;ssl</code> <i>target address for </i><i>SSL</i><i></i>] [<code>&#8211;ssh</code> <i>target address for </i><i>SSH</i><i></i>] [<code>&#8211;openvpn</code> <i>target address for OpenVPN</i>] [<code>&#8211;http</code> <i>target address for </i><i>HTTP</i><i></i>] [<code>&#8211;anyprot</code> <i>default target address</i>] [<code>&#8211;on-timeout</code> <i>protocol name</i>] [<code>-u</code> <i>username</i>] [<code>-P</code> <i>pidfile</i>] [-v] [-i] [-V] [-f] [-n]</p>
+<p>sslh [<code>-F</code> <i>config file</i>] [ <code>-t</code> <i>num</i> ] [<code>--transparent</code>] [<code>-p</code> <i>listening address</i> [<code>-p</code> <i>listening address</i> &#8230;] [<code>--ssl</code> <i>target address for </i><i>SSL</i><i></i>] [<code>--ssh</code> <i>target address for </i><i>SSH</i><i></i>] [<code>--openvpn</code> <i>target address for OpenVPN</i>] [<code>--http</code> <i>target address for </i><i>HTTP</i><i></i>] [<code>--anyprot</code> <i>default target address</i>] [<code>--on-timeout</code> <i>protocol name</i>] [<code>-u</code> <i>username</i>] [<code>-P</code> <i>pidfile</i>] [-v] [-i] [-V] [-f] [-n]</p>
 <h2>Description</h2>
 <p><code>sslh</code> accepts connections on specified ports, and forwards them further based on tests performed on the first data packet sent by the remote client. </p>
 <p> Probes for HTTP, SSL, SSH, OpenVPN, tinc, XMPP are implemented, and any other protocol that can be tested using a regular expression, can be recognised. A typical use case is to allow serving several services on port 443 (e.g. to connect to ssh from inside a corporate firewall, which almost never block port 443) while still serving HTTPS on that port. </p>
@@ -20,57 +21,56 @@ url: "/docs/linux/man/8-sslh/"
 <p>A configuration file can be supplied to <code>sslh</code>. Command line arguments override file settings. <code>sslh</code> uses <code>libconfig</code> to parse the configuration file, so the general file format is indicated in &lt;<a rel="nofollow" href="http://www.hyperrealm.com/libconfig/libconfig_manual.html">http://www.hyperrealm.com/libconfig/libconfig_manual.html</a>&gt;. Please refer to the example configuration file provided with <code>sslh</code> for the specific format (Options have the same names as on the command line, except for the list of listen ports and the list of protocols). </p>
 <p> The configuration file makes it possible to specify protocols using regular expressions: a list of regular expressions is given as the <i>regex_patterns</i> parameter, and if the first packet received from the client matches any of these expressions, <code>sslh</code> connects to that protocol.</p>
 <h3>Probing protocols</h3>
-<p>When receiving an incoming connection, <code>sslh</code> will read the first bytes sent be the connecting client. It will then probe for the protocol in the order specified on the command line (or the configuration file). Therefore <code>&#8211;anyprot</code> should alway be used last, as it always succeeds and further protocols will never be tried. </p>
-<p> If no data is sent by the client, <code>sslh</code> will eventually time out and connect to the protocol specified with <code>&#8211;on-timeout</code>, or <i>ssh</i> if none is specified.</p>
+<p>When receiving an incoming connection, <code>sslh</code> will read the first bytes sent be the connecting client. It will then probe for the protocol in the order specified on the command line (or the configuration file). Therefore <code>--anyprot</code> should alway be used last, as it always succeeds and further protocols will never be tried. </p>
+<p> If no data is sent by the client, <code>sslh</code> will eventually time out and connect to the protocol specified with <code>--on-timeout</code>, or <i>ssh</i> if none is specified.</p>
 <h3>Logging</h3>
 <p>As a security/authorization program, <code>sslh</code> logs to the LOG_AUTH facility, with priority LOG_INFO for normal connections and LOG_ERR for failures.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-F</code> <i>filename</i>, <code>&#8211;config</code> <i>filename</i></dt>
+<dt><code>-F</code> <i>filename</i>, <code>--config</code> <i>filename</i></dt>
 <dd>Uses <i>filename</i> has configuration file. If other command-line options are specified, they will override the configuration file&#8217;s settings.</dd>
-<dt><code>-t</code> <i>num</i>, <code>&#8211;timeout</code> <i>num</i></dt>
+<dt><code>-t</code> <i>num</i>, <code>--timeout</code> <i>num</i></dt>
 <dd>Timeout before forwarding the connection to the timeout protocol (which should usually be SSH). Default is 2s.</dd>
-<dt><code>&#8211;on-timeout</code> <i>protocol name</i></dt>
+<dt><code>--on-timeout</code> <i>protocol name</i></dt>
 <dd>Name of the protocol to connect to after the timeout period is over. Default is &#8216;ssh&#8217;.</dd>
-<dt><code>&#8211;transparent</code></dt>
+<dt><code>--transparent</code></dt>
 <dd>Makes <code>sslh</code> behave as a transparent proxy, i.e. the receiving service sees the original client&#8217;s IP address. This works on Linux only and involves <code>iptables</code> settings. Refer to the README for more information.</dd>
-<dt><code>-p</code> <i>listening address</i>, <code>&#8211;listen</code> <i>listening address</i></dt>
+<dt><code>-p</code> <i>listening address</i>, <code>--listen</code> <i>listening address</i></dt>
 <dd>Interface and port on which to listen, e.g. <i>foobar:443</i>, where <i>foobar</i> is the name of an interface (typically the IP address on which the Internet connection ends up). </dd>
 <p> This can be specified several times to bind <code>sslh</code> to several addresses.</p>
-<dt><code>&#8211;ssl</code> <i>target address</i></dt>
-<dd>
-</dd><dt><code>&#8211;tls</code> <i>target address</i></dt>
+<dt><code>--ssl</code> <i>target address</i></dt>
+<dt><code>--tls</code> <i>target address</i></dt>
 <dd>Interface and port on which to forward SSL connection, typically <i>localhost:443</i>. </dd>
 <p> Note that you can set <code>sslh</code> to listen on <i>ext_ip:443</i> and <code>httpd</code> to listen on <i>localhost:443</i>: this allows clients inside your network to just connect directly to <code>httpd</code>. </p>
-<p> Also, <code>sslh</code> probes for SSLv3 (or TLSv1) handshake and will reject connections from clients requesting SSLv2. This is compliant to RFC6176 which prohibits the usage of SSLv2. If you wish to accept SSLv2, use <code>&#8211;default</code> instead.</p>
-<dt><code>&#8211;ssh</code> <i>target address</i></dt>
+<p> Also, <code>sslh</code> probes for SSLv3 (or TLSv1) handshake and will reject connections from clients requesting SSLv2. This is compliant to RFC6176 which prohibits the usage of SSLv2. If you wish to accept SSLv2, use <code>--default</code> instead.</p>
+<dt><code>--ssh</code> <i>target address</i></dt>
 <dd>Interface and port on which to forward SSH connections, typically <i>localhost:22</i>.</dd>
-<dt><code>&#8211;openvpn</code> <i>target address</i></dt>
+<dt><code>--openvpn</code> <i>target address</i></dt>
 <dd>Interface and port on which to forward OpenVPN connections, typically <i>localhost:1194</i>.</dd>
-<dt><code>&#8211;xmpp</code> <i>target address</i></dt>
+<dt><code>--xmpp</code> <i>target address</i></dt>
 <dd>Interface and port on which to forward XMPP connections, typically <i>localhost:5222</i>.</dd>
-<dt><code>&#8211;http</code> <i>target address</i></dt>
+<dt><code>--http</code> <i>target address</i></dt>
 <dd>Interface and port on which to forward HTTP connections, typically <i>localhost:80</i>.</dd>
-<dt><code>&#8211;tinc</code> <i>target address</i></dt>
+<dt><code>--tinc</code> <i>target address</i></dt>
 <dd>Interface and port on which to forward tinc connections, typically <i>localhost:655</i>. </dd>
 <p> This is experimental. If you use this feature, please report the results (even if it works!)</p>
-<dt><code>&#8211;anyprot</code> <i>target address</i></dt>
+<dt><code>--anyprot</code> <i>target address</i></dt>
 <dd>Interface and port on which to forward if no other protocol has been found. Because <code>sslh</code> tries protocols in the order specified on the command line, this should be specified last. If no default is specified, <code>sslh</code> will forward unknown protocols to the first protocol specified.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Increase verboseness.</dd>
-<dt><code>-n</code>, <code>&#8211;numeric</code></dt>
+<dt><code>-n</code>, <code>--numeric</code></dt>
 <dd>Do not attempt to resolve hostnames: logs will contain IP addresses. This is mostly useful if the system&#8217;s DNS is slow and running the <i>sslh-select</i> variant, as DNS requests will hang all connections.</dd>
 <dt><code>-V</code></dt>
 <dd>Prints <code>sslh</code> version.</dd>
-<dt><code>-u</code> <i>username</i>, <code>&#8211;user</code> <i>username</i></dt>
+<dt><code>-u</code> <i>username</i>, <code>--user</code> <i>username</i></dt>
 <dd>Requires to run under the specified username.</dd>
-<dt><code>-P</code> <i>pidfile</i>, <code>&#8211;pidfile</code> <i>pidfile</i></dt>
+<dt><code>-P</code> <i>pidfile</i>, <code>--pidfile</code> <i>pidfile</i></dt>
 <dd>Specifies a file in which to write the PID of the main server.</dd>
-<dt><code>-i</code>, <code>&#8211;inetd</code></dt>
+<dt><code>-i</code>, <code>--inetd</code></dt>
 <dd>Runs as an <i>inetd</i> server. Options <code>-P</code> (PID file), <code>-p</code> (listen address), <code>-u</code> (user) are ignored.</dd>
-<dt><code>-f</code>, <code>&#8211;foreground</code></dt>
+<dt><code>-f</code>, <code>--foreground</code></dt>
 <dd>Runs in foreground. The server will not fork and will remain connected to the terminal. Messages normally sent to <code>syslog</code> will also be sent to <i>stderr</i>.</dd>
-<dt><code>&#8211;background</code></dt>
+<dt><code>--background</code></dt>
 <dd>Runs in background. This overrides <code>foreground</code> if set in the configuration file (or on the command line, but there is no point setting both on the command line unless you have a personality disorder).</dd></dl>
 <h2>Files</h2>
 <dl>

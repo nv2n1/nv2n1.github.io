@@ -5,6 +5,7 @@ name: "basepods"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-basepods/"
+description: "basepods - print out pod paths for the standard perl manpages"
 ---
 
 basepods - print out pod paths for the standard perl manpages 

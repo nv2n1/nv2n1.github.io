@@ -4,6 +4,7 @@ name: "d_alloc_pseudo"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-d_alloc_pseudo/"
+description: "d_alloc_pseudo - allocate a dentry (for lookup-less filesystems)"
 ---
 
 d_alloc_pseudo - allocate a dentry (for lookup-less filesystems)
@@ -15,7 +16,7 @@ d_alloc_pseudo - allocate a dentry (for lookup-less filesystems)
 <h2>Arguments</h2>
 
 <i>sb</i>
-<dl><dd></dd><dd>the superblock</dd></dl>
+<dl><dd>the superblock</dd></dl>
  
 
  <i>name</i>

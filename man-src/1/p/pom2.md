@@ -5,6 +5,7 @@ name: "pom2"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pom2/"
+description: "pom2 - convert POD to Text, HTML, etc., with Pod::POM"
 ---
 
 pom2 - convert POD to Text, HTML, etc., with Pod::POM 

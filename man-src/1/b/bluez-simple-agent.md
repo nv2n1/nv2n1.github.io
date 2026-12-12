@@ -17,18 +17,14 @@ description: "bluez-simple-agent – A PIN management and agent program for pair
 <h2>OPTIONS</h2>
 <p> <code>&lt;hciX&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> The command is applied to device hciX , which must be the name of an installed Blue- tooth device. If not specified, the command will be sent to the first available Blue- tooth device.</dd></dl>
+<dd> The command is applied to device hciX , which must be the name of an installed Blue- tooth device. If not specified, the command will be sent to the first available Blue- tooth device.</dd></dl>
 <p> <code>&lt;bdaddr&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> bdaddr of device doing pairing.</dd></dl>
+<dd> bdaddr of device doing pairing.</dd></dl>
 <p> <code>remove</code></p>
 <dl>
-<dt>
-</dt><dd> Remove intended bdaddr from database.</dd></dl>
+<dd> Remove intended bdaddr from database.</dd></dl>
 <h2>AUTHOR</h2>
 <p> <code>Nobuhiro Iwamatsu</code> &lt;iwamatsu [at] nigauri.org&gt;</p>
 <dl>
-<dt>
-</dt><dd> Wrote this manpage for the Debian system.</dd></dl>
+<dd> Wrote this manpage for the Debian system.</dd></dl>

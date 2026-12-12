@@ -21,7 +21,7 @@ class integer_sequence;</code></pre>
 value_type T</p>
 <h2>Member functions</h2>
 <p>size returns the number of elements in Ints<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member function)</i><br/>
 <code>[static]</code> </p>
 <p>&nbsp;std::integer_sequence::size </p>
 <p>static constexpr std::size_t size() noexcept; </p>
@@ -57,7 +57,7 @@ template &lt;typename T, std::size_t N, typename Indices = std::make_index_seque
 <p>{<br/>
     return a2t_impl(a, Indices{});<br/>
 }<br/>
-&nbsp;<wbr>&nbsp;// pretty-print a tuple </p>
+&nbsp;&nbsp;// pretty-print a tuple </p>
 <pre><code>template &lt;class Ch, class Tr, class Tuple, std::size_t... Is&gt;
 void print_tuple_impl(std::basic_ostream&lt;Ch, Tr&gt; &amp;os,
                       const Tuple &amp;t,
@@ -87,4 +87,4 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;(1, 2, 3, 4)</p>
+<p>&nbsp;&nbsp;(1, 2, 3, 4)</p>

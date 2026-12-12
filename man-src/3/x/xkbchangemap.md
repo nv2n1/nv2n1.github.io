@@ -11,12 +11,11 @@ description: "XkbChangeMap – Update only partial components of a keyboard desc
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Bool XkbChangeMap</code> <code>(Display *</code><i>dpy</i><code>,</code> <code>XkbDescPtr </code><i>xkb</i><code>,</code> <code>XkbMapChangesPtr </code><i>changes</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; dpy</i></dt>
-<dd>
-</dd><dd>connection to X server</dd>
+<dd>connection to X server</dd>
 <dt><i>&#8211; xkb</i></dt>
 <dd>description from which new values are taken</dd>
 <dt><i>&#8211; changes</i></dt>

@@ -4,6 +4,7 @@ name: "snapd-env-generator"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-snapd-env-generator/"
+description: "snapd-env-generator - internal tool to set /snap/bin to PATH"
 ---
 
 snapd-env-generator - internal tool to set /snap/bin to PATH

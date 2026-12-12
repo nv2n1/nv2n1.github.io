@@ -22,8 +22,7 @@ description: "make.coverpg – create a fax coverpg on stdout"
 <h2>OPTIONS</h2>
 <dl>
 <dt>none</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>Example</h2>
 <p> A five-page fax sent from me to my second number could result in a call like this: </p>
 <p> make.coverpg 5 &quot;+49-89-3243328&quot; &quot;Gert Doering&quot; &quot;3244814&quot; &quot;myself&quot; &quot;Sep 15 94&quot; &quot;22:10:00&quot; </p>

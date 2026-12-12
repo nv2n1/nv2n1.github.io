@@ -241,8 +241,7 @@ description: "monotone – a distributed version control system"
 <dt><code>automate parents </code> REV</dt>
 <dd> Prints the parents of a revision.</dd>
 <dt><code>automate pull </code> [URI]</dt>
-<dd>
-</dd><dt><code>automate pull </code> [ADDRESS[:PORTNUMBER] [PATTERN &#8230;]]</dt>
+<dt><code>automate pull </code> [ADDRESS[:PORTNUMBER] [PATTERN &#8230;]]</dt>
 <dd> Pulls branches from a netsync server.</dd>
 <dl>
 <dl>
@@ -254,8 +253,7 @@ description: "monotone – a distributed version control system"
 <dd> use the current netsync arguments and options as the future default</dd></dl>
 </dl>
 <dt><code>automate push </code> [URI]</dt>
-<dd>
-</dd><dt><code>automate push </code> [ADDRESS[:PORTNUMBER] [PATTERN &#8230;]]</dt>
+<dt><code>automate push </code> [ADDRESS[:PORTNUMBER] [PATTERN &#8230;]]</dt>
 <dd> Pushes branches to a netsync server.</dd>
 <dl>
 <dl>
@@ -286,8 +284,7 @@ description: "monotone – a distributed version control system"
 <dd> use the current netsync arguments and options as the future default</dd></dl>
 </dl>
 <dt><code>automate remote_stdio </code> [URI]</dt>
-<dd>
-</dd><dt><code>automate remote_stdio </code> [ADDRESS[:PORTNUMBER]]</dt>
+<dt><code>automate remote_stdio </code> [ADDRESS[:PORTNUMBER]]</dt>
 <dd> Opens an &#8216;automate stdio&#8217; connection to a remote server.</dd>
 <dl>
 <dl>
@@ -319,8 +316,7 @@ description: "monotone – a distributed version control system"
 <dd> block size in bytes for &#8216;automate stdio&#8217; output</dd></dl>
 </dl>
 <dt><code>automate sync </code> [URI]</dt>
-<dd>
-</dd><dt><code>automate sync </code> [ADDRESS[:PORTNUMBER] [PATTERN &#8230;]]</dt>
+<dt><code>automate sync </code> [ADDRESS[:PORTNUMBER] [PATTERN &#8230;]]</dt>
 <dd> Synchronizes branches with a netsync server.</dd>
 <dl>
 <dl>
@@ -497,8 +493,7 @@ description: "monotone – a distributed version control system"
 <dt><code>complete </code> (revision|file|key) PARTIAL-ID</dt>
 <dd> Completes a partial identifier.</dd>
 <dt><code>di </code> [PATH]&#8230;</dt>
-<dd>
-</dd><dt><code>diff </code> [PATH]&#8230;</dt>
+<dt><code>diff </code> [PATH]&#8230;</dt>
 <dd> Shows current differences. Compares the current tree with the files in the repository and prints the differences on the standard output. If one revision is given, the diff between the workspace and that revision is shown. If two revisions are given, the diff between them is given. If no format is specified, unified is used by default.</dd>
 <dl>
 <dl>
@@ -549,8 +544,7 @@ description: "monotone – a distributed version control system"
 <dd> leave out anything described by its argument</dd></dl>
 </dl>
 <dt><code>list databases </code></dt>
-<dd>
-</dd><dt><code>list dbs </code></dt>
+<dt><code>list dbs </code></dt>
 <dd> Lists managed databases and their known workspaces.</dd>
 <dt><code>list duplicates </code></dt>
 <dd> Lists duplicate files in the specified revision. If no revision is specified, use the workspace.</dd>
@@ -697,8 +691,7 @@ description: "monotone – a distributed version control system"
 <p> Commands that access the network.</p>
 <dl>
 <dt><code>clone </code> URI [DIRECTORY]</dt>
-<dd>
-</dd><dt><code>clone </code> HOST[:PORTNUMBER] BRANCH [DIRECTORY]</dt>
+<dt><code>clone </code> HOST[:PORTNUMBER] BRANCH [DIRECTORY]</dt>
 <dd> Checks out a revision from a remote database into a directory. If a revision is given, that&#8217;s the one that will be checked out. Otherwise, it will be the head of the branch supplied. If no directory is given, the branch name will be used as directory</dd>
 <dl>
 <dl>
@@ -708,8 +701,7 @@ description: "monotone – a distributed version control system"
 <dd> select revision id for operation</dd></dl>
 </dl>
 <dt><code>pull </code> [URI]</dt>
-<dd>
-</dd><dt><code>pull </code> [ADDRESS[:PORTNUMBER] [PATTERN &#8230;]]</dt>
+<dt><code>pull </code> [ADDRESS[:PORTNUMBER] [PATTERN &#8230;]]</dt>
 <dd> Pulls branches from a netsync server. This pulls all branches that match the pattern given in PATTERN from the netsync server at the address ADDRESS.</dd>
 <dl>
 <dl>
@@ -723,8 +715,7 @@ description: "monotone – a distributed version control system"
 <dd> automatically update the workspace, if it was at a head and the command creates a new head</dd></dl>
 </dl>
 <dt><code>push </code> [URI]</dt>
-<dd>
-</dd><dt><code>push </code> [ADDRESS[:PORTNUMBER] [PATTERN &#8230;]]</dt>
+<dt><code>push </code> [ADDRESS[:PORTNUMBER] [PATTERN &#8230;]]</dt>
 <dd> Pushes branches to a netsync server. This will push all branches that match the pattern given in PATTERN to the netsync server at the address ADDRESS.</dd>
 <dl>
 <dl>
@@ -747,8 +738,7 @@ description: "monotone – a distributed version control system"
 <dd> record process id of server</dd></dl>
 </dl>
 <dt><code>sync </code> [URI]</dt>
-<dd>
-</dd><dt><code>sync </code> [ADDRESS[:PORTNUMBER] [PATTERN &#8230;]]</dt>
+<dt><code>sync </code> [ADDRESS[:PORTNUMBER] [PATTERN &#8230;]]</dt>
 <dd> Synchronizes branches with a netsync server. This synchronizes branches that match the pattern given in PATTERN with the netsync server at the address ADDRESS.</dd>
 <dl>
 <dl>
@@ -821,8 +811,7 @@ description: "monotone – a distributed version control system"
 <p> Commands to manipulate the tree.</p>
 <dl>
 <dt><code>checkout </code> [DIRECTORY]</dt>
-<dd>
-</dd><dt><code>co </code> [DIRECTORY]</dt>
+<dt><code>co </code> [DIRECTORY]</dt>
 <dd> Checks out a revision from the database into a directory. If a revision is given, that&#8217;s the one that will be checked out. Otherwise, it will be the head of the branch (given or implicit). If no directory is given, the branch name will be used as directory.</dd>
 <dl>
 <dl>
@@ -1070,8 +1059,7 @@ description: "monotone – a distributed version control system"
 <dt><code>attr set </code> PATH ATTR VALUE</dt>
 <dd> Sets an attribute on a file. Sets the attribute given on ATTR to the value specified in VALUE for the file mentioned in PATH.</dd>
 <dt><code>ci </code> [PATH]&#8230;</dt>
-<dd>
-</dd><dt><code>commit </code> [PATH]&#8230;</dt>
+<dt><code>commit </code> [PATH]&#8230;</dt>
 <dd> Commits workspace changes to the database.</dd>
 <dl>
 <dl>
@@ -1091,8 +1079,7 @@ description: "monotone – a distributed version control system"
 <dd> set filename containing commit changelog message</dd></dl>
 </dl>
 <dt><code>drop </code> [PATH]&#8230;</dt>
-<dd>
-</dd><dt><code>rm </code> [PATH]&#8230;</dt>
+<dt><code>rm </code> [PATH]&#8230;</dt>
 <dd> Drops files from the workspace.</dd>
 <dl>
 <dl>
@@ -1133,12 +1120,9 @@ description: "monotone – a distributed version control system"
 <dd> select revision id for operation</dd></dl>
 </dl>
 <dt><code>mv </code> SRC DEST</dt>
-<dd>
-</dd><dt><code>mv </code> SRC1 [SRC2 [&#8230;]] DEST_DIR</dt>
-<dd>
-</dd><dt><code>rename </code> SRC DEST</dt>
-<dd>
-</dd><dt><code>rename </code> SRC1 [SRC2 [&#8230;]] DEST_DIR</dt>
+<dt><code>mv </code> SRC1 [SRC2 [&#8230;]] DEST_DIR</dt>
+<dt><code>rename </code> SRC DEST</dt>
+<dt><code>rename </code> SRC1 [SRC2 [&#8230;]] DEST_DIR</dt>
 <dd> Renames entries in the workspace.</dd>
 <dl>
 <dl>

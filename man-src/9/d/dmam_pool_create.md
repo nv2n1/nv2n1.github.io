@@ -13,8 +13,7 @@ description: "dmam_pool_create – Managed dma_pool_create"
 <h2>Arguments</h2>
 <p><i>name</i></p>
 <dl>
-<dd>
-</dd><dd>name of pool, for diagnostics</dd></dl>
+<dd>name of pool, for diagnostics</dd></dl>
 <p> <i>dev</i></p>
 <dl>
 <dd>device that will be doing the DMA</dd></dl>

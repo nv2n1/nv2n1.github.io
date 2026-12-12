@@ -16,11 +16,11 @@ description: "nfsdcltrack – NFSv4 Client Tracking Callout Program"
 <p> In order to prevent these problems, the server must track a small amount of per-client information on stable storage. This program provides the userspace piece of that functionality. When the kernel needs to manipulate the database that stores this info, it will execute this program to handle it.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd>Enable debug level logging.</dd>
-<dt><code>-f</code>, <code>&#8211;foreground</code></dt>
+<dt><code>-f</code>, <code>--foreground</code></dt>
 <dd>Log to stderr instead of syslog.</dd>
-<dt><code>-s</code> <i>storagedir</i>, <code>&#8211;storagedir</code>=<i>storage_dir</i></dt>
+<dt><code>-s</code> <i>storagedir</i>, <code>--storagedir</code>=<i>storage_dir</i></dt>
 <dd>Directory where stable storage information should be kept. The default value is <i>/var/lib/nfs/nfsdcltrack</i>.</dd></dl>
 <h2>Commands</h2>
 <p>nfsdcltrack requires a command for each invocation. Supported commands are:</p>
@@ -37,7 +37,7 @@ description: "nfsdcltrack – NFSv4 Client Tracking Callout Program"
 <dd>Remove any unreclaimed client records from the database. This command requires a epoch boot time as an argument.</dd></dl>
 <h2>External Configuration</h2>
 <p>The directory for stable storage information can be set via the file <code>/etc/nfs.conf</code> by setting the <code>storagedir</code> value in the <code>nfsdcltrack</code> section. For example: [nfsdcltrack] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>storagedir&nbsp;<wbr>=&nbsp;<wbr>/shared/nfs/nfsdcltrack Debuging to syslog can also be enabled by setting &quot;debug = 1&quot; in this file.</p>
+<p>&nbsp;&nbsp;storagedir&nbsp;=&nbsp;/shared/nfs/nfsdcltrack Debuging to syslog can also be enabled by setting &quot;debug = 1&quot; in this file.</p>
 <h2>Legacy Transition Mechanism</h2>
 <p>The Linux kernel NFSv4 server has historically tracked this information on stable storage by manipulating information on the filesystem directly, in the directory to which <i>/proc/fs/nfsd/nfsv4recoverydir</i> points. If the kernel passes the correct information, then nfsdcltrack can use it to allow a seamless transition from the old client tracking scheme to the new one. </p>
 <p> On a <code>check</code> operation, if there is no record of the client in the database, nfsdcltrack will look to see if the <code>NFSDCLTRACK_LEGACY_RECDIR</code> environment variable is set. If it is, then it will fetch that value and see if a directory exists by that name. If it does, then the check operation will succeed and the directory will be removed. </p>

@@ -17,9 +17,8 @@ description: "Lintian::Index::Control — An index of a control file set"
 <h2>Instance Methods</h2>
 <dl COMPACT>
 <dt>collect</dt>
-<dd>
-</dd><dt>unpack</dt>
-<dd></dd></dl>
+<dt>unpack</dt>
+</dl>
 <h2>Author</h2>
 <p>Originally written by Felix Lechner &lt;felix.lechner [at] lease-up.com&gt; for Lintian. Substantial portions adapted from code written by Russ Allbery, Niels Thykier, and others.</p>
 <h2>See Also</h2>

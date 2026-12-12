@@ -12,9 +12,9 @@ description: "yum-complete-transaction – attempt to complete failed or aborted
 <p><code>yum-complete-transaction</code> [options]</p>
 <h2>General Options</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Help; display a help message and then quit.</dd>
-<dt><code>&#8211;cleanup-only</code></dt>
+<dt><code>--cleanup-only</code></dt>
 <dd>Only clean up only transaction journal files and exit. </dd>
 </dl>
 <h2>Description</h2>

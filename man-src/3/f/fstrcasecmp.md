@@ -5,6 +5,7 @@ name: "fstrcasecmp"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fstrcasecmp/"
+description: "fstrcasecmp - fuzzy comparison of two strings ignoring case"
 ---
 
 fstrcasecmp - fuzzy comparison of two strings ignoring case

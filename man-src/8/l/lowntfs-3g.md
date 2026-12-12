@@ -153,7 +153,7 @@ description: "ntfs-3g – Third Generation Read/Write NTFS Driver"
 <dd> <p> This option prevents files, directories and extended attributes to be created with a name not allowed by windows, because </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> &#8211; it contains some not allowed character, <br/>
  &#8211; or the last character is a space or a dot, <br/>

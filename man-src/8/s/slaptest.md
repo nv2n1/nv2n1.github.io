@@ -9,20 +9,20 @@ description: "slaptest – Check the suitability of the OpenLDAP slapd configura
 
 <p>slaptest &#8211; Check the suitability of the OpenLDAP slapd configuration</p>
 <h2>Synopsis</h2>
-<p><code>/usr/sbin/slaptest</code> [<code>-d</code><i>&nbsp;<wbr>debug-level</i>] [<code>-f</code><i>&nbsp;<wbr>slapd.conf</i>] [<code>-F</code><i>&nbsp;<wbr>confdir</i>] [<code>-n</code><i>dbnum</i>] [<code>-o</code><i>&nbsp;<wbr>option</i>[<code>=</code><i>value</i>]] [<code>-Q</code>] [<code>-u</code>] [<code>-v</code>] </p>
+<p><code>/usr/sbin/slaptest</code> [<code>-d</code><i>&nbsp;debug-level</i>] [<code>-f</code><i>&nbsp;slapd.conf</i>] [<code>-F</code><i>&nbsp;confdir</i>] [<code>-n</code><i>dbnum</i>] [<code>-o</code><i>&nbsp;option</i>[<code>=</code><i>value</i>]] [<code>-Q</code>] [<code>-u</code>] [<code>-v</code>] </p>
 <h2>Description</h2>
 <p><code>Slaptest</code> is used to check the conformance of the <code><a href="/docs/linux/man/8-slapd/">slapd</a></code>(8) configuration. It opens the <code><a href="/docs/linux/man/5-slapd-conf/">slapd.conf</a></code>(5) configuration file or the <code><a href="/docs/linux/man/5-slapd-config/">slapd-config</a></code>(5) backend, and parses it according to the general and the backend-specific rules, checking its sanity. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-d</code><i>&nbsp;<wbr>debug-level</i></dt>
+<dt><code>-d</code><i>&nbsp;debug-level</i></dt>
 <dd>enable debugging messages as defined by the specified <i>debug-level</i>; see <code><a href="/docs/linux/man/8-slapd/">slapd</a></code>(8) for details.</dd>
-<dt><code>-f</code><i>&nbsp;<wbr>slapd.conf</i></dt>
+<dt><code>-f</code><i>&nbsp;slapd.conf</i></dt>
 <dd>specify an alternative <code><a href="/docs/linux/man/5-slapd-conf/">slapd.conf</a></code>(5) file.</dd>
-<dt><code>-F</code><i>&nbsp;<wbr>confdir</i></dt>
+<dt><code>-F</code><i>&nbsp;confdir</i></dt>
 <dd>specify a config directory. If both <code>-f</code> and <code>-F</code> are specified, the config file will be read and converted to config directory format and written to the specified directory. If neither option is specified, slaptest will attempt to read the default config directory before trying to use the default config file. If a valid config directory exists then the default config file is ignored. If dry-run mode is also specified, no conversion will occur.</dd>
-<dt><code>-n</code><i>&nbsp;<wbr>dbnum</i></dt>
+<dt><code>-n</code><i>&nbsp;dbnum</i></dt>
 <dd>Just open and test the <i>dbnum</i>-th database listed in the configuration file. To only test the config database <code><a href="/docs/linux/man/5-slapd-config/">slapd-config</a></code>(5), use <code>-n 0</code> as it is always the first database.</dd>
-<dt><code>-o</code><i>&nbsp;<wbr>option</i>[<code>=</code><i>value</i>]</dt>
+<dt><code>-o</code><i>&nbsp;option</i>[<code>=</code><i>value</i>]</dt>
 <dd>Specify an <i>option</i> with a(n optional) <i>value</i>. Possible generic options/values are:</dd></dl>
 <pre> syslog=&lt;subsystems&gt; (see `-s' in <a href="//www.systutorials.com/docs/linux/man/8-slapd/">slapd</a>(8))
  syslog-level=&lt;level&gt; (see `-S' in <a href="//www.systutorials.com/docs/linux/man/8-slapd/">slapd</a>(8))

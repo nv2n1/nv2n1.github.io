@@ -13,8 +13,7 @@ description: "ata_sas_port_start – Set port up for dma."
 <h2>Arguments</h2>
 <p><i>ap</i></p>
 <dl>
-<dd>
-</dd><dd>Port to initialize</dd></dl>
+<dd>Port to initialize</dd></dl>
 <h2>Description</h2>
 <p>Called just after data structures for each port are initialized. </p>
 <p> May be used as the <code>port_start</code> entry in ata_port_operations. </p>

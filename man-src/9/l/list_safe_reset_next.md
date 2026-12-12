@@ -14,8 +14,7 @@ description: "list_safe_reset_next – reset a stale list_for_each_entry_safe lo
 <h2>Arguments</h2>
 <p><i>pos</i></p>
 <dl>
-<dd>
-</dd><dd>the loop cursor used in the list_for_each_entry_safe loop</dd></dl>
+<dd>the loop cursor used in the list_for_each_entry_safe loop</dd></dl>
 <p> <i>n</i></p>
 <dl>
 <dd>temporary storage used in list_for_each_entry_safe</dd></dl>

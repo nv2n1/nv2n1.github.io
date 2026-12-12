@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-funopen/"
 description: "FunOpen – open a Funtools data file"
 ---
 
-<p> <code>FunOpen &#8211; open a Funtools data file</code></p>
+<p> <code>FunOpen -- open a Funtools data file</code></p>
 <h2>SYNOPSIS</h2>
 <pre><code>
 #include &lt;funtools.h&gt;

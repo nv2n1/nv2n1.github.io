@@ -13,8 +13,7 @@ description: "blk_queue_dma_drain – Set up a drain buffer for excess dma."
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>the request queue for the device</dd></dl>
+<dd>the request queue for the device</dd></dl>
 <p> <i>dma_drain_needed</i></p>
 <dl>
 <dd>fn which returns non-zero if drain is necessary</dd></dl>

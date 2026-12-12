@@ -4,6 +4,7 @@ name: "dpkg"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkg/"
+description: "Dpkg - module with core variables"
 ---
 
 Dpkg - module with core variables 

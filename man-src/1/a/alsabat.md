@@ -78,7 +78,7 @@ description: "alsabat – command-line sound tester for ALSA sound card driver"
 <dl>
 <dt><code>alsabat -P plughw:0,0 -C plughw:0,0 -c 2 -f S32_LE -F 250</code></dt>
 <dd> Generate and play a sine wave of 250 Hertz with 2 channel and S32_LE format, and then capture and analyze. </dd>
-<dt><code>alsabat -P plughw:0,0 -C plughw:0,0 &#8211;file 500Hz.wav</code></dt>
+<dt><code>alsabat -P plughw:0,0 -C plughw:0,0 --file 500Hz.wav</code></dt>
 <dd> Play the RIFF WAV file &quot;500Hz.wav&quot; which contains 500 Hertz waveform LPCM data, and then capture and analyze. </dd>
 </dl>
 <h2>RETURN VALUE</h2>

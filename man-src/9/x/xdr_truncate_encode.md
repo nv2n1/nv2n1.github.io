@@ -4,6 +4,7 @@ name: "xdr_truncate_encode"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xdr_truncate_encode/"
+description: "xdr_truncate_encode - truncate an encode buffer"
 ---
 
 xdr_truncate_encode - truncate an encode buffer
@@ -15,7 +16,7 @@ xdr_truncate_encode - truncate an encode buffer
 <h2>Arguments</h2>
 
 <i>xdr</i>
-<dl><dd></dd><dd>pointer to xdr_stream</dd></dl>
+<dl><dd>pointer to xdr_stream</dd></dl>
  
 
  <i>len</i>

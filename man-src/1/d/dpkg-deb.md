@@ -15,55 +15,55 @@ description: "dpkg-deb – Debian package archive (.deb) manipulation tool"
 <p> <code>dpkg-deb</code> packs, unpacks and provides information about Debian archives. </p>
 <p> Use <code>dpkg</code> to install and remove packages from your system. </p>
 <p> You can also invoke <code>dpkg-deb</code> by calling <code>dpkg</code> with whatever options you want to pass to <code>dpkg-deb</code>. <code>dpkg</code> will spot that you wanted <code>dpkg-deb</code> and run it for you. </p>
-<p> For most commands taking an input archive argument, the archive can be read from standard input if the archive name is given as a single minus character (&laquo;<code>&#8211;</code>&raquo;); otherwise lack of support will be documented in their respective command description.</p>
+<p> For most commands taking an input archive argument, the archive can be read from standard input if the archive name is given as a single minus character (&laquo;<code>--</code>&raquo;); otherwise lack of support will be documented in their respective command description.</p>
 <h2>COMMANDS</h2>
 <dl>
-<dt><code>-b</code>, <code>&#8211;build</code> <i>binary-directory</i> [<i>archive</i>|<i>directory</i>]</dt>
+<dt><code>-b</code>, <code>--build</code> <i>binary-directory</i> [<i>archive</i>|<i>directory</i>]</dt>
 <dd> Creates a debian archive from the filesystem tree stored in <i>binary-directory</i>. <i>binary-directory</i> must have a <code>DEBIAN</code> subdirectory, which contains the control information files such as the control file itself. This directory will <i>not</i> appear in the binary package&#8217;s filesystem archive, but instead the files in it will be put in the binary package&#8217;s control information area. </dd>
-<p> Unless you specify <code>&#8211;nocheck</code>, <code>dpkg-deb</code> will read <code>DEBIAN/control</code> and parse it. It will check the file for syntax errors and other problems, and display the name of the binary package being built. <code>dpkg-deb</code> will also check the permissions of the maintainer scripts and other files found in the <code>DEBIAN</code> control information directory. </p>
+<p> Unless you specify <code>--nocheck</code>, <code>dpkg-deb</code> will read <code>DEBIAN/control</code> and parse it. It will check the file for syntax errors and other problems, and display the name of the binary package being built. <code>dpkg-deb</code> will also check the permissions of the maintainer scripts and other files found in the <code>DEBIAN</code> control information directory. </p>
 <p> If no <i>archive</i> is specified then <code>dpkg-deb</code> will write the package into the file <i>binary-directory</i><code>.deb</code>. </p>
 <p> If the archive to be created already exists it will be overwritten. </p>
-<p> If the second argument is a directory then <code>dpkg-deb</code> will write to the file <i>directory</i><code>/</code><i>package</i><code>_</code><i>version</i><code>_</code><i>arch</i><code>.deb.</code> When a target directory is specified, rather than a file, the <code>&#8211;nocheck</code> option may not be used (since <code>dpkg-deb</code> needs to read and parse the package control file to determine which filename to use).</p>
-<dt><code>-I</code>, <code>&#8211;info</code> <i>archive</i> [<i>control-file-name</i>&#8230;]</dt>
+<p> If the second argument is a directory then <code>dpkg-deb</code> will write to the file <i>directory</i><code>/</code><i>package</i><code>_</code><i>version</i><code>_</code><i>arch</i><code>.deb.</code> When a target directory is specified, rather than a file, the <code>--nocheck</code> option may not be used (since <code>dpkg-deb</code> needs to read and parse the package control file to determine which filename to use).</p>
+<dt><code>-I</code>, <code>--info</code> <i>archive</i> [<i>control-file-name</i>&#8230;]</dt>
 <dd> Provides information about a binary package archive. </dd>
 <p> If no <i>control-file-name</i>s are specified then it will print a summary of the contents of the package as well as its control file. </p>
 <p> If any <i>control-file-name</i>s are specified then <code>dpkg-deb</code> will print them in the order they were specified; if any of the components weren&#8217;t present it will print an error message to stderr about each one and exit with status 2.</p>
-<dt><code>-W</code>, <code>&#8211;show</code> <i>archive</i></dt>
-<dd> Provides information about a binary package archive in the format specified by the <code>&#8211;showformat</code> argument. The default format displays the package&#8217;s name and version on one line, separated by a tabulator.</dd>
-<dt><code>-f</code>, <code>&#8211;field</code> <i>archive</i> [<i>control-field-name</i>&#8230;]</dt>
+<dt><code>-W</code>, <code>--show</code> <i>archive</i></dt>
+<dd> Provides information about a binary package archive in the format specified by the <code>--showformat</code> argument. The default format displays the package&#8217;s name and version on one line, separated by a tabulator.</dd>
+<dt><code>-f</code>, <code>--field</code> <i>archive</i> [<i>control-field-name</i>&#8230;]</dt>
 <dd> Extracts control file information from a binary package archive. </dd>
 <p> If no <i>control-field-name</i>s are specified then it will print the whole control file. </p>
 <p> If any are specified then <code>dpkg-deb</code> will print their contents, in the order in which they appear in the control file. If more than one <i>control-field-name</i> is specified then <code>dpkg-deb</code> will precede each with its field name (and a colon and space). </p>
 <p> No errors are reported for fields requested but not found.</p>
-<dt><code>-c</code>, <code>&#8211;contents</code> <i>archive</i></dt>
+<dt><code>-c</code>, <code>--contents</code> <i>archive</i></dt>
 <dd> Lists the contents of the filesystem tree archive portion of the package archive. It is currently produced in the format generated by <code>tar</code>&#8216;s verbose listing.</dd>
-<dt><code>-x</code>, <code>&#8211;extract</code> <i>archive directory</i></dt>
+<dt><code>-x</code>, <code>--extract</code> <i>archive directory</i></dt>
 <dd> Extracts the filesystem tree from a package archive into the specified directory. </dd>
 <p> Note that extracting a package to the root directory will <i>not</i> result in a correct installation! Use <code>dpkg</code> to install packages. </p>
 <p> <i>directory</i> (but not its parents) will be created if necessary, and its permissions modified to match the contents of the package.</p>
-<dt><code>-X</code>, <code>&#8211;vextract</code> <i>archive directory</i></dt>
-<dd> Is like <code>&#8211;extract</code> (<code>-x</code>) with <code>&#8211;verbose</code> (<code>-v</code>) which prints a listing of the files extracted as it goes.</dd>
-<dt><code>-R</code>, <code>&#8211;raw-extract</code> <i>archive directory</i></dt>
+<dt><code>-X</code>, <code>--vextract</code> <i>archive directory</i></dt>
+<dd> Is like <code>--extract</code> (<code>-x</code>) with <code>--verbose</code> (<code>-v</code>) which prints a listing of the files extracted as it goes.</dd>
+<dt><code>-R</code>, <code>--raw-extract</code> <i>archive directory</i></dt>
 <dd> Extracts the filesystem tree from a package archive into a specified directory, and the control information files into a <code>DEBIAN</code> subdirectory of the specified directory (since dpkg 1.16.1). </dd>
 <p> The target directory (but not its parents) will be created if necessary. </p>
-<p> The input archive is not (currently) processed sequentially, so reading it from standard input (&laquo;<code>&#8211;</code>&raquo;) is <code>not</code> supported.</p>
-<dt><code>&#8211;ctrl-tarfile</code> <i>archive</i></dt>
+<p> The input archive is not (currently) processed sequentially, so reading it from standard input (&laquo;<code>--</code>&raquo;) is <code>not</code> supported.</p>
+<dt><code>--ctrl-tarfile</code> <i>archive</i></dt>
 <dd> Extracts the control data from a binary package and sends it to standard output in <code>tar</code> format (since dpkg 1.17.14). Together with <code><a href="/docs/linux/man/1-tar/">tar</a></code>(1) this can be used to extract a particular control file from a package archive. The input archive will always be processed sequentially.</dd>
-<dt><code>&#8211;fsys-tarfile</code> <i>archive</i></dt>
+<dt><code>--fsys-tarfile</code> <i>archive</i></dt>
 <dd> Extracts the filesystem tree data from a binary package and sends it to standard output in <code>tar</code> format. Together with <code><a href="/docs/linux/man/1-tar/">tar</a></code>(1) this can be used to extract a particular file from a package archive. The input archive will always be processed sequentially.</dd>
-<dt><code>-e</code>, <code>&#8211;control</code> <i>archive</i> [<i>directory</i>]</dt>
+<dt><code>-e</code>, <code>--control</code> <i>archive</i> [<i>directory</i>]</dt>
 <dd> Extracts the control information files from a package archive into the specified directory. </dd>
 <p> If no directory is specified then a subdirectory <code>DEBIAN</code> in the current directory is used. </p>
 <p> The target directory (but not its parents) will be created if necessary.</p>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Show the usage message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version and exit.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;showformat=</code><i>format</i></dt>
-<dd> This option is used to specify the format of the output <code>&#8211;show</code> will produce. The format is a string that will be output for each package listed. </dd>
-<p> The string may reference any status field using the &#8220;${<i>field-name</i>}&#8221; form, a list of the valid fields can be easily produced using <code>-I</code> on the same package. A complete explanation of the formatting options (including escape sequences and field tabbing) can be found in the explanation of the <code>&#8211;showformat</code> option in <code><a href="/docs/linux/man/1-dpkg-query/">dpkg-query</a></code>(1). </p>
+<dt><code>--showformat=</code><i>format</i></dt>
+<dd> This option is used to specify the format of the output <code>--show</code> will produce. The format is a string that will be output for each package listed. </dd>
+<p> The string may reference any status field using the &#8220;${<i>field-name</i>}&#8221; form, a list of the valid fields can be easily produced using <code>-I</code> on the same package. A complete explanation of the formatting options (including escape sequences and field tabbing) can be found in the explanation of the <code>--showformat</code> option in <code><a href="/docs/linux/man/1-dpkg-query/">dpkg-query</a></code>(1). </p>
 <p> The default for this field is &#8220;${Package}	${Version}
 &#8221;.</p>
 <dt><code>-z</code><i>compress-level</i></dt>
@@ -72,19 +72,19 @@ description: "dpkg-deb – Debian package archive (.deb) manipulation tool"
 <dd> Specify which compression strategy to use on the compressor backend, when building a package (since dpkg 1.16.2). Allowed values are <code>none</code> (since dpkg 1.16.4), <code>filtered</code>, <code>huffman</code>, <code>rle</code> and <code>fixed</code> for gzip (since dpkg 1.17.0) and <code>extreme</code> for xz.</dd>
 <dt><code>-Z</code><i>compress-type</i></dt>
 <dd> Specify which compression type to use when building a package. Allowed values are <code>gzip</code>, <code>xz</code> (since dpkg 1.15.6), <code>zstd</code> (since dpkg 1.19.0.5ubuntu2) and <code>none</code> (default is <code>zstd</code>).</dd>
-<dt><code>&#8211;[no-]uniform-compression</code></dt>
-<dd> Specify that the same compression parameters should be used for all archive members (i.e. <code>control.tar</code> and <code>data.tar</code>; since dpkg 1.17.6). Otherwise only the <code>data.tar</code> member will use those parameters. The only supported compression types allowed to be uniformly used are <code>none</code>, <code>gzip</code>, <code>xz</code> and <code>zstd</code>. The <code>&#8211;no-uniform-compression</code> option disables uniform compression (since dpkg 1.19.0). Uniform compression is the default (since dpkg 1.19.0).</dd>
-<dt><code>&#8211;root-owner-group</code></dt>
+<dt><code>--[no-]uniform-compression</code></dt>
+<dd> Specify that the same compression parameters should be used for all archive members (i.e. <code>control.tar</code> and <code>data.tar</code>; since dpkg 1.17.6). Otherwise only the <code>data.tar</code> member will use those parameters. The only supported compression types allowed to be uniformly used are <code>none</code>, <code>gzip</code>, <code>xz</code> and <code>zstd</code>. The <code>--no-uniform-compression</code> option disables uniform compression (since dpkg 1.19.0). Uniform compression is the default (since dpkg 1.19.0).</dd>
+<dt><code>--root-owner-group</code></dt>
 <dd> Set the owner and group for each entry in the filesystem tree data to root with id 0 (since dpkg 1.19.0). </dd>
 <p> <code>Note</code>: This option can be useful for rootless builds (see <i>rootless-builds.txt</i>), but should <code>not</code> be used when the entries have an owner or group that is not root. Support for these will be added later in the form of a meta manifest.</p>
-<dt><code>&#8211;deb-format=</code><i>format</i></dt>
+<dt><code>--deb-format=</code><i>format</i></dt>
 <dd> Set the archive format version used when building (since dpkg 1.17.0). Allowed values are <code>2.0</code> for the new format, and <code>0.939000</code> for the old one (default is <code>2.0</code>). </dd>
 <p> The old archive format is less easily parsed by non-Debian tools and is now obsolete; its only use is when building packages to be parsed by versions of dpkg older than 0.93.76 (September 1995), which was released as i386 a.out only.</p>
-<dt><code>&#8211;nocheck</code></dt>
-<dd> Inhibits <code>dpkg-deb &#8211;build</code>&#8216;s usual checks on the proposed contents of an archive. You can build any archive you want, no matter how broken, this way.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
-<dd> Enables verbose output (since dpkg 1.16.1). This currently only affects <code>&#8211;extract</code> making it behave like <code>&#8211;vextract</code>.</dd>
-<dt><code>-D</code>, <code>&#8211;debug</code></dt>
+<dt><code>--nocheck</code></dt>
+<dd> Inhibits <code>dpkg-deb --build</code>&#8216;s usual checks on the proposed contents of an archive. You can build any archive you want, no matter how broken, this way.</dd>
+<dt><code>-v</code>, <code>--verbose</code></dt>
+<dd> Enables verbose output (since dpkg 1.16.1). This currently only affects <code>--extract</code> making it behave like <code>--vextract</code>.</dd>
+<dt><code>-D</code>, <code>--debug</code></dt>
 <dd> Enables debugging output. This is not very interesting.</dd></dl>
 <h2>EXIT STATUS</h2>
 <dl>

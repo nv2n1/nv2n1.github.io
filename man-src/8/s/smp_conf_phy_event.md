@@ -17,33 +17,33 @@ description: "smp_conf_phy_event – invoke CONFIGURE PHY EVENT function"
 <h2>Options</h2>
 <p>Mandatory arguments to long options are mandatory for short options as well.</p>
 <dl>
-<dt><code>-C</code>, <code>&#8211;clear</code></dt>
+<dt><code>-C</code>, <code>--clear</code></dt>
 <dd>sets the CLEAR PEAKS bit the in function request. This will cause all peak value detectors associated with this phy (i.e. <i>ID</i>) to be cleared to zero.</dd>
-<dt><code>-e</code>, <code>&#8211;enumerate</code></dt>
+<dt><code>-e</code>, <code>--enumerate</code></dt>
 <dd>enumerate all of the known Phy Event Source names, one per line preceded by its value in hex. Ignores <i>SMP_DEVICE</i> if it is given; most other options are also ignored. Exits after displaying the names.</dd>
-<dt><code>-E</code>, <code>&#8211;expected</code>=<i>EX</i></dt>
+<dt><code>-E</code>, <code>--expected</code>=<i>EX</i></dt>
 <dd>set the &#8216;expected expander change count&#8217; field in the SMP request. The value <i>EX</i> is from 0 to 65535 inclusive with 0 being the default value. When <i>EX</i> is greater than zero then if the value doesn&#8217;t match the expander change count of the SMP target (i.e. the expander) when the request arrives then the target ignores the request and sets a function result of &quot;invalid expander change count&quot; in the response.</dd>
-<dt><code>-f</code>, <code>&#8211;file</code>=<i>FILE</i></dt>
+<dt><code>-f</code>, <code>--file</code>=<i>FILE</i></dt>
 <dd>where <i>FILE</i> is a file name containing pairs of values. The first member of each pair is a phy event source and the second member of the pair is a peak value detector threshold. Values are interpreted as decimal unless prefixed by &#8216;0x&#8217; or &#8216;0X&#8217; (or it has a trailing &#8216;h&#8217; or &#8216;H&#8217;). Everything from and including a &quot;#&quot; on a line is ignored as are blank lines. Values may be comma, space and tab separated or appear on separate lines. This option cannot be present with the <i>&#8211;pes</i> option.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>output the usage message then exit.</dd>
-<dt><code>-H</code>, <code>&#8211;hex</code></dt>
+<dt><code>-H</code>, <code>--hex</code></dt>
 <dd>output the response (less the CRC field) in hexadecimal.</dd>
-<dt><code>-I</code>, <code>&#8211;interface</code>=<i>PARAMS</i></dt>
+<dt><code>-I</code>, <code>--interface</code>=<i>PARAMS</i></dt>
 <dd>interface specific parameters. In this case &quot;interface&quot; refers to the path through the operating system to the SMP initiator. See the smp_utils man page for more information.</dd>
-<dt><code>-p</code>, <code>&#8211;phy</code>=<i>ID</i></dt>
+<dt><code>-p</code>, <code>--phy</code>=<i>ID</i></dt>
 <dd>phy identifier. <i>ID</i> is a value between 0 and 254 (default 0).</dd>
-<dt><code>-P</code>, <code>&#8211;pes</code>=<i>PES,PES&#8230;</i></dt>
+<dt><code>-P</code>, <code>--pes</code>=<i>PES,PES&#8230;</i></dt>
 <dd>where <i>PES,PES&#8230;</i> is a string of comma (or space) separated values that are interpreted as phy event sources (each a value from 0 to 255). Each number is interpreted as decimal unless prefixed by &#8216;0x&#8217; or &#8216;0X&#8217; (or it has a trailing &#8216;h&#8217; or &#8216;H&#8217;). An argument that contains any space separators needs to be quoted (or otherwise escaped). When this option is given then the <i>&#8211;thres</i> option may also be given and they should contain the same number of elements in their arguments.</dd>
-<dt><code>-r</code>, <code>&#8211;raw</code></dt>
+<dt><code>-r</code>, <code>--raw</code></dt>
 <dd>send the response (less the CRC field) to stdout in binary. All error messages are sent to stderr.</dd>
-<dt><code>-s</code>, <code>&#8211;sa</code>=<i>SAS_ADDR</i></dt>
+<dt><code>-s</code>, <code>--sa</code>=<i>SAS_ADDR</i></dt>
 <dd>specifies the SAS address of the SMP target device. The mpt interface needs this option and it will typically be an expander&#8217;s SAS address. The <i>SAS_ADDR</i> is in decimal but most SAS addresses are shown in hexadecimal. To give a number in hexadecimal either prefix it with &#8216;0x&#8217; or put a trailing &#8216;h&#8217; on it.</dd>
-<dt><code>-T</code>, <code>&#8211;thres</code>=<i>THR,THR&#8230;</i></dt>
+<dt><code>-T</code>, <code>--thres</code>=<i>THR,THR&#8230;</i></dt>
 <dd>where <i>THR,THR&#8230;</i> is a string of comma (or space) separated values that are interpreted as peak value detector thresholds (each a 32 bit value). Each number is interpreted as decimal unless prefixed by &#8216;0x&#8217; or &#8216;0X&#8217; (or it has a trailing &#8216;h&#8217; or &#8216;H&#8217;). An argument that contains any space separators needs to be quoted (or otherwise escaped). When this option is given then the <i>&#8211;pes</i> option must also be given and they should contain the same number of elements in their arguments.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase the verbosity of the output. Can be used multiple times.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print the version string and then exit.</dd></dl>
 <h2>Conforming To</h2>
 <p>The SMP CONFIGURE PHY EVENT function was introduced in SAS-2 .</p>

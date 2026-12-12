@@ -106,8 +106,7 @@ description: "errno – number of last error"
 <dd> Identifier removed (POSIX.1-2001).</dd>
 <dt><code>EILSEQ</code></dt>
 <dd> Invalid or incomplete multibyte or wide character (POSIX.1, C99).</dd>
-<dt>
-</dt><dd> The text shown here is the glibc error description; in POSIX.1, this error is described as &quot;Illegal byte sequence&quot;.</dd>
+<dd> The text shown here is the glibc error description; in POSIX.1, this error is described as &quot;Illegal byte sequence&quot;.</dd>
 <dt><code>EINPROGRESS</code></dt>
 <dd> Operation in progress (POSIX.1-2001).</dd>
 <dt><code>EINTR</code></dt>
@@ -180,8 +179,7 @@ description: "errno – number of last error"
 <dd> No such device (POSIX.1-2001).</dd>
 <dt><code>ENOENT</code></dt>
 <dd> No such file or directory (POSIX.1-2001).</dd>
-<dt>
-</dt><dd> Typically, this error results when a specified pathname does not exist, or one of the components in the directory prefix of a pathname does not exist, or the specified pathname is a dangling symbolic link.</dd>
+<dd> Typically, this error results when a specified pathname does not exist, or one of the components in the directory prefix of a pathname does not exist, or the specified pathname is a dangling symbolic link.</dd>
 <dt><code>ENOEXEC</code></dt>
 <dd> Exec format error (POSIX.1-2001).</dd>
 <dt><code>ENOKEY</code></dt>
@@ -232,8 +230,7 @@ description: "errno – number of last error"
 <dd> No such device or address (POSIX.1-2001).</dd>
 <dt><code>EOPNOTSUPP</code></dt>
 <dd> Operation not supported on socket (POSIX.1-2001).</dd>
-<dt>
-</dt><dd> (<code>ENOTSUP</code> and <code>EOPNOTSUPP</code> have the same value on Linux, but according to POSIX.1 these error values should be distinct.)</dd>
+<dd> (<code>ENOTSUP</code> and <code>EOPNOTSUPP</code> have the same value on Linux, but according to POSIX.1 these error values should be distinct.)</dd>
 <dt><code>EOVERFLOW</code></dt>
 <dd> Value too large to be stored in data type (POSIX.1-2001).</dd>
 <dt><code>EOWNERDEAD</code></dt>
@@ -274,14 +271,12 @@ description: "errno – number of last error"
 <dd> No such process (POSIX.1-2001).</dd>
 <dt><code>ESTALE</code></dt>
 <dd> Stale file handle (POSIX.1-2001).</dd>
-<dt>
-</dt><dd> This error can occur for NFS and for other filesystems.</dd>
+<dd> This error can occur for NFS and for other filesystems.</dd>
 <dt><code>ESTRPIPE</code></dt>
 <dd> Streams pipe error.</dd>
 <dt><code>ETIME</code></dt>
 <dd> Timer expired (POSIX.1 (XSI STREAMS option)).</dd>
-<dt>
-</dt><dd> (POSIX.1 says &quot;STREAM <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) timeout&quot;.)</dd>
+<dd> (POSIX.1 says &quot;STREAM <code><a href="/docs/linux/man/2-ioctl/">ioctl</a></code>(2) timeout&quot;.)</dd>
 <dt><code>ETIMEDOUT</code></dt>
 <dd> Connection timed out (POSIX.1-2001).</dd>
 <dt><code>ETOOMANYREFS</code></dt>
@@ -303,15 +298,15 @@ description: "errno – number of last error"
 <h2>NOTES</h2>
 <p> A common mistake is to do </p>
 <p> if (somecall() == -1) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;somecall()&nbsp;failed
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;somecall()&nbsp;failed
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(errno&nbsp;==&nbsp;&#8230;)&nbsp;{&nbsp;&#8230;&nbsp;} } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(errno&nbsp;==&nbsp;&#8230;)&nbsp;{&nbsp;&#8230;&nbsp;} } </p>
 <p> where <i>errno</i> no longer needs to have the value it had upon return from <i>somecall</i>() (i.e., it may have been changed by the <code><a href="/docs/linux/man/3-printf/">printf</a></code>(3)). If the value of <i>errno</i> should be preserved across a library call, it must be saved: </p>
 <p> if (somecall() == -1) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int errsv&nbsp;=&nbsp;errno;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;somecall()&nbsp;failed
+&nbsp;&nbsp;&nbsp;&nbsp;int errsv&nbsp;=&nbsp;errno;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;somecall()&nbsp;failed
 &quot;);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(errsv&nbsp;==&nbsp;&#8230;)&nbsp;{&nbsp;&#8230;&nbsp;} } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(errsv&nbsp;==&nbsp;&#8230;)&nbsp;{&nbsp;&#8230;&nbsp;} } </p>
 <p> Note that the POSIX threads APIs do <i>not</i> set <i>errno</i> on error. Instead, on failure they return an error number as the function result. These error numbers have the same meanings as the error numbers returned in <i>errno</i> by other APIs. </p>
 <p> On some ancient systems, <i>&lt;errno.h&gt;</i> was not present or did not declare <i>errno</i>, so that it was necessary to declare <i>errno</i> manually (i.e., <i>extern int errno</i>). <code>Do not do this</code>. It long ago ceased to be necessary, and it will cause problems with modern versions of the C library.</p>
 <h2>SEE ALSO</h2>

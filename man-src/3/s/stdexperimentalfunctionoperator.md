@@ -4,6 +4,7 @@ name: "stdexperimentalfunctionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfunctionoperator/"
+description: "std::experimental::function<R(Args...)>::operator= - std::experimental::function<R(Args...)>::operator="
 ---
 
 std::experimental::function&lt;R(Args...)&gt;::operator= - std::experimental::function&lt;R(Args...)&gt;::operator=

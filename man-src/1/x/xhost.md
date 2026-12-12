@@ -20,11 +20,11 @@ description: "xhost – server access control program for X"
 <dd> Prints a usage message.</dd>
 <dt><code>[+]</code><i>name</i></dt>
 <dd> The given <i>name</i> (the plus sign is optional) is added to the list allowed to connect to the X server. The name can be a host name or a complete name (See <code>NAMES</code>  for more details).</dd>
-<dt><code>&#8211;</code><i>name</i></dt>
+<dt><code>--</code><i>name</i></dt>
 <dd> The given <i>name</i> is removed from the list of allowed to connect to the server. The name can be a host name or a complete name (See <code>NAMES</code>  for more details). Existing connections are not broken, but new connection attempts will be denied. Note that the current machine is allowed to be removed; however, further connections (including attempts to add it back) will not be permitted. Resetting the server (thereby breaking all connections) is the only way to allow local connections again.</dd>
 <dt><code>+</code></dt>
 <dd> Access is granted to everyone, even if they aren&#8217;t on the list (i.e., access control is turned off).</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Access is restricted to only those on the list (i.e., access control is turned on).</dd>
 <dt><i>nothing</i></dt>
 <dd> If no command line arguments are given, a message indicating whether or not access control is currently enabled is printed, followed by the list of those allowed to connect. This is the only option that may be used from machines other than the controlling host.</dd></dl>

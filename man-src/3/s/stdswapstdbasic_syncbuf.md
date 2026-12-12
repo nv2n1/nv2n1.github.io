@@ -4,6 +4,7 @@ name: "stdswapstdbasic_syncbuf"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdswapstdbasic_syncbuf/"
+description: "std::swap(std::basic_syncbuf) - std::swap(std::basic_syncbuf)"
 ---
 
 std::swap(std::basic_syncbuf) - std::swap(std::basic_syncbuf)
@@ -30,7 +31,7 @@ lhs, rhs - std::basic_syncbuf objects whose states to swap
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps two basic_syncbuf objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps two basic_syncbuf objects 
 swap <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps the values of two objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps the values of two objects 
 swap <i>(function template)</i> 

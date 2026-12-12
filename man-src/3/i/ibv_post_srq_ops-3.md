@@ -51,4 +51,4 @@ uint64_t mask; /* Incoming message considered matching if
 <h2>Authors</h2>
 <dl>
 <dt>Artemy Kovalyov &lt;artemyko [at] mellanox.com&gt;</dt>
-<dd></dd></dl>
+</dl>

@@ -13,8 +13,7 @@ description: "rio_release_dev – Frees a RIO device struct"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>LDM device associated with a RIO device struct</dd></dl>
+<dd>LDM device associated with a RIO device struct</dd></dl>
 <h2>Description</h2>
 <p>Gets the RIO device struct associated a RIO device struct. The RIO device struct is freed.</p>
 <h2>Author</h2>

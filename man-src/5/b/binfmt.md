@@ -20,7 +20,7 @@ description: "binfmt.d – Configure additional binary formats for executables a
 <p> Each configuration file shall be named in the style of <i>program</i>.conf. Files in /etc/ override files with the same name in /usr/lib/ and /run/. Files in /run/ override files with the same name in /usr/lib/. Packages should install their configuration files in /usr/lib/, files in /etc/ are reserved for the local administrator, who may use this logic to override the configuration files installed from vendor packages. All files are sorted by their filename in lexicographic order, regardless of which of the directories they reside in. If multiple files specify the same binary type name, the entry in the file with the lexicographically latest name will be applied. </p>
 <p> If the administrator wants to disable a configuration file supplied by the vendor, the recommended way is to place a symlink to /dev/null in /etc/binfmt.d/ bearing the same filename.</p>
 <h2>Example</h2>
-<p><code>Example 1.&nbsp;<wbr>/etc/binfmt.d/wine.conf example:</code> </p>
+<p><code>Example 1.&nbsp;/etc/binfmt.d/wine.conf example:</code> </p>
 <dl>
 <dd>
 <pre># Start WINE on Windows executables

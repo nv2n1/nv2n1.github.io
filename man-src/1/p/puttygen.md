@@ -94,20 +94,20 @@ puttygen &amp;nbsp;
 <dd> Synonym for `<code>-O public</code>&#8216;.</dd></dl>
 <p> The following options do not run PuTTYgen as normal, but print informational messages and then quit:</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display a message summarizing the available options.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Display the version of PuTTYgen.</dd>
-<dt><code>&#8211;pgpfp</code></dt>
+<dt><code>--pgpfp</code></dt>
 <dd> Display the fingerprints of the PuTTY PGP Master Keys, to aid in verifying new files released by the PuTTY team.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To generate an SSH-2 RSA key pair and save it in PuTTY&#8217;s own format (you will be prompted for the passphrase): </p>
 <pre>
-puttygen -t rsa -C&nbsp;<wbr>&quot;my home key&quot;&nbsp;<wbr>-o mykey.ppk
+puttygen -t rsa -C&nbsp;&quot;my home key&quot;&nbsp;-o mykey.ppk
 </pre>
 <p> To generate a larger (2048-bit) key: </p>
 <pre>
-puttygen -t rsa -b 2048 -C&nbsp;<wbr>&quot;my home key&quot;&nbsp;<wbr>-o mykey.ppk
+puttygen -t rsa -b 2048 -C&nbsp;&quot;my home key&quot;&nbsp;-o mykey.ppk
 </pre>
 <p> To change the passphrase on a key (you will be prompted for the old and new passphrases): </p>
 <pre>
@@ -115,7 +115,7 @@ puttygen -P mykey.ppk
 </pre>
 <p> To change the comment on a key: </p>
 <pre>
-puttygen -C&nbsp;<wbr>&quot;new comment&quot;&nbsp;<wbr>mykey.ppk
+puttygen -C&nbsp;&quot;new comment&quot;&nbsp;mykey.ppk
 </pre>
 <p> To convert a key into OpenSSH&#8217;s private key format: </p>
 <pre>
@@ -131,7 +131,7 @@ puttygen -l mykey.ppk
 </pre>
 <p> To add the OpenSSH-format public half of a key to your authorised keys file: </p>
 <pre>
-puttygen -L mykey.ppk&nbsp;<wbr>&gt;&gt;&nbsp;<wbr>$HOME/.ssh/authorized_keys
+puttygen -L mykey.ppk&nbsp;&gt;&gt;&nbsp;$HOME/.ssh/authorized_keys
 </pre>
 <h2>BUGS</h2>
 <p> There&#8217;s currently no way to supply passphrases in batch mode, or even just to specify that you don&#8217;t want a passphrase at all. </p>

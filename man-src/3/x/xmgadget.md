@@ -555,8 +555,7 @@ description: "XmGadget — The Gadget widget class"
 <dt><code>XmNnavigationType</code></dt>
 <dd>Determines whether the widget is a tab group.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmNONE</code></dt>
 <dd>Indicates that the widget is not a tab group.</dd>
 <dt><code>XmTAB_GROUP</code></dt>
@@ -583,8 +582,7 @@ description: "XmGadget — The Gadget widget class"
 <dl COMPACT>
 <dd>where:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>unit</i></dt>
 <dd>is &lt;&quot; &quot;, pixels, inches, centimeters, millimeters, points, font units&gt;</dd>
 <dt><i>pixels</i></dt>
@@ -609,8 +607,7 @@ description: "XmGadget — The Gadget widget class"
 <dl COMPACT>
 <dd><code>XmNunitType</code> can have the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmPIXELS</code></dt>
 <dd>All values provided to the widget are treated as normal pixel values.</dd>
 <dt><code>XmMILLIMETERS</code></dt>

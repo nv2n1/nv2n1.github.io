@@ -18,8 +18,7 @@ description: "slals0.f –"
 <p> <code>SLALS0</code> applies back multiplying factors in solving the least squares problem using divide and conquer SVD approach. Used by sgelsd. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 SLALS0 applies back the multiplying factors of either the left or the
                                                                           right singular vector matrix of a diagonal matrix appended by a row
@@ -43,11 +42,10 @@ the
  (3R) The inverse transformation of (2L).
  (4R) The inverse transformation of (1L).
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ICOMPQ</i> </dd>
+<dd> <i>ICOMPQ</i> </dd>
 <pre>
           ICOMPQ is INTEGER
          Specifies whether singular vectors are to be computed in
@@ -192,24 +190,21 @@ the
           = 0:  successful exit.
           &lt; 0:  if INFO = -i, the i-th argument had an illegal value.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Ming Gu and Ren-Cang Li, Computer Science Division, University of California at Berkeley, USA </dd>
-<p>&nbsp;<wbr>Osni Marques, LBNL/NERSC, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr></dl>
+<dd> Ming Gu and Ren-Cang Li, Computer Science Division, University of California at Berkeley, USA </dd>
+<p>&nbsp;Osni Marques, LBNL/NERSC, USA&nbsp; </p>
+<p>&nbsp;</dl>
 <p> Definition at line 267 of file slals0.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

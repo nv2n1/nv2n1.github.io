@@ -4,6 +4,7 @@ name: "ncl_fx"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_fx/"
+description: "FX - Given the X and Y coordinates of a point in the grid coordinate system, the function FX returns the X coordinate of the point in user coordinate space...."
 ---
 
 FX - Given the X and Y coordinates of a point in the grid coordinate system, the function FX returns the X coordinate of the point in user coordinate space. 

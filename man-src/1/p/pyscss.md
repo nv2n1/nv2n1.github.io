@@ -34,7 +34,7 @@ pip install pyScss
 <pre>
 python -m scss &lt; file.scss
 </pre>
-<p> Specify directories to search for imports with <code>-I</code>. See <code>python -mscss &#8211;help</code> for more options. </p>
+<p> Specify directories to search for imports with <code>-I</code>. See <code>python -mscss --help</code> for more options. </p>
 <p> <code>NOTE:</code> <code>-mscss</code> will only work in Python 2.7 and above. In Python 2.6, <code>-m</code> doesn&#8217;t work with packages, and you need to invoke this instead: </p>
 <pre>
 python -m scss.tool
@@ -60,7 +60,7 @@ $ python scss.py-- interactive &gt;&gt;&gt; @import "compass/css3" &gt;&gt;&gt; 
 &gt;&gt;&gt; 1px + 5px 6px &gt;&gt;&gt; _
 </code></pre>
 <h3>Compass example</h3>
-<p> With <code>&#8211;load-path</code> set to Compass and Blueprint roots, you can compile with Compass like with the following: </p>
+<p> With <code>--load-path</code> set to Compass and Blueprint roots, you can compile with Compass like with the following: </p>
 <p>@option compress : no;<br/>
 $blueprint &#8211; grid &#8211; columns : 24;<br/>
 $blueprint &#8211; grid &#8211; width : 30px;<br/>
@@ -521,7 +521,7 @@ py.test
 <pre>
 py.test scss/tests/files/general/000-smoketest.scss
 </pre>
-<p> There are also several tests borrowed from the Ruby and C implementations. Many of these don&#8217;t work (due to missing features, different error messages, slightly different formatting, etc.), so to reduce the useless noise produced by a test run, you must explicitly opt into them with <code>&#8211;include-ruby</code>, even when using a file filter. These files are in the <code>from-ruby/</code> and <code>from-sassc/</code> subdirectories. </p>
+<p> There are also several tests borrowed from the Ruby and C implementations. Many of these don&#8217;t work (due to missing features, different error messages, slightly different formatting, etc.), so to reduce the useless noise produced by a test run, you must explicitly opt into them with <code>--include-ruby</code>, even when using a file filter. These files are in the <code>from-ruby/</code> and <code>from-sassc/</code> subdirectories. </p>
 <p> Other than the borrowed tests, the directory names are arbitrary.</p>
 <h3>License and copyright</h3>
 <p> Copyright © 2012 German M. Bravo (Kronuz), with additional heavy contributions by Eevee (Alex Munroe). Licensed under the <i>MIT license</i>. </p>
@@ -540,7 +540,7 @@ py.test scss/tests/files/general/000-smoketest.scss
 <dt>&bull;</dt>
 <dd> The modulus (<code>%</code>) operator is now supported.</dd>
 <dt>&bull;</dt>
-<dd> <code>/</code> and <code>&#8211;</code> inside an expression work correctly; this fixes some cases of using vanilla CSS&#8217;s <code>/</code> syntax.</dd>
+<dd> <code>/</code> and <code>--</code> inside an expression work correctly; this fixes some cases of using vanilla CSS&#8217;s <code>/</code> syntax.</dd>
 <dt>&bull;</dt>
 <dd> Relative imports have been more fixed.</dd>
 <dt>&bull;</dt>
@@ -768,7 +768,7 @@ py.test scss/tests/files/general/000-smoketest.scss
 <h3>1.1.4 (Aug 8, 2012)</h3>
 <dl>
 <dt>&bull;</dt>
-<dd> Added <code>&#8211;debug-info</code> command line option (for <i>FireSass</i> output).</dd>
+<dd> Added <code>--debug-info</code> command line option (for <i>FireSass</i> output).</dd>
 <dt>&bull;</dt>
 <dd> Added compass helper function <code>reject()</code>.</dd>
 <dt>&bull;</dt>
@@ -810,7 +810,7 @@ py.test scss/tests/files/general/000-smoketest.scss
 <dt>&bull;</dt>
 <dd> <code>nth(n)</code> is round (returns the <code>nth mod len</code> item of the list).</dd>
 <dt>&bull;</dt>
-<dd> <code>&#8211;watch</code> added to the command line.</dd>
+<dd> <code>--watch</code> added to the command line.</dd>
 <dt>&bull;</dt>
 <dd> Several bugs fixed.</dd></dl>
 <h3>1.0.8 (May 13, 2011)</h3>

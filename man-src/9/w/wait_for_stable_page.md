@@ -4,6 +4,7 @@ name: "wait_for_stable_page"
 section: "9"
 letter: "w"
 url: "/docs/linux/man/9-wait_for_stable_page/"
+description: "wait_for_stable_page - wait for writeback to finish, if necessary."
 ---
 
 wait_for_stable_page - wait for writeback to finish, if necessary.
@@ -15,7 +16,7 @@ wait_for_stable_page - wait for writeback to finish, if necessary.
 <h2>Arguments</h2>
 
 <i>page</i>
-<dl><dd></dd><dd>The page to wait on.</dd></dl>
+<dl><dd>The page to wait on.</dd></dl>
 
 <h2>Description</h2>
 

@@ -16,13 +16,13 @@ description: "v4l-conf – configure a video4linux driver"
 <p> <code>v4l-conf</code> knows three ways to get the informations:</p>
 <dl>
 <dt>
-&nbsp;<wbr>*</dt>
+&nbsp;*</dt>
 <dd>Query the X-Server using the XF86 DGA extension. This is the default if the DISPLAY environment variable is set.</dd>
 <dt>
-&nbsp;<wbr>*&nbsp;<wbr></dt>
+&nbsp;*&nbsp;</dt>
 <dd>Query the framebuffer driver. This is the default if DISPLAY is not set.</dd>
 <dt>
-&nbsp;<wbr>*</dt>
+&nbsp;*</dt>
 <dd>Query the console driver. This is used on mklinux only.</dd></dl>
 <h2>Options</h2>
 <dl>

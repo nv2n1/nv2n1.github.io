@@ -69,27 +69,27 @@ begin] [-l length] [-f]
 <h2>Choice of partition type</h2>
 <p> Mpartition proceeds as follows to pick a type for the partition:</p>
 <dl>
-<dt>&#8211;&nbsp;<wbr>&nbsp;</dt>
+<dt>&#8211;&nbsp;&nbsp;</dt>
 <dd> FAT32 partitions are assigned type 0x0C (&#8220;<tt>Win95 FAT32, LBA</tt>&#8221;)</dd>
-<dt>&#8211;&nbsp;<wbr>&nbsp;</dt>
+<dt>&#8211;&nbsp;&nbsp;</dt>
 <dd> For all others, if the partition fits entirely within the 65536 sector of the disk, assign 0x01 (&#8220;<tt>DOS FAT12, CHS</tt>&#8221;) for FAT12 partition and 0x04 (&#8220;<tt>DOS FAT16, CHS</tt>&#8221;) for FAT16 partitions</dd>
-<dt>&#8211;&nbsp;<wbr>&nbsp;</dt>
+<dt>&#8211;&nbsp;&nbsp;</dt>
 <dd> If not covered by the above, assign 0x06 (&#8220;<tt>DOS BIG FAT16 CHS</tt>&#8221;) if partition fits entirely within the first 1024 cylinders (CHS mode)</dd>
-<dt>&#8211;&nbsp;<wbr>&nbsp;</dt>
+<dt>&#8211;&nbsp;&nbsp;</dt>
 <dd> All remaining cases get 0x0E (&#8220;<tt>Win95 BIG FAT16, LBA</tt>&#8221;)</dd></dl>
 <p> If number of fat bits is not known (not specified in drive&#8217;s definition), then FAT12 is assumed for all drives with less than 4096 sectors, and FAT16 for those with more than 4096 sectors. </p>
 <p> This corresponds more or less to the definitions outlined at <tt><a rel="nofollow" href="https://en.wikipedia.org/wiki/Partition_type#List_of_partition_IDs">https://en.wikipedia.org/wiki/Partition_type#List_of_partition_IDs</a></tt> and <tt><a rel="nofollow" href="https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-2000-server/cc977219(v=technet.10)">https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-2000-server/cc977219(v=technet.10)</a></tt>, with two notable differences:</p>
 <dl>
-<dt>&#8211;&nbsp;<wbr>&nbsp;</dt>
+<dt>&#8211;&nbsp;&nbsp;</dt>
 <dd> If fat bits are unknown, the reference documents consider drives with less than 32680 sectors to be FAT12. Mtools uses 4096 sectors as the cutoff point, as older versions of DOS only support FAT12 on disks with less than 4096 sectors (and these older versions are the ones which would be most likely to use FAT12 in the first place).</dd>
-<dt>&#8211;&nbsp;<wbr>&nbsp;</dt>
+<dt>&#8211;&nbsp;&nbsp;</dt>
 <dd> The reference documents use a 8GB (wikipedia) or a 4GB (Microsoft) cutoff between 0x06 (<tt>DOS BIG FAT16 CHS</tt>) and 0x0E. Mtools uses 1024 cylinders. This is because any partition beyond 1024 cylinders must be LBA and cannot be CHS. 8GB works out to be the biggest capacity which can be represented as CHS (63 sectors, 255 heads and 1024 cylinders). 4GB is the capacity limit for windows 2000, so it makes sense that a documentation for windows 2000 would specify this as the upper limit for any partition type.</dd></dl>
 <h2>See Also</h2>
 <p> Mtools&#8217; texinfo doc</p>
 <h2>Viewing the texi doc</h2>
 <p> This manpage has been automatically generated from mtools&#8217;s texinfo documentation. However, this process is only approximative, and some items, such as crossreferences, footnotes and indices are lost in this translation process. Indeed, these items have no appropriate representation in the manpage format. Moreover, not all information has been translated into the manpage version. Thus I strongly advise you to use the original texinfo doc. See the end of this manpage for instructions how to view the texinfo doc.</p>
 <dl>
-<dt>* &nbsp;<wbr>&nbsp;</dt>
+<dt>* &nbsp;&nbsp;</dt>
 <dd> To generate a printable copy from the texinfo doc, run the following commands:<br/>
 &nbsp; </dd>
 <pre>
@@ -98,7 +98,7 @@ begin] [-l length] [-f]
 </dl>
 <p>&nbsp;</p>
 <dl>
-<dt>* &nbsp;<wbr>&nbsp;</dt>
+<dt>* &nbsp;&nbsp;</dt>
 <dd> To generate a html copy, run:<br/>
 &nbsp; </dd>
 <pre>
@@ -107,7 +107,7 @@ begin] [-l length] [-f]
 </dl>
 <p>&nbsp; A premade html can be found at <tt>&infin;<a rel="nofollow" href="http://www.gnu.org/software/mtools/manual/mtools.htmlIntegral">http://www.gnu.org/software/mtools/manual/mtools.htmlIntegral</a></tt></p>
 <dl>
-<dt>* &nbsp;<wbr>&nbsp;</dt>
+<dt>* &nbsp;&nbsp;</dt>
 <dd> To generate an info copy (browsable using emacs&#8217; info mode), run:<br/>
 &nbsp; </dd>
 <pre>

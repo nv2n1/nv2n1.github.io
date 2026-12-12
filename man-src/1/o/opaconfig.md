@@ -41,10 +41,8 @@ description: "opaconfig"
 <dd> Disables autostart of given component. This option can appear with -E or more than once on the command line. </dd>
 <dt>-C</dt>
 <dd> Outputs list of supported components. </dd>
-<dt>
-</dt><dd> Supported components include: opa_stack ibacm mpi_selector intel_hfi oftools opa_stack_dev fastfa bric delta_ipoib opafm mvapich2 openmpi gasnet openshmem mvapich2_gcc_hfi mvapic h2_pgi_hfi mvapich2_intel_hfi openmpi_gcc_hfi openmpi_pgi_hfi openmpi_intel_hfi delta_mpisrc delta_debug</dd>
-<dt>
-</dt><dd> Supported component name aliases include: opa ipoib mpi mpisrc opadev</dd>
+<dd> Supported components include: opa_stack ibacm mpi_selector intel_hfi oftools opa_stack_dev fastfa bric delta_ipoib opafm mvapich2 openmpi gasnet openshmem mvapich2_gcc_hfi mvapic h2_pgi_hfi mvapich2_intel_hfi openmpi_gcc_hfi openmpi_pgi_hfi openmpi_intel_hfi delta_mpisrc delta_debug</dd>
+<dd> Supported component name aliases include: opa ipoib mpi mpisrc opadev</dd>
 <dt>-V</dt>
 <dd> Outputs version. </dd>
 <dt>&#8211;user_queries</dt>
@@ -53,21 +51,18 @@ description: "opaconfig"
 <dd> Prohibits non-root users from querying the fabric. </dd>
 <dt>&#8211;answer <i>keyword=value</i></dt>
 <dd> Provides an answer to a question that may occur during the operation. Answers to questions not asked are ignored. Invalid answers result in prompting for interactive installs, or using default options for non-interactive installs. </dd>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>Possible Questions</code> ( <i>keyword=value</i>):</p>
 </dd><dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> UserQueries Allow non-root users to access the UMAD interface? </p>
 </dd></dl>
 <p> <code>NOTE:</code> Allowing access to UMAD device files may present a security risk. However, this allows tools such as opasaquery and opaportinfo to be used by non-root users. </p>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> IrqBalance Set IrqBalance to Exact? </p>
 </dd></dl>
 </dl>

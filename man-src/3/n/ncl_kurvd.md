@@ -4,6 +4,7 @@ name: "ncl_kurvd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_kurvd/"
+description: "KURVD - interpolation and derivatives for parametric curves"
 ---
 
 KURVD - interpolation and derivatives for parametric curves

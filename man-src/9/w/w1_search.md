@@ -13,8 +13,7 @@ description: "w1_search – Performs a ROM Search & registers any devices found.
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>The master device to search</dd></dl>
+<dd>The master device to search</dd></dl>
 <p> <i>search_type</i></p>
 <dl>
 <dd>W1_SEARCH to search all devices, or W1_ALARM_SEARCH to return only devices in the alarmed state</dd></dl>

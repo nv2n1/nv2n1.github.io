@@ -12,17 +12,13 @@ description: "grub-mkimage — Make a bootable GRUB image."
 <h2>SYNOPSIS</h2>
 <p> <code>grub-mkimage</code> [-c | &#8211;config=FILE<i>] [-C | &#8211;compression=(xz</i>,<i>none</i>,<i>auto</i>)]</p>
 <dl>
-<dt>
-</dt><dd> [-d | &#8211;directory=DIR] [-k | &#8211;pubkey=<i>FILE</i>]</dd></dl>
+<dd> [-d | &#8211;directory=DIR] [-k | &#8211;pubkey=<i>FILE</i>]</dd></dl>
 <dl>
-<dt>
-</dt><dd> [-m | &#8211;memdisk=<i>FILE</i>] [-n | &#8211;note] [-o | &#8211;output=<i>FILE</i>]</dd></dl>
+<dd> [-m | &#8211;memdisk=<i>FILE</i>] [-n | &#8211;note] [-o | &#8211;output=<i>FILE</i>]</dd></dl>
 <dl>
-<dt>
-</dt><dd> [-O | &#8211;format=<i>FORMAT</i>] [-p | &#8211;prefix=<i>DIR</i>]</dd></dl>
+<dd> [-O | &#8211;format=<i>FORMAT</i>] [-p | &#8211;prefix=<i>DIR</i>]</dd></dl>
 <dl>
-<dt>
-</dt><dd> [-v | &#8211;verbose] <i>MODULES</i> </dd>
+<dd> [-v | &#8211;verbose] <i>MODULES</i> </dd>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>grub-mkimage</code> builds a bootable image of GRUB. </p>
@@ -46,8 +42,7 @@ description: "grub-mkimage — Make a bootable GRUB image."
 <dd> Generate an image in the specified <i>FORMAT</i>. Valid values are:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> i386-coreboot, i386-multiboot, i386-pc, i386-pc-pxe, i386-efi, i386-ieee1275, i386-qemu, x86_64-efi, mipsel-yeeloong-flash, mipsel-fuloong2f-flash, mipself-loongson-elf, powerpc-ieee1275, sparc64-ieee1275-raw, sparc64-ieee1275-cdcore, sparc64-ieee1275-aout, ia64-efi, mips-arc, mipsel-arc, mipsel-qemu_mips-elf, mips-qemu_mips-flash, mipsel-qemu_mips-flash, mips-qemu_mips-elf</dd></dl>
 </dl>
 <dt>&#8211;prefix=<i>DIR</i></dt>

@@ -4,6 +4,7 @@ name: "stdchar_traitsmove"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchar_traitsmove/"
+description: "std::char_traits<CharT>::move - std::char_traits<CharT>::move"
 ---
 
 std::char_traits&lt;CharT&gt;::move - std::char_traits&lt;CharT&gt;::move

@@ -10,12 +10,11 @@ description: "z8530_queue_xmit – Queue a packet"
 <p>z8530_queue_xmit &#8211; Queue a packet</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>netdev_tx_t z8530_queue_xmit(struct z8530_channel&nbsp;<wbr>*&nbsp;<wbr></code><i>c</i><code>, struct sk_buff&nbsp;<wbr>*&nbsp;<wbr></code><i>skb</i><code>);</code></dt></dl>
+<dt> <code>netdev_tx_t z8530_queue_xmit(struct z8530_channel&nbsp;*&nbsp;</code><i>c</i><code>, struct sk_buff&nbsp;*&nbsp;</code><i>skb</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>c</i></p>
 <dl>
-<dd>
-</dd><dd>The channel to use</dd></dl>
+<dd>The channel to use</dd></dl>
 <p> <i>skb</i></p>
 <dl>
 <dd>The packet to kick down the channel</dd></dl>

@@ -91,7 +91,7 @@ for (;;) {<br/>
         }<br/>
     }<br/>
 } /* Code to set up listening socket, &#8216;listen_sock&#8217;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;(socket(), bind(), listen())&nbsp;omitted&nbsp;*/ </p>
+&nbsp;&nbsp;&nbsp;(socket(), bind(), listen())&nbsp;omitted&nbsp;*/ </p>
 <pre><code>epollfd = epoll_create1(0);
 if (epollfd == -1) {
     perror(&quot;epoll_create1&quot;);
@@ -169,11 +169,11 @@ for (;;) {
 <h3>Possible pitfalls and ways to avoid them</h3>
 <dl>
 <dt><code>o Starvation (edge-triggered)</code></dt>
-<dd></dd></dl>
+</dl>
 <p> If there is a large amount of I/O space, it is possible that by trying to drain it the other files will not get processed causing starvation. (This problem is not specific to <code>epoll</code>.) The solution is to maintain a ready list and mark the file descriptor as ready in its associated data structure, thereby allowing the application to remember which files need to be processed but still round robin amongst all the ready files. This also supports ignoring subsequent events you receive for file descriptors that are already ready.</p>
 <dl>
 <dt><code>o If using an event cache&#8230;</code></dt>
-<dd></dd></dl>
+</dl>
 <p> If you use an event cache or store all the file descriptors returned from <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2), then make sure to provide a way to mark its closure dynamically (i.e., caused by a previous event&#8217;s processing). Suppose you receive 100 events from <code><a href="/docs/linux/man/2-epoll_wait/">epoll_wait</a></code>(2), and in event #47 a condition causes event #13 to be closed. If you remove the structure and <code><a href="/docs/linux/man/2-close/">close</a></code>(2) the file descriptor for event #13, then your event cache might still say there are events waiting for that file descriptor causing confusion. One solution for this is to call, during the processing of event 47, <code>epoll_ctl</code>(<code>EPOLL_CTL_DEL</code>) to delete file descriptor 13 and <code><a href="/docs/linux/man/2-close/">close</a></code>(2), then mark its associated data structure as removed and link it to a cleanup list. If you find another event for file descriptor 13 in your batch processing, you will discover the file descriptor had been previously removed and there will be no confusion.</p>
 <h2>Versions</h2>
 <p>The <code>epoll</code> API was introduced in Linux kernel 2.5.44. Support was added to glibc in version 2.3.2.</p>

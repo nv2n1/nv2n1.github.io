@@ -13,8 +13,7 @@ description: "blk_rq_map_integrity_sg – Map integrity metadata into a scatterl
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>request queue</dd></dl>
+<dd>request queue</dd></dl>
 <p> <i>bio</i></p>
 <dl>
 <dd>bio with integrity metadata attached</dd></dl>

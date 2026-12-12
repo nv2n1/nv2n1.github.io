@@ -17,7 +17,7 @@ description: "ragel – compile regular languages into executable state machines
 <p> Ragel provides a very flexibile interface to the host language that attempts to place minimal restrictions on how the generated code is used and integrated into the application. The generated code has no dependencies. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>-H</code>, <code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>-H</code>, <code>-?</code>, <code>--help</code></dt>
 <dd> Display help and exit.</dd>
 <dt><code>-v</code></dt>
 <dd> Print version information and exit.</dd>
@@ -25,9 +25,9 @@ description: "ragel – compile regular languages into executable state machines
 <dd> Write output to file. If -o is not given, a default file name is chosen by replacing the file extenstion of the input file. For source files ending in .rh the suffix .h is used. For all other source files a suffix based on the output language is used (.c, .cpp, .m, etc.). If -o is not given for Graphviz output the generated dot file is written to standard output.</dd>
 <dt><code>-s</code></dt>
 <dd> Print some statistics on standard error.</dd>
-<dt><code>&#8211;error-format=gnu</code></dt>
+<dt><code>--error-format=gnu</code></dt>
 <dd> Print error messages using the format &quot;file:line:column:&quot; (default)</dd>
-<dt><code>&#8211;error-format=msvc</code></dt>
+<dt><code>--error-format=msvc</code></dt>
 <dd> Print error messages using the format &quot;file(line,column):&quot;</dd>
 <dt><code>-d</code></dt>
 <dd> Do not remove duplicate actions from action lists.</dd>
@@ -55,7 +55,7 @@ description: "ragel – compile regular languages into executable state machines
 <dd> Machine definition/instantiation to output.</dd>
 <dt><code>-C</code></dt>
 <dd> The host language is C, C++, Obj-C or Obj-C++. This is the default host language option.</dd>
-<dt><code>&#8211;asm &#8211;gas-x86-64-sys-v</code></dt>
+<dt><code>--asm --gas-x86-64-sys-v</code></dt>
 <dd> GNU AS, x86_64, System V ABI ASM is generated in a code style equiv to -G2</dd>
 <dt><code>-D</code></dt>
 <dd> The host language is D.</dd>
@@ -91,17 +91,17 @@ description: "ragel – compile regular languages into executable state machines
 <dd> (C/D/C#) Generate a faster goto driven FSM by expanding action lists in the action execute code.</dd>
 <dt><code>-G2</code></dt>
 <dd> (C/D/Go) Generate a really fast goto driven FSM by embedding action lists in the state machine control code.</dd>
-<dt><code>&#8211;nfa-conds-depth=D</code></dt>
+<dt><code>--nfa-conds-depth=D</code></dt>
 <dd> Search for high-cost conditions inside a prefix of the machine (depth D from start state). Search is rooted at NFA union contructs.</dd>
-<dt><code>&#8211;nfa-term-check</code></dt>
+<dt><code>--nfa-term-check</code></dt>
 <dd> Search for condition-based general repetitions that will not function properly and must be NFA reps. Search is rooted at NFA union constructs.</dd>
-<dt><code>&#8211;nfa-intermed-state-limit=L</code></dt>
+<dt><code>--nfa-intermed-state-limit=L</code></dt>
 <dd> Report fail if number of states exceeds this during compilation.</dd>
-<dt><code>&#8211;nfa-final-state-limit=L</code></dt>
+<dt><code>--nfa-final-state-limit=L</code></dt>
 <dd> Report a fail if number states in final machine exceeds this.</dd>
-<dt><code>&#8211;nfa-breadth-check=E1,E2,..</code></dt>
+<dt><code>--nfa-breadth-check=E1,E2,..</code></dt>
 <dd> Report breadth cost of named entry points by (and start). Reporting starts at NFA union contructs.</dd>
-<dt><code>&#8211;input-histogram=FN</code></dt>
+<dt><code>--input-histogram=FN</code></dt>
 <dd> Input char histogram for breadth check. If unspecified a flat histogram is used.</dd></dl>
 <h2>RAGEL INPUT</h2>
 <p> NOTE: This is a very brief description of Ragel input. Ragel is described in more detail in the user guide available from the homepage (see below). </p>

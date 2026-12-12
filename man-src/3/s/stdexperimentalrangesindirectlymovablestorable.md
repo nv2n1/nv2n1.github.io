@@ -4,6 +4,7 @@ name: "stdexperimentalrangesindirectlymovablestorable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesindirectlymovablestorable/"
+description: "std::experimental::ranges::IndirectlyMovableStorable - std::experimental::ranges::IndirectlyMovableStorable"
 ---
 
 std::experimental::ranges::IndirectlyMovableStorable - std::experimental::ranges::IndirectlyMovableStorable

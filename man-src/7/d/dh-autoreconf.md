@@ -19,7 +19,7 @@ description: "dh-autoreconf – debhelper add-on to run autoreconf during build"
 <p>This package also provides <i>/usr/share/cdbs/1/rules/autoreconf.mk</i> for packages using <code>CDBS</code>. The variable <tt>&quot;DEB_DH_AUTORECONF_ARGS&quot;</tt> can be used to pass extra arguments to dh_autoreconf, and the variable <tt>&quot;DEB_DH_AUTORECONF_CLEAN_ARGS&quot;</tt> to pass arguments to dh_autoreconf_clean. See their manual pages for information on available arguments.</p>
 <h2>Tips And Examples</h2>
 <h3>PATCHING LTMAIN.SH FOR AS-NEEDED LINKER FLAGS</h3>
-<p>You can add support for -Wl,&#8211;as-needed to ltmain.sh (at least for those ltmain.sh scripts changed during autoreconf) by passing the argument <code>&#8211;as-needed</code> to dh_autoreconf, as demonstrated in the following example: </p>
+<p>You can add support for -Wl,&#8211;as-needed to ltmain.sh (at least for those ltmain.sh scripts changed during autoreconf) by passing the argument <code>--as-needed</code> to dh_autoreconf, as demonstrated in the following example: </p>
 <pre> override_dh_autoreconf:
  dh_autoreconf --as-needed</pre>
 <p>and for CDBS, by adding it to the correct variable such as: </p>

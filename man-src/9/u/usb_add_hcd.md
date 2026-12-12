@@ -13,8 +13,7 @@ description: "usb_add_hcd – finish generic HCD structure initialization and re
 <h2>Arguments</h2>
 <p><i>hcd</i></p>
 <dl>
-<dd>
-</dd><dd>the usb_hcd structure to initialize</dd></dl>
+<dd>the usb_hcd structure to initialize</dd></dl>
 <p> <i>irqnum</i></p>
 <dl>
 <dd>Interrupt line to allocate</dd></dl>

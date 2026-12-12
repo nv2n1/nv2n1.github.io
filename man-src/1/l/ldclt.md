@@ -72,8 +72,7 @@ description: "ldclt – load test program for LDAP"
 <dd> certfile. Turn on SSL and use certfile as the certificate DB</dd>
 <dt><code>-e</code></dt>
 <dd> Execution parameters:</dd>
-<dt>
-</dt><dd> <code>add</code> ldap_add() entries.<br/>
+<dd> <code>add</code> ldap_add() entries.<br/>
  <code>append</code> entries to the genldif file.<br/>
  <code>ascii</code> ascii 7-bits strings.<br/>
  <code>attreplace=name:mask</code> replace attribute of existing entry.<br/>

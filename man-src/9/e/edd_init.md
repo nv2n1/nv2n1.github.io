@@ -4,6 +4,7 @@ name: "edd_init"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-edd_init/"
+description: "edd_init - creates sysfs tree of EDD data"
 ---
 
 edd_init - creates sysfs tree of EDD data
@@ -15,7 +16,7 @@ edd_init - creates sysfs tree of EDD data
 <h2>Arguments</h2>
 
 <i>void</i>
-<dl><dd></dd><dd>no arguments</dd></dl>
+<dl><dd>no arguments</dd></dl>
 
 <h2>Copyright</h2>
 

@@ -4,6 +4,7 @@ name: "lintianprocessablepool"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintianprocessablepool/"
+description: "Lintian::ProcessablePool -- Pool of processables"
 ---
 
 Lintian::ProcessablePool -- Pool of processables 

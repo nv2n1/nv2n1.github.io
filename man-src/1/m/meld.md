@@ -19,34 +19,34 @@ description: "meld – Visual diff and merge tool for the GNOME Desktop"
 <p> <code>Meld</code> is a graphical diff viewer and merge application for the GNOME desktop. It supports 2 and 3-file diffs, recursive directory diffs, diffing of directories under version control (Bazaar, CVS, Darcs, Fossil, Git, Mercurial, Monotone), as well as the ability to manually and automatically merge file differences.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;auto-compare, -a</code></dt>
+<dt><code>--auto-compare, -a</code></dt>
 <dd>
  Automatically compare all differing files on startup.</dd>
-<dt><code>&#8211;auto-merge</code></dt>
+<dt><code>--auto-merge</code></dt>
 <dd>
  Automatically merge files</dd>
-<dt><code>&#8211;comparison-file=&lt;file&gt;</code></dt>
+<dt><code>--comparison-file=&lt;file&gt;</code></dt>
 <dd>
  Load a saved comparison from a Meld comparison file</dd>
-<dt><code>&#8211;diff FILE1|DIR1 FILE2|DIR2 [FILE3|DIR3]</code></dt>
+<dt><code>--diff FILE1|DIR1 FILE2|DIR2 [FILE3|DIR3]</code></dt>
 <dd>
- Create a diff tab for the given files or directories. Note that &quot;<code>meld</code> &#8211;diff FILE1 FILE2&quot; is functionally equivalent to &quot;<code>meld</code> FILE1 FILE2&quot;. However, the <code>&#8211;diff</code> argument can be given multiple times for one invocation of <code>meld</code> which allows the user to automatically initiate multiple diffs when <code>meld</code> starts. See examples below.</dd>
-<dt><code>&#8211;help, -h</code></dt>
+ Create a diff tab for the given files or directories. Note that &quot;<code>meld</code> &#8211;diff FILE1 FILE2&quot; is functionally equivalent to &quot;<code>meld</code> FILE1 FILE2&quot;. However, the <code>--diff</code> argument can be given multiple times for one invocation of <code>meld</code> which allows the user to automatically initiate multiple diffs when <code>meld</code> starts. See examples below.</dd>
+<dt><code>--help, -h</code></dt>
 <dd>
  Print application help and usage.</dd>
-<dt><code>&#8211;label=&lt;label&gt;, -L &lt;label&gt;</code></dt>
+<dt><code>--label=&lt;label&gt;, -L &lt;label&gt;</code></dt>
 <dd>
  Set application window title to &lt;label&gt;.</dd>
-<dt><code>&#8211;newtab, -n</code></dt>
+<dt><code>--newtab, -n</code></dt>
 <dd>
  Open the comparison as a new tab in an already-running instance.</dd>
-<dt><code>&#8211;output, -o</code></dt>
+<dt><code>--output, -o</code></dt>
 <dd>
  Sets the save path for the middle buffer in a three-pane merge view. This is useful for loading the middle buffer from one file and saving it to another, for example in use as a version control merge helper.</dd>
-<dt><code>&#8211;unified, -u</code></dt>
+<dt><code>--unified, -u</code></dt>
 <dd>
  Ignored for compatibility</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>
  Print application version and exit.</dd></dl>
 <h2>EXAMPLES</h2>

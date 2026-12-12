@@ -22,13 +22,12 @@ pterm &amp;nbsp;
 <dt><code>-e</code> <i>command</i> [ <i>arguments</i> ]</dt>
 <dd> Specify a command to be executed in the new terminal. Everything on the command line after this option will be passed straight to the <code>execvp</code> system call; so if you need the command to redirect its input or output, you will have to use <code>sh</code>:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-pterm -e sh -c&nbsp;<wbr>'mycommand&nbsp;<wbr>&lt;&nbsp;<wbr>inputfile'
+pterm -e sh -c&nbsp;'mycommand&nbsp;&lt;&nbsp;inputfile'
 </pre>
 </dd></dl>
-<dt><code>&#8211;display</code> <i>display-name</i></dt>
+<dt><code>--display</code> <i>display-name</i></dt>
 <dd> Specify the X display on which to open <code>pterm</code>. (Note this option has a double minus sign, even though none of the others do. This is because this option is supplied automatically by GTK. Sorry.)</dd>
 <dt><code>-name</code> <i>name</i></dt>
 <dd> Specify the name under which <code>pterm</code> looks up X resources. Normally it will look them up as (for example) <code>pterm.Font</code>. If you specify `<code>-name xyz</code>&#8216;, it will look them up as <code>xyz.Font</code> instead. This allows you to set up several different sets of defaults and choose between them.</dd>
@@ -75,8 +74,7 @@ pterm -e sh -c&nbsp;<wbr>'mycommand&nbsp;<wbr>&lt;&nbsp;<wbr>inputfile'
 <dt><code>-cs</code> <i>charset</i></dt>
 <dd> This option specifies the character set in which <code>pterm</code> should assume the session is operating. This character set will be used to interpret all the data received from the session, and all input you type or paste into <code>pterm</code> will be converted into this character set before being sent to the session.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Any character set name which is valid in a MIME header (and supported by <code>pterm</code>) should be valid here (examples are `<code>ISO-8859-1</code>&#8216;, `<code>windows-1252</code>&#8216; or `<code>UTF-8</code>&#8216;). Also, any character encoding which is valid in an X logical font description should be valid (`<code>ibm-cp437</code>&#8216;, for example). </p>
 <p> <code>pterm</code>&#8216;s default behaviour is to use the same character encoding as its primary font. If you supply a Unicode (<code>iso10646-1</code>) font, it will default to the UTF-8 character set. </p>
 <p> Character set names are case-insensitive.</dd></dl>
@@ -85,13 +83,12 @@ pterm -e sh -c&nbsp;<wbr>'mycommand&nbsp;<wbr>&lt;&nbsp;<wbr>inputfile'
 <dt><code>-xrm</code> <i>resource-string</i></dt>
 <dd> This option specifies an X resource string. Useful for setting resources which do not have their own command-line options. For example:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
-pterm -xrm&nbsp;<wbr>'ScrollbarOnLeft: 1'
+pterm -xrm&nbsp;'ScrollbarOnLeft: 1'
 </pre>
 </dd></dl>
-<dt><code>-help</code>, <code>&#8211;help</code></dt>
+<dt><code>-help</code>, <code>--help</code></dt>
 <dd> Display a message summarizing the available options.</dd>
 <dt><code>-pgpfp</code></dt>
 <dd> Display the fingerprints of the PuTTY PGP Master Keys, to aid in verifying new files released by the PuTTY team.</dd></dl>
@@ -101,8 +98,7 @@ pterm -xrm&nbsp;<wbr>'ScrollbarOnLeft: 1'
 <dt><code>pterm.CloseOnExit</code></dt>
 <dd> This option should be set to 0, 1 or 2; the default is 2. It controls what <code>pterm</code> does when the process running inside it terminates. When set to 2 (the default), <code>pterm</code> will close its window as soon as the process inside it terminates. When set to 0, <code>pterm</code> will print the process&#8217;s exit status, and the window will remain present until a key is pressed (allowing you to inspect the scrollback, and copy and paste text out of it).</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> When this setting is set to 1, <code>pterm</code> will close immediately if the process exits cleanly (with an exit status of zero), but the window will stay around if the process exits with a non-zero code or on a signal. This enables you to see what went wrong if the process suffers an error, but not to have to bother closing the window in normal circumstances.</dd></dl>
 <dt><code>pterm.WarnOnClose</code></dt>
 <dd> This option should be set to either 0 or 1; the default is 1. When set to 1, <code>pterm</code> will ask for confirmation before closing its window when you press the close button.</dd>
@@ -129,8 +125,7 @@ pterm -xrm&nbsp;<wbr>'ScrollbarOnLeft: 1'
 <dt><code>pterm.NoRemoteQTitle</code></dt>
 <dd> This option should be set to either 0 or 1; the default is 1. When set to 1, it stops the server from remotely requesting the title of the <code>pterm</code> window.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This feature is a <i>POTENTIAL SECURITY HAZARD</i>. If a malicious application can write data to your terminal (for example, if you merely <code>cat</code> a file owned by someone else on the server machine), it can change your window title (unless you have disabled this using the <code>NoRemoteWinTitle</code> resource) and then use this service to have the new window title sent back to the server as if typed at the keyboard. This allows an attacker to fake keypresses and potentially cause your server-side applications to do things you didn&#8217;t want. Therefore this feature is disabled by default, and we recommend you do not turn it on unless you <i>really</i> know what you are doing.</dd></dl>
 <dt><code>pterm.NoDBackspace</code></dt>
 <dd> This option should be set to either 0 or 1; the default is 0. When set to 1, it disables the normal action of the Delete (<code>^?</code>) character when sent from the server to the terminal, which is to move the cursor left by one space and erase the character now under it.</dd>
@@ -155,8 +150,7 @@ pterm -xrm&nbsp;<wbr>'ScrollbarOnLeft: 1'
 <dt><code>pterm.BellOverload</code></dt>
 <dd> This option should be set to either 0 or 1; the default is 0. When it is set to 1, <code>pterm</code> will watch out for large numbers of bells arriving in a short time and will temporarily disable the bell until they stop. The idea is that if you <code>cat</code> a binary file, the frantic beeping will mostly be silenced by this feature and will not drive you crazy.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The bell overload mode is activated by receiving N bells in time T; after a further time S without any bells, overload mode will turn itself off again. </p>
 <p> Bell overload mode is always deactivated by any keypress in the terminal. This means it can respond to large unexpected streams of data, but does not interfere with ordinary command-line activities that generate beeps (such as filename completion).</dd></dl>
 <dt><code>pterm.BellOverloadN</code></dt>
@@ -194,8 +188,7 @@ pterm -xrm&nbsp;<wbr>'ScrollbarOnLeft: 1'
 <dt><code>pterm.Colour0</code>, <code>pterm.Colour1</code>, &#8230;, <code>pterm.Colour21</code></dt>
 <dd> These options control the various colours used to display text in the <code>pterm</code> window. Each one should be specified as a triple of decimal numbers giving red, green and blue values: so that black is `<code>0,0,0</code>&#8216;, white is `<code>255,255,255</code>&#8216;, red is `<code>255,0,0</code>&#8216; and so on.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Colours 0 and 1 specify the foreground colour and its bold equivalent (the <code>-fg</code> and <code>-bfg</code> command-line options). Colours 2 and 3 specify the background colour and its bold equivalent (the <code>-bg</code> and <code>-bbg</code> command-line options). Colours 4 and 5 specify the text and block colours used for the cursor (the <code>-cfg</code> and <code>-cbg</code> command-line options). Each even number from 6 to 20 inclusive specifies the colour to be used for one of the ANSI primary colour specifications (black, red, green, yellow, blue, magenta, cyan, white, in that order); the odd numbers from 7 to 21 inclusive specify the bold version of each colour, in the same order. The defaults are: </p>
 <pre>
 pterm.Colour0: 187,187,187

@@ -19,16 +19,13 @@ description: "xrootdfs – xrootd FUSE file system daemon"
 <p> Assuming the redirector is <code>rdr:port</code> </p>
 <p> run from command line with debugging output</p>
 <dl>
-<dt>
-</dt><dd> xrootdfs -d -o rdr=<a href="root://rdr:port//data,uid=daemon">root://rdr:port//data,uid=daemon</a> /mnt</dd></dl>
+<dd> xrootdfs -d -o rdr=<a href="root://rdr:port//data,uid=daemon">root://rdr:port//data,uid=daemon</a> /mnt</dd></dl>
 <p> use in /etc/fstab</p>
 <dl>
-<dt>
-</dt><dd> xrootdfs /mnt fuse rdr=<a href="root://rdr:port//data,uid=daemon">root://rdr:port//data,uid=daemon</a> 1 2</dd></dl>
+<dd> xrootdfs /mnt fuse rdr=<a href="root://rdr:port//data,uid=daemon">root://rdr:port//data,uid=daemon</a> 1 2</dd></dl>
 <p> use with autofs</p>
 <dl>
-<dt>
-</dt><dd> 1. add a line to /etc/auto.master<br/>
+<dd> 1. add a line to /etc/auto.master<br/>
  /- /etc/auto.fuse </dd>
 <p> 2. create /etc/auto.fuse with the following one line<br/>
  /mnt -fstype=fuse,uid=2,rdr=<a href="root://rdr\:port//data">root://rdr\:port//data</a> :xrootdfs.sh </p>
@@ -43,8 +40,7 @@ description: "xrootdfs – xrootd FUSE file system daemon"
  setfattr -n attribute_name [ -v value ] /mount_point </p>
 <p> attribute_name:</p>
 <dl>
-<dt>
-</dt><dd> <code>xroot.url:</code> query the actual ROOT url of the file (this is an old one)<br/>
+<dd> <code>xroot.url:</code> query the actual ROOT url of the file (this is an old one)<br/>
  <code>xrootdfs.fs.nworkers:</code> query or change the number of threads working in parallel on operations such as stat(), unlink()/rmdir(), readdir(), statvfs(), etc.<br/>
  <code>xrootdfs.fs.dataserverlist: </code> query or refresh the list of all data servers known to this xrootdfs instance (or &quot;kill -USR1 pid&quot; to refresh) </dd>
 </dl>
@@ -56,14 +52,13 @@ description: "xrootdfs – xrootd FUSE file system daemon"
 <p> To enable &quot;sss&quot; with XrootdFS, use the sss=/keyfile option with XrootdFS. </p>
 <p> The following example shows how to use both unix and sss security modules with the Xrootd data servers. </p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>xrootd.seclib&nbsp;<wbr>/usr/lib64/libXrdSec.so </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>sec.protocol&nbsp;<wbr>/usr/lib64 sss -s&nbsp;<wbr>/keyfile </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>sec.protocol&nbsp;<wbr>/usr/lib64 unix </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>acc.authdb&nbsp;<wbr>/your_xrootd_ACL_auth_db_file </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>acc.authrefresh 300 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>ofs.authorize </p>
+<dd>
+&nbsp;&nbsp;xrootd.seclib&nbsp;/usr/lib64/libXrdSec.so </dd>
+<p>&nbsp;&nbsp;sec.protocol&nbsp;/usr/lib64 sss -s&nbsp;/keyfile </p>
+<p>&nbsp;&nbsp;sec.protocol&nbsp;/usr/lib64 unix </p>
+<p>&nbsp;&nbsp;acc.authdb&nbsp;/your_xrootd_ACL_auth_db_file </p>
+<p>&nbsp;&nbsp;acc.authrefresh 300 </p>
+<p>&nbsp;&nbsp;ofs.authorize </p>
 </dl>
 <h2>DIAGNOSTICS</h2>
 <p> Errors yield an error message and a non-zero exit status. The program never exits upon success. Use the umount command to terminate the program. </p>

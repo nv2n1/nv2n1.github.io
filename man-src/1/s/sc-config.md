@@ -5,6 +5,7 @@ name: "sc-config"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sc-config/"
+description: "sc-config - The sc-config program is used to obtain information about MPQC's compile time environment."
 ---
 
 sc-config - The sc-config program is used to obtain information about MPQC's compile time environment.

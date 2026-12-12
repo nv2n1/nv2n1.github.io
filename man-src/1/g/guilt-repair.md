@@ -15,11 +15,9 @@ description: "guilt-repair – Repair the repository state"
 <p> Perform various repository repairs. You must specify one mode of repair: </p>
 <p> &#8211;full</p>
 <dl>
-<dt>
-</dt><dd> Tries to repair everything possible. Additionally, it resets the repository state by reseting the HEAD to whatcqs believed to be the proper commit, and reseting the applied stack. The end result should be a repository with no patches applied. </dd>
+<dd> Tries to repair everything possible. Additionally, it resets the repository state by reseting the HEAD to whatcqs believed to be the proper commit, and reseting the applied stack. The end result should be a repository with no patches applied. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 WARNING: Running this command may result in commits and working
 directory changes being lost. You may want to create a new reference
@@ -30,8 +28,7 @@ guilt-repair.
 </dl>
 <p> &#8211;status</p>
 <dl>
-<dt>
-</dt><dd> Upgrade the status file from old format to new.</dd></dl>
+<dd> Upgrade the status file from old format to new.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[][1]&gt;</p>
 <h2>DOCUMENTATION</h2>
@@ -43,6 +40,5 @@ guilt-repair.
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 </dl>

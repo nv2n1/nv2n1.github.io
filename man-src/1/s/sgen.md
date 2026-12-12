@@ -44,7 +44,7 @@ description: "sgen – Mono XML Serializer GENerator"
 <h2>FEATURES</h2>
 <dl>
 <dt>It generates a file which contains a set of classes for custom XML serialization. The resulting classes enable xml serialization faster since it does not have to generate serialization classes dynamically at run time.</dt>
-<dd></dd></dl>
+</dl>
 <p> Generated classes are supported only after 2.0 profile.</p>
 <h2>AUTHOR</h2>
 <p> Written by Lluis Sanchez Gual</p>

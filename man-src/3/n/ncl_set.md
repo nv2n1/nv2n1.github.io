@@ -4,6 +4,7 @@ name: "ncl_set"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_set/"
+description: "SET - defines the mapping between fractional and user coordinates: sets the values of the SPPS internal parameters 'LS' (axis linear/log scaling) and 'MI'..."
 ---
 
 SET - defines the mapping between fractional and user coordinates: sets the values of the SPPS internal parameters 'LS' (axis linear/log scaling) and 'MI' (axis mirror imaging); defines GKS normalization transformation 1.
@@ -38,7 +39,7 @@ CALL SET(VL,VR,VB,VT,WL,WR,WB,WT,LF)
 </dt><dd>(an input expression of type REAL) defines the top margin of the window in user coordinates.
 </dd><dt>LF
 </dt><dd>(an input expression of type INTEGER) defines the linear/log nature of the mapping, as follows:
-</dd><dl><dd></dd><dl><dt>1
+</dd><dl><dl><dt>1
 </dt><dd>linear X, linear Y
 </dd><dt>2
 </dt><dd>linear X, log Y

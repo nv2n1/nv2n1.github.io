@@ -10,34 +10,34 @@ description: "amoverview – display file systems processed by Amanda over time"
 <p>amoverview &#8211; display file systems processed by Amanda over time</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amoverview</code> [&#8211;hostwidth&nbsp;<wbr><i>width</i>] [&#8211;diskwidth&nbsp;<wbr><i>width</i>] [&#8211;skipmissed] [&#8211;last] [&#8211;num0] [&#8211;togo0] [&#8211;verbose] [&#8211;config&nbsp;<wbr>]&nbsp;<wbr><i>config</i></dt></dl>
+<dt> <code>amoverview</code> [&#8211;hostwidth&nbsp;<i>width</i>] [&#8211;diskwidth&nbsp;<i>width</i>] [&#8211;skipmissed] [&#8211;last] [&#8211;num0] [&#8211;togo0] [&#8211;verbose] [&#8211;config&nbsp;]&nbsp;<i>config</i></dt></dl>
 <h2>Description</h2>
 <p><code>Amoverview</code></p>
 <dd>displays a chart showing hosts and file systems processed by Amanda along with the backup level performed each day. </dd>
 <p> See the <code><a href="/docs/linux/man/8-amanda/">amanda</a></code>(8) man page for more details about Amanda.</p>
 <h2>Options</h2>
-<p><code>&#8211;config</code> <i>config</i></p>
+<p><code>--config</code> <i>config</i></p>
 <dl>
 <dd>Use configuration <i>config</i>.</dd></dl>
-<p> <code>&#8211;hostwidth</code> <i>width</i></p>
+<p> <code>--hostwidth</code> <i>width</i></p>
 <dl>
 <dd>Set <code>host</code> field column width to <i>width</i> characters instead of 8.</dd></dl>
-<p> <code>&#8211;diskwidth</code> <i>width</i></p>
+<p> <code>--diskwidth</code> <i>width</i></p>
 <dl>
 <dd>Set <code>disk</code> field column width to <i>width</i> characters instead of 20.</dd></dl>
-<p> <code>&#8211;skipmissed</code></p>
+<p> <code>--skipmissed</code></p>
 <dl>
 <dd>Compacts the output by only printing stats for the days Amanda actually ran.</dd></dl>
-<p> <code>&#8211;last</code></p>
+<p> <code>--last</code></p>
 <dl>
 <dd>Outputs the last status of each disk at the start. Useful for long tapecycles and/or sparse reports.</dd></dl>
-<p> <code>&#8211;num0</code></p>
+<p> <code>--num0</code></p>
 <dl>
 <dd>Outputs the number of level 0 dumps for each disk.</dd></dl>
-<p> <code>&#8211;togo0</code></p>
+<p> <code>--togo0</code></p>
 <dl>
 <dd>Outputs the number of runs until the last level 0 dump is overwritten.</dd></dl>
-<p> <code>&#8211;verbose</code></p>
+<p> <code>--verbose</code></p>
 <dl>
 <dd><code>Amoverview</code> can take a long while on large systems. This option reports intermediate steps while it is working.</dd></dl>
 <h2>Results</h2>

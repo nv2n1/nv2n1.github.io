@@ -11,19 +11,19 @@ description: "atomic – Atomic Management Tool"
 <p> atomic &#8211; Atomic Management Tool </p>
 <h2>SYNOPSIS</h2>
 <p> <code>atomic</code> [OPTIONS] COMMAND [arg&#8230;]<br/>
-&nbsp;<wbr>&nbsp;<wbr>{containers,diff,images,install,mount,pull,push,run,scan,sign,stop,storage,migrate,top,trust,uninstall,unmount,umount,update,verify,version} </p>
-<p> [<code>-h</code>|<code>&#8211;help</code>] </p>
+&nbsp;&nbsp;{containers,diff,images,install,mount,pull,push,run,scan,sign,stop,storage,migrate,top,trust,uninstall,unmount,umount,update,verify,version} </p>
+<p> [<code>-h</code>|<code>--help</code>] </p>
 <h2>DESCRIPTION</h2>
 <p> Atomic Management Tool </p>
 <h2>OPTIONS</h2>
-<p> <code>-h</code> <code>&#8211;help</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Print usage statement </p>
-<p> <code>-v</code> <code>&#8211;version</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Show atomic version </p>
-<p> <code>&#8211;debug</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Show debug messages </p>
-<p> <code>-y</code> <code>&#8211;assumeyes</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>automatically answer yes for all questions </p>
+<p> <code>-h</code> <code>--help</code><br/>
+&nbsp;&nbsp;Print usage statement </p>
+<p> <code>-v</code> <code>--version</code><br/>
+&nbsp;&nbsp;Show atomic version </p>
+<p> <code>--debug</code><br/>
+&nbsp;&nbsp;Show debug messages </p>
+<p> <code>-y</code> <code>--assumeyes</code><br/>
+&nbsp;&nbsp;automatically answer yes for all questions </p>
 <h2>ENVIRONMENT VARIABLES</h2>
 <p> <code>ATOMIC_CONF</code> The location of the atomic configuration file (normally /etc/atomic.conf) can be overridden with the <i>ATOMIC_CONF</i> environment variable </p>
 <p> <code>ATOMIC_CONFD</code> The location of the atomic configuration directory (normally /etc/atomic.d/) can be overridden with the <i>ATOMIC_CONFD</i> environment variable. </p>

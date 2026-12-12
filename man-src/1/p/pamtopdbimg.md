@@ -22,10 +22,8 @@ description: "pamtodbimg – convert a Netpbm image to a Palm Pilot Image Viewer
 <dt><code>-title=</code><i>text</i></dt>
 <dd> The title of the image, to be included in the image. </dd>
 <dt><code>-compressed</code></dt>
-<dd>
-</dd><dt><code>-uncompressed</code></dt>
-<dd>
-</dd><dt><code>-maybecompressed</code></dt>
+<dt><code>-uncompressed</code></dt>
+<dt><code>-maybecompressed</code></dt>
 <dd> You may specify only one of these. <code>-compressed</code> says to generate the image in compressed format. <code>-uncompressed</code> says to generate the image in uncompressed format. <code>-maybecompressed</code> says to generate whichever format is smaller (the compression algorithm sometimes actually makes the data larger). </dd>
 <dt><code>-4depth</code></dt>
 <dd> This option makes <code>pamtopdbimg</code> create the image in 16-level grayscale (4 bits per pixel) format. If you don&#8217;t specify this, <code>pamtopdbimg</code> uses 4-level (2 bits per pixel) format. </dd>

@@ -21,7 +21,7 @@ description: "bidentify – Barry Project's program to identify BlackBerry handh
 <dd> Specify the USB device name. This is the second number displayed in the output from the lsusb command, such as 005. If the device name is numeric on your system, 5 and 005 are equal. See also the -B option.</dd>
 <dt><code>-v</code></dt>
 <dd> Dump verbose protocol data during operation.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options. </dd>
 </dl>
 <h2>RETURN STATUS</h2>

@@ -16,122 +16,99 @@ description: "ltdbtool – manipulate CTDB's local TDB files"
 <dd>ltdbtool is a utility to manipulate CTDB&#8217;s local TDB databases (LTDBs) without connecting to a CTDB daemon. </dd>
 <p> It can be used to: </p>
 <dl>
-<dt>
-</dt><dd> &bull; dump the contents of a LTDB, optionally printing the CTDB record header information,</dd></dl>
+<dd> &bull; dump the contents of a LTDB, optionally printing the CTDB record header information,</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; convert between an LTDB and a non-clustered tdb by adding or removing CTDB headers and</dd></dl>
+<dd> &bull; convert between an LTDB and a non-clustered tdb by adding or removing CTDB headers and</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; convert between 64 and 32 bit LTDBs where the CTDB record headers differ by 4 bytes of padding.</dd></dl>
+<dd> &bull; convert between 64 and 32 bit LTDBs where the CTDB record headers differ by 4 bytes of padding.</dd></dl>
 <h2>OPTIONS</h2>
 <p> -e</p>
 <dl>
-<dt>
-</dt><dd> Dump empty records. These are normally excluded.</dd></dl>
+<dd> Dump empty records. These are normally excluded.</dd></dl>
 <p> -p</p>
 <dl>
-<dt>
-</dt><dd> Dump with header information, similar to &quot;ctdb catdb&quot;.</dd></dl>
+<dd> Dump with header information, similar to &quot;ctdb catdb&quot;.</dd></dl>
 <p> -s {0 | 32 | 64}</p>
 <dl>
-<dt>
-</dt><dd> Specify how to determine the CTDB record header size for the input database: </dd>
+<dd> Specify how to determine the CTDB record header size for the input database: </dd>
 <p> 0</p>
 <dl>
-<dt>
-</dt><dd> no CTDB header</dd></dl>
+<dd> no CTDB header</dd></dl>
 <p> 32</p>
 <dl>
-<dt>
-</dt><dd> CTDB header size of a 32 bit system (20 bytes)</dd></dl>
+<dd> CTDB header size of a 32 bit system (20 bytes)</dd></dl>
 <p> 64</p>
 <dl>
-<dt>
-</dt><dd> CTDB header size of a 64 bit system (24 bytes)</dd></dl>
+<dd> CTDB header size of a 64 bit system (24 bytes)</dd></dl>
 <p> The default is 32 or 64 depending on the system architecture.</dl>
 <p> -o {0 | 32 | 64}</p>
 <dl>
-<dt>
-</dt><dd> Specify how to determine the CTDB record header size for the output database, see -s.</dd></dl>
+<dd> Specify how to determine the CTDB record header size for the output database, see -s.</dd></dl>
 <p> -S <i>SIZE</i></p>
 <dl>
-<dt>
-</dt><dd> Explicitly specify the CTDB record header SIZE of the input database in bytes.</dd></dl>
+<dd> Explicitly specify the CTDB record header SIZE of the input database in bytes.</dd></dl>
 <p> -O <i>SIZE</i></p>
 <dl>
-<dt>
-</dt><dd> Explicitly specify the CTDB record header SIZE for the output database in bytes.</dd></dl>
+<dd> Explicitly specify the CTDB record header SIZE for the output database in bytes.</dd></dl>
 <p> -h</p>
 <dl>
-<dt>
-</dt><dd> Print help text.</dd></dl>
+<dd> Print help text.</dd></dl>
 <h2>COMMANDS</h2>
 <p> help</p>
 <dl>
-<dt>
-</dt><dd> Print help text.</dd></dl>
+<dd> Print help text.</dd></dl>
 <p> dump <i>IDB</i></p>
 <dl>
-<dt>
-</dt><dd> Dump the contents of an LTDB input file IDB to standard output in a human-readable format.</dd></dl>
+<dd> Dump the contents of an LTDB input file IDB to standard output in a human-readable format.</dd></dl>
 <p> convert <i>IDB</i> <i>ODB</i></p>
 <dl>
-<dt>
-</dt><dd> Copy an LTDB input file IDB to output file ODB, optionally adding or removing CTDB headers.</dd></dl>
+<dd> Copy an LTDB input file IDB to output file ODB, optionally adding or removing CTDB headers.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Print a local tdb in &quot;tdbdump&quot; style: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
       ltdbtool dump idmap2.tdb.0
 </pre>
 </dd></dl>
 <p> Print a local tdb with header information similar to &quot;ctdb catdb&quot;: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
       ltdbtool dump -p idmap2.tdb.0
 </pre>
 </dd></dl>
 <p> Strip the CTDB headers from records: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
       ltdbtool convert -o0 idmap2.tdb.0 idmap.tdb
 </pre>
 </dd></dl>
 <p> Strip 64 bit CTDB headers from records, running on i386: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
       ltdbtool convert -s64 -o0 idmap2.tdb.0 idmap.tdb
 </pre>
 </dd></dl>
 <p> Strip the CTDB headers from records by piping through tdbrestore: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
       ltdbtool dump idmap2.tdb.0 | tdbrestore idmap.tdb
 </pre>
 </dd></dl>
 <p> Convert a local tdb from a 64 bit system for usage on a 32 bit system: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
       ltdbtool convert -s64 -o32 idmap2.tdb.0 idmap2.tdb.1
 </pre>
 </dd></dl>
 <p> Add a default header: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
       ltdbtool convert -s0 idmap.tdb idmap2.tdb.0
 </pre>

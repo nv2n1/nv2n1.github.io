@@ -19,11 +19,9 @@ description: "gtk-launch – Launch an application"
 <p> If called with more than one argument, the rest of them besides the application name are considered URI locations and are passed as arguments to the launched application.</p>
 <h2>OPTIONS</h2>
 <p> The following options are understood: </p>
-<p> <code>-?</code>, <code>&#8211;help</code></p>
+<p> <code>-?</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Prints a short help text and exits.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> Prints a short help text and exits.</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Prints the program version and exits.</dd></dl>
+<dd> Prints the program version and exits.</dd></dl>

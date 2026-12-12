@@ -4,6 +4,7 @@ name: "snd_soc_dai_set_channel_map"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_dai_set_channel_map/"
+description: "snd_soc_dai_set_channel_map - configure DAI audio channel map"
 ---
 
 snd_soc_dai_set_channel_map - configure DAI audio channel map
@@ -15,7 +16,7 @@ snd_soc_dai_set_channel_map - configure DAI audio channel map
 <h2>Arguments</h2>
 
 <i>dai</i>
-<dl><dd></dd><dd>DAI</dd></dl>
+<dl><dd>DAI</dd></dl>
  
 
  <i>tx_num</i>

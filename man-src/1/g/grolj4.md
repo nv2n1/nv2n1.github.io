@@ -10,7 +10,7 @@ description: "grolj4 – groff driver for HP LaserJet 4 family"
 
 <p> grolj4 &#8211; groff driver for HP LaserJet 4 family </p>
 <h2>SYNOPSIS</h2>
-<p> [ <code>-l</code> ] [ <code>-c </code><i>num-copies</i> ] [<code>-d</code> [<i>n</i>]] [ <code>-F </code><i>font-directory</i> ] [ <code>-p </code><i>paper-size</i> ] [ <code>-w </code><i>line-width</i> ] [<i>file</i> &#8230;] <code>&#8211;help</code> <code>-v</code> <code>&#8211;version</code></p>
+<p> [ <code>-l</code> ] [ <code>-c </code><i>num-copies</i> ] [<code>-d</code> [<i>n</i>]] [ <code>-F </code><i>font-directory</i> ] [ <code>-p </code><i>paper-size</i> ] [ <code>-w </code><i>line-width</i> ] [<i>file</i> &#8230;] <code>--help</code> <code>-v</code> <code>--version</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>grolj4</code> is a driver for <code>groff</code> that produces output in PCL5 format suitable for an HP LaserJet 4 printer. </p>
 <p> There is an additional drawing command available:</p>
@@ -29,7 +29,7 @@ description: "grolj4 – groff driver for HP LaserJet 4 family"
 <dt><code>-p</code><i> paper-size</i></dt>
 <dd> Set the paper size to <i>paper-size</i>, which must be one of letter, legal, executive, a4, com10, monarch, c5, b5, dl.</dd>
 <dt><code>-v</code></dt>
-<dd> <code>&#8211;version</code> Print the version number.</dd>
+<dd> <code>--version</code> Print the version number.</dd>
 <dt><code>-w</code><i> line-width</i></dt>
 <dd> Set the default line thickness to <i>line-width</i> thousandths of an em. If this option isn&#8217;t specified, the line thickness defaults to 0.04~em.</dd>
 <dt><code>-F</code><i> font-directory</i></dt>

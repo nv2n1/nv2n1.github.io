@@ -267,12 +267,9 @@ Xman xman       <i>(This widget is never used)</i>
 <h2>FILES</h2>
 <dl>
 <dt><i>&lt;manpath directory&gt;</i>/man&lt;<i>character</i>&gt;</dt>
-<dd>
-</dd><dt><i>&lt;manpath directory&gt;</i>/cat&lt;<i>character</i>&gt;</dt>
-<dd>
-</dd><dt><i>&lt;manpath directory&gt;</i>/mandesc</dt>
-<dd>
-</dd><dt>/etc/X11/app-defaults/Xman</dt>
+<dt><i>&lt;manpath directory&gt;</i>/cat&lt;<i>character</i>&gt;</dt>
+<dt><i>&lt;manpath directory&gt;</i>/mandesc</dt>
+<dt>/etc/X11/app-defaults/Xman</dt>
 <dd> specifies required resources.</dd>
 <dt>/tmp</dt>
 <dd> <i>Xman</i> creates temporary files in /tmp for all unformatted man pages and all apropos searches.</dd></dl>

@@ -47,18 +47,18 @@ int main(void)
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;copysign(1.0,+2.0) = 1<br/>
-&nbsp;<wbr>&nbsp;copysign(1.0,-2.0) = -1<br/>
-&nbsp;<wbr>&nbsp;copysign(inf,-2.0) = -inf<br/>
-&nbsp;<wbr>&nbsp;copysign(NaN,-2.0) = -nan</p>
+<p>&nbsp;&nbsp;copysign(1.0,+2.0) = 1<br/>
+&nbsp;&nbsp;copysign(1.0,-2.0) = -1<br/>
+&nbsp;&nbsp;copysign(inf,-2.0) = -inf<br/>
+&nbsp;&nbsp;copysign(NaN,-2.0) = -nan</p>
 <h2>See also</h2>
 <p>abs(float)<br/>
 fabs<br/>
 fabsf<br/>
 fabsl absolute value of a floating point value (|x|)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 signbit checks if the given number is negative<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i> </p>

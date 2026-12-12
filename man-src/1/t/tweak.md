@@ -72,8 +72,7 @@ D0 8E 04 08 34 00 00 00 &amp; nbsp;<br/>
 <dt><code>-o</code> <i>offset</i></dt>
 <dd> If this option is specified, <code>tweak</code> will ensure that the given file offset occurs at the start of a line. For example, if you loaded a file using the options <code>-w 8 -o 0x13</code>, you might see a display a bit like this:</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 00000000 &amp; nbsp;
 &amp;nbsp;
@@ -172,7 +171,7 @@ F.......0000000B &amp; nbsp;
 <p> Most of the directives in <code>.tweakrc</code> are of the form `<code>bind command-name key</code>&#8216;. For example, `<code>bind exit ^X^C</code>&#8216;. Additionally, there are two other directives, <code>width</code> and <code>offset</code>, which give the default display parameters if no <code>-w</code> and <code>-o</code> options are specified. </p>
 <p> The easiest way to learn about the <code>.tweakrc</code> file is to begin by having <code>tweak</code> output its internal default one: </p>
 <pre>
-tweak -D&nbsp;<wbr>&gt;&nbsp;<wbr>$HOME/.tweakrc
+tweak -D&nbsp;&gt;&nbsp;$HOME/.tweakrc
 </pre>
 <p> Then you can read the default file, learn the <code>tweak</code> internal command names, and edit the file to do what you want.</p>
 <h2>BUGS</h2>

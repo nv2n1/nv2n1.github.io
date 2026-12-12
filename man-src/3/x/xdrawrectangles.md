@@ -25,12 +25,10 @@ description: "XDrawRectangle, XDrawRectangles, XRectangle – draw rectangles an
 <dt><i>rectangles</i></dt>
 <dd>Specifies an array of rectangles.</dd>
 <dt><i>width</i></dt>
-<dd>
-</dd><dt><i>height</i></dt>
+<dt><i>height</i></dt>
 <dd>Specify the width and height, which specify the dimensions of the rectangle.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the x and y coordinates, which specify the upper-left corner of the rectangle.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XDrawRectangle</code> and <code>XDrawRectangles</code> functions draw the outlines of the specified rectangle or rectangles as if a five-point <code>PolyLine</code> protocol request were specified for each rectangle:</p>
@@ -42,8 +40,8 @@ description: "XDrawRectangle, XDrawRectangles, XRectangle – draw rectangles an
 <h2>Structures</h2>
 <p>The <code>XRectangle</code> structure contains: </p>
 <p> typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;short x, y;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned short width, height; } XRectangle; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;short x, y;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;unsigned short width, height; } XRectangle; </p>
 <p> All x and y members are signed integers. The width and height members are 16-bit unsigned integers. You should be careful not to generate coordinates and sizes out of the 16-bit ranges, because the protocol only has 16-bit fields for these values.</p>
 <h2>Diagnostics</h2>
 <dl COMPACT>

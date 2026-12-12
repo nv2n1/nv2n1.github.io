@@ -16,39 +16,39 @@ description: "bmc-config – configure BMC values"
 <h2>General Options</h2>
 <p>The following options are general options for configuring IPMI communication and executing general tool commands.</p>
 <dl>
-<dt><code>-D</code> <i>IPMIDRIVER</i>, <code>&#8211;driver-type</code>=<i>IPMIDRIVER</i></dt>
+<dt><code>-D</code> <i>IPMIDRIVER</i>, <code>--driver-type</code>=<i>IPMIDRIVER</i></dt>
 <dd>Specify the driver type to use instead of doing an auto selection. The currently available outofband drivers are LAN and LAN_2_0, which perform IPMI 1.5 and IPMI 2.0 respectively. The currently available inband drivers are KCS, SSIF, OPENIPMI, and SUNBMC.</dd>
-<dt><code>&#8211;disable-auto-probe</code></dt>
+<dt><code>--disable-auto-probe</code></dt>
 <dd>Do not probe in-band IPMI devices for default settings.</dd>
-<dt><code>&#8211;driver-address</code>=<i>DRIVER-ADDRESS</i></dt>
+<dt><code>--driver-address</code>=<i>DRIVER-ADDRESS</i></dt>
 <dd>Specify the in-band driver address to be used instead of the probed value. <i>DRIVER-ADDRESS</i> should be prefixed with &quot;0x&quot; for a hex value and &#8216;0&#8217; for an octal value.</dd>
-<dt><code>&#8211;driver-device</code>=<i>DEVICE</i></dt>
+<dt><code>--driver-device</code>=<i>DEVICE</i></dt>
 <dd>Specify the in-band driver device path to be used instead of the probed path.</dd>
-<dt><code>&#8211;register-spacing</code>=<i>REGISTER-SPACING</i></dt>
+<dt><code>--register-spacing</code>=<i>REGISTER-SPACING</i></dt>
 <dd>Specify the in-band driver register spacing instead of the probed value. Argument is in bytes (i.e. 32bit register spacing = 4)</dd>
-<dt><code>&#8211;target-channel-number</code>=<i>CHANNEL-NUMBERFR</dt>
+<dt><code>--target-channel-number</code>=<i>CHANNEL-NUMBERFR</dt>
 <dd>Specify the in-band driver target channel number to send IPMI requests to.</dd>
-<dt></i><code>&#8211;target-slave-address</code>=<i>SLAVE-ADDRESSFR</dt>
+<dt></i><code>--target-slave-address</code>=<i>SLAVE-ADDRESSFR</dt>
 <dd>Specify the in-band driver target slave number to send IPMI requests to.</dd>
-<dt></i><code>-h</code> <i>IPMIHOST1,IPMIHOST2,&#8230;</i>, <code>&#8211;hostname</code>=<i>IPMIHOST1[:PORT],IPMIHOST2[:PORT],&#8230;</i></dt>
+<dt></i><code>-h</code> <i>IPMIHOST1,IPMIHOST2,&#8230;</i>, <code>--hostname</code>=<i>IPMIHOST1[:PORT],IPMIHOST2[:PORT],&#8230;</i></dt>
 <dd>Specify the remote host(s) to communicate with. Multiple hostnames may be separated by comma or may be specified in a range format; see HOSTRANGED SUPPORT below. An optional port can be specified with each host, which may be useful in port forwarding or similar situations.</dd>
-<dt><code>-u</code> <i>USERNAME</i>, <code>&#8211;username</code>=<i>USERNAME</i></dt>
+<dt><code>-u</code> <i>USERNAME</i>, <code>--username</code>=<i>USERNAME</i></dt>
 <dd>Specify the username to use when authenticating with the remote host. If not specified, a null (i.e. anonymous) username is assumed. The user must have atleast ADMIN privileges in order for this tool to operate fully.</dd>
-<dt><code>-p</code> <i>PASSWORD</i>, <code>&#8211;password</code>=<i>PASSWORD</i></dt>
+<dt><code>-p</code> <i>PASSWORD</i>, <code>--password</code>=<i>PASSWORD</i></dt>
 <dd>Specify the password to use when authenticationg with the remote host. If not specified, a null password is assumed. Maximum password length is 16 for IPMI 1.5 and 20 for IPMI 2.0.</dd>
-<dt><code>-P</code>, <code>&#8211;password-prompt</code></dt>
+<dt><code>-P</code>, <code>--password-prompt</code></dt>
 <dd>Prompt for password to avoid possibility of listing it in process lists.</dd>
-<dt><code>-k</code> <i>K_G</i>, <code>&#8211;k-g</code>=<i>K_G</i></dt>
+<dt><code>-k</code> <i>K_G</i>, <code>--k-g</code>=<i>K_G</i></dt>
 <dd>Specify the K_g BMC key to use when authenticating with the remote host for IPMI 2.0. If not specified, a null key is assumed. To input the key in hexadecimal form, prefix the string with &#8216;0x&#8217;. E.g., the key &#8216;abc&#8217; can be entered with the either the string &#8216;abc&#8217; or the string &#8216;0x616263&#8217;</dd>
-<dt><code>-K</code>, <code>&#8211;k-g-prompt</code></dt>
+<dt><code>-K</code>, <code>--k-g-prompt</code></dt>
 <dd>Prompt for k-g to avoid possibility of listing it in process lists.</dd>
-<dt><code>&#8211;session-timeout</code>=<i>MILLISECONDS</i></dt>
+<dt><code>--session-timeout</code>=<i>MILLISECONDS</i></dt>
 <dd>Specify the session timeout in milliseconds. Defaults to 20000 milliseconds (20 seconds) if not specified.</dd>
-<dt><code>&#8211;retransmission-timeout</code>=<i>MILLISECONDS</i></dt>
+<dt><code>--retransmission-timeout</code>=<i>MILLISECONDS</i></dt>
 <dd>Specify the packet retransmission timeout in milliseconds. Defaults to 1000 milliseconds (1 second) if not specified. The retransmission timeout cannot be larger than the session timeout.</dd>
-<dt><code>-a</code> <i>AUTHENTICATION-TYPE</i>, <code>&#8211;authentication-type</code>=<i>AUTHENTICATION-TYPE</i></dt>
+<dt><code>-a</code> <i>AUTHENTICATION-TYPE</i>, <code>--authentication-type</code>=<i>AUTHENTICATION-TYPE</i></dt>
 <dd>Specify the IPMI 1.5 authentication type to use. The currently available authentication types are NONE, STRAIGHT_PASSWORD_KEY, MD2, and MD5. Defaults to MD5 if not specified.</dd>
-<dt><code>-I</code> <i>CIPHER-SUITE-ID</i>, <code>&#8211;cipher-suite-id</code>=<i>CIPHER-SUITE-ID</i></dt>
+<dt><code>-I</code> <i>CIPHER-SUITE-ID</i>, <code>--cipher-suite-id</code>=<i>CIPHER-SUITE-ID</i></dt>
 <dd>Specify the IPMI 2.0 cipher suite ID to use. The Cipher Suite ID identifies a set of authentication, integrity, and confidentiality algorithms to use for IPMI 2.0 communication. The authentication algorithm identifies the algorithm to use for session setup, the integrity algorithm identifies the algorithm to use for session packet signatures, and the confidentiality algorithm identifies the algorithm to use for payload encryption. Defaults to cipher suite ID 3 if not specified. The following cipher suite ids are currently supported: </dd>
 <p> 0 &#8211; Authentication Algorithm = None; Integrity Algorithm = None; Confidentiality Algorithm = None </p>
 <p> 1 &#8211; Authentication Algorithm = HMAC-SHA1; Integrity Algorithm = None; Confidentiality Algorithm = None </p>
@@ -62,59 +62,59 @@ description: "bmc-config – configure BMC values"
 <p> 15 &#8211; Authentication Algorithm = HMAC-SHA256; Integrity Algorithm = None; Confidentiality Algorithm = None </p>
 <p> 16 &#8211; Authentication Algorithm = HMAC-SHA256; Integrity Algorithm = HMAC_SHA256_128; Confidentiality Algorithm = None </p>
 <p> 17 &#8211; Authentication Algorithm = HMAC-SHA256; Integrity Algorithm = HMAC_SHA256_128; Confidentiality Algorithm = AES-CBC-128</p>
-<dt><code>-l</code> <i>PRIVILEGE-LEVEL</i>, <code>&#8211;privilege-level</code>=<i>PRIVILEGE-LEVEL</i></dt>
+<dt><code>-l</code> <i>PRIVILEGE-LEVEL</i>, <code>--privilege-level</code>=<i>PRIVILEGE-LEVEL</i></dt>
 <dd>Specify the privilege level to be used. The currently available privilege levels are USER, OPERATOR, and ADMIN. Defaults to ADMIN if not specified.</dd>
-<dt><code>&#8211;config-file</code>=<i>FILE</i></dt>
+<dt><code>--config-file</code>=<i>FILE</i></dt>
 <dd>Specify an alternate configuration file.</dd>
-<dt><code>-W</code> <i>WORKAROUNDS</i>, <code>&#8211;workaround-flags</code>=<i>WORKAROUNDS</i></dt>
+<dt><code>-W</code> <i>WORKAROUNDS</i>, <code>--workaround-flags</code>=<i>WORKAROUNDS</i></dt>
 <dd>Specify workarounds to vendor compliance issues. Multiple workarounds can be specified separated by commas. A special command line flag of &quot;none&quot;, will indicate no workarounds (may be useful for overriding configured defaults). See WORKAROUNDS below for a list of available workarounds.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd>Turn on debugging.</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd>Output a help list and exit.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd>Output a usage message and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Output the program version and exit.</dd></dl>
 <h2>Config Options</h2>
 <p>The following options are used to read, write, and find differences in configuration values.</p>
 <dl>
-<dt><code>-o</code>, <code>&#8211;checkout</code></dt>
+<dt><code>-o</code>, <code>--checkout</code></dt>
 <dd>Fetch configuration information.</dd>
-<dt><code>-c</code>, <code>&#8211;commit</code></dt>
+<dt><code>-c</code>, <code>--commit</code></dt>
 <dd>Update configuration information from a config file or key pairs.</dd>
-<dt><code>-d</code>, <code>&#8211;diff</code></dt>
+<dt><code>-d</code>, <code>--diff</code></dt>
 <dd>Show differences between stored information and a config file or key pairs.</dd>
-<dt><code>-n</code> <i>FILENAME</i>, <code>&#8211;filename</code>=<i>FILENAME</i></dt>
-<dd>Specify a config file for checkout/commit/diff. If specified with checkout, cannot use with multiple hosts or with <code>&#8211;always-prefix</code>.</dd>
-<dt><code>-e</code> <i>&quot;KEY=VALUE&quot;</i>, <code>&#8211;key-pair</code>=<i>&quot;KEY=VALUE&quot;</i></dt>
-<dd>Specify KEY=VALUE pairs for checkout/commit/diff. Specify KEY by SectionName:FieldName. This option can be used multiple times. On commit, any KEY=VALUE pairs will overwrite any pairs specified in a file with <code>&#8211;filename</code>.</dd>
-<dt><code>-S</code> <i>SECTION</i>, <code>&#8211;section</code>=<i>SECTION</i></dt>
+<dt><code>-n</code> <i>FILENAME</i>, <code>--filename</code>=<i>FILENAME</i></dt>
+<dd>Specify a config file for checkout/commit/diff. If specified with checkout, cannot use with multiple hosts or with <code>--always-prefix</code>.</dd>
+<dt><code>-e</code> <i>&quot;KEY=VALUE&quot;</i>, <code>--key-pair</code>=<i>&quot;KEY=VALUE&quot;</i></dt>
+<dd>Specify KEY=VALUE pairs for checkout/commit/diff. Specify KEY by SectionName:FieldName. This option can be used multiple times. On commit, any KEY=VALUE pairs will overwrite any pairs specified in a file with <code>--filename</code>.</dd>
+<dt><code>-S</code> <i>SECTION</i>, <code>--section</code>=<i>SECTION</i></dt>
 <dd>Specify a SECTION for checkout. This option can be used multiple times.</dd>
-<dt><code>-L</code>, <code>&#8211;listsections</code></dt>
+<dt><code>-L</code>, <code>--listsections</code></dt>
 <dd>List available sections for checkout. Some sections in the list may not be checked out by default and may require verbosity to be increased.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Output verbose information. When used with &#8211;checkout, additional uncommon sections and/or fields will be shown. In <code>bmc-config,</code> this includes checking out Serial Configuration parameters, Vlan parameters, IPv4 Header parameters, RMCP port, and sections for each channel on a system, if multiple channels exist.</dd>
 <dt><code>-vv</code></dt>
 <dd>Output very verbose information. Output additional detailed information about what fields can and cannot be checked out, and sometimes the reason why. Sometimes output fields that are identified as unsupported on the motherboard.</dd>
-<dt><code>&#8211;lan-channel-number</code>=<i>NUMBER</i></dt>
+<dt><code>--lan-channel-number</code>=<i>NUMBER</i></dt>
 <dd>Use an specific channel number for LAN configuration. Particularly useful if motherboard contains multiple LAN channels and a user wishes to use a specific one.</dd>
-<dt><code>&#8211;serial-channel-number</code>=<i>NUMBER</i></dt>
+<dt><code>--serial-channel-number</code>=<i>NUMBER</i></dt>
 <dd>Use an specific channel number for serial configuration. Particularly useful if motherboard contains multiple serial channels and a user wishes to use a specific one.</dd>
-<dt><code>&#8211;sol-channel-number</code>=<i>NUMBER</i></dt>
+<dt><code>--sol-channel-number</code>=<i>NUMBER</i></dt>
 <dd>Use an specific channel number for SOL configuration. Particularly useful if motherboard contains multiple SOL channels and a user wishes to use a specific one.</dd></dl>
 <h2>Hostranged Options</h2>
 <p>The following options manipulate hostranged output. See HOSTRANGED SUPPORT below for additional information on hostranges.</p>
 <dl>
-<dt><code>-B</code>, <code>&#8211;buffer-output</code></dt>
+<dt><code>-B</code>, <code>--buffer-output</code></dt>
 <dd>Buffer hostranged output. For each node, buffer standard output until the node has completed its IPMI operation. When specifying this option, data may appear to output slower to the user since the the entire IPMI operation must complete before any data can be output. See HOSTRANGED SUPPORT below for additional information.</dd>
-<dt><code>-C</code>, <code>&#8211;consolidate-output</code></dt>
+<dt><code>-C</code>, <code>--consolidate-output</code></dt>
 <dd>Consolidate hostranged output. The complete standard output from every node specified will be consolidated so that nodes with identical output are not output twice. A header will list those nodes with the consolidated output. When this option is specified, no output can be seen until the IPMI operations to all nodes has completed. If the user breaks out of the program early, all currently consolidated output will be dumped. See HOSTRANGED SUPPORT below for additional information.</dd>
-<dt><code>-F</code> <i>NUM</i>, <code>&#8211;fanout</code>=<i>NUM</i></dt>
+<dt><code>-F</code> <i>NUM</i>, <code>--fanout</code>=<i>NUM</i></dt>
 <dd>Specify multiple host fanout. A &quot;sliding window&quot; (or fanout) algorithm is used for parallel IPMI communication so that slower nodes or timed out nodes will not impede parallel communication. The maximum number of threads available at the same time is limited by the fanout. The default is 64.</dd>
-<dt><code>-E</code>, <code>&#8211;eliminate</code></dt>
+<dt><code>-E</code>, <code>--eliminate</code></dt>
 <dd>Eliminate hosts determined as undetected by <code>ipmidetect.</code> This attempts to remove the common issue of hostranged execution timing out due to several nodes being removed from service in a large cluster. The <code>ipmidetectd</code> daemon must be running on the node executing the command.</dd>
-<dt><code>&#8211;always-prefix</code></dt>
+<dt><code>--always-prefix</code></dt>
 <dd>Always prefix output, even if only one host is specified or communicating in-band. This option is primarily useful for scripting purposes. Option will be ignored if specified with the <code>-C</code> option.</dd></dl>
 <h2>General Use</h2>
 <p>Most users of will want to: </p>
@@ -124,7 +124,7 @@ description: "bmc-config – configure BMC values"
 <p> Although not typically necessarily, some motherboards do not store configuration values in non-volatile memory. Therefore, after system reboots, some configuration values may have changed. The user may wish to run configuration tools on each boot to ensure configuration values remain. </p>
 <p> Comments throughout the checked out file will give instructions on how to configure the fields. The <code><a href="/docs/linux/man/5-bmc-config-conf/">bmc-config.conf</a>(5)</code> manpage also provides additional information on the meaning of different fields. </p>
 <p> For users with large clusters or sets of nodes, you may wish to use the same configuration file for all nodes. The one problem with this is that the IP address and MAC address will be different on each node in your cluster and thus can&#8217;t be configured through the same config file. The IP address and MAC address in your config file may be overwritten on the command line using &#8211;key-pair option. The following example could be used in a script to configure each node in a cluster with the same BMC config file. The script only needs to determine the correct IP address and MAC address to use. </p>
-<p> <code># bmc-config &#8211;commit -k Lan_Conf:Ip_Address=$MY_IP -k Lan_Conf:Mac_Address=$MY_MAC -n my_bmc.conf</code></p>
+<p> <code># bmc-config --commit -k Lan_Conf:Ip_Address=$MY_IP -k Lan_Conf:Mac_Address=$MY_MAC -n my_bmc.conf</code></p>
 <h2>Bmc-Config Special Case Configuration Information</h2>
 <p>The <code>UserN:Password</code> fields (where N is a number) cannot be checked out on some systems, therefore the checked out value will always be blank. </p>
 <p> The <code>UserN:Enable_User</code> field (where N is a number) cannot be checked out on older IPMI systems, therefore the checked out value will sometime be blank. </p>
@@ -188,12 +188,12 @@ description: "bmc-config – configure BMC values"
 <p> <i>sun20</i> &#8211; This workaround flag will work work around several Sun IPMI 2.0 authentication issues. The issues covered include invalid lengthed hash keys, improperly hashed keys, and invalid cipher suite records. Those hitting this issue may see &quot;password invalid&quot; or &quot;bmc error&quot; errors. Issue observed on Sun Fire 4100/4200/4500 with ILOM. This workaround automatically includes the &quot;opensesspriv&quot; workaround. </p>
 <p> <i>opensesspriv</i> &#8211; This workaround flag will slightly alter FreeIPMI&#8217;s IPMI 2.0 connection protocol to workaround an invalid hashing algorithm used by the remote system. The privilege level sent during the Open Session stage of an IPMI 2.0 connection is used for hashing keys instead of the privilege level sent during the RAKP1 connection stage. Those hitting this issue may see &quot;password invalid&quot;, &quot;k_g invalid&quot;, or &quot;bad rmcpplus status code&quot; errors. Issue observed on Sun Fire 4100/4200/4500 with ILOM, Inventec 5441/Dell Xanadu II, Supermicro X8DTH, Supermicro X8DTG, Intel S5500WBV/Penguin Relion 700, Intel S2600JF/Appro 512X, and Quanta QSSC-S4R/Appro GB812X-CN. This workaround is automatically triggered with the &quot;sun20&quot; workaround. </p>
 <p> <i>integritycheckvalue</i> &#8211; This workaround flag will work around an invalid integrity check value during an IPMI 2.0 session establishment when using Cipher Suite ID 0. The integrity check value should be 0 length, however the remote motherboard responds with a non-empty field. Those hitting this issue may see &quot;k_g invalid&quot; errors. Issue observed on Supermicro X8DTG, Supermicro X8DTU, and Intel S5500WBV/Penguin Relion 700, and Intel S2600JF/Appro 512X. </p>
-<p> No IPMI 1.5 Support &#8211; Some motherboards that support IPMI 2.0 have been found to not support IPMI 1.5. Those hitting this issue may see &quot;ipmi 2.0 unavailable&quot; or &quot;connection timeout&quot; errors. This issue can be worked around by using IPMI 2.0 instead of IPMI 1.5 by specifying <code>&#8211;driver-type</code>=<i>LAN_2_0</i>. Issue observed on HP Proliant DL 145. </p>
+<p> No IPMI 1.5 Support &#8211; Some motherboards that support IPMI 2.0 have been found to not support IPMI 1.5. Those hitting this issue may see &quot;ipmi 2.0 unavailable&quot; or &quot;connection timeout&quot; errors. This issue can be worked around by using IPMI 2.0 instead of IPMI 1.5 by specifying <code>--driver-type</code>=<i>LAN_2_0</i>. Issue observed on HP Proliant DL 145. </p>
 <p> <i>slowcommit</i> &#8211; This workaround will slow down commits to the BMC by sleeping one second between the commit of sections. It works around motherboards that have BMCs that can be overwhelmed by commits. Those hitting this issue may see commit errors or commits not being written to the BMC. Issue observed on Supermicro H8QME. </p>
 <p> <i>veryslowcommit</i> &#8211; This workaround will slow down commits to the BMC by sleeping one second between the commit of every key. It works around motherboards that have BMCs that can be overwhelmed by commits. Those hitting this issue may see commit errors or commits not being written to the BMC. Issue observed on Quanta S99Q/Dell FS12-TY. </p>
 <p> <i>solchannelassumelanchannel</i> &#8211; This workaround will force <code>bmc-config</code> to assume that the channel used SOL is identical to the channel used for LAN. On some motherboards, the SOL channel is reported incorrectly, leading to incorrect configuration. Most notably, this problem has come up when attempting to configure multiple channels. Issue observed on Intel S5500WBV/Penguin Relion 700.</p>
 <h2>Examples</h2>
-<p><code># bmc-config &#8211;checkout</code> Output all configuration information to the console. <code># bmc-config &#8211;checkout &#8211;filename=bmc-data1.conf</code> Store all configuration information in bmc-data1.conf. <code># bmc-config &#8211;diff &#8211;filename=bmc-data2.conf</code> Show all difference between the current configuration and the bmc-data2.conf file. <code># bmc-config &#8211;diff &#8211;key-pair=lan_conf_misc:gratuitous_arp_interval=8</code> Show difference with the current configuration and the &#8216;lan_conf_misc:gratuitous_arp_interval&#8217; of value &#8216;8&#8217;. <code># bmc-config &#8211;commit &#8211;filename=bmc-data1.conf</code> Commit all configuration values from the bmc-data1.conf file. <code># bmc-config &#8211;commit &#8211;key-pair=lan_conf_misc:gratuitous_arp_interval=4</code> Commit key &#8216;lan_conf_misc:gratuitous_arp_interval&#8217; of value &#8216;4&#8217;. <code># bmc-config &#8211;commit &#8211;filename=bmc-data-updt.conf &#8211;key-pair=lan_conf_misc:gratuitous_arp_interval=4</code> Commit all configuration values from bmc-data-updt.conf and key &#8216;lan_conf_misc:gratuitous_arp_interval&#8217; of value &#8216;4&#8217;. </p>
+<p><code># bmc-config --checkout</code> Output all configuration information to the console. <code># bmc-config --checkout --filename=bmc-data1.conf</code> Store all configuration information in bmc-data1.conf. <code># bmc-config --diff --filename=bmc-data2.conf</code> Show all difference between the current configuration and the bmc-data2.conf file. <code># bmc-config --diff --key-pair=lan_conf_misc:gratuitous_arp_interval=8</code> Show difference with the current configuration and the &#8216;lan_conf_misc:gratuitous_arp_interval&#8217; of value &#8216;8&#8217;. <code># bmc-config --commit --filename=bmc-data1.conf</code> Commit all configuration values from the bmc-data1.conf file. <code># bmc-config --commit --key-pair=lan_conf_misc:gratuitous_arp_interval=4</code> Commit key &#8216;lan_conf_misc:gratuitous_arp_interval&#8217; of value &#8216;4&#8217;. <code># bmc-config --commit --filename=bmc-data-updt.conf --key-pair=lan_conf_misc:gratuitous_arp_interval=4</code> Commit all configuration values from bmc-data-updt.conf and key &#8216;lan_conf_misc:gratuitous_arp_interval&#8217; of value &#8216;4&#8217;. </p>
 <h2>Diagnostics</h2>
 <p>Upon successful execution, exit status is 0. On non-fatal error, exit status is 1. On fatal error, exit status is 2. </p>
 <p> If multiple hosts are specified for communication, the exit status is 0 if and only if all targets successfully execute. If any non-fatal error occurs, exit status is 1. If any fatal error occurs, exit status is 2.</p>

@@ -4,6 +4,7 @@ name: "stdprev"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdprev/"
+description: "std::prev - std::prev"
 ---
 
 std::prev - std::prev
@@ -42,12 +43,12 @@ However, if BidirIt additionally meets the requirements of LegacyRandomAccessIte
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt;class BidirIt&gt; 
-&nbsp;<wbr>&nbsp;BidirIt prev(BidirIt it, typename std::iterator_traits&lt;BidirIt&gt;::difference_type n = 1) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::advance(it, -n); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return it; 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt;class BidirIt&gt; 
+&nbsp;&nbsp;BidirIt prev(BidirIt it, typename std::iterator_traits&lt;BidirIt&gt;::difference_type n = 1) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::advance(it, -n); 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return it; 
+&nbsp;&nbsp;}
 
 <h2>Notes</h2>
 
@@ -69,12 +70,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;1
+&nbsp;&nbsp;1
 
 <h2>See also</h2>
 
 next increment an iterator 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;advances an iterator by given distance 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;advances an iterator by given distance 
 advance <i>(function template)</i> 

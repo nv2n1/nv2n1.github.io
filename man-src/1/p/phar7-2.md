@@ -193,8 +193,7 @@ description: "phar, phar.phar – PHAR (PHP archive) command line tool"
 <h2>Hash</h2>
 <p>Algorithms:</p>
 <dl COMPACT>
-<dd>
-</dd><dd><code>md5</code> MD5</dd>
+<dd><code>md5</code> MD5</dd>
 <dd><code>sha1</code> SHA1</dd>
 <dd><code>sha256</code> SHA256</dd>
 <dd><code>sha512</code> SHA512</dd>

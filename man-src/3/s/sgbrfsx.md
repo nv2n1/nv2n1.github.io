@@ -5,6 +5,7 @@ name: "sgbrfsx"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sgbrfsx/"
+description: "sgbrfsx(3) Linux manual page"
 ---
 
 sgbrfsx.f - 
@@ -36,8 +37,7 @@ sgbrfsx.f -
 
  <b>Purpose: </b>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <pre><code>
     SGBRFSX improves the computed solution to a system of linear
     equations and provides error bounds and backward error estimates
@@ -50,7 +50,7 @@ sgbrfsx.f -
     and C below. In this case, the solution and error bounds returned
     are for the original unequilibrated system.
 </code></pre> 
-&nbsp;<wbr> 
+&nbsp; 
  <pre>
      Some optional parameters are bundled in the PARAMS array.  These
      settings determine how refinement is performed, but often the
@@ -63,8 +63,7 @@ sgbrfsx.f -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>TRANS</i> 
+<dd> <i>TRANS</i> 
  <pre>
           TRANS is CHARACTER*1
      Specifies the form of the system of equations:
@@ -343,13 +342,12 @@ ERR_BNDS_NORM is REAL array, dimension(NRHS, N_ERR_BNDS) For each right - hand s
          about all of the right-hand sides check ERR_BNDS_NORM or
          ERR_BNDS_COMP.
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Author:</b>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee 
+<dd> Univ. of Tennessee 
  Univ. of California Berkeley 
  Univ. of Colorado Denver 
  NAG Ltd.</dd></dl>
@@ -357,8 +355,7 @@ ERR_BNDS_NORM is REAL array, dimension(NRHS, N_ERR_BNDS) For each right - hand s
 
  <b>Date:</b>
 <dl>
-<dt>
-</dt><dd> April 2012</dd></dl>
+<dd> April 2012</dd></dl>
  
 
  

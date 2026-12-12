@@ -12,7 +12,7 @@ description: "apt-cache – query the APT cache"
 <pre><code>apt-cache [-agipns] [-o=config_string] [-c=config_file] {gencaches | showpkg pkg...  | showsrc pkg...  | stats | dump | dumpavail | unmet | search regex...  | show pkg [{=pkg_version_number | /target_release}]...  | depends pkg [{=pkg_version_number | /target_release}]...  | rdepends pkg [{=pkg_version_number | /target_release}]...  | pkgnames [prefix]  | dotty pkg [{=pkg_version_number | /target_release}]...  | xvcg pkg [{=pkg_version_number | /target_release}]...  | policy [pkg...]  | madison pkg...  | {-v | --version} | {-h | --help}}</code></pre>
 <h2>Description</h2>
 <p><code>apt-cache</code></p>
-<dd>performs a variety of operations on APT&#8217;s package cache. <code>apt-cache</code> does not manipulate the state of the system but does provide operations to search and generate interesting output from the package metadata. The metadata is acquired and updated via the &#8216;update&#8217; command of e.g. <code>apt-get</code>, so that it can be outdated if the last update is too long ago, but in exchange <code>apt-cache</code> works independently of the availability of the configured sources (e.g. offline). Unless the <code>-h</code>, or <code>&#8211;help</code> option is given, one of the commands below must be present. <code>gencaches</code></dd>
+<dd>performs a variety of operations on APT&#8217;s package cache. <code>apt-cache</code> does not manipulate the state of the system but does provide operations to search and generate interesting output from the package metadata. The metadata is acquired and updated via the &#8216;update&#8217; command of e.g. <code>apt-get</code>, so that it can be outdated if the last update is too long ago, but in exchange <code>apt-cache</code> works independently of the availability of the configured sources (e.g. offline). Unless the <code>-h</code>, or <code>--help</code> option is given, one of the commands below must be present. <code>gencaches</code></dd>
 <dl>
 <dd>gencaches creates APT&#8217;s package cache. This is done implicitly by all commands needing this cache if it is missing or outdated.</dd></dl>
 <p> <code>showpkg</code> <i>pkg</i><code>&#8230;</code></p>
@@ -53,7 +53,7 @@ Reverse Provides: </pre>
 <dd>&bull; Total dependencies is the number of dependency relationships claimed by all of the packages in the cache.</dd></dl>
 <p>  <code>showsrc</code> <i>pkg</i><code>&#8230;</code></p>
 <dl>
-<dd>showsrc displays all the source package records that match the given package names. All versions are shown, as well as all records that declare the name to be a binary package. Use <code>&#8211;only-source</code> to display only source package names.</dd></dl>
+<dd>showsrc displays all the source package records that match the given package names. All versions are shown, as well as all records that declare the name to be a binary package. Use <code>--only-source</code> to display only source package names.</dd></dl>
 <p> <code>dump</code></p>
 <dl>
 <dd>dump shows a short listing of every package in the cache. It is primarily for debugging.</dd></dl>
@@ -65,10 +65,10 @@ Reverse Provides: </pre>
 <dd>unmet displays a summary of all unmet dependencies in the package cache.</dd></dl>
 <p> <code>show</code> <i>pkg</i><code>&#8230;</code></p>
 <dl>
-<dd>show performs a function similar to <code>dpkg &#8211;print-avail</code>; it displays the package records for the named packages.</dd></dl>
+<dd>show performs a function similar to <code>dpkg --print-avail</code>; it displays the package records for the named packages.</dd></dl>
 <p> <code>search</code> <i>regex</i><code>&#8230;</code></p>
 <dl>
-<dd>search performs a full text search on all available package lists for the POSIX regex pattern given, see <code><a href="/docs/linux/man/7-regex/">regex</a></code>(7). It searches the package names and the descriptions for an occurrence of the regular expression and prints out the package name and the short description, including virtual package names. If <code>&#8211;full</code> is given then output identical to show is produced for each matched package, and if <code>&#8211;names-only</code> is given then the long description is not searched, only the package name and provided packages are. Separate arguments can be used to specify multiple search patterns that are and&#8217;ed together.</dd></dl>
+<dd>search performs a full text search on all available package lists for the POSIX regex pattern given, see <code><a href="/docs/linux/man/7-regex/">regex</a></code>(7). It searches the package names and the descriptions for an occurrence of the regular expression and prints out the package name and the short description, including virtual package names. If <code>--full</code> is given then output identical to show is produced for each matched package, and if <code>--names-only</code> is given then the long description is not searched, only the package name and provided packages are. Separate arguments can be used to specify multiple search patterns that are and&#8217;ed together.</dd></dl>
 <p> <code>depends</code> <i>pkg</i><code>&#8230;</code></p>
 <dl>
 <dd>depends shows a listing of each dependency a package has and all the possible other packages that can fulfill that dependency.</dd></dl>
@@ -77,7 +77,7 @@ Reverse Provides: </pre>
 <dd>rdepends shows a listing of each reverse dependency a package has.</dd></dl>
 <p> <code>pkgnames</code> [<i>prefix</i>]</p>
 <dl>
-<dd>This command prints the name of each package APT knows. The optional argument is a prefix match to filter the name list. The output is suitable for use in a shell tab complete function and the output is generated extremely quickly. This command is best used with the <code>&#8211;generate</code> option. Note that a package which APT knows of is not necessarily available to download, installable or installed, e.g. virtual packages are also listed in the generated list.</dd></dl>
+<dd>This command prints the name of each package APT knows. The optional argument is a prefix match to filter the name list. The output is suitable for use in a shell tab complete function and the output is generated extremely quickly. This command is best used with the <code>--generate</code> option. Note that a package which APT knows of is not necessarily available to download, installable or installed, e.g. virtual packages are also listed in the generated list.</dd></dl>
 <p> <code>dotty</code> <i>pkg</i><code>&#8230;</code></p>
 <dl>
 <dd>dotty takes a list of packages on the command line and generates output suitable for use by dotty from the m[blue]<code>GraphViz</code>m[][1] package. The result will be a set of nodes and edges representing the relationships between the packages. By default the given packages will trace out all dependent packages; this can produce a very large graph. To limit the output to only the packages listed on the command line, set the APT::Cache::GivenOnly option. The resulting nodes will have several shapes; normal packages are boxes, pure virtual packages are triangles, mixed virtual packages are diamonds, missing packages are hexagons. Orange boxes mean recursion was stopped (leaf packages), blue lines are pre-depends, green lines are conflicts. Caution, dotty cannot graph larger sets of packages.</dd></dl>
@@ -91,63 +91,63 @@ Reverse Provides: </pre>
 <dl>
 <dd>apt-cache&#8217;s madison command attempts to mimic the output format and a subset of the functionality of the Debian archive management tool, madison. It displays available versions of a package in a tabular format. Unlike the original madison, it can only display information for the architecture for which APT has retrieved package lists (APT::Architecture).</dd></dl>
 <h2>Options</h2>
-<p>All command line options may be set using the configuration file, the descriptions indicate the configuration option to set. For boolean options you can override the config file by using something like <code>-f-</code>,<code>&#8211;no-f</code>, <code>-f=no</code> or several other variations. </p>
-<p> <code>-p</code>, <code>&#8211;pkg-cache</code></p>
+<p>All command line options may be set using the configuration file, the descriptions indicate the configuration option to set. For boolean options you can override the config file by using something like <code>-f-</code>,<code>--no-f</code>, <code>-f=no</code> or several other variations. </p>
+<p> <code>-p</code>, <code>--pkg-cache</code></p>
 <dl>
 <dd>Select the file to store the package cache. The package cache is the primary cache used by all operations. Configuration Item: Dir::Cache::pkgcache.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;src-cache</code></p>
+<p> <code>-s</code>, <code>--src-cache</code></p>
 <dl>
 <dd>Select the file to store the source cache. The source is used only by gencaches and it stores a parsed version of the package information from remote sources. When building the package cache the source cache is used to avoid reparsing all of the package files. Configuration Item: Dir::Cache::srcpkgcache.</dd></dl>
-<p> <code>-q</code>, <code>&#8211;quiet</code></p>
+<p> <code>-q</code>, <code>--quiet</code></p>
 <dl>
 <dd>Quiet; produces output suitable for logging, omitting progress indicators. More q&#8217;s will produce more quietness up to a maximum of 2. You can also use <code>-q=#</code> to set the quietness level, overriding the configuration file. Configuration Item: quiet.</dd></dl>
-<p> <code>-i</code>, <code>&#8211;important</code></p>
+<p> <code>-i</code>, <code>--important</code></p>
 <dl>
 <dd>Print only important dependencies; for use with unmet and depends. Causes only Depends and Pre-Depends relations to be printed. Configuration Item: APT::Cache::Important.</dd></dl>
-<p> <code>&#8211;no-pre-depends</code>, <code>&#8211;no-depends</code>, <code>&#8211;no-recommends</code>, <code>&#8211;no-suggests</code>, <code>&#8211;no-conflicts</code>, <code>&#8211;no-breaks</code>, <code>&#8211;no-replaces</code>, <code>&#8211;no-enhances</code></p>
+<p> <code>--no-pre-depends</code>, <code>--no-depends</code>, <code>--no-recommends</code>, <code>--no-suggests</code>, <code>--no-conflicts</code>, <code>--no-breaks</code>, <code>--no-replaces</code>, <code>--no-enhances</code></p>
 <dl>
 <dd>Per default the <code>depends</code> and <code>rdepends</code> print all dependencies. This can be tweaked with these flags which will omit the specified dependency type. Configuration Item: APT::Cache::Show<i>DependencyType</i> e.g. APT::Cache::ShowRecommends.</dd></dl>
-<p> <code>&#8211;implicit</code></p>
+<p> <code>--implicit</code></p>
 <dl>
 <dd>Per default <code>depends</code> and <code>rdepends</code> print only dependencies explicitly expressed in the metadata. With this flag it will also show dependencies implicitly added based on the encountered data. A Conflicts: foo e.g. expresses implicitly that this package also conflicts with the package foo from any other architecture. Configuration Item: APT::Cache::ShowImplicit.</dd></dl>
-<p> <code>-f</code>, <code>&#8211;full</code></p>
+<p> <code>-f</code>, <code>--full</code></p>
 <dl>
 <dd>Print full package records when searching. Configuration Item: APT::Cache::ShowFull.</dd></dl>
-<p> <code>-a</code>, <code>&#8211;all-versions</code></p>
+<p> <code>-a</code>, <code>--all-versions</code></p>
 <dl>
-<dd>Print full records for all available versions. This is the default; to turn it off, use <code>&#8211;no-all-versions</code>. If <code>&#8211;no-all-versions</code> is specified, only the candidate version will be displayed (the one which would be selected for installation). This option is only applicable to the show command. Configuration Item: APT::Cache::AllVersions.</dd></dl>
-<p> <code>-g</code>, <code>&#8211;generate</code></p>
+<dd>Print full records for all available versions. This is the default; to turn it off, use <code>--no-all-versions</code>. If <code>--no-all-versions</code> is specified, only the candidate version will be displayed (the one which would be selected for installation). This option is only applicable to the show command. Configuration Item: APT::Cache::AllVersions.</dd></dl>
+<p> <code>-g</code>, <code>--generate</code></p>
 <dl>
-<dd>Perform automatic package cache regeneration, rather than use the cache as it is. This is the default; to turn it off, use <code>&#8211;no-generate</code>. Configuration Item: APT::Cache::Generate.</dd></dl>
-<p> <code>&#8211;names-only</code>, <code>-n</code></p>
+<dd>Perform automatic package cache regeneration, rather than use the cache as it is. This is the default; to turn it off, use <code>--no-generate</code>. Configuration Item: APT::Cache::Generate.</dd></dl>
+<p> <code>--names-only</code>, <code>-n</code></p>
 <dl>
 <dd>Only search on the package and provided package names, not the long descriptions. Configuration Item: APT::Cache::NamesOnly.</dd></dl>
-<p> <code>&#8211;all-names</code></p>
+<p> <code>--all-names</code></p>
 <dl>
 <dd>Make pkgnames print all names, including virtual packages and missing dependencies. Configuration Item: APT::Cache::AllNames.</dd></dl>
-<p> <code>&#8211;recurse</code></p>
+<p> <code>--recurse</code></p>
 <dl>
 <dd>Make depends and rdepends recursive so that all packages mentioned are printed once. Configuration Item: APT::Cache::RecurseDepends.</dd></dl>
-<p> <code>&#8211;installed</code></p>
+<p> <code>--installed</code></p>
 <dl>
 <dd>Limit the output of depends and rdepends to packages which are currently installed. Configuration Item: APT::Cache::Installed.</dd></dl>
-<p> <code>&#8211;with-source</code> <i>filename</i></p>
+<p> <code>--with-source</code> <i>filename</i></p>
 <dl>
 <dd>Adds the given file as a source for metadata. Can be repeated to add multiple files. Supported are currently *.deb, *.dsc, *.changes, Sources and Packages files as well as source package directories. Files are matched based on their name only, not their content! </dd>
 <p> Sources and Packages can be compressed in any format apt supports as long as they have the correct extension. If you need to store multiple of these files in one directory you can prefix a name of your choice with the last character being an underscore (&quot;_&quot;). Example: my.example_Packages.xz </p>
 <p> Note that these sources are treated as trusted (see <code><a href="/docs/linux/man/8-apt-secure/">apt-secure</a></code>(8)). Configuration Item: APT::Sources::With.</dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Show a short usage summary.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
 <dd>Show the program version.</dd></dl>
-<p> <code>-c</code>, <code>&#8211;config-file</code></p>
+<p> <code>-c</code>, <code>--config-file</code></p>
 <dl>
 <dd>Configuration File; Specify a configuration file to use. The program will read the default configuration file and then this configuration file. If configuration settings need to be set before the default configuration files are parsed specify a file with the <code>APT_CONFIG</code> environment variable. See <code><a href="/docs/linux/man/5-apt-conf/">apt.conf</a></code>(5) for syntax information.</dd></dl>
-<p> <code>-o</code>, <code>&#8211;option</code></p>
+<p> <code>-o</code>, <code>--option</code></p>
 <dl>
-<dd>Set a Configuration Option; This will set an arbitrary configuration option. The syntax is <code>-o Foo::Bar=bar</code>. <code>-o</code> and <code>&#8211;option</code> can be used multiple times to set different options.</dd></dl>
+<dd>Set a Configuration Option; This will set an arbitrary configuration option. The syntax is <code>-o Foo::Bar=bar</code>. <code>-o</code> and <code>--option</code> can be used multiple times to set different options.</dd></dl>
 <h2>Files</h2>
 <p>/etc/apt/sources.list</p>
 <dl>
@@ -170,10 +170,10 @@ Reverse Provides: </pre>
 <h2>Authors</h2>
 <p><code>Jason Gunthorpe</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>APT team</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>Notes</h2>
 <dl>
 <dt> 1.</dt>

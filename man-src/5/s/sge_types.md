@@ -62,7 +62,7 @@ description: "sge_types – xxQS_NAMExx type descriptions"
 <pre><i>userset_name</i> := <i>object_name</i></pre>
 <h3><code>date_time</code></h3>
 <p>A <i>date_time</i> value must conform to [[<i>CC</i>]<i>YY</i>]<i>MMDDhhmm</i>[<code>.</code><i>SS</i>], where: </p>
-<pre><dl><dt></dt><dd><i>CC</i> denotes the century in 2 digits.
+<pre><dl><dd><i>CC</i> denotes the century in 2 digits.
 <i>YY</i> denotes the year in 2 digits.
 <i>MM</i> denotes the month in 2 digits.
 <i>DD</i> denotes the day in 2 digits.
@@ -73,7 +73,7 @@ description: "sge_types – xxQS_NAMExx type descriptions"
  Use of this option may cause unexpected results if the clocks of the hosts in the xxQS_NAMExx pool are out of sync. Also, the proper behavior of this option very much depends on the correct setting of the appropriate timezone, e.g. in the TZ environment variable (see <i><a href="/docs/linux/man/1-date/">date</a></i>(1) for details), when the xxQS_NAMExx daemons and are invoked.</dd></dl>
 <h3><code>time</code></h3>
 <p>A <i>time</i> value must conform to <i>hh</i><code>:</code><i>mm</i><code>:</code><i>ss</i>, or <i>seconds</i> where: </p>
-<pre><dl><dt></dt><dd><i>hh</i> denotes the hour in 2 digits.
+<pre><dl><dd><i>hh</i> denotes the hour in 2 digits.
 <i>mm</i> denotes the minute in 2 digits.
 <i>ss</i> denotes the seconds in 2 digits (default 00).
 <i>seconds</i> is a number of seconds (used for duration values)</pre>
@@ -127,8 +127,8 @@ AND_OR = &quot;&amp;&quot; | &quot;|&quot;</pre>
 <p> A pattern on a shell command line should normally be quoted to avoid it being interpreted by the shell as a file match.</p>
 <h3><code>range</code></h3>
 <p>The task range specifier has the form </p>
-<p> <i>n</i>[<i></i><code>&#8211;</code>m[<i></i><code>:</code>s]][<i></i><code>,</code>n[<i></i><code>&#8211;</code>m[<i></i><code>:</code>s]]<i></i><code>,</code>&#8230;] or <i>n</i>[<i></i><code>&#8211;</code>m[<i></i><code>:</code>s]][&nbsp;<i>n</i>[<i></i><code>&#8211;</code>m[<i></i><code>:</code>s]]<i>&nbsp;</i>&#8230;] </p>
-<p> and thus consists of a comma- or blank-separated list of range specifiers <i>n</i>[<i></i><code>&#8211;</code>m[<i></i><code>:</code>s]]. The ranges are concatenated to the complete task id range. Each range may be a single number, a simple range of the form <i>n</i><code>&#8211;</code><i>m</i>, or a range with a step size.</p>
+<p> <i>n</i>[<i></i><code>--</code>m[<i></i><code>:</code>s]][<i></i><code>,</code>n[<i></i><code>--</code>m[<i></i><code>:</code>s]]<i></i><code>,</code>&#8230;] or <i>n</i>[<i></i><code>--</code>m[<i></i><code>:</code>s]][&nbsp;<i>n</i>[<i></i><code>--</code>m[<i></i><code>:</code>s]]<i>&nbsp;</i>&#8230;] </p>
+<p> and thus consists of a comma- or blank-separated list of range specifiers <i>n</i>[<i></i><code>--</code>m[<i></i><code>:</code>s]]. The ranges are concatenated to the complete task id range. Each range may be a single number, a simple range of the form <i>n</i><code>--</code><i>m</i>, or a range with a step size.</p>
 <h3><code>wc_ar</code></h3>
 <p>The wildcard advance reservation (AR) specification is a placeholder for AR ids and AR names including AR name patterns. An AR id always references one AR, while the name and pattern might reference multiple ARs. </p>
 <p> <i>wc_ar</i> := <i>ar_id</i> | <i>ar_name</i> | <i>pattern</i></p>
@@ -138,14 +138,14 @@ AND_OR = &quot;&amp;&quot; | &quot;|&quot;</pre>
 <h3><code>wc_host</code></h3>
 <p>A wildcard host specification (<i>wc_host</i>) is a wildcard expression which might match one or more hosts used in the cluster. The first character of that string never begins with an at-character (&#8216;@&#8217;), even if the expression begins with a wildcard character. </p>
 <pre>e.g.
-<dl><dt></dt><dd>* all hosts
+<dl><dd>* all hosts
 a* all host beginning with an 'a'</pre>
 </dd></dl>
 <h3><code>wc_hostgroup</code></h3>
 <p>A wildcard hostgroup specification (<i>wc_hostgroup</i>) is a wildcard expression which might match one or more hostgroups. The first character of that string is always an at-character (&#8216;@&#8217;). </p>
 <p> More information concerning hostgroups can be found in </p>
 <pre>e.g.
-<dl><dt></dt><dd>@* all hostgroups in the cluster
+<dl><dd>@* all hostgroups in the cluster
 @solaris the @solaris hostgroup</pre>
 </dd></dl>
 <h3><code>wc_job</code></h3>
@@ -166,7 +166,7 @@ a* all host beginning with an 'a'</pre>
 <p> A wildcard expression queue domain specification (<i>wc_qdomain</i>) starts with a wildcard expression cluster queue name (<i>wc_cqueue</i>) followed by an at-character &#8216;@&#8217; and a wildcard expression hostgroup specification (<i>wc_hostgroup</i>). </p>
 <p> A <i>wc_qdomain</i> is used to address a group of queue instances. All queue instances residing on a host which is part of matching hostgroups will be addressed. Please note, that <i>wc_hostgroup</i> always begins with an at-character. </p>
 <pre>e.g.
-<dl><dt></dt><dd>*@@* all queue instances whose underlying
+<dl><dd>*@@* all queue instances whose underlying
  host is part of at least one hostgroup
 a*@@e* all queue instances beginning with a whose underlying
  host is part of at least one hostgroup beginning with e
@@ -176,7 +176,7 @@ a*@@e* all queue instances beginning with a whose underlying
 <h3><code>wc_cqueue</code></h3>
 <p>A wildcard expression cluster queue specification (<i>wc_cqueue</i>) is a wildcard expression which might match one or more cluster queues used in the cluster. That string never contains an at-character (&#8216;@&#8217;), even if the expression begins with a wildcard character. </p>
 <pre>e.g.
-<dl><dt></dt><dd>* all cluster queues
+<dl><dd>* all cluster queues
 a* all cluster queues beginning with an 'a'
 a*&amp;!adam all cluster queues beginning with an 'a', but not adam</pre>
 </dd></dl>
@@ -185,7 +185,7 @@ a*&amp;!adam all cluster queues beginning with an 'a', but not adam</pre>
 <p> A wildcard expression queue instance specification (<i>wc_qinstance</i>) starts with a wildcard expression cluster queue name (<i>wc_cqueue</i>) followed by an at-character &#8216;@&#8217; and a wildcard expression hostname (<i>wc_host</i>). </p>
 <p> <i>wc_qinstance</i> expressions are used to address a group of queue instances whose underlying hostname matches the given expression. Please note that the first character of <i>wc_host</i> never matches the at-character &#8216;@&#8217;. </p>
 <pre>e.g.
-<dl><dt></dt><dd>*@* all queue instances in the cluster
+<dl><dd>*@* all queue instances in the cluster
 *@b* all queue instances whose 
  hostname begins with a 'b'
 *@b*|c* all queue instances whose 
@@ -195,7 +195,7 @@ a*&amp;!adam all cluster queues beginning with an 'a', but not adam</pre>
 <p><i>wc_queue</i> := <i>wc_cqueue</i> | <i>wc_qdomain</i> | <i>wc_qinstance</i> </p>
 <p> A wildcard queue expression (<i>wc_queue</i>) might either be a wildcard expression, cluster queue specification (<i>wc_cqueue</i>), a wildcard expression queue domain specification (<i>wc_qdomain</i>), or a wildcard expression queue instance specification (<i>wc_qinstance</i>). </p>
 <pre>e.g.
-<dl><dt></dt><dd>big_*1 cluster queues which begin with 
+<dl><dd>big_*1 cluster queues which begin with 
  &quot;big_&quot; and end with &quot;1&quot; 
 big_*&amp;!*1 cluster queues which begin with 
  &quot;big_&quot;, but do not end with &quot;1&quot;
@@ -223,10 +223,10 @@ big_*&amp;!*1 cluster queues which begin with
 <p> <i>wc_pe_name</i> := <i>pe_name</i> | <i>pattern</i></p>
 <h3><code>parallel_env</code></h3>
 <p>The <code>parallel_env</code> specification has the format </p>
-<p> <i>wc_pe_name</i> <i>n</i>[<code>&#8211;</code>[<i>m</i>]]|[<code>&#8211;</code>]<i>m</i>,&#8230; </p>
+<p> <i>wc_pe_name</i> <i>n</i>[<code>--</code>[<i>m</i>]]|[<code>--</code>]<i>m</i>,&#8230; </p>
 <p> specifying a parallel programming environment (PE) to select for a submitted job or an AR. The range descriptor following the wildcard PE name specifies the number of slots to allocate, which is usually equivalent to the total number of parallel processes to be run (for simple distributed memory jobs) or the number of threads (for shared memory or mixed distributed/threaded jobs), as implied by the PE definition. xxQS_NAMExx will allocate the appropriate resources, as available. contains information about the definition of PEs. </p>
 <p> You can specify a PE name which uses wildcards. Thus the request &quot;mpi*&quot; will match any parallel environment with a name starting with the string &quot;mpi&quot;. In the case of multiple parallel environments whose names match a name string, when it is required to select one the one with the most available slots is chosen. </p>
-<p> The range specification is a list of range expressions of the form &quot;<i>n</i><code>&#8211;</code><i>m</i>&quot;, where <i>n</i> and <i>m</i> are positive, non-zero integers. The form &quot;<i>n</i>&quot; is equivalent to &quot;<i>n</i><code>&#8211;</code><i>n</i>&quot;. The form &quot;<code>&#8211;</code><i>m</i>&quot; is equivalent to &quot;<code>1-</code><i>m</i>&quot;. The form &quot;<i>n</i><code>&#8211;</code>&quot; is equivalent to &quot;<i>n</i><code>&#8211;</code>infinity&quot;. The range specification is processed as follows: The largest number of queues requested is checked first. If enough queues meeting the specified attribute list are available, all are reserved. If not, the next smaller number of queues is checked, and so forth.</p>
+<p> The range specification is a list of range expressions of the form &quot;<i>n</i><code>--</code><i>m</i>&quot;, where <i>n</i> and <i>m</i> are positive, non-zero integers. The form &quot;<i>n</i>&quot; is equivalent to &quot;<i>n</i><code>--</code><i>n</i>&quot;. The form &quot;<code>--</code><i>m</i>&quot; is equivalent to &quot;<code>1-</code><i>m</i>&quot;. The form &quot;<i>n</i><code>--</code>&quot; is equivalent to &quot;<i>n</i><code>--</code>infinity&quot;. The range specification is processed as follows: The largest number of queues requested is checked first. If enough queues meeting the specified attribute list are available, all are reserved. If not, the next smaller number of queues is checked, and so forth.</p>
 <h2>See Also</h2>
 <h2>Copyright</h2>
 <p>See for a full statement of rights and permissions.</p>

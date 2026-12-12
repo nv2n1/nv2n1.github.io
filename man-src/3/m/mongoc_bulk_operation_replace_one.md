@@ -32,8 +32,7 @@ mongoc_bulk_operation_replace_one (mongoc_bulk_operation_t *bulk,
 <dd> <code>true</code> if this should be an <code>upsert</code> \&amp;.</dd></dl>
 <p> <code>NOTE</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> <code>document</code> may not contain fields with keys containing <code>.</code> or <code>$</code> \&amp;.</dd></dl>
+<dd> <code>document</code> may not contain fields with keys containing <code>.</code> or <code>$</code> \&amp;.</dd></dl>
 <h2>Errors</h2>
 <p> Errors are propagated via <code><a href="/docs/linux/man/3-mongoc_bulk_operation_execute/">mongoc_bulk_operation_execute</a>(3)</code> \&amp;. </p>
 <h2>Colophon</h2>

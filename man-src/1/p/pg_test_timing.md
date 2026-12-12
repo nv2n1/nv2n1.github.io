@@ -16,24 +16,20 @@ description: "pg_test_timing – measure timing overhead"
 <dd>pg_test_timing is a tool to measure the timing overhead on your system and confirm that the system time never moves backwards. Systems that are slow to collect timing data can give less accurate <code>EXPLAIN ANALYZE</code> results.</dd>
 <h2>OPTIONS</h2>
 <p> pg_test_timing accepts the following command-line options: </p>
-<p> <code>-d </code><i>duration</i>, <code>&#8211;duration=</code><i>duration</i></p>
+<p> <code>-d </code><i>duration</i>, <code>--duration=</code><i>duration</i></p>
 <dl>
-<dt>
-</dt><dd> Specifies the test duration, in seconds. Longer durations give slightly better accuracy, and are more likely to discover problems with the system clock moving backwards. The default test duration is 3 seconds.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<dd> Specifies the test duration, in seconds. Longer durations give slightly better accuracy, and are more likely to discover problems with the system clock moving backwards. The default test duration is 3 seconds.</dd></dl>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print the pg_test_timing version and exit.</dd></dl>
-<p> <code>-?</code>, <code>&#8211;help</code></p>
+<dd> Print the pg_test_timing version and exit.</dd></dl>
+<p> <code>-?</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show help about pg_test_timing command line arguments, and exit.</dd></dl>
+<dd> Show help about pg_test_timing command line arguments, and exit.</dd></dl>
 <h2>USAGE</h2>
 <h3>Interpreting results</h3>
 <p> Good results will show most (&gt;90%) individual timing calls take less than one microsecond. Average per loop overhead will be even lower, below 100 nanoseconds. This example from an Intel i7-860 system using a TSC clock source shows excellent performance: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Testing timing overhead for 3 seconds.
 Per loop time including overhead: 35.96 nsec
@@ -50,8 +46,7 @@ Histogram of timing durations:
 <h3>Measuring executor timing overhead</h3>
 <p> When the query executor is running a statement using <code>EXPLAIN ANALYZE</code>, individual operations are timed as well as showing a summary. The overhead of your system can be checked by counting rows with the psql program: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 CREATE TABLE t AS SELECT *FROM generate_series(1, 100000);
 	iming
@@ -64,8 +59,7 @@ EXPLAIN ANALYZE SELECT COUNT(*) FROM t;
 <h3>Changing time sources</h3>
 <p> On some newer Linux systems, it&#8217;s possible to change the clock source used to collect timing data at any time. A second example shows the slowdown possible from switching to the slower acpi_pm time source, on the same system used for the fast results above: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # cat /sys/devices/system/clocksource/clocksource0/available_clocksource
 tsc hpet acpi_pm
@@ -84,8 +78,7 @@ Histogram of timing durations:
 <p> In this configuration, the sample <code>EXPLAIN ANALYZE</code> above takes 115.9 ms. That&#8217;s 1061 nsec of timing overhead, again a small multiple of what&#8217;s measured directly by this utility. That much timing overhead means the actual query itself is only taking a tiny fraction of the accounted for time, most of it is being consumed in overhead instead. In this configuration, any <code>EXPLAIN ANALYZE</code> totals involving many timed operations would be inflated significantly by timing overhead. </p>
 <p> FreeBSD also allows changing the time source on the fly, and it logs information about the timer selected during boot: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 dmesg | grep &quot;Timecounter&quot;
 sysctl kern.timecounter.hardware=TSC
@@ -93,8 +86,7 @@ sysctl kern.timecounter.hardware=TSC
 </dd></dl>
 <p> Other systems may only allow setting the time source on boot. On older Linux systems the &quot;clock&quot; kernel setting is the only way to make this sort of change. And even on some more recent ones, the only option you&#8217;ll see for a clock source is &quot;jiffies&quot;. Jiffies are the older Linux software clock implementation, which can have good resolution when it&#8217;s backed by fast enough timing hardware, as in this example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ cat /sys/devices/system/clocksource/clocksource0/available_clocksource
 jiffies

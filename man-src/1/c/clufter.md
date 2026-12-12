@@ -52,45 +52,41 @@ description: "clufter – CLUster FilTER"
 <dd> alias for pcs2pcscmd-needle</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt>
-</dt><dd> Standalone global options:</dd>
-<dt>
-</dt><dd> These take precedence over any command.</dd>
-<dt><code>-h</code> [CMD], <code>&#8211;help</code>=<i>[CMD]</i></dt>
+<dd> Standalone global options:</dd>
+<dd> These take precedence over any command.</dd>
+<dt><code>-h</code> [CMD], <code>--help</code>=<i>[CMD]</i></dt>
 <dd> show help message (can be command-specific) and exit</dd>
-<dt><code>-H</code> [CMD], <code>&#8211;help-full</code>=<i>[CMD]</i></dt>
+<dt><code>-H</code> [CMD], <code>--help-full</code>=<i>[CMD]</i></dt>
 <dd> full help message (can be command-specific) and exit</dd>
-<dt><code>-l</code>, <code>&#8211;list</code></dt>
+<dt><code>-l</code>, <code>--list</code></dt>
 <dd> list commands and exit</dd>
-<dt><code>&#8211;list-dists</code>=<i>[VERBOSITY]</i></dt>
-<dd> (Advanced) list explicitly supported <code>&#8211;dist</code> option arguments and exit</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>--list-dists</code>=<i>[VERBOSITY]</i></dt>
+<dd> (Advanced) list explicitly supported <code>--dist</code> option arguments and exit</dd>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> show version details and exit</dd>
-<dt><code>-e</code> EXT_USER, <code>&#8211;ext</code>=<i>EXT_USER</i></dt>
+<dt><code>-e</code> EXT_USER, <code>--ext</code>=<i>EXT_USER</i></dt>
 <dd> (Advanced) specify dir/s (as PATH/multiplied) scanned for plugins</dd>
-<dt><code>-s</code>, <code>&#8211;skip-ext</code></dt>
+<dt><code>-s</code>, <code>--skip-ext</code></dt>
 <dd> do not use standard external plugins</dd>
-<dt><code>&#8211;completion-bash</code></dt>
+<dt><code>--completion-bash</code></dt>
 <dd> generate bash completion and exit</dd>
-<dt>
-</dt><dd> Common options:</dd>
-<dt>
-</dt><dd> Either in global (before &lt;cmd&gt;) or command scope (after &lt;cmd&gt;).</dd>
-<dt><code>&#8211;sys</code>=<i>SYS</i></dt>
+<dd> Common options:</dd>
+<dd> Either in global (before &lt;cmd&gt;) or command scope (after &lt;cmd&gt;).</dd>
+<dt><code>--sys</code>=<i>SYS</i></dt>
 <dd> (Advanced) override autodetected system [linux]</dd>
-<dt><code>&#8211;dist</code>=<i>DIST</i></dt>
-<dd> override target distro (for SYS=linux; see <code>&#8211;list-dists</code>) [centos,7.2.1511,Core]</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>--dist</code>=<i>DIST</i></dt>
+<dd> override target distro (for SYS=linux; see <code>--list-dists</code>) [centos,7.2.1511,Core]</dd>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> refrain from unnecesary messages (usually on stderr)</dd>
-<dt><code>&#8211;color</code>=<i>[WHEN]</i></dt>
+<dt><code>--color</code>=<i>[WHEN]</i></dt>
 <dd> colorize messages if available [auto out of auto, never, always]</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
-<dd> shortcut for <code>&#8211;loglevel</code>=<i>DEBUG</i></dd>
-<dt><code>&#8211;logfile</code>=<i>FILE</i></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
+<dd> shortcut for <code>--loglevel</code>=<i>DEBUG</i></dd>
+<dt><code>--logfile</code>=<i>FILE</i></dt>
 <dd> specify log file (instead of stderr)</dd>
-<dt><code>&#8211;loglevel</code>=<i>LEVEL</i></dt>
+<dt><code>--loglevel</code>=<i>LEVEL</i></dt>
 <dd> specify log level [WARNING out of NOTSET, DEBUG, INFO, WARNING, ERROR, CRITICAL]</dd></dl>
-<p> To get help for given command, just precede or follow it with <code>&#8211;help</code>.</p>
+<p> To get help for given command, just precede or follow it with <code>--help</code>.</p>
 <h2>AUTHOR</h2>
 <p> Written by Jan Pokorný &lt;jpokorny+pkg-clufter [at] redhat.com&gt; and plugin authors.</p>
 <h2>REPORTING BUGS</h2>

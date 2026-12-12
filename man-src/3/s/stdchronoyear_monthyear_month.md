@@ -4,6 +4,7 @@ name: "stdchronoyear_monthyear_month"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoyear_monthyear_month/"
+description: "std::chrono::year_month::year_month - std::chrono::year_month::year_month"
 ---
 
 std::chrono::year_month::year_month - std::chrono::year_month::year_month
@@ -25,5 +26,5 @@ A more convenient way to construct a year_month is with operator/, e.g., 2007y/s
 <h2>See also</h2>
 
 operator/ conventional syntax for Gregorian calendar date creation 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 (C++20) 

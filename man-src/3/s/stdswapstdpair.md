@@ -4,6 +4,7 @@ name: "stdswapstdpair"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdswapstdpair/"
+description: "std::swap(std::pair) - std::swap(std::pair)"
 ---
 
 std::swap(std::pair) - std::swap(std::pair)
@@ -36,5 +37,5 @@ noexcept(noexcept(x.swap(y)))
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps the values of two objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps the values of two objects 
 swap <i>(function template)</i> 

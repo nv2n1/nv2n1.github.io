@@ -4,6 +4,7 @@ name: "rdma_create_qp"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_create_qp/"
+description: "rdma_create_qp - Allocate a QP."
 ---
 
 rdma_create_qp - Allocate a QP.

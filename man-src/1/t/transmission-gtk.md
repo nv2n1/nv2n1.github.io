@@ -17,13 +17,13 @@ description: "transmission-gtk – a bittorrent client"
 <p> BitTorrent is a peer-to-peer file transfer protocol which uses a metainfo file (usually with the .torrent file extension) and a central tracker to distribute file data amongst a group of peers. For more information on the BitTorrent protocol see <a rel="nofollow" href="http://www.bittorrent.org/">http://www.bittorrent.org/</a></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-? &#8211;help</code></dt>
+<dt><code>-? --help</code></dt>
 <dd> Show help options</dd>
-<dt><code>-p &#8211;paused</code></dt>
+<dt><code>-p --paused</code></dt>
 <dd> Start with all torrents paused</dd>
-<dt><code>-m &#8211;minimized</code></dt>
+<dt><code>-m --minimized</code></dt>
 <dd> Start minimized in notification area</dd>
-<dt><code>-g, &#8211;config-dir </code><i>directory</i></dt>
+<dt><code>-g, --config-dir </code><i>directory</i></dt>
 <dd> Where to look for configuration files. This can be used to swap between using the cli, daemon, gtk, and qt clients. See <a rel="nofollow" href="https://github.com/transmission/transmission/wiki/Configuration-Files">https://github.com/transmission/transmission/wiki/Configuration-Files</a> for more information.</dd></dl>
 <p> Multiple .torrent files may be added at startup by appending them on the command line. If <code>transmission-gtk</code> is already running, the torrents will be added to the running instance.</p>
 <h2>ENVIRONMENT</h2>

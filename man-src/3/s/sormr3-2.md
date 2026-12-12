@@ -28,7 +28,7 @@ description: "sormr3.f –"
  Q = H(1) H(2) . . . H(k)
  as returned by STZRZF. Q is of order m if SIDE = 'L' and of order n
  if SIDE = 'R'.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>SIDE</i> </dd>
@@ -86,7 +86,7 @@ description: "sormr3.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -101,7 +101,7 @@ description: "sormr3.f –"
 <dd>A. Petitet, Computer Science Dept., Univ. of Tenn., Knoxville, USA</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dd>&nbsp;<wbr></dd></dl>
+<dd>&nbsp;</dd></dl>
 <p> Definition at line 178 of file sormr3.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

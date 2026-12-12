@@ -16,18 +16,18 @@ description: "wsgen – JAX-WS 2.0 Beta"
 <h2>Options</h2>
 <p>The following table lists the <i>wsgen</i> options. </p>
 <p> Table 1-1 wsgen Options </p>
-<pre><br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+<pre><br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
 <code>Option</code><code>Description</code>
 <i>-classpath &lt;path&gt;</i>
 <i>-cp &lt;path&gt;</i>
@@ -59,30 +59,30 @@ description: "wsgen – JAX-WS 2.0 Beta"
  extension=&quot;true|false&quot;
  &lt;classpath refid=&quot;...&quot;/&gt;
  &lt;/wsgen&gt;</code></pre>
-<pre><br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+<pre><br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
 <code>Attribute</code><code>Description</code><code>Command line</code>
 <i>sei</i>SEI
 <i>destdir</i><i>-d</i>
@@ -93,27 +93,27 @@ description: "wsgen – JAX-WS 2.0 Beta"
 <i>keep</i>Keep generated files<i>-keep</i>
 <i>verbose</i><i>-verbose</i>
 <i>genwsdl</i>
-<br>
+<br/>
 <i>-wsdl</i>
 <i>protocol</i>
-<br>
+<br/>
 <i>servicename</i>
-<br>
+<br/>
 <i>-servicename</i>
 <i>portname</i>
-<br>
+<br/>
 <i>-servicename</i>
 <i>extension</i>
-<br>
+<br/>
 <i>-extension</i>
 The <i>classpath</i> attribute is a 
 <i>path-like structure</i> @</pre>
 <p><a rel="nofollow" href="http://ant.apache.org/manual/using.html#path">http://ant.apache.org/manual/using.html#path</a> and can also be set via nested <i>&lt;classpath&gt;</i> elements. Before this task can be used, a <i>&lt;taskdef&gt;</i> element needs to be added to the project as given below: </p>
 <pre><code> &lt;taskdef name=&quot;wsgen&quot; classname=&quot;com.sun.tools.ws.ant.WsGen&quot;&gt;</code>
-<br>
+<br/>
 <code>
  &lt;classpath path=&quot;jaxws.classpath&quot;/&gt;</code>
-<br>
+<br/>
 <code>
  &lt;/taskdef&gt;</code></pre>
 <p>where <i>jaxws.classpath</i> is a reference to a <i>path-like structure</i> @ <a rel="nofollow" href="http://ant.apache.org/manual/using.html#path,">http://ant.apache.org/manual/using.html#path,</a> defined elsewhere in the build environment, and contains the list of classes required by the JAX-WS tools. </p>
@@ -123,4 +123,4 @@ The <i>classpath</i> attribute is a
  sei=&quot;fromjava.server.AddNumbersImpl&quot;&gt;
  &lt;classpath refid=&quot;compile.classpath&quot;/&gt;
 &lt;/wsgen&gt;</code></pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

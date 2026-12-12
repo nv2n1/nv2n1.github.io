@@ -27,8 +27,7 @@ description: "new – report on folders with new messages"
 <h2>DESCRIPTION</h2>
 <p> <code>New</code> in its default mode produces a one-line-per-folder listing of all folders containing messages in the listed <i>sequences</i> or in the sequences listed in the profile entry &#8220;<i>Unseen-Sequence</i>&#8221;. Each line contains the folder, the number of messages in the desired sequences, and the message lists from the .mh_sequences file. For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 foo     11.* 40-50
 bar    380.  760-772 824-828

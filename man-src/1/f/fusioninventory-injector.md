@@ -5,6 +5,7 @@ name: "fusioninventory-injector"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fusioninventory-injector/"
+description: "fusioninventory-injector - A tool to push inventory in an OCS Inventory or compatible server."
 ---
 
 fusioninventory-injector - A tool to push inventory in an OCS Inventory or compatible server. 

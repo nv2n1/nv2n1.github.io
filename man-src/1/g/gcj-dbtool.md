@@ -11,9 +11,9 @@ description: "gcj-dbtool – Manipulate class file mapping databases for libgcj"
 <p> gcj-dbtool &#8211; Manipulate class file mapping databases for libgcj </p>
 <h2>SYNOPSIS</h2>
 <p> gcj-dbtool <code>OPTION</code> <i></i><i>DBFILE</i><i></i> [<code>MORE</code>] &#8230; </p>
-<p> gcj-dbtool [<code>-0</code>] [<code>&#8211;</code>] [<code>-n</code>] [<code>-a</code>] [<code>-f</code>]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-t</code>]&nbsp;<wbr>[<code>-l</code>]&nbsp;<wbr>[<code>-p</code>&nbsp;<wbr>[<i></i><i>LIBDIR</i><i></i>]]<br/>
-&nbsp;<wbr>&nbsp;<wbr>[<code>-v</code>]&nbsp;<wbr>[<code>-m</code>]&nbsp;<wbr>[<code>&#8211;version</code>]&nbsp;<wbr>[<code>&#8211;help</code>]</p>
+<p> gcj-dbtool [<code>-0</code>] [<code>--</code>] [<code>-n</code>] [<code>-a</code>] [<code>-f</code>]<br/>
+&nbsp;&nbsp;[<code>-t</code>]&nbsp;[<code>-l</code>]&nbsp;[<code>-p</code>&nbsp;[<i></i><i>LIBDIR</i><i></i>]]<br/>
+&nbsp;&nbsp;[<code>-v</code>]&nbsp;[<code>-m</code>]&nbsp;[<code>--version</code>]&nbsp;[<code>--help</code>]</p>
 <h2>DESCRIPTION</h2>
 <p> <tt>&quot;gcj-dbtool&quot;</tt> is a tool for creating and manipulating class file mapping databases. <tt>&quot;libgcj&quot;</tt> can use these databases to find a shared library corresponding to the bytecode representation of a class. This functionality is useful for ahead-of-time compilation of a program that has no knowledge of <tt>&quot;gcj&quot;</tt>. </p>
 <p> <tt>&quot;gcj-dbtool&quot;</tt> works best if all the jar files added to it are compiled using <tt>&quot;-findirect-dispatch&quot;</tt>. </p>
@@ -23,23 +23,21 @@ description: "gcj-dbtool – Manipulate class file mapping databases for libgcj"
 <dt><code>-n</code> <i></i><i>DBFILE</i><i></i> <code>[</code><i></i><i>SIZE</i><i></i><code>]</code></dt>
 <dd> This creates a new database. Currently, databases cannot be resized; you can choose a larger initial size if desired. The default size is 32,749.</dd>
 <dt><code>-a</code> <i></i><i>DBFILE</i><i></i><i></i><i>JARFILE</i><i></i><i></i><i>LIB</i><i></i></dt>
-<dd>
-</dd><dt><code>-f</code> <i></i><i>DBFILE</i><i></i><i></i><i>JARFILE</i><i></i><i></i><i>LIB</i><i></i></dt>
+<dt><code>-f</code> <i></i><i>DBFILE</i><i></i><i></i><i>JARFILE</i><i></i><i></i><i>LIB</i><i></i></dt>
 <dd> This adds a jar file to the database. For each class file in the jar, a cryptographic signature of the bytecode representation of the class is recorded in the database. At runtime, a class is looked up by its signature and the compiled form of the class is looked for in the corresponding shared library. The <code>-a</code> option will verify that <i></i><i>LIB</i><i></i> exists before adding it to the database; <code>-f</code> skips this check.</dd>
-<dt><code>[</code><code>&#8211;</code><code>][</code><code>-0</code><code>] -m</code> <i></i><i>DBFILE</i><i></i><i></i><i>DBFILE</i><i></i><code>,[</code><i></i><i>DBFILE</i><i></i><code>]</code></dt>
+<dt><code>[</code><code>--</code><code>][</code><code>-0</code><code>] -m</code> <i></i><i>DBFILE</i><i></i><i></i><i>DBFILE</i><i></i><code>,[</code><i></i><i>DBFILE</i><i></i><code>]</code></dt>
 <dd> Merge a number of databases. The output database overwrites any existing database. To add databases into an existing database, include the destination in the list of sources. </dd>
-<p> If <code>&#8211;</code> or <code>-0</code> are used, the list of files to read is taken from standard input instead of the command line. For <code>-0</code>, Input filenames are terminated by a null character instead of by whitespace. Useful when arguments might contain white space. The GNU find -print0 option produces input suitable for this mode.</p>
+<p> If <code>--</code> or <code>-0</code> are used, the list of files to read is taken from standard input instead of the command line. For <code>-0</code>, Input filenames are terminated by a null character instead of by whitespace. Useful when arguments might contain white space. The GNU find -print0 option produces input suitable for this mode.</p>
 <dt><code>-t</code> <i></i><i>DBFILE</i><i></i></dt>
 <dd> Test a database.</dd>
 <dt><code>-l</code> <i></i><i>DBFILE</i><i></i></dt>
 <dd> List the contents of a database.</dd>
 <dt><code>-p</code></dt>
 <dd> Print the name of the default database. If there is no default database, this prints a blank line. If <i></i><i>LIBDIR</i><i></i> is specified, use it instead of the default library directory component of the database name.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print a help message, then exit.</dd>
-<dt><code>&#8211;version</code></dt>
-<dd>
-</dd><dt><code>-v</code></dt>
+<dt><code>--version</code></dt>
+<dt><code>-v</code></dt>
 <dd> Print version information, then exit.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <i><a href="/docs/linux/man/1-gcc/">gcc</a></i>(1), <i><a href="/docs/linux/man/1-gcj/">gcj</a></i>(1), <i><a href="/docs/linux/man/1-gcjh/">gcjh</a></i>(1), <i><a href="/docs/linux/man/1-jcf-dump/">jcf-dump</a></i>(1), <i>gfdl</i>(7), and the Info entries for <i>gcj</i> and <i>gcc</i>.</p>

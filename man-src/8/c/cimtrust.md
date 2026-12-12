@@ -20,8 +20,7 @@ description: "cimtrust – Add, remove or list X509 certificates in a PEM format
 <h3>Options</h3>
 <p><code>cimtrust </code> recognizes the following options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-a</code></dt>
 <dd>Adds a certificate to the truststore. If the specified <code>file </code> does not contain a valid X509 certificate an error message is returned and no action is taken. If the X509 certificate already exists in the truststore, an error message is returned.</dd>
 <dt><code>-r</code></dt>
@@ -43,16 +42,15 @@ description: "cimtrust – Add, remove or list X509 certificates in a PEM format
 <p> authority (a): root/intermediate authority certificates. Certificates of this type are added to the trusted certificate store. The certuser is optional for authority certificates. If no certuser is specified, the certificate may not be used to authenticate a user. </p>
 <p> authority issued end-entity (e): Certificates of this type are not added to the trusted certificate store. The certuser is required for authority issued end-entity certificates. </p>
 <p> Self-signed identity certificate (s): Certificates of this type are added to the trusted certificate store. The certuser is required for self-signed identity certificates.</p>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Displays the command help message.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Displays the CIM Server version.</dd></dl>
 </dl>
 <h2>Exit Status</h2>
 <p>When an error occurs, an error message is written to the standard error stream and a non-zero exit status value is returned. The following exit status values are defined:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0</code></dt>
 <dd>Success</dd>
 <dt><code>1</code></dt>

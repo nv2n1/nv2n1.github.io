@@ -87,7 +87,7 @@ description: "xcalc – scientific calculator for X"
 <dd> Division. The corresponding action procedure is <code>divide()</code>.</dd>
 <dt><code>*</code></dt>
 <dd> Multiplication. The corresponding action procedure is <code>multiply()</code>.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Subtraction. The corresponding action procedure is <code>subtract()</code>.</dd>
 <dt><code>+</code></dt>
 <dd> Addition. The corresponding action procedure is <code>add()</code>.</dd>
@@ -440,14 +440,14 @@ description: "xcalc – scientific calculator for X"
 <p> The application class name is XCalc. </p>
 <p> <i>xcalc</i> has an enormous application defaults file which specifies the position, label, and function of each key on the calculator. It also gives translations to serve as keyboard accelerators. Because these resources are not specified in the source code, you can create a customized calculator by writing a private application defaults file, using the Athena Command and Form widget resources to specify the size and position of buttons, the label for each button, and the function of each button. </p>
 <p> The foreground and background colors of each calculator key can be individually specified. For the TI calculator, a classical color resource specification might be: </p>
-<p> XCalc.ti.Command.background:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>gray50</p>
-<p> XCalc.ti.Command.foreground:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>white</p>
+<p> XCalc.ti.Command.background:<tt>&nbsp;&nbsp;&nbsp;</tt>gray50</p>
+<p> XCalc.ti.Command.foreground:<tt>&nbsp;&nbsp;&nbsp;</tt>white</p>
 <p> For each of buttons 20, 25, 30, 35, and 40, specify:<br/>
- XCalc.ti.button20.background:<tt>&nbsp;<wbr>&nbsp;</tt>black</p>
-<p> XCalc.ti.button20.foreground:<tt>&nbsp;<wbr>&nbsp;</tt>white</p>
+ XCalc.ti.button20.background:<tt>&nbsp;&nbsp;</tt>black</p>
+<p> XCalc.ti.button20.foreground:<tt>&nbsp;&nbsp;</tt>white</p>
 <p> For each of buttons 22, 23, 24, 27, 28, 29, 32, 33, 34, 37, 38, and 39:<br/>
- XCalc.ti.button22.background:<tt>&nbsp;<wbr>&nbsp;</tt>white</p>
-<p> XCalc.ti.button22.foreground:<tt>&nbsp;<wbr>&nbsp;</tt>black</p>
+ XCalc.ti.button22.background:<tt>&nbsp;&nbsp;</tt>white</p>
+<p> XCalc.ti.button22.foreground:<tt>&nbsp;&nbsp;</tt>black</p>
 <h2>WIDGET HIERARCHY</h2>
 <p> In order to specify resources, it is useful to know the hierarchy of the widgets which compose <i>xcalc</i>. In the notation below, indentation indicates hierarchical structure. The widget class name is given first, followed by the widget instance name. </p>
 <pre>

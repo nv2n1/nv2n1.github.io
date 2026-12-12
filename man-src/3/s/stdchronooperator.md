@@ -4,6 +4,7 @@ name: "stdchronooperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronooperator/"
+description: "std::chrono::operator==,!=,<,<=,>,>=(std::chrono::year_month_day_last) - std::chrono::operator==,!=,<,<=,>,>=(std::chrono::year_month_day_last)"
 ---
 
 std::chrono::operator==,!=,&lt;,&lt;=,&gt;,&gt;=(std::chrono::year_month_day_last) - std::chrono::operator==,!=,&lt;,&lt;=,&gt;,&gt;=(std::chrono::year_month_day_last)

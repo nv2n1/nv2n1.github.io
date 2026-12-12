@@ -18,18 +18,16 @@ description: "ctrsna.f –"
 <p> <code>CTRSNA</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CTRSNA estimates reciprocal condition numbers for specified
  eigenvalues and/or right eigenvectors of a complex upper triangular
  matrix T (or of any matrix Q*T*Q**H with Q unitary).
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>JOB</i> </dd>
+<dd> <i>JOB</i> </dd>
 <pre><code>
           JOB is CHARACTER*1
           Specifies whether condition numbers are required for
@@ -149,22 +147,19 @@ and if JOB = 'V' or 'B', LDWORK &gt;= N.
           = 0: successful exit
           &lt; 0: if INFO = -i, the i-th argument had an illegal value
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   The reciprocal of the condition number of an eigenvalue lambda is
   defined as
@@ -191,7 +186,7 @@ and if JOB = 'V' or 'B', LDWORK &gt;= N.
   is given by
                       EPS * norm(T) / SEP(i)
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 248 of file ctrsna.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -17,13 +17,13 @@ description: "nickle – a desk calculator language"
 <p> An un-flagged argument is treated as a Nickle script, and replaces standard input. Any remaining arguments following the script are placed in the Nickle string array argv for programmatic inspection. When invoked without an expression or script argument, Nickle reads from standard input, and writes to standard output. </p>
 <p> Options are as follows:</p>
 <dl>
-<dt><code>&#8211;help,&#8211;usage</code></dt>
+<dt><code>--help,--usage</code></dt>
 <dd> Print a help/usage message and exit. This is a built-in feature of Nickle&#8217;s ParseArgs module, and thus will also be true of Nickle scripts that use this library.</dd>
-<dt><code>-f,&#8211;file </code><i>file</i></dt>
+<dt><code>-f,--file </code><i>file</i></dt>
 <dd> Load <i>file</i> into Nickle before beginning execution.</dd>
-<dt><code>-l,&#8211;library </code><i>library</i></dt>
+<dt><code>-l,--library </code><i>library</i></dt>
 <dd> Load <i>library</i> into Nickle before beginning execution. See below for a description of the library facility.</dd>
-<dt><code>-e,&#8211;expr </code><i>expr</i></dt>
+<dt><code>-e,--expr </code><i>expr</i></dt>
 <dd> Evaluate <i>expr</i> before beginning execution.</dd>
 <dt><code>&#8212;</code></dt>
 <dd> Quit parsing arguments and pass the remainder, unevaluated, to <i>argv</i>.</dd></dl>
@@ -50,8 +50,7 @@ description: "nickle – a desk calculator language"
 <dd> A function call with zero or more arguments. Functions are fully call-by-value: arrays and structures are copied rather than being referenced as in C.</dd>
 <dt>desc name T name = value</dt>
 <dd> Definition expressions: a new name is made available, with the value of the definition being the value of the initializer in the second form, and uninitialized in the first form. The descriptor desc is not optional: it consists of any combination of visibility, storage class or type (in that order). See QUALIFIERS immediately below for a description of these qualifiers. A structured value expression is also possible: see VALUES below.</dd>
-<dt>
-</dt><dd> In addition to being able to initialize a definition with a Nickle value, C-style array, structure, and union definitions are also allowed: For example, the following </dd>
+<dd> In addition to being able to initialize a definition with a Nickle value, C-style array, structure, and union definitions are also allowed: For example, the following </dd>
 <pre><code>
 int[ *, *] name = &#123;&#123;0, 1}, {2, 3}} int[2, 2] name = &#123;&#123;0...}...}
 </code></pre>
@@ -70,12 +69,10 @@ int[ *, *] name = &#123;&#123;0, 1}, {2, 3}} int[2, 2] name = &#123;&#123;0...}.
 <dd> An auto object is local to a particular block: its lifetime is at least the lifetime of that block. An auto object with an initializer will be re-initialized each time it is evaluated. This is the default lifetime for local objects.</dd>
 <dt>static</dt>
 <dd> A static object is local to a particular function definition: its lifetime is at least the lifetime of that definition. A new static object will be created each time its enclosing function definition is evaluated.</dd>
-<dt>
-</dt><dd> In Nickle, the keyword static has to do only with lifetime (like the use of static inside C functions), not with visibility (which is handled by separate qualifiers as described above, not like the use of static in global scope in C).</dd>
+<dd> In Nickle, the keyword static has to do only with lifetime (like the use of static inside C functions), not with visibility (which is handled by separate qualifiers as described above, not like the use of static in global scope in C).</dd>
 <dt>global</dt>
 <dd> A global object is global to the entire program: its lifetime is the lifetime of the program. A global object will be created and initialized when its definition is first seen. This is the default lifetime for global objects.</dd>
-<dt>
-</dt><dd> The distinction between static and global lifetime in Nickle is not possible in C, because C functions are not first class objects with nested scope. When deciding which to use in a Nickle program, think about what should happen if a definition is re-evaluated.</dd></dl>
+<dd> The distinction between static and global lifetime in Nickle is not possible in C, because C functions are not first class objects with nested scope. When deciding which to use in a Nickle program, think about what should happen if a definition is re-evaluated.</dd></dl>
 <h2>OPERATORS</h2>
 <p> Here are the basic Nickle operators, grouped in order of decreasing precedence: </p>
 <dl>
@@ -86,8 +83,7 @@ int[ *, *] name = &#123;&#123;0, 1}, {2, 3}} int[2, 2] name = &#123;&#123;0...}.
 <dt>struct-&gt;tag</dt>
 <dd> Structure pointer dereference ala C.</dd>
 <dt>=============</dt>
-<dd>
-</dd><dt>++ &#8212;</dt>
+<dt>++ &#8212;</dt>
 <dd> Unary increment/decrement. May be either postfix or prefix.</dd>
 <dt>&#8211;</dt>
 <dd> Unary negate</dd>
@@ -100,41 +96,33 @@ int[ *, *] name = &#123;&#123;0, 1}, {2, 3}} int[2, 2] name = &#123;&#123;0...}.
 <dt>&amp; E</dt>
 <dd> Reference construction.</dd>
 <dt>=============</dt>
-<dd>
-</dd><dt>(U) E</dt>
+<dt>(U) E</dt>
 <dd> Construct a value of union type with tag U and value E.</dd>
 <dt>=============</dt>
-<dd>
-</dd><dt>**</dt>
+<dt>**</dt>
 <dd> Exponentiation. Both operands may be fractional. The left operand must be non-negative unless the right operand is integer. The result type is the type of the left operand if the right operand is integer, and real otherwise.</dd>
-<dt>
-</dt><dd> This is the only known type-unsound feature of Nickle: an expression like 2 ** -3 will statically be of type integer, but dynamically will generate a rational result. This may cause a runtime type error later on: consider </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>int x&nbsp;<wbr>=&nbsp;<wbr>2&nbsp;<wbr>**&nbsp;<wbr>-3; </p>
+<dd> This is the only known type-unsound feature of Nickle: an expression like 2 ** -3 will statically be of type integer, but dynamically will generate a rational result. This may cause a runtime type error later on: consider </dd>
+<p>&nbsp;&nbsp;int x&nbsp;=&nbsp;2&nbsp;**&nbsp;-3; </p>
 <dt>=============</dt>
-<dd>
-</dd><dt>* / // %</dt>
+<dt>* / // %</dt>
 <dd> Times, divide, integer divide, and remainder. The right operand of the last three operators must be nonzero. The result type of the division operator will always be at least rational: the result type of the integer division operator will always be int. This is a notable departure from C, where integer division is implied by integer operands. Integer division is defined by </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>x&nbsp;<wbr>//&nbsp;<wbr>y&nbsp;<wbr>==&nbsp;<wbr>y&nbsp;<wbr>&gt;&nbsp;<wbr>0&nbsp;<wbr>?&nbsp;<wbr>floor&nbsp;<wbr>(x&nbsp;<wbr>/&nbsp;<wbr>y)&nbsp;<wbr>: ceil(x&nbsp;<wbr>/&nbsp;<wbr>y)<br/>
+<p>&nbsp;&nbsp;x&nbsp;//&nbsp;y&nbsp;==&nbsp;y&nbsp;&gt;&nbsp;0&nbsp;?&nbsp;floor&nbsp;(x&nbsp;/&nbsp;y)&nbsp;: ceil(x&nbsp;/&nbsp;y)<br/>
  The remainder is always non-negative and is defined by: by </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>x&nbsp;<wbr>%&nbsp;<wbr>y&nbsp;<wbr>=&nbsp;<wbr>x &#8211;&nbsp;<wbr>(x&nbsp;<wbr>//&nbsp;<wbr>y)&nbsp;<wbr>*&nbsp;<wbr>y </p>
+<p>&nbsp;&nbsp;x&nbsp;%&nbsp;y&nbsp;=&nbsp;x &#8211;&nbsp;(x&nbsp;//&nbsp;y)&nbsp;*&nbsp;y </p>
 <dt>=============</dt>
-<dd>
-</dd><dt>+ &#8211;</dt>
+<dt>+ &#8211;</dt>
 <dd> Addition and subtraction.</dd>
 <dt>=============</dt>
-<dd>
-</dd><dt>&lt;&lt; &gt;&gt;</dt>
+<dt>&lt;&lt; &gt;&gt;</dt>
 <dd> Bitwise left and right shift with integer operands. Negative right operands work as expected. These operators are defined by </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>x&nbsp;<wbr>&lt;&lt;&nbsp;<wbr>y&nbsp;<wbr>=&nbsp;<wbr>x&nbsp;<wbr>*&nbsp;<wbr>2&nbsp;<wbr>**&nbsp;<wbr>y </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>x&nbsp;<wbr>&gt;&gt;&nbsp;<wbr>y&nbsp;<wbr>=&nbsp;<wbr>x&nbsp;<wbr>//&nbsp;<wbr>2&nbsp;<wbr>**&nbsp;<wbr>y<br/>
+<p>&nbsp;&nbsp;x&nbsp;&lt;&lt;&nbsp;y&nbsp;=&nbsp;x&nbsp;*&nbsp;2&nbsp;**&nbsp;y </p>
+<p>&nbsp;&nbsp;x&nbsp;&gt;&gt;&nbsp;y&nbsp;=&nbsp;x&nbsp;//&nbsp;2&nbsp;**&nbsp;y<br/>
  Another way to look at this is that negative left operands are considered to be in an infinite twos-complement representation (i.e., sign-extended to infinity), with right shift sign-extending its left operand.</p>
 <dt>=============</dt>
-<dd>
-</dd><dt>&lt;= &gt;= &lt; &gt;</dt>
+<dt>&lt;= &gt;= &lt; &gt;</dt>
 <dd> Relational operators.</dd>
 <dt>=============</dt>
-<dd>
-</dd><dt>== !=</dt>
+<dt>== !=</dt>
 <dd> Equality operators.</dd>
 <dt>=============</dt>
 <dd> Finally, in order of decreasing precedence:</dd>
@@ -196,7 +184,7 @@ int[ *, *] name = &#123;&#123;0, 1}, {2, 3}} int[2, 2] name = &#123;&#123;0...}.
 <dd> Parentheses for grouping.</dd></dl>
 <p> <code>Typedef:</code> </p>
 <p> As in C, new type names may be created with the typedef statement. The syntax is </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>typedef T typename;<br/>
+<p>&nbsp;&nbsp;typedef T typename;<br/>
  where T is a Nickle type. The resulting typename may be used anywhere a type is expected.</p>
 <h2>VALUES</h2>
 <p> Values of the base types of Nickle are as expected. See the syntax for constants above. Values of type file, semaphore, and continuation may currently be created only by calls to builtin functions: no Nickle constants of these types exist. </p>
@@ -214,8 +202,7 @@ int[ *, *] name = &#123;&#123;0, 1}, {2, 3}} int[2, 2] name = &#123;&#123;0...}.
 <dt>[E,E,&#8230;,E] [*,*,&#8230;,*]</dt>
 <dd> Creates multidimensional arrays. Integer expressions and &quot;*&quot; cannot be mixed: an array&#8217;s dimensions are entirely either specified or unspecified by the definition. These arrays may also be created initialized: see next paragraph for initializer syntax.</dd>
 <dt>(T[E]) (T[E,E,&#8230;,E]) (T[E]){E,E,&#8230;,E}</dt>
-<dd>
-</dd><dt>(T[E,E,&#8230;,E])&#123;&#123;E,&#8230;},&#8230;,{E,&#8230;}}</dt>
+<dt>(T[E,E,&#8230;,E])&#123;&#123;E,&#8230;},&#8230;,{E,&#8230;}}</dt>
 <dd> Alternate syntax for creating arrays of type T. The initializers, in curly braces, are optional. The number of initializers must be less than or equal to the given number of elements in each dimension. For multidimensional arrays, the extra curly braces per dimension in the initializer are required; this is unlike C, where they are optional.</dd>
 <dt>(T[*]){E,E,&#8230;,E} (T[*,*,&#8230;,*])&#123;&#123;E,&#8230;},&#8230;,{E,&#8230;}}</dt>
 <dd> Creates arrays of type T, with each dimension&#8217;s size given by the maximum number of initializers in any subarray in that dimension.</dd></dl>
@@ -233,7 +220,7 @@ int[ *, *] name = &#123;&#123;0, 1}, {2, 3}} int[2, 2] name = &#123;&#123;0...}.
 <dd> Function expression: denotes a function of zero or more formal parameters with the given types and names, returning the given result type. The function body is given by the curly-brace-enclosed statement list. All types are optional, and default to poly. As noted above, functions are strictly call-by-value: in particular, arrays and structures are copied rather than referenced.</dd>
 <dt>T function name(T name,T name,&#8230;,T name){S;S;&#8230;S;}</dt>
 <dd> Defines a function of zero or more arguments. Syntactic sugar for </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>T(T,T,&#8230;T)&nbsp;<wbr>name&nbsp;<wbr>=&nbsp;<wbr>(T func(T name,T name,&#8230;T name){S;S;&#8230;S;}); </p>
+<p>&nbsp;&nbsp;T(T,T,&#8230;T)&nbsp;name&nbsp;=&nbsp;(T func(T name,T name,&#8230;T name){S;S;&#8230;S;}); </p>
 <dt>T function name(T name, T name <code>&#8230;</code>)</dt>
 <dd> The ellipsis here is syntax, not metasyntax: if the last formal argument to a function is followed by three dots, the function may be called with more actuals than formals. All &#8220;extra&#8221; actuals are packaged into the array formal of the given name, and typechecked against the optional type T of the last argument (default poly).</dd></dl>
 <p> <code>Structures:</code></p>
@@ -266,16 +253,13 @@ int[ *, *] name = &#123;&#123;0, 1}, {2, 3}} int[2, 2] name = &#123;&#123;0...}.
 <dt>switch (E) { case E: S-list case E: S-list &#8230; default: S-list }</dt>
 <dd> C-style case statement. The case expressions are not required to be constant expressions, but may be arbitrary. The first case evaluating to the switch argument is taken, else the default if present, else the switch body is skipped.</dd>
 <dt>twixt(opt-E; opt-E) S</dt>
-<dd>
-</dd><dt>twixt(opt-E; opt-E) S else S</dt>
+<dt>twixt(opt-E; opt-E) S else S</dt>
 <dd> If first argument expression evaluates to true, the body of the twixt() and then the second argument expression will be evaluated. If the first argument expression evaluates to false, the else statement will be executed if present. Otherwise, the entire twixt() statement will be skipped.</dd></dl>
 <p> The twixt() statement guarantees that all of these events will happen in the specified order regardless of the manner in which the twixt() is entered (from outside) or exited, including exceptions, continuations, and break. (Compare with Java&#8217;s &#8220;finally&#8221; clause.)</p>
 <dl>
 <dt>try S;</dt>
-<dd>
-</dd><dt>try S catch name (T name, &#8230;) { S; &#8230; };</dt>
-<dd>
-</dd><dt>try S catch name (T name, &#8230;) { S; &#8230; } &#8230; ;</dt>
+<dt>try S catch name (T name, &#8230;) { S; &#8230; };</dt>
+<dt>try S catch name (T name, &#8230;) { S; &#8230; } &#8230; ;</dt>
 <dd> Execute the first statement S. If an exception is raised during execution, and the name matches the name in a catch block, bind the formal parameters in the catch block to the actual parameters of the exception, and execute the body of the catch block. There may be multiple catch blocks per try. Zero catches, while legal, is relatively useless. After completion of a catch block, execution continues after the try clause. As with else, a catch binds to the most recent applicable try-catch block.</dd>
 <dt>raise name(name, name, &#8230;, name)</dt>
 <dd> Raise the named exception with zero or more arguments.</dd>
@@ -294,11 +278,10 @@ int[ *, *] name = &#123;&#123;0, 1}, {2, 3}} int[2, 2] name = &#123;&#123;0...}.
 <dd> Places all names defined in the statements S into a namespace named N. The optional qualifier P may be the keyword public, but beware: this merely indicates that the name N itself is visible elsewhere in the current scope, and has nothing to do with the visibility of items inside the namespace.</dd>
 <dt>extend namespace N { S &#8230; }</dt>
 <dd> Reopen the given namespace N, and extend it with the names defined as public in the given statements S.</dd>
-<dt>
-</dt><dd> Names defined inside the namespace are invisible outside the namespace unless they are qualified with the keyword public. Public names may be referred to using a path notation: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>namespace::namespace::&#8230;::namespace::name<br/>
+<dd> Names defined inside the namespace are invisible outside the namespace unless they are qualified with the keyword public. Public names may be referred to using a path notation: </dd>
+<p>&nbsp;&nbsp;namespace::namespace::&#8230;::namespace::name<br/>
  refers to the given name as defined inside the given set of namespaces. The double-colon syntax is unfortunate, as it is slightly different in meaning than in C++, but all the good symbols were taken, and it is believed to be a feature that the namespace separator is syntactically different than the structure operator. In Java, for example, the phrase </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>name.name.name<br/>
+<p>&nbsp;&nbsp;name.name.name<br/>
  is syntactically ambiguous: the middle name may be either a structure or a namespace.</p>
 <dt>import N;</dt>
 <dd> The name N must refer to a namespace: all public names in this namespace are brought into the current scope (scoping out conflicting names).</dd></dl>
@@ -319,12 +302,10 @@ int[ *, *] name = &#123;&#123;0, 1}, {2, 3}} int[2, 2] name = &#123;&#123;0...}.
 <dt>real imprecise(rational value, int prec)</dt>
 <dd> See the discussion of type real above.</dd>
 <dt>int string_to_integer(string s)</dt>
-<dd>
-</dd><dt>int atoi(string s)</dt>
+<dt>int atoi(string s)</dt>
 <dd> The argument s is a signed digit string, and the result is the integer it represents. If the string s is syntactically a hexadecimal, octal, binary, or explicit base-10 constant, treat it as such.</dd>
 <dt>int string_to_integer(string s, int base)</dt>
-<dd>
-</dd><dt>int atoi(string s, int base)</dt>
+<dt>int atoi(string s, int base)</dt>
 <dd> Treat s as a string of digits in the given base. A base of 0 acts as with no base argument. Otherwise, base specification syntax in the string is ignored.</dd>
 <dt>int putchar(int c)</dt>
 <dd> Place the given character on the standard output using File::putc(c, stdout), and return its result.</dd>
@@ -339,8 +320,7 @@ int[ *, *] name = &#123;&#123;0, 1}, {2, 3}} int[2, 2] name = &#123;&#123;0...}.
 <dt>*poly reference(poly v)</dt>
 <dd> Given an arbitrary value v, &#8220;box&#8221; that value into storage and return a pointer to the box.</dd>
 <dt>rational string_to_real(string s)</dt>
-<dd>
-</dd><dt>rational atof(string s)</dt>
+<dt>rational atof(string s)</dt>
 <dd> Convert the real constant string s into its associated real number.</dd>
 <dt>number abs(real v)</dt>
 <dd> Return the absolute value of v. The result type chosen will match the given context.</dd>
@@ -394,8 +374,7 @@ int[ *, *] name = &#123;&#123;0, 1}, {2, 3}} int[2, 2] name = &#123;&#123;0...}.
 <dd> Return a ^ b . This is mostly a holdover from before Nickle had an xor operator.</dd>
 <dt>poly setjmp(continuation *c, poly retval)</dt>
 <dd> The setjmp() and longjmp() primitives together with the continuation type form an ADT useful for nearly arbitrary transfers of flow-of-control. The setjmp() and longjmp() builtins are like those of C, except that the restriction that longjmp() always jump upwards is removed(!): a continuation saved via setjmp() never becomes invalid during the program lifetime.</dd>
-<dt>
-</dt><dd> The setjmp() builtin saves the current location and context into its continuation pointer argument, and then returns its second argument.</dd>
+<dd> The setjmp() builtin saves the current location and context into its continuation pointer argument, and then returns its second argument.</dd>
 <dt>void longjmp(continuation c, poly retval)</dt>
 <dd> The longjmp() builtin never returns to the call site, but instead returns from the setjmp() that created the continuation, with return value equal to the second argument of longjmp().</dd>
 <dt>string prompt</dt>
@@ -481,8 +460,7 @@ int[ *, *] name = &#123;&#123;0, 1}, {2, 3}} int[2, 2] name = &#123;&#123;0...}.
 <dt>int function fprintf(file f, string s, &#8230;.)</dt>
 <dd> Print formatted values to a file, as with UNIX stdio library fprintf(). fprintf() and printf() accept a reasonable sub-set of the stdio library version: %c, %d, %e, %x, %o, %f, %s, %g work as expected, as does %v to smart-print a value. Format modifiers may be placed between the percent-sign and the format letter to modify formatting. There are a lot of known bugs with input and output formatting.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>Format Letters:</code></p>
 </dd><dl>
 <dt>%c</dt>
@@ -556,8 +534,7 @@ int[ *, *] name = &#123;&#123;0, 1}, {2, 3}} int[2, 2] name = &#123;&#123;0...}.
 <dt>fork(E)</dt>
 <dd> Accepts an arbitrary expression, and evaluates it in a new child thread. The parent thread receives the thread as the value of the fork expression.</dd></dl>
 </dl>
-<dt>
-</dt><dd> The remainder of the Thread functions are fairly standard.</dd>
+<dd> The remainder of the Thread functions are fairly standard.</dd>
 <dt>int function kill(thread list&#8230;)</dt>
 <dd> Kills every running thread in the array list. With no arguments, kills the currently running thread. Returns the number of threads killed.</dd>
 <dt>int function trace(poly list&#8230;)</dt>
@@ -700,8 +677,7 @@ int[ *, *] name = &#123;&#123;0, 1}, {2, 3}} int[2, 2] name = &#123;&#123;0...}.
 <dd> Move down the stack (i.e., toward the current context) ala GDB.</dd>
 <dt>done</dt>
 <dd> Leave debugging mode, abandoning execution.</dd>
-<dt>
-</dt><dd> In addition, the Debug namespace is scoped in in debugging mode. This is primarily of use in debugging Nickle itself.</dd>
+<dd> In addition, the Debug namespace is scoped in in debugging mode. This is primarily of use in debugging Nickle itself.</dd>
 <dt>collect()</dt>
 <dd> Run the garbage collector.</dd>
 <dt>dump(function)</dt>

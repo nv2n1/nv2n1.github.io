@@ -10,23 +10,23 @@ description: "base32 – base32 encode/decode data and print to standard output"
 
 <p> base32 &#8211; base32 encode/decode data and print to standard output </p>
 <h2>SYNOPSIS</h2>
-<p> <code>base32</code> [<i>,OPTION/</i>]&#8230; [<i>,FILE/</i>]</p>
+<p> <code>base32</code> [<i>OPTION</i>]&#8230; [<i>FILE</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> Base32 encode or decode FILE, or standard input, to standard output. </p>
 <p> With no FILE, or when FILE is -, read standard input. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-d</code>, <code>&#8211;decode</code></dt>
+<dt><code>-d</code>, <code>--decode</code></dt>
 <dd> decode data</dd>
-<dt><code>-i</code>, <code>&#8211;ignore-garbage</code></dt>
+<dt><code>-i</code>, <code>--ignore-garbage</code></dt>
 <dd> when decoding, ignore non-alphabet characters</dd>
-<dt><code>-w</code>, <code>&#8211;wrap</code>=<i>,COLS/</i></dt>
+<dt><code>-w</code>, <code>--wrap</code>=<i>COLS</i></dt>
 <dd> wrap encoded lines after COLS character (default 76). Use 0 to disable line wrapping</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
-<p> The data are encoded as described for the base32 alphabet in RFC 4648. When decoding, the input may contain newlines in addition to the bytes of the formal base32 alphabet. Use <code>&#8211;ignore-garbage</code> to attempt to recover from any other non-alphabet bytes in the encoded stream.</p>
+<p> The data are encoded as described for the base32 alphabet in RFC 4648. When decoding, the input may contain newlines in addition to the bytes of the formal base32 alphabet. Use <code>--ignore-garbage</code> to attempt to recover from any other non-alphabet bytes in the encoded stream.</p>
 <h2>AUTHOR</h2>
 <p> Written by Simon Josefsson.</p>
 <h2>REPORTING BUGS</h2>

@@ -13,8 +13,7 @@ description: "skb_zerocopy – Zero copy skb to skb"
 <h2>Arguments</h2>
 <p><i>to</i></p>
 <dl>
-<dd>
-</dd><dd>destination buffer</dd></dl>
+<dd>destination buffer</dd></dl>
 <p> <i>from</i></p>
 <dl>
 <dd>source buffer</dd></dl>

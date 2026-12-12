@@ -13,25 +13,25 @@ description: "ntfsinfo – dump a file's attributes"
 <h2>Description</h2>
 <p><code>ntfsinfo</code> will dump the attributes of inode <i>inode-number</i> or the file <i>path-filename</i> and/or information about the mft ( <i>-m</i> option). Run ntfsinfo without arguments for a full list of options.</p>
 <h2>Options</h2>
-<p>Below is a summary of all the options that <code>ntfsinfo</code> accepts. Nearly all options have two equivalent names. The short name is preceded by <code>&#8211;</code> and the long name is preceded by <code>&#8212;</code>. Any single letter options, that don&#8217;t take an argument, can be combined into a single command, e.g. <code>-fv</code> is equivalent to <code>-f -v</code>. Long named options can be abbreviated to any unique prefix of their name.</p>
+<p>Below is a summary of all the options that <code>ntfsinfo</code> accepts. Nearly all options have two equivalent names. The short name is preceded by <code>--</code> and the long name is preceded by <code>&#8212;</code>. Any single letter options, that don&#8217;t take an argument, can be combined into a single command, e.g. <code>-fv</code> is equivalent to <code>-f -v</code>. Long named options can be abbreviated to any unique prefix of their name.</p>
 <dl>
-<dt><code>-F</code>, <code>&#8211;file</code> FILE</dt>
+<dt><code>-F</code>, <code>--file</code> FILE</dt>
 <dd>Show information about this file</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd>This will override some sensible defaults, such as not overwriting an existing file. Use this option with caution.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>Show a list of options with a brief description of each one.</dd>
-<dt><code>-i</code>, <code>&#8211;inode</code> NUM</dt>
+<dt><code>-i</code>, <code>--inode</code> NUM</dt>
 <dd>Show information about this inode.</dd>
-<dt><code>-m</code>, <code>&#8211;mft</code></dt>
+<dt><code>-m</code>, <code>--mft</code></dt>
 <dd>Show information about the volume.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd>Produce less output.</dd>
-<dt><code>-t</code>, <code>&#8211;notime</code></dt>
+<dt><code>-t</code>, <code>--notime</code></dt>
 <dd>Do not display timestamps in the output.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Increase the amount of output that <code>ntfsinfo</code> prints.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Show the version number, copyright and license.</dd></dl>
 <h2>Bugs</h2>
 <p>There are no known problems with <code>ntfsinfo</code>. If you find a bug please send an email describing the problem to the development team:<br/>

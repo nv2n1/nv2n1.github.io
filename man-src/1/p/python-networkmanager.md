@@ -72,42 +72,24 @@ description: "python-networkmanager – python-networkmanager Documentation"
 <dd>
 <p> This class represents the <code>org.freedesktop.NetworkManager.AccessPoint</code> interface.</p>
 </dd><dt><code>class NetworkManager.Device</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.Adsl</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.Bluetooth</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.Bond</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.Bridge</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.Generic</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.Infiniband</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.IPTunnel</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.Macvlan</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.Modem</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.OlpcMesh</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.Team</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.Tun</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.Veth</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.Vlan</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.Vxlan</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.Wimax</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.Wired</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.Wireless</code></dt>
+<dt><code>class NetworkManager.Adsl</code></dt>
+<dt><code>class NetworkManager.Bluetooth</code></dt>
+<dt><code>class NetworkManager.Bond</code></dt>
+<dt><code>class NetworkManager.Bridge</code></dt>
+<dt><code>class NetworkManager.Generic</code></dt>
+<dt><code>class NetworkManager.Infiniband</code></dt>
+<dt><code>class NetworkManager.IPTunnel</code></dt>
+<dt><code>class NetworkManager.Macvlan</code></dt>
+<dt><code>class NetworkManager.Modem</code></dt>
+<dt><code>class NetworkManager.OlpcMesh</code></dt>
+<dt><code>class NetworkManager.Team</code></dt>
+<dt><code>class NetworkManager.Tun</code></dt>
+<dt><code>class NetworkManager.Veth</code></dt>
+<dt><code>class NetworkManager.Vlan</code></dt>
+<dt><code>class NetworkManager.Vxlan</code></dt>
+<dt><code>class NetworkManager.Wimax</code></dt>
+<dt><code>class NetworkManager.Wired</code></dt>
+<dt><code>class NetworkManager.Wireless</code></dt>
 <dd>
 <p> These classes represent D-Bus interfaces for various types of hardware. Note that methods such as <code>NetworkManager.GetDevices()</code> will only return <i>Device</i> instances. To get the hardware-specific class, you can call the <code>Device.SpecificDevice()</code> method. </p>
 <pre><code>
@@ -116,17 +98,13 @@ description: "python-networkmanager – python-networkmanager Documentation"
 [('eth0', 'Wired'), ('wlan0', 'Wireless'), ('wwan0', 'Modem')]
 </code></pre>
 </dd><dt><code>class NetworkManager.IP4Config</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.IP6Config</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.DHCP4Config</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.DHCP6Config</code></dt>
+<dt><code>class NetworkManager.IP6Config</code></dt>
+<dt><code>class NetworkManager.DHCP4Config</code></dt>
+<dt><code>class NetworkManager.DHCP6Config</code></dt>
 <dd>
 <p> These classes represent the various IP configuration interfaces.</p>
 </dd><dt><code>class NetworkManager.AgentManager</code></dt>
-<dd>
-</dd><dt><code>class NetworkManager.SecretAgent</code></dt>
+<dt><code>class NetworkManager.SecretAgent</code></dt>
 <dd>
 <p> Classes that can be used to handle and store secrets. Note that these are not for querying NetworkManager&#8217;s exisiting secret stores. For that the <code>GetSecrets()</code> method of the <i>Connection</i> class can be used.</p>
 </dd><dt><code>class NetworkManager.VPNConnection</code></dt>

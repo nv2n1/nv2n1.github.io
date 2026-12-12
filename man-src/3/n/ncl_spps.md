@@ -4,6 +4,7 @@ name: "ncl_spps"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_spps/"
+description: "SPPS - a collection of routines for defining and managing NCAR Graphics coordinate systems, for drawing lines, markers, and text in those coordinate..."
 ---
 
 SPPS - a collection of routines for defining and managing NCAR Graphics coordinate systems, for drawing lines, markers, and text in those coordinate systems, and for implementing efficiency considerations such as polyline segment buffering. 

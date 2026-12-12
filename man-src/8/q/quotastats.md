@@ -13,8 +13,7 @@ description: "quotastats – Program to query quota statistics"
 <h2>Description</h2>
 <p><code>quotastats</code> queries the kernel for quota statistics. It displays: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Supported kernel quota version</dd>
 <dt>&bull;</dt>

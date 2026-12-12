@@ -4,6 +4,7 @@ name: "snd_soc_jack_add_gpiods"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_jack_add_gpiods/"
+description: "snd_soc_jack_add_gpiods - Associate GPIO descriptor pins with an ASoC jack"
 ---
 
 snd_soc_jack_add_gpiods - Associate GPIO descriptor pins with an ASoC jack
@@ -15,7 +16,7 @@ snd_soc_jack_add_gpiods - Associate GPIO descriptor pins with an ASoC jack
 <h2>Arguments</h2>
 
 <i>gpiod_dev</i>
-<dl><dd></dd><dd>GPIO consumer device</dd></dl>
+<dl><dd>GPIO consumer device</dd></dl>
  
 
  <i>jack</i>

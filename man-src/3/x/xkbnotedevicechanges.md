@@ -11,12 +11,11 @@ description: "XkbNoteDeviceChanges – Note device changes reported in an XkbExt
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>void XkbNoteDeviceChanges</code> <code>(XkbDeviceChangesPtr </code><i>old</i><code>,</code> <code>XkbExtensionDeviceNotifyEvent *</code><i>new</i><code>,</code> <code>unsigned int </code><i>wanted</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; old</i></dt>
-<dd>
-</dd><dd>structure tracking state changes</dd>
+<dd>structure tracking state changes</dd>
 <dt><i>&#8211; new</i></dt>
 <dd>event indicating state changes</dd>
 <dt><i>&#8211; wanted</i></dt>

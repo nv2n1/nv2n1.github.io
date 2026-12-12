@@ -14,8 +14,8 @@ description: "jfbterm.conf – configuration file for"
 <h2>Configurations</h2>
 <p>The format of an entry for this file is:</p>
 <dl>
-<dt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><i>entryName</i> : <i>value</i></dt>
-<dd></dd></dl>
+<dt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><i>entryName</i> : <i>value</i></dt>
+</dl>
 <p> If `+&#8217; is at beginning of the line, <i>value</i> is added to<br/>
  <i>entryName</i> as an array. This means that one <i>entryName</i> can have multiple <i>value</i>s. </p>
 <p> A summary of configrations is included below.</p>

@@ -5,6 +5,7 @@ name: "ffmpeg-all"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-ffmpeg-all/"
+description: "ffmpeg - ffmpeg video converter"
 ---
 
 ffmpeg - ffmpeg video converter 
@@ -400,8 +401,7 @@ ffmpeg - i A.avi - i B.mp4 - i C.mkv - filter_complex "[1:v]hue=s=0,split=2[outv
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Flags can also be used alone by adding a '+'/'-' prefix to set/reset a single flag without affecting other <i>flags</i> or changing <i>loglevel</i>. When setting both <i>flags</i> and <i>loglevel</i>, a '+' separator is expected between the last <i>flags</i> value and before <i>loglevel</i>. 
  <i>loglevel</i> is a string or a number containing one of the following values:
 </dd><dl>
@@ -422,12 +422,11 @@ ffmpeg - i A.avi - i B.mp4 - i C.mkv - filter_complex "[1:v]hue=s=0,split=2[outv
 </dd><dt><b>debug, 48</b>
 </dt><dd> Show everything, including debugging information.
 </dd><dt><b>trace, 56</b>
-</dt><dd></dd></dl>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  For example to enable repeated log output, add the <tt>&quot;level&quot;</tt> prefix, and set <i>loglevel</i> to <tt>&quot;verbose&quot;</tt>: 
  <pre>
         ffmpeg -loglevel repeat+level+verbose -i input output
@@ -453,8 +452,7 @@ ffmpeg - i A.avi - i B.mp4 - i C.mkv - filter_complex "[1:v]hue=s=0,split=2[outv
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  For example, to output a report to a file named <i>ffreport.log</i> using a log level of <tt>32</tt> (alias for log level <tt>&quot;info&quot;</tt>): 
  <pre>
         FFREPORT=file=ffreport.log:level=32 ffmpeg -i input output
@@ -478,125 +476,85 @@ ffmpeg - i A.avi - i B.mp4 - i C.mkv - filter_complex "[1:v]hue=s=0,split=2[outv
 </dd><dl>
 <dl>
 <dt><b>x86</b>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt><b>mmx</b>
-</dt><dd>
-</dd><dt><b>mmxext</b>
-</dt><dd>
-</dd><dt><b>sse</b>
-</dt><dd>
-</dd><dt><b>sse2</b>
-</dt><dd>
-</dd><dt><b>sse2slow</b>
-</dt><dd>
-</dd><dt><b>sse3</b>
-</dt><dd>
-</dd><dt><b>sse3slow</b>
-</dt><dd>
-</dd><dt><b>ssse3</b>
-</dt><dd>
-</dd><dt><b>atom</b>
-</dt><dd>
-</dd><dt><b>sse4.1</b>
-</dt><dd>
-</dd><dt><b>sse4.2</b>
-</dt><dd>
-</dd><dt><b>avx</b>
-</dt><dd>
-</dd><dt><b>avx2</b>
-</dt><dd>
-</dd><dt><b>xop</b>
-</dt><dd>
-</dd><dt><b>fma3</b>
-</dt><dd>
-</dd><dt><b>fma4</b>
-</dt><dd>
-</dd><dt><b>3dnow</b>
-</dt><dd>
-</dd><dt><b>3dnowext</b>
-</dt><dd>
-</dd><dt><b>bmi1</b>
-</dt><dd>
-</dd><dt><b>bmi2</b>
-</dt><dd>
-</dd><dt><b>cmov</b>
-</dt><dd></dd></dl>
+</dt><dt><b>mmxext</b>
+</dt><dt><b>sse</b>
+</dt><dt><b>sse2</b>
+</dt><dt><b>sse2slow</b>
+</dt><dt><b>sse3</b>
+</dt><dt><b>sse3slow</b>
+</dt><dt><b>ssse3</b>
+</dt><dt><b>atom</b>
+</dt><dt><b>sse4.1</b>
+</dt><dt><b>sse4.2</b>
+</dt><dt><b>avx</b>
+</dt><dt><b>avx2</b>
+</dt><dt><b>xop</b>
+</dt><dt><b>fma3</b>
+</dt><dt><b>fma4</b>
+</dt><dt><b>3dnow</b>
+</dt><dt><b>3dnowext</b>
+</dt><dt><b>bmi1</b>
+</dt><dt><b>bmi2</b>
+</dt><dt><b>cmov</b>
+</dt></dl>
 </dl>
 
 <dl>
 </dl>
 
 <dt><b>ARM</b>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt><b>armv5te</b>
-</dt><dd>
-</dd><dt><b>armv6</b>
-</dt><dd>
-</dd><dt><b>armv6t2</b>
-</dt><dd>
-</dd><dt><b>vfp</b>
-</dt><dd>
-</dd><dt><b>vfpv3</b>
-</dt><dd>
-</dd><dt><b>neon</b>
-</dt><dd>
-</dd><dt><b>setend</b>
-</dt><dd></dd></dl>
+</dt><dt><b>armv6</b>
+</dt><dt><b>armv6t2</b>
+</dt><dt><b>vfp</b>
+</dt><dt><b>vfpv3</b>
+</dt><dt><b>neon</b>
+</dt><dt><b>setend</b>
+</dt></dl>
 </dl>
 
 <dl>
 </dl>
 
 <dt><b>AArch64</b>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt><b>armv8</b>
-</dt><dd>
-</dd><dt><b>vfp</b>
-</dt><dd>
-</dd><dt><b>neon</b>
-</dt><dd></dd></dl>
+</dt><dt><b>vfp</b>
+</dt><dt><b>neon</b>
+</dt></dl>
 </dl>
 
 <dl>
 </dl>
 
 <dt><b>PowerPC</b>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt><b>altivec</b>
-</dt><dd></dd></dl>
+</dt></dl>
 </dl>
 
 <dl>
 </dl>
 
 <dt><b>Specific Processors</b>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt><b>pentium2</b>
-</dt><dd>
-</dd><dt><b>pentium3</b>
-</dt><dd>
-</dd><dt><b>pentium4</b>
-</dt><dd>
-</dd><dt><b>k6</b>
-</dt><dd>
-</dd><dt><b>k62</b>
-</dt><dd>
-</dd><dt><b>athlon</b>
-</dt><dd>
-</dd><dt><b>athlonxp</b>
-</dt><dd>
-</dd><dt><b>k8</b>
-</dt><dd></dd></dl>
+</dt><dt><b>pentium3</b>
+</dt><dt><b>pentium4</b>
+</dt><dt><b>k6</b>
+</dt><dt><b>k62</b>
+</dt><dt><b>athlon</b>
+</dt><dt><b>athlonxp</b>
+</dt><dt><b>k8</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -652,8 +610,7 @@ ffmpeg - i A.avi - i B.mp4 - i C.mkv - filter_complex "[1:v]hue=s=0,split=2[outv
 </dd><dt><b>-stream_loop</b> <i>number</i> <b>(</b><i>input</i><b>)</b>
 </dt><dd> Set number of times input stream shall be looped. Loop 0 means no loop, loop -1 means infinite loop.
 </dd><dt><b>-c[:</b><i>stream_specifier</i><b>]</b> <i>codec</i> <b>(</b><i>input/output,per-stream</i><b>)</b>
-</dt><dd>
-</dd><dt><b>-codec[:</b><i>stream_specifier</i><b>]</b> <i>codec</i> <b>(</b><i>input/output,per-stream</i><b>)</b>
+</dt><dt><b>-codec[:</b><i>stream_specifier</i><b>]</b> <i>codec</i> <b>(</b><i>input/output,per-stream</i><b>)</b>
 </dt><dd> Select an encoder (when used before an output file) or a decoder (when used before an input file) for one or more streams. <i>codec</i> is the name of a decoder/encoder or a special value <tt>&quot;copy&quot;</tt> (output only) to indicate that the stream is not to be re-encoded. 
  For example 
  <pre>
@@ -709,40 +666,25 @@ ffmpeg - i A.avi - i B.mp4 - i C.mkv - filter_complex "[1:v]hue=s=0,split=2[outv
 </dd><dl>
 <dl>
 <dt><b>default</b>
-</dt><dd>
-</dd><dt><b>dub</b>
-</dt><dd>
-</dd><dt><b>original</b>
-</dt><dd>
-</dd><dt><b>comment</b>
-</dt><dd>
-</dd><dt><b>lyrics</b>
-</dt><dd>
-</dd><dt><b>karaoke</b>
-</dt><dd>
-</dd><dt><b>forced</b>
-</dt><dd>
-</dd><dt><b>hearing_impaired</b>
-</dt><dd>
-</dd><dt><b>visual_impaired</b>
-</dt><dd>
-</dd><dt><b>clean_effects</b>
-</dt><dd>
-</dd><dt><b>attached_pic</b>
-</dt><dd>
-</dd><dt><b>captions</b>
-</dt><dd>
-</dd><dt><b>descriptions</b>
-</dt><dd>
-</dd><dt><b>dependent</b>
-</dt><dd>
-</dd><dt><b>metadata</b>
-</dt><dd></dd></dl>
+</dt><dt><b>dub</b>
+</dt><dt><b>original</b>
+</dt><dt><b>comment</b>
+</dt><dt><b>lyrics</b>
+</dt><dt><b>karaoke</b>
+</dt><dt><b>forced</b>
+</dt><dt><b>hearing_impaired</b>
+</dt><dt><b>visual_impaired</b>
+</dt><dt><b>clean_effects</b>
+</dt><dt><b>attached_pic</b>
+</dt><dt><b>captions</b>
+</dt><dt><b>descriptions</b>
+</dt><dt><b>dependent</b>
+</dt><dt><b>metadata</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  For example, to make the second audio stream the default stream: 
  <pre>
         ffmpeg -i in.mkv -c copy -disposition:a:1 default out.mkv
@@ -872,8 +814,7 @@ ffmpeg - i A.avi - i B.mp4 - i C.mkv - filter_complex "[1:v]hue=s=0,split=2[outv
 </dd><dt><b>-frames[:</b><i>stream_specifier</i><b>]</b> <i>framecount</i> <b>(</b><i>output,per-stream</i><b>)</b>
 </dt><dd> Stop writing to the stream after <i>framecount</i> frames.
 </dd><dt><b>-q[:</b><i>stream_specifier</i><b>]</b> <i>q</i> <b>(</b><i>output,per-stream</i><b>)</b>
-</dt><dd>
-</dd><dt><b>-qscale[:</b><i>stream_specifier</i><b>]</b> <i>q</i> <b>(</b><i>output,per-stream</i><b>)</b>
+</dt><dt><b>-qscale[:</b><i>stream_specifier</i><b>]</b> <i>q</i> <b>(</b><i>output,per-stream</i><b>)</b>
 </dt><dd> Use fixed quality scale (VBR). The meaning of <i>q</i>/<i>qscale</i> is codec-dependent. If <i>qscale</i> is used without a <i>stream_specifier</i> then it applies only to the video stream, this is to maintain compatibility with previous behavior and as specifying the same codec specific value to 2 different codecs that is audio and video generally is not what is intended when no stream_specifier is used.
 </dd><dt><b>-filter[:</b><i>stream_specifier</i><b>]</b> <i>filtergraph</i> <b>(</b><i>output,per-stream</i><b>)</b>
 </dt><dd> Create the filtergraph specified by <i>filtergraph</i> and use it to filter the stream. 
@@ -1008,10 +949,8 @@ ffmpeg - i A.avi - i B.mp4 - i C.mkv - filter_complex "[1:v]hue=s=0,split=2[outv
 </dd><dt><b>-vbsf</b> <i>bitstream_filter</i>
 </dt><dd> Deprecated see -bsf
 </dd><dt><b>-force_key_frames[:</b><i>stream_specifier</i><b>]</b> <i>time</i><b>[,</b><i>time</i><b>...] (</b><i>output,per-stream</i><b>)</b>
-</dt><dd>
-</dd><dt><b>-force_key_frames[:</b><i>stream_specifier</i><b>] expr:</b><i>expr</i> <b>(</b><i>output,per-stream</i><b>)</b>
-</dt><dd>
-</dd><dt><b>-force_key_frames[:</b><i>stream_specifier</i><b>] source (</b><i>output,per-stream</i><b>)</b>
+</dt><dt><b>-force_key_frames[:</b><i>stream_specifier</i><b>] expr:</b><i>expr</i> <b>(</b><i>output,per-stream</i><b>)</b>
+</dt><dt><b>-force_key_frames[:</b><i>stream_specifier</i><b>] source (</b><i>output,per-stream</i><b>)</b>
 </dt><dd> <i>force_key_frames</i> can take arguments of the following form:
 </dd><dl>
 <dl>
@@ -1040,8 +979,7 @@ ffmpeg - i A.avi - i B.mp4 - i C.mkv - filter_complex "[1:v]hue=s=0,split=2[outv
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  For example to force a key frame every 5 seconds, you can specify: 
  <pre>
         -force_key_frames expr:gte(t,n_forced*5)
@@ -1056,8 +994,7 @@ ffmpeg - i A.avi - i B.mp4 - i C.mkv - filter_complex "[1:v]hue=s=0,split=2[outv
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Note that forcing too many keyframes is very harmful for the lookahead algorithms of certain encoders: using fixed-GOP options or similar would be more efficient.</dd></dl>
 
 <dt><b>-copyinkf[:</b><i>stream_specifier</i><b>] (</b><i>output,per-stream</i><b>)</b>
@@ -1081,26 +1018,18 @@ ffmpeg - i A.avi - i B.mp4 - i C.mkv - filter_complex "[1:v]hue=s=0,split=2[outv
 </dd><dl>
 <dl>
 <dt><b>auto</b>
-</dt><dd>
-</dd><dt><b>sw</b>
-</dt><dd>
-</dd><dt><b>hw</b>
-</dt><dd>
-</dd><dt><b>auto_any</b>
-</dt><dd>
-</dd><dt><b>hw_any</b>
-</dt><dd>
-</dd><dt><b>hw2</b>
-</dt><dd>
-</dd><dt><b>hw3</b>
-</dt><dd>
-</dd><dt><b>hw4</b>
-</dt><dd></dd></dl>
+</dt><dt><b>sw</b>
+</dt><dt><b>hw</b>
+</dt><dt><b>auto_any</b>
+</dt><dt><b>hw_any</b>
+</dt><dt><b>hw2</b>
+</dt><dt><b>hw3</b>
+</dt><dt><b>hw4</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  If not specified, <b>auto_any</b> is used. (Note that it may be easier to achieve the desired result for QSV by creating the platform-appropriate subdevice (<b>dxva2</b> or <b>vaapi</b>) and then deriving a QSV device from that.)</dd></dl>
 
 <dt><b>opencl</b>
@@ -1112,34 +1041,22 @@ ffmpeg - i A.avi - i B.mp4 - i C.mkv - filter_complex "[1:v]hue=s=0,split=2[outv
 </dd><dl>
 <dl>
 <dt><b>platform_profile</b>
-</dt><dd>
-</dd><dt><b>platform_version</b>
-</dt><dd>
-</dd><dt><b>platform_name</b>
-</dt><dd>
-</dd><dt><b>platform_vendor</b>
-</dt><dd>
-</dd><dt><b>platform_extensions</b>
-</dt><dd>
-</dd><dt><b>device_name</b>
-</dt><dd>
-</dd><dt><b>device_vendor</b>
-</dt><dd>
-</dd><dt><b>driver_version</b>
-</dt><dd>
-</dd><dt><b>device_version</b>
-</dt><dd>
-</dd><dt><b>device_profile</b>
-</dt><dd>
-</dd><dt><b>device_extensions</b>
-</dt><dd>
-</dd><dt><b>device_type</b>
-</dt><dd></dd></dl>
+</dt><dt><b>platform_version</b>
+</dt><dt><b>platform_name</b>
+</dt><dt><b>platform_vendor</b>
+</dt><dt><b>platform_extensions</b>
+</dt><dt><b>device_name</b>
+</dt><dt><b>device_vendor</b>
+</dt><dt><b>driver_version</b>
+</dt><dt><b>device_version</b>
+</dt><dt><b>device_profile</b>
+</dt><dt><b>device_extensions</b>
+</dt><dt><b>device_type</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The indices and filters must together uniquely select a device. 
  Examples:
 </dd><dl>
@@ -1171,8 +1088,7 @@ ffmpeg - i A.avi - i B.mp4 - i C.mkv - filter_complex "[1:v]hue=s=0,split=2[outv
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Examples:
 </dd><dl>
 <dt><i>-init_hw_device vulkan:1</i>
@@ -1220,8 +1136,7 @@ ffmpeg - i A.avi - i B.mp4 - i C.mkv - filter_complex "[1:v]hue=s=0,split=2[outv
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  This option has no effect if the selected hwaccel is not available or not supported by the chosen decoder. 
  Note that most acceleration methods are intended for playback and will not be faster than software decoding on modern CPUs. Additionally, <b>ffmpeg</b> will usually need to copy the decoded frames from the GPU memory into the system memory, resulting in further performance loss. This option is thus mainly useful for testing.</dd></dl>
 
@@ -1370,8 +1285,7 @@ ffmpeg - i input.mkv - filter_complex "[0:1] [0:2] amerge" - c : a pcm_s16le - c
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  If metadata specifier is omitted, it defaults to global. 
  By default, global metadata is copied from the first input file, per-stream and per-chapter metadata is copied along with streams/chapters. These default mappings are disabled by creating any mapping of the relevant type. A negative file index can be used to create a dummy mapping that just disables automatic copying. 
  For example to copy metadata from the first stream of the input file to global metadata of the output file: 
@@ -1415,8 +1329,7 @@ ffmpeg - i input.mkv - filter_complex "[0:1] [0:2] amerge" - c : a pcm_s16le - c
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Note that the timestamps may be further modified by the muxer, after this. For example, in the case that the format option <b>avoid_negative_ts</b> is enabled. 
  With -map you can select from which stream the timestamps should be taken. You can leave either video or audio unchanged and sync the remaining stream(s) to the unchanged one.</dd></dl>
 
@@ -1455,8 +1368,7 @@ ffmpeg - i input.mkv - filter_complex "[0:1] [0:2] amerge" - c : a pcm_s16le - c
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is -1.</dd></dl>
 
 <dt><b>-enc_time_base[:</b><i>stream_specifier</i><b>]</b> <i>timebase</i> <b>(</b><i>output,per-stream</i><b>)</b>
@@ -1475,8 +1387,7 @@ ffmpeg - i input.mkv - filter_complex "[0:1] [0:2] amerge" - c : a pcm_s16le - c
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is 0.</dd></dl>
 
 <dt><b>-bitexact (</b><i>input/output</i><b>)</b>
@@ -2467,8 +2378,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>between(x, min, max)</b>
 </dt><dd> Return 1 if <i>x</i> is greater than or equal to <i>min</i> and lesser than or equal to <i>max</i>, 0 otherwise.
 </dd><dt><b>bitand(x, y)</b>
-</dt><dd>
-</dd><dt><b>bitor(x, y)</b>
+</dt><dt><b>bitor(x, y)</b>
 </dt><dd> Compute bitwise and/or operation on <i>x</i> and <i>y</i>. 
  The results of the evaluation of <i>x</i> and <i>y</i> are converted to integers before executing the bitwise operation. 
  Note that both the conversion to integer and the conversion back to floating point can lose precision. Beware of unexpected results for large numbers (usually 2^53 and larger).
@@ -2529,8 +2439,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>pow(x, y)</b>
 </dt><dd> Compute the power of <i>x</i> elevated <i>y</i>, it is equivalent to &quot;(<i>x</i>)^(<i>y</i>)&quot;.
 </dd><dt><b>print(t)</b>
-</dt><dd>
-</dd><dt><b>print(t, l)</b>
+</dt><dt><b>print(t, l)</b>
 </dt><dd> Print the value of expression <i>t</i> with loglevel <i>l</i>. If <i>l</i> is not specified then a default log level is used. Returns the value of the expression printed. 
  Prints t with loglevel l
 </dd><dt><b>random(x)</b>
@@ -2558,8 +2467,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>tanh(x)</b>
 </dt><dd> Compute hyperbolic tangent of <i>x</i>.
 </dd><dt><b>taylor(expr, x)</b>
-</dt><dd>
-</dd><dt><b>taylor(expr, x, id)</b>
+</dt><dt><b>taylor(expr, x, id)</b>
 </dt><dd> Evaluate a Taylor series at <i>x</i>, given an expression representing the <tt>&quot;ld(id)&quot;</tt>-th derivative of a function at 0. 
  When the series does not converge the result is undefined. 
  <i>ld(id)</i> is used to represent the derivative order in <i>expr</i>, which means that the given expression will be evaluated multiple times with various input values that the expression can access through <tt>&quot;ld(id)&quot;</tt>. If <i>id</i> is not specified then 0 is assumed. 
@@ -2728,8 +2636,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>frame_number</b> <i>integer</i>
 </dt><dd> Set the frame number.
 </dd><dt><b>delay</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>qcomp</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>qcomp</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd> Set video quantizer scale compression (VBR). It is used as a constant in the ratecontrol equation. Recommended range for default rc_eq: 0.0-1.0.
 </dd><dt><b>qblur</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd> Set video quantizer scale blur (VBR).
@@ -2752,56 +2659,40 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>ps</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd> Set RTP payload size in bytes.
 </dd><dt><b>mv_bits</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>header_bits</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>i_tex_bits</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>p_tex_bits</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>i_count</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>p_count</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>skip_count</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>misc_bits</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>frame_bits</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>codec_tag</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>bug</b> <i>flags</i> <b>(</b><i>decoding,video</i><b>)</b>
+</dt><dt><b>header_bits</b> <i>integer</i>
+</dt><dt><b>i_tex_bits</b> <i>integer</i>
+</dt><dt><b>p_tex_bits</b> <i>integer</i>
+</dt><dt><b>i_count</b> <i>integer</i>
+</dt><dt><b>p_count</b> <i>integer</i>
+</dt><dt><b>skip_count</b> <i>integer</i>
+</dt><dt><b>misc_bits</b> <i>integer</i>
+</dt><dt><b>frame_bits</b> <i>integer</i>
+</dt><dt><b>codec_tag</b> <i>integer</i>
+</dt><dt><b>bug</b> <i>flags</i> <b>(</b><i>decoding,video</i><b>)</b>
 </dt><dd> Workaround not auto detected encoder bugs. 
 
  Possible values:
 </dd><dl>
 <dl>
 <dt><b>autodetect</b>
-</dt><dd>
-</dd><dt><b>xvid_ilace</b>
+</dt><dt><b>xvid_ilace</b>
 </dt><dd> Xvid interlacing bug (autodetected if fourcc==XVIX)
 </dd><dt><b>ump4</b>
 </dt><dd> (autodetected if fourcc==UMP4)
 </dd><dt><b>no_padding</b>
 </dt><dd> padding bug (autodetected)
 </dd><dt><b>amv</b>
-</dt><dd>
-</dd><dt><b>qpel_chroma</b>
-</dt><dd>
-</dd><dt><b>std_qpel</b>
+</dt><dt><b>qpel_chroma</b>
+</dt><dt><b>std_qpel</b>
 </dt><dd> old standard qpel (autodetected per fourcc/version)
 </dd><dt><b>qpel_chroma2</b>
-</dt><dd>
-</dd><dt><b>direct_blocksize</b>
+</dt><dt><b>direct_blocksize</b>
 </dt><dd> direct-qpel-blocksize bug (autodetected per fourcc/version)
 </dd><dt><b>edge</b>
 </dt><dd> edge padding bug (autodetected per fourcc/version)
 </dd><dt><b>hpel_chroma</b>
-</dt><dd>
-</dd><dt><b>dc_clip</b>
-</dt><dd>
-</dd><dt><b>ms</b>
+</dt><dt><b>dc_clip</b>
+</dt><dt><b>ms</b>
 </dt><dd> Workaround various bugs in microsoft broken decoders.
 </dd><dt><b>trunc</b>
 </dt><dd> trancated frames</dd></dl>
@@ -2821,8 +2712,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>strict</b>
 </dt><dd> strictly conform to all the things in the spec no matter what consequences
 </dd><dt><b>normal</b>
-</dt><dd>
-</dd><dt><b>unofficial</b>
+</dt><dt><b>unofficial</b>
 </dt><dd> allow unofficial extensions
 </dd><dt><b>experimental</b>
 </dt><dd> allow non standardized experimental things, experimental (unfinished/work in progress/not well tested) decoders and encoders. Note: experimental decoders can pose a security risk, do not use this for decoding untrusted input.</dd></dl>
@@ -2861,14 +2751,11 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dl>
 
 <dt><b>has_b_frames</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>block_align</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>mpeg_quant</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>block_align</b> <i>integer</i>
+</dt><dt><b>mpeg_quant</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd> Use MPEG quantizers instead of H.263.
 </dd><dt><b>rc_override_count</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>maxrate</b> <i>integer</i> <b>(</b><i>encoding,audio,video</i><b>)</b>
+</dt><dt><b>maxrate</b> <i>integer</i> <b>(</b><i>encoding,audio,video</i><b>)</b>
 </dt><dd> Set max bitrate tolerance (in bits/s). Requires bufsize to be set.
 </dd><dt><b>minrate</b> <i>integer</i> <b>(</b><i>encoding,audio,video</i><b>)</b>
 </dt><dd> Set min bitrate tolerance (in bits/s). Most useful in setting up a CBR encode. It is of little use elsewise.
@@ -2891,10 +2778,8 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>int</b>
 </dt><dd> accurate integer
 </dd><dt><b>mmx</b>
-</dt><dd>
-</dd><dt><b>altivec</b>
-</dt><dd>
-</dd><dt><b>faan</b>
+</dt><dt><b>altivec</b>
+</dt><dt><b>faan</b>
 </dt><dd> floating point AAN DCT</dd></dl>
 </dl>
 
@@ -2918,32 +2803,20 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>auto</b>
-</dt><dd>
-</dd><dt><b>int</b>
-</dt><dd>
-</dd><dt><b>simple</b>
-</dt><dd>
-</dd><dt><b>simplemmx</b>
-</dt><dd>
-</dd><dt><b>simpleauto</b>
+</dt><dt><b>int</b>
+</dt><dt><b>simple</b>
+</dt><dt><b>simplemmx</b>
+</dt><dt><b>simpleauto</b>
 </dt><dd> Automatically pick a IDCT compatible with the simple one
 </dd><dt><b>arm</b>
-</dt><dd>
-</dd><dt><b>altivec</b>
-</dt><dd>
-</dd><dt><b>sh4</b>
-</dt><dd>
-</dd><dt><b>simplearm</b>
-</dt><dd>
-</dd><dt><b>simplearmv5te</b>
-</dt><dd>
-</dd><dt><b>simplearmv6</b>
-</dt><dd>
-</dd><dt><b>simpleneon</b>
-</dt><dd>
-</dd><dt><b>xvid</b>
-</dt><dd>
-</dd><dt><b>faani</b>
+</dt><dt><b>altivec</b>
+</dt><dt><b>sh4</b>
+</dt><dt><b>simplearm</b>
+</dt><dt><b>simplearmv5te</b>
+</dt><dt><b>simplearmv6</b>
+</dt><dt><b>simpleneon</b>
+</dt><dt><b>xvid</b>
+</dt><dt><b>faani</b>
 </dt><dd> floating point AAN IDCT</dd></dl>
 </dl>
 
@@ -2951,8 +2824,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dl>
 
 <dt><b>slice_count</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>ec</b> <i>flags</i> <b>(</b><i>decoding,video</i><b>)</b>
+</dt><dt><b>ec</b> <i>flags</i> <b>(</b><i>decoding,video</i><b>)</b>
 </dt><dd> Set error concealment strategy. 
 
  Possible values:
@@ -2970,19 +2842,16 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dl>
 
 <dt><b>bits_per_coded_sample</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>pred</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>pred</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd> Set prediction method. 
 
  Possible values:
 </dd><dl>
 <dl>
 <dt><b>left</b>
-</dt><dd>
-</dd><dt><b>plane</b>
-</dt><dd>
-</dd><dt><b>median</b>
-</dt><dd></dd></dl>
+</dt><dt><b>plane</b>
+</dt><dt><b>median</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -3003,26 +2872,21 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>rc</b>
 </dt><dd> rate control
 </dd><dt><b>bitstream</b>
-</dt><dd>
-</dd><dt><b>mb_type</b>
+</dt><dt><b>mb_type</b>
 </dt><dd> macroblock (MB) type
 </dd><dt><b>qp</b>
 </dt><dd> per-block quantization parameter (QP)
 </dd><dt><b>dct_coeff</b>
-</dt><dd>
-</dd><dt><b>green_metadata</b>
+</dt><dt><b>green_metadata</b>
 </dt><dd> display complexity metadata for the upcoming frame, GoP or for a given duration.
 </dd><dt><b>skip</b>
-</dt><dd>
-</dd><dt><b>startcode</b>
-</dt><dd>
-</dd><dt><b>er</b>
+</dt><dt><b>startcode</b>
+</dt><dt><b>er</b>
 </dt><dd> error recognition
 </dd><dt><b>mmco</b>
 </dt><dd> memory management control operations (H.264)
 </dd><dt><b>bugs</b>
-</dt><dd>
-</dd><dt><b>buffers</b>
+</dt><dt><b>buffers</b>
 </dt><dd> picture buffer allocations
 </dd><dt><b>thread_ops</b>
 </dt><dd> threading operations
@@ -3066,9 +2930,8 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>w97</b>
 </dt><dd> 9/7 wavelet, only used in snow
 </dd><dt><b>dctmax</b>
-</dt><dd>
-</dd><dt><b>chroma</b>
-</dt><dd></dd></dl>
+</dt><dt><b>chroma</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -3107,9 +2970,8 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>w97</b>
 </dt><dd> 9/7 wavelet, only used in snow
 </dd><dt><b>dctmax</b>
-</dt><dd>
-</dd><dt><b>chroma</b>
-</dt><dd></dd></dl>
+</dt><dt><b>chroma</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -3148,9 +3010,8 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>w97</b>
 </dt><dd> 9/7 wavelet, only used in snow
 </dd><dt><b>dctmax</b>
-</dt><dd>
-</dd><dt><b>chroma</b>
-</dt><dd></dd></dl>
+</dt><dt><b>chroma</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -3189,9 +3050,8 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>w97</b>
 </dt><dd> 9/7 wavelet, only used in snow
 </dd><dt><b>dctmax</b>
-</dt><dd>
-</dd><dt><b>chroma</b>
-</dt><dd></dd></dl>
+</dt><dt><b>chroma</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -3259,9 +3119,8 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>w97</b>
 </dt><dd> 9/7 wavelet, only used in snow
 </dd><dt><b>dctmax</b>
-</dt><dd>
-</dd><dt><b>chroma</b>
-</dt><dd></dd></dl>
+</dt><dt><b>chroma</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -3274,8 +3133,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>me_range</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd> Set limit motion vectors range (1023 for DivX player).
 </dd><dt><b>global_quality</b> <i>integer</i> <b>(</b><i>encoding,audio,video</i><b>)</b>
-</dt><dd>
-</dd><dt><b>coder</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>coder</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd> Possible values:
 </dd><dl>
 <dl>
@@ -3295,8 +3153,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 <dt><b>context</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd> Set context model.
 </dd><dt><b>slice_flags</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>mbd</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>mbd</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd> Set macroblock decision algorithm (high quality mode). 
 
  Possible values:
@@ -3374,8 +3231,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>auto</b>.</dd></dl>
 
 <dt><b>dc</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
@@ -3393,7 +3249,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>unknown</b>
-</dt><dd></dd></dl>
+</dt></dl>
 </dl>
 
 <dl>
@@ -3440,9 +3296,8 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>w97</b>
 </dt><dd> 9/7 wavelet, only used in snow
 </dd><dt><b>dctmax</b>
-</dt><dd>
-</dd><dt><b>chroma</b>
-</dt><dd></dd></dl>
+</dt><dt><b>chroma</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -3455,10 +3310,8 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>mepc</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd> Set motion estimation bitrate penalty compensation (1.0 = 256).
 </dd><dt><b>skip_loop_filter</b> <i>integer</i> <b>(</b><i>decoding,video</i><b>)</b>
-</dt><dd>
-</dd><dt><b>skip_idct</b> <i>integer</i> <b>(</b><i>decoding,video</i><b>)</b>
-</dt><dd>
-</dd><dt><b>skip_frame</b> <i>integer</i> <b>(</b><i>decoding,video</i><b>)</b>
+</dt><dt><b>skip_idct</b> <i>integer</i> <b>(</b><i>decoding,video</i><b>)</b>
+</dt><dt><b>skip_frame</b> <i>integer</i> <b>(</b><i>decoding,video</i><b>)</b>
 </dt><dd> Make decoder discard processing depending on the frame type selected by the option value. 
 
  <b>skip_loop_filter</b> skips frame loop filtering, <b>skip_idct</b> skips frame IDCT/dequantization, <b>skip_frame</b> skips decoding. 
@@ -3483,8 +3336,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>default</b>.</dd></dl>
 
 <dt><b>bidir_refine</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
@@ -3500,30 +3352,22 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>trellis</b> <i>integer</i> <b>(</b><i>encoding,audio,video</i><b>)</b>
 </dt><dd> Set rate-distortion optimal quantization.
 </dd><dt><b>mv0_threshold</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
-</dt><dd>
-</dd><dt><b>b_sensitivity</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>b_sensitivity</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd> Adjust sensitivity of b_frame_strategy 1.
 </dd><dt><b>compression_level</b> <i>integer</i> <b>(</b><i>encoding,audio,video</i><b>)</b>
-</dt><dd>
-</dd><dt><b>min_prediction_order</b> <i>integer</i> <b>(</b><i>encoding,audio</i><b>)</b>
-</dt><dd>
-</dd><dt><b>max_prediction_order</b> <i>integer</i> <b>(</b><i>encoding,audio</i><b>)</b>
-</dt><dd>
-</dd><dt><b>timecode_frame_start</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>min_prediction_order</b> <i>integer</i> <b>(</b><i>encoding,audio</i><b>)</b>
+</dt><dt><b>max_prediction_order</b> <i>integer</i> <b>(</b><i>encoding,audio</i><b>)</b>
+</dt><dt><b>timecode_frame_start</b> <i>integer</i> <b>(</b><i>encoding,video</i><b>)</b>
 </dt><dd> Set GOP timecode frame start number, in non drop frame format.
 </dd><dt><b>bits_per_raw_sample</b> <i>integer</i>
-</dt><dd>
-</dd><dt><b>channel_layout</b> <i>integer</i> <b>(</b><i>decoding/encoding,audio</i><b>)</b>
+</dt><dt><b>channel_layout</b> <i>integer</i> <b>(</b><i>decoding/encoding,audio</i><b>)</b>
 </dt><dd> Possible values:
 </dd><dt><b>request_channel_layout</b> <i>integer</i> <b>(</b><i>decoding,audio</i><b>)</b>
 </dt><dd> Possible values:
 </dd><dt><b>rc_max_vbv_use</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
-</dt><dd>
-</dd><dt><b>rc_min_vbv_use</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
-</dt><dd>
-</dd><dt><b>ticks_per_frame</b> <i>integer</i> <b>(</b><i>decoding/encoding,audio,video</i><b>)</b>
-</dt><dd>
-</dd><dt><b>color_primaries</b> <i>integer</i> <b>(</b><i>decoding/encoding,video</i><b>)</b>
+</dt><dt><b>rc_min_vbv_use</b> <i>float</i> <b>(</b><i>encoding,video</i><b>)</b>
+</dt><dt><b>ticks_per_frame</b> <i>integer</i> <b>(</b><i>decoding/encoding,audio,video</i><b>)</b>
+</dt><dt><b>color_primaries</b> <i>integer</i> <b>(</b><i>decoding/encoding,video</i><b>)</b>
 </dt><dd> Possible values:
 </dd><dl>
 <dl>
@@ -3542,8 +3386,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>bt2020</b>
 </dt><dd> BT.2020
 </dd><dt><b>smpte428</b>
-</dt><dd>
-</dd><dt><b>smpte428_1</b>
+</dt><dt><b>smpte428_1</b>
 </dt><dd> SMPTE ST 428-1
 </dd><dt><b>smpte431</b>
 </dt><dd> SMPTE 431-2
@@ -3573,38 +3416,30 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>linear</b>
 </dt><dd> Linear
 </dd><dt><b>log</b>
-</dt><dd>
-</dd><dt><b>log100</b>
+</dt><dt><b>log100</b>
 </dt><dd> Log
 </dd><dt><b>log_sqrt</b>
-</dt><dd>
-</dd><dt><b>log316</b>
+</dt><dt><b>log316</b>
 </dt><dd> Log square root
 </dd><dt><b>iec61966_2_4</b>
-</dt><dd>
-</dd><dt><b>iec61966-2-4</b>
+</dt><dt><b>iec61966-2-4</b>
 </dt><dd> IEC 61966-2-4
 </dd><dt><b>bt1361</b>
-</dt><dd>
-</dd><dt><b>bt1361e</b>
+</dt><dt><b>bt1361e</b>
 </dt><dd> BT.1361
 </dd><dt><b>iec61966_2_1</b>
-</dt><dd>
-</dd><dt><b>iec61966-2-1</b>
+</dt><dt><b>iec61966-2-1</b>
 </dt><dd> IEC 61966-2-1
 </dd><dt><b>bt2020_10</b>
-</dt><dd>
-</dd><dt><b>bt2020_10bit</b>
+</dt><dt><b>bt2020_10bit</b>
 </dt><dd> BT.2020 - 10 bit
 </dd><dt><b>bt2020_12</b>
-</dt><dd>
-</dd><dt><b>bt2020_12bit</b>
+</dt><dt><b>bt2020_12bit</b>
 </dt><dd> BT.2020 - 12 bit
 </dd><dt><b>smpte2084</b>
 </dt><dd> SMPTE ST 2084
 </dd><dt><b>smpte428</b>
-</dt><dd>
-</dd><dt><b>smpte428_1</b>
+</dt><dt><b>smpte428_1</b>
 </dt><dd> SMPTE ST 428-1
 </dd><dt><b>arib-std-b67</b>
 </dt><dd> ARIB STD-B67</dd></dl>
@@ -3632,12 +3467,10 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>ycocg</b>
 </dt><dd> YCOCG
 </dd><dt><b>bt2020nc</b>
-</dt><dd>
-</dd><dt><b>bt2020_ncl</b>
+</dt><dt><b>bt2020_ncl</b>
 </dt><dd> BT.2020 NCL
 </dd><dt><b>bt2020c</b>
-</dt><dd>
-</dd><dt><b>bt2020_cl</b>
+</dt><dt><b>bt2020_cl</b>
 </dt><dd> BT.2020 CL
 </dd><dt><b>smpte2085</b>
 </dt><dd> SMPTE 2085
@@ -3657,12 +3490,10 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>tv</b>
-</dt><dd>
-</dd><dt><b>mpeg</b>
+</dt><dt><b>mpeg</b>
 </dt><dd> MPEG (219*2^(n-8))
 </dd><dt><b>pc</b>
-</dt><dd>
-</dd><dt><b>jpeg</b>
+</dt><dt><b>jpeg</b>
 </dt><dd> JPEG (2^n-1)</dd></dl>
 </dl>
 
@@ -3674,17 +3505,12 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>left</b>
-</dt><dd>
-</dd><dt><b>center</b>
-</dt><dd>
-</dd><dt><b>topleft</b>
-</dt><dd>
-</dd><dt><b>top</b>
-</dt><dd>
-</dd><dt><b>bottomleft</b>
-</dt><dd>
-</dd><dt><b>bottom</b>
-</dt><dd></dd></dl>
+</dt><dt><b>center</b>
+</dt><dt><b>topleft</b>
+</dt><dt><b>top</b>
+</dt><dt><b>bottomleft</b>
+</dt><dt><b>bottom</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -3710,8 +3536,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>slice+frame</b>.</dd></dl>
 
 <dt><b>audio_service_type</b> <i>integer</i> <b>(</b><i>encoding,audio</i><b>)</b>
@@ -3746,8 +3571,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 <dt><b>request_sample_fmt</b> <i>sample_fmt</i> <b>(</b><i>decoding,audio</i><b>)</b>
 </dt><dd> Set sample format audio decoders should prefer. Default value is <tt>&quot;none&quot;</tt>.
 </dd><dt><b>pkt_timebase</b> <i>rational number</i>
-</dt><dd>
-</dd><dt><b>sub_charenc</b> <i>encoding</i> <b>(</b><i>decoding,subtitles</i><b>)</b>
+</dt><dt><b>sub_charenc</b> <i>encoding</i> <b>(</b><i>decoding,subtitles</i><b>)</b>
 </dt><dd> Set the input subtitles character encoding.
 </dd><dt><b>field_order</b> <i>field_order</i> <b>(</b><i>video</i><b>)</b>
 </dt><dd> Set/override the field order of the video. Possible values:
@@ -3989,8 +3813,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
  <i>Options</i>
 <dl>
 <dt><b>compute_clut</b>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt><b>-1</b>
 </dt><dd> Compute clut if no matching CLUT is in the stream.
@@ -4133,8 +3956,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  If this option is unspecified it is set to <b>aac_low</b>.</dd></dl>
 </dl>
 
@@ -4153,13 +3975,10 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
  These parameters are described in detail in several publicly-available documents.
 <dl>
 <dt>*&lt;&lt;<b><a rel="nofollow" HREF="http://www.atsc.org/cms/standards/a_52-2010.pdf">http://www.atsc.org/cms/standards/a_52-2010.pdf</a></b>&gt;&gt;
-</dt><dd>
-</dd><dt>*&lt;&lt;<b><a rel="nofollow" HREF="http://www.atsc.org/cms/standards/a_54a_with_corr_1.pdf">http://www.atsc.org/cms/standards/a_54a_with_corr_1.pdf</a></b>&gt;&gt;
-</dt><dd>
-</dd><dt>*&lt;&lt;<b><a rel="nofollow" HREF="http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/18_Metadata.Guide.pdf">http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/18_Metadata.Guide.pdf</a></b>&gt;&gt;
-</dt><dd>
-</dd><dt>*&lt;&lt;<b><a rel="nofollow" HREF="http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/46_DDEncodingGuidelines.pdf">http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/46_DDEncodingGuidelines.pdf</a></b>&gt;&gt;
-</dt><dd></dd></dl>
+</dt><dt>*&lt;&lt;<b><a rel="nofollow" HREF="http://www.atsc.org/cms/standards/a_54a_with_corr_1.pdf">http://www.atsc.org/cms/standards/a_54a_with_corr_1.pdf</a></b>&gt;&gt;
+</dt><dt>*&lt;&lt;<b><a rel="nofollow" HREF="http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/18_Metadata.Guide.pdf">http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/18_Metadata.Guide.pdf</a></b>&gt;&gt;
+</dt><dt>*&lt;&lt;<b><a rel="nofollow" HREF="http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/46_DDEncodingGuidelines.pdf">http://www.dolby.com/uploadedFiles/zz-_Shared_Assets/English_PDFs/Professional/46_DDEncodingGuidelines.pdf</a></b>&gt;&gt;
+</dt></dl>
  
 
  Metadata Control Options
@@ -4224,16 +4043,13 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>0</b>
-</dt><dd>
-</dd><dt><b>notindicated</b>
+</dt><dt><b>notindicated</b>
 </dt><dd> Not Indicated (default)
 </dd><dt><b>1</b>
-</dt><dd>
-</dd><dt><b>large</b>
+</dt><dt><b>large</b>
 </dt><dd> Large Room
 </dd><dt><b>2</b>
-</dt><dd>
-</dd><dt><b>small</b>
+</dt><dt><b>small</b>
 </dt><dd> Small Room</dd></dl>
 </dl>
 
@@ -4249,12 +4065,10 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>0</b>
-</dt><dd>
-</dd><dt><b>off</b>
+</dt><dt><b>off</b>
 </dt><dd> No Copyright Exists (default)
 </dd><dt><b>1</b>
-</dt><dd>
-</dd><dt><b>on</b>
+</dt><dt><b>on</b>
 </dt><dd> Copyright Exists</dd></dl>
 </dl>
 
@@ -4268,16 +4082,13 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>0</b>
-</dt><dd>
-</dd><dt><b>notindicated</b>
+</dt><dt><b>notindicated</b>
 </dt><dd> Not Indicated (default)
 </dd><dt><b>1</b>
-</dt><dd>
-</dd><dt><b>off</b>
+</dt><dt><b>off</b>
 </dt><dd> Not Dolby Surround Encoded
 </dd><dt><b>2</b>
-</dt><dd>
-</dd><dt><b>on</b>
+</dt><dt><b>on</b>
 </dt><dd> Dolby Surround Encoded</dd></dl>
 </dl>
 
@@ -4289,12 +4100,10 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>0</b>
-</dt><dd>
-</dd><dt><b>off</b>
+</dt><dt><b>off</b>
 </dt><dd> Not Original Source
 </dd><dt><b>1</b>
-</dt><dd>
-</dd><dt><b>on</b>
+</dt><dt><b>on</b>
 </dt><dd> Original Source (default)</dd></dl>
 </dl>
 
@@ -4314,16 +4123,13 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>0</b>
-</dt><dd>
-</dd><dt><b>notindicated</b>
+</dt><dt><b>notindicated</b>
 </dt><dd> Not Indicated (default)
 </dd><dt><b>1</b>
-</dt><dd>
-</dd><dt><b>ltrt</b>
+</dt><dt><b>ltrt</b>
 </dt><dd> Lt/Rt Downmix Preferred
 </dd><dt><b>2</b>
-</dt><dd>
-</dd><dt><b>loro</b>
+</dt><dt><b>loro</b>
 </dt><dd> Lo/Ro Downmix Preferred</dd></dl>
 </dl>
 
@@ -4427,16 +4233,13 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>0</b>
-</dt><dd>
-</dd><dt><b>notindicated</b>
+</dt><dt><b>notindicated</b>
 </dt><dd> Not Indicated (default)
 </dd><dt><b>1</b>
-</dt><dd>
-</dd><dt><b>on</b>
+</dt><dt><b>on</b>
 </dt><dd> Dolby Surround EX Off
 </dd><dt><b>2</b>
-</dt><dd>
-</dd><dt><b>off</b>
+</dt><dt><b>off</b>
 </dt><dd> Dolby Surround EX On</dd></dl>
 </dl>
 
@@ -4448,16 +4251,13 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>0</b>
-</dt><dd>
-</dd><dt><b>notindicated</b>
+</dt><dt><b>notindicated</b>
 </dt><dd> Not Indicated (default)
 </dd><dt><b>1</b>
-</dt><dd>
-</dd><dt><b>on</b>
+</dt><dt><b>on</b>
 </dt><dd> Dolby Headphone Off
 </dd><dt><b>2</b>
-</dt><dd>
-</dd><dt><b>off</b>
+</dt><dt><b>off</b>
 </dt><dd> Dolby Headphone On</dd></dl>
 </dl>
 
@@ -4469,12 +4269,10 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>0</b>
-</dt><dd>
-</dd><dt><b>standard</b>
+</dt><dt><b>standard</b>
 </dt><dd> Standard A/D Converter (default)
 </dd><dt><b>1</b>
-</dt><dd>
-</dd><dt><b>hdcd</b>
+</dt><dt><b>hdcd</b>
 </dt><dd> HDCD A/D Converter</dd></dl>
 </dl>
 
@@ -4500,16 +4298,13 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>-1</b>
-</dt><dd>
-</dd><dt><b>auto</b>
+</dt><dt><b>auto</b>
 </dt><dd> Selected by Encoder (default)
 </dd><dt><b>0</b>
-</dt><dd>
-</dd><dt><b>off</b>
+</dt><dt><b>off</b>
 </dt><dd> Disable Channel Coupling
 </dd><dt><b>1</b>
-</dt><dd>
-</dd><dt><b>on</b>
+</dt><dt><b>on</b>
 </dt><dd> Enable Channel Coupling</dd></dl>
 </dl>
 
@@ -4521,8 +4316,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>-1</b>
-</dt><dd>
-</dd><dt><b>auto</b>
+</dt><dt><b>auto</b>
 </dt><dd> Selected by Encoder (default)</dd></dl>
 </dl>
 
@@ -4553,9 +4347,8 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>fixed</b>
 </dt><dd> fixed LPC coefficients
 </dd><dt><b>levinson</b>
-</dt><dd>
-</dd><dt><b>cholesky</b>
-</dt><dd></dd></dl>
+</dt><dt><b>cholesky</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -4568,21 +4361,16 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>max_partition_order</b>
 </dt><dd> The maximum partition order
 </dd><dt><b>prediction_order_method</b>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt><b>estimation</b>
-</dt><dd>
-</dd><dt><b>2level</b>
-</dt><dd>
-</dd><dt><b>4level</b>
-</dt><dd>
-</dd><dt><b>8level</b>
-</dt><dd>
-</dd><dt><b>search</b>
+</dt><dt><b>2level</b>
+</dt><dt><b>4level</b>
+</dt><dt><b>8level</b>
+</dt><dt><b>search</b>
 </dt><dd> Bruteforce search
 </dd><dt><b>log</b>
-</dt><dd></dd></dl>
+</dt></dl>
 </dl>
 
 <dl>
@@ -4597,11 +4385,9 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>indep</b>
 </dt><dd> Channels are independently coded
 </dd><dt><b>left_side</b>
-</dt><dd>
-</dd><dt><b>right_side</b>
-</dt><dd>
-</dd><dt><b>mid_side</b>
-</dt><dd></dd></dl>
+</dt><dt><b>right_side</b>
+</dt><dt><b>mid_side</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -4674,8 +4460,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  If not specified it is set to <b>aac_low</b>.</dd></dl>
 </dl>
  
@@ -4708,8 +4493,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>default</b>.</dd></dl>
 
 <dt><b>latm</b>
@@ -4743,8 +4527,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is 0.</dd></dl>
 </dl>
  
@@ -4804,21 +4587,14 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>4750</b>
-</dt><dd>
-</dd><dt><b>5150</b>
-</dt><dd>
-</dd><dt><b>5900</b>
-</dt><dd>
-</dd><dt><b>6700</b>
-</dt><dd>
-</dd><dt><b>7400</b>
-</dt><dd>
-</dd><dt><b>7950</b>
-</dt><dd>
-</dd><dt><b>10200</b>
-</dt><dd>
-</dd><dt><b>12200</b>
-</dt><dd></dd></dl>
+</dt><dt><b>5150</b>
+</dt><dt><b>5900</b>
+</dt><dt><b>6700</b>
+</dt><dt><b>7400</b>
+</dt><dt><b>7950</b>
+</dt><dt><b>10200</b>
+</dt><dt><b>12200</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -4966,23 +4742,15 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>6600</b>
-</dt><dd>
-</dd><dt><b>8850</b>
-</dt><dd>
-</dd><dt><b>12650</b>
-</dt><dd>
-</dd><dt><b>14250</b>
-</dt><dd>
-</dd><dt><b>15850</b>
-</dt><dd>
-</dd><dt><b>18250</b>
-</dt><dd>
-</dd><dt><b>19850</b>
-</dt><dd>
-</dd><dt><b>23050</b>
-</dt><dd>
-</dd><dt><b>23850</b>
-</dt><dd></dd></dl>
+</dt><dt><b>8850</b>
+</dt><dt><b>12650</b>
+</dt><dt><b>14250</b>
+</dt><dt><b>15850</b>
+</dt><dt><b>18250</b>
+</dt><dt><b>19850</b>
+</dt><dt><b>23050</b>
+</dt><dt><b>23850</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -5053,7 +4821,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dt><dd> For this encoder, the range for this option is between 128 and 131072. Default is automatically decided based on sample rate and number of channel. 
  For the complete formula of calculating default, see <i>libavcodec/wavpackenc.c</i>.
 </dd><dt><b>compression_level (</b><i>-f</i><b>,</b> <i>-h</i><b>,</b> <i>-hh</i><b>, and</b> <i>-x</i><b>)</b>
-</dt><dd></dd></dl>
+</dt></dl>
  
 
  Private options
@@ -5134,16 +4902,13 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>hap</b>
-</dt><dd>
-</dd><dt><b>hap_alpha</b>
-</dt><dd>
-</dd><dt><b>hap_q</b>
-</dt><dd></dd></dl>
+</dt><dt><b>hap_alpha</b>
+</dt><dt><b>hap_q</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>hap</b>.</dd></dl>
 
 <dt><b>chunks</b> <i>integer</i>
@@ -5155,14 +4920,12 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>none</b>
-</dt><dd>
-</dd><dt><b>snappy</b>
-</dt><dd></dd></dl>
+</dt><dt><b>snappy</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>snappy</b>.</dd></dl>
 </dl>
 
@@ -5183,14 +4946,12 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>dwt97int (Lossy)</b>
-</dt><dd>
-</dd><dt><b>dwt53 (Lossless)</b>
-</dt><dd></dd></dl>
+</dt><dt><b>dwt53 (Lossless)</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;dwt97int&quot;</tt></dd></dl>
 
 <dt><b>sop</b> <i>boolean</i>
@@ -5202,20 +4963,15 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>lrcp</b>
-</dt><dd>
-</dd><dt><b>rlcp</b>
-</dt><dd>
-</dd><dt><b>rpcl</b>
-</dt><dd>
-</dd><dt><b>pcrl</b>
-</dt><dd>
-</dd><dt><b>cprl</b>
-</dt><dd></dd></dl>
+</dt><dt><b>rlcp</b>
+</dt><dt><b>rpcl</b>
+</dt><dt><b>pcrl</b>
+</dt><dt><b>cprl</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Set to <tt>&quot;lrcp&quot;</tt> by default.</dd></dl>
 
 <dt><b>layer_rates</b> <i>string</i>
@@ -5314,9 +5070,8 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>psnr (</b><i>0</i><b>)</b>
-</dt><dd>
-</dd><dt><b>ssim (</b><i>1</i><b>)</b>
-</dt><dd></dd></dl>
+</dt><dt><b>ssim (</b><i>1</i><b>)</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -5333,8 +5088,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Not enabled by default.</dd></dl>
 
 <dt><b>crf</b>
@@ -5533,8 +5287,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>auto</b>.</dd></dl>
 
 <dt><b>loopfilter</b>
@@ -5603,14 +5356,10 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 <dt><b>b (</b><i>target-bitrate</i><b>)</b>
 </dt><dd> Set bitrate in bits/s. Note that FFmpeg's <b>b</b> option is expressed in bits/s, while <b>vpxenc</b>'s <b>target-bitrate</b> is in kilobits/s.
 </dd><dt><b>g (</b><i>kf-max-dist</i><b>)</b>
-</dt><dd>
-</dd><dt><b>keyint_min (</b><i>kf-min-dist</i><b>)</b>
-</dt><dd>
-</dd><dt><b>qmin (</b><i>min-q</i><b>)</b>
-</dt><dd>
-</dd><dt><b>qmax (</b><i>max-q</i><b>)</b>
-</dt><dd>
-</dd><dt><b>bufsize (</b><i>buf-sz</i><b>,</b> <i>buf-optimal-sz</i><b>)</b>
+</dt><dt><b>keyint_min (</b><i>kf-min-dist</i><b>)</b>
+</dt><dt><b>qmin (</b><i>min-q</i><b>)</b>
+</dt><dt><b>qmax (</b><i>max-q</i><b>)</b>
+</dt><dt><b>bufsize (</b><i>buf-sz</i><b>,</b> <i>buf-optimal-sz</i><b>)</b>
 </dt><dd> Set ratecontrol buffer size (in bits). Note <b>vpxenc</b>'s options are specified in milliseconds, the libvpx wrapper converts this value as follows: <tt>&quot;buf-sz = bufsize * 1000 / bitrate&quot;</tt>, <tt>&quot;buf-optimal-sz = bufsize * 1000 / bitrate * 5 / 6&quot;</tt>.
 </dd><dt><b>rc_init_occupancy (</b><i>buf-initial-sz</i><b>)</b>
 </dt><dd> Set number of bits which should be loaded into the rc buffer before decoding starts. Note <b>vpxenc</b>'s option is specified in milliseconds, the libvpx wrapper converts this value as follows: <tt>&quot;rc_init_occupancy * 1000 / bitrate&quot;</tt>.
@@ -5619,33 +5368,27 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>overshoot-pct</b>
 </dt><dd> Set datarate overshoot (max) percentage of the target bitrate.
 </dd><dt><b>skip_threshold (</b><i>drop-frame</i><b>)</b>
-</dt><dd>
-</dd><dt><b>qcomp (</b><i>bias-pct</i><b>)</b>
-</dt><dd>
-</dd><dt><b>maxrate (</b><i>maxsection-pct</i><b>)</b>
+</dt><dt><b>qcomp (</b><i>bias-pct</i><b>)</b>
+</dt><dt><b>maxrate (</b><i>maxsection-pct</i><b>)</b>
 </dt><dd> Set GOP max bitrate in bits/s. Note <b>vpxenc</b>'s option is specified as a percentage of the target bitrate, the libvpx wrapper converts this value as follows: <tt>&quot;(maxrate * 100 / bitrate)&quot;</tt>.
 </dd><dt><b>minrate (</b><i>minsection-pct</i><b>)</b>
 </dt><dd> Set GOP min bitrate in bits/s. Note <b>vpxenc</b>'s option is specified as a percentage of the target bitrate, the libvpx wrapper converts this value as follows: <tt>&quot;(minrate * 100 / bitrate)&quot;</tt>.
 </dd><dt><b>minrate, maxrate, b</b> <i>end-usage=cbr</i>
 </dt><dd> <tt>&quot;(minrate == maxrate == bitrate)&quot;</tt>.
 </dd><dt><b>crf (</b><i>end-usage=cq</i><b>,</b> <i>cq-level</i><b>)</b>
-</dt><dd>
-</dd><dt><b>tune (</b><i>tune</i><b>)</b>
-</dt><dd>
-</dd><dl>
+</dt><dt><b>tune (</b><i>tune</i><b>)</b>
+</dt><dl>
 <dl>
 <dt><b>psnr (</b><i>psnr</i><b>)</b>
-</dt><dd>
-</dd><dt><b>ssim (</b><i>ssim</i><b>)</b>
-</dt><dd></dd></dl>
+</dt><dt><b>ssim (</b><i>ssim</i><b>)</b>
+</dt></dl>
 </dl>
 
 <dl>
 </dl>
 
 <dt><b>quality, deadline (</b><i>deadline</i><b>)</b>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt><b>best</b>
 </dt><dd> Use best quality deadline. Poorly named and quite slow, this option should be avoided as it may give worse quality output than good.
@@ -5661,8 +5404,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 <dt><b>speed, cpu-used (</b><i>cpu-used</i><b>)</b>
 </dt><dd> Set quality/speed ratio modifier. Higher values speed up the encode at the cost of quality.
 </dd><dt><b>nr (</b><i>noise-sensitivity</i><b>)</b>
-</dt><dd>
-</dd><dt><b>static-thresh</b>
+</dt><dt><b>static-thresh</b>
 </dt><dd> Set a change threshold on blocks below which they will be skipped by the encoder.
 </dd><dt><b>slices (</b><i>token-parts</i><b>)</b>
 </dt><dd> Note that FFmpeg's <b>slices</b> option gives the total number of partitions, while <b>vpxenc</b>'s <b>token-parts</b> is given as <tt>&quot;log2(partitions)&quot;</tt>.
@@ -5671,8 +5413,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>force_key_frames</b>
 </dt><dd> <tt>&quot;VPX_EFLAG_FORCE_KF&quot;</tt>
 </dd><dt><b>Alternate reference frame related</b>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt><b>auto-alt-ref</b>
 </dt><dd> Enable use of alternate reference frames (2-pass only). Values greater than 1 enable multi-layer alternate reference frames (VP9 only).
@@ -5749,8 +5490,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dl>
 
 <dt><b>VP9-specific options</b>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt><b>lossless</b>
 </dt><dd> Enable lossless mode.
@@ -5767,19 +5507,13 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>rgb </b>sRGB
-</dt><dd>
-</dd><dt><b>bt709 </b>bt709
-</dt><dd>
-</dd><dt><b>unspecified </b>unknown
-</dt><dd>
-</dd><dt><b>bt470bg </b>bt601
-</dt><dd>
-</dd><dt><b>smpte170m </b>smpte170
-</dt><dd>
-</dd><dt><b>smpte240m </b>smpte240
-</dt><dd>
-</dd><dt><b>bt2020_ncl </b>bt2020
-</dt><dd></dd></dl>
+</dt><dt><b>bt709 </b>bt709
+</dt><dt><b>unspecified </b>unknown
+</dt><dt><b>bt470bg </b>bt601
+</dt><dt><b>smpte170m </b>smpte170
+</dt><dt><b>smpte240m </b>smpte240
+</dt><dt><b>bt2020_ncl </b>bt2020
+</dt></dl>
 </dl>
 
 <dl>
@@ -5911,10 +5645,8 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 <dt><b>b (</b><i>bitrate</i><b>)</b>
 </dt><dd> Set bitrate in bits/s. Note that FFmpeg's <b>b</b> option is expressed in bits/s, while <b>x264</b>'s <b>bitrate</b> is in kilobits/s.
 </dd><dt><b>bf (</b><i>bframes</i><b>)</b>
-</dt><dd>
-</dd><dt><b>g (</b><i>keyint</i><b>)</b>
-</dt><dd>
-</dd><dt><b>qmin (</b><i>qpmin</i><b>)</b>
+</dt><dt><b>g (</b><i>keyint</i><b>)</b>
+</dt><dt><b>qmin (</b><i>qpmin</i><b>)</b>
 </dt><dd> Minimum quantizer scale.
 </dd><dt><b>qmax (</b><i>qpmax</i><b>)</b>
 </dt><dd> Maximum quantizer scale.
@@ -5931,16 +5663,14 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>trellis (</b><i>trellis</i><b>)</b>
 </dt><dd> Performs Trellis quantization to increase efficiency. Enabled by default.
 </dd><dt><b>nr (</b><i>nr</i><b>)</b>
-</dt><dd>
-</dd><dt><b>me_range (</b><i>merange</i><b>)</b>
+</dt><dt><b>me_range (</b><i>merange</i><b>)</b>
 </dt><dd> Maximum range of the motion search in pixels.
 </dd><dt><b>me_method (</b><i>me</i><b>)</b>
 </dt><dd> Set motion estimation method. Possible values in the decreasing order of speed:
 </dd><dl>
 <dl>
 <dt><b>dia (</b><i>dia</i><b>)</b>
-</dt><dd>
-</dd><dt><b>epzs (</b><i>dia</i><b>)</b>
+</dt><dt><b>epzs (</b><i>dia</i><b>)</b>
 </dt><dd> Diamond search with radius 1 (fastest). <b>epzs</b> is an alias for <b>dia</b>.
 </dd><dt><b>hex (</b><i>hex</i><b>)</b>
 </dt><dd> Hexagonal search with radius 2.
@@ -6007,8 +5737,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 <dt><b>flags</b>
 </dt><dd> Set encoding flags. It can be used to disable closed GOP and enable open GOP by setting it to <tt>&quot;-cgop&quot;</tt>. The result is similar to the behavior of <b>x264</b>'s <b>--open-gop</b> option.
 </dd><dt><b>rc_init_occupancy (</b><i>vbv-init</i><b>)</b>
-</dt><dd>
-</dd><dt><b>preset (</b><i>preset</i><b>)</b>
+</dt><dt><b>preset (</b><i>preset</i><b>)</b>
 </dt><dd> Set the encoding preset.
 </dd><dt><b>tune (</b><i>tune</i><b>)</b>
 </dt><dd> Set tuning of the encoding params.
@@ -6199,8 +5928,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 <dt><b>b</b>
 </dt><dd> Sets target video bitrate.
 </dd><dt><b>bf</b>
-</dt><dd>
-</dd><dt><b>g</b>
+</dt><dt><b>g</b>
 </dt><dd> Set the GOP size.
 </dd><dt><b>keyint_min</b>
 </dt><dd> Minimum GOP size.
@@ -6227,10 +5955,8 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>qcomp</b>
 </dt><dd> Quantizer curve compression factor
 </dd><dt><b>i_qfactor</b>
-</dt><dd>
-</dd><dt><b>b_qfactor</b>
-</dt><dd>
-</dd><dt><b>forced-idr</b>
+</dt><dt><b>b_qfactor</b>
+</dt><dt><b>forced-idr</b>
 </dt><dd> Normally, when forcing a I-frame type, the encoder can select any type of I-frame. This option forces it to choose an IDR-frame.
 </dd><dt><b>x265-params</b>
 </dt><dd> Set x265 options using a list of <i>key</i>=<i>value</i> couples separated by ``:''. See <b>x265 --help</b> for a list of options. 
@@ -6293,24 +6019,15 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
  The following options are supported by the libxvid wrapper. Some of the following options are listed but are not documented, and correspond to shared codec options. See <b>the Codec Options chapter</b> for their documentation. The other shared options which are not listed have no effect for the libxvid encoder.
 <dl>
 <dt><b>b</b>
-</dt><dd>
-</dd><dt><b>g</b>
-</dt><dd>
-</dd><dt><b>qmin</b>
-</dt><dd>
-</dd><dt><b>qmax</b>
-</dt><dd>
-</dd><dt><b>mpeg_quant</b>
-</dt><dd>
-</dd><dt><b>threads</b>
-</dt><dd>
-</dd><dt><b>bf</b>
-</dt><dd>
-</dd><dt><b>b_qfactor</b>
-</dt><dd>
-</dd><dt><b>b_qoffset</b>
-</dt><dd>
-</dd><dt><b>flags</b>
+</dt><dt><b>g</b>
+</dt><dt><b>qmin</b>
+</dt><dt><b>qmax</b>
+</dt><dt><b>mpeg_quant</b>
+</dt><dt><b>threads</b>
+</dt><dt><b>bf</b>
+</dt><dt><b>b_qfactor</b>
+</dt><dt><b>b_qoffset</b>
+</dt><dt><b>flags</b>
 </dt><dd> Set specific encoding flags. Possible values:
 </dd><dl>
 <dl>
@@ -6334,18 +6051,15 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dl>
 
 <dt><b>trellis</b>
-</dt><dd>
-</dd><dt><b>me_method</b>
+</dt><dt><b>me_method</b>
 </dt><dd> Set motion estimation method. Possible values in decreasing order of speed and increasing order of quality:
 </dd><dl>
 <dl>
 <dt><b>zero</b>
 </dt><dd> Use no motion estimation (default).
 </dd><dt><b>phods</b>
-</dt><dd>
-</dd><dt><b>x1</b>
-</dt><dd>
-</dd><dt><b>log</b>
+</dt><dt><b>x1</b>
+</dt><dt><b>log</b>
 </dt><dd> Enable advanced diamond zonal search for 16x16 blocks and half-pixel refinement for 16x16 blocks. <b>x1</b> and <b>log</b> are aliases for <b>phods</b>.
 </dd><dt><b>epzs</b>
 </dt><dd> Enable all of the things described above, plus advanced diamond zonal search for 8x8 blocks, half-pixel refinement for 8x8 blocks, and motion estimation on chroma planes.
@@ -6418,17 +6132,14 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>422</b>
-</dt><dd>
-</dd><dt><b>high</b>
-</dt><dd>
-</dd><dt><b>ss</b>
+</dt><dt><b>high</b>
+</dt><dt><b>ss</b>
 </dt><dd> Spatially Scalable
 </dd><dt><b>snr</b>
 </dt><dd> SNR Scalable
 </dd><dt><b>main</b>
-</dt><dd>
-</dd><dt><b>simple</b>
-</dt><dd></dd></dl>
+</dt><dt><b>simple</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -6439,13 +6150,10 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>high</b>
-</dt><dd>
-</dd><dt><b>high1440</b>
-</dt><dd>
-</dd><dt><b>main</b>
-</dt><dd>
-</dd><dt><b>low</b>
-</dt><dd></dd></dl>
+</dt><dt><b>high1440</b>
+</dt><dt><b>main</b>
+</dt><dt><b>low</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -6456,16 +6164,13 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>-1</b>
-</dt><dd>
-</dd><dt><b>auto</b>
+</dt><dt><b>auto</b>
 </dt><dd> Decide automatically to write it or not (this is the default) by checking if the data to be written is different from the default or unspecified values.
 </dd><dt><b>0</b>
-</dt><dd>
-</dd><dt><b>never</b>
+</dt><dt><b>never</b>
 </dt><dd> Never write it.
 </dd><dt><b>1</b>
-</dt><dd>
-</dd><dt><b>always</b>
+</dt><dt><b>always</b>
 </dt><dd> Always write it.</dd></dl>
 </dl>
 
@@ -6501,17 +6206,12 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>proxy</b>
-</dt><dd>
-</dd><dt><b>lt</b>
-</dt><dd>
-</dd><dt><b>standard</b>
-</dt><dd>
-</dd><dt><b>hq</b>
-</dt><dd>
-</dd><dt><b>4444</b>
-</dt><dd>
-</dd><dt><b>4444xq</b>
-</dt><dd></dd></dl>
+</dt><dt><b>lt</b>
+</dt><dt><b>standard</b>
+</dt><dt><b>hq</b>
+</dt><dt><b>4444</b>
+</dt><dt><b>4444xq</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -6522,22 +6222,16 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>auto</b>
-</dt><dd>
-</dd><dt><b>default</b>
-</dt><dd>
-</dd><dt><b>proxy</b>
-</dt><dd>
-</dd><dt><b>lt</b>
-</dt><dd>
-</dd><dt><b>standard</b>
-</dt><dd>
-</dd><dt><b>hq</b>
-</dt><dd></dd></dl>
+</dt><dt><b>default</b>
+</dt><dt><b>proxy</b>
+</dt><dt><b>lt</b>
+</dt><dt><b>standard</b>
+</dt><dt><b>hq</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  If set to <i>auto</i>, the matrix matching the profile will be picked. If not set, the matrix providing the highest quality, <i>default</i>, will be picked.</dd></dl>
 
 <dt><b>bits_per_mb</b> <i>integer</i>
@@ -6722,12 +6416,10 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>ac</b>
-</dt><dd>
-</dd><dt><b>cabac</b>
+</dt><dt><b>cabac</b>
 </dt><dd> Use CABAC.
 </dd><dt><b>vlc</b>
-</dt><dd>
-</dd><dt><b>cavlc</b>
+</dt><dt><b>cavlc</b>
 </dt><dd> Use CAVLC.</dd></dl>
 </dl>
 
@@ -6806,8 +6498,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>loop_filter_level</b>
-</dt><dd>
-</dd><dt><b>loop_filter_sharpness</b>
+</dt><dt><b>loop_filter_sharpness</b>
 </dt><dd> Manually set the loop filter parameters.</dd></dl>
 </dl>
 
@@ -6819,14 +6510,12 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dl>
 <dl>
 <dt><b>loop_filter_level</b>
-</dt><dd>
-</dd><dt><b>loop_filter_sharpness</b>
+</dt><dt><b>loop_filter_sharpness</b>
 </dt><dd> Manually set the loop filter parameters.</dd></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  B-frames are supported, but the output stream is always in encode order rather than display order. If B-frames are enabled, it may be necessary to use the <b>vp9_raw_reorder</b> bitstream filter to modify the output stream to display frames in the correct order. 
  Only normal frames are produced - the <b>vp9_superframe</b> bitstream filter may be required to produce a stream usable with all decoders.</dd></dl>
 </dl>
@@ -6846,8 +6535,7 @@ ffmpeg - i input.ts - filter_complex '[#0x2ef] setpts=PTS+1/TB [sub] ; [#0x2d0] 
 </dd><dt><b>wavelet_type</b>
 </dt><dd> Sets the transform type. Currently only <i>5_3</i> (LeGall) and <i>9_7</i> (Deslauriers-Dubuc) are implemented, with 9_7 being the one with better compression and thus is the default.
 </dd><dt><b>slice_width</b>
-</dt><dd>
-</dd><dt><b>slice_height</b>
+</dt><dt><b>slice_height</b>
 </dt><dd> Sets the slice size for each slice. Larger values result in better compression. For compatibility with other more limited decoders use <b>slice_width</b> of 32 and <b>slice_height</b> of 8.
 </dd><dt><b>tolerance</b>
 </dt><dd> Sets the undershoot tolerance of the rate control system in percent. This is to prevent an expensive search from being run.
@@ -6924,10 +6612,8 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dl>
 
 <dt><b>color_primaries</b>
-</dt><dd>
-</dd><dt><b>transfer_characteristics</b>
-</dt><dd>
-</dd><dt><b>matrix_coefficients</b>
+</dt><dt><b>transfer_characteristics</b>
+</dt><dt><b>matrix_coefficients</b>
 </dt><dd> Set the color description fields in the stream (see AV1 section 6.4.2).
 </dd><dt><b>color_range</b>
 </dt><dd> Set the color range in the stream (see AV1 section 6.4.2; note that this cannot be set for streams using BT.709 primaries, sRGB transfer characteristic and identity (RGB) matrix coefficients).
@@ -6979,12 +6665,10 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dd><dl>
 <dl>
 <dt><b>k</b>
-</dt><dd>
-</dd><dt><b>keyframe</b>
+</dt><dt><b>keyframe</b>
 </dt><dd> add extradata to all key packets
 </dd><dt><b>e</b>
-</dt><dd>
-</dd><dt><b>all</b>
+</dt><dt><b>all</b>
 </dt><dd> add extradata to all packets</dd></dl>
 </dl>
 
@@ -7049,9 +6733,8 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dd><dl>
 <dl>
 <dt><b>color</b>
-</dt><dd>
-</dd><dt><b>alpha</b>
-</dt><dd></dd></dl>
+</dt><dt><b>alpha</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -7080,9 +6763,8 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dd><dl>
 <dl>
 <dt><b>insert</b>
-</dt><dd>
-</dd><dt><b>remove</b>
-</dt><dd></dd></dl>
+</dt><dt><b>remove</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -7093,14 +6775,11 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dd><dt><b>overscan_appropriate_flag</b>
 </dt><dd> Set whether the stream is suitable for display using overscan or not (see H.264 section E.2.1).
 </dd><dt><b>video_format</b>
-</dt><dd>
-</dd><dt><b>video_full_range_flag</b>
+</dt><dt><b>video_full_range_flag</b>
 </dt><dd> Set the video format in the stream (see H.264 section E.2.1 and table E-2).
 </dd><dt><b>colour_primaries</b>
-</dt><dd>
-</dd><dt><b>transfer_characteristics</b>
-</dt><dd>
-</dd><dt><b>matrix_coefficients</b>
+</dt><dt><b>transfer_characteristics</b>
+</dt><dt><b>matrix_coefficients</b>
 </dt><dd> Set the colour description in the stream (see H.264 section E.2.1 and tables E-3, E-4 and E-5).
 </dd><dt><b>chroma_sample_loc_type</b>
 </dt><dd> Set the chroma sample location in the stream (see H.264 section E.2.1 and figure E-1).
@@ -7109,12 +6788,9 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dd><dt><b>fixed_frame_rate_flag</b>
 </dt><dd> Set whether the stream has fixed framerate - typically this indicates that the framerate is exactly half the tick rate, but the exact meaning is dependent on interlacing and the picture structure (see H.264 section E.2.1 and table E-6).
 </dd><dt><b>crop_left</b>
-</dt><dd>
-</dd><dt><b>crop_right</b>
-</dt><dd>
-</dd><dt><b>crop_top</b>
-</dt><dd>
-</dd><dt><b>crop_bottom</b>
+</dt><dt><b>crop_right</b>
+</dt><dt><b>crop_top</b>
+</dt><dt><b>crop_bottom</b>
 </dt><dd> Set the frame cropping offsets in the SPS. These values will replace the current ones if the stream is already cropped. 
 
  These fields are set in pixels. Note that some sizes may not be representable if the chroma is subsampled or the stream is interlaced (see H.264 section 7.4.2.1.1).
@@ -7158,9 +6834,8 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dd><dl>
 <dl>
 <dt><b>insert</b>
-</dt><dd>
-</dd><dt><b>remove</b>
-</dt><dd></dd></dl>
+</dt><dt><b>remove</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -7169,14 +6844,11 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dt><b>sample_aspect_ratio</b>
 </dt><dd> Set the sample aspect ratio in the stream in the VUI parameters.
 </dd><dt><b>video_format</b>
-</dt><dd>
-</dd><dt><b>video_full_range_flag</b>
+</dt><dt><b>video_full_range_flag</b>
 </dt><dd> Set the video format in the stream (see H.265 section E.3.1 and table E.2).
 </dd><dt><b>colour_primaries</b>
-</dt><dd>
-</dd><dt><b>transfer_characteristics</b>
-</dt><dd>
-</dd><dt><b>matrix_coefficients</b>
+</dt><dt><b>transfer_characteristics</b>
+</dt><dt><b>matrix_coefficients</b>
 </dt><dd> Set the colour description in the stream (see H.265 section E.3.1 and tables E.3, E.4 and E.5).
 </dd><dt><b>chroma_sample_loc_type</b>
 </dt><dd> Set the chroma sample location in the stream (see H.265 section E.3.1 and figure E.1).
@@ -7185,12 +6857,9 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dd><dt><b>num_ticks_poc_diff_one</b>
 </dt><dd> Set poc_proportional_to_timing_flag in VPS and VUI and use this value to set num_ticks_poc_diff_one_minus1 (see H.265 sections 7.4.3.1 and E.3.1). Ignored if <b>tick_rate</b> is not also set.
 </dd><dt><b>crop_left</b>
-</dt><dd>
-</dd><dt><b>crop_right</b>
-</dt><dd>
-</dd><dt><b>crop_top</b>
-</dt><dd>
-</dd><dt><b>crop_bottom</b>
+</dt><dt><b>crop_right</b>
+</dt><dt><b>crop_top</b>
+</dt><dt><b>crop_bottom</b>
 </dt><dd> Set the conformance window cropping offsets in the SPS. These values will replace the current ones if the stream is already cropped. 
 
  These fields are set in pixels. Note that some sizes may not be representable if the chroma is subsampled (H.265 section 7.4.3.2.1).
@@ -7269,16 +6938,13 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dd><dl>
 <dl>
 <dt><b>4/3</b>
-</dt><dd>
-</dd><dt><b>16/9</b>
-</dt><dd>
-</dd><dt><b>221/100</b>
-</dt><dd></dd></dl>
+</dt><dt><b>16/9</b>
+</dt><dt><b>221/100</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Any other value will result in square pixels being signalled instead (see H.262 section 6.3.3 and table 6-3).</dd></dl>
 
 <dt><b>frame_rate</b>
@@ -7286,10 +6952,8 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dd><dt><b>video_format</b>
 </dt><dd> Set the video format in the stream (see H.262 section 6.3.6 and table 6-6).
 </dd><dt><b>colour_primaries</b>
-</dt><dd>
-</dd><dt><b>transfer_characteristics</b>
-</dt><dd>
-</dd><dt><b>matrix_coefficients</b>
+</dt><dt><b>transfer_characteristics</b>
+</dt><dt><b>matrix_coefficients</b>
 </dt><dd> Set the colour description in the stream (see H.262 section 6.3.6 and tables 6-7, 6-8 and 6-9).</dd></dl>
 
 <h3>mpeg4_unpack_bframes</h3>
@@ -7355,16 +7019,13 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dt><b>auto</b>
 </dt><dd> Keep the same color primaries property (default).
 </dd><dt><b>unknown</b>
-</dt><dd>
-</dd><dt><b>bt709</b>
-</dt><dd>
-</dd><dt><b>bt470bg</b>
+</dt><dt><b>bt709</b>
+</dt><dt><b>bt470bg</b>
 </dt><dd> BT601 625
 </dd><dt><b>smpte170m</b>
 </dt><dd> BT601 525
 </dd><dt><b>bt2020</b>
-</dt><dd>
-</dd><dt><b>smpte431</b>
+</dt><dt><b>smpte431</b>
 </dt><dd> DCI P3
 </dd><dt><b>smpte432</b>
 </dt><dd> P3 D65</dd></dl>
@@ -7380,8 +7041,7 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dt><b>auto</b>
 </dt><dd> Keep the same transfer characteristics property (default).
 </dd><dt><b>unknown</b>
-</dt><dd>
-</dd><dt><b>bt709</b>
+</dt><dt><b>bt709</b>
 </dt><dd> BT 601, BT 709, BT 2020
 </dd><dt><b>smpte2084</b>
 </dt><dd> SMPTE ST 2084
@@ -7399,13 +7059,11 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 <dt><b>auto</b>
 </dt><dd> Keep the same colorspace property (default).
 </dd><dt><b>unknown</b>
-</dt><dd>
-</dd><dt><b>bt709</b>
-</dt><dd>
-</dd><dt><b>smpte170m</b>
+</dt><dt><b>bt709</b>
+</dt><dt><b>smpte170m</b>
 </dt><dd> BT 601
 </dd><dt><b>bt2020nc</b>
-</dt><dd></dd></dl>
+</dt></dl>
 </dl>
 
 <dl>
@@ -7454,10 +7112,8 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
  It accepts the following parameters:
 <dl>
 <dt><b>ts</b>
-</dt><dd>
-</dd><dt><b>pts</b>
-</dt><dd>
-</dd><dt><b>dts</b>
+</dt><dt><b>pts</b>
+</dt><dt><b>dts</b>
 </dt><dd> Set expressions for PTS, DTS or both.</dd></dl>
  
 
@@ -7515,19 +7171,13 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dd><dl>
 <dl>
 <dt><b>unknown</b>
-</dt><dd>
-</dd><dt><b>bt601</b>
-</dt><dd>
-</dd><dt><b>bt709</b>
-</dt><dd>
-</dd><dt><b>smpte170</b>
-</dt><dd>
-</dd><dt><b>smpte240</b>
-</dt><dd>
-</dd><dt><b>bt2020</b>
-</dt><dd>
-</dd><dt><b>rgb</b>
-</dt><dd></dd></dl>
+</dt><dt><b>bt601</b>
+</dt><dt><b>bt709</b>
+</dt><dt><b>smpte170</b>
+</dt><dt><b>smpte240</b>
+</dt><dt><b>bt2020</b>
+</dt><dt><b>rgb</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -7538,9 +7188,8 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dd><dl>
 <dl>
 <dt><b>tv</b>
-</dt><dd>
-</dd><dt><b>pc</b>
-</dt><dd></dd></dl>
+</dt><dt><b>pc</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -7601,8 +7250,7 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dd><dt><b>ignidx</b>
 </dt><dd> Ignore index.
 </dd><dt><b>keepside (</b><i>deprecated</i><b>,</b><i>inert</i><b>)</b>
-</dt><dd>
-</dd><dt><b>nobuffer</b>
+</dt><dt><b>nobuffer</b>
 </dt><dd> Reduce the latency introduced by buffering during initial input streams analysis.
 </dd><dt><b>nofillin</b>
 </dt><dd> Do not fill in missing values in packet fields that can be exactly calculated.
@@ -7613,8 +7261,7 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Possible values for output files:
 </dd><dl>
 <dt><b>autobsf</b>
@@ -7624,8 +7271,7 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dd><dt><b>flush_packets</b>
 </dt><dd> Write out packets immediately.
 </dd><dt><b>latm (</b><i>deprecated</i><b>,</b><i>inert</i><b>)</b>
-</dt><dd>
-</dd><dt><b>shortest</b>
+</dt><dt><b>shortest</b>
 </dt><dd> Stop muxing at the end of the shortest stream. It may be needed to increase max_interleave_delta to avoid flushing the longer streams before EOF.</dd></dl>
 </dl>
 
@@ -7649,7 +7295,7 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dd><dl>
 <dl>
 <dt><b>ts</b>
-</dt><dd></dd></dl>
+</dt></dl>
 </dl>
 
 <dl>
@@ -7715,8 +7361,7 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  When shifting is enabled, all output timestamps are shifted by the same amount. Audio, video, and subtitles desynching and relative timestamp differences are preserved compared to how they would have been without shifting.</dd></dl>
 
 <dt><b>skip_initial_bytes</b> <i>integer</i> <b>(</b><i>input</i><b>)</b>
@@ -7757,8 +7402,7 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dd><dt><b>strict</b>
 </dt><dd> strictly conform to all the things in the spec no matter what consequences
 </dd><dt><b>normal</b>
-</dt><dd>
-</dd><dt><b>unofficial</b>
+</dt><dt><b>unofficial</b>
 </dt><dd> allow unofficial extensions
 </dd><dt><b>experimental</b>
 </dt><dd> allow non standardized experimental things, experimental (unfinished/work in progress/not well tested) decoders and encoders. Note: experimental decoders can pose a security risk, do not use this for decoding untrusted input.</dd></dl>
@@ -8011,8 +7655,7 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <i>glob_sequence</i>.</dd></dl>
 
 <dt><b>pixel_format</b>
@@ -8808,7 +8451,7 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </pre> 
 
  This example will produce the playlist, <i>out.m3u8</i>, and segment files: <i>file-20160215-1455569023.ts</i>, <i>file-20160215-1455569024.ts</i>, etc. Note: On some systems/environments, the <tt>%s</tt> specifier is not available. See 
-&nbsp;<wbr>&nbsp;<tt>&quot;strftime()&quot;</tt>&nbsp;documentation. 
+&nbsp;&nbsp;<tt>&quot;strftime()&quot;</tt>&nbsp;documentation. 
 
  <pre>
         ffmpeg -i in.nut -strftime 1 -hls_flags second_level_segment_index -hls_segment_filename 'file-%Y%m%d-%%04d.ts' out.m3u8
@@ -9571,8 +9214,7 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dd><dl>
 <dl>
 <dt><i>default</i> <b>use the normal low-overhead seeking aids.</b>
-</dt><dd>
-</dd><dt><i>none</i> <b>do not use the syncpoints at all, reducing the overhead but making the stream non-seekable;</b>
+</dt><dt><i>none</i> <b>do not use the syncpoints at all, reducing the overhead but making the stream non-seekable;</b>
 </dt><dd> <pre>
     Use of this option is not recommended, as the resulting files are very damage
     sensitive and seeking is not possible. Also in general the overhead from
@@ -9581,12 +9223,11 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
     and without these disadvantages.
 </pre>
 </dd><dt><i>timestamped</i> <b>extend the syncpoint with a wallclock field.</b>
-</dt><dd></dd></dl>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The <i>none</i> and <i>timestamped</i> flags are experimental.</dd></dl>
 
 <dt><b>-write_index</b> <i>bool</i>
@@ -9682,8 +9323,7 @@ ffmpeg - i INPUT - c : v copy - bsf : v filter1 [= opt1 = str1:opt2 = str2][, fi
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  If not specified the type is guessed from the list file name suffix.</dd></dl>
 
 <dt><b>segment_time</b> <i>time</i>
@@ -10591,11 +10231,10 @@ mmsh: //&lt;server&gt;[:&lt;port&gt;][/&lt;app&gt;][/&lt;playpath&gt;]
 </dd><dl>
 <dl>
 <dt><b>simple</b>
-</dt><dd>
-</dd><dt><b>main</b>
+</dt><dt><b>main</b>
 </dt><dd> This one is default.
 </dd><dt><b>advanced</b>
-</dt><dd></dd></dl>
+</dt></dl>
 </dl>
 
 <dl>
@@ -10880,8 +10519,7 @@ sftp: //[user[:password]@]server[:port]/path/to/remote/resource.mpeg
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Multiple lower transport protocols may be specified, in that case they are tried one at a time (if the setup of one fails, the next one is tried). For the muxer, only the <b>tcp</b> and <b>udp</b> options are supported.</dd></dl>
 
 <dt><b>rtsp_flags</b>
@@ -10899,8 +10537,7 @@ sftp: //[user[:password]@]server[:port]/path/to/remote/resource.mpeg
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>none</b>.</dd></dl>
 
 <dt><b>allowed_media_types</b>
@@ -10910,16 +10547,13 @@ sftp: //[user[:password]@]server[:port]/path/to/remote/resource.mpeg
 </dd><dl>
 <dl>
 <dt><b>video</b>
-</dt><dd>
-</dd><dt><b>audio</b>
-</dt><dd>
-</dd><dt><b>data</b>
-</dt><dd></dd></dl>
+</dt><dt><b>audio</b>
+</dt><dt><b>data</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  By default it accepts all media types.</dd></dl>
 
 <dt><b>min_port</b>
@@ -11161,28 +10795,23 @@ sap: //[&lt;address&gt;][:&lt;port&gt;]
  The accepted options are:
 <dl>
 <dt><b>srtp_in_suite</b>
-</dt><dd>
-</dd><dt><b>srtp_out_suite</b>
+</dt><dt><b>srtp_out_suite</b>
 </dt><dd> Select input and output encoding suites. 
  Supported values:
 </dd><dl>
 <dl>
 <dt><b>AES_CM_128_HMAC_SHA1_80</b>
-</dt><dd>
-</dd><dt><b>SRTP_AES128_CM_HMAC_SHA1_80</b>
-</dt><dd>
-</dd><dt><b>AES_CM_128_HMAC_SHA1_32</b>
-</dt><dd>
-</dd><dt><b>SRTP_AES128_CM_HMAC_SHA1_32</b>
-</dt><dd></dd></dl>
+</dt><dt><b>SRTP_AES128_CM_HMAC_SHA1_80</b>
+</dt><dt><b>AES_CM_128_HMAC_SHA1_32</b>
+</dt><dt><b>SRTP_AES128_CM_HMAC_SHA1_32</b>
+</dt></dl>
 </dl>
 
 <dl>
 </dl>
 
 <dt><b>srtp_in_params</b>
-</dt><dd>
-</dd><dt><b>srtp_out_params</b>
+</dt><dt><b>srtp_out_params</b>
 </dt><dd> Set input and output encoding parameters, which are expressed by a base64-encoded representation of a binary block. The first 16 bytes of this binary block are used as master key, the following 14 bytes are used as master salt.</dd></dl>
 
 <h3>subfile</h3>
@@ -11605,17 +11234,12 @@ hw : &lt;CARD&gt;[, &lt;DEV&gt;[, &lt;SUBDEV&gt;]]
 </dd><dl>
 <dl>
 <dt><b>pal</b>
-</dt><dd>
-</dd><dt><b>ntsc</b>
-</dt><dd>
-</dd><dt><b>secam</b>
-</dt><dd>
-</dd><dt><b>paln</b>
-</dt><dd>
-</dd><dt><b>palm</b>
-</dt><dd>
-</dd><dt><b>ntscj</b>
-</dt><dd></dd></dl>
+</dt><dt><b>ntsc</b>
+</dt><dt><b>secam</b>
+</dt><dt><b>paln</b>
+</dt><dt><b>palm</b>
+</dt><dt><b>ntscj</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -12112,20 +11736,15 @@ ffplay - f lavfi "movie=test.avi[out0];amovie=test.wav[out1]"
 </dd><dl>
 <dl>
 <dt><b>disable</b>
-</dt><dd>
-</dd><dt><b>verify</b>
-</dt><dd>
-</dd><dt><b>overlap</b>
-</dt><dd>
-</dd><dt><b>neverskip</b>
-</dt><dd>
-</dd><dt><b>full</b>
-</dt><dd></dd></dl>
+</dt><dt><b>verify</b>
+</dt><dt><b>overlap</b>
+</dt><dt><b>neverskip</b>
+</dt><dt><b>full</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>disable</b>. 
  For more information about the available recovery modes, consult the paranoia project documentation.</dd></dl>
 </dl>
@@ -12382,8 +12001,7 @@ ffplay - f lavfi "movie=test.avi[out0];amovie=test.wav[out1]"
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>&quot;default&quot;</tt>.</dd></dl>
 
 <dt><b>use_libv4l2</b>
@@ -12476,8 +12094,7 @@ ffplay - f lavfi "movie=test.avi[out0];amovie=test.wav[out1]"
 </dd><dt><b>video_size</b>
 </dt><dd> Set the video frame size. Default is the full desktop or window.
 </dd><dt><b>grab_x</b>
-</dt><dd>
-</dd><dt><b>grab_y</b>
+</dt><dt><b>grab_y</b>
 </dt><dd> Set the grabbing region coordinates. They are expressed as offset from the top left corner of the X11 window and correspond to the <i>x_offset</i> and <i>y_offset</i> parameters in the device name. The default value for both options is 0.</dd></dl>
 
 <h2>OUTPUT DEVICES</h2>
@@ -12654,8 +12271,7 @@ ffplay - f lavfi "movie=test.avi[out0];amovie=test.wav[out1]"
  <i>Options</i>
 <dl>
 <dt><b>xoffset</b>
-</dt><dd>
-</dd><dt><b>yoffset</b>
+</dt><dt><b>yoffset</b>
 </dt><dd> Set x/y coordinate of top left corner. Default is 0.</dd></dl>
  
 
@@ -12722,8 +12338,7 @@ ffplay - f lavfi "movie=test.avi[out0];amovie=test.wav[out1]"
 </dd><dt><b>device</b>
 </dt><dd> Specify the device to use. Default device is used when not provided. List of output devices can be obtained with command <b>pactl list sinks</b>.
 </dd><dt><b>buffer_size</b>
-</dt><dd>
-</dd><dt><b>buffer_duration</b>
+</dt><dt><b>buffer_duration</b>
 </dt><dd> Control the size and duration of the PulseAudio buffer. A small buffer gives more control, but requires more frequent updates. 
  <b>buffer_size</b> specifies size in bytes while <b>buffer_duration</b> specifies duration in milliseconds. 
  When both options are provided then the highest value is used (duration is recalculated to bytes using stream parameters). If they are set to 0 (which is default), the device will use the default PulseAudio duration value. By default PulseAudio set buffer duration to around 2 seconds.
@@ -12762,8 +12377,7 @@ ffplay - f lavfi "movie=test.avi[out0];amovie=test.wav[out1]"
 </dd><dt><b>window_size</b>
 </dt><dd> Set the SDL window size, can be a string of the form <i>width</i>x<i>height</i> or a video size abbreviation. If not specified it defaults to the size of the input video, downscaled according to the aspect ratio.
 </dd><dt><b>window_x</b>
-</dt><dd>
-</dd><dt><b>window_y</b>
+</dt><dt><b>window_y</b>
 </dt><dd> Set the position of the window on the screen.
 </dd><dt><b>window_fullscreen</b>
 </dt><dd> Set fullscreen mode when non-zero value is provided. Default value is zero.
@@ -12815,8 +12429,7 @@ ffplay - f lavfi "movie=test.avi[out0];amovie=test.wav[out1]"
 </dd><dt><b>window_size</b>
 </dt><dd> Set the created window size, can be a string of the form <i>width</i>x<i>height</i> or a video size abbreviation. If not specified it defaults to the size of the input video. Ignored when <i>window_id</i> is set.
 </dd><dt><b>window_x</b>
-</dt><dd>
-</dd><dt><b>window_y</b>
+</dt><dt><b>window_y</b>
 </dt><dd> Set the X and Y window offsets for the created window. They are both set to 0 by default. The values may be ignored by the window manager. Ignored when <i>window_id</i> is set.
 </dd><dt><b>window_title</b>
 </dt><dd> Set the window title, if not specified default to the filename specified for the output device. Ignored when <i>window_id</i> is set.</dd></dl>
@@ -12860,8 +12473,7 @@ ffplay - f lavfi "movie=test.avi[out0];amovie=test.wav[out1]"
 </dd><dt><b>tsf, internal_sample_fmt</b>
 </dt><dd> Set the internal sample format. Default value is <tt>&quot;none&quot;</tt>. This will automatically be chosen when it is not explicitly set.
 </dd><dt><b>icl, in_channel_layout</b>
-</dt><dd>
-</dd><dt><b>ocl, out_channel_layout</b>
+</dt><dt><b>ocl, out_channel_layout</b>
 </dt><dd> Set the input/output channel layout. 
  See <b>the Channel Layout section in the <a HREF="/docs/linux/man/1-ffmpeg-utils/">ffmpeg-utils</a>(1) manual</b> for the required syntax.
 </dd><dt><b>clev, center_mix_level</b>
@@ -12975,8 +12587,7 @@ ffplay - f lavfi "movie=test.avi[out0];amovie=test.wav[out1]"
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>&quot;none&quot;</tt>.</dd></dl>
 
 <dt><b>filter_type</b>
@@ -13282,8 +12893,7 @@ nullsrc, split[L1], [L2] overlay, nullsink
 </dd><dt><b>pos</b>
 </dt><dd> the position in the file of the input frame, NAN if unknown
 </dd><dt><b>w</b>
-</dt><dd>
-</dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd> width and height of the input frame if video</dd></dl>
  
 
@@ -13452,8 +13062,7 @@ nullsrc, split[L1], [L2] overlay, nullsink
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <i>4th</i>.</dd></dl>
 
 <dt><b>level</b>
@@ -13545,8 +13154,7 @@ ffmpeg - i in.flac - filter_complex 'acrossover=split=1500 8000:order=8th[LOW][M
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>&quot;a&quot;</tt>.</dd></dl>
 </dl>
 
@@ -13578,8 +13186,7 @@ ffmpeg - i in.flac - filter_complex 'acrossover=split=1500 8000:order=8th[LOW][M
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>&quot;a&quot;</tt>.</dd></dl>
 </dl>
 
@@ -13640,8 +13247,7 @@ ffmpeg - i in.flac - filter_complex 'acrossover=split=1500 8000:order=8th[LOW][M
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;dc&quot;</tt>.</dd></dl>
 </dl>
  
@@ -13767,8 +13373,7 @@ ffmpeg - i in.flac - filter_complex 'acrossover=split=1500 8000:order=8th[LOW][M
 </dd><dt><b>t</b>
 </dt><dd> time of the evaluated sample expressed in seconds
 </dd><dt><b>nb_in_channels</b>
-</dt><dd>
-</dd><dt><b>nb_out_channels</b>
+</dt><dt><b>nb_out_channels</b>
 </dt><dd> input and output number of channels
 </dd><dt><b>val(</b><b>CH</b><b>)</b>
 </dt><dd> the value of input channel with number <i></i><i>CH</i><i></i></dd></dl>
@@ -14352,13 +13957,10 @@ ffmpeg - i in.flac - filter_complex 'acrossover=split=1500 8000:order=8th[LOW][M
 </dd><dl>
 <dl>
 <dt><b>di</b>
-</dt><dd>
-</dd><dt><b>dii</b>
-</dt><dd>
-</dd><dt><b>tdii</b>
-</dt><dd>
-</dd><dt><b>latt</b>
-</dt><dd></dd></dl>
+</dt><dt><b>dii</b>
+</dt><dt><b>tdii</b>
+</dt><dt><b>latt</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -14489,8 +14091,7 @@ ffmpeg - i input.mkv - filter_complex "[0:1][0:2][0:3][0:4][0:5][0:6] amerge=inp
  This filter supports the following commands:
 <dl>
 <dt><b>weights</b>
-</dt><dd>
-</dd><dt><b>sum</b>
+</dt><dt><b>sum</b>
 </dt><dd> Syntax is same as option with same name.</dd></dl>
 
 <h3>amultiply</h3>
@@ -14722,9 +14323,8 @@ asplit[a][b], [a] adelay = 32S | 32S [a], [b][a] anlms = order = 128 : leakage =
 </dd><dl>
 <dl>
 <dt><b>triangular, t</b>
-</dt><dd>
-</dd><dt><b>sinusoidal, s</b>
-</dt><dd></dd></dl>
+</dt><dt><b>sinusoidal, s</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -14899,23 +14499,15 @@ asplit[a][b], [a] adelay = 32S | 32S [a], [b][a] anlms = order = 128 : leakage =
 </dd><dl>
 <dl>
 <dt><b>hard</b>
-</dt><dd>
-</dd><dt><b>tanh</b>
-</dt><dd>
-</dd><dt><b>atan</b>
-</dt><dd>
-</dd><dt><b>cubic</b>
-</dt><dd>
-</dd><dt><b>exp</b>
-</dt><dd>
-</dd><dt><b>alg</b>
-</dt><dd>
-</dd><dt><b>quintic</b>
-</dt><dd>
-</dd><dt><b>sin</b>
-</dt><dd>
-</dd><dt><b>erf</b>
-</dt><dd></dd></dl>
+</dt><dt><b>tanh</b>
+</dt><dt><b>atan</b>
+</dt><dt><b>cubic</b>
+</dt><dt><b>exp</b>
+</dt><dt><b>alg</b>
+</dt><dt><b>quintic</b>
+</dt><dt><b>sin</b>
+</dt><dt><b>erf</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -15000,12 +14592,10 @@ asplit[a][b], [a] adelay = 32S | 32S [a], [b][a] anlms = order = 128 : leakage =
 </dd><dt><b>RMS</b><b> difference</b>
 </dt><dd> Root Mean Square difference between two consecutive samples.
 </dd><dt><b>Peak level dB</b>
-</dt><dd>
-</dd><dt><b>RMS</b><b> level dB</b>
+</dt><dt><b>RMS</b><b> level dB</b>
 </dt><dd> Standard peak and RMS level measured in dBFS.
 </dd><dt><b>RMS</b><b> peak dB</b>
-</dt><dd>
-</dd><dt><b>RMS</b><b> trough dB</b>
+</dt><dt><b>RMS</b><b> trough dB</b>
 </dt><dd> Peak and trough values for RMS level measured over a short window.
 </dd><dt><b>Crest factor</b>
 </dt><dd> Standard ratio of peak to RMS level (note: not in dB).
@@ -15271,13 +14861,10 @@ asplit[a][b], [a] adelay = 32S | 32S [a], [b][a] anlms = order = 128 : leakage =
 </dd><dl>
 <dl>
 <dt><b>di</b>
-</dt><dd>
-</dd><dt><b>dii</b>
-</dt><dd>
-</dd><dt><b>tdii</b>
-</dt><dd>
-</dd><dt><b>latt</b>
-</dt><dd></dd></dl>
+</dt><dt><b>dii</b>
+</dt><dt><b>tdii</b>
+</dt><dt><b>latt</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -15357,13 +14944,10 @@ asplit[a][b], [a] adelay = 32S | 32S [a], [b][a] anlms = order = 128 : leakage =
 </dd><dl>
 <dl>
 <dt><b>di</b>
-</dt><dd>
-</dd><dt><b>dii</b>
-</dt><dd>
-</dd><dt><b>tdii</b>
-</dt><dd>
-</dd><dt><b>latt</b>
-</dt><dd></dd></dl>
+</dt><dt><b>dii</b>
+</dt><dt><b>tdii</b>
+</dt><dt><b>latt</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -15447,13 +15031,10 @@ asplit[a][b], [a] adelay = 32S | 32S [a], [b][a] anlms = order = 128 : leakage =
 </dd><dl>
 <dl>
 <dt><b>di</b>
-</dt><dd>
-</dd><dt><b>dii</b>
-</dt><dd>
-</dd><dt><b>tdii</b>
-</dt><dd>
-</dd><dt><b>latt</b>
-</dt><dd></dd></dl>
+</dt><dt><b>dii</b>
+</dt><dt><b>tdii</b>
+</dt><dt><b>latt</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -15504,16 +15085,11 @@ asplit[a][b], [a] adelay = 32S | 32S [a], [b][a] anlms = order = 128 : leakage =
  This filter supports the following commands:
 <dl>
 <dt><b>a0</b>
-</dt><dd>
-</dd><dt><b>a1</b>
-</dt><dd>
-</dd><dt><b>a2</b>
-</dt><dd>
-</dd><dt><b>b0</b>
-</dt><dd>
-</dd><dt><b>b1</b>
-</dt><dd>
-</dd><dt><b>b2</b>
+</dt><dt><b>a1</b>
+</dt><dt><b>a2</b>
+</dt><dt><b>b0</b>
+</dt><dt><b>b1</b>
+</dt><dt><b>b2</b>
 </dt><dd> Change biquad parameter. Syntax for the command is : &quot;<i>value</i>&quot;
 </dd><dt><b>mix, m</b>
 </dt><dd> How much to use filtered signal in output. Default is 1. Range is between 0 and 1.
@@ -15526,13 +15102,10 @@ asplit[a][b], [a] adelay = 32S | 32S [a], [b][a] anlms = order = 128 : leakage =
 </dd><dl>
 <dl>
 <dt><b>di</b>
-</dt><dd>
-</dd><dt><b>dii</b>
-</dt><dd>
-</dd><dt><b>tdii</b>
-</dt><dd>
-</dd><dt><b>latt</b>
-</dt><dd></dd></dl>
+</dt><dt><b>dii</b>
+</dt><dt><b>tdii</b>
+</dt><dt><b>latt</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -15692,8 +15265,7 @@ ffmpeg - i in.wav - filter_complex 'channelsplit=channel_layout=5.1:channels=LFE
  It accepts the following parameters:
 <dl>
 <dt><b>attacks</b>
-</dt><dd>
-</dd><dt><b>decays</b>
+</dt><dt><b>decays</b>
 </dt><dd> A list of times in seconds for each channel over which the instantaneous level of the input signal is averaged to determine its volume. <i>attacks</i> refers to increase of volume and <i>decays</i> refers to decrease of volume. For most situations, the attack time (response to the audio getting louder) should be shorter than the decay time, because the human ear is more sensitive to sudden loud audio than sudden soft audio. A typical value for attack is 0.3 seconds and a typical value for decay is 0.8 seconds. If specified number of attacks &amp; decays is lower than number of channels, the last set attack/decay will be used for all remaining channels.
 </dd><dt><b>points</b>
 </dt><dd> A list of points for the transfer function, specified in dB relative to the maximum possible signal amplitude. Each key points list must be defined using the following syntax: <tt>&quot;x0/y0|x1/y1|x2/y2|....&quot;</tt> or <tt>&quot;x0/y0 x1/y1 x2/y2 ....&quot;</tt> 
@@ -15986,13 +15558,10 @@ ffmpeg - i in.wav - filter_complex 'channelsplit=channel_layout=5.1:channels=LFE
 </dd><dl>
 <dl>
 <dt><b>di</b>
-</dt><dd>
-</dd><dt><b>dii</b>
-</dt><dd>
-</dd><dt><b>tdii</b>
-</dt><dd>
-</dd><dt><b>latt</b>
-</dt><dd></dd></dl>
+</dt><dt><b>dii</b>
+</dt><dt><b>tdii</b>
+</dt><dt><b>latt</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -16089,8 +15658,7 @@ ffmpeg - i in.wav - filter_complex 'channelsplit=channel_layout=5.1:channels=LFE
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  and functions:
 </dd><dl>
 <dt><b>gain_interpolate(f)</b>
@@ -16100,8 +15668,7 @@ ffmpeg - i in.wav - filter_complex 'channelsplit=channel_layout=5.1:channels=LFE
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  This option is also available as command. Default is <tt>gain_interpolate(f)</tt>.</dd></dl>
 
 <dt><b>gain_entry</b>
@@ -16113,8 +15680,7 @@ ffmpeg - i in.wav - filter_complex 'channelsplit=channel_layout=5.1:channels=LFE
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  This option is also available as command.</dd></dl>
 
 <dt><b>delay</b>
@@ -16403,13 +15969,10 @@ ffmpeg - i input.wav - filter_complex "amovie=minp.wav[hrirs];[0:a][hrirs]headph
 </dd><dl>
 <dl>
 <dt><b>di</b>
-</dt><dd>
-</dd><dt><b>dii</b>
-</dt><dd>
-</dd><dt><b>tdii</b>
-</dt><dd>
-</dd><dt><b>latt</b>
-</dt><dd></dd></dl>
+</dt><dt><b>dii</b>
+</dt><dt><b>tdii</b>
+</dt><dt><b>latt</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -16649,13 +16212,10 @@ ffmpeg - i input.wav - filter_complex "amovie=minp.wav[hrirs];[0:a][hrirs]headph
 </dd><dl>
 <dl>
 <dt><b>di</b>
-</dt><dd>
-</dd><dt><b>dii</b>
-</dt><dd>
-</dd><dt><b>tdii</b>
-</dt><dd>
-</dd><dt><b>latt</b>
-</dt><dd></dd></dl>
+</dt><dt><b>dii</b>
+</dt><dt><b>tdii</b>
+</dt><dt><b>latt</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -16794,9 +16354,8 @@ ffmpeg - i input.wav - filter_complex "amovie=minp.wav[hrirs];[0:a][hrirs]headph
  The channel remapping will be effective if, and only if:
 <dl>
 <dt>*&lt;gain coefficients are zeroes or ones,&gt;
-</dt><dd>
-</dd><dt>*&lt;only one input per channel output,&gt;
-</dt><dd></dd></dl>
+</dt><dt>*&lt;only one input per channel output,&gt;
+</dt></dl>
  
 
  If all these conditions are satisfied, the filter will notify the user (``Pure channel mapping detected''), and use an optimized and lossless method to do the remapping. 
@@ -16850,11 +16409,9 @@ ffmpeg - i input.wav - filter_complex "amovie=minp.wav[hrirs];[0:a][hrirs]headph
 </dd><dl>
 <dl>
 <dt><i>crisp</i>
-</dt><dd>
-</dd><dt><i>mixed</i>
-</dt><dd>
-</dd><dt><i>smooth</i>
-</dt><dd></dd></dl>
+</dt><dt><i>mixed</i>
+</dt><dt><i>smooth</i>
+</dt></dl>
 </dl>
 
 <dl>
@@ -16865,11 +16422,9 @@ ffmpeg - i input.wav - filter_complex "amovie=minp.wav[hrirs];[0:a][hrirs]headph
 </dd><dl>
 <dl>
 <dt><i>compound</i>
-</dt><dd>
-</dd><dt><i>percussive</i>
-</dt><dd>
-</dd><dt><i>soft</i>
-</dt><dd></dd></dl>
+</dt><dt><i>percussive</i>
+</dt><dt><i>soft</i>
+</dt></dl>
 </dl>
 
 <dl>
@@ -16880,9 +16435,8 @@ ffmpeg - i input.wav - filter_complex "amovie=minp.wav[hrirs];[0:a][hrirs]headph
 </dd><dl>
 <dl>
 <dt><i>laminar</i>
-</dt><dd>
-</dd><dt><i>independent</i>
-</dt><dd></dd></dl>
+</dt><dt><i>independent</i>
+</dt></dl>
 </dl>
 
 <dl>
@@ -16893,11 +16447,9 @@ ffmpeg - i input.wav - filter_complex "amovie=minp.wav[hrirs];[0:a][hrirs]headph
 </dd><dl>
 <dl>
 <dt><i>standard</i>
-</dt><dd>
-</dd><dt><i>short</i>
-</dt><dd>
-</dd><dt><i>long</i>
-</dt><dd></dd></dl>
+</dt><dt><i>short</i>
+</dt><dt><i>long</i>
+</dt></dl>
 </dl>
 
 <dl>
@@ -16908,9 +16460,8 @@ ffmpeg - i input.wav - filter_complex "amovie=minp.wav[hrirs];[0:a][hrirs]headph
 </dd><dl>
 <dl>
 <dt><i>off</i>
-</dt><dd>
-</dd><dt><i>on</i>
-</dt><dd></dd></dl>
+</dt><dt><i>on</i>
+</dt></dl>
 </dl>
 
 <dl>
@@ -16921,9 +16472,8 @@ ffmpeg - i input.wav - filter_complex "amovie=minp.wav[hrirs];[0:a][hrirs]headph
 </dd><dl>
 <dl>
 <dt><i>shifted</i>
-</dt><dd>
-</dd><dt><i>preserved</i>
-</dt><dd></dd></dl>
+</dt><dt><i>preserved</i>
+</dt></dl>
 </dl>
 
 <dl>
@@ -16934,11 +16484,9 @@ ffmpeg - i input.wav - filter_complex "amovie=minp.wav[hrirs];[0:a][hrirs]headph
 </dd><dl>
 <dl>
 <dt><i>quality</i>
-</dt><dd>
-</dd><dt><i>speed</i>
-</dt><dd>
-</dd><dt><i>consistency</i>
-</dt><dd></dd></dl>
+</dt><dt><i>speed</i>
+</dt><dt><i>consistency</i>
+</dt></dl>
 </dl>
 
 <dl>
@@ -16949,9 +16497,8 @@ ffmpeg - i input.wav - filter_complex "amovie=minp.wav[hrirs];[0:a][hrirs]headph
 </dd><dl>
 <dl>
 <dt><i>apart</i>
-</dt><dd>
-</dd><dt><i>together</i>
-</dt><dd></dd></dl>
+</dt><dt><i>together</i>
+</dt></dl>
 </dl>
 
 <dl>
@@ -17468,50 +17015,30 @@ ffmpeg - i main.flac - i sidechain.flac - filter_complex "[1:a]asplit=2[sc][mix]
 </dd><dl>
 <dl>
 <dt><b>rect</b>
-</dt><dd>
-</dd><dt><b>bartlett</b>
-</dt><dd>
-</dd><dt><b>hann, hanning</b>
-</dt><dd>
-</dd><dt><b>hamming</b>
-</dt><dd>
-</dd><dt><b>blackman</b>
-</dt><dd>
-</dd><dt><b>welch</b>
-</dt><dd>
-</dd><dt><b>flattop</b>
-</dt><dd>
-</dd><dt><b>bharris</b>
-</dt><dd>
-</dd><dt><b>bnuttall</b>
-</dt><dd>
-</dd><dt><b>bhann</b>
-</dt><dd>
-</dd><dt><b>sine</b>
-</dt><dd>
-</dd><dt><b>nuttall</b>
-</dt><dd>
-</dd><dt><b>lanczos</b>
-</dt><dd>
-</dd><dt><b>gauss</b>
-</dt><dd>
-</dd><dt><b>tukey</b>
-</dt><dd>
-</dd><dt><b>dolph</b>
-</dt><dd>
-</dd><dt><b>cauchy</b>
-</dt><dd>
-</dd><dt><b>parzen</b>
-</dt><dd>
-</dd><dt><b>poisson</b>
-</dt><dd>
-</dd><dt><b>bohman</b>
-</dt><dd></dd></dl>
+</dt><dt><b>bartlett</b>
+</dt><dt><b>hann, hanning</b>
+</dt><dt><b>hamming</b>
+</dt><dt><b>blackman</b>
+</dt><dt><b>welch</b>
+</dt><dt><b>flattop</b>
+</dt><dt><b>bharris</b>
+</dt><dt><b>bnuttall</b>
+</dt><dt><b>bhann</b>
+</dt><dt><b>sine</b>
+</dt><dt><b>nuttall</b>
+</dt><dt><b>lanczos</b>
+</dt><dt><b>gauss</b>
+</dt><dt><b>tukey</b>
+</dt><dt><b>dolph</b>
+</dt><dt><b>cauchy</b>
+</dt><dt><b>parzen</b>
+</dt><dt><b>poisson</b>
+</dt><dt><b>bohman</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;hann&quot;</tt>.</dd></dl>
 
 <dt><b>overlap</b>
@@ -17561,13 +17088,10 @@ ffmpeg - i main.flac - i sidechain.flac - filter_complex "[1:a]asplit=2[sc][mix]
 </dd><dl>
 <dl>
 <dt><b>di</b>
-</dt><dd>
-</dd><dt><b>dii</b>
-</dt><dd>
-</dd><dt><b>tdii</b>
-</dt><dd>
-</dd><dt><b>latt</b>
-</dt><dd></dd></dl>
+</dt><dt><b>dii</b>
+</dt><dt><b>tdii</b>
+</dt><dt><b>latt</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -17699,8 +17223,7 @@ ffmpeg - i main.flac - i sidechain.flac - filter_complex "[1:a]asplit=2[sc][mix]
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>once</b>.</dd></dl>
 </dl>
  
@@ -18119,8 +17642,7 @@ ffmpeg - i main.flac - i sidechain.flac - filter_complex "[1:a]asplit=2[sc][mix]
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>1024</tt>.</dd></dl>
 </dl>
  
@@ -18260,17 +17782,12 @@ movie = in_alpha.mkv[alpha];
  This filter supports the following <b>commands</b> that corresponds to option of same name:
 <dl>
 <dt><b>factor</b>
-</dt><dd>
-</dd><dt><b>threshold</b>
-</dt><dd>
-</dd><dt><b>tolerance</b>
-</dt><dd>
-</dd><dt><b>low</b>
-</dt><dd>
-</dd><dt><b>high</b>
-</dt><dd>
-</dd><dt><b>planes</b>
-</dt><dd></dd></dl>
+</dt><dt><b>threshold</b>
+</dt><dt><b>tolerance</b>
+</dt><dt><b>low</b>
+</dt><dt><b>high</b>
+</dt><dt><b>planes</b>
+</dt></dl>
 
 <h3>ass</h3>
 
@@ -18292,8 +17809,7 @@ movie = in_alpha.mkv[alpha];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default is <tt>&quot;auto&quot;</tt>.</dd></dl>
 </dl>
 
@@ -18324,10 +17840,8 @@ movie = in_alpha.mkv[alpha];
 </dt><dd> Set what variant of algorithm filter will use for averaging. Default is <tt>&quot;p&quot;</tt> parallel. Alternatively can be set to <tt>&quot;s&quot;</tt> serial. 
  Parallel can be faster then serial, while other way around is never true. Parallel will abort early on first change being greater then thresholds, while serial will continue processing other side of frames if they are equal or below thresholds.
 </dd><dt><b>0s</b>
-</dt><dd>
-</dd><dt><b>1s</b>
-</dt><dd>
-</dd><dt><b>2s</b>
+</dt><dt><b>1s</b>
+</dt><dt><b>2s</b>
 </dt><dd> Set sigma for 1st plane, 2nd plane or 3rd plane. Default is 32767. Valid range is from 0 to 32767. This options controls weight for each pixel in radius defined by size. Default value means every pixel have same weight. Setting this option to 0 effectively disables filtering.</dd></dl>
  
 
@@ -18461,108 +17975,64 @@ movie = in_alpha.mkv[alpha];
  A description of the accepted options follows.
 <dl>
 <dt><b>c0_mode</b>
-</dt><dd>
-</dd><dt><b>c1_mode</b>
-</dt><dd>
-</dd><dt><b>c2_mode</b>
-</dt><dd>
-</dd><dt><b>c3_mode</b>
-</dt><dd>
-</dd><dt><b>all_mode</b>
+</dt><dt><b>c1_mode</b>
+</dt><dt><b>c2_mode</b>
+</dt><dt><b>c3_mode</b>
+</dt><dt><b>all_mode</b>
 </dt><dd> Set blend mode for specific pixel component or all pixel components in case of <i>all_mode</i>. Default value is <tt>&quot;normal&quot;</tt>. 
  Available values for component modes are:
 </dd><dl>
 <dl>
 <dt><b>addition</b>
-</dt><dd>
-</dd><dt><b>grainmerge</b>
-</dt><dd>
-</dd><dt><b>and</b>
-</dt><dd>
-</dd><dt><b>average</b>
-</dt><dd>
-</dd><dt><b>burn</b>
-</dt><dd>
-</dd><dt><b>darken</b>
-</dt><dd>
-</dd><dt><b>difference</b>
-</dt><dd>
-</dd><dt><b>grainextract</b>
-</dt><dd>
-</dd><dt><b>divide</b>
-</dt><dd>
-</dd><dt><b>dodge</b>
-</dt><dd>
-</dd><dt><b>freeze</b>
-</dt><dd>
-</dd><dt><b>exclusion</b>
-</dt><dd>
-</dd><dt><b>extremity</b>
-</dt><dd>
-</dd><dt><b>glow</b>
-</dt><dd>
-</dd><dt><b>hardlight</b>
-</dt><dd>
-</dd><dt><b>hardmix</b>
-</dt><dd>
-</dd><dt><b>heat</b>
-</dt><dd>
-</dd><dt><b>lighten</b>
-</dt><dd>
-</dd><dt><b>linearlight</b>
-</dt><dd>
-</dd><dt><b>multiply</b>
-</dt><dd>
-</dd><dt><b>multiply128</b>
-</dt><dd>
-</dd><dt><b>negation</b>
-</dt><dd>
-</dd><dt><b>normal</b>
-</dt><dd>
-</dd><dt><b>or</b>
-</dt><dd>
-</dd><dt><b>overlay</b>
-</dt><dd>
-</dd><dt><b>phoenix</b>
-</dt><dd>
-</dd><dt><b>pinlight</b>
-</dt><dd>
-</dd><dt><b>reflect</b>
-</dt><dd>
-</dd><dt><b>screen</b>
-</dt><dd>
-</dd><dt><b>softlight</b>
-</dt><dd>
-</dd><dt><b>subtract</b>
-</dt><dd>
-</dd><dt><b>vividlight</b>
-</dt><dd>
-</dd><dt><b>xor</b>
-</dt><dd></dd></dl>
+</dt><dt><b>grainmerge</b>
+</dt><dt><b>and</b>
+</dt><dt><b>average</b>
+</dt><dt><b>burn</b>
+</dt><dt><b>darken</b>
+</dt><dt><b>difference</b>
+</dt><dt><b>grainextract</b>
+</dt><dt><b>divide</b>
+</dt><dt><b>dodge</b>
+</dt><dt><b>freeze</b>
+</dt><dt><b>exclusion</b>
+</dt><dt><b>extremity</b>
+</dt><dt><b>glow</b>
+</dt><dt><b>hardlight</b>
+</dt><dt><b>hardmix</b>
+</dt><dt><b>heat</b>
+</dt><dt><b>lighten</b>
+</dt><dt><b>linearlight</b>
+</dt><dt><b>multiply</b>
+</dt><dt><b>multiply128</b>
+</dt><dt><b>negation</b>
+</dt><dt><b>normal</b>
+</dt><dt><b>or</b>
+</dt><dt><b>overlay</b>
+</dt><dt><b>phoenix</b>
+</dt><dt><b>pinlight</b>
+</dt><dt><b>reflect</b>
+</dt><dt><b>screen</b>
+</dt><dt><b>softlight</b>
+</dt><dt><b>subtract</b>
+</dt><dt><b>vividlight</b>
+</dt><dt><b>xor</b>
+</dt></dl>
 </dl>
 
 <dl>
 </dl>
 
 <dt><b>c0_opacity</b>
-</dt><dd>
-</dd><dt><b>c1_opacity</b>
-</dt><dd>
-</dd><dt><b>c2_opacity</b>
-</dt><dd>
-</dd><dt><b>c3_opacity</b>
-</dt><dd>
-</dd><dt><b>all_opacity</b>
+</dt><dt><b>c1_opacity</b>
+</dt><dt><b>c2_opacity</b>
+</dt><dt><b>c3_opacity</b>
+</dt><dt><b>all_opacity</b>
 </dt><dd> Set blend opacity for specific pixel component or all pixel components in case of <i>all_opacity</i>. Only used in combination with pixel component blend modes.
 </dd><dt><b>c0_expr</b>
-</dt><dd>
-</dd><dt><b>c1_expr</b>
-</dt><dd>
-</dd><dt><b>c2_expr</b>
-</dt><dd>
-</dd><dt><b>c3_expr</b>
-</dt><dd>
-</dd><dt><b>all_expr</b>
+</dt><dt><b>c1_expr</b>
+</dt><dt><b>c2_expr</b>
+</dt><dt><b>c3_expr</b>
+</dt><dt><b>all_expr</b>
 </dt><dd> Set blend expression for specific pixel component or all pixel components in case of <i>all_expr</i>. Note that related mode options will be ignored if those are set. 
 
  The expressions can use the following variables:
@@ -18571,16 +18041,13 @@ movie = in_alpha.mkv[alpha];
 <dt><b>N</b>
 </dt><dd> The sequential number of the filtered frame, starting from <tt>0</tt>.
 </dd><dt><b>X</b>
-</dt><dd>
-</dd><dt><b>Y</b>
+</dt><dt><b>Y</b>
 </dt><dd> the coordinates of the current sample
 </dd><dt><b>W</b>
-</dt><dd>
-</dd><dt><b>H</b>
+</dt><dt><b>H</b>
 </dt><dd> the width and height of currently filtered plane
 </dd><dt><b>SW</b>
-</dt><dd>
-</dd><dt><b>SH</b>
+</dt><dt><b>SH</b>
 </dt><dd> Width and height scale for the plane being filtered. It is the ratio between the dimensions of the current plane to the luma plane, e.g. for a <tt>&quot;yuv420p&quot;</tt> frame, the values are <tt>&quot;1,1&quot;</tt> for the luma plane and <tt>&quot;0.5,0.5&quot;</tt> for the chroma planes.
 </dd><dt><b>T</b>
 </dt><dd> Time of the current frame, expressed in seconds.
@@ -18702,26 +18169,19 @@ split[a][b], [a] nlmeans = s = 3 : r = 7 : p = 3 [a], [b][a] bm3d = sigma = 3 : 
  It accepts the following parameters:
 <dl>
 <dt><b>luma_radius, lr</b>
-</dt><dd>
-</dd><dt><b>luma_power, lp</b>
-</dt><dd>
-</dd><dt><b>chroma_radius, cr</b>
-</dt><dd>
-</dd><dt><b>chroma_power, cp</b>
-</dt><dd>
-</dd><dt><b>alpha_radius, ar</b>
-</dt><dd>
-</dd><dt><b>alpha_power, ap</b>
-</dt><dd></dd></dl>
+</dt><dt><b>luma_power, lp</b>
+</dt><dt><b>chroma_radius, cr</b>
+</dt><dt><b>chroma_power, cp</b>
+</dt><dt><b>alpha_radius, ar</b>
+</dt><dt><b>alpha_power, ap</b>
+</dt></dl>
  
 
  A description of the accepted options follows.
 <dl>
 <dt><b>luma_radius, lr</b>
-</dt><dd>
-</dd><dt><b>chroma_radius, cr</b>
-</dt><dd>
-</dd><dt><b>alpha_radius, ar</b>
+</dt><dt><b>chroma_radius, cr</b>
+</dt><dt><b>alpha_radius, ar</b>
 </dt><dd> Set an expression for the box radius in pixels used for blurring the corresponding input plane. 
  The radius value must be a non-negative number, and must not be greater than the value of the expression <tt>&quot;min(w,h)/2&quot;</tt> for the luma and alpha planes, and of <tt>&quot;min(cw,ch)/2&quot;</tt> for the chroma planes. 
  Default value for <b>luma_radius</b> is ``2''. If not specified, <b>chroma_radius</b> and <b>alpha_radius</b> default to the corresponding value set for <b>luma_radius</b>. 
@@ -18729,16 +18189,13 @@ split[a][b], [a] nlmeans = s = 3 : r = 7 : p = 3 [a], [b][a] bm3d = sigma = 3 : 
 </dd><dl>
 <dl>
 <dt><b>w</b>
-</dt><dd>
-</dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd> The input width and height in pixels.
 </dd><dt><b>cw</b>
-</dt><dd>
-</dd><dt><b>ch</b>
+</dt><dt><b>ch</b>
 </dt><dd> The input chroma image width and height in pixels.
 </dd><dt><b>hsub</b>
-</dt><dd>
-</dd><dt><b>vsub</b>
+</dt><dt><b>vsub</b>
 </dt><dd> The horizontal and vertical chroma subsample values. For example, for the pixel format ``yuv422p'', <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd></dl>
 </dl>
 
@@ -18746,10 +18203,8 @@ split[a][b], [a] nlmeans = s = 3 : r = 7 : p = 3 [a], [b][a] bm3d = sigma = 3 : 
 </dl>
 
 <dt><b>luma_power, lp</b>
-</dt><dd>
-</dd><dt><b>chroma_power, cp</b>
-</dt><dd>
-</dd><dt><b>alpha_power, ap</b>
+</dt><dt><b>chroma_power, cp</b>
+</dt><dt><b>alpha_power, ap</b>
 </dt><dd> Specify how many times the boxblur filter is applied to the corresponding plane. 
 
  Default value for <b>luma_power</b> is 2. If not specified, <b>chroma_power</b> and <b>alpha_power</b> default to the corresponding value set for <b>luma_power</b>. 
@@ -18793,8 +18248,7 @@ split[a][b], [a] nlmeans = s = 3 : r = 7 : p = 3 [a], [b][a] bm3d = sigma = 3 : 
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default value is <tt>&quot;send_field&quot;</tt>.</dd></dl>
 
 <dt><b>parity</b>
@@ -18810,8 +18264,7 @@ split[a][b], [a] nlmeans = s = 3 : r = 7 : p = 3 [a], [b][a] bm3d = sigma = 3 : 
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default value is <tt>&quot;auto&quot;</tt>. If the interlacing is unknown or the decoder does not export this information, top field first will be assumed.</dd></dl>
 
 <dt><b>deint</b>
@@ -18825,8 +18278,7 @@ split[a][b], [a] nlmeans = s = 3 : r = 7 : p = 3 [a], [b][a] bm3d = sigma = 3 : 
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default value is <tt>&quot;all&quot;</tt>.</dd></dl>
 </dl>
 
@@ -18968,25 +18420,16 @@ ffmpeg - f lavfi - i color = c = black : s = 1280x720 - i video.mp4 - shortest -
 </dd><dl>
 <dl>
 <dt><b>ntsc, 470m</b>
-</dt><dd>
-</dd><dt><b>ebu, 470bg</b>
-</dt><dd>
-</dd><dt><b>smpte</b>
-</dt><dd>
-</dd><dt><b>240m</b>
-</dt><dd>
-</dd><dt><b>apple</b>
-</dt><dd>
-</dd><dt><b>widergb</b>
-</dt><dd>
-</dd><dt><b>cie1931</b>
-</dt><dd>
-</dd><dt><b>rec709, hdtv</b>
-</dt><dd>
-</dd><dt><b>uhdtv, rec2020</b>
-</dt><dd>
-</dd><dt><b>dcip3</b>
-</dt><dd></dd></dl>
+</dt><dt><b>ebu, 470bg</b>
+</dt><dt><b>smpte</b>
+</dt><dt><b>240m</b>
+</dt><dt><b>apple</b>
+</dt><dt><b>widergb</b>
+</dt><dt><b>cie1931</b>
+</dt><dt><b>rec709, hdtv</b>
+</dt><dt><b>uhdtv, rec2020</b>
+</dt><dt><b>dcip3</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -18997,11 +18440,9 @@ ffmpeg - f lavfi - i color = c = black : s = 1280x720 - i video.mp4 - shortest -
 </dd><dl>
 <dl>
 <dt><b>xyy</b>
-</dt><dd>
-</dd><dt><b>ucs</b>
-</dt><dd>
-</dd><dt><b>luv</b>
-</dt><dd></dd></dl>
+</dt><dt><b>ucs</b>
+</dt><dt><b>luv</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -19108,22 +18549,16 @@ ffmpeg - f lavfi - i color = c = black : s = 1280x720 - i video.mp4 - shortest -
  The filter accepts the following options:
 <dl>
 <dt><b>rs</b>
-</dt><dd>
-</dd><dt><b>gs</b>
-</dt><dd>
-</dd><dt><b>bs</b>
+</dt><dt><b>gs</b>
+</dt><dt><b>bs</b>
 </dt><dd> Adjust red, green and blue shadows (darkest pixels).
 </dd><dt><b>rm</b>
-</dt><dd>
-</dd><dt><b>gm</b>
-</dt><dd>
-</dd><dt><b>bm</b>
+</dt><dt><b>gm</b>
+</dt><dt><b>bm</b>
 </dt><dd> Adjust red, green and blue midtones (medium pixels).
 </dd><dt><b>rh</b>
-</dt><dd>
-</dd><dt><b>gh</b>
-</dt><dd>
-</dd><dt><b>bh</b>
+</dt><dt><b>gh</b>
+</dt><dt><b>bh</b>
 </dt><dd> Adjust red, green and blue highlights (brightest pixels). 
  Allowed ranges for options are <tt>&quot;[-1.0, 1.0]&quot;</tt>. Defaults are <tt>0</tt>.
 </dd><dt><b>pl</b>
@@ -19156,10 +18591,8 @@ ffmpeg - f lavfi - i color = c = black : s = 1280x720 - i video.mp4 - shortest -
 </dd><dt><b>by</b>
 </dt><dd> Set the blue-yellow contrast. Defaults is 0.0. Allowed range is from -1.0 to 1.0.
 </dd><dt><b>rcw</b>
-</dt><dd>
-</dd><dt><b>gmw</b>
-</dt><dd>
-</dd><dt><b>byw</b>
+</dt><dt><b>gmw</b>
+</dt><dt><b>byw</b>
 </dt><dd> Set the weight of each <tt>&quot;rc&quot;</tt>, <tt>&quot;gm&quot;</tt>, <tt>&quot;by&quot;</tt> option value. Default value is 0.0. Allowed range is from 0.0 to 1.0. If all weights are 0.0 filtering is disabled.
 </dd><dt><b>pl</b>
 </dt><dd> Set the amount of preserving lightness. Default value is 0.0. Allowed range is from 0.0 to 1.0.</dd></dl>
@@ -19204,36 +18637,24 @@ ffmpeg - f lavfi - i color = c = black : s = 1280x720 - i video.mp4 - shortest -
  The filter accepts the following options:
 <dl>
 <dt><b>rr</b>
-</dt><dd>
-</dd><dt><b>rg</b>
-</dt><dd>
-</dd><dt><b>rb</b>
-</dt><dd>
-</dd><dt><b>ra</b>
+</dt><dt><b>rg</b>
+</dt><dt><b>rb</b>
+</dt><dt><b>ra</b>
 </dt><dd> Adjust contribution of input red, green, blue and alpha channels for output red channel. Default is <tt>1</tt> for <i>rr</i>, and <tt>0</tt> for <i>rg</i>, <i>rb</i> and <i>ra</i>.
 </dd><dt><b>gr</b>
-</dt><dd>
-</dd><dt><b>gg</b>
-</dt><dd>
-</dd><dt><b>gb</b>
-</dt><dd>
-</dd><dt><b>ga</b>
+</dt><dt><b>gg</b>
+</dt><dt><b>gb</b>
+</dt><dt><b>ga</b>
 </dt><dd> Adjust contribution of input red, green, blue and alpha channels for output green channel. Default is <tt>1</tt> for <i>gg</i>, and <tt>0</tt> for <i>gr</i>, <i>gb</i> and <i>ga</i>.
 </dd><dt><b>br</b>
-</dt><dd>
-</dd><dt><b>bg</b>
-</dt><dd>
-</dd><dt><b>bb</b>
-</dt><dd>
-</dd><dt><b>ba</b>
+</dt><dt><b>bg</b>
+</dt><dt><b>bb</b>
+</dt><dt><b>ba</b>
 </dt><dd> Adjust contribution of input red, green, blue and alpha channels for output blue channel. Default is <tt>1</tt> for <i>bb</i>, and <tt>0</tt> for <i>br</i>, <i>bg</i> and <i>ba</i>.
 </dd><dt><b>ar</b>
-</dt><dd>
-</dd><dt><b>ag</b>
-</dt><dd>
-</dd><dt><b>ab</b>
-</dt><dd>
-</dd><dt><b>aa</b>
+</dt><dt><b>ag</b>
+</dt><dt><b>ab</b>
+</dt><dt><b>aa</b>
 </dt><dd> Adjust contribution of input red, green, blue and alpha channels for output alpha channel. Default is <tt>1</tt> for <i>aa</i>, and <tt>0</tt> for <i>ar</i>, <i>ag</i> and <i>ab</i>. 
  Allowed ranges for options are <tt>&quot;[-2.0, 2.0]&quot;</tt>.
 </dd><dt><b>pl</b>
@@ -19341,37 +18762,25 @@ ffmpeg - i background.png - i video.mp4 - filter_complex "[1:v]colorkey=0x3BBD1E
  The filter accepts the following options:
 <dl>
 <dt><b>rimin</b>
-</dt><dd>
-</dd><dt><b>gimin</b>
-</dt><dd>
-</dd><dt><b>bimin</b>
-</dt><dd>
-</dd><dt><b>aimin</b>
+</dt><dt><b>gimin</b>
+</dt><dt><b>bimin</b>
+</dt><dt><b>aimin</b>
 </dt><dd> Adjust red, green, blue and alpha input black point. Allowed ranges for options are <tt>&quot;[-1.0, 1.0]&quot;</tt>. Defaults are <tt>0</tt>.
 </dd><dt><b>rimax</b>
-</dt><dd>
-</dd><dt><b>gimax</b>
-</dt><dd>
-</dd><dt><b>bimax</b>
-</dt><dd>
-</dd><dt><b>aimax</b>
+</dt><dt><b>gimax</b>
+</dt><dt><b>bimax</b>
+</dt><dt><b>aimax</b>
 </dt><dd> Adjust red, green, blue and alpha input white point. Allowed ranges for options are <tt>&quot;[-1.0, 1.0]&quot;</tt>. Defaults are <tt>1</tt>. 
  Input levels are used to lighten highlights (bright tones), darken shadows (dark tones), change the balance of bright and dark tones.
 </dd><dt><b>romin</b>
-</dt><dd>
-</dd><dt><b>gomin</b>
-</dt><dd>
-</dd><dt><b>bomin</b>
-</dt><dd>
-</dd><dt><b>aomin</b>
+</dt><dt><b>gomin</b>
+</dt><dt><b>bomin</b>
+</dt><dt><b>aomin</b>
 </dt><dd> Adjust red, green, blue and alpha output black point. Allowed ranges for options are <tt>&quot;[0, 1.0]&quot;</tt>. Defaults are <tt>0</tt>.
 </dd><dt><b>romax</b>
-</dt><dd>
-</dd><dt><b>gomax</b>
-</dt><dd>
-</dd><dt><b>bomax</b>
-</dt><dd>
-</dd><dt><b>aomax</b>
+</dt><dt><b>gomax</b>
+</dt><dt><b>bomax</b>
+</dt><dt><b>aomax</b>
 </dt><dd> Adjust red, green, blue and alpha output white point. Allowed ranges for options are <tt>&quot;[0, 1.0]&quot;</tt>. Defaults are <tt>1</tt>. 
  Output levels allows manual selection of a constrained output level range.</dd></dl>
  
@@ -19411,8 +18820,7 @@ ffmpeg - i background.png - i video.mp4 - filter_complex "[1:v]colorkey=0x3BBD1E
  The filter accepts the following options:
 <dl>
 <dt><b>src</b>
-</dt><dd>
-</dd><dt><b>dst</b>
+</dt><dt><b>dst</b>
 </dt><dd> Specify the source and destination color matrix. Both values must be specified. 
  The accepted values are:
 </dd><dl>
@@ -19698,36 +19106,24 @@ ffmpeg - i background.png - i video.mp4 - filter_complex "[1:v]colorkey=0x3BBD1E
  The filter accepts the following options:
 <dl>
 <dt><b>0m</b>
-</dt><dd>
-</dd><dt><b>1m</b>
-</dt><dd>
-</dd><dt><b>2m</b>
-</dt><dd>
-</dd><dt><b>3m</b>
+</dt><dt><b>1m</b>
+</dt><dt><b>2m</b>
+</dt><dt><b>3m</b>
 </dt><dd> Set matrix for each plane. Matrix is sequence of 9, 25 or 49 signed integers in <i>square</i> mode, and from 1 to 49 odd number of signed integers in <i>row</i> mode.
 </dd><dt><b>0rdiv</b>
-</dt><dd>
-</dd><dt><b>1rdiv</b>
-</dt><dd>
-</dd><dt><b>2rdiv</b>
-</dt><dd>
-</dd><dt><b>3rdiv</b>
+</dt><dt><b>1rdiv</b>
+</dt><dt><b>2rdiv</b>
+</dt><dt><b>3rdiv</b>
 </dt><dd> Set multiplier for calculated value for each plane. If unset or 0, it will be sum of all matrix elements.
 </dd><dt><b>0bias</b>
-</dt><dd>
-</dd><dt><b>1bias</b>
-</dt><dd>
-</dd><dt><b>2bias</b>
-</dt><dd>
-</dd><dt><b>3bias</b>
+</dt><dt><b>1bias</b>
+</dt><dt><b>2bias</b>
+</dt><dt><b>3bias</b>
 </dt><dd> Set bias for each plane. This value is added to the result of the multiplication. Useful for making the overall image brighter or darker. Default is 0.0.
 </dd><dt><b>0mode</b>
-</dt><dd>
-</dd><dt><b>1mode</b>
-</dt><dd>
-</dd><dt><b>2mode</b>
-</dt><dd>
-</dd><dt><b>3mode</b>
+</dt><dt><b>1mode</b>
+</dt><dt><b>2mode</b>
+</dt><dt><b>3mode</b>
 </dt><dd> Set matrix mode for each plane. Can be <i>square</i>, <i>row</i> or <i>column</i>. Default is <i>square</i>.</dd></dl>
  
 
@@ -19865,8 +19261,7 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <i>blur</i>.</dd></dl>
 </dl>
  
@@ -19902,24 +19297,19 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
  The <i>out_w</i>, <i>out_h</i>, <i>x</i>, <i>y</i> parameters are expressions containing the following constants:
 <dl>
 <dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> The computed values for <i>x</i> and <i>y</i>. They are evaluated for each new frame.
 </dd><dt><b>in_w</b>
-</dt><dd>
-</dd><dt><b>in_h</b>
+</dt><dt><b>in_h</b>
 </dt><dd> The input width and height.
 </dd><dt><b>iw</b>
-</dt><dd>
-</dd><dt><b>ih</b>
+</dt><dt><b>ih</b>
 </dt><dd> These are the same as <i>in_w</i> and <i>in_h</i>.
 </dd><dt><b>out_w</b>
-</dt><dd>
-</dd><dt><b>out_h</b>
+</dt><dt><b>out_h</b>
 </dt><dd> The output (cropped) width and height.
 </dd><dt><b>ow</b>
-</dt><dd>
-</dd><dt><b>oh</b>
+</dt><dt><b>oh</b>
 </dt><dd> These are the same as <i>out_w</i> and <i>out_h</i>.
 </dd><dt><b>a</b>
 </dt><dd> same as <i>iw</i> / <i>ih</i>
@@ -19928,8 +19318,7 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
 </dd><dt><b>dar</b>
 </dt><dd> input display aspect ratio, it is the same as (<i>iw</i> / <i>ih</i>) * <i>sar</i>
 </dd><dt><b>hsub</b>
-</dt><dd>
-</dd><dt><b>vsub</b>
+</dt><dt><b>vsub</b>
 </dt><dd> horizontal and vertical chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><b>n</b>
 </dt><dd> The number of the input frame, starting from 0.
@@ -20014,12 +19403,9 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
  This filter supports the following commands:
 <dl>
 <dt><b>w, out_w</b>
-</dt><dd>
-</dd><dt><b>h, out_h</b>
-</dt><dd>
-</dd><dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>h, out_h</b>
+</dt><dt><b>x</b>
+</dt><dt><b>y</b>
 </dt><dd> Set width/height of the output video and the horizontal/vertical position in the input video. The command accepts the same syntax of the corresponding option. 
  If the specified expression is not valid, it is kept at its current value.</dd></dl>
 
@@ -20073,32 +19459,21 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
 </dd><dl>
 <dl>
 <dt><b>none</b>
-</dt><dd>
-</dd><dt><b>color_negative</b>
-</dt><dd>
-</dd><dt><b>cross_process</b>
-</dt><dd>
-</dd><dt><b>darker</b>
-</dt><dd>
-</dd><dt><b>increase_contrast</b>
-</dt><dd>
-</dd><dt><b>lighter</b>
-</dt><dd>
-</dd><dt><b>linear_contrast</b>
-</dt><dd>
-</dd><dt><b>medium_contrast</b>
-</dt><dd>
-</dd><dt><b>negative</b>
-</dt><dd>
-</dd><dt><b>strong_contrast</b>
-</dt><dd>
-</dd><dt><b>vintage</b>
-</dt><dd></dd></dl>
+</dt><dt><b>color_negative</b>
+</dt><dt><b>cross_process</b>
+</dt><dt><b>darker</b>
+</dt><dt><b>increase_contrast</b>
+</dt><dt><b>lighter</b>
+</dt><dt><b>linear_contrast</b>
+</dt><dt><b>medium_contrast</b>
+</dt><dt><b>negative</b>
+</dt><dt><b>strong_contrast</b>
+</dt><dt><b>vintage</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;none&quot;</tt>.</dd></dl>
 
 <dt><b>master, m</b>
@@ -20292,12 +19667,9 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
  The filter accepts the following options:
 <dl>
 <dt><b>1thr</b>
-</dt><dd>
-</dd><dt><b>2thr</b>
-</dt><dd>
-</dd><dt><b>3thr</b>
-</dt><dd>
-</dd><dt><b>4thr</b>
+</dt><dt><b>2thr</b>
+</dt><dt><b>3thr</b>
+</dt><dt><b>4thr</b>
 </dt><dd> Set banding detection threshold for each plane. Default is 0.02. Valid range is 0.00003 to 0.5. If difference between current pixel and reference pixel is less than threshold, it will be considered as banded.
 </dd><dt><b>range, r</b>
 </dt><dd> Banding detection range in pixels. Default is 16. If positive, random number in range 0 to set value will be used. If negative, exact absolute value will be used. The range defines square of four pixels around current pixel.
@@ -20324,12 +19696,9 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
 </dd><dt><b>block</b>
 </dt><dd> Set size of block, allowed range is from 4 to 512. Default is <i>8</i>.
 </dd><dt><b>alpha</b>
-</dt><dd>
-</dd><dt><b>beta</b>
-</dt><dd>
-</dd><dt><b>gamma</b>
-</dt><dd>
-</dd><dt><b>delta</b>
+</dt><dt><b>beta</b>
+</dt><dt><b>gamma</b>
+</dt><dt><b>delta</b>
 </dt><dd> Set blocking detection thresholds. Allowed range is 0 to 1. Defaults are: <i>0.098</i> for <i>alpha</i> and <i>0.05</i> for the rest. Using higher threshold gives more deblocking strength. Setting <i>alpha</i> controls threshold detection at exact edge of block. Remaining options controls threshold detection near the edge. Each one for below/above or left/right. Setting any of those to <i>0</i> disables deblocking.
 </dd><dt><b>planes</b>
 </dt><dd> Set planes to filter. Default is to filter all available planes.</dd></dl>
@@ -20376,8 +19745,7 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
 </dd><dt><b>scthresh</b>
 </dt><dd> Set scene change threshold. Default is <tt>15</tt>.
 </dd><dt><b>blockx</b>
-</dt><dd>
-</dd><dt><b>blocky</b>
+</dt><dt><b>blocky</b>
 </dt><dd> Set the size of the x and y-axis blocks used during metric calculations. Larger blocks give better noise suppression, but also give worse detection of small movements. Must be a power of two. Default is <tt>32</tt>.
 </dd><dt><b>ppsrc</b>
 </dt><dd> Mark main input as a pre-processed input and activate clean source input stream. This allows the input to be pre-processed with various filters to help the metrics calculation while keeping the frame selection lossless. When set to <tt>1</tt>, the first stream is for the pre-processed input, and the second stream is the clean source from where the kept frames are chosen. Default is <tt>0</tt>.
@@ -20426,12 +19794,9 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
  It accepts the following options:
 <dl>
 <dt><b>threshold0</b>
-</dt><dd>
-</dd><dt><b>threshold1</b>
-</dt><dd>
-</dd><dt><b>threshold2</b>
-</dt><dd>
-</dd><dt><b>threshold3</b>
+</dt><dt><b>threshold1</b>
+</dt><dt><b>threshold2</b>
+</dt><dt><b>threshold3</b>
 </dt><dd> Limit the maximum change for each plane, default is 65535. If 0, plane will remain unchanged.</dd></dl>
  
 
@@ -20496,8 +19861,7 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default is <b>4</b>.</dd></dl>
 </dl>
 
@@ -20508,12 +19872,10 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
  It accepts the following parameters:
 <dl>
 <dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> Specify the top left corner coordinates of the logo. They must be specified.
 </dd><dt><b>w</b>
-</dt><dd>
-</dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd> Specify the width and height of the logo to clear. They must be specified.
 </dd><dt><b>show</b>
 </dt><dd> When set to 1, a green rectangle is drawn on the screen to simplify finding the right <i>x</i>, <i>y</i>, <i>w</i>, and <i>h</i> parameters. The default value is 0. 
@@ -20553,8 +19915,7 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>derain</b>.</dd></dl>
 
 <dt><b>dnn_backend</b>
@@ -20568,8 +19929,7 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>native</b>.</dd></dl>
 
 <dt><b>model</b>
@@ -20585,19 +19945,15 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
  The filter accepts the following options:
 <dl>
 <dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
-</dt><dd>
-</dd><dt><b>w</b>
-</dt><dd>
-</dd><dt><b>h</b>
+</dt><dt><b>y</b>
+</dt><dt><b>w</b>
+</dt><dt><b>h</b>
 </dt><dd> Specify a rectangular area where to limit the search for motion vectors. If desired the search for motion vectors can be limited to a rectangular area of the frame defined by its top left corner, width and height. These parameters have the same meaning as the drawbox filter which can be used to visualise the position of the bounding box. 
  This is useful when simultaneous movement of subjects within the frame might be confused for camera motion by the motion vector search. 
  If any or all of <i>x</i>, <i>y</i>, <i>w</i> and <i>h</i> are set to -1 then the full frame is used. This allows later options to be set without specifying the bounding box for the motion vector search. 
  Default - search the whole frame.
 </dd><dt><b>rx</b>
-</dt><dd>
-</dd><dt><b>ry</b>
+</dt><dt><b>ry</b>
 </dt><dd> Specify the maximum extent of movement in x and y directions in the range 0-64 pixels. Default 16.
 </dd><dt><b>edge</b>
 </dt><dd> Specify how to generate pixels to fill blanks at the edge of the frame. Available values are:
@@ -20614,8 +19970,7 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>mirror</b>.</dd></dl>
 
 <dt><b>blocksize</b>
@@ -20633,8 +19988,7 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>exhaustive</b>.</dd></dl>
 
 <dt><b>filename</b>
@@ -20675,8 +20029,7 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
  This filter accepts the following options:
 <dl>
 <dt><b>first_field</b>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt><b>top, t</b>
 </dt><dd> top field first
@@ -20701,12 +20054,9 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
  It accepts the following options:
 <dl>
 <dt><b>threshold0</b>
-</dt><dd>
-</dd><dt><b>threshold1</b>
-</dt><dd>
-</dd><dt><b>threshold2</b>
-</dt><dd>
-</dd><dt><b>threshold3</b>
+</dt><dt><b>threshold1</b>
+</dt><dt><b>threshold2</b>
+</dt><dt><b>threshold3</b>
 </dt><dd> Limit the maximum change for each plane, default is 65535. If 0, plane will remain unchanged.
 </dd><dt><b>coordinates</b>
 </dt><dd> Flag which specifies the pixel to refer to. Default is 255 i.e. all eight pixels are used. 
@@ -20750,8 +20100,7 @@ coreimage = filter = CIBoxBlur[at] default #CIVignetteEffect[at] inputCenter = 1
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <b>smear</b>.</dd></dl>
 </dl>
  
@@ -20785,8 +20134,7 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>native</b>.</dd></dl>
 
 <dt><b>model</b>
@@ -20831,12 +20179,10 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
  It accepts the following parameters:
 <dl>
 <dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> The expressions which specify the top left corner coordinates of the box. It defaults to 0.
 </dd><dt><b>width, w</b>
-</dt><dd>
-</dd><dt><b>height, h</b>
+</dt><dt><b>height, h</b>
 </dt><dd> The expressions which specify the width and height of the box; if 0 they are interpreted as the input width and height. It defaults to 0.
 </dd><dt><b>color, c</b>
 </dt><dd> Specify the color of the box to write. For the general syntax of this option, check the <b>``Color'' section in the ffmpeg-utils manual</b>. If the special value <tt>&quot;invert&quot;</tt> is used, the box edge color is the same as the video with inverted luma.
@@ -20852,22 +20198,18 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
 <dt><b>dar</b>
 </dt><dd> The input display aspect ratio, it is the same as (<i>w</i> / <i>h</i>) * <i>sar</i>.
 </dd><dt><b>hsub</b>
-</dt><dd>
-</dd><dt><b>vsub</b>
+</dt><dt><b>vsub</b>
 </dt><dd> horizontal and vertical chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><b>in_h, ih</b>
-</dt><dd>
-</dd><dt><b>in_w, iw</b>
+</dt><dt><b>in_w, iw</b>
 </dt><dd> The input width and height.
 </dd><dt><b>sar</b>
 </dt><dd> The input sample aspect ratio.
 </dd><dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> The x and y offset coordinates where the box is drawn.
 </dd><dt><b>w</b>
-</dt><dd>
-</dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd> The width and height of the drawn box.
 </dd><dt><b>t</b>
 </dt><dd> The thickness of the drawn box. 
@@ -20942,16 +20284,13 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
 </dd><dl>
 <dl>
 <dt><b>bar</b>
-</dt><dd>
-</dd><dt><b>dot</b>
-</dt><dd>
-</dd><dt><b>line</b>
-</dt><dd></dd></dl>
+</dt><dt><b>dot</b>
+</dt><dt><b>line</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;line&quot;</tt>.</dd></dl>
 
 <dt><b>slide</b>
@@ -20973,8 +20312,7 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;frame&quot;</tt>.</dd></dl>
 
 <dt><b>size</b>
@@ -20994,8 +20332,7 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The color is defined as 0xAABBGGRR.</dd></dl>
 </dl>
  
@@ -21019,12 +20356,10 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
  It accepts the following parameters:
 <dl>
 <dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> The expressions which specify the coordinates of some point of grid intersection (meant to configure offset). Both default to 0.
 </dd><dt><b>width, w</b>
-</dt><dd>
-</dd><dt><b>height, h</b>
+</dt><dt><b>height, h</b>
 </dt><dd> The expressions which specify the width and height of the grid cell, if 0 they are interpreted as the input width and height, respectively, minus <tt>&quot;thickness&quot;</tt>, so image gets framed. Default to 0.
 </dd><dt><b>color, c</b>
 </dt><dd> Specify the color of the grid. For the general syntax of this option, check the <b>``Color'' section in the ffmpeg-utils manual</b>. If the special value <tt>&quot;invert&quot;</tt> is used, the grid color is the same as the video with inverted luma.
@@ -21040,22 +20375,18 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
 <dt><b>dar</b>
 </dt><dd> The input display aspect ratio, it is the same as (<i>w</i> / <i>h</i>) * <i>sar</i>.
 </dd><dt><b>hsub</b>
-</dt><dd>
-</dd><dt><b>vsub</b>
+</dt><dt><b>vsub</b>
 </dt><dd> horizontal and vertical chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><b>in_h, ih</b>
-</dt><dd>
-</dd><dt><b>in_w, iw</b>
+</dt><dt><b>in_w, iw</b>
 </dt><dd> The input grid cell width and height.
 </dd><dt><b>sar</b>
 </dt><dd> The input sample aspect ratio.
 </dd><dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> The x and y coordinates of some point of grid intersection (meant to configure offset).
 </dd><dt><b>w</b>
-</dt><dd>
-</dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd> The width and height of the drawn cell.
 </dd><dt><b>t</b>
 </dt><dd> The thickness of the drawn cell. 
@@ -21133,40 +20464,25 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
 </dd><dl>
 <dl>
 <dt><i>default</i>
-</dt><dd>
-</dd><dt><i>no_scale</i>
-</dt><dd>
-</dd><dt><i>no_hinting</i>
-</dt><dd>
-</dd><dt><i>render</i>
-</dt><dd>
-</dd><dt><i>no_bitmap</i>
-</dt><dd>
-</dd><dt><i>vertical_layout</i>
-</dt><dd>
-</dd><dt><i>force_autohint</i>
-</dt><dd>
-</dd><dt><i>crop_bitmap</i>
-</dt><dd>
-</dd><dt><i>pedantic</i>
-</dt><dd>
-</dd><dt><i>ignore_global_advance_width</i>
-</dt><dd>
-</dd><dt><i>no_recurse</i>
-</dt><dd>
-</dd><dt><i>ignore_transform</i>
-</dt><dd>
-</dd><dt><i>monochrome</i>
-</dt><dd>
-</dd><dt><i>linear_design</i>
-</dt><dd>
-</dd><dt><i>no_autohint</i>
-</dt><dd></dd></dl>
+</dt><dt><i>no_scale</i>
+</dt><dt><i>no_hinting</i>
+</dt><dt><i>render</i>
+</dt><dt><i>no_bitmap</i>
+</dt><dt><i>vertical_layout</i>
+</dt><dt><i>force_autohint</i>
+</dt><dt><i>crop_bitmap</i>
+</dt><dt><i>pedantic</i>
+</dt><dt><i>ignore_global_advance_width</i>
+</dt><dt><i>no_recurse</i>
+</dt><dt><i>ignore_transform</i>
+</dt><dt><i>monochrome</i>
+</dt><dt><i>linear_design</i>
+</dt><dt><i>no_autohint</i>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is ``default''. 
  For more information consult the documentation for the FT_LOAD_* libfreetype flags.</dd></dl>
 
@@ -21175,8 +20491,7 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
 
  The default value of <i>shadowcolor</i> is ``black''.
 </dd><dt><b>shadowx</b>
-</dt><dd>
-</dd><dt><b>shadowy</b>
+</dt><dt><b>shadowy</b>
 </dt><dd> The x and y offsets for the text shadow position with respect to the position of the text. They can be either positive or negative values. The default value for both is ``0''.
 </dd><dt><b>start_number</b>
 </dt><dd> The starting frame number for the n/frame_num variable. The default value is ``0''.
@@ -21199,8 +20514,7 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
 </dd><dt><b>reload</b>
 </dt><dd> If set to 1, the <i>textfile</i> will be reloaded before each frame. Be sure to update it atomically, or it may be read partially, or even fail.
 </dd><dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> The expressions which specify the offsets where text will be drawn within the video frame. They are relative to the top/left border of the output image. 
 
  The default value of <i>x</i> and <i>y</i> is ``0''. 
@@ -21213,8 +20527,7 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
 <dt><b>dar</b>
 </dt><dd> input display aspect ratio, it is the same as (<i>w</i> / <i>h</i>) * <i>sar</i>
 </dd><dt><b>hsub</b>
-</dt><dd>
-</dd><dt><b>vsub</b>
+</dt><dt><b>vsub</b>
 </dt><dd> horizontal and vertical chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><b>line_h, lh</b>
 </dt><dd> the height of each text line
@@ -21243,8 +20556,7 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
 </dd><dt><b>text_w, tw</b>
 </dt><dd> the width of the rendered text
 </dd><dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> the x and y offset coordinates where the text is drawn. 
  These parameters allow the <i>x</i> and <i>y</i> expressions to refer to each other, so you can for example specify <tt>&quot;y=x/dar&quot;</tt>.
 </dd><dt><b>pict_type</b>
@@ -21414,8 +20726,7 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
  The filter accepts the following options:
 <dl>
 <dt><b>low</b>
-</dt><dd>
-</dd><dt><b>high</b>
+</dt><dt><b>high</b>
 </dt><dd> Set low and high threshold values used by the Canny thresholding algorithm. 
  The high threshold selects the ``strong'' edge pixels, which are then connected through 8-connectivity with the ``weak'' edge pixels selected by the low threshold. 
  <i>low</i> and <i>high</i> threshold values must be chosen in the range [0,1], and <i>low</i> should be lesser or equal to <i>high</i>. 
@@ -21433,8 +20744,7 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <i>wires</i>.</dd></dl>
 
 <dt><b>planes</b>
@@ -21524,8 +20834,7 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>init</b>.</dd></dl>
 </dl>
  
@@ -21574,12 +20883,9 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
  It accepts the following options:
 <dl>
 <dt><b>threshold0</b>
-</dt><dd>
-</dd><dt><b>threshold1</b>
-</dt><dd>
-</dd><dt><b>threshold2</b>
-</dt><dd>
-</dd><dt><b>threshold3</b>
+</dt><dt><b>threshold1</b>
+</dt><dt><b>threshold2</b>
+</dt><dt><b>threshold3</b>
 </dt><dd> Limit the maximum change for each plane, default is 65535. If 0, plane will remain unchanged.
 </dd><dt><b>coordinates</b>
 </dt><dd> Flag which specifies the pixel to refer to. Default is 255 i.e. all eight pixels are used. 
@@ -21612,8 +20918,7 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default value is <tt>&quot;field&quot;</tt>.</dd></dl>
 
 <dt><b>parity</b>
@@ -21629,8 +20934,7 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default value is <tt>&quot;auto&quot;</tt>. If the interlacing is unknown or the decoder does not export this information, top field first will be assumed.</dd></dl>
 
 <dt><b>deint</b>
@@ -21644,8 +20948,7 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default value is <tt>&quot;all&quot;</tt>.</dd></dl>
 
 <dt><b>rslope</b>
@@ -21701,24 +21004,17 @@ ffmpeg - i INPUT - f lavfi - i nullsrc = hd720, geq = 'r=128+80*(sin(sqrt((X-W/2
 </dd><dl>
 <dl>
 <dt><b>y</b>
-</dt><dd>
-</dd><dt><b>u</b>
-</dt><dd>
-</dd><dt><b>v</b>
-</dt><dd>
-</dd><dt><b>a</b>
-</dt><dd>
-</dd><dt><b>r</b>
-</dt><dd>
-</dd><dt><b>g</b>
-</dt><dd>
-</dd><dt><b>b</b>
-</dt><dd></dd></dl>
+</dt><dt><b>u</b>
+</dt><dt><b>v</b>
+</dt><dt><b>a</b>
+</dt><dt><b>r</b>
+</dt><dt><b>g</b>
+</dt><dt><b>b</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Choosing planes not available in the input will result in an error. That means you cannot select <tt>&quot;r&quot;</tt>, <tt>&quot;g&quot;</tt>, <tt>&quot;b&quot;</tt> planes with <tt>&quot;y&quot;</tt>, <tt>&quot;u&quot;</tt>, <tt>&quot;v&quot;</tt> planes at same time.</dd></dl>
 </dl>
  
@@ -21839,18 +21135,15 @@ ffmpeg - i video.avi - filter_complex 'extractplanes=y+u+v[y][u][v]' - map '[y]'
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>init</b>. 
  The filter accepts the following variables:</dd></dl>
 
 <dt><b>X</b>
-</dt><dd>
-</dd><dt><b>Y</b>
+</dt><dt><b>Y</b>
 </dt><dd> The coordinates of the current sample.
 </dd><dt><b>W</b>
-</dt><dd>
-</dd><dt><b>H</b>
+</dt><dt><b>H</b>
 </dt><dd> The width and height of the image.
 </dd><dt><b>N</b>
 </dt><dd> The number of input frame, starting from 0.</dd></dl>
@@ -21947,8 +21240,7 @@ ffmpeg - i video.avi - filter_complex 'extractplanes=y+u+v[y][u][v]' - map '[y]'
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Note that it is sometimes recommended not to trust the parity announced by the stream. 
  Default value is <i>auto</i>.</dd></dl>
 
@@ -21975,8 +21267,7 @@ ffmpeg - i video.avi - filter_complex 'extractplanes=y+u+v[y][u][v]' - map '[y]'
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The parenthesis at the end indicate the matches that would be used for that mode assuming <b>order</b>=<i>tff</i> (and <b>field</b> on <i>auto</i> or <i>top</i>). 
  In terms of speed <b>pc</b> mode is by far the fastest and <b>pcn_ub</b> is the slowest. 
  Default value is <i>pc_n</i>.</dd></dl>
@@ -21998,8 +21289,7 @@ ffmpeg - i video.avi - filter_complex 'extractplanes=y+u+v[y][u][v]' - map '[y]'
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <i>auto</i>.</dd></dl>
 
 <dt><b>mchroma</b>
@@ -22007,8 +21297,7 @@ ffmpeg - i video.avi - filter_complex 'extractplanes=y+u+v[y][u][v]' - map '[y]'
 
  Default value is <tt>1</tt>.
 </dd><dt><b>y0</b>
-</dt><dd>
-</dd><dt><b>y1</b>
+</dt><dt><b>y1</b>
 </dt><dd> These define an exclusion band which excludes the lines between <b>y0</b> and <b>y1</b> from being included in the field matching decision. An exclusion band can be used to ignore subtitles, a logo, or other things that may interfere with the matching. <b>y0</b> sets the starting scan line and <b>y1</b> sets the ending line; all lines in between <b>y0</b> and <b>y1</b> (including <b>y0</b> and <b>y1</b>) will be ignored. Setting <b>y0</b> and <b>y1</b> to the same value will disable the feature. <b>y0</b> and <b>y1</b> defaults to <tt>0</tt>.
 </dd><dt><b>scthresh</b>
 </dt><dd> Set the scene change detection threshold as a percentage of maximum change on the luma plane. Good values are in the <tt>&quot;[8.0, 14.0]&quot;</tt> range. Scene change detection is only relevant in case <b>combmatch</b>=<i>sc</i>. The range for <b>scthresh</b> is <tt>&quot;[0.0, 100.0]&quot;</tt>. 
@@ -22027,8 +21316,7 @@ ffmpeg - i video.avi - filter_complex 'extractplanes=y+u+v[y][u][v]' - map '[y]'
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <i>sc</i>.</dd></dl>
 
 <dt><b>combdbg</b>
@@ -22044,8 +21332,7 @@ ffmpeg - i video.avi - filter_complex 'extractplanes=y+u+v[y][u][v]' - map '[y]'
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <i>none</i>.</dd></dl>
 
 <dt><b>cthresh</b>
@@ -22057,8 +21344,7 @@ ffmpeg - i video.avi - filter_complex 'extractplanes=y+u+v[y][u][v]' - map '[y]'
 
  Default value is <tt>0</tt>.
 </dd><dt><b>blockx</b>
-</dt><dd>
-</dd><dt><b>blocky</b>
+</dt><dt><b>blocky</b>
 </dt><dd> Respectively set the x-axis and y-axis size of the window used during combed frame detection. This has to do with the size of the area in which <b>combpel</b> pixels are required to be detected as combed for a frame to be declared combed. See the <b>combpel</b> parameter description for more info. Possible values are any number that is a power of 2 starting at 4 and going up to 512. 
 
  Default value is <tt>16</tt>.
@@ -22110,11 +21396,9 @@ ffmpeg - i video.avi - filter_complex 'extractplanes=y+u+v[y][u][v]' - map '[y]'
  In these examples, we can see what <i>p</i>, <i>c</i> and <i>n</i> mean; basically, they refer to the frame and field of the opposite parity:
 <dl>
 <dt>*&lt;<i>p</i> matches the field of the opposite parity in the previous frame&gt;
-</dt><dd>
-</dd><dt>*&lt;<i>c</i> matches the field of the opposite parity in the current frame&gt;
-</dt><dd>
-</dd><dt>*&lt;<i>n</i> matches the field of the opposite parity in the next frame&gt;
-</dt><dd></dd></dl>
+</dt><dt>*&lt;<i>c</i> matches the field of the opposite parity in the current frame&gt;
+</dt><dt>*&lt;<i>n</i> matches the field of the opposite parity in the next frame&gt;
+</dt></dl>
  
 
  u/b 
@@ -22227,8 +21511,7 @@ ffmpeg - i video.avi - filter_complex 'extractplanes=y+u+v[y][u][v]' - map '[y]'
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <i>smear</i>.</dd></dl>
 
 <dt><b>color</b>
@@ -22342,8 +21625,7 @@ ffmpeg - i video.avi - filter_complex 'extractplanes=y+u+v[y][u][v]' - map '[y]'
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default is <tt>&quot;near&quot;</tt>.</dd></dl>
 
 <dt><b>eof_action</b>
@@ -22359,8 +21641,7 @@ ffmpeg - i video.avi - filter_complex 'extractplanes=y+u+v[y][u][v]' - map '[y]'
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default is <tt>&quot;round&quot;</tt>.</dd></dl>
 </dl>
  
@@ -22604,16 +21885,13 @@ ffmpeg - i LEFT - i RIGHT - filter_complex framepack = frameseq OUTPUT
 <dt><b>N</b>
 </dt><dd> The sequential number of the filtered frame, starting from <tt>0</tt>.
 </dd><dt><b>X</b>
-</dt><dd>
-</dd><dt><b>Y</b>
+</dt><dt><b>Y</b>
 </dt><dd> The coordinates of the current sample.
 </dd><dt><b>W</b>
-</dt><dd>
-</dd><dt><b>H</b>
+</dt><dt><b>H</b>
 </dt><dd> The width and height of the image.
 </dd><dt><b>SW</b>
-</dt><dd>
-</dd><dt><b>SH</b>
+</dt><dt><b>SH</b>
 </dt><dd> Width and height scale depending on the currently filtered plane. It is the ratio between the corresponding luma plane number of pixels and the current plane ones. E.g. for YUV4:2:0 the values are <tt>&quot;1,1&quot;</tt> for the luma plane, and <tt>&quot;0.5,0.5&quot;</tt> for chroma planes.
 </dd><dt><b>T</b>
 </dt><dd> Time of the current frame, expressed in seconds.
@@ -22626,10 +21904,8 @@ ffmpeg - i LEFT - i RIGHT - filter_complex framepack = frameseq OUTPUT
 </dd><dt><b>cr(x, y)</b>
 </dt><dd> Return the value of the pixel at location (<i>x</i>,<i>y</i>) of the red-difference chroma plane. Return 0 if there is no such plane.
 </dd><dt><b>r(x, y)</b>
-</dt><dd>
-</dd><dt><b>g(x, y)</b>
-</dt><dd>
-</dd><dt><b>b(x, y)</b>
+</dt><dt><b>g(x, y)</b>
+</dt><dt><b>b(x, y)</b>
 </dt><dd> Return the value of the pixel at location (<i>x</i>,<i>y</i>) of the red/green/blue component. Return 0 if there is no such component.
 </dd><dt><b>alpha(x, y)</b>
 </dt><dd> Return the value of the pixel at location (<i>x</i>,<i>y</i>) of the alpha plane. Return 0 if there is no such plane.
@@ -22640,14 +21916,12 @@ ffmpeg - i LEFT - i RIGHT - filter_complex framepack = frameseq OUTPUT
 </dd><dl>
 <dl>
 <dt><b>nearest, n</b>
-</dt><dd>
-</dd><dt><b>bilinear, b</b>
-</dt><dd></dd></dl>
+</dt><dt><b>bilinear, b</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is bilinear.</dd></dl>
 </dl>
  
@@ -22912,8 +22186,7 @@ smptebars = s = 320x256, split[a][b];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;stack&quot;</tt>.</dd></dl>
 
 <dt><b>levels_mode</b>
@@ -23001,8 +22274,7 @@ smptebars = s = 320x256, split[a][b];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Defaults to <i>read+write</i> if not specified.</dd></dl>
 
 <dt><b>derive_device</b> <i>type</i>
@@ -23130,12 +22402,9 @@ smptebars = s = 320x256, split[a][b];
  This filter supports the following commands:
 <dl>
 <dt><b>b</b>
-</dt><dd>
-</dd><dt><b>s</b>
-</dt><dd>
-</dd><dt><b>h</b>
-</dt><dd>
-</dd><dt><b>H</b>
+</dt><dt><b>s</b>
+</dt><dt><b>h</b>
+</dt><dt><b>H</b>
 </dt><dd> Modify the hue and/or the saturation and/or brightness of the input video. The command accepts the same syntax of the corresponding option. 
  If the specified expression is not valid, it is kept at its current value.</dd></dl>
 
@@ -23233,10 +22502,8 @@ smptebars = s = 320x256, split[a][b];
  The filter accepts the following options:
 <dl>
 <dt><b>luma_mode, l</b>
-</dt><dd>
-</dd><dt><b>chroma_mode, c</b>
-</dt><dd>
-</dd><dt><b>alpha_mode, a</b>
+</dt><dt><b>chroma_mode, c</b>
+</dt><dt><b>alpha_mode, a</b>
 </dt><dd> Available values for <i>luma_mode</i>, <i>chroma_mode</i> and <i>alpha_mode</i> are:
 </dd><dl>
 <dl>
@@ -23249,15 +22516,12 @@ smptebars = s = 320x256, split[a][b];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>&quot;none&quot;</tt>.</dd></dl>
 
 <dt><b>luma_swap, ls</b>
-</dt><dd>
-</dd><dt><b>chroma_swap, cs</b>
-</dt><dd>
-</dd><dt><b>alpha_swap, as</b>
+</dt><dt><b>chroma_swap, cs</b>
+</dt><dt><b>alpha_swap, as</b>
 </dt><dd> Swap luma/chroma/alpha fields. Exchange even &amp; odd lines. Default value is <tt>0</tt>.</dd></dl>
  
 
@@ -23274,12 +22538,9 @@ smptebars = s = 320x256, split[a][b];
  It accepts the following options:
 <dl>
 <dt><b>threshold0</b>
-</dt><dd>
-</dd><dt><b>threshold1</b>
-</dt><dd>
-</dd><dt><b>threshold2</b>
-</dt><dd>
-</dd><dt><b>threshold3</b>
+</dt><dt><b>threshold1</b>
+</dt><dt><b>threshold2</b>
+</dt><dt><b>threshold3</b>
 </dt><dd> Limit the maximum change for each plane, default is 65535. If 0, plane will remain unchanged.</dd></dl>
  
 
@@ -23478,21 +22739,14 @@ Original Original New Frame
 </dd><dl>
 <dl>
 <dt><b>rectilinear (default)</b>
-</dt><dd>
-</dd><dt><b>fisheye</b>
-</dt><dd>
-</dd><dt><b>panoramic</b>
-</dt><dd>
-</dd><dt><b>equirectangular</b>
-</dt><dd>
-</dd><dt><b>fisheye_orthographic</b>
-</dt><dd>
-</dd><dt><b>fisheye_stereographic</b>
-</dt><dd>
-</dd><dt><b>fisheye_equisolid</b>
-</dt><dd>
-</dd><dt><b>fisheye_thoby</b>
-</dt><dd></dd></dl>
+</dt><dt><b>fisheye</b>
+</dt><dt><b>panoramic</b>
+</dt><dt><b>equirectangular</b>
+</dt><dt><b>fisheye_orthographic</b>
+</dt><dt><b>fisheye_stereographic</b>
+</dt><dt><b>fisheye_equisolid</b>
+</dt><dt><b>fisheye_thoby</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -23505,11 +22759,9 @@ Original Original New Frame
 </dd><dl>
 <dl>
 <dt><b>nearest</b>
-</dt><dd>
-</dd><dt><b>linear (default)</b>
-</dt><dd>
-</dd><dt><b>lanczos</b>
-</dt><dd></dd></dl>
+</dt><dt><b>linear (default)</b>
+</dt><dt><b>lanczos</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -23796,8 +23048,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  The expressions can contain the following constants and functions:
 <dl>
 <dt><b>w</b>
-</dt><dd>
-</dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd> The input width and height.
 </dd><dt><b>val</b>
 </dt><dd> The input value for the pixel component.
@@ -23904,8 +23155,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  The expressions can contain the following constants:
 <dl>
 <dt><b>w</b>
-</dt><dd>
-</dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd> The input width and height.
 </dd><dt><b>x</b>
 </dt><dd> The first input value for the pixel component.
@@ -24060,18 +23310,15 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
 </dd><dl>
 <dl>
 <dt><b>fast</b>
-</dt><dd>
-</dd><dt><b>medium</b>
-</dt><dd>
-</dd><dt><b>slow</b>
+</dt><dt><b>medium</b>
+</dt><dt><b>slow</b>
 </dt><dd> use iterative motion estimation
 </dd><dt><b>extra_slow</b>
 </dt><dd> like <b>slow</b>, but use multiple reference frames.</dd></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>fast</b>.</dd></dl>
 
 <dt><b>parity</b>
@@ -24085,8 +23332,7 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>bff</b>.</dd></dl>
 
 <dt><b>qp</b>
@@ -24186,8 +23432,7 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>esa</b>.</dd></dl>
 
 <dt><b>mb_size</b>
@@ -24239,8 +23484,7 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default mode is <b>obmc</b>.</dd></dl>
 
 <dt><b>me_mode</b>
@@ -24254,8 +23498,7 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default mode is <b>bilat</b>.</dd></dl>
 
 <dt><b>me</b>
@@ -24283,8 +23526,7 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default algorithm is <b>epzs</b>.</dd></dl>
 
 <dt><b>mb_size</b>
@@ -24314,8 +23556,7 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default method is <b>fdiff</b>.</dd></dl>
 
 <dt><b>scd_threshold</b>
@@ -24355,8 +23596,7 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
  This filter supports the following commands:
 <dl>
 <dt><b>weights</b>
-</dt><dd>
-</dd><dt><b>scale</b>
+</dt><dt><b>scale</b>
 </dt><dd> Syntax is same as option with same name.</dd></dl>
 
 <h3>monochrome</h3>
@@ -24391,10 +23631,8 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
 </dt><dd> Set the maximum number of consecutive frames which can be dropped (if positive), or the minimum interval between dropped frames (if negative). If the value is 0, the frame is dropped disregarding the number of previous sequentially dropped frames. 
  Default value is 0.
 </dd><dt><b>hi</b>
-</dt><dd>
-</dd><dt><b>lo</b>
-</dt><dd>
-</dd><dt><b>frac</b>
+</dt><dt><b>lo</b>
+</dt><dt><b>frac</b>
 </dt><dd> Set the dropping threshold values. 
  Values for <b>hi</b> and <b>lo</b> are for 8x8 pixel blocks and represent actual pixel value differences, so a threshold of 64 corresponds to 1 unit of difference for each pixel, or the same spread out differently over the block. 
  A frame is a candidate for dropping if no 8x8 blocks differ by more than a threshold of <b>hi</b>, and if no more than <b>frac</b> blocks (1 meaning the whole image) differ by more than a threshold of <b>lo</b>. 
@@ -24496,19 +23734,13 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
 </dd><dl>
 <dl>
 <dt><b>s8x6</b>
-</dt><dd>
-</dd><dt><b>s16x6</b>
-</dt><dd>
-</dd><dt><b>s32x6</b>
-</dt><dd>
-</dd><dt><b>s48x6</b>
-</dt><dd>
-</dd><dt><b>s8x4</b>
-</dt><dd>
-</dd><dt><b>s16x4</b>
-</dt><dd>
-</dd><dt><b>s32x4</b>
-</dt><dd></dd></dl>
+</dt><dt><b>s16x6</b>
+</dt><dt><b>s32x6</b>
+</dt><dt><b>s48x6</b>
+</dt><dt><b>s8x4</b>
+</dt><dt><b>s16x4</b>
+</dt><dt><b>s32x4</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -24519,15 +23751,11 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
 </dd><dl>
 <dl>
 <dt><b>n16</b>
-</dt><dd>
-</dd><dt><b>n32</b>
-</dt><dd>
-</dd><dt><b>n64</b>
-</dt><dd>
-</dd><dt><b>n128</b>
-</dt><dd>
-</dd><dt><b>n256</b>
-</dt><dd></dd></dl>
+</dt><dt><b>n32</b>
+</dt><dt><b>n64</b>
+</dt><dt><b>n128</b>
+</dt><dt><b>n256</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -24555,20 +23783,15 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
 </dd><dl>
 <dl>
 <dt><b>none</b>
-</dt><dd>
-</dd><dt><b>original</b>
-</dt><dd>
-</dd><dt><b>new</b>
-</dt><dd>
-</dd><dt><b>new2</b>
-</dt><dd>
-</dd><dt><b>new3</b>
-</dt><dd></dd></dl>
+</dt><dt><b>original</b>
+</dt><dt><b>new</b>
+</dt><dt><b>new2</b>
+</dt><dt><b>new3</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;new&quot;</tt>.</dd></dl>
 </dl>
  
@@ -24607,34 +23830,22 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
  The filter accepts the following options:
 <dl>
 <dt><b>all_seed</b>
-</dt><dd>
-</dd><dt><b>c0_seed</b>
-</dt><dd>
-</dd><dt><b>c1_seed</b>
-</dt><dd>
-</dd><dt><b>c2_seed</b>
-</dt><dd>
-</dd><dt><b>c3_seed</b>
+</dt><dt><b>c0_seed</b>
+</dt><dt><b>c1_seed</b>
+</dt><dt><b>c2_seed</b>
+</dt><dt><b>c3_seed</b>
 </dt><dd> Set noise seed for specific pixel component or all pixel components in case of <i>all_seed</i>. Default value is <tt>123457</tt>.
 </dd><dt><b>all_strength, alls</b>
-</dt><dd>
-</dd><dt><b>c0_strength, c0s</b>
-</dt><dd>
-</dd><dt><b>c1_strength, c1s</b>
-</dt><dd>
-</dd><dt><b>c2_strength, c2s</b>
-</dt><dd>
-</dd><dt><b>c3_strength, c3s</b>
+</dt><dt><b>c0_strength, c0s</b>
+</dt><dt><b>c1_strength, c1s</b>
+</dt><dt><b>c2_strength, c2s</b>
+</dt><dt><b>c3_strength, c3s</b>
 </dt><dd> Set noise strength for specific pixel component or all pixel components in case <i>all_strength</i>. Default value is <tt>0</tt>. Allowed range is [0, 100].
 </dd><dt><b>all_flags, allf</b>
-</dt><dd>
-</dd><dt><b>c0_flags, c0f</b>
-</dt><dd>
-</dd><dt><b>c1_flags, c1f</b>
-</dt><dd>
-</dd><dt><b>c2_flags, c2f</b>
-</dt><dd>
-</dd><dt><b>c3_flags, c3f</b>
+</dt><dt><b>c0_flags, c0f</b>
+</dt><dt><b>c1_flags, c1f</b>
+</dt><dt><b>c2_flags, c2f</b>
+</dt><dt><b>c3_flags, c3f</b>
 </dt><dd> Set pixel component flags or set flags for all components if <i>all_flags</i>. Available values for component flags are:
 </dd><dl>
 <dl>
@@ -24674,8 +23885,7 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
  The normalize filter accepts the following options:
 <dl>
 <dt><b>blackpt</b>
-</dt><dd>
-</dd><dt><b>whitept</b>
+</dt><dt><b>whitept</b>
 </dt><dd> Colors which define the output range. The minimum input value is mapped to the <i>blackpt</i>. The maximum input value is mapped to the <i>whitept</i>. The defaults are black and white respectively. Specifying white for <i>blackpt</i> and black for <i>whitept</i> will give color-inverted, normalized video. Shades of grey can be used to reduce the dynamic range (contrast). Specifying saturated colors here can create some interesting effects.
 </dd><dt><b>smoothing</b>
 </dt><dd> The number of previous frames to use for temporal smoothing. The input range of each channel is smoothed using a rolling average over the current frame and the <i>smoothing</i> previous frames. The default is 0 (no temporal smoothing).
@@ -24896,8 +24106,7 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
  A description of the accepted options follows.
 <dl>
 <dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> Set the expression for the x and y coordinates of the overlaid video on the main video. Default value is ``0'' for both expressions. In case the expression is invalid, it is set to a huge value (meaning that the overlay will not be displayed within the output visible area).
 </dd><dt><b>eof_action</b>
 </dt><dd> See <b>framesync</b>.
@@ -24913,8 +24122,7 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>frame</b>.</dd></dl>
 
 <dt><b>shortest</b>
@@ -24944,8 +24152,7 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>yuv420</b>.</dd></dl>
 
 <dt><b>repeatlast</b>
@@ -24957,20 +24164,16 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
  The <b>x</b>, and <b>y</b> expressions can contain the following parameters.
 <dl>
 <dt><b>main_w, W</b>
-</dt><dd>
-</dd><dt><b>main_h, H</b>
+</dt><dt><b>main_h, H</b>
 </dt><dd> The main input width and height.
 </dd><dt><b>overlay_w, w</b>
-</dt><dd>
-</dd><dt><b>overlay_h, h</b>
+</dt><dt><b>overlay_h, h</b>
 </dt><dd> The overlay input width and height.
 </dd><dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> The computed values for <i>x</i> and <i>y</i>. They are evaluated for each new frame.
 </dd><dt><b>hsub</b>
-</dt><dd>
-</dd><dt><b>vsub</b>
+</dt><dt><b>vsub</b>
 </dt><dd> horizontal and vertical chroma subsample values of the output format. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><b>n</b>
 </dt><dd> the number of input frame, starting from 0
@@ -24993,8 +24196,7 @@ lut2 = 'if(lt(x,y),0,if(gt(x,y),pow(2,bdx)-1,pow(2,bdx-1))):if(lt(x,y),0,if(gt(x
  This filter supports the following commands:
 <dl>
 <dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> Modify the x and y of the overlay input. The command accepts the same syntax of the corresponding option. 
  If the specified expression is not valid, it is kept at its current value.</dd></dl>
  
@@ -25066,8 +24268,7 @@ testsrc = s = 100x100, split = 4 [in0][in1][in2][in3];
  It accepts the following parameters:
 <dl>
 <dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> Set the x and y coordinates of the overlaid video on the main video. Default value is ``0'' for both expressions.
 </dd><dt><b>eof_action</b>
 </dt><dd> See <b>framesync</b>.
@@ -25103,14 +24304,12 @@ testsrc = s = 100x100, split = 4 [in0][in1][in2][in3];
  It accepts the following parameters:
 <dl>
 <dt><b>width, w</b>
-</dt><dd>
-</dd><dt><b>height, h</b>
+</dt><dt><b>height, h</b>
 </dt><dd> Specify an expression for the size of the output image with the paddings added. If the value for <i>width</i> or <i>height</i> is 0, the corresponding input size is used for the output. 
  The <i>width</i> expression can reference the value set by the <i>height</i> expression, and vice versa. 
  The default value of <i>width</i> and <i>height</i> is 0.
 </dd><dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> Specify the offsets to place the input image at within the padded area, with respect to the top/left border of the output image. 
  The <i>x</i> expression can reference the value set by the <i>y</i> expression, and vice versa. 
  The default value of <i>x</i> and <i>y</i> is 0. 
@@ -25130,8 +24329,7 @@ testsrc = s = 100x100, split = 4 [in0][in1][in2][in3];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>init</b>.</dd></dl>
 
 <dt><b>aspect</b>
@@ -25141,24 +24339,19 @@ testsrc = s = 100x100, split = 4 [in0][in1][in2][in3];
  The value for the <i>width</i>, <i>height</i>, <i>x</i>, and <i>y</i> options are expressions containing the following constants:
 <dl>
 <dt><b>in_w</b>
-</dt><dd>
-</dd><dt><b>in_h</b>
+</dt><dt><b>in_h</b>
 </dt><dd> The input video width and height.
 </dd><dt><b>iw</b>
-</dt><dd>
-</dd><dt><b>ih</b>
+</dt><dt><b>ih</b>
 </dt><dd> These are the same as <i>in_w</i> and <i>in_h</i>.
 </dd><dt><b>out_w</b>
-</dt><dd>
-</dd><dt><b>out_h</b>
+</dt><dt><b>out_h</b>
 </dt><dd> The output width and height (the size of the padded area), as specified by the <i>width</i> and <i>height</i> expressions.
 </dd><dt><b>ow</b>
-</dt><dd>
-</dd><dt><b>oh</b>
+</dt><dt><b>oh</b>
 </dt><dd> These are the same as <i>out_w</i> and <i>out_h</i>.
 </dd><dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> The x and y offsets as specified by the <i>x</i> and <i>y</i> expressions, or NAN if not yet specified.
 </dd><dt><b>a</b>
 </dt><dd> same as <i>iw</i> / <i>ih</i>
@@ -25167,8 +24360,7 @@ testsrc = s = 100x100, split = 4 [in0][in1][in2][in3];
 </dd><dt><b>dar</b>
 </dt><dd> input display aspect ratio, it is the same as (<i>iw</i> / <i>ih</i>) * <i>sar</i>
 </dd><dt><b>hsub</b>
-</dt><dd>
-</dd><dt><b>vsub</b>
+</dt><dt><b>vsub</b>
 </dt><dd> The horizontal and vertical chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd></dl>
  
 
@@ -25240,8 +24432,7 @@ testsrc = s = 100x100, split = 4 [in0][in1][in2][in3];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <i>full</i>.</dd></dl>
 </dl>
  
@@ -25281,8 +24472,7 @@ testsrc = s = 100x100, split = 4 [in0][in1][in2][in3];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <i>sierra2_4a</i>.</dd></dl>
 
 <dt><b>bayer_scale</b>
@@ -25298,8 +24488,7 @@ testsrc = s = 100x100, split = 4 [in0][in1][in2][in3];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <i>none</i>.</dd></dl>
 
 <dt><b>new</b>
@@ -25325,27 +24514,19 @@ testsrc = s = 100x100, split = 4 [in0][in1][in2][in3];
  A description of the accepted parameters follows.
 <dl>
 <dt><b>x0</b>
-</dt><dd>
-</dd><dt><b>y0</b>
-</dt><dd>
-</dd><dt><b>x1</b>
-</dt><dd>
-</dd><dt><b>y1</b>
-</dt><dd>
-</dd><dt><b>x2</b>
-</dt><dd>
-</dd><dt><b>y2</b>
-</dt><dd>
-</dd><dt><b>x3</b>
-</dt><dd>
-</dd><dt><b>y3</b>
+</dt><dt><b>y0</b>
+</dt><dt><b>x1</b>
+</dt><dt><b>y1</b>
+</dt><dt><b>x2</b>
+</dt><dt><b>y2</b>
+</dt><dt><b>x3</b>
+</dt><dt><b>y3</b>
 </dt><dd> Set coordinates expression for top left, top right, bottom left and bottom right corners. Default values are <tt>&quot;0:0:W:0:0:H:W:H&quot;</tt> with which perspective will remain unchanged. If the <tt>&quot;sense&quot;</tt> option is set to <tt>&quot;source&quot;</tt>, then the specified points will be sent to the corners of the destination. If the <tt>&quot;sense&quot;</tt> option is set to <tt>&quot;destination&quot;</tt>, then the corners of the source will be sent to the specified coordinates. 
  The expressions can use the following variables:
 </dd><dl>
 <dl>
 <dt><b>W</b>
-</dt><dd>
-</dd><dt><b>H</b>
+</dt><dt><b>H</b>
 </dt><dd> the width and height of video frame.
 </dd><dt><b>in</b>
 </dt><dd> Input frame count.
@@ -25363,14 +24544,12 @@ testsrc = s = 100x100, split = 4 [in0][in1][in2][in3];
 </dd><dl>
 <dl>
 <dt><b>linear</b>
-</dt><dd>
-</dd><dt><b>cubic</b>
-</dt><dd></dd></dl>
+</dt><dt><b>cubic</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>linear</b>.</dd></dl>
 
 <dt><b>sense</b>
@@ -25402,8 +24581,7 @@ testsrc = s = 100x100, split = 4 [in0][in1][in2][in3];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>init</b>.</dd></dl>
 </dl>
 
@@ -25591,8 +24769,7 @@ testsrc = s = 100x100, split = 4 [in0][in1][in2][in3];
 </dd><dt><b>dr/dering</b>
 </dt><dd> Deringing filter
 </dd><dt><b>tn/tmpnoise[|threshold1[|threshold2[|threshold3]]], temporal noise reducer</b>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt><b>threshold1</b>
 </dt><dd> larger -&gt; stronger filtering
@@ -25606,8 +24783,7 @@ testsrc = s = 100x100, split = 4 [in0][in1][in2][in3];
 </dl>
 
 <dt><b>al/autolevels[:f/fullyrange], automatic brightness / contrast correction</b>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt><b>f/fullyrange</b>
 </dt><dd> Stretch luminance to <tt>&quot;0-255&quot;</tt>.</dd></dl>
@@ -25747,25 +24923,16 @@ testsrc = s = 100x100, split = 4 [in0][in1][in2][in3];
 </dd><dl>
 <dl>
 <dt><b>magma</b>
-</dt><dd>
-</dd><dt><b>inferno</b>
-</dt><dd>
-</dd><dt><b>plasma</b>
-</dt><dd>
-</dd><dt><b>viridis</b>
-</dt><dd>
-</dd><dt><b>turbo</b>
-</dt><dd>
-</dd><dt><b>cividis</b>
-</dt><dd>
-</dd><dt><b>range1</b>
-</dt><dd>
-</dd><dt><b>range2</b>
-</dt><dd>
-</dd><dt><b>shadows</b>
-</dt><dd>
-</dd><dt><b>highlights</b>
-</dt><dd></dd></dl>
+</dt><dt><b>inferno</b>
+</dt><dt><b>plasma</b>
+</dt><dt><b>viridis</b>
+</dt><dt><b>turbo</b>
+</dt><dt><b>cividis</b>
+</dt><dt><b>range1</b>
+</dt><dt><b>range2</b>
+</dt><dt><b>shadows</b>
+</dt><dt><b>highlights</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -25780,8 +24947,7 @@ testsrc = s = 100x100, split = 4 [in0][in1][in2][in3];
  The expressions can contain the following constants and functions:
 <dl>
 <dt><b>w</b>
-</dt><dd>
-</dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd> The input width and height.
 </dd><dt><b>val</b>
 </dt><dd> The input value for the pixel component.
@@ -25882,12 +25048,9 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  The filter accepts the following options:
 <dl>
 <dt><b>jl</b>
-</dt><dd>
-</dd><dt><b>jr</b>
-</dt><dd>
-</dd><dt><b>jt</b>
-</dt><dd>
-</dd><dt><b>jb</b>
+</dt><dt><b>jr</b>
+</dt><dt><b>jt</b>
+</dt><dt><b>jb</b>
 </dt><dd> These options set the amount of ``junk'' to ignore at the left, right, top, and bottom of the image, respectively. Left and right are in units of 8 pixels, while top and bottom are in units of 2 lines. The default is 8 pixels on each side.
 </dd><dt><b>sb</b>
 </dt><dd> Set the strict breaks. Setting this option to 1 will reduce the chances of filter generating an occasional mismatched frame, but it may also cause an excessive number of frames to be dropped during high motion sequences. Conversely, setting it to -1 will make filter match fields more easily. This may help processing of video where there is slight blurring between the fields, but may also cause there to be interlaced frames in the output. Default value is <tt>0</tt>.
@@ -25904,8 +25067,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  This option may be set to use chroma plane instead of the default luma plane for doing filter's computations. This may improve accuracy on very clean source material, but more likely will decrease accuracy, especially if there is chroma noise (rainbow effect) or any grayscale video. The main purpose of setting <b>mp</b> to a chroma plane is to reduce CPU load and make pullup usable in realtime on slow machines.</dd></dl>
 </dl>
  
@@ -26201,20 +25363,16 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
 </dd><dt><b>t</b>
 </dt><dd> time in seconds of the input frame, it is set to 0 when the filter is configured. It is always NAN before the first frame is filtered.
 </dd><dt><b>hsub</b>
-</dt><dd>
-</dd><dt><b>vsub</b>
+</dt><dt><b>vsub</b>
 </dt><dd> horizontal and vertical chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><b>in_w, iw</b>
-</dt><dd>
-</dd><dt><b>in_h, ih</b>
+</dt><dt><b>in_h, ih</b>
 </dt><dd> the input video width and height
 </dd><dt><b>out_w, ow</b>
-</dt><dd>
-</dd><dt><b>out_h, oh</b>
+</dt><dt><b>out_h, oh</b>
 </dt><dd> the output width and height, that is the size of the padded area as specified by the <i>width</i> and <i>height</i> expressions
 </dd><dt><b>rotw(a)</b>
-</dt><dd>
-</dd><dt><b>roth(a)</b>
+</dt><dt><b>roth(a)</b>
 </dt><dd> the minimal width/height required for completely containing the input video rotated by <i>a</i> radians. 
  These are only available when computing the <b>out_w</b> and <b>out_h</b> expressions.</dd></dl>
  
@@ -26303,8 +25461,7 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
  See <b>the ffmpeg-scaler manual</b> for the complete list of scaler options.
 <dl>
 <dt><b>width, w</b>
-</dt><dd>
-</dd><dt><b>height, h</b>
+</dt><dt><b>height, h</b>
 </dt><dd> Set the output video dimension expression. Default value is the input dimension. 
  If the <i>width</i> or <i>w</i> value is 0, the input width is used for the output. If the <i>height</i> or <i>h</i> value is 0, the input height is used for the output. 
  If one and only one of the values is -n with n &gt;= 1, the scale filter will use a value that maintains the aspect ratio of the input image, calculated from the other specified dimension. After that it will, however, make sure that the calculated dimension is divisible by n and adjust the value if necessary. 
@@ -26321,8 +25478,7 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>init</b>.</dd></dl>
 
 <dt><b>interl</b>
@@ -26338,8 +25494,7 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>0</b>.</dd></dl>
 
 <dt><b>flags</b>
@@ -26349,8 +25504,7 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
 </dd><dt><b>size, s</b>
 </dt><dd> Set the video size. For the syntax of this option, check the <b>``Video size'' section in the ffmpeg-utils manual</b>.
 </dd><dt><b>in_color_matrix</b>
-</dt><dd>
-</dd><dt><b>out_color_matrix</b>
+</dt><dt><b>out_color_matrix</b>
 </dt><dd> Set in/output YCbCr color space type. 
 
  This allows the autodetected value to be overridden as well as allows forcing a specific value used for the output and encoder. 
@@ -26367,10 +25521,8 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
 </dd><dt><b>fcc</b>
 </dt><dd> Set color space conforming to the United States Federal Communications Commission (FCC) Code of Federal Regulations (CFR) Title 47 (2003) 73.682 (a).
 </dd><dt><b>bt601</b>
-</dt><dd>
-</dd><dt><b>bt470</b>
-</dt><dd>
-</dd><dt><b>smpte170m</b>
+</dt><dt><b>bt470</b>
+</dt><dt><b>smpte170m</b>
 </dt><dd> Set color space conforming to:
 </dd><dl>
 <dl>
@@ -26395,8 +25547,7 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
 </dl>
 
 <dt><b>in_range</b>
-</dt><dd>
-</dd><dt><b>out_range</b>
+</dt><dt><b>out_range</b>
 </dt><dd> Set in/output YCbCr sample range. 
 
  This allows the autodetected value to be overridden as well as allows forcing a specific value used for the output and encoder. If not specified, the range depends on the pixel format. Possible values:
@@ -26426,8 +25577,7 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  One useful instance of this option is that when you know a specific device's maximum allowed resolution, you can use this to limit the output video to that, while retaining the aspect ratio. For example, device A allows 1280x720 playback, and your video is 1920x800. Using this option (set it to decrease) and specifying 1280x720 to the command line makes the output 1280x533. 
  Please note that this is a different thing than specifying -1 for <b>w</b> or <b>h</b>, you still need to specify the output resolution for this option to work.</dd></dl>
 
@@ -26442,20 +25592,16 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
  The values of the <b>w</b> and <b>h</b> options are expressions containing the following constants:
 <dl>
 <dt><i>in_w</i>
-</dt><dd>
-</dd><dt><i>in_h</i>
+</dt><dt><i>in_h</i>
 </dt><dd> The input width and height
 </dd><dt><i>iw</i>
-</dt><dd>
-</dd><dt><i>ih</i>
+</dt><dt><i>ih</i>
 </dt><dd> These are the same as <i>in_w</i> and <i>in_h</i>.
 </dd><dt><i>out_w</i>
-</dt><dd>
-</dd><dt><i>out_h</i>
+</dt><dt><i>out_h</i>
 </dt><dd> The output (scaled) width and height
 </dd><dt><i>ow</i>
-</dt><dd>
-</dd><dt><i>oh</i>
+</dt><dt><i>oh</i>
 </dt><dd> These are the same as <i>out_w</i> and <i>out_h</i>
 </dd><dt><i>a</i>
 </dt><dd> The same as <i>iw</i> / <i>ih</i>
@@ -26464,12 +25610,10 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
 </dd><dt><i>dar</i>
 </dt><dd> The input display aspect ratio. Calculated from <tt>&quot;(iw / ih) * sar&quot;</tt>.
 </dd><dt><i>hsub</i>
-</dt><dd>
-</dd><dt><i>vsub</i>
+</dt><dt><i>vsub</i>
 </dt><dd> horizontal and vertical input chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><i>ohsub</i>
-</dt><dd>
-</dd><dt><i>ovsub</i>
+</dt><dt><i>ovsub</i>
 </dt><dd> horizontal and vertical output chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><i>n</i>
 </dt><dd> The (sequential) number of the input frame, starting from 0. Only available with <tt>&quot;eval=frame&quot;</tt>.
@@ -26566,8 +25710,7 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
  This filter supports the following commands:
 <dl>
 <dt><b>width, w</b>
-</dt><dd>
-</dd><dt><b>height, h</b>
+</dt><dt><b>height, h</b>
 </dt><dd> Set the output video dimension expression. The command accepts the same syntax of the corresponding option. 
  If the specified expression is not valid, it is kept at its current value.</dd></dl>
 
@@ -26586,10 +25729,8 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
 <dt><b>nn</b>
 </dt><dd> Nearest neighbour.
 </dd><dt><b>linear</b>
-</dt><dd>
-</dd><dt><b>cubic</b>
-</dt><dd>
-</dd><dt><b>cubic2p_bspline</b>
+</dt><dt><b>cubic</b>
+</dt><dt><b>cubic2p_bspline</b>
 </dt><dd> 2-parameter cubic (B=1, C=0)
 </dd><dt><b>cubic2p_catmullrom</b>
 </dt><dd> 2-parameter cubic (B=0, C=1/2)
@@ -26598,7 +25739,7 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
 </dd><dt><b>super</b>
 </dt><dd> Supersampling
 </dd><dt><b>lanczos</b>
-</dt><dd></dd></dl>
+</dt></dl>
 </dl>
 
 <dl>
@@ -26617,8 +25758,7 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  One useful instance of this option is that when you know a specific device's maximum allowed resolution, you can use this to limit the output video to that, while retaining the aspect ratio. For example, device A allows 1280x720 playback, and your video is 1920x800. Using this option (set it to decrease) and specifying 1280x720 to the command line makes the output 1280x533. 
  Please note that this is a different thing than specifying -1 for <b>w</b> or <b>h</b>, you still need to specify the output resolution for this option to work.</dd></dl>
 
@@ -26636,8 +25776,7 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
  See the scale filter for available options, scale2ref supports the same but uses the reference video instead of the main input as basis. scale2ref also supports the following additional constants for the <b>w</b> and <b>h</b> options:
 <dl>
 <dt><i>main_w</i>
-</dt><dd>
-</dd><dt><i>main_h</i>
+</dt><dt><i>main_h</i>
 </dt><dd> The main input video's width and height
 </dd><dt><i>main_a</i>
 </dt><dd> The same as <i>main_w</i> / <i>main_h</i>
@@ -26646,8 +25785,7 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
 </dd><dt><i>main_dar, mdar</i>
 </dt><dd> The main input video's display aspect ratio. Calculated from <tt>&quot;(main_w / main_h) * main_sar&quot;</tt>.
 </dd><dt><i>main_hsub</i>
-</dt><dd>
-</dd><dt><i>main_vsub</i>
+</dt><dt><i>main_vsub</i>
 </dt><dd> The main input video's horizontal and vertical chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><i>main_n</i>
 </dt><dd> The (sequential) number of the main input frame, starting from 0. Only available with <tt>&quot;eval=frame&quot;</tt>.
@@ -26673,8 +25811,7 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
  This filter supports the following commands:
 <dl>
 <dt><b>width, w</b>
-</dt><dd>
-</dd><dt><b>height, h</b>
+</dt><dt><b>height, h</b>
 </dt><dd> Set the output video dimension expression. The command accepts the same syntax of the corresponding option. 
  If the specified expression is not valid, it is kept at its current value.</dd></dl>
 
@@ -26745,8 +25882,7 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;absolute&quot;</tt>.</dd></dl>
 
 <dt><b>reds</b>
@@ -26927,29 +26063,18 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
 <dt><b>auto</b>
 </dt><dd> Keep the same color primaries property (default).
 </dd><dt><b>bt709</b>
-</dt><dd>
-</dd><dt><b>unknown</b>
-</dt><dd>
-</dd><dt><b>bt470m</b>
-</dt><dd>
-</dd><dt><b>bt470bg</b>
-</dt><dd>
-</dd><dt><b>smpte170m</b>
-</dt><dd>
-</dd><dt><b>smpte240m</b>
-</dt><dd>
-</dd><dt><b>film</b>
-</dt><dd>
-</dd><dt><b>bt2020</b>
-</dt><dd>
-</dd><dt><b>smpte428</b>
-</dt><dd>
-</dd><dt><b>smpte431</b>
-</dt><dd>
-</dd><dt><b>smpte432</b>
-</dt><dd>
-</dd><dt><b>jedec-p22</b>
-</dt><dd></dd></dl>
+</dt><dt><b>unknown</b>
+</dt><dt><b>bt470m</b>
+</dt><dt><b>bt470bg</b>
+</dt><dt><b>smpte170m</b>
+</dt><dt><b>smpte240m</b>
+</dt><dt><b>film</b>
+</dt><dt><b>bt2020</b>
+</dt><dt><b>smpte428</b>
+</dt><dt><b>smpte431</b>
+</dt><dt><b>smpte432</b>
+</dt><dt><b>jedec-p22</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -26962,39 +26087,23 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
 <dt><b>auto</b>
 </dt><dd> Keep the same color trc property (default).
 </dd><dt><b>bt709</b>
-</dt><dd>
-</dd><dt><b>unknown</b>
-</dt><dd>
-</dd><dt><b>bt470m</b>
-</dt><dd>
-</dd><dt><b>bt470bg</b>
-</dt><dd>
-</dd><dt><b>smpte170m</b>
-</dt><dd>
-</dd><dt><b>smpte240m</b>
-</dt><dd>
-</dd><dt><b>linear</b>
-</dt><dd>
-</dd><dt><b>log100</b>
-</dt><dd>
-</dd><dt><b>log316</b>
-</dt><dd>
-</dd><dt><b>iec61966-2-4</b>
-</dt><dd>
-</dd><dt><b>bt1361e</b>
-</dt><dd>
-</dd><dt><b>iec61966-2-1</b>
-</dt><dd>
-</dd><dt><b>bt2020-10</b>
-</dt><dd>
-</dd><dt><b>bt2020-12</b>
-</dt><dd>
-</dd><dt><b>smpte2084</b>
-</dt><dd>
-</dd><dt><b>smpte428</b>
-</dt><dd>
-</dd><dt><b>arib-std-b67</b>
-</dt><dd></dd></dl>
+</dt><dt><b>unknown</b>
+</dt><dt><b>bt470m</b>
+</dt><dt><b>bt470bg</b>
+</dt><dt><b>smpte170m</b>
+</dt><dt><b>smpte240m</b>
+</dt><dt><b>linear</b>
+</dt><dt><b>log100</b>
+</dt><dt><b>log316</b>
+</dt><dt><b>iec61966-2-4</b>
+</dt><dt><b>bt1361e</b>
+</dt><dt><b>iec61966-2-1</b>
+</dt><dt><b>bt2020-10</b>
+</dt><dt><b>bt2020-12</b>
+</dt><dt><b>smpte2084</b>
+</dt><dt><b>smpte428</b>
+</dt><dt><b>arib-std-b67</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -27007,33 +26116,20 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
 <dt><b>auto</b>
 </dt><dd> Keep the same colorspace property (default).
 </dd><dt><b>gbr</b>
-</dt><dd>
-</dd><dt><b>bt709</b>
-</dt><dd>
-</dd><dt><b>unknown</b>
-</dt><dd>
-</dd><dt><b>fcc</b>
-</dt><dd>
-</dd><dt><b>bt470bg</b>
-</dt><dd>
-</dd><dt><b>smpte170m</b>
-</dt><dd>
-</dd><dt><b>smpte240m</b>
-</dt><dd>
-</dd><dt><b>ycgco</b>
-</dt><dd>
-</dd><dt><b>bt2020nc</b>
-</dt><dd>
-</dd><dt><b>bt2020c</b>
-</dt><dd>
-</dd><dt><b>smpte2085</b>
-</dt><dd>
-</dd><dt><b>chroma-derived-nc</b>
-</dt><dd>
-</dd><dt><b>chroma-derived-c</b>
-</dt><dd>
-</dd><dt><b>ictcp</b>
-</dt><dd></dd></dl>
+</dt><dt><b>bt709</b>
+</dt><dt><b>unknown</b>
+</dt><dt><b>fcc</b>
+</dt><dt><b>bt470bg</b>
+</dt><dt><b>smpte170m</b>
+</dt><dt><b>smpte240m</b>
+</dt><dt><b>ycgco</b>
+</dt><dt><b>bt2020nc</b>
+</dt><dt><b>bt2020c</b>
+</dt><dt><b>smpte2085</b>
+</dt><dt><b>chroma-derived-nc</b>
+</dt><dt><b>chroma-derived-c</b>
+</dt><dt><b>ictcp</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -27149,8 +26245,7 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
 </dd><dt><b>mode, m</b>
 </dt><dd> Set shuffle mode. Can be horizontal, vertical or block mode.
 </dd><dt><b>width, w</b>
-</dt><dd>
-</dd><dt><b>height, h</b>
+</dt><dt><b>height, h</b>
 </dt><dd> Set shuffle block_size. In case of horizontal shuffle mode only width part of size is used, and in case of vertical shuffle mode only height part of size is used.
 </dd><dt><b>seed, s</b>
 </dt><dd> Set random seed used with shuffling pixels. Mainly useful to set to be able to reverse filtering process to get original input. For example, to reverse forward shuffle you need to use same parameters and exact same seed and to set direction to inverse.</dd></dl>
@@ -27248,8 +26343,7 @@ ffmpeg - i input.avi - filter : v 'readvitc,drawtext=fontfile=FreeMono.ttf:text=
  The filter accepts the following options:
 <dl>
 <dt><b>stat</b>
-</dt><dd>
-</dd><dt><b>out</b>
+</dt><dt><b>out</b>
 </dt><dd> <b>stat</b> specify an additional form of image analysis. <b>out</b> output video with the specified type of pixel highlighted. 
  Both options accept the following values:
 </dd><dl>
@@ -27465,8 +26559,7 @@ ffmpeg - i input1.mkv - i input2.mkv - filter_complex "[0:v][1:v] signature=nb_i
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>native</b>.</dd></dl>
 
 <dt><b>model</b>
@@ -27544,20 +26637,16 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dt><b>sbs2r</b>
 </dt><dd> side by side crosseye with half width resolution (right eye left, left eye right)
 </dd><dt><b>abl</b>
-</dt><dd>
-</dd><dt><b>tbl</b>
+</dt><dt><b>tbl</b>
 </dt><dd> above-below (left eye above, right eye below)
 </dd><dt><b>abr</b>
-</dt><dd>
-</dd><dt><b>tbr</b>
+</dt><dt><b>tbr</b>
 </dt><dd> above-below (right eye above, left eye below)
 </dd><dt><b>ab2l</b>
-</dt><dd>
-</dd><dt><b>tb2l</b>
+</dt><dt><b>tb2l</b>
 </dt><dd> above-below with half height resolution (left eye above, right eye below)
 </dd><dt><b>ab2r</b>
-</dt><dd>
-</dd><dt><b>tb2r</b>
+</dt><dt><b>tb2r</b>
 </dt><dd> above-below with half height resolution (right eye above, left eye below)
 </dd><dt><b>al</b>
 </dt><dd> alternating frames (left eye first, right eye second)
@@ -27590,20 +26679,16 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dt><b>sbs2r</b>
 </dt><dd> side by side crosseye with half width resolution (right eye left, left eye right)
 </dd><dt><b>abl</b>
-</dt><dd>
-</dd><dt><b>tbl</b>
+</dt><dt><b>tbl</b>
 </dt><dd> above-below (left eye above, right eye below)
 </dd><dt><b>abr</b>
-</dt><dd>
-</dd><dt><b>tbr</b>
+</dt><dt><b>tbr</b>
 </dt><dd> above-below (right eye above, left eye below)
 </dd><dt><b>ab2l</b>
-</dt><dd>
-</dd><dt><b>tb2l</b>
+</dt><dt><b>tb2l</b>
 </dt><dd> above-below with half height resolution (left eye above, right eye below)
 </dd><dt><b>ab2r</b>
-</dt><dd>
-</dd><dt><b>tb2r</b>
+</dt><dt><b>tb2r</b>
 </dt><dd> above-below with half height resolution (right eye above, left eye below)
 </dd><dt><b>al</b>
 </dt><dd> alternating frames (left eye first, right eye second)
@@ -27658,8 +26743,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>arcd</b>.</dd></dl>
 </dl>
  
@@ -27796,8 +26880,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  The all options are expressions containing the following constants:
 <dl>
 <dt><b>w</b>
-</dt><dd>
-</dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd> The input width and height.
 </dd><dt><b>a</b>
 </dt><dd> same as <i>w</i> / <i>h</i>
@@ -27834,8 +26917,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  This filter accepts the following options:
 <dl>
 <dt><b>first_field</b>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt><b>top, t</b>
 </dt><dd> top field first
@@ -27891,8 +26973,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;stack&quot;</tt>.</dd></dl>
 
 <dt><b>levels_mode, m</b>
@@ -27924,8 +27005,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;replace&quot;</tt>.</dd></dl>
 </dl>
 
@@ -28192,8 +27272,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Numeric values are deprecated but are accepted for backward compatibility reasons. 
  Default mode is <tt>&quot;merge&quot;</tt>.</dd></dl>
 
@@ -28212,8 +27291,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Vertical low-pass filtering and bypassing already interlaced frames can only be enabled for <b>mode</b> <i>interleave_top</i> and <i>interleave_bottom</i>.</dd></dl>
 </dl>
 
@@ -28288,8 +27366,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  This filter supports the following commands:
 <dl>
 <dt><b>weights</b>
-</dt><dd>
-</dd><dt><b>scale</b>
+</dt><dt><b>scale</b>
 </dt><dd> Syntax is same as option with same name.</dd></dl>
 
 <h3>tonemap</h3>
@@ -28330,8 +27407,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is none.</dd></dl>
 
 <dt><b>param</b>
@@ -28430,8 +27506,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  For values between 4-7, the transposition is only done if the input video geometry is portrait and not landscape. These values are deprecated, the <tt>&quot;passthrough&quot;</tt> option should be used instead. 
  Numerical values are deprecated, and should be dropped in favor of symbolic constants.</dd></dl>
 
@@ -28448,8 +27523,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>&quot;none&quot;</tt>.</dd></dl>
 </dl>
  
@@ -28644,28 +27718,23 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  The filter accepts the following options:
 <dl>
 <dt><b>input</b>
-</dt><dd>
-</dd><dt><b>output</b>
+</dt><dt><b>output</b>
 </dt><dd> Set format of the input/output video. 
  Available formats:
 </dd><dl>
 <dl>
 <dt><b>e</b>
-</dt><dd>
-</dd><dt><b>equirect</b>
+</dt><dt><b>equirect</b>
 </dt><dd> Equirectangular projection.
 </dd><dt><b>c3x2</b>
-</dt><dd>
-</dd><dt><b>c6x1</b>
-</dt><dd>
-</dd><dt><b>c1x6</b>
+</dt><dt><b>c6x1</b>
+</dt><dt><b>c1x6</b>
 </dt><dd> Cubemap with 3x2/6x1/1x6 layout. 
  Format specific options:
 </dd><dl>
 <dl>
 <dt><b>in_pad</b>
-</dt><dd>
-</dd><dt><b>out_pad</b>
+</dt><dt><b>out_pad</b>
 </dt><dd> Set padding proportion for the input/output cubemap. Values in decimals. 
  Example values:
 </dd><dl>
@@ -28677,19 +27746,16 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is @samp<b>{0</b>}. Maximum value is @samp<b>{0.1</b>}.</dd></dl>
 
 <dt><b>fin_pad</b>
-</dt><dd>
-</dd><dt><b>fout_pad</b>
+</dt><dt><b>fout_pad</b>
 </dt><dd> Set fixed padding for the input/output cubemap. Values in pixels. 
 
  Default value is @samp<b>{0</b>}. If greater than zero it overrides other padding options.
 </dd><dt><b>in_forder</b>
-</dt><dd>
-</dd><dt><b>out_forder</b>
+</dt><dt><b>out_forder</b>
 </dt><dd> Set order of faces for the input/output cubemap. Choose one direction for each position. 
 
  Designation of directions:
@@ -28710,13 +27776,11 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is @samp<b>{rludfb</b>}.</dd></dl>
 
 <dt><b>in_frot</b>
-</dt><dd>
-</dd><dt><b>out_frot</b>
+</dt><dt><b>out_frot</b>
 </dt><dd> Set rotation of faces for the input/output cubemap. Choose one angle for each position. 
 
  Designation of angles:
@@ -28733,8 +27797,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is @samp<b>{000000</b>}.</dd></dl>
 </dl>
 </dl>
@@ -28745,27 +27808,21 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 <dt><b>eac</b>
 </dt><dd> Equi-Angular Cubemap.
 </dd><dt><b>flat</b>
-</dt><dd>
-</dd><dt><b>gnomonic</b>
-</dt><dd>
-</dd><dt><b>rectilinear</b>
+</dt><dt><b>gnomonic</b>
+</dt><dt><b>rectilinear</b>
 </dt><dd> Regular video. 
 
  Format specific options:
 </dd><dl>
 <dl>
 <dt><b>h_fov</b>
-</dt><dd>
-</dd><dt><b>v_fov</b>
-</dt><dd>
-</dd><dt><b>d_fov</b>
+</dt><dt><b>v_fov</b>
+</dt><dt><b>d_fov</b>
 </dt><dd> Set output horizontal/vertical/diagonal field of view. Values in degrees. 
  If diagonal field of view is set it overrides horizontal and vertical field of view.
 </dd><dt><b>ih_fov</b>
-</dt><dd>
-</dd><dt><b>iv_fov</b>
-</dt><dd>
-</dd><dt><b>id_fov</b>
+</dt><dt><b>iv_fov</b>
+</dt><dt><b>id_fov</b>
 </dt><dd> Set input horizontal/vertical/diagonal field of view. Values in degrees. 
  If diagonal field of view is set it overrides horizontal and vertical field of view.</dd></dl>
 </dl>
@@ -28780,17 +27837,13 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><b>h_fov</b>
-</dt><dd>
-</dd><dt><b>v_fov</b>
-</dt><dd>
-</dd><dt><b>d_fov</b>
+</dt><dt><b>v_fov</b>
+</dt><dt><b>d_fov</b>
 </dt><dd> Set output horizontal/vertical/diagonal field of view. Values in degrees. 
  If diagonal field of view is set it overrides horizontal and vertical field of view.
 </dd><dt><b>ih_fov</b>
-</dt><dd>
-</dd><dt><b>iv_fov</b>
-</dt><dd>
-</dd><dt><b>id_fov</b>
+</dt><dt><b>iv_fov</b>
+</dt><dt><b>id_fov</b>
 </dt><dd> Set input horizontal/vertical/diagonal field of view. Values in degrees. 
  If diagonal field of view is set it overrides horizontal and vertical field of view.</dd></dl>
 </dl>
@@ -28799,10 +27852,8 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dt><b>barrel</b>
-</dt><dd>
-</dd><dt><b>fb</b>
-</dt><dd>
-</dd><dt><b>barrelsplit</b>
+</dt><dt><b>fb</b>
+</dt><dt><b>barrelsplit</b>
 </dt><dd> Facebook's 360 formats.
 </dd><dt><b>sg</b>
 </dt><dd> Stereographic format. 
@@ -28811,17 +27862,13 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><b>h_fov</b>
-</dt><dd>
-</dd><dt><b>v_fov</b>
-</dt><dd>
-</dd><dt><b>d_fov</b>
+</dt><dt><b>v_fov</b>
+</dt><dt><b>d_fov</b>
 </dt><dd> Set output horizontal/vertical/diagonal field of view. Values in degrees. 
  If diagonal field of view is set it overrides horizontal and vertical field of view.
 </dd><dt><b>ih_fov</b>
-</dt><dd>
-</dd><dt><b>iv_fov</b>
-</dt><dd>
-</dd><dt><b>id_fov</b>
+</dt><dt><b>iv_fov</b>
+</dt><dt><b>id_fov</b>
 </dt><dd> Set input horizontal/vertical/diagonal field of view. Values in degrees. 
  If diagonal field of view is set it overrides horizontal and vertical field of view.</dd></dl>
 </dl>
@@ -28844,17 +27891,13 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><b>h_fov</b>
-</dt><dd>
-</dd><dt><b>v_fov</b>
-</dt><dd>
-</dd><dt><b>d_fov</b>
+</dt><dt><b>v_fov</b>
+</dt><dt><b>d_fov</b>
 </dt><dd> Set output horizontal/vertical/diagonal field of view. Values in degrees. 
  If diagonal field of view is set it overrides horizontal and vertical field of view.
 </dd><dt><b>ih_fov</b>
-</dt><dd>
-</dd><dt><b>iv_fov</b>
-</dt><dd>
-</dd><dt><b>id_fov</b>
+</dt><dt><b>iv_fov</b>
+</dt><dt><b>id_fov</b>
 </dt><dd> Set input horizontal/vertical/diagonal field of view. Values in degrees. 
  If diagonal field of view is set it overrides horizontal and vertical field of view.</dd></dl>
 </dl>
@@ -28884,17 +27927,13 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><b>h_fov</b>
-</dt><dd>
-</dd><dt><b>v_fov</b>
-</dt><dd>
-</dd><dt><b>d_fov</b>
+</dt><dt><b>v_fov</b>
+</dt><dt><b>d_fov</b>
 </dt><dd> Set output horizontal/vertical/diagonal field of view. Values in degrees. 
  If diagonal field of view is set it overrides horizontal and vertical field of view.
 </dd><dt><b>ih_fov</b>
-</dt><dd>
-</dd><dt><b>iv_fov</b>
-</dt><dd>
-</dd><dt><b>id_fov</b>
+</dt><dt><b>iv_fov</b>
+</dt><dt><b>id_fov</b>
 </dt><dd> Set input horizontal/vertical/diagonal field of view. Values in degrees. 
  If diagonal field of view is set it overrides horizontal and vertical field of view.</dd></dl>
 </dl>
@@ -28920,8 +27959,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dt><b>tsp</b>
 </dt><dd> Truncated square pyramid projection.
 </dd><dt><b>he</b>
-</dt><dd>
-</dd><dt><b>hequirect</b>
+</dt><dt><b>hequirect</b>
 </dt><dd> Half equirectangular projection.
 </dd><dt><b>equisolid</b>
 </dt><dd> Equisolid format. 
@@ -28930,17 +27968,13 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><b>h_fov</b>
-</dt><dd>
-</dd><dt><b>v_fov</b>
-</dt><dd>
-</dd><dt><b>d_fov</b>
+</dt><dt><b>v_fov</b>
+</dt><dt><b>d_fov</b>
 </dt><dd> Set output horizontal/vertical/diagonal field of view. Values in degrees. 
  If diagonal field of view is set it overrides horizontal and vertical field of view.
 </dd><dt><b>ih_fov</b>
-</dt><dd>
-</dd><dt><b>iv_fov</b>
-</dt><dd>
-</dd><dt><b>id_fov</b>
+</dt><dt><b>iv_fov</b>
+</dt><dt><b>id_fov</b>
 </dt><dd> Set input horizontal/vertical/diagonal field of view. Values in degrees. 
  If diagonal field of view is set it overrides horizontal and vertical field of view.</dd></dl>
 </dl>
@@ -28955,17 +27989,13 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><b>h_fov</b>
-</dt><dd>
-</dd><dt><b>v_fov</b>
-</dt><dd>
-</dd><dt><b>d_fov</b>
+</dt><dt><b>v_fov</b>
+</dt><dt><b>d_fov</b>
 </dt><dd> Set output horizontal/vertical/diagonal field of view. Values in degrees. 
  If diagonal field of view is set it overrides horizontal and vertical field of view.
 </dd><dt><b>ih_fov</b>
-</dt><dd>
-</dd><dt><b>iv_fov</b>
-</dt><dd>
-</dd><dt><b>id_fov</b>
+</dt><dt><b>iv_fov</b>
+</dt><dt><b>id_fov</b>
 </dt><dd> Set input horizontal/vertical/diagonal field of view. Values in degrees. 
  If diagonal field of view is set it overrides horizontal and vertical field of view.</dd></dl>
 </dl>
@@ -28987,49 +28017,40 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><b>near</b>
-</dt><dd>
-</dd><dt><b>nearest</b>
+</dt><dt><b>nearest</b>
 </dt><dd> Nearest neighbour.
 </dd><dt><b>line</b>
-</dt><dd>
-</dd><dt><b>linear</b>
+</dt><dt><b>linear</b>
 </dt><dd> Bilinear interpolation.
 </dd><dt><b>lagrange9</b>
 </dt><dd> Lagrange9 interpolation.
 </dd><dt><b>cube</b>
-</dt><dd>
-</dd><dt><b>cubic</b>
+</dt><dt><b>cubic</b>
 </dt><dd> Bicubic interpolation.
 </dd><dt><b>lanc</b>
-</dt><dd>
-</dd><dt><b>lanczos</b>
+</dt><dt><b>lanczos</b>
 </dt><dd> Lanczos interpolation.
 </dd><dt><b>sp16</b>
-</dt><dd>
-</dd><dt><b>spline16</b>
+</dt><dt><b>spline16</b>
 </dt><dd> Spline16 interpolation.
 </dd><dt><b>gauss</b>
-</dt><dd>
-</dd><dt><b>gaussian</b>
+</dt><dt><b>gaussian</b>
 </dt><dd> Gaussian interpolation.
 </dd><dt><b>mitchell</b>
 </dt><dd> Mitchell interpolation.</dd></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is @samp<b>{line</b>}.</dd></dl>
 
 <dt><b>w</b>
-</dt><dd>
-</dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd> Set the output video resolution. 
 
  Default resolution depends on formats.
 </dd><dt><b>in_stereo</b>
-</dt><dd>
-</dd><dt><b>out_stereo</b>
+</dt><dt><b>out_stereo</b>
 </dt><dd> Set the input/output stereo format.
 </dd><dl>
 <dl>
@@ -29042,15 +28063,12 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is @samp<b>{2d</b>} for input and output format.</dd></dl>
 
 <dt><b>yaw</b>
-</dt><dd>
-</dd><dt><b>pitch</b>
-</dt><dd>
-</dd><dt><b>roll</b>
+</dt><dt><b>pitch</b>
+</dt><dt><b>roll</b>
 </dt><dd> Set rotation for the output video. Values in degrees.
 </dd><dt><b>rorder</b>
 </dt><dd> Set rotation order for the output video. Choose one item for each position.
@@ -29065,19 +28083,15 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is @samp<b>{ypr</b>}.</dd></dl>
 
 <dt><b>h_flip</b>
-</dt><dd>
-</dd><dt><b>v_flip</b>
-</dt><dd>
-</dd><dt><b>d_flip</b>
+</dt><dt><b>v_flip</b>
+</dt><dt><b>d_flip</b>
 </dt><dd> Flip the output video horizontally(swaps left-right)/vertically(swaps up-down)/in-depth(swaps back-forward). Boolean values.
 </dd><dt><b>ih_flip</b>
-</dt><dd>
-</dd><dt><b>iv_flip</b>
+</dt><dt><b>iv_flip</b>
 </dt><dd> Set if input video is flipped horizontally/vertically. Boolean values.
 </dd><dt><b>in_trans</b>
 </dt><dd> Set if input video is transposed. Boolean value, by default disabled.
@@ -29134,8 +28148,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is garrote.</dd></dl>
 
 <dt><b>nsteps</b>
@@ -29157,8 +28170,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is universal.</dd></dl>
 </dl>
 
@@ -29174,8 +28186,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><b>gray</b>
-</dt><dd>
-</dd><dt><b>tint</b>
+</dt><dt><b>tint</b>
 </dt><dd> Gray values are displayed on graph, higher brightness means more pixels have same component color value on location in graph. This is the default mode.
 </dd><dt><b>color</b>
 </dt><dd> Gray values are displayed on graph. Surrounding pixels values which are not present in video frame are drawn in gradient of 2 color components which are set by option <tt>&quot;x&quot;</tt> and <tt>&quot;y&quot;</tt>. The 3rd color component is static.
@@ -29199,8 +28210,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dt><b>intensity, i</b>
 </dt><dd> Set intensity, used by modes: gray, color, color3 and color5 for increasing brightness of color component which represents frequency of (X, Y) location in graph.
 </dd><dt><b>envelope, e</b>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt><b>none</b>
 </dt><dd> No envelope, this is default.
@@ -29220,13 +28230,10 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><b>none</b>
-</dt><dd>
-</dd><dt><b>green</b>
-</dt><dd>
-</dd><dt><b>color</b>
-</dt><dd>
-</dd><dt><b>invert</b>
-</dt><dd></dd></dl>
+</dt><dt><b>green</b>
+</dt><dt><b>color</b>
+</dt><dt><b>invert</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -29260,21 +28267,17 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><b>auto</b>
-</dt><dd>
-</dd><dt><b>601</b>
-</dt><dd>
-</dd><dt><b>709</b>
-</dt><dd></dd></dl>
+</dt><dt><b>601</b>
+</dt><dt><b>709</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is auto.</dd></dl>
 
 <dt><b>tint0, t0</b>
-</dt><dd>
-</dd><dt><b>tint1, t1</b>
+</dt><dt><b>tint1, t1</b>
 </dt><dd> Set color tint for gray/tint vectorscope mode. By default both options are zero. This means no tint, and output will remain gray.</dd></dl>
 
 <h3>vidstabdetect</h3>
@@ -29397,8 +28400,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Note that the value given at zoom is added to the one calculated here.</dd></dl>
 
 <dt><b>zoomspeed</b>
@@ -29524,8 +28526,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  The value is clipped in the <tt>&quot;[0,PI/2]&quot;</tt> range. 
  Default value: <tt>&quot;PI/5&quot;</tt>
 </dd><dt><b>x0</b>
-</dt><dd>
-</dd><dt><b>y0</b>
+</dt><dt><b>y0</b>
 </dt><dd> Set center coordinates expressions. Respectively <tt>&quot;w/2&quot;</tt> and <tt>&quot;h/2&quot;</tt> by default.
 </dd><dt><b>mode</b>
 </dt><dd> Set forward/backward mode. 
@@ -29539,8 +28540,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>forward</b>.</dd></dl>
 
 <dt><b>eval</b>
@@ -29556,8 +28556,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>init</b>.</dd></dl>
 
 <dt><b>dither</b>
@@ -29573,8 +28572,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  The <b>alpha</b>, <b>x0</b> and <b>y0</b> expressions can contain the following parameters.
 <dl>
 <dt><b>w</b>
-</dt><dd>
-</dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd> input width and height
 </dd><dt><b>n</b>
 </dt><dd> the number of input frame, starting from 0
@@ -29655,8 +28653,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>complex</b>.</dd></dl>
 
 <dt><b>mode</b>
@@ -29670,8 +28667,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default value is <tt>&quot;field&quot;</tt>.</dd></dl>
 
 <dt><b>parity</b>
@@ -29687,8 +28683,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default value is <tt>&quot;auto&quot;</tt>. If the interlacing is unknown or the decoder does not export this information, top field first will be assumed.</dd></dl>
 
 <dt><b>deint</b>
@@ -29702,8 +28697,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>all</b>.</dd></dl>
 </dl>
  
@@ -29741,15 +28735,13 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;stack&quot;</tt>.</dd></dl>
 
 <dt><b>components, c</b>
 </dt><dd> Set which color components to display. Default is 1, which means only luminance or red color component if input is in RGB colorspace. If is set for example to 7 it will display all 3 (if) available color components.
 </dd><dt><b>envelope, e</b>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt><b>none</b>
 </dt><dd> No envelope, this is default.
@@ -29765,8 +28757,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dt><b>filter, f</b>
-</dt><dd>
-</dd><dl>
+</dt><dl>
 <dl>
 <dt><b>lowpass</b>
 </dt><dd> No filtering, this is default.
@@ -29826,23 +28817,19 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><b>digital</b>
-</dt><dd>
-</dd><dt><b>millivolts</b>
-</dt><dd>
-</dd><dt><b>ire</b>
-</dt><dd></dd></dl>
+</dt><dt><b>millivolts</b>
+</dt><dt><b>ire</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is digital.</dd></dl>
 
 <dt><b>bgopacity, b</b>
 </dt><dd> Set background opacity.
 </dd><dt><b>tint0, t0</b>
-</dt><dd>
-</dd><dt><b>tint1, t1</b>
+</dt><dt><b>tint1, t1</b>
 </dt><dd> Set tint for output. Only used with lowpass filter and when display is not overlay and input pixel formats are not RGB.</dd></dl>
 
 <h3>weave, doubleweave</h3>
@@ -29896,98 +28883,54 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><b>custom</b>
-</dt><dd>
-</dd><dt><b>fade</b>
-</dt><dd>
-</dd><dt><b>wipeleft</b>
-</dt><dd>
-</dd><dt><b>wiperight</b>
-</dt><dd>
-</dd><dt><b>wipeup</b>
-</dt><dd>
-</dd><dt><b>wipedown</b>
-</dt><dd>
-</dd><dt><b>slideleft</b>
-</dt><dd>
-</dd><dt><b>slideright</b>
-</dt><dd>
-</dd><dt><b>slideup</b>
-</dt><dd>
-</dd><dt><b>slidedown</b>
-</dt><dd>
-</dd><dt><b>circlecrop</b>
-</dt><dd>
-</dd><dt><b>rectcrop</b>
-</dt><dd>
-</dd><dt><b>distance</b>
-</dt><dd>
-</dd><dt><b>fadeblack</b>
-</dt><dd>
-</dd><dt><b>fadewhite</b>
-</dt><dd>
-</dd><dt><b>radial</b>
-</dt><dd>
-</dd><dt><b>smoothleft</b>
-</dt><dd>
-</dd><dt><b>smoothright</b>
-</dt><dd>
-</dd><dt><b>smoothup</b>
-</dt><dd>
-</dd><dt><b>smoothdown</b>
-</dt><dd>
-</dd><dt><b>circleopen</b>
-</dt><dd>
-</dd><dt><b>circleclose</b>
-</dt><dd>
-</dd><dt><b>vertopen</b>
-</dt><dd>
-</dd><dt><b>vertclose</b>
-</dt><dd>
-</dd><dt><b>horzopen</b>
-</dt><dd>
-</dd><dt><b>horzclose</b>
-</dt><dd>
-</dd><dt><b>dissolve</b>
-</dt><dd>
-</dd><dt><b>pixelize</b>
-</dt><dd>
-</dd><dt><b>diagtl</b>
-</dt><dd>
-</dd><dt><b>diagtr</b>
-</dt><dd>
-</dd><dt><b>diagbl</b>
-</dt><dd>
-</dd><dt><b>diagbr</b>
-</dt><dd>
-</dd><dt><b>hlslice</b>
-</dt><dd>
-</dd><dt><b>hrslice</b>
-</dt><dd>
-</dd><dt><b>vuslice</b>
-</dt><dd>
-</dd><dt><b>vdslice</b>
-</dt><dd>
-</dd><dt><b>hblur</b>
-</dt><dd>
-</dd><dt><b>fadegrays</b>
-</dt><dd>
-</dd><dt><b>wipetl</b>
-</dt><dd>
-</dd><dt><b>wipetr</b>
-</dt><dd>
-</dd><dt><b>wipebl</b>
-</dt><dd>
-</dd><dt><b>wipebr</b>
-</dt><dd>
-</dd><dt><b>squeezeh</b>
-</dt><dd>
-</dd><dt><b>squeezev</b>
-</dt><dd></dd></dl>
+</dt><dt><b>fade</b>
+</dt><dt><b>wipeleft</b>
+</dt><dt><b>wiperight</b>
+</dt><dt><b>wipeup</b>
+</dt><dt><b>wipedown</b>
+</dt><dt><b>slideleft</b>
+</dt><dt><b>slideright</b>
+</dt><dt><b>slideup</b>
+</dt><dt><b>slidedown</b>
+</dt><dt><b>circlecrop</b>
+</dt><dt><b>rectcrop</b>
+</dt><dt><b>distance</b>
+</dt><dt><b>fadeblack</b>
+</dt><dt><b>fadewhite</b>
+</dt><dt><b>radial</b>
+</dt><dt><b>smoothleft</b>
+</dt><dt><b>smoothright</b>
+</dt><dt><b>smoothup</b>
+</dt><dt><b>smoothdown</b>
+</dt><dt><b>circleopen</b>
+</dt><dt><b>circleclose</b>
+</dt><dt><b>vertopen</b>
+</dt><dt><b>vertclose</b>
+</dt><dt><b>horzopen</b>
+</dt><dt><b>horzclose</b>
+</dt><dt><b>dissolve</b>
+</dt><dt><b>pixelize</b>
+</dt><dt><b>diagtl</b>
+</dt><dt><b>diagtr</b>
+</dt><dt><b>diagbl</b>
+</dt><dt><b>diagbr</b>
+</dt><dt><b>hlslice</b>
+</dt><dt><b>hrslice</b>
+</dt><dt><b>vuslice</b>
+</dt><dt><b>vdslice</b>
+</dt><dt><b>hblur</b>
+</dt><dt><b>fadegrays</b>
+</dt><dt><b>wipetl</b>
+</dt><dt><b>wipetr</b>
+</dt><dt><b>wipebl</b>
+</dt><dt><b>wipebr</b>
+</dt><dt><b>squeezeh</b>
+</dt><dt><b>squeezev</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default transition effect is fade.</dd></dl>
 
 <dt><b>duration</b>
@@ -30001,12 +28944,10 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><b>X</b>
-</dt><dd>
-</dd><dt><b>Y</b>
+</dt><dt><b>Y</b>
 </dt><dd> The coordinates of the current sample.
 </dd><dt><b>W</b>
-</dt><dd>
-</dd><dt><b>H</b>
+</dt><dt><b>H</b>
 </dt><dd> The width and height of the image.
 </dd><dt><b>P</b>
 </dt><dd> Progress of transition effect.
@@ -30017,20 +28958,14 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dt><b>B</b>
 </dt><dd> Return value of second input at current location and plane.
 </dd><dt><b>a0(x, y)</b>
-</dt><dd>
-</dd><dt><b>a1(x, y)</b>
-</dt><dd>
-</dd><dt><b>a2(x, y)</b>
-</dt><dd>
-</dd><dt><b>a3(x, y)</b>
+</dt><dt><b>a1(x, y)</b>
+</dt><dt><b>a2(x, y)</b>
+</dt><dt><b>a3(x, y)</b>
 </dt><dd> Return the value of the pixel at location (<i>x</i>,<i>y</i>) of the first/second/third/fourth component of first input.
 </dd><dt><b>b0(x, y)</b>
-</dt><dd>
-</dd><dt><b>b1(x, y)</b>
-</dt><dd>
-</dd><dt><b>b2(x, y)</b>
-</dt><dd>
-</dd><dt><b>b3(x, y)</b>
+</dt><dt><b>b1(x, y)</b>
+</dt><dt><b>b2(x, y)</b>
+</dt><dt><b>b3(x, y)</b>
 </dt><dd> Return the value of the pixel at location (<i>x</i>,<i>y</i>) of the first/second/third/fourth component of second input.</dd></dl>
 </dl>
 
@@ -30151,8 +29086,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default value is <tt>&quot;send_frame&quot;</tt>.</dd></dl>
 
 <dt><b>parity</b>
@@ -30168,8 +29102,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default value is <tt>&quot;auto&quot;</tt>. If the interlacing is unknown or the decoder does not export this information, top field first will be assumed.</dd></dl>
 
 <dt><b>deint</b>
@@ -30183,8 +29116,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default value is <tt>&quot;all&quot;</tt>.</dd></dl>
 </dl>
 
@@ -30209,8 +29141,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default value is <tt>&quot;send_frame&quot;</tt>.</dd></dl>
 
 <dt><b>parity</b>
@@ -30226,8 +29157,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default value is <tt>&quot;auto&quot;</tt>. If the interlacing is unknown or the decoder does not export this information, top field first will be assumed.</dd></dl>
 
 <dt><b>deint</b>
@@ -30241,8 +29171,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The default value is <tt>&quot;all&quot;</tt>.</dd></dl>
 </dl>
 
@@ -30273,8 +29202,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 <dt><b>zoom, z</b>
 </dt><dd> Set the zoom expression. Range is 1-10. Default is 1.
 </dd><dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> Set the x and y expression. Default is 0.
 </dd><dt><b>d</b>
 </dt><dd> Set the duration expression in number of frames. This sets for how many number of frames effect will last for single input image. Default is 90.
@@ -30303,12 +29231,10 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dt><b>out_time, time, ot</b>
 </dt><dd> The output timestamp expressed in seconds.
 </dd><dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> Last calculated 'x' and 'y' position from 'x' and 'y' expression for current input frame.
 </dd><dt><b>px</b>
-</dt><dd>
-</dd><dt><b>py</b>
+</dt><dt><b>py</b>
 </dt><dd> 'x' and 'y' of last output frame of previous input frame or 0 when there was not yet such frame (first input frame).
 </dd><dt><b>zoom</b>
 </dt><dd> Last calculated zoom from 'z' expression for current input frame.
@@ -30362,8 +29288,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  The filter accepts the following options.
 <dl>
 <dt><b>width, w</b>
-</dt><dd>
-</dd><dt><b>height, h</b>
+</dt><dt><b>height, h</b>
 </dt><dd> Set the output video dimension expression. Default value is the input dimension. 
  If the <i>width</i> or <i>w</i> value is 0, the input width is used for the output. If the <i>height</i> or <i>h</i> value is 0, the input height is used for the output. 
  If one and only one of the values is -n with n &gt;= 1, the zscale filter will use a value that maintains the aspect ratio of the input image, calculated from the other specified dimension. After that it will, however, make sure that the calculated dimension is divisible by n and adjust the value if necessary. 
@@ -30377,18 +29302,14 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><i>none</i>
-</dt><dd>
-</dd><dt><i>ordered</i>
-</dt><dd>
-</dd><dt><i>random</i>
-</dt><dd>
-</dd><dt><i>error_diffusion</i>
-</dt><dd></dd></dl>
+</dt><dt><i>ordered</i>
+</dt><dt><i>random</i>
+</dt><dt><i>error_diffusion</i>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is none.</dd></dl>
 
 <dt><b>filter, f</b>
@@ -30398,22 +29319,16 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><i>point</i>
-</dt><dd>
-</dd><dt><i>bilinear</i>
-</dt><dd>
-</dd><dt><i>bicubic</i>
-</dt><dd>
-</dd><dt><i>spline16</i>
-</dt><dd>
-</dd><dt><i>spline36</i>
-</dt><dd>
-</dd><dt><i>lanczos</i>
-</dt><dd></dd></dl>
+</dt><dt><i>bilinear</i>
+</dt><dt><i>bicubic</i>
+</dt><dt><i>spline16</i>
+</dt><dt><i>spline36</i>
+</dt><dt><i>lanczos</i>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is bilinear.</dd></dl>
 
 <dt><b>range, r</b>
@@ -30423,16 +29338,13 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><i>input</i>
-</dt><dd>
-</dd><dt><i>limited</i>
-</dt><dd>
-</dd><dt><i>full</i>
-</dt><dd></dd></dl>
+</dt><dt><i>limited</i>
+</dt><dt><i>full</i>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is same as input.</dd></dl>
 
 <dt><b>primaries, p</b>
@@ -30442,22 +29354,16 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><i>input</i>
-</dt><dd>
-</dd><dt><i>709</i>
-</dt><dd>
-</dd><dt><i>unspecified</i>
-</dt><dd>
-</dd><dt><i>170m</i>
-</dt><dd>
-</dd><dt><i>240m</i>
-</dt><dd>
-</dd><dt><i>2020</i>
-</dt><dd></dd></dl>
+</dt><dt><i>709</i>
+</dt><dt><i>unspecified</i>
+</dt><dt><i>170m</i>
+</dt><dt><i>240m</i>
+</dt><dt><i>2020</i>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is same as input.</dd></dl>
 
 <dt><b>transfer, t</b>
@@ -30467,30 +29373,20 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><i>input</i>
-</dt><dd>
-</dd><dt><i>709</i>
-</dt><dd>
-</dd><dt><i>unspecified</i>
-</dt><dd>
-</dd><dt><i>601</i>
-</dt><dd>
-</dd><dt><i>linear</i>
-</dt><dd>
-</dd><dt><i>2020_10</i>
-</dt><dd>
-</dd><dt><i>2020_12</i>
-</dt><dd>
-</dd><dt><i>smpte2084</i>
-</dt><dd>
-</dd><dt><i>iec61966-2-1</i>
-</dt><dd>
-</dd><dt><i>arib-std-b67</i>
-</dt><dd></dd></dl>
+</dt><dt><i>709</i>
+</dt><dt><i>unspecified</i>
+</dt><dt><i>601</i>
+</dt><dt><i>linear</i>
+</dt><dt><i>2020_10</i>
+</dt><dt><i>2020_12</i>
+</dt><dt><i>smpte2084</i>
+</dt><dt><i>iec61966-2-1</i>
+</dt><dt><i>arib-std-b67</i>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is same as input.</dd></dl>
 
 <dt><b>matrix, m</b>
@@ -30500,24 +29396,17 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><i>input</i>
-</dt><dd>
-</dd><dt><i>709</i>
-</dt><dd>
-</dd><dt><i>unspecified</i>
-</dt><dd>
-</dd><dt><i>470bg</i>
-</dt><dd>
-</dd><dt><i>170m</i>
-</dt><dd>
-</dd><dt><i>2020_ncl</i>
-</dt><dd>
-</dd><dt><i>2020_cl</i>
-</dt><dd></dd></dl>
+</dt><dt><i>709</i>
+</dt><dt><i>unspecified</i>
+</dt><dt><i>470bg</i>
+</dt><dt><i>170m</i>
+</dt><dt><i>2020_ncl</i>
+</dt><dt><i>2020_cl</i>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is same as input.</dd></dl>
 
 <dt><b>rangein, rin</b>
@@ -30527,16 +29416,13 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><i>input</i>
-</dt><dd>
-</dd><dt><i>limited</i>
-</dt><dd>
-</dd><dt><i>full</i>
-</dt><dd></dd></dl>
+</dt><dt><i>limited</i>
+</dt><dt><i>full</i>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is same as input.</dd></dl>
 
 <dt><b>primariesin, pin</b>
@@ -30546,22 +29432,16 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><i>input</i>
-</dt><dd>
-</dd><dt><i>709</i>
-</dt><dd>
-</dd><dt><i>unspecified</i>
-</dt><dd>
-</dd><dt><i>170m</i>
-</dt><dd>
-</dd><dt><i>240m</i>
-</dt><dd>
-</dd><dt><i>2020</i>
-</dt><dd></dd></dl>
+</dt><dt><i>709</i>
+</dt><dt><i>unspecified</i>
+</dt><dt><i>170m</i>
+</dt><dt><i>240m</i>
+</dt><dt><i>2020</i>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is same as input.</dd></dl>
 
 <dt><b>transferin, tin</b>
@@ -30571,24 +29451,17 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><i>input</i>
-</dt><dd>
-</dd><dt><i>709</i>
-</dt><dd>
-</dd><dt><i>unspecified</i>
-</dt><dd>
-</dd><dt><i>601</i>
-</dt><dd>
-</dd><dt><i>linear</i>
-</dt><dd>
-</dd><dt><i>2020_10</i>
-</dt><dd>
-</dd><dt><i>2020_12</i>
-</dt><dd></dd></dl>
+</dt><dt><i>709</i>
+</dt><dt><i>unspecified</i>
+</dt><dt><i>601</i>
+</dt><dt><i>linear</i>
+</dt><dt><i>2020_10</i>
+</dt><dt><i>2020_12</i>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is same as input.</dd></dl>
 
 <dt><b>matrixin, min</b>
@@ -30598,19 +29471,13 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><i>input</i>
-</dt><dd>
-</dd><dt><i>709</i>
-</dt><dd>
-</dd><dt><i>unspecified</i>
-</dt><dd>
-</dd><dt><i>470bg</i>
-</dt><dd>
-</dd><dt><i>170m</i>
-</dt><dd>
-</dd><dt><i>2020_ncl</i>
-</dt><dd>
-</dd><dt><i>2020_cl</i>
-</dt><dd></dd></dl>
+</dt><dt><i>709</i>
+</dt><dt><i>unspecified</i>
+</dt><dt><i>470bg</i>
+</dt><dt><i>170m</i>
+</dt><dt><i>2020_ncl</i>
+</dt><dt><i>2020_cl</i>
+</dt></dl>
 </dl>
 
 <dl>
@@ -30623,19 +29490,13 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><i>input</i>
-</dt><dd>
-</dd><dt><i>left</i>
-</dt><dd>
-</dd><dt><i>center</i>
-</dt><dd>
-</dd><dt><i>topleft</i>
-</dt><dd>
-</dd><dt><i>top</i>
-</dt><dd>
-</dd><dt><i>bottomleft</i>
-</dt><dd>
-</dd><dt><i>bottom</i>
-</dt><dd></dd></dl>
+</dt><dt><i>left</i>
+</dt><dt><i>center</i>
+</dt><dt><i>topleft</i>
+</dt><dt><i>top</i>
+</dt><dt><i>bottomleft</i>
+</dt><dt><i>bottom</i>
+</dt></dl>
 </dl>
 
 <dl>
@@ -30648,19 +29509,13 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><i>input</i>
-</dt><dd>
-</dd><dt><i>left</i>
-</dt><dd>
-</dd><dt><i>center</i>
-</dt><dd>
-</dd><dt><i>topleft</i>
-</dt><dd>
-</dd><dt><i>top</i>
-</dt><dd>
-</dd><dt><i>bottomleft</i>
-</dt><dd>
-</dd><dt><i>bottom</i>
-</dt><dd></dd></dl>
+</dt><dt><i>left</i>
+</dt><dt><i>center</i>
+</dt><dt><i>topleft</i>
+</dt><dt><i>top</i>
+</dt><dt><i>bottomleft</i>
+</dt><dt><i>bottom</i>
+</dt></dl>
 </dl>
 
 <dl>
@@ -30677,20 +29532,16 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  The values of the <b>w</b> and <b>h</b> options are expressions containing the following constants:
 <dl>
 <dt><i>in_w</i>
-</dt><dd>
-</dd><dt><i>in_h</i>
+</dt><dt><i>in_h</i>
 </dt><dd> The input width and height
 </dd><dt><i>iw</i>
-</dt><dd>
-</dd><dt><i>ih</i>
+</dt><dt><i>ih</i>
 </dt><dd> These are the same as <i>in_w</i> and <i>in_h</i>.
 </dd><dt><i>out_w</i>
-</dt><dd>
-</dd><dt><i>out_h</i>
+</dt><dt><i>out_h</i>
 </dt><dd> The output (scaled) width and height
 </dd><dt><i>ow</i>
-</dt><dd>
-</dd><dt><i>oh</i>
+</dt><dt><i>oh</i>
 </dt><dd> These are the same as <i>out_w</i> and <i>out_h</i>
 </dd><dt><i>a</i>
 </dt><dd> The same as <i>iw</i> / <i>ih</i>
@@ -30699,12 +29550,10 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dt><i>dar</i>
 </dt><dd> The input display aspect ratio. Calculated from <tt>&quot;(iw / ih) * sar&quot;</tt>.
 </dd><dt><i>hsub</i>
-</dt><dd>
-</dd><dt><i>vsub</i>
+</dt><dt><i>vsub</i>
 </dt><dd> horizontal and vertical input chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.
 </dd><dt><i>ohsub</i>
-</dt><dd>
-</dd><dt><i>ovsub</i>
+</dt><dt><i>ovsub</i>
 </dt><dd> horizontal and vertical output chroma subsample values. For example for the pixel format ``yuv422p'' <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd></dl>
  
 
@@ -30713,8 +29562,7 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  This filter supports the following commands:
 <dl>
 <dt><b>width, w</b>
-</dt><dd>
-</dd><dt><b>height, h</b>
+</dt><dt><b>height, h</b>
 </dt><dd> Set the output video dimension expression. The command accepts the same syntax of the corresponding option. 
  If the specified expression is not valid, it is kept at its current value.</dd></dl>
 
@@ -30772,26 +29620,19 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  It accepts the following parameters:
 <dl>
 <dt><b>luma_radius, lr</b>
-</dt><dd>
-</dd><dt><b>luma_power, lp</b>
-</dt><dd>
-</dd><dt><b>chroma_radius, cr</b>
-</dt><dd>
-</dd><dt><b>chroma_power, cp</b>
-</dt><dd>
-</dd><dt><b>alpha_radius, ar</b>
-</dt><dd>
-</dd><dt><b>alpha_power, ap</b>
-</dt><dd></dd></dl>
+</dt><dt><b>luma_power, lp</b>
+</dt><dt><b>chroma_radius, cr</b>
+</dt><dt><b>chroma_power, cp</b>
+</dt><dt><b>alpha_radius, ar</b>
+</dt><dt><b>alpha_power, ap</b>
+</dt></dl>
  
 
  A description of the accepted options follows.
 <dl>
 <dt><b>luma_radius, lr</b>
-</dt><dd>
-</dd><dt><b>chroma_radius, cr</b>
-</dt><dd>
-</dd><dt><b>alpha_radius, ar</b>
+</dt><dt><b>chroma_radius, cr</b>
+</dt><dt><b>alpha_radius, ar</b>
 </dt><dd> Set an expression for the box radius in pixels used for blurring the corresponding input plane. 
  The radius value must be a non-negative number, and must not be greater than the value of the expression <tt>&quot;min(w,h)/2&quot;</tt> for the luma and alpha planes, and of <tt>&quot;min(cw,ch)/2&quot;</tt> for the chroma planes. 
  Default value for <b>luma_radius</b> is ``2''. If not specified, <b>chroma_radius</b> and <b>alpha_radius</b> default to the corresponding value set for <b>luma_radius</b>. 
@@ -30799,16 +29640,13 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dd><dl>
 <dl>
 <dt><b>w</b>
-</dt><dd>
-</dd><dt><b>h</b>
+</dt><dt><b>h</b>
 </dt><dd> The input width and height in pixels.
 </dd><dt><b>cw</b>
-</dt><dd>
-</dd><dt><b>ch</b>
+</dt><dt><b>ch</b>
 </dt><dd> The input chroma image width and height in pixels.
 </dd><dt><b>hsub</b>
-</dt><dd>
-</dd><dt><b>vsub</b>
+</dt><dt><b>vsub</b>
 </dt><dd> The horizontal and vertical chroma subsample values. For example, for the pixel format ``yuv422p'', <i>hsub</i> is 2 and <i>vsub</i> is 1.</dd></dl>
 </dl>
 
@@ -30816,10 +29654,8 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
 </dl>
 
 <dt><b>luma_power, lp</b>
-</dt><dd>
-</dd><dt><b>chroma_power, cp</b>
-</dt><dd>
-</dd><dt><b>alpha_power, ap</b>
+</dt><dt><b>chroma_power, cp</b>
+</dt><dt><b>alpha_power, ap</b>
 </dt><dd> Specify how many times the boxblur filter is applied to the corresponding plane. 
 
  Default value for <b>luma_power</b> is 2. If not specified, <b>chroma_power</b> and <b>alpha_power</b> default to the corresponding value set for <b>luma_power</b>. 
@@ -30878,28 +29714,19 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  The filter accepts the following options:
 <dl>
 <dt><b>0m</b>
-</dt><dd>
-</dd><dt><b>1m</b>
-</dt><dd>
-</dd><dt><b>2m</b>
-</dt><dd>
-</dd><dt><b>3m</b>
+</dt><dt><b>1m</b>
+</dt><dt><b>2m</b>
+</dt><dt><b>3m</b>
 </dt><dd> Set matrix for each plane. Matrix is sequence of 9, 25 or 49 signed numbers. Default value for each plane is <tt>&quot;0 0 0 0 1 0 0 0 0&quot;</tt>.
 </dd><dt><b>0rdiv</b>
-</dt><dd>
-</dd><dt><b>1rdiv</b>
-</dt><dd>
-</dd><dt><b>2rdiv</b>
-</dt><dd>
-</dd><dt><b>3rdiv</b>
+</dt><dt><b>1rdiv</b>
+</dt><dt><b>2rdiv</b>
+</dt><dt><b>3rdiv</b>
 </dt><dd> Set multiplier for calculated value for each plane. If unset or 0, it will be sum of all matrix elements. The option value must be a float number greater or equal to <tt>0.0</tt>. Default value is <tt>1.0</tt>.
 </dd><dt><b>0bias</b>
-</dt><dd>
-</dd><dt><b>1bias</b>
-</dt><dd>
-</dd><dt><b>2bias</b>
-</dt><dd>
-</dd><dt><b>3bias</b>
+</dt><dt><b>1bias</b>
+</dt><dt><b>2bias</b>
+</dt><dt><b>3bias</b>
 </dt><dd> Set bias for each plane. This value is added to the result of the multiplication. Useful for making the overall image brighter or darker. The option value must be a float number greater or equal to <tt>0.0</tt>. Default value is <tt>0.0</tt>.</dd></dl>
  
 
@@ -30945,12 +29772,9 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  It accepts the following options:
 <dl>
 <dt><b>threshold0</b>
-</dt><dd>
-</dd><dt><b>threshold1</b>
-</dt><dd>
-</dd><dt><b>threshold2</b>
-</dt><dd>
-</dd><dt><b>threshold3</b>
+</dt><dt><b>threshold1</b>
+</dt><dt><b>threshold2</b>
+</dt><dt><b>threshold3</b>
 </dt><dd> Limit the maximum change for each plane. Range is <tt>&quot;[0, 65535]&quot;</tt> and default value is <tt>65535</tt>. If <tt>0</tt>, plane will remain unchanged.
 </dd><dt><b>coordinates</b>
 </dt><dd> Flag which specifies the pixel to refer to. Range is <tt>&quot;[0, 255]&quot;</tt> and default value is <tt>255</tt>, i.e. all eight pixels are used. 
@@ -31025,12 +29849,9 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  It accepts the following options:
 <dl>
 <dt><b>threshold0</b>
-</dt><dd>
-</dd><dt><b>threshold1</b>
-</dt><dd>
-</dd><dt><b>threshold2</b>
-</dt><dd>
-</dd><dt><b>threshold3</b>
+</dt><dt><b>threshold1</b>
+</dt><dt><b>threshold2</b>
+</dt><dt><b>threshold3</b>
 </dt><dd> Limit the maximum change for each plane. Range is <tt>&quot;[0, 65535]&quot;</tt> and default value is <tt>65535</tt>. If <tt>0</tt>, plane will remain unchanged.
 </dd><dt><b>coordinates</b>
 </dt><dd> Flag which specifies the pixel to refer to. Range is <tt>&quot;[0, 255]&quot;</tt> and default value is <tt>255</tt>, i.e. all eight pixels are used. 
@@ -31085,14 +29906,12 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  It accepts the following options:
 <dl>
 <dt><b>width, w</b>
-</dt><dd>
-</dd><dt><b>height, h</b>
+</dt><dt><b>height, h</b>
 </dt><dd> Specify an expression for the size of the output image with the paddings added. If the value for <i>width</i> or <i>height</i> is 0, the corresponding input size is used for the output. 
  The <i>width</i> expression can reference the value set by the <i>height</i> expression, and vice versa. 
  The default value of <i>width</i> and <i>height</i> is 0.
 </dd><dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> Specify the offsets to place the input image at within the padded area, with respect to the top/left border of the output image. 
  The <i>x</i> expression can reference the value set by the <i>y</i> expression, and vice versa. 
  The default value of <i>x</i> and <i>y</i> is 0. 
@@ -31106,24 +29925,19 @@ ffmpeg - i main.mpg - i ref.mkv - lavfi "[0:v]settb=AVTB,setpts=PTS-STARTPTS[mai
  The value for the <i>width</i>, <i>height</i>, <i>x</i>, and <i>y</i> options are expressions containing the following constants:
 <dl>
 <dt><b>in_w</b>
-</dt><dd>
-</dd><dt><b>in_h</b>
+</dt><dt><b>in_h</b>
 </dt><dd> The input video width and height.
 </dd><dt><b>iw</b>
-</dt><dd>
-</dd><dt><b>ih</b>
+</dt><dt><b>ih</b>
 </dt><dd> These are the same as <i>in_w</i> and <i>in_h</i>.
 </dd><dt><b>out_w</b>
-</dt><dd>
-</dd><dt><b>out_h</b>
+</dt><dt><b>out_h</b>
 </dt><dd> The output width and height (the size of the padded area), as specified by the <i>width</i> and <i>height</i> expressions.
 </dd><dt><b>ow</b>
-</dt><dd>
-</dd><dt><b>oh</b>
+</dt><dt><b>oh</b>
 </dt><dd> These are the same as <i>out_w</i> and <i>out_h</i>.
 </dd><dt><b>x</b>
-</dt><dd>
-</dd><dt><b>y</b>
+</dt><dt><b>y</b>
 </dt><dd> The x and y offsets as specified by the <i>x</i> and <i>y</i> expressions, or NAN if not yet specified.
 </dd><dt><b>a</b>
 </dt><dd> same as <i>iw</i> / <i>ih</i>
@@ -31310,9 +30124,8 @@ __kernel void blend_images(__write_only image2d_t dst,
 </dd><dl>
 <dl>
 <dt><i>p010</i>
-</dt><dd>
-</dd><dt><i>nv12</i>
-</dt><dd></dd></dl>
+</dt><dt><i>nv12</i>
+</dt></dl>
 </dl>
 
 <dl>
@@ -31325,14 +30138,12 @@ __kernel void blend_images(__write_only image2d_t dst,
 </dd><dl>
 <dl>
 <dt><i>tv/mpeg</i>
-</dt><dd>
-</dd><dt><i>pc/jpeg</i>
-</dt><dd></dd></dl>
+</dt><dt><i>pc/jpeg</i>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is same as input.</dd></dl>
 
 <dt><b>primaries, p</b>
@@ -31342,14 +30153,12 @@ __kernel void blend_images(__write_only image2d_t dst,
 </dd><dl>
 <dl>
 <dt><i>bt709</i>
-</dt><dd>
-</dd><dt><i>bt2020</i>
-</dt><dd></dd></dl>
+</dt><dt><i>bt2020</i>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is same as input.</dd></dl>
 
 <dt><b>transfer, t</b>
@@ -31359,14 +30168,12 @@ __kernel void blend_images(__write_only image2d_t dst,
 </dd><dl>
 <dl>
 <dt><i>bt709</i>
-</dt><dd>
-</dd><dt><i>bt2020</i>
-</dt><dd></dd></dl>
+</dt><dt><i>bt2020</i>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is bt709.</dd></dl>
 
 <dt><b>matrix, m</b>
@@ -31376,14 +30183,12 @@ __kernel void blend_images(__write_only image2d_t dst,
 </dd><dl>
 <dl>
 <dt><i>bt709</i>
-</dt><dd>
-</dd><dt><i>bt2020</i>
-</dt><dd></dd></dl>
+</dt><dt><i>bt2020</i>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is same as input.</dd></dl>
 </dl>
  
@@ -31448,22 +30253,14 @@ __kernel void blend_images(__write_only image2d_t dst,
 <dt><b>custom</b>
 </dt><dd> Select custom transition effect, the actual transition description will be picked from source and kernel options.
 </dd><dt><b>fade</b>
-</dt><dd>
-</dd><dt><b>wipeleft</b>
-</dt><dd>
-</dd><dt><b>wiperight</b>
-</dt><dd>
-</dd><dt><b>wipeup</b>
-</dt><dd>
-</dd><dt><b>wipedown</b>
-</dt><dd>
-</dd><dt><b>slideleft</b>
-</dt><dd>
-</dd><dt><b>slideright</b>
-</dt><dd>
-</dd><dt><b>slideup</b>
-</dt><dd>
-</dd><dt><b>slidedown</b>
+</dt><dt><b>wipeleft</b>
+</dt><dt><b>wiperight</b>
+</dt><dt><b>wipeup</b>
+</dt><dt><b>wipedown</b>
+</dt><dt><b>slideleft</b>
+</dt><dt><b>slideright</b>
+</dt><dt><b>slideup</b>
+</dt><dt><b>slidedown</b>
 </dt><dd> Default transition is fade.</dd></dl>
 </dl>
 
@@ -31540,14 +30337,12 @@ __kernel void blend_images(__write_only image2d_t dst,
 </dd><dl>
 <dl>
 <dt><i>p010</i>
-</dt><dd>
-</dd><dt><i>nv12</i>
-</dt><dd></dd></dl>
+</dt><dt><i>nv12</i>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is nv12.</dd></dl>
 
 <dt><b>primaries, p</b>
@@ -31767,8 +30562,7 @@ __kernel void blend_images(__write_only image2d_t dst,
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <i>mincol</i>.</dd></dl>
 
 <dt><b>bailout</b>
@@ -31786,8 +30580,7 @@ __kernel void blend_images(__write_only image2d_t dst,
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <i>normalized_iteration_count</i>.</dd></dl>
 
 <dt><b>rate, r</b>
@@ -31820,34 +30613,22 @@ __kernel void blend_images(__write_only image2d_t dst,
 </dd><dl>
 <dl>
 <dt><b>dc_luma</b>
-</dt><dd>
-</dd><dt><b>dc_chroma</b>
-</dt><dd>
-</dd><dt><b>freq_luma</b>
-</dt><dd>
-</dd><dt><b>freq_chroma</b>
-</dt><dd>
-</dd><dt><b>amp_luma</b>
-</dt><dd>
-</dd><dt><b>amp_chroma</b>
-</dt><dd>
-</dd><dt><b>cbp</b>
-</dt><dd>
-</dd><dt><b>mv</b>
-</dt><dd>
-</dd><dt><b>ring1</b>
-</dt><dd>
-</dd><dt><b>ring2</b>
-</dt><dd>
-</dd><dt><b>all</b>
-</dt><dd>
-</dd><dt><b>max_frames, m</b>
+</dt><dt><b>dc_chroma</b>
+</dt><dt><b>freq_luma</b>
+</dt><dt><b>freq_chroma</b>
+</dt><dt><b>amp_luma</b>
+</dt><dt><b>amp_chroma</b>
+</dt><dt><b>cbp</b>
+</dt><dt><b>mv</b>
+</dt><dt><b>ring1</b>
+</dt><dt><b>ring2</b>
+</dt><dt><b>all</b>
+</dt><dt><b>max_frames, m</b>
 </dt><dd> Set the maximum number of frames generated for each test, default value is 30.</dd></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is ``all'', which will cycle through the list of all tests.</dd></dl>
 </dl>
  
@@ -32163,8 +30944,7 @@ __kernel void sierpinski_carpet(__write_only image2d_t dst,
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;single&quot;</tt>.</dd></dl>
 
 <dt><b>rate, r</b>
@@ -32190,8 +30970,7 @@ __kernel void sierpinski_carpet(__write_only image2d_t dst,
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;log&quot;</tt>.</dd></dl>
 
 <dt><b>ascale</b>
@@ -32207,8 +30986,7 @@ __kernel void sierpinski_carpet(__write_only image2d_t dst,
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;log&quot;</tt>.</dd></dl>
 
 <dt><b>acount</b>
@@ -32228,8 +31006,7 @@ __kernel void sierpinski_carpet(__write_only image2d_t dst,
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;replace&quot;</tt>.</dd></dl>
 </dl>
  <a NAME="lb\A">&nbsp;</a>
@@ -32247,10 +31024,8 @@ __kernel void sierpinski_carpet(__write_only image2d_t dst,
 </dd><dt><b>size, s</b>
 </dt><dd> Set the video size for the output. For the syntax of this option, check the <b>``Video size'' section in the ffmpeg-utils manual</b>. Default value is <tt>&quot;800x400&quot;</tt>.
 </dd><dt><b>rc</b>
-</dt><dd>
-</dd><dt><b>gc</b>
-</dt><dd>
-</dd><dt><b>bc</b>
+</dt><dt><b>gc</b>
+</dt><dt><b>bc</b>
 </dt><dd> Specify the red, green, blue contrast. Default values are <tt>2</tt>, <tt>7</tt> and <tt>1</tt>. Allowed range is <tt>&quot;[0, 255]&quot;</tt>.
 </dd><dt><b>mpc</b>
 </dt><dd> Set color which will be used for drawing median phase. If color is <tt>&quot;none&quot;</tt> which is default, no median phase value will be drawn.
@@ -32305,8 +31080,7 @@ __kernel void sierpinski_carpet(__write_only image2d_t dst,
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>lissajous</b>.</dd></dl>
 
 <dt><b>size, s</b>
@@ -32314,20 +31088,14 @@ __kernel void sierpinski_carpet(__write_only image2d_t dst,
 </dd><dt><b>rate, r</b>
 </dt><dd> Set the output frame rate. Default value is <tt>25</tt>.
 </dd><dt><b>rc</b>
-</dt><dd>
-</dd><dt><b>gc</b>
-</dt><dd>
-</dd><dt><b>bc</b>
-</dt><dd>
-</dd><dt><b>ac</b>
+</dt><dt><b>gc</b>
+</dt><dt><b>bc</b>
+</dt><dt><b>ac</b>
 </dt><dd> Specify the red, green, blue and alpha contrast. Default values are <tt>40</tt>, <tt>160</tt>, <tt>80</tt> and <tt>255</tt>. Allowed range is <tt>&quot;[0, 255]&quot;</tt>.
 </dd><dt><b>rf</b>
-</dt><dd>
-</dd><dt><b>gf</b>
-</dt><dd>
-</dd><dt><b>bf</b>
-</dt><dd>
-</dd><dt><b>af</b>
+</dt><dt><b>gf</b>
+</dt><dt><b>bf</b>
+</dt><dt><b>af</b>
 </dt><dd> Specify the red, green, blue and alpha fade. Default values are <tt>15</tt>, <tt>10</tt>, <tt>5</tt> and <tt>5</tt>. Allowed range is <tt>&quot;[0, 255]&quot;</tt>.
 </dd><dt><b>zoom</b>
 </dt><dd> Set the zoom factor. Default value is <tt>1</tt>. Allowed range is <tt>&quot;[0, 10]&quot;</tt>. Values lower than <i>1</i> will auto adjust zoom factor to maximal possible value.
@@ -32344,8 +31112,7 @@ __kernel void sierpinski_carpet(__write_only image2d_t dst,
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>dot</b>.</dd></dl>
 
 <dt><b>scale</b>
@@ -32519,8 +31286,7 @@ amovie = part2.mp4[a2];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  By default, the logging level is set to <i>info</i>. If the <b>video</b> or the <b>metadata</b> options are set, it switches to <i>verbose</i>.</dd></dl>
 
 <dt><b>peak</b>
@@ -32800,19 +31566,13 @@ select = 'if(gt(random(0), 0.2), 1, 2)' : n = 2 [tmp], boxblur = 2 : 2, [tmp] in
 </dd><dl>
 <dl>
 <dt><b>I</b>
-</dt><dd>
-</dd><dt><b>P</b>
-</dt><dd>
-</dd><dt><b>B</b>
-</dt><dd>
-</dd><dt><b>S</b>
-</dt><dd>
-</dd><dt><b>SI</b>
-</dt><dd>
-</dd><dt><b>SP</b>
-</dt><dd>
-</dd><dt><b>BI</b>
-</dt><dd></dd></dl>
+</dt><dt><b>P</b>
+</dt><dt><b>B</b>
+</dt><dt><b>S</b>
+</dt><dt><b>SI</b>
+</dt><dt><b>SP</b>
+</dt><dt><b>BI</b>
+</dt></dl>
 </dl>
 
 <dl>
@@ -33239,8 +31999,7 @@ select = n = 2 : e = 'mod(n, 2)+1'[odd][even];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  and functions:
 </dd><dl>
 <dt><b>a_weighting(f)</b>
@@ -33252,8 +32011,7 @@ select = n = 2 : e = 'mod(n, 2)+1'[odd][even];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>16</tt>.</dd></dl>
 
 <dt><b>bar_v, volume2</b>
@@ -33269,8 +32027,7 @@ select = n = 2 : e = 'mod(n, 2)+1'[odd][even];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  and functions:
 </dd><dl>
 <dt><b>a_weighting(f)</b>
@@ -33282,8 +32039,7 @@ select = n = 2 : e = 'mod(n, 2)+1'[odd][even];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>&quot;sono_v&quot;</tt>.</dd></dl>
 
 <dt><b>sono_g, gamma</b>
@@ -33313,8 +32069,7 @@ select = n = 2 : e = 'mod(n, 2)+1'[odd][even];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>&quot;384*tc/(384+tc*f)&quot;</tt>.</dd></dl>
 
 <dt><b>count</b>
@@ -33336,8 +32091,7 @@ select = n = 2 : e = 'mod(n, 2)+1'[odd][even];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  and functions:
 </dd><dl>
 <dt><b>midi(f)</b>
@@ -33347,8 +32101,7 @@ select = n = 2 : e = 'mod(n, 2)+1'[odd][even];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>&quot;st(0, (midi(f)-59.5)/12); st(1, if(between(ld(0),0,1), 0.5-0.5*cos(2*PI*ld(0)), 0)); r(1-ld(1)) + b(<a HREF="/docs/linux/man/1-ld/">ld</a>(1))&quot;</tt>.</dd></dl>
 
 <dt><b>axisfile</b>
@@ -33452,16 +32205,13 @@ ffplay - f lavfi 'aevalsrc=0.1*sin(2*PI*55*t)+0.1*sin(4*PI*55*t)+0.1*sin(6*PI*55
 </dd><dl>
 <dl>
 <dt><b>line</b>
-</dt><dd>
-</dd><dt><b>bar</b>
-</dt><dd>
-</dd><dt><b>dot</b>
-</dt><dd></dd></dl>
+</dt><dt><b>bar</b>
+</dt><dt><b>dot</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;bar&quot;</tt>.</dd></dl>
 
 <dt><b>ascale</b>
@@ -33481,8 +32231,7 @@ ffplay - f lavfi 'aevalsrc=0.1*sin(2*PI*55*t)+0.1*sin(4*PI*55*t)+0.1*sin(6*PI*55
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;log&quot;</tt>.</dd></dl>
 
 <dt><b>fscale</b>
@@ -33500,8 +32249,7 @@ ffplay - f lavfi 'aevalsrc=0.1*sin(2*PI*55*t)+0.1*sin(4*PI*55*t)+0.1*sin(6*PI*55
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;lin&quot;</tt>.</dd></dl>
 
 <dt><b>win_size</b>
@@ -33515,50 +32263,30 @@ ffplay - f lavfi 'aevalsrc=0.1*sin(2*PI*55*t)+0.1*sin(4*PI*55*t)+0.1*sin(6*PI*55
 </dd><dl>
 <dl>
 <dt><b>rect</b>
-</dt><dd>
-</dd><dt><b>bartlett</b>
-</dt><dd>
-</dd><dt><b>hanning</b>
-</dt><dd>
-</dd><dt><b>hamming</b>
-</dt><dd>
-</dd><dt><b>blackman</b>
-</dt><dd>
-</dd><dt><b>welch</b>
-</dt><dd>
-</dd><dt><b>flattop</b>
-</dt><dd>
-</dd><dt><b>bharris</b>
-</dt><dd>
-</dd><dt><b>bnuttall</b>
-</dt><dd>
-</dd><dt><b>bhann</b>
-</dt><dd>
-</dd><dt><b>sine</b>
-</dt><dd>
-</dd><dt><b>nuttall</b>
-</dt><dd>
-</dd><dt><b>lanczos</b>
-</dt><dd>
-</dd><dt><b>gauss</b>
-</dt><dd>
-</dd><dt><b>tukey</b>
-</dt><dd>
-</dd><dt><b>dolph</b>
-</dt><dd>
-</dd><dt><b>cauchy</b>
-</dt><dd>
-</dd><dt><b>parzen</b>
-</dt><dd>
-</dd><dt><b>poisson</b>
-</dt><dd>
-</dd><dt><b>bohman</b>
-</dt><dd></dd></dl>
+</dt><dt><b>bartlett</b>
+</dt><dt><b>hanning</b>
+</dt><dt><b>hamming</b>
+</dt><dt><b>blackman</b>
+</dt><dt><b>welch</b>
+</dt><dt><b>flattop</b>
+</dt><dt><b>bharris</b>
+</dt><dt><b>bnuttall</b>
+</dt><dt><b>bhann</b>
+</dt><dt><b>sine</b>
+</dt><dt><b>nuttall</b>
+</dt><dt><b>lanczos</b>
+</dt><dt><b>gauss</b>
+</dt><dt><b>tukey</b>
+</dt><dt><b>dolph</b>
+</dt><dt><b>cauchy</b>
+</dt><dt><b>parzen</b>
+</dt><dt><b>poisson</b>
+</dt><dt><b>bohman</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;hanning&quot;</tt>.</dd></dl>
 
 <dt><b>overlap</b>
@@ -33574,14 +32302,12 @@ ffplay - f lavfi 'aevalsrc=0.1*sin(2*PI*55*t)+0.1*sin(4*PI*55*t)+0.1*sin(6*PI*55
 </dd><dl>
 <dl>
 <dt><b>combined</b>
-</dt><dd>
-</dd><dt><b>separate</b>
-</dt><dd></dd></dl>
+</dt><dt><b>separate</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;combined&quot;</tt>.</dd></dl>
 
 <dt><b>minamp</b>
@@ -33593,16 +32319,13 @@ ffplay - f lavfi 'aevalsrc=0.1*sin(2*PI*55*t)+0.1*sin(4*PI*55*t)+0.1*sin(6*PI*55
 </dd><dl>
 <dl>
 <dt><b>magnitude</b>
-</dt><dd>
-</dd><dt><b>phase</b>
-</dt><dd>
-</dd><dt><b>delay</b>
-</dt><dd></dd></dl>
+</dt><dt><b>phase</b>
+</dt><dt><b>delay</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is <tt>&quot;magnitude&quot;</tt>.</dd></dl>
 </dl>
  <a NAME="lb\Q">&nbsp;</a>
@@ -33623,52 +32346,31 @@ ffplay - f lavfi 'aevalsrc=0.1*sin(2*PI*55*t)+0.1*sin(4*PI*55*t)+0.1*sin(6*PI*55
 </dd><dl>
 <dl>
 <dt><b>rect</b>
-</dt><dd>
-</dd><dt><b>bartlett</b>
-</dt><dd>
-</dd><dt><b>hann</b>
-</dt><dd>
-</dd><dt><b>hanning</b>
-</dt><dd>
-</dd><dt><b>hamming</b>
-</dt><dd>
-</dd><dt><b>blackman</b>
-</dt><dd>
-</dd><dt><b>welch</b>
-</dt><dd>
-</dd><dt><b>flattop</b>
-</dt><dd>
-</dd><dt><b>bharris</b>
-</dt><dd>
-</dd><dt><b>bnuttall</b>
-</dt><dd>
-</dd><dt><b>bhann</b>
-</dt><dd>
-</dd><dt><b>sine</b>
-</dt><dd>
-</dd><dt><b>nuttall</b>
-</dt><dd>
-</dd><dt><b>lanczos</b>
-</dt><dd>
-</dd><dt><b>gauss</b>
-</dt><dd>
-</dd><dt><b>tukey</b>
-</dt><dd>
-</dd><dt><b>dolph</b>
-</dt><dd>
-</dd><dt><b>cauchy</b>
-</dt><dd>
-</dd><dt><b>parzen</b>
-</dt><dd>
-</dd><dt><b>poisson</b>
-</dt><dd>
-</dd><dt><b>bohman</b>
-</dt><dd></dd></dl>
+</dt><dt><b>bartlett</b>
+</dt><dt><b>hann</b>
+</dt><dt><b>hanning</b>
+</dt><dt><b>hamming</b>
+</dt><dt><b>blackman</b>
+</dt><dt><b>welch</b>
+</dt><dt><b>flattop</b>
+</dt><dt><b>bharris</b>
+</dt><dt><b>bnuttall</b>
+</dt><dt><b>bhann</b>
+</dt><dt><b>sine</b>
+</dt><dt><b>nuttall</b>
+</dt><dt><b>lanczos</b>
+</dt><dt><b>gauss</b>
+</dt><dt><b>tukey</b>
+</dt><dt><b>dolph</b>
+</dt><dt><b>cauchy</b>
+</dt><dt><b>parzen</b>
+</dt><dt><b>poisson</b>
+</dt><dt><b>bohman</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>&quot;hann&quot;</tt>.</dd></dl>
 
 <dt><b>overlap</b>
@@ -33699,8 +32401,7 @@ ffplay - f lavfi 'aevalsrc=0.1*sin(2*PI*55*t)+0.1*sin(4*PI*55*t)+0.1*sin(6*PI*55
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>&quot;replace&quot;</tt>.</dd></dl>
 
 <dt><b>mode</b>
@@ -33716,8 +32417,7 @@ ffplay - f lavfi 'aevalsrc=0.1*sin(2*PI*55*t)+0.1*sin(4*PI*55*t)+0.1*sin(6*PI*55
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>combined</b>.</dd></dl>
 
 <dt><b>color</b>
@@ -33759,8 +32459,7 @@ ffplay - f lavfi 'aevalsrc=0.1*sin(2*PI*55*t)+0.1*sin(4*PI*55*t)+0.1*sin(6*PI*55
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>channel</b>.</dd></dl>
 
 <dt><b>scale</b>
@@ -33784,8 +32483,7 @@ ffplay - f lavfi 'aevalsrc=0.1*sin(2*PI*55*t)+0.1*sin(4*PI*55*t)+0.1*sin(6*PI*55
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>sqrt</b>.</dd></dl>
 
 <dt><b>fscale</b>
@@ -33801,8 +32499,7 @@ ffplay - f lavfi 'aevalsrc=0.1*sin(2*PI*55*t)+0.1*sin(4*PI*55*t)+0.1*sin(6*PI*55
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>lin</b>.</dd></dl>
 
 <dt><b>saturation</b>
@@ -33814,52 +32511,31 @@ ffplay - f lavfi 'aevalsrc=0.1*sin(2*PI*55*t)+0.1*sin(4*PI*55*t)+0.1*sin(6*PI*55
 </dd><dl>
 <dl>
 <dt><b>rect</b>
-</dt><dd>
-</dd><dt><b>bartlett</b>
-</dt><dd>
-</dd><dt><b>hann</b>
-</dt><dd>
-</dd><dt><b>hanning</b>
-</dt><dd>
-</dd><dt><b>hamming</b>
-</dt><dd>
-</dd><dt><b>blackman</b>
-</dt><dd>
-</dd><dt><b>welch</b>
-</dt><dd>
-</dd><dt><b>flattop</b>
-</dt><dd>
-</dd><dt><b>bharris</b>
-</dt><dd>
-</dd><dt><b>bnuttall</b>
-</dt><dd>
-</dd><dt><b>bhann</b>
-</dt><dd>
-</dd><dt><b>sine</b>
-</dt><dd>
-</dd><dt><b>nuttall</b>
-</dt><dd>
-</dd><dt><b>lanczos</b>
-</dt><dd>
-</dd><dt><b>gauss</b>
-</dt><dd>
-</dd><dt><b>tukey</b>
-</dt><dd>
-</dd><dt><b>dolph</b>
-</dt><dd>
-</dd><dt><b>cauchy</b>
-</dt><dd>
-</dd><dt><b>parzen</b>
-</dt><dd>
-</dd><dt><b>poisson</b>
-</dt><dd>
-</dd><dt><b>bohman</b>
-</dt><dd></dd></dl>
+</dt><dt><b>bartlett</b>
+</dt><dt><b>hann</b>
+</dt><dt><b>hanning</b>
+</dt><dt><b>hamming</b>
+</dt><dt><b>blackman</b>
+</dt><dt><b>welch</b>
+</dt><dt><b>flattop</b>
+</dt><dt><b>bharris</b>
+</dt><dt><b>bnuttall</b>
+</dt><dt><b>bhann</b>
+</dt><dt><b>sine</b>
+</dt><dt><b>nuttall</b>
+</dt><dt><b>lanczos</b>
+</dt><dt><b>gauss</b>
+</dt><dt><b>tukey</b>
+</dt><dt><b>dolph</b>
+</dt><dt><b>cauchy</b>
+</dt><dt><b>parzen</b>
+</dt><dt><b>poisson</b>
+</dt><dt><b>bohman</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>&quot;hann&quot;</tt>.</dd></dl>
 
 <dt><b>orientation</b>
@@ -33918,8 +32594,7 @@ ffplay - f lavfi 'amovie=input.mp3, asplit [a][out1];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>combined</b>.</dd></dl>
 
 <dt><b>color</b>
@@ -33961,8 +32636,7 @@ ffplay - f lavfi 'amovie=input.mp3, asplit [a][out1];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>intensity</b>.</dd></dl>
 
 <dt><b>scale</b>
@@ -33986,8 +32660,7 @@ ffplay - f lavfi 'amovie=input.mp3, asplit [a][out1];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>log</b>.</dd></dl>
 
 <dt><b>fscale</b>
@@ -34003,8 +32676,7 @@ ffplay - f lavfi 'amovie=input.mp3, asplit [a][out1];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <b>lin</b>.</dd></dl>
 
 <dt><b>saturation</b>
@@ -34016,52 +32688,31 @@ ffplay - f lavfi 'amovie=input.mp3, asplit [a][out1];
 </dd><dl>
 <dl>
 <dt><b>rect</b>
-</dt><dd>
-</dd><dt><b>bartlett</b>
-</dt><dd>
-</dd><dt><b>hann</b>
-</dt><dd>
-</dd><dt><b>hanning</b>
-</dt><dd>
-</dd><dt><b>hamming</b>
-</dt><dd>
-</dd><dt><b>blackman</b>
-</dt><dd>
-</dd><dt><b>welch</b>
-</dt><dd>
-</dd><dt><b>flattop</b>
-</dt><dd>
-</dd><dt><b>bharris</b>
-</dt><dd>
-</dd><dt><b>bnuttall</b>
-</dt><dd>
-</dd><dt><b>bhann</b>
-</dt><dd>
-</dd><dt><b>sine</b>
-</dt><dd>
-</dd><dt><b>nuttall</b>
-</dt><dd>
-</dd><dt><b>lanczos</b>
-</dt><dd>
-</dd><dt><b>gauss</b>
-</dt><dd>
-</dd><dt><b>tukey</b>
-</dt><dd>
-</dd><dt><b>dolph</b>
-</dt><dd>
-</dd><dt><b>cauchy</b>
-</dt><dd>
-</dd><dt><b>parzen</b>
-</dt><dd>
-</dd><dt><b>poisson</b>
-</dt><dd>
-</dd><dt><b>bohman</b>
-</dt><dd></dd></dl>
+</dt><dt><b>bartlett</b>
+</dt><dt><b>hann</b>
+</dt><dt><b>hanning</b>
+</dt><dt><b>hamming</b>
+</dt><dt><b>blackman</b>
+</dt><dt><b>welch</b>
+</dt><dt><b>flattop</b>
+</dt><dt><b>bharris</b>
+</dt><dt><b>bnuttall</b>
+</dt><dt><b>bhann</b>
+</dt><dt><b>sine</b>
+</dt><dt><b>nuttall</b>
+</dt><dt><b>lanczos</b>
+</dt><dt><b>gauss</b>
+</dt><dt><b>tukey</b>
+</dt><dt><b>dolph</b>
+</dt><dt><b>cauchy</b>
+</dt><dt><b>parzen</b>
+</dt><dt><b>poisson</b>
+</dt><dt><b>bohman</b>
+</dt></dl>
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>&quot;hann&quot;</tt>.</dd></dl>
 
 <dt><b>orientation</b>
@@ -34163,8 +32814,7 @@ ffplay - f lavfi 'amovie=input.mp3, asplit [a][out1];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>&quot;point&quot;</tt>.</dd></dl>
 
 <dt><b>n</b>
@@ -34192,8 +32842,7 @@ ffplay - f lavfi 'amovie=input.mp3, asplit [a][out1];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is linear.</dd></dl>
 
 <dt><b>draw</b>
@@ -34209,8 +32858,7 @@ ffplay - f lavfi 'amovie=input.mp3, asplit [a][out1];
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>&quot;scale&quot;</tt>.</dd></dl>
 </dl>
  
@@ -34256,8 +32904,7 @@ asplit[out0], showwaves = r = 30 [out1]
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default is linear.</dd></dl>
 
 <dt><b>draw</b>
@@ -34273,8 +32920,7 @@ asplit[out0], showwaves = r = 30 [out1]
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>&quot;scale&quot;</tt>.</dd></dl>
 
 <dt><b>filter</b>
@@ -34290,8 +32936,7 @@ asplit[out0], showwaves = r = 30 [out1]
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Default value is <tt>&quot;average&quot;</tt>.</dd></dl>
 </dl>
  
@@ -34572,15 +33217,13 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
  For Linux, macOS, and BSD, the only supported AviSynth variant is &lt;<b><a rel="nofollow" HREF="https://github.com/AviSynth/AviSynthPlus">https://github.com/AviSynth/AviSynthPlus</a></b>&gt;, starting with version 3.5. 
 
 <dl>
-<dt>
-</dt><dd> In 2016, AviSynth+ added support for building with GCC. However, due to the eccentricities of Windows' calling conventions, 32-bit GCC builds of AviSynth+ are not compatible with typical 32-bit builds of FFmpeg. 
+<dd> In 2016, AviSynth+ added support for building with GCC. However, due to the eccentricities of Windows' calling conventions, 32-bit GCC builds of AviSynth+ are not compatible with typical 32-bit builds of FFmpeg. 
  By default, FFmpeg assumes compatibility with 32-bit MSVC builds of AviSynth+ since that is the most widely-used and entrenched build configuration. Users can override this and enable support for 32-bit GCC builds of AviSynth+ by passing <tt>&quot;-DAVSC_WIN32_GCC32&quot;</tt> to <tt>&quot;--extra-cflags&quot;</tt> when configuring FFmpeg. 
  64-bit builds of FFmpeg are not affected, and can use either MSVC or GCC builds of AviSynth+ without any special flags.</dd></dl>
  
 
 <dl>
-<dt>
-</dt><dd> AviSynth(+) is loaded dynamically. Distributors can build FFmpeg with <tt>&quot;--enable-avisynth&quot;</tt>, and the binaries will work regardless of the end user having AviSynth installed. If/when an end user would like to use AviSynth scripts, then they can install AviSynth(+) and FFmpeg will be able to find and use it to open scripts.</dd></dl>
+<dd> AviSynth(+) is loaded dynamically. Distributors can build FFmpeg with <tt>&quot;--enable-avisynth&quot;</tt>, and the binaries will work regardless of the end user having AviSynth installed. If/when an end user would like to use AviSynth scripts, then they can install AviSynth(+) and FFmpeg will be able to find and use it to open scripts.</dd></dl>
  <a NAME="lb]H">&nbsp;</a>
 
 <h3>Chromaprint</h3>
@@ -34608,8 +33251,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
  Go to &lt;<b><a rel="nofollow" HREF="https://github.com/pkuvcl/davs2">https://github.com/pkuvcl/davs2</a></b>&gt; and follow the instructions for installing the library. Then pass <tt>&quot;--enable-libdavs2&quot;</tt> to configure to enable it. 
 
 <dl>
-<dt>
-</dt><dd> libdavs2 is under the GNU Public License Version 2 or later (see &lt;<b><a rel="nofollow" HREF="http://www.gnu.org/licenses/old-licenses/gpl-2.0.html">http://www.gnu.org/licenses/old-licenses/gpl-2.0.html</a></b>&gt; for details), you must upgrade FFmpeg's license to GPL in order to use it.</dd></dl>
+<dd> libdavs2 is under the GNU Public License Version 2 or later (see &lt;<b><a rel="nofollow" HREF="http://www.gnu.org/licenses/old-licenses/gpl-2.0.html">http://www.gnu.org/licenses/old-licenses/gpl-2.0.html</a></b>&gt; for details), you must upgrade FFmpeg's license to GPL in order to use it.</dd></dl>
  <a NAME="lb]L">&nbsp;</a>
 
 <h3>uavs3d</h3>
@@ -34661,8 +33303,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
  Spun off Google Android sources, OpenCore, VisualOn and Fraunhofer libraries provide encoders for a number of audio codecs. 
 
 <dl>
-<dt>
-</dt><dd> OpenCORE and VisualOn libraries are under the Apache License 2.0 (see &lt;<b><a rel="nofollow" HREF="http://www.apache.org/licenses/LICENSE-2.0">http://www.apache.org/licenses/LICENSE-2.0</a></b>&gt; for details), which is incompatible to the LGPL version 2.1 and GPL version 2. You have to upgrade FFmpeg's license to LGPL version 3 (or if you have enabled GPL components, GPL version 3) by passing <tt>&quot;--enable-version3&quot;</tt> to configure in order to use it. 
+<dd> OpenCORE and VisualOn libraries are under the Apache License 2.0 (see &lt;<b><a rel="nofollow" HREF="http://www.apache.org/licenses/LICENSE-2.0">http://www.apache.org/licenses/LICENSE-2.0</a></b>&gt; for details), which is incompatible to the LGPL version 2.1 and GPL version 2. You have to upgrade FFmpeg's license to LGPL version 3 (or if you have enabled GPL components, GPL version 3) by passing <tt>&quot;--enable-version3&quot;</tt> to configure in order to use it. 
  The license of the Fraunhofer AAC library is incompatible with the GPL. Therefore, for GPL builds, you have to pass <tt>&quot;--enable-nonfree&quot;</tt> to configure in order to use it. To the best of our knowledge, it is compatible with the LGPL.</dd></dl>
  
 
@@ -34725,8 +33366,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
  Go to &lt;<b><a rel="nofollow" HREF="http://www.videolan.org/developers/x264.html">http://www.videolan.org/developers/x264.html</a></b>&gt; and follow the instructions for installing the library. Then pass <tt>&quot;--enable-libx264&quot;</tt> to configure to enable it. 
 
 <dl>
-<dt>
-</dt><dd> x264 is under the GNU Public License Version 2 or later (see &lt;<b><a rel="nofollow" HREF="http://www.gnu.org/licenses/old-licenses/gpl-2.0.html">http://www.gnu.org/licenses/old-licenses/gpl-2.0.html</a></b>&gt; for details), you must upgrade FFmpeg's license to GPL in order to use it.</dd></dl>
+<dd> x264 is under the GNU Public License Version 2 or later (see &lt;<b><a rel="nofollow" HREF="http://www.gnu.org/licenses/old-licenses/gpl-2.0.html">http://www.gnu.org/licenses/old-licenses/gpl-2.0.html</a></b>&gt; for details), you must upgrade FFmpeg's license to GPL in order to use it.</dd></dl>
  <a NAME="lb^B">&nbsp;</a>
 
 <h3>x265</h3>
@@ -34736,8 +33376,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
  Go to &lt;<b><a rel="nofollow" HREF="http://x265.org/developers.html">http://x265.org/developers.html</a></b>&gt; and follow the instructions for installing the library. Then pass <tt>&quot;--enable-libx265&quot;</tt> to configure to enable it. 
 
 <dl>
-<dt>
-</dt><dd> x265 is under the GNU Public License Version 2 or later (see &lt;<b><a rel="nofollow" HREF="http://www.gnu.org/licenses/old-licenses/gpl-2.0.html">http://www.gnu.org/licenses/old-licenses/gpl-2.0.html</a></b>&gt; for details), you must upgrade FFmpeg's license to GPL in order to use it.</dd></dl>
+<dd> x265 is under the GNU Public License Version 2 or later (see &lt;<b><a rel="nofollow" HREF="http://www.gnu.org/licenses/old-licenses/gpl-2.0.html">http://www.gnu.org/licenses/old-licenses/gpl-2.0.html</a></b>&gt; for details), you must upgrade FFmpeg's license to GPL in order to use it.</dd></dl>
  <a NAME="lb^C">&nbsp;</a>
 
 <h3>xavs</h3>
@@ -34753,8 +33392,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
  Go to &lt;<b><a rel="nofollow" HREF="https://github.com/pkuvcl/xavs2">https://github.com/pkuvcl/xavs2</a></b>&gt; and follow the instructions for installing the library. Then pass <tt>&quot;--enable-libxavs2&quot;</tt> to configure to enable it. 
 
 <dl>
-<dt>
-</dt><dd> libxavs2 is under the GNU Public License Version 2 or later (see &lt;<b><a rel="nofollow" HREF="http://www.gnu.org/licenses/old-licenses/gpl-2.0.html">http://www.gnu.org/licenses/old-licenses/gpl-2.0.html</a></b>&gt; for details), you must upgrade FFmpeg's license to GPL in order to use it.</dd></dl>
+<dd> libxavs2 is under the GNU Public License Version 2 or later (see &lt;<b><a rel="nofollow" HREF="http://www.gnu.org/licenses/old-licenses/gpl-2.0.html">http://www.gnu.org/licenses/old-licenses/gpl-2.0.html</a></b>&gt; for details), you must upgrade FFmpeg's license to GPL in order to use it.</dd></dl>
  <a NAME="lb^E">&nbsp;</a>
 
 <h3>ZVBI</h3>
@@ -34772,16 +33410,13 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
  FFmpeg supports the following file formats through the <tt>&quot;libavformat&quot;</tt> library:
 <dl>
 <dt><b>Name : Encoding </b>@tab<b> Decoding </b>@tab<b> Comments</b>
-</dt><dd>
-</dd><dt><b>3dostr : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>4xm : </b>@tab<b> X</b>
+</dt><dt><b>3dostr : </b>@tab<b> X</b>
+</dt><dt><b>4xm : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab 4X Technologies format, used in some games.
 </pre>
 </dd><dt><b>8088flex </b><b>TMV</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>AAX</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>AAX</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Audible Enhanced Audio format, used in audiobooks.
 </pre>
@@ -34794,24 +33429,19 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab contains G.729 audio
 </pre>
 </dd><dt><b>Adobe Filmstrip : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Audio </b><b>IFF</b><b> (</b><b>AIFF</b><b>) : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>American Laser Games </b><b>MM</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Audio </b><b>IFF</b><b> (</b><b>AIFF</b><b>) : X </b>@tab<b> X</b>
+</dt><dt><b>American Laser Games </b><b>MM</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Multimedia format used in games like Mad Dog McCree.
 </pre>
 </dd><dt><b>3GPP </b><b>AMR</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Amazing Studio Packed Animation File : </b>@tab<b> X</b>
+</dt><dt><b>Amazing Studio Packed Animation File : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Multimedia format used in game Heart Of Darkness.
 </pre>
 </dd><dt><b>Apple </b><b>HTTP</b><b> Live Streaming : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Artworx Data Format : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Interplay </b><b>ACM</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Artworx Data Format : </b>@tab<b> X</b>
+</dt><dt><b>Interplay </b><b>ACM</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Audio only format used in some Interplay games.
 </pre>
@@ -34828,8 +33458,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Audio format used on the PS2.
 </pre>
 </dd><dt><b>APNG</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ASF</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>ASF</b><b> : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Advanced / Active Streaming Format.
 </pre>
@@ -34838,10 +33467,8 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Audio format used on the Nintendo Wii.
 </pre>
 </dd><dt><b>AVI</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>AviSynth : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>AVR</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>AviSynth : </b>@tab<b> X</b>
+</dt><dt><b>AVR</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Audio format used on Mac.
 </pre>
@@ -34858,8 +33485,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Used in some games from Bethesda Softworks.
 </pre>
 </dd><dt><b>Binary text : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Bink : </b>@tab<b> X</b>
+</dt><dt><b>Bink : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Multimedia format used by many games.
 </pre>
@@ -34892,8 +33518,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Broadcast Wave 64bit.
 </pre>
 </dd><dt><b>BWF</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>codec2 (raw) : X </b>@tab<b> X</b>
+</dt><dt><b>codec2 (raw) : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Must be given -mode format option to decode correctly.
 </pre>
@@ -34906,14 +33531,12 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Audio-only format used in console video games.
 </pre>
 </dd><dt><b>CRI AIX</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>CRI HCA</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>CRI HCA</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Audio-only format used in console video games.
 </pre>
 </dd><dt><b>Discworld </b><b>II BMV</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Interplay C93 : </b>@tab<b> X</b>
+</dt><dt><b>Interplay C93 : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in the game Cyberia from Interplay.
 </pre>
@@ -34922,14 +33545,12 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Multimedia format used by Delphine Software games.
 </pre>
 </dd><dt><b>Digital Speech Standard (</b><b>DSS</b><b>) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>CD+G</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>CD+G</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Video format used by CD+G karaoke disks
 </pre>
 </dd><dt><b>Phantom Cine : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Commodore </b><b>CDXL</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Commodore </b><b>CDXL</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Amiga CD video format
 </pre>
@@ -34938,8 +33559,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Apple Core Audio Format
 </pre>
 </dd><dt><b>CRC</b><b> testing format : X </b>@tab
-</dt><dd>
-</dd><dt><b>Creative Voice : X </b>@tab<b> X</b>
+</dt><dt><b>Creative Voice : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Created for the Sound Blaster Pro.
 </pre>
@@ -34948,39 +33568,29 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Audio format used in some games by CRYO Interactive Entertainment.
 </pre>
 </dd><dt><b>D-Cinema audio : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Deluxe Paint Animation : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DCSTR</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DFA</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Deluxe Paint Animation : </b>@tab<b> X</b>
+</dt><dt><b>DCSTR</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>DFA</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab This format is used in Chronomaster game
 </pre>
 </dd><dt><b>DirectDraw Surface : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DSD</b><b> Stream File (</b><b>DSF</b><b>) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DV</b><b> video : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DXA</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>DSD</b><b> Stream File (</b><b>DSF</b><b>) : </b>@tab<b> X</b>
+</dt><dt><b>DV</b><b> video : X </b>@tab<b> X</b>
+</dt><dt><b>DXA</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab This format is used in the non-Windows version of the Feeble Files
          game and different game cutscenes repacked for use with ScummVM.
 </pre>
 </dd><dt><b>Electronic Arts cdata : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Electronic Arts Multimedia : </b>@tab<b> X</b>
+</dt><dt><b>Electronic Arts Multimedia : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in various EA games; files have extensions like WVE and UV2.
 </pre>
 </dd><dt><b>Ensoniq Paris Audio File : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>FFM</b><b> (FFserver live feed) : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Flash (</b><b>SWF</b><b>) : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Flash 9 (</b><b>AVM2</b><b>) : X </b>@tab<b> X</b>
+</dt><dt><b>FFM</b><b> (FFserver live feed) : X </b>@tab<b> X</b>
+</dt><dt><b>Flash (</b><b>SWF</b><b>) : X </b>@tab<b> X</b>
+</dt><dt><b>Flash 9 (</b><b>AVM2</b><b>) : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Only embedded audio is decoded.
 </pre>
@@ -34993,26 +33603,20 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Macromedia Flash video files
 </pre>
 </dd><dt><b>framecrc testing format : X </b>@tab
-</dt><dd>
-</dd><dt><b>FunCom </b><b>ISS</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>FunCom </b><b>ISS</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Audio format used in various games from FunCom like The Longest Journey.
 </pre>
 </dd><dt><b>G.723.1 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>G.726 : </b>@tab<b> X </b>@tab<b> Both left- and right-justified.</b>
-</dt><dd>
-</dd><dt><b>G.729 </b><b>BIT</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>G.729 raw : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>GENH</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>G.726 : </b>@tab<b> X </b>@tab<b> Both left- and right-justified.</b>
+</dt><dt><b>G.729 </b><b>BIT</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>G.729 raw : </b>@tab<b> X</b>
+</dt><dt><b>GENH</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Audio format for various games.
 </pre>
 </dd><dt><b>GIF</b><b> Animation : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>GXF</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>GXF</b><b> : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab General eXchange Format SMPTE 360M, used by Thomson Grass Valley
          playout servers.
@@ -35022,20 +33626,17 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Only version 4 supported, used in some games from Cryo Interactive
 </pre>
 </dd><dt><b>iCEDraw File : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ICO</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>ICO</b><b> : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Microsoft Windows ICO
 </pre>
 </dd><dt><b>id Quake </b><b>II CIN</b><b> video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>id RoQ : X </b>@tab<b> X</b>
+</dt><dt><b>id RoQ : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in Quake III, Jedi Knight 2 and other computer games.
 </pre>
 </dd><dt><b>IEC61937</b><b> encapsulation : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>IFF</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>IFF</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Interchange File Format
 </pre>
@@ -35044,8 +33645,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab A format used by some old CCTV DVRs.
 </pre>
 </dd><dt><b>iLBC : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Interplay </b><b>MVE</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Interplay </b><b>MVE</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Format used in various Interplay computer games.
 </pre>
@@ -35062,12 +33662,9 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab A format used by libvpx
 </pre>
 </dd><dt><b>Internet Video Recording : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>IRCAM</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>LATM</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>LMLM4</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>IRCAM</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>LATM</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>LMLM4</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used by Linux Media Labs MPEG-4 PCI boards
 </pre>
@@ -35076,20 +33673,15 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab contains LATM multiplexed AAC audio
 </pre>
 </dd><dt><b>LRC</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>LVF</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>LXF</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>LVF</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>LXF</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab VR native stream format, used by Leitch/Harris' video servers.
 </pre>
 </dd><dt><b>Magic Lantern Video (</b><b>MLV</b><b>) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Matroska : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Matroska audio : X </b>@tab
-</dt><dd>
-</dd><dt><b>FFmpeg metadata : X </b>@tab<b> X</b>
+</dt><dt><b>Matroska : X </b>@tab<b> X</b>
+</dt><dt><b>Matroska audio : X </b>@tab
+</dt><dt><b>FFmpeg metadata : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Metadata in text format.
 </pre>
@@ -35102,28 +33694,21 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Used in some games from Capcom; file extension .mca.
 </pre>
 </dd><dt><b>MD</b><b> Studio : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Metal Gear Solid: The Twin Snakes : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Megalux Frame : </b>@tab<b> X</b>
+</dt><dt><b>Metal Gear Solid: The Twin Snakes : </b>@tab<b> X</b>
+</dt><dt><b>Megalux Frame : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used by Megalux Ultimate Paint
 </pre>
 </dd><dt><b>Mobotix .mxg : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Monkey's Audio : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Motion Pixels </b><b>MVI</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MOV/QuickTime/MP4 : X </b>@tab<b> X</b>
+</dt><dt><b>Monkey's Audio : </b>@tab<b> X</b>
+</dt><dt><b>Motion Pixels </b><b>MVI</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>MOV/QuickTime/MP4 : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab 3GP, 3GP2, PSP, iPod variants supported
 </pre>
 </dd><dt><b>MP2</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MP3</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MPEG-1</b><b> System : X </b>@tab<b> X</b>
+</dt><dt><b>MP3</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>MPEG-1</b><b> System : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab muxed audio and video, VCD format supported
 </pre>
@@ -35148,20 +33733,15 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab No cursor rendering.
 </pre>
 </dd><dt><b>MIDI</b><b> Sample Dump Standard : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MIME</b><b> multipart </b><b>JPEG</b><b> : X </b>@tab
-</dt><dd>
-</dd><dt><b>MSN TCP</b><b> webcam : </b>@tab<b> X</b>
+</dt><dt><b>MIME</b><b> multipart </b><b>JPEG</b><b> : X </b>@tab
+</dt><dt><b>MSN TCP</b><b> webcam : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used by MSN Messenger webcam streams.
 </pre>
 </dd><dt><b>MTV</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Musepack : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Musepack </b><b>SV8</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Material eXchange Format (</b><b>MXF</b><b>) : X </b>@tab<b> X</b>
+</dt><dt><b>Musepack : </b>@tab<b> X</b>
+</dt><dt><b>Musepack </b><b>SV8</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Material eXchange Format (</b><b>MXF</b><b>) : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab SMPTE 377M, used by D-Cinema, broadcast industry.
 </pre>
@@ -35174,202 +33754,118 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab NC (AVIP NC4600) camera streams
 </pre>
 </dd><dt><b>NIST</b><b> SPeech HEader REsources : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Computerized Speech Lab </b><b>NSP</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>NTT</b><b> TwinVQ (</b><b>VQF</b><b>) : </b>@tab<b> X</b>
+</dt><dt><b>Computerized Speech Lab </b><b>NSP</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>NTT</b><b> TwinVQ (</b><b>VQF</b><b>) : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Nippon Telegraph and Telephone Corporation TwinVQ.
 </pre>
 </dd><dt><b>Nullsoft Streaming Video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>NuppelVideo : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>NUT</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>NuppelVideo : </b>@tab<b> X</b>
+</dt><dt><b>NUT</b><b> : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab NUT Open Container Format
 </pre>
 </dd><dt><b>Ogg : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Playstation Portable </b><b>PMP</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Portable Voice Format : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>TechnoTrend </b><b>PVA</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Playstation Portable </b><b>PMP</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Portable Voice Format : </b>@tab<b> X</b>
+</dt><dt><b>TechnoTrend </b><b>PVA</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used by TechnoTrend DVB PCI boards.
 </pre>
 </dd><dt><b>QCP</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>ADTS</b><b> (</b><b>AAC</b><b>) : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>AC-3</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw AMR-NB : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw AMR-WB : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw aptX : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw aptX </b><b>HD</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw Chinese </b><b>AVS</b><b> video : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw Dirac : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw DNxHD : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>DTS</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw DTS-HD : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw E-AC-3 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>FLAC</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>GSM</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw H.261 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw H.263 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw H.264 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>HEVC</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw Ingenient </b><b>MJPEG</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>MJPEG</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>MLP</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>MPEG</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>MPEG-1</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>MPEG-2</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>MPEG-4</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>NULL</b><b> : X </b>@tab
-</dt><dd>
-</dd><dt><b>raw video : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw id RoQ : X </b>@tab
-</dt><dd>
-</dd><dt><b>raw </b><b>SBC</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw Shorten : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>TAK</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw TrueHD : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>VC-1</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> A-law : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> mu-law : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> Archimedes </b><b>VIDC</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> signed 8 bit : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> signed 16 bit big-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> signed 16 bit little-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> signed 24 bit big-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> signed 24 bit little-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> signed 32 bit big-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> signed 32 bit little-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> signed 64 bit big-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> signed 64 bit little-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> unsigned 8 bit : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> unsigned 16 bit big-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> unsigned 16 bit little-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> unsigned 24 bit big-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> unsigned 24 bit little-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> unsigned 32 bit big-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> unsigned 32 bit little-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM 16.8</b><b> floating point little-endian : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM 24.0</b><b> floating point little-endian : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> floating-point 32 bit big-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> floating-point 32 bit little-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> floating-point 64 bit big-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>raw </b><b>PCM</b><b> floating-point 64 bit little-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>RDT</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>REDCODE R3D</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>ADTS</b><b> (</b><b>AAC</b><b>) : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>AC-3</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>raw AMR-NB : </b>@tab<b> X</b>
+</dt><dt><b>raw AMR-WB : </b>@tab<b> X</b>
+</dt><dt><b>raw aptX : X </b>@tab<b> X</b>
+</dt><dt><b>raw aptX </b><b>HD</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>raw Chinese </b><b>AVS</b><b> video : X </b>@tab<b> X</b>
+</dt><dt><b>raw Dirac : X </b>@tab<b> X</b>
+</dt><dt><b>raw DNxHD : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>DTS</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>raw DTS-HD : </b>@tab<b> X</b>
+</dt><dt><b>raw E-AC-3 : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>FLAC</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>GSM</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>raw H.261 : X </b>@tab<b> X</b>
+</dt><dt><b>raw H.263 : X </b>@tab<b> X</b>
+</dt><dt><b>raw H.264 : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>HEVC</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>raw Ingenient </b><b>MJPEG</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>MJPEG</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>MLP</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>MPEG</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>MPEG-1</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>MPEG-2</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>MPEG-4</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>NULL</b><b> : X </b>@tab
+</dt><dt><b>raw video : X </b>@tab<b> X</b>
+</dt><dt><b>raw id RoQ : X </b>@tab
+</dt><dt><b>raw </b><b>SBC</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>raw Shorten : </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>TAK</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>raw TrueHD : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>VC-1</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> A-law : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> mu-law : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> Archimedes </b><b>VIDC</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> signed 8 bit : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> signed 16 bit big-endian : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> signed 16 bit little-endian : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> signed 24 bit big-endian : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> signed 24 bit little-endian : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> signed 32 bit big-endian : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> signed 32 bit little-endian : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> signed 64 bit big-endian : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> signed 64 bit little-endian : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> unsigned 8 bit : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> unsigned 16 bit big-endian : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> unsigned 16 bit little-endian : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> unsigned 24 bit big-endian : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> unsigned 24 bit little-endian : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> unsigned 32 bit big-endian : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> unsigned 32 bit little-endian : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM 16.8</b><b> floating point little-endian : </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM 24.0</b><b> floating point little-endian : </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> floating-point 32 bit big-endian : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> floating-point 32 bit little-endian : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> floating-point 64 bit big-endian : X </b>@tab<b> X</b>
+</dt><dt><b>raw </b><b>PCM</b><b> floating-point 64 bit little-endian : X </b>@tab<b> X</b>
+</dt><dt><b>RDT</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>REDCODE R3D</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab File format used by RED Digital cameras, contains JPEG 2000 frames and PCM audio.
 </pre>
 </dd><dt><b>RealMedia : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Redirector : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>RedSpark : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Renderware TeXture Dictionary : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Resolume </b><b>DXV</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>RF64</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>RL2</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Redirector : </b>@tab<b> X</b>
+</dt><dt><b>RedSpark : </b>@tab<b> X</b>
+</dt><dt><b>Renderware TeXture Dictionary : </b>@tab<b> X</b>
+</dt><dt><b>Resolume </b><b>DXV</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>RF64</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>RL2</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Audio and video format used in some games by Entertainment Software Partners.
 </pre>
 </dd><dt><b>RPL/ARMovie : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Lego Mindstorms </b><b>RSO</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>RSD</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>RTMP</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>Lego Mindstorms </b><b>RSO</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>RSD</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>RTMP</b><b> : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Output is performed by publishing stream to RTMP server
 </pre>
 </dd><dt><b>RTP</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>RTSP</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Sample Dump eXchange : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>SAP</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>SBG</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>SDP</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>SER</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Sega </b><b>FILM/CPK</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>RTSP</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>Sample Dump eXchange : </b>@tab<b> X</b>
+</dt><dt><b>SAP</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>SBG</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>SDP</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>SER</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Sega </b><b>FILM/CPK</b><b> : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in many Sega Saturn console games.
 </pre>
 </dd><dt><b>Silicon Graphics Movie : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Sierra </b><b>SOL</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Sierra </b><b>SOL</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab .sol files used in Sierra Online games.
 </pre>
@@ -35386,8 +33882,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Used in certain Loki game ports.
 </pre>
 </dd><dt><b>SMPTE 337M</b><b> encapsulation : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Smush : </b>@tab<b> X</b>
+</dt><dt><b>Smush : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Multimedia format used in some LucasArts games.
 </pre>
@@ -35396,24 +33891,17 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Audio format used in Sony Sonic Stage and Sony Vegas.
 </pre>
 </dd><dt><b>Sony PlayStation </b><b>STR</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Sony Wave64 (W64) : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>SoX native format : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>SUN AU</b><b> format : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>SUP</b><b> raw </b><b>PGS</b><b> subtitles : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>SVAG</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Sony Wave64 (W64) : X </b>@tab<b> X</b>
+</dt><dt><b>SoX native format : X </b>@tab<b> X</b>
+</dt><dt><b>SUN AU</b><b> format : X </b>@tab<b> X</b>
+</dt><dt><b>SUP</b><b> raw </b><b>PGS</b><b> subtitles : X </b>@tab<b> X</b>
+</dt><dt><b>SVAG</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Audio format used in Konami PS2 games.
 </pre>
 </dd><dt><b>TDSC</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Text files : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>THP</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Text files : </b>@tab<b> X</b>
+</dt><dt><b>THP</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used on the Nintendo GameCube.
 </pre>
@@ -35422,30 +33910,22 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Tiertex .seq files used in the DOS CD-ROM version of the game Flashback.
 </pre>
 </dd><dt><b>True Audio : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>VAG</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>VAG</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Audio format used in many Sony PS2 games.
 </pre>
 </dd><dt><b>VC-1</b><b> test bitstream : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Vidvox Hap : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Vivo : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>VPK</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Vidvox Hap : X </b>@tab<b> X</b>
+</dt><dt><b>Vivo : </b>@tab<b> X</b>
+</dt><dt><b>VPK</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Audio format used in Sony PS games.
 </pre>
 </dd><dt><b>WAV</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>WavPack : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>WebM : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Windows Televison (</b><b>WTV</b><b>) : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Wing Commander </b><b>III</b><b> movie : </b>@tab<b> X</b>
+</dt><dt><b>WavPack : X </b>@tab<b> X</b>
+</dt><dt><b>WebM : X </b>@tab<b> X</b>
+</dt><dt><b>Windows Televison (</b><b>WTV</b><b>) : X </b>@tab<b> X</b>
+</dt><dt><b>Wing Commander </b><b>III</b><b> movie : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Multimedia format used in Origin's Wing Commander III computer game.
 </pre>
@@ -35458,10 +33938,8 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Multimedia format used in Westwood Studios games.
 </pre>
 </dd><dt><b>Wideband Single-bit Data (</b><b>WSD</b><b>) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>WVE</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>XMV</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>WVE</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>XMV</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Microsoft video container used in Xbox games.
 </pre>
@@ -35474,11 +33952,9 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Microsoft audio container used by XAudio 2.
 </pre>
 </dd><dt><b>eXtended BINary text (</b><b>XBIN</b><b>) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>YUV4MPEG</b><b> pipe : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Psygnosis </b><b>YOP</b><b> : </b>@tab<b> X</b>
-</dt><dd></dd></dl>
+</dt><dt><b>YUV4MPEG</b><b> pipe : X </b>@tab<b> X</b>
+</dt><dt><b>Psygnosis </b><b>YOP</b><b> : </b>@tab<b> X</b>
+</dt></dl>
  
 
  <tt>&quot;X&quot;</tt> means that the feature in that column (encoding / decoding) is supported. <a NAME="lb^H">&nbsp;</a>
@@ -35488,8 +33964,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
  FFmpeg can read and write images for each frame of a video sequence. The following image formats are supported:
 <dl>
 <dt><b>Name : Encoding </b>@tab<b> Decoding </b>@tab<b> Comments</b>
-</dt><dd>
-</dd><dt><b>.Y.U.V : X </b>@tab<b> X</b>
+</dt><dt><b>.Y.U.V : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab one raw file per component
 </pre>
@@ -35498,8 +33973,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Alias/Wavefront PIX image format
 </pre>
 </dd><dt><b>animated </b><b>GIF</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>APNG</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>APNG</b><b> : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Animated Portable Network Graphics
 </pre>
@@ -35532,10 +34006,8 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Progressive JPEG is not supported.
 </pre>
 </dd><dt><b>JPEG 2000</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>JPEG-LS : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>LJPEG</b><b> : X </b>@tab
+</dt><dt><b>JPEG-LS : X </b>@tab<b> X</b>
+</dt><dt><b>LJPEG</b><b> : X </b>@tab
 </dt><dd> <pre>
     @tab Lossless JPEG
 </pre>
@@ -35641,38 +34113,30 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
 
 <dl>
 <dt><b>Name : Encoding </b>@tab<b> Decoding </b>@tab<b> Comments</b>
-</dt><dd>
-</dd><dt><b>4X Movie : </b>@tab<b> X</b>
+</dt><dt><b>4X Movie : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in certain computer games.
 </pre>
 </dd><dt><b>8088flex </b><b>TMV</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>A64 multicolor : X </b>@tab
+</dt><dt><b>A64 multicolor : X </b>@tab
 </dt><dd> <pre>
     @tab Creates video suitable to be played on a commodore 64 (multicolor mode).
 </pre>
 </dd><dt><b>Amazing Studio </b><b>PAF</b><b> Video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>American Laser Games </b><b>MM</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>American Laser Games </b><b>MM</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in games like Mad Dog McCree.
 </pre>
 </dd><dt><b>Amuse Graphics Movie : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>AMV</b><b> Video : X </b>@tab<b> X</b>
+</dt><dt><b>AMV</b><b> Video : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in Chinese MP3 players.
 </pre>
 </dd><dt><b>ANSI/ASCII</b><b> art : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Apple Intermediate Codec : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Apple MJPEG-B : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Apple Pixlet : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Apple ProRes : X </b>@tab<b> X</b>
+</dt><dt><b>Apple Intermediate Codec : </b>@tab<b> X</b>
+</dt><dt><b>Apple MJPEG-B : </b>@tab<b> X</b>
+</dt><dt><b>Apple Pixlet : </b>@tab<b> X</b>
+</dt><dt><b>Apple ProRes : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab fourcc: apch,apcn,apcs,apco,ap4h,ap4x
 </pre>
@@ -35701,12 +34165,9 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab fourcc: VCR2
 </pre>
 </dd><dt><b>Auravision Aura : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Auravision Aura 2 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Autodesk Animator Flic video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Autodesk </b><b>RLE</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Auravision Aura 2 : </b>@tab<b> X</b>
+</dt><dt><b>Autodesk Animator Flic video : </b>@tab<b> X</b>
+</dt><dt><b>Autodesk </b><b>RLE</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab fourcc: AASC
 </pre>
@@ -35735,20 +34196,15 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Microsoft uncompressed packed 4:4:4:4
 </pre>
 </dd><dt><b>Beam Software </b><b>VB</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Bethesda </b><b>VID</b><b> video : </b>@tab<b> X</b>
+</dt><dt><b>Bethesda </b><b>VID</b><b> video : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in some games from Bethesda Softworks.
 </pre>
 </dd><dt><b>Bink Video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>BitJazz SheerVideo : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Bitmap Brothers </b><b>JV</b><b> video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>y41p Brooktree uncompressed 4:1:1 12-bit : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Brooktree ProSumer Video : </b>@tab<b> X</b>
+</dt><dt><b>BitJazz SheerVideo : </b>@tab<b> X</b>
+</dt><dt><b>Bitmap Brothers </b><b>JV</b><b> video : </b>@tab<b> X</b>
+</dt><dt><b>y41p Brooktree uncompressed 4:1:1 12-bit : X </b>@tab<b> X</b>
+</dt><dt><b>Brooktree ProSumer Video : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab fourcc: BT20
 </pre>
@@ -35781,32 +34237,23 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Codec used in Delphine Software International games.
 </pre>
 </dd><dt><b>Discworld </b><b>II BMV</b><b> Video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>CineForm </b><b>HD</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Canopus </b><b>HQ</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Canopus </b><b>HQA</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Canopus </b><b>HQX</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Canopus Lossless Codec : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>CDToons : </b>@tab<b> X</b>
+</dt><dt><b>CineForm </b><b>HD</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>Canopus </b><b>HQ</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Canopus </b><b>HQA</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Canopus </b><b>HQX</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Canopus Lossless Codec : </b>@tab<b> X</b>
+</dt><dt><b>CDToons : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Codec used in various Broderbund games.
 </pre>
 </dd><dt><b>Cinepak : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Cirrus Logic AccuPak : X </b>@tab<b> X</b>
+</dt><dt><b>Cirrus Logic AccuPak : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab fourcc: CLJR
 </pre>
 </dd><dt><b>CPiA Video Format : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Creative </b><b>YUV</b><b> (</b><b>CYUV</b><b>) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DFA</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Creative </b><b>YUV</b><b> (</b><b>CYUV</b><b>) : </b>@tab<b> X</b>
+</dt><dt><b>DFA</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Codec used in Chronomaster game.
 </pre>
@@ -35815,8 +34262,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab supported though the native vc2 (Dirac Pro) encoder
 </pre>
 </dd><dt><b>Deluxe Paint Animation : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DNxHD : X </b>@tab<b> X</b>
+</dt><dt><b>DNxHD : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab aka SMPTE VC3
 </pre>
@@ -35833,10 +34279,8 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab fourcc: TR20
 </pre>
 </dd><dt><b>DV</b><b> (Digital Video) : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Dxtory capture format : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Feeble Files/ScummVM </b><b>DXA</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Dxtory capture format : </b>@tab<b> X</b>
+</dt><dt><b>Feeble Files/ScummVM </b><b>DXA</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Codec originally used in Feeble Files game.
 </pre>
@@ -35845,18 +34289,12 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Used in NHL 95 game.
 </pre>
 </dd><dt><b>Electronic Arts Madcow video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Electronic Arts </b><b>TGV</b><b> video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Electronic Arts </b><b>TGQ</b><b> video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Electronic Arts </b><b>TQI</b><b> video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Escape 124 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Escape 130 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>FFmpeg video codec #1 : X </b>@tab<b> X</b>
+</dt><dt><b>Electronic Arts </b><b>TGV</b><b> video : </b>@tab<b> X</b>
+</dt><dt><b>Electronic Arts </b><b>TGQ</b><b> video : </b>@tab<b> X</b>
+</dt><dt><b>Electronic Arts </b><b>TQI</b><b> video : </b>@tab<b> X</b>
+</dt><dt><b>Escape 124 : </b>@tab<b> X</b>
+</dt><dt><b>Escape 130 : </b>@tab<b> X</b>
+</dt><dt><b>FFmpeg video codec #1 : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab lossless codec (fourcc: FFV1)
 </pre>
@@ -35865,18 +34303,14 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab fourcc: FSV1
 </pre>
 </dd><dt><b>Flash Screen Video v2 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Flash Video (</b><b>FLV</b><b>) : X </b>@tab<b> X</b>
+</dt><dt><b>Flash Video (</b><b>FLV</b><b>) : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Sorenson H.263 used in Flash
 </pre>
 </dd><dt><b>FM</b><b> Screen Capture Codec : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Forward Uncompressed : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Fraps : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Go2Meeting : </b>@tab<b> X</b>
+</dt><dt><b>Forward Uncompressed : </b>@tab<b> X</b>
+</dt><dt><b>Fraps : </b>@tab<b> X</b>
+</dt><dt><b>Go2Meeting : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab fourcc: G2M2, G2M3
 </pre>
@@ -35885,14 +34319,10 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab fourcc: G2M4
 </pre>
 </dd><dt><b>Gremlin Digital Video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>H.261 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>H.263 / H.263-1996 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>H.263+ / H.263-1998 / H.263 version 2 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>H.264 / </b><b>AVC / MPEG-4 AVC / MPEG-4</b><b> part 10 : E </b>@tab<b> X</b>
+</dt><dt><b>H.261 : X </b>@tab<b> X</b>
+</dt><dt><b>H.263 / H.263-1996 : X </b>@tab<b> X</b>
+</dt><dt><b>H.263+ / H.263-1998 / H.263 version 2 : X </b>@tab<b> X</b>
+</dt><dt><b>H.264 / </b><b>AVC / MPEG-4 AVC / MPEG-4</b><b> part 10 : E </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab encoding supported through external library libx264 and OpenH264
 </pre>
@@ -35901,12 +34331,9 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab encoding supported through external library libx265 and libkvazaar
 </pre>
 </dd><dt><b>HNM</b><b> version 4 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>HuffYUV : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>HuffYUV FFmpeg variant : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>IBM</b><b> Ultimotion : </b>@tab<b> X</b>
+</dt><dt><b>HuffYUV : X </b>@tab<b> X</b>
+</dt><dt><b>HuffYUV FFmpeg variant : X </b>@tab<b> X</b>
+</dt><dt><b>IBM</b><b> Ultimotion : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab fourcc: ULTI
 </pre>
@@ -35927,18 +34354,12 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab IFF run length encoded bitmap
 </pre>
 </dd><dt><b>Infinity </b><b>IMM4</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Intel H.263 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Intel Indeo 2 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Intel Indeo 3 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Intel Indeo 4 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Intel Indeo 5 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Interplay C93 : </b>@tab<b> X</b>
+</dt><dt><b>Intel H.263 : </b>@tab<b> X</b>
+</dt><dt><b>Intel Indeo 2 : </b>@tab<b> X</b>
+</dt><dt><b>Intel Indeo 3 : </b>@tab<b> X</b>
+</dt><dt><b>Intel Indeo 4 : </b>@tab<b> X</b>
+</dt><dt><b>Intel Indeo 5 : </b>@tab<b> X</b>
+</dt><dt><b>Interplay C93 : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in the game Cyberia from Interplay.
 </pre>
@@ -35947,8 +34368,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Used in Interplay .MVE files.
 </pre>
 </dd><dt><b>J2K : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Karl Morton's video codec : </b>@tab<b> X</b>
+</dt><dt><b>Karl Morton's video codec : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Codec used in Worms games.
 </pre>
@@ -35957,24 +34377,17 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Kega emulator screen capture codec.
 </pre>
 </dd><dt><b>Lagarith : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>LCL</b><b> (LossLess Codec Library) </b><b>MSZH</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>LCL</b><b> (LossLess Codec Library) </b><b>ZLIB</b><b> : E </b>@tab<b> E</b>
-</dt><dd>
-</dd><dt><b>LOCO</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>LucasArts SANM/Smush : </b>@tab<b> X</b>
+</dt><dt><b>LCL</b><b> (LossLess Codec Library) </b><b>MSZH</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>LCL</b><b> (LossLess Codec Library) </b><b>ZLIB</b><b> : E </b>@tab<b> E</b>
+</dt><dt><b>LOCO</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>LucasArts SANM/Smush : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in LucasArts games / SMUSH animations.
 </pre>
 </dd><dt><b>lossless </b><b>MJPEG</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MagicYUV Video : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Mandsoft Screen Capture Codec : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Microsoft </b><b>ATC</b><b> Screen : </b>@tab<b> X</b>
+</dt><dt><b>MagicYUV Video : X </b>@tab<b> X</b>
+</dt><dt><b>Mandsoft Screen Capture Codec : </b>@tab<b> X</b>
+</dt><dt><b>Microsoft </b><b>ATC</b><b> Screen : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Also known as Microsoft Screen 3.
 </pre>
@@ -35983,8 +34396,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Also known as Microsoft Titanium Screen 2.
 </pre>
 </dd><dt><b>Microsoft </b><b>RLE</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Microsoft Screen 1 : </b>@tab<b> X</b>
+</dt><dt><b>Microsoft Screen 1 : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Also known as Windows Media Video V7 Screen.
 </pre>
@@ -35993,8 +34405,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Also known as Windows Media Video V9 Screen.
 </pre>
 </dd><dt><b>Microsoft Video 1 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Mimic : </b>@tab<b> X</b>
+</dt><dt><b>Mimic : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in MSN Messenger Webcam streams.
 </pre>
@@ -36003,32 +34414,21 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab fourcc: VIXL
 </pre>
 </dd><dt><b>MJPEG</b><b> (Motion </b><b>JPEG</b><b>) : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Mobotix MxPEG video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Motion Pixels video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MPEG-1</b><b> video : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MPEG-2</b><b> video : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MPEG-4</b><b> part 2 : X </b>@tab<b> X</b>
+</dt><dt><b>Mobotix MxPEG video : </b>@tab<b> X</b>
+</dt><dt><b>Motion Pixels video : </b>@tab<b> X</b>
+</dt><dt><b>MPEG-1</b><b> video : X </b>@tab<b> X</b>
+</dt><dt><b>MPEG-2</b><b> video : X </b>@tab<b> X</b>
+</dt><dt><b>MPEG-4</b><b> part 2 : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab libxvidcore can be used alternatively for encoding.
 </pre>
 </dd><dt><b>MPEG-4</b><b> part 2 Microsoft variant version 1 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MPEG-4</b><b> part 2 Microsoft variant version 2 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MPEG-4</b><b> part 2 Microsoft variant version 3 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Newtek SpeedHQ : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Nintendo Gamecube </b><b>THP</b><b> video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>NotchLC : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>NuppelVideo/RTjpeg : </b>@tab<b> X</b>
+</dt><dt><b>MPEG-4</b><b> part 2 Microsoft variant version 2 : X </b>@tab<b> X</b>
+</dt><dt><b>MPEG-4</b><b> part 2 Microsoft variant version 3 : X </b>@tab<b> X</b>
+</dt><dt><b>Newtek SpeedHQ : X </b>@tab<b> X</b>
+</dt><dt><b>Nintendo Gamecube </b><b>THP</b><b> video : </b>@tab<b> X</b>
+</dt><dt><b>NotchLC : </b>@tab<b> X</b>
+</dt><dt><b>NuppelVideo/RTjpeg : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Video encoding used in NuppelVideo files.
 </pre>
@@ -36069,8 +34469,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab fourccs: QPEG, Q1.0, Q1.1
 </pre>
 </dd><dt><b>QuickTime 8BPS video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>QuickTime Animation (</b><b>RLE</b><b>) video : X </b>@tab<b> X</b>
+</dt><dt><b>QuickTime Animation (</b><b>RLE</b><b>) video : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab fourcc: 'rle '
 </pre>
@@ -36083,22 +34482,16 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab fourcc: rpza
 </pre>
 </dd><dt><b>R10K </b><b>AJA</b><b> Kona 10-bit </b><b>RGB</b><b> Codec : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>R210 Quicktime Uncompressed </b><b>RGB</b><b> 10-bit : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Raw Video : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>RealVideo 1.0 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>RealVideo 2.0 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>RealVideo 3.0 : </b>@tab<b> X</b>
+</dt><dt><b>R210 Quicktime Uncompressed </b><b>RGB</b><b> 10-bit : X </b>@tab<b> X</b>
+</dt><dt><b>Raw Video : X </b>@tab<b> X</b>
+</dt><dt><b>RealVideo 1.0 : X </b>@tab<b> X</b>
+</dt><dt><b>RealVideo 2.0 : X </b>@tab<b> X</b>
+</dt><dt><b>RealVideo 3.0 : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab still far from ideal
 </pre>
 </dd><dt><b>RealVideo 4.0 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Renderware </b><b>TXD</b><b> (TeXture Dictionary) : </b>@tab<b> X</b>
+</dt><dt><b>Renderware </b><b>TXD</b><b> (TeXture Dictionary) : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Texture dictionaries used by the Renderware Engine.
 </pre>
@@ -36107,34 +34500,26 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab used in some games by Entertainment Software Partners
 </pre>
 </dd><dt><b>ScreenPressor : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Screenpresso : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Screen Recorder Gold Codec : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Sierra </b><b>VMD</b><b> video : </b>@tab<b> X</b>
+</dt><dt><b>Screenpresso : </b>@tab<b> X</b>
+</dt><dt><b>Screen Recorder Gold Codec : </b>@tab<b> X</b>
+</dt><dt><b>Sierra </b><b>VMD</b><b> video : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in Sierra VMD files.
 </pre>
 </dd><dt><b>Silicon Graphics Motion Video Compressor 1 (</b><b>MVC1</b><b>) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Silicon Graphics Motion Video Compressor 2 (</b><b>MVC2</b><b>) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Silicon Graphics </b><b>RLE</b><b> 8-bit video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Smacker video : </b>@tab<b> X</b>
+</dt><dt><b>Silicon Graphics Motion Video Compressor 2 (</b><b>MVC2</b><b>) : </b>@tab<b> X</b>
+</dt><dt><b>Silicon Graphics </b><b>RLE</b><b> 8-bit video : </b>@tab<b> X</b>
+</dt><dt><b>Smacker video : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Video encoding used in Smacker.
 </pre>
 </dd><dt><b>SMPTE VC-1</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Snow : X </b>@tab<b> X</b>
+</dt><dt><b>Snow : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab experimental wavelet codec (fourcc: SNOW)
 </pre>
 </dd><dt><b>Sony PlayStation </b><b>MDEC</b><b> (Motion DECoder) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Sorenson Vector Quantizer 1 : X </b>@tab<b> X</b>
+</dt><dt><b>Sorenson Vector Quantizer 1 : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab fourcc: SVQ1
 </pre>
@@ -36163,30 +34548,20 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Codec used in DOS CD-ROM FlashBack game.
 </pre>
 </dd><dt><b>Ut Video : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>v210 QuickTime uncompressed 4:2:2 10-bit : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>v308 QuickTime uncompressed 4:4:4 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>v408 QuickTime uncompressed 4:4:4:4 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>v410 QuickTime uncompressed 4:4:4 10-bit : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>VBLE</b><b> Lossless Codec : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>VMware Screen Codec / VMware Video : </b>@tab<b> X</b>
+</dt><dt><b>v210 QuickTime uncompressed 4:2:2 10-bit : X </b>@tab<b> X</b>
+</dt><dt><b>v308 QuickTime uncompressed 4:4:4 : X </b>@tab<b> X</b>
+</dt><dt><b>v408 QuickTime uncompressed 4:4:4:4 : X </b>@tab<b> X</b>
+</dt><dt><b>v410 QuickTime uncompressed 4:4:4 10-bit : X </b>@tab<b> X</b>
+</dt><dt><b>VBLE</b><b> Lossless Codec : </b>@tab<b> X</b>
+</dt><dt><b>VMware Screen Codec / VMware Video : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Codec used in videos captured by VMware.
 </pre>
 </dd><dt><b>Westwood Studios </b><b>VQA</b><b> (Vector Quantized Animation) video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Windows Media Image : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Windows Media Video 7 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Windows Media Video 8 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Windows Media Video 9 : </b>@tab<b> X</b>
+</dt><dt><b>Windows Media Image : </b>@tab<b> X</b>
+</dt><dt><b>Windows Media Video 7 : X </b>@tab<b> X</b>
+</dt><dt><b>Windows Media Video 8 : X </b>@tab<b> X</b>
+</dt><dt><b>Windows Media Video 9 : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab not completely working
 </pre>
@@ -36199,20 +34574,15 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Used in Wing Commander IV.
 </pre>
 </dd><dt><b>Winnov </b><b>WNV1</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>WMV7</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>YAMAHA SMAF</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Psygnosis </b><b>YOP</b><b> Video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>yuv4 : X </b>@tab<b> X</b>
+</dt><dt><b>WMV7</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>YAMAHA SMAF</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>Psygnosis </b><b>YOP</b><b> Video : </b>@tab<b> X</b>
+</dt><dt><b>yuv4 : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab libquicktime uncompressed packed 4:2:0
 </pre>
 </dd><dt><b>ZeroCodec Lossless Video : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ZLIB</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>ZLIB</b><b> : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab part of LCL, encoder experimental
 </pre>
@@ -36230,12 +34600,9 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
 
 <dl>
 <dt><b>Name : Encoding </b>@tab<b> Decoding </b>@tab<b> Comments</b>
-</dt><dd>
-</dd><dt><b>8SVX exponential : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>8SVX fibonacci : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>AAC</b><b> : </b><b>EX</b>@tab<b> X</b>
+</dt><dt><b>8SVX exponential : </b>@tab<b> X</b>
+</dt><dt><b>8SVX fibonacci : </b>@tab<b> X</b>
+</dt><dt><b>AAC</b><b> : </b><b>EX</b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab encoding supported through internal encoder and external library libfdk-aac
 </pre>
@@ -36244,20 +34611,13 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab encoding supported through external library libfdk-aac
 </pre>
 </dd><dt><b>AC-3</b><b> : </b><b>IX</b>@tab<b>IX</b>
-</dt><dd>
-</dd><dt><b>ACELP.KELVIN</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM 4X</b><b> Movie : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM</b><b> Yamaha </b><b>AICA</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM</b><b> AmuseGraphics Movie : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM</b><b> Argonaut Games : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM CDROM XA</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM</b><b> Creative Technology : </b>@tab<b> X</b>
+</dt><dt><b>ACELP.KELVIN</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM 4X</b><b> Movie : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM</b><b> Yamaha </b><b>AICA</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM</b><b> AmuseGraphics Movie : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM</b><b> Argonaut Games : X </b>@tab<b> X</b>
+</dt><dt><b>ADPCM CDROM XA</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM</b><b> Creative Technology : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab 16 -E&lt;gt&gt; 4, 8 -E&lt;gt&gt; 4, 8 -E&lt;gt&gt; 3, 8 -E&lt;gt&gt; 2
 </pre>
@@ -36270,50 +34630,32 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Used in Sim City 3000.
 </pre>
 </dd><dt><b>ADPCM</b><b> Electronic Arts R1 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM</b><b> Electronic Arts R2 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM</b><b> Electronic Arts R3 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM</b><b> Electronic Arts </b><b>XAS</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM G.722</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM G.726</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM IMA AMV</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>ADPCM</b><b> Electronic Arts R2 : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM</b><b> Electronic Arts R3 : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM</b><b> Electronic Arts </b><b>XAS</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM G.722</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>ADPCM G.726</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>ADPCM IMA AMV</b><b> : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in AMV files
 </pre>
 </dd><dt><b>ADPCM IMA</b><b> Cunning Developments : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM IMA</b><b> Electronic Arts </b><b>EACS</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM IMA</b><b> Electronic Arts </b><b>SEAD</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM IMA</b><b> Funcom : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM IMA</b><b> High Voltage Software </b><b>ALP</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM IMA</b><b> QuickTime : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM IMA</b><b> Simon &amp; Schuster Interactive : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM IMA</b><b> Ubisoft </b><b>APM</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM IMA</b><b> Loki </b><b>SDL MJPEG</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM IMA WAV</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM IMA</b><b> Westwood : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM ISS IMA</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM IMA</b><b> Electronic Arts </b><b>EACS</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM IMA</b><b> Electronic Arts </b><b>SEAD</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM IMA</b><b> Funcom : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM IMA</b><b> High Voltage Software </b><b>ALP</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>ADPCM IMA</b><b> QuickTime : X </b>@tab<b> X</b>
+</dt><dt><b>ADPCM IMA</b><b> Simon &amp; Schuster Interactive : X </b>@tab<b> X</b>
+</dt><dt><b>ADPCM IMA</b><b> Ubisoft </b><b>APM</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>ADPCM IMA</b><b> Loki </b><b>SDL MJPEG</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM IMA WAV</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>ADPCM IMA</b><b> Westwood : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM ISS IMA</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in FunCom games.
 </pre>
 </dd><dt><b>ADPCM IMA</b><b> Dialogic : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM IMA</b><b> Duck </b><b>DK3</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM IMA</b><b> Duck </b><b>DK3</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in some Sega Saturn console games.
 </pre>
@@ -36322,34 +34664,22 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Used in some Sega Saturn console games.
 </pre>
 </dd><dt><b>ADPCM IMA</b><b> Radical : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM</b><b> Microsoft : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM MS IMA</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM</b><b> Nintendo Gamecube </b><b>AFC</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM</b><b> Nintendo Gamecube </b><b>DTK</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM</b><b> Nintendo </b><b>THP</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM</b><b> Playstation : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM QT IMA</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM SEGA CRI ADX</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>ADPCM</b><b> Microsoft : X </b>@tab<b> X</b>
+</dt><dt><b>ADPCM MS IMA</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>ADPCM</b><b> Nintendo Gamecube </b><b>AFC</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM</b><b> Nintendo Gamecube </b><b>DTK</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM</b><b> Nintendo </b><b>THP</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM</b><b> Playstation : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM QT IMA</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>ADPCM SEGA CRI ADX</b><b> : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in Sega Dreamcast games.
 </pre>
 </dd><dt><b>ADPCM</b><b> Shockwave Flash : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM</b><b> Sound Blaster Pro 2-bit : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM</b><b> Sound Blaster Pro 2.6-bit : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM</b><b> Sound Blaster Pro 4-bit : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM VIMA</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM</b><b> Sound Blaster Pro 2-bit : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM</b><b> Sound Blaster Pro 2.6-bit : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM</b><b> Sound Blaster Pro 4-bit : </b>@tab<b> X</b>
+</dt><dt><b>ADPCM VIMA</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in LucasArts SMUSH animations.
 </pre>
@@ -36358,10 +34688,8 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Used in Westwood Studios games like Command and Conquer.
 </pre>
 </dd><dt><b>ADPCM</b><b> Yamaha : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ADPCM</b><b> Zork : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>AMR-NB : E </b>@tab<b> X</b>
+</dt><dt><b>ADPCM</b><b> Zork : </b>@tab<b> X</b>
+</dt><dt><b>AMR-NB : E </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab encoding supported through external library libopencore-amrnb
 </pre>
@@ -36370,8 +34698,7 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab encoding supported through external library libvo-amrwbenc
 </pre>
 </dd><dt><b>Amazing Studio </b><b>PAF</b><b> Audio : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Apple lossless audio : X </b>@tab<b> X</b>
+</dt><dt><b>Apple lossless audio : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab QuickTime fourcc 'alac'
 </pre>
@@ -36384,14 +34711,10 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Used in Bluetooth A2DP
 </pre>
 </dd><dt><b>ATRAC1</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ATRAC3</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ATRAC3+</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>ATRAC9</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Bink Audio : </b>@tab<b> X</b>
+</dt><dt><b>ATRAC3</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>ATRAC3+</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>ATRAC9</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Bink Audio : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in Bink and Smacker files in many games.
 </pre>
@@ -36404,16 +34727,13 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab en/decoding supported through external library libcodec2
 </pre>
 </dd><dt><b>CRI HCA</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Delphine Software International </b><b>CIN</b><b> audio : </b>@tab<b> X</b>
+</dt><dt><b>Delphine Software International </b><b>CIN</b><b> audio : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Codec used in Delphine Software International games.
 </pre>
 </dd><dt><b>Digital Speech Standard - Standard Play mode (</b><b>DSS SP</b><b>) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Discworld </b><b>II BMV</b><b> Audio : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>COOK</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Discworld </b><b>II BMV</b><b> Audio : </b>@tab<b> X</b>
+</dt><dt><b>COOK</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab All versions except 5.1 are supported.
 </pre>
@@ -36422,10 +34742,8 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab supported extensions: XCh, XXCH, X96, XBR, XLL, LBR (partially)
 </pre>
 </dd><dt><b>Dolby E : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DPCM</b><b> Gremlin : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DPCM</b><b> id RoQ : X </b>@tab<b> X</b>
+</dt><dt><b>DPCM</b><b> Gremlin : </b>@tab<b> X</b>
+</dt><dt><b>DPCM</b><b> id RoQ : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in Quake III, Jedi Knight 2 and other computer games.
 </pre>
@@ -36442,38 +34760,24 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Used in Sierra Online game audio files.
 </pre>
 </dd><dt><b>DPCM</b><b> Sol : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DPCM</b><b> Xan : </b>@tab<b> X</b>
+</dt><dt><b>DPCM</b><b> Xan : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in Origin's Wing Commander IV AVI files.
 </pre>
 </dd><dt><b>DPCM</b><b> Xilam </b><b>DERF</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DSD</b><b> (Direct Stream Digital), least significant bit first : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DSD</b><b> (Direct Stream Digital), most significant bit first : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DSD</b><b> (Direct Stream Digital), least significant bit first, planar : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DSD</b><b> (Direct Stream Digital), most significant bit first, planar : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DSP</b><b> Group TrueSpeech : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DST</b><b> (Direct Stream Transfer) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DV</b><b> audio : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Enhanced </b><b>AC-3</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>EVRC</b><b> (Enhanced Variable Rate Codec) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>FLAC</b><b> (Free Lossless Audio Codec) : X </b>@tab<b>IX</b>
-</dt><dd>
-</dd><dt><b>G.723.1 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>G.729 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>GSM</b><b> : E </b>@tab<b> X</b>
+</dt><dt><b>DSD</b><b> (Direct Stream Digital), least significant bit first : </b>@tab<b> X</b>
+</dt><dt><b>DSD</b><b> (Direct Stream Digital), most significant bit first : </b>@tab<b> X</b>
+</dt><dt><b>DSD</b><b> (Direct Stream Digital), least significant bit first, planar : </b>@tab<b> X</b>
+</dt><dt><b>DSD</b><b> (Direct Stream Digital), most significant bit first, planar : </b>@tab<b> X</b>
+</dt><dt><b>DSP</b><b> Group TrueSpeech : </b>@tab<b> X</b>
+</dt><dt><b>DST</b><b> (Direct Stream Transfer) : </b>@tab<b> X</b>
+</dt><dt><b>DV</b><b> audio : </b>@tab<b> X</b>
+</dt><dt><b>Enhanced </b><b>AC-3</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>EVRC</b><b> (Enhanced Variable Rate Codec) : </b>@tab<b> X</b>
+</dt><dt><b>FLAC</b><b> (Free Lossless Audio Codec) : X </b>@tab<b>IX</b>
+</dt><dt><b>G.723.1 : X </b>@tab<b> X</b>
+</dt><dt><b>G.729 : </b>@tab<b> X</b>
+</dt><dt><b>GSM</b><b> : E </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab encoding supported through external library libgsm
 </pre>
@@ -36482,28 +34786,21 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab encoding supported through external library libgsm
 </pre>
 </dd><dt><b>IAC</b><b> (Indeo Audio Coder) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>iLBC (Internet Low Bitrate Codec) : E </b>@tab<b> E</b>
+</dt><dt><b>iLBC (Internet Low Bitrate Codec) : E </b>@tab<b> E</b>
 </dt><dd> <pre>
     @tab encoding and decoding supported through external library libilbc
 </pre>
 </dd><dt><b>IMC</b><b> (Intel Music Coder) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Interplay </b><b>ACM</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MACE</b><b> (Macintosh Audio Compression/Expansion) 3:1 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MACE</b><b> (Macintosh Audio Compression/Expansion) 6:1 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MLP</b><b> (Meridian Lossless Packing) : X </b>@tab<b> X</b>
+</dt><dt><b>Interplay </b><b>ACM</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>MACE</b><b> (Macintosh Audio Compression/Expansion) 3:1 : </b>@tab<b> X</b>
+</dt><dt><b>MACE</b><b> (Macintosh Audio Compression/Expansion) 6:1 : </b>@tab<b> X</b>
+</dt><dt><b>MLP</b><b> (Meridian Lossless Packing) : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in DVD-Audio discs.
 </pre>
 </dd><dt><b>Monkey's Audio : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MP1</b><b> (</b><b>MPEG</b><b> audio layer 1) : </b>@tab<b>IX</b>
-</dt><dd>
-</dd><dt><b>MP2</b><b> (</b><b>MPEG</b><b> audio layer 2) : </b><b>IX</b>@tab<b>IX</b>
+</dt><dt><b>MP1</b><b> (</b><b>MPEG</b><b> audio layer 1) : </b>@tab<b>IX</b>
+</dt><dt><b>MP2</b><b> (</b><b>MPEG</b><b> audio layer 2) : </b><b>IX</b>@tab<b>IX</b>
 </dt><dd> <pre>
     @tab encoding supported also through external library TwoLAME
 </pre>
@@ -36512,80 +34809,45 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab encoding supported through external library LAME, ADU MP3 and MP3onMP4 also supported
 </pre>
 </dd><dt><b>MPEG-4</b><b> Audio Lossless Coding (</b><b>ALS</b><b>) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Musepack </b><b>SV7</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Musepack </b><b>SV8</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Nellymoser Asao : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>On2 </b><b>AVC</b><b> (Audio for Video Codec) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Opus : E </b>@tab<b> X</b>
+</dt><dt><b>Musepack </b><b>SV7</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Musepack </b><b>SV8</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Nellymoser Asao : X </b>@tab<b> X</b>
+</dt><dt><b>On2 </b><b>AVC</b><b> (Audio for Video Codec) : </b>@tab<b> X</b>
+</dt><dt><b>Opus : E </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab encoding supported through external library libopus
 </pre>
 </dd><dt><b>PCM</b><b> A-law : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> mu-law : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> Archimedes </b><b>VIDC</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> signed 8-bit planar : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> signed 16-bit big-endian planar : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> signed 16-bit little-endian planar : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> signed 24-bit little-endian planar : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> signed 32-bit little-endian planar : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> 32-bit floating point big-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> 32-bit floating point little-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> 64-bit floating point big-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> 64-bit floating point little-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> D-Cinema audio signed 24-bit : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> signed 8-bit : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> signed 16-bit big-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> signed 16-bit little-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> signed 24-bit big-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> signed 24-bit little-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> signed 32-bit big-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> signed 32-bit little-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> signed 16/20/24-bit big-endian in MPEG-TS : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> unsigned 8-bit : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> unsigned 16-bit big-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> unsigned 16-bit little-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> unsigned 24-bit big-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> unsigned 24-bit little-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> unsigned 32-bit big-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PCM</b><b> unsigned 32-bit little-endian : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>QCELP /</b><b> PureVoice : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>QDesign Music Codec 1 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>QDesign Music Codec 2 : </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> mu-law : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> Archimedes </b><b>VIDC</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> signed 8-bit planar : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> signed 16-bit big-endian planar : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> signed 16-bit little-endian planar : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> signed 24-bit little-endian planar : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> signed 32-bit little-endian planar : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> 32-bit floating point big-endian : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> 32-bit floating point little-endian : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> 64-bit floating point big-endian : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> 64-bit floating point little-endian : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> D-Cinema audio signed 24-bit : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> signed 8-bit : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> signed 16-bit big-endian : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> signed 16-bit little-endian : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> signed 24-bit big-endian : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> signed 24-bit little-endian : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> signed 32-bit big-endian : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> signed 32-bit little-endian : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> signed 16/20/24-bit big-endian in MPEG-TS : </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> unsigned 8-bit : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> unsigned 16-bit big-endian : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> unsigned 16-bit little-endian : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> unsigned 24-bit big-endian : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> unsigned 24-bit little-endian : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> unsigned 32-bit big-endian : X </b>@tab<b> X</b>
+</dt><dt><b>PCM</b><b> unsigned 32-bit little-endian : X </b>@tab<b> X</b>
+</dt><dt><b>QCELP /</b><b> PureVoice : </b>@tab<b> X</b>
+</dt><dt><b>QDesign Music Codec 1 : </b>@tab<b> X</b>
+</dt><dt><b>QDesign Music Codec 2 : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab There are still some distortions.
 </pre>
@@ -36602,24 +34864,19 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab Real low bitrate AC-3 codec
 </pre>
 </dd><dt><b>RealAudio Lossless : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>RealAudio </b><b>SIPR / ACELP.NET</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>SBC</b><b> (low-complexity subband codec) : X </b>@tab<b> X</b>
+</dt><dt><b>RealAudio </b><b>SIPR / ACELP.NET</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>SBC</b><b> (low-complexity subband codec) : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in Bluetooth A2DP
 </pre>
 </dd><dt><b>Shorten : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Sierra </b><b>VMD</b><b> audio : </b>@tab<b> X</b>
+</dt><dt><b>Sierra </b><b>VMD</b><b> audio : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in Sierra VMD files.
 </pre>
 </dd><dt><b>Smacker audio : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>SMPTE 302M AES3</b><b> audio : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Sonic : X </b>@tab<b> X</b>
+</dt><dt><b>SMPTE 302M AES3</b><b> audio : X </b>@tab<b> X</b>
+</dt><dt><b>Sonic : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab experimental codec
 </pre>
@@ -36632,16 +34889,13 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab supported through external library libspeex
 </pre>
 </dd><dt><b>TAK</b><b> (Tom's lossless Audio Kompressor) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>True Audio (</b><b>TTA</b><b>) : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>TrueHD : X </b>@tab<b> X</b>
+</dt><dt><b>True Audio (</b><b>TTA</b><b>) : X </b>@tab<b> X</b>
+</dt><dt><b>TrueHD : X </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in HD-DVD and Blu-Ray discs.
 </pre>
 </dd><dt><b>TwinVQ (</b><b>VQF</b><b> flavor) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>VIMA</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>VIMA</b><b> : </b>@tab<b> X</b>
 </dt><dd> <pre>
     @tab Used in LucasArts SMUSH animations.
 </pre>
@@ -36650,25 +34904,16 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
     @tab A native but very primitive encoder exists.
 </pre>
 </dd><dt><b>Voxware MetaSound : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>WavPack : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Westwood Audio (</b><b>SND1</b><b>) : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Windows Media Audio 1 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Windows Media Audio 2 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Windows Media Audio Lossless : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Windows Media Audio Pro : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Windows Media Audio Voice : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Xbox Media Audio 1 : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Xbox Media Audio 2 : </b>@tab<b> X</b>
-</dt><dd></dd></dl>
+</dt><dt><b>WavPack : X </b>@tab<b> X</b>
+</dt><dt><b>Westwood Audio (</b><b>SND1</b><b>) : </b>@tab<b> X</b>
+</dt><dt><b>Windows Media Audio 1 : X </b>@tab<b> X</b>
+</dt><dt><b>Windows Media Audio 2 : X </b>@tab<b> X</b>
+</dt><dt><b>Windows Media Audio Lossless : </b>@tab<b> X</b>
+</dt><dt><b>Windows Media Audio Pro : </b>@tab<b> X</b>
+</dt><dt><b>Windows Media Audio Voice : </b>@tab<b> X</b>
+</dt><dt><b>Xbox Media Audio 1 : </b>@tab<b> X</b>
+</dt><dt><b>Xbox Media Audio 2 : </b>@tab<b> X</b>
+</dt></dl>
  
 
  <tt>&quot;X&quot;</tt> means that the feature in that column (encoding / decoding) is supported. 
@@ -36681,55 +34926,31 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
 
 <dl>
 <dt><b>Name : Muxing </b>@tab<b> Demuxing </b>@tab<b> Encoding </b>@tab<b> Decoding</b>
-</dt><dd>
-</dd><dt><b>3GPP Timed Text : </b>@tab@tab<b> X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>AQTitle : </b>@tab<b> X </b>@tab@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DVB</b><b> : X </b>@tab<b> X </b>@tab<b> X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DVB</b><b> teletext : </b>@tab<b> X </b>@tab@tab<b> E</b>
-</dt><dd>
-</dd><dt><b>DVD</b><b> : X </b>@tab<b> X </b>@tab<b> X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>JACOsub : X </b>@tab<b> X </b>@tab@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MicroDVD : X </b>@tab<b> X </b>@tab@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MPL2</b><b> : </b>@tab<b> X </b>@tab@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MPsub (MPlayer) : </b>@tab<b> X </b>@tab@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PGS</b><b> : </b>@tab@tab@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PJS</b><b> (Phoenix) : </b>@tab<b> X </b>@tab@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>RealText : </b>@tab<b> X </b>@tab@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>SAMI</b><b> : </b>@tab<b> X </b>@tab@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Spruce format (</b><b>STL</b><b>) : </b>@tab<b> X </b>@tab@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>SSA/ASS</b><b> : X </b>@tab<b> X </b>@tab<b> X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>SubRip (</b><b>SRT</b><b>) : X </b>@tab<b> X </b>@tab<b> X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>SubViewer v1 : </b>@tab<b> X </b>@tab@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>SubViewer : </b>@tab<b> X </b>@tab@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>TED</b><b> Talks captions : </b>@tab<b> X </b>@tab@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>TTML</b><b> : X </b>@tab@tab<b> X </b>@tab
-</dt><dd>
-</dd><dt><b>VobSub (</b><b>IDX+SUB</b><b>) : </b>@tab<b> X </b>@tab@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>VPlayer : </b>@tab<b> X </b>@tab@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>WebVTT : X </b>@tab<b> X </b>@tab<b> X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>XSUB</b><b> : </b>@tab@tab<b> X </b>@tab<b> X</b>
-</dt><dd></dd></dl>
+</dt><dt><b>3GPP Timed Text : </b>@tab@tab<b> X </b>@tab<b> X</b>
+</dt><dt><b>AQTitle : </b>@tab<b> X </b>@tab@tab<b> X</b>
+</dt><dt><b>DVB</b><b> : X </b>@tab<b> X </b>@tab<b> X </b>@tab<b> X</b>
+</dt><dt><b>DVB</b><b> teletext : </b>@tab<b> X </b>@tab@tab<b> E</b>
+</dt><dt><b>DVD</b><b> : X </b>@tab<b> X </b>@tab<b> X </b>@tab<b> X</b>
+</dt><dt><b>JACOsub : X </b>@tab<b> X </b>@tab@tab<b> X</b>
+</dt><dt><b>MicroDVD : X </b>@tab<b> X </b>@tab@tab<b> X</b>
+</dt><dt><b>MPL2</b><b> : </b>@tab<b> X </b>@tab@tab<b> X</b>
+</dt><dt><b>MPsub (MPlayer) : </b>@tab<b> X </b>@tab@tab<b> X</b>
+</dt><dt><b>PGS</b><b> : </b>@tab@tab@tab<b> X</b>
+</dt><dt><b>PJS</b><b> (Phoenix) : </b>@tab<b> X </b>@tab@tab<b> X</b>
+</dt><dt><b>RealText : </b>@tab<b> X </b>@tab@tab<b> X</b>
+</dt><dt><b>SAMI</b><b> : </b>@tab<b> X </b>@tab@tab<b> X</b>
+</dt><dt><b>Spruce format (</b><b>STL</b><b>) : </b>@tab<b> X </b>@tab@tab<b> X</b>
+</dt><dt><b>SSA/ASS</b><b> : X </b>@tab<b> X </b>@tab<b> X </b>@tab<b> X</b>
+</dt><dt><b>SubRip (</b><b>SRT</b><b>) : X </b>@tab<b> X </b>@tab<b> X </b>@tab<b> X</b>
+</dt><dt><b>SubViewer v1 : </b>@tab<b> X </b>@tab@tab<b> X</b>
+</dt><dt><b>SubViewer : </b>@tab<b> X </b>@tab@tab<b> X</b>
+</dt><dt><b>TED</b><b> Talks captions : </b>@tab<b> X </b>@tab@tab<b> X</b>
+</dt><dt><b>TTML</b><b> : X </b>@tab@tab<b> X </b>@tab
+</dt><dt><b>VobSub (</b><b>IDX+SUB</b><b>) : </b>@tab<b> X </b>@tab@tab<b> X</b>
+</dt><dt><b>VPlayer : </b>@tab<b> X </b>@tab@tab<b> X</b>
+</dt><dt><b>WebVTT : X </b>@tab<b> X </b>@tab<b> X </b>@tab<b> X</b>
+</dt><dt><b>XSUB</b><b> : </b>@tab@tab<b> X </b>@tab<b> X</b>
+</dt></dl>
  
 
  <tt>&quot;X&quot;</tt> means that the feature is supported. 
@@ -36740,61 +34961,34 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
 
 <dl>
 <dt><b>Name : Support</b>
-</dt><dd>
-</dd><dt><b>AMQP</b><b> : E</b>
-</dt><dd>
-</dd><dt><b>file : X</b>
-</dt><dd>
-</dd><dt><b>FTP</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>Gopher : X</b>
-</dt><dd>
-</dd><dt><b>Gophers : X</b>
-</dt><dd>
-</dd><dt><b>HLS</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>HTTP</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>HTTPS</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>Icecast : X</b>
-</dt><dd>
-</dd><dt><b>MMSH</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>MMST</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>pipe : X</b>
-</dt><dd>
-</dd><dt><b>Pro-MPEG </b><b>FEC</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>RTMP</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>RTMPE</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>RTMPS</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>RTMPT</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>RTMPTE</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>RTMPTS</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>RTP</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>SAMBA</b><b> : E</b>
-</dt><dd>
-</dd><dt><b>SCTP</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>SFTP</b><b> : E</b>
-</dt><dd>
-</dd><dt><b>TCP</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>TLS</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>UDP</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>ZMQ</b><b> : E</b>
-</dt><dd></dd></dl>
+</dt><dt><b>AMQP</b><b> : E</b>
+</dt><dt><b>file : X</b>
+</dt><dt><b>FTP</b><b> : X</b>
+</dt><dt><b>Gopher : X</b>
+</dt><dt><b>Gophers : X</b>
+</dt><dt><b>HLS</b><b> : X</b>
+</dt><dt><b>HTTP</b><b> : X</b>
+</dt><dt><b>HTTPS</b><b> : X</b>
+</dt><dt><b>Icecast : X</b>
+</dt><dt><b>MMSH</b><b> : X</b>
+</dt><dt><b>MMST</b><b> : X</b>
+</dt><dt><b>pipe : X</b>
+</dt><dt><b>Pro-MPEG </b><b>FEC</b><b> : X</b>
+</dt><dt><b>RTMP</b><b> : X</b>
+</dt><dt><b>RTMPE</b><b> : X</b>
+</dt><dt><b>RTMPS</b><b> : X</b>
+</dt><dt><b>RTMPT</b><b> : X</b>
+</dt><dt><b>RTMPTE</b><b> : X</b>
+</dt><dt><b>RTMPTS</b><b> : X</b>
+</dt><dt><b>RTP</b><b> : X</b>
+</dt><dt><b>SAMBA</b><b> : E</b>
+</dt><dt><b>SCTP</b><b> : X</b>
+</dt><dt><b>SFTP</b><b> : E</b>
+</dt><dt><b>TCP</b><b> : X</b>
+</dt><dt><b>TLS</b><b> : X</b>
+</dt><dt><b>UDP</b><b> : X</b>
+</dt><dt><b>ZMQ</b><b> : E</b>
+</dt></dl>
  
 
  <tt>&quot;X&quot;</tt> means that the protocol is supported. 
@@ -36805,43 +34999,25 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
 
 <dl>
 <dt><b>Name : Input </b>@tab<b> Output</b>
-</dt><dd>
-</dd><dt><b>ALSA</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>BKTR</b><b> : X </b>@tab
-</dt><dd>
-</dd><dt><b>caca : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DV1394</b><b> : X </b>@tab
-</dt><dd>
-</dd><dt><b>Lavfi virtual device : X </b>@tab
-</dt><dd>
-</dd><dt><b>Linux framebuffer : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>JACK</b><b> : X </b>@tab
-</dt><dd>
-</dd><dt><b>LIBCDIO</b><b> : X</b>
-</dt><dd>
-</dd><dt><b>LIBDC1394</b><b> : X </b>@tab
-</dt><dd>
-</dd><dt><b>OpenAL : X</b>
-</dt><dd>
-</dd><dt><b>OpenGL : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>OSS</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>PulseAudio : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>SDL</b><b> : </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>Video4Linux2 : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>VfW capture : X </b>@tab
-</dt><dd>
-</dd><dt><b>X11 grabbing : X </b>@tab
-</dt><dd>
-</dd><dt><b>Win32 grabbing : X </b>@tab
-</dt><dd></dd></dl>
+</dt><dt><b>ALSA</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>BKTR</b><b> : X </b>@tab
+</dt><dt><b>caca : </b>@tab<b> X</b>
+</dt><dt><b>DV1394</b><b> : X </b>@tab
+</dt><dt><b>Lavfi virtual device : X </b>@tab
+</dt><dt><b>Linux framebuffer : X </b>@tab<b> X</b>
+</dt><dt><b>JACK</b><b> : X </b>@tab
+</dt><dt><b>LIBCDIO</b><b> : X</b>
+</dt><dt><b>LIBDC1394</b><b> : X </b>@tab
+</dt><dt><b>OpenAL : X</b>
+</dt><dt><b>OpenGL : </b>@tab<b> X</b>
+</dt><dt><b>OSS</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>PulseAudio : X </b>@tab<b> X</b>
+</dt><dt><b>SDL</b><b> : </b>@tab<b> X</b>
+</dt><dt><b>Video4Linux2 : X </b>@tab<b> X</b>
+</dt><dt><b>VfW capture : X </b>@tab
+</dt><dt><b>X11 grabbing : X </b>@tab
+</dt><dt><b>Win32 grabbing : X </b>@tab
+</dt></dl>
  
 
  <tt>&quot;X&quot;</tt> means that input/output is supported. <a NAME="lb^N">&nbsp;</a>
@@ -36850,19 +35026,13 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
 
 <dl>
 <dt><b>Codec/format : Read </b>@tab<b> Write</b>
-</dt><dd>
-</dd><dt><b>AVI</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>DV</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>GXF</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MOV</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MPEG1/2</b><b> : X </b>@tab<b> X</b>
-</dt><dd>
-</dd><dt><b>MXF</b><b> : X </b>@tab<b> X</b>
-</dt><dd></dd></dl>
+</dt><dt><b>AVI</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>DV</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>GXF</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>MOV</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>MPEG1/2</b><b> : X </b>@tab<b> X</b>
+</dt><dt><b>MXF</b><b> : X </b>@tab<b> X</b>
+</dt></dl>
  <a NAME="lb^O">&nbsp;</a>
 
 <h2>SEE ALSO</h2>
@@ -36880,110 +35050,36 @@ movie = dvd.vob : s = v : 0 + #0x81 [video][audio]
 
 
 <dt><a HREF="#lbDW">SUBTITLES ENCODERS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbDY">BITSTREAM FILTERS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbFH">FORMAT OPTIONS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbFJ">DEMUXERS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbGD">MUXERS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbHJ">METADATA</a>
-</dt><dd>
-</dd><dt><a HREF="#lbHK">PROTOCOL OPTIONS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbHL">PROTOCOLS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbJC">DEVICE OPTIONS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbJD">INPUT DEVICES</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbJZ">OUTPUT DEVICES</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbKM">RESAMPLER OPTIONS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbKN">SCALER OPTIONS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbKO">FILTERING INTRODUCTION</a>
-</dt><dd>
-</dd><dt><a HREF="#lbKP">GRAPH</a>
-</dt><dd>
-</dd><dt><a HREF="#lbKQ">FILTERGRAPH DESCRIPTION</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbKT">TIMELINE EDITING</a>
-</dt><dd>
-</dd><dt><a HREF="#lbKU">CHANGING OPTIONS AT RUNTIME WITH A COMMAND</a>
-</dt><dd>
-</dd><dt><a HREF="#lbKV">OPTIONS FOR FILTERS WITH SEVERAL INPUTS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbKW">AUDIO FILTERS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbOY">AUDIO SOURCES</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbPI">AUDIO SINKS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbPL">VIDEO FILTERS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbZM">OPENCL VIDEO FILTERS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lb[E">VAAPI VIDEO FILTERS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lb[G">VIDEO SOURCES</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lb[S">VIDEO SINKS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lb[V">MULTIMEDIA FILTERS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lb]A">MULTIMEDIA SOURCES</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lb]D">EXTERNAL LIBRARIES</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lb^F">SUPPORTED FILE FORMATS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lb^O">SEE ALSO</a>
-</dt><dd>
-</dd><dt><a HREF="#lb^P">AUTHORS</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbDY">BITSTREAM FILTERS</a>
+</dt><dt><a HREF="#lbFH">FORMAT OPTIONS</a>
+</dt><dt><a HREF="#lbFJ">DEMUXERS</a>
+</dt><dt><a HREF="#lbGD">MUXERS</a>
+</dt><dt><a HREF="#lbHJ">METADATA</a>
+</dt><dt><a HREF="#lbHK">PROTOCOL OPTIONS</a>
+</dt><dt><a HREF="#lbHL">PROTOCOLS</a>
+</dt><dt><a HREF="#lbJC">DEVICE OPTIONS</a>
+</dt><dt><a HREF="#lbJD">INPUT DEVICES</a>
+</dt><dt><a HREF="#lbJZ">OUTPUT DEVICES</a>
+</dt><dt><a HREF="#lbKM">RESAMPLER OPTIONS</a>
+</dt><dt><a HREF="#lbKN">SCALER OPTIONS</a>
+</dt><dt><a HREF="#lbKO">FILTERING INTRODUCTION</a>
+</dt><dt><a HREF="#lbKP">GRAPH</a>
+</dt><dt><a HREF="#lbKQ">FILTERGRAPH DESCRIPTION</a>
+</dt><dt><a HREF="#lbKT">TIMELINE EDITING</a>
+</dt><dt><a HREF="#lbKU">CHANGING OPTIONS AT RUNTIME WITH A COMMAND</a>
+</dt><dt><a HREF="#lbKV">OPTIONS FOR FILTERS WITH SEVERAL INPUTS</a>
+</dt><dt><a HREF="#lbKW">AUDIO FILTERS</a>
+</dt><dt><a HREF="#lbOY">AUDIO SOURCES</a>
+</dt><dt><a HREF="#lbPI">AUDIO SINKS</a>
+</dt><dt><a HREF="#lbPL">VIDEO FILTERS</a>
+</dt><dt><a HREF="#lbZM">OPENCL VIDEO FILTERS</a>
+</dt><dt><a HREF="#lb[E">VAAPI VIDEO FILTERS</a>
+</dt><dt><a HREF="#lb[G">VIDEO SOURCES</a>
+</dt><dt><a HREF="#lb[S">VIDEO SINKS</a>
+</dt><dt><a HREF="#lb[V">MULTIMEDIA FILTERS</a>
+</dt><dt><a HREF="#lb]A">MULTIMEDIA SOURCES</a>
+</dt><dt><a HREF="#lb]D">EXTERNAL LIBRARIES</a>
+</dt><dt><a HREF="#lb^F">SUPPORTED FILE FORMATS</a>
+</dt><dt><a HREF="#lb^O">SEE ALSO</a>
+</dt><dt><a HREF="#lb^P">AUTHORS</a>
+</dt></dl>

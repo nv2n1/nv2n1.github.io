@@ -4,6 +4,7 @@ name: "stdexperimentalrangesboolean"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesboolean/"
+description: "std::experimental::ranges::Boolean - std::experimental::ranges::Boolean"
 ---
 
 std::experimental::ranges::Boolean - std::experimental::ranges::Boolean

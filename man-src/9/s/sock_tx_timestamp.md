@@ -4,6 +4,7 @@ name: "sock_tx_timestamp"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sock_tx_timestamp/"
+description: "sock_tx_timestamp - checks whether the outgoing packet is to be time stamped"
 ---
 
 sock_tx_timestamp - checks whether the outgoing packet is to be time stamped
@@ -15,7 +16,7 @@ sock_tx_timestamp - checks whether the outgoing packet is to be time stamped
 <h2>Arguments</h2>
 
 <i>sk</i>
-<dl><dd></dd><dd>socket sending this packet</dd></dl>
+<dl><dd>socket sending this packet</dd></dl>
  
 
  <i>tsflags</i>

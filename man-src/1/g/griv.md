@@ -17,11 +17,11 @@ description: "griv – Gtk RIVchat"
  <a rel="nofollow" href="http://akolacz.googlepages.com/RivChat-specyfikacja.PDF">http://akolacz.googlepages.com/RivChat-specyfikacja.PDF</a> </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-n</code>, <code>&#8211;nick</code> NICK</dt>
+<dt><code>-n</code>, <code>--nick</code> NICK</dt>
 <dd> set nickname for the chat. Your standard nickname is your linux nickname</dd>
-<dt><code>-u</code>, <code>&#8211;user</code> USER</dt>
+<dt><code>-u</code>, <code>--user</code> USER</dt>
 <dd> set your username. Your standard username is your linux nickname and will shown as username [at] hostname</dd>
-<dt><code>-p</code>, <code>&#8211;port</code> PORT</dt>
+<dt><code>-p</code>, <code>--port</code> PORT</dt>
 <dd> set a port. The standard port for griv and other chats based on rivchat is 16127 </dd>
 </dl>
 <h2>EXAMPLES</h2>

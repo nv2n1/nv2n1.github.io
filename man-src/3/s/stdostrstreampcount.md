@@ -4,6 +4,7 @@ name: "stdostrstreampcount"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdostrstreampcount/"
+description: "std::ostrstream::pcount - std::ostrstream::pcount"
 ---
 
 std::ostrstream::pcount - std::ostrstream::pcount
@@ -42,10 +43,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;The size of the output is 11 and it holds &quot;Test: 1.23&quot; 
-&nbsp;<wbr>&nbsp;1.23
+&nbsp;&nbsp;The size of the output is 11 and it holds &quot;Test: 1.23&quot; 
+&nbsp;&nbsp;1.23
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the next pointer minus the beginning pointer in the output sequence: the number of characters written 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the next pointer minus the beginning pointer in the output sequence: the number of characters written 
 pcount <i>(public member function of std::strstreambuf)</i> 

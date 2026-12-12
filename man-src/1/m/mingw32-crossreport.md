@@ -5,6 +5,7 @@ name: "mingw32-crossreport"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mingw32-crossreport/"
+description: "CrossReport - Analysis tool to help cross-compilation to Windows."
 ---
 
 CrossReport - Analysis tool to help cross-compilation to Windows. 

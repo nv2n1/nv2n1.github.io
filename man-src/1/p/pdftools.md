@@ -15,13 +15,13 @@ description: "pdftools – analyze PDF files, change image colors"
 <p> <code>pdftools</code> analyzes PDF files and changes image colors. It is used by the ConTeXt programs. The image-processing features are not documented here (since I don&#8217;t understand what they do). </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print the available options.</dd>
-<dt><code>&#8211;analyzefile</code></dt>
+<dt><code>--analyzefile</code></dt>
 <dd> Print statistics about each PDF file, including size, number of xforms, annotations, links, etc.</dd>
-<dt><code>&#8211;info</code></dt>
+<dt><code>--info</code></dt>
 <dd> Print, in XML format, information about the PDF files. It gives the number of pages, producer, author, subject, creation date, bounding boxes, &#8230; See also <code><a href="/docs/linux/man/1-pdfinfo/">pdfinfo</a></code>(1).</dd>
-<dt><code>&#8211;countpages</code></dt>
+<dt><code>--countpages</code></dt>
 <dd> Print the number of pages in each PDF file. </dd>
 </dl>
 <h2>SEE ALSO</h2>

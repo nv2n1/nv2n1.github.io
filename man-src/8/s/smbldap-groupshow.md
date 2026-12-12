@@ -4,6 +4,7 @@ name: "smbldap-groupshow"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-smbldap-groupshow/"
+description: "smbldap-groupshow - Display group informations"
 ---
 
 smbldap-groupshow - Display group informations

@@ -4,6 +4,7 @@ name: "stdthis_threadget_id"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdthis_threadget_id/"
+description: "std::this_thread::get_id - std::this_thread::get_id"
 ---
 
 std::this_thread::get_id - std::this_thread::get_id
@@ -48,10 +49,10 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;thread 0x2384b312 sleeping... 
-&nbsp;<wbr>&nbsp;thread 0x228a10fc sleeping...
+&nbsp;&nbsp;thread 0x2384b312 sleeping... 
+&nbsp;&nbsp;thread 0x228a10fc sleeping...
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the id of the thread 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the id of the thread 
 get_id <i>(public member function of std::thread)</i> 

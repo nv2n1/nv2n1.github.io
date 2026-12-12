@@ -13,8 +13,7 @@ description: "skb_availroom – bytes at buffer end"
 <h2>Arguments</h2>
 <p><i>skb</i></p>
 <dl>
-<dd>
-</dd><dd>buffer to check</dd></dl>
+<dd>buffer to check</dd></dl>
 <h2>Description</h2>
 <p>Return the number of bytes of free space at the tail of an sk_buff allocated by <code>sk_stream_alloc</code></p>
 <h2>Copyright</h2>

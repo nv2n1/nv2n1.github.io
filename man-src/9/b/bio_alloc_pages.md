@@ -4,6 +4,7 @@ name: "bio_alloc_pages"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bio_alloc_pages/"
+description: "bio_alloc_pages - allocates a single page for each bvec in a bio"
 ---
 
 bio_alloc_pages - allocates a single page for each bvec in a bio
@@ -15,7 +16,7 @@ bio_alloc_pages - allocates a single page for each bvec in a bio
 <h2>Arguments</h2>
 
 <i>bio</i>
-<dl><dd></dd><dd>bio to allocate pages for</dd></dl>
+<dl><dd>bio to allocate pages for</dd></dl>
  
 
  <i>gfp_mask</i>

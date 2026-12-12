@@ -4,6 +4,7 @@ name: "snd_soc_remove_dai_link"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_remove_dai_link/"
+description: "snd_soc_remove_dai_link - Remove a DAI link from the list"
 ---
 
 snd_soc_remove_dai_link - Remove a DAI link from the list
@@ -15,7 +16,7 @@ snd_soc_remove_dai_link - Remove a DAI link from the list
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>The ASoC card that owns the link</dd></dl>
+<dl><dd>The ASoC card that owns the link</dd></dl>
  
 
  <i>dai_link</i>

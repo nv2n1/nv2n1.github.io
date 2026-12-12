@@ -13,8 +13,7 @@ description: "pci_try_set_mwi – enables memory-write-invalidate PCI transactio
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the PCI device for which MWI is enabled</dd></dl>
+<dd>the PCI device for which MWI is enabled</dd></dl>
 <h2>Description</h2>
 <p>Enables the Memory-Write-Invalidate transaction in <code>PCI_COMMAND</code>. Callers are not required to check the return value.</p>
 <h2>Return</h2>

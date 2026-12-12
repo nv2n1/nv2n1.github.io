@@ -4,6 +4,7 @@ name: "d_exact_alias"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-d_exact_alias/"
+description: "d_exact_alias - find and hash an exact unhashed alias"
 ---
 
 d_exact_alias - find and hash an exact unhashed alias
@@ -15,7 +16,7 @@ d_exact_alias - find and hash an exact unhashed alias
 <h2>Arguments</h2>
 
 <i>entry</i>
-<dl><dd></dd><dd>dentry to add</dd></dl>
+<dl><dd>dentry to add</dd></dl>
  
 
  <i>inode</i>

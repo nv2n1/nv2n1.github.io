@@ -165,10 +165,8 @@ description: "fpc – Free Pascal Compiler (FPC) binary"
 <dd> set the default calling convention to XXX.</dd>
 <dt><code>-CD</code></dt>
 <dd> Create dynamic library.</dd>
-<dt>
-</dt><dt><code>-Ce</code></dt>
-<dd>
-</dd><dd> Compile using emulated floating point instructions.</dd>
+<dt><code>-Ce</code></dt>
+<dd> Compile using emulated floating point instructions.</dd>
 <dt><code>-Cfxxx</code></dt>
 <dd> Set the used floating point instruction set to xxx.</dd>
 <dt><code>-Cg</code></dt>

@@ -4,6 +4,7 @@ name: "sge_qstat"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-sge_qstat/"
+description: "sge_qstat - xxQS_NAMExx default qstat file format"
 ---
 
 sge_qstat - xxQS_NAMExx default qstat file format

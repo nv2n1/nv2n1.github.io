@@ -15,8 +15,7 @@ description: "COMMIT – commit the current transaction"
 <h2>Parameters</h2>
 <dl>
 <dt><code>WORK</code></dt>
-<dd>
-</dd><dt><code>TRANSACTION</code></dt>
+<dt><code>TRANSACTION</code></dt>
 <dd>Optional key words. They have no effect.</dd></dl>
 <h2>Notes</h2>
 <p>Use ROLLBACK [<code><a href="/docs/linux/man/7-rollback/">rollback</a></code>(7)] to abort a transaction. </p>

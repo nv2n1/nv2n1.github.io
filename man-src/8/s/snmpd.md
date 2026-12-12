@@ -30,7 +30,7 @@ description: "snmpd – daemon to respond to SNMP request packets."
 <dd>Do not fork() from the calling shell.</dd>
 <dt><code>-g </code><i>GID</i></dt>
 <dd>Change to the numerical group ID <i>GID</i> after opening listening sockets.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Display a brief usage message and then exit.</dd>
 <dt><code>-H</code></dt>
 <dd>Display a list of configuration file directives understood by the agent and then exit.</dd>
@@ -55,7 +55,7 @@ description: "snmpd – daemon to respond to SNMP request packets."
 <dd>Change to the user ID <i>UID</i> (which can be given in numerical or textual form) after opening listening sockets.</dd>
 <dt><code>-U</code></dt>
 <dd>Instructs the agent to not remove its pid file (see the <code>-p</code> option) on shutdown. Overrides the leave_pidfile token in the <i>snmpd.conf</i> file, see <i><a href="/docs/linux/man/5-snmpd-conf/">snmpd.conf</a>(5).</i></dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd>Print version information for the agent and then exit.</dd>
 <dt><code>-V</code></dt>
 <dd>Symbolically dump SNMP transactions.</dd>
@@ -71,8 +71,7 @@ description: "snmpd – daemon to respond to SNMP request packets."
 <dd>[&lt;transport-specifier&gt;:]&lt;transport-address&gt;</dd></dl>
 <p> At its simplest, a listening address may consist only of a port number, in which case <code>snmpd</code> listens on that UDP port on all IPv4 interfaces. Otherwise, the &lt;transport-address&gt; part of the specification is parsed according to the following table:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>&lt;transport-specifier&gt;</code></dt>
 <dd><code>&lt;transport-address&gt; format</code></dd>
 <dt>udp <i>(default)</i></dt>
@@ -117,8 +116,7 @@ description: "snmpd – daemon to respond to SNMP request packets."
 <p> Note that not all the transport domains listed above will always be available; for instance, hosts with no IPv6 support will not be able to use udp6 transport addresses, and attempts to do so will result in the error &quot;Error opening specified endpoint&quot;. Likewise, since AAL5 PVC support is only currently available on Linux, it will fail with the same error on other platforms.</p>
 <h2>Transport Specific Notes</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>ssh</dt>
 <dd>The SSH transport, on the server side, is actually just a unix named pipe that can be connected to via a ssh subsystem configured in the main ssh server. The pipe location (configurable with the sshtosnmpsocket token in snmp.conf) is <i>/var/net-snmp/sshtosnmp.</i> Packets should be submitted to it via the sshtosnmp application, which also sends the user ID as well when starting the connection. The TSM security model should be used when packets should process it.</dd>
 <dd>The <i>sshtosnmp</i> command knows how to connect to this pipe and talk to it. It should be configured in the <i>OpenSSH sshd</i> configuration file (which is normally <i>/etc/ssh/sshd_config</i> using the following configuration line:</dd>
@@ -137,8 +135,7 @@ description: "snmpd – daemon to respond to SNMP request packets."
 <dt><code>/etc/snmp/snmp.conf</code></dt>
 <dd>Common configuration for the agent and applications. See <i><a href="/docs/linux/man/5-snmp-conf/">snmp.conf</a>(5)</i> for details.</dd>
 <dt><code>/etc/snmp/snmpd.conf</code></dt>
-<dd>
-</dd><dt><code>/etc/snmp/snmpd.local.conf</code></dt>
+<dt><code>/etc/snmp/snmpd.local.conf</code></dt>
 <dd>Agent-specific configuration. See <i><a href="/docs/linux/man/5-snmpd-conf/">snmpd.conf</a>(5)</i> for details. These files are optional and may be used to configure access control, trap generation, subagent protocols and much else besides.</dd>
 <dd>In addition to these two configuration files in /etc/snmp, the agent will read any files with the names <i>snmpd.conf</i> and <i>snmpd.local.conf</i> in a colon separated path specified in the SNMPCONFPATH environment variable.</dd>
 <dt><code>/usr/share/snmp/mibs/</code></dt>

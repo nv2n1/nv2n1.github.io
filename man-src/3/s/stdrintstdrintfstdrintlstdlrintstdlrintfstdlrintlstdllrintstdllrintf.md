@@ -39,11 +39,11 @@ long long llrint ( IntegralType arg ); <code>(12)</code> <i>(since C++11)</i><br
 <p>Errors are reported as specified in math_errhandling.<br/>
 If the result of std::lrint or std::llrint is outside the range representable by the return type, a domain error or a range error may occur.<br/>
 If the implementation supports IEEE floating-point arithmetic (IEC 60559), </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;For the std::rint function: </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For the std::rint function: </p>
 <p>* If arg is ±∞, it is returned, unmodified<br/>
 * If arg is ±0, it is returned, unmodified<br/>
 * If arg is NaN, NaN is returned </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;For std::lrint and std::llrint functions: </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For std::lrint and std::llrint functions: </p>
 <p>* If arg is ±∞, FE_INVALID is raised and an implementation-defined value is returned<br/>
 * If the result of the rounding is outside the range of the return type, FE_INVALID is raised and an implementation-defined value is returned<br/>
 * If arg is NaN, FE_INVALID is raised and an implementation-defined value is returned</p>
@@ -119,38 +119,38 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;rounding to nearest (halfway cases to even):<br/>
-&nbsp;<wbr>&nbsp;rint(+2.3) = 2 rint(+2.5) = 2 rint(+3.5) = 4<br/>
-&nbsp;<wbr>&nbsp;rint(-2.3) = -2 rint(-2.5) = -2 rint(-3.5) = -4<br/>
-&nbsp;<wbr>&nbsp;rounding down:<br/>
-&nbsp;<wbr>&nbsp;rint(+2.3) = 2 rint(+2.5) = 2 rint(+3.5) = 3<br/>
-&nbsp;<wbr>&nbsp;rint(-2.3) = -3 rint(-2.5) = -3 rint(-3.5) = -4<br/>
-&nbsp;<wbr>&nbsp;rounding down with lrint<br/>
-&nbsp;<wbr>&nbsp;lrint(+2.3) = 2 lrint(+2.5) = 2 lrint(+3.5) = 3<br/>
-&nbsp;<wbr>&nbsp;lrint(-2.3) = -3 lrint(-2.5) = -3 lrint(-3.5) = -4<br/>
-&nbsp;<wbr>&nbsp;lrint(-0.0) = 0<br/>
-&nbsp;<wbr>&nbsp;lrint(-Inf) = -9223372036854775808<br/>
-&nbsp;<wbr>&nbsp;std::rint(0.1) = 0<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FE_INEXACT was raised<br/>
-&nbsp;<wbr>&nbsp;std::lrint(LONG_MIN-2048.0) = -9223372036854775808<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;FE_INVALID was raised</p>
+<p>&nbsp;&nbsp;rounding to nearest (halfway cases to even):<br/>
+&nbsp;&nbsp;rint(+2.3) = 2 rint(+2.5) = 2 rint(+3.5) = 4<br/>
+&nbsp;&nbsp;rint(-2.3) = -2 rint(-2.5) = -2 rint(-3.5) = -4<br/>
+&nbsp;&nbsp;rounding down:<br/>
+&nbsp;&nbsp;rint(+2.3) = 2 rint(+2.5) = 2 rint(+3.5) = 3<br/>
+&nbsp;&nbsp;rint(-2.3) = -3 rint(-2.5) = -3 rint(-3.5) = -4<br/>
+&nbsp;&nbsp;rounding down with lrint<br/>
+&nbsp;&nbsp;lrint(+2.3) = 2 lrint(+2.5) = 2 lrint(+3.5) = 3<br/>
+&nbsp;&nbsp;lrint(-2.3) = -3 lrint(-2.5) = -3 lrint(-3.5) = -4<br/>
+&nbsp;&nbsp;lrint(-0.0) = 0<br/>
+&nbsp;&nbsp;lrint(-Inf) = -9223372036854775808<br/>
+&nbsp;&nbsp;std::rint(0.1) = 0<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FE_INEXACT was raised<br/>
+&nbsp;&nbsp;std::lrint(LONG_MIN-2048.0) = -9223372036854775808<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FE_INVALID was raised</p>
 <h2>See also</h2>
 <p>trunc<br/>
 truncf<br/>
 truncl nearest integer not greater in magnitude than the given value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 nearbyint<br/>
 nearbyintf<br/>
 nearbyintl nearest integer using current rounding mode<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 fegetround<br/>
 fesetround gets or sets rounding direction<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

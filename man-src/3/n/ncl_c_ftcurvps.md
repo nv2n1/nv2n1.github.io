@@ -4,11 +4,12 @@ name: "ncl_c_ftcurvps"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_ftcurvps/"
+description: "c_ftcurvps - compute a smoothing spline for periodic functions."
 ---
 
 c_ftcurvps - compute a smoothing spline for periodic functions.
 <h2>Function Prototype</h2>int c_ftcurvps (int, float [], float [], float, int, float [], int, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>float&nbsp;<wbr>[], float&nbsp;<wbr>[]);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;float&nbsp;[], float&nbsp;[]);
 <h2>Synopsis</h2>int c_ftcurvps (n, xi, yi, p, dflg, d, m, xo, yo);
 <h2>Description</h2><dl COMPACT><dt>n
 </dt><dd>The number of input data points. (n &gt; 1)

@@ -10,31 +10,31 @@ description: "shuf – generate random permutations"
 
 <p> shuf &#8211; generate random permutations </p>
 <h2>SYNOPSIS</h2>
-<p> <code>shuf</code> [<i>,OPTION/</i>]&#8230; [<i>,FILE/</i>]<br/>
- <code>shuf</code> <i>,-e /</i>[<i>,OPTION/</i>]&#8230; [<i>,ARG/</i>]&#8230;<br/>
- <code>shuf</code> <i>,-i LO-HI /</i>[<i>,OPTION/</i>]&#8230;</p>
+<p> <code>shuf</code> [<i>OPTION</i>]&#8230; [<i>FILE</i>]<br/>
+ <code>shuf</code> <i>-e </i>[<i>OPTION</i>]&#8230; [<i>ARG</i>]&#8230;<br/>
+ <code>shuf</code> <i>-i LO-HI </i>[<i>OPTION</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Write a random permutation of the input lines to standard output. </p>
 <p> With no FILE, or when FILE is -, read standard input. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-e</code>, <code>&#8211;echo</code></dt>
+<dt><code>-e</code>, <code>--echo</code></dt>
 <dd> treat each ARG as an input line</dd>
-<dt><code>-i</code>, <code>&#8211;input-range</code>=<i>,LO-HI/</i></dt>
+<dt><code>-i</code>, <code>--input-range</code>=<i>LO-HI</i></dt>
 <dd> treat each number LO through HI as an input line</dd>
-<dt><code>-n</code>, <code>&#8211;head-count</code>=<i>,COUNT/</i></dt>
+<dt><code>-n</code>, <code>--head-count</code>=<i>COUNT</i></dt>
 <dd> output at most COUNT lines</dd>
-<dt><code>-o</code>, <code>&#8211;output</code>=<i>,FILE/</i></dt>
+<dt><code>-o</code>, <code>--output</code>=<i>FILE</i></dt>
 <dd> write result to FILE instead of standard output</dd>
-<dt><code>&#8211;random-source</code>=<i>,FILE/</i></dt>
+<dt><code>--random-source</code>=<i>FILE</i></dt>
 <dd> get random bytes from FILE</dd>
-<dt><code>-r</code>, <code>&#8211;repeat</code></dt>
+<dt><code>-r</code>, <code>--repeat</code></dt>
 <dd> output lines can be repeated</dd>
-<dt><code>-z</code>, <code>&#8211;zero-terminated</code></dt>
+<dt><code>-z</code>, <code>--zero-terminated</code></dt>
 <dd> line delimiter is NUL, not newline</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Paul Eggert.</p>

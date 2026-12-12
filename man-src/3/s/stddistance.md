@@ -4,6 +4,7 @@ name: "stddistance"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddistance/"
+description: "std::distance - std::distance"
 ---
 
 std::distance - std::distance
@@ -57,13 +58,13 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;distance(first, last) = 3 
-&nbsp;<wbr>&nbsp;distance(last, first) = -3
+&nbsp;&nbsp;distance(first, last) = 3 
+&nbsp;&nbsp;distance(last, first) = -3
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;advances an iterator by given distance 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;advances an iterator by given distance 
 advance <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the number of elements satisfying specific criteria 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the number of elements satisfying specific criteria 
 count <i>(function template)</i> 
 count_if 

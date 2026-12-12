@@ -4,6 +4,7 @@ name: "skb_postpull_rcsum"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_postpull_rcsum/"
+description: "skb_postpull_rcsum - update checksum for received skb after pull"
 ---
 
 skb_postpull_rcsum - update checksum for received skb after pull
@@ -15,7 +16,7 @@ skb_postpull_rcsum - update checksum for received skb after pull
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to update</dd></dl>
+<dl><dd>buffer to update</dd></dl>
  
 
  <i>start</i>

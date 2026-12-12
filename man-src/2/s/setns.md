@@ -56,32 +56,22 @@ int setns(int fd, int nstype);
 <dl>
 <dt>User namespaces</dt>
 <dd> A process reassociating itself with a user namespace must have the <code>CAP_SYS_ADMIN</code> capability in the target user namespace. (This necessarily implies that it is only possible to join a descendant user namespace.) Upon successfully joining a user namespace, a process is granted all capabilities in that namespace, regardless of its user and group IDs.</dd>
-<dt>
-</dt><dd> A multithreaded process may not change user namespace with <code>setns</code>().</dd>
-<dt>
-</dt><dd> It is not permitted to use <code>setns</code>() to reenter the caller&#8217;s current user namespace. This prevents a caller that has dropped capabilities from regaining those capabilities via a call to <code>setns</code>().</dd>
-<dt>
-</dt><dd> For security reasons, a process can&#8217;t join a new user namespace if it is sharing filesystem-related attributes (the attributes whose sharing is controlled by the <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) <code>CLONE_FS</code> flag) with another process.</dd>
-<dt>
-</dt><dd> For further details on user namespaces, see <code><a href="/docs/linux/man/7-user_namespaces/">user_namespaces</a></code>(7).</dd>
+<dd> A multithreaded process may not change user namespace with <code>setns</code>().</dd>
+<dd> It is not permitted to use <code>setns</code>() to reenter the caller&#8217;s current user namespace. This prevents a caller that has dropped capabilities from regaining those capabilities via a call to <code>setns</code>().</dd>
+<dd> For security reasons, a process can&#8217;t join a new user namespace if it is sharing filesystem-related attributes (the attributes whose sharing is controlled by the <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) <code>CLONE_FS</code> flag) with another process.</dd>
+<dd> For further details on user namespaces, see <code><a href="/docs/linux/man/7-user_namespaces/">user_namespaces</a></code>(7).</dd>
 <dt>Mount namespaces</dt>
 <dd> Changing the mount namespace requires that the caller possess both <code>CAP_SYS_CHROOT</code> and <code>CAP_SYS_ADMIN</code> capabilities in its own user namespace and <code>CAP_SYS_ADMIN</code> in the user namespace that owns the target mount namespace.</dd>
-<dt>
-</dt><dd> A process can&#8217;t join a new mount namespace if it is sharing filesystem-related attributes (the attributes whose sharing is controlled by the <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) <code>CLONE_FS</code> flag) with another process.</dd>
-<dt>
-</dt><dd> See <code><a href="/docs/linux/man/7-user_namespaces/">user_namespaces</a></code>(7) for details on the interaction of user namespaces and mount namespaces.</dd>
+<dd> A process can&#8217;t join a new mount namespace if it is sharing filesystem-related attributes (the attributes whose sharing is controlled by the <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2) <code>CLONE_FS</code> flag) with another process.</dd>
+<dd> See <code><a href="/docs/linux/man/7-user_namespaces/">user_namespaces</a></code>(7) for details on the interaction of user namespaces and mount namespaces.</dd>
 <dt>PID namespaces</dt>
 <dd> In order to reassociate itself with a new PID namespace, the caller must have the <code>CAP_SYS_ADMIN</code> capability both in its own user namespace and in the user namespace that owns the target PID namespace.</dd>
-<dt>
-</dt><dd> Reassociating the PID namespace has somewhat different from other namespace types. Reassociating the calling thread with a PID namespace changes only the PID namespace that subsequently created child processes of the caller will be placed in; it does not change the PID namespace of the caller itself.</dd>
-<dt>
-</dt><dd> Reassociating with a PID namespace is allowed only if the target PID namespace is a descendant (child, grandchild, etc.) of, or is the same as, the current PID namespace of the caller.</dd>
-<dt>
-</dt><dd> For further details on PID namespaces, see <code><a href="/docs/linux/man/7-pid_namespaces/">pid_namespaces</a></code>(7).</dd>
+<dd> Reassociating the PID namespace has somewhat different from other namespace types. Reassociating the calling thread with a PID namespace changes only the PID namespace that subsequently created child processes of the caller will be placed in; it does not change the PID namespace of the caller itself.</dd>
+<dd> Reassociating with a PID namespace is allowed only if the target PID namespace is a descendant (child, grandchild, etc.) of, or is the same as, the current PID namespace of the caller.</dd>
+<dd> For further details on PID namespaces, see <code><a href="/docs/linux/man/7-pid_namespaces/">pid_namespaces</a></code>(7).</dd>
 <dt>Cgroup namespaces</dt>
 <dd> In order to reassociate itself with a new cgroup namespace, the caller must have the <code>CAP_SYS_ADMIN</code> capability both in its own user namespace and in the user namespace that owns the target cgroup namespace.</dd>
-<dt>
-</dt><dd> Using <code>setns</code>() to change the caller&#8217;s cgroup namespace does not change the caller&#8217;s cgroup memberships.</dd>
+<dd> Using <code>setns</code>() to change the caller&#8217;s cgroup namespace does not change the caller&#8217;s cgroup memberships.</dd>
 <dt>Network, IPC, time, and UTS namespaces</dt>
 <dd> In order to reassociate itself with a new network, IPC, time, or UTS namespace, the caller must have the <code>CAP_SYS_ADMIN</code> capability both in its own user namespace and in the user namespace that owns the target namespace.</dd></dl>
 <h2>RETURN VALUE</h2>
@@ -94,8 +84,7 @@ int setns(int fd, int nstype);
 <dd> <i>fd</i> refers to a namespace whose type does not match that specified in <i>nstype</i>.</dd>
 <dt><code>EINVAL</code></dt>
 <dd> There is problem with reassociating the thread with the specified namespace.</dd>
-<dt>
-</dt><dd> <code>EINVAL</code> The caller tried to join an ancestor (parent, grandparent, and so on) PID namespace.</dd>
+<dd> <code>EINVAL</code> The caller tried to join an ancestor (parent, grandparent, and so on) PID namespace.</dd>
 <dt><code>EINVAL</code></dt>
 <dd> The caller attempted to join the user namespace in which it is already a member.</dd>
 <dt><code>EINVAL</code></dt>
@@ -127,24 +116,24 @@ int setns(int fd, int nstype);
 <h3>Program source</h3>
 <p> #define _GNU_SOURCE #include &lt;fcntl.h&gt; #include &lt;sched.h&gt; #include &lt;unistd.h&gt; #include &lt;stdlib.h&gt; #include &lt;stdio.h&gt; </p>
 <p> #define errExit(msg) do { perror(msg); exit(EXIT_FAILURE); \<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;while&nbsp;(0) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;while&nbsp;(0) </p>
 <p> int main(int argc, char *argv[]) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int fd; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(argc&nbsp;&lt;&nbsp;3)&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;%s&nbsp;/proc/PID/ns/FILE cmd args&#8230;
+&nbsp;&nbsp;&nbsp;&nbsp;int fd; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(argc&nbsp;&lt;&nbsp;3)&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;%s&nbsp;/proc/PID/ns/FILE cmd args&#8230;
 &quot;, argv[0]);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;} </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Get file descriptor for namespace;&nbsp;the file descriptor is opened<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;with O_CLOEXEC so as to ensure that it is not inherited by the<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;program that is later executed.&nbsp;*/ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fd&nbsp;=&nbsp;open(argv[1], O_RDONLY | O_CLOEXEC);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(fd&nbsp;==&nbsp;-1)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;open&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(setns(fd, 0)&nbsp;==&nbsp;-1)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Join that namespace&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;setns&quot;); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;execvp(argv[2],&nbsp;&amp;argv[2]);&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Execute a command in namespace&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errExit(&quot;execvp&quot;); }</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;} </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Get file descriptor for namespace;&nbsp;the file descriptor is opened<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;with O_CLOEXEC so as to ensure that it is not inherited by the<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;program that is later executed.&nbsp;*/ </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;fd&nbsp;=&nbsp;open(argv[1], O_RDONLY | O_CLOEXEC);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(fd&nbsp;==&nbsp;-1)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;open&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(setns(fd, 0)&nbsp;==&nbsp;-1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Join that namespace&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;setns&quot;); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;execvp(argv[2],&nbsp;&amp;argv[2]);&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Execute a command in namespace&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;errExit(&quot;execvp&quot;); }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-nsenter/">nsenter</a></code>(1), <code><a href="/docs/linux/man/2-clone/">clone</a></code>(2), <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2), <code><a href="/docs/linux/man/2-unshare/">unshare</a></code>(2), <code><a href="/docs/linux/man/2-vfork/">vfork</a></code>(2), <code><a href="/docs/linux/man/7-namespaces/">namespaces</a></code>(7), <code><a href="/docs/linux/man/7-unix/">unix</a></code>(7)</p>
 <h2>COLOPHON</h2>

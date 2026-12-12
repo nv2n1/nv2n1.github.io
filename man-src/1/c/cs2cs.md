@@ -11,7 +11,7 @@ description: "cs2cs – cartographic coordinate system filter"
 <p> cs2cs &#8211; cartographic coordinate system filter</p>
 <h2>SYNOPSIS</h2>
 <p> <code>cs2cs</code> [ <code>-eEfIlrstvwW</code> [ <i>args</i> ] ] [ <code>+opts[=arg]</code> ] </p>
-<p>[&nbsp;<wbr><code>+to</code>&nbsp;<wbr>[<code>+opts</code>[<code>=arg</code>]]&nbsp;<wbr>] file[s]</p>
+<p>[&nbsp;<code>+to</code>&nbsp;[<code>+opts</code>[<code>=arg</code>]]&nbsp;] file[s]</p>
 <h2>DESCRIPTION</h2>
 <p> <i>Cs2cs</i> performs transformation between the source and destination cartographic coordinate system on a set of input points. The coordinate system transformation can include translation between projected and geographic coordinates as well as the application of datum shifts. </p>
 <p> The following control parameters can appear in any order:</p>
@@ -44,19 +44,17 @@ description: "cs2cs – cartographic coordinate system filter"
 <h2>EXAMPLE</h2>
 <p> The following script</p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr><tt>cs2cs&nbsp;<wbr>+proj=latlong&nbsp;<wbr>+datum=NAD83&nbsp;<wbr><br/>
-&nbsp;<wbr>+to&nbsp;<wbr>+proj=utm&nbsp;<wbr>+zone=10&nbsp;<wbr>+datum=NAD27 -r&nbsp;<wbr>&lt;&lt;EOF<br/>
-&nbsp;<wbr>45d15'33.1&quot;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>111.5W</dd>
-<p>&nbsp;<wbr>45d15.551666667N<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-111d30</p>
-<p>&nbsp;<wbr>+45.25919444444<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>111d30'000w</p>
-<p>&nbsp;<wbr>EOF</tt></dl>
+<dd>
+&nbsp;<tt>cs2cs&nbsp;+proj=latlong&nbsp;+datum=NAD83&nbsp;<br/>
+&nbsp;+to&nbsp;+proj=utm&nbsp;+zone=10&nbsp;+datum=NAD27 -r&nbsp;&lt;&lt;EOF<br/>
+&nbsp;45d15'33.1&quot;<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>111.5W</dd>
+<p>&nbsp;45d15.551666667N<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-111d30</p>
+<p>&nbsp;+45.25919444444<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>111d30'000w</p>
+<p>&nbsp;EOF</tt></dl>
 <p> will transform the input NAD83 geographic coordinates into NAD27 coordinates in the UTM projection with zone 10 selected. The geographic values of this example are equivalent and meant as examples of various forms of DMS input. The x-y output data will appear as three lines of:</p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr><tt>1402285.99&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>5076292.42 0.000</dd></dl>
+<dd>
+&nbsp;<tt>1402285.99&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5076292.42 0.000</dd></dl>
 <p> </tt></p>
 <h2>SEE ALSO</h2>
 <p> <code>proj(1U),</code><br/>

@@ -47,7 +47,7 @@ the frame number and the timestamp:
 If set to 2 the representation of the object also includes the number
 of bytes on the wire, number of bytes captured and a little bit more
 <dl><dl><dt><code>verbose:</code>
-</dt><dd></dd></dl></dl></pre>
+</dt></dl></dl></pre>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/3-baseobj/">baseobj</a>(3)</code> </p>
 <h2>Bugs</h2>

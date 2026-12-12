@@ -21,18 +21,17 @@ int fchmodat(int dirfd, const char *pathname, mode_t mode, int flags);
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>fchmod</code>():</p>
 <dl>
-<dt>
-</dt><dd> Since glibc 2.24:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;199309L </dd>
+<dd> Since glibc 2.24:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;199309L </dd>
 <p> Glibc 2.19 to 2.23<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_POSIX_C_SOURCE </p>
+&nbsp;&nbsp;&nbsp;&nbsp;_POSIX_C_SOURCE </p>
 <p> Glibc 2.16 to 2.19:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_BSD_SOURCE ||&nbsp;_POSIX_C_SOURCE </p>
+&nbsp;&nbsp;&nbsp;&nbsp;_BSD_SOURCE ||&nbsp;_POSIX_C_SOURCE </p>
 <p> Glibc 2.12 to 2.16:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_BSD_SOURCE ||&nbsp;_XOPEN_SOURCE&nbsp;&gt;=&nbsp;500 ||<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L </p>
+&nbsp;&nbsp;&nbsp;&nbsp;_BSD_SOURCE ||&nbsp;_XOPEN_SOURCE&nbsp;&gt;=&nbsp;500 ||<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L </p>
 <p> Glibc 2.11 and earlier:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_BSD_SOURCE ||&nbsp;_XOPEN_SOURCE&nbsp;&gt;=&nbsp;500</dl>
+&nbsp;&nbsp;&nbsp;&nbsp;_BSD_SOURCE ||&nbsp;_XOPEN_SOURCE&nbsp;&gt;=&nbsp;500</dl>
 <p> <code>fchmodat</code>():</p>
 <dl>
 <dl>

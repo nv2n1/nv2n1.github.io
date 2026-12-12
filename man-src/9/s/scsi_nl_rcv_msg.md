@@ -13,8 +13,7 @@ description: "scsi_nl_rcv_msg – Receive message handler."
 <h2>Arguments</h2>
 <p><i>skb</i></p>
 <dl>
-<dd>
-</dd><dd>socket receive buffer</dd></dl>
+<dd>socket receive buffer</dd></dl>
 <h2>Description</h2>
 <p>Extracts message from a receive buffer. Validates message header and calls appropriate transport message handler</p>
 <h2>Authors</h2>

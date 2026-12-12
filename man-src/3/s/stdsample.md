@@ -4,6 +4,7 @@ name: "stdsample"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdsample/"
+description: "std::sample - std::sample"
 ---
 
 std::sample - std::sample
@@ -69,12 +70,12 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;five random letters out of abcdefgh : adfgh
+&nbsp;&nbsp;five random letters out of abcdefgh : adfgh
 
 <h2>See also</h2>
 
 random_shuffle 
 shuffle randomly re-orders elements in a range 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(until C++17)</i> 
 <i>(C++11)</i> 

@@ -13,8 +13,7 @@ description: "crypto_blkcipher_setkey – set key for cipher"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>cipher handle</dd></dl>
+<dd>cipher handle</dd></dl>
 <p> <i>key</i></p>
 <dl>
 <dd>buffer holding the key</dd></dl>

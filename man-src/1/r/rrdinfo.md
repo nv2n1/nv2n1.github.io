@@ -10,14 +10,14 @@ description: "rrdinfo – extract header information from an RRD"
 
 <p> rrdinfo &#8211; extract header information from an RRD </p>
 <h2>SYNOPSIS</h2>
-<p> <code>rrdtool</code> <code>info</code> <i>filename</i> [<code>&#8211;daemon</code>&nbsp;<wbr><i>address</i>]</p>
+<p> <code>rrdtool</code> <code>info</code> <i>filename</i> [<code>--daemon</code>&nbsp;<i>address</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>info</code> function prints the header information from an RRD in a parsing friendly format. </p>
 <p> Check rrdcreate if you are uncertain about the meaning of the individual keys.</p>
 <dl>
 <dt><i>filename</i></dt>
 <dd> The name of the <code>RRD</code> you want to examine.</dd>
-<dt><code>&#8211;daemon</code> <i>address</i></dt>
+<dt><code>--daemon</code> <i>address</i></dt>
 <dd> Address of the rrdcached daemon. If specified, a <tt>&quot;flush&quot;</tt> command is sent to the server before reading the RRD files. This allows <code>rrdtool</code> to return fresh data even if the daemon is configured to cache values for a long time. For a list of accepted formats, see the <code>-l</code> option in the rrdcached manual. </dd>
 <pre>
  rrdtool info --daemon unix:/var/run/rrdcached.sock /var/lib/rrd/foo.rrd

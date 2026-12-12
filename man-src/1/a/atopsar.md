@@ -165,8 +165,7 @@ description: "atopsar – Advanced System Activity Report (atop related)"
 <dt><code>clones/s</code></dt>
 <dd> The number of new threads started per second.</dd>
 <dt><code>pexit/s</code></dt>
-<dd>
-</dd><dt><code>curproc</code></dt>
+<dt><code>curproc</code></dt>
 <dd> Total number of processes present in the system.</dd>
 <dt><code>curzomb</code></dt>
 <dd> Number of zombie processes present in the system.</dd>
@@ -480,34 +479,33 @@ description: "atopsar – Advanced System Activity Report (atop related)"
 <h2>EXAMPLES</h2>
 <p> To see today&#8217;s cpu-activity so far (supposed that <code>atop</code> is logging in the background): </p>
 <dl>
-<dt><code>&nbsp;<wbr> atopsar</code></dt>
-<dd></dd></dl>
+<dt><code>&nbsp; atopsar</code></dt>
+</dl>
 <p> To see the memory occupation for June 5, 2012 between 10:00 and 12:30 (supposed that <code>atop</code> has been logging daily in the background): </p>
 <dl>
-<dt><code>&nbsp;<wbr> atopsar -m -r /var/log/atop_20120605 -b 10:00 -e 12:30</code></dt>
+<dt><code>&nbsp; atopsar -m -r /var/log/atop_20120605 -b 10:00 -e 12:30</code></dt>
 <dd>
- &nbsp;<wbr> </dd>
-<p>&nbsp;<wbr>or</p>
-<dt><code>&nbsp;<wbr> atopsar -m -r 20120605 -b 10:00 -e 12:30</code></dt>
+ &nbsp; </dd>
+<p>&nbsp;or</p>
+<dt><code>&nbsp; atopsar -m -r 20120605 -b 10:00 -e 12:30</code></dt>
 <dd>
- &nbsp;<wbr> </dd>
-<p>&nbsp;<wbr>or, suppose it is June 8, 2012 at this moment</p>
-<dt><code>&nbsp;<wbr> atopsar -m -r yyy -b 10:00 -e 12:30</code></dt>
-<dd></dd></dl>
+ &nbsp; </dd>
+<p>&nbsp;or, suppose it is June 8, 2012 at this moment</p>
+<dt><code>&nbsp; atopsar -m -r yyy -b 10:00 -e 12:30</code></dt>
+</dl>
 <p> Write a logfile with <code>atop</code> to record the system behaviour for 30 minutes (30 samples of one minute) and produce all available reports afterwards: </p>
 <dl>
-<dt><code>&nbsp;<wbr> atop -w /tmp/atoplog 60 30</code></dt>
-<dd>
-</dd><dt><code>&nbsp;<wbr> atopsar -A -r /tmp/atoplog</code></dt>
-<dd></dd></dl>
+<dt><code>&nbsp; atop -w /tmp/atoplog 60 30</code></dt>
+<dt><code>&nbsp; atopsar -A -r /tmp/atoplog</code></dt>
+</dl>
 <p> To watch TCP activity evolve for ten minutes (10 samples with sixty seconds interval): </p>
 <dl>
-<dt><code>&nbsp;<wbr> atopsar -t 60 10</code></dt>
-<dd></dd></dl>
+<dt><code>&nbsp; atopsar -t 60 10</code></dt>
+</dl>
 <p> To watch the header-lines (&#8216;_&#8217; as last character) of all reports with only the detail-lines showing critical resource consumption (marker &#8216;*&#8217; or &#8216;+&#8217; as last character): </p>
 <dl>
-<dt><code>&nbsp;<wbr> atopsar -AM | grep &#8216;[_*+]$&#8217;</code></dt>
-<dd></dd></dl>
+<dt><code>&nbsp; atopsar -AM | grep &#8216;[_*+]$&#8217;</code></dt>
+</dl>
 <h2>FILES</h2>
 <dl>
 <dt><code>/etc/atoprc</code></dt>

@@ -4,6 +4,7 @@ name: "stdmove_if_noexcept"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmove_if_noexcept/"
+description: "std::move_if_noexcept - std::move_if_noexcept"
 ---
 
 std::move_if_noexcept - std::move_if_noexcept
@@ -83,8 +84,8 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Non-throwing move constructor called 
-&nbsp;<wbr>&nbsp;Throwing copy constructor called
+&nbsp;&nbsp;Non-throwing move constructor called 
+&nbsp;&nbsp;Throwing copy constructor called
 
 <h2>Complexity</h2>
 
@@ -93,8 +94,8 @@ Constant
 <h2>See also</h2>
 
 forward forwards a function argument 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 move obtains an rvalue reference 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

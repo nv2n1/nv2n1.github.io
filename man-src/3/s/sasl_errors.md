@@ -4,6 +4,7 @@ name: "sasl_errors"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sasl_errors/"
+description: "sasl_errors - SASL error codes"
 ---
 
 sasl_errors - SASL error codes 

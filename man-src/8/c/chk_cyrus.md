@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-chk_cyrus/"
 description: "chk_cyrus – perform a consistency check of the cyrus mailstore"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>chk_cyrus &#8211; perform a consistency check of the cyrus mailstore</p>
 <h2>Synopsis</h2>
@@ -25,6 +25,6 @@ description: "chk_cyrus – perform a consistency check of the cyrus mailstore"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/5-imapd-conf/">imapd.conf</a>(5)</code>, <code><a href="/docs/linux/man/8-cyrus-master/">cyrus-master</a>(8)</code> </p>

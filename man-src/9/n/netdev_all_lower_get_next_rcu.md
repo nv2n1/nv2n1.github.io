@@ -4,6 +4,7 @@ name: "netdev_all_lower_get_next_rcu"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netdev_all_lower_get_next_rcu/"
+description: "netdev_all_lower_get_next_rcu - Get the next device from all lower neighbour list, RCU variant"
 ---
 
 netdev_all_lower_get_next_rcu - Get the next device from all lower neighbour list, RCU variant
@@ -15,7 +16,7 @@ netdev_all_lower_get_next_rcu - Get the next device from all lower neighbour lis
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
  
 
  <i>iter</i>

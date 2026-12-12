@@ -13,8 +13,7 @@ description: "nand_block_isbad – [MTD Interface] Check if block at offset is b
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>offs</i></p>
 <dl>
 <dd>offset relative to mtd start</dd></dl>

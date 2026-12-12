@@ -4,6 +4,7 @@ name: "ncl_c_dsgetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_dsgetc/"
+description: "c_dsgetc - Retrieve values for char valued parameters"
 ---
 
 c_dsgetc - Retrieve values for char valued parameters

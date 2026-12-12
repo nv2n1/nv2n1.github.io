@@ -15,7 +15,7 @@ description: "GRFCodec – A tool to convert a GRF file into graphics files and 
 <p> &lt;Directory&gt; is where the individual sprites should be saved. If omitted, they will default to a subdirectory called sprites/.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211; </code></dt>
+<dt><code>-- </code></dt>
 <dd> Display the help message.</dd>
 <dt><code>-e</code></dt>
 <dd> Encode a GRF file. The <i>GRF-file</i> to pass is the file where to encode to. The source of the GRF-file, i.e. the .nfo, will be looked for in sprites/GRF-file.nfo All PCX files will be searched for relative from the location of the GRF-file.</dd>

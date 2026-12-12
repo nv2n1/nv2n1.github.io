@@ -4,6 +4,7 @@ name: "insert_resource_conflict"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-insert_resource_conflict/"
+description: "insert_resource_conflict - Inserts resource in the resource tree"
 ---
 
 insert_resource_conflict - Inserts resource in the resource tree
@@ -15,7 +16,7 @@ insert_resource_conflict - Inserts resource in the resource tree
 <h2>Arguments</h2>
 
 <i>parent</i>
-<dl><dd></dd><dd>parent of the new resource</dd></dl>
+<dl><dd>parent of the new resource</dd></dl>
  
 
  <i>new</i>

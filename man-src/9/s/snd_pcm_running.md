@@ -4,6 +4,7 @@ name: "snd_pcm_running"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_pcm_running/"
+description: "snd_pcm_running - Check whether the substream is in a running state"
 ---
 
 snd_pcm_running - Check whether the substream is in a running state
@@ -15,7 +16,7 @@ snd_pcm_running - Check whether the substream is in a running state
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>substream to check</dd></dl>
+<dl><dd>substream to check</dd></dl>
 
 <h2>Description</h2>
 

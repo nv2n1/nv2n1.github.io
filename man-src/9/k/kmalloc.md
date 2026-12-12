@@ -13,8 +13,7 @@ description: "kmalloc – allocate memory"
 <h2>Arguments</h2>
 <p><i>size</i></p>
 <dl>
-<dd>
-</dd><dd>how many bytes of memory are required.</dd></dl>
+<dd>how many bytes of memory are required.</dd></dl>
 <p> <i>flags</i></p>
 <dl>
 <dd>the type of memory to allocate.</dd></dl>

@@ -10,7 +10,7 @@ description: "rotconverter – Manipulate total reconstruction and stage rotatio
 
 <p> rotconverter &#8211; Manipulate total reconstruction and stage rotations</p>
 <h2>SYNOPSIS</h2>
-<p> <code>rotconverter</code> [ <code>+</code>|<code>&#8211;</code> ] <i>rotA</i> [ <code>+</code>|<code>&#8211;</code> <i>rotB</i> ] [ <code>+</code>|<code>&#8211;</code> <i>rotC</i> ] &#8230; [ ] [ ] [ [<i>fact</i>] ] [ <i>out</i> ] [ ] [ ] [ ] [ ] [ ] [ [<i>level</i>] ] [ <code>-h</code><i>&lt;headers&gt;</i> ] </p>
+<p> <code>rotconverter</code> [ <code>+</code>|<code>--</code> ] <i>rotA</i> [ <code>+</code>|<code>--</code> <i>rotB</i> ] [ <code>+</code>|<code>--</code> <i>rotC</i> ] &#8230; [ ] [ ] [ [<i>fact</i>] ] [ <i>out</i> ] [ ] [ ] [ ] [ ] [ ] [ [<i>level</i>] ] [ <code>-h</code><i>&lt;headers&gt;</i> ] </p>
 <p> <code>Note:</code> No space is allowed between the option flag and the associated arguments.</p>
 <h2>DESCRIPTION</h2>
 <p> <code>rotconverter</code> reads one or more plate motion models (stage or total reconstruction rotations) stored in the given files. If more than one plate motion model is given we will add or subtract them in the order they were listed. The minus sign means we should first transpose the rotation and then add it to the previous rotation. If a file cannot be opened we will attempt to decode the file name as a single rotation whose parameters are separated by slashes.</p>
@@ -40,15 +40,15 @@ description: "rotconverter – Manipulate total reconstruction and stage rotatio
 <dd> Ensure all output rotations have negative opening angles [Default reports positive rotation angles].</dd>
 <dt><code>-V</code>[<i>level</i>] <i>(more &#8230;)</i></dt>
 <dd> Select verbosity level [c]. Report statistics of extracted rotations.</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>LIMITATIONS</h2>
 <p> Note that only one of , , and can be used at the same time.</p>

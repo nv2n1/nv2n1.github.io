@@ -4,6 +4,7 @@ name: "rhtsupport-conf"
 section: "5"
 letter: "r"
 url: "/docs/linux/man/5-rhtsupport-conf/"
+description: "rhtsupport.conf - configuration file for libreport."
 ---
 
 rhtsupport.conf - configuration file for libreport.

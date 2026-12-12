@@ -13,8 +13,7 @@ description: "skb_queue_prev – return the prev packet in the queue"
 <h2>Arguments</h2>
 <p><i>list</i></p>
 <dl>
-<dd>
-</dd><dd>queue head</dd></dl>
+<dd>queue head</dd></dl>
 <p> <i>skb</i></p>
 <dl>
 <dd>current buffer</dd></dl>

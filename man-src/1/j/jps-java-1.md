@@ -71,31 +71,31 @@ lvmid [[classname | JARfilename | "Unknown"] [arg * ] [jvmarg * ]]
 <p> Listing the instrumented JVMs on the local host: </p>
 <pre>
 <code>jps</code>
-<br>
+<br/>
 18027 Java2Demo.JAR
-<br>
+<br/>
 18032 jps
-<br>
+<br/>
 18005 jstat
-<br>
+<br/>
 </pre>
 <p> Listing the instrumented JVMs on a remote host: </p>
 <p> This example assumes that the <code>jstat</code> server and either the its internal RMI registry or a separate external <code>rmiregistry</code> process are running on the remote host on the default port (port 1099). It also assumes that the local host has appropriate permissions to access the remote host. This example also includes the <i>-l</i> option to output the long form of the class names or JAR file names. </p>
 <pre>
 <code>jps -l remote.domain</code>
-<br>
+<br/>
 3002 /opt/jdk1.7.0/demo/jfc/Java2D/Java2Demo.JAR
-<br>
+<br/>
 2857 sun.tools.jstatd.jstatd
-<br>
+<br/>
 </pre>
 <p> Listing the instrumented JVMs on a remote host with a non-default port for the RMI registry </p>
 <p> This example assumes that the <code>jstatd</code> server, with an internal RMI registry bound to port 2002, is running on the remote host. This example also uses the <i>-m</i> option to include the arguments passed to the <i>main</i> method of each of the listed Java applications. </p>
 <pre>
 <code>jps -m remote.domain:2002</code>
-<br>
+<br/>
 3002 /opt/jdk1.7.0/demo/jfc/Java2D/Java2Demo.JAR
-<br>
+<br/>
 3102 sun.tools.jstatd.jstatd -p 2002
 </pre>
 <h2>SEE ALSO</h2>
@@ -110,4 +110,4 @@ lvmid [[classname | JARfilename | "Unknown"] [arg * ] [jvmarg * ]]
 <dt>o</dt>
 <dd> <a href="/docs/linux/man/1-rmiregistry/">rmiregistry</a>(1) &#8211; the Java Remote Object Registry</dd></dl>
 </dl>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

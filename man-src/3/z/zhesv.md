@@ -29,7 +29,7 @@ ZHESV computes the solution to system of linear equations A * X = B for HE matri
  triangular matrices, and D is Hermitian and block diagonal with
  1-by-1 and 2-by-2 diagonal blocks. The factored form of A is then
  used to solve the system of equations A * X = B.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -99,7 +99,7 @@ ZHESV computes the solution to system of linear equations A * X = B for HE matri
  &gt; 0: if INFO = i, D(i,i) is exactly zero. The factorization
  has been completed, but the block diagonal matrix D is
  exactly singular, so the solution could not be computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -31,20 +31,20 @@ description: "pcretest – a program for testing Perl-compatible regular express
 <dd> Output the version number of the PCRE library, and all available information about the optional features that are included, and then exit. All other options are ignored.</dd>
 <dt><code>-C</code> <i>option</i></dt>
 <dd> Output information about a specific build-time option, then exit. This functionality is intended for use in scripts such as <code>RunTest</code>. The following options output the value indicated: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>ebcdic-nl&nbsp;<wbr>&nbsp;<wbr>the code for LF&nbsp;<wbr>(=&nbsp;<wbr>NL)&nbsp;<wbr>in an EBCDIC environment:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0x15 or 0x25<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0 if used in an ASCII environment<br/>
-&nbsp;<wbr>&nbsp;<wbr>linksize&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>the internal link size&nbsp;<wbr>(2, 3, or 4)<br/>
-&nbsp;<wbr>&nbsp;<wbr>newline&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>the default newline setting:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>CR, LF, CRLF, ANYCRLF, or ANY </p>
+<p>&nbsp;&nbsp;ebcdic-nl&nbsp;&nbsp;the code for LF&nbsp;(=&nbsp;NL)&nbsp;in an EBCDIC environment:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0x15 or 0x25<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 if used in an ASCII environment<br/>
+&nbsp;&nbsp;linksize&nbsp;&nbsp;&nbsp;the internal link size&nbsp;(2, 3, or 4)<br/>
+&nbsp;&nbsp;newline&nbsp;&nbsp;&nbsp;&nbsp;the default newline setting:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CR, LF, CRLF, ANYCRLF, or ANY </p>
 <p> The following options output 1 for true or zero for false: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>ebcdic&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>compiled for an EBCDIC environment<br/>
-&nbsp;<wbr>&nbsp;<wbr>jit&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>just-in-time support is available<br/>
-&nbsp;<wbr>&nbsp;<wbr>pcre16&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>the 16-bit library was built<br/>
-&nbsp;<wbr>&nbsp;<wbr>pcre32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>the 32-bit library was built<br/>
-&nbsp;<wbr>&nbsp;<wbr>pcre8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>the 8-bit library was built<br/>
-&nbsp;<wbr>&nbsp;<wbr>ucp&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Unicode property support is available<br/>
-&nbsp;<wbr>&nbsp;<wbr>utf&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>UTF-8 and/or UTF-16 and/or UTF-32 support is available</p>
+<p>&nbsp;&nbsp;ebcdic&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compiled for an EBCDIC environment<br/>
+&nbsp;&nbsp;jit&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;just-in-time support is available<br/>
+&nbsp;&nbsp;pcre16&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the 16-bit library was built<br/>
+&nbsp;&nbsp;pcre32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the 32-bit library was built<br/>
+&nbsp;&nbsp;pcre8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the 8-bit library was built<br/>
+&nbsp;&nbsp;ucp&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Unicode property support is available<br/>
+&nbsp;&nbsp;utf&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UTF-8 and/or UTF-16 and/or UTF-32 support is available</p>
 <dt><code>-d</code></dt>
 <dd> Behave as if each pattern has the <code>/D</code> (debug) modifier; the internal form and information about the compiled pattern is output after compilation; <code>-d</code> is equivalent to <code>-b -i</code>.</dd>
 <dt><code>-dfa</code></dt>
@@ -67,12 +67,12 @@ description: "pcretest – a program for testing Perl-compatible regular express
 <dd> On Unix-like systems, set the size of the run-time stack to <i>size</i> megabytes.</dd>
 <dt><code>-s</code> or <code>-s+</code></dt>
 <dd> Behave as if each pattern has the <code>/S</code> modifier; in other words, force each pattern to be studied. If <code>-s+</code> is used, all the JIT compile options are passed to <code>pcre[16|32]_study()</code>, causing just-in-time optimization to be set up if it is available, for both full and partial matching. Specific JIT compile options can be selected by following <code>-s+</code> with a digit in the range 1 to 7, which selects the JIT compile modes as follows: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>normal match only<br/>
-&nbsp;<wbr>&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>soft partial match only<br/>
-&nbsp;<wbr>&nbsp;<wbr>3&nbsp;<wbr>&nbsp;<wbr>normal match and soft partial match<br/>
-&nbsp;<wbr>&nbsp;<wbr>4&nbsp;<wbr>&nbsp;<wbr>hard partial match only<br/>
-&nbsp;<wbr>&nbsp;<wbr>6&nbsp;<wbr>&nbsp;<wbr>soft and hard partial match<br/>
-&nbsp;<wbr>&nbsp;<wbr>7&nbsp;<wbr>&nbsp;<wbr>all three modes&nbsp;<wbr>(default) </p>
+<p>&nbsp;&nbsp;1&nbsp;&nbsp;normal match only<br/>
+&nbsp;&nbsp;2&nbsp;&nbsp;soft partial match only<br/>
+&nbsp;&nbsp;3&nbsp;&nbsp;normal match and soft partial match<br/>
+&nbsp;&nbsp;4&nbsp;&nbsp;hard partial match only<br/>
+&nbsp;&nbsp;6&nbsp;&nbsp;soft and hard partial match<br/>
+&nbsp;&nbsp;7&nbsp;&nbsp;all three modes&nbsp;(default) </p>
 <p> If <code>-s++</code> is used instead of <code>-s+</code> (with or without a following digit), the text &quot;(JIT)&quot; is added to the first output line after a match or no match when JIT-compiled code was actually used. </p>
 <p> Note that there are pattern options that can override <code>-s</code>, either specifying no studying at all, or suppressing JIT compilation. </p>
 <p> If the <code>/I</code> or <code>/D</code> option is present on a pattern (requesting output about the compiled pattern), information about the result of studying is not included when studying is caused only by <code>-s</code> and neither <code>-i</code> nor <code>-d</code> is present on the command line. This behaviour means that the output from tests that are run with and without <code>-s</code> should be identical, except when options that output information about the actual running of a match are set. </p>
@@ -90,86 +90,86 @@ description: "pcretest – a program for testing Perl-compatible regular express
  or 
 , etc., depending on the newline setting) in a single line of input to encode the newline sequences. There is no limit on the length of data lines; the input buffer is automatically extended if it is too small. </p>
 <p> An empty line signals the end of the data lines, at which point a new regular expression is read. The regular expressions are given enclosed in any non-alphanumeric delimiters other than backslash, for example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>/(a|bc)x+yz/ </p>
+<p>&nbsp;&nbsp;/(a|bc)x+yz/ </p>
 <p> White space before the initial delimiter is ignored. A regular expression may be continued over several input lines, in which case the newline characters are included within it. It is possible to include the delimiter within the pattern by escaping it, for example </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>/abc\/def/ </p>
+<p>&nbsp;&nbsp;/abc\/def/ </p>
 <p> If you do so, the escape and the delimiter form part of the pattern, but since delimiters are always non-alphanumeric, this does not affect its interpretation. If the terminating delimiter is immediately followed by a backslash, for example, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>/abc/\ </p>
+<p>&nbsp;&nbsp;/abc/\ </p>
 <p> then a backslash is added to the end of the pattern. This is done to provide a way of testing the error condition that arises if a pattern finishes with a backslash, because </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>/abc\/ </p>
+<p>&nbsp;&nbsp;/abc\/ </p>
 <p> is interpreted as the first line of a pattern that starts with &quot;abc/&quot;, causing pcretest to read the next line as a continuation of the regular expression.</p>
 <h2>PATTERN MODIFIERS</h2>
 <p> A pattern may be followed by any number of modifiers, which are mostly single characters, though some of these can be qualified by further characters. Following Perl usage, these are referred to below as, for example, &quot;the <code>/i</code> modifier&quot;, even though the delimiter of the pattern need not always be a slash, and no slash is used when writing modifiers. White space may appear between the final pattern delimiter and the first modifier, and between the modifiers themselves. For reference, here is a complete list of modifiers. They fall into several groups that are described in detail in the following sections. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>/8</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set UTF mode<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/?</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>disable UTF validity check<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/+</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>show remainder of subject after match<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/=</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>show all captures&nbsp;<wbr>(not just those that are set) </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>/A</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_ANCHORED<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/B</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>show compiled code<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/C</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_AUTO_CALLOUT<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/D</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>same as&nbsp;<wbr><code>/B</code>&nbsp;<wbr>plus&nbsp;<wbr><code>/I</code><br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/E</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_DOLLAR_ENDONLY<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/F</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>flip byte order in compiled pattern<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/f</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_FIRSTLINE<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/G</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>find all matches&nbsp;<wbr>(shorten string)<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/g</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>find all matches&nbsp;<wbr>(use startoffset)<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/I</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>show information about pattern<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/i</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_CASELESS<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/J</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_DUPNAMES<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/K</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>show backtracking control names<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/L</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set locale<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/M</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>show compiled memory size<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/m</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_MULTILINE<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/N</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_NO_AUTO_CAPTURE<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/P</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>use the POSIX wrapper<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/S</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>study the pattern after compilation<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/s</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_DOTALL<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/T</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>select character tables<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/U</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_UNGREEDY<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/W</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_UCP<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/X</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_EXTRA<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/x</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_EXTENDED<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/Y</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_NO_START_OPTIMIZE<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/Z</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>don&#8217;t show lengths in&nbsp;<wbr><code>/B</code>&nbsp;<wbr>output </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>/&lt;any&gt;</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_NEWLINE_ANY<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/&lt;anycrlf&gt;</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_NEWLINE_ANYCRLF<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/&lt;cr&gt;</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_NEWLINE_CR<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/&lt;crlf&gt;</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_NEWLINE_CRLF<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/&lt;lf&gt;</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_NEWLINE_LF<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/&lt;bsr_anycrlf&gt;</code>&nbsp;<wbr>&nbsp;<wbr>set PCRE_BSR_ANYCRLF<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/&lt;bsr_unicode&gt;</code>&nbsp;<wbr>&nbsp;<wbr>set PCRE_BSR_UNICODE<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/&lt;JS&gt;</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set PCRE_JAVASCRIPT_COMPAT </p>
+<p>&nbsp;&nbsp;<code>/8</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set UTF mode<br/>
+&nbsp;&nbsp;<code>/?</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;disable UTF validity check<br/>
+&nbsp;&nbsp;<code>/+</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show remainder of subject after match<br/>
+&nbsp;&nbsp;<code>/=</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show all captures&nbsp;(not just those that are set) </p>
+<p>&nbsp;&nbsp;<code>/A</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_ANCHORED<br/>
+&nbsp;&nbsp;<code>/B</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show compiled code<br/>
+&nbsp;&nbsp;<code>/C</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_AUTO_CALLOUT<br/>
+&nbsp;&nbsp;<code>/D</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;same as&nbsp;<code>/B</code>&nbsp;plus&nbsp;<code>/I</code><br/>
+&nbsp;&nbsp;<code>/E</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_DOLLAR_ENDONLY<br/>
+&nbsp;&nbsp;<code>/F</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;flip byte order in compiled pattern<br/>
+&nbsp;&nbsp;<code>/f</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_FIRSTLINE<br/>
+&nbsp;&nbsp;<code>/G</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;find all matches&nbsp;(shorten string)<br/>
+&nbsp;&nbsp;<code>/g</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;find all matches&nbsp;(use startoffset)<br/>
+&nbsp;&nbsp;<code>/I</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show information about pattern<br/>
+&nbsp;&nbsp;<code>/i</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_CASELESS<br/>
+&nbsp;&nbsp;<code>/J</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_DUPNAMES<br/>
+&nbsp;&nbsp;<code>/K</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show backtracking control names<br/>
+&nbsp;&nbsp;<code>/L</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set locale<br/>
+&nbsp;&nbsp;<code>/M</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show compiled memory size<br/>
+&nbsp;&nbsp;<code>/m</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_MULTILINE<br/>
+&nbsp;&nbsp;<code>/N</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_NO_AUTO_CAPTURE<br/>
+&nbsp;&nbsp;<code>/P</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use the POSIX wrapper<br/>
+&nbsp;&nbsp;<code>/S</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;study the pattern after compilation<br/>
+&nbsp;&nbsp;<code>/s</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_DOTALL<br/>
+&nbsp;&nbsp;<code>/T</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;select character tables<br/>
+&nbsp;&nbsp;<code>/U</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_UNGREEDY<br/>
+&nbsp;&nbsp;<code>/W</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_UCP<br/>
+&nbsp;&nbsp;<code>/X</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_EXTRA<br/>
+&nbsp;&nbsp;<code>/x</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_EXTENDED<br/>
+&nbsp;&nbsp;<code>/Y</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_NO_START_OPTIMIZE<br/>
+&nbsp;&nbsp;<code>/Z</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;don&#8217;t show lengths in&nbsp;<code>/B</code>&nbsp;output </p>
+<p>&nbsp;&nbsp;<code>/&lt;any&gt;</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_NEWLINE_ANY<br/>
+&nbsp;&nbsp;<code>/&lt;anycrlf&gt;</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_NEWLINE_ANYCRLF<br/>
+&nbsp;&nbsp;<code>/&lt;cr&gt;</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_NEWLINE_CR<br/>
+&nbsp;&nbsp;<code>/&lt;crlf&gt;</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_NEWLINE_CRLF<br/>
+&nbsp;&nbsp;<code>/&lt;lf&gt;</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_NEWLINE_LF<br/>
+&nbsp;&nbsp;<code>/&lt;bsr_anycrlf&gt;</code>&nbsp;&nbsp;set PCRE_BSR_ANYCRLF<br/>
+&nbsp;&nbsp;<code>/&lt;bsr_unicode&gt;</code>&nbsp;&nbsp;set PCRE_BSR_UNICODE<br/>
+&nbsp;&nbsp;<code>/&lt;JS&gt;</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set PCRE_JAVASCRIPT_COMPAT </p>
 <h3>Perl-compatible modifiers</h3>
 <p> The <code>/i</code>, <code>/m</code>, <code>/s</code>, and <code>/x</code> modifiers set the PCRE_CASELESS, PCRE_MULTILINE, PCRE_DOTALL, or PCRE_EXTENDED options, respectively, when <code>pcre[16|32]_compile()</code> is called. These four modifier letters have the same effect as they do in Perl. For example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>/caseless/i </p>
+<p>&nbsp;&nbsp;/caseless/i </p>
 <h3>Modifiers for other PCRE options</h3>
 <p> The following table shows additional modifiers for setting PCRE compile-time options that do not correspond to anything in Perl: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>/8</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_UTF8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>)&nbsp;<wbr>when using the 8-bit<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/?</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_NO_UTF8_CHECK&nbsp;<wbr>&nbsp;<wbr>)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>library </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>/8</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_UTF16&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>)&nbsp;<wbr>when using the 16-bit<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/?</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_NO_UTF16_CHECK&nbsp;<wbr>)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>library </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>/8</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_UTF32&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>)&nbsp;<wbr>when using the 32-bit<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/?</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_NO_UTF32_CHECK&nbsp;<wbr>)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>library </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>/A</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_ANCHORED<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/C</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_AUTO_CALLOUT<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/E</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_DOLLAR_ENDONLY<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/f</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_FIRSTLINE<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/J</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_DUPNAMES<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/N</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_NO_AUTO_CAPTURE<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/U</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_UNGREEDY<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/W</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_UCP<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/X</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_EXTRA<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/Y</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_NO_START_OPTIMIZE<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/&lt;any&gt;</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_NEWLINE_ANY<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/&lt;anycrlf&gt;</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_NEWLINE_ANYCRLF<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/&lt;cr&gt;</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_NEWLINE_CR<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/&lt;crlf&gt;</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_NEWLINE_CRLF<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/&lt;lf&gt;</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_NEWLINE_LF<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/&lt;bsr_anycrlf&gt;</code>&nbsp;<wbr>&nbsp;<wbr>PCRE_BSR_ANYCRLF<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/&lt;bsr_unicode&gt;</code>&nbsp;<wbr>&nbsp;<wbr>PCRE_BSR_UNICODE<br/>
-&nbsp;<wbr>&nbsp;<wbr><code>/&lt;JS&gt;</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_JAVASCRIPT_COMPAT </p>
+<p>&nbsp;&nbsp;<code>/8</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_UTF8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)&nbsp;when using the 8-bit<br/>
+&nbsp;&nbsp;<code>/?</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_NO_UTF8_CHECK&nbsp;&nbsp;)&nbsp;&nbsp;&nbsp;library </p>
+<p>&nbsp;&nbsp;<code>/8</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_UTF16&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)&nbsp;when using the 16-bit<br/>
+&nbsp;&nbsp;<code>/?</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_NO_UTF16_CHECK&nbsp;)&nbsp;&nbsp;&nbsp;library </p>
+<p>&nbsp;&nbsp;<code>/8</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_UTF32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)&nbsp;when using the 32-bit<br/>
+&nbsp;&nbsp;<code>/?</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_NO_UTF32_CHECK&nbsp;)&nbsp;&nbsp;&nbsp;library </p>
+<p>&nbsp;&nbsp;<code>/A</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_ANCHORED<br/>
+&nbsp;&nbsp;<code>/C</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_AUTO_CALLOUT<br/>
+&nbsp;&nbsp;<code>/E</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_DOLLAR_ENDONLY<br/>
+&nbsp;&nbsp;<code>/f</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_FIRSTLINE<br/>
+&nbsp;&nbsp;<code>/J</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_DUPNAMES<br/>
+&nbsp;&nbsp;<code>/N</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_NO_AUTO_CAPTURE<br/>
+&nbsp;&nbsp;<code>/U</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_UNGREEDY<br/>
+&nbsp;&nbsp;<code>/W</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_UCP<br/>
+&nbsp;&nbsp;<code>/X</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_EXTRA<br/>
+&nbsp;&nbsp;<code>/Y</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_NO_START_OPTIMIZE<br/>
+&nbsp;&nbsp;<code>/&lt;any&gt;</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_NEWLINE_ANY<br/>
+&nbsp;&nbsp;<code>/&lt;anycrlf&gt;</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_NEWLINE_ANYCRLF<br/>
+&nbsp;&nbsp;<code>/&lt;cr&gt;</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_NEWLINE_CR<br/>
+&nbsp;&nbsp;<code>/&lt;crlf&gt;</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_NEWLINE_CRLF<br/>
+&nbsp;&nbsp;<code>/&lt;lf&gt;</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_NEWLINE_LF<br/>
+&nbsp;&nbsp;<code>/&lt;bsr_anycrlf&gt;</code>&nbsp;&nbsp;PCRE_BSR_ANYCRLF<br/>
+&nbsp;&nbsp;<code>/&lt;bsr_unicode&gt;</code>&nbsp;&nbsp;PCRE_BSR_UNICODE<br/>
+&nbsp;&nbsp;<code>/&lt;JS&gt;</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_JAVASCRIPT_COMPAT </p>
 <p> The modifiers that are enclosed in angle brackets are literal strings as shown, including the angle brackets, but the letters within can be in either case. This example sets multiline matching with CRLF as the line ending sequence: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>/^abc/m&lt;CRLF&gt; </p>
+<p>&nbsp;&nbsp;/^abc/m&lt;CRLF&gt; </p>
 <p> As well as turning on the PCRE_UTF8/16/32 option, the <code>/8</code> modifier causes all non-printing characters in output strings to be printed using the \x{hh...} notation. Otherwise, those less than 0x100 are output in hex without the curly brackets. </p>
 <p> Full details of the PCRE options are given in the <code>pcreapi</code> documentation.  </p>
 <h3>Finding all matches in a string</h3>
@@ -186,7 +186,7 @@ description: "pcretest – a program for testing Perl-compatible regular express
 <p> The <code>/K</code> modifier requests <code>pcretest</code> to show names from backtracking control verbs that are returned from calls to <code>pcre[16|32]_exec()</code>. It causes <code>pcretest</code> to create a <code>pcre[16|32]_extra</code> block if one has not already been created by a call to <code>pcre[16|32]_study()</code>, and to set the PCRE_EXTRA_MARK flag and the <code>mark</code> field within it, every time that <code>pcre[16|32]_exec()</code> is called. If the variable that the <code>mark</code> field points to is non-NULL for a match, non-match, or partial match, <code>pcretest</code> prints the string to which it points. For a match, this is shown on a line by itself, tagged with &quot;MK:&quot;. For a non-match it is added to the message. </p>
 <p> The <code>/L</code> modifier must be followed directly by the name of a locale, for example, </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>/pattern/Lfr_FR </p>
+&nbsp;&nbsp;/pattern/Lfr_FR </p>
 <p> For this reason, it must be the last modifier. The given locale is set, <code>pcre[16|32]_maketables()</code> is called to build a set of character tables for the locale, and this is then passed to <code>pcre[16|32]_compile()</code> when compiling the regular expression. Without an <code>/L</code> (or <code>/T</code>) modifier, NULL is passed as the tables pointer; that is, <code>/L</code> applies only to the expression on which it appears. </p>
 <p> The <code>/M</code> modifier causes the size in bytes of the memory block used to hold the compiled pattern to be output. This does not include the size of the <code>pcre[16|32]</code> block; it is just the actual compiled data. If the pattern is successfully studied with the PCRE_STUDY_JIT_COMPILE option, the size of the JIT compiled code is also output. </p>
 <p> The <code>/S</code> modifier causes <code>pcre[16|32]_study()</code> to be called after the expression has been compiled, and the results used when the expression is matched. There are a number of qualifying characters that may follow <code>/S</code>. They may appear in any order. </p>
@@ -194,112 +194,112 @@ description: "pcretest – a program for testing Perl-compatible regular express
 <p> If <code>/S</code> is followed by a second S character, it suppresses studying, even if it was requested externally by the <code>-s</code> command line option. This makes it possible to specify that certain patterns are always studied, and others are never studied, independently of <code>-s</code>. This feature is used in the test files in a few cases where the output is different when the pattern is studied. </p>
 <p> If the <code>/S</code> modifier is followed by a + character, the call to <code>pcre[16|32]_study()</code> is made with all the JIT study options, requesting just-in-time optimization support if it is available, for both normal and partial matching. If you want to restrict the JIT compiling modes, you can follow <code>/S+</code> with a digit in the range 1 to 7: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>normal match only <br/>
-&nbsp;<wbr>&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>soft partial match only <br/>
-&nbsp;<wbr>&nbsp;<wbr>3&nbsp;<wbr>&nbsp;<wbr>normal match and soft partial match <br/>
-&nbsp;<wbr>&nbsp;<wbr>4&nbsp;<wbr>&nbsp;<wbr>hard partial match only <br/>
-&nbsp;<wbr>&nbsp;<wbr>6&nbsp;<wbr>&nbsp;<wbr>soft and hard partial match <br/>
-&nbsp;<wbr>&nbsp;<wbr>7&nbsp;<wbr>&nbsp;<wbr>all three modes&nbsp;<wbr>(default) </p>
+&nbsp;&nbsp;1&nbsp;&nbsp;normal match only <br/>
+&nbsp;&nbsp;2&nbsp;&nbsp;soft partial match only <br/>
+&nbsp;&nbsp;3&nbsp;&nbsp;normal match and soft partial match <br/>
+&nbsp;&nbsp;4&nbsp;&nbsp;hard partial match only <br/>
+&nbsp;&nbsp;6&nbsp;&nbsp;soft and hard partial match <br/>
+&nbsp;&nbsp;7&nbsp;&nbsp;all three modes&nbsp;(default) </p>
 <p> If <code>/S++</code> is used instead of <code>/S+</code> (with or without a following digit), the text &quot;(JIT)&quot; is added to the first output line after a match or no match when JIT-compiled code was actually used. </p>
 <p> Note that there is also an independent <code>/+</code> modifier; it must not be given immediately after <code>/S</code> or <code>/S+</code> because this will be misinterpreted. </p>
 <p> If JIT studying is successful, the compiled JIT code will automatically be used when <code>pcre[16|32]_exec()</code> is run, except when incompatible run-time options are specified. For more details, see the <code>pcrejit</code> documentation. See also the <code>\J</code> escape sequence below for a way of setting the size of the JIT stack. </p>
 <p> Finally, if <code>/S</code> is followed by a minus character, JIT compilation is suppressed, even if it was requested externally by the <code>-s</code> command line option. This makes it possible to specify that JIT is never to be used for certain patterns. </p>
 <p> The <code>/T</code> modifier must be followed by a single digit. It causes a specific set of built-in character tables to be passed to <code>pcre[16|32]_compile()</code>. It is used in the standard PCRE tests to check behaviour with different character tables. The digit specifies the tables as follows: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>the default ASCII tables, as distributed in <br/>
-&nbsp;<wbr>&nbsp;<wbr>pcre_chartables.c.dist <br/>
-&nbsp;<wbr>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>a set of tables defining ISO 8859 characters </p>
+&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;the default ASCII tables, as distributed in <br/>
+&nbsp;&nbsp;pcre_chartables.c.dist <br/>
+&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;a set of tables defining ISO 8859 characters </p>
 <p> In table 1, some characters whose codes are greater than 128 are identified as letters, digits, spaces, etc.  </p>
 <h3>Using the POSIX wrapper API</h3>
 <p> The <code>/P</code> modifier causes <code>pcretest</code> to call PCRE via the POSIX wrapper API rather than its native API. This supports only the 8-bit library. When <code>/P</code> is set, the following modifiers set options for the <code>regcomp()</code> function: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>/i&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>REG_ICASE <br/>
-&nbsp;<wbr>&nbsp;<wbr>/m&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>REG_NEWLINE <br/>
-&nbsp;<wbr>&nbsp;<wbr>/N&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>REG_NOSUB <br/>
-&nbsp;<wbr>&nbsp;<wbr>/s&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>REG_DOTALL&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>) <br/>
-&nbsp;<wbr>&nbsp;<wbr>/U&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>REG_UNGREEDY&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>)&nbsp;<wbr>These options are not part of <br/>
-&nbsp;<wbr>&nbsp;<wbr>/W&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>REG_UCP&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>the POSIX standard <br/>
-&nbsp;<wbr>&nbsp;<wbr>/8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>REG_UTF8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>) </p>
+&nbsp;&nbsp;/i&nbsp;&nbsp;&nbsp;&nbsp;REG_ICASE <br/>
+&nbsp;&nbsp;/m&nbsp;&nbsp;&nbsp;&nbsp;REG_NEWLINE <br/>
+&nbsp;&nbsp;/N&nbsp;&nbsp;&nbsp;&nbsp;REG_NOSUB <br/>
+&nbsp;&nbsp;/s&nbsp;&nbsp;&nbsp;&nbsp;REG_DOTALL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) <br/>
+&nbsp;&nbsp;/U&nbsp;&nbsp;&nbsp;&nbsp;REG_UNGREEDY&nbsp;&nbsp;&nbsp;)&nbsp;These options are not part of <br/>
+&nbsp;&nbsp;/W&nbsp;&nbsp;&nbsp;&nbsp;REG_UCP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;)&nbsp;&nbsp;&nbsp;the POSIX standard <br/>
+&nbsp;&nbsp;/8&nbsp;&nbsp;&nbsp;&nbsp;REG_UTF8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;) </p>
 <p> The <code>/+</code> modifier works as described above. All other modifiers are ignored.  </p>
 <h2>DATA LINES</h2>
 <p> Before each data line is passed to <code>pcre[16|32]_exec()</code>, leading and trailing white space is removed, and it is then scanned for \ escapes. Some of these are pretty esoteric features, intended for checking out some of the more complicated features of PCRE. If you are just testing &quot;ordinary&quot; regular expressions, you probably don&#8217;t need any of these. The following escapes are recognized: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>\a&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>alarm&nbsp;<wbr>(BEL,&nbsp;<wbr>\x07) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\b&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>backspace&nbsp;<wbr>(\x08) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\e&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>escape&nbsp;<wbr>(\x27) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\f&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>form feed&nbsp;<wbr>(\x0c) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\n&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>newline&nbsp;<wbr>(\x0a) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\qdd&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set the PCRE_MATCH_LIMIT limit to dd <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(any number of digits) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\r&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>carriage return&nbsp;<wbr>(\x0d) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\t&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>tab&nbsp;<wbr>(\x09) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\v&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>vertical tab&nbsp;<wbr>(\x0b) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\nnn&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>octal character&nbsp;<wbr>(up to 3 octal digits);&nbsp;<wbr>always <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>a byte unless&nbsp;<wbr>&gt;&nbsp;<wbr>255 in UTF-8 or 16-bit or 32-bit mode <br/>
-&nbsp;<wbr>&nbsp;<wbr>\xhh&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>hexadecimal byte&nbsp;<wbr>(up to 2 hex digits) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\x{hh...}&nbsp;<wbr>&nbsp;<wbr>hexadecimal character&nbsp;<wbr>(any number of hex digits) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\A&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pass the PCRE_ANCHORED option to&nbsp;<wbr><code>pcre[16|32]_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>or&nbsp;<wbr><code>pcre[16|32]_dfa_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>\B&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pass the PCRE_NOTBOL option to&nbsp;<wbr><code>pcre[16|32]_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>or&nbsp;<wbr><code>pcre[16|32]_dfa_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>\Cdd&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>call pcre[16|32]_copy_substring()&nbsp;<wbr>for substring dd <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>after a successful match&nbsp;<wbr>(number less than 32) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\Cname&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>call pcre[16|32]_copy_named_substring()&nbsp;<wbr>for substring <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;name&quot;&nbsp;<wbr>after a successful match&nbsp;<wbr>(name terminated <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>by next non alphanumeric character) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\C+&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>show the current captured substrings at callout <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>time <br/>
-&nbsp;<wbr>&nbsp;<wbr>\C-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>do not supply a callout function <br/>
-&nbsp;<wbr>&nbsp;<wbr>\C!n&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>return 1 instead of 0 when callout number n is <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>reached <br/>
-&nbsp;<wbr>&nbsp;<wbr>\C!n!m&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>return 1 instead of 0 when callout number n is <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>reached for the nth time <br/>
-&nbsp;<wbr>&nbsp;<wbr>\C*n&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pass the number n&nbsp;<wbr>(may be negative)&nbsp;<wbr>as callout <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>data;&nbsp;<wbr>this is used as the callout return value <br/>
-&nbsp;<wbr>&nbsp;<wbr>\D&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>use the&nbsp;<wbr><code>pcre[16|32]_dfa_exec()</code>&nbsp;<wbr>match function <br/>
-&nbsp;<wbr>&nbsp;<wbr>\F&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>only shortest match for&nbsp;<wbr><code>pcre[16|32]_dfa_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>\Gdd&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>call pcre[16|32]_get_substring()&nbsp;<wbr>for substring dd <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>after a successful match&nbsp;<wbr>(number less than 32) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\Gname&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>call pcre[16|32]_get_named_substring()&nbsp;<wbr>for substring <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;name&quot;&nbsp;<wbr>after a successful match&nbsp;<wbr>(name terminated <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>by next non-alphanumeric character) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\Jdd&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set up a JIT stack of dd kilobytes maximum&nbsp;<wbr>(any <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>number of digits) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\L&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>call pcre[16|32]_get_substringlist()&nbsp;<wbr>after a <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>successful match <br/>
-&nbsp;<wbr>&nbsp;<wbr>\M&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>discover the minimum MATCH_LIMIT and <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>MATCH_LIMIT_RECURSION settings <br/>
-&nbsp;<wbr>&nbsp;<wbr>\N&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pass the PCRE_NOTEMPTY option to&nbsp;<wbr><code>pcre[16|32]_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>or&nbsp;<wbr><code>pcre[16|32]_dfa_exec()</code>;&nbsp;<wbr>if used twice, pass the <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_NOTEMPTY_ATSTART option <br/>
-&nbsp;<wbr>&nbsp;<wbr>\Odd&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set the size of the output vector passed to <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>pcre[16|32]_exec()</code>&nbsp;<wbr>to dd&nbsp;<wbr>(any number of digits) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\P&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pass the PCRE_PARTIAL_SOFT option to&nbsp;<wbr><code>pcre[16|32]_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>or&nbsp;<wbr><code>pcre[16|32]_dfa_exec()</code>;&nbsp;<wbr>if used twice, pass the <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>PCRE_PARTIAL_HARD option <br/>
-&nbsp;<wbr>&nbsp;<wbr>\Qdd&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>set the PCRE_MATCH_LIMIT_RECURSION limit to dd <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(any number of digits) <br/>
-&nbsp;<wbr>&nbsp;<wbr>\R&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pass the PCRE_DFA_RESTART option to&nbsp;<wbr><code>pcre[16|32]_dfa_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>\S&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>output details of memory get/free calls during matching <br/>
-&nbsp;<wbr>&nbsp;<wbr>\Y&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pass the PCRE_NO_START_OPTIMIZE option to&nbsp;<wbr><code>pcre[16|32]_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>or&nbsp;<wbr><code>pcre[16|32]_dfa_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>\Z&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pass the PCRE_NOTEOL option to&nbsp;<wbr><code>pcre[16|32]_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>or&nbsp;<wbr><code>pcre[16|32]_dfa_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>\?&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pass the PCRE_NO_UTF[8|16|32]_CHECK option to <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>pcre[16|32]_exec()</code>&nbsp;<wbr>or&nbsp;<wbr><code>pcre[16|32]_dfa_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>\&gt;dd&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>start the match at offset dd&nbsp;<wbr>(optional&nbsp;<wbr>&quot;-&quot;;&nbsp;<wbr>then <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>any number of digits);&nbsp;<wbr>this sets the&nbsp;<wbr><i>startoffset</i> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>argument for&nbsp;<wbr><code>pcre[16|32]_exec()</code>&nbsp;<wbr>or&nbsp;<wbr><code>pcre[16|32]_dfa_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>\&lt;cr&gt;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pass the PCRE_NEWLINE_CR option to&nbsp;<wbr><code>pcre[16|32]_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>or&nbsp;<wbr><code>pcre[16|32]_dfa_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>\&lt;lf&gt;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pass the PCRE_NEWLINE_LF option to&nbsp;<wbr><code>pcre[16|32]_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>or&nbsp;<wbr><code>pcre[16|32]_dfa_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>\&lt;crlf&gt;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pass the PCRE_NEWLINE_CRLF option to&nbsp;<wbr><code>pcre[16|32]_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>or&nbsp;<wbr><code>pcre[16|32]_dfa_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>\&lt;anycrlf&gt;&nbsp;<wbr>pass the PCRE_NEWLINE_ANYCRLF option to&nbsp;<wbr><code>pcre[16|32]_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>or&nbsp;<wbr><code>pcre[16|32]_dfa_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>\&lt;any&gt;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pass the PCRE_NEWLINE_ANY option to&nbsp;<wbr><code>pcre[16|32]_exec()</code> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>or&nbsp;<wbr><code>pcre[16|32]_dfa_exec()</code> </p>
+&nbsp;&nbsp;\a&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alarm&nbsp;(BEL,&nbsp;\x07) <br/>
+&nbsp;&nbsp;\b&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;backspace&nbsp;(\x08) <br/>
+&nbsp;&nbsp;\e&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;escape&nbsp;(\x27) <br/>
+&nbsp;&nbsp;\f&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;form feed&nbsp;(\x0c) <br/>
+&nbsp;&nbsp;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;newline&nbsp;(\x0a) <br/>
+&nbsp;&nbsp;\qdd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set the PCRE_MATCH_LIMIT limit to dd <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(any number of digits) <br/>
+&nbsp;&nbsp;\r&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;carriage return&nbsp;(\x0d) <br/>
+&nbsp;&nbsp;\t&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tab&nbsp;(\x09) <br/>
+&nbsp;&nbsp;\v&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vertical tab&nbsp;(\x0b) <br/>
+&nbsp;&nbsp;\nnn&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;octal character&nbsp;(up to 3 octal digits);&nbsp;always <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a byte unless&nbsp;&gt;&nbsp;255 in UTF-8 or 16-bit or 32-bit mode <br/>
+&nbsp;&nbsp;\xhh&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hexadecimal byte&nbsp;(up to 2 hex digits) <br/>
+&nbsp;&nbsp;\x{hh...}&nbsp;&nbsp;hexadecimal character&nbsp;(any number of hex digits) <br/>
+&nbsp;&nbsp;\A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pass the PCRE_ANCHORED option to&nbsp;<code>pcre[16|32]_exec()</code> <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or&nbsp;<code>pcre[16|32]_dfa_exec()</code> <br/>
+&nbsp;&nbsp;\B&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pass the PCRE_NOTBOL option to&nbsp;<code>pcre[16|32]_exec()</code> <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or&nbsp;<code>pcre[16|32]_dfa_exec()</code> <br/>
+&nbsp;&nbsp;\Cdd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call pcre[16|32]_copy_substring()&nbsp;for substring dd <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;after a successful match&nbsp;(number less than 32) <br/>
+&nbsp;&nbsp;\Cname&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call pcre[16|32]_copy_named_substring()&nbsp;for substring <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;after a successful match&nbsp;(name terminated <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by next non alphanumeric character) <br/>
+&nbsp;&nbsp;\C+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show the current captured substrings at callout <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;time <br/>
+&nbsp;&nbsp;\C-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do not supply a callout function <br/>
+&nbsp;&nbsp;\C!n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 1 instead of 0 when callout number n is <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reached <br/>
+&nbsp;&nbsp;\C!n!m&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 1 instead of 0 when callout number n is <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reached for the nth time <br/>
+&nbsp;&nbsp;\C*n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pass the number n&nbsp;(may be negative)&nbsp;as callout <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;data;&nbsp;this is used as the callout return value <br/>
+&nbsp;&nbsp;\D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;use the&nbsp;<code>pcre[16|32]_dfa_exec()</code>&nbsp;match function <br/>
+&nbsp;&nbsp;\F&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;only shortest match for&nbsp;<code>pcre[16|32]_dfa_exec()</code> <br/>
+&nbsp;&nbsp;\Gdd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call pcre[16|32]_get_substring()&nbsp;for substring dd <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;after a successful match&nbsp;(number less than 32) <br/>
+&nbsp;&nbsp;\Gname&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call pcre[16|32]_get_named_substring()&nbsp;for substring <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;name&quot;&nbsp;after a successful match&nbsp;(name terminated <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by next non-alphanumeric character) <br/>
+&nbsp;&nbsp;\Jdd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set up a JIT stack of dd kilobytes maximum&nbsp;(any <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;number of digits) <br/>
+&nbsp;&nbsp;\L&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;call pcre[16|32]_get_substringlist()&nbsp;after a <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;successful match <br/>
+&nbsp;&nbsp;\M&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;discover the minimum MATCH_LIMIT and <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MATCH_LIMIT_RECURSION settings <br/>
+&nbsp;&nbsp;\N&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pass the PCRE_NOTEMPTY option to&nbsp;<code>pcre[16|32]_exec()</code> <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or&nbsp;<code>pcre[16|32]_dfa_exec()</code>;&nbsp;if used twice, pass the <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_NOTEMPTY_ATSTART option <br/>
+&nbsp;&nbsp;\Odd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set the size of the output vector passed to <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>pcre[16|32]_exec()</code>&nbsp;to dd&nbsp;(any number of digits) <br/>
+&nbsp;&nbsp;\P&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pass the PCRE_PARTIAL_SOFT option to&nbsp;<code>pcre[16|32]_exec()</code> <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or&nbsp;<code>pcre[16|32]_dfa_exec()</code>;&nbsp;if used twice, pass the <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_PARTIAL_HARD option <br/>
+&nbsp;&nbsp;\Qdd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set the PCRE_MATCH_LIMIT_RECURSION limit to dd <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(any number of digits) <br/>
+&nbsp;&nbsp;\R&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pass the PCRE_DFA_RESTART option to&nbsp;<code>pcre[16|32]_dfa_exec()</code> <br/>
+&nbsp;&nbsp;\S&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;output details of memory get/free calls during matching <br/>
+&nbsp;&nbsp;\Y&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pass the PCRE_NO_START_OPTIMIZE option to&nbsp;<code>pcre[16|32]_exec()</code> <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or&nbsp;<code>pcre[16|32]_dfa_exec()</code> <br/>
+&nbsp;&nbsp;\Z&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pass the PCRE_NOTEOL option to&nbsp;<code>pcre[16|32]_exec()</code> <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or&nbsp;<code>pcre[16|32]_dfa_exec()</code> <br/>
+&nbsp;&nbsp;\?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pass the PCRE_NO_UTF[8|16|32]_CHECK option to <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>pcre[16|32]_exec()</code>&nbsp;or&nbsp;<code>pcre[16|32]_dfa_exec()</code> <br/>
+&nbsp;&nbsp;\&gt;dd&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;start the match at offset dd&nbsp;(optional&nbsp;&quot;-&quot;;&nbsp;then <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;any number of digits);&nbsp;this sets the&nbsp;<i>startoffset</i> <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;argument for&nbsp;<code>pcre[16|32]_exec()</code>&nbsp;or&nbsp;<code>pcre[16|32]_dfa_exec()</code> <br/>
+&nbsp;&nbsp;\&lt;cr&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pass the PCRE_NEWLINE_CR option to&nbsp;<code>pcre[16|32]_exec()</code> <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or&nbsp;<code>pcre[16|32]_dfa_exec()</code> <br/>
+&nbsp;&nbsp;\&lt;lf&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pass the PCRE_NEWLINE_LF option to&nbsp;<code>pcre[16|32]_exec()</code> <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or&nbsp;<code>pcre[16|32]_dfa_exec()</code> <br/>
+&nbsp;&nbsp;\&lt;crlf&gt;&nbsp;&nbsp;&nbsp;&nbsp;pass the PCRE_NEWLINE_CRLF option to&nbsp;<code>pcre[16|32]_exec()</code> <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or&nbsp;<code>pcre[16|32]_dfa_exec()</code> <br/>
+&nbsp;&nbsp;\&lt;anycrlf&gt;&nbsp;pass the PCRE_NEWLINE_ANYCRLF option to&nbsp;<code>pcre[16|32]_exec()</code> <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or&nbsp;<code>pcre[16|32]_dfa_exec()</code> <br/>
+&nbsp;&nbsp;\&lt;any&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pass the PCRE_NEWLINE_ANY option to&nbsp;<code>pcre[16|32]_exec()</code> <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;or&nbsp;<code>pcre[16|32]_dfa_exec()</code> </p>
 <p> The use of \x{hh...} is not dependent on the use of the <code>/8</code> modifier on the pattern. It is recognized always. There may be any number of hexadecimal digits inside the braces; invalid values provoke error messages. </p>
 <p> Note that \xhh specifies one byte rather than one character in UTF-8 mode; this makes it possible to construct invalid UTF-8 sequences for testing purposes. On the other hand, \x{hh} is interpreted as a UTF-8 character in UTF-8 mode, generating more than one byte if the value is greater than 127. When testing the 8-bit library not in UTF-8 mode, \x{hh} generates one byte for values less than 256, and causes an error for greater values. </p>
 <p> In UTF-16 mode, all 4-digit \x{hhhh} values are accepted. This makes it possible to construct invalid UTF-16 sequences for testing purposes. </p>
@@ -318,35 +318,35 @@ description: "pcretest – a program for testing Perl-compatible regular express
 <p> This section describes the output when the normal matching function, <code>pcre[16|32]_exec()</code>, is being used. </p>
 <p> When a match succeeds, <code>pcretest</code> outputs the list of captured substrings that <code>pcre[16|32]_exec()</code> returns, starting with number 0 for the string that matched the whole pattern. Otherwise, it outputs &quot;No match&quot; when the return is PCRE_ERROR_NOMATCH, and &quot;Partial match:&quot; followed by the partially matching substring when <code>pcre[16|32]_exec()</code> returns PCRE_ERROR_PARTIAL. (Note that this is the entire substring that was inspected during the partial match; it may include characters before the actual match start if a lookbehind assertion, \K, \b, or \B was involved.) For any other return, <code>pcretest</code> outputs the PCRE negative error number and a short descriptive phrase. If the error is a failed UTF string check, the offset of the start of the failing character and the reason code are also output, provided that the size of the output vector is at least two. Here is an example of an interactive <code>pcretest</code> run. </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>$&nbsp;<wbr>pcretest <br/>
-&nbsp;<wbr>&nbsp;<wbr>PCRE version 8.13 2011-04-30 </p>
+&nbsp;&nbsp;$&nbsp;pcretest <br/>
+&nbsp;&nbsp;PCRE version 8.13 2011-04-30 </p>
 <p> <br/>
-&nbsp;<wbr>re&gt;&nbsp;<wbr>/^abc(\d+)/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>data&gt;&nbsp;<wbr>abc123 <br/>
+&nbsp;re&gt;&nbsp;/^abc(\d+)/ <br/>
+&nbsp;&nbsp;data&gt;&nbsp;abc123 <br/>
 0: abc123 <br/>
 1: 123 <br/>
-&nbsp;<wbr>&nbsp;<wbr>data&gt;&nbsp;<wbr>xyz <br/>
-&nbsp;<wbr>&nbsp;<wbr>No match </p>
+&nbsp;&nbsp;data&gt;&nbsp;xyz <br/>
+&nbsp;&nbsp;No match </p>
 <p> Unset capturing substrings that are not followed by one that is set are not returned by <code>pcre[16|32]_exec()</code>, and are not shown by <code>pcretest</code>. In the following example, there are two capturing substrings, but when the first data line is matched, the second, unset substring is not shown. An &quot;internal&quot; unset substring is shown as &quot;&lt;unset&gt;&quot;, as for the second data line. </p>
 <p> <br/>
-&nbsp;<wbr>re&gt;&nbsp;<wbr>/(a)|(b)/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>data&gt;&nbsp;<wbr>a <br/>
+&nbsp;re&gt;&nbsp;/(a)|(b)/ <br/>
+&nbsp;&nbsp;data&gt;&nbsp;a <br/>
 0: a <br/>
 1: a <br/>
-&nbsp;<wbr>&nbsp;<wbr>data&gt;&nbsp;<wbr>b <br/>
+&nbsp;&nbsp;data&gt;&nbsp;b <br/>
 0: b <br/>
-1:&nbsp;<wbr>&lt;unset&gt; <br/>
+1:&nbsp;&lt;unset&gt; <br/>
 2: b </p>
 <p> If the strings contain any non-printing characters, they are output as \xhh escapes if the value is less than 256 and UTF mode is not set. Otherwise they are output as \x{hh...} escapes. See below for the definition of non-printing characters. If the pattern has the <code>/+</code> modifier, the output for substring 0 is followed by the the rest of the subject string, identified by &quot;0+&quot; like this: </p>
 <p> <br/>
-&nbsp;<wbr>re&gt;&nbsp;<wbr>/cat/+ <br/>
-&nbsp;<wbr>&nbsp;<wbr>data&gt;&nbsp;<wbr>cataract <br/>
+&nbsp;re&gt;&nbsp;/cat/+ <br/>
+&nbsp;&nbsp;data&gt;&nbsp;cataract <br/>
 0: cat <br/>
-0+&nbsp;<wbr>aract </p>
+0+&nbsp;aract </p>
 <p> If the pattern has the <code>/g</code> or <code>/G</code> modifier, the results of successive matching attempts are output in sequence, like this: </p>
 <p> <br/>
-&nbsp;<wbr>re&gt;&nbsp;<wbr>/\Bi(\w\w)/g <br/>
-&nbsp;<wbr>&nbsp;<wbr>data&gt;&nbsp;<wbr>Mississippi <br/>
+&nbsp;re&gt;&nbsp;/\Bi(\w\w)/g <br/>
+&nbsp;&nbsp;data&gt;&nbsp;Mississippi <br/>
 0: iss <br/>
 1: ss <br/>
 0: iss <br/>
@@ -355,24 +355,24 @@ description: "pcretest – a program for testing Perl-compatible regular express
 1: pp </p>
 <p> &quot;No match&quot; is output only if the first match attempt fails. Here is an example of a failure message (the offset 4 that is specified by \&gt;4 is past the end of the subject string): </p>
 <p> <br/>
-&nbsp;<wbr>re&gt;&nbsp;<wbr>/xyz/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>data&gt;&nbsp;<wbr>xyz\&gt;4 <br/>
-&nbsp;<wbr>&nbsp;<wbr>Error -24&nbsp;<wbr>(bad offset value) </p>
+&nbsp;re&gt;&nbsp;/xyz/ <br/>
+&nbsp;&nbsp;data&gt;&nbsp;xyz\&gt;4 <br/>
+&nbsp;&nbsp;Error -24&nbsp;(bad offset value) </p>
 <p> If any of the sequences <code>\C</code>, <code>\G</code>, or <code>\L</code> are present in a data line that is successfully matched, the substrings extracted by the convenience functions are output with C, G, or L after the string number instead of a colon. This is in addition to the normal full list. The string length (that is, the return from the extraction function) is given in parentheses after each string for <code>\C</code> and <code>\G</code>. </p>
 <p> Note that whereas patterns can be continued over several lines (a plain &quot;&gt;&quot; prompt is used for continuations), data lines may not. However newlines can be included in data by means of the \n escape (or \r, \r\n, etc., depending on the newline sequence setting).  </p>
 <h2>OUTPUT FROM THE ALTERNATIVE MATCHING FUNCTION</h2>
 <p> When the alternative matching function, <code>pcre[16|32]_dfa_exec()</code>, is used (by means of the \D escape sequence or the <code>-dfa</code> command line option), the output consists of a list of all the matches that start at the first point in the subject where there is at least one match. For example: </p>
 <p> <br/>
-&nbsp;<wbr>re&gt;&nbsp;<wbr>/(tang|tangerine|tan)/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>data&gt;&nbsp;<wbr>yellow tangerine\D <br/>
+&nbsp;re&gt;&nbsp;/(tang|tangerine|tan)/ <br/>
+&nbsp;&nbsp;data&gt;&nbsp;yellow tangerine\D <br/>
 0: tangerine <br/>
 1: tang <br/>
 2: tan </p>
 <p> (Using the normal matching function on this data finds only &quot;tang&quot;.) The longest matching string is always given first (and numbered zero). After a PCRE_ERROR_PARTIAL return, the output is &quot;Partial match:&quot;, followed by the partially matching substring. (Note that this is the entire substring that was inspected during the partial match; it may include characters before the actual match start if a lookbehind assertion, \K, \b, or \B was involved.) </p>
 <p> If <code>/g</code> is present on the pattern, the search for further matches resumes at the end of the longest match. For example: </p>
 <p> <br/>
-&nbsp;<wbr>re&gt;&nbsp;<wbr>/(tang|tangerine|tan)/g <br/>
-&nbsp;<wbr>&nbsp;<wbr>data&gt;&nbsp;<wbr>yellow tangerine and tangy sultana\D <br/>
+&nbsp;re&gt;&nbsp;/(tang|tangerine|tan)/g <br/>
+&nbsp;&nbsp;data&gt;&nbsp;yellow tangerine and tangy sultana\D <br/>
 0: tangerine <br/>
 1: tang <br/>
 2: tan <br/>
@@ -383,39 +383,39 @@ description: "pcretest – a program for testing Perl-compatible regular express
 <h2>RESTARTING AFTER A PARTIAL MATCH</h2>
 <p> When the alternative matching function has given the PCRE_ERROR_PARTIAL return, indicating that the subject partially matched the pattern, you can restart the match with additional subject data by means of the \R escape sequence. For example: </p>
 <p> <br/>
-&nbsp;<wbr>re&gt;&nbsp;<wbr>/^\d?\d(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\d\d$/ <br/>
-&nbsp;<wbr>&nbsp;<wbr>data&gt;&nbsp;<wbr>23ja\P\D <br/>
-&nbsp;<wbr>&nbsp;<wbr>Partial match: 23ja <br/>
-&nbsp;<wbr>&nbsp;<wbr>data&gt;&nbsp;<wbr>n05\R\D <br/>
+&nbsp;re&gt;&nbsp;/^\d?\d(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\d\d$/ <br/>
+&nbsp;&nbsp;data&gt;&nbsp;23ja\P\D <br/>
+&nbsp;&nbsp;Partial match: 23ja <br/>
+&nbsp;&nbsp;data&gt;&nbsp;n05\R\D <br/>
 0: n05 </p>
 <p> For further information about partial matching, see the <code>pcrepartial</code> documentation.  </p>
 <h2>CALLOUTS</h2>
 <p> If the pattern contains any callout requests, <code>pcretest</code>&#8216;s callout function is called during matching. This works with both matching functions. By default, the called function displays the callout number, the start and current positions in the text at the callout time, and the next pattern item to be tested. For example: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>---&gt;pqrabcdef <br/>
-&nbsp;<wbr>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>^&nbsp;<wbr>&nbsp;<wbr>^&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>\d </p>
+&nbsp;&nbsp;---&gt;pqrabcdef <br/>
+&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;^&nbsp;&nbsp;^&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\d </p>
 <p> This output indicates that callout number 0 occurred for a match attempt starting at the fourth character of the subject string, when the pointer was at the seventh character of the data, and when the next pattern item was \d. Just one circumflex is output if the start and current positions are the same. </p>
 <p> Callouts numbered 255 are assumed to be automatic callouts, inserted as a result of the <code>/C</code> pattern modifier. In this case, instead of showing the callout number, the offset in the pattern, preceded by a plus, is output. For example: </p>
 <p> <br/>
-&nbsp;<wbr>re&gt;&nbsp;<wbr>/\d?[A-E]\*/C <br/>
-&nbsp;<wbr>&nbsp;<wbr>data&gt;&nbsp;<wbr>E* <br/>
-&nbsp;<wbr>&nbsp;<wbr>---&gt;E* <br/>
-+0&nbsp;<wbr>^&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>\d? <br/>
-+3&nbsp;<wbr>^&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>[A-E] <br/>
-+8&nbsp;<wbr>^^&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>\* <br/>
-&nbsp;<wbr>&nbsp;<wbr>+10&nbsp;<wbr>^&nbsp;<wbr>^ <br/>
+&nbsp;re&gt;&nbsp;/\d?[A-E]\*/C <br/>
+&nbsp;&nbsp;data&gt;&nbsp;E* <br/>
+&nbsp;&nbsp;---&gt;E* <br/>
++0&nbsp;^&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\d? <br/>
++3&nbsp;^&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[A-E] <br/>
++8&nbsp;^^&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\* <br/>
+&nbsp;&nbsp;+10&nbsp;^&nbsp;^ <br/>
 0: E* </p>
 <p> If a pattern contains (*MARK) items, an additional line is output whenever a change of latest mark is passed to the callout function. For example: </p>
 <p> <br/>
-&nbsp;<wbr>re&gt;&nbsp;<wbr>/a(*MARK:X)bc/C <br/>
-&nbsp;<wbr>&nbsp;<wbr>data&gt;&nbsp;<wbr>abc <br/>
-&nbsp;<wbr>&nbsp;<wbr>---&gt;abc <br/>
-+0&nbsp;<wbr>^&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>a <br/>
-+1&nbsp;<wbr>^^&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(*MARK:X) <br/>
-&nbsp;<wbr>&nbsp;<wbr>+10&nbsp;<wbr>^^&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>b <br/>
-&nbsp;<wbr>&nbsp;<wbr>Latest Mark: X <br/>
-&nbsp;<wbr>&nbsp;<wbr>+11&nbsp;<wbr>^&nbsp;<wbr>^&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>c <br/>
-&nbsp;<wbr>&nbsp;<wbr>+12&nbsp;<wbr>^&nbsp;<wbr>&nbsp;<wbr>^ <br/>
+&nbsp;re&gt;&nbsp;/a(*MARK:X)bc/C <br/>
+&nbsp;&nbsp;data&gt;&nbsp;abc <br/>
+&nbsp;&nbsp;---&gt;abc <br/>
++0&nbsp;^&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a <br/>
++1&nbsp;^^&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(*MARK:X) <br/>
+&nbsp;&nbsp;+10&nbsp;^^&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b <br/>
+&nbsp;&nbsp;Latest Mark: X <br/>
+&nbsp;&nbsp;+11&nbsp;^&nbsp;^&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;c <br/>
+&nbsp;&nbsp;+12&nbsp;^&nbsp;&nbsp;^ <br/>
 0: abc </p>
 <p> The mark changes between matching &quot;a&quot; and &quot;b&quot;, but stays the same for the rest of the match, so nothing more is output. If, as a result of backtracking, the mark reverts to being unset, the text &quot;&lt;unset&gt;&quot; is output. </p>
 <p> The callout function in <code>pcretest</code> returns zero (carry on matching) by default, but you can use a \C item in a data line (as described above) to change this and other parameters of the callout. </p>
@@ -427,18 +427,18 @@ description: "pcretest – a program for testing Perl-compatible regular express
 <p> The facilities described in this section are not available when the POSIX interface to PCRE is being used, that is, when the <code>/P</code> pattern modifier is specified. </p>
 <p> When the POSIX interface is not in use, you can cause <code>pcretest</code> to write a compiled pattern to a file, by following the modifiers with &gt; and a file name. For example: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>/pattern/im&nbsp;<wbr>&gt;/some/file </p>
+&nbsp;&nbsp;/pattern/im&nbsp;&gt;/some/file </p>
 <p> See the <code>pcreprecompile</code> documentation for a discussion about saving and re-using compiled patterns. Note that if the pattern was successfully studied with JIT optimization, the JIT data cannot be saved. </p>
 <p> The data that is written is binary. The first eight bytes are the length of the compiled pattern data followed by the length of the optional study data, each written as four bytes in big-endian order (most significant byte first). If there is no study data (either the pattern was not studied, or studying did not return any data), the second length is zero. The lengths are followed by an exact copy of the compiled pattern. If there is additional study data, this (excluding any JIT data) follows immediately after the compiled pattern. After writing the file, <code>pcretest</code> expects to read a new pattern. </p>
 <p> A saved pattern can be reloaded into <code>pcretest</code> by specifying &lt; and a file name instead of a pattern. The name of the file must not contain a &lt; character, as otherwise <code>pcretest</code> will interpret the line as a pattern delimited by &lt; characters. For example: </p>
 <p> <br/>
-re&gt;&nbsp;<wbr>&lt;/some/file <br/>
-&nbsp;<wbr>&nbsp;<wbr>Compiled pattern loaded from&nbsp;<wbr>/some/file <br/>
-&nbsp;<wbr>&nbsp;<wbr>No study data </p>
+re&gt;&nbsp;&lt;/some/file <br/>
+&nbsp;&nbsp;Compiled pattern loaded from&nbsp;/some/file <br/>
+&nbsp;&nbsp;No study data </p>
 <p> If the pattern was previously studied with the JIT optimization, the JIT information cannot be saved and restored, and so is lost. When the pattern has been loaded, <code>pcretest</code> proceeds to read data lines in the usual way. </p>
 <p> You can copy a file written by <code>pcretest</code> to a different host and reload it there, even if the new host has opposite endianness to the one on which the pattern was compiled. For example, you can compile on an i86 machine and run on a SPARC machine. When a pattern is reloaded on a host with different endianness, the confirmation message is changed to: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>Compiled pattern&nbsp;<wbr>(byte-inverted)&nbsp;<wbr>loaded from&nbsp;<wbr>/some/file </p>
+&nbsp;&nbsp;Compiled pattern&nbsp;(byte-inverted)&nbsp;loaded from&nbsp;/some/file </p>
 <p> The test suite contains some saved pre-compiled patterns with different endianness. These are reloaded using &quot;&lt;!&quot; instead of just &quot;&lt;&quot;. This suppresses the &quot;(byte-inverted)&quot; text so that the output is the same on all hosts. It also forces debugging output once the pattern has been reloaded. </p>
 <p> File names for saving and reloading can be absolute or relative, but note that the shell facility of expanding a file name that starts with a tilde (~) is not available. </p>
 <p> The ability to save and reload files in <code>pcretest</code> is intended for testing and experimentation. It is not intended for production use because only a single pattern can be written to a file. Furthermore, there is no facility for supplying custom character tables for use with a reloaded pattern. If the original pattern was compiled with custom tables, an attempt to match a subject string using a reloaded pattern is likely to cause <code>pcretest</code> to crash. Finally, if you attempt to load a file that is not in the correct format, the result is undefined.  </p>

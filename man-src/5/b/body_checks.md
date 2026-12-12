@@ -50,12 +50,9 @@ description: "header_checks – Postfix built-in content inspection"
 <p>Postfix supports all four content inspection classes while delivering mail via SMTP.</p>
 <dl>
 <dt><code>smtp_header_checks</code> (default: empty)</dt>
-<dd>
-</dd><dt><code>smtp_mime_header_checks</code> (default: empty)</dt>
-<dd>
-</dd><dt><code>smtp_nested_header_checks</code> (default: empty)</dt>
-<dd>
-</dd><dt><code>smtp_body_checks</code> (default: empty)</dt>
+<dt><code>smtp_mime_header_checks</code> (default: empty)</dt>
+<dt><code>smtp_nested_header_checks</code> (default: empty)</dt>
+<dt><code>smtp_body_checks</code> (default: empty)</dt>
 <dd>These features are available in Postfix 2.5 and later.</dd></dl>
 <h2>Compatibility</h2>
 <p>With Postfix version 2.2 and earlier specify &quot;<code>postmap -fq</code>&quot; to query a table that contains case sensitive patterns. By default, regexp: and pcre: patterns are case insensitive.</p>
@@ -68,13 +65,11 @@ description: "header_checks – Postfix built-in content inspection"
 <dt><code>!/</code><i>pattern</i><code>/</code><i>flags action</i></dt>
 <dd>When /<i>pattern</i>/ does <code>not</code> match the input string, execute the corresponding <i>action</i>.</dd>
 <dt><code>if /</code><i>pattern</i><code>/</code><i>flags</i></dt>
-<dd>
-</dd><dt><code>endif</code></dt>
+<dt><code>endif</code></dt>
 <dd>If the input string matches /<i>pattern</i>/, then match that input string against the patterns between <code>if</code> and <code>endif</code>. The <code>if</code>..<code>endif</code> can nest. </dd>
 <p> Note: do not prepend whitespace to patterns inside <code>if</code>..<code>endif</code>.</p>
 <dt><code>if !/</code><i>pattern</i><code>/</code><i>flags</i></dt>
-<dd>
-</dd><dt><code>endif</code></dt>
+<dt><code>endif</code></dt>
 <dd>If the input string does not match /<i>pattern</i>/, then match that input string against the patterns between <code>if</code> and <code>endif</code>. The <code>if</code>..<code>endif</code> can nest.</dd>
 <dt>blank lines and comments</dt>
 <dd>Empty lines and whitespace-only lines are ignored, as are lines whose first non-whitespace character is a `#&#8217;.</dd>
@@ -131,8 +126,7 @@ description: "header_checks – Postfix built-in content inspection"
 <dd>Prepend one line with the specified text, and inspect the next input line. </dd>
 <p> Notes:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>The prepended text is output on a separate line, immediately before the input that triggered the <code>PREPEND</code> action.</dd>
 <dt>&bull;</dt>
@@ -154,8 +148,7 @@ description: "header_checks – Postfix built-in content inspection"
 <p> This feature is available in Postfix 2.2 and later. The description below applies to Postfix 2.2.2 and later. </p>
 <p> Notes:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>When replacing a message header line, the replacement text must begin with a valid header label.</dd>
 <dt>&bull;</dt>
@@ -190,10 +183,8 @@ description: "header_checks – Postfix built-in content inspection"
 <dt><code>body_checks_size_limit</code></dt>
 <dd>The amount of content per message body segment (attachment) that is subjected to <code>$body_checks</code> filtering.</dd>
 <dt><code>header_checks</code></dt>
-<dd>
-</dd><dt><code>mime_header_checks</code> (default: <code>$header_checks</code>)</dt>
-<dd>
-</dd><dt><code>nested_header_checks</code> (default: <code>$header_checks</code>)</dt>
+<dt><code>mime_header_checks</code> (default: <code>$header_checks</code>)</dt>
+<dt><code>nested_header_checks</code> (default: <code>$header_checks</code>)</dt>
 <dd>Lookup tables with content filter rules for message header lines: respectively, these are applied to the initial message headers (not including MIME headers), to the MIME headers anywhere in the message, and to the initial headers of attached messages. </dd>
 <p> Note: these filters see one logical message header at a time, even when a message header spans multiple lines. Message headers that are longer than <code>$header_size_limit</code> characters are truncated.</p>
 <dt><code>disable_mime_input_processing</code></dt>

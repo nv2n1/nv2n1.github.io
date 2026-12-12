@@ -17,7 +17,7 @@ description: "XScreenSaver – X11 Screen Saver extension client library"
  unsigned long til_or_since; /* milliseconds */
  unsigned long idle; /* milliseconds */
  unsigned long eventMask; /* events */
-<br>
+<br/>
 } XScreenSaverInfo;
 typedef struct {
  int type; /* of event */
@@ -30,7 +30,7 @@ typedef struct {
  int kind; /* ScreenSaver{Blanked,Internal,External} */
  Bool forced; /* extents of new region */
  Time time; /* event timestamp */
-<br>
+<br/>
 } XScreenSaverNotifyEvent;</pre>
 <dl COMPACT>
 <dd>Bool XScreenSaverQueryExtension(Display *<i>dpy</i>, int *<i>event_base_return</i>, int *<i>error_base_return</i>);</dd>

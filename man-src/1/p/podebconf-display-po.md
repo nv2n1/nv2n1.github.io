@@ -17,9 +17,9 @@ description: "podebconf-display-po – display content of a PO file in a debconf
 <p> Of course being root is not mandatory, and there is no interaction between <code>podebconf-display-po</code> and system-wide debconf settings.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display a usage summary and exit.</dd>
-<dt><code>-f</code>, <code>&#8211;frontend=</code>FRONTEND</dt>
+<dt><code>-f</code>, <code>--frontend=</code>FRONTEND</dt>
 <dd> Select an alternate debconf frontend.</dd></dl>
 <h2>CAVEATS</h2>
 <dl>

@@ -13,8 +13,7 @@ description: "generic_permission – check for access rights on a Posix-like fil
 <h2>Arguments</h2>
 <p><i>inode</i></p>
 <dl>
-<dd>
-</dd><dd>inode to check access rights for</dd></dl>
+<dd>inode to check access rights for</dd></dl>
 <p> <i>mask</i></p>
 <dl>
 <dd>right to check for (<code>MAY_READ</code>, <code>MAY_WRITE</code>, <code>MAY_EXEC</code>, &#8230;)</dd></dl>

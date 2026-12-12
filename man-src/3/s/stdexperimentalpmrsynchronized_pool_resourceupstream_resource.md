@@ -4,6 +4,7 @@ name: "stdexperimentalpmrsynchronized_pool_resourceupstream_resource"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpmrsynchronized_pool_resourceupstream_resource/"
+description: "std::experimental::pmr::synchronized_pool_resource::upstream_resource - std::experimental::pmr::synchronized_pool_resource::upstream_resource"
 ---
 
 std::experimental::pmr::synchronized_pool_resource::upstream_resource - std::experimental::pmr::synchronized_pool_resource::upstream_resource
@@ -15,5 +16,5 @@ Returns a pointer to the upstream memory resource. This is the same value as the
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Constructs a synchronized_pool_resource 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Constructs a synchronized_pool_resource 
 constructor <i>(public member function)</i> 

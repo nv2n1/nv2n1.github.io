@@ -4,6 +4,7 @@ name: "ncl_ngpict"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ngpict/"
+description: "NGPICT - Effects a break in the picture drawing sequence in a FORTRAN code using GKS. The actions taken depend on whether the designated workstation is a..."
 ---
 
 NGPICT - Effects a break in the picture drawing sequence in a FORTRAN code using GKS. The actions taken depend on whether the designated workstation is a metafile or an output/input workstation. An option is provided for prompting the user when an output/input workstation is ready and waiting after a pause.
@@ -24,7 +25,7 @@ CALL NGPICT(WKID,ACTION)
 </dt><dd>(an input parameter of type INTEGER) which designates the workstation identifier of a workstation as it was specified in a GOPWK call.
 </dd><dt>ACTION
 </dt><dd>(an input parameter of type INTEGER) the value of which specifies the action to be taken on the workstation WKID. Legal values are:
-</dd><dl><dd></dd><dl><dt>0
+</dd><dl><dl><dt>0
 </dt><dd>Execute an UPDATE WORKSTATION on WKID.
 </dd><dt>1
 </dt><dd>Execute an UPDATE WORKSTATION followed by a CLEAR WORKSTATION.

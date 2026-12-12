@@ -41,7 +41,7 @@ description: "dlamchf77.f –"
 <p><i>IEEE1</i> </p>
 <pre> Specifies whether rounding appears to be done in the IEEE
  'round to nearest' style.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>LAPACK is a software package provided by Univ. of Tennessee, Univ. of California Berkeley, Univ. of Colorado Denver and NAG Ltd..</dd></dl>
@@ -56,13 +56,13 @@ description: "dlamchf77.f –"
  Gentleman W. M. and Marovich S. B. (1974) More on algorithms
  that reveal properties of floating point arithmetic units.
  Comms. of the ACM, 17, 276-277.</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> Definition at line 206 of file dlamchf77.f.</p>
 <h3>subroutine dlamc2 (integerBETA, integerT, logicalRND, double precisionEPS, integerEMIN, double precisionRMIN, integerEMAX, double precisionRMAX)</h3>
 <p><code>DLAMC2</code> <code>Purpose:</code> </p>
 <pre> DLAMC2 determines the machine parameters specified in its argument
  list.</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>LAPACK is a software package provided by Univ. of Tennessee, Univ. of California Berkeley, Univ. of Colorado Denver and NAG Ltd..</dd></dl>
@@ -100,7 +100,7 @@ description: "dlamchf77.f –"
 <p> <code>Further</code> <code>Details</code> </p>
 <pre> The computation of EPS is based on a routine PARANOIA by
  W. Kahan of the University of California at Berkeley.</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> Definition at line 419 of file dlamchf77.f.</p>
 <h3>DOUBLE PRECISION function dlamc3 (double precisionA, double precisionB)</h3>
 <p><code>DLAMC3</code> <code>Purpose:</code> </p>
@@ -112,7 +112,7 @@ description: "dlamchf77.f –"
 <dd><i>A</i><br/>
  <i>B</i> </dd>
 <pre> The values A and B.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> Definition at line 642 of file dlamchf77.f.</p>
 <h3>subroutine dlamc4 (integerEMIN, double precisionSTART, integerBASE)</h3>
 <p><code>DLAMC4</code> <code>Purpose:</code> </p>
@@ -127,7 +127,7 @@ description: "dlamchf77.f –"
 <pre> The starting point for determining EMIN.</pre>
 <p><i>BASE</i> </p>
 <pre> The base of the machine.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> Definition at line 689 of file dlamchf77.f.</p>
 <h3>subroutine dlamc5 (integerBETA, integerP, integerEMIN, logicalIEEE, integerEMAX, double precisionRMAX)</h3>
 <p><code>DLAMC5</code> <code>Purpose:</code> </p>
@@ -153,14 +153,14 @@ description: "dlamchf77.f –"
 <pre> The largest exponent before overflow</pre>
 <p><i>RMAX</i> </p>
 <pre> The largest machine floating-point number.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> Definition at line 796 of file dlamchf77.f.</p>
 <h3>DOUBLE PRECISION function dlamch (characterCMACH)</h3>
 <p><code>DLAMCHF77</code> deprecated <code>Purpose: </code></p>
 <dl COMPACT>
 <dd>
 <pre> DLAMCHF77 determines double precision machine parameters.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>CMACH</i> </dd>
@@ -186,7 +186,7 @@ description: "dlamchf77.f –"
  rmin = underflow threshold - base**(emin-1)
  emax = largest exponent before overflow
  rmax = overflow threshold - (base**emax)*(1-eps)</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

@@ -13,8 +13,7 @@ description: "sata_link_scr_lpm – manipulate SControl IPM and SPM fields"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>ATA link to manipulate SControl for</dd></dl>
+<dd>ATA link to manipulate SControl for</dd></dl>
 <p> <i>policy</i></p>
 <dl>
 <dd>LPM policy to configure</dd></dl>

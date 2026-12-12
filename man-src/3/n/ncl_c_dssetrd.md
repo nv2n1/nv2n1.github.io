@@ -4,6 +4,7 @@ name: "ncl_c_dssetrd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_dssetrd/"
+description: "c_dssetrd - Set double valued parameters"
 ---
 
 c_dssetrd - Set double valued parameters

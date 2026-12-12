@@ -16,8 +16,7 @@ description: "gset_text_align (Set text alignment) – sets the text alignment."
 <dt>text_align.hor</dt>
 <dd>(Input) Determines the horizontal alignment of the text to be drawn. Options are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>GHOR_NORM</dt>
 <dd>Normal (default)</dd>
 <dt>GHOR_LEFT</dt>
@@ -30,8 +29,7 @@ description: "gset_text_align (Set text alignment) – sets the text alignment."
 <dt>text_align.vert</dt>
 <dd>(Input) Determines the vertical alignment of the text to be drawn. Options are:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>GVERT_NORM</dt>
 <dd>Normal (default)</dd>
 <dt>GVERT_TOP</dt>

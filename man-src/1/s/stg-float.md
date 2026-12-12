@@ -19,11 +19,9 @@ stg float[--]&lt;patches&gt;
 <h2>OPTIONS</h2>
 <p> -s FILE, &#8211;series FILE</p>
 <dl>
-<dt>
-</dt><dd> Rearrange according to the series FILE.</dd></dl>
+<dd> Rearrange according to the series FILE.</dd></dl>
 <p> -k, &#8211;keep</p>
 <dl>
-<dt>
-</dt><dd> Keep the local changes.</dd></dl>
+<dd> Keep the local changes.</dd></dl>
 <h2>STGIT</h2>
 <p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>

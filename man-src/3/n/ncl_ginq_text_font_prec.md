@@ -20,8 +20,7 @@ description: "ginq_text_font_prec (Inquire text font and precision) – retrieve
 <dt>text_font_prec.prec</dt>
 <dd>(Output) &#8211; Gives the text precision as set by default or by a call to gset_text_font_prec. Possible values include:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>GPREC_STRING</dt>
 <dd>String precision (good)</dd>
 <dt>GPREC_CHAR</dt>

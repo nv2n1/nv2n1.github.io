@@ -5,6 +5,7 @@ name: "nisserver-plugin-defs"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nisserver-plugin-defs/"
+description: "nisserver-plugin-defs - print default settings for the NIS server plugin"
 ---
 
 nisserver-plugin-defs - print default settings for the NIS server plugin

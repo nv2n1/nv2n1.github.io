@@ -49,8 +49,8 @@ description: "include/antlr3bitset.h –"
 <p> How many bits in a nible of bits.</p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_BITSET_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_BITSET</code>&quot;</p>
+<p>&nbsp;&nbsp;<code>ANTLR3_BITSET</code>&quot;</p>
 <h3>typedef struct <code>ANTLR3_BITSET_LIST_struct</code></h3>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> <code>ANTLR3_BITSET_LIST</code>&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> <code>ANTLR3_BITSET_LIST</code>&quot;</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for ANTLR3C from the source code. </p>

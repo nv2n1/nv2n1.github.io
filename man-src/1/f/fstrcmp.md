@@ -14,7 +14,7 @@ description: "fstrcmp – fuzzy comparison of strings"
 <p> <code>fstrcmp</code> <code>-w</code> <i>first-string</i> <i>second-string</i> </p>
 <p> <code>fstrcmp</code> <code>-a</code> <i>first-file</i> <i>second-file</i> </p>
 <p> <code>fstrcmp</code> <code>-s</code> <i>needle</i> <i>haystack</i>&#8230; </p>
-<p> <code>fstrcmp</code> <code>&#8211;version</code></p>
+<p> <code>fstrcmp</code> <code>--version</code></p>
 <h2>DESCRIPTION</h2>
 <p> The fstrcmp command is used to make fuzzy comparisons between strings. The &#8220;edit distance&#8221; between the strings is printed, with 0.0 meaning the strings are utterly un-alike, and 1.0 meaning the strings are identical. </p>
 <p> You may need to quote the string to insulate them from the shell.</p>
@@ -22,32 +22,26 @@ description: "fstrcmp – fuzzy comparison of strings"
 <p> The fstrcmp command understands the following options:</p>
 <dl>
 <dt><code>-a</code></dt>
-<dd>
-</dd><dt><code>&#8211;files-as-bytes</code></dt>
+<dt><code>--files-as-bytes</code></dt>
 <dd> This option is used to compare two files as arrays of bytes. See <a href="/docs/linux/man/3-fmemcmp/">fmemcmp</a>(3) for more information.</dd>
 <dt><code>-p</code></dt>
-<dd>
-</dd><dt><code>&#8211;pair</code></dt>
+<dt><code>--pair</code></dt>
 <dd> This option is used to compare two strings as arrays of bytes. This is the default. See <a href="/docs/linux/man/3-fstrcmp/">fstrcmp</a>(3) for more information.</dd>
 <dt><code>-s</code></dt>
-<dd>
-</dd><dt><code>&#8211;select</code></dt>
+<dt><code>--select</code></dt>
 <dd> This option is used to select the closest <i>needle</i> from the provided <i>haystack</i> alternatives. The most similar (single) choice is printed. If none are particularly similar, nothing is printed. See <a href="/docs/linux/man/3-fstrcmp/">fstrcmp</a>(3) for more information. See below for example.</dd>
 <dt><code>-V</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> This option may be used to print the version of the fstrcmp command, and then exit.</dd>
 <dt><code>-w</code></dt>
-<dd>
-</dd><dt><code>&#8211;wide-pair</code></dt>
+<dt><code>--wide-pair</code></dt>
 <dd> This option is used to compare two multi-byte character strings. See <a href="/docs/linux/man/3-fstrcoll/">fstrcoll</a>(3) for more information.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> The fstrcmp command exits with status 1 on any error. The fstrcmp command only exits with status 0 if there are no errors.</p>
 <h2>EXAMPLE</h2>
 <p> The <i>fstrcmp &#8211;select</i> option may be used in a shell script to improve error messages.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 case "$action" in
 start)

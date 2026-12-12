@@ -20,8 +20,7 @@ description: "voikkohyphenate – test program for Voikko hyphenator"
 <dt><code>min_hyphenated_word_length=</code><i>n</i></dt>
 <dd> Set <i>n</i> as the minimun length for words to hyphenate.</dd>
 <dt><code>no_ugly_hyphenation=</code><i>n</i></dt>
-<dd>
-</dd><dt><code>hyphenate_unknown_words=</code><i>n</i></dt>
+<dt><code>hyphenate_unknown_words=</code><i>n</i></dt>
 <dd> Set the value of the specified boolean option. <i>n</i> can be either 0 (false) or 1 (true).</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code>voikkospell</code> for common options of different Voikko test tools.</p>

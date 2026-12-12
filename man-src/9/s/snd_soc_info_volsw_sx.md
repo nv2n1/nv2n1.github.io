@@ -4,6 +4,7 @@ name: "snd_soc_info_volsw_sx"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_info_volsw_sx/"
+description: "snd_soc_info_volsw_sx - Mixer info callback for SX TLV controls"
 ---
 
 snd_soc_info_volsw_sx - Mixer info callback for SX TLV controls
@@ -15,7 +16,7 @@ snd_soc_info_volsw_sx - Mixer info callback for SX TLV controls
 <h2>Arguments</h2>
 
 <i>kcontrol</i>
-<dl><dd></dd><dd>mixer control</dd></dl>
+<dl><dd>mixer control</dd></dl>
  
 
  <i>uinfo</i>

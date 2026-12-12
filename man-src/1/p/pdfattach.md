@@ -20,7 +20,7 @@ description: "pdfattach – Portable Document Format (PDF) document embedded fil
 <dt><code>-v</code></dt>
 <dd> Print copyright and version information.</dd>
 <dt><code>-h</code></dt>
-<dd> Print usage information. (<code>-help</code> and <code>&#8211;help</code> are equivalent.)</dd></dl>
+<dd> Print usage information. (<code>-help</code> and <code>--help</code> are equivalent.)</dd></dl>
 <h2>EXIT CODES</h2>
 <dl>
 <dt>0</dt>

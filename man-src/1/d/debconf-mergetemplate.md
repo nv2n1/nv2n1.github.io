@@ -5,6 +5,7 @@ name: "debconf-mergetemplate"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-debconf-mergetemplate/"
+description: "debconf-mergetemplate - merge together multiple debconf template files"
 ---
 
 debconf-mergetemplate - merge together multiple debconf template files 

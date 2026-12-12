@@ -42,7 +42,7 @@ description: "sgsvj1.f –"
  tiled using quadratic tiles of side KBL. Here, KBL is a tunning parmeter.
  The number of sweeps is given in NSWEEP and the orthogonality threshold
  is given in TOL.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOBV</i> </dd>
@@ -137,7 +137,7 @@ description: "sgsvj1.f –"
 <pre> INFO is INTEGER
  = 0 : successful exit.
  &lt; 0 : if INFO = -i, then the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

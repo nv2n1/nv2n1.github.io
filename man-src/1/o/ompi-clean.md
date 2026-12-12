@@ -37,15 +37,15 @@ example% mpirun --pernode --hostfile nodes_file orte-clean
 <p> First, we see that we have two nodes with two CPUs each. </p>
 <pre>
 example% qsh -pe orte 4
-<br>
+<br/>
 example% mpirun -np 4 hostname
-<br>
+<br/>
 node1
-<br>
+<br/>
 node1
-<br>
+<br/>
 node2
-<br>
+<br/>
 node2
 </pre>
 <p> Clean up all the nodes in the cluster. </p>

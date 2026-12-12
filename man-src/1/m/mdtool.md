@@ -29,14 +29,12 @@ description: "mdtool – MonoDevelop Application Runner"
 <dt><code>build [options] [project-file]</code></dt>
 <dd> Project build tool. Use this tool to build any solution supported by MonoDevelop (eg. .mds, .sln). If no solution/project is specified then it will pull the first solution it can find in the current directory. You can use this option to build packages in a head-less or batch fashion.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>Options</code></p>
 </dd><dl>
-<dt>
-</dt><dd> <code>-c , &#8211;configuration:CONFIGURATION</code> Name of the solution configuration to build. </dd>
-<p> <code>-t , &#8211;target:TARGET</code> Name of the target: Clean or Build </p>
-<p> <code>-p , &#8211;project:PROJECT</code> Name of the project to build.</dl>
+<dd> <code>-c , --configuration:CONFIGURATION</code> Name of the solution configuration to build. </dd>
+<p> <code>-t , --target:TARGET</code> Name of the target: Clean or Build </p>
+<p> <code>-p , --project:PROJECT</code> Name of the project to build.</dl>
 </dl>
 <dt><code>dbgen</code></dt>
 <dd> Parser database generation tool.</dd>
@@ -44,24 +42,20 @@ description: "mdtool – MonoDevelop Application Runner"
 <dd> Project conversion tool. </dd>
 <dt><code>IDE</code></dt>
 <dd> The MonoDevelop IDE. </dd>
-<dt><code>generate-makefiles &lt;solution-file&gt; [&#8211;simple-makefiles] [-d:default-config]</code></dt>
+<dt><code>generate-makefiles &lt;solution-file&gt; [--simple-makefiles] [-d:default-config]</code></dt>
 <dd> Makefile generator tool. This can be used to generate makefiles from any solution supported by MonoDevelop. </dd>
 <dl>
-<dt>
-</dt><dd> <code>Options</code></dd>
+<dd> <code>Options</code></dd>
 <dl>
-<dt>
-</dt><dd> <code>&#8211;simple-makefiles , -s</code> Generates set of Makefiles with the most common targets, and a configuration script that does a basic check of package dependencies. Default is to generate Makefile structure based on Autotools with the standard targets and configuration scripts. </dd>
+<dd> <code>--simple-makefiles , -s</code> Generates set of Makefiles with the most common targets, and a configuration script that does a basic check of package dependencies. Default is to generate Makefile structure based on Autotools with the standard targets and configuration scripts. </dd>
 <p> <code>-d:default-config</code> Configuration that the Makefile will build by default. Other configurations can be selected via the &#8216;&#8211;config&#8217; or &#8216;&#8211;enable-*&#8217; option of the generated configure script.</dl>
 </dl>
 <dt><code>setup command [arg1, .., argn2]</code></dt>
 <dd> Runs the MonoDevelop add-in setup command. You must specify a command to execute. If none is provided a list of commands is displayed</dd>
 <dl>
-<dt>
-</dt><dd> <code>Add-in Commands</code></dd>
+<dd> <code>Add-in Commands</code></dd>
 <dl>
-<dt>
-</dt><dd> <code>install (i) [package-name|package-file]</code> Installs an add-in or set of addins. The command argument is a list of files and/or package names. If a package name is provided the package will be looked out in the registered repositories. A specific add-in version can be specified by appending it to. the package name using MonoDevelop.SourceEditor/0.9.1</dd>
+<dd> <code>install (i) [package-name|package-file]</code> Installs an add-in or set of addins. The command argument is a list of files and/or package names. If a package name is provided the package will be looked out in the registered repositories. A specific add-in version can be specified by appending it to. the package name using MonoDevelop.SourceEditor/0.9.1</dd>
 <dl>
 <dt><code>uninstall (u) [package-name]</code></dt>
 <dd> Uninstalls an add-in. The command argument is the name of the add-in to uninstall.</dd>
@@ -94,8 +88,7 @@ description: "mdtool – MonoDevelop Application Runner"
 <dt><code>reg-update (rgu) </code></dt>
 <dd> Looks for changes in add-in directories and updates the registry. New add-ins will be added and deleted add-ins will be removed.</dd>
 <dt><code>reg-build (rgu) </code></dt>
-<dd>
-</dd><dt><code>info [filename|package-name]</code></dt>
+<dt><code>info [filename|package-name]</code></dt>
 <dd> Prints information about an add-in.</dd></dl>
 </dl>
 <p> <code>Packaging Commands</code></p>

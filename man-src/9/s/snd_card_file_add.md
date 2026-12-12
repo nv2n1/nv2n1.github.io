@@ -4,6 +4,7 @@ name: "snd_card_file_add"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_card_file_add/"
+description: "snd_card_file_add - add the file to the file list of the card"
 ---
 
 snd_card_file_add - add the file to the file list of the card
@@ -15,7 +16,7 @@ snd_card_file_add - add the file to the file list of the card
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>soundcard structure</dd></dl>
+<dl><dd>soundcard structure</dd></dl>
  
 
  <i>file</i>

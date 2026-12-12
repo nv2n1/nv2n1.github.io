@@ -32,20 +32,20 @@ timeout verbose sleep break call log
 <dl>
 <dt><code>send &lt;string&gt;</code></dt>
 <dd> <p> &lt;string&gt; is sent to the modem. It is followed by a &#8216;\r&#8217;. &lt;string&gt; can be: <br/>
-&nbsp;<wbr>&nbsp;<wbr>- regular text, e.g.&nbsp;<wbr>&#8216;send hello&#8217; <br/>
-&nbsp;<wbr>&nbsp;<wbr>- text enclosed in quotes, e.g.&nbsp;<wbr>&#8216;send&nbsp;<wbr>&quot;hello world&quot;&#8216; </p>
+&nbsp;&nbsp;- regular text, e.g.&nbsp;&#8216;send hello&#8217; <br/>
+&nbsp;&nbsp;- text enclosed in quotes, e.g.&nbsp;&#8216;send&nbsp;&quot;hello world&quot;&#8216; </p>
  </dd>
 <dt><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Within&nbsp;<wbr>&lt;string&gt;&nbsp;<wbr>the following sequences are recognized:</dt>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Within&nbsp;&lt;string&gt;&nbsp;the following sequences are recognized:</dt>
 <dd> <p> <br/>
-&nbsp;<wbr>\n - newline <br/>
-&nbsp;<wbr>\r - carriage return <br/>
-&nbsp;<wbr>\a - bell <br/>
-&nbsp;<wbr>\b - backspace <br/>
-&nbsp;<wbr>\c - don&#8217;t send the default&nbsp;<wbr>&#8216;\r&#8217;. <br/>
-&nbsp;<wbr>\f - formfeed <br/>
-&nbsp;<wbr>\^&nbsp;<wbr>- the&nbsp;<wbr>^&nbsp;<wbr>character <br/>
-&nbsp;<wbr>\o - send character&nbsp;<wbr><code>o</code>&nbsp;<wbr>(<code>o</code>&nbsp;<wbr>is an octal number) </p>
+&nbsp;\n - newline <br/>
+&nbsp;\r - carriage return <br/>
+&nbsp;\a - bell <br/>
+&nbsp;\b - backspace <br/>
+&nbsp;\c - don&#8217;t send the default&nbsp;&#8216;\r&#8217;. <br/>
+&nbsp;\f - formfeed <br/>
+&nbsp;\^&nbsp;- the&nbsp;^&nbsp;character <br/>
+&nbsp;\o - send character&nbsp;<code>o</code>&nbsp;(<code>o</code>&nbsp;is an octal number) </p>
 <p> <br/>
  Control characters can be used in the string with the ^ prefix (^A to ^Z, ^[, ^, ^], ^^ and ^_). If you need to send the ^ character, you must prefix it with the \ escape character. <br/>
  Also $(environment_variable) can be used, for example $(TERM). Minicom passes three special environment variables: $(LOGIN), which is the username, $(PASS), which is the password, as defined in the proper entry of the dialing directory, and $(TERMLIN) which is the number of actual terminal lines on your screen (that is, the statusline excluded). </p>

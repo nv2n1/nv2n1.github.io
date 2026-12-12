@@ -4,6 +4,7 @@ name: "ncl_nngetslopes"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_nngetslopes/"
+description: "NNGETSLOPES - retrieve the slope at a specified coordinate."
 ---
 
 NNGETSLOPES - retrieve the slope at a specified coordinate.

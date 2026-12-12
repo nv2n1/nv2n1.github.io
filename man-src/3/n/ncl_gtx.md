@@ -4,6 +4,7 @@ name: "ncl_gtx"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gtx/"
+description: "GTX (Text) - The basic output primitive for drawing text. A number of attribute setting routines are available for selecting the size, font, precision,..."
 ---
 
 GTX (Text) - The basic output primitive for drawing text. A number of attribute setting routines are available for selecting the size, font, precision, orientation, color, character spacing, etc.

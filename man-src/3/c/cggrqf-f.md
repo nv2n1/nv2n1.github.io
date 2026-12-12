@@ -36,7 +36,7 @@ description: "cggrqf.f –"
  A*inv(B) = (R*inv(T))*Z**H
  where inv(B) denotes the inverse of the matrix B, and Z**H denotes the
  conjugate transpose of the matrix Z.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>M</i> </dd>
@@ -99,7 +99,7 @@ description: "cggrqf.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO=-i, the i-th argument had an illegal value.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -130,7 +130,7 @@ description: "cggrqf.f –"
  and taub in TAUB(i).
  To form Z explicitly, use LAPACK subroutine CUNGQR.
  To use Z to update another matrix, use LAPACK subroutine CUNMQR.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 214 of file cggrqf.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

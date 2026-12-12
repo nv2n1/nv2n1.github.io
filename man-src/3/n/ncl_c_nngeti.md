@@ -4,6 +4,7 @@ name: "ncl_c_nngeti"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_nngeti/"
+description: "c_nngeti - Retrieves the value of an internal parameter of type int."
 ---
 
 c_nngeti - Retrieves the value of an internal parameter of type int. 

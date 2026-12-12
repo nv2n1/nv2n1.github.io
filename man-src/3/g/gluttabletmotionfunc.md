@@ -14,19 +14,19 @@ description: "glutTabletMotionFunc – Sets a tablet motion callback."
 <p>In openglut.h Ft void Fn glutTabletMotionFunc void (* callback)( int x int y )</p>
 <h2>Parameters</h2>
 <p>Bf Em<br/>
-&nbsp;<wbr>callback Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Client tablet motion hook.</p>
+&nbsp;callback Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Client tablet motion hook.</p>
 <h2>Description</h2>
 <p>This function registers a Bf Sy<br/>
-&nbsp;<wbr>callback Ef<br/>
-&nbsp;<wbr>by which OpenGLUT reports a puck or stylus position in the range of [0, 2000] along the Bf Sy<br/>
-&nbsp;<wbr>x Ef<br/>
-&nbsp;<wbr>and&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>y Ef<br/>
-&nbsp;<wbr>axes. </p>
+&nbsp;callback Ef<br/>
+&nbsp;by which OpenGLUT reports a puck or stylus position in the range of [0, 2000] along the Bf Sy<br/>
+&nbsp;x Ef<br/>
+&nbsp;and&nbsp; Bf Sy<br/>
+&nbsp;y Ef<br/>
+&nbsp;axes. </p>
 <p> The callback is bound to the Bf Li<br/>
-&nbsp;<wbr>current window Ef<br/>
-&nbsp;<wbr>. </p>
+&nbsp;current window Ef<br/>
+&nbsp;. </p>
 <h2>Caveats</h2>
 <p>OpenGLUT does not implement tablet support. </p>
 <p> This API does not include tilt information. </p>

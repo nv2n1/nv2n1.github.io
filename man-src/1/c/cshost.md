@@ -4,6 +4,7 @@ name: "cshost"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cshost/"
+description: "cshost(1) Linux manual page"
 ---
 
 <h2>NAMES</h2>

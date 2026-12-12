@@ -40,52 +40,52 @@ description: "Lynis – System and security auditing tool"
 <p> For more scan modes, see the helper utilities.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;auditor &lt;full name&gt;</code></dt>
+<dt><code>--auditor &lt;full name&gt;</code></dt>
 <dd>Define the name of the auditor/pen-tester. When a full name is used, add double quotes, like &quot;Your Name&quot;.</dd>
-<dt><code>&#8211;checkall (or -c)</code></dt>
+<dt><code>--checkall (or -c)</code></dt>
 <dd><code>Lynis</code> performs a full check of the system, printing out the results of each test to stdout. Additional information will be saved into a log file (default is /var/log/lynis.log). This option invokes scan mode &quot;audit system&quot;.</dd>
 <dd>In case the outcome of a scan needs to be automated, use the report file.</dd>
-<dt><code>&#8211;config</code></dt>
+<dt><code>--config</code></dt>
 <dd>Show which settings file or profile is being used, then quit.</dd>
-<dt><code>&#8211;cronjob</code></dt>
+<dt><code>--cronjob</code></dt>
 <dd>Perform automatic scan with cron safe options (no colors, no questions, no breaks).</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd>Display debug information to screen for troubleshooting purposes.</dd>
-<dt><code>&#8211;developer</code></dt>
+<dt><code>--developer</code></dt>
 <dd>Display developer information when creating tests.</dd>
-<dt><code>&#8211;dump-options</code></dt>
+<dt><code>--dump-options</code></dt>
 <dd>Show all available parameters.</dd>
-<dt><code>&#8211;logfile &lt;/path/to/logfile&gt;</code></dt>
+<dt><code>--logfile &lt;/path/to/logfile&gt;</code></dt>
 <dd>Defines location and name of log file, instead of default /var/log/lynis.log.</dd>
-<dt><code>&#8211;no-colors</code></dt>
+<dt><code>--no-colors</code></dt>
 <dd>Do not use colors for messages, warnings and sections.</dd>
-<dt><code>&#8211;no-log</code></dt>
+<dt><code>--no-log</code></dt>
 <dd>Redirect all logging information to /dev/null, prevent sensitive information to be written to disk.</dd>
-<dt><code>&#8211;pentest</code></dt>
+<dt><code>--pentest</code></dt>
 <dd>Run a non-privileged scan, usually for penetration testing. Some of the tests will be skipped if they require root permissions.</dd>
-<dt><code>&#8211;plugin-dir &lt;/path/to/plugins&gt;</code></dt>
+<dt><code>--plugin-dir &lt;/path/to/plugins&gt;</code></dt>
 <dd>Define location where plugins can be found.</dd>
-<dt><code>&#8211;profile &lt;file&gt;</code></dt>
+<dt><code>--profile &lt;file&gt;</code></dt>
 <dd>Provide alternative profile to perform the scan.</dd>
-<dt><code>&#8211;quick (-Q)</code></dt>
+<dt><code>--quick (-Q)</code></dt>
 <dd>Do a quick scan (don&#8217;t wait for user input).</dd>
-<dt><code>&#8211;quiet (-q)</code></dt>
+<dt><code>--quiet (-q)</code></dt>
 <dd>Run quietly and do not show anything to the screen. Will also enable quick mode.</dd>
-<dt><code>&#8211;report-file &lt;file&gt;</code></dt>
+<dt><code>--report-file &lt;file&gt;</code></dt>
 <dd>Provide an alternative name for report file.</dd>
-<dt><code>&#8211;reverse-colors</code></dt>
+<dt><code>--reverse-colors</code></dt>
 <dd>Optimize screen output for light backgrounds.</dd>
-<dt><code>&#8211;skip-plugins</code></dt>
+<dt><code>--skip-plugins</code></dt>
 <dd>Do not run plugins.</dd>
-<dt><code>&#8211;tests TEST-IDs</code></dt>
+<dt><code>--tests TEST-IDs</code></dt>
 <dd>Only run the specific test(s). When using multiple tests, add quotes around the line.</dd>
-<dt><code>&#8211;tests-from-group &lt;group&gt;</code></dt>
+<dt><code>--tests-from-group &lt;group&gt;</code></dt>
 <dd>Only perform tests from particular group of tests. Use &#8216;show groups&#8217; to determine valid options.</dd>
-<dt><code>&#8211;upload</code></dt>
+<dt><code>--upload</code></dt>
 <dd>Upload data to Lynis Enterprise server.</dd>
-<dt><code>&#8211;wait</code></dt>
+<dt><code>--wait</code></dt>
 <dd>Wait for user to continue. This adds a break after each section (opposed of &#8211;quick).</dd>
-<dt><code>&#8211;warnings-only</code></dt>
+<dt><code>--warnings-only</code></dt>
 <dd>Run quietly, except warnings.</dd></dl>
 <dl>
 <dd>Multiple parameters are allowed, though some parameters can only be used together with others. When running Lynis without any parameters, help will be shown and the program will exit.</dd></dl>

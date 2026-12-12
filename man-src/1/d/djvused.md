@@ -31,51 +31,43 @@ description: "djvused – Multi-purpose DjVu document editor."
 </dl>
 <h2>DJVUSED EXAMPLES</h2>
 <p> There are many ways to use program <code>djvused</code>. The following examples illustrate some common uses of this program. </p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Obtaining the size of a page</h2>
+<h2>&nbsp;&nbsp;&nbsp;Obtaining the size of a page</h2>
 <p> Command <code>size </code> outputs the width and height of the selected pages using a HTML friendly syntax. For instance, the following command prints the size of page <i>3</i> of document <i>myfile.djvu</i>.</p>
 <dl>
-<dt>
-</dt><dd> <code>djvused </code><i>myfile.djvu</i><code> -e &#8216;select 3; size&#8217;</code></dd></dl>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Extracting the hidden text</h2>
+<dd> <code>djvused </code><i>myfile.djvu</i><code> -e &#8216;select 3; size&#8217;</code></dd></dl>
+<h2>&nbsp;&nbsp;&nbsp;Extracting the hidden text</h2>
 <p> Command <code>print-pure-txt</code> outputs the text associated with a page or a document. For instance, the following shell command outputs the text for the entire document. Lines and pages are delimited by the usual control characters.</p>
 <dl>
-<dt>
-</dt><dd> <code>djvused </code><i>myfile.djvu</i><code> -e &#8216;print-pure-txt&#8217;</code></dd></dl>
+<dd> <code>djvused </code><i>myfile.djvu</i><code> -e &#8216;print-pure-txt&#8217;</code></dd></dl>
 <p> Command <code>print-txt</code> produces a more extensive output describing the structure and the location of the text components. The syntax of this output is described later in this man page. For instance, the following shell command outputs extended text information for page <i>3 </i> of document <i>myfile.djvu</i>.</p>
 <dl>
-<dt>
-</dt><dd> <code>djvused </code><i>myfile.djvu</i><code> -e &#8216;select 3; print-txt&#8217;</code></dd></dl>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Extracting the annotations</h2>
+<dd> <code>djvused </code><i>myfile.djvu</i><code> -e &#8216;select 3; print-txt&#8217;</code></dd></dl>
+<h2>&nbsp;&nbsp;&nbsp;Extracting the annotations</h2>
 <p> Annotation data can be extracted using command <code>print-ant</code>. The syntax of the annotation data is described later in this man page. For instance, the following shell command outputs the annotation data for the first page of document <code>myfile.djvu</code>.</p>
 <dl>
-<dt>
-</dt><dd> <code>djvused </code><i>myfile.djvu</i><code> -e &#8216;select 1; print-ant&#8217;</code></dd></dl>
+<dd> <code>djvused </code><i>myfile.djvu</i><code> -e &#8216;select 1; print-ant&#8217;</code></dd></dl>
 <p> Command <code>print-ant</code> only prints the annotations stored in the selected component file. Command <code>print-merged-ant</code> also retrieves annotations from all the component files referenced by the current page (using INCL chunks) and prints the merged information. </p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Dumping/restoring annotations and text</h2>
+<h2>&nbsp;&nbsp;&nbsp;Dumping/restoring annotations and text</h2>
 <p> Three commands, <code>output-txt</code>, <code>output-ant</code>, and <code>output-all</code>, produce djvused scripts. For instance, the following shell command produces a djvused script, <i>myfile.dsed</i>, that recreates all the text and annotation data in document <i>myfile.djvu</i>.</p>
 <dl>
-<dt>
-</dt><dd> <code>djvused </code><i>myfile.djvu</i><code> -e &#8216;output-all&#8217; &gt; </code><i>myfile.dsed</i></dd></dl>
+<dd> <code>djvused </code><i>myfile.djvu</i><code> -e &#8216;output-all&#8217; &gt; </code><i>myfile.dsed</i></dd></dl>
 <p> Script <i>myfile.dsed</i> is a text file that can be easily edited. The following shell command then recreates the text and annotation information in file <i>myfile.djvu</i>.</p>
 <dl>
-<dt>
-</dt><dd> <code>djvused </code><i>myfile.djvu</i><code> -f </code><i>myfile.dsed</i><code> -s</code> </dd>
+<dd> <code>djvused </code><i>myfile.djvu</i><code> -f </code><i>myfile.dsed</i><code> -s</code> </dd>
 </dl>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Extracting a page</h2>
+<h2>&nbsp;&nbsp;&nbsp;Extracting a page</h2>
 <p> Both commands <code>save-page</code> and <code>save-page-with</code> create a DjVu file representing the selected component file of a document. The following shell command, for instance, creates a file <i>p05.djvu</i> containing page <i>5</i> of document <i>myfile.djvu</i>.</p>
 <dl>
-<dt>
-</dt><dd> <code>djvused </code><i>myfile.djvu</i><code> -e &#8216;select 5; save-page </code><i>p05.djvu</i><code>&#8216;</code></dd></dl>
+<dd> <code>djvused </code><i>myfile.djvu</i><code> -e &#8216;select 5; save-page </code><i>p05.djvu</i><code>&#8216;</code></dd></dl>
 <p> Each page of a document might import data from another component file using the so-called inclusion ( INCL ) chunks. Command <code>save-page</code> then produces a file with unresolved references to imported data. Such a file should then be made part of a multi-page document containing the required data in other component files. On the other hand, command <code>save-page-with</code> copies all the imported data into the output file. This file is directly usable. Yet collecting several such files into a multi-page document might lead to useless data replication. </p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Pre-computing thumbnails</h2>
+<h2>&nbsp;&nbsp;&nbsp;Pre-computing thumbnails</h2>
 <p> Commands <code>set-thumbnails</code> constructs thumbnails that can be later displayed by DjVu viewers. The following shell command, for instance, computes thumbnails of size <i>64</i>x<i>64</i> pixels for all pages of file <i>myfile.djvu</i>.</p>
 <dl>
-<dt>
-</dt><dd> <code>djvused </code><i>myfile.djvu</i><code> -e &#8216;set-thumbnails 64&#8217; -s</code> </dd>
+<dd> <code>djvused </code><i>myfile.djvu</i><code> -e &#8216;set-thumbnails 64&#8217; -s</code> </dd>
 </dl>
 <h2>DJVUSED COMMANDS</h2>
 <p> Command lines might contain zero, one, or more djvused commands and an optional comment. Multiple djvused commands must be separated by a semicolon character &#8216;;&#8217;. Comments are introduced by the &#8216;#&#8217; character and extend until the end of the command line. </p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Selection commands</h2>
+<h2>&nbsp;&nbsp;&nbsp;Selection commands</h2>
 <p> Multi-page DjVu documents are composed of a number of component files. Most component files describe a specific page of a document. Some component files contain information shared by several pages such as shared image data, shared annotations or thumbnails. Many djvused commands operate on selected component files. All component files are initially selected. The following commands are useful for changing the selection.</p>
 <dl>
 <dt><code>n</code></dt>
@@ -91,7 +83,7 @@ description: "djvused – Multi-purpose DjVu document editor."
 <dt><code>showsel</code></dt>
 <dd> Shows the currently selected component files with the same format as command <code>ls</code>. </dd>
 </dl>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Text and annotation commands</h2>
+<h2>&nbsp;&nbsp;&nbsp;Text and annotation commands</h2>
 <dl>
 <dt><code>print-pure-txt</code></dt>
 <dd> Print the text stored in the hidden text layer of the selected pages. A similar capability is offered by program <code>djvutxt</code>. Structural information is sometimes represented by control characters. Text from different pages is delimited by form feed characters (&quot;&quot;). Lines are delimited by newline characters (&quot;
@@ -128,7 +120,7 @@ description: "djvused – Multi-purpose DjVu document editor."
 <dd> Set the XMP metadata part of the annotations of the selected component file. The remaining part of the annotations is left unchanged. The optional argument <i>xmpfile</i> names a file containing the XMP metadata in a format similar to that produced by command <code>print-xmp</code>. When the optional argument is omitted, the program reads the XMP annotation data from the djvused script itself until reaching an end-of-file or a line containing a single period.</dd>
 <dt><code>output-all</code></dt>
 <dd> Print a djvused script that reconstructs both the hidden text and the annotation information for the selected pages. This script can later be edited and executed by invoking program <code>djvused</code> with option <code>-f</code>.</dd></dl>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Outline/bookmarks commands</h2>
+<h2>&nbsp;&nbsp;&nbsp;Outline/bookmarks commands</h2>
 <dl>
 <dt><code>print-outline</code></dt>
 <dd> Print the outline of the document. Nothing is printed if the document contains no outline.</dd>
@@ -136,14 +128,14 @@ description: "djvused – Multi-purpose DjVu document editor."
 <dd> Removes the outline from the document.</dd>
 <dt><code>set-outline [</code><i>djvusedoutlinefile</i><code>]</code></dt>
 <dd> Insert outline information into the document. The optional argument <i>djvusedoutlinefile</i> names a file containing the outline information. This file must contain data similar to what is produced by command <code>print-outline</code>. When the optional argument is omitted, the program reads the hidden text information from the djvused script until reaching an end-of-file or a line containing a single period.</dd></dl>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Thumbnail commands</h2>
+<h2>&nbsp;&nbsp;&nbsp;Thumbnail commands</h2>
 <dl>
 <dt><code>set-thumbnails </code><i>sz</i></dt>
 <dd> Compute thumbnails of size <i>sz</i>x<i>sz</i> pixels and insert them into the document. DjVu viewers can later display these thumbnails very efficiently without need to download the data for each page. Typical thumbnail size range from 48 to 128 pixels.</dd>
 <dt><code>remove-thumbnails</code></dt>
 <dd> Remove the pre-computed thumbnails from the DjVu document. New thumbnails can then be computed using command <code>set-thumbnails</code>. </dd>
 </dl>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Save commands</h2>
+<h2>&nbsp;&nbsp;&nbsp;Save commands</h2>
 <p> The above commands only modify the memory image of the DjVu document. The following commands provide means to save the modified data into the file system.</p>
 <dl>
 <dt><code>save</code></dt>
@@ -157,7 +149,7 @@ description: "djvused – Multi-purpose DjVu document editor."
 <dt><code>save-page-with </code><i>filename</i></dt>
 <dd> Save the selected component file into DjVu file <i>filename</i>. All data imported from other component files is copied into the output file as well. This command always produces a usable DjVu file. On the other hand, collecting several such files into a multi-page document might lead to useless data replication. </dd>
 </dl>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Miscellaneous commands</h2>
+<h2>&nbsp;&nbsp;&nbsp;Miscellaneous commands</h2>
 <dl>
 <dt><code>help</code></dt>
 <dd> Display a help message listing all commands supported by <code>djvused</code>.</dd>
@@ -175,7 +167,7 @@ description: "djvused – Multi-purpose DjVu document editor."
 <dd> This syntax is the native syntax used by DjVu for storing annotations. Program <code>djvused</code> simply compresses the annotation data using the <code><a href="/docs/linux/man/1-bzz/">bzz</a></code>(1) algorithm.</dd>
 <dt>*</dt>
 <dd> This syntax differs from the native syntax used by DjVu for storing the hidden text. Program <code>djvused</code> performs the translations between the compact binary representation used by DjVu and the easily modifiable parenthesized syntax.</dd></dl>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>General syntax</h2>
+<h2>&nbsp;&nbsp;&nbsp;General syntax</h2>
 <p> Djvused files are ASCII text files. The legal characters in djvused files are the printable ASCII  characters and the space, tab, cr, and nl characters. Using other characters has undefined results. </p>
 <p> Djvused files are composed of a sequence of expressions separated by blank characters (space, tab, cr, or nl). There are four kind of expressions, namely integers, symbols, strings and lists.</p>
 <dl>
@@ -188,24 +180,21 @@ description: "djvused – Multi-purpose DjVu document editor."
 <dt>Lists:</dt>
 <dd> Lists are sequence of expressions separated by blanks and surrounded by parentheses. All expressions types are acceptable within a list, including sub-lists. </dd>
 </dl>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Hidden text syntax</h2>
+<h2>&nbsp;&nbsp;&nbsp;Hidden text syntax</h2>
 <p> The building blocks of the hidden text syntax are lists representing each structural component of the hidden text. Structural components have the following form:</p>
 <dl>
-<dt>
-</dt><dd> <code>(</code><i>type</i><i>xmin</i><i>ymin</i><i>xmax</i><i>ymax</i><code> &#8230; )</code></dd></dl>
+<dd> <code>(</code><i>type</i><i>xmin</i><i>ymin</i><i>xmax</i><i>ymax</i><code> &#8230; )</code></dd></dl>
 <p> The symbol <i>type</i> must be one of <code>page</code>, <code>column</code>, <code>region</code>, <code>para</code>, <code>line</code>, <code>word</code>, or <code>char</code>, listed here by decreasing order of importance. The integers <i>xmin</i>, <i>ymin</i>, <i>xmax</i>, and <i>ymax</i> represent the coordinates of a rectangle indicating the position of the structural component in the page. Coordinates are measured in pixels and have their origin at the bottom left corner of the page. The remaining expressions in the list either is a single string representing the encoded text associated with this structural component, or is a sequence of structural components with a lesser type. </p>
 <p> The hidden text for each page is simply represented by a single structural element of type <code>page</code>. Various level of structural information are acceptable. For instance, the page level component might only specify a page level string, or might only provide a list of lines, or might provide a full hierarchy down to the individual characters. </p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Outline/Bookmark syntax</h2>
+<h2>&nbsp;&nbsp;&nbsp;Outline/Bookmark syntax</h2>
 <p> The outline syntax is a single list of the form</p>
 <dl>
-<dt>
-</dt><dd> <code>(bookmarks &#8230;)</code></dd></dl>
+<dd> <code>(bookmarks &#8230;)</code></dd></dl>
 <p> The first element of the list is symbol <code>bookmarks</code>. The subsequent elements are lists representing the toplevel outline entries. Each outline entry is represented by a list with the following form:</p>
 <dl>
-<dt>
-</dt><dd> <code>(</code><i>title</i><i>url</i><code> &#8230; )</code></dd></dl>
+<dd> <code>(</code><i>title</i><i>url</i><code> &#8230; )</code></dd></dl>
 <p> The string <i>title</i> is the title of the outline entry. The destination string <i>url</i> can be either an arbitrary percent encoded URL, or composed of the hash character (&quot;#&quot;) followed by a page name or number, or composed of the question mark character (&quot;?&quot;) followed by cgi-style arguments interpreted by the djvu viewer. The remaining expressions in the list describe subentries of this outline entry. </p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Annotation syntax</h2>
+<h2>&nbsp;&nbsp;&nbsp;Annotation syntax</h2>
 <p> Annotations are represented by a sequence of annotation expressions. The following annotation expressions are recognized:</p>
 <dl>
 <dt><code>(background </code><i>color</i><code>)</code></dt>
@@ -219,20 +208,17 @@ description: "djvused – Multi-purpose DjVu document editor."
 <dt><code>(maparea </code><i>url</i><i>comment</i><i>area</i><code> &#8230;)</code></dt>
 <dd> Define an hyper-link for the specified destination.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Argument <i>url</i> can have one of the following forms:</p>
 </dd><dl>
-<dt>
-</dt><dd> <i>href</i><br/>
+<dd> <i>href</i><br/>
  <code>(url </code><i>href</i><i>target</i><code>)</code>
 </dd></dl>
 <p> where <i>href</i> is a string representing the destination and <i>target </i> is a string representing the target frame for the hyper-link, as defined by the HTML anchor tag &lt;A&gt;. The destination string <i>href</i> can be either an arbitrary percent encoded URL, or composed of the hash character (&quot;#&quot;) followed by a page name or number, or composed of the question mark character (&quot;?&quot;) followed by cgi-style arguments interpreted by the djvu viewer. Page numbers may be prefixed with an optional sign to represent a page displacement. For instance the strings <code>#-1 </code> and <code>#+1</code> can be used to access the previous page and the next page. </p>
 <p> Argument <i>comment </i> is a string that might be displayed by the viewer when the user moves the mouse over the hyper-link. </p>
 <p> Argument <i>area</i> defines the shape and the location of the hyperlink. The following forms are recognized:</p>
 <dl>
-<dt>
-</dt><dd> <code>(rect </code><i>xmin</i><i>ymin</i><i>width</i><i>height</i><code>)</code><br/>
+<dd> <code>(rect </code><i>xmin</i><i>ymin</i><i>width</i><i>height</i><code>)</code><br/>
  <code>(oval </code><i>xmin</i><i>ymin</i><i>width</i><i>height</i><code>)</code><br/>
  <code>(poly </code><i>x0</i><i>y0</i><i>x1</i><i>y1</i><code> &#8230; )</code><br/>
  <code>(text </code><i>xmin</i><i>ymin</i><i>width</i><i>height</i><code>)</code><br/>
@@ -241,8 +227,7 @@ description: "djvused – Multi-purpose DjVu document editor."
 <p> The remaining expressions in the <code>maparea</code> list represent the visual effect associated with the hyper-link. </p>
 <p> A first set of options defines how borders are drawn for <code>rect</code>, <code>oval</code>, <code>polygon</code>, or <code>text</code> hyperlink areas.</p>
 <dl>
-<dt>
-</dt><dd> <code>(none)</code><br/>
+<dd> <code>(none)</code><br/>
  <code>(xor)</code><br/>
  <code>(border </code><i>color</i><code>)</code><br/>
  <code>(shadow_in [</code><i>thickness</i><code>])</code><br/>
@@ -252,24 +237,20 @@ description: "djvused – Multi-purpose DjVu document editor."
 <p> where parameter <i>color</i> has syntax <code>#RRGGBB</code> as described above, and parameter thickness is an integer in range 1 to 32. The last four border options are only supported for <code>rect</code> hyperlink areas. The default border is a simple black line. Border options do not apply to <code>line </code> areas. </p>
 <p> When a border option is specified, the border becomes visible when the user moves the mouse over the hyperlink. The border may be made always visible by using the following option:</p>
 <dl>
-<dt>
-</dt><dd> <code>(border_avis)</code></dd></dl>
+<dd> <code>(border_avis)</code></dd></dl>
 <p> The following two options may be used with <code>rect</code> hyperlink areas. The complete area will be highlighted using the specified color at the specified opacity (0-100, default 50).</p>
 <dl>
-<dt>
-</dt><dd> <code>(hilite </code><i>color</i><code>)</code><br/>
+<dd> <code>(hilite </code><i>color</i><code>)</code><br/>
  <code>(opacity </code><i>op</i><code>)</code></dd></dl>
 <p> This is often used with an empty URL  for simply emphasizing a specific segment of an image. </p>
 <p> The following three options may be used with line areas to specify an optional ending arrow, the line width and color. The default is a black line with width 1 and without arrow.</p>
 <dl>
-<dt>
-</dt><dd> <code>(arrow)</code><br/>
+<dd> <code>(arrow)</code><br/>
  <code>(width </code><i>w</i><code>)</code><br/>
  <code>(lineclr </code><i>color</i><code>)</code></dd></dl>
 <p> Finally the following three options can be used with text areas. The default background color is transparent. The default text color is black. The <code>pushpin</code> option indicates that the text is symbolized by a small pushpin icon. Clicking the icon reveals the text.</p>
 <dl>
-<dt>
-</dt><dd> <code>(backclr </code><i>bkcolor</i><code>)</code><br/>
+<dd> <code>(backclr </code><i>bkcolor</i><code>)</code><br/>
  <code>(textclr </code><i>txtcolor</i><code>)</code><br/>
  <code>(pushpin)</code></dd></dl>
 </dl>

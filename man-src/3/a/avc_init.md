@@ -23,8 +23,7 @@ description: "avc_init – legacy userspace SELinux AVC setup"
 <p> The userspace AVC can be directed how to perform memory allocation, logging, thread creation, and locking via callback functions passed to <code>avc_init</code>(). The purpose of this functionality is to allow the userspace AVC to be smoothly integrated into existing userspace object managers. </p>
 <p> Use an <code>avc_memory_callback</code> structure to specify alternate functions for dynamic memory allocation. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 struct avc_memory_callback {
     void *(*func_malloc)(size_t size);
@@ -35,8 +34,7 @@ struct avc_memory_callback {
 <p> The two fields of the structure should be pointers to functions which behave as <code><a href="/docs/linux/man/3-malloc/">malloc</a></code>(3) and <code><a href="/docs/linux/man/3-free/">free</a></code>(3), which are used by default. </p>
 <p> Use an <code>avc_log_callback</code> structure to specify alternate functions for logging. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 struct avc_log_callback {<br/>
     void (*func_log)(const char *fmt, &#8230;);<br/>
     void (*func_audit)(void *auditdata,<br/>
@@ -47,8 +45,7 @@ struct avc_log_callback {<br/>
 <p> The <code>func_log</code> callback should accept a <code><a href="/docs/linux/man/3-printf/">printf</a></code>(3) style format and arguments and log them as desired. The default behavior prints the message on the standard error. The <code>func_audit</code> callback should interpret the <i>auditdata</i> parameter for the given <i>class</i>, printing a human-readable interpretation to <i>msgbuf</i> using no more than <i>msgbufsize</i> characters. The default behavior is to ignore <i>auditdata</i>. </p>
 <p> Use an <code>avc_thread_callback</code> structure to specify functions for starting and manipulating threads. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 struct avc_thread_callback {<br/>
     void *(*func_create_thread)(void (*run)(void));<br/>
     void (*func_stop_thread)(void *thread);<br/>
@@ -57,8 +54,7 @@ struct avc_thread_callback {<br/>
 <p> The <code>func_create_thread</code> callback should create a new thread and return a pointer which references it. The thread should execute the <i>run</i> argument, which does not return under normal conditions. The <code>func_stop_thread</code> callback should cancel the running thread referenced by <i>thread</i>. By default, threading is not used; see <code>NETLINK NOTIFICATION</code> below. </p>
 <p> Use an <code>avc_lock_callback</code> structure to specify functions to create, obtain, and release locks for use by threads. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 struct avc_lock_callback {
     void *(*func_alloc_lock)(void);

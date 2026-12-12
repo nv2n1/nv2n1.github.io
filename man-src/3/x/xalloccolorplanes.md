@@ -32,10 +32,8 @@ description: "XAllocColor, XAllocNamedColor, XAllocColorCells, XAllocColorPlanes
 <dt><i>nplanes</i></dt>
 <dd>Specifies the number of plane masks that are to be returned in the plane masks array.</dd>
 <dt><i>nreds</i></dt>
-<dd>
-</dd><dt><i>ngreens</i></dt>
-<dd>
-</dd><dt><i>nblues</i></dt>
+<dt><i>ngreens</i></dt>
+<dt><i>nblues</i></dt>
 <dd>Specify the number of red, green, and blue planes. The value you pass must be nonnegative.</dd>
 <dt><i>pixels</i></dt>
 <dd>Specifies an array of pixel values.</dd>
@@ -46,10 +44,8 @@ description: "XAllocColor, XAllocNamedColor, XAllocColorCells, XAllocColorPlanes
 <dt><i>planes</i></dt>
 <dd>Specifies the planes you want to free.</dd>
 <dt><i>rmask_return</i></dt>
-<dd>
-</dd><dt><i>gmask_return</i></dt>
-<dd>
-</dd><dt><i>bmask_return</i></dt>
+<dt><i>gmask_return</i></dt>
+<dt><i>bmask_return</i></dt>
 <dd>Return bit masks for the red, green, and blue planes.</dd>
 <dt><i>screen_def_return</i></dt>
 <dd>Returns the closest RGB values provided by the hardware.</dd>

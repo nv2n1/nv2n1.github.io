@@ -74,7 +74,7 @@ bb.home.vix.com 20</pre>
 </dd></dl>
 <p> Innfeed ignores key/value pairs it is not interested in. Some config file values can be set via a command line option, in which case that setting overrides the settings in the file. </p>
 <p> Config files can be included in other config files via the syntax: </p>
-<pre><dl><dt></dt><dd>$INCLUDE filename
+<pre><dl><dd>$INCLUDE filename
 </dd></dl></pre>
 <p>There is a maximum nesting depth of 10. </p>
 <p> For a fuller example config file, see the supplied <i>innfeed.conf</i>.</p>
@@ -143,8 +143,7 @@ bb.home.vix.com 20</pre>
 <dt><code>dynamic-method</code></dt>
 <dd>This key requires an integer value between 0 and 3. It controls how connections (up to max-connections) are opened, up to the maximum specified by <code>max-connections</code>. In general (and specifically, with <code>dynamic-method</code> 0), a new connection is opened when the current number of connections is below <code>max-connections</code>, and an article is to be sent while no current connections are idle. Without further restraint (i.e. using <code>dynamic-method</code> 0), in practice this means that <code>max-connections</code> connections are established while articles are being sent. Use of other <code>dynamic-method</code> settings imposes a further limit on the amount of connections opened below that specified by <code>max-connections</code>. This limit is calculated in different ways, depending of the value of <code>dynamic-method</code>. Users should note that adding additional connections is not always productive &#8211; just because opening twice as many connections results in a small percentage increase of articles accepted by the remote peer, this may be at considerable resource cost both locally and at the remote site, whereas the remote site might well have received the extra articles sent from another peer a fraction of a second later. Opening large numbers of connections is considered antisocial. The meanings of the various settings are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0 no method</code></dt>
 <dd>Increase of connections up to <code>max-connections</code> is unrestrained.</dd>
 <dt><code>1 maximize articles per second</code></dt>
@@ -199,8 +198,7 @@ bb.home.vix.com 20</pre>
 <dt><code>deliver</code></dt>
 <dd>This key is used with imapfeed to authenticate to a remote host. It is optional. There are several parameters that must be included with deliver:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>deliver-authname</code></dt>
 <dd>The authname is who you want to authenticate as.</dd>
 <dt><code>deliver-password</code></dt>

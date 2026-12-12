@@ -13,8 +13,7 @@ description: "z8530_tx_done – TX complete callback"
 <h2>Arguments</h2>
 <p><i>c</i></p>
 <dl>
-<dd>
-</dd><dd>The channel that completed a transmit.</dd></dl>
+<dd>The channel that completed a transmit.</dd></dl>
 <h2>Description</h2>
 <p>This is called when we complete a packet send. We wake the queue, start the next packet going and then free the buffer of the existing packet. This code is fairly timing sensitive. </p>
 <p> Called with the register lock held.</p>

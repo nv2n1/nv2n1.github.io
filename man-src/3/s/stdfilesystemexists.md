@@ -4,6 +4,7 @@ name: "stdfilesystemexists"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemexists/"
+description: "std::filesystem::exists - std::filesystem::exists"
 ---
 
 std::filesystem::exists - std::filesystem::exists
@@ -69,19 +70,19 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;&quot;sandbox&quot; exists 
-&nbsp;<wbr>&nbsp;&quot;sandbox/file&quot; exists 
-&nbsp;<wbr>&nbsp;&quot;sandbox/symlink&quot; does not exist
+&nbsp;&nbsp;&quot;sandbox&quot; exists 
+&nbsp;&nbsp;&quot;sandbox/file&quot; exists 
+&nbsp;&nbsp;&quot;sandbox/symlink&quot; does not exist
 
 <h2>See also</h2>
 
 status determines file attributes 
 symlink_status determines file attributes, checking the symlink target 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++17)</i> 
 <i>(C++17)</i> 
 file_status represents file type and permissions 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i> 
 <i>(C++17)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether directory entry refers to existing file system object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether directory entry refers to existing file system object 
 exists <i>(public member function of std::filesystem::directory_entry)</i> 

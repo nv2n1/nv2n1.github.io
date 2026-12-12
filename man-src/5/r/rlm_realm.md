@@ -26,32 +26,32 @@ description: "rlm_realm – FreeRADIUS Module"
 <dd>
 <pre>modules {
  ... stuff here ...
-<br>
-<br>
+<br/>
+<br/>
  # useranme [at] realm syntax
-<br>
+<br/>
  realm suffix {
-<br>
+<br/>
  format = suffix
-<br>
+<br/>
  delimiter = &quot;@&quot;
-<br>
+<br/>
  }
-<br>
-<br>
+<br/>
+<br/>
  # realm/username syntax
-<br>
+<br/>
  realm prefix {
-<br>
+<br/>
  format = prefix
-<br>
+<br/>
  delimiter = &quot;/&quot;
-<br>
+<br/>
  }
-<br>
-<br>
+<br/>
+<br/>
  ... stuff here ...
-<br>
+<br/>
 }</pre>
 </dd></dl>
 <h2>Sections</h2>

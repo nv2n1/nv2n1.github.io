@@ -22,7 +22,7 @@ description: "scsum1.f –"
  vector and returns a single precision result.
  Based on SCASUM from the Level 1 BLAS.
  The change is to use the 'genuine' absolute value.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -34,7 +34,7 @@ description: "scsum1.f –"
 <p><i>INCX</i> </p>
 <pre> INCX is INTEGER
  The spacing between successive values of CX. INCX &gt; 0.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

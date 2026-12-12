@@ -47,8 +47,7 @@ int ioctl(int fd, int cmd, ...);</pre>
 <dt><code>LIRC_GET_REC_MODE</code> (<i>void</i>)</dt>
 <dd>If the <code>lirc</code> device has no receiver, this operation fails with the error <code>ENOTTY</code>. Otherwise, it returns the receive mode, which will be one of:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>LIRC_MODE_MODE2</code></dt>
 <dd>The driver returns a sequence of pulse/space durations.</dd>
 <dt><code>LIRC_MODE_SCANCODE</code></dt>
@@ -64,8 +63,7 @@ int ioctl(int fd, int cmd, ...);</pre>
 <dd>Set the modulation frequency. The argument is the frequency (Hz).</dd>
 <dt><code>LIRC_SET_SEND_DUTY_CYCLE</code> (<i>int</i>)</dt>
 <dd>Set the carrier duty cycle. <i>val</i> is a number in the range [0,100] which describes the pulse width as a percentage of the total cycle. Currently, no special meaning is defined for 0 or 100, but the values are reserved for future use.</dd>
-<dd>
-</dd><dt><code>LIRC_GET_MIN_TIMEOUT</code> (<i>void</i>),<code> LIRC_GET_MAX_TIMEOUT</code> (<i>void</i>)</dt>
+<dt><code>LIRC_GET_MIN_TIMEOUT</code> (<i>void</i>),<code> LIRC_GET_MAX_TIMEOUT</code> (<i>void</i>)</dt>
 <dd>Some devices have internal timers that can be used to detect when there has been no IR activity for a long time. This can help <code><a href="/docs/linux/man/8-lircd/">lircd</a></code>(8) in detecting that an IR signal is finished and can speed up the decoding process. These operations return integer values with the minimum/maximum timeout that can be set (microseconds). Some devices have a fixed timeout. For such drivers, <code>LIRC_GET_MIN_TIMEOUT</code> and <code>LIRC_GET_MAX_TIMEOUT</code> will fail with the error <code>ENOTTY</code>.</dd>
 <dt><code>LIRC_SET_REC_TIMEOUT</code> (<i>int</i>)</dt>
 <dd>Set the integer value for IR inactivity timeout (microseconds). To be accepted, the value must be within the limits defined by <code>LIRC_GET_MIN_TIMEOUT</code> and <code>LIRC_GET_MAX_TIMEOUT</code>. A value of 0 (if supported by the hardware) disables all hardware timeouts and data should be reported as soon as possible. If the exact value cannot be set, then the next possible value <i>greater</i> than the given value should be set.</dd>
@@ -74,8 +72,7 @@ int ioctl(int fd, int cmd, ...);</pre>
 <dt><code>LIRC_SET_REC_TIMEOUT_REPORTS</code> (<i>int</i>)</dt>
 <dd>Enable (<i>val</i> is 1) or disable (<i>val</i> is 0) timeout packages in <code>LIRC_MODE_MODE2</code>. The behavior of this operation has varied across kernel versions:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>Since Linux 4.16: each time the <code>lirc device is opened,</code> timeout reports are by default enabled for the resulting file descriptor. The <code>LIRC_SET_REC_TIMEOUT</code> operation can be used to disable (and, if desired, to later re-enable) the timeout on the file descriptor.</dd>
 <dt>*</dt>

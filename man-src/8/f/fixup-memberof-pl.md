@@ -21,7 +21,7 @@ description: "fixup-memberof.pl – Directory Server perl script for memberOf at
 <dd>The Directory Manager DN, or root DN. If not specified, the script will search the server instance configuration for the value.</dd>
 <dt><code>-w</code> <i>password</i></dt>
 <dd>The rootdn password.</dd>
-<dt><code>-w &#8211;</code></dt>
+<dt><code>-w --</code></dt>
 <dd>Prompt for the rootdn password.</dd>
 <dt><code>-j</code> <i>password filename</i></dt>
 <dd>The name of the file that contains the root DN password.</dd>
@@ -40,7 +40,7 @@ description: "fixup-memberof.pl – Directory Server perl script for memberOf at
 <dt>fixup-memberof.pl -Z instance1 -D &#8216;cn=directory manager&#8217; -w password -b &#8216;dc=example,dc=com&#8217; -P STARTTLS</dt>
 <dd>Note: security must be enabled to use protocol STARTTLS. If STARTTLS is not available it will default to next strongest/available protocol automatically.</dd>
 <dt>fixup-memberof.pl -w password -b &#8216;dc=example,dc=com&#8217; -f &#8216;uid=*&#8217;</dt>
-<dd></dd></dl>
+</dl>
 <h2>Diagnostics</h2>
 <p>Exit status is zero if no errors occur. Errors result in a non-zero exit status and a diagnostic message being written to standard error.</p>
 <h2>Author</h2>

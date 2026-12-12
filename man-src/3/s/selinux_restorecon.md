@@ -37,8 +37,7 @@ int selinux_restorecon(const char *pathname,
 <dt>2.</dt>
 <dd>To check the extended attribute entry use <code><a href="/docs/linux/man/1-getfattr/">getfattr</a></code>(1)<code>,</code> for example: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>getfattr -e hex -n security.sehash /</dd></dl>
 </dl>
 <dt>3.</dt>

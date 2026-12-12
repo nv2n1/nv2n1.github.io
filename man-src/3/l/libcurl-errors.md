@@ -5,6 +5,7 @@ name: "libcurl-errors"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-libcurl-errors/"
+description: "libcurl-errors - error codes in libcurl"
 ---
 
 libcurl-errors - error codes in libcurl

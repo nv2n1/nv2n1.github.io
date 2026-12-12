@@ -4,6 +4,7 @@ name: "sysfs_rename_link_ns"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-sysfs_rename_link_ns/"
+description: "sysfs_rename_link_ns - rename symlink in object's directory."
 ---
 
 sysfs_rename_link_ns - rename symlink in object's directory.
@@ -15,7 +16,7 @@ sysfs_rename_link_ns - rename symlink in object's directory.
 <h2>Arguments</h2>
 
 <i>kobj</i>
-<dl><dd></dd><dd>object we're acting for.</dd></dl>
+<dl><dd>object we're acting for.</dd></dl>
  
 
  <i>targ</i>

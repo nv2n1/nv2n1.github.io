@@ -13,8 +13,7 @@ description: "scsi_init_devinfo – set up the dynamic device list."
 <h2>Arguments</h2>
 <p><i>void</i></p>
 <dl>
-<dd>
-</dd><dd>no arguments</dd></dl>
+<dd>no arguments</dd></dl>
 <h2>Description</h2>
 <p>Add command line entries from scsi_dev_flags, then add scsi_static_device_list entries to the scsi device info list.</p>
 <h2>Authors</h2>

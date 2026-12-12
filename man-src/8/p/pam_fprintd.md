@@ -15,8 +15,7 @@ description: "pam_fprintd – PAM module to authenticate against fprintd, the fi
 <h2>Options</h2>
 <dl>
 <dt><code>debug</code></dt>
-<dd>
-</dd><dt><code>debug=[</code>on<code>|</code>off<code>|</code>true<code>|</code>false<code>|</code>1<code>|</code>0<code>]</code></dt>
+<dt><code>debug=[</code>on<code>|</code>off<code>|</code>true<code>|</code>false<code>|</code>1<code>|</code>0<code>]</code></dt>
 <dd>Whether debug should be turned on or off. Debug messages will be generated using pam_syslog which means that they will be saved in the systemd journal by default.</dd>
 <dt><code>max-tries=</code>MAX_TRIES</dt>
 <dd>The number of attempts at fingerprint authentication to try before returning an authentication failure. The minimum, and default, number of tries is 3.</dd>
@@ -30,5 +29,4 @@ description: "pam_fprintd – PAM module to authenticate against fprintd, the fi
 <h2>See Also</h2>
 <dl>
 <dt><code>fprintd</code>, <code>PAM</code></dt>
-<dd>
-</dd></dl>
+</dl>

@@ -22,13 +22,13 @@ description: "ischroot – detect if running in a chroot"
 <dd> if the detection is not possible (On GNU/Linux this happens if the script is not run as root).</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-f, &#8211;default-false</code></dt>
+<dt><code>-f, --default-false</code></dt>
 <dd> Exit with status 1 if the detection is not possible.</dd>
-<dt><code>-t, &#8211;default-true</code></dt>
+<dt><code>-t, --default-true</code></dt>
 <dd> Exit with status 0 if the detection is not possible.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print a usage message on standard output and exit successfully.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version information on standard output and exit successfully.</dd></dl>
 <h2>BUGS</h2>
 <p> On GNU/Linux, chroot detection is not possible when not root. This works correctly on GNU/Hurd and GNU/kFreeBSD. </p>

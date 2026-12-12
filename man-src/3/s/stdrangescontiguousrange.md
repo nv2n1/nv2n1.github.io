@@ -4,6 +4,7 @@ name: "stdrangescontiguousrange"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrangescontiguousrange/"
+description: "std::ranges::ContiguousRange - std::ranges::ContiguousRange"
 ---
 
 std::ranges::ContiguousRange - std::ranges::ContiguousRange

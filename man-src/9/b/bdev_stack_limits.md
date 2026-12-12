@@ -4,6 +4,7 @@ name: "bdev_stack_limits"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bdev_stack_limits/"
+description: "bdev_stack_limits - adjust queue limits for stacked drivers"
 ---
 
 bdev_stack_limits - adjust queue limits for stacked drivers
@@ -15,7 +16,7 @@ bdev_stack_limits - adjust queue limits for stacked drivers
 <h2>Arguments</h2>
 
 <i>t</i>
-<dl><dd></dd><dd>the stacking driver limits (top device)</dd></dl>
+<dl><dd>the stacking driver limits (top device)</dd></dl>
  
 
  <i>bdev</i>

@@ -12,7 +12,7 @@ description: "memcached_strerror – libmemcached Documentation"
 <h2>SYNOPSIS</h2>
 <p> #include &lt;libmemcached/memcached.h&gt;</p>
 <dl>
-<dt><code>const char * memcached_strerror(memcached_st</code><i>&nbsp;<wbr>*ptr</i>, memcached_return_t<i>&nbsp;<wbr>rc</i>)</dt>
+<dt><code>const char * memcached_strerror(memcached_st</code><i>&nbsp;*ptr</i>, memcached_return_t<i>&nbsp;rc</i>)</dt>
 <dd>
 <p> Compile and link with -lmemcached</dd></dl>
 <h2>DESCRIPTION</h2>

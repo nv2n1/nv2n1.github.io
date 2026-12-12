@@ -14,8 +14,7 @@ description: "USB_VENDOR_AND_INTERFACE_INFO – describe a specific usb vendor w
 <h2>Arguments</h2>
 <p><i>vend</i></p>
 <dl>
-<dd>
-</dd><dd>the 16 bit USB Vendor ID</dd></dl>
+<dd>the 16 bit USB Vendor ID</dd></dl>
 <p> <i>cl</i></p>
 <dl>
 <dd>bInterfaceClass value</dd></dl>

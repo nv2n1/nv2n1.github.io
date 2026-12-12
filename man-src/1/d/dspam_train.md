@@ -10,16 +10,16 @@ description: "dspam_train – train a corpus of mail"
 
 <p> dspam_train &#8211; train a corpus of mail</p>
 <h2>SYNOPSIS</h2>
-<p> <code>dspam_train</code> [<code>username</code>] [<code>&#8211;client</code>] [<code>-i&nbsp;<wbr></code>index|<code>spam_corpus</code>&nbsp;<wbr><code>nonspam_corpus</code>] </p>
+<p> <code>dspam_train</code> [<code>username</code>] [<code>--client</code>] [<code>-i&nbsp;</code>index|<code>spam_corpus</code>&nbsp;<code>nonspam_corpus</code>] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>dspam_train</code> is used to train and test a corpus of mail (in maildir or MBOX format). This tool will present each message to DSPAM for a classification and then retrain only if the message was incorrect. This provides close to real-world training and should be used to build pretrained databases. Upon execution, the tool will automatically determine the ratio of spam:nonspam and train based on that ratio to ensure both corpora are trained consecutively. This tool can also be used as a test jig to measure the efficiency and accuracy of a particular corpus against DSPAM in a given configuration. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;client</code></dt>
+<dt><code>--client</code></dt>
 <dd> If specified, DSPAM is used in client-server mode. </dd>
 <dt><code>username</code></dt>
 <dd> Specifies the user to train, if omitted the current user name is used. </dd>
-<dt><code>-i</code>&nbsp;<wbr>index</dt>
+<dt><code>-i</code>&nbsp;index</dt>
 <dd> Use a index file instead of the usual spam_corpus and nonspam_corpus. </dd>
 <p> <code>index</code> : Path to the index file having the following format per line:<br/>
  [class] [path to message] </p>

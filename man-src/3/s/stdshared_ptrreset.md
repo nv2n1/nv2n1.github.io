@@ -73,12 +73,12 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;Foo: constructor, bar = 1<br/>
-&nbsp;<wbr>&nbsp;The first Foo&#8217;s bar is 1<br/>
-&nbsp;<wbr>&nbsp;Foo: constructor, bar = 0<br/>
-&nbsp;<wbr>&nbsp;Foo: destructor, bar = 1<br/>
-&nbsp;<wbr>&nbsp;The second Foo&#8217;s bar is 0<br/>
-&nbsp;<wbr>&nbsp;Foo: destructor, bar = 0</p>
+<p>&nbsp;&nbsp;Foo: constructor, bar = 1<br/>
+&nbsp;&nbsp;The first Foo&#8217;s bar is 1<br/>
+&nbsp;&nbsp;Foo: constructor, bar = 0<br/>
+&nbsp;&nbsp;Foo: destructor, bar = 1<br/>
+&nbsp;&nbsp;The second Foo&#8217;s bar is 0<br/>
+&nbsp;&nbsp;Foo: destructor, bar = 0</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs new shared_ptr<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs new shared_ptr<br/>
 constructor <i>(public member function)</i> </p>

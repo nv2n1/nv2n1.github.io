@@ -101,13 +101,12 @@ description: "arj – Archiver for .arj files"
 <dd> enable ARJ-PROTECT damage protection</dd></dl>
 <h2>DETAILED SWITCHES</h2>
 <dl>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Disables switch char</dd>
 <dt><code>+</code></dt>
 <dd> Inhibits ARJ_SW usage</dd>
 <dl>
-<dt>
-</dt><dd> +var: set environment variable</dd></dl>
+<dd> +var: set environment variable</dd></dl>
 <dt><code>@</code></dt>
 <dd> Set 1 token per response file line</dd>
 <dt><code>!</code></dt>
@@ -119,17 +118,15 @@ description: "arj – Archiver for .arj files"
 <dt><code>$</code></dt>
 <dd> Add/extract volume label</dd>
 <dl>
-<dt>
-</dt><dd> $A: add/extract label to drive A</dd></dl>
+<dd> $A: add/extract label to drive A</dd></dl>
 <dt><code>a</code></dt>
 <dd> Allow any file Attribute</dd>
 <dl>
-<dt>
-</dt><dd> a1: any files, directories and UNIX special files</dd></dl>
+<dd> a1: any files, directories and UNIX special files</dd></dl>
 <dt><code>b</code></dt>
 <dd> Backup changed files </dd>
 <pre>
-<dl><dt></dt><dd>b1: Backup changed, reset archive bits
+<dl><dd>b1: Backup changed, reset archive bits
 b2: only reset archive bits
 b3: reset archive bit during restore
 b4: do not restore bits, reset arc
@@ -141,19 +138,18 @@ b5: do not restore any file attributes
 <dt><code>d</code></dt>
 <dd> Delete added files asks permission before deleting </dd>
 <pre>
-<dl><dt></dt><dd>d1: Delete without permission (same as <code>arj m</code>)
+<dl><dd>d1: Delete without permission (same as <code>arj m</code>)
 d2: Truncate instead of deleting
 </dd></dl>
 </pre>
 <dt><code>e</code></dt>
 <dd> Exclude paths from names</dd>
 <dl>
-<dt>
-</dt><dd> e1: Exclude base dir from names</dd></dl>
+<dd> e1: Exclude base dir from names</dd></dl>
 <dt><code>f</code></dt>
 <dd> Freshen existing files </dd>
 <pre>
-<dl><dt></dt><dd>f1: Freshen with OLDER files
+<dl><dd>f1: Freshen with OLDER files
 f2: Freshen with DIFFERENT files
 f3: Freshen with CRC mismatched files
 </dd></dl>
@@ -161,14 +157,14 @@ f3: Freshen with CRC mismatched files
 <dt><code>g</code></dt>
 <dd> Garble with password </dd>
 <pre>
-<dl><dt></dt><dd>g<i>stew</i>: garble with password stew
+<dl><dd>g<i>stew</i>: garble with password stew
 g?: prompt for password
 </dd></dl>
 </pre>
 <dt><code>i</code></dt>
 <dd> Show no progress Indicator </dd>
 <pre>
-<dl><dt></dt><dd>i1: show bar graph Indicator
+<dl><dd>i1: show bar graph Indicator
 i2: show percentage and bar graph
 i3: total progress percentage
 i4: total progress bar graph
@@ -181,12 +177,11 @@ i6: total percentage and file graph
 <dt><code>l</code></dt>
 <dd> Create List_name file</dd>
 <dl>
-<dt>
-</dt><dd> l<i>names.list</i>: create <i>names.list</i></dd></dl>
+<dd> l<i>names.list</i>: create <i>names.list</i></dd></dl>
 <dt><code>m</code></dt>
 <dd> With Method 0, 1, 2, 3, 4 </dd>
 <pre>
-<dl><dt></dt><dd>m0: store (no compression)
+<dl><dd>m0: store (no compression)
 m1: good compression (default)
 m2: less memory and compression
 m3: FAST! less compression
@@ -198,7 +193,7 @@ m4: FASTEST! least compression
 <dt><code>o</code></dt>
 <dd> On or after YYYYMMDDHHMMSS </dd>
 <pre>
-<dl><dt></dt><dd>o:       on today
+<dl><dd>o:       on today
 o19901225: on/after 12/25/1990
 ob: Before YYYYMMDDHHMMSS
 ob:       before today
@@ -222,8 +217,7 @@ ocb19901225: before 12/25/1990
 <dt><code>p</code></dt>
 <dd> Match using full Pathnames</dd>
 <dl>
-<dt>
-</dt><dd> p1: match Pathname with subdirs</dd></dl>
+<dd> p1: match Pathname with subdirs</dd></dl>
 <dt><code>q</code></dt>
 <dd> Query on each file</dd>
 <dt><code>r</code></dt>
@@ -231,7 +225,7 @@ ocb19901225: before 12/25/1990
 <dt><code>s</code></dt>
 <dd> Set archive time-Stamp to newest </dd>
 <pre>
-<dl><dt></dt><dd>s1: save original time-Stamp
+<dl><dd>s1: save original time-Stamp
 s2: set archive time-Stamp
 s3: save both original time-Stamps
 </dd></dl>
@@ -239,7 +233,7 @@ s3: save both original time-Stamps
 <dt><code>t</code></dt>
 <dd> Set file Type (default 0) </dd>
 <pre>
-<dl><dt></dt><dd>t0: set binary file type
+<dl><dd>t0: set binary file type
 t1: set C text file type
 t1f: force C text file type
 t1g: set C text with graphics
@@ -248,7 +242,7 @@ t1g: set C text with graphics
 <dt><code>u</code></dt>
 <dd> Update files (new + newer) </dd>
 <pre>
-<dl><dt></dt><dd>u1: Update files (new + OLDER)
+<dl><dd>u1: Update files (new + OLDER)
 u2: Update files (new + different)
 u3: Update files (new + CRC mismatch)
 </dd></dl>
@@ -256,7 +250,7 @@ u3: Update files (new + CRC mismatch)
 <dt><code>v</code></dt>
 <dd> Enable multiple Volumes </dd>
 <pre>
-<dl><dt></dt><dd>v360: build 362000 byte volumes
+<dl><dd>v360: build 362000 byte volumes
 v50K: build 50000 byte volumes
 va: auto-detect space available
 vd<i>/tmp/*</i>: delete <i>/tmp/*</i>
@@ -275,22 +269,21 @@ v360,v720,v1200,v1440: abbrevs Volume options may be in any order
 <dt><code>w</code></dt>
 <dd> Assign Work directory</dd>
 <dl>
-<dt>
-</dt><dd> w<i>/tmp</i>: use <i>/tmp</i> as work directory</dd></dl>
+<dd> w<i>/tmp</i>: use <i>/tmp</i> as work directory</dd></dl>
 <dt><code>x</code></dt>
 <dd> eXclude selected files </dd>
 <pre>
-<dl><dt></dt><dd>x<i>*.sh</i>: exclude <i>*.sh</i> files
+<dl><dd>x<i>*.sh</i>: exclude <i>*.sh</i> files
 x!<i>names</i>: exclude files in <i>names</i> multiple exclusions are allowed
 </dd></dl>
 </pre>
 <dt><code>y</code></dt>
 <dd> Assume Yes on all queries except diskette volume prompts<br/>
-&nbsp;<wbr>Use this switch for batch mode</dd>
+&nbsp;Use this switch for batch mode</dd>
 <dt><code>z</code></dt>
 <dd> Supply archive comment file <code>_</code> Convert filenames to lower case </dd>
 <pre>
-<dl><dt></dt><dd>z<i>arc.cmt</i>: use <i>arc.cmt</i> for comments
+<dl><dd>z<i>arc.cmt</i>: use <i>arc.cmt</i> for comments
 z<i>/dev/null</i>: use to strip comments
 </dd></dl>
 </pre>
@@ -300,7 +293,7 @@ z<i>/dev/null</i>: use to strip comments
 <dt><code>h#</code></dt>
 <dd> Append date string to name </dd>
 <pre>
-<dl><dt></dt><dd>h#1: append time string to name
+<dl><dd>h#1: append time string to name
 h#2: append DHHMMSS to name (custom: h#{Y,M,D,N,h,m,s})
 h#YYYY-MMDD: append YYYY-MMDD
 </dd></dl>
@@ -314,7 +307,7 @@ h#YYYY-MMDD: append YYYY-MMDD
 <dt><code>hb</code></dt>
 <dd> Select by file attribute/type </dd>
 <pre>
-<dl><dt></dt><dd>a - archive bit set
+<dl><dd>a - archive bit set
 b - archive bit clear
 r - readonly
 s - system
@@ -334,17 +327,15 @@ hbd: select dirs only
 <dt><code>hc</code></dt>
 <dd> Execute Command at <code>arj</code> start</dd>
 <dl>
-<dt>
-</dt><dd> hc<code>clear</code>: execute <code>clear</code></dd></dl>
+<dd> hc<code>clear</code>: execute <code>clear</code></dd></dl>
 <dt><code>he</code></dt>
 <dd> Skip test of security Envelope</dd>
 <dl>
-<dt>
-</dt><dd> he1: set error on security Envelope</dd></dl>
+<dd> he1: set error on security Envelope</dd></dl>
 <dt><code>hf</code></dt>
 <dd> Set short filenames only </dd>
 <pre>
-<dl><dt></dt><dd>hf1: set longnames in file comment or extract with <i>w95lname.nnn</i>
+<dl><dd>hf1: set longnames in file comment or extract with <i>w95lname.nnn</i>
 hf2: use long filenames in DOS
 hf3: set longnames in file comment using shortname wildcards
 hf4: set all files archived in Windows as Windows long filenames
@@ -353,7 +344,7 @@ hf4: set all files archived in Windows as Windows long filenames
 <dt><code>hg</code></dt>
 <dd> Specify garble module filename </dd>
 <pre>
-<dl><dt></dt><dd>hg<i>arjcrypt.so</i>: set <i>arjcrypt.so</i> as name of garble module
+<dl><dd>hg<i>arjcrypt.so</i>: set <i>arjcrypt.so</i> as name of garble module
 hg!: specify use of 40 bit encryption
 </dd></dl>
 </pre>
@@ -364,7 +355,7 @@ hg!: specify use of 40 bit encryption
 <dt><code>hk</code></dt>
 <dd> Default amount of recovery data </dd>
 <pre>
-<dl><dt></dt><dd>hk1: more recovery data
+<dl><dd>hk1: more recovery data
 hk9: maximum amount of recovery data
      Disable ARJ-PROTECT when used with the <code>&quot;y&quot;</code> command
 </dd></dl>
@@ -374,7 +365,7 @@ hk9: maximum amount of recovery data
 <dt><code>hm</code></dt>
 <dd> Increase file list capacity </dd>
 <pre>
-<dl><dt></dt><dd>hm!: redirect -hm temp file
+<dl><dd>hm!: redirect -hm temp file
 hm! : move temp file to XMS mem
 hm!<i>/tmp</i> : move temp file to <i>/tmp</i>
 </dd></dl>
@@ -382,17 +373,15 @@ hm!<i>/tmp</i> : move temp file to <i>/tmp</i>
 <dt><code>hn</code></dt>
 <dd> Specify non-existent filespec</dd>
 <dl>
-<dt>
-</dt><dd> hn<code>####</code>: set <code>####</code> as filespec</dd></dl>
+<dd> hn<code>####</code>: set <code>####</code> as filespec</dd></dl>
 <dt><code>ho</code></dt>
 <dd> Only extract files with matches</dd>
 <dl>
-<dt>
-</dt><dd> ho1: Only extract files without matches</dd></dl>
+<dd> ho1: Only extract files without matches</dd></dl>
 <dt><code>hq</code></dt>
 <dd> Ignore open access error on adds </dd>
 <pre>
-<dl><dt></dt><dd>hq1: ignore open not found error on adds
+<dl><dd>hq1: ignore open not found error on adds
 hq2: ignore access and not found on adds
 </dd></dl>
 </pre>
@@ -403,8 +392,7 @@ hq2: ignore access and not found on adds
 <dt><code>ht</code></dt>
 <dd> Set Target directory</dd>
 <dl>
-<dt>
-</dt><dd> ht<i>/destdir</i></dd></dl>
+<dd> ht<i>/destdir</i></dd></dl>
 <dt><code>hu</code></dt>
 <dd> Allow Update of volume archives</dd>
 <dt><code>hv</code></dt>
@@ -412,17 +400,15 @@ hq2: ignore access and not found on adds
 <dt><code>hw</code></dt>
 <dd> Scroll save search filename display</dd>
 <dl>
-<dt>
-</dt><dd> hw1: display only filenames with matches</dd></dl>
+<dd> hw1: display only filenames with matches</dd></dl>
 <dt><code>hx</code></dt>
 <dd> Set default archive extensions</dd>
 <dl>
-<dt>
-</dt><dd> hx<i>.arj.sdn</i></dd></dl>
+<dd> hx<i>.arj.sdn</i></dd></dl>
 <dt><code>hy</code></dt>
 <dd> set <code>arj32</code> to use ANSI codepage set <code>arj</code> to extract ANSI codepage archive </dd>
 <pre>
-<dl><dt></dt><dd>hy1: force <code>arj32</code> to use OEM codepage
+<dl><dd>hy1: force <code>arj32</code> to use OEM codepage
 hy2: force <code>arj32</code> to use ANSI codepage
 </dd></dl>
 </pre>
@@ -431,7 +417,7 @@ hy2: force <code>arj32</code> to use ANSI codepage
 <dt><code>j#</code></dt>
 <dd> Store only CRC and not the file </dd>
 <pre>
-<dl><dt></dt><dd>j#1: store only date, size, attributes
+<dl><dd>j#1: store only date, size, attributes
 j#2: restore file attributes
 j#3: restore file dates
 j#4: restore file attributes and dates
@@ -442,56 +428,51 @@ j#4: restore file attributes and dates
 <dt><code>ja</code></dt>
 <dd> Set P command to display ANSI</dd>
 <dl>
-<dt>
-</dt><dd> ja1: inhibit the display of comments</dd></dl>
+<dd> ja1: inhibit the display of comments</dd></dl>
 <dt><code>jb</code></dt>
 <dd> Set chapter backup processing </dd>
 <pre>
-<dl><dt></dt><dd>jb0: clear chapter archive status
+<dl><dd>jb0: clear chapter archive status
 jb*: select all chapter backup files
 </dd></dl>
 </pre>
 <dt><code>jc</code></dt>
 <dd> Exit after Count of files </dd>
 <pre>
-<dl><dt></dt><dd>jc5: exit after 5 files
+<dl><dd>jc5: exit after 5 files
 jc <i>nam1 nam2</i>: exit after 2 files
 </dd></dl>
 </pre>
 <dt><code>jd</code></dt>
 <dd> Ensure free Disk space </dd>
 <pre>
-<dl><dt></dt><dd>e -jd<i>50K</i>: skip file if&lt;<i>50000</i> free
+<dl><dd>e -jd<i>50K</i>: skip file if&lt;<i>50000</i> free
 l -jd<i>1000</i>: set error if&lt;<i>1000</i> free
 </dd></dl>
 </pre>
 <dt><code>je</code></dt>
 <dd> Create self-extracting archive</dd>
 <dl>
-<dt>
-</dt><dd> je1: create SFXJR archive</dd></dl>
+<dd> je1: create SFXJR archive</dd></dl>
 <dt><code>jf</code></dt>
 <dd> Store/use Full specified path</dd>
 <dl>
-<dt>
-</dt><dd> jf1: store/use path minus drive</dd></dl>
+<dd> jf1: store/use path minus drive</dd></dl>
 <dt><code>jg</code></dt>
 <dd> [OBSOLETE]</dd>
 <dl>
-<dt>
-</dt><dd> jg1: [OBSOLETE]</dd></dl>
+<dd> jg1: [OBSOLETE]</dd></dl>
 <dt><code>jh</code></dt>
 <dd> Set Huffman buffer size </dd>
 <pre>
-<dl><dt></dt><dd>jh<i>65535</i>: set to <i>65535</i> bytes (max)
+<dl><dd>jh<i>65535</i>: set to <i>65535</i> bytes (max)
 jh<i>2048</i>: set to <i>2048</i> bytes (min)
 </dd></dl>
 </pre>
 <dt><code>ji</code></dt>
 <dd> Create Index file</dd>
 <dl>
-<dt>
-</dt><dd> ji<i>index.file</i>: create <i>index.file</i></dd></dl>
+<dd> ji<i>index.file</i>: create <i>index.file</i></dd></dl>
 <dt><code>jk</code></dt>
 <dd> Keep temp archive on error</dd>
 <dt><code>jl</code></dt>
@@ -499,46 +480,41 @@ jh<i>2048</i>: set to <i>2048</i> bytes (min)
 <dt><code>jm</code></dt>
 <dd> Set Maximum compression mode</dd>
 <dl>
-<dt>
-</dt><dd> jm1: set faster Maximum compression</dd></dl>
+<dd> jm1: set faster Maximum compression</dd></dl>
 <dt><code>jn</code></dt>
 <dd> Restart volumes at fileName </dd>
 <pre>
-<dl><dt></dt><dd>jn<i>/bin/test</i>: restart at <i>/bin/test</i>
+<dl><dd>jn<i>/bin/test</i>: restart at <i>/bin/test</i>
 jn: get restart information from previously written index file
 </dd></dl>
 </pre>
 <dt><code>jo</code></dt>
 <dd> Query when updating archive file </dd>
 <pre>
-<dl><dt></dt><dd>jo: extract to unique Output names
+<dl><dd>jo: extract to unique Output names
 jo1: extract to unique Output names keeping file extension
 </dd></dl>
 </pre>
 <dt><code>jp</code></dt>
 <dd> Pause after each screenful</dd>
 <dl>
-<dt>
-</dt><dd> jp<i>50</i>: pause, set page size to <i>50</i></dd></dl>
+<dd> jp<i>50</i>: pause, set page size to <i>50</i></dd></dl>
 <dt><code>jq</code></dt>
 <dd> Set string parameter</dd>
 <dl>
-<dt>
-</dt><dd> jq<i>string</i>: set parameter to <i>string</i></dd></dl>
+<dd> jq<i>string</i>: set parameter to <i>string</i></dd></dl>
 <dt><code>jr</code></dt>
 <dd> Recover broken archive files</dd>
 <dl>
-<dt>
-</dt><dd> jr1: Recover badly broken archive files</dd></dl>
+<dd> jr1: Recover badly broken archive files</dd></dl>
 <dt><code>js</code></dt>
 <dd> Store archives by suffix (default is arj, arc, lzh, pak, rar, zip, zoo, j, and uc2).</dd>
 <dl>
-<dt>
-</dt><dd> js<i>.zoo</i>: store only <i>.zoo</i> files</dd></dl>
+<dd> js<i>.zoo</i>: store only <i>.zoo</i> files</dd></dl>
 <dt><code>jt</code></dt>
 <dd> Test temporary archive by CRC </dd>
 <pre>
-<dl><dt></dt><dd>jt1: Test CRC and file contents
+<dl><dd>jt1: Test CRC and file contents
 jt2: Test only added file contents
 jt3: Test only file date-time and size
 </dd></dl>
@@ -548,22 +524,19 @@ jt3: Test only file date-time and size
 <dt><code>jv</code></dt>
 <dd> Set Verbose display</dd>
 <dl>
-<dt>
-</dt><dd> jv1: set special verbose list mode</dd></dl>
+<dd> jv1: set special verbose list mode</dd></dl>
 <dt><code>jw</code></dt>
 <dd> Set extract output filename</dd>
 <dl>
-<dt>
-</dt><dd> jw<i>new.file</i>: output to <i>new.file</i></dd></dl>
+<dd> jw<i>new.file</i>: output to <i>new.file</i></dd></dl>
 <dt><code>jx</code></dt>
 <dd> Start at eXtended position</dd>
 <dl>
-<dt>
-</dt><dd> jx<i>10000</i>: start at position 10000</dd></dl>
+<dd> jx<i>10000</i>: start at position 10000</dd></dl>
 <dt><code>jy</code></dt>
 <dd> Suppress queries assuming Yes </dd>
 <pre>
-<dl><dt></dt><dd>a - skip append query
+<dl><dd>a - skip append query
 c - skip create directory query
 d - skip delete files query
 k - skip disk space available query
@@ -580,7 +553,7 @@ jycny: skip create, new name queries in single character
 <dt><code>jz</code></dt>
 <dd> Supply file for file comment </dd>
 <pre>
-<dl><dt></dt><dd>jz<i>file.cmt</i>: use <i>file.cmt</i> for comments
+<dl><dd>jz<i>file.cmt</i>: use <i>file.cmt</i> for comments
 jz<i>/dev/null</i>: use to strip file comments
 </dd></dl>
 </pre>
@@ -589,7 +562,7 @@ jz<i>/dev/null</i>: use to strip file comments
 <dt><code>2b</code></dt>
 <dd> [UNIX] restrict to Block devices </dd>
 <pre>
-<dl><dt></dt><dd>2b or 2b<i>.</i>: current device only
+<dl><dd>2b or 2b<i>.</i>: current device only
 2b-<i>/usr</i>: all except where <i>/usr</i> is located
 </dd></dl>
 </pre>
@@ -598,12 +571,11 @@ jz<i>/dev/null</i>: use to strip file comments
 <dt><code>2d</code></dt>
 <dd> <code>arj</code>/DOS compatibility mode</dd>
 <dl>
-<dt>
-</dt><dd> 2d1: (OBSOLETE) comment compatibility</dd></dl>
+<dd> 2d1: (OBSOLETE) comment compatibility</dd></dl>
 <dt><code>2e</code></dt>
 <dd> [OS/2, NT] filter Extended attrs </dd>
 <pre>
-<dl><dt></dt><dd>2e.*: pack/unpack system EAs only
+<dl><dd>2e.*: pack/unpack system EAs only
 2e.ICON?: pack/unpack icons only
 2e: disable EAs handling
 </dd></dl>
@@ -613,24 +585,21 @@ jz<i>/dev/null</i>: use to strip file comments
 <dt><code>2h</code></dt>
 <dd> [UNIX] Disable hardlink handling</dd>
 <dl>
-<dt>
-</dt><dd> 2h1: Extract hardlinks as symlinks</dd></dl>
+<dd> 2h1: Extract hardlinks as symlinks</dd></dl>
 <dt><code>2k</code></dt>
 <dd> Skip century display in dates</dd>
 <dl>
-<dt>
-</dt><dd> 2k1: use a non-ambiguous date display format</dd></dl>
+<dd> 2k1: use a non-ambiguous date display format</dd></dl>
 <dt><code>2l</code></dt>
 <dd> [OS/2, NT] treat .LONGNAME EAs as filenames when possible</dd>
 <dt><code>2o</code></dt>
 <dd> [UNIX] store/restore file ownership</dd>
 <dl>
-<dt>
-</dt><dd> 2o1: Store numeric UID/GID values 2o2: Same as -2o but saves group as well</dd></dl>
+<dd> 2o1: Store numeric UID/GID values 2o2: Same as -2o but saves group as well</dd></dl>
 <dt><code>2p</code></dt>
 <dd> Specify process Priority class </dd>
 <pre>
-<dl><dt></dt><dd>OS/2, NT: 2p1...2p4
+<dl><dd>OS/2, NT: 2p1...2p4
 Linux, FreeBSD: 2p1...2p41
 </dd></dl>
 </pre>
@@ -641,8 +610,7 @@ Linux, FreeBSD: 2p1...2p41
 <dt><code>2x</code></dt>
 <dd> [OS/2, NT]: eXclude extended attrs</dd>
 <dl>
-<dt>
-</dt><dd> 2x.ICON?: ignore icons</dd></dl>
+<dd> 2x.ICON?: ignore icons</dd></dl>
 </dl>
 <h2>DEFAULTS</h2>
 <pre><code>

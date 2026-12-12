@@ -4,6 +4,7 @@ name: "smokeping_matchers_avgratio"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_matchers_avgratio/"
+description: "Smokeping::matchers::Avgratio - detect changes in average median latency"
 ---
 
 Smokeping::matchers::Avgratio - detect changes in average median latency 

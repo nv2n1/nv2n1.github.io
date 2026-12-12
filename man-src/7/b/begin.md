@@ -20,8 +20,7 @@ where <i>transaction_mode</i> is one of:
 <h2>Parameters</h2>
 <dl>
 <dt><code>WORK</code></dt>
-<dd>
-</dd><dt><code>TRANSACTION</code></dt>
+<dt><code>TRANSACTION</code></dt>
 <dd>Optional key words. They have no effect.</dd></dl>
 <p> Refer to SET TRANSACTION [<code><a href="/docs/linux/man/7-set_transaction/">set_transaction</a></code>(7)] for information on the meaning of the other parameters to this statement.</p>
 <h2>Notes</h2>

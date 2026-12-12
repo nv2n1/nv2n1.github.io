@@ -4,6 +4,7 @@ name: "snd_soc_test_bits"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_test_bits/"
+description: "snd_soc_test_bits - test register for change"
 ---
 
 snd_soc_test_bits - test register for change
@@ -15,7 +16,7 @@ snd_soc_test_bits - test register for change
 <h2>Arguments</h2>
 
 <i>codec</i>
-<dl><dd></dd><dd>audio codec</dd></dl>
+<dl><dd>audio codec</dd></dl>
  
 
  <i>reg</i>

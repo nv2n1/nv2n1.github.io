@@ -11,8 +11,7 @@ description: "npm-ls – List installed packages"
 <p> <code>npm-ls</code> &#8211; List installed packages </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm ls[[&lt;@scope&gt; / ]&lt;pkg&gt;...] aliases : list, la, ll
 </code></pre>
@@ -21,8 +20,7 @@ npm ls[[&lt;@scope&gt; / ]&lt;pkg&gt;...] aliases : list, la, ll
 <p> This command will print to stdout all the versions of packages that are installed, as well as their dependencies, in a tree-structure. </p>
 <p> Positional arguments are <code>name [at] version-range</code> identifiers, which will limit the results to only the paths to the packages named. Note that nested packages will <i>also</i> show the paths to the specified packages. For example, running <code>npm ls promzard</code> in npm&#8217;s source tree will show: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm[at] 6.14.4 / path / to / npm
     └─┬ init - package - json[at] 0.0.4

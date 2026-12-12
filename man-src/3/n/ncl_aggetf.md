@@ -4,6 +4,7 @@ name: "ncl_aggetf"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_aggetf/"
+description: "AGGETF - Allows a user program to retrieve the real value of a single parameter."
 ---
 
 AGGETF - Allows a user program to retrieve the real value of a single parameter. 

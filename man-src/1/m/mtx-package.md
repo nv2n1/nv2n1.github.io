@@ -10,12 +10,12 @@ description: "mtx-package – Distribution Related Goodies"
 
 <p>&nbsp;mtx-package &#8211; Distribution Related Goodies </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script package [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script package [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>Distribution Related Goodies</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;merge</code></dt>
+<dt><code>--merge</code></dt>
 <dd> merge &#8216;loadmodule&#8217; into merge file</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

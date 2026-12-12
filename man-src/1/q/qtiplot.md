@@ -17,19 +17,19 @@ description: "QtiPlot – Data Analysis and Scientific Plotting"
 <h2>OPTIONS</h2>
 <p> These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
 <dl>
-<dt><code>&#8211;about</code></dt>
+<dt><code>--about</code></dt>
 <dd> Show about dialog and exit</dd>
-<dt><code>&#8211;default</code></dt>
+<dt><code>--default</code></dt>
 <dd> Start QtiPlot with the default settings</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show command line options</dd>
-<dt><code>&#8211;lang=XX</code></dt>
+<dt><code>--lang=XX</code></dt>
 <dd> Start QtiPlot in language XX (&#8216;en&#8217;, &#8216;fr&#8217;, &#8216;de&#8217;, &#8230;)</dd>
-<dt><code>&#8211;manual</code></dt>
+<dt><code>--manual</code></dt>
 <dd> Show QtiPlot manual in a standalone window</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print QtiPlot version and release date</dd>
-<dt><code>&#8211;execute</code></dt>
+<dt><code>--execute</code></dt>
 <dd> Execute the script file given as argument </dd>
 </dl>
 <h2>AUTHOR</h2>

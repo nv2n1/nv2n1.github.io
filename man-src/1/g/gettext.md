@@ -10,15 +10,15 @@ description: "gettext – translate message"
 
 <p> gettext &#8211; translate message </p>
 <h2>SYNOPSIS</h2>
-<p> <code>gettext</code> [<i>,OPTION/</i>] [[<i>,TEXTDOMAIN/</i>] <i>,MSGID/</i>]<br/>
- <code>gettext</code> [<i>,OPTION/</i>] <i>,-s /</i>[<i>,MSGID/</i>]&#8230;</p>
+<p> <code>gettext</code> [<i>OPTION</i>] [[<i>TEXTDOMAIN</i>] <i>MSGID</i>]<br/>
+ <code>gettext</code> [<i>OPTION</i>] <i>-s </i>[<i>MSGID</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>gettext</code> program translates a natural language message into the user&#8217;s language, by looking up the translation in a message catalog. </p>
 <p> Display native language translation of a textual message.</p>
 <dl>
-<dt><code>-d</code>, <code>&#8211;domain</code>=<i>,TEXTDOMAIN/</i></dt>
+<dt><code>-d</code>, <code>--domain</code>=<i>TEXTDOMAIN</i></dt>
 <dd> retrieve translated messages from TEXTDOMAIN</dd>
-<dt><code>-c</code>, <code>&#8211;context</code>=<i>,CONTEXT/</i></dt>
+<dt><code>-c</code>, <code>--context</code>=<i>CONTEXT</i></dt>
 <dd> specify context for MSGID</dd>
 <dt><code>-e</code></dt>
 <dd> enable expansion of some escape sequences</dd>
@@ -30,9 +30,9 @@ description: "gettext – translate message"
 <dd> retrieve translated message corresponding to MSGID from TEXTDOMAIN</dd></dl>
 <h3>Informative output:</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> display version information and exit</dd></dl>
 <p> If the TEXTDOMAIN parameter is not given, the domain is determined from the environment variable TEXTDOMAIN. If the message catalog is not found in the regular directory, another location can be specified with the environment variable TEXTDOMAINDIR. When used with the <code>-s</code> option the program behaves like the &#8216;echo&#8217; command. But it does not simply copy its arguments to stdout. Instead those messages found in the selected catalog are translated. Standard search directory: /usr/share/locale</p>
 <h2>AUTHOR</h2>
@@ -45,6 +45,5 @@ description: "gettext – translate message"
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>gettext</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>gettext</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info gettext</code></dd></dl>
+<dd> <code>info gettext</code></dd></dl>
 <p> should give you access to the complete manual. </p>

@@ -4,6 +4,7 @@ name: "iterate_supers_type"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-iterate_supers_type/"
+description: "iterate_supers_type - call function for superblocks of given type"
 ---
 
 iterate_supers_type - call function for superblocks of given type
@@ -15,7 +16,7 @@ iterate_supers_type - call function for superblocks of given type
 <h2>Arguments</h2>
 
 <i>type</i>
-<dl><dd></dd><dd>fs type</dd></dl>
+<dl><dd>fs type</dd></dl>
  
 
  <i>f</i>

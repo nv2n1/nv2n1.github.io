@@ -17,8 +17,8 @@ description: "tarsnap-recrypt – re-encrypts data stored using tarsnap(1)."
 <p> Note that after completes it will be possible to store more archives using the key <i>old-key-file</i> and the cache directory <i>old-cache-dir</i> so care should be taken to disable any automatic (e.g., <a href="/docs/linux/man/8-cron/">cron</a>(8)) archiving while is run.</p>
 <h2>EXAMPLES</h2>
 <p> The following sequence of commands will create new keys and re-encrypt data, assuming that the currently used keys are in /root/tarsnap.key and the current cache directory is /usr/local/tarsnap-cache </p>
-<blockquote><p><tt></tt><code>tarsnap-keyregen &#8211;keyfile /root/tarsnap.key.new &#8211;oldkey /root/tarsnap.key &#8211;user </code><i>me [at] example.com &#8211;</i><code>-machine </code><i>myserver</i> </p></blockquote>
-<blockquote><p><tt></tt><code>&#8211;oldkey /root/tarsnap.key &#8211;oldcachedir /usr/local/tarsnap-cache &#8211;newkey /root/tarsnap.key.new &#8211;newcachedir /usr/local/tarsnap-cache.new </code> </p></blockquote>
+<blockquote><p><tt></tt><code>tarsnap-keyregen --keyfile /root/tarsnap.key.new --oldkey /root/tarsnap.key --user </code><i>me [at] example.com &#8211;</i><code>-machine </code><i>myserver</i> </p></blockquote>
+<blockquote><p><tt></tt><code>--oldkey /root/tarsnap.key --oldcachedir /usr/local/tarsnap-cache --newkey /root/tarsnap.key.new --newcachedir /usr/local/tarsnap-cache.new </code> </p></blockquote>
 <blockquote><p><tt></tt><code>rm -r /usr/local/tarsnap-cache </code> </p></blockquote>
 <blockquote><p><tt></tt><code>mv /usr/local/tarsnap-cache.new /usr/local/tarsnap-cache </code> </p></blockquote>
 <blockquote><p><tt></tt><code>rm /root/tarsnap.key </code> </p></blockquote>

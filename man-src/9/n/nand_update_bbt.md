@@ -13,8 +13,7 @@ description: "nand_update_bbt – update bad block table(s)"
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>offs</i></p>
 <dl>
 <dd>the offset of the newly marked block</dd></dl>

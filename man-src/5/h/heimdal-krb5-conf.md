@@ -68,8 +68,7 @@ name:
 <dt><code>forward = </code><i>boolean</i></dt>
 <dd>Forward credentials to remote host (for <a href="/docs/linux/man/1-rsh/">rsh</a>(1), <a href="/docs/linux/man/1-telnet/">telnet</a>(1), etc).</dd></dl>
 <dt><code>[libdefaults]</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>default_realm = </code><i>REALM</i></dt>
 <dd>Default realm to use, this is also known as your &#8220;local realm&#8221; The default is the result of Fn krb5_get_host_realm local hostname .</dd>
 <dt><code>allow_weak_crypto = </code><i>boolean</i></dt>
@@ -79,12 +78,10 @@ name:
 <dt><code>kdc_timeout = </code><i>time</i></dt>
 <dd>Maximum time to wait for a reply from the kdc, default is 3 seconds.</dd>
 <dt><code>v4_name_convert</code></dt>
-<dd>
-</dd><dt><code>v4_instance_resolve</code></dt>
+<dt><code>v4_instance_resolve</code></dt>
 <dd>These are described in the krb5_425_conv_principal3 manual page.</dd>
 <dt><code>capath</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <pre><code>destination-realm = next-hop-realm
 ...
 }</code></pre>
@@ -170,11 +167,9 @@ name:
 <blockquote><p><tt>domain = realm</tt></p></blockquote>
 <p> The domain can be either a full name of a host or a trailing component, in the latter case the domain-string should start with a period. The trailing component only matches hosts that are in the same domain, ie &#8220;.example.com&#8221; matches &#8220;foo.example.com&#8221; but not &#8220;foo.test.example.com&#8221; The realm may be the token `dns_locate&#8217;, in which case the actual realm will be determined using DNS (independently of the setting of the `dns_lookup_realm&#8217; option).</p>
 <dt><code>[realms]</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>REALM </i><code>=</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>kdc = </code><i>[service/]host[:port]</i></dt>
 <dd>Specifies a list of kdcs for this realm. If the optional <i>port</i> is absent, the default value for the &#8220;kerberos/udp&#8221; &#8220;kerberos/tcp&#8221; and &#8220;http/tcp&#8221; port (depending on service) will be used. The kdcs will be used in the order that they are specified. The optional <i>service</i> specifies over what medium the kdc should be contacted. Possible services are &#8220;udp&#8221; &#8220;tcp&#8221; and &#8220;http&#8221; Http can also be written as &#8220;<a rel="nofollow" href="http://''">http://&#8221;</a> Default service is &#8220;udp&#8221; and &#8220;tcp&#8221;</dd>
 <dt><code>admin_server = </code><i>host[:port]</i></dt>
@@ -184,16 +179,13 @@ name:
 <dt><code>krb524_server = </code><i>host[:port]</i></dt>
 <dd>Points to the server that does 524 conversions. If it is not mentioned, the krb524 port on the kdcs will be tried.</dd>
 <dt><code>v4_instance_convert</code></dt>
-<dd>
-</dd><dt><code>v4_name_convert</code></dt>
-<dd>
-</dd><dt><code>default_domain</code></dt>
+<dt><code>v4_name_convert</code></dt>
+<dt><code>default_domain</code></dt>
 <dd>See krb5_425_conv_principal3.</dd>
 <dt><code>tgs_require_subkey</code></dt>
 <dd>a boolan variable that defaults to false. Old DCE secd (pre 1.1) might need this to be true.</dd>
 <dt><code>auth_to_local_names</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>principal_name = username</i></dt>
 <dd>The given <i>principal_name</i> will be mapped to the given <i>username</i> if the <i>REALM</i> is a default realm.</dd></dl>
 <p> }</p>
@@ -243,25 +235,20 @@ auth_to_local</p>
 <p>rules have precedence.<br/>
 }</p>
 <dt><code>[capaths]</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>client-realm </i><code>=</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>server-realm </i><code>= </code><i>hop-realm &#8230;</i></dt>
 <dd>This serves two purposes. First the first listed <i>hop-realm</i> tells a client which realm it should contact in order to ultimately obtain credentials for a service in the <i>server-realm</i> Secondly, it tells the KDC (and other servers) which realms are allowed in a multi-hop traversal from <i>client-realm</i> to <i>server-realm</i> Except for the client case, the order of the realms are not important.</dd></dl>
 <p> }</p>
 <dt><code>[logging]</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>entity </i><code>= </code><i>destination</i></dt>
 <dd>Specifies that <i>entity</i> should use the specified <code>destination</code> for logging. See the krb5_openlog3 manual page for a list of defined destinations.</dd></dl>
 <dt><code>[kdc]</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>database =</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>dbname = </code><i>DATABASENAME</i></dt>
 <dd>Use this database for this realm. See the info documetation how to configure different database backends.</dd>
 <dt><code>realm = </code><i>REALM</i></dt>
@@ -373,8 +360,7 @@ ${variable} syntax:</p>
 <dd>The name of the client principal&#8217;s realm.</dd></dl>
 <p>  The <code>kx509</code> <code>kx509_template</code> <code>kx509_include_pkinit_san</code> and <code>require_initial_kca_tickets</code> parameters may be set on a per-realm basis as well.</p>
 <dt><code>[kadmin]</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>password_lifetime = </code><i>time</i></dt>
 <dd>If a principal already have its password set for expiration, this is the time it will be valid for after a change.</dd>
 <dt><code>default_keys = </code><i>keytypes&#8230;</i></dt>

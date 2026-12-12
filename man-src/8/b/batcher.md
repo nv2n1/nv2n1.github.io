@@ -21,7 +21,7 @@ description: "batcher – Article batching for InterNetNews"
 <dt><code>-A</code> <i>total-articles</i></dt>
 <dd>Limits the total number of articles written for all batches. As soon as the total number of articles written to batches reaches or exceeds <i>total-articles</i>, all additional articles in the input will be deferred. The default is no limit.</dd>
 <dt><code>-b</code> <i>size</i></dt>
-<dd>This flag sets the size limit for each batch; as soon as at least this much data has been written out, a new batch will be started. The default size is 60&nbsp;<wbr>KB. Using <tt>&quot;-b 0&quot;</tt> will allow unlimited batch sizes.</dd>
+<dd>This flag sets the size limit for each batch; as soon as at least this much data has been written out, a new batch will be started. The default size is 60&nbsp;KB. Using <tt>&quot;-b 0&quot;</tt> will allow unlimited batch sizes.</dd>
 <dt><code>-B</code> <i>total-size</i></dt>
 <dd>Limits the total number of bytes written for all batches. As soon as the total bytes written to batches reaches or exceeds <i>total-size</i>, all additional articles in the input will be deferred. The default is no limit.</dd>
 <dt><code>-i</code> <i>string</i></dt>

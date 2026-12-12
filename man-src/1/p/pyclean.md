@@ -13,15 +13,15 @@ description: "pyclean – removes .pyc and .pyo files"
 <p> pyclean [-p PACKAGE | DIR_OR_FILE]</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show program&#8217;s version number and exit</dd>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd> show this help message and exit</dd>
-<dt><code>-v</code>,<code> &#8211;verbose</code></dt>
+<dt><code>-v</code>,<code> --verbose</code></dt>
 <dd> turn verbose more one</dd>
-<dt><code>-q</code>,<code> &#8211;quiet</code></dt>
+<dt><code>-q</code>,<code> --quiet</code></dt>
 <dd> be quiet</dd>
-<dt><code>-p</code><i>&nbsp;PACKAGE</i>,<code>&nbsp;&#8211;package=</code><i>PACKAGE</i></dt>
+<dt><code>-p</code><i>&nbsp;PACKAGE</i>,<code>&nbsp;--package=</code><i>PACKAGE</i></dt>
 <dd> specify Debian package name to clean (combining with DIR_OR_FILE will additionally limit list of files)</dd></dl>
 <h2>AUTHOR</h2>
 <p> Piotr Ożarowski, 2012-201 </p>

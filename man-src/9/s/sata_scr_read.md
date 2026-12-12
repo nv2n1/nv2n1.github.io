@@ -13,8 +13,7 @@ description: "sata_scr_read – read SCR register of the specified port"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>ATA link to read SCR for</dd></dl>
+<dd>ATA link to read SCR for</dd></dl>
 <p> <i>reg</i></p>
 <dl>
 <dd>SCR to read</dd></dl>

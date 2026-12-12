@@ -4,6 +4,7 @@ name: "blk_pm_runtime_init"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_pm_runtime_init/"
+description: "blk_pm_runtime_init - Block layer runtime PM initialization routine"
 ---
 
 blk_pm_runtime_init - Block layer runtime PM initialization routine
@@ -15,7 +16,7 @@ blk_pm_runtime_init - Block layer runtime PM initialization routine
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>the queue of the device</dd></dl>
+<dl><dd>the queue of the device</dd></dl>
  
 
  <i>dev</i>

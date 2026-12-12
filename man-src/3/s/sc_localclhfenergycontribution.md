@@ -4,6 +4,7 @@ name: "sc_localclhfenergycontribution"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_localclhfenergycontribution/"
+description: "sc::LocalCLHFEnergyContribution -"
 ---
 
 sc::LocalCLHFEnergyContribution -

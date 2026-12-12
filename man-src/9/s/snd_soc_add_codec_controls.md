@@ -4,6 +4,7 @@ name: "snd_soc_add_codec_controls"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_add_codec_controls/"
+description: "snd_soc_add_codec_controls - add an array of controls to a codec. Convenience function to add a list of controls. Many codecs were duplicating this code."
 ---
 
 snd_soc_add_codec_controls - add an array of controls to a codec. Convenience function to add a list of controls. Many codecs were duplicating this code.
@@ -15,7 +16,7 @@ snd_soc_add_codec_controls - add an array of controls to a codec. Convenience fu
 <h2>Arguments</h2>
 
 <i>codec</i>
-<dl><dd></dd><dd>codec to add controls to</dd></dl>
+<dl><dd>codec to add controls to</dd></dl>
  
 
  <i>controls</i>

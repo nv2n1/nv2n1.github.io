@@ -17,17 +17,17 @@ description: "lcg-infosites – list grid service information matching given cri
 <dl>
 <dt><code>-f </code><i>site_name</i></dt>
 <dd> Restrict the listed service information to the given site.</dd>
-<dt><code>-h | &#8211;help</code></dt>
+<dt><code>-h | --help</code></dt>
 <dd> Display a usage reminder and exit.</dd>
-<dt><code>&#8211;is</code> <i>BDII_host</i>[<i>:port</i>]</dt>
+<dt><code>--is</code> <i>BDII_host</i>[<i>:port</i>]</dt>
 <dd> Indicate the BDII to be used. By default the BDII(s) in $LCG_GFAL_INFOSYS will be tried.</dd>
-<dt><code>&#8211;trust</code> <i>host</i></dt>
+<dt><code>--trust</code> <i>host</i></dt>
 <dd> For the &#8216;<code>myproxy</code>&#8216; selection only list MyProxy servers that trust the given host for renewing proxies.</dd>
 <dt><code>-v</code> {<i>1</i> | <i>2</i> | <i>3</i> | <i>4</i>}</dt>
 <dd> Change the output verbosity for certain selections (see below).</dd>
-<dt><code>-V | &#8211;version</code></dt>
+<dt><code>-V | --version</code></dt>
 <dd> Output version information and exit.</dd>
-<dt><code>&#8211;vo</code> <i>VO</i></dt>
+<dt><code>--vo</code> <i>VO</i></dt>
 <dd> Restrict the listed service information to the given VO or VOMS attribute name. By default the VO is determined from the user&#8217;s VOMS proxy, even if it has expired. The wildcard character &#8216;*&#8217; can be used to list service information pertaining to multiple VOs or VOMS attributes.</dd></dl>
 <h2>SELECTIONS</h2>
 <p> For any listings of service endpoints the corresponding site names are added when the &#8216;<code>-v</code>&#8216; option is supplied with argument &#8216;<code>4</code>&#8216;.</p>

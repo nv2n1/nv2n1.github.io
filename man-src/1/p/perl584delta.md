@@ -30,46 +30,46 @@ description: "perl584delta – what is new for perl v5.8.4"
 <h3>Updated modules</h3>
 <dl>
 <dt>Attribute::Handlers</dt>
-<dd>  </dd>
+
 <dt>B</dt>
-<dd>  </dd>
+
 <dt>Benchmark</dt>
-<dd>  </dd>
+
 <dt>CGI</dt>
-<dd>  </dd>
+
 <dt>Carp</dt>
-<dd>  </dd>
+
 <dt>Cwd</dt>
-<dd>  </dd>
+
 <dt>Exporter</dt>
-<dd>  </dd>
+
 <dt>File::Find</dt>
-<dd>  </dd>
+
 <dt>IO</dt>
-<dd>  </dd>
+
 <dt>IPC::Open3</dt>
-<dd>  </dd>
+
 <dt>Local::Maketext</dt>
-<dd>  </dd>
+
 <dt>Math::BigFloat</dt>
-<dd>  </dd>
+
 <dt>Math::BigInt</dt>
-<dd>  </dd>
+
 <dt>Math::BigRat</dt>
-<dd>  </dd>
+
 <dt>MIME::Base64</dt>
-<dd>  </dd>
+
 <dt>ODBM_File</dt>
-<dd>  </dd>
+
 <dt>POSIX</dt>
-<dd>  </dd>
+
 <dt>Shell</dt>
-<dd>  </dd>
+
 <dt>Socket</dt>
 <dd> <p> There is experimental support for Linux abstract Unix domain sockets. </p>
  </dd>
 <dt>Storable</dt>
-<dd>  </dd>
+
 <dt>Switch</dt>
 <dd> <p> Synced with its CPAN version 2.10 </p>
  </dd>
@@ -77,23 +77,23 @@ description: "perl584delta – what is new for perl v5.8.4"
 <dd> <p> <code>&quot;syslog()&quot;</code> can now use numeric constants for facility names and priorities, in addition to strings. </p>
  </dd>
 <dt>Term::ANSIColor</dt>
-<dd>  </dd>
+
 <dt>Time::HiRes</dt>
-<dd>  </dd>
+
 <dt>Unicode::UCD</dt>
-<dd>  </dd>
+
 <dt>Win32</dt>
 <dd> <p> Win32.pm/Win32.xs has moved from the libwin32 module to core Perl </p>
  </dd>
 <dt>base</dt>
-<dd>  </dd>
+
 <dt>open</dt>
-<dd>  </dd>
+
 <dt>threads</dt>
 <dd> <p> Detached threads are now also supported on Windows. </p>
  </dd>
 <dt>utf8</dt>
-<dd>  </dd></dl>
+</dl>
 <h2>Performance Enhancements</h2>
 <dl>
 <dt>&bull;</dt>

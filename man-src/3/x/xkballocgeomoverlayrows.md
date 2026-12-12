@@ -11,12 +11,11 @@ description: "XkbAllocGeomOverlayRows – Allocate rows in a overlay"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Status XkbAllocGeomOverlayRows</code> <code>(XkbOverlayPtr </code><i>overlay</i><code>,</code> <code>int </code><i>num_needed</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; overlay</i></dt>
-<dd>
-</dd><dd>section for which rows should be allocated</dd>
+<dd>section for which rows should be allocated</dd>
 <dt><i>&#8211; num_needed</i></dt>
 <dd>number of new rows required</dd></dl>
 <h2>Description</h2>

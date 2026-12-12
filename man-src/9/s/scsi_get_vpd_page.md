@@ -13,8 +13,7 @@ description: "scsi_get_vpd_page – Get Vital Product Data from a SCSI device"
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>The device to ask</dd></dl>
+<dd>The device to ask</dd></dl>
 <p> <i>page</i></p>
 <dl>
 <dd>Which Vital Product Data to return</dd></dl>

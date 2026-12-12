@@ -10,18 +10,18 @@ description: "mtx-cache – ConTeXt & MetaTeX Cache Management"
 
 <p>&nbsp;mtx-cache &#8211; ConTeXt&nbsp;&amp;&nbsp;MetaTeX Cache Management </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mtxrun &#8211;script cache [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
+<p> <code>mtxrun --script cache [</code> <i>OPTIONS &#8230;</i> <code>] [</code> <i>FILENAMES</i> <code>]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <code>ConTeXt &amp; MetaTeX Cache Management</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;make</code></dt>
+<dt><code>--make</code></dt>
 <dd> generate databases and formats</dd>
-<dt><code>&#8211;erase</code></dt>
+<dt><code>--erase</code></dt>
 <dd> completely remove cache</dd>
-<dt><code>&#8211;list</code></dt>
+<dt><code>--list</code></dt>
 <dd> show cache</dd>
-<dt><code>&#8211;fonts</code></dt>
+<dt><code>--fonts</code></dt>
 <dd> only wipe fonts</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

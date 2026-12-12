@@ -13,8 +13,7 @@ description: "w1_remove_master_device – unregister a master device"
 <h2>Arguments</h2>
 <p><i>bm</i></p>
 <dl>
-<dd>
-</dd><dd>master bus device to remove</dd></dl>
+<dd>master bus device to remove</dd></dl>
 <h2>Author</h2>
 <p><code>David Fries</code> &lt;David [at] Fries.net&gt;</p>
 <dl>

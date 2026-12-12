@@ -4,6 +4,7 @@ name: "idmap_ad"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-idmap_ad/"
+description: "idmap_ad - Samba's idmap_ad Backend for Winbind"
 ---
 
 idmap_ad - Samba's idmap_ad Backend for Winbind

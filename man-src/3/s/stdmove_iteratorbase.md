@@ -4,6 +4,7 @@ name: "stdmove_iteratorbase"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmove_iteratorbase/"
+description: "std::move_iterator<Iter>::base - std::move_iterator<Iter>::base"
 ---
 
 std::move_iterator&lt;Iter&gt;::base - std::move_iterator&lt;Iter&gt;::base
@@ -35,5 +36,5 @@ The underlying iterator.
 
 operator* 
 operator-&gt; accesses the pointed-to element 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i> 
 (deprecated in C++20) 

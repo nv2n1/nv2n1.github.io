@@ -15,9 +15,9 @@ description: "evcd2vcd – Converts EVCD files to VCD files"
 <p> Converts EVCD files with bidirectional port definitions to VCD files with separate in and out ports.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-f,&#8211;filename</code> &lt;<i>filename</i>&gt;</dt>
+<dt><code>-f,--filename</code> &lt;<i>filename</i>&gt;</dt>
 <dd> Specify EVCD input filename.</dd>
-<dt><code>-h,&#8211;help</code></dt>
+<dt><code>-h,--help</code></dt>
 <dd> Show help screen.</dd>
 </dl>
 <h2>EXAMPLES</h2>

@@ -18,7 +18,7 @@ description: "aoe-stat – print aoe device status report"
 <dl>
 <dt><code>devicename</code></dt>
 <dd>The device name is of the form <i>eX.Y,</i><br/>
-&nbsp;<wbr>with&nbsp;<wbr> <i>X</i> being the AoE device shelf address, and <i>Y </i> being the AoE slot address.</dd>
+&nbsp;with&nbsp; <i>X</i> being the AoE device shelf address, and <i>Y </i> being the AoE slot address.</dd>
 <dt><code>size</code></dt>
 <dd>The size of the AoE device is in gigabytes (billions of bytes).</dd>
 <dt><code>ifname</code></dt>

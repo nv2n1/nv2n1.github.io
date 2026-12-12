@@ -4,11 +4,12 @@ name: "ncl_c_cssgridd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_cssgridd/"
+description: "c_cssgridd - tension spline interpolation on a sphere"
 ---
 
 c_cssgridd - tension spline interpolation on a sphere
 <h2>Function Prototype</h2><pre>double *c_cssgridd(int, double [], double [], double [],
-<br>
+<br/>
  int, int, double [], double [], int *);</pre><h2>Synopsis</h2><pre>double *c_cssgridd (n, rlat, rlon, f, ni, nj, plat, plon, ier)</pre><h2>Description</h2><dl COMPACT><dt>n
 </dt><dd>The number of input data points, n &gt; 2.
 </dd><dt>rlat

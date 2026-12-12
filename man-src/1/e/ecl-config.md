@@ -18,8 +18,7 @@ description: "ecl-config – Embeddable Common LISP configuration query"
 <dt><code>-cflags</code></dt>
 <dd> Output the flags required to compile a C/C++ file.</dd>
 <dt><code>-libs</code></dt>
-<dd>
-</dd><dt><code>-ldflags</code></dt>
+<dt><code>-ldflags</code></dt>
 <dd> Return the linker flags required to build a C/C++ application or shared library.</dd>
 <dt><code>LIBS</code></dt>
 <dd> When also using <code>-ldflags</code> also add the cmp (compiler) library.</dd></dl>

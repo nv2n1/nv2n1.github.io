@@ -4,6 +4,7 @@ name: "sc_avlset_iterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_avlset_iterator/"
+description: "sc::AVLSet::iterator -"
 ---
 
 sc::AVLSet::iterator -

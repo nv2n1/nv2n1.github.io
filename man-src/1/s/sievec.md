@@ -18,14 +18,14 @@ description: "sievec – Pigeonhole's Sieve script compiler"
 <p> The <code>sievec</code> command is also useful to verify Sieve scripts before using. Additionally, with the <code>-d</code> option it can output a textual (and thus human-readable) dump of the generated Sieve code to the specified file. The output is then identical to what the <code><a href="/docs/linux/man/1-sieve-dump/">sieve-dump</a></code>(1) command produces for a stored binary file. This output is mainly useful to find bugs in the compiler that yield corrupt binaries.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c&nbsp;<wbr></code><i>config-file</i></dt>
+<dt><code>-c&nbsp;</code><i>config-file</i></dt>
 <dd> Alternative Dovecot configuration file path.</dd>
 <dt><code>-d</code></dt>
 <dd> Don&#8217;t write the binary to <i>out-file</i>, but write a textual dump of the binary instead. In this context, the <i>out-file</i> value &#8216;-&#8216; has special meaning: it causes the the textual dump to be written to <code>stdout</code>. The <i>out-file</i> argument may also be omitted, which has the same effect as &#8216;-&#8216;. The output is identical to what the <code><a href="/docs/linux/man/1-sieve-dump/">sieve-dump</a></code>(1) command produces for a compiled Sieve binary file. Note that this option is not allowed when the <i>out-file</i> argument is a directory.</dd>
 <dt><code>-D</code></dt>
 <dd> Enable Sieve debugging.</dd>
-<dt><code>-x&nbsp;<wbr></code><i>extensions</i></dt>
-<dd> Set the available extensions. The parameter is a space-separated list of the active extensions. By prepending the extension identifiers with <code>+</code> or <code>&#8211;</code>, extensions can be included or excluded relative to the configured set of active extensions. If no extensions have a <code>+</code> or <code>&#8211;</code> prefix, only those extensions that are explicitly listed will be enabled. Unknown extensions are ignored and a warning is produced. </dd>
+<dt><code>-x&nbsp;</code><i>extensions</i></dt>
+<dd> Set the available extensions. The parameter is a space-separated list of the active extensions. By prepending the extension identifiers with <code>+</code> or <code>--</code>, extensions can be included or excluded relative to the configured set of active extensions. If no extensions have a <code>+</code> or <code>--</code> prefix, only those extensions that are explicitly listed will be enabled. Unknown extensions are ignored and a warning is produced. </dd>
 <p> For example <code>-x</code> &quot;+imapflags -enotify&quot; will enable the deprecated imapflags extension and disable the enotify extension. The rest of the active extensions depends on the <i>sieve_extensions</i> and <i>sieve_global_extensions</i> settings. By default, i.e. when <i>sieve_extensions</i> and <i>sieve_global_extensions</i> remain unconfigured, all supported extensions are available, except for deprecated extensions or those that are still under development. </p>
 </dl>
 <h2>ARGUMENTS</h2>

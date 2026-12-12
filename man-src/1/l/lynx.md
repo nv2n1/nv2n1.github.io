@@ -37,7 +37,7 @@ description: "lynx – a general purpose distributed information browser for the
 <p> <i>Lynx</i> recognizes &#8220;1&#8221;, &#8220;+&#8221;, &#8220;on&#8221; and &#8220;true&#8221; for true values, and &#8220;0&#8221;, &#8220;-&#8221;, &#8220;off&#8221; and &#8220;false&#8221; for false values. Other option-values are ignored. </p>
 <p> The default boolean, number and string option values that are compiled into <i>Lynx</i> are displayed in the help-message provided by <code>lynx -help</code>. Some of those may differ according to how <i>Lynx</i> was built; see the help message itself for these values. The <code>-help</code> option is processed in the third pass of options-processing, so any option which sets a value, as well as runtime configuration values are reflected in the help-message.</p>
 <dl>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> If the argument is only &#8220;-&#8221;, then <i>Lynx</i> expects to receive the arguments from the standard input. This is to allow for the potentially very long command line that can be associated with the <code>-get_data</code> or <code>-post_data</code> arguments (see below). It can also be used to avoid having sensitive information in the invoking command line (which would be visible to other processes on most systems), especially when the <code>-auth</code> or <code>-pauth</code> options are used.</dd>
 <dt><code>-accept_all_cookies</code></dt>
 <dd> accept all cookies.</dd>
@@ -124,8 +124,7 @@ description: "lynx – a general purpose distributed information browser for the
 lynx <code>-dump</code> <a rel="nofollow" href="http://www.subir.com/lynx.html">http://www.subir.com/lynx.html</a>
 </pre>
 <p>&nbsp;.in -4</p>
-<dt>
-</dt><dd> Files specified on the command line are formatted as HTML if their names end with one of the standard web suffixes such as &#8220;.htm&#8221; or &#8220;.html&#8221;. Use the <code>-force_html</code> option to format files whose names do not follow this convention.</dd>
+<dd> Files specified on the command line are formatted as HTML if their names end with one of the standard web suffixes such as &#8220;.htm&#8221; or &#8220;.html&#8221;. Use the <code>-force_html</code> option to format files whose names do not follow this convention.</dd>
 <dt><code>-editor</code>=<i>EDITOR</i></dt>
 <dd> enable external editing, using the specified EDITOR. (vi, ed, emacs, etc.)</dd>
 <dt><code>-emacskeys</code></dt>
@@ -144,10 +143,8 @@ lynx <code>-dump</code> <a rel="nofollow" href="http://www.subir.com/lynx.html">
 <dd> force href-less &#8220;A&#8221; elements to be empty (close them as soon as they are seen).</dd>
 <dt><code>-force_html</code></dt>
 <dd> forces the first document to be interpreted as HTML.</dd>
-<dt>
-</dt><dd> This is most useful when processing files specified on the command line which have an unrecognized suffix (or the suffix is associated with a non-HTML type, such as &#8220;.txt&#8221; for plain text files).</dd>
-<dt>
-</dt><dd> <i>Lynx</i> recognizes these file suffixes as HTML:<br/>
+<dd> This is most useful when processing files specified on the command line which have an unrecognized suffix (or the suffix is associated with a non-HTML type, such as &#8220;.txt&#8221; for plain text files).</dd>
+<dd> <i>Lynx</i> recognizes these file suffixes as HTML:<br/>
 &nbsp;.sp<br/>
 &nbsp;.in&nbsp;+4 </dd>
 <pre>
@@ -173,8 +170,7 @@ lynx <code>-dump</code> <a rel="nofollow" href="http://www.subir.com/lynx.html">
 <dd> disable ftp access.</dd>
 <dt><code>-get_data</code></dt>
 <dd> properly formatted data for a <i>get</i> form are read in from the standard input and passed to the form. Input is terminated by a line that starts with &#8220;&#8212;&#8221;.</dd>
-<dt>
-</dt><dd> <i>Lynx</i> issues an HTTP <code>GET</code>, sending the form to the path or URL given on the command-line and prints the response of the server. If no path or URL is given, <i>Lynx</i> sends the form to the start-page.</dd>
+<dd> <i>Lynx</i> issues an HTTP <code>GET</code>, sending the form to the path or URL given on the command-line and prints the response of the server. If no path or URL is given, <i>Lynx</i> sends the form to the start-page.</dd>
 <dt><code>-head</code></dt>
 <dd> send a HEAD request for the mime headers.</dd>
 <dt><code>-help</code></dt>
@@ -284,8 +280,7 @@ lynx <code>-dump</code> <a rel="nofollow" href="http://www.subir.com/lynx.html">
 <dd> toggles handling of single-choice SELECT options via popup windows or as lists of radio buttons.</dd>
 <dt><code>-post_data</code></dt>
 <dd> properly formatted data for a <i>post</i> form are read in from the standard input and passed to the form. Input is terminated by a line that starts with &#8220;&#8212;&#8221;.</dd>
-<dt>
-</dt><dd> <i>Lynx</i> issues an HTTP <code>POST</code>, sending the form to the path or URL given on the command-line and prints the response of the server. If no path or URL is given, <i>Lynx</i> sends the form to the start-page.</dd>
+<dd> <i>Lynx</i> issues an HTTP <code>POST</code>, sending the form to the path or URL given on the command-line and prints the response of the server. If no path or URL is given, <i>Lynx</i> sends the form to the start-page.</dd>
 <dt><code>-preparsed</code></dt>
 <dd> show HTML source preparsed and reformatted when used with <code>-source</code> or in source view.</dd>
 <dt><code>-prettysrc</code></dt>
@@ -409,8 +404,7 @@ lynx <code>-dump</code> <a rel="nofollow" href="http://www.subir.com/lynx.html">
 lynx -source .&nbsp;&gt;foo.html
 </pre>
 <p>&nbsp;.in -4</p>
-<dt>
-</dt><dd> generates HTML source listing the files in the current directory. Each file is marked by an href relative to the parent directory. Add a trailing slash to make the href&#8217;s relative to the current directory:<br/>
+<dd> generates HTML source listing the files in the current directory. Each file is marked by an href relative to the parent directory. Add a trailing slash to make the href&#8217;s relative to the current directory:<br/>
 &nbsp;.sp<br/>
 &nbsp;.in&nbsp;+4 </dd>
 <pre>
@@ -470,8 +464,7 @@ lynx -source ./ &gt;foo.html
 </dl>
 <dt><code>-traversal</code></dt>
 <dd> traverse all http links derived from startfile. When used with <code>-crawl</code>, each link that begins with the same string as startfile is output to a file, intended for indexing.</dd>
-<dt>
-</dt><dd> See CRAWL.announce for more information.</dd>
+<dd> See CRAWL.announce for more information.</dd>
 <dt><code>-trim_blank_lines</code></dt>
 <dd> toggles trimming of trailing blank lines as well as the related trimming of blank lines while collapsing BR tags.</dd>
 <dt><code>-trim_input_fields</code></dt>
@@ -512,8 +505,7 @@ lynx -source ./ &gt;foo.html
 &nbsp;.IP&nbsp;&bull;&nbsp;4 Type &#8220;<code>H</code>&#8221;, &#8220;<code>?</code>&#8221;, or <code>F1</code> for online help and descriptions of key-stroke commands.<br/>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 Type &#8220;<code>k</code>&#8221; or &#8220;<code>K</code>&#8221; for a list of the current key-stroke command mappings.</p>
 <dl>
-<dt>
-</dt><dd> If the same command is mapped to the same letter differing only by upper/lowercase only the lowercase mapping is shown.<br/>
+<dd> If the same command is mapped to the same letter differing only by upper/lowercase only the lowercase mapping is shown.<br/>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 Type <code>Delete</code> to view history list.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> In addition to various &#8220;standard&#8221; environment variables such as <code>HOME</code>, <code>PATH</code>, <code>USER</code>, <code>DISPLAY</code>, <code>TMPDIR</code>, <code>etc</code>, <i>Lynx</i> utilizes several <i>Lynx</i>-specific environment variables, if they exist. </p>
@@ -526,8 +518,7 @@ lynx -source ./ &gt;foo.html
 <dd> If set, color capability for the terminal is forced on at startup time. The actual value assigned to the variable is ignored. This variable is only meaningful if <i>Lynx</i> was built using the <code>slang</code> screen-handling library.</dd>
 <dt><code>LYNX_CFG</code></dt>
 <dd> This variable, if set, will override the default location and name of the global configuration file (normally, <code>lynx.cfg</code>) that was defined by the LYNX_CFG_FILE constant in the userdefs.h file, during installation.</dd>
-<dt>
-</dt><dd> See the userdefs.h file for more information.</dd>
+<dd> See the userdefs.h file for more information.</dd>
 <dt><code>LYNX_CFG_PATH</code></dt>
 <dd> If set, this variable overrides the compiled-in search-list of directories used to find the configuration files, e.g., <code>lynx.cfg</code> and <code>lynx.lss</code>. The list is delimited with &quot;:&quot; (or &quot;;&quot; for Windows) like the <code>PATH</code> environment variable.</dd>
 <dt><code>LYNX_HELPFILE</code></dt>
@@ -538,8 +529,7 @@ lynx -source ./ &gt;foo.html
 <dd> This variable, if set, specifies the location of the default <i>Lynx</i> character style sheet file. [Currently only meaningful if <i>Lynx</i> was built using curses color style support.]</dd>
 <dt><code>LYNX_SAVE_SPACE</code></dt>
 <dd> This variable, if set, will override the default path prefix for files saved to disk that is defined in the <code>lynx.cfg SAVE_SPACE:</code> statement.</dd>
-<dt>
-</dt><dd> See the <code>lynx.cfg</code> file for more information.</dd>
+<dd> See the <code>lynx.cfg</code> file for more information.</dd>
 <dt><code>LYNX_TEMP_SPACE</code></dt>
 <dd> This variable, if set, will override the default path prefix for temporary files that was defined during installation, as well as any value that may be assigned to the <code>TMPDIR</code> variable.</dd>
 <dt><code>MAIL</code></dt>
@@ -552,10 +542,8 @@ lynx -source ./ &gt;foo.html
 <dd> This variable, if set, provides the string used in the <code>Organization:</code> header of <code>USENET</code> news postings. On <code>UNIX</code>, it will override the contents of an /etc/organization file, if present.</dd>
 <dt><i>PROTOCOL</i><code>_proxy</code></dt>
 <dd> <i>Lynx</i> supports the use of proxy servers that can act as firewall gateways and caching servers. They are preferable to the older gateway servers (see WWW_access_GATEWAY, below).</dd>
-<dt>
-</dt><dd> Each protocol used by <i>Lynx</i>, (http, ftp, gopher, etc), can be mapped separately by setting environment variables of the form <i>PROTOCOL</i>_proxy. Protocols are indicated in a URI by the name before &#8220;:&#8221;, e.g., &#8220;http&#8221; in &#8220;<a rel="nofollow" href="http://some.server.dom:port/''">http://some.server.dom:port/&#8221;</a> for HTML.</dd>
-<dt>
-</dt><dd> Depending on your system configuration and supported protocols, the environment variables recognized by <i>lynx</i> may include<br/>
+<dd> Each protocol used by <i>Lynx</i>, (http, ftp, gopher, etc), can be mapped separately by setting environment variables of the form <i>PROTOCOL</i>_proxy. Protocols are indicated in a URI by the name before &#8220;:&#8221;, e.g., &#8220;http&#8221; in &#8220;<a rel="nofollow" href="http://some.server.dom:port/''">http://some.server.dom:port/&#8221;</a> for HTML.</dd>
+<dd> Depending on your system configuration and supported protocols, the environment variables recognized by <i>lynx</i> may include<br/>
 &nbsp;.sp<br/>
 &nbsp;.in&nbsp;+4 </dd>
 <pre>
@@ -576,16 +564,14 @@ snews_proxy
 wais_proxy
 </pre>
 <p>&nbsp;.in -4</p>
-<dt>
-</dt><dd> See <code>Lynx Users Guide</code> for additional details and examples.</dd>
+<dd> See <code>Lynx Users Guide</code> for additional details and examples.</dd>
 <dt><code>SSL_CERT_DIR</code></dt>
 <dd> Set to the directory containing trusted certificates.</dd>
 <dt><code>SSL_CERT_FILE</code></dt>
 <dd> Set to the full path and filename for your file of trusted certificates.</dd>
 <dt><code>WWW_</code><i>access</i><code>_GATEWAY</code></dt>
 <dd> <i>Lynx</i> still supports use of gateway servers, with the servers specified via &#8220;WWW_<i>access</i>_GATEWAY&#8221; variables (where &#8220;<i>access</i>&#8221; is lower case and can be &#8220;http&#8221;, &#8220;ftp&#8221;, &#8220;gopher&#8221; or &#8220;wais&#8221;). However most gateway servers have been discontinued. Note that you do not include a terminal &#8220;/&#8221; for gateways, but do for proxies specified by <i>PROTOCOL</i>_proxy environment variables.</dd>
-<dt>
-</dt><dd> See <code>Lynx Users Guide</code> for details.</dd>
+<dd> See <code>Lynx Users Guide</code> for details.</dd>
 <dt><code>WWW_HOME</code></dt>
 <dd> This variable, if set, will override the default startup URL specified in any of the <i>Lynx</i> configuration files.</dd></dl>
 <p> Environment Variables <code>Set</code> or <code>Modified</code> By <i>Lynx</i>:</p>
@@ -604,8 +590,7 @@ wais_proxy
 <dd> If set, overrides the compiled-in name of the trace file, which is either <code>Lynx.trace</code> or <code>LY-TRACE.LOG</code> (the latter on the DOS/Windows platforms). The trace file is in either case relative to the home directory.</dd>
 <dt><code>LYNX_VERSION</code></dt>
 <dd> This variable is always set by <i>Lynx</i>, and may be used by an external program to determine if it was invoked by <i>Lynx</i>.</dd>
-<dt>
-</dt><dd> See also the comments in the distribution&#8217;s sample <code>mailcap</code> file, for notes on usage in such a file.</dd>
+<dd> See also the comments in the distribution&#8217;s sample <code>mailcap</code> file, for notes on usage in such a file.</dd>
 <dt><code>TERM</code></dt>
 <dd> Normally, this variable is used by <i>Lynx</i> to determine the terminal type being used to invoke <i>Lynx</i>. If, however, it is unset at startup time (or has the value &#8220;unknown&#8221;), or if the <code>-term</code> command-line option is used (see <code>OPTIONS</code> section above), <i>Lynx</i> will set or modify its value to the user specified terminal type (for the <i>Lynx</i> execution environment). Note: If set/modified by <i>Lynx</i>, the values of the <code>LINES</code> and/or <code>COLUMNS</code> environment variables may also be changed.</dd></dl>
 <h2>SIMULATED CGI SUPPORT</h2>

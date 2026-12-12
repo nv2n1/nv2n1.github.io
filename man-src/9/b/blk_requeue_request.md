@@ -4,6 +4,7 @@ name: "blk_requeue_request"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_requeue_request/"
+description: "blk_requeue_request - put a request back on queue"
 ---
 
 blk_requeue_request - put a request back on queue
@@ -15,7 +16,7 @@ blk_requeue_request - put a request back on queue
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>request queue where request should be inserted</dd></dl>
+<dl><dd>request queue where request should be inserted</dd></dl>
  
 
  <i>rq</i>

@@ -13,8 +13,7 @@ description: "snd_info_create_module_entry – create an info entry for the give
 <h2>Arguments</h2>
 <p><i>module</i></p>
 <dl>
-<dd>
-</dd><dd>the module pointer</dd></dl>
+<dd>the module pointer</dd></dl>
 <p> <i>name</i></p>
 <dl>
 <dd>the file name</dd></dl>

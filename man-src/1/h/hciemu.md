@@ -15,11 +15,11 @@ description: "hciemu – HCI emulator"
 <p> <code>hciemu</code> is used to emulate an HCI via <code>hci_vhci</code> kernel module </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d&nbsp;<wbr></code><i>device</i></dt>
+<dt><code>-d&nbsp;</code><i>device</i></dt>
 <dd> use specified <i>device</i></dd>
-<dt><code>-b&nbsp;<wbr></code><i>bdaddr</i></dt>
+<dt><code>-b&nbsp;</code><i>bdaddr</i></dt>
 <dd> emulate <i>bdaddr</i></dd>
-<dt><code>-s&nbsp;<wbr></code><i>file</i></dt>
+<dt><code>-s&nbsp;</code><i>file</i></dt>
 <dd> create snoop file <i>file</i></dd>
 <dt><code>-n</code></dt>
 <dd> do not detach </dd>

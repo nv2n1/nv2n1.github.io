@@ -13,8 +13,7 @@ description: "rio_register_driver – register a new RIO driver"
 <h2>Arguments</h2>
 <p><i>rdrv</i></p>
 <dl>
-<dd>
-</dd><dd>the RIO driver structure to register</dd></dl>
+<dd>the RIO driver structure to register</dd></dl>
 <h2>Description</h2>
 <p>Adds a struct rio_driver to the list of registered drivers. Returns a negative value on error, otherwise 0. If no error occurred, the driver remains registered even if no device was claimed during registration.</p>
 <h2>Author</h2>

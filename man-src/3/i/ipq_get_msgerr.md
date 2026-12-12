@@ -27,8 +27,7 @@ description: "ipq_message_type, ipq_get_packet, ipq_getmsgerr — query queue me
 <dd> A packet message containing packet metadata and optional packet payload data.</dd></dl>
 <p> The <code>ipq_get_packet</code> function should be called if <code>ipq_message_type</code> returns <code>IPQM_PACKET</code>. The <i>buf</i> parameter should point to the same data used for the call to <code>ipq_message_type</code>. The pointer returned by <code>ipq_get_packet</code> points to a packet message, which is declared as follows: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 typedef struct ipq_packet_msg {
     unsigned long packet_id;    /* ID of queued packet */

@@ -4,6 +4,7 @@ name: "globusgramerror"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globusgramerror/"
+description: "Globus::GRAM::Error - GRAM Protocol Error Constants"
 ---
 
 Globus::GRAM::Error - GRAM Protocol Error Constants 

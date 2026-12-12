@@ -4,6 +4,7 @@ name: "stdexperimentalpromisepromiselibraryfundamentalsts"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpromisepromiselibraryfundamentalsts/"
+description: "std::experimental::promise<R>::promise(libraryfundamentalsTS) - std::experimental::promise<R>::promise(libraryfundamentalsTS)"
 ---
 
 std::experimental::promise&lt;R&gt;::promise(libraryfundamentalsTS) - std::experimental::promise&lt;R&gt;::promise(libraryfundamentalsTS)

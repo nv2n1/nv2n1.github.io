@@ -13,8 +13,7 @@ description: "kstat_irqs_cpu – Get the statistics for an interrupt on a cpu"
 <h2>Arguments</h2>
 <p><i>irq</i></p>
 <dl>
-<dd>
-</dd><dd>The interrupt number</dd></dl>
+<dd>The interrupt number</dd></dl>
 <p> <i>cpu</i></p>
 <dl>
 <dd>The cpu number</dd></dl>

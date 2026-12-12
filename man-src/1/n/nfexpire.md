@@ -40,8 +40,7 @@ description: "nfexpire – data expiry program"
 <h2>RETURN VALUE</h2>
 <p> Returns</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> 0 No error. </p>
 <p> 255 Initialization failed. </p>
 <p> 250 Internal error.</dd></dl>

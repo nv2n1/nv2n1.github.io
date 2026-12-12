@@ -4,6 +4,7 @@ name: "stdexperimentalpmrnull_memory_resource"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpmrnull_memory_resource/"
+description: "std::experimental::pmr::null_memory_resource - std::experimental::pmr::null_memory_resource"
 ---
 
 std::experimental::pmr::null_memory_resource - std::experimental::pmr::null_memory_resource

@@ -10,7 +10,7 @@ description: "emerald – The Emerald Windows Decorator"
 
 <p> emerald &#8211; The Emerald Windows Decorator</p>
 <h2>SYNOPSIS</h2>
-<p> <code>emerald [&#8211;replace] [&#8211;help] [&#8211;version]</code></p>
+<p> <code>emerald [--replace] [--help] [--version]</code></p>
 <h2>DESCRIPTION</h2>
 <p> <i>emerald</i> emerald is the windows decorator of the beryl project. .</p>
 <h2>OPTIONS</h2>

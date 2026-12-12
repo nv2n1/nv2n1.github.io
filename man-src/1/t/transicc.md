@@ -28,10 +28,8 @@ description: "transicc – little cms ColorSpace conversion calculator."
 <dt><code>-n</code></dt>
 <dd> Terse output, intended for pipe usage.</dd>
 <dt><code>-o&nbsp;</code><i>profile</i></dt>
-<dd>
-</dd><dt>Output profile (defaults to sRGB).</dt>
-<dd>
-</dd><dt><code>-t &lt;0,1,2,3&gt;</code></dt>
+<dt>Output profile (defaults to sRGB).</dt>
+<dt><code>-t &lt;0,1,2,3&gt;</code></dt>
 <dd> Intent (0=Perceptual, 1=Colorimetric, 2=Saturation, 3=Absolute).</dd>
 <dt><code>-v</code></dt>
 <dd> Verbose.</dd>
@@ -40,7 +38,7 @@ description: "transicc – little cms ColorSpace conversion calculator."
 <dt><code>-x</code></dt>
 <dd> Hexadecimal.</dd>
 <dt>You can use &#8216;*Lab&#8217; and &#8216;*xyz&#8217; as built-in profiles.</dt>
-<dd></dd></dl>
+</dl>
 <h2>NOTES</h2>
 <p> For suggestions, comments, bug reports etc. send mail to info [at] littlecms.com.</p>
 <h2>SEE ALSO</h2>

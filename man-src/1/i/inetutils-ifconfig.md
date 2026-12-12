@@ -24,16 +24,14 @@ description: "ifconfig – configure network interfaces"
 <dt><code>-A , -address </code><i>addr</i></dt>
 <dd> Set the interface address to <i>addr</i></dd>
 <dt><code>-B , -broadcast </code><i>addr</i></dt>
-<dd>
-</dd><dt><code>-b , -brdaddr </code><i>addr</i></dt>
+<dt><code>-b , -brdaddr </code><i>addr</i></dt>
 <dd> Set the broadcast address to <i>addr</i></dd>
 <dt><code>-d , -dstaddr </code><i>addr</i></dt>
-<dd>
-</dd><dt><code>-p , -peer </code><i>addr</i></dt>
+<dt><code>-p , -peer </code><i>addr</i></dt>
 <dd> Set the destination (peer) address to <i>addr</i></dd>
-<dt><code>&#8211;up</code></dt>
+<dt><code>--up</code></dt>
 <dd> Activate the interface (default if address is given).</dd>
-<dt><code>&#8211;down</code></dt>
+<dt><code>--down</code></dt>
 <dd> Shut the interface down.</dd>
 <dt><code>-F , -flags </code><i>flag , </i>[<i>flag &#8230;</i> ]</dt>
 <dd> Set the interface flags.</dd>
@@ -43,11 +41,11 @@ description: "ifconfig – configure network interfaces"
 <dd> List the available or selected interfaces.</dd>
 <dt><code>-m , -netmask </code><i>mask</i></dt>
 <dd> Set the netmask to <i>mask</i></dd>
-<dt><code>&#8211;metric </code><i>n</i></dt>
+<dt><code>--metric </code><i>n</i></dt>
 <dd> Set the interface metric to <i>n</i></dd>
 <dt><code>-M , -mtu </code><i>n</i></dt>
 <dd> Set the interface MTU to <i>n</i></dd>
-<dt><code>&#8211;format </code><i>format</i></dt>
+<dt><code>--format </code><i>format</i></dt>
 <dd> Select the output format; set to <code>help</code> for information.</dd>
 <dt><code>-s , -short</code></dt>
 <dd> Short output format.</dd>
@@ -55,7 +53,7 @@ description: "ifconfig – configure network interfaces"
 <dd> Output information when configuring the interface.</dd>
 <dt><code>-? , -help</code></dt>
 <dd> Give this help list.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd> Give a short usage message.</dd>
 <dt><code>-V , -version</code></dt>
 <dd> Print program version.</dd></dl>

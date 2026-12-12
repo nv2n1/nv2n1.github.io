@@ -4,6 +4,7 @@ name: "posix_lock_file"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-posix_lock_file/"
+description: "posix_lock_file - Apply a POSIX-style lock to a file"
 ---
 
 posix_lock_file - Apply a POSIX-style lock to a file
@@ -15,7 +16,7 @@ posix_lock_file - Apply a POSIX-style lock to a file
 <h2>Arguments</h2>
 
 <i>filp</i>
-<dl><dd></dd><dd>The file to apply the lock to</dd></dl>
+<dl><dd>The file to apply the lock to</dd></dl>
  
 
  <i>fl</i>

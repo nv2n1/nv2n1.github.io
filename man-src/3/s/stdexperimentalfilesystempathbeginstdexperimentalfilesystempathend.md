@@ -41,5 +41,5 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;Examining the path &quot;C:
+<p>&nbsp;&nbsp;Examining the path &quot;C:
 </p>

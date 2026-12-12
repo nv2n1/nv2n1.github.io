@@ -13,8 +13,7 @@ description: "sata_std_hardreset – COMRESET w/o waiting or classification"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>link to reset</dd></dl>
+<dd>link to reset</dd></dl>
 <p> <i>class</i></p>
 <dl>
 <dd>resulting class of attached device</dd></dl>

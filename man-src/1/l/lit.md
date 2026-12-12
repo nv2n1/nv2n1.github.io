@@ -21,51 +21,51 @@ description: "lit – LLVM Integrated Tester"
 <p> Users interested in the <code>lit</code> architecture or designing a <code>lit</code> testing implementation should see &#8220;LIT ARCHITECTURE&#8221;</p>
 <h2>GENERAL OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show the <code>lit</code> help message.</dd>
-<dt><code>-j</code> <i>N</i>, <code>&#8211;threads</code>=<i>N</i></dt>
+<dt><code>-j</code> <i>N</i>, <code>--threads</code>=<i>N</i></dt>
 <dd> Run <i>N</i> tests in parallel. By default, this is automatically chosen to match the number of detected available CPUs.</dd>
-<dt><code>&#8211;config-prefix</code>=<i></i><i>NAME</i><i></i></dt>
+<dt><code>--config-prefix</code>=<i></i><i>NAME</i><i></i></dt>
 <dd> Search for <i></i><i>NAME</i><i>.cfg</i> and <i></i><i>NAME</i><i>.site.cfg</i> when searching for test suites, instead of <i>lit.cfg</i> and <i>lit.site.cfg</i>.</dd>
-<dt><code>&#8211;param</code> <i></i><i>NAME</i><i></i>, <code>&#8211;param</code> <i></i><i>NAME</i><i></i>=<i></i><i>VALUE</i><i></i></dt>
+<dt><code>--param</code> <i></i><i>NAME</i><i></i>, <code>--param</code> <i></i><i>NAME</i><i></i>=<i></i><i>VALUE</i><i></i></dt>
 <dd> Add a user defined parameter <i></i><i>NAME</i><i></i> with the given <i></i><i>VALUE</i><i></i> (or the empty string if not given). The meaning and use of these parameters is test suite dependent.</dd></dl>
 <h2>OUTPUT OPTIONS</h2>
 <dl>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Suppress any output except for test failures.</dd>
-<dt><code>-s</code>, <code>&#8211;succinct</code></dt>
+<dt><code>-s</code>, <code>--succinct</code></dt>
 <dd> Show less output, for example don&#8217;t show information on tests that pass.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Show more information on test failures, for example the entire test output instead of just the test result.</dd>
-<dt><code>&#8211;no-progress-bar</code></dt>
+<dt><code>--no-progress-bar</code></dt>
 <dd> Do not use curses based progress bar.</dd></dl>
 <h2>EXECUTION OPTIONS</h2>
 <dl>
-<dt><code>&#8211;path</code>=<i></i><i>PATH</i><i></i></dt>
+<dt><code>--path</code>=<i></i><i>PATH</i><i></i></dt>
 <dd> Specify an addition <i></i><i>PATH</i><i></i> to use when searching for executables in tests.</dd>
-<dt><code>&#8211;vg</code></dt>
+<dt><code>--vg</code></dt>
 <dd> Run individual tests under valgrind (using the memcheck tool). The <i>&#8211;error-exitcode</i> argument for valgrind is used so that valgrind failures will cause the program to exit with a non-zero status.</dd>
-<dt><code>&#8211;vg-arg</code>=<i></i><i>ARG</i><i></i></dt>
+<dt><code>--vg-arg</code>=<i></i><i>ARG</i><i></i></dt>
 <dd> When <i>&#8211;vg</i> is used, specify an additional argument to pass to valgrind itself.</dd>
-<dt><code>&#8211;time-tests</code></dt>
+<dt><code>--time-tests</code></dt>
 <dd> Track the wall time individual tests take to execute and includes the results in the summary output. This is useful for determining which tests in a test suite take the most time to execute. Note that this option is most useful with <i>-j 1</i>.</dd></dl>
 <h2>SELECTION OPTIONS</h2>
 <dl>
-<dt><code>&#8211;max-tests</code>=<i>N</i></dt>
+<dt><code>--max-tests</code>=<i>N</i></dt>
 <dd> Run at most <i>N</i> tests and then terminate.</dd>
-<dt><code>&#8211;max-time</code>=<i>N</i></dt>
+<dt><code>--max-time</code>=<i>N</i></dt>
 <dd> Spend at most <i>N</i> seconds (approximately) running tests and then terminate.</dd>
-<dt><code>&#8211;shuffle</code></dt>
+<dt><code>--shuffle</code></dt>
 <dd> Run the tests in a random order.</dd></dl>
 <h2>ADDITIONAL OPTIONS</h2>
 <dl>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Run <code>lit</code> in debug mode, for debugging configuration issues and <code>lit</code> itself.</dd>
-<dt><code>&#8211;show-suites</code></dt>
+<dt><code>--show-suites</code></dt>
 <dd> List the discovered test suites as part of the standard output.</dd>
-<dt><code>&#8211;no-tcl-as-sh</code></dt>
+<dt><code>--no-tcl-as-sh</code></dt>
 <dd> Run Tcl scripts internally (instead of converting to shell scripts).</dd>
-<dt><code>&#8211;repeat</code>=<i>N</i></dt>
+<dt><code>--repeat</code>=<i>N</i></dt>
 <dd> Run each test <i>N</i> times. Currently this is primarily useful for timing tests, other results are not collated in any reasonable fashion.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> <code>lit</code> will exit with an exit code of 1 if there are any FAIL or XPASS results. Otherwise, it will exit with the status 0. Other exit codes used for non-test related failures (for example a user error or an internal program error).</p>
@@ -95,7 +95,7 @@ description: "lit – LLVM Integrated Tester"
 <p> <code>lit</code> proper is primarily an infrastructure for discovering and running arbitrary tests, and to expose a single convenient interface to these tests. <code>lit</code> itself doesn&#8217;t know how to run tests, rather this logic is defined by <i>test suites</i>.</p>
 <h2>TEST SUITES</h2>
 <p> As described in &#8220;TEST DISCOVERY&#8221;, tests are always located inside a <i>test suite</i>. Test suites serve to define the format of the tests they contain, the logic for finding those tests, and any additional information to run the tests. </p>
-<p> <code>lit</code> identifies test suites as directories containing <i>lit.cfg</i> or <i>lit.site.cfg</i> files (see also <code>&#8211;config-prefix</code>. Test suites are initially discovered by recursively searching up the directory hierarchy for all the input files passed on the command line. You can use <code>&#8211;show-suites</code> to display the discovered test suites at startup. </p>
+<p> <code>lit</code> identifies test suites as directories containing <i>lit.cfg</i> or <i>lit.site.cfg</i> files (see also <code>--config-prefix</code>. Test suites are initially discovered by recursively searching up the directory hierarchy for all the input files passed on the command line. You can use <code>--show-suites</code> to display the discovered test suites at startup. </p>
 <p> Once a test suite is discovered, its config file is loaded. Config files themselves are just Python modules which will be executed. When the config file is executed, two important global variables are predefined:</p>
 <dl>
 <dt><code>lit</code></dt>

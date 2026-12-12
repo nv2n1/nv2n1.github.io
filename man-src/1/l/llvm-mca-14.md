@@ -29,8 +29,8 @@ $ clang foo.c -O2 -target x86_64-unknown-unknown -mllvm -x86-asm-syntax=intel -S
 <p> By design, the quality of the analysis conducted by <code>llvm-mca</code> is inevitably affected by the quality of the scheduling models in LLVM. </p>
 <p> If you see that the performance report is not accurate for a processor, please <i>file a bug</i> against the appropriate backend.</p>
 <h2>OPTIONS</h2>
-<p> If <code>input</code> is "<code>&#8211;</code>" or omitted, <code>llvm-mca</code> reads from standard input. Otherwise, it will read from the specified filename. </p>
-<p> If the <i>-o</i> option is omitted, then <code>llvm-mca</code> will send its output to standard output if the input is from standard input. If the <i>-o</i> option specifies "<code>&#8211;</code>", then the output will also be sent to standard output.</p>
+<p> If <code>input</code> is "<code>--</code>" or omitted, <code>llvm-mca</code> reads from standard input. Otherwise, it will read from the specified filename. </p>
+<p> If the <i>-o</i> option is omitted, then <code>llvm-mca</code> will send its output to standard output if the input is from standard input. If the <i>-o</i> option specifies "<code>--</code>", then the output will also be sent to standard output.</p>
 <dl>
 <dt><code>-help</code></dt>
 <dd> Print a summary of command line options.</dd>

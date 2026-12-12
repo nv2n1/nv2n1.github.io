@@ -21,8 +21,8 @@ description: "iwlist – Get more detailed wireless information from a wireless 
  <code>iwlist [</code><i>interface</i><code>] wpakeys</code><br/>
  <code>iwlist [</code><i>interface</i><code>] genie</code><br/>
  <code>iwlist [</code><i>interface</i><code>] modulation</code><br/>
- <code>iwlist &#8211;help</code><br/>
- <code>iwlist &#8211;version</code></p>
+ <code>iwlist --help</code><br/>
+ <code>iwlist --version</code></p>
 <h2>Description</h2>
 <p><code>Iwlist</code> is used to display some additional information from a wireless network interface that is not displayed by <i><a href="/docs/linux/man/8-iwconfig/">iwconfig</a></i>(8). The main argument is used to select a category of information, <code>iwlist</code> displays in detailed form all information related to this category, including information already shown by <i><a href="/docs/linux/man/8-iwconfig/">iwconfig</a></i>(8).</p>
 <h2>Parameters</h2>
@@ -56,9 +56,9 @@ description: "iwlist – Get more detailed wireless information from a wireless 
 <dd>List the Generic Information Elements set in the device (used for WPA support).</dd>
 <dt><code>modu</code>[lation]</dt>
 <dd>List the modulations supported by the device and the modulations currently enabled.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Display the version of the tools, as well as the recommended and current Wireless Extensions version for the tool and the various wireless interfaces.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Display short help message.</dd></dl>
 <h2>Files</h2>
 <p><i>/proc/net/wireless</i></p>

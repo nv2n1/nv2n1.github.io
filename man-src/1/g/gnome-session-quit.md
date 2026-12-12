@@ -10,7 +10,7 @@ description: "gnome-session-quit – End the current GNOME session"
 
 <p> gnome-session-quit &#8211; End the current GNOME session </p>
 <h2>SYNOPSIS</h2>
-<p> <code>gnome-session-quit [&#8211;logout|&#8211;power-off|&#8211;reboot] [&#8211;force] [&#8211;no-prompt]</code></p>
+<p> <code>gnome-session-quit [--logout|--power-off|--reboot] [--force] [--no-prompt]</code></p>
 <h2>DESCRIPTION</h2>
 <p> The <i>gnome-session-quit</i> program can be used to end a GNOME session.</p>
 <h2>OPTIONS</h2>

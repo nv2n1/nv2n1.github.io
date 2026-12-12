@@ -73,54 +73,54 @@ ctest[&lt;options&gt;] ctest-- build - and-test&lt;path - to - source&gt;&lt;pat
 <p> The <code>ctest</code> executable is the CMake test driver program. CMake-generated build trees created for projects that use the <code>enable_testing()</code> and <code>add_test()</code> commands have testing support. This program will run the tests and report results.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;preset &lt;preset&gt;</code>, <code>&#8211;preset=&lt;preset&gt;</code></dt>
+<dt><code>--preset &lt;preset&gt;</code>, <code>--preset=&lt;preset&gt;</code></dt>
 <dd> Use a test preset to specify test options. The project binary directory is inferred from the <code>configurePreset</code> key. The current working directory must contain CMake preset files. See <code>preset</code> for more details.</dd>
-<dt><code>&#8211;list-presets</code></dt>
+<dt><code>--list-presets</code></dt>
 <dd> Lists the available test presets. The current working directory must contain CMake preset files.</dd>
-<dt><code>-C &lt;cfg&gt;, &#8211;build-config &lt;cfg&gt;</code></dt>
+<dt><code>-C &lt;cfg&gt;, --build-config &lt;cfg&gt;</code></dt>
 <dd> Choose configuration to test. </dd>
 <p> Some CMake-generated build trees can have multiple build configurations in the same tree. This option can be used to specify which one should be tested. Example configurations are <code>Debug</code> and <code>Release</code>.</p>
-<dt><code>&#8211;progress</code></dt>
+<dt><code>--progress</code></dt>
 <dd> Enable short progress output from tests. </dd>
 <p> When the output of <code>ctest</code> is being sent directly to a terminal, the progress through the set of tests is reported by updating the same line rather than printing start and end messages for each test on new lines. This can significantly reduce the verbosity of the test output. Test completion messages are still output on their own line for failed tests and the final test summary will also still be logged. </p>
 <p> This option can also be enabled by setting the environment variable <code>CTEST_PROGRESS_OUTPUT</code>.</p>
-<dt><code>-V,&#8211;verbose</code></dt>
+<dt><code>-V,--verbose</code></dt>
 <dd> Enable verbose output from tests. </dd>
 <p> Test output is normally suppressed and only summary information is displayed. This option will show all test output.</p>
-<dt><code>-VV,&#8211;extra-verbose</code></dt>
+<dt><code>-VV,--extra-verbose</code></dt>
 <dd> Enable more verbose output from tests. </dd>
 <p> Test output is normally suppressed and only summary information is displayed. This option will show even more test output.</p>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Displaying more verbose internals of CTest. </dd>
 <p> This feature will result in a large number of output that is mostly useful for debugging dashboard problems.</p>
-<dt><code>&#8211;output-on-failure</code></dt>
+<dt><code>--output-on-failure</code></dt>
 <dd> Output anything outputted by the test program if the test should fail. This option can also be enabled by setting the <code>CTEST_OUTPUT_ON_FAILURE</code> environment variable</dd>
-<dt><code>&#8211;stop-on-failure</code></dt>
+<dt><code>--stop-on-failure</code></dt>
 <dd> Stop running the tests when the first failure happens.</dd>
 <dt><code>-F</code></dt>
 <dd> Enable failover. </dd>
 <p> This option allows CTest to resume a test set execution that was previously interrupted. If no interruption occurred, the <code>-F</code> option will have no effect.</p>
-<dt><code>-j &lt;jobs&gt;, &#8211;parallel &lt;jobs&gt;</code></dt>
+<dt><code>-j &lt;jobs&gt;, --parallel &lt;jobs&gt;</code></dt>
 <dd> Run the tests in parallel using the given number of jobs. </dd>
 <p> This option tells CTest to run the tests in parallel using given number of jobs. This option can also be set by setting the <code>CTEST_PARALLEL_LEVEL</code> environment variable. </p>
 <p> This option can be used with the <code>PROCESSORS</code> test property. </p>
 <p> See <i>Label and Subproject Summary</i>.</p>
-<dt><code>&#8211;resource-spec-file &lt;file&gt;</code></dt>
+<dt><code>--resource-spec-file &lt;file&gt;</code></dt>
 <dd> Run CTest with <i>resource allocation</i> enabled, using the <i>resource specification file</i> specified in <code>&lt;file&gt;</code>. </dd>
 <p> When <code>ctest</code> is run as a <i>Dashboard Client</i> this sets the <code>ResourceSpecFile</code> option of the <i>CTest Test Step</i>.</p>
-<dt><code>&#8211;test-load &lt;level&gt;</code></dt>
+<dt><code>--test-load &lt;level&gt;</code></dt>
 <dd> While running tests in parallel (e.g. with <code>-j</code>), try not to start tests when they may cause the CPU load to pass above a given threshold. </dd>
 <p> When <code>ctest</code> is run as a <i>Dashboard Client</i> this sets the <code>TestLoad</code> option of the <i>CTest Test Step</i>.</p>
-<dt><code>-Q,&#8211;quiet</code></dt>
+<dt><code>-Q,--quiet</code></dt>
 <dd> Make CTest quiet. </dd>
-<p> This option will suppress all the output. The output log file will still be generated if the <code>&#8211;output-log</code> is specified. Options such as <code>&#8211;verbose</code>, <code>&#8211;extra-verbose</code>, and <code>&#8211;debug</code> are ignored if <code>&#8211;quiet</code> is specified.</p>
-<dt><code>-O &lt;file&gt;, &#8211;output-log &lt;file&gt;</code></dt>
+<p> This option will suppress all the output. The output log file will still be generated if the <code>--output-log</code> is specified. Options such as <code>--verbose</code>, <code>--extra-verbose</code>, and <code>--debug</code> are ignored if <code>--quiet</code> is specified.</p>
+<dt><code>-O &lt;file&gt;, --output-log &lt;file&gt;</code></dt>
 <dd> Output to log file. </dd>
 <p> This option tells CTest to write all its output to a <code>&lt;file&gt;</code> log file.</p>
-<dt><code>&#8211;output-junit &lt;file&gt;</code></dt>
+<dt><code>--output-junit &lt;file&gt;</code></dt>
 <dd> Write test results in JUnit format. </dd>
 <p> This option tells CTest to write test results to <code>&lt;file&gt;</code> in JUnit XML format. If <code>&lt;file&gt;</code> already exists, it will be overwritten. If using the <code>-S</code> option to run a dashboard script, use the <code>OUTPUT_JUNIT</code> keyword with the <code>ctest_test()</code> command instead.</p>
-<dt><code>-N,&#8211;show-only[=&lt;format&gt;]</code></dt>
+<dt><code>-N,--show-only[=&lt;format&gt;]</code></dt>
 <dd> Disable actual execution of tests. </dd>
 <p> This option tells CTest to list the tests that would be run but not actually run them. Useful in conjunction with the <code>-R</code> and <code>-E</code> options. </p>
 <p> <code>&lt;format&gt;</code> can be one of the following values.</p>
@@ -128,58 +128,58 @@ ctest[&lt;options&gt;] ctest-- build - and-test&lt;path - to - source&gt;&lt;pat
 <dd> Human-friendly output. This is not guaranteed to be stable. This is the default.</dd>
 <dt><code>json-v1</code></dt>
 <dd> Dump the test information in JSON format. See <i>Show as JSON Object Model</i>.</dd>
-<dt><code>-L &lt;regex&gt;, &#8211;label-regex &lt;regex&gt;</code></dt>
+<dt><code>-L &lt;regex&gt;, --label-regex &lt;regex&gt;</code></dt>
 <dd> Run tests with labels matching regular expression as described under string(REGEX). </dd>
 <p> This option tells CTest to run only the tests whose labels match the given regular expression. When more than one <code>-L</code> option is given, a test will only be run if each regular expression matches at least one of the test&#8217;s labels (i.e. the multiple <code>-L</code> labels form an <code>AND</code> relationship). See <i>Label Matching</i>.</p>
-<dt><code>-R &lt;regex&gt;, &#8211;tests-regex &lt;regex&gt;</code></dt>
+<dt><code>-R &lt;regex&gt;, --tests-regex &lt;regex&gt;</code></dt>
 <dd> Run tests matching regular expression. </dd>
 <p> This option tells CTest to run only the tests whose names match the given regular expression.</p>
-<dt><code>-E &lt;regex&gt;, &#8211;exclude-regex &lt;regex&gt;</code></dt>
+<dt><code>-E &lt;regex&gt;, --exclude-regex &lt;regex&gt;</code></dt>
 <dd> Exclude tests matching regular expression. </dd>
 <p> This option tells CTest to NOT run the tests whose names match the given regular expression.</p>
-<dt><code>-LE &lt;regex&gt;, &#8211;label-exclude &lt;regex&gt;</code></dt>
+<dt><code>-LE &lt;regex&gt;, --label-exclude &lt;regex&gt;</code></dt>
 <dd> Exclude tests with labels matching regular expression. </dd>
 <p> This option tells CTest to NOT run the tests whose labels match the given regular expression. When more than one <code>-LE</code> option is given, a test will only be excluded if each regular expression matches at least one of the test&#8217;s labels (i.e. the multiple <code>-LE</code> labels form an <code>AND</code> relationship). See <i>Label Matching</i>.</p>
-<dt><code>-FA &lt;regex&gt;, &#8211;fixture-exclude-any &lt;regex&gt;</code></dt>
+<dt><code>-FA &lt;regex&gt;, --fixture-exclude-any &lt;regex&gt;</code></dt>
 <dd> Exclude fixtures matching <code>&lt;regex&gt;</code> from automatically adding any tests to the test set. </dd>
 <p> If a test in the set of tests to be executed requires a particular fixture, that fixture&#8217;s setup and cleanup tests would normally be added to the test set automatically. This option prevents adding setup or cleanup tests for fixtures matching the <code>&lt;regex&gt;</code>. Note that all other fixture behavior is retained, including test dependencies and skipping tests that have fixture setup tests that fail.</p>
-<dt><code>-FS &lt;regex&gt;, &#8211;fixture-exclude-setup &lt;regex&gt;</code></dt>
+<dt><code>-FS &lt;regex&gt;, --fixture-exclude-setup &lt;regex&gt;</code></dt>
 <dd> Same as <code>-FA</code> except only matching setup tests are excluded.</dd>
-<dt><code>-FC &lt;regex&gt;, &#8211;fixture-exclude-cleanup &lt;regex&gt;</code></dt>
+<dt><code>-FC &lt;regex&gt;, --fixture-exclude-cleanup &lt;regex&gt;</code></dt>
 <dd> Same as <code>-FA</code> except only matching cleanup tests are excluded.</dd>
-<dt><code>-D &lt;dashboard&gt;, &#8211;dashboard &lt;dashboard&gt;</code></dt>
+<dt><code>-D &lt;dashboard&gt;, --dashboard &lt;dashboard&gt;</code></dt>
 <dd> Execute dashboard test. </dd>
 <p> This option tells CTest to act as a CDash client and perform a dashboard test. All tests are <code>&lt;Mode&gt;&lt;Test&gt;</code>, where <code>&lt;Mode&gt;</code> can be <code>Experimental</code>, <code>Nightly</code>, and <code>Continuous</code>, and <code>&lt;Test&gt;</code> can be <code>Start</code>, <code>Update</code>, <code>Configure</code>, <code>Build</code>, <code>Test</code>, <code>Coverage</code>, and <code>Submit</code>. </p>
 <p> See <i>Dashboard Client</i>.</p>
 <dt><code>-D &lt;var&gt;:&lt;type&gt;=&lt;value&gt;</code></dt>
 <dd> Define a variable for script mode. </dd>
 <p> Pass in variable values on the command line. Use in conjunction with <code>-S</code> to pass variable values to a dashboard script. Parsing <code>-D</code> arguments as variable values is only attempted if the value following <code>-D</code> does not match any of the known dashboard types.</p>
-<dt><code>-M &lt;model&gt;, &#8211;test-model &lt;model&gt;</code></dt>
+<dt><code>-M &lt;model&gt;, --test-model &lt;model&gt;</code></dt>
 <dd> Sets the model for a dashboard. </dd>
 <p> This option tells CTest to act as a CDash client where the <code>&lt;model&gt;</code> can be <code>Experimental</code>, <code>Nightly</code>, and <code>Continuous</code>. Combining <code>-M</code> and <code>-T</code> is similar to <code>-D</code>. </p>
 <p> See <i>Dashboard Client</i>.</p>
-<dt><code>-T &lt;action&gt;, &#8211;test-action &lt;action&gt;</code></dt>
+<dt><code>-T &lt;action&gt;, --test-action &lt;action&gt;</code></dt>
 <dd> Sets the dashboard action to perform. </dd>
 <p> This option tells CTest to act as a CDash client and perform some action such as <code>start</code>, <code>build</code>, <code>test</code> etc. See <i>Dashboard Client Steps</i> for the full list of actions. Combining <code>-M</code> and <code>-T</code> is similar to <code>-D</code>. </p>
 <p> See <i>Dashboard Client</i>.</p>
-<dt><code>-S &lt;script&gt;, &#8211;script &lt;script&gt;</code></dt>
+<dt><code>-S &lt;script&gt;, --script &lt;script&gt;</code></dt>
 <dd> Execute a dashboard for a configuration. </dd>
 <p> This option tells CTest to load in a configuration script which sets a number of parameters such as the binary and source directories. Then CTest will do what is required to create and run a dashboard. This option basically sets up a dashboard and then runs <code>ctest -D</code> with the appropriate options. </p>
 <p> See <i>Dashboard Client</i>.</p>
-<dt><code>-SP &lt;script&gt;, &#8211;script-new-process &lt;script&gt;</code></dt>
+<dt><code>-SP &lt;script&gt;, --script-new-process &lt;script&gt;</code></dt>
 <dd> Execute a dashboard for a configuration. </dd>
 <p> This option does the same operations as <code>-S</code> but it will do them in a separate process. This is primarily useful in cases where the script may modify the environment and you do not want the modified environment to impact other <code>-S</code> scripts. </p>
 <p> See <i>Dashboard Client</i>.</p>
-<dt><code>-I [Start,End,Stride,test#,test#|Test file], &#8211;tests-information</code></dt>
+<dt><code>-I [Start,End,Stride,test#,test#|Test file], --tests-information</code></dt>
 <dd> Run a specific number of tests by number. </dd>
 <p> This option causes CTest to run tests starting at number <code>Start</code>, ending at number <code>End</code>, and incrementing by <code>Stride</code>. Any additional numbers after <code>Stride</code> are considered individual test numbers. <code>Start</code>, <code>End</code>, or <code>Stride</code> can be empty. Optionally a file can be given that contains the same syntax as the command line.</p>
-<dt><code>-U, &#8211;union</code></dt>
+<dt><code>-U, --union</code></dt>
 <dd> Take the Union of <code>-I</code> and <code>-R</code>. </dd>
 <p> When both <code>-R</code> and <code>-I</code> are specified by default the intersection of tests are run. By specifying <code>-U</code> the union of tests is run instead.</p>
-<dt><code>&#8211;rerun-failed</code></dt>
+<dt><code>--rerun-failed</code></dt>
 <dd> Run only the tests that failed previously. </dd>
-<p> This option tells CTest to perform only the tests that failed during its previous run. When this option is specified, CTest ignores all other options intended to modify the list of tests to run (<code>-L</code>, <code>-R</code>, <code>-E</code>, <code>-LE</code>, <code>-I</code>, etc). In the event that CTest runs and no tests fail, subsequent calls to CTest with the <code>&#8211;rerun-failed</code> option will run the set of tests that most recently failed (if any).</p>
-<dt><code>&#8211;repeat &lt;mode&gt;:&lt;n&gt;</code></dt>
+<p> This option tells CTest to perform only the tests that failed during its previous run. When this option is specified, CTest ignores all other options intended to modify the list of tests to run (<code>-L</code>, <code>-R</code>, <code>-E</code>, <code>-LE</code>, <code>-I</code>, etc). In the event that CTest runs and no tests fail, subsequent calls to CTest with the <code>--rerun-failed</code> option will run the set of tests that most recently failed (if any).</p>
+<dt><code>--repeat &lt;mode&gt;:&lt;n&gt;</code></dt>
 <dd> Run tests repeatedly based on the given <code>&lt;mode&gt;</code> up to <code>&lt;n&gt;</code> times. The modes are:</dd>
 <dt><code>until-fail</code></dt>
 <dd> Require each test to run <code>&lt;n&gt;</code> times without failing in order to pass. This is useful in finding sporadic failures in test cases.</dd>
@@ -187,110 +187,110 @@ ctest[&lt;options&gt;] ctest-- build - and-test&lt;path - to - source&gt;&lt;pat
 <dd> Allow each test to run up to <code>&lt;n&gt;</code> times in order to pass. Repeats tests if they fail for any reason. This is useful in tolerating sporadic failures in test cases.</dd>
 <dt><code>after-timeout</code></dt>
 <dd> Allow each test to run up to <code>&lt;n&gt;</code> times in order to pass. Repeats tests only if they timeout. This is useful in tolerating sporadic timeouts in test cases on busy machines.</dd>
-<dt><code>&#8211;repeat-until-fail &lt;n&gt;</code></dt>
-<dd> Equivalent to <code>&#8211;repeat until-fail:&lt;n&gt;</code>.</dd>
-<dt><code>&#8211;max-width &lt;width&gt;</code></dt>
+<dt><code>--repeat-until-fail &lt;n&gt;</code></dt>
+<dd> Equivalent to <code>--repeat until-fail:&lt;n&gt;</code>.</dd>
+<dt><code>--max-width &lt;width&gt;</code></dt>
 <dd> Set the max width for a test name to output. </dd>
 <p> Set the maximum width for each test name to show in the output. This allows the user to widen the output to avoid clipping the test name which can be very annoying.</p>
-<dt><code>&#8211;interactive-debug-mode [0|1]</code></dt>
+<dt><code>--interactive-debug-mode [0|1]</code></dt>
 <dd> Set the interactive mode to <code>0</code> or <code>1</code>. </dd>
 <p> This option causes CTest to run tests in either an interactive mode or a non-interactive mode. In dashboard mode (<code>Experimental</code>, <code>Nightly</code>, <code>Continuous</code>), the default is non-interactive. In non-interactive mode, the environment variable <code>DASHBOARD_TEST_FROM_CTEST</code> is set. </p>
 <p> Prior to CMake 3.11, interactive mode on Windows allowed system debug popup windows to appear. Now, due to CTest&#8217;s use of <code>libuv</code> to launch test processes, all system debug popup windows are always blocked.</p>
-<dt><code>&#8211;no-label-summary</code></dt>
+<dt><code>--no-label-summary</code></dt>
 <dd> Disable timing summary information for labels. </dd>
 <p> This option tells CTest not to print summary information for each label associated with the tests run. If there are no labels on the tests, nothing extra is printed. </p>
 <p> See <i>Label and Subproject Summary</i>.</p>
-<dt><code>&#8211;no-subproject-summary</code></dt>
+<dt><code>--no-subproject-summary</code></dt>
 <dd> Disable timing summary information for subprojects. </dd>
 <p> This option tells CTest not to print summary information for each subproject associated with the tests run. If there are no subprojects on the tests, nothing extra is printed. </p>
 <p> See <i>Label and Subproject Summary</i>. </p>
-<p> <code>&#8211;build-and-test</code> See <i>Build and Test Mode</i>. </p>
-<p> <code>&#8211;test-dir &lt;dir&gt;</code> Specify the directory in which to look for tests.</p>
-<dt><code>&#8211;test-output-size-passed &lt;size&gt;</code></dt>
+<p> <code>--build-and-test</code> See <i>Build and Test Mode</i>. </p>
+<p> <code>--test-dir &lt;dir&gt;</code> Specify the directory in which to look for tests.</p>
+<dt><code>--test-output-size-passed &lt;size&gt;</code></dt>
 <dd> Limit the output for passed tests to <code>&lt;size&gt;</code> bytes.</dd>
-<dt><code>&#8211;test-output-size-failed &lt;size&gt;</code></dt>
+<dt><code>--test-output-size-failed &lt;size&gt;</code></dt>
 <dd> Limit the output for failed tests to <code>&lt;size&gt;</code> bytes.</dd>
-<dt><code>&#8211;overwrite</code></dt>
+<dt><code>--overwrite</code></dt>
 <dd> Overwrite CTest configuration option. </dd>
 <p> By default CTest uses configuration options from configuration file. This option will overwrite the configuration option.</p>
-<dt><code>&#8211;force-new-ctest-process</code></dt>
+<dt><code>--force-new-ctest-process</code></dt>
 <dd> Run child CTest instances as new processes. </dd>
 <p> By default CTest will run child CTest instances within the same process. If this behavior is not desired, this argument will enforce new processes for child CTest processes.</p>
-<dt><code>&#8211;schedule-random</code></dt>
+<dt><code>--schedule-random</code></dt>
 <dd> Use a random order for scheduling tests. </dd>
 <p> This option will run the tests in a random order. It is commonly used to detect implicit dependencies in a test suite.</p>
-<dt><code>&#8211;submit-index</code></dt>
+<dt><code>--submit-index</code></dt>
 <dd> Legacy option for old Dart2 dashboard server feature. Do not use.</dd>
-<dt><code>&#8211;timeout &lt;seconds&gt;</code></dt>
+<dt><code>--timeout &lt;seconds&gt;</code></dt>
 <dd> Set the default test timeout. </dd>
 <p> This option effectively sets a timeout on all tests that do not already have a timeout set on them via the <code>TIMEOUT</code> property.</p>
-<dt><code>&#8211;stop-time &lt;time&gt;</code></dt>
+<dt><code>--stop-time &lt;time&gt;</code></dt>
 <dd> Set a time at which all tests should stop running. </dd>
 <p> Set a real time of day at which all tests should timeout. Example: <code>7:00:00 -0400</code>. Any time format understood by the curl date parser is accepted. Local time is assumed if no timezone is specified.</p>
-<dt><code>&#8211;print-labels</code></dt>
+<dt><code>--print-labels</code></dt>
 <dd> Print all available test labels. </dd>
 <p> This option will not run any tests, it will simply print the list of all labels associated with the test set.</p>
-<dt><code>&#8211;no-tests=&lt;[error|ignore]&gt;</code></dt>
+<dt><code>--no-tests=&lt;[error|ignore]&gt;</code></dt>
 <dd> Regard no tests found either as error or ignore it. </dd>
 <p> If no tests were found, the default behavior of CTest is to always log an error message but to return an error code in script mode only. This option unifies the behavior of CTest by either returning an error code if no tests were found or by ignoring it.</p>
-<dt><code>&#8211;help,-help,-usage,-h,-H,/?</code></dt>
+<dt><code>--help,-help,-usage,-h,-H,/?</code></dt>
 <dd> Print usage information and exit. </dd>
 <p> Usage describes the basic command line interface and its options.</p>
-<dt><code>&#8211;version,-version,/V [&lt;f&gt;]</code></dt>
+<dt><code>--version,-version,/V [&lt;f&gt;]</code></dt>
 <dd> Show program name/version banner and exit. </dd>
 <p> If a file is specified, the version is written into it. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-full [&lt;f&gt;]</code></dt>
+<dt><code>--help-full [&lt;f&gt;]</code></dt>
 <dd> Print all help manuals and exit. </dd>
 <p> All manuals are printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-manual &lt;man&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-manual &lt;man&gt; [&lt;f&gt;]</code></dt>
 <dd> Print one help manual and exit. </dd>
 <p> The specified manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-manual-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-manual-list [&lt;f&gt;]</code></dt>
 <dd> List help manuals available and exit. </dd>
-<p> The list contains all manuals for which help may be obtained by using the <code>&#8211;help-manual</code> option followed by a manual name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-command &lt;cmd&gt; [&lt;f&gt;]</code></dt>
+<p> The list contains all manuals for which help may be obtained by using the <code>--help-manual</code> option followed by a manual name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-command &lt;cmd&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one command and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-commands/">cmake-commands</a>(7)</code> manual entry for <code>&lt;cmd&gt;</code> is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-command-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-command-list [&lt;f&gt;]</code></dt>
 <dd> List commands with help available and exit. </dd>
-<p> The list contains all commands for which help may be obtained by using the <code>&#8211;help-command</code> option followed by a command name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-commands [&lt;f&gt;]</code></dt>
+<p> The list contains all commands for which help may be obtained by using the <code>--help-command</code> option followed by a command name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-commands [&lt;f&gt;]</code></dt>
 <dd> Print cmake-commands manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-commands/">cmake-commands</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-module &lt;mod&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-module &lt;mod&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one module and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-modules/">cmake-modules</a>(7)</code> manual entry for <code>&lt;mod&gt;</code> is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-module-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-module-list [&lt;f&gt;]</code></dt>
 <dd> List modules with help available and exit. </dd>
-<p> The list contains all modules for which help may be obtained by using the <code>&#8211;help-module</code> option followed by a module name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-modules [&lt;f&gt;]</code></dt>
+<p> The list contains all modules for which help may be obtained by using the <code>--help-module</code> option followed by a module name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-modules [&lt;f&gt;]</code></dt>
 <dd> Print cmake-modules manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-modules/">cmake-modules</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-policy &lt;cmp&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-policy &lt;cmp&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one policy and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-policies/">cmake-policies</a>(7)</code> manual entry for <code>&lt;cmp&gt;</code> is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-policy-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-policy-list [&lt;f&gt;]</code></dt>
 <dd> List policies with help available and exit. </dd>
-<p> The list contains all policies for which help may be obtained by using the <code>&#8211;help-policy</code> option followed by a policy name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-policies [&lt;f&gt;]</code></dt>
+<p> The list contains all policies for which help may be obtained by using the <code>--help-policy</code> option followed by a policy name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-policies [&lt;f&gt;]</code></dt>
 <dd> Print cmake-policies manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-policies/">cmake-policies</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-property &lt;prop&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-property &lt;prop&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one property and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-properties/">cmake-properties</a>(7)</code> manual entries for <code>&lt;prop&gt;</code> are printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-property-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-property-list [&lt;f&gt;]</code></dt>
 <dd> List properties with help available and exit. </dd>
-<p> The list contains all properties for which help may be obtained by using the <code>&#8211;help-property</code> option followed by a property name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-properties [&lt;f&gt;]</code></dt>
+<p> The list contains all properties for which help may be obtained by using the <code>--help-property</code> option followed by a property name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-properties [&lt;f&gt;]</code></dt>
 <dd> Print cmake-properties manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-properties/">cmake-properties</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-variable &lt;var&gt; [&lt;f&gt;]</code></dt>
+<dt><code>--help-variable &lt;var&gt; [&lt;f&gt;]</code></dt>
 <dd> Print help for one variable and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-variables/">cmake-variables</a>(7)</code> manual entry for <code>&lt;var&gt;</code> is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-variable-list [&lt;f&gt;]</code></dt>
+<dt><code>--help-variable-list [&lt;f&gt;]</code></dt>
 <dd> List variables with help available and exit. </dd>
-<p> The list contains all variables for which help may be obtained by using the <code>&#8211;help-variable</code> option followed by a variable name. The help is printed to a named &lt;f&gt;ile if given.</p>
-<dt><code>&#8211;help-variables [&lt;f&gt;]</code></dt>
+<p> The list contains all variables for which help may be obtained by using the <code>--help-variable</code> option followed by a variable name. The help is printed to a named &lt;f&gt;ile if given.</p>
+<dt><code>--help-variables [&lt;f&gt;]</code></dt>
 <dd> Print cmake-variables manual and exit. </dd>
 <p> The <code><a href="/docs/linux/man/7-cmake-variables/">cmake-variables</a>(7)</code> manual is printed in a human-readable text format. The help is printed to a named &lt;f&gt;ile if given.</dl>
 <h2>LABEL MATCHING</h2>
@@ -334,40 +334,40 @@ for labels/subprojects j=1&#8230;total</p>
 <h2>BUILD AND TEST MODE</h2>
 <p> CTest provides a command-line signature to configure (i.e. run cmake on), build, and/or execute a test: </p>
 <p>ctest&#8211; build &#8211; and-test&lt;path &#8211; to &#8211; source&gt;&lt;path &#8211; to &#8211; build&gt; &#8211;build &#8211; generator&lt;generator&gt;[&lt;options&gt;&#8230;][&#8211;build &#8211; options&lt;opts&gt;&#8230;][&#8211;test &#8211; command&lt;command&gt;[&lt;args&gt;&#8230;]]</p>
-<p> The configure and test steps are optional. The arguments to this command line are the source and binary directories. The <code>&#8211;build-generator</code> option <i>must</i> be provided to use <code>&#8211;build-and-test</code>. If <code>&#8211;test-command</code> is specified then that will be run after the build is complete. Other options that affect this mode include:</p>
+<p> The configure and test steps are optional. The arguments to this command line are the source and binary directories. The <code>--build-generator</code> option <i>must</i> be provided to use <code>--build-and-test</code>. If <code>--test-command</code> is specified then that will be run after the build is complete. Other options that affect this mode include:</p>
 <dl>
-<dt><code>&#8211;build-target</code></dt>
+<dt><code>--build-target</code></dt>
 <dd> Specify a specific target to build. </dd>
 <p> If left out the <code>all</code> target is built.</p>
-<dt><code>&#8211;build-nocmake</code></dt>
+<dt><code>--build-nocmake</code></dt>
 <dd> Run the build without running cmake first. </dd>
 <p> Skip the cmake step.</p>
-<dt><code>&#8211;build-run-dir</code></dt>
+<dt><code>--build-run-dir</code></dt>
 <dd> Specify directory to run programs from. </dd>
 <p> Directory where programs will be after it has been compiled.</p>
-<dt><code>&#8211;build-two-config</code></dt>
+<dt><code>--build-two-config</code></dt>
 <dd> Run CMake twice.</dd>
-<dt><code>&#8211;build-exe-dir</code></dt>
+<dt><code>--build-exe-dir</code></dt>
 <dd> Specify the directory for the executable.</dd>
-<dt><code>&#8211;build-generator</code></dt>
+<dt><code>--build-generator</code></dt>
 <dd> Specify the generator to use. See the <code><a href="/docs/linux/man/7-cmake-generators/">cmake-generators</a>(7)</code> manual.</dd>
-<dt><code>&#8211;build-generator-platform</code></dt>
+<dt><code>--build-generator-platform</code></dt>
 <dd> Specify the generator-specific platform.</dd>
-<dt><code>&#8211;build-generator-toolset</code></dt>
+<dt><code>--build-generator-toolset</code></dt>
 <dd> Specify the generator-specific toolset.</dd>
-<dt><code>&#8211;build-project</code></dt>
+<dt><code>--build-project</code></dt>
 <dd> Specify the name of the project to build.</dd>
-<dt><code>&#8211;build-makeprogram</code></dt>
+<dt><code>--build-makeprogram</code></dt>
 <dd> Specify the explicit make program to be used by CMake when configuring and building the project. Only applicable for Make and Ninja based generators.</dd>
-<dt><code>&#8211;build-noclean</code></dt>
+<dt><code>--build-noclean</code></dt>
 <dd> Skip the make clean step.</dd>
-<dt><code>&#8211;build-config-sample</code></dt>
+<dt><code>--build-config-sample</code></dt>
 <dd> A sample executable to use to determine the configuration that should be used. e.g. <code>Debug</code>, <code>Release</code> etc.</dd>
-<dt><code>&#8211;build-options</code></dt>
-<dd> Additional options for configuring the build (i.e. for CMake, not for the build tool). Note that if this is specified, the <code>&#8211;build-options</code> keyword and its arguments must be the last option given on the command line, with the possible exception of <code>&#8211;test-command</code>.</dd>
-<dt><code>&#8211;test-command</code></dt>
-<dd> The command to run as the test step with the <code>&#8211;build-and-test</code> option. All arguments following this keyword will be assumed to be part of the test command line, so it must be the last option given.</dd>
-<dt><code>&#8211;test-timeout</code></dt>
+<dt><code>--build-options</code></dt>
+<dd> Additional options for configuring the build (i.e. for CMake, not for the build tool). Note that if this is specified, the <code>--build-options</code> keyword and its arguments must be the last option given on the command line, with the possible exception of <code>--test-command</code>.</dd>
+<dt><code>--test-command</code></dt>
+<dd> The command to run as the test step with the <code>--build-and-test</code> option. All arguments following this keyword will be assumed to be part of the test command line, so it must be the last option given.</dd>
+<dt><code>--test-timeout</code></dt>
 <dd> The time limit in seconds</dd></dl>
 <h2>DASHBOARD CLIENT</h2>
 <p> CTest can operate as a client for the <i>CDash</i> software quality dashboard application. As a dashboard client, CTest performs a sequence of steps to configure, build, and test software, and then submits the results to a <i>CDash</i> server. The command-line signature used to submit to <i>CDash</i> is: </p>
@@ -377,23 +377,23 @@ ctest (-D &lt;dashboard&gt; | -M &lt;model&gt; -T &lt;action&gt; | -S &lt;script
 </pre>
 <p> Options for Dashboard Client include:</p>
 <dl>
-<dt><code>&#8211;group &lt;group&gt;</code></dt>
+<dt><code>--group &lt;group&gt;</code></dt>
 <dd> Specify what group you&#8217;d like to submit results to </dd>
 <p> Submit dashboard to specified group instead of default one. By default, the dashboard is submitted to Nightly, Experimental, or Continuous group, but by specifying this option, the group can be arbitrary. </p>
-<p> This replaces the deprecated option <code>&#8211;track</code>. Despite the name change its behavior is unchanged.</p>
-<dt><code>-A &lt;file&gt;, &#8211;add-notes &lt;file&gt;</code></dt>
+<p> This replaces the deprecated option <code>--track</code>. Despite the name change its behavior is unchanged.</p>
+<dt><code>-A &lt;file&gt;, --add-notes &lt;file&gt;</code></dt>
 <dd> Add a notes file with submission. </dd>
 <p> This option tells CTest to include a notes file when submitting dashboard.</p>
-<dt><code>&#8211;tomorrow-tag</code></dt>
+<dt><code>--tomorrow-tag</code></dt>
 <dd> <code>Nightly</code> or <code>Experimental</code> starts with next day tag. </dd>
 <p> This is useful if the build will not finish in one day.</p>
-<dt><code>&#8211;extra-submit &lt;file&gt;[;&lt;file&gt;]</code></dt>
+<dt><code>--extra-submit &lt;file&gt;[;&lt;file&gt;]</code></dt>
 <dd> Submit extra files to the dashboard. </dd>
 <p> This option will submit extra files to the dashboard.</p>
-<dt><code>&#8211;http1.0</code></dt>
+<dt><code>--http1.0</code></dt>
 <dd> Submit using <i>HTTP 1.0</i>. </dd>
 <p> This option will force CTest to use <i>HTTP 1.0</i> to submit files to the dashboard, instead of <i>HTTP 1.1</i>.</p>
-<dt><code>&#8211;no-compress-output</code></dt>
+<dt><code>--no-compress-output</code></dt>
 <dd> Do not compress test output when submitting. </dd>
 <p> This flag will turn off automatic compression of test output. Use this to maintain compatibility with an older version of CDash which doesn&#8217;t support compressed test output.</dl>
 <h3>Dashboard Client Steps</h3>
@@ -496,7 +496,7 @@ ctest -SP &lt;script&gt;
 <dd> <i>CTest Script</i> variable: <code>CTEST_GIT_COMMAND</code></dd>
 <dt>&bull;</dt>
 <dd> <code>CTest</code> module variable: <code>GITCOMMAND</code> </dd>
-<p> The source tree is updated by <code>git fetch</code> followed by <code>git reset &#8211;hard</code> to the <code>FETCH_HEAD</code>. The result is the same as <code>git pull</code> except that any local modifications are overwritten. Use <code>GITUpdateCustom</code> to specify a different approach.</p>
+<p> The source tree is updated by <code>git fetch</code> followed by <code>git reset --hard</code> to the <code>FETCH_HEAD</code>. The result is the same as <code>git pull</code> except that any local modifications are overwritten. Use <code>GITUpdateCustom</code> to specify a different approach.</p>
 <dt><code>GITInitSubmodules</code></dt>
 <dd> If set, CTest will update the repository&#8217;s submodules before updating.</dd>
 <dt>&bull;</dt>
@@ -881,7 +881,7 @@ ctest -SP &lt;script&gt;
 <dt>&bull;</dt>
 <dd> <code>CTest</code> module variable: <code>TRIGGER_SITE</code> if set, else <code>CTEST_TRIGGER_SITE</code></dd></dl>
 <h2>SHOW AS JSON OBJECT MODEL</h2>
-<p> When the <code>&#8211;show-only=json-v1</code> command line option is given, the test information is output in JSON format. Version 1.0 of the JSON object model is defined as follows:</p>
+<p> When the <code>--show-only=json-v1</code> command line option is given, the test information is output in JSON format. Version 1.0 of the JSON object model is defined as follows:</p>
 <dl>
 <dt><code>kind</code></dt>
 <dd> The string &quot;ctestInfo&quot;.</dd>
@@ -932,9 +932,9 @@ ctest -SP &lt;script&gt;
 <dd> The <code>RESOURCE_GROUPS</code> property of tests, which describes the resources required by the test. </dd>
 <p> When CTest runs a test, the resources allocated to that test are passed in the form of a set of <i>environment variables</i> as described below. Using this information to decide which resource to connect to is left to the test writer. </p>
 <p> The <code>RESOURCE_GROUPS</code> property tells CTest what resources a test expects to use grouped in a way meaningful to the test. The test itself must read the <i>environment variables</i> to determine which resources have been allocated to each group. For example, each group may correspond to a process the test will spawn when executed. </p>
-<p> Note that even if a test specifies a <code>RESOURCE_GROUPS</code> property, it is still possible for that to test to run without any resource allocation (and without the corresponding <i>environment variables</i>) if the user does not pass a resource specification file. Passing this file, either through the <code>&#8211;resource-spec-file</code> command-line argument or the <code>RESOURCE_SPEC_FILE</code> argument to <code>ctest_test()</code>, is what activates the resource allocation feature. Tests should check the <code>CTEST_RESOURCE_GROUP_COUNT</code> environment variable to find out whether or not resource allocation is activated. This variable will always (and only) be defined if resource allocation is activated. If resource allocation is not activated, then the <code>CTEST_RESOURCE_GROUP_COUNT</code> variable will not exist, even if it exists for the parent <code>ctest</code> process. If a test absolutely must have resource allocation, then it can return a failing exit code or use the <code>SKIP_RETURN_CODE</code> or <code>SKIP_REGULAR_EXPRESSION</code> properties to indicate a skipped test.</dl>
+<p> Note that even if a test specifies a <code>RESOURCE_GROUPS</code> property, it is still possible for that to test to run without any resource allocation (and without the corresponding <i>environment variables</i>) if the user does not pass a resource specification file. Passing this file, either through the <code>--resource-spec-file</code> command-line argument or the <code>RESOURCE_SPEC_FILE</code> argument to <code>ctest_test()</code>, is what activates the resource allocation feature. Tests should check the <code>CTEST_RESOURCE_GROUP_COUNT</code> environment variable to find out whether or not resource allocation is activated. This variable will always (and only) be defined if resource allocation is activated. If resource allocation is not activated, then the <code>CTEST_RESOURCE_GROUP_COUNT</code> variable will not exist, even if it exists for the parent <code>ctest</code> process. If a test absolutely must have resource allocation, then it can return a failing exit code or use the <code>SKIP_RETURN_CODE</code> or <code>SKIP_REGULAR_EXPRESSION</code> properties to indicate a skipped test.</dl>
 <h3>Resource Specification File</h3>
-<p> The resource specification file is a JSON file which is passed to CTest, either on the <i><a href="/docs/linux/man/1-ctest/">ctest</a>(1)</i> command line as <code>&#8211;resource-spec-file</code>, or as the <code>RESOURCE_SPEC_FILE</code> argument of <code>ctest_test()</code>. If a dashboard script is used and <code>RESOURCE_SPEC_FILE</code> is not specified, the value of <code>CTEST_RESOURCE_SPEC_FILE</code> in the dashboard script is used instead. If <code>&#8211;resource-spec-file</code>, <code>RESOURCE_SPEC_FILE</code>, and <code>CTEST_RESOURCE_SPEC_FILE</code> in the dashboard script are not specified, the value of <code>CTEST_RESOURCE_SPEC_FILE</code> in the CMake build is used instead. If none of these are specified, no resource spec file is used. </p>
+<p> The resource specification file is a JSON file which is passed to CTest, either on the <i><a href="/docs/linux/man/1-ctest/">ctest</a>(1)</i> command line as <code>--resource-spec-file</code>, or as the <code>RESOURCE_SPEC_FILE</code> argument of <code>ctest_test()</code>. If a dashboard script is used and <code>RESOURCE_SPEC_FILE</code> is not specified, the value of <code>CTEST_RESOURCE_SPEC_FILE</code> in the dashboard script is used instead. If <code>--resource-spec-file</code>, <code>RESOURCE_SPEC_FILE</code>, and <code>CTEST_RESOURCE_SPEC_FILE</code> in the dashboard script are not specified, the value of <code>CTEST_RESOURCE_SPEC_FILE</code> in the CMake build is used instead. If none of these are specified, no resource spec file is used. </p>
 <p> The resource specification file must be a JSON object. All examples in this document assume the following resource specification file: </p>
 <pre><code>
 {
@@ -997,7 +997,7 @@ ctest -SP &lt;script&gt;
 <dd> The total number of groups specified by the <code>RESOURCE_GROUPS</code> property. For example:</dd>
 <dt>&bull;</dt>
 <dd> <code>CTEST_RESOURCE_GROUP_COUNT=3</code> </dd>
-<p> This variable will only be defined if <i><a href="/docs/linux/man/1-ctest/">ctest</a>(1)</i> has been given a <code>&#8211;resource-spec-file</code>, or if <code>ctest_test()</code> has been given a <code>RESOURCE_SPEC_FILE</code>. If no resource specification file has been given, this variable will not be defined.</p>
+<p> This variable will only be defined if <i><a href="/docs/linux/man/1-ctest/">ctest</a>(1)</i> has been given a <code>--resource-spec-file</code>, or if <code>ctest_test()</code> has been given a <code>RESOURCE_SPEC_FILE</code>. If no resource specification file has been given, this variable will not be defined.</p>
 <dt><code>CTEST_RESOURCE_GROUP_&lt;num&gt;</code></dt>
 <dd> The list of resource types allocated to each group, with each item separated by a comma. <code>&lt;num&gt;</code> is a number from zero to <code>CTEST_RESOURCE_GROUP_COUNT</code> minus one. <code>CTEST_RESOURCE_GROUP_&lt;num&gt;</code> is defined for each <code>&lt;num&gt;</code> in this range. For example:</dd>
 <dt>&bull;</dt>

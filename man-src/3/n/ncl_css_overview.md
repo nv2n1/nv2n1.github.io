@@ -4,6 +4,7 @@ name: "ncl_css_overview"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_css_overview/"
+description: "Cssgrid is a software package in the ngmath library that implements a tension spline interpolation algorithm to fit a function to input data randomly..."
 ---
 
 Cssgrid is a software package in the ngmath library that implements a tension spline interpolation algorithm to fit a function to input data randomly located on the surface of a sphere. 
@@ -19,69 +20,69 @@ Cssgrid is a software package in the ngmath library that implements a tension sp
 <h2>Synopsis</h2>Fortran 
  ----------------------------- 
  
-&nbsp;<wbr>CSSGRID&nbsp;<wbr>&nbsp;<wbr>- interpolation on a sphere 
+&nbsp;CSSGRID&nbsp;&nbsp;- interpolation on a sphere 
  
-&nbsp;<wbr>CSSTRI&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- calculates Delaunay triangulation 
+&nbsp;CSSTRI&nbsp;&nbsp;&nbsp;- calculates Delaunay triangulation 
  
-&nbsp;<wbr>CSVORO&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- calculates Voronoi polygons 
+&nbsp;CSVORO&nbsp;&nbsp;&nbsp;- calculates Voronoi polygons 
  
-&nbsp;<wbr>CSS2C&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- converts from lat/lon to Cartesian coordinates 
+&nbsp;CSS2C&nbsp;&nbsp;&nbsp;&nbsp;- converts from lat/lon to Cartesian coordinates 
  
-&nbsp;<wbr>CSC2S&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- converts from Cartesian to lat/lon coordinates 
+&nbsp;CSC2S&nbsp;&nbsp;&nbsp;&nbsp;- converts from Cartesian to lat/lon coordinates 
  
-&nbsp;<wbr>CSSETI&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- set values for integer-valued parameters 
+&nbsp;CSSETI&nbsp;&nbsp;&nbsp;- set values for integer-valued parameters 
  
-&nbsp;<wbr>CSGETI&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- retrieve values for integer-valued parameters 
+&nbsp;CSGETI&nbsp;&nbsp;&nbsp;- retrieve values for integer-valued parameters 
  
-&nbsp;<wbr>CSSETR&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- set values for real valued parameters 
+&nbsp;CSSETR&nbsp;&nbsp;&nbsp;- set values for real valued parameters 
  
-&nbsp;<wbr>CSGETR&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- retrieve values for real valued parameters 
+&nbsp;CSGETR&nbsp;&nbsp;&nbsp;- retrieve values for real valued parameters 
  
-&nbsp;<wbr>CSSETD&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- set values for double precision-valued parameters 
+&nbsp;CSSETD&nbsp;&nbsp;&nbsp;- set values for double precision-valued parameters 
  
-&nbsp;<wbr>CSGETD&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- retrieve values for double precision-valued parameters 
+&nbsp;CSGETD&nbsp;&nbsp;&nbsp;- retrieve values for double precision-valued parameters 
  
-&nbsp;<wbr>CSSGRIDD - interpolation on a sphere&nbsp;<wbr>(double precision entry) 
+&nbsp;CSSGRIDD - interpolation on a sphere&nbsp;(double precision entry) 
  
-&nbsp;<wbr>CSSTRID&nbsp;<wbr>&nbsp;<wbr>- calculates Delaunay triangulation&nbsp;<wbr>(double precision entry) 
+&nbsp;CSSTRID&nbsp;&nbsp;- calculates Delaunay triangulation&nbsp;(double precision entry) 
  
-&nbsp;<wbr>CSVOROD&nbsp;<wbr>&nbsp;<wbr>- calculates Voronoi polygons&nbsp;<wbr>(double precision entry) 
-&nbsp;<wbr>CSS2CD&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- converts from lat/lon to Cartesian coordinates&nbsp;<wbr>(double precision entry) 
+&nbsp;CSVOROD&nbsp;&nbsp;- calculates Voronoi polygons&nbsp;(double precision entry) 
+&nbsp;CSS2CD&nbsp;&nbsp;&nbsp;- converts from lat/lon to Cartesian coordinates&nbsp;(double precision entry) 
  
-&nbsp;<wbr>CSC2SD&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- converts from Cartesian to lat/lon coordinates&nbsp;<wbr>(double precision entry) 
+&nbsp;CSC2SD&nbsp;&nbsp;&nbsp;- converts from Cartesian to lat/lon coordinates&nbsp;(double precision entry) 
  ----------------------------- 
  
-&nbsp;<wbr>c_cssgrid&nbsp;<wbr>&nbsp;<wbr>- interpolation on a sphere 
+&nbsp;c_cssgrid&nbsp;&nbsp;- interpolation on a sphere 
  
-&nbsp;<wbr>c_csstri&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- calculates Delaunay triangulation 
+&nbsp;c_csstri&nbsp;&nbsp;&nbsp;- calculates Delaunay triangulation 
  
-&nbsp;<wbr>c_csvoro&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- calculates Voronoi polygons 
+&nbsp;c_csvoro&nbsp;&nbsp;&nbsp;- calculates Voronoi polygons 
  
-&nbsp;<wbr>c_css2c&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- converts from lat/lon to Cartesian coordinates 
+&nbsp;c_css2c&nbsp;&nbsp;&nbsp;&nbsp;- converts from lat/lon to Cartesian coordinates 
  
-&nbsp;<wbr>c_csc2s&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- converts from Cartesian to lat/lon coordinates 
+&nbsp;c_csc2s&nbsp;&nbsp;&nbsp;&nbsp;- converts from Cartesian to lat/lon coordinates 
  
-&nbsp;<wbr>c_csseti&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- set values for integer-valued parameters 
+&nbsp;c_csseti&nbsp;&nbsp;&nbsp;- set values for integer-valued parameters 
  
-&nbsp;<wbr>c_csgeti&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- retrieve values for integer-valued parameters 
+&nbsp;c_csgeti&nbsp;&nbsp;&nbsp;- retrieve values for integer-valued parameters 
  
-&nbsp;<wbr>c_cssetr&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- set values for real valued parameters 
+&nbsp;c_cssetr&nbsp;&nbsp;&nbsp;- set values for real valued parameters 
  
-&nbsp;<wbr>c_csgetr&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- retrieve values for real valued parameters 
+&nbsp;c_csgetr&nbsp;&nbsp;&nbsp;- retrieve values for real valued parameters 
  
-&nbsp;<wbr>c_cssetd&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- set values for double precision-valued parameters 
+&nbsp;c_cssetd&nbsp;&nbsp;&nbsp;- set values for double precision-valued parameters 
  
-&nbsp;<wbr>c_csgetd&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- retrieve values for double precision-valued parameters 
+&nbsp;c_csgetd&nbsp;&nbsp;&nbsp;- retrieve values for double precision-valued parameters 
  
-&nbsp;<wbr>c_cssgridd - interpolation on a sphere&nbsp;<wbr>(double precision entry) 
+&nbsp;c_cssgridd - interpolation on a sphere&nbsp;(double precision entry) 
  
-&nbsp;<wbr>c_csstrid&nbsp;<wbr>&nbsp;<wbr>- calculates Delaunay triangulation&nbsp;<wbr>(double precision entry) 
+&nbsp;c_csstrid&nbsp;&nbsp;- calculates Delaunay triangulation&nbsp;(double precision entry) 
  
-&nbsp;<wbr>c_csvorod&nbsp;<wbr>&nbsp;<wbr>- calculates Voronoi polygons&nbsp;<wbr>(double precision entry) 
+&nbsp;c_csvorod&nbsp;&nbsp;- calculates Voronoi polygons&nbsp;(double precision entry) 
  
-&nbsp;<wbr>c_css2cd&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- converts from lat/lon to Cartesian coordinates&nbsp;<wbr>(double precision entry) 
+&nbsp;c_css2cd&nbsp;&nbsp;&nbsp;- converts from lat/lon to Cartesian coordinates&nbsp;(double precision entry) 
  
-&nbsp;<wbr>c_csc2sd&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- converts from Cartesian to lat/lon coordinates&nbsp;<wbr>(double precision entry)
+&nbsp;c_csc2sd&nbsp;&nbsp;&nbsp;- converts from Cartesian to lat/lon coordinates&nbsp;(double precision entry)
 <h2>Access</h2>To use Cssgrid entries, load the NCAR Graphics library ngmath.
 <h2>See Also</h2>cssgrid_params cssgrid_errors 
 

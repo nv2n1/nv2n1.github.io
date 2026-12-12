@@ -4,6 +4,7 @@ name: "afwritemisc"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-afwritemisc/"
+description: "afReadMisc, afWriteMisc, afSeekMisc - access miscellaneous metadata in an audio file"
 ---
 
 afReadMisc, afWriteMisc, afSeekMisc - access miscellaneous metadata in an audio file 

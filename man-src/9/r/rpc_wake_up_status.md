@@ -4,6 +4,7 @@ name: "rpc_wake_up_status"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_wake_up_status/"
+description: "rpc_wake_up_status - wake up all rpc_tasks and set their status value."
 ---
 
 rpc_wake_up_status - wake up all rpc_tasks and set their status value.
@@ -15,7 +16,7 @@ rpc_wake_up_status - wake up all rpc_tasks and set their status value.
 <h2>Arguments</h2>
 
 <i>queue</i>
-<dl><dd></dd><dd>rpc_wait_queue on which the tasks are sleeping</dd></dl>
+<dl><dd>rpc_wait_queue on which the tasks are sleeping</dd></dl>
  
 
  <i>status</i>

@@ -16,9 +16,9 @@ description: "cgdelete – remove control group(s)"
 <dl>
 <dt><code>[-g] &lt;controllers&gt;:&lt;path&gt;</code></dt>
 <dd> Defines the control group to delete. Multiple control groups may be specified. <code>-g</code> is optional. </dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display this help and exit. </dd>
-<dt><code>-r, &#8211;recursive</code></dt>
+<dt><code>-r, --recursive</code></dt>
 <dd> Recursively remove all subgroups. </dd>
 </dl>
 <h2>ENVIRONMENT VARIABLES</h2>

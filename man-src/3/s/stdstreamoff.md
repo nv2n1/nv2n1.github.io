@@ -4,6 +4,7 @@ name: "stdstreamoff"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstreamoff/"
+description: "std::streamoff - std::streamoff"
 ---
 
 std::streamoff - std::streamoff
@@ -22,9 +23,9 @@ Relationship with std::fpos
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;represents absolute position in a stream or a file 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;represents absolute position in a stream or a file 
 fpos <i>(class template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets the input position indicator 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets the input position indicator 
 seekg <i>(public member function of std::basic_istream&lt;CharT,Traits&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets the output position indicator 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets the output position indicator 
 seekp <i>(public member function of std::basic_ostream&lt;CharT,Traits&gt;)</i> 

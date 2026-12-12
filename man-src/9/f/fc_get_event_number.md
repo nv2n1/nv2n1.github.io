@@ -14,8 +14,7 @@ description: "fc_get_event_number – Obtain the next sequential FC event number
 <h2>Arguments</h2>
 <p><i>void</i></p>
 <dl>
-<dd>
-</dd><dd>no arguments</dd></dl>
+<dd>no arguments</dd></dl>
 <h2>Notes</h2>
 <p>We could have inlined this, but it would have required fc_event_seq to be exposed. For now, live with the subroutine call. Atomic used to avoid lock/unlock&#8230;</p>
 <h2>Authors</h2>

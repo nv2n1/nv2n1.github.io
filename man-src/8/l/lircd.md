@@ -21,46 +21,46 @@ description: "lircd – LIRC daemon decodes infrared signals and provides them o
 <h2>Options</h2>
 <p>Common options:</p>
 <dl>
-<dt><code>-O, &#8211;options-file &lt;path&gt;</code></dt>
+<dt><code>-O, --options-file &lt;path&gt;</code></dt>
 <dd>File containing default values for all options. A relative path is interpreted from current directory. See [FILES] below.</dd>
-<dt><code>-d, &#8211;device &lt;device&gt;</code></dt>
+<dt><code>-d, --device &lt;device&gt;</code></dt>
 <dd>Select the character device which lircd should read from. The default is currently /dev/lirc0 on most systems.</dd>
 <dd>If you&#8217;re using the devinput driver, you can use <i>name=STRING</i> or <i>phys=STRING</i> to select the device; lircd will look in /dev/input to find a device with a matching description. This is useful in case the device name isn&#8217;t fixed. <i>STRING</i> may contain the &#8216;*&#8217; and &#8216;?&#8217; wildcards and &#8216;\&#8217; to mark them as literal. Use <a href="/docs/linux/man/1-dmesg/">dmesg</a>(1) to find the name and bus address (the names used under /dev/input/by-id are not always usable).</dd>
-<dt><code>-H, &#8211;driver &lt;driver&gt;</code></dt>
+<dt><code>-H, --driver &lt;driver&gt;</code></dt>
 <dd>The driver to use. Using <i>&#8211;driver help</i> lists all available drivers, see DRIVER LOADING below.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Displays short thelp message.</dd>
 <dd>Other options:</dd>
-<dt><code>-a, &#8211;allow-simulate</code></dt>
+<dt><code>-a, --allow-simulate</code></dt>
 <dd>Enable the SIMULATE command which can be issued using <a href="/docs/linux/man/1-irsend/">irsend</a>(1). This will allow simulating arbitrary IR events from the command line. Use this option with caution because it will give all users with access to the lircd socket wide control over you system. E.g. if you have configured your system to shut down by a button press on your remote control, everybody will be able to shut down your system from the command line.</dd>
-<dt><code>-c, &#8211;connect [host[:port]][,[host[:port]]]</code></dt>
+<dt><code>-c, --connect [host[:port]][,[host[:port]]]</code></dt>
 <dd>Allows you to connect to other lircd servers that provide a network socket at the given host and port number. The number of such connections is currently limited to 100. The connecting lircd instance will receive IR events from the lircd instance it connects to. To connect to multiple servers, add them with a comma separated list.</dd>
-<dt><code>-D, &#8211;loglevel [level]</code></dt>
+<dt><code>-D, --loglevel [level]</code></dt>
 <dd>Determine the amount of logging information. [level] can be a symbolic syslog level: &#8216;error&#8217;,&#8217;warning, &#8216;info&#8217;, &#8216;notice&#8217; or &#8216;debug&#8217;. lircd also defines three additional levels &#8216;trace&#8217;, &#8216;trace1&#8217; and &#8216;trace2&#8217; which gives even more messages (&#8216;trace2&#8217; bringing the most). However, in the log these messages are marked as &#8216;debug&#8217;.</dd>
 <dd>The level can also be an integer in the range 3 (almost no messages) to 10.</dd>
-<dt><code>-A, &#8211;driver-options key:value[|key:value&#8230;]</code></dt>
+<dt><code>-A, --driver-options key:value[|key:value&#8230;]</code></dt>
 <dd>Set one or more options for the driver. The argument is a list of key:value pairs delimited by &#8216;|&#8217;. The key can not contain spaces, but such are allowed in the value part. Certain characters including &#8216;#&#8217; and &#8216;;&#8217; are used as comment markers in the config file and are not allowed anywhere.</dd>
-<dt><code>-l, &#8211;listen [[address:]port]]</code></dt>
+<dt><code>-l, --listen [[address:]port]]</code></dt>
 <dd>Let lircd listen for network connections on the given address/port. The default address is 0.0.0.0, which means that connections on all network interfaces will be accepted. The default port is 8765. No security checks are currently implemented. The listening lircd instance will send all IR events to the connecting lircd instances.</dd>
-<dt><code>-L, &#8211;logfile &lt;logfile path&gt;</code></dt>
+<dt><code>-L, --logfile &lt;logfile path&gt;</code></dt>
 <dd>Select the lircd daemon log file. logfile is either the string &#8216;syslog&#8217; indicating that syslog(1) should be used or a log file path. The default is to use syslog.</dd>
-<dt><code>-o, &#8211;output &lt;output socket&gt;</code></dt>
+<dt><code>-o, --output &lt;output socket&gt;</code></dt>
 <dd>Select Unix domain socket, which lircd will write remote key codes to. The default currently is /var/run/lirc/lircd.</dd>
-<dt><code>-p, &#8211;permission</code></dt>
+<dt><code>-p, --permission</code></dt>
 <dd>Gives the file permission of /var/run/lirc/lircd if it has to be created in octal representation. See <a href="/docs/linux/man/1-chmod/">chmod</a>(1). If no &#8211;permission option is given when the socket is initially created the default is to give all users read and write permissions (0666 in octal representation). If /var/run/lirc/lircd already exists this option has no effect.</dd>
-<dt><code>-p, &#8211;pidfile &lt;path&gt;</code></dt>
+<dt><code>-p, --pidfile &lt;path&gt;</code></dt>
 <dd>Select the lircd daemon pid file, defaults to /var/run/lirc/lircd.pid.</dd>
-<dt><code>-U &#8211;plugindir</code></dt>
+<dt><code>-U --plugindir</code></dt>
 <dd>The &#8211;plugindir option sets the directory from which lircd loads it&#8217;s userspace drivers. These are *.so files, by default found as described under DRIVER LOADING.</dd>
-<dt><code>-r, &#8211;release [suffix]</code></dt>
+<dt><code>-r, --release [suffix]</code></dt>
 <dd>Enables automatic generation of release events for each button press. lircd will append the given suffix to the button name for each release event. If no suffix is given the default suffix is &#8216;_UP&#8217;.</dd>
-<dt><code>-R, &#8211;repeat-max &lt;limit&gt;</code></dt>
+<dt><code>-R, --repeat-max &lt;limit&gt;</code></dt>
 <dd>Sets an upper limit to the number of repeats when sending a signal. The current default is 600. A SEND_START request will repeat the signal this many times. Also, if the number of repeats in a SEND_ONCE request exceeds this number, it will be replaced by this number.</dd>
-<dt><code>-u, &#8211;uinput</code></dt>
+<dt><code>-u, --uinput</code></dt>
 <dd>Enable automatic generation of Linux input events. lircd will open /dev/input/uinput and inject key events to the Linux kernel. The key code depends on the name that was given a button in the lircd config file, e.g. if the button is named KEY_1, the &#8216;1&#8217; key code will be generated. You will find a complete list of possible button names in /usr/include/linux/input.h.</dd>
-<dt><code>-Y, &#8211;dynamic-codes [EXPERIMENTAL]</code></dt>
+<dt><code>-Y, --dynamic-codes [EXPERIMENTAL]</code></dt>
 <dd>Allows one to use codes which have been decoded for one remote but are not defined in lircd.conf. New codes are dynamically created with a default name. This feature is experimental and subject to all sorts of changes. It has not ben tested thoroughly.</dd>
-<dt><code>-e, &#8211;effective-user &lt;uid&gt;</code></dt>
+<dt><code>-e, --effective-user &lt;uid&gt;</code></dt>
 <dd>If started as user root, lirc drops it privileges and runs as user &lt;uid&gt; after opening files etc. </dd>
 </dl>
 <h2>Files</h2>

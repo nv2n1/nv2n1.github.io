@@ -19,35 +19,30 @@ description: "condor_run Submit a shell command-line as an HTCondor job"
 <p> Specialized environment variables may be used to specify requirements for the machine where the job may run. </p>
 <p> <code>CONDOR_ARCH</code></p>
 <dl>
-<dt>
-</dt><dd> Specifies the architecture of the required platform. Values will be the same as the Arch machine ClassAd attribute.</dd>
+<dd> Specifies the architecture of the required platform. Values will be the same as the Arch machine ClassAd attribute.</dd>
 </dl>
 <p> <code>CONDOR_OPSYS</code></p>
 <dl>
-<dt>
-</dt><dd> Specifies the operating system of the required platform. Values will be the same as the OpSys machine ClassAd attribute.</dd>
+<dd> Specifies the operating system of the required platform. Values will be the same as the OpSys machine ClassAd attribute.</dd>
 </dl>
 <p> <code>CONDOR_REQUIREMENTS</code></p>
 <dl>
-<dt>
-</dt><dd> Specifies any additional requirements for the HTCondor job. It is recommended that the value defined for CONDOR_REQUIREMENTS be enclosed in parenthesis.</dd>
+<dd> Specifies any additional requirements for the HTCondor job. It is recommended that the value defined for CONDOR_REQUIREMENTS be enclosed in parenthesis.</dd>
 </dl>
 <p> When one or more of these environment variables is specified, the job is submitted with: </p>
 <p> Requirements = $CONDOR_REQUIREMENTS &amp;&amp; Arch == $CONDOR_ARCH &amp;&amp; \ </p>
-<p>OpSys&nbsp;<wbr>==&nbsp;<wbr>$CONDOR_OPSYS </p>
+<p>OpSys&nbsp;==&nbsp;$CONDOR_OPSYS </p>
 <p> Without these environment variables, the job receives the default requirements expression, which requests a machine of the same platform as the machine on which <i>condor_run</i> is executed. </p>
 <p> All environment variables set when <i>condor_run</i> is executed will be included in the environment of the HTCondor job. </p>
 <p> <i>condor_run</i> removes the HTCondor job from the queue and deletes its temporary files, if <i>condor_run</i> is killed before the HTCondor job completes. </p>
 <h2>Options</h2>
 <p> <code>-u </code> <i>universe</i></p>
 <dl>
-<dt>
-</dt><dd> Submit the job under the specified universe. The default is vanilla. While any universe may be specified, only the vanilla, standard, scheduler, and local universes result in a submit description file that may work properly.</dd>
+<dd> Submit the job under the specified universe. The default is vanilla. While any universe may be specified, only the vanilla, standard, scheduler, and local universes result in a submit description file that may work properly.</dd>
 </dl>
 <p> <code>-a </code> <i>submitcmd</i></p>
 <dl>
-<dt>
-</dt><dd> Add the specified submit command to the implied submit description file for the job. To include spaces within <i>submitcmd</i> , enclose the submit command in double quote marks. And, to include double quote marks within <i>submitcmd</i> , enclose the submit command in single quote marks.</dd>
+<dd> Add the specified submit command to the implied submit description file for the job. To include spaces within <i>submitcmd</i> , enclose the submit command in double quote marks. And, to include double quote marks within <i>submitcmd</i> , enclose the submit command in single quote marks.</dd>
 </dl>
 <h2>Examples</h2>
 <p> <i>condor_run</i> may be used to compile an executable on a different platform. As an example, first set the environment variables for the required platform: </p>
@@ -63,30 +58,24 @@ description: "condor_run Submit a shell command-line as an HTCondor job"
 <p> <i>condor_run</i> creates the following temporary files in the user&#8217;s working directory. The placeholder &lt;pid&gt; is replaced by the process id of <i>condor_run</i> . </p>
 <p> <code>.condor_run.&lt;pid&gt; </code></p>
 <dl>
-<dt>
-</dt><dd> A shell script containing the shell command line.</dd>
+<dd> A shell script containing the shell command line.</dd>
 </dl>
 <p> <code>.condor_submit.&lt;pid&gt; </code></p>
 <dl>
-<dt>
-</dt><dd> The submit description file for the job.</dd>
+<dd> The submit description file for the job.</dd>
 </dl>
 <p> <code>.condor_log.&lt;pid&gt; </code></p>
 <dl>
-<dt>
-</dt><dd> The HTCondor job&#8217;s log file; it is monitored by <i>condor_run</i> , to determine when the job exits.</dd>
+<dd> The HTCondor job&#8217;s log file; it is monitored by <i>condor_run</i> , to determine when the job exits.</dd>
 </dl>
 <p> <code>.condor_out.&lt;pid&gt; </code></p>
 <dl>
-<dt>
-</dt><dd> The output of the HTCondor job before it is output to the terminal.</dd>
+<dd> The output of the HTCondor job before it is output to the terminal.</dd>
 </dl>
 <p> <code>.condor_error.&lt;pid&gt; </code></p>
 <dl>
-<dt>
-</dt><dd> Any error messages for the HTCondor job before they are output to the terminal.</dd>
-<dt>
-</dt><dd> <i>condor_run</i> removes these files when the job completes. However, if <i>condor_run</i> fails, it is possible that these files will remain in the user&#8217;s working directory, and the HTCondor job may remain in the queue.</dd></dl>
+<dd> Any error messages for the HTCondor job before they are output to the terminal.</dd>
+<dd> <i>condor_run</i> removes these files when the job completes. However, if <i>condor_run</i> fails, it is possible that these files will remain in the user&#8217;s working directory, and the HTCondor job may remain in the queue.</dd></dl>
 <h2>General Remarks</h2>
 <p> <i>condor_run</i> is intended for submitting simple shell command lines to HTCondor. It does not provide the full functionality of <i>condor_submit</i> . Therefore, some <i>condor_submit</i> errors and system failures may not be handled correctly. </p>
 <p> All processes specified within the single shell command line will be executed on the single machine matched with the job. HTCondor will not distribute multiple processes of a command line pipe across multiple machines. </p>

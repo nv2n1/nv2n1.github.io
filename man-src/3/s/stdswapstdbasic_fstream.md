@@ -4,6 +4,7 @@ name: "stdswapstdbasic_fstream"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdswapstdbasic_fstream/"
+description: "std::swap(std::basic_fstream) - std::swap(std::basic_fstream)"
 ---
 
 std::swap(std::basic_fstream) - std::swap(std::basic_fstream)
@@ -34,5 +35,5 @@ lhs, rhs - streams whose state to swap
 <h2>See also</h2>
 
 swap swaps two file streams 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public member function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i> 
 <i>(C++11)</i> 

@@ -20,8 +20,7 @@ description: "opaxmlextract"
 <dt>-e/&#8211;extract <i>extract_element</i></dt>
 <dd>Name of the XML element to extract. Elements can be nested in any order, but are output in the order specified. Elements can be specified multiple times, with a different attribute name or attribute value. An optional attribute (or attribute and value) can also be specified with elements: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>-e <i>element</i></dd>
 <dt>&bull;</dt>
@@ -30,11 +29,10 @@ description: "opaxmlextract"
 <dd>-e <i>element:attrName:attrValue</i> </dd>
 </dl>
 </dl>
-<dd></dd></dl>
+</dl>
 <p> <code>NOTE:</code> </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Elements can be compound values separated by a dot. For example, Switches.Node is a Node element contained within a Switches element.</dd>
 <dt>&bull;</dt>

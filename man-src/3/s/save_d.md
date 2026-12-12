@@ -4,6 +4,7 @@ name: "save_d"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-save_d/"
+description: "save_d - AA-lib driver used to save ascii-art image into file in used specified format."
 ---
 
 save_d - AA-lib driver used to save ascii-art image into file in used specified format.

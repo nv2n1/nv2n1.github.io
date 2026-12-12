@@ -5,6 +5,7 @@ name: "nvme-write-zeroes"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-write-zeroes/"
+description: "nvme-write-zeroes - Send an NVMe write zeroes command, return results"
 ---
 
 nvme-write-zeroes - Send an NVMe write zeroes command, return results 
@@ -29,8 +30,7 @@ nvme - write - zeroes&lt;device&gt;[--start - block = &lt;slba&gt; | -s&lt;slba&
 
  --start-block=&lt;slba&gt;, -s &lt;slba&gt;
 <dl>
-<dt>
-</dt><dd> Start block.</dd></dl>
+<dd> Start block.</dd></dl>
 
 <h2>EXAMPLES</h2>
 

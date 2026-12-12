@@ -24,6 +24,6 @@ description: "ethstatus – Console-based ethernet statistics monitor"
 <dd> Set the maximum network speed in bits per second. ethstatus knows about the kilo (k), mega (m) and giga (g) modifiers. So you can specify the speed as e.g. 64k or 100m or 1g.</dd>
 <dt><code>-s</code></dt>
 <dd> Set the maximum network speed. Possible values are &#8217;10&#8217; (=10 Mbps), &#8216;100&#8217; (=100 Mbps), &#8217;64&#8217; (=64 kbps), &#8216;128&#8217; (=128 kbps), 256 (=256 kbps), &#8216;768&#8217; (=768 kbps) or &#8216;1540&#8217; (=1540 kbps). This option is provided for backward compatibility to prior versions of ethstatus. Please use the -S parameter instead.</dd>
-<dt></dt></dl>
+</dl>
 <h2>AUTHORS</h2>
 <dd> The original program was written by Gabriel Montenegro &lt;johnpetrucci [at] users.sourceforge.net&gt;. Bug fixes, code cleanup, different improvements and this manual page were provided by Christoph Haas &lt;email [at] christoph-haas.de&gt; for the Debian GNU/Linux system. </dd>

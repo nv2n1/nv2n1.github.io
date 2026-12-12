@@ -17,9 +17,9 @@ description: "basic_sasl_auth – Basic Authentication using SASL (specifically 
 <p>To configure the authentication method used the file <code>basic_sasl_auth.conf</code> can be placed in the appropriate location, usually <code>/usr/lib/sasl.</code> </p>
 <p> The authentication database is defined by the <code>pwcheck_method </code> parameter. Only the <code>PLAIN </code> authentication mechanism is used. </p>
 <p> Examples: <code>pwcheck_method:sasldb</code> use sasldb &#8211; the default if no conf file is installed. <code>pwcheck_method:pam</code><br/>
-&nbsp;<wbr>&#8211; use PAM authentication database <code>pwcheck_method:passwd</code><br/>
-&nbsp;<wbr>&#8211; use traditional&nbsp;<wbr> <code>/etc/passwd</code> <code>pwcheck_method:shadow</code><br/>
-&nbsp;<wbr>&#8211; use slightly less traditional&nbsp;<wbr>/etc/shadow </p>
+&nbsp;&#8211; use PAM authentication database <code>pwcheck_method:passwd</code><br/>
+&nbsp;&#8211; use traditional&nbsp; <code>/etc/passwd</code> <code>pwcheck_method:shadow</code><br/>
+&nbsp;&#8211; use slightly less traditional&nbsp;/etc/shadow </p>
 <p> Others methods may be supported by your cyrus-sasl implementation &#8211; consult your cyrus-sasl documentation for information. </p>
 <p> Typically the authentication database ( <code>/etc/sasldb</code> , <code>/etc/shadow</code> , <code>PAM</code> ) can not be accessed by a normal user. You should use setuid/setgid and an appropriate user/group on the executable to allow the authenticator to access the appropriate password database. If the access to the database is not permitted then the authenticator will typically fail with &quot;-1, generic error&quot;. </p>
 <dl>
@@ -30,11 +30,11 @@ description: "basic_sasl_auth – Basic Authentication using SASL (specifically 
 <p>This program was written by <i>Ian Castle &lt;ian.castle [at] coldcomfortfarm.net&gt;</i> </p>
 <p> This manual was written by <i>Ian Castle &lt;ian.castle [at] coldcomfortfarm.net&gt;</i> <i>Amos Jeffries &lt;amosjeffries [at] squid-cache.org&gt;</i></p>
 <h2>Copyright</h2>
-<p>&nbsp;<wbr>*&nbsp;<wbr>Copyright&nbsp;<wbr>(C)&nbsp;<wbr>1996-2016 The Squid Software Foundation and contributors<br/>
-&nbsp;<wbr>*<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Squid software is distributed under GPLv2+&nbsp;<wbr>license and includes<br/>
-&nbsp;<wbr>*&nbsp;<wbr>contributions from numerous individuals and organizations.<br/>
-&nbsp;<wbr>*&nbsp;<wbr>Please see the COPYING and CONTRIBUTORS files for details. </p>
+<p>&nbsp;*&nbsp;Copyright&nbsp;(C)&nbsp;1996-2016 The Squid Software Foundation and contributors<br/>
+&nbsp;*<br/>
+&nbsp;*&nbsp;Squid software is distributed under GPLv2+&nbsp;license and includes<br/>
+&nbsp;*&nbsp;contributions from numerous individuals and organizations.<br/>
+&nbsp;*&nbsp;Please see the COPYING and CONTRIBUTORS files for details. </p>
 <p> This program and documentation is copyright to the authors named above. </p>
 <p> Distributed under the GNU General Public License (GNU GPL) version 2 or later (GPLv2+).</p>
 <h2>Questions</h2>

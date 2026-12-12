@@ -5,6 +5,7 @@ name: "docker-context-ls"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-docker-context-ls/"
+description: "docker-context-ls – List contexts"
 ---
 
 <p>docker-context-ls &#8211; List contexts </p>
@@ -13,11 +14,11 @@ url: "/docs/linux/man/1-docker-context-ls/"
 <h2>DESCRIPTION</h2>
 <p>List contexts </p>
 <h2>OPTIONS</h2>
-<p> <code>--format</code>=&quot;&quot; <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code>Pretty-print contexts using a Go template<br/>
+<p> <code>--format</code>=&quot;&quot; <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>Pretty-print contexts using a Go template<br/>
  </p>
-<p> <code>-h</code>, <code>--help</code>[=false] <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code>help for ls<br/>
+<p> <code>-h</code>, <code>--help</code>[=false] <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>help for ls<br/>
  </p>
-<p> <code>-q</code>, <code>--quiet</code>[=false] <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</code>Only show context names<br/>
+<p> <code>-q</code>, <code>--quiet</code>[=false] <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>Only show context names<br/>
  </p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-docker-context/">docker-context</a>(1)</code> </p>

@@ -1309,16 +1309,16 @@ description: "ioctl_list – list of ioctl calls in Linux/i386 kernel"
 </table>
 <table>
 <tr VALIGN=top>
-<td>0x00004B6B&nbsp;<wbr>&nbsp;</td>
-<td>GIO_FONTX&nbsp;<wbr>&nbsp;</td>
-<td>struct console_font_desc *&nbsp;<wbr>&nbsp;</td>
+<td>0x00004B6B&nbsp;&nbsp;</td>
+<td>GIO_FONTX&nbsp;&nbsp;</td>
+<td>struct console_font_desc *&nbsp;&nbsp;</td>
 <td>// MORE // I-O
 </td>
 </tr>
 <tr VALIGN=top>
-<td>0x00004B6C&nbsp;<wbr>&nbsp;</td>
-<td>PIO_FONTX&nbsp;<wbr>&nbsp;</td>
-<td>const struct console_font_desc *&nbsp;<wbr>&nbsp;</td>
+<td>0x00004B6C&nbsp;&nbsp;</td>
+<td>PIO_FONTX&nbsp;&nbsp;</td>
+<td>const struct console_font_desc *&nbsp;&nbsp;</td>
 <td>//MORE
 </td>
 </tr>

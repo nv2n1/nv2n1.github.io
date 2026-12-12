@@ -18,8 +18,7 @@ description: "stgsyl.f –"
 <p> <code>STGSYL</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 STGSYL solves the generalized Sylvester equation : A *R - L *B = scale * C(1)
                                                                              D *R -
@@ -50,11 +49,10 @@ STGSYL solves the generalized Sylvester equation : A *R - L *B = scale * C(1)
  information.
  This is a level 3 BLAS algorithm.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>TRANS</i> </dd>
+<dd> <i>TRANS</i> </dd>
 <pre>
           TRANS is CHARACTER*1
           = 'N', solve the generalized Sylvester equation (1).
@@ -189,26 +187,22 @@ STGSYL solves the generalized Sylvester equation : A *R - L *B = scale * C(1)
             &lt;0: If INFO = -i, the i-th argument had an illegal value.
             &gt;0: (A, D) and (B, E) have common or close eigenvalues.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Bo Kagstrom and Peter Poromaa, Department of Computing Science, Umea University, S-901 87 Umea, Sweden.</dd></dl>
+<dd> Bo Kagstrom and Peter Poromaa, Department of Computing Science, Umea University, S-901 87 Umea, Sweden.</dd></dl>
 <p> <code>References: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
   [1] B. Kagstrom and P. Poromaa, LAPACK-Style Algorithms and Software
       for Solving the Generalized Sylvester Equation and Estimating the
@@ -225,7 +219,7 @@ STGSYL solves the generalized Sylvester equation : A *R - L *B = scale * C(1)
       Equation, IEEE Transactions on Automatic Control, Vol. 34, No. 7,
       July 1989, pp 745-751.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 298 of file stgsyl.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

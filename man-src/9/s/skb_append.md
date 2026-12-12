@@ -4,6 +4,7 @@ name: "skb_append"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_append/"
+description: "skb_append - append a buffer"
 ---
 
 skb_append - append a buffer
@@ -15,7 +16,7 @@ skb_append - append a buffer
 <h2>Arguments</h2>
 
 <i>old</i>
-<dl><dd></dd><dd>buffer to insert after</dd></dl>
+<dl><dd>buffer to insert after</dd></dl>
  
 
  <i>newsk</i>

@@ -4,6 +4,7 @@ name: "phy_config_interrupt"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_config_interrupt/"
+description: "phy_config_interrupt - configure the PHY device for the requested interrupts"
 ---
 
 phy_config_interrupt - configure the PHY device for the requested interrupts
@@ -15,7 +16,7 @@ phy_config_interrupt - configure the PHY device for the requested interrupts
 <h2>Arguments</h2>
 
 <i>phydev</i>
-<dl><dd></dd><dd>the phy_device struct</dd></dl>
+<dl><dd>the phy_device struct</dd></dl>
  
 
  <i>interrupts</i>

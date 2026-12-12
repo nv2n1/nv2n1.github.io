@@ -5,6 +5,7 @@ name: "abrt-applet"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-applet/"
+description: "abrt-applet - Applet which notifies user when new problems are detected by ABRT"
 ---
 
 abrt-applet - Applet which notifies user when new problems are detected by ABRT 
@@ -29,8 +30,7 @@ abrt-applet - Applet which notifies user when new problems are detected by ABRT
 
  -v, --verbose
 <dl>
-<dt>
-</dt><dd> Be more verbose. Can be given multiple times.</dd></dl>
+<dd> Be more verbose. Can be given multiple times.</dd></dl>
 
 <h2>SEE ALSO</h2>
 
@@ -43,5 +43,4 @@ abrt-applet - Applet which notifies user when new problems are detected by ABRT
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

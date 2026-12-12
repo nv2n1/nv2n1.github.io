@@ -13,10 +13,10 @@ description: "wps2raw – debug the conversion library"
 <p> <code>wps2raw</code> [<i>OPTION</i>] <i>&lt;Works Document&gt;</i></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;callgraph</code>:</dt>
+<dt><code>--callgraph</code>:</dt>
 <dd> Display the call graph nesting level</dd>
-<dt><code>-h</code>, <code>&#8211;help</code>:</dt>
+<dt><code>-h</code>, <code>--help</code>:</dt>
 <dd> Shows this help message</dd>
-<dt><code>-v</code>, <code>&#8211;version</code>:</dt>
+<dt><code>-v</code>, <code>--version</code>:</dt>
 <dd> Output wps2raw version </dd>
 </dl>

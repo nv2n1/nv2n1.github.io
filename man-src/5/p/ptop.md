@@ -35,7 +35,7 @@ description: "ptop.cfg – The ptop source-beautifier configuration file. ptop i
  closeparen ]<br/>
  period . </p>
 <p> The <i>Options</i> codewords define actions to be taken when the keyword before the equal sign is found. </p>
-<p> Option<tt>&nbsp;<wbr></tt> does what</p>
+<p> Option<tt>&nbsp;</tt> does what</p>
 <p> &#8212;&#8212;- &#8212;&#8212;&#8212;<br/>
  crsupp suppress CR before the keyword.<br/>
  crbefore force CR before keyword<br/>
@@ -60,15 +60,15 @@ description: "ptop.cfg – The ptop source-beautifier configuration file. ptop i
 <h2>Examples</h2>
 <p>The block else=crbefore,dindonkey,inbytab,upper<br/>
  [else]=if,then,else Means: The keyword this is about is <i>else</i> , it&#8217;s on the LEFT side of both equal signs. When the ptop parser finds ELSE, the options tell it to do the following things: &#8211; (crbefore) Don&#8217;t allow other code on the line before<br/>
- &nbsp;<wbr> the keyword. (ELSE alone on a line)<br/>
+ &nbsp; the keyword. (ELSE alone on a line)<br/>
  &#8211; (dindonkey) De-indent on the keywords<br/>
- &nbsp;<wbr> in square brackets line (if,then,else)<br/>
+ &nbsp; in square brackets line (if,then,else)<br/>
  &#8211; (inbytab) indent by tab.<br/>
  &#8211; (upper) uppercase the keyword (ELSE) The block case=spaft,gobsym,inbytab,crafter,capital<br/>
  &lt;case&gt;=ofsym Means: The keyword this is about is <i>case</i> , it&#8217;s on the LEFT side of both equal signs. When case is found, the options tell it to do the following things: &#8211; (spaft) Insure that there is a space<br/>
- &nbsp;<wbr> after the keyword. (case)<br/>
+ &nbsp; after the keyword. (case)<br/>
  &#8211; (gobsym) pass symbols through unchanced until one of<br/>
- &nbsp;<wbr> the words in the angle brackets line (of) is found.<br/>
+ &nbsp; the words in the angle brackets line (of) is found.<br/>
  &#8211; (crafter) Make sure terminator (of) ends the line.<br/>
  &#8211; (inbytab) indent by tab.<br/>
  &#8211; (capital) Capitalize the keyword (case becomes Case). Try to play with the configfile until you find the effect you desire. The configurability and possibilities of ptop are quite large compared to other shareware source beautifiers found on e.g. SIMTEL. </p>

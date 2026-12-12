@@ -4,6 +4,7 @@ name: "unregister_filesystem"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-unregister_filesystem/"
+description: "unregister_filesystem - unregister a file system"
 ---
 
 unregister_filesystem - unregister a file system
@@ -15,7 +16,7 @@ unregister_filesystem - unregister a file system
 <h2>Arguments</h2>
 
 <i>fs</i>
-<dl><dd></dd><dd>filesystem to unregister</dd></dl>
+<dl><dd>filesystem to unregister</dd></dl>
 
 <h2>Description</h2>
 

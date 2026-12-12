@@ -9,18 +9,18 @@ description: "nl-classid-lookup – Lookup classid definitions"
 
 <p>nl-classid-lookup &#8211; Lookup classid definitions</p>
 <h2>Synopsis</h2>
-<p><code>nl-classid-lookup</code> [<code>-hv</code>] [<code>-r</code>] [<code>&#8211;raw</code>] <i>name</i> </p>
+<p><code>nl-classid-lookup</code> [<code>-hv</code>] [<code>-r</code>] [<code>--raw</code>] <i>name</i> </p>
 <h2>Description</h2>
 <p>nl-classid-lookup searches the classid database for a matching entry. It is used to resolve qdisc/class names to classid values and vice versa. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-h</code> or <code>&#8211;help</code></dt>
+<dt><code>-h</code> or <code>--help</code></dt>
 <dd>Print help text to console and exit.</dd>
-<dt><code>-v</code> or <code>&#8211;version</code></dt>
+<dt><code>-v</code> or <code>--version</code></dt>
 <dd>Print versioning information to console and exit.</dd>
-<dt><code>-r</code> or <code>&#8211;reverse</code></dt>
+<dt><code>-r</code> or <code>--reverse</code></dt>
 <dd>Do a reverse lookup. Lookup a classid and print its name.</dd>
-<dt><code>&#8211;raw</code></dt>
+<dt><code>--raw</code></dt>
 <dd>Print the raw classid in hexadecimal format, do not pretty print it. </dd>
 </dl>
 <h2>Usage</h2>

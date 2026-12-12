@@ -5,6 +5,7 @@ name: "system-config-abrt"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-system-config-abrt/"
+description: "system-config-abrt - GUI tool to configure ABRT"
 ---
 
 system-config-abrt - GUI tool to configure ABRT 
@@ -26,5 +27,4 @@ system-config-abrt - GUI tool to configure ABRT
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

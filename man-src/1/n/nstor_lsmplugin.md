@@ -35,9 +35,9 @@ description: "nstor_lsmplugin — LibstorageMgmt nstor plugin"
 </dl>
 <h2>SUPPORTED SOFTWARE</h2>
 <p> NexentaStor 3.x is supported. Detailed support status can be queried via: </p>
-<p>&nbsp;<wbr>*&nbsp;<wbr><code>lsm.Client.capabilities()</code>&nbsp;<wbr>&nbsp;<wbr>(Python API)<br/>
-&nbsp;<wbr>*&nbsp;<wbr><code>lsm_capabilities()</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(C API)<br/>
-&nbsp;<wbr>*&nbsp;<wbr><code>lsmcli capabilities</code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(lsmcli command line). </p>
+<p>&nbsp;*&nbsp;<code>lsm.Client.capabilities()</code>&nbsp;&nbsp;(Python API)<br/>
+&nbsp;*&nbsp;<code>lsm_capabilities()</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(C API)<br/>
+&nbsp;*&nbsp;<code>lsmcli capabilities</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(lsmcli command line). </p>
 <h2>FIREWALL RULES</h2>
 <p> By default, this plugin requires the access to the nstor array&#8217;s TCP 2000 port. </p>
 <h2>SEE ALSO</h2>

@@ -5,6 +5,7 @@ name: "ttree"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-ttree/"
+description: "Template::Tools::ttree - Process entire directory trees of templates"
 ---
 
 Template::Tools::ttree - Process entire directory trees of templates 
@@ -285,10 +286,7 @@ ttree[options][files]
 
 
 <dt><a HREF="#lbAJ">AUTHORS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAK">VERSION</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAL">COPYRIGHT</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAM">SEE ALSO</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAK">VERSION</a>
+</dt><dt><a HREF="#lbAL">COPYRIGHT</a>
+</dt><dt><a HREF="#lbAM">SEE ALSO</a>
+</dt></dl>

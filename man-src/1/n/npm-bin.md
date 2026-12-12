@@ -11,8 +11,7 @@ description: "npm-bin – Display npm bin folder"
 <p> <code>npm-bin</code> &#8211; Display npm bin folder </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm bin [-g|--global]
 </pre>

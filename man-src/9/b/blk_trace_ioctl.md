@@ -4,6 +4,7 @@ name: "blk_trace_ioctl"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_trace_ioctl/"
+description: "blk_trace_ioctl - handle the ioctls associated with tracing"
 ---
 
 blk_trace_ioctl - handle the ioctls associated with tracing
@@ -15,7 +16,7 @@ blk_trace_ioctl - handle the ioctls associated with tracing
 <h2>Arguments</h2>
 
 <i>bdev</i>
-<dl><dd></dd><dd>the block device</dd></dl>
+<dl><dd>the block device</dd></dl>
  
 
  <i>cmd</i>

@@ -16,24 +16,24 @@ description: "icebox – The IceBox C++ service daemon."
  &quot;<a rel="nofollow" href="http://doc.zeroc.com/display/Ice/IceBox">http://doc.zeroc.com/display/Ice/IceBox</a>&quot;. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>
  Displays a help message. </dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Displays the Ice version. </dd>
-<dt><code>&#8211;nowarn</code></dt>
+<dt><code>--nowarn</code></dt>
 <dd>
  Suppress warnings. </dd>
-<dt><code>&#8211;daemon</code></dt>
+<dt><code>--daemon</code></dt>
 <dd>
  Run as a daemon. </dd>
-<dt><code>&#8211;pidfile</code> <code>FILE</code></dt>
+<dt><code>--pidfile</code> <code>FILE</code></dt>
 <dd>
  Write process ID into FILE. </dd>
-<dt><code>&#8211;noclose</code></dt>
+<dt><code>--noclose</code></dt>
 <dd>
  Do not close open file descriptors. </dd>
-<dt><code>&#8211;nochdir</code></dt>
+<dt><code>--nochdir</code></dt>
 <dd>
  Do not change the current working directory. </dd>
 </dl>

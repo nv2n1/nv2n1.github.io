@@ -20,7 +20,7 @@ description: "dlamch.f –"
 <pre> DLAMC3 is intended to force A and B to be stored prior to doing
  the addition of A and B , for use in situations where optimizers
  might hold one of these in a register.</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>LAPACK is a software package provided by Univ. of Tennessee, Univ. of California Berkeley, Univ. of Colorado Denver and NAG Ltd..</dd></dl>
@@ -34,14 +34,14 @@ description: "dlamch.f –"
 <p><i>B</i> </p>
 <pre> B is a DOUBLE PRECISION
  The values A and B.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> Definition at line 168 of file dlamch.f.</p>
 <h3>DOUBLE PRECISION function dlamch (characterCMACH)</h3>
 <p><code>DLAMCH</code> <code>Purpose: </code></p>
 <dl COMPACT>
 <dd>
 <pre> DLAMCH determines double precision machine parameters.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>CMACH</i> </dd>
@@ -67,7 +67,7 @@ description: "dlamch.f –"
  rmin = underflow threshold - base**(emin-1)
  emax = largest exponent before overflow
  rmax = overflow threshold - (base**emax)*(1-eps)</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

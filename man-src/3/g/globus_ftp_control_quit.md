@@ -50,8 +50,7 @@ description: "GridFTP Control Client –"
 <p> Any attempts to register buffers for read or write after an ABORT has been sent will fail with a &#8216;no transfer in progress&#8217; error. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> A pointer to a GridFTP control handle. The ABORT command is issued to the server over the control channel associated with this handle.<br/>
+<dd> <i>handle</i> A pointer to a GridFTP control handle. The ABORT command is issued to the server over the control channel associated with this handle.<br/>
  <i>callback</i> The function to be called once the authentication process is complete or when an error occurs.<br/>
  <i>callback_arg</i> User supplied argument to the callback function</dd></dl>
 <p> <code>Returns:</code></p>
@@ -84,14 +83,12 @@ description: "GridFTP Control Client –"
 </dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The server may send other responses.</dd></dl>
+<dd> The server may send other responses.</dd></dl>
 <h3>int globus_ftp_control_auth_info_compare (<code>globus_ftp_control_auth_info_t</code> *auth_info_1, <code>globus_ftp_control_auth_info_t</code> *auth_info_2)</h3>
 <p> Compare authentication information. This is helper function compares two authentication information structures and return zero if the two structures are deemed equal and a non-zero value otherwise. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>auth_info_1</i> The first authentication structure<br/>
+<dd> <i>auth_info_1</i> The first authentication structure<br/>
  <i>auth_info_2</i> The second authentication structure</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
@@ -105,8 +102,7 @@ description: "GridFTP Control Client –"
 <p> Initialize authentication information. This is helper function initializes a authentication information structure with the values contained in the second to fifth arguments, which may be GLOBUS_NULL. No memory is allocated in this function. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>auth_info</i> The authentication structure to initialize.<br/>
+<dd> <i>auth_info</i> The authentication structure to initialize.<br/>
  <i>credential_handle</i> The credential to use for authentication. This may be GSS_C_NO_CREDENTIAL to use the user&#8217;s default credential.<br/>
  <i>encrypt</i> Boolean whether or not to encrypt the control channel for this handle.<br/>
  <i>user</i> The user name<br/>
@@ -125,8 +121,7 @@ description: "GridFTP Control Client –"
 <p> Authenticate the user to the FTP server. This will perform the authentication handshake with the FTP server. Depending on which parameters are non-NULL, the authentication may involve GSSAPI credentials, a username, a password, and an account name. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Do we want to add attribute arguments for:</dd>
+<dd> Do we want to add attribute arguments for:</dd>
 <dl>
 <dt>&bull;</dt>
 <dd> specifying type of delegation</dd>
@@ -135,8 +130,7 @@ description: "GridFTP Control Client –"
 </dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> A pointer to a unauthenticated GridFTP control handle. In the case of GSS authentication the GSS security context is stored in this structure.<br/>
+<dd> <i>handle</i> A pointer to a unauthenticated GridFTP control handle. In the case of GSS authentication the GSS security context is stored in this structure.<br/>
  <i>auth_info</i> This structure is used to pass the following information:</dd>
 <dl>
 <dt>&bull;</dt>
@@ -198,15 +192,13 @@ description: "GridFTP Control Client –"
 </dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The server may send other responses. </dd>
+<dd> The server may send other responses. </dd>
 <p> The function <code>globus_ftp_control_authenticate_ex()</code> is identical except that the auth_info-&gt;req_flags is used. If delegation flags or any flags other than GSS_C_MUTUAL_FLAG and GSS_C_CONF_FLAG are desired, they must be set explicitly. It is the caller&#8217;s responsibility to ensure that req_flags only contains valid flags.</dl>
 <h3>globus_result_t globus_ftp_control_authenticate_ex (globus_ftp_control_handle_t *handle, <code>globus_ftp_control_auth_info_t</code> *auth_info, globus_bool_tuse_auth, <code>globus_ftp_control_response_callback_t</code>callback, void *callback_arg)</h3>
 <p> Authenticate the user to the FTP server. This will perform the authentication handshake with the FTP server. Depending on which parameters are non-NULL, the authentication may involve GSSAPI credentials, a username, a password, and an account name. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Do we want to add attribute arguments for:</dd>
+<dd> Do we want to add attribute arguments for:</dd>
 <dl>
 <dt>&bull;</dt>
 <dd> specifying type of delegation</dd>
@@ -215,8 +207,7 @@ description: "GridFTP Control Client –"
 </dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> A pointer to a unauthenticated GridFTP control handle. In the case of GSS authentication the GSS security context is stored in this structure.<br/>
+<dd> <i>handle</i> A pointer to a unauthenticated GridFTP control handle. In the case of GSS authentication the GSS security context is stored in this structure.<br/>
  <i>auth_info</i> This structure is used to pass the following information:</dd>
 <dl>
 <dt>&bull;</dt>
@@ -278,15 +269,13 @@ description: "GridFTP Control Client –"
 </dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The server may send other responses. </dd>
+<dd> The server may send other responses. </dd>
 <p> The function <code>globus_ftp_control_authenticate_ex()</code> is identical except that the auth_info-&gt;req_flags is used. If delegation flags or any flags other than GSS_C_MUTUAL_FLAG and GSS_C_CONF_FLAG are desired, they must be set explicitly. It is the caller&#8217;s responsibility to ensure that req_flags only contains valid flags.</dl>
 <h3>globus_result_t globus_ftp_control_connect (globus_ftp_control_handle_t *handle, char *host, unsigned shortport, <code>globus_ftp_control_response_callback_t</code>callback, void *callback_arg)</h3>
 <p> Create a new control connection to an FTP server. This function is used to initiate an FTP control connection. It creates the socket to the FTP server. When the connection is made to the server, and the server&#8217;s identification string is received, the callback function will be invoked. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> A pointer to a initialized FTP control handle. This handle will be used for all subsequent FTP control operations.<br/>
+<dd> <i>handle</i> A pointer to a initialized FTP control handle. This handle will be used for all subsequent FTP control operations.<br/>
  <i>host</i> The hostname of the FTP server.<br/>
  <i>port</i> The TCP port number of the FTP server.<br/>
  <i>callback</i> A function to be called once the connection to the server is established, and a response has been read.<br/>
@@ -335,19 +324,16 @@ description: "GridFTP Control Client –"
 </dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The server may send other responses.</dd></dl>
+<dd> The server may send other responses.</dd></dl>
 <h3>globus_result_t globus_ftp_control_force_close (globus_ftp_control_handle_t *handle, <code>globus_ftp_control_response_callback_t</code>callback, void *callback_arg)</h3>
 <p> Force a control connection to close. Force a close of the control connection without waiting for outstanding commands to complete and without sending QUIT. </p>
 <p> This function is used to close the control channel to the FTP server. Once the final response callback passed to this function is invoked, the control handle can no longer be used for any GridFTP control operations. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Since this function waits until all other callbacks are completed before calling it&#8217;s own callback it may not be called in a blocking fashion from another callback.</dd></dl>
+<dd> Since this function waits until all other callbacks are completed before calling it&#8217;s own callback it may not be called in a blocking fashion from another callback.</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> A pointer to a GridFTP control handle. The quit message is issued to the server over the control channel associated with this handle.<br/>
+<dd> <i>handle</i> A pointer to a GridFTP control handle. The quit message is issued to the server over the control channel associated with this handle.<br/>
  <i>callback</i> The function to be called once the authentication process is complete or when an error occurs.<br/>
  <i>callback_arg</i> User supplied argument to the callback function</dd></dl>
 <p> <code>Returns:</code></p>
@@ -376,8 +362,7 @@ description: "GridFTP Control Client –"
 <p> Destroy a globus ftp handle. This function will free up all dynamically allocated memory associated with a given globus ftp handle. It will also remove the handle from a list used by the module activation/deactivation functions. This function should only be called after a call to either globus_ftp_control_force_close or globus_ftp_control_quit. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle to destroy.</dd></dl>
+<dd> <i>handle</i> The handle to destroy.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
 <dl>
@@ -392,8 +377,7 @@ description: "GridFTP Control Client –"
 <p> Initialize a globus ftp handle. This function will set up (i.e. initialize all mutexes and variables) a globus ftp handle. It will also enter the handle in a list used by the module activation/deactivation functions. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> The handle to initialize.</dd></dl>
+<dd> <i>handle</i> The handle to initialize.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
 <dl>
@@ -406,13 +390,11 @@ description: "GridFTP Control Client –"
 <p> Send a GridFTP QUIT. This function is used to close the control channel to the FTP server. There should be no transfer commands in progress when this is called. Once the final response callback passed to this function is invoked, the control handle can no longer be used for any GridFTP control operations. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> Need to further define behavior for when a QUIT happens during a transfer or command is in progress. </dd>
+<dd> Need to further define behavior for when a QUIT happens during a transfer or command is in progress. </dd>
 <p> Since this function waits until all other callbacks are completed before calling it&#8217;s own callback it may not be called in a blocking fashion from another callback.</dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> A pointer to a GridFTP control handle. The quit message is issued to the server over the control channel associated with this handle.<br/>
+<dd> <i>handle</i> A pointer to a GridFTP control handle. The quit message is issued to the server over the control channel associated with this handle.<br/>
  <i>callback</i> The function to be called once the authentication process is complete or when an error occurs.<br/>
  <i>callback_arg</i> User supplied argument to the callback function</dd></dl>
 <p> <code>Returns:</code></p>
@@ -445,14 +427,12 @@ description: "GridFTP Control Client –"
 </dl>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The server may send other responses.</dd></dl>
+<dd> The server may send other responses.</dd></dl>
 <h3>globus_result_t globus_ftp_control_response_copy (globus_ftp_control_response_t *src, globus_ftp_control_response_t *dest)</h3>
 <p> Copy a response structure. This is a helper function which copies one response structure to another. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>src</i> This parameter indicates the response structure to copy<br/>
+<dd> <i>src</i> This parameter indicates the response structure to copy<br/>
  <i>dest</i> This parameter specifies the target response structure</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
@@ -466,8 +446,7 @@ description: "GridFTP Control Client –"
 <p> Free the memory associated with a response. This is a helper function which frees the memory associated with a response structure. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>response</i> This parameter indicates the response structure to destroy</dd></dl>
+<dd> <i>response</i> This parameter indicates the response structure to destroy</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
 <dl>
@@ -480,8 +459,7 @@ description: "GridFTP Control Client –"
 <p> Send an FTP protocol command. This function is used to send an FTP command, and register a handler to receive the FTP reply (or replies, if an intermediate one is sent). When the control channel is gss authenticated, the message and the reply will be automatically gss wrapped/unwrapped. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> A pointer to a GridFTP control handle. The command described by the cmdspec is issued to the server over the control channel associated with this handle.<br/>
+<dd> <i>handle</i> A pointer to a GridFTP control handle. The command described by the cmdspec is issued to the server over the control channel associated with this handle.<br/>
  <i>cmdspec</i> A printf-style format string containing the text of the command to send to the server. The optional parameters to the format string are passed after the callback_arg in the function invocation.<br/>
  <i>callback</i> The function to be called once the authentication process is complete or when an error occurs.<br/>
  <i>callback_arg</i> User supplied argument to the callback function<br/>
@@ -508,7 +486,6 @@ description: "GridFTP Control Client –"
 </dl>
 <p> <code>Expected callback response values:</code></p>
 <dl>
-<dt>
-</dt><dd> Any defined in RFC 959, 2228, 2389, draft-ietf-ftpext-mlst-10, or the <code>protocol extensions</code> document.</dd></dl>
+<dd> Any defined in RFC 959, 2228, 2389, draft-ietf-ftpext-mlst-10, or the <code>protocol extensions</code> document.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for globus_ftp_control from the source code. </p>

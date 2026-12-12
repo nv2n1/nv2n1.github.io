@@ -26,7 +26,7 @@ description: "slartgs.f –"
  [ -SN CS ] [ X * Y ] [ 0 ]
  with R nonnegative. If X^2 - SIGMA and X * Y are 0, then the
  rotation is by PI/2.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>X</i> </dd>
@@ -44,7 +44,7 @@ description: "slartgs.f –"
 <p><i>SN</i> </p>
 <pre> SN is REAL
  The sine of the rotation.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

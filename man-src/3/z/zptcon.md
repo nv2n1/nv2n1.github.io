@@ -25,7 +25,7 @@ description: "zptcon.f –"
  Norm(inv(A)) is computed by a direct method, and the reciprocal of
  the condition number is computed as
  RCOND = 1 / (ANORM * norm(inv(A))).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -53,7 +53,7 @@ description: "zptcon.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -69,7 +69,7 @@ description: "zptcon.f –"
 <pre> The method used is described in Nicholas J. Higham, &quot;Efficient
  Algorithms for Computing the Condition Number of a Tridiagonal
  Matrix&quot;, SIAM J. Sci. Stat. Comput., Vol. 7, No. 1, January 1986.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 120 of file zptcon.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

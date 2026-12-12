@@ -14,20 +14,20 @@ description: "glutCreateMenuWindow – Create a client-controlled menu window."
 <p>In openglut.h Ft int Fn glutCreateMenuWindow int parentID int x int y int w int h</p>
 <h2>Parameters</h2>
 <p>Bf Em<br/>
-&nbsp;<wbr>parentID Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Parent window identifier. </p>
+&nbsp;parentID Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Parent window identifier. </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>x Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Horizontal coordinate on the screen. </p>
+&nbsp;x Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Horizontal coordinate on the screen. </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>y Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Vertical coordinate on the screen. </p>
+&nbsp;y Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Vertical coordinate on the screen. </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>w Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Width of the new window. </p>
+&nbsp;w Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Width of the new window. </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>h Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Height of the new window.</p>
+&nbsp;h Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Height of the new window.</p>
 <h2>Description</h2>
 <p>This is a highly experimental function. It creates a menu-like window, of requested dimensions, and at a position relative to your current window. </p>
 <p> The documentation for this function is currently the OpenGLUT Menu Window proposal. Variance from that proposal may generally be explained by the fact that this feature is highly experimental. It may also be explained by the fact that the implementation may simply be incomplete. </p>

@@ -10,7 +10,7 @@ description: "rancid-cvs – initialize CVS, Subversion or git and rancid group 
 
 <p> rancid-cvs &#8211; initialize CVS, Subversion or git and rancid group files and directories </p>
 <h2>SYNOPSIS</h2>
-<p> <code>rancid-cvs</code> [<code>-V</code>] [<code>-f&nbsp;<wbr></code>config_file]&nbsp;<wbr>[group [group &#8230;]]</p>
+<p> <code>rancid-cvs</code> [<code>-V</code>] [<code>-f&nbsp;</code>config_file]&nbsp;[group [group &#8230;]]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>rancid-cvs</code> creates the directories and <code><a href="/docs/linux/man/5-router-db/">router.db</a></code>(5) for each rancid group and handles the revision control system (CVS, Subversion or git) set-up in the location defined by the <i>CVSROOT</i> in <code><a href="/docs/linux/man/5-rancid-conf/">rancid.conf</a></code>(5). It must be run after the initial installation and whenever a rancid group is added. If <i>CVSROOT</i> is a URL, <code>rancid-cvs</code> will not initialize the repository, the user must do this themselves. </p>
 <p> <code>rancid-cvs</code> reads <code><a href="/docs/linux/man/5-rancid-conf/">rancid.conf</a></code>(5) to configure itself, then proceeds with the initialization. First of the CVS, Subversion or git repository, if necessary, and then for each of the rancid groups listed on the command-line or those in the variable <i>LIST_OF_GROUPS</i> from <code><a href="/docs/linux/man/5-rancid-conf/">rancid.conf</a></code>(5), if the argument is omitted. </p>

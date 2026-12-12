@@ -10,23 +10,23 @@ description: "dspam_admin – Alter DSPAM users preferences"
 
 <p> dspam_admin &#8211; Alter DSPAM users preferences</p>
 <h2>SYNOPSIS</h2>
-<p> <code>dspam_admin</code> [<code>&#8211;profile</code>=PROFILE] [<i>function</i>] [<i>argument</i>] </p>
+<p> <code>dspam_admin</code> [<code>--profile</code>=PROFILE] [<i>function</i>] [<i>argument</i>] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>dspam_admin</code> is used to alter DSPAM user&#8217;s preferences. </p>
 <h2>OPTIONS</h2>
 <dl>
 <dt>Add a Preference:</dt>
-<dd><code>add preference&nbsp;<wbr></code>[<i>user</i>] [<i>attrib</i>] [<i>value</i>]</dd>
+<dd><code>add preference&nbsp;</code>[<i>user</i>] [<i>attrib</i>] [<i>value</i>]</dd>
 <dt>Set/change a Preference:</dt>
-<dd><code>change preference&nbsp;<wbr></code>[<i>user</i>] [<i>attrib</i>] [<i>value</i>]</dd>
+<dd><code>change preference&nbsp;</code>[<i>user</i>] [<i>attrib</i>] [<i>value</i>]</dd>
 <dt>Delete a Preference:</dt>
-<dd><code>delete preference&nbsp;<wbr></code>[<i>user</i>] [<i>attrib</i>] [<i>value</i>]</dd>
+<dd><code>delete preference&nbsp;</code>[<i>user</i>] [<i>attrib</i>] [<i>value</i>]</dd>
 <dt>List Preferences:</dt>
-<dd><code>list preference&nbsp;<wbr></code>[<i>user</i>] [<i>attrib</i>] [<i>value</i>]</dd>
+<dd><code>list preference&nbsp;</code>[<i>user</i>] [<i>attrib</i>] [<i>value</i>]</dd>
 <dt>Aggregate Preferences:</dt>
-<dd><code>aggregate preference&nbsp;<wbr></code>[<i>user</i>]</dd>
+<dd><code>aggregate preference&nbsp;</code>[<i>user</i>]</dd>
 </dl>
-<p> Use&nbsp;<wbr><code>default&nbsp;<wbr></code>as username to modify the default (uid 0) user preference. </p>
+<p> Use&nbsp;<code>default&nbsp;</code>as username to modify the default (uid 0) user preference. </p>
 <h2>EXIT VALUE</h2>
 <dl>
 <dt><code>0</code></dt>

@@ -4,6 +4,7 @@ name: "xisetfocus"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xisetfocus/"
+description: "XISetFocus, XIGetFocus - set or get the device's focus."
 ---
 
 XISetFocus, XIGetFocus - set or get the device's focus. 

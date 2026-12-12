@@ -21,8 +21,7 @@ description: "marco-theme-viewer – Marco Theme Previewer"
 <h2>EXAMPLE</h2>
 <p> <code>marco-theme-viewer Crux</code></p>
 <dl>
-<dt>
-</dt><dd> Preview the Crux theme if it is installed.</dd></dl>
+<dd> Preview the Crux theme if it is installed.</dd></dl>
 <h2>FILES</h2>
 <dl>
 <dt>~/.themes</dt>
@@ -30,16 +29,12 @@ description: "marco-theme-viewer – Marco Theme Previewer"
 <dt>/usr/share/themes</dt>
 <dd> system themes directory</dd>
 <dt>/usr/share/themes/*/metacity-1/metacity-theme-1.xml</dt>
-<dd>
-</dd><dl>
-<dt>
-</dt><dd> <code>OR</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> /usr/share/themes/*/marco-1/marco-theme-1.xml</dd>
+<dd> <code>OR</code></dd></dl>
 <dl>
-<dt>
-</dt><dd> theme specification files</dd></dl>
+<dd> /usr/share/themes/*/marco-1/marco-theme-1.xml</dd>
+<dl>
+<dd> theme specification files</dd></dl>
 </dl>
 </dl>
 <h2>BUGS</h2>

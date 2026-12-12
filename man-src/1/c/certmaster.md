@@ -5,6 +5,7 @@ name: "certmaster"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-certmaster/"
+description: "certmaster -- hands out certificates to programs that want them, like certmaster-request or users of the certmaster API"
 ---
 
 certmaster -- hands out certificates to programs that want them, like certmaster-request or users of the certmaster API 

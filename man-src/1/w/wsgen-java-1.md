@@ -40,21 +40,21 @@ description: "wsgen – Java(TM) API for XML Web Services (JAX-WS) 2.0"
 <h2>Syntax</h2>
 <pre>
 <code>wsgen [options] &lt;SEI&gt;</code>
-<br>
+<br/>
 </pre>
 <p> The following table lists the <i>wsgen</i> options. </p>
 <pre>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
 <code>Option</code><code>Description</code>
 <tt>-classpath &lt;path&gt;</tt>
 <tt>-cp &lt;path&gt;</tt>

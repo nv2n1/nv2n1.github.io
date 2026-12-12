@@ -21,7 +21,7 @@ description: "include/antlr3cyclicdfa.h –"
  typedef <code>ANTLR3_INT32</code>(* <code>CDFA_SPECIAL_FUNC</code> )(void *, <code>pANTLR3_BASE_RECOGNIZER</code>, <code>pANTLR3_INT_STREAM</code>, struct <code>ANTLR3_CYCLIC_DFA_struct</code> *, <code>ANTLR3_INT32</code>) </p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_CYCLIC_DFA_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_CYCLIC_DFA</code>&quot; </p>
+<p>&nbsp;&nbsp;<code>ANTLR3_CYCLIC_DFA</code>&quot; </p>
 <p> Definition of a cyclic dfa structure such that it can be initialized at compile time and have only a single runtime function that can deal with all cyclic dfa structures and show Java how it is done ;-).</p>
 <h3>typedef <code>ANTLR3_INT32</code>(* <code>CDFA_SPECIAL_FUNC</code>)(void *, <code>pANTLR3_BASE_RECOGNIZER</code>, <code>pANTLR3_INT_STREAM</code>, struct <code>ANTLR3_CYCLIC_DFA_struct</code> *, <code>ANTLR3_INT32</code>)</h3>
 <h2>Author</h2>

@@ -4,6 +4,7 @@ name: "smokeping_probes_tacacsplus"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_tacacsplus/"
+description: "Smokeping::probes::TacacsPlus - a TacacsPlus authentication probe for SmokePing"
 ---
 
 Smokeping::probes::TacacsPlus - a TacacsPlus authentication probe for SmokePing 

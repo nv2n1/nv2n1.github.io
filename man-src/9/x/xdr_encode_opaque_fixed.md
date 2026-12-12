@@ -10,12 +10,11 @@ description: "xdr_encode_opaque_fixed – Encode fixed length opaque data"
 <p>xdr_encode_opaque_fixed &#8211; Encode fixed length opaque data</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>__be32 * xdr_encode_opaque_fixed(__be32&nbsp;<wbr>*&nbsp;<wbr></code><i>p</i><code>, const void&nbsp;<wbr>*&nbsp;<wbr></code><i>ptr</i><code>, unsigned int&nbsp;<wbr></code><i>nbytes</i><code>);</code></dt></dl>
+<dt> <code>__be32 * xdr_encode_opaque_fixed(__be32&nbsp;*&nbsp;</code><i>p</i><code>, const void&nbsp;*&nbsp;</code><i>ptr</i><code>, unsigned int&nbsp;</code><i>nbytes</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>p</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to current position in XDR buffer.</dd></dl>
+<dd>pointer to current position in XDR buffer.</dd></dl>
 <p> <i>ptr</i></p>
 <dl>
 <dd>pointer to data to encode (or NULL)</dd></dl>

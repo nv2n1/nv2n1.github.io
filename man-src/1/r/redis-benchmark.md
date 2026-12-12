@@ -38,7 +38,7 @@ description: "redis-benchmark – Redis benchmark"
 <dd> If server replies with errors, show them on stdout. (no more than 1 error per second is displayed)</dd>
 <dt><code>-q</code></dt>
 <dd> Quiet. Just show query/sec values</dd>
-<dt><code>&#8211;csv</code></dt>
+<dt><code>--csv</code></dt>
 <dd> Output in CSV format</dd>
 <dt><code>-l</code></dt>
 <dd> Loop. Run the tests forever</dd>

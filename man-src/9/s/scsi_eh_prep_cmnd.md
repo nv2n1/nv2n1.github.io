@@ -13,8 +13,7 @@ description: "scsi_eh_prep_cmnd – Save a scsi command info as part of error re
 <h2>Arguments</h2>
 <p><i>scmd</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI command structure to hijack</dd></dl>
+<dd>SCSI command structure to hijack</dd></dl>
 <p> <i>ses</i></p>
 <dl>
 <dd>structure to save restore information</dd></dl>

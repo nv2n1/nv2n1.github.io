@@ -4,6 +4,7 @@ name: "stdcommon_typestdchronotime_point"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdcommon_typestdchronotime_point/"
+description: "std::common_type(std::chrono::time_point) - std::common_type(std::chrono::time_point)"
 ---
 
 std::common_type(std::chrono::time_point) - std::common_type(std::chrono::time_point)
@@ -31,5 +32,5 @@ The common type of two std::chrono::time_point types is a std::chrono::time_poin
 <h2>See also</h2>
 
 common_type determines the common type of a group of types 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

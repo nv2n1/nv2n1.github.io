@@ -40,7 +40,7 @@ description: "xmodmap – utility for modifying keymaps and pointer button mappi
 <dd> This option indicates that the current keymap table should be printed on the standard output in the form of expressions that can be fed back to <i>xmodmap</i>.</dd>
 <dt><code>-pp</code></dt>
 <dd> This option indicates that the current pointer map should be printed on the standard output.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> A lone dash means that the standard input should be used as the input file.</dd></dl>
 <p> The <i>filename</i> specifies a file containing <i>xmodmap</i> expressions to be executed. This file is usually kept in the user&#8217;s home directory with a name like <i>.xmodmaprc</i>.</p>
 <h2>EXPRESSION GRAMMAR</h2>

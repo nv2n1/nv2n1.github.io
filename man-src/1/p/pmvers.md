@@ -5,6 +5,7 @@ name: "pmvers"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pmvers/"
+description: "pmvers - print out a module's version"
 ---
 
 pmvers - print out a module's version 

@@ -5,6 +5,7 @@ name: "fribidi_get_bidi_type_name"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fribidi_get_bidi_type_name/"
+description: "fribidi_get_bidi_type_name - get bidi type name"
 ---
 
 fribidi_get_bidi_type_name - get bidi type name 

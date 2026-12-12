@@ -4,6 +4,7 @@ name: "ncl_ngsetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ngsetr/"
+description: "NGSETR - Provides a new real value for an internal parameter of Ngmisc of type REAL. See the ngmisc_params man page for a complete list of all the Ngmisc..."
 ---
 
 NGSETR - Provides a new real value for an internal parameter of Ngmisc of type REAL. See the ngmisc_params man page for a complete list of all the Ngmisc internal parameters.

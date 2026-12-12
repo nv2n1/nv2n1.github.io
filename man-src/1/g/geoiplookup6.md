@@ -5,6 +5,7 @@ name: "geoiplookup6"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-geoiplookup6/"
+description: "geouplookup6 - look up country using IP Address or hostname"
 ---
 
 geouplookup6 - look up country using IP Address or hostname 

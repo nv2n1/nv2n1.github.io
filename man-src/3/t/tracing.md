@@ -4,6 +4,7 @@ name: "tracing"
 section: "3"
 letter: "t"
 url: "/docs/linux/man/3-tracing/"
+description: "ql/utilities/tracing.hpp - tracing facilities"
 ---
 
 ql/utilities/tracing.hpp - tracing facilities 

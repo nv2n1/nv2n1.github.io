@@ -10,43 +10,43 @@ description: "kcookiejar4 – KDE HTTP cookie daemon"
 <p>kcookiejar4 &#8211; KDE HTTP cookie daemon</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>kcookiejar4</code> [&#8211;help] [Generic-options] [Qt-options] [KDE-options] [&#8211;shutdown] [&#8211;remove<i>&nbsp;<wbr>domain</i>] [&#8211;remove-all] [&#8211;reload-config]</dt></dl>
+<dt> <code>kcookiejar4</code> [&#8211;help] [Generic-options] [Qt-options] [KDE-options] [&#8211;shutdown] [&#8211;remove<i>&nbsp;domain</i>] [&#8211;remove-all] [&#8211;reload-config]</dt></dl>
 <h2>Description</h2>
 <p><code>kcookiejar4</code></p>
 <dd>handles the HTTP cookies providing a D-BUS service to store/retrieve/clean cookies.</dd>
 <h2>Generic Options</h2>
-<p><code>&#8211;author</code></p>
+<p><code>--author</code></p>
 <dl>
 <dd>Show author information.</dd></dl>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
 <dd>Show help about options.</dd></dl>
-<p> <code>&#8211;help-all</code></p>
+<p> <code>--help-all</code></p>
 <dl>
 <dd>Show all options.</dd></dl>
-<p> <code>&#8211;help-kde</code></p>
+<p> <code>--help-kde</code></p>
 <dl>
 <dd>Show KDE specific options.</dd></dl>
-<p> <code>&#8211;help-qt</code></p>
+<p> <code>--help-qt</code></p>
 <dl>
 <dd>Show Qt specific options.</dd></dl>
-<p> <code>&#8211;license</code></p>
+<p> <code>--license</code></p>
 <dl>
 <dd>Show license information.</dd></dl>
-<p> <code>-v</code><code>&#8211;version</code></p>
+<p> <code>-v</code><code>--version</code></p>
 <dl>
 <dd>Show version information</dd></dl>
 <h2>Application Options</h2>
-<p><code>&#8211;shutdown</code></p>
+<p><code>--shutdown</code></p>
 <dl>
 <dd>Shut down cookie jar and the D-BUS service.</dd></dl>
-<p> <code>&#8211;remove</code> <i>domain</i></p>
+<p> <code>--remove</code> <i>domain</i></p>
 <dl>
 <dd>Removes cookies for <i>domain</i> from the cookie jar.</dd></dl>
-<p> <code>&#8211;remove-all</code></p>
+<p> <code>--remove-all</code></p>
 <dl>
 <dd>Removes all the cookies from the cookie jar.</dd></dl>
-<p> <code>&#8211;reaload-config</code></p>
+<p> <code>--reaload-config</code></p>
 <dl>
 <dd>Reloads the configuration file.</dd></dl>
 <h2>Usage</h2>

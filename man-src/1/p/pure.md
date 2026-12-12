@@ -16,15 +16,15 @@ description: "pure – the Pure interpreter"
 <dl>
 <dt><code>-c</code></dt>
 <dd> Batch compilation.</dd>
-<dt><code>&#8211;ctags</code>, <code>&#8211;etags</code></dt>
+<dt><code>--ctags</code>, <code>--etags</code></dt>
 <dd> Create a tags file in ctags (vi) or etags (emacs) format.</dd>
-<dt><code>&#8211;eager-jit</code></dt>
+<dt><code>--eager-jit</code></dt>
 <dd> Enable eager JIT compilation. This requires LLVM 2.7 or later, otherwise this flag will be ignored.</dd>
 <dt><code>-fPIC</code>, <code>-fpic</code></dt>
 <dd> Create position-independent code (batch compilation).</dd>
 <dt><code>-g</code></dt>
 <dd> Enable symbolic debugging.</dd>
-<dt><code>&#8211;help</code>, <code>-h</code></dt>
+<dt><code>--help</code>, <code>-h</code></dt>
 <dd> Print help message and exit.</dd>
 <dt><code>-i</code></dt>
 <dd> Force interactive mode (read commands from stdin).</dd>
@@ -34,11 +34,11 @@ description: "pure – the Pure interpreter"
 <dd> Add a directory to be searched for dynamic libraries.</dd>
 <dt><code>-l</code><i>libname</i></dt>
 <dd> Library to be linked in batch compilation.</dd>
-<dt><code>&#8211;noediting</code></dt>
+<dt><code>--noediting</code></dt>
 <dd> Disable command-line editing.</dd>
-<dt><code>&#8211;noprelude</code>, <code>-n</code></dt>
+<dt><code>--noprelude</code>, <code>-n</code></dt>
 <dd> Do not load the prelude.</dd>
-<dt><code>&#8211;norc</code></dt>
+<dt><code>--norc</code></dt>
 <dd> Do not run the interactive startup files.</dd>
 <dt><code>-o</code><i>filename</i></dt>
 <dd> Output filename for batch compilation.</dd>
@@ -50,7 +50,7 @@ description: "pure – the Pure interpreter"
 <dd> Do not strip unused functions in batch compilation.</dd>
 <dt><code>-v</code>[<i>level</i>]</dt>
 <dd> Set verbosity level.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version information and exit.</dd>
 <dt><code>-w</code></dt>
 <dd> Enable compiler warnings about various dubious constructs and backward compatibility issues.</dd>
@@ -61,7 +61,7 @@ description: "pure – the Pure interpreter"
 <h2>DESCRIPTION</h2>
 <p> Pure is a modern-style functional programming language based on term rewriting. Pure programs are basically collections of equational rules used to evaluate expressions in a symbolic fashion by reducing them to normal form. </p>
 <p> <code>pure</code> is the Pure interpreter. The interpreter has an LLVM backend which JIT-compiles Pure programs to machine code, hence programs run blazingly fast and interfacing to C modules is easy, while the interpreter still provides a convenient, fully interactive environment for running Pure scripts and evaluating expressions. </p>
-<p> Basically, to run a Pure script with the interpreter, just specifiy the filename of the script on the command line. You can also invoke the interpreter without arguments, in which case it starts up in interactive mode. Or you can compile a script to a native executable (as well as a number of other recognized LLVM and native code formats) with the <code>-c</code> option (use <code>-o</code> to specify the output filename); this requires that you have some parts of the LLVM toolchain (llc, opt) as well as gcc installed. Last but not least, you can create a tags file for use with <code><a href="/docs/linux/man/1-emacs/">emacs</a></code>(1) or <code><a href="/docs/linux/man/1-vi/">vi</a></code>(1) with the <code>&#8211;etags</code> and <code>&#8211;ctags</code> options. </p>
+<p> Basically, to run a Pure script with the interpreter, just specifiy the filename of the script on the command line. You can also invoke the interpreter without arguments, in which case it starts up in interactive mode. Or you can compile a script to a native executable (as well as a number of other recognized LLVM and native code formats) with the <code>-c</code> option (use <code>-o</code> to specify the output filename); this requires that you have some parts of the LLVM toolchain (llc, opt) as well as gcc installed. Last but not least, you can create a tags file for use with <code><a href="/docs/linux/man/1-emacs/">emacs</a></code>(1) or <code><a href="/docs/linux/man/1-vi/">vi</a></code>(1) with the <code>--etags</code> and <code>--ctags</code> options. </p>
 <p> The full version of this manual can be read inside the interpreter, by typing <code>help</code> on the interpreter&#8217;s command line. This requires <code><a href="/docs/linux/man/1-w3m/">w3m</a></code>(1) to work. (You can also set the name of another html browser to use with the <code>PURE_HELP</code> or the <code>BROWSER</code> environment variable.)</p>
 <h2>FILES</h2>
 <dl>
@@ -80,7 +80,7 @@ description: "pure – the Pure interpreter"
 <dt><code>PURELIB</code></dt>
 <dd> Directory to search for library scripts, including the prelude. If <code>PURELIB</code> is not set, it defaults to some location specified at installation time.</dd>
 <dt><code>PURE_EAGER_JIT</code></dt>
-<dd> Enable eager JIT compilation (same as <code>&#8211;eager-jit</code>).</dd>
+<dd> Enable eager JIT compilation (same as <code>--eager-jit</code>).</dd>
 <dt><code>PURE_HELP</code></dt>
 <dd> Browser to use to read online documentation in the interpreter. By default, <code><a href="/docs/linux/man/1-w3m/">w3m</a></code>(1) is used.</dd>
 <dt><code>PURE_INCLUDE</code></dt>
@@ -90,7 +90,7 @@ description: "pure – the Pure interpreter"
 <dt><code>PURE_MORE</code></dt>
 <dd> Shell command to be used for paging through output of the <code>show</code> command, when the interpreter runs in interactive mode.</dd>
 <dt><code>PURE_PS</code></dt>
-<dd> Command prompt used in the interactive command loop (&quot;&gt;&nbsp;<wbr>&quot; by default).</dd>
+<dd> Command prompt used in the interactive command loop (&quot;&gt;&nbsp;&quot; by default).</dd>
 <dt><code>PURE_STACK</code></dt>
 <dd> Maximum stack size in kilobytes (default: 0 = unlimited).</dd></dl>
 <h2>LICENSE</h2>

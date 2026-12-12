@@ -27,8 +27,7 @@ description: "gkeytool – Manage private keys and public certificates"
 <h2>OPTIONS</h2>
 <dl>
 <dt>&#8211; Add/Update commands</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>-genkey [</code><i></i><i>OPTION</i><i></i><code>]&#8230;</code></dt>
 <dd> Generate a new <i>Key Entry</i>, eventually creating a new key store.</dd>
@@ -44,8 +43,7 @@ description: "gkeytool – Manage private keys and public certificates"
 <dl>
 </dl>
 <dt>&#8211; Export commands</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>-certreq [</code><i></i><i>OPTION</i><i></i><code>]&#8230;</code></dt>
 <dd> Issue a <i>Certificate Signing Request</i> (CSR) which can be then sent to a <i>Certification Authority</i> (CA) to issue a certificate signed (by the CA) and authenticating the <i>Subject</i> of the request.</dd>
@@ -55,8 +53,7 @@ description: "gkeytool – Manage private keys and public certificates"
 <dl>
 </dl>
 <dt>&#8211; Display commands</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>-list [</code><i></i><i>OPTION</i><i></i><code>]&#8230;</code></dt>
 <dd> Print one or all certificates in a key store to <tt>&quot;STDOUT&quot;</tt>.</dd>
@@ -66,8 +63,7 @@ description: "gkeytool – Manage private keys and public certificates"
 <dl>
 </dl>
 <dt>&#8211; Management commands</dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt><code>-keyclone [</code><i></i><i>OPTION</i><i></i><code>]&#8230;</code></dt>
 <dd> Clone a <i>Key Entry</i> in a key store.</dd>

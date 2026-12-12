@@ -25,44 +25,32 @@ description: "qemu-cpu-models – QEMU / KVM CPU model configuration"
 <p> The following CPU models are preferred for use on Intel hosts. Administrators / applications are recommended to use the CPU model that matches the generation of the host CPUs in use. In a deployment with a mixture of host CPU models between machines, if live migration compatibility is required, use the newest CPU model that is compatible across all desired hosts.</p>
 <dl>
 <dt>&quot;Skylake-Server&quot;</dt>
-<dd>
-</dd><dt>&quot;Skylake-Server-IBRS&quot;</dt>
+<dt>&quot;Skylake-Server-IBRS&quot;</dt>
 <dd>Intel Xeon Processor (Skylake, 2016)</dd>
 <dt>&quot;Skylake-Client&quot;</dt>
-<dd>
-</dd><dt>&quot;Skylake-Client-IBRS&quot;</dt>
+<dt>&quot;Skylake-Client-IBRS&quot;</dt>
 <dd>Intel Core Processor (Skylake, 2015)</dd>
 <dt>&quot;Broadwell&quot;</dt>
-<dd>
-</dd><dt>&quot;Broadwell-IBRS&quot;</dt>
-<dd>
-</dd><dt>&quot;Broadwell-noTSX&quot;</dt>
-<dd>
-</dd><dt>&quot;Broadwell-noTSX-IBRS&quot;</dt>
+<dt>&quot;Broadwell-IBRS&quot;</dt>
+<dt>&quot;Broadwell-noTSX&quot;</dt>
+<dt>&quot;Broadwell-noTSX-IBRS&quot;</dt>
 <dd>Intel Core Processor (Broadwell, 2014)</dd>
 <dt>&quot;Haswell&quot;</dt>
-<dd>
-</dd><dt>&quot;Haswell-IBRS&quot;</dt>
-<dd>
-</dd><dt>&quot;Haswell-noTSX&quot;</dt>
-<dd>
-</dd><dt>&quot;Haswell-noTSX-IBRS&quot;</dt>
+<dt>&quot;Haswell-IBRS&quot;</dt>
+<dt>&quot;Haswell-noTSX&quot;</dt>
+<dt>&quot;Haswell-noTSX-IBRS&quot;</dt>
 <dd>Intel Core Processor (Haswell, 2013)</dd>
 <dt>&quot;IvyBridge&quot;</dt>
-<dd>
-</dd><dt>&quot;IvyBridge-IBRS&quot;</dt>
+<dt>&quot;IvyBridge-IBRS&quot;</dt>
 <dd>Intel Xeon E3-12xx v2 (Ivy Bridge, 2012)</dd>
 <dt>&quot;SandyBridge&quot;</dt>
-<dd>
-</dd><dt>&quot;SandyBridge-IBRS&quot;</dt>
+<dt>&quot;SandyBridge-IBRS&quot;</dt>
 <dd>Intel Xeon E312xx (Sandy Bridge, 2011)</dd>
 <dt>&quot;Westmere&quot;</dt>
-<dd>
-</dd><dt>&quot;Westmere-IBRS&quot;</dt>
+<dt>&quot;Westmere-IBRS&quot;</dt>
 <dd>Westmere E56xx/L56xx/X56xx (Nehalem-C, 2010)</dd>
 <dt>&quot;Nehalem&quot;</dt>
-<dd>
-</dd><dt>&quot;Nehalem-IBRS&quot;</dt>
+<dt>&quot;Nehalem-IBRS&quot;</dt>
 <dd>Intel Core i7 9xx (Nehalem Class Core i7, 2008)</dd>
 <dt>&quot;Penryn&quot;</dt>
 <dd>Intel Core 2 Duo P9xxx (Penryn Class Core 2, 2007)</dd>
@@ -103,8 +91,7 @@ description: "qemu-cpu-models – QEMU / KVM CPU model configuration"
 <p> The following CPU models are preferred for use on Intel hosts. Administrators / applications are recommended to use the CPU model that matches the generation of the host CPUs in use. In a deployment with a mixture of host CPU models between machines, if live migration compatibility is required, use the newest CPU model that is compatible across all desired hosts.</p>
 <dl>
 <dt>&quot;EPYC&quot;</dt>
-<dd>
-</dd><dt>&quot;EPYC-IBPB&quot;</dt>
+<dt>&quot;EPYC-IBPB&quot;</dt>
 <dd>AMD EPYC Processor (2017)</dd>
 <dt>&quot;Opteron_G5&quot;</dt>
 <dd>AMD Opteron 63xx class CPU (2012)</dd>
@@ -153,35 +140,25 @@ description: "qemu-cpu-models – QEMU / KVM CPU model configuration"
 <p> The default CPU models will, however, leave the guest OS vulnerable to various CPU hardware flaws, so their use is strongly discouraged. Applications should follow the earlier guidance to setup a better CPU configuration, with host passthrough recommended if live migration is not needed.</p>
 <dl>
 <dt>&quot;qemu32&quot;</dt>
-<dd>
-</dd><dt>&quot;qemu64&quot;</dt>
+<dt>&quot;qemu64&quot;</dt>
 <dd>QEMU Virtual CPU version 2.5+ (32 &amp; 64 bit variants) </dd>
 <p> qemu64 is used for x86_64 guests and qemu32 is used for i686 guests, when no -cpu argument is given to QEMU, or no &lt;cpu&gt; is provided in libvirt XML.</dl>
 <p> Other non-recommended x86 CPUs </p>
 <p> The following CPUs models are compatible with most AMD and Intel x86 hosts, but their usage is discouraged, as they expose a very limited featureset, which prevents guests having optimal performance.</p>
 <dl>
 <dt>&quot;kvm32&quot;</dt>
-<dd>
-</dd><dt>&quot;kvm64&quot;</dt>
+<dt>&quot;kvm64&quot;</dt>
 <dd>Common KVM processor (32 &amp; 64 bit variants) </dd>
 <p> Legacy models just for historical compatibility with ancient QEMU versions.</p>
 <dt>486</dt>
-<dd>
-</dd><dt>&quot;athlon&quot;</dt>
-<dd>
-</dd><dt>&quot;phenom&quot;</dt>
-<dd>
-</dd><dt>&quot;coreduo&quot;</dt>
-<dd>
-</dd><dt>&quot;core2duo&quot;</dt>
-<dd>
-</dd><dt>&quot;n270&quot;</dt>
-<dd>
-</dd><dt>&quot;pentium&quot;</dt>
-<dd>
-</dd><dt>&quot;pentium2&quot;</dt>
-<dd>
-</dd><dt>&quot;pentium3&quot;</dt>
+<dt>&quot;athlon&quot;</dt>
+<dt>&quot;phenom&quot;</dt>
+<dt>&quot;coreduo&quot;</dt>
+<dt>&quot;core2duo&quot;</dt>
+<dt>&quot;n270&quot;</dt>
+<dt>&quot;pentium&quot;</dt>
+<dt>&quot;pentium2&quot;</dt>
+<dt>&quot;pentium3&quot;</dt>
 <dd>Various very old x86 CPU models, mostly predating the introduction of hardware assisted virtualization, that should thus not be required for running virtual machines.</dd></dl>
 <p> <i>Supported </i><i>CPU</i><i> model configurations on </i><i>MIPS</i><i> hosts</i> </p>
 <p> QEMU supports variety of MIPS CPU models: </p>
@@ -193,30 +170,22 @@ description: "qemu-cpu-models – QEMU / KVM CPU model configuration"
 <dt>&quot;P5600&quot;</dt>
 <dd>MIPS32 Processor (P5600, 2014)</dd>
 <dt>&quot;M14K&quot;</dt>
-<dd>
-</dd><dt>&quot;M14Kc&quot;</dt>
+<dt>&quot;M14Kc&quot;</dt>
 <dd>MIPS32 Processor (M14K, 2009)</dd>
 <dt>&quot;74Kf&quot;</dt>
 <dd>MIPS32 Processor (74K, 2007)</dd>
 <dt>&quot;34Kf&quot;</dt>
 <dd>MIPS32 Processor (34K, 2006)</dd>
 <dt>&quot;24Kc&quot;</dt>
-<dd>
-</dd><dt>&quot;24KEc&quot;</dt>
-<dd>
-</dd><dt>&quot;24Kf&quot;</dt>
+<dt>&quot;24KEc&quot;</dt>
+<dt>&quot;24Kf&quot;</dt>
 <dd>MIPS32 Processor (24K, 2003)</dd>
 <dt>&quot;4Kc&quot;</dt>
-<dd>
-</dd><dt>&quot;4Km&quot;</dt>
-<dd>
-</dd><dt>&quot;4KEcR1&quot;</dt>
-<dd>
-</dd><dt>&quot;4KEmR1&quot;</dt>
-<dd>
-</dd><dt>&quot;4KEc&quot;</dt>
-<dd>
-</dd><dt>&quot;4KEm&quot;</dt>
+<dt>&quot;4Km&quot;</dt>
+<dt>&quot;4KEcR1&quot;</dt>
+<dt>&quot;4KEmR1&quot;</dt>
+<dt>&quot;4KEc&quot;</dt>
+<dt>&quot;4KEm&quot;</dt>
 <dd>MIPS32 Processor (4K, 1999)</dd></dl>
 <p> Supported CPU models for MIPS64 hosts </p>
 <p> The following CPU models are supported for use on MIPS64 hosts. Administrators / applications are recommended to use the CPU model that matches the generation of the host CPUs in use. In a deployment with a mixture of host CPU models between machines, if live migration compatibility is required, use the newest CPU model that is compatible across all desired hosts.</p>
@@ -230,16 +199,13 @@ description: "qemu-cpu-models – QEMU / KVM CPU model configuration"
 <dt>&quot;mips64dspr2&quot;</dt>
 <dd>MIPS64 Processor (Release 2, 2006)</dd>
 <dt>&quot;MIPS64R2-generic&quot;</dt>
-<dd>
-</dd><dt>&quot;5KEc&quot;</dt>
-<dd>
-</dd><dt>&quot;5KEf&quot;</dt>
+<dt>&quot;5KEc&quot;</dt>
+<dt>&quot;5KEf&quot;</dt>
 <dd>MIPS64 Processor (Release 2, 2002)</dd>
 <dt>&quot;20Kc&quot;</dt>
 <dd>MIPS64 Processor (20K, 2000)</dd>
 <dt>&quot;5Kc&quot;</dt>
-<dd>
-</dd><dt>&quot;5Kf&quot;</dt>
+<dt>&quot;5Kf&quot;</dt>
 <dd>MIPS64 Processor (5K, 1999)</dd>
 <dt>&quot;VR5432&quot;</dt>
 <dd>MIPS64 Processor (VR, 1998)</dd>

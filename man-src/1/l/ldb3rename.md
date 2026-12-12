@@ -4,6 +4,7 @@ name: "ldb3rename"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-ldb3rename/"
+description: "ldbrename - Edit LDB databases using your favorite editor"
 ---
 
 ldbrename - Edit LDB databases using your favorite editor
@@ -25,20 +26,17 @@ ldbrename - Edit LDB databases using your favorite editor
 
  -h
 </dd><dl>
-<dt>
-</dt><dd> Show list of available options.</dd></dl>
+<dd> Show list of available options.</dd></dl>
  
 
  -H &lt;ldb-url&gt;
 <dl>
-<dt>
-</dt><dd> LDB URL to connect to. See ldb(7) for details.</dd></dl>
+<dd> LDB URL to connect to. See ldb(7) for details.</dd></dl>
  
 
  -o options
 <dl>
-<dt>
-</dt><dd> Extra ldb options, such as modules.</dd></dl>
+<dd> Extra ldb options, such as modules.</dd></dl>
 
 <h2>ENVIRONMENT</h2>
 
@@ -46,8 +44,7 @@ ldbrename - Edit LDB databases using your favorite editor
 
  LDB_URL
 <dl>
-<dt>
-</dt><dd> LDB URL to connect to (can be overrided by using the -H command-line option.)</dd></dl>
+<dd> LDB URL to connect to (can be overrided by using the -H command-line option.)</dd></dl>
 
 <h2>VERSION</h2>
 

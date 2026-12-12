@@ -13,8 +13,7 @@ description: "blkdev_get – open a block device"
 <h2>Arguments</h2>
 <p><i>bdev</i></p>
 <dl>
-<dd>
-</dd><dd>block_device to open</dd></dl>
+<dd>block_device to open</dd></dl>
 <p> <i>mode</i></p>
 <dl>
 <dd>FMODE_* mask</dd></dl>

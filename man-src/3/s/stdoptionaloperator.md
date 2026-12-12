@@ -49,21 +49,21 @@ std::remove_cvref_t&lt;U&gt;<br/>
 * If *this contains a value, but other does not, then the contained value is destroyed by calling its destructor. *this does not contain a value after the call.<br/>
 * If other contains a value, then depending on whether *this contains a value, the contained value is either direct-initialized or assigned from *other <code>(5)</code> or std::move(*other) <code>(6)</code>. Note that a moved-from optional still contains a value.<br/>
 * These overloads do not participate in overload resolution unless the following conditions are met:<br/>
-&nbsp;<wbr>&nbsp;o T is not constructible, convertible, or assignable from any expression of type (possibly const) std::optional&lt;U&gt;, i.e., the following 12 type traits are all false:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;# std::is_constructible_v&lt;T, std::optional&lt;U&gt;&amp;&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;# std::is_constructible_v&lt;T, const std::optional&lt;U&gt;&amp;&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;# std::is_constructible_v&lt;T, std::optional&lt;U&gt;&amp;&amp;&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;# std::is_constructible_v&lt;T, const std::optional&lt;U&gt;&amp;&amp;&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;# std::is_convertible_v&lt;std::optional&lt;U&gt;&amp;, T&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;# std::is_convertible_v&lt;const std::optional&lt;U&gt;&amp;, T&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;# std::is_convertible_v&lt;std::optional&lt;U&gt;&amp;&amp;, T&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;# std::is_convertible_v&lt;const std::optional&lt;U&gt;&amp;&amp;, T&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;# std::is_assignable_v&lt;T&amp;, std::optional&lt;U&gt;&amp;&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;# std::is_assignable_v&lt;T&amp;, const std::optional&lt;U&gt;&amp;&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;# std::is_assignable_v&lt;T&amp;, std::optional&lt;U&gt;&amp;&amp;&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;# std::is_assignable_v&lt;T&amp;, const std::optional&lt;U&gt;&amp;&amp;&gt;.<br/>
-&nbsp;<wbr>&nbsp;o For overload <code>(5)</code>, std::is_constructible_v&lt;T, const U&amp;&gt; and std::is_assignable_v&lt;T&amp;, const U&amp;&gt; are both true.<br/>
-&nbsp;<wbr>&nbsp;o For overload <code>(6)</code>, std::is_constructible_v&lt;T, U&gt; and std::is_assignable_v&lt;T&amp;, U&gt; are both true. </p>
+&nbsp;&nbsp;o T is not constructible, convertible, or assignable from any expression of type (possibly const) std::optional&lt;U&gt;, i.e., the following 12 type traits are all false:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;# std::is_constructible_v&lt;T, std::optional&lt;U&gt;&amp;&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;# std::is_constructible_v&lt;T, const std::optional&lt;U&gt;&amp;&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;# std::is_constructible_v&lt;T, std::optional&lt;U&gt;&amp;&amp;&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;# std::is_constructible_v&lt;T, const std::optional&lt;U&gt;&amp;&amp;&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;# std::is_convertible_v&lt;std::optional&lt;U&gt;&amp;, T&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;# std::is_convertible_v&lt;const std::optional&lt;U&gt;&amp;, T&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;# std::is_convertible_v&lt;std::optional&lt;U&gt;&amp;&amp;, T&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;# std::is_convertible_v&lt;const std::optional&lt;U&gt;&amp;&amp;, T&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;# std::is_assignable_v&lt;T&amp;, std::optional&lt;U&gt;&amp;&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;# std::is_assignable_v&lt;T&amp;, const std::optional&lt;U&gt;&amp;&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;# std::is_assignable_v&lt;T&amp;, std::optional&lt;U&gt;&amp;&amp;&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;# std::is_assignable_v&lt;T&amp;, const std::optional&lt;U&gt;&amp;&amp;&gt;.<br/>
+&nbsp;&nbsp;o For overload <code>(5)</code>, std::is_constructible_v&lt;T, const U&amp;&gt; and std::is_assignable_v&lt;T&amp;, const U&amp;&gt; are both true.<br/>
+&nbsp;&nbsp;o For overload <code>(6)</code>, std::is_constructible_v&lt;T, U&gt; and std::is_assignable_v&lt;T&amp;, U&gt; are both true. </p>
 <h2>Parameters</h2>
 <p>other &#8211; another optional object whose contained value to assign<br/>
 value &#8211; value to assign to the contained value</p>
@@ -90,11 +90,11 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;abc def </p>
+<p>&nbsp;&nbsp;abc def </p>
 <p>Defect reports </p>
 <p>The following behavior-changing defect reports were applied retroactively to previously published C++ standards. </p>
 <p>DR Applied to Behavior as published Correct behavior<br/>
 P0602R4 C++17 copy/move assignment operator may not be trivial even if underlying operations are trivial required to propagate triviality</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs the contained value in-place<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs the contained value in-place<br/>
 emplace <i>(public member function)</i> </p>

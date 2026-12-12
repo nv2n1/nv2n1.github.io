@@ -12,16 +12,16 @@ description: "ipsec_ttosa, ipsec_satot, ipsec_initsaid – convert IPsec Securit
 <h2>SYNOPSIS</h2>
 <p> <code>#include &lt;libreswan.h&gt;</code> </p>
 <p> <code>typedef struct {</code><br/>
- &nbsp;<wbr> <code>ip_address dst;</code><br/>
- &nbsp;<wbr> <code>ipsec_spi_t spi;</code><br/>
- &nbsp;<wbr> <code>int proto;</code><br/>
+ &nbsp; <code>ip_address dst;</code><br/>
+ &nbsp; <code>ipsec_spi_t spi;</code><br/>
+ &nbsp; <code>int proto;</code><br/>
  <code>} ip_said;</code> </p>
 <p> <code>const char *ttosa(const char *src, size_t srclen,</code><br/>
- &nbsp;<wbr> <code>ip_said *sa);</code><br/>
+ &nbsp; <code>ip_said *sa);</code><br/>
  <code>size_t satot(const ip_said *sa, int format,</code><br/>
- &nbsp;<wbr> <code>char *dst, size_t dstlen);</code><br/>
+ &nbsp; <code>char *dst, size_t dstlen);</code><br/>
  <code>void initsaid(const ip_address *addr, ipsec_spi_t spi,</code><br/>
- &nbsp;<wbr> <code>int proto, ip_said *dst);</code></p>
+ &nbsp; <code>int proto, ip_said *dst);</code></p>
 <h2>DESCRIPTION</h2>
 <p> <i>Ttosa</i> converts an ASCII Security Association (SA) specifier into an <code>ip_said</code> structure (containing a destination-host address in network byte order, an SPI number in network byte order, and a protocol code). <i>Satot</i> does the reverse conversion, back to a text SA specifier. <i>Initsaid</i> initializes an <code>ip_said</code> from separate items of information. </p>
 <p> An SA is specified in text with a mail-like syntax, e.g. <code>esp.5a7 [at] 1.2.3.4</code>. An SA specifier contains a protocol prefix (currently <code>ah</code>, <code>esp</code>, <code>tun</code>, <code>comp</code>, or <code>int</code>), a single character indicating the address family (<code>.</code> for IPv4, <code>:</code> for IPv6), an unsigned integer SPI number in hexadecimal (with no <code>0x</code> prefix), and an IP address. The IP address can be any form accepted by <i>ipsec_ttoaddr</i>(3), e.g. dotted-decimal IPv4 address, colon-hex IPv6 address, or DNS name. </p>
@@ -47,8 +47,7 @@ description: "ipsec_ttosa, ipsec_satot, ipsec_initsaid – convert IPsec Securit
 <p> The restriction of text-to-binary error reports to literal strings (so that callers don&#8217;t need to worry about freeing them or copying them) does limit the precision of error reporting. </p>
 <p> The text-to-binary error-reporting convention lends itself to slightly obscure code, because many readers will not think of NULL as signifying success. A good way to make it clearer is to write something like: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 const char *error;
 error = ttosa(/* ... */);

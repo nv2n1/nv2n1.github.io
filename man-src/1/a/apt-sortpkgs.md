@@ -17,27 +17,22 @@ description: "apt-sortpkgs – Utility to sort package index files"
 <dd>will take an index file (source index or package index) and sort the records so that they are ordered by the package name. It will also sort the internal fields of each record according to the internal sorting rules. </dd>
 <p> All output is sent to standard output; the input must be a seekable file.</p>
 <h2>OPTIONS</h2>
-<p> All command line options may be set using the configuration file, the descriptions indicate the configuration option to set. For boolean options you can override the config file by using something like <code>-f-</code>,<code>&#8211;no-f</code>, <code>-f=no</code> or several other variations. </p>
-<p> <code>-s</code>, <code>&#8211;source</code></p>
+<p> All command line options may be set using the configuration file, the descriptions indicate the configuration option to set. For boolean options you can override the config file by using something like <code>-f-</code>,<code>--no-f</code>, <code>-f=no</code> or several other variations. </p>
+<p> <code>-s</code>, <code>--source</code></p>
 <dl>
-<dt>
-</dt><dd> Use source index field ordering. Configuration Item: APT::SortPkgs::Source.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd> Use source index field ordering. Configuration Item: APT::SortPkgs::Source.</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Show a short usage summary.</dd></dl>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<dd> Show a short usage summary.</dd></dl>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Show the program version.</dd></dl>
-<p> <code>-c</code>, <code>&#8211;config-file</code></p>
+<dd> Show the program version.</dd></dl>
+<p> <code>-c</code>, <code>--config-file</code></p>
 <dl>
-<dt>
-</dt><dd> Configuration File; Specify a configuration file to use. The program will read the default configuration file and then this configuration file. If configuration settings need to be set before the default configuration files are parsed specify a file with the <code>APT_CONFIG</code> environment variable. See <code><a href="/docs/linux/man/5-apt-conf/">apt.conf</a></code>(5) for syntax information.</dd></dl>
-<p> <code>-o</code>, <code>&#8211;option</code></p>
+<dd> Configuration File; Specify a configuration file to use. The program will read the default configuration file and then this configuration file. If configuration settings need to be set before the default configuration files are parsed specify a file with the <code>APT_CONFIG</code> environment variable. See <code><a href="/docs/linux/man/5-apt-conf/">apt.conf</a></code>(5) for syntax information.</dd></dl>
+<p> <code>-o</code>, <code>--option</code></p>
 <dl>
-<dt>
-</dt><dd> Set a Configuration Option; This will set an arbitrary configuration option. The syntax is <code>-o Foo::Bar=bar</code>. <code>-o</code> and <code>&#8211;option</code> can be used multiple times to set different options.</dd></dl>
+<dd> Set a Configuration Option; This will set an arbitrary configuration option. The syntax is <code>-o Foo::Bar=bar</code>. <code>-o</code> and <code>--option</code> can be used multiple times to set different options.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/5-apt-conf/">apt.conf</a></code>(5)</p>
 <h2>DIAGNOSTICS</h2>
@@ -56,6 +51,5 @@ description: "apt-sortpkgs – Utility to sort package index files"
 <dt> 1.</dt>
 <dd> APT bug page</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://bugs.debian.org/src:apt">http://bugs.debian.org/src:apt</a></dd></dl>
+<dd> <a rel="nofollow" href="http://bugs.debian.org/src:apt">http://bugs.debian.org/src:apt</a></dd></dl>
 </dl>

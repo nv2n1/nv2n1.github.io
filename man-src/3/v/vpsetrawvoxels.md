@@ -14,8 +14,7 @@ description: "vpSetRawVoxels – specify an array of volume data"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpSetRawVoxels(</code><i>vpc, voxels, size, xstride, ystride, zstride</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>void *<i>voxels;</i></dd>
 <dd>int <i>size;</i></dd>
 <dd>int <i>xstride, ystride, zstride;</i></dd></dl>

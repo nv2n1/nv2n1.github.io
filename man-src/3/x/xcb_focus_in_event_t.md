@@ -26,11 +26,10 @@ description: "xcb_focus_in_event_t – NOT YET DOCUMENTED"
 <dt><i>sequence</i></dt>
 <dd>The sequence number of the last request processed by the X11 server.</dd>
 <dt><i>detail</i></dt>
-<dd>
-</dd><dt><i>event</i></dt>
+<dt><i>event</i></dt>
 <dd>The window on which the focus event was generated. This is the window used by the X server to report the event.</dd>
 <dt><i>mode</i></dt>
-<dd></dd></dl>
+</dl>
 <h2>Description</h2>
 <h2>See Also</h2>
 <p><code>xcb_generic_event_t</code>(3)</p>

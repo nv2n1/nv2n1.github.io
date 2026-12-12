@@ -46,20 +46,13 @@ description: "COMMENT – define or change the comment of an object"
 <h2>Parameters</h2>
 <dl>
 <dt><i>object_name</i></dt>
-<dd>
-</dd><dt><i>table_name.column_name</i></dt>
-<dd>
-</dd><dt><i>agg_name</i></dt>
-<dd>
-</dd><dt><i>constraint_name</i></dt>
-<dd>
-</dd><dt><i>func_name</i></dt>
-<dd>
-</dd><dt><i>op</i></dt>
-<dd>
-</dd><dt><i>rule_name</i></dt>
-<dd>
-</dd><dt><i>trigger_name</i></dt>
+<dt><i>table_name.column_name</i></dt>
+<dt><i>agg_name</i></dt>
+<dt><i>constraint_name</i></dt>
+<dt><i>func_name</i></dt>
+<dt><i>op</i></dt>
+<dt><i>rule_name</i></dt>
+<dt><i>trigger_name</i></dt>
 <dd>The name of the object to be commented. Names of tables, aggregates, domains, functions, indexes, operators, operator classes, operator families, sequences, text search objects, types, and views can be schema-qualified.</dd>
 <dt><i>agg_type</i></dt>
 <dd>An input data type on which the aggregate function operates. To reference a zero-argument aggregate function, write * in place of the list of input data types.</dd>

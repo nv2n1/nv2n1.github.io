@@ -35,7 +35,7 @@ busybox&lt;applet&gt;[arguments...] # or
 <p> will cause BusyBox to behave as &#8216;ls&#8217; (if the &#8216;ls&#8217; command has been compiled into BusyBox). Generally speaking, you should never need to make all these links yourself, as the BusyBox build system will do this for you when you run the &#8216;make install&#8217; command. </p>
 <p> If you invoke BusyBox with no arguments, it will provide you with a list of the applets that have been compiled into your BusyBox binary.</p>
 <h2>COMMON OPTIONS</h2>
-<p> Most BusyBox applets support the <code>&#8211;help</code> argument to provide a terse runtime description of their behavior. If the CONFIG_FEATURE_VERBOSE_USAGE option has been enabled, more detailed usage information will also be available.</p>
+<p> Most BusyBox applets support the <code>--help</code> argument to provide a terse runtime description of their behavior. If the CONFIG_FEATURE_VERBOSE_USAGE option has been enabled, more detailed usage information will also be available.</p>
 <h2>COMMANDS</h2>
 <p> Currently available applets include: </p>
 <p>        [, [[, acpid, adjtimex, ar, arch, arp, arping, ash, awk, basename,<br/>
@@ -100,11 +100,11 @@ busybox&lt;applet&gt;[arguments...] # or
 <dd> arch </dd>
 <p> Print system architecture</p>
 <dt><code>arp</code></dt>
-<dd> arp [-vn]<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[-H HWTYPE] [-i IF] -a [HOSTNAME]<br/>
- [-v]<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt> [-i IF] -d HOSTNAME [pub]<br/>
- [-v]<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[-H HWTYPE] [-i IF] -s HOSTNAME HWADDR [temp]<br/>
- [-v]<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[-H HWTYPE] [-i IF] -s HOSTNAME HWADDR [netmask MASK] pub<br/>
- [-v]<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[-H HWTYPE] [-i IF] -Ds HOSTNAME IFACE [netmask MASK] pub</dd>
+<dd> arp [-vn]<tt>&nbsp;&nbsp;&nbsp;</tt>[-H HWTYPE] [-i IF] -a [HOSTNAME]<br/>
+ [-v]<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> [-i IF] -d HOSTNAME [pub]<br/>
+ [-v]<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-H HWTYPE] [-i IF] -s HOSTNAME HWADDR [temp]<br/>
+ [-v]<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-H HWTYPE] [-i IF] -s HOSTNAME HWADDR [netmask MASK] pub<br/>
+ [-v]<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-H HWTYPE] [-i IF] -Ds HOSTNAME IFACE [netmask MASK] pub</dd>
 <p> Manipulate ARP cache </p>
 <pre>
         -a              Display (all) hosts
@@ -331,8 +331,8 @@ Options:
 </pre>
 <dt><code>cttyhack</code></dt>
 <dd> cttyhack [PROG ARGS] </dd>
-<p> Give PROG a controlling tty if possible. Example for /etc/inittab (for busybox init): <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>::respawn:/bin/cttyhack /bin/sh<br/>
- Giving controlling tty to shell running with PID 1: <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>$ exec cttyhack sh<br/>
+<p> Give PROG a controlling tty if possible. Example for /etc/inittab (for busybox init): <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>::respawn:/bin/cttyhack /bin/sh<br/>
+ Giving controlling tty to shell running with PID 1: <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$ exec cttyhack sh<br/>
  Starting interactive shell from boot shell script: </p>
 <pre>
         setsid cttyhack sh
@@ -371,8 +371,8 @@ Options:
 <dd> dc [-x] [-eSCRIPT]&#8230; [-fFILE]&#8230; [FILE]&#8230; </dd>
 <p> Tiny RPN calculator. Operations: +, -, *, /, %, ~, ^, |, p &#8211; print top of the stack without popping f &#8211; print entire stack k &#8211; pop the value and set the precision i &#8211; pop the value and set input radix o &#8211; pop the value and set output radix Examples: dc -e&#8217;2 2 + p&#8217; -&gt; 4, dc -e&#8217;8 8 * 2 2 + / p&#8217; -&gt; 16</p>
 <dt><code>dd</code></dt>
-<dd> dd [if=FILE] [of=FILE] [ibs=N obs=N/bs=N] [count=N] [skip=N] [seek=N] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[conv=notrunc|noerror|sync|fsync]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[iflag=skip_bytes|fullblock] [oflag=seek_bytes]</dd>
+<dd> dd [if=FILE] [of=FILE] [ibs=N obs=N/bs=N] [count=N] [skip=N] [seek=N] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[conv=notrunc|noerror|sync|fsync]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[iflag=skip_bytes|fullblock] [oflag=seek_bytes]</dd>
 <p> Copy a file with converting and formatting </p>
 <pre>
         if=FILE         Read from FILE instead of stdin
@@ -683,16 +683,16 @@ If none of the following actions is specified, -print is assumed<br/>
         -u              Don't quote output
 </pre>
 <p> Example: </p>
-<p> O=`getopt -l bb: &#8212; ab:c:: &#8220;$@&#8221;` || exit 1 eval set &#8212; &#8220;$O&#8221; while true; do <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>case &#8220;$1&#8221; in<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>-a)<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>echo A; shift;;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>-b|&#8211;bb) echo &#8220;B:&#8217;$2&#8221;&#8217;; shift 2;;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>-c)<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>case &#8220;$2&#8221; in<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>&quot;&#8220;)<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>echo C; shift 2;;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>*)<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>echo &#8221;C:&#8217;$2&#8217;&quot;; shift 2;;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>esac;;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>&#8211;)<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>shift; break;;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>*)<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>echo Error; exit 1;;<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>esac<br/>
+<p> O=`getopt -l bb: &#8212; ab:c:: &#8220;$@&#8221;` || exit 1 eval set &#8212; &#8220;$O&#8221; while true; do <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>case &#8220;$1&#8221; in<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-a)<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>echo A; shift;;<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-b|&#8211;bb) echo &#8220;B:&#8217;$2&#8221;&#8217;; shift 2;;<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-c)<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>case &#8220;$2&#8221; in<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&quot;&#8220;)<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>echo C; shift 2;;<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>*)<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>echo &#8221;C:&#8217;$2&#8217;&quot;; shift 2;;<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>esac;;<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&#8211;)<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>shift; break;;<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>*)<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>echo Error; exit 1;;<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>esac<br/>
  done</p>
 <dt><code>getty</code></dt>
 <dd> getty [OPTIONS] BAUD_RATE[,BAUD_RATE]&#8230; TTY [TERMTYPE] </dd>
@@ -953,9 +953,9 @@ MODE is:
 <dt><code>ip</code></dt>
 <dd> ip [OPTIONS] address|route|link|tunnel|neigh|rule [ARGS] </dd>
 <p> OPTIONS := -f[amily] inet|inet6|link | -o[neline] </p>
-<p> ip addr add|del IFADDR dev IFACE | show|flush [dev IFACE] [to PREFIX] ip route list|flush|add|del|change|append|replace|test ROUTE ip link set IFACE [up|down] [arp on|off] [multicast on|off] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[promisc on|off] [mtu NUM] [name NAME] [qlen NUM] [address MAC]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[master IFACE | nomaster]<br/>
- ip tunnel add|change|del|show [NAME] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[mode ipip|gre|sit] [remote ADDR] [local ADDR] [ttl TTL]<br/>
+<p> ip addr add|del IFADDR dev IFACE | show|flush [dev IFACE] [to PREFIX] ip route list|flush|add|del|change|append|replace|test ROUTE ip link set IFACE [up|down] [arp on|off] [multicast on|off] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[promisc on|off] [mtu NUM] [name NAME] [qlen NUM] [address MAC]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[master IFACE | nomaster]<br/>
+ ip tunnel add|change|del|show [NAME] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[mode ipip|gre|sit] [remote ADDR] [local ADDR] [ttl TTL]<br/>
  ip neigh show|flush [to PREFIX] [dev DEV] [nud STATE] ip rule [list] | add|del SELECTOR ACTION</p>
 <dt><code>ipcalc</code></dt>
 <dd> ipcalc [OPTIONS] ADDRESS[/PREFIX] [NETMASK] </dd>
@@ -1055,9 +1055,9 @@ MODE is:
         -F      Same as -f, but dump buffer first
 </pre>
 <dt><code>losetup</code></dt>
-<dd> losetup [-r] [-o OFS] {-f|LOOPDEV} FILE &#8211; associate loop devices <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>losetup -d LOOPDEV &#8211; disassociate<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>losetup -a &#8211; show status<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>losetup -f &#8211; show next free loop device</dd>
+<dd> losetup [-r] [-o OFS] {-f|LOOPDEV} FILE &#8211; associate loop devices <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>losetup -d LOOPDEV &#8211; disassociate<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>losetup -a &#8211; show status<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>losetup -f &#8211; show next free loop device</dd>
 <pre>
         -o OFS  Start OFS bytes into FILE
         -r      Read-only
@@ -1120,8 +1120,8 @@ MODE is:
 <dt><code>mdev</code></dt>
 <dd> mdev [-s] </dd>
 <p> mdev -s is to be run during boot to scan /sys and populate /dev. </p>
-<p> Bare mdev is a kernel hotplug helper. To activate it: <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>echo /sbin/mdev &gt;/proc/sys/kernel/hotplug</p>
-<p> It uses /etc/mdev.conf with lines <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[-][ENV=regex;]&#8230;DEVNAME UID:GID PERM [&gt;|=PATH]|[!] [@|$|*PROG]<br/>
+<p> Bare mdev is a kernel hotplug helper. To activate it: <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>echo /sbin/mdev &gt;/proc/sys/kernel/hotplug</p>
+<p> It uses /etc/mdev.conf with lines <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-][ENV=regex;]&#8230;DEVNAME UID:GID PERM [&gt;|=PATH]|[!] [@|$|*PROG]<br/>
  where DEVNAME is device name regex, <tt>@major</tt>,minor[-minor2], or environment variable regex. A common use of the latter is to load modules for hotplugged devices: </p>
 <pre>
         $MODALIAS=.* 0:0 660 @modprobe &quot;$MODALIAS&quot;
@@ -1552,10 +1552,10 @@ TYPE:
 <dt><code>setpriv</code></dt>
 <dd> setpriv [OPTIONS] PROG [ARGS] </dd>
 <p> Run PROG with different privilege settings </p>
-<p> -d,&#8211;dump<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Show current capabilities<br/>
- &#8211;nnp,&#8211;no-new-privs<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Ignore setuid/setgid bits and file capabilities<br/>
- &#8211;inh-caps CAP,CAP<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Set inheritable capabilities<br/>
- &#8211;ambient-caps CAP,CAP<tt>&nbsp;<wbr>&nbsp;</tt>Set ambient capabilities</p>
+<p> -d,&#8211;dump<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Show current capabilities<br/>
+ &#8211;nnp,&#8211;no-new-privs<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Ignore setuid/setgid bits and file capabilities<br/>
+ &#8211;inh-caps CAP,CAP<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Set inheritable capabilities<br/>
+ &#8211;ambient-caps CAP,CAP<tt>&nbsp;&nbsp;</tt>Set ambient capabilities</p>
 <dt><code>setsid</code></dt>
 <dd> setsid [-c] PROG ARGS </dd>
 <p> Run PROG in a new session. PROG will have no controlling terminal and will not be affected by keyboard signals (^C etc). </p>
@@ -1768,8 +1768,8 @@ not restart it &#8211; pchaitk Send STOP, CONT, HUP, ALRM, INT, TERM, KILL signa
 </pre>
 <dt><code>sync</code></dt>
 <dd> sync [-df] [FILE]&#8230; </dd>
-<p> Write all buffered blocks (in FILEs) to disk <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>-d<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Avoid syncing metadata<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>-f<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Sync filesystems underlying FILEs</p>
+<p> Write all buffered blocks (in FILEs) to disk <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-d<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Avoid syncing metadata<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-f<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Sync filesystems underlying FILEs</p>
 <dt><code>sysctl</code></dt>
 <dd> sysctl -p [-enq] [FILE&#8230;] / [-enqaw] [KEY[=VALUE]]&#8230; </dd>
 <p> Show/set kernel parameters </p>
@@ -1826,11 +1826,11 @@ HOST:PORT(default PORT:514) &#8211; L Log locally and via network(default is net
 <dt><code>tc</code></dt>
 <dd> tc OBJECT CMD [dev STRING] </dd>
 <p> OBJECT: qdisc|class|filter CMD: add|del|change|replace|show </p>
-<p> qdisc [handle QHANDLE] [root|ingress|parent CLASSID] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[[QDISC_KIND] [help|OPTIONS]]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>QDISC_KIND := [p|b]fifo|tbf|prio|cbq|red|etc.<br/>
- qdisc show [dev STRING] [ingress] class [classid CLASSID] [root|parent CLASSID] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[[QDISC_KIND] [help|OPTIONS] ]<br/>
- class show [ dev STRING ] [root|parent CLASSID] filter [pref PRIO] [protocol PROTO] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[root|classid CLASSID] [handle FILTERID]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[[FILTER_TYPE] [help|OPTIONS]]<br/>
+<p> qdisc [handle QHANDLE] [root|ingress|parent CLASSID] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[[QDISC_KIND] [help|OPTIONS]]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>QDISC_KIND := [p|b]fifo|tbf|prio|cbq|red|etc.<br/>
+ qdisc show [dev STRING] [ingress] class [classid CLASSID] [root|parent CLASSID] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[[QDISC_KIND] [help|OPTIONS] ]<br/>
+ class show [ dev STRING ] [root|parent CLASSID] filter [pref PRIO] [protocol PROTO] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[root|classid CLASSID] [handle FILTERID]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[[FILTER_TYPE] [help|OPTIONS]]<br/>
  filter show [dev STRING] [root|parent CLASSID]</p>
 <dt><code>tee</code></dt>
 <dd> tee [-ai] [FILE]&#8230; </dd>
@@ -1916,8 +1916,8 @@ HOST:PORT(default PORT:514) &#8211; L Log locally and via network(default is net
         -s      Squeeze multiple output characters of STRING2 into one character
 </pre>
 <dt><code>traceroute</code></dt>
-<dd> traceroute [-46FIlnrv] [-f 1ST_TTL] [-m MAXTTL] [-q PROBES] [-p PORT] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[-t TOS] [-w WAIT_SEC] [-s SRC_IP] [-i IFACE]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[-z PAUSE_MSEC] HOST [BYTES]</dd>
+<dd> traceroute [-46FIlnrv] [-f 1ST_TTL] [-m MAXTTL] [-q PROBES] [-p PORT] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-t TOS] [-w WAIT_SEC] [-s SRC_IP] [-i IFACE]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-z PAUSE_MSEC] HOST [BYTES]</dd>
 <p> Trace the route to HOST </p>
 <pre>
         -4,-6   Force IP or IPv6 name resolution
@@ -1938,8 +1938,8 @@ HOST:PORT(default PORT:514) &#8211; L Log locally and via network(default is net
         -g IP   Loose source route gateway (8 max)
 </pre>
 <dt><code>traceroute6</code></dt>
-<dd> traceroute6 [-nrv] [-m MAXTTL] [-q PROBES] [-p PORT] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[-t TOS] [-w WAIT_SEC] [-s SRC_IP] [-i IFACE]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>HOST [BYTES]</dd>
+<dd> traceroute6 [-nrv] [-m MAXTTL] [-q PROBES] [-p PORT] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-t TOS] [-w WAIT_SEC] [-s SRC_IP] [-i IFACE]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>HOST [BYTES]</dd>
 <p> Trace the route to HOST </p>
 <pre>
         -n      Print numeric addresses
@@ -1979,8 +1979,8 @@ HOST:PORT(default PORT:514) &#8211; L Log locally and via network(default is net
 <dd> ubirename UBI_DEVICE OLD_VOLNAME NEW_VOLNAME [OLD2 NEW2]&#8230; </dd>
 <p> Rename UBI volumes on UBI_DEVICE</p>
 <dt><code>udhcpc</code></dt>
-<dd> udhcpc [-fbqRB] [-a[MSEC]] [-t N] [-T SEC] [-A SEC/-n] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[-i IFACE] [-s PROG] [-p PIDFILE]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[-oC] [-r IP] [-V VENDOR] [-F NAME] [-x OPT:VAL]&#8230; [-O OPT]&#8230;</dd>
+<dd> udhcpc [-fbqRB] [-a[MSEC]] [-t N] [-T SEC] [-A SEC/-n] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-i IFACE] [-s PROG] [-p PIDFILE]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-oC] [-r IP] [-V VENDOR] [-F NAME] [-x OPT:VAL]&#8230; [-O OPT]&#8230;</dd>
 <p>&#8211; i IFACE Interface to use(default eth0) &#8211; s PROG Run PROG at DHCP events(default / etc / udhcpc / default.script) &#8211; p FILE Create pidfile<br/>
     &#8211; B Request broadcast replies<br/>
     &#8211; t N Send up to N discover packets(default 3) &#8211; T SEC Pause between packets(default 3) &#8211; A SEC Wait if lease is not obtained(default 20) &#8211; n Exit if lease is not obtained<br/>
@@ -2014,7 +2014,7 @@ Signals:<br/>
 </pre>
 <dt><code>uevent</code></dt>
 <dd> uevent [PROG [ARGS]] </dd>
-<p> uevent runs PROG for every netlink notification. PROG&#8216;s environment contains data passed from the kernel. Typical usage (daemon for dynamic device node creation): <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt># uevent mdev &amp; mdev -s</p>
+<p> uevent runs PROG for every netlink notification. PROG&#8216;s environment contains data passed from the kernel. Typical usage (daemon for dynamic device node creation): <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt># uevent mdev &amp; mdev -s</p>
 <dt><code>umount</code></dt>
 <dd> umount [OPTIONS] FILESYSTEM|DIRECTORY </dd>
 <p> Unmount file systems </p>
@@ -2167,9 +2167,9 @@ Signals:<br/>
         -L      Print longest line length
 </pre>
 <dt><code>wget</code></dt>
-<dd> wget [-c|&#8211;continue] [&#8211;spider] [-q|&#8211;quiet] [-O|&#8211;output-document FILE] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[&#8211;header &#8216;header: value&#8217;] [-Y|&#8211;proxy on/off] [-P DIR]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[&#8211;no-check-certificate]<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>[-S|&#8211;server-response] [-U|&#8211;user-agent AGENT] URL&#8230;</dd>
+<dd> wget [-c|&#8211;continue] [&#8211;spider] [-q|&#8211;quiet] [-O|&#8211;output-document FILE] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&#8211;header &#8216;header: value&#8217;] [-Y|&#8211;proxy on/off] [-P DIR]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[&#8211;no-check-certificate]<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[-S|&#8211;server-response] [-U|&#8211;user-agent AGENT] URL&#8230;</dd>
 <p> Retrieve files via HTTP or FTP </p>
 <p>&#8211;spider Only check URL existence : $ ? is 0 if exists&#8211; no &#8211; check &#8211; certificate Don &#8216;t validate the server&#8217; s certificate &#8211; c Continue retrieval of aborted transfer &#8211; q Quiet &#8211; P DIR Save to DIR(default.) &#8211; S Show server response<br/>
                                             &#8211; O FILE Save to FILE(&#8216;-&#8216; for stdout) &#8211; U STR Use STR for User &#8211; Agent header &#8211; Y on / off Use proxy</p>
@@ -2228,7 +2228,7 @@ Signals:<br/>
 <h2>AUTHORS</h2>
 <p> The following people have contributed code to BusyBox whether they know it or not. If you have written code included in BusyBox, you should probably be listed here so you can obtain your bit of eternal glory. If you should be listed here, or the description of what you have done needs more detail, or is incorrect, please send in an update. </p>
 <p> Emanuele Aina &lt;emanuele.aina [at] tiscali.it&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;run-parts </p>
+&nbsp;&nbsp;&nbsp;&nbsp;run-parts </p>
 <p> Erik Andersen &lt;andersen [at] codepoet.org&gt; </p>
 <pre>
     Tons of new stuff, major rewrite of most of the

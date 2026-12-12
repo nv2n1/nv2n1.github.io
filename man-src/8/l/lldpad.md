@@ -79,8 +79,7 @@ description: "lldpad – Link Layer Discovery Protocol (LLDP) agent daemon"
  Copyright(c) 2007-2012 Intel Corporation. Portions of lldpad are based on:</p>
 <dl>
 <dt>hostapd-0.5.7</dt>
-<dd>
-</dd><dt>Copyright</dt>
+<dt>Copyright</dt>
 <dd>(c) 2004-2008, Jouni Malinen &lt;j@w1.fi&gt;</dd></dl>
 <h2>License</h2>
 <p>This program is free software; you can redistribute it and/or modify it under the terms and conditions of the GNU General Public License, version 2, as published by the Free Software Foundation. </p>

@@ -13,8 +13,7 @@ description: "rio_route_add_entry – Add a route entry to a switch routing tabl
 <h2>Arguments</h2>
 <p><i>rdev</i></p>
 <dl>
-<dd>
-</dd><dd>RIO device</dd></dl>
+<dd>RIO device</dd></dl>
 <p> <i>table</i></p>
 <dl>
 <dd>Routing table ID</dd></dl>

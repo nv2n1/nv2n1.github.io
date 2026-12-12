@@ -4,6 +4,7 @@ name: "tcpdmatch"
 section: "8"
 letter: "t"
 url: "/docs/linux/man/8-tcpdmatch/"
+description: "tcpdmatch - tcp wrapper oracle"
 ---
 
 tcpdmatch - tcp wrapper oracle
@@ -52,17 +53,17 @@ The following two arguments are always required:
 To predict how <i>tcpd</i> would handle a telnet request from the local system: 
 
  
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> tcpdmatch in.telnetd localhost 
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; tcpdmatch in.telnetd localhost 
 
  The same request, pretending that hostname lookup failed: 
 
  
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> tcpdmatch in.telnetd 127.0.0.1 
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; tcpdmatch in.telnetd 127.0.0.1 
 
  To predict what tcpd would do when the client name does not match the client address: 
 
  
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> tcpdmatch in.telnetd paranoid 
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; tcpdmatch in.telnetd paranoid 
 
  On some systems, daemon names have no `in.' prefix, or <i>tcpdmatch</i> may need some help to locate the inetd configuration file.
 

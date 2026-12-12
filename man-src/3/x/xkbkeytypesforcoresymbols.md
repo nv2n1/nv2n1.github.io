@@ -11,12 +11,11 @@ description: "XkbKeyTypesForCoreSymbols – Determine the Xkb key types appropri
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>int XkbKeyTypesForCoreSymbols</code> <code>(XkbDescPtr </code><i>xkb</i><code>,</code> <code>int </code><i>map_width</i><code>,</code> <code>KeySym *</code><i>core_syms</i><code>,</code> <code>unsigned int </code><i>protected</i><code>,</code> <code>int *</code><i>types_inout</i><code>,</code> <code>KeySym *</code><i>xkb_syms_rtrn</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; xkb</i></dt>
-<dd>
-</dd><dd>keyboard description in which to place symbols</dd>
+<dd>keyboard description in which to place symbols</dd>
 <dt><i>&#8211; map_width</i></dt>
 <dd>width of core protocol keymap in xkb_syms_rtrn</dd>
 <dt><i>&#8211; core_syms</i></dt>
@@ -35,7 +34,7 @@ description: "XkbKeyTypesForCoreSymbols – Determine the Xkb key types appropri
  XkbTwoLevelIndex
  XkbAlphabeticIndex
  XkbKeypadIndex</pre>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; ONE_LEVEL </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp; ONE_LEVEL </p>
 <p> The ONE_LEVEL key type describes groups that have only one symbol. The default ONE_LEVEL key type has no map entries and does not pay attention to any modifiers. A symbolic representation of this key type could look like the following: </p>
 <pre> type &quot;ONE_LEVEL&quot; {
  modifiers = None;
@@ -51,7 +50,7 @@ description: "XkbKeyTypesForCoreSymbols – Determine the Xkb key types appropri
  level_name[Level1]= &quot;Base&quot;;
  level_name[Level2]= &quot;Shift&quot;;
  };</pre>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp; The description of the TWO_LEVEL key type is stored in the types[XkbTwoLevelIndex] entry of the client key map. </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp; The description of the TWO_LEVEL key type is stored in the types[XkbTwoLevelIndex] entry of the client key map. </p>
 <p> ALPHABETIC </p>
 <p> The ALPHABETIC key type describes groups consisting of two symbols: the lowercase form of a symbol followed by the uppercase form of the same symbol. The default ALPHABETIC type implements locale-sensitive &quot;Shift cancels CapsLock&quot; behavior using both the Shift and Lock modifiers as follows: </p>
 <dl COMPACT>

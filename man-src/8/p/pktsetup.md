@@ -26,7 +26,7 @@ description: "pktsetup – set up and tear down packet device associations"
 <p> </code></p>
 <h2>Example</h2>
 <p>The following commands provide an example of using the packet device. </p>
-<pre><dl><dt></dt><dd>cdrwtool -d /dev/sr0 -q
+<pre><dl><dd>cdrwtool -d /dev/sr0 -q
 pktsetup /dev/pktcdvd0 /dev/sr0
 mount -t udf /dev/pktcdvd0 /mnt
  ...

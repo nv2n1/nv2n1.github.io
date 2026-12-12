@@ -41,8 +41,7 @@ description: "ngmultidec – make ngpice sub-circuit for coupled transmission li
 <dd> Write a usage message to standard error.</dd></dl>
 <h2>EXAMPLE</h2>
 <dl>
-<dt>
-</dt><dd> <code>ngmultidec -n4 -l9e9 -c20e-12 -r5.3 -x5e12 -k0.7 -otest -L5.4 &gt; test.cir</code></dd></dl>
+<dd> <code>ngmultidec -n4 -l9e9 -c20e-12 -r5.3 -x5e12 -k0.7 -otest -L5.4 &gt; test.cir</code></dd></dl>
 <h2>SEE ALSO</h2>
 <pre>
 <i>Efficient Transient Simulation of Lossy Interconnect</i>,

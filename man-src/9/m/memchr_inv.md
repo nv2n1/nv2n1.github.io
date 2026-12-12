@@ -13,8 +13,7 @@ description: "memchr_inv – Find an unmatching character in an area of memory."
 <h2>Arguments</h2>
 <p><i>start</i></p>
 <dl>
-<dd>
-</dd><dd>The memory area</dd></dl>
+<dd>The memory area</dd></dl>
 <p> <i>c</i></p>
 <dl>
 <dd>Find a character other than c</dd></dl>

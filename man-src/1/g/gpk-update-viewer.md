@@ -10,7 +10,7 @@ description: "gpk-update-viewer – GNOME PackageKit Update Viewer"
 
 <p> gpk-update-viewer &#8211; GNOME PackageKit Update Viewer</p>
 <h2>SYNOPSIS</h2>
-<p> <code>gpk-update-viewer</code> [ <code>&#8211;verbose</code> ]</p>
+<p> <code>gpk-update-viewer</code> [ <code>--verbose</code> ]</p>
 <h2>DESCRIPTION</h2>
 <p> This manual page documents briefly the <code>gpk-update-viewer</code> command. </p>
 <p> <code>gpk-update-viewer</code> allows you to view and select updates to install. the system.</p>

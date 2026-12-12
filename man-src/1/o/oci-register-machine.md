@@ -17,8 +17,7 @@ description: "oci-register-machine – Register OCI containers with systemd-mach
 <p> You can disable this service by editing the /etc/oci-register-machine.conf file and setting the disabled field to true. </p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker run -it busybox /bin/sh
 (In different terminal):
@@ -26,8 +25,7 @@ $ machinectl
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 #
 MACHINE                          CLASS     SERVICE

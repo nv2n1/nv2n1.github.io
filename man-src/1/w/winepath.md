@@ -16,13 +16,13 @@ description: "winepath – Tool to convert Unix paths to/from Win32 paths"
 <p> If more than one option is given then the input paths are output in all formats specified, in the order long, short, Unix, Windows. If no option is given the default output is Unix format.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-u</code>,<code>&nbsp;&#8211;unix</dt>
+<dt><code>-u</code>,<code>&nbsp;--unix</dt>
 <dd> converts a Windows path to a Unix path.</dd>
-<dt>-w</code>,<code>&nbsp;&#8211;windows</dt>
+<dt>-w</code>,<code>&nbsp;--windows</dt>
 <dd> converts a Unix path to a long Windows path.</dd>
-<dt>-l</code>,<code>&nbsp;&#8211;long</dt>
+<dt>-l</code>,<code>&nbsp;--long</dt>
 <dd> converts the short Windows path of an existing file or directory to the long format.</dd>
-<dt>-s</code>,<code>&nbsp;&#8211;short</dt>
+<dt>-s</code>,<code>&nbsp;--short</dt>
 <dd> converts the long Windows path of an existing file or directory to the short format.</dd>
 <dt>-0</dt>
 <dd> separate output with \0 character, instead of a newline.  </dd>

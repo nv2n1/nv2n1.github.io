@@ -4,6 +4,7 @@ name: "ncl_agcurv"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_agcurv/"
+description: "AGCURV - Draws a curve in a manner specified by the current values of the control parameters - the primary parameters with default values or with values..."
 ---
 
 AGCURV - Draws a curve in a manner specified by the current values of the control parameters - the primary parameters with default values or with values supplied by the user, and the secondary parameters with values computed by AGSTUP. 
@@ -27,7 +28,7 @@ AGCURV - Draws a curve in a manner specified by the current values of the contro
  Note: If 'INVERT.' is given the value &quot;1.&quot; (in place of its default value &quot;0.&quot;), AGCURV will behave as if the arguments XVEC and IIEX had been interchanged with the arguments YVEC and IIEY, so that X-coordinate values refer to vertical distances, and Y-coordinate values to horizontal distances, on the graph. This parameter affects AGSTUP in a similar manner, thus allowing one to plot &quot;X as a function of Y&quot;.
 </dd><dt>KDSH
 </dt><dd>(an input expression of type INTEGER) specifies the dashed-line pattern to be used in drawing the curve. (Since the routines DASHD, FRSTD, VECTD, and LASTD, in the package Dashline, are used to draw the curve, it may have its own particular dashed-line pattern.) If KDSH is zero, the user is assumed to have done his own call to DASHD; AGCURV will do no such call.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If KDSH is zero, the user is assumed to have done his own call to DASHD; AGCURV will do no such call.
 </dd><dt>&bull;
 </dt><dd>If KDSH is non-zero and negative, the function MOD(-KDSH-1,26)+1 determines which of 26 &quot;alphabetic&quot; patterns is to be used; each of these generates a solid line interrupted by one of the letters of the alphabet. The value 1 implies that an &quot;A&quot; will be used, the value 2 that a &quot;B&quot; will be used, . . . the value 27 that an &quot;A&quot; will be used again, etc.

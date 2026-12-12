@@ -15,15 +15,13 @@ description: "rebuild-jar-repository – rebuild a JAR repository"
 <p> Rebuild a jar repository (built by <code>build-jar-repository</code>) based on the current JVM settings</p>
 <h2>OPTIONS</h2>
 <p> If no option is specified the default action will be to rebuild with symbolic links </p>
-<p> <code>-c, &#8211;copy</code></p>
+<p> <code>-c, --copy</code></p>
 <dl>
-<dt>
-</dt><dd> Copy files.</dd></dl>
-<p> <code>-h, &#8211;hard</code></p>
+<dd> Copy files.</dd></dl>
+<p> <code>-h, --hard</code></p>
 <dl>
-<dt>
-</dt><dd> Create hard links.</dd></dl>
-<p> <code>-s, &#8211;soft, &#8211;symbolic</code> Create symbolic links (default).</p>
+<dd> Create hard links.</dd></dl>
+<p> <code>-s, --soft, --symbolic</code> Create symbolic links (default).</p>
 <h2>EXAMPLES</h2>
 <p> <code>rebuild-jar-repository .</code> &#8211; This will update all links created by <code>build-jar-repository</code> in the current working directory. Updated links will be symbolic links. </p>
 <p> <code>rebuild-jar-repository -h /tmp</code> &#8211; This will update all links created by <code>build-jar-repository</code> in the /tmp directory. Updated links will be hard links.</p>

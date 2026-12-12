@@ -4,6 +4,7 @@ name: "quantlib_multipathgenerator"
 section: "3"
 letter: "q"
 url: "/docs/linux/man/3-quantlib_multipathgenerator/"
+description: "QuantLib::MultiPathGenerator - Generates a multipath from a random number generator."
 ---
 
 QuantLib::MultiPathGenerator - Generates a multipath from a random number generator. 

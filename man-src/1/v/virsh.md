@@ -22,29 +22,29 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <p> The <code>virsh</code> program can be used either to run one <i></i><i>COMMAND</i><i></i> by giving the command and its arguments on the shell command line, or a <i></i><i>COMMAND_STRING</i><i></i> which is a single shell argument consisting of multiple <i></i><i>COMMAND</i><i></i> actions and their arguments joined with whitespace, and separated by semicolons between commands. Within <i></i><i>COMMAND_STRING</i><i></i>, virsh understands the same single, double, and backslash escapes as the shell, although you must add another layer of shell escaping in creating the single shell argument. If no command is given in the command line, <code>virsh</code> will then start a minimal interpreter waiting for your commands, and the <code>quit</code> command will then exit the program. </p>
 <p> The <code>virsh</code> program understands the following <i></i><i>OPTIONS</i><i></i>.</p>
 <dl>
-<dt><code>-c</code>, <code>&#8211;connect</code> <i></i><i>URI</i><i></i></dt>
+<dt><code>-c</code>, <code>--connect</code> <i></i><i>URI</i><i></i></dt>
 <dd> Connect to the specified <i></i><i>URI</i><i></i>, as if by the <code>connect</code> command, instead of the default connection.</dd>
-<dt><code>-d</code>, <code>&#8211;debug</code> <i></i><i>LEVEL</i><i></i></dt>
+<dt><code>-d</code>, <code>--debug</code> <i></i><i>LEVEL</i><i></i></dt>
 <dd> Enable debug messages at integer <i></i><i>LEVEL</i><i></i> and above. <i></i><i>LEVEL</i><i></i> can range from 0 to 4 (default). See the documentation of <code>VIRSH_DEBUG</code> environment variable below for the description of each <i></i><i>LEVEL</i><i></i>.</dd>
-<dt><code>-e</code>, <code>&#8211;escape</code> <i>string</i></dt>
+<dt><code>-e</code>, <code>--escape</code> <i>string</i></dt>
 <dd> Set alternative escape sequence for <i>console</i> command. By default, telnet&#8217;s <code>^]</code> is used. Allowed characters when using hat notation are: alphabetic character, @, [, ], \, ^, _.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Ignore all other arguments, and behave as if the <code>help</code> command were given instead.</dd>
-<dt><code>-k</code>, <code>&#8211;keepalive-interval</code> <i></i><i>INTERVAL</i><i></i></dt>
+<dt><code>-k</code>, <code>--keepalive-interval</code> <i></i><i>INTERVAL</i><i></i></dt>
 <dd> Set an <i></i><i>INTERVAL</i><i></i> (in seconds) for sending keepalive messages to check whether connection to the server is still alive. Setting the interval to 0 disables client keepalive mechanism.</dd>
-<dt><code>-K</code>, <code>&#8211;keepalive-count</code> <i></i><i>COUNT</i><i></i></dt>
+<dt><code>-K</code>, <code>--keepalive-count</code> <i></i><i>COUNT</i><i></i></dt>
 <dd> Set a number of times keepalive message can be sent without getting an answer from the server without marking the connection dead. There is no effect to this setting in case the <i></i><i>INTERVAL</i><i></i> is set to 0.</dd>
-<dt><code>-l</code>, <code>&#8211;log</code> <i></i><i>FILE</i><i></i></dt>
+<dt><code>-l</code>, <code>--log</code> <i></i><i>FILE</i><i></i></dt>
 <dd> Output logging details to <i></i><i>FILE</i><i></i>.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Avoid extra informational messages.</dd>
-<dt><code>-r</code>, <code>&#8211;readonly</code></dt>
+<dt><code>-r</code>, <code>--readonly</code></dt>
 <dd> Make the initial connection read-only, as if by the <i>&#8211;readonly</i> option of the <code>connect</code> command.</dd>
-<dt><code>-t</code>, <code>&#8211;timing</code></dt>
+<dt><code>-t</code>, <code>--timing</code></dt>
 <dd> Output elapsed time information for each command.</dd>
-<dt><code>-v</code>, <code>&#8211;version[=short]</code></dt>
+<dt><code>-v</code>, <code>--version[=short]</code></dt>
 <dd> Ignore all other arguments, and prints the version of the libvirt library virsh is coming from</dd>
-<dt><code>-V</code>, <code>&#8211;version=long</code></dt>
+<dt><code>-V</code>, <code>--version=long</code></dt>
 <dd> Ignore all other arguments, and prints the version of the libvirt library virsh is coming from and which options and driver are compiled in.</dd></dl>
 <h2>NOTES</h2>
 <p> Most <code>virsh</code> operations rely upon the libvirt library being able to connect to an already running libvirtd service. This can usually be done using the command <code>service libvirtd start</code>. </p>
@@ -52,19 +52,19 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <p> Most <code>virsh</code> commands act synchronously, except maybe shutdown, setvcpus and setmem. In those cases the fact that the <code>virsh</code> program returned, may not mean the action is complete and you must poll periodically to detect that the guest completed the operation. </p>
 <p> <code>virsh</code> strives for backward compatibility. Although the <code>help</code> command only lists the preferred usage of a command, if an older version of <code>virsh</code> supported an alternate spelling of a command or option (such as <i>&#8211;tunnelled</i> instead of <i>&#8211;tunneled</i>), then scripts using that older spelling will continue to work. </p>
 <p> Several <code>virsh</code> commands take an optionally scaled integer; if no scale is provided, then the default is listed in the command (for historical reasons, some commands default to bytes, while other commands default to kibibytes). The following case-insensitive suffixes can be used to select a specific scale:<br/>
-&nbsp;<wbr>&nbsp;<wbr>b, byte&nbsp;<wbr>&nbsp;<wbr>byte&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1<br/>
-&nbsp;<wbr>&nbsp;<wbr>KB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>kilobyte&nbsp;<wbr>&nbsp;<wbr>1,000<br/>
-&nbsp;<wbr>&nbsp;<wbr>k, KiB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>kibibyte&nbsp;<wbr>&nbsp;<wbr>1,024<br/>
-&nbsp;<wbr>&nbsp;<wbr>MB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>megabyte&nbsp;<wbr>&nbsp;<wbr>1,000,000<br/>
-&nbsp;<wbr>&nbsp;<wbr>M, MiB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>mebibyte&nbsp;<wbr>&nbsp;<wbr>1,048,576<br/>
-&nbsp;<wbr>&nbsp;<wbr>GB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gigabyte&nbsp;<wbr>&nbsp;<wbr>1,000,000,000<br/>
-&nbsp;<wbr>&nbsp;<wbr>G, GiB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>gibibyte&nbsp;<wbr>&nbsp;<wbr>1,073,741,824<br/>
-&nbsp;<wbr>&nbsp;<wbr>TB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>terabyte&nbsp;<wbr>&nbsp;<wbr>1,000,000,000,000<br/>
-&nbsp;<wbr>&nbsp;<wbr>T, TiB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>tebibyte&nbsp;<wbr>&nbsp;<wbr>1,099,511,627,776<br/>
-&nbsp;<wbr>&nbsp;<wbr>PB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>petabyte&nbsp;<wbr>&nbsp;<wbr>1,000,000,000,000,000<br/>
-&nbsp;<wbr>&nbsp;<wbr>P, PiB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>pebibyte&nbsp;<wbr>&nbsp;<wbr>1,125,899,906,842,624<br/>
-&nbsp;<wbr>&nbsp;<wbr>EB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>exabyte&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1,000,000,000,000,000,000<br/>
-&nbsp;<wbr>&nbsp;<wbr>E, EiB&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>exbibyte&nbsp;<wbr>&nbsp;<wbr>1,152,921,504,606,846,976</p>
+&nbsp;&nbsp;b, byte&nbsp;&nbsp;byte&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<br/>
+&nbsp;&nbsp;KB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;kilobyte&nbsp;&nbsp;1,000<br/>
+&nbsp;&nbsp;k, KiB&nbsp;&nbsp;&nbsp;kibibyte&nbsp;&nbsp;1,024<br/>
+&nbsp;&nbsp;MB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;megabyte&nbsp;&nbsp;1,000,000<br/>
+&nbsp;&nbsp;M, MiB&nbsp;&nbsp;&nbsp;mebibyte&nbsp;&nbsp;1,048,576<br/>
+&nbsp;&nbsp;GB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gigabyte&nbsp;&nbsp;1,000,000,000<br/>
+&nbsp;&nbsp;G, GiB&nbsp;&nbsp;&nbsp;gibibyte&nbsp;&nbsp;1,073,741,824<br/>
+&nbsp;&nbsp;TB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;terabyte&nbsp;&nbsp;1,000,000,000,000<br/>
+&nbsp;&nbsp;T, TiB&nbsp;&nbsp;&nbsp;tebibyte&nbsp;&nbsp;1,099,511,627,776<br/>
+&nbsp;&nbsp;PB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;petabyte&nbsp;&nbsp;1,000,000,000,000,000<br/>
+&nbsp;&nbsp;P, PiB&nbsp;&nbsp;&nbsp;pebibyte&nbsp;&nbsp;1,125,899,906,842,624<br/>
+&nbsp;&nbsp;EB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exabyte&nbsp;&nbsp;&nbsp;1,000,000,000,000,000,000<br/>
+&nbsp;&nbsp;E, EiB&nbsp;&nbsp;&nbsp;exbibyte&nbsp;&nbsp;1,152,921,504,606,846,976</p>
 <h2>GENERIC COMMANDS</h2>
 <p> The following commands are generic i.e. not specific to a domain.</p>
 <dl>
@@ -99,8 +99,7 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <dd> Will print out the major version info about what this built from. If <i>&#8211;daemon</i> is specified then the version of the libvirt daemon is included in the output.</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> <code>Example</code> </dd>
+<dd> <code>Example</code> </dd>
 <pre>
  $ virsh version
  Compiled against library: libvirt 1.2.3
@@ -137,8 +136,7 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <dd> connect to a local linux container</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> To find the currently used URI, check the <i>uri</i> command documented below. </p>
 <p> For remote access see the documentation page at &lt;<a rel="nofollow" href="http://libvirt.org/uri.html">http://libvirt.org/uri.html</a>&gt; on how to make URIs. The <i>&#8211;readonly</i> option allows for read-only connection</dd></dl>
 <dt><code>uri</code></dt>
@@ -163,7 +161,7 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <p> <code>Note</code>: Currently the &#8220;shared memory service&#8221; only means KSM (Kernel Samepage Merging).</p>
 <dt><code>capabilities</code></dt>
 <dd> Print an XML document describing the capabilities of the hypervisor we are currently connected to. This includes a section on the host capabilities in terms of CPU and features, and a set of description for each kind of guest which can be virtualized. For a more complete description see:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;<a rel="nofollow" href="http://libvirt.org/formatcaps.html">http://libvirt.org/formatcaps.html</a>&gt; The XML also show the NUMA topology information if available.</dd>
+&nbsp;&nbsp;&lt;<a rel="nofollow" href="http://libvirt.org/formatcaps.html">http://libvirt.org/formatcaps.html</a>&gt; The XML also show the NUMA topology information if available.</dd>
 <dt><code>domcapabilities</code> [<i>virttype</i>] [<i>emulatorbin</i>] [<i>arch</i>] [<i>machine</i>]</dt>
 <dd> Print an XML document describing the domain capabilities for the hypervisor we are connected to using information either sourced from an existing domain or taken from the <code>virsh capabilities</code> output. This may be useful if you intend to create a new domain and are curious if for instance it could make use of VFIO by creating a domain for the hypervisor with a specific emulator and architecture. </dd>
 <p> Each hypervisor will have different requirements regarding which options are required and which are optional. A hypervisor can support providing a default value for any of the options. </p>
@@ -175,10 +173,10 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <dd> Prints information about existing domains. If no options are specified it prints out information about running domains. </dd>
 <p> An example format for the list is as follows: </p>
 <p> <code>virsh</code> list<br/>
-&nbsp;<wbr>&nbsp;<wbr>Id&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Name&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>State<br/>
-&nbsp;<wbr>&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;-<br/>
-&nbsp;<wbr>&nbsp;<wbr>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Domain-0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>running<br/>
-&nbsp;<wbr>&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>fedora&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>paused </p>
+&nbsp;&nbsp;Id&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;State<br/>
+&nbsp;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;-<br/>
+&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Domain-0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;running<br/>
+&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fedora&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;paused </p>
 <p> Name is the name of the domain. ID the domain numeric id. State is the run state (see below). </p>
 <p> <code>STATES</code> </p>
 <p> The State field lists what state each domain is currently in. A domain can be in one of the following possible states:</p>
@@ -200,8 +198,7 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <dd> The domain has been suspended by guest power management, e.g. entered into s3 state.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Normally only active domains are listed. To list inactive domains specify <i>&#8211;inactive</i> or <i>&#8211;all</i> to list both active and inactive domains. </p>
 <p> To further filter the list of domains you may specify one or more of filtering flags supported by the <code>list</code> command. These flags are grouped by function. Specifying one or more flags from a group enables the filter group. Note that some combinations of flags may yield no results. Supported filtering flags and groups:</p>
 </dd><dl>
@@ -217,8 +214,7 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <dd> Domains that have snapshot images can be listed using flag <i>&#8211;with-snapshot</i>, domains without a snapshot <i>&#8211;without-snapshot</i>.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> When talking to older servers, this command is forced to use a series of API calls with an inherent race, where a domain might not be listed or might appear more than once if it changed state between calls while the list was being collected. Newer servers do not have this problem. </p>
 <p> If <i>&#8211;managed-save</i> is specified, then domains that have managed save state (only possible if they are in the <code>shut off</code> state, so you need to specify <i>&#8211;inactive</i> or <i>&#8211;all</i> to actually list them) will instead show as <code>saved</code> in the listing. This flag is usable only with the default <i>&#8211;table</i> output. Note that this flag does not filter the list of domains. </p>
 <p> If <i>&#8211;name</i> is specified, domain names are printed instead of the table formatted one per line. If <i>&#8211;uuid</i> is specified domain&#8217;s UUID&#8216;s are printed instead of names. Flag <i>&#8211;table</i> specifies that the legacy table-formatted output should be used. This is the default. </p>
@@ -226,10 +222,10 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <p> If <i>&#8211;title</i> is specified, then the short domain description (title) is printed in an extra column. This flag is usable only with the default <i>&#8211;table</i> output. </p>
 <p> Example: </p>
 <p> <code>virsh</code> list &#8211;title<br/>
-&nbsp;<wbr>&nbsp;<wbr>Id&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Name&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>State&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Title<br/>
-&nbsp;<wbr>&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8211;<br/>
-&nbsp;<wbr>&nbsp;<wbr>0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Domain-0&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>running&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Mailserver 1<br/>
-&nbsp;<wbr>&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>fedora&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>paused</dd></dl>
+&nbsp;&nbsp;Id&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;State&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Title<br/>
+&nbsp;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8211;<br/>
+&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Domain-0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;running&nbsp;&nbsp;&nbsp;&nbsp;Mailserver 1<br/>
+&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fedora&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;paused</dd></dl>
 <dt><code>freecell</code> [{ [<i>&#8211;cellno</i>] <code>cellno</code> | <i>&#8211;all</i> }]</dt>
 <dd> Prints the available amount of memory on the machine or within a NUMA cell. The freecell command can provide one of three different displays of available memory on the machine depending on the options specified. With no options, it displays the total free memory on the machine. With the &#8211;all option, it displays the free memory in each cell and the total free memory on the machine. Finally, with a numeric argument or with &#8211;cellno plus a cell number it will display the free memory for the specified cell only.</dd>
 <dt><code>freepages</code> [{ [<i>&#8211;cellno</i>] <i>cellno</i> [<i>&#8211;pagesize</i>] <i>pagesize</i> | <i>&#8211;all</i> }]</dt>
@@ -279,16 +275,16 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <p> Use <i>&#8211;human</i> for a more human readable output. </p>
 <p> Availability of these fields depends on hypervisor. Unsupported fields are missing from the output. Other fields may appear if communicating with a newer version of libvirtd. </p>
 <p> <code>Explanation of fields</code> (fields appear in the following order):<br/>
-&nbsp;<wbr>&nbsp;<wbr>rd_req&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; count of read operations<br/>
-&nbsp;<wbr>&nbsp;<wbr>rd_bytes&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; count of read bytes<br/>
-&nbsp;<wbr>&nbsp;<wbr>wr_req&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; count of write operations<br/>
-&nbsp;<wbr>&nbsp;<wbr>wr_bytes&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; count of written bytes<br/>
-&nbsp;<wbr>&nbsp;<wbr>errs&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; error count<br/>
-&nbsp;<wbr>&nbsp;<wbr>flush_operations&nbsp;<wbr>&nbsp;<wbr>&#8211; count of flush operations<br/>
-&nbsp;<wbr>&nbsp;<wbr>rd_total_times&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; total time read operations took&nbsp;<wbr>(ns)<br/>
-&nbsp;<wbr>&nbsp;<wbr>wr_total_times&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; total time write operations took&nbsp;<wbr>(ns)<br/>
-&nbsp;<wbr>&nbsp;<wbr>flush_total_times &#8211; total time flush operations took&nbsp;<wbr>(ns)<br/>
-&nbsp;<wbr>&lt;&#8211; other fields provided by hypervisor &#8211;&gt;</p>
+&nbsp;&nbsp;rd_req&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; count of read operations<br/>
+&nbsp;&nbsp;rd_bytes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; count of read bytes<br/>
+&nbsp;&nbsp;wr_req&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; count of write operations<br/>
+&nbsp;&nbsp;wr_bytes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; count of written bytes<br/>
+&nbsp;&nbsp;errs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; error count<br/>
+&nbsp;&nbsp;flush_operations&nbsp;&nbsp;&#8211; count of flush operations<br/>
+&nbsp;&nbsp;rd_total_times&nbsp;&nbsp;&nbsp;&nbsp;&#8211; total time read operations took&nbsp;(ns)<br/>
+&nbsp;&nbsp;wr_total_times&nbsp;&nbsp;&nbsp;&nbsp;&#8211; total time write operations took&nbsp;(ns)<br/>
+&nbsp;&nbsp;flush_total_times &#8211; total time flush operations took&nbsp;(ns)<br/>
+&nbsp;&lt;&#8211; other fields provided by hypervisor &#8211;&gt;</p>
 <dt><code>domifaddr</code> <i>domain</i> [<i>interface</i>] [<i>&#8211;full</i>] [<i>&#8211;source lease|agent</i>]</dt>
 <dd> Get a list of interfaces of a running domain along with their IP and MAC addresses, or limited output just for one interface if <i>interface</i> is specified. Note that <i>interface</i> can be driver dependent, it can be the name within guest OS or the name you would see in domain XML. Moreover, the whole command may require a guest agent to be configured for the queried domain under some drivers, notably qemu. If <i>&#8211;full</i> is specified, the interface name is always displayed when the interface has multiple addresses or alias, otherwise it only displays the interface name for the first address, and &#8220;-&#8221; for the others. The <i>&#8211;source</i> argument specifies what data source to use for the addresses, currently one of &#8216;lease&#8217; to read DHCP leases, or &#8216;agent&#8217; to query the guest OS via an agent. If unspecified, &#8216;lease&#8217; is the default.</dd>
 <dt><code>domifstat</code> <i>domain</i> <i>interface-device</i></dt>
@@ -307,16 +303,16 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <dd> Get memory stats for a running domain. </dd>
 <p> Availability of these fields depends on hypervisor. Unsupported fields are missing from the output. Other fields may appear if communicating with a newer version of libvirtd. </p>
 <p> <code>Explanation of fields</code>:<br/>
-&nbsp;<wbr>&nbsp;<wbr>swap_in&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; The amount of data read from swap space&nbsp;<wbr>(in kB)<br/>
-&nbsp;<wbr>&nbsp;<wbr>swap_out&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; The amount of memory written out to swap space&nbsp;<wbr>(in kB)<br/>
-&nbsp;<wbr>&nbsp;<wbr>major_fault&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; The number of page faults where disk&nbsp;<wbr>IO&nbsp;<wbr>was required<br/>
-&nbsp;<wbr>&nbsp;<wbr>minor_fault&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; The number of other page faults<br/>
-&nbsp;<wbr>&nbsp;<wbr>unused&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; The amount of memory left unused by the system&nbsp;<wbr>(in kB)<br/>
-&nbsp;<wbr>&nbsp;<wbr>available&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; The amount of usable memory as seen by the domain&nbsp;<wbr>(in kB)<br/>
-&nbsp;<wbr>&nbsp;<wbr>actual&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; Current balloon value&nbsp;<wbr>(in&nbsp;<wbr>KB)<br/>
-&nbsp;<wbr>&nbsp;<wbr>rss&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; Resident Set Size of the running domain&#8217;s process&nbsp;<wbr>(in kB)<br/>
-&nbsp;<wbr>&nbsp;<wbr>usable&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; The amount of memory which can be reclaimed by balloon without causing host swapping (in KB)<br/>
-&nbsp;<wbr>&nbsp;<wbr>last-update&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; Timestamp of the last update of statistics&nbsp;<wbr>(in seconds) </p>
+&nbsp;&nbsp;swap_in&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; The amount of data read from swap space&nbsp;(in kB)<br/>
+&nbsp;&nbsp;swap_out&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; The amount of memory written out to swap space&nbsp;(in kB)<br/>
+&nbsp;&nbsp;major_fault&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; The number of page faults where disk&nbsp;IO&nbsp;was required<br/>
+&nbsp;&nbsp;minor_fault&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; The number of other page faults<br/>
+&nbsp;&nbsp;unused&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; The amount of memory left unused by the system&nbsp;(in kB)<br/>
+&nbsp;&nbsp;available&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; The amount of usable memory as seen by the domain&nbsp;(in kB)<br/>
+&nbsp;&nbsp;actual&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Current balloon value&nbsp;(in&nbsp;KB)<br/>
+&nbsp;&nbsp;rss&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Resident Set Size of the running domain&#8217;s process&nbsp;(in kB)<br/>
+&nbsp;&nbsp;usable&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; The amount of memory which can be reclaimed by balloon without causing host swapping (in KB)<br/>
+&nbsp;&nbsp;last-update&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Timestamp of the last update of statistics&nbsp;(in seconds) </p>
 <p> For QEMU/KVM with a memory balloon, setting the optional <i>&#8211;period</i> to a value larger than 0 in seconds will allow the balloon driver to return additional statistics which will be displayed by subsequent <code>dommemstat</code> commands. Setting the <i>&#8211;period</i> to 0 will stop the balloon driver collection, but does not clear the statistics in the balloon driver. Requires at least QEMU/KVM 1.5 to be running on the host. </p>
 <p> The <i>&#8211;live</i>, <i>&#8211;config</i>, and <i>&#8211;current</i> flags are only valid when using the <i>&#8211;period</i> option in order to set the collection period for the balloon driver. If <i>&#8211;live</i> is specified, only the running guest collection period is affected. If <i>&#8211;config</i> is specified, affect the next boot of a persistent guest. If <i>&#8211;current</i> is specified, affect the current guest state. </p>
 <p> Both <i>&#8211;live</i> and <i>&#8211;config</i> flags may be given, but <i>&#8211;current</i> is exclusive. If no flag is specified, behavior is different depending on the guest state.</p>
@@ -608,8 +604,7 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <dd> peer2peer migration: the <i>desturi</i> is an address of the target host as seen from the source machine.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> When <i>migrateuri</i> is not specified, libvirt will automatically determine the hypervisor specific URI.  Some hypervisors, including QEMU, have an optional &#8220;migration_host&#8221; configuration parameter (useful when the host has multiple network interfaces). If this is unspecified, libvirt determines a name by looking up the target host&#8217;s configured hostname. </p>
 <p> There are a few scenarios where specifying <i>migrateuri</i> may help:</p>
 </dd><dl>
@@ -621,8 +616,7 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <dd> The firewall restricts what ports are available. When libvirt generates a migration URI, it will pick a port number using hypervisor specific rules. Some hypervisors only require a single port to be open in the firewalls, while others require a whole range of port numbers. In the latter case <i>migrateuri</i> might be specified to choose a specific port number outside the default range in order to comply with local firewall policies.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> See &lt;<a rel="nofollow" href="http://libvirt.org/migration.html#uris">http://libvirt.org/migration.html#uris</a>&gt; for more details on migration URIs. </p>
 <p> Optional <i>graphicsuri</i> overrides connection parameters used for automatically reconnecting a graphical clients at the end of migration. If omitted, libvirt will compute the parameters based on target host IP address. In case the client does not have a direct access to the network virtualization hosts are connected to and needs to connect through a proxy, <i>graphicsuri</i> may be used to specify the address the client should connect to. The URI is formed as follows: </p>
 <p>protocol: // hostname[:port]/[?parameters]</p>
@@ -684,8 +678,7 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <p> except that it does some error checking. </p>
 <p> The editor used can be supplied by the <tt>$VISUAL</tt> or <tt>$EDITOR</tt> environment variables, and defaults to <tt>&quot;vi&quot;</tt>.</p>
 <dt><code>schedinfo</code> <i>domain</i> [[<i>&#8211;config</i>] [<i>&#8211;live</i>] | [<i>&#8211;current</i>]] [[<i>&#8211;set</i>] <code>parameter=value</code>]&#8230;</dt>
-<dd>
-</dd><dt><code>schedinfo</code> [<i>&#8211;weight</i> <code>number</code>] [<i>&#8211;cap</i> <code>number</code>] <i>domain</i></dt>
+<dt><code>schedinfo</code> [<i>&#8211;weight</i> <code>number</code>] [<i>&#8211;cap</i> <code>number</code>] <i>domain</i></dt>
 <dd> Allows you to show (and set) the domain scheduler parameters. The parameters available for each hypervisor are: </dd>
 <p> LXC (posix scheduler) : cpu_shares, vcpu_period, vcpu_quota </p>
 <p> QEMU/KVM (posix scheduler): cpu_shares, vcpu_period, vcpu_quota, emulator_period, emulator_quota, iothread_quota, iothread_period </p>
@@ -724,13 +717,12 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <dd> The numeric values are those defined by the RFB extension for sending raw keycodes. These are a variant on the XT codeset, but extended keycodes have the low bit of the second byte set, instead of the high bit of the first byte. No symbolic names are provided.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>Examples</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>send three strokes&nbsp;<wbr>&#8216;k&#8217;,&nbsp;<wbr>&#8216;e&#8217;,&nbsp;<wbr>&#8216;y&#8217;, using xt codeset. these<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>are all pressed simultaneously and may be received by the guest<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>in random order<br/>
-&nbsp;<wbr>&nbsp;<wbr>virsh send-key dom &#8211;codeset xt 37 18 21 </p>
+&nbsp;&nbsp;#&nbsp;send three strokes&nbsp;&#8216;k&#8217;,&nbsp;&#8216;e&#8217;,&nbsp;&#8216;y&#8217;, using xt codeset. these<br/>
+&nbsp;&nbsp;#&nbsp;are all pressed simultaneously and may be received by the guest<br/>
+&nbsp;&nbsp;#&nbsp;in random order<br/>
+&nbsp;&nbsp;virsh send-key dom &#8211;codeset xt 37 18 21 </p>
 <pre>
   # send one stroke 'right-ctrl+C'
   virsh send-key dom KEY_RIGHTCTRL KEY_C
@@ -757,10 +749,10 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 </pre>
 <p> The symbol name may optionally be prefixed with &#8216;sig&#8217; or &#8216;sig_&#8217; and may be in uppercase or lowercase. </p>
 <p> <code>Examples</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>virsh send-process-signal myguest 1 15<br/>
-&nbsp;<wbr>&nbsp;<wbr>virsh send-process-signal myguest 1 term<br/>
-&nbsp;<wbr>&nbsp;<wbr>virsh send-process-signal myguest 1 sigterm<br/>
-&nbsp;<wbr>&nbsp;<wbr>virsh send-process-signal myguest 1&nbsp;<wbr>SIG_HUP</p>
+&nbsp;&nbsp;virsh send-process-signal myguest 1 15<br/>
+&nbsp;&nbsp;virsh send-process-signal myguest 1 term<br/>
+&nbsp;&nbsp;virsh send-process-signal myguest 1 sigterm<br/>
+&nbsp;&nbsp;virsh send-process-signal myguest 1&nbsp;SIG_HUP</p>
 <dt><code>setmem</code> <i>domain</i> <code>size</code> [[<i>&#8211;config</i>] [<i>&#8211;live</i>] | [<i>&#8211;current</i>]]</dt>
 <dd> Change the memory allocation for a guest domain. If <i>&#8211;live</i> is specified, perform a memory balloon of a running guest. If <i>&#8211;config</i> is specified, affect the next boot of a persistent guest. If <i>&#8211;current</i> is specified, affect the current guest state. Both <i>&#8211;live</i> and <i>&#8211;config</i> flags may be given, but <i>&#8211;current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor. </dd>
 <p> <i>size</i> is a scaled integer (see <code>NOTES</code> above); it defaults to kibibytes (blocks of 1024 bytes) unless you provide a suffix (and the older option name <i>&#8211;kilobytes</i> is available as a deprecated synonym) . Libvirt rounds up to the nearest kibibyte. Some hypervisors require a larger granularity than KiB, and requests that are not an even multiple will be rounded up. For example, vSphere/ESX rounds the parameter up to mebibytes (1024 kibibytes). </p>
@@ -791,69 +783,68 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <dd> The guaranteed minimum memory allocation for the guest.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Specifying -1 as a value for these limits is interpreted as unlimited.</dd></dl>
 <dt><code>perf</code> <i>domain</i> [<i>&#8211;enable</i> <code>eventSpec</code>] [<i>&#8211;disable</i> <code>eventSpec</code>] [[<i>&#8211;config</i>] [<i>&#8211;live</i>] | [<i>&#8211;current</i>]]</dt>
 <dd> Get the current perf events setting or enable/disable specific perf events for a guest domain. </dd>
 <p> Perf is a performance analyzing tool in Linux, and it can instrument CPU performance counters, tracepoints, kprobes, and uprobes (dynamic tracing). Perf supports a list of measurable events, and can measure events coming from different sources. For instance, some event are pure kernel counters, in this case they are called software events, including context-switches, minor-faults, etc.. Now dozens of events from different sources can be supported by perf. </p>
 <p> Currently only QEMU/KVM supports this command. The <i>&#8211;enable</i> and <i>&#8211;disable</i> option combined with <code>eventSpec</code> can be used to enable or disable specific performance event. <code>eventSpec</code> is a string list of one or more events separated by commas. Valid event names are as follows: </p>
 <p> <code>Valid perf event names</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>cmt&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; A PQos&nbsp;<wbr>(Platform Qos)&nbsp;<wbr>feature to monitor the<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>usage of cache by applications running on the<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>mbmt&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; Provides a way to monitor the total system<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>memory bandwidth between one level of cache<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>and another.<br/>
-&nbsp;<wbr>&nbsp;<wbr>mbml&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; Provides a way to limit the amount of data<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(bytes/s)&nbsp;<wbr>send through the memory controller<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>on the socket.<br/>
-&nbsp;<wbr>&nbsp;<wbr>cache_misses&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; Provides the count of cache misses by<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>applications running on the platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>cache_references &#8211; Provides the count of cache hits by<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>applications running on th e platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>instructions&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; Provides the count of instructions executed<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>by applications running on the platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>cpu_cycles&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; Provides the count of cpu cycles<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(total/elapsed). May be used with<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>instructions in order to get a cycles<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>per instruction.<br/>
-&nbsp;<wbr>&nbsp;<wbr>branch_instructions &#8211; Provides the count of branch instructions<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>executed by applications running on the<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>branch_misses&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; Provides the count of branch misses executed<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>by applications running on the platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>bus_cycles&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; Provides the count of bus cycles executed<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>by applications running on the platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>stalled_cycles_frontend &#8211; Provides the count of stalled cpu<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>cycles in the frontend of the<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>instruction processor pipeline by<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>applications running on the platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>stalled_cycles_backend &#8211; Provides the count of stalled cpu<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>cycles in the backend of the<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>instruction processor pipeline by<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>applications running on the platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>ref_cpu_cycles&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211;&nbsp;<wbr>&nbsp;<wbr>Provides the count of total cpu cycles<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>not affected by&nbsp;<wbr>CPU&nbsp;<wbr>frequency scaling by<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>applications running on the platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>cpu_clock &#8211; Provides the cpu clock time consumed by<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>applications running on the platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>task_clock &#8211; Provides the task clock time consumed by<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>applications running on the platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>page_faults &#8211; Provides the count of page faults by<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>applications running on the platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>context_switches &#8211; Provides the count of context switches<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>by applications running on the platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>cpu_migrations &#8211; Provides the count cpu migrations by<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>applications running on the platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>page_faults_min &#8211; Provides the count minor page faults<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>by applications running on the platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>page_faults_maj &#8211; Provides the count major page faults<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>by applications running on the platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>alignment_faults &#8211; Provides the count alignment faults<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>by applications running on the platform.<br/>
-&nbsp;<wbr>&nbsp;<wbr>emulation_faults &#8211; Provides the count emulation faults<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>by applications running on the platform. </p>
+&nbsp;&nbsp;cmt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; A PQos&nbsp;(Platform Qos)&nbsp;feature to monitor the<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;usage of cache by applications running on the<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;platform.<br/>
+&nbsp;&nbsp;mbmt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Provides a way to monitor the total system<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;memory bandwidth between one level of cache<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and another.<br/>
+&nbsp;&nbsp;mbml&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Provides a way to limit the amount of data<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(bytes/s)&nbsp;send through the memory controller<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;on the socket.<br/>
+&nbsp;&nbsp;cache_misses&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Provides the count of cache misses by<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on the platform.<br/>
+&nbsp;&nbsp;cache_references &#8211; Provides the count of cache hits by<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on th e platform.<br/>
+&nbsp;&nbsp;instructions&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Provides the count of instructions executed<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by applications running on the platform.<br/>
+&nbsp;&nbsp;cpu_cycles&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Provides the count of cpu cycles<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(total/elapsed). May be used with<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;instructions in order to get a cycles<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;per instruction.<br/>
+&nbsp;&nbsp;branch_instructions &#8211; Provides the count of branch instructions<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;executed by applications running on the<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;platform.<br/>
+&nbsp;&nbsp;branch_misses&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Provides the count of branch misses executed<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by applications running on the platform.<br/>
+&nbsp;&nbsp;bus_cycles&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Provides the count of bus cycles executed<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by applications running on the platform.<br/>
+&nbsp;&nbsp;stalled_cycles_frontend &#8211; Provides the count of stalled cpu<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cycles in the frontend of the<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;instruction processor pipeline by<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on the platform.<br/>
+&nbsp;&nbsp;stalled_cycles_backend &#8211; Provides the count of stalled cpu<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cycles in the backend of the<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;instruction processor pipeline by<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on the platform.<br/>
+&nbsp;&nbsp;ref_cpu_cycles&nbsp;&nbsp;&nbsp;&#8211;&nbsp;&nbsp;Provides the count of total cpu cycles<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;not affected by&nbsp;CPU&nbsp;frequency scaling by<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on the platform.<br/>
+&nbsp;&nbsp;cpu_clock &#8211; Provides the cpu clock time consumed by<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on the platform.<br/>
+&nbsp;&nbsp;task_clock &#8211; Provides the task clock time consumed by<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on the platform.<br/>
+&nbsp;&nbsp;page_faults &#8211; Provides the count of page faults by<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on the platform.<br/>
+&nbsp;&nbsp;context_switches &#8211; Provides the count of context switches<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by applications running on the platform.<br/>
+&nbsp;&nbsp;cpu_migrations &#8211; Provides the count cpu migrations by<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on the platform.<br/>
+&nbsp;&nbsp;page_faults_min &#8211; Provides the count minor page faults<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by applications running on the platform.<br/>
+&nbsp;&nbsp;page_faults_maj &#8211; Provides the count major page faults<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by applications running on the platform.<br/>
+&nbsp;&nbsp;alignment_faults &#8211; Provides the count alignment faults<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by applications running on the platform.<br/>
+&nbsp;&nbsp;emulation_faults &#8211; Provides the count emulation faults<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by applications running on the platform. </p>
 <p> <code>Note</code>: The statistics can be retrieved using the <code>domstats</code> command using the <i>&#8211;perf</i> flag. </p>
 <p> If <i>&#8211;live</i> is specified, affect a running guest. If <i>&#8211;config</i> is specified, affect the next boot of a persistent guest. If <i>&#8211;current</i> is specified, affect the current guest state. Both <i>&#8211;live</i> and <i>&#8211;config</i> flags may be given, but <i>&#8211;current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor.</p>
 <dt><code>blkiotune</code> <i>domain</i> [<i>&#8211;weight</i> <code>weight</code>] [<i>&#8211;device-weights</i> <code>device-weights</code>] [<i>&#8211;device-read-iops-sec</i> <code>device-read-iops-sec</code>] [<i>&#8211;device-write-iops-sec</i> <code>device-write-iops-sec</code>] [<i>&#8211;device-read-bytes-sec</i> <code>device-read-bytes-sec</code>] [<i>&#8211;device-write-bytes-sec</i> <code>device-write-bytes-sec</code>] [[<i>&#8211;config</i>] [<i>&#8211;live</i>] | [<i>&#8211;current</i>]]</dt>
@@ -893,9 +884,9 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <dd> Moves a domain out of the suspended state. This will allow a previously suspended domain to now be eligible for scheduling by the underlying hypervisor.</dd>
 <dt><code>dompmsuspend</code> <i>domain</i> <i>target</i> [<i>&#8211;duration</i>]</dt>
 <dd> Suspend a running domain into one of these states (possible <i>target</i> values):<br/>
-&nbsp;<wbr>mem equivalent of S3&nbsp;<wbr>ACPI&nbsp;<wbr>state<br/>
-&nbsp;<wbr>disk equivalent of S4&nbsp;<wbr>ACPI&nbsp;<wbr>state<br/>
-&nbsp;<wbr>hybrid&nbsp;<wbr>RAM&nbsp;<wbr>is saved to disk but not powered off </dd>
+&nbsp;mem equivalent of S3&nbsp;ACPI&nbsp;state<br/>
+&nbsp;disk equivalent of S4&nbsp;ACPI&nbsp;state<br/>
+&nbsp;hybrid&nbsp;RAM&nbsp;is saved to disk but not powered off </dd>
 <p> The <i>&#8211;duration</i> argument specifies number of seconds before the domain is woken up after it was suspended (see also <code>dompmwakeup</code>). Default is 0 for unlimited suspend time. (This feature isn&#8217;t currently supported by any hypervisor driver and 0 should be used.). </p>
 <p> Note that this command requires a guest agent configured and running in the domain&#8217;s guest OS. </p>
 <p> Beware that at least for QEMU, the domain&#8217;s process will be terminated when target disk is used and a new process will be launched when libvirt is asked to wake up the domain. As a result of this, any runtime changes, such as device hotplug or memory settings, are lost unless such changes were made with <i>&#8211;config</i> flag.</p>
@@ -983,35 +974,31 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <p> <code>type</code> can be one of the:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd> <i>network</i> to indicate connection via a libvirt virtual network, </dd>
+<dd> <i>network</i> to indicate connection via a libvirt virtual network, </dd>
 <p> <i>bridge</i> to indicate connection via a bridge device on the host, </p>
 <p> <i>direct</i> to indicate connection directly to one of the host&#8217;s network interfaces or bridges, </p>
 <p> <i>hostdev</i> to indicate connection using a passthrough of PCI device on the host.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code>source</code> indicates the source of the connection. The source depends on the type of the interface: </p>
 </dd><dl>
-<dt>
-</dt><dd> <i>network</i> name of the virtual network, </dd>
+<dd> <i>network</i> name of the virtual network, </dd>
 <p> <i>bridge</i> the name of the bridge device, </p>
 <p> <i>direct</i> the name of the host&#8217;s interface or bridge, </p>
 <p> <i>hostdev</i> the PCI address of the host&#8217;s interface formatted as domain:bus:slot.function.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
-<p> <code>&#8211;target</code> is used to specify the tap/macvtap device to be used to connect the domain to the source. Names starting with &#8216;vnet&#8217; are considered as auto-generated and are blanked out/regenerated each time the interface is attached. </p>
-<p> <code>&#8211;mac</code> specifies the MAC address of the network interface; if a MAC address is not given, a new address will be automatically generated (and stored in the persistent configuration if &#8220;&#8211;config&#8221; is given on the command line). </p>
-<p> <code>&#8211;script</code> is used to specify a path to a custom script to be called while attaching to a bridge &#8211; this will be called instead of the default script not in addition to it. This is valid only for interfaces of <i>bridge</i> type and only for Xen domains. </p>
-<p> <code>&#8211;model</code> specifies the network device model to be presented to the domain. </p>
-<p> <code>&#8211;inbound</code> and <code>&#8211;outbound</code> control the bandwidth of the interface. At least one from the <i>average</i>, <i>floor</i> pair must be specified. The other two <i>peak</i> and <i>burst</i> are optional, so &#8220;average,peak&#8221;, &#8220;average,,burst&#8221;, &#8220;average,,,floor&#8221;, &#8220;average&#8221; and &#8220;,,,floor&#8221; are also legal. Values for <i>average</i>, <i>floor</i> and <i>peak</i> are expressed in kilobytes per second, while <i>burst</i> is expressed in kilobytes in a single burst at <i>peak</i> speed as described in the Network XML documentation at &lt;<a rel="nofollow" href="http://libvirt.org/formatnetwork.html#elementQoS">http://libvirt.org/formatnetwork.html#elementQoS</a>&gt;. </p>
-<p> <code>&#8211;managed</code> is usable only for <i>hostdev</i> type and tells libvirt that the interface should be managed, which means detached and reattached from/to the host by libvirt. </p>
-<p> If <code>&#8211;print-xml</code> is specified, then the XML of the interface that would be attached is printed instead. </p>
-<p> If <code>&#8211;live</code> is specified, affect a running domain. If <code>&#8211;config</code> is specified, affect the next startup of a persistent domain. If <code>&#8211;current</code> is specified, affect the current domain state. Both <code>&#8211;live</code> and <code>&#8211;config</code> flags may be given, but <code>&#8211;current</code> is exclusive. When no flag is specified legacy API is used whose behavior depends on the hypervisor driver. </p>
-<p> For compatibility purposes, <code>&#8211;persistent</code> behaves like <code>&#8211;config</code> for an offline domain, and like <code>&#8211;live</code> <code>&#8211;config</code> for a running domain. </p>
+<dd>
+<p> <code>--target</code> is used to specify the tap/macvtap device to be used to connect the domain to the source. Names starting with &#8216;vnet&#8217; are considered as auto-generated and are blanked out/regenerated each time the interface is attached. </p>
+<p> <code>--mac</code> specifies the MAC address of the network interface; if a MAC address is not given, a new address will be automatically generated (and stored in the persistent configuration if &#8220;&#8211;config&#8221; is given on the command line). </p>
+<p> <code>--script</code> is used to specify a path to a custom script to be called while attaching to a bridge &#8211; this will be called instead of the default script not in addition to it. This is valid only for interfaces of <i>bridge</i> type and only for Xen domains. </p>
+<p> <code>--model</code> specifies the network device model to be presented to the domain. </p>
+<p> <code>--inbound</code> and <code>--outbound</code> control the bandwidth of the interface. At least one from the <i>average</i>, <i>floor</i> pair must be specified. The other two <i>peak</i> and <i>burst</i> are optional, so &#8220;average,peak&#8221;, &#8220;average,,burst&#8221;, &#8220;average,,,floor&#8221;, &#8220;average&#8221; and &#8220;,,,floor&#8221; are also legal. Values for <i>average</i>, <i>floor</i> and <i>peak</i> are expressed in kilobytes per second, while <i>burst</i> is expressed in kilobytes in a single burst at <i>peak</i> speed as described in the Network XML documentation at &lt;<a rel="nofollow" href="http://libvirt.org/formatnetwork.html#elementQoS">http://libvirt.org/formatnetwork.html#elementQoS</a>&gt;. </p>
+<p> <code>--managed</code> is usable only for <i>hostdev</i> type and tells libvirt that the interface should be managed, which means detached and reattached from/to the host by libvirt. </p>
+<p> If <code>--print-xml</code> is specified, then the XML of the interface that would be attached is printed instead. </p>
+<p> If <code>--live</code> is specified, affect a running domain. If <code>--config</code> is specified, affect the next startup of a persistent domain. If <code>--current</code> is specified, affect the current domain state. Both <code>--live</code> and <code>--config</code> flags may be given, but <code>--current</code> is exclusive. When no flag is specified legacy API is used whose behavior depends on the hypervisor driver. </p>
+<p> For compatibility purposes, <code>--persistent</code> behaves like <code>--config</code> for an offline domain, and like <code>--live</code> <code>--config</code> for a running domain. </p>
 <p> <code>Note</code>: the optional target value is the name of a device to be created as the back-end on the node. If not provided a device named &#8220;vnetN&#8221; or &#8220;vifN&#8221; will be created automatically.</dd></dl>
 <dt><code>detach-device</code> <i>domain</i> <i></i><i>FILE</i><i></i> [[[<i>&#8211;live</i>] [<i>&#8211;config</i>] | [<i>&#8211;current</i>]] | [<i>&#8211;persistent</i>]]</dt>
 <dd> Detach a device from the domain, takes the same kind of XML descriptions as command <code>attach-device</code>. For passthrough host devices, see also <code>nodedev-reattach</code>, needed if the device does not use managed mode. </dd>
@@ -1265,26 +1252,26 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <dt><code>vol-wipe</code> [<i>&#8211;pool</i> <i>pool-or-uuid</i>] [<i>&#8211;algorithm</i> <i>algorithm</i>] <i>vol-name-or-key-or-path</i></dt>
 <dd> Wipe a volume, ensure data previously on the volume is not accessible to future reads. <i>&#8211;pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. <i>vol-name-or-key-or-path</i> is the name or key or path of the volume to wipe. It is possible to choose different wiping algorithms instead of re-writing volume with zeroes. This can be done via <i>&#8211;algorithm</i> switch. </dd>
 <p> <code>Supported algorithms</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>zero&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; 1-pass all zeroes<br/>
-&nbsp;<wbr>&nbsp;<wbr>nnsa&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; 4-pass&nbsp;<wbr>NNSA&nbsp;<wbr>Policy Letter&nbsp;<wbr>NAP-14.1-C&nbsp;<wbr>(XVI-8)&nbsp;<wbr>for<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>sanitizing removable and non-removable hard disks:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>random x2, 0x00, verify.<br/>
-&nbsp;<wbr>&nbsp;<wbr>dod&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; 4-pass DoD 5220.22-M section 8-306 procedure for<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>sanitizing removable and non-removable rigid<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>disks: random, 0x00, 0xff, verify.<br/>
-&nbsp;<wbr>&nbsp;<wbr>bsi&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; 9-pass method recommended by the German Center of<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Security in Information Technologies<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>(<a rel="nofollow" href="http://www.bsi.bund.de">http://www.bsi.bund.de</a>):&nbsp;<wbr>0xff, 0xfe, 0xfd, 0xfb,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0xf7, 0xef, 0xdf, 0xbf, 0x7f.<br/>
-&nbsp;<wbr>&nbsp;<wbr>gutmann&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; The canonical 35-pass sequence described in<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Gutmann&#8217;s paper.<br/>
-&nbsp;<wbr>&nbsp;<wbr>schneier&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; 7-pass method described by Bruce Schneier in<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8220;Applied Cryptography&#8221;&nbsp;<wbr>(1996): 0x00, 0xff,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>random x5.<br/>
-&nbsp;<wbr>&nbsp;<wbr>pfitzner7&nbsp;<wbr>&nbsp;<wbr>&#8211; Roy Pfitzner&#8217;s 7-random-pass method: random x7.<br/>
-&nbsp;<wbr>&nbsp;<wbr>pfitzner33 &#8211; Roy Pfitzner&#8217;s 33-random-pass method: random x33.<br/>
-&nbsp;<wbr>&nbsp;<wbr>random&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; 1-pass pattern: random.<br/>
-&nbsp;<wbr>&nbsp;<wbr>trim&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; 1-pass trimming the volume using&nbsp;<wbr>TRIM&nbsp;<wbr>or&nbsp;<wbr>DISCARD </p>
+&nbsp;&nbsp;zero&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; 1-pass all zeroes<br/>
+&nbsp;&nbsp;nnsa&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; 4-pass&nbsp;NNSA&nbsp;Policy Letter&nbsp;NAP-14.1-C&nbsp;(XVI-8)&nbsp;for<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sanitizing removable and non-removable hard disks:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;random x2, 0x00, verify.<br/>
+&nbsp;&nbsp;dod&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; 4-pass DoD 5220.22-M section 8-306 procedure for<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sanitizing removable and non-removable rigid<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;disks: random, 0x00, 0xff, verify.<br/>
+&nbsp;&nbsp;bsi&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; 9-pass method recommended by the German Center of<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Security in Information Technologies<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<a rel="nofollow" href="http://www.bsi.bund.de">http://www.bsi.bund.de</a>):&nbsp;0xff, 0xfe, 0xfd, 0xfb,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0xf7, 0xef, 0xdf, 0xbf, 0x7f.<br/>
+&nbsp;&nbsp;gutmann&nbsp;&nbsp;&nbsp;&nbsp;&#8211; The canonical 35-pass sequence described in<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gutmann&#8217;s paper.<br/>
+&nbsp;&nbsp;schneier&nbsp;&nbsp;&nbsp;&#8211; 7-pass method described by Bruce Schneier in<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8220;Applied Cryptography&#8221;&nbsp;(1996): 0x00, 0xff,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;random x5.<br/>
+&nbsp;&nbsp;pfitzner7&nbsp;&nbsp;&#8211; Roy Pfitzner&#8217;s 7-random-pass method: random x7.<br/>
+&nbsp;&nbsp;pfitzner33 &#8211; Roy Pfitzner&#8217;s 33-random-pass method: random x33.<br/>
+&nbsp;&nbsp;random&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; 1-pass pattern: random.<br/>
+&nbsp;&nbsp;trim&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; 1-pass trimming the volume using&nbsp;TRIM&nbsp;or&nbsp;DISCARD </p>
 <p> <code>Note</code>: The <tt>&quot;scrub&quot;</tt> binary will be used to handle the &#8216;nnsa&#8217;, &#8216;dod&#8217;, &#8216;bsi&#8217;, &#8216;gutmann&#8217;, &#8216;schneier&#8217;, &#8216;pfitzner7&#8217; and &#8216;pfitzner33&#8217; algorithms. The availability of the algorithms may be limited by the version of the <tt>&quot;scrub&quot;</tt> binary installed on the host. The &#8216;zero&#8217; algorithm will write zeroes to the entire volume. For some volumes, such as sparse or rbd volumes, this may result in completely filling the volume with zeroes making it appear to be completely full. As an alternative, the &#8216;trim&#8217; algorithm does not overwrite all the data in a volume, rather it expects the storage driver to be able to discard all bytes in a volume. It is up to the storage driver to handle how the discarding occurs. Not all storage drivers or volume types can support &#8216;trim&#8217;.</p>
 <dt><code>vol-dumpxml</code> [<i>&#8211;pool</i> <i>pool-or-uuid</i>] <i>vol-name-or-key-or-path</i></dt>
 <dd> Output the volume information as an XML dump to stdout. <i>&#8211;pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. <i>vol-name-or-key-or-path</i> is the name or key or path of the volume to output the XML of.</dd>
@@ -1339,9 +1326,9 @@ virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
 <dd> Create a snapshot for domain <i>domain</i> with the given &lt;name&gt; and &lt;description&gt;; if either value is omitted, libvirt will choose a value. If <i>&#8211;print-xml</i> is specified, then XML appropriate for <i>snapshot-create</i> is output, rather than actually creating a snapshot. Otherwise, if <i>&#8211;halt</i> is specified, the domain will be left in an inactive state after the snapshot is created, and if <i>&#8211;disk-only</i> is specified, the snapshot will not include vm state. </dd>
 <p> The <i>&#8211;memspec</i> option can be used to control whether a checkpoint is internal or external. The <i>&#8211;memspec</i> flag is mandatory, followed by a <code>memspec</code> of the form <code>[file=]name[,snapshot=type]</code>, where type can be <code>no</code>, <code>internal</code>, or <code>external</code>. To include a literal comma in <code>file=name</code>, escape it with a second comma. <i>&#8211;memspec</i> cannot be used together with <i>&#8211;disk-only</i>. </p>
 <p> The <i>&#8211;diskspec</i> option can be used to control how <i>&#8211;disk-only</i> and external checkpoints create external files. This option can occur multiple times, according to the number of &lt;disk&gt; elements in the domain xml. Each &lt;diskspec&gt; is in the form <code>disk[,snapshot=type][,driver=type][,file=name]</code>. A <i>diskspec</i> must be provided for disks backed by block devices as libvirt doesn&#8217;t auto-generate file names for those. To include a literal comma in <code>disk</code> or in <code>file=name</code>, escape it with a second comma. A literal <i>&#8211;diskspec</i> must precede each <code>diskspec</code> unless all three of <i>domain</i>, <i>name</i>, and <i>description</i> are also present. For example, a diskspec of &#8220;vda,snapshot=external,file=/path/to,,new&#8221; results in the following XML:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;disk name=&#8217;vda&#8217;&nbsp;<wbr>snapshot=&#8217;external&#8217;&gt;<br/>
-&nbsp;<wbr>&lt;source file=&#8217;/path/to,new&#8217;/&gt;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&lt;/disk&gt; </p>
+&nbsp;&nbsp;&lt;disk name=&#8217;vda&#8217;&nbsp;snapshot=&#8217;external&#8217;&gt;<br/>
+&nbsp;&lt;source file=&#8217;/path/to,new&#8217;/&gt;<br/>
+&nbsp;&nbsp;&lt;/disk&gt; </p>
 <p> If <i>&#8211;reuse-external</i> is specified, and the domain XML or <i>diskspec</i> option requests an external snapshot with a destination of an existing file, then the destination must exist and be pre-created with correct format and metadata. The file is then reused; otherwise, a snapshot is refused to avoid losing contents of the existing files. </p>
 <p> If <i>&#8211;quiesce</i> is specified, libvirt will try to use guest agent to freeze and unfreeze domain&#8217;s mounted file systems. However, if domain has no guest agent, snapshot creation will fail. Currently, this requires <i>&#8211;disk-only</i> to be passed as well. </p>
 <p> If <i>&#8211;no-metadata</i> is specified, then the snapshot data is created, but any metadata is immediately discarded (that is, libvirt does not treat the snapshot as current, and cannot revert to the snapshot unless <code>snapshot-create</code> is later used to teach libvirt about the metadata again). This flag is incompatible with <i>&#8211;print-xml</i>. </p>
@@ -1410,8 +1397,7 @@ virsh snapshot - dumpxml dom name &gt; snapshot.xml
 <dt><code>qemu-attach</code> <i>pid</i></dt>
 <dd> Attach an externally launched QEMU process to the libvirt QEMU driver. The QEMU process must have been created with a monitor connection using the UNIX driver. Ideally the process will also have had the &#8216;-name&#8217; argument specified.</dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
      $ qemu-kvm -cdrom ~/demo.iso \
          -monitor unix:/tmp/demo,server,nowait \
@@ -1422,8 +1408,7 @@ virsh snapshot - dumpxml dom name &gt; snapshot.xml
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Not all functions of libvirt are expected to work reliably after attaching to an externally launched QEMU process. There may be issues with the guest ABI changing upon migration and device hotplug or hotunplug may not work. The attached environment should be considered primarily read-only.</dd></dl>
 <dt><code>qemu-monitor-command</code> <i>domain</i> { [<i>&#8211;hmp</i>] | [<i>&#8211;pretty</i>] } <i>command</i>&#8230;</dt>
 <dd> Send an arbitrary monitor command <i>command</i> to domain <i>domain</i> through the qemu monitor. The results of the command will be printed on stdout. If <i>&#8211;hmp</i> is passed, the command is considered to be a human monitor command and libvirt will automatically convert it into QMP if needed. In that case the result will also be converted back from QMP.  If <i>&#8211;pretty</i> is given, and the monitor uses QMP, then the output will be pretty-printed. If more than one argument is provided for <i>command</i>, they are concatenated with a space in between before passing the single command to the monitor.</dd>
@@ -1491,8 +1476,7 @@ virsh snapshot - dumpxml dom name &gt; snapshot.xml
 <p> Messages at level ERROR</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For further information about debugging options consult &lt;<a rel="nofollow" href="http://libvirt.org/logging.html">http://libvirt.org/logging.html</a>&gt;</dd></dl>
 </dl>
 <h2>BUGS</h2>

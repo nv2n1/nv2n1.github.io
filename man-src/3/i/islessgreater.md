@@ -23,8 +23,7 @@ int isunordered(x, y);
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> All functions described here:</p>
 <dl>
-<dt>
-</dt><dd> _ISOC99_SOURCE || _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L</dd></dl>
+<dd> _ISOC99_SOURCE || _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> The normal relational operations (like <code>&lt;</code>, &quot;less than&quot;) fail if one of the operands is NaN. This will cause an exception. To avoid this, C99 defines the macros listed below. </p>
 <p> These macros are guaranteed to evaluate their arguments only once. The arguments must be of real floating-point type (note: do not pass integer values as arguments to these macros, since the arguments will <i>not</i> be promoted to real-floating types).</p>

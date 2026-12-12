@@ -34,16 +34,16 @@ description: "shorewall.conf – Shorewall global configuration file"
 <p> The following options may be set in shorewall.conf. </p>
 <p> <code>ACCEPT_DEFAULT=</code>{<i>action</i>|<i>macro</i>|<code>none</code>}</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>DROP_DEFAULT=</code>{<i>action</i>|<i>macro</i>|<code>none</code>}</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>REJECT_DEFAULT=</code>{<i>action</i>|<i>macro</i>|<code>none</code>}</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>QUEUE_DEFAULT=</code>{<i>action</i>|<i>macro</i>|<code>none</code>}</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>NFQUEUE_DEFAULT=</code>{<i>action</i>|<i>macro</i>|<code>none</code>}</p>
 <dl>
 <dd>In earlier Shorewall versions, a &quot;default action&quot; for DROP and REJECT policies was specified in the file /usr/share/shorewall/actions.std. </dd>
@@ -52,7 +52,7 @@ description: "shorewall.conf – Shorewall global configuration file"
 <p> The value applied to these may be:</p>
 <dl>
 <dd>a) The name of an<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>action</i>.</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>action</i>.</dd>
 <dd>b) <code>None</code> or <code>none</code> The default values are:</dd>
 <dd>DROP_DEFAULT=&quot;Drop&quot;</dd>
 <dd>REJECT_DEFAULT=&quot;Reject&quot;</dd>
@@ -251,7 +251,7 @@ net all DROP info</pre>
 <p> If the LOGFORMAT value contains the substring lq%drq then the logging rule number is calculated and formatted in that position; if that substring is not included then the rule number is not included. If not supplied or supplied as empty (LOGFORMAT=&quot;&quot;) then lqShorewall:%s:%s:rq is assumed.</dl>
 <p> <code>LOGBURST=</code>[<i>burst</i>]</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>LOGRATE=</code>[<i>rate</i>/{<code>minute</code>|<code>second</code>}]</p>
 <dl>
 <dd>These parameters set the match rate and initial burst size for logged packets. Please see <a href="/docs/linux/man/8-iptables/">iptables</a>(8) for a description of the behavior of these parameters (the iptables option &#8211;limit is set by LOGRATE and &#8211;limit-burst is set by LOGBURST). If both parameters are set empty, no rate-limiting will occur. If you supply one of these, then you should also supply the other. </dd>
@@ -363,26 +363,26 @@ net all DROP info</pre>
 <dd>This option is included for compatibility with older Shorewall releases. Its setting has no effect.</dd></dl>
 <p> <code>RCP_COMMAND=&quot;</code><i>command</i><code>&quot;</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>RSH_COMMAND=&quot;</code><i>command</i><code>&quot;</code></p>
 <dl>
 <dd>Eariler generations of Shorewall Lite required that remote root login via ssh be enabled in order to use the <code>load</code> and <code>reload</code> commands. Beginning with release 3.9.5, you may define an alternative means for accessing the remote firewall system. In that release, two new options were added to shorewall.conf:.IP &quot;&quot; 4 RSH_COMMAND</dd>
 <dl>
 <dd>RCP_COMMAND The default values for these are as follows:.IP &quot;&quot; 4 RSH_COMMAND: ssh ${root}@${system} ${command}</dd>
 <dd>RCP_COMMAND: scp ${files}<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>${root}@${system}:${destination} Shell variables that will be set when the commands are envoked are as follows:.IP &quot;&quot; 4 <i>root</i> &#8211; root user. Normally<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><code>root</code>&nbsp;<wbr>but may be overridden using the&nbsp;<wbr>&#8216;-r&#8217;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>option.</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${root}@${system}:${destination} Shell variables that will be set when the commands are envoked are as follows:.IP &quot;&quot; 4 <i>root</i> &#8211; root user. Normally<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>root</code>&nbsp;but may be overridden using the&nbsp;&#8216;-r&#8217;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;option.</dd>
 <dd><i>system</i> &#8211; The name/IP address<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>of the remote firewall system.</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;of the remote firewall system.</dd>
 <dd><i>command</i> &#8211; For RSH_COMMAND,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>the command to be executed on the firewall system.</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the command to be executed on the firewall system.</dd>
 <dd><i>files</i> &#8211; For RCP_COMMAND, a<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>space-separated list of files to be copied to the remote<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>firewall system.</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;space-separated list of files to be copied to the remote<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;firewall system.</dd>
 <dd><i>destination</i> &#8211; The directory<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>on the remote system that the files are to be copied<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>into.</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;on the remote system that the files are to be copied<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;into.</dd></dl>
 </dl>
 <p> <code>REQUIRE_INTERFACE=</code>[<code>Yes</code>|<code>No</code>]</p>
 <dl>
@@ -474,16 +474,16 @@ net all DROP info</pre>
 <p> Values are:</p>
 <dl>
 <dd>0 &#8211; Silent. You may make it more verbose using the -v<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>option</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;option</dd>
 <dd>1 &#8211; Major progress messages displayed</dd>
 <dd>2 &#8211; All progress messages displayed (pre Shorewall-3.2.0<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>behavior) If not specified, then 2 is assumed.</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;behavior) If not specified, then 2 is assumed.</dd></dl>
 </dl>
 <p> <code>WIDE_TC_MARKS=</code>{<code>Yes</code>|<code>No</code>}</p>
 <dl>
 <dd>When set to No (the default), traffic shaping marks are 8 bytes wide (possible values are 1-255). When WIDE_TC_MARKS=Yes, traffic shaping marks are 14 bytes wide (values 1-16383). The setting of WIDE_TC_MARKS also has an effect on the HIGH_ROUTE_MARKS option (see above). </dd>
 <p> Note From Shorewall 2.5.0 onware, this option is deprecated in favor of the TC_BITS option.</dl>
-<p> <code>ZONE2ZONE</code>={<code>2</code>|<code>&#8211;</code>}</p>
+<p> <code>ZONE2ZONE</code>={<code>2</code>|<code>--</code>}</p>
 <dl>
 <dd>Added in Shorewall 4.4.4. This option determines how Shorewall constructs chain names involving zone names and/or &#8216;all&#8217;. The default is &#8216;2&#8217; (e.g., fw2net).</dd></dl>
 <h2>Files</h2>

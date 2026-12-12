@@ -54,7 +54,7 @@ Protected Attributes</code></pre>
 <h3>sc::ShmMessageGrp::ShmMessageGrp (const <code>Ref</code>&lt; <code>KeyVal</code> &gt; &amp;)</h3>
 <p>The <code>ShmMessageGrp</code> <code>KeyVal</code> constructor takes a single keyword that specifies the number of processors. Here is an example of a <code>ParsedKeyVal</code> input that creates a <code>ShmMessageGrp</code> that runs on four processors: </p>
 <pre> message&lt;ShmMessageGrp&gt;: n = 4</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Member Function Documentation</h2>
 <h3><code>Ref</code>&lt;<code>MessageGrp</code>&gt; sc::ShmMessageGrp::clone (void) [virtual]</h3>
 <p>Returns a copy of this <code>MessageGrp</code> specialization that provides an independent communication context. </p>

@@ -13,8 +13,7 @@ description: "ccw_device_clear – terminate I/O request processing"
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>target ccw device</dd></dl>
+<dd>target ccw device</dd></dl>
 <p> <i>intparm</i></p>
 <dl>
 <dd>interruption parameter; value is only used if no I/O is outstanding, otherwise the intparm associated with the I/O request is returned</dd></dl>

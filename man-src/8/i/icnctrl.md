@@ -41,7 +41,7 @@ description: "icnctrl – configure ICN ISDN adaptor"
 <dt><code>load </code><i>boot-code</i><i>firmware</i><code> [</code><i>firmware2</i><code>]</code></dt>
 <dd>downloads the firmware into the card and starts operation. Using this command, after loading the icn-module into kernel-space the first real access to the hardware is done. Therefore the <code>io</code> action above, should be used before, if the hardware settings are different from the default settings. Usually the images are located in <i>@DATADIR@</i>. The boot-code is named <i>loadpg.bin</i>. The firmware depends on the D-channel protocol of the ISDN line. For German 1TR6-lines, the firmware is named <i>pc_1t_ca.bin</i>. For Euro-ISDN-lines, it is named <i>pc_eu_ca.bin</i>. When loading an ICN-4B, <code>two</code> firmware parameters have to be supplied. The first firmware is used for the upper S0 connector, the second firmware is used for the lower S0 connector (towards the card&#8217;s slot connector).</dd>
 <dt><code>dump</code></dt>
-<dd>is available if the program is configured using the <code>&#8211;enable-dump</code> option only. The contents of internal driver variables is dumped on stdout.</dd></dl>
+<dd>is available if the program is configured using the <code>--enable-dump</code> option only. The contents of internal driver variables is dumped on stdout.</dd></dl>
 <h2>Files</h2>
 <dl>
 <dt><i>@DATADIR@/loadpg.bin</i></dt>

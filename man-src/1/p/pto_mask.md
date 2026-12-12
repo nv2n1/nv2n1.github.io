@@ -21,11 +21,11 @@ description: "pto_mask – Apply a mask"
 <dl>
 <dt><code>-o</code> | &#8211;output=file.pto</dt>
 <dd> Output Hugin PTO file. Default: &lt;filename&gt;_mask.pto</dd>
-<dt><code>&#8211;mask=filename [at] imgNr</code></dt>
+<dt><code>--mask=filename [at] imgNr</code></dt>
 <dd> Read the mask from the file and assign to given image</dd>
-<dt><code>&#8211;rotate=CLOCKWISE|90|COUNTERCLOCKWISE|-90</code></dt>
+<dt><code>--rotate=CLOCKWISE|90|COUNTERCLOCKWISE|-90</code></dt>
 <dd> Rotates the mask clock- or counterclockwise</dd>
-<dt><code>&#8211;process=CLIP|SCALE|PROP_SCALE</code></dt>
+<dt><code>--process=CLIP|SCALE|PROP_SCALE</code></dt>
 <dd> Specify how the mask should be modified if the mask is created for an image with different size </dd>
 <pre>
    * CLIP: clipping (Default)

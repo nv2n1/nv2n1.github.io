@@ -4,6 +4,7 @@ name: "get_options"
 section: "9"
 letter: "g"
 url: "/docs/linux/man/9-get_options/"
+description: "get_options - Parse a string into a list of integers"
 ---
 
 get_options - Parse a string into a list of integers
@@ -15,7 +16,7 @@ get_options - Parse a string into a list of integers
 <h2>Arguments</h2>
 
 <i>str</i>
-<dl><dd></dd><dd>String to be parsed</dd></dl>
+<dl><dd>String to be parsed</dd></dl>
  
 
  <i>nints</i>

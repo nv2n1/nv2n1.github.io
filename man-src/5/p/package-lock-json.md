@@ -11,8 +11,7 @@ description: "package-lock.json – A manifestation of the manifest"
 <h3>Description</h3>
 <p><code>package-lock.json</code> is automatically generated for any operations where npm modifies either the <code>node_modules</code> tree, or <code>package.json</code>. It describes the exact tree that was generated, such that subsequent installs are able to generate identical trees, regardless of intermediate dependency updates. This file is intended to be committed into source repositories, and serves various purposes:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>Describe a single representation of a dependency tree such that teammates, deployments, and continuous integration are guaranteed to install exactly the same dependencies.</dd>
 <dt>&bull;</dt>
@@ -37,8 +36,7 @@ description: "package-lock.json – A manifestation of the manifest"
 <h3>version</h3>
 <p>This is a specifier that uniquely identifies this package and should be usable in fetching a new copy of it.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>bundled dependencies: Regardless of source, this is a version number that is purely for informational purposes.</dd>
 <dt>&bull;</dt>
@@ -55,8 +53,7 @@ description: "package-lock.json – A manifestation of the manifest"
 <h3>integrity</h3>
 <p>This is a Standard Subresource Integrity <i><a rel="nofollow" href="https://w3c.github.io/webappsec/specs/subresourceintegrity/">https://w3c.github.io/webappsec/specs/subresourceintegrity/</a></i> for this resource.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>For bundled dependencies this is not included, regardless of source.</dd>
 <dt>&bull;</dt>
@@ -70,8 +67,7 @@ description: "package-lock.json – A manifestation of the manifest"
 </dl>
 <h3>resolved</h3>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>For bundled dependencies this is not included, regardless of source.</dd>
 <dt>&bull;</dt>
@@ -89,8 +85,7 @@ description: "package-lock.json – A manifestation of the manifest"
 <p>The dependencies of this dependency, exactly as at the top level.</p>
 <h3>See also</h3>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>npm help shrinkwrap</dd>
 <dt>&bull;</dt>

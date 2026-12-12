@@ -47,12 +47,9 @@ mirmon[-v][-q][-t timeout][-c conf][-get all | update | url url]
 <p> A config file can be specified with the -c option. If -c is not used, the program looks for a config file in</p>
 <dl>
 <dt>* <code>./mirmon.conf</code></dt>
-<dd>
-</dd><dt>* <code>$HOME/.mirmon.conf</code></dt>
-<dd>
-</dd><dt>* <code>/etc/mirmon.conf</code></dt>
-<dd>
-</dd></dl>
+<dt>* <code>$HOME/.mirmon.conf</code></dt>
+<dt>* <code>/etc/mirmon.conf</code></dt>
+</dl>
 <p> <code>syntax</code> </p>
 <p> A config file looks like this : </p>
 <p>+ &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; | #lines that start with &#8216;#&#8217; are comment | #blank lines are ignored too | #tabs are replaced by a space |<br/>
@@ -100,8 +97,7 @@ ftp us ftp :               // ftp.tux.org/pub/net/apache/dist/ user [at] tux.org
 </dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Note that in style &#8216;plain&#8217; the third item is reserved for an optional email address : the site&#8217;s contact address. </p>
 <p> Specify the required format with option <tt>&quot;list_style&quot;</tt> (see below). The default style is &#8216;plain&#8217;.</dd></dl>
 <dt>web_page <i>file-name</i></dt>
@@ -194,8 +190,7 @@ ftp us ftp :               // ftp.tux.org/pub/net/apache/dist/ user [at] tux.org
 <dd> the last probe was more than &#8216;max_poll&#8217; ago.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Sites are not probed if the last probe was less than &#8216;min_poll&#8217; ago. So, if you specify </p>
 <pre>
   min_poll 4h
@@ -257,8 +252,7 @@ ftp us ftp :               // ftp.tux.org/pub/net/apache/dist/ user [at] tux.org
 <p> <code>general</code> </p>
 <dl>
 <dt>* Note: The (empty) state file must exist before mirmon runs.</dt>
-<dd>
-</dd><dt>* The mirmon repository is here :</dt>
+<dt>* The mirmon repository is here :</dt>
 <dd>
 <pre>
   <a rel="nofollow" href="https://svn.science.uu.nl/repos/project.mirmon/trunk/">https://svn.science.uu.nl/repos/project.mirmon/trunk/</a>

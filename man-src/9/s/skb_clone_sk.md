@@ -4,6 +4,7 @@ name: "skb_clone_sk"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_clone_sk/"
+description: "skb_clone_sk - create clone of skb, and take reference to socket"
 ---
 
 skb_clone_sk - create clone of skb, and take reference to socket
@@ -15,7 +16,7 @@ skb_clone_sk - create clone of skb, and take reference to socket
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>the skb to clone</dd></dl>
+<dl><dd>the skb to clone</dd></dl>
 
 <h2>Description</h2>
 

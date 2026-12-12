@@ -39,7 +39,7 @@ description: "multixterm – drive multiple xterms separately or together"
 <p> If any arguments do not match the flags above, the remainder of the command line is made available for user processing. By default, the remainder is used as a list of xterm names in the style of -xn. The default behavior may be changed using the .multixtermrc file (see DOT FILE below). </p>
 <h2>EXAMPLE COMMAND LINE ARGUMENTS</h2>
 <p> The following command line starts up two xterms using ssh to the hosts bud and dexter. </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>multixterm -xc &quot;ssh %n&quot; bud dexter</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>multixterm -xc &quot;ssh %n&quot; bud dexter</p>
 <h2>FILES</h2>
 <p> Command files may be used to drive or initialize multixterm. The File menu may be used to invoke other files. If files exist in the command file directory (see -xd above), they will appear in the File menu. Files may also be loaded by using File-&gt;Open. Any filename is acceptable but the File-&gt;Open browser defaults to files with a .mxt suffix. </p>
 <p> Files are written in Tcl and may change any variables or invoke any procedures. The primary variables of interest are &#8216;xtermCmd&#8217; which identifies the command (see -xc) and &#8216;xtermNames&#8217; which is a list of names (see -xn). The procedure xtermStartAll, starts xterms for each name in the list. Other variables and procedures may be discovered by examining multixterm itself. </p>
@@ -54,9 +54,9 @@ description: "multixterm – drive multiple xterms separately or together"
 <h2>DOT FILE</h2>
 <p> At startup, multixterm reads ~/.multixtermrc if present. This is similar to the command files (see FILES above) except that .multixtermrc may not call xtermStartAll. Instead it is called implicitly, similar to the way that it is implicit in the command line use of -xn. </p>
 <p> The following example .multixtermrc file makes every xterm run ssh to the hosts named on the command line. </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>set xtermCmd &quot;ssh %n&quot;</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>set xtermCmd &quot;ssh %n&quot;</p>
 <p> Then multixterm could be called simply: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>multixterm bud dexter</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>multixterm bud dexter</p>
 <p> If any command-line argument does not match a multixterm flag, the remainder of the command line is made available to .multixtermrc in the argv variable. If argv is non-empty when .multixtermrc returns, it is assigned to xtermNames unless xtermNames is non-empty in which case, the content of argv is ignored. </p>
 <p> Commands from multixterm are evaluated early in the initialization of multixterm. Anything that must be done late in the initialization (such as adding additional bindings to the user interface) may be done by putting the commands inside a procedure called &quot;initLate&quot;. </p>
 <h2>MENUS</h2>
@@ -64,7 +64,7 @@ description: "multixterm – drive multiple xterms separately or together"
 <h2>USAGE SUGGESTION &#8211; ALIASES AND COMMAND FILES</h2>
 <p> Aliases may be used to store lengthy command-line invocations. Command files can be also be used to store such invocations as well as providing a convenient way to share configurations. </p>
 <p> Tcl is a general-purpose language. Thus multixterm command files can be extremely flexible, such as loading hostnames from other programs or files that may change from day-to-day. In addition, command files can be used for other purposes. For example, command files may be used to prepared common canned interaction sequences. For example, the command to send the same string to all xterms is: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;xtermSend&nbsp;&quot;a particularly long string&quot; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;xtermSend&nbsp;&quot;a particularly long string&quot; </p>
 <p> The File menu (torn-off) makes canned sequences particularly convenient. Interactions could also be bound to a mouse button, keystroke, or added to a menu via the .multixtermrc file. </p>
 <p> The following .multixtermrc causes tiny xterms to tile across and down the screen. (You may have to adjust the parameters for your screen.) This can be very helpful when dealing with large numbers of xterms. </p>
 <pre><code>
@@ -95,9 +95,9 @@ set xPos 0 foreach name{bud dexter hotdog}<br/>
 }</p>
 <h2>USAGE SUGGESTION &#8211; SELECTING HOSTS BY NICKNAME</h2>
 <p> The following .multixtermrc shows an example of changing the default handling of the arguments from hostnames to a filename containing hostnames: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>set xtermNames [exec cat $argv]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>set xtermNames [exec cat $argv]</p>
 <p> The following is a variation, retrieving the host names from the yp database: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>set xtermNames [exec ypcat $argv]</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>set xtermNames [exec ypcat $argv]</p>
 <p> The following hardcodes two sets of hosts, so that you can call multixterm with either &quot;cluster1&quot; or &quot;cluster2&quot;: </p>
 <pre><code>
 switch

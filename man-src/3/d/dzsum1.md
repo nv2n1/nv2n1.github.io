@@ -18,19 +18,17 @@ description: "dzsum1.f –"
 <p> <code>DZSUM1</code> forms the 1-norm of the complex vector using the true absolute value. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DZSUM1 takes the sum of the absolute values of a complex
  vector and returns a double precision result.
  Based on DZASUM from the Level 1 BLAS.
  The change is to use the 'genuine' absolute value.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>N</i> </dd>
+<dd> <i>N</i> </dd>
 <pre>
           N is INTEGER
           The number of elements in the vector CX.
@@ -45,22 +43,19 @@ description: "dzsum1.f –"
           INCX is INTEGER
           The spacing between successive values of CX.  INCX &gt; 0.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Nick Higham for use with ZLACON.</dd></dl>
+<dd> Nick Higham for use with ZLACON.</dd></dl>
 <p> Definition at line 82 of file dzsum1.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

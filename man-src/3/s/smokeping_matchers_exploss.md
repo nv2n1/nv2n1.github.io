@@ -4,6 +4,7 @@ name: "smokeping_matchers_exploss"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_matchers_exploss/"
+description: "Smokeping::matchers::ExpLoss - exponential weighting matcher for packet loss with RMON-like thresholds"
 ---
 
 Smokeping::matchers::ExpLoss - exponential weighting matcher for packet loss with RMON-like thresholds 
@@ -15,19 +16,19 @@ Smokeping::matchers::ExpLoss - exponential weighting matcher for packet loss wit
  <pre> type = matcher
  pattern = CheckLoss(hist =&gt; &lt;hist&gt;, rising=&gt;&lt;rising&gt; \
  [,falling =&gt; &lt;falling&gt;] [,skip=&gt;&lt;stat&gt;] [,fast=&gt;&lt;fast&gt;])</pre>Arguments: 
-&nbsp;<wbr>hist&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- number of samples to weight against;&nbsp;<wbr>weight will be disposed with 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>exponetial decreasing manner from newest to oldest, so that the 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>oldest sample would have 1%&nbsp;<wbr>significance; 
-&nbsp;<wbr>rising&nbsp;<wbr>&nbsp;<wbr>- rising threshold for packet loss, 0-100% 
-&nbsp;<wbr>falling - falling threshold for packet loss, default is&nbsp;<wbr>&lt;rising&gt; 
-&nbsp;<wbr>skip&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- skip&nbsp;<wbr>&lt;skip&gt;&nbsp;<wbr>number of samples after startup before&nbsp;<wbr>``fire''&nbsp;<wbr>alerts. 
-&nbsp;<wbr>fast&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>- use&nbsp;<wbr>&lt;fast&gt;&nbsp;<wbr>samples for fast transition: if the values of last&nbsp;<wbr>&lt;fast&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>samples more then&nbsp;<wbr>&lt;rising&gt;&nbsp;<wbr>- take&nbsp;<wbr>``match''&nbsp;<wbr>state, if less then 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&lt;falling&gt;&nbsp;<wbr>- take&nbsp;<wbr>``no match''&nbsp;<wbr>state. 
+&nbsp;hist&nbsp;&nbsp;&nbsp;&nbsp;- number of samples to weight against;&nbsp;weight will be disposed with 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exponetial decreasing manner from newest to oldest, so that the 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;oldest sample would have 1%&nbsp;significance; 
+&nbsp;rising&nbsp;&nbsp;- rising threshold for packet loss, 0-100% 
+&nbsp;falling - falling threshold for packet loss, default is&nbsp;&lt;rising&gt; 
+&nbsp;skip&nbsp;&nbsp;&nbsp;&nbsp;- skip&nbsp;&lt;skip&gt;&nbsp;number of samples after startup before&nbsp;``fire''&nbsp;alerts. 
+&nbsp;fast&nbsp;&nbsp;&nbsp;&nbsp;- use&nbsp;&lt;fast&gt;&nbsp;samples for fast transition: if the values of last&nbsp;&lt;fast&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;samples more then&nbsp;&lt;rising&gt;&nbsp;- take&nbsp;``match''&nbsp;state, if less then 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;falling&gt;&nbsp;- take&nbsp;``no match''&nbsp;state. 
 
  Note: 
-&nbsp;<wbr>If the actual history is less then&nbsp;<wbr>&lt;hist&gt;&nbsp;<wbr>value then this value is taken&nbsp;<wbr> 
-&nbsp;<wbr>as the actual history.
+&nbsp;If the actual history is less then&nbsp;&lt;hist&gt;&nbsp;value then this value is taken&nbsp; 
+&nbsp;as the actual history.
 <h2>Copyright</h2>Copyright (c) 2008 Veniamin Konoplev 
 
  Developed in cooperation with EU EGEE project

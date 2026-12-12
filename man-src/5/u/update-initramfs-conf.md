@@ -20,7 +20,7 @@ description: "update-initramfs.conf – configuration file for update-initramfs"
 <h2>Files</h2>
 <dl>
 <dt><i>/etc/initramfs-tools/update-initramfs.conf</i></dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p>The initramfs-tools are written by Maximilian Attems &lt;maks [at] debian.org&gt;, Jeff Bailey &lt;jbailey [at] raspberryginger.com&gt; and numerous others.</p>
 <h2>See Also</h2>

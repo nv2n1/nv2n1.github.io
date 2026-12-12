@@ -33,7 +33,7 @@ description: "voro++ – a 3D Voronoi cell library"
 <dd></code> This option allows the format of the output file to be customized to hold a variety of statistics about the computed Voronoi cells. The specified string can contain regular characters, plus control sequences beginning with percentage signs that are expanded to contain different Voronoi cell statistics. See below for a full custom output reference. <code></dd>
 <dt>-g</dt>
 <dd></code> If this option is specified, then an additional output file is generated with the &quot;.gnu&quot; extension, which contains a description of all the cells in a format that can be viewed using gnuplot using the <i>splot</i> command. Caution: For large input files, the gnuplot output file will be extremely large, so this option is best used on smaller systems. <code></dd>
-<dt>-h or &#8211;help</dt>
+<dt>-h or --help</dt>
 <dd></code> This option prints out a summary of the command syntax and the available options. <code></dd>
 <dt>-hc</dt>
 <dd></code> This option prints out all the available control sequences for the customized output. <code></dd>
@@ -57,7 +57,7 @@ description: "voro++ – a 3D Voronoi cell library"
 <dd></code> Carry out a Voronoi tessellation for a polydisperse particle arrangement using the radical Voronoi tessellation. For this case, an extra column is required in the input file, that contains the particle radii. The radii are also included in the output file. <code></dd>
 <dt>-v</dt>
 <dd></code> Verbose output. After the computation is completed, some statistics are printed about the container geometry, the internal computational grid, the number of particles imported, the number Voronoi cells computed, and the volume of the computed Voronoi cells. <code></dd>
-<dt>&#8211;version</dt>
+<dt>--version</dt>
 <dd></code> Print version information. <code></dd>
 <dt>-y</dt>
 <dd></code> Save the particles in POV-Ray format to &quot;filename_p.pov&quot; and the Voronoi cells in POV-Ray format to &quot;filename_v.pov&quot;. Caution: For large input files, the POV-Ray Voronoi cell file will be extremely large, so this option is best used on smaller systems. <code></dd>
@@ -88,7 +88,7 @@ description: "voro++ – a 3D Voronoi cell library"
 <p> <code></p>
 <dl COMPACT>
 <dt>%i</dt>
-<dd></code> The particle ID number.<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><br/>
+<dd></code> The particle ID number.<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><br/>
  <code></dd>
 <dt>%x</dt>
 <dd></code> The x coordinate of the particle. <code></dd>

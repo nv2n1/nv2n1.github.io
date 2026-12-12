@@ -4,6 +4,7 @@ name: "sgbsvxx"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sgbsvxx/"
+description: "sgbsvxx(3) Linux manual page"
 ---
 
 sgbsvxx.f -
@@ -39,7 +40,7 @@ SGBSVXX computes the solution to system of linear equations A * X = B for GB mat
  SGBSVXX call will also produce a solution with either O(eps)
  errors or warnings, but we cannot make that claim for general
  user-provided factorizations and equilibration factors if they
- differ from what SGBSVXX would itself produce.</pre>&nbsp;<wbr></dd></dl>
+ differ from what SGBSVXX would itself produce.</pre>&nbsp;</dd></dl>
  
 
  <b>Description: </b>
@@ -72,7 +73,7 @@ SGBSVXX computes the solution to system of linear equations A * X = B for GB mat
  least twice the working precision.
  6. If equilibration was used, the matrix X is premultiplied by
  diag(C) (if TRANS = 'N') or diag(R) (if TRANS = 'T' or 'C') so
- that it solves the original system before equilibration.</pre>&nbsp;<wbr> 
+ that it solves the original system before equilibration.</pre>&nbsp; 
  <pre> Some optional parameters are bundled in the PARAMS array. These
  settings determine how refinement is performed, but often the
  defaults are acceptable. If the defaults are acceptable, users
@@ -363,7 +364,7 @@ SGBSVXX computes the solution to system of linear equations A * X = B for GB mat
  ERR_BNDS_COMP(J,1) = 0.0). See the definition of
  ERR_BNDS_NORM(:,1) and ERR_BNDS_COMP(:,1). To get information
  about all of the right-hand sides check ERR_BNDS_NORM or
- ERR_BNDS_COMP.</pre>&nbsp;<wbr></dd></dl>
+ ERR_BNDS_COMP.</pre>&nbsp;</dd></dl>
  
 
  <b>Author:</b>

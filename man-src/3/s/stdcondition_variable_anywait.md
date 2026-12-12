@@ -27,9 +27,9 @@ Note that lock must be acquired before entering this method, and it is reacquire
 If these functions fail to meet the postconditions (lock is locked by the calling thread), std::terminate is called. For example, this could happen if relocking the mutex throws an exception, <i>(since C++14)</i> </p>
 <h2>Parameters</h2>
 <p>lock &#8211; an object of type Lock that meets the BasicLockable requirements, which must be locked by the current thread<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;predicate which returns false if the waiting should be continued.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;predicate which returns false if the waiting should be continued.<br/>
 pred &#8211; The signature of the predicate function should be equivalent to the following:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool pred();</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bool pred();</p>
 <h2>Return value</h2>
 <p><i>(none)</i> </p>
 <h2>Exceptions</h2>
@@ -88,16 +88,16 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;Waiting&#8230;<br/>
-&nbsp;<wbr>&nbsp;Waiting&#8230;<br/>
-&nbsp;<wbr>&nbsp;Waiting&#8230;<br/>
-&nbsp;<wbr>&nbsp;Notifying&#8230;<br/>
-&nbsp;<wbr>&nbsp;Notifying again&#8230;<br/>
-&nbsp;<wbr>&nbsp;&#8230;finished waiting. i == 1<br/>
-&nbsp;<wbr>&nbsp;&#8230;finished waiting. i == 1<br/>
-&nbsp;<wbr>&nbsp;&#8230;finished waiting. i == 1</p>
+<p>&nbsp;&nbsp;Waiting&#8230;<br/>
+&nbsp;&nbsp;Waiting&#8230;<br/>
+&nbsp;&nbsp;Waiting&#8230;<br/>
+&nbsp;&nbsp;Notifying&#8230;<br/>
+&nbsp;&nbsp;Notifying again&#8230;<br/>
+&nbsp;&nbsp;&#8230;finished waiting. i == 1<br/>
+&nbsp;&nbsp;&#8230;finished waiting. i == 1<br/>
+&nbsp;&nbsp;&#8230;finished waiting. i == 1</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;blocks the current thread until the condition variable is woken up or after the specified timeout duration<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;blocks the current thread until the condition variable is woken up or after the specified timeout duration<br/>
 wait_for <i>(public member function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;blocks the current thread until the condition variable is woken up or until specified time point has been reached<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;blocks the current thread until the condition variable is woken up or until specified time point has been reached<br/>
 wait_until <i>(public member function)</i> </p>

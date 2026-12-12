@@ -13,8 +13,7 @@ description: "devm_clk_get – lookup and obtain a managed reference to a clock 
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device for clock &#8220;consumer&#8221;</dd></dl>
+<dd>device for clock &#8220;consumer&#8221;</dd></dl>
 <p> <i>id</i></p>
 <dl>
 <dd>clock consumer ID</dd></dl>

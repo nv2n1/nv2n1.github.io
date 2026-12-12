@@ -10,9 +10,9 @@ description: "rpc.yppasswdd – NIS password update daemon"
 <p>rpc.yppasswdd &#8211; NIS password update daemon</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>rpc.yppasswdd</code> [-D&nbsp;<wbr><i>directory</i>] -e&nbsp;<wbr><i>chsh</i>|<i>chfn</i> [&#8211;port&nbsp;<wbr><i>number</i>] [-f|&#8211;foreground]</dt>
-<dt> <code>rpc.yppasswdd</code> [-s&nbsp;<wbr><i>shadow</i>] [-p&nbsp;<wbr><i>passwd</i>] -e&nbsp;<wbr><i>chsh</i>|<i>chfn</i> [&#8211;port&nbsp;<wbr><i>number</i>] [-f|&#8211;foreground]</dt>
-<dt> <code>rpc.yppasswdd</code> -x&nbsp;<wbr><i>program</i> | -E&nbsp;<wbr><i>program</i> -e&nbsp;<wbr><i>chsh</i>|<i>chfn</i> [&#8211;port&nbsp;<wbr><i>number</i>] [-f|&#8211;foreground]</dt></dl>
+<dt> <code>rpc.yppasswdd</code> [-D&nbsp;<i>directory</i>] -e&nbsp;<i>chsh</i>|<i>chfn</i> [&#8211;port&nbsp;<i>number</i>] [-f|&#8211;foreground]</dt>
+<dt> <code>rpc.yppasswdd</code> [-s&nbsp;<i>shadow</i>] [-p&nbsp;<i>passwd</i>] -e&nbsp;<i>chsh</i>|<i>chfn</i> [&#8211;port&nbsp;<i>number</i>] [-f|&#8211;foreground]</dt>
+<dt> <code>rpc.yppasswdd</code> -x&nbsp;<i>program</i> | -E&nbsp;<i>program</i> -e&nbsp;<i>chsh</i>|<i>chfn</i> [&#8211;port&nbsp;<i>number</i>] [-f|&#8211;foreground]</dt></dl>
 <h2>Description</h2>
 <p><code>rpc.yppasswdd</code></p>
 <dd>is the RPC server that lets users change their passwords in the presence of NIS (a.k.a. YP). It must be run on the NIS master server for that NIS domain. </dd>
@@ -43,13 +43,13 @@ description: "rpc.yppasswdd – NIS password update daemon"
 <p> <code>-m</code></p>
 <dl>
 <dd>Will be ignored, for compatibility with Solaris only.</dd></dl>
-<p> <code>&#8211;port number</code></p>
+<p> <code>--port number</code></p>
 <dl>
 <dd>rpc.yppasswdd will try to register itself to this port. This makes it possible to have a router filter packets to the NIS ports.</dd></dl>
-<p> <code>-v &#8211;version</code></p>
+<p> <code>-v --version</code></p>
 <dl>
 <dd>Prints the version number and if this package is compiled with the CHECKROOT option.</dd></dl>
-<p> <code>-f</code>, <code>&#8211;foreground</code></p>
+<p> <code>-f</code>, <code>--foreground</code></p>
 <dl>
 <dd>will not put itself into background.</dd></dl>
 <h2>Miscellaneous</h2>

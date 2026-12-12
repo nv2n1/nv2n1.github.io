@@ -27,55 +27,55 @@ void regfree(regex_t *preg);</code></pre>
 <h2>Compiling A Pattern</h2>
 <p>The function <code>regcomp()</code> is called to compile a pattern into an internal form. The pattern is a C string terminated by a binary zero, and is passed in the argument <i>pattern</i>. The <i>preg</i> argument is a pointer to a <code>regex_t</code> structure that is used as a base for storing information about the compiled regular expression. </p>
 <p> The argument <i>cflags</i> is either zero, or contains one or more of the bits defined by the following macros: </p>
-<p>&nbsp;<wbr>&nbsp;REG_DOTALL </p>
+<p>&nbsp;&nbsp;REG_DOTALL </p>
 <p> The PCRE_DOTALL option is set when the regular expression is passed for compilation to the native function. Note that REG_DOTALL is not part of the POSIX standard. </p>
-<p>&nbsp;<wbr>&nbsp;REG_ICASE </p>
+<p>&nbsp;&nbsp;REG_ICASE </p>
 <p> The PCRE_CASELESS option is set when the regular expression is passed for compilation to the native function. </p>
-<p>&nbsp;<wbr>&nbsp;REG_NEWLINE </p>
+<p>&nbsp;&nbsp;REG_NEWLINE </p>
 <p> The PCRE_MULTILINE option is set when the regular expression is passed for compilation to the native function. Note that this does <i>not</i> mimic the defined POSIX behaviour for REG_NEWLINE (see the following section). </p>
-<p>&nbsp;<wbr>&nbsp;REG_NOSUB </p>
+<p>&nbsp;&nbsp;REG_NOSUB </p>
 <p> The PCRE_NO_AUTO_CAPTURE option is set when the regular expression is passed for compilation to the native function. In addition, when a pattern that is compiled with this flag is passed to <code>regexec()</code> for matching, the <i>nmatch</i> and <i>pmatch</i> arguments are ignored, and no captured strings are returned. </p>
-<p>&nbsp;<wbr>&nbsp;REG_UCP </p>
+<p>&nbsp;&nbsp;REG_UCP </p>
 <p> The PCRE_UCP option is set when the regular expression is passed for compilation to the native function. This causes PCRE to use Unicode properties when matchine \d, \w, etc., instead of just recognizing ASCII values. Note that REG_UTF8 is not part of the POSIX standard. </p>
-<p>&nbsp;<wbr>&nbsp;REG_UNGREEDY </p>
+<p>&nbsp;&nbsp;REG_UNGREEDY </p>
 <p> The PCRE_UNGREEDY option is set when the regular expression is passed for compilation to the native function. Note that REG_UNGREEDY is not part of the POSIX standard. </p>
-<p>&nbsp;<wbr>&nbsp;REG_UTF8 </p>
+<p>&nbsp;&nbsp;REG_UTF8 </p>
 <p> The PCRE_UTF8 option is set when the regular expression is passed for compilation to the native function. This causes the pattern itself and all data strings used for matching it to be treated as UTF-8 strings. Note that REG_UTF8 is not part of the POSIX standard. </p>
 <p> In the absence of these flags, no options are passed to the native function. This means the the regex is compiled with PCRE default semantics. In particular, the way it handles newline characters in the subject string is the Perl way, not the POSIX way. Note that setting PCRE_MULTILINE has only <i>some</i> of the effects specified for REG_NEWLINE. It does not affect the way newlines are matched by . (they are not) or by a negative class such as [^a] (they are). </p>
 <p> The yield of <code>regcomp()</code> is zero on success, and non-zero otherwise. The <i>preg</i> structure is filled in on success, and one member of the structure is public: <i>re_nsub</i> contains the number of capturing subpatterns in the regular expression. Various error codes are defined in the header file. </p>
 <p> NOTE: If the yield of <code>regcomp()</code> is non-zero, you must not attempt to use the contents of the <i>preg</i> structure. If, for example, you pass it to <code>regexec()</code>, the result is undefined and your program is likely to crash.</p>
 <h2>Matching Newline Characters</h2>
 <p>This area is not simple, because POSIX and Perl take different views of things. It is not possible to get PCRE to obey POSIX semantics, but then PCRE was never intended to be a POSIX engine. The following table lists the different possibilities for matching newline characters in PCRE: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Default&nbsp;<wbr>&nbsp;<wbr>&nbsp;Change with </p>
-<p>&nbsp;<wbr>&nbsp;. matches newline&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;no&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;PCRE_DOTALL<br/>
-&nbsp;<wbr>&nbsp;newline matches&nbsp;[^a]&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;yes&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;not changeable<br/>
-&nbsp;<wbr>&nbsp;$&nbsp;matches&nbsp;
- at end&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;yes&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;PCRE_DOLLARENDONLY<br/>
-&nbsp;<wbr>&nbsp;$&nbsp;matches&nbsp;
- in middle&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;no&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;PCRE_MULTILINE<br/>
-&nbsp;<wbr>&nbsp;^&nbsp;matches&nbsp;
- in middle&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;no&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;PCRE_MULTILINE </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Default&nbsp;&nbsp;&nbsp;Change with </p>
+<p>&nbsp;&nbsp;. matches newline&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_DOTALL<br/>
+&nbsp;&nbsp;newline matches&nbsp;[^a]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;yes&nbsp;&nbsp;&nbsp;&nbsp;not changeable<br/>
+&nbsp;&nbsp;$&nbsp;matches&nbsp;
+ at end&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;yes&nbsp;&nbsp;&nbsp;&nbsp;PCRE_DOLLARENDONLY<br/>
+&nbsp;&nbsp;$&nbsp;matches&nbsp;
+ in middle&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_MULTILINE<br/>
+&nbsp;&nbsp;^&nbsp;matches&nbsp;
+ in middle&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;PCRE_MULTILINE </p>
 <p> This is the equivalent table for POSIX: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Default&nbsp;<wbr>&nbsp;<wbr>&nbsp;Change with </p>
-<p>&nbsp;<wbr>&nbsp;. matches newline&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;yes&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;REG_NEWLINE<br/>
-&nbsp;<wbr>&nbsp;newline matches&nbsp;[^a]&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;yes&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;REG_NEWLINE<br/>
-&nbsp;<wbr>&nbsp;$&nbsp;matches&nbsp;
- at end&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;no&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;REG_NEWLINE<br/>
-&nbsp;<wbr>&nbsp;$&nbsp;matches&nbsp;
- in middle&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;no&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;REG_NEWLINE<br/>
-&nbsp;<wbr>&nbsp;^&nbsp;matches&nbsp;
- in middle&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;no&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;REG_NEWLINE </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Default&nbsp;&nbsp;&nbsp;Change with </p>
+<p>&nbsp;&nbsp;. matches newline&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;yes&nbsp;&nbsp;&nbsp;&nbsp;REG_NEWLINE<br/>
+&nbsp;&nbsp;newline matches&nbsp;[^a]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;yes&nbsp;&nbsp;&nbsp;&nbsp;REG_NEWLINE<br/>
+&nbsp;&nbsp;$&nbsp;matches&nbsp;
+ at end&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;REG_NEWLINE<br/>
+&nbsp;&nbsp;$&nbsp;matches&nbsp;
+ in middle&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;REG_NEWLINE<br/>
+&nbsp;&nbsp;^&nbsp;matches&nbsp;
+ in middle&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;REG_NEWLINE </p>
 <p> PCRE&#8217;s behaviour is the same as Perl&#8217;s, except that there is no equivalent for PCRE_DOLLAR_ENDONLY in Perl. In both PCRE and Perl, there is no way to stop newline from matching [^a]. </p>
 <p> The default POSIX newline handling can be obtained by setting PCRE_DOTALL and PCRE_DOLLAR_ENDONLY, but there is no way to make PCRE behave exactly as for the REG_NEWLINE action.</p>
 <h2>Matching A Pattern</h2>
 <p>The function <code>regexec()</code> is called to match a compiled pattern <i>preg</i> against a given <i>string</i>, which is by default terminated by a zero byte (but see REG_STARTEND below), subject to the options in <i>eflags</i>. These can be: </p>
-<p>&nbsp;<wbr>&nbsp;REG_NOTBOL </p>
+<p>&nbsp;&nbsp;REG_NOTBOL </p>
 <p> The PCRE_NOTBOL option is set when calling the underlying PCRE matching function. </p>
-<p>&nbsp;<wbr>&nbsp;REG_NOTEMPTY </p>
+<p>&nbsp;&nbsp;REG_NOTEMPTY </p>
 <p> The PCRE_NOTEMPTY option is set when calling the underlying PCRE matching function. Note that REG_NOTEMPTY is not part of the POSIX standard. However, setting this option can give more POSIX-like behaviour in some situations. </p>
-<p>&nbsp;<wbr>&nbsp;REG_NOTEOL </p>
+<p>&nbsp;&nbsp;REG_NOTEOL </p>
 <p> The PCRE_NOTEOL option is set when calling the underlying PCRE matching function. </p>
-<p>&nbsp;<wbr>&nbsp;REG_STARTEND </p>
+<p>&nbsp;&nbsp;REG_STARTEND </p>
 <p> The string is considered to start at <i>string</i> + <i>pmatch[0].rm_so</i> and to have a terminating NUL located at <i>string</i> + <i>pmatch[0].rm_eo</i> (there need not actually be a NUL at that location), regardless of the value of <i>nmatch</i>. This is a BSD extension, compatible with but not specified by IEEE Standard 1003.2 (POSIX.2), and should be used with caution in software intended to be portable to other systems. Note that a non-zero <i>rm_so</i> does not imply REG_NOTBOL; REG_STARTEND affects only the location of the string, not how it is matched. </p>
 <p> If the pattern was compiled with the REG_NOSUB flag, no data about any matched strings is returned. The <i>nmatch</i> and <i>pmatch</i> arguments of <code>regexec()</code> are ignored. </p>
 <p> If the value of <i>nmatch</i> is zero, or if the value <i>pmatch</i> is NULL, no data about any matched strings is returned. </p>

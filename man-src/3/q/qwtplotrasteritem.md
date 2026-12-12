@@ -167,7 +167,7 @@ description: "QwtPlotRasterItem –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>alpha &gt;= 0 </dd>
-<p>&nbsp;<wbr>All alpha values of the pixels returned by&nbsp;<wbr><code>renderImage()</code>&nbsp;<wbr>will be set to alpha, beside those with an alpha value of 0&nbsp;<wbr>(invalid pixels).</p>
+<p>&nbsp;All alpha values of the pixels returned by&nbsp;<code>renderImage()</code>&nbsp;will be set to alpha, beside those with an alpha value of 0&nbsp;(invalid pixels).</p>
 <dt>&bull;</dt>
 <dd>alpha &lt; 0 The alpha values returned by <code>renderImage()</code> are not changed.</dd></dl>
 <p> The default alpha value is -1. </p>

@@ -13,8 +13,7 @@ description: "usb_lock_device_for_reset – cautiously acquire the lock for a us
 <h2>Arguments</h2>
 <p><i>udev</i></p>
 <dl>
-<dd>
-</dd><dd>device that&#8217;s being locked</dd></dl>
+<dd>device that&#8217;s being locked</dd></dl>
 <p> <i>iface</i></p>
 <dl>
 <dd>interface bound to the driver making the request (optional)</dd></dl>

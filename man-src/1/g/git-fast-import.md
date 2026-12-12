@@ -20,23 +20,18 @@ frontend | <i>git fast-import</i> [&lt;options&gt;]
 <h2>OPTIONS</h2>
 <p> &#8211;force</p>
 <dl>
-<dt>
-</dt><dd> Force updating modified existing branches, even if doing so would cause commits to be lost (as the new commit does not contain the old commit).</dd></dl>
+<dd> Force updating modified existing branches, even if doing so would cause commits to be lost (as the new commit does not contain the old commit).</dd></dl>
 <p> &#8211;quiet</p>
 <dl>
-<dt>
-</dt><dd> Disable the output shown by &#8211;stats, making fast-import usually be silent when it is successful. However, if the import stream has directives intended to show user output (e.g. <code>progress</code> directives), the corresponding messages will still be shown.</dd></dl>
+<dd> Disable the output shown by &#8211;stats, making fast-import usually be silent when it is successful. However, if the import stream has directives intended to show user output (e.g. <code>progress</code> directives), the corresponding messages will still be shown.</dd></dl>
 <p> &#8211;stats</p>
 <dl>
-<dt>
-</dt><dd> Display some basic statistics about the objects fast-import has created, the packfiles they were stored into, and the memory used by fast-import during this run. Showing this output is currently the default, but can be disabled with &#8211;quiet.</dd></dl>
+<dd> Display some basic statistics about the objects fast-import has created, the packfiles they were stored into, and the memory used by fast-import during this run. Showing this output is currently the default, but can be disabled with &#8211;quiet.</dd></dl>
 <p> &#8211;allow-unsafe-features</p>
 <dl>
-<dt>
-</dt><dd> Many command-line options can be provided as part of the fast-import stream itself by using the <code>feature</code> or <code>option</code> commands. However, some of these options are unsafe (e.g., allowing fast-import to access the filesystem outside of the repository). These options are disabled by default, but can be allowed by providing this option on the command line. This currently impacts only the <code>export-marks</code>, <code>import-marks</code>, and <code>import-marks-if-exists</code> feature commands. </dd>
+<dd> Many command-line options can be provided as part of the fast-import stream itself by using the <code>feature</code> or <code>option</code> commands. However, some of these options are unsafe (e.g., allowing fast-import to access the filesystem outside of the repository). These options are disabled by default, but can be allowed by providing this option on the command line. This currently impacts only the <code>export-marks</code>, <code>import-marks</code>, and <code>import-marks-if-exists</code> feature commands. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Only enable this option if you trust the program generating the
 fast-import stream! This option is enabled automatically for
@@ -48,66 +43,52 @@ already trusted to run their own code.
 <h3>Options for Frontends</h3>
 <p> &#8211;cat-blob-fd=&lt;fd&gt;</p>
 <dl>
-<dt>
-</dt><dd> Write responses to <code>get-mark</code>, <code>cat-blob</code>, and <code>ls</code> queries to the file descriptor &lt;fd&gt; instead of <code>stdout</code>. Allows <code>progress</code> output intended for the end-user to be separated from other output.</dd></dl>
+<dd> Write responses to <code>get-mark</code>, <code>cat-blob</code>, and <code>ls</code> queries to the file descriptor &lt;fd&gt; instead of <code>stdout</code>. Allows <code>progress</code> output intended for the end-user to be separated from other output.</dd></dl>
 <p> &#8211;date-format=&lt;fmt&gt;</p>
 <dl>
-<dt>
-</dt><dd> Specify the type of dates the frontend will supply to fast-import within <code>author</code>, <code>committer</code> and <code>tagger</code> commands. See &#8220;Date Formats&#8221; below for details about which formats are supported, and their syntax.</dd></dl>
+<dd> Specify the type of dates the frontend will supply to fast-import within <code>author</code>, <code>committer</code> and <code>tagger</code> commands. See &#8220;Date Formats&#8221; below for details about which formats are supported, and their syntax.</dd></dl>
 <p> &#8211;done</p>
 <dl>
-<dt>
-</dt><dd> Terminate with error if there is no <code>done</code> command at the end of the stream. This option might be useful for detecting errors that cause the frontend to terminate before it has started to write a stream.</dd></dl>
+<dd> Terminate with error if there is no <code>done</code> command at the end of the stream. This option might be useful for detecting errors that cause the frontend to terminate before it has started to write a stream.</dd></dl>
 <h3>Locations of Marks Files</h3>
 <p> &#8211;export-marks=&lt;file&gt;</p>
 <dl>
-<dt>
-</dt><dd> Dumps the internal marks table to &lt;file&gt; when complete. Marks are written one per line as <code>:markid SHA-1</code>. Frontends can use this file to validate imports after they have been completed, or to save the marks table across incremental runs. As &lt;file&gt; is only opened and truncated at checkpoint (or completion) the same path can also be safely given to &#8211;import-marks.</dd></dl>
+<dd> Dumps the internal marks table to &lt;file&gt; when complete. Marks are written one per line as <code>:markid SHA-1</code>. Frontends can use this file to validate imports after they have been completed, or to save the marks table across incremental runs. As &lt;file&gt; is only opened and truncated at checkpoint (or completion) the same path can also be safely given to &#8211;import-marks.</dd></dl>
 <p> &#8211;import-marks=&lt;file&gt;</p>
 <dl>
-<dt>
-</dt><dd> Before processing any input, load the marks specified in &lt;file&gt;. The input file must exist, must be readable, and must use the same format as produced by &#8211;export-marks. Multiple options may be supplied to import more than one set of marks. If a mark is defined to different values, the last file wins.</dd></dl>
+<dd> Before processing any input, load the marks specified in &lt;file&gt;. The input file must exist, must be readable, and must use the same format as produced by &#8211;export-marks. Multiple options may be supplied to import more than one set of marks. If a mark is defined to different values, the last file wins.</dd></dl>
 <p> &#8211;import-marks-if-exists=&lt;file&gt;</p>
 <dl>
-<dt>
-</dt><dd> Like &#8211;import-marks but instead of erroring out, silently skips the file if it does not exist.</dd></dl>
+<dd> Like &#8211;import-marks but instead of erroring out, silently skips the file if it does not exist.</dd></dl>
 <p> &#8211;[no-]relative-marks</p>
 <dl>
-<dt>
-</dt><dd> After specifying &#8211;relative-marks the paths specified with &#8211;import-marks= and &#8211;export-marks= are relative to an internal directory in the current repository. In git-fast-import this means that the paths are relative to the .git/info/fast-import directory. However, other importers may use a different location. </dd>
+<dd> After specifying &#8211;relative-marks the paths specified with &#8211;import-marks= and &#8211;export-marks= are relative to an internal directory in the current repository. In git-fast-import this means that the paths are relative to the .git/info/fast-import directory. However, other importers may use a different location. </dd>
 <p> Relative and non-relative marks may be combined by interweaving &#8211;(no-)-relative-marks with the &#8211;(import|export)-marks= options.</dl>
 <h3>Submodule Rewriting</h3>
 <p> &#8211;rewrite-submodules-from=&lt;name&gt;:&lt;file&gt;, &#8211;rewrite-submodules-to=&lt;name&gt;:&lt;file&gt;</p>
 <dl>
-<dt>
-</dt><dd> Rewrite the object IDs for the submodule specified by &lt;name&gt; from the values used in the from &lt;file&gt; to those used in the to &lt;file&gt;. The from marks should have been created by <code>git fast-export</code>, and the to marks should have been created by <code>git fast-import</code> when importing that same submodule. </dd>
+<dd> Rewrite the object IDs for the submodule specified by &lt;name&gt; from the values used in the from &lt;file&gt; to those used in the to &lt;file&gt;. The from marks should have been created by <code>git fast-export</code>, and the to marks should have been created by <code>git fast-import</code> when importing that same submodule. </dd>
 <p> &lt;name&gt; may be any arbitrary string not containing a colon character, but the same value must be used with both options when specifying corresponding marks. Multiple submodules may be specified with different values for &lt;name&gt;. It is an error not to use these options in corresponding pairs. </p>
 <p> These options are primarily useful when converting a repository from one hash algorithm to another; without them, fast-import will fail if it encounters a submodule because it has no way of writing the object ID into the new hash algorithm.</dl>
 <h3>Performance and Compression Tuning</h3>
 <p> &#8211;active-branches=&lt;n&gt;</p>
 <dl>
-<dt>
-</dt><dd> Maximum number of branches to maintain active at once. See &#8220;Memory Utilization&#8221; below for details. Default is 5.</dd></dl>
+<dd> Maximum number of branches to maintain active at once. See &#8220;Memory Utilization&#8221; below for details. Default is 5.</dd></dl>
 <p> &#8211;big-file-threshold=&lt;n&gt;</p>
 <dl>
-<dt>
-</dt><dd> Maximum size of a blob that fast-import will attempt to create a delta for, expressed in bytes. The default is 512m (512 MiB). Some importers may wish to lower this on systems with constrained memory.</dd></dl>
+<dd> Maximum size of a blob that fast-import will attempt to create a delta for, expressed in bytes. The default is 512m (512 MiB). Some importers may wish to lower this on systems with constrained memory.</dd></dl>
 <p> &#8211;depth=&lt;n&gt;</p>
 <dl>
-<dt>
-</dt><dd> Maximum delta depth, for blob and tree deltification. Default is 50.</dd></dl>
+<dd> Maximum delta depth, for blob and tree deltification. Default is 50.</dd></dl>
 <p> &#8211;export-pack-edges=&lt;file&gt;</p>
 <dl>
-<dt>
-</dt><dd> After creating a packfile, print a line of data to &lt;file&gt; listing the filename of the packfile and the last commit on each branch that was written to that packfile. This information may be useful after importing projects whose total object set exceeds the 4 GiB packfile limit, as these commits can be used as edge points during calls to <i>git pack-objects</i>.</dd></dl>
+<dd> After creating a packfile, print a line of data to &lt;file&gt; listing the filename of the packfile and the last commit on each branch that was written to that packfile. This information may be useful after importing projects whose total object set exceeds the 4 GiB packfile limit, as these commits can be used as edge points during calls to <i>git pack-objects</i>.</dd></dl>
 <p> &#8211;max-pack-size=&lt;n&gt;</p>
 <dl>
-<dt>
-</dt><dd> Maximum size of each output packfile. The default is unlimited.</dd></dl>
+<dd> Maximum size of each output packfile. The default is unlimited.</dd></dl>
 <p> fastimport.unpackLimit</p>
 <dl>
-<dt>
-</dt><dd> See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)</dd></dl>
+<dd> See <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)</dd></dl>
 <h2>PERFORMANCE</h2>
 <p> The design of fast-import allows it to import large projects in a minimum amount of memory usage and processing time. Assuming the frontend is able to keep up with fast-import and feed it a constant stream of data, import times for projects holding 10+ years of history and containing 100,000+ individual commits are generally completed in just 1-2 hours on quite modest (~$2,000 USD) hardware. </p>
 <p> Most bottlenecks appear to be in foreign source data access (the source just cannot extract revisions fast enough) or disk IO (fast-import writes as fast as the disk will take the data). Imports will run faster if the source data is stored on a different drive than the destination Git repository (due to less IO contention).</p>
@@ -129,20 +110,17 @@ already trusted to run their own code.
 <p> The following date formats are supported. A frontend should select the format it will use for this import by passing the format name in the &#8211;date-format=&lt;fmt&gt; command-line option. </p>
 <p> <code>raw</code></p>
 <dl>
-<dt>
-</dt><dd> This is the Git native format and is <code>&lt;time&gt; SP &lt;offutc&gt;</code>. It is also fast-import&#8217;s default format, if &#8211;date-format was not specified. </dd>
+<dd> This is the Git native format and is <code>&lt;time&gt; SP &lt;offutc&gt;</code>. It is also fast-import&#8217;s default format, if &#8211;date-format was not specified. </dd>
 <p> The time of the event is specified by <code>&lt;time&gt;</code> as the number of seconds since the UNIX epoch (midnight, Jan 1, 1970, UTC) and is written as an ASCII decimal integer. </p>
 <p> The local offset is specified by <code>&lt;offutc&gt;</code> as a positive or negative offset from UTC. For example EST (which is 5 hours behind UTC) would be expressed in <code>&lt;tz&gt;</code> by &#8220;-0500&#8221; while UTC is &#8220;+0000&#8221;. The local offset does not affect <code>&lt;time&gt;</code>; it is used only as an advisement to help formatting routines display the timestamp. </p>
 <p> If the local offset is not available in the source material, use &#8220;+0000&#8221;, or the most common local offset. For example many organizations have a CVS repository which has only ever been accessed by users who are located in the same location and time zone. In this case a reasonable offset from UTC could be assumed. </p>
 <p> Unlike the <code>rfc2822</code> format, this format is very strict. Any variation in formatting will cause fast-import to reject the value, and some sanity checks on the numeric values may also be performed.</dl>
 <p> <code>raw-permissive</code></p>
 <dl>
-<dt>
-</dt><dd> This is the same as <code>raw</code> except that no sanity checks on the numeric epoch and local offset are performed. This can be useful when trying to filter or import an existing history with e.g. bogus timezone values.</dd></dl>
+<dd> This is the same as <code>raw</code> except that no sanity checks on the numeric epoch and local offset are performed. This can be useful when trying to filter or import an existing history with e.g. bogus timezone values.</dd></dl>
 <p> <code>rfc2822</code></p>
 <dl>
-<dt>
-</dt><dd> This is the standard email format as described by RFC 2822. </dd>
+<dd> This is the standard email format as described by RFC 2822. </dd>
 <p> An example value is &#8220;Tue Feb 6 11:22:18 2007 -0500&#8221;. The Git parser is accurate, but a little on the lenient side. It is the same parser used by <i>git am</i> when applying patches received from email. </p>
 <p> Some malformed strings may be accepted as valid dates. In some of these cases Git will still be able to obtain the correct date from the malformed string. There are also some types of malformed strings which Git will parse wrong, and yet consider valid. Seriously malformed strings will be rejected. </p>
 <p> Unlike the <code>raw</code> format above, the time zone/UTC offset information contained in an RFC 2822 date string is used to adjust the date value to UTC prior to storage. Therefore it is important that this information be as accurate as possible. </p>
@@ -150,8 +128,7 @@ already trusted to run their own code.
 <p> Frontends should prefer the <code>raw</code> format if the source material already uses UNIX-epoch format, can be coaxed to give dates in that format, or its format is easily convertible to it, as there is no ambiguity in parsing.</dl>
 <p> <code>now</code></p>
 <dl>
-<dt>
-</dt><dd> Always use the current time and time zone. The literal <code>now</code> must always be supplied for <code>&lt;when&gt;</code>. </dd>
+<dd> Always use the current time and time zone. The literal <code>now</code> must always be supplied for <code>&lt;when&gt;</code>. </dd>
 <p> This is a toy format. The current time and time zone of this system is always copied into the identity string at the time it is being created by fast-import. There is no way to specify a different time or time zone. </p>
 <p> This particular format is supplied as it&#8217;s short to implement and may be useful to a process that wants to create a new commit right now, without needing to use a working directory or <i>git update-index</i>. </p>
 <p> If separate <code>author</code> and <code>committer</code> commands are used in a <code>commit</code> the timestamps may not match, as the system clock will be polled twice (once for each command). The only way to ensure that both author and committer identity information has the same timestamp is to omit <code>author</code> (thus copying from <code>committer</code>) or to use a date format other than <code>now</code>.</dl>
@@ -159,61 +136,47 @@ already trusted to run their own code.
 <p> fast-import accepts several commands to update the current repository and control the current import process. More detailed discussion (with examples) of each command follows later. </p>
 <p> <code>commit</code></p>
 <dl>
-<dt>
-</dt><dd> Creates a new branch or updates an existing branch by creating a new commit and updating the branch to point at the newly created commit.</dd></dl>
+<dd> Creates a new branch or updates an existing branch by creating a new commit and updating the branch to point at the newly created commit.</dd></dl>
 <p> <code>tag</code></p>
 <dl>
-<dt>
-</dt><dd> Creates an annotated tag object from an existing commit or branch. Lightweight tags are not supported by this command, as they are not recommended for recording meaningful points in time.</dd></dl>
+<dd> Creates an annotated tag object from an existing commit or branch. Lightweight tags are not supported by this command, as they are not recommended for recording meaningful points in time.</dd></dl>
 <p> <code>reset</code></p>
 <dl>
-<dt>
-</dt><dd> Reset an existing branch (or a new branch) to a specific revision. This command must be used to change a branch to a specific revision without making a commit on it.</dd></dl>
+<dd> Reset an existing branch (or a new branch) to a specific revision. This command must be used to change a branch to a specific revision without making a commit on it.</dd></dl>
 <p> <code>blob</code></p>
 <dl>
-<dt>
-</dt><dd> Convert raw file data into a blob, for future use in a <code>commit</code> command. This command is optional and is not needed to perform an import.</dd></dl>
+<dd> Convert raw file data into a blob, for future use in a <code>commit</code> command. This command is optional and is not needed to perform an import.</dd></dl>
 <p> <code>alias</code></p>
 <dl>
-<dt>
-</dt><dd> Record that a mark refers to a given object without first creating any new object. Using &#8211;import-marks and referring to missing marks will cause fast-import to fail, so aliases can provide a way to set otherwise pruned commits to a valid value (e.g. the nearest non-pruned ancestor).</dd></dl>
+<dd> Record that a mark refers to a given object without first creating any new object. Using &#8211;import-marks and referring to missing marks will cause fast-import to fail, so aliases can provide a way to set otherwise pruned commits to a valid value (e.g. the nearest non-pruned ancestor).</dd></dl>
 <p> <code>checkpoint</code></p>
 <dl>
-<dt>
-</dt><dd> Forces fast-import to close the current packfile, generate its unique SHA-1 checksum and index, and start a new packfile. This command is optional and is not needed to perform an import.</dd></dl>
+<dd> Forces fast-import to close the current packfile, generate its unique SHA-1 checksum and index, and start a new packfile. This command is optional and is not needed to perform an import.</dd></dl>
 <p> <code>progress</code></p>
 <dl>
-<dt>
-</dt><dd> Causes fast-import to echo the entire line to its own standard output. This command is optional and is not needed to perform an import.</dd></dl>
+<dd> Causes fast-import to echo the entire line to its own standard output. This command is optional and is not needed to perform an import.</dd></dl>
 <p> <code>done</code></p>
 <dl>
-<dt>
-</dt><dd> Marks the end of the stream. This command is optional unless the <code>done</code> feature was requested using the <code>&#8211;done</code> command-line option or <code>feature done</code> command.</dd></dl>
+<dd> Marks the end of the stream. This command is optional unless the <code>done</code> feature was requested using the <code>--done</code> command-line option or <code>feature done</code> command.</dd></dl>
 <p> <code>get-mark</code></p>
 <dl>
-<dt>
-</dt><dd> Causes fast-import to print the SHA-1 corresponding to a mark to the file descriptor set with <code>&#8211;cat-blob-fd</code>, or <code>stdout</code> if unspecified.</dd></dl>
+<dd> Causes fast-import to print the SHA-1 corresponding to a mark to the file descriptor set with <code>--cat-blob-fd</code>, or <code>stdout</code> if unspecified.</dd></dl>
 <p> <code>cat-blob</code></p>
 <dl>
-<dt>
-</dt><dd> Causes fast-import to print a blob in <i>cat-file &#8211;batch</i> format to the file descriptor set with <code>&#8211;cat-blob-fd</code> or <code>stdout</code> if unspecified.</dd></dl>
+<dd> Causes fast-import to print a blob in <i>cat-file &#8211;batch</i> format to the file descriptor set with <code>--cat-blob-fd</code> or <code>stdout</code> if unspecified.</dd></dl>
 <p> <code>ls</code></p>
 <dl>
-<dt>
-</dt><dd> Causes fast-import to print a line describing a directory entry in <i>ls-tree</i> format to the file descriptor set with <code>&#8211;cat-blob-fd</code> or <code>stdout</code> if unspecified.</dd></dl>
+<dd> Causes fast-import to print a line describing a directory entry in <i>ls-tree</i> format to the file descriptor set with <code>--cat-blob-fd</code> or <code>stdout</code> if unspecified.</dd></dl>
 <p> <code>feature</code></p>
 <dl>
-<dt>
-</dt><dd> Enable the specified feature. This requires that fast-import supports the specified feature, and aborts if it does not.</dd></dl>
+<dd> Enable the specified feature. This requires that fast-import supports the specified feature, and aborts if it does not.</dd></dl>
 <p> <code>option</code></p>
 <dl>
-<dt>
-</dt><dd> Specify any of the options listed under OPTIONS that do not change stream semantic to suit the frontend&#8217;s needs. This command is optional and is not needed to perform an import.</dd></dl>
+<dd> Specify any of the options listed under OPTIONS that do not change stream semantic to suit the frontend&#8217;s needs. This command is optional and is not needed to perform an import.</dd></dl>
 <h3><code>commit</code></h3>
 <p> Create or update a branch with a new commit, recording one logical change to the project. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'commit' SP &lt;ref&gt; LF
         mark?
@@ -235,50 +198,40 @@ already trusted to run their own code.
 <p> The <code>LF</code> after the command is optional (it used to be required). Note that for reasons of backward compatibility, if the commit ends with a <code>data</code> command (i.e. it has no <code>from</code>, <code>merge</code>, <code>filemodify</code>, <code>filedelete</code>, <code>filecopy</code>, <code>filerename</code>, <code>filedeleteall</code> or <code>notemodify</code> commands) then two <code>LF</code> commands may appear at the end of the command instead of just one. </p>
 <p>  <code>author</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> An <code>author</code> command may optionally appear, if the author information might differ from the committer information. If <code>author</code> is omitted then fast-import will automatically use the committer&#8217;s information for the author portion of the commit. See below for a description of the fields in <code>author</code>, as they are identical to <code>committer</code>.</dd></dl>
 <p>  <code>committer</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <code>committer</code> command indicates who made this commit, and when they made it. </p>
 <p> Here <code>&lt;name&gt;</code> is the person&#8217;s display name (for example &#8220;Com M Itter&#8221;) and <code>&lt;email&gt;</code> is the person&#8217;s email address (&#8220;cm [at] example.com&#8221;). <code>LT</code> and <code>GT</code> are the literal less-than (<) and greater-than (>) symbols. These are required to delimit the email address from the other fields in the line. Note that <code>&lt;name&gt;</code> and <code>&lt;email&gt;</code> are free-form and may contain any sequence of bytes, except <code>LT</code>, <code>GT</code> and <code>LF</code>. <code>&lt;name&gt;</code> is typically UTF-8 encoded. </p>
 <p> The time of the change is specified by <code>&lt;when&gt;</code> using the date format that was selected by the &#8211;date-format=&lt;fmt&gt; command-line option. See &#8220;Date Formats&#8221; above for the set of supported formats, and their syntax.</dd></dl>
 <p>  <code>encoding</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The optional <code>encoding</code> command indicates the encoding of the commit message. Most commits are UTF-8 and the encoding is omitted, but this allows importing commit messages into git without first reencoding them.</dd></dl>
 <p>  <code>from</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The <code>from</code> command is used to specify the commit to initialize this branch from. This revision will be the first ancestor of the new commit. The state of the tree built at this commit will begin with the state at the <code>from</code> commit, and be altered by the content modifications in this commit. </p>
 <p> Omitting the <code>from</code> command in the first commit of a new branch will cause fast-import to create that commit with no ancestor. This tends to be desired only for the initial commit of a project. If the frontend creates all files from scratch when making a new branch, a <code>merge</code> command may be used instead of <code>from</code> to start the commit with an empty tree. Omitting the <code>from</code> command on existing branches is usually desired, as the current commit on that branch is automatically assumed to be the first ancestor of the new commit. </p>
 <p> As <code>LF</code> is not valid in a Git refname or SHA-1 expression, no quoting or escaping syntax is supported within <code>&lt;commit-ish&gt;</code>. </p>
 <p> Here <code>&lt;commit-ish&gt;</code> is any of the following: </p>
 </dd><dl>
-<dt>
-</dt><dd> &bull; The name of an existing branch already in fast-import&#8217;s internal branch table. If fast-import doesn&#8217;t know the name, it&#8217;s treated as a SHA-1 expression.</dd></dl>
+<dd> &bull; The name of an existing branch already in fast-import&#8217;s internal branch table. If fast-import doesn&#8217;t know the name, it&#8217;s treated as a SHA-1 expression.</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; A mark reference, <code>:&lt;idnum&gt;</code>, where <code>&lt;idnum&gt;</code> is the mark number. </dd>
+<dd> &bull; A mark reference, <code>:&lt;idnum&gt;</code>, where <code>&lt;idnum&gt;</code> is the mark number. </dd>
 <p> The reason fast-import uses <code>:</code> to denote a mark reference is this character is not legal in a Git branch name. The leading <code>:</code> makes it easy to distinguish between the mark 42 (<code>:42</code>) and the branch 42 (<code>42</code> or <code>refs/heads/42</code>), or an abbreviated SHA-1 which happened to consist only of base-10 digits. </p>
 <p> Marks must be declared (via <code>mark</code>) before they can be used.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; A complete 40 byte or abbreviated commit SHA-1 in hex.</dd></dl>
+<dd> &bull; A complete 40 byte or abbreviated commit SHA-1 in hex.</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; Any valid Git SHA-1 expression that resolves to a commit. See &#8220;SPECIFYING REVISIONS&#8221; in <code><a href="/docs/linux/man/7-gitrevisions/">gitrevisions</a></code>(7) for details.</dd></dl>
+<dd> &bull; Any valid Git SHA-1 expression that resolves to a commit. See &#8220;SPECIFYING REVISIONS&#8221; in <code><a href="/docs/linux/man/7-gitrevisions/">gitrevisions</a></code>(7) for details.</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; The special null SHA-1 (40 zeros) specifies that the branch is to be removed.</dd></dl>
+<dd> &bull; The special null SHA-1 (40 zeros) specifies that the branch is to be removed.</dd></dl>
 <p> The special case of restarting an incremental import from the current branch value should be written as: </p>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
         from refs/heads/branch^0
 </pre>
@@ -286,34 +239,28 @@ already trusted to run their own code.
 <p> The <code>^0</code> suffix is necessary as fast-import does not permit a branch to start from itself, and the branch is created in memory before the <code>from</code> command is even read from the input. Adding <code>^0</code> will force fast-import to resolve the commit through Git&#8217;s revision parsing library, rather than its internal branch table, thereby loading in the existing value of the branch.</dl>
 <p>  <code>merge</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Includes one additional ancestor commit. The additional ancestry link does not change the way the tree state is built at this commit. If the <code>from</code> command is omitted when creating a new branch, the first <code>merge</code> commit will be the first ancestor of the current commit, and the branch will start out with no files. An unlimited number of <code>merge</code> commands per commit are permitted by fast-import, thereby establishing an n-way merge. </p>
 <p> Here <code>&lt;commit-ish&gt;</code> is any of the commit specification expressions also accepted by <code>from</code> (see above).</dd></dl>
 <p>  <code>filemodify</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Included in a <code>commit</code> command to add a new file or change the content of an existing file. This command has two different means of specifying the content of the file. </p>
 <p> External data format</p>
 </dd><dl>
-<dt>
-</dt><dd> The data content for the file was already supplied by a prior <code>blob</code> command. The frontend just needs to connect it. </dd>
+<dd> The data content for the file was already supplied by a prior <code>blob</code> command. The frontend just needs to connect it. </dd>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
         'M' SP &lt;mode&gt; SP &lt;dataref&gt; SP &lt;path&gt; LF
 </pre>
 </dl>
-<p> Here usually <code>&lt;dataref&gt;</code> must be either a mark reference (<code>:&lt;idnum&gt;</code>) set by a prior <code>blob</code> command, or a full 40-byte SHA-1 of an existing Git blob object. If <code>&lt;mode&gt;</code> is <code>040000`</code> then <code>&lt;dataref&gt;</code> must be the full 40-byte SHA-1 of an existing Git tree object or a mark reference set with <code>&#8211;import-marks</code>.</dl>
+<p> Here usually <code>&lt;dataref&gt;</code> must be either a mark reference (<code>:&lt;idnum&gt;</code>) set by a prior <code>blob</code> command, or a full 40-byte SHA-1 of an existing Git blob object. If <code>&lt;mode&gt;</code> is <code>040000`</code> then <code>&lt;dataref&gt;</code> must be the full 40-byte SHA-1 of an existing Git tree object or a mark reference set with <code>--import-marks</code>.</dl>
 <p> Inline data format</p>
 <dl>
-<dt>
-</dt><dd> The data content for the file has not been supplied yet. The frontend wants to supply it as part of this modify command. </dd>
+<dd> The data content for the file has not been supplied yet. The frontend wants to supply it as part of this modify command. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'M' SP &lt;mode&gt; SP 'inline' SP &lt;path&gt; LF
         data
@@ -322,47 +269,36 @@ already trusted to run their own code.
 <p> See below for a detailed description of the <code>data</code> command.</dl>
 <p> In both formats <code>&lt;mode&gt;</code> is the type of file entry, specified in octal. Git only supports the following modes: </p>
 <dl>
-<dt>
-</dt><dd> &bull; <code>100644</code> or <code>644</code>: A normal (not-executable) file. The majority of files in most projects use this mode. If in doubt, this is what you want.</dd></dl>
+<dd> &bull; <code>100644</code> or <code>644</code>: A normal (not-executable) file. The majority of files in most projects use this mode. If in doubt, this is what you want.</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>100755</code> or <code>755</code>: A normal, but executable, file.</dd></dl>
+<dd> &bull; <code>100755</code> or <code>755</code>: A normal, but executable, file.</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>120000</code>: A symlink, the content of the file will be the link target.</dd></dl>
+<dd> &bull; <code>120000</code>: A symlink, the content of the file will be the link target.</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>160000</code>: A gitlink, SHA-1 of the object refers to a commit in another repository. Git links can only be specified by SHA or through a commit mark. They are used to implement submodules.</dd></dl>
+<dd> &bull; <code>160000</code>: A gitlink, SHA-1 of the object refers to a commit in another repository. Git links can only be specified by SHA or through a commit mark. They are used to implement submodules.</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>040000</code>: A subdirectory. Subdirectories can only be specified by SHA or through a tree mark set with <code>&#8211;import-marks</code>.</dd></dl>
+<dd> &bull; <code>040000</code>: A subdirectory. Subdirectories can only be specified by SHA or through a tree mark set with <code>--import-marks</code>.</dd></dl>
 <p> In both formats <code>&lt;path&gt;</code> is the complete path of the file to be added (if not already existing) or modified (if already existing). </p>
 <p> A <code>&lt;path&gt;</code> string must use UNIX-style directory separators (forward slash <code>/</code>), may contain any byte other than <code>LF</code>, and must not start with double quote (<code>&quot;</code>). </p>
 <p> A path can use C-style string quoting; this is accepted in all cases and mandatory if the filename starts with double quote or contains <code>LF</code>. In C-style quoting, the complete name should be surrounded with double quotes, and any <code>LF</code>, backslash, or double quote characters must be escaped by preceding them with a backslash (e.g., <code>&quot;path/with
 , \ and \&quot; in it&quot;</code>). </p>
 <p> The value of <code>&lt;path&gt;</code> must be in canonical form. That is it must not: </p>
 <dl>
-<dt>
-</dt><dd> &bull; contain an empty directory component (e.g. <code>foo//bar</code> is invalid),</dd></dl>
+<dd> &bull; contain an empty directory component (e.g. <code>foo//bar</code> is invalid),</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; end with a directory separator (e.g. <code>foo/</code> is invalid),</dd></dl>
+<dd> &bull; end with a directory separator (e.g. <code>foo/</code> is invalid),</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; start with a directory separator (e.g. <code>/foo</code> is invalid),</dd></dl>
+<dd> &bull; start with a directory separator (e.g. <code>/foo</code> is invalid),</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; contain the special component <code>.</code> or <code>..</code> (e.g. <code>foo/./bar</code> and <code>foo/../bar</code> are invalid).</dd></dl>
+<dd> &bull; contain the special component <code>.</code> or <code>..</code> (e.g. <code>foo/./bar</code> and <code>foo/../bar</code> are invalid).</dd></dl>
 <p> The root of the tree can be represented by an empty string as <code>&lt;path&gt;</code>. </p>
 <p> It is recommended that <code>&lt;path&gt;</code> always be encoded using UTF-8.</dl>
 <p>  <code>filedelete</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Included in a <code>commit</code> command to remove a file or recursively delete an entire directory from the branch. If the file or directory removal makes its parent directory empty, the parent directory will be automatically removed too. This cascades up the tree until the first non-empty directory or the root is reached. </p>
 </dd><dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
         'D' SP &lt;path&gt; LF
 </pre>
@@ -370,12 +306,10 @@ already trusted to run their own code.
 <p> here <code>&lt;path&gt;</code> is the complete path of the file or subdirectory to be removed from the branch. See <code>filemodify</code> above for a detailed description of <code>&lt;path&gt;</code>.</dl>
 <p>  <code>filecopy</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Recursively copies an existing file or subdirectory to a different location within the branch. The existing file or directory must exist. If the destination exists it will be completely replaced by the content copied from the source. </p>
 </dd><dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
         'C' SP &lt;path&gt; SP &lt;path&gt; LF
 </pre>
@@ -384,12 +318,10 @@ already trusted to run their own code.
 <p> A <code>filecopy</code> command takes effect immediately. Once the source location has been copied to the destination any future commands applied to the source location will not impact the destination of the copy.</dl>
 <p>  <code>filerename</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Renames an existing file or subdirectory to a different location within the branch. The existing file or directory must exist. If the destination exists it will be replaced by the source directory. </p>
 </dd><dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
         'R' SP &lt;path&gt; SP &lt;path&gt; LF
 </pre>
@@ -399,12 +331,10 @@ already trusted to run their own code.
 <p> Note that a <code>filerename</code> is the same as a <code>filecopy</code> followed by a <code>filedelete</code> of the source location. There is a slight performance advantage to using <code>filerename</code>, but the advantage is so small that it is never worth trying to convert a delete/add pair in source material into a rename for fast-import. This <code>filerename</code> command is provided just to simplify frontends that already have rename information and don&#8217;t want bother with decomposing it into a <code>filecopy</code> followed by a <code>filedelete</code>.</dl>
 <p>  <code>filedeleteall</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Included in a <code>commit</code> command to remove all files (and also all directories) from the branch. This command resets the internal branch structure to have no files in it, allowing the frontend to subsequently add all interesting files from scratch. </p>
 </dd><dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
         'deleteall' LF
 </pre>
@@ -413,16 +343,13 @@ already trusted to run their own code.
 <p> Issuing a <code>filedeleteall</code> followed by the needed <code>filemodify</code> commands to set the correct content will produce the same results as sending only the needed <code>filemodify</code> and <code>filedelete</code> commands. The <code>filedeleteall</code> approach may however require fast-import to use slightly more memory per active branch (less than 1 MiB for even most large projects); so frontends that can easily obtain only the affected paths for a commit are encouraged to do so.</dl>
 <p>  <code>notemodify</code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Included in a <code>commit</code> <code>&lt;notes_ref&gt;</code> command to add a new note annotating a <code>&lt;commit-ish&gt;</code> or change this annotation contents. Internally it is similar to filemodify 100644 on <code>&lt;commit-ish&gt;</code> path (maybe split into subdirectories). It&#8217;s not advised to use any other commands to write to the <code>&lt;notes_ref&gt;</code> tree except <code>filedeleteall</code> to delete all existing notes in this tree. This command has two different means of specifying the content of the note. </p>
 <p> External data format</p>
 </dd><dl>
-<dt>
-</dt><dd> The data content for the note was already supplied by a prior <code>blob</code> command. The frontend just needs to connect it to the commit that is to be annotated. </dd>
+<dd> The data content for the note was already supplied by a prior <code>blob</code> command. The frontend just needs to connect it to the commit that is to be annotated. </dd>
 <dl>
-<dt>
-</dt><dd> </dd>
+
 <pre>
         'N' SP &lt;dataref&gt; SP &lt;commit-ish&gt; LF
 </pre>
@@ -430,11 +357,9 @@ already trusted to run their own code.
 <p> Here <code>&lt;dataref&gt;</code> can be either a mark reference (<code>:&lt;idnum&gt;</code>) set by a prior <code>blob</code> command, or a full 40-byte SHA-1 of an existing Git blob object.</dl>
 <p> Inline data format</p>
 <dl>
-<dt>
-</dt><dd> The data content for the note has not been supplied yet. The frontend wants to supply it as part of this modify command. </dd>
+<dd> The data content for the note has not been supplied yet. The frontend wants to supply it as part of this modify command. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'N' SP 'inline' SP &lt;commit-ish&gt; LF
         data
@@ -445,8 +370,7 @@ already trusted to run their own code.
 <h3><code>mark</code></h3>
 <p> Arranges for fast-import to save a reference to the current object, allowing the frontend to recall this object at a future point in time, without knowing its SHA-1. Here the current object is the object creation command the <code>mark</code> command appears within. This can be <code>commit</code>, <code>tag</code>, and <code>blob</code>, but <code>commit</code> is the most common usage. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'mark' SP ':' &lt;idnum&gt; LF
 </pre>
@@ -456,8 +380,7 @@ already trusted to run their own code.
 <h3><code>original-oid</code></h3>
 <p> Provides the name of the object in the original source control system. fast-import will simply ignore this directive, but filter processes which operate on and modify the stream before feeding to fast-import may have uses for this information </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'original-oid' SP &lt;object-identifier&gt; LF
 </pre>
@@ -466,8 +389,7 @@ already trusted to run their own code.
 <h3><code>tag</code></h3>
 <p> Creates an annotated tag referring to a specific commit. To create lightweight (non-annotated) tags see the <code>reset</code> command below. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'tag' SP &lt;name&gt; LF
         mark?
@@ -487,8 +409,7 @@ already trusted to run their own code.
 <h3><code>reset</code></h3>
 <p> Creates (or recreates) the named branch, optionally starting from a specific revision. The reset command allows a frontend to issue a new <code>from</code> command for an existing branch, or to create a new branch from an existing commit without creating a new commit. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'reset' SP &lt;ref&gt; LF
         ('from' SP &lt;commit-ish&gt; LF)?
@@ -499,8 +420,7 @@ already trusted to run their own code.
 <p> The <code>LF</code> after the command is optional (it used to be required). </p>
 <p> The <code>reset</code> command can also be used to create lightweight (non-annotated) tags. For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 reset refs/tags/938
 from :938
@@ -510,8 +430,7 @@ from :938
 <h3><code>blob</code></h3>
 <p> Requests writing one file revision to the packfile. The revision is not connected to any commit; this connection must be formed in a subsequent <code>commit</code> command by referencing the blob through an assigned mark. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'blob' LF
         mark?
@@ -525,11 +444,9 @@ from :938
 <p> Comment lines appearing within the <code>&lt;raw&gt;</code> part of <code>data</code> commands are always taken to be part of the body of the data and are therefore never ignored by fast-import. This makes it safe to import any file/message content whose lines might start with <code>#</code>. </p>
 <p> Exact byte count format</p>
 <dl>
-<dt>
-</dt><dd> The frontend must specify the number of bytes of data. </dd>
+<dd> The frontend must specify the number of bytes of data. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'data' SP &lt;count&gt; LF
         &lt;raw&gt; LF?
@@ -539,11 +456,9 @@ from :938
 <p> The <code>LF</code> after <code>&lt;raw&gt;</code> is optional (it used to be required) but recommended. Always including it makes debugging a fast-import stream easier as the next command always starts in column 0 of the next line, even if <code>&lt;raw&gt;</code> did not end with an <code>LF</code>.</dl>
 <p> Delimited format</p>
 <dl>
-<dt>
-</dt><dd> A delimiter string is used to mark the end of the data. fast-import will compute the length by searching for the delimiter. This format is primarily useful for testing and is not recommended for real data. </dd>
+<dd> A delimiter string is used to mark the end of the data. fast-import will compute the length by searching for the delimiter. This format is primarily useful for testing and is not recommended for real data. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'data' SP '&lt;&lt;' &lt;delim&gt; LF
         &lt;raw&gt; LF
@@ -556,8 +471,7 @@ from :938
 <h3><code>alias</code></h3>
 <p> Record that a mark refers to a given object without first creating any new object. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'alias' LF
         mark
@@ -569,8 +483,7 @@ from :938
 <h3><code>checkpoint</code></h3>
 <p> Forces fast-import to close the current packfile, start a new one, and to save out all current branch refs, tags and marks. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'checkpoint' LF
         LF?
@@ -583,8 +496,7 @@ from :938
 <h3><code>progress</code></h3>
 <p> Causes fast-import to print the entire <code>progress</code> line unmodified to its standard output channel (file descriptor 1) when the command is processed from the input stream. The command otherwise has no impact on the current import, or on any of fast-import&#8217;s internal state. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'progress' SP &lt;any&gt; LF
         LF?
@@ -592,37 +504,33 @@ from :938
 </dd></dl>
 <p> The <code>&lt;any&gt;</code> part of the command may contain any sequence of bytes that does not contain <code>LF</code>. The <code>LF</code> after the command is optional. Callers may wish to process the output through a tool such as sed to remove the leading part of the line, for example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 frontend | git fast-import | sed 's/^progress //'
 </pre>
 </dd></dl>
 <p> Placing a <code>progress</code> command immediately after a <code>checkpoint</code> will inform the reader when the <code>checkpoint</code> has been completed and it can safely access the refs that fast-import updated.</p>
 <h3><code>get-mark</code></h3>
-<p> Causes fast-import to print the SHA-1 corresponding to a mark to stdout or to the file descriptor previously arranged with the <code>&#8211;cat-blob-fd</code> argument. The command otherwise has no impact on the current import; its purpose is to retrieve SHA-1s that later commits might want to refer to in their commit messages. </p>
+<p> Causes fast-import to print the SHA-1 corresponding to a mark to stdout or to the file descriptor previously arranged with the <code>--cat-blob-fd</code> argument. The command otherwise has no impact on the current import; its purpose is to retrieve SHA-1s that later commits might want to refer to in their commit messages. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'get-mark' SP ':' &lt;idnum&gt; LF
 </pre>
 </dd></dl>
 <p> See &#8220;Responses To Commands&#8221; below for details about how to read this output safely.</p>
 <h3><code>cat-blob</code></h3>
-<p> Causes fast-import to print a blob to a file descriptor previously arranged with the <code>&#8211;cat-blob-fd</code> argument. The command otherwise has no impact on the current import; its main purpose is to retrieve blobs that may be in fast-import&#8217;s memory but not accessible from the target repository. </p>
+<p> Causes fast-import to print a blob to a file descriptor previously arranged with the <code>--cat-blob-fd</code> argument. The command otherwise has no impact on the current import; its main purpose is to retrieve blobs that may be in fast-import&#8217;s memory but not accessible from the target repository. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'cat-blob' SP &lt;dataref&gt; LF
 </pre>
 </dd></dl>
 <p> The <code>&lt;dataref&gt;</code> can be either a mark reference (<code>:&lt;idnum&gt;</code>) set previously or a full 40-byte SHA-1 of a Git blob, preexisting or ready to be written. </p>
-<p> Output uses the same format as <code>git cat-file &#8211;batch</code>: </p>
+<p> Output uses the same format as <code>git cat-file --batch</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 &lt;sha1&gt; SP 'blob' SP &lt;size&gt; LF
 &lt;contents&gt; LF
@@ -631,15 +539,13 @@ frontend | git fast-import | sed 's/^progress //'
 <p> This command can be used where a <code>filemodify</code> directive can appear, allowing it to be used in the middle of a commit. For a <code>filemodify</code> using an inline directive, it can also appear right before the <code>data</code> directive. </p>
 <p> See &#8220;Responses To Commands&#8221; below for details about how to read this output safely.</p>
 <h3><code>ls</code></h3>
-<p> Prints information about the object at a path to a file descriptor previously arranged with the <code>&#8211;cat-blob-fd</code> argument. This allows printing a blob from the active commit (with <code>cat-blob</code>) or copying a blob or tree from a previous commit for use in the current one (with <code>filemodify</code>). </p>
+<p> Prints information about the object at a path to a file descriptor previously arranged with the <code>--cat-blob-fd</code> argument. This allows printing a blob from the active commit (with <code>cat-blob</code>) or copying a blob or tree from a previous commit for use in the current one (with <code>filemodify</code>). </p>
 <p> The <code>ls</code> command can also be used where a <code>filemodify</code> directive can appear, allowing it to be used in the middle of a commit. </p>
 <p> Reading from the active commit</p>
 <dl>
-<dt>
-</dt><dd> This form can only be used in the middle of a <code>commit</code>. The path names a directory entry within fast-import&#8217;s active commit. The path must be quoted in this case. </dd>
+<dd> This form can only be used in the middle of a <code>commit</code>. The path names a directory entry within fast-import&#8217;s active commit. The path must be quoted in this case. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'ls' SP &lt;path&gt; LF
 </pre>
@@ -647,11 +553,9 @@ frontend | git fast-import | sed 's/^progress //'
 </dl>
 <p> Reading from a named tree</p>
 <dl>
-<dt>
-</dt><dd> The <code>&lt;dataref&gt;</code> can be a mark reference (<code>:&lt;idnum&gt;</code>) or the full 40-byte SHA-1 of a Git tag, commit, or tree object, preexisting or waiting to be written. The path is relative to the top level of the tree named by <code>&lt;dataref&gt;</code>. </dd>
+<dd> The <code>&lt;dataref&gt;</code> can be a mark reference (<code>:&lt;idnum&gt;</code>) or the full 40-byte SHA-1 of a Git tag, commit, or tree object, preexisting or waiting to be written. The path is relative to the top level of the tree named by <code>&lt;dataref&gt;</code>. </dd>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'ls' SP &lt;dataref&gt; SP &lt;path&gt; LF
 </pre>
@@ -660,8 +564,7 @@ frontend | git fast-import | sed 's/^progress //'
 <p> See <code>filemodify</code> above for a detailed description of <code>&lt;path&gt;</code>. </p>
 <p> Output uses the same format as <code>git ls-tree &lt;tree&gt; &#8212; &lt;path&gt;</code>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 &lt;mode&gt; SP ('blob' | 'tree' | 'commit') SP &lt;dataref&gt; HT &lt;path&gt; LF
 </pre>
@@ -669,8 +572,7 @@ frontend | git fast-import | sed 's/^progress //'
 <p> The &lt;dataref&gt; represents the blob, tree, or commit object at &lt;path&gt; and can be used in later <i>get-mark</i>, <i>cat-blob</i>, <i>filemodify</i>, or <i>ls</i> commands. </p>
 <p> If there is no file or subtree at that path, <i>git fast-import</i> will instead report </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 missing SP &lt;path&gt; LF
 </pre>
@@ -679,8 +581,7 @@ missing SP &lt;path&gt; LF
 <h3><code>feature</code></h3>
 <p> Require that fast-import supports the specified feature, or abort if it does not. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
         'feature' SP &lt;feature&gt; ('=' &lt;argument&gt;)? LF
 </pre>
@@ -688,29 +589,23 @@ missing SP &lt;path&gt; LF
 <p> The &lt;feature&gt; part of the command may be any one of the following: </p>
 <p> date-format, export-marks, relative-marks, no-relative-marks, force</p>
 <dl>
-<dt>
-</dt><dd> Act as though the corresponding command-line option with a leading <code>&#8212;</code> was passed on the command line (see OPTIONS, above).</dd></dl>
+<dd> Act as though the corresponding command-line option with a leading <code>&#8212;</code> was passed on the command line (see OPTIONS, above).</dd></dl>
 <p> import-marks, import-marks-if-exists</p>
 <dl>
-<dt>
-</dt><dd> Like &#8211;import-marks except in two respects: first, only one &quot;feature import-marks&quot; or &quot;feature import-marks-if-exists&quot; command is allowed per stream; second, an &#8211;import-marks= or &#8211;import-marks-if-exists command-line option overrides any of these &quot;feature&quot; commands in the stream; third, &quot;feature import-marks-if-exists&quot; like a corresponding command-line option silently skips a nonexistent file.</dd></dl>
+<dd> Like &#8211;import-marks except in two respects: first, only one &quot;feature import-marks&quot; or &quot;feature import-marks-if-exists&quot; command is allowed per stream; second, an &#8211;import-marks= or &#8211;import-marks-if-exists command-line option overrides any of these &quot;feature&quot; commands in the stream; third, &quot;feature import-marks-if-exists&quot; like a corresponding command-line option silently skips a nonexistent file.</dd></dl>
 <p> get-mark, cat-blob, ls</p>
 <dl>
-<dt>
-</dt><dd> Require that the backend support the <i>get-mark</i>, <i>cat-blob</i>, or <i>ls</i> command respectively. Versions of fast-import not supporting the specified command will exit with a message indicating so. This lets the import error out early with a clear message, rather than wasting time on the early part of an import before the unsupported command is detected.</dd></dl>
+<dd> Require that the backend support the <i>get-mark</i>, <i>cat-blob</i>, or <i>ls</i> command respectively. Versions of fast-import not supporting the specified command will exit with a message indicating so. This lets the import error out early with a clear message, rather than wasting time on the early part of an import before the unsupported command is detected.</dd></dl>
 <p> notes</p>
 <dl>
-<dt>
-</dt><dd> Require that the backend support the <i>notemodify</i> (N) subcommand to the <i>commit</i> command. Versions of fast-import not supporting notes will exit with a message indicating so.</dd></dl>
+<dd> Require that the backend support the <i>notemodify</i> (N) subcommand to the <i>commit</i> command. Versions of fast-import not supporting notes will exit with a message indicating so.</dd></dl>
 <p> done</p>
 <dl>
-<dt>
-</dt><dd> Error out if the stream ends without a <i>done</i> command. Without this feature, errors causing the frontend to end abruptly at a convenient point in the stream can go undetected. This may occur, for example, if an import front end dies in mid-operation without emitting SIGTERM or SIGKILL at its subordinate git fast-import instance.</dd></dl>
+<dd> Error out if the stream ends without a <i>done</i> command. Without this feature, errors causing the frontend to end abruptly at a convenient point in the stream can go undetected. This may occur, for example, if an import front end dies in mid-operation without emitting SIGTERM or SIGKILL at its subordinate git fast-import instance.</dd></dl>
 <h3><code>option</code></h3>
 <p> Processes the specified option so that git fast-import behaves in a way that suits the frontend&#8217;s needs. Note that options specified by the frontend are overridden by any options the user may specify to git fast-import itself. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     'option' SP &lt;option&gt; LF
 </pre>
@@ -719,29 +614,23 @@ missing SP &lt;path&gt; LF
 <p> Option commands must be the first commands on the input (not counting feature commands), to give an option command after any non-option command is an error. </p>
 <p> The following command-line options change import semantics and may therefore not be passed as option: </p>
 <dl>
-<dt>
-</dt><dd> &bull; date-format</dd></dl>
+<dd> &bull; date-format</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; import-marks</dd></dl>
+<dd> &bull; import-marks</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; export-marks</dd></dl>
+<dd> &bull; export-marks</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; cat-blob-fd</dd></dl>
+<dd> &bull; cat-blob-fd</dd></dl>
 <dl>
-<dt>
-</dt><dd> &bull; force</dd></dl>
+<dd> &bull; force</dd></dl>
 <h3><code>done</code></h3>
 <p> If the <code>done</code> feature is not in use, treated as if EOF was read. This can be used to tell fast-import to finish early. </p>
-<p> If the <code>&#8211;done</code> command-line option or <code>feature done</code> command is in use, the <code>done</code> command is mandatory and marks the end of the stream.</p>
+<p> If the <code>--done</code> command-line option or <code>feature done</code> command is in use, the <code>done</code> command is mandatory and marks the end of the stream.</p>
 <h2>RESPONSES TO COMMANDS</h2>
 <p> New objects written by fast-import are not available immediately. Most fast-import commands have no visible effect until the next checkpoint (or completion). The frontend can send commands to fill fast-import&#8217;s input pipe without worrying about how quickly they will take effect, which improves performance by simplifying scheduling. </p>
 <p> For some frontends, though, it is useful to be able to read back data from the current repository as it is being updated (for example when the source material describes objects in terms of patches to be applied to previously imported objects). This can be accomplished by connecting the frontend and fast-import via bidirectional pipes: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 mkfifo fast-import-output
 frontend &lt;fast-import-output |
@@ -756,8 +645,7 @@ git fast-import &gt;fast-import-output
 <p> After writing a crash report fast-import will close the current packfile and export the marks table. This allows the frontend developer to inspect the repository state and resume the import from the point where it crashed. The modified branches and tags are not updated during a crash, as the import did not complete successfully. Branch and tag information can be found in the crash report and must be applied manually if the update is needed. </p>
 <p> An example crash: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ cat &gt;in &lt;&lt;END_OF_INPUT
 # my very first test commit
@@ -776,8 +664,7 @@ END_OF_INPUT
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git fast-import &lt;in
 fatal: Corrupt mode: M 777 inline bob
@@ -785,8 +672,7 @@ fast-import: dumping crash report to .git/fast_import_crash_8434
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ cat .git/fast_import_crash_8434
 fast-import crash report:
@@ -796,15 +682,13 @@ fast-import crash report:
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 fatal: Corrupt mode: M 777 inline bob
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Most Recent Commands Before Crash-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -
 #my very first test commit
@@ -820,13 +704,11 @@ Most Recent Commands Before Crash-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 </code></pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 Active Branch LRU&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -active_branches = 1 cur, 5 max
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 pos  clock name
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -834,13 +716,11 @@ pos  clock name
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 Inactive Branches&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -refs / heads / master : status : active loaded dirty tip commit : 0000000000000000000000000000000000000000 old tree : 0000000000000000000000000000000000000000 cur tree : 0000000000000000000000000000000000000000 commit clock : 0 last pack:
 </dd></dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 -- -- -- -- -- -- -- -- -- -END OF CRASH REPORT
 </code></pre>
@@ -874,7 +754,7 @@ Inactive Branches&#8211; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212;
 <p> Frontends which have efficient access to all revisions of a single file (for example reading an RCS/CVS ,v file) can choose to supply all revisions of that file as a sequence of consecutive <code>blob</code> commands. This allows fast-import to deltify the different file revisions against each other, saving space in the final packfile. Marks can be used to later identify individual file revisions during a sequence of <code>commit</code> commands. </p>
 <p> The packfile(s) created by fast-import do not encourage good disk access patterns. This is caused by fast-import writing the data in the order it is received on standard input, while Git typically organizes data within packfiles to make the most recent (current tip) data appear before historical data. Git also clusters commits together, speeding up revision traversal through better cache locality. </p>
 <p> For this reason it is strongly recommended that users repack the repository with <code>git repack -a -d</code> after fast-import completes, allowing Git to reorganize the packfiles for faster data access. If blob deltas are suboptimal (see above) then also adding the <code>-f</code> option to force recomputation of all deltas can significantly reduce the final packfile size (30-50% smaller can be quite typical). </p>
-<p> Instead of running <code>git repack</code> you can also run <code>git gc &#8211;aggressive</code>, which will also optimize other things after an import (e.g. pack loose refs). As noted in the &quot;AGGRESSIVE&quot; section in <code><a href="/docs/linux/man/1-git-gc/">git-gc</a></code>(1) the <code>&#8211;aggressive</code> option will find new deltas with the <code>-f</code> option to <code><a href="/docs/linux/man/1-git-repack/">git-repack</a></code>(1). For the reasons elaborated on above using <code>&#8211;aggressive</code> after a fast-import is one of the few cases where it&#8217;s known to be worthwhile.</p>
+<p> Instead of running <code>git repack</code> you can also run <code>git gc --aggressive</code>, which will also optimize other things after an import (e.g. pack loose refs). As noted in the &quot;AGGRESSIVE&quot; section in <code><a href="/docs/linux/man/1-git-gc/">git-gc</a></code>(1) the <code>--aggressive</code> option will find new deltas with the <code>-f</code> option to <code><a href="/docs/linux/man/1-git-repack/">git-repack</a></code>(1). For the reasons elaborated on above using <code>--aggressive</code> after a fast-import is one of the few cases where it&#8217;s known to be worthwhile.</p>
 <h2>MEMORY UTILIZATION</h2>
 <p> There are a number of factors which affect how much memory fast-import requires to perform an import. Like critical sections of core Git, fast-import uses its own memory allocators to amortize any overheads associated with malloc. In practice fast-import tends to amortize any malloc overheads to 0, due to its use of large block allocations.</p>
 <h3>per object</h3>

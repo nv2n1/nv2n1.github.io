@@ -18,8 +18,7 @@ union waffle_native_display *waffle_display_get_native(struct waffle_display *se
 <h2>Description</h2>
 <p><code>struct waffle_display</code></p>
 <dl>
-<dd>
-</dd><dd>An opaque type.</dd></dl>
+<dd>An opaque type.</dd></dl>
 <p> <code>waffle_display_connect()</code></p>
 <dl>
 <dd>Connect to a display. The interpretation of <i>name</i> differs according to the platform given to <code><a href="/docs/linux/man/3-waffle_init/">waffle_init</a></code>(3). </dd>

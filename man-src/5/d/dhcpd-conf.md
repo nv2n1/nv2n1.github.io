@@ -49,13 +49,13 @@ group {
  }
 }
 <CENTER>
-Figure 1<br>
+Figure 1<br/>
 </CENTER></pre>
 <p>Notice that at the beginning of the file, there&#8217;s a place for global parameters. These might be things like the organization&#8217;s domain name, the addresses of the name servers (if they are common to the entire organization), and so on. So, for example: </p>
 <pre> option domain-name &quot;isc.org&quot;;
  option domain-name-servers ns1.isc.org, ns2.isc.org;
 <CENTER>
-Figure 2<br>
+Figure 2<br/>
 </CENTER></pre>
 <p>As you can see in Figure 2, you can specify host addresses in parameters using their domain names rather than their numeric IP addresses. If a given hostname resolves to more than one IP address (for example, if that host has two ethernet interfaces), then where possible, both addresses are supplied to the client. </p>
 <p> The most obvious reason for having subnet-specific parameters as shown in Figure 1 is that each subnet, of necessity, has its own router. So for the first subnet, for example, there should be something like: </p>
@@ -225,10 +225,10 @@ include &quot;/etc/dhcpd.master&quot;;</pre>
 <p> A zero value disables the auto-partner-down feature (also the default), and any positive value indicates the time in seconds to wait before automatically entering partner-down.</dl>
 <p> The Failover pool balance statements.</p>
 <dl>
-<dd>&nbsp;<wbr><code>max-lease-misbalance&nbsp;<wbr></code><i>percentage</i><code>;</code><br/>
-&nbsp;<wbr><code>max-lease-ownership&nbsp;<wbr></code><i>percentage</i><code>;</code><br/>
-&nbsp;<wbr><code>min-balance&nbsp;<wbr></code><i>seconds</i><code>;</code><br/>
-&nbsp;<wbr><code>max-balance&nbsp;<wbr></code><i>seconds</i><code>;</code> </dd>
+<dd>&nbsp;<code>max-lease-misbalance&nbsp;</code><i>percentage</i><code>;</code><br/>
+&nbsp;<code>max-lease-ownership&nbsp;</code><i>percentage</i><code>;</code><br/>
+&nbsp;<code>min-balance&nbsp;</code><i>seconds</i><code>;</code><br/>
+&nbsp;<code>max-balance&nbsp;</code><i>seconds</i><code>;</code> </dd>
 <p> This version of the DHCP Server evaluates pool balance on a schedule, rather than on demand as leases are allocated. The latter approach proved to be slightly klunky when pool misbalanced reach total saturation&#8230;when any server ran out of leases to assign, it also lost its ability to notice it had run dry. </p>
 <p> In order to understand pool balance, some elements of its operation first need to be defined. First, there are &#8216;free&#8217; and &#8216;backup&#8217; leases. Both of these are referred to as &#8216;free state leases&#8217;. &#8216;free&#8217; and &#8216;backup&#8217; are &#8216;the free states&#8217; for the purpose of this document. The difference is that only the primary may allocate from &#8216;free&#8217; leases unless under special circumstances, and only the secondary may allocate &#8216;backup&#8217; leases. </p>
 <p> When pool balance is performed, the only plausible expectation is to provide a 50/50 split of the free state leases between the two servers. This is because no one can predict which server will fail, regardless of the relative load placed upon the two servers, so giving each server half the leases gives both servers the same amount of &#8216;failure endurance&#8217;. Therefore, there is no way to configure any different behaviour, outside of some very small windows we will describe shortly. </p>
@@ -327,15 +327,15 @@ class &quot;dv-dsl-modems&quot; {
 <h2>The Interim Dns Update Scheme</h2>
 <p>The interim DNS update scheme operates mostly according to several drafts considered by the IETF. While the drafts have since become RFCs the code was written before they were finalized and there are some differences between our code and the final RFCs. We plan to update our code, probably adding a standard DNS update option, at some time. The basic framework is similar with the main material difference being that a DHCID RR was assigned in the RFCs whereas our code continues to use an experimental TXT record. The format of the TXT record bears a resemblance to the DHCID RR but it is not equivalent (MD5 vs SHA1, field length differences etc). The standard RFCs are: </p>
 <pre><CENTER>
-RFC 4701 (updated by RF5494)<br>
-RFC 4702<br>
-RFC 4703<br>
+RFC 4701 (updated by RF5494)<br/>
+RFC 4702<br/>
+RFC 4703<br/>
 </CENTER></pre>
 <p>And the corresponding drafts were: </p>
 <pre><CENTER>
-draft-ietf-dnsext-dhcid-rr-??.txt<br>
-draft-ietf-dhc-fqdn-option-??.txt<br>
-draft-ietf-dhc-ddns-resolution-??.txt<br>
+draft-ietf-dnsext-dhcid-rr-??.txt<br/>
+draft-ietf-dhc-fqdn-option-??.txt<br/>
+draft-ietf-dhc-ddns-resolution-??.txt<br/>
 </CENTER></pre>
 <p>Because our implementation is slightly different than the standard, we will briefly document the operation of this update style here. </p>
 <p> The first point to understand about this style of DNS update is that unlike the ad-hoc style, the DHCP server does not necessarily always update both the A and the PTR records. The FQDN option includes a flag which, when sent by the client, indicates that the client wishes to update its own A record. In that case, the server can be configured either to honor the client&#8217;s intentions or ignore them. This is done with the statement <i>allow client-updates;</i> or the statement <i>ignore client-updates;</i>. By default, client updates are allowed. </p>
@@ -474,60 +474,60 @@ zone 17.127.10.in-addr.arpa. {
 <h2>Allow Deny And Ignore In Scope</h2>
 <p>The following usages of allow and deny will work in any scope, although it is not recommended that they be used in pool declarations. </p>
 <p> <code>The</code> <i>unknown-clients</i> <code>keyword</code> </p>
-<p>&nbsp;<wbr><code>allow unknown-clients;</code><br/>
-&nbsp;<wbr><code>deny unknown-clients;</code><br/>
-&nbsp;<wbr><code>ignore unknown-clients;</code> </p>
+<p>&nbsp;<code>allow unknown-clients;</code><br/>
+&nbsp;<code>deny unknown-clients;</code><br/>
+&nbsp;<code>ignore unknown-clients;</code> </p>
 <p> The <code>unknown-clients</code> flag is used to tell dhcpd whether or not to dynamically assign addresses to unknown clients. Dynamic address assignment to unknown clients is <code>allow</code>ed by default. An unknown client is simply a client that has no host declaration. </p>
 <p> The use of this option is now <i>deprecated</i>. If you are trying to restrict access on your network to known clients, you should use <code>deny unknown-clients;</code> inside of your address pool, as described under the heading ALLOW AND DENY WITHIN POOL DECLARATIONS. </p>
 <p> <code>The</code> <i>bootp</i> <code>keyword</code> </p>
-<p>&nbsp;<wbr><code>allow bootp;</code><br/>
-&nbsp;<wbr><code>deny bootp;</code><br/>
-&nbsp;<wbr><code>ignore bootp;</code> </p>
+<p>&nbsp;<code>allow bootp;</code><br/>
+&nbsp;<code>deny bootp;</code><br/>
+&nbsp;<code>ignore bootp;</code> </p>
 <p> The <code>bootp</code> flag is used to tell dhcpd whether or not to respond to bootp queries. Bootp queries are <code>allow</code>ed by default. </p>
 <p> <code>The</code> <i>booting</i> <code>keyword</code> </p>
-<p>&nbsp;<wbr><code>allow booting;</code><br/>
-&nbsp;<wbr><code>deny booting;</code><br/>
-&nbsp;<wbr><code>ignore booting;</code> </p>
+<p>&nbsp;<code>allow booting;</code><br/>
+&nbsp;<code>deny booting;</code><br/>
+&nbsp;<code>ignore booting;</code> </p>
 <p> The <code>booting</code> flag is used to tell dhcpd whether or not to respond to queries from a particular client. This keyword only has meaning when it appears in a host declaration. By default, booting is <code>allow</code>ed, but if it is disabled for a particular client, then that client will not be able to get an address from the DHCP server. </p>
 <p> <code>The</code> <i>duplicates</i> <code>keyword</code> </p>
-<p>&nbsp;<wbr><code>allow duplicates;</code><br/>
-&nbsp;<wbr><code>deny duplicates;</code> </p>
+<p>&nbsp;<code>allow duplicates;</code><br/>
+&nbsp;<code>deny duplicates;</code> </p>
 <p> Host declarations can match client messages based on the DHCP Client Identifier option or based on the client&#8217;s network hardware type and MAC address. If the MAC address is used, the host declaration will match any client with that MAC address &#8211; even clients with different client identifiers. This doesn&#8217;t normally happen, but is possible when one computer has more than one operating system installed on it &#8211; for example, Microsoft Windows and NetBSD or Linux. </p>
 <p> The <code>duplicates</code> flag tells the DHCP server that if a request is received from a client that matches the MAC address of a host declaration, any other leases matching that MAC address should be discarded by the server, even if the UID is not the same. This is a violation of the DHCP protocol, but can prevent clients whose client identifiers change regularly from holding many leases at the same time. By default, duplicates are <code>allow</code>ed. </p>
 <p> <code>The</code> <i>declines</i> <code>keyword</code> </p>
-<p>&nbsp;<wbr><code>allow declines;</code><br/>
-&nbsp;<wbr><code>deny declines;</code><br/>
-&nbsp;<wbr><code>ignore declines;</code> </p>
+<p>&nbsp;<code>allow declines;</code><br/>
+&nbsp;<code>deny declines;</code><br/>
+&nbsp;<code>ignore declines;</code> </p>
 <p> The DHCPDECLINE message is used by DHCP clients to indicate that the lease the server has offered is not valid. When the server receives a DHCPDECLINE for a particular address, it normally abandons that address, assuming that some unauthorized system is using it. Unfortunately, a malicious or buggy client can, using DHCPDECLINE messages, completely exhaust the DHCP server&#8217;s allocation pool. The server will reclaim these leases, but while the client is running through the pool, it may cause serious thrashing in the DNS, and it will also cause the DHCP server to forget old DHCP client address allocations. </p>
 <p> The <code>declines</code> flag tells the DHCP server whether or not to honor DHCPDECLINE messages. If it is set to <code>deny</code> or <code>ignore</code> in a particular scope, the DHCP server will not respond to DHCPDECLINE messages. </p>
 <p> <code>The</code> <i>client-updates</i> <code>keyword</code> </p>
-<p>&nbsp;<wbr><code>allow client-updates;</code><br/>
-&nbsp;<wbr><code>deny client-updates;</code> </p>
+<p>&nbsp;<code>allow client-updates;</code><br/>
+&nbsp;<code>deny client-updates;</code> </p>
 <p> The <code>client-updates</code> flag tells the DHCP server whether or not to honor the client&#8217;s intention to do its own update of its A record. This is only relevant when doing <i>interim</i> DNS updates. See the documentation under the heading THE INTERIM DNS UPDATE SCHEME for details. </p>
 <p> <code>The</code> <i>leasequery</i> <code>keyword</code> </p>
-<p>&nbsp;<wbr><code>allow leasequery;</code><br/>
-&nbsp;<wbr><code>deny leasequery;</code> </p>
+<p>&nbsp;<code>allow leasequery;</code><br/>
+&nbsp;<code>deny leasequery;</code> </p>
 <p> The <code>leasequery</code> flag tells the DHCP server whether or not to answer DHCPLEASEQUERY packets. The answer to a DHCPLEASEQUERY packet includes information about a specific lease, such as when it was issued and when it will expire. By default, the server will not respond to these packets.</p>
 <h2>Allow And Deny Within Pool Declarations</h2>
 <p>The uses of the allow and deny keywords shown in the previous section work pretty much the same way whether the client is sending a DHCPDISCOVER or a DHCPREQUEST message &#8211; an address will be allocated to the client (either the old address it&#8217;s requesting, or a new address) and then that address will be tested to see if it&#8217;s okay to let the client have it. If the client requested it, and it&#8217;s not okay, the server will send a DHCPNAK message. Otherwise, the server will simply not respond to the client. If it is okay to give the address to the client, the server will send a DHCPACK message. </p>
 <p> The primary motivation behind pool declarations is to have address allocation pools whose allocation policies are different. A client may be denied access to one pool, but allowed access to another pool on the same network segment. In order for this to work, access control has to be done during address allocation, not after address allocation is done. </p>
 <p> When a DHCPREQUEST message is processed, address allocation simply consists of looking up the address the client is requesting and seeing if it&#8217;s still available for the client. If it is, then the DHCP server checks both the address pool permit lists and the relevant in-scope allow and deny statements to see if it&#8217;s okay to give the lease to the client. In the case of a DHCPDISCOVER message, the allocation process is done as described previously in the ADDRESS ALLOCATION section. </p>
 <p> When declaring permit lists for address allocation pools, the following syntaxes are recognized following the allow or deny keywords: </p>
-<p>&nbsp;<wbr><code>known-clients;</code> </p>
+<p>&nbsp;<code>known-clients;</code> </p>
 <p> If specified, this statement either allows or prevents allocation from this pool to any client that has a host declaration (i.e., is known). A client is known if it has a host declaration in <i>any</i> scope, not just the current scope. </p>
-<p>&nbsp;<wbr><code>unknown-clients;</code> </p>
+<p>&nbsp;<code>unknown-clients;</code> </p>
 <p> If specified, this statement either allows or prevents allocation from this pool to any client that has no host declaration (i.e., is not known). </p>
-<p>&nbsp;<wbr><code>members of&nbsp;<wbr>&quot;</code>class<code>&quot;;</code> </p>
+<p>&nbsp;<code>members of&nbsp;&quot;</code>class<code>&quot;;</code> </p>
 <p> If specified, this statement either allows or prevents allocation from this pool to any client that is a member of the named class. </p>
-<p>&nbsp;<wbr><code>dynamic bootp clients;</code> </p>
+<p>&nbsp;<code>dynamic bootp clients;</code> </p>
 <p> If specified, this statement either allows or prevents allocation from this pool to any bootp client. </p>
-<p>&nbsp;<wbr><code>authenticated clients;</code> </p>
+<p>&nbsp;<code>authenticated clients;</code> </p>
 <p> If specified, this statement either allows or prevents allocation from this pool to any client that has been authenticated using the DHCP authentication protocol. This is not yet supported. </p>
-<p>&nbsp;<wbr><code>unauthenticated clients;</code> </p>
+<p>&nbsp;<code>unauthenticated clients;</code> </p>
 <p> If specified, this statement either allows or prevents allocation from this pool to any client that has not been authenticated using the DHCP authentication protocol. This is not yet supported. </p>
-<p>&nbsp;<wbr><code>all clients;</code> </p>
+<p>&nbsp;<code>all clients;</code> </p>
 <p> If specified, this statement either allows or prevents allocation from this pool to all clients. This can be used when you want to write a pool declaration for some reason, but hold it in reserve, or when you want to renumber your network quickly, and thus want the server to force all clients that have been allocated addresses from this pool to obtain new addresses immediately when they next renew. </p>
-<p>&nbsp;<wbr><code>after&nbsp;<wbr></code><i>time</i><code>;</code> </p>
+<p>&nbsp;<code>after&nbsp;</code><i>time</i><code>;</code> </p>
 <p> If specified, this statement either allows or prevents allocation from this pool after a given date. This can be used when you want to move clients from one pool to another. The server adjusts the regular lease time so that the latest expiry time is at the given time+min-lease-time. A short min-lease-time enforces a step change, whereas a longer min-lease-time allows for a gradual change. <i>time</i> is either second since epoch, or a UTC time string e.g. 4 2007/08/24 09:14:32 or a string with time zone offset in seconds e.g. 4 2007/08/24 11:14:32 -7200</p>
 <h2>Reference: Parameters</h2>
 <p>The <i>adaptive-lease-time-threshold</i> statement</p>
@@ -577,7 +577,7 @@ zone 17.127.10.in-addr.arpa. {
 <p> The <i>style</i> parameter must be one of <code>ad-hoc</code>, <code>interim</code> or <code>none</code>. The <i>ddns-update-style</i> statement is only meaningful in the outer scope &#8211; it is evaluated once after reading the dhcpd.conf file, rather than each time a client is assigned an IP address, so there is no way to use different DNS update styles for different clients. The default is <code>none</code>.</dl>
 <p> <code>The </code> <i>ddns-updates</i> <code>statement</code></p>
 <dl>
-<dd>&nbsp;<wbr><code>ddns-updates&nbsp;<wbr></code><i>flag</i><code>;</code> </dd>
+<dd>&nbsp;<code>ddns-updates&nbsp;</code><i>flag</i><code>;</code> </dd>
 <p> The <i>ddns-updates</i> parameter controls whether or not the server will attempt to do a DNS update when a lease is confirmed. Set this to <i>off</i> if the server should not attempt to do updates within a certain scope. The <i>ddns-updates</i> parameter is on by default. To disable DNS updates in all scopes, it is preferable to use the <i>ddns-update-style</i> statement, setting the style to <i>none</i>.</dl>
 <p> The <i>default-lease-time</i> statement</p>
 <dl>
@@ -656,7 +656,7 @@ zone 17.127.10.in-addr.arpa. {
 <dd><code>local-address </code><i>address</i><code>;</code> </dd>
 <p> This statement causes the DHCP server to listen for DHCP requests sent to the specified <i>address</i>, rather than requests sent to all addresses. Since serving directly attached DHCP clients implies that the server must respond to requests sent to the all-ones IP address, this option cannot be used if clients are on directly attached networks&#8230;it is only realistically useful for a server whose only clients are reached via unicasts, such as via DHCP relay agents. </p>
 <p> Note: This statement is only effective if the server was compiled using the USE_SOCKETS #define statement, which is default on a small number of operating systems, and must be explicitly chosen at compile-time for all others. You can be sure if your server is compiled with USE_SOCKETS if you see lines of this format at startup: </p>
-<p>&nbsp;<wbr>Listening on Socket/eth0 </p>
+<p>&nbsp;Listening on Socket/eth0 </p>
 <p> Note also that since this bind()s all DHCP sockets to the specified address, that only one address may be supported in a daemon at a given time.</dl>
 <p> The <i>log-facility</i> statement</p>
 <dl>

@@ -4,6 +4,7 @@ name: "stdregex_traitsimbue"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdregex_traitsimbue/"
+description: "std::regex_traits<CharT>::imbue - std::regex_traits<CharT>::imbue"
 ---
 
 std::regex_traits&lt;CharT&gt;::imbue - std::regex_traits&lt;CharT&gt;::imbue
@@ -30,5 +31,5 @@ If imbue() has been never called for this object, then the global locale at the 
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets the locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets the locale 
 getloc <i>(public member function)</i> 

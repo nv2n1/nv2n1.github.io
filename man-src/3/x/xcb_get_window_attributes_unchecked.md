@@ -36,7 +36,7 @@ xcb_get_window_attributes_cookie_t xcb_get_window_attributes(xcb_connection_t *c
 } <code>xcb_get_window_attributes_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_get_window_attributes_reply_t *<code>xcb_get_window_attributes_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_get_window_attributes_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);
+<dd>xcb_get_window_attributes_reply_t *<code>xcb_get_window_attributes_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_get_window_attributes_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);
 </dd></dl>
 <h2>Request Arguments</h2>
 <dl>
@@ -55,8 +55,7 @@ xcb_get_window_attributes_cookie_t xcb_get_window_attributes(xcb_connection_t *c
 <dt><i>backing_store</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_BACKING_STORE_NOT_USEFUL</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_BACKING_STORE_WHEN_MAPPED</i></dt>
@@ -65,14 +64,13 @@ xcb_get_window_attributes_cookie_t xcb_get_window_attributes(xcb_connection_t *c
 <dd>TODO: NOT YET DOCUMENTED.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>visual</i></dt>
 <dd>The associated visual structure of <i>window</i>.</dd>
 <dt><i>_class</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_WINDOW_CLASS_COPY_FROM_PARENT</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_WINDOW_CLASS_INPUT_OUTPUT</i></dt>
@@ -81,12 +79,11 @@ xcb_get_window_attributes_cookie_t xcb_get_window_attributes(xcb_connection_t *c
 <dd>TODO: NOT YET DOCUMENTED.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>bit_gravity</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_GRAVITY_BIT_FORGET</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_GRAVITY_WIN_UNMAP</i></dt>
@@ -113,12 +110,11 @@ xcb_get_window_attributes_cookie_t xcb_get_window_attributes(xcb_connection_t *c
 <dd>TODO: NOT YET DOCUMENTED.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>win_gravity</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_GRAVITY_BIT_FORGET</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_GRAVITY_WIN_UNMAP</i></dt>
@@ -145,7 +141,7 @@ xcb_get_window_attributes_cookie_t xcb_get_window_attributes(xcb_connection_t *c
 <dd>TODO: NOT YET DOCUMENTED.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>backing_planes</i></dt>
 <dd>Planes to be preserved if possible.</dd>
 <dt><i>backing_pixel</i></dt>
@@ -157,8 +153,7 @@ xcb_get_window_attributes_cookie_t xcb_get_window_attributes(xcb_connection_t *c
 <dt><i>map_state</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_MAP_STATE_UNMAPPED</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_MAP_STATE_UNVIEWABLE</i></dt>
@@ -167,7 +162,7 @@ xcb_get_window_attributes_cookie_t xcb_get_window_attributes(xcb_connection_t *c
 <dd>TODO: NOT YET DOCUMENTED.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>override_redirect</i></dt>
 <dd>Window managers should ignore this window if <i>override_redirect</i> is 1.</dd>
 <dt><i>colormap</i></dt>

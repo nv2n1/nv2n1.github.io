@@ -4,6 +4,7 @@ name: "relevancerates"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-relevancerates/"
+description: "QuantLib::EvolutionDescription - Market-model evolution description."
 ---
 
 QuantLib::EvolutionDescription - Market-model evolution description. 
@@ -61,7 +62,7 @@ Market-model evolution description.
  f0 f1 f2 f3 f4 forwardRates
  d0 d1 d2 d3 d4 d5 discountBonds
  d0/d0 d1/d0 d2/d0 d3/d0 d4/d0 d5/d0 discountRatios
- sr0 sr1 sr2 sr3 sr4 coterminalSwaps</pre>&nbsp;<wbr>
+ sr0 sr1 sr2 sr3 sr4 coterminalSwaps</pre>&nbsp;
 
 <h2>Author</h2>
 

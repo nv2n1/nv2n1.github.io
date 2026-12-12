@@ -5,6 +5,7 @@ name: "getdns_context_get_api_information"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-getdns_context_get_api_information/"
+description: "getdns_context, getdns_context_create, getdns_context_create_with_memory_functions, getdns_context_create_with_extended_memory_functions,..."
 ---
 
 <b>getdns_context, </b> <b>getdns_context_create, </b> <b>getdns_context_create_with_memory_functions, </b> <b>getdns_context_create_with_extended_memory_functions, </b> <b>getdns_context_destroy, </b> <b>getdns_context_get_api_information </b> -- getdns context create and destroy routines
@@ -20,16 +21,14 @@ url: "/docs/linux/man/3-getdns_context_get_api_information/"
  getdns_return_t 
  <b>getdns_context_create</b> (getdns_context ** context,
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  int set_from_os)</dd></dl>
  
 
  getdns_return_t 
  <b>getdns_context_create_with_memory_functions</b> (getdns_context ** context,
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  int set_from_os, 
  void *(*malloc) (size_t), 
  void *(*realloc) (void *, size_t), 
@@ -39,8 +38,7 @@ url: "/docs/linux/man/3-getdns_context_get_api_information/"
  getdns_return_t 
  <b>getdns_context_create_with_extended_memory_functions</b> (getdns_context **context,
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  int set_from_os, 
  void *userarg, 
  void *(*malloc) (void *userarg, size_t), 
@@ -66,8 +64,7 @@ url: "/docs/linux/man/3-getdns_context_get_api_information/"
 
  To create a new DNS context, use the function:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  getdns_return_t <b>getdns_context_create</b> (getdns_context_t *context, bool set_from_os)</dd></dl>
  
 
@@ -79,8 +76,7 @@ url: "/docs/linux/man/3-getdns_context_get_api_information/"
 
  To clean up the context, including cleaning up all outstanding transactions that were called using this context, use the function:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  void <b>getdns_context_destroy</b> (getdns_context_t context)</dd></dl>
  
 
@@ -124,7 +120,7 @@ url: "/docs/linux/man/3-getdns_context_get_api_information/"
  When the context is used in the API for the first time and set_from_os is 1, the API starts replacing some of the values with values from the OS, such as those that would be found in <a HREF="/docs/linux/man/3-res_query/">res_query</a>(3), /etc/resolv.conf, and so on, then proceeds with the new function. Some advanced users will not want the API to change the values to the OS's defaults; if set_from_os is 0, the API will not do any updates to the initial values based on changes in the OS. For example, this might be useful if the API is acting as a stub resolver that is using a specific upstream recursive resolver chosen by the application, not the one that might come back from DHCP. 
 
 <dl>
-<dt></dt></dl>
+</dl>
 
 <h2>RETURN VALUES</h2>
 

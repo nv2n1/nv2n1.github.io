@@ -22,15 +22,15 @@ description: "alsaucm – ALSA Use Case Manager"
 <h2>OPTIONS</h2>
 <p> Available options:</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> this help</dd>
-<dt><code>-c</code>, <code>&#8211;card</code> <i>NAME</i></dt>
+<dt><code>-c</code>, <code>--card</code> <i>NAME</i></dt>
 <dd> open card NAME</dd>
-<dt><code>-i</code>, <code>&#8211;interactive</code></dt>
+<dt><code>-i</code>, <code>--interactive</code></dt>
 <dd> interactive mode</dd>
-<dt><code>-b</code>, <code>&#8211;batch</code> <i>FILE</i></dt>
+<dt><code>-b</code>, <code>--batch</code> <i>FILE</i></dt>
 <dd> batch mode (use <code>&#8216;-&#8216;</code> for the stdin input)</dd>
-<dt><code>-n</code>, <code>&#8211;no-open</code></dt>
+<dt><code>-n</code>, <code>--no-open</code></dt>
 <dd> do not open first card found </dd>
 <p> Available commands:</p>
 <dt><code>open</code> <i>NAME</i></dt>

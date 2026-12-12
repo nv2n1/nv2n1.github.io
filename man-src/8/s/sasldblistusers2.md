@@ -22,5 +22,4 @@ description: "sasldblistusers2 – list users in sasldb"
 <p><a href="/docs/linux/man/8-saslpasswd2/">saslpasswd2</a>(8)</p>
 <dl>
 <dt>rfc4422 &#8211; Simple Authentication and Security Layer (SASL)</dt>
-<dd>
-</dd></dl>
+</dl>

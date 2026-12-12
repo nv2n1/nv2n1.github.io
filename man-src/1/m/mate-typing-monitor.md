@@ -15,11 +15,11 @@ description: "mate-typing-monitor – configure MATE network proxy"
 <p> This executable is part of the package &#8216;mate-control-center&#8217;: The MATE Control Center. </p>
 <p> If you use too much computer you may be risking your health. Use this tool for reminding yourself to take little (typing) breaks in regular intervals. </p>
 <p> During the break, you can: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>o Stretch arms and legs </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>o Open the window and breathe in </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>o Juggle with balls or clubs </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>o Close and rub your eyes </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>o Have some fine green or herbal tea</p>
+<p>&nbsp;&nbsp;o Stretch arms and legs </p>
+<p>&nbsp;&nbsp;o Open the window and breathe in </p>
+<p>&nbsp;&nbsp;o Juggle with balls or clubs </p>
+<p>&nbsp;&nbsp;o Close and rub your eyes </p>
+<p>&nbsp;&nbsp;o Have some fine green or herbal tea</p>
 <h2>OPTIONS</h2>
 <p> This program accepts the standard MATE and GTK options.</p>
 <h2>AUTHORS</h2>

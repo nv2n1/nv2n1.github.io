@@ -628,13 +628,13 @@ description: "perlfaq4 – Data Manipulation"
 <p> Here documents are found in perlop. Check for these three things: </p>
 <dl>
 <dt>There must be no space after the &lt;&lt; part.</dt>
-<dd>  </dd>
+
 <dt>There (probably) should be a semicolon at the end of the opening token</dt>
-<dd>  </dd>
+
 <dt>You can&#8217;t (easily) have any space in front of the tag.</dt>
-<dd>  </dd>
+
 <dt>There needs to be at least a line separator after the end token.</dt>
-<dd>  </dd></dl>
+</dl>
 <p> If you want to indent the text in the here document, you can do this: </p>
 <pre><code>    # all in one
     (my $VAR = &lt;&lt;HERE_TARGET) =~ s/^\s+//gm;

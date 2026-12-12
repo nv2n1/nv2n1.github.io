@@ -4,6 +4,7 @@ name: "stdvariantvariant"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdvariantvariant/"
+description: "std::variant<Types...>::~variant - std::variant<Types...>::~variant"
 ---
 
 std::variant&lt;Types...&gt;::~variant - std::variant&lt;Types...&gt;::~variant

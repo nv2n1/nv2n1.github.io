@@ -13,8 +13,7 @@ description: "crypto_blkcipher_get_iv – obtain IV from cipher"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>cipher handle</dd></dl>
+<dd>cipher handle</dd></dl>
 <p> <i>dst</i></p>
 <dl>
 <dd>buffer filled with the IV</dd></dl>

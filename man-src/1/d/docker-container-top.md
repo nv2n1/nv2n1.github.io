@@ -17,8 +17,7 @@ description: "docker-container-top – Display the running processes of a contai
 <h2>EXAMPLES</h2>
 <p> Run <code>docker container top</code> with the ps option of -x: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker container top 8601afda2b -x
 PID      TTY       STAT       TIME         COMMAND
@@ -26,6 +25,6 @@ PID      TTY       STAT       TIME         COMMAND
 </pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>&#8211;help</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>help for top</p>
+<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for top</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-docker-container/">docker-container</a>(1)</code> </p>

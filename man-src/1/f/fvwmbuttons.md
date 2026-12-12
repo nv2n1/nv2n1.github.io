@@ -64,8 +64,7 @@ description: "FvwmButtons – the fvwm buttonbox module"
 <dt>*FvwmButtons: (<i>options</i>) [<i>title icon command</i>]</dt>
 <dd>Specifies the contents of a button in the buttonbox. The following <i>options</i>, separated by commas or whitespace, can be given a button:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>geometry</i></dt>
 <dd>Specifies the size and position of the button within the FvwmButtons window or container. The geometry is a standard X11 window geometry specification. The button is <i>width</i> times the normal button width and <i>height</i> times the normal button height. If values for <i>x</i> and <i>y</i> are given, the button is placed x (y) button units from the left (top) of the container if x (y) is positive and x (y) units from the right (bottom) if x (y) is negative. Buttons with position arguments (x and y) are placed before those without them. If two or more buttons are forced to overlap by this, FvwmButtons exits with an error message. </dd>
 <dt>Action [(<i>options</i>)] <i>command</i></dt>
@@ -193,11 +192,11 @@ description: "FvwmButtons – the fvwm buttonbox module"
 <p>The hangon string must be enclosed in double quotes. When FvwmButtons finds such an Exec command, the button remains pushed in until a window whose name, class or resource matches the quoted portion of the command is encountered. This is intended to provide visual feedback to the user that the action he has requested will be performed. The hangon string may contain wildcard characters (&#8216;*&#8217;) that match any substring. If the quoted portion contains no characters, then the button will pop out immediately. Note that users can continue pressing the button, and re-executing the command, even when it looks pressed in. </p>
 <dt>Quoting</dt>
 <dd>Any string which contains whitespace must be quoted. Contrary to earlier versions commands no longer need to be quoted. In this case any quoting character will be passed on to the application untouched. Only commas &#8216;,&#8217; and closing parentheses &#8216;)&#8217; have to be quoted inside a command. Quoting can be done with any of the three quotation characters; single quote: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&#8216;This is a&nbsp;<wbr>&quot;quote&quot;&#8217;, </p>
+<p>&nbsp;&nbsp;&#8216;This is a&nbsp;&quot;quote&quot;&#8217;, </p>
 <p> double quote: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&quot;It&#8217;s another&nbsp;<wbr>`quote&#8217;&quot;, </p>
+<p>&nbsp;&nbsp;&quot;It&#8217;s another&nbsp;`quote&#8217;&quot;, </p>
 <p> and back quote: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>`This is a strange quote`. </p>
+<p>&nbsp;&nbsp;`This is a strange quote`. </p>
 <p> The back quoting is unusual but used on purpose, if you use a preprocessor like FvwmCpp and want it to get into your commands, like this: </p>
 <pre> #define BG gray60
  *FvwmButtons: (Swallow &quot;xload&quot; `Exec xload -bg BG &amp;`)</pre>

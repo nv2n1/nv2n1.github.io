@@ -46,9 +46,9 @@ description: "netstiff – powerful and easy tool to check for Web and FTP updat
 <h2>OPTIONS</h2>
 <p> You may pass the following options.</p>
 <dl>
-<dt><code>&#8211;no-stderr, -S</code></dt>
+<dt><code>--no-stderr, -S</code></dt>
 <dd> Use this option to suppress warning and error messages on stderr. Thus the messages can only be seen in the log file.</dd>
-<dt><code>&#8211;workdir DIR, -W DIR</code></dt>
+<dt><code>--workdir DIR, -W DIR</code></dt>
 <dd> Use this option if you want to specify another working directory. The working directory is the directory where netstiff reads the configuration file, stores the downloaded data and writes it logs. It defaults to ~/.netstiff. See also section <code>BUGS</code>. </dd>
 </dl>
 <h2>RESTRICTIONS</h2>

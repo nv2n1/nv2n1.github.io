@@ -35,8 +35,7 @@ description: "tftp – IPv4 Trivial File Transfer Protocol client"
 <p> Once <code>tftp</code> is running, it issues the prompt <tt>tftp&gt;</tt> and recognizes the following commands:</p>
 <dl>
 <dt><code>?</code> <i>command-name&#8230;</i></dt>
-<dd>
-</dd><dt><code>help</code> <i>command-name&#8230;</i></dt>
+<dt><code>help</code> <i>command-name&#8230;</i></dt>
 <dd> Print help information</dd>
 <dt><code>ascii</code></dt>
 <dd> Shorthand for <code>mode ascii</code>.</dd>
@@ -45,20 +44,16 @@ description: "tftp – IPv4 Trivial File Transfer Protocol client"
 <dt><code>connect</code> <i>host [port]</i></dt>
 <dd> Set the <i>host</i> (and optionally <i>port</i>) for transfers. Note that the TFTP protocol, unlike the FTP protocol, does not maintain connections between transfers; thus, the <code>connect</code> command does not actually create a connection, but merely remembers what host is to be used for transfers. You do not have to use the <code>connect</code> command; the remote host can be specified as part of the <code>get</code> or <code>put</code> commands.</dd>
 <dt><code>get</code> <i>file</i></dt>
-<dd>
-</dd><dt><code>get</code> <i>remotefile localfile</i></dt>
-<dd>
-</dd><dt><code>get</code> <i>file1 file2 file3&#8230;</i></dt>
+<dt><code>get</code> <i>remotefile localfile</i></dt>
+<dt><code>get</code> <i>file1 file2 file3&#8230;</i></dt>
 <dd> Get a file or set of files from the specified sources. A remote filename can be in one of two forms: a plain filename on the remote host, if the host has already been specified, or a string of the form <i>host:filename</i> to specify both a host and filename at the same time. If the latter form is used, the last hostname specified becomes the default for future transfers. Enable <code>literal</code> mode to prevent special treatment of the &#8216;:&#8217; character (e.g. C:\dirile).</dd>
 <dt><code>literal</code></dt>
 <dd> Toggle literal mode. When set, this mode prevents special treatment of &#8216;:&#8217; in filenames.</dd>
 <dt><code>mode</code> <i>transfer-mode</i></dt>
 <dd> Specify the mode for transfers; <i>transfer-mode</i> may be one of <code>ascii</code> (or <code>netascii</code>) or <code>binary</code> (or <code>octet</code>.) The default is <code>ascii</code>.</dd>
 <dt><code>put</code> <i>file</i></dt>
-<dd>
-</dd><dt><code>put</code> <i>localfile remotefile</i></dt>
-<dd>
-</dd><dt><code>put</code> <i>file1 file2 file3&#8230; remote-directory</i></dt>
+<dt><code>put</code> <i>localfile remotefile</i></dt>
+<dt><code>put</code> <i>file1 file2 file3&#8230; remote-directory</i></dt>
 <dd> Put a file or set of files to the specified remote file or directory. The destination can be in one of two forms: a filename on the remote host, if the host has already been specified, or a string of the form <i>host:filename</i> to specify both a host and filename at the same time. If the latter form is used, the hostname specified becomes the default for future transfers. If the remote-directory form is used, the remote host is assumed to be a UNIX system or another system using <code>/</code> as directory separator. Enable <code>literal</code> mode to prevent special treatment of the &#8216;:&#8217; character (e.g. C:\dirile).</dd>
 <dt><code>quit</code></dt>
 <dd> Exit <code>tftp</code>. End-of-file will also exit.</dd>

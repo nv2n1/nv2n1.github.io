@@ -62,13 +62,10 @@ description: "dasdseq – Hercules DSORG=PS retrieval command"
 <h2>SEE ALSO</h2>
 <dl>
 <dt>dasdpdsu for DSORG=PO datasets</dt>
-<dd>
-</dd><dt><a href="/docs/linux/man/4-cckd/">cckd</a>(4) for CCKD DASD</dt>
-<dd>
-</dd><dt><a rel="nofollow" href="http://www.hercules-390.org/cckddasd.html">http://www.hercules-390.org/cckddasd.html</a> which describes</dt>
+<dt><a href="/docs/linux/man/4-cckd/">cckd</a>(4) for CCKD DASD</dt>
+<dt><a rel="nofollow" href="http://www.hercules-390.org/cckddasd.html">http://www.hercules-390.org/cckddasd.html</a> which describes</dt>
 <dd> the Hercules CCKD DASD facility.</dd>
 <dt><a rel="nofollow" href="http://www.hercules-390.org/">http://www.hercules-390.org/</a> the Hercules emulator homepage.</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>HISTORY</h2>
 <p> 2003-03-10 originally written by James M. Morrison </p>

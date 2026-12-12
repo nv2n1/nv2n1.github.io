@@ -5,6 +5,7 @@ name: "axfrdns"
 section: "8"
 letter: "a"
 url: "/docs/linux/man/8-axfrdns/"
+description: "axfrdns [OPTIONS]"
 ---
 
 <dl>
@@ -15,16 +16,16 @@ url: "/docs/linux/man/8-axfrdns/"
 <h2>Options</h2>
 </dd><dl>
 <dt><code>-d &lt;value&gt;</code></dt>
-<dd>&nbsp;<wbr>print debug messages</dd>
+<dd>&nbsp;print debug messages</dd>
 <dt><code>-D</code></dt>
-<dd>&nbsp;<wbr>run as daemon</dd>
-<dt><code>-h &#8211;help</code></dt>
-<dd>&nbsp;<wbr>print this help</dd>
-<dt><code>-v &#8211;version</code></dt>
-<dd>&nbsp;<wbr>print version information </dd>
+<dd>&nbsp;run as daemon</dd>
+<dt><code>-h --help</code></dt>
+<dd>&nbsp;print this help</dd>
+<dt><code>-v --version</code></dt>
+<dd>&nbsp;print version information </dd>
 </dl>
 <h2>Files</h2>
-<p>&nbsp;<wbr>/etc/axfrdns.conf</p>
+<p>&nbsp;/etc/axfrdns.conf</p>
 <h2>See</h2>
 <p><a rel="nofollow" href="http://cr.yp.to/djbdns/axfrdns.html">http://cr.yp.to/djbdns/axfrdns.html</a></p>
 <h2>Bugs</h2>

@@ -20,10 +20,10 @@ int readdir(unsigned int fd, struct old_linux_dirent *dirp,
 <p> <code>readdir</code>() reads one <i>old_linux_dirent</i> structure from the directory referred to by the file descriptor <i>fd</i> into the buffer pointed to by <i>dirp</i>. The argument <i>count</i> is ignored; at most one <i>old_linux_dirent</i> structure is read. </p>
 <p> The <i>old_linux_dirent</i> structure is declared (privately in Linux kernel file <code>fs/readdir.c</code>) as follows: </p>
 <p> struct old_linux_dirent {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned long d_ino;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;inode number&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned long d_offset;&nbsp;<wbr>&nbsp;/*&nbsp;offset to this&nbsp;<i>old_linux_dirent</i>&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;unsigned short d_namlen;&nbsp;/*&nbsp;length of this&nbsp;<i>d_name</i>&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;char&nbsp;<wbr>&nbsp;d_name[1];&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;filename&nbsp;(null-terminated)&nbsp;*/ } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned long d_ino;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;inode number&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned long d_offset;&nbsp;&nbsp;/*&nbsp;offset to this&nbsp;<i>old_linux_dirent</i>&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;unsigned short d_namlen;&nbsp;/*&nbsp;length of this&nbsp;<i>d_name</i>&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;char&nbsp;&nbsp;d_name[1];&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;filename&nbsp;(null-terminated)&nbsp;*/ } </p>
 <p> <i>d_ino</i> is an inode number. <i>d_offset</i> is the distance from the start of the directory to this <i>old_linux_dirent</i>. <i>d_reclen</i> is the size of <i>d_name</i>, not counting the terminating null byte (&#8216;\0&#8217;). <i>d_name</i> is a null-terminated filename.  </p>
 <h2>RETURN VALUE</h2>
 <p> On success, 1 is returned. On end of directory, 0 is returned. On error, -1 is returned, and <i>errno</i> is set appropriately.  </p>

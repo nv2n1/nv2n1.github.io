@@ -4,6 +4,7 @@ name: "snd_interval_ratnum"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_interval_ratnum/"
+description: "snd_interval_ratnum - refine the interval value"
 ---
 
 snd_interval_ratnum - refine the interval value
@@ -15,7 +16,7 @@ snd_interval_ratnum - refine the interval value
 <h2>Arguments</h2>
 
 <i>i</i>
-<dl><dd></dd><dd>interval to refine</dd></dl>
+<dl><dd>interval to refine</dd></dl>
  
 
  <i>rats_count</i>

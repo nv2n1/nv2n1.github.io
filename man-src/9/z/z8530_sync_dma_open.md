@@ -13,8 +13,7 @@ description: "z8530_sync_dma_open – Open a Z8530 for DMA I/O"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>The network device to attach</dd></dl>
+<dd>The network device to attach</dd></dl>
 <p> <i>c</i></p>
 <dl>
 <dd>The Z8530 channel to configure in sync DMA mode.</dd></dl>

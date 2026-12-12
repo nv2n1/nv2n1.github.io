@@ -14,8 +14,7 @@ description: "XkbSASetGroup – Sets the group_XXX field of act from the group i
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; act</i></dt>
-<dd>
-</dd><dd>action from which to set group</dd>
+<dd>action from which to set group</dd>
 <dt><i>&#8211; grp</i></dt>
 <dd>group index to set in group_XXX</dd></dl>
 <h2>Description</h2>

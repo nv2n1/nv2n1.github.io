@@ -15,112 +15,112 @@ description: "fwknopd – Firewall Knock Operator Daemon"
 <p> The main application of this program is to conceal services such as <i>SSH</i> with an additional layer of security in order to make the exploitation of vulnerabilities (both 0-day and unpatched code) much more difficult. In addition, services that are concealed in this fashion naturally cannot be scanned for with <i>Nmap</i>. </p>
 <p> The main configuration for <code>fwknopd</code> is maintained within two files: <i>fwknopd.conf</i> and <i>access.conf</i>. The default location for these files is determined at package configuration (typically <i>/etc/fwknop</i>). The configuration variables within these files are described below.</p>
 <h2>Command-Line Options</h2>
-<p><code>-i, &#8211;interface</code>=<i>&lt;interface&gt;</i></p>
+<p><code>-i, --interface</code>=<i>&lt;interface&gt;</i></p>
 <dl>
 <dd>Manually specify interface on which to sniff, e.g. &#8220;-i eth0&#8221;. This option is not usually needed because the &#8220;PCAP_INTF&#8221; keyword in the <i>fwknopd.conf</i> file defines the sniffing interface.</dd></dl>
-<p> <code>-f, &#8211;foreground</code></p>
+<p> <code>-f, --foreground</code></p>
 <dl>
 <dd>Run <code>fwknopd</code> in the foreground instead of becoming a daemon. When run in the foreground, message that would go to the log would instead be sent to stderr. This mode is usually used when testing and/or debugging.</dd></dl>
-<p> <code>&#8211;fw-list</code></p>
+<p> <code>--fw-list</code></p>
 <dl>
 <dd>List only firewall rules that any running <code>fwknopd</code> daemon has created and then exit.</dd></dl>
-<p> <code>-a, &#8211;access-file</code>=<i>&lt;access-file&gt;</i></p>
+<p> <code>-a, --access-file</code>=<i>&lt;access-file&gt;</i></p>
 <dl>
 <dd>Specify the location of the <i>access.conf</i> file. If this option is not given, <i>fwknopd</i> will use the compile-time default location (typically <i>/etc/fwknop/access.conf</i>).</dd></dl>
-<p> <code>-c, &#8211;config</code>=<i>&lt;config-file&gt;</i></p>
+<p> <code>-c, --config</code>=<i>&lt;config-file&gt;</i></p>
 <dl>
 <dd>Specify the location of the <i>fwknopd.conf</i> file. If this option is not given, <i>fwknopd</i> will use the default location (typically <i>/etc/fwknop/fwknopd.conf</i>.</dd></dl>
-<p> <code>-C, &#8211;packet-limit</code>=<i>&lt;n&gt;</i></p>
+<p> <code>-C, --packet-limit</code>=<i>&lt;n&gt;</i></p>
 <dl>
 <dd>Specify the number of candidate SPA packets to process and exit when this limit is reached.</dd></dl>
-<p> <code>-d, &#8211;digest-file</code>=<i>&lt;digest-file&gt;</i></p>
+<p> <code>-d, --digest-file</code>=<i>&lt;digest-file&gt;</i></p>
 <dl>
 <dd>Specify the location of the <i>digest.cache</i> file. If this option is not given, <i>fwknopd</i> will use the compile-time default location (typically <i>/var/fwknop/digest.cache</i>).</dd></dl>
-<p> <code>-D, &#8211;dump-config</code></p>
+<p> <code>-D, --dump-config</code></p>
 <dl>
 <dd>Dump the configuration values that <code>fwknopd</code> derives from the <i>/etc/fwknop/fwknopd.conf</i> (or override files) and <i>/etc/fwknop/access.conf</i> on stderr.</dd></dl>
-<p> <code>&#8211;dump-serv-err-codes</code></p>
+<p> <code>--dump-serv-err-codes</code></p>
 <dl>
 <dd>Dump all possible <code>fwknopd</code> error codes to stdout and exit. This option is rarely needed in practice, and was added to assist with test coverage.</dd></dl>
-<p> <code>&#8211;fault-injection-tag</code>=<i>&lt;tag&gt;</i></p>
+<p> <code>--fault-injection-tag</code>=<i>&lt;tag&gt;</i></p>
 <dl>
 <dd>This option is only used for fault injection testing when <code>fwknop</code> is compiled to support the libfiu library (see: <i><a rel="nofollow" href="http://blitiri.com.ar/p/libfiu/">http://blitiri.com.ar/p/libfiu/</a></i>). Under normal circumstances this option is not used, and any packaged version of fwknop will not have code compiled in so this capability is not enabled at run time. It is documented here for completeness. version of fwknop will not have code compiled in to enable this capability at run time. It is documented here for completeness.</dd></dl>
-<p> <code>-A, &#8211;afl-fuzzing</code></p>
+<p> <code>-A, --afl-fuzzing</code></p>
 <dl>
 <dd>Instruct <code>fwknopd</code> to acquire SPA packets directly from stdin in support of fuzzing operations from the <i>American Fuzzy Lop</i> (AFL) fuzzer written by Michal Zalewski. This requires that <code>fwknop</code> is compiled with the <i>&#8211;enable-afl-fuzzing</i> argument to the <code>configure</code> script as this allows encryption/digest short circuiting in a manner necessary for AFL to function properly. The benefit of this strategy is that AFL can fuzz the SPA packet decoding routines implemented by <code>libfko</code>.</dd></dl>
-<p> <code>&#8211;fw-list-all</code></p>
+<p> <code>--fw-list-all</code></p>
 <dl>
 <dd>List all firewall rules including those that have nothing to do with <code>fwknopd</code>.</dd></dl>
-<p> <code>&#8211;fw-flush</code></p>
+<p> <code>--fw-flush</code></p>
 <dl>
 <dd>Flush any firewall rules created by a running <code>fwknopd</code> process. This option allows the used to easily delete <code>fwknopd</code> firewall rules without having to wait for them to be timed out.</dd></dl>
-<p> <code>-K, &#8211;kill</code></p>
+<p> <code>-K, --kill</code></p>
 <dl>
 <dd>Kill the current <code>fwknopd</code> process. This provides a quick and easy way to stop <code>fwknopd</code> without having to look in the process table.</dd></dl>
-<p> <code>&#8211;exit-parse-config</code></p>
+<p> <code>--exit-parse-config</code></p>
 <dl>
 <dd>Parse config files (<i>/etc/fwknop/fwknopd.conf</i>, <i>/etc/fwknop/access.conf</i>, the digest cache file, etc.) and exit. This provides a way to test whether the config files are properly structured without having to start processing network traffic.</dd></dl>
-<p> <code>-l, &#8211;locale</code>=<i>&lt;locale&gt;</i></p>
+<p> <code>-l, --locale</code>=<i>&lt;locale&gt;</i></p>
 <dl>
 <dd>Set/override the system default locale setting.</dd></dl>
-<p> <code>&#8211;no-ipt-check-support</code></p>
+<p> <code>--no-ipt-check-support</code></p>
 <dl>
 <dd>Disable the usage of the iptables <i>-C</i> option. This is not normally needed, and is only useful on older Linux distributions where iptables does not have <i>-C</i> support.</dd></dl>
-<p> <code>-O, &#8211;override-config</code>=<i>&lt;file&gt;</i></p>
+<p> <code>-O, --override-config</code>=<i>&lt;file&gt;</i></p>
 <dl>
 <dd>Override config variable values that are normally read from the <i>/etc/fwknop/fwknopd.conf</i> file with values from the specified file. Multiple override config files can be given as a comma-separated list.</dd></dl>
-<p> <code>&#8211;key-gen</code></p>
+<p> <code>--key-gen</code></p>
 <dl>
 <dd>Have <code>fwknopd</code> generate both Rijndael and HMAC keys that can be used for SPA packet encryption and authentication. These keys are derived from /dev/urandom and then base64 encoded before being printed to stdout, and are meant to be manually included in a stanza within the <i>/etc/fwknop/access.conf</i> file. Such keys are generally more secure than passphrases.</dd></dl>
-<p> <code>&#8211;key-gen-file</code>=<i>&lt;file&gt;</i></p>
+<p> <code>--key-gen-file</code>=<i>&lt;file&gt;</i></p>
 <dl>
-<dd>Write generated keys to the specified file. Note that the file is overwritten if it already exists. If this option is not given, then <code>&#8211;key-gen</code> writes the keys to stdout.</dd></dl>
-<p> <code>&#8211;key-len</code>=<i>&lt;length&gt;</i></p>
+<dd>Write generated keys to the specified file. Note that the file is overwritten if it already exists. If this option is not given, then <code>--key-gen</code> writes the keys to stdout.</dd></dl>
+<p> <code>--key-len</code>=<i>&lt;length&gt;</i></p>
 <dl>
 <dd>Specify the number of bytes for a generated Rijndael key. The maximum size is currently 128 bytes.</dd></dl>
-<p> <code>&#8211;hmac-key-len</code>=<i>&lt;length&gt;</i></p>
+<p> <code>--hmac-key-len</code>=<i>&lt;length&gt;</i></p>
 <dl>
 <dd>Specify the number of bytes for a generated HMAC key. The maximum size is currently 128 bytes.</dd></dl>
-<p> <code>-p, &#8211;pid-file</code>=<i>&lt;pid-file&gt;</i></p>
+<p> <code>-p, --pid-file</code>=<i>&lt;pid-file&gt;</i></p>
 <dl>
 <dd>Specify the location of the <i>fwknopd.pid</i> file. If this option is not given, <i>fwknopd</i> will use the compile-time default location (typically <i>/var/fwknop/fwknopd.pid</i>).</dd></dl>
-<p> <code>-P, &#8211;pcap-filter</code>=<i>&lt;filter&gt;</i></p>
+<p> <code>-P, --pcap-filter</code>=<i>&lt;filter&gt;</i></p>
 <dl>
 <dd>Specify a Berkeley packet filter statement on the <code>fwknopd</code> command line. This overrides the value of the PCAP_FILTER variable taken from the <i>/etc/fwknop/fwknopd.conf</i> file.</dd></dl>
-<p> <code>&#8211;pcap-file</code>=<i>&lt;pcap-file&gt;</i></p>
+<p> <code>--pcap-file</code>=<i>&lt;pcap-file&gt;</i></p>
 <dl>
 <dd>This option instructs <code>fwknopd</code> to read packet data from a pcap file instead of sniffing an interface directly. This mode is usually used for debugging purposes, and will disable SPA packet age checking unless it is manually enabled in the <i>/etc/fwknop/fwknopd.conf</i> file.</dd></dl>
-<p> <code>&#8211;pcap-any-direction</code></p>
+<p> <code>--pcap-any-direction</code></p>
 <dl>
 <dd>Allow <code>fwknopd</code> to sniff SPA packets regardless of whether they are received on the sniffing interface or sent from the sniffing interface. In the later case, this can be useful to have fwknopd sniff SPA packets that are forwarded through a system and destined for a different network. If the sniffing interface is the egress interface for such packets (and hence SPA packets are sent by this interface instead of received), then this option will need to used in order for <code>fwknopd</code> to see them. The default is to only sniff packets that are received on the sniffing interface. Note that this setting is independent of promiscuous mode.</dd></dl>
-<p> <code>-R, &#8211;restart</code></p>
+<p> <code>-R, --restart</code></p>
 <dl>
 <dd>Restart the currently running <code>fwknopd</code> processes. This option will preserve the command line options that were supplied to the original <code>fwknopd</code> process but will force <code>fwknopd</code> to re-read the <i>fwknopd.conf</i> and <i>/etc/fwknop/access.conf</i> files. This will also force a flush of the current &#8220;FWKNOP&#8221; iptables chain(s).</dd></dl>
-<p> <code>&#8211;rotate-digest-cache</code></p>
+<p> <code>--rotate-digest-cache</code></p>
 <dl>
 <dd>Rotate the digest cache file by renaming it to &#8220;&lt;name&gt;-old&#8221;, and starting a new one. The digest cache file is typically found in <i>/var/fwknop/digest.cache</i>.</dd></dl>
-<p> <code>-r, &#8211;run-dir</code>=<i>&lt;path&gt;</i></p>
+<p> <code>-r, --run-dir</code>=<i>&lt;path&gt;</i></p>
 <dl>
 <dd>Specify the directory where <code>fwknopd</code> writes run time state files. The default is <i>/var</i>.</dd></dl>
-<p> <code>-S, &#8211;status</code></p>
+<p> <code>-S, --status</code></p>
 <dl>
 <dd>Display the status of any <code>fwknopd</code> processes that may or not be running. If there is an existing fwknopd process then 0 is returned for the exit status and 1 is returned otherwise.</dd></dl>
-<p> <code>&#8211;syslog-enable</code></p>
+<p> <code>--syslog-enable</code></p>
 <dl>
 <dd>Allow messages to be sent to syslog even if the foreground mode is set.</dd></dl>
-<p> <code>-t, &#8211;test</code></p>
+<p> <code>-t, --test</code></p>
 <dl>
 <dd>Run <code>fwknopd</code> in test mode. This instructs <code>fwknopd</code> to acquire and process SPA packets, but not manipulate firewall rules or execute commands that are provided by SPA clients. This option is mostly useful for the fuzzing tests in the test suite to ensure broad code coverage under adverse conditions.</dd></dl>
-<p> <code>-U, &#8211;udp-server</code></p>
+<p> <code>-U, --udp-server</code></p>
 <dl>
 <dd>Run <code>fwknopd</code> in UDP server mode so that SPA packets are acquired via a UDP socket directly without having to use libpcap. See the discussion of the &#8220;ENABLE_UDP_SERVER&#8221; configuration variable below for more information.</dd></dl>
-<p> <code>-v, &#8211;verbose</code></p>
+<p> <code>-v, --verbose</code></p>
 <dl>
 <dd>Run <code>fwknopd</code> in verbose mode. This can option can be specified multiple times to increase the verbosity of the output to the system log file (or to the screen if running in the foreground).</dd></dl>
-<p> <code>-h, &#8211;help</code></p>
+<p> <code>-h, --help</code></p>
 <dl>
 <dd>Display usage information and exit.</dd></dl>
-<p> <code>-V, &#8211;Version</code></p>
+<p> <code>-V, --Version</code></p>
 <dl>
 <dd>Display version information and exit.</dd></dl>
 <h2>Fwknopd Config And Access Variables</h2>
@@ -136,7 +136,7 @@ description: "fwknopd – Firewall Knock Operator Daemon"
 <dd>By default <code>fwknopd</code> puts the pcap interface into promiscuous mode. Set this to &#8220;N&#8221; to disable that behavior (non-promiscuous).</dd></dl>
 <p> <code>PCAP_FILTER</code> <i>&lt;pcap filter spec&gt;</i></p>
 <dl>
-<dd>Define the filter used for <i>PCAP</i> modes; <code>fwknopd</code> defaults to UDP port 62201. However, if an <code>fwknop</code> client uses the <code>&#8211;rand-port</code> option to send the SPA packet over a random port, then this variable should be updated to something like &#8220;udp dst portrange 10000-65535&#8221;.</dd></dl>
+<dd>Define the filter used for <i>PCAP</i> modes; <code>fwknopd</code> defaults to UDP port 62201. However, if an <code>fwknop</code> client uses the <code>--rand-port</code> option to send the SPA packet over a random port, then this variable should be updated to something like &#8220;udp dst portrange 10000-65535&#8221;.</dd></dl>
 <p> <code>ENABLE_SPA_PACKET_AGING</code> <i>&lt;Y/N&gt;</i></p>
 <dl>
 <dd>This instructs <code>fwknopd</code> to not honor SPA packets that have an old time stamp. The value for &#8220;old&#8221; is defined by the &#8220;MAX_SPA_PACKET_AGE&#8221; variable. If &#8220;ENABLE_SPA_PACKET_AGING&#8221; is set to &#8220;N&#8221;, <code>fwknopd</code> will not use the client time stamp at all.</dd></dl>
@@ -154,7 +154,7 @@ description: "fwknopd – Firewall Knock Operator Daemon"
 <dd>Allow SPA clients to request access to services through an iptables firewall instead of just to it (i.e. access through the FWKNOP_FORWARD chain instead of the INPUT chain).</dd></dl>
 <p> <code>ENABLE_IPT_LOCAL_NAT</code> <i>&lt;Y/N&gt;</i></p>
 <dl>
-<dd>Allow SPA clients to request access to a local socket via NAT. This still puts an ACCEPT rule into the FWKNOP_INPUT chain, but a different port is translated via DNAT rules to the real one. So, the user would do &#8220;ssh -p &lt;port&gt;&#8221; to access the local service (see the <code>&#8211;NAT-local</code> and <code>&#8211;NAT-rand-port</code> on the <code>fwknop</code> client command line).</dd></dl>
+<dd>Allow SPA clients to request access to a local socket via NAT. This still puts an ACCEPT rule into the FWKNOP_INPUT chain, but a different port is translated via DNAT rules to the real one. So, the user would do &#8220;ssh -p &lt;port&gt;&#8221; to access the local service (see the <code>--NAT-local</code> and <code>--NAT-rand-port</code> on the <code>fwknop</code> client command line).</dd></dl>
 <p> <code>ENABLE_IPT_SNAT</code> <i>&lt;Y/N&gt;</i></p>
 <dl>
 <dd>Set this to &#8220;Y&#8221; to enable a corresponding SNAT rule. By default, if forwarding access is enabled (see the &#8220;ENABLE_IPT_FORWARDING&#8221; variable above), then <code>fwknopd</code> creates DNAT rules for incoming connections, but does not also complement these rules with SNAT rules at the same time. In some situations, internal systems may not have a route back out for the source address of the incoming connection, so it is necessary to also apply SNAT rules so that the internal systems see the IP of the internal interface where <code>fwknopd</code> is running.</dd></dl>
@@ -187,7 +187,7 @@ description: "fwknopd – Firewall Knock Operator Daemon"
 <dd>Set the locale (via the LC_ALL variable). This can be set to override the default system locale.</dd></dl>
 <p> <code>ENABLE_SPA_OVER_HTTP</code> <i>&lt;Y/N&gt;</i></p>
 <dl>
-<dd>Allow <code>fwknopd</code> to acquire SPA data from HTTP requests (generated with the fwknop client in <code>&#8211;HTTP</code> mode). Note that when this is enabled, the &#8220;PCAP_FILTER&#8221; variable would need to be updated to sniff traffic over TCP/80 connections and a web server should be running on the same server as <code>fwknopd</code>.</dd></dl>
+<dd>Allow <code>fwknopd</code> to acquire SPA data from HTTP requests (generated with the fwknop client in <code>--HTTP</code> mode). Note that when this is enabled, the &#8220;PCAP_FILTER&#8221; variable would need to be updated to sniff traffic over TCP/80 connections and a web server should be running on the same server as <code>fwknopd</code>.</dd></dl>
 <p> <code>ENABLE_TCP_SERVER</code> <i>&lt;Y/N&gt;</i></p>
 <dl>
 <dd>Enable the fwknopd TCP server. This is a &quot;dummy&quot; TCP server that will accept TCP connection requests on the specified TCPSERV_PORT. If set to &quot;Y&quot;, fwknopd will fork off a child process to listen for, and accept incoming TCP request. This server only accepts the request. It does not otherwise communicate. This is only to allow the incoming SPA over TCP packet which is detected via PCAP. The connection is closed after 1 second regardless. Note that fwknopd still only gets its data via pcap, so the filter defined by PCAP_FILTER needs to be updated to include this TCP port.</dd></dl>
@@ -196,7 +196,7 @@ description: "fwknopd – Firewall Knock Operator Daemon"
 <dd>Set the port number that the &#8220;dummy&#8221; TCP server listens on. This server is only spawned when &#8220;ENABLE_TCP_SERVER&#8221; is set to &#8220;Y&#8221;.</dd></dl>
 <p> <code>ENABLE_UDP_SERVER</code> <i>&lt;Y/N&gt;</i></p>
 <dl>
-<dd>Enable the <code>fwknopd</code> UDP server. This instructs <code>fwknopd</code> to acquire SPA packets via a UDP socket directly without having to use libpcap. When this mode is enabled, <code>fwknop</code> should be compiled with <code>&#8211;enable-udp-server</code> (passed to the <code>configure</code> script) so that libpcap can be removed as a dependency. As one would expect, when the UDP server is used, no incoming packets are ever acknowledged by <code>fwknopd</code> and therefore collecting SPA packets in this mode is a good alternative to sniffing the wire directly.</dd></dl>
+<dd>Enable the <code>fwknopd</code> UDP server. This instructs <code>fwknopd</code> to acquire SPA packets via a UDP socket directly without having to use libpcap. When this mode is enabled, <code>fwknop</code> should be compiled with <code>--enable-udp-server</code> (passed to the <code>configure</code> script) so that libpcap can be removed as a dependency. As one would expect, when the UDP server is used, no incoming packets are ever acknowledged by <code>fwknopd</code> and therefore collecting SPA packets in this mode is a good alternative to sniffing the wire directly.</dd></dl>
 <p> <code>UDPSERV_PORT</code> <i>&lt;port&gt;</i></p>
 <dl>
 <dd>Set the port number that the UDP server listens on. This server is only spawned when &#8220;ENABLE_UDP_SERVER&#8221; is set to &#8220;Y&#8221;.</dd></dl>
@@ -351,7 +351,7 @@ description: "fwknopd – Firewall Knock Operator Daemon"
 <p> For GPG functionality, GnuPG must also be correctly installed and configured along with the libgpgme library. </p>
 <p> To take advantage of all of the authentication and access management features of the <code>fwknopd</code> daemon/service a functioning iptables, ipfw, or pf firewall is required on the underlying operating system.</p>
 <h2>Diagnostics</h2>
-<p><code>fwknopd</code> can be run in debug mode by combining the <code>-f, &#8211;foreground</code> and the <code>-v, &#8211;verbose</code> command line options. This will disable daemon mode execution, and print verbose information to the screen on stderr as packets are received. </p>
+<p><code>fwknopd</code> can be run in debug mode by combining the <code>-f, --foreground</code> and the <code>-v, --verbose</code> command line options. This will disable daemon mode execution, and print verbose information to the screen on stderr as packets are received. </p>
 <p> The most comprehensive way to gain diagnostic information on <code>fwknopd</code> is to run the test suite <i>test-fwknop.pl</i> script located in the <i>test/</i> directory in the fwknop sources. The test suite runs sends fwknop through a large number of run time tests, has <i>valgrind</i> support, validates both SPA encryption and HMAC results against OpenSSL, and even has its own built in fuzzer for SPA communications.</p>
 <h2>See Also</h2>
 <p><a href="/docs/linux/man/8-fwknopd/">fwknopd</a>(8), <a href="/docs/linux/man/8-iptables/">iptables</a>(8), pf(4), pfctl(8), ipfw(8), <a href="/docs/linux/man/1-gpg/">gpg</a>(1), libfko documentation. </p>

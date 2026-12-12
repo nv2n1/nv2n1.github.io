@@ -4,6 +4,7 @@ name: "dpkgcontrolhash"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgcontrolhash/"
+description: "Dpkg::Control::Hash - parse and manipulate a block of RFC822-like fields"
 ---
 
 Dpkg::Control::Hash - parse and manipulate a block of RFC822-like fields 

@@ -4,6 +4,7 @@ name: "stdtype_identity"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtype_identity/"
+description: "std::type_identity - std::type_identity"
 ---
 
 std::type_identity - std::type_identity
@@ -28,10 +29,10 @@ using type_identity_t = typename type_identity&lt;T&gt;::type;
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; 
-&nbsp;<wbr>&nbsp;struct type_identity { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;using type = T; 
-&nbsp;<wbr>&nbsp;};
+&nbsp;&nbsp;template&lt; class T &gt; 
+&nbsp;&nbsp;struct type_identity { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;using type = T; 
+&nbsp;&nbsp;};
 
 <h2>Notes</h2>
 
@@ -39,8 +40,8 @@ type_identity can be used to block template_argument_deduction: <pre><code>templ
 void f(T, T);
 template &lt;class T&gt;
 void g(T, std::type_identity_t&lt;T&gt;);</code></pre> 
-&nbsp;<wbr>&nbsp;f(4.2, 0); // error, deduced conflicting types for 'T' 
-&nbsp;<wbr>&nbsp;g(4.2, 0); // OK, calls g&lt;double&gt; 
+&nbsp;&nbsp;f(4.2, 0); // error, deduced conflicting types for 'T' 
+&nbsp;&nbsp;g(4.2, 0); // OK, calls g&lt;double&gt; 
 
 <h2>Example</h2>
 

@@ -15,13 +15,13 @@ description: "vboxd – isdn voice box daemon"
 <p> vboxd uses port 20012 (tcp and udp), as described in /etc/services.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-f, &#8211;file FILE</code></dt>
+<dt><code>-f, --file FILE</code></dt>
 <dd>Config file to use. Default is the file &#8216;/etc/isdn/vboxd.conf&#8217;.</dd>
-<dt><code>-t, &#8211;timeout SECS</code></dt>
+<dt><code>-t, --timeout SECS</code></dt>
 <dd>Timeout for waiting for commands from the client. If no command is received within this time, the daemon exits. Default value is 600 seconds.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show summary of options.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd>Show version of program.</dd></dl>
 <h2>Note</h2>
 <p>After the start the timeout is set to 30 seconds. It will change after the first command to the value set with &#8211;timeout.</p>

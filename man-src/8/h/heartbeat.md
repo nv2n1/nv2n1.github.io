@@ -13,10 +13,10 @@ description: "heartbeat – Heartbeat subsystem for High-Availability Linux"
 <h2>Description</h2>
 <p><code>heartbeat</code> is a basic heartbeat subsystem for Linux-HA. It will run scripts at initialisation, and when machines go up or down. This version will also perform IP address takeover using gratuitous ARPs. It works correctly for a 2-node configuration, and is extensible to larger configurations. </p>
 <p> It implements the following kinds of heartbeats:<br/>
-*&nbsp;<wbr>Bidirectional Serial Rings&nbsp;<wbr>(&quot;raw&quot;&nbsp;<wbr>serial ports)<br/>
-*&nbsp;<wbr>UDP/IP broadcast&nbsp;<wbr>(ethernet, etc.)<br/>
-*&nbsp;<wbr>UDP/IP multicast&nbsp;<wbr>(ethernet, etc.)<br/>
-*&nbsp;<wbr>special&nbsp;<wbr>&quot;ping&quot;&nbsp;<wbr>heartbeats for routers, etc. </p>
+*&nbsp;Bidirectional Serial Rings&nbsp;(&quot;raw&quot;&nbsp;serial ports)<br/>
+*&nbsp;UDP/IP broadcast&nbsp;(ethernet, etc.)<br/>
+*&nbsp;UDP/IP multicast&nbsp;(ethernet, etc.)<br/>
+*&nbsp;special&nbsp;&quot;ping&quot;&nbsp;heartbeats for routers, etc. </p>
 <p> Comprehensive documentation on the configuration and running of <code>heartbeat</code> is supplied in HTML format with the distribution of the code. If this documentation is not installed on your system it can be found, with the latest distribution of heartbeat on <a rel="nofollow" href="http://www.linux-ha.org/">http://www.linux-ha.org/</a></p>
 <h2>Options</h2>
 <dl>
@@ -42,7 +42,7 @@ description: "heartbeat – Heartbeat subsystem for High-Availability Linux"
 <h2>Files</h2>
 <dl>
 <dt>/etc/ha.cf, /etc/haresources, /etc/authkeys</dt>
-<dd></dd></dl>
+</dl>
 <h2>Authors</h2>
 <pre>heartbeat - Alan Robertson &lt;alanr [at] unix.sh&gt; et al.
 man page - Juan Pedro Paredes Caballero &lt;juampe [at] retemail.es&gt;

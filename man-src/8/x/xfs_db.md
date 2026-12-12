@@ -63,8 +63,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>blockget [-npvs] [-b </code><i>bno</i><code>] &#8230; [-i </code><i>ino</i><code>] &#8230;</code></dt>
 <dd>Get block usage and check filesystem consistency. The information is saved for use by a subsequent <code>blockuse</code>, <code>ncheck</code>, or <code>blocktrash</code> command.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-b</code></dt>
 <dd>is used to specify filesystem block numbers about which verbose information should be printed.</dd>
 <dt><code>-i</code></dt>
@@ -81,8 +80,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>blocktrash [-z] [-o </code><i>offset</i><code>] [-n </code><i>count</i><code>] [-x </code><i>min</i><code>] [-y </code><i>max</i><code>] [-s </code><i>seed</i><code>] [-0|1|2|3] [-t </code><i>type</i><code>] &#8230;</code></dt>
 <dd>Trash randomly selected filesystem metadata blocks. Trashing occurs to randomly selected bits in the chosen blocks. This command is available only in debugging versions of <code>xfs_db</code>. It is useful for testing <code><a href="/docs/linux/man/8-xfs_repair/">xfs_repair</a></code>(8).</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-0</code> | <code>-1</code> | <code>-2</code> | <code>-3</code></dt>
 <dd>These are used to set the operating mode for <code>blocktrash</code>. Only one can be used: <code>-0</code> changed bits are cleared; <code>-1</code> changed bits are set; <code>-2</code> changed bits are inverted; <code>-3</code> changed bits are randomized.</dd>
 <dt><code>-n</code></dt>
@@ -103,8 +101,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>blockuse [-n] [-c </code><i>count</i><code>]</code></dt>
 <dd>Print usage for current filesystem block(s). For each block, the type and (if any) inode are printed.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-c</code></dt>
 <dd>specifies a <i>count</i> of blocks to process. The default value is 1 (the current block only).</dd>
 <dt><code>-n</code></dt>
@@ -118,8 +115,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>convert </code><i>type number</i><code> [</code><i>type number</i><code>] &#8230; </code><i>type</i></dt>
 <dd>Convert from one address form to another. The known <i>type</i>s, with alternate names, are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt> <code>agblock</code></dt>
 <dd>or <code>agbno</code> (filesystem block within an allocation group)</dd>
 <dt> <code>agino</code></dt>
@@ -147,8 +143,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>crc [-i|-r|-v]</code></dt>
 <dd>Invalidates, revalidates, or validates the CRC (checksum) field of the current structure, if it has one. This command is available only on CRC-enabled filesystems. With no argument, validation is performed. Each command will display the resulting CRC value and state.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-i</code></dt>
 <dd>Invalidate the structure&#8217;s CRC value (incrementing it by one), and write it to disk.</dd>
 <dt><code>-r</code></dt>
@@ -173,8 +168,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>frag [-adflqRrv]</code></dt>
 <dd>Get file fragmentation data. This prints information about fragmentation of file data in the filesystem (as opposed to fragmentation of freespace, for which see the <code>freesp</code> command). Every file in the filesystem is examined to see how far from ideal its extent mappings are. A summary is printed giving the totals.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-v</code></dt>
 <dd>sets verbosity, every inode has information printed for it. The remaining options select which inodes and extents are examined. If no options are given then all are assumed set, otherwise just those given are enabled.</dd>
 <dt><code>-a</code></dt>
@@ -195,8 +189,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>freesp [-bcds] [-a </code><i>ag</i><code>] &#8230; [-e </code><i>i</i><code>] [-h </code><i>h1</i><code>] &#8230; [-m </code><i>m</i><code>]</code></dt>
 <dd>Summarize free space for the filesystem. The free blocks are examined and totalled, and displayed in the form of a histogram, with a count of extents in each range of free extent sizes.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-a</code></dt>
 <dd>adds <i>ag</i> to the list of allocation groups to be processed. If no <code>-a</code> options are given then all allocation groups are processed.</dd>
 <dt><code>-b</code></dt>
@@ -235,8 +228,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>ncheck [-s] [-i </code><i>ino</i><code>] &#8230;</code></dt>
 <dd>Print name-inode pairs. A <code>blockget -n</code> command must be run first to gather the information.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-i</code></dt>
 <dd>specifies an inode number to be printed. If no <code>-i</code> options are given then all inodes are printed.</dd>
 <dt><code>-s</code></dt>
@@ -274,8 +266,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dd>Struct mode is in effect when the current type is structural, i.e. not data. For struct mode, the syntax is &quot;<code>write</code> <i>field value</i>&quot;.</dd>
 <dd>Data mode is in effect when the current type is data. In this case the contents of the block can be shifted or rotated left or right, or filled with a sequence, a constant value, or a random value. In this mode <code>write</code> with no arguments gives more information on the allowed commands.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-c</code></dt>
 <dd>Skip write verifiers and CRC recalculation; allows invalid data to be written to disk.</dd></dl>
 </dl>
@@ -286,8 +277,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>agf</code></dt>
 <dd>The AGF block is the header for block allocation information; it is in the second 512-byte block of each allocation group. The following fields are defined:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>magicnum</code></dt>
 <dd>AGF block magic number, 0x58414746 (&#8216;XAGF&#8217;).</dd>
 <dt><code>versionnum</code></dt>
@@ -320,16 +310,14 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>agfl</code></dt>
 <dd>The AGFL block contains block numbers for use of the block allocator; it is in the fourth 512-byte block of each allocation group. Each entry in the active list is a block number within the allocation group that can be used for any purpose if space runs low. The AGF block fields <code>flfirst</code>, <code>fllast</code>, and <code>flcount</code> designate which entries are currently active. Entry space is allocated in a circular manner within the AGFL block. Fields defined:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>bno</code></dt>
 <dd>array of all block numbers. Even those which are not active are printed.</dd></dl>
 </dl>
 <dt><code>agi</code></dt>
 <dd>The AGI block is the header for inode allocation information; it is in the third 512-byte block of each allocation group. Fields defined:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>magicnum</code></dt>
 <dd>AGI block magic number, 0x58414749 (&#8216;XAGI&#8217;).</dd>
 <dt><code>versionnum</code></dt>
@@ -356,8 +344,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>attr</code></dt>
 <dd>An attribute fork is organized as a Btree with the actual data embedded in the leaf blocks. The root of the Btree is found in block 0 of the fork. The index (sort order) of the Btree is the hash value of the attribute name. All the blocks contain a <code>blkinfo</code> structure at the beginning, see type <code>dir</code> for a description. Nonleaf blocks are identical in format to those for version 1 and version 2 directories, see type <code>dir</code> for a description. Leaf blocks can refer to &quot;local&quot; or &quot;remote&quot; attribute values. Local values are stored directly in the leaf block. Remote values are stored in an independent block in the attribute fork (with no structure). Leaf blocks contain the following fields:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>hdr</code></dt>
 <dd>header containing a <code>blkinfo</code> structure <code>info</code> (magic number 0xfbee), a <code>count</code> of active entries, <code>usedbytes</code> total bytes of names and values, the <code>firstused</code> byte in the name area, <code>holes</code> set if the block needs compaction, and array <code>freemap</code> as for <code>dir</code> leaf blocks.</dd>
 <dt><code>entries</code></dt>
@@ -368,8 +355,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>bmapbt</code></dt>
 <dd>Files with many extents in their data or attribute fork will have the extents described by the contents of a Btree for that fork, instead of being stored directly in the inode. Each bmap Btree starts with a root block contained within the inode. The other levels of the Btree are stored in filesystem blocks. The blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block contains the following fields:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>magic</code></dt>
 <dd>bmap Btree block magic number, 0x424d4150 (&#8216;BMAP&#8217;).</dd>
 <dt><code>level</code></dt>
@@ -390,8 +376,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>bnobt</code></dt>
 <dd>There is one set of filesystem blocks forming the by-block-number allocation Btree for each allocation group. The root block of this Btree is designated by the <code>bnoroot</code> field in the corresponding AGF block. The blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block has the following fields:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>magic</code></dt>
 <dd>BNOBT block magic number, 0x41425442 (&#8216;ABTB&#8217;).</dd>
 <dt><code>level</code></dt>
@@ -412,8 +397,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>cntbt</code></dt>
 <dd>There is one set of filesystem blocks forming the by-block-count allocation Btree for each allocation group. The root block of this Btree is designated by the <code>cntroot</code> field in the corresponding AGF block. The blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block has the following fields:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>magic</code></dt>
 <dd>CNTBT block magic number, 0x41425443 (&#8216;ABTC&#8217;).</dd>
 <dt><code>level</code></dt>
@@ -436,8 +420,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>dir</code></dt>
 <dd>A version 1 directory is organized as a Btree with the directory data embedded in the leaf blocks. The root of the Btree is found in block 0 of the file. The index (sort order) of the Btree is the hash value of the entry name. All the blocks contain a <code>blkinfo</code> structure at the beginning with the following fields:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>forw</code></dt>
 <dd>next sibling block.</dd>
 <dt><code>back</code></dt>
@@ -447,8 +430,7 @@ description: "xfs_db – debug an XFS filesystem"
 </dl>
 <dd>The non-leaf (node) blocks have the following fields:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>hdr</code></dt>
 <dd>header containing a <code>blkinfo</code> structure <code>info</code> (magic number 0xfebe), the <code>count</code> of active entries, and the <code>level</code> of this block above the leaves.</dd>
 <dt><code>btree</code></dt>
@@ -456,8 +438,7 @@ description: "xfs_db – debug an XFS filesystem"
 </dl>
 <dd>The leaf blocks have the following fields:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>hdr</code></dt>
 <dd>header containing a <code>blkinfo</code> structure <code>info</code> (magic number 0xfeeb), the <code>count</code> of active entries, <code>namebytes</code> (total name string bytes), <code>holes</code> flag (block needs compaction), and <code>freemap</code> (array of <code>base</code>, <code>size</code> entries for free regions).</dd>
 <dt><code>entries</code></dt>
@@ -469,8 +450,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dd>A version 2 directory has four kinds of blocks. Data blocks start at offset 0 in the file. There are two kinds of data blocks: single-block directories have the leaf information embedded at the end of the block, data blocks in multi-block directories do not. Node and leaf blocks start at offset 32GiB (with either a single leaf block or the root node block). Freespace blocks start at offset 64GiB. The node and leaf blocks form a Btree, with references to the data in the data blocks. The freespace blocks form an index of longest free spaces within the data blocks.</dd>
 <dd>A single-block directory block contains the following fields:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>bhdr</code></dt>
 <dd>header containing <code>magic</code> number 0x58443242 (&#8216;XD2B&#8217;) and an array <code>bestfree</code> of the longest 3 free spaces in the block (<code>offset</code>, <code>length</code>).</dd>
 <dt><code>bu</code></dt>
@@ -482,8 +462,7 @@ description: "xfs_db – debug an XFS filesystem"
 </dl>
 <dd>A data block contains the following fields:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>dhdr</code></dt>
 <dd>header containing <code>magic</code> number 0x58443244 (&#8216;XD2D&#8217;) and an array <code>bestfree</code> of the longest 3 free spaces in the block (<code>offset</code>, <code>length</code>).</dd>
 <dt><code>du</code></dt>
@@ -491,8 +470,7 @@ description: "xfs_db – debug an XFS filesystem"
 </dl>
 <dd>Leaf blocks have two possible forms. If the Btree consists of a single leaf then the freespace information is in the leaf block, otherwise it is in separate blocks and the root of the Btree is a node block. A leaf block contains the following fields:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>lhdr</code></dt>
 <dd>header containing a <code>blkinfo</code> structure <code>info</code> (magic number 0xd2f1 for the single leaf case, 0xd2ff for the true Btree case), the total <code>count</code> of leaf entries, and <code>stale</code> count of unused leaf entries.</dd>
 <dt><code>lents</code></dt>
@@ -505,8 +483,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dd>A node block is identical to that for types <code>attr</code> and <code>dir</code>. </dd>
 <p> A freespace block contains the following fields:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>fhdr</code></dt>
 <dd>header containing <code>magic</code> number 0x58443246 (&#8216;XD2F&#8217;), <code>firstdb</code> first data block number covered by this freespace block, <code>nvalid</code> number of valid entries, and <code>nused</code> number of entries representing real data blocks.</dd>
 <dt><code>fbests</code></dt>
@@ -515,8 +492,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>dqblk</code></dt>
 <dd>The quota information is stored in files referred to by the superblock <code>uquotino</code> and <code>pquotino</code> fields. Each filesystem block in a quota file contains a constant number of quota entries. The quota entry size is currently 136 bytes, so with a 4KiB filesystem block size there are 30 quota entries per block. The <code>dquot</code> command is used to locate these entries in the filesystem. The file entries are indexed by the user or project identifier to determine the block and offset. Each quota entry has the following fields:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>magic</code></dt>
 <dd>magic number, 0x4451 (&#8216;DQ&#8217;).</dd>
 <dt><code>version</code></dt>
@@ -559,8 +535,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>inobt</code></dt>
 <dd>There is one set of filesystem blocks forming the inode allocation Btree for each allocation group. The root block of this Btree is designated by the <code>root</code> field in the corresponding AGI block. The blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block has the following fields:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>magic</code></dt>
 <dd>INOBT block magic number, 0x49414254 (&#8216;IABT&#8217;).</dd>
 <dt><code>level</code></dt>
@@ -582,8 +557,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dd>Inodes are allocated in &quot;chunks&quot; of 64 inodes each. Usually a chunk is multiple filesystem blocks, although there are cases with large filesystem blocks where a chunk is less than one block. The inode Btree (see <code>inobt</code> above) refers to the inode numbers per allocation group. The inode numbers directly reflect the location of the inode block on disk. Use the <code>inode</code> command to point <code>xfs_db</code> to a specific inode. Each inode contains four regions: <code>core</code>, <code>next_unlinked</code>, <code>u</code>, and <code>a</code>. <code>core</code> contains the fixed information. <code>next_unlinked</code> is separated from the core due to journaling considerations, see type <code>agi</code> field <code>unlinked</code>. <code>u</code> is a union structure that is different in size and format depending on the type and representation of the file data (&quot;data fork&quot;). <code>a</code> is an optional union structure to describe attribute data, that is different in size, format, and location depending on the presence and representation of attribute data, and the size of the <code>u</code> data (&quot;attribute fork&quot;). <code>xfs_db</code> automatically selects the proper union members based on information in the inode.</dd>
 <dd>The following are fields in the inode core:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>magic</code></dt>
 <dd>inode magic number, 0x494e (&#8216;IN&#8217;).</dd>
 <dt><code>mode</code></dt>
@@ -637,8 +611,7 @@ description: "xfs_db – debug an XFS filesystem"
 </dl>
 <dd>The following fields are in the <code>u</code> data fork union:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>bmbt</code></dt>
 <dd>bmap Btree root. This looks like a <code>bmapbtd</code> block with redundant information removed.</dd>
 <dt><code>bmx</code></dt>
@@ -654,8 +627,7 @@ description: "xfs_db – debug an XFS filesystem"
 </dl>
 <dd>The following fields are in the <code>a</code> attribute fork union if it exists:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>bmbt</code></dt>
 <dd>bmap Btree root, as above.</dd>
 <dt><code>bmx</code></dt>
@@ -668,8 +640,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>refcntbt</code></dt>
 <dd>There is one set of filesystem blocks forming the reference count Btree for each allocation group. The root block of this Btree is designated by the <code>refcntroot</code> field in the corresponding AGF block. The blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block has the following fields:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>magic</code></dt>
 <dd>REFC block magic number, 0x52334643 (&#8216;R3FC&#8217;).</dd>
 <dt><code>level</code></dt>
@@ -690,8 +661,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>rmapbt</code></dt>
 <dd>There is one set of filesystem blocks forming the reverse mapping Btree for each allocation group. The root block of this Btree is designated by the <code>rmaproot</code> field in the corresponding AGF block. The blocks are linked to sibling left and right blocks at each level, as well as by pointers from parent to child blocks. Each block has the following fields:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>magic</code></dt>
 <dd>RMAP block magic number, 0x524d4233 (&#8216;RMB3&#8217;).</dd>
 <dt><code>level</code></dt>
@@ -716,8 +686,7 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>sb</code></dt>
 <dd>There is one sb (superblock) structure per allocation group. It is the first disk block in the allocation group. Only the first one (block 0 of the filesystem) is actually used; the other blocks are redundant information for <code><a href="/docs/linux/man/8-xfs_repair/">xfs_repair</a></code>(8) to use if the first superblock is damaged. Fields defined:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>magicnum</code></dt>
 <dd>superblock magic number, 0x58465342 (&#8216;XFSB&#8217;).</dd>
 <dt><code>blocksize</code></dt>
@@ -830,6 +799,6 @@ description: "xfs_db – debug an XFS filesystem"
 <dt><code>block </code><i>a/b</i><code> expected type unknown got </code><i>y</i></dt>
 <dd>The block is used multiple times (shared).</dd>
 <dt><code>block </code><i>a/b</i><code> type unknown not expected</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-mkfs-xfs/">mkfs.xfs</a></code>(8), <code><a href="/docs/linux/man/8-xfs_admin/">xfs_admin</a></code>(8), <code><a href="/docs/linux/man/8-xfs_copy/">xfs_copy</a></code>(8), <code><a href="/docs/linux/man/8-xfs_logprint/">xfs_logprint</a></code>(8), <code><a href="/docs/linux/man/8-xfs_metadump/">xfs_metadump</a></code>(8), <code><a href="/docs/linux/man/8-xfs_ncheck/">xfs_ncheck</a></code>(8), <code><a href="/docs/linux/man/8-xfs_repair/">xfs_repair</a></code>(8), <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8), <code><a href="/docs/linux/man/2-chmod/">chmod</a></code>(2), <code><a href="/docs/linux/man/2-mknod/">mknod</a></code>(2), <code><a href="/docs/linux/man/2-stat/">stat</a></code>(2), <code><a href="/docs/linux/man/5-xfs/">xfs</a></code>(5). </p>

@@ -13,8 +13,7 @@ description: "vfs_get_link – get symlink body"
 <h2>Arguments</h2>
 <p><i>dentry</i></p>
 <dl>
-<dd>
-</dd><dd>dentry on which to get symbolic link</dd></dl>
+<dd>dentry on which to get symbolic link</dd></dl>
 <p> <i>done</i></p>
 <dl>
 <dd>caller needs to free returned data with this</dd></dl>

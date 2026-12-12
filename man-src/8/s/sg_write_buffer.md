@@ -16,27 +16,27 @@ description: "sg_write_buffer – send SCSI WRITE BUFFER command"
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>output the usage message then exit. If used multiple times also prints the mode names and their acronyms.</dd>
-<dt><code>-i</code>, <code>&#8211;id</code>=<i>ID</i></dt>
+<dt><code>-i</code>, <code>--id</code>=<i>ID</i></dt>
 <dd>this option sets the buffer id field in the cdb. <i>ID</i> is a value between 0 (default) and 255 inclusive.</dd>
-<dt><code>-I</code>, <code>&#8211;in</code>=<i>FILE</i></dt>
+<dt><code>-I</code>, <code>--in</code>=<i>FILE</i></dt>
 <dd>read data from file <i>FILE</i> that will be sent with the WRITE BUFFER command. If <i>FILE</i> is &#8216;-&#8216; then stdin is read until an EOF is detected (this is the same action as <i>&#8211;raw</i>).</dd>
-<dt><code>-l</code>, <code>&#8211;length</code>=<i>LEN</i></dt>
+<dt><code>-l</code>, <code>--length</code>=<i>LEN</i></dt>
 <dd>where <i>LEN</i> is the length, in bytes, of data to be written to the device. If not given (and length cannot be deduced from <i>&#8211;in=FILE</i> or <i>&#8211;raw</i>) then defaults to zero. If the option is given and the length deduced from <i>&#8211;in=FILE</i> or <i>&#8211;raw</i> is less (or no data is provided), then bytes of 0xff are used as fill bytes.</dd>
-<dt><code>-m</code>, <code>&#8211;mode</code>=<i>MO</i></dt>
+<dt><code>-m</code>, <code>--mode</code>=<i>MO</i></dt>
 <dd>this option sets the mode field in the cdb. <i>MO</i> is a value between 0 (default) and 31 inclusive. Alternatively an abbreviation can be given. To list the available mode abbreviations give an invalid one (e.g. &#8216;&#8211;mode=xxx&#8217;) or use the &#8216;-hh&#8217; option.</dd>
-<dt><code>-o</code>, <code>&#8211;offset</code>=<i>OFF</i></dt>
+<dt><code>-o</code>, <code>--offset</code>=<i>OFF</i></dt>
 <dd>this option sets the buffer offset field in the cdb. <i>OFF</i> is a value between 0 (default) and 2**24-1 . It is a byte offset.</dd>
-<dt><code>-r</code>, <code>&#8211;raw</code></dt>
+<dt><code>-r</code>, <code>--raw</code></dt>
 <dd>read data from stdin until an EOF is detected. This data is sent with the WRITE BUFFER command to <i>DEVICE</i>. The action of this option is the same as using &#8216;&#8211;in=-&#8216;.</dd>
-<dt><code>-s</code>, <code>&#8211;skip</code>=<i>SKIP</i></dt>
+<dt><code>-s</code>, <code>--skip</code>=<i>SKIP</i></dt>
 <dd>this option is only active when <i>&#8211;in=FILE</i> is given and <i>FILE</i> is a regular file, rather than stdin. Data is read starting at byte offset <i>SKIP</i> to the end of file (or the amount given by <i>&#8211;length=LEN</i>). If not given the byte offset defaults to 0 (i.e. the start of the file).</dd>
-<dt><code>-S</code>, <code>&#8211;specific</code>=<i>MS</i></dt>
+<dt><code>-S</code>, <code>--specific</code>=<i>MS</i></dt>
 <dd><i>MS</i> is the mode specific field in the cdb. This is a 3-bit field so the values 0 to 7 are accepted. This field was introduced in SPC-4 revision 32 and can be used to specify additional events that activate deferred microcode (when <i>MO</i> is 0xD).</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase the level of verbosity, (i.e. debug output).</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print the version string and then exit.</dd></dl>
 <h2>Notes</h2>
 <p>If no <i>&#8211;length=LEN</i> is given this utility reads up to 8 MiB of data from the given file <i>FILE</i> (or stdin). If a larger amount of data is required then the <i>&#8211;length=LEN</i> option should be given. The user should be aware that most operating systems have limits on the amount of data that can be sent with one SCSI command. In Linux this depends on the pass through mechanism used (e.g. block SG_IO or the sg driver) and various setting in sysfs in the Linux lk 2.6 series (e.g. /sys/block/sda/queue/max_sectors_kb). </p>

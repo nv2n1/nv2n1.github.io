@@ -4,6 +4,7 @@ name: "enum_snd_jack_types"
 section: "9"
 letter: "e"
 url: "/docs/linux/man/9-enum_snd_jack_types/"
+description: "enum_snd_jack_types - Jack types which can be reported"
 ---
 
 enum_snd_jack_types - Jack types which can be reported

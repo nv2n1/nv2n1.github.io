@@ -4,6 +4,7 @@ name: "ncl_fitgrid"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_fitgrid/"
+description: "Fitgrid is a package for interpolating one dimensional and two dimensional data. The package has the following functionality: 1.) Interpolating..."
 ---
 
 Fitgrid is a package for interpolating one dimensional and two dimensional data. The package has the following functionality: 
@@ -20,86 +21,86 @@ Fitgrid is a package for interpolating one dimensional and two dimensional data.
  ------------------------ 
 
  
-&nbsp;<wbr>CURV1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>does set-up for CURV2.&nbsp;<wbr> 
+&nbsp;CURV1&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;does set-up for CURV2.&nbsp; 
  
-&nbsp;<wbr>CURV2&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>1D interpolation for non-periodic functions. 
+&nbsp;CURV2&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;1D interpolation for non-periodic functions. 
  
-&nbsp;<wbr>CURVD&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>derivatives for 1D functions. 
+&nbsp;CURVD&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;derivatives for 1D functions. 
  
-&nbsp;<wbr>CURVI&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>integrals for 1D functions. 
+&nbsp;CURVI&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;integrals for 1D functions. 
  
-&nbsp;<wbr>CURVP1&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>does set-up for CURVP2 . 
+&nbsp;CURVP1&nbsp;&nbsp;-&nbsp;&nbsp;does set-up for CURVP2 . 
  
-&nbsp;<wbr>CURVP2&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>1D interpolation for periodic functions. 
+&nbsp;CURVP2&nbsp;&nbsp;-&nbsp;&nbsp;1D interpolation for periodic functions. 
  
-&nbsp;<wbr>CURVPI&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>integrals for periodic functions. 
+&nbsp;CURVPI&nbsp;&nbsp;-&nbsp;&nbsp;integrals for periodic functions. 
  
-&nbsp;<wbr>CURVS&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>does smoothing and set-up for CURV2. 
+&nbsp;CURVS&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;does smoothing and set-up for CURV2. 
  
-&nbsp;<wbr>CURVPS&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>does smoothing for periodic functions. 
+&nbsp;CURVPS&nbsp;&nbsp;-&nbsp;&nbsp;does smoothing for periodic functions. 
  
-&nbsp;<wbr>KURV1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>does set-up for KURV2. 
+&nbsp;KURV1&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;does set-up for KURV2. 
  
-&nbsp;<wbr>KURV2&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>interpolation for parametric curves. 
+&nbsp;KURV2&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;interpolation for parametric curves. 
  
-&nbsp;<wbr>KURVD&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>derivatives for parametric curves. 
+&nbsp;KURVD&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;derivatives for parametric curves. 
  
-&nbsp;<wbr>KURVP1&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>set-up for KURVP2. 
+&nbsp;KURVP1&nbsp;&nbsp;-&nbsp;&nbsp;set-up for KURVP2. 
  
-&nbsp;<wbr>KURVP2&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>interpolation for closed parametric curves. 
+&nbsp;KURVP2&nbsp;&nbsp;-&nbsp;&nbsp;interpolation for closed parametric curves. 
  
-&nbsp;<wbr>KURVPD&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>derivatives for closed parametric curves. 
+&nbsp;KURVPD&nbsp;&nbsp;-&nbsp;&nbsp;derivatives for closed parametric curves. 
  
-&nbsp;<wbr>SURF1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>set-up for SURF2. 
+&nbsp;SURF1&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;set-up for SURF2. 
  
-&nbsp;<wbr>SURF2&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>2D interpolation for gridded data. 
+&nbsp;SURF2&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;2D interpolation for gridded data. 
  
 
  C single precision: 
  ------------------ 
 
  
-&nbsp;<wbr>c_ftcurv&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>1D interpolation for non-periodic functions. 
+&nbsp;c_ftcurv&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;1D interpolation for non-periodic functions. 
  
-&nbsp;<wbr>c_ftcurvd&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>derivatives for 1D functions. 
+&nbsp;c_ftcurvd&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;derivatives for 1D functions. 
  
-&nbsp;<wbr>c_ftcurvi&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>integrals for 1D functions. 
+&nbsp;c_ftcurvi&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;integrals for 1D functions. 
  
-&nbsp;<wbr>c_ftcurvp&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>1D interpolation for periodic functions. 
+&nbsp;c_ftcurvp&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;1D interpolation for periodic functions. 
  
-&nbsp;<wbr>c_ftcurvpi&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>integrals for periodic functions. 
+&nbsp;c_ftcurvpi&nbsp;&nbsp;-&nbsp;&nbsp;integrals for periodic functions. 
  
-&nbsp;<wbr>c_ftcurvs&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>does smoothing for non-periodic functions. 
+&nbsp;c_ftcurvs&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;does smoothing for non-periodic functions. 
  
-&nbsp;<wbr>c_ftcurvps&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>does smoothing for periodic functions. 
+&nbsp;c_ftcurvps&nbsp;&nbsp;-&nbsp;&nbsp;does smoothing for periodic functions. 
  
-&nbsp;<wbr>c_ftkurv&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>interpolation for parametric curves. 
+&nbsp;c_ftkurv&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;interpolation for parametric curves. 
  
-&nbsp;<wbr>c_ftkurvp&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>interpolation for closed parametric curves. 
+&nbsp;c_ftkurvp&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;interpolation for closed parametric curves. 
  
-&nbsp;<wbr>c_ftkurvd&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>derivatives for parametric curves. 
+&nbsp;c_ftkurvd&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;derivatives for parametric curves. 
  
-&nbsp;<wbr>c_ftkurvpd&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>interpolation for closed parametric curves. 
+&nbsp;c_ftkurvpd&nbsp;&nbsp;-&nbsp;&nbsp;interpolation for closed parametric curves. 
  
-&nbsp;<wbr>c_ftsurf&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>2D interpolation for rectangular data. 
+&nbsp;c_ftsurf&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;2D interpolation for rectangular data. 
  
-&nbsp;<wbr>c_ftseti&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>set values for int parameters. 
+&nbsp;c_ftseti&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;set values for int parameters. 
  
-&nbsp;<wbr>c_ftgeti&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>get values for int parameters. 
+&nbsp;c_ftgeti&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;get values for int parameters. 
  
-&nbsp;<wbr>c_ftsetr&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>set values for float parameters. 
+&nbsp;c_ftsetr&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;set values for float parameters. 
  
-&nbsp;<wbr>c_ftgetr&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>get values for float parameters. 
+&nbsp;c_ftgetr&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;get values for float parameters. 
  
-&nbsp;<wbr>c_ftsetc&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>set values for string parameters. 
+&nbsp;c_ftsetc&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;set values for string parameters. 
  
-&nbsp;<wbr>c_ftgetc&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>get values for string parameters. 
+&nbsp;c_ftgetc&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;get values for string parameters. 
  
-&nbsp;<wbr>c_ftsetfa&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>set values for float arrays. 
+&nbsp;c_ftsetfa&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;set values for float arrays. 
  
-&nbsp;<wbr>c_ftgetfa_size&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>get array size of float array. 
+&nbsp;c_ftgetfa_size&nbsp;&nbsp;-&nbsp;&nbsp;get array size of float array. 
  
-&nbsp;<wbr>c_ftgetfa_data&nbsp;<wbr>&nbsp;<wbr>-&nbsp;<wbr>&nbsp;<wbr>get float array data. 
+&nbsp;c_ftgetfa_data&nbsp;&nbsp;-&nbsp;&nbsp;get float array data. 
  
 
  

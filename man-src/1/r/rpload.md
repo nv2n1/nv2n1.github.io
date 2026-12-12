@@ -17,13 +17,13 @@ description: "rpload – alpine remote data utility"
 <dl>
 <dt><code>-f</code></dt>
 <dd> Force the load even if the remote folder is in the wrong format. This will <code>delete</code> the contents of the folder so use it carefully.</dd>
-<dt><code>-s</code>&nbsp;<wbr><code>trimSize</code></dt>
+<dt><code>-s</code>&nbsp;<code>trimSize</code></dt>
 <dd> If the number of messages in the remote folder is more than one plus trimsize (one is for the header message), then messages 2, 3, and so on will be deleted until there are only one plus trimsize messages left. If this option is not set no trimming will be done.</dd>
-<dt><code>-t</code>&nbsp;<wbr><code>Type</code></dt>
+<dt><code>-t</code>&nbsp;<code>Type</code></dt>
 <dd> The possible Types are <code>pinerc</code>, <code>abook</code>, and <code>sig</code>. (Sig is mostly obsolete. Literal signatures contained within the remote pinerc should be used instead.)</dd>
-<dt><code>-l</code>&nbsp;<wbr><code>Local_file</code></dt>
+<dt><code>-l</code>&nbsp;<code>Local_file</code></dt>
 <dd> The file on this system that is to be copied.</dd>
-<dt><code>-r</code>&nbsp;<wbr><code>Remote_folder</code></dt>
+<dt><code>-r</code>&nbsp;<code>Remote_folder</code></dt>
 <dd> A remote folder name to be copied to. See the Alpine documentation for the syntax of a remote folder name. One example is<br/>
  {my.imap.server}remote_pinerc.</dd></dl>
 <h2>DIAGNOSTICS</h2>

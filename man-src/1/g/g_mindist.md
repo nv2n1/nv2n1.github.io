@@ -18,52 +18,52 @@ description: "g_mindist – calculates the minimum distance between two groups"
 <p> Other programs that calculate distances are <code> g_dist</code> and <code> g_bond</code>.</p>
 <h2>FILES</h2>
 <p> <code>-f</code><i> traj.xtc</i> <code>Input</code><br/>
-&nbsp;<wbr>Trajectory: xtc trr trj gro g96 pdb cpt&nbsp;<wbr> </p>
+&nbsp;Trajectory: xtc trr trj gro g96 pdb cpt&nbsp; </p>
 <p> <code>-s</code><i> topol.tpr</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Structure+mass(db): tpr tpb tpa gro g96 pdb&nbsp;<wbr> </p>
+&nbsp;Structure+mass(db): tpr tpb tpa gro g96 pdb&nbsp; </p>
 <p> <code>-n</code><i> index.ndx</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Index file&nbsp;<wbr> </p>
+&nbsp;Index file&nbsp; </p>
 <p> <code>-od</code><i> mindist.xvg</i> <code>Output</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-on</code><i> numcont.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-o</code><i> atm-pair.out</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Generic output file&nbsp;<wbr> </p>
+&nbsp;Generic output file&nbsp; </p>
 <p> <code>-ox</code><i> mindist.xtc</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>Trajectory: xtc trr trj gro g96 pdb&nbsp;<wbr> </p>
+&nbsp;Trajectory: xtc trr trj gro g96 pdb&nbsp; </p>
 <p> <code>-or</code><i> mindistres.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-b</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>First frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;First frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-e</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Last frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;Last frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-dt</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Only use frame when t MOD dt&nbsp;<wbr>=&nbsp;<wbr>first time&nbsp;<wbr>(ps) </p>
+&nbsp;Only use frame when t MOD dt&nbsp;=&nbsp;first time&nbsp;(ps) </p>
 <p> <code>-tu</code><i> enum</i><code> ps</code><br/>
-&nbsp;<wbr>Time unit:&nbsp;<wbr><code>&nbsp;<wbr>ps</code>,&nbsp;<wbr><code>&nbsp;<wbr>fs</code>,&nbsp;<wbr><code>&nbsp;<wbr>ns</code>,&nbsp;<wbr><code>&nbsp;<wbr>us</code>,&nbsp;<wbr><code>&nbsp;<wbr>ms</code>&nbsp;<wbr>or&nbsp;<wbr><code>&nbsp;<wbr>s</code> </p>
+&nbsp;Time unit:&nbsp;<code>&nbsp;ps</code>,&nbsp;<code>&nbsp;fs</code>,&nbsp;<code>&nbsp;ns</code>,&nbsp;<code>&nbsp;us</code>,&nbsp;<code>&nbsp;ms</code>&nbsp;or&nbsp;<code>&nbsp;s</code> </p>
 <p> <code>-[no]w</code><i>no </i><br/>
-&nbsp;<wbr>View output xvg, xpm, eps and pdb files </p>
+&nbsp;View output xvg, xpm, eps and pdb files </p>
 <p> <code>-[no]xvgr</code><i>yes </i><br/>
-&nbsp;<wbr>Add specific codes&nbsp;<wbr>(legends etc.)&nbsp;<wbr>in the output xvg files for the xmgrace program </p>
+&nbsp;Add specific codes&nbsp;(legends etc.)&nbsp;in the output xvg files for the xmgrace program </p>
 <p> <code>-[no]matrix</code><i>no </i><br/>
-&nbsp;<wbr>Calculate half a matrix of group-group distances </p>
+&nbsp;Calculate half a matrix of group-group distances </p>
 <p> <code>-[no]max</code><i>no </i><br/>
-&nbsp;<wbr>Calculate&nbsp;<wbr>*maximum*&nbsp;<wbr>distance instead of minimum </p>
+&nbsp;Calculate&nbsp;*maximum*&nbsp;distance instead of minimum </p>
 <p> <code>-d</code><i> real</i><code> 0.6 </code><br/>
-&nbsp;<wbr>Distance for contacts </p>
+&nbsp;Distance for contacts </p>
 <p> <code>-[no]pi</code><i>no </i><br/>
-&nbsp;<wbr>Calculate minimum distance with periodic images </p>
+&nbsp;Calculate minimum distance with periodic images </p>
 <p> <code>-[no]split</code><i>no </i><br/>
-&nbsp;<wbr>Split graph where time is zero </p>
+&nbsp;Split graph where time is zero </p>
 <p> <code>-ng</code><i> int</i><code> 1</code><br/>
-&nbsp;<wbr>Number of secondary groups to compute distance to a central group </p>
+&nbsp;Number of secondary groups to compute distance to a central group </p>
 <p> <code>-[no]pbc</code><i>yes </i><br/>
-&nbsp;<wbr>Take periodic boundary conditions into account </p>
+&nbsp;Take periodic boundary conditions into account </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

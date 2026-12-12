@@ -39,7 +39,7 @@ description: "ANTLR3_BASE_RECOGNIZER – Base Recognizer Class Definition –"
 <p> Referenced by alreadyParsedRule(), antlr3RecognitionExceptionNew(), antlr3TreeParserNewStream(), consumeUntil(), consumeUntilSet(), displayRecognitionError(), match(), matchAny(), memoize(), recover(), recoverFromMismatchedElement(), recoverFromMismatchedSet(), recoverFromMismatchedToken(), and synpred().</p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_BASE_RECOGNIZER_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_BASE_RECOGNIZER</code>&quot; </p>
+<p>&nbsp;&nbsp;<code>ANTLR3_BASE_RECOGNIZER</code>&quot; </p>
 <p> Base tracking context structure for all types of recognizers.</p>
 <h3>typedef struct <code>ANTLR3_BASE_RECOGNIZER_struct</code>* <code>pANTLR3_BASE_RECOGNIZER</code></h3>
 <p>Pointer to an instantiation of the &#8216;class&#8217; <code>ANTLR3_BASE_RECOGNIZER</code>.</p>

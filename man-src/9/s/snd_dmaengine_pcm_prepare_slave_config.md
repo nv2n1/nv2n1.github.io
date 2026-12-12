@@ -4,6 +4,7 @@ name: "snd_dmaengine_pcm_prepare_slave_config"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_dmaengine_pcm_prepare_slave_config/"
+description: "snd_dmaengine_pcm_prepare_slave_config - Generic prepare_slave_config callback"
 ---
 
 snd_dmaengine_pcm_prepare_slave_config - Generic prepare_slave_config callback
@@ -15,7 +16,7 @@ snd_dmaengine_pcm_prepare_slave_config - Generic prepare_slave_config callback
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>PCM substream</dd></dl>
+<dl><dd>PCM substream</dd></dl>
  
 
  <i>params</i>

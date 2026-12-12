@@ -27,7 +27,7 @@ description: "dlagts.f –"
  controlled by the argument JOB, and in each case there is an option
  to perturb zero or very small diagonal elements of U, this option
  being intended for use in applications such as inverse iteration.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>JOB</i> </dd>
@@ -92,7 +92,7 @@ description: "dlagts.f –"
  that a diagonal element of U is very small, or that
  the elements of the right-hand side vector y are very
  large.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

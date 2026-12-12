@@ -34,5 +34,4 @@ struct mlx4dv_context {
 <h2>AUTHORS</h2>
 <dl>
 <dt>Maor Gottlieb &lt;maorg [at] mellanox.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

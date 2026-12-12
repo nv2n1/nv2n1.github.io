@@ -5,6 +5,7 @@ name: "frexp"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-frexp/"
+description: "frexp, frexpf, frexpl - convert floating-point number to fractional and integral components"
 ---
 
 frexp, frexpf, frexpl - convert floating-point number to fractional and integral components 
@@ -24,10 +25,9 @@ long double frexpl(long double x, int *exp);
 
  <b>frexpf</b>(), <b>frexpl</b>():
 <dl>
-<dt>
-</dt><dd> _ISOC99_SOURCE || _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Since glibc 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</dd></dl>
+<dd> _ISOC99_SOURCE || _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L 
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Since glibc 2.19:&nbsp;*/&nbsp;_DEFAULT_SOURCE 
+&nbsp;&nbsp;&nbsp;&nbsp;||&nbsp;/*&nbsp;Glibc versions&nbsp;&lt;=&nbsp;2.19:&nbsp;*/&nbsp;_BSD_SOURCE ||&nbsp;_SVID_SOURCE</dd></dl>
 
 <h2>DESCRIPTION</h2>
 
@@ -70,17 +70,17 @@ long double frexpl(long double x, int *exp);
  #include &lt;math.h&gt; #include &lt;float.h&gt; #include &lt;stdio.h&gt; #include &lt;stdlib.h&gt; 
 
  int main(int argc, char *argv[]) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;double x, r; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int exp; 
+&nbsp;&nbsp;&nbsp;&nbsp;double x, r; 
+&nbsp;&nbsp;&nbsp;&nbsp;int exp; 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;x&nbsp;=&nbsp;strtod(argv[1], NULL); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;r&nbsp;=&nbsp;frexp(x,&nbsp;&amp;exp); 
+&nbsp;&nbsp;&nbsp;&nbsp;x&nbsp;=&nbsp;strtod(argv[1], NULL); 
+&nbsp;&nbsp;&nbsp;&nbsp;r&nbsp;=&nbsp;frexp(x,&nbsp;&amp;exp); 
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;frexp(%g,&nbsp;&amp;e)&nbsp;=&nbsp;%g:&nbsp;%g&nbsp;*&nbsp;%dha%d&nbsp;=&nbsp;%g\n&quot;, 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;x, r, r, FLT_RADIX, exp, x); 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); }
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;frexp(%g,&nbsp;&amp;e)&nbsp;=&nbsp;%g:&nbsp;%g&nbsp;*&nbsp;%dha%d&nbsp;=&nbsp;%g\n&quot;, 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x, r, r, FLT_RADIX, exp, x); 
+&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); }
 
 <h2>SEE ALSO</h2>
 

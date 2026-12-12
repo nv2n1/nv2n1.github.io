@@ -17,11 +17,11 @@ description: "arm4_control – ARM 4 agent control program"
 <p> The <code>arm4_control</code> program controls the <code>arm4_daemon</code> program.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> display the command line options.</dd>
-<dt><code>-V</code>, <code>&#8211;Version</code></dt>
+<dt><code>-V</code>, <code>--Version</code></dt>
 <dd> display the program version and exit.</dd>
-<dt><code>-C</code>, <code>&#8211;Config</code> <i>config_file</i></dt>
+<dt><code>-C</code>, <code>--Config</code> <i>config_file</i></dt>
 <dd> specifies a configuration file for this instance instead of using the default configuration file. The default configuration file <i>/etc/arm4.conf</i> is used if none is specified.</dd></dl>
 <h2>COMMANDS</h2>
 <dl>

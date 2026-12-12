@@ -10,7 +10,7 @@ description: "sane-find-scanner – find SCSI and USB scanners and their device 
 
 <p> sane-find-scanner &#8211; find SCSI and USB scanners and their device files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>sane-find-scanner</code> [<code>-?</code>|<code>-h</code>|<code>&#8211;help</code>] [<code>-v</code>] [<code>-q</code>] [<code>-p</code>] [<code>-f</code>] [<code>-F</code> <i>filename</i>] [<i>devname</i>] </p>
+<p> <code>sane-find-scanner</code> [<code>-?</code>|<code>-h</code>|<code>--help</code>] [<code>-v</code>] [<code>-q</code>] [<code>-p</code>] [<code>-f</code>] [<code>-F</code> <i>filename</i>] [<i>devname</i>] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>sane-find-scanner</code> is a command-line tool to find SCSI and USB scanners and determine their UNIX device files. Its primary aim is to make sure that scanners can be detected by SANE backends. </p>
 <p> For <code>SCSI</code> scanners, it checks the default generic SCSI device files (e.g., <i>/dev/sg0</i>) and <i>/dev/scanner</i>. The test is done by sending a SCSI inquiry command and looking for a device type of &quot;scanner&quot; or &quot;processor&quot; (some old HP scanners seem to send &quot;processor&quot;). So <code>sane-find-scanner</code> will find any SCSI scanner connected to those default device files even if it isn&#8217;t supported by any SANE backend. </p>
@@ -18,7 +18,7 @@ description: "sane-find-scanner – find SCSI and USB scanners and their device 
 <p> <code>sane-find-scanner</code> won&#8217;t find most parallel port scanners, or scanners connected to proprietary ports. Some <code>parallel port</code> scanners may be detected by <i>sane-find-scanner -p .</i> At the time of writing this will only detect Mustek parallel port scanners. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-?, -h, &#8211;help</code></dt>
+<dt><code>-?, -h, --help</code></dt>
 <dd> Prints a short usage message.</dd>
 <dt><code>-v</code></dt>
 <dd> Verbose output. If used once, <code>sane-find-scanner</code> shows every device name and the test result. If used twice, SCSI inquiry information and the USB device descriptors are also printed.</dd>

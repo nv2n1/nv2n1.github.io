@@ -52,12 +52,9 @@ channel = 27</pre>
 <dt><code>input = Television | Composite1 | Composite2 | SVHS</code></dt>
 <dd>input source. The valid choices depend on the hardware driver, the values above are just examples. You can use &quot;v4lctl list&quot; to get a list of valid choices.</dd>
 <dt><code>color = n</code></dt>
-<dd>
-</dd><dt><code>bright = n</code></dt>
-<dd>
-</dd><dt><code>hue = n</code></dt>
-<dd>
-</dd><dt><code>contrast = n</code></dt>
+<dt><code>bright = n</code></dt>
+<dt><code>hue = n</code></dt>
+<dt><code>contrast = n</code></dt>
 <dd>Valid range is 0-65535, default is 32768. Adding a percent symbol changes the range to 0-100, i.e. &quot;50%&quot; has the same effect like &quot;32768&quot;.</dd>
 <dt><code>audio = mono | stereo | lang1 | lang2</code></dt>
 <dd>Set the audio mode for the given channel.</dd>
@@ -97,14 +94,10 @@ channel = 27</pre>
 <dt><code>ratio = x:y</code></dt>
 <dd>Set a fixed aspect ratio for the TV image. Default is 4:3. Use 0:0 if you don&#8217;t want a fixed aspect ratio.</dd>
 <dt><code>mov-driver = files | raw | avi | mov</code></dt>
-<dd>
-</dd><dt><code>mov-video = ppm | pgm | jpeg | rgb | gray | 422 | 422p | rgb15 | rgb24 | mjpeg | jpeg | raw | mjpa | png</code></dt>
-<dd>
-</dd><dt><code>mov-fps = fps</code></dt>
-<dd>
-</dd><dt><code>mov-audio = mono8 | mono16 | stereo</code></dt>
-<dd>
-</dd><dt><code>mov-rate = rate</code></dt>
+<dt><code>mov-video = ppm | pgm | jpeg | rgb | gray | 422 | 422p | rgb15 | rgb24 | mjpeg | jpeg | raw | mjpa | png</code></dt>
+<dt><code>mov-fps = fps</code></dt>
+<dt><code>mov-audio = mono8 | mono16 | stereo</code></dt>
+<dt><code>mov-rate = rate</code></dt>
 <dd>Set defaults for movie recording. Not all possible combinations are valid choices. &quot;streamer -h&quot; will print a nice list.</dd>
 <dt><code>midi = port</code></dt>
 <dd>You can specify a ALSA port where xawtv should receive midi events from. If configured this way, you can program your midi keyboard keys as station hotkeys and use midi controller events to control settings like volume, bright etc. Check the [eventmap] description below for details.</dd>

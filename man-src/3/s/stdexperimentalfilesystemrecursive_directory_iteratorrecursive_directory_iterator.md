@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemrecursive_directory_iteratorrecursive_directory_
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemrecursive_directory_iteratorrecursive_directory_iterator/"
+description: "std::experimental::filesystem::recursive_directory_iterator::recursive_directory_iterator -..."
 ---
 
 std::experimental::filesystem::recursive_directory_iterator::recursive_directory_iterator - std::experimental::filesystem::recursive_directory_iterator::recursive_directory_iterator

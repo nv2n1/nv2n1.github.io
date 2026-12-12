@@ -33,8 +33,7 @@ description: "XmNotebookGetPageInfo — A Notebook function that returns page in
 } XmNotebookPageInfo;
 (<code>void</code>)</pre>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><i>page_number</i></dt>
 <dd>Specifies the <i>page_number</i> passed to the function.</dd>
 <dt><i>page_widget</i></dt>

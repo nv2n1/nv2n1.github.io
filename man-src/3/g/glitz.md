@@ -5,6 +5,7 @@ name: "glitz"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-glitz/"
+description: "GLITZ - OpenGL image compositing library"
 ---
 
 GLITZ - OpenGL image compositing library

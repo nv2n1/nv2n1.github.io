@@ -13,8 +13,7 @@ description: "airq_iv_release – release an interrupt vector"
 <h2>Arguments</h2>
 <p><i>iv</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to interrupt vector structure</dd></dl>
+<dd>pointer to interrupt vector structure</dd></dl>
 <h2>Author</h2>
 <p><code>Cornelia Huck</code> &lt;cornelia.huck [at] de.ibm.com&gt;</p>
 <dl>

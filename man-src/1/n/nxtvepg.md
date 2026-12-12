@@ -10,8 +10,8 @@ description: "nxtvepg – Receiving, Browsing and Analyzing Nextview EPG data"
 
 <p> nxtvepg &#8211; Receiving, Browsing and Analyzing Nextview EPG data</p>
 <h2>SYNOPSIS</h2>
-<p> <code>nxtvepg</code> [&nbsp;<wbr>options&nbsp;<wbr>] [&nbsp;<wbr>database&nbsp;<wbr>] </p>
-<p> <code>nxtvepgd</code> [&nbsp;<wbr>daemon options&nbsp;<wbr>] [&nbsp;<wbr>database&nbsp;<wbr>]</p>
+<p> <code>nxtvepg</code> [&nbsp;options&nbsp;] [&nbsp;database&nbsp;] </p>
+<p> <code>nxtvepgd</code> [&nbsp;daemon options&nbsp;] [&nbsp;database&nbsp;]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>nxtvepg</code> is an X11 and Win32 application to receive, analyze and browse TV programme schedules transmitted on top of Teletext as defined by the European Telecommunications Standards Institute (ETSI) in ETS 300 707: &#8220;Protocol for a TV Guide using electronic data transmission&#8221;. </p>
 <p> <code>nxtvepgd</code> is a stripped-down version of nxtvepg which only performs data acquisition as a background daemon process. </p>
@@ -187,11 +187,11 @@ description: "nxtvepg – Receiving, Browsing and Analyzing Nextview EPG data"
 <dt><code>Manually selected (Cyclic: All</code></dt>
 <dd> This mode enables you to manually select for which providers the acquisition should work. If you select more than one provider, they are loaded one after another, in your specified order. Warning: if you choose a provider for the browser that&#8217;s not on the list, no data will be loaded into the browser, even if it&#8217;s completely empty. </dd>
 <p> Since transmission errors have to be considered, it&#8217;s not attempted to load every single block of a provider before acquisitions switches to the next. Instead a statistical criterium was defined, that regards the variance in coverage of all networks contained in the database, and the slope of that variance.</p>
-<dt><code>Cyclic: Now &#8211; Near &#8211; All</code></dt>
+<dt><code>Cyclic: Now -- Near -- All</code></dt>
 <dd> Like the previous mode, this one enables you to specify a list of providers to load data for. However they are not just loaded completely one after another. Instead, a 3-staged round-robin is implemented. In the first stage, only <i>Now</i> data is loaded, i.e. the currently running and next 2-3 programmes. When this has been completed for all providers, the next stage begins, which loads <i>Near</i> data, i.e. all programmes running in the next 12-24 hours. When that was completed, the final stage loads the outstanding blocks for all providers. See below for an explanation what this mode is good for.</dd>
-<dt><code>Cyclic: Now &#8211; All</code></dt>
+<dt><code>Cyclic: Now -- All</code></dt>
 <dd> This is the same as the previous mode, except that the <i>Near</i> stage is skipped.</dd>
-<dt><code>Cyclic: Near &#8211; All</code></dt>
+<dt><code>Cyclic: Near -- All</code></dt>
 <dd> This is the same as the mode before the previous one, except that the <i>Now</i> stage is skipped.</dd></dl>
 <p> Which mode is best for you depends on how you use the browser. As said above, if you&#8217;re mainly using a single provider, stick with the Follow-UI mode. If you use a merged database, data is automatically loaded for all contained providers. However if you switch manually between multiple providers, you should choose one of the manual acquisition modes. </p>
 <p> The Cyclic modes enables you to optimize startup time. While in standard manual mode, the first database is loaded completely before the next one is started, in Cyclic modes you can specify to load only Now data of all providers first. Hence already after a couple minutes you&#8217;ll have updated Now information for all providers. If you require more look-ahead than the next 2-3 programmes, e.g. the complete evening, use a Cyclic mode that starts with the Near stage. </p>

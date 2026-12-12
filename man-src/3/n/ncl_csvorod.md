@@ -4,14 +4,15 @@ name: "ncl_csvorod"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_csvorod/"
+description: "CSVOROD - calculate Voronoi polygons for data on a sphere."
 ---
 
 CSVOROD - calculate Voronoi polygons for data on a sphere.
 <h2>Synopsis</h2>CALL CSVOROD (NPTS, RLATI, RLONI, NI, NF, IWK, RWK, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>NC, RLATO, RLONO, RC,&nbsp;<wbr> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NC, RLATO, RLONO, RC,&nbsp; 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>NCA, NUMV, NV, IER)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NCA, NUMV, NV, IER)
 <h2>Description</h2><dl COMPACT><dt>NPTS
 </dt><dd>(integer,input) The number of input data points (NPTS &gt; 3).
 </dd><dt>RLATI

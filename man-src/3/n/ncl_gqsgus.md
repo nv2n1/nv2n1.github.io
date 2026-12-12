@@ -4,6 +4,7 @@ name: "ncl_gqsgus"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqsgus/"
+description: "GQSGUS (Inquire set of segment names in use) - Retrieves what segment names are currently in use."
 ---
 
 GQSGUS (Inquire set of segment names in use) - Retrieves what segment names are currently in use.

@@ -20,42 +20,42 @@ description: "smartd – SMART Disk Monitoring Daemon"
 <p> <code>smartd</code> then monitors for <i>all</i> possible SMART errors (corresponding to the <code>&#8216;-a&#8217;</code> Directive in the configuration file; see the <code><a href="/docs/linux/man/5-smartd-conf/">smartd.conf</a></code>(5) man page). </p>
 <h2>Options</h2>
 <dl>
-<dt><code>-A PREFIX, &#8211;attributelog=PREFIX</code></dt>
+<dt><code>-A PREFIX, --attributelog=PREFIX</code></dt>
 <dd>Writes <code>smartd</code> attribute information (normalized and raw attribute values) to files &#8216;PREFIX&#8221;MODEL-SERIAL.ata.csv&#8217; or &#8216;PREFIX&#8221;VENDOR-MODEL-SERIAL.scsi.csv&#8217;. At each check cycle attributes are logged as a line of semicolon separated triplets of the form &quot;attribute-ID;attribute-norm-value;attribute-raw-value;&quot;. For SCSI devices error counters and temperature recorded in the form &quot;counter-name;counter-value;&quot; Each line is led by a date string of the form &quot;yyyy-mm-dd HH:MM:SS&quot; (in UTC). </dd>
 <p> If this option is not specified, attribute information is written to files &#8216;/var/lib/smartmontools/attrlog.MODEL-SERIAL.ata.csv&#8217;. To disable attribute log files, specify this option with an empty string argument: &#8216;-A &quot;&quot;&#8217;. MODEL and SERIAL are build from drive identify information, invalid characters are replaced by underline. </p>
 <p> If the PREFIX has the form &#8216;/path/dir/&#8217; (e.g. &#8216;/var/lib/smartd/&#8217;), then files &#8216;MODEL-SERIAL.ata.csv&#8217; are created in directory &#8216;/path/dir&#8217;. If the PREFIX has the form &#8216;/path/name&#8217; (e.g. &#8216;/var/lib/misc/attrlog-&#8216;), then files &#8216;nameMODEL-SERIAL.ata.csv&#8217; are created in directory &#8216;/path/&#8217;. The path must be absolute, except if debug mode is enabled.</p>
-<dt><code>-B [+]FILE, &#8211;drivedb=[+]FILE</code></dt>
+<dt><code>-B [+]FILE, --drivedb=[+]FILE</code></dt>
 <dd>[ATA only] Read the drive database from FILE. The new database replaces the built in database by default. If &#8216;+&#8217; is specified, then the new entries prepend the built in entries. Please see the <code><a href="/docs/linux/man/8-smartctl/">smartctl</a></code>(8) man page for further details.</dd>
-<dt><code>-c FILE, &#8211;configfile=FILE</code></dt>
+<dt><code>-c FILE, --configfile=FILE</code></dt>
 <dd>Read <code>smartd</code> configuration Directives from FILE, instead of from the default location <code>/etc/smartd.conf</code> (Windows: <code>EXEDIR/smartd.conf</code>). If FILE does <code>not</code> exist, then <code>smartd</code> will print an error message and exit with nonzero status. Thus, &#8216;-c /etc/smartd.conf&#8217; can be used to verify the existence of the default configuration file. </dd>
 <p> By using &#8216;-&#8216; for FILE, the configuration is read from standard input. This is useful for commands like: </p>
 <pre><code>echo /dev/sdb -m user [at] home -M test | smartd -c - -q onecheck</code></pre>
 <p>to perform quick and simple checks without a configuration file.</p>
-<dt><code>-C, &#8211;capabilities</code></dt>
+<dt><code>-C, --capabilities</code></dt>
 <dd>[Linux only] Use libcap-ng to drop unneeded Linux process <code><a href="/docs/linux/man/7-capabilities/">capabilities</a></code>(7). The following capabilities are kept: CAP_SYS_ADMIN, CAP_SYS_RAWIO, CAP_MKNOD. </dd>
 <p> Warning: Mail notification does not work when used.</p>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd>Runs <code>smartd</code> in &quot;debug&quot; mode. In this mode, it displays status information to STDOUT rather than logging it to SYSLOG and does not <code><a href="/docs/linux/man/2-fork/">fork</a></code>(2) into the background and detach from the controlling terminal. In this mode, <code>smartd</code> also prints more verbose information about what it is doing than when operating in &quot;daemon&quot; mode. In this mode, the <code>INT</code> signal (normally generated from a terminal with CONTROL-C) makes <code>smartd</code> reload its configuration file. Please use CONTROL-\ to exit</dd>
-<dt><code>-D, &#8211;showdirectives</code></dt>
+<dt><code>-D, --showdirectives</code></dt>
 <dd>Prints a list (to STDOUT) of all the possible Directives which may appear in the configuration file /etc/smartd.conf, and then exits. These Directives are described in the <code><a href="/docs/linux/man/5-smartd-conf/">smartd.conf</a></code>(5) man page. They may appear in the configuration file following the device name.</dd>
-<dt><code>-h, &#8211;help, &#8211;usage</code></dt>
+<dt><code>-h, --help, --usage</code></dt>
 <dd>Prints usage message to STDOUT and exits.</dd>
-<dt><code>-i N, &#8211;interval=N</code></dt>
+<dt><code>-i N, --interval=N</code></dt>
 <dd>Sets the interval between disk checks to <i>N</i> seconds, where <i>N</i> is a decimal integer. The minimum allowed value is ten and the maximum is the largest positive integer that can be represented on your system (often 2^31-1). The default is 1800 seconds. </dd>
 <p> Note that the superuser can make <code>smartd</code> check the status of the disks at any time by sending it the <code>SIGUSR1</code> signal, for example with the command: </p>
 <pre><code>kill -SIGUSR1 &lt;pid&gt;</code></pre>
 <p>where <code>&lt;pid&gt;</code> is the process id number of <code>smartd</code>. One may also use: </p>
 <pre><code>killall -USR1 smartd</code></pre>
 <p>for the same purpose. </p>
-<dt><code>-l FACILITY, &#8211;logfacility=FACILITY</code></dt>
+<dt><code>-l FACILITY, --logfacility=FACILITY</code></dt>
 <dd>Uses syslog facility FACILITY to log the messages from <code>smartd</code>. Here FACILITY is one of <i>local0</i>, <i>local1</i>, &#8230;, <i>local7</i>, or <i>daemon</i> [default]. If this command-line option is not used, then by default messages from <code>smartd</code> are logged to the facility <i>daemon</i>. </dd>
 <p> If you would like to have <code>smartd</code> messages logged somewhere other than the default location, include (for example) &#8216;-l local3&#8217; in its start up argument list. Tell the syslog daemon to log all messages from facility <code>local3</code> to (for example) &#8216;/var/log/smartd.log&#8217;. </p>
 <p> For more detailed information, please refer to the man pages for the local syslog daemon, typically <code>syslogd</code>(8), <code><a href="/docs/linux/man/8-syslog-ng/">syslog-ng</a></code>(8) or <code><a href="/docs/linux/man/8-rsyslogd/">rsyslogd</a></code>(8).</p>
-<dt><code>-n, &#8211;no-fork</code></dt>
+<dt><code>-n, --no-fork</code></dt>
 <dd>Do not fork into background; this is useful when executed from modern init methods like initng, minit, supervise or systemd.</dd>
-<dt><code>-p NAME, &#8211;pidfile=NAME</code></dt>
+<dt><code>-p NAME, --pidfile=NAME</code></dt>
 <dd>Writes pidfile <i>NAME</i> containing the <code>smartd</code> Process ID number (PID). To avoid symlink attacks make sure the directory to which pidfile is written is only writable for root. Without this option, or if the &#8211;debug option is given, no PID file is written on startup. If <code>smartd</code> is killed with a maskable signal then the pidfile is removed.</dd>
-<dt><code>-q WHEN, &#8211;quit=WHEN</code></dt>
+<dt><code>-q WHEN, --quit=WHEN</code></dt>
 <dd>Specifies when, if ever, <code>smartd</code> should exit. The valid arguments are to this option are: </dd>
 <p> <i>nodev</i> &#8211; Exit if there are no devices to monitor, or if any errors are found at startup in the configuration file. This is the default. </p>
 <p> <i>errors</i> &#8211; Exit if there are no devices to monitor, or if any errors are found in the configuration file /etc/smartd.conf at startup or whenever it is reloaded. </p>
@@ -65,21 +65,21 @@ description: "smartd – SMART Disk Monitoring Daemon"
 <p> This last option is intended for &#8216;distribution-writers&#8217; who want to create automated scripts to determine whether or not to automatically start up <code>smartd</code> after installing smartmontools. After starting <code>smartd</code> with this command-line option, the distribution&#8217;s install scripts should wait a reasonable length of time (say ten seconds). If <code>smartd</code> has not exited with zero status by that time, the script should send <code>smartd</code> a SIGTERM or SIGKILL and assume that <code>smartd</code> will not operate correctly on the host. Conversely, if <code>smartd</code> exits with zero status, then it is safe to run <code>smartd</code> in normal daemon mode. If <code>smartd</code> is unable to monitor any devices or encounters other problems then it will return with non-zero exit status. </p>
 <p> <i>showtests</i> &#8211; Start <code>smartd</code> in debug mode, then register devices, then write a list of future scheduled self tests to stdout, and then exit with zero exit status if all of these steps worked correctly. Device&#8217;s SMART status is not checked. </p>
 <p> This option is intended to test whether the &#8216;-s REGEX&#8217; directives in smartd.conf will have the desired effect. The output lists the next test schedules, limited to 5 tests per type and device. This is followed by a summary of all tests of each device within the next 90 days.</p>
-<dt><code>-r TYPE, &#8211;report=TYPE</code></dt>
+<dt><code>-r TYPE, --report=TYPE</code></dt>
 <dd>Intended primarily to help <code>smartmontools</code> developers understand the behavior of <code>smartmontools</code> on non-conforming or poorly-conforming hardware. This option reports details of <code>smartd</code> transactions with the device. The option can be used multiple times. When used just once, it shows a record of the ioctl() transactions with the device. When used more than once, the detail of these ioctl() transactions are reported in greater detail. The valid arguments to this option are: </dd>
 <p> <i>ioctl</i> &#8211; report all ioctl() transactions. </p>
 <p> <i>ataioctl</i> &#8211; report only ioctl() transactions with ATA devices. </p>
 <p> <i>scsiioctl</i> &#8211; report only ioctl() transactions with SCSI devices. </p>
 <p> <i>nvmeioctl</i> &#8211; [FreeBSD, Linux, Windows and Cygwin only] [NEW EXPERIMENTAL SMARTD FEATURE] report only ioctl() transactions with NVMe devices. </p>
 <p> Any argument may include a positive integer to specify the level of detail that should be reported. The argument should be followed by a comma then the integer with no spaces. For example, <i>ataioctl,2</i> The default level is 1, so &#8216;-r ataioctl,1&#8217; and &#8216;-r ataioctl&#8217; are equivalent.</p>
-<dt><code>-s PREFIX, &#8211;savestates=PREFIX</code></dt>
+<dt><code>-s PREFIX, --savestates=PREFIX</code></dt>
 <dd>Reads/writes <code>smartd</code> state information from/to files &#8216;PREFIX&#8221;MODEL-SERIAL.ata.state&#8217; or &#8216;PREFIX&#8221;VENDOR-MODEL-SERIAL.scsi.state&#8217;. This preserves SMART attributes, drive min and max temperatures (-W directive), info about last sent warning email (-m directive), and the time of next check of the self-test REGEXP (-s directive) across boot cycles. </dd>
 <p> If this option is not specified, state information is maintained in files &#8216;/var/lib/smartmontools/smartd.MODEL-SERIAL.ata.state&#8217; for ATA devices and &#8216;/var/lib/smartmontools/smartd.VENDOR-MODEL-SERIAL.scsi.state&#8217; for SCSI devices. To disable state files, specify this option with an empty string argument: &#8216;-s &quot;&quot;&#8217;. MODEL and SERIAL are build from drive identify information, invalid characters are replaced by underline. </p>
 <p> If the PREFIX has the form &#8216;/path/dir/&#8217; (e.g. &#8216;/var/lib/smartd/&#8217;), then files &#8216;MODEL-SERIAL.ata.state&#8217; are created in directory &#8216;/path/dir&#8217;. If the PREFIX has the form &#8216;/path/name&#8217; (e.g. &#8216;/var/lib/misc/smartd-&#8216;), then files &#8216;nameMODEL-SERIAL.ata.state&#8217; are created in directory &#8216;/path/&#8217;. The path must be absolute, except if debug mode is enabled. </p>
 <p> The state information files are read on smartd startup. The files are always (re)written after reading the configuration file, before rereading the configuration file (SIGHUP), before smartd shutdown, and after a check forced by SIGUSR1. After a normal check cycle, a file is only rewritten if an important change (which usually results in a SYSLOG output) occurred.</p>
-<dt><code>-w PATH, &#8211;warnexec=PATH</code></dt>
+<dt><code>-w PATH, --warnexec=PATH</code></dt>
 <dd>Run the executable PATH instead of the default script when smartd needs to send warning messages. PATH must point to an executable binary file or script. The default script is <code>/usr/share/smartmontools/smartd_warning.sh</code>.</dd>
-<dt><code>-V, &#8211;version, &#8211;license, &#8211;copyright</code></dt>
+<dt><code>-V, --version, --license, --copyright</code></dt>
 <dd>Prints version, copyright, license, home page and SVN revision information for your copy of <code>smartd</code> to STDOUT and then exits. Please include this information if you are reporting bugs or problems. </dd>
 </dl>
 <h2>Examples</h2>

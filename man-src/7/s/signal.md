@@ -73,8 +73,7 @@ description: "signal – overview of signals"
 <dt>1.</dt>
 <dd>The kernel performs the necessary preparatory steps for execution of the signal handler:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>a)</dt>
 <dd>The signal is removed from the set of pending signals.</dd>
 <dt>b)</dt>
@@ -82,8 +81,7 @@ description: "signal – overview of signals"
 <dt>c)</dt>
 <dd>Various pieces of signal-related context are saved into a special frame that is created on the stack. The saved information includes:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>+</dt>
 <dd>the program counter register (i.e., the address of the next instruction in the main program that should be executed when the signal handler returns);</dd>
 <dt>+</dt>

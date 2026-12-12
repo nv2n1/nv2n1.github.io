@@ -4,6 +4,7 @@ name: "stdchi_squared_distributionmin"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchi_squared_distributionmin/"
+description: "std::chi_squared_distribution<RealType>::min - std::chi_squared_distribution<RealType>::min"
 ---
 
 std::chi_squared_distribution&lt;RealType&gt;::min - std::chi_squared_distribution&lt;RealType&gt;::min
@@ -27,5 +28,5 @@ Constant.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the maximum potentially generated value 
+&nbsp;&nbsp;&nbsp;&nbsp;returns the maximum potentially generated value 
 max <i>(public member function)</i> 

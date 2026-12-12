@@ -14,8 +14,7 @@ description: "vpCurrentMatrix – choose the current transformation matrix"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpCurrentMatrix(</code><i>vpc, option</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>option;</i></dd></dl>
 <h2>Arguments</h2>
 <dl>
@@ -26,9 +25,9 @@ description: "vpCurrentMatrix – choose the current transformation matrix"
 <h2>Description</h2>
 <p><code>vpCurrentMatrix</code> is used to choose the current transformation matrix. The <i>option</i> parameter must be one of the following:</p>
 <dl>
-<dd>VP_MODEL<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>modeling transformation</dd>
-<p> VP_VIEW<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>viewing transformation</p>
-<p> VP_PROJECT<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>projection transformation
+<dd>VP_MODEL<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>modeling transformation</dd>
+<p> VP_VIEW<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>viewing transformation</p>
+<p> VP_PROJECT<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>projection transformation
 </dl>
 <p> Subsequent calls to the matrix transformation functions (<code>vpIdentityMatrix, vpTranslate, vpRotate, vpScale, vpMultMatrix</code> and <code>vpSetMatrix</code>) are applied to the new current transformation matrix. </p>
 <p> Typically the modeling transformation is used to specify a transformation from object coordinates to world coordinates. In object coordinates the volume data is located inside a unit cube centered at the origin (corners at (-0.5, -0.5, -0.5) and (0.5, 0.5, 0.5)). The default modeling transformation is the identity, so the volume is initially located inside the unit cube in world coordinates. By default, the current matrix is VP_MODEL. The modeling transformation is also applied to light direction vectors (see <a href="/docs/linux/man/3-vpsetlight/">vpSetLight</a>(3)). </p>

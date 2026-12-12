@@ -37,7 +37,7 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <h3>-f FILE, &#8211;filename=FILE</h3>
 <p> Redirect query output to the specified file in place of the default stdout. The specified file will be overwritten. </p>
 <h3>-x, &#8211;xml-format</h3>
-<p> Produce XML output in place of the default human-readable format. Both GPU and Unit query outputs conform to corresponding DTDs. These are available via the <code>&#8211;dtd</code> flag. </p>
+<p> Produce XML output in place of the default human-readable format. Both GPU and Unit query outputs conform to corresponding DTDs. These are available via the <code>--dtd</code> flag. </p>
 <h3>&#8211;dtd</h3>
 <p> Use with <code>-x</code>. Embed the DTD in the XML output. </p>
 <h3>&#8211;debug=FILE</h3>
@@ -493,8 +493,7 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <p> List of processes having Compute or Graphics Context on the device. Compute processes are reported on all the fully supported products. Reporting for Graphics processes is limited to the supported products starting with Kepler architecture. </p>
 <dl>
 <dt>Each Entry is of format &quot;&lt;GPU Index&gt; &lt;PID&gt; &lt;Type&gt; &lt;Process Name&gt; &lt;GPU Memory Usage&gt;&quot;</dt>
-<dd>
-</dd><dt><code>GPU Index</code></dt>
+<dt><code>GPU Index</code></dt>
 <dd> Represents NVML Index of the device. </dd>
 <dt><code>PID</code></dt>
 <dd> Represents Process ID corresponding to the active Compute or Graphics context. </dd>
@@ -509,598 +508,338 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <p> List GPU statistics such as power samples, utilization samples, xid events, clock change events and violation counters.</p>
 <dl>
 <dt>Supported on Tesla, GRID and Quadro based products under Linux.</dt>
-<dd>
-</dd><dt>Limited to Kepler or newer GPUs.</dt>
-<dd>
-</dd><dt>Displays statistics in CSV format as follows:</dt>
-<dd>
-</dd><dt>&lt;GPU device index&gt;, &lt;metric name&gt;, &lt;CPU Timestamp in us&gt;, &lt;value for metric&gt;</dt>
-<dd>
-</dd><dt>The metrics to display with their units are as follows:</dt>
-<dd>
-</dd><dt>Power samples in Watts.</dt>
-<dd>
-</dd><dt>GPU Temperature samples in degrees Celsius.</dt>
-<dd>
-</dd><dt>GPU, Memory, Encoder and Decoder utilization samples in Percentage.</dt>
-<dd>
-</dd><dt>Xid error events reported with Xid error code. The error code is 999 for unknown xid error.</dt>
-<dd>
-</dd><dt>Processor and Memory clock changes in MHz.</dt>
-<dd>
-</dd><dt>Violation due to Power capping with violation time in ns. (Tesla Only)</dt>
-<dd>
-</dd><dt>Violation due to Thermal capping with violation boolean flag (1/0). (Tesla Only)</dt>
-<dd>
-</dd><dt>Notes:</dt>
-<dd>
-</dd><dt>Any statistic preceded by &quot;#&quot; is a comment.</dt>
-<dd>
-</dd><dt>Non supported device is displayed as &quot;#&lt;device Index&gt;, Device not supported&quot;.</dt>
-<dd>
-</dd><dt>Non supported metric is displayed as &quot;&lt;device index&gt;, &lt;metric name&gt;, N/A, N/A&quot;.</dt>
-<dd>
-</dd><dt>Violation due to Thermal/Power supported only for Tesla based products. Thermal Violations are limited to Tesla K20 and higher.</dt>
-<dd>
-</dd></dl>
+<dt>Limited to Kepler or newer GPUs.</dt>
+<dt>Displays statistics in CSV format as follows:</dt>
+<dt>&lt;GPU device index&gt;, &lt;metric name&gt;, &lt;CPU Timestamp in us&gt;, &lt;value for metric&gt;</dt>
+<dt>The metrics to display with their units are as follows:</dt>
+<dt>Power samples in Watts.</dt>
+<dt>GPU Temperature samples in degrees Celsius.</dt>
+<dt>GPU, Memory, Encoder and Decoder utilization samples in Percentage.</dt>
+<dt>Xid error events reported with Xid error code. The error code is 999 for unknown xid error.</dt>
+<dt>Processor and Memory clock changes in MHz.</dt>
+<dt>Violation due to Power capping with violation time in ns. (Tesla Only)</dt>
+<dt>Violation due to Thermal capping with violation boolean flag (1/0). (Tesla Only)</dt>
+<dt>Notes:</dt>
+<dt>Any statistic preceded by &quot;#&quot; is a comment.</dt>
+<dt>Non supported device is displayed as &quot;#&lt;device Index&gt;, Device not supported&quot;.</dt>
+<dt>Non supported metric is displayed as &quot;&lt;device index&gt;, &lt;metric name&gt;, N/A, N/A&quot;.</dt>
+<dt>Violation due to Thermal/Power supported only for Tesla based products. Thermal Violations are limited to Tesla K20 and higher.</dt>
+</dl>
 <h3>Device Monitoring</h3>
 <p> The &quot;nvidia-smi dmon&quot; command-line is used to monitor one or more GPUs (up to 4 devices) plugged into the system. This tool allows the user to see one line of monitoring data per monitoring cycle. The output is in concise format and easy to interpret in interactive mode. The output data per line is limited by the terminal size. It is supported on Tesla, GRID, Quadro and limited GeForce products for Kepler or newer GPUs under bare metal 64 bits Linux. By default, the monitoring data includes Power Usage, Temperature, SM clocks, Memory clocks and Utilization values for SM, Memory, Encoder and Decoder. It can also be configured to report other metrics such as frame buffer memory usage, bar1 memory usage, power/thermal violations and aggregate single/double bit ecc errors. If any of the metric is not supported on the device or any other error in fetching the metric is reported as &quot;-&quot; in the output data. The user can also configure monitoring frequency and the number of monitoring iterations for each run. There is also an option to include date and time at each line. All the supported options are exclusive and can be used together in any order. </p>
 <p> <code>Usage:</code></p>
 <dl>
 <dt><code>1) Default with no arguments</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi dmon</i></dt>
-<dd>
-</dd><dt>Monitors default metrics for up to 4 supported devices under natural enumeration (starting with GPU index 0) at a frequency of 1 sec. Runs until terminated with ^C.</dt>
-<dd>
-</dd><dt><code>2) Select one or more devices</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi dmon -i &lt;device1,device2, .. , deviceN&gt;</i></dt>
-<dd>
-</dd><dt>Reports default metrics for the devices selected by comma separated device list. The tool picks up to 4 supported devices from the list under natural enumeration (starting with GPU index 0).</dt>
-<dd>
-</dd><dt><code>3) Select metrics to be displayed</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi dmon -s &lt;metric_group&gt;</i></dt>
-<dd>
-</dd><dt>&lt;metric_group&gt; can be one or more from the following:</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;p &#8211; Power Usage&nbsp;(in Watts)&nbsp;and Gpu/Memory Temperature&nbsp;(in C)&nbsp;if supported</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u &#8211; Utilization&nbsp;(SM, Memory, Encoder and Decoder Utilization in&nbsp;%)</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;c &#8211; Proc and Mem Clocks&nbsp;(in MHz)</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;v &#8211; Power Violations&nbsp;(in&nbsp;%)&nbsp;and Thermal Violations&nbsp;(as a boolean flag)</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;m &#8211; Frame Buffer and Bar1 memory usage&nbsp;(in MB)</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;e &#8211; ECC&nbsp;(Number of aggregated single bit, double bit ecc errors)&nbsp;and PCIe Replay errors</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;t &#8211; PCIe Rx and Tx Throughput in MB/s&nbsp;(Maxwell and above)</dt>
-<dd>
-</dd><dt><code>4) Configure monitoring iterations</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi dmon -c &lt;number of samples&gt;</i></dt>
-<dd>
-</dd><dt>Displays data for specified number of samples and exit.</dt>
-<dd>
-</dd><dt><code>5) Configure monitoring frequency</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi dmon -d &lt;time in secs&gt;</i></dt>
-<dd>
-</dd><dt>Collects and displays data at every specified monitoring interval until terminated with ^C.</dt>
-<dd>
-</dd><dt><code>6) Display date</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi dmon -o D</i></dt>
-<dd>
-</dd><dt>Prepends monitoring data with date in YYYYMMDD format.</dt>
-<dd>
-</dd><dt><code>7) Display time</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi dmon -o T</i></dt>
-<dd>
-</dd><dt>Prepends monitoring data with time in HH:MM:SS format.</dt>
-<dd>
-</dd><dt><code>8) Help Information</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi dmon -h</i></dt>
-<dd>
-</dd><dt>Displays help information for using the command line.</dt>
-<dd>
-</dd></dl>
+<dt><i>nvidia-smi dmon</i></dt>
+<dt>Monitors default metrics for up to 4 supported devices under natural enumeration (starting with GPU index 0) at a frequency of 1 sec. Runs until terminated with ^C.</dt>
+<dt><code>2) Select one or more devices</code></dt>
+<dt><i>nvidia-smi dmon -i &lt;device1,device2, .. , deviceN&gt;</i></dt>
+<dt>Reports default metrics for the devices selected by comma separated device list. The tool picks up to 4 supported devices from the list under natural enumeration (starting with GPU index 0).</dt>
+<dt><code>3) Select metrics to be displayed</code></dt>
+<dt><i>nvidia-smi dmon -s &lt;metric_group&gt;</i></dt>
+<dt>&lt;metric_group&gt; can be one or more from the following:</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;p &#8211; Power Usage&nbsp;(in Watts)&nbsp;and Gpu/Memory Temperature&nbsp;(in C)&nbsp;if supported</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;u &#8211; Utilization&nbsp;(SM, Memory, Encoder and Decoder Utilization in&nbsp;%)</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;c &#8211; Proc and Mem Clocks&nbsp;(in MHz)</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;v &#8211; Power Violations&nbsp;(in&nbsp;%)&nbsp;and Thermal Violations&nbsp;(as a boolean flag)</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;m &#8211; Frame Buffer and Bar1 memory usage&nbsp;(in MB)</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;e &#8211; ECC&nbsp;(Number of aggregated single bit, double bit ecc errors)&nbsp;and PCIe Replay errors</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;t &#8211; PCIe Rx and Tx Throughput in MB/s&nbsp;(Maxwell and above)</dt>
+<dt><code>4) Configure monitoring iterations</code></dt>
+<dt><i>nvidia-smi dmon -c &lt;number of samples&gt;</i></dt>
+<dt>Displays data for specified number of samples and exit.</dt>
+<dt><code>5) Configure monitoring frequency</code></dt>
+<dt><i>nvidia-smi dmon -d &lt;time in secs&gt;</i></dt>
+<dt>Collects and displays data at every specified monitoring interval until terminated with ^C.</dt>
+<dt><code>6) Display date</code></dt>
+<dt><i>nvidia-smi dmon -o D</i></dt>
+<dt>Prepends monitoring data with date in YYYYMMDD format.</dt>
+<dt><code>7) Display time</code></dt>
+<dt><i>nvidia-smi dmon -o T</i></dt>
+<dt>Prepends monitoring data with time in HH:MM:SS format.</dt>
+<dt><code>8) Help Information</code></dt>
+<dt><i>nvidia-smi dmon -h</i></dt>
+<dt>Displays help information for using the command line.</dt>
+</dl>
 <h3>Daemon (EXPERIMENTAL)</h3>
 <p> The &quot;nvidia-smi daemon&quot; starts a background process to monitor one or more GPUs plugged in to the system. It monitors the requested GPUs every monitoring cycle and logs the file in compressed format at the user provided path or the default location at /var/log/nvstats/. The log file is created with system&#8217;s date appended to it and of the format nvstats-YYYYMMDD. The flush operation to the log file is done every alternate monitoring cycle. Daemon also logs it&#8217;s own PID at /var/run/nvsmi.pid. By default, the monitoring data to persist includes Power Usage, Temperature, SM clocks, Memory clocks and Utilization values for SM, Memory, Encoder and Decoder. The daemon tools can also be configured to record other metrics such as frame buffer memory usage, bar1 memory usage, power/thermal violations and aggregate single/double bit ecc errors.The default monitoring cycle is set to 10 secs and can be configured via command-line. It is supported on Tesla, GRID, Quadro and GeForce products for Kepler or newer GPUs under bare metal 64 bits Linux. The daemon requires root privileges to run, and only supports running a single instance on the system. All of the supported options are exclusive and can be used together in any order. </p>
 <p> <code>Usage:</code></p>
 <dl>
 <dt><code>1) Default with no arguments</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi daemon</i></dt>
-<dd>
-</dd><dt>Runs in the background to monitor default metrics for up to 4 supported devices under natural enumeration (starting with GPU index 0) at a frequency of 10 sec. The date stamped log file is created at /var/log/nvstats/.</dt>
-<dd>
-</dd><dt><code>2) Select one or more devices</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi daemon -i &lt;device1,device2, .. , deviceN&gt;</i></dt>
-<dd>
-</dd><dt>Runs in the background to monitor default metrics for the devices selected by comma separated device list. The tool picks up to 4 supported devices from the list under natural enumeration (starting with GPU index 0).</dt>
-<dd>
-</dd><dt><code>3) Select metrics to be monitored</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi daemon -s &lt;metric_group&gt;</i></dt>
-<dd>
-</dd><dt>&lt;metric_group&gt; can be one or more from the following:</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;p &#8211; Power Usage&nbsp;(in Watts)&nbsp;and Gpu/Memory Temperature&nbsp;(in C)&nbsp;if supported</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u &#8211; Utilization&nbsp;(SM, Memory, Encoder and Decoder Utilization in&nbsp;%)</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;c &#8211; Proc and Mem Clocks&nbsp;(in MHz)</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;v &#8211; Power Violations&nbsp;(in&nbsp;%)&nbsp;and Thermal Violations&nbsp;(as a boolean flag)</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;m &#8211; Frame Buffer and Bar1 memory usage&nbsp;(in MB)</dt>
-<dd>
-</dd><dt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>e &#8211; ECC (Number of aggregated single bit, double bit ecc errors) and PCIe Replay errors</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;t &#8211; PCIe Rx and Tx Throughput in MB/s&nbsp;(Maxwell and above)</dt>
-<dd>
-</dd><dt><code>4) Configure monitoring frequency</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi daemon -d &lt;time in secs&gt;</i></dt>
-<dd>
-</dd><dt>Collects data at every specified monitoring interval until terminated.</dt>
-<dd>
-</dd><dt><code>5) Configure log directory</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi daemon -p &lt;path of directory&gt;</i></dt>
-<dd>
-</dd><dt>The log files are created at the specified directory.</dt>
-<dd>
-</dd><dt><code>6) Configure log file name</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi daemon -j &lt;string to append log file name&gt;</i></dt>
-<dd>
-</dd><dt>The command-line is used to append the log file name with the user provided string.</dt>
-<dd>
-</dd><dt><code>7) Terminate the daemon</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi daemon -t</i></dt>
-<dd>
-</dd><dt>This command-line uses the stored PID (at /var/run/nvsmi.pid) to terminate the daemon. It makes the best effort to stop the daemon and offers no guarantees for it&#8217;s termination. In case the daemon is not terminated, then the user can manually terminate by sending kill signal to the daemon. Performing a GPU reset operation (via nvidia-smi) requires all GPU processes to be exited, including the daemon. Users who have the daemon open will see an error to the effect that the GPU is busy.</dt>
-<dd>
-</dd><dt><code>8) Help Information</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi daemon -h</i></dt>
-<dd>
-</dd><dt>Displays help information for using the command line.</dt>
-<dd>
-</dd></dl>
+<dt><i>nvidia-smi daemon</i></dt>
+<dt>Runs in the background to monitor default metrics for up to 4 supported devices under natural enumeration (starting with GPU index 0) at a frequency of 10 sec. The date stamped log file is created at /var/log/nvstats/.</dt>
+<dt><code>2) Select one or more devices</code></dt>
+<dt><i>nvidia-smi daemon -i &lt;device1,device2, .. , deviceN&gt;</i></dt>
+<dt>Runs in the background to monitor default metrics for the devices selected by comma separated device list. The tool picks up to 4 supported devices from the list under natural enumeration (starting with GPU index 0).</dt>
+<dt><code>3) Select metrics to be monitored</code></dt>
+<dt><i>nvidia-smi daemon -s &lt;metric_group&gt;</i></dt>
+<dt>&lt;metric_group&gt; can be one or more from the following:</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;p &#8211; Power Usage&nbsp;(in Watts)&nbsp;and Gpu/Memory Temperature&nbsp;(in C)&nbsp;if supported</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;u &#8211; Utilization&nbsp;(SM, Memory, Encoder and Decoder Utilization in&nbsp;%)</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;c &#8211; Proc and Mem Clocks&nbsp;(in MHz)</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;v &#8211; Power Violations&nbsp;(in&nbsp;%)&nbsp;and Thermal Violations&nbsp;(as a boolean flag)</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;m &#8211; Frame Buffer and Bar1 memory usage&nbsp;(in MB)</dt>
+<dt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>e &#8211; ECC (Number of aggregated single bit, double bit ecc errors) and PCIe Replay errors</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;t &#8211; PCIe Rx and Tx Throughput in MB/s&nbsp;(Maxwell and above)</dt>
+<dt><code>4) Configure monitoring frequency</code></dt>
+<dt><i>nvidia-smi daemon -d &lt;time in secs&gt;</i></dt>
+<dt>Collects data at every specified monitoring interval until terminated.</dt>
+<dt><code>5) Configure log directory</code></dt>
+<dt><i>nvidia-smi daemon -p &lt;path of directory&gt;</i></dt>
+<dt>The log files are created at the specified directory.</dt>
+<dt><code>6) Configure log file name</code></dt>
+<dt><i>nvidia-smi daemon -j &lt;string to append log file name&gt;</i></dt>
+<dt>The command-line is used to append the log file name with the user provided string.</dt>
+<dt><code>7) Terminate the daemon</code></dt>
+<dt><i>nvidia-smi daemon -t</i></dt>
+<dt>This command-line uses the stored PID (at /var/run/nvsmi.pid) to terminate the daemon. It makes the best effort to stop the daemon and offers no guarantees for it&#8217;s termination. In case the daemon is not terminated, then the user can manually terminate by sending kill signal to the daemon. Performing a GPU reset operation (via nvidia-smi) requires all GPU processes to be exited, including the daemon. Users who have the daemon open will see an error to the effect that the GPU is busy.</dt>
+<dt><code>8) Help Information</code></dt>
+<dt><i>nvidia-smi daemon -h</i></dt>
+<dt>Displays help information for using the command line.</dt>
+</dl>
 <h3>Replay Mode (EXPERIMENTAL)</h3>
 <p> The &quot;nvidia-smi replay&quot; command-line is used to extract/replay all or parts of log file generated by the daemon. By default, the tool tries to pull the metrics such as Power Usage, Temperature, SM clocks, Memory clocks and Utilization values for SM, Memory, Encoder and Decoder. The replay tool can also fetch other metrics such as frame buffer memory usage, bar1 memory usage, power/thermal violations and aggregate single/double bit ecc errors. There is an option to select a set of metrics to replay, If any of the requested metric is not maintained or logged as not-supported then it&#8217;s shown as &quot;-&quot; in the output. The format of data produced by this mode is such that the user is running the device monitoring utility interactively. The command line requires mandatory option &quot;-f&quot; to specify complete path of the log filename, all the other supported options are exclusive and can be used together in any order. </p>
 <p> <code>Usage:</code></p>
 <dl>
 <dt><code>1) Specify log file to be replayed</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi replay -f &lt;log file name&gt;</i></dt>
-<dd>
-</dd><dt>Fetches monitoring data from the compressed log file and allows the user to see one line of monitoring data (default metrics with time-stamp) for each monitoring iteration stored in the log file. A new line of monitoring data is replayed every other second irrespective of the actual monitoring frequency maintained at the time of collection. It is displayed till the end of file or until terminated by ^C.</dt>
-<dd>
-</dd><dt><code>2) Filter metrics to be replayed</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi replay -f &lt;path to log file&gt; -s &lt;metric_group&gt;</i></dt>
-<dd>
-</dd><dt>&lt;metric_group&gt; can be one or more from the following:</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;p &#8211; Power Usage&nbsp;(in Watts)&nbsp;and Gpu/Memory Temperature&nbsp;(in C)&nbsp;if supported</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u &#8211; Utilization&nbsp;(SM, Memory, Encoder and Decoder Utilization in&nbsp;%)</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;c &#8211; Proc and Mem Clocks&nbsp;(in MHz)</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;v &#8211; Power Violations&nbsp;(in&nbsp;%)&nbsp;and Thermal Violations&nbsp;(as a boolean flag)</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;m &#8211; Frame Buffer and Bar1 memory usage&nbsp;(in MB)</dt>
-<dd>
-</dd><dt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>e &#8211; ECC (Number of aggregated single bit, double bit ecc errors) and PCIe Replay errors</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;t &#8211; PCIe Rx and Tx Throughput in MB/s&nbsp;(Maxwell and above)</dt>
-<dd>
-</dd><dt><code>3) Limit replay to one or more devices</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi replay -f &lt;log file&gt; -i &lt;device1,device2, .. , deviceN&gt;</i></dt>
-<dd>
-</dd><dt>Limits reporting of the metrics to the set of devices selected by comma separated device list. The tool skips any of the devices not maintained in the log file.</dt>
-<dd>
-</dd><dt><code>4) Restrict the time frame between which data is reported</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi replay -f &lt;log file&gt; -b &lt;start time in HH:MM:SS format&gt; -e &lt;end time in HH:MM:SS format&gt;</i></dt>
-<dd>
-</dd><dt>This option allows the data to be limited between the specified time range. Specifying time as 0 with -b or -e option implies start or end file respectively.</dt>
-<dd>
-</dd><dt><code>5) Redirect replay information to a log file</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi replay -f &lt;log file&gt; -r &lt;output file name&gt;</i></dt>
-<dd>
-</dd><dt>This option takes log file as an input and extracts the information related to default metrics in the specified output file.</dt>
-<dd>
-</dd><dt><code>6) Help Information</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi replay -h</i></dt>
-<dd>
-</dd><dt>Displays help information for using the command line.</dt>
-<dd>
-</dd></dl>
+<dt><i>nvidia-smi replay -f &lt;log file name&gt;</i></dt>
+<dt>Fetches monitoring data from the compressed log file and allows the user to see one line of monitoring data (default metrics with time-stamp) for each monitoring iteration stored in the log file. A new line of monitoring data is replayed every other second irrespective of the actual monitoring frequency maintained at the time of collection. It is displayed till the end of file or until terminated by ^C.</dt>
+<dt><code>2) Filter metrics to be replayed</code></dt>
+<dt><i>nvidia-smi replay -f &lt;path to log file&gt; -s &lt;metric_group&gt;</i></dt>
+<dt>&lt;metric_group&gt; can be one or more from the following:</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;p &#8211; Power Usage&nbsp;(in Watts)&nbsp;and Gpu/Memory Temperature&nbsp;(in C)&nbsp;if supported</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;u &#8211; Utilization&nbsp;(SM, Memory, Encoder and Decoder Utilization in&nbsp;%)</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;c &#8211; Proc and Mem Clocks&nbsp;(in MHz)</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;v &#8211; Power Violations&nbsp;(in&nbsp;%)&nbsp;and Thermal Violations&nbsp;(as a boolean flag)</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;m &#8211; Frame Buffer and Bar1 memory usage&nbsp;(in MB)</dt>
+<dt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>e &#8211; ECC (Number of aggregated single bit, double bit ecc errors) and PCIe Replay errors</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;t &#8211; PCIe Rx and Tx Throughput in MB/s&nbsp;(Maxwell and above)</dt>
+<dt><code>3) Limit replay to one or more devices</code></dt>
+<dt><i>nvidia-smi replay -f &lt;log file&gt; -i &lt;device1,device2, .. , deviceN&gt;</i></dt>
+<dt>Limits reporting of the metrics to the set of devices selected by comma separated device list. The tool skips any of the devices not maintained in the log file.</dt>
+<dt><code>4) Restrict the time frame between which data is reported</code></dt>
+<dt><i>nvidia-smi replay -f &lt;log file&gt; -b &lt;start time in HH:MM:SS format&gt; -e &lt;end time in HH:MM:SS format&gt;</i></dt>
+<dt>This option allows the data to be limited between the specified time range. Specifying time as 0 with -b or -e option implies start or end file respectively.</dt>
+<dt><code>5) Redirect replay information to a log file</code></dt>
+<dt><i>nvidia-smi replay -f &lt;log file&gt; -r &lt;output file name&gt;</i></dt>
+<dt>This option takes log file as an input and extracts the information related to default metrics in the specified output file.</dt>
+<dt><code>6) Help Information</code></dt>
+<dt><i>nvidia-smi replay -h</i></dt>
+<dt>Displays help information for using the command line.</dt>
+</dl>
 <h3>Process Monitoring</h3>
 <p> The &quot;nvidia-smi pmon&quot; command-line is used to monitor compute and graphics processes running on one or more GPUs (up to 4 devices) plugged into the system. This tool allows the user to see the statistics for all the running processes on each device at every monitoring cycle. The output is in concise format and easy to interpret in interactive mode. The output data per line is limited by the terminal size. It is supported on Tesla, GRID, Quadro and limited GeForce products for Kepler or newer GPUs under bare metal 64 bits Linux. By default, the monitoring data for each process includes the pid, command name and average utilization values for SM, Memory, Encoder and Decoder since the last monitoring cycle. It can also be configured to report frame buffer memory usage for each process. If there is no process running for the device, then all the metrics are reported as &quot;-&quot; for the device. If any of the metric is not supported on the device or any other error in fetching the metric is also reported as &quot;-&quot; in the output data. The user can also configure monitoring frequency and the number of monitoring iterations for each run. There is also an option to include date and time at each line. All the supported options are exclusive and can be used together in any order. </p>
 <p> <code>Usage:</code></p>
 <dl>
 <dt><code>1) Default with no arguments</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi pmon</i></dt>
-<dd>
-</dd><dt>Monitors all the processes running on each device for up to 4 supported devices under natural enumeration (starting with GPU index 0) at a frequency of 1 sec. Runs until terminated with ^C.</dt>
-<dd>
-</dd><dt><code>2) Select one or more devices</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi pmon -i &lt;device1,device2, .. , deviceN&gt;</i></dt>
-<dd>
-</dd><dt>Reports statistics for all the processes running on the devices selected by comma separated device list. The tool picks up to 4 supported devices from the list under natural enumeration (starting with GPU index 0).</dt>
-<dd>
-</dd><dt><code>3) Select metrics to be displayed</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi pmon -s &lt;metric_group&gt;</i></dt>
-<dd>
-</dd><dt>&lt;metric_group&gt; can be one or more from the following:</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;u &#8211; Utilization&nbsp;(SM, Memory, Encoder and Decoder Utilization for the process in&nbsp;%). Reports average utilization since last monitoring cycle.</dt>
-<dd>
-</dd><dt>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;m &#8211; Frame Buffer usage&nbsp;(in MB). Reports instantaneous value for memory usage.</dt>
-<dd>
-</dd><dt><code>4) Configure monitoring iterations</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi pmon -c &lt;number of samples&gt;</i></dt>
-<dd>
-</dd><dt>Displays data for specified number of samples and exit.</dt>
-<dd>
-</dd><dt><code>5) Configure monitoring frequency</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi pmon -d &lt;time in secs&gt;</i></dt>
-<dd>
-</dd><dt>Collects and displays data at every specified monitoring interval until terminated with ^C. The monitoring frequency must be between 1 to 10 secs.</dt>
-<dd>
-</dd><dt><code>6) Display date</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi pmon -o D</i></dt>
-<dd>
-</dd><dt>Prepends monitoring data with date in YYYYMMDD format.</dt>
-<dd>
-</dd><dt><code>7) Display time</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi pmon -o T</i></dt>
-<dd>
-</dd><dt>Prepends monitoring data with time in HH:MM:SS format.</dt>
-<dd>
-</dd><dt><code>8) Help Information</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi pmon -h</i></dt>
-<dd>
-</dd><dt>Displays help information for using the command line.</dt>
-<dd>
-</dd></dl>
+<dt><i>nvidia-smi pmon</i></dt>
+<dt>Monitors all the processes running on each device for up to 4 supported devices under natural enumeration (starting with GPU index 0) at a frequency of 1 sec. Runs until terminated with ^C.</dt>
+<dt><code>2) Select one or more devices</code></dt>
+<dt><i>nvidia-smi pmon -i &lt;device1,device2, .. , deviceN&gt;</i></dt>
+<dt>Reports statistics for all the processes running on the devices selected by comma separated device list. The tool picks up to 4 supported devices from the list under natural enumeration (starting with GPU index 0).</dt>
+<dt><code>3) Select metrics to be displayed</code></dt>
+<dt><i>nvidia-smi pmon -s &lt;metric_group&gt;</i></dt>
+<dt>&lt;metric_group&gt; can be one or more from the following:</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;u &#8211; Utilization&nbsp;(SM, Memory, Encoder and Decoder Utilization for the process in&nbsp;%). Reports average utilization since last monitoring cycle.</dt>
+<dt>
+&nbsp;&nbsp;&nbsp;&nbsp;m &#8211; Frame Buffer usage&nbsp;(in MB). Reports instantaneous value for memory usage.</dt>
+<dt><code>4) Configure monitoring iterations</code></dt>
+<dt><i>nvidia-smi pmon -c &lt;number of samples&gt;</i></dt>
+<dt>Displays data for specified number of samples and exit.</dt>
+<dt><code>5) Configure monitoring frequency</code></dt>
+<dt><i>nvidia-smi pmon -d &lt;time in secs&gt;</i></dt>
+<dt>Collects and displays data at every specified monitoring interval until terminated with ^C. The monitoring frequency must be between 1 to 10 secs.</dt>
+<dt><code>6) Display date</code></dt>
+<dt><i>nvidia-smi pmon -o D</i></dt>
+<dt>Prepends monitoring data with date in YYYYMMDD format.</dt>
+<dt><code>7) Display time</code></dt>
+<dt><i>nvidia-smi pmon -o T</i></dt>
+<dt>Prepends monitoring data with time in HH:MM:SS format.</dt>
+<dt><code>8) Help Information</code></dt>
+<dt><i>nvidia-smi pmon -h</i></dt>
+<dt>Displays help information for using the command line.</dt>
+</dl>
 <h3>Topology (EXPERIMENTAL)</h3>
 <p> List topology information about the system&#8217;s GPUs, how they connect to each other as well as qualified NICs capable of RDMA </p>
 <dl>
 <dt>Displays a matrix of available GPUs with the following legend:</dt>
-<dd>
-</dd><dt>
-</dt><dd> Legend: </dd>
-<p>&nbsp;<wbr>&nbsp;X&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;=&nbsp;Self<br/>
-&nbsp;<wbr>&nbsp;SYS&nbsp;<wbr>&nbsp;=&nbsp;Connection traversing PCIe as well as the SMP interconnect between NUMA nodes&nbsp;(e.g., QPI/UPI)<br/>
-&nbsp;<wbr>&nbsp;NODE&nbsp;=&nbsp;Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node<br/>
-&nbsp;<wbr>&nbsp;PHB&nbsp;<wbr>&nbsp;=&nbsp;Connection traversing PCIe as well as a PCIe Host Bridge&nbsp;(typically the CPU)<br/>
-&nbsp;<wbr>&nbsp;PXB&nbsp;<wbr>&nbsp;=&nbsp;Connection traversing multiple PCIe switches&nbsp;(without traversing the PCIe Host Bridge)<br/>
-&nbsp;<wbr>&nbsp;PIX&nbsp;<wbr>&nbsp;=&nbsp;Connection traversing a single PCIe switch<br/>
-&nbsp;<wbr>&nbsp;NV#&nbsp;<wbr>&nbsp;=&nbsp;Connection traversing a bonded set of&nbsp;#&nbsp;NVLinks </p>
+<dd> Legend: </dd>
+<p>&nbsp;&nbsp;X&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;Self<br/>
+&nbsp;&nbsp;SYS&nbsp;&nbsp;=&nbsp;Connection traversing PCIe as well as the SMP interconnect between NUMA nodes&nbsp;(e.g., QPI/UPI)<br/>
+&nbsp;&nbsp;NODE&nbsp;=&nbsp;Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node<br/>
+&nbsp;&nbsp;PHB&nbsp;&nbsp;=&nbsp;Connection traversing PCIe as well as a PCIe Host Bridge&nbsp;(typically the CPU)<br/>
+&nbsp;&nbsp;PXB&nbsp;&nbsp;=&nbsp;Connection traversing multiple PCIe switches&nbsp;(without traversing the PCIe Host Bridge)<br/>
+&nbsp;&nbsp;PIX&nbsp;&nbsp;=&nbsp;Connection traversing a single PCIe switch<br/>
+&nbsp;&nbsp;NV#&nbsp;&nbsp;=&nbsp;Connection traversing a bonded set of&nbsp;#&nbsp;NVLinks </p>
 </dl>
 <h3>vGPU Management</h3>
 <p> The &quot;nvidia-smi vgpu&quot; command reports on GRID vGPUs executing on supported GPUs and hypervisors (refer to driver release notes for supported platforms). Summary reporting provides basic information about vGPUs currently executing on the system. Additional options provide detailed reporting of vGPU properties, per-vGPU reporting of SM, Memory, Encoder, and Decoder utilization, and per-GPU reporting of supported and creatable vGPUs. Periodic reports can be automatically generated by specifying a configurable loop frequency to any command. </p>
 <p> <code>Usage:</code> </p>
 <dl>
 <dt><code>1) Help Information</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi vgpu -h</i></dt>
-<dd>
-</dd><dt>Displays help information for using the command line.</dt>
-<dd>
-</dd><dt><code>2) Default with no arguments</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi vgpu</i></dt>
-<dd>
-</dd><dt>Reports summary of all the vGPUs currently active on each device.</dt>
-<dd>
-</dd><dt><code>3) Display detailed info on currently active vGPUs</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi vgpu -q</i></dt>
-<dd>
-</dd><dt>Collects and displays information on currently active vGPUs on each device, including driver version, utilization, and other information.</dt>
-<dd>
-</dd><dt><code>4) Select one or more devices</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi vgpu -i &lt;device1,device2, .. , deviceN&gt;</i></dt>
-<dd>
-</dd><dt>Reports summary for all the vGPUs currently active on the devices selected by comma-separated device list.</dt>
-<dd>
-</dd><dt><code>5) Display supported vGPUs</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi vgpu -s</i></dt>
-<dd>
-</dd><dt>Displays vGPU types supported on each device. Use the -v / &#8211;verbose option to show detailed info on each vGPU type.</dt>
-<dd>
-</dd><dt><code>6) Display creatable vGPUs</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi vgpu -c</i></dt>
-<dd>
-</dd><dt>Displays vGPU types creatable on each device. This varies dynamically, depending on the vGPUs already active on the device. Use the -v / &#8211;verbose option to show detailed info on each vGPU type.</dt>
-<dd>
-</dd><dt><code>7) Report utilization for currently active vGPUs.</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi vgpu -u</i></dt>
-<dd>
-</dd><dt>Reports average utilization (SM, Memory, Encoder and Decoder) for each active vGPU since last monitoring cycle. The default cycle time is 1 second, and the command runs until terminated with ^C. If a device has no active vGPUs, its metrics are reported as &quot;-&quot;.</dt>
-<dd>
-</dd><dt><code>8) Configure loop frequency</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi vgpu [-s -c -q -u] -l &lt;time in secs&gt;</i></dt>
-<dd>
-</dd><dt>Collects and displays data at a specified loop interval until terminated with ^C. The loop frequency must be between 1 and 10 secs. When no time is specified, the loop frequency defaults to 5 secs.</dt>
-<dd>
-</dd><dt><code>9) Display GPU engine usage</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi vgpu -p</i></dt>
-<dd>
-</dd><dt>Display GPU engine usage of currently active processes running in the vGPU VMs.</dt>
-<dd>
-</dd><dt><code>10) Display migration capabitlities.</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi vgpu -m</i></dt>
-<dd>
-</dd><dt>Display pGPU&#8217;s migration/suspend/resume capability.</dt>
-<dd>
-</dd><dt><code>11) Display Nvidia Encoder session info.</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi vgpu -es</i></dt>
-<dd>
-</dd><dt>Display the information about encoder sessions for currently running vGPUs.</dt>
-<dd>
-</dd><dt><code>12) Display accounting statistics.</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi vgpu &#8211;query-accounted-apps=[input parameters]</i></dt>
-<dd>
-</dd><dt>Display accounting stats for compute/graphics processes.</dt>
-<dd>
-</dd><dt>To find list of properties which can be queried, run &#8211; &#8216;nvidia-smi &#8211;help-query-accounted-apps&#8217;.</dt>
-<dd>
-</dd><dt><code>13) Display Nvidia Frame Buffer Capture session info.</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi vgpu -fs</i></dt>
-<dd>
-</dd><dt>Display the information about FBC sessions for currently running vGPUs.</dt>
-<dd>
-</dd><dt><i>Note : Horizontal resolution, vertical resolution, average FPS and average latency data for a FBC session may be zero if there are no new frames captured since the session started.</i></dt>
-<dd>
-</dd></dl>
+<dt><i>nvidia-smi vgpu -h</i></dt>
+<dt>Displays help information for using the command line.</dt>
+<dt><code>2) Default with no arguments</code></dt>
+<dt><i>nvidia-smi vgpu</i></dt>
+<dt>Reports summary of all the vGPUs currently active on each device.</dt>
+<dt><code>3) Display detailed info on currently active vGPUs</code></dt>
+<dt><i>nvidia-smi vgpu -q</i></dt>
+<dt>Collects and displays information on currently active vGPUs on each device, including driver version, utilization, and other information.</dt>
+<dt><code>4) Select one or more devices</code></dt>
+<dt><i>nvidia-smi vgpu -i &lt;device1,device2, .. , deviceN&gt;</i></dt>
+<dt>Reports summary for all the vGPUs currently active on the devices selected by comma-separated device list.</dt>
+<dt><code>5) Display supported vGPUs</code></dt>
+<dt><i>nvidia-smi vgpu -s</i></dt>
+<dt>Displays vGPU types supported on each device. Use the -v / &#8211;verbose option to show detailed info on each vGPU type.</dt>
+<dt><code>6) Display creatable vGPUs</code></dt>
+<dt><i>nvidia-smi vgpu -c</i></dt>
+<dt>Displays vGPU types creatable on each device. This varies dynamically, depending on the vGPUs already active on the device. Use the -v / &#8211;verbose option to show detailed info on each vGPU type.</dt>
+<dt><code>7) Report utilization for currently active vGPUs.</code></dt>
+<dt><i>nvidia-smi vgpu -u</i></dt>
+<dt>Reports average utilization (SM, Memory, Encoder and Decoder) for each active vGPU since last monitoring cycle. The default cycle time is 1 second, and the command runs until terminated with ^C. If a device has no active vGPUs, its metrics are reported as &quot;-&quot;.</dt>
+<dt><code>8) Configure loop frequency</code></dt>
+<dt><i>nvidia-smi vgpu [-s -c -q -u] -l &lt;time in secs&gt;</i></dt>
+<dt>Collects and displays data at a specified loop interval until terminated with ^C. The loop frequency must be between 1 and 10 secs. When no time is specified, the loop frequency defaults to 5 secs.</dt>
+<dt><code>9) Display GPU engine usage</code></dt>
+<dt><i>nvidia-smi vgpu -p</i></dt>
+<dt>Display GPU engine usage of currently active processes running in the vGPU VMs.</dt>
+<dt><code>10) Display migration capabitlities.</code></dt>
+<dt><i>nvidia-smi vgpu -m</i></dt>
+<dt>Display pGPU&#8217;s migration/suspend/resume capability.</dt>
+<dt><code>11) Display Nvidia Encoder session info.</code></dt>
+<dt><i>nvidia-smi vgpu -es</i></dt>
+<dt>Display the information about encoder sessions for currently running vGPUs.</dt>
+<dt><code>12) Display accounting statistics.</code></dt>
+<dt><i>nvidia-smi vgpu &#8211;query-accounted-apps=[input parameters]</i></dt>
+<dt>Display accounting stats for compute/graphics processes.</dt>
+<dt>To find list of properties which can be queried, run &#8211; &#8216;nvidia-smi &#8211;help-query-accounted-apps&#8217;.</dt>
+<dt><code>13) Display Nvidia Frame Buffer Capture session info.</code></dt>
+<dt><i>nvidia-smi vgpu -fs</i></dt>
+<dt>Display the information about FBC sessions for currently running vGPUs.</dt>
+<dt><i>Note : Horizontal resolution, vertical resolution, average FPS and average latency data for a FBC session may be zero if there are no new frames captured since the session started.</i></dt>
+</dl>
 <h3>MIG Management</h3>
 <p> The privileged &quot;nvidia-smi mig&quot; command-line is used to manage MIG-enabled GPUs. It provides options to create, list and destroy GPU instances and compute instances. </p>
 <p> <code>Usage:</code> </p>
 <dl>
 <dt><code>1) Display help menu</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig -h</i></dt>
-<dd>
-</dd><dt>Displays help menu for using the command-line.</dt>
-<dd>
-</dd><dt><code>2) Select one or more GPUs</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig -i &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig &#8211;id &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt>Selects one or more GPUs using the given comma-separated GPU indexes, PCI bus IDs or UUIDs. If not used, the given command-line option applies to all of the supported GPUs.</dt>
-<dd>
-</dd><dt><code>3) Select one or more GPU instances</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig -gi &lt;GPU instance IDs&gt;</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig &#8211;gpu-instance-id &lt;GPU instance IDs&gt;</i></dt>
-<dd>
-</dd><dt>Selects one or more GPU instances using the given comma-separated GPU instance IDs. If not used, the given command-line option applies to all of the GPU instances.</dt>
-<dd>
-</dd><dt><code>4) Select one or more compute instances</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig -ci &lt;compute instance IDs&gt;</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig &#8211;compute-instance-id &lt;compute instance IDs&gt;</i></dt>
-<dd>
-</dd><dt>Selects one or more compute instances using the given comma-separated compute instance IDs. If not used, the given command-line option applies to all of the compute instances.</dt>
-<dd>
-</dd><dt><code>5) List GPU instance profiles</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig -lgip -i &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig &#8211;list-gpu-instance-profiles &#8211;id &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt>Lists GPU instance profiles, their availability and IDs. Profiles describe the supported types of GPU instances, including all of the GPU resources they exclusively control.</dt>
-<dd>
-</dd><dt><code>6) List GPU instance possible placements</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig -lgipp -i &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig &#8211;list-gpu-instance-possible-placements &#8211;id &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt>Lists GPU instance possible placements. Possible placements describe the locations of the supported types of GPU instances within the GPU.</dt>
-<dd>
-</dd><dt><code>7) Create GPU instance</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig -cgi &lt;GPU instance specifiers&gt; -i &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig &#8211;create-gpu-instance &lt;GPU instance specifiers&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt>Creates GPU instances for the given GPU instance specifiers. A GPU instance specifier comprises a GPU instance profile name or ID and an optional placement specifier consisting of a colon and a placement start index. The command fails if the GPU resources required to allocate the requested GPU instances are not available, or if the placement index is not valid for the given profile.</dt>
-<dd>
-</dd><dt><code>8) Create a GPU instance along with the default compute instance</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig -cgi &lt;GPU instance profile IDs or names&gt; -i &lt;GPU IDs&gt; -C</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig &#8211;create-gpu-instance &lt;GPU instance profile IDs or names&gt; &#8211;id &lt;GPU IDs&gt; &#8211;default-compute-instance</i></dt>
-<dd>
-</dd><dt><code>9) List GPU instances</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig -lgi -i &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig &#8211;list-gpu-instances &#8211;id &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt>Lists GPU instances and their IDs.</dt>
-<dd>
-</dd><dt><code>10) Destroy GPU instance</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig -dgi -gi &lt;GPU instance IDs&gt; -i &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig &#8211;destroy-gpu-instances &#8211;gpu-instance-id &lt;GPU instance IDs&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt>Destroys GPU instances. The command fails if the requested GPU instance is in use by an application.</dt>
-<dd>
-</dd><dt><code>11) List compute instance profiles</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig -lcip -gi &lt;GPU instance IDs&gt; -i &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig &#8211;list-compute-instance-profiles &#8211;gpu-instance-id &lt;GPU instance IDs&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt>Lists compute instance profiles, their availability and IDs. Profiles describe the supported types of compute instances, including all of the GPU resources they share or exclusively control.</dt>
-<dd>
-</dd><dt><code>12) Create compute instance</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig -cci &lt;compute instance profile IDs or names&gt; -gi &lt;GPU instance IDs&gt; -i &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig &#8211;create-compute-instance &lt;compute instance profile IDs or names&gt; &#8211;gpu-instance-id &lt;GPU instance IDs&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt>Creates compute instances for the given compute instance profile IDs or names. The command fails if the GPU resources required to allocate the requested compute instances are not available.</dt>
-<dd>
-</dd><dt><code>13) List compute instances</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig -lci -gi &lt;GPU instance IDs&gt; -i &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig &#8211;list-compute-instances &#8211;gpu-instance-id &lt;GPU instance IDs&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt>Lists compute instances and their IDs.</dt>
-<dd>
-</dd><dt><code>14) Destroy compute instance</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig -dci -ci &lt;compute instance IDs&gt; -gi &lt;GPU instance IDs&gt; -i &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi mig &#8211;destroy-compute-instance &#8211;compute-instance-id &lt;compute instance IDs&gt; &#8211;gpu-instance-id &lt;GPU instance IDs&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt>Destroys compute instances. The command fails if the requested compute instance is in use by an application.</dt>
-<dd>
-</dd></dl>
+<dt><i>nvidia-smi mig -h</i></dt>
+<dt>Displays help menu for using the command-line.</dt>
+<dt><code>2) Select one or more GPUs</code></dt>
+<dt><i>nvidia-smi mig -i &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt>Selects one or more GPUs using the given comma-separated GPU indexes, PCI bus IDs or UUIDs. If not used, the given command-line option applies to all of the supported GPUs.</dt>
+<dt><code>3) Select one or more GPU instances</code></dt>
+<dt><i>nvidia-smi mig -gi &lt;GPU instance IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig &#8211;gpu-instance-id &lt;GPU instance IDs&gt;</i></dt>
+<dt>Selects one or more GPU instances using the given comma-separated GPU instance IDs. If not used, the given command-line option applies to all of the GPU instances.</dt>
+<dt><code>4) Select one or more compute instances</code></dt>
+<dt><i>nvidia-smi mig -ci &lt;compute instance IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig &#8211;compute-instance-id &lt;compute instance IDs&gt;</i></dt>
+<dt>Selects one or more compute instances using the given comma-separated compute instance IDs. If not used, the given command-line option applies to all of the compute instances.</dt>
+<dt><code>5) List GPU instance profiles</code></dt>
+<dt><i>nvidia-smi mig -lgip -i &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig &#8211;list-gpu-instance-profiles &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt>Lists GPU instance profiles, their availability and IDs. Profiles describe the supported types of GPU instances, including all of the GPU resources they exclusively control.</dt>
+<dt><code>6) List GPU instance possible placements</code></dt>
+<dt><i>nvidia-smi mig -lgipp -i &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig &#8211;list-gpu-instance-possible-placements &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt>Lists GPU instance possible placements. Possible placements describe the locations of the supported types of GPU instances within the GPU.</dt>
+<dt><code>7) Create GPU instance</code></dt>
+<dt><i>nvidia-smi mig -cgi &lt;GPU instance specifiers&gt; -i &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig &#8211;create-gpu-instance &lt;GPU instance specifiers&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt>Creates GPU instances for the given GPU instance specifiers. A GPU instance specifier comprises a GPU instance profile name or ID and an optional placement specifier consisting of a colon and a placement start index. The command fails if the GPU resources required to allocate the requested GPU instances are not available, or if the placement index is not valid for the given profile.</dt>
+<dt><code>8) Create a GPU instance along with the default compute instance</code></dt>
+<dt><i>nvidia-smi mig -cgi &lt;GPU instance profile IDs or names&gt; -i &lt;GPU IDs&gt; -C</i></dt>
+<dt><i>nvidia-smi mig &#8211;create-gpu-instance &lt;GPU instance profile IDs or names&gt; &#8211;id &lt;GPU IDs&gt; &#8211;default-compute-instance</i></dt>
+<dt><code>9) List GPU instances</code></dt>
+<dt><i>nvidia-smi mig -lgi -i &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig &#8211;list-gpu-instances &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt>Lists GPU instances and their IDs.</dt>
+<dt><code>10) Destroy GPU instance</code></dt>
+<dt><i>nvidia-smi mig -dgi -gi &lt;GPU instance IDs&gt; -i &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig &#8211;destroy-gpu-instances &#8211;gpu-instance-id &lt;GPU instance IDs&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt>Destroys GPU instances. The command fails if the requested GPU instance is in use by an application.</dt>
+<dt><code>11) List compute instance profiles</code></dt>
+<dt><i>nvidia-smi mig -lcip -gi &lt;GPU instance IDs&gt; -i &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig &#8211;list-compute-instance-profiles &#8211;gpu-instance-id &lt;GPU instance IDs&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt>Lists compute instance profiles, their availability and IDs. Profiles describe the supported types of compute instances, including all of the GPU resources they share or exclusively control.</dt>
+<dt><code>12) Create compute instance</code></dt>
+<dt><i>nvidia-smi mig -cci &lt;compute instance profile IDs or names&gt; -gi &lt;GPU instance IDs&gt; -i &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig &#8211;create-compute-instance &lt;compute instance profile IDs or names&gt; &#8211;gpu-instance-id &lt;GPU instance IDs&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt>Creates compute instances for the given compute instance profile IDs or names. The command fails if the GPU resources required to allocate the requested compute instances are not available.</dt>
+<dt><code>13) List compute instances</code></dt>
+<dt><i>nvidia-smi mig -lci -gi &lt;GPU instance IDs&gt; -i &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig &#8211;list-compute-instances &#8211;gpu-instance-id &lt;GPU instance IDs&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt>Lists compute instances and their IDs.</dt>
+<dt><code>14) Destroy compute instance</code></dt>
+<dt><i>nvidia-smi mig -dci -ci &lt;compute instance IDs&gt; -gi &lt;GPU instance IDs&gt; -i &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi mig &#8211;destroy-compute-instance &#8211;compute-instance-id &lt;compute instance IDs&gt; &#8211;gpu-instance-id &lt;GPU instance IDs&gt; &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt>Destroys compute instances. The command fails if the requested compute instance is in use by an application.</dt>
+</dl>
 <h3>Boost Slider</h3>
 <p> The privileged &quot;nvidia-smi boost-slider&quot; command-line is used to manage boost slider on GPUs. It provides options to list and control boost sliders. </p>
 <p> <code>Usage:</code> </p>
 <dl>
 <dt><code>1) Display help menu</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi boost-slider -h</i></dt>
-<dd>
-</dd><dt>Displays help menu for using the command-line.</dt>
-<dd>
-</dd><dt><code>2) List one or more GPUs</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi boost-slider -i &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi boost-slider &#8211;id &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt>Selects one or more GPUs using the given comma-separated GPU indexes, PCI bus IDs or UUIDs. If not used, the given command-line option applies to all of the supported GPUs.</dt>
-<dd>
-</dd><dt><code>3) List boost sliders</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi boost-slider -l</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi boost-slider &#8211;list</i></dt>
-<dd>
-</dd><dt>List all boost sliders for the selected devices.</dt>
-<dd>
-</dd><dt><code>4) Set video boost slider</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi boost-slider &#8211;vboost &lt;value&gt;</i></dt>
-<dd>
-</dd><dt>Set the video boost slider for the selected devices.</dt>
-<dd>
-</dd></dl>
+<dt><i>nvidia-smi boost-slider -h</i></dt>
+<dt>Displays help menu for using the command-line.</dt>
+<dt><code>2) List one or more GPUs</code></dt>
+<dt><i>nvidia-smi boost-slider -i &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi boost-slider &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt>Selects one or more GPUs using the given comma-separated GPU indexes, PCI bus IDs or UUIDs. If not used, the given command-line option applies to all of the supported GPUs.</dt>
+<dt><code>3) List boost sliders</code></dt>
+<dt><i>nvidia-smi boost-slider -l</i></dt>
+<dt><i>nvidia-smi boost-slider &#8211;list</i></dt>
+<dt>List all boost sliders for the selected devices.</dt>
+<dt><code>4) Set video boost slider</code></dt>
+<dt><i>nvidia-smi boost-slider &#8211;vboost &lt;value&gt;</i></dt>
+<dt>Set the video boost slider for the selected devices.</dt>
+</dl>
 <h3>Power Hint</h3>
 <p> The privileged &quot;nvidia-smi power-hint&quot; command-line is used to query power hint on GPUs. </p>
 <p> <code>Usage:</code> </p>
 <dl>
 <dt><code>1) Display help menu</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi boost-slider -h</i></dt>
-<dd>
-</dd><dt>Displays help menu for using the command-line.</dt>
-<dd>
-</dd><dt><code>2) List one or more GPUs</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi boost-slider -i &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi boost-slider &#8211;id &lt;GPU IDs&gt;</i></dt>
-<dd>
-</dd><dt>Selects one or more GPUs using the given comma-separated GPU indexes, PCI bus IDs or UUIDs. If not used, the given command-line option applies to all of the supported GPUs.</dt>
-<dd>
-</dd><dt><code>3) List power hint info</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi boost-slider -l</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi boost-slider &#8211;list-info</i></dt>
-<dd>
-</dd><dt>List all boost sliders for the selected devices.</dt>
-<dd>
-</dd><dt><code>4) Query power hint</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi boost-slider -gc &lt;value&gt; -t &lt;value&gt; -p &lt;profile ID&gt;</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi boost-slider &#8211;graphics-clock &lt;value&gt; &#8211;temperature &lt;value&gt; &#8211;profile &lt;profile ID&gt;</i></dt>
-<dd>
-</dd><dt>Query power hint with graphics clock, temperature and profile id.</dt>
-<dd>
-</dd><dt><code>5) Query power hint</code></dt>
-<dd>
-</dd><dt><i>nvidia-smi boost-slider -gc &lt;value&gt; -mc &lt;value&gt; -t &lt;value&gt; -p &lt;profile ID&gt;</i></dt>
-<dd>
-</dd><dt><i>nvidia-smi boost-slider &#8211;graphics-clock &lt;value&gt; &#8211;memory-clock &lt;value&gt; &#8211;temperature &lt;value&gt; &#8211;profile &lt;profile ID&gt;</i></dt>
-<dd>
-</dd><dt>Query power hint with graphics clock, memory clock, temperature and profile id.</dt>
-<dd>
-</dd></dl>
+<dt><i>nvidia-smi boost-slider -h</i></dt>
+<dt>Displays help menu for using the command-line.</dt>
+<dt><code>2) List one or more GPUs</code></dt>
+<dt><i>nvidia-smi boost-slider -i &lt;GPU IDs&gt;</i></dt>
+<dt><i>nvidia-smi boost-slider &#8211;id &lt;GPU IDs&gt;</i></dt>
+<dt>Selects one or more GPUs using the given comma-separated GPU indexes, PCI bus IDs or UUIDs. If not used, the given command-line option applies to all of the supported GPUs.</dt>
+<dt><code>3) List power hint info</code></dt>
+<dt><i>nvidia-smi boost-slider -l</i></dt>
+<dt><i>nvidia-smi boost-slider &#8211;list-info</i></dt>
+<dt>List all boost sliders for the selected devices.</dt>
+<dt><code>4) Query power hint</code></dt>
+<dt><i>nvidia-smi boost-slider -gc &lt;value&gt; -t &lt;value&gt; -p &lt;profile ID&gt;</i></dt>
+<dt><i>nvidia-smi boost-slider &#8211;graphics-clock &lt;value&gt; &#8211;temperature &lt;value&gt; &#8211;profile &lt;profile ID&gt;</i></dt>
+<dt>Query power hint with graphics clock, temperature and profile id.</dt>
+<dt><code>5) Query power hint</code></dt>
+<dt><i>nvidia-smi boost-slider -gc &lt;value&gt; -mc &lt;value&gt; -t &lt;value&gt; -p &lt;profile ID&gt;</i></dt>
+<dt><i>nvidia-smi boost-slider &#8211;graphics-clock &lt;value&gt; &#8211;memory-clock &lt;value&gt; &#8211;temperature &lt;value&gt; &#8211;profile &lt;profile ID&gt;</i></dt>
+<dt>Query power hint with graphics clock, memory clock, temperature and profile id.</dt>
+</dl>
 <h2>UNIT ATTRIBUTES</h2>
 <p> The following list describes all possible data returned by the <code>-q -u</code> unit query option. Unless otherwise noted all numerical results are base 10 and unitless. </p>
 <h3>Timestamp</h3>
@@ -1196,152 +935,152 @@ description: "nvidia-smi – NVIDIA System Management Interface program"
 <h3>nvidia-smi boost-slider -gc 1350 -mc 1215 -t n5 -p 1</h3>
 <p> Query power hint with graphics clock at 1350MHz, memory clock at 1215MHz, temperature at -5C and profile ID at 1. </p>
 <h2>CHANGE LOG</h2>
-<p>&nbsp;<wbr>&nbsp;===&nbsp;Known Issues&nbsp;=== </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;On Linux GPU Reset can&#8217;t be triggered when there is pending GOM change. </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;On Linux GPU Reset may not successfully change pending ECC mode. A full reboot may be required to enable the mode change. </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;On Linux platforms that configure NVIDIA GPUs as NUMA nodes, enabling persistence mode or resetting GPUs may print&nbsp;&quot;Warning: persistence mode is disabled on device&quot;&nbsp;if nvidia-persistenced is not running, or if nvidia-persistenced cannot access files in the NVIDIA driver&#8217;s procfs directory for the device&nbsp;(/proc/driver/nvidia/gpus/&lt;PCI Config Address&gt;/). During GPU reset and driver reload, this directory will be deleted and recreated, and outstanding references to the deleted directory, such as mounts or shells, can prevent processes from accessing files in the new directory. </p>
+<p>&nbsp;&nbsp;===&nbsp;Known Issues&nbsp;=== </p>
+<p>&nbsp;&nbsp;*&nbsp;On Linux GPU Reset can&#8217;t be triggered when there is pending GOM change. </p>
+<p>&nbsp;&nbsp;*&nbsp;On Linux GPU Reset may not successfully change pending ECC mode. A full reboot may be required to enable the mode change. </p>
+<p>&nbsp;&nbsp;*&nbsp;On Linux platforms that configure NVIDIA GPUs as NUMA nodes, enabling persistence mode or resetting GPUs may print&nbsp;&quot;Warning: persistence mode is disabled on device&quot;&nbsp;if nvidia-persistenced is not running, or if nvidia-persistenced cannot access files in the NVIDIA driver&#8217;s procfs directory for the device&nbsp;(/proc/driver/nvidia/gpus/&lt;PCI Config Address&gt;/). During GPU reset and driver reload, this directory will be deleted and recreated, and outstanding references to the deleted directory, such as mounts or shells, can prevent processes from accessing files in the new directory. </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;<wbr>&nbsp;===&nbsp;Changes between nvidia-smi v465 Update and v470&nbsp;=== </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added support to query power hint </p>
+<p>&nbsp;&nbsp;*&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v465 Update and v470&nbsp;=== </p>
+<p>&nbsp;&nbsp;*&nbsp;Added support to query power hint </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;<wbr>&nbsp;===&nbsp;Changes between nvidia-smi v460 Update and v465&nbsp;=== </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Removed support for -acp,&#8211;application-clock-permissions option </p>
+<p>&nbsp;&nbsp;*&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v460 Update and v465&nbsp;=== </p>
+<p>&nbsp;&nbsp;*&nbsp;Removed support for -acp,&#8211;application-clock-permissions option </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;<wbr>&nbsp;===&nbsp;Changes between nvidia-smi v450 Update and v460&nbsp;=== </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Add option to specify placement when creating a MIG GPU instance. </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added support to query and control boost slider </p>
+<p>&nbsp;&nbsp;*&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v450 Update and v460&nbsp;=== </p>
+<p>&nbsp;&nbsp;*&nbsp;Add option to specify placement when creating a MIG GPU instance. </p>
+<p>&nbsp;&nbsp;*&nbsp;Added support to query and control boost slider </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;<wbr>&nbsp;===&nbsp;Changes between nvidia-smi v445 Update and v450&nbsp;=== </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added &#8211;lock-memory-clock and &#8211;reset-memory-clock command to lock to closest min/max Memory clock provided and ability to reset Memory clock </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Allow fan speeds greater than 100%&nbsp;to be reported </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added topo support to display NUMA node affinity for GPU devices </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added support to create MIG instances using profile names </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added support to create the default compute instance while creating a GPU instance </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added support to query and disable MIG mode on Windows </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Removed support of GPU reset(-r)&nbsp;command on MIG enabled vGPU guests </p>
+<p>&nbsp;&nbsp;*&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v445 Update and v450&nbsp;=== </p>
+<p>&nbsp;&nbsp;*&nbsp;Added &#8211;lock-memory-clock and &#8211;reset-memory-clock command to lock to closest min/max Memory clock provided and ability to reset Memory clock </p>
+<p>&nbsp;&nbsp;*&nbsp;Allow fan speeds greater than 100%&nbsp;to be reported </p>
+<p>&nbsp;&nbsp;*&nbsp;Added topo support to display NUMA node affinity for GPU devices </p>
+<p>&nbsp;&nbsp;*&nbsp;Added support to create MIG instances using profile names </p>
+<p>&nbsp;&nbsp;*&nbsp;Added support to create the default compute instance while creating a GPU instance </p>
+<p>&nbsp;&nbsp;*&nbsp;Added support to query and disable MIG mode on Windows </p>
+<p>&nbsp;&nbsp;*&nbsp;Removed support of GPU reset(-r)&nbsp;command on MIG enabled vGPU guests </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;<wbr>&nbsp;===&nbsp;Changes between nvidia-smi v418 Update and v445&nbsp;=== </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added support for Multi Instance GPU&nbsp;(MIG) </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added support to individually reset NVLink-capable GPUs based on the NVIDIA Ampere architecture </p>
+<p>&nbsp;&nbsp;*&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v418 Update and v445&nbsp;=== </p>
+<p>&nbsp;&nbsp;*&nbsp;Added support for Multi Instance GPU&nbsp;(MIG) </p>
+<p>&nbsp;&nbsp;*&nbsp;Added support to individually reset NVLink-capable GPUs based on the NVIDIA Ampere architecture </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;<wbr>&nbsp;===&nbsp;Changes between nvidia-smi v361 Update and v418&nbsp;=== </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Support for Volta and Turing architectures, bug fixes, performance improvements, and new features </p>
+<p>&nbsp;&nbsp;*&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v361 Update and v418&nbsp;=== </p>
+<p>&nbsp;&nbsp;*&nbsp;Support for Volta and Turing architectures, bug fixes, performance improvements, and new features </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;<wbr>&nbsp;===&nbsp;Changes between nvidia-smi v352 Update and v361&nbsp;=== </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added nvlink support to expose the publicly available NVLINK NVML APIs </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added clocks sub-command with synchronized boost support </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Updated nvidia-smi stats to report GPU temperature metric </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Updated nvidia-smi dmon to support PCIe throughput </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Updated nvidia-smi daemon/replay to support PCIe throughput </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Updated nvidia-smi dmon, daemon and replay to support PCIe Replay Errors </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added GPU part numbers in nvidia-smi -q </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Removed support for exclusive thread compute mode </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added Video&nbsp;(encoder/decode)&nbsp;clocks to the Clocks and Max Clocks display of nvidia-smi -q </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added memory temperature output to nvidia-smi dmon </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added &#8211;lock-gpu-clock and &#8211;reset-gpu-clock command to lock to closest min/max GPU clock provided and reset clock </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added &#8211;cuda-clocks to override or restore default CUDA clocks </p>
+<p>&nbsp;&nbsp;*&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v352 Update and v361&nbsp;=== </p>
+<p>&nbsp;&nbsp;*&nbsp;Added nvlink support to expose the publicly available NVLINK NVML APIs </p>
+<p>&nbsp;&nbsp;*&nbsp;Added clocks sub-command with synchronized boost support </p>
+<p>&nbsp;&nbsp;*&nbsp;Updated nvidia-smi stats to report GPU temperature metric </p>
+<p>&nbsp;&nbsp;*&nbsp;Updated nvidia-smi dmon to support PCIe throughput </p>
+<p>&nbsp;&nbsp;*&nbsp;Updated nvidia-smi daemon/replay to support PCIe throughput </p>
+<p>&nbsp;&nbsp;*&nbsp;Updated nvidia-smi dmon, daemon and replay to support PCIe Replay Errors </p>
+<p>&nbsp;&nbsp;*&nbsp;Added GPU part numbers in nvidia-smi -q </p>
+<p>&nbsp;&nbsp;*&nbsp;Removed support for exclusive thread compute mode </p>
+<p>&nbsp;&nbsp;*&nbsp;Added Video&nbsp;(encoder/decode)&nbsp;clocks to the Clocks and Max Clocks display of nvidia-smi -q </p>
+<p>&nbsp;&nbsp;*&nbsp;Added memory temperature output to nvidia-smi dmon </p>
+<p>&nbsp;&nbsp;*&nbsp;Added &#8211;lock-gpu-clock and &#8211;reset-gpu-clock command to lock to closest min/max GPU clock provided and reset clock </p>
+<p>&nbsp;&nbsp;*&nbsp;Added &#8211;cuda-clocks to override or restore default CUDA clocks </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;===&nbsp;Changes between nvidia-smi v346 Update and v352&nbsp;=== </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added topo support to display affinities per GPU </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added topo support to display neighboring GPUs for a given level </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added topo support to show pathway between two given GPUs </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added&nbsp;&quot;nvidia-smi pmon&quot;&nbsp;command-line for process monitoring in scrolling format </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added&nbsp;&quot;&#8211;debug&quot;&nbsp;option to produce an encrypted debug log for use in submission of bugs back to NVIDIA </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Fixed reporting of Used/Free memory under Windows WDDM mode </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;The accounting stats is updated to include both running and terminated processes. The execution time of running process is reported as 0 and updated to actual value when the process is terminated. </p>
+<p>&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v346 Update and v352&nbsp;=== </p>
+<p>&nbsp;&nbsp;*&nbsp;Added topo support to display affinities per GPU </p>
+<p>&nbsp;&nbsp;*&nbsp;Added topo support to display neighboring GPUs for a given level </p>
+<p>&nbsp;&nbsp;*&nbsp;Added topo support to show pathway between two given GPUs </p>
+<p>&nbsp;&nbsp;*&nbsp;Added&nbsp;&quot;nvidia-smi pmon&quot;&nbsp;command-line for process monitoring in scrolling format </p>
+<p>&nbsp;&nbsp;*&nbsp;Added&nbsp;&quot;&#8211;debug&quot;&nbsp;option to produce an encrypted debug log for use in submission of bugs back to NVIDIA </p>
+<p>&nbsp;&nbsp;*&nbsp;Fixed reporting of Used/Free memory under Windows WDDM mode </p>
+<p>&nbsp;&nbsp;*&nbsp;The accounting stats is updated to include both running and terminated processes. The execution time of running process is reported as 0 and updated to actual value when the process is terminated. </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;===&nbsp;Changes between nvidia-smi v340 Update and v346&nbsp;=== </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added reporting of PCIe replay counters </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added support for reporting Graphics processes via nvidia-smi </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added reporting of PCIe utilization </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added dmon command-line for device monitoring in scrolling format </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added daemon command-line to run in background and monitor devices as a daemon process. Generates dated log files at&nbsp;/var/log/nvstats/ </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added replay command-line to replay/extract the stat files generated by the daemon tool </p>
+<p>&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v340 Update and v346&nbsp;=== </p>
+<p>&nbsp;&nbsp;*&nbsp;Added reporting of PCIe replay counters </p>
+<p>&nbsp;&nbsp;*&nbsp;Added support for reporting Graphics processes via nvidia-smi </p>
+<p>&nbsp;&nbsp;*&nbsp;Added reporting of PCIe utilization </p>
+<p>&nbsp;&nbsp;*&nbsp;Added dmon command-line for device monitoring in scrolling format </p>
+<p>&nbsp;&nbsp;*&nbsp;Added daemon command-line to run in background and monitor devices as a daemon process. Generates dated log files at&nbsp;/var/log/nvstats/ </p>
+<p>&nbsp;&nbsp;*&nbsp;Added replay command-line to replay/extract the stat files generated by the daemon tool </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;===&nbsp;Changes between nvidia-smi v331 Update and v340&nbsp;=== </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added reporting of temperature threshold information. </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added reporting of brand information&nbsp;(e.g. Tesla, Quadro, etc.) </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added support for K40d and K80. </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added reporting of max, min and avg for samples&nbsp;(power, utilization, clock changes). Example commandline: nvidia-smi -q -d power,utilization, clock </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added nvidia-smi stats interface to collect statistics such as power, utilization, clock changes, xid events and perf capping counters with a notion of time attached to each sample. Example commandline: nvidia-smi stats </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added support for collectively reporting metrics on more than one GPU. Used with comma separated with&nbsp;&quot;-i&quot;&nbsp;option. Example: nvidia-smi -i 0,1,2 </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added support for displaying the GPU encoder and decoder utilizations </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added nvidia-smi topo interface to display the GPUDirect communication matrix&nbsp;(EXPERIMENTAL) </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added support for displayed the GPU board ID and whether or not it is a multiGPU board </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Removed user-defined throttle reason from XML output </p>
+<p>&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v331 Update and v340&nbsp;=== </p>
+<p>&nbsp;&nbsp;*&nbsp;Added reporting of temperature threshold information. </p>
+<p>&nbsp;&nbsp;*&nbsp;Added reporting of brand information&nbsp;(e.g. Tesla, Quadro, etc.) </p>
+<p>&nbsp;&nbsp;*&nbsp;Added support for K40d and K80. </p>
+<p>&nbsp;&nbsp;*&nbsp;Added reporting of max, min and avg for samples&nbsp;(power, utilization, clock changes). Example commandline: nvidia-smi -q -d power,utilization, clock </p>
+<p>&nbsp;&nbsp;*&nbsp;Added nvidia-smi stats interface to collect statistics such as power, utilization, clock changes, xid events and perf capping counters with a notion of time attached to each sample. Example commandline: nvidia-smi stats </p>
+<p>&nbsp;&nbsp;*&nbsp;Added support for collectively reporting metrics on more than one GPU. Used with comma separated with&nbsp;&quot;-i&quot;&nbsp;option. Example: nvidia-smi -i 0,1,2 </p>
+<p>&nbsp;&nbsp;*&nbsp;Added support for displaying the GPU encoder and decoder utilizations </p>
+<p>&nbsp;&nbsp;*&nbsp;Added nvidia-smi topo interface to display the GPUDirect communication matrix&nbsp;(EXPERIMENTAL) </p>
+<p>&nbsp;&nbsp;*&nbsp;Added support for displayed the GPU board ID and whether or not it is a multiGPU board </p>
+<p>&nbsp;&nbsp;*&nbsp;Removed user-defined throttle reason from XML output </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;===&nbsp;Changes between nvidia-smi v5.319 Update and v331&nbsp;=== </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added reporting of minor number. </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added reporting BAR1 memory size. </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added reporting of bridge chip firmware. </p>
+<p>&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v5.319 Update and v331&nbsp;=== </p>
+<p>&nbsp;&nbsp;*&nbsp;Added reporting of minor number. </p>
+<p>&nbsp;&nbsp;*&nbsp;Added reporting BAR1 memory size. </p>
+<p>&nbsp;&nbsp;*&nbsp;Added reporting of bridge chip firmware. </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;===&nbsp;Changes between nvidia-smi v4.319 Production and v4.319 Update&nbsp;=== </p>
+<p>&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v4.319 Production and v4.319 Update&nbsp;=== </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added new &#8211;applications-clocks-permission switch to change permission requirements for setting and resetting applications clocks. </p>
+<p>&nbsp;&nbsp;*&nbsp;Added new &#8211;applications-clocks-permission switch to change permission requirements for setting and resetting applications clocks. </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;===&nbsp;Changes between nvidia-smi v4.304 and v4.319 Production&nbsp;=== </p>
+<p>&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v4.304 and v4.319 Production&nbsp;=== </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added reporting of Display Active state and updated documentation to clarify how it differs from Display Mode and Display Active state </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;For consistency on multi-GPU boards nvidia-smi -L always displays UUID instead of serial number </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added machine readable selective reporting. See SELECTIVE QUERY OPTIONS section of nvidia-smi -h </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added queries for page retirement information.&nbsp;<wbr>&nbsp;See &#8211;help-query-retired-pages and -d PAGE_RETIREMENT </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Renamed Clock Throttle Reason User Defined Clocks to Applications Clocks Setting </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;On error, return codes have distinct non zero values for each error class. See RETURN VALUE section </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;nvidia-smi -i can now query information from healthy GPU when there is a problem with other GPU in the system </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;All messages that point to a problem with a GPU print pci bus id of a GPU at fault </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;New flag &#8211;loop-ms for querying information at higher rates than once a second&nbsp;(can have negative impact on system performance) </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added queries for accounting procsses.&nbsp;<wbr>&nbsp;See &#8211;help-query-accounted-apps and -d ACCOUNTING </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added the enforced power limit to the query output </p>
+<p>&nbsp;&nbsp;*&nbsp;Added reporting of Display Active state and updated documentation to clarify how it differs from Display Mode and Display Active state </p>
+<p>&nbsp;&nbsp;*&nbsp;For consistency on multi-GPU boards nvidia-smi -L always displays UUID instead of serial number </p>
+<p>&nbsp;&nbsp;*&nbsp;Added machine readable selective reporting. See SELECTIVE QUERY OPTIONS section of nvidia-smi -h </p>
+<p>&nbsp;&nbsp;*&nbsp;Added queries for page retirement information.&nbsp;&nbsp;See &#8211;help-query-retired-pages and -d PAGE_RETIREMENT </p>
+<p>&nbsp;&nbsp;*&nbsp;Renamed Clock Throttle Reason User Defined Clocks to Applications Clocks Setting </p>
+<p>&nbsp;&nbsp;*&nbsp;On error, return codes have distinct non zero values for each error class. See RETURN VALUE section </p>
+<p>&nbsp;&nbsp;*&nbsp;nvidia-smi -i can now query information from healthy GPU when there is a problem with other GPU in the system </p>
+<p>&nbsp;&nbsp;*&nbsp;All messages that point to a problem with a GPU print pci bus id of a GPU at fault </p>
+<p>&nbsp;&nbsp;*&nbsp;New flag &#8211;loop-ms for querying information at higher rates than once a second&nbsp;(can have negative impact on system performance) </p>
+<p>&nbsp;&nbsp;*&nbsp;Added queries for accounting procsses.&nbsp;&nbsp;See &#8211;help-query-accounted-apps and -d ACCOUNTING </p>
+<p>&nbsp;&nbsp;*&nbsp;Added the enforced power limit to the query output </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;===&nbsp;Changes between nvidia-smi v4.304 RC and v4.304 Production&nbsp;=== </p>
+<p>&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v4.304 RC and v4.304 Production&nbsp;=== </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added reporting of GPU Operation Mode&nbsp;(GOM) </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added new &#8211;gom switch to set GPU Operation Mode </p>
+<p>&nbsp;&nbsp;*&nbsp;Added reporting of GPU Operation Mode&nbsp;(GOM) </p>
+<p>&nbsp;&nbsp;*&nbsp;Added new &#8211;gom switch to set GPU Operation Mode </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;===&nbsp;Changes between nvidia-smi v3.295 and v4.304 RC&nbsp;=== </p>
+<p>&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v3.295 and v4.304 RC&nbsp;=== </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Reformatted non-verbose output due to user feedback.&nbsp;<wbr>&nbsp;Removed pending information from table. </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Print out helpful message if initialization fails due to kernel module not receiving interrupts </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Better error handling when NVML shared library is not present in the system </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added new &#8211;applications-clocks switch </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added new filter to &#8211;display switch. Run with -d SUPPORTED_CLOCKS to list possible clocks on a GPU </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;When reporting free memory, calculate it from the rounded total and used memory so that values add up </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added reporting of power management limit constraints and default limit </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added new &#8211;power-limit switch </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added reporting of texture memory ECC errors </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added reporting of Clock Throttle Reasons </p>
+<p>&nbsp;&nbsp;*&nbsp;Reformatted non-verbose output due to user feedback.&nbsp;&nbsp;Removed pending information from table. </p>
+<p>&nbsp;&nbsp;*&nbsp;Print out helpful message if initialization fails due to kernel module not receiving interrupts </p>
+<p>&nbsp;&nbsp;*&nbsp;Better error handling when NVML shared library is not present in the system </p>
+<p>&nbsp;&nbsp;*&nbsp;Added new &#8211;applications-clocks switch </p>
+<p>&nbsp;&nbsp;*&nbsp;Added new filter to &#8211;display switch. Run with -d SUPPORTED_CLOCKS to list possible clocks on a GPU </p>
+<p>&nbsp;&nbsp;*&nbsp;When reporting free memory, calculate it from the rounded total and used memory so that values add up </p>
+<p>&nbsp;&nbsp;*&nbsp;Added reporting of power management limit constraints and default limit </p>
+<p>&nbsp;&nbsp;*&nbsp;Added new &#8211;power-limit switch </p>
+<p>&nbsp;&nbsp;*&nbsp;Added reporting of texture memory ECC errors </p>
+<p>&nbsp;&nbsp;*&nbsp;Added reporting of Clock Throttle Reasons </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;===&nbsp;Changes between nvidia-smi v2.285 and v3.295&nbsp;=== </p>
+<p>&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v2.285 and v3.295&nbsp;=== </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Clearer error reporting for running commands&nbsp;(like changing compute mode) </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;When running commands on multiple GPUs at once N/A errors are treated as warnings. </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;nvidia-smi -i now also supports UUID </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;UUID format changed to match UUID standard and will report a different value. </p>
+<p>&nbsp;&nbsp;*&nbsp;Clearer error reporting for running commands&nbsp;(like changing compute mode) </p>
+<p>&nbsp;&nbsp;*&nbsp;When running commands on multiple GPUs at once N/A errors are treated as warnings. </p>
+<p>&nbsp;&nbsp;*&nbsp;nvidia-smi -i now also supports UUID </p>
+<p>&nbsp;&nbsp;*&nbsp;UUID format changed to match UUID standard and will report a different value. </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;===&nbsp;Changes between nvidia-smi v2.0 and v2.285&nbsp;=== </p>
+<p>&nbsp;&nbsp;===&nbsp;Changes between nvidia-smi v2.0 and v2.285&nbsp;=== </p>
 <p>&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Report VBIOS version. </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added -d/&#8211;display flag to filter parts of data </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added reporting of PCI Sub System ID </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Updated docs to indicate we support M2075 and C2075 </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Report HIC HWBC firmware version with -u switch </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Report max(P0)&nbsp;clocks next to current clocks </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added &#8211;dtd flag to print the device or unit DTD </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added message when NVIDIA driver is not running </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added reporting of PCIe link generation&nbsp;(max and current), and link width&nbsp;(max and current). </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Getting pending driver model works on non-admin </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added support for running nvidia-smi on Windows Guest accounts </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Running nvidia-smi without -q command will output non verbose version of -q instead of help </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Fixed parsing of -l/&#8211;loop=&nbsp;argument&nbsp;(default value, 0, to big value) </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Changed format of pciBusId&nbsp;(to XXXX:XX:XX.X &#8211; this change was visible in 280) </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Parsing of busId for -i command is less restrictive. You can pass 0:2:0.0 or 0000:02:00 and other variations </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Changed versioning scheme to also include&nbsp;&quot;driver version&quot; </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;XML format always conforms to DTD, even when error conditions occur </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added support for single and double bit ECC events and XID errors&nbsp;(enabled by default with -l flag disabled for -x flag) </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added device reset -r &#8211;gpu-reset flags </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Added listing of compute running processes&nbsp; </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Renamed power state to performance state. Deprecated support exists in XML output only. </p>
-<p>&nbsp;<wbr>&nbsp;*&nbsp;Updated DTD version number to 2.0 to match the updated XML output </p>
+<p>&nbsp;&nbsp;*&nbsp;Report VBIOS version. </p>
+<p>&nbsp;&nbsp;*&nbsp;Added -d/&#8211;display flag to filter parts of data </p>
+<p>&nbsp;&nbsp;*&nbsp;Added reporting of PCI Sub System ID </p>
+<p>&nbsp;&nbsp;*&nbsp;Updated docs to indicate we support M2075 and C2075 </p>
+<p>&nbsp;&nbsp;*&nbsp;Report HIC HWBC firmware version with -u switch </p>
+<p>&nbsp;&nbsp;*&nbsp;Report max(P0)&nbsp;clocks next to current clocks </p>
+<p>&nbsp;&nbsp;*&nbsp;Added &#8211;dtd flag to print the device or unit DTD </p>
+<p>&nbsp;&nbsp;*&nbsp;Added message when NVIDIA driver is not running </p>
+<p>&nbsp;&nbsp;*&nbsp;Added reporting of PCIe link generation&nbsp;(max and current), and link width&nbsp;(max and current). </p>
+<p>&nbsp;&nbsp;*&nbsp;Getting pending driver model works on non-admin </p>
+<p>&nbsp;&nbsp;*&nbsp;Added support for running nvidia-smi on Windows Guest accounts </p>
+<p>&nbsp;&nbsp;*&nbsp;Running nvidia-smi without -q command will output non verbose version of -q instead of help </p>
+<p>&nbsp;&nbsp;*&nbsp;Fixed parsing of -l/&#8211;loop=&nbsp;argument&nbsp;(default value, 0, to big value) </p>
+<p>&nbsp;&nbsp;*&nbsp;Changed format of pciBusId&nbsp;(to XXXX:XX:XX.X &#8211; this change was visible in 280) </p>
+<p>&nbsp;&nbsp;*&nbsp;Parsing of busId for -i command is less restrictive. You can pass 0:2:0.0 or 0000:02:00 and other variations </p>
+<p>&nbsp;&nbsp;*&nbsp;Changed versioning scheme to also include&nbsp;&quot;driver version&quot; </p>
+<p>&nbsp;&nbsp;*&nbsp;XML format always conforms to DTD, even when error conditions occur </p>
+<p>&nbsp;&nbsp;*&nbsp;Added support for single and double bit ECC events and XID errors&nbsp;(enabled by default with -l flag disabled for -x flag) </p>
+<p>&nbsp;&nbsp;*&nbsp;Added device reset -r &#8211;gpu-reset flags </p>
+<p>&nbsp;&nbsp;*&nbsp;Added listing of compute running processes&nbsp; </p>
+<p>&nbsp;&nbsp;*&nbsp;Renamed power state to performance state. Deprecated support exists in XML output only. </p>
+<p>&nbsp;&nbsp;*&nbsp;Updated DTD version number to 2.0 to match the updated XML output </p>
 <h2>SEE ALSO</h2>
 <p> On Linux, the driver README is installed as /usr/share/doc/NVIDIA_GLX-1.0/README.txt </p>
 <h2>AUTHOR</h2>

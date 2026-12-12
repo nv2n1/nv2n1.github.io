@@ -4,6 +4,7 @@ name: "ncl_hstopc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_hstopc/"
+description: "HSTOPC - Specifies various CHARACTER variables to be used by the Histogram utility."
 ---
 
 HSTOPC - Specifies various CHARACTER variables to be used by the Histogram utility. 
@@ -15,18 +16,18 @@ HSTOPC - Specifies various CHARACTER variables to be used by the Histogram utili
  int ilch)
 <h2>Description</h2><dl COMPACT><dt>STRING
 </dt><dd>Character, input -- Selects an internal parameter. The possibilities are: 
-&nbsp;<wbr>&nbsp;<wbr>'FOR=ON'&nbsp;<wbr>or&nbsp;<wbr>'FOR=OFF' 
-&nbsp;<wbr>&nbsp;<wbr>'TIT=ON'&nbsp;<wbr>or&nbsp;<wbr>'TIT=OFF' 
-&nbsp;<wbr>&nbsp;<wbr>'LAB=ON'&nbsp;<wbr>or&nbsp;<wbr>'LAB=OFF' 
-&nbsp;<wbr>&nbsp;<wbr>'PTI=ON'&nbsp;<wbr>or&nbsp;<wbr>'PTI=OFF' 
-&nbsp;<wbr>&nbsp;<wbr>'FQN=ON'&nbsp;<wbr>or&nbsp;<wbr>'FQN=OFF' 
-&nbsp;<wbr>&nbsp;<wbr>'CHR=ON, or&nbsp;<wbr>'CHR=OFF' 
+&nbsp;&nbsp;'FOR=ON'&nbsp;or&nbsp;'FOR=OFF' 
+&nbsp;&nbsp;'TIT=ON'&nbsp;or&nbsp;'TIT=OFF' 
+&nbsp;&nbsp;'LAB=ON'&nbsp;or&nbsp;'LAB=OFF' 
+&nbsp;&nbsp;'PTI=ON'&nbsp;or&nbsp;'PTI=OFF' 
+&nbsp;&nbsp;'FQN=ON'&nbsp;or&nbsp;'FQN=OFF' 
+&nbsp;&nbsp;'CHR=ON, or&nbsp;'CHR=OFF' 
  If an option is turned 'ON' then the STRNG2, NUMBER, and ILCH arguments can be used to override the default settings of that option. 
  If the value of a STRING option is 'OFF' then the next three arguments of the HSTOPC call can be any dummy value. Option settings will be returned to their default values. 
  The following options are defined by this subroutine:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>FOR
+</dd><dl COMPACT><dl COMPACT><dt>FOR
 </dt><dd>Format for class labels. The 'FOR=OFF' default is 
-&nbsp;<wbr>'(G10.3)'. Although class values are real numbers, integer formats are allowed, in which case HISTGR will convert from real to integer before plotting labels.
+&nbsp;'(G10.3)'. Although class values are real numbers, integer formats are allowed, in which case HISTGR will convert from real to integer before plotting labels.
 </dd><dt>TIT
 </dt><dd>A main title of up to 96 characters. Only 45 characters are written per line so up to 3 lines may be written. The 'TIT=OFF' default is no title.
 </dd><dt>LAB
@@ -42,32 +43,32 @@ HSTOPC - Specifies various CHARACTER variables to be used by the Histogram utili
 </dt><dd>Character, input -- A string of up to 45 characters. 
 
  
-&nbsp;<wbr>'FOR=ON', STRNG2 is a format for the class labels. 
+&nbsp;'FOR=ON', STRNG2 is a format for the class labels. 
 
  
-&nbsp;<wbr>'TIT=ON', STRNG2 is a histogram main title. 
+&nbsp;'TIT=ON', STRNG2 is a histogram main title. 
 
  
-&nbsp;<wbr>'LAB=ON', STRNG2 is a label for the class interval axis. 
+&nbsp;'LAB=ON', STRNG2 is a label for the class interval axis. 
 
  
-&nbsp;<wbr>'PTI=ON', STRNG2 is a label for the percentage axis. 
+&nbsp;'PTI=ON', STRNG2 is a label for the percentage axis. 
 
  
-&nbsp;<wbr>'FQN=ON', STRNG2 is a label for the frequency axis. 
+&nbsp;'FQN=ON', STRNG2 is a label for the frequency axis. 
 
  
-&nbsp;<wbr>'CHR=ON', STRNG2 is a concatenated string of class labels. 
+&nbsp;'CHR=ON', STRNG2 is a concatenated string of class labels. 
 
  The length of this character string will be NUMBER*ILCH, where NUMBER is the number of class intervals and ILCH is the number of characters in the interval label.
 </dd><dt>NUMBER
 </dt><dd>Integer, input -- It only applies to the following options: 
 
  
-&nbsp;<wbr>'FOR=ON', NUMBER specifies the maximum number of class intervals (histogram bars) that will be labeled. The default values ('FOR=OFF') are 9 labels for vertical bars and 15 labels for horizontal bars. 
+&nbsp;'FOR=ON', NUMBER specifies the maximum number of class intervals (histogram bars) that will be labeled. The default values ('FOR=OFF') are 9 labels for vertical bars and 15 labels for horizontal bars. 
 
  
-&nbsp;<wbr>'CHR=ON', NUMBER must be set to NCLASS, an argument of the next call to be made to routine HISTGR. 
+&nbsp;'CHR=ON', NUMBER must be set to NCLASS, an argument of the next call to be made to routine HISTGR. 
 
  NUMBER is not used under any other option setting. 
 

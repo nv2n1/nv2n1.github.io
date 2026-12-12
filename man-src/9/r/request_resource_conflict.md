@@ -4,6 +4,7 @@ name: "request_resource_conflict"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-request_resource_conflict/"
+description: "request_resource_conflict - request and reserve an I/O or memory resource"
 ---
 
 request_resource_conflict - request and reserve an I/O or memory resource
@@ -15,7 +16,7 @@ request_resource_conflict - request and reserve an I/O or memory resource
 <h2>Arguments</h2>
 
 <i>root</i>
-<dl><dd></dd><dd>root resource descriptor</dd></dl>
+<dl><dd>root resource descriptor</dd></dl>
  
 
  <i>new</i>

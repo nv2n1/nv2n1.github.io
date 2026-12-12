@@ -12,5 +12,5 @@ description: "Usage: – convert Numbers spreadsheet into CSV"
 <h2>SYNOPSIS</h2>
 <p> <code>numbers2csv</code> [<i>OPTION</i>] <i>&lt;Numbers Document&gt; | &lt;Numbers Directory&gt;</i></p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code> Shows this help message </p>
-<p> <code>&#8211;help</code> Shows this help message </p>
+<p> <code>--help</code> Shows this help message </p>
+<p> <code>--help</code> Shows this help message </p>

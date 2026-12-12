@@ -19,15 +19,14 @@ xcb_void_cookie_t xcb_circulate_window(xcb_connection_t *conn, uint8_t direction
 <dt><i>direction</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_CIRCULATE_RAISE_LOWEST</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd>
 <dt><i>XCB_CIRCULATE_LOWER_HIGHEST</i></dt>
 <dd>TODO: NOT YET DOCUMENTED.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>window</i></dt>
 <dd>The window to raise/lower (depending on <i>direction</i>).</dd></dl>
 <h2>Description</h2>

@@ -5,6 +5,7 @@ name: "make-first-existing-target"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-make-first-existing-target/"
+description: "make-first-existing-target - runs make on one of several targets"
 ---
 
 make-first-existing-target - runs make on one of several targets 

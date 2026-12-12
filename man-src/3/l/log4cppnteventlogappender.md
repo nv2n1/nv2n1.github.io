@@ -43,7 +43,7 @@ description: "log4cpp::NTEventLogAppender –"
 <h2>Detailed Description</h2>
 <p><code>NTEventLogAppender</code> is an <code>Appender</code> that sends LoggingEvents to the Windows event log. </p>
 <p> Building log4cpp.dsp/log4cppDLL.dsp creates the resource DLL NTEventLogAppender.dll. Do not forget to place this DLL in a directory that is on the PATH of the Windows system. Otherwise, the category and message will not display correctly in Event Viewer. </p>
-<p>&nbsp;<wbr><code>NB:</code>&nbsp;<wbr>This class is only available on Win32 platforms.&nbsp;<wbr></p>
+<p>&nbsp;<code>NB:</code>&nbsp;This class is only available on Win32 platforms.&nbsp;</p>
 <h2>Constructor &amp; Destructor Documentation</h2>
 <h3>log4cpp::NTEventLogAppender::NTEventLogAppender (const std::string &amp;name, const std::string &amp;sourceName)</h3>
 <p>Instantiate an <code>NTEventLogAppender</code> with given name and source. </p>

@@ -15,7 +15,7 @@ description: "uncrustify – C, C++, C#, D, Java and Pawn source code beautifier
 <p> If no input files are specified, the input is read from stdin.<br/>
  If reading from stdin, you should specify the language using -l. </p>
 <p> If -F is used or files are specified on the command line, the output filename is <i>PFX</i> + &quot;/&quot; + filename + <i>SFX</i>.<br/>
- Unless, of course, the options <code>&#8211;replace</code> or <code>&#8211;no-backup</code> are used. </p>
+ Unless, of course, the options <code>--replace</code> or <code>--no-backup</code> are used. </p>
 <p> When reading from stdin or doing a single file via the &#8216;-f&#8217; option, the output is dumped to stdout, unless redirected with -o FILE. </p>
 <p> Errors are always dumped to stderr </p>
 <h2>OPTIONS</h2>
@@ -28,29 +28,29 @@ description: "uncrustify – C, C++, C#, D, Java and Pawn source code beautifier
 <dd> Process the single file FILE</i>, sending output to stdout or the file specified with <code>-o</code>.</dd>
 <dt><code>-o</code><i> FILE</dt>
 <dd> Redirect output to FILE</i>.<br/>
- Use with <code>-f</code>, <code>&#8211;update-config</code>, <code>&#8211;update-config-with-doc</code>, <code>&#8211;universalindent</code>.</dd>
-<dt><code>&#8211;check</code></dt>
+ Use with <code>-f</code>, <code>--update-config</code>, <code>--update-config-with-doc</code>, <code>--universalindent</code>.</dd>
+<dt><code>--check</code></dt>
 <dd> Do not output the new text, instead verify that nothing changes when the file(s) are processed. The status of every file is printed to stderr. The exit code is EXIT_SUCCESS if there were no changes, EXIT_FAILURE otherwise.</dd>
 <dt><code>-F</code><i> FILE</dt>
 <dd> Read files to process from FILE</i>, one filename per line. If <i>FILE</i> is &#8216;-&#8216; then read filenames from standard input instead of a file.<br/>
  You can create this file using something like &#8216;<code>find . -name &quot;*.c&quot; &gt; list.txt</code>&#8216;.<br/>
  This cannot be combined with <code>-f</code>.</dd>
-<dt><code>&#8211;prefix</code><i> PFX</dt>
+<dt><code>--prefix</code><i> PFX</dt>
 <dd> Prepend PFX</i> to the output filename path.<br/>
- This cannot be combined with <code>-f</code>, <code>&#8211;replace</code>, or <code>&#8211;no-backup</code>.</dd>
-<dt><code>&#8211;suffix</code><i> SFX</dt>
+ This cannot be combined with <code>-f</code>, <code>--replace</code>, or <code>--no-backup</code>.</dd>
+<dt><code>--suffix</code><i> SFX</dt>
 <dd> Append SFX</i> to the output filename.<br/>
  The default is &#8216;.uncrustify&#8217; if neither <i>SFX</i> or <i>PFX</i> are specified.<br/>
- This cannot be combined with <code>-f</code>, <code>&#8211;replace</code>, or <code>&#8211;no-backup</code>.</dd>
-<dt><code>&#8211;frag</code><i></dt>
+ This cannot be combined with <code>-f</code>, <code>--replace</code>, or <code>--no-backup</code>.</dd>
+<dt><code>--frag</code><i></dt>
 <dd> Assume the input is a code fragment and the first line is properly indented.</dd>
-<dt></i><code>&#8211;replace</code></dt>
+<dt></i><code>--replace</code></dt>
 <dd> Replace source files (creates a backup).<br/>
- This cannot be combined with <code>-f</code>, <code>&#8211;prefix</code>, or <code>&#8211;suffix</code>.</dd>
-<dt><code>&#8211;no-backup</code></dt>
+ This cannot be combined with <code>-f</code>, <code>--prefix</code>, or <code>--suffix</code>.</dd>
+<dt><code>--no-backup</code></dt>
 <dd> Replace files, no backup. Useful if files are under source control<br/>
- This cannot be combined with <code>-f</code>, <code>&#8211;prefix</code>, or <code>&#8211;suffix</code>.</dd>
-<dt><code>&#8211;mtime</code></dt>
+ This cannot be combined with <code>-f</code>, <code>--prefix</code>, or <code>--suffix</code>.</dd>
+<dt><code>--mtime</code></dt>
 <dd> Preserve mtime on replaced files.</dd>
 <dt><code>-l</code></dt>
 <dd> Language override: C, CPP, D, CS, JAVA, PAWN, VALA, OC, OC+</dd>
@@ -60,19 +60,19 @@ description: "uncrustify – C, C++, C#, D, Java and Pawn source code beautifier
 <dd> Quiet mode &#8211; no output on stderr (<code>-L</code> will override)</dd></dl>
 <h3>Config/Help Options:</h3>
 <dl>
-<dt><code>-h</code> -? <code>&#8211;help</code> <code>&#8211;usage</code></dt>
+<dt><code>-h</code> -? <code>--help</code> <code>--usage</code></dt>
 <dd> Print this message and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the version and exit</dd>
-<dt><code>&#8211;show-config</code></dt>
+<dt><code>--show-config</code></dt>
 <dd> Print out option documentation and exit</dd>
-<dt><code>&#8211;update-config</code></dt>
+<dt><code>--update-config</code></dt>
 <dd> Output a new config file.</dd>
-<dt><code>&#8211;update-config-with-doc</code></dt>
+<dt><code>--update-config-with-doc</code></dt>
 <dd> Output a new config file with embedded usage comments.</dd>
-<dt><code>&#8211;universalindent</code></dt>
+<dt><code>--universalindent</code></dt>
 <dd> Output a config file for Universal Indent GUI.</dd>
-<dt><code>&#8211;detect</code></dt>
+<dt><code>--detect</code></dt>
 <dd> Detects the config from a source file. Use with &#8216;-f FILE&#8217;. Detection is currently fairly limited. </dd>
 </dl>
 <h3>Debug Options:</h3>
@@ -83,7 +83,7 @@ description: "uncrustify – C, C++, C#, D, Java and Pawn source code beautifier
 <dd> Set the log severity (see log_levels.h)</dd>
 <dt></i><code>-s</code></dt>
 <dd> Show the log severity in the logs</dd>
-<dt><code>&#8211;decode</code><i> FLAG</dt>
+<dt><code>--decode</code><i> FLAG</dt>
 <dd> Print FLAG</i> as text and exit </dd>
 </dl>
 <h2>EXAMPLES</h2>

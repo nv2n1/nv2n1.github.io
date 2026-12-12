@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-ipengine/"
 description: "ipengine – IPython parallel computing engine"
 ---
 
-<p> <code>ipengine &#8211; IPython parallel computing engine </code></p>
+<p> <code>ipengine -- IPython parallel computing engine </code></p>
 <h2>SYNOPSIS</h2>
 <p> <code>ipengine</code> [<i>options</i>] </p>
 <h2>DESCRIPTION</h2>

@@ -4,6 +4,7 @@ name: "beakerlib-virtualx"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-beakerlib-virtualx/"
+description: "BeakerLib - virtualX - Helpers for handling virtual X server"
 ---
 
 BeakerLib - virtualX - Helpers for handling virtual X server 

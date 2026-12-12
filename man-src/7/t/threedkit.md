@@ -23,7 +23,7 @@ description: "threedkit – a set of functions for 3D support."
 <dt><code>2.</code></dt>
 <dd>Assume that <code>TD_drawsolid</code> then calls <code>TD_drawmesh</code>. Here, each surface grid point is first <code>TD_translate</code>&#8216;d into a 2D screen point and stored in the <i>temp</i> array. There are obviously w(idth)*h(eight) points in the grid. </dd>
 <p> Following, each line from the 2D temp array is drawn on the screen. To draw the surface, the corner wishbone (two lines) from each grid square is drawn while advancing across and the down. After completing the scan, the furthest two edges of the surface must then be filled in, vis.:<br/>
-&nbsp;<wbr>_&nbsp;<wbr>_&nbsp;<wbr>_&nbsp;<wbr>_&nbsp;<wbr>_&nbsp;<wbr>_<br/>
+&nbsp;_&nbsp;_&nbsp;_&nbsp;_&nbsp;_&nbsp;_<br/>
  |_|_|_|_|_|_<br/>
  |_|_|_|_|_|_<br/>
  |_|_|_|_|_|_<br/>

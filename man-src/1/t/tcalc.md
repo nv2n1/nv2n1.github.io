@@ -16,32 +16,32 @@ description: "tcalc – The terminal calculator"
 <p> The calculator works with the decimal, hexadecimal, octal, and binary number systems. It automatically identifies hex numbers if entered with a preceding &quot;0x&quot; or &quot;0X&quot;, octal by preceding the number with a zero, binaries by preceding the number with &#8216;b&#8217; and decimals by absence of all of the above. Alternatively, the user can indicate the type of input by setting the &#8216;format&#8217; argument (See below). </p>
 <p> Math functions defined are:<br/>
  &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;<br/>
-&nbsp;<wbr>&nbsp;<wbr>acos(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Arc cosine of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>asin(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Arc sine of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>atan(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Arc tangent of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>atan2(y, x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Arc tangent of Y/X<br/>
-&nbsp;<wbr>&nbsp;<wbr>cos(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Cosine of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>sin(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Sine of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>tan(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Tangent of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>cosh(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Hyperbolic cosine of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>sinh(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Hyperbolic sine of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>tanh(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Hyperbolic tangent of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>acosh(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Hyperbolic arc cosine of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>asinh(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Hyperbolic arc sine of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>atanh(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Hyperbolic arc tangent of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>exp(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Exponential function of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>log(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Natural logarithm of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>log10(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Base-ten logarithm of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>pow(x, y)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>X to the power Y<br/>
-&nbsp;<wbr>&nbsp;<wbr>sqrt(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Square root of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>cbrt(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Cube root of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>ceil(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Smallest integral value not less than X<br/>
-&nbsp;<wbr>&nbsp;<wbr>floor(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Largest integer not greater than X<br/>
-&nbsp;<wbr>&nbsp;<wbr>fabs(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Absolute value of X<br/>
-&nbsp;<wbr>&nbsp;<wbr>round(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Round X to nearest integral value, rounding halfway cases away<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>from zero<br/>
-&nbsp;<wbr>&nbsp;<wbr>trunc(x)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Round X to the integral value in floating-point format nearest<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>but not larger in magnitude<br/>
+&nbsp;&nbsp;acos(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Arc cosine of X<br/>
+&nbsp;&nbsp;asin(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Arc sine of X<br/>
+&nbsp;&nbsp;atan(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Arc tangent of X<br/>
+&nbsp;&nbsp;atan2(y, x)&nbsp;&nbsp;&nbsp;&nbsp;Arc tangent of Y/X<br/>
+&nbsp;&nbsp;cos(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cosine of X<br/>
+&nbsp;&nbsp;sin(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sine of X<br/>
+&nbsp;&nbsp;tan(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tangent of X<br/>
+&nbsp;&nbsp;cosh(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hyperbolic cosine of X<br/>
+&nbsp;&nbsp;sinh(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hyperbolic sine of X<br/>
+&nbsp;&nbsp;tanh(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hyperbolic tangent of X<br/>
+&nbsp;&nbsp;acosh(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hyperbolic arc cosine of X<br/>
+&nbsp;&nbsp;asinh(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hyperbolic arc sine of X<br/>
+&nbsp;&nbsp;atanh(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Hyperbolic arc tangent of X<br/>
+&nbsp;&nbsp;exp(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Exponential function of X<br/>
+&nbsp;&nbsp;log(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Natural logarithm of X<br/>
+&nbsp;&nbsp;log10(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Base-ten logarithm of X<br/>
+&nbsp;&nbsp;pow(x, y)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X to the power Y<br/>
+&nbsp;&nbsp;sqrt(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Square root of X<br/>
+&nbsp;&nbsp;cbrt(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cube root of X<br/>
+&nbsp;&nbsp;ceil(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Smallest integral value not less than X<br/>
+&nbsp;&nbsp;floor(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Largest integer not greater than X<br/>
+&nbsp;&nbsp;fabs(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Absolute value of X<br/>
+&nbsp;&nbsp;round(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Round X to nearest integral value, rounding halfway cases away<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;from zero<br/>
+&nbsp;&nbsp;trunc(x)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Round X to the integral value in floating-point format nearest<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;but not larger in magnitude<br/>
  These functions can be called within a formula. to have a printout of the above list, use the &quot;-m&quot; or &quot;&#8211;math&quot; flags (see below). </p>
 <p> The free mode:<br/>
  &#8212;&#8212;&#8212;&#8212;&#8211;<br/>

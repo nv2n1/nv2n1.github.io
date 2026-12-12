@@ -4,6 +4,7 @@ name: "blk_fetch_request"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_fetch_request/"
+description: "blk_fetch_request - fetch a request from a request queue"
 ---
 
 blk_fetch_request - fetch a request from a request queue
@@ -15,7 +16,7 @@ blk_fetch_request - fetch a request from a request queue
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>request queue to fetch a request from</dd></dl>
+<dl><dd>request queue to fetch a request from</dd></dl>
 
 <h2>Description</h2>
 

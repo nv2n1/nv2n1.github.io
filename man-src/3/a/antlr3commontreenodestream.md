@@ -41,11 +41,11 @@ description: "include/antlr3commontreenodestream.h –"
 <p> Referenced by antlr3CommonTreeNodeStreamNew(), and reset().</p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_COMMON_TREE_NODE_STREAM_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_COMMON_TREE_NODE_STREAM</code>&quot;</p>
+<p>&nbsp;&nbsp;<code>ANTLR3_COMMON_TREE_NODE_STREAM</code>&quot;</p>
 <h3>typedef struct <code>ANTLR3_TREE_NODE_STREAM_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_TREE_NODE_STREAM</code>&quot;</p>
+<p>&nbsp;&nbsp;<code>ANTLR3_TREE_NODE_STREAM</code>&quot;</p>
 <h3>typedef struct <code>ANTLR3_TREE_WALK_STATE_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_TREE_WALK_STATE</code>&quot; </p>
+<p>&nbsp;&nbsp;<code>ANTLR3_TREE_WALK_STATE</code>&quot; </p>
 <p> This structure is used to save the state information in the treenodestream when walking ahead with cyclic DFA or for syntactic predicates, we need to record the state of the tree node stream. This class wraps up the current state of the CommonTreeNodeStream. Calling <code>mark()</code> will push another of these on the markers stack.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for ANTLR3C from the source code. </p>

@@ -4,6 +4,7 @@ name: "stdexperimentalmin"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalmin/"
+description: "std::experimental::min - std::experimental::min"
 ---
 
 std::experimental::min - std::experimental::min

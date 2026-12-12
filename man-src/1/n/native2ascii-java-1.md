@@ -19,7 +19,7 @@ native2ascii[options][inputfile[outputfile]]
 <p> If <i>outputfile</i> is omitted, standard output is used for output. If, in addition, <i>inputfile</i> is omitted, standard input is used for input. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>-reverse </dt>
 <dd> <p> Perform the reverse operation: Convert a file encoded in ISO-8859-1 with Unicode escapes to a file in any character encoding supported by the Java runtime environment. <br/>
@@ -36,4 +36,4 @@ native2ascii[options][inputfile[outputfile]]
  </dd></dl>
 </dl>
 <p> <br/>
-&nbsp;<wbr> </p>
+&nbsp; </p>

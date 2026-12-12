@@ -22,9 +22,9 @@ std::messages_byname&lt;wchar_t&gt; wide string message catalog access </p>
 catalog std::messages_base&lt;CharT&gt;::catalog<br/>
 string_type std::basic_string&lt;CharT&gt;</p>
 <h2>Member functions</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a new messages_byname facet<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a new messages_byname facet<br/>
 constructor <i>(public member function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;destroys a messages_byname facet<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;destroys a messages_byname facet<br/>
 destructor <i>(protected member function)</i> </p>
 <p>&nbsp;std::messages_byname::messages_byname </p>
 <p>explicit messages_byname( const char* name, std::size_t refs = 0 );<br/>
@@ -47,21 +47,21 @@ string_type std::basic_string&lt;charT&gt;</p>
 <p>Member name Type<br/>
 id (static) std::locale::id</p>
 <h2>Member functions</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;invokes do_open<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;invokes do_open<br/>
 open <i>(public member function of std::messages&lt;CharT&gt;)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;invokes do_get<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;invokes do_get<br/>
 get <i>(public member function of std::messages&lt;CharT&gt;)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;invokes do_close<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;invokes do_close<br/>
 close <i>(public member function of std::messages&lt;CharT&gt;)</i></p>
 <h2>Protected member functions</h2>
 <p>do_open opens a named message catalog<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::messages&lt;CharT&gt;)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::messages&lt;CharT&gt;)</i><br/>
 <code>[virtual]</code> </p>
 <p>do_get retrieves a message from an open message catalog<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::messages&lt;CharT&gt;)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::messages&lt;CharT&gt;)</i><br/>
 <code>[virtual]</code> </p>
 <p>do_close closes a message catalog<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::messages&lt;CharT&gt;)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::messages&lt;CharT&gt;)</i><br/>
 <code>[virtual]</code></p>
 <h2>Example</h2>
 <p>// Run this code </p>
@@ -94,12 +94,12 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;&quot;No match&quot; Keine Übereinstimmung<br/>
-&nbsp;<wbr>&nbsp;&quot;Memory exhausted&quot; Speicher erschöpft<br/>
-&nbsp;<wbr>&nbsp;&quot;No match&quot; Pas de concordance<br/>
-&nbsp;<wbr>&nbsp;&quot;Memory exhausted&quot; Mémoire épuisée<br/>
-&nbsp;<wbr>&nbsp;&quot;No match&quot; 照合しません<br/>
-&nbsp;<wbr>&nbsp;&quot;Memory exhausted&quot; メモリーが足りません</p>
+<p>&nbsp;&nbsp;&quot;No match&quot; Keine Übereinstimmung<br/>
+&nbsp;&nbsp;&quot;Memory exhausted&quot; Speicher erschöpft<br/>
+&nbsp;&nbsp;&quot;No match&quot; Pas de concordance<br/>
+&nbsp;&nbsp;&quot;Memory exhausted&quot; Mémoire épuisée<br/>
+&nbsp;&nbsp;&quot;No match&quot; 照合しません<br/>
+&nbsp;&nbsp;&quot;Memory exhausted&quot; メモリーが足りません</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;implements retrieval of strings from message catalogs<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;implements retrieval of strings from message catalogs<br/>
 messages <i>(class template)</i> </p>

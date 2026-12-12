@@ -15,7 +15,7 @@ description: "gnutls_ecc_curve_list – API function"
 <h2>ARGUMENTS</h2>
 <dl>
 <dt> void</dt>
-<dd></dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> Get the list of supported elliptic curves. </p>
 <p> This function is not thread safe.</p>

@@ -27,8 +27,7 @@ xscreensaver-demo
 <p> The easiest way to configure <i>xscreensaver</i> is to simply run the <code><a href="/docs/linux/man/1-xscreensaver-demo/">xscreensaver-demo</a></code>(1) program, and change the settings through the GUI. The rest of this manual page describes lower level ways of changing settings. </p>
 <p> I&#8217;ll repeat that because it&#8217;s important: </p>
 <dl>
-<dt>
-</dt><dd> The easy way to configure xscreensaver is to run the <code><a href="/docs/linux/man/1-xscreensaver-demo/">xscreensaver-demo</a></code>(1) program. You shouldn&#8217;t need to know any of the stuff described in <i>this</i> manual unless you are trying to do something tricky, like customize xscreensaver for site-wide use or something.</dd></dl>
+<dd> The easy way to configure xscreensaver is to run the <code><a href="/docs/linux/man/1-xscreensaver-demo/">xscreensaver-demo</a></code>(1) program. You shouldn&#8217;t need to know any of the stuff described in <i>this</i> manual unless you are trying to do something tricky, like customize xscreensaver for site-wide use or something.</dd></dl>
 <p> Options to <i>xscreensaver</i> are stored in one of two places: in a <i>.xscreensaver</i> file in your home directory; or in the X resource database. If the <i>.xscreensaver</i> file exists, it overrides any settings in the resource database. </p>
 <p> The syntax of the <i>.xscreensaver</i> file is similar to that of the <i>.Xdefaults</i> file; for example, to set the <i>timeout</i> parameter in the <i>.xscreensaver</i> file, you would write the following: </p>
 <pre>
@@ -261,8 +260,7 @@ echo 176 &gt; /proc/sys/kernel/sysrq
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> Note that this option specifies only the <i>default</i> visual that will be used: the visual used may be overridden on a program-by-program basis. See the description of the <code>programs</code> resource, below.</dd></dl>
+<dd> Note that this option specifies only the <i>default</i> visual that will be used: the visual used may be overridden on a program-by-program basis. See the description of the <code>programs</code> resource, below.</dd></dl>
 <dt><code>installColormap</code> (class <code>Boolean</code>)</dt>
 <dd> On PseudoColor (8-bit) displays, install a private colormap while the screensaver is active, so that the graphics hacks can get as many colors as possible. This is the default. (This only applies when the screen&#8217;s default visual is being used, since non-default visuals get their own colormaps automatically.) This can also be overridden on a per-hack basis: see the discussion of the <code>default-n</code> name in the section about the <code>programs</code> resource. </dd>
 <p> This does nothing if you have a TrueColor (16-bit or deeper) display. (Which, in this century, you do.)</p>
@@ -331,8 +329,7 @@ echo 176 &gt; /proc/sys/kernel/sysrq
 <p> If the display has multiple screens, then a different program will be run for each screen. (All screens are blanked and unblanked simultaneously.) </p>
 <p> Note that you must escape the newlines; here is an example of how you might set this in your <i>~/.xscreensaver</i> file: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 programs:  \
        qix -root                          
@@ -345,8 +342,7 @@ programs:  \
 </pre>
 </dd></dl>
 <dl>
-<dt>
-</dt><dd> Make sure your <code>$PATH</code> environment variable is set up correctly <i>before</i> xscreensaver is launched, or it won&#8217;t be able to find the programs listed in the <i>programs</i> resource. </dd>
+<dd> Make sure your <code>$PATH</code> environment variable is set up correctly <i>before</i> xscreensaver is launched, or it won&#8217;t be able to find the programs listed in the <i>programs</i> resource. </dd>
 <p> To use a program as a screensaver, two things are required: that that program draw on the root window (or be able to be configured to draw on the root window); and that that program understand &quot;virtual root&quot; windows, as used by virtual window managers such as <code>tvtwm</code>(1). (Generally, this is accomplished by just including the <i>&quot;vroot.h&quot;</i> header file in the program&#8217;s source.) </p>
 <p> <code>Visuals:</code> </p>
 <p> Because xscreensaver was created back when dinosaurs roamed the earth, it still contains support for some things you&#8217;ve probably never seen, such as 1-bit monochrome monitors, grayscale monitors, and monitors capable of displaying only 8-bit colormapped images. </p>
@@ -359,8 +355,7 @@ programs:  \
 </pre>
 </dl>
 <dl>
-<dt>
-</dt><dd> More generally, you can specify the kind of visual that should be used for the window on which the program will be drawing. For example, if one program works best if it has a colormap, but another works best if it has a 24-bit visual, both can be accommodated: </dd>
+<dd> More generally, you can specify the kind of visual that should be used for the window on which the program will be drawing. For example, if one program works best if it has a colormap, but another works best if it has a 24-bit visual, both can be accommodated: </dd>
 <pre>
        PseudoColor: cmap-program  -root   
 \
@@ -369,8 +364,7 @@ programs:  \
 </pre>
 </dl>
 <dl>
-<dt>
-</dt><dd> In addition to the symbolic visual names described above (in the discussion of the <i>visualID</i> resource) one other visual name is supported in the <i>programs</i> list:</dd>
+<dd> In addition to the symbolic visual names described above (in the discussion of the <i>visualID</i> resource) one other visual name is supported in the <i>programs</i> list:</dd>
 <dl>
 <dl>
 <dt><code>default-n</code></dt>

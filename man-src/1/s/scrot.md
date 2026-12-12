@@ -15,32 +15,32 @@ description: "scrot – capture a screenshot using imlib2"
 <p> <code>scrot</code> is a screen capture utility using the <code>imlib2</code> library to aquire and save images. <code>scrot</code> has a few options, detailed below. Specify [file] as the filename to save the screenshot to. If [file] is not specified, a date-stamped file will be dropped in the current directory.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> display help output and exit.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> output version information and exit.</dd>
-<dt><code>-b, &#8211;border</code></dt>
+<dt><code>-b, --border</code></dt>
 <dd> When selecting a window, grab wm border too</dd>
-<dt><code>-c, &#8211;count</code></dt>
+<dt><code>-c, --count</code></dt>
 <dd> Display a countdown when used with delay.</dd>
-<dt><code>-d, &#8211;delay NUM</code></dt>
+<dt><code>-d, --delay NUM</code></dt>
 <dd> Wait NUM seconds before taking a shot.</dd>
-<dt><code>-e, &#8211;exec APP</code></dt>
+<dt><code>-e, --exec APP</code></dt>
 <dd> Exec APP on the saved image.</dd>
-<dt><code>-q, &#8211;quality NUM</code></dt>
+<dt><code>-q, --quality NUM</code></dt>
 <dd> Image quality (1-100) high value means high size, low compression. Default: 75. (Effect differs depending on file format chosen).</dd>
-<dt><code>-m, &#8211;multidisp</code></dt>
+<dt><code>-m, --multidisp</code></dt>
 <dd> For multiple heads, grab shot from each and join them together.</dd>
-<dt><code>-s, &#8211;select</code></dt>
+<dt><code>-s, --select</code></dt>
 <dd> Interactively select a window or rectangle with the mouse.</dd>
-<dt><code>-u, &#8211;focused</code></dt>
+<dt><code>-u, --focused</code></dt>
 <dd> Use the currently focused window.</dd>
-<dt><code>-t, &#8211;thumb NUM</code></dt>
+<dt><code>-t, --thumb NUM</code></dt>
 <dd> generate thumbnail too. NUM is the percentage of the original size for the thumbnail to be.</dd>
-<dt><code>-z, &#8211;silent</code></dt>
+<dt><code>-z, --silent</code></dt>
 <dd> prevent beeping.</dd></dl>
 <h2>SPECIAL STRINGS</h2>
-<p> Both the <code>&#8211;exec</code> and <code>filename</code> parameters can take format specifiers that are expanded by scrot when encountered. There are two types of format specifier. Characters preceded by a &#8216;%&#8217; are interpretted by strftime(2). See man strftime for examples. These options may be used to refer to the current date and time. The second kind are internal to scrot and are prefixed by &#8216;$&#8217; The following specifiers are recognised: </p>
+<p> Both the <code>--exec</code> and <code>filename</code> parameters can take format specifiers that are expanded by scrot when encountered. There are two types of format specifier. Characters preceded by a &#8216;%&#8217; are interpretted by strftime(2). See man strftime for examples. These options may be used to refer to the current date and time. The second kind are internal to scrot and are prefixed by &#8216;$&#8217; The following specifiers are recognised: </p>
 <p> <code>$f</code> image path/filename (ignored when used in the filename)<br/>
  <code>$n</code> image name (ignored when used in the filename)<br/>
  <code>$s</code> image size (bytes) (ignored when used in the filename)<br/>

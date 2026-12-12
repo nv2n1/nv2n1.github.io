@@ -4,6 +4,7 @@ name: "netdev_alloc_frag"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netdev_alloc_frag/"
+description: "netdev_alloc_frag - allocate a page fragment"
 ---
 
 netdev_alloc_frag - allocate a page fragment
@@ -15,7 +16,7 @@ netdev_alloc_frag - allocate a page fragment
 <h2>Arguments</h2>
 
 <i>fragsz</i>
-<dl><dd></dd><dd>fragment size</dd></dl>
+<dl><dd>fragment size</dd></dl>
 
 <h2>Description</h2>
 

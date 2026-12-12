@@ -20,10 +20,10 @@ CURLcode curl_easy_setopt(CURL *handle, CURLOPT_CONV_TO_NETWORK_FUNCTION,
 <p> <code>CURLOPT_CONV_TO_NETWORK_FUNCTION</code> converts from host encoding to the network encoding. It is used when commands or ASCII data are sent over the network. </p>
 <p> If you set a callback pointer to NULL, or don&#8217;t set it at all, the built-in libcurl iconv functions will be used. If HAVE_ICONV was not defined when libcurl was built, and no callback has been established, conversion will return the CURLE_CONV_REQD error code. </p>
 <p> If HAVE_ICONV is defined, CURL_ICONV_CODESET_OF_HOST must also be defined. For example: </p>
-<p>&nbsp;<wbr>#define CURL_ICONV_CODESET_OF_HOST&nbsp;<wbr>&quot;IBM-1047&quot; </p>
+<p>&nbsp;#define CURL_ICONV_CODESET_OF_HOST&nbsp;&quot;IBM-1047&quot; </p>
 <p> The iconv code in libcurl will default the network and UTF8 codeset names as follows: </p>
-<p>&nbsp;<wbr>#define CURL_ICONV_CODESET_OF_NETWORK&nbsp;<wbr>&quot;ISO8859-1&quot; </p>
-<p>&nbsp;<wbr>#define CURL_ICONV_CODESET_FOR_UTF8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;UTF-8&quot; </p>
+<p>&nbsp;#define CURL_ICONV_CODESET_OF_NETWORK&nbsp;&quot;ISO8859-1&quot; </p>
+<p>&nbsp;#define CURL_ICONV_CODESET_FOR_UTF8&nbsp;&nbsp;&nbsp;&quot;UTF-8&quot; </p>
 <p> You will need to override these definitions if they are different on your system.</p>
 <h2>Default</h2>
 <p>NULL</p>

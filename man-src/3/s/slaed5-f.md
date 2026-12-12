@@ -25,7 +25,7 @@ description: "slaed5.f –"
  D(i) &lt; D(j) for i &lt; j .
  We also assume RHO &gt; 0 and that the Euclidean norm of the vector
  Z is one.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>I</i> </dd>
@@ -47,7 +47,7 @@ description: "slaed5.f –"
 <p><i>DLAM</i> </p>
 <pre> DLAM is REAL
  The computed lambda_I, the I-th updated eigenvalue.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -4,6 +4,7 @@ name: "stdexperimentalshuffle"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalshuffle/"
+description: "std::experimental::shuffle - std::experimental::shuffle"
 ---
 
 std::experimental::shuffle - std::experimental::shuffle
@@ -39,6 +40,6 @@ Linear in the distance between first and last.
 
 random_shuffle 
 shuffle randomly re-orders elements in a range 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(until C++17)</i> 
 <i>(C++11)</i> 

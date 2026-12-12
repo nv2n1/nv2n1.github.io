@@ -31,7 +31,7 @@ description: "clasyf.f –"
  CLASYF is an auxiliary routine called by CSYTRF. It uses blocked code
  (calling Level 3 BLAS) to update the submatrix A11 (if UPLO = 'U') or
  A22 (if UPLO = 'L').</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -88,7 +88,7 @@ description: "clasyf.f –"
  &gt; 0: if INFO = k, D(k,k) is exactly zero. The factorization
  has been completed, but the block diagonal matrix D is
  exactly singular.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

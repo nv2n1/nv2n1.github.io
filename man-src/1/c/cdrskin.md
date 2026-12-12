@@ -68,13 +68,13 @@ description: "cdrskin – burns preformatted data to CD, DVD, and BD via libburn
  <code>Note:</code> Option -multi might make DVD media unreadable in some DVD-ROM drives. Best reader compatibility is achieved without it (i.e. by single session media).</p>
 <h3><code>Overwriteable DVD or BD Media:</code></h3>
 <p> Currently types DVD+RW, DVD-RW, DVD-RAM and BD-RE can be overwritten via cdrskin.<br/>
- Option -audio is not allowed. Only one track is allowed. Option -multi cannot mark a recognizable end of overwriteable media. Therefore -multi is banned unless ISO-9660 images shall be expandable by help of option <code>&#8211;grow_overwriteable_iso .</code> Without this option or without an ISO-9660 filesystem image present on media, -toc does not return information about the media content and media get treated as blank regardless wether they hold data or not.<br/>
+ Option -audio is not allowed. Only one track is allowed. Option -multi cannot mark a recognizable end of overwriteable media. Therefore -multi is banned unless ISO-9660 images shall be expandable by help of option <code>--grow_overwriteable_iso .</code> Without this option or without an ISO-9660 filesystem image present on media, -toc does not return information about the media content and media get treated as blank regardless wether they hold data or not.<br/>
  Currently there is no difference between -sao and -tao. If ever, then -tao will be the mode which preserves the current behavior. </p>
 <p> DVD+RW and DVD-RAM media need no special initial formatting. They offer a single continuous data area for blockwise random access. BD-RE need explicit formatting before use. See <code>blank=as_needed</code> or blank=format_defectmgt .<br/>
  DVD-RW are sold in state &quot;Sequential Recording&quot;. To become suitable for the Overwriteable DVD recording model they need to get formatted to state &quot;Restricted Overwrite&quot;. Then they behave much like DVD+RW. This formatting can be done by option <code>blank=format_overwrite .</code><br/>
  Several programs like dvd+rw-format, cdrecord, wodim, or cdrskin can bring a DVD-RW out of overwriteable state so that it has to be formatted again. If in doubt, just give it a try.</p>
 <h3><code>Drive preparation and addressing:</code></h3>
-<p> The drives, CD, DVD, or BD burners, are accessed via addresses which are specific to libburn and the operating system. Those addresses get listed by a run of <code>cdrskin &#8211;devices</code> or <code>cdrskin &#8211;device_links</code>.<br/>
+<p> The drives, CD, DVD, or BD burners, are accessed via addresses which are specific to libburn and the operating system. Those addresses get listed by a run of <code>cdrskin --devices</code> or <code>cdrskin --device_links</code>.<br/>
  On Linux, they are device files which traditionally do not offer w-permissions for normal users. Because libburn needs rw-permission, it might be only the <code>superuser</code> who is able to get this list without further precautions.<br/>
  It is consensus that <code>chmod a+rw /dev/sr0</code> or <code>chmod a+rw /dev/hdc</code> is less security sensitive than chmod u+s,a+x /usr/bin/cdrskin. The risk for the drive is somewhat higher but the overall system is much less at stake. Consider to restrict rw-access to a single group which bundles the users who are allowed to use the burner drive (like group &quot;floppy&quot;).<br/>
  For drive permission examples on Linux, FreeBSD, and Solaris, see cdrskin/README. </p>
@@ -83,7 +83,7 @@ description: "cdrskin – burns preformatted data to CD, DVD, and BD via libburn
  See option -scanbus for getting a list of cdrecord style addresses.<br/>
  Further are accepted: links to libburn-suitable device files, device files which have the same major and minor device number, and device files which have the same SCSI address parameters (e.g. /dev/sg0). </p>
 <h3><code>Emulated drives:</code></h3>
-<p> Option <code>&#8211;allow_emulated_drives</code> enables addressing of pseudo-drives which get emulated on top of filesystem objects. Regular data files and block devices result in pseudo-drives which behave much like DVD-RAM. If the given address does not exist yet but its directory exists, then it gets created as regular file. Other file types like character devices or pipes result in pseudo-drives which behave much like blank DVD-R. The target file address is given after prefix &quot;stdio:&quot;.<br/>
+<p> Option <code>--allow_emulated_drives</code> enables addressing of pseudo-drives which get emulated on top of filesystem objects. Regular data files and block devices result in pseudo-drives which behave much like DVD-RAM. If the given address does not exist yet but its directory exists, then it gets created as regular file. Other file types like character devices or pipes result in pseudo-drives which behave much like blank DVD-R. The target file address is given after prefix &quot;stdio:&quot;.<br/>
  E.g.: dev=stdio:/tmp/my_pseudo_drive<br/>
  Addresses of the form &quot;stdio:/dev/fd/&lt;number&gt;&quot; are treated special. The number is read literally and used as open file descriptor. With dev=&quot;stdio:/dev/fd/1&quot; the normal standard output of the program is redirected to stderr and the stream data of a burn run will appear on stdout.<br/>
  Not good for terminals ! Redirect it.<br/>
@@ -91,7 +91,7 @@ description: "cdrskin – burns preformatted data to CD, DVD, and BD via libburn
  Note: &#8211;allow_emulated_drives is restricted to stdio:/dev/null if cdrskin is run by the <code>superuser</code> or if it has changed user identity via the <code>setuid</code> bit of its access permissions. The ban for the superuser can be lifted by a skillfully created file. See section FILES below. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show non-cdrecord compatible options.</dd>
 <dt><code>-help</code></dt>
 <dd> Show cdrecord compatible options.<br/>
@@ -114,8 +114,7 @@ description: "cdrskin – burns preformatted data to CD, DVD, and BD via libburn
  This leaves unformatted DVD-RW in unformatted blank state. To format DVD-RW use blank=format_overwriteable. Blank unformatted BD-R stay unformatted.<br/>
  (Note: blank=as_needed is not an original cdrecord option.)</dd>
 <dt>The following blank types are specific to particular media familes. Use them if special features are desired.</dt>
-<dd>
-</dd><dt>all</dt>
+<dt>all</dt>
 <dd> Blank an entire CD-RW or an unformatted DVD-RW. (See also &#8211;prodvd_cli_compatible, &#8211;grow_overwriteable_iso)</dd>
 <dt>fast</dt>
 <dd> Minimally blank an entire CD-RW or blank an unformatted DVD-RW. (See also &#8211;prodvd_cli_compatible, &#8211;grow_overwriteable_iso)</dd>
@@ -206,7 +205,7 @@ description: "cdrskin – burns preformatted data to CD, DVD, and BD via libburn
 <dd> Set a comma separated list of index start address numbers for the next track. This applies to CD SAO sessions only.<br/>
  The addresses count sectors from the start of the next track. The first number is for index 1 and must be 0. The following numbers have to be larger than their respective predecessors. Up to 99 numbers are allowed.<br/>
  Sector numbers are computed from Min:Sec:Frame addresses by </dd>
-<p>&nbsp;<wbr>Sector&nbsp;<wbr>=&nbsp;<wbr>((Min*60)+Sec)*75+Frame<br/>
+<p>&nbsp;Sector&nbsp;=&nbsp;((Min*60)+Sec)*75+Frame<br/>
  E.g.: &quot;0,7512,20408&quot; sets index 2 to 01:40:12 and index 3 to 04:32:08.</p>
 <dt><code>-inq</code></dt>
 <dd> Print the identification of the drive and then exit.</dd>
@@ -244,7 +243,7 @@ description: "cdrskin – burns preformatted data to CD, DVD, and BD via libburn
  The following sessions can only be written in -tao mode. -multi is prohibited with DVD-R[W] DAO write mode and on DVD-R DL media. Option &#8211;prodvd_cli_compatible eventually makes -multi tolerable but cannot make it work.<br/>
  In order to have all filesystem content accessible, the eventual ISO-9660 filesystem of a follow-up session needs to be prepared in a special way by the filesystem formatter program. mkisofs and genisoimage expect particular info about the situation which can be retrieved by cdrskin option -msinfo.<br/>
  To retrieve an archive file which was written as follow-up session, you may use option -toc to learn about the &quot;lba&quot; of the desired track number. This lba is the address of the 2048 byte block where the archive begins.<br/>
- With overwriteable DVD or BD media, -multi cannot mark the end of the session. So when adding a new session this end has to be determined from the payload. Currently only ISO-9660 filesystems can be used that way. See option <code>&#8211;grow_overwriteable_iso</code> for lifting the ban on -multi.<br/>
+ With overwriteable DVD or BD media, -multi cannot mark the end of the session. So when adding a new session this end has to be determined from the payload. Currently only ISO-9660 filesystems can be used that way. See option <code>--grow_overwriteable_iso</code> for lifting the ban on -multi.<br/>
  Note: -multi might make DVD media unreadable in some DVD-ROM drives.</dd>
 <dt><code>-nocopy</code></dt>
 <dd> Create subsequent tracks with permission for a single level of copies. I.e. those copies would then be marked by -scms as offering no permission for further copies.</dd>
@@ -324,13 +323,13 @@ description: "cdrskin – burns preformatted data to CD, DVD, and BD via libburn
  This option works even if stdin is not among the track sources. If no process is piping in, then the Enter key of your terminal will act as trigger for cdrskin. Note that this input line will not be consumed by cdrskin if stdin is not among the track sources. It will end up as shell command, usually.</dd></dl>
 <p> Alphabetical list of options which are genuine to cdrskin and intended for normal use:</p>
 <dl>
-<dt><code>&#8211;adjust_speed_to_drive</code></dt>
+<dt><code>--adjust_speed_to_drive</code></dt>
 <dd> Curb explicitly given speed= values to the maximum which is announced by the drive for the loaded media. By default, such an adjustment is only made with pseudo-speeds 0 and -1 whereas speed settings &gt; 0 are sent unchanged to the drive which will then choose an appropriate speed on its own.</dd>
-<dt><code>&#8211;allow_emulated_drives</code></dt>
+<dt><code>--allow_emulated_drives</code></dt>
 <dd> Enable drive addresses of the form dev=stdio:&lt;path&gt;. See above, paragraph &quot;Drive preparation and addressing&quot;.</dd>
-<dt><code>&#8211;allow_setuid</code></dt>
+<dt><code>--allow_setuid</code></dt>
 <dd> Disable the loud warning about insecure discrepance between login user and effective user which indicates application of chmod u+s to the program binary. One should not do this chmod u+s , but it is an old cdrecord tradition.</dd>
-<dt><code>&#8211;any_track</code></dt>
+<dt><code>--any_track</code></dt>
 <dd> Allow source_addresses to begin with &quot;-&quot; (plus further characters) or to contain a &quot;=&quot; character. By default such arguments are seen as misspelled options. It is nevertheless not possible to use one of the options listed with &#8211;list_ignored_options.</dd>
 <dt><code>assert_write_lba=</code><i>block_number</i><code>|</code><i>byte_address</i></dt>
 <dd> Abort if the write address given with this option is not the same as predicted immediately before the write session starts. This option can ensure that a start address which was presumed by a formatter like mkisofs -C is really used by the drive for writing. assert_write_lba=0 effectively demands blank media and excludes appendables.<br/>
@@ -338,14 +337,14 @@ description: "cdrskin – burns preformatted data to CD, DVD, and BD via libburn
 <dt><code>cd_start_tno=</code><i>number</i></dt>
 <dd> Set the number which shall be written as CD track number with the first track of the session. The following tracks will then get written with consecutive CD track numbers. The resulting number of the last track must not exceed 99. The lowest possible start number is 1, which is also the default.<br/>
  This setting applies only to CD SAO writing. It overrides the track number settings caused by options cuefile= or input_sheet_v07t=.</dd>
-<dt><code>&#8211;demand_a_drive</code></dt>
+<dt><code>--demand_a_drive</code></dt>
 <dd> Exit with a nonzero value if no drive can be found during a bus scan.</dd>
-<dt><code>&#8211;devices</code></dt>
+<dt><code>--devices</code></dt>
 <dd> List the device file addresses of all accessible CD drives. In order to get listed, a drive has to offer rw-permission for the cdrskin user and it may not be busy. The superuser should be able to see all idle drives listed and busy drives reported as &quot;SORRY&quot; messages.<br/>
  Each available drive gets listed by a line containing the following fields:<br/>
  Number dev=&#8217;Devicefile&#8217; rw-Permissions : &#8216;Vendor&#8217; &#8216;Model&#8217;<br/>
  Number and Devicefile can both be used with option dev=, but number is volatile (numbering changes if drives become busy).</dd>
-<dt><code>&#8211;device_links</code></dt>
+<dt><code>--device_links</code></dt>
 <dd> Like &#8211;devices, but presenting the drives with addresses of symbolic links which point to the actual device files.<br/>
  Modern GNU/Linux systems may shuffle drive addresses from boot to boot. The udev daemon is supposed to create links which always point to the same drive, regardless of its system address. Option &#8211;device_links shows the addresses of such links if they begin by &quot;/dev/dvd&quot; or &quot;/dev/cd&quot;. Precedence is: &quot;dvdrw&quot;, &quot;cdrw&quot;, &quot;dvd&quot;, &quot;cdrom&quot;, &quot;cd&quot;.</dd>
 <dt><code>direct_write_amount=</code><i>size</i></dt>
@@ -364,84 +363,84 @@ description: "cdrskin – burns preformatted data to CD, DVD, and BD via libburn
  Two alias names for cdrskin are predefined with default fallback programs:<br/>
  <code>unicord</code> implies fallback_program=cdrecord<br/>
  <code>codim</code> implies fallback_program=wodim</dd>
-<dt><code>&#8211;four_channel</code></dt>
+<dt><code>--four_channel</code></dt>
 <dd> Indicate for subsequent tracks that they were mastered with four channels.</dd>
 <dt><code>fifo_start_at=</code><i>size</i></dt>
 <dd> Do not wait for full fifo but start burning as soon as the given number of bytes is read. This option may be helpful to bring the average throughput near to the maximum throughput of a drive. A large fs= and a small fifo_start_at= combine a quick burn start and a large savings buffer to compensate for temporary lack of source data. At the beginning of burning, the software protection against buffer underun is as weak as the size of fifo_start_at= . So it is best if the drive offers hardware protection which is enabled automatically if not driveropts=noburnfree is given.</dd>
-<dt><code>&#8211;grow_overwriteable_iso</code></dt>
+<dt><code>--grow_overwriteable_iso</code></dt>
 <dd> Enable emulation of multi-session writing on overwriteable media which contain an ISO-9660 filesystem. This emulation is learned from growisofs -M but adapted to the usage model of<br/>
  <code>cdrskin -msinfo </code><br/>
- <code>mkisofs -C -M | cdrskin -waiti [-multi] &#8211;</code><br/>
+ <code>mkisofs -C -M | cdrskin -waiti [-multi] --</code><br/>
  &#8211;grow_overwriteable_iso does not hamper the use of true multi-session media. I.e. it is possible to use the same cdrskin options with both kinds of media and to achieve similar results if ISO-9660 filesystem images are to be written. This option implies option -isosize and therefore demands that the track source is a ISO-9660 filesystem image.<br/>
  With overwriteable media and no option blank=fast|all present it expands an eventual ISO-9660 filesystem on media. It is assumed that this image&#8217;s inner size description points to the end of the valuable data. Overwriteable media with a recognizable ISO-9660 size will be regarded as appendable rather than as blank. I.e. options -msinfo and -toc will work. -toc will always show a single session with its size increasing with every added mkisofs image.<br/>
  If not overridden by option write_start_address=, the track with the new image will be placed behind the end of the old one. One may use option assert_write_lba= to make sure that media state and mkisofs job do match.<br/>
  &#8211;grow_overwriteable_iso causes option blank=fast|all to invalidate an eventual ISO-9660 image by altering the first few bytes of block 16 on overwriteable media. Option -multi is tolerated in order not to hamper true multi-session media.<br/>
  An equivalent of growisofs -Z for overwriteable media is:<br/>
- <code>mkisofs | cdrskin &#8211;grow_overwriteable_iso blank=fast [-multi] &#8211;</code><br/>
+ <code>mkisofs | cdrskin --grow_overwriteable_iso blank=fast [-multi] --</code><br/>
  With multi-session DVD, blank=fast will act like dvd+rw-format -blank=full .<br/>
  growisofs -dvd-compat is roughly equivalent to cdrskin without option -multi.</dd>
 <dt><code>input_sheet_v07t=</code><i>path</i></dt>
 <dd> Read CD-TEXT definitions from a Sony Input Sheet version 0.7T. Up to eight or seven such sheets can be read by multiple input_sheet_v07t= options. Each will define a CD-TEXT language block.<br/>
  The information in such a sheet is given by text lines of the following form: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>purpose specifier&nbsp;<wbr>[whitespace]&nbsp;<wbr>=&nbsp;<wbr>[whitespace]&nbsp;<wbr>content text<br/>
+<p>&nbsp;&nbsp;purpose specifier&nbsp;[whitespace]&nbsp;=&nbsp;[whitespace]&nbsp;content text<br/>
  [whitespace] is zero or more ASCII 32 (space) or ASCII 9 (tab) characters. The purpose specifier tells the meaning of the content text. Empty content text does not cause a CD-TEXT attribute to be attached.<br/>
  The following purpose specifiers apply to the session as a whole: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Purpose specifier&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>| Content example </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;- </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Text Code&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>8859 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Language Code&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>English </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Album Title&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>Joyful Nights </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Artist Name&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>United Cat Orchestra </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Songwriter&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>Various Songwriters </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Composer&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>Various Composers </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Arranger&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>Tom Cat </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Album Message&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>For all our fans </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Catalog Number&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>1234567890 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Genre Code&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>Classical </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Genre Information&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>Feline classic music </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Closed Information&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>This is not to be shown by CD players </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>UPC&nbsp;<wbr>/&nbsp;<wbr>EAN&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>1234567890123 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Text Data Copy Protection&nbsp;<wbr>=&nbsp;<wbr>OFF </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>First Track Number&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>1 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Last Track Number&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>3<br/>
+<p>&nbsp;&nbsp;Purpose specifier&nbsp;&nbsp;&nbsp;| Content example </p>
+<p>&nbsp;&nbsp;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;- </p>
+<p>&nbsp;&nbsp;Text Code&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;8859 </p>
+<p>&nbsp;&nbsp;Language Code&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;English </p>
+<p>&nbsp;&nbsp;Album Title&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;Joyful Nights </p>
+<p>&nbsp;&nbsp;Artist Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;United Cat Orchestra </p>
+<p>&nbsp;&nbsp;Songwriter&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;Various Songwriters </p>
+<p>&nbsp;&nbsp;Composer&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;Various Composers </p>
+<p>&nbsp;&nbsp;Arranger&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;Tom Cat </p>
+<p>&nbsp;&nbsp;Album Message&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;For all our fans </p>
+<p>&nbsp;&nbsp;Catalog Number&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;1234567890 </p>
+<p>&nbsp;&nbsp;Genre Code&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;Classical </p>
+<p>&nbsp;&nbsp;Genre Information&nbsp;&nbsp;&nbsp;=&nbsp;Feline classic music </p>
+<p>&nbsp;&nbsp;Closed Information&nbsp;&nbsp;=&nbsp;This is not to be shown by CD players </p>
+<p>&nbsp;&nbsp;UPC&nbsp;/&nbsp;EAN&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;1234567890123 </p>
+<p>&nbsp;&nbsp;Text Data Copy Protection&nbsp;=&nbsp;OFF </p>
+<p>&nbsp;&nbsp;First Track Number&nbsp;&nbsp;=&nbsp;1 </p>
+<p>&nbsp;&nbsp;Last Track Number&nbsp;&nbsp;&nbsp;=&nbsp;3<br/>
  The following purpose specifiers apply to particular tracks: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Purpose specifier&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>| Content example </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;- </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Track 01 Title&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>Song of Joy </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Track 01 Artist&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>Felix and The Purrs </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Track 01 Songwriter&nbsp;<wbr>=&nbsp;<wbr>Friedrich Schiller </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Track 01 Composer&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>Ludwig van Beethoven </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Track 01 Arranger&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>Tom Cat </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Track 01 Message&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>Fritz and Louie once were punks </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>ISRC 01&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>=&nbsp;<wbr>XYCRR1101234<br/>
+<p>&nbsp;&nbsp;Purpose specifier&nbsp;&nbsp;&nbsp;| Content example </p>
+<p>&nbsp;&nbsp;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;- </p>
+<p>&nbsp;&nbsp;Track 01 Title&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;Song of Joy </p>
+<p>&nbsp;&nbsp;Track 01 Artist&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;Felix and The Purrs </p>
+<p>&nbsp;&nbsp;Track 01 Songwriter&nbsp;=&nbsp;Friedrich Schiller </p>
+<p>&nbsp;&nbsp;Track 01 Composer&nbsp;&nbsp;&nbsp;=&nbsp;Ludwig van Beethoven </p>
+<p>&nbsp;&nbsp;Track 01 Arranger&nbsp;&nbsp;&nbsp;=&nbsp;Tom Cat </p>
+<p>&nbsp;&nbsp;Track 01 Message&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;Fritz and Louie once were punks </p>
+<p>&nbsp;&nbsp;ISRC 01&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=&nbsp;XYCRR1101234<br/>
  Track numbers are decimal despite the leading 0. There should be as many track definitions as there are track source files given.<br/>
  See libburn&#8217;s doc/cdtext.txt for a detailed definition of 0.7T and the possible values for Text Code, Language Code, Genre Code, Text Data Copy Protection.<br/>
  The Q sub-channel settings by &quot;UPC / EAN&quot; and &quot;ISRC&quot; may be overridden by options mcn= and isrc=. This will not affect their appearance as CD-TEXT. They may override cuefile= commands CATALOG and ISRC in the same way.<br/>
  If options -text cuefile= are given and if the cue sheet file defines CD-TEXT, then only seven input_sheet_v07t= options may be given. They will then be used as CD-TEXT language blocks 1 to 7.<br/>
  This option will get into effect only if no option textfile= is given. The write mode must be SAO on CD. All tracks must be -audio tracks.<br/>
  The track numbers may be overridden by option cd_start_tno=.</p>
-<dt><code>&#8211;list_formats</code></dt>
+<dt><code>--list_formats</code></dt>
 <dd> List the available format descriptors as reported by the drive for the loaded media. Each descriptor line begins with &quot;Format idx&quot; and the descriptor&#8217;s list index, followed by a &quot;:&quot;, the format type, the number of payload blocks and that same number converted to MiB.<br/>
  The meaning of the format types is defined by the MMC standard with command FORMAT UNIT. A user will more be interested in the sizes than in the types.</dd>
-<dt><code>&#8211;list_ignored_options</code></dt>
+<dt><code>--list_ignored_options</code></dt>
 <dd> List all ignored cdrecord options. The &quot;-&quot; options cannot be used as addresses of track sources. No track source address may begin with a text equal to an option which ends by &quot;=&quot;. The list is ended by an empty line.</dd>
-<dt><code>&#8211;list_speeds</code></dt>
+<dt><code>--list_speeds</code></dt>
 <dd> Put out a list of speed values as reported by the output drive with the loaded medium. This does not necessarily mean that the medium is writable or that these speeds are actually achievable. Especially the lists reported with empty drive or with ROM media obviously advertise speeds for other media.<br/>
  It is not mandatory to use speed values out of the listed range. The drive is supposed to choose a safe speed that is as near to the desired speed as possible.<br/>
  At the end of the list, &quot;Write speed L&quot; and &quot;Write speed H&quot; are the best guesses for lower and upper speed limit. &quot;Write speed l&quot; and &quot;Write speed h&quot; may appear only with CD and eventually override the list of other speed offers.<br/>
  Only if the drive reports contradicting speed information there will appear &quot;Write speed 0&quot; or &quot;Write speed-1&quot;, which tell the outcome of speed selection by options speed=0 resp. speed=-1, if it deviates from &quot;Write speed L&quot; resp. &quot;Write speed H&quot;.</dd>
-<dt><code>&#8211;long_toc</code></dt>
+<dt><code>--long_toc</code></dt>
 <dd> Like option -toc but marking each session start by a line &quot;first: X last: Y&quot; and each session end by &quot;track:lout &#8230;&quot;.</dd>
-<dt><code>&#8211;no_load</code></dt>
+<dt><code>--no_load</code></dt>
 <dd> When aquiring the optical drive, do not try to load its tray. This yields the same behavior for desktop drives with tray loader as is shown by laptop drives which usually lack a motorized tray loader.</dd>
-<dt><code>&#8211;no_rc</code></dt>
+<dt><code>--no_rc</code></dt>
 <dd> Only if used as first command line argument this option prevents reading and interpretation of eventual startup files. See section FILES below.</dd>
-<dt><code>&#8211;prodvd_cli_compatible</code></dt>
+<dt><code>--prodvd_cli_compatible</code></dt>
 <dd> Activates behavior modifications with some DVD situations which bring cdrskin nearer to the behavior of cdrecord-ProDVD:<br/>
  Option -multi with unsuitable media is not an error but simply has no effect.<br/>
  Options blank=fast and blank=all deformat overwriteable DVD-RW media.<br/>
  Option blank=fast does indeed minmal blanking with DVD-RW. This may yield media which can only do DAO but not Incremental Streaming.</dd>
-<dt><code>&#8211;single_track</code></dt>
+<dt><code>--single_track</code></dt>
 <dd> Accept only the last argument of the command line as track source address.</dd>
 <dt><code>stdio_sync=</code><i>on|off|number</i></dt>
 <dd> Set the number of bytes after which to force output to drives with prefix &quot;stdio:&quot;. This forcing keeps the memory from being clogged with lots of pending data for slow devices. Default &quot;on&quot; is the same as &quot;16m&quot;. Forced output can be disabled by &quot;off&quot;.</dd>
@@ -452,60 +451,60 @@ description: "cdrskin – burns preformatted data to CD, DVD, and BD via libburn
 <dd> Set an exact fixed size for the next track to be in effect only if the track source cannot deliver a size prediction and no tsize= was specified and an exact track size prediction is demanded by the write mode.<br/>
  This was the fallback from bad old times when cdrskin was unable to burn in mode -tao . It came back with minimally blanked DVD-RW which allow no Incremental Streaming (-tao) resp. with explicitly selected write mode -sao for best DVD-ROM compatibility.<br/>
  If the track source delivers less bytes than announced then the missing ones will be filled with zeros.</dd>
-<dt><code>&#8211;tell_media_space</code></dt>
+<dt><code>--tell_media_space</code></dt>
 <dd> Prepare a recording session, do not perform it but rather inquire the maximum number of 2048 byte data blocks which may be written in the current state of media with the prepared setup. So this option disables recording of data. It does allow blanking, though, and will measure space afterwards.<br/>
  It is not mandatory to give track sources but their nature may influence the available capacity. So for most realistic results one may set up the full burn session and add &#8211;tell_media_space. But if one has to expect a cdrskin version prior to 0.3.3 no track source should be given in order not to start an involuntary burn session. In this case set at least -sao or -tao explicitly.<br/>
  The result gets printed to standard output. It is 0 or empty if no writing is possible with the given options. This option redirects to stderr all message output except its own result string and eventual output of -msinfo.</dd>
-<dt><code>&#8211;two_channel</code></dt>
+<dt><code>--two_channel</code></dt>
 <dd> Indicate for subsequent tracks that they were mastered with two channels.</dd>
 <dt><code>write_start_address=</code><i>byte_offset</i></dt>
 <dd> Set the address on media where to start writing the track. With DVD+RW, DVD-RAM or BD-RE byte_offset must be aligned to 2 kiB blocks, but better is 32 kiB. With DVD-RW 32 kiB alignment is mandatory.<br/>
  Other media are not suitable for this option yet.</dd></dl>
 <p> Alphabetical list of options which are only intended for very special situations and not for normal use:</p>
 <dl>
-<dt><code>&#8211;abort_handler</code></dt>
+<dt><code>--abort_handler</code></dt>
 <dd> Establish default signal handling not to leave a drive in busy state but rather to shut it down and to wait until it has ended the final operations. This option is only needed for revoking eventual &#8211;ignore_signals or &#8211;no_abort_handler.</dd>
-<dt><code>&#8211;allow_untested_media</code></dt>
+<dt><code>--allow_untested_media</code></dt>
 <dd> Enable the use of media profiles which have been implemented but not yet tested. Currently this option is without effect because no media types are under test reservation.<br/>
  (If you really test experimental media, then please report the outcome on libburn-hackers [at] pykix.org)</dd>
-<dt><code>&#8211;cdtext_dummy</code></dt>
+<dt><code>--cdtext_dummy</code></dt>
 <dd> Prepare a burn run, report the effective array of CD-TEXT packs to stdout, and then end the program run without starting to burn the session. A blank CD-R or CD-RW has to be present in the drive, nevertheless.<br/>
  The output is formatted in lines which describe 18 bytes as 2-digit hex numbers or as single printable characters. See libburn document doc/cdtext.txt about the format of these records.</dd>
-<dt><code>&#8211;cdtext_verbose</code></dt>
+<dt><code>--cdtext_verbose</code></dt>
 <dd> Like &#8211;cdtext_dummy but without preventing the burn run. Combinable with option -dummy to exercise a CD burn run with no persistent impact on the medium.</dd>
 <dt><code>dev_translation=</code><i>&lt;sep&gt;&lt;from&gt;&lt;sep&gt;&lt;to&gt;</i></dt>
 <dd> Set drive address alias. This was necessary before cdrskin-0.2.4 to manually translate cdrecord addresses into cdrskin addresses.<br/>
  &lt;sep&gt; is a single character which may not occur in the address string &lt;from&gt;. &lt;from&gt; is an address as expected to be given by the user via option dev=. &lt;to&gt; is the address to be used instead whenever &lt;from&gt; is given. More than one translation instruction can be given in one cdrskin run.<br/>
  E.g.: dev_translation=+ATA:1,0,0+/dev/sr1 dev_translation=+ATA:1,1,0+/dev/sr2</dd>
-<dt><code>&#8211;drive_abort_on_busy</code></dt>
+<dt><code>--drive_abort_on_busy</code></dt>
 <dd> Linux specific: Abort process if a busy drive is encountered.</dd>
-<dt><code>&#8211;drive_blocking</code></dt>
+<dt><code>--drive_blocking</code></dt>
 <dd> Linux specific: Try to wait for a busy drive to become free. This is not guaranteed to work with all drivers. Some need nonblocking i/o.</dd>
-<dt><code>&#8211;drive_f_setlk</code></dt>
+<dt><code>--drive_f_setlk</code></dt>
 <dd> Linux specific: Try to get exclusive lock on drive device file via <a href="/docs/linux/man/2-fcntl/">fcntl</a>(2).</dd>
-<dt><code>&#8211;drive_not_exclusive</code></dt>
+<dt><code>--drive_not_exclusive</code></dt>
 <dd> Linux specific: Combine &#8211;drive_not_f_setlk and &#8211;drive_not_o_excl.</dd>
-<dt><code>&#8211;drive_not_f_setlk</code></dt>
+<dt><code>--drive_not_f_setlk</code></dt>
 <dd> Linux specific: Do not try to get exclusive lock on drive device file via <a href="/docs/linux/man/2-fcntl/">fcntl</a>(2).</dd>
-<dt><code>&#8211;drive_not_o_excl</code></dt>
+<dt><code>--drive_not_o_excl</code></dt>
 <dd> Linux specific: Do not ask the operating system to prevent opening busy drives. Wether this leads to senseful behavior depends on operating system and kernel.</dd>
 <dt><code>drive_scsi_dev_family=</code><i>sr</i><code>|</code><i>scd</i><code>|</code><i>sg</i></dt>
 <dd> Linux specific: Select a SCSI device file family to be scanned for by options &#8211;devices, &#8211;device_links and -scanbus. Normally this is /dev/sgN on kernel versions &lt; 2.6 and /dev/srN on kernels &gt;= 2.6 . This option allows to explicitly override that default in order to meet other programs at a common device file for each drive. On kernel 2.4 families sr and scd will find no drives.<br/>
  Device file family /dev/hdX on kernel &gt;= 2.6 is not affected by this setting.</dd>
-<dt><code>&#8211;drive_scsi_exclusive</code></dt>
+<dt><code>--drive_scsi_exclusive</code></dt>
 <dd> Linux specific: Try to exclusively reserve device files /dev/srN, /dev/scdM, /dev/sgK of drives. This would be helpful to protect against collisions with program growisofs. Regrettably on Linux kernel 2.4 with ide-scsi emulation this seems not to work. Wether it becomes helpful with new Linux systems has to be evaluated.</dd>
-<dt><code>&#8211;fifo_disable</code></dt>
+<dt><code>--fifo_disable</code></dt>
 <dd> Disable fifo despite any fs=.</dd>
-<dt><code>&#8211;fifo_per_track</code></dt>
+<dt><code>--fifo_per_track</code></dt>
 <dd> Use a separate fifo for each track.</dd>
-<dt><code>&#8211;fill_up_media</code></dt>
+<dt><code>--fill_up_media</code></dt>
 <dd> Expand the last track of the session to occupy all remaining free space on the media.<br/>
  This option overrides option -multi. It will not fill up media if option -sao is given with CD media.<br/>
  <code>Caution:</code> With multi-session media this option might increase readatibility on DVD-ROM drives but with some DVD recorders and media types it might also fail to produce readable media at all. &quot;Your mileage may vary&quot;.<br/>
  You can expect the best possible read compatibility if you do not use -multi at all.</dd>
 <dt><code>grab_drive_and_wait=</code><i>seconds</i></dt>
 <dd> Open the addressed drive, wait the given number of seconds, release the drive, and do normal work as indicated by the other options used. This option helps to explore the program behavior when faced with busy drives. Just start a second cdrskin with option &#8211;devices while grab_drive_and_wait= is still active.</dd>
-<dt><code>&#8211;ignore_signals</code></dt>
+<dt><code>--ignore_signals</code></dt>
 <dd> Try to ignore any signals rather than to abort the program. This is not a very good idea. You might end up waiting a very long time for cdrskin to finish.</dd>
 <dt><code>modesty_on_drive=</code><i>&lt;mode&gt;[:min_percent=&lt;num&gt;][:max_percent=&lt;num&gt;]</i></dt>
 <dd> Mode 1 keeps the program from trying to write to the burner drive while its buffer is in danger to be filled by more than max_percent. If this filling is exceeded then the program will wait until the filling is at most min_percent.<br/>
@@ -514,18 +513,18 @@ description: "cdrskin – burns preformatted data to CD, DVD, and BD via libburn
  Mode 0 disables this feature. Mode -1 keeps it unchanged. Default is:<br/>
  modesty_on_drive=0:min_percent=65:max_percent=95<br/>
  Percentages are permissible in the range of 25 to 100.</dd>
-<dt><code>&#8211;no_abort_handler</code></dt>
+<dt><code>--no_abort_handler</code></dt>
 <dd> On signals exit even if the drive is in busy state. This is not a very good idea. You might end up with a stuck drive that refuses to hand out the media.</dd>
-<dt><code>&#8211;no_blank_appendable</code></dt>
+<dt><code>--no_blank_appendable</code></dt>
 <dd> Refuse to blank appendable CD-RW or DVD-RW. This is a feature that was once builtin with libburn. No information available for what use case it was needed.</dd>
-<dt><code>&#8211;no_convert_fs_adr</code></dt>
+<dt><code>--no_convert_fs_adr</code></dt>
 <dd> Do only literal translations of dev=. This prevents cdrskin from test-opening device files in order to find one that matches the given dev= specifier.<br/>
  Partly Linux specific: Such opening is needed for Bus,Target,Lun addresses unless option &#8211;old_pseudo_scsi_adr is given. It is also needed to resolve device file addresses which are not listed with cdrskin &#8211;devices but nevertheless point to a usable drive. (Like /dev/sg0 using the same SCSI address as /dev/sr0.)</dd>
-<dt><code>&#8211;obs_pad</code></dt>
+<dt><code>--obs_pad</code></dt>
 <dd> Pad the data of last write operation of a DVD-R[W] DAO session or stdio: pseudo-drive up to the full size of an output chunk. This padding has to be applied automatically to the other DVD and BD media types, where it causes e.g. ISO images to have trailing unclaimed blocks.<br/>
  Use this option if there is the suspicion that DAO sessions abort with your kernel and/or DVD drive, if their size is not a multiple of 16 blocks.<br/>
  This option may also get enabled at compile time of libburn.</dd>
-<dt><code>&#8211;old_pseudo_scsi_adr</code></dt>
+<dt><code>--old_pseudo_scsi_adr</code></dt>
 <dd> Linux specific: Use and report literal Bus,Target,Lun addresses rather than real SCSI and pseudo ATA addresses. This method is outdated and was never compatible with original cdrecord.</dd>
 <dt><code>sao_postgap=</code><i>off|number</i></dt>
 <dd> Define whether a post-gap shall be written at the end of the track and how many sectors this gap shall have. A post-gap occupies the range of an additional index of the track. It contains zeros. No bytes from the track source will be read for writing the post-gap.<br/>
@@ -534,7 +533,7 @@ description: "cdrskin – burns preformatted data to CD, DVD, and BD via libburn
 <dd> Define whether a pre-gap shall be written before the track and how many sectors this pre-gap shall have. A pre-gap is written in the range of track index 0 and contains zeros resp. silence. No bytes from the track source will be read for writing the pre-gap.<br/>
  This setting affects only CD SAO write runs.<br/>
  The first track automatically gets a pre-gap of at least 150 sectors. Its size can only be enlarged by this call.</dd>
-<dt><code>&#8211;xa1-ignore</code></dt>
+<dt><code>--xa1-ignore</code></dt>
 <dd> Silently interpret option -xa1 as -data. This may be necessary if a frontent does not prepare -xa1 block headers but insists in using option -xa1.</dd></dl>
 <h2>EXAMPLES</h2>
 <h3><code>Get an overview of drives and their addresses:</code></h3>

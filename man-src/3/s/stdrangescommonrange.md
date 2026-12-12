@@ -4,6 +4,7 @@ name: "stdrangescommonrange"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrangescommonrange/"
+description: "std::ranges::CommonRange - std::ranges::CommonRange"
 ---
 
 std::ranges::CommonRange - std::ranges::CommonRange

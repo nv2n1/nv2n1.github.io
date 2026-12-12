@@ -17,8 +17,7 @@ description: "tclsh – Simple shell containing Tcl interpreter"
 <p> If <code>tclsh</code> is invoked with arguments then the first few arguments specify the name of a script file, and, optionally, the encoding of the text data stored in that script file. Any additional arguments are made available to the script as variables (see below). Instead of reading commands from standard input <code>tclsh</code> will read Tcl commands from the named file; <code>tclsh</code> will exit when it reaches the end of the file. The end of the file may be marked either by the physical end of the medium, or by the character, &#8220;&#8221; (&#8220;&#8221;, control-Z). If this character is present in the file, the <code>tclsh</code> application will read text up to but not including the character. An application that requires this character in the file may safely encode it as &#8220;&#8221;, &#8220;&#8221;, or &#8220;&#8221;; or may generate it by use of commands such as <code>format</code> or <code>binary</code>. There is no automatic evaluation of <code>.tclshrc</code> when the name of a script file is presented on the <code>tclsh</code> command line, but the script file can always <code>source</code> it if desired. </p>
 <p> If you create a Tcl script in a file whose first line is </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>#!/usr/local/bin/tclsh</code>
 </pre>
@@ -26,8 +25,7 @@ description: "tclsh – Simple shell containing Tcl interpreter"
 <p> then you can invoke the script file directly from your shell if you mark the file as executable. This assumes that <code>tclsh</code> has been installed in the default location in /usr/local/bin; if it is installed somewhere else then you will have to modify the above line to match. Many UNIX systems do not allow the <code>#!</code> line to exceed about 30 characters in length, so be sure that the <code>tclsh</code> executable can be accessed with a short file name. </p>
 <p> An even better approach is to start your script files with the following three lines: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>#!/bin/sh
 # the next line restarts using tclsh \

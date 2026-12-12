@@ -10,12 +10,11 @@ description: "netdev_increment_features – increment feature set by one"
 <p>netdev_increment_features &#8211; increment feature set by one</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>netdev_features_t netdev_increment_features(netdev_features_t&nbsp;<wbr></code><i>all</i><code>, netdev_features_t&nbsp;<wbr></code><i>one</i><code>, netdev_features_t&nbsp;<wbr></code><i>mask</i><code>);</code></dt></dl>
+<dt> <code>netdev_features_t netdev_increment_features(netdev_features_t&nbsp;</code><i>all</i><code>, netdev_features_t&nbsp;</code><i>one</i><code>, netdev_features_t&nbsp;</code><i>mask</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>all</i></p>
 <dl>
-<dd>
-</dd><dd>current feature set</dd></dl>
+<dd>current feature set</dd></dl>
 <p> <i>one</i></p>
 <dl>
 <dd>new feature set</dd></dl>

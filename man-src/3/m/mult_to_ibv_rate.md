@@ -4,6 +4,7 @@ name: "mult_to_ibv_rate"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mult_to_ibv_rate/"
+description: "ibv_rate_to_mult - convert IB rate enumeration to multiplier of 2.5 Gbit/sec mult_to_ibv_rate - convert multiplier of 2.5 Gbit/sec to an IB rate enumeration"
 ---
 
 ibv_rate_to_mult - convert IB rate enumeration to multiplier of 2.5 Gbit/sec 

@@ -4,6 +4,7 @@ name: "ncl_plotchar"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_plotchar/"
+description: "Plotchar - Allows a user to draw characters of high, medium, or low quality."
 ---
 
 Plotchar - Allows a user to draw characters of high, medium, or low quality.

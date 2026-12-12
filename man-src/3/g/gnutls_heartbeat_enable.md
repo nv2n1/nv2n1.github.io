@@ -20,7 +20,7 @@ description: "gnutls_heartbeat_enable – API function"
 <dd> one of the GNUTLS_HB_* flags</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> If this function is called with the <code>GNUTLS_HB_PEER_ALLOWED_TO_SEND</code><br/>
-&nbsp;<wbr><i>type</i>&nbsp;<wbr>, GnuTLS will allow heartbeat messages to be received. Moreover it also request the peer to accept heartbeat messages. </p>
+&nbsp;<i>type</i>&nbsp;, GnuTLS will allow heartbeat messages to be received. Moreover it also request the peer to accept heartbeat messages. </p>
 <p> If the <i>type</i> used is <code>GNUTLS_HB_LOCAL_ALLOWED_TO_SEND</code>, then the peer will be asked to accept heartbeat messages but not send ones. </p>
 <p> The function <code>gnutls_heartbeat_allowed()</code> can be used to test Whether locally generated heartbeat messages can be accepted by the peer.</p>
 <h2>SINCE</h2>

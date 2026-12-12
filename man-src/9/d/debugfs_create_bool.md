@@ -13,8 +13,7 @@ description: "debugfs_create_bool – create a debugfs file that is used to read
 <h2>Arguments</h2>
 <p><i>name</i></p>
 <dl>
-<dd>
-</dd><dd>a pointer to a string containing the name of the file to create.</dd></dl>
+<dd>a pointer to a string containing the name of the file to create.</dd></dl>
 <p> <i>mode</i></p>
 <dl>
 <dd>the permission that the file should have</dd></dl>

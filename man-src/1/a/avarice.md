@@ -21,8 +21,7 @@ description: "avarice – Provides an interface from avr-gdb to Atmel's JTAGICE 
 <h3>Supported Devices</h3>
 <p> <code>avarice</code> currently has support for the following devices:</p>
 <dl>
-<dt>
-</dt><dd> at90can128<br/>
+<dd> at90can128<br/>
  at90can32 (<code>o</code>)<br/>
  at90can64 (<code>o</code>)<br/>
  at90pwm2 (<code>o</code>) (<code>+</code>)<br/>
@@ -102,63 +101,63 @@ description: "avarice – Provides an interface from avr-gdb to Atmel's JTAGICE 
 <p> <code>avarice</code> uses libbfd for reading input files. As such, it can handle any file format that libbfd knowns about. This includes the Intel Hex, Motorola SRecord and ELF formats, among others. If you tell <code>avarice</code> to read an ELF file, it will automatically handle programming all of the sections contained in the file (e.g. flash, eeprom, etc.).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>,&nbsp;<wbr><code>&#8211;help</code></dt>
+<dt><code>-h</code>,&nbsp;<code>--help</code></dt>
 <dd> Print this message.</dd>
-<dt><code>-1</code>,&nbsp;<wbr><code>&#8211;mkI</code></dt>
+<dt><code>-1</code>,&nbsp;<code>--mkI</code></dt>
 <dd> Connect to JTAG ICE mkI (default).</dd>
-<dt><code>-2</code>,&nbsp;<wbr><code>&#8211;mkII</code></dt>
+<dt><code>-2</code>,&nbsp;<code>--mkII</code></dt>
 <dd> Connect to JTAG ICE mkII.</dd>
-<dt><code>-B</code>,&nbsp;<wbr><code>&#8211;jtag-bitrate</code>&nbsp;<wbr>&lt;rate&gt;</dt>
+<dt><code>-B</code>,&nbsp;<code>--jtag-bitrate</code>&nbsp;&lt;rate&gt;</dt>
 <dd> Set the bitrate that the JTAG box communicates with the AVR target device. This must be less than 1/4 of the frequency of the target. Valid values are 1 MHz, 500 kHz, 250 kHz or 125 kHz for the JTAG ICE mkI, anything between 22 kHz through approximately 6400 kHz for the JTAG ICE mkII. (default: 250 kHz)</dd>
-<dt><code>-C</code>,&nbsp;<wbr><code>&#8211;capture</code></dt>
+<dt><code>-C</code>,&nbsp;<code>--capture</code></dt>
 <dd> Capture running program.<br/>
  Note: debugging must have been enabled prior to starting the program. (e.g., by running avarice earlier)</dd>
-<dt><code>-c</code>,&nbsp;<wbr><code>&#8211;daisy-chain</code>&nbsp;<wbr>&lt;ub,ua,bb,ba&gt;</dt>
+<dt><code>-c</code>,&nbsp;<code>--daisy-chain</code>&nbsp;&lt;ub,ua,bb,ba&gt;</dt>
 <dd> Setup JTAG daisy-chain information.<br/>
  Four comma-separated parameters need to be provided, corresponding to <i>units before</i>, <i>units after</i>, <i>bits before</i>, and <i>bits after</i>.</dd>
-<dt><code>-D</code>,&nbsp;<wbr><code>&#8211;detach</code></dt>
+<dt><code>-D</code>,&nbsp;<code>--detach</code></dt>
 <dd> Detach once synced with JTAG ICE</dd>
-<dt><code>-d</code>,&nbsp;<wbr><code>&#8211;debug</code></dt>
+<dt><code>-d</code>,&nbsp;<code>--debug</code></dt>
 <dd> Enable printing of debug information.</dd>
-<dt><code>-e</code>,&nbsp;<wbr><code>&#8211;erase</code></dt>
+<dt><code>-e</code>,&nbsp;<code>--erase</code></dt>
 <dd> Erase target. Not possible in debugWire mode.</dd>
-<dt><code>-E</code>,&nbsp;<wbr><code>&#8211;event&nbsp;<wbr>&lt;eventlist&gt;</code></dt>
+<dt><code>-E</code>,&nbsp;<code>--event&nbsp;&lt;eventlist&gt;</code></dt>
 <dd> List of events that do not interrupt. JTAG ICE mkII and AVR Dragon only. Default is &quot;none,run,target_power_on,target_sleep,target_wakeup&quot;</dd>
-<dt><code>-f</code>,&nbsp;<wbr><code>&#8211;file</code>&nbsp;<wbr>&lt;filename&gt;</dt>
+<dt><code>-f</code>,&nbsp;<code>--file</code>&nbsp;&lt;filename&gt;</dt>
 <dd> Specify a file for use with the &#8211;program and &#8211;verify options. If &#8211;file is passed and neither &#8211;program or &#8211;verify are given then &#8211;program is implied.</dd>
-<dt><code>-g</code>,&nbsp;<wbr><code>&#8211;dragon</code></dt>
+<dt><code>-g</code>,&nbsp;<code>--dragon</code></dt>
 <dd> Connect to an AVR Dragon. This option implies the <code>-2</code> option.</dd>
-<dt><code>-I</code>,&nbsp;<wbr><code>&#8211;ignore-intr</code></dt>
+<dt><code>-I</code>,&nbsp;<code>--ignore-intr</code></dt>
 <dd> Automatically step over interrupts.<br/>
  Note: EXPERIMENTAL. Can not currently handle devices fused for compatibility.</dd>
-<dt><code>-j</code>,&nbsp;<wbr><code>&#8211;jtag</code>&nbsp;<wbr>&lt;devname&gt;</dt>
+<dt><code>-j</code>,&nbsp;<code>--jtag</code>&nbsp;&lt;devname&gt;</dt>
 <dd> Port attached to JTAG box (default: /dev/avrjtag). If the JTAG_DEV environmental variable is set, avarice will use that as the default instead.<br/>
  If <code>avarice</code> has been configured with libusb support, the JTAG ICE mkII can be connected through USB. In that case, the string <i>usb</i> is used as the name of the device. If there are multiple JTAG ICE mkII devices connected to the system through USB, this string may be followed by the (trailing part of the) ICE&#8217;s serial number, delimited from the <i>usb</i> by a colon.<br/>
  The AVR Dragon can only be connected through USB, so this option defaults to &quot;usb&quot; in that case.</dd>
-<dt><code>-k</code>,&nbsp;<wbr><code>&#8211;known-devices</code></dt>
+<dt><code>-k</code>,&nbsp;<code>--known-devices</code></dt>
 <dd> Print a list of known devices.</dd>
-<dt><code>-L</code>,&nbsp;<wbr><code>&#8211;write-lockbits</code>&nbsp;<wbr>&lt;ll&gt;</dt>
+<dt><code>-L</code>,&nbsp;<code>--write-lockbits</code>&nbsp;&lt;ll&gt;</dt>
 <dd> Write lock bits. The lock byte data must be given in two digit hexidecimal format with zero padding if needed.</dd>
-<dt><code>-l</code>,&nbsp;<wbr><code>&#8211;read-lockbits</code></dt>
+<dt><code>-l</code>,&nbsp;<code>--read-lockbits</code></dt>
 <dd> Read the lock bits from the target. The individual bits are also displayed with names.</dd>
-<dt><code>-P</code>,&nbsp;<wbr><code>&#8211;part</code>&nbsp;<wbr>&lt;name&gt;</dt>
+<dt><code>-P</code>,&nbsp;<code>--part</code>&nbsp;&lt;name&gt;</dt>
 <dd> Target device name (e.g. atmega16)</dd>
-<dt><code>-p</code>,&nbsp;<wbr><code>&#8211;program</code></dt>
+<dt><code>-p</code>,&nbsp;<code>--program</code></dt>
 <dd> Program the target. Binary filename must be specified with &#8211;file option.<br/>
  <code>NOTE:</code> The old behaviour of automatically erasing the target before programming is no longer done. You must explicitly give the &#8211;erase option for the target to be erased.</dd>
-<dt><code>-R</code>,&nbsp;<wbr><code>&#8211;reset-srst</code></dt>
+<dt><code>-R</code>,&nbsp;<code>--reset-srst</code></dt>
 <dd> Apply nSRST signal (external reset) when connecting. This can override applications that set the JTD bit.</dd>
-<dt><code>-r</code>,&nbsp;<wbr><code>&#8211;read-fuses</code></dt>
+<dt><code>-r</code>,&nbsp;<code>--read-fuses</code></dt>
 <dd> Read fuses bytes.</dd>
-<dt><code>-V</code>,&nbsp;<wbr><code>&#8211;version</code></dt>
+<dt><code>-V</code>,&nbsp;<code>--version</code></dt>
 <dd> Print version information.</dd>
-<dt><code>-v</code>,&nbsp;<wbr><code>&#8211;verify</code></dt>
+<dt><code>-v</code>,&nbsp;<code>--verify</code></dt>
 <dd> Verify program in device against file specified with &#8211;file option.</dd>
-<dt><code>-w</code>,&nbsp;<wbr><code>&#8211;debugwire</code></dt>
+<dt><code>-w</code>,&nbsp;<code>--debugwire</code></dt>
 <dd> Connect to JTAG ICE mkII (or AVR Dragon), talking debugWire protocol to the target. This option implies the <code>-2</code> option. See the DEBUGWIRE section below.</dd>
-<dt><code>-W</code>,&nbsp;<wbr><code>&#8211;write-fuses</code>&nbsp;<wbr>&lt;eehhll&gt;</dt>
+<dt><code>-W</code>,&nbsp;<code>--write-fuses</code>&nbsp;&lt;eehhll&gt;</dt>
 <dd> Write fuses bytes. <code>ee</code> is the extended fuse byte, <code>hh</code> is the high fuse byte and <code>ll</code> is the low fuse byte. The fuse byte data must be given in two digit hexidecimal format with zero padding if needed. All three bytes must currently be given.</dd>
-<dt><code>-x</code>,&nbsp;<wbr><code>&#8211;xmega</code></dt>
+<dt><code>-x</code>,&nbsp;<code>--xmega</code></dt>
 <dd> The target device is an ATxmega part. Since the ATxmega uses a different JTAG communication than other AVRs, the normal device autodetection based on the JTAG ID does not work. If the device has been explicitly selected through the -P option, it is not necessary to also specify the -x option.<br/>
  <code>NOTE:</code> Current, if the target device doesn&#8217;t have an extended fuse byte (e.g. the atmega16), the you should set ee==ll when writing the fuse bytes.</dd></dl>
 <p> <i>HOST_NAME</i> defaults to 0.0.0.0 (listen on any interface) if not given. </p>
@@ -176,10 +175,8 @@ description: "avarice – Provides an interface from avr-gdb to Atmel's JTAGICE 
 <dt>*</dt>
 <dd> Two 1-byte hardware watchpoints (but each hardware watchpoint takes away one hardware breakpoint). If you set a watchpoint on a variable which takes more than one byte, execution will be abysmally slow. Instead it is better to do the following:</dd>
 <dl>
-<dt>
-</dt><dd> watch *(char *)&amp;myvariable</dd></dl>
-<dt>
-</dt><dd> which watches the least significant byte of <code>myvariable</code>.</dd>
+<dd> watch *(char *)&amp;myvariable</dd></dl>
+<dd> which watches the least significant byte of <code>myvariable</code>.</dd>
 <dt>*</dt>
 <dd> The Atmel AVR processors have a Harvard architecture (separate code and data buses). To distinguish data address 0 from code address 0, <code>avr-gdb</code> adds 0x800000 to all data addresses. Bear this in mind when examining printed pointers, or when passing absolute addresses to gdb commands.</dd></dl>
 <h2>DEBUGWIRE</h2>

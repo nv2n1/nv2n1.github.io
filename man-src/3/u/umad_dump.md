@@ -18,4 +18,4 @@ void umad_dump(void *umad);</code></pre>
 <h2>Author</h2>
 <dl>
 <dt>Hal Rosenstock &lt;halr [at] voltaire.com&gt;</dt>
-<dd></dd></dl>
+</dl>

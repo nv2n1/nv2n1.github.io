@@ -20,91 +20,91 @@ description: "ltximg – LaTeX environments to image and standalone files"
 <p> If used without [&lt;<i>options</i>&gt;] the extracted environments are converted to <i>pdf</i> image format and saved in <tt>&quot;./images&quot;</tt> directory using <tt>&quot;pdflatex&quot;</tt> and <i>preview</i> package for process. </p>
 <p> General script options:</p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display command line help and exit.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Display current version and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd> Verbose printing information.</dd>
-<dt><code>-l</code>, <code>&#8211;log</code></dt>
+<dt><code>-l</code>, <code>--log</code></dt>
 <dd> Write <tt>&quot;.log&quot;</tt> file with debug information.</dd>
-<dt><code>-t</code>, <code>&#8211;tif</code></dt>
+<dt><code>-t</code>, <code>--tif</code></dt>
 <dd> Create <tt>&quot;.tif&quot;</tt> files using <i>ghostscript</i>.</dd>
-<dt><code>-b</code>, <code>&#8211;bmp</code></dt>
+<dt><code>-b</code>, <code>--bmp</code></dt>
 <dd> Create <tt>&quot;.bmp&quot;</tt> files using <i>ghostscript</i>.</dd>
-<dt><code>-j</code>, <code>&#8211;jpg</code></dt>
+<dt><code>-j</code>, <code>--jpg</code></dt>
 <dd> Create <tt>&quot;.jpg&quot;</tt> files using <i>ghostscript</i>.</dd>
-<dt><code>-p</code>, <code>&#8211;png</code></dt>
+<dt><code>-p</code>, <code>--png</code></dt>
 <dd> Create <tt>&quot;.png&quot;</tt> files using <i>ghostscript</i>.</dd>
-<dt><code>-e</code>, <code>&#8211;eps</code></dt>
+<dt><code>-e</code>, <code>--eps</code></dt>
 <dd> Create <tt>&quot;.eps&quot;</tt> files using <i>pdftops</i>.</dd>
-<dt><code>-s</code>, <code>&#8211;svg</code></dt>
+<dt><code>-s</code>, <code>--svg</code></dt>
 <dd> Create <tt>&quot;.svg&quot;</tt> files using <i>pdftocairo</i>.</dd>
-<dt><code>-P</code>, <code>&#8211;ppm</code></dt>
+<dt><code>-P</code>, <code>--ppm</code></dt>
 <dd> Create <tt>&quot;.ppm&quot;</tt> files using <i>pdftoppm</i>.</dd>
-<dt><code>-g</code>, <code>&#8211;gray</code></dt>
+<dt><code>-g</code>, <code>--gray</code></dt>
 <dd> Gray scale for images using <i>ghostscript</i>.</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd> Capture <tt>&quot;\psset&quot;</tt> and <tt>&quot;	ikzset&quot;</tt> to extract.</dd>
-<dt><code>-n</code>, <code>&#8211;noprew</code></dt>
+<dt><code>-n</code>, <code>--noprew</code></dt>
 <dd> Create images files without <i>preview</i> package.</dd>
-<dt><code>-r</code> <i>integer</i>, <code>&#8211;runs</code>=<i>integer</i></dt>
+<dt><code>-r</code> <i>integer</i>, <code>--runs</code>=<i>integer</i></dt>
 <dd> Set the number of times the compiler will run on the <i>input</i> file for environment extraction (default: 1).</dd>
-<dt><code>-d</code> <i>integer</i>, <code>&#8211;dpi</code>=<i>integer</i></dt>
+<dt><code>-d</code> <i>integer</i>, <code>--dpi</code>=<i>integer</i></dt>
 <dd> Dots per inch resolution for images (default: 150).</dd>
-<dt><code>-m</code> <i>integer</i>, <code>&#8211;margins</code>=<i>integer</i></dt>
+<dt><code>-m</code> <i>integer</i>, <code>--margins</code>=<i>integer</i></dt>
 <dd> Set margins in bp for <i>pdfcrop</i> (default: 0).</dd>
-<dt><code>-o</code> <i>filename</i>, <code>&#8211;output</code>=<i>filename</i></dt>
+<dt><code>-o</code> <i>filename</i>, <code>--output</code>=<i>filename</i></dt>
 <dd> Create <i>output</i> file.</dd>
-<dt><code>&#8211;imgdir</code>=<i>dirname</i></dt>
+<dt><code>--imgdir</code>=<i>dirname</i></dt>
 <dd> Set name of directory to save images and files (default: images).</dd>
-<dt><code>&#8211;prefix</code>=<i>string</i></dt>
+<dt><code>--prefix</code>=<i>string</i></dt>
 <dd> Set <i>prefix</i> append to each generated files (default: fig).</dd>
-<dt><code>&#8211;myverb</code>=<i>macroname</i></dt>
+<dt><code>--myverb</code>=<i>macroname</i></dt>
 <dd> Add <tt>&quot;\macroname&quot;</tt> to verbatim inline search (default: myverb).</dd>
-<dt><code>&#8211;clean</code>=<i>doc</i>|<i>pst</i>|<i>tkz</i>|<i>all</i>|<i>off</i></dt>
+<dt><code>--clean</code>=<i>doc</i>|<i>pst</i>|<i>tkz</i>|<i>all</i>|<i>off</i></dt>
 <dd> Removes specific block text in <i>output</i> file (default: doc).</dd>
-<dt><code>&#8211;zip</code></dt>
+<dt><code>--zip</code></dt>
 <dd> Compress files generated in <tt>&quot;.zip&quot;</tt> format.</dd>
-<dt><code>&#8211;tar</code></dt>
+<dt><code>--tar</code></dt>
 <dd> Compress files generated in <tt>&quot;.tar.gz&quot;</tt> format.</dd>
-<dt><code>&#8211;srcenv</code></dt>
+<dt><code>--srcenv</code></dt>
 <dd> Create files with only code of environments.</dd>
-<dt><code>&#8211;subenv</code></dt>
+<dt><code>--subenv</code></dt>
 <dd> Create standalone files for environments.</dd>
-<dt><code>&#8211;shell</code></dt>
+<dt><code>--shell</code></dt>
 <dd> Enable <tt>&quot;\write18{SHELL COMMAND}&quot;</tt>.</dd>
-<dt><code>&#8211;latex</code></dt>
+<dt><code>--latex</code></dt>
 <dd> Using <tt>&quot;latex&gt;dvips&gt;ps2pdf&quot;</tt> for compiler <i>input</i> and <tt>&quot;pdflatex&quot;</tt> for compiler <i>output</i>.</dd>
-<dt><code>&#8211;dvips</code></dt>
+<dt><code>--dvips</code></dt>
 <dd> Using <tt>&quot;latex&gt;dvips&gt;ps2pdf&quot;</tt> for compiler <i>input</i> and <tt>&quot;latex&gt;dvips&gt;ps2pdf&quot;</tt> for compiler <i>output</i>.</dd>
-<dt><code>&#8211;dvilua</code></dt>
+<dt><code>--dvilua</code></dt>
 <dd> Using <tt>&quot;dvilualatex&gt;dvips&gt;ps2pdf&quot;</tt> for compiler <i>input</i> and <tt>&quot;lualatex&quot;</tt> for compiler <i>output</i>.</dd>
-<dt><code>&#8211;dvipdf</code></dt>
+<dt><code>--dvipdf</code></dt>
 <dd> Using <tt>&quot;latex&gt;dvipdfmx&quot;</tt> for compiler <i>input</i> and <tt>&quot;latex&gt;dvipdfmx&quot;</tt> for compiler <i>output</i>.</dd>
-<dt><code>&#8211;xetex</code></dt>
+<dt><code>--xetex</code></dt>
 <dd> Using <tt>&quot;xelatex&quot;</tt> for compiler <i>input</i> and <i>output</i>.</dd>
-<dt><code>&#8211;luatex</code></dt>
+<dt><code>--luatex</code></dt>
 <dd> Using <tt>&quot;lualatex&quot;</tt> for compiler <i>input</i> and <i>output</i>.</dd>
-<dt><code>&#8211;arara</code></dt>
+<dt><code>--arara</code></dt>
 <dd> Use <tt>&quot;arara&quot;</tt> for compiler <i>input</i> and <i>output</i>.</dd>
-<dt><code>&#8211;latexmk</code></dt>
+<dt><code>--latexmk</code></dt>
 <dd> Using <tt>&quot;latexmk&quot;</tt> for compiler <i>output</i> file.</dd>
-<dt><code>&#8211;norun</code></dt>
+<dt><code>--norun</code></dt>
 <dd> Run script, but no create images files.</dd>
-<dt><code>&#8211;nopdf</code></dt>
+<dt><code>--nopdf</code></dt>
 <dd> Don&#8217;t create a <tt>&quot;.pdf&quot;</tt> image files.</dd>
-<dt><code>&#8211;nocrop</code></dt>
+<dt><code>--nocrop</code></dt>
 <dd> Don&#8217;t run <i>pdfcrop</i>.</dd>
-<dt><code>&#8211;extrenv</code>=<i>env1,env2,&#8230;</i></dt>
+<dt><code>--extrenv</code>=<i>env1,env2,&#8230;</i></dt>
 <dd> Add new environments to extract.</dd>
-<dt><code>&#8211;skipenv</code>=<i>env1,env2,&#8230;</i></dt>
+<dt><code>--skipenv</code>=<i>env1,env2,&#8230;</i></dt>
 <dd> Skip some default environments to extract.</dd>
-<dt><code>&#8211;verbenv</code>=<i>env1,env2,&#8230;</i></dt>
+<dt><code>--verbenv</code>=<i>env1,env2,&#8230;</i></dt>
 <dd> Add new verbatim environments.</dd>
-<dt><code>&#8211;writenv</code>=<i>env1,env2,&#8230;</i></dt>
+<dt><code>--writenv</code>=<i>env1,env2,&#8230;</i></dt>
 <dd> Add new verbatim write environments.</dd>
-<dt><code>&#8211;deltenv</code>=<i>env1,env2,&#8230;</i></dt>
+<dt><code>--deltenv</code>=<i>env1,env2,&#8230;</i></dt>
 <dd> Delete environments in <i>output</i> file.</dd></dl>
 <h2>EXAMPLE</h2>
 <p> <code>ltximg</code> &#8211;latex -e -p &#8211;subenv -o test-out.ltx test-in.ltx </p>

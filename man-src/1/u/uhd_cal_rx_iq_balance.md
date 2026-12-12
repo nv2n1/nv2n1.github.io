@@ -14,25 +14,25 @@ description: "uhd_cal_rx_iq_balance – Generate RX IQ Balance Calibration Table
 <p> NOTE: This application can only be used with the WBX, SBX, XCVR2450, and RFX daughterboards.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> help message</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> enable some verbose</dd>
-<dt><code>&#8211;args</code> arg</dt>
+<dt><code>--args</code> arg</dt>
 <dd> device address args [default = &quot;&quot;]</dd>
-<dt><code>&#8211;tx_wave_freq</code> arg (=507123)</dt>
+<dt><code>--tx_wave_freq</code> arg (=507123)</dt>
 <dd> Transmit wave frequency in Hz</dd>
-<dt><code>&#8211;tx_wave_ampl</code> arg (=0.69999999999999996)</dt>
+<dt><code>--tx_wave_ampl</code> arg (=0.69999999999999996)</dt>
 <dd> Transmit wave amplitude in counts</dd>
-<dt><code>&#8211;tx_offset</code> arg (=934400)</dt>
+<dt><code>--tx_offset</code> arg (=934400)</dt>
 <dd> TX LO offset from the RX LO in Hz</dd>
-<dt><code>&#8211;freq_start</code> arg</dt>
+<dt><code>--freq_start</code> arg</dt>
 <dd> Frequency start in Hz (will use beginning of frequency range if unspecified)</dd>
-<dt><code>&#8211;freq_stop</code> arg</dt>
+<dt><code>--freq_stop</code> arg</dt>
 <dd> Frequency stop in Hz (will use end of frequency range if unspecified)</dd>
-<dt><code>&#8211;freq_step</code> arg (=7300000)</dt>
+<dt><code>--freq_step</code> arg (=7300000)</dt>
 <dd> Step size for LO sweep in Hz</dd>
-<dt><code>&#8211;nsamps</code> arg (=10000)</dt>
+<dt><code>--nsamps</code> arg (=10000)</dt>
 <dd> Samples per data capture</dd></dl>
 <h2>SEE ALSO</h2>
 <p> UHD documentation: <code><a rel="nofollow" href="http://files.ettus.com/uhd_docs/manual/html/index.html">http://files.ettus.com/uhd_docs/manual/html/index.html</a></code> </p>

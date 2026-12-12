@@ -18,8 +18,7 @@ description: "slaisnan.f –"
 <p> <code>SLAISNAN</code> tests input for NaN by comparing two arguments for inequality. </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  This routine is not for general use.  It exists solely to avoid
  over-optimization in SISNAN.
@@ -33,11 +32,10 @@ description: "slaisnan.f –"
  test.  The ISNAN functions will be replaced by the correct
  Fortran 03 intrinsic once the intrinsic is widely available.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>SIN1</i> </dd>
+<dd> <i>SIN1</i> </dd>
 <pre>
           SIN1 is REAL
 </pre>
@@ -46,18 +44,16 @@ description: "slaisnan.f –"
           SIN2 is REAL
           Two numbers to compare for inequality.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> Definition at line 75 of file slaisnan.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

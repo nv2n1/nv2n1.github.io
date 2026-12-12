@@ -4,6 +4,7 @@ name: "stdexperimentalnullopt"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalnullopt/"
+description: "std::experimental::nullopt - std::experimental::nullopt"
 ---
 
 std::experimental::nullopt - std::experimental::nullopt
@@ -17,5 +18,5 @@ std::experimental::nullopt is a constant of type std::experimental::nullopt_t th
 <h2>See also</h2>
 
 nullopt_t indicator of optional type with uninitialized state 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class)</i> 
 (library fundamentals TS) 

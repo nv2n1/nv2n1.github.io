@@ -4,6 +4,7 @@ name: "opafmconfigcheck"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-opafmconfigcheck/"
+description: "opafmconfigcheck Parses and verifies the configuration file of a Fabric Manager (FM). Displays debugging and status information."
 ---
 
 opafmconfigcheck 

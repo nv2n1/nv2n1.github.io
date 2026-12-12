@@ -4,6 +4,7 @@ name: "lintiandepmapproperties"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-lintiandepmapproperties/"
+description: "Lintian::DepMap::Properties - Dependencies with properties map/tree creator"
 ---
 
 Lintian::DepMap::Properties - Dependencies with properties map/tree creator 

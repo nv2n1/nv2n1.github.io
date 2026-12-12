@@ -5,6 +5,7 @@ name: "koan"
 section: "1"
 letter: "k"
 url: "/docs/linux/man/1-koan/"
+description: "koan - kickstart over a network, client side helper for cobbler"
 ---
 
 koan - kickstart over a network, client side helper for cobbler 

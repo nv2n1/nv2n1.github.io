@@ -18,7 +18,7 @@ description: "ciptool – Bluetooth Common ISDN Access Profile (CIP)"
 <dt><code>-i</code><i>&nbsp;&lt;hciX|BDADDR&gt;</i></dt>
 <dd> The command is applied to device <i>hciX</i> , which must be the name or the address of an installed Bluetooth device. </dd>
 <p> If not specified, the command will be use the first available Bluetooth device.</p>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd> Show help options</dd></dl>
 <h2>COMMANDS</h2>
 <dl>

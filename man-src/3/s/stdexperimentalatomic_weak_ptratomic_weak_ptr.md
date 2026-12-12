@@ -4,6 +4,7 @@ name: "stdexperimentalatomic_weak_ptratomic_weak_ptr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalatomic_weak_ptratomic_weak_ptr/"
+description: "std::experimental::atomic_weak_ptr<T>::atomic_weak_ptr - std::experimental::atomic_weak_ptr<T>::atomic_weak_ptr"
 ---
 
 std::experimental::atomic_weak_ptr&lt;T&gt;::atomic_weak_ptr - std::experimental::atomic_weak_ptr&lt;T&gt;::atomic_weak_ptr

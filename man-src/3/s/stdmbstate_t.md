@@ -4,6 +4,7 @@ name: "stdmbstate_t"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmbstate_t/"
+description: "std::mbstate_t - std::mbstate_t"
 ---
 
 std::mbstate_t - std::mbstate_t
@@ -19,5 +20,5 @@ The following functions should not be called from multiple threads without synch
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if the mbstate_t object represents initial shift state 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if the mbstate_t object represents initial shift state 
 mbsinit <i>(function)</i> 

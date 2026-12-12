@@ -98,7 +98,7 @@ include ld.so.conf.d/*.conf</pre>
 <dl>
 <dd>This is the only option dracut really needs to boot from your root partition. Because your root partition can live in various environments, there are a lot of formats for the root= option. The most basic one is root=<i>&lt;path to device node&gt;</i>: </dd>
 <dl>
-<dd></dd>
+
 <pre>root=/dev/sda2</pre>
 </dl>
 <p> Because device node names can change, dependent on the drive ordering, you are encouraged to use the filesystem identifier (UUID) or filesystem label (LABEL) to specify your root partition: </p>
@@ -127,7 +127,7 @@ include ld.so.conf.d/*.conf</pre>
 <dd>If you have to input passwords for encrypted disk volumes, you might want to set the keyboard layout and specify a display font. </dd>
 <p> A typical german kernel command would contain: </p>
 <dl>
-<dd></dd>
+
 <pre>rd.vconsole.font=latarcyrheb-sun16 rd.vconsole.keymap=de-latin1-nodeadkeys rd.locale.LANG=de_DE.UTF-8</pre>
 </dl>
 <p> Setting these options can override the setting stored on your system, if you use a modern init system, like systemd.</dl>
@@ -135,7 +135,7 @@ include ld.so.conf.d/*.conf</pre>
 <dl>
 <dd>Sometimes it is required to prevent the automatic kernel module loading of a specific kernel module. To do this, just add rd.blacklist=<i>&lt;kernel module name&gt;</i>, with <i>&lt;kernel module name&gt;</i> not containing the <i>.ko</i> suffix, to the kernel command line. For example: </dd>
 <dl>
-<dd></dd>
+
 <pre>rd.driver.blacklist=mptsas rd.driver.blacklist=nouveau</pre>
 </dl>
 <p> The option can be specified multiple times on the kernel command line.</dl>
@@ -143,7 +143,7 @@ include ld.so.conf.d/*.conf</pre>
 <dl>
 <dd>If you want to speed up the boot process, you can specify as much information for dracut on the kernel command as possible. For example, you can tell dracut, that you root partition is not on a LVM volume or not on a raid partition, or that it lives inside a specific crypto LUKS encrypted volume. By default, dracut searches everywhere. A typical dracut kernel command line for a plain primary or logical partition would contain: </dd>
 <dl>
-<dd></dd>
+
 <pre>rd.luks=0 rd.lvm=0 rd.md=0 rd.dm=0</pre>
 </dl>
 <p> This turns off every automatic assembly of LVM, MD raids, DM raids and crypto LUKS. </p>
@@ -195,7 +195,7 @@ rd.live.overlay/
 <p> You can also specify the exact dracut and kernel modules to produce a very tiny initramfs image. </p>
 <p> For example for a NFS image, you would do: </p>
 <dl>
-<dd></dd>
+
 <pre># dracut -m &quot;nfs network base&quot; initramfs-nfs-only.img</pre>
 </dl>
 <p> Then you would boot from this image with your target machine and reduce the size once more by creating it on the target machine with the &#8211;host-only option: </p>
@@ -235,7 +235,7 @@ rd.live.overlay/
 <dl>
 <dd>&bull; Please include the output of </dd>
 <dl>
-<dd></dd>
+
 <pre># /sbin/ifup &lt;interfacename&gt;
 # ip addr show</pre>
 </dl>
@@ -248,7 +248,7 @@ rd.live.overlay/
 <dl>
 <dd>1. In <i>/boot/grub2/grub.cfg</i> (or <i>/boot/efi/EFI/redhat/grub.cfg</i> for EFI systems), add the following boot arguments to the <i>&#8216;linux16</i>&#8216; line: </dd>
 <dl>
-<dd></dd>
+
 <pre>console=tty0 console=ttyS0,9600</pre>
 </dl>
 </dl>
@@ -264,7 +264,7 @@ rd.live.overlay/
 <dd>2. Remove the boot arguments <i>&#8216;rhgb</i>&#8216; and <i>&#8216;quiet</i>&#8216; </dd>
 <p> A sample <i>grub.cfg</i> bootloader configuration file snippet is listed below. </p>
 <dl>
-<dd></dd>
+
 <pre>menuentry 'Red Hat Enterprise Linux Server (3.10.0-308.el7.x86_64) 7.0 (Maipo)' [...] {
  [...]
  linux16 /vmlinuz-3.10.0-308.el7.x86_64 ro root=/dev/mapper/vg_uc1-lv_root console=tty0 rd.shell
@@ -300,7 +300,7 @@ Dropping to debug shell.
 <dl>
 <dd>1. Inspect your partitions using parted </dd>
 <dl>
-<dd></dd>
+
 <pre># parted /dev/sda -s p
 Model: ATA HTS541060G9AT00 (scsi)
 Disk /dev/sda: 60.0GB
@@ -364,24 +364,24 @@ Key slot 0 unlocked.</pre>
 <dd>To debug the shutdown sequence on systemd systems, you can <i>rd.break</i> on <i>pre-shutdown</i> or <i>shutdown</i>. </dd>
 <p> To do this from an already booted system: </p>
 <dl>
-<dd></dd>
+
 <pre># mkdir -p /run/initramfs/etc/cmdline.d
 # echo &quot;rd.break=pre-shutdown&quot; &gt; /run/initramfs/etc/cmdline.d/debug.conf
 # touch /run/initramfs/.need_shutdown</pre>
 </dl>
 <p> This will give you a dracut shell after the system pivot&#8217;ed back in the initramfs.</dl>
 <h2>Options</h2>
-<p><code>&#8211;kver</code> <i>&lt;kernel version&gt;</i></p>
+<p><code>--kver</code> <i>&lt;kernel version&gt;</i></p>
 <dl>
 <dd>set the kernel version. This enables to specify the kernel version, without specifying the location of the initramfs image. For example:</dd></dl>
 <dl>
 <dd>
 <pre># dracut --kver 3.5.0-0.rc7.git1.2.fc18.x86_64</pre>
 </dd></dl>
-<p> <code>-f, &#8211;force</code></p>
+<p> <code>-f, --force</code></p>
 <dl>
 <dd>overwrite existing initramfs file.</dd></dl>
-<p> <code>-m, &#8211;modules</code> <i>&lt;list of dracut modules&gt;</i></p>
+<p> <code>-m, --modules</code> <i>&lt;list of dracut modules&gt;</i></p>
 <dl>
 <dd>specify a space-separated list of dracut modules to call when building the initramfs. Modules are located in <i>/usr/lib/dracut/modules.d</i>. This parameter can be specified multiple times. </dd>
 <dl>
@@ -393,7 +393,7 @@ Key slot 0 unlocked.</pre>
 </dd></dl>
 </dl>
 </dl>
-<p> <code>-o, &#8211;omit</code>&nbsp;<wbr><i>&lt;list of dracut modules&gt;</i></p>
+<p> <code>-o, --omit</code>&nbsp;<i>&lt;list of dracut modules&gt;</i></p>
 <dl>
 <dd>omit a space-separated list of dracut modules. This parameter can be specified multiple times. </dd>
 <dl>
@@ -405,7 +405,7 @@ Key slot 0 unlocked.</pre>
 </dd></dl>
 </dl>
 </dl>
-<p> <code>-a, &#8211;add</code>&nbsp;<wbr><i>&lt;list of dracut modules&gt;</i></p>
+<p> <code>-a, --add</code>&nbsp;<i>&lt;list of dracut modules&gt;</i></p>
 <dl>
 <dd>add a space-separated list of dracut modules to the default set of modules. This parameter can be specified multiple times. </dd>
 <dl>
@@ -417,7 +417,7 @@ Key slot 0 unlocked.</pre>
 </dd></dl>
 </dl>
 </dl>
-<p> <code>&#8211;force-add</code>&nbsp;<wbr><i>&lt;list of dracut modules&gt;</i></p>
+<p> <code>--force-add</code>&nbsp;<i>&lt;list of dracut modules&gt;</i></p>
 <dl>
 <dd>force to add a space-separated list of dracut modules to the default set of modules, when -H is specified. This parameter can be specified multiple times. </dd>
 <dl>
@@ -429,7 +429,7 @@ Key slot 0 unlocked.</pre>
 </dd></dl>
 </dl>
 </dl>
-<p> <code>-d, &#8211;drivers</code>&nbsp;<wbr><i>&lt;list of kernel modules&gt;</i></p>
+<p> <code>-d, --drivers</code>&nbsp;<i>&lt;list of kernel modules&gt;</i></p>
 <dl>
 <dd>specify a space-separated list of kernel modules to exclusively include in the initramfs. The kernel modules have to be specified without the &quot;.ko&quot; suffix. This parameter can be specified multiple times. </dd>
 <dl>
@@ -441,7 +441,7 @@ Key slot 0 unlocked.</pre>
 </dd></dl>
 </dl>
 </dl>
-<p> <code>&#8211;add-drivers</code>&nbsp;<wbr><i>&lt;list of kernel modules&gt;</i></p>
+<p> <code>--add-drivers</code>&nbsp;<i>&lt;list of kernel modules&gt;</i></p>
 <dl>
 <dd>specify a space-separated list of kernel modules to add to the initramfs. The kernel modules have to be specified without the &quot;.ko&quot; suffix. This parameter can be specified multiple times. </dd>
 <dl>
@@ -453,7 +453,7 @@ Key slot 0 unlocked.</pre>
 </dd></dl>
 </dl>
 </dl>
-<p> <code>&#8211;omit-drivers</code>&nbsp;<wbr><i>&lt;list of kernel modules&gt;</i></p>
+<p> <code>--omit-drivers</code>&nbsp;<i>&lt;list of kernel modules&gt;</i></p>
 <dl>
 <dd>specify a space-separated list of kernel modules not to add to the initramfs. The kernel modules have to be specified without the &quot;.ko&quot; suffix. This parameter can be specified multiple times. </dd>
 <dl>
@@ -465,7 +465,7 @@ Key slot 0 unlocked.</pre>
 </dd></dl>
 </dl>
 </dl>
-<p> <code>&#8211;filesystems</code>&nbsp;<wbr><i>&lt;list of filesystems&gt;</i></p>
+<p> <code>--filesystems</code>&nbsp;<i>&lt;list of filesystems&gt;</i></p>
 <dl>
 <dd>specify a space-separated list of kernel filesystem modules to exclusively include in the generic initramfs. This parameter can be specified multiple times. </dd>
 <dl>
@@ -477,43 +477,43 @@ Key slot 0 unlocked.</pre>
 </dd></dl>
 </dl>
 </dl>
-<p> <code>-k, &#8211;kmoddir</code>&nbsp;<wbr><i>&lt;kernel directory&gt;</i></p>
+<p> <code>-k, --kmoddir</code>&nbsp;<i>&lt;kernel directory&gt;</i></p>
 <dl>
 <dd>specify the directory, where to look for kernel modules</dd></dl>
-<p> <code>&#8211;fwdir</code>&nbsp;<wbr><i>&lt;dir&gt;[:&lt;dir&gt;&#8230;]++</i></p>
+<p> <code>--fwdir</code>&nbsp;<i>&lt;dir&gt;[:&lt;dir&gt;&#8230;]++</i></p>
 <dl>
 <dd>specify additional directories, where to look for firmwares. This parameter can be specified multiple times.</dd></dl>
-<p> <code>&#8211;kernel-cmdline &lt;parameters&gt;</code></p>
+<p> <code>--kernel-cmdline &lt;parameters&gt;</code></p>
 <dl>
 <dd>specify default kernel command line parameters</dd></dl>
-<p> <code>&#8211;kernel-only</code></p>
+<p> <code>--kernel-only</code></p>
 <dl>
 <dd>only install kernel drivers and firmware files</dd></dl>
-<p> <code>&#8211;no-kernel</code></p>
+<p> <code>--no-kernel</code></p>
 <dl>
 <dd>do not install kernel drivers and firmware files</dd></dl>
-<p> <code>&#8211;early-microcode</code></p>
+<p> <code>--early-microcode</code></p>
 <dl>
 <dd>Combine early microcode with ramdisk</dd></dl>
-<p> <code>&#8211;no-early-microcode</code></p>
+<p> <code>--no-early-microcode</code></p>
 <dl>
 <dd>Do not combine early microcode with ramdisk</dd></dl>
-<p> <code>&#8211;print-cmdline</code></p>
+<p> <code>--print-cmdline</code></p>
 <dl>
 <dd>print the kernel command line for the current disk layout</dd></dl>
-<p> <code>&#8211;mdadmconf</code></p>
+<p> <code>--mdadmconf</code></p>
 <dl>
 <dd>include local <i>/etc/mdadm.conf</i></dd></dl>
-<p> <code>&#8211;nomdadmconf</code></p>
+<p> <code>--nomdadmconf</code></p>
 <dl>
 <dd>do not include local <i>/etc/mdadm.conf</i></dd></dl>
-<p> <code>&#8211;lvmconf</code></p>
+<p> <code>--lvmconf</code></p>
 <dl>
 <dd>include local <i>/etc/lvm/lvm.conf</i></dd></dl>
-<p> <code>&#8211;nolvmconf</code></p>
+<p> <code>--nolvmconf</code></p>
 <dl>
 <dd>do not include local <i>/etc/lvm/lvm.conf</i></dd></dl>
-<p> <code>&#8211;fscks</code> [LIST]</p>
+<p> <code>--fscks</code> [LIST]</p>
 <dl>
 <dd>add a space-separated list of fsck tools, in addition to <i>dracut.conf</i>&#8216;s specification; the installation is opportunistic (non-existing tools are ignored) </dd>
 <dl>
@@ -525,68 +525,68 @@ Key slot 0 unlocked.</pre>
 </dd></dl>
 </dl>
 </dl>
-<p> <code>&#8211;nofscks</code></p>
+<p> <code>--nofscks</code></p>
 <dl>
 <dd>inhibit installation of any fsck tools</dd></dl>
-<p> <code>&#8211;strip</code></p>
+<p> <code>--strip</code></p>
 <dl>
 <dd>strip binaries in the initramfs (default)</dd></dl>
-<p> <code>&#8211;nostrip</code></p>
+<p> <code>--nostrip</code></p>
 <dl>
 <dd>do not strip binaries in the initramfs</dd></dl>
-<p> <code>&#8211;prelink</code></p>
+<p> <code>--prelink</code></p>
 <dl>
 <dd>prelink binaries in the initramfs (default)</dd></dl>
-<p> <code>&#8211;noprelink</code></p>
+<p> <code>--noprelink</code></p>
 <dl>
 <dd>do not prelink binaries in the initramfs</dd></dl>
-<p> <code>&#8211;hardlink</code></p>
+<p> <code>--hardlink</code></p>
 <dl>
 <dd>hardlink files in the initramfs (default)</dd></dl>
-<p> <code>&#8211;nohardlink</code></p>
+<p> <code>--nohardlink</code></p>
 <dl>
 <dd>do not hardlink files in the initramfs</dd></dl>
-<p> <code>&#8211;prefix</code>&nbsp;<wbr><i>&lt;dir&gt;</i></p>
+<p> <code>--prefix</code>&nbsp;<i>&lt;dir&gt;</i></p>
 <dl>
 <dd>prefix initramfs files with the specified directory</dd></dl>
-<p> <code>&#8211;noprefix</code></p>
+<p> <code>--noprefix</code></p>
 <dl>
 <dd>do not prefix initramfs files (default)</dd></dl>
-<p> <code>-h, &#8211;help</code></p>
+<p> <code>-h, --help</code></p>
 <dl>
 <dd>display help text and exit.</dd></dl>
-<p> <code>&#8211;debug</code></p>
+<p> <code>--debug</code></p>
 <dl>
 <dd>output debug information of the build process</dd></dl>
-<p> <code>-v, &#8211;verbose</code></p>
+<p> <code>-v, --verbose</code></p>
 <dl>
 <dd>increase verbosity level (default is info(4))</dd></dl>
-<p> <code>-q, &#8211;quiet</code></p>
+<p> <code>-q, --quiet</code></p>
 <dl>
 <dd>decrease verbosity level (default is info(4))</dd></dl>
-<p> <code>-c, &#8211;conf</code>&nbsp;<wbr><i>&lt;dracut configuration file&gt;</i></p>
+<p> <code>-c, --conf</code>&nbsp;<i>&lt;dracut configuration file&gt;</i></p>
 <dl>
 <dd>specify configuration file to use. </dd>
 <p> Default: <i>/etc/dracut.conf</i></dl>
-<p> <code>&#8211;confdir</code>&nbsp;<wbr><i>&lt;configuration directory&gt;</i></p>
+<p> <code>--confdir</code>&nbsp;<i>&lt;configuration directory&gt;</i></p>
 <dl>
 <dd>specify configuration directory to use. </dd>
 <p> Default: <i>/etc/dracut.conf.d</i></dl>
-<p> <code>&#8211;tmpdir</code>&nbsp;<wbr><i>&lt;temporary directory&gt;</i></p>
+<p> <code>--tmpdir</code>&nbsp;<i>&lt;temporary directory&gt;</i></p>
 <dl>
 <dd>specify temporary directory to use. </dd>
 <p> Default: <i>/var/tmp</i></dl>
-<p> <code>&#8211;sshkey</code>&nbsp;<wbr><i>&lt;sshkey file&gt;</i></p>
+<p> <code>--sshkey</code>&nbsp;<i>&lt;sshkey file&gt;</i></p>
 <dl>
 <dd>ssh key file used with ssh-client module.</dd></dl>
-<p> <code>&#8211;logfile</code>&nbsp;<wbr><i>&lt;logfile&gt;</i></p>
+<p> <code>--logfile</code>&nbsp;<i>&lt;logfile&gt;</i></p>
 <dl>
 <dd>logfile to use; overrides any setting from the configuration files. </dd>
 <p> Default: <i>/var/log/dracut.log</i></dl>
-<p> <code>-l, &#8211;local</code></p>
+<p> <code>-l, --local</code></p>
 <dl>
 <dd>activates the local mode. dracut will use modules from the current working directory instead of the system-wide installed modules in <i>/usr/lib/dracut/modules.d</i>. This is useful when running dracut from a git checkout.</dd></dl>
-<p> <code>-H, &#8211;hostonly</code></p>
+<p> <code>-H, --hostonly</code></p>
 <dl>
 <dd>Host-Only mode: Install only what is needed for booting the local host instead of a generic host and generate host-specific configuration. </dd>
 <dl>
@@ -594,32 +594,32 @@ Key slot 0 unlocked.</pre>
  If chrooted to another root other than the real root device, use &quot;&#8211;fstab&quot; and provide a valid <i>/etc/fstab</i>. </dd>
 </dl>
 </dl>
-<p> <code>-N, &#8211;no-hostonly</code></p>
+<p> <code>-N, --no-hostonly</code></p>
 <dl>
 <dd>Disable Host-Only mode</dd></dl>
-<p> <code>&#8211;hostonly-cmdline</code>: Store kernel command line arguments needed in the initramfs </p>
-<p> <code>&#8211;no-hostonly-cmdline</code>: Do not store kernel command line arguments needed in the initramfs </p>
-<p> <code>&#8211;hostonly-i18n</code>: Install only needed keyboard and font files according to the host configuration (default). </p>
-<p> <code>&#8211;no-hostonly-i18n</code>: Install all keyboard and font files available. </p>
-<p> <code>&#8211;persistent-policy</code> <i>&lt;policy&gt;</i></p>
+<p> <code>--hostonly-cmdline</code>: Store kernel command line arguments needed in the initramfs </p>
+<p> <code>--no-hostonly-cmdline</code>: Do not store kernel command line arguments needed in the initramfs </p>
+<p> <code>--hostonly-i18n</code>: Install only needed keyboard and font files according to the host configuration (default). </p>
+<p> <code>--no-hostonly-i18n</code>: Install all keyboard and font files available. </p>
+<p> <code>--persistent-policy</code> <i>&lt;policy&gt;</i></p>
 <dl>
 <dd>Use <i>&lt;policy&gt;</i> to address disks and partitions. <i>&lt;policy&gt;</i> can be any directory name found in /dev/disk. E.g. &quot;by-uuid&quot;, &quot;by-label&quot;</dd></dl>
-<p> <code>&#8211;fstab</code></p>
+<p> <code>--fstab</code></p>
 <dl>
 <dd>Use <i>/etc/fstab</i> instead of <i>/proc/self/mountinfo</i>.</dd></dl>
-<p> <code>&#8211;add-fstab</code> <i>&lt;filename&gt;</i></p>
+<p> <code>--add-fstab</code> <i>&lt;filename&gt;</i></p>
 <dl>
 <dd>Add entries of <i>&lt;filename&gt;</i> to the initramfs /etc/fstab.</dd></dl>
-<p> <code>&#8211;mount</code>&nbsp;<wbr>&quot;<i>&lt;device&gt;</i> <i>&lt;mountpoint&gt;</i> <i>&lt;filesystem type&gt;</i> [<i>&lt;filesystem options&gt;</i> [<i>&lt;dump frequency&gt;</i> [<i>&lt;fsck order&gt;</i>]]]&quot;</p>
+<p> <code>--mount</code>&nbsp;&quot;<i>&lt;device&gt;</i> <i>&lt;mountpoint&gt;</i> <i>&lt;filesystem type&gt;</i> [<i>&lt;filesystem options&gt;</i> [<i>&lt;dump frequency&gt;</i> [<i>&lt;fsck order&gt;</i>]]]&quot;</p>
 <dl>
 <dd>Mount <i>&lt;device&gt;</i> on <i>&lt;mountpoint&gt;</i> with <i>&lt;filesystem type&gt;</i> in the initramfs. <i>&lt;filesystem options&gt;</i>, <i>&lt;dump options&gt;</i> and <i>&lt;fsck order&gt;</i> can be specified, see fstab manpage for the details. The default <i>&lt;filesystem options&gt;</i> is &quot;defaults&quot;. The default <i>&lt;dump frequency&gt;</i> is &quot;0&quot;. the default <i>&lt;fsck order&gt;</i> is &quot;2&quot;.</dd></dl>
-<p> <code>&#8211;add-device</code> <i>&lt;device&gt;</i></p>
+<p> <code>--add-device</code> <i>&lt;device&gt;</i></p>
 <dl>
 <dd>Bring up <i>&lt;device&gt;</i> in initramfs, <i>&lt;device&gt;</i> should be the device name. This can be useful in hostonly mode for resume support when your swap is on LVM or an encrypted partition. [NB &#8211;device can be used for compatibility with earlier releases]</dd></dl>
-<p> <code>-i, &#8211;include</code> <i>&lt;SOURCE&gt;</i> <i>&lt;TARGET&gt;</i></p>
+<p> <code>-i, --include</code> <i>&lt;SOURCE&gt;</i> <i>&lt;TARGET&gt;</i></p>
 <dl>
 <dd>include the files in the SOURCE directory into the TARGET directory in the final initramfs. If SOURCE is a file, it will be installed to TARGET in the final initramfs. This parameter can be specified multiple times.</dd></dl>
-<p> <code>-I, &#8211;install</code> <i>&lt;file list&gt;</i></p>
+<p> <code>-I, --install</code> <i>&lt;file list&gt;</i></p>
 <dl>
 <dd>install the space separated list of files into the initramfs. </dd>
 <dl>
@@ -631,13 +631,13 @@ Key slot 0 unlocked.</pre>
 </dd></dl>
 </dl>
 </dl>
-<p> <code>&#8211;install-optional</code> <i>&lt;file list&gt;</i></p>
+<p> <code>--install-optional</code> <i>&lt;file list&gt;</i></p>
 <dl>
 <dd>install the space separated list of files into the initramfs, if they exist.</dd></dl>
-<p> <code>&#8211;gzip</code></p>
+<p> <code>--gzip</code></p>
 <dl>
 <dd>Compress the generated initramfs using gzip. This will be done by default, unless another compression option or &#8211;no-compress is passed. Equivalent to &quot;&#8211;compress=gzip -9&quot;</dd></dl>
-<p> <code>&#8211;bzip2</code></p>
+<p> <code>--bzip2</code></p>
 <dl>
 <dd>Compress the generated initramfs using bzip2. </dd>
 <dl>
@@ -645,7 +645,7 @@ Key slot 0 unlocked.</pre>
  Make sure your kernel has bzip2 decompression support compiled in, otherwise you will not be able to boot. Equivalent to &quot;&#8211;compress=bzip2&quot; </dd>
 </dl>
 </dl>
-<p> <code>&#8211;lzma</code></p>
+<p> <code>--lzma</code></p>
 <dl>
 <dd>Compress the generated initramfs using lzma. </dd>
 <dl>
@@ -653,7 +653,7 @@ Key slot 0 unlocked.</pre>
  Make sure your kernel has lzma decompression support compiled in, otherwise you will not be able to boot. Equivalent to &quot;lzma &#8211;compress=lzma -9&quot; </dd>
 </dl>
 </dl>
-<p> <code>&#8211;xz</code></p>
+<p> <code>--xz</code></p>
 <dl>
 <dd>Compress the generated initramfs using xz. </dd>
 <dl>
@@ -661,41 +661,41 @@ Key slot 0 unlocked.</pre>
  Make sure your kernel has xz decompression support compiled in, otherwise you will not be able to boot. Equivalent to &quot;lzma &#8211;compress=xz &#8211;check=crc32 &#8211;lzma2=dict=1MiB&quot; </dd>
 </dl>
 </dl>
-<p> <code>&#8211;lzo</code></p>
+<p> <code>--lzo</code></p>
 <dl>
 <dd>Compress the generated initramfs using lzop.</dd></dl>
 <dl>
 <dd> <code>Warning</code>  </dd>
 <p> Make sure your kernel has lzo decompression support compiled in, otherwise you will not be able to boot. </p>
 </dl>
-<p> <code>&#8211;lz4</code></p>
+<p> <code>--lz4</code></p>
 <dl>
 <dd>Compress the generated initramfs using lz4.</dd></dl>
 <dl>
 <dd> <code>Warning</code>  </dd>
 <p> Make sure your kernel has lz4 decompression support compiled in, otherwise you will not be able to boot. </p>
 </dl>
-<p> <code>&#8211;compress</code>&nbsp;<wbr><i>&lt;compressor&gt;</i></p>
+<p> <code>--compress</code>&nbsp;<i>&lt;compressor&gt;</i></p>
 <dl>
 <dd>Compress the generated initramfs using the passed compression program. If you pass it just the name of a compression program, it will call that program with known-working arguments. If you pass a quoted string with arguments, it will be called with exactly those arguments. Depending on what you pass, this may result in an initramfs that the kernel cannot decompress.</dd></dl>
-<p> <code>&#8211;no-compress</code></p>
+<p> <code>--no-compress</code></p>
 <dl>
 <dd>Do not compress the generated initramfs. This will override any other compression options.</dd></dl>
-<p> <code>&#8211;list-modules</code></p>
+<p> <code>--list-modules</code></p>
 <dl>
 <dd>List all available dracut modules.</dd></dl>
-<p> <code>-M, &#8211;show-modules</code></p>
+<p> <code>-M, --show-modules</code></p>
 <dl>
 <dd>Print included module&#8217;s name to standard output during build.</dd></dl>
-<p> <code>&#8211;keep</code></p>
+<p> <code>--keep</code></p>
 <dl>
 <dd>Keep the initramfs temporary directory for debugging purposes.</dd></dl>
-<p> <code>&#8211;printsize</code></p>
+<p> <code>--printsize</code></p>
 <dl>
 <dd>Print out the module install size</dd></dl>
-<p> <code>&#8211;profile</code>: Output profile information of the build process </p>
-<p> <code>&#8211;ro-mnt</code>: Mount / and /usr read-only by default. </p>
-<p> <code>-L, &#8211;stdlog</code>&nbsp;<wbr><i>&lt;level&gt;</i></p>
+<p> <code>--profile</code>: Output profile information of the build process </p>
+<p> <code>--ro-mnt</code>: Mount / and /usr read-only by default. </p>
+<p> <code>-L, --stdlog</code>&nbsp;<i>&lt;level&gt;</i></p>
 <dl>
 <dd>[0-6] Specify logging level (to standard error)</dd></dl>
 <dl>
@@ -708,7 +708,7 @@ Key slot 0 unlocked.</pre>
  5 - debug info (here starts lots of output)
  6 - trace info (and even more)</pre>
 </dd></dl>
-<p> <code>&#8211;regenerate-all</code></p>
+<p> <code>--regenerate-all</code></p>
 <dl>
 <dd>Regenerate all initramfs images at the default location with the kernel versions found on the system. Additional parameters are passed through.</dd></dl>
 <h2>Files</h2>

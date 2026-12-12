@@ -21,8 +21,7 @@ description: "fgetpos, fseek, fsetpos, ftell, rewind – reposition a stream"
 <p> The <code>ftell</code>() function obtains the current value of the file position indicator for the stream pointed to by <i>stream</i>. </p>
 <p> The <code>rewind</code>() function sets the file position indicator for the stream pointed to by <i>stream</i> to the beginning of the file. It is equivalent to: </p>
 <dl>
-<dt>
-</dt><dd> (void) fseek(stream, 0L, SEEK_SET)</dd></dl>
+<dd> (void) fseek(stream, 0L, SEEK_SET)</dd></dl>
 <p> except that the error indicator for the stream is also cleared (see <code><a href="/docs/linux/man/3-clearerr/">clearerr</a></code>(3)). </p>
 <p> The <code>fgetpos</code>() and <code>fsetpos</code>() functions are alternate interfaces equivalent to <code>ftell</code>() and <code>fseek</code>() (with <i>whence</i> set to <code>SEEK_SET</code>), setting and storing the current value of the file offset into or from the object referenced by <i>pos</i>. On some non-UNIX systems, an <i>fpos_t</i> object may be a complex object and these routines may be the only way to portably reposition a text stream.</p>
 <h2>RETURN VALUE</h2>

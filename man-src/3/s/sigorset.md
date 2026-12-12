@@ -18,8 +18,7 @@ description: "sigemptyset, sigfillset, sigaddset, sigdelset, sigismember – POS
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>sigemptyset</code>(), <code>sigfillset</code>(), <code>sigaddset</code>(), <code>sigdelset</code>(), <code>sigismember</code>():</p>
 <dl COMPACT>
-<dt>
-</dt><dd> _POSIX_C_SOURCE</dd></dl>
+<dd> _POSIX_C_SOURCE</dd></dl>
 <h2>Description</h2>
 <p> These functions allow the manipulation of POSIX signal sets. </p>
 <p> <code>sigemptyset</code>() initializes the signal set given by <i>set</i> to empty, with all signals excluded from the set. </p>

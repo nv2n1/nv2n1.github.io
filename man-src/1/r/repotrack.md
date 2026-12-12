@@ -15,23 +15,23 @@ description: "repotrack – track a package and its dependencies and download th
 <p> <code>repotrack</code> is a program for keeping track of a particular package and its dependencies. It will download one or more packages and all dependencies. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Display a help message, and then quit.</dd>
-<dt><code>-c CONFIG, &#8211;config=CONFIG</code></dt>
+<dt><code>-c CONFIG, --config=CONFIG</code></dt>
 <dd> Config file to use (defaults to /etc/yum.conf).</dd>
-<dt><code>-a ARCH, &#8211;arch=ARCH</code></dt>
+<dt><code>-a ARCH, --arch=ARCH</code></dt>
 <dd> Act as if running the specified arch (default: current arch).</dd>
-<dt><code>-r REPOID, &#8211;repoid=REPOID</code></dt>
+<dt><code>-r REPOID, --repoid=REPOID</code></dt>
 <dd> Specify repo ids to query, can be specified multiple times (default is all enabled).</dd>
-<dt><code>-t, &#8211;tempcache</code></dt>
+<dt><code>-t, --tempcache</code></dt>
 <dd> Use a temp dir for storing/accessing yum-cache.</dd>
-<dt><code>-p DESTDIR, &#8211;download_path=DESTDIR</code></dt>
+<dt><code>-p DESTDIR, --download_path=DESTDIR</code></dt>
 <dd> Path to download packages to.</dd>
-<dt><code>-u, &#8211;urls</code></dt>
+<dt><code>-u, --urls</code></dt>
 <dd> Instead of downloading RPMs, list the URLs that would be downloaded.</dd>
-<dt><code>-n, &#8211;newest</code></dt>
+<dt><code>-n, --newest</code></dt>
 <dd> Toggle downloading only the newest packages (defaults to newest-only).</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Output as little information as possible. </dd>
 </dl>
 <h2>SEE ALSO</h2>

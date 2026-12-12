@@ -10,7 +10,7 @@ description: "fuser – identify processes using files or sockets"
 
 <p> fuser &#8211; identify processes using files or sockets </p>
 <h2>SYNOPSIS</h2>
-<p> <code>fuser</code> [<code>-fuv</code>] [<code>-a</code>|<code>-s</code>] [<code>-4</code>|<code>-6</code>] [<code>-c</code>|<code>-m</code>|<code>-n</code> <i>space</i>] [<code>&nbsp;-k</code> [<code>-i</code>] [<code>-M</code>] [<code>-w</code>] [<code>&#8211;</code><i>SIGNAL</i>] ] <i>name</i> &#8230;<br/>
+<p> <code>fuser</code> [<code>-fuv</code>] [<code>-a</code>|<code>-s</code>] [<code>-4</code>|<code>-6</code>] [<code>-c</code>|<code>-m</code>|<code>-n</code> <i>space</i>] [<code>&nbsp;-k</code> [<code>-i</code>] [<code>-M</code>] [<code>-w</code>] [<code>--</code><i>SIGNAL</i>] ] <i>name</i> &#8230;<br/>
  <code>fuser -l</code><br/>
  <code>fuser -V</code></p>
 <h2>DESCRIPTION</h2>
@@ -39,43 +39,43 @@ description: "fuser – identify processes using files or sockets"
 <p> <code>fuser</code> outputs only the PIDs to stdout, everything else is sent to stderr.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a</code>, <code>&#8211;all</code></dt>
+<dt><code>-a</code>, <code>--all</code></dt>
 <dd> Show all files specified on the command line. By default, only files that are accessed by at least one process are shown.</dd>
 <dt><code>-c</code></dt>
 <dd> Same as <code>-m</code> option, used for POSIX compatibility.</dd>
 <dt><code>-f</code></dt>
 <dd> Silently ignored, used for POSIX compatibility.</dd>
 <dt><code>-k</code>, &#8211;kill</dt>
-<dd> Kill processes accessing the file. Unless changed with <code>&#8211;</code><i>SIGNAL/</i>, SIGKILL is sent. An <code>fuser</code> process never kills itself, but may kill other <code>fuser</code> processes. The effective user ID of the process executing <code>fuser</code> is set to its real user ID before attempting to kill.</dd>
-<dt><code>-i</code>, <code>&#8211;interactive</code></dt>
+<dd> Kill processes accessing the file. Unless changed with <code>--</code><i>SIGNAL/</i>, SIGKILL is sent. An <code>fuser</code> process never kills itself, but may kill other <code>fuser</code> processes. The effective user ID of the process executing <code>fuser</code> is set to its real user ID before attempting to kill.</dd>
+<dt><code>-i</code>, <code>--interactive</code></dt>
 <dd> Ask the user for confirmation before killing a process. This option is silently ignored if <code>-k</code> is not present too.</dd>
-<dt><code>-I</code>, <code>&#8211;inode</code></dt>
+<dt><code>-I</code>, <code>--inode</code></dt>
 <dd> For the name space <code>file</code> let all comparisons be based on the inodes of the specified file(s) and never on the file names even on network based file systems.</dd>
-<dt><code>-l</code>, <code>&#8211;list-signals</code></dt>
+<dt><code>-l</code>, <code>--list-signals</code></dt>
 <dd> List all known signal names.</dd>
-<dt><code>-m</code><i> NAME</i>, <code>&#8211;mount </code><i>NAME</i></dt>
+<dt><code>-m</code><i> NAME</i>, <code>--mount </code><i>NAME</i></dt>
 <dd> <i>NAME</i> specifies a file on a mounted file system or a block device that is mounted. All processes accessing files on that file system are listed. If a directory is specified, it is automatically changed to <i>NAME</i>/ to use any file system that might be mounted on that directory.</dd>
-<dt><code>-M</code>, <code>&#8211;ismountpoint</code></dt>
+<dt><code>-M</code>, <code>--ismountpoint</code></dt>
 <dd> Request will be fulfilled only if <i>NAME</i> specifies a mountpoint. This is an invaluable seat belt which prevents you from killing the machine if <i>NAME</i> happens to not be a filesystem.</dd>
 <dt><code>-w</code></dt>
 <dd> Kill only processes which have write access. This option is silently ignored if <code>-k</code> is not present too.</dd>
-<dt><code>-n</code><i> NAMESPACE</i>, <code>&#8211;namespace </code><i>NAMESPACE</i></dt>
+<dt><code>-n</code><i> NAMESPACE</i>, <code>--namespace </code><i>NAMESPACE</i></dt>
 <dd> Select a different name space. The name spaces <code>file</code> (file names, the default), <code>udp</code> (local UDP ports), and <code>tcp</code> (local TCP ports) are supported. For ports, either the port number or the symbolic name can be specified. If there is no ambiguity, the shortcut notation <i>name</i><code>/</code><i>space</i> (e.g., <i>80</i><code>/</code><i>tcp</i>) can be used.</dd>
-<dt><code>-s</code>, <code>&#8211;silent</code></dt>
+<dt><code>-s</code>, <code>--silent</code></dt>
 <dd> Silent operation. <code>-u</code> and <code>-v</code> are ignored in this mode. <code>-a</code> must not be used with <code>-s</code>.</dd>
-<dt><code>&#8211;</code><i>SIGNAL</i></dt>
+<dt><code>--</code><i>SIGNAL</i></dt>
 <dd> Use the specified signal instead of SIGKILL when killing processes. Signals can be specified either by name (e.g., <code>-HUP</code>) or by number (e.g., <code>-1</code>). This option is silently ignored if the <code>-k</code> option is not used.</dd>
-<dt><code>-u</code>, <code>&#8211;user</code></dt>
+<dt><code>-u</code>, <code>--user</code></dt>
 <dd> Append the user name of the process owner to each PID.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Verbose mode. Processes are shown in a <code>ps</code>-like style. The fields PID, USER and COMMAND are similar to <code>ps</code>. ACCESS shows how the process accesses the file. Verbose mode will also show when a particular file is being accessed as a mount point, knfs export or swap file. In this case <code>kernel</code> is shown instead of the PID.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Display version information.</dd>
-<dt><code>-4</code>, <code>&#8211;ipv4</code></dt>
+<dt><code>-4</code>, <code>--ipv4</code></dt>
 <dd> Search only for IPv4 sockets. This option must not be used with the <code>-6</code> option and only has an effect with the tcp and udp namespaces.</dd>
-<dt><code>-6</code>, <code>&#8211;ipv6</code></dt>
+<dt><code>-6</code>, <code>--ipv6</code></dt>
 <dd> Search only for IPv6 sockets. This option must not be used with the <code>-4</code> option and only has an effect with the tcp and udp namespaces.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Reset all options and set the signal back to SIGKILL.</dd></dl>
 <h2>FILES</h2>
 <dl>

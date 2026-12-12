@@ -35,12 +35,10 @@ description: "flamerobin – management and data manipulation tool for the Fireb
 <p> <code>flamerobin</code> accepts several options, which are described as follows:</p>
 <dl>
 <dt><code>-h </code><i>directory</i></dt>
-<dd>
-</dd><dt><code>&#8211;home = </code><i>directory</i></dt>
+<dt><code>--home = </code><i>directory</i></dt>
 <dd> Use <i>directory</i> as the <i>data directory</i> (but see Sx ENVIRONMENT below). </dd>
 <dt><code>-uh </code><i>directory</i></dt>
-<dd>
-</dd><dt><code>&#8211;user-home = </code><i>directory</i></dt>
+<dt><code>--user-home = </code><i>directory</i></dt>
 <dd> Use <i>directory</i> as the <i>user home directory</i> (but see Sx ENVIRONMENT and Sx CAVEATS below).</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>

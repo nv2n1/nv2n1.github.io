@@ -20,7 +20,7 @@ description: "cla_porcond_x.f –"
 <dd>
 <pre> CLA_PORCOND_X Computes the infinity norm condition number of
  op(A) * diag(X) where X is a COMPLEX vector.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -57,7 +57,7 @@ description: "cla_porcond_x.f –"
 <p><i>RWORK</i> </p>
 <pre> RWORK is REAL array, dimension (N).
  Workspace.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

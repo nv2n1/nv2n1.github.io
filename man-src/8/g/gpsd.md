@@ -10,7 +10,7 @@ description: "gpsd – interface daemon for GPS receivers"
 <p>gpsd &#8211; interface daemon for GPS receivers</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>gpsd</code> [-F&nbsp;<wbr><i>control-socket</i>] [-S&nbsp;<wbr><i>listener-port</i>] [-b] [-l] [-G] [-n] [-N] [-h] [-P&nbsp;<wbr><i>pidfile</i>] [-D&nbsp;<wbr><i>debuglevel</i>] [-V] [[<i>source-name</i>]&#8230;]</dt></dl>
+<dt> <code>gpsd</code> [-F&nbsp;<i>control-socket</i>] [-S&nbsp;<i>listener-port</i>] [-b] [-l] [-G] [-n] [-N] [-h] [-P&nbsp;<i>pidfile</i>] [-D&nbsp;<i>debuglevel</i>] [-V] [[<i>source-name</i>]&#8230;]</dt></dl>
 <h2>Quick Start</h2>
 <dd>If you have a GPS attached on the lowest-numbered USB port of a Linux system, and want to read reports from it on TCP/IP port 2947, it will normally suffice to do this: </dd>
 <dl>

@@ -5,6 +5,7 @@ name: "yapp"
 section: "1"
 letter: "y"
 url: "/docs/linux/man/1-yapp/"
+description: "yapp - A perl frontend to the Parse::Yapp module"
 ---
 
 yapp - A perl frontend to the Parse::Yapp module 

@@ -18,8 +18,7 @@ description: "claqr3.f –"
 <p> <code>CLAQR3</code> performs the unitary similarity transformation of a Hessenberg matrix to detect and deflate fully converged eigenvalues from a trailing principal submatrix (aggressive early deflation). </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     Aggressive early deflation:
     CLAQR3 accepts as input an upper Hessenberg matrix
@@ -31,11 +30,10 @@ description: "claqr3.f –"
     hoped that the final version of H has many zero subdiagonal
     entries.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>WANTT</i> </dd>
+<dd> <i>WANTT</i> </dd>
 <pre>
           WANTT is LOGICAL
           If .TRUE., then the Hessenberg matrix H is fully updated
@@ -199,22 +197,19 @@ description: "claqr3.f –"
           in WORK(1).  No error message related to LWORK is issued
           by XERBLA.  Neither H nor Z are accessed.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> September 2012</dd></dl>
+<dd> September 2012</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Karen Braman and Ralph Byers, Department of Mathematics, University of Kansas, USA</dd></dl>
+<dd> Karen Braman and Ralph Byers, Department of Mathematics, University of Kansas, USA</dd></dl>
 <p> Definition at line 265 of file claqr3.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -4,6 +4,7 @@ name: "deductionguidesforstdreference_wrapper"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-deductionguidesforstdreference_wrapper/"
+description: "deductionguidesforstd::reference_wrapper - deductionguidesforstd::reference_wrapper"
 ---
 
 deductionguidesforstd::reference_wrapper - deductionguidesforstd::reference_wrapper

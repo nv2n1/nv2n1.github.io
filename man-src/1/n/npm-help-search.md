@@ -11,8 +11,7 @@ description: "npm-help-search – Search npm help documentation"
 <p> <code>npm-help-search</code> &#8211; Search npm help documentation </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm help-search &lt;text&gt;
 </pre>

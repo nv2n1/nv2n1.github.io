@@ -22,5 +22,5 @@ Returns the parameters the distribution was constructed with.<br/>
 <h2>Complexity</h2>
 <p>Constant.</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets or sets the distribution parameter object<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets or sets the distribution parameter object<br/>
 param <i>(public member function)</i> </p>

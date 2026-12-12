@@ -28,7 +28,7 @@ description: "slaqr1.f –"
  2) si1 = si2 = 0.
  This is useful for starting double implicit shift bulges
  in the QR algorithm.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -54,7 +54,7 @@ description: "slaqr1.f –"
 <pre> V is REAL array of dimension N
  A scalar multiple of the first column of the
  matrix K in (*).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

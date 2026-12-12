@@ -13,8 +13,7 @@ description: "debugfs_rename – rename a file/directory in the debugfs filesyst
 <h2>Arguments</h2>
 <p><i>old_dir</i></p>
 <dl>
-<dd>
-</dd><dd>a pointer to the parent dentry for the renamed object. This should be a directory dentry.</dd></dl>
+<dd>a pointer to the parent dentry for the renamed object. This should be a directory dentry.</dd></dl>
 <p> <i>old_dentry</i></p>
 <dl>
 <dd>dentry of an object to be renamed.</dd></dl>

@@ -4,6 +4,7 @@ name: "stdtype_infobefore"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdtype_infobefore/"
+description: "std::type_info::before - std::type_info::before"
 ---
 
 std::type_info::before - std::type_info::before
@@ -36,10 +37,10 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;char goes before int in this implementation.
+&nbsp;&nbsp;char goes before int in this implementation.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks whether the objects refer to the same type 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks whether the objects refer to the same type 
 operator== <i>(public member function)</i> 
 operator!= 

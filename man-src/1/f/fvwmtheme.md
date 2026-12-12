@@ -179,7 +179,7 @@ Colorset 19 Transparent
  *FvwmTaskBar: IconColorset 6
  *FvwmTaskBar: TipsColorset 0</pre>
 <p>If you need to have more colors and don&#8217;t want to reinvent the wheel, you may use the convention used in fvwm-themes, it defines the meaning of the first 40 colorsets for nearly all purposes: </p>
-<p>&nbsp;<wbr><code><a rel="nofollow" href="http://fvwm-themes.sourceforge.net/doc/colorsets">http://fvwm-themes.sourceforge.net/doc/colorsets</a></code> </p>
+<p>&nbsp;<code><a rel="nofollow" href="http://fvwm-themes.sourceforge.net/doc/colorsets">http://fvwm-themes.sourceforge.net/doc/colorsets</a></code> </p>
 <h2>Bugs</h2>
 <p>Initialization of fvwm, FvwmTheme and the other modules is tricky. Please pay close attention to the text in the <i>INVOCATION</i> section. The example above demonstrates the proper way to get a FvwmTheme setup running. </p>
 <h2>Author</h2>

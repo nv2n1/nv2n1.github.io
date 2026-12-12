@@ -5,6 +5,7 @@ name: "puudecode"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-puudecode/"
+description: "puudecode - perl replacement for uudecode"
 ---
 
 <pre>

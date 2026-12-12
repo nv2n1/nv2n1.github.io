@@ -181,8 +181,7 @@ description: "man-pages – conventions for writing Linux man pages"
 <dd>Discuss how it interacts with files and standard input, and what it produces on standard output or standard error. Omit internals and implementation details unless they&#8217;re critical for understanding the interface. Describe the usual case; for information on command-line options of a program use the <code>OPTIONS</code> section.</dd>
 <dd>When describing new behavior or new flags for a system call or library function, be careful to note the kernel or C library version that introduced the change. The preferred method of noting this information for flags is as part of a <code>.TP</code> list, in the following form (here, for a new system call flag):</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>XYZ_FLAG</code> (since Linux 3.7)</dt>
 <dd>Description of flag&#8230;</dd></dl>
 </dl>
@@ -249,7 +248,7 @@ description: "man-pages – conventions for writing Linux man pages"
 <p> <code> int myfunction(int </code><i>argc</i><code>, char **</code><i>argv</i><code>);</code> </p>
 <p> Variable names should, like argument names, be specified in italics. </p>
 <p> Any reference to the subject of the current manual page should be written with the name in bold followed by a pair of parentheses in Roman (normal) font. For example, in the <code><a href="/docs/linux/man/2-fcntl/">fcntl</a></code>(2) man page, references to the subject of the page would be written as: <code>fcntl</code>(). The preferred way to write this in the source file is: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.BR fcntl&nbsp;() </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;.BR fcntl&nbsp;() </p>
 <p> (Using this format, rather than the use of &quot;B&#8230;P()&quot; makes it easier to write tools that parse man page source files.)</p>
 <h3>Use semantic newlines</h3>
 <p>In the source of a manual page, new sentences should be started on new lines, and long sentences should split into lines at clause breaks (commas, semicolons, colons, and so on). This convention, sometimes known as &quot;semantic newlines&quot;, makes it easier to see the effect of patches, which often operate at the level of individual sentences or sentence clauses.</p>
@@ -265,7 +264,7 @@ description: "man-pages – conventions for writing Linux man pages"
 <p> When showing example shell sessions, user input should be formatted in bold, for example </p>
 <p> $ <code>date</code> Thu Jul 7 13:01:27 CEST 2016 </p>
 <p> Any reference to another man page should be written with the name in bold, <i>always</i> followed by the section number, formatted in Roman (normal) font, without any separating spaces (e.g., <code><a href="/docs/linux/man/2-intro/">intro</a></code>(2)). The preferred way to write this in the source file is: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.BR intro&nbsp;(2) </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;.BR intro&nbsp;(2) </p>
 <p> (Including the section number in cross references lets tools like <code><a href="/docs/linux/man/1-man2html/">man2html</a></code>(1) create properly hyperlinked pages.) </p>
 <p> Control characters should be written in bold face, with no quotes; for example, <code>haX</code>.</p>
 <h3>Spelling</h3>
@@ -278,20 +277,20 @@ description: "man-pages – conventions for writing Linux man pages"
 <p>The classical scheme for writing BSD version numbers is <i>x.yBSD</i>, where <i>x.y</i> is the version number (e.g., 4.2BSD). Avoid forms such as <i>BSD 4.3</i>.</p>
 <h3>Capitalization</h3>
 <p>In subsection (&quot;SS&quot;) headings, capitalize the first word in the heading, but otherwise use lowercase, except where English usage (e.g., proper nouns) or programming language requirements (e.g., identifier names) dictate otherwise. For example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.SS Unicode under Linux</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;.SS Unicode under Linux</p>
 <h3>Indentation of structure definitions, shell session logs, and so on</h3>
 <p>When structure definitions, shell session logs, and so on are included in running text, indent them by 4 spaces (i.e., a block enclosed by <i>.in&nbsp;+4n</i> and <i>.in</i>), format them using the <i>.EX</i> and <i>EE</i> macros, and surround them with suitable paragraph markers (either <i>.PP</i> or <i>.IP</i>). For example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.PP<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.in&nbsp;+4n<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.EX<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;main(int argc, char&nbsp;*argv[])<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return 0;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.EE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.in<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.PP</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;.PP<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;.in&nbsp;+4n<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;.EX<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;main(int argc, char&nbsp;*argv[])<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 0;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;.EE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;.in<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;.PP</p>
 <h3>Preferred terms</h3>
 <p>The following table lists some preferred terms to use in man pages, mainly to ensure consistency across pages. </p>
 <table>
@@ -567,10 +566,10 @@ description: "man-pages – conventions for writing Linux man pages"
 </table>
 <h3>Trademarks</h3>
 <p>Use the correct spelling and case for trademarks. The following is a list of the correct spellings of various relevant trademarks that are sometimes misspelled: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;DG/UX<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;HP-UX<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;UNIX<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;UnixWare</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DG/UX<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;HP-UX<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UNIX<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UnixWare</p>
 <h3>NULL, NUL, null pointer, and null character</h3>
 <p>A <i>null pointer</i> is a pointer that points to nothing, and is normally indicated by the constant <i>NULL</i>. On the other hand, <i>NUL</i> is the <i>null byte,</i> a byte with the value 0, represented in C via the character constant <i>&#8216;</i>\0&#8217;</i>. </p>
 <p> The preferred term for the pointer is &quot;null pointer&quot; or simply &quot;NULL&quot;; avoid writing &quot;NULL pointer&quot;. </p>
@@ -578,7 +577,7 @@ description: "man-pages – conventions for writing Linux man pages"
 <h3>Hyperlinks</h3>
 <p> For hyperlinks, use the <i>.UR</i>/<i>.UE</i> macro pair (see <code><a href="/docs/linux/man/7-groff_man/">groff_man</a></code>(7)). This produces proper hyperlinks that can be used in a web browser, when rendering a page with, say: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;BROWSER=firefox man -H pagename  </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BROWSER=firefox man -H pagename  </p>
 <h3>Use of e.g., i.e., etc., a.k.a., and similar</h3>
 <p> In general, the use of abbreviations such as &quot;e.g.&quot;, &quot;i.e.&quot;, &quot;etc.&quot;, &quot;cf.&quot;, and &quot;a.k.a.&quot; should be avoided, in favor of suitable full wordings (&quot;for example&quot;, &quot;that is&quot;, &quot;and so on&quot;, &quot;compare to&quot;, &quot;also known as&quot;). </p>
 <p> The only place where such abbreviations may be acceptable is in <i>short</i> parenthetical asides (e.g., like this one). </p>
@@ -588,50 +587,50 @@ description: "man-pages – conventions for writing Linux man pages"
 <h3>Hyphenation of attributive compounds</h3>
 <p> Compound terms should be hyphenated when used attributively (i.e., to qualify a following noun). Some examples: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;32-bit value <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;command-line argument <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;floating-point number <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;run-time check <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;user-space function <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;wide-character string  </p>
+&nbsp;&nbsp;&nbsp;&nbsp;32-bit value <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;command-line argument <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;floating-point number <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;run-time check <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;user-space function <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;wide-character string  </p>
 <h3>Hyphenation with multi, non, pre, re, sub, and so on</h3>
 <p> The general tendency in modern English is not to hyphenate after prefixes such as &quot;multi&quot;, &quot;non&quot;, &quot;pre&quot;, &quot;re&quot;, &quot;sub&quot;, and so on. Manual pages should generally follow this rule when these prefixes are used in natural English constructions with simple suffixes. The following list gives some examples of the preferred forms: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;interprocess <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;multithreaded <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;multiprocess <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nonblocking <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nondefault <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nonempty <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;noninteractive <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nonnegative <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nonportable <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nonzero <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;preallocated <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;precreate <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;prerecorded <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;reestablished <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;reinitialize <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;rearm <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;reread <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;subcomponent <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;subdirectory <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;subsystem </p>
+&nbsp;&nbsp;&nbsp;&nbsp;interprocess <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;multithreaded <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;multiprocess <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;nonblocking <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;nondefault <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;nonempty <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;noninteractive <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;nonnegative <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;nonportable <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;nonzero <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;preallocated <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;precreate <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;prerecorded <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;reestablished <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;reinitialize <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;rearm <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;reread <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;subcomponent <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;subdirectory <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;subsystem </p>
 <p> Hyphens should be retained when the prefixes are used in nonstandard English words, with trademarks, proper nouns, acronyms, or compound terms. Some examples: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;non-ASCII <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;non-English <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;non-NULL <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;non-real-time </p>
+&nbsp;&nbsp;&nbsp;&nbsp;non-ASCII <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;non-English <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;non-NULL <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;non-real-time </p>
 <p> Finally, note that &quot;re-create&quot; and &quot;recreate&quot; are two different verbs, and the former is probably what you want.  </p>
 <h3>Generating optimal glyphs</h3>
 <p> Where a real minus character is required (e.g., for numbers such as -1, for man page cross references such as <code><a href="/docs/linux/man/7-utf-8/">utf-8</a></code>(7), or when writing options that have a leading dash, such as in <i>ls -l),</i> use the following form in the man page source: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;\- </p>
+&nbsp;&nbsp;&nbsp;&nbsp;\- </p>
 <p> This guideline applies also to code examples. </p>
 <p> To produce unslanted single quotes that render well in ASCII, UTF-8, and PDF, use &quot;\(aq&quot; (&quot;apostrophe quote&quot;); for example </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;\(aqC\(aq </p>
+&nbsp;&nbsp;&nbsp;&nbsp;\(aqC\(aq </p>
 <p> where <i>C</i> is the quoted character. This guideline applies also to character constants used in code examples. </p>
 <p> Where a proper caret (ha) that renders well in both a terminal and PDF is required, use &quot;\(ha&quot;. This is especially necessary in code samples, to get a nicely rendered caret when rendering to PDF. </p>
 <p> Using a naked &quot;~&quot; character results in a poor rendering in PDF. Instead use &quot;\(ti&quot;. This is especially necessary in code samples, to get a nicely rendered tilde when rendering to PDF.  </p>
@@ -663,27 +662,27 @@ description: "man-pages – conventions for writing Linux man pages"
 <dd> <p> Example programs should be laid out according to Kernighan and Ritchie style, with 4-space indents. (Avoid the use of TAB characters in source code!) The following command can be used to format your source code to something close to the preferred style: </p>
  </dd>
 <dd> <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;indent -npro -kr -i4 -ts4 -sob -l72 -ss -nut -psl prog.c </p>
+&nbsp;&nbsp;&nbsp;&nbsp;indent -npro -kr -i4 -ts4 -sob -l72 -ss -nut -psl prog.c </p>
  </dd>
 <dt>*</dt>
 <dd> <p> For consistency, all example programs should terminate using either of: </p>
  </dd>
 <dd> <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_SUCCESS); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(EXIT_FAILURE); </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_SUCCESS); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(EXIT_FAILURE); </p>
  </dd>
 <dd> <p> Avoid using the following forms to terminate a program: </p>
  </dd>
 <dd> <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;exit(0); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<a href="/docs/linux/man/1-exit/">exit</a>(1); <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return n; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;exit(0); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<a href="/docs/linux/man/1-exit/">exit</a>(1); <br/>
+&nbsp;&nbsp;&nbsp;&nbsp;return n; </p>
  </dd>
 <dt>*</dt>
 <dd> <p> If there is extensive explanatory text before the program source code, mark off the source code with a subsection heading <i>Program source</i>, as in: </p>
  </dd>
 <dd> <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.SS Program source </p>
+&nbsp;&nbsp;&nbsp;&nbsp;.SS Program source </p>
  </dd>
 <dd> <p> Always do this if the explanatory text includes a shell session log. </p>
  </dd></dl>

@@ -20,7 +20,7 @@ description: "slasq4.f –"
 <dd>
 <pre> SLASQ4 computes an approximation TAU to the smallest eigenvalue
  using values of d from the previous transform.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>I0</i> </dd>
@@ -66,7 +66,7 @@ description: "slasq4.f –"
 <pre> G is REAL
  G is passed as an argument in order to save its value between
  calls to SLASQ4.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -80,7 +80,7 @@ description: "slasq4.f –"
 <dl>
 <dd>
 <pre> CNST1 = 9/16</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 151 of file slasq4.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

@@ -4,6 +4,7 @@ name: "stdstrcmp"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstrcmp/"
+description: "std::strcmp - std::strcmp"
 ---
 
 std::strcmp - std::strcmp
@@ -46,18 +47,18 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Garfield 
-&nbsp;<wbr>&nbsp;Heathcliff 
-&nbsp;<wbr>&nbsp;Hobbes 
-&nbsp;<wbr>&nbsp;Snagglepuss
+&nbsp;&nbsp;Garfield 
+&nbsp;&nbsp;Heathcliff 
+&nbsp;&nbsp;Hobbes 
+&nbsp;&nbsp;Snagglepuss
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares a certain number of characters from two strings 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares a certain number of characters from two strings 
 strncmp <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares two wide strings 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares two wide strings 
 wcscmp <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares two buffers 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares two buffers 
 memcmp <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;compares two strings in accordance to the current locale 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;compares two strings in accordance to the current locale 
 strcoll <i>(function)</i> 

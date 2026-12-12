@@ -4,6 +4,7 @@ name: "rdma_get_send_comp"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_get_send_comp/"
+description: "rdma_get_send_comp - retrieves a completed send, read, or write request."
 ---
 
 rdma_get_send_comp - retrieves a completed send, read, or write request.

@@ -5,6 +5,7 @@ name: "florence_applet"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-florence_applet/"
+description: "florence_applet - virtual keyboard applet for the GNOME panel"
 ---
 
 florence_applet - virtual keyboard applet for the GNOME panel 

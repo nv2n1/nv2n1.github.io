@@ -11,8 +11,8 @@ description: "pbs_orderjob – reorder pbs batch jobs in a queue"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<pre><code>int pbs_orderjob(int connect, char&nbsp;<wbr>*job_id1, char&nbsp;<wbr>*job_id2, 
-char&nbsp;<wbr>*extend)
+<pre><code>int pbs_orderjob(int connect, char&nbsp;*job_id1, char&nbsp;*job_id2, 
+char&nbsp;*extend)
 </code></pre>
 <h2>Description</h2>
 <p>Issue a batch request to swap the order of two jobs with a single queue. </p>

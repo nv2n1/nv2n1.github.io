@@ -10,12 +10,12 @@ description: "cloud-run-instances – wrapper for euca-run-instances that suppor
 
 <p> <code>cloud-run-instances</code> &#8211; wrapper for euca-run-instances that supports an option for injecting public ssh keys retrievable from <i>Launchpad.net</i> </p>
 <h2>SYNOPSIS</h2>
-<p> <code>cloud-run-instances [-l|&#8211;launchpad-id lp_id_1,lp_id_2,lp_id_3] [euca-run-instances options]</code> </p>
+<p> <code>cloud-run-instances [-l|--launchpad-id lp_id_1,lp_id_2,lp_id_3] [euca-run-instances options]</code> </p>
 <h2>DESCRIPTION</h2>
-<p> This program is a wrapper script for <code><a href="/docs/linux/man/1-euca-run-instances/">euca-run-instances</a></code>(1) that takes one additional option, <code>-l|&#8211;launchpad-id</code>. </p>
+<p> This program is a wrapper script for <code><a href="/docs/linux/man/1-euca-run-instances/">euca-run-instances</a></code>(1) that takes one additional option, <code>-l|--launchpad-id</code>. </p>
 <p> With this option, a user can specify a comma-separated list of <i>Launchpad.net</i> usernames. </p>
 <p> Once the instance is booted, the cloud-init boot script will retrieve the public ssh keys of the specified users from Launchpad.net using <code>ssh-import-lp-id</code>(1). </p>
-<p> All other options besides <code>-l|&#8211;launchpad-id</code> are simply passed on to <code><a href="/docs/linux/man/1-euca-run-instances/">euca-run-instances</a></code>(1). </p>
+<p> All other options besides <code>-l|--launchpad-id</code> are simply passed on to <code><a href="/docs/linux/man/1-euca-run-instances/">euca-run-instances</a></code>(1). </p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-euca-run-instances/">euca-run-instances</a></code>(1), <code>ssh-import-lp-id</code>(1) </p>
 <h2>AUTHOR</h2>

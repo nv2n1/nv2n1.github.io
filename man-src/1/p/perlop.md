@@ -5,6 +5,7 @@ name: "perlop"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlop/"
+description: "perlop - Perl operators and precedence"
 ---
 
 perlop - Perl operators and precedence 
@@ -429,13 +430,10 @@ Left Right Description and pseudocode == == == == == == == == == == == == == == 
  Notes:
 <dl>
 <dt>1. Empty hashes or arrays match.
-</dt><dd>
-</dd><dt>2. That is, each element smartmatches the element of the same index in the other array.[3]
-</dt><dd>
-</dd><dt>3. If a circular reference is found, fall back to referential equality.
-</dt><dd>
-</dd><dt>4. Either an actual number, or a string that looks like one.
-</dt><dd></dd></dl>
+</dt><dt>2. That is, each element smartmatches the element of the same index in the other array.[3]
+</dt><dt>3. If a circular reference is found, fall back to referential equality.
+</dt><dt>4. Either an actual number, or a string that looks like one.
+</dt></dl>
  
 
  The smartmatch implicitly dereferences any non-blessed hash or array reference, so the <tt>&quot;</tt>HASH<tt>&quot;</tt> and <tt>&quot;</tt>ARRAY<tt>&quot;</tt> entries apply in those cases. For blessed references, the <tt>&quot;</tt>Object<tt>&quot;</tt> entries apply. Smartmatches involving hashes only consider hash keys, never hash values. 
@@ -1292,8 +1290,7 @@ specifying two a's adds the further restriction that no ASCII character will mat
  The <tt>&quot;/a&quot;</tt>, <tt>&quot;/d&quot;</tt>, <tt>&quot;/l&quot;</tt>, and <tt>&quot;/u&quot;</tt> modifiers (added in Perl 5.14) control the character set rules, but <tt>&quot;/a&quot;</tt> is the only one you are likely to want to specify explicitly; the other three are selected automatically by various pragmas. 
  See perlre for additional information on valid syntax for <i></i><i>STRING</i><i></i>, and for a detailed look at the semantics of regular expressions. In particular, all modifiers except the largely obsolete <tt>&quot;/o&quot;</tt> are further explained in ``Modifiers'' in perlre. <tt>&quot;/o&quot;</tt> is described in the next section.
 </dd><dt>&quot;m/<i>PATTERN</i>/msixpodualngc&quot;
-</dt><dd>
-</dd><dt>&quot;/<i>PATTERN</i>/msixpodualngc&quot;
+</dt><dt>&quot;/<i>PATTERN</i>/msixpodualngc&quot;
 </dt><dd> Searches a string for a pattern match, and in scalar context returns true if it succeeds, false if it fails. If no string is specified via the <tt>&quot;=~&quot;</tt> or <tt>&quot;!~&quot;</tt> operator, the <tt>$_</tt> string is searched. (The string specified with <tt>&quot;=~&quot;</tt> need not be an lvalue---it may be the result of an expression evaluation, but remember the <tt>&quot;=~&quot;</tt> binds rather tightly.) See also perlre. 
  Options are as described in <tt>&quot;qr//&quot;</tt> above; in addition, the following match process modifiers are available: 
  <pre>
@@ -1320,8 +1317,7 @@ specifying two a's adds the further restriction that no ASCII character will mat
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  The bottom line is that using <tt>&quot;/o&quot;</tt> is almost never a good idea.</dd></dl>
 
 <dt>The empty pattern &quot;//&quot;
@@ -1599,24 +1595,21 @@ $program = ~s{
 
 <dl>
 <dt>&quot;q/<i>STRING</i>/&quot;
-</dt><dd>
-</dd><dt>'<i>STRING</i>'
+</dt><dt>'<i>STRING</i>'
 </dt><dd> A single-quoted, literal string. A backslash represents a backslash unless followed by the delimiter or another backslash, in which case the delimiter or backslash is interpolated. 
 $foo = q !I said, "You said, 'She said it.'" !;
 $bar = q('This is it.');
 $baz = '\n';
 #a two - character string
 </dd><dt>&quot;qq/<i>STRING</i>/&quot;
-</dt><dd>
-</dd><dt>&quot;<i></i><i>STRING</i><i></i>&quot;
+</dt><dt>&quot;<i></i><i>STRING</i><i></i>&quot;
 </dt><dd> A double-quoted, interpolated string. 
 $_.= qq(***The previous line contains the naughty word "$1".\n) if /\b(tcl | java | python)\b / i;
 # : -)
     $baz = "\n";
 #a one - character string
 </dd><dt>&quot;qx/<i>STRING</i>/&quot;
-</dt><dd>
-</dd><dt>&quot;`<i>STRING</i>`&quot;
+</dt><dt>&quot;`<i>STRING</i>`&quot;
 </dt><dd> A string which is (possibly) interpolated and then executed as a system command with <i>/bin/sh</i> or its equivalent. Shell wildcards, pipes, and redirections will be honored. The collected standard output of the command is returned; standard error is unaffected. In scalar context, it comes back as a single (potentially multi-line) string, or <tt>&quot;undef&quot;</tt> if the command failed. In list context, returns a list of lines (however you've defined lines with <tt>$/</tt> or <tt>$INPUT_RECORD_SEPARATOR</tt>), or an empty list if the command failed. 
  Because backticks do not affect standard error, use shell file descriptor syntax (assuming the shell supports this) if you care to address this. To capture a command's STDERR and STDOUT together: 
  <pre>
@@ -1693,8 +1686,7 @@ $perl_info = qx(ps $$);
 </pre> 
  A common mistake is to try to separate the words with commas or to put comments into a multi-line <tt>&quot;qw&quot;</tt>-string. For this reason, the <tt>&quot;use warnings&quot;</tt> pragma and the <b>-w</b> switch (that is, the <tt>$^W</tt> variable) produces warnings if the <i></i><i>STRING</i><i></i> contains the <tt>&quot;,&quot;</tt> or the <tt>&quot;#&quot;</tt> character.
 </dd><dt>&quot;tr/<i>SEARCHLIST</i>/<i>REPLACEMENTLIST</i>/cdsr&quot;
-</dt><dd>
-</dd><dt>&quot;y/<i>SEARCHLIST</i>/<i>REPLACEMENTLIST</i>/cdsr&quot;
+</dt><dt>&quot;y/<i>SEARCHLIST</i>/<i>REPLACEMENTLIST</i>/cdsr&quot;
 </dt><dd> Transliterates all occurrences of the characters found (or not found if the <tt>&quot;/c&quot;</tt> modifier is specified) in the search list with the positionally corresponding character in the replacement list, possibly deleting some, depending on the modifiers specified. It returns the number of characters replaced or deleted. If no string is specified via the <tt>&quot;=~&quot;</tt> or <tt>&quot;!~&quot;</tt> operator, the <tt>$_</tt> string is transliterated. 
  For <b>sed</b> devotees, <tt>&quot;y&quot;</tt> is provided as a synonym for <tt>&quot;tr&quot;</tt>. 
  If the <tt>&quot;/r&quot;</tt> (non-destructive) option is present, a new copy of the string is made and its characters transliterated, and this copy is returned no matter whether it was modified or not: the original string is always left unchanged. The new copy is always a plain string, even if the input string is an object or a tied variable. 
@@ -1877,8 +1869,7 @@ if ($some_var) {
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  It is possible to stack multiple here-docs in a row: 
 print &lt;&lt; "foo", &lt;&lt; "bar";
 #you can stack them
@@ -2008,8 +1999,7 @@ Here's a line or two.THIS
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  This step is the last one for all constructs except regular expressions, which are processed further.</dd></dl>
 
 <dt>parsing regular expressions

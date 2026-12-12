@@ -22,18 +22,18 @@ description: "nsdb-delete-fsl – delete a fileset location (FSL) record from an
 <p> This command has two positional parameters. The first parameter specifies the target FSN UUID. If a record for this FSN does not already exist, the <code><a href="/docs/linux/man/8-nsdb-delete-fsn/">nsdb-delete-fsn</a></code>(8) command fails. The second parameter specifies the UUID of the FSL record to remove. If a record for this FSL does not exist, the <code><a href="/docs/linux/man/8-nsdb-delete-fsn/">nsdb-delete-fsn</a></code>(8) command fails.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-d, &#8211;debug</dt>
+<dt><code>-d, --debug</dt>
 <dd>Enables debugging messages during operation.</dd>
-<dt>-?, &#8211;help</dt>
+<dt>-?, --help</dt>
 <dd>Displays <a href="/docs/linux/man/8-nsdb-delete-fsl/">nsdb-delete-fsl</a></code>(8) version information and a usage message on <i>stderr</i>.</dd>
-<dt><code>-D, &#8211;binddn=</code><i>bind-distinguished-name</i></dt>
-<dd>Specifies a distinguished name of an entity used to bind to the LDAP server where the NSDB resides. If the <code>&#8211;binddn</code> option is not specified, the value of the FEDFS_NSDB_ADMIN environment variable is consulted. If this variable is not set, the NSDB connection parameter database is searched for this DN. If none of these is specified, or if this entity does not have permission to modify this area of the server&#8217;s DIT, the <code><a href="/docs/linux/man/8-nsdb-delete-fsl/">nsdb-delete-fsl</a></code>(8) command fails.</dd>
-<dt><code>-e, &#8211;nce=</code><i>NSDB-container-entry-distinguished-name</i></dt>
-<dd>Specifies the distinguished name of the NSDB Container Entry under which this FSL is to be created. If the <code>&#8211;nce</code> option is not specified, the value of the FEDFS_NSDB_NCE environment variable is consulted. If this variable is not set, then the NSDB connection parameter database is searched for this DN. If none of these is specified, the <code><a href="/docs/linux/man/8-nsdb-delete-fsl/">nsdb-delete-fsl</a></code>(8) command fails.</dd>
-<dt><code>-l, &#8211;nsdbname=</code><i>NSDB-hostname</i></dt>
-<dd>Specifies the hostname of the NSDB where the new FSL record should reside. If the <code>&#8211;nsdbname</code> option is not specified, the value of the FEDFS_NSDB_HOST environment variable is consulted. If the variable is not set and the <code>&#8211;nsdbname</code> option is not specified, the <code><a href="/docs/linux/man/8-nsdb-delete-fsl/">nsdb-delete-fsl</a></code>(8) command fails.</dd>
-<dt><code>-r, &#8211;nsdbport=</code><i>NSDB-port</i></dt>
-<dd>Specifies the IP port of the NSDB where the new FSL record should reside. If the <code>&#8211;nsdbport</code> option is not specified, the value of the FEDFS_NSDB_PORT environment variable is consulted. The default value if the variable is not set is 389.</dd></dl>
+<dt><code>-D, --binddn=</code><i>bind-distinguished-name</i></dt>
+<dd>Specifies a distinguished name of an entity used to bind to the LDAP server where the NSDB resides. If the <code>--binddn</code> option is not specified, the value of the FEDFS_NSDB_ADMIN environment variable is consulted. If this variable is not set, the NSDB connection parameter database is searched for this DN. If none of these is specified, or if this entity does not have permission to modify this area of the server&#8217;s DIT, the <code><a href="/docs/linux/man/8-nsdb-delete-fsl/">nsdb-delete-fsl</a></code>(8) command fails.</dd>
+<dt><code>-e, --nce=</code><i>NSDB-container-entry-distinguished-name</i></dt>
+<dd>Specifies the distinguished name of the NSDB Container Entry under which this FSL is to be created. If the <code>--nce</code> option is not specified, the value of the FEDFS_NSDB_NCE environment variable is consulted. If this variable is not set, then the NSDB connection parameter database is searched for this DN. If none of these is specified, the <code><a href="/docs/linux/man/8-nsdb-delete-fsl/">nsdb-delete-fsl</a></code>(8) command fails.</dd>
+<dt><code>-l, --nsdbname=</code><i>NSDB-hostname</i></dt>
+<dd>Specifies the hostname of the NSDB where the new FSL record should reside. If the <code>--nsdbname</code> option is not specified, the value of the FEDFS_NSDB_HOST environment variable is consulted. If the variable is not set and the <code>--nsdbname</code> option is not specified, the <code><a href="/docs/linux/man/8-nsdb-delete-fsl/">nsdb-delete-fsl</a></code>(8) command fails.</dd>
+<dt><code>-r, --nsdbport=</code><i>NSDB-port</i></dt>
+<dd>Specifies the IP port of the NSDB where the new FSL record should reside. If the <code>--nsdbport</code> option is not specified, the value of the FEDFS_NSDB_PORT environment variable is consulted. The default value if the variable is not set is 389.</dd></dl>
 <h2>Exit Codes</h2>
 <p>The NSDB returns a value that reflects the success of the requested operation.</p>
 <dl>
@@ -80,19 +80,19 @@ description: "nsdb-delete-fsl – delete a fileset location (FSL) record from an
 <h2>Examples</h2>
 <p>Suppose you are the FedFS administrator of the <i>example.net</i> FedFS domain and that you have an FSN that looks like:</p>
 <dl>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>FSN UUID: 8e246ddc-7b46-11e0-8252-000c297fd679</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>NSDB: nsdb.example.net:389</p>
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>FSN UUID: 8e246ddc-7b46-11e0-8252-000c297fd679</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>NSDB: nsdb.example.net:389</p>
 </dl>
 <p> Further suppose the NSDB <i>nsdb.example.net:389</i> has an NSDB Container Entry whose distinguished name is <i>o=fedfs</i>. The replica of this fileset that exists at <i>fileserver.example.net:/path</i> has just been removed, and it&#8217;s FSL UUID is <i>323c5068-7c11-11e0-8d38-000c297fd679</i>. To delete the corresponding FSL record, you might use:</p>
 <dl>
 <dd>$ nsdb-delete-fsl -D cn=Manager -e o=fedfs \<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>-l nsdb.example.net \</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>8e246ddc-7b46-11e0-8252-000c297fd679</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>323c5068-7c11-11e0-8d38-000c297fd679</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-l nsdb.example.net \</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>8e246ddc-7b46-11e0-8252-000c297fd679</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>323c5068-7c11-11e0-8d38-000c297fd679</p>
 <p> Enter NSDB password:<br/>
  Successfully deleted FSL record<br/>
-&nbsp;<wbr>&nbsp;<wbr>fedfsFslUuid=323c5068-7c11-11e0-8d38-000c297fd679,<br/>
-&nbsp;<wbr>&nbsp;<wbr>fedfsFsnUuid=8e246ddc-7b46-11e0-8252-000c297fd679,o=fedfs </p>
+&nbsp;&nbsp;fedfsFslUuid=323c5068-7c11-11e0-8d38-000c297fd679,<br/>
+&nbsp;&nbsp;fedfsFsnUuid=8e246ddc-7b46-11e0-8252-000c297fd679,o=fedfs </p>
 </dl>
 <p> The FSL record for the specified replica is removed, leaving possibly other FSL records for this fileset, and leaving the parent FSN record intact.</p>
 <h2>Security</h2>

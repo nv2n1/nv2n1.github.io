@@ -29,7 +29,7 @@ description: "dtrsyl.f –"
  is, block upper triangular with 1-by-1 and 2-by-2 diagonal blocks;
  each 2-by-2 diagonal block has its diagonal elements equal and its
  off-diagonal elements of opposite sign.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>TRANA</i> </dd>
@@ -86,7 +86,7 @@ description: "dtrsyl.f –"
  = 1: A and B have common or very close eigenvalues; perturbed
  values were used to solve the equation (but the matrices
  A and B are unchanged).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

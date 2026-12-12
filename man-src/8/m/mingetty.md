@@ -88,7 +88,7 @@ description: "mingetty – minimal getty for consoles"
 <dd> <p> inserts operating system version (uname -v). </p>
  </dd></dl>
 <h2>EXAMPLE</h2>
-<p> &quot;<code>Linux eos i386&nbsp;<wbr>#1 Tue Mar 19 21:54:09 MET 1996</code>&quot; was produced by putting &quot;<code>\s&nbsp;<wbr>\n&nbsp;<wbr>\m&nbsp;<wbr>\v</code>&quot; into <i>/etc/issue</i>. </p>
+<p> &quot;<code>Linux eos i386&nbsp;#1 Tue Mar 19 21:54:09 MET 1996</code>&quot; was produced by putting &quot;<code>\s&nbsp;\n&nbsp;\m&nbsp;\v</code>&quot; into <i>/etc/issue</i>. </p>
 <h2>FILES</h2>
 <p> <i>/etc/issue</i>, <i>/var/run/utmp</i>. </p>
 <h2>SEE ALSO</h2>

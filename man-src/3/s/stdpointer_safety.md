@@ -4,6 +4,7 @@ name: "stdpointer_safety"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpointer_safety/"
+description: "std::pointer_safety - std::pointer_safety"
 ---
 
 std::pointer_safety - std::pointer_safety
@@ -25,5 +26,5 @@ pointer_safety::relaxed All pointers are considered valid and may be dereference
 <h2>See also</h2>
 
 get_pointer_safety returns the current pointer safety model 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 

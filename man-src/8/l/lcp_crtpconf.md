@@ -14,9 +14,9 @@ description: "lcp_crtpconf – create a platform configuration measurement for v
 <p><code>lcp_crtpconf</code> is used to create a platform configuration measurement. The produced platform configuration measurement will be appended to the input file in binary mode.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-p&nbsp;<wbr></code><i>PCR-index1,PCR-index2,&#8230;,PCR-indexN</i></dt>
+<dt><code>-p&nbsp;</code><i>PCR-index1,PCR-index2,&#8230;,PCR-indexN</i></dt>
 <dd>Index values can be 0-23.</dd>
-<dt><code>-f&nbsp;<wbr></code><i>file-name</i></dt>
+<dt><code>-f&nbsp;</code><i>file-name</i></dt>
 <dd>File name to which the measurement is appended.</dd>
 <dt><code>-h</code></dt>
 <dd>Print out the help message</dd></dl>

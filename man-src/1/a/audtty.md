@@ -10,29 +10,29 @@ description: "audtty – Control Audacious from the command line with a friendly
 
 <p> audtty &#8211; Control Audacious from the command line with a friendly ncurses interface</p>
 <h2>SYNOPSIS</h2>
-<p> <code>audtty</code> [&lt;<code>&#8211;</code>|<code>+</code>&gt;ahlntV<code>]</code> [ <i>options</i> ]</p>
+<p> <code>audtty</code> [&lt;<code>--</code>|<code>+</code>&gt;ahlntV<code>]</code> [ <i>options</i> ]</p>
 <h2>DESCRIPTION</h2>
 <p> audtty is a simple application for controlling Audacious from the command line. It is designed to make common, simple tasks fast and easy to do. It is operated using arrow keys and standard Audacious keys, to make it easy and intuitive to learn.</p>
 <h2>OPTIONS</h2>
-<p> To negate a short option, use &#8216;<code>+</code>&#8216; instead of &#8216;<code>&#8211;</code>&#8216; (e.g. <code>+a</code>).<br/>
- Long-options are negated with <code>no-</code>, (e.g. <code>&#8211;no-read-all</code>).</p>
+<p> To negate a short option, use &#8216;<code>+</code>&#8216; instead of &#8216;<code>--</code>&#8216; (e.g. <code>+a</code>).<br/>
+ Long-options are negated with <code>no-</code>, (e.g. <code>--no-read-all</code>).</p>
 <dl>
 <dt><code>The keys for basic control are as follows:</code></dt>
 <dd> +&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8211;+<br/>
  | &lt;&lt; &gt; || o &gt;&gt; |<br/>
  +&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8211;+ </dd>
-<p>&nbsp;<wbr>z&nbsp;<wbr>&nbsp;<wbr>x&nbsp;<wbr>&nbsp;<wbr>c&nbsp;<wbr>&nbsp;<wbr>v&nbsp;<wbr>&nbsp;<wbr>b</p>
-<dt><code>-a, &#8211;read-all</code></dt>
+<p>&nbsp;z&nbsp;&nbsp;x&nbsp;&nbsp;c&nbsp;&nbsp;v&nbsp;&nbsp;b</p>
+<dt><code>-a, --read-all</code></dt>
 <dd> Read all titles and lengths on startup (EXTREMELY SLOW) (default off).</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print help message.</dd>
-<dt><code>-l, &#8211;length</code></dt>
+<dt><code>-l, --length</code></dt>
 <dd> Show length of track in playlist (SLOW) (default on).</dd>
-<dt><code>-n, &#8211;numbers</code></dt>
+<dt><code>-n, --numbers</code></dt>
 <dd> Show numbers in playlist (default on).</dd>
-<dt><code>-t, &#8211;title</code></dt>
+<dt><code>-t, --title</code></dt>
 <dd> Read the title from ID3/ogg-tags (SLOW) (default on).</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Display version information.</dd></dl>
 <p> Tip: Things going slow? Try <code>audtty -ntl</code></p>
 <h2>KEYS</h2>
@@ -49,7 +49,7 @@ description: "audtty – Control Audacious from the command line with a friendly
 <dd> Exit from application, or, if in other dialog, go to main view.</dd>
 <dt><code>0 or +</code></dt>
 <dd> Increase volume.</dd>
-<dt><code>9 or &#8211;</code></dt>
+<dt><code>9 or --</code></dt>
 <dd> Decrease volume.</dd>
 <dt><code>a</code></dt>
 <dd> Open a file browser window.</dd>

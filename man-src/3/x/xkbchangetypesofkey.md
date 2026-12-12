@@ -11,12 +11,11 @@ description: "XkbChangeTypesOfKey – Change the number of groups and the types 
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Status XkbChangeTypesOfKey</code> <code>(XkbDescPtr </code><i>xkb</i><code>,</code> <code>int </code><i>key</i><code>,</code> <code>int </code><i>n_groups</i><code>,</code> <code>unsigned int </code><i>groups</i><code>,</code> <code>int *</code><i>new_types_in</i><code>,</code> <code>XkbMapChangesPtr </code><i>p_changes</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; xkb</i></dt>
-<dd>
-</dd><dd>keyboard description to be changed</dd>
+<dd>keyboard description to be changed</dd>
 <dt><i>&#8211; key</i></dt>
 <dd>keycode for key of interest</dd>
 <dt><i>&#8211; n_groups</i></dt>

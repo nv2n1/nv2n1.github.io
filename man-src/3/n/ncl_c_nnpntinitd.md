@@ -4,6 +4,7 @@ name: "ncl_c_nnpntinitd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_nnpntinitd/"
+description: "c_nnpntinitd - Enter single point mode"
 ---
 
 c_nnpntinitd - Enter single point mode 

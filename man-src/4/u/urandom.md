@@ -30,8 +30,8 @@ int ioctl(fd, RNDrequest, param);</code></pre>
 <p> mknod -m 666 /dev/random c 1 8 mknod -m 666 /dev/urandom c 1 9 chown root:root /dev/random /dev/urandom </p>
 <p> When a Linux system starts up without much operator interaction, the entropy pool may be in a fairly predictable state. This reduces the actual amount of noise in the entropy pool below the estimate. In order to counteract this effect, it helps to carry entropy pool information across shut-downs and start-ups. To do this, add the lines to an appropriate script which is run during the Linux system start-up sequence: </p>
 <p> echo &quot;Initializing random number generator&#8230;&quot; random_seed=/var/run/random-seed # Carry a random seed from start-up to start-up # Load and then save the whole entropy pool if [ -f $random_seed ]; then<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cat&nbsp;$random_seed&nbsp;&gt;/dev/urandom else<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;touch&nbsp;$random_seed fi chmod 600 $random_seed poolfile=/proc/sys/kernel/random/poolsize [ -r $poolfile ] &amp;&amp; bits=$(cat $poolfile) || bits=4096 bytes=$(expr $bits / 8) dd if=/dev/urandom of=$random_seed count=1 bs=$bytes </p>
+&nbsp;&nbsp;&nbsp;&nbsp;cat&nbsp;$random_seed&nbsp;&gt;/dev/urandom else<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;touch&nbsp;$random_seed fi chmod 600 $random_seed poolfile=/proc/sys/kernel/random/poolsize [ -r $poolfile ] &amp;&amp; bits=$(cat $poolfile) || bits=4096 bytes=$(expr $bits / 8) dd if=/dev/urandom of=$random_seed count=1 bs=$bytes </p>
 <p> Also, add the following lines in an appropriate script which is run during the Linux system shutdown: </p>
 <p> # Carry a random seed from shut-down to start-up # Save the whole entropy pool echo &quot;Saving random seed&#8230;&quot; random_seed=/var/run/random-seed touch $random_seed chmod 600 $random_seed poolfile=/proc/sys/kernel/random/poolsize [ -r $poolfile ] &amp;&amp; bits=$(cat $poolfile) || bits=4096 bytes=$(expr $bits / 8) dd if=/dev/urandom of=$random_seed count=1 bs=$bytes </p>
 <p> In the above examples, we assume Linux 2.6.0 or later, where <i>/proc/sys/kernel/random/poolsize</i> returns the size of the entropy pool in bits (see below).</p>
@@ -43,8 +43,7 @@ int ioctl(fd, RNDrequest, param);</code></pre>
 <dt><i>poolsize</i></dt>
 <dd>This file gives the size of the entropy pool. The semantics of this file vary across kernel versions:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Linux 2.4:</dt>
 <dd>This file gives the size of the entropy pool in <i>bytes</i>. Normally, this file will have the value 512, but it is writable, and can be changed to any value for which an algorithm is available. The choices are 32, 64, 128, 256, 512, 1024, or 2048.</dd>
 <dt>Linux 2.6 and later:</dt>
@@ -68,9 +67,9 @@ int ioctl(fd, RNDrequest, param);</code></pre>
 <dt><code>RNDADDENTROPY</code></dt>
 <dd>Add some additional entropy to the input pool, incrementing the entropy count. This differs from writing to <i>/dev/random</i> or <i>/dev/urandom</i>, which only adds some data but does not increment the entropy count. The following structure is used:</dd>
 <dd>struct rand_pool_info {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;entropy_count;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;buf_size;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32&nbsp;<wbr>&nbsp;buf[0]; };</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;entropy_count;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;&nbsp;buf_size;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32&nbsp;&nbsp;buf[0]; };</dd>
 <dd>Here <i>entropy_count</i> is the value added to (or subtracted from) the entropy count, and <i>buf</i> is the buffer of size <i>buf_size</i> which gets added to the entropy pool.</dd>
 <dt><code>RNDZAPENTCNT</code>, <code>RNDCLEARPOOL</code></dt>
 <dd>Zero the entropy count of all pools and add some system data (such as wall clock) to the pools.</dd></dl>

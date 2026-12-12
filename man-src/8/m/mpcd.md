@@ -40,32 +40,32 @@ description: "mpcd – ATM MPOA (Multi-Protocol Over ATM) client daemon"
 <p> ATM=/usr/src/atm<br/>
  case &quot;$1&quot; in<br/>
  start)<br/>
-&nbsp;<wbr>cd&nbsp;<wbr>$ATM<br/>
-&nbsp;<wbr>if&nbsp;<wbr>[&nbsp;<wbr>-x sigd/atmsigd&nbsp;<wbr>]&nbsp;<wbr>;&nbsp;<wbr>then</p>
+&nbsp;cd&nbsp;$ATM<br/>
+&nbsp;if&nbsp;[&nbsp;-x sigd/atmsigd&nbsp;]&nbsp;;&nbsp;then</p>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>sigd/atmsigd -b&nbsp;<wbr></dd></dl>
-<p>&nbsp;<wbr>fi<br/>
-&nbsp;<wbr>if&nbsp;<wbr>[&nbsp;<wbr>-x ilmid/ilmid&nbsp;<wbr>]&nbsp;<wbr>;&nbsp;<wbr>then</p>
+<dd>&nbsp;&nbsp;sigd/atmsigd -b&nbsp;</dd></dl>
+<p>&nbsp;fi<br/>
+&nbsp;if&nbsp;[&nbsp;-x ilmid/ilmid&nbsp;]&nbsp;;&nbsp;then</p>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>ilmid/ilmid -b -x</dd></dl>
-<p>&nbsp;<wbr>fi<br/>
-&nbsp;<wbr>if&nbsp;<wbr>[&nbsp;<wbr>-x led/zeppelin&nbsp;<wbr>]&nbsp;<wbr>;&nbsp;<wbr>then</p>
+<dd>&nbsp;&nbsp;ilmid/ilmid -b -x</dd></dl>
+<p>&nbsp;fi<br/>
+&nbsp;if&nbsp;[&nbsp;-x led/zeppelin&nbsp;]&nbsp;;&nbsp;then</p>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>led/zeppelin -2 -n sampo -i2 -l jaarli3&nbsp;<wbr>&amp;<br/>
-&nbsp;<wbr>&nbsp;<wbr>ifconfig lec2 10.10.10.208&nbsp;<wbr>\</dd>
+<dd>&nbsp;&nbsp;led/zeppelin -2 -n sampo -i2 -l jaarli3&nbsp;&amp;<br/>
+&nbsp;&nbsp;ifconfig lec2 10.10.10.208&nbsp;\</dd>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>netmask 255.255.255.192&nbsp;<wbr>\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>broadcast 10.10.10.255</dd></dl>
-<p>&nbsp;<wbr>&nbsp;<wbr>ifconfig lec2 up<br/>
-&nbsp;<wbr>&nbsp;<wbr>route add default gw 10.10.10.193</dl>
-<p>&nbsp;<wbr>fi<br/>
-&nbsp;<wbr>if&nbsp;<wbr>[&nbsp;<wbr>-x mpoad/mpcd&nbsp;<wbr>]&nbsp;<wbr>;&nbsp;<wbr>then</p>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;netmask 255.255.255.192&nbsp;\<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;broadcast 10.10.10.255</dd></dl>
+<p>&nbsp;&nbsp;ifconfig lec2 up<br/>
+&nbsp;&nbsp;route add default gw 10.10.10.193</dl>
+<p>&nbsp;fi<br/>
+&nbsp;if&nbsp;[&nbsp;-x mpoad/mpcd&nbsp;]&nbsp;;&nbsp;then</p>
 <dl>
-<dd>&nbsp;<wbr>&nbsp;<wbr>mpoad/mpcd -i2 -s jaarli1 -l jaarli2&nbsp;<wbr>&amp;<br/>
-&nbsp;<wbr>&nbsp;<wbr>#mpoad/mpcd -i2 -s jaarli1 -l jaarli2&nbsp;<wbr>\<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-L jaarli3 -n sampo&nbsp;<wbr>&amp;&nbsp;<wbr></dd></dl>
-<p>&nbsp;<wbr>fi&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>;;<br/>
+<dd>&nbsp;&nbsp;mpoad/mpcd -i2 -s jaarli1 -l jaarli2&nbsp;&amp;<br/>
+&nbsp;&nbsp;#mpoad/mpcd -i2 -s jaarli1 -l jaarli2&nbsp;\<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-L jaarli3 -n sampo&nbsp;&amp;&nbsp;</dd></dl>
+<p>&nbsp;fi&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>
+&nbsp;;;<br/>
  esac<br/>
  exit 0</p>
 <h2>Bugs</h2>

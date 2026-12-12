@@ -4,6 +4,7 @@ name: "ncl_mapgrm"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapgrm/"
+description: "MAPGRM - Draws lines of latitude and longitude masked against an existing area map."
 ---
 
 MAPGRM - Draws lines of latitude and longitude masked against an existing area map. 

@@ -15,7 +15,7 @@ description: "gnutls_db_get_default_cache_expiration – API function"
 <h2>ARGUMENTS</h2>
 <dl>
 <dt> void</dt>
-<dd></dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> Returns the expiration time (in seconds) of stored sessions for resumption.</p>
 <h2>REPORTING BUGS</h2>

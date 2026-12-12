@@ -19,7 +19,7 @@ description: "pcp-atopsar – Advanced System Activity Report (pcp-atop related)
  By default, the hostname of the localhost will be used when resolving <code>pmlogger</code> archives, however an alternative <i>host</i> can be specified using the <code>-h</code> option.<br/>
  The starting and ending times of the report can be defined using the options <code>-b</code> and <code>-e</code> followed by a time argument of the form hh:mm. </p>
 <p> In the second synopsis line, <code>pcp-atopsar</code> reads actual activity counters from the kernel with the specified <i>interval</i> (in seconds) and the specified number of <i>samples</i> (optionally). When <code>pcp-atopsar</code> is activated in this way it immediately sends the output for every requested report to standard output. If only one type of report is requested, the header is printed once and after every <i>interval</i> seconds the statistical counters are shown for that period. If several reports are requested, a header is printed per sample followed by the statistical counters for that period. </p>
-<p> When invoked via the <code><a href="/docs/linux/man/1-pcp/">pcp</a></code>(1) command, the <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1) options <code>-h</code>/<code>&#8211;host</code>, <code>-a</code>/<code>&#8211;archive</code>, <code>-O</code>/<code>&#8211;origin</code>, <code>-s</code>/<code>&#8211;samples</code>, <code>-t</code>/<code>&#8211;interval</code>, <code>-Z</code>/<code>&#8211;timezone</code> and several other <i>pcp options</i> become indirectly available. </p>
+<p> When invoked via the <code><a href="/docs/linux/man/1-pcp/">pcp</a></code>(1) command, the <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1) options <code>-h</code>/<code>--host</code>, <code>-a</code>/<code>--archive</code>, <code>-O</code>/<code>--origin</code>, <code>-s</code>/<code>--samples</code>, <code>-t</code>/<code>--interval</code>, <code>-Z</code>/<code>--timezone</code> and several other <i>pcp options</i> become indirectly available. </p>
 <p> Some generic flags can be specified to influence the behaviour of the <code>pcp-atopsar</code> program: </p>
 <dl>
 <dt><code>-S</code></dt>
@@ -176,8 +176,7 @@ description: "pcp-atopsar – Advanced System Activity Report (pcp-atop related)
 <dt><code>clones/s</code></dt>
 <dd> The number of new threads started per second.</dd>
 <dt><code>pexit/s</code></dt>
-<dd>
-</dd><dt><code>curproc</code></dt>
+<dt><code>curproc</code></dt>
 <dd> Total number of processes present in the system.</dd>
 <dt><code>curzomb</code></dt>
 <dd> Number of zombie processes present in the system.</dd>
@@ -528,34 +527,33 @@ description: "pcp-atopsar – Advanced System Activity Report (pcp-atop related)
 <h2>EXAMPLES</h2>
 <p> To see today&#8217;s cpu-activity so far (supposed that <code>atop</code> is logging in the background): </p>
 <dl>
-<dt><code>&nbsp;<wbr> pcp-atopsar</code></dt>
-<dd></dd></dl>
+<dt><code>&nbsp; pcp-atopsar</code></dt>
+</dl>
 <p> To see the memory occupation for June 5, 2012 between 10:00 and 12:30 (supposed that <code>pmlogger</code> has been logging daily in the background on host acme.com): </p>
 <dl>
-<dt><code>&nbsp;<wbr> pcp-atopsar -m -r $PCP_LOG_DIR/pmlogger/acme.com/20120605 -b 10:00 -e 12:30</code></dt>
+<dt><code>&nbsp; pcp-atopsar -m -r $PCP_LOG_DIR/pmlogger/acme.com/20120605 -b 10:00 -e 12:30</code></dt>
 <dd>
- &nbsp;<wbr> </dd>
-<p>&nbsp;<wbr>or</p>
-<dt><code>&nbsp;<wbr> pcp-atopsar -m -r 20120605 -b 10:00 -e 12:30</code></dt>
+ &nbsp; </dd>
+<p>&nbsp;or</p>
+<dt><code>&nbsp; pcp-atopsar -m -r 20120605 -b 10:00 -e 12:30</code></dt>
 <dd>
- &nbsp;<wbr> </dd>
-<p>&nbsp;<wbr>or, suppose it is June 8, 2012 at this moment</p>
-<dt><code>&nbsp;<wbr> pcp-atopsar -m -r yyy -b 10:00 -e 12:30</code></dt>
-<dd></dd></dl>
+ &nbsp; </dd>
+<p>&nbsp;or, suppose it is June 8, 2012 at this moment</p>
+<dt><code>&nbsp; pcp-atopsar -m -r yyy -b 10:00 -e 12:30</code></dt>
+</dl>
 <p> Write a logfile with <code>atop</code> to record the system behaviour for 30 minutes (30 samples of one minute) and produce all available reports afterwards: </p>
 <dl>
-<dt><code>&nbsp;<wbr> pcp-atop -w /tmp/atoplog 60 30</code></dt>
-<dd>
-</dd><dt><code>&nbsp;<wbr> pcp-atopsar -A -r /tmp/atoplog</code></dt>
-<dd></dd></dl>
+<dt><code>&nbsp; pcp-atop -w /tmp/atoplog 60 30</code></dt>
+<dt><code>&nbsp; pcp-atopsar -A -r /tmp/atoplog</code></dt>
+</dl>
 <p> To watch TCP activity evolve for ten minutes (10 samples with sixty seconds interval): </p>
 <dl>
-<dt><code>&nbsp;<wbr> pcp-atopsar -t 60 10</code></dt>
-<dd></dd></dl>
+<dt><code>&nbsp; pcp-atopsar -t 60 10</code></dt>
+</dl>
 <p> To watch the header-lines (&#8216;_&#8217; as last character) of all reports with only the detail-lines showing critical resource consumption (marker &#8216;*&#8217; or &#8216;+&#8217; as last character): </p>
 <dl>
-<dt><code>&nbsp;<wbr> pcp-atopsar -AM | grep &#8216;[_*+]$&#8217;</code></dt>
-<dd></dd></dl>
+<dt><code>&nbsp; pcp-atopsar -AM | grep &#8216;[_*+]$&#8217;</code></dt>
+</dl>
 <h2>FILES</h2>
 <dl>
 <dt><code>/etc/atoprc</code></dt>

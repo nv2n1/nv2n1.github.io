@@ -19,8 +19,7 @@ description: "libao.conf – configuration for libao."
 <p> where <code>key</code> contains no whitespace and no equal signs. <code>value</code> will be all of the text after the equal sign until (but not including) the ending newline. Beware of extra spaces at the end of the line! They will probably be interpreted as part of the option value. </p>
 <p> The following is a list of valid global option keys. Any driver specific option may be used as well as those keys.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>default_driver</dt>
 <dd>The short name of the driver libao should use by default. Valid values include (not all are available on every platform): oss, esd, arts, alsa, nas, irix, sun, roar and sndio. Note that &quot;sun&quot; is used on many BSD systems as well as Solaris.</dd>
 <dt>debug (Value optional/ignored)</dt>

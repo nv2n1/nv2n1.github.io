@@ -4,6 +4,7 @@ name: "skb_dst"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_dst/"
+description: "skb_dst - returns skb dst_entry"
 ---
 
 skb_dst - returns skb dst_entry
@@ -15,7 +16,7 @@ skb_dst - returns skb dst_entry
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer</dd></dl>
+<dl><dd>buffer</dd></dl>
 
 <h2>Description</h2>
 

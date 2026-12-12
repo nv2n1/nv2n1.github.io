@@ -10,14 +10,14 @@ description: "mdb_dump – LMDB environment export tool"
 
 <p> mdb_dump &#8211; LMDB environment export tool </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mdb_dump</code> [<code>-V</code>] [<code>-f</code><i>&nbsp;<wbr>file</i>] [<code>-l</code>] [<code>-n</code>] [<code>-p</code>] [<code>-a</code>&nbsp;<wbr>| <code>-s</code><i>&nbsp;<wbr>subdb</i>] <code>&nbsp;<wbr>envpath</code></p>
+<p> <code>mdb_dump</code> [<code>-V</code>] [<code>-f</code><i>&nbsp;file</i>] [<code>-l</code>] [<code>-n</code>] [<code>-p</code>] [<code>-a</code>&nbsp;| <code>-s</code><i>&nbsp;subdb</i>] <code>&nbsp;envpath</code></p>
 <h2>DESCRIPTION</h2>
 <p> The <code>mdb_dump</code> utility reads a database and writes its contents to the standard output using a portable flat-text format understood by the <code><a href="/docs/linux/man/1-mdb_load/">mdb_load</a></code>(1) utility.</p>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-V</code></dt>
 <dd> Write the library version number to the standard output, and exit.</dd>
-<dt><code>-f</code>&nbsp;<wbr>file</dt>
+<dt><code>-f</code>&nbsp;file</dt>
 <dd> Write to the specified file instead of to the standard output.</dd>
 <dt><code>-l</code></dt>
 <dd> List the databases stored in the environment. Just the names will be listed, no data will be output.</dd>
@@ -28,7 +28,7 @@ description: "mdb_dump – LMDB environment export tool"
 <p> Note: different systems may have different notions about what characters are considered printing characters, and databases dumped in this manner may be less portable to external systems.</p>
 <dt><code>-a</code></dt>
 <dd> Dump all of the subdatabases in the environment.</dd>
-<dt><code>-s</code>&nbsp;<wbr>subdb</dt>
+<dt><code>-s</code>&nbsp;subdb</dt>
 <dd> Dump a specific subdatabase. If no database is specified, only the main database is dumped.</dd></dl>
 <h2>DIAGNOSTICS</h2>
 <p> Exit status is zero if no errors occur. Errors result in a non-zero exit status and a diagnostic message being written to standard error. </p>

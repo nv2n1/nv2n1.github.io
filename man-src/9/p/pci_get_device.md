@@ -13,8 +13,7 @@ description: "pci_get_device – begin or continue searching for a PCI device by
 <h2>Arguments</h2>
 <p><i>vendor</i></p>
 <dl>
-<dd>
-</dd><dd>PCI vendor id to match, or <code>PCI_ANY_ID</code> to match all vendor ids</dd></dl>
+<dd>PCI vendor id to match, or <code>PCI_ANY_ID</code> to match all vendor ids</dd></dl>
 <p> <i>device</i></p>
 <dl>
 <dd>PCI device id to match, or <code>PCI_ANY_ID</code> to match all device ids</dd></dl>

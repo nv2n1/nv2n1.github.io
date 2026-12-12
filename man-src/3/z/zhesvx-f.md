@@ -24,7 +24,7 @@ ZHESVX computes the solution to system of linear equations A * X = B for HE matr
  matrices.
  Error bounds on the solution and a condition estimate are also
  provided.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Description: </code></p>
 <dl>
 <dd>
@@ -47,7 +47,7 @@ ZHESVX computes the solution to system of linear equations A * X = B for HE matr
  4. Iterative refinement is applied to improve the computed solution
  matrix and calculate error bounds and backward error estimates
  for it.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>FACT</i> </dd>
@@ -173,7 +173,7 @@ ZHESVX computes the solution to system of linear equations A * X = B for HE matr
  there are a number of situations where the
  computed solution can be more accurate than the
  value of RCOND would suggest.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -5,6 +5,7 @@ name: "hypothesis"
 section: "1"
 letter: "h"
 url: "/docs/linux/man/1-hypothesis/"
+description: "hypothesis - Hypothesis Documentation Hypothesis is a Python library for creating unit tests which are simpler to write and more powerful when run, finding..."
 ---
 
 hypothesis - Hypothesis Documentation 
@@ -4406,74 +4407,25 @@ python -m pytest tests/cover
 
 
 <dt><a HREF="#lbAI">DETAILS AND ADVANCED FEATURES</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAS">SETTINGS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAY">WHAT YOU CAN GENERATE AND HOW</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBI">ADDITIONAL PACKAGES</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBO">HYPOTHESIS FOR DJANGO USERS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBT">SCIENTIFIC HYPOTHESIS (FOR NUMPY)</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBU">HEALTH CHECKS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBV">THE HYPOTHESIS EXAMPLE DATABASE</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbCA">STATEFUL TESTING</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbCG">COMPATIBILITY</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbCN">SOME MORE EXAMPLES</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbCS">COMMUNITY</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbCV">THE PURPOSE OF HYPOTHESIS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbCW">TESTIMONIALS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbDJ">OPEN SOURCE PROJECTS USING HYPOTHESIS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbDK">PROJECTS EXTENDING HYPOTHESIS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbDL">CHANGELOG</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbHV">ONGOING HYPOTHESIS DEVELOPMENT</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbHY">HELP AND SUPPORT</a>
-</dt><dd>
-</dd><dt><a HREF="#lbHZ">PACKAGING GUIDELINES</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbIG">AUTHOR</a>
-</dt><dd>
-</dd><dt><a HREF="#lbIH">COPYRIGHT</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAS">SETTINGS</a>
+</dt><dt><a HREF="#lbAY">WHAT YOU CAN GENERATE AND HOW</a>
+</dt><dt><a HREF="#lbBI">ADDITIONAL PACKAGES</a>
+</dt><dt><a HREF="#lbBO">HYPOTHESIS FOR DJANGO USERS</a>
+</dt><dt><a HREF="#lbBT">SCIENTIFIC HYPOTHESIS (FOR NUMPY)</a>
+</dt><dt><a HREF="#lbBU">HEALTH CHECKS</a>
+</dt><dt><a HREF="#lbBV">THE HYPOTHESIS EXAMPLE DATABASE</a>
+</dt><dt><a HREF="#lbCA">STATEFUL TESTING</a>
+</dt><dt><a HREF="#lbCG">COMPATIBILITY</a>
+</dt><dt><a HREF="#lbCN">SOME MORE EXAMPLES</a>
+</dt><dt><a HREF="#lbCS">COMMUNITY</a>
+</dt><dt><a HREF="#lbCV">THE PURPOSE OF HYPOTHESIS</a>
+</dt><dt><a HREF="#lbCW">TESTIMONIALS</a>
+</dt><dt><a HREF="#lbDJ">OPEN SOURCE PROJECTS USING HYPOTHESIS</a>
+</dt><dt><a HREF="#lbDK">PROJECTS EXTENDING HYPOTHESIS</a>
+</dt><dt><a HREF="#lbDL">CHANGELOG</a>
+</dt><dt><a HREF="#lbHV">ONGOING HYPOTHESIS DEVELOPMENT</a>
+</dt><dt><a HREF="#lbHY">HELP AND SUPPORT</a>
+</dt><dt><a HREF="#lbHZ">PACKAGING GUIDELINES</a>
+</dt><dt><a HREF="#lbIG">AUTHOR</a>
+</dt><dt><a HREF="#lbIH">COPYRIGHT</a>
+</dt></dl>

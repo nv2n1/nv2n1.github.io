@@ -15,13 +15,13 @@ description: "deb-changelog – dpkg source packages' changelog file format"
 <p> The format of the <i>debian/changelog</i> allows the package building tools to discover which version of the package is being built and find out other release-specific information. </p>
 <p> That format is a series of entries like this: </p>
 <p>&nbsp;<i>package</i>&nbsp;(<i>version</i>)&nbsp;<i>distributions</i>;&nbsp;<i>metadata</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[optional blank line(s), stripped]<br/>
-&nbsp;<wbr>&nbsp;*&nbsp;<i>change-details</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>more-change-details</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[blank line(s), included in&nbsp;<code><a href="/docs/linux/man/1-dpkg-parsechangelog/">dpkg-parsechangelog</a></code>(1)&nbsp;output]<br/>
-&nbsp;<wbr>&nbsp;*&nbsp;<i>even-more-change-details</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[optional blank line(s), stripped]<br/>
-&nbsp;<wbr>&nbsp;&#8212;&nbsp;<i>maintainer-name</i>&nbsp;&lt;<i>email-address</i>&gt;&nbsp;<wbr>&nbsp;<i>date</i> </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[optional blank line(s), stripped]<br/>
+&nbsp;&nbsp;*&nbsp;<i>change-details</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<i>more-change-details</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[blank line(s), included in&nbsp;<code><a href="/docs/linux/man/1-dpkg-parsechangelog/">dpkg-parsechangelog</a></code>(1)&nbsp;output]<br/>
+&nbsp;&nbsp;*&nbsp;<i>even-more-change-details</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[optional blank line(s), stripped]<br/>
+&nbsp;&nbsp;&#8212;&nbsp;<i>maintainer-name</i>&nbsp;&lt;<i>email-address</i>&gt;&nbsp;&nbsp;<i>date</i> </p>
 <p> <i>package</i> and <i>version</i> are the source package name and version number. <i>version</i> is delimited by parenthesis U+00028 &#8216;<code>(</code>&#8216; and U+0029 &#8216;<code>)</code>&#8216;. </p>
 <p> <i>distributions</i> lists one or more space-separated distributions where this version should be installed when it is uploaded; it is copied to the <code>Distribution</code> field in the <i>.changes</i> file. <i>distributions</i> must be terminated by a semicolon (U+003B &#8216;<code>;</code>&#8216;). </p>
 <p> <i>metadata</i> lists zero or more comma-separated <i>keyword</i>=<i>value</i> items. Each keyword can contain only minus and case insensitive alphanumeric characters, as they need to be mapped to <code><a href="/docs/linux/man/5-deb822/">deb822</a></code>(5) field names. The only <i>keyword</i>s currently supported by <code>dpkg</code> are <code>urgency</code> and <code>binary-only</code>. <code>urgency</code>&#8216;s value is used for the <code>Urgency</code> field in the <i>.changes</i> file for the upload. <code>binary-only</code> with a <code>yes</code> value, is used to denote that this changelog entry is for a binary-only non-maintainer upload (an automatic binary rebuild with the only change being the changelog entry). </p>
@@ -51,7 +51,7 @@ description: "deb-changelog – dpkg source packages' changelog file format"
 <dt><i>ss</i></dt>
 <dd>Is the two-digit seconds (<code>00</code>&#8211;<code>60</code>).</dd>
 <dt>[<code>+-</code>]<i>zzzz</i></dt>
-<dd>Is the time zone offset from Coordinated Universal Time (UTC). &#8216;<code>+</code>&#8216; indicates that the time is ahead of (i.e., east of) UTC and &#8216;<code>&#8211;</code>&#8216; indicates that the time is behind (i.e., west of) UTC. The first two digits indicate the hour difference from UTC and the last two digits indicate the number of additional minutes difference from UTC. The last two digits must be in the range <code>00</code>&#8211;<code>59</code>.</dd></dl>
+<dd>Is the time zone offset from Coordinated Universal Time (UTC). &#8216;<code>+</code>&#8216; indicates that the time is ahead of (i.e., east of) UTC and &#8216;<code>--</code>&#8216; indicates that the time is behind (i.e., west of) UTC. The first two digits indicate the hour difference from UTC and the last two digits indicate the number of additional minutes difference from UTC. The last two digits must be in the range <code>00</code>&#8211;<code>59</code>.</dd></dl>
 <p> The first &#8220;title&#8221; line with the package name must start at the left hand margin. The &#8220;trailer&#8221; line with the maintainer and date details must be preceded by exactly one space (U+0020 <code>SPACE</code>). The maintainer details and the date must be separated by exactly two spaces (U+0020 <code>SPACE</code>). Each part of the <i>date</i> can be separated by one or more spaces (U+0020 <code>SPACE</code>), except after the comma where it can be separated by zero or more spaces (U+0020 <code>SPACE</code>). </p>
 <p> Any line that consists entirely (i.e., no leading whitespace) of <code>#</code> or <code>/* */</code> style comments or RCS keywords. </p>
 <p> Vim modelines or Emacs local variables, and ancient changelog entries with other formats at the end of the file should be accepted and preserved on output, but their contents might be otherwise ignored and parsing stopped at that point. </p>
@@ -59,7 +59,7 @@ description: "deb-changelog – dpkg source packages' changelog file format"
 <h2>Files</h2>
 <dl>
 <dt><i>debian/changelog</i></dt>
-<dd></dd></dl>
+</dl>
 <h2>Examples</h2>
 <pre> dpkg (1.17.18) unstable; urgency=low
  [ Guillem Jover ]

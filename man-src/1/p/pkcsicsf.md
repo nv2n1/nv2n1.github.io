@@ -14,7 +14,7 @@ description: "pkcsicsf – configuration utility for the ICSF token"
 <h2>DESCRIPTION</h2>
 <p> The <code>pkcsicsf</code> utility lists available ICSF tokens and allows user to add one specific ICSF token to opencryptoki. </p>
 <p> The ICSF token must be added first to opencryptoki. This creates an entry in the opencryptoki.conf file for the ICSF token. It also creates<br/>
-&nbsp;<wbr>a&nbsp;<wbr><i>token_name.conf</i>&nbsp;<wbr>configuration file in the same directory as the opencryptoki.conf file, containing ICSF specific information. This information is read by the ICSF token. </p>
+&nbsp;a&nbsp;<i>token_name.conf</i>&nbsp;configuration file in the same directory as the opencryptoki.conf file, containing ICSF specific information. This information is read by the ICSF token. </p>
 <p> The ICSF token must bind and authenticate to an LDAP server. The supported authentication mechanisms are simple and sasl. One of these mechanisms must be entered when listing the available ICSF tokens or when adding an ICSF token. Opencryptoki currently supports adding only one ICSF token. </p>
 <p> The system admin can either allow the ldap calls to utilize exisiting ldap configs, such as ldap.conf or .ldaprc for bind and authentication information or set the bind and authentication information within opencryptoki by using this utility and its options. The information will then be placed in the <i>token_name.conf</i> file to be used in the ldap calls. When using simple authentication, the user will be prompted for the racf password when listing or adding a token. </p>
 <h2>OPTIONS</h2>
@@ -48,9 +48,6 @@ description: "pkcsicsf – configuration utility for the ICSF token"
 <h2>SEE ALSO</h2>
 <dl>
 <dt><code><a href="/docs/linux/man/7-opencryptoki/">opencryptoki</a></code>(7),</dt>
-<dd>
-</dd><dt><code><a href="/docs/linux/man/8-pkcsslotd/">pkcsslotd</a></code>(8).</dt>
-<dd>
-</dd><dt><code>pkcsconf</code>(8).</dt>
-<dd>
-</dd></dl>
+<dt><code><a href="/docs/linux/man/8-pkcsslotd/">pkcsslotd</a></code>(8).</dt>
+<dt><code>pkcsconf</code>(8).</dt>
+</dl>

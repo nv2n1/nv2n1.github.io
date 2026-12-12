@@ -10,7 +10,7 @@ description: "pathchk – check whether file names are valid or portable"
 
 <p> pathchk &#8211; check whether file names are valid or portable </p>
 <h2>SYNOPSIS</h2>
-<p> <code>pathchk</code> [<i>,OPTION/</i>]&#8230; <i>,NAME/</i>&#8230;</p>
+<p> <code>pathchk</code> [<i>OPTION</i>]&#8230; <i>NAME</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Diagnose invalid or unportable file names.</p>
 <dl>
@@ -18,11 +18,11 @@ description: "pathchk – check whether file names are valid or portable"
 <dd> check for most POSIX systems</dd>
 <dt><code>-P</code></dt>
 <dd> check for empty names and leading &quot;-&quot;</dd>
-<dt><code>&#8211;portability</code></dt>
+<dt><code>--portability</code></dt>
 <dd> check for all POSIX systems (equivalent to <code>-p</code> <code>-P</code>)</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Paul Eggert, David MacKenzie, and Jim Meyering.</p>

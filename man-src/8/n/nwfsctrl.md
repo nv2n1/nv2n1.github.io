@@ -9,7 +9,7 @@ description: "nwfsctrl – Perform server command"
 
 <p>nwfsctrl &#8211; Perform server command</p>
 <h2>Synopsis</h2>
-<p><code>nwfsctrl</code> [ <code>-h</code> ] [ <code>-S</code> <i>server</i> ] [ <code>-U</code> <i>user name</i> ] [ <code>-P</code> <i>password</i> | <code>-n</code> ] [ <code>-C</code> ] [ <code>-p</code> <i>ncpfs path</i> ] <code>-c</code> | <code>-o</code> | <code>&#8211;</code>[<code>f</code>]<code>d</code> <code>nwfsctrl [ -h</code> ] [ <code>-S</code> <i>server</i> ] [ <code>-U</code> <i>user name</i> ] [ <code>-P</code> <i>password</i> | <code>-n</code> ] [ <code>-C</code> ] [ <code>-p</code> <i>ncpfs path</i> ] <i>server command</i> </p>
+<p><code>nwfsctrl</code> [ <code>-h</code> ] [ <code>-S</code> <i>server</i> ] [ <code>-U</code> <i>user name</i> ] [ <code>-P</code> <i>password</i> | <code>-n</code> ] [ <code>-C</code> ] [ <code>-p</code> <i>ncpfs path</i> ] <code>-c</code> | <code>-o</code> | <code>--</code>[<code>f</code>]<code>d</code> <code>nwfsctrl [ -h</code> ] [ <code>-S</code> <i>server</i> ] [ <code>-U</code> <i>user name</i> ] [ <code>-P</code> <i>password</i> | <code>-n</code> ] [ <code>-C</code> ] [ <code>-p</code> <i>ncpfs path</i> ] <i>server command</i> </p>
 <h2>Description</h2>
 <p><code>nwfsctrl</code> performs command on server. </p>
 <h2>Options</h2>

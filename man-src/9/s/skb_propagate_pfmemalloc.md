@@ -4,6 +4,7 @@ name: "skb_propagate_pfmemalloc"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_propagate_pfmemalloc/"
+description: "skb_propagate_pfmemalloc - Propagate pfmemalloc if skb is allocated after RX page"
 ---
 
 skb_propagate_pfmemalloc - Propagate pfmemalloc if skb is allocated after RX page
@@ -15,7 +16,7 @@ skb_propagate_pfmemalloc - Propagate pfmemalloc if skb is allocated after RX pag
 <h2>Arguments</h2>
 
 <i>page</i>
-<dl><dd></dd><dd>The page that was allocated from skb_alloc_page</dd></dl>
+<dl><dd>The page that was allocated from skb_alloc_page</dd></dl>
  
 
  <i>skb</i>

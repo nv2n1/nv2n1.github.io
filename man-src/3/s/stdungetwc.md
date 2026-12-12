@@ -4,6 +4,7 @@ name: "stdungetwc"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdungetwc/"
+description: "std::ungetwc - std::ungetwc"
 ---
 
 std::ungetwc - std::ungetwc
@@ -31,8 +32,8 @@ On failure WEOF is returned and the given stream remains unchanged.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;puts a character back into a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;puts a character back into a file stream 
 ungetc <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;gets a wide character from a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gets a wide character from a file stream 
 fgetwc <i>(function)</i> 
 getwc 

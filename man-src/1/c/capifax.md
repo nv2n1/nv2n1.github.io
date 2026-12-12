@@ -5,6 +5,7 @@ name: "capifax"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-capifax/"
+description: "capifax - a FAX send application for CAPI"
 ---
 
 capifax - a FAX send application for CAPI
@@ -24,7 +25,7 @@ capifax - a FAX send application for CAPI
 <dl>
 <dt>-v
 </dt><dd> Be verbose.
-</dd><dt>-c<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>callerNumber
+</dd><dt>-c<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>callerNumber
 </dt><dd> the phone number used as the sender.
 </dd><dt>-i station_ID
 </dt><dd> the sender's station ID. Typically the company name or similar.

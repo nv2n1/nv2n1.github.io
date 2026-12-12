@@ -9,19 +9,17 @@ description: "auto.master – Master Map for automounter"
 
 <p>auto.master &#8211; Master Map for automounter</p>
 <h2>Description</h2>
-<p>The <code>auto.master</code> map is consulted to set up automount managed mount points when the <code><a href="/docs/linux/man/8-autofs/">autofs</a></code>(8) script is invoked or the <code><a href="/docs/linux/man/8-automount/">automount</a></code>(8) program is run. Each line describes a mount point and refers to an autofs map describing file systems to be mounted under the mount point. The default location of the master map is <code>/etc/auto.master</code> but an alternate name may be given on the command line when running the automounter and the default master map may changed by setting the <code>MASTER_MAP_NAME</code> configuration variable in <code>/etc/sysconfig/autofs.</code> If the master map name has no path then the system Name Service Switch configuration will be consulted and each of the sources searched in line with the rules given in the Name Service Switch configuration. Access to mounts in maps is governed by a key. For direct maps the mount point is always specified as: /- and the key used within the direct map is the full path to the mount point. For indirect maps access is by using the path scheme: /<i>mount-point</i>/<i>key</i> where <i>mount-point</i> is one of the entries listed in the master map. The <i>key</i> is a single directory component and is matched against entries in the map given in the entry (See <code><a href="/docs/linux/man/5-autofs/">autofs</a></code>(5)). Additionally, a map may be included from its source as if it were itself present in the master map by including a line of the form: <code>+&nbsp;<wbr>[</code>maptype<code>,</code>format<code>:]</code>map<code>[</code>options<code>]</code> and <code><a href="/docs/linux/man/8-automount/">automount</a></code>(8) will process the map according to the specification described below for map entries.</p>
+<p>The <code>auto.master</code> map is consulted to set up automount managed mount points when the <code><a href="/docs/linux/man/8-autofs/">autofs</a></code>(8) script is invoked or the <code><a href="/docs/linux/man/8-automount/">automount</a></code>(8) program is run. Each line describes a mount point and refers to an autofs map describing file systems to be mounted under the mount point. The default location of the master map is <code>/etc/auto.master</code> but an alternate name may be given on the command line when running the automounter and the default master map may changed by setting the <code>MASTER_MAP_NAME</code> configuration variable in <code>/etc/sysconfig/autofs.</code> If the master map name has no path then the system Name Service Switch configuration will be consulted and each of the sources searched in line with the rules given in the Name Service Switch configuration. Access to mounts in maps is governed by a key. For direct maps the mount point is always specified as: /- and the key used within the direct map is the full path to the mount point. For indirect maps access is by using the path scheme: /<i>mount-point</i>/<i>key</i> where <i>mount-point</i> is one of the entries listed in the master map. The <i>key</i> is a single directory component and is matched against entries in the map given in the entry (See <code><a href="/docs/linux/man/5-autofs/">autofs</a></code>(5)). Additionally, a map may be included from its source as if it were itself present in the master map by including a line of the form: <code>+&nbsp;[</code>maptype<code>,</code>format<code>:]</code>map<code>[</code>options<code>]</code> and <code><a href="/docs/linux/man/8-automount/">automount</a></code>(8) will process the map according to the specification described below for map entries.</p>
 <h2>Format</h2>
 <p>Master map entries have three fields separated by an arbitrary number of spaces or tabs. Lines beginning with # are comments. The first field is the mount point described above and the second field is the name of the map to be consulted for the mount point followed by the third field which contains options to be applied to all entries in the map. The format of a master map entry is:</p>
 <dl>
-<dt><i>mount-point&nbsp;<wbr></i>[<i>map-type</i>[,<i>format</i>]:]<i>map&nbsp;<wbr></i>[<i>options</i>]</dt>
-<dd>
-</dd><dt><code>mount-point</code></dt>
+<dt><i>mount-point&nbsp;</i>[<i>map-type</i>[,<i>format</i>]:]<i>map&nbsp;</i>[<i>options</i>]</dt>
+<dt><code>mount-point</code></dt>
 <dd>Base location for the <code>autofs</code> filesystem to be mounted. For indirect maps this directory will be created (as with <code>mkdir -p</code>) and is removed when the <code>autofs</code> filesystem is umounted.</dd>
 <dt><code>map-type</code></dt>
 <dd>Type of map used for this mount point. The following are valid map types:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>file</code></dt>
 <dd>The map is a regular text file.</dd>
 <dt><code>program</code></dt>
@@ -45,8 +43,7 @@ description: "auto.master – Master Map for automounter"
 <dd>Any remaining command line arguments without leading dashes (-) are taken as options (<i>-o</i>) to <code>mount</code>. Arguments with leading dashes are considered options for the maps. </dd>
 <p> The <code>sun</code> format supports the following options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>-Dvariable=value</i></dt>
 <dd>Replace <i>variable</i> with <i>value</i> in map substitutions.</dd>
 <dt><i>-strict</i></dt>

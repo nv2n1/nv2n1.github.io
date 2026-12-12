@@ -46,7 +46,7 @@ description: "dtgsyl.f –"
  reciprocal of the smallest singular value of Z. See [1-2] for more
  information.
  This is a level 3 BLAS algorithm.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>TRANS</i> </dd>
@@ -150,7 +150,7 @@ description: "dtgsyl.f –"
  =0: successful exit
  &lt;0: If INFO = -i, the i-th argument had an illegal value.
  &gt;0: (A, D) and (B, E) have common or close eigenvalues.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -180,7 +180,7 @@ description: "dtgsyl.f –"
  Condition Estimators for Solving the Generalized Sylvester
  Equation, IEEE Transactions on Automatic Control, Vol. 34, No. 7,
  July 1989, pp 745-751.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 298 of file dtgsyl.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

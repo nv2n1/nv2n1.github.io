@@ -4,6 +4,7 @@ name: "acct_collect"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-acct_collect/"
+description: "acct_collect - collect accounting information into pacct_struct"
 ---
 
 acct_collect - collect accounting information into pacct_struct
@@ -15,7 +16,7 @@ acct_collect - collect accounting information into pacct_struct
 <h2>Arguments</h2>
 
 <i>exitcode</i>
-<dl><dd></dd><dd>task exit code</dd></dl>
+<dl><dd>task exit code</dd></dl>
  
 
  <i>group_dead</i>

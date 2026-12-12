@@ -20,35 +20,35 @@ description: "nut-scanner – scan communication buses for NUT devices"
 <dl>
 <dd>Display the help text.</dd></dl>
 <h2>Display Options</h2>
-<p><code>-N</code> | <code>&#8211;disp_nut_conf</code></p>
+<p><code>-N</code> | <code>--disp_nut_conf</code></p>
 <dl>
 <dd>Display result in the <i>ups.conf</i> format.</dd></dl>
-<p> <code>-P</code> | <code>&#8211;disp_parsable</code></p>
+<p> <code>-P</code> | <code>--disp_parsable</code></p>
 <dl>
 <dd>Display result in a parsable format.</dd></dl>
 <h2>Bus Options</h2>
-<p><code>-C</code> | <code>&#8211;complete_scan</code></p>
+<p><code>-C</code> | <code>--complete_scan</code></p>
 <dl>
 <dd>Scan all available communication buses (default behavior)</dd></dl>
-<p> <code>-U</code> | <code>&#8211;usb_scan</code></p>
+<p> <code>-U</code> | <code>--usb_scan</code></p>
 <dl>
 <dd>List all NUT-compatible USB devices currently plugged in.</dd></dl>
-<p> <code>-S</code> | <code>&#8211;snmp_scan</code></p>
+<p> <code>-S</code> | <code>--snmp_scan</code></p>
 <dl>
 <dd>Scan SNMP devices. Requires at least a <i>start IP</i>, and optionally, an <i>end IP</i>. See specific SNMP OPTIONS for community and security settings.</dd></dl>
-<p> <code>-M</code> | <code>&#8211;xml_scan</code></p>
+<p> <code>-M</code> | <code>--xml_scan</code></p>
 <dl>
 <dd>Scan XML/HTTP devices. Broadcast a network message on the current network interfaces to retrieve XML/HTTP capable devices. No IP required.</dd></dl>
-<p> <code>-O</code> | <code>&#8211;oldnut_scan</code></p>
+<p> <code>-O</code> | <code>--oldnut_scan</code></p>
 <dl>
 <dd>Scan NUT devices (i.e. upsd daemon) on IP ranging from <i>start IP</i> to <i>end IP</i>.</dd></dl>
-<p> <code>-A</code> | <code>&#8211;avahi_scan</code></p>
+<p> <code>-A</code> | <code>--avahi_scan</code></p>
 <dl>
 <dd>Scan NUT servers using Avahi request on the current network interfaces. No IP required.</dd></dl>
-<p> <code>-I</code> | <code>&#8211;ipmi_scan</code></p>
+<p> <code>-I</code> | <code>--ipmi_scan</code></p>
 <dl>
 <dd>Scan NUT compatible power supplies available via IPMI on the current host, or over the network.</dd></dl>
-<p> <code>-E</code> | <code>&#8211;eaton_serial</code> <i>serial ports</i></p>
+<p> <code>-E</code> | <code>--eaton_serial</code> <i>serial ports</i></p>
 <dl>
 <dd>Scan Eaton devices (XCP and SHUT) available via serial bus on the current host. This option must be requested explicitely, even for a complete scan. <i>serial ports</i> can be expressed in various forms: </dd>
 <dl>
@@ -64,56 +64,56 @@ description: "nut-scanner – scan communication buses for NUT devices"
 <dd>&bull; a list of ports name, coma separated, like <i>/dev/ttyS1,/dev/ttyS4</i>.</dd></dl>
 </dl>
 <h2>Network Options</h2>
-<p><code>-t</code> | <code>&#8211;timeout</code> <i>timeout</i></p>
+<p><code>-t</code> | <code>--timeout</code> <i>timeout</i></p>
 <dl>
 <dd>Set the network timeout in seconds. Default timeout is 5 seconds.</dd></dl>
-<p> <code>-s</code> | <code>&#8211;start_ip</code> <i>start IP</i></p>
+<p> <code>-s</code> | <code>--start_ip</code> <i>start IP</i></p>
 <dl>
 <dd>Set the first IP (IPv4 or IPv6) when a range of IP is required (SNMP, old_nut).</dd></dl>
-<p> <code>-e</code> | <code>&#8211;end_ip</code> <i>end IP</i></p>
+<p> <code>-e</code> | <code>--end_ip</code> <i>end IP</i></p>
 <dl>
 <dd>Set the last IP (IPv4 or IPv6) when a range of IP is required (SNMP, old_nut). If this parameter is omitted, only the <i>start IP</i> is scanned. If <i>end IP</i> is less than <i>start IP</i>, both parameters are internally permuted.</dd></dl>
-<p> <code>-m</code> | <code>&#8211;mask_cidr</code> <i>IP address/mask</i></p>
+<p> <code>-m</code> | <code>--mask_cidr</code> <i>IP address/mask</i></p>
 <dl>
 <dd>Set a range of IP using CIDR notation.</dd></dl>
 <h2>Nut Device Option</h2>
-<p><code>-p</code> | <code>&#8211;port</code> <i>port number</i></p>
+<p><code>-p</code> | <code>--port</code> <i>port number</i></p>
 <dl>
 <dd>Set the port number of scanned NUT devices (default 3493).</dd></dl>
 <h2>Snmp V1 Option</h2>
-<p><code>-c</code> | <code>&#8211;community</code> <i>community</i></p>
+<p><code>-c</code> | <code>--community</code> <i>community</i></p>
 <dl>
 <dd>Set SNMP v1 community name (default = public).</dd></dl>
 <h2>Snmp V3 Options</h2>
-<p><code>-l</code> | <code>&#8211;secLevel</code> <i>security level</i></p>
+<p><code>-l</code> | <code>--secLevel</code> <i>security level</i></p>
 <dl>
 <dd>Set the <i>security level</i> used for SNMPv3 messages. Allowed values are: noAuthNoPriv, authNoPriv and authPriv.</dd></dl>
-<p> <code>-u</code> | <code>&#8211;secName</code> <i>security name</i></p>
+<p> <code>-u</code> | <code>--secName</code> <i>security name</i></p>
 <dl>
 <dd>Set the <i>security name</i> used for authenticated SNMPv3 messages. This parameter is mandatory if you set <i>security level</i>.</dd></dl>
-<p> <code>-w</code> | <code>&#8211;authProtocol</code> <i>authentication protocol</i></p>
+<p> <code>-w</code> | <code>--authProtocol</code> <i>authentication protocol</i></p>
 <dl>
 <dd>Set the <i>authentication protocol</i> used for authenticated SNMPv3 messages. Allowed values are MD5 or SHA. Default value is MD5.</dd></dl>
-<p> <code>-W</code> | <code>&#8211;authPassword</code> <i>authentication pass phrase</i></p>
+<p> <code>-W</code> | <code>--authPassword</code> <i>authentication pass phrase</i></p>
 <dl>
 <dd>Set the <i>authentication pass phrase</i> used for authenticated SNMPv3 messages. This parameter is mandatory if you set <i>security level</i> to authNoPriv or authPriv.</dd></dl>
-<p> <code>-x</code> | <code>&#8211;privProtocol</code> <i>privacy protocol</i></p>
+<p> <code>-x</code> | <code>--privProtocol</code> <i>privacy protocol</i></p>
 <dl>
 <dd>Set the <i>privacy protocol</i> used for encrypted SNMPv3 messages. Allowed values are DES or AES. Default value is DES.</dd></dl>
-<p> <code>-X</code> | <code>&#8211;privPassword</code> <i>privacy pass phrase</i></p>
+<p> <code>-X</code> | <code>--privPassword</code> <i>privacy pass phrase</i></p>
 <dl>
 <dd>Set the <i>privacy pass phrase</i> used for encrypted SNMPv3 messages. This parameter is mandatory if you set <i>security level</i> to authPriv.</dd></dl>
 <h2>Ipmi Options</h2>
-<p><code>-b</code> | <code>&#8211;username</code> <i>username</i></p>
+<p><code>-b</code> | <code>--username</code> <i>username</i></p>
 <dl>
 <dd>Set the username used for authenticating IPMI over LAN connections (mandatory for IPMI over LAN. No default).</dd></dl>
-<p> <code>-B</code> | <code>&#8211;password</code> <i>password</i></p>
+<p> <code>-B</code> | <code>--password</code> <i>password</i></p>
 <dl>
 <dd>Specify the password to use when authenticationg with the remote host (mandatory for IPMI over LAN. No default).</dd></dl>
-<p> <code>-d</code> | <code>&#8211;authType</code> <i>authentication type</i></p>
+<p> <code>-d</code> | <code>--authType</code> <i>authentication type</i></p>
 <dl>
 <dd>Specify the IPMI 1.5 authentication type to use (NONE, STRAIGHT_PASSWORD_KEY, MD2, and MD5) with the remote host (default=MD5). This forces connection through the <i>lan</i> IPMI interface , thus in IPMI 1.5 mode.</dd></dl>
-<p> <code>-D</code> | <code>&#8211;cipher_suite_id</code> <i>cipher suite identifier</i></p>
+<p> <code>-D</code> | <code>--cipher_suite_id</code> <i>cipher suite identifier</i></p>
 <dl>
 <dd>Specify the IPMI 2.0 cipher suite ID to use. The Cipher Suite ID identifies a set of authentication, integrity, and confidentiality algorithms to use for IPMI 2.0 communication. The authentication algorithm identifies the algorithm to use for session setup, the integrity algorithm identifies the algorithm to use for session packet signatures, and the confidentiality algorithm identifies the algorithm to use for payload encryption (default=3). </dd>
 <p> The following cipher suite ids are currently supported (Authentication; Integrity; Confidentiality): </p>
@@ -155,13 +155,13 @@ description: "nut-scanner – scan communication buses for NUT devices"
 <p> <code>17</code>: HMAC-SHA256; HMAC_SHA256_128; AES-CBC-128</dl>
 </dl>
 <h2>Miscellaneous Options</h2>
-<p><code>-V</code> | <code>&#8211;version</code></p>
+<p><code>-V</code> | <code>--version</code></p>
 <dl>
 <dd>Display NUT version.</dd></dl>
-<p> <code>-a</code> | <code>&#8211;available</code></p>
+<p> <code>-a</code> | <code>--available</code></p>
 <dl>
 <dd>Display available bus that can be scanned , depending on how the binary has been compiled. (OLDNUT, USB, SNMP, XML, AVAHI, IPMI).</dd></dl>
-<p> <code>-q</code> | <code>&#8211;quiet</code></p>
+<p> <code>-q</code> | <code>--quiet</code></p>
 <dl>
 <dd>Display only scan result. No information on currently scanned bus is displayed.</dd></dl>
 <h2>Examples</h2>
@@ -176,9 +176,9 @@ description: "nut-scanner – scan communication buses for NUT devices"
 <p> To scan for power supplies, through IPMI (1.5 mode) over the network, on address range 192.168.0.0 to 192.168.0.255: </p>
 <p> <code>nut-scanner -I -m 192.168.0.0/24 -b username -B password</code> </p>
 <p> To scan for Eaton serial devices on ports 0 and 1 (/dev/ttyS0, /dev/ttyUSB0, /dev/ttyS1 and /dev/ttyUSB1 on Linux): </p>
-<p> <code>nut-scanner &#8211;eaton_serial 0-1</code> </p>
+<p> <code>nut-scanner --eaton_serial 0-1</code> </p>
 <p> To scan for Eaton serial devices on ports 1 and 2 (COM1 and COM2 on Windows): </p>
-<p> <code>nut-scanner &#8211;eaton_serial 1-2</code></p>
+<p> <code>nut-scanner --eaton_serial 1-2</code></p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/5-ups-conf/">ups.conf</a></code>(5)</p>
 <h2>Internet Resources</h2>

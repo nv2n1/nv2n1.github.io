@@ -4,6 +4,7 @@ name: "perlmine-pl"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlmine-pl/"
+description: "perlmine - A game to clear hidden mines from a minefield"
 ---
 
 perlmine - A game to clear hidden mines from a minefield 

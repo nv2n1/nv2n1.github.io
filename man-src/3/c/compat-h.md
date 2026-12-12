@@ -4,6 +4,7 @@ name: "compat-h"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-compat-h/"
+description: "src/compat.h - System compatibility functions."
 ---
 
 src/compat.h - System compatibility functions.

@@ -4,6 +4,7 @@ name: "ncl_isosurface_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_isosurface_params/"
+description: "Isosurface_params - This document briefly describes all Isosurface internal parameters."
 ---
 
 Isosurface_params - This document briefly describes all Isosurface internal parameters. 

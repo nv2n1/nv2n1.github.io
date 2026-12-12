@@ -36,12 +36,11 @@ description: "gnucash – personal finance manager"
 <h2>FILES</h2>
 <p> <i>~/.gnucash/config.auto</i></p>
 <dl>
-<dt>
-</dt><dd> Automatically generated per-user configuration file. DO NOT EDIT MANUALLY!</dd></dl>
+<dd> Automatically generated per-user configuration file. DO NOT EDIT MANUALLY!</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt>GNC_DEBUG</dt>
-<dd> Enable debugging output. This allows you to turn on the debugging earlier in the startup process than you can with <code>&#8211;debug.</code></dd>
+<dd> Enable debugging output. This allows you to turn on the debugging earlier in the startup process than you can with <code>--debug.</code></dd>
 <dt>GUILE_LOAD_PATH</dt>
 <dd> An override for the <code>GnuCash</code> scheme load path. You shouldn&#8217;t need to alter this. For more information see the README file.</dd>
 <dt>GNC_MODULE_PATH</dt>

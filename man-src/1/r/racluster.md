@@ -78,10 +78,9 @@ description: "racluster – aggregate argus(8) data files."
 <dd> destination node origin AS number, if available.</dd>
 <dt><code>ias</code></dt>
 <dd> intermediate node origin AS number, if available. </dd>
-<dt></dt></dl>
 </dl>
-<dd>
-</dd><dl>
+</dl>
+<dl>
 <dt><code>-M</code><i> modes</i></dt>
 <dd> Supported modes are:</dd></dl>
 <dl>

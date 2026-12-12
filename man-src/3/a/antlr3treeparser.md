@@ -21,7 +21,7 @@ description: "include/antlr3treeparser.h –"
  <i>Internal structure representing an element in a hash bucket. </i></p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_TREE_PARSER_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_TREE_PARSER</code>&quot; </p>
+<p>&nbsp;&nbsp;<code>ANTLR3_TREE_PARSER</code>&quot; </p>
 <p> Internal structure representing an element in a hash bucket. Stores the original key so that duplicate keys can be rejected if necessary, and contains function can be supported If the hash key could be unique I would have invented the perfect compression algorithm ;-)</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for ANTLR3C from the source code. </p>

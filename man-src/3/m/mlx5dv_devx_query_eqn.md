@@ -5,6 +5,7 @@ name: "mlx5dv_devx_query_eqn"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mlx5dv_devx_query_eqn/"
+description: "mlx5dv_devx_query_eqn - Query EQN for a given vector id."
 ---
 
 mlx5dv_devx_query_eqn - Query EQN for a given vector id. 
@@ -12,8 +13,7 @@ mlx5dv_devx_query_eqn - Query EQN for a given vector id.
 <h2>SYNOPSIS</h2>
 
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 #include &lt;infiniband/mlx5dv.h&gt;
 int mlx5dv_devx_query_eqn(struct ibv_context *context, uint32_t vector,
                           uint32_t *eqn);

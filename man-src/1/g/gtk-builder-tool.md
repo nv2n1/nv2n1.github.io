@@ -20,33 +20,26 @@ description: "gtk-builder-tool – GtkBuilder file utility"
 <p> The following commands are understood: </p>
 <p> <code>validate</code></p>
 <dl>
-<dt>
-</dt><dd> Validates the .ui file and report errors to stderr.</dd></dl>
+<dd> Validates the .ui file and report errors to stderr.</dd></dl>
 <p> <code>simplify</code></p>
 <dl>
-<dt>
-</dt><dd> Simplifies the .ui file by removing properties that are set to their default values and write the resulting XML to stdout, or back to the input file.</dd></dl>
+<dd> Simplifies the .ui file by removing properties that are set to their default values and write the resulting XML to stdout, or back to the input file.</dd></dl>
 <p> <code>enumerate</code></p>
 <dl>
-<dt>
-</dt><dd> Lists all the named objects that are created in the .ui file.</dd></dl>
+<dd> Lists all the named objects that are created in the .ui file.</dd></dl>
 <p> <code>preview</code></p>
 <dl>
-<dt>
-</dt><dd> Preview the .ui file. This command accepts options to specify the ID of an object and a .css file to use.</dd></dl>
+<dd> Preview the .ui file. This command accepts options to specify the ID of an object and a .css file to use.</dd></dl>
 <h2>SIMPLIFY OPTIONS</h2>
 <p> The <code>simplify</code> command accepts the following options: </p>
-<p> <code>&#8211;replace</code></p>
+<p> <code>--replace</code></p>
 <dl>
-<dt>
-</dt><dd> Write the content back to the .ui file instead of stdout.</dd></dl>
+<dd> Write the content back to the .ui file instead of stdout.</dd></dl>
 <h2>PREVIEW OPTIONS</h2>
 <p> The <code>preview</code> command accepts the following options: </p>
-<p> <code>&#8211;id=</code><code>ID</code></p>
+<p> <code>--id=</code><code>ID</code></p>
 <dl>
-<dt>
-</dt><dd> The ID of the object to preview. If not specified, gtk-builder-tool will choose a suitable object on its own.</dd></dl>
-<p> <code>&#8211;css=</code><code>FILE</code></p>
+<dd> The ID of the object to preview. If not specified, gtk-builder-tool will choose a suitable object on its own.</dd></dl>
+<p> <code>--css=</code><code>FILE</code></p>
 <dl>
-<dt>
-</dt><dd> Load style information from the given .css file.</dd></dl>
+<dd> Load style information from the given .css file.</dd></dl>

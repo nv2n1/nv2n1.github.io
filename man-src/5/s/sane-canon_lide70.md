@@ -15,13 +15,13 @@ description: "sane-canon_lide70 – SANE backend for the Canon LiDE 70 and 600(F
 <h2>Backend Specific Options</h2>
 <p><code>Scan Mode:</code> </p>
 <dl>
-<dt><code>&#8211;resolution 75|150|300|600|1200 [default 600]</code></dt>
+<dt><code>--resolution 75|150|300|600|1200 [default 600]</code></dt>
 <dd>Sets the resolution of the scanned image in dots per inch. Scanning at 1200 dpi is not available on the LiDE 600(F) and it is very slow on the LiDE 70. </dd>
-<dt><code>&#8211;mode Color|Gray|Lineart [default: Color]</code></dt>
+<dt><code>--mode Color|Gray|Lineart [default: Color]</code></dt>
 <dd>Selects the scan mode. Lineart means fully black and fully white pixels only. </dd>
-<dt><code>&#8211;threshold 0..100 (in steps of 1) [default 75]</code></dt>
+<dt><code>--threshold 0..100 (in steps of 1) [default 75]</code></dt>
 <dd>Select minimum-brightness percentage to get a white point, relevant only for Lineart </dd>
-<dt><code>&#8211;non-blocking[=(yes|no)] [inactive]</code></dt>
+<dt><code>--non-blocking[=(yes|no)] [inactive]</code></dt>
 <dd>This option has not yet been implemented. Scans are captured in a temporary file with a typical size of 100MB. </dd>
 </dl>
 <p> <code>Geometry:</code></p>

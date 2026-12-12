@@ -4,6 +4,7 @@ name: "skb_frag_unref"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_frag_unref/"
+description: "skb_frag_unref - release a reference on a paged fragment of an skb."
 ---
 
 skb_frag_unref - release a reference on a paged fragment of an skb.
@@ -15,7 +16,7 @@ skb_frag_unref - release a reference on a paged fragment of an skb.
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>the buffer</dd></dl>
+<dl><dd>the buffer</dd></dl>
  
 
  <i>f</i>

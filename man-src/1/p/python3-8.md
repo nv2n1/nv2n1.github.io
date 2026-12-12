@@ -10,10 +10,10 @@ description: "python – an interpreted, interactive, object-oriented programmin
 <p>python &#8211; an interpreted, interactive, object-oriented programming language </p>
 <h2>Synopsis</h2>
 <p><code>python</code> [ <code>-B</code> ] [ <code>-b</code> ] [ <code>-d</code> ] [ <code>-E</code> ] [ <code>-h</code> ] [ <code>-i</code> ] [ <code>-I</code> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[ <code>-m</code> <i>module-name</i> ] [ <code>-q</code> ] [ <code>-O</code> ] [ <code>-OO</code> ] [ <code>-s</code> ] [ <code>-S</code> ] [ <code>-u</code> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[ <code>-v</code> ] [ <code>-V</code> ] [ <code>-W</code> <i>argument</i> ] [ <code>-x</code> ] [ [ <code>-X</code> <i>option</i> ] <code>-?</code> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[ <code>&#8211;check-hash-based-pycs</code> <i>default</i> | <i>always</i> | <i>never</i> ] </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;[ <code>-c</code> <i>command</i> | <i>script</i> | &#8211; ] [ <i>arguments</i> ]</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ <code>-m</code> <i>module-name</i> ] [ <code>-q</code> ] [ <code>-O</code> ] [ <code>-OO</code> ] [ <code>-s</code> ] [ <code>-S</code> ] [ <code>-u</code> ] </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ <code>-v</code> ] [ <code>-V</code> ] [ <code>-W</code> <i>argument</i> ] [ <code>-x</code> ] [ [ <code>-X</code> <i>option</i> ] <code>-?</code> ] </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ <code>--check-hash-based-pycs</code> <i>default</i> | <i>always</i> | <i>never</i> ] </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ <code>-c</code> <i>command</i> | <i>script</i> | &#8211; ] [ <i>arguments</i> ]</p>
 <h2>Description</h2>
 <p>Python is an interpreted, interactive, object-oriented programming language that combines remarkable power with very clear syntax. For an introduction to programming in Python, see the Python Tutorial. The Python Library Reference documents built-in and standard types, constants, functions and modules. Finally, the Python Reference Manual describes the syntax and semantics of the core language in (perhaps too) much detail. (These documents may be located via the <code>INTERNET RESOURCES</code> below; they may be installed on your system as well.) </p>
 <p> Python&#8217;s basic power can be extended with your own modules written in C or C++. On most systems such modules may be dynamically loaded. Python is also adaptable as an extension language for existing applications. See the internal documentation for hints. </p>
@@ -26,13 +26,13 @@ description: "python – an interpreted, interactive, object-oriented programmin
 <dd>Issue warnings about str(bytes_instance), str(bytearray_instance) and comparing bytes/bytearray with str. (-bb: issue errors)</dd>
 <dt><code>-c </code><i>command</i></dt>
 <dd>Specify the command to execute (see next section). This terminates the option list (following options are passed as arguments to the command).</dd>
-<dt><code>&#8211;check-hash-based-pycs </code><i>mode</i></dt>
+<dt><code>--check-hash-based-pycs </code><i>mode</i></dt>
 <dd>Configure how Python evaluates the up-to-dateness of hash-based .pyc files.</dd>
 <dt><code>-d</code></dt>
 <dd>Turn on parser debugging output (for expert only, depending on compilation options).</dd>
 <dt><code>-E</code></dt>
 <dd>Ignore environment variables like PYTHONPATH and PYTHONHOME that modify the behavior of the interpreter.</dd>
-<dt><code>-h , -? , &#8211;help</code></dt>
+<dt><code>-h , -? , --help</code></dt>
 <dd>Prints the usage for the interpreter executable and exits.</dd>
 <dt><code>-i</code></dt>
 <dd>When a script is passed as first argument or the <code>-c</code> option is used, enter interactive mode after executing the script or the command. It does not read the $PYTHONSTARTUP file. This can be useful to inspect global variables or a stack trace when a script raises an exception.</dd>
@@ -54,7 +54,7 @@ description: "python – an interpreted, interactive, object-oriented programmin
 <dd>Force the stdout and stderr streams to be unbuffered. This option has no effect on the stdin stream.</dd>
 <dt><code>-v</code></dt>
 <dd>Print a message each time a module is initialized, showing the place (filename or built-in module) from which it is loaded. When given twice, print a message for each file that is checked for when searching for a module. Also provides information on module cleanup at exit.</dd>
-<dt><code>-V , &#8211;version</code></dt>
+<dt><code>-V , --version</code></dt>
 <dd>Prints the Python version number of the executable and exits. When given twice, print more information about the build.</dd>
 <dt><code>-W </code><i>argument</i></dt>
 <dd>Warning control. Python sometimes prints warning message to <i>sys.stderr</i>. A typical warning message has the following form: <i>file</i><code>:</code><i>line</i><code>: </code><i>category</i><code>: </code><i>message.</i> By default, each warning is printed once for each source line where it occurs. This option controls how often warnings are printed. Multiple <code>-W</code> options may be given; when a warning matches more than one option, the action for the last matching option is performed. Invalid <code>-W</code> options are ignored (a warning message is printed about invalid options when the first warning is issued). Warnings can also be controlled from within a Python program using the <i>warnings</i> module. </dd>
@@ -62,36 +62,36 @@ description: "python – an interpreted, interactive, object-oriented programmin
 <p> The full form of <i>argument</i> is <i>action</i><code>:</code><i>message</i><code>:</code><i>category</i><code>:</code><i>module</i><code>:</code><i>line.</i> Here, <i>action</i> is as explained above but only applies to messages that match the remaining fields. Empty fields match all values; trailing empty fields may be omitted. The <i>message</i> field matches the start of the warning message printed; this match is case-insensitive. The <i>category</i> field matches the warning category. This must be a class name; the match test whether the actual warning category of the message is a subclass of the specified warning category. The full class name must be given. The <i>module</i> field matches the (fully-qualified) module name; this match is case-sensitive. The <i>line</i> field matches the line number, where zero matches all line numbers and is thus equivalent to an omitted line number.</p>
 <dt><code>-X </code><i>option</i></dt>
 <dd>Set implementation specific option. The following options are available: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-X faulthandler: enable faulthandler </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-X showrefcount: output the total reference count and number of used<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;memory blocks when the program finishes or after each statement in the<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;interactive interpreter. This only works on debug builds </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-X tracemalloc: start tracing Python memory allocations using the<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tracemalloc module. By default, only the most recent frame is stored in a<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;traceback of a trace. Use -X tracemalloc=NFRAME to start tracing with a<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;traceback limit of NFRAME frames </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-X showalloccount: output the total count of allocated objects for each<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;type when the program finishes. This only works when Python was built with<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;COUNT_ALLOCS defined </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-X importtime: show how long each import takes. It shows module name,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;cumulative time&nbsp;(including nested imports)&nbsp;and self time&nbsp;(excluding<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;nested imports). Note that its output may be broken in multi-threaded<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;application. Typical usage is python3 -X importtime -c&nbsp;&#8216;import asyncio&#8217; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-X dev: enable CPython&#8217;s&nbsp;&quot;development mode&quot;, introducing additional runtime<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks which are too expensive to be enabled by default. It will not be<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;more verbose than the default if the code is correct: new warnings are<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;only emitted when an issue is detected. Effect of the developer mode:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*&nbsp;Add default warning filter, as -W default<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*&nbsp;Install debug hooks on memory allocators: see the PyMem_SetupDebugHooks()&nbsp;C function<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*&nbsp;Enable the faulthandler module to dump the Python traceback on a crash<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*&nbsp;Enable asyncio debug mode<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*&nbsp;Set the dev_mode attribute of sys.flags to True<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*&nbsp;io.IOBase destructor logs close()&nbsp;exceptions </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-X utf8: enable UTF-8 mode for operating system interfaces, overriding the default<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;locale-aware mode. -X utf8=0 explicitly disables UTF-8 mode&nbsp;(even when it would<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;otherwise activate automatically). See PYTHONUTF8 for more details </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;-X pycache_prefix=PATH: enable writing .pyc files to a parallel tree rooted at the<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;given directory instead of to the code tree.</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;-X faulthandler: enable faulthandler </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;-X showrefcount: output the total reference count and number of used<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;memory blocks when the program finishes or after each statement in the<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;interactive interpreter. This only works on debug builds </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;-X tracemalloc: start tracing Python memory allocations using the<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tracemalloc module. By default, only the most recent frame is stored in a<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;traceback of a trace. Use -X tracemalloc=NFRAME to start tracing with a<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;traceback limit of NFRAME frames </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;-X showalloccount: output the total count of allocated objects for each<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;type when the program finishes. This only works when Python was built with<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;COUNT_ALLOCS defined </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;-X importtime: show how long each import takes. It shows module name,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cumulative time&nbsp;(including nested imports)&nbsp;and self time&nbsp;(excluding<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nested imports). Note that its output may be broken in multi-threaded<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;application. Typical usage is python3 -X importtime -c&nbsp;&#8216;import asyncio&#8217; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;-X dev: enable CPython&#8217;s&nbsp;&quot;development mode&quot;, introducing additional runtime<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks which are too expensive to be enabled by default. It will not be<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;more verbose than the default if the code is correct: new warnings are<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;only emitted when an issue is detected. Effect of the developer mode:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;Add default warning filter, as -W default<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;Install debug hooks on memory allocators: see the PyMem_SetupDebugHooks()&nbsp;C function<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;Enable the faulthandler module to dump the Python traceback on a crash<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;Enable asyncio debug mode<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;Set the dev_mode attribute of sys.flags to True<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*&nbsp;io.IOBase destructor logs close()&nbsp;exceptions </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;-X utf8: enable UTF-8 mode for operating system interfaces, overriding the default<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;locale-aware mode. -X utf8=0 explicitly disables UTF-8 mode&nbsp;(even when it would<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;otherwise activate automatically). See PYTHONUTF8 for more details </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;-X pycache_prefix=PATH: enable writing .pyc files to a parallel tree rooted at the<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;given directory instead of to the code tree.</p>
 <dt><code>-x</code></dt>
 <dd>Skip the first line of the source. This is intended for a DOS specific hack only. Warning: the line numbers in error messages will be off by one!</dd></dl>
 <h2>Interpreter Interface</h2>
@@ -165,7 +165,7 @@ description: "python – an interpreted, interactive, object-oriented programmin
 <dt>PYTHONBREAKPOINT</dt>
 <dd>If this environment variable is set to 0, it disables the default debugger. It can be set to the callable of your debugger of choice.</dd></dl>
 <h3>Debug-mode variables</h3>
-<p>Setting these variables only has an effect in a debug build of Python, that is, if Python was configured with the <code>&#8211;with-pydebug</code> build option.</p>
+<p>Setting these variables only has an effect in a debug build of Python, that is, if Python was configured with the <code>--with-pydebug</code> build option.</p>
 <dl COMPACT>
 <dt>PYTHONTHREADDEBUG</dt>
 <dd>If this environment variable is set, Python will print threading debug info.</dd>

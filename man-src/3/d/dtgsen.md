@@ -18,8 +18,7 @@ description: "dtgsen.f –"
 <p> <code>DTGSEN</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  DTGSEN reorders the generalized real Schur decomposition of a real
  matrix pair (A, B) (in terms of an orthonormal equivalence trans-
@@ -42,11 +41,10 @@ description: "dtgsen.f –"
      resp.,
      and norms of "projections" onto left and right eigenspaces w.r.t.the selected cluster in the(1, 1) - block.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>IJOB</i> </dd>
+<dd> <i>IJOB</i> </dd>
 <pre>
           IJOB is INTEGER
           Specifies whether condition numbers are required for the
@@ -163,7 +161,7 @@ and if WANTQ =.TRUE., LDQ &gt;= N.</p>
 <pre>
           PL is DOUBLE PRECISION
 </pre>
-<p>&nbsp;<wbr><br/>
+<p>&nbsp;<br/>
  <i>PR</i> </p>
 <pre>
           PR is DOUBLE PRECISION
@@ -220,22 +218,19 @@ the<br/>
                 (A, B) may have been partially reordered.
                 If requested, 0 is returned in DIF(*), PL and PR.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p>DTGSEN first collects the selected eigenvalues by computing<br/>
     orthogonal U and W that move them to the top left corner<br/>
     of(A, B)<br/>
@@ -299,15 +294,13 @@ may move and<br/>
   based estimate DIF is not wanted (see DLATDF), then the parameter<br/>
   IDIFJB (see below) should be changed from 3 to 4 (routine DLATDF<br/>
   (IJOB = 2 will be used)). See DTGSYL for more details.</p>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd> Bo Kagstrom and Peter Poromaa, Department of Computing Science, Umea University, S-901 87 Umea, Sweden.</dd></dl>
+<dd> Bo Kagstrom and Peter Poromaa, Department of Computing Science, Umea University, S-901 87 Umea, Sweden.</dd></dl>
 <p> <code>References: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 [1] B.Kagstrom; A Direct Method for Reordering Eigenvalues in the
       Generalized Real Schur Form of a Regular Matrix Pair (A, B), in
@@ -327,7 +320,7 @@ may move and<br/>
       Note 75. To appear in ACM Trans. on Math. Software, Vol 22, No 1,
       1996.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 451 of file dtgsen.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

@@ -4,6 +4,7 @@ name: "splice_from_pipe_next"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-splice_from_pipe_next/"
+description: "splice_from_pipe_next - wait for some data to splice from"
 ---
 
 splice_from_pipe_next - wait for some data to splice from
@@ -15,7 +16,7 @@ splice_from_pipe_next - wait for some data to splice from
 <h2>Arguments</h2>
 
 <i>pipe</i>
-<dl><dd></dd><dd>pipe to splice from</dd></dl>
+<dl><dd>pipe to splice from</dd></dl>
  
 
  <i>sd</i>

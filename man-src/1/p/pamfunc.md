@@ -21,109 +21,109 @@ description: "pamfunc – Apply a simple monadic arithmetic function to a Netpbm
 <dt><code>-multiplier=</code><i>realnum</i></dt>
 <dd>
 <p> This option makes the transfer function that of multiplying by<br/>
-&nbsp;<wbr>&nbsp;<wbr><i>realnum</i>.&nbsp;<wbr>&nbsp;<wbr><i>realnum</i>&nbsp;<wbr>must be nonnegative.&nbsp;<wbr>&nbsp;<wbr>If the result<br/>
-&nbsp;<wbr>&nbsp;<wbr>is greater than the image maxval, it is clipped to the maxval. </p>
+&nbsp;&nbsp;<i>realnum</i>.&nbsp;&nbsp;<i>realnum</i>&nbsp;must be nonnegative.&nbsp;&nbsp;If the result<br/>
+&nbsp;&nbsp;is greater than the image maxval, it is clipped to the maxval. </p>
 <p> Where the input is a PGM or PPM image, this has the effect of<br/>
-&nbsp;<wbr>&nbsp;<wbr>dimming or brightening it.&nbsp;<wbr>&nbsp;<wbr>For a different kind of brightening,<br/>
-&nbsp;<wbr>&nbsp;<wbr>see <code><a href="/docs/linux/man/1-ppmbrighten/">ppmbrighten</a></code>(1)<br/>
-&nbsp;<wbr>and <code><a href="/docs/linux/man/1-ppmflash/">ppmflash</a></code>(1) </p>
+&nbsp;&nbsp;dimming or brightening it.&nbsp;&nbsp;For a different kind of brightening,<br/>
+&nbsp;&nbsp;see <code><a href="/docs/linux/man/1-ppmbrighten/">ppmbrighten</a></code>(1)<br/>
+&nbsp;and <code><a href="/docs/linux/man/1-ppmflash/">ppmflash</a></code>(1) </p>
 <p> Also, see <code><a href="/docs/linux/man/1-ppmdim/">ppmdim</a></code>(1) , which does the<br/>
-&nbsp;<wbr>&nbsp;<wbr>same thing as&nbsp;<wbr><code>pamfunc -multiplier</code>&nbsp;<wbr>on a PPM image with a<br/>
-&nbsp;<wbr>&nbsp;<wbr>multiplier between 0 and 1,<br/>
-&nbsp;<wbr>&nbsp;<wbr>except it uses integer arithmetic, so it may be faster. </p>
+&nbsp;&nbsp;same thing as&nbsp;<code>pamfunc -multiplier</code>&nbsp;on a PPM image with a<br/>
+&nbsp;&nbsp;multiplier between 0 and 1,<br/>
+&nbsp;&nbsp;except it uses integer arithmetic, so it may be faster. </p>
 <p> And <code><a href="/docs/linux/man/1-ppmfade/">ppmfade</a></code>(1)<br/>
-&nbsp;<wbr>can generate a whole<br/>
-&nbsp;<wbr>&nbsp;<wbr>sequence of images of brightness declining to black or increasing to<br/>
-&nbsp;<wbr>&nbsp;<wbr>white, if that&#8217;s what you want.<br/>
-&nbsp;<wbr>&nbsp;<wbr></p>
+&nbsp;can generate a whole<br/>
+&nbsp;&nbsp;sequence of images of brightness declining to black or increasing to<br/>
+&nbsp;&nbsp;white, if that&#8217;s what you want.<br/>
+&nbsp;&nbsp;</p>
 </dd><dt><code>-divisor=</code><i>realnum</i></dt>
 <dd>
 <p> This option makes the transfer function that of dividing by<br/>
-&nbsp;<wbr>&nbsp;<wbr><i>realnum</i>.&nbsp;<wbr>&nbsp;<wbr><i>realnum</i>&nbsp;<wbr>must be nonnegative.&nbsp;<wbr>&nbsp;<wbr>If the result<br/>
-&nbsp;<wbr>&nbsp;<wbr>is greater than the image maxval, it is clipped to the maxval. </p>
+&nbsp;&nbsp;<i>realnum</i>.&nbsp;&nbsp;<i>realnum</i>&nbsp;must be nonnegative.&nbsp;&nbsp;If the result<br/>
+&nbsp;&nbsp;is greater than the image maxval, it is clipped to the maxval. </p>
 <p> This is the same function as you would get with <code>-multiplier</code>,<br/>
-&nbsp;<wbr>&nbsp;<wbr>specifying the multiplicative inverse of&nbsp;<wbr><i>realnum</i>.<br/>
-&nbsp;<wbr>&nbsp;<wbr></p>
+&nbsp;&nbsp;specifying the multiplicative inverse of&nbsp;<i>realnum</i>.<br/>
+&nbsp;&nbsp;</p>
 </dd><dt><code>-adder=</code><i>integer</i></dt>
 <dd>
 <p> This option makes the transfer function that of adding<br/>
-&nbsp;<wbr>&nbsp;<wbr><i>wholenum</i>.&nbsp;<wbr>&nbsp;<wbr>If the result is greater than the image maxval,<br/>
-&nbsp;<wbr>&nbsp;<wbr>it is clipped to the maxval.&nbsp;<wbr>&nbsp;<wbr>If it is less than zero, it is<br/>
-&nbsp;<wbr>&nbsp;<wbr>clipped to zero. </p>
+&nbsp;&nbsp;<i>wholenum</i>.&nbsp;&nbsp;If the result is greater than the image maxval,<br/>
+&nbsp;&nbsp;it is clipped to the maxval.&nbsp;&nbsp;If it is less than zero, it is<br/>
+&nbsp;&nbsp;clipped to zero. </p>
 <p> Note that in mathematics, this entity is called an &#8216;addend,&#8217;<br/>
-&nbsp;<wbr>&nbsp;<wbr>and an&nbsp;<wbr>&#8216;adder&#8217;&nbsp;<wbr>is a snake.&nbsp;<wbr>&nbsp;<wbr>We use&nbsp;<wbr>&#8216;adder&#8217;&nbsp;<wbr>because<br/>
-&nbsp;<wbr>&nbsp;<wbr>it makes more sense.<br/>
-&nbsp;<wbr>&nbsp;<wbr></p>
+&nbsp;&nbsp;and an&nbsp;&#8216;adder&#8217;&nbsp;is a snake.&nbsp;&nbsp;We use&nbsp;&#8216;adder&#8217;&nbsp;because<br/>
+&nbsp;&nbsp;it makes more sense.<br/>
+&nbsp;&nbsp;</p>
 </dd><dt><code>-subtractor=</code><i>integer</i></dt>
 <dd>
 <p> This option makes the transfer function that of subtracting<br/>
-&nbsp;<wbr>&nbsp;<wbr><i>wholenum</i>.&nbsp;<wbr>&nbsp;<wbr>If the result is greater than the image maxval,<br/>
-&nbsp;<wbr>&nbsp;<wbr>it is clipped to the maxval.&nbsp;<wbr>&nbsp;<wbr>If it is less than zero, it is<br/>
-&nbsp;<wbr>&nbsp;<wbr>clipped to zero. </p>
+&nbsp;&nbsp;<i>wholenum</i>.&nbsp;&nbsp;If the result is greater than the image maxval,<br/>
+&nbsp;&nbsp;it is clipped to the maxval.&nbsp;&nbsp;If it is less than zero, it is<br/>
+&nbsp;&nbsp;clipped to zero. </p>
 <p> Note that in mathematics, this entity is called a<br/>
-&nbsp;<wbr>&nbsp;<wbr>&#8216;subtrahend&#8217;&nbsp;<wbr>rather than a&nbsp;<wbr>&#8216;subtractor.&#8217;&nbsp;<wbr>&nbsp;<wbr>We<br/>
-&nbsp;<wbr>&nbsp;<wbr>use&nbsp;<wbr>&#8216;subtractor&#8217;&nbsp;<wbr>because it makes more sense. </p>
+&nbsp;&nbsp;&#8216;subtrahend&#8217;&nbsp;rather than a&nbsp;&#8216;subtractor.&#8217;&nbsp;&nbsp;We<br/>
+&nbsp;&nbsp;use&nbsp;&#8216;subtractor&#8217;&nbsp;because it makes more sense. </p>
 <p> This is the same function as you would get with <code>-adder</code>,<br/>
-&nbsp;<wbr>&nbsp;<wbr>specifying the negative of&nbsp;<wbr><i>integer</i>.<br/>
-&nbsp;<wbr>&nbsp;<wbr></p>
+&nbsp;&nbsp;specifying the negative of&nbsp;<i>integer</i>.<br/>
+&nbsp;&nbsp;</p>
 </dd><dt><code>-min=</code><i>wholenum</i></dt>
 <dd>
 <p> This option makes the transfer function that of taking the<br/>
-&nbsp;<wbr>&nbsp;<wbr>maximum of the argument and&nbsp;<wbr><i>wholenum</i>.&nbsp;<wbr>&nbsp;<wbr>I.e the minimum<br/>
-&nbsp;<wbr>&nbsp;<wbr>value in the output will be&nbsp;<wbr><i>wholenum</i>. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>If&nbsp;<wbr><i>wholenum</i>&nbsp;<wbr>is greater than the maxval, though, every sample<br/>
-&nbsp;<wbr>&nbsp;<wbr>in the output will be maxval. </p>
+&nbsp;&nbsp;maximum of the argument and&nbsp;<i>wholenum</i>.&nbsp;&nbsp;I.e the minimum<br/>
+&nbsp;&nbsp;value in the output will be&nbsp;<i>wholenum</i>. </p>
+<p>&nbsp;&nbsp;If&nbsp;<i>wholenum</i>&nbsp;is greater than the maxval, though, every sample<br/>
+&nbsp;&nbsp;in the output will be maxval. </p>
 </dd><dt><code>-max=</code><i>wholenum</i></dt>
 <dd>
 <p> This option makes the transfer function that of taking the<br/>
-&nbsp;<wbr>&nbsp;<wbr>minimum of the argument and&nbsp;<wbr><i>wholenum</i>.&nbsp;<wbr>&nbsp;<wbr>I.e the maximum<br/>
-&nbsp;<wbr>&nbsp;<wbr>value in the output will be&nbsp;<wbr><i>wholenum</i>. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>If&nbsp;<wbr><i>wholenum</i>&nbsp;<wbr>is greater than the maxval, the function is<br/>
-&nbsp;<wbr>&nbsp;<wbr>idempotent &#8212; the output is identical to the input.<br/>
-&nbsp;<wbr>&nbsp;<wbr></p>
+&nbsp;&nbsp;minimum of the argument and&nbsp;<i>wholenum</i>.&nbsp;&nbsp;I.e the maximum<br/>
+&nbsp;&nbsp;value in the output will be&nbsp;<i>wholenum</i>. </p>
+<p>&nbsp;&nbsp;If&nbsp;<i>wholenum</i>&nbsp;is greater than the maxval, the function is<br/>
+&nbsp;&nbsp;idempotent &#8212; the output is identical to the input.<br/>
+&nbsp;&nbsp;</p>
 </dd><dt><code>-andmask=</code><i>hexmask</i></dt>
 <dd>
 <p> This option makes the transfer function that of bitwise anding<br/>
-&nbsp;<wbr>&nbsp;<wbr>with&nbsp;<wbr><i>hexmask</i>. </p>
+&nbsp;&nbsp;with&nbsp;<i>hexmask</i>. </p>
 <p> <i>hexmask</i> is in hexadecimal. Example: <tt>0f</tt> </p>
 <p> See section Maxval for the special<br/>
-&nbsp;<wbr>&nbsp;<wbr>meaning of maxval with respect to bit string operations such as<br/>
-&nbsp;<wbr>&nbsp;<wbr>this. </p>
+&nbsp;&nbsp;meaning of maxval with respect to bit string operations such as<br/>
+&nbsp;&nbsp;this. </p>
 <p> This option was new in Netpbm 10.40 (September 2007). </p>
 </dd><dt><code>-ormask=</code><i>hexmask</i></dt>
 <dd>
 <p> This option makes the transfer function that of bitwise<br/>
-&nbsp;<wbr>&nbsp;<wbr>inclusive oring with&nbsp;<wbr><i>hexmask</i>. </p>
+&nbsp;&nbsp;inclusive oring with&nbsp;<i>hexmask</i>. </p>
 <p> This is analogous to <code>-andmask</code>. </p>
 <p> This option was new in Netpbm 10.40 (September 2007). </p>
 </dd><dt><code>-xormask=</code><i>hexmask</i></dt>
 <dd>
 <p> This option makes the transfer function that of bitwise<br/>
-&nbsp;<wbr>&nbsp;<wbr>exclusive oring with&nbsp;<wbr><i>hexmask</i>. </p>
+&nbsp;&nbsp;exclusive oring with&nbsp;<i>hexmask</i>. </p>
 <p> This is analogous to <code>-andmask</code>. </p>
 <p> This option was new in Netpbm 10.40 (September 2007). </p>
 </dd><dt><code>-not</code></dt>
 <dd>
 <p> This option makes the transfer function that of bitwise logical<br/>
-&nbsp;<wbr>&nbsp;<wbr>inversion&nbsp;<wbr>(e.g. sample value 0xAA becomes 0x55). </p>
+&nbsp;&nbsp;inversion&nbsp;(e.g. sample value 0xAA becomes 0x55). </p>
 <p> See section Maxval for the special<br/>
-&nbsp;<wbr>&nbsp;<wbr>meaning of maxval with respect to bit string operations such as<br/>
-&nbsp;<wbr>&nbsp;<wbr>this. </p>
+&nbsp;&nbsp;meaning of maxval with respect to bit string operations such as<br/>
+&nbsp;&nbsp;this. </p>
 <p> <code>pnminvert</code> does the same thing for a bilevel visual image<br/>
-&nbsp;<wbr>&nbsp;<wbr>which has maxval 1 or is of PBM type. </p>
+&nbsp;&nbsp;which has maxval 1 or is of PBM type. </p>
 <p> This option was new in Netpbm 10.40 (September 2007). </p>
 </dd><dt><code>-shiftleft=</code><i>count</i></dt>
 <dd>
 <p> This option makes the transfer function that of bitwise shifting<br/>
-&nbsp;<wbr>&nbsp;<wbr>left by&nbsp;<wbr><i>count</i>&nbsp;<wbr>bits. </p>
+&nbsp;&nbsp;left by&nbsp;<i>count</i>&nbsp;bits. </p>
 <p> See section Maxval for the special<br/>
-&nbsp;<wbr>&nbsp;<wbr>meaning of maxval with respect to bit string operations such as<br/>
-&nbsp;<wbr>&nbsp;<wbr>this. </p>
+&nbsp;&nbsp;meaning of maxval with respect to bit string operations such as<br/>
+&nbsp;&nbsp;this. </p>
 <p> This option was new in Netpbm 10.40 (September 2007). </p>
 </dd><dt><code>-shiftright=</code><i>count</i></dt>
 <dd>
 <p> This option makes the transfer function that of bitwise shifting<br/>
-&nbsp;<wbr>&nbsp;<wbr>right by&nbsp;<wbr><i>count</i>&nbsp;<wbr>bits. </p>
+&nbsp;&nbsp;right by&nbsp;<i>count</i>&nbsp;bits. </p>
 <p> This is analogous to <code>-shiftleft</code>. </p>
 <p> This option was new in Netpbm 10.40 (September 2007). </p>
 </dd></dl>

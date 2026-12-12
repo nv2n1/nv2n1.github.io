@@ -20,8 +20,7 @@ description: "ldb_val –"
 <p> An individual lump of data in a result comes in this format. The pointer will usually be to a UTF-8 string if the application is sensible, but it can be to anything you like, including binary data blobs of arbitrary size. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> the data is null (0x00) terminated, but the length does not include the terminator.</dd></dl>
+<dd> the data is null (0x00) terminated, but the length does not include the terminator.</dd></dl>
 <h2>Field Documentation</h2>
 <h3>uint8_t* ldb_val::data</h3>
 <p> result data</p>

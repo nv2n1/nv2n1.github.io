@@ -16,23 +16,23 @@ description: "alevt-cap – simple capture of teletext pages"
 <h2>OPTIONS</h2>
 <p> A summary of options is included below.</p>
 <dl>
-<dt><code>-name</code><i>&nbsp;<wbr>filename</i></dt>
+<dt><code>-name</code><i>&nbsp;filename</i></dt>
 <dd> Gives the filename under which the pages should be saved. It may contain a couple of %-sequences (see below). (default: ttext-%s.%e)</dd>
-<dt><code>-format</code><i>&nbsp;<wbr>format-specifier</i></dt>
+<dt><code>-format</code><i>&nbsp;format-specifier</i></dt>
 <dd> Sets the file format used to save pages (see below). (default: ascii)</dd>
-<dt><code>-format</code><i>&nbsp;<wbr>list|help</i></dt>
+<dt><code>-format</code><i>&nbsp;list|help</i></dt>
 <dd> Lists all known file formats and their options.</dd>
-<dt><code>-vbi</code><i>&nbsp;<wbr>device</i></dt>
+<dt><code>-vbi</code><i>&nbsp;device</i></dt>
 <dd> Use the given device name (default: /dev/vbi0).</dd>
-<dt><code>-finetune</code><i>&nbsp;<wbr>-4..4|auto</i></dt>
+<dt><code>-finetune</code><i>&nbsp;-4..4|auto</i></dt>
 <dd> Specify the fine tuning for the decoder. For the right value play with <code>alevt</code>. Default: 1.</dd>
-<dt><code>-timeout</code><i>&nbsp;<wbr>seconds</i></dt>
+<dt><code>-timeout</code><i>&nbsp;seconds</i></dt>
 <dd> If the pages cannot be captured in <i>seconds</i>, the program terminates with exit status 1 after saving the already captured pages. The default is to wait forever.</dd>
-<dt><code>-charset</code><i>&nbsp;<wbr>latin-1|latin-2|russian</i></dt>
+<dt><code>-charset</code><i>&nbsp;latin-1|latin-2|russian</i></dt>
 <dd> Selects the character set to use. Characters not present in the selected set are replaced by similar looking symbols. (default: latin-1)</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version of program.</dd></dl>
 <p> Every non-option argument is taken as a page number. Subpages may be given in the form <i>ppp</i><code>.</code><i>ss</i> where <i>ppp</i> is the page number and <i>ss</i> is the subpage number. If no subpage is specified, the first transmitted subpage of that page is taken. The page is saved with the prior given format and name. </p>
 <h3>Filenames</h3>

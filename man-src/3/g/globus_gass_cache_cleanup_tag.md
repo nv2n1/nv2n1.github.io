@@ -96,12 +96,10 @@ description: "Globus GASS Cache –"
 <p> Note: It is recommended that proglobus_grams started via GLOBUS_GRAM pass a tag value of getenv(&#8216;GLOBUS_GRAM_JOB_CONTACT&#8217;), since upon completion of a job GLOBUS_GRAM will automatically cleanup entries with this tag. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> the local_filename MUST be free by the user in a subsequent operation, using free()</dd></dl>
+<dd> the local_filename MUST be free by the user in a subsequent operation, using free()</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
+<dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
  <i>url</i> URL of the file to be cached. It is used as the main key to the cache entries.<br/>
  <i>tag</i> Tag specifying which job is/are using the cache. This is usually the GLOBUS_GRAM_JOB_CONTACT. Can be NULL or empty; the tag &#8216;null&#8217; is then used. create &#8211; Tells if the cache entry should be created if it is not already existing.<br/>
  <i>create</i> Flag to create if it does not already exist.<br/>
@@ -123,48 +121,40 @@ description: "Globus GASS Cache –"
 <p> Complete adding a cache entry and unlock it. <code>globus_gass_cache_add_done()</code> MUST be called after <code>globus_gass_cache_add()</code>, to set the timestamp in the cache entry for the URL, and then unlock the cache entry. (The only case it does not need to be called is if <code>globus_gass_cache_add()</code> has returned GLOBUS_GASS_CACHE_URL_NOT_FOUND, of course. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
+<dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
  <i>url</i> URL of the cached file to set as &#8216;done&#8217; (unlock)<br/>
  <i>tag</i> Tag specifying which job has locked the cache and must therefore be unlocked. It is an error to call this function with a tag which does not currently own the cache lock.<br/>
  <i>timestamp</i> Timestamp of the cached file.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>globus_gass_cache_add_done()</code> returns GLOBUS_SUCCESS or any of the defined GASS Cache error codes.</dd></dl>
+<dd> <code>globus_gass_cache_add_done()</code> returns GLOBUS_SUCCESS or any of the defined GASS Cache error codes.</dd></dl>
 <h3>int globus_gass_cache_cleanup_tag (<code>globus_gass_cache_t</code>cache_handle, const char *url, const char *tag)</h3>
 <p> Remove a tag from a cache entry. Remove all instances of the tag from the cache entry&#8217;s tag list. If there are no more tags in the tag list, then remove this cache entry and delete the associated local cache file. If the cache entry is locked with the same tag as is passed to this function, then the entry is unlocked after removing the tags. Otherwise, the cache entry&#8217;s lock is left untouched. </p>
 <p> This function does not block on a locked reference. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The GLOBUS_GRAM job manager will automatically call this function with a tag of getenv(&#8216;GLOBUS_GRAM_JOB_CONTACT&#8217;) upon completion of a job.</dd></dl>
+<dd> The GLOBUS_GRAM job manager will automatically call this function with a tag of getenv(&#8216;GLOBUS_GRAM_JOB_CONTACT&#8217;) upon completion of a job.</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
+<dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
  <i>url</i> URL of the file to be cached. It is used as the main key to the cache entries.<br/>
  <i>tag</i> Tag specifying which job is/are using the cache. This is usually the GLOBUS_GRAM_JOB_CONTACT. Can be NULL or empty; the tag &#8216;null&#8217; is then used.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_gass_cache_cleanup_tag()</code> function returns GLOBUS_SUCCESS or any of the defined GASS Cache error codes.</dd></dl>
+<dd> The <code>globus_gass_cache_cleanup_tag()</code> function returns GLOBUS_SUCCESS or any of the defined GASS Cache error codes.</dd></dl>
 <h3>int globus_gass_cache_cleanup_tag_all (<code>globus_gass_cache_t</code>cache_handle, char *tag)</h3>
 <p> Remove a tag from all cache entries </p>
 <p> Remove all instances of the tag from the cache entry&#8217;s tag list. If there are no more tags in the tag list, then remove this cache entry and delete the associated local cache file. If the cache entry is locked with the same tag as is passed to this function, then the entry is unlocked after removing the tags. Otherwise, the cache entry&#8217;s lock is left untouched. This function does not block on a locked reference. This function differs from <code>globus_gass_cache_cleanup_tag()</code> in that this cleans up <code>all</code> URLs related with this tag. </p>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> The GLOBUS_GRAM job manager will automatically call this function with a tag of getenv(&#8216;GLOBUS_GRAM_JOB_CONTACT&#8217;) upon completion of a job.</dd></dl>
+<dd> The GLOBUS_GRAM job manager will automatically call this function with a tag of getenv(&#8216;GLOBUS_GRAM_JOB_CONTACT&#8217;) upon completion of a job.</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
+<dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
  <i>tag</i> Tag specifying which job is/are using the cache. This is usually the GLOBUS_GRAM_JOB_CONTACT. Can be NULL or empty; the tag &#8216;null&#8217; is then used.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_gass_cache_cleanup_tag_all()</code> function returns GLOBUS_SUCCESS or any of the defined GASS Cache error codes.</dd></dl>
+<dd> The <code>globus_gass_cache_cleanup_tag_all()</code> function returns GLOBUS_SUCCESS or any of the defined GASS Cache error codes.</dd></dl>
 <h3>int globus_gass_cache_close (<code>globus_gass_cache_t</code> *cache_handlep)</h3>
 <p> Close a cache handle. Close (NOT delete) a previously opened cache:</p>
 <dl>
@@ -185,69 +175,58 @@ description: "Globus GASS Cache –"
 <p> If is_locked==GLOBUS_FALSE, eventually wait the cache is not locked any more, and then proceed with the normal operations.(remove one instance from the tag list and update the timestamp). </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
+<dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
  <i>url</i> URL of the file to be cached. It is used as the main key to the cache entries.<br/>
  <i>tag</i> Tag specifying which job is/are using the cache. This is usually the GLOBUS_GRAM_JOB_CONTACT. Can be NULL or empty; the tag &#8216;null&#8217; is then used.<br/>
  <i>timestamp</i> Timestamp of the cached file.<br/>
  <i>is_locked</i> Indicate if this cache entry was locked during a previous call to <code>globus_gass_cache_add()</code> or <code>globus_gass_cache_delete_start()</code>.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_gass_cache_delete()</code> function returns GLOBUS_SUCCESS or any of the defined GASS Cache error codes.</dd></dl>
+<dd> The <code>globus_gass_cache_delete()</code> function returns GLOBUS_SUCCESS or any of the defined GASS Cache error codes.</dd></dl>
 <h3>int globus_gass_cache_delete_start (<code>globus_gass_cache_t</code>cache_handle, const char *url, const char *tag, unsigned long *timestamp)</h3>
 <p> Remove a cache tag. Lock the cache entry for the URL, and return the cache entry&#8217;s current timestamp in *timestamp. This function will block if the data file is already locked, until it is unlocked. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
+<dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
  <i>url</i> URL of the cached file to set as &#8216;done&#8217; (unlock)<br/>
  <i>tag</i> Tag specifying which job has locked the cache and must therefore be unlocked. It is an error to call this function with a tag which does not currently own the cache lock.<br/>
  <i>timestamp</i> Timestamp of the cached file, set by globus_gass_cache_done(), (or <code>globus_gass_cache_delete()</code> ).</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_gass_cache_delete_start()</code> function returns GLOBUS_SUCCESS or any of the defined GASS Cache error code.</dd></dl>
+<dd> The <code>globus_gass_cache_delete_start()</code> function returns GLOBUS_SUCCESS or any of the defined GASS Cache error code.</dd></dl>
 <h3>const char* globus_gass_cache_error_string (interror_code)</h3>
 <p> Look up the error string corresponding to a GASS Cache error. Return a pointer on an error description string. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>error_code</i> error code returned by a previously called globus_gass_cache function.</dd></dl>
+<dd> <i>error_code</i> error code returned by a previously called globus_gass_cache function.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_gass_cache_error_string()</code> function returns a pointer to an error message, or NULL if error_code is invalid.</dd></dl>
+<dd> The <code>globus_gass_cache_error_string()</code> function returns a pointer to an error message, or NULL if error_code is invalid.</dd></dl>
 <h3>int globus_gass_cache_get_cache_dir (const <code>globus_gass_cache_t</code>cache_handle, char **cache_dir)</h3>
 <p> Get the GASS Cache&#8217;s root directory. Get a the root cache of directory. This is exported for use in the globus_gass_cache program. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
+<dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
  <i>cache_dir</i> Pointer to the cache directory</dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>GLOBUS_SUCCESS</i> Success<br/>
+<dd> <i>GLOBUS_SUCCESS</i> Success<br/>
  <i>GLOBUS_GASS_CACHE_ERROR_NO_MEMORY</i> No memory</dd></dl>
 <h3>int globus_gass_cache_get_cache_type_string (const <code>globus_gass_cache_t</code>cache_handle, char **cache_type)</h3>
 <p> Get the type of GASS Cache directory layout. Get a string which describes the cache type (&#8216;normal&#8217; or &#8216;flat&#8217;) </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
+<dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
  <i>cache_type</i> Pointer to the strdup()ed string</dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>GLOBUS_SUCCESS</i> Success<br/>
+<dd> <i>GLOBUS_SUCCESS</i> Success<br/>
  <i>GLOBUS_GASS_CACHE_ERROR_NO_MEMORY</i> No memory</dd></dl>
 <h3>int globus_gass_cache_get_dirs (const <code>globus_gass_cache_t</code>cache_handle, const char *url, const char *tag, char **global_root, char **local_root, char **tmp_root, char **log_root, char **global_dir, char **local_dir)</h3>
 <p> Get the set of directories used by a GASS Cache. Gets a bunch of directories. This is exported for use in the globus_gass_cache program. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
+<dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
  <i>url</i> The incoming URL<br/>
  <i>tag</i> The incoming tag<br/>
  <i>local_root</i> Pointer to the &#8216;local root&#8217; directory<br/>
@@ -258,36 +237,31 @@ description: "Globus GASS Cache –"
  <i>global_dir</i> Pointer to the related &#8216;global&#8217; directory</dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>GLOBUS_SUCCESS</i> Success<br/>
+<dd> <i>GLOBUS_SUCCESS</i> Success<br/>
  <i>GLOBUS_GASS_CACHE_ERROR_NO_MEMORY</i> No memory</dd></dl>
 <h3>int globus_gass_cache_mangle_tag (const <code>globus_gass_cache_t</code>cache_handle, const char *tag, char **mangled_tag, int *length)</h3>
 <p> Convert a tag to a string suitable as a file path. Mangles the given tag into a chunk suitable for using as a file / path name. This is exported for use in the globus_gass_cache program. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
+<dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
  <i>tag</i> The incoming tag to mangle (NULL-terminated)<br/>
  <i>mangled_tag</i> Pointer to the output string; a buffer for the real string is malloc()ed for the application. If mangled is NULL, then no such buffer is allocated, and no mangled string is created. This can be useful to just get the length of the mangled string.<br/>
  <i>length</i> A pointer to the length of the resulting string. If NULL, this is not assigned to.</dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>GLOBUS_SUCCESS</i> Success<br/>
+<dd> <i>GLOBUS_SUCCESS</i> Success<br/>
  <i>GLOBUS_GASS_CACHE_ERROR_NO_MEMORY</i> No memory</dd></dl>
 <h3>int globus_gass_cache_mangle_url (const <code>globus_gass_cache_t</code>cache_handle, const char *url, char **mangled_url, int *length)</h3>
 <p> Convert a URL to a string suitable as a file path. Mangles the given URL into a chunk suitable for using as a file / path name. This is exported for use in the globus_gass_cache program. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
+<dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
  <i>url</i> The incoming URL to mangle (NULL-terminated)<br/>
  <i>mangled_url</i> Pointer to the output string; a buffer for the real string is malloc()ed for the application. If mangled is NULL, then no such buffer is allocated, and no mangled string is created. This can be useful to just get the length of the mangled string.<br/>
  <i>length</i> A pointer to the length of the resulting string. If NULL, this is not assigned to.</dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>GLOBUS_SUCCESS</i> Success<br/>
+<dd> <i>GLOBUS_SUCCESS</i> Success<br/>
  <i>GLOBUS_GASS_CACHE_ERROR_NO_MEMORY</i> No memory</dd></dl>
 <h3>int globus_gass_cache_open (const char *cache_directory_path, <code>globus_gass_cache_t</code> *cache_handlep)</h3>
 <p> Open a GASS Cache. Open the cache specified by the cache_directory_path argument, and return a cache handle that can be used in subsequent cache calls. </p>
@@ -296,13 +270,11 @@ description: "Globus GASS Cache –"
 <p> If the specified directory does not exist, then this call will create the directory. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>cache_directory_path</i> Path to the cache directory to open. Can be NULL (see above)<br/>
+<dd> <i>cache_directory_path</i> Path to the cache directory to open. Can be NULL (see above)<br/>
  <i>cache_handlep</i> Structure containning all the necessary information to access the cache (file names, descriptor,&#8230;) (see globus_gass_gache.h) Some files are also opened: <code>globus_gass_cache_close()</code> must be called subsequently to close those files. This parameter is modified by the <code>globus_gass_cache_open()</code></dd></dl>
 <p> <code>Return values:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>GLOBUS_SUCCESS</i> Success<br/>
+<dd> <i>GLOBUS_SUCCESS</i> Success<br/>
  <i>GLOBUS_GASS_CACHE_ERROR_CACHE_ALREADY_OPENED</i> Handle already opened<br/>
  <i>GLOBUS_GASS_CACHE_ERROR_NAME_TOO_LONG</i> Path name too long<br/>
  <i>GLOBUS_GASS_CACHE_ERROR_NO_HOME</i> Can&#8217;t find home directory for default cache path</dd></dl>
@@ -311,8 +283,7 @@ description: "Globus GASS Cache –"
 <p> This call will block only if wait_for_lock is GLOBUS_TRUE </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
+<dd> <i>cache_handle</i> Handle to the opened cache directory to use.<br/>
  <i>url</i> URL of the file to query. It is used as the main key to the cache entries.<br/>
  <i>tag</i> Tag specifying which job is/are using the cache. This is usually the GLOBUS_GRAM_JOB_CONTACT. Can be NULL or empty; the tag &#8216;null&#8217; is then used.<br/>
  <i>wait_for_lock</i> If GLOBUS_TRUE, wait for any lock existing lock to be released. If GLOBUS_FALSE, doesn&#8217;t wait for a lock to be released.<br/>
@@ -321,7 +292,6 @@ description: "Globus GASS Cache –"
  <i>is_locked</i> GLOBUS_TRUE if the file is currently (at return time) locked.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_gass_cache_query()</code> function returns GLOBUS_SUCCESS, GLOBUS_GASS_CACHE_URL_NOT_FOUND, or any of the defined gass error code.</dd></dl>
+<dd> The <code>globus_gass_cache_query()</code> function returns GLOBUS_SUCCESS, GLOBUS_GASS_CACHE_URL_NOT_FOUND, or any of the defined gass error code.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for globus_gass_cache from the source code. </p>

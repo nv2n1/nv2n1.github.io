@@ -15,23 +15,23 @@ description: "ginfo – fetch service information"
 <p> List attributes corresponding to an object. By default, all the attributes of an object are displayed.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-H, &#8211;host</code> <i>host</i></dt>
+<dt><code>-H, --host</code> <i>host</i></dt>
 <dd> Specify a host to query. By default the environmental variable LCG_GFAL_INFOSYS will be used.</dd>
-<dt><code>-b, &#8211;bind</code> <i>binding</i></dt>
+<dt><code>-b, --bind</code> <i>binding</i></dt>
 <dd> Specify the binding (o=glue by default).</dd>
-<dt><code>-l, &#8211;list</code> <i>attribute</i></dt>
+<dt><code>-l, --list</code> <i>attribute</i></dt>
 <dd> List all the possible values of the specified attribute.</dd>
-<dt><code>-c, &#8211;csv</code></dt>
+<dt><code>-c, --csv</code></dt>
 <dd> Output in CSV formating</dd>
-<dt><code>-j, &#8211;json</code></dt>
+<dt><code>-j, --json</code></dt>
 <dd> Output in JSON formating</dd>
-<dt><code>-t, &#8211;timeout</code></dt>
+<dt><code>-t, --timeout</code></dt>
 <dd> Change the ldap timeout (15 seconds by default).</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Enable verbose mode</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Print the version of ginfo</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print this helpful message</dd></dl>
 <h2>OBJECTS AND CORRESPONDING ATTRIBUTES</h2>
 <dl>
@@ -55,34 +55,34 @@ description: "ginfo – fetch service information"
 <dd> <i>ID, Path, AccessMode, AccessLatency, ServingState, RetentionPolicy,</i> <i>ExpirationMode, DefaultLifeTime, MaximumLifeTime, Tag.</i></dd></dl>
 <h2>OUTPUT FORMAT</h2>
 <p> Standard output for an Endpoint:<br/>
-&nbsp;<wbr>HealthState: Value<br/>
-&nbsp;<wbr>Implementor: Value<br/>
-&nbsp;<wbr>InterfaceName: Value<br/>
-&nbsp;<wbr>ServingState: Value<br/>
-&nbsp;<wbr>URL: Value<br/>
-&nbsp;<wbr>ImplementationVersion: Value<br/>
-&nbsp;<wbr>Capability: Value<br/>
-&nbsp;<wbr>ServiceForeignKey: Value<br/>
-&nbsp;<wbr>QualityLevel: Value<br/>
-&nbsp;<wbr>ID: Value<br/>
-&nbsp;<wbr>InterfaceVersion: Value </p>
+&nbsp;HealthState: Value<br/>
+&nbsp;Implementor: Value<br/>
+&nbsp;InterfaceName: Value<br/>
+&nbsp;ServingState: Value<br/>
+&nbsp;URL: Value<br/>
+&nbsp;ImplementationVersion: Value<br/>
+&nbsp;Capability: Value<br/>
+&nbsp;ServiceForeignKey: Value<br/>
+&nbsp;QualityLevel: Value<br/>
+&nbsp;ID: Value<br/>
+&nbsp;InterfaceVersion: Value </p>
 <p> JSON output for an Endpoint:<br/>
-&nbsp;<wbr>[&#8230;&nbsp;<wbr>&quot;Value_of_the_ID&quot;:&nbsp;<wbr>{<br/>
-&nbsp;<wbr>&quot;HealthState&quot;: Value,<br/>
-&nbsp;<wbr>&quot;Implementor&quot;: Value,<br/>
-&nbsp;<wbr>&quot;InterfaceName&quot;: Value,<br/>
-&nbsp;<wbr>&quot;ServingState&quot;: Value,<br/>
-&nbsp;<wbr>&quot;URL&quot;: Value,<br/>
-&nbsp;<wbr>&quot;ImplementationVersion&quot;: Value,<br/>
-&nbsp;<wbr>&quot;Capability&quot;: Value,<br/>
-&nbsp;<wbr>&quot;ServiceForeignKey&quot;: Value,<br/>
-&nbsp;<wbr>&quot;QualityLevel&quot;: Value,<br/>
-&nbsp;<wbr>&quot;ID&quot;: Value,<br/>
-&nbsp;<wbr>&quot;InterfaceVersion&quot;: Value}, &#8230;] </p>
+&nbsp;[&#8230;&nbsp;&quot;Value_of_the_ID&quot;:&nbsp;{<br/>
+&nbsp;&quot;HealthState&quot;: Value,<br/>
+&nbsp;&quot;Implementor&quot;: Value,<br/>
+&nbsp;&quot;InterfaceName&quot;: Value,<br/>
+&nbsp;&quot;ServingState&quot;: Value,<br/>
+&nbsp;&quot;URL&quot;: Value,<br/>
+&nbsp;&quot;ImplementationVersion&quot;: Value,<br/>
+&nbsp;&quot;Capability&quot;: Value,<br/>
+&nbsp;&quot;ServiceForeignKey&quot;: Value,<br/>
+&nbsp;&quot;QualityLevel&quot;: Value,<br/>
+&nbsp;&quot;ID&quot;: Value,<br/>
+&nbsp;&quot;InterfaceVersion&quot;: Value}, &#8230;] </p>
 <p> CSV output for an Endpoint:<br/>
-&nbsp;<wbr>HealthState,Implementor,InterfaceName,ServingState,URL,<br/>
-&nbsp;<wbr>ImplementationVersion,Capability,ServiceForeignKey,QualityLevel,<br/>
-&nbsp;<wbr>ID,InterfaceVersion </p>
+&nbsp;HealthState,Implementor,InterfaceName,ServingState,URL,<br/>
+&nbsp;ImplementationVersion,Capability,ServiceForeignKey,QualityLevel,<br/>
+&nbsp;ID,InterfaceVersion </p>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>1) List all information for all Endpoint attributes</dt>

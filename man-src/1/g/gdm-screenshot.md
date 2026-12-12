@@ -16,17 +16,17 @@ description: "gdm-screenshot – take a picture of the screen"
 <h2>OPTIONS</h2>
 <p> <code>Help Options:</code></p>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show help options</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Show all help options</dd>
-<dt><code>&#8211;help-gtk</code></dt>
+<dt><code>--help-gtk</code></dt>
 <dd> Show GTK+ Options</dd></dl>
 <p> <code>Application Options:</code></p>
 <dl>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd> Debugging output</dd>
-<dt><code>&#8211;display</code>=<i></i><i>DISPLAY</i><i></i></dt>
+<dt><code>--display</code>=<i></i><i>DISPLAY</i><i></i></dt>
 <dd> X display to use</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/8-gdm3/">gdm3</a></code>(8).</p>

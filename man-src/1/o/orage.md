@@ -18,30 +18,24 @@ description: "orage – Calendar for the Xfce Desktop Environment"
 <p> <code>orage</code> takes a list of <i>FILE</i>s for ical files that should be imported. Contents of those files are read and converted into <code>orage</code>, but those files are left untouched. </p>
 <p> For a more detailed explanation of <code>orage</code>, please see the Help menu.</p>
 <h2>OPTIONS</h2>
-<p> <code>-v</code>, <code>&#8211;version</code></p>
+<p> <code>-v</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print version information and exit.</dd></dl>
-<p> <code>-?</code>, <code>&#8211;help</code></p>
+<dd> Print version information and exit.</dd></dl>
+<p> <code>-?</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Print brief help and exit.</dd></dl>
-<p> <code>-p</code>, <code>&#8211;preferences</code></p>
+<dd> Print brief help and exit.</dd></dl>
+<p> <code>-p</code>, <code>--preferences</code></p>
 <dl>
-<dt>
-</dt><dd> Open the preferences setting window.</dd></dl>
-<p> <code>-t</code>, <code>&#8211;toggle</code></p>
+<dd> Open the preferences setting window.</dd></dl>
+<p> <code>-t</code>, <code>--toggle</code></p>
 <dl>
-<dt>
-</dt><dd> Hide <code>orage</code> if it is visible and show it if it is hidden.</dd></dl>
-<p> <code>-a</code>, <code>&#8211;add-foreign file [RW]</code></p>
+<dd> Hide <code>orage</code> if it is visible and show it if it is hidden.</dd></dl>
+<p> <code>-a</code>, <code>--add-foreign file [RW]</code></p>
 <dl>
-<dt>
-</dt><dd> Add a foreign file into <code>orage</code>. By default this file is read-only but adding RW after the filename makes it writeable.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;remove-foreign file</code></p>
+<dd> Add a foreign file into <code>orage</code>. By default this file is read-only but adding RW after the filename makes it writeable.</dd></dl>
+<p> <code>-r</code>, <code>--remove-foreign file</code></p>
 <dl>
-<dt>
-</dt><dd> Remove foreign file from <code>orage</code>. The file itself is not removed or modified. If you want to remove it, you need to do that separately using proper operating system command.</dd></dl>
+<dd> Remove foreign file from <code>orage</code>. The file itself is not removed or modified. If you want to remove it, you need to do that separately using proper operating system command.</dd></dl>
 <h2>FILES</h2>
 <p> All <code>orage</code> datafiles are by default in <i>~/.local/share/orage</i> and all configuration files are in <i>~/.config/orage</i>. (Note that you can change these locations, so if you do not find them, check from the UI.)</p>
 <h2>BUGS</h2>

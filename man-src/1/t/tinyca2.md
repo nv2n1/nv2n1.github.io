@@ -17,9 +17,9 @@ description: "tinyca2 – Very simple Certification Authority"
 <p> On first time, run with &#8211;ManageCA to create information for a new Certificate Authority.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> show program version/exit</dd>
-<dt><code>&#8211;ManageCA</code></dt>
+<dt><code>--ManageCA</code></dt>
 <dd> enable CA management options</dd></dl>
 <h2>FILES</h2>
 <dl>

@@ -5,6 +5,7 @@ name: "perlmpeix"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlmpeix/"
+description: "perlmpeix - Perl/iX for HP e3000 MPE"
 ---
 
 perlmpeix - Perl/iX for HP e3000 MPE 

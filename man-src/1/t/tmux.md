@@ -255,13 +255,13 @@ $ tmux new-session -d 'vi /etc/passwd' \; split-window -d \; attach
 <p> The following commands are available to manage clients and sessions: </p>
 <dl>
 <dt><code> attach-session</code> [-<code>dr</code> ] [-<code>t </code><i>target-session</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If run from outside <code>,</code> create a new client in the current terminal and attach it to <i>target-session</i> If used from inside, switch the current client. If -<code>d</code> is specified, any other clients attached to the session are detached. -<code>r</code> signifies the client is read-only (only keys bound to the <code>detach-client</code> or <code>switch-client</code> commands have any effect) </p>
 <p> If no server is started, <code>attach-session</code> will attempt to start it; this will fail unless sessions are created in the configuration file. </p>
 <p> The <i>target-session</i> rules for <code>attach-session</code> are slightly adjusted: if <code>tmux</code> needs to select the most recently used session, it will prefer the most recently used <i>unattached</i> session. </p>
  </dd>
 <dt><code> detach-client</code> [-<code>P</code> ] [-<code>a</code> ] [-<code>s </code><i>target-session</i> ] [-<code>t </code><i>target-client</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Detach the current client if bound to a key, the client specified with -<code>t</code> or all clients currently attached to the session specified by -<code>s</code> The -<code>a</code> option kills all but the client given with -<code>t</code> If -<code>P</code> is given, send SIGHUP to the parent process of the client, typically causing it to exit. </p>
  </dd>
 <dt><code>has-session </code>[-<code>t </code><i>target-session</i> ] </dt>
@@ -274,7 +274,7 @@ $ tmux new-session -d 'vi /etc/passwd' \; split-window -d \; attach
 <dd> <p> [-<code>a</code> ] [-<code>t </code><i>target-session</i> ] Destroy the given session, closing any windows linked to it and no other sessions, and detaching all clients attached to it. If -<code>a</code> is given, all sessions but the specified one is killed. </p>
  </dd>
 <dt><code> list-clients</code> [-<code>F </code><i>format</i> ] [-<code>t </code><i>target-session</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> List all clients attached to the server. For the meaning of the -<code>F</code> flag, see the Sx FORMATS section. If <i>target-session</i> is specified, list only clients connected to that session. </p>
  </dd>
 <dt><code>list-commands</code></dt>
@@ -290,7 +290,7 @@ $ tmux new-session -d 'vi /etc/passwd' \; split-window -d \; attach
 <dd> <p> Lock all clients attached to <i>target-session</i> </p>
  </dd>
 <dt><code> new-session</code> [-<code>AdDP</code> ] [-<code>F </code><i>format</i> ] [-<code>n </code><i>window-name</i> ] [-<code>s </code><i>session-name</i> ] [-<code>t </code><i>target-session</i> ] [-<code>x </code><i>width</i> ] [-<code>y </code><i>height</i> ] [<i>shell-command</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Create a new session with name <i>session-name</i> </p>
 <p> The new session is attached to the current terminal unless -<code>d</code> is given. <i>window-name</i> and <i>shell-command</i> are the name of and shell command to execute in the initial window. If -<code>d</code> is used, -<code>x</code> and -<code>y</code> specify the size of the initial window (80 by 24 if not given). </p>
 <p> If run from a terminal, any termios(4) special characters are saved and used for new windows in the new session. </p>
@@ -299,15 +299,15 @@ $ tmux new-session -d 'vi /etc/passwd' \; split-window -d \; attach
 <p> The -<code>P</code> option prints information about the new session after it has been created. By default, it uses the format `#{session_name}:&#8216; but a different format may be specified with -<code>F</code> </p>
  </dd>
 <dt><code> refresh-client</code> [-<code>S</code> ] [-<code>t </code><i>target-client</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Refresh the current client if bound to a key, or a single client if one is given with -<code>t</code> If -<code>S</code> is specified, only update the client&#8217;s status bar. </p>
  </dd>
 <dt><code> rename-session</code> [-<code>t </code><i>target-session</i> ] <i>new-name</i></dt>
-<dd>  </dd>
+
 <dd> <p> Rename the session to <i>new-name</i> </p>
  </dd>
 <dt><code> show-messages</code> [-<code>t </code><i>target-client</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Any messages displayed on the status line are saved in a per-client message log, up to a maximum of the limit set by the <i>message-limit</i> session option for the session attached to that client. This command displays the log for <i>target-client</i> </p>
  </dd>
 <dt><code>source-file </code><i>path</i></dt>
@@ -317,11 +317,11 @@ $ tmux new-session -d 'vi /etc/passwd' \; split-window -d \; attach
 <dd> <p> Start the <code>tmux</code> server, if not already running, without creating any sessions. </p>
  </dd>
 <dt><code> suspend-client</code> [-<code>t </code><i>target-client</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Suspend a client by sending <code>SIGTSTP</code> (tty stop). </p>
  </dd>
 <dt><code> switch-client</code> [-<code>lnpr</code> ] [-<code>c </code><i>target-client</i> ] [-<code>t </code><i>target-session</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Switch the current session for client <i>target-client</i> to <i>target-session</i> If -<code>l</code> -<code>n</code> or -<code>p</code> is used, the client is moved to the last, next or previous session respectively. -<code>r</code> toggles whether a client is read-only (see the <code>attach-session</code> command). </p>
  </dd></dl>
 <h2>WINDOWS AND PANES</h2>
@@ -329,95 +329,95 @@ $ tmux new-session -d 'vi /etc/passwd' \; split-window -d \; attach
 <p> The keys available depend on whether emacs or vi mode is selected (see the <code>mode-keys</code> option). The following keys are supported as appropriate for the mode: </p>
 <dl>
 <dt><code>Function Ta </code><code>vi Ta </code><code>emacs</code></dt>
-<dd>  </dd>
+
 <dt><code>Back to indentation Ta </code>^ Ta M-m </dt>
-<dd>  </dd>
+
 <dt><code>Bottom of history Ta </code>G Ta M-&lt; </dt>
-<dd>  </dd>
+
 <dt><code>Clear selection Ta </code>Escape Ta C-g </dt>
-<dd>  </dd>
+
 <dt><code>Copy selection Ta </code>Enter Ta M-w </dt>
-<dd>  </dd>
+
 <dt><code>Cursor down Ta </code>j Ta Down </dt>
-<dd>  </dd>
+
 <dt><code>Cursor left Ta </code>h Ta Left </dt>
-<dd>  </dd>
+
 <dt><code>Cursor right Ta </code>l Ta Right </dt>
-<dd>  </dd>
+
 <dt><code>Cursor to bottom line Ta </code>L Ta </dt>
-<dd>  </dd>
+
 <dt><code>Cursor to middle line Ta </code>M Ta M-r </dt>
-<dd>  </dd>
+
 <dt><code>Cursor to top line Ta </code>H Ta M-R </dt>
-<dd>  </dd>
+
 <dt><code>Cursor up Ta </code>k Ta Up </dt>
-<dd>  </dd>
+
 <dt><code>Delete entire line Ta </code>d Ta C-u </dt>
-<dd>  </dd>
+
 <dt><code>Delete/Copy to end of line Ta </code>D Ta C-k </dt>
-<dd>  </dd>
+
 <dt><code>End of line Ta </code>$ Ta C-e </dt>
-<dd>  </dd>
+
 <dt><code>Go </code>to line Ta : Ta g </dt>
-<dd>  </dd>
+
 <dt><code>Half page down Ta </code>C-d Ta M-Down </dt>
-<dd>  </dd>
+
 <dt><code>Half page up Ta </code>C-u Ta M-Up </dt>
-<dd>  </dd>
+
 <dt><code>Jump forward Ta </code>f Ta f </dt>
-<dd>  </dd>
+
 <dt><code>Jump to forward Ta </code>t Ta </dt>
-<dd>  </dd>
+
 <dt><code>Jump backward Ta </code>F Ta F </dt>
-<dd>  </dd>
+
 <dt><code>Jump to backward Ta </code>T Ta </dt>
-<dd>  </dd>
+
 <dt><code>Jump again Ta </code>; Ta ; </dt>
-<dd>  </dd>
+
 <dt><code>Jump again in reverse Ta </code>, Ta , </dt>
-<dd>  </dd>
+
 <dt><code>Next page Ta </code>C-f Ta Page down </dt>
-<dd>  </dd>
+
 <dt><code>Next space Ta </code>W Ta </dt>
-<dd>  </dd>
+
 <dt><code>Next space, end of word Ta </code>E Ta </dt>
-<dd>  </dd>
+
 <dt><code>Next word Ta </code>w Ta </dt>
-<dd>  </dd>
+
 <dt><code>Next word end Ta </code>e Ta M-f </dt>
-<dd>  </dd>
+
 <dt><code>Paste buffer Ta </code>p Ta C-y </dt>
-<dd>  </dd>
+
 <dt><code>Previous page Ta </code>C-b Ta Page up </dt>
-<dd>  </dd>
+
 <dt><code>Previous word Ta </code>b Ta M-b </dt>
-<dd>  </dd>
+
 <dt><code>Previous space Ta </code>B Ta </dt>
-<dd>  </dd>
+
 <dt><code>Quit mode Ta </code>q Ta Escape </dt>
-<dd>  </dd>
+
 <dt><code>Rectangle toggle Ta </code>v Ta R </dt>
-<dd>  </dd>
+
 <dt><code>Scroll down Ta </code>C-Down or C-e Ta C-Down </dt>
-<dd>  </dd>
+
 <dt><code>Scroll up Ta </code>C-Up or C-y Ta C-Up </dt>
-<dd>  </dd>
+
 <dt><code>Search again Ta </code>n Ta n </dt>
-<dd>  </dd>
+
 <dt><code>Search again in reverse Ta </code>N Ta N </dt>
-<dd>  </dd>
+
 <dt><code>Search backward Ta </code>? Ta C-r </dt>
-<dd>  </dd>
+
 <dt><code>Search forward Ta </code>/ Ta C-s </dt>
-<dd>  </dd>
+
 <dt><code>Start of line Ta </code>0 Ta C-a </dt>
-<dd>  </dd>
+
 <dt><code>Start selection Ta </code>Space Ta C-Space </dt>
-<dd>  </dd>
+
 <dt><code>Top of history Ta </code>g Ta M-&gt; </dt>
-<dd>  </dd>
+
 <dt><code>Transpose characters Ta </code> Ta C-t </dt>
-<dd>  </dd></dl>
+</dl>
 <p> The next and previous word keys use space and the `-&#8216; , `_&#8216; and `@&#8216; characters as word delimiters by default, but this can be adjusted by setting the <i>word-separators</i> session option. Next word moves to the start of the next word, next word end to the end of the next word and previous word to the start of the previous word. The three next and previous space keys work similarly but use a space alone as the word separator. </p>
 <p> The jump commands enable quick movement within a line. For instance, typing `f&#8217; followed by `/&#8216; will move the cursor to the next `/&#8216; character on the current line. A `;&#8216; will then jump to the next occurrence. </p>
 <p> Commands in copy mode may be prefaced by an optional repeat count. With vi key bindings, a prefix is entered using the number keys; with emacs, the Alt (meta) key and a number begins prefix entry. For example, to move the cursor forward by ten words, use `M-1&#8217; 0 M-f in emacs mode, and `10w&#8217; in vi. </p>
@@ -430,7 +430,7 @@ $ tmux new-session -d 'vi /etc/passwd' \; split-window -d \; attach
 <p> The synopsis for the <code>copy-mode</code> command is: </p>
 <dl>
 <dt><code> copy-mode</code> [-<code>u</code> ] [-<code>t </code><i>target-pane</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Enter copy mode. The -<code>u</code> option scrolls one page up. </p>
  </dd></dl>
 <p> Each window displayed by <code>tmux</code> may be split into one or more <i>panes</i> each pane takes up a certain area of the display and is a separate terminal. A window may be split into panes using the <code>split-window</code> command. Windows may be split horizontally (with the -<code>h</code> flag) or vertically. Panes may be resized with the <code>resize-pane</code> command (bound to `C-up&#8217; , `C-down&#8217; `C-left&#8217; and `C-right&#8217; by default), the current pane may be changed with the <code>select-pane</code> command and the <code>rotate-window</code> and <code>swap-pane</code> commands may be used to swap panes without changing their position. Panes are numbered beginning from zero in the order they are created. </p>
@@ -463,28 +463,28 @@ $ tmux select-layout bb62,159x48,0,0{79x48,0,0,79x48,80,0}
 <p> Commands related to windows and panes are as follows: </p>
 <dl>
 <dt><code> break-pane</code> [-<code>dP</code> ] [-<code>F </code><i>format</i> ] [-<code>t </code><i>target-pane</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Break <i>target-pane</i> off from its containing window to make it the only pane in a new window. If -<code>d</code> is given, the new window does not become the current window. The -<code>P</code> option prints information about the new window after it has been created. By default, it uses the format `#{session_name}:#{window_index}&#8216; but a different format may be specified with -<code>F</code> </p>
  </dd>
 <dt><code> capture-pane</code> [-<code>aep(</code>[-<code>b </code><i>buffer-index</i> ] ) ] [-<code>E </code><i>end-line</i> ] [-<code>S </code><i>start-line</i> ] [-<code>t </code><i>target-pane</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Capture the contents of a pane. If -<code>p</code> is given, the output goes to stdout, otherwise to the buffer specified with -<code>b</code> or a new buffer if omitted. If -<code>a</code> is given, the alternate screen is used, and the history is not accessible. If no alternate screen exists, an error will be returned unless -<code>q</code> is given. If -<code>e</code> is given, the output includes escape sequences for text and background attributes. -<code>C</code> also escapes non-printable characters as octal \xxx. -<code>J</code> joins wrapped lines and preserves trailing spaces at each line&#8217;s end. -<code>P</code> captures only any output that the pane has received that is the beginning of an as-yet incomplete escape sequence. </p>
 <p> -<code>S</code> and -<code>E</code> specify the starting and ending line numbers, zero is the first line of the visible pane and negative numbers are lines in the history. The default is to capture only the visible contents of the pane. </p>
  </dd>
 <dt><code>choose-client</code> [-<code>F </code><i>format</i> ] [-<code>t </code><i>target-window</i> ] [<i>template</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Put a window into client choice mode, allowing a client to be selected interactively from a list. After a client is chosen, `%%&#8216; is replaced by the client pty(4) path in <i>template</i> and the result executed as a command. If <i>template</i> is not given, &quot;detach-client -t &#8216;%%&#8216;&quot; is used. For the meaning of the -<code>F</code> flag, see the Sx FORMATS section. This command works only if at least one client is attached. </p>
  </dd>
 <dt><code>choose-list</code> [-<code>l </code><i>items</i> ] [-<code>t </code><i>target-window</i> ] [<i>template</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Put a window into list choice mode, allowing <i>items</i> to be selected. <i>items</i> can be a comma-separated list to display more than one item. If an item has spaces, that entry must be quoted. After an item is chosen, `%%&#8216; is replaced by the chosen item in the <i>template</i> and the result is executed as a command. If <i>template</i> is not given, &quot;run-shell &#8216;%%&#8216;&quot; is used. <i>items</i> also accepts format specifiers. For the meaning of this see the Sx FORMATS section. This command works only if at least one client is attached. </p>
  </dd>
 <dt><code>choose-session</code> [-<code>F </code><i>format</i> ] [-<code>t </code><i>target-window</i> ] [<i>template</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Put a window into session choice mode, where a session may be selected interactively from a list. When one is chosen, `%%&#8216; is replaced by the session name in <i>template</i> and the result executed as a command. If <i>template</i> is not given, &quot;switch-client -t &#8216;%%&#8216;&quot; is used. For the meaning of the -<code>F</code> flag, see the Sx FORMATS section. This command works only if at least one client is attached. </p>
  </dd>
 <dt><code>choose-tree</code> [-<code>suw</code> ] [-<code>b </code><i>session-template</i> ] [-<code>c </code><i>window-template</i> ] [-<code>S </code><i>format</i> ] [-<code>W </code><i>format</i> ] [-<code>t </code><i>target-window</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Put a window into tree choice mode, where either sessions or windows may be selected interactively from a list. By default, windows belonging to a session are indented to show their relationship to a session. </p>
 <p> Note that the <code>choose-window</code> and <code>choose-session</code> commands are wrappers around <code>choose-tree</code> </p>
 <p> If -<code>s</code> is given, will show sessions. If -<code>w</code> is given, will show windows. </p>
@@ -494,26 +494,26 @@ $ tmux select-layout bb62,159x48,0,0{79x48,0,0,79x48,80,0}
 <p> This command works only if at least one client is attached. </p>
  </dd>
 <dt><code>choose-window</code> [-<code>F </code><i>format</i> ] [-<code>t </code><i>target-window</i> ] [<i>template</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Put a window into window choice mode, where a window may be chosen interactively from a list. After a window is selected, `%%&#8216; is replaced by the session name and window index in <i>template</i> and the result executed as a command. If <i>template</i> is not given, &quot;select-window -t &#8216;%%&#8216;&quot; is used. For the meaning of the -<code>F</code> flag, see the Sx FORMATS section. This command works only if at least one client is attached. </p>
  </dd>
 <dt><code>display-panes </code>[-<code>t </code><i>target-client</i> ] </dt>
 <dd> <p> Display a visible indicator of each pane shown by <i>target-client</i> See the <code>display-panes-time</code> <code>display-panes-colour</code> and <code>display-panes-active-colour</code> session options. While the indicator is on screen, a pane may be selected with the `0&#8217; to `9&#8217; keys. </p>
  </dd>
 <dt><code> find-window</code> [-<code>CNT</code> ] [-<code>F </code><i>format</i> ] [-<code>t </code><i>target-window</i> ] <i>match-string</i></dt>
-<dd>  </dd>
+
 <dd> <p> Search for the <a href="/docs/linux/man/3-fnmatch/">fnmatch</a>(3) pattern <i>match-string</i> in window names, titles, and visible content (but not history). The flags control matching behavior: -<code>C</code> matches only visible window contents, -<code>N</code> matches only the window name and -<code>T</code> matches only the window title. The default is -<code>CNT</code> If only one window is matched, it&#8217;ll be automatically selected, otherwise a choice list is shown. For the meaning of the -<code>F</code> flag, see the Sx FORMATS section. This command works only if at least one client is attached. </p>
  </dd>
 <dt><code> join-pane</code> [-<code>bdhv</code> ] [-<code>l</code><i>size</i> -<code>p </code><i>percentage </i>] [-<code>s </code><i>src-pane</i> ] [-<code>t </code><i>dst-pane</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Like <code>split-window</code> but instead of splitting <i>dst-pane</i> and creating a new pane, split it and move <i>src-pane</i> into the space. This can be used to reverse <code>break-pane</code> The -<code>b</code> option causes <i>src-pane</i> to be joined to left of or above <i>dst-pane</i> </p>
  </dd>
 <dt><code> kill-pane</code> [-<code>a</code> ] [-<code>t </code><i>target-pane</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Destroy the given pane. If no panes remain in the containing window, it is also destroyed. The -<code>a</code> option kills all but the pane given with -<code>t</code> </p>
  </dd>
 <dt><code> kill-window</code> [-<code>a</code> ] [-<code>t </code><i>target-window</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Kill the current window or the window at <i>target-window</i> removing it from any sessions to which it is linked. The -<code>a</code> option kills all but the window given with -<code>t</code> </p>
  </dd>
 <dt><code>last-pane </code>[-<code>t </code><i>target-window</i> ] </dt>
@@ -523,39 +523,39 @@ $ tmux select-layout bb62,159x48,0,0{79x48,0,0,79x48,80,0}
 <dd> <p> Select the last (previously selected) window. If no <i>target-session</i> is specified, select the last window of the current session. </p>
  </dd>
 <dt><code> link-window</code> [-<code>dk</code> ] [-<code>s </code><i>src-window</i> ] [-<code>t </code><i>dst-window</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Link the window at <i>src-window</i> to the specified <i>dst-window</i> If <i>dst-window</i> is specified and no such window exists, the <i>src-window</i> is linked there. If -<code>k</code> is given and <i>dst-window</i> exists, it is killed, otherwise an error is generated. If -<code>d</code> is given, the newly linked window is not selected. </p>
  </dd>
 <dt><code> list-panes</code> [-<code>as</code> ] [-<code>F </code><i>format</i> ] [-<code>t </code><i>target</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If -<code>a</code> is given, <i>target</i> is ignored and all panes on the server are listed. If -<code>s</code> is given, <i>target</i> is a session (or the current session). If neither is given, <i>target</i> is a window (or the current window). For the meaning of the -<code>F</code> flag, see the Sx FORMATS section. </p>
  </dd>
 <dt><code> list-windows</code> [-<code>a</code> ] [-<code>F </code><i>format</i> ] [-<code>t </code><i>target-session</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If -<code>a</code> is given, list all windows on the server. Otherwise, list windows in the current session or in <i>target-session</i> For the meaning of the -<code>F</code> flag, see the Sx FORMATS section. </p>
  </dd>
 <dt><code> move-pane</code> [-<code>bdhv</code> ] [-<code>l</code><i>size</i> -<code>p </code><i>percentage </i>] [-<code>s </code><i>src-pane</i> ] [-<code>t </code><i>dst-pane</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Like <code>join-pane</code> but <i>src-pane</i> and <i>dst-pane</i> may belong to the same window. </p>
  </dd>
 <dt><code> move-window</code> [-<code>rdk</code> ] [-<code>s </code><i>src-window</i> ] [-<code>t </code><i>dst-window</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> This is similar to <code>link-window</code> except the window at <i>src-window</i> is moved to <i>dst-window</i> With -<code>r</code> all windows in the session are renumbered in sequential order, respecting the <code>base-index</code> option. </p>
  </dd>
 <dt><code> new-window</code> [-<code>adkP</code> ] [-<code>c </code><i>start-directory</i> ] [-<code>F </code><i>format</i> ] [-<code>n </code><i>window-name</i> ] [-<code>t </code><i>target-window</i> ] [<i>shell-command</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Create a new window. With -<code>a</code> the new window is inserted at the next index up from the specified <i>target-window</i> moving windows up if necessary, otherwise <i>target-window</i> is the new window location. </p>
 <p> If -<code>d</code> is given, the session does not make the new window the current window. <i>target-window</i> represents the window to be created; if the target already exists an error is shown, unless the -<code>k</code> flag is used, in which case it is destroyed. <i>shell-command</i> is the command to execute. If <i>shell-command</i> is not specified, the value of the <code>default-command</code> option is used. -<code>c</code> specifies the working directory in which the new window is created. It may have an absolute path or one of the following values (or a subdirectory): </p>
  </dd>
 <dl>
 <dt><code>Empty string Ta </code>Current pane&#8217;s directory </dt>
-<dd>  </dd>
+
 <dt><code>~ Ta </code>User&#8217;s home directory </dt>
-<dd>  </dd>
+
 <dt><code>- Ta </code>Where session was started </dt>
-<dd>  </dd>
+
 <dt><code>. Ta </code>Where server was started </dt>
-<dd>  </dd></dl>
+</dl>
 <p> When the shell command completes, the window closes. See the <code>remain-on-exit</code> option to change this behaviour. </p>
 <p> The <code>TERM</code> environment variable must be set to ``screen&#8217;&#8216; for all programs running <i>inside</i> <code>.</code> New windows will automatically have ``TERM=screen&#8217;&#8216; added to their environment, but care must be taken not to reset this in shell start-up files. </p>
 <p> The -<code>P</code> option prints information about the new window after it has been created. By default, it uses the format `#{session_name}:#{window_index}&#8216; but a different format may be specified with -<code>F</code> </p>
@@ -563,11 +563,11 @@ $ tmux select-layout bb62,159x48,0,0{79x48,0,0,79x48,80,0}
 <dd> <p> Move a window to the next layout and rearrange the panes to fit. </p>
  </dd>
 <dt><code> next-window</code> [-<code>a</code> ] [-<code>t </code><i>target-session</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move to the next window in the session. If -<code>a</code> is used, move to the next window with an alert. </p>
  </dd>
 <dt><code> pipe-pane</code> [-<code>o</code> ] [-<code>t </code><i>target-pane</i> ] [<i>shell-command</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Pipe any output sent by the program in <i>target-pane</i> to a shell command. A pane may only be piped to one command at a time, any existing pipe is closed before <i>shell-command</i> is executed. The <i>shell-command</i> string may contain the special character sequences supported by the <code>status-left</code> option. If no <i>shell-command</i> is given, the current pipe (if any) is closed. </p>
 <p> The -<code>o</code> option only opens a new pipe if no previous pipe exists, allowing a pipe to be toggled with a single key, for example: </p>
 <blockquote><pre><code>bind-key C-p pipe-pane -o 'cat &gt;&gt;~/output.#I-#P'
@@ -575,60 +575,60 @@ $ tmux select-layout bb62,159x48,0,0{79x48,0,0,79x48,80,0}
 </blockquote>
  </dd>
 <dt><code> previous-layout</code> [-<code>t </code><i>target-window</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move to the previous layout in the session. </p>
  </dd>
 <dt><code> previous-window</code> [-<code>a</code> ] [-<code>t </code><i>target-session</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move to the previous window in the session. With -<code>a</code> move to the previous window with an alert. </p>
  </dd>
 <dt><code> rename-window</code> [-<code>t </code><i>target-window</i> ] <i>new-name</i></dt>
-<dd>  </dd>
+
 <dd> <p> Rename the current window, or the window at <i>target-window</i> if specified, to <i>new-name</i> </p>
  </dd>
 <dt><code> resize-pane</code> [-<code>DLRUZ</code> ] [-<code>t </code><i>target-pane</i> ] [-<code>x </code><i>width</i> ] [-<code>y </code><i>height</i> ] [<i>adjustment</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Resize a pane, up, down, left or right by <i>adjustment</i> with -<code>U</code> -<code>D</code> -<code>L</code> or -<code>R</code> or to an absolute size with -<code>x</code> or -<code>y</code> The <i>adjustment</i> is given in lines or cells (the default is 1). </p>
 <p> With -<code>Z</code> the active pane is toggled between zoomed (occupying the whole of the window) and unzoomed (its normal position in the layout). </p>
  </dd>
 <dt><code> respawn-pane</code> [-<code>k</code> ] [-<code>t </code><i>target-pane</i> ] [<i>shell-command</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Reactivate a pane in which the command has exited (see the <code>remain-on-exit</code> window option). If <i>shell-command</i> is not given, the command used when the pane was created is executed. The pane must be already inactive, unless -<code>k</code> is given, in which case any existing command is killed. </p>
  </dd>
 <dt><code> respawn-window</code> [-<code>k</code> ] [-<code>t </code><i>target-window</i> ] [<i>shell-command</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Reactivate a window in which the command has exited (see the <code>remain-on-exit</code> window option). If <i>shell-command</i> is not given, the command used when the window was created is executed. The window must be already inactive, unless -<code>k</code> is given, in which case any existing command is killed. </p>
  </dd>
 <dt><code> rotate-window</code> [-<code>DU</code> ] [-<code>t </code><i>target-window</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Rotate the positions of the panes within a window, either upward (numerically lower) with -<code>U</code> or downward (numerically higher). </p>
  </dd>
 <dt><code> select-layout</code> [-<code>np</code> ] [-<code>t </code><i>target-window</i> ] [<i>layout-name</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Choose a specific layout for a window. If <i>layout-name</i> is not given, the last preset layout used (if any) is reapplied. -<code>n</code> and -<code>p</code> are equivalent to the <code>next-layout</code> and <code>previous-layout</code> commands. </p>
  </dd>
 <dt><code> select-pane</code> [-<code>lDLRU</code> ] [-<code>t </code><i>target-pane</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Make pane <i>target-pane</i> the active pane in window <i>target-window</i> If one of -<code>D</code> -<code>L</code> -<code>R</code> or -<code>U</code> is used, respectively the pane below, to the left, to the right, or above the target pane is used. -<code>l</code> is the same as using the <code>last-pane</code> command. </p>
  </dd>
 <dt><code> select-window</code> [-<code>lnpT</code> ] [-<code>t </code><i>target-window</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Select the window at <i>target-window</i> -<code>l</code> -<code>n</code> and -<code>p</code> are equivalent to the <code>last-window</code> <code>next-window</code> and <code>previous-window</code> commands. If -<code>T</code> is given and the selected window is already the current window, the command behaves like <code>last-window</code> </p>
  </dd>
 <dt><code> split-window</code> [-<code>dhvP</code> ] [-<code>c </code><i>start-directory</i> ] [-<code>l</code><i>size</i> -<code>p </code><i>percentage </i>] [-<code>t </code><i>target-pane</i> ] [<i>shell-command</i> ] [-<code>F </code><i>format</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Create a new pane by splitting <i>target-pane</i> -<code>h</code> does a horizontal split and -<code>v</code> a vertical split; if neither is specified, -<code>v</code> is assumed. The -<code>l</code> and -<code>p</code> options specify the size of the new pane in lines (for vertical split) or in cells (for horizontal split), or as a percentage, respectively. All other options have the same meaning as for the <code>new-window</code> command. </p>
  </dd>
 <dt><code> swap-pane</code> [-<code>dDU</code> ] [-<code>s </code><i>src-pane</i> ] [-<code>t </code><i>dst-pane</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Swap two panes. If -<code>U</code> is used and no source pane is specified with -<code>s</code> <i>dst-pane</i> is swapped with the previous pane (before it numerically); -<code>D</code> swaps with the next pane (after it numerically). -<code>d</code> instructs <code>tmux</code> not to change the active pane. </p>
  </dd>
 <dt><code> swap-window</code> [-<code>d</code> ] [-<code>s </code><i>src-window</i> ] [-<code>t </code><i>dst-window</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> This is similar to <code>link-window</code> except the source and destination windows are swapped. It is an error if no window exists at <i>src-window</i> </p>
  </dd>
 <dt><code> unlink-window</code> [-<code>k</code> ] [-<code>t </code><i>target-window</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Unlink <i>target-window</i> Unless -<code>k</code> is given, a window may be unlinked only if it is linked to multiple sessions - windows may not be linked to no sessions; if -<code>k</code> is specified and the window is linked to only one session, it is unlinked and destroyed. </p>
  </dd></dl>
 <h2>KEY BINDINGS</h2>
@@ -640,7 +640,7 @@ bind-key &quot;'&quot; new-window
 <p> Commands related to key bindings are as follows: </p>
 <dl>
 <dt><code> bind-key</code> [-<code>cnr</code> ] [-<code>t </code><i>key-table</i> ] <i>key command </i>[<i>arguments</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Bind key <i>key</i> to <i>command</i> By default (without -<code>t</code> the primary key bindings are modified (those normally activated with the prefix key); in this case, if -<code>n</code> is specified, it is not necessary to use the prefix key, <i>command</i> is bound to <i>key</i> alone. The -<code>r</code> flag indicates this key may repeat, see the <code>repeat-time</code> option. </p>
 <p> If -<code>t</code> is present, <i>key</i> is bound in <i>key-table</i> the binding for command mode with -<code>c</code> or for normal mode without. To view the default bindings and possible commands, see the <code>list-keys</code> command. </p>
  </dd>
@@ -649,15 +649,15 @@ bind-key &quot;'&quot; new-window
 <p> With -<code>t</code> the key bindings in <i>key-table</i> are listed; this may be one of: <i>vi-edit</i> <i>emacs-edit</i> <i>vi-choice</i> <i>emacs-choice</i> <i>vi-copy</i> or <i>emacs-copy</i> </p>
  </dd>
 <dt><code> send-keys</code> [-<code>lR</code> ] [-<code>t </code><i>target-pane</i> ] <i>key ...</i></dt>
-<dd>  </dd>
+
 <dd> <p> Send a key or keys to a window. Each argument <i>key</i> is the name of the key (such as `C-a&#8217; or `npage&#8217; ) to send; if the string is not recognised as a key, it is sent as a series of characters. The -<code>l</code> flag disables key name lookup and sends the keys literally. All arguments are sent sequentially from first to last. The -<code>R</code> flag causes the terminal state to be reset. </p>
  </dd>
 <dt><code> send-prefix</code> [-<code>2</code> ] [-<code>t </code><i>target-pane</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Send the prefix key, or with -<code>2</code> the secondary prefix key, to a window as if it was pressed. </p>
  </dd>
 <dt><code> unbind-key</code> [-<code>acn</code> ] [-<code>t </code><i>key-table</i> ] <i>key</i></dt>
-<dd>  </dd>
+
 <dd> <p> Unbind the command bound to <i>key</i> Without -<code>t</code> the primary key bindings are modified; in this case, if -<code>n</code> is specified, the command bound to <i>key</i> without a prefix (if any) is removed. If -<code>a</code> is present, all key bindings are removed. </p>
 <p> If -<code>t</code> is present, <i>key</i> in <i>key-table</i> is unbound: the binding for command mode with -<code>c</code> or for normal mode without. </p>
  </dd></dl>
@@ -675,7 +675,7 @@ abc123
 <p> Commands which set options are as follows: </p>
 <dl>
 <dt><code> set-option</code> [-<code>agoqsuw</code> ] [-<code>t </code><i>target-session | target-window</i> ] <i>option value</i></dt>
-<dd>  </dd>
+
 <dd> <p> Set a window option with -<code>w</code> (equivalent to the <code>set-window-option</code> command), a server option with -<code>s</code> otherwise a session option. </p>
 <p> If -<code>g</code> is specified, the global session or window option is set. With -<code>a</code> and if the option expects a string, <i>value</i> is appended to the existing setting. The -<code>u</code> flag unsets an option, so a session inherits the option from the global options. It is not possible to unset a global option. </p>
 <p> The -<code>o</code> flag prevents setting an option that is already set. </p>
@@ -692,15 +692,15 @@ abc123
 <dd> <p> Set the time in milliseconds for which <code>tmux</code> waits after an escape is input to determine if it is part of a function or meta key sequences. The default is 500 milliseconds. </p>
  </dd>
 <dt><code> exit-unattached</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If enabled, the server will exit when there are no attached clients. </p>
  </dd>
 <dt><code> quiet</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Enable or disable the display of various informational messages (see also the -<code>q</code> command line flag). </p>
  </dd>
 <dt><code> set-clipboard</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Attempt to set the terminal clipboard content using the \e]52;...\007 <a href="/docs/linux/man/1-xterm/">xterm</a>(1) escape sequences. This option is on by default if there is an <i></i><code>entry in the</code> <a href="/docs/linux/man/5-terminfo/">terminfo</a>(5) description for the client terminal. Note that this feature needs to be enabled in <a href="/docs/linux/man/1-xterm/">xterm</a>(1) by setting the resource: </p>
 <blockquote><pre><code>disallowedWindowOps: 20,21,SetXprop
 </code></pre>
@@ -716,11 +716,11 @@ abc123
 <dd> <p> Set the base index from which an unused index should be searched when a new window is created. The default is zero. </p>
  </dd>
 <dt><code> bell-action</code> [<code>any | none | current</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Set action on window bell. <code>any</code> means a bell in any window linked to a session causes a bell in the current window of that session, <code>none</code> means all bells are ignored and <code>current</code> means only bells in windows other than the current window are ignored. </p>
  </dd>
 <dt><code> bell-on-alert</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If on, ring the terminal bell when an alert occurs. </p>
  </dd>
 <dt><code>default-command </code><i>shell-command</i></dt>
@@ -736,11 +736,11 @@ abc123
 <dd> <p> Set the default terminal for new windows created in this session - the default value of the <code>TERM</code> environment variable. For <code>tmux</code> to work correctly, this <i>must</i> be set to `screen&#8217; or a derivative of it. </p>
  </dd>
 <dt><code> destroy-unattached</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If enabled and the session is no longer attached to any clients, it is destroyed. </p>
  </dd>
 <dt><code> detach-on-destroy</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If on (the default), the client is detached when the session it is attached to is destroyed. If off, the client is switched to the most recently active of the remaining sessions. </p>
  </dd>
 <dt><code>display-panes-active-colour </code><i>colour</i></dt>
@@ -765,7 +765,7 @@ abc123
 <dd> <p> Command to run when locking each client. The default is to run lock(1) with -<code>np</code> </p>
  </dd>
 <dt><code> lock-server</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If this option is <code>on</code> (the default), instead of each session locking individually as each has been idle for <code>lock-after-time</code> the entire server will lock after <i>all</i> sessions would have locked. This has no effect as a session option; it must be set as a global option. </p>
  </dd>
 <dt><code>message-attr </code><i>attributes</i></dt>
@@ -790,28 +790,28 @@ abc123
 <dd> <p> Set the number of error or information messages to save in the message log for each client. The default is 20. </p>
  </dd>
 <dt><code> mouse-resize-pane</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If on, <code>tmux</code> captures the mouse and allows panes to be resized by dragging on their borders. </p>
  </dd>
 <dt><code> mouse-select-pane</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If on, <code>tmux</code> captures the mouse and when a window is split into multiple panes the mouse may be used to select the current pane. The mouse click is also passed through to the application as normal. </p>
  </dd>
 <dt><code> mouse-select-window</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If on, clicking the mouse on a window name in the status line will select that window. </p>
  </dd>
 <dt><code> mouse-utf8</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If enabled, request mouse input as UTF-8 on UTF-8 terminals. </p>
  </dd>
 <dt><code>pane-active-border-bg </code><i>colour</i></dt>
-<dd>  </dd>
+
 <dt><code>pane-active-border-fg </code><i>colour</i></dt>
 <dd> <p> Set the pane border colour for the currently active pane. </p>
  </dd>
 <dt><code>pane-border-bg </code><i>colour</i></dt>
-<dd>  </dd>
+
 <dt><code>pane-border-fg </code><i>colour</i></dt>
 <dd> <p> Set the pane border colour for panes aside from the active pane. </p>
  </dd>
@@ -822,25 +822,25 @@ abc123
 <dd> <p> Set a secondary key accepted as a prefix key. </p>
  </dd>
 <dt><code> renumber-windows</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If on, when a window is closed in a session, automatically renumber the other windows in numerical order. This respects the <code>base-index</code> option if it has been set. If off, do not renumber the windows. </p>
  </dd>
 <dt><code>repeat-time </code><i>time</i></dt>
 <dd> <p> Allow multiple commands to be entered without pressing the prefix-key again in the specified <i>time</i> milliseconds (the default is 500). Whether a key repeats may be set when it is bound using the -<code>r</code> flag to <code>bind-key</code> Repeat is enabled for the default keys bound to the <code>resize-pane</code> command. </p>
  </dd>
 <dt><code> set-remain-on-exit</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Set the <code>remain-on-exit</code> window option for any windows first created in this session. When this option is true, windows in which the running program has exited do not close, instead remaining open but inactivate. Use the <code>respawn-window</code> command to reactivate such a window, or the <code>kill-window</code> command to destroy it. </p>
  </dd>
 <dt><code> set-titles</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Attempt to set the client terminal title using the <i>tsl</i> and <i>fsl</i> <a href="/docs/linux/man/5-terminfo/">terminfo</a>(5) entries if they exist. <code>tmux</code> automatically sets these to the \e]2;...\007 sequence if the terminal appears to be an xterm. This option is off by default. Note that elinks will only attempt to set the window title if the STY environment variable is set. </p>
  </dd>
 <dt><code>set-titles-string </code><i>string</i></dt>
 <dd> <p> String used to set the window title if <code>set-titles</code> is on. Character sequences are replaced as for the <code>status-left</code> option. </p>
  </dd>
 <dt><code> status</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Show or hide the status line. </p>
  </dd>
 <dt><code>status-attr </code><i>attributes</i></dt>
@@ -856,11 +856,11 @@ abc123
 <dd> <p> Update the status bar every <i>interval</i> seconds. By default, updates will occur every 15 seconds. A setting of zero disables redrawing at interval. </p>
  </dd>
 <dt><code> status-justify</code> [<code>left | centre | right</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Set the position of the window list component of the status line: left, centre or right justified. </p>
  </dd>
 <dt><code> status-keys</code> [<code>vi | emacs</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Use vi or emacs-style key bindings in the status line, for example at the command prompt. The default is emacs, unless the <code>VISUAL</code> or <code>EDITOR</code> environment variables are set and contain the string `vi&#8217; </p>
  </dd>
 <dt><code>status-left </code><i>string</i></dt>
@@ -868,31 +868,31 @@ abc123
  </dd>
 <dl>
 <dt><code>Character pair Ta </code><code>Replaced with</code></dt>
-<dd>  </dd>
+
 <dt><code>#(shell-command) Ta </code>First line of the command&#8217;s output </dt>
-<dd>  </dd>
+
 <dt><code>#[attributes] Ta </code>Colour or attribute change </dt>
-<dd>  </dd>
+
 <dt><code>#H Ta </code>Hostname of local host </dt>
-<dd>  </dd>
+
 <dt><code>#h Ta </code>Hostname of local host without the domain name </dt>
-<dd>  </dd>
+
 <dt><code>#F Ta </code>Current window flag </dt>
-<dd>  </dd>
+
 <dt><code>#I Ta </code>Current window index </dt>
-<dd>  </dd>
+
 <dt><code>#D Ta </code>Current pane unique identifier </dt>
-<dd>  </dd>
+
 <dt><code>#P Ta </code>Current pane index </dt>
-<dd>  </dd>
+
 <dt><code>#S Ta </code>Session name </dt>
-<dd>  </dd>
+
 <dt><code>#T Ta </code>Current pane title </dt>
-<dd>  </dd>
+
 <dt><code>#W Ta </code>Current window name </dt>
-<dd>  </dd>
+
 <dt><code>## Ta </code>A literal `#&#8216; </dt>
-<dd>  </dd></dl>
+</dl>
 <p> The #(shell-command) form executes `shell-command&#8217; and inserts the first line of its output. Note that shell commands are only executed once at the interval specified by the <code>status-interval</code> option: if the status line is redrawn in the meantime, the previous result is used. Shell commands are executed with the <code>tmux</code> global environment set (see the Sx ENVIRONMENT section). </p>
 <p> For details on how the names and titles can be set see the Sx NAMES AND TITLES section. </p>
 <p> #[attributes] allows a comma-separated list of attributes to be specified, these may be `fg=colour&#8217; to set the foreground colour, `bg=colour&#8217; to set the background colour, the name of one of the attributes (listed under the <code>message-attr</code> option) to turn an attribute on, or an attribute prefixed with `no&#8217; to turn one off, for example <code>nobright</code> Examples are: </p>
@@ -915,7 +915,7 @@ abc123
 <dd> <p> Set the maximum <i>length</i> of the left component of the status bar. The default is 10. </p>
  </dd>
 <dt><code> status-position</code> [<code>top | bottom</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Set the position of the status line. </p>
  </dd>
 <dt><code>status-right </code><i>string</i></dt>
@@ -934,7 +934,7 @@ abc123
 <dd> <p> Set the maximum <i>length</i> of the right component of the status bar. The default is 40. </p>
  </dd>
 <dt><code> status-utf8</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Instruct <code>tmux</code> to treat top-bit-set characters in the <code>status-left</code> and <code>status-right</code> strings as UTF-8; notably, this is important for wide characters. This option defaults to off. </p>
  </dd>
 <dt><code>terminal-overrides </code><i>string</i></dt>
@@ -952,51 +952,51 @@ abc123
 <dd> <p> Set a space-separated string containing a list of environment variables to be copied into the session environment when a new session is created or an existing session is attached. Any variables that do not exist in the source environment are set to be removed from the session environment (as if -<code>r</code> was given to the <code>set-environment</code> command). The default is &quot;DISPLAY SSH_ASKPASS SSH_AUTH_SOCK SSH_AGENT_PID SSH_CONNECTION WINDOWID XAUTHORITY&quot;. </p>
  </dd>
 <dt><code> visual-activity</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If on, display a status line message when activity occurs in a window for which the <code>monitor-activity</code> window option is enabled. </p>
  </dd>
 <dt><code> visual-bell</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If this option is on, a message is shown on a bell instead of it being passed through to the terminal (which normally makes a sound). Also see the <code>bell-action</code> option. </p>
  </dd>
 <dt><code> visual-content</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Like <code>visual-activity</code> display a message when content is present in a window for which the <code>monitor-content</code> window option is enabled. </p>
  </dd>
 <dt><code> visual-silence</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If <code>monitor-silence</code> is enabled, prints a message after the interval has expired on a given window. </p>
  </dd>
 <dt><code>word-separators </code><i>string</i></dt>
 <dd> <p> Sets the session&#8217;s conception of what characters are considered word separators, for the purposes of the next and previous word commands in copy mode. The default is `-_@ .&#8216; </p>
  </dd></dl>
 <dt><code> set-window-option</code> [-<code>agqu</code> ] [-<code>t </code><i>target-window</i> ] <i>option value</i></dt>
-<dd>  </dd>
+
 <dd> <p> Set a window option. The -<code>a</code> -<code>g</code> -<code>q</code> and -<code>u</code> flags work similarly to the <code>set-option</code> command. </p>
 <p> Supported window options are: </p>
  </dd>
 <dl>
 <dt><code> aggressive-resize</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Aggressively resize the chosen window. This means that <code>tmux</code> will resize the window to the size of the smallest session for which it is the current window, rather than the smallest session to which it is attached. The window may resize when the current window is changed on another sessions; this option is good for full-screen programs which support <code>SIGWINCH</code> and poor for interactive programs such as shells. </p>
  </dd>
 <dt><code> allow-rename</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Allow programs to change the window name using a terminal escape sequence (\033k...\033\\). The default is on. </p>
  </dd>
 <dt><code> alternate-screen</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> This option configures whether programs running inside <code>tmux</code> may use the terminal alternate screen feature, which allows the <i>smcup</i> and <i>rmcup</i> <a href="/docs/linux/man/5-terminfo/">terminfo</a>(5) capabilities. The alternate screen feature preserves the contents of the window when an interactive application starts and restores it on exit, so that any output visible before the application starts reappears unchanged after it exits. The default is on. </p>
  </dd>
 <dt><code> automatic-rename</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Control automatic window renaming. When this setting is enabled, <code>tmux</code> will attempt - on supported platforms - to rename the window to reflect the command currently running in it. This flag is automatically disabled for an individual window when a name is specified at creation with <code>new-window</code> or <code>new-session</code> or later with <code>rename-window</code> or with a terminal escape sequence. It may be switched off globally with: </p>
 <blockquote><pre><code>set-window-option -g automatic-rename off
 </code></pre>
 </blockquote>
  </dd>
 <dt><code>c0-change-interval </code><i>interval</i></dt>
-<dd>  </dd>
+
 <dt><code>c0-change-trigger </code><i>trigger</i></dt>
 <dd> <p> These two options configure a simple form of rate limiting for a pane. If <code>tmux</code> sees more than <i>trigger</i> C0 sequences that modify the screen (for example, carriage returns, linefeeds or backspaces) in one millisecond, it will stop updating the pane immediately and instead redraw it entirely every <i>interval</i> milliseconds. This helps to prevent fast output (such as <a href="/docs/linux/man/1-yes/">yes</a>(1) overwhelming the terminal). The default is a trigger of 250 and an interval of 100. A trigger of zero disables the rate limiting. </p>
  </dd>
@@ -1004,16 +1004,16 @@ abc123
 <dd> <p> Set clock colour. </p>
  </dd>
 <dt><code> clock-mode-style</code> [<code>12 | 24</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Set clock hour format. </p>
  </dd>
 <dt><code>force-height </code><i>height</i></dt>
-<dd>  </dd>
+
 <dt><code>force-width </code><i>width</i></dt>
 <dd> <p> Prevent <code>tmux</code> from resizing a window to greater than <i>width</i> or <i>height</i> A value of zero restores the default unlimited setting. </p>
  </dd>
 <dt><code>main-pane-height </code><i>height</i></dt>
-<dd>  </dd>
+
 <dt><code>main-pane-width </code><i>width</i></dt>
 <dd> <p> Set the width or height of the main (left or top) pane in the <code>main-horizontal</code> or <code>main-vertical</code> layouts. </p>
  </dd>
@@ -1027,22 +1027,22 @@ abc123
 <dd> <p> Set window modes foreground colour. </p>
  </dd>
 <dt><code> mode-keys</code> [<code>vi | emacs</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Use vi or emacs-style key bindings in copy and choice modes. As with the <code>status-keys</code> option, the default is emacs, unless <code>VISUAL</code> or <code>EDITOR</code> contains `vi&#8217; </p>
  </dd>
 <dt><code> mode-mouse</code> [<code>on | off | copy-mode</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Mouse state in modes. If on, the mouse may be used to enter copy mode and copy a selection by dragging, to enter copy mode and scroll with the mouse wheel, or to select an option in choice mode. If set to <i>copy-mode</i> the mouse behaves as set to on, but cannot be used to enter copy mode. </p>
  </dd>
 <dt><code> monitor-activity</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Monitor for activity in the window. Windows with activity are highlighted in the status line. </p>
  </dd>
 <dt><code>monitor-content </code><i>match-string</i></dt>
 <dd> <p> Monitor content in the window. When <a href="/docs/linux/man/3-fnmatch/">fnmatch</a>(3) pattern <i>match-string</i> appears in the window, it is highlighted in the status line. </p>
  </dd>
 <dt><code> monitor-silence</code> [<code>interval</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Monitor for silence (no activity) in the window within <code>interval</code> seconds. Windows that have been silent for the interval are highlighted in the status line. An interval of zero disables the monitoring. </p>
  </dd>
 <dt><code>other-pane-height </code><i>height</i></dt>
@@ -1055,15 +1055,15 @@ abc123
 <dd> <p> Like <code>base-index</code> but set the starting index for pane numbers. </p>
  </dd>
 <dt><code> remain-on-exit</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> A window with this flag set is not destroyed when the program running in it exits. The window may be reactivated with the <code>respawn-window</code> command. </p>
  </dd>
 <dt><code> synchronize-panes</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Duplicate input to any pane to all other panes in the same window (only for panes that are not in any special mode). </p>
  </dd>
 <dt><code> utf8</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Instructs <code>tmux</code> to expect UTF-8 sequences to appear in this window. </p>
  </dd>
 <dt><code>window-status-bell-attr </code><i>attributes</i></dt>
@@ -1130,19 +1130,19 @@ abc123
 <dd> <p> Sets the separator drawn between windows in the status line. The default is a single space character. </p>
  </dd>
 <dt><code> xterm-keys</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If this option is set, <code>tmux</code> will generate <a href="/docs/linux/man/1-xterm/">xterm</a>(1)-style function key sequences; these have a number included to indicate modifiers such as Shift, Alt or Ctrl. The default is off. </p>
  </dd>
 <dt><code> wrap-search</code> [<code>on | off</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If this option is set, searches will wrap around the end of the pane contents. The default is on. </p>
  </dd></dl>
 <dt><code> show-options</code> [-<code>gqsvw</code> ] [-<code>t </code><i>target-session | target-window</i> ] [<i>option</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Show the window options (or a single window option if given) with -<code>w</code> (equivalent to <code>show-window-options )</code> the server options with -<code>s</code> otherwise the session options for <i>target session</i> Global session or window options are listed if -<code>g</code> is used. -<code>v</code> shows only the option value, not the name. If -<code>q</code> is set, no error will be returned if <i>option</i> is unset. </p>
  </dd>
 <dt><code> show-window-options</code> [-<code>gv</code> ] [-<code>t </code><i>target-window</i> ] [<i>option</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> List the window options or a single option for <i>target-window</i> or the global window options if -<code>g</code> is used. -<code>v</code> shows only the option value, not the name. </p>
  </dd></dl>
 <h2>FORMATS</h2>
@@ -1150,155 +1150,155 @@ abc123
 <p> The following variables are available, where appropriate: </p>
 <dl>
 <dt><code>Variable name Ta </code><code>Replaced with</code></dt>
-<dd>  </dd>
+
 <dt><code>alternate_on Ta </code>If pane is in alternate screen </dt>
-<dd>  </dd>
+
 <dt><code>alternate_saved_x Ta </code>Saved cursor X in alternate screen </dt>
-<dd>  </dd>
+
 <dt><code>alternate_saved_y Ta </code>Saved cursor Y in alternate screen </dt>
-<dd>  </dd>
+
 <dt><code>buffer_sample Ta </code>First 50 characters from the specified buffer </dt>
-<dd>  </dd>
+
 <dt><code>buffer_size Ta </code>Size of the specified buffer in bytes </dt>
-<dd>  </dd>
+
 <dt><code>client_activity Ta </code>Integer time client last had activity </dt>
-<dd>  </dd>
+
 <dt><code>client_activity_string Ta </code>String time client last had activity </dt>
-<dd>  </dd>
+
 <dt><code>client_created Ta </code>Integer time client created </dt>
-<dd>  </dd>
+
 <dt><code>client_created_string Ta </code>String time client created </dt>
-<dd>  </dd>
+
 <dt><code>client_cwd Ta </code>Working directory of client </dt>
-<dd>  </dd>
+
 <dt><code>client_height Ta </code>Height of client </dt>
-<dd>  </dd>
+
 <dt><code>client_last_session Ta </code>Name of the client&#8217;s last session </dt>
-<dd>  </dd>
+
 <dt><code>client_prefix Ta </code>1 if prefix key has been pressed </dt>
-<dd>  </dd>
+
 <dt><code>client_readonly Ta </code>1 if client is readonly </dt>
-<dd>  </dd>
+
 <dt><code>client_session Ta </code>Name of the client&#8217;s session </dt>
-<dd>  </dd>
+
 <dt><code>client_termname Ta </code>Terminal name of client </dt>
-<dd>  </dd>
+
 <dt><code>client_tty Ta </code>Pseudo terminal of client </dt>
-<dd>  </dd>
+
 <dt><code>client_utf8 Ta </code>1 if client supports utf8 </dt>
-<dd>  </dd>
+
 <dt><code>client_width Ta </code>Width of client </dt>
-<dd>  </dd>
+
 <dt><code>cursor_flag Ta </code>Pane cursor flag </dt>
-<dd>  </dd>
+
 <dt><code>cursor_x Ta </code>Cursor X position in pane </dt>
-<dd>  </dd>
+
 <dt><code>cursor_y Ta </code>Cursor Y position in pane </dt>
-<dd>  </dd>
+
 <dt><code>history_bytes Ta </code>Number of bytes in window history </dt>
-<dd>  </dd>
+
 <dt><code>history_limit Ta </code>Maximum window history lines </dt>
-<dd>  </dd>
+
 <dt><code>history_size Ta </code>Size of history in bytes </dt>
-<dd>  </dd>
+
 <dt><code>host Ta </code>Hostname of local host </dt>
-<dd>  </dd>
+
 <dt><code>insert_flag Ta </code>Pane insert flag </dt>
-<dd>  </dd>
+
 <dt><code>keypad_cursor_flag Ta </code>Pane keypad cursor flag </dt>
-<dd>  </dd>
+
 <dt><code>keypad_flag Ta </code>Pane keypad flag </dt>
-<dd>  </dd>
+
 <dt><code>line Ta </code>Line number in the list </dt>
-<dd>  </dd>
+
 <dt><code>mouse_any_flag Ta </code>Pane mouse any flag </dt>
-<dd>  </dd>
+
 <dt><code>mouse_button_flag Ta </code>Pane mouse button flag </dt>
-<dd>  </dd>
+
 <dt><code>mouse_standard_flag Ta </code>Pane mouse standard flag </dt>
-<dd>  </dd>
+
 <dt><code>mouse_utf8_flag Ta </code>Pane mouse UTF-8 flag </dt>
-<dd>  </dd>
+
 <dt><code>pane_active Ta </code>1 if active pane </dt>
-<dd>  </dd>
+
 <dt><code>pane_current_command Ta </code>Current command if available </dt>
-<dd>  </dd>
+
 <dt><code>pane_current_path Ta </code>Current path if available </dt>
-<dd>  </dd>
+
 <dt><code>pane_dead Ta </code>1 if pane is dead </dt>
-<dd>  </dd>
+
 <dt><code>pane_height Ta </code>Height of pane </dt>
-<dd>  </dd>
+
 <dt><code>pane_id Ta </code>Unique pane ID </dt>
-<dd>  </dd>
+
 <dt><code>pane_in_mode Ta </code>If pane is in a mode </dt>
-<dd>  </dd>
+
 <dt><code>pane_index Ta </code>Index of pane </dt>
-<dd>  </dd>
+
 <dt><code>pane_pid Ta </code>PID of first process in pane </dt>
-<dd>  </dd>
+
 <dt><code>pane_start_command Ta </code>Command pane started with </dt>
-<dd>  </dd>
+
 <dt><code>pane_start_path Ta </code>Path pane started with </dt>
-<dd>  </dd>
+
 <dt><code>pane_tabs Ta </code>Pane tab positions </dt>
-<dd>  </dd>
+
 <dt><code>pane_title Ta </code>Title of pane </dt>
-<dd>  </dd>
+
 <dt><code>pane_tty Ta </code>Pseudo terminal of pane </dt>
-<dd>  </dd>
+
 <dt><code>pane_width Ta </code>Width of pane </dt>
-<dd>  </dd>
+
 <dt><code>saved_cursor_x Ta </code>Saved cursor X in pane </dt>
-<dd>  </dd>
+
 <dt><code>saved_cursor_y Ta </code>Saved cursor Y in pane </dt>
-<dd>  </dd>
+
 <dt><code>scroll_region_lower Ta </code>Bottom of scroll region in pane </dt>
-<dd>  </dd>
+
 <dt><code>scroll_region_upper Ta </code>Top of scroll region in pane </dt>
-<dd>  </dd>
+
 <dt><code>session_attached Ta </code>1 if session attached </dt>
-<dd>  </dd>
+
 <dt><code>session_created Ta </code>Integer time session created </dt>
-<dd>  </dd>
+
 <dt><code>session_created_string Ta </code>String time session created </dt>
-<dd>  </dd>
+
 <dt><code>session_group Ta </code>Number of session group </dt>
-<dd>  </dd>
+
 <dt><code>session_grouped Ta </code>1 if session in a group </dt>
-<dd>  </dd>
+
 <dt><code>session_height Ta </code>Height of session </dt>
-<dd>  </dd>
+
 <dt><code>session_id Ta </code>Unique session ID </dt>
-<dd>  </dd>
+
 <dt><code>session_name Ta </code>Name of session </dt>
-<dd>  </dd>
+
 <dt><code>session_width Ta </code>Width of session </dt>
-<dd>  </dd>
+
 <dt><code>session_windows Ta </code>Number of windows in session </dt>
-<dd>  </dd>
+
 <dt><code>window_active Ta </code>1 if window active </dt>
-<dd>  </dd>
+
 <dt><code>window_find_matches Ta </code>Matched data from the find-window command if available </dt>
-<dd>  </dd>
+
 <dt><code>window_flags Ta </code>Window flags </dt>
-<dd>  </dd>
+
 <dt><code>window_height Ta </code>Height of window </dt>
-<dd>  </dd>
+
 <dt><code>window_id Ta </code>Unique window ID </dt>
-<dd>  </dd>
+
 <dt><code>window_index Ta </code>Index of window </dt>
-<dd>  </dd>
+
 <dt><code>window_layout Ta </code>Window layout description </dt>
-<dd>  </dd>
+
 <dt><code>window_name Ta </code>Name of window </dt>
-<dd>  </dd>
+
 <dt><code>window_panes Ta </code>Number of panes in window </dt>
-<dd>  </dd>
+
 <dt><code>window_width Ta </code>Width of window </dt>
-<dd>  </dd>
+
 <dt><code>wrap_flag Ta </code>Pane wrap flag </dt>
-<dd>  </dd></dl>
+</dl>
 <h2>NAMES AND TITLES</h2>
 <p> <code>tmux</code> distinguishes between names and titles. Windows and sessions have names, which may be used to specify them in targets and are displayed in the status line and various lists: the name is the <code>tmux</code> identifier for a window or session. Only panes have titles. A pane&#8217;s title is typically set by the program running inside the pane and is not modified by <code>.</code> It is the same mechanism used to set for example the <a href="/docs/linux/man/1-xterm/">xterm</a>(1) window title in an <a href="/docs/linux/man/7-X/">X</a>(7) window manager. Windows themselves do not have titles - a window&#8217;s title is the title of its active pane. <code>tmux</code> itself may set the title of the terminal in which the client is running, see the <code>set-titles</code> option. </p>
 <p> A session&#8217;s name is set with the <code>new-session</code> and <code>rename-session</code> commands. A window&#8217;s name is set with one of: </p>
@@ -1322,11 +1322,11 @@ abc123
 <p> Commands to alter and view the environment are: </p>
 <dl>
 <dt><code> set-environment</code> [-<code>gru</code> ] [-<code>t </code><i>target-session</i> ] <i>name </i>[<i>value</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Set or unset an environment variable. If -<code>g</code> is used, the change is made in the global environment; otherwise, it is applied to the session environment for <i>target-session</i> The -<code>u</code> flag unsets a variable. -<code>r</code> indicates the variable is to be removed from the environment before starting a new process. </p>
  </dd>
 <dt><code> show-environment</code> [-<code>g</code> ] [-<code>t </code><i>target-session</i> ] [<i>variable</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Display the environment for <i>target-session</i> or the global environment with -<code>g</code> If <i>variable</i> is omitted, all variables are shown. Variables removed from the environment are prefixed with `-&#8216; </p>
  </dd></dl>
 <h2>STATUS LINE</h2>
@@ -1334,40 +1334,40 @@ abc123
 <p> The status line is made of three parts: configurable left and right sections (which may contain dynamic content such as the time or output from a shell command, see the <code>status-left</code> <code>status-left-length</code> <code>status-right</code> and <code>status-right-length</code> options below), and a central window list. By default, the window list shows the index, name and (if any) flag of the windows present in the current session in ascending numerical order. It may be customised with the <i>window-status-format</i> and <i>window-status-current-format</i> options. The flag is one of the following symbols appended to the window name: </p>
 <dl>
 <dt><code>Symbol Ta </code><code>Meaning</code></dt>
-<dd>  </dd>
+
 <dt><code>* Ta </code>Denotes the current window. </dt>
-<dd>  </dd>
+
 <dt><code>- Ta </code>Marks the last window (previously selected). </dt>
-<dd>  </dd>
+
 <dt><code># Ta </code>Window is monitored and activity has been detected. </dt>
-<dd>  </dd>
+
 <dt><code>! Ta </code>A bell has occurred in the window. </dt>
-<dd>  </dd>
+
 <dt><code>+ Ta </code>Window is monitored for content and it has appeared. </dt>
-<dd>  </dd>
+
 <dt><code>~ Ta </code>The window has been silent for the monitor-silence interval. </dt>
-<dd>  </dd>
+
 <dt><code>Z Ta </code>The window&#8217;s active pane is zoomed. </dt>
-<dd>  </dd></dl>
+</dl>
 <p> The # symbol relates to the <code>monitor-activity</code> and + to the <code>monitor-content</code> window options. The window name is printed in inverted colours if an alert (bell, activity or content) is present. </p>
 <p> The colour and attributes of the status line may be configured, the entire status line using the <code>status-attr</code> <code>status-fg</code> and <code>status-bg</code> session options and individual windows using the <code>window-status-attr</code> <code>window-status-fg</code> and <code>window-status-bg</code> window options. </p>
 <p> The status line is automatically refreshed at interval if it has changed, the interval may be controlled with the <code>status-interval</code> session option. </p>
 <p> Commands related to the status line are as follows: </p>
 <dl>
 <dt><code> command-prompt</code> [-<code>I </code><i>inputs</i> ] [-<code>p </code><i>prompts</i> ] [-<code>t </code><i>target-client</i> ] [<i>template</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Open the command prompt in a client. This may be used from inside <code>tmux</code> to execute commands interactively. </p>
 <p> If <i>template</i> is specified, it is used as the command. If present, -<code>I</code> is a comma-separated list of the initial text for each prompt. If -<code>p</code> is given, <i>prompts</i> is a comma-separated list of prompts which are displayed in order; otherwise a single prompt is displayed, constructed from <i>template</i> if it is present, or `:&#8216; if not. </p>
 <p> Both <i>inputs</i> and <i>prompts</i> may contain the special character sequences supported by the <code>status-left</code> option. </p>
 <p> Before the command is executed, the first occurrence of the string `%%&#8216; and all occurrences of `%1&#8217; are replaced by the response to the first prompt, the second `%%&#8216; and all `%2&#8217; are replaced with the response to the second prompt, and so on for further prompts. Up to nine prompt responses may be replaced Po `%1&#8217; to `%9&#8217; Pc . </p>
  </dd>
 <dt><code> confirm-before</code> [-<code>p </code><i>prompt</i> ] [-<code>t </code><i>target-client</i> ] <i>command</i></dt>
-<dd>  </dd>
+
 <dd> <p> Ask for confirmation before executing <i>command</i> If -<code>p</code> is given, <i>prompt</i> is the prompt to display; otherwise a prompt is constructed from <i>command</i> It may contain the special character sequences supported by the <code>status-left</code> option. </p>
 <p> This command works only from inside <code>.</code> </p>
  </dd>
 <dt><code> display-message</code> [-<code>p</code> ] [-<code>c </code><i>target-client</i> ] [-<code>t </code><i>target-pane</i> ] [<i>message</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Display a message. If -<code>p</code> is given, the output is printed to stdout, otherwise it is displayed in the <i>target-client</i> status line. The format of <i>message</i> is described in the Sx FORMATS section; information is taken from <i>target-pane</i> if -<code>t</code> is given, otherwise the active pane for the session attached to <i>target-client</i> </p>
  </dd></dl>
 <h2>BUFFERS</h2>
@@ -1376,7 +1376,7 @@ abc123
 <p> The buffer commands are as follows: </p>
 <dl>
 <dt><code>choose-buffer</code> [-<code>F </code><i>format</i> ] [-<code>t </code><i>target-window</i> ] [<i>template</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Put a window into buffer choice mode, where a buffer may be chosen interactively from a list. After a buffer is selected, `%%&#8216; is replaced by the buffer index in <i>template</i> and the result executed as a command. If <i>template</i> is not given, &quot;paste-buffer -b &#8216;%%&#8216;&quot; is used. For the meaning of the -<code>F</code> flag, see the Sx FORMATS section. This command works only if at least one client is attached. </p>
  </dd>
 <dt><code>clear-history </code>[-<code>t </code><i>target-pane</i> ] </dt>
@@ -1386,27 +1386,27 @@ abc123
 <dd> <p> Delete the buffer at <i>buffer-index</i> or the top buffer if not specified. </p>
  </dd>
 <dt><code> list-buffers</code> [-<code>F </code><i>format</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> List the global buffers. For the meaning of the -<code>F</code> flag, see the Sx FORMATS section. </p>
  </dd>
 <dt><code> load-buffer</code> [-<code>b </code><i>buffer-index</i> ] <i>path</i></dt>
-<dd>  </dd>
+
 <dd> <p> Load the contents of the specified paste buffer from <i>path</i> </p>
  </dd>
 <dt><code> paste-buffer</code> [-<code>dpr</code> ] [-<code>b </code><i>buffer-index</i> ] [-<code>s </code><i>separator</i> ] [-<code>t </code><i>target-pane</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Insert the contents of a paste buffer into the specified pane. If not specified, paste into the current one. With -<code>d</code> also delete the paste buffer from the stack. When output, any linefeed (LF) characters in the paste buffer are replaced with a separator, by default carriage return (CR). A custom separator may be specified using the -<code>s</code> flag. The -<code>r</code> flag means to do no replacement (equivalent to a separator of LF). If -<code>p</code> is specified, paste bracket control codes are inserted around the buffer if the application has requested bracketed paste mode. </p>
  </dd>
 <dt><code> save-buffer</code> [-<code>a</code> ] [-<code>b </code><i>buffer-index</i> ] <i>path</i></dt>
-<dd>  </dd>
+
 <dd> <p> Save the contents of the specified paste buffer to <i>path</i> The -<code>a</code> option appends to rather than overwriting the file. </p>
  </dd>
 <dt><code> set-buffer</code> [-<code>b </code><i>buffer-index</i> ] <i>data</i></dt>
-<dd>  </dd>
+
 <dd> <p> Set the contents of the specified buffer to <i>data</i> </p>
  </dd>
 <dt><code> show-buffer</code> [-<code>b </code><i>buffer-index</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Display the contents of the specified buffer. </p>
  </dd></dl>
 <h2>MISCELLANEOUS</h2>
@@ -1416,21 +1416,21 @@ abc123
 <dd> <p> Display a large clock. </p>
  </dd>
 <dt><code> if-shell</code> [-<code>b</code> ] [-<code>t </code><i>target-pane</i> ] <i>shell-command command</i> [<i>command</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Execute the first <i>command</i> if <i>shell-command</i> returns success or the second <i>command</i> otherwise. Before being executed, shell-command is expanded using the rules specified in the Sx FORMATS section, including those relevant to <i>target-pane</i> With -<code>b</code> <i>shell-command</i> is run in the background. </p>
  </dd>
 <dt><code>lock-server</code></dt>
 <dd> <p> Lock each client individually by running the command specified by the <code>lock-command</code> option. </p>
  </dd>
 <dt><code> run-shell</code> -<code>b</code> [-<code>t </code><i>target-pane</i> ] <i>shell-command</i></dt>
-<dd>  </dd>
+
 <dd> <p> Execute <i>shell-command</i> in the background without creating a window. Before being executed, shell-command is expanded using the rules specified in the Sx FORMATS section. With -<code>b</code> the command is run in the background. After it finishes, any output to stdout is displayed in copy mode (in the pane specified by -<code>t</code> or the current pane if omitted). If the command doesn&#8217;t return success, the exit status is also displayed. </p>
  </dd>
 <dt><code>server-info</code></dt>
 <dd> <p> Show server information and terminal details. </p>
  </dd>
 <dt><code> wait-for</code> -<code>LSU</code><i>channel</i></dt>
-<dd>  </dd>
+
 <dd> <p> When used without options, prevents the client from exiting until woken using <code>wait-for</code> -<code>S</code> with the same channel. When -<code>L</code> is used, the channel is locked and any clients that try to lock the same channel are made to wait until the channel is unlocked with <code>wait-for</code> -<code>U</code> This command only works from outside <code>.</code> </p>
  </dd></dl>
 <h2>TERMINFO EXTENSIONS</h2>

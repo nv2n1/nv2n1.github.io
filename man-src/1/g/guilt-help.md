@@ -16,16 +16,14 @@ description: "guilt-help – open man page of a guilt command"
 <h2>EXAMPLES</h2>
 <p> Open the guilt-status man page </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ guilt-help status
 </pre>
 </dd></dl>
 <p> Open the guilt man page </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ guilt-help
 </pre>
@@ -41,11 +39,9 @@ $ guilt-help
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 <dt> 2.</dt>
 <dd> brandon [at] ifup.org</dd>
 <dl>
-<dt>
-</dt><dd> mailto:brandon [at] ifup.org</dd></dl>
+<dd> mailto:brandon [at] ifup.org</dd></dl>
 </dl>

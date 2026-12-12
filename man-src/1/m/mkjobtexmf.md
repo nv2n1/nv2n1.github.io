@@ -77,24 +77,24 @@ mkjobtexmf-- jobname foo-- texname '\defbc{...}\input{foo}'
 <p> Symbolic links are created by default. The files are copied if option <tt>&quot;--copy&quot;</tt> is given or symbolic linking is not available.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;</code><code>-jobname</code>=&lt;<i>jobname</i>&gt;</dt>
+<dt><code>--</code><code>-jobname</code>=&lt;<i>jobname</i>&gt;</dt>
 <dd> It is the name of the job. `&lt;<i>jobname</i>&gt;.tex&#8217; serves as default for the TeX file and &lt;<i>jobname</i>&gt; is used for naming various directories and files. See section &#8220;FILES&#8221;.</dd>
-<dt><code>&#8211;</code><code>-texname</code>=&lt;<i>name</i>&gt;</dt>
+<dt><code>--</code><code>-texname</code>=&lt;<i>name</i>&gt;</dt>
 <dd> The name of the TeX input file, if it differs from &lt;<i>jobname</i>&gt;.tex.</dd>
-<dt><code>&#8211;</code><code>-texopt</code>=&lt;<i>opt</i>&gt;</dt>
+<dt><code>--</code><code>-texopt</code>=&lt;<i>opt</i>&gt;</dt>
 <dd> Additional option for the TeX compiler, examples are <tt>&quot;--ini&quot;</tt> or <tt>&quot;--shell-escape&quot;</tt>. This option can be given more than once.</dd>
-<dt><code>&#8211;</code><code>-destdir</code>=&lt;<i>directory</i>&gt;</dt>
+<dt><code>--</code><code>-destdir</code>=&lt;<i>directory</i>&gt;</dt>
 <dd> Specifies the name of the destination directory where the result is collected. As default a directory is generated in the current directory with the job name and extension `.mjt&#8217;.</dd>
-<dt><code>&#8211;</code><code>-output</code></dt>
+<dt><code>--</code><code>-output</code></dt>
 <dd> Also add output files.</dd>
-<dt><code>&#8211;</code><code>-strace</code></dt>
+<dt><code>--</code><code>-strace</code></dt>
 <dd> Use method with program <code>strace</code>, see &#8220;DESCRIPTION&#8221;.</dd>
-<dt><code>&#8211;</code><code>-copy</code></dt>
+<dt><code>--</code><code>-copy</code></dt>
 <dd> Files are copied instead of creating symbolic links.</dd>
-<dt><code>&#8211;</code><code>-flat</code></dt>
+<dt><code>--</code><code>-flat</code></dt>
 <dd> Files are linked or copied without path elements. The destination directory will contain a flat list of files or links without directory. </dd>
 <p> The files `ls-R&#8217; and `aliases&#8217; are ignored.</p>
-<dt><code>&#8211;</code><code>-exclude-ext</code>=&lt;<i>ext</i>&gt;</dt>
+<dt><code>--</code><code>-exclude-ext</code>=&lt;<i>ext</i>&gt;</dt>
 <dd> Files with extension &lt;<i>ext</i>&gt; are excluded. The option can be given several times or a comma separated list of extensions can be used. Examples: </dd>
 <pre>
     --exclude-ext aux --exclude-ext log --exclude-ext toc
@@ -103,23 +103,23 @@ mkjobtexmf-- jobname foo-- texname '\defbc{...}\input{foo}'
 <pre>
     --exclude-ext aux,log,toc
 </pre>
-<dt><code>&#8211;</code><code>-(no)texhash</code></dt>
+<dt><code>--</code><code>-(no)texhash</code></dt>
 <dd> As default the file `ls-R&#8217; is generated in the `texmf&#8217; tree, because this is the file name database that might be used in TeX Live. Because MiKTeX uses a different mechanism, its `texhash&#8217; does not generate the `ls-R&#8217; files and <tt>&quot;--notexhash&quot;</tt> suppresses the call of `texhash&#8217;.</dd>
-<dt><code>&#8211;</code><code>-cmd-tex</code>=&lt;<i>cmd</i>&gt;</dt>
+<dt><code>--</code><code>-cmd-tex</code>=&lt;<i>cmd</i>&gt;</dt>
 <dd> Command for the TeX compiler. Default is pdflatex.</dd>
-<dt><code>&#8211;</code><code>-cmd-kpsewhich</code>=&lt;<i>cmd</i>&gt;</dt>
+<dt><code>--</code><code>-cmd-kpsewhich</code>=&lt;<i>cmd</i>&gt;</dt>
 <dd> Command for kpsewhich.</dd>
-<dt><code>&#8211;</code><code>-cmd-texhash</code>=&lt;<i>cmd</i>&gt;</dt>
+<dt><code>--</code><code>-cmd-texhash</code>=&lt;<i>cmd</i>&gt;</dt>
 <dd> Command for updating the file name database of the generated texmf tree. Default is texmf.</dd>
-<dt><code>&#8211;</code><code>-cmd-strace</code>=&lt;<i>cmd</i>&gt;</dt>
+<dt><code>--</code><code>-cmd-strace</code>=&lt;<i>cmd</i>&gt;</dt>
 <dd> Command for strace.</dd>
-<dt><code>&#8211;</code><code>-verbose</code></dt>
+<dt><code>--</code><code>-verbose</code></dt>
 <dd> Verbose messages.</dd>
-<dt><code>&#8211;</code><code>-help</code></dt>
+<dt><code>--</code><code>-help</code></dt>
 <dd> Display help screen.</dd>
-<dt><code>&#8211;</code>B(-man&gt;</dt>
+<dt><code>--</code>B(-man&gt;</dt>
 <dd> Print manual page.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print version identification and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> TeX file <i>test.tex</i> using TeX&#8217;s recorder method: </p>
@@ -162,7 +162,7 @@ mkjobtexmf-- jobname foo-- texname '\defbc{...}\input{foo}'
 <dt>Uncomplete recording</dt>
 <dd> Bugs in TeX&#8217;s file recording might result in incomplete file recording (e.g. pdfTeX 1.40.3 does not record .pfb and .pk files).</dd>
 <dt>&#8230;</dt>
-<dd></dd></dl>
+</dl>
 <h2>FILES</h2>
 <dl>
 <dt><i>&lt;jobname&gt;.mjt/</i></dt>
@@ -179,82 +179,70 @@ mkjobtexmf-- jobname foo-- texname '\defbc{...}\input{foo}'
 <h2>HISTORY</h2>
 <dl>
 <dt><code>2007/04/16 v0.1</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>* First experimental version.</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>2007/05/09 v0.2</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>* Typo in option name fixed.</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>2007/09/03 v0.3</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>* New options: &quot;&#8211;copy&quot;, <tt>&quot;--flat&quot;</tt>, <tt>&quot;--destdir&quot;</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt></tt><code>2007/09/04 v0.4</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>* Bug fix in map_files_texmf.</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>2007/09/06 v0.5</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>* Support for `configure&#8217; added. (Thanks to Norbert Preining for writing a first version of the configure stuff.)</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>2008/04/05 v0.6</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>* Tiny fix in target `uninstall&#8217; in file `Makefile.in&#8217;. (Thanks to Karl Berry)</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>2008/06/28 v0.7</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>* Fix for unknown option `&quot;&#8211;cmd-strace&quot;&#8217;. (Thanks to Juho Niemelä)</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 </dl>
 <dt><code>2011/11/10 v0.8</code></dt>
-<dd>
-</dd><dl>
+<dl>
 <dl>
 <dt>* Remove colon from drive specification when making directories.</dt>
-<dd>
-</dd><dt>* Option &quot;&#8211;(no)texhash&quot; added.</dt>
-<dd>
-</dd><dt>* Some support for MiKTeX (thanks Ulrike Fischer).</dt>
-<dd>
-</dd><dt>* Various fixes in the generation of the documentation.</dt>
-<dd>
-</dd><dt>* Options &quot;&#8211;exclude-ext&quot; and <tt>&quot;--version&quot; added.</dt>
-<dd></dd></dl>
+<dt>* Option &quot;&#8211;(no)texhash&quot; added.</dt>
+<dt>* Some support for MiKTeX (thanks Ulrike Fischer).</dt>
+<dt>* Various fixes in the generation of the documentation.</dt>
+<dt>* Options &quot;&#8211;exclude-ext&quot; and <tt>&quot;--version&quot; added.</dt>
+</dl>
 </dl>
 <dl>
 </dl>

@@ -15,23 +15,19 @@ description: "glib-gettextize – gettext internationalization utility"
 <h2>DESCRIPTION</h2>
 <p> <code>glib-gettextize</code></p>
 <dd>helps to prepare a source package for being internationalized through gettext. It is a variant of the <code>gettextize</code> that ships with gettext. </dd>
-<p> <code>glib-gettextize</code> differs from <code>gettextize</code> in that it doesn&#8217;t create an intl/ subdirectory and doesn&#8217;t modify po/ChangeLog (note that newer versions of <code>gettextize</code> behave like this when called with the <code>&#8211;no-changelog</code> option).</p>
+<p> <code>glib-gettextize</code> differs from <code>gettextize</code> in that it doesn&#8217;t create an intl/ subdirectory and doesn&#8217;t modify po/ChangeLog (note that newer versions of <code>gettextize</code> behave like this when called with the <code>--no-changelog</code> option).</p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code></p>
+<p> <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> print help and exit</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> print help and exit</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> print version information and exit</dd></dl>
-<p> <code>-c</code>, <code>&#8211;copy</code></p>
+<dd> print version information and exit</dd></dl>
+<p> <code>-c</code>, <code>--copy</code></p>
 <dl>
-<dt>
-</dt><dd> copy files instead of making symlinks</dd></dl>
-<p> <code>-f</code>, <code>&#8211;force</code></p>
+<dd> copy files instead of making symlinks</dd></dl>
+<p> <code>-f</code>, <code>--force</code></p>
 <dl>
-<dt>
-</dt><dd> force writing of new files even if old ones exist</dd></dl>
+<dd> force writing of new files even if old ones exist</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-gettextize/">gettextize</a></code>(1) </p>

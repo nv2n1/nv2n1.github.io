@@ -117,7 +117,7 @@ description: "kdocker - dock any application in the system tray SYNOPSIS kdocker
 <pre>
  Remove this application from the taskbar
 </pre>
-</dd><dt><code>-v, &#8211;version</code></dt>
+</dd><dt><code>-v, --version</code></dt>
 <dd>
 <pre>
  Show the KDocker version string, then exit

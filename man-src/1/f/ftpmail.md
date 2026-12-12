@@ -10,16 +10,16 @@ description: "ftpmail – FIFO-based Perl script for sending email based on prof
 
 <p> ftpmail &#8211; FIFO-based Perl script for sending email based on proftpd TransferLog </p>
 <h2>SYNOPSIS</h2>
-<p> <code>ftpmail</code> [ <code>&#8211;help</code> ] [ <code>&#8211;fifo</code> <i>fifo-path</i> ] [ <code>&#8211;from</code> <i>email-address</i> ] [ <code>&#8211;log</code> <i>xferlog-file</i> ] [ <code>&#8211;recipient</code> <i>email-address</i> ] [ <code>&#8211;subject</code> <i>email-subject</i> ] [ <code>&#8211;smtp-server</code> <i>server-address</i> ] [ <code>&#8211;attach-file</code> ] [ <code>&#8211;auth</code> <i>smtp-auth-info-file</i> ] [ <code>&#8211;ignore-users</code> <i>regex-pattern</i> ] [ <code>&#8211;watch-users</code> <i>regex-pattern</i> ]</p>
+<p> <code>ftpmail</code> [ <code>--help</code> ] [ <code>--fifo</code> <i>fifo-path</i> ] [ <code>--from</code> <i>email-address</i> ] [ <code>--log</code> <i>xferlog-file</i> ] [ <code>--recipient</code> <i>email-address</i> ] [ <code>--subject</code> <i>email-subject</i> ] [ <code>--smtp-server</code> <i>server-address</i> ] [ <code>--attach-file</code> ] [ <code>--auth</code> <i>smtp-auth-info-file</i> ] [ <code>--ignore-users</code> <i>regex-pattern</i> ] [ <code>--watch-users</code> <i>regex-pattern</i> ]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>ftpmail</code> is a Perl script designed to read ProFTPD&#8217;s <i>TransferLog</i> log entries, watching for uploads, and to send an automatic email notification when uploads occur. To use <code>ftpmail</code> , you configure your <code>proftpd</code> daemon to write its <i>TransferLog</i> to a FIFO; the <code>ftpmail</code> program is a FIFO reading program which then processes those log messages.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display a short usage description, including all available options.</dd>
-<dt><code>&#8211;attach-file</code></dt>
+<dt><code>--attach-file</code></dt>
 <dd> If used, this will cause a copy of the uploaded file to be included, as an attachment, in the generated email.</dd>
-<dt><code>&#8211;auth</code><i> smtp-auth-info-file</i></dt>
+<dt><code>--auth</code><i> smtp-auth-info-file</i></dt>
 <dd> Configures the path to a file containing SMTP authentication information. The configured file should look like this:</dd>
 <dl>
 <dl>
@@ -30,28 +30,28 @@ description: "ftpmail – FIFO-based Perl script for sending email based on prof
 <dd> password</dd></dl>
 </dl>
 </dl>
-<dt><code>&#8211;fifo</code><i> fifo-path</i></dt>
+<dt><code>--fifo</code><i> fifo-path</i></dt>
 <dd> Indicates the path to the FIFO to which <code>proftpd</code> is writing its <code>TransferLog</code>. That is, this is the path that you used for the <code>TransferLog</code> directive in your <i>proftpd.conf</i>. This parameter is <code>REQUIRED.</code></dd>
-<dt><code>&#8211;from</code><i> email-address</i></dt>
+<dt><code>--from</code><i> email-address</i></dt>
 <dd> Specifies the email address to use in the <i>From</i> email header. This parameter is <code>REQUIRED.</code></dd>
-<dt><code>&#8211;ignore-users</code><i> regex-pattern</i></dt>
+<dt><code>--ignore-users</code><i> regex-pattern</i></dt>
 <dd> Specifies a Perl regular expression. If the uploading user name matches this regular expression, then an email notification is <code>NOT</code> sent; otherwise, an email is sent.</dd>
-<dt><code>&#8211;log</code><i> xferlog-path</i></dt>
+<dt><code>--log</code><i> xferlog-path</i></dt>
 <dd> Since this script reads the <code>TransferLog</code> using FIFOs, the actual <code>TransferLog</code> file is not written by default. Use this option to write the normal <code>TransferLog</code> file, in addition to watching for uploads.</dd>
-<dt><code>&#8211;recipient</code><i> email-address</i></dt>
+<dt><code>--recipient</code><i> email-address</i></dt>
 <dd> Specifies an email address to which to send an email notification of the upload. This option can be used multiple times to specify multiple recipients. <code>AT LEAST ONE</code> recipient is <code>REQUIRED.</code></dd>
-<dt><code>&#8211;smtp-server</code><i> server-address</i></dt>
+<dt><code>--smtp-server</code><i> server-address</i></dt>
 <dd> Specifies the SMTP server to which to send the email. This parameter is <code>REQUIRED.</code></dd>
-<dt><code>&#8211;subject</code><i> subject</i></dt>
+<dt><code>--subject</code><i> subject</i></dt>
 <dd> Specify a custom <i>Subject</i> email header for the email sent. The default <i>Subject</i> is:</dd>
 <dl>
 <dl>
 <dl>
 <dt>User &#8216;<i>$user</i>&#8216; uploaded file &#8216;<i>$file</i>&#8216; via FTP</dt>
-<dd></dd></dl>
 </dl>
 </dl>
-<dt><code>&#8211;watch-users</code><i> regex-pattern</i></dt>
+</dl>
+<dt><code>--watch-users</code><i> regex-pattern</i></dt>
 <dd> Specifies a Perl regular expression. If the uploading user name matches this regular expression, then an email notification is sent; otherwise, no email is sent.</dd></dl>
 <h2>FILES</h2>
 <p> <code>/var/log/xferlog</code></p>

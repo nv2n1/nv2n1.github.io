@@ -13,8 +13,7 @@ description: "kstrndup – allocate space for and copy an existing string"
 <h2>Arguments</h2>
 <p><i>s</i></p>
 <dl>
-<dd>
-</dd><dd>the string to duplicate</dd></dl>
+<dd>the string to duplicate</dd></dl>
 <p> <i>max</i></p>
 <dl>
 <dd>read at most <i>max</i> chars from <i>s</i></dd></dl>

@@ -13,10 +13,9 @@ description: "smoltSendProfie – Submit Smolt hardware profile to server"
 <h2>Description</h2>
 <p><code>smoltSendProfile</code> program submits the hardware profile of the current machine to the Smoon server. Smolt is a cross-desktop hardware reporting tool for GNU/Linux based systems.</p>
 <dl COMPACT>
-<dt></dt></dl>
+</dl>
 <h2>Options</h2>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>-p, &#8211;printOnly</dt>
 <dd>Display information only; do not send</dd>
 <dt>-a, &#8211;autoSend</dt>

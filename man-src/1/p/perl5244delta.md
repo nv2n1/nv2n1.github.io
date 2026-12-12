@@ -5,6 +5,7 @@ name: "perl5244delta"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perl5244delta/"
+description: "perl5244delta - what is new for perl v5.24.4"
 ---
 
 perl5244delta - what is new for perl v5.24.4 
@@ -88,16 +89,9 @@ perl5244delta - what is new for perl v5.24.4
 
 
 <dt><a HREF="#lbAI">Incompatible Changes</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAJ">Modules and Pragmata</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAL">Selected Bug Fixes</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAM">Acknowledgements</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAN">Reporting Bugs</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAO">SEE ALSO</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAJ">Modules and Pragmata</a>
+</dt><dt><a HREF="#lbAL">Selected Bug Fixes</a>
+</dt><dt><a HREF="#lbAM">Acknowledgements</a>
+</dt><dt><a HREF="#lbAN">Reporting Bugs</a>
+</dt><dt><a HREF="#lbAO">SEE ALSO</a>
+</dt></dl>

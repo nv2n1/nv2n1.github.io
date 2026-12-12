@@ -23,8 +23,7 @@ description: "git-standup – Recall the commit history"
 <h2>EXAMPLES</h2>
 <p> This shows your commits since yesterday:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git standup
 a26d1f9 - add profile hook (69 minutes ago) &lt;spacewander&gt;
@@ -32,8 +31,7 @@ a26d1f9 - add profile hook (69 minutes ago) &lt;spacewander&gt;
 </dd></dl>
 <p> This shows the author&#8217;s commits since last week:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git standup spacewander &quot;last week&quot;
 a26d1f9 - add profile hook (70 minutes ago) &lt;spacewander&gt;
@@ -45,8 +43,7 @@ a26d1f9 - add profile hook (70 minutes ago) &lt;spacewander&gt;
 </dd></dl>
 <p> If current directory is not a git repo, git-standup will fetch data from all top-level git repos under it:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ cd ..
 $ git standup spacewander &quot;last week&quot; yesterday

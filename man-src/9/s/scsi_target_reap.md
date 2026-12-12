@@ -13,8 +13,7 @@ description: "scsi_target_reap – check to see if target is in use and destroy 
 <h2>Arguments</h2>
 <p><i>starget</i></p>
 <dl>
-<dd>
-</dd><dd>target to be checked</dd></dl>
+<dd>target to be checked</dd></dl>
 <h2>Description</h2>
 <p>This is used after removing a LUN or doing a last put of the target it checks atomically that nothing is using the target and removes it if so.</p>
 <h2>Authors</h2>

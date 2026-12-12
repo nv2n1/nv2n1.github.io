@@ -16,19 +16,19 @@ description: "WMXMMS – a dockable XMMS control applet."
 <h2>OPTIONS</h2>
 <p> wmxmms accepts the following options:</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>-s, &#8211;session</code></dt>
+<dt><code>-s, --session</code></dt>
 <dd> Select XMMS session (Default: 0).</dd>
-<dt><code>-c, &#8211;command</code></dt>
+<dt><code>-c, --command</code></dt>
 <dd> Command to start xmms (Default: xmms).</dd>
-<dt><code>-i, &#8211;icon </code></dt>
+<dt><code>-i, --icon </code></dt>
 <dd> Icon to show instead of the default one when xmms is not running. The icon must be in XPM format.</dd>
-<dt><code>-n, &#8211;single</code></dt>
+<dt><code>-n, --single</code></dt>
 <dd> Start xmms with only a single click (Default: Double click).</dd>
-<dt><code>-t, &#8211;title</code></dt>
+<dt><code>-t, --title</code></dt>
 <dd> Show the song title when the mouse is in the wmxmms window.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Print version number and exit.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-xmms/">xmms</a></code>(1), <code>wmaker</code>(1), <code>gnomexmms</code>(1) </p>

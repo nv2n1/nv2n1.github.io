@@ -15,8 +15,7 @@ description: "merge – three-way file merge"
 <p> <code>merge</code> incorporates all changes that lead from <i>file2</i> to <i>file3</i> into <i>file1</i>. The result ordinarily goes into <i>file1</i>. <code>merge</code> is useful for combining separate changes to an original. Suppose <i>file2</i> is the original, and both <i>file1</i> and <i>file3</i> are modifications of <i>file2</i>. Then <code>merge</code> combines both changes. </p>
 <p> A conflict occurs if both <i>file1</i> and <i>file3</i> have changes in a common segment of lines. If a conflict is found, <code>merge</code> normally outputs a warning and brackets the conflict with <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> lines. A typical conflict will look like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code><i> file A</i>
 <i>lines in file A</i>
@@ -52,12 +51,10 @@ description: "merge – three-way file merge"
 <p> <code><a href="/docs/linux/man/1-diff3/">diff3</a></code>(1), <code><a href="/docs/linux/man/1-diff/">diff</a></code>(1), <code><a href="/docs/linux/man/1-rcsmerge/">rcsmerge</a></code>(1), <code><a href="/docs/linux/man/1-co/">co</a></code>(1). </p>
 <p> The full documentation for RCS is maintained as a Texinfo manual. If the <code><a href="/docs/linux/man/1-info/">info</a></code>(1) and RCS programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info rcs</code></dd></dl>
+<dd> <code>info rcs</code></dd></dl>
 <p> should give you access to the complete manual. Additionally, the RCS homepage:</p>
 <dl>
-<dt>
-</dt><dd> <code><a rel="nofollow" href="http://www.gnu.org/software/rcs/">http://www.gnu.org/software/rcs/</a></code></dd></dl>
+<dd> <code><a rel="nofollow" href="http://www.gnu.org/software/rcs/">http://www.gnu.org/software/rcs/</a></code></dd></dl>
 <p> has news and links to the latest release, development site, etc.</p>
 <h2>BUGS</h2>
 <p> It normally does not make sense to merge binary files as if they were text, but <code>merge</code> tries to do it anyway. </p>

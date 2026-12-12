@@ -16,11 +16,11 @@ description: "xfce4-power-manager-settings – Settings dialog for the Xfce 4 Po
 <p> You can run <code>xfce4-power-manager-settings</code> from the command line without specifying any extra arguments. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Have the power manager print debug messages to the console; useful if you have to send in a bug report.</dd>
-<dt><code>&#8211;socket-id=SOCKET ID</code></dt>
+<dt><code>--socket-id=SOCKET ID</code></dt>
 <dd> Settings manager socket, used when <code>xfce4-power-manager-settings</code> is embedded in the settings manager.</dd>
-<dt><code>&#8211;device-id=UpDevice object path</code></dt>
+<dt><code>--device-id=UpDevice object path</code></dt>
 <dd> Display a specific device by a specific UPower UpDevice object path. </dd>
 </dl>
 <h2>BUGS</h2>

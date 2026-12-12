@@ -10,22 +10,22 @@ description: "XvPortNotify – event generated when port attributes change"
 <p>XvPortNotify &#8211; event generated when port attributes change</p>
 <h2>Synopsis</h2>
 <p><code>#include &lt;X11/extensions/Xvlib.h&gt;</code> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>typedef union&nbsp;<wbr>{<br/>
-&nbsp;<wbr>int type;<br/>
-&nbsp;<wbr>XvVideoNotifyEvent xvvideo;<br/>
-&nbsp;<wbr>XvPortNotifyEvent xvport;<br/>
-&nbsp;<wbr>long pad[24];<br/>
-&nbsp;<wbr>&nbsp;<wbr>}&nbsp;<wbr>XvEvent; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>typedef struct&nbsp;<wbr>{<br/>
-&nbsp;<wbr>int type;<br/>
-&nbsp;<wbr>unsigned long serial;<br/>
-&nbsp;<wbr>Bool send_event;<br/>
-&nbsp;<wbr>Display&nbsp;<wbr>*display;<br/>
-&nbsp;<wbr>XvPortID port_id;<br/>
-&nbsp;<wbr>Time time;<br/>
-&nbsp;<wbr>Atom attribute;<br/>
-&nbsp;<wbr>long value;<br/>
-&nbsp;<wbr>&nbsp;<wbr>}&nbsp;<wbr>XvPortNotifyEvent; </p>
+<p>&nbsp;&nbsp;typedef union&nbsp;{<br/>
+&nbsp;int type;<br/>
+&nbsp;XvVideoNotifyEvent xvvideo;<br/>
+&nbsp;XvPortNotifyEvent xvport;<br/>
+&nbsp;long pad[24];<br/>
+&nbsp;&nbsp;}&nbsp;XvEvent; </p>
+<p>&nbsp;&nbsp;typedef struct&nbsp;{<br/>
+&nbsp;int type;<br/>
+&nbsp;unsigned long serial;<br/>
+&nbsp;Bool send_event;<br/>
+&nbsp;Display&nbsp;*display;<br/>
+&nbsp;XvPortID port_id;<br/>
+&nbsp;Time time;<br/>
+&nbsp;Atom attribute;<br/>
+&nbsp;long value;<br/>
+&nbsp;&nbsp;}&nbsp;XvPortNotifyEvent; </p>
 <dl COMPACT>
 <dt><i>type</i></dt>
 <dd>Specifies the type of event: XvPortNotify.</dd>

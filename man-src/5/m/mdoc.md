@@ -148,7 +148,7 @@ description: "mdoc – Mono Documentation XML Format"
 <dt><i>&lt;code lang=LANGUAGE src=SOURCE&gt;TEXT&lt;/code&gt;</i></dt>
 <dd>Display multiple lines of text in a code-like font (similar to the HTML &lt;pre/&gt; element). </dd>
 <p> <i>LANGUAGE</i> is the language this code block is for. For example, if <i>LANGUAGE</i> is <code>C#</code>, then <i>TEXT</i> will get syntax highlighting for the C# language within the Mono Documentation Browser. </p>
-<p> <i>SOURCE</i> is only interpreted by <code><a href="/docs/linux/man/1-mdoc-update/">mdoc-update</a></code>(1). If the <i>src</i> attribute is present when <code><a href="/docs/linux/man/1-mdoc-update/">mdoc-update</a></code>(1) is run, then <i>SOURCE</i> is a file (relative to <code><a href="/docs/linux/man/1-mdoc-update/">mdoc-update</a></code>(1)&#8217;s <code>&#8211;out</code> directory) that should be inserted as the value for <i>TEXT</i>. The contents of <i>TEXT</i> will be ignored by <code><a href="/docs/linux/man/1-mdoc-update/">mdoc-update</a></code>(1) and replaced on every invocation. <i>SOURCE</i> can also contain an &quot;anchor&quot;, e.g. <i>src=&quot;path/to/file.cs#RegionMarker&quot;</i>. If an anchor is present, <i>and</i> <i>LANGUAGE</i> is <i>C#</i>, then <i>#region RegionMarker</i> will be searched for, and the contents between the <i>#region</i> and the following <i>#endregion</i> will be inserted as the value for <i>TEXT</i> element.</p>
+<p> <i>SOURCE</i> is only interpreted by <code><a href="/docs/linux/man/1-mdoc-update/">mdoc-update</a></code>(1). If the <i>src</i> attribute is present when <code><a href="/docs/linux/man/1-mdoc-update/">mdoc-update</a></code>(1) is run, then <i>SOURCE</i> is a file (relative to <code><a href="/docs/linux/man/1-mdoc-update/">mdoc-update</a></code>(1)&#8217;s <code>--out</code> directory) that should be inserted as the value for <i>TEXT</i>. The contents of <i>TEXT</i> will be ignored by <code><a href="/docs/linux/man/1-mdoc-update/">mdoc-update</a></code>(1) and replaced on every invocation. <i>SOURCE</i> can also contain an &quot;anchor&quot;, e.g. <i>src=&quot;path/to/file.cs#RegionMarker&quot;</i>. If an anchor is present, <i>and</i> <i>LANGUAGE</i> is <i>C#</i>, then <i>#region RegionMarker</i> will be searched for, and the contents between the <i>#region</i> and the following <i>#endregion</i> will be inserted as the value for <i>TEXT</i> element.</p>
 <dt><i>&lt;example&gt;XML_TEXT&lt;/example&gt;</i></dt>
 <dd>Indicates an example that should be displayed specially. For example: </dd>
 <pre> &lt;example&gt;
@@ -335,6 +335,6 @@ description: "mdoc – Mono Documentation XML Format"
 <h2>Mailing Lists</h2>
 <dl>
 <dt>Visit <a rel="nofollow" href="http://lists.ximian.com/mailman/listinfo/mono-docs-list">http://lists.ximian.com/mailman/listinfo/mono-docs-list</a> for details.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Web Site</h2>
 <p>Visit <a rel="nofollow" href="http://www.mono-project.com">http://www.mono-project.com</a> for details</p>

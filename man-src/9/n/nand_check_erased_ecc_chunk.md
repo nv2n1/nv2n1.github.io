@@ -13,8 +13,7 @@ description: "nand_check_erased_ecc_chunk – check if an ECC chunk contains (al
 <h2>Arguments</h2>
 <p><i>data</i></p>
 <dl>
-<dd>
-</dd><dd>data buffer to test</dd></dl>
+<dd>data buffer to test</dd></dl>
 <p> <i>datalen</i></p>
 <dl>
 <dd>data length</dd></dl>

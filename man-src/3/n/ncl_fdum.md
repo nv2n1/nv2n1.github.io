@@ -4,6 +4,7 @@ name: "ncl_fdum"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_fdum/"
+description: "FDUM - A routine called when fatal errors occur."
 ---
 
 FDUM - A routine called when fatal errors occur. 

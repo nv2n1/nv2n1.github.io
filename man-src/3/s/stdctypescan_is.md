@@ -45,11 +45,11 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;&#8216;Test&#8217;<br/>
-&nbsp;<wbr>&nbsp;&#8216;abcd&#8217;</p>
+<p>&nbsp;&nbsp;&#8216;Test&#8217;<br/>
+&nbsp;&nbsp;&#8216;abcd&#8217;</p>
 <h2>See also</h2>
 <p>do_scan_is locates the first character in a sequence that conforms to given classification<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(virtual protected member function of std::ctype&lt;CharT&gt;)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(virtual protected member function of std::ctype&lt;CharT&gt;)</i><br/>
 <code>[virtual]</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;locates the first character in a sequence that fails given classification, using the classification table<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;locates the first character in a sequence that fails given classification, using the classification table<br/>
 scan_not <i>(public member function)</i> </p>

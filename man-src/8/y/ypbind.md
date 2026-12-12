@@ -10,7 +10,7 @@ description: "ypbind – NIS binding process"
 <p>ypbind &#8211; NIS binding process</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ypbind</code> [-broadcast | -ypset | -ypsetme] [-c] [-f&nbsp;<wbr><i>configfile</i>] [-no-ping] [-broken-server] [-local-only] [-i | -ping-interval&nbsp;<wbr><i>ping-interval</i>] [-r | -rebind-interval&nbsp;<wbr><i>rebind-interval</i>] [-d | -debug] [-v | -verbose] [-n | -foreground] [-p&nbsp;<wbr><i>port</i>] [-log&nbsp;<wbr><i>log-options</i>] [-no-dbus]</dt>
+<dt> <code>ypbind</code> [-broadcast | -ypset | -ypsetme] [-c] [-f&nbsp;<i>configfile</i>] [-no-ping] [-broken-server] [-local-only] [-i | -ping-interval&nbsp;<i>ping-interval</i>] [-r | -rebind-interval&nbsp;<i>rebind-interval</i>] [-d | -debug] [-v | -verbose] [-n | -foreground] [-p&nbsp;<i>port</i>] [-log&nbsp;<i>log-options</i>] [-no-dbus]</dt>
 <dt> <code>ypbind</code> &#8211;version</dt>
 <dt> <code>ypbind</code> &#8211;help</dt></dl>
 <h2>Description</h2>
@@ -68,7 +68,7 @@ After=NetworkManager-wait-online.service</code></pre>
 <p> <code>-no-dbus</code></p>
 <dl>
 <dd>Disables DBUS support if compiled in.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Prints the version number</dd></dl>
 <h2>Files</h2>

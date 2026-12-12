@@ -22,7 +22,7 @@ description: "gnutls_x509_crq_get_dn – API function"
 <dd> initially holds the size of <i>buf</i></dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This function will copy the name of the Certificate request subject to the provided buffer. The name will be in the form &quot;C=xxxx,O=yyyy,CN=zzzz&quot; as described in RFC 2253. The output string<br/>
-&nbsp;<wbr><i>buf</i>&nbsp;<wbr>will be ASCII or UTF-8 encoded, depending on the certificate data.</p>
+&nbsp;<i>buf</i>&nbsp;will be ASCII or UTF-8 encoded, depending on the certificate data.</p>
 <h2>RETURNS</h2>
 <p> <code>GNUTLS_E_SHORT_MEMORY_BUFFER</code> if the provided buffer is not long enough, and in that case the * <i>buf_size</i> will be updated with the required size. On success 0 is returned.</p>
 <h2>REPORTING BUGS</h2>

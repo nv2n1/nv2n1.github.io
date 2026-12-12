@@ -36,8 +36,7 @@ description: "diffstat – make histogram from diff-output"
 <dd> add SGR color escape sequences to highlight the histogram.</dd>
 <dt><code>-D</code><i> destination</i></dt>
 <dd> specify a directory containing files which can be referred to as the result of applying the differences. <code>diffstat</code> will count the lines in the corresponding files (after adjusting the names by the <code>-p</code> option) to obtain the total number of lines in each file.</dd>
-<dt>
-</dt><dd> The remainder, after subtracting modified and deleted lines, is shown as &quot;unchanged lines&quot;.</dd>
+<dd> The remainder, after subtracting modified and deleted lines, is shown as &quot;unchanged lines&quot;.</dd>
 <dt><code>-d</code></dt>
 <dd> The debug prints a lot of information. It is normally compiled-in, but can be suppressed.</dd>
 <dt><code>-e</code><i> file</i></dt>
@@ -57,16 +56,14 @@ description: "diffstat – make histogram from diff-output"
 <dt>4</dt>
 <dd> to print each value with the histogram.</dd></dl>
 </dl>
-<dt>
-</dt><dd> Any nonzero value gives a histogram. The dots and individual values can be combined, e.g., <code>-f6</code> gives both.</dd>
+<dd> Any nonzero value gives a histogram. The dots and individual values can be combined, e.g., <code>-f6</code> gives both.</dd>
 <dt><code>-h</code></dt>
 <dd> prints the usage message and exits.</dd>
 <dt><code>-k</code></dt>
 <dd> suppress the merging of filenames in the report.</dd>
 <dt><code>-K</code></dt>
 <dd> attempt to improve the annotation of &quot;only&quot; files by looking for a match in the resulting set of files and inferring whether the file was added or removed.</dd>
-<dt>
-</dt><dd> This does not currently work in combination with <code>-R</code> because <code>diffstat</code> maintains only the resulting set of files.</dd>
+<dd> This does not currently work in combination with <code>-R</code> because <code>diffstat</code> maintains only the resulting set of files.</dd>
 <dt><code>-l</code></dt>
 <dd> lists only the filenames. No histogram is generated.</dd>
 <dt><code>-m</code></dt>
@@ -79,8 +76,7 @@ description: "diffstat – make histogram from diff-output"
 <dd> redirect standard output to <i>file</i>.</dd>
 <dt><code>-p</code><i> number</i></dt>
 <dd> override the logic that strips common pathnames, simulating the <code>patch</code> &quot;-p&quot; option.</dd>
-<dt>
-</dt><dd> If you do not give a <code>-p</code> option, <code>diffstat</code> examines the differences and strips the common prefix from the pathnames. This is not what <code>patch</code> does.</dd>
+<dd> If you do not give a <code>-p</code> option, <code>diffstat</code> examines the differences and strips the common prefix from the pathnames. This is not what <code>patch</code> does.</dd>
 <dt><code>-q</code></dt>
 <dd> suppress the &quot;0 files changed&quot; message for empty diffs.</dd>
 <dt><code>-r code</code></dt>
@@ -102,12 +98,10 @@ description: "diffstat – make histogram from diff-output"
 <dd> this is like the <code>-D</code> option, but specifies a location where the original files (before applying differences) can be found.</dd>
 <dt><code>-t</code></dt>
 <dd> overrides the histogram, generates output of comma separated values for the number of changed lines found in the differences for each file: inserted, deleted and modified.</dd>
-<dt>
-</dt><dd> If <code>-S</code> or <code>-D</code> options are given, the number of unchanged lines precedes the number of changes.</dd>
+<dd> If <code>-S</code> or <code>-D</code> options are given, the number of unchanged lines precedes the number of changes.</dd>
 <dt><code>-T</code></dt>
 <dd> prints the numbers that the <code>-t</code> option would show, between the pathname and histogram.</dd>
-<dt>
-</dt><dd> The width of the number of changes is determined by the largest value (but at least 3). The width given in the <code>-w</code> option is separate from the width of these numbers.</dd>
+<dd> The width of the number of changes is determined by the largest value (but at least 3). The width given in the <code>-w</code> option is separate from the width of these numbers.</dd>
 <dt><code>-u</code></dt>
 <dd> suppress the sorting of filenames in the report.</dd>
 <dt><code>-v</code></dt>
@@ -116,14 +110,12 @@ description: "diffstat – make histogram from diff-output"
 <dd> prints the current version number and exits.</dd>
 <dt><code>-w</code><i> number</i></dt>
 <dd> specify the maximum width of the histogram. The histogram will never be shorter than 10 columns, just in case the filenames get too large.</dd>
-<dt>
-</dt><dd> The default is 80 columns, unless the output is to a terminal. In that case, the default width is the terminal&#8217;s width.</dd></dl>
+<dd> The default is 80 columns, unless the output is to a terminal. In that case, the default width is the terminal&#8217;s width.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> <code>Diffstat</code> runs in a POSIX environment. </p>
 <p> You can override the compiled-in paths of programs used for decompressing input files by setting environment variables corresponding to their name: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 DIFFSTAT_BZCAT_PATH
 DIFFSTAT_BZIP2_PATH

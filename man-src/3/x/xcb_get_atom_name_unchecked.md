@@ -23,7 +23,7 @@ xcb_get_atom_name_cookie_t xcb_get_atom_name(xcb_connection_t *conn, xcb_atom_t 
 } <code>xcb_get_atom_name_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_get_atom_name_reply_t *<code>xcb_get_atom_name_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_get_atom_name_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_get_atom_name_reply_t *<code>xcb_get_atom_name_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_get_atom_name_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>char *<code>xcb_get_atom_name_name</code>(const xcb_get_atom_name_request_t *<i>reply</i>);</dd>

@@ -4,6 +4,7 @@ name: "ncl_agchil"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_agchil/"
+description: "AGCHIL - Provides a way for the user to change the color, intensity, text style, etc., of the informational labels."
 ---
 
 AGCHIL - Provides a way for the user to change the color, intensity, text style, etc., of the informational labels. 

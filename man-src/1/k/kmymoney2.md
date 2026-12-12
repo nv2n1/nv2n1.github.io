@@ -21,85 +21,84 @@ description: "KMyMoney – the personal finances manager for KDE"
 <dd> file to open</dd></dl>
 <h3>Generic options:</h3>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show help about options</dd>
-<dt><code>&#8211;help-qt</code></dt>
+<dt><code>--help-qt</code></dt>
 <dd> Show Qt specific options</dd>
-<dt><code>&#8211;help-kde</code></dt>
+<dt><code>--help-kde</code></dt>
 <dd> Show KDE specific options</dd>
-<dt><code>&#8211;help-all</code></dt>
+<dt><code>--help-all</code></dt>
 <dd> Show all options</dd>
-<dt><code>&#8211;author</code></dt>
+<dt><code>--author</code></dt>
 <dd> Show author information</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Show version information</dd>
-<dt><code>&#8211;license</code></dt>
+<dt><code>--license</code></dt>
 <dd> Show license information</dd>
 <dt><code>&#8212;</code></dt>
 <dd> End of options</dd></dl>
 <h3>KDE options</h3>
 <dl>
-<dt><code>&#8211;caption</code><i>&nbsp;<wbr>caption</i></dt>
+<dt><code>--caption</code><i>&nbsp;caption</i></dt>
 <dd> Use <i>caption</i> as name in the titlebar.</dd>
-<dt><code>&#8211;icon</code><i>&nbsp;<wbr>icon</i></dt>
+<dt><code>--icon</code><i>&nbsp;icon</i></dt>
 <dd> Use <i>icon</i> as the application icon. <i>icon</i> is the name of the icon, which can either be an absolute filename path, or otherwise the icon is sought for in places according to the normal KDE rules.</dd>
-<dt><code>&#8211;miniicon</code><i>&nbsp;<wbr>icon</i></dt>
+<dt><code>--miniicon</code><i>&nbsp;icon</i></dt>
 <dd> Use <i>icon</i> as the icon in the titlebar. <i>icon</i> is the filename of the icon, according to the same rules as for the &#8211;icon parameter.</dd>
-<dt><code>&#8211;config</code><i>&nbsp;<wbr>filename</i></dt>
+<dt><code>--config</code><i>&nbsp;filename</i></dt>
 <dd> Use an alternative configuration file, instead of the default, which is normally located in <i>/usr/share/config</i> or in $<code>KDEHOME</code><i>/share/config</i></dd>
-<dt><code>&#8211;dcopserver</code><i>&nbsp;<wbr>server</i></dt>
+<dt><code>--dcopserver</code><i>&nbsp;server</i></dt>
 <dd> Set the address of the DCOP server to attach to.</dd>
-<dt><code>&#8211;nocrashhandler</code></dt>
+<dt><code>--nocrashhandler</code></dt>
 <dd> Disable crash handler, to get core dumps. This option has the same effect as definiting the environment variable KDE_DEBUG.</dd>
-<dt><code>&#8211;waitforwm</code></dt>
+<dt><code>--waitforwm</code></dt>
 <dd> Waits for a WM_NET compatible windowmanager.</dd>
-<dt><code>&#8211;style</code><i>&nbsp;<wbr>style</i></dt>
+<dt><code>--style</code><i>&nbsp;style</i></dt>
 <dd> sets the application GUI style.</dd>
-<dt><code>&#8211;geometry</code><i>&nbsp;<wbr>geometry</i></dt>
+<dt><code>--geometry</code><i>&nbsp;geometry</i></dt>
 <dd> sets the client geometry of the main widget. The geometry parameter follows the normal X convention for geometry, which is on the form:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> [<i>width</i><code>x</code><i>height</i>][{<code>+-</code>}<i>xpos</i>{<code>+-</code>}<i>ypos</i>] Where <i>width</i> and <i>height</i> gives the desired minimum width and height, of the main application window. Both in pixels. A value of 0 specifies the default size. The optional <i>xpos</i> and <i>ypos</i> specifies the x,y-position that which is desired for the application window. Specifying negative values for x or y implies that the x or y position is to be measured from the left or bottom screen edge, instead of as in the normal case, with positive values, from the left and top edges.</dd></dl>
+<dd> [<i>width</i><code>x</code><i>height</i>][{<code>+-</code>}<i>xpos</i>{<code>+-</code>}<i>ypos</i>] Where <i>width</i> and <i>height</i> gives the desired minimum width and height, of the main application window. Both in pixels. A value of 0 specifies the default size. The optional <i>xpos</i> and <i>ypos</i> specifies the x,y-position that which is desired for the application window. Specifying negative values for x or y implies that the x or y position is to be measured from the left or bottom screen edge, instead of as in the normal case, with positive values, from the left and top edges.</dd></dl>
 </dl>
 </dl>
 <h3>Qt options</h3>
 <dl>
-<dt><code>&#8211;display</code><i>&nbsp;<wbr>displayname</i></dt>
+<dt><code>--display</code><i>&nbsp;displayname</i></dt>
 <dd> Use the X-server display <i>displayname</i>.</dd>
-<dt><code>&#8211;session</code><i>&nbsp;<wbr>sessionId</i></dt>
+<dt><code>--session</code><i>&nbsp;sessionId</i></dt>
 <dd> Restore the application for the given <i>sessionId</i>.</dd>
-<dt><code>&#8211;cmap</code></dt>
+<dt><code>--cmap</code></dt>
 <dd> Causes the application to install a private color map on an 8-bit display.</dd>
-<dt><code>&#8211;ncols</code><i>&nbsp;<wbr>count</i></dt>
+<dt><code>--ncols</code><i>&nbsp;count</i></dt>
 <dd> Limits the number of colors allocated in the color cube on an 8-bit display, if the application is using the QApplication::ManyColor color specification.</dd>
-<dt><code>&#8211;nograb</code></dt>
+<dt><code>--nograb</code></dt>
 <dd> Tells Qt to never grab the mouse or the keyboard.</dd>
-<dt><code>&#8211;dograb</code></dt>
+<dt><code>--dograb</code></dt>
 <dd> Running under a debugger can cause an implicit <code>-nograb</code>, use <code>-dograb</code> to override.</dd>
-<dt><code>&#8211;sync</code></dt>
+<dt><code>--sync</code></dt>
 <dd> switches to synchronous mode for debugging.</dd>
-<dt><code>&#8211;fn</code>, &#8211;font<i>&nbsp;<wbr>fontname</i></dt>
+<dt><code>--fn</code>, &#8211;font<i>&nbsp;fontname</i></dt>
 <dd> Defines the default application font. The <i>fontname</i> should be in the X logical font name description format XLFD. For a full description of the format see <i>/usr/X11R6/lib/X11/doc/xlfd.TXT</i> Note that the application might override the font specified with its own font.</dd>
-<dt><code>&#8211;bg</code>, <code>&#8211;background</code><i>&nbsp;<wbr>color</i></dt>
+<dt><code>--bg</code>, <code>--background</code><i>&nbsp;color</i></dt>
 <dd> Sets the default background color and an application palette (light and dark shades are calculated).</dd>
-<dt><code>&#8211;fg</code>, <code>&#8211;foreground</code><i>&nbsp;<wbr>color</i></dt>
+<dt><code>--fg</code>, <code>--foreground</code><i>&nbsp;color</i></dt>
 <dd> Sets the default foreground color.</dd>
-<dt><code>&#8211;btn</code>,<i></i><code>&#8211;button color</code></dt>
+<dt><code>--btn</code>,<i></i><code>--button color</code></dt>
 <dd> Sets the default button color.</dd>
-<dt><code>&#8211;name</code><i>&nbsp;<wbr>name</i></dt>
+<dt><code>--name</code><i>&nbsp;name</i></dt>
 <dd> Sets the application name.</dd>
-<dt><code>&#8211;title</code><i>&nbsp;<wbr>title</i></dt>
-<dd> Sets the application title. This option might, or might not appear in the title bar caption, depending on the application. To change the caption, use the <code>&#8211;caption</code> option instead.</dd>
-<dt><code>&#8211;visual TrueColor</code></dt>
+<dt><code>--title</code><i>&nbsp;title</i></dt>
+<dd> Sets the application title. This option might, or might not appear in the title bar caption, depending on the application. To change the caption, use the <code>--caption</code> option instead.</dd>
+<dt><code>--visual TrueColor</code></dt>
 <dd> Forces the application to use a TrueColor visual on an 8-bit display.</dd>
-<dt><code>&#8211;inputstyle</code><i>&nbsp;<wbr>inputstyle</i></dt>
+<dt><code>--inputstyle</code><i>&nbsp;inputstyle</i></dt>
 <dd> Sets XIM (X Input Method) input style. Possible values are <code>onthespot</code>, <code>overthespot</code>, <code>offthespot</code>and<code>root</code>.</dd>
-<dt><code>&#8211;im</code><i> XIM-server</i></dt>
+<dt><code>--im</code><i> XIM-server</i></dt>
 <dd> Set XIM server.</dd>
-<dt><code>&#8211;noxim</code></dt>
+<dt><code>--noxim</code></dt>
 <dd> Disable XIM.</dd>
-<dt><code>&#8211;reverse</code></dt>
+<dt><code>--reverse</code></dt>
 <dd> Mirror reverses the whole layout of widgets. This means that menus will go in the opposite direction, the scroll bar will be on the opposite side, etc. For a normal western layout that means that menus and tool bars will go from the right edge to the left, the vertical scroll bar will be on the left side and so on. </dd>
 </dl>
 <h2>ENVIRONMENT</h2>
@@ -133,14 +132,12 @@ description: "KMyMoney – the personal finances manager for KDE"
  Arni Ingimundarson &lt;arniing [at] users.sourceforge.net&gt;. </p>
 <p> Please use</p>
 <dl>
-<dt>
-</dt><dd> <code><a rel="nofollow" href="http://sourceforge.net/tracker/?group_id=4708">http://sourceforge.net/tracker/?group_id=4708</a></code></dd></dl>
+<dd> <code><a rel="nofollow" href="http://sourceforge.net/tracker/?group_id=4708">http://sourceforge.net/tracker/?group_id=4708</a></code></dd></dl>
 <p> to report bugs and post support or feature requests.<br/>
  <code>Do not mail the authors directly.</code> </p>
 <p> This manual page was prepared by Karolina Lindqvist &lt;pgd-karolinali [at] algonet.se&gt; for the Debian GNU/Linux system (but may be used by others) and has been enhanced by Thomas Baumgart &lt;ipwizard [at] users.sourceforge.net&gt; to reflect the latest changes in development.</p>
 <h2>SEE ALSO</h2>
 <p> The full documentation for <code>KMyMoney</code> is maintained as a docbook manual. If the <code>khelpcenter</code> program is properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>khelpcenter help:/kmymoney2</code></dd></dl>
+<dd> <code>khelpcenter help:/kmymoney2</code></dd></dl>
 <p> should give you access to the complete manual. Alternatively the manual can be browsed in <code>konqueror</code> giving it the URL <code>help:/kmymoney2</code> </p>

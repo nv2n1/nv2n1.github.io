@@ -4,6 +4,7 @@ name: "stdlocaleidid"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlocaleidid/"
+description: "std::locale::id::id - std::locale::id::id"
 ---
 
 std::locale::id::id - std::locale::id::id

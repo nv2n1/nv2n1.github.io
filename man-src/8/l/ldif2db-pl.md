@@ -21,7 +21,7 @@ description: "ldif2db.pl – Directory Server perl script for importing a LDIF f
 <dd>The Directory Manager DN, or root DN. If not specified, the script will search the server instance configuration for the value.</dd>
 <dt><code>-w</code> <i>password</i></dt>
 <dd>The rootdn password.</dd>
-<dt><code>-w &#8211;</code></dt>
+<dt><code>-w --</code></dt>
 <dd>Prompt for the rootdn password.</dd>
 <dt><code>-j</code> <i>password filename</i></dt>
 <dd>The name of the file that contains the root DN password.</dd>
@@ -52,8 +52,7 @@ description: "ldif2db.pl – Directory Server perl script for importing a LDIF f
 <h2>Example</h2>
 <dl>
 <dt>ldif2db.pl -Z instance1 -n userRoot -i /LDAP/ldif/data.ldif</dt>
-<dd>
-</dd><dt>ldif2db.pl -s &quot;dc=example,dc=com&quot; -i /LDAP/ldif/data.ldif -D &#8216;cn=directory manager&#8217; -w password -P STARTTLS</dt>
+<dt>ldif2db.pl -s &quot;dc=example,dc=com&quot; -i /LDAP/ldif/data.ldif -D &#8216;cn=directory manager&#8217; -w password -P STARTTLS</dt>
 <dd>Note: security must be enabled to use protocol STARTTLS. If STARTTLS is not available it will default to next strongest/available protocol automatically.</dd></dl>
 <h2>Diagnostics</h2>
 <p>Exit status is zero if no errors occur. Errors result in a non-zero exit status and a diagnostic message being written to standard error.</p>

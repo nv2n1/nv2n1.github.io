@@ -32,19 +32,19 @@ description: "boltd – thunderbolt device managing system daemon"
 <p> The pre-boot access control list (<code>BootACL</code>) feature is active when supported by the firmware and when <i>boltd</i> is running on a new enough Linux kernel (&gt;= 4.17). The <i>BootACL</i> is a list of UUIDs, that can be written to the thunderbolt controller. If enabled in the BIOS, all devices in that list will be authorized by the firmware during pre-boot, which means these devices can be used in the BIOS setup and also during Linux early boot. NB: <code>no device verification</code> is done, even when the security level is set to <i>secure</i> mode in the BIOS, i.e. the maximal effective security level for devices in the <i>BootACL</i> is only <i>user</i>. If <i>BootACL</i> support is present, all new devices will be automatically added. Devices that are <i>forgotten</i> (removed from <i>boltd</i>) will also be removed from the <i>BootACL</i>. When a controller is offline, changes to the <i>BootACL</i> will be written to a journal and synchronized back when the controller is online again. </p>
 <p> <i>IOMMU</i> support: if the hardware and firmware support using the input-output memory management unit (IOMMU) to restrict direct memory access to certain safe regions, boltd will detect that feature and change its behavior: As long as iommu support is active, as indicated by the iommu_dma_protection sysfs attribute of the domain controller, new devices will be automatically enrolled with the <i>iommu</i> policy and existing devices with <i>iommu</i> (or <i>auto</i>) policy will be automatically authorized by boltd without any user interaction. When iommu is not active, devices that were enrolled with the <i>iommu</i> policy will not be authorized automatically. The status of iommu support can be inspected by using <code>boltctl domains</code>.</p>
 <h2>Options</h2>
-<p><code>-h, &#8211;help</code></p>
+<p><code>-h, --help</code></p>
 <dl>
 <dd>Prints a short help text and exits.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<p> <code>--version</code></p>
 <dl>
 <dd>Shows the version number and exits.</dd></dl>
-<p> <code>-r, &#8211;replace</code></p>
+<p> <code>-r, --replace</code></p>
 <dl>
 <dd>Replace the currently running boltd instance.</dd></dl>
-<p> <code>&#8211;journal</code></p>
+<p> <code>--journal</code></p>
 <dl>
 <dd>Force logging to the journal.</dd></dl>
-<p> <code>-v, &#8211;verbose</code></p>
+<p> <code>-v, --verbose</code></p>
 <dl>
 <dd>Print debug output.</dd></dl>
 <h2>Environment</h2>

@@ -11,12 +11,11 @@ description: "XkbFreeGeomPoints – Free points in a outline"
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>void XkbFreeGeomPoints</code> <code>(XkbOutlinePtr </code><i>outline</i><code>,</code> <code>int </code><i>first</i><code>,</code> <code>int </code><i>count</i><code>,</code> <code>Bool </code><i>free_all</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; outline</i></dt>
-<dd>
-</dd><dd>outline in which points should be freed</dd>
+<dd>outline in which points should be freed</dd>
 <dt><i>&#8211; first</i></dt>
 <dd>first point to be freed</dd>
 <dt><i>&#8211; count</i></dt>

@@ -12,7 +12,7 @@ description: "gpre – Firebird source pre-processor"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt><code>gpre</code> [<i>option</i>&#8230;] <i>input</i> <i>output</i></dt>
-<dd></dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> <code>gpre</code> is a source pre-processor for easier writing of programs working with the raw Firebird API. It supports multiple source languages. Using <code>gpre</code>, you can mix special SQL-like language with the normal program source.</p>
 <h2>OPTIONS</h2>

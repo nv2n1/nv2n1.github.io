@@ -30,11 +30,10 @@ description: "apcaccess – retrieve status information from"
 <dd>An optional port number where a hostname argument has been specified. The default is 3551, the official port number assigned by <code>IANA </code> for the apcupsd NIS server. The default hostname and port are obtained from the configuration file.</dd></dl>
 <p> uses apcupsd&#8217;s inbuilt Network Information Server (NIS) &#8212; no relation to Sun&#8217;s NIS/YP service &#8212; to obtain the current status information from the UPS on the local or remote computer. It is therefore necessary to have the following configuration directives: </p>
 <dt><code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>NETSERVER on</code></dt>
-<dd>
-</dd><dt><code><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>NISPORT 3551</code></dt>
-<dd></dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NETSERVER on</code></dt>
+<dt><code><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NISPORT 3551</code></dt>
+</dl>
 <p> in the /etc/apcupsd/apcupsd.conf configuration file so that the Network Information Server will be accessible. Firewall rules for appropriate network access may also be needed.</p>
 <h2>Status Report Format</h2>
 <p>The status report output format is simple ASCII. Generally there is a single piece of information on each line of output. The content varies based on the model of UPS being used and, in some cases, the firmware version.</p>
@@ -245,7 +244,7 @@ description: "apcaccess – retrieve status information from"
 <dt><code>APCMODEL</code></dt>
 <dd>: APC model information</dd>
 <dt><code>* presence dependant on USB firmware version.</code></dt>
-<dd></dd></dl>
+</dl>
 <h3>Web/SNMP (AP9716) or PowerNet SNMP (AP9605) SmartSlot Card</h3>
 <dl>
 <dt><code>LINEV</code></dt>

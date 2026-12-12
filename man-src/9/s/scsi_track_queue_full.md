@@ -13,8 +13,7 @@ description: "scsi_track_queue_full – track QUEUE_FULL events to adjust queue 
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>SCSI Device in question</dd></dl>
+<dd>SCSI Device in question</dd></dl>
 <p> <i>depth</i></p>
 <dl>
 <dd>Current number of outstanding SCSI commands on this device, not counting the one returned as QUEUE_FULL.</dd></dl>

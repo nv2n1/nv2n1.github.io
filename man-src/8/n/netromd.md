@@ -36,11 +36,11 @@ description: "netromd – Send and receive NET/ROM routing messages"
 <dd>Display the version.</dd></dl>
 <h2>Files</h2>
 <pre>/proc/net/nr_neigh
-<br>
+<br/>
 /proc/net/nr_nodes
-<br>
+<br/>
 /etc/ax25/axports
-<br>
+<br/>
 /etc/ax25/nrbroadcast</pre>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/4-ax25/">ax25</a></code>(4), <code><a href="/docs/linux/man/5-axports/">axports</a></code>(5), <code><a href="/docs/linux/man/5-nrbroadcast/">nrbroadcast</a></code>(5), <code><a href="/docs/linux/man/4-netrom/">netrom</a></code>(4), <code><a href="/docs/linux/man/8-nrparms/">nrparms</a></code>(8).</p>

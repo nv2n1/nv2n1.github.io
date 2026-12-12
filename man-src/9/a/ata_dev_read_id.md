@@ -13,8 +13,7 @@ description: "ata_dev_read_id – Read ID data from the specified device"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>target device</dd></dl>
+<dd>target device</dd></dl>
 <p> <i>p_class</i></p>
 <dl>
 <dd>pointer to class of the target device (may be changed)</dd></dl>

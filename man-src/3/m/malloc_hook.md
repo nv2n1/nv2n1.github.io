@@ -38,23 +38,23 @@ void (*__after_morecore_hook)(void);
 <p> /* Variables to save original hooks. */ static void *(*old_malloc_hook)(size_t, const void *); </p>
 <p> /* Override initializing hook from the C library. */ void (*__malloc_initialize_hook) (void) = my_init_hook; </p>
 <p> static void my_init_hook(void) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;old_malloc_hook&nbsp;=&nbsp;__malloc_hook;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__malloc_hook&nbsp;=&nbsp;my_malloc_hook; } </p>
+&nbsp;&nbsp;&nbsp;&nbsp;old_malloc_hook&nbsp;=&nbsp;__malloc_hook;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__malloc_hook&nbsp;=&nbsp;my_malloc_hook; } </p>
 <p> static void * my_malloc_hook(size_t size, const void *caller) {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;void&nbsp;*result; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Restore all old hooks&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__malloc_hook&nbsp;=&nbsp;old_malloc_hook; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Call recursively&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;result&nbsp;=&nbsp;malloc(size); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Save underlying hooks&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;old_malloc_hook&nbsp;=&nbsp;__malloc_hook; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;printf()&nbsp;might call malloc(), so protect it too.&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;malloc(%zu)&nbsp;called from&nbsp;%p returns&nbsp;%p
+&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;*result; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Restore all old hooks&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__malloc_hook&nbsp;=&nbsp;old_malloc_hook; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Call recursively&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;result&nbsp;=&nbsp;malloc(size); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Save underlying hooks&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;old_malloc_hook&nbsp;=&nbsp;__malloc_hook; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;printf()&nbsp;might call malloc(), so protect it too.&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;malloc(%zu)&nbsp;called from&nbsp;%p returns&nbsp;%p
 &quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;size, caller, result); </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;/*&nbsp;Restore our own hooks&nbsp;*/<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__malloc_hook&nbsp;=&nbsp;my_malloc_hook; </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return result; }</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;size, caller, result); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;/*&nbsp;Restore our own hooks&nbsp;*/<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__malloc_hook&nbsp;=&nbsp;my_malloc_hook; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;return result; }</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/3-mallinfo/">mallinfo</a></code>(3), <code><a href="/docs/linux/man/3-malloc/">malloc</a></code>(3), <code><a href="/docs/linux/man/3-mcheck/">mcheck</a></code>(3), <code><a href="/docs/linux/man/3-mtrace/">mtrace</a></code>(3)</p>
 <h2>COLOPHON</h2>

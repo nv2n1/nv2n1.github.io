@@ -4,6 +4,7 @@ name: "replace_page_cache_page"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-replace_page_cache_page/"
+description: "replace_page_cache_page - replace a pagecache page with a new one"
 ---
 
 replace_page_cache_page - replace a pagecache page with a new one
@@ -15,7 +16,7 @@ replace_page_cache_page - replace a pagecache page with a new one
 <h2>Arguments</h2>
 
 <i>old</i>
-<dl><dd></dd><dd>page to be replaced</dd></dl>
+<dl><dd>page to be replaced</dd></dl>
  
 
  <i>new</i>

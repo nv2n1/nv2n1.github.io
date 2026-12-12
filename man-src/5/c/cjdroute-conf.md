@@ -32,9 +32,9 @@ description: "cjdroute.conf – Cjdns configuration file"
 <p> Example:<br/>
  &quot;authorizedPasswords&quot;:<br/>
  [<br/>
-&nbsp;<wbr>{&nbsp;<wbr>&quot;password&quot;:&nbsp;<wbr>&quot;AnExamplePassword&quot;,&nbsp;<wbr>&quot;user&quot;:&nbsp;<wbr>&quot;Bob&quot;&nbsp;<wbr>},<br/>
-&nbsp;<wbr>{&nbsp;<wbr>&quot;password&quot;:&nbsp;<wbr>&quot;YetAnotherExample&quot;,&nbsp;<wbr>&quot;user&quot;:&nbsp;<wbr>&quot;Alice&quot;&nbsp;<wbr>},<br/>
-&nbsp;<wbr>{&nbsp;<wbr>&quot;password&quot;:&nbsp;<wbr>&quot;j3fus4r3gkhv80xdz1yqc0qvn1p91hr&quot;,&nbsp;<wbr>&quot;user&quot;:&nbsp;<wbr>&quot;Eve&quot;&nbsp;<wbr>}<br/>
+&nbsp;{&nbsp;&quot;password&quot;:&nbsp;&quot;AnExamplePassword&quot;,&nbsp;&quot;user&quot;:&nbsp;&quot;Bob&quot;&nbsp;},<br/>
+&nbsp;{&nbsp;&quot;password&quot;:&nbsp;&quot;YetAnotherExample&quot;,&nbsp;&quot;user&quot;:&nbsp;&quot;Alice&quot;&nbsp;},<br/>
+&nbsp;{&nbsp;&quot;password&quot;:&nbsp;&quot;j3fus4r3gkhv80xdz1yqc0qvn1p91hr&quot;,&nbsp;&quot;user&quot;:&nbsp;&quot;Eve&quot;&nbsp;}<br/>
  ]</dl>
 <p> <code>&quot;admin&quot;:</code> {&#8230;}</p>
 <dl>
@@ -62,13 +62,13 @@ description: "cjdroute.conf – Cjdns configuration file"
 <dl>
 <dd>&quot;1.2.3.4:54321&quot;:<br/>
  {<br/>
-&nbsp;<wbr>&quot;password&quot;:&nbsp;<wbr>&quot;password From Your Peer&#8217;s authorizedPasswords&quot;,<br/>
-&nbsp;<wbr>&quot;publicKey&quot;:&nbsp;<wbr>&quot;Your Peer&#8217;s publicKey.k&quot;<br/>
+&nbsp;&quot;password&quot;:&nbsp;&quot;password From Your Peer&#8217;s authorizedPasswords&quot;,<br/>
+&nbsp;&quot;publicKey&quot;:&nbsp;&quot;Your Peer&#8217;s publicKey.k&quot;<br/>
  },<br/>
  &quot;5.6.7.8:46321&quot;:<br/>
  {<br/>
-&nbsp;<wbr>&quot;password&quot;:&nbsp;<wbr>&quot;Correct Horse Battery Staple&quot;,<br/>
-&nbsp;<wbr>&quot;publicKey&quot;:&nbsp;<wbr>&quot;Other Peer&#8217;s publicKey.k&quot;<br/>
+&nbsp;&quot;password&quot;:&nbsp;&quot;Correct Horse Battery Staple&quot;,<br/>
+&nbsp;&quot;publicKey&quot;:&nbsp;&quot;Other Peer&#8217;s publicKey.k&quot;<br/>
  }</dd></dl>
 <p> }</dl>
 </dl>
@@ -88,18 +88,18 @@ description: "cjdroute.conf – Cjdns configuration file"
 <p> Example: </p>
 <p> &quot;allowedConnections&quot;:<br/>
  [ </p>
-<p>&nbsp;<wbr>{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;publicKey&quot;:&nbsp;<wbr>&quot;f64hfl7c4uxt6krmhPutTheRealAddressOfANodeHere7kfm5m0.k&quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;ip4Address&quot;:&nbsp;<wbr>&quot;192.168.1.24&quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;ip4Prefix&quot;: 24,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;ip6Address&quot;:&nbsp;<wbr>&quot;2001:123:ab::10&quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;ip6Prefix&quot;: 0 </p>
-<p>&nbsp;<wbr>}, </p>
-<p>&nbsp;<wbr>{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;publicKey&quot;:&nbsp;<wbr>&quot;ydq8csdk8p8ThisIsJustAnExampleAddresstxuyqdf27hvn2z0.k&quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;ip4Address&quot;:&nbsp;<wbr>&quot;192.168.1.25&quot;,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&quot;ip4Prefix&quot;: 24 </p>
-<p>&nbsp;<wbr>}<br/>
+<p>&nbsp;{<br/>
+&nbsp;&nbsp;&quot;publicKey&quot;:&nbsp;&quot;f64hfl7c4uxt6krmhPutTheRealAddressOfANodeHere7kfm5m0.k&quot;,<br/>
+&nbsp;&nbsp;&quot;ip4Address&quot;:&nbsp;&quot;192.168.1.24&quot;,<br/>
+&nbsp;&nbsp;&quot;ip4Prefix&quot;: 24,<br/>
+&nbsp;&nbsp;&quot;ip6Address&quot;:&nbsp;&quot;2001:123:ab::10&quot;,<br/>
+&nbsp;&nbsp;&quot;ip6Prefix&quot;: 0 </p>
+<p>&nbsp;}, </p>
+<p>&nbsp;{<br/>
+&nbsp;&nbsp;&quot;publicKey&quot;:&nbsp;&quot;ydq8csdk8p8ThisIsJustAnExampleAddresstxuyqdf27hvn2z0.k&quot;,<br/>
+&nbsp;&nbsp;&quot;ip4Address&quot;:&nbsp;&quot;192.168.1.25&quot;,<br/>
+&nbsp;&nbsp;&quot;ip4Prefix&quot;: 24 </p>
+<p>&nbsp;}<br/>
  ]</dl>
 <p> <i>&quot;outgoingConnections&quot;:</i> [&#8230;]</p>
 <dl>
@@ -107,9 +107,9 @@ description: "cjdroute.conf – Cjdns configuration file"
 <p> Example: </p>
 <p> &quot;outgoingConnections&quot;:<br/>
  [<br/>
-&nbsp;<wbr>&quot;6743gf5tw80ExampleExampleExampleExamplevlyb23zfnuzv0.k&quot;,<br/>
-&nbsp;<wbr>&quot;pw9tfmr8pcrExampleExampleExampleExample8rhg1pgwpwf80.k&quot;,<br/>
-&nbsp;<wbr>&quot;g91lxyxhq0kExampleExampleExampleExample6t0mknuhw75l0.k&quot;<br/>
+&nbsp;&quot;6743gf5tw80ExampleExampleExampleExamplevlyb23zfnuzv0.k&quot;,<br/>
+&nbsp;&quot;pw9tfmr8pcrExampleExampleExampleExample8rhg1pgwpwf80.k&quot;,<br/>
+&nbsp;&quot;g91lxyxhq0kExampleExampleExampleExample6t0mknuhw75l0.k&quot;<br/>
  ] </p>
 </dl>
 </dl>
@@ -138,13 +138,13 @@ description: "cjdroute.conf – Cjdns configuration file"
 <dd>This section is used to configure the dns capabilities being added to cjdns. Unfortunetly, there is no documentation for this DNS section at this time. </dd>
 <p> <i>&quot;keys&quot;:</i> [&#8230;]</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>&quot;servers&quot;:</i> [&#8230;]</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <i>&quot;MinSignatures&quot;:</i> Integer</p>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>Files</h2>
 <p><code>/etc/cjdroute.conf</code></p>

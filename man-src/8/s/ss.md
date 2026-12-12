@@ -15,23 +15,23 @@ description: "ss – another utility to investigate sockets"
 <h2>Options</h2>
 <p>When no option is used ss displays a list of open non-listening sockets (e.g. TCP/UNIX/UDP) that have established connection.</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show summary of options.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd>Output version information.</dd>
-<dt><code>-H, &#8211;no-header</code></dt>
+<dt><code>-H, --no-header</code></dt>
 <dd>Suppress header line.</dd>
-<dt><code>-O, &#8211;oneline</code></dt>
+<dt><code>-O, --oneline</code></dt>
 <dd>Print each socket&#8217;s data on a single line.</dd>
-<dt><code>-n, &#8211;numeric</code></dt>
+<dt><code>-n, --numeric</code></dt>
 <dd>Do not try to resolve service names. Show exact bandwidth values, instead of human-readable.</dd>
-<dt><code>-r, &#8211;resolve</code></dt>
+<dt><code>-r, --resolve</code></dt>
 <dd>Try to resolve numeric address/ports.</dd>
-<dt><code>-a, &#8211;all</code></dt>
+<dt><code>-a, --all</code></dt>
 <dd>Display both listening and non-listening (for TCP this means established connections) sockets.</dd>
-<dt><code>-l, &#8211;listening</code></dt>
+<dt><code>-l, --listening</code></dt>
 <dd>Display only listening sockets (these are omitted by default).</dd>
-<dt><code>-o, &#8211;options</code></dt>
+<dt><code>-o, --options</code></dt>
 <dd>Show timer information. For TCP protocol, the output format is:</dd>
 <dl>
 <dd>timer:(&lt;timer_name&gt;,&lt;expire_time&gt;,&lt;retrans&gt;) </dd>
@@ -50,7 +50,7 @@ description: "ss – another utility to investigate sockets"
 <dt><code>&lt;retrans&gt;</code></dt>
 <dd>how many times the retransmission occurred</dd></dl>
 </dl>
-<dt><code>-e, &#8211;extended</code></dt>
+<dt><code>-e, --extended</code></dt>
 <dd>Show detailed socket information. The output format is:</dd>
 <dl>
 <dd>uid:&lt;uid_number&gt; ino:&lt;inode_number&gt; sk:&lt;cookie&gt; </dd>
@@ -64,18 +64,16 @@ description: "ss – another utility to investigate sockets"
 <dt><code>&lt;cookie&gt;</code></dt>
 <dd>an uuid of the socket</dd></dl>
 </dl>
-<dt><code>-m, &#8211;memory</code></dt>
+<dt><code>-m, --memory</code></dt>
 <dd>Show socket memory usage. The output format is:</dd>
 <dl>
 <dd>skmem:(r&lt;rmem_alloc&gt;,rb&lt;rcv_buf&gt;,t&lt;wmem_alloc&gt;,tb&lt;snd_buf&gt;, </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>f&lt;fwd_alloc&gt;,w&lt;wmem_queued&gt;,o&lt;opt_mem&gt;,</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>bl&lt;back_log&gt;,d&lt;sock_drop&gt;)</dd></dl>
 </dl>
 <dl>
@@ -106,13 +104,12 @@ description: "ss – another utility to investigate sockets"
 <dt><code>&lt;sock_drop&gt;</code></dt>
 <dd>the number of packets dropped before they are de-multiplexed into the socket</dd></dl>
 </dl>
-<dt><code>-p, &#8211;processes</code></dt>
+<dt><code>-p, --processes</code></dt>
 <dd>Show process using socket.</dd>
-<dt><code>-i, &#8211;info</code></dt>
+<dt><code>-i, --info</code></dt>
 <dd>Show internal TCP information. Below fields may appear:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ts</code></dt>
 <dd>show string &quot;ts&quot; if the timestamp option is set</dd></dl>
 <dl>
@@ -191,11 +188,10 @@ description: "ss – another utility to investigate sockets"
 <dt><code>tcp-ulp-mptcp flags:[MmBbJjecv] token:&lt;rem_token(rem_id)/loc_token(loc_id)&gt; seq:&lt;sn&gt; sfseq:&lt;ssn&gt; ssnoff:&lt;off&gt; maplen:&lt;maplen&gt;</code></dt>
 <dd>MPTCP subflow information</dd></dl>
 </dl>
-<dt><code>&#8211;tos</code></dt>
+<dt><code>--tos</code></dt>
 <dd>Show ToS and priority information. Below fields may appear:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>tos</code></dt>
 <dd>IPv4 Type-of-Service byte</dd></dl>
 <dl>
@@ -205,28 +201,25 @@ description: "ss – another utility to investigate sockets"
 <dt><code>class_id</code></dt>
 <dd>Class id set by net_cls cgroup. If class is zero this shows priority set by SO_PRIORITY.</dd></dl>
 </dl>
-<dt><code>&#8211;cgroup</code></dt>
+<dt><code>--cgroup</code></dt>
 <dd>Show cgroup information. Below fields may appear:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>cgroup</code></dt>
 <dd>Cgroup v2 pathname. This pathname is relative to the mount point of the hierarchy.</dd></dl>
 </dl>
-<dt><code>-K, &#8211;kill</code></dt>
+<dt><code>-K, --kill</code></dt>
 <dd>Attempts to forcibly close sockets. This option displays sockets that are successfully closed and silently skips sockets that the kernel does not support closing. It supports IPv4 and IPv6 sockets only.</dd>
-<dt><code>-s, &#8211;summary</code></dt>
+<dt><code>-s, --summary</code></dt>
 <dd>Print summary statistics. This option does not parse socket lists obtaining summary from various sources. It is useful when amount of sockets is so huge that parsing /proc/net/tcp is painful.</dd>
-<dt><code>-E, &#8211;events</code></dt>
+<dt><code>-E, --events</code></dt>
 <dd>Continually display sockets as they are destroyed</dd>
-<dt><code>-Z, &#8211;context</code></dt>
+<dt><code>-Z, --context</code></dt>
 <dd>As the <code>-p</code> option but also shows process security context. </dd>
 <p> For <code><a href="/docs/linux/man/7-netlink/">netlink</a></code>(7) sockets the initiating process context is displayed as follows:</p>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>1.</dt>
 <dd>If valid pid show the process context.</dd>
 <dt>2.</dt>
@@ -235,43 +228,43 @@ description: "ss – another utility to investigate sockets"
 <dd>If a unique identifier has been allocated by the kernel or netlink user, show context as &quot;unavailable&quot;. This will generally indicate that a process has more than one netlink socket active.</dd></dl>
 </dl>
 </dl>
-<dt><code>-z, &#8211;contexts</code></dt>
+<dt><code>-z, --contexts</code></dt>
 <dd>As the <code>-Z</code> option but also shows the socket context. The socket context is taken from the associated inode and is not the actual socket context held by the kernel. Sockets are typically labeled with the context of the creating process, however the context shown will reflect any policy role, type and/or range transition rules applied, and is therefore a useful reference.</dd>
-<dt><code>-N NSNAME, &#8211;net=NSNAME</code></dt>
+<dt><code>-N NSNAME, --net=NSNAME</code></dt>
 <dd>Switch to the specified network namespace name.</dd>
-<dt><code>-b, &#8211;bpf</code></dt>
+<dt><code>-b, --bpf</code></dt>
 <dd>Show socket classic BPF filters (only administrators are allowed to get these information).</dd>
-<dt><code>-4, &#8211;ipv4</code></dt>
+<dt><code>-4, --ipv4</code></dt>
 <dd>Display only IP version 4 sockets (alias for -f inet).</dd>
-<dt><code>-6, &#8211;ipv6</code></dt>
+<dt><code>-6, --ipv6</code></dt>
 <dd>Display only IP version 6 sockets (alias for -f inet6).</dd>
-<dt><code>-0, &#8211;packet</code></dt>
+<dt><code>-0, --packet</code></dt>
 <dd>Display PACKET sockets (alias for -f link).</dd>
-<dt><code>-t, &#8211;tcp</code></dt>
+<dt><code>-t, --tcp</code></dt>
 <dd>Display TCP sockets.</dd>
-<dt><code>-u, &#8211;udp</code></dt>
+<dt><code>-u, --udp</code></dt>
 <dd>Display UDP sockets.</dd>
-<dt><code>-d, &#8211;dccp</code></dt>
+<dt><code>-d, --dccp</code></dt>
 <dd>Display DCCP sockets.</dd>
-<dt><code>-w, &#8211;raw</code></dt>
+<dt><code>-w, --raw</code></dt>
 <dd>Display RAW sockets.</dd>
-<dt><code>-x, &#8211;unix</code></dt>
+<dt><code>-x, --unix</code></dt>
 <dd>Display Unix domain sockets (alias for -f unix).</dd>
-<dt><code>-S, &#8211;sctp</code></dt>
+<dt><code>-S, --sctp</code></dt>
 <dd>Display SCTP sockets.</dd>
-<dt><code>&#8211;vsock</code></dt>
+<dt><code>--vsock</code></dt>
 <dd>Display vsock sockets (alias for -f vsock).</dd>
-<dt><code>&#8211;xdp</code></dt>
+<dt><code>--xdp</code></dt>
 <dd>Display XDP sockets (alias for -f xdp).</dd>
-<dt><code>&#8211;inet-sockopt</code></dt>
+<dt><code>--inet-sockopt</code></dt>
 <dd>Display inet socket options.</dd>
-<dt><code>-f FAMILY, &#8211;family=FAMILY</code></dt>
+<dt><code>-f FAMILY, --family=FAMILY</code></dt>
 <dd>Display sockets of type FAMILY. Currently the following families are supported: unix, inet, inet6, link, netlink, vsock, xdp.</dd>
-<dt><code>-A QUERY, &#8211;query=QUERY, &#8211;socket=QUERY</code></dt>
+<dt><code>-A QUERY, --query=QUERY, --socket=QUERY</code></dt>
 <dd>List of socket tables to dump, separated by commas. The following identifiers are understood: all, inet, tcp, udp, raw, unix, packet, netlink, unix_dgram, unix_stream, unix_seqpacket, packet_raw, packet_dgram, dccp, sctp, vsock_stream, vsock_dgram, xdp Any item in the list may optionally be prefixed by an exclamation mark (<code>!</code>) to exclude that socket table from being dumped.</dd>
-<dt><code>-D FILE, &#8211;diag=FILE</code></dt>
+<dt><code>-D FILE, --diag=FILE</code></dt>
 <dd>Do not display anything, just dump raw information about TCP sockets to FILE after applying filters. If FILE is &#8211; stdout is used.</dd>
-<dt><code>-F FILE, &#8211;filter=FILE</code></dt>
+<dt><code>-F FILE, --filter=FILE</code></dt>
 <dd>Read filter information from FILE. Each line of FILE is interpreted like single command line option. If FILE is &#8211; stdin is used.</dd>
 <dt><code>FILTER := [ state STATE-FILTER ] [ EXPRESSION ]</code></dt>
 <dd>Please take a look at the official documentation for details regarding filters. </dd>
@@ -305,8 +298,7 @@ description: "ss – another utility to investigate sockets"
 <dd>Match if the port or path of the source address was automatically allocated (rather than explicitly specified).</dd></dl>
 <p> Most operators have aliases. If no operator is supplied &quot;=&quot; is assumed. Each of the following groups of operators are all equivalent:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>= == eq</dd>
 <dt>&bull;</dt>

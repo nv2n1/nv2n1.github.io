@@ -4,11 +4,12 @@ name: "ncl_c_natgridd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_natgridd/"
+description: "c_natgrids - primary double precision C entry for natural neighbor gridding"
 ---
 
 c_natgrids - primary double precision C entry for natural neighbor gridding
 <h2>Function Prototype</h2>double *c_natgridd(int, double [], double [], double [], 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int, int, double&nbsp;<wbr>[], double&nbsp;<wbr>[], int&nbsp;<wbr>*);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int, int, double&nbsp;[], double&nbsp;[], int&nbsp;*);
 <h2>Synopsis</h2>double *c_natgridd (npnts, x, y, z, numxout, numyout, xi, yi, ier);
 <h2>Description</h2><dl COMPACT><dt>npnts
 </dt><dd>The number of input data points. (npnts &gt; 3).
@@ -34,7 +35,7 @@ c_natgrids - primary double precision C entry for natural neighbor gridding
  and we set: 
 
  
-&nbsp;<wbr>&nbsp;<wbr>out&nbsp;<wbr>=&nbsp;<wbr>c_natgridd(numin, x, y, z, numxout, numyout, xo, yo,&nbsp;<wbr>&amp;ier); 
+&nbsp;&nbsp;out&nbsp;=&nbsp;c_natgridd(numin, x, y, z, numxout, numyout, xo, yo,&nbsp;&amp;ier); 
 
  then out[i*numyout+j] is the interpolated function value at coordinate point (xo[i],yo[j]) for 0 &lt;= i &lt; numxout and 0 &lt;= j &lt; numyout. The space for out is allocated internal to c_natgrids and is numxout*numyout double values in size.
 <h2>Access</h2>To use c_natgridd, load the NCAR Graphics library ngmath.

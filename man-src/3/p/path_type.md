@@ -4,6 +4,7 @@ name: "path_type"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-path_type/"
+description: "QuantLib::SingleVariate - default Monte Carlo traits for single-variate models"
 ---
 
 QuantLib::SingleVariate - default Monte Carlo traits for single-variate models 

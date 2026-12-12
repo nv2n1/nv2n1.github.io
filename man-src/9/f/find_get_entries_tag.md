@@ -4,6 +4,7 @@ name: "find_get_entries_tag"
 section: "9"
 letter: "f"
 url: "/docs/linux/man/9-find_get_entries_tag/"
+description: "find_get_entries_tag - find and return entries that match tag"
 ---
 
 find_get_entries_tag - find and return entries that match <i>tag</i>
@@ -15,7 +16,7 @@ find_get_entries_tag - find and return entries that match <i>tag</i>
 <h2>Arguments</h2>
 
 <i>mapping</i>
-<dl><dd></dd><dd>the address_space to search</dd></dl>
+<dl><dd>the address_space to search</dd></dl>
  
 
  <i>start</i>

@@ -5,6 +5,7 @@ name: "perlmacosx"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlmacosx/"
+description: "perlmacosx - Perl under Mac OS X"
 ---
 
 perlmacosx - Perl under Mac OS X 
@@ -184,8 +185,6 @@ perlmacosx - Perl under Mac OS X
 
 
 <dt><a HREF="#lbAM">Starting From Scratch</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAN">AUTHOR</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAO">DATE</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAN">AUTHOR</a>
+</dt><dt><a HREF="#lbAO">DATE</a>
+</dt></dl>

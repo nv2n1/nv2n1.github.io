@@ -83,11 +83,9 @@ description: "telnet – user interface to the TELNET protocol"
 <p> Valid arguments for the encrypt command are as follows:</p>
 <dl>
 <dt><code>disable </code><i>type </i> [<code>input | output</code> ]</dt>
-<dd>
-</dd><dd>Disables the specified type of encryption. If you omit the input and output, both input and output are disabled. To obtain a list of available types, use the <code>encrypt disable ?</code> command.</dd>
+<dd>Disables the specified type of encryption. If you omit the input and output, both input and output are disabled. To obtain a list of available types, use the <code>encrypt disable ?</code> command.</dd>
 <dt><code>enable </code><i>type </i> [<code>input | output</code> ]</dt>
-<dd>
-</dd><dd>Enables the specified type of encryption. If you omit input and output, both input and output are enabled. To obtain a list of available types, use the <code>encrypt enable ?</code> command.</dd>
+<dd>Enables the specified type of encryption. If you omit input and output, both input and output are enabled. To obtain a list of available types, use the <code>encrypt enable ?</code> command.</dd>
 <dt><code>input</code></dt>
 <dd> This is the same as the <code>encrypt start input</code> command.</dd>
 <dt><code>-input</code></dt>
@@ -140,8 +138,7 @@ description: "telnet – user interface to the TELNET protocol"
 <dt><code>?</code></dt>
 <dd> Prints out help information for the <code>mode</code> command.</dd></dl>
 <dt> <code>open </code><i>host</i> [-<code>l </code><i>user</i> ] [[-<i>port</i> ] ]</dt>
-<dd>
-</dd><dd>Open a connection to the named host. If no port number is specified, <code>telnet</code> will attempt to contact a <code>TELNET</code> server at the default port. The host specification may be either a host name (see <a href="/docs/linux/man/5-hosts/">hosts</a>(5)) or an Internet address specified in the &ldquo;dot notation&rdquo; (see inet(3)). The [-<code>l</code> ] option may be used to specify the user name to be passed to the remote system via the <code>ENVIRON</code> option. When connecting to a non-standard port, <code>telnet</code> omits any automatic initiation of <code>TELNET</code> options. When the port number is preceded by a minus sign, the initial option negotiation is done. After establishing a connection, the file .telnetrc in the users home directory is opened. Lines beginning with a # are comment lines. Blank lines are ignored. Lines that begin without white space are the start of a machine entry. The first thing on the line is the name of the machine that is being connected to. The rest of the line, and successive lines that begin with white space are assumed to be <code>telnet</code> commands and are processed as if they had been typed in manually to the <code>telnet</code> command prompt.</dd>
+<dd>Open a connection to the named host. If no port number is specified, <code>telnet</code> will attempt to contact a <code>TELNET</code> server at the default port. The host specification may be either a host name (see <a href="/docs/linux/man/5-hosts/">hosts</a>(5)) or an Internet address specified in the &ldquo;dot notation&rdquo; (see inet(3)). The [-<code>l</code> ] option may be used to specify the user name to be passed to the remote system via the <code>ENVIRON</code> option. When connecting to a non-standard port, <code>telnet</code> omits any automatic initiation of <code>TELNET</code> options. When the port number is preceded by a minus sign, the initial option negotiation is done. After establishing a connection, the file .telnetrc in the users home directory is opened. Lines beginning with a # are comment lines. Blank lines are ignored. Lines that begin without white space are the start of a machine entry. The first thing on the line is the name of the machine that is being connected to. The rest of the line, and successive lines that begin with white space are assumed to be <code>telnet</code> commands and are processed as if they had been typed in manually to the <code>telnet</code> command prompt.</dd>
 <dt><code>quit</code></dt>
 <dd> Close any open <code>TELNET</code> session and exit <code>telnet </code> An end of file (in command mode) will also close a session and exit.</dd>
 <dt><code>send </code><i>arguments</i></dt>
@@ -178,18 +175,14 @@ description: "telnet – user interface to the TELNET protocol"
 <dt><code>synch</code></dt>
 <dd> Sends the <code>TELNET SYNCH</code> sequence. This sequence causes the remote system to discard all previously typed (but not yet read) input. This sequence is sent as <code>TCP</code> urgent data (and may not work if the remote system is a BSD 4.2 system &#8212; if it doesn&#8217;t work, a lower case &ldquo;r&rdquo; may be echoed on the terminal).</dd>
 <dt><code>do </code><i>cmd</i></dt>
-<dd>
-</dd><dt><code>dont </code><i>cmd</i></dt>
-<dd>
-</dd><dt><code>will </code><i>cmd</i></dt>
-<dd>
-</dd><dt><code>wont </code><i>cmd</i></dt>
+<dt><code>dont </code><i>cmd</i></dt>
+<dt><code>will </code><i>cmd</i></dt>
+<dt><code>wont </code><i>cmd</i></dt>
 <dd> Sends the <code>TELNET DO</code> <i>cmd</i> sequence. <i>Cmd</i> can be either a decimal number between 0 and 255, or a symbolic name for a specific <code>TELNET</code> command. <i>Cmd</i> can also be either <code>help</code> or <code>?</code> to print out help information, including a list of known symbolic names.</dd>
 <dt><code>?</code></dt>
 <dd> Prints out help information for the <code>send</code> command.</dd></dl>
 <dt><code>set </code><i>argument value</i></dt>
-<dd>
-</dd><dt><code>unset </code><i>argument value</i></dt>
+<dt><code>unset </code><i>argument value</i></dt>
 <dd> The <code>set</code> command will set any one of a number of <code>telnet</code> variables to a specific value or to <code>TRUE</code> The special value <code>off</code> turns off the function associated with the variable, this is equivalent to using the <code>unset</code> command. The <code>unset</code> command will disable or set to <code>FALSE</code> any of the specified functions. The values of variables may be interrogated with the <code>display</code> command. The variables which may be set or unset, but not toggled, are listed here. In addition, any of the variables for the <code>toggle</code> command may be explicitly set or unset using the <code>set</code> and <code>unset</code> commands.</dd>
 <dl>
 <dt><code>ayt</code></dt>
@@ -205,8 +198,7 @@ description: "telnet – user interface to the TELNET protocol"
 <dt><code>flushoutput</code></dt>
 <dd> If <code>telnet</code> is in <code>localchars</code> mode (see <code>toggle</code> <code>localchars</code> below) and the <code>flushoutput</code> character is typed, a <code>TELNET AO</code> sequence (see <code>send</code> <code>ao</code> above) is sent to the remote host. The initial value for the flush character is taken to be the terminal&#8217;s <code>flush</code> character.</dd>
 <dt><code>forw1</code></dt>
-<dd>
-</dd><dt><code>forw2</code></dt>
+<dt><code>forw2</code></dt>
 <dd> If <code>TELNET</code> is operating in <code>LINEMODE</code> these are the characters that, when typed, cause partial lines to be forwarded to the remote system. The initial value for the forwarding characters are taken from the terminal&#8217;s eol and eol2 characters.</dd>
 <dt><code>interrupt</code></dt>
 <dd> If <code>telnet</code> is in <code>localchars</code> mode (see <code>toggle</code> <code>localchars</code> below) and the <code>interrupt</code> character is typed, a <code>TELNET IP</code> sequence (see <code>send</code> <code>ip</code> above) is sent to the remote host. The initial value for the interrupt character is taken to be the terminal&#8217;s <code>intr</code> character.</dd>

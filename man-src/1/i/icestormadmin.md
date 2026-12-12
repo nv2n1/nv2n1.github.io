@@ -16,15 +16,15 @@ description: "icestormadmin – The IceStorm administration tool."
  &quot;<a rel="nofollow" href="http://doc.zeroc.com/display/Ice/IceStorm+Administration">http://doc.zeroc.com/display/Ice/IceStorm+Administration</a>&quot;. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>
  Displays a help message. </dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Displays the Ice version. </dd>
 <dt><code>-e</code> <code>COMMANDS</code></dt>
 <dd>
  Execute COMMANDS. </dd>
-<dt><code>-d</code>, <code>&#8211;debug</code></dt>
+<dt><code>-d</code>, <code>--debug</code></dt>
 <dd>
  Print debug messages. </dd>
 </dl>

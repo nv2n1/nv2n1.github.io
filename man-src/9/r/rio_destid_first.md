@@ -10,12 +10,11 @@ description: "rio_destid_first – return first destID in use"
 <p>rio_destid_first &#8211; return first destID in use</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>u16 rio_destid_first(struct rio_net&nbsp;<wbr>*&nbsp;<wbr></code><i>net</i><code>);</code></dt></dl>
+<dt> <code>u16 rio_destid_first(struct rio_net&nbsp;*&nbsp;</code><i>net</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>net</i></p>
 <dl>
-<dd>
-</dd><dd>RIO network</dd></dl>
+<dd>RIO network</dd></dl>
 <h2>Author</h2>
 <p><code>Matt Porter</code> &lt;mporter [at] kernel.crashing.org&gt;, &lt;mporter [at] mvista.com&gt;</p>
 <dl>

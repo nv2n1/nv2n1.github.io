@@ -78,5 +78,5 @@ auto operator()(const std::chrono::time_point&lt;Clock, Duration&gt;&amp; t) con
 9) Clock::to_utc(t). </p>
 <h2>See also</h2>
 <p>clock_cast convert time points of one clock to another<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i><br/>
 (C++20) </p>

@@ -20,6 +20,5 @@ int umad_get_cas_names(char cas[][UMAD_CA_NAME_LEN], int max);</code></pre>
 <h2>Authors</h2>
 <dl>
 <dt>Hal Rosenstock &lt;halr [at] voltaire.com&gt;</dt>
-<dd>
-</dd><dt>Dotan Barak &lt;dotanb [at] mellanox.co.il&gt;</dt>
-<dd></dd></dl>
+<dt>Dotan Barak &lt;dotanb [at] mellanox.co.il&gt;</dt>
+</dl>

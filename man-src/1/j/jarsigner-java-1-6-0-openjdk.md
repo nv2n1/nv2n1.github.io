@@ -17,8 +17,7 @@ description: "jarsigner – JAR Signing and Verification Tool"
 <h2>Description</h2>
 <p>The <code>jarsigner</code> tool is used for two purposes: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>to sign Java ARchive (JAR) files, and</dd>
 <dt>2.</dt>
@@ -27,8 +26,7 @@ description: "jarsigner – JAR Signing and Verification Tool"
 <p> The JAR feature enables the packaging of class files, images, sounds, and other digital data in a single file for faster and easier distribution. A tool named <code>jar</code> enables developers to produce JAR files. (Technically, any zip file can also be considered a JAR file, although when created by <code>jar</code> or processed by <code>jarsigner</code>, JAR files also contain a META-INF/MANIFEST.MF file.) </p>
 <p> A <i>digital signature</i> is a string of bits that is computed from some data (the data being &quot;signed&quot;) and the private key of an entity (a person, company, etc.). Like a handwritten signature, a digital signature has many useful characteristics: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>Its authenticity can be verified, via a computation that uses the public key corresponding to the private key used to generate the signature.</dd>
 <dt>o</dt>
@@ -49,8 +47,7 @@ description: "jarsigner – JAR Signing and Verification Tool"
 <dd>The <code>keytool</code> and <code>jarsigner</code> tools completely replace the <code>javakey</code> tool provided in JDK 1.1. These new tools provide more features than <code>javakey</code>, including the ability to protect the keystore and private keys with passwords, and the ability to verify signatures in addition to generating them. </dd>
 <p> The new keystore architecture replaces the identity database that <code>javakey</code> created and managed. There is no backwards compatibility between the keystore format and the database format used by <code>javakey</code> in 1.1. However, </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>It is possible to import the information from an identity database into a keystore, via the <code>keytool</code> <i>-identitydb</i> command.</dd>
 <dt>o</dt>
@@ -59,15 +56,15 @@ description: "jarsigner – JAR Signing and Verification Tool"
 <dd><code>jarsigner</code> can verify JAR files signed using <code>javakey</code>. Thus, it recognizes and can work with signer aliases that are from a JDK 1.1 identity database rather than a Java 2 SDK keystore.</dd></dl>
 </dl>
 <p> The following table explains how JAR files that were signed in JDK 1.1.x are treated in the Java 2 platform. </p>
-<pre><br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+<pre><br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
 <code>JAR File Type</code><code>Identity in 1.1 database</code><code>Privileges Granted</code>
 Signed JARNONONO
 Unsigned JARNONONO
@@ -123,8 +120,7 @@ Notes:
 <dl>
 <dd>By default, <code>jarsigner</code> signs a JAR file using either </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>DSA (Digital Signature Algorithm) with the SHA-1 digest algorithm, or</dd>
 <dt>o</dt>
@@ -137,8 +133,7 @@ Notes:
 <dl>
 <dd>When <code>jarsigner</code> is used to sign a JAR file, the output signed JAR file is exactly the same as the input JAR file, except that it has two additional files placed in the META-INF directory: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>a signature file, with a .SF extension, and</dd>
 <dt>o</dt>
@@ -152,8 +147,7 @@ Notes:
 <dl>
 <dd>A signature file (the .SF file) looks similar to the manifest file that is always included in a JAR file when <code>jarsigner</code> is used to sign the file. That is, for each source file included in the JAR file, the .SF file has three lines, just as in the manifest file, listing the following: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>the file name,</dd>
 <dt>o</dt>
@@ -173,8 +167,7 @@ Notes:
 <dl>
 <dd>As of the J2SE 5.0 release, the <i>jarsigner</i> tool can now generate and store a signature timestamp when signing a JAR file. In addition, <i>jarsigner</i> supports alternative signing mechanisms. This behavior is optional and is controlled by the user at the time of signing through these options: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd><i>-tsa url</i></dd>
 <dt>o</dt>
@@ -190,8 +183,7 @@ Notes:
 <dl>
 <dd>A successful JAR file verification occurs if the signature(s) are valid, and none of the files that were in the JAR file when the signatures were generated have been changed since then. JAR file verification involves the following steps: </dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>1.</dt>
 <dd>Verify the signature of the .SF file itself.</dd></dl>
 <p> That is, the verification ensures that the signature stored in each signature block (.DSA) file was in fact generated using the private key corresponding to the public key whose certificate (or certificate chain) also appears in the .DSA file. It also ensures that the signature is a valid signature of the corresponding signature (.SF) file, and thus the .SF file has not been tampered with.</p>
@@ -222,8 +214,7 @@ Notes:
 <h2>Options</h2>
 <p>The various <code>jarsigner</code> options are listed and described below. Note: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>All option names are preceded by a minus sign (-).</dd>
 <dt>o</dt>
@@ -234,8 +225,7 @@ Notes:
 <dd>The <i>-keystore</i>, <i>-storepass</i>, <i>-keypass</i>, <i>-sigfile</i>, <i>-sigalg</i>, <i>-digestalg</i>, and <i>-signedjar</i> options are only relevant when signing a JAR file, not when verifying a signed JAR file. Similarly, an alias is only specified on the command line when signing a JAR file.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>-keystore url</dt>
 <dd>Specifies the URL that tells the keystore location. This defaults to the file <i>.keystore</i> in the user&#8217;s home directory, as determined by the &quot;user.home&quot; system property.</dd></dl>
 <p> A keystore is required when signing, so you must explicitly specify one if the default keystore does not exist (or you want to use one other than the default). </p>
@@ -246,8 +236,7 @@ Notes:
 <pre><code> -keystore file:</code><tt>filePathAndName</tt></pre>
 <p>If the Sun PKCS#11 provider has been configured in the <i>java.security</i> security properties file (located in the JRE&#8217;s <i>$JAVA_HOME/lib/security</i> directory), then keytool and jarsigner can operate on the PKCS#11 token by specifying these options:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd><i>-keystore NONE</i></dd>
 <dt>o</dt>
@@ -278,14 +267,12 @@ Notes:
 <p> If no <i>-sigfile</i> option appears on the command line, the base file name for the .SF and .DSA files will be the first 8 characters of the alias name specified on the command line, all converted to upper case. If the alias name has fewer than 8 characters, the full alias name is used. If the alias name contains any characters that are not legal in a signature file name, each such character is converted to an underscore (&quot;_&quot;) character in forming the file name.</p>
 <dl>
 <dt>-sigalg algorithm</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Specifies the name of the signature algorithm to use to sign the JAR file. </dd>
 <p> See <i>Appendix A</i> @ <a rel="nofollow" href="http://java.sun.com/javase/6/docs/technotes/guides/security/crypto/CryptoSpec.html#appa">http://java.sun.com/javase/6/docs/technotes/guides/security/crypto/CryptoSpec.html#appa</a> of the Java Cryptography Architecture for a list of standard signature algorithm names. This algorithm must be compatible with the private key used to sign the JAR file. If this option is not specified, SHA1withDSA or MD5withRSA will be used depending on the type of private key. There must either be a statically installed provider supplying an implementation of the specified algorithm or the user must specify one with the <i>-providerClass</i> option, otherwise the command will not succeed. </p>
 </dl>
 <dt>-digestalg algorithm</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd>Specifies the name of the message digest algorithm to use when digesting the entries of a jar file. </dd>
 <p> See <i>Appendix A</i> @ <a rel="nofollow" href="http://java.sun.com/javase/6/docs/technotes/guides/security/crypto/CryptoSpec.html#appa">http://java.sun.com/javase/6/docs/technotes/guides/security/crypto/CryptoSpec.html#appa</a> of the Java Cryptography Architecture for a list of standard message digest algorithm names. If this option is not specified, SHA-1 will be used. There must either be a statically installed provider supplying an implementation of the specified algorithm or the user must specify one with the <i>-providerClass</i> option, otherwise the command will not succeed. </p>
 </dl>
@@ -301,8 +288,7 @@ Notes:
 <dt>-certs</dt>
 <dd>If this appears on the command line, along with the <i>-verify</i> and <i>-verbose</i> options, the output includes certificate information for each signer of the JAR file. This information includes</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>the name of the type of certificate (stored in the .DSA file) that certifies the signer&#8217;s public key</dd>
 <dt>o</dt>
@@ -311,8 +297,7 @@ Notes:
 </dl>
 <p> The keystore is also examined. If no keystore value is specified on the command line, the default keystore file (if any) will be checked. If the public key certificate for a signer matches an entry in the keystore, then the following information will also be displayed:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>in parentheses, the alias name for the keystore entry for that signer. If the signer actually comes from a JDK 1.1 identity database instead of from a keystore, the alias name will appear in brackets instead of parentheses.</dd></dl>
 </dl>
@@ -331,8 +316,7 @@ Notes:
 <dd>Either <i>true</i> or <i>false</i>. This value should be specified as <i>true</i> if a password must be given via a protected authentication path such as a dedicated PIN reader.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>-provider provider-class-name</dt>
 <dd>Used to specify the name of cryptographic service provider&#8217;s master class file when the service provider is not listed in the security properties file, <i>java.security</i>.</dd></dl>
 <p> Used in conjunction with the <i>-providerArg</i> <i>ConfigFilePath</i> option, keytool and jarsigner will install the provider dynamically (where <i>ConfigFilePath</i> is the path to the token configuration file). Here&#8217;s an example of a command to list a PKCS#11 keystore when the Sun PKCS#11 provider has not been configured in the security properties file.</p>
@@ -453,8 +437,7 @@ Notes:
 <p>Note that the alias &quot;duke&quot; is in brackets to denote that it is an identity database alias, not a keystore alias. </p>
 <h2>See Also</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>o</dt>
 <dd>jar tool documentation</dd>
 <dt>o</dt>
@@ -462,4 +445,4 @@ Notes:
 <dt>o</dt>
 <dd>the <tt>Security</tt> @ <a rel="nofollow" href="http://java.sun.com/docs/books/tutorial/security1.2/index.html">http://java.sun.com/docs/books/tutorial/security1.2/index.html</a> trail of the <tt>Java Tutorial</tt> @ <a rel="nofollow" href="http://java.sun.com/docs/books/tutorial/trailmap.html">http://java.sun.com/docs/books/tutorial/trailmap.html</a> for examples of the use of the <code>jarsigner</code> tool</dd></dl>
 </dl>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

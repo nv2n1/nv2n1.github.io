@@ -9,20 +9,20 @@ description: "asn1Parser – ASN.1 syntax tree generator for libtasn1"
 
 <p>asn1Parser &#8211; ASN.1 syntax tree generator for libtasn1</p>
 <h2>Synopsis</h2>
-<p><code>asn1Parser</code> [<i>,OPTION/</i>] <i>,FILE/</i></p>
+<p><code>asn1Parser</code> [<i>OPTION</i>] <i>FILE</i></p>
 <h2>Description</h2>
 <p>Read FILE with ASN.1 definitions and generate a C array that is used with libtasn1 functions. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-c</code>, <code>&#8211;check</code></dt>
+<dt><code>-c</code>, <code>--check</code></dt>
 <dd>checks the syntax only</dd>
-<dt><code>-o</code>, <code>&#8211;output</code>=<i>,FILE/</i></dt>
+<dt><code>-o</code>, <code>--output</code>=<i>FILE</i></dt>
 <dd>output file</dd>
-<dt><code>-n</code>, <code>&#8211;name</code>=<i>,NAME/</i></dt>
+<dt><code>-n</code>, <code>--name</code>=<i>NAME</i></dt>
 <dd>array name</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>display this help and exit</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd>output version information and exit</dd></dl>
 <h2>Author</h2>
 <p>Written by Fabio Fiorina.</p>

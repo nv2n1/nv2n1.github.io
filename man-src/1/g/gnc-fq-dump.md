@@ -5,9 +5,10 @@ name: "gnc-fq-dump"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gnc-fq-dump/"
+description: "gnc-fq-dump - Print out data from the F::Q module"
 ---
 
-gnc-fq-dump<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>- Print out data from the F::Q module
+gnc-fq-dump<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>- Print out data from the F::Q module
  
 
 <h2>SYNOPSIS</h2>

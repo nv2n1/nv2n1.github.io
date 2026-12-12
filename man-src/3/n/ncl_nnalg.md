@@ -4,6 +4,7 @@ name: "ncl_nnalg"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_nnalg/"
+description: "nnalg - a tool for displaying features of the Natgrid algorithm"
 ---
 
 nnalg - a tool for displaying features of the Natgrid algorithm
@@ -25,19 +26,19 @@ nnalg algorithmic_data_file
  The features that can be displayed are: 
 
  
-&nbsp;<wbr>&nbsp;<wbr>1. The input data points&nbsp;<wbr> 
+&nbsp;&nbsp;1. The input data points&nbsp; 
  
-&nbsp;<wbr>&nbsp;<wbr>2. The natural neighbor circumcircles&nbsp;<wbr> 
+&nbsp;&nbsp;2. The natural neighbor circumcircles&nbsp; 
  
-&nbsp;<wbr>&nbsp;<wbr>3. The Delaunay triangulation, derived from the natural 
-&nbsp;<wbr>&nbsp;<wbr>neighbor circumcircles&nbsp;<wbr> 
-&nbsp;<wbr>&nbsp;<wbr>4. The Voronoi polygons&nbsp;<wbr> 
+&nbsp;&nbsp;3. The Delaunay triangulation, derived from the natural 
+&nbsp;&nbsp;neighbor circumcircles&nbsp; 
+&nbsp;&nbsp;4. The Voronoi polygons&nbsp; 
  
-&nbsp;<wbr>&nbsp;<wbr>5. The first order natural neighbors of a given&nbsp;<wbr> 
-&nbsp;<wbr>&nbsp;<wbr>input point&nbsp;<wbr>(or points)&nbsp;<wbr> 
+&nbsp;&nbsp;5. The first order natural neighbors of a given&nbsp; 
+&nbsp;&nbsp;input point&nbsp;(or points)&nbsp; 
  
-&nbsp;<wbr>&nbsp;<wbr>6. The second order natural neighbors of a given input 
-&nbsp;<wbr>&nbsp;<wbr>point&nbsp;<wbr>(or points)&nbsp;<wbr> 
+&nbsp;&nbsp;6. The second order natural neighbors of a given input 
+&nbsp;&nbsp;point&nbsp;(or points)&nbsp; 
 
  The first four items in the above list are displayed in the default case.
 

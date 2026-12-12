@@ -23,8 +23,7 @@ description: "git-missing – Show commits missing from another branch"
 <h2>EXAMPLES</h2>
 <p> Show commits on either my current branch or master but not both:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git missing master
 &lt; d14b8f0 only on current checked out branch
@@ -33,8 +32,7 @@ $ git missing master
 </dd></dl>
 <p> Show commits on either branch foo or branch bar but not both:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git missing foo bar
 &lt; b8f0d14 only on foo

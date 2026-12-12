@@ -31,31 +31,31 @@ description: "in.authd – manual page for in.authd authd-1.4.3:"
 <dd>Timeout request after [60] seconds</dd>
 <dt><code>-V</code></dt>
 <dd>Print program and version information</dd>
-<dt><code>&#8211;abrupt</code></dt>
+<dt><code>--abrupt</code></dt>
 <dd>Disconnect without displaying error msgs</dd>
-<dt><code>&#8211;codeset</code>=<i>rfc1340</i></dt>
+<dt><code>--codeset</code>=<i>rfc1340</i></dt>
 <dd>Send [charset] if reply is not ASCII</dd>
-<dt><code>&#8211;fn</code>[=<i>fields</i>]</dt>
+<dt><code>--fn</code>[=<i>fields</i>]</dt>
 <dd>Use [all] gecos fields instead of username</dd>
-<dt><code>&#8211;hybrid</code></dt>
+<dt><code>--hybrid</code></dt>
 <dd>Use hybrid notation (ex. ::127.0.0.1) for IPv6</dd>
-<dt><code>&#8211;ident</code>[=<i>basename</i>]</dt>
+<dt><code>--ident</code>[=<i>basename</i>]</dt>
 <dd>Hide users with no ~/[.ident]</dd>
-<dt><code>&#8211;lang</code>=<i>lc</i></dt>
+<dt><code>--lang</code>=<i>lc</i></dt>
 <dd>Localize messages, charsets, &amp; time to [locale]</dd>
-<dt><code>&#8211;mapped</code>=<i>ipv6</i></dt>
+<dt><code>--mapped</code>=<i>ipv6</i></dt>
 <dd>Map addresses with same top 96 bits to IPv4</dd>
-<dt><code>&#8211;os</code>[=<i>rfc1340</i>]</dt>
+<dt><code>--os</code>[=<i>rfc1340</i>]</dt>
 <dd>Use [uname], not UNIX, as OS name</dd>
-<dt><code>&#8211;passwd</code>=<i>pathname</i></dt>
+<dt><code>--passwd</code>=<i>pathname</i></dt>
 <dd>Use line 1 of [/etc/ident.key] for crypto</dd>
-<dt><code>&#8211;resolve</code></dt>
+<dt><code>--resolve</code></dt>
 <dd>Use host and service names if available</dd>
-<dt><code>&#8211;username</code>[=<i>login</i>]</dt>
+<dt><code>--username</code>[=<i>login</i>]</dt>
 <dd>Use [nobody] as username</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>Add real uid, addresses/ports, &amp; timestamps</dd>
-<dt><code>&#8211;xerror</code></dt>
+<dt><code>--xerror</code></dt>
 <dd>Send more helpful error messages for rare errors</dd>
 <dd>$Revision: 1.18 $ $Date: 2004/07/28 16:04:05 $ <a rel="nofollow" href="http://bugzilla.redhat.com/">http://bugzilla.redhat.com/</a> </dd>
 </dl>

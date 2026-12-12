@@ -10,21 +10,21 @@ description: "gencnval – compile the converters aliases file"
 
 <p> <code>gencnval</code> &#8211; compile the converters aliases file </p>
 <h2>SYNOPSIS</h2>
-<p> <code>gencnval</code> [ <code>-h</code>, <code>-?</code>, <code>&#8211;help</code> ] [ <code>-v</code>, <code>&#8211;verbose</code> ] [ <code>-c</code>, <code>&#8211;copyright</code> ] [ <code>-s</code>, <code>&#8211;sourcedir</code><i> source</i> ] [ <code>-d</code>, <code>&#8211;destdir</code><i> destination</i> ] [ <i>converterfile</i> ]</p>
+<p> <code>gencnval</code> [ <code>-h</code>, <code>-?</code>, <code>--help</code> ] [ <code>-v</code>, <code>--verbose</code> ] [ <code>-c</code>, <code>--copyright</code> ] [ <code>-s</code>, <code>--sourcedir</code><i> source</i> ] [ <code>-d</code>, <code>--destdir</code><i> destination</i> ] [ <i>converterfile</i> ]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>gencnval</code> converts the ICU aliases file <i>converterfile</i> into the binary file <code>cnvalias.icu</code>. This binary file can then be read directly by ICU, or used by <code><a href="/docs/linux/man/1-pkgdata/">pkgdata</a></code>(1) for incorporation into a larger archive or library. </p>
 <p> If <i>converterfile</i> is not provided, the default ICU <code>convrtrs.txt</code> file is used.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>-?</code>, <code>--help</code></dt>
 <dd> Print help about usage and exit.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Display verbose output. This information can include information about conflicting aliases and the converters the aliases resolve to.</dd>
-<dt><code>-c</code>, <code>&#8211;copyright</code></dt>
+<dt><code>-c</code>, <code>--copyright</code></dt>
 <dd> Include a copyright notice in the binary data.</dd>
-<dt><code>-s</code>, <code>&#8211;sourcedir</code><i> source</i></dt>
+<dt><code>-s</code>, <code>--sourcedir</code><i> source</i></dt>
 <dd> Set the source directory to <i>source</i>. The default source directory is specified by the environment variable <code>ICU_DATA</code>.</dd>
-<dt><code>-d</code>, <code>&#8211;destdir</code><i> destination</i></dt>
+<dt><code>-d</code>, <code>--destdir</code><i> destination</i></dt>
 <dd> Set the destination directory to <i>destination</i>. The default destination directory is specified by the environment variable <code>ICU_DATA</code>.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>

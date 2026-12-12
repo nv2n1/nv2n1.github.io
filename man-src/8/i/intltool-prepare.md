@@ -28,16 +28,13 @@ description: "intltool-prepare – Prepare software to make use of intltool"
 <p><i>KEYWORD</i> is a list of additional keywords beside &quot;Name&quot;, &quot;Comment&quot; and &quot;description&quot;. <code>intltool-prepare</code> will recognize any line starting with those <i>KEYWORD</i> and extract localized strings after equal sign (&quot;=&quot;).</p>
 <dl>
 <dt><code>-x</code></dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>Be verbose to give user additional feedback.</dd>
 <dt><code>-v</code></dt>
-<dd>
-</dd><dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Show version information.</dd>
 <dt><code>-h</code></dt>
-<dd>
-</dd><dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Show usage and basic help information. </dd>
 </dl>
 <h2>Reporting Bugs</h2>

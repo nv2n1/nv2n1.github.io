@@ -18,5 +18,5 @@ If time_point has lower precision, it is implementation defined whether the valu
 <p>A value of type std::chrono::system_clock::time_point representing t. </p>
 <h2>See also</h2>
 <p>to_time_t converts a system clock time point to std::time_t<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(public static member function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public static member function)</i><br/>
 <code>[static]</code> </p>

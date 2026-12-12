@@ -15,22 +15,18 @@ description: "lsinitrd – tool to show the contents of an initramfs image"
 <h2>DESCRIPTION</h2>
 <p> lsinitrd shows the contents of an initramfs image. if &lt;image&gt; is omitted, then lsinitrd uses the default image <i>/boot/&lt;machine-id&gt;/&lt;kernel-version&gt;/initrd</i> or <i>/boot/initramfs-&lt;kernel-version&gt;.img</i>.</p>
 <h2>OPTIONS</h2>
-<p> <code>-h, &#8211;help</code></p>
+<p> <code>-h, --help</code></p>
 <dl>
-<dt>
-</dt><dd> print a help message and exit.</dd></dl>
-<p> <code>-s, &#8211;size</code></p>
+<dd> print a help message and exit.</dd></dl>
+<p> <code>-s, --size</code></p>
 <dl>
-<dt>
-</dt><dd> sort the contents of the initramfs by size.</dd></dl>
-<p> <code>-f, &#8211;file</code>&nbsp;<wbr><i>&lt;filename&gt;</i></p>
+<dd> sort the contents of the initramfs by size.</dd></dl>
+<p> <code>-f, --file</code>&nbsp;<i>&lt;filename&gt;</i></p>
 <dl>
-<dt>
-</dt><dd> print the contents of &lt;filename&gt;.</dd></dl>
-<p> <code>-k, &#8211;kver</code>&nbsp;<wbr><i>&lt;kernel version&gt;</i></p>
+<dd> print the contents of &lt;filename&gt;.</dd></dl>
+<p> <code>-k, --kver</code>&nbsp;<i>&lt;kernel version&gt;</i></p>
 <dl>
-<dt>
-</dt><dd> inspect the initramfs of &lt;kernel version&gt;.</dd></dl>
+<dd> inspect the initramfs of &lt;kernel version&gt;.</dd></dl>
 <h2>AVAILABILITY</h2>
 <p> The lsinitrd command is part of the dracut package and is available from m[blue]<code><a rel="nofollow" href="https://dracut.wiki.kernel.org">https://dracut.wiki.kernel.org</a></code>m[]</p>
 <h2>AUTHORS</h2>

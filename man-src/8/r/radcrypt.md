@@ -9,7 +9,7 @@ description: "radcrypt – generate password hash for use with radius, or valida
 
 <p>radcrypt &#8211; generate password hash for use with radius, or validates a password hash</p>
 <h2>Synopsis</h2>
-<p><code>radcrypt</code> [<code>-d</code>|<code>&#8211;des</code>] [<code>-m</code>|<code>&#8211;md5</code>] [<code>-c</code>|<code>&#8211;check</code>] <i>plaintext_password</i> [<i>hashed_password</i>]</p>
+<p><code>radcrypt</code> [<code>-d</code>|<code>--des</code>] [<code>-m</code>|<code>--md5</code>] [<code>-c</code>|<code>--check</code>] <i>plaintext_password</i> [<i>hashed_password</i>]</p>
 <h2>Description</h2>
 <p><code>radcrypt</code> generates a hashed digest of a plaintext password, or can validate if a password hash matches a plaintext password. DES and MD5 hashes are currently supported. When generating a password hash a random salt is generated and applied. A hashed password can be validated by specifying <i>-c</i> or <i>&#8211;check</i> and passing <i>hashed_password</i> after <i>plaintext_password</i> on the command line. In this case <i>hashed_password</i> will be checked to see if it matches <i>plaintext_password</i>. If so &quot;Password OK&quot; will be printed and the exit status will be 1, otherwise &quot;Password BAD&quot; will be printed and exit status will be 0 (Note this is the opposite of a normal successful shell status). </p>
 <h2>Options</h2>

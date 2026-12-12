@@ -21,8 +21,7 @@ mongoc_client_command_simple (mongoc_client_t           *client,
 <p> This is a simplified interface to <code><a href="/docs/linux/man/3-mongoc_client_command/">mongoc_client_command</a>(3)</code> \&amp;. It returns the first document from the result cursor into <code>reply</code> \&amp;. </p>
 <p> <code>NOTE</code></p>
 <dl COMPACT>
-<dt>
-</dt><dd> <code>reply</code> is always set, and should be released with <code><a href="/docs/linux/man/3-bson_destroy/">bson_destroy</a>(3)</code> \&amp;.</dd></dl>
+<dd> <code>reply</code> is always set, and should be released with <code><a href="/docs/linux/man/3-bson_destroy/">bson_destroy</a>(3)</code> \&amp;.</dd></dl>
 <h2>Parameters</h2>
 <dl COMPACT>
 <dt><code>client</code></dt>

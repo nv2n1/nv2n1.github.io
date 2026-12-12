@@ -13,8 +13,7 @@ description: "scsi_device_resume – Restart user issued commands to a quiesced 
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>scsi device to resume.</dd></dl>
+<dd>scsi device to resume.</dd></dl>
 <h2>Description</h2>
 <p>Moves the device from quiesced back to running and restarts the queues. </p>
 <p> Must be called with user context, may sleep.</p>

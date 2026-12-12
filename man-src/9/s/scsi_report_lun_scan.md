@@ -13,8 +13,7 @@ description: "scsi_report_lun_scan – Scan using SCSI REPORT LUN results"
 <h2>Arguments</h2>
 <p><i>starget</i></p>
 <dl>
-<dd>
-</dd><dd>which target</dd></dl>
+<dd>which target</dd></dl>
 <p> <i>bflags</i></p>
 <dl>
 <dd>Zero or a mix of BLIST_NOLUN, BLIST_REPORTLUN2, or BLIST_NOREPORTLUN</dd></dl>

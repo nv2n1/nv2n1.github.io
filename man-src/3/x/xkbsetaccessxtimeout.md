@@ -11,12 +11,11 @@ description: "XkbSetAccessXTimeout – Configures the AccessXTimeout options for
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Bool XkbSetAccessXTimeout</code> <code>(Display *</code><i>display</i><code>,</code> <code>unsigned int </code><i>device_spec</i><code>,</code> <code>unsigned short </code><i>timeout</i><code>,</code> <code>unsigned int </code><i>ctrls_mask</i><code>,</code> <code>unsigned int </code><i>ctrls_values</i><code>,</code> <code>unsigned short </code><i>opts_mask</i><code>,</code> <code>unsigned short </code><i>opts_values</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; display</i></dt>
-<dd>
-</dd><dd>connection to X server</dd>
+<dd>connection to X server</dd>
 <dt><i>&#8211; device_spec</i></dt>
 <dd>device to configure, or XkbUseCoreKbd</dd>
 <dt><i>&#8211; timeout</i></dt>

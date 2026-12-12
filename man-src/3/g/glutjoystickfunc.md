@@ -14,22 +14,22 @@ description: "glutJoystickFunc – Reports joystick state for the current window
 <p>In openglut.h Ft void Fn glutJoystickFunc void( *callback )( unsigned int buttons int xaxis int yaxis int zaxis ) int pollInterval</p>
 <h2>Parameters</h2>
 <p>Bf Em<br/>
-&nbsp;<wbr>callback Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Client function for joystick events </p>
+&nbsp;callback Ef<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Client function for joystick events </p>
 <p> Bf Em<br/>
-&nbsp;<wbr>pollInterval Ef<br/>
-&nbsp;<wbr>&nbsp;<wbr>Approximate&nbsp;<wbr>(minimum)&nbsp;<wbr>millisecond interval</p>
+&nbsp;pollInterval Ef<br/>
+&nbsp;&nbsp;Approximate&nbsp;(minimum)&nbsp;millisecond interval</p>
 <h2>Description</h2>
 <p>The callback is called roughly every Bf Sy<br/>
-&nbsp;<wbr>pollinterval Ef<br/>
-&nbsp;<wbr> milliseconds, and will give the joystick status. </p>
+&nbsp;pollinterval Ef<br/>
+&nbsp; milliseconds, and will give the joystick status. </p>
 <p> The Bf Sy<br/>
-&nbsp;<wbr>buttons Ef<br/>
-&nbsp;<wbr>bitmask is a bit-wise&nbsp;<wbr> Bf Sy<br/>
-&nbsp;<wbr>OR Ef<br/>
-&nbsp;<wbr>of:<br/>
-&nbsp;<wbr>&#8211; GLUT_JOYSTICK_BUTTON_A<br/>
-&nbsp;<wbr>&#8211; GLUT_JOYSTICK_BUTTON_B<br/>
-&nbsp;<wbr>&#8211; GLUT_JOYSTICK_BUTTON_C<br/>
-&nbsp;<wbr>&#8211; GLUT_JOYSTICK_BUTTON_D </p>
+&nbsp;buttons Ef<br/>
+&nbsp;bitmask is a bit-wise&nbsp; Bf Sy<br/>
+&nbsp;OR Ef<br/>
+&nbsp;of:<br/>
+&nbsp;&#8211; GLUT_JOYSTICK_BUTTON_A<br/>
+&nbsp;&#8211; GLUT_JOYSTICK_BUTTON_B<br/>
+&nbsp;&#8211; GLUT_JOYSTICK_BUTTON_C<br/>
+&nbsp;&#8211; GLUT_JOYSTICK_BUTTON_D </p>
 <p> The axis values are in the range [-1000,1000].</p>

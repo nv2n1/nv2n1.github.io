@@ -395,7 +395,7 @@ putftp://...mputftp://.../*mget -Oftp://...ftp://.../*
 get README -o debian.README
 get README README.mirrors
 get README -o debian.README README.mirrors -o debian.mirrors
-get README -oftp://some.host.org/debian.READMEget README -oftp://some.host.org/debian-dir/ &nbsp;<wbr>&nbsp; (end slash is important) 
+get README -oftp://some.host.org/debian.READMEget README -oftp://some.host.org/debian-dir/ &nbsp;&nbsp; (end slash is important) 
 </code></pre>
 <p> <code>get1</code> [<i>OPTS</i>] <i>rfile</i> </p>
 <p> Transfer a single file. Options: </p>
@@ -1334,7 +1334,7 @@ source -e echo help
 <dd> <p> The prompt. lftp recognizes the following backslash-escaped special characters that are decoded as follows: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>\@</code></dt>
 <dd> <p> insert @ if the current remote site user is not default </p>
@@ -1791,7 +1791,7 @@ cd directory &amp;
  </dd>
 <dt><code>http:cookie</code>&nbsp;(string) </dt>
 <dd> <p> send this cookie to server. A closure is useful here: <br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;set cookie/<a rel="nofollow" href="http://www.somehost.com">www.somehost.com</a>&nbsp;&quot;param=value&quot; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;set cookie/<a rel="nofollow" href="http://www.somehost.com">www.somehost.com</a>&nbsp;&quot;param=value&quot; </p>
  </dd>
 <dt><code>http:decode</code>&nbsp;(boolean) </dt>
 <dd> <p> when true, lftp automatically decodes the entity when Content-Encoding header value matches deflate, gzip, compress, x-gzip or x-compress. </p>
@@ -1845,18 +1845,18 @@ cd directory &amp;
 <dd> <p> maximum size of the log file. When the size is reached, the file is renamed and started anew. </p>
  </dd>
 <dt><code>log:prefix-error</code> (string) </dt>
-<dd>  </dd>
+
 <dt><code>log:prefix-note</code> (string) </dt>
-<dd>  </dd>
+
 <dt><code>log:prefix-recv</code> (string) </dt>
-<dd>  </dd>
+
 <dt><code>log:prefix-send</code> (string) </dt>
 <dd> <p> the prefixes for corresponding types of debug messages. </p>
  </dd>
 <dt><code>log:show-ctx</code>&nbsp;(boolean) </dt>
-<dd>  </dd>
+
 <dt><code>log:show-pid</code>&nbsp;(boolean) </dt>
-<dd>  </dd>
+
 <dt><code>log:show-time</code>&nbsp;(boolean) </dt>
 <dd> <p> select additional information in the log messages. </p>
  </dd>
@@ -2155,7 +2155,7 @@ set sftp:server-program /usr/libexec/openssh/sftp-server
 <dd> <p> Execute the given commands and exit. Commands can be separated with a semicolon, `&amp;&amp;&#8216; or `||&#8216;. Remember to quote the commands argument properly in the shell. This option must be used alone without other arguments (except <code>--norc</code>). </p>
  </dd>
 <dt>Other <code>open</code> options may also be given on the <code>lftp</code> command line.</dt>
-<dd>  </dd></dl>
+</dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <p> The following environment variables are processed by <code>lftp</code>: </p>
 <dl>

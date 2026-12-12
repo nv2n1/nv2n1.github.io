@@ -4,6 +4,7 @@ name: "strlcat"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-strlcat/"
+description: "strlcat - Append a length-limited, C-string to another"
 ---
 
 strlcat - Append a length-limited, C-string to another
@@ -15,7 +16,7 @@ strlcat - Append a length-limited, C-string to another
 <h2>Arguments</h2>
 
 <i>dest</i>
-<dl><dd></dd><dd>The string to be appended to</dd></dl>
+<dl><dd>The string to be appended to</dd></dl>
  
 
  <i>src</i>

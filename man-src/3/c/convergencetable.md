@@ -29,7 +29,7 @@ description: "QuantLib::ConvergenceStatistics – statistics class with converge
 <p> It is possible to specify the number of samples at which the mean should be stored by mean of the second template parameter; the default is to store $ 2^{n-1} $ samples at the $ n $-th step. Any passed class must implement the following interface: </p>
 <pre> Size initialSamples() const;
  Size nextSamples(Size currentSamples) const;</pre>
-<p>&nbsp;<wbr>as well as a copy constructor. </p>
+<p>&nbsp;as well as a copy constructor. </p>
 <p> <code>Tests</code></p>
 <dl COMPACT>
 <dd>results are tested against known good values.</dd></dl>

@@ -16,8 +16,7 @@ description: "bcm43xx-fwcutter – manual page for bcm43xx-fwcutter"
 <p> Currently bcm43xx-fwcutter supports Apple MacOS X, Microsoft Windows 98/ME/2000/XP and Linux drivers, but keep in mind that bcm43xx-fwcutter doesn&#8217;t support all driver versions. </p>
 <p> Example:</p>
 <dl>
-<dt>
-</dt><dd> bcm43xx-fwcutter bcmwl5.sys</dd></dl>
+<dd> bcm43xx-fwcutter bcmwl5.sys</dd></dl>
 <p> to cut the firmware out of bcmwl5.sys</p>
 <h2>OPTIONS</h2>
 <dl>

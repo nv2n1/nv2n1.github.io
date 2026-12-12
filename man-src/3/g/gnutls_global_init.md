@@ -15,7 +15,7 @@ description: "gnutls_global_init – API function"
 <h2>ARGUMENTS</h2>
 <dl>
 <dt> void</dt>
-<dd></dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <p> This function performs any required precalculations, detects the supported CPU capabilities and initializes the underlying cryptographic backend. In order to free any resources taken by this call you should <code>gnutls_global_deinit()</code> when gnutls usage is no longer needed. </p>
 <p> This function increments a global counter, so that <code>gnutls_global_deinit()</code> only releases resources when it has been called as many times as <code>gnutls_global_init()</code>. This is useful when GnuTLS is used by more than one library in an application. This function can be called many times, but will only do something the first time. </p>

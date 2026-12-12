@@ -4,6 +4,7 @@ name: "stdflush"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdflush/"
+description: "std::flush - std::flush"
 ---
 
 std::flush - std::flush
@@ -59,14 +60,14 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;..(450 ms)....(901 ms)....(1350 ms)....(1800 ms)....(2250 ms)..
+&nbsp;&nbsp;..(450 ms)....(901 ms)....(1350 ms)....(1800 ms)....(2250 ms)..
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;controls whether output is flushed after each operation 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controls whether output is flushed after each operation 
 unitbuf <i>(function)</i> 
 nounitbuf 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;outputs '\n' and flushes the output stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;outputs '\n' and flushes the output stream 
 endl <i>(function template)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;synchronizes with the underlying storage device 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;synchronizes with the underlying storage device 
 flush <i>(public member function of std::basic_ostream&lt;CharT,Traits&gt;)</i> 

@@ -26,28 +26,24 @@ description: "dar_split – dar helper to split an archive over several tapes"
 <h2>EXAMPLES OF USE</h2>
 <p> creating an archive over several tapes</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> dar -c &#8211; &#8230;possibily other dar options&#8230; | dar_split split_output /dev/tape </p>
 </dd></dl>
 <p> Here dar generates the archive to its standard output which is read by dar_split and copied to /dev/tape. When the tape reaches its send, dar_split asks for the user to hit return to continue. </p>
 <p> reading an archive splitted over several tapes</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> dar_split split_input /dev/tape | dar -t &#8211; &#8211;sequential-read &#8230;possibily other dar options&#8230; </p>
 </dd></dl>
 <p> Here dar_split reads /dev/tape and sends its content to dar which *must* be used in &#8211;senquential-read mode in order to read an archive from its standard input without the help of dar_slave. When the tape reaches its end, dar_split asks for the user to hit return to continue. </p>
 <p> Note that dar_split can also be used with tar for the same purpose as with dar:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> tar -cz &#8230; | dar_split split_output /dev/tape </p>
 </dd></dl>
 <p> without -f option nor TAPE environment variable, tar sends the tar archive to stdout, which get fet to dar_split for slicing</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> dar_split split_input /dev/tape | tar -tz </p>
 </dd></dl>
 <p> without -f option nor TAPE environement variable, tar read the tar archive from stdin, however you must specify the correct option corresponding to the compression used at archive creation time. </p>

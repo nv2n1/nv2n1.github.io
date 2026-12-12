@@ -10,14 +10,14 @@ description: "cksum – checksum and count the bytes in a file"
 
 <p> cksum &#8211; checksum and count the bytes in a file </p>
 <h2>SYNOPSIS</h2>
-<p> <code>cksum</code> [<i>,FILE/</i>]&#8230;<br/>
- <code>cksum</code> [<i>,OPTION/</i>]</p>
+<p> <code>cksum</code> [<i>FILE</i>]&#8230;<br/>
+ <code>cksum</code> [<i>OPTION</i>]</p>
 <h2>DESCRIPTION</h2>
 <p> Print CRC checksum and byte counts of each FILE.</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Q. Frank Xia.</p>

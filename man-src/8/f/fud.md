@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-fud/"
 description: "FUD – provide information about user mailboxes"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>FUD &#8211; provide information about user mailboxes</p>
 <h2>Synopsis</h2>

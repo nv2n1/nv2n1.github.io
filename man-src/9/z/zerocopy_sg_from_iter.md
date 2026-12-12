@@ -13,8 +13,7 @@ description: "zerocopy_sg_from_iter – Build a zerocopy datagram from an iov_it
 <h2>Arguments</h2>
 <p><i>skb</i></p>
 <dl>
-<dd>
-</dd><dd>buffer to copy</dd></dl>
+<dd>buffer to copy</dd></dl>
 <p> <i>from</i></p>
 <dl>
 <dd>the source to copy from</dd></dl>

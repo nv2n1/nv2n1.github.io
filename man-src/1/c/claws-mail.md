@@ -55,31 +55,31 @@ description: "Claws Mail – a GTK+ based fast email and news client"
  &bull; support for plugins</dd></dl>
 <p> This list is not complete. </p>
 <h2>OPTIONS</h2>
-<p> <code> &#8211;compose</code> [address]<br/>
- <code> &#8211;compose-from-file</code> file<br/>
- <code> &#8211;subscribe</code> [uri]<br/>
- <code> &#8211;attach file1 [file2]&#8230;</code><br/>
- <code> &#8211;receive</code><br/>
- <code> &#8211;receive-all</code><br/>
- <code> &#8211;cancel-receiving</code><br/>
- <code> &#8211;cancel-sending</code><br/>
- <code> &#8211;send</code><br/>
- <code> &#8211;status</code><br/>
- <code> &#8211;status folder[/subfolder]</code><br/>
- <code> &#8211;status-full</code><br/>
- <code> &#8211;statistics</code><br/>
- <code> &#8211;reset-statistics</code><br/>
- <code> &#8211;select [#mh/mailbox/]folder[/msg|/msgid]</code><br/>
- <code> &#8211;online</code><br/>
- <code> &#8211;offline</code><br/>
- <code> &#8211;exit</code><br/>
- <code> &#8211;debug</code><br/>
- <code> &#8211;toggle-debug</code><br/>
- <code> &#8211;help</code><br/>
- <code> &#8211;version</code><br/>
- <code> &#8211;version-full</code><br/>
- <code> &#8211;config-dir</code><br/>
- <code> &#8211;alternate-config-dir [dir]</code> </p>
+<p> <code> --compose</code> [address]<br/>
+ <code> --compose-from-file</code> file<br/>
+ <code> --subscribe</code> [uri]<br/>
+ <code> --attach file1 [file2]&#8230;</code><br/>
+ <code> --receive</code><br/>
+ <code> --receive-all</code><br/>
+ <code> --cancel-receiving</code><br/>
+ <code> --cancel-sending</code><br/>
+ <code> --send</code><br/>
+ <code> --status</code><br/>
+ <code> --status folder[/subfolder]</code><br/>
+ <code> --status-full</code><br/>
+ <code> --statistics</code><br/>
+ <code> --reset-statistics</code><br/>
+ <code> --select [#mh/mailbox/]folder[/msg|/msgid]</code><br/>
+ <code> --online</code><br/>
+ <code> --offline</code><br/>
+ <code> --exit</code><br/>
+ <code> --debug</code><br/>
+ <code> --toggle-debug</code><br/>
+ <code> --help</code><br/>
+ <code> --version</code><br/>
+ <code> --version-full</code><br/>
+ <code> --config-dir</code><br/>
+ <code> --alternate-config-dir [dir]</code> </p>
 <h2>FILES</h2>
 <dl>
 <dt>$HOME/Mail</dt>
@@ -152,63 +152,63 @@ description: "Claws Mail – a GTK+ based fast email and news client"
 <p> claws-mail </p>
 <p> Alternatively you can run it with the following options:</p>
 <dl>
-<dt><code>&#8211;compose [address]</code></dt>
+<dt><code>--compose [address]</code></dt>
 <dd> to open a Compose window</dd>
-<dt><code>&#8211;compose-from-file file</dt>
-<dd> open composition window with data from given file. Use &#8211; as file name for reading from standard input. Content format: headers first (To: header required) until an empty line is found, then mail body until end of file.</dd>
-<dt>&#8211;subscribe [uri]</code></dt>
+<dt><code>--compose-from-file file</dt>
+<dd> open composition window with data from given file. Use -- as file name for reading from standard input. Content format: headers first (To: header required) until an empty line is found, then mail body until end of file.</dd>
+<dt>--subscribe [uri]</code></dt>
 <dd> subscribe to the given URI if possible</dd>
-<dt><code>&#8211;attach file1 [file2]&#8230;</code></dt>
+<dt><code>--attach file1 [file2]&#8230;</code></dt>
 <dd> open composition window with specified files attached</dd>
-<dt><code>&#8211;compose</code> &quot;mailto:<i>%t</i>?subject=<i>%s</i>&amp;cc=<i>%c</i>&amp;body=<i>%b</i>&quot;</dt>
+<dt><code>--compose</code> &quot;mailto:<i>%t</i>?subject=<i>%s</i>&amp;cc=<i>%c</i>&amp;body=<i>%b</i>&quot;</dt>
 <dd> this syntax can be used in web-browsers and CLI to open a pre-populated Compose window. Possible fields after the destination recipient are: subject, from, cc, bcc, in-reply-to, body, insert (insert a file in body part, needs an absolute path), attach (attach a file, needs an absolute path, see also: &#8211;attach)</dd>
-<dt><code>&#8211;receive</code></dt>
+<dt><code>--receive</code></dt>
 <dd> receive new messages</dd>
-<dt><code>&#8211;receive-all</code></dt>
+<dt><code>--receive-all</code></dt>
 <dd> receive new messages from all accounts</dd>
-<dt><code>&#8211;cancel-receiving</code></dt>
+<dt><code>--cancel-receiving</code></dt>
 <dd> cancel receiving of messages</dd>
-<dt><code>&#8211;cancel-sending</code></dt>
+<dt><code>--cancel-sending</code></dt>
 <dd> cancel sending of messages</dd>
-<dt><code>&#8211;send</code></dt>
+<dt><code>--send</code></dt>
 <dd>
  send all queued messages</dd>
-<dt><code>&#8211;status</code></dt>
+<dt><code>--status</code></dt>
 <dd> show the total number of messages<br/>
  [new][unread][unread answers to marked][total]</dd>
-<dt><code>&#8211;status folder[/subfolder]</code></dt>
+<dt><code>--status folder[/subfolder]</code></dt>
 <dd> show the total number of messages in specified folder<br/>
  [new][unread][unread answers to marked][total]</dd>
-<dt><code>&#8211;status-full</code></dt>
+<dt><code>--status-full</code></dt>
 <dd> show the total number of messages per folder<br/>
  [new][unread][unread answers to marked][total]</dd>
-<dt><code>&#8211;statistics</code></dt>
+<dt><code>--statistics</code></dt>
 <dd>
  show session statistics</dd>
-<dt><code>&#8211;reset-statistics</code></dt>
+<dt><code>--reset-statistics</code></dt>
 <dd>
  reset session statistics</dd>
-<dt><code>&#8211;select [#mh/mailbox/]folder[/msg|/msgid]</code></dt>
+<dt><code>--select [#mh/mailbox/]folder[/msg|/msgid]</code></dt>
 <dd> on startup, jumps to the specified folder/message</dd>
-<dt><code>&#8211;online</code></dt>
+<dt><code>--online</code></dt>
 <dd> start Claws Mail in (or switch to, if already running) online mode</dd>
-<dt><code>&#8211;offline</code></dt>
+<dt><code>--offline</code></dt>
 <dd> start Claws Mail in (or switch to, if already running) offline mode</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display the help message and exit</dd>
-<dt><code>&#8211;exit</code></dt>
+<dt><code>--exit</code></dt>
 <dd> exit Claws Mail</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> for debug mode</dd>
-<dt><code>&#8211;toggle-debug</code></dt>
+<dt><code>--toggle-debug</code></dt>
 <dd> toggle debug mode of a running Claws Mail instance</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> display version number and exit</dd>
-<dt><code>&#8211;version-full</code></dt>
+<dt><code>--version-full</code></dt>
 <dd> display version number and compiled-in features then exit</dd>
-<dt><code>&#8211;config-dir</code></dt>
+<dt><code>--config-dir</code></dt>
 <dd> display the CONFIG-DIR and exit</dd>
-<dt><code>&#8211;alternate-config-dir [dir]</code></dt>
+<dt><code>--alternate-config-dir [dir]</code></dt>
 <dd> start Claws Mail with the configuration stored in [dir] directory </dd>
 </dl>
 <h2>ENVIRONMENT</h2>
@@ -249,7 +249,7 @@ description: "Claws Mail – a GTK+ based fast email and news client"
 <h2>COPYRIGHT</h2>
 <dl>
 <dt>1999-2014 Hiroyuki Yamamoto and the Claws Mail team</dt>
-<dd></dd></dl>
+</dl>
 <p> Portions are also Copyright:<br/>
  (C) 2007-2009 g10 Code GmbH<br/>
  (C) 1999-2005 Nullsoft, Inc.<br/>
@@ -285,33 +285,29 @@ description: "Claws Mail – a GTK+ based fast email and news client"
 <h2>LICENSE</h2>
 <dl>
 <dt>This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.</dt>
-<dd>
-</dd><dt>See COPYING file on toplevel distribution directory for more license details.</dt>
-<dd>
-</dd></dl>
+<dt>See COPYING file on toplevel distribution directory for more license details.</dt>
+</dl>
 <h2>AUTHORS</h2>
 <dl>
 <dt><i>The Claws Mail Team</i></dt>
-<dd></dd></dl>
+</dl>
 <dl>
-<dt>
-</dt><dd> Holger Berndt <tt>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;berndth [at] users.sf.net&gt;</dd>
-<p> Tristan Chabredier<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;wwp [at] claws-mail.org&gt;</p>
-<p> Andrej Kacian<tt>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;andrej [at] kacian.sk&gt;</p>
-<p> Darko Koruga <tt>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;darko [at] users.sf.net&gt;</p>
-<p> Ricardo Mones Lastra <tt>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;ricardo [at] mones.org&gt;</p>
-<p> Colin Leroy <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;colin [at] colino.net&gt;</p>
-<p> Paul Mangan <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;paul [at] claws-mail.org&gt;</p>
-<p> Salvatore De Paolis <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;iwkse [at] claws-mail.org&gt;</p>
-<p> Pawel Pekala<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;cOrn [at] o2.pl&gt;</p>
-<p> Michael Rasmussen<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>&lt;mir [at] datanom.net&gt;
+<dd> Holger Berndt <tt>&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;berndth [at] users.sf.net&gt;</dd>
+<p> Tristan Chabredier<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;wwp [at] claws-mail.org&gt;</p>
+<p> Andrej Kacian<tt>&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;andrej [at] kacian.sk&gt;</p>
+<p> Darko Koruga <tt>&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;darko [at] users.sf.net&gt;</p>
+<p> Ricardo Mones Lastra <tt>&nbsp;&nbsp;</tt>&lt;ricardo [at] mones.org&gt;</p>
+<p> Colin Leroy <tt>&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;colin [at] colino.net&gt;</p>
+<p> Paul Mangan <tt>&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;paul [at] claws-mail.org&gt;</p>
+<p> Salvatore De Paolis <tt>&nbsp;&nbsp;&nbsp;</tt>&lt;iwkse [at] claws-mail.org&gt;</p>
+<p> Pawel Pekala<tt>&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;cOrn [at] o2.pl&gt;</p>
+<p> Michael Rasmussen<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&lt;mir [at] datanom.net&gt;
 </dl>
 <dl>
 <dt><i>Previous team members</i></dt>
-<dd></dd></dl>
+</dl>
 <dl>
-<dt>
-</dt><dd> Ho&agrave; Vi&ecirc;t Dinh, Keith Edmunds, Match Grun, Melvin Hadasht, Oliver Haertel, Christoph Hohmann, Alfons Hoogervorst, Werner Koch, Thorsten Maerz, Leandro A. F. Pereira, Luke Plant, Martin Schaaf, Carsten Schurig, Fabien Vantard, Sergey Vlasov, Hiroyuki Yamamoto</dd></dl>
+<dd> Ho&agrave; Vi&ecirc;t Dinh, Keith Edmunds, Match Grun, Melvin Hadasht, Oliver Haertel, Christoph Hohmann, Alfons Hoogervorst, Werner Koch, Thorsten Maerz, Leandro A. F. Pereira, Luke Plant, Martin Schaaf, Carsten Schurig, Fabien Vantard, Sergey Vlasov, Hiroyuki Yamamoto</dd></dl>
 <h2>SEE ALSO</h2>
 <dl>
 <dt>Claws Mail Homepage</dt>

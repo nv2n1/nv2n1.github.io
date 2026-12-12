@@ -13,8 +13,7 @@ description: "srp_tmo_valid – check timeout combination validity"
 <h2>Arguments</h2>
 <p><i>reconnect_delay</i></p>
 <dl>
-<dd>
-</dd><dd>Reconnect delay in seconds.</dd></dl>
+<dd>Reconnect delay in seconds.</dd></dl>
 <p> <i>fast_io_fail_tmo</i></p>
 <dl>
 <dd>Fast I/O fail timeout in seconds.</dd></dl>

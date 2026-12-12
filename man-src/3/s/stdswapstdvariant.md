@@ -4,6 +4,7 @@ name: "stdswapstdvariant"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdswapstdvariant/"
+description: "std::swap(std::variant) - std::swap(std::variant)"
 ---
 
 std::swap(std::variant) - std::swap(std::variant)
@@ -37,5 +38,5 @@ noexcept(noexcept(lhs.swap(rhs)))
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps with another variant 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps with another variant 
 swap <i>(public member function)</i> 

@@ -13,8 +13,7 @@ description: "sata_print_link_status – Print SATA link status"
 <h2>Arguments</h2>
 <p><i>link</i></p>
 <dl>
-<dd>
-</dd><dd>SATA link to printk link status about</dd></dl>
+<dd>SATA link to printk link status about</dd></dl>
 <h2>Description</h2>
 <p>This function prints link speed and status of a SATA link. </p>
 <p> LOCKING: None.</p>

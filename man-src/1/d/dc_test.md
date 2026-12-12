@@ -25,12 +25,10 @@ description: "dc_test – Distributed session cache testing and benchmarking too
 <dt><code>-sessions</code> num</dt>
 <dd> This flag controls the number of sample sessions created by <code>dc_test</code> before testing begins. The default value is 10.</dd>
 <dt><code>-datamin</code> num</dt>
-<dd>
-</dd><dt><code>-datamax</code> num</dt>
+<dt><code>-datamax</code> num</dt>
 <dd> The sessions created by <code>dc_test</code> during initialisation have random session IDs between 10 and 63 bytes in length, and random session data of varying length also. The minimum length of the session data is set by the <code>-datamin</code> switch, and the maximum length is set by the <code>-datamax</code> switch. The default value for <code>-datamin</code> is 50, and the default for <code>-datamax</code> is 2100.</dd>
 <dt><code>-timeout</code> secs</dt>
-<dd>
-</dd><dt><code>-timevar</code> secs</dt>
+<dt><code>-timevar</code> secs</dt>
 <dd> The sessions created by <code>dc_test</code> during initialisation have random timeouts associated with them, so as to better probe for potential expiry-ordering bugs in a cache server. Each session addition to a cache server must specify an expiry period after which the cache will be automatically removed if it hasn&#8217;t already been removed explicitly or implicitly because of the FIFO behaviour of a full cache. The <code>-timeout</code> switch specifies the average timeout for creating sessions with, and the <code>-timevar</code> switch specifies the range above or below the average that session timeouts should be (randomly) chosen from. </dd>
 <p> The default value for <code>-timeout</code> is 60 seconds, and the default value for <code>-timevar</code> is 5 seconds. </p>
 <p> If <code>dc_server</code> is not running as a daemon, then it can also be useful to watch it&#8217;s behaviour after testing has finished (or in the middle of subsequent testing) because it should automatically scroll out test sessions as their expiry period runs out. See also the <i></i><i>BUGS</i><i></i> section.</p>

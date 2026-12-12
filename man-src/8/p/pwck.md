@@ -43,22 +43,22 @@ description: "pwck – verify integrity of password files"
 <h2>Options</h2>
 <p>The <code>-r</code> and <code>-s</code> options cannot be combined. </p>
 <p> The options which apply to the <code>pwck</code> command are: </p>
-<p> <code>&#8211;badname</code>&nbsp;</p>
+<p> <code>--badname</code>&nbsp;</p>
 <dl>
 <dd>Allow names that do not conform to standards.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help message and exit.</dd></dl>
-<p> <code>-q</code>, <code>&#8211;quiet</code></p>
+<p> <code>-q</code>, <code>--quiet</code></p>
 <dl>
 <dd>Report errors only. The warnings which do not require any action from the user won&#8217;t be displayed.</dd></dl>
-<p> <code>-r</code>, <code>&#8211;read-only</code></p>
+<p> <code>-r</code>, <code>--read-only</code></p>
 <dl>
 <dd>Execute the <code>pwck</code> command in read-only mode.</dd></dl>
-<p> <code>-R</code>, <code>&#8211;root</code>&nbsp;<i>CHROOT_DIR</i></p>
+<p> <code>-R</code>, <code>--root</code>&nbsp;<i>CHROOT_DIR</i></p>
 <dl>
 <dd>Apply changes in the <i>CHROOT_DIR</i> directory and use the configuration files from the <i>CHROOT_DIR</i> directory.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;sort</code></p>
+<p> <code>-s</code>, <code>--sort</code></p>
 <dl>
 <dd>Sort entries in /etc/passwd and /etc/shadow by UID.</dd></dl>
 <p> By default, <code>pwck</code> operates on the files /etc/passwd and /etc/shadow. The user may select alternate files with the <i>passwd</i> and <i>shadow</i> parameters.</p>

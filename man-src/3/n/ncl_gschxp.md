@@ -4,6 +4,7 @@ name: "ncl_gschxp"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gschxp/"
+description: "GSCHXP (Set character expansion factor) - sets the width to height ratio of text."
 ---
 
 GSCHXP (Set character expansion factor) - sets the width to height ratio of text.

@@ -21,10 +21,10 @@ bool create_directories(const path &amp;p);
     bool create_directories(const path &amp;p, error_code &amp;ec);</code></pre>
 <p>1) Creates the directory p as if by POSIX mkdir() with a second argument of static_cast&lt;int&gt;(fs::perms::all) (the parent directory must already exist). If p already exists and is already a directory, the function does nothing (this condition is not treated as an error).<br/>
 2) Same as <code>(1)</code>, except that the attributes of the new directory are copied from existing_p (which must be a directory that exists). It is OS-dependent which attributes are copied: on POSIX systems, the attributes are copied as if by<br/>
-&nbsp;<wbr>&nbsp;stat(existing_p.c_str(), &amp;attributes_stat)<br/>
-&nbsp;<wbr>&nbsp;mkdir(p.c_str(), attributes_stat.st_mode)<br/>
+&nbsp;&nbsp;stat(existing_p.c_str(), &amp;attributes_stat)<br/>
+&nbsp;&nbsp;mkdir(p.c_str(), attributes_stat.st_mode)<br/>
 On Windows OS, the attributes are copied as if by<br/>
-&nbsp;<wbr>&nbsp;CreateDirectoryExW(existing_p.c_str(), p.c_str(), 0)<br/>
+&nbsp;&nbsp;CreateDirectoryExW(existing_p.c_str(), p.c_str(), 0)<br/>
 3) Executes <code>(1)</code> for every element of p that does not already exist.<br/>
 The non-throwing overloads return false if any error occurs. </p>
 <h2>Parameters</h2>
@@ -60,14 +60,14 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;drwxr-xr-x 2 user group 4096 Apr 15 09:33 a<br/>
-&nbsp;<wbr>&nbsp;drwxr-x&#8212; 2 user group 4096 Apr 15 09:33 b<br/>
-&nbsp;<wbr>&nbsp;drwxr-x&#8212; 2 user group 4096 Apr 15 09:33 c</p>
+<p>&nbsp;&nbsp;drwxr-xr-x 2 user group 4096 Apr 15 09:33 a<br/>
+&nbsp;&nbsp;drwxr-x&#8212; 2 user group 4096 Apr 15 09:33 b<br/>
+&nbsp;&nbsp;drwxr-x&#8212; 2 user group 4096 Apr 15 09:33 c</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a symbolic link<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a symbolic link<br/>
 create_symlink <i>(function)</i><br/>
 create_directory_symlink<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copies files or directories<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copies files or directories<br/>
 copy <i>(function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;identifies file system permissions<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;identifies file system permissions<br/>
 perms <i>(enum)</i> </p>

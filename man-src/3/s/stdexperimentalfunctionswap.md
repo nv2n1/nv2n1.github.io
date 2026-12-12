@@ -4,6 +4,7 @@ name: "stdexperimentalfunctionswap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfunctionswap/"
+description: "std::experimental::function<R(Args...)>::swap - std::experimental::function<R(Args...)>::swap"
 ---
 
 std::experimental::function&lt;R(Args...)&gt;::swap - std::experimental::function&lt;R(Args...)&gt;::swap

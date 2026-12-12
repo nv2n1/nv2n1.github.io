@@ -4,6 +4,7 @@ name: "simple_strtoull"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-simple_strtoull/"
+description: "simple_strtoull - convert a string to an unsigned long long"
 ---
 
 simple_strtoull - convert a string to an unsigned long long
@@ -15,7 +16,7 @@ simple_strtoull - convert a string to an unsigned long long
 <h2>Arguments</h2>
 
 <i>cp</i>
-<dl><dd></dd><dd>The start of the string</dd></dl>
+<dl><dd>The start of the string</dd></dl>
  
 
  <i>endp</i>

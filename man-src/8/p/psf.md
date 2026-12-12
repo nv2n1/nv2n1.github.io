@@ -10,7 +10,7 @@ description: "psf – PostScript filter"
 <p>psf &#8211; PostScript filter</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>psf</code> [-n&nbsp;<wbr><i>name</i>] [-h&nbsp;<wbr><i>host</i>] [-w&nbsp;<wbr><i>width</i>] [-l&nbsp;<wbr><i>length</i>] [-i&nbsp;<wbr><i>indent</i>] [-c]</dt></dl>
+<dt> <code>psf</code> [-n&nbsp;<i>name</i>] [-h&nbsp;<i>host</i>] [-w&nbsp;<i>width</i>] [-l&nbsp;<i>length</i>] [-i&nbsp;<i>indent</i>] [-c]</dt></dl>
 <h2>Description</h2>
 <p><code>psf</code></p>
 <dd>is an <code>lpd</code> filter for PostScript printing. <code>psf</code> interprets the name it was called with to determine what filters to invoke. First, if the string &#8220;pap&#8221; appears anywhere in the name, <code>psf</code> invokes <code>pap</code> to talk to a printer via AppleTalk. Next, if the string &#8220;rev&#8221; appears, <code>psf</code> invokes <code>psorder</code> to reverse the pages of the job. Finally, if <code>psf</code> was called with a filter&#8217;s name as the leading string, it invokes that filter. If there is no filter to run, <code>psf</code> examines the magic number of the input, and if the input is not PostScript, converts it to PostScript.</dd>

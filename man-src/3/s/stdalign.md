@@ -4,6 +4,7 @@ name: "stdalign"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdalign/"
+description: "std::align - std::align"
 ---
 
 std::align - std::align
@@ -80,9 +81,9 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;allocated a char at 0x2ff21a08 
-&nbsp;<wbr>&nbsp;allocated an int at 0x2ff21a0c 
-&nbsp;<wbr>&nbsp;allocated an int at 0x2ff21a20 (32 byte alignment) 
+&nbsp;&nbsp;allocated a char at 0x2ff21a08 
+&nbsp;&nbsp;allocated an int at 0x2ff21a0c 
+&nbsp;&nbsp;allocated an int at 0x2ff21a20 (32 byte alignment) 
 
  
 
@@ -101,5 +102,5 @@ LWG_2377 C++11 alignment required to be a fundamental or supported extended alig
 alignof_operator queries alignment requirements of a type <i>(since C++11)</i> 
 alignas_specifier specifies that the storage for the variable should be aligned by specific amount <i>(C++11)</i> 
 aligned_storage defines the type suitable for use as uninitialized storage for types of given size 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

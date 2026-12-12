@@ -50,8 +50,7 @@ description: "MIFF – Magick Image File Format"
 <dt><code>profile-icc=</code><i>value</i></dt>
 <dd>the number of bytes in the International Color Consortium color profile. The profile is defined by the ICC profile specification located at <a href="ftp://sgigate.sgi.com/pub/icc/icc34.ps.">ftp://sgigate.sgi.com/pub/icc/icc34.ps.</a></dd>
 <dt><code>colorspace=RGB</code></dt>
-<dd>
-</dd><dt><code>red-primary=</code><i>x,y</i></dt>
+<dt><code>red-primary=</code><i>x,y</i></dt>
 <dd><code>green-primary=</code><i>x,y</i> <code>blue-primary=</code><i>x,y</i> <code>white-point=</code><i>x,y</i> this optional key reflects the chromaticity primaries and white point.</dd>
 <dt><code>rendering-intent=saturation</code></dt>
 <dd><code>rendering-intent=perceptual</code> <code>rendering-intent=absolute</code> <code>rendering-intent=relative</code> Rendering intent is the CSS-1 property that has been defined by the International Color Consortium (<a rel="nofollow" href="http://www.color.org">http://www.color.org</a>).</dd>

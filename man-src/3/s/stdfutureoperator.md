@@ -4,6 +4,7 @@ name: "stdfutureoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfutureoperator/"
+description: "std::future<T>::operator= - std::future<T>::operator="
 ---
 
 std::future&lt;T&gt;::operator= - std::future&lt;T&gt;::operator=

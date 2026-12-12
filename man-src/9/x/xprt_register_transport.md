@@ -4,6 +4,7 @@ name: "xprt_register_transport"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xprt_register_transport/"
+description: "xprt_register_transport - register a transport implementation"
 ---
 
 xprt_register_transport - register a transport implementation
@@ -15,7 +16,7 @@ xprt_register_transport - register a transport implementation
 <h2>Arguments</h2>
 
 <i>transport</i>
-<dl><dd></dd><dd>transport to register</dd></dl>
+<dl><dd>transport to register</dd></dl>
 
 <h2>Description</h2>
 

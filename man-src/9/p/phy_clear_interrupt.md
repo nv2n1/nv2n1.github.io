@@ -4,6 +4,7 @@ name: "phy_clear_interrupt"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_clear_interrupt/"
+description: "phy_clear_interrupt - Ack the phy device's interrupt"
 ---
 
 phy_clear_interrupt - Ack the phy device's interrupt
@@ -15,7 +16,7 @@ phy_clear_interrupt - Ack the phy device's interrupt
 <h2>Arguments</h2>
 
 <i>phydev</i>
-<dl><dd></dd><dd>the phy_device struct</dd></dl>
+<dl><dd>the phy_device struct</dd></dl>
 
 <h2>Description</h2>
 

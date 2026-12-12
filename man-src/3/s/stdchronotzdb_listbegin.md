@@ -4,6 +4,7 @@ name: "stdchronotzdb_listbegin"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronotzdb_listbegin/"
+description: "std::chrono::tzdb_list::begin - std::chrono::tzdb_list::begin"
 ---
 
 std::chrono::tzdb_list::begin - std::chrono::tzdb_list::begin

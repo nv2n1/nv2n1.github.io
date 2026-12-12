@@ -5,6 +5,7 @@ name: "mrtg-squid"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mrtg-squid/"
+description: "mrtg-squid - using mrtg to monitor Squid"
 ---
 
 mrtg-squid - using mrtg to monitor Squid 

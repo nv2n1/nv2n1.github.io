@@ -9,14 +9,14 @@ description: "perl.prov – list what Perl source files provide"
 
 <p>perl.prov &#8211; list what Perl source files provide </p>
 <h2>Synopsis</h2>
-<p><code>perl.prov</code> [<code>-v</code>|<code>&#8211;verbose</code>] [<i></i><i>FILE</i><i></i>&#8230;]</p>
+<p><code>perl.prov</code> [<code>-v</code>|<code>--verbose</code>] [<i></i><i>FILE</i><i></i>&#8230;]</p>
 <h2>Description</h2>
 <p>This script calculates conventional name for each Perl source <i>file</i> specified on a command line, based on its location relative to standard Perl library paths; alternatively, a list of files is obtained from standard input, one file per line. <i>*.pm</i>, <i>*.pl</i>, and <i>*.ph</i> files are processed (<i>*.pm</i> files also suffer version extraction). The output of perl.prov is suitable for automatic dependency tracking (e.g. for RPM packaging). </p>
 <p> For example, <i>/usr/lib/perl5/i386-linux/DB_File.pm</i> provides <tt>&quot;perl(DB_File.pm) = 1.810&quot;</tt> (as of perl-5.8.6). </p>
 <p> perl.prov is a counterpart of perl.req.</p>
 <h2>Options</h2>
 <dl COMPACT>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Increase verbosity.</dd></dl>
 <p> The RPM_PERL_LIB_PATH environment variable, if set, must contain the list of paths, separated by colons. These paths are considered as library paths used to determine relative names of provided perl files (in addition to paths from <tt>@INC</tt> variable).</p>
 <h2>Author</h2>

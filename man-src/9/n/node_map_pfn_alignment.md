@@ -4,6 +4,7 @@ name: "node_map_pfn_alignment"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-node_map_pfn_alignment/"
+description: "node_map_pfn_alignment - determine the maximum internode alignment"
 ---
 
 node_map_pfn_alignment - determine the maximum internode alignment
@@ -15,7 +16,7 @@ node_map_pfn_alignment - determine the maximum internode alignment
 <h2>Arguments</h2>
 
 <i>void</i>
-<dl><dd></dd><dd>no arguments</dd></dl>
+<dl><dd>no arguments</dd></dl>
 
 <h2>Description</h2>
 

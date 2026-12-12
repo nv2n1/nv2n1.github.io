@@ -4,6 +4,7 @@ name: "smbldap-userlist"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-smbldap-userlist/"
+description: "smbldap-userlist - list users or machines with some info"
 ---
 
 smbldap-userlist - list users or machines with some info

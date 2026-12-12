@@ -4,6 +4,7 @@ name: "withfixedlegdaycount"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-withfixedlegdaycount/"
+description: "QuantLib::MakeVanillaSwap - helper class"
 ---
 
 QuantLib::MakeVanillaSwap - helper class 

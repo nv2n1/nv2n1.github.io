@@ -19,33 +19,33 @@ description: "sg_opcodes – report supported SCSI commands or task management f
 <h2>Options</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;alpha</code></dt>
-<dd>when all supported commands are being listed there is no requirement for the device server (i.e. the <i>DEVICE</i>) to sort the list of commands. When this option is given the list of supported commands is sorted by name (alphabetically). When this option and the <code>&#8211;unsorted</code> option are both _not_ given then the list of supported commands is sorted numerically (first by operation code and then by service action).</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-a</code>, <code>--alpha</code></dt>
+<dd>when all supported commands are being listed there is no requirement for the device server (i.e. the <i>DEVICE</i>) to sort the list of commands. When this option is given the list of supported commands is sorted by name (alphabetically). When this option and the <code>--unsorted</code> option are both _not_ given then the list of supported commands is sorted numerically (first by operation code and then by service action).</dd>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>outputs the usage message summarizing command line options then exits. Ignores <i>DEVICE</i> if given.</dd>
-<dt><code>-H</code>, <code>&#8211;hex</code></dt>
+<dt><code>-H</code>, <code>--hex</code></dt>
 <dd>outputs the response in ASCII hexadecimal to stdout.</dd>
-<dt><code>-n</code>, <code>&#8211;no-inquiry</code></dt>
+<dt><code>-n</code>, <code>--no-inquiry</code></dt>
 <dd>Prior to calling a SCSI REPORT SUPPORTED OPERATION CODES or a REPORT SUPPORTED TASK MANAGEMENT FUNCTIONS command, a SCSI INQUIRY command is performed. The reason is to determine the peripheral device type (pdt) of the <i>DEVICE</i> as this is helpful in translating operation codes to the command names. By default this utility prints a summary of INQUIRY command response on stdout. If this option (or the <i>&#8211;raw</i> option) is given then that summary is not printed on stdout.</dd>
-<dt><code>-O</code>, <code>&#8211;old</code></dt>
+<dt><code>-O</code>, <code>--old</code></dt>
 <dd>switch to older style options.</dd>
-<dt><code>-o</code>, <code>&#8211;opcode</code>=<i>OP</i></dt>
+<dt><code>-o</code>, <code>--opcode</code>=<i>OP</i></dt>
 <dd>the <i>DEVICE</i> will be queried for the given operation code ( i.e. the <i>OP</i> value) which is the first byte of a SCSI command. <i>OP</i> is decimal unless prefixed by &quot;0x&quot; or it has a trailing &quot;h&quot;. <i>OP</i> should be in the range 0 to 255 (0xff) inclusive. When this option is not given then all available SCSI commands supported by the <i>DEVICE</i> are listed.</dd>
-<dt><code>-r</code>, <code>&#8211;raw</code></dt>
+<dt><code>-r</code>, <code>--raw</code></dt>
 <dd>output the response in binary to stdout. Error messages and warnings, if any, are sent to stderr.</dd>
-<dt><code>-R</code>, <code>&#8211;rctd</code></dt>
+<dt><code>-R</code>, <code>--rctd</code></dt>
 <dd>set report command timeout descriptor (RCTD) bit in the cdb. The response may or may not contain command timeout descriptors. If available they are output. If supported there are two values: a nominal command timeout and a recommended command timeout. Both have units of seconds. A value of zero means that no timeout is indicated and this is shown in the corresponding decoded output as &quot;-&quot;.</dd>
-<dt><code>-q</code>, <code>&#8211;repd</code></dt>
+<dt><code>-q</code>, <code>--repd</code></dt>
 <dd>set read extended parameter data (REPD) bit in the report task management functions cdb. 16 bytes rather than the default 4 bytes expected in the response. This was added in SPC-4 (revision 26).</dd>
-<dt><code>-s</code>, <code>&#8211;sa</code>=<i>SA</i></dt>
+<dt><code>-s</code>, <code>--sa</code>=<i>SA</i></dt>
 <dd>the <i>DEVICE</i> will be queried for a command with the given service action (i.e. the <i>SA</i> value). Used in conjunction with the <i>&#8211;opcode=OP</i> option. If this option is not given, <i>&#8211;opcode=OP</i> is given and the command in question does have a service action then a value of 0 will be assumed. <i>SA</i> is decimal and expected to be in the range 0 to 65535 (0xffff) inclusive.</dd>
-<dt><code>-t</code>, <code>&#8211;tmf</code></dt>
+<dt><code>-t</code>, <code>--tmf</code></dt>
 <dd>list supported task management functions. This is done with the SCSI REPORT SUPPORTED TASK MANAGEMENT FUNCTIONS command. When this option is chosen the <i>&#8211;alpha</i>, <i>&#8211;opcode=OP</i>, <i>&#8211;rctd</i>, <i>&#8211;sa=SA</i> and <i>&#8211;unsorted</i> options are ignored.</dd>
-<dt><code>-u</code>, <code>&#8211;unsorted</code></dt>
+<dt><code>-u</code>, <code>--unsorted</code></dt>
 <dd>when all supported commands are being listed there is no requirement for the device server (i.e. the <i>DEVICE</i>) to sort the list of commands. When this option is given the list of supported commands is in the order given by the <i>DEVICE</i>. When this option is not given the supported commands are sorted numerically (first by operation code and then by service action).</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>increase level of verbosity. Can be used multiple times.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print out version string then exit.</dd></dl>
 <h2>Notes</h2>
 <p>As of SPC-4 revision 7a the recognized task management functions are: abort set, abort task set, clear ACA, clear task set, I_T nexus reset, logical unit reset, query task, target reset and wakeup. As of SPC-4 revision 26 target reset and wakeup have been made obsolete while query task set and query asynchronous event notification have been added. </p>
@@ -87,13 +87,13 @@ Command_name: Write same(16)
 Command supported [conforming to SCSI standard]
 Usage data: 93 e2 00 00 00 00 ff ff ff ff 00 00 ff ff 00 00</code></pre>
 <p> The next example shows the supported task management functions:<br/>
-#&nbsp;<wbr>sg_opcodes &#8211;tmf -n&nbsp;<wbr>/dev/sdb Task Management Functions supported by device: </p>
-<p>&nbsp;<wbr>Abort task </p>
-<p>&nbsp;<wbr>Abort task set </p>
-<p>&nbsp;<wbr>Clear ACA </p>
-<p>&nbsp;<wbr>Clear task set </p>
-<p>&nbsp;<wbr>Logical unit reset </p>
-<p>&nbsp;<wbr>Query task</p>
+#&nbsp;sg_opcodes &#8211;tmf -n&nbsp;/dev/sdb Task Management Functions supported by device: </p>
+<p>&nbsp;Abort task </p>
+<p>&nbsp;Abort task set </p>
+<p>&nbsp;Clear ACA </p>
+<p>&nbsp;Clear task set </p>
+<p>&nbsp;Logical unit reset </p>
+<p>&nbsp;Query task</p>
 <h2>Author</h2>
 <p>Written by Douglas Gilbert</p>
 <h2>Reporting Bugs</h2>

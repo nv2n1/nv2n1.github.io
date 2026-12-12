@@ -10,7 +10,7 @@ description: "ipa-join – Join a machine to an IPA realm and get a keytab for t
 
 <p> ipa-join &#8211; Join a machine to an IPA realm and get a keytab for the host service principal</p>
 <h2>SYNOPSIS</h2>
-<p> ipa-join [<code>-d</code>|<code>&#8211;debug</code>] [<code>-q</code>|<code>&#8211;quiet</code>] [<code>-u</code>|<code>&#8211;unenroll</code>] [<code>-h</code>|<code>&#8211;hostname</code> hostname] [<code>-s</code>|<code>&#8211;server</code> hostname] [<code>-k</code>|<code>&#8211;keytab</code> filename] [<code>-w</code>|<code>&#8211;bindpw</code> password] [<code>-b</code>|&#8211;<code>basedn basedn</code>] [<code>-?</code>|<code>&#8211;help</code>] [<code>&#8211;usage</code>] </p>
+<p> ipa-join [<code>-d</code>|<code>--debug</code>] [<code>-q</code>|<code>--quiet</code>] [<code>-u</code>|<code>--unenroll</code>] [<code>-h</code>|<code>--hostname</code> hostname] [<code>-s</code>|<code>--server</code> hostname] [<code>-k</code>|<code>--keytab</code> filename] [<code>-w</code>|<code>--bindpw</code> password] [<code>-b</code>|&#8211;<code>basedn basedn</code>] [<code>-?</code>|<code>--help</code>] [<code>--usage</code>] </p>
 <h2>DESCRIPTION</h2>
 <p> Joins a host to an IPA realm and retrieves a kerberos <i>keytab</i> for the host service principal, or unenrolls an enrolled host from an IPA server. </p>
 <p> Kerberos keytabs are used for services (like sshd) to perform kerberos authentication. A keytab is a file with one or more secrets (or keys) for a kerberos principal. </p>
@@ -25,32 +25,32 @@ description: "ipa-join – Join a machine to an IPA realm and get a keytab for t
 <p> Please note, that while the ipa-join option removes the client from the domain, it does not actually uninstall the client or properly remove all of the IPA-related configuration. The only way to uninstall a client completely is to use ipa-client-install &#8211;uninstall (see <code><a href="/docs/linux/man/1-ipa-client-install/">ipa-client-install</a></code>(1)). </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h,&#8211;hostname hostname</code></dt>
+<dt><code>-h,--hostname hostname</code></dt>
 <dd> The hostname of this server (FQDN). By default of nodename from <a href="/docs/linux/man/2-uname/">uname</a>(2) is used.</dd>
-<dt><code>-s,&#8211;server server</code></dt>
+<dt><code>-s,--server server</code></dt>
 <dd> The hostname of the IPA server (FQDN). Note that by default there is no /etc/ipa/default.conf, in most cases it needs to be supplied.</dd>
-<dt><code>-k,&#8211;keytab keytab-file</code></dt>
+<dt><code>-k,--keytab keytab-file</code></dt>
 <dd> The keytab file where to append the new key (will be created if it does not exist). Default: /etc/krb5.keytab</dd>
-<dt><code>-w,&#8211;bindpw password</code></dt>
+<dt><code>-w,--bindpw password</code></dt>
 <dd> The password to use if not using Kerberos to authenticate. Use a password of this particular host (one time password created on IPA server)</dd>
-<dt><code>-b,&#8211;basedn basedn</code></dt>
+<dt><code>-b,--basedn basedn</code></dt>
 <dd> The basedn of the IPA server (of the form dc=example,dc=com). This is only needed when not using Kerberos to authenticate and anonymous binds are disallowed in the IPA LDAP server.</dd>
-<dt><code>-f,&#8211;force</code></dt>
+<dt><code>-f,--force</code></dt>
 <dd> Force enrolling the host even if host entry exists.</dd>
-<dt><code>-u,&#8211;unenroll</code></dt>
+<dt><code>-u,--unenroll</code></dt>
 <dd> Unenroll this host from the IPA server. No keytab entry is removed in the process (see <code><a href="/docs/linux/man/1-ipa-rmkeytab/">ipa-rmkeytab</a></code>(1)).</dd>
-<dt><code>-q,&#8211;quiet</code></dt>
+<dt><code>-q,--quiet</code></dt>
 <dd> Quiet mode. Only errors are displayed.</dd>
-<dt><code>-d,&#8211;debug</code></dt>
+<dt><code>-d,--debug</code></dt>
 <dd> Print the raw XML-RPC output in GSSAPI mode.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Join IPA domain and retrieve a keytab with kerberos credentials. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>kinit admin<br/>
-&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>ipa-join </p>
+<p>&nbsp;&nbsp;#&nbsp;kinit admin<br/>
+&nbsp;&nbsp;#&nbsp;ipa-join </p>
 <p> Join IPA domain and retrieve a keytab using a one-time password. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>ipa-join -w secret123 </p>
+<p>&nbsp;&nbsp;#&nbsp;ipa-join -w secret123 </p>
 <p> Join IPA domain and save the keytab in another location. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#&nbsp;<wbr>ipa-join -k&nbsp;<wbr>/tmp/host.keytab</p>
+<p>&nbsp;&nbsp;#&nbsp;ipa-join -k&nbsp;/tmp/host.keytab</p>
 <h2>EXIT STATUS</h2>
 <p> The exit status is 0 on success, nonzero on error. </p>
 <p> 0 Success </p>

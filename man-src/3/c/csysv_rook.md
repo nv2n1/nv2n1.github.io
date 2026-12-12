@@ -18,8 +18,7 @@ description: "csysv_rook.f –"
 <p> <code> CSYSV_ROOK computes the solution to system of linear equations A * X = B for SY matrices</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CSYSV_ROOK computes the solution to a complex system of linear
  equations
@@ -38,11 +37,10 @@ description: "csysv_rook.f –"
  The factored form of A is then used to solve the system 
  of equations A * X = B by calling CSYTRS_ROOK.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>UPLO</i> </dd>
+<dd> <i>UPLO</i> </dd>
 <pre>
           UPLO is CHARACTER*1
           = 'U':  Upper triangle of A is stored;
@@ -137,22 +135,19 @@ description: "csysv_rook.f –"
                has been completed, but the block diagonal matrix D is
                exactly singular, so the solution could not be computed.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> April 2012</dd></dl>
+<dd> April 2012</dd></dl>
 <p> <code>Contributors: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
    April 2012, Igor Kozachenko,
                   Computer Science Division,
@@ -161,7 +156,7 @@ description: "csysv_rook.f –"
                   School of Mathematics,
                   University of Manchester
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 204 of file csysv_rook.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

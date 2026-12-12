@@ -4,6 +4,7 @@ name: "stdrangesoutputrange"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrangesoutputrange/"
+description: "std::ranges::OutputRange - std::ranges::OutputRange"
 ---
 
 std::ranges::OutputRange - std::ranges::OutputRange

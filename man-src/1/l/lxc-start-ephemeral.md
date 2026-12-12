@@ -21,17 +21,17 @@ description: "lxc-start-ephemeral – start an ephemeral copy of an existing con
 <dd> Name of the ephemeral container (defaults to a random suffix).</dd>
 <dt><code>[-d]</code></dt>
 <dd> Start the container in background and print the name and IP. This option can&#8217;t be used if a command is passed.</dd>
-<dt><code>[&#8211;bdir]</code></dt>
+<dt><code>[--bdir]</code></dt>
 <dd> Directory to bind mount into container. Can be passed multiple times.</dd>
-<dt><code>[&#8211;user]</code></dt>
+<dt><code>[--user]</code></dt>
 <dd> The user to connect to the container as. Used when passing a command to lxc-start-ephemeral.</dd>
-<dt><code>[&#8211;key]</code></dt>
+<dt><code>[--key]</code></dt>
 <dd> Copy the provided SSH public key into the container.</dd>
-<dt><code>[&#8211;storage-type]</code></dt>
+<dt><code>[--storage-type]</code></dt>
 <dd> Specify the type of storage used by the container. Valid types are tmpfs or dir.</dd>
-<dt><code>[&#8211;union-type]</code></dt>
+<dt><code>[--union-type]</code></dt>
 <dd> Force a specific union file system. Can be one of: overlayfs aufs</dd>
-<dt><code>[&#8211;keep-data]</code></dt>
+<dt><code>[--keep-data]</code></dt>
 <dd> Use a persistent backend instead of tmpfs. With this option, you can lxc-stop and lxc-start the no longer so ephemeral container (it&#8217;s still an overlay, but a persistent one).</dd>
 <dt><code>[COMMAND]</code></dt>
 <dd> Immediately run the provided command in the container. This uses attach if the kernel supports it, otherwise uses ssh. This is incompatible with daemon mode.</dd></dl>

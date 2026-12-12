@@ -14,13 +14,13 @@ int ttyslot(void);</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>ttyslot</code>():</p>
 <dl>
 <dd>Since glibc 2.24:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;_DEFAULT_SOURCE<br/>
  From glibc 2.20 to 2.23:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_DEFAULT_SOURCE ||<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_XOPEN_SOURCE&nbsp;&amp;&amp;&nbsp;_XOPEN_SOURCE&nbsp;&lt;&nbsp;500<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;_DEFAULT_SOURCE ||<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;_XOPEN_SOURCE&nbsp;&amp;&amp;&nbsp;_XOPEN_SOURCE&nbsp;&lt;&nbsp;500<br/>
  Glibc 2.19 and earlier:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_BSD_SOURCE ||<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_XOPEN_SOURCE&nbsp;&amp;&amp;&nbsp;_XOPEN_SOURCE&nbsp;&lt;&nbsp;500</dd></dl>
+&nbsp;&nbsp;&nbsp;&nbsp;_BSD_SOURCE ||<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;_XOPEN_SOURCE&nbsp;&amp;&amp;&nbsp;_XOPEN_SOURCE&nbsp;&lt;&nbsp;500</dd></dl>
 <h2>Description</h2>
 <p>The legacy function <code>ttyslot</code>() returns the index of the current user&#8217;s entry in some file. </p>
 <p> Now &quot;What file?&quot; you ask. Well, let&#8217;s first look at some history.</p>
@@ -57,8 +57,8 @@ int ttyslot(void);</code></pre>
 <p> The glibc2 implementation of this function reads the file <code>_PATH_TTYS</code>, defined in <i>&lt;ttyent.h&gt;</i> as &quot;/etc/ttys&quot;. It returns 0 on error. Since Linux systems do not usually have &quot;/etc/ttys&quot;, it will always return 0. </p>
 <p> On BSD-like systems and Linux, the declaration of <code>ttyslot</code>() is provided by <i>&lt;unistd.h&gt;</i>. On System V-like systems, the declaration is provided by <i>&lt;stdlib.h&gt;</i>. Since glibc 2.24, <i>&lt;stdlib.h&gt;</i> also provides the declaration with the following feature test macro definitions: </p>
 <p> (_XOPEN_SOURCE &gt;= 500 ||<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(_XOPEN_SOURCE&nbsp;&amp;&amp;&nbsp;_XOPEN_SOURCE_EXTENDED))<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&amp;&amp;&nbsp;!&nbsp;(_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L ||&nbsp;_XOPEN_SOURCE&nbsp;&gt;=&nbsp;600) </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(_XOPEN_SOURCE&nbsp;&amp;&amp;&nbsp;_XOPEN_SOURCE_EXTENDED))<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&amp;&amp;&nbsp;!&nbsp;(_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L ||&nbsp;_XOPEN_SOURCE&nbsp;&gt;=&nbsp;600) </p>
 <p> Minix also has <i>fttyslot</i>(<i>fd</i>).</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/3-getttyent/">getttyent</a></code>(3), <code><a href="/docs/linux/man/3-ttyname/">ttyname</a></code>(3), <code><a href="/docs/linux/man/5-utmp/">utmp</a></code>(5)</p>

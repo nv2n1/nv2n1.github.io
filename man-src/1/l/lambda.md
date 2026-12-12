@@ -20,7 +20,7 @@ description: "omega, iniomega, viromega – extended unicode TeX"
 <h2>OPTIONS</h2>
 <p> This version of Omega understands the following command line options. </p>
 <dl>
-<dt><code>--oft</code><i>&nbsp;<wbr>format</i></dt>
+<dt><code>--oft</code><i>&nbsp;format</i></dt>
 <dd> <p> Use <i>format</i> as the name of the format to be used, instead of the name by which Omega was called or a <i>%&amp;</i> line. </p>
  </dd>
 <dt><code>-halt-on-error</code></dt>
@@ -32,7 +32,7 @@ description: "omega, iniomega, viromega – extended unicode TeX"
 <dt><code>--ini</code></dt>
 <dd> <p> Be <code>iniomega</code>, for dumping formats; this is implicitly true if the program is called as <code>iniomega</code>. </p>
  </dd>
-<dt><code>--interaction</code><i>&nbsp;<wbr>mode</i></dt>
+<dt><code>--interaction</code><i>&nbsp;mode</i></dt>
 <dd> <p> Sets the interaction mode. The mode can be one of <i>batchmode</i>, <i>nonstopmode</i>, <i>scrollmode</i>, and <i>errorstopmode</i>. The meaning of these modes is the same as that of the corresponding \commands. </p>
  </dd>
 <dt><code>--ipc</code></dt>
@@ -41,25 +41,25 @@ description: "omega, iniomega, viromega – extended unicode TeX"
 <dt><code>--ipc-start</code></dt>
 <dd> <p> As <code>--ipc</code>, and starts the server at the other end as well. Whether this option is available is the choice of the installer. </p>
  </dd>
-<dt><code>--kpathsea-debug</code><i>&nbsp;<wbr>bitmask</i></dt>
+<dt><code>--kpathsea-debug</code><i>&nbsp;bitmask</i></dt>
 <dd> <p> Sets path searching debugging flags according to the bitmask. See the <i>Kpathsea</i> manual for details. </p>
  </dd>
-<dt><code>--maketex</code><i>&nbsp;<wbr>fmt</i></dt>
+<dt><code>--maketex</code><i>&nbsp;fmt</i></dt>
 <dd> <p> Enable mktex <i>fmt</i>, where <i>fmt</i> must be one of <i>tex</i> or <i>tfm</i>. </p>
  </dd>
-<dt><code>--no-maketex</code><i>&nbsp;<wbr>fmt</i></dt>
+<dt><code>--no-maketex</code><i>&nbsp;fmt</i></dt>
 <dd> <p> Disable mktex <i>fmt</i>, where <i>fmt</i> must be one of <i>tex</i> or <i>tfm</i>. </p>
  </dd>
-<dt><code>--output-comment</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>--output-comment</code><i>&nbsp;string</i></dt>
 <dd> <p> Use <i>string</i> for the DVI file comment instead of the date. </p>
  </dd>
-<dt><code>-output-directory</code><i>&nbsp;<wbr>directory</i></dt>
+<dt><code>-output-directory</code><i>&nbsp;directory</i></dt>
 <dd> <p> <i>directory</i> instead of the current directory. Look up input files in <i>directory</i> first, the along the normal search path. </p>
  </dd>
 <dt><code>--parse-first-line</code></dt>
 <dd> <p> If the first line of the main input file begins with <i>%&amp;</i> parse it to look for a dump name. </p>
  </dd>
-<dt><code>--progname</code><i>&nbsp;<wbr>name</i></dt>
+<dt><code>--progname</code><i>&nbsp;name</i></dt>
 <dd> <p> Pretend to be program <i>name</i>. This affects both the format used and the search paths. </p>
  </dd>
 <dt><code>--recorder</code></dt>

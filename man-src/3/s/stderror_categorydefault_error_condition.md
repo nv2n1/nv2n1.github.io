@@ -4,6 +4,7 @@ name: "stderror_categorydefault_error_condition"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stderror_categorydefault_error_condition/"
+description: "std::error_category::default_error_condition - std::error_category::default_error_condition"
 ---
 
 std::error_category::default_error_condition - std::error_category::default_error_condition

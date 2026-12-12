@@ -161,8 +161,7 @@ description: "nfs – fstab format and options for the nfs file systems"
 <dd>Selects whether to use close-to-open cache coherence semantics for NFS directories on this mount point. If neither <code>cto</code> nor <code>nocto</code> is specified, the default is to use close-to-open cache coherence semantics for directories.</dd>
 <dd>File data caching behavior is not affected by this option. The DATA AND METADATA COHERENCE section discusses the behavior of this option in more detail.</dd>
 <dt><code>clientaddr=</code><i>n.n.n.n</i></dt>
-<dd>
-</dd><dt><code>clientaddr=</code><i>n:n:</i><code>&#8230;</code><i>:n</i></dt>
+<dt><code>clientaddr=</code><i>n:n:</i><code>&#8230;</code><i>:n</i></dt>
 <dd>Specifies a single IPv4 address (in dotted-quad form), or a non-link-local IPv6 address, that the NFS client advertises to allow servers to perform NFS version 4 callback requests against files on this mount point. If the server is unable to establish callback connections to clients, performance may degrade, or accesses to files may temporarily hang.</dd>
 <dd>If this option is not specified, the <code><a href="/docs/linux/man/8-mount/">mount</a></code>(8) command attempts to discover an appropriate callback address automatically. The automatic discovery process is not perfect, however. In the presence of multiple client network interfaces, special routing policies, or atypical network topologies, the exact address to use for callbacks may be nontrivial to determine.</dd>
 <dt><code>migration</code> / <code>nomigration</code></dt>

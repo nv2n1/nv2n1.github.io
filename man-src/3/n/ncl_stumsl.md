@@ -4,6 +4,7 @@ name: "ncl_stumsl"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_stumsl/"
+description: "STUMSL - This routine is the user-definable external subroutine used to draw masked streamlines. The default version of the routine draws any polyline all..."
 ---
 
 STUMSL - This routine is the user-definable external subroutine used to draw masked streamlines. The default version of the routine draws any polyline all of whose area identifiers are greater than or equal to zero.

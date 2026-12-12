@@ -64,27 +64,22 @@ description: "ncatted – netCDF Attribute Editor"
 <p> Append the string &quot;Data version 2.0.
 &quot; to the global attribute <code>history</code>:</p>
 <dl>
-<dt>
-</dt><dd> ncatted -O -a history,global,a,c,&quot;Data version 2.0
+<dd> ncatted -O -a history,global,a,c,&quot;Data version 2.0
 &quot; in.nc</dd></dl>
 <p> Note the use of embedded C language <code>printf()</code>-style escape sequences. </p>
 <p> Change the value of the <code>long_name</code> attribute for variable <code>T</code> from whatever it currently is to &quot;temperature&quot;:</p>
 <dl>
-<dt>
-</dt><dd> ncatted -O -a long_name,T,o,c,temperature in.nc</dd></dl>
+<dd> ncatted -O -a long_name,T,o,c,temperature in.nc</dd></dl>
 <p> Delete all existing <code>units</code> attributes:</p>
 <dl>
-<dt>
-</dt><dd> ncatted -O -a units,,d,, in.nc</dd></dl>
+<dd> ncatted -O -a units,,d,, in.nc</dd></dl>
 <p> The value of <i>var_nm</i> was left blank in order to select all variables in the file. The values of <i>att_type</i> and <i>att_val</i> were left blank because they are superfluous in <i>Delete</i> mode. </p>
 <p> Modify all existing <code>units</code> attributes to &quot;meter second-1&quot;</p>
 <dl>
-<dt>
-</dt><dd> ncatted -O -a units,,m,c,&quot;meter second-1&quot; in.nc</dd></dl>
+<dd> ncatted -O -a units,,m,c,&quot;meter second-1&quot; in.nc</dd></dl>
 <p> Overwrite the <code>quanta</code> attribute of variable <code>energy</code> to an array of four integers.</p>
 <dl>
-<dt>
-</dt><dd> ncatted -O -a quanta,energy,o,s,&quot;010,101,111,121&quot; in.nc</dd></dl>
+<dd> ncatted -O -a quanta,energy,o,s,&quot;010,101,111,121&quot; in.nc</dd></dl>
 <p> See the manual for more complex examples, including how to input C-language escape sequences and other special characters like backslashes and question marks. </p>
 <h2>AUTHOR</h2>
 <p> <code>NCO</code> manual pages written by Charlie Zender and originally formatted by Brian Mays. </p>
@@ -97,8 +92,7 @@ description: "ncatted – netCDF Attribute Editor"
 <p> The full documentation for <code>NCO</code> is maintained as a Texinfo manual called the <code>NCO User&#8217;s Guide.</code> Because <code>NCO</code> is mathematical in nature, the documentation includes TeX-intensive portions not viewable on character-based displays. Hence the only complete and authoritative versions of the <code>NCO User&#8217;s Guide </code> are the PDF (recommended), DVI, and Postscript versions at &lt;<a rel="nofollow" href="http://nco.sf.net/nco.pdf">http://nco.sf.net/nco.pdf</a>&gt;, &lt;<a href="http://nco.sf.net/nco.dvi">http://nco.sf.net/nco.dvi</a>&gt;, and &lt;<a rel="nofollow" href="http://nco.sf.net/nco.ps">http://nco.sf.net/nco.ps</a>&gt;, respectively. HTML and XML versions are available at &lt;<a rel="nofollow" href="http://nco.sf.net/nco.html">http://nco.sf.net/nco.html</a>&gt; and &lt;<a rel="nofollow" href="http://nco.sf.net/nco.xml">http://nco.sf.net/nco.xml</a>&gt;, respectively. </p>
 <p> If the <code>info</code> and <code>NCO</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info nco</code></dd></dl>
+<dd> <code>info nco</code></dd></dl>
 <p> should give you access to the complete manual, except for the TeX-intensive portions. </p>
 <p> <code><a href="/docs/linux/man/1-ncap/">ncap</a></code>(1), <code><a href="/docs/linux/man/1-ncap2/">ncap2</a></code>(1), <code><a href="/docs/linux/man/1-ncatted/">ncatted</a></code>(1), <code><a href="/docs/linux/man/1-ncbo/">ncbo</a></code>(1), <code><a href="/docs/linux/man/1-ncdiff/">ncdiff</a></code>(1), <code><a href="/docs/linux/man/1-nces/">nces</a></code>(1), <code><a href="/docs/linux/man/1-ncecat/">ncecat</a></code>(1), <code><a href="/docs/linux/man/1-ncflint/">ncflint</a></code>(1), <code><a href="/docs/linux/man/1-ncks/">ncks</a></code>(1), <code><a href="/docs/linux/man/1-nco/">nco</a></code>(1), <code><a href="/docs/linux/man/1-ncpdq/">ncpdq</a></code>(1), <code><a href="/docs/linux/man/1-ncra/">ncra</a></code>(1), <code><a href="/docs/linux/man/1-ncrcat/">ncrcat</a></code>(1), <code><a href="/docs/linux/man/1-ncrename/">ncrename</a></code>(1), <code><a href="/docs/linux/man/1-ncwa/">ncwa</a></code>(1) </p>
 <h2>HOMEPAGE</h2>

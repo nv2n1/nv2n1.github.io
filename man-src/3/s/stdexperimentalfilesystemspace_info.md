@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemspace_info"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemspace_info/"
+description: "std::experimental::filesystem::space_info - std::experimental::filesystem::space_info"
 ---
 
 std::experimental::filesystem::space_info - std::experimental::filesystem::space_info
@@ -42,11 +43,11 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;. Capacity Free Available 
-&nbsp;<wbr>&nbsp;/dev: 4175114240 4175110144 4175110144 
-&nbsp;<wbr>&nbsp;/tmp: 420651237376 411962273792 390570749952
+&nbsp;&nbsp;. Capacity Free Available 
+&nbsp;&nbsp;/dev: 4175114240 4175110144 4175110144 
+&nbsp;&nbsp;/tmp: 420651237376 411962273792 390570749952
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;determines available free space on the file system 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;determines available free space on the file system 
 space <i>(function)</i> 

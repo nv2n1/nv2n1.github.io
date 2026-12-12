@@ -22,9 +22,8 @@ description: "saveconfig – Directory Server script for saving the Admin Server
 <h2>Example</h2>
 <dl>
 <dt>saveconfig</dt>
-<dd>
-</dd><dt>saveconfig -Z instance3</dt>
-<dd></dd></dl>
+<dt>saveconfig -Z instance3</dt>
+</dl>
 <h2>Diagnostics</h2>
 <p>Exit status is zero if no errors occur. Errors result in a non-zero exit status and a diagnostic message being written to standard error.</p>
 <h2>Author</h2>

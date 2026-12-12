@@ -4,6 +4,7 @@ name: "ncl_nggsog"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_nggsog/"
+description: "NGGSOG - Returns the latitudes and longitudes of six points defining a five-pointed star at a given point on the surface of the globe."
 ---
 
 NGGSOG - Returns the latitudes and longitudes of six points defining a five-pointed star at a given point on the surface of the globe. 

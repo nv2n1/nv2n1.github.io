@@ -12,8 +12,8 @@ description: "request-key.conf – Instantiation handler configuration file"
 <p>These files are used by the /sbin/request-key program to determine which program it should run to instantiate a key. </p>
 <p> request-key looks for the best match, reading all the following files:</p>
 <dl>
-<dd><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>/etc/request-key.d/*.conf</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>/etc/request-key.conf
+<dd><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/etc/request-key.d/*.conf</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/etc/request-key.conf
 </dl>
 <p> If it doesn&#8217;t find a match, it will return an error and the kernel will automatically negate the key. </p>
 <p> The best match is defined as the line with the shortest wildcard skips, ranking the columns in order left to right. If two lines have the same length skips, then the first read is the one taken. </p>

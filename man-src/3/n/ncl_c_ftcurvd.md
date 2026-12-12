@@ -4,6 +4,7 @@ name: "ncl_c_ftcurvd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_ftcurvd/"
+description: "c_ftcurvd - calculate derivatives"
 ---
 
 c_ftcurvd - calculate derivatives

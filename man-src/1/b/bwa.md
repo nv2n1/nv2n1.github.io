@@ -28,9 +28,9 @@ description: "bwa – Burrows-Wheeler Alignment Tool"
 <p> <code>OPTIONS:</code></p>
 <dl>
 <dl>
-<dt><code>-p</code><i>&nbsp;<wbr>STR</i></dt>
+<dt><code>-p</code><i>&nbsp;STR</i></dt>
 <dd> Prefix of the output database [same as db filename]</dd>
-<dt><code>-a</code><i>&nbsp;<wbr>STR</i></dt>
+<dt><code>-a</code><i>&nbsp;STR</i></dt>
 <dd> Algorithm for constructing BWT index. BWA implements two algorithms for BWT construction: <code>is</code> and <code>bwtsw</code>. The first algorithm is a little faster for small database but requires large RAM and does not work for databases with total length longer than 2GB. The second algorithm is adapted from the BWT-SW source code. It in theory works with database with trillions of bases. When this option is not specified, the appropriate algorithm will be chosen automatically.</dd></dl>
 </dl>
 <dt><code>mem</code></dt>
@@ -41,54 +41,51 @@ description: "bwa – Burrows-Wheeler Alignment Tool"
 <dl>
 <dl>
 <dt><code>ALGORITHM OPTIONS:</code></dt>
-<dd>
-</dd><dt><code>-t</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-t</code><i>&nbsp;INT</i></dt>
 <dd> Number of threads [1]</dd>
-<dt><code>-k</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-k</code><i>&nbsp;INT</i></dt>
 <dd> Minimum seed length. Matches shorter than <i>INT</i> will be missed. The alignment speed is usually insensitive to this value unless it significantly deviates from 20. [19]</dd>
-<dt><code>-w</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-w</code><i>&nbsp;INT</i></dt>
 <dd> Band width. Essentially, gaps longer than <i>INT</i> will not be found. Note that the maximum gap length is also affected by the scoring matrix and the hit length, not solely determined by this option. [100]</dd>
-<dt><code>-d</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-d</code><i>&nbsp;INT</i></dt>
 <dd> Off-diagonal X-dropoff (Z-dropoff). Stop extension when the difference between the best and the current extension score is above |<i>i</i>&#8211;<i>j</i>|*<i>A</i>+<i>INT</i>, where <i>i</i> and <i>j</i> are the current positions of the query and reference, respectively, and <i>A</i> is the matching score. Z-dropoff is similar to BLAST&#8217;s X-dropoff except that it doesn&#8217;t penalize gaps in one of the sequences in the alignment. Z-dropoff not only avoids unnecessary extension, but also reduces poor alignments inside a long good alignment. [100]</dd>
-<dt><code>-r</code><i>&nbsp;<wbr>FLOAT</i></dt>
+<dt><code>-r</code><i>&nbsp;FLOAT</i></dt>
 <dd> Trigger re-seeding for a MEM longer than <i>minSeedLen</i>*<i>FLOAT</i>. This is a key heuristic parameter for tuning the performance. Larger value yields fewer seeds, which leads to faster alignment speed but lower accuracy. [1.5]</dd>
-<dt><code>-c</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-c</code><i>&nbsp;INT</i></dt>
 <dd> Discard a MEM if it has more than <i>INT</i> occurence in the genome. This is an insensitive parameter. [500]</dd>
-<dt><code>-D</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-D</code><i>&nbsp;INT</i></dt>
 <dd> Drop chains shorter than <i>FLOAT</i> fraction of the longest overlapping chain [0.5]</dd>
-<dt><code>-m</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-m</code><i>&nbsp;INT</i></dt>
 <dd> Perform at most <i>INT</i> rounds of mate-SW [50]</dd>
-<dt><code>-W</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-W</code><i>&nbsp;INT</i></dt>
 <dd> Drop a chain if the number of bases in seeds is smaller than <i>INT</i>. This option is primarily used for longer contigs/reads. When positive, it also affects seed filtering. [0]</dd>
 <dt><code>-P</code></dt>
 <dd> In the paired-end mode, perform SW to rescue missing hits only but do not try to find hits that fit a proper pair. </dd>
 <dt><code>SCORING OPTIONS:</code></dt>
-<dd>
-</dd><dt><code>-A</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-A</code><i>&nbsp;INT</i></dt>
 <dd> Matching score. [1]</dd>
-<dt><code>-B</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-B</code><i>&nbsp;INT</i></dt>
 <dd> Mismatch penalty. The sequence error rate is approximately: {.75 * exp[-log(4) * B/A]}. [4]</dd>
-<dt><code>-O</code><i>&nbsp;<wbr>INT[,INT]</i></dt>
+<dt><code>-O</code><i>&nbsp;INT[,INT]</i></dt>
 <dd> Gap open penalty. If two numbers are specified, the first is the penalty of openning a deletion and the second for openning an insertion. [6]</dd>
-<dt><code>-E</code><i>&nbsp;<wbr>INT[,INT]</i></dt>
+<dt><code>-E</code><i>&nbsp;INT[,INT]</i></dt>
 <dd> Gap extension penalty. If two numbers are specified, the first is the penalty of extending a deletion and second for extending an insertion. A gap of length k costs O + k*E (i.e. <code>-O</code> is for opening a zero-length gap). [1]</dd>
-<dt><code>-L</code><i>&nbsp;<wbr>INT[,INT]</i></dt>
+<dt><code>-L</code><i>&nbsp;INT[,INT]</i></dt>
 <dd> Clipping penalty. When performing SW extension, BWA-MEM keeps track of the best score reaching the end of query. If this score is larger than the best SW score minus the clipping penalty, clipping will not be applied. Note that in this case, the SAM AS tag reports the best SW score; clipping penalty is not deduced. If two numbers are provided, the first is for 5&#8242;-end clipping and second for 3&#8242;-end clipping. [5]</dd>
-<dt><code>-U</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-U</code><i>&nbsp;INT</i></dt>
 <dd> Penalty for an unpaired read pair. BWA-MEM scores an unpaired read pair as scoreRead1+scoreRead2-<i>INT</i> and scores a paired as scoreRead1+scoreRead2-insertPenalty. It compares these two scores to determine whether we should force pairing. A larger value leads to more aggressive read pair. [17] </dd>
 <dt><code>INPUT/OUTPUT OPTIONS:</code></dt>
-<dd>
-</dd><dt><code>-p</code></dt>
+<dt><code>-p</code></dt>
 <dd> Smart pairing. If two adjacent reads have the same name, they are considered to form a read pair. This way, paired-end and single-end reads can be mixed in a single FASTA/Q stream.</dd>
-<dt><code>-R</code><i>&nbsp;<wbr>STR</i></dt>
+<dt><code>-R</code><i>&nbsp;STR</i></dt>
 <dd> Complete read group header line. &#8216;	&#8217; can be used in <i>STR</i> and will be converted to a TAB in the output SAM. The read group ID will be attached to every read in the output. An example is &#8216;@RG	ID:foo	SM:bar&#8217;. [null]</dd>
-<dt><code>-H</code><i>&nbsp;<wbr>ARG</i></dt>
+<dt><code>-H</code><i>&nbsp;ARG</i></dt>
 <dd> If ARG starts with @, it is interpreted as a string and gets inserted into the output SAM header; otherwise, ARG is interpreted as a file with all lines starting with @ in the file inserted into the SAM header. [null]</dd>
-<dt><code>-T</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-T</code><i>&nbsp;INT</i></dt>
 <dd> Don&#8217;t output alignment with score lower than <i>INT</i>. This option affects output and occasionally SAM flag 2. [30]</dd>
 <dt><code>-j</code></dt>
 <dd> Treat ALT contigs as part of the primary assembly (i.e. ignore the <i>db.prefix.alt</i> file).</dd>
-<dt><code>-h</code><i>&nbsp;<wbr>INT[,INT2]</i></dt>
+<dt><code>-h</code><i>&nbsp;INT[,INT2]</i></dt>
 <dd> If a query has not more than <i>INT</i> hits with score higher than 80% of the best hit, output them all in the XA tag. If <i>INT2</i> is specified, BWA-MEM outputs up to <i>INT2</i> hits if the list contains a hit to an ALT contig. [5,200]</dd>
 <dt><code>-a</code></dt>
 <dd> Output all found alignments for single-end or unpaired paired-end reads. These alignments will be flagged as secondary alignments.</dd>
@@ -98,9 +95,9 @@ description: "bwa – Burrows-Wheeler Alignment Tool"
 <dd> Use soft clipping CIGAR operation for supplementary alignments. By default, BWA-MEM uses soft clipping for the primary alignment and hard clipping for supplementary alignments.</dd>
 <dt><code>-M</code></dt>
 <dd> Mark shorter split hits as secondary (for Picard compatibility).</dd>
-<dt><code>-v</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-v</code><i>&nbsp;INT</i></dt>
 <dd> Control the verbose level of the output. This option has not been fully supported throughout BWA. Ideally, a value 0 for disabling all the output to stderr; 1 for outputting errors only; 2 for warnings and errors; 3 for all normal messages; 4 or higher for debugging. When this option takes value 4, the output is not SAM. [3]</dd>
-<dt><code>-I</code><i>&nbsp;<wbr>FLOAT[,FLOAT[,INT[,INT]]]</i></dt>
+<dt><code>-I</code><i>&nbsp;FLOAT[,FLOAT[,INT[,INT]]]</i></dt>
 <dd> Specify the mean, standard deviation (10% of the mean if absent), max (4 sigma from the mean if absent) and min (4 sigma if absent) of the insert size distribution. Only applicable to the FR orientation. By default, BWA-MEM infers these numbers and the pair orientations given enough reads. [inferred] </dd>
 </dl>
 </dl>
@@ -110,45 +107,45 @@ description: "bwa – Burrows-Wheeler Alignment Tool"
 <p> <code>OPTIONS:</code></p>
 <dl>
 <dl>
-<dt><code>-n</code><i>&nbsp;<wbr>NUM</i></dt>
+<dt><code>-n</code><i>&nbsp;NUM</i></dt>
 <dd> Maximum edit distance if the value is INT, or the fraction of missing alignments given 2% uniform base error rate if FLOAT. In the latter case, the maximum edit distance is automatically chosen for different read lengths. [0.04]</dd>
-<dt><code>-o</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-o</code><i>&nbsp;INT</i></dt>
 <dd> Maximum number of gap opens [1]</dd>
-<dt><code>-e</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-e</code><i>&nbsp;INT</i></dt>
 <dd> Maximum number of gap extensions, -1 for k-difference mode (disallowing long gaps) [-1]</dd>
-<dt><code>-d</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-d</code><i>&nbsp;INT</i></dt>
 <dd> Disallow a long deletion within INT bp towards the 3&#8242;-end [16]</dd>
-<dt><code>-i</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-i</code><i>&nbsp;INT</i></dt>
 <dd> Disallow an indel within INT bp towards the ends [5]</dd>
-<dt><code>-l</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-l</code><i>&nbsp;INT</i></dt>
 <dd> Take the first INT subsequence as seed. If INT is larger than the query sequence, seeding will be disabled. For long reads, this option is typically ranged from 25 to 35 for `-k 2&#8242;. [inf]</dd>
-<dt><code>-k</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-k</code><i>&nbsp;INT</i></dt>
 <dd> Maximum edit distance in the seed [2]</dd>
-<dt><code>-t</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-t</code><i>&nbsp;INT</i></dt>
 <dd> Number of threads (multi-threading mode) [1]</dd>
-<dt><code>-M</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-M</code><i>&nbsp;INT</i></dt>
 <dd> Mismatch penalty. BWA will not search for suboptimal hits with a score lower than (bestScore-misMsc). [3]</dd>
-<dt><code>-O</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-O</code><i>&nbsp;INT</i></dt>
 <dd> Gap open penalty [11]</dd>
-<dt><code>-E</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-E</code><i>&nbsp;INT</i></dt>
 <dd> Gap extension penalty [4]</dd>
-<dt><code>-R</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-R</code><i>&nbsp;INT</i></dt>
 <dd> Proceed with suboptimal alignments if there are no more than INT equally best hits. This option only affects paired-end mapping. Increasing this threshold helps to improve the pairing accuracy at the cost of speed, especially for short reads (~32bp).</dd>
 <dt><code>-c</code></dt>
 <dd> Reverse query but not complement it, which is required for alignment in the color space. (Disabled since 0.6.x)</dd>
 <dt><code>-N</code></dt>
 <dd> Disable iterative search. All hits with no more than <i>maxDiff</i> differences will be found. This mode is much slower than the default.</dd>
-<dt><code>-q</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-q</code><i>&nbsp;INT</i></dt>
 <dd> Parameter for read trimming. BWA trims a read down to argmax_x{\sum_{i=x+1}^l(INT-q_i)} if q_l&lt;INT where l is the original read length. [0]</dd>
 <dt><code>-I</code></dt>
 <dd> The input is in the Illumina 1.3+ read format (quality equals ASCII-64).</dd>
-<dt><code>-B</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-B</code><i>&nbsp;INT</i></dt>
 <dd> Length of barcode starting from the 5&#8242;-end. When <i>INT</i> is positive, the barcode of each read will be trimmed before mapping and will be written at the <code>BC</code> SAM tag. For paired-end reads, the barcode from both ends are concatenated. [0]</dd>
 <dt><code>-b</code></dt>
 <dd> Specify the input read sequence file is the BAM format. For paired-end data, two ends in a pair must be grouped together and options <code>-1</code> or <code>-2</code> are usually applied to specify which end should be mapped. Typical command lines for mapping pair-end data in the BAM format are: </dd>
-<p>&nbsp;<wbr>bwa aln ref.fa -b1 reads.bam&nbsp;<wbr>&gt;&nbsp;<wbr>1.sai<br/>
-&nbsp;<wbr>bwa aln ref.fa -b2 reads.bam&nbsp;<wbr>&gt;&nbsp;<wbr>2.sai<br/>
-&nbsp;<wbr>bwa sampe ref.fa 1.sai 2.sai reads.bam reads.bam&nbsp;<wbr>&gt;&nbsp;<wbr>aln.sam</p>
+<p>&nbsp;bwa aln ref.fa -b1 reads.bam&nbsp;&gt;&nbsp;1.sai<br/>
+&nbsp;bwa aln ref.fa -b2 reads.bam&nbsp;&gt;&nbsp;2.sai<br/>
+&nbsp;bwa sampe ref.fa 1.sai 2.sai reads.bam reads.bam&nbsp;&gt;&nbsp;aln.sam</p>
 <dt><code>-0</code></dt>
 <dd> When <code>-b</code> is specified, only use single-end reads in mapping.</dd>
 <dt><code>-1</code></dt>
@@ -163,9 +160,9 @@ description: "bwa – Burrows-Wheeler Alignment Tool"
 <p> <code>OPTIONS:</code></p>
 <dl>
 <dl>
-<dt><code>-n</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-n</code><i>&nbsp;INT</i></dt>
 <dd> Maximum number of alignments to output in the XA tag for reads paired properly. If a read has more than INT hits, the XA tag will not be written. [3]</dd>
-<dt><code>-r</code><i>&nbsp;<wbr>STR</i></dt>
+<dt><code>-r</code><i>&nbsp;STR</i></dt>
 <dd> Specify the read group in a format like `@RG	ID:foo	SM:bar&#8217;. [null]</dd></dl>
 </dl>
 <dt><code>sampe</code></dt>
@@ -174,17 +171,17 @@ description: "bwa – Burrows-Wheeler Alignment Tool"
 <p> <code>OPTIONS:</code></p>
 <dl>
 <dl>
-<dt><code>-a</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-a</code><i>&nbsp;INT</i></dt>
 <dd> Maximum insert size for a read pair to be considered being mapped properly. Since 0.4.5, this option is only used when there are not enough good alignment to infer the distribution of insert sizes. [500]</dd>
-<dt><code>-o</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-o</code><i>&nbsp;INT</i></dt>
 <dd> Maximum occurrences of a read for pairing. A read with more occurrneces will be treated as a single-end read. Reducing this parameter helps faster pairing. [100000]</dd>
 <dt><code>-P</code></dt>
 <dd> Load the entire FM-index into memory to reduce disk operations (base-space reads only). With this option, at least 1.25N bytes of memory are required, where N is the length of the genome.</dd>
-<dt><code>-n</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-n</code><i>&nbsp;INT</i></dt>
 <dd> Maximum number of alignments to output in the XA tag for reads paired properly. If a read has more than INT hits, the XA tag will not be written. [3]</dd>
-<dt><code>-N</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-N</code><i>&nbsp;INT</i></dt>
 <dd> Maximum number of alignments to output in the XA tag for disconcordant read pairs (excluding singletons). If a read has more than INT hits, the XA tag will not be written. [10]</dd>
-<dt><code>-r</code><i>&nbsp;<wbr>STR</i></dt>
+<dt><code>-r</code><i>&nbsp;STR</i></dt>
 <dd> Specify the read group in a format like `@RG	ID:foo	SM:bar&#8217;. [null]</dd></dl>
 </dl>
 <dt><code>bwasw</code></dt>
@@ -193,27 +190,27 @@ description: "bwa – Burrows-Wheeler Alignment Tool"
 <p> <code>OPTIONS:</code></p>
 <dl>
 <dl>
-<dt><code>-a</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-a</code><i>&nbsp;INT</i></dt>
 <dd> Score of a match [1]</dd>
-<dt><code>-b</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-b</code><i>&nbsp;INT</i></dt>
 <dd> Mismatch penalty [3]</dd>
-<dt><code>-q</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-q</code><i>&nbsp;INT</i></dt>
 <dd> Gap open penalty [5]</dd>
-<dt><code>-r</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-r</code><i>&nbsp;INT</i></dt>
 <dd> Gap extension penalty. The penalty for a contiguous gap of size k is q+k*r. [2]</dd>
-<dt><code>-t</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-t</code><i>&nbsp;INT</i></dt>
 <dd> Number of threads in the multi-threading mode [1]</dd>
-<dt><code>-w</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-w</code><i>&nbsp;INT</i></dt>
 <dd> Band width in the banded alignment [33]</dd>
-<dt><code>-T</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-T</code><i>&nbsp;INT</i></dt>
 <dd> Minimum score threshold divided by a [37]</dd>
-<dt><code>-c</code><i>&nbsp;<wbr>FLOAT</i></dt>
+<dt><code>-c</code><i>&nbsp;FLOAT</i></dt>
 <dd> Coefficient for threshold adjustment according to query length. Given an l-long query, the threshold for a hit to be retained is a*max{T,c*log(l)}. [5.5]</dd>
-<dt><code>-z</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-z</code><i>&nbsp;INT</i></dt>
 <dd> Z-best heuristics. Higher -z increases accuracy at the cost of speed. [1]</dd>
-<dt><code>-s</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-s</code><i>&nbsp;INT</i></dt>
 <dd> Maximum SA interval size for initiating a seed. Higher -s increases accuracy at the cost of speed. [3]</dd>
-<dt><code>-N</code><i>&nbsp;<wbr>INT</i></dt>
+<dt><code>-N</code><i>&nbsp;INT</i></dt>
 <dd> Minimum number of seeds supporting the resultant alignment to skip reverse alignment. [5]</dd></dl>
 </dl>
 </dl>
@@ -236,73 +233,73 @@ description: "bwa – Burrows-Wheeler Alignment Tool"
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>1&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>1&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>QNAME</td>
 <td>Query (pair) NAME
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>2&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>2&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>FLAG</td>
 <td>bitwise FLAG
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>3&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>3&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>RNAME</td>
 <td>Reference sequence NAME
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>4&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>POS</td>
 <td>1-based leftmost POSition/coordinate of clipped sequence
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>5&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>5&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>MAPQ</td>
 <td>MAPping Quality (Phred-scaled)
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>6&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>6&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>CIAGR</td>
 <td>extended CIGAR string
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>7&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>7&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>MRNM</td>
 <td>Mate Reference sequence NaMe (`=&#8217; if same as RNAME)
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>8&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>MPOS</td>
 <td>1-based Mate POSistion
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>9&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>9&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>ISIZE</td>
 <td>Inferred insert SIZE
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>10&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>10&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>SEQ</td>
 <td>query SEQuence on the same strand as the reference
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>11&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>11&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>QUAL</td>
 <td>query QUALity (ASCII-33 gives the Phred base quality)
 </td>
 </tr>
 <tr VALIGN=top>
-<td ALIGN=right>12&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=right>12&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td>OPT</td>
 <td>variable OPTional fields in the format TAG:VTYPE:VALUE
 </td>

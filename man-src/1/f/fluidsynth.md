@@ -19,67 +19,66 @@ description: "FluidSynth – a SoundFont synthesizer"
 <h2>OPTIONS</h2>
 <p> <code>fluidsynth</code> accepts the following options: </p>
 <dl>
-<dt><code>-a, &#8211;audio-driver=[label]</code></dt>
+<dt><code>-a, --audio-driver=[label]</code></dt>
 <dd> The audio driver to use. &quot;-a help&quot; to list valid options</dd>
-<dt><code>-c, &#8211;audio-bufcount=[count]</code></dt>
+<dt><code>-c, --audio-bufcount=[count]</code></dt>
 <dd> Number of audio buffers</dd>
-<dt><code>-C, &#8211;chorus</code></dt>
+<dt><code>-C, --chorus</code></dt>
 <dd> Turn the chorus on or off [0|1|yes|no, default = on]</dd>
-<dt><code>-d, &#8211;dump</code></dt>
+<dt><code>-d, --dump</code></dt>
 <dd> Dump incoming and outgoing MIDI events to stdout</dd>
-<dt><code>-E, &#8211;audio-file-endian</code></dt>
+<dt><code>-E, --audio-file-endian</code></dt>
 <dd> Audio file endian for fast rendering or aufile driver (&quot;-E help&quot; for list)</dd>
-<dt><code>-f, &#8211;load-config</code></dt>
+<dt><code>-f, --load-config</code></dt>
 <dd> Load command configuration file (shell commands)</dd>
-<dt><code>-F, &#8211;fast-render=[file]</code></dt>
+<dt><code>-F, --fast-render=[file]</code></dt>
 <dd> Render MIDI file to raw audio data and store in [file]</dd>
-<dt><code>-g, &#8211;gain</code></dt>
+<dt><code>-g, --gain</code></dt>
 <dd> Set the master gain [0 &lt; gain &lt; 10, default = 0.2]</dd>
-<dt><code>-G, &#8211;audio-groups</code></dt>
+<dt><code>-G, --audio-groups</code></dt>
 <dd> Defines the number of LADSPA audio nodes</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print out this help summary</dd>
-<dt><code>-i, &#8211;no-shell</code></dt>
+<dt><code>-i, --no-shell</code></dt>
 <dd> Don&#8217;t read commands from the shell [default = yes]</dd>
-<dt><code>-j, &#8211;connect-jack-outputs</code></dt>
+<dt><code>-j, --connect-jack-outputs</code></dt>
 <dd> Attempt to connect the jack outputs to the physical ports</dd>
-<dt><code>-K, &#8211;midi-channels=[num]</code></dt>
+<dt><code>-K, --midi-channels=[num]</code></dt>
 <dd> The number of midi channels [default = 16]</dd>
-<dt><code>-l, &#8211;disable-lash</code></dt>
+<dt><code>-l, --disable-lash</code></dt>
 <dd> Don&#8217;t connect to LASH server</dd>
-<dt><code>-L, &#8211;audio-channels=[num]</code></dt>
+<dt><code>-L, --audio-channels=[num]</code></dt>
 <dd> The number of stereo audio channels [default = 1]</dd>
-<dt><code>-m, &#8211;midi-driver=[label]</code></dt>
+<dt><code>-m, --midi-driver=[label]</code></dt>
 <dd> The name of the midi driver to use. &quot;-m help&quot; to list valid options.</dd>
-<dt><code>-n, &#8211;no-midi-in</code></dt>
+<dt><code>-n, --no-midi-in</code></dt>
 <dd> Don&#8217;t create a midi driver to read MIDI input events [default = yes]</dd>
 <dt><code>-o</code></dt>
 <dd> Define a setting, -o name=value (&quot;-o help&quot; to dump current values)</dd>
-<dt><code>-O, &#8211;audio-file-format</code></dt>
+<dt><code>-O, --audio-file-format</code></dt>
 <dd> Audio file format for fast rendering or aufile driver (&quot;-O help&quot; for list)</dd>
-<dt><code>-p, &#8211;portname=[label] </code></dt>
+<dt><code>-p, --portname=[label] </code></dt>
 <dd> Set MIDI port name (alsa_seq, coremidi drivers)</dd>
-<dt><code>-r, &#8211;sample-rate</code></dt>
+<dt><code>-r, --sample-rate</code></dt>
 <dd> Set the sample rate</dd>
-<dt><code>-R, &#8211;reverb</code></dt>
+<dt><code>-R, --reverb</code></dt>
 <dd> Turn the reverb on or off [0|1|yes|no, default = on]</dd>
-<dt><code>-s, &#8211;server</code></dt>
+<dt><code>-s, --server</code></dt>
 <dd> Start FluidSynth as a server process</dd>
-<dt><code>-T, &#8211;audio-file-type</code></dt>
+<dt><code>-T, --audio-file-type</code></dt>
 <dd> Audio file type for fast rendering or aufile driver (&quot;T help&quot; for list)</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Print out verbose messages about midi events</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Show version of program</dd>
-<dt><code>-z, &#8211;audio-bufsize=[size]</code></dt>
+<dt><code>-z, --audio-bufsize=[size]</code></dt>
 <dd> Size of each audio buffer </dd>
 </dl>
 <h2>SETTINGS</h2>
 <p> All settings are non-realtime (have no effect if set after startup), except for those indicated as realtime. </p>
 <dl>
 <dt><code>SYNTHESIZER</code></dt>
-<dd>
-</dd><dt><code>synth.audio-channels INT [min=1, max=128, def=1]</code></dt>
+<dt><code>synth.audio-channels INT [min=1, max=128, def=1]</code></dt>
 <dd> Number of audio channels (DOCME!).</dd>
 <dt><code>synth.audio-groups INT [min=1, max=128, def=1]</code></dt>
 <dd> Number of audio groups (DOCME!).</dd>
@@ -126,8 +125,7 @@ description: "FluidSynth – a SoundFont synthesizer"
 <dt><code>synth.verbose BOOL [def=False]</code></dt>
 <dd> Print received MIDI events to stdout. </dd>
 <dt><code>GENERAL AUDIO</code></dt>
-<dd>
-</dd><dt><code>audio.driver STR</code></dt>
+<dt><code>audio.driver STR</code></dt>
 <dd> Audio driver to use. Default and valid options depend on available drivers.</dd>
 <dt><code>audio.input-channels INT [min=0, max=2, def=0]</code></dt>
 <dd> Not used currently? (DOCME).</dd>
@@ -142,8 +140,7 @@ description: "FluidSynth – a SoundFont synthesizer"
 <dt><code>audio.sample-format STR [def=&#8217;16bits&#8217; vals:&#8217;16bits&#8217;,&#8217;float&#8217;]</code></dt>
 <dd> Audio output format, to select format for those drivers which support 16 bit or floating point. </dd>
 <dt><code>AUDIO DRIVER SPECIFIC</code></dt>
-<dd>
-</dd><dt><code>audio.alsa.device STR [def=&#8217;default&#8217;]</code></dt>
+<dt><code>audio.alsa.device STR [def=&#8217;default&#8217;]</code></dt>
 <dd> ALSA audio driver output device.</dd>
 <dt><code>audio.coreaudio.device STR [def=&#8217;default&#8217;]</code></dt>
 <dd> CoreAudio driver output device. Valid options depend on system.</dd>
@@ -180,14 +177,12 @@ description: "FluidSynth – a SoundFont synthesizer"
 <dt><code>audio.pulseaudio.server STR [def=&#8217;default&#8217;]</code></dt>
 <dd> PulseAudio driver server. </dd>
 <dt><code>GENERAL MIDI</code></dt>
-<dd>
-</dd><dt><code>midi.driver STR</code></dt>
+<dt><code>midi.driver STR</code></dt>
 <dd> MIDI driver to use. Default and valid options depend on available drivers.</dd>
 <dt><code>midi.realtime-prio INT [min=0, max=99, def=50]</code></dt>
 <dd> Realtime priority to assign to MIDI thread or 0 to disable high priority scheduling. Only used by some MIDI drivers (currently &#8216;alsa_seq&#8217;, &#8216;alsa_raw&#8217; and &#8216;oss&#8217;). </dd>
 <dt><code>MIDI DRIVER SPECIFIC</code></dt>
-<dd>
-</dd><dt><code>midi.alsa.device STR [def=&#8217;default&#8217;]</code></dt>
+<dt><code>midi.alsa.device STR [def=&#8217;default&#8217;]</code></dt>
 <dd> ALSA raw MIDI driver device.</dd>
 <dt><code>midi.alsa_seq.device STR [def=&#8217;default&#8217;]</code></dt>
 <dd> ALSA sequencer MIDI driver device.</dd>
@@ -206,8 +201,7 @@ description: "FluidSynth – a SoundFont synthesizer"
 <dt><code>midi.winmidi.device STR [def=&#8217;default&#8217;]</code></dt>
 <dd> Device for Windows MIDI driver. </dd>
 <dt><code>MISCELLANEOUS</code></dt>
-<dd>
-</dd><dt><code>player.reset-synth BOOL [def=True]</code></dt>
+<dt><code>player.reset-synth BOOL [def=True]</code></dt>
 <dd> TRUE to reset synthesizer MIDI state between MIDI songs.</dd>
 <dt><code>player.timing-source STR [def=&#8217;sample&#8217; vals:&#8217;sample&#8217;,&#8217;system&#8217;]</code></dt>
 <dd> Selects timing source for MIDI sequencer. &#8216;system&#8217; uses the system timer. &#8216;sample&#8217; uses the sample clock (amount of audio output, events synchronized with audio).</dd>
@@ -219,14 +213,12 @@ description: "FluidSynth – a SoundFont synthesizer"
 <h2>SHELL COMMANDS</h2>
 <dl>
 <dt><code>GENERAL</code></dt>
-<dd>
-</dd><dt><code>help</code></dt>
+<dt><code>help</code></dt>
 <dd> Prints out list of help topics (type &quot;help &lt;topic&gt;&quot;)</dd>
 <dt><code>quit</code></dt>
 <dd> Quit the synthesizer</dd>
 <dt><code>SOUNDFONTS</code></dt>
-<dd>
-</dd><dt><code>load filename</code></dt>
+<dt><code>load filename</code></dt>
 <dd> Load a SoundFont</dd>
 <dt><code>unload number</code></dt>
 <dd> Unload a SoundFont. The number is the index of the SoundFont on the stack.</dd>
@@ -235,8 +227,7 @@ description: "FluidSynth – a SoundFont synthesizer"
 <dt><code>inst number</code></dt>
 <dd> Print out the available instruments for the SoundFont.</dd>
 <dt><code>MIDI MESSAGES</code></dt>
-<dd>
-</dd><dt><code>noteon channel key velocity </code></dt>
+<dt><code>noteon channel key velocity </code></dt>
 <dd> Send a note-on event</dd>
 <dt><code>noteoff channel key</code></dt>
 <dd> Send a note-off event</dd>
@@ -249,16 +240,14 @@ description: "FluidSynth – a SoundFont synthesizer"
 <dt><code>channels</code></dt>
 <dd> Print out the presets of all channels.</dd>
 <dt><code>AUDIO SYNTHESIS</code></dt>
-<dd>
-</dd><dt><code>gain value</code></dt>
+<dt><code>gain value</code></dt>
 <dd> Set the master gain (0 &lt; gain &lt; 5)</dd>
 <dt><code>interp num</code></dt>
 <dd> Choose interpolation method for all channels</dd>
 <dt><code>interpc chan num</code></dt>
 <dd> Choose interpolation method for one channel</dd>
 <dt><code>REVERB</code></dt>
-<dd>
-</dd><dt><code>reverb [0|1|on|off]</code></dt>
+<dt><code>reverb [0|1|on|off]</code></dt>
 <dd> Turn the reverb on or off</dd>
 <dt><code>rev_preset num</code></dt>
 <dd> Load preset num into the reverb unit</dd>
@@ -271,8 +260,7 @@ description: "FluidSynth – a SoundFont synthesizer"
 <dt><code>rev_setlevel num</code></dt>
 <dd> Change reverb level</dd>
 <dt><code>CHORUS</code></dt>
-<dd>
-</dd><dt><code>chorus [0|1|on|off]</code></dt>
+<dt><code>chorus [0|1|on|off]</code></dt>
 <dd> Turn the chorus on or off</dd>
 <dt><code>cho_set_nr n</code></dt>
 <dd> Use n delay lines (default 3)</dd>
@@ -283,8 +271,7 @@ description: "FluidSynth – a SoundFont synthesizer"
 <dt><code>cho_set_depth num</code></dt>
 <dd> Set chorus modulation depth to num (ms)</dd>
 <dt><code>MIDI ROUTER</code></dt>
-<dd>
-</dd><dt><code>router_default</code></dt>
+<dt><code>router_default</code></dt>
 <dd> Reloads the default MIDI routing rules (input channels are mapped 1:1 to the synth)</dd>
 <dt><code>router_clear</code></dt>
 <dd> Deletes all MIDI routing rules.</dd>
@@ -299,24 +286,16 @@ description: "FluidSynth – a SoundFont synthesizer"
 <dt><code>router_end</code></dt>
 <dd> Finishes the current rule and adds it to the router.</dd>
 <dt><code>Router examples</code></dt>
-<dd>
-</dd><dt>router_clear</dt>
-<dd>
-</dd><dt>router_begin note</dt>
-<dd>
-</dd><dt>router_chan 0 7 0 15</dt>
-<dd>
-</dd><dt>router_end</dt>
-<dd>
-</dd><dt>Will accept only note events from the lower 8 MIDI</dt>
+<dt>router_clear</dt>
+<dt>router_begin note</dt>
+<dt>router_chan 0 7 0 15</dt>
+<dt>router_end</dt>
+<dt>Will accept only note events from the lower 8 MIDI</dt>
 <dd> channels. Regardless of the channel, the synthesizer plays the note on ch 15 (synthchannel=midichannel*0+15)</dd>
 <dt>router_begin cc</dt>
-<dd>
-</dd><dt>router_chan 0 7 0 15</dt>
-<dd>
-</dd><dt>router_par1 1 1 0 64</dt>
-<dd>
-</dd><dt>router_add</dt>
+<dt>router_chan 0 7 0 15</dt>
+<dt>router_par1 1 1 0 64</dt>
+<dt>router_add</dt>
 <dd> Configures the modulation wheel to act as sustain pedal (transforms CC 1 to CC 64 on the lower 8 MIDI channels, routes to ch 15) </dd>
 </dl>
 <h2>AUTHORS</h2>

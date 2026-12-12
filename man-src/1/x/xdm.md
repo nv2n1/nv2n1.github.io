@@ -87,8 +87,7 @@ description: "xdm – X Display Manager with support for XDMCP, host chooser"
 <dt><code>DisplayManager.randomDevice</code></dt>
 <dd> A file to read 8 bytes from to generate the seed of authorization keys. The default is <i> &quot;/dev/urandom&quot; </i>. If this file cannot be read, or if a read blocks for more than 5 seconds, xdm falls back to using a checksum of <code>DisplayManager.randomFile</code> to generate the seed. </dd>
 <dt><code>DisplayManager.prngdSocket</code></dt>
-<dd>
-</dd><dt><code>DisplayManager.prngPort</code></dt>
+<dt><code>DisplayManager.prngPort</code></dt>
 <dd> A UNIX domain socket name or a TCP socket port number on local host on which a Pseudo-Random Number Generator Daemon, like EGD (<a rel="nofollow" href="http://egd.sourceforge.net)">http://egd.sourceforge.net)</a> is listening, in order to generate the autorization keys. Either a non null port or a valid socket name must be specified. The default is to use the Unix-domain socket <i>/tmp/entropy</i>.</dd></dl>
 <p> On systems that don&#8217;t have such a daemon, a fall-back entropy gathering system, based on various log file contents hashed by the MD5 algorithm is used instead. </p>
 <dl>
@@ -118,16 +117,12 @@ description: "xdm – X Display Manager with support for XDMCP, host chooser"
 <dt><code>DisplayManager.</code><i>DISPLAY</i><code>.reset</code></dt>
 <dd> This specifies a program which is run (as root) after the session terminates. By default, no program is run. The conventional name is <i>Xreset</i>. See the section <code>Reset Program.</code></dd>
 <dt><code>DisplayManager.</code><i>DISPLAY</i><code>.openDelay</code></dt>
-<dd>
-</dd><dt><code>DisplayManager.</code><i>DISPLAY</i><code>.openRepeat</code></dt>
-<dd>
-</dd><dt><code>DisplayManager.</code><i>DISPLAY</i><code>.openTimeout</code></dt>
-<dd>
-</dd><dt><code>DisplayManager.</code><i>DISPLAY</i><code>.startAttempts</code></dt>
+<dt><code>DisplayManager.</code><i>DISPLAY</i><code>.openRepeat</code></dt>
+<dt><code>DisplayManager.</code><i>DISPLAY</i><code>.openTimeout</code></dt>
+<dt><code>DisplayManager.</code><i>DISPLAY</i><code>.startAttempts</code></dt>
 <dd> These numeric resources control the behavior of <i>xdm</i> when attempting to open intransigent servers. <code>openDelay</code> is the length of the pause (in seconds) between successive attempts, <code>openRepeat</code> is the number of attempts to make, <code>openTimeout</code> is the amount of time to wait while actually attempting the open (i.e., the maximum time spent in the <i><a href="/docs/linux/man/2-connect/">connect</a></i>(2) system call) and <code>startAttempts</code> is the number of times this entire process is done before giving up on the server. After <code>openRepeat</code> attempts have been made, or if <code>openTimeout</code> seconds elapse in any particular attempt, <i>xdm</i> terminates and restarts the server, attempting to connect again. This process is repeated <code>startAttempts</code> times, at which point the display is declared dead and disabled. Although this behavior may seem arbitrary, it has been empirically developed and works quite well on most systems. The default values are 5 for <code>openDelay</code>, 5 for <code>openRepeat</code>, 30 for <code>openTimeout</code> and 4 for <code>startAttempts</code>.</dd>
 <dt><code>DisplayManager.</code><i>DISPLAY</i><code>.pingInterval</code></dt>
-<dd>
-</dd><dt><code>DisplayManager.</code><i>DISPLAY</i><code>.pingTimeout</code></dt>
+<dt><code>DisplayManager.</code><i>DISPLAY</i><code>.pingTimeout</code></dt>
 <dd> To discover when remote displays disappear, <i>xdm</i> occasionally pings them, using an X connection and <i>XSync</i> calls. <code>pingInterval</code> specifies the time (in minutes) between each ping attempt, <code>pingTimeout</code> specifies the maximum amount of time (in minutes) to wait for the terminal to respond to the request. If the terminal does not respond, the session is declared dead and terminated. By default, both are set to 5 minutes. If you frequently use X terminals which can become isolated from the managing host, you may wish to increase this value. The only worry is that sessions will continue to exist after the terminal has been accidentally disabled. <i>xdm</i> will not ping local displays. Although it would seem harmless, it is unpleasant when the workstation session is terminated as a result of the server hanging for NFS service and not responding to the ping.</dd>
 <dt><code>DisplayManager.</code><i>DISPLAY</i><code>.terminateServer</code></dt>
 <dd> This boolean resource specifies whether the X server should be terminated when a session terminates (instead of resetting it). This option can be used when the server tends to grow without bound over time, in order to limit the amount of time the server is run. The default value is &#8220;false.&#8221;</dd>
@@ -140,12 +135,10 @@ description: "xdm – X Display Manager with support for XDMCP, host chooser"
 <dt><code>DisplayManager.</code><i>DISPLAY</i><code>.failsafeClient</code></dt>
 <dd> If the default session fails to execute, <i>xdm</i> will fall back to this program. This program is executed with no arguments, but executes using the same environment variables as the session would have had (see the section <code>Session Program</code>). By default, <i> /usr/bin/xterm</i> is used.</dd>
 <dt><code>DisplayManager.</code><i>DISPLAY</i><code>.grabServer</code></dt>
-<dd>
-</dd><dt><code>DisplayManager.</code><i>DISPLAY</i><code>.grabTimeout</code></dt>
+<dt><code>DisplayManager.</code><i>DISPLAY</i><code>.grabTimeout</code></dt>
 <dd> To improve security, <i>xdm</i> grabs the server and keyboard while reading the login name and password. The <code>grabServer</code> resource specifies if the server should be held for the duration of the name/password reading. When &#8220;false,&#8221; the server is ungrabbed after the keyboard grab succeeds, otherwise the server is grabbed until just before the session begins. The default is &#8220;false.&#8221; The <code>grabTimeout</code> resource specifies the maximum time <i>xdm</i> will wait for the grab to succeed. The grab may fail if some other client has the server grabbed, or possibly if the network latencies are very high. This resource has a default value of 3 seconds; you should be cautious when raising it, as a user can be spoofed by a look-alike window on the display. If the grab fails, <i>xdm</i> kills and restarts the server (if possible) and the session.</dd>
 <dt><code>DisplayManager.</code><i>DISPLAY</i><code>.authorize</code></dt>
-<dd>
-</dd><dt><code>DisplayManager.</code><i>DISPLAY</i><code>.authName</code></dt>
+<dt><code>DisplayManager.</code><i>DISPLAY</i><code>.authName</code></dt>
 <dd> <code>authorize</code> is a boolean resource which controls whether <i>xdm</i> generates and uses authorization for the local server connections. If authorization is used, <code>authName</code> is a list of authorization mechanisms to use, separated by white space. XDMCP connections dynamically specify which authorization mechanisms are supported, so <code>authName</code> is ignored in this case. When <code>authorize</code> is set for a display and authorization is not available, the user is informed by having a different message displayed in the login widget. By default, <code>authorize</code> is &#8220;true.&#8221; <code>authName</code> is &#8220;MIT-MAGIC-COOKIE-1,&#8221; or, if XDM-AUTHORIZATION-1 is available, &#8220;XDM-AUTHORIZATION-1 MIT-MAGIC-COOKIE-1.&#8221;</dd>
 <dt><code>DisplayManager.</code><i>DISPLAY</i><code>.authFile</code></dt>
 <dd> This file is used to communicate the authorization data from <i>xdm</i> to the server, using the <code>-auth</code> server command line option. It should be kept in a directory which is not world-writable as it could easily be removed, disabling the authorization mechanism in the server. If not specified, a name is generated from DisplayManager.authDir and the name of the display.</dd>
@@ -501,7 +494,7 @@ then<br/>
 <h2>CONTROLLING XDM</h2>
 <p> <i>Xdm</i> responds to two signals: SIGHUP and SIGTERM. When sent a SIGHUP, <i>xdm</i> rereads the configuration file, the access control file, and the servers file. For the servers file, it notices if entries have been added or removed. If a new entry has been added, <i>xdm</i> starts a session on the associated display. Entries which have been removed are disabled immediately, meaning that any session in progress will be terminated without notice and no new session will be started. </p>
 <p> When sent a SIGTERM, <i>xdm</i> terminates all sessions in progress and exits. This can be used when shutting down the system. </p>
-<p> <i>Xdm</i> attempts to mark its various sub-processes for <i><a href="/docs/linux/man/1-ps/">ps</a></i>(1) by editing the command line argument list in place. Because <i>xdm</i> can&#8217;t allocate additional space for this task, it is useful to start <i>xdm</i> with a reasonably long command line (using the full path name should be enough). Each process which is servicing a display is marked <code>&#8211;</code><i>display.</i></p>
+<p> <i>Xdm</i> attempts to mark its various sub-processes for <i><a href="/docs/linux/man/1-ps/">ps</a></i>(1) by editing the command line argument list in place. Because <i>xdm</i> can&#8217;t allocate additional space for this task, it is useful to start <i>xdm</i> with a reasonably long command line (using the full path name should be enough). Each process which is servicing a display is marked <code>--</code><i>display.</i></p>
 <h2>ADDITIONAL LOCAL DISPLAYS</h2>
 <p> To add an additional local display, add a line for it to the <i>Xservers</i> file. (See the section <code>Local Server Specification</code>.) </p>
 <p> Examine the display-specific resources in <i>xdm-config</i> (e.g., <code>DisplayManager._0.authorize</code>) and consider which of them should be copied for the new display. The default <i>xdm-config</i> has all the appropriate lines for displays <code>:0</code> and <code>:1</code>.</p>

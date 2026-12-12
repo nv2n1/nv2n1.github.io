@@ -4,6 +4,7 @@ name: "dev_change_proto_down"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dev_change_proto_down/"
+description: "dev_change_proto_down - update protocol port state information"
 ---
 
 dev_change_proto_down - update protocol port state information
@@ -15,7 +16,7 @@ dev_change_proto_down - update protocol port state information
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device</dd></dl>
+<dl><dd>device</dd></dl>
  
 
  <i>proto_down</i>

@@ -5,6 +5,7 @@ name: "ietf2datebook"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-ietf2datebook/"
+description: "ietf2datebook - Converts IETF agenda format to install-datebook format"
 ---
 
 ietf2datebook - Converts IETF agenda format to install-datebook format
@@ -24,7 +25,7 @@ ietf2datebook - Converts IETF agenda format to install-datebook format
  
 
  
-&nbsp;<wbr><i>ietf2datebook</i>&nbsp;<wbr>&lt;&nbsp;<wbr>ietf-agenda&nbsp;<wbr>&gt;&nbsp;<wbr>datebook.txt 
+&nbsp;<i>ietf2datebook</i>&nbsp;&lt;&nbsp;ietf-agenda&nbsp;&gt;&nbsp;datebook.txt 
 
 <h2>DESCRIPTION</h2>
 
@@ -33,7 +34,7 @@ ietf2datebook - Converts IETF agenda format to install-datebook format
  
 
  
-&nbsp;<wbr><i>ietf2datebook</i>&nbsp;<wbr>is a Perl script that converts IETF&nbsp;<wbr>(<i><a rel="nofollow" HREF="http://www.ietf.org">http://www.ietf.org</a></i>)&nbsp;<wbr>agenda to format suitable for the&nbsp;<wbr><i>install-datebook</i>&nbsp;<wbr>program. The agenda file is given to it as standard input and the output file is sent to standard output. Please remove all headers and footers from the agenda file before giving it to&nbsp;<wbr><i>ietf2datebook</i>. 
+&nbsp;<i>ietf2datebook</i>&nbsp;is a Perl script that converts IETF&nbsp;(<i><a rel="nofollow" HREF="http://www.ietf.org">http://www.ietf.org</a></i>)&nbsp;agenda to format suitable for the&nbsp;<i>install-datebook</i>&nbsp;program. The agenda file is given to it as standard input and the output file is sent to standard output. Please remove all headers and footers from the agenda file before giving it to&nbsp;<i>ietf2datebook</i>. 
 
 <h2>OPTIONS</h2>
 
@@ -58,7 +59,7 @@ ietf2datebook - Converts IETF agenda format to install-datebook format
  
 
  
-&nbsp;<wbr><i>ietf2datebook</i>&nbsp;<wbr>was originally written by Tero Kivinen&nbsp;<wbr>&lt;kivinen [at] iki.fi&gt;&nbsp;<wbr> 
+&nbsp;<i>ietf2datebook</i>&nbsp;was originally written by Tero Kivinen&nbsp;&lt;kivinen [at] iki.fi&gt;&nbsp; 
 
  
 
@@ -95,4 +96,4 @@ ietf2datebook - Converts IETF agenda format to install-datebook format
  
 
  
-&nbsp;<wbr><i><a HREF="/docs/linux/man/1-pilot-read-ical/">pilot-read-ical</a></i>(1),&nbsp;<wbr><i><a HREF="/docs/linux/man/1-pilot-xfer/">pilot-xfer</a></i>(1),&nbsp;<wbr><i>install-datebook</i>(1),&nbsp;<wbr><i><a HREF="/docs/linux/man/7-pilot-link/">pilot-link</a></i>(7).
+&nbsp;<i><a HREF="/docs/linux/man/1-pilot-read-ical/">pilot-read-ical</a></i>(1),&nbsp;<i><a HREF="/docs/linux/man/1-pilot-xfer/">pilot-xfer</a></i>(1),&nbsp;<i>install-datebook</i>(1),&nbsp;<i><a HREF="/docs/linux/man/7-pilot-link/">pilot-link</a></i>(7).

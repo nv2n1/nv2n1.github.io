@@ -18,10 +18,10 @@ shared_ptr(std::unique_ptr&lt;T, D&gt;) -&gt; shared_ptr&lt;T&gt;; </p>
 Note that there is no class template argument deduction from pointer types because it is impossible to distinguish pointers obtained from array and non-array forms of new. </p>
 <h2>Example</h2>
 <p>// Run this code </p>
-<p>&nbsp;<wbr>&nbsp;#include &lt;memory&gt; </p>
-<p>&nbsp;<wbr>&nbsp;int main()<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;auto p = std::make_shared&lt;int&gt;(42);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::weak_ptr w{p}; // explicit deduction guide is used in this case<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::shared_ptr p2{w}; // explicit deduction guide is used in this case<br/>
-&nbsp;<wbr>&nbsp;}</p>
+<p>&nbsp;&nbsp;#include &lt;memory&gt; </p>
+<p>&nbsp;&nbsp;int main()<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auto p = std::make_shared&lt;int&gt;(42);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::weak_ptr w{p}; // explicit deduction guide is used in this case<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::shared_ptr p2{w}; // explicit deduction guide is used in this case<br/>
+&nbsp;&nbsp;}</p>

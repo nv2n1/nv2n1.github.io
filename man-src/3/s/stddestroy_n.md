@@ -35,13 +35,13 @@ No increment, assignment, comparison, or indirection through valid instances of 
 <p>* If execution of a function invoked as part of the algorithm throws an exception and ExecutionPolicy is one of the standard_policies, std::terminate is called. For any other ExecutionPolicy, the behavior is implementation-defined.<br/>
 * If the algorithm fails to allocate memory, std::bad_alloc is thrown.</p>
 <h2>Possible implementation</h2>
-<p>&nbsp;<wbr>&nbsp;template&lt;class ForwardIt, class Size&gt;<br/>
-&nbsp;<wbr>&nbsp;ForwardIt destroy_n( ForwardIt first, Size n )<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for (; n &gt; 0; (void) ++first, &#8211;n)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::destroy_at(std::addressof(*first));<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return first;<br/>
-&nbsp;<wbr>&nbsp;}</p>
+<p>&nbsp;&nbsp;template&lt;class ForwardIt, class Size&gt;<br/>
+&nbsp;&nbsp;ForwardIt destroy_n( ForwardIt first, Size n )<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;for (; n &gt; 0; (void) ++first, &#8211;n)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::destroy_at(std::addressof(*first));<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;return first;<br/>
+&nbsp;&nbsp;}</p>
 <h2>Example</h2>
 <p>The following example demonstrates how to use destroy_n to destroy a contiguous sequence of elements.<br/>
  // Run this code </p>
@@ -66,18 +66,18 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;0 destructed<br/>
-&nbsp;<wbr>&nbsp;1 destructed<br/>
-&nbsp;<wbr>&nbsp;2 destructed<br/>
-&nbsp;<wbr>&nbsp;3 destructed<br/>
-&nbsp;<wbr>&nbsp;4 destructed<br/>
-&nbsp;<wbr>&nbsp;5 destructed<br/>
-&nbsp;<wbr>&nbsp;6 destructed<br/>
-&nbsp;<wbr>&nbsp;7 destructed</p>
+<p>&nbsp;&nbsp;0 destructed<br/>
+&nbsp;&nbsp;1 destructed<br/>
+&nbsp;&nbsp;2 destructed<br/>
+&nbsp;&nbsp;3 destructed<br/>
+&nbsp;&nbsp;4 destructed<br/>
+&nbsp;&nbsp;5 destructed<br/>
+&nbsp;&nbsp;6 destructed<br/>
+&nbsp;&nbsp;7 destructed</p>
 <h2>See also</h2>
 <p>destroy destroys a range of objects<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i><br/>
 <i>(C++17)</i><br/>
 destroy_at destroys an object at a given address<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i><br/>
 <i>(C++17)</i> </p>

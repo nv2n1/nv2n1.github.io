@@ -16,16 +16,13 @@ description: "guilt-refresh – Refresh topmost applied patch"
 <h2>OPTIONS</h2>
 <p> &#8211;git</p>
 <dl>
-<dt>
-</dt><dd> Generate a patch which uses all the features offered by the git diff format (e.g., rename and copy detection).</dd></dl>
+<dd> Generate a patch which uses all the features offered by the git diff format (e.g., rename and copy detection).</dd></dl>
 <p> &#8211;diffstat</p>
 <dl>
-<dt>
-</dt><dd> Include a diffstat output in the patch file. Useful for cases where patches will be submitted with other tools. </dd>
+<dd> Include a diffstat output in the patch file. Useful for cases where patches will be submitted with other tools. </dd>
 <p> If the command line option is omitted, the corresponding git-config option &quot;guilt.diffstat&quot; will be queried. So this would enable diffstat output by default: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 git config --global guilt.diffstat true
 </pre>
@@ -42,6 +39,5 @@ git config --global guilt.diffstat true
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 </dl>

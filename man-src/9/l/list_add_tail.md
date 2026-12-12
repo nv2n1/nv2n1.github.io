@@ -4,6 +4,7 @@ name: "list_add_tail"
 section: "9"
 letter: "l"
 url: "/docs/linux/man/9-list_add_tail/"
+description: "list_add_tail - add a new entry"
 ---
 
 list_add_tail - add a new entry
@@ -15,7 +16,7 @@ list_add_tail - add a new entry
 <h2>Arguments</h2>
 
 <i>new</i>
-<dl><dd></dd><dd>new entry to be added</dd></dl>
+<dl><dd>new entry to be added</dd></dl>
  
 
  <i>head</i>

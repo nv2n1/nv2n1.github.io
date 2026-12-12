@@ -12,7 +12,7 @@ description: "davfs2.conf – Configuration file for mount.davfs"
 <p>There is a system wide configuration file <i>/etc/davfs2/davfs2.conf</i> and user configuration files <i>~/.davfs2/davfs2.conf</i>. When <code>mount.davfs</code> is invoked by root, only the system wide configuration file is read. When invoked by an ordinary user, the user configuration file is read in addition. Settings from the user configuration file will take precedence over the system wide configuration. The configuration file consists of lines where each line contains a keyword value pair. Keyword and value are seperated by spaces and/or tabs. The file may contain sections that are for one specific mount point only. Such a section starts with a line, that contains the full path of the mount point enclosed in square brackets. The section ends at the start of the next section or the end of file. Options that shall apply to all mounted file system must come before the first sections. Options given in a mount specific section will have precedence. </p>
 <h2>Example</h2>
 <p>kernel_fs coda<br/>
- proxy<tt>&nbsp;<wbr>&nbsp;<wbr></tt>foo.bar:8080</p>
+ proxy<tt>&nbsp;&nbsp;</tt>foo.bar:8080</p>
 <p> use_locks 0 </p>
 <p> [/media/dav]<br/>
  use_locks 1 </p>
@@ -23,7 +23,7 @@ description: "davfs2.conf – Configuration file for mount.davfs"
 <p> # indicates a comment. The rest of the line is ignored. </p>
 <p> \ is the escape character. </p>
 <p> &quot;&quot; is used for quotation. </p>
-<p> If a value contains one of the special characters space, tab, #, \, or &quot;, this character must be escaped by a preceding \. Use &#8216;\&nbsp;<wbr>&#8216; instead of &#8216;&nbsp;<wbr>&#8216;, &#8216;\#&#8217; instead of &#8216;#&#8217;, &#8216;\&#8217; instead of &#8216;\&#8217; and &#8216;\&quot;&#8217; instead of &#8216;&quot;&#8217;. </p>
+<p> If a value contains one of the special characters space, tab, #, \, or &quot;, this character must be escaped by a preceding \. Use &#8216;\&nbsp;&#8216; instead of &#8216;&nbsp;&#8216;, &#8216;\#&#8217; instead of &#8216;#&#8217;, &#8216;\&#8217; instead of &#8216;\&#8217; and &#8216;\&quot;&#8217; instead of &#8216;&quot;&#8217;. </p>
 <p> Values containing spaces, tabs or # may instead be enclosed in double quotes. But &quot; and &#8216; must be escaped even within double quotes. If the starting line of a section is enclosed in double quotes, the square brakets must be within the quotes (like &quot;[/home/otto/with space]&quot;). </p>
 <p> Boolean option values (yes/no) must be given as numerical value. 0 for no, 1 for yes.</p>
 <h2>Available Configuration Options</h2>
@@ -162,11 +162,9 @@ description: "davfs2.conf – Configuration file for mount.davfs"
  <code>Note:</code> Debug messages let the log-files grow quickly. Never use this option in normal operation of mount.davfs.<br/>
  Default: no debugging messages</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>Recognized values:</code></dt>
-<dd>
-</dd><dt><code>config</code></dt>
+<dt><code>config</code></dt>
 <dd>Command line and configuration options.</dd>
 <dt><code>kernel</code></dt>
 <dd>Upcalls from the kernel file system.</dd>

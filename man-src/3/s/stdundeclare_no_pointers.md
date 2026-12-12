@@ -4,6 +4,7 @@ name: "stdundeclare_no_pointers"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdundeclare_no_pointers/"
+description: "std::undeclare_no_pointers - std::undeclare_no_pointers"
 ---
 
 std::undeclare_no_pointers - std::undeclare_no_pointers
@@ -35,5 +36,5 @@ None
 <h2>See also</h2>
 
 declare_no_pointers declares that a memory area does not contain traceable pointers 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 

@@ -15,7 +15,7 @@ description: "EDSAdmin – the Erudite Directory Service Admin tool"
 <p> This manual page documents briefly the <code>edsadmin</code> command. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;raw_mode</code></dt>
+<dt><code>--raw_mode</code></dt>
 <dd> Show raw LDAP properties for objects in the directory.</dd></dl>
 <h2>OPTIONAL FEATURES</h2>
 <p> If the python-dns package and/or the mdnsresponder and ctypes packages are installed, EDSAdmin will use them to automatically detect LDAP servers on the network.</p>

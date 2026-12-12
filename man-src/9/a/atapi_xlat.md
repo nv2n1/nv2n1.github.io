@@ -13,8 +13,7 @@ description: "atapi_xlat – Initialize PACKET taskfile"
 <h2>Arguments</h2>
 <p><i>qc</i></p>
 <dl>
-<dd>
-</dd><dd>command structure to be initialized</dd></dl>
+<dd>command structure to be initialized</dd></dl>
 <h2>Description</h2>
 <p>LOCKING: spin_lock_irqsave(host lock)</p>
 <h2>Return</h2>

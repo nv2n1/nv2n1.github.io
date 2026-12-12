@@ -13,8 +13,7 @@ description: "call_usermodehelper_setup – prepare to call a usermode helper"
 <h2>Arguments</h2>
 <p><i>path</i></p>
 <dl>
-<dd>
-</dd><dd>path to usermode executable</dd></dl>
+<dd>path to usermode executable</dd></dl>
 <p> <i>argv</i></p>
 <dl>
 <dd>arg vector for process</dd></dl>

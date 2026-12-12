@@ -30,10 +30,10 @@ description: "libunbound, unbound.h, ub_ctx, ub_result, ub_callback_t, ub_ctx_cr
 <p> <i>int</i> <code>ub_fd</code>(<i>struct ub_ctx*</i> ctx); </p>
 <p> <i>int</i> <code>ub_process</code>(<i>struct ub_ctx*</i> ctx); </p>
 <p> <i>int</i> <code>ub_resolve</code>(<i>struct ub_ctx*</i> ctx, <i>char*</i> name, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>int</i>&nbsp;<wbr>rrtype,&nbsp;<wbr><i>int</i>&nbsp;<wbr>rrclass,&nbsp;<wbr><i>struct ub_result**</i>&nbsp;<wbr>result); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>int</i>&nbsp;rrtype,&nbsp;<i>int</i>&nbsp;rrclass,&nbsp;<i>struct ub_result**</i>&nbsp;result); </p>
 <p> <i>int</i> <code>ub_resolve_async</code>(<i>struct ub_ctx*</i> ctx, <i>char*</i> name, </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>int</i>&nbsp;<wbr>rrtype,&nbsp;<wbr><i>int</i>&nbsp;<wbr>rrclass,&nbsp;<wbr><i>void*</i>&nbsp;<wbr>mydata,&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>ub_callback_t</i>&nbsp;<wbr>callback,&nbsp;<wbr><i>int*</i>&nbsp;<wbr>async_id); </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>int</i>&nbsp;rrtype,&nbsp;<i>int</i>&nbsp;rrclass,&nbsp;<i>void*</i>&nbsp;mydata,&nbsp; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>ub_callback_t</i>&nbsp;callback,&nbsp;<i>int*</i>&nbsp;async_id); </p>
 <p> <i>int</i> <code>ub_cancel</code>(<i>struct ub_ctx*</i> ctx, <i>int</i> async_id); </p>
 <p> <i>void</i> <code>ub_resolve_free</code>(<i>struct ub_result*</i> result); </p>
 <p> <i>const char *</i> <code>ub_strerror</code>(<i>int</i> err); </p>
@@ -89,11 +89,9 @@ description: "libunbound, unbound.h, ub_ctx, ub_result, ub_callback_t, ub_ctx_cr
 <dd> Perform resolution and validation of the target name. The name is a domain name in a zero terminated text string. The rrtype and rrclass are DNS type and class codes. The result structure is newly allocated with the resulting data.</dd>
 <dt><code>ub_resolve_async</code></dt>
 <dd> Perform asynchronous resolution and validation of the target name. Arguments mean the same as for <code>ub_resolve</code> except no data is returned immediately, instead a callback is called later. The callback receives a copy of the mydata pointer, that you can use to pass information to the callback. The callback type is a function pointer to a function declared as</dd>
-<dt>
-</dt><dd> void my_callback_function(void* my_arg, int err, </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>struct ub_result*&nbsp;<wbr>result);</p>
-<dt>
-</dt><dd> The async_id is returned so you can (at your option) decide to track it and cancel the request if needed. If you pass a NULL pointer the async_id is not returned.</dd>
+<dd> void my_callback_function(void* my_arg, int err, </dd>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct ub_result*&nbsp;result);</p>
+<dd> The async_id is returned so you can (at your option) decide to track it and cancel the request if needed. If you pass a NULL pointer the async_id is not returned.</dd>
 <dt><code>ub_cancel</code></dt>
 <dd> Cancel an async query in progress. This may return an error if the query does not exist, or the query is already being delivered, in that case you may still get a callback for the query.</dd>
 <dt><code>ub_resolve_free</code></dt>

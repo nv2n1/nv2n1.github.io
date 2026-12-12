@@ -15,21 +15,20 @@ description: "iucode_tool – Tool to manipulate Intel® IA-32/X86-64 microcode 
 <h2>Options</h2>
 <p><code>iucode_tool</code> accepts the following options: </p>
 <dl>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd>Inhibit usual output.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Print more information. Use more than once for added verbosity.</dd>
-<dt><code>-h</code>, <code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>-?</code>, <code>--help</code></dt>
 <dd>List all available options and their meanings.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd>Show summary of options.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>Show version of program. </dd>
 <dt><code>-t </code><i>type</i></dt>
 <dd>Sets the file type of the following files. <i>type</i> can be:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>b</code></dt>
 <dd>binary format. This is the same format used by the kernel driver and the BIOS/EFI, which is described in detail by the <i>Intel 64 and IA-32 Architectures Software Developer&#8217;s Manual, Volume 3A,</i> section 9.11.</dd>
 <dt><code>d</code></dt>
@@ -39,17 +38,17 @@ description: "iucode_tool – Tool to manipulate Intel® IA-32/X86-64 microcode 
 <dt><code>a</code></dt>
 <dd>(default) <code>iucode_tool</code> will use the suffix of the file name to select the file type: .dat text format for files that have a <i>.dat</i> suffix, and binary type otherwise. Note that for <i>stdin</i>, .dat text format is assumed.</dd></dl>
 </dl>
-<dt><code>&#8211;downgrade</code></dt>
+<dt><code>--downgrade</code></dt>
 <dd>When multiple versions of the microcode for a specific processor are available from different files, keep the one from the file loaded last, regardless of revision levels. Files are always loaded in the order they were specified in the command line. This option has no effect when just one file has been loaded. </dd>
-<dt><code>&#8211;no-downgrade</code></dt>
+<dt><code>--no-downgrade</code></dt>
 <dd>When multiple versions of the microcode for a specific processor are available from different files, keep the one with the highest revision level. This is the default mode of operation. </dd>
-<dt><code>&#8211;strict-checks</code></dt>
+<dt><code>--strict-checks</code></dt>
 <dd>Perform strict checks on the microcode data. It will refuse to load microcodes and microcode data files with unexpected size and metadata. It will also refuse to load microcode entries that have the same metadata, but different payload. This is the default mode of operation. </dd>
-<dt><code>&#8211;no-strict-checks</code></dt>
+<dt><code>--no-strict-checks</code></dt>
 <dd>Perform less strict checks on the microcode data. Use only if you happen to come across a microcode data file that has microcodes with weird sizes or incorrect non-critical metadata (such as invalid dates), which you want to retain. If you just want to skip those, use the <i>&#8211;ignore-broken</i> option. </dd>
-<dt><code>&#8211;ignore-broken</code></dt>
+<dt><code>--ignore-broken</code></dt>
 <dd>Skip broken microcode entries when loading a microcode data file, instead of aborting program execution. If the microcode entry has an unsupported format or had its header severely corrupted, all remaining data in the file will have to be ignored. In that case, using a file type of <i>recover microcode in binary format</i> (<i>-tr</i> option) is recommended, as it can skip over badly mangled microcode data. </dd>
-<dt><code>&#8211;no-ignore-broken</code></dt>
+<dt><code>--no-ignore-broken</code></dt>
 <dd>Abort program execution if a broken microcode is found while loading a microcode data file. This is the default mode of operation. </dd>
 <dt><code>-s ! | [!]</code><i>signature</i><code>[,[</code><i>pf_mask</i><code>][,[</code><i>lt:</i><code>|</code><i>eq:</i><code>|</code><i>gt:</i><code>]</code><i>revision</i><code>]]</code></dt>
 <dd>Select microcodes by the specified <i>signature</i>, <i>processor flags mask</i> (<i>pf_mask</i>), and <i>revision</i>. </dd>
@@ -58,13 +57,12 @@ description: "iucode_tool – Tool to manipulate Intel® IA-32/X86-64 microcode 
 <p> Specify more than once to select more microcodes. This option can be combined with the <i>&#8211;scan-system</i> option to select more microcodes. If <i>signature</i> is prefixed with a &#8220;<i>!</i>&#8221; (exclamation mark), it will deselect microcodes instead. Ordering matters, with later <i>-s</i> options overriding earlier ones, including <i>&#8211;scan-system</i>. </p>
 <p> When specifying <i>signature</i> and <i>pf_mask</i>, hexadecimal numbers must be prefixed with &#8220;<i>0x</i>&#8220;, and octal numbers with &#8220;<i>0</i>&#8220;. Decimal numbers must not have leading zeros, otherwise they would be interpreted as octal numbers. </p>
 <p> The special notation <i>-s!</i> (with no <i>signature</i> parameter) instructs <code>iucode_tool</code> to require explicit inclusion of microcode signatures (using the non-negated form of <i>-s</i>, or using <i>&#8211;scan-system</i>). </p>
-<dt><code>-S</code>, <code>&#8211;scan-system</code>[=<i>mode</i>]</dt>
+<dt><code>-S</code>, <code>--scan-system</code>[=<i>mode</i>]</dt>
 <dd>Select microcodes by scanning online processors on this system for their signatures. </dd>
 <p> This option can be used only once, and it can be combined with the <i>-s</i> option to select more microcodes. The microcodes selected by <i>&#8211;scan-system</i> can also be deselected by a later <i>-s&nbsp;!signature</i> option. </p>
 <p> The optional <i>mode</i> argument (accepted only by the long version of the option) selects the strategy used to scan processors:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>0</code> or <code>auto</code></dt>
 <dd>Currently the same as <code>fast</code>, but this might change in future versions if Intel ever deploys multi-signature systems that go beyond mixed-stepping. This is the default mode of operation, for backwards compatibility with previous versions of <code>iucode_tool</code>.</dd>
 <dt><code>1</code> or <code>fast</code></dt>
@@ -72,36 +70,36 @@ description: "iucode_tool – Tool to manipulate Intel® IA-32/X86-64 microcode 
 <dt><code>2</code> or <code>exact</code></dt>
 <dd>Uses kernel drivers to scan the signature of every online processor directly. This mode supports multi-signature systems. This scan mode will be slow on large systems with many processors, and likely requires special permissions (such as running as the root user). Should the scan fail for any reason, as a fail-safe measure, it will issue an warning and consider all possible steppings for every signature it did manage to scan successfully.</dd></dl>
 </dl>
-<dt><code>&#8211;date-before</code>=<i>YYYY-MM-DD</i> and <code>&#8211;date-after</code>=<i>YYYY-MM-DD</i></dt>
+<dt><code>--date-before</code>=<i>YYYY-MM-DD</i> and <code>--date-after</code>=<i>YYYY-MM-DD</i></dt>
 <dd>Limit the selected microcodes by a date range. The date must be given in ISO format, with four digits for the year and two digits for the month and day and &#8220;<i>&#8211;</i>&#8221; (minus sign) for the separator. Dates are not range-checked, so you can use <i>&#8211;date-after=2000-00-00</i> to select all microcodes dated since January 1st, 2000. </dd>
-<dt><code>&#8211;loose-date-filtering</code></dt>
+<dt><code>--loose-date-filtering</code></dt>
 <dd>When a date range is specified, all revisions of the microcode will be considered for selection (ignoring just the date range, all other filters still apply) should any of the microcode&#8217;s revisions be within the date range. </dd>
-<dt><code>&#8211;strict-date-filtering</code></dt>
+<dt><code>--strict-date-filtering</code></dt>
 <dd>When a date range is specified, select only microcodes which are within the date range. This is the default mode of operation. </dd>
-<dt><code>-l</code>, <code>&#8211;list</code></dt>
+<dt><code>-l</code>, <code>--list</code></dt>
 <dd>List selected microcode signatures to standard output (<i>stdout</i>).</dd>
-<dt><code>-L</code>, <code>&#8211;list-all</code></dt>
+<dt><code>-L</code>, <code>--list-all</code></dt>
 <dd>List all microcode signatures while they&#8217;re being processed to standard output (<i>stdout</i>). </dd>
-<dt><code>-k</code>[<i>device</i>], <code>&#8211;kernel</code>[=<i>device</i>]</dt>
+<dt><code>-k</code>[<i>device</i>], <code>--kernel</code>[=<i>device</i>]</dt>
 <dd>Upload selected microcodes to the kernel. Optionally, the device path can be specified (default: <i>/dev/cpu/microcode</i>). This update method is deprecated: it will be removed eventually from the kernel and from iucode_tool.</dd>
-<dt><code>-K</code>[<i>directory</i>], <code>&#8211;write-firmware</code>[=<i>directory</i>]</dt>
+<dt><code>-K</code>[<i>directory</i>], <code>--write-firmware</code>[=<i>directory</i>]</dt>
 <dd>Write selected microcodes with the file names expected by the Linux kernel firmware loader. Optionally, the destination directory can be specified (default: <i>/lib/firmware/intel-ucode</i>). </dd>
-<dt><code>-w</code><i>file</i>, <code>&#8211;write-to</code>=<i>file</i></dt>
+<dt><code>-w</code><i>file</i>, <code>--write-to</code>=<i>file</i></dt>
 <dd>Write selected microcodes to a file in binary format. </dd>
-<dt><code>&#8211;write-earlyfw</code>=<i>file</i></dt>
+<dt><code>--write-earlyfw</code>=<i>file</i></dt>
 <dd>Write selected microcodes to an early initramfs archive, which should be prepended to the regular initramfs to allow the kernel to update processor microcode very early during system boot. </dd>
-<dt><code>-W</code><i>directory</i>, <code>&#8211;write-named-to</code>=<i>directory</i></dt>
+<dt><code>-W</code><i>directory</i>, <code>--write-named-to</code>=<i>directory</i></dt>
 <dd>Write selected microcodes to the specified directory, one microcode per file, in binary format. The file names reflect the microcode signature, processor flags mask and revision. </dd>
-<dt><code>&#8211;write-all-named-to</code>=<i>directory</i></dt>
+<dt><code>--write-all-named-to</code>=<i>directory</i></dt>
 <dd>Write every microcode to the specified directory, one microcode per file, in binary format. The file names reflect the microcode signature, processor flags mask and revision. This is the only way to write out every revision of the same microcode. </dd>
-<dt><code>&#8211;overwrite</code></dt>
+<dt><code>--overwrite</code></dt>
 <dd>Remove the destination file before writing, if it exists and is not a directory. The destination file is not overwritten in-place. Hardlinks will be severed, and any existing access permissions, ACLs and other extended attributes of the old destination file will be lost. </dd>
-<dt><code>&#8211;no-overwrite</code></dt>
+<dt><code>--no-overwrite</code></dt>
 <dd>Abort if the destination file already exists. This is the default mode of operation. Do note that iucode_tool does not follow non-directory symlinks when writing files. </dd>
-<dt><code>&#8211;mini-earlyfw</code></dt>
+<dt><code>--mini-earlyfw</code></dt>
 <dd>Optimize the early initramfs cpio container for minimal size. It will change the cpio block size to 16 bytes, and remove header entries for the parent directories of the microcode data file. As a result, the microcode data file will not be available to the regular initramfs, and tools might complain about the non-standard cpio block size. </dd>
 <p> This will typically reduce the early initramfs size by 736 bytes. </p>
-<dt><code>&#8211;normal-earlyfw</code></dt>
+<dt><code>--normal-earlyfw</code></dt>
 <dd>Optimize the early initramfs size for tool compatibility. This is the default mode of operation. The microcode data file will be available inside the regular initramfs as well. </dd>
 </dl>
 <h2>Notes</h2>
@@ -112,8 +110,8 @@ description: "iucode_tool – Tool to manipulate Intel® IA-32/X86-64 microcode 
 <h3>Updating files in <i>/lib/firmware/intel-ucode</i>:</h3>
 <dl>
 <dd>iucode_tool -K/lib/firmware/intel-ucode \<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>/lib/firmware/intel-ucode \</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>/tmp/file-with-new-microcodes.bin
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/lib/firmware/intel-ucode \</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/tmp/file-with-new-microcodes.bin
 </dl>
 <h3>Processing several compressed files at once:</h3>
 <dl>
@@ -122,14 +120,14 @@ description: "iucode_tool – Tool to manipulate Intel® IA-32/X86-64 microcode 
 <h3>Selecting microcodes and creating an early initramfs:</h3>
 <dl>
 <dd>iucode_tool &#8211;scan-system \<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>&#8211;write-earlyfw=/tmp/early.cpio \</dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>/lib/firmware/intel-ucode</p>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>&#8211;write-earlyfw=/tmp/early.cpio \</dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/lib/firmware/intel-ucode</p>
 <dd>iucode_tool -s 0x106a5 -s 0x106a4 -l /lib/firmware/intel-ucode</dd></dl>
 <h3>Using the recovery loader to load and to update microcode in an early initramfs:</h3>
 <dl>
 <dd>iucode_tool -L -tr /boot/intel-ucode.img</dd>
 <dd>iucode_tool -Ll -S &#8211;write-earlyfw=/boot/intel-ucode.img.new \<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>-tr /boot/intel-ucode.img -tb /lib/firmware/intel-ucode &amp;&amp; \</dd>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>-tr /boot/intel-ucode.img -tb /lib/firmware/intel-ucode &amp;&amp; \</dd>
 <p> mv /boot/intel-ucode.img.new /boot/intel-ucode.img </p>
 <h2>Bugs</h2>
 <p>Microcode with negative revision numbers is not special-cased, and will not be preferred over regular microcode. The <i>downgrade mode</i> should be used only for microcodes with the same <i>processor flags mask</i>. It cannot handle the corner cases where modifying a <i>processor flags mask</i> would be required to force the kernel to load a lower revision of a microcode, and <code>iucode_tool</code> will issue an warning when that happens. So far, this has not proved to be a relevant limitation as changes to the <i>processor flags mask</i> of post-launch, production microcode updates are very rare. The <i>loader version</i> microcode metadata field is ignored by <code>iucode_tool</code>. This shouldn&#8217;t cause problems as long as the same signature never needs more than a single type of loader. Files are not replaced atomically: if <code>iucode_tool</code> is interrupted while writing to a file, that file will be corrupted. </p>

@@ -4,6 +4,7 @@ name: "sc_scmatrix3"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sc_scmatrix3/"
+description: "sc::SCMatrix3 -"
 ---
 
 sc::SCMatrix3 -

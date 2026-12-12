@@ -46,8 +46,7 @@ description: "vfs_fruit – Enhanced OS X and Netatalk interoperability"
 </dl>
 <p> fruit:locking = [ netatalk | none ]</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>&bull; none (default) &#8211; no cross protocol locking</dd></dl>
 <dl>
 <dd>&bull; netatalk &#8211; use cross protocol locking with Netatalk</dd></dl>
@@ -89,7 +88,7 @@ description: "vfs_fruit – Enhanced OS X and Netatalk interoperability"
 <dl>
 <dd>Whether to enable OS X specific copychunk ioctl that requests a copy of a whole file along with all attached metadata. </dd>
 <p> WARNING: the copyfile request is blocking the client while the server does the copy. </p>
-<p> . <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt> The default is<br/>
+<p> . <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> The default is<br/>
  <i>no</i>.</dl>
 <p> fruit:posix_rename = yes | no</p>
 <dl>

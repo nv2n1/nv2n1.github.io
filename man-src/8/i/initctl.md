@@ -17,26 +17,26 @@ description: "initctl – init daemon control tool"
 <p> You may also create symbolic or hard links to <code>initctl</code> named after commands. When invoked through these links the tool will behave only as that command, with global and command-specific options intermixed. The default installation supplies such links for the <code>start</code>, <code>stop</code>, <code>restart</code>, <code>reload</code> and <code>status</code> commands.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;user</code></dt>
+<dt><code>--user</code></dt>
 <dd>User mode. In this mode, initctl will talk to the <code><a href="/docs/linux/man/8-init/">init</a></code>(8) daemon using the D-Bus private socket defined in the <code>UPSTART_SESSION</code> environment variable. </dd>
 <p> Note that if the <code>UPSTART_SESSION</code> variable is defined, this option is implied.</p>
-<dt><code>&#8211;session</code></dt>
+<dt><code>--session</code></dt>
 <dd>Connect to <code><a href="/docs/linux/man/8-init/">init</a></code>(8) daemon using the existing D-Bus session bus (for testing purposes only).</dd>
-<dt><code>&#8211;system</code></dt>
+<dt><code>--system</code></dt>
 <dd>Communication with the <code><a href="/docs/linux/man/8-init/">init</a></code>(8) daemon is normally performed over a private socket connection. This has the advantage of speed and robustness, when issuing commands to start or stop services or even reboot the system you do not want to be affected by changes to the D-Bus system bus daemon. </dd>
 <p> The disadvantage to using the private socket however is security, <code><a href="/docs/linux/man/8-init/">init</a></code>(8) only permits the root user to communicate over this socket which means that read-only commands such as <code>status</code> and <code>list</code> cannot be made by other users. </p>
-<p> The <code>&#8211;system</code> option instructs <code>initctl</code> to communicate via the D-Bus system bus rather than over the private socket. </p>
+<p> The <code>--system</code> option instructs <code>initctl</code> to communicate via the D-Bus system bus rather than over the private socket. </p>
 <p> This is only possible if the system bus daemon is running and if <code><a href="/docs/linux/man/8-init/">init</a></code>(8) is connected to it. The advantage is that the default security configuration allows non-root users to use read-only commands.</p>
-<dt><code>&#8211;dest</code></dt>
-<dd>Specifies the well-known name of the <code><a href="/docs/linux/man/8-init/">init</a></code>(8) daemon when using <code>&#8211;system</code>. </dd>
+<dt><code>--dest</code></dt>
+<dd>Specifies the well-known name of the <code><a href="/docs/linux/man/8-init/">init</a></code>(8) daemon when using <code>--system</code>. </dd>
 <p> There is normally no need to use this option since the <code><a href="/docs/linux/man/8-init/">init</a></code>(8) daemon uses the default <code>com.ubuntu.Upstart</code> name. However it may be useful for debugging.</p>
-<dt><code>&#8211;no-wait</code></dt>
+<dt><code>--no-wait</code></dt>
 <dd>Applies to the <code>start</code>, <code>stop</code>, <code>restart</code> and <code>emit</code> commands. </dd>
 <p> Normally <code>initctl</code> will wait for the command to finish before returning. </p>
 <p> For the <code>start</code>, <code>stop</code> and <code>restart</code> commands, finishing means that the named job is running (or has finished for tasks) or has been fully stopped. </p>
 <p> For the <code>emit</code> command, finishing means that all of the jobs affected by the event are running (or have finished for tasks) or have been fully stopped. </p>
 <p> This option instead causes these commands to only wait for the goal change or event to be queued.</p>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd>Reduces output of all commands to errors only.</dd></dl>
 <h2>Commands</h2>
 <dl>
@@ -122,9 +122,8 @@ description: "initctl – init daemon control tool"
  stop on (bar HELLO=world testing=123 or stopping wibble)</pre>
 <p><code>OPTIONS</code></p>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>-e</code>, <code>&#8211;enumerate</code></dt>
+<dl>
+<dt><code>-e</code>, <code>--enumerate</code></dt>
 <dd>If specified, rather than listing the precise <code>start on</code> and <code>stop on</code> conditions, outputs the emits lines along with one line for each event or job the <i>CONF</i> in question <i>may</i> be started or stopped by if it were to become a job. If the start on condition specifies a non-job event, this will be listed verbatim, whereas for a job event, the name of the <i>job</i> as opposed to the event the job emits will be listed. </dd>
 <p> The type of entity, its triggering event (if appropriate) and its full environment is displayed in brackets following its name for clarity. </p>
 <p> This option is useful for tools which generate graphs of relationships between jobs and events. It is also instructive since it shows how the <code><a href="/docs/linux/man/8-init/">init</a></code>(8) daemon has parsed the job configuration file. </p>
@@ -163,13 +162,12 @@ description: "initctl – init daemon control tool"
  start on: unknown event D</pre>
 <p><code>OPTIONS</code></p>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>-i</code> <i>[EVENTS]</i>, <code>&#8211;ignore-events</code> <i>[EVENTS]</i></dt>
+<dl>
+<dt><code>-i</code> <i>[EVENTS]</i>, <code>--ignore-events</code> <i>[EVENTS]</i></dt>
 <dd>If specified, the argument should be a list of comma-separated events to ignore when checking the job configuration files. </dd>
 <p> This option may be useful to ignore errors if a particular job configuration file does not advertise it emits an event. </p>
 <p> Note that internal events (such as <code><a href="/docs/linux/man/7-startup/">startup</a></code>(7) and <code><a href="/docs/linux/man/7-starting/">starting</a></code>(7)) are automatically ignored.</p>
-<dt><code>-w</code>, <code>&#8211;warn</code></dt>
+<dt><code>-w</code>, <code>--warn</code></dt>
 <dd>If specified, treat <i>any</i> unknown jobs and events as errors.</dd></dl>
 </dl>
 <dt><code>notify-disk-writeable</code></dt>
@@ -184,9 +182,8 @@ description: "initctl – init daemon control tool"
 <p> Note that the global job environment table comprises those variables already set in the <code><a href="/docs/linux/man/8-init/">init</a></code>(8) daemons environment at startup, the minimal set of standard system variables added by the <code><a href="/docs/linux/man/8-init/">init</a></code>(8) daemon, and any variables set using <code>set-env</code>. See <code><a href="/docs/linux/man/5-init/">init</a></code>(5) for further details. </p>
 <p> <code>OPTIONS</code></p>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>-g</code>, <code>&#8211;global</code></dt>
+<dl>
+<dt><code>-g</code>, <code>--global</code></dt>
 <dd>Operate on the global job environment table. This option is implied when not run from within a job.</dd></dl>
 </dl>
 <dt><code>get-env</code></dt>
@@ -195,9 +192,8 @@ description: "initctl – init daemon control tool"
 <p> When run from within a job, this command will automatically query the job-specific environment table; otherwise the global environment table that is applied to all jobs when they first start is queried. </p>
 <p> <code>OPTIONS</code></p>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>-g</code>, <code>&#8211;global</code></dt>
+<dl>
+<dt><code>-g</code>, <code>--global</code></dt>
 <dd>Operate on the global job environment table. This option is implied when not run from within a job.</dd></dl>
 </dl>
 <dt><code>set-env</code></dt>
@@ -206,15 +202,13 @@ description: "initctl – init daemon control tool"
 <p> This command is only permitted when running in <code>User Session Mode.</code> See <code><a href="/docs/linux/man/5-init/">init</a></code>(5) for further details. </p>
 <p> <code>OPTIONS</code></p>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>-r</code>, <code>&#8211;retain</code></dt>
+<dl>
+<dt><code>-r</code>, <code>--retain</code></dt>
 <dd>If the specified variable is already set, do not modify it.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>-g</code>, <code>&#8211;global</code></dt>
+<dl>
+<dt><code>-g</code>, <code>--global</code></dt>
 <dd>Operate on the global job environment table and all existing running job environment tables. This option is implied when not run from within a job. </dd>
 <p> This is an advanced option whose use is discouraged since it can change the environment of a job as it moves between different process stages (for example between <code>pre-start</code> and the main process). See <code><a href="/docs/linux/man/5-init/">init</a></code>(5) for further details.</dl>
 </dl>
@@ -224,15 +218,13 @@ description: "initctl – init daemon control tool"
 <p> This command is only permitted when running in <code>User Session Mode.</code> See <code><a href="/docs/linux/man/5-init/">init</a></code>(5) for further details. </p>
 <p> <code>OPTIONS</code></p>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>-r</code>, <code>&#8211;retain</code></dt>
+<dl>
+<dt><code>-r</code>, <code>--retain</code></dt>
 <dd>If the specified variable is already set, do not modify it.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>-g</code>, <code>&#8211;global</code></dt>
+<dl>
+<dt><code>-g</code>, <code>--global</code></dt>
 <dd>Operate on the global job environment table and all existing running jobenvironment tables. This option is implied when not run from within a job. </dd>
 <p> This is an advanced option whose use is discouraged since it can change the environment of a job as it moves between different process stages (for example between <code>pre-start</code> and the main process). See <code><a href="/docs/linux/man/5-init/">init</a></code>(5) for further details.</dl>
 </dl>
@@ -243,20 +235,18 @@ description: "initctl – init daemon control tool"
 <p> Note that the effect of the Session Init process that manages the User Session Mode restarting is equivalent to this command having been called. </p>
 <p> <code>OPTIONS</code></p>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>-r</code>, <code>&#8211;retain</code></dt>
+<dl>
+<dt><code>-r</code>, <code>--retain</code></dt>
 <dd>If the specified variable is already set, do not modify it.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>-g</code>, <code>&#8211;global</code></dt>
+<dl>
+<dt><code>-g</code>, <code>--global</code></dt>
 <dd>Operate on the global job environment table. This option is implied when not run from within a job. </dd>
 <p> Note that unlike <code>set-env</code> and <code>unset-env</code>, this option does not modify running job environment tables.</dl>
 </dl>
 <dt><code>list-sessions</code></dt>
-<dd>List the pid of the Session Init process followed by the value of <code>UPSTART_SESSION</code> in use for that session separted by a space character. Session files relating to non-longer running Session Init processes are considered &#8216;stale&#8217; and are not listed (although when run using <code>&#8211;verbose</code>, the full path of the stale session file is displayed).</dd>
+<dd>List the pid of the Session Init process followed by the value of <code>UPSTART_SESSION</code> in use for that session separted by a space character. Session files relating to non-longer running Session Init processes are considered &#8216;stale&#8217; and are not listed (although when run using <code>--verbose</code>, the full path of the stale session file is displayed).</dd>
 <dt><code>usage</code></dt>
 <dd><i>JOB</i> [<i>KEY=VALUE</i>]&#8230; </dd>
 <p> Show usage information for the named <i>JOB</i>. If the job specified does not define the <code>usage</code> stanza, a blank usage will be displayed. </p>

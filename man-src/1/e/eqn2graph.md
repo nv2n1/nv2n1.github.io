@@ -10,7 +10,7 @@ description: "eqn2graph – convert an EQN equation into a cropped image"
 
 <p> eqn2graph &#8211; convert an EQN equation into a cropped image </p>
 <h2>SYNOPSIS</h2>
-<p> [ <code>-format </code><i>output-format</i> ] [<i>convert-arguments</i>] <code>&#8211;help</code> <code>-v</code> <code>&#8211;version</code></p>
+<p> [ <code>-format </code><i>output-format</i> ] [<i>convert-arguments</i>] <code>--help</code> <code>-v</code> <code>--version</code></p>
 <h2>DESCRIPTION</h2>
 <p> <i>eqn2graph</i> reads a one-line <i><a href="/docs/linux/man/1-eqn/">eqn</a></i>(1) equation from the standard input and writes an image file, by default in Portable Network Graphics (PNG) format, to the standard output. </p>
 <p> The input EQN code should <i>not</i> be preceded by the <code>.EQ</code> macro that normally precedes it within <i><a href="/docs/linux/man/1-groff/">groff</a></i>(1) macros; nor do you need to have dollar-sign or other delimiters around the equation. </p>
@@ -20,10 +20,10 @@ description: "eqn2graph – convert an EQN equation into a cropped image"
 <dl>
 <dt><code>-format </code><i>output-format</i></dt>
 <dd> Write the image in <i>output-format</i>, which must be understood by <i>convert</i>; the default is PNG.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display a usage message and exit.</dd>
 <dt><code>-v</code></dt>
-<dd> <code>&#8211;version</code> Display version information and exit.</dd></dl>
+<dd> <code>--version</code> Display version information and exit.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt><i>GROFF_TMPDIR</i></dt>

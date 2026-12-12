@@ -4,6 +4,7 @@ name: "ncl_curvps"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_curvps/"
+description: "CURVPS - calculate values for a smoothing spline for a periodic function."
 ---
 
 CURVPS - calculate values for a smoothing spline for a periodic function.

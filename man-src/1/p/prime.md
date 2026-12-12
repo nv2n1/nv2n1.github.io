@@ -15,13 +15,13 @@ description: "Prime – a file manager for GNU/Linux console/xterm"
 <p> About The Prime<br/>
  ===============<br/>
  Prime is a GNU software, part of the GnuDOS package. Prime is a file manager which works under the GNU/Linux console. It was influenced by other file managers (like the well known XTree Gold which was popular under MS-DOS). It provides a user friendly interface with menus, shortcuts, and key navigation. It is distributed as part of the GnuDOS package which was developed to help users coming from DOS-like environments feel ease when dealing with the GNU system. Prime provides multi-level experience, the level of complexity can be adjusted by the user: you want to use DOS-keys with a few basic GNU ones? you want to go with the full power of the GNU system? All are options that are provided by the six levels of experience of Prime: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>1- Newbie: All DOS shortcut keys, no GNU keys yet<br/>
-&nbsp;<wbr>&nbsp;<wbr>2- Novice: DOS shortcut keys, some of which are replaced with GNU&#8217;s<br/>
-&nbsp;<wbr>&nbsp;<wbr>3- Intermediate: DOS keys with a few more replaced with GNU keys<br/>
-&nbsp;<wbr>&nbsp;<wbr>4-&nbsp;<wbr>ِAdvanced: &#8230; And more GNU keys in<br/>
-&nbsp;<wbr>&nbsp;<wbr>5-&nbsp;<wbr>ِExpert: Very few DOS keys, most are GNU keys<br/>
-&nbsp;<wbr>&nbsp;<wbr>6-&nbsp;<wbr>ِVeteran: Only GNU keys, no DOS-like keys<br/>
-&nbsp;<wbr>&nbsp;<wbr> You start with level 1 by default. To set your level, call the mino with &#8216;&#8211;levelX&#8217; or &#8216;-lX&#8217; options, </p>
+<p>&nbsp;&nbsp;1- Newbie: All DOS shortcut keys, no GNU keys yet<br/>
+&nbsp;&nbsp;2- Novice: DOS shortcut keys, some of which are replaced with GNU&#8217;s<br/>
+&nbsp;&nbsp;3- Intermediate: DOS keys with a few more replaced with GNU keys<br/>
+&nbsp;&nbsp;4-&nbsp;ِAdvanced: &#8230; And more GNU keys in<br/>
+&nbsp;&nbsp;5-&nbsp;ِExpert: Very few DOS keys, most are GNU keys<br/>
+&nbsp;&nbsp;6-&nbsp;ِVeteran: Only GNU keys, no DOS-like keys<br/>
+&nbsp;&nbsp; You start with level 1 by default. To set your level, call the mino with &#8216;&#8211;levelX&#8217; or &#8216;-lX&#8217; options, </p>
 <p> Which keys are defined for which level?<br/>
  =======================================<br/>
  There is a table showing the DOS-like key combinations along with their respective GNU key bindings in the README file installed with this package. To read more about the levels of experience and the keybindings, please refer to the README file under prime&#8217;s help menu. </p>

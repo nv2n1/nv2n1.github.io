@@ -13,8 +13,7 @@ description: "ata_cable_ignore – return ignored PATA cable."
 <h2>Arguments</h2>
 <p><i>ap</i></p>
 <dl>
-<dd>
-</dd><dd>port</dd></dl>
+<dd>port</dd></dl>
 <h2>Description</h2>
 <p>Helper method for drivers which don&#8217;t use cable type to limit transfer mode.</p>
 <h2>Author</h2>

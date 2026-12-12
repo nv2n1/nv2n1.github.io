@@ -5,6 +5,7 @@ name: "perlvmesa"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlvmesa/"
+description: "perlvmesa - building and installing Perl for VM/ESA."
 ---
 
 perlvmesa - building and installing Perl for VM/ESA. 
@@ -93,8 +94,5 @@ perlvmesa - building and installing Perl for VM/ESA.
 
 
 <dt><a HREF="#lbAJ">AUTHORS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAK">SEE ALSO</a>
-</dt><dd>
-
-</dd></dl>
+</dt><dt><a HREF="#lbAK">SEE ALSO</a>
+</dt></dl>

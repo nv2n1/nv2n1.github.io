@@ -17,24 +17,19 @@ description: "regtree – Text-mode registry viewer"
 <h2>OPTIONS</h2>
 <p> &#8211;help</p>
 <dl>
-<dt>
-</dt><dd> Show list of available options.</dd></dl>
+<dd> Show list of available options.</dd></dl>
 <p> &#8211;backend BACKEND</p>
 <dl>
-<dt>
-</dt><dd> Name of backend to load. Possible values are: creg, regf, dir and rpc. The default is <i>dir</i>.</dd></dl>
+<dd> Name of backend to load. Possible values are: creg, regf, dir and rpc. The default is <i>dir</i>.</dd></dl>
 <p> &#8211;credentials=CREDENTIALS</p>
 <dl>
-<dt>
-</dt><dd> Credentials to use, if any. Password should be separated from user name by a percent sign.</dd></dl>
+<dd> Credentials to use, if any. Password should be separated from user name by a percent sign.</dd></dl>
 <p> &#8211;fullpath</p>
 <dl>
-<dt>
-</dt><dd> Print the full path to each key instead of only its name.</dd></dl>
+<dd> Print the full path to each key instead of only its name.</dd></dl>
 <p> &#8211;no-values</p>
 <dl>
-<dt>
-</dt><dd> Don&#8217;t print values, just keys.</dd></dl>
+<dd> Don&#8217;t print values, just keys.</dd></dl>
 <h2>VERSION</h2>
 <p> This man page is correct for version 4.0 of the Samba suite.</p>
 <h2>SEE ALSO</h2>
@@ -47,11 +42,9 @@ description: "regtree – Text-mode registry viewer"
 <dt> 1.</dt>
 <dd> Samba</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.samba.org/">http://www.samba.org/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.samba.org/">http://www.samba.org/</a></dd></dl>
 <dt> 2.</dt>
 <dd> Samba Team</dd>
 <dl>
-<dt>
-</dt><dd> <a rel="nofollow" href="http://www.samba.org/samba/team/">http://www.samba.org/samba/team/</a></dd></dl>
+<dd> <a rel="nofollow" href="http://www.samba.org/samba/team/">http://www.samba.org/samba/team/</a></dd></dl>
 </dl>

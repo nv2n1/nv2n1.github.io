@@ -15,23 +15,23 @@ description: "vcd2vzt – Converts VCD files to VZT files"
 <p> Converts VCD files to VZT files.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-v,&#8211;vcdname</code> &lt;<i>filename</i>&gt;</dt>
+<dt><code>-v,--vcdname</code> &lt;<i>filename</i>&gt;</dt>
 <dd> Specify VCD input filename.</dd>
-<dt><code>-l,&#8211;vztname</code> &lt;<i>filename</i>&gt;</dt>
+<dt><code>-l,--vztname</code> &lt;<i>filename</i>&gt;</dt>
 <dd> Specify VZT output filename.</dd>
-<dt><code>-d,&#8211;depth</code> &lt;<i>value</i>&gt;</dt>
+<dt><code>-d,--depth</code> &lt;<i>value</i>&gt;</dt>
 <dd> Specify 0..9 gzip compression depth, default is 4.</dd>
-<dt><code>-m,&#8211;maxgranule</code> &lt;<i>value</i>&gt;</dt>
+<dt><code>-m,--maxgranule</code> &lt;<i>value</i>&gt;</dt>
 <dd> Specify number of granules per section, default is 8. One granule is equal to 32 timesteps.</dd>
-<dt><code>-b,&#8211;break</code> &lt;<i>value</i>&gt;</dt>
+<dt><code>-b,--break</code> &lt;<i>value</i>&gt;</dt>
 <dd> Specify break size (default = 0 = off). When the break size is exceeded, the VZT dumper will dump all state information at the next convenient granule plus dictionary boundary.</dd>
-<dt><code>-z,&#8211;ziptype</code> &lt;<i>value</i>&gt;</dt>
+<dt><code>-z,--ziptype</code> &lt;<i>value</i>&gt;</dt>
 <dd> Specify zip type (default = 0 gzip, 1 = bzip2, 2 = lzma). This allows you to override the default compression algorithm to use a more effective one at the expense of greater runtime. Note that bzip2 does not decompress as fast as gzip so the viewer will be about two times slower when decompressing blocks.</dd>
-<dt><code>-t,&#8211;twostate</code></dt>
+<dt><code>-t,--twostate</code></dt>
 <dd> Forces MVL2 twostate mode (default is MVL4). When enabled, the trace will only store 0/1 values for binary facilities. This is useful for functional simulation and will speed up dumping as well as make traces somewhat smaller.</dd>
-<dt><code>-r, &#8211;rle</code></dt>
+<dt><code>-r, --rle</code></dt>
 <dd> Uses an bitwise RLE compression on the value table. Default is off. When enabled, this causes the trace data table to be stored using an alternate representation which can improve compression in many cases.</dd>
-<dt><code>-h,&#8211;help</code></dt>
+<dt><code>-h,--help</code></dt>
 <dd> Show help screen.</dd>
 </dl>
 <h2>EXAMPLES</h2>

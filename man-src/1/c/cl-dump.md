@@ -11,7 +11,7 @@ description: "cl-dump – Dump and decode Directory Server replication change lo
 <p> cl-dump &#8211; Dump and decode Directory Server replication change log </p>
 <h2>SYNOPSIS</h2>
 <p> <code>cl-dump</code> [<i>-h host</i>] [<i>-p port</i>] [<i>-D bind-dn</i>] -w bind-password | -P bind-cert<br/>
-&nbsp;<wbr>[<i>-r replica-roots</i>]&nbsp;<wbr>[<i>-o output-file</i>]&nbsp;<wbr>[<i>-c</i>]&nbsp;<wbr>[<i>-v</i>] </p>
+&nbsp;[<i>-r replica-roots</i>]&nbsp;[<i>-o output-file</i>]&nbsp;[<i>-c</i>]&nbsp;[<i>-v</i>] </p>
 <p> <code>cl-dump</code> -i changelog-ldif-file-with-base64encoding [<i>-o output-file</i>] [<i>-c</i>] </p>
 <h2>DESCRIPTION</h2>
 <p> Dump and decode Directory Server replication change log </p>

@@ -42,6 +42,5 @@ description: "ppudump – The FPC Pascal unit dump program."
 </dl>
 <h2>SEE ALSO</h2>
 <dl>
-<dt>
-</dt><dd> <code><a href="/docs/linux/man/1-ppc386/">ppc386</a></code>(1) <code><a href="/docs/linux/man/1-ppumove/">ppumove</a></code>(1) </dd>
+<dd> <code><a href="/docs/linux/man/1-ppc386/">ppc386</a></code>(1) <code><a href="/docs/linux/man/1-ppumove/">ppumove</a></code>(1) </dd>
 </dl>

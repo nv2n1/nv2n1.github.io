@@ -4,6 +4,7 @@ name: "stdexperimentalsimd_abifixed_size"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalsimd_abifixed_size/"
+description: "std::experimental::simd_abi::fixed_size - std::experimental::simd_abi::fixed_size"
 ---
 
 std::experimental::simd_abi::fixed_size - std::experimental::simd_abi::fixed_size

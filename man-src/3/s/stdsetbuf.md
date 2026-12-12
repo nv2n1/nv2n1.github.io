@@ -4,6 +4,7 @@ name: "stdsetbuf"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdsetbuf/"
+description: "std::setbuf - std::setbuf"
 ---
 
 std::setbuf - std::setbuf
@@ -56,9 +57,9 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;ab
+&nbsp;&nbsp;ab
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets the buffer and its size for a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets the buffer and its size for a file stream 
 setvbuf <i>(function)</i> 

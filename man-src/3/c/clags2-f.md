@@ -42,7 +42,7 @@ description: "clags2.f –"
  then the transformed (2,2) element of B is not zero, except when the
  first rows of input A and B are parallel and the second rows are
  zero.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPPER</i> </dd>
@@ -80,7 +80,7 @@ description: "clags2.f –"
 <p><i>SNQ</i> </p>
 <pre> SNQ is COMPLEX
  The desired unitary matrix Q.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

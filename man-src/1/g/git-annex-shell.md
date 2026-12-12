@@ -19,7 +19,7 @@ description: "git-annex-shell – Restricted login shell for git-annex only SSH 
 <p> Note that the directory parameter should be an absolute path, otherwise it is assumed to be relative to the user&#8217;s home directory. Also the first &quot;/~/&quot; or &quot;/~user/&quot; is expanded to the specified home directory. </p>
 <dl>
 <dt>configlist directory</dt>
-<dd> This outputs a subset of the git configuration, in the same form as <code>git config &#8211;list</code></dd>
+<dd> This outputs a subset of the git configuration, in the same form as <code>git config --list</code></dd>
 <dt>inannex directory [key &#8230;]</dt>
 <dd> This checks if all specified keys are present in the annex, and exits zero if so.</dd>
 <dt>dropkey directory [key &#8230;]</dt>
@@ -30,8 +30,7 @@ description: "git-annex-shell – Restricted login shell for git-annex only SSH 
 <dd> This runs rsync in server mode to transfer out the content of a key.</dd>
 <dt>transferinfo directory key</dt>
 <dd> This is typically run at the same time as sendkey is sending a key to the remote. Using it is optional, but is used to update progress information for the transfer of the key.</dd>
-<dt>
-</dt><dd> It reads lines from standard input, each giving the number of bytes that have been received so far.</dd>
+<dd> It reads lines from standard input, each giving the number of bytes that have been received so far.</dd>
 <dt>commit directory</dt>
 <dd> This commits any staged changes to the git-annex branch. It also runs the annex-content hook.</dd>
 <dt>gcryptsetup gcryptid</dt>
@@ -44,17 +43,14 @@ description: "git-annex-shell – Restricted login shell for git-annex only SSH 
 <dd> git-annex uses this to specify the UUID of the repository it was expecting git-annex-shell to access, as a sanity check.</dd>
 <dt>&#8212; fields=val fields=val.. &#8212;</dt>
 <dd> Additional fields may be specified this way, to retain compatability with past versions of git-annex-shell (that ignore these, but would choke on new dashed options).</dd>
-<dt>
-</dt><dd> Currently used fields include remoteuuid=, associatedfile=, and direct=</dd>
+<dd> Currently used fields include remoteuuid=, associatedfile=, and direct=</dd>
 </dl>
 <h2>HOOK</h2>
 <p> After content is received or dropped from the repository by git-annex-shell, it runs a hook, <code>.git/hooks/annex-content</code> (or <code>hooks/annex-content</code> on a bare repository). The hook is not currently passed any information about what changed. </p>
 <h2>ENVIRONMENT</h2>
 <dl>
 <dt>GIT_ANNEX_SHELL_READONLY</dt>
-<dd>
-</dd><dt>
-</dt><dd> If set, disallows any command that could modify the repository.</dd>
+<dd> If set, disallows any command that could modify the repository.</dd>
 <dt>GIT_ANNEX_SHELL_LIMITED</dt>
 <dd> If set, disallows running git-shell to handle unknown commands.</dd>
 <dt>GIT_ANNEX_SHELL_DIRECTORY</dt>

@@ -15,19 +15,19 @@ description: "upstart-local-bridge – Bridge between Upstart and a local client
 <p> The local unix domain socket can be either named or abstract.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;any-user</code></dt>
+<dt><code>--any-user</code></dt>
 <dd>By default the bridge will only accept connections from clients running under the same user ID as the bridge itself. This option allows connections from any user.</dd>
-<dt><code>&#8211;daemon</code></dt>
+<dt><code>--daemon</code></dt>
 <dd>Detach and run in the background.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd>Enable debugging output.</dd>
-<dt><code>&#8211;event </code><i>event</i></dt>
+<dt><code>--event </code><i>event</i></dt>
 <dd>Specify name of event to emit on receipt of a name=value pair.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Show brief usage summary.</dd>
-<dt><code>&#8211;path </code><i>path</i></dt>
+<dt><code>--path </code><i>path</i></dt>
 <dd>Specify path for local/abstract socket to listen on. If the first byte of <i>path</i> is an &#8216;<i>@</i>&#8216;, the socket will be created as an abstract socket.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd>Enable verbose output.</dd></dl>
 <h2>Event Details</h2>
 <p>The following environment variables are added automatically to the event to be emitted, with the name=value pair being added as the last variable. </p>

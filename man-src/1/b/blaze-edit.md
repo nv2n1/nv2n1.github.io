@@ -26,26 +26,26 @@ description: "blaze-edit – edit a blog post or a page in the BlazeBlogger repo
 <dd> Relative path to the post with given <i>id</i>; to be used inside links.</dd>
 <dt><code>%tag[</code><i>name</i><code>]%</code></dt>
 <dd> Relative path to the tag with given <i>name</i>; to be used inside links.</dd></dl>
-<p> You can also use a special form, <code>&lt;!&#8211; break &#8211;&gt;</code>, to mark the end of a part to be displayed on index page.</p>
+<p> You can also use a special form, <code>&lt;!-- break --&gt;</code>, to mark the end of a part to be displayed on index page.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-b</code>, <code>&#8211;blogdir</code> <i>directory</i></dt>
+<dt><code>-b</code>, <code>--blogdir</code> <i>directory</i></dt>
 <dd> Specify the <i>directory</i> where the BlazeBlogger repository is placed. The default option is the current working directory.</dd>
-<dt><code>-p</code>, <code>&#8211;page</code></dt>
+<dt><code>-p</code>, <code>--page</code></dt>
 <dd> Edit page instead of blog post.</dd>
-<dt><code>-P</code>, <code>&#8211;post</code></dt>
+<dt><code>-P</code>, <code>--post</code></dt>
 <dd> Edit blog post; this is the default option.</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd> Force creating a new, empty raw file when it does not already exist, although the <tt>&quot;core.processor&quot;</tt> is enabled in the configuration; just be warned that this will rewrite whatever content is in the existing target file.</dd>
-<dt><code>-C</code>, <code>&#8211;no-processor</code></dt>
+<dt><code>-C</code>, <code>--no-processor</code></dt>
 <dd> Disable the use of external processor; just be warned that you will be editing the target (i.e. potentially previously processed) file instead of the raw source. Unless the <tt>&quot;core.processor&quot;</tt> is enabled in the configuration, this is the default behaviour.</dd>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Avoid displaying messages that are not necessary.</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd> Display all messages. This is the default option.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display usage information and exit.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Display version information and exit.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>

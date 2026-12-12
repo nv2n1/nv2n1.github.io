@@ -8,12 +8,12 @@ url: "/docs/linux/man/8-puppetdoc/"
 description: "–"
 ---
 
-<p>&nbsp;<wbr>&#8211;&nbsp;<wbr></p>
+<p>&nbsp;&#8211;&nbsp;</p>
 
 <p>Generate a reference for all Puppet types. Largely meant for internal Puppet Labs use.</p>
 <h2>Usage</h2>
 <dl>
-<dt><code>puppetdoc [-a|&#8211;all] [-h|&#8211;help] [-o|&#8211;outputdir &lt;rdoc outputdir&gt;] [-m|&#8211;mode &lt;text|pdf|markdown|trac|rdoc&gt;]</code></dt>
+<dt><code>puppetdoc [-a|--all] [-h|--help] [-o|--outputdir &lt;rdoc outputdir&gt;] [-m|--mode &lt;text|pdf|markdown|trac|rdoc&gt;]</code></dt>
 <dd>[-r|&#8211;reference &lt;[type]|configuration|..&gt;] [manifest-file]</dd></dl>
 <h2>Description</h2>
 <p>If mode is not aqrdocaq, then this command generates a restructured-text document describing all installed Puppet types or all allowable arguments to puppet executables. It is largely meant for internal use and is used to generate the reference document available on the Puppet Labs web site. </p>

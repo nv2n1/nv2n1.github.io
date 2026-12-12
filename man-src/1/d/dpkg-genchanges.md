@@ -15,7 +15,7 @@ description: "dpkg-genchanges – generate Debian .changes files"
 <p> <code>dpkg-genchanges</code> reads information from an unpacked and built Debian source tree and from the files it has generated and generates a Debian upload control file (<code>.changes</code> file).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;build=</code><i>type</i></dt>
+<dt><code>--build=</code><i>type</i></dt>
 <dd> Specifies the build <i>type</i> from a comma-separated list of components (since dpkg 1.18.5). </dd>
 <p> The allowed values are:</p>
 <dl>
@@ -34,17 +34,17 @@ description: "dpkg-genchanges – generate Debian .changes files"
 <dl>
 </dl>
 <dt><code>-g</code></dt>
-<dd> Equivalent to <code>&#8211;build=source,all</code> (since dpkg 1.17.11).</dd>
+<dd> Equivalent to <code>--build=source,all</code> (since dpkg 1.17.11).</dd>
 <dt><code>-G</code></dt>
-<dd> Equivalent to <code>&#8211;build=source,any</code> (since dpkg 1.17.11).</dd>
+<dd> Equivalent to <code>--build=source,any</code> (since dpkg 1.17.11).</dd>
 <dt><code>-b</code></dt>
-<dd> Equivalent to <code>&#8211;build=binary</code> or <code>&#8211;build=any,all</code>.</dd>
+<dd> Equivalent to <code>--build=binary</code> or <code>--build=any,all</code>.</dd>
 <dt><code>-B</code></dt>
-<dd> Equivalent to <code>&#8211;build=any</code>.</dd>
+<dd> Equivalent to <code>--build=any</code>.</dd>
 <dt><code>-A</code></dt>
-<dd> Equivalent to <code>&#8211;build=all</code>.</dd>
+<dd> Equivalent to <code>--build=all</code>.</dd>
 <dt><code>-S</code></dt>
-<dd> Equivalent to <code>&#8211;build=source</code>.</dd></dl>
+<dd> Equivalent to <code>--build=source</code>.</dd></dl>
 <p> The <code>-s</code><i>x</i> options control whether the original source archive is included in the upload if any source is being generated (i.e. <code>-b</code> or <code>-B</code> haven&#8217;t been used).</p>
 <dl>
 <dt><code>-si</code></dt>
@@ -83,9 +83,9 @@ description: "dpkg-genchanges – generate Debian .changes files"
 <dd> Usually <code>dpkg-genchanges</code> will produce informative messages on standard error, for example about how many of the package&#8217;s source files are being uploaded. <code>-q</code> suppresses these messages.</dd>
 <dt><code>-O</code>[<i>filename</i>]</dt>
 <dd> Print the changes file to standard output (the default) or to <i>filename</i> if specified (since dpkg 1.18.5).</dd>
-<dt><code>-?</code>, <code>&#8211;help</code></dt>
+<dt><code>-?</code>, <code>--help</code></dt>
 <dd> Show the usage message and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show the version and exit.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <dl>

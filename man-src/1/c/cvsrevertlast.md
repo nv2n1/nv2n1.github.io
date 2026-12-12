@@ -20,5 +20,4 @@ description: "cvsrevertlast – Revert files in CVS by one version"
 <h2>AUTHOR</h2>
 <p> <code>Ben Burton</code> &lt;&gt;</p>
 <dl>
-<dt>
-</dt><dd> Author.</dd></dl>
+<dd> Author.</dd></dl>

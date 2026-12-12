@@ -4,6 +4,7 @@ name: "stdlist"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlist/"
+description: "std::list<T,Allocator>::~list - std::list<T,Allocator>::~list"
 ---
 
 std::list&lt;T,Allocator&gt;::~list - std::list&lt;T,Allocator&gt;::~list

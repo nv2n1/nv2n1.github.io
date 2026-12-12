@@ -4,6 +4,7 @@ name: "stdexperimentalpackaged_taskget_memory_resource"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpackaged_taskget_memory_resource/"
+description: "std::experimental::packaged_task<R(Args...)>::get_memory_resource - std::experimental::packaged_task<R(Args...)>::get_memory_resource"
 ---
 
 std::experimental::packaged_task&lt;R(Args...)&gt;::get_memory_resource - std::experimental::packaged_task&lt;R(Args...)&gt;::get_memory_resource
@@ -23,5 +24,5 @@ A pointer to the memory resource used by this object to allocate memory.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs the task object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs the task object 
 constructor <i>(public member function)</i> 

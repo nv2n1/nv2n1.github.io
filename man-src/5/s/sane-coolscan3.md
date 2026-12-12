@@ -33,28 +33,27 @@ LS-8000 ED IEEE 1394</pre>
 <p> to list all devices recognized by your SANE installation. </p>
 <p> The options should be fully described by the description or tooltips given by frontend. Here is a description of some of the most important options, in the syntax with which they must be supplied to <code><a href="/docs/linux/man/1-scanimage/">scanimage</a></code>(1):</p>
 <dl>
-<dt><code>&#8211;frame &lt;n&gt;</code></dt>
+<dt><code>--frame &lt;n&gt;</code></dt>
 <dd>This option specifies which frame to operate on, if a motorized film strip feeder or APS adapter are used. The frame number <i>&lt;n&gt;</i> ranges from 1 to the number of frames available, which is sensed each time the backend is initialized (usually each time you start the frontend).</dd>
-<dt><code>&#8211;subframe &lt;x&gt;</code></dt>
+<dt><code>--subframe &lt;x&gt;</code></dt>
 <dd>This option shifts the scan window by the specified amount (default unit is mm).</dd>
-<dt><code>&#8211;infrared=yes/no</code></dt>
-<dd>If set to &quot;yes&quot;, the scanner will read the infrared channel, thus allowing defect removal in software. The infrared image is read during a second scan, with no options altered. The backend must not be restarted between the scans. If you use scanimage, perform a batch scan with <code>&#8211;batch-count=2</code> to obtain the IR information.</dd>
-<dt><code>&#8211;depth &lt;n&gt;</code></dt>
+<dt><code>--infrared=yes/no</code></dt>
+<dd>If set to &quot;yes&quot;, the scanner will read the infrared channel, thus allowing defect removal in software. The infrared image is read during a second scan, with no options altered. The backend must not be restarted between the scans. If you use scanimage, perform a batch scan with <code>--batch-count=2</code> to obtain the IR information.</dd>
+<dt><code>--depth &lt;n&gt;</code></dt>
 <dd>Here &lt;n&gt; can either be 8 or the maximum number of bits supported by the scanner (10, 12, or 14). It specifies whether or not the scanner reduces the scanned data to 8 bits before sending it to the backend. If 8 bits are used, some information and thus image quality is lost, but the amount of data is smaller compared to higher depths. Also, many imaging programs and image formats cannot handle depths greater than 8 bits.</dd>
-<dt><code>&#8211;autofocus</code></dt>
-<dd>Perform autofocus operation. Unless otherwise specified by the other options ( <code>&#8211;focus-on-centre</code> and friends), focusing is performed on the centre of the selected scan area.</dd>
-<dt><code>&#8211;ae-wb</code></dt>
-<dd>
-</dd><dt><code>&#8211;ae</code></dt>
-<dd>Perform a pre-scan to calculate exposure values automatically. <code>&#8211;ae-wb</code> will maintain the white balance, while <code>&#8211;ae</code> will adjust each channel separately.</dd>
-<dt><code>&#8211;exposure</code></dt>
+<dt><code>--autofocus</code></dt>
+<dd>Perform autofocus operation. Unless otherwise specified by the other options ( <code>--focus-on-centre</code> and friends), focusing is performed on the centre of the selected scan area.</dd>
+<dt><code>--ae-wb</code></dt>
+<dt><code>--ae</code></dt>
+<dd>Perform a pre-scan to calculate exposure values automatically. <code>--ae-wb</code> will maintain the white balance, while <code>--ae</code> will adjust each channel separately.</dd>
+<dt><code>--exposure</code></dt>
 <dd>Multiply all exposure times with this value. This allows exposure correction without modifying white balance.</dd>
-<dt><code>&#8211;load</code></dt>
+<dt><code>--load</code></dt>
 <dd>Load the next slide when using the slide loader (SF-200 bulk loader only).</dd>
-<dt><code>&#8211;eject</code></dt>
+<dt><code>--eject</code></dt>
 <dd>Eject the film strip or mounted slide when using the slide loader.</dd>
-<dt><code>&#8211;reset</code></dt>
-<dd>Reset scanner. The scanner will perform the same action as when power is turned on: it will eject the film strip (with the SF-200 bulk loader) and calibrate itself. Use this whenever the scanner refuses to load a film strip properly, as a result of which <code>&#8211;eject</code> does not work. </dd>
+<dt><code>--reset</code></dt>
+<dd>Reset scanner. The scanner will perform the same action as when power is turned on: it will eject the film strip (with the SF-200 bulk loader) and calibrate itself. Use this whenever the scanner refuses to load a film strip properly, as a result of which <code>--eject</code> does not work. </dd>
 </dl>
 <h2>Configuration File</h2>
 <p>The configuration file <i>/etc/sane.d/coolscan3.conf</i> specifies the device(s) that the backend will use. Owing to the nature of the supported connection types SCSI, USB, and IEEE 1394, the default configuration file supplied with the SANE distribution should work without being edited. </p>
@@ -84,6 +83,6 @@ LS-8000 ED IEEE 1394</pre>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/5-sane-scsi/">sane-scsi</a></code>(5), <code><a href="/docs/linux/man/5-sane-usb/">sane-usb</a></code>(5), <code><a href="/docs/linux/man/1-scanimage/">scanimage</a></code>(1), <code>xscanimage</code>(1), <code><a href="/docs/linux/man/1-xsane/">xsane</a></code>(1) </p>
 <h2>Bugs</h2>
-<p>Currently, the SANE protocol does not allow automatically updating options whenever the hardware changes. Thus the number of choices for the <code>&#8211;frame</code> option will be fixed when the backend is initialized (usually when the user runs the frontend). In particular, if there is no film strip in the automatic film strip feeder when the backend is initialized, the <code>&#8211;frame</code> option will not appear at all. Also, restarting the frontend after swapping film adapters is strongly recommended. Linux kernels prior to 2.4.19 had a patch that truncated INQUIRY data from IEEE 1394 scanners to 36 bytes, discarding vital information about the scanner. The IEEE 1394 models therefore only work with 2.4.19 or later. No real bugs currently known, please report any to the SANE developers&#8217; list. </p>
+<p>Currently, the SANE protocol does not allow automatically updating options whenever the hardware changes. Thus the number of choices for the <code>--frame</code> option will be fixed when the backend is initialized (usually when the user runs the frontend). In particular, if there is no film strip in the automatic film strip feeder when the backend is initialized, the <code>--frame</code> option will not appear at all. Also, restarting the frontend after swapping film adapters is strongly recommended. Linux kernels prior to 2.4.19 had a patch that truncated INQUIRY data from IEEE 1394 scanners to 36 bytes, discarding vital information about the scanner. The IEEE 1394 models therefore only work with 2.4.19 or later. No real bugs currently known, please report any to the SANE developers&#8217; list. </p>
 <h2>Authors</h2>
 <p>coolscan3 written by A. Zummo &lt;<i>a.zummo [at] towertech.it</i>&gt;, based heavily on coolscan2 written by Andr&aacute;s Major &lt;<i>andras [at] users.sourceforge.net</i>&gt;.</p>

@@ -20,16 +20,14 @@ description: "ibd2sdi – InnoDB utility for extracting serialized dictionary in
 <p> <code>ibd2sdi</code> performs an uncommitted read of SDI from the specified tablespace. Redo logs and undo logs are not accessed. </p>
 <p> Invoke the <code>ibd2sdi</code> utility like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 shell &gt; ibd2sdi[options] file_name1[file_name2 file_name3...]
 </code></pre>
 </dd></dl>
 <p> <code>ibd2sdi</code> supports multi-file tablespaces like the InnoDB system tablespace, but it cannot be run on more than one tablespace at a time. For multi-file tablespaces, specify each file: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>ibd2sdi ibdata1 ibdata2</code>
 </pre>
@@ -38,12 +36,10 @@ shell&gt; <code>ibd2sdi ibdata1 ibdata2</code>
 <p> <code>ibd2sdi</code> outputs SDI (containing id, type, and data fields) in JSON format. ibd2sdi Options </p>
 <p> <code>ibd2sdi</code> supports the following options: </p>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;help</code>, <code>-h</code> </dd>
+<dd> &bull; <code>--help</code>, <code>-h</code> </dd>
 <p> Displays command-line help. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 shell &gt; ibd2sdi&#8211; help<br/>
                 Usage :./<br/>
             ibd2sdi[-v][-c&lt;strict &#8211; check&gt;][-d&lt;dump file name&gt;][-n] filename1[filenames] See http : // dev.mysql.com/doc/refman/8.0/en/ibd2sdi.html for usage hints.<br/>
@@ -56,12 +52,10 @@ shell &gt; ibd2sdi&#8211; help<br/>
 </dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;version</code>, <code>-v</code> </dd>
+<dd> &bull; <code>--version</code>, <code>-v</code> </dd>
 <p> Displays MySQL version information. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>ibd2sdi --version</code>
 ibd2sdi  Ver 8.0.3-dmr for Linux on x86_64 (Source distribution)
@@ -69,36 +63,30 @@ ibd2sdi  Ver 8.0.3-dmr for Linux on x86_64 (Source distribution)
 </dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;debug[=</code><i>debug_options</i><code>]</code>, <code>-# [</code><i>debug_options</i><code>]</code> </dd>
+<dd> &bull; <code>--debug[=</code><i>debug_options</i><code>]</code>, <code>-# [</code><i>debug_options</i><code>]</code> </dd>
 <p> Prints a debug log. For debug options, refer to Section 29.5.4, &#8220;The DBUG Package&#8221;. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>ibd2sdi --debug=d:t /tmp/ibd2sdi.trace</code>
 </pre>
 </dd></dl>
 <p> This option is available only if MySQL was built using <code>WITH_DEBUG</code>. MySQL release binaries provided by Oracle are <i>not</i> built using this option.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;dump-file=</code>, <code>-d</code> </dd>
+<dd> &bull; <code>--dump-file=</code>, <code>-d</code> </dd>
 <p> Dumps serialized dictionary information (SDI) into the specified dump file. If a dump file is not specified, the tablespace SDI is dumped to stdout. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>ibd2sdi --dump-file=</code><i>file_name</i><code> ../data/test/t1.ibd</code>
 </pre>
 </dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;skip-data</code>, <code>-s</code> </dd>
+<dd> &bull; <code>--skip-data</code>, <code>-s</code> </dd>
 <p> Skips retrieval of data field values from the serialized dictionary information (SDI) and only retrieves the id and type field values, which are primary keys for SDI records. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 shell &gt; ibd2sdi&#8211; skip &#8211; data../ data / test / t1.ibd[&#8220;ibd2sdi&#8221;, {<br/>
     &#8220;type&#8221; : 1,<br/>
     &#8220;id&#8221; : 330<br/>
@@ -110,12 +98,10 @@ shell &gt; ibd2sdi&#8211; skip &#8211; data../ data / test / t1.ibd[&#8220;ibd2s
 </dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;id=</code><i>#</i>, <code>-i </code><i>#</i> </dd>
+<dd> &bull; <code>--id=</code><i>#</i>, <code>-i </code><i>#</i> </dd>
 <p> Retrieves serialized dictionary information (SDI) matching the specified table or tablespace object id. An object id is unique to the object type. Table and tablespace object IDs are also found in the id column of the mysql.tables and mysql.tablespace data dictionary tables. For information about data dictionary tables, see Section 14.1, &#8220;Data Dictionary Schema&#8221;. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 shell &gt; ibd2sdi&#8211; id = 7../ data / test / t1.ibd[&#8220;ibd2sdi&#8221;, {<br/>
     &#8220;type&#8221; : 2,<br/>
     &#8220;id&#8221; : 7,<br/>
@@ -144,12 +130,10 @@ shell &gt; ibd2sdi&#8211; id = 7../ data / test / t1.ibd[&#8220;ibd2sdi&#8221;, 
 </dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;type=</code><i>#</i>, <code>-t </code><i>#</i> </dd>
+<dd> &bull; <code>--type=</code><i>#</i>, <code>-t </code><i>#</i> </dd>
 <p> Retrieves serialized dictionary information (SDI) matching the specified object type. SDI is provided for table (type=1) and tablespace (type=2) objects. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 shell &gt; ibd2sdi-- type = 2../ data / test / t1.ibd["ibd2sdi", {
     "type" : 2,
@@ -180,45 +164,38 @@ shell &gt; ibd2sdi-- type = 2../ data / test / t1.ibd["ibd2sdi", {
 </dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;strict-check</code>, <code>-c</code> </dd>
+<dd> &bull; <code>--strict-check</code>, <code>-c</code> </dd>
 <p> Specifies a strict checksum algorithm for validating the checksum of pages that are read. Options include innodb, crc32, and none. </p>
 <p> In this example, the strict version of the innodb checksum algorithm is specified: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>ibd2sdi --strict-check=innodb ../data/test/t1.ibd</code>
 </pre>
 </dd></dl>
 <p> In this example, the strict version of crc32 checksum algorithm is specified: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>ibd2sdi -c crc32 ../data/test/t1.ibd</code>
 </pre>
 </dd></dl>
-<p> If you do not specify the <code>&#8211;strict-check</code> option, validation is performed against non-strict innodb, crc32 and none checksums.</dl>
+<p> If you do not specify the <code>--strict-check</code> option, validation is performed against non-strict innodb, crc32 and none checksums.</dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;no-check</code>, <code>-n</code> </dd>
+<dd> &bull; <code>--no-check</code>, <code>-n</code> </dd>
 <p> Skips checksum validation for pages that are read. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>ibd2sdi --no-check ../data/test/t1.ibd</code>
 </pre>
 </dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> &bull; <code>&#8211;pretty</code>, <code>-p</code> </dd>
+<dd> &bull; <code>--pretty</code>, <code>-p</code> </dd>
 <p> Outputs SDI data in JSON pretty print format. Enabled by default. If disabled, SDI is not human readable but is smaller in size. Use &#8211;skip-pretty to disable. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>ibd2sdi --skip-pretty ../data/test/t1.ibd</code>
 </pre>

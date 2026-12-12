@@ -38,8 +38,7 @@ description: "xmdomain.cfg – xm domain config file format"
 <pre> disk = [ &quot;stanza1&quot;, &quot;stanza2&quot;, ... ]</pre>
 <p>Each stanza has 3 terms, separated by commas, &#8220;backend-dev,frontend-dev,mode&#8221;.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>backend-dev</i></dt>
 <dd>The device in the backend domain that will be exported to the guest (frontend) domain. Supported formats include: </dd>
 <p> <i>phy:device</i> &#8211; export the physical device listed. The device can be in symbolic form, as in sda7, or as the hex major/minor number, as in 0x301 (which is hda1). </p>
@@ -50,30 +49,28 @@ description: "xmdomain.cfg – xm domain config file format"
 <dd>The access mode for the device. There are currently 2 valid options, <i>r</i> (read-only), <i>w</i> (read/write).</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>vif</code></dt>
 <dd>An array of virtual interface stanzas in the form: </dd>
 <pre> vif = [ &quot;stanza1&quot;, &quot;stanza2&quot;, ... ]</pre>
 <p>Each stanza specifies a set of <i>name = value</i> options separated by commas, in the form: &#8220;name1=value1, name2=value2, &#8230;&#8221; </p>
 <p> <code>OPTIONS</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>bridge</i></dt>
 <dd>The network bridge to be used for this device. This is especially needed if multiple bridges exist on the machine.</dd>
 <dt><i>mac</i></dt>
 <dd>The MAC address for the virtual interface. If mac is not specified, one will be randomly chosen by xen with the 00:16:3e vendor id prefix.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><code>vfb</code></dt>
 <dd>A virtual frame buffer stanza in the form: </dd>
 <pre> vfb = [ &quot;stanza&quot; ]</pre>
 <p>The stanza specifies a set of <i>name = value</i> options separated by commas, in the form: &#8220;name1=value1, name2=value2, &#8230;&#8221; </p>
 <p> <code>OPTIONS</code></p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>type</i></dt>
 <dd>There are currently two valid options: <i>vnc</i> starts a VNC server that lets you connect an external VNC viewer, and <i>sdl</i> starts an internal viewer.</dd>
 <dt><i>vncdisplay</i></dt>
@@ -90,7 +87,7 @@ description: "xmdomain.cfg – xm domain config file format"
 <dd>Authority file to use for the internal viewer, defaults to environment variable <i></i><i>XAUTHORITY</i><i></i>.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>Additional Options</h2>
 <p>The following options are also supported in the config file, though are far more rarely used.</p>

@@ -17,7 +17,7 @@ description: "groff – a short reference for the GNU roff language"
 <p>The roff language is line-oriented. There are only two kinds of lines, control lines and text lines. The control lines start with a control character, by default a period or a single quote all other lines are text lines. </p>
 <p> <code>Control lines</code> represent commands, optionally with arguments. They have the following syntax. The leading control character can be followed by a command name; arguments, if any, are separated by spaces (but not tab characters) from the command name and among themselves, for example, </p>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <p>For indentation, any number of space or tab characters can be inserted between the leading control character and the command name, but the control character must be on the first position of the line. </p>
 <p> <code>Text lines</code> represent the parts that is printed. They can be modified by escape sequences, which are recognized by a leading backslash These are in-line or even in-word formatting elements or functions. Some of these take arguments separated by single quotes others are regulated by a length encoding introduced by an open parenthesis or enclosed in brackets and </p>
 <p>The roff language provides flexible instruments for writing language extension, such as macros. When interpreting macro definitions, the roff system enters a special operating mode, called the <code>copy mode</code>. </p>
@@ -87,7 +87,7 @@ description: "groff – a short reference for the GNU roff language"
 <p> A <code>numerical value</code> is a signed or unsigned integer or float with or without an appended scaling indicator. A <code>scaling indicator</code> is a one-character abbreviation for a unit of measurement. A number followed by a scaling indicator signifies a size value. By default, numerical values do not have a scaling indicator, i.e., they are normal numbers. </p>
 <p>The <i>roff</i> language defines the following scaling indicators. </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>c</code></dt>
 <dd> <p> centimeter </p>
@@ -125,7 +125,7 @@ description: "groff – a short reference for the GNU roff language"
 </dl>
 <p> <code>Numerical expressions</code> are combinations of the numerical values defined above with the following arithmetical operators already defined in classical troff. </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>+</code></dt>
 <dd> <p> Addition </p>
@@ -178,7 +178,7 @@ description: "groff – a short reference for the GNU roff language"
 </dl>
 <p>Moreover, <i>groff</i> added the following operators for numerical expressions: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt> e1/&gt;?,e2 </dt>
 <dd> <p> The maximum of <i>e1</i> and <i>e2</i>. </p>
@@ -194,7 +194,7 @@ description: "groff – a short reference for the GNU roff language"
 <h2>CONDITIONS</h2>
 <p> <code>Conditions</code> occur in tests raised by the <code>if</code> , <code>ie</code> , and the <code>while</code> requests. The following table characterizes the different types of conditions. </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>N</i></dt>
 <dd> <p> A numerical expression <i>N</i> yields true if its value is greater than~0. </p>
@@ -246,7 +246,7 @@ description: "groff – a short reference for the GNU roff language"
 <p>Some requests have optional arguments with a different behaviour. Not all of these details are outlined here. Refer to the <i>groff</i> Texinfo manual and <code><a href="/docs/linux/man/7-groff_diff/">groff_diff</a></code>(7) for all details. </p>
 <p>In the following request specifications, most argument names were chosen to be descriptive. Only the following denotations need clarification. </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>c</i></dt>
 <dd> <p> denotes a single character. </p>
@@ -1090,7 +1090,7 @@ description: "groff – a short reference for the GNU roff language"
 <p>Common special characters are predefined by escape sequences of the form <code>\(</code><i>xy</i> with characters <i>x</i> and <i>y</i>. In <i>groff</i>, it is also possible to use the writing <code>\[</code><i>xy</i><code>]</code> as well. </p>
 <p>Some of these special characters exist in the usual font while most of them are only available in the special font. Below you can see a small selection of the most important glyphs; a complete list can be found in <code><a href="/docs/linux/man/7-groff_char/">groff_char</a></code>(7). </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> Dollar <code>$</code> </p>
  </dd>

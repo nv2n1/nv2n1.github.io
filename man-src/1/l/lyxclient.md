@@ -16,10 +16,8 @@ description: "lyxclient – send commands to a running LyX editor"
 <h2>SERVER IDENTIFICATION OPTIONS</h2>
 <p> <code>lyxclient</code> must first identify to which server (i.e. a running LyX) commands are to be sent. The following options are used to specify the server.</p>
 <dl>
-<dt>
-</dt><dt><code>-p</code><i> pid</i></dt>
-<dd>
-</dd><dd> specify the <i>pid</i> of the running LyX process to which <code>lyxclient</code> should send commands.</dd>
+<dt><code>-p</code><i> pid</i></dt>
+<dd> specify the <i>pid</i> of the running LyX process to which <code>lyxclient</code> should send commands.</dd>
 <dt><code>-a</code><i> socket_address</i></dt>
 <dd> specify explicitly which socket special file should be used. These special files are located inside lyx_tmpdir&lt;lyx_pid&gt;&lt;hash&gt;, in the temporary directory. There is one per running LyX process.</dd>
 <dt><code>-t</code><i> tmp_dir</i></dt>

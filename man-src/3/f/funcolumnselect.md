@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-funcolumnselect/"
 description: "FunColumnSelect – select Funtools columns"
 ---
 
-<p> <code>FunColumnSelect &#8211; select Funtools columns</code></p>
+<p> <code>FunColumnSelect -- select Funtools columns</code></p>
 <h2>SYNOPSIS</h2>
 <pre><code>
 #include &lt;funtools.h&gt;
@@ -50,8 +50,7 @@ description: "FunColumnSelect – select Funtools columns"
 <dd> D: 64-bit float</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The syntax used is similar to that which defines the TFORM parameter in FITS binary tables. That is, a numeric repeat value can precede the type character, so that &#8220;10I&#8221; means a vector of 10 short ints, &#8220;E&#8221; means a single precision float, etc. Note that the column value from the input file will be converted to the specified data type as the data is read by <i>FunTableRowGet()</i>. </p>
 <p> [ A short digression regarding bit-fields: Special attention is required when reading or writing the FITS bit-field type (&#8220;X&#8221;). Bit-fields almost always have a numeric repeat character preceding the &#8216;X&#8217; specification. Usually this value is a multiple of 8 so that bit-fields fit into an integral number of bytes. For all cases, the byte size of the bit-field B is (N+7)/8, where N is the numeric repeat character. </p>
 <p> A bit-field is most easily declared in the user struct as an array of type char of size B as defined above. In this case, bytes are simply moved from the file to the user space. If, instead, a short or int scalar or array is used, then the algorithm for reading the bit-field into the user space depends on the size of the data type used along with the value of the repeat character. That is, if the user data size is equal to the byte size of the bit-field, then the data is simply moved (possibly with endian-based byte-swapping) from one to the other. If, on the other hand, the data storage is larger than the bit-field size, then a data type cast conversion is performed to move parts of the bit-field into elements of the array. Examples will help make this clear:</p>
@@ -70,8 +69,7 @@ description: "FunColumnSelect – select Funtools columns"
 <dd> If the file contains a 16X bit-field and user space specifies a 4J int array[4], then the results are undetermined.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> For all user data types larger than char, the bit-field is byte-swapped as necessary to convert to native format, so that bits in the resulting data in user space can be tested, masked, etc. in the same way regardless of platform.] </p>
 <p> In addition to setting data type and size, the <code>type</code> specification allows a few ancillary parameters to be set, using the full syntax for <code>type</code>: </p>
 <p>[@][n]&lt;type&gt;[[[&#8216;B&#8217;] poff]][:[tlmin[:tlmax[:binsiz]]]]</p>
@@ -114,8 +112,7 @@ FunColumnSelect(fun, sizeof(EventRec), NULL,<br/>
 <dd> atb20: a short int which is at byte offset 20 of another allocated array</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> In this way, several columns can be specified, all of which are in a single array. <code>NB</code>: it is the programmer&#8217;s responsibility to ensure that specification of a positive value for poff does not point past the end of valid data.</dd></dl>
 <dt>*</dt>
 <dd> <code>read/write mode</code>: &#8220;r&#8221; means that the column is read from an input file into user space by <i>FunTableRowGet()</i>, &#8220;w&#8221; means that the column is written to an output file. Both can specified at the same time.</dd>
@@ -185,7 +182,7 @@ while ((ebuf = (Ev)FunTableRowGet(fun, NULL, MAXROW, NULL, &amp;got))) {<br/>
 <p> Standard applications will call <i>FunColumnSelect()</i> to define user columns. However, if this routine is not called, the default behavior is to transfer all input columns into user space. For this purpose a default record structure is defined such that each data element is properly aligned on a valid data type boundary. This mechanism is used by programs such as fundisp and funtable to process columns without needing to know the specific names of those columns. It is not anticipated that users will need such capabilities (contact us if you do!) </p>
 <p> By default, <i>FunColumnSelect()</i> reads/writes rows to/from an &#8220;array of structs&#8221;, where each struct contains the column values for a single row of the table. This means that the returned values for a given column are not contiguous. You can set up the IO to return a &#8220;struct of arrays&#8221; so that each of the returned columns are contiguous by specifying <code>org=structofarrays</code> (abbreviation: <code>org=soa</code>) in the plist. (The default case is <code>org=arrayofstructs</code> or <code>org=aos</code>.) </p>
 <p> For example, the default setup to retrieve rows from a table would be to define a record structure for a single event and then call<br/>
-&nbsp;<wbr><i>FunColumnSelect()</i> as follows: </p>
+&nbsp;<i>FunColumnSelect()</i> as follows: </p>
 <p>typedef struct evstruct {<br/>
     short region;<br/>
     double x, y;<br/>

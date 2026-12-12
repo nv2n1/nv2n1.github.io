@@ -48,8 +48,7 @@ description: "init_mib, add_mibdir, init_mib_internals, add_module_replacement, 
 <h3>Reading and Parsing MIBs</h3>
 <p> <code>add_module_replacement</code> can be used to allow new MIB modules to obsolete older ones, without needing to amend the imports clauses of other modules. It takes the names of the old and new modules, together with an indication of which portions of the old module are affected.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <table>
 <tr VALIGN=top>
 <td><code>tag </code></td>

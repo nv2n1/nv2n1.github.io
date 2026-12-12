@@ -15,7 +15,7 @@ description: "opt – LLVM optimizer"
 <p> The <code>opt</code> command is the modular LLVM optimizer and analyzer. It takes LLVM source files as input, runs the specified optimizations or analyses on it, and then outputs the optimized file or the analysis results. The function of <code>opt</code> depends on whether the <i>-analyze</i> option is given. </p>
 <p> When <i>-analyze</i> is specified, <code>opt</code> performs various analyses of the input source. It will usually print the results on standard output, but in a few cases, it will print output to standard error or generate a file with the analysis output, which is usually done when the output is meant for another program. </p>
 <p> While <i>-analyze</i> is <i>not</i> given, <code>opt</code> attempts to produce an optimized output file. The optimizations available via <code>opt</code> depend upon what libraries were linked into it as well as any additional libraries that have been loaded with the <i>-load</i> option. Use the <i>-help</i> option to determine what optimizations you can use. </p>
-<p> If <code>filename</code> is omitted from the command line or is "<code>&#8211;</code>", <code>opt</code> reads its input from standard input. Inputs can be in either the LLVM assembly language format (<code>.ll</code>) or the LLVM bitcode format (<code>.bc</code>). </p>
+<p> If <code>filename</code> is omitted from the command line or is "<code>--</code>", <code>opt</code> reads its input from standard input. Inputs can be in either the LLVM assembly language format (<code>.ll</code>) or the LLVM bitcode format (<code>.bc</code>). </p>
 <p> If an output filename is not specified with the <i>-o</i> option, <code>opt</code> writes its output to the standard output.</p>
 <h2>OPTIONS</h2>
 <dl>

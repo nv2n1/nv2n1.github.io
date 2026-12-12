@@ -185,8 +185,7 @@ description: "XmSimpleSpinBox — a simple SpinBox widget class"
 <dt><code>XmNarrowLayout</code></dt>
 <dd>Specifies the style and position of the SpinBox arrows. The following values are supported:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>XmARROWS_FLAT_BEGINNING</dt>
 <dd>The arrows are placed side by side to the right of the TextField.</dd>
 <dt>XmARROWS_FLAT_END</dt>
@@ -201,8 +200,7 @@ description: "XmSimpleSpinBox — a simple SpinBox widget class"
 <dt><code>XmNarrowSensitivity</code></dt>
 <dd>Specifies the sensitivity of the arrows in the XmSimpleSpinBox. The following values are supported:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>XmARROWS_SENSITIVE</dt>
 <dd>Both arrows are active to user selection.</dd>
 <dt>XmARROWS_DECREMENT_SENSITIVE</dt>
@@ -240,8 +238,7 @@ description: "XmSimpleSpinBox — a simple SpinBox widget class"
 <dt><code>XmNspinBoxChildType</code></dt>
 <dd>Specifies the style of the XmSimpleSpinBox. The following values are supported:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>XmSTRING</dt>
 <dd>The child is a string value that is specified through the <code>XmNvalues</code> resource and incremented and decremented by changing the <code>XmNposition</code> resource.</dd>
 <dt>XmNUMERIC</dt>

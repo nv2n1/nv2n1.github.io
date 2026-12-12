@@ -26,7 +26,7 @@ description: "slasda.f –"
  compact form.
  A related subroutine, SLASD0, computes the singular values and
  the singular vectors in explicit form.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>ICOMPQ</i> </dd>
@@ -153,7 +153,7 @@ description: "slasda.f –"
  = 0: successful exit.
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.
  &gt; 0: if INFO = 1, a singular value did not converge</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

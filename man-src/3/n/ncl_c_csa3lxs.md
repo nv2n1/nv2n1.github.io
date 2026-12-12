@@ -4,6 +4,7 @@ name: "ncl_c_csa3lxs"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_csa3lxs/"
+description: "c_csa3lxs - cubic spline approximation, expanded entry for three-dimensional input, list output"
 ---
 
 c_csa3lxs - cubic spline approximation, expanded entry for three-dimensional input, list output

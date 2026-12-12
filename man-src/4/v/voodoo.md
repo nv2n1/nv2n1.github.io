@@ -12,7 +12,7 @@ description: "voodoo – Voodoo video driver"
 <pre><code>Section N'34'DeviceN'34'</code>
 <code> Identifier N'34'</code><i>devname</i><code>N'34'</code>
 <code> Driver N'34'voodooN'34'</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>voodoo </code> is an Xorg driver for Voodoo 1 and Voodoo 2 series video adapters. On the Voodoo 1 the driver uses a shadow buffer in system memory as the video adapter has only 3D acceleration. Selected portions of the shadow framebuffer are copied out to the Voodoo board at the right time. Because of this, the speed of the driver is very dependent on the CPU. Processors nowadays are actually rather fast at moving data so we get very good speed anyway as the shadow framebuffer is in cached RAM. </p>

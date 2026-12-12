@@ -15,8 +15,7 @@ description: "forward – email forwarding information file"
 <p> Users should avoid editing directly the <code>.forward</code> file to prevent delivery failures from occurring if a message arrives while the file is not fully written. The best option is to use a temporary file and use the <code><a href="/docs/linux/man/1-mv/">mv</a></code>(1) command to atomically overwrite the former <code>.forward</code>. Alternatively, setting the <code>sticky</code>(8) bit on the home directory will cause the <code>.forward</code> lookup to return a temporary failure, causing mails to be deferred.</p>
 <h2>Files</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>~/.forward</code></dt>
 <dd>Email forwarding information.</dd></dl>
 </dl>

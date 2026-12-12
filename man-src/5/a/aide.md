@@ -50,7 +50,7 @@ description: "aide.conf – The configuration file for Advanced Intrusion Detect
 <p>aide supports three types of selection lines (regular, negative, equals) Lines beginning with &quot;/&quot; are regular selection lines. Lines beginning with &quot;=&quot; are equals selection lines. And lines beginning with &quot;!&quot; are negative selection lines. The string following the first character is taken as a regular expression matching to a complete filename, including the path. In a regular selection rule the &quot;/&quot; is included in the regular expression. Following the regular expression is a group definition as explained above. See EXAMPLES and doc/aide.conf for examples. </p>
 <p> More in-depth discussion of the selection algorithm can be found in the aide manual.</p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>Macro Lines</h2>
 <dl>
 <dt>@@define <code>VAR</code> <code>val</code></dt>
@@ -73,8 +73,7 @@ description: "aide.conf – The configuration file for Advanced Intrusion Detect
 <p>Urls can be one of the following. Input urls cannot be used as outputs and vice versa.</p>
 <dl>
 <dt>stdout</dt>
-<dd>
-</dd><dt>stderr</dt>
+<dt>stderr</dt>
 <dd>Output is sent to stdout,stderr respectively.</dd>
 <dt>stdin</dt>
 <dd>Input is read from stdin.</dd>
@@ -84,79 +83,47 @@ description: "aide.conf – The configuration file for Advanced Intrusion Detect
 <dd>Input is read from filedescriptor <code>number</code> or output is written to <code>number</code>.</dd></dl>
 <h2>Default Groups</h2>
 <dl>
-<dt>p:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>permissions</dt>
-<dd>
-</dd><dt>i:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>inode</dt>
-<dd>
-</dd><dt>l:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>link name</dt>
-<dd>
-</dd><dt>n:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>number of links</dt>
-<dd>
-</dd><dt>u:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>user</dt>
-<dd>
-</dd><dt>g:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>group</dt>
-<dd>
-</dd><dt>s:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>size</dt>
-<dd>
-</dd><dt>m:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>mtime</dt>
-<dd>
-</dd><dt>a:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>atime</dt>
-<dd>
-</dd><dt>c:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ctime</dt>
-<dd>
-</dd><dt>S:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>check for growing size</dt>
-<dd>
-</dd><dt>I:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ignore changed filename</dt>
-<dd>
-</dd><dt>ANF:<tt>&nbsp;<wbr>&nbsp;<wbr></tt>allow new files</dt>
-<dd>
-</dd><dt>ARF:<tt>&nbsp;<wbr>&nbsp;<wbr></tt>allow removed files</dt>
-<dd>
-</dd><dt>md5:<tt>&nbsp;<wbr>&nbsp;<wbr></tt>md5 checksum</dt>
-<dd>
-</dd><dt>sha1: sha1 checksum</dt>
-<dd>
-</dd><dt>sha256: sha256 checksum</dt>
-<dd>
-</dd><dt>sha512: sha512 checksum</dt>
-<dd>
-</dd><dt>rmd160: rmd160 checksum</dt>
-<dd>
-</dd><dt>tiger: tiger checksum</dt>
-<dd>
-</dd><dt>haval: haval checksum</dt>
-<dd>
-</dd><dt>crc32:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>crc32 checksum</dt>
-<dd>
-</dd><dt>R:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>p+i+l+n+u+g+s+m+c+md5</dt>
-<dd>
-</dd><dt>L:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>p+i+l+n+u+g</dt>
-<dd>
-</dd><dt>E:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Empty group</dt>
-<dd>
-</dd><dt>&gt;:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Growing logfile p+l+u+g+i+n+S</dt>
-<dd>
-</dd><dt>And also the following if you have mhash support enabled</dt>
-<dd>
-</dd><dt>gost: gost checksum</dt>
-<dd>
-</dd><dt>whirlpool: whirlpool checksum</dt>
-<dd>
-</dd><dt>The followingg is available when explicitly enabled using configure</dt>
-<dd>
-</dd><dt>acl: access control list</dt>
-<dd>
-</dd><dt>selinux: selinux attributes</dt>
-<dd>
-</dd><dt>xattr: extended attributes</dt>
-<dd></dd></dl>
+<dt>p:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>permissions</dt>
+<dt>i:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>inode</dt>
+<dt>l:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>link name</dt>
+<dt>n:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>number of links</dt>
+<dt>u:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>user</dt>
+<dt>g:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>group</dt>
+<dt>s:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>size</dt>
+<dt>m:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>mtime</dt>
+<dt>a:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>atime</dt>
+<dt>c:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>ctime</dt>
+<dt>S:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>check for growing size</dt>
+<dt>I:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>ignore changed filename</dt>
+<dt>ANF:<tt>&nbsp;&nbsp;</tt>allow new files</dt>
+<dt>ARF:<tt>&nbsp;&nbsp;</tt>allow removed files</dt>
+<dt>md5:<tt>&nbsp;&nbsp;</tt>md5 checksum</dt>
+<dt>sha1: sha1 checksum</dt>
+<dt>sha256: sha256 checksum</dt>
+<dt>sha512: sha512 checksum</dt>
+<dt>rmd160: rmd160 checksum</dt>
+<dt>tiger: tiger checksum</dt>
+<dt>haval: haval checksum</dt>
+<dt>crc32:<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>crc32 checksum</dt>
+<dt>R:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>p+i+l+n+u+g+s+m+c+md5</dt>
+<dt>L:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>p+i+l+n+u+g</dt>
+<dt>E:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Empty group</dt>
+<dt>&gt;:<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>Growing logfile p+l+u+g+i+n+S</dt>
+<dt>And also the following if you have mhash support enabled</dt>
+<dt>gost: gost checksum</dt>
+<dt>whirlpool: whirlpool checksum</dt>
+<dt>The followingg is available when explicitly enabled using configure</dt>
+<dt>acl: access control list</dt>
+<dt>selinux: selinux attributes</dt>
+<dt>xattr: extended attributes</dt>
+</dl>
 <p> Please note that &#8216;I&#8217; and &#8216;c&#8217; are incompatible. When the name of a file<br/>
  is changed, it&#8217;s ctime is updated as well. When you put &#8216;c&#8217; and &#8216;I&#8217; in the same rule the, a changed ctime is silently ignored. </p>
 <p> When &#8216;ANF&#8217; is used, new files are added to the new database, but are ignored in the report. </p>
 <p> When &#8216;ARF&#8217; is used, files missing on disk are omitted from the new database, but are ignored in the report.</p>
 <h2>Examples</h2>
 <dl>
-<dd><code>/<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>R</code></dd></dl>
+<dd><code>/<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>R</code></dd></dl>
 <p> This adds all files on your machine to the database. This is one line<br/>
  is a fully qualified configuration file.</p>
 <dl>

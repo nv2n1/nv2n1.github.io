@@ -60,8 +60,8 @@ globus_xio_server_accept(&amp;handle, server);</pre>
 <dd>void * callback_arg</dd></dl>
 <h2>Data Descriptor</h2>
 <p>The data descriptor ADT gives the user a means of attaching/extracting meta data to a read or write operation. </p>
-<p>&nbsp;<wbr>Things like offset, out of band message, and other driver specific meta data are contained in the data descriptor. </p>
-<p>&nbsp;<wbr>Data descriptors are passed to globus_xio in&nbsp;<wbr><code>globus_xio_read()</code>&nbsp;<wbr>and&nbsp;<wbr><code>globus_xio_write()</code>. Within the globus_xio framework it is acceptable to pass NULL instead of a valid data_descriptor, </p>
+<p>&nbsp;Things like offset, out of band message, and other driver specific meta data are contained in the data descriptor. </p>
+<p>&nbsp;Data descriptors are passed to globus_xio in&nbsp;<code>globus_xio_read()</code>&nbsp;and&nbsp;<code>globus_xio_write()</code>. Within the globus_xio framework it is acceptable to pass NULL instead of a valid data_descriptor, </p>
 <p> Example: </p>
 <pre>globus_xio_data_descriptor_init(&amp;desc);
 globus_xio_data_descriptor_cntl(desc, 

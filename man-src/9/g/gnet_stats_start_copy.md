@@ -4,6 +4,7 @@ name: "gnet_stats_start_copy"
 section: "9"
 letter: "g"
 url: "/docs/linux/man/9-gnet_stats_start_copy/"
+description: "gnet_stats_start_copy - start dumping procedure in compatibility mode"
 ---
 
 gnet_stats_start_copy - start dumping procedure in compatibility mode
@@ -15,7 +16,7 @@ gnet_stats_start_copy - start dumping procedure in compatibility mode
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>socket buffer to put statistics TLVs into</dd></dl>
+<dl><dd>socket buffer to put statistics TLVs into</dd></dl>
  
 
  <i>type</i>

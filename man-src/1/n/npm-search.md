@@ -11,15 +11,14 @@ description: "npm-search – Search for packages"
 <p> <code>npm-search</code> &#8211; Search for packages </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm search[-l | --long][--json][--parseable][--no - description][search terms...] aliases : s, se, find
 </code></pre>
 </dd></dl>
 <h3>Description</h3>
 <p> Search the registry for packages matching the search terms. <code>npm search</code> performs a linear, incremental, lexically-ordered search through package metadata for all files in the registry. If color is enabled, it will further highlight the matches in the results. </p>
-<p> Additionally, using the <code>&#8211;searchopts</code> and <code>&#8211;searchexclude</code> options paired with more search terms will respectively include and exclude further patterns. The main difference between <code>&#8211;searchopts</code> and the standard search terms is that the former does not highlight results in the output and can be used for more fine-grained filtering. Additionally, both of these can be added to <code>.npmrc</code> for default search filtering behavior. </p>
+<p> Additionally, using the <code>--searchopts</code> and <code>--searchexclude</code> options paired with more search terms will respectively include and exclude further patterns. The main difference between <code>--searchopts</code> and the standard search terms is that the former does not highlight results in the output and can be used for more fine-grained filtering. Additionally, both of these can be added to <code>.npmrc</code> for default search filtering behavior. </p>
 <p> Search also allows targeting of maintainers in search results, by prefixing their npm username with <code>=</code>. </p>
 <p> If a term starts with <code>/</code>, then it&#8217;s interpreted as a regular expression and supports standard JavaScript RegExp syntax. A trailing <code>/</code> will be ignored in this case. (Note that many regular expression characters must be escaped or quoted in most shells.)</p>
 <h3>A Note on caching</h3>
@@ -33,7 +32,7 @@ npm search[-l | --long][--json][--parseable][--no - description][search terms...
 <dd> Type: Boolean </dd>
 </dl>
 </dl>
-<p> Used as <code>&#8211;no-description</code>, disables search matching in package descriptions and suppresses display of that field in results.</p>
+<p> Used as <code>--no-description</code>, disables search matching in package descriptions and suppresses display of that field in results.</p>
 <h3>json</h3>
 <dl>
 <dl>

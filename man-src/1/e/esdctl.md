@@ -5,6 +5,7 @@ name: "esdctl"
 section: "1"
 letter: "e"
 url: "/docs/linux/man/1-esdctl/"
+description: "esdctl - The Enlightened Sound Daemon"
 ---
 
 esdctl - The Enlightened Sound Daemon 

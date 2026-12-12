@@ -4,6 +4,7 @@ name: "skb_queue_head"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_queue_head/"
+description: "skb_queue_head - queue a buffer at the list head"
 ---
 
 skb_queue_head - queue a buffer at the list head
@@ -15,7 +16,7 @@ skb_queue_head - queue a buffer at the list head
 <h2>Arguments</h2>
 
 <i>list</i>
-<dl><dd></dd><dd>list to use</dd></dl>
+<dl><dd>list to use</dd></dl>
  
 
  <i>newsk</i>

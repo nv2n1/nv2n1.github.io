@@ -5,6 +5,7 @@ name: "qemu-kvm"
 section: "1"
 letter: "q"
 url: "/docs/linux/man/1-qemu-kvm/"
+description: "qemu-doc - QEMU Emulator User Documentation"
 ---
 
 qemu-doc - QEMU Emulator User Documentation 
@@ -121,8 +122,7 @@ qemu-doc - QEMU Emulator User Documentation
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  You can open an image using pre-opened file descriptors from an fd set: 
  <pre>
         qemu-kvm
@@ -214,16 +214,12 @@ qemu-doc - QEMU Emulator User Documentation
  Block device options:
 <dl>
 <dt><b>-fda</b> <i>file</i>
-</dt><dd>
-</dd><dt><b>-fdb</b> <i>file</i>
+</dt><dt><b>-fdb</b> <i>file</i>
 </dt><dd> Use <i>file</i> as floppy disk 0/1 image. You can use the host floppy by using <i>/dev/fd0</i> as filename.
 </dd><dt><b>-hda</b> <i>file</i>
-</dt><dd>
-</dd><dt><b>-hdb</b> <i>file</i>
-</dt><dd>
-</dd><dt><b>-hdc</b> <i>file</i>
-</dt><dd>
-</dd><dt><b>-hdd</b> <i>file</i>
+</dt><dt><b>-hdb</b> <i>file</i>
+</dt><dt><b>-hdc</b> <i>file</i>
+</dt><dt><b>-hdd</b> <i>file</i>
 </dt><dd> Use <i>file</i> as hard disk 0, 1, 2 or 3 image.
 </dd><dt><b>-cdrom</b> <i>file</i>
 </dt><dd> Use <i>file</i> as CD-ROM image (you cannot use <b>-hdc</b> and <b>-cdrom</b> at the same time). You can use the host CD-ROM by using <i>/dev/cdrom</i> as filename.
@@ -267,8 +263,7 @@ qemu-doc - QEMU Emulator User Documentation
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  By default, the <b>cache=writeback</b> mode is used. It will report data writes as completed as soon as the data is present in the host page cache. This is safe as long as your guest OS makes sure to correctly flush disk caches where needed. If your guest OS does not handle volatile disk write caches correctly and your host crashes or loses power, then the guest may experience data corruption. 
  For such guests, you should consider using <b>cache=writethrough</b>. This means that the host page cache will be used to read and write data, but write notification will be sent to the guest only after QEMU has made sure to flush each write to the disk. Be aware that this has a major impact on performance. 
  The host page cache can be avoided entirely with <b>cache=none</b>. This will attempt to do disk IO directly to the guest's memory. QEMU may still perform an internal copy of the data. Note that this is considered a writeback mode and the guest OS must handle the disk write cache correctly in order to avoid data corruption on host crashes. 
@@ -352,8 +347,7 @@ qemu-doc - QEMU Emulator User Documentation
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  -fsdev option is used along with -device driver ``virtio-9p-pci''.</dd></dl>
 
 <dt><b>-device virtio-9p-pci,fsdev=</b><i>id</i><b>,mount_tag=</b><i>mount_tag</i>
@@ -471,8 +465,7 @@ qemu-doc - QEMU Emulator User Documentation
 </dd><dt><b>addr=&lt;addr&gt;</b>
 </dt><dd> Set the IP address spice is listening on. Default is any address.
 </dd><dt><b>ipv4</b>
-</dt><dd>
-</dd><dt><b>ipv6</b>
+</dt><dt><b>ipv6</b>
 </dt><dd> Force using the specified IP version.
 </dd><dt><b>password=&lt;secret&gt;</b>
 </dt><dd> Set the password you need to authenticate.
@@ -487,26 +480,20 @@ qemu-doc - QEMU Emulator User Documentation
 </dd><dt><b>x509-dir=&lt;dir&gt;</b>
 </dt><dd> Set the x509 file directory. Expects same filenames as -vnc <tt>$display</tt>,x509=$dir
 </dd><dt><b>x509-key-file=&lt;file&gt;</b>
-</dt><dd>
-</dd><dt><b>x509-key-password=&lt;file&gt;</b>
-</dt><dd>
-</dd><dt><b>x509-cert-file=&lt;file&gt;</b>
-</dt><dd>
-</dd><dt><b>x509-cacert-file=&lt;file&gt;</b>
-</dt><dd>
-</dd><dt><b>x509-dh-key-file=&lt;file&gt;</b>
+</dt><dt><b>x509-key-password=&lt;file&gt;</b>
+</dt><dt><b>x509-cert-file=&lt;file&gt;</b>
+</dt><dt><b>x509-cacert-file=&lt;file&gt;</b>
+</dt><dt><b>x509-dh-key-file=&lt;file&gt;</b>
 </dt><dd> The x509 file names can also be configured individually.
 </dd><dt><b>tls-ciphers=&lt;list&gt;</b>
 </dt><dd> Specify which ciphers to use.
 </dd><dt><b>tls-channel=[main|display|cursor|inputs|record|playback]</b>
-</dt><dd>
-</dd><dt><b>plaintext-channel=[main|display|cursor|inputs|record|playback]</b>
+</dt><dt><b>plaintext-channel=[main|display|cursor|inputs|record|playback]</b>
 </dt><dd> Force specific channel to be used with or without TLS encryption. The options can be specified multiple times to configure multiple channels. The special name ``default'' can be used to set the default mode. For channels which are not explicitly forced into one mode the spice client is allowed to pick tls/plaintext as he pleases.
 </dd><dt><b>image-compression=[auto_glz|auto_lz|quic|glz|lz|off]</b>
 </dt><dd> Configure image compression (lossless). Default is auto_glz.
 </dd><dt><b>jpeg-wan-compression=[auto|never|always]</b>
-</dt><dd>
-</dd><dt><b>zlib-glz-wan-compression=[auto|never|always]</b>
+</dt><dt><b>zlib-glz-wan-compression=[auto|never|always]</b>
 </dt><dd> Configure wan image compression (lossy for slow links). Default is auto.
 </dd><dt><b>streaming-video=[off|all|filter]</b>
 </dt><dd> Configure video stream detection. Default is filter.
@@ -561,8 +548,7 @@ qemu-doc - QEMU Emulator User Documentation
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Following the <i>display</i> value there may be one or more <i>option</i> flags separated by commas. Valid options are
 </dd><dl>
 <dt><b>reverse</b>
@@ -620,16 +606,14 @@ qemu-doc - QEMU Emulator User Documentation
 <dt><b>-net nic[,vlan=</b><i>n</i><b>][,macaddr=</b><i>mac</i><b>][,model=</b><i>type</i><b>] [,name=</b><i>name</i><b>][,addr=</b><i>addr</i><b>][,vectors=</b><i>v</i><b>]</b>
 </dt><dd> Create a new Network Interface Card and connect it to VLAN <i>n</i> (<i>n</i> = 0 is the default). The NIC is an e1000 by default on the PC target. Optionally, the MAC address can be changed to <i>mac</i>, the device address set to <i>addr</i> (PCI cards only), and a <i>name</i> can be assigned for use in monitor commands. Optionally, for PCI cards, you can specify the number <i>v</i> of MSI-X vectors that the card should have; this option currently only affects virtio cards; set <i>v</i> = 0 to disable MSI-X. If no <b>-net</b> option is specified, a single NIC is created. QEMU can emulate several different models of network card. Valid values for <i>type</i> are <tt>&quot;virtio&quot;</tt>, <tt>&quot;i82551&quot;</tt>, <tt>&quot;i82557b&quot;</tt>, <tt>&quot;i82559er&quot;</tt>, <tt>&quot;ne2k_pci&quot;</tt>, <tt>&quot;ne2k_isa&quot;</tt>, <tt>&quot;pcnet&quot;</tt>, <tt>&quot;rtl8139&quot;</tt>, <tt>&quot;e1000&quot;</tt>, <tt>&quot;smc91c111&quot;</tt>, <tt>&quot;lance&quot;</tt> and <tt>&quot;mcf_fec&quot;</tt>. Not all devices are supported on all targets. Use <tt>&quot;-net nic,model=help&quot;</tt> for a list of available devices for your target.
 </dd><dt><b>-netdev user,id=</b><i>id</i><b>[,</b><i>option</i><b>][,</b><i>option</i><b>][,...]</b>
-</dt><dd>
-</dd><dt><b>-net user[,</b><i>option</i><b>][,</b><i>option</i><b>][,...]</b>
+</dt><dt><b>-net user[,</b><i>option</i><b>][,</b><i>option</i><b>][,...]</b>
 </dt><dd> Use the user mode network stack which requires no administrator privilege to run. Valid options are:
 </dd><dl>
 <dl>
 <dt><b>vlan=</b><i>n</i>
 </dt><dd> Connect user mode stack to VLAN <i>n</i> (<i>n</i> = 0 is the default).
 </dd><dt><b>id=</b><i>id</i>
-</dt><dd>
-</dd><dt><b>name=</b><i>name</i>
+</dt><dt><b>name=</b><i>name</i>
 </dt><dd> Assign symbolic name for use in monitor commands.
 </dd><dt><b>net=</b><i>addr</i><b>[/</b><i>mask</i><b>]</b>
 </dt><dd> Set IP network address the guest will see. Optionally specify the netmask, either in the form a.b.c.d or as number of valid top-most bits. Default is 10.0.2.0/24.
@@ -683,8 +667,7 @@ qemu-doc - QEMU Emulator User Documentation
 </pre> 
  Then when you use on the host <tt>&quot;telnet localhost 5555&quot;</tt>, you connect to the guest telnet server.
 </dd><dt><b>guestfwd=[tcp]:</b><i>server</i><b>:</b><i>port</i><b>-</b><i>dev</i>
-</dt><dd>
-</dd><dt><b>guestfwd=[tcp]:</b><i>server</i><b>:</b><i>port</i><b>-</b><i>cmd:command</i>
+</dt><dt><b>guestfwd=[tcp]:</b><i>server</i><b>:</b><i>port</i><b>-</b><i>cmd:command</i>
 </dt><dd> Forward guest TCP connections to the IP address <i>server</i> on port <i>port</i> to the character device <i>dev</i> or to a program executed by <i>cmd:command</i> which gets spawned for each connection. This option can be given multiple times. 
  You can either use a chardev directly and have that one used throughout QEMU's lifetime, like in the following example: 
  <pre>
@@ -701,13 +684,11 @@ qemu-doc - QEMU Emulator User Documentation
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Note: Legacy stand-alone options -tftp, -bootp, -smb and -redir are still processed and applied to -net user. Mixing them with the new configuration syntax gives undefined results. Their use for new applications is discouraged as they will be removed from future versions.</dd></dl>
 
 <dt><b>-netdev tap,id=</b><i>id</i><b>[,fd=</b><i>h</i><b>][,ifname=</b><i>name</i><b>][,script=</b><i>file</i><b>][,downscript=</b><i>dfile</i><b>][,helper=</b><i>helper</i><b>]</b>
-</dt><dd>
-</dd><dt><b>-net tap[,vlan=</b><i>n</i><b>][,name=</b><i>name</i><b>][,fd=</b><i>h</i><b>][,ifname=</b><i>name</i><b>][,script=</b><i>file</i><b>][,downscript=</b><i>dfile</i><b>][,helper=</b><i>helper</i><b>]</b>
+</dt><dt><b>-net tap[,vlan=</b><i>n</i><b>][,name=</b><i>name</i><b>][,fd=</b><i>h</i><b>][,ifname=</b><i>name</i><b>][,script=</b><i>file</i><b>][,downscript=</b><i>dfile</i><b>][,helper=</b><i>helper</i><b>]</b>
 </dt><dd> Connect the host TAP network interface <i>name</i> to VLAN <i>n</i>. 
 
  Use the network script <i>file</i> to configure it and the network script <i>dfile</i> to deconfigure it. If <i>name</i> is not provided, the OS automatically provides one. The default network configure script is <i>/etc/qemu-ifup</i> and the default network deconfigure script is <i>/etc/qemu-ifdown</i>. Use <b>script=no</b> or <b>downscript=no</b> to disable script execution. 
@@ -732,8 +713,7 @@ qemu-doc - QEMU Emulator User Documentation
         -net nic -net tap,&quot;helper=/path/to/qemu-bridge-helper&quot;
 </pre>
 </dd><dt><b>-netdev bridge,id=</b><i>id</i><b>[,br=</b><i>bridge</i><b>][,helper=</b><i>helper</i><b>]</b>
-</dt><dd>
-</dd><dt><b>-net bridge[,vlan=</b><i>n</i><b>][,name=</b><i>name</i><b>][,br=</b><i>bridge</i><b>][,helper=</b><i>helper</i><b>]</b>
+</dt><dt><b>-net bridge[,vlan=</b><i>n</i><b>][,name=</b><i>name</i><b>][,br=</b><i>bridge</i><b>][,helper=</b><i>helper</i><b>]</b>
 </dt><dd> Connect a host TAP network interface to a host bridge device. 
 
  Use the network helper <i>helper</i> to configure the TAP interface and attach it to the bridge. The default network helper executable is <i>/path/to/qemu-bridge-helper</i> and the default bridge device is <i>br0</i>. 
@@ -749,8 +729,7 @@ qemu-doc - QEMU Emulator User Documentation
         qemu-kvm linux.img -net bridge,br=qemubr0 -net nic,model=virtio
 </pre>
 </dd><dt><b>-netdev socket,id=</b><i>id</i><b>[,fd=</b><i>h</i><b>][,listen=[</b><i>host</i><b>]:</b><i>port</i><b>][,connect=</b><i>host</i><b>:</b><i>port</i><b>]</b>
-</dt><dd>
-</dd><dt><b>-net socket[,vlan=</b><i>n</i><b>][,name=</b><i>name</i><b>][,fd=</b><i>h</i><b>] [,listen=[</b><i>host</i><b>]:</b><i>port</i><b>][,connect=</b><i>host</i><b>:</b><i>port</i><b>]</b>
+</dt><dt><b>-net socket[,vlan=</b><i>n</i><b>][,name=</b><i>name</i><b>][,fd=</b><i>h</i><b>] [,listen=[</b><i>host</i><b>]:</b><i>port</i><b>][,connect=</b><i>host</i><b>:</b><i>port</i><b>]</b>
 </dt><dd> Connect the VLAN <i>n</i> to a remote VLAN in another QEMU virtual machine using a TCP socket connection. If <b>listen</b> is specified, QEMU waits for incoming connections on <i>port</i> (<i>host</i> is optional). <b>connect</b> is used to connect to another QEMU instance using the <b>listen</b> option. <b>fd</b>=<i>h</i> specifies an already opened TCP socket. 
 
  Example: 
@@ -767,8 +746,7 @@ qemu-doc - QEMU Emulator User Documentation
         -net socket,connect=127.0.0.1:1234
 </pre>
 </dd><dt><b>-netdev socket,id=</b><i>id</i><b>[,fd=</b><i>h</i><b>][,mcast=</b><i>maddr</i><b>:</b><i>port</i><b>[,localaddr=</b><i>addr</i><b>]]</b>
-</dt><dd>
-</dd><dt><b>-net socket[,vlan=</b><i>n</i><b>][,name=</b><i>name</i><b>][,fd=</b><i>h</i><b>][,mcast=</b><i>maddr</i><b>:</b><i>port</i><b>[,localaddr=</b><i>addr</i><b>]]</b>
+</dt><dt><b>-net socket[,vlan=</b><i>n</i><b>][,name=</b><i>name</i><b>][,fd=</b><i>h</i><b>][,mcast=</b><i>maddr</i><b>:</b><i>port</i><b>[,localaddr=</b><i>addr</i><b>]]</b>
 </dt><dd> Create a VLAN <i>n</i> shared with another QEMU virtual machines using a UDP multicast socket, effectively making a bus for every QEMU with same multicast address <i>maddr</i> and <i>port</i>. NOTES:
 </dd><dl>
 <dl>
@@ -781,8 +759,7 @@ qemu-doc - QEMU Emulator User Documentation
 </dl>
 
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  Example: 
  <pre>
         # launch one QEMU instance
@@ -816,8 +793,7 @@ qemu-doc - QEMU Emulator User Documentation
 </pre></dd></dl>
 
 <dt><b>-netdev vde,id=</b><i>id</i><b>[,sock=</b><i>socketpath</i><b>][,port=</b><i>n</i><b>][,group=</b><i>groupname</i><b>][,mode=</b><i>octalmode</i><b>]</b>
-</dt><dd>
-</dd><dt><b>-net vde[,vlan=</b><i>n</i><b>][,name=</b><i>name</i><b>][,sock=</b><i>socketpath</i><b>] [,port=</b><i>n</i><b>][,group=</b><i>groupname</i><b>][,mode=</b><i>octalmode</i><b>]</b>
+</dt><dt><b>-net vde[,vlan=</b><i>n</i><b>][,name=</b><i>name</i><b>][,sock=</b><i>socketpath</i><b>] [,port=</b><i>n</i><b>][,group=</b><i>groupname</i><b>][,mode=</b><i>octalmode</i><b>]</b>
 </dt><dd> Connect VLAN <i>n</i> to PORT <i>n</i> of a vde switch running on host and listening for incoming connections on <i>socketpath</i>. Use GROUP <i>groupname</i> and MODE <i>octalmode</i> to change default ownership and permissions for communication port. This option is only available if QEMU has been compiled with vde support enabled. 
 
  Example: 
@@ -931,8 +907,7 @@ qemu-doc - QEMU Emulator User Documentation
 
  <b>path</b> specifies the path to the tty. <b>path</b> is required.
 </dd><dt><b>-chardev parallel ,id=</b><i>id</i> <b>,path=</b><i>path</i>
-</dt><dd>
-</dd><dt><b>-chardev parport ,id=</b><i>id</i> <b>,path=</b><i>path</i>
+</dt><dt><b>-chardev parport ,id=</b><i>id</i> <b>,path=</b><i>path</i>
 </dt><dd> <b>parallel</b> is only available on Linux, FreeBSD and DragonFlyBSD hosts. 
 
  Connect to a local parallel port. 
@@ -1183,7 +1158,7 @@ gluster[+transport]: //[server[:port]]/volname/image[?socket=...]
 </dd><dl>
 <dl>
 <dt>&quot;-serial mon:telnet::4444,server,nowait&quot;
-</dt><dd></dd></dl>
+</dt></dl>
 </dl>
 
 <dl>
@@ -1281,9 +1256,8 @@ gluster[+transport]: //[server[:port]]/volname/image[?socket=...]
 </dd><dl>
 <dl>
 <dt>&quot;-watchdog i6300esb -watchdog-action pause&quot;
-</dt><dd>
-</dd><dt>&quot;-watchdog ib700&quot;
-</dt><dd></dd></dl>
+</dt><dt>&quot;-watchdog ib700&quot;
+</dt></dl>
 </dl>
 
 <dl>
@@ -1294,9 +1268,8 @@ gluster[+transport]: //[server[:port]]/volname/image[?socket=...]
 </dd><dl>
 <dl>
 <dt>&quot;-echr 0x14&quot;
-</dt><dd>
-</dd><dt>&quot;-echr 20&quot;
-</dt><dd></dd></dl>
+</dt><dt>&quot;-echr 20&quot;
+</dt></dl>
 </dl>
 
 <dl>
@@ -1394,8 +1367,7 @@ gluster[+transport]: //[server[:port]]/volname/image[?socket=...]
  During emulation, if you are using the <b>-nographic</b> option, use <b>Ctrl-a h</b> to get terminal commands:
 <dl>
 <dt><b>Ctrl-a h</b>
-</dt><dd>
-</dd><dt><b>Ctrl-a ?</b>
+</dt><dt><b>Ctrl-a ?</b>
 </dt><dd> Print this help
 </dd><dt><b>Ctrl-a x</b>
 </dt><dd> Exit emulator

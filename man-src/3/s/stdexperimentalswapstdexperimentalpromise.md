@@ -4,6 +4,7 @@ name: "stdexperimentalswapstdexperimentalpromise"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalswapstdexperimentalpromise/"
+description: "std::experimental::swap(std::experimental::promise) - std::experimental::swap(std::experimental::promise)"
 ---
 
 std::experimental::swap(std::experimental::promise) - std::experimental::swap(std::experimental::promise)
@@ -30,5 +31,5 @@ lhs, rhs - promises whose states to swap
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;swaps two promise objects 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swaps two promise objects 
 swap <i>(public member function of std::promise&lt;R&gt;)</i> 

@@ -4,6 +4,7 @@ name: "remove-default-ispell"
 section: "8"
 letter: "r"
 url: "/docs/linux/man/8-remove-default-ispell/"
+description: "remove-default-ispell - remove default ispell dictionary"
 ---
 
 remove-default-ispell - remove default ispell dictionary

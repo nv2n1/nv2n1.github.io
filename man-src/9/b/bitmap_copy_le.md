@@ -4,6 +4,7 @@ name: "bitmap_copy_le"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bitmap_copy_le/"
+description: "bitmap_copy_le - copy a bitmap, putting the bits into little-endian order."
 ---
 
 bitmap_copy_le - copy a bitmap, putting the bits into little-endian order.
@@ -15,7 +16,7 @@ bitmap_copy_le - copy a bitmap, putting the bits into little-endian order.
 <h2>Arguments</h2>
 
 <i>dst</i>
-<dl><dd></dd><dd>destination buffer</dd></dl>
+<dl><dd>destination buffer</dd></dl>
  
 
  <i>src</i>

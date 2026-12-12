@@ -4,6 +4,7 @@ name: "tcnetstat"
 section: "8"
 letter: "t"
 url: "/docs/linux/man/8-tcnetstat/"
+description: "tcnetstat - Print information about network connections protected by tcpcrypt"
 ---
 
 tcnetstat - Print information about network connections protected by tcpcrypt

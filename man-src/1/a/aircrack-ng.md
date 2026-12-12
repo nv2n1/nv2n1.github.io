@@ -18,8 +18,7 @@ description: "aircrack-ng – a 802.11 WEP / WPA-PSK key cracker"
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>Common options:</code></dt>
-<dd>
-</dd><dt><i>-a &lt;amode&gt;</i></dt>
+<dt><i>-a &lt;amode&gt;</i></dt>
 <dd> Force the attack mode, 1 or wep for WEP and 2 or wpa for WPA-PSK.</dd>
 <dt><i>-e &lt;essid&gt;</i></dt>
 <dd> Select the target network based on the ESSID. This option is also required for WPA cracking if the SSID is cloacked. For SSID containing special characters, see <a rel="nofollow" href="http://www.aircrack-ng.org/doku.php?id=faq#how_to_use_spaces_double_quote_and_single_quote_etc._in_ap_names">http://www.aircrack-ng.org/doku.php?id=faq#how_to_use_spaces_double_quote_and_single_quote_etc._in_ap_names</a></dd>
@@ -37,8 +36,7 @@ description: "aircrack-ng – a 802.11 WEP / WPA-PSK key cracker"
 <dd> Create Elcomsoft Wireless Security Auditor (EWSA) Project file v3.02.</dd></dl>
 <dl>
 <dt><code>Static WEP cracking options:</code></dt>
-<dd>
-</dd><dt><i>-c</i></dt>
+<dt><i>-c</i></dt>
 <dd> Search alpha-numeric characters only.</dd>
 <dt><i>-t</i></dt>
 <dd> Search binary coded decimal characters only.</dd>
@@ -82,20 +80,17 @@ description: "aircrack-ng – a 802.11 WEP / WPA-PSK key cracker"
 <dd> Specify maximum number of IVs to use.</dd></dl>
 <dl>
 <dt><code>WEP and WPA-PSK cracking options</code></dt>
-<dd>
-</dd><dt><i>-w &lt;words&gt;</i></dt>
+<dt><i>-w &lt;words&gt;</i></dt>
 <dd> Path to a dictionary file for wpa cracking. Specify &quot;-&quot; to use stdin. Here is a list of wordlists: <a rel="nofollow" href="http://www.aircrack-ng.org/doku.php?id=faq#where_can_i_find_good_wordlists">http://www.aircrack-ng.org/doku.php?id=faq#where_can_i_find_good_wordlists</a></dd></dl>
 <dl>
 <dt><code>WPA-PSK cracking options:</code></dt>
-<dd>
-</dd><dt><i>-S</i></dt>
+<dt><i>-S</i></dt>
 <dd> WPA cracking speed test.</dd>
 <dt><i>-r &lt;database&gt;</i></dt>
 <dd> Path to the airolib-ng database. Cannot be used with &#8216;-w&#8217;.</dd></dl>
 <dl>
 <dt><code>Other options:</code></dt>
-<dd>
-</dd><dt><i>-H or &#8211;help</i></dt>
+<dt><i>-H or &#8211;help</i></dt>
 <dd> Show help screen</dd>
 <dt><i>-u or &#8211;cpu-detect</i></dt>
 <dd> Provide information on the number of CPUs and MMX/SSE support</dd></dl>

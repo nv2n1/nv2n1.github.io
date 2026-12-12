@@ -17,7 +17,6 @@ void bson_mem_restore_vtable(void);
 <p> This function shall restore the default memory allocator to be used by Libbson. </p>
 <p> <code>NOTE</code></p>
 <dl>
-<dt>
-</dt><dd> This function <code>MUST</code> be called at the end of the process. Failure to do so will result in memory being freed by the wrong allocator.</dd></dl>
+<dd> This function <code>MUST</code> be called at the end of the process. Failure to do so will result in memory being freed by the wrong allocator.</dd></dl>
 <h2>COLOPHON</h2>
 <p> This page is part of libbson. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a> </p>

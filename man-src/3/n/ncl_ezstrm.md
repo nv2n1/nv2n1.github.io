@@ -4,6 +4,7 @@ name: "ncl_ezstrm"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_ezstrm/"
+description: "EZSTRM - A front-end to STRMLN with a simpler interface. Like STRMLN, it plots a streamline representation of field flow data in a single call."
 ---
 
 EZSTRM - A front-end to STRMLN with a simpler interface. Like STRMLN, it plots a streamline representation of field flow data in a single call. 
@@ -14,7 +15,7 @@ EZSTRM - A front-end to STRMLN with a simpler interface. Like STRMLN, it plots a
 
  void c_ezstrm (float *u, float *v, float *work, 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>int imax, int jmax)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int imax, int jmax)
 <h2>Description</h2><dl COMPACT><dt>U
 </dt><dd>(REAL 2-dimensional array, dimensioned IMAX x n: n &gt;= JMAX, input) By default, assumed to contain the first dimensional Cartesian components of the vector field. However, if PLR is non-zero, it is treated as containing the vector magnitudes.
 </dd><dt>V

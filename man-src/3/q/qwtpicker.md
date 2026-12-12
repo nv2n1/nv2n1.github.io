@@ -102,16 +102,16 @@ description: "QwtPicker –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>Nothing </dd>
-<p>&nbsp;<wbr><code>QwtPickerTrackerMachine</code></p>
+<p>&nbsp;<code>QwtPickerTrackerMachine</code></p>
 <dt>&bull;</dt>
 <dd>Single points </dd>
-<p>&nbsp;<wbr><code>QwtPickerClickPointMachine</code>,&nbsp;<wbr><code>QwtPickerDragPointMachine</code></p>
+<p>&nbsp;<code>QwtPickerClickPointMachine</code>,&nbsp;<code>QwtPickerDragPointMachine</code></p>
 <dt>&bull;</dt>
 <dd>Rectangles </dd>
-<p>&nbsp;<wbr><code>QwtPickerClickRectMachine</code>,&nbsp;<wbr><code>QwtPickerDragRectMachine</code></p>
+<p>&nbsp;<code>QwtPickerClickRectMachine</code>,&nbsp;<code>QwtPickerDragRectMachine</code></p>
 <dt>&bull;</dt>
 <dd>Polygons </dd>
-<p>&nbsp;<wbr><code>QwtPickerPolygonMachine</code></dl>
+<p>&nbsp;<code>QwtPickerPolygonMachine</code></dl>
 <p> While these state machines cover the most common ways to collect points it is also possible to implement individual machines as well. </p>
 <p> <code>QwtPicker</code> translates the picked points into a selection using the <code>adjustedPoints()</code> method. <code>adjustedPoints()</code> is intended to be reimplemented to fix up the selection according to application specific requirements. (F.e. when an application accepts rectangles of a fixed aspect ratio only.) </p>
 <p> Optionally <code>QwtPicker</code> support the process of collecting points by a rubber band and tracker displaying a text for the current mouse position. </p>
@@ -124,23 +124,23 @@ QwtPicker *picker = new QwtPicker(widget);
 picker-&gt;setStateMachine(new QwtPickerDragRectMachine);
 picker-&gt;setTrackerMode(QwtPicker::ActiveOnly);
 picker-&gt;setRubberBand(QwtPicker::RectRubberBand); </pre>
-<p>&nbsp;<wbr>The state machine triggers the following commands:</dd></dl>
+<p>&nbsp;The state machine triggers the following commands:</dd></dl>
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd><code>begin()</code> </dd>
-<p>&nbsp;<wbr>Activate/Initialize the selection.</p>
+<p>&nbsp;Activate/Initialize the selection.</p>
 <dt>&bull;</dt>
 <dd><code>append()</code> </dd>
-<p>&nbsp;<wbr>Add a new point</p>
+<p>&nbsp;Add a new point</p>
 <dt>&bull;</dt>
 <dd><code>move()</code> </dd>
-<p>&nbsp;<wbr>Change the position of the last point.</p>
+<p>&nbsp;Change the position of the last point.</p>
 <dt>&bull;</dt>
 <dd><code>remove()</code> </dd>
-<p>&nbsp;<wbr>Remove the last point.</p>
+<p>&nbsp;Remove the last point.</p>
 <dt>&bull;</dt>
 <dd><code>end()</code> </dd>
-<p>&nbsp;<wbr>Terminate the selection and call accept to validate the picked points.</dl>
+<p>&nbsp;Terminate the selection and call accept to validate the picked points.</dl>
 <p> The picker is active (<code>isActive()</code>), between <code>begin()</code> and <code>end()</code>. In active state the rubber band is displayed, and the tracker is visible in case of trackerMode is ActiveOnly or AlwaysOn. </p>
 <p> The cursor can be moved using the arrow keys. All selections can be aborted using the abort key. (<code>QwtEventPattern::KeyPatternCode</code>) </p>
 <p> <code>Warning:</code></p>
@@ -235,7 +235,7 @@ picker-&gt;setRubberBand(QwtPicker::RectRubberBand); </pre>
 <dd>A selection could accept non intersecting polygons only. </dd>
 <dt>&bull;</dt>
 <dd>&#8230; </dd>
-<p>&nbsp;<wbr>The example below is for a rectangular selection, where the first point is the center of the selected rectangle.&nbsp;<wbr></dl>
+<p>&nbsp;The example below is for a rectangular selection, where the first point is the center of the selected rectangle.&nbsp;</dl>
 <p> <code>Example</code></p>
 <dl COMPACT>
 <dd>
@@ -253,7 +253,7 @@ picker-&gt;setRubberBand(QwtPicker::RectRubberBand); </pre>
  }
  return adjusted;
 }</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>points</i> Selected points</dd></dl>

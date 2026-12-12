@@ -50,8 +50,7 @@ char *snmp_api_errstring(int snmperr);</code></pre>
 <p> Error return status from <i>snmp_close</i> and <i>snmp_send</i> is indicated by return of 0. A successful status will return a 1 for <i>snmp_close</i> and the request id of the packet for <i>snmp_send.</i> Upon successful return from <i>snmp_send</i> the pdu will be freed by the library. </p>
 <p> Consult snmp_api.h for the complete set of SNMP library error values. The SNMP library error value <i>snmperr</i> can be one of the following values:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>SNMPERR_GENERR</dt>
 <dd>A generic error occurred.</dd>
 <dt>SNMPERR_BAD_LOCPORT</dt>
@@ -61,33 +60,20 @@ char *snmp_api_errstring(int snmperr);</code></pre>
 <dt>SNMPERR_BAD_SESSION</dt>
 <dd>The specified session was not open.</dd>
 <dt>SNMPERR_TOO_LONG</dt>
-<dd>
-</dd><dt>SNMPERR_NO_SOCKET</dt>
-<dd>
-</dd><dt>SNMPERR_V2_IN_V1</dt>
-<dd>
-</dd><dt>SNMPERR_V1_IN_V2</dt>
-<dd>
-</dd><dt>SNMPERR_BAD_REPEATERS</dt>
-<dd>
-</dd><dt>SNMPERR_BAD_REPETITIONS</dt>
-<dd>
-</dd><dt>SNMPERR_BAD_ASN1_BUILD</dt>
-<dd>
-</dd><dt>SNMPERR_BAD_SENDTO</dt>
-<dd>
-</dd><dt>SNMPERR_BAD_PARSE</dt>
-<dd>
-</dd><dt>SNMPERR_BAD_VERSION</dt>
-<dd>
-</dd><dt>SNMPERR_NOAUTH_DESPRIV</dt>
-<dd>
-</dd><dt>SNMPERR_ABORT</dt>
-<dd>
-</dd><dt>SNMPERR_UNKNOWN_PDU</dt>
-<dd>
-</dd><dt>SNMPERR_TIMEOUT</dt>
-<dd></dd></dl>
+<dt>SNMPERR_NO_SOCKET</dt>
+<dt>SNMPERR_V2_IN_V1</dt>
+<dt>SNMPERR_V1_IN_V2</dt>
+<dt>SNMPERR_BAD_REPEATERS</dt>
+<dt>SNMPERR_BAD_REPETITIONS</dt>
+<dt>SNMPERR_BAD_ASN1_BUILD</dt>
+<dt>SNMPERR_BAD_SENDTO</dt>
+<dt>SNMPERR_BAD_PARSE</dt>
+<dt>SNMPERR_BAD_VERSION</dt>
+<dt>SNMPERR_NOAUTH_DESPRIV</dt>
+<dt>SNMPERR_ABORT</dt>
+<dt>SNMPERR_UNKNOWN_PDU</dt>
+<dt>SNMPERR_TIMEOUT</dt>
+</dl>
 </dl>
 <p> A string representation of the error code can be obtained with <i>snmp_api_errstring</i>, and a standard error message may be printed using <i>snmp_perror</i> that functions like the <i>perror</i> standard routine.</p>
 <h2>See Also</h2>

@@ -4,6 +4,7 @@ name: "ncl_gssgt"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gssgt/"
+description: "GSSGT (Set segment transformation) - Associates a segment transformation with a named segment."
 ---
 
 GSSGT (Set segment transformation) - Associates a segment transformation with a named segment.

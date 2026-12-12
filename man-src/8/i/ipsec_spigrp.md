@@ -11,8 +11,8 @@ description: "ipsec_spigrp – group/ungroup IPSEC Security Associations"
 <h2>Synopsis</h2>
 <dl>
 <dt> <code>ipsec</code> <i>spigrp</i></dt>
-<dd><i>ipsecspigrp</i> [&#8211;label&nbsp;<wbr><i>label</i>] <i>af1dst1spi1proto1</i> [<i>af2dst2spi2proto2</i>&nbsp;<wbr>[<i>af3dst3spi3proto3</i>&nbsp;<wbr>[<i>af4dst4spi4proto4</i>]]]</dd>
-<dd><i>ipsecspigrp</i> [&#8211;label&nbsp;<wbr><i>label</i>] &#8211;said <i>SA1</i> [<i>SA2</i>&nbsp;<wbr>[<i>SA3</i>&nbsp;<wbr>[<i>SA4</i>]]]</dd>
+<dd><i>ipsecspigrp</i> [&#8211;label&nbsp;<i>label</i>] <i>af1dst1spi1proto1</i> [<i>af2dst2spi2proto2</i>&nbsp;[<i>af3dst3spi3proto3</i>&nbsp;[<i>af4dst4spi4proto4</i>]]]</dd>
+<dd><i>ipsecspigrp</i> [&#8211;label&nbsp;<i>label</i>] &#8211;said <i>SA1</i> [<i>SA2</i>&nbsp;[<i>SA3</i>&nbsp;[<i>SA4</i>]]]</dd>
 <dd><i>ipsecspigrp</i> &#8211;help</dd>
 <dd><i>ipsecspigrp</i> &#8211;version</dd>
 <dd>
@@ -30,10 +30,10 @@ description: "ipsec_spigrp – group/ungroup IPSEC Security Associations"
 <p><code>ipsec spigrp inet gw2 0x113 tun inet gw2 0x115 esp inet gw2 0x116 ah</code></p>
 <dl>
 <dd>groups 3 SAs together, all destined for <code>gw2</code>, but with an IPv4-in-IPv4 tunnel SA applied first with SPI <code>0x113</code>, then an ESP header to encrypt the packet with SPI <code>0x115</code>, and finally an AH header to authenticate the packet with SPI <code>0x116</code>.</dd></dl>
-<p> <code>ipsec spigrp &#8211;said tun.113@gw2 esp.115@gw2 ah.116@gw2</code></p>
+<p> <code>ipsec spigrp --said tun.113@gw2 esp.115@gw2 ah.116@gw2</code></p>
 <dl>
 <dd>groups 3 SAs together, all destined for <code>gw2</code>, but with an IPv4-in-IPv4 tunnel SA applied first with SPI <code>0x113</code>, then an ESP header to encrypt the packet with SPI <code>0x115</code>, and finally an AH header to authenticate the packet with SPI <code>0x116</code>.</dd></dl>
-<p> <code>ipsec spigrp &#8211;said tun:233 [at] 3049:1::1 esp:235 [at] 3049:1::1 ah:236 [at] 3049:1::1</code></p>
+<p> <code>ipsec spigrp --said tun:233 [at] 3049:1::1 esp:235 [at] 3049:1::1 ah:236 [at] 3049:1::1</code></p>
 <dl>
 <dd>groups 3 SAs together, all destined for <code>3049:1::1,</code> but with an IPv6-in-IPv6 tunnel SA applied first with SPI <code>0x233</code>, then an ESP header to encrypt the packet with SPI <code>0x235</code>, and finally an AH header to authenticate the packet with SPI <code>0x236</code>.</dd></dl>
 <p> <code>ipsec spigrp inet6 3049:1::1 0x233 tun inet6 3049:1::1 0x235 esp inet6 3049:1::1 0x236 ah</code></p>

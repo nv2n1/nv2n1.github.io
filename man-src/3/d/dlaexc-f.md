@@ -25,7 +25,7 @@ description: "dlaexc.f –"
  with 1-by-1 and 2-by-2 diagonal blocks; each 2-by-2 diagonal block
  has its diagonal elemnts equal and its off-diagonal elements of
  opposite sign.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>WANTQ</i> </dd>
@@ -69,7 +69,7 @@ description: "dlaexc.f –"
  = 1: the transformed matrix T would be too far from Schur
  form; the blocks are not swapped and T and Q are
  unchanged.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

@@ -4,6 +4,7 @@ name: "bitmap_bitremap"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bitmap_bitremap/"
+description: "bitmap_bitremap - Apply map defined by a pair of bitmaps to a single bit"
 ---
 
 bitmap_bitremap - Apply map defined by a pair of bitmaps to a single bit
@@ -15,7 +16,7 @@ bitmap_bitremap - Apply map defined by a pair of bitmaps to a single bit
 <h2>Arguments</h2>
 
 <i>oldbit</i>
-<dl><dd></dd><dd>bit position to be mapped</dd></dl>
+<dl><dd>bit position to be mapped</dd></dl>
  
 
  <i>old</i>

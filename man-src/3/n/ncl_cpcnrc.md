@@ -4,11 +4,12 @@ name: "ncl_cpcnrc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cpcnrc/"
+description: "CPCNRC - Draws black and white contours with a single call. the behavior of the old routine CONREC; it has the same arguments and produces similar output."
 ---
 
 CPCNRC - Draws black and white contours with a single call. the behavior of the old routine CONREC; it has the same arguments and produces similar output. 
 
-<h2>Synopsis</h2>&nbsp;<wbr>CALL CPCNRC&nbsp;<wbr>(ZDAT, KZDT, MZDT, NZDT, FLOW, FHGH, FINC,&nbsp;<wbr> 
+<h2>Synopsis</h2>&nbsp;CALL CPCNRC&nbsp;(ZDAT, KZDT, MZDT, NZDT, FLOW, FHGH, FINC,&nbsp; 
  + NSET, NHGH, NDSH)
 <h2>C-Binding Synopsis</h2>#include &lt;ncarg/ncargC.h&gt; 
 
@@ -29,12 +30,12 @@ CPCNRC - Draws black and white contours with a single call. the behavior of the 
 </dt><dd>(REAL, input) is the desired highest contour level. If FHGH is equal to or less than FLOW, Conpack will choose the set of contour levels.
 </dd><dt>FINC
 </dt><dd>(REAL, input) says how contour levels are to be chosen. There are two possibilities:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If FINC is greater than zero, it specifies the desired contour interval to be used. In this case, if FLOW is less than FHGH, the intervals used will be FLOW, FLOW+FINC, FLOW+2*FINC, ... FLOW+n*FINC, where &quot;n&quot; is the largest integer such that FLOW+n*FINC is less than or equal to FHGH. If FLOW is greater than or equal to FHGH, the contour levels will be those integer multiples of FINC which fall between the minimum value in ZDAT and the maximum value in ZDAT.
 </dd><dt>&bull;
 </dt><dd>If FINC is less than or equal to zero, Conpack will choose the contour interval in such a way as to give at least 16 contour levels (if FINC is zero) or MAX(1,INT(-FINC)) contour levels (if FINC is less than zero) between the minimum and maximum values in ZDAT. All the contour levels will be integer multiples of the chosen interval. If FLOW is less than FHGH, no contour lines will be drawn for chosen contour levels which are outside the range (FLOW,FHGH).</dd></dl></dl><dt>NSET
 </dt><dd>(INTEGER, input) says how the contour plot is to be mapped onto the plotter frame. There are three basic possibilities:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If the value of NSET, modulo three, is zero, the &quot;standard configuration&quot; will be used. Conpack will be directed to call SET. The portion of the plotter frame bounded by the lines &quot;X=.05&quot;, &quot;X=.95&quot;, &quot;Y=.05&quot;, and &quot;Y=.95&quot; (in the &quot;fractional&quot; or &quot;normalized-device-coordinate&quot; system) will be used. The shape of the plot will be determined by the values of the internal parameters 'WDL', 'WDR', 'WDB', and 'WDT'; by default, the ratio of the plot's width to its height will be MZDT/NZDT. If the ratio of the width to the height is less than 1/4 or greater than 4, the plot will be made square. CPBACK will be called to draw a perimeter.
 </dd><dt>&bull;
 </dt><dd>If the value of NSET, modulo three, is equivalent to minus one, the contour plot will fill the current viewport. Conpack will be directed to call SET. The portion of the plotter frame used will be that bounded by the lines &quot;X=xl&quot;, &quot;X=xr&quot;, &quot;Y=yb&quot;, and &quot;Y=yt&quot;, where &quot;xl&quot;, &quot;xr&quot;, &quot;yl&quot;, and &quot;yr&quot; are obtained by means of a 
@@ -43,7 +44,7 @@ CPCNRC - Draws black and white contours with a single call. the behavior of the 
 </dt><dd>If the value of NSET, modulo three, is equivalent to plus one, Conpack will be directed not to call SET. It will be assumed that the user has done the appropriate call. CPBACK will not be called to draw a perimeter. Use this option when overlaying CPCNRC output on an existing background (one drawn by Ezmap, for example).</dd></dl></dl><dd>If the value of NSET is -1, 0, or 1, CPCNRC will, prior to returning control to the caller, restore the SET call to what it was on entry (which is how CONREC works). If the value of NSET is less than -1 or greater than 1, CPCNRC will not so restore the SET call; this may be useful if other objects are to be drawn on the plot produced by CPCNRC.
 </dd><dt>NHGH
 </dt><dd>(INTEGER, input) says whether highs and lows or data points are to be labeled. There are three possibilities:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&bull;
+</dd><dl COMPACT><dl COMPACT><dt>&bull;
 </dt><dd>If NHGH is zero, each high is marked with an &quot;H&quot; and each low is marked with an &quot;L&quot;; the value is written as a subscript of the &quot;H&quot; or &quot;L&quot;.
 </dd><dt>&bull;
 </dt><dd>If NHGH is greater than zero, each data point is marked with the value at that point. No attempt is made to cull overlapping values, so using this option when there are too many data points may result in a mess. The values of the Conpack parameters 'HLA' and 'HLS' are retrieved and used to determine the angle at which the values are written and the size of the characters used. They may be used to reduce the clutter somewhat.

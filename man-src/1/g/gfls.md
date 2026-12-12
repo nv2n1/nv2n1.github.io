@@ -14,38 +14,30 @@ description: "gfls – manual page for gfls (glusterfs-coreutils) 0.2.0"
 <h2>DESCRIPTION</h2>
 <p> list directory contents</p>
 <dl>
-<dt><code>-a</code>, <code>&#8211;all</code></dt>
+<dt><code>-a</code>, <code>--all</code></dt>
 <dd> do not ignore entries starting with .</dd>
-<dt><code>-h</code>, <code>&#8211;human-readable</code></dt>
+<dt><code>-h</code>, <code>--human-readable</code></dt>
 <dd> with <code>-l</code>, print sizes in human readable format (e.g., 1K 234M 2G)</dd>
 <dt><code>-l</code></dt>
 <dd> use a long listing format</dd>
-<dt><code>-R</code>, <code>&#8211;recursive</code></dt>
+<dt><code>-R</code>, <code>--recursive</code></dt>
 <dd> list subdirectories recursively</dd>
-<dt><code>-p</code>, <code>&#8211;port</code>=<i>PORT</i></dt>
+<dt><code>-p</code>, <code>--port</code>=<i>PORT</i></dt>
 <dd> specify the port on which to connect</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd> gfls <a href="glfs://localhost/groot/directory">glfs://localhost/groot/directory</a></dd>
-<dt>
-</dt><dd> List the contents of /directory on the Gluster volume root on host localhost.</dd>
-<dt>
-</dt><dd> gfls -l <a href="glfs://localhost/groot/directory">glfs://localhost/groot/directory</a></dd>
-<dt>
-</dt><dd> List the contents of /directory on the Gluster volume root on host localhost using the long listing format.</dd>
-<dt>
-</dt><dd> gfls -Rl <a href="glfs://localhost/groot/directory">glfs://localhost/groot/directory</a></dd>
-<dt>
-</dt><dd> Recursively list the contents of /directory on the Gluster volume groot on host localhost using the long listing format.</dd>
-<dt>
-</dt><dd> gfcli (localhost/groot)&gt; ls /</dd>
-<dt>
-</dt><dd> List the contents of the root of the connected Gluster volume.</dd></dl>
+<dd> gfls <a href="glfs://localhost/groot/directory">glfs://localhost/groot/directory</a></dd>
+<dd> List the contents of /directory on the Gluster volume root on host localhost.</dd>
+<dd> gfls -l <a href="glfs://localhost/groot/directory">glfs://localhost/groot/directory</a></dd>
+<dd> List the contents of /directory on the Gluster volume root on host localhost using the long listing format.</dd>
+<dd> gfls -Rl <a href="glfs://localhost/groot/directory">glfs://localhost/groot/directory</a></dd>
+<dd> Recursively list the contents of /directory on the Gluster volume groot on host localhost using the long listing format.</dd>
+<dd> gfcli (localhost/groot)&gt; ls /</dd>
+<dd> List the contents of the root of the connected Gluster volume.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Craig Cabrey.</p>
 <h2>COPYRIGHT</h2>

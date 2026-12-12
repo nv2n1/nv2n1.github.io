@@ -13,8 +13,7 @@ description: "iget_locked – obtain an inode from a mounted file system"
 <h2>Arguments</h2>
 <p><i>sb</i></p>
 <dl>
-<dd>
-</dd><dd>super block of file system</dd></dl>
+<dd>super block of file system</dd></dl>
 <p> <i>ino</i></p>
 <dl>
 <dd>inode number to get</dd></dl>

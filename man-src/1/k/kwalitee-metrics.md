@@ -5,6 +5,7 @@ name: "kwalitee-metrics"
 section: "1"
 letter: "k"
 url: "/docs/linux/man/1-kwalitee-metrics/"
+description: "kwalitee-metrics - list details of all kwalitee metrics installed on the system"
 ---
 
 kwalitee-metrics - list details of all kwalitee metrics installed on the system 

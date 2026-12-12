@@ -211,8 +211,7 @@ description: "XmButtonBox — The Button Box class"
 <dt><code>XmNfillOption</code></dt>
 <dd>Specifies how to use any extra space left over once all children have been sized according to either their preference or equalSize. There are four options:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmFillNone</code></dt>
 <dd>No automatic filling is performed. Center the children in the minor direction and place the children with equal padding between them in the major direction.</dd>
 <dt><code>XmFillMinor</code></dt>
@@ -224,8 +223,7 @@ description: "XmButtonBox — The Button Box class"
 <dd>Regardless of the fill mode, the ButtonBox widget will always leave the specified margin between its edge and the nearest child. A new String to fillOption resource converter has been registered to convert the following strings to fill options: &quot;none&quot;, &quot;major&quot;, &quot;minor&quot;, &quot;all.&quot; This resource can therefore be set in an application defaults file.</dd></dl>
 </dl>
 <dt><code>XmNmarginHeight</code></dt>
-<dd>
-</dd><dt><code>XmNmarginWidth</code></dt>
+<dt><code>XmNmarginWidth</code></dt>
 <dd>Specifies the number of pixels to use as a margin around the entire group of children. The marginHeight value applies to both the top and bottom margins, while the marginWidth applies to the left and right margins.</dd>
 <dt><code>XmNorientation</code></dt>
 <dd>Specifies whether children are to be placed in a row or a column. The orientation may be either XmHORIZONTAL or XmVERTICAL. If the orientation is XmHORIZONTAL, the children are placed in a row with the major dimension being width and the minor dimension being height. If the value is XmVERTICAL, the children are placed in a column with the major dimension being height and the minor dimension being width. The default value is XmHORIZONTAL.</dd></dl>

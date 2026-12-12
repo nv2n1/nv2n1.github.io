@@ -24,8 +24,7 @@ description: "mdadm.conf – configuration for management of Software RAID with 
 <dt><code>ARRAY</code></dt>
 <dd>The ARRAY lines identify actual arrays. The second word on the line may be the name of the device where the array is normally assembled, such as <code>/dev/md1</code> or <code>/dev/md/backup</code>. If the name does not start with a slash (&#8216;<code>/</code>&#8216;), it is treated as being in <code>/dev/md/</code>. Alternately the word <code>&lt;ignore&gt;</code> (complete with angle brackets) can be given in which case any array which matches the rest of the line will never be automatically assembled. If no device name is given, <i>mdadm</i> will use various heuristics to determine an appropriate name. Subsequent words identify the array, or identify the array as a member of a group. If multiple identities are given, then a component device must match ALL identities to be considered a match. Each identity word has a tag, and equals sign, and some value. The tags are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>uuid=</code></dt>
 <dd>The value should be a 128 bit uuid in hexadecimal, with punctuation interspersed if desired. This must match the uuid stored in the superblock.</dd>
 <dt><code>name=</code></dt>
@@ -35,17 +34,17 @@ description: "mdadm.conf – configuration for management of Software RAID with 
 <dt><code>devices=</code></dt>
 <dd>The value is a comma separated list of device names or device name patterns. Only devices with names which match one entry in the list will be used to assemble the array. Note that the devices listed there must also be listed on a DEVICE line.</dd>
 <dt><code>level=</code></dt>
-<dd>The value is a RAID level. This is not normally used to identify an array, but is supported so that the output of <code>mdadm &#8211;examine &#8211;scan</code> can be use directly in the configuration file.</dd>
+<dd>The value is a RAID level. This is not normally used to identify an array, but is supported so that the output of <code>mdadm --examine --scan</code> can be use directly in the configuration file.</dd>
 <dt><code>num-devices=</code></dt>
-<dd>The value is the number of devices in a complete active array. As with <code>level=</code> this is mainly for compatibility with the output of <code>mdadm &#8211;examine &#8211;scan</code>.</dd>
+<dd>The value is the number of devices in a complete active array. As with <code>level=</code> this is mainly for compatibility with the output of <code>mdadm --examine --scan</code>.</dd>
 <dt><code>spares=</code></dt>
-<dd>The value is a number of spare devices to expect the array to have. The sole use of this keyword and value is as follows: <code>mdadm &#8211;monitor</code> will report an array if it is found to have fewer than this number of spares when <code>&#8211;monitor</code> starts or when <code>&#8211;oneshot</code> is used.</dd>
+<dd>The value is a number of spare devices to expect the array to have. The sole use of this keyword and value is as follows: <code>mdadm --monitor</code> will report an array if it is found to have fewer than this number of spares when <code>--monitor</code> starts or when <code>--oneshot</code> is used.</dd>
 <dt><code>spare-group=</code></dt>
 <dd>The value is a textual name for a group of arrays. All arrays with the same <code>spare-group</code> name are considered to be part of the same group. The significance of a group of arrays is that <i>mdadm</i> will, when monitoring the arrays, move a spare drive from one array in a group to another array in that group if the first array had a failed or missing drive but no spare.</dd>
 <dt><code>auto=</code></dt>
 <dd>This option is rarely needed with mdadm-3.0, particularly if use with the Linux kernel v2.6.28 or later. It tells <i>mdadm</i> whether to use partitionable array or non-partitionable arrays and, in the absence of <i>udev</i>, how many partition devices to create. From 2.6.28 all md array devices are partitionable, hence this option is not needed. The value of this option can be &quot;yes&quot; or &quot;md&quot; to indicate that a traditional, non-partitionable md array should be created, or &quot;mdp&quot;, &quot;part&quot; or &quot;partition&quot; to indicate that a partitionable md array (only available in linux 2.6 and later) should be used. This later set can also have a number appended to indicate how many partitions to create device files for, e.g. <code>auto=mdp5</code>. The default is 4.</dd>
 <dt><code>bitmap=</code></dt>
-<dd>The option specifies a file in which a write-intent bitmap should be found. When assembling the array, <i>mdadm</i> will provide this file to the <code>md</code> driver as the bitmap file. This has the same function as the <code>&#8211;bitmap-file</code> option to <code>&#8211;assemble</code>.</dd>
+<dd>The option specifies a file in which a write-intent bitmap should be found. When assembling the array, <i>mdadm</i> will provide this file to the <code>md</code> driver as the bitmap file. This has the same function as the <code>--bitmap-file</code> option to <code>--assemble</code>.</dd>
 <dt><code>metadata=</code></dt>
 <dd>Specify the metadata format that the array has. This is mainly recognised for comparability with the output of <code>mdadm -Es</code>.</dd>
 <dt><code>container=</code></dt>
@@ -54,24 +53,22 @@ description: "mdadm.conf – configuration for management of Software RAID with 
 <dd>Specify that this array is a member array of some container. Each type of container has some way to enumerate member arrays, often a simple sequence number. The value identifies which member of a container the array is. It will usually accompany a &quot;container=&quot; word.</dd></dl>
 </dl>
 <dt><code>MAILADDR</code></dt>
-<dd>The <code>mailaddr</code> line gives an E-mail address that alerts should be sent to when <i>mdadm</i> is running in <code>&#8211;monitor</code> mode (and was given the <code>&#8211;scan</code> option). There should only be one <code>MAILADDR</code> line and it should have only one address. Any subsequent addresses are silently ignored.</dd>
+<dd>The <code>mailaddr</code> line gives an E-mail address that alerts should be sent to when <i>mdadm</i> is running in <code>--monitor</code> mode (and was given the <code>--scan</code> option). There should only be one <code>MAILADDR</code> line and it should have only one address. Any subsequent addresses are silently ignored.</dd>
 <dt><code>MAILFROM</code></dt>
 <dd>The <code>mailfrom</code> line (which can only be abbreviated to at least 5 characters) gives an address to appear in the &quot;From&quot; address for alert mails. This can be useful if you want to explicitly set a domain, as the default from address is &quot;root&quot; with no domain. All words on this line are catenated with spaces to form the address. Note that this value cannot be set via the <i>mdadm</i> commandline. It is only settable via the config file.</dd>
 <dt><code>PROGRAM</code></dt>
-<dd>The <code>program</code> line gives the name of a program to be run when <code>mdadm &#8211;monitor</code> detects potentially interesting events on any of the arrays that it is monitoring. This program gets run with two or three arguments, they being the Event, the md device, and possibly the related component device. There should only be one <code>program</code> line and it should be give only one program.</dd>
+<dd>The <code>program</code> line gives the name of a program to be run when <code>mdadm --monitor</code> detects potentially interesting events on any of the arrays that it is monitoring. This program gets run with two or three arguments, they being the Event, the md device, and possibly the related component device. There should only be one <code>program</code> line and it should be give only one program.</dd>
 <dt><code>CREATE</code></dt>
 <dd>The <code>create</code> line gives default values to be used when creating arrays, new members of arrays, and device entries for arrays. These include:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>owner=</code></dt>
-<dd>
-</dd><dt><code>group=</code></dt>
+<dt><code>group=</code></dt>
 <dd>These can give user/group ids or names to use instead of system defaults (root/wheel or root/disk).</dd>
 <dt><code>mode=</code></dt>
 <dd>An octal file mode such as 0660 can be given to override the default of 0600.</dd>
 <dt><code>auto=</code></dt>
-<dd>This corresponds to the <code>&#8211;auto</code> flag to mdadm. Give <code>yes</code>, <code>md</code>, <code>mdp</code>, <code>part</code> &#8212; possibly followed by a number of partitions &#8212; to indicate how missing device entries should be created.</dd>
+<dd>This corresponds to the <code>--auto</code> flag to mdadm. Give <code>yes</code>, <code>md</code>, <code>mdp</code>, <code>part</code> &#8212; possibly followed by a number of partitions &#8212; to indicate how missing device entries should be created.</dd>
 <dt><code>metadata=</code></dt>
 <dd>The name of the metadata format to use if none is explicitly given. This can be useful to impose a system-wide default of version-1 superblocks.</dd>
 <dt><code>symlinks=no</code></dt>
@@ -82,14 +79,13 @@ description: "mdadm.conf – configuration for management of Software RAID with 
 <dd>By default, <i>mdadm</i> will reserve space for a bad block list (bbl) on all devices included in or added to any array that supports them. Setting <code>bbl=no</code> will prevent this, so newly added devices will not have a bad block log.</dd></dl>
 </dl>
 <dt><code>HOMEHOST</code></dt>
-<dd>The <code>homehost</code> line gives a default value for the <code>&#8211;homehost=</code> option to mdadm. There should normally be only one other word on the line. It should either be a host name, or one of the special words <code>&lt;system&gt;,</code> <code>&lt;none&gt;</code> and <code>&lt;ignore&gt;</code>. If <code>&lt;system&gt;</code> is given, then the <code>gethostname</code>(<code>2</code>) systemcall is used to get the host name. This is the default. If <code>&lt;ignore&gt;</code> is given, then a flag is set so that when arrays are being auto-assembled the checking of the recorded <i>homehost</i> is disabled. If <code>&lt;ignore&gt;</code> is given it is also possible to give an explicit name which will be used when creating arrays. This is the only case when there can be more that one other word on the <code>HOMEHOST</code> line. If there are other words, or other <code>HOMEHOST</code> lines, they are silently ignored. If <code>&lt;none&gt;</code> is given, then the default of using <code>gethostname</code>(<code>2</code>) is over-ridden and no homehost name is assumed. When arrays are created, this host name will be stored in the metadata. When arrays are assembled using auto-assembly, arrays which do not record the correct homehost name in their metadata will be assembled using a &quot;foreign&quot; name. A &quot;foreign&quot; name alway ends with a digit string preceded by an underscore to differentiate it from any possible local name. e.g. <code>/dev/md/1_1</code> or <code>/dev/md/home_0</code>.</dd>
+<dd>The <code>homehost</code> line gives a default value for the <code>--homehost=</code> option to mdadm. There should normally be only one other word on the line. It should either be a host name, or one of the special words <code>&lt;system&gt;,</code> <code>&lt;none&gt;</code> and <code>&lt;ignore&gt;</code>. If <code>&lt;system&gt;</code> is given, then the <code>gethostname</code>(<code>2</code>) systemcall is used to get the host name. This is the default. If <code>&lt;ignore&gt;</code> is given, then a flag is set so that when arrays are being auto-assembled the checking of the recorded <i>homehost</i> is disabled. If <code>&lt;ignore&gt;</code> is given it is also possible to give an explicit name which will be used when creating arrays. This is the only case when there can be more that one other word on the <code>HOMEHOST</code> line. If there are other words, or other <code>HOMEHOST</code> lines, they are silently ignored. If <code>&lt;none&gt;</code> is given, then the default of using <code>gethostname</code>(<code>2</code>) is over-ridden and no homehost name is assumed. When arrays are created, this host name will be stored in the metadata. When arrays are assembled using auto-assembly, arrays which do not record the correct homehost name in their metadata will be assembled using a &quot;foreign&quot; name. A &quot;foreign&quot; name alway ends with a digit string preceded by an underscore to differentiate it from any possible local name. e.g. <code>/dev/md/1_1</code> or <code>/dev/md/home_0</code>.</dd>
 <dt><code>AUTO</code></dt>
 <dd>A list of names of metadata format can be given, each preceded by a plus or minus sign. Also the word <i>homehost</i> is allowed as is <i>all</i> preceded by plus or minus sign. <i>all</i> is usually last. When <i>mdadm</i> is auto-assembling an array, either via <i>&#8211;assemble</i> or <i>&#8211;incremental</i> and it finds metadata of a given type, it checks that metadata type against those listed in this line. The first match wins, where <i>all</i> matches anything. If a match is found that was preceded by a plus sign, the auto assembly is allowed. If the match was preceded by a minus sign, the auto assembly is disallowed. If no match is found, the auto assembly is allowed. If the metadata indicates that the array was created for <i>this</i> host, and the word <i>homehost</i> appears before any other match, then the array is treated as a valid candidate for auto-assembly. This can be used to disable all auto-assembly (so that only arrays explicitly listed in mdadm.conf or on the command line are assembled), or to disable assembly of certain metadata types which might be handled by other software. It can also be used to disable assembly of all foreign arrays &#8211; normally such arrays are assembled but given a non-deterministic name in <code>/dev/md/</code>. The known metadata types are <code>0.90</code>, <code>1.x</code>, <code>ddf</code>, <code>imsm</code>. <code>AUTO</code> should be given at most once. Subsequent lines are silently ignored. Thus an earlier config file in a config directory will over-ride the setting in a later config file.</dd>
 <dt><code>POLICY</code></dt>
-<dd>This is used to specify what automatic behavior is allowed on devices newly appearing in the system and provides a way of marking spares that can be moved to other arrays as well as the migration domains. <i>Domain</i> can be defined through <i>policy</i> line by specifying a domain name for a number of paths from <code>/dev/disk/by-path/</code>. A device may belong to several domains. The domain of an array is a union of domains of all devices in that array. A spare can be automatically moved from one array to another if the set of the destination array&#8217;s <i>domains</i> contains all the <i>domains</i> of the new disk or if both arrays have the same <i>spare-group</i>. To update hot plug configuration it is necessary to execute <code>mdadm &#8211;udev-rules</code> command after changing the config file Keywords used in the <i>POLICY</i> line and supported values are:</dd>
+<dd>This is used to specify what automatic behavior is allowed on devices newly appearing in the system and provides a way of marking spares that can be moved to other arrays as well as the migration domains. <i>Domain</i> can be defined through <i>policy</i> line by specifying a domain name for a number of paths from <code>/dev/disk/by-path/</code>. A device may belong to several domains. The domain of an array is a union of domains of all devices in that array. A spare can be automatically moved from one array to another if the set of the destination array&#8217;s <i>domains</i> contains all the <i>domains</i> of the new disk or if both arrays have the same <i>spare-group</i>. To update hot plug configuration it is necessary to execute <code>mdadm --udev-rules</code> command after changing the config file Keywords used in the <i>POLICY</i> line and supported values are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>domain=</code></dt>
 <dd>any arbitrary string</dd>
 <dt><code>metadata=</code></dt>
@@ -127,18 +123,18 @@ description: "mdadm.conf – configuration for management of Software RAID with 
  ARRAY /dev/md2 devices=/dev/hda1,/dev/hdb1 # /dev/md4 and /dev/md5 are a spare-group and spares<br/>
  # can be moved between them<br/>
  ARRAY /dev/md4 uuid=b23f3c6d:aec43a9f:fd65db85:369432df </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;spare-group=group1<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;spare-group=group1<br/>
  ARRAY /dev/md5 uuid=19464854:03f71b1b:e0df2edd:246cc977 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;spare-group=group1<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;spare-group=group1<br/>
  # /dev/md/home is created if need to be a partitionable md array<br/>
  # any spare device number is allocated.<br/>
  ARRAY /dev/md/home UUID=9187a482:5dde19d9:eea3cc4a:d646ab8b </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;auto=part<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;auto=part<br/>
  # The name of this array contains a space.<br/>
  ARRAY /dev/md9 name=&#8217;Data Storage&#8217; POLICY domain=domain1 metadata=imsm path=pci-0000:00:1f.2-scsi-* </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;action=spare<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;action=spare<br/>
  POLICY domain=domain1 metadata=imsm path=pci-0000:04:00.0-scsi-[01]* </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;action=include<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;action=include<br/>
  # One domain comprising of devices attached to specified paths is defined.<br/>
  # Bare device matching first path will be made an imsm spare on hot plug.<br/>
  # If more than one array is created on devices belonging to domain1 and<br/>

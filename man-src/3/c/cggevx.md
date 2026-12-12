@@ -18,8 +18,7 @@ description: "cggevx.f –"
 <p> <code> CGGEVX computes the eigenvalues and, optionally, the left and/or right eigenvectors for GE matrices</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
  CGGEVX computes for a pair of N-by-N complex nonsymmetric matrices
  (A,B) the generalized eigenvalues, and optionally, the left and/or
@@ -42,11 +41,10 @@ description: "cggevx.f –"
      of(A, B) satisfies
      u(j) **H *A = lambda(j) * u(j) * *H * B.where u(j) * *H is the conjugate - transpose of u(j).
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>BALANC</i> </dd>
+<dd> <i>BALANC</i> </dd>
 <p>BALANC is CHARACTER * 1 Specifies the balance option to be performed : = &#8216;N&#8217; : do not diagonally scale or permute;<br/>
 = &#8216;P&#8217; : permute only;<br/>
 = &#8216;S&#8217; : scale only;<br/>
@@ -259,22 +257,19 @@ the routine
           &gt; N:  =N+1: other than QZ iteration failed in CHGEQZ.
                 =N+2: error return from CTGEVC.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> April 2012</dd></dl>
+<dd> April 2012</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   Balancing a matrix pair (A,B) includes, first, permuting rows and
   columns to isolate eigenvalues, second, applying diagonal similarity
@@ -294,7 +289,7 @@ the routine
   For further explanation of the reciprocal condition numbers RCONDE
   and RCONDV, see section 4.11 of LAPACK User's Guide.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 372 of file cggevx.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

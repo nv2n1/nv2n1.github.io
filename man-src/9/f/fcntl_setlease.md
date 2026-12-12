@@ -13,8 +13,7 @@ description: "fcntl_setlease – sets a lease on an open file"
 <h2>Arguments</h2>
 <p><i>fd</i></p>
 <dl>
-<dd>
-</dd><dd>open file descriptor</dd></dl>
+<dd>open file descriptor</dd></dl>
 <p> <i>filp</i></p>
 <dl>
 <dd>file pointer</dd></dl>

@@ -13,8 +13,7 @@ description: "rio_update_route_tables – Updates route tables in switches"
 <h2>Arguments</h2>
 <p><i>net</i></p>
 <dl>
-<dd>
-</dd><dd>RIO network to run update on</dd></dl>
+<dd>RIO network to run update on</dd></dl>
 <h2>Description</h2>
 <p>For each enumerated device, ensure that each switch in a system has correct routing entries. Add routes for devices that where unknown dirung the first enumeration pass through the switch.</p>
 <h2>Author</h2>

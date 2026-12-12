@@ -31,7 +31,7 @@ description: "zuncsd.f –"
  (M-P)-by-(M-P), Q-by-Q, and (M-Q)-by-(M-Q), respectively. C and S are
  R-by-R nonnegative diagonal matrices satisfying C^2 + S^2 = I, in
  which R = MIN(P,M-P,Q,M-Q).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOBU1</i> </dd>
@@ -164,7 +164,7 @@ description: "zuncsd.f –"
  &lt; 0: if INFO = -i, the i-th argument had an illegal value.
  &gt; 0: ZBBCSD did not converge. See the description of RWORK
  above for details.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>References: </code></p>
 <dl>
 <dd>[1] Brian D. Sutton. Computing the complete CS decomposition. Numer. Algorithms, 50(1):33-65, 2009.</dd></dl>

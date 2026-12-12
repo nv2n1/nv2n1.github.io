@@ -36,7 +36,7 @@ description: "qhold – hold back xxQS_NAMExx jobs from execution"
 <p> If a user uses the <code>-u</code> switch, the user may specify an additional <i>job/task_id_list</i>.</p>
 <dt><code>job/task_id_list</code></dt>
 <dd> Specified by the following form: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>job_id[.task_range][,job_id[.task_range],&#8230;]</i> </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;<i>job_id[.task_range][,job_id[.task_range],&#8230;]</i> </p>
 <p> If present, the <i>task_range</i> restricts the effect of the <i>qhold</i> operation to the array job task range specified as suffix to the job id (see the <code>-t</code> option to for further details on array jobs). </p>
 <p> The task range specifier has the form <i>n</i>[-<i>m</i>[:<i>s</i>]]. The range may be a single number, a simple range of the form <i>n</i>&#8211;<i>m</i> or a range with a step size <i>s</i>. </p>
 <p> Instead of <i>job/task_id_list</i> it is possible to use the keyword &#8216;all&#8217; to modify the hold state for all jobs of the current user.</dl>
@@ -48,8 +48,7 @@ description: "qhold – hold back xxQS_NAMExx jobs from execution"
 <dd> If set, specifies the default xxQS_NAMExx cell. To address a xxQS_NAMExx cell <i>qhold</i> uses (in the order of precedence): </dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
+<dd> The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
 <p> The name of the default cell, i.e. <code>default</code>. </p>
 </dl>
 </dl>

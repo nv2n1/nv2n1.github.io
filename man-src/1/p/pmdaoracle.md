@@ -36,11 +36,11 @@ description: "pmdaoracle – Oracle database PMDA"
 <dd> @sids &#8211; an array of $ORACLE_SID database identifiers [default: (&#8216;master&#8217;)]</dd></dl>
 <p> In order to test your local settings, a simple script is provided that will connect and disconnect from the database &#8211; verifying fundamental configuration is in place before continuing on. If the <code>$PCP_PMDAS_DIR/oracle/connect.pl</code> script cannot connect, do not proceed with installation of the PMDA as it will be unsuccessful. Correct your local settings first. </p>
 <p> Once this is setup, you can access the names and values for the oracle performance metrics by doing the following as root: </p>
-<p>#&nbsp;<wbr>cd&nbsp;<wbr>$PCP_PMDAS_DIR/oracle </p>
-<p>#&nbsp;<wbr>./Install </p>
+<p>#&nbsp;cd&nbsp;$PCP_PMDAS_DIR/oracle </p>
+<p>#&nbsp;./Install </p>
 <p> To uninstall, do the following as root: </p>
-<p>#&nbsp;<wbr>cd&nbsp;<wbr>$PCP_PMDAS_DIR/oracle </p>
-<p>#&nbsp;<wbr>./Remove </p>
+<p>#&nbsp;cd&nbsp;$PCP_PMDAS_DIR/oracle </p>
+<p>#&nbsp;./Remove </p>
 <p> <code>pmdaoracle</code> is launched by <i><a href="/docs/linux/man/1-pmcd/">pmcd</a></i>(1) and should never be executed directly. The Install and Remove scripts notify <i><a href="/docs/linux/man/1-pmcd/">pmcd</a></i>(1) when the agent is installed or removed.</p>
 <h2>CONNECTION STATE</h2>
 <p> By default, <code>pmdaoracle</code> will aggressively attempt to maintain persistent connections to Oracle to ensure timely responses to its queries, and will automatically re-connect if a connection drops. </p>

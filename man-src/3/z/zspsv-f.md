@@ -29,7 +29,7 @@ ZSPSV computes the solution to system of linear equations A * X = B for OTHER ma
  triangular matrices, D is symmetric and block diagonal with 1-by-1
  and 2-by-2 diagonal blocks. The factored form of A is then used to
  solve the system of equations A * X = B.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -82,7 +82,7 @@ ZSPSV computes the solution to system of linear equations A * X = B for OTHER ma
  has been completed, but the block diagonal matrix D is
  exactly singular, so the solution could not be
  computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -104,7 +104,7 @@ ZSPSV computes the solution to system of linear equations A * X = B for OTHER ma
  a44
  Packed storage of the upper triangle of A:
  AP = [ a11, a12, a22, a13, a23, a33, a14, a24, a34, a44 ]</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 163 of file zspsv.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

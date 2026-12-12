@@ -5,6 +5,7 @@ name: "globus_xio_file_driver_envs"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_xio_file_driver_envs/"
+description: "Environment Variables - The file driver uses the following environment variables • GLOBUS_XIO_FILE_DEBUG Available if using a debug build. See..."
 ---
 
 Environment Variables - The file driver uses the following environment variables

@@ -20,40 +20,38 @@ description: "dkms – Dynamic Kernel Module Support"
 <dd>module/module-version</code><i>&nbsp;</i>] [<code>/path/to/source-tree</code><i>&nbsp;</i>] [<code>/path/to/tarball.tar</code><i>&nbsp;</i>]</dd>
 <dd>Adds a module/module-version combination to the tree for builds and installs. If module/module-version, -m module/module-version, or -m module -v version are passed as options, this command requires source in <i>/usr/src/&lt;module&gt;-&lt;module-version&gt;/</i> as well as a properly formatted <i>dkms.conf</i> file. If <i>/path/to/source-tree</i> is passed as an option, and source-tree contains a <i>dkms.conf</i> file, it will copy <i>/path/to/source-tree</i> to <i>/usr/src/module-module-version.</i> If <i>/path/to/tarball.tar</i> is passed, this command behaves like the <code>ldtarball</code> command.</dd>
 <dt> <code>remove</code> [<code></dt>
-<dd>module/module-version</code><i>&nbsp;</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>] [<code>&#8211;all</code><i>&nbsp;</i>]</dd>
-<dd>Removes a module/version or module/version/kernel/arch combination from the tree. If the module is currently installed, it first uninstalls it and if applicable, will replace it with its original_module. Use the <code>&#8211;all</code> option in order to remove all instances for every kernel at once.</dd>
+<dd>module/module-version</code><i>&nbsp;</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>] [<code>--all</code><i>&nbsp;</i>]</dd>
+<dd>Removes a module/version or module/version/kernel/arch combination from the tree. If the module is currently installed, it first uninstalls it and if applicable, will replace it with its original_module. Use the <code>--all</code> option in order to remove all instances for every kernel at once.</dd>
 <dt> <code>build</code> [<code></dt>
 <dd>module/module-version</code><i>&nbsp;</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>]</dd>
 <dd>Builds the specified module/version combo for the specified kernel/arch. If the <i>-k</i> option is not specified it builds for the currently running kernel and arch.. All builds occur in the directory <i>/var/lib/dkms/&lt;module&gt;/&lt;module-version&gt;/build/.</i> If the module/module-version combo has not been added, dkms will try to add it, and in that case <code>build</code> can take the same arguments that <code>add</code> can.</dd>
 <dt> <code>unbuild</code> [<code></dt>
-<dd>module/module-version</code><i>&nbsp;</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>] [<code>&#8211;all</code><i>&nbsp;</i>]</dd>
-<dd>Undoes the build for a module/version or module/version/kernel/arch combination from the tree. If the module is currently installed, it first uninstalls it and if applicable, will replace it with its original_module. Finally all binary kernel modules are removed. Use the <code>&#8211;all</code> option in order to remove all instances for every kernel at once.</dd>
+<dd>module/module-version</code><i>&nbsp;</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>] [<code>--all</code><i>&nbsp;</i>]</dd>
+<dd>Undoes the build for a module/version or module/version/kernel/arch combination from the tree. If the module is currently installed, it first uninstalls it and if applicable, will replace it with its original_module. Finally all binary kernel modules are removed. Use the <code>--all</code> option in order to remove all instances for every kernel at once.</dd>
 <dt> <code>install</code> [<code></dt>
 <dd>module/module-version</code><i>&nbsp;</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>] [<code>/path/to/driver.rpm</code><i>&nbsp;</i>]</dd>
 <dd>Installs a built module/version combo onto the kernel it was built for. If the kernel option is not specified it assumes the currently running kernel. If the module has not been built, dkms will try to build it. If the module has not been added, dkms will try to add it. In both cases, the <code>install</code> command can then take the same arguments as the <code>build</code> or <code>add</code> commands. If you pass a .rpm file, dkms will try to install that file with <code>rpm -Uvh</code> , and it will perform an <code>autoinstall</code> action to be sure that everything is built for your kernel if the RPM installed successfully.</dd>
 <dt> <code>uninstall</code> [<code></dt>
-<dd>module/module-version</code><i>&nbsp;</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>] [<code>&#8211;all</code><i>&nbsp;</i>]</dd>
-<dd>Uninstalls an installed module/module-version combo from the kernel/arch passed in the -k option, or the current kernel if the -k option was not passed. Use the <code>&#8211;all</code> option in order to uninstall all instances for every kernel at once. After uninstall completion, the driver will be left in the built state. To completely remove a driver, the remove action should be utilized.</dd>
-<dt> <code>match</code> [<code>&#8211;templatekernel</code><i>&nbsp;kernel/arch</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>]</dt>
-<dd>
-</dd><dd>Match installs modules onto the specified kernel by looking at the configuration of the specified <code>templatekernel.</code> Every module that is installed on the <code>templatekernel</code> within <code>dkms</code> is then installed on that specified kernel.</dd>
-<dt> <code>mkdriverdisk</code> [<code>-d</code><i>&nbsp;distro</i>] [<code>-r</code><i>&nbsp;release</i>] [<code>&#8211;media</code><i>&nbsp;mediatype</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>] [<code></dt>
+<dd>module/module-version</code><i>&nbsp;</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>] [<code>--all</code><i>&nbsp;</i>]</dd>
+<dd>Uninstalls an installed module/module-version combo from the kernel/arch passed in the -k option, or the current kernel if the -k option was not passed. Use the <code>--all</code> option in order to uninstall all instances for every kernel at once. After uninstall completion, the driver will be left in the built state. To completely remove a driver, the remove action should be utilized.</dd>
+<dt> <code>match</code> [<code>--templatekernel</code><i>&nbsp;kernel/arch</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>]</dt>
+<dd>Match installs modules onto the specified kernel by looking at the configuration of the specified <code>templatekernel.</code> Every module that is installed on the <code>templatekernel</code> within <code>dkms</code> is then installed on that specified kernel.</dd>
+<dt> <code>mkdriverdisk</code> [<code>-d</code><i>&nbsp;distro</i>] [<code>-r</code><i>&nbsp;release</i>] [<code>--media</code><i>&nbsp;mediatype</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>] [<code></dt>
 <dd>module/version</code><i>&nbsp;</i>]</dd>
 <dd>Creates a floppy driver disk image for use when updated drivers are needed to install an OS. Currently, the supported distributions are redhat, suse and UnitedLinux. For Red Hat driver disks, necessary driver disk files are looked for in the redhat_driver_disk subdirectory of your module source directory. You must specify the distro while using this action. Driver disks can be made for single kernels or can be made to support multiple kernels. To create a driver disk image with modules for multiple kernels, just specify multiple -k parameters on the command line (-k kernel1/arch1 -k kernel2/arch2). </dd>
 <p> Red Hat introduced DDv3 starting with RHEL6. To create Red Hat DDv3, specify <code>-d redhat3</code> and specify the specfile to use with <i>&#8211;spec=specfile.</i> If no specfile is specified, DKMS will use <i>/etc/dkms/template-dkms-redhat-kmod.spec</i> </p>
 <p> For suse/UnitedLinux driver disks, /usr/share/YaST2/modules/Vendor.ycp will also be copied to the driver disk; no other files are needed. However, for these distros, you must specify a -r release. For SuSE 9.1, it would be -d suse -r 9.1. For SLES9, it would be -d suse -r sles9. </p>
-<p> By default the disk image it creates is 1440 (k) in size. This can be overridden by specifying a different <code>&#8211;size ####</code> which should should be given as a number in kilobytes divisible by 20. </p>
-<p> You may have more content than will fit on a floppy. Therefore, DKMS can now generate image files of different types. <code>&#8211;media floppy (default)</code> to generate a floppy disk image, or <code>&#8211;media iso</code> to generate a CD-ROM ISO file, or <code>&#8211;media tar</code> to generate a tar file. </p>
+<p> By default the disk image it creates is 1440 (k) in size. This can be overridden by specifying a different <code>--size ####</code> which should should be given as a number in kilobytes divisible by 20. </p>
+<p> You may have more content than will fit on a floppy. Therefore, DKMS can now generate image files of different types. <code>--media floppy (default)</code> to generate a floppy disk image, or <code>--media iso</code> to generate a CD-ROM ISO file, or <code>--media tar</code> to generate a tar file. </p>
 <p> You may copy the floppy or ISO image file to a USB key to be used with OS installer.</p>
 <dt> <code>mktarball</code> [<code></dt>
-<dd>module/module-version</code><i>&nbsp;</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>] [<code>&#8211;archive</code><i>&nbsp;/path/to/tarball.tar</i>] [<code>&#8211;source-only</code><i>&nbsp;</i>] [<code>&#8211;binaries-only</code><i>&nbsp;</i>]</dd>
-<dd>Creates a tarball archive for the specified module/version of all files in the DKMS tree for that module/version combination. This includes the source and any built modules for kernels in the tree (as specified). Otherwise, you can specify a singular kernel to archive only, or multiple kernels to archive (-k kernel1/arch1 -k kernel2/arch2). Optionally, you can use <code>&#8211;archive</code> to specify the file that you would like to save this tarball to. You can also specify <code>&#8211;binaries-only</code> if you want the resultant tarball not to include the module source. Likewise, <code>&#8211;source-only</code> can be used to specify that no prebuilt binaries should be included in the tarball. In general, <code>mktarball</code> is great for systems management purposes as you can build your driver on just one system and then use <code>ldtarball</code> on all of your other systems to get the same built modules loaded without having to wait for anything to compile.</dd>
-<dt> <code>ldtarball</code> [<code>/path/to/tarball.tar</code><i>&nbsp;</i>] [<code>&#8211;force</code><i>&nbsp;</i>]</dt>
-<dd>
-</dd><dd>This takes a tarball made from the <code>mktarball</code> command and loads it into your DKMS tree. This will leave any newly added modules in the built state and <code>dkms install</code> should then be called to install any of them. If files already exist where <code>ldtarball</code> is attempting to place them, it will warn and not copy over them. The <code>&#8211;force</code> option should be used to override this.</dd>
+<dd>module/module-version</code><i>&nbsp;</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>] [<code>--archive</code><i>&nbsp;/path/to/tarball.tar</i>] [<code>--source-only</code><i>&nbsp;</i>] [<code>--binaries-only</code><i>&nbsp;</i>]</dd>
+<dd>Creates a tarball archive for the specified module/version of all files in the DKMS tree for that module/version combination. This includes the source and any built modules for kernels in the tree (as specified). Otherwise, you can specify a singular kernel to archive only, or multiple kernels to archive (-k kernel1/arch1 -k kernel2/arch2). Optionally, you can use <code>--archive</code> to specify the file that you would like to save this tarball to. You can also specify <code>--binaries-only</code> if you want the resultant tarball not to include the module source. Likewise, <code>--source-only</code> can be used to specify that no prebuilt binaries should be included in the tarball. In general, <code>mktarball</code> is great for systems management purposes as you can build your driver on just one system and then use <code>ldtarball</code> on all of your other systems to get the same built modules loaded without having to wait for anything to compile.</dd>
+<dt> <code>ldtarball</code> [<code>/path/to/tarball.tar</code><i>&nbsp;</i>] [<code>--force</code><i>&nbsp;</i>]</dt>
+<dd>This takes a tarball made from the <code>mktarball</code> command and loads it into your DKMS tree. This will leave any newly added modules in the built state and <code>dkms install</code> should then be called to install any of them. If files already exist where <code>ldtarball</code> is attempting to place them, it will warn and not copy over them. The <code>--force</code> option should be used to override this.</dd>
 <dt> <code>mkrpm</code> [<code></dt>
-<dd>module/module-version</code><i>&nbsp;</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>] [<code>&#8211;source-only</code><i>&nbsp;</i>] [<code>&#8211;binaries-only</code><i>&nbsp;</i>]</dd>
-<dd>This action allows you to create an RPM package for a specified module / version. It uses a template .spec file found in <i>/etc/dkms/template-dkms-mkrpm.spec</i> as the basis for the RPM. Alternatively, if DKMS finds a file called <i>/usr/src/&lt;module&gt;-&lt;module-version&gt;/&lt;module&gt;-dkms-mkrpm.spec</i> it will use that .spec file instead. In general, a DKMS tarball is placed inside the contents of this RPM, and the RPM itself calls various DKMS commands to load this tarball, build and install modules on the end user&#8217;s system. If you do not want your RPM to contain any prebuilt binaries, be sure to specify <code>&#8211;source-only</code> in the mkrpm command.</dd>
+<dd>module/module-version</code><i>&nbsp;</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>] [<code>--source-only</code><i>&nbsp;</i>] [<code>--binaries-only</code><i>&nbsp;</i>]</dd>
+<dd>This action allows you to create an RPM package for a specified module / version. It uses a template .spec file found in <i>/etc/dkms/template-dkms-mkrpm.spec</i> as the basis for the RPM. Alternatively, if DKMS finds a file called <i>/usr/src/&lt;module&gt;-&lt;module-version&gt;/&lt;module&gt;-dkms-mkrpm.spec</i> it will use that .spec file instead. In general, a DKMS tarball is placed inside the contents of this RPM, and the RPM itself calls various DKMS commands to load this tarball, build and install modules on the end user&#8217;s system. If you do not want your RPM to contain any prebuilt binaries, be sure to specify <code>--source-only</code> in the mkrpm command.</dd>
 <dt> <code>mkdeb</code> [<code></dt>
 <dd>module/module-version</code><i>&nbsp;</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>]</dd>
 <dd>This action allows you to create a debian binary package for a specified module / version. It uses a template debian directory found in <i>/etc/dkms/template-dkms-mkdeb</i> as the basis for the package. Alternatively, if DKMS finds a file called <i>/usr/src/&lt;module&gt;-&lt;module-version&gt;/&lt;module&gt;-dkms-mkdeb</i> it will use that folder instead. In general, a DKMS tarball is placed inside the contents of this package, and the package itself calls various DKMS commands to load this tarball, build and install modules on the end user&#8217;s system.</dd>
@@ -64,14 +62,13 @@ description: "dkms – Dynamic Kernel Module Support"
 <dd>module/module-version</code><i>&nbsp;</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>]</dd>
 <dd>This action allows you to create a debian source package for a specified module / version. It will create a .tar.gz, and a .dsc. All options supported by <code>mkdeb</code> are supported by it. The main difference in it&#8217;s usage is that it will look in <i>/etc/dkms/template-dkms-mkdsc</i> as the basis for the package. Alternatively, if DKMS finds a file called <i>/usr/src/&lt;module&gt;-&lt;module-version&gt;/&lt;module&gt;-dkms-mkdsc</i> it will use that folder instead.</dd>
 <dt> <code>mkkmp</code> [<code></dt>
-<dd>module/module-version</code><i>&nbsp;</i>] [<code>&#8211;spec</code><i>&nbsp;specfile</i>]</dd>
+<dd>module/module-version</code><i>&nbsp;</i>] [<code>--spec</code><i>&nbsp;specfile</i>]</dd>
 <dd>This action allows you to create an Kernel Module Package source RPM for a specified module / version. It uses the .spec file specified by <i>&#8211;spec=specfile</i> else <i>$module-kmp.spec</i> as the basis for the RPM. The generated source RPM may then be built using SuSE&#8217;s build.rpm or Fedora/RHEL&#8217;s mock chroot environments. See <a rel="nofollow" href="http://kerneldrivers.org/">http://kerneldrivers.org/</a> for more details on KMPs.</dd>
 <dt> <code>status</code> [<code></dt>
 <dd>module/module-version</code><i>&nbsp;</i>] [<code>-k</code><i>&nbsp;kernel/arch</i>]</dd>
 <dd>Returns the current status of modules, versions and kernels within the tree as well as whether they have been added, built or installed. Status can be shown for just a certain module, a certain kernel, a module/version combination or a module/version/kernel combination.</dd>
 <dt> <code>autoinstall</code></dt>
-<dd>
-</dd><dd>Attempt to install the latest revision of all modules that have been installed for other kernel revisions. dkms_autoinstaller is a stub that uses this action to perform its work.</dd></dl>
+<dd>Attempt to install the latest revision of all modules that have been installed for other kernel revisions. dkms_autoinstaller is a stub that uses this action to perform its work.</dd></dl>
 <h2>Options</h2>
 <dl>
 <dt><code>-m &lt;module&gt;/&lt;module-version&gt;</code></dt>
@@ -80,58 +77,58 @@ description: "dkms – Dynamic Kernel Module Support"
 <dd>The version of the module to execute the specified action upon. This option only has to be specified if you pass a <code>-m</code> option without a &lt;module-version&gt; component of its own.</dd>
 <dt><code>-k &lt;kernel-version&gt;/&lt;arch&gt;</code></dt>
 <dd>The kernel and arch to perform the action upon. You can specify multiple kernel version/arch pairs on the command line by repeating the -k argument with a different kernel version and arch. However, not all actions support multiple kernel versions (it will error out in this case). The arch part can be omitted, and DKMS will assume you want it to be the arch of the currently running system.</dd>
-<dt><code>-a, &#8211;arch</code></dt>
+<dt><code>-a, --arch</code></dt>
 <dd>The system architecture to perform the action upon. It is optional if you pass it as part of the <code>-k</code> option. If not specified, it assumes the arch of the currently running system (`uname -m`). You can specify multiple arch parameters on the same command line by repeating the -a argument with a different arch name. When multiple architectures are specified, there must be a 1:1 relationship between -k arguments to -a arguments. DKMS will then assume the first -a argument aligns with the first -k kernel and so on for the second, third, etc. </dd>
 <p> For example, if you were to specify: -k kernel1 -k kernel2 -a i386 -k kernel3 -a i686 -a x86_64, DKMS would process this as: kernel1-i386, kernel2-i686, kernel3-x86_64.</p>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd>Quiet.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd>Prints the currently installed version of dkms and exits.</dd>
 <dt><code>-c &lt;dkms.conf-location&gt;</code></dt>
 <dd>The location of the <i>dkms.conf</i> file. This is needed for the add action and if not specified, it is assumed to be located in <i>/usr/src/&lt;module&gt;-&lt;module-version&gt;/.</i> See below for more information on the format of <i>dkms.conf.</i></dd>
-<dt><code>-d, &#8211;distro</code></dt>
+<dt><code>-d, --distro</code></dt>
 <dd>The distribution being used. This is only currently needed for <code>mkdriverdisk.</code> The supported distros are <code>redhat,</code> <code>suse</code> and <code>UnitedLinux.</code> See the sections on <code>mkdriverdisk</code> and <code>mkkmp</code> for more information.</dd>
-<dt><code>-r, &#8211;release</code></dt>
+<dt><code>-r, --release</code></dt>
 <dd>The release being used. This is only currently used for <code>mkdriverdisk</code> and is only used for suse or UnitedLinux distros (eg. -r 9.1). It is used in the internal makeup of the driverdisk.</dd>
-<dt><code>&#8211;size</code></dt>
+<dt><code>--size</code></dt>
 <dd>The size of the driver disk image to be created. By default, this value is set at 1440. Any different size should be given as an integer value only, should be divisible by 20 and should represent the number of kilobytes of the image size you desire.</dd>
-<dt><code>&#8211;config &lt;kernel-.config-location&gt;</code></dt>
+<dt><code>--config &lt;kernel-.config-location&gt;</code></dt>
 <dd>During a <code>build</code> this option is used to specify an alternate location for the kernel .config file which was used to compile that kernel. Normally, <code>dkms</code> uses the Red Hat standard location and config filenames located in <i>/usr/src/linux-&lt;kernel&gt;/configs/.</i> If the config for the kernel that you are building a module for is not located here or does not have the expected name in this location, you will need to tell <code>dkms</code> where the necessary .config can be found so that your kernel can be properly prepared for the module build.</dd>
-<dt><code>&#8211;archive &lt;tarball-location&gt;</code></dt>
-<dd>This option is used during a <code>ldtarball</code> action to specify the location of the tarball you wish to load into your DKMS tree. You only have to specify the <code>&#8211;archive</code> part of this option if &lt;tarball-location&gt; does not already exist as a file.</dd>
-<dt><code>&#8211;templatekernel &lt;kernel-version&gt;</code></dt>
+<dt><code>--archive &lt;tarball-location&gt;</code></dt>
+<dd>This option is used during a <code>ldtarball</code> action to specify the location of the tarball you wish to load into your DKMS tree. You only have to specify the <code>--archive</code> part of this option if &lt;tarball-location&gt; does not already exist as a file.</dd>
+<dt><code>--templatekernel &lt;kernel-version&gt;</code></dt>
 <dd>This option is required for the action: <code>match.</code> Match will look at the templatekernel specified and install all of the same module/version combinations on the other kernel.</dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd>This option can be used in conjunction with <code>ldtarball</code> to force copying over of extant files.</dd>
-<dt><code>&#8211;binaries-only</code></dt>
+<dt><code>--binaries-only</code></dt>
 <dd>This option can be used in conjunction with <code>mktarball</code> in order to create a DKMS tarball which does not contain the source for the module within it. This can be helpful in reducing the size of the tarball if you know that the system which this tarball will be loaded upon already has the source installed. In order to load a tarball made as binaries-only <code>you must</code> have the module source in that systems DKMS tree. If you do not, DKMS <code>will refuse</code> to load a binaries-only tarball.</dd>
-<dt><code>&#8211;source-only</code></dt>
+<dt><code>--source-only</code></dt>
 <dd>This option can be used in conjunction with <code>mktarball</code> or <code>mkrpm</code> or <code>mkdeb</code> in order to create a DKMS tarball which does not contain any prebuilt kernel module binaries within it. This is helpful if you simply want to easily tar up your source but don&#8217;t want anything prebuilt within it. Likewise, if you are using <code>mkrpm</code> but do not want the RPM you create to have any prebuilt modules within it, passing this option will keep its internal DKMS tarball from containing any prebuilt modules.</dd>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd>This option can be used to automatically specify all relevant kernels/arches for a module/module-version. This is useful for things like <code>remove</code> , <code>mktarball</code> , etc. This saves the trouble of having to actually specify -k kernel1 -a arch1 -k kernel2 -a arch2 for every kernel you have built your module for.</dd>
-<dt><code>&#8211;no-prepare-kernel</code></dt>
+<dt><code>--no-prepare-kernel</code></dt>
 <dd>This option keeps DKMS from first preparing your kernel before building a module for it. Generally, this option should not be used so as to ensure that modules are compiled correctly.</dd>
-<dt><code>&#8211;no-clean-kernel</code></dt>
+<dt><code>--no-clean-kernel</code></dt>
 <dd>This option keeps DKMS from cleaning your kernel source tree after a build.</dd>
-<dt><code>&#8211;no-depmod</code></dt>
+<dt><code>--no-depmod</code></dt>
 <dd>This option prevents DKMS from running the depmod command during <code>install</code> and <code>uninstall</code> which will avoid (re)calculating module dependencies and thereby save time.</dd>
-<dt><code>&#8211;kernelsourcedir &lt;kernel-source-directory-location&gt;</code></dt>
+<dt><code>--kernelsourcedir &lt;kernel-source-directory-location&gt;</code></dt>
 <dd>Using this option you can specify the location of your kernel source directory. Most likely you will not need to set this if your kernel source is accessible via <i>/lib/modules/$kernel_version/build.</i></dd>
-<dt><code>&#8211;directive &lt;cli-directive=cli-value&gt;</code></dt>
-<dd>Using this option, you can specify additional directives from the command line. The <code>&#8211;directive</code> option can be used multiple times on the same command-line to specify multiple additional command line directives.</dd>
-<dt><code>&#8211;rpm_safe_upgrade</code></dt>
+<dt><code>--directive &lt;cli-directive=cli-value&gt;</code></dt>
+<dd>Using this option, you can specify additional directives from the command line. The <code>--directive</code> option can be used multiple times on the same command-line to specify multiple additional command line directives.</dd>
+<dt><code>--rpm_safe_upgrade</code></dt>
 <dd>This flag should be used when packaging DKMS enabled modules in RPMs. It should be specified during both the <code>add</code> and <code>remove</code> actions in the RPM spec to ensure that DKMS and RPM behave correctly in all scenarios when upgrading between various versions of a dkms enabled module RPM package. See the sample.spec file for an example or read more in the section below on Creating RPMs Which Utilize DKMS.</dd>
-<dt><code>&#8211;spec specfile</code></dt>
+<dt><code>--spec specfile</code></dt>
 <dd>This option is used by the <code>mkkmp</code> action to specify which RPM spec file to use when generating the KMP. <i>specfile</i> will be sought in the module source directory.</dd>
-<dt><code>&#8211;dkmstree path/to/place</code></dt>
+<dt><code>--dkmstree path/to/place</code></dt>
 <dd>Provides a destination tree for building and installing modules to. Useful in cases that you don&#8217;t want to contaminate a system when using solely for building.</dd>
-<dt><code>&#8211;sourcetree path/to/place</code></dt>
+<dt><code>--sourcetree path/to/place</code></dt>
 <dd>Provides a location to build a DKMS package from. Useful for systems that you may not have root access, but would still like to be able to build DKMS packages.</dd>
-<dt><code>&#8211;installtree path/to/place</code></dt>
+<dt><code>--installtree path/to/place</code></dt>
 <dd>Provides a location to place modules when a <i>dkms install</i> command is issued.</dd>
-<dt><code>&#8211;legacy-postinst=[0|1]</code></dt>
+<dt><code>--legacy-postinst=[0|1]</code></dt>
 <dd>Includes a legacy postinstall script so that a DEB or RPM built by DKMS can be used on versions prior than DKMS 2.1. This option currently defaults to 1.</dd>
-<dt><code>&#8211;dkmsframework path/to/file</code></dt>
+<dt><code>--dkmsframework path/to/file</code></dt>
 <dd>A supplemental configuration file to the system-wide dkms framework, typically located in /etc/dkms/framework.conf. All option that are normally provided on a command line can be provided in this file.</dd>
 <dt><code>-j number</code></dt>
 <dd>Run no more than <i>number</i> jobs in parallel; see the -j option of <i><a href="/docs/linux/man/1-make/">make</a>(1).</i> Defaults to the number of CPUs in the system, detected by <i><a href="/docs/linux/man/1-nproc/">nproc</a>(1).</i> Specify 0 to impose no limit on the number of parallel jobs.</dd></dl>
@@ -185,9 +182,9 @@ description: "dkms – Dynamic Kernel Module Support"
 <p>&nbsp;ubuntu_804=&quot;Ubuntu<br/>
 &nbsp;8.04&quot;<br/>
 &nbsp;if&nbsp;[&nbsp;-x&nbsp;/usr/bin/lsb_release&nbsp;];&nbsp;then<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;[&nbsp;&quot;$(/usr/bin/lsb_release -sir)&quot;&nbsp;==&nbsp;&quot;${ubuntu_804}&quot;&nbsp;];&nbsp;then<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;OBSOLETE_BY=&quot;2.6.25&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;fi<br/>
+&nbsp;&nbsp;&nbsp;if&nbsp;[&nbsp;&quot;$(/usr/bin/lsb_release -sir)&quot;&nbsp;==&nbsp;&quot;${ubuntu_804}&quot;&nbsp;];&nbsp;then<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OBSOLETE_BY=&quot;2.6.25&quot;<br/>
+&nbsp;&nbsp;&nbsp;fi<br/>
 &nbsp;fi </p>
 <dt><code>PATCH[#]=</code></dt>
 <dd>Use the PATCH directive array to specify patches which should be applied to your source before a build occurs. All patches are expected to be in -p1 format and are applied with the patch -p1 command. Each directive should specify the filename of the patch to apply, and all patches must be located in the patches subdirectory of your source directory ( <i>/usr/src/&lt;module&gt;-&lt;module-version&gt;/patches/</i> ). If any patch fails to apply, the build will be halted and the rejections can be inspected in <i>/var/lib/dkms/&lt;module&gt;/&lt;module-version&gt;/build/.</i> If a PATCH should only be applied conditionally, the <code>PATCH_MATCH[#]</code> array should be used, and a corresponding regular expression should be placed in <code>PATCH_MATCH[#]</code> which will alert dkms to only use that <code>PATCH[#]</code> if the regular expression matches the kernel which the module is currently being built for.</dd>
@@ -213,7 +210,7 @@ description: "dkms – Dynamic Kernel Module Support"
 <dd>The name of the script to be run before a <code>build</code> is performed. The path should be given relative to the root directory of your source.</dd>
 <dt><code>PRE_INSTALL=</code></dt>
 <dd>The name of the script to be run before an <code>install</code> is performed. The path should be given relative to the root directory of your source. If the script exits with a non-zero value, the install will be aborted. This is typically used to perform a custom version comparison.</dd>
-<dt></dt></dl>
+</dl>
 <h2>Dkms.Conf Variables</h2>
 <dd>Within your <i>dkms.conf</i> file, you can use certain variables which will be replaced at run-time with their values.</dd>
 <dl>
@@ -224,7 +221,7 @@ description: "dkms – Dynamic Kernel Module Support"
 <dt><code>$source_tree</code></dt>
 <dd>See the section on /etc/dkms/framework.conf for more information. This variable represents the location where DKMS keeps source on the local system. By default this is <i>/usr/src</i> , but this value should not be hard-coded into a dkms.conf in the event that the local user has changed it on their system.</dd>
 <dt><code>$kernel_source_dir</code></dt>
-<dd>This variable holds the value of the location of your kernel source directory. Usually, this will be <i>/lib/modules/$kernelver/build</i> , unless otherwise specified with the <code>&#8211;kernelsourcedir</code> option.</dd></dl>
+<dd>This variable holds the value of the location of your kernel source directory. Usually, this will be <i>/lib/modules/$kernelver/build</i> , unless otherwise specified with the <code>--kernelsourcedir</code> option.</dd></dl>
 <h2>Dkms.Conf Overrides</h2>
 <p>You can override the module-provided <i>dkms.conf</i> files. Every time after a dkms.conf file is read, dkms will look for and read the following files in order: </p>
 <p> <i>/etc/dkms/&lt;module&gt;.conf</i><br/>
@@ -253,7 +250,7 @@ description: "dkms – Dynamic Kernel Module Support"
 <p> Note that the end state of your modules.conf file very much depends on what kernel modules exist in the final kernel you remove your DKMS module from. This is an imperfect system caused by the fact that there is only one modules.conf file for every kernel on your system even though various kernels use different modules. In a perfect world, there would be one modules.conf file for every kernel (just like System.map).</p>
 <h2>Creating Rpms Which Utilize Dkms</h2>
 <p>See the <i>sample.spec</i> file packaged with <code>DKMS</code> as an example for what your RPM spec file might look like. Creating RPMs which utilize <code>dkms</code> is a fairly straight-forward process. The RPM need only to install the source into <i>/usr/src/&lt;module&gt;-&lt;module-version&gt;/</i> and then employ <code>dkms</code> itself to do all the work of installation. As such, the RPM should first untar the source into this directory. From here, within the RPM <i>.spec</i> file, a <code>dkms add</code> should be called (remember to use the &#8211;rpm_safe_upgrade flag during the add) followed by a <code>dkms build</code> followed by a <code>dkms install.</code> Your <i>dkms.conf</i> file should be placed within the <i>/usr/src/&lt;module&gt;-&lt;module-version&gt;/</i> directory. </p>
-<p> Under the removal parts of the <i>.spec</i> file, all that needs to be called is a: dkms remove -m &lt;module&gt; -v &lt;module-version&gt; &#8211;all &#8211;rpm_safe_upgrade. Use of the <code>&#8211;rpm_safe_upgrade</code> flag is imperative for making sure DKMS and RPM play nicely together in all scenarios of using the -Uvh flag with RPM to upgrade dkms enabled packages. It will only function if used during both the add <code>and</code> remove actions within the same RPM spec file. Its use makes sure that when upgrading between different releases of an RPM for the same &lt;module-version&gt;, DKMS does not do anything dumb (eg. it ensures a smooth upgrade from megaraid-2.09-5.noarch.rpm to megaraid-2.09-6.noarch.rpm). </p>
+<p> Under the removal parts of the <i>.spec</i> file, all that needs to be called is a: dkms remove -m &lt;module&gt; -v &lt;module-version&gt; &#8211;all &#8211;rpm_safe_upgrade. Use of the <code>--rpm_safe_upgrade</code> flag is imperative for making sure DKMS and RPM play nicely together in all scenarios of using the -Uvh flag with RPM to upgrade dkms enabled packages. It will only function if used during both the add <code>and</code> remove actions within the same RPM spec file. Its use makes sure that when upgrading between different releases of an RPM for the same &lt;module-version&gt;, DKMS does not do anything dumb (eg. it ensures a smooth upgrade from megaraid-2.09-5.noarch.rpm to megaraid-2.09-6.noarch.rpm). </p>
 <p> It should be noted that a binary RPM which contains source is not a traditional practice. However, given the benefits of <code>dkms</code> it hopefully will become so. As the RPM created which utilizes <code>dkms</code> is not architecture specific, <code>BuildArch: noarch</code> should be specified in the <i>.spec</i> file to indicate that the package can work regardless of the system architecture. Also note that DKMS RPM upgrades (-U option) will automatically work because of the structure of the <code>dkms</code> tree. </p>
 <p> Lastly, as a matter of convention, you should name your RPM: &lt;package&gt;-&lt;version&gt;-&lt;rpm-version&gt;dkms.noarch.rpm. The word <code>dkms</code> as part of the rpm-version signifies that the RPM works within the DKMS framework.</p>
 <h2>Author</h2>

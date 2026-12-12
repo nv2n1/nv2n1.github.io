@@ -17,7 +17,7 @@ description: "ecn – Shorewall ECN file"
 <p> <code>INTERFACE</code> &#8211; <i>interface</i></p>
 <dl>
 <dd>Interface through which host(s) communicate with the firewall</dd></dl>
-<p> <code>HOST(S)</code> (Optional) &#8211; [<code>&#8211;</code>|<i>address-or-address-range</i>[<code>,</code><i>address-or-address-range</i>]&#8230;]</p>
+<p> <code>HOST(S)</code> (Optional) &#8211; [<code>--</code>|<i>address-or-address-range</i>[<code>,</code><i>address-or-address-range</i>]&#8230;]</p>
 <dl>
 <dd>Comma-separated list of host and/or network addresses. If left empty or supplied as &quot;-&quot;, 0.0.0.0/0 is assumed. If your kernel and iptables include iprange match support then IP address ranges are also permitted.</dd></dl>
 <h2>Files</h2>

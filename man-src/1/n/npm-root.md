@@ -11,8 +11,7 @@ description: "npm-root – Display npm root"
 <p> <code>npm-root</code> &#8211; Display npm root </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm root [-g]
 </pre>

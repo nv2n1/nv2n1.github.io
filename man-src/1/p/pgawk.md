@@ -97,7 +97,7 @@ description: "gawk – pattern scanning and processing language"
 <dd> <p> <code>--posix</code> This turns on <i>compatibility</i> mode, with the following additional restrictions: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <code>\x</code> escape sequences are not recognized. </p>
@@ -142,7 +142,7 @@ description: "gawk – pattern scanning and processing language"
 <h2>AWK PROGRAM EXECUTION</h2>
 <p> An AWK program consists of a sequence of pattern-action statements and optional function definitions. </p>
 <dl>
-<dd> <p> <code>@include &quot;</code><i>filename</i><code>&quot; </code><i>pattern</i><code><code>&nbsp;<wbr></code>{ </code><i>action statements</i><code> }</code><br/>
+<dd> <p> <code>@include &quot;</code><i>filename</i><code>&quot; </code><i>pattern</i><code><code>&nbsp;</code>{ </code><i>action statements</i><code> }</code><br/>
  <br/>
  <code>function </code><i>name</i><code>(</code><i>parameter list</i><code>) { </code><i>statements</i><code> }</code> </p>
  </dd></dl>
@@ -240,7 +240,7 @@ description: "gawk – pattern scanning and processing language"
 <dd> <p> The elements of this array provide access to information about the running AWK program. On some systems, there may be elements in the array, <code>&quot;group1&quot;</code> through <code>&quot;group</code><i>n</i><code>&quot;</code> for some <i>n</i>, which is the number of supplementary groups that the process has. Use the <code>in</code> operator to test for these elements. The following elements are guaranteed to be available: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>PROCINFO[&quot;egid&quot;]</code></dt>
 <dd> <p> the value of the <i><a href="/docs/linux/man/2-getegid/">getegid</a></i>(2) system call. </p>
@@ -375,7 +375,7 @@ b = a &quot;&quot;
 <dt><code>\</code><i>c</i></dt>
 <dd> <p> The literal character <i>c</i>. </p>
  </dd></dl>
-<p> The escape sequences may also be used inside constant regular expressions (e.g., <code>/[&nbsp;<wbr>\t\f\n\r\v]/</code> matches whitespace characters). </p>
+<p> The escape sequences may also be used inside constant regular expressions (e.g., <code>/[&nbsp;\t\f\n\r\v]/</code> matches whitespace characters). </p>
 <p> In compatibility mode, the characters represented by octal and hexadecimal escape sequences are treated literally when used in regular expression constants. Thus, <code>/a\52b/</code> is equivalent to <code>/a\*b/</code>.  </p>
 <h2>PATTERNS AND ACTIONS</h2>
 <p> AWK is a line-oriented language. The pattern comes first, and then the action. Action statements are enclosed in <code>{</code> and <code>}</code>. Either the pattern may be missing, or the action may be missing, but, of course, not both. If the pattern is missing, the action is executed for every single record of input. A missing action is equivalent to </p>
@@ -1005,7 +1005,7 @@ case  value  |  regex   :  statement
 <h2>HISTORICAL FEATURES</h2>
 <p> There is one feature of historical AWK implementations that <i>gawk</i> supports: It is possible to call the <code>length()</code> built-in function not only with no argument, but even without parentheses! Thus, </p>
 <dl>
-<dd> <p> <code> a = length <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code># Holy Algol 60, Batman!<br/>
+<dd> <p> <code> a = length <code>&nbsp;&nbsp;&nbsp;&nbsp;</code># Holy Algol 60, Batman!<br/>
  </code> </p>
  </dd></dl>
 <p> is the same as either of </p>

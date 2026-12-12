@@ -52,8 +52,7 @@ Permissions have the following syntax:</p>
 <p>    }</p>
 <p>}</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>task user/group</code></dt>
 <dd>Name of the user and the group, which own the <i>tasks</i> file of the control group. Given fperm then specify the file permissions. Please note that the given value is not used as was specified. Instead, current file owner permissions are used as a &quot;umask&quot; for group and others permissions. For example if fperm = 777 then both group and others will get the same permissions as the file owner.</dd>
 <dt><code>admin user/group</code></dt>
@@ -62,8 +61,7 @@ Permissions have the following syntax:</p>
 <dt><code>controller</code></dt>
 <dd>Name of the kernel subsystem. The section can be empty, default kernel parameters will be used in this case. By specifying <code>controller</code> the control group and all its parents are controlled by the specific subsystem. One control group can be controlled by multiple subsystems, even if the subsystems are mounted on different directories. Each control group must be controlled by at least one subsystem, so that <code>libcgroup</code> knows in which hierarchies the control group should be created. The parameters of the given controller can be modified in the following section enclosed in brackets.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>param name</code></dt>
 <dd>Name of the file to set. Each controller can have zero or more parameters.</dd>
 <dt><code>param value</code></dt>
@@ -104,20 +102,20 @@ mount -t cgroup -o cpu,cpuacct cpu /mnt/cgroups/cpu</pre>
 <dl>
 <dd>
 <pre>mount {
-</dd><dl><dt></dt><dd>cpu = /mnt/cgroups/cpu;
+</dd><dl><dd>cpu = /mnt/cgroups/cpu;
 &quot;name=scheduler&quot; = /mnt/cgroups/cpu;
 &quot;name=noctrl&quot; = /mnt/cgroups/noctrl;
 </dd></dl>
 }
 group daemons {
-<dl><dt></dt><dd>cpu {
-</dd><dl><dt></dt><dd>cpu.shares = &quot;1000&quot;;
+<dl><dd>cpu {
+</dd><dl><dd>cpu.shares = &quot;1000&quot;;
 </dd></dl>
 }
 </dl>
 }
 group test {
-<dl><dt></dt><dd>&quot;name=noctrl&quot; {
+<dl><dd>&quot;name=noctrl&quot; {
 }
 </dd></dl>
 }
@@ -138,20 +136,20 @@ mkdir /mnt/cgroups/noctrl/tests</pre>
 <dl>
 <dd>
 <pre>mount {
-</dd><dl><dt></dt><dd>cpu = /mnt/cgroups/cpu;
+</dd><dl><dd>cpu = /mnt/cgroups/cpu;
 cpuacct = /mnt/cgroups/cpu;
 </dd></dl>
 }
 group daemons/www {
-<dl><dt></dt><dd>perm {
-</dd><dl><dt></dt><dd>task {
-</dd><dl><dt></dt><dd>uid = root;
+<dl><dd>perm {
+</dd><dl><dd>task {
+</dd><dl><dd>uid = root;
 gid = webmaster;
 fperm = 770;
 </dd></dl>
 }
 admin {
-<dl><dt></dt><dd>uid = root;
+<dl><dd>uid = root;
 gid = root;
 dperm = 775;
 fperm = 744;
@@ -160,21 +158,21 @@ fperm = 744;
 </dl>
 }
 cpu {
-<dl><dt></dt><dd>cpu.shares = &quot;1000&quot;;
+<dl><dd>cpu.shares = &quot;1000&quot;;
 </dd></dl>
 }
 </dl>
 }
 group daemons/ftp {
-<dl><dt></dt><dd>perm {
-</dd><dl><dt></dt><dd>task {
-</dd><dl><dt></dt><dd>uid = root;
+<dl><dd>perm {
+</dd><dl><dd>task {
+</dd><dl><dd>uid = root;
 gid = ftpmaster;
 fperm = 774;
 </dd></dl>
 }
 admin {
-<dl><dt></dt><dd>uid = root;
+<dl><dd>uid = root;
 gid = root;
 dperm = 755;
 fperm = 700;
@@ -183,7 +181,7 @@ fperm = 700;
 </dl>
 }
 cpu {
-<dl><dt></dt><dd>cpu.shares = &quot;500&quot;;
+<dl><dd>cpu.shares = &quot;500&quot;;
 </dd></dl>
 }
 </dl>
@@ -246,12 +244,12 @@ echo 500 &gt; /mnt/cgroups/cpu/daemons/ftp/cpu.shares
 <dl>
 <dd>
 <pre>mount {
-</dd><dl><dt></dt><dd>cpu = /mnt/cgroups/cpu;
+</dd><dl><dd>cpu = /mnt/cgroups/cpu;
 cpuacct = /mnt/cgroups/cpuacct;
 </dd></dl>
 }
 group daemons {
-<dl><dt></dt><dd>cpuacct{
+<dl><dd>cpuacct{
 }
 cpu {
 }
@@ -274,25 +272,25 @@ mkdir /mnt/cgroups/cpuacct/daemons</pre>
 <dl>
 <dd>
 <pre>mount {
-</dd><dl><dt></dt><dd>cpu = /mnt/cgroups/cpu;
+</dd><dl><dd>cpu = /mnt/cgroups/cpu;
 cpuacct = /mnt/cgroups/cpuacct;
 </dd></dl>
 }
 group daemons {
-<dl><dt></dt><dd>cpuacct{
+<dl><dd>cpuacct{
 }
 </dd></dl>
 }
 group daemons/www {
-<dl><dt></dt><dd>cpu {
-</dd><dl><dt></dt><dd>cpu.shares = &quot;1000&quot;;
+<dl><dd>cpu {
+</dd><dl><dd>cpu.shares = &quot;1000&quot;;
 </dd></dl>
 }
 </dl>
 }
 group daemons/ftp {
-<dl><dt></dt><dd>cpu {
-</dd><dl><dt></dt><dd>cpu.shares = &quot;500&quot;;
+<dl><dd>cpu {
+</dd><dl><dd>cpu.shares = &quot;500&quot;;
 </dd></dl>
 }
 </dl>
@@ -318,19 +316,19 @@ echo 500 &gt; /mnt/cgroups/cpu/daemons/ftp/cpu.shares</pre>
 <dl>
 <dd>
 <pre>mount {
-</dd><dl><dt></dt><dd>cpu = /mnt/cgroups/cpu;
+</dd><dl><dd>cpu = /mnt/cgroups/cpu;
 cpuacct = /mnt/cgroups/cpu;
 </dd></dl>
 }
 group . {
-<dl><dt></dt><dd>perm {
-</dd><dl><dt></dt><dd>task {
-</dd><dl><dt></dt><dd>uid = root;
+<dl><dd>perm {
+</dd><dl><dd>task {
+</dd><dl><dd>uid = root;
 gid = operator;
 </dd></dl>
 }
 admin {
-<dl><dt></dt><dd>uid = root;
+<dl><dd>uid = root;
 gid = operator;
 </dd></dl>
 }
@@ -341,14 +339,14 @@ cpu {
 </dl>
 }
 group daemons {
-<dl><dt></dt><dd>perm {
-</dd><dl><dt></dt><dd>task {
-</dd><dl><dt></dt><dd>uid = root;
+<dl><dd>perm {
+</dd><dl><dd>task {
+</dd><dl><dd>uid = root;
 gid = daemonmaster;
 </dd></dl>
 }
 admin {
-<dl><dt></dt><dd>uid = root;
+<dl><dd>uid = root;
 gid = operator;
 </dd></dl>
 }
@@ -376,19 +374,19 @@ chown root:daemonmaster /mnt/cgroups/cpu/daemons/tasks</pre>
 <dl>
 <dd>
 <pre>mount {
-</dd><dl><dt></dt><dd>cpu = /mnt/cgroups/cpu;
+</dd><dl><dd>cpu = /mnt/cgroups/cpu;
 cpuacct = /mnt/cgroups/cpuacct;
 </dd></dl>
 }
 group students {
-<dl><dt></dt><dd>cpuacct{
+<dl><dd>cpuacct{
 }
 cpu {
 }
 </dd></dl>
 }
 template students/%u {
-<dl><dt></dt><dd>cpuacct{
+<dl><dd>cpuacct{
 }
 cpu {
 }

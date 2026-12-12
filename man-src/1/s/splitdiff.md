@@ -19,36 +19,28 @@ description: "splitdiff – separate out incremental patches"
 <h2>OPTIONS</h2>
 <p> <code>-a</code></p>
 <dl>
-<dt>
-</dt><dd> Split out every single file-level patch.</dd></dl>
+<dd> Split out every single file-level patch.</dd></dl>
 <p> <code>-d</code></p>
 <dl>
-<dt>
-</dt><dd> Create file names such as a_b.c.patch for a patch that modifies a/b.c.</dd></dl>
+<dd> Create file names such as a_b.c.patch for a patch that modifies a/b.c.</dd></dl>
 <p> <code>-D</code> <i>dir</i></p>
 <dl>
-<dt>
-</dt><dd> Write output files into subdirectory <i>dir</i>. Implies <code>-d</code>.</dd></dl>
+<dd> Write output files into subdirectory <i>dir</i>. Implies <code>-d</code>.</dd></dl>
 <p> <code>-p</code> <i>n</i></p>
 <dl>
-<dt>
-</dt><dd> Strip the first <i>n</i> components of the pathname to aid comparisons.</dd></dl>
+<dd> Strip the first <i>n</i> components of the pathname to aid comparisons.</dd></dl>
 <p> <code>-E</code></p>
 <dl>
-<dt>
-</dt><dd> Don&#8217;t use .patch filename extension when writing output files.</dd></dl>
-<p> <code>&#8211;help</code></p>
+<dd> Don&#8217;t use .patch filename extension when writing output files.</dd></dl>
+<p> <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Display a short usage message.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> Display a short usage message.</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Display the version number of splitdiff.</dd></dl>
+<dd> Display the version number of splitdiff.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-combinediff/">combinediff</a></code>(1), <code><a href="/docs/linux/man/1-lsdiff/">lsdiff</a></code>(1)</p>
 <h2>AUTHOR</h2>
 <p> <code>Tim Waugh</code> &lt;twaugh [at] redhat.com&gt;</p>
 <dl>
-<dt>
-</dt><dd> Package maintainer</dd></dl>
+<dd> Package maintainer</dd></dl>

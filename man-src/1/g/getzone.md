@@ -23,16 +23,14 @@ description: "getzone – get dns zone from server"
 <h2>EXAMPLES</h2>
 <p> To obtain the zone example.com from the server 192.168.9.8: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 getzone example.com 192.168.9.8 
 </pre>
 </dd></dl>
 <p> To obtain the zone example.org from the server 10.9.8.78 using a query class of 255: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 getzone example.com 10.9.8.78 255
 </pre>

@@ -18,28 +18,28 @@ description: "DjVu – DjVu and DjVuLibre."
 <p> DjVu is an image compression technique, a document format, and a software platform for delivering documents images over the Internet that fulfills the above requirements. </p>
 <h2>DJVU IMAGE COMPRESSION</h2>
 <p> The DjVu image compression is based on three technologies:</p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>DjVuPhoto</h2>
+<h2>&nbsp;&nbsp;&nbsp;DjVuPhoto</h2>
 <p> DjVuPhoto, also known as IW44, is a wavelet-based continuous-tone image compression technique with progressive decoding/rendering. It is best used for encoding photographic images in colors or in shades of gray. Images are typically half the size as JPEG for the same distortion.</p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>DjVuBitonal</h2>
+<h2>&nbsp;&nbsp;&nbsp;DjVuBitonal</h2>
 <p> DjVuBitonal, also known as JB2, is a bitonal image compression that takes advantage of repetitions of nearly identical shapes on the page (such as characters) to efficiently compress text images. It is best used to compress black and white images representing text and simple drawings. A typical 300 dpi page in DjVuBitonal occupies 5 to 25 KB (3 to 8 times better than TIFF-G4 or PDF ).</p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>DjVuDocument</h2>
+<h2>&nbsp;&nbsp;&nbsp;DjVuDocument</h2>
 <p> DjVuDocument is a compression technique specifically designed for color digital documents images containing both pictures and text, such as a page of a magazine. DjVuDocument represents images into separately compressed layers. The foreground layer is usually compressed with DjVu Bitonal and contains the text and drawings. The background layer is usually compressed with DjVuPhoto and contains the background texture and the pictures at lower resolution. </p>
 <h2>DJVU DOCUMENT DELIVERY PLATFORM</h2>
 <p> The DjVu technology is designed from the ground up to support the efficient delivery of digital documents over the Internet. It provides various ways to deal with multi-page documents, and various ways to enrich the content with hyper-links, meta-data, searchable text, etc. </p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>MIME types</h2>
+<h2>&nbsp;&nbsp;&nbsp;MIME types</h2>
 <p> The DjVu format has an official MIME type of <code>image/vnd.djvu</code>, which is the preferred content-type to be given by http servers for DjVu files. Unofficial mime types used historically are <code>image/x.djvu</code> and <code>image/x-djvu</code>, which may still be encountered. Ideally, clients should be configured to handle all three. (For web server configuration help, see <code><a rel="nofollow" href="http://www.djvuzone.org/support/tutorial/chapter-authoring1.html">http://www.djvuzone.org/support/tutorial/chapter-authoring1.html</a></code>.) </p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Bundled multi-page documents</h2>
+<h2>&nbsp;&nbsp;&nbsp;Bundled multi-page documents</h2>
 <p> Bundled multi-page DjVu document uses a single file to represent the entire document. This single file contains all the pages as well as ancillary information (e.g. the page directory, data shared by several pages, thumbnails, etc.). Using a single file format is very convenient for storing documents or for sending email attachments. </p>
 <p> When you type the URL of a multi-page document, the DjVu browser plugin starts downloading the whole file, but displays the first page as soon as it is available. You can immediately navigate to other pages using the DjVu toolbar. Suppose however that the document is stored on a remote web server. You can easily access the first page and see that this is not the document you wanted. Although you will never display the other pages the browser is transferring data for these pages and is wasting the bandwidth of your server (and the bandwidth of the Internet too). You could also see the summary of the document on the first page and jump to page 100. But page 100 cannot be displayed until data for pages 1 to 99 has been received. You may have to wait for the transmission of unnecessary page data. This second problem (the unnecessary wait) can be solved using the &#8220;byte serving&#8221; options of the HTTP/1.1 protocol. This option has to be supported by the web server, the proxies, the caches and the browser. Byte serving however does not solve the first problem (the waste of bandwidth).</p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Indirect multi-page documents</h2>
+<h2>&nbsp;&nbsp;&nbsp;Indirect multi-page documents</h2>
 <p> Indirect multi-page DjVu documents solve both problems. An indirect multi-page DjVu document is composed of several files. The main file is named the index file. You can browse a document using the URL of the index file, just like you do with a bundled multi-page document. The index file however is very small. It simply contains the document directory and the URLs of secondary files containing the page data. When you browse an indirect multi-page document, the browser only accesses data for the pages you are viewing. This can be done at a reasonable speed because the browser maintains a cache of pages and sometimes pre-fetches a few pages ahead of the current page. This model uses the web serving bandwidth much more effectively. It also eliminates unnecessary delays when jumping ahead to pages located anywhere in a long document.</p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Annotations</h2>
+<h2>&nbsp;&nbsp;&nbsp;Annotations</h2>
 <p> Every DjVu image optionally includes so-called annotation chunks. The annotation chunk is often used to define hyper-links to other document pages or to arbitrary web pages. Annotation chunks can also be used for other purposes such as setting the initial viewing mode of a page, defining highlighted zones, or storing arbitrary meta-data about the page or the document.</p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Hidden text</h2>
+<h2>&nbsp;&nbsp;&nbsp;Hidden text</h2>
 <p> Every DjVu image optionally includes a hidden text layer that associated graphical features with the corresponding text. The hidden text layer is usually generated by running an Optical Character Recognition software. This textual information provides for indexing DjVu documents and copying/pasting text from DjVu page images.</p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Thumbnails</h2>
+<h2>&nbsp;&nbsp;&nbsp;Thumbnails</h2>
 <p> DjVu documents sometimes contain pre-computed page thumbnails.</p>
-<h2>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Outline</h2>
+<h2>&nbsp;&nbsp;&nbsp;Outline</h2>
 <p> DjVu documents sometimes contain a navigation chunk containing an outline, that is, a hierarchical table of contents with pointers to the corresponding document pages. </p>
 <h2>DJVUZONE AND DJVULIBRE</h2>
 <p> The DjVu technology was initially created by a few researchers in AT&amp;T Labs between 1995 and 1999. Lizardtech, Inc. ( <code><a rel="nofollow" href="http://www.lizardtech.com">http://www.lizardtech.com</a></code> ) then obtained a commercial license from AT&amp;T and continued the development. They have now a variety of solutions for producing and distributing documents using the DjVu technology. </p>
@@ -92,6 +92,5 @@ description: "DjVu – DjVu and DjVuLibre."
 <h2>CREDITS</h2>
 <p> Numerous people have contributed to the DjVu source code during the last five years. Please submit a sourceforge bug report to update the following list.</p>
 <dl>
-<dt>
-</dt><dd> Yoshua Bengio, L&eacute;on Bottou, Chakradhar Chandaluri, Regis M. Chaplin, Ming Chen, Parag Deshmukh, Royce Edwards, Andrew Erofeev, Praveen Guduru, Patrick Haffner, Paul G. Howard, Orlando Keise, Yann Le Cun, Artem Mikheev, Florin Nicsa, Joseph M. Orost, Steven Pigeon, Bill Riemers, Patrice Simard, Jeffery Triggs, Luc Vincent, Pascal Vincent. </dd>
+<dd> Yoshua Bengio, L&eacute;on Bottou, Chakradhar Chandaluri, Regis M. Chaplin, Ming Chen, Parag Deshmukh, Royce Edwards, Andrew Erofeev, Praveen Guduru, Patrick Haffner, Paul G. Howard, Orlando Keise, Yann Le Cun, Artem Mikheev, Florin Nicsa, Joseph M. Orost, Steven Pigeon, Bill Riemers, Patrice Simard, Jeffery Triggs, Luc Vincent, Pascal Vincent. </dd>
 </dl>

@@ -13,8 +13,7 @@ description: "ata_host_detach – Detach all ports of an ATA host"
 <h2>Arguments</h2>
 <p><i>host</i></p>
 <dl>
-<dd>
-</dd><dd>Host to detach</dd></dl>
+<dd>Host to detach</dd></dl>
 <h2>Description</h2>
 <p>Detach all ports of <i>host</i>. </p>
 <p> LOCKING: Kernel thread context (may sleep).</p>

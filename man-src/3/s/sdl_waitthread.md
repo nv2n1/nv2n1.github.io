@@ -4,6 +4,7 @@ name: "sdl_waitthread"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_waitthread/"
+description: "SDL_WaitThread - Wait for a thread to finish."
 ---
 
 SDL_WaitThread - Wait for a thread to finish.

@@ -5,6 +5,7 @@ name: "qslog"
 section: "1"
 letter: "q"
 url: "/docs/linux/man/1-qslog/"
+description: "qslog - collects request statistics from access log data."
 ---
 
 qslog - collects request statistics from access log data. 
@@ -16,47 +17,47 @@ qslog - collects request statistics from access log data.
 <h2>DESCRIPTION</h2>
 
  qslog is a real time access log analyzer. It collects the data from stdin. The output is written to the specified file every minute and includes the following entries: 
-&nbsp;<wbr>&nbsp;<wbr>- requests per second&nbsp;<wbr>(r/s) 
-&nbsp;<wbr>&nbsp;<wbr>- number of requests within measured time&nbsp;<wbr>(req) 
-&nbsp;<wbr>&nbsp;<wbr>- bytes sent to the client per second&nbsp;<wbr>(b/s) 
-&nbsp;<wbr>&nbsp;<wbr>- bytes received from the client per second&nbsp;<wbr>(ib/s) 
-&nbsp;<wbr>&nbsp;<wbr>- repsonse status codes within the last minute&nbsp;<wbr>(1xx,2xx,3xx,4xx,5xx) 
-&nbsp;<wbr>&nbsp;<wbr>- average response duration&nbsp;<wbr>(av) 
-&nbsp;<wbr>&nbsp;<wbr>- average response duration in milliseconds&nbsp;<wbr>(avms) 
-&nbsp;<wbr>&nbsp;<wbr>- distribution of response durations within the last minute (&lt;1s,1s,2s,3s,4s,5s,&gt;5) 
-&nbsp;<wbr>&nbsp;<wbr>- number of established&nbsp;<wbr>(new)&nbsp;<wbr>connections within the measured time&nbsp;<wbr>(esco) 
-&nbsp;<wbr>&nbsp;<wbr>- average system load&nbsp;<wbr>(sl) 
-&nbsp;<wbr>&nbsp;<wbr>- free memory&nbsp;<wbr>(m)&nbsp;<wbr>(not available for all platforms) 
-&nbsp;<wbr>&nbsp;<wbr>- number of client ip addresses seen withn the last 600 seconds&nbsp;<wbr>(ip) 
-&nbsp;<wbr>&nbsp;<wbr>- number of different users seen withn the last 600 seconds&nbsp;<wbr>(usr) 
-&nbsp;<wbr>&nbsp;<wbr>- number of events identified by the&nbsp;<wbr>'E'&nbsp;<wbr>format character 
-&nbsp;<wbr>&nbsp;<wbr>- number of mod_qos events within the last minute&nbsp;<wbr>(qV=create session, qS=session pass, qD=access denied, qK=connection closed, qT=dynamic keep-alive, qL=request/response slow down, qs=serialized request)
+&nbsp;&nbsp;- requests per second&nbsp;(r/s) 
+&nbsp;&nbsp;- number of requests within measured time&nbsp;(req) 
+&nbsp;&nbsp;- bytes sent to the client per second&nbsp;(b/s) 
+&nbsp;&nbsp;- bytes received from the client per second&nbsp;(ib/s) 
+&nbsp;&nbsp;- repsonse status codes within the last minute&nbsp;(1xx,2xx,3xx,4xx,5xx) 
+&nbsp;&nbsp;- average response duration&nbsp;(av) 
+&nbsp;&nbsp;- average response duration in milliseconds&nbsp;(avms) 
+&nbsp;&nbsp;- distribution of response durations within the last minute (&lt;1s,1s,2s,3s,4s,5s,&gt;5) 
+&nbsp;&nbsp;- number of established&nbsp;(new)&nbsp;connections within the measured time&nbsp;(esco) 
+&nbsp;&nbsp;- average system load&nbsp;(sl) 
+&nbsp;&nbsp;- free memory&nbsp;(m)&nbsp;(not available for all platforms) 
+&nbsp;&nbsp;- number of client ip addresses seen withn the last 600 seconds&nbsp;(ip) 
+&nbsp;&nbsp;- number of different users seen withn the last 600 seconds&nbsp;(usr) 
+&nbsp;&nbsp;- number of events identified by the&nbsp;'E'&nbsp;format character 
+&nbsp;&nbsp;- number of mod_qos events within the last minute&nbsp;(qV=create session, qS=session pass, qD=access denied, qK=connection closed, qT=dynamic keep-alive, qL=request/response slow down, qs=serialized request)
 
 <h2>OPTIONS</h2>
 
 <dl>
 <dt>-f &lt;format_string&gt;
 </dt><dd> Defines the log data format and the positions of data elements processed by this utility. See to the 'LogFormat' directive of the httpd.conf file to see the format defintions of the servers access log data. 
-&nbsp;<wbr>&nbsp;<wbr>qslog knows the following elements: 
-&nbsp;<wbr>&nbsp;<wbr>I defines the client ip address&nbsp;<wbr>(%h) 
-&nbsp;<wbr>&nbsp;<wbr>R defines the request line&nbsp;<wbr>(%r) 
-&nbsp;<wbr>&nbsp;<wbr>S defines HTTP response status code&nbsp;<wbr>(%s) 
-&nbsp;<wbr>&nbsp;<wbr>B defines the transferred bytes&nbsp;<wbr>(%b or&nbsp;<wbr>%O) 
-&nbsp;<wbr>&nbsp;<wbr>i defines the received bytes&nbsp;<wbr>(%I) 
-&nbsp;<wbr>&nbsp;<wbr>T defines the request duration&nbsp;<wbr>(%T) 
-&nbsp;<wbr>&nbsp;<wbr>t defines the request duration in milliseconds&nbsp;<wbr>(may be used instead of T) 
-&nbsp;<wbr>&nbsp;<wbr>D defines the request duration in microseconds&nbsp;<wbr>(may be used instead of T)&nbsp;<wbr>(%D) 
-&nbsp;<wbr>&nbsp;<wbr>k defines the number of keepalive requests on the connection&nbsp;<wbr>(%k) 
-&nbsp;<wbr>&nbsp;<wbr>U defines the user tracking id&nbsp;<wbr>(%{mod_qos_user_id}e) 
-&nbsp;<wbr>&nbsp;<wbr>Q defines the mod_qos_ev event message&nbsp;<wbr>(%{mod_qos_ev}e) 
-&nbsp;<wbr>&nbsp;<wbr>C defines the element for the detailed log&nbsp;<wbr>(-c option), e.g.&nbsp;<wbr>&quot;%U&quot; 
-&nbsp;<wbr>&nbsp;<wbr>s arbitrary counter to add up&nbsp;<wbr>(sum within a minute) 
-&nbsp;<wbr>&nbsp;<wbr>a arbitrary counter to build an average from&nbsp;<wbr>(average per request) 
-&nbsp;<wbr>&nbsp;<wbr>A arbitrary counter to build an average from&nbsp;<wbr>(average per request) 
-&nbsp;<wbr>&nbsp;<wbr>E comma separated list of event strings 
-&nbsp;<wbr>&nbsp;<wbr>c content type&nbsp;<wbr>(%{content-type}o), available in -pc mode only 
-&nbsp;<wbr>&nbsp;<wbr>m request method&nbsp;<wbr>(GET/POST)&nbsp;<wbr>(%m), available in -pc mode only 
-&nbsp;<wbr>&nbsp;<wbr>. defines an element to ignore&nbsp;<wbr>(unknown string) 
+&nbsp;&nbsp;qslog knows the following elements: 
+&nbsp;&nbsp;I defines the client ip address&nbsp;(%h) 
+&nbsp;&nbsp;R defines the request line&nbsp;(%r) 
+&nbsp;&nbsp;S defines HTTP response status code&nbsp;(%s) 
+&nbsp;&nbsp;B defines the transferred bytes&nbsp;(%b or&nbsp;%O) 
+&nbsp;&nbsp;i defines the received bytes&nbsp;(%I) 
+&nbsp;&nbsp;T defines the request duration&nbsp;(%T) 
+&nbsp;&nbsp;t defines the request duration in milliseconds&nbsp;(may be used instead of T) 
+&nbsp;&nbsp;D defines the request duration in microseconds&nbsp;(may be used instead of T)&nbsp;(%D) 
+&nbsp;&nbsp;k defines the number of keepalive requests on the connection&nbsp;(%k) 
+&nbsp;&nbsp;U defines the user tracking id&nbsp;(%{mod_qos_user_id}e) 
+&nbsp;&nbsp;Q defines the mod_qos_ev event message&nbsp;(%{mod_qos_ev}e) 
+&nbsp;&nbsp;C defines the element for the detailed log&nbsp;(-c option), e.g.&nbsp;&quot;%U&quot; 
+&nbsp;&nbsp;s arbitrary counter to add up&nbsp;(sum within a minute) 
+&nbsp;&nbsp;a arbitrary counter to build an average from&nbsp;(average per request) 
+&nbsp;&nbsp;A arbitrary counter to build an average from&nbsp;(average per request) 
+&nbsp;&nbsp;E comma separated list of event strings 
+&nbsp;&nbsp;c content type&nbsp;(%{content-type}o), available in -pc mode only 
+&nbsp;&nbsp;m request method&nbsp;(GET/POST)&nbsp;(%m), available in -pc mode only 
+&nbsp;&nbsp;. defines an element to ignore&nbsp;(unknown string) 
 </dd><dt>-o &lt;out_file&gt;
 </dt><dd> Specifies the file to store the output to. stdout is used if this option is not defined.
 </dd><dt>-p
@@ -77,13 +78,13 @@ qslog - collects request statistics from access log data.
  Configuration using pipped logging: 
 
  
-&nbsp;<wbr>&nbsp;<wbr>CustomLog&nbsp;<wbr>&quot;|/bin/qslog -f ISBTQ -x -o&nbsp;<wbr>/var/logs/stat.csv&quot;&nbsp;<wbr>&quot;%h&nbsp;<wbr>%&gt;s&nbsp;<wbr>%b&nbsp;<wbr>%T&nbsp;<wbr>%{mod_qos_ev}e&quot; 
+&nbsp;&nbsp;CustomLog&nbsp;&quot;|/bin/qslog -f ISBTQ -x -o&nbsp;/var/logs/stat.csv&quot;&nbsp;&quot;%h&nbsp;%&gt;s&nbsp;%b&nbsp;%T&nbsp;%{mod_qos_ev}e&quot; 
 
  Post processing: 
 
  
-&nbsp;<wbr>&nbsp;<wbr>LogFormat&nbsp;<wbr>&quot;%t&nbsp;<wbr>%h&nbsp;<wbr>\&quot;%r\&quot;&nbsp;<wbr>%&gt;s&nbsp;<wbr>%b&nbsp;<wbr>\&quot;%{User-Agent}i\&quot;&nbsp;<wbr>%T&quot; 
-&nbsp;<wbr>&nbsp;<wbr>cat access_log |&nbsp;<wbr>/bin/qslog -f ..IRSB.T -o&nbsp;<wbr>/var/logs/stat.csv -p 
+&nbsp;&nbsp;LogFormat&nbsp;&quot;%t&nbsp;%h&nbsp;\&quot;%r\&quot;&nbsp;%&gt;s&nbsp;%b&nbsp;\&quot;%{User-Agent}i\&quot;&nbsp;%T&quot; 
+&nbsp;&nbsp;cat access_log |&nbsp;/bin/qslog -f ..IRSB.T -o&nbsp;/var/logs/stat.csv -p 
 
 <h2>SEE ALSO</h2>
 

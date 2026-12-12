@@ -4,6 +4,7 @@ name: "stdatomic_refload"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomic_refload/"
+description: "std::atomic_ref<T>::load - std::atomic_ref<T>::load"
 ---
 
 std::atomic_ref&lt;T&gt;::load - std::atomic_ref&lt;T&gt;::load
@@ -25,5 +26,5 @@ The current value of the referenced object.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;loads a value from the referenced object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;loads a value from the referenced object 
 operator_T <i>(public member function)</i> 

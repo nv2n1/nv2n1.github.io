@@ -44,29 +44,25 @@ description: "geod – direct geodesic computations invgeod – inverse geodesic
 <h2>EXAMPLE</h2>
 <p> The following script determines the geodesic azimuths and distance in U.S. stature miles from Boston, MA, to Portland, OR:</p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr><tt>geod&nbsp;<wbr>+ellps=clrk66&nbsp;<wbr>&lt;&lt;EOF -I&nbsp;<wbr>+units=us-mi<br/>
-&nbsp;<wbr>42d15'N 71d07'W 45d31'N 123d41'W<br/>
-&nbsp;<wbr>EOF</tt></dd></dl>
+<dd>
+&nbsp;<tt>geod&nbsp;+ellps=clrk66&nbsp;&lt;&lt;EOF -I&nbsp;+units=us-mi<br/>
+&nbsp;42d15'N 71d07'W 45d31'N 123d41'W<br/>
+&nbsp;EOF</tt></dd></dl>
 <p> which gives the results:</p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr><tt>-66d31'50.141&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>75d39'13.083&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>2587.504</dd></dl>
+<dd>
+&nbsp;<tt>-66d31'50.141&quot;&nbsp;&nbsp;&nbsp;75d39'13.083&quot;&nbsp;&nbsp;&nbsp;2587.504</dd></dl>
 <p> where the first two values are the azimuth from Boston to Portland, the back azimuth from Portland to Boston followed by the distance. </p>
 <p> An example of forward geodesic use is to use the Boston location and determine Portland's location by azimuth and distance:</p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>geod&nbsp;<wbr>+ellps=clrk66&nbsp;<wbr>&lt;&lt;EOF&nbsp;<wbr>+units=us-mi<br/>
-&nbsp;<wbr>42d15'N 71d07'W -66d31'50.141&quot;&nbsp;<wbr>2587.504<br/>
-&nbsp;<wbr>EOF</tt></dd></dl>
+<dd>
+&nbsp;geod&nbsp;+ellps=clrk66&nbsp;&lt;&lt;EOF&nbsp;+units=us-mi<br/>
+&nbsp;42d15'N 71d07'W -66d31'50.141&quot;&nbsp;2587.504<br/>
+&nbsp;EOF</tt></dd></dl>
 <p> which gives:</p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr><tt>45d31'0.003&quot;N&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>123d40'59.985&quot;W 75d39'13.094&quot;</tt></dd></dl>
+<dd>
+&nbsp;<tt>45d31'0.003&quot;N&nbsp;&nbsp;&nbsp;123d40'59.985&quot;W 75d39'13.094&quot;</tt></dd></dl>
 <p> Note: lack of precision in the distance value compromises the precision of the Portland location.</p>
 <h2>SEE ALSO</h2>
 <p> Thomas, P.D., 1970, <i>Spheroidal Geodesics, Reference Systems &amp; Local Geometry:</i> U.S. Naval Oceanographic Office, S-138.</p>

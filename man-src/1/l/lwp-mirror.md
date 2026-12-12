@@ -5,6 +5,7 @@ name: "lwp-mirror"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-lwp-mirror/"
+description: "lwp-mirror - Simple mirror utility"
 ---
 
 lwp-mirror - Simple mirror utility 

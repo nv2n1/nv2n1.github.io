@@ -30,7 +30,7 @@ description: "pilot – simple file system browser in the style of the Alpine Co
 <dd> Enable mouse functionality. This only works when <i>pilot</i> is run from within an X Window System &quot;xterm&quot; window.</dd>
 <dt><code>-n</code><i>n</i></dt>
 <dd> The -n<i>n</i> option enables new mail notification. The <i>n</i> argument is optional, and specifies how often, in seconds, your mailbox is checked for new mail. For example, -n60 causes <i>pilot</i> to check for new mail once every minute. The default interval is 180 seconds, while the minimum allowed is 30. (Note: no space between &quot;n&quot; and the number)</dd>
-<dt><code>-o&nbsp;<wbr></code><i>dir</i></dt>
+<dt><code>-o&nbsp;</code><i>dir</i></dt>
 <dd> Sets operating directory. Only files within the specified directory are accessible and browsing is limited to the specified directory subtree.</dd>
 <dt><code>-v</code></dt>
 <dd> Enable single vertical column display.</dd>

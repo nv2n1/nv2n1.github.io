@@ -13,8 +13,7 @@ description: "ata_bus_probe – Reset and probe ATA bus"
 <h2>Arguments</h2>
 <p><i>ap</i></p>
 <dl>
-<dd>
-</dd><dd>Bus to probe</dd></dl>
+<dd>Bus to probe</dd></dl>
 <h2>Description</h2>
 <p>Master ATA bus probing function. Initiates a hardware-dependent bus reset, then attempts to identify any devices found on the bus. </p>
 <p> LOCKING: PCI/etc. bus probe sem.</p>

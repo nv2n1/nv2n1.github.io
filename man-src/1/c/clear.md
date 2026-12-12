@@ -50,16 +50,14 @@ printf '[2J'
 </pre>
 <p>&nbsp;.in -4</p>
 <dl>
-<dt>
-</dt><dd> one could clear the <i>scrollback</i> using<br/>
+<dd> one could clear the <i>scrollback</i> using<br/>
 &nbsp;.sp<br/>
 &nbsp;.in&nbsp;+4 </dd>
 <pre>
 printf '[<code>3</code>J'
 </pre>
 <p>&nbsp;.in -4</p>
-<dt>
-</dt><dd> This is documented in <i>XTerm Control Sequences</i> as a feature originating with xterm.<br/>
+<dd> This is documented in <i>XTerm Control Sequences</i> as a feature originating with xterm.<br/>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 A few other terminal developers adopted the feature, e.g., PuTTY in 2006.<br/>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 In April 2011, a Red Hat developer submitted a patch to the Linux kernel, modifying its console driver to do the same thing. The Linux change, part of the 3.0 release, did not mention xterm, although it was cited in the Red Hat bug report (#683733) which led to the change.<br/>
 &nbsp;.IP&nbsp;&bull;&nbsp;4 Again, a few other terminal developers adopted the feature. But the next relevant step was a change to the <code>clear</code> program in 2013 to incorporate this extension.<br/>

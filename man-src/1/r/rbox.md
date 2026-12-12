@@ -5,6 +5,7 @@ name: "rbox"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rbox/"
+description: "rbox - generate point distributions for qhull"
 ---
 
 rbox - generate point distributions for qhull

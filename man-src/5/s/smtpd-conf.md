@@ -23,7 +23,7 @@ listen on $lan_addr tls auth
 Additional configuration files can be included with the
 <code> include</code>
 keyword, for example:
-<dl><dt></dt><dd>include &quot;/etc/opensmtpd/smtpd.conf.local&quot;
+<dl><dd>include &quot;/etc/opensmtpd/smtpd.conf.local&quot;
 </dd></dl>
 The syntax of
 <code>smtpd.conf</code>
@@ -89,7 +89,7 @@ This parameter supports the
 Sq *
 wildcard,
 so that a single rule for all sub-domains can be used, for example:
-</dd><dl><dt></dt><dd>accept for domain &quot;*.example.com&quot; deliver to mbox
+</dd><dl><dd>accept for domain &quot;*.example.com&quot; deliver to mbox
 </dd></dl></dl>
 If specified, the table
 <i>aliases</i>
@@ -116,7 +116,7 @@ This parameter supports the
 Sq *
 wildcard,
 so that a single rule for all sub-domains can be used, for example:
-</dd><dl><dt></dt><dd>accept for domain &quot;*.example.com&quot; \
+</dd><dl><dd>accept for domain &quot;*.example.com&quot; \
  virtual &lt;users&gt; deliver to mbox
 </dd></dl></dl>
 The table
@@ -184,7 +184,7 @@ You can also accept mail just to have it forwarded elsewhere:
 external address via an alias or a ~/.forward file.
 </dd></dl>
 Example:
-<dl><dt></dt><dd>accept for domain opensmtpd.org forward-only
+<dl><dd>accept for domain opensmtpd.org forward-only
 </dd></dl></dl>
 Finally, the method of delivery is specified:
 <dl><dl><dt><code> deliver to lmtp</code></dt><dd>[<i>host</i>: <i>port</i> | socket]
@@ -327,7 +327,7 @@ Mail is relayed through the specified
 <i>host</i>
 expressed as a URL.
 For example:
-<dl><dt></dt><dd><a href="smtp://mx1.example.org">smtp://mx1.example.org</a> # use SMTP
+<dl><dd><a href="smtp://mx1.example.org">smtp://mx1.example.org</a> # use SMTP
 <a href="smtp://mx1.example.org:4321">smtp://mx1.example.org:4321</a> # use SMTP \
  # with port 4321
 <a href="lmtp://localhost:2026">lmtp://localhost:2026</a> # use LMTP \
@@ -336,7 +336,7 @@ For example:
 The communication channel may be secured using one of the secure
 schemas.
 For example:
-<dl><dt></dt><dd><a href="tls://mx1.example.org">tls://mx1.example.org</a> # use TLS
+<dl><dd><a href="tls://mx1.example.org">tls://mx1.example.org</a> # use TLS
 <a href="smtps://mx1.example.org">smtps://mx1.example.org</a> # use SMTPS
 <a href="secure://mx1.example.org">secure://mx1.example.org</a> # try SMTPS and \
  # fallback to TLS
@@ -344,7 +344,7 @@ For example:
 In addition, credentials for authenticated relaying may be provided
 when using a secure schema.
 For example:
-<dl><dt></dt><dd>tls+<a href="auth://label@mx.example.org">auth://label@mx.example.org</a> # over TLS
+<dl><dd>tls+<a href="auth://label@mx.example.org">auth://label@mx.example.org</a> # over TLS
 smtps+<a href="auth://label@mx.example.org">auth://label@mx.example.org</a> # over SMTPS
 secure+<a href="auth://label@mx.example.org">auth://label@mx.example.org</a> # over either \
  # SMTPS or TLS
@@ -430,7 +430,7 @@ Sm on
 Specify the delays for which temporary failure reports must be generated
 when messages are stuck in the queue.
 For example:
-</dd><dl><dt></dt><dd>bounce-warn 1h, 6h, 2d
+</dd><dl><dd>bounce-warn 1h, 6h, 2d
 </dd></dl></dl>
 will generate a failure report when an envelope is in the queue for more
 than one hour, six hours and two days.
@@ -451,7 +451,7 @@ Sm on
 Specify how long a message can stay in the queue.
 The default value is 4d.
 For example:
-</dd><dl><dt></dt><dd>expire 4d # expire after 4 days
+</dd><dl><dd>expire 4d # expire after 4 days
 expire 10h # expire after 10 hours
 </dd></dl><dt><code> filter </code><i>name</i> filter [<i>arguments</i>]</dt><dd>Specify a filter with the given
 <i>name</i>
@@ -694,7 +694,7 @@ must be a 16-byte random key in hexadecimal representation.
 It can be obtained using the
 <code>openssl</code>(1)
 utility as follow:
-</dd><dl><dt></dt><dd>$ openssl rand -hex 16
+</dd><dl><dd>$ openssl rand -hex 16
 </dd></dl></dl>
 If the
 <i>key</i>
@@ -763,74 +763,50 @@ descriptions.
 <h3>Format Specifiers</h3>
 <p>Some configuration directives support expansion of their parameters at runtime. Such directives (for example <code> deliver to maildir,</code> <code> deliver to mda)</code> may use format specifiers which will be expanded before delivery or relaying. The following formats are currently supported:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%{sender} Ta sender email address</dt>
-<dd>
-</dd><dt>%{sender.user} Ta user part of the sender email address</dt>
-<dd>
-</dd><dt>%{sender.domain} Ta domain part of the sender email address</dt>
-<dd>
-</dd><dt>%{rcpt} Ta recipient email address</dt>
-<dd>
-</dd><dt>%{rcpt.user} Ta user part of the recipient email address</dt>
-<dd>
-</dd><dt>%{rcpt.domain} Ta domain part of the recipient email address</dt>
-<dd>
-</dd><dt>%{dest} Ta recipient email address after expansion</dt>
-<dd>
-</dd><dt>%{dest.user} Ta user part after expansion</dt>
-<dd>
-</dd><dt>%{dest.domain} Ta domain part after expansion</dt>
-<dd>
-</dd><dt>%{user.username} Ta local user</dt>
-<dd>
-</dd><dt>%{user.directory} Ta home directory of the local user</dt>
-<dd></dd></dl>
+<dt>%{sender.user} Ta user part of the sender email address</dt>
+<dt>%{sender.domain} Ta domain part of the sender email address</dt>
+<dt>%{rcpt} Ta recipient email address</dt>
+<dt>%{rcpt.user} Ta user part of the recipient email address</dt>
+<dt>%{rcpt.domain} Ta domain part of the recipient email address</dt>
+<dt>%{dest} Ta recipient email address after expansion</dt>
+<dt>%{dest.user} Ta user part after expansion</dt>
+<dt>%{dest.domain} Ta domain part after expansion</dt>
+<dt>%{user.username} Ta local user</dt>
+<dt>%{user.directory} Ta home directory of the local user</dt>
+</dl>
 </dl>
 <p> Expansion formats also support partial expansion using the optional bracket notations with substring offset. For example, with recipient domain &#8220;example.org :&#8221;</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%{rcpt.domain[0]} Ta expands to &#8220;e&#8221;</dt>
-<dd>
-</dd><dt>%{rcpt.domain[1]} Ta expands to &#8220;x&#8221;</dt>
-<dd>
-</dd><dt>%{rcpt.domain[8:]} Ta expands to &#8220;org&#8221;</dt>
-<dd>
-</dd><dt>%{rcpt.domain[-3:]} Ta expands to &#8220;org&#8221;</dt>
-<dd>
-</dd><dt>%{rcpt.domain[0:6]} Ta expands to &#8220;example&#8221;</dt>
-<dd>
-</dd><dt>%{rcpt.domain[0:-4]} Ta expands to &#8220;example&#8221;</dt>
-<dd></dd></dl>
+<dt>%{rcpt.domain[1]} Ta expands to &#8220;x&#8221;</dt>
+<dt>%{rcpt.domain[8:]} Ta expands to &#8220;org&#8221;</dt>
+<dt>%{rcpt.domain[-3:]} Ta expands to &#8220;org&#8221;</dt>
+<dt>%{rcpt.domain[0:6]} Ta expands to &#8220;example&#8221;</dt>
+<dt>%{rcpt.domain[0:-4]} Ta expands to &#8220;example&#8221;</dt>
+</dl>
 </dl>
 <p> In addition, modifiers may be applied to the token. For example, with recipient &#8220;User+Tag [at] Example.org :&#8221;</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%{rcpt:lowercase} Ta expands to &#8220;user+tag [at] example.org&#8221;</dt>
-<dd>
-</dd><dt>%{rcpt:uppercase} Ta expands to &#8220;USER+TAG [at] EXAMPLE.ORG&#8221;</dt>
-<dd>
-</dd><dt>%{rcpt:strip} Ta expands to &#8220;User [at] Example.org&#8221;</dt>
-<dd>
-</dd><dt>%{rcpt:lowercase|strip} Ta expands to &#8220;user [at] example.org&#8221;</dt>
-<dd></dd></dl>
+<dt>%{rcpt:uppercase} Ta expands to &#8220;USER+TAG [at] EXAMPLE.ORG&#8221;</dt>
+<dt>%{rcpt:strip} Ta expands to &#8220;User [at] Example.org&#8221;</dt>
+<dt>%{rcpt:lowercase|strip} Ta expands to &#8220;user [at] example.org&#8221;</dt>
+</dl>
 </dl>
 <p> For security concerns, expanded values are sanitized and potentially dangerous characters are replaced with Sq :. In situations where they are desirable, the &#8220;raw&#8221; modifier may be applied. For example, with recipient &#8220;user+t?g@example.org :&#8221;</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>%{rcpt} Ta expands to &#8220;user+t:g@example.org&#8221;</dt>
-<dd>
-</dd><dt>%{rcpt:raw} Ta expands to &#8220;user+t?g@example.org&#8221;</dt>
-<dd></dd></dl>
+<dt>%{rcpt:raw} Ta expands to &#8220;user+t?g@example.org&#8221;</dt>
+</dl>
 </dl>
 <h2>Files</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>/etc/opensmtpd/smtpd.conf</code></dt>
 <dd>Default <code><a href="/docs/linux/man/8-smtpd/">smtpd</a></code>(8) configuration file.</dd>
 <dt><code>/etc/opensmtpd/mailname</code></dt>
@@ -850,7 +826,7 @@ descriptions.
 </dd></dl>
 <code>smtpd.conf</code>
 would look like this:
-<dl><dt></dt><dd>table aliases file:/etc/opensmtpd/aliases
+<dl><dd>table aliases file:/etc/opensmtpd/aliases
 table secrets file:/etc/opensmtpd/secrets
 listen on lo0
 accept for local alias &lt;aliases&gt; deliver to mbox
@@ -864,7 +840,7 @@ An RSA certificate must be provided to prove the server's identity.
 The mail server listens on all interfaces the default route(s) point to.
 Mail with a local destination should be sent to an external mda.
 First, the RSA certificate is created:
-<dl><dt></dt><dd># openssl genrsa -out /etc/ssl/private/mail.example.com.key 4096
+<dl><dd># openssl genrsa -out /etc/ssl/private/mail.example.com.key 4096
 # openssl req -new -x509 -key /etc/ssl/private/mail.example.com.key \
  -out /etc/ssl/mail.example.com.crt -days 365
 # chmod 600 /etc/ssl/mail.example.com.crt
@@ -873,7 +849,7 @@ First, the RSA certificate is created:
 In the example above,
 a certificate valid for one year was created.
 The configuration file would look like this:
-<dl><dt></dt><dd>pki mail.example.com certificate &quot;/etc/ssl/mail.example.com.crt&quot;
+<dl><dd>pki mail.example.com certificate &quot;/etc/ssl/mail.example.com.crt&quot;
 pki mail.example.com key &quot;/etc/ssl/private/mail.example.com.key&quot;
 table aliases file:/etc/opensmtpd/aliases
 listen on lo0
@@ -890,7 +866,7 @@ The following example is the same as the default configuration,
 but all outgoing mail is passed to dkimproxy_out on port 10027
 for signing.
 The signed messages are received on port 10028 and tagged for relaying.
-<dl><dt></dt><dd>table aliases file:/etc/opensmtpd/aliases
+<dl><dd>table aliases file:/etc/opensmtpd/aliases
 listen on lo0
 listen on lo0 port 10028 tag DKIM
 accept for local alias &lt;aliases&gt; deliver to mbox
@@ -904,7 +880,7 @@ The table
 <i>other-relays</i>
 can be used to specify the IP addresses of relays that may legitimately
 originate mail with your domain as the sender.
-<dl><dt></dt><dd>table aliases file:/etc/opensmtpd/aliases
+<dl><dd>table aliases file:/etc/opensmtpd/aliases
 table other-relays file:/etc/opensmtpd/other-relays
 listen on lo0
 listen on egress

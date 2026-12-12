@@ -46,12 +46,10 @@ description: "scaladoc – Documentation generator for the Scala 2 language"
 <dd> Output messages about what the compiler is doing</dd>
 <dt><code>-deprecation</code></dt>
 <dd> Indicate whether source should be compiled with deprecation information; defaults to off (accepted values are: on, off, yes and no)</dd>
-<dt>
-</dt><dd> Available since Scala version 2.2.1</dd>
+<dd> Available since Scala version 2.2.1</dd>
 <dt><code>-classpath</code> &lt;<i>path</i>&gt;</dt>
 <dd> Specify where to find user class files (on Unix-based systems a colon-separated list of paths, on Windows-based systems, a semicolon-separate list of paths). This does not override the built-in (&quot;boot&quot;) search path.</dd>
-<dt>
-</dt><dd> The default class path is the current directory. Setting the CLASSPATH variable or using the -classpath command-line option overrides that default, so if you want to include the current directory in the search path, you must include &quot;.&quot; in the new settings.</dd>
+<dd> The default class path is the current directory. Setting the CLASSPATH variable or using the -classpath command-line option overrides that default, so if you want to include the current directory in the search path, you must include &quot;.&quot; in the new settings.</dd>
 <dt><code>-sourcepath</code> &lt;<i>path</i>&gt;</dt>
 <dd> Specify where to find input source files.</dd>
 <dt><code>-bootclasspath</code> &lt;<i>path</i>&gt;</dt>
@@ -60,10 +58,8 @@ description: "scaladoc – Documentation generator for the Scala 2 language"
 <dd> Override location of installed extensions.</dd>
 <dt><code>-encoding</code> &lt;<i>encoding</i>&gt;</dt>
 <dd> Specify character encoding used by source files.</dd>
-<dt>
-</dt><dd> The default value is platform-specific (Linux: &quot;UTF8&quot;, Windows: &quot;Cp1252&quot;). Executing the following code in the Scala interpreter will return the default value on your system:</dd>
-<dt>
-</dt><dd> <code> scala&gt; </code>new java.io.InputStreamReader(System.in).getEncoding</dd>
+<dd> The default value is platform-specific (Linux: &quot;UTF8&quot;, Windows: &quot;Cp1252&quot;). Executing the following code in the Scala interpreter will return the default value on your system:</dd>
+<dd> <code> scala&gt; </code>new java.io.InputStreamReader(System.in).getEncoding</dd>
 </dl>
 <h2>EXIT STATUS</h2>
 <p> <code>scaladoc</code> returns a zero exit status if it succeeds at processing the specified input files. Non zero is returned in case of failure.</p>

@@ -20,48 +20,39 @@ description: "condor_rmdir Windows-only no-fail deletion of directories"
 <h2>Options</h2>
 <p> <code>/HELP</code></p>
 <dl>
-<dt>
-</dt><dd> Print usage information.</dd>
+<dd> Print usage information.</dd>
 </dl>
 <p> <code>/?</code></p>
 <dl>
-<dt>
-</dt><dd> Print usage information.</dd>
+<dd> Print usage information.</dd>
 </dl>
 <p> <code>/VERBOSE</code></p>
 <dl>
-<dt>
-</dt><dd> Print detailed output.</dd>
+<dd> Print detailed output.</dd>
 </dl>
 <p> <code>/DIAGNOSTIC</code></p>
 <dl>
-<dt>
-</dt><dd> Print out the internal flow of control information.</dd>
+<dd> Print out the internal flow of control information.</dd>
 </dl>
 <p> <code>/PATH:&lt;path&gt;</code></p>
 <dl>
-<dt>
-</dt><dd> Remove the directory given by <code>&lt;path&gt;</code> .</dd>
+<dd> Remove the directory given by <code>&lt;path&gt;</code> .</dd>
 </dl>
 <p> <code>/S</code></p>
 <dl>
-<dt>
-</dt><dd> Include subdirectories in those removed.</dd>
+<dd> Include subdirectories in those removed.</dd>
 </dl>
 <p> <code>/C</code></p>
 <dl>
-<dt>
-</dt><dd> Continue even if access is denied.</dd>
+<dd> Continue even if access is denied.</dd>
 </dl>
 <p> <code>/Q</code></p>
 <dl>
-<dt>
-</dt><dd> Print error output only.</dd>
+<dd> Print error output only.</dd>
 </dl>
 <p> <code>/NODEL</code></p>
 <dl>
-<dt>
-</dt><dd> Do not remove directories. ACLs may still be changed.</dd>
+<dd> Do not remove directories. ACLs may still be changed.</dd>
 </dl>
 <h2>Exit Status</h2>
 <p> <i>condor_rmdir</i> will exit with a status value of 0 (zero) upon success, and it will exit with the standard HRESULT error code upon failure. </p>

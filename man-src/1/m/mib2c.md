@@ -33,16 +33,11 @@ description: "mib2c — generate template code for extending the agent"
 <dd> Display a help message.</dd>
 <dt><code>-c</code><i> CONFIGFILE</i></dt>
 <dd> Use CONFIGFILE when generating code. These files will be searched for first in the current directory and then in the /usr/share directory (which is where the default mib2c configuration files can be found). Running mib2c without the -c CONFIGFILE option will display a description of the valid values for CONFIGFILE, that is, the available config files, including new ones that you might author.</dd>
-<dt>
-</dt><dd> For example,</dd>
-<dt>
-</dt><dd> % mib2c ifTable</dd>
-<dt>
-</dt><dd> will display a description of the currently available values for CONFIGFILE.</dd>
-<dt>
-</dt><dd> The following values are supported for CONFIGFILE:</dd>
-<dt>
-</dt><dd> mib2c.mfd.conf<br/>
+<dd> For example,</dd>
+<dd> % mib2c ifTable</dd>
+<dd> will display a description of the currently available values for CONFIGFILE.</dd>
+<dd> The following values are supported for CONFIGFILE:</dd>
+<dd> mib2c.mfd.conf<br/>
  mib2c.scalar.conf<br/>
  mib2c.int_watch.conf<br/>
  mib2c.iterate.conf<br/>
@@ -50,31 +45,27 @@ description: "mib2c — generate template code for extending the agent"
  mib2c.array-user.conf<br/>
  mib2c.column_defines.conf<br/>
  mib2c.column_enums.conf</dd>
-<dt>
-</dt><dd> GENERATING CODE FOR SCALAR OBJECTS:</dd>
-<dt>
-</dt><dd> If you&#8217;re writing code for some scalars, run: </dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>mib2c -c mib2c.scalar.conf MIBNODE</p>
-<dt>
-</dt><dd> If you want to magically &quot;tie&quot; integer variables to integer scalars, use: </dd>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>mib2c -c mib2c.int_watch.conf MIBNODE</p>
-<dt>
-</dt><dd> GENERATING CODE FOR TABLES: </dd>
+<dd> GENERATING CODE FOR SCALAR OBJECTS:</dd>
+<dd> If you&#8217;re writing code for some scalars, run: </dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>mib2c -c mib2c.scalar.conf MIBNODE</p>
+<dd> If you want to magically &quot;tie&quot; integer variables to integer scalars, use: </dd>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>mib2c -c mib2c.int_watch.conf MIBNODE</p>
+<dd> GENERATING CODE FOR TABLES: </dd>
 <p> The recommended configuration file for tables is the MIBs for Dummies, or MFD, configuration file. It hides as much of the SNMP details as possible, generating small, easy to understand functions. It is also the most flexible and well documented configuration file. See the agent/mibgroup/if-mib/ifTable/ifTable*.c files for an example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>mib2c -c mib2c.mfd.conf MIBNODE </p>
+<p>&nbsp;&nbsp;mib2c -c mib2c.mfd.conf MIBNODE </p>
 <p> If your table data is kept somewhere else (e.g. it&#8217;s in the kernel and not in the memory of the agent itself) and you need to &quot;iterate&quot; over it to find the right data for the SNMP row being accessed. See the agent/mibgroup/mibII/vacm_context.c file for an example: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>mib2c -c mib2c.iterate.conf MIBNODE</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>mib2c -c mib2c.iterate.conf MIBNODE</p>
 <p> If your table data is kept in the agent (i.e. it&#8217;s not located in an external source) and is purely data driven (i.e. you do not need to perform any work when a set occurs). See the agent/mibgroup/examples/data_set.c file for an example of such a table: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>mib2c -c mib2c.create-dataset.conf MIBNODE</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>mib2c -c mib2c.create-dataset.conf MIBNODE</p>
 <p> If your table data is kept in the agent (i.e. it&#8217;s not located in an external source), and you can keep your data sorted by the table index but you do need to perform work when a set occurs: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>mib2c -c mib2c.array-user.conf MIBNODE</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>mib2c -c mib2c.array-user.conf MIBNODE</p>
 <p> GENERATING HEADER FILE DEFINITIONS </p>
 <p> To generate just a header with a define for each column number in your table: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>mib2c -c mib2c.column_defines.conf MIBNODE</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>mib2c -c mib2c.column_defines.conf MIBNODE</p>
 <p> To generate just a header with a define for each enum for any column containing enums: </p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>mib2c -c mib2c.column_enums.conf MIBNODE</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>GENERATING CODE FOR THE 4.X LINE OF CODE (THE OLDER API)</p>
-<p> <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>mib2c -c mib2c.old-api.conf MIBNODE</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>mib2c -c mib2c.column_enums.conf MIBNODE</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>GENERATING CODE FOR THE 4.X LINE OF CODE (THE OLDER API)</p>
+<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>mib2c -c mib2c.old-api.conf MIBNODE</p>
 <dt><code>-I</code><i>PATH</i></dt>
 <dd> Search for configuration files in PATH. Multiple paths can be specified using multiple -I switches or by using one with a comma separated list of paths in it.</dd>
 <dt><code>-f</code><i> OUTNAME</i></dt>
@@ -90,8 +81,7 @@ description: "mib2c — generate template code for extending the agent"
 <h2>EXAMPLES</h2>
 <p> The following generates C template code for the header and implementation files to implement UCD-DEMO-MIB::ucdDemoPublic.</p>
 <dl>
-<dt>
-</dt><dd> % mib2c -c mib2c.scalar.conf ucdDemoPublic<br/>
+<dd> % mib2c -c mib2c.scalar.conf ucdDemoPublic<br/>
  writing to ucdDemoPublic.h<br/>
  writing to ucdDemoPublic.c<br/>
  running indent on ucdDemoPublic.h<br/>
@@ -99,8 +89,7 @@ description: "mib2c — generate template code for extending the agent"
 <p> The resulting ucdDemoPublic.c and ucdDemoPublic.h files are generated the current working directory. </p>
 <p> The following generates C template code for the header and implementation files for the module to implement TCP-MIB::tcpConnTable.</p>
 <dl>
-<dt>
-</dt><dd> % mib2c -c mib2c.iterate.conf tcpConnTable<br/>
+<dd> % mib2c -c mib2c.iterate.conf tcpConnTable<br/>
  writing to tcpConnTable.h<br/>
  writing to tcpConnTable.c<br/>
  running indent on tcpConnTable.h<br/>

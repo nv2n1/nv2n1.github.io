@@ -19,28 +19,23 @@ dblink_open(text cursorname, text sql[, bool fail_on_error]) returns text
 <h2>ARGUMENTS</h2>
 <p> <i>connname</i></p>
 <dl>
-<dt>
-</dt><dd> Name of the connection to use; omit this parameter to use the unnamed connection.</dd></dl>
+<dd> Name of the connection to use; omit this parameter to use the unnamed connection.</dd></dl>
 <p> <i>cursorname</i></p>
 <dl>
-<dt>
-</dt><dd> The name to assign to this cursor.</dd></dl>
+<dd> The name to assign to this cursor.</dd></dl>
 <p> <i>sql</i></p>
 <dl>
-<dt>
-</dt><dd> The <code>SELECT</code> statement that you wish to execute in the remote database, for example select * from pg_class.</dd></dl>
+<dd> The <code>SELECT</code> statement that you wish to execute in the remote database, for example select * from pg_class.</dd></dl>
 <p> <i>fail_on_error</i></p>
 <dl>
-<dt>
-</dt><dd> If true (the default when omitted) then an error thrown on the remote side of the connection causes an error to also be thrown locally. If false, the remote error is locally reported as a NOTICE, and the function&#8217;s return value is set to ERROR.</dd></dl>
+<dd> If true (the default when omitted) then an error thrown on the remote side of the connection causes an error to also be thrown locally. If false, the remote error is locally reported as a NOTICE, and the function&#8217;s return value is set to ERROR.</dd></dl>
 <h2>RETURN VALUE</h2>
 <p> Returns status, either OK or ERROR.</p>
 <h2>NOTES</h2>
 <p> Since a cursor can only persist within a transaction, <code>dblink_open</code> starts an explicit transaction block (<code>BEGIN</code>) on the remote side, if the remote side was not already within a transaction. This transaction will be closed again when the matching <code>dblink_close</code> is executed. Note that if you use <code>dblink_exec</code> to change data between <code>dblink_open</code> and <code>dblink_close</code>, and then an error occurs or you use <code>dblink_disconnect</code> before <code>dblink_close</code>, your change <i>will be lost</i> because the transaction will be aborted.</p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 SELECT dblink_connect('dbname=postgres');
 dblink_connect-- -- -- -- -- -- -- --OK(1 row)

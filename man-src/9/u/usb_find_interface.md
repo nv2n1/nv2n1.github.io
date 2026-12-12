@@ -4,6 +4,7 @@ name: "usb_find_interface"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_find_interface/"
+description: "usb_find_interface - find usb_interface pointer for driver and device"
 ---
 
 usb_find_interface - find usb_interface pointer for driver and device
@@ -15,7 +16,7 @@ usb_find_interface - find usb_interface pointer for driver and device
 <h2>Arguments</h2>
 
 <i>drv</i>
-<dl><dd></dd><dd>the driver whose current configuration is considered</dd></dl>
+<dl><dd>the driver whose current configuration is considered</dd></dl>
  
 
  <i>minor</i>

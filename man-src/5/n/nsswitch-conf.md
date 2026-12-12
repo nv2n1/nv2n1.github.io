@@ -73,8 +73,7 @@ continue
 merge</code></pre>
 <p> The ! negates the test, matching all possible results except the one specified. The case of the keywords is not significant. The <i>STATUS</i> value is matched against the result of the lookup function called by the preceding service specification, and can be one of:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>success</code></dt>
 <dd>No error occurred and the requested entry is returned. The default action for this condition is &quot;return&quot;.</dd>
 <dt><code>notfound</code></dt>
@@ -86,8 +85,7 @@ merge</code></pre>
 </dl>
 <p> The <i>ACTION</i> value can be one of:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>return</code></dt>
 <dd>Return a result now. Do not call any further lookup functions. However, for compatibility reasons, if this is the selected action for the <code>group</code> database and the <code>notfound</code> status, and the configuration file does not contain the <code>initgroups</code> line, the next lookup function is always called, without affecting the search result.</dd>
 <dt><code>continue</code></dt>
@@ -100,15 +98,14 @@ merge</code></pre>
 <dl>
 <dd>For <code>passwd</code> and <code>shadow</code> databases:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>+</code><i>user</i></dt>
 <dd>Include the specified <i>user</i> from the NIS passwd/shadow map.</dd>
 <dt><code>+</code><i>user::::::</i></dt>
 <dd>Include the specified <i>user</i> from the NIS passwd map, but override with non-empty passwd fields.</dd>
 <dt><code>+@</code><i>netgroup</i></dt>
 <dd>Include all users in the given <i>netgroup</i>.</dd>
-<dt><code>&#8211;</code><i>user</i></dt>
+<dt><code>--</code><i>user</i></dt>
 <dd>Exclude the specified <i>user</i> from the NIS passwd/shadow map.</dd>
 <dt><code>-@</code><i>netgroup</i></dt>
 <dd>Exclude all users in the given <i>netgroup</i>.</dd>
@@ -117,11 +114,10 @@ merge</code></pre>
 </dl>
 <p> For <code>group</code> database:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>+</code><i>group</i></dt>
 <dd>Include the specified <i>group</i> from the NIS group map.</dd>
-<dt><code>&#8211;</code><i>group</i></dt>
+<dt><code>--</code><i>group</i></dt>
 <dd>Exclude the specified <i>group</i> from the NIS group map.</dd>
 <dt><code>+</code></dt>
 <dd>Include every group, except previously excluded ones, from the NIS group map.</dd></dl>
@@ -131,8 +127,7 @@ merge</code></pre>
 <h2>Files</h2>
 <p>A service named <i>SERVICE</i> is implemented by a shared object library named <i>libnss_SERVICE.so.</i><code>X</code> that resides in <i>/lib</i>.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd><i>/etc/nsswitch.conf</i> NSS configuration file.</dd>
 <dt><i>/lib/libnss_compat.so.</i><code>X</code></dt>
 <dd>implements &quot;compat&quot; source.</dd>
@@ -151,8 +146,7 @@ merge</code></pre>
 </dl>
 <p> The following files are read when &quot;files&quot; source is specified for respective databases:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>aliases</code></dt>
 <dd><i>/etc/aliases</i></dd>
 <dt><code>ethers</code></dt>

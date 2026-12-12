@@ -10,7 +10,7 @@ description: "ipsec_import – Import PKCS#12 (*.p12) files into the IPsec NSS d
 <p>ipsec_import &#8211; Import PKCS#12 (*.p12) files into the IPsec NSS database</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>ipsec import</code> [&#8211;nssdir&nbsp;<wbr><i>/etc/ipsec.d</i>]</dt>
+<dt> <code>ipsec import</code> [&#8211;nssdir&nbsp;<i>/etc/ipsec.d</i>]</dt>
 <dd>
 <h2>Description</h2>
 <p><i>ipsec import</i></p>
@@ -22,5 +22,5 @@ description: "ipsec_import – Import PKCS#12 (*.p12) files into the IPsec NSS d
 <h2>Author</h2>
 <p><code>Paul Wouters</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>

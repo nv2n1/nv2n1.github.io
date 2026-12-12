@@ -15,21 +15,21 @@ description: "isdnrep – report ISDN activity"
 <dl>
 <dt><code>-V</code></dt>
 <dd> show version information and exit. </dd>
-<dt><code>-a<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>all</code></dt>
+<dt><code>-a<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>all</code></dt>
 <dd> Show all connections registered. If this option is<br/>
  not given, show only the connections made today. </dd>
-<dt><code>-S<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Summary</code></dt>
+<dt><code>-S<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Summary</code></dt>
 <dd> Show a summary (no individual calls) for selected date range. If this<br/>
  option is given twice, the summaries per day are hidden too. Don&#8217;t use with <code>-h</code> </dd>
-<dt><code>-h<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>no header</code></dt>
+<dt><code>-h<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>no header</code></dt>
 <dd> There will be no header for each day, nor will the summary at the end<br/>
  of each day and at the end of the report be generated. This is useful if the output is to be processed by another program. </dd>
 <p> This option doesn&#8217;t work if the <code>-wX</code> is also given. </p>
-<dt><code>-n<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>numbers</code></dt>
+<dt><code>-n<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>numbers</code></dt>
 <dd> Display numbers instead of the aliases for those numbers.</dd>
 <dt><code>-fFILE</code></dt>
 <dd> The file from which to generate the report. This is usually /var/log/isdn.log, or whatever is configured in /etc/isdn/isdn.conf as <code>LOGFILE = .</code> The -f option will override the setting in /etc/isdn/isdn.conf. </dd>
-<dt><code>-t time span<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>time=time span</code></dt>
+<dt><code>-t time span<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>time=time span</code></dt>
 <dd> With this option a specific time span covered by the log file can be<br/>
  displayed, e.g. all calls in November 1995, or on January 3rd 1996 between 03:00 and 09:45. </dd>
 <p> The format in which times are given is described below. The time span has the following syntax: </p>
@@ -44,19 +44,19 @@ description: "isdnrep – report ISDN activity"
 <dt>time</dt>
 <dd> display the given month, day, hour, &#8230;</dd></dl>
 </dl>
-<dt><code>-d -time<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>delete=time</code></dt>
+<dt><code>-d -time<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>delete=time</code></dt>
 <dd> Delete entries from the log file up to (but not including) the specified<br/>
  time. The format is the same as for the -t option. The minus before the time <code>must</code> be given! It is not possible to define begin and end times; entries are always deleted from the beginning up to the time given. </dd>
 <p> <code>Warning!</code> Entries are <code>really</code> deleted from the file. Careless use can result in all entries being deleted, e.g. with &quot;isdnrep -d -&quot;. </p>
-<dt><code>-E<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>print Errors</code></dt>
+<dt><code>-E<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>print Errors</code></dt>
 <dd> Display all connections and connection attempts. Without this option,<br/>
  only successful connections are displayed. </dd>
-<dt><code>-v<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>verbose</code></dt>
+<dt><code>-v<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>verbose</code></dt>
 <dd> Display warnings on start-up.</dd>
-<dt><code>-c<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>ignore default options</code></dt>
+<dt><code>-c<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ignore default options</code></dt>
 <dd> Do not append the &quot;REPOPTIONS&quot; setting from /etc/isdn/isdn.conf<br/>
  to the command line. </dd>
-<dt><code>-p [n][m]&#8217;number'[,[m]&#8217;number&#8217;&#8230;]<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>phonenumber</code></dt>
+<dt><code>-p [n][m]&#8217;number'[,[m]&#8217;number&#8217;&#8230;]<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>phonenumber</code></dt>
 <dd> Display only selected phone numbers.</dd>
 <p> &quot;number&quot; is specified in the same format as in configuration files (see <a href="/docs/linux/man/5-isdn-conf/">isdn.conf</a>(5)). E.g. wildcards can be used. </p>
 <p> If the flag &#8216;m&#8217; is given, the corresponding MSN is meant. E.g.: &quot;m2&quot; means MSN#2. If &quot;m0&quot; is given, all numbers are to be displayed. </p>
@@ -64,11 +64,11 @@ description: "isdnrep – report ISDN activity"
 <dt><code>-U [_][.]&#8217;number&#8217; default source number</code></dt>
 <dd> Use &#8216;number&#8217; as source number for outgoing calls with an unknown source number (&quot;?&quot;). &#8216;.&#8217; is replaced by country and area code from isdn.conf. </dd>
 <p> With &#8216;_&#8217; the default source number is used internally (e.g. for fetching the right zone names from the ratefile) but it is not displayed. </p>
-<dt><code>-i<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>incoming</code></dt>
+<dt><code>-i<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>incoming</code></dt>
 <dd> Only incoming connections are displayed.</dd>
-<dt><code>-o<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>outgoing</code></dt>
+<dt><code>-o<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>outgoing</code></dt>
 <dd> Only outgoing connections are displayed.</dd>
-<dt><code>-xX<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>include/exclude calls</code></dt>
+<dt><code>-xX<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>include/exclude calls</code></dt>
 <dd> Select calls by day and/or hour. The following selections are possible<br/>
  and can specified in any combination and quantity using <code>: </code> as separator:</dd>
 <dl>
@@ -85,13 +85,12 @@ description: "isdnrep – report ISDN activity"
 <p> <i>daylist</i> and <i>timelist</i> have the same syntax as described in <i><a href="/docs/linux/man/5-rate-files/">rate-files</a>(5)</i>. If a day or an hour is included and excluded it will be excluded. </p>
 <p> Example: </p>
 <dl>
-<dt>
-</dt><dd> -xd2-4:DH:h9-17:H12-15</dd></dl>
+<dd> -xd2-4:DH:h9-17:H12-15</dd></dl>
 <p> This will display all calls on Tuesdays, Wednesdays, or Thursdays that are not holidays with a start time between 09:00 and 12:00 or 15:00 and 17:00. </p>
-<dt><code>-u<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>unknown caller</code></dt>
+<dt><code>-u<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>unknown caller</code></dt>
 <dd> At the end of the report, all numbers not aliased in callerid.conf or<br/>
  ~/.isdn are displayed. This option is unavailable when HTML output is requested. </dd>
-<dt><code>-LX<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>summary lists</code></dt>
+<dt><code>-LX<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>summary lists</code></dt>
 <dd> Select the summaries in the footer by any combination of the following<br/>
  letters:</dd>
 <dl>
@@ -121,8 +120,7 @@ description: "isdnrep – report ISDN activity"
 <dt>pNUM_VAR</dt>
 <dd> Use provider with Pnum NUM and variant VAR (according to P:NUM,VAR in ratefile). No requirements for rate.conf.</dd>
 <dt>vVBN</dt>
-<dd>
-</dd><dt>vVBN_VAR</dt>
+<dt>vVBN_VAR</dt>
 <dd> Similar to pNUM[_VAR] but the provider is selected via VBN (B: tag in ratefile) instead of Pnum.</dd>
 <dt>b</dt>
 <dd> Use the cheapest of all booked providers. The provider selection is done per call. Booked providers are those, which are enabled in rate.conf</dd>
@@ -131,7 +129,7 @@ description: "isdnrep – report ISDN activity"
 </dl>
 <dt><code>-m</code>[<code>*</code>|<code>/</code>]<i>number</i><code> modify call costs</code></dt>
 <dd> Multiply (*) or divide (/) the stored or recalculated call costs by number before displaying them. If neither * nor / is given, multiply. </dd>
-<dt><code>-wX<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>WWW</code></dt>
+<dt><code>-wX<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>WWW</code></dt>
 <dd> isdnrep can give its output in HTML format; this is switched on with<br/>
  this option. Two modes are possible: </dd>
 <dl>
@@ -141,7 +139,7 @@ description: "isdnrep – report ISDN activity"
 <dt>1</dt>
 <dd> A complete HTML page is generated.</dd></dl>
 </dl>
-<dt><code>-sX<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>format string</code></dt>
+<dt><code>-sX<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>format string</code></dt>
 <dd> The output generated by isdnrep can be modified by specifying the format<br/>
  of the line generated for each connection. The syntax is similar to that used by printf. The following parameters are possible (the <code>x</code> where given means that a width for the field, also known as the precision, must be given): </dd>
 <dl>
@@ -200,19 +198,16 @@ description: "isdnrep – report ISDN activity"
 </dl>
 <p> The default format string for (non-HTML output) is</p>
 <dl>
-<dt>
-</dt><dd> &quot; %X %D %15.15H %T %-15.15F %7u %U %I %O&quot;</dd></dl>
+<dd> &quot; %X %D %15.15H %T %-15.15F %7u %U %I %O&quot;</dd></dl>
 <p> With the following string all the important data is displayed while keeping the total length to 80: </p>
 <dl>
-<dt>
-</dt><dd> &quot;%X%D %10.10H%T%-14.14F%U%I %O&quot;</dd></dl>
+<dd> &quot;%X%D %10.10H%T%-14.14F%U%I %O&quot;</dd></dl>
 <p> The above string is put into isdn.conf at installation as <code>REPFMTSHORT</code> and can be used with <code>-Fshort.</code> </p>
 <p> Without showing the transferred bytes, this string also fits into 80 chars: </p>
 <dl>
-<dt>
-</dt><dd> &quot; %X %D %16.16H %T %-25.25F %U&quot;</dd></dl>
+<dd> &quot; %X %D %16.16H %T %-25.25F %U&quot;</dd></dl>
 <p> It is included as <code>REPFMTNIO.</code> </p>
-<dt><code>-FX<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>format</code></dt>
+<dt><code>-FX<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>format</code></dt>
 <dd> format strings can be specified in isdn.conf; this option<br/>
  is used to select one of these. Entries can be defined in the section [ISDNLOG] with names beginning with &quot;REPFMT&quot;. The string after the -F option is added to REPFMT to find the correct entry. Case is not sensitive. E.g.: </dd>
 <pre>
@@ -242,8 +237,7 @@ for versions 0.x and 1.x of vbox, and
 <p> for versions 2.x of vbox. Both entries can be given, isdnrep recognizes which version created the recording. </p>
 <p> The program must first output a line with the content-type, followed by the data itself. To convert the ZyXEL format into a WAV file, the following script may be used:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 #! /bin/sh
 ##
@@ -312,8 +306,7 @@ VBOXCMD = /usr/bin/g3tojpeg # example
 </pre>
 <p> The script g3tojpeg can be something like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 #! /bin/sh
 ##
@@ -339,8 +332,7 @@ g3topbm &lt; $1 | convert pbm:- jpeg:-
 <h2>EXAMPLE OUTPUT</h2>
 <p> With the default configuration the following output can be generated on stdout (whitespace slightly edited for clarity): </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ isdnrep -v -t 6/1/96
 I S D N  Connection Report  -  Tue Aug 26 22:21:19 1997
@@ -372,31 +364,31 @@ Zone x : UNKNOWN          11 call(s)  0:17:00     20 EH    2,40 DM
 <dl>
 <dl>
 <dt>
-&nbsp;<wbr>(1)</dt>
+&nbsp;(1)</dt>
 <dd> &quot;xxx &lt;- xxx&quot; was an incoming call, so doesn&#8217;t cost anything</dd>
 <dt>
-&nbsp;<wbr>(2)</dt>
+&nbsp;(2)</dt>
 <dd> &quot;xxx -&gt; xxx&quot; was an outgoing call lasting 203 seconds, so for City zone, off-peak time (Saturday), 3 charge units = DM 0,36</dd>
 <dt>
-&nbsp;<wbr>(3)</dt>
+&nbsp;(3)</dt>
 <dd> there was no connection, as the called party was busy</dd>
 <dt>
-&nbsp;<wbr>(4)</dt>
+&nbsp;(4)</dt>
 <dd> there was no connection, as the called party didn&#8217;t pick up the phone</dd>
 <dt>
-&nbsp;<wbr>(5)</dt>
+&nbsp;(5)</dt>
 <dd> &quot;the number you have dialed is not connected. Hang up and dial again. &#8230;&quot;</dd>
 <dt>
-&nbsp;<wbr>(6)</dt>
+&nbsp;(6)</dt>
 <dd> total time for incoming calls</dd>
 <dt>
-&nbsp;<wbr>(7)</dt>
+&nbsp;(7)</dt>
 <dd> total time for outgoing calls</dd>
 <dt>
-&nbsp;<wbr>(8)</dt>
+&nbsp;(8)</dt>
 <dd> 3 calls failed; busy (3), no answer (4) and error in dialing (5)</dd>
 <dt>
-&nbsp;<wbr>(9)</dt>
+&nbsp;(9)</dt>
 <dd> total charge units incurred for one day</dd>
 <dt>(10)</dt>
 <dd> total costs incurred for one day</dd>
@@ -456,8 +448,7 @@ Zone x : UNKNOWN          11 call(s)  0:17:00     20 EH    2,40 DM
 <dd> error: <code>not</code> December 12th 1995, but December 12th of the current year at 19:95, so it&#8217;s garbage.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> Examples of time spans and their meaning:</dd>
+<dd> Examples of time spans and their meaning:</dd>
 <dl>
 <dl>
 <dt>6/95-081214381996.25</dt>

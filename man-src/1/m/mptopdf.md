@@ -15,11 +15,11 @@ description: "mptopdf – convert MetaPost figures to PDF"
 <p> <code>convert MetaPost figures to PDF</code></p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;metafun</code></dt>
+<dt><code>--metafun</code></dt>
 <dd> use the metafun format to process the file (default is mpost)</dd>
-<dt><code>&#8211;texexec</code></dt>
+<dt><code>--texexec</code></dt>
 <dd> use texexec (context) to process text snippets</dd>
-<dt><code>&#8211;latex</code></dt>
+<dt><code>--latex</code></dt>
 <dd> use latex to process text snippets</dd></dl>
 <h2>AUTHOR</h2>
 <p> More information about ConTeXt and the tools that come with it can be found at: </p>

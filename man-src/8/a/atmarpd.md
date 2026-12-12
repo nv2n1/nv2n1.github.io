@@ -9,7 +9,7 @@ description: "atmarpd – ATMARP demon"
 
 <p>atmarpd &#8211; ATMARP demon</p>
 <h2>Synopsis</h2>
-<p><code>atmarpd</code> [<code>-b</code>] [<code>-d</code>] [<code>-D&nbsp;<wbr></code><i>directory</i>] [<code>-l&nbsp;<wbr></code><i>logfile</i>] [<code>-m</code>] [<code>-n</code>]<br/>
+<p><code>atmarpd</code> [<code>-b</code>] [<code>-d</code>] [<code>-D&nbsp;</code><i>directory</i>] [<code>-l&nbsp;</code><i>logfile</i>] [<code>-m</code>] [<code>-n</code>]<br/>
  <code>atmarpd</code> <code>-V</code></p>
 <h2>Description</h2>
 <p><code>atmarpd</code> implements the ATMARP protocol as specified in RFC1577 and RFC1755. Address resolution requests are sent from the kernel (using a comparably simple protocol) to the ATMARP demon, which then performs the dialog with the network. </p>
@@ -22,9 +22,9 @@ description: "atmarpd – ATMARP demon"
 <dd>Run in background (i.e. in a forked child process) after initializing.</dd>
 <dt><code>-d</code></dt>
 <dd>Enables (lots of) debugging output. By default, <code>atmarpd</code> is comparably quiet.</dd>
-<dt><code>-D&nbsp;<wbr></code><i>dump_dir</i></dt>
+<dt><code>-D&nbsp;</code><i>dump_dir</i></dt>
 <dd>Changes the directory where <code>atmarpd</code> writes its table (<code>atmarpd.table</code>). By default, <code>/var/run</code> is used.</dd>
-<dt><code>-l&nbsp;<wbr></code><i>logfile</i></dt>
+<dt><code>-l&nbsp;</code><i>logfile</i></dt>
 <dd>Write diagnostic messages to the specified file instead of to standard error. The special name <code>syslog</code> is used to send diagnostics to the system logger.</dd>
 <dt><code>-m</code></dt>
 <dd>Enables merging of incoming calls if the address is known. An incoming connection on which no InARP reply has been received yet, but which originates from an ATM address for which an ATMARP entry already exists, is automatically added to that entry. This assumes that there is a 1:1 mapping between IP addresses and ATMARP addresses. By default, this assumption is not made, which frequently results in the setup of duplicate connections. Note that RFC1577 requires that an ATMARP server sends an InARP request on an incoming connection. Merging may therefore violate RFC1577 in this case.</dd>

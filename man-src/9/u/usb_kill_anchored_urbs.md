@@ -4,6 +4,7 @@ name: "usb_kill_anchored_urbs"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_kill_anchored_urbs/"
+description: "usb_kill_anchored_urbs - cancel transfer requests en masse"
 ---
 
 usb_kill_anchored_urbs - cancel transfer requests en masse
@@ -15,7 +16,7 @@ usb_kill_anchored_urbs - cancel transfer requests en masse
 <h2>Arguments</h2>
 
 <i>anchor</i>
-<dl><dd></dd><dd>anchor the requests are bound to</dd></dl>
+<dl><dd>anchor the requests are bound to</dd></dl>
 
 <h2>Description</h2>
 

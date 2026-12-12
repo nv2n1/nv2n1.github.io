@@ -4,6 +4,7 @@ name: "stdpromiseset_value_at_thread_exit"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdpromiseset_value_at_thread_exit/"
+description: "std::promise<R>::set_value_at_thread_exit - std::promise<R>::set_value_at_thread_exit"
 ---
 
 std::promise&lt;R&gt;::set_value_at_thread_exit - std::promise&lt;R&gt;::set_value_at_thread_exit
@@ -69,10 +70,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Waiting...Done! 
-&nbsp;<wbr>&nbsp;Result is: 9
+&nbsp;&nbsp;Waiting...Done! 
+&nbsp;&nbsp;Result is: 9
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets the result to specific value 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets the result to specific value 
 set_value <i>(public member function)</i> 

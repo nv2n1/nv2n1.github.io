@@ -11,8 +11,7 @@ description: "ibv_create_counters, ibv_destroy_counters – Create or destroy a 
 <p> ibv_create_counters, ibv_destroy_counters &#8211; Create or destroy a counters handle </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 #include &lt;infiniband/verbs.h&gt;
 struct ibv_counters *
@@ -35,8 +34,7 @@ int ibv_destroy_counters(struct ibv_counters *counters);
 <dd> Is an ibv_counters_init_attr struct, as defined in verbs.h.</dd></dl>
 <h3>init_attr Argument</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 struct ibv_counters_init_attr {
     int comp_mask;

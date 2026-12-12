@@ -26,61 +26,49 @@ description: "itstool – convert between XML and PO using ITS"
 <h3>Extracting</h3>
 <dl>
 <dt><code>-o </code><i>OUT.pot</i></dt>
-<dd>
-</dd><dt><code>&#8211;out </code><i>OUT.pot</i></dt>
+<dt><code>--out </code><i>OUT.pot</i></dt>
 <dd> output PO template to the file <code>OUT.pot</code> </dd>
 </dl>
 <h3>Merging</h3>
 <dl>
 <dt><code>-m </code><i>MOFILE</i> <i>XMLFILES</i></dt>
-<dd>
-</dd><dt><code>&#8211;merge </code><i>MOFILE</i> <i>XMLFILES</i></dt>
+<dt><code>--merge </code><i>MOFILE</i> <i>XMLFILES</i></dt>
 <dd> merge from an MO file <code>MOFILE</code> and output translated XML files for source <code>XMLFILES</code> </dd>
 <dt><code>-l </code><i>LANG</i></dt>
-<dd>
-</dd><dt><code>&#8211;lang </code><i>LANG </i></dt>
+<dt><code>--lang </code><i>LANG </i></dt>
 <dd> explicitly set the language code output to XML </dd>
 <dt><code>-o </code><i>OUT</i></dt>
-<dd>
-</dd><dt><code>&#8211;out </code><i>OUT </i></dt>
+<dt><code>--out </code><i>OUT </i></dt>
 <dd> output XML files in the directory <code>OUT</code> </dd>
 </dl>
 <h3>Joining</h3>
 <dl>
 <dt><code>-j </code>MLIFILE <i>MOFILES</i></dt>
-<dd>
-</dd><dt><code>&#8211;join </code><i>XMLFILE</i> <i>MOFILES</i></dt>
+<dt><code>--join </code><i>XMLFILE</i> <i>MOFILES</i></dt>
 <dd> join translations from <code>MOFILES</code> into a multilingual file based on source <code>XMLFILE</code> </dd>
 <dt><code>-o </code><i>OUT.xml</i></dt>
-<dd>
-</dd><dt><code>&#8211;out </code><i>OUT.xml</i></dt>
+<dt><code>--out </code><i>OUT.xml</i></dt>
 <dd> output to the XML file <code>OUT.xml</code> </dd>
 </dl>
 <h3>Common</h3>
 <dl>
 <dt><code>-i </code><i>ITS</i></dt>
-<dd>
-</dd><dt><code>&#8211;its </code><i>ITS</i></dt>
+<dt><code>--its </code><i>ITS</i></dt>
 <dd> load the ITS rules in the file <code>ITS</code> (can specify multiple times) </dd>
 <dt><code>-n</code></dt>
-<dd>
-</dd><dt><code>&#8211;no-builtins</code></dt>
+<dt><code>--no-builtins</code></dt>
 <dd> do not apply the built-in ITS rules that ship with itstool </dd>
 <dt><code>-s</code></dt>
-<dd>
-</dd><dt><code>&#8211;strict</code></dt>
+<dt><code>--strict</code></dt>
 <dd> exit with error when PO files contain broken XML </dd>
 <dt><code>-d</code></dt>
-<dd>
-</dd><dt><code>&#8211;load-dtd</code></dt>
+<dt><code>--load-dtd</code></dt>
 <dd> load external DTDs used by input XML files </dd>
 <dt><code>-k</code></dt>
-<dd>
-</dd><dt><code>&#8211;keep-entities</code></dt>
+<dt><code>--keep-entities</code></dt>
 <dd> keep entity references unexpanded in PO files </dd>
 <dt><code>-p </code><i>NAME VALUE</i></dt>
-<dd>
-</dd><dt><code>&#8211;param </code><i>NAME VALUE</i></dt>
+<dt><code>--param </code><i>NAME VALUE</i></dt>
 <dd> define ITS parameter <code>NAME</code> to the value <code>VALUE</code> (can specify multiple times) </dd>
 </dl>
 <h2>AUTHOR</h2>

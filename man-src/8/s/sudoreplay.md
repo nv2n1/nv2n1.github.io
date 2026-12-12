@@ -23,8 +23,7 @@ description: "sudoreplay – replay sudo session logs"
 <dt><code>So </code><code>
  Sc </code><code>or So </code><code>
  Sc </code>Skip to the next replay event; useful for long pauses.</dt>
-<dd>
-</dd><dt><code>So </code><code>&nbsp; Sc </code>(space)</dt>
+<dt><code>So </code><code>&nbsp; Sc </code>(space)</dt>
 <dd>Pause output; press any key to resume.</dd>
 <dt><code>`&lt;&#8216; </code></dt>
 <dd>Reduce the playback speed by one half.</dd>

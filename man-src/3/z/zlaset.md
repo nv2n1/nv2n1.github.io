@@ -20,7 +20,7 @@ description: "zlaset.f –"
 <dd>
 <pre> ZLASET initializes a 2-D array A to BETA on the diagonal and
  ALPHA on the offdiagonals.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -51,7 +51,7 @@ description: "zlaset.f –"
 <p><i>LDA</i> </p>
 <pre> LDA is INTEGER
  The leading dimension of the array A. LDA &gt;= max(1,M).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

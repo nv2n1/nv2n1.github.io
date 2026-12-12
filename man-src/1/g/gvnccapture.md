@@ -5,6 +5,7 @@ name: "gvnccapture"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gvnccapture/"
+description: "gvnccapture - VNC screenshot capture"
 ---
 
 gvnccapture - VNC screenshot capture 

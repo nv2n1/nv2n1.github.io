@@ -25,7 +25,7 @@ All specializations of equal_to are Semiregular.
 <p>Member type Definition<br/>
 is_transparent (member only of equal_to&lt;void&gt; specialization) /* unspecified */</p>
 <h2>Member functions</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if the arguments are equal<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if the arguments are equal<br/>
 operator() <i>(public member function)</i> </p>
 <p>std::experimental::ranges::equal_to::operator() </p>
 <p>constexpr bool operator()(const T&amp; x, const T&amp; y) const; <code>(1)</code> (member only of primary equal_to&lt;T&gt; template)<br/>
@@ -51,5 +51,5 @@ When a call to <code>(1)</code> or <code>(2)</code> would invoke a built-in oper
 <p>&nbsp;This section is incomplete<br/>
 &nbsp;Reason: no example </p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;function object implementing x == y<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function object implementing x == y<br/>
 equal_to <i>(class template)</i> </p>

@@ -4,6 +4,7 @@ name: "netdev_reset_queue"
 section: "9"
 letter: "n"
 url: "/docs/linux/man/9-netdev_reset_queue/"
+description: "netdev_reset_queue - reset the packets and bytes count of a network device"
 ---
 
 netdev_reset_queue - reset the packets and bytes count of a network device
@@ -15,7 +16,7 @@ netdev_reset_queue - reset the packets and bytes count of a network device
 <h2>Arguments</h2>
 
 <i>dev_queue</i>
-<dl><dd></dd><dd>network device</dd></dl>
+<dl><dd>network device</dd></dl>
 
 <h2>Description</h2>
 

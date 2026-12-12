@@ -5,6 +5,7 @@ name: "fishd"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fishd/"
+description: "fishd - universal variable daemon Synopsis fishd [(-h|--help|-v|--version)] Description The fishd daemon is used to load, save and distribute universal..."
 ---
 
 fishd - universal variable daemon

@@ -4,6 +4,7 @@ name: "ipcperms"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-ipcperms/"
+description: "ipcperms - check ipc permissions"
 ---
 
 ipcperms - check ipc permissions
@@ -15,7 +16,7 @@ ipcperms - check ipc permissions
 <h2>Arguments</h2>
 
 <i>ns</i>
-<dl><dd></dd><dd>ipc namespace</dd></dl>
+<dl><dd>ipc namespace</dd></dl>
  
 
  <i>ipcp</i>

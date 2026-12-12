@@ -53,8 +53,7 @@ description: "geoclue.conf – geoclue configuration parameters"
 <p> If your application is denied access to location information and your operating system doesn&#8217;t provide any mechanism to change that, it is likely a bug in your operation system (or geoclue). The solution is to report the issue with all details, rather than adding your application to this list.</p>
 <dl>
 <dt>Format:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>[random-app]</code><br/>
  Desktop ID of application without .desktop part </dd>
 <p> <code>allowed=true|false</code><br/>
@@ -64,8 +63,7 @@ description: "geoclue.conf – geoclue configuration parameters"
 <p> <code>users=</code><br/>
  List of UIDs of all users for which this application is allowed location info access, separate by &#8216;;&#8217;. Keep it empty for allowing it for all users.</dl>
 <dt>Examples:</dt>
-<dd>
-</dd><dl>
+<dl>
 <dd><code>[gnome-datetime-panel]</code><br/>
  allowed=true<br/>
  system=true<br/>

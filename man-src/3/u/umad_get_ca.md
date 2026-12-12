@@ -31,6 +31,5 @@ umad_port_t *ports[UMAD_CA_MAX_PORTS]; /* Array of device port properties */
 <h2>Authors</h2>
 <dl>
 <dt>Hal Rosenstock &lt;halr [at] voltaire.com&gt;</dt>
-<dd>
-</dd><dt>Dotan Barak &lt;dotanb [at] mellanox.co.il&gt;</dt>
-<dd></dd></dl>
+<dt>Dotan Barak &lt;dotanb [at] mellanox.co.il&gt;</dt>
+</dl>

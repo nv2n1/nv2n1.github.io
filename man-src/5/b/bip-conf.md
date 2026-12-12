@@ -122,8 +122,8 @@ user {
 <dd>The password. It <code>MUST</code> be generated with <code>bipmkpw</code> or it&#8217;ll not work. </dd>
 <dt><code>ssl_check_mode</code> (default: <code>none</code>)</dt>
 <dd>Tells whether BIP should check the server SSL certificate and against what. Can be <code>none</code> for no check at all, <code>ca</code> to check if the cert is signed by a Certificate Authority in repository, or <code>basic</code> to check if cert exists in repository. The repository is defined by <code>ssl_check_store</code>. This allows a &quot;ssh-like&quot; private key generation scheme. Note that in basic mode: </dd>
-<p>&nbsp;<wbr>&#8211; expired certificates that are in the store are considered valid. </p>
-<p>&nbsp;<wbr>&#8211; CA-signed certificates are considered valid even if not in store. </p>
+<p>&nbsp;&#8211; expired certificates that are in the store are considered valid. </p>
+<p>&nbsp;&#8211; CA-signed certificates are considered valid even if not in store. </p>
 <dt><code>ssl_check_store</code> (default: <code>not set</code>)</dt>
 <dd>This repository is browsed by BIP when a SSL certificate or CA check is needed. In ssl_check_mode <code>basic</code> it must be a file, to which certificates you choose to trust will be appended. In ssl_check_mode <code>ca</code> it may be a single file containing one or more trusted certificates concatenated together between BEGIN CERTIFICATE and END CERTIFICATE lines, or a directory containing individual certificates in PEM format which has been processed by <code>c_rehash</code>. </dd>
 <dt><code>ssl_client_certfile</code> (default: <code>not set</code>)</dt>

@@ -34,36 +34,29 @@ where <i>option</i> can be:
 <dt><i>name</i></dt>
 <dd>The name of the new role.</dd>
 <dt><code>SUPERUSER</code></dt>
-<dd>
-</dd><dt><code>NOSUPERUSER</code></dt>
+<dt><code>NOSUPERUSER</code></dt>
 <dd>These clauses determine whether the new role is a &#8220;superuser&#8221;, who can override all access restrictions within the database. Superuser status is dangerous and should be used only when really needed. You must yourself be a superuser to create a new superuser. If not specified, NOSUPERUSER is the default.</dd>
 <dt><code>CREATEDB</code></dt>
-<dd>
-</dd><dt><code>NOCREATEDB</code></dt>
+<dt><code>NOCREATEDB</code></dt>
 <dd>These clauses define a role&#8217;s ability to create databases. If CREATEDB is specified, the role being defined will be allowed to create new databases. Specifying NOCREATEDB will deny a role the ability to create databases. If not specified, NOCREATEDB is the default.</dd>
 <dt><code>CREATEROLE</code></dt>
-<dd>
-</dd><dt><code>NOCREATEROLE</code></dt>
+<dt><code>NOCREATEROLE</code></dt>
 <dd>These clauses determine whether a role will be permitted to create new roles (that is, execute <code>CREATE ROLE</code>). A role with CREATEROLE privilege can also alter and drop other roles. If not specified, NOCREATEROLE is the default.</dd>
 <dt><code>CREATEUSER</code></dt>
-<dd>
-</dd><dt><code>NOCREATEUSER</code></dt>
+<dt><code>NOCREATEUSER</code></dt>
 <dd>These clauses are an obsolete, but still accepted, spelling of SUPERUSER and NOSUPERUSER. Note that they are <code>not</code> equivalent to CREATEROLE as one might naively expect!</dd>
 <dt><code>INHERIT</code></dt>
-<dd>
-</dd><dt><code>NOINHERIT</code></dt>
+<dt><code>NOINHERIT</code></dt>
 <dd>These clauses determine whether a role &#8220;inherits&#8221; the privileges of roles it is a member of. A role with the INHERIT attribute can automatically use whatever database privileges have been granted to all roles it is directly or indirectly a member of. Without INHERIT, membership in another role only grants the ability to <code>SET ROLE</code> to that other role; the privileges of the other role are only available after having done so. If not specified, INHERIT is the default.</dd>
 <dt><code>LOGIN</code></dt>
-<dd>
-</dd><dt><code>NOLOGIN</code></dt>
+<dt><code>NOLOGIN</code></dt>
 <dd>These clauses determine whether a role is allowed to log in; that is, whether the role can be given as the initial session authorization name during client connection. A role having the LOGIN attribute can be thought of as a user. Roles without this attribute are useful for managing database privileges, but are not users in the usual sense of the word. If not specified, NOLOGIN is the default, except when <code>CREATE ROLE</code> is invoked through its alternative spelling <code>CREATE USER</code>.</dd>
 <dt><code>CONNECTION LIMIT </code><i>connlimit</i></dt>
 <dd>If role can log in, this specifies how many concurrent connections the role can make. -1 (the default) means no limit.</dd>
 <dt><code>PASSWORD </code><i>password</i></dt>
 <dd>Sets the role&#8217;s password. (A password is only of use for roles having the LOGIN attribute, but you can nonetheless define one for roles without it.) If you do not plan to use password authentication you can omit this option. If no password is specified, the password will be set to null and password authentication will always fail for that user. A null password can optionally be written explicitly as PASSWORD NULL.</dd>
 <dt><code>ENCRYPTED</code></dt>
-<dd>
-</dd><dt><code>UNENCRYPTED</code></dt>
+<dt><code>UNENCRYPTED</code></dt>
 <dd>These key words control whether the password is stored encrypted in the system catalogs. (If neither is specified, the default behavior is determined by the configuration parameter password_encryption.) If the presented password string is already in MD5-encrypted format, then it is stored encrypted as-is, regardless of whether ENCRYPTED or UNENCRYPTED is specified (since the system cannot decrypt the specified encrypted password string). This allows reloading of encrypted passwords during dump/restore. </dd>
 <p> Note that older clients might lack support for the MD5 authentication mechanism that is needed to work with passwords that are stored encrypted.</p>
 <dt><code>VALID UNTIL &#8216;</code><i>timestamp</i><code>&#8216;</code></dt>

@@ -5,6 +5,7 @@ name: "debconf-get-selections"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-debconf-get-selections/"
+description: "debconf-get-selections - output contents of debconf database"
 ---
 
 debconf-get-selections - output contents of debconf database 

@@ -23,12 +23,10 @@ description: "Ekiga – SIP and H.323 Voice over IP and Videoconferencing for UN
 <h2>FILES</h2>
 <p> <i>/etc/gconf/gconf.xml.defaults/apps/ekiga/</i></p>
 <dl>
-<dt>
-</dt><dd> The system wide configuration file. See <code>gconf-config</code>(1) for further details on gconf. (The actual place can differ depending on your system&#8217;s configuration)</dd></dl>
+<dd> The system wide configuration file. See <code>gconf-config</code>(1) for further details on gconf. (The actual place can differ depending on your system&#8217;s configuration)</dd></dl>
 <p> <i>~/.gconf/apps/ekiga</i></p>
 <dl>
-<dt>
-</dt><dd> Per user configuration file. See <code>gconf-config</code>(1) for further details.</dd></dl>
+<dd> Per user configuration file. See <code>gconf-config</code>(1) for further details.</dd></dl>
 <h2>ENVIRONMENT</h2>
 <p> On startup Ekiga reads the system-wide gconf schemas (like every other GNOME2 app should do) from <i>/etc/gconf/gconf.xml.defaults/apps</i>. Every modification of the gconf keys using the GUI, gconftool or gconf-editor is reflected in real-time by Ekiga. </p>
 <h2>DOCUMENTATION</h2>

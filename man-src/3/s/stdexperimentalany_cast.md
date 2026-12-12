@@ -4,6 +4,7 @@ name: "stdexperimentalany_cast"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalany_cast/"
+description: "std::experimental::any_cast - std::experimental::any_cast"
 ---
 
 std::experimental::any_cast - std::experimental::any_cast

@@ -13,8 +13,7 @@ description: "nand_block_markbad – [MTD Interface] Mark block at the given off
 <h2>Arguments</h2>
 <p><i>mtd</i></p>
 <dl>
-<dd>
-</dd><dd>MTD device structure</dd></dl>
+<dd>MTD device structure</dd></dl>
 <p> <i>ofs</i></p>
 <dl>
 <dd>offset relative to mtd start</dd></dl>

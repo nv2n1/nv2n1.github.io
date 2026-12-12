@@ -4,6 +4,7 @@ name: "std__detail_local_iterator_base"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std__detail_local_iterator_base/"
+description: "std::__detail::_Local_iterator_base< _Key, _Value, _ExtractKey, _H1, _H2, _Hash, __cache_hash_code > -"
 ---
 
 std::__detail::_Local_iterator_base&lt; _Key, _Value, _ExtractKey, _H1, _H2, _Hash, __cache_hash_code &gt; -

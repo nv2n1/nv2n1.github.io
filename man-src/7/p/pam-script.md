@@ -12,7 +12,7 @@ description: "pam-script – a PAM module that can invoke scripts within the PAM
 <p><code>pam-script.so</code> [<i>onerr=(success|fail)</i>][<i>dir=/some/path/</i>] </p>
 <h2>Description</h2>
 <p><code>pam-script</code> allows you to execute scripts during authorization, passwd changes, and on session opening or closing. Such scripts can perform necessary tasks or influence the outcome of the PAM stack. For example, if the following entry was included in <i>pam.conf</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>sshd<tt>&nbsp;<wbr>&nbsp;<wbr></tt>auth<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>required<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>pam_script<br/>
+&nbsp;&nbsp;sshd<tt>&nbsp;&nbsp;</tt>auth<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt>required<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>pam_script<br/>
  then if the script, <i>pam_script_auth</i>, exits with a non-zero value this would cause the user to be denied SSH access to the machine. </p>
 <h2>Options</h2>
 <p>A summary of options is included below.</p>

@@ -46,22 +46,18 @@ description: "pmlogrewrite – rewrite Performance Co-Pilot archives"
 <p> GLOBAL { <i>globalspec</i> &#8230; } </p>
 <p> where <i>globalspec</i> is zero or more of the following clauses:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> HOSTNAME -&gt; <i>hostname</i></p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Modifies the label records in the <i>outlog</i> PCP archive, so that the metrics will appear to have been collected from the host <i>hostname</i>.</dd></dl>
 <p> TIME -&gt; <i>delta</i></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Both metric values and the instance domain metadata in a PCP archive carry timestamps. This clause forces all the timestamps to be adjusted by <i>delta</i>, where <i>delta</i> is an optional sign &#8220;+&#8221; (the default) or &#8220;-&#8221;, an optional number of hours followed by a colon &#8220;:&#8221;, an optional number of minutes followed by a colon &#8220;:&#8221;, a number of seconds, an optional fraction of seconds following a period &#8220;.&#8221;. The simplest example would be &#8220;30&#8221; to increase the timestamps by 30 seconds. A more complex example would be &#8220;-23:59:59.999&#8221; to move the timestamps backwards by one millisecond less than one day.</dd></dl>
 <p> TZ -&gt; &quot;<i>timezone</i>&quot;</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Modifies the label records in the <i>outlog</i> PCP archive, so that the metrics will appear to have been collected from a host with a local timezone of <i>timezone</i>. <i>timezone</i> must be enclosed in quotes, and should conform to the valid timezone syntax rules for the local platform.</dd></dl>
 </dl>
 <p> An <code>indom</code> rewriting rule modifies an instance domain and has the form: </p>
@@ -71,19 +67,16 @@ description: "pmlogrewrite – rewrite Performance Co-Pilot archives"
 <p> If a designated instance domain is not in <i>inlog</i> the rule has no effect. </p>
 <p> The <i>indomspec</i> is zero or more of the following clauses:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> INAME &quot;<i>oldname</i>&quot; -&gt; &quot;<i>newname</i>&quot;</p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The instance identified by the external instance name <i>oldname</i> is renamed to <i>newname</i>. Both <i>oldname</i> and <i>newname</i> must be enclosed in quotes. </p>
 <p> As a special case, the new name may be the keyword DELETE (with no quotes), and then the instance <i>oldname</i> will be expunged from <i>outlog</i> which removes it from the instance domain metadata and removes all values of this instance for all the associated metrics. </p>
 <p> If the instance names contain any embedded spaces then special care needs to be taken in respect of the PCP instance naming rule that treats the leading non-space part of the instance name as the unique portion of the name for the purposes of matching and ensuring uniqueness within an instance domain, refer to <code><a href="/docs/linux/man/3-pmdainstance/">pmdaInstance</a></code>(3) for a discussion of this issue. </p>
 <p> As an illustration, consider the hypothetical instance domain for a metric which contains 2 instances with the following names:</p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 red
 eek urk
@@ -100,27 +93,22 @@ eek urk
 </dl>
 <p> INDOM -&gt; <i>newdomain</i>.<i>newserial</i></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Modifies the metadata for the instance domain and every metric associated with the instance domain. As a special case, <i>newserial</i> could be an asterisk &#8220;*&#8221; which means use <i>serial</i> from the <code>indom</code> rewriting rule, although this is most useful when <i>serial</i> is also an asterisk. So for example:</p>
 </dd><dl>
-<dt>
-</dt><dd> indom 29.* { indom -&gt; 109.* }</dd></dl>
+<dd> indom 29.* { indom -&gt; 109.* }</dd></dl>
 <p> will move all instance domains from domain 29 to domain 109.</dl>
 <p> INDOM -&gt; DUPLICATE <i>newdomain</i>.<i>newserial</i></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> A special case of the previous INDOM clause where the instance domain is a duplicate copy of the <i>domain</i>.<i>serial</i> instance domain from the <i>indom</i> rewriting rule, and then any mapping rules are applied to the copied <i>newdomain</i>.<i>newserial</i> instance domain. This is useful when a PMDA is split and the same instance domain needs to be replicated for domain <i>domain</i> and domain <i>newdomain</i>. So for example if the metrics <i>foo.one</i> and <i>foo.two</i> are both defined over instance domain 12.34, and <i>foo.two</i> is moved to another PMDA using domain 27, then the following rewriting rules could be used:</p>
 </dd><dl>
-<dt>
-</dt><dd> indom 12.34 { indom -&gt; duplicate 27.34 }<br/>
+<dd> indom 12.34 { indom -&gt; duplicate 27.34 }<br/>
  metric foo.two { indom -&gt; 27.34 pmid -&gt; 27.*.* }</dd></dl>
 </dl>
 <p> INST <i>oldid</i> -&gt; <i>newid</i></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The instance identified by the internal instance identifier <i>oldid</i> is renumbered to <i>newid</i>. Both <i>oldid</i> and <i>newid</i> are integers in the range 0 to 231-1. </p>
 <p> As a special case, <i>newid</i> may be the keyword DELETE and then the instance <i>oldid</i> will be expunged from <i>outlog</i> which removes it from the instance domain metadata and removes all values of this instance for all the associated metrics.</dd></dl>
 </dl>
@@ -131,17 +119,14 @@ eek urk
 <p> If a designated metric is not in <i>inlog</i> the rule has no effect. </p>
 <p> The <i>metricspec</i> is zero or more of the following clauses:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> DELETE</p>
 </dd><dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The metric is completely removed from <i>outlog</i>, both the metadata and all values in results are expunged.</dd></dl>
 <p> INDOM -&gt; <i>newdomain</i>.<i>newserial</i> [ <i>pick</i> ]</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Modifies the metadata to change the instance domain for this metric. The new instance domain must exist in <i>outlog</i>. </p>
 <p> The optional <i>pick</i> clause may be used to select one input value, or compute an aggregate value from the instances in an input result, or assign an internal instance identifier to a single output value. If no <i>pick</i> clause is specified, the default behaviour is to copy all input values from each input result to an output result, however if the input instance domain is singular (indom <code>PM_INDOM_NULL</code>) then the one output value must be assigned an internal instance identifier, which is 0 by default, unless over-ridden by a INST or INAME clause as defined below. </p>
 <p> The choices for <i>pick</i> are as follows:</p>
@@ -165,8 +150,7 @@ eek urk
 <p> If the input instance domain is singular (indom <code>PM_INDOM_NULL</code>) then independent of any <i>pick</i> specifications, there is at most one value in each input result and so FIRST, LAST, MIN, MAX, SUM and AVG are all equivalent and the output instance identifier will be 0. </p>
 <p> In general it is an error to specify a rewriting action for the same metadata or result values more than once, e.g. more than one INDOM clause for the same instance domain. The one exception is the possible interaction between the INDOM clauses in the <code>indom</code> and <code>metric</code> rules. For example the metric <i>sample.bin</i> is defined over the instance domain 29.2 in <i>inlog</i> and the following is acceptable (albeit redundant):</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 indom 29. * {indom-&gt;109. * } metric sample.bin
 {
@@ -176,8 +160,7 @@ indom 29. * {indom-&gt;109. * } metric sample.bin
 </dd></dl>
 <p> However the following is an error, because the instance domain for <i>sample.bin</i> has two conflicting definitions:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 indom 29. * {indom-&gt;109. * } metric sample.bin<br/>
 {<br/>
     indom-&gt;123.2<br/>
@@ -186,41 +169,34 @@ indom 29. * {indom-&gt;109. * } metric sample.bin<br/>
 </dl>
 <p> INDOM -&gt; NULL[ <i>pick</i> ]</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> The metric (which must have been previously defined over an instance domain) is being modified to be a singular metric. This involves a metadata change and collapsing all results for this metric so that multiple values become one value. </p>
 <p> The optional <i>pick</i> part of the clause defines how the one value for each result should be calculated and follows the same rules as described for the non-NULL INDOM case above. </p>
 <p> In the absence of <i>pick</i>, the default is OUTPUT FIRST.</dd></dl>
 <p> NAME -&gt; <i>newname</i></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Renames the metric in the PCP archive&#8217;s metadata that supports the Performance Metrics Name Space (PMNS). <i>newname</i> should not match any existing name in the archive&#8217;s PMNS and must follow the syntactic rules for valid metric names as outlined in <code><a href="/docs/linux/man/5-pmns/">pmns</a></code>(5).</dd></dl>
 <p> PMID -&gt; <i>newdomain</i>.<i>newcluster</i>.<i>newitem</i></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Modifies the metadata and results to renumber the metric&#8217;s PMID. As special cases, <i>newcluster</i> could be an asterisk &#8220;*&#8221; which means use <i>cluster</i> from the <code>metric</code> rewriting rule and/or <i>item</i> could be an asterisk which means use <i>item</i> from the <code>metric</code> rewriting rule. This is most useful when <i>cluster</i> and/or <i>item</i> is also an asterisk. So for example:</p>
 </dd><dl>
-<dt>
-</dt><dd> metric 30.*.* { pmid -&gt; 123.*.* }</dd></dl>
+<dd> metric 30.*.* { pmid -&gt; 123.*.* }</dd></dl>
 <p> will move all metrics from domain 30 to domain 123.</dl>
 <p> SEM -&gt; <i>newsem</i></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Change the semantics of the metric. <i>newsem</i> should be the XXX part of the name of one of the <code>PM_SEM_XXX</code> macros defined in &lt;pcp/pmapi.h&gt; or <code><a href="/docs/linux/man/3-pmlookupdesc/">pmLookupDesc</a></code>(3), e.g. COUNTER for <code>PM_TYPE_COUNTER</code>. </p>
 <p> No data value rewriting is performed as a result of the SEM clause, so the usefulness is limited to cases where a version of the associated PMDA was exporting incorrect semantics for the metric. <code><a href="/docs/linux/man/1-pmlogreduce/">pmlogreduce</a></code>(1) may provide an alternative in cases where re-computation of result values is desired.</dd></dl>
 <p> TYPE -&gt; <i>newtype</i></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Change the type of the metric which alters the metadata and may change the encoding of values in results. <i>newtype</i> should be the XXX part of the name of one of the <code>PM_TYPE_XXX</code> macros defined in &lt;pcp/pmapi.h&gt; or <code><a href="/docs/linux/man/3-pmlookupdesc/">pmLookupDesc</a></code>(3), e.g. FLOAT for <code>PM_TYPE_FLOAT</code>. </p>
 <p> Type conversion is only supported for cases where the old and new metric type is numeric, so <code>PM_TYPE_STRING</code>, <code>PM_TYPE_AGGREGATE</code> and <code>PM_TYPE_EVENT</code> are not allowed. Even for the numeric cases, some conversions may produce run-time errors, e.g. integer overflow, or attempting to rewrite a negative value into an unsigned type.</dd></dl>
 <p> UNITS -&gt; <i>newunits</i> [ RESCALE ]</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <i>newunits</i> is six values separated by commas. The first 3 values describe the dimension of the metric along the dimensions of space, time and count; these are integer values, usually 0, 1 or -1. The remaining 3 values describe the scale of the metric&#8217;s values in the dimensions of space, time and count. Space scale values should be 0 (if the space dimension is 0), else the XXX part of the name of one of the <code>PM_SPACE_XXX</code> macros, e.g. KBYTE for <code>PM_TYPE_KBYTE</code>. Time scale values should be 0 (if the time dimension is 0), else the XXX part of the name of one of the <code>PM_TIME_XXX</code> macros, e.g. SEC for <code>PM_TIME_SEC</code>. Count scale values should be 0 (if the time dimension is 0), else ONE for <code>PM_COUNT_ONE</code>. </p>
 <p> The <code>PM_SPACE_XXX</code>, <code>PM_TIME_XXX</code> and <code>PM_COUNT_XXX</code> macros are defined in &lt;pcp/pmapi.h&gt; or <code><a href="/docs/linux/man/3-pmlookupdesc/">pmLookupDesc</a></code>(3). </p>
 <p> When the scale is changed (but the dimension is unaltered) the optional keyword RESCALE may be used to chose value rescaling as per the <code>-s</code> command line option, but applied to just this metric.</dd></dl>
@@ -228,8 +204,7 @@ indom 29. * {indom-&gt;109. * } metric sample.bin<br/>
 <h2>EXAMPLES</h2>
 <p> To promote the values of the per-disk IOPS metrics to 64-bit to allow aggregation over a long time period for capacity planning, or because the PMDA has changed to export 64-bit counters and we want to convert old archives so they can be processed alongside new archives.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 metric disk.dev.read{type-&gt;U64} metric disk.dev.write{type-&gt;U64} metric disk.dev.total<br/>
 {<br/>
     type-&gt;U64<br/>
@@ -237,8 +212,7 @@ metric disk.dev.read{type-&gt;U64} metric disk.dev.write{type-&gt;U64} metric di
 </dd></dl>
 <p> The instances associated with the load average metric <code>kernel.all.load</code> could be renamed and renumbered by the rules below.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 #for the Linux PMDA, the kernel.all.load metric is defined<br/>
 #over instance domain 60.2<br/>
 indom 60.2<br/>
@@ -248,8 +222,7 @@ indom 60.2<br/>
 </dd></dl>
 <p> If we decide to split the &#8220;proc&#8221; metrics out of the Linux PMDA, this will involve changing the domain number for the PMID of these metrics and the associated instance domains. The rules below would rewrite an old archive to match the changes after the PMDA split.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 #all Linux proc metrics are in 7 clusters
 metric 60.8. * {pmid-&gt;123. *.*} metric 60.9. * {pmid-&gt;123. *.*} metric 60.13. * {pmid-&gt;123. *.*} metric 60.24. * {pmid-&gt;123. *.*} metric 60.31. * {pmid-&gt;123. *.*} metric 60.32. * {pmid-&gt;123. *.*} metric 60.51. * {pmid-&gt;123. *.*}

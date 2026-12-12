@@ -13,7 +13,7 @@ description: "deb-origin – Vendor-specific information files"
 <h2>Description</h2>
 <p>The files in <code>/etc/dpkg/origins</code> can provide information about various vendors who are providing Debian packages. </p>
 <p> They contain a number of fields, or comments when the line starts with &#8216;<code>#</code>&#8216;. Each field begins with a tag, such as <code>Vendor</code> or <code>Parent</code>, followed by a colon and the body of the field. Fields are delimited only by field tags. In other words, field text may be multiple lines in length, but the tools will join lines when processing the body of the field. </p>
-<p> The file should be named according to the vendor name. The usual convention is to name the vendor file using the vendor name in all lowercase, but some variation is permitted. Namely, spaces are mapped to dashes (&#8216;<code>&#8211;</code>&#8216;), and the file can have the same casing as the value in <code>Vendor</code> field, or it can be capitalized.</p>
+<p> The file should be named according to the vendor name. The usual convention is to name the vendor file using the vendor name in all lowercase, but some variation is permitted. Namely, spaces are mapped to dashes (&#8216;<code>--</code>&#8216;), and the file can have the same casing as the value in <code>Vendor</code> field, or it can be capitalized.</p>
 <h2>Fields</h2>
 <dl>
 <dt><code>Vendor:</code> <i>vendor-name</i> (required)</dt>

@@ -41,32 +41,32 @@ description: "PIE – Proportional Integral controller-Enhanced AQM algorithm"
 <h2>Examples</h2>
 <p>&nbsp;#&nbsp;tc qdisc add dev eth0 root pie<br/>
 &nbsp;#&nbsp;tc -s qdisc show<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;qdisc pie 8036: dev eth0 root refcnt 2 limit 1000p target 15.0ms tupdate 16.0ms alpha 2 beta 20<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Sent 31216108 bytes 20800 pkt&nbsp;(dropped 80, overlimits 0 requeues 0)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;backlog 16654b 11p requeues 0<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;prob 0.006161 delay 15666us<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pkts_in 20811 overlimit 0 dropped 80 maxq 50 ecn_mark 0<br/>
+&nbsp;&nbsp;&nbsp;qdisc pie 8036: dev eth0 root refcnt 2 limit 1000p target 15.0ms tupdate 16.0ms alpha 2 beta 20<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Sent 31216108 bytes 20800 pkt&nbsp;(dropped 80, overlimits 0 requeues 0)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;backlog 16654b 11p requeues 0<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prob 0.006161 delay 15666us<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pkts_in 20811 overlimit 0 dropped 80 maxq 50 ecn_mark 0<br/>
 &nbsp;#&nbsp;tc qdisc add dev eth0 root pie dq_rate_estimator<br/>
 &nbsp;#&nbsp;tc -s qdisc show<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;qdisc pie 8036: dev eth0 root refcnt 2 limit 1000p target 15.0ms tupdate 16.0ms alpha 2 beta 20<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Sent 63947420 bytes 42414 pkt&nbsp;(dropped 41, overlimits 0 requeues 0)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;backlog 271006b 179p requeues 0<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;prob 0.000092 delay 22200us avg_dq_rate 12145996<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pkts_in 41 overlimit 343 dropped 0 maxq 50 ecn_mark 0<br/>
+&nbsp;&nbsp;&nbsp;qdisc pie 8036: dev eth0 root refcnt 2 limit 1000p target 15.0ms tupdate 16.0ms alpha 2 beta 20<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Sent 63947420 bytes 42414 pkt&nbsp;(dropped 41, overlimits 0 requeues 0)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;backlog 271006b 179p requeues 0<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prob 0.000092 delay 22200us avg_dq_rate 12145996<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pkts_in 41 overlimit 343 dropped 0 maxq 50 ecn_mark 0<br/>
 &nbsp;#&nbsp;tc qdisc add dev eth0 root pie limit 100 target 20ms tupdate 30ms ecn<br/>
 &nbsp;#&nbsp;tc -s qdisc show<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;qdisc pie 8036: dev eth0 root refcnt 2 limit 100p target 20.0ms tupdate 32.0ms alpha 2 beta 20 ecn<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Sent 6591724 bytes 4442 pkt&nbsp;(dropped 27, overlimits 0 requeues 0)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;backlog 18168b 12p requeues 0<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;prob 0.008845 delay 11348us<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pkts_in 4454 overlimit 0 dropped 27 maxq 65 ecn_mark 0<br/>
+&nbsp;&nbsp;&nbsp;qdisc pie 8036: dev eth0 root refcnt 2 limit 100p target 20.0ms tupdate 32.0ms alpha 2 beta 20 ecn<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Sent 6591724 bytes 4442 pkt&nbsp;(dropped 27, overlimits 0 requeues 0)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;backlog 18168b 12p requeues 0<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prob 0.008845 delay 11348us<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pkts_in 4454 overlimit 0 dropped 27 maxq 65 ecn_mark 0<br/>
 &nbsp;#&nbsp;tc qdisc add dev eth0 root pie limit 100 target 50ms tupdate 30ms bytemode<br/>
 &nbsp;#&nbsp;tc -s qdisc show<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;qdisc pie 8036: dev eth0 root refcnt 2 limit 100p target 50.0ms tupdate 32.0ms alpha 2 beta 20 bytemode<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Sent 1616274 bytes 1137 pkt&nbsp;(dropped 0, overlimits 0 requeues 0)<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;backlog 13626b 9p requeues 0<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;prob 0.000000 delay 0us<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;pkts_in 1146 overlimit 0 dropped 0 maxq 23 ecn_mark 0 </p>
+&nbsp;&nbsp;&nbsp;qdisc pie 8036: dev eth0 root refcnt 2 limit 100p target 50.0ms tupdate 32.0ms alpha 2 beta 20 bytemode<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Sent 1616274 bytes 1137 pkt&nbsp;(dropped 0, overlimits 0 requeues 0)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;backlog 13626b 9p requeues 0<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prob 0.000000 delay 0us<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pkts_in 1146 overlimit 0 dropped 0 maxq 23 ecn_mark 0 </p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-tc/">tc</a></code>(8), <code><a href="/docs/linux/man/8-tc-codel/">tc-codel</a></code>(8) <code><a href="/docs/linux/man/8-tc-red/">tc-red</a></code>(8) </p>
 <h2>Sources</h2>

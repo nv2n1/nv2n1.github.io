@@ -4,6 +4,7 @@ name: "ncl_mapitd"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapitd/"
+description: "MAPITD - Draws lines on a map. MAPITD is just like MAPIT, but, ultimately, DASHPACK routines are called instead of DASHCHAR routines."
 ---
 
 MAPITD - Draws lines on a map. MAPITD is just like MAPIT, but, ultimately, DASHPACK routines are called instead of DASHCHAR routines. 

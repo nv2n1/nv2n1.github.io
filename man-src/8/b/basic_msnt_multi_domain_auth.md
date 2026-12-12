@@ -4,6 +4,7 @@ name: "basic_msnt_multi_domain_auth"
 section: "8"
 letter: "b"
 url: "/docs/linux/man/8-basic_msnt_multi_domain_auth/"
+description: "basic_msnt_multi_domain_auth"
 ---
 
 <pre> basic_msnt_multi_domain_auth</pre>

@@ -18,7 +18,7 @@ description: "solterm – An IPMI Serial over LAN program"
 <dl>
 <dt><code>&lt;connection parms&gt;</code></dt>
 <dd> The parameters for the connection depend on the connection type. These are all described in openipmi_conparms (7) </dd>
-<dt><code>-e&nbsp;<wbr></code><i>escape_char</i></dt>
+<dt><code>-e&nbsp;</code><i>escape_char</i></dt>
 <dd> The character to use to escape, or exit, the program. Entering this character right after a newline is entered causes the program to go into command mode. A single character after this performs a command. The default escape character is &quot;~&quot; as shown below. Supported commands are:</dd>
 <dl>
 <dl>

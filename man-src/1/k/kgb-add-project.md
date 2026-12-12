@@ -15,13 +15,13 @@ description: "kgb-add-project – helper script for adding new projects to kgb-b
 <p> <code>kgb-add-project</code> allows one to add new projects to <code>kgb-bot</code>&#8216;s configuration file from the command line. It writes the new config to stdout unless <i>&#8211;save|&#8211;write</i> is given.</p>
 <h2>ARGUMENTS</h2>
 <dl>
-<dt><code>&#8211;file</code> configfile</dt>
+<dt><code>--file</code> configfile</dt>
 <dd> Optional. Defaults to <i>/etc/kgb-bot/kgb.conf</i>.</dd>
-<dt><code>&#8211;dir</code> configdir</dt>
-<dd> Optional. Defaults to <i>/etc/kgb-bot/kgb.conf.d/</i>. Used for writing config snippets for projects with <code>&#8211;save|&#8211;write</code>.</dd>
-<dt><code>&#8211;net|network</code> ircnetwork</dt>
+<dt><code>--dir</code> configdir</dt>
+<dd> Optional. Defaults to <i>/etc/kgb-bot/kgb.conf.d/</i>. Used for writing config snippets for projects with <code>--save|--write</code>.</dd>
+<dt><code>--net|network</code> ircnetwork</dt>
 <dd> Optional. Defaults to <code>oftc</code>. Needs to be in the <i>networks</i> section of the configuration file.</dd>
-<dt><code>&#8211;save|&#8211;write</code></dt>
+<dt><code>--save|--write</code></dt>
 <dd> Optional. Write new config back to file instead of stdout.</dd>
 <dt><code>project-id</code></dt>
 <dd> <code>project-id</code> to be added.</dd>
@@ -40,9 +40,8 @@ description: "kgb-add-project – helper script for adding new projects to kgb-b
 <h2>SEE ALSO</h2>
 <dl>
 <dt>App::KGB</dt>
-<dd>
-</dd><dt><i><a href="/docs/linux/man/1-kgb-bot/">kgb-bot</a></i>(1)</dt>
-<dd></dd></dl>
+<dt><i><a href="/docs/linux/man/1-kgb-bot/">kgb-bot</a></i>(1)</dt>
+</dl>
 <h2>COPYRIGHT AND LICENSE</h2>
 <p> Copyright (C) 2012 Damyan Ivanov </p>
 <p> This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. </p>

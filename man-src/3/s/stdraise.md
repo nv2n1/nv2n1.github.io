@@ -4,6 +4,7 @@ name: "stdraise"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdraise/"
+description: "std::raise - std::raise"
 ---
 
 std::raise - std::raise
@@ -17,17 +18,17 @@ If the user-defined signal handling strategy is not set using std::signal() yet,
 
 <h2>Parameters</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;the signal to be sent. It can be an implementation-defined value or one of the following values: 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;the signal to be sent. It can be an implementation-defined value or one of the following values: 
 
  
 
  
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SIGABRT 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SIGFPE defines signal types 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SIGABRT 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SIGFPE defines signal types 
 sig - SIGILL (macro constant) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SIGINT 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SIGSEGV 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;SIGTERM
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SIGINT 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SIGSEGV 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SIGTERM
 
 <h2>Return value</h2>
 
@@ -52,10 +53,10 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;Sending signal 15 
-&nbsp;<wbr>&nbsp;Received signal 15
+&nbsp;&nbsp;Sending signal 15 
+&nbsp;&nbsp;Received signal 15
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets a signal handler for particular signal 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets a signal handler for particular signal 
 signal <i>(function)</i> 

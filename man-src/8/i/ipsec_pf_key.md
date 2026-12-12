@@ -16,7 +16,7 @@ description: "ipsec_pf_key – shows pfkey messages emitted by the kernel when u
 <h2>Description</h2>
 <p><code>pf_key</code> is a program to open a PF_KEY socket and print all messages that are received from it. With no options, it will register itself to receive key requests for AH, ESP, IPIP and IPCOMP security associations. If given more specific options, then it will listen only to those protocols which are listed. </p>
 <p> If the messages are recognized, the messages will be decoded. </p>
-<p> If the option <code>&#8211;daemon</code> is provided, then after doing the registrations, the program will fork into the background. The provided file will be opened and the process ID of the background process will be written to it. This option is present to present race conditions in regression testing.</p>
+<p> If the option <code>--daemon</code> is provided, then after doing the registrations, the program will fork into the background. The provided file will be opened and the process ID of the background process will be written to it. This option is present to present race conditions in regression testing.</p>
 <h2>Files</h2>
 <p>/proc/net/pf_key</p>
 <h2>See Also</h2>

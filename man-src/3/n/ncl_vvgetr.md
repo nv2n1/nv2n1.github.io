@@ -4,6 +4,7 @@ name: "ncl_vvgetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_vvgetr/"
+description: "VVGETR - Gets the current value of a Vectors parameter of type REAL."
 ---
 
 VVGETR - Gets the current value of a Vectors parameter of type REAL.

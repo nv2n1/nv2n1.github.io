@@ -32,7 +32,7 @@ description: "snmptrapd – Receive and log SNMP trap messages."
 <dd>Do not fork() from the calling shell.</dd>
 <dt><code>-F</code><i> FORMAT</i></dt>
 <dd>When logging to standard output, use the format in the string <i>FORMAT</i>. See the section <code>FORMAT SPECIFICATIONS</code> below for more details.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Display a brief usage message and then exit.</dd>
 <dt><code>-H</code></dt>
 <dd>Display a list of configuration file directives understood by the trap daemon and then exit.</dd>
@@ -53,7 +53,7 @@ description: "snmptrapd – Receive and log SNMP trap messages."
 <dd>Specifies how MIB objects and other output should be displayed. See the section <code>OUTPUT OPTIONS</code> in the <i><a href="/docs/linux/man/1-snmpcmd/">snmpcmd</a>(1)</i> manual page for details.</dd>
 <dt><code>-t</code></dt>
 <dd>Do not log traps to syslog. This disables logging to syslog. This is useful if you want the snmptrapd application to <code>only</code> run traphandle hooks and not to log any traps to any location.</dd>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd>Print version information for the trap daemon and then exit.</dd>
 <dt><code>-x </code><i>ADDRESS</i></dt>
 <dd>Connect to the AgentX master agent on the specified address, rather than the default &quot;/var/agentx/master&quot;. See <i><a href="/docs/linux/man/8-snmpd/">snmpd</a>(8)</i> for details of the format of such addresses.</dd>
@@ -62,8 +62,7 @@ description: "snmptrapd – Receive and log SNMP trap messages."
 <h2>Format Specifications</h2>
 <p><code>snmptrapd</code> interprets format strings similarly to <i><a href="/docs/linux/man/3-printf/">printf</a>(3)</i>. It understands the following formatting sequences:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>%%</code></dt>
 <dd>a literal %</dd>
 <dt><code>%a</code></dt>
@@ -119,9 +118,8 @@ description: "snmptrapd – Receive and log SNMP trap messages."
 </dl>
 <p> In addition to these values, an optional field width and precision may also be specified , just as in <i><a href="/docs/linux/man/3-printf/">printf</a>(3)</i>, and a flag value. The following flags are supported:</p>
 <dl>
-<dd>
-</dd><dl>
-<dt><code>&#8211;</code></dt>
+<dl>
+<dt><code>--</code></dt>
 <dd>left justify</dd>
 <dt><code>0</code></dt>
 <dd>use leading zeros</dd>

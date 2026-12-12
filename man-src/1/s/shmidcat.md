@@ -5,6 +5,7 @@ name: "shmidcat"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-shmidcat/"
+description: "shmidcat - Copies stdin/file to a shared memory block for gtkwave (1)"
 ---
 
 shmidcat - Copies stdin/file to a shared memory block for <i><a HREF="/docs/linux/man/1-gtkwave/">gtkwave</a></i>(1)

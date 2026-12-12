@@ -13,15 +13,14 @@ description: "forw – forward messages"
 <dl>
 <dt> <code>forw</code> [<i>+folder</i>] [<i>msgs</i>] [<code>-annotate</code> | <code>-noannotate</code>] [<code>-form</code> <i>formfile</i>] [<code>-format</code> | <code>-noformat</code>] [<code>-filter</code> <i>filterfile</i>] [<code>-inplace</code> | <code>-noinplace</code>] [<code>-mime</code> | <code>-nomime</code>] [<code>-draftfolder</code> <i>+folder</i>] [<code>-draftmessage</code> <i>msg</i>] [<code>-nodraftfolder</code>] [<code>-editor</code> <i>editor</i>] [<code>-noedit</code>] [<code>-width</code> <i>colums</i>] [<code>-from</code> <i>address</i>] [<code>-to</code> <i>address</i>] [<code>-cc</code> <i>address</i>] [<code>-fcc</code> <i>+folder</i>] [<code>-subject</code> <i>text</i>] [<code>-whatnowproc</code> <i>program</i>] [<code>-nowhatnowproc</code>] [<code>-dashstuffing</code> | <code>-nodashstuffing</code>] [<code>-build</code>] [<code>-file</code> <i>msgfile</i>] [<code>-version</code>] [<code>-help</code>]</dt></dl>
 <dl>
-<dt> <code>forw</code> [<i>+folder</i>] [<i>msgs</i>] [<code>-digest</code> <i>list</i>] [<code>-issue</code> <i>number</i>] [<code>-volume</code> <i>number</i>] [other switches for&nbsp;<wbr> <code>forw</code>] [<code>-version</code>] [<code>-help</code>]</dt></dl>
+<dt> <code>forw</code> [<i>+folder</i>] [<i>msgs</i>] [<code>-digest</code> <i>list</i>] [<code>-issue</code> <i>number</i>] [<code>-volume</code> <i>number</i>] [other switches for&nbsp; <code>forw</code>] [<code>-version</code>] [<code>-help</code>]</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>Forw</code></p>
 <dd>may be used to prepare a message containing other messages. </dd>
 <p> It constructs the new message from a forms (components) file, with a body composed of the message(s) to be forwarded. An editor is invoked as in <code>comp</code>, and after editing is complete, the user is prompted before the message is sent. </p>
 <p> The default message template will direct <code>forw</code> to construct the draft as follows: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 From:
 {
@@ -47,8 +46,7 @@ or "{original subject} (fwd)" -- -- -- --
 <p> If a file named &#8220;<i>forwcomps</i>&#8221; exists in the user&#8217;s nmh directory, it will be used instead of this default form. You may also specify an alternate forms file with the switch <code>-form</code> <i>formfile</i>. Forms are processed via the <code>nmh</code> template system; see <i><a href="/docs/linux/man/5-mh-format/">mh-format</a></i>(5) for details. Components from the first forwarded message are available as standard component escapes in the forms file. </p>
 <p> In addition to the standard <i><a href="/docs/linux/man/5-mh-format/">mh-format</a></i>(5) escapes, the following <i>component</i> escapes are also supported: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>Escape     Returns Description</i>
 fcc         string  Any folders specified with `-fcc folder'
@@ -64,8 +62,7 @@ nmh-subject string  Any text specified with `-subject text'
 <p> If the draft already exists, <code>forw</code> will ask you as to the disposition of the draft. A reply of <code>quit</code> will abort <code>forw</code>, leaving the draft intact; <code>replace</code> will replace the existing draft with a blank skeleton; and <code>list</code> will display the draft. </p>
 <p> If the <code>-annotate</code> switch is given, each message being forwarded will be annotated with the lines: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Forwarded: date
 Forwarded: addrs
@@ -78,8 +75,7 @@ Forwarded: addrs
 <p> If <code>-noformat</code> is specified (this is the default), then each forwarded message is output into the draft exactly as it appears with no <code>mhl</code> filtering. </p>
 <p> If <code>-format</code> is specified, then a default message filter file is used. This default message filter should be adequate for most users. This default filter &#8220;<i>mhl.forward</i>&#8221; is: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 ;
 mhl.forward;
@@ -89,12 +85,11 @@ width = 80, overflowtext =, overflowoffset = 10 leftadjust, compress, compwidth 
 </code></pre>
 </dd></dl>
 <p> If a file named &#8220;<i>mhl.forward</i>&#8221; exists in the user&#8217;s nmh directory, it will be used instead of this form. You may specify an alternate message filter file with the switch <code>-filter</code> <i>filterfile</i>. </p>
-<p> Each forwarded message is separated with an encapsulation delimiter. By default, any dashes in the first column of the forwarded messages will be prepended with `-&nbsp;<wbr>&#8216; so that when received, the message is suitable for bursting by <code>burst</code>. This follows the Internet RFC 934 guidelines. You may use the flag <code>-nodashstuffing</code> in order to suppress this form of quoting to the forwarded messages. </p>
+<p> Each forwarded message is separated with an encapsulation delimiter. By default, any dashes in the first column of the forwarded messages will be prepended with `-&nbsp;&#8216; so that when received, the message is suitable for bursting by <code>burst</code>. This follows the Internet RFC 934 guidelines. You may use the flag <code>-nodashstuffing</code> in order to suppress this form of quoting to the forwarded messages. </p>
 <p> For users of <code>prompter</code>, by specifying <code>prompter</code>&#8216;s <code>-prepend</code> switch in the <i>.mh_profile</i> file, any commentary text is entered before the forwarded messages. (A major win!) </p>
 <p> To use the MIME rules for encapsulation, specify the <code>-mime</code> switch. This directs <code>forw</code> to generate an <code>mhbuild</code> composition file. Note that <code>nmh</code> will not invoke <code>mhbuild</code> automatically; you must specifically give the command </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 What now? mime
 </pre>
@@ -106,8 +101,7 @@ What now? mime
 <p> The <code>-file</code> <i>msgfile</i> switch specifies the message to be forwarded as an exact filename rather than as an <code>nmh</code> folder and message number. It is intended to be used by the <code>msh</code> interface to <code>nmh</code>. This switch implies <code>-noannotate</code>. The forwarded message is simply copied verbatim into the draft; the processing implied by the <code>-filter</code>, <code>-mime</code>, and <code>-digest</code> switches is bypassed, and the usual leading and trailing &#8216;Forwarded Message&#8217; delimiters are not added. The same caveats apply to this option as to the <code>-build</code> switch. </p>
 <p> The <code>-digest</code> <i>list</i>, <code>-issue</code> <i>number</i>, and <code>-volume</code> <i>number</i> switches implement a digest facility for <code>nmh</code>. Specifying these switches enables and/or overloads the following escapes: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <i>Type      Escape  Returns  Description</i>
 component  digest  string   Argument to `-digest'
@@ -161,17 +155,12 @@ function   msg     integer  Argument to `-issue'
 <dt>msgs</dt>
 <dd> The current message.</dd>
 <dt>-noannotate</dt>
-<dd>
-</dd><dt>-nodraftfolder</dt>
-<dd>
-</dd><dt>-noformat</dt>
-<dd>
-</dd><dt>-inplace</dt>
-<dd>
-</dd><dt>-dashstuffing</dt>
-<dd>
-</dd><dt>-nomime</dt>
-<dd></dd></dl>
+<dt>-nodraftfolder</dt>
+<dt>-noformat</dt>
+<dt>-inplace</dt>
+<dt>-dashstuffing</dt>
+<dt>-nomime</dt>
+</dl>
 <h2>CONTEXT</h2>
 <p> If a folder is given, it will become the current folder. The first message forwarded will become the current message.</p>
 <h2>BUGS</h2>

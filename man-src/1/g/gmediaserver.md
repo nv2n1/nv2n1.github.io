@@ -18,43 +18,43 @@ description: "GMediaServer – A UPnP compatible media server"
 <h2>OPTIONS</h2>
 <p> This program follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;).</p>
 <dl>
-<dt><code>&#8211;friendly-name</code>=<i>NAME</i></dt>
+<dt><code>--friendly-name</code>=<i>NAME</i></dt>
 <dd> Set display name for media server.</dd>
-<dt><code>&#8211;disable-tags</code></dt>
+<dt><code>--disable-tags</code></dt>
 <dd> Do not scan files for tags.</dd>
-<dt><code>&#8211;fs-charset</code>=<i>CHARSET</i></dt>
+<dt><code>--fs-charset</code>=<i>CHARSET</i></dt>
 <dd> Specify character set used in file names. If the environment variable `G_BROKEN_FILENAMES&#8217; (1) is set, this is if possible identified automaticly from the current locale (usually the environment variable `LC_CTYPE&#8217; affects this). Otherwise UTF-8 is assumed. Use this option to specify character set manually. </dd>
 <p> Run `iconv &#8211;list&#8217; for a list of accepted character encoding names.</p>
-<dt><code>&#8211;device-charset</code>=<i>CHARSET</i></dt>
+<dt><code>--device-charset</code>=<i>CHARSET</i></dt>
 <dd> Specify character set used in the data passed to the control point (the player device). If this option is not specified, no translation will occur. </dd>
 <p> Run `iconv &#8211;list&#8217; for a list of accepted character encoding set names.</p>
-<dt><code>&#8211;log-charset</code>=<i>CHARSET</i></dt>
+<dt><code>--log-charset</code>=<i>CHARSET</i></dt>
 <dd> Specify character set used in messages printed to standard out and to the log file (if applicable). If this option is not specified, it is if possible identified automaticly from the current locale.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code>[=<i>LEVEL</i>]</dt>
+<dt><code>-v</code>, <code>--verbose</code>[=<i>LEVEL</i>]</dt>
 <dd> Set verbosity level (0-4).</dd>
-<dt><code>&#8211;pid-file</code>=<i>FILE</i></dt>
+<dt><code>--pid-file</code>=<i>FILE</i></dt>
 <dd> Write pid to FILE when up and running.</dd>
-<dt><code>-i</code>, <code>&#8211;interface</code>=<i>NAME</i></dt>
+<dt><code>-i</code>, <code>--interface</code>=<i>NAME</i></dt>
 <dd> Listen on a specific interface. NAME can be either an IP address (IPv4) or the name of a network device.</dd>
-<dt><code>-p</code>, <code>&#8211;port</code>=<i>PORT</i></dt>
+<dt><code>-p</code>, <code>--port</code>=<i>PORT</i></dt>
 <dd> Listen on a specific port.</dd>
-<dt><code>-o</code>, <code>&#8211;output</code>=<i>LOGFILE</i></dt>
+<dt><code>-o</code>, <code>--output</code>=<i>LOGFILE</i></dt>
 <dd> File for logging.</dd>
-<dt><code>-b</code>, <code>&#8211;background</code></dt>
+<dt><code>-b</code>, <code>--background</code></dt>
 <dd> Go to background (detach).</dd>
-<dt><code>&#8211;no-timestamp</code></dt>
+<dt><code>--no-timestamp</code></dt>
 <dd> Do not prepend timestamp to log entries. See <a href="/docs/linux/man/3-strftime/">strftime</a>(3) for description of the timestamp format.</dd>
-<dt><code>&#8211;timestamp</code>[=<i>FORMAT</i>]</dt>
+<dt><code>--timestamp</code>[=<i>FORMAT</i>]</dt>
 <dd> Prepend timestamp with optional time format.</dd>
-<dt><code>&#8211;profile</code>=<i>NAME</i></dt>
+<dt><code>--profile</code>=<i>NAME</i></dt>
 <dd> Specify which profile to use. Profiles control what settings are enabled for a certain control point (the player device). See <code>PROFILES</code> below for a list of valid values for &#8211;profile. The default is &quot;generic&quot;.</dd>
-<dt><code>&#8211;expire-time</code>=<i>SECONDS</i></dt>
+<dt><code>--expire-time</code>=<i>SECONDS</i></dt>
 <dd> Set UPnP advertisement expire time. This may be necessary for some devices. The default is 100 seconds.</dd>
-<dt><code>&#8211;file-types</code>=<i>TYPE</i>[,..]</dt>
+<dt><code>--file-types</code>=<i>TYPE</i>[,..]</dt>
 <dd> Specify which types of files are accepted by the control point. The argument is a comma separated list of accepted types. File types are identified by contents and not file name (i.e. the extension). See <code>FILE TYPES</code> below for a list of valid types for &#8211;file-types. The default is &quot;mp3,wma,m3u,pls&quot;.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Display this help and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Output version information and exit.</dd></dl>
 <h2>PROFILES</h2>
 <p> The following values are valid for &#8211;profile:</p>

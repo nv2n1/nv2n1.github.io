@@ -4,6 +4,7 @@ name: "zheevr-f"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zheevr-f/"
+description: "zheevr-f(3) Linux manual page"
 ---
 
 zheevr.f -
@@ -73,7 +74,7 @@ subroutine <b>zheevr</b> (JOBZ, RANGE, UPLO, N, A, LDA, VL, VU, IL, IU, ABSTOL, 
  Normal execution of ZSTEMR may create NaNs and infinities and
  hence may abort due to a floating point exception in environments
  which do not handle NaNs and infinities in the ieee standard default
- manner.</pre>&nbsp;<wbr></dd></dl>
+ manner.</pre>&nbsp;</dd></dl>
  
 
  <b>Parameters:</b>
@@ -197,7 +198,7 @@ subroutine <b>zheevr</b> (JOBZ, RANGE, UPLO, N, A, LDA, VL, VU, IL, IU, ABSTOL, 
  <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -i, the i-th argument had an illegal value
- &gt; 0: Internal error</pre>&nbsp;<wbr></dd></dl>
+ &gt; 0: Internal error</pre>&nbsp;</dd></dl>
  
 
  <b>Author:</b>
@@ -213,10 +214,10 @@ subroutine <b>zheevr</b> (JOBZ, RANGE, UPLO, N, A, LDA, VL, VU, IL, IU, ABSTOL, 
 
  <b>Contributors: </b>
 <dl><dd>Inderjit Dhillon, IBM Almaden, USA 
-&nbsp;<wbr>Osni Marques, LBNL/NERSC, USA&nbsp;<wbr> 
-&nbsp;<wbr>Ken Stanley, Computer Science Division, University of California at Berkeley, USA&nbsp;<wbr> 
-&nbsp;<wbr>Jason Riedy, Computer Science Division, University of California at Berkeley, USA&nbsp;<wbr> 
-&nbsp;<wbr></dd></dl>
+&nbsp;Osni Marques, LBNL/NERSC, USA&nbsp; 
+&nbsp;Ken Stanley, Computer Science Division, University of California at Berkeley, USA&nbsp; 
+&nbsp;Jason Riedy, Computer Science Division, University of California at Berkeley, USA&nbsp; 
+&nbsp;</dd></dl>
  
 
  

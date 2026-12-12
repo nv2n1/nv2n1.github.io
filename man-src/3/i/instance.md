@@ -31,6 +31,6 @@ class Foo : public Singleton&lt;Foo&gt;
     ...
 };
 </code></pre>
-<p>&nbsp;<wbr>which, albeit sub-optimal, frees one from the concerns of creating and managing the unique instance and can serve later as a single implemementation point should synchronization features be added.&nbsp;<wbr> </p>
+<p>&nbsp;which, albeit sub-optimal, frees one from the concerns of creating and managing the unique instance and can serve later as a single implemementation point should synchronization features be added.&nbsp; </p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for QuantLib from the source code. </p>

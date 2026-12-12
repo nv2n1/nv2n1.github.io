@@ -4,6 +4,7 @@ name: "absent_pages_in_range"
 section: "9"
 letter: "a"
 url: "/docs/linux/man/9-absent_pages_in_range/"
+description: "absent_pages_in_range - Return number of page frames in holes within a range"
 ---
 
 absent_pages_in_range - Return number of page frames in holes within a range
@@ -15,7 +16,7 @@ absent_pages_in_range - Return number of page frames in holes within a range
 <h2>Arguments</h2>
 
 <i>start_pfn</i>
-<dl><dd></dd><dd>The start PFN to start searching for holes</dd></dl>
+<dl><dd>The start PFN to start searching for holes</dd></dl>
  
 
  <i>end_pfn</i>

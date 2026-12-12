@@ -20,22 +20,20 @@ ln -s /usr/lib/libpcap.so.1.1.1 /usr/lib/libpcap.so.0.9
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>mongosniff</code></dt>
-<dd>
-</dd><dt><code>mongosniff</code></dt>
-<dd>
-</dd><dt><code>&#8211;help, -h</code></dt>
+<dt><code>mongosniff</code></dt>
+<dt><code>--help, -h</code></dt>
 <dd> Returns information on <code>mongosniff</code> options and usage.</dd>
-<dt><code>&#8211;forward &lt;host&gt;&lt;:port&gt;</code></dt>
+<dt><code>--forward &lt;host&gt;&lt;:port&gt;</code></dt>
 <dd> Declares a host to forward all parsed requests that the <code>mongosniff</code> intercepts to another <code>mongod</code> instance and issue those operations on that database instance. </dd>
 <p> Specify the target host name and port in the <code>&lt;host&gt;&lt;:port&gt;</code> format. </p>
 <p> To connect to a replica set, specify the replica set seed name and the seed list of set members. Use the following format: </p>
 <pre>
 &lt;replica_set_name&gt;/&lt;hostname1&gt;&lt;:port&gt;,&lt;hostname2:&lt;port&gt;,...
 </pre>
-<dt><code>&#8211;source &lt;NET [interface]&gt;</code></dt>
-<dd> Specifies source material to inspect. Use <code>&#8211;source NET [interface]</code> to inspect traffic from a network interface (e.g. <code>eth0</code> or <code>lo</code>.) Use <code>&#8211;source FILE [filename]</code> to read captured packets in <i>pcap</i> format. </dd>
-<p> You may use the <code>&#8211;source DIAGLOG [filename]</code> option to read the output files produced by the <i>&#8211;diaglog</i> option.</p>
-<dt><code>&#8211;objcheck</code></dt>
+<dt><code>--source &lt;NET [interface]&gt;</code></dt>
+<dd> Specifies source material to inspect. Use <code>--source NET [interface]</code> to inspect traffic from a network interface (e.g. <code>eth0</code> or <code>lo</code>.) Use <code>--source FILE [filename]</code> to read captured packets in <i>pcap</i> format. </dd>
+<p> You may use the <code>--source DIAGLOG [filename]</code> option to read the output files produced by the <i>&#8211;diaglog</i> option.</p>
+<dt><code>--objcheck</code></dt>
 <dd> Displays invalid BSON objects only and nothing else. Use this option for troubleshooting driver development. This option has some performance impact on the performance of <code>mongosniff</code>.</dd>
 <dt><code>&lt;port&gt;</code></dt>
 <dd> Specifies alternate ports to sniff for traffic. By default, <code>mongosniff</code> watches for MongoDB traffic on port <code>27017</code>. Append multiple port numbers to the end of <code>mongosniff</code> to monitor traffic on multiple ports.</dd></dl>

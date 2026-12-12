@@ -5,6 +5,7 @@ name: "fdmhestonsolver"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-fdmhestonsolver/"
+description: "ql/experimental/finitedifferences/fdmhestonsolver.hpp -"
 ---
 
 ql/experimental/finitedifferences/fdmhestonsolver.hpp - 

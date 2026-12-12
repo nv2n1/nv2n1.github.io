@@ -17,14 +17,14 @@ description: "bfuse – Create a FUSE filesystem out of BlackBerry databases."
 <p> For more information on FUSE options, see <a rel="nofollow" href="http://fuse.sourceforge.net/">http://fuse.sourceforge.net/</a> </p>
 <h2>BARRY OPTIONS</h2>
 <dl>
-<dt><code>&#8211;p pin</code></dt>
+<dt><code>--p pin</code></dt>
 <dd> Specify the PIN of the device you want to mount. Default is to mount all available devices.</dd>
-<dt><code>&#8211;P password</code></dt>
+<dt><code>--P password</code></dt>
 <dd> Simplistic method to specify the device password on the command line. </dd>
 </dl>
 <h2>FUSE OPTIONS</h2>
 <dl>
-<dt><code>&#8211;o opt</code></dt>
+<dt><code>--o opt</code></dt>
 <dd> FUSE mount options.</dd>
 <dt><code>-h</code></dt>
 <dd> Display a command help summary.</dd>

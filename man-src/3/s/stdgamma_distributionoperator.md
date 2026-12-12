@@ -4,6 +4,7 @@ name: "stdgamma_distributionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdgamma_distributionoperator/"
+description: "std::gamma_distribution<RealType>::operator() - std::gamma_distribution<RealType>::operator()"
 ---
 
 std::gamma_distribution&lt;RealType&gt;::operator() - std::gamma_distribution&lt;RealType&gt;::operator()

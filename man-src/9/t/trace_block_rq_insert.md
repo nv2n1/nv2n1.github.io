@@ -13,8 +13,7 @@ description: "trace_block_rq_insert – insert block operation request into queu
 <h2>Arguments</h2>
 <p><i>q</i></p>
 <dl>
-<dd>
-</dd><dd>target queue</dd></dl>
+<dd>target queue</dd></dl>
 <p> <i>rq</i></p>
 <dl>
 <dd>block IO operation request</dd></dl>

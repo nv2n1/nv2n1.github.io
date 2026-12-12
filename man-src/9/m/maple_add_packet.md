@@ -13,8 +13,7 @@ description: "maple_add_packet – add a single instruction to the maple bus que
 <h2>Arguments</h2>
 <p><i>mdev</i></p>
 <dl>
-<dd>
-</dd><dd>maple device</dd></dl>
+<dd>maple device</dd></dl>
 <p> <i>function</i></p>
 <dl>
 <dd>function on device being queried</dd></dl>

@@ -58,8 +58,7 @@ description: "add_mibdir, netsnmp_init_mib, shutdown_mib, netsnmp_read_module, r
 <p> In general the parser is silent about what strangenesses it sees in the MIB files. To get warnings reported, call <code>snmp_set_mib_warnings</code> with a <i>level</i> of 1 (or 2 for even more warnings). </p>
 <p> <code>add_module_replacement</code> can be used to allow new MIB modules to obsolete older ones, without needing to amend the IMPORTS clauses of other modules. It takes the names of the old and new modules, together with an indication of which portions of the old module are affected.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <table>
 <tr VALIGN=top>
 <td><code>tag </code></td>
@@ -75,7 +74,7 @@ description: "add_mibdir, netsnmp_init_mib, shutdown_mib, netsnmp_read_module, r
 </tr>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr></td>
+&nbsp;</td>
 <td> </td>
 <td> the new)
 </td>
@@ -117,12 +116,9 @@ description: "add_mibdir, netsnmp_init_mib, shutdown_mib, netsnmp_read_module, r
 <dt>MIBS</dt>
 <dd> A colon separated list of MIB modules to load.<br/>
  The default list of modules will depend on how the Net-SNMP software was originally compiled, but is typically: IP-MIB:IF-MIB:TCP-MIB:UDP-MIB:SNMPv2-MIB:RFC1213-MIB: UCD-SNMP-MIB:HOST-RESOURCES-MIB</dd>
-<dt>
-</dt><dd> If the value of the <code>MIBS</code> environmental variable starts with a &#8216;+&#8217; character, then these MIB modules will be added to the default list. Otherwise these modules (plus any that they IMPORT from) will be loaded <i>instead</i> of the default list.</dd>
-<dt>
-</dt><dd> If the <code>MIBS</code> environmental variable has the value <code>ALL</code> then <code>read_all_mibs</code> will be called to load the full collection of all available MIB modules.</dd>
-<dt>
-</dt><dd> Used by <code>init_mib</code> only.</dd>
+<dd> If the value of the <code>MIBS</code> environmental variable starts with a &#8216;+&#8217; character, then these MIB modules will be added to the default list. Otherwise these modules (plus any that they IMPORT from) will be loaded <i>instead</i> of the default list.</dd>
+<dd> If the <code>MIBS</code> environmental variable has the value <code>ALL</code> then <code>read_all_mibs</code> will be called to load the full collection of all available MIB modules.</dd>
+<dd> Used by <code>init_mib</code> only.</dd>
 <dt>MIBFILES</dt>
 <dd> A colon separated list of files to load.<br/>
  Default: (none)<br/>

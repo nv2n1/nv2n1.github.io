@@ -13,8 +13,7 @@ description: "ata_rwcmd_protocol – set taskfile r/w commands and protocol"
 <h2>Arguments</h2>
 <p><i>tf</i></p>
 <dl>
-<dd>
-</dd><dd>command to examine and configure</dd></dl>
+<dd>command to examine and configure</dd></dl>
 <p> <i>dev</i></p>
 <dl>
 <dd>device tf belongs to</dd></dl>

@@ -21,8 +21,7 @@ description: "t1disasm – disassemble PostScript Type 1 font"
 </pre>
 <p> In <code>Subrs</code> entries in Utopia-Regular.raw will look like</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>dup 5 {
         8 111 vstem
@@ -34,8 +33,7 @@ description: "t1disasm – disassemble PostScript Type 1 font"
 </dd></dl>
 <p> and the <code>CharStrings</code> entries like</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>/exclam {
         58 242 hsbw

@@ -4,6 +4,7 @@ name: "proc_flush_task"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-proc_flush_task/"
+description: "proc_flush_task - Remove dcache entries for task from the /proc dcache."
 ---
 
 proc_flush_task - Remove dcache entries for <i>task</i> from the /proc dcache.
@@ -15,7 +16,7 @@ proc_flush_task - Remove dcache entries for <i>task</i> from the /proc dcache.
 <h2>Arguments</h2>
 
 <i>task</i>
-<dl><dd></dd><dd>task that should be flushed.</dd></dl>
+<dl><dd>task that should be flushed.</dd></dl>
 
 <h2>Description</h2>
 

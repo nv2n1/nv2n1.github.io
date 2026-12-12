@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-cyr_expire/"
 description: "cyr_expire – expire messages and duplicate delivery database entries"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>cyr_expire &#8211; expire messages and duplicate delivery database entries</p>
 <h2>Synopsis</h2>
@@ -38,6 +38,6 @@ description: "cyr_expire – expire messages and duplicate delivery database ent
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/5-imapd-conf/">imapd.conf</a>(5)</code>, <code><a href="/docs/linux/man/8-cyrus-master/">cyrus-master</a>(8)</code> </p>

@@ -4,6 +4,7 @@ name: "relay_buf_full"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-relay_buf_full/"
+description: "relay_buf_full - boolean, is the channel buffer full?"
 ---
 
 relay_buf_full - boolean, is the channel buffer full?
@@ -15,7 +16,7 @@ relay_buf_full - boolean, is the channel buffer full?
 <h2>Arguments</h2>
 
 <i>buf</i>
-<dl><dd></dd><dd>channel buffer</dd></dl>
+<dl><dd>channel buffer</dd></dl>
 
 <h2>Description</h2>
 

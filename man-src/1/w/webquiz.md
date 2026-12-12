@@ -21,34 +21,33 @@ description: "WebQuiz: a LaTeX package for writing online quizzes –"
 <p> If you prefer to use <i>LaTeX</i> from a GUI for <i>LaTeX</i> then it should be possible to configure it to use <i>WebQuiz</i> directly. As an example, the manual provides some details about how to do this for TeXShop.</dl>
 <h2>USAGE</h2>
 <dl>
-<dt><code>usage: webquiz [-h] [-q] [-d] [-s] [&#8211;latex | -l | -x] [-r RCFILE]</code></dt>
+<dt><code>usage: webquiz [-h] [-q] [-d] [-s] [--latex | -l | -x] [-r RCFILE]</code></dt>
 <dd> [-i | -e | &#8211;settings [SETTINGS]] [quiz_file [quiz_file &#8230;]] </dd>
 <p> A LaTeX package for writing online quizzes</p>
 <dt><code>positional arguments:</code></dt>
 <dd> quiz_file latex quiz files</dd>
 <dt><code>optional arguments:</code></dt>
-<dd>
-</dd><dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd> show this help message and exit</dd>
-<dt><code>-q</code>,<code> &#8211;quiet</code></dt>
+<dt><code>-q</code>,<code> --quiet</code></dt>
 <dd> Suppress tex4ht messages (also -qq etc)</dd>
-<dt><code>-d</code>,<code> &#8211;draft</code></dt>
+<dt><code>-d</code>,<code> --draft</code></dt>
 <dd> Use make4ht draft mode</dd>
-<dt><code>-s</code>,<code> &#8211;shell-escape</code></dt>
+<dt><code>-s</code>,<code> --shell-escape</code></dt>
 <dd> Shell escape for tex4ht/make4ht</dd>
-<dt><code>&#8211;latex</code></dt>
+<dt><code>--latex</code></dt>
 <dd> Use latex to compile document with make4ht (default)</dd>
-<dt><code>-l</code>,<code> &#8211;lua</code></dt>
+<dt><code>-l</code>,<code> --lua</code></dt>
 <dd> Use lualatex to compile the quiz</dd>
-<dt><code>-x</code>,<code> &#8211;xelatex</code></dt>
+<dt><code>-x</code>,<code> --xelatex</code></dt>
 <dd> Use xelatex to compile the quiz</dd>
-<dt><code>-r</code><i>&nbsp;RCFILE</i>,<code>&nbsp;&#8211;rcfile</code><i>&nbsp;RCFILE</i></dt>
+<dt><code>-r</code><i>&nbsp;RCFILE</i>,<code>&nbsp;--rcfile</code><i>&nbsp;RCFILE</i></dt>
 <dd> Specify location of the webquiz rc-file</dd>
-<dt><code>-i</code>,<code> &#8211;initialise</code>,<code> &#8211;initialize</code></dt>
+<dt><code>-i</code>,<code> --initialise</code>,<code> --initialize</code></dt>
 <dd> Install web components of webquiz</dd>
-<dt><code>-e</code>,<code> &#8211;edit-settings</code></dt>
+<dt><code>-e</code>,<code> --edit-settings</code></dt>
 <dd> Edit default settings for webquiz</dd>
-<dt><code>&#8211;settings</code><i>&nbsp;&lt;SETTINGS&gt;</i></dt>
+<dt><code>--settings</code><i>&nbsp;&lt;SETTINGS&gt;</i></dt>
 <dd> List default settings for webquiz</dd></dl>
 <h2>INSTALLATION</h2>
 <p> To use <i>WebQuiz</i> you need to have a standard <i>LaTeX</i> distribution installed, such as <i>TeXLive</i>, that includes <i>TeX4ht</i>. In addition, you need to have <i>Python3</i> installed. As <i>WebQuiz</i> uses scalable vector graphics (SVG) you should check that all of the dependencies of <i>dvisvgm</i> are installed on your system, especially if you plan on using graphics or images. </p>

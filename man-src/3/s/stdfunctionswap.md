@@ -4,6 +4,7 @@ name: "stdfunctionswap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfunctionswap/"
+description: "std::function<R(Args...)>::swap - std::function<R(Args...)>::swap"
 ---
 
 std::function&lt;R(Args...)&gt;::swap - std::function&lt;R(Args...)&gt;::swap

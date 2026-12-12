@@ -18,8 +18,7 @@ description: "ssteqr.f –"
 <p> <code>SSTEQR</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  SSTEQR computes all eigenvalues and, optionally, eigenvectors of a
  symmetric tridiagonal matrix using the implicit QL or QR method.
@@ -27,11 +26,10 @@ description: "ssteqr.f –"
  if SSYTRD or SSPTRD or SSBTRD has been used to reduce this matrix to
  tridiagonal form.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>COMPZ</i> </dd>
+<dd> <i>COMPZ</i> </dd>
 <pre>
           COMPZ is CHARACTER*1
           = 'N':  Compute eigenvalues only.
@@ -90,18 +88,16 @@ on exit, D
                  matrix which is orthogonally similar to the original
                      matrix.
 </code></pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 132 of file ssteqr.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

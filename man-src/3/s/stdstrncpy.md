@@ -4,6 +4,7 @@ name: "stdstrncpy"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdstrncpy/"
+description: "std::strncpy - std::strncpy"
 ---
 
 std::strncpy - std::strncpy
@@ -50,11 +51,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;The contents of dest are: h i \0 \0 \0 f
+&nbsp;&nbsp;The contents of dest are: h i \0 \0 \0 f
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copies one string to another 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copies one string to another 
 strcpy <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;copies one buffer to another 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;copies one buffer to another 
 memcpy <i>(function)</i> 

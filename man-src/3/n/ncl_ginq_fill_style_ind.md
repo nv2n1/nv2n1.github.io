@@ -18,8 +18,7 @@ description: "ginq_fill_style_ind (Inquire fill area style index) – retrieves 
 <dt>fill_style_ind</dt>
 <dd>(Output) &#8211; Returns the fill area style index as set by default or by a call to gset_fill_style_ind.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>1</dt>
 <dd>Horizontal lines (default)</dd>
 <dt>2</dt>

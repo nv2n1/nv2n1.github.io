@@ -4,6 +4,7 @@ name: "stdextreme_value_distributionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdextreme_value_distributionoperator/"
+description: "std::extreme_value_distribution<RealType>::operator() - std::extreme_value_distribution<RealType>::operator()"
 ---
 
 std::extreme_value_distribution&lt;RealType&gt;::operator() - std::extreme_value_distribution&lt;RealType&gt;::operator()

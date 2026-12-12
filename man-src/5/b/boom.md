@@ -12,7 +12,7 @@ description: "boom.cfg, glboom.cfg – Configuration file for PrBoom v2.1.0 onwa
 <p>When a version of PrBoom is run, it searches for this configuration file to modify its default settings. Every time PrBoom exits, it rewrites the configuration file, updating any settings that have been changed using the in-game menus. </p>
 <p> PrBoom expects the config file to be <code>~/.prboom/boom.cfg</code>, or <code>~/.prboom/glboom.cfg</code> if compiled with GL support. Alternatively, it can be made to look elsewhere by using a command-line parameter: </p>
 <p> {prboom,glboom} [<code>-config</code> <i>myconf</i>] .SH<code>FORMAT</code> <code>boom.cfg</code> consists of a number of variables and values. Each line is of the following format: </p>
-<p> [ { &#123;&#123;#,;,[} <i>comment_text</i> , <i>variable </i> {<i>decimal_integer</i>, 0x&nbsp;<wbr><i>hex_integer</i>, &quot;<i>string_text</i>&quot;}}] </p>
+<p> [ { &#123;&#123;#,;,[} <i>comment_text</i> , <i>variable </i> {<i>decimal_integer</i>, 0x&nbsp;<i>hex_integer</i>, &quot;<i>string_text</i>&quot;}}] </p>
 <p> Any line beginning with a non-alphabetic character is treated as a comment and ignored; for future compatibility you should start comments with a <code>#</code>, <code>;</code> or <code>[</code>. Note however that when PrBoom rewrites boom.cfg it does not preserve user added comments. </p>
 <p> Any line beginning with an alphabetic character is treated as a variable-value pair. The first word (sequence of non-whitespace characters) is the variable name, and everything after the following block of whitespace is taken to be the value assigned to the variable. </p>
 <p> Variables not recognised by PrBoom, or which are given an invalid value or a value of an inappropriate type, are ignored. Warning messages are given where relevant. </p>
@@ -100,14 +100,14 @@ description: "boom.cfg, glboom.cfg – Configuration file for PrBoom v2.1.0 onwa
 <dd>Music volume. This is best adjusted in the game.</dd>
 <dt><code>mus_pause_opt</code></dt>
 <dd>Selects what PrBoom does to the music when a games is paused. <code>0</code>=stop the music, <code>1</code>=pause the music (stop it playing, but when resumed resume it at the same place &#8211; not implemented), <code>2</code>=continue playing.</dd>
-<dt><code>sounddev</code>,&nbsp;<wbr><code>snd_channels</code>,&nbsp;<wbr><code>soundsrv</code>,&nbsp;<wbr><code>musicsrv</code></dt>
+<dt><code>sounddev</code>,&nbsp;<code>snd_channels</code>,&nbsp;<code>soundsrv</code>,&nbsp;<code>musicsrv</code></dt>
 <dd>These variables are no longer used by PrBoom, but are kept for compatibility reasons. </dd>
 </dl>
 <h2>Compatibility Settings</h2>
 <p>These are settings that let you choose whether the normal game mechanics are used, or whether various quirks, bugs and limitations of the original Doom game are emulated.</p>
 <h2>Video Settings</h2>
 <dl>
-<dt><code>screen_width</code>,&nbsp;<wbr><code>screen_height</code></dt>
+<dt><code>screen_width</code>,&nbsp;<code>screen_height</code></dt>
 <dd>For versions of PrBoom which support high-res, these specify the default screen or window size for PrBoom. These settings are ignored and preserved by versions of PrBoom which do not do high-res (they assume 320&#215;200).</dd>
 <dt><code>use_fullscreen</code></dt>
 <dd>If set, this causes PrBoom to try to go full screen. Depending on your video driver and mode, this may include changing screen resolution to better match the game&#8217;s screen resolution.</dd>
@@ -145,7 +145,7 @@ description: "boom.cfg, glboom.cfg – Configuration file for PrBoom v2.1.0 onwa
 <dl>
 <dt><code>use_mouse</code></dt>
 <dd>Enable or disable the use of a mouse with PrBoom.</dd>
-<dt><code>mouse_sensitivity_horiz</code>,&nbsp;<wbr><code>mouse_sensitivity_vert</code></dt>
+<dt><code>mouse_sensitivity_horiz</code>,&nbsp;<code>mouse_sensitivity_vert</code></dt>
 <dd>Sets the sensitivity of the mouse in PrBoom. Easier set from the in-game menus. </dd>
 </dl>
 <h2>Key Bindings</h2>

@@ -43,15 +43,11 @@ description: "openvt – start a program on a new virtual terminal (VT)."
 <p> <code>openvt</code> can be used to start a shell on the next free VT, by using the command:</p>
 <dl>
 <dt><i>openvt bash</i></dt>
-<dd>
-</dd><dt>
-</dt><dd> To start the shell as a login shell, use:</dd>
+<dd> To start the shell as a login shell, use:</dd>
 <dt><i>openvt -l bash</i></dt>
-<dd>
-</dd><dt>
-</dt><dd> To get a long listing you must supply the &#8212; separator:</dd>
+<dd> To get a long listing you must supply the &#8212; separator:</dd>
 <dt><i>openvt &#8212; ls -l</i></dt>
-<dd></dd></dl>
+</dl>
 <h2>HISTORY</h2>
 <p> Earlier, <code>openvt</code> was called <code>open</code>. It was written by Jon Tombs &lt;jon [at] gtex02.us.es&gt; or &lt;jon [at] robots.ox.ac.uk&gt;. The <i>-w</i> idea is from &quot;sam&quot;. </p>
 <h2>SEE ALSO</h2>

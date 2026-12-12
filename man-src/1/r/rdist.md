@@ -39,29 +39,29 @@ install[dest];
 <p> The <code>-Server</code> option is recognized to provide partial backward compatible support for older versions of <i>rdist</i> which used this option to put <i>rdist</i> into server mode. If <i>rdist</i> is started with the <code>-Server</code> command line option, it will attempt to exec (run) the old version of <i>rdist.</i> This option will only work if <i>rdist</i> was compiled with the location of the old rdist (the path <i>/usr/bin/oldrdist</i> is used on Red Hat linux) and that program is available at run time. </p>
 <p> <i>Rdist</i> can use either the <i><a href="/docs/linux/man/3-rcmd/">rcmd</a>(3)</i> function call or run an arbitrary transport program such as <i>rsh(1c)</i> to access each target host. The method used is selected at compile-time. However, if the later method is used, the transport program can be specified at run-time on the command line with the default being <i>rsh(1c).</i> If the <i>rsh(1c)</i> method is used and the target host is the string <code>localhost</code> and the remote user name is the same as the local user name, <i>rdist</i> will run the command </p>
 <pre>
-<dl><dt></dt><dd><code>/bin/sh -c rdistd -S</code>
+<dl><dd><code>/bin/sh -c rdistd -S</code>
 </dd></dl>
 </pre>
 <p> Otherwise <i>rdist</i> run will run the command </p>
 <pre>
-<dl><dt></dt><dd><code>rsh </code><i>host</i><code> -l </code><i>remuser </i><code>rdistd -S</code>
+<dl><dd><code>rsh </code><i>host</i><code> -l </code><i>remuser </i><code>rdistd -S</code>
 </dd></dl>
 </pre>
 <p> where <i>host</i> is the name of the target host, <i>remuser</i> is the name of the user to make the connection as and, <i>rdistd</i> is the rdist server command on the target host as shown below. To use a transport program other than <i>rsh(1c)</i> use the <code>-P</code> option. Whatever transport program is used, must be compatible with the above specified syntax for <i>rsh(1c).</i> If the transport program is not, it should be <i>wrapped</i> in a shell script which does understand this command line syntax and which then executes the real transport program. </p>
 <p> Here&#8217;s an example which uses <i><a href="/docs/linux/man/1-ssh/">ssh</a>(1)</i> as the transport: </p>
 <pre>
-<dl><dt></dt><dd><code>rdist -P /usr/local/bin/ssh -f myDistfile</code>
+<dl><dd><code>rdist -P /usr/local/bin/ssh -f myDistfile</code>
 </dd></dl>
 </pre>
 <p> If the <i><a href="/docs/linux/man/3-rcmd/">rcmd</a>(3) </i> method is used, then <i>rdist</i> makes the connection to the target host itself and runs the <i>rdistd</i> server program as shown below. The default, and preferred method, is to use <i>rsh(1c)</i> to make the connection to target hosts. This allows <i>rdist</i> to be run without being setuid to &#8220;root&#8221;. </p>
 <p> On each target host <i>Rdist</i> will attempt to run the command </p>
 <pre>
-<dl><dt></dt><dd><i>rdistd -S</i>
+<dl><dd><i>rdistd -S</i>
 </dd></dl>
 </pre>
 <p> or </p>
 <pre>
-<dl><dt></dt><dd><i>&lt;rdistd path&gt; -S</i>
+<dl><dd><i>&lt;rdistd path&gt; -S</i>
 </dd></dl>
 </pre>
 <p> if the <i>-p</i> option was specified. If no <code>-p </code> option is included, or the <i>&lt;rdistd path&gt;</i> is a simple filename, <i>rdistd</i> or <i>&lt;rdistd path&gt;</i> must be somewhere in the <code>$PATH</code> of the user running <code>rdist</code> on the remote (target) host.</p>
@@ -147,8 +147,7 @@ install[dest];
 <p> The <code>-l</code> <i>logopts</i> option to <i>rdist</i> tells <i>rdist</i> what logging options to use locally. The <code>-L</code> <i>logopts</i> option to <i>rdist</i> tells <i>rdist</i> what logging options to pass to the remote <i>rdistd</i> server. </p>
 <p> The form of <i>logopts</i> should be of form </p>
 <dl>
-<dt>
-</dt><dd> <i>facility</i><code>=</code><i>types</i><code>:</code><i>facility</i><code>=</code><i>types&#8230;</i></dd></dl>
+<dd> <i>facility</i><code>=</code><i>types</i><code>:</code><i>facility</i><code>=</code><i>types&#8230;</i></dd></dl>
 <p> The valid facility names are:</p>
 <dl>
 <dl>
@@ -183,7 +182,7 @@ install[dest];
 </dl>
 <p> Here is a sample command line option: </p>
 <pre>
-<dl><dt></dt><dd>-l stdout=all:syslog=change,notice:file=/tmp/rdist.log=all
+<dl><dd>-l stdout=all:syslog=change,notice:file=/tmp/rdist.log=all
 </dd></dl>
 </pre>
 <p> This entry will set local message logging to have all but debug messages sent to standard output, change and notice messages will be sent to <i><a href="/docs/linux/man/3-syslog/">syslog</a>(3),</i> and all messages will be written to the file <code>/tmp/rdist.log.</code></p>
@@ -295,8 +294,7 @@ $TMPDIR/rdist* - temporary file for update lists
 <p> If the basename of a file (the last component in the pathname) is &quot;.&quot;, then <code>rdist </code> assumes the remote (destination) name is a directory. i.e. <code>/tmp/.</code> means that <code>/tmp</code> should be a directory on the remote host. </p>
 <p> The following options are still recognized for backwards compatibility: </p>
 <dl>
-<dt>
-</dt><dd> -v -N -O -q -b -r -R -s -w -y -h -i -x</dd></dl>
+<dd> -v -N -O -q -b -r -R -s -w -y -h -i -x</dd></dl>
 <h2>BUGS</h2>
 <p> Source files must reside on the local host where rdist is executed. </p>
 <p> Variable expansion only works for name lists; there should be a general macro facility. </p>

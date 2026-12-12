@@ -126,9 +126,9 @@ a &#8211; allocator to use in uses-allocator construction</p>
 <p>Conditionally-explicit constructors make it possible to construct a tuple in copy-initialization context using list-initialization syntax:<br/>
 Note that if some element of the list is not implicitly convertible to the corresponding element of the target tuple, the constructors become explicit: using namespace std::chrono;</p>
 <p>void launch_rocket_at(std::tuple&lt;hours, minutes, seconds&gt;);<br/>
-&nbsp;<wbr>&nbsp;launch_rocket_at({hours<code>(1)</code>, minutes<code>(2)</code>, seconds<code>(3)</code>}); // OK<br/>
-&nbsp;<wbr>&nbsp;launch_rocket_at({1, 2, 3}); // Error: int is not implicitly convertible to duration<br/>
-&nbsp;<wbr>&nbsp;launch_rocket_at(std::tuple&lt;hours, minutes, seconds&gt;{1, 2, 3}); // OK<br/>
+&nbsp;&nbsp;launch_rocket_at({hours<code>(1)</code>, minutes<code>(2)</code>, seconds<code>(3)</code>}); // OK<br/>
+&nbsp;&nbsp;launch_rocket_at({1, 2, 3}); // Error: int is not implicitly convertible to duration<br/>
+&nbsp;&nbsp;launch_rocket_at(std::tuple&lt;hours, minutes, seconds&gt;{1, 2, 3}); // OK<br/>
 Defect reports<br/>
 The following behavior-changing defect reports were applied retroactively to previously published C++ standards.<br/>
 DR Applied to Behavior as published Correct behavior<br/>
@@ -156,15 +156,15 @@ template &lt;class Tuple&gt;</p>
         std::cout &lt;&lt; std::get&lt;0&gt;(t);<br/>
     }<br/>
 };<br/>
-&nbsp;<wbr>&nbsp;template&lt;class&#8230; Args&gt;<br/>
-&nbsp;<wbr>&nbsp;void print(const std::tuple&lt;Args&#8230;&gt;&amp; t)<br/>
-&nbsp;<wbr>&nbsp;{<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::cout &lt;&lt; &quot;(&quot;;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;TuplePrinter&lt;decltype(t), sizeof&#8230;(Args)&gt;::print(t);<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;std::cout &lt;&lt; &quot;)
+&nbsp;&nbsp;template&lt;class&#8230; Args&gt;<br/>
+&nbsp;&nbsp;void print(const std::tuple&lt;Args&#8230;&gt;&amp; t)<br/>
+&nbsp;&nbsp;{<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::cout &lt;&lt; &quot;(&quot;;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TuplePrinter&lt;decltype(t), sizeof&#8230;(Args)&gt;::print(t);<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::cout &lt;&lt; &quot;)
 &quot;;<br/>
-&nbsp;<wbr>&nbsp;}<br/>
-&nbsp;<wbr>&nbsp;// end helper function </p>
+&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;// end helper function </p>
 <pre><code>int main()
 {
     std::tuple&lt;int, std::string, double&gt; t1;
@@ -188,14 +188,14 @@ template &lt;class Tuple&gt;</p>
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;Value-initialized: (0, , 0)<br/>
-&nbsp;<wbr>&nbsp;Initialized with values: (42, Test, -3.14)<br/>
-&nbsp;<wbr>&nbsp;Implicitly converted: (*, Test, -3)<br/>
-&nbsp;<wbr>&nbsp;Constructed from a pair(42, 3.14)</p>
+<p>&nbsp;&nbsp;Value-initialized: (0, , 0)<br/>
+&nbsp;&nbsp;Initialized with values: (42, Test, -3.14)<br/>
+&nbsp;&nbsp;Implicitly converted: (*, Test, -3)<br/>
+&nbsp;&nbsp;Constructed from a pair(42, 3.14)</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a tuple object of the type defined by the argument types<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a tuple object of the type defined by the argument types<br/>
 make_tuple <i>(function template)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a tuple of lvalue references or unpacks a tuple into individual objects<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a tuple of lvalue references or unpacks a tuple into individual objects<br/>
 tie <i>(function template)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;creates a tuple of rvalue references<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;creates a tuple of rvalue references<br/>
 forward_as_tuple <i>(function template)</i> </p>

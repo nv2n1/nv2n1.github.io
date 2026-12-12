@@ -27,47 +27,47 @@ description: "gpsdrive – displays GPS position on a map"
 <p> This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License (GPL) for more details. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-?, &#8211;help</code></dt>
+<dt><code>-?, --help</code></dt>
 <dd> Displays a short help message.</dd>
-<dt><code>-e, &#8211;embedded</code></dt>
+<dt><code>-e, --embedded</code></dt>
 <dd> Don&#8217;t show the GUI; for use in external GTK apps.</dd>
-<dt><code>-f, &#8211;force-position</code></dt>
+<dt><code>-f, --force-position</code></dt>
 <dd> Force display of position even if the GPS fix is invalid. Before a GPS has a fix it often reports its position as 0,0. And if it has lost a fix some makes of GPS will repeat the last known position together with a fix-is-bad indicator. Normally (without this flag) <code>GpsDrive</code> skips plotting these points. Useful for debugging.</dd>
-<dt><code>-i, &#8211;ignore-checksum</code></dt>
+<dt><code>-i, --ignore-checksum</code></dt>
 <dd> Ignore NMEA checksum. (risky, only for broken GPS receivers)</dd>
-<dt><code>-p, &#8211;explore-mode</code></dt>
+<dt><code>-p, --explore-mode</code></dt>
 <dd> Start in Explore Mode. This will let you explore around your maps independently of your GPS position (or lack thereof).</dd>
-<dt><code>-s, &#8211;nosplash</code></dt>
+<dt><code>-s, --nosplash</code></dt>
 <dd> Don&#8217;t show the startup splash screen.</dd>
-<dt><code>-t, &#8211;touchscreen</code></dt>
+<dt><code>-t, --touchscreen</code></dt>
 <dd> Set this special mode if you only have a single mouse button, for example when using <code>GpsDrive</code> on a touchscreen display.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Displays some basic debug information to the terminal as the program runs.</dd>
-<dt><code>-x, &#8211;use-DBUS</code></dt>
+<dt><code>-x, --use-DBUS</code></dt>
 <dd> Use DBUS for communication with <code>gpsd</code>; this disables socket communication.</dd>
-<dt><code>-A, &#8211;alt-offset=</code><i>&lt;OFFSET&gt;</i></dt>
+<dt><code>-A, --alt-offset=</code><i>&lt;OFFSET&gt;</i></dt>
 <dd> Adjust the displayed altitude by adding this value.</dd>
-<dt><code>-B, &#8211;gpsd-server=</code><i>&lt;SERVER&gt;</i></dt>
+<dt><code>-B, --gpsd-server=</code><i>&lt;SERVER&gt;</i></dt>
 <dd> Server name of the NMEA server. You can connect your GPS receiver to a remote <i>host</i> which is running <code>gpsd</code> and display the position on your local machine.</dd>
-<dt><code>-C, &#8211;config-file=</code><i>&lt;FILE&gt;</i></dt>
+<dt><code>-C, --config-file=</code><i>&lt;FILE&gt;</i></dt>
 <dd> Set this if you wish to use an alternative configuration file.</dd>
-<dt><code>-D, &#8211;debug=</code><i>&lt;LEVEL&gt;</i></dt>
+<dt><code>-D, --debug=</code><i>&lt;LEVEL&gt;</i></dt>
 <dd> Set the debugging level. A level of 0 will show no debug information, while a level of 100 will show <code>a lot</code> of debugging information. If you have problems or program crashes, set this high enough to display relevant information send this output to the authors. See also the <code>BUGS</code> section below.</dd>
-<dt><code>-F, &#8211;friends-server=</code><i>&lt;SERVERFILE&gt;</i></dt>
+<dt><code>-F, --friends-server=</code><i>&lt;SERVERFILE&gt;</i></dt>
 <dd> Select a friends server to exchange position information with other people, e.g. <i>friendsd.gpsdrive.de</i>. You can also set this from the Preferences/Friends menu. You can start your own friends server with the included <code>friendsd</code> program. More details are in the <code>FRIENDSD</code> section below.</dd>
-<dt><code>-G, &#8211;geometry=</code><i>&lt;GEOMETRY&gt;</i></dt>
+<dt><code>-G, --geometry=</code><i>&lt;GEOMETRY&gt;</i></dt>
 <dd> Specify the window geometry, e.g. 800&#215;600.</dd>
-<dt><code>-M, &#8211;gui-mode=</code>[<i>car</i>|<i>pda</i>|<i>desktop</i>]</dt>
+<dt><code>-M, --gui-mode=</code>[<i>car</i>|<i>pda</i>|<i>desktop</i>]</dt>
 <dd> Set GUI mode. The default layout is &#8216;<i>desktop</i>&#8216;. <i>Car</i> modes sets up the display in a fullscreen mode suitable for use with a small LCD touchscreen. <i>PDA</i> mode dedicates even more screen real-estate to the map, controls are hidden behind tabs.</dd>
-<dt><code>-N, &#8211;nmeaout=</code><i>&lt;FILE&gt;</i></dt>
+<dt><code>-N, --nmeaout=</code><i>&lt;FILE&gt;</i></dt>
 <dd> Set a serial device, PTY master, or file to send NMEA sentences to. This is useful if you use <code>GpsDrive</code> in simulation mode to provide other GPS applications with test data.</dd>
-<dt><code>-S, &#8211;screenshot=</code><i>&lt;PATH&gt;</i></dt>
+<dt><code>-S, --screenshot=</code><i>&lt;PATH&gt;</i></dt>
 <dd> Take auto-screenshots of different GUI windows then exit. Image files will be saved to the specified <i>path</i>. Don&#8217;t touch gpsdrive while this is running!</dd>
-<dt><code>-T, &#8211;run-test</code></dt>
+<dt><code>-T, --run-test</code></dt>
 <dd> Run some internal unit tests and then exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Shows the program version together with the SVN revision of the main gpsdrive.c source. If you send a bug report, also include this output.</dd>
-<dt><code>&#8211;display=</code><i>&lt;DISPLAY&gt;</i></dt>
+<dt><code>--display=</code><i>&lt;DISPLAY&gt;</i></dt>
 <dd> The X-Window display to use. </dd>
 </dl>
 <h2>CONNECTING A GPS RECEIVER</h2>
@@ -159,7 +159,7 @@ description: "gpsdrive – displays GPS position on a map"
 <p> $next_waypoint_name Some more text </p>
 <p> Example: </p>
 <p> $Fritz_Wohnung Hier wohnt Fritz, der Autor von diesem Programm. Er freut sich auf Besuch und eine Einladung zu einem saftigen Steak.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> $Hubertus Hier wohnt Hubertus, ein Freund von Fritz. </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; $Hubertus Hier wohnt Hubertus, ein Freund von Fritz. </p>
 <p> There is no limit of the length of the comment. It is important is to start the line with &#8216;$name&#8217; and the comment on the following line. </p>
 <h3>Route planning</h3>
 <p> There is no shortest-path route planning feature at the moment. We are keenly watching developments over at the OpenStreetMap project for utilizing software such as pgRouting and DGLib. </p>
@@ -195,13 +195,13 @@ description: "gpsdrive – displays GPS position on a map"
 <h2>BUGS</h2>
 <p> Please send bug reports to the development team! If we don&#8217;t know about them we can&#8217;t fix them and then they remain unfixed. </p>
 <p> File bug reports in our tracker at <i><a rel="nofollow" href="http://bugzilla.gpsdrive.de/">http://bugzilla.gpsdrive.de/</a></i>. You will need to create yourself a SourceForge account at that site, it is rather painless and only takes a minute. This ensures you get feedback about the bug and we can communicate with you if we need further information. </p>
-<p> Please report the version (<code>gpsdrive &#8211;version</code>), screen size, platform, and as much specific information about how to reproduce the bug as possible. Whenever possible cut and paste exact error messages and take screenshots. It is helpful to run gpsdrive for a minute with the -D debug level option set high and send us the output. </p>
+<p> Please report the version (<code>gpsdrive --version</code>), screen size, platform, and as much specific information about how to reproduce the bug as possible. Whenever possible cut and paste exact error messages and take screenshots. It is helpful to run gpsdrive for a minute with the -D debug level option set high and send us the output. </p>
 <p> If <code>GpsDrive</code> crashes with a SegFault, we will need a backtrace of the program as well. Assuming <code>GpsDrive</code> was built with debugging symbols and the binaries were not stripped of them, create a backtrace by running the <code>GpsDrive</code> the GNU debugging software as follows: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>gdb&nbsp;<wbr>`which gpsdrive`</code> </p>
+<p>&nbsp;&nbsp;<code>gdb&nbsp;`which gpsdrive`</code> </p>
 <p> Inside the debugger do: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>run</code>&nbsp;<wbr>(if you use command line arguments place these after the word&nbsp;<wbr><code>run</code>) </p>
+<p>&nbsp;&nbsp;<code>run</code>&nbsp;(if you use command line arguments place these after the word&nbsp;<code>run</code>) </p>
 <p> When you get the SegFault type in: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>bt full</code> </p>
+<p>&nbsp;&nbsp;<code>bt full</code> </p>
 <p> and send us this output. This gives us an indication of exactly what the program was doing when it broke. </p>
 <h2>AUTHORS</h2>
 <p> <code>GpsDrive</code> was originally written by Fritz Ganter. Today it is maintained and improved by a worldwide team of volunteer developers centered around the <i><a rel="nofollow" href="http://www.gpsdrive.de">http://www.gpsdrive.de</a></i> website. The source code repository, bug tracker, and collaborative wiki help site are hosted at <i><a rel="nofollow" href="http://gpsdrive.sourceforge.net">http://gpsdrive.sourceforge.net</a></i>. A partial list of contributing authors can be found in the Help-&gt;About menu within the program. </p>

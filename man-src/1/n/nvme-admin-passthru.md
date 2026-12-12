@@ -5,6 +5,7 @@ name: "nvme-admin-passthru"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-admin-passthru/"
+description: "nvme-admin-passthru - Submit an arbitrary admin command, return results"
 ---
 
 nvme-admin-passthru - Submit an arbitrary admin command, return results 
@@ -33,96 +34,80 @@ nvme - admin - passthru&lt;device&gt;[--opcode = &lt;opcode&gt; | -o&lt;opcode&g
 
  -o &lt;opcode&gt;, --opcode=&lt;opcode&gt;
 <dl>
-<dt>
-</dt><dd> The NVMe opcode to send to the device in the command</dd></dl>
+<dd> The NVMe opcode to send to the device in the command</dd></dl>
  
 
  -f &lt;flags&gt;, --flags=&lt;flags&gt;
 <dl>
-<dt>
-</dt><dd> The NVMe command flags to send to the device in the command</dd></dl>
+<dd> The NVMe command flags to send to the device in the command</dd></dl>
  
 
  -R &lt;rsvd&gt;, --rsvd=&lt;rsvd&gt;
 <dl>
-<dt>
-</dt><dd> The value for the reserved field in the command.</dd></dl>
+<dd> The value for the reserved field in the command.</dd></dl>
  
 
  -n &lt;nsid&gt;, --namespace-id=&lt;nsid&gt;
 <dl>
-<dt>
-</dt><dd> The value for the ns-id in the command.</dd></dl>
+<dd> The value for the ns-id in the command.</dd></dl>
  
 
  --cdw[2-3,10-15]=&lt;cdw&gt;
 <dl>
-<dt>
-</dt><dd> Specifies the command dword value for that specified entry in the command</dd></dl>
+<dd> Specifies the command dword value for that specified entry in the command</dd></dl>
  
 
  -r, --read, -w, --write
 <dl>
-<dt>
-</dt><dd> Used for the data-direction for the command and required for commands sending/receiving data. Don't use both read and write at the same time.</dd></dl>
+<dd> Used for the data-direction for the command and required for commands sending/receiving data. Don't use both read and write at the same time.</dd></dl>
  
 
  -i &lt;file&gt;, --input-file=&lt;file&gt;
 <dl>
-<dt>
-</dt><dd> If the command is a data-out (write) command, use this file to fill the buffer sent to the device. If no file is given, assumed to use STDIN.</dd></dl>
+<dd> If the command is a data-out (write) command, use this file to fill the buffer sent to the device. If no file is given, assumed to use STDIN.</dd></dl>
  
 
  -l &lt;data-len&gt;, --data-len=&lt;data-len&gt;
 <dl>
-<dt>
-</dt><dd> The data length for the buffer used for this command.</dd></dl>
+<dd> The data length for the buffer used for this command.</dd></dl>
  
 
  -m &lt;data-len&gt;, --metadata-len=&lt;data-len&gt;
 <dl>
-<dt>
-</dt><dd> The metadata length for the buffer used for this command.</dd></dl>
+<dd> The metadata length for the buffer used for this command.</dd></dl>
  
 
  -s, --show-cmd, --dry-run
 <dl>
-<dt>
-</dt><dd> Do not actually send the command; print out the command that would be sent.</dd></dl>
+<dd> Do not actually send the command; print out the command that would be sent.</dd></dl>
  
 
  -b, --raw-binary
 <dl>
-<dt>
-</dt><dd> Print the raw returned buffer to stdout if the command returns a structure.</dd></dl>
+<dd> Print the raw returned buffer to stdout if the command returns a structure.</dd></dl>
  
 
  -p, --prefill
 <dl>
-<dt>
-</dt><dd> Prefill the buffer with a predetermined byte value. Defaults to 0. This may be useful if the data you are writing is shorter than the required buffer, and you need to pad it with a known value. It may also be useful if you need to confirm if a device is overwriting a buffer for a data-in command.</dd></dl>
+<dd> Prefill the buffer with a predetermined byte value. Defaults to 0. This may be useful if the data you are writing is shorter than the required buffer, and you need to pad it with a known value. It may also be useful if you need to confirm if a device is overwriting a buffer for a data-in command.</dd></dl>
 
 <h2>EXAMPLES</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; The following will run the admin command with opcode=6 and cdw10=1, which corresponds to an identify controller command. This example requires the data-len param be 4096, which is the size of the returned structure. The -r option is used because it is a data-in command 
+<dd> &bull; The following will run the admin command with opcode=6 and cdw10=1, which corresponds to an identify controller command. This example requires the data-len param be 4096, which is the size of the returned structure. The -r option is used because it is a data-in command 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme admin-passthru /dev/nvme0 --opcode=06 --data-len=4096 --cdw10=1 -r
 </pre></dd></dl>
 </dl>
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Or if you want to save that structure to a file: 
+<dd> &bull; Or if you want to save that structure to a file: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme admin-passthru /dev/nvme0 --opcode=06 --data-len=4096 --cdw10=1 -r -b &gt; id_ns.raw
 </pre></dd></dl>
 </dl>

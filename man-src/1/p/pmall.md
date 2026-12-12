@@ -5,6 +5,7 @@ name: "pmall"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pmall/"
+description: "pmall - show all installed versions and descs"
 ---
 
 pmall - show all installed versions and descs 

@@ -13,8 +13,7 @@ description: "relay_late_setup_files – triggers file creation"
 <h2>Arguments</h2>
 <p><i>chan</i></p>
 <dl>
-<dd>
-</dd><dd>channel to operate on</dd></dl>
+<dd>channel to operate on</dd></dl>
 <p> <i>base_filename</i></p>
 <dl>
 <dd>base name of files to create</dd></dl>

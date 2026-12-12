@@ -5,6 +5,7 @@ name: "tarantoolctl"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tarantoolctl/"
+description: "tarantoolctl - an utility to control tarantool instances"
 ---
 
 tarantoolctl - an utility to control tarantool instances 

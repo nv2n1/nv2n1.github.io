@@ -4,6 +4,7 @@ name: "stdmutexmutex"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmutexmutex/"
+description: "std::mutex::~mutex - std::mutex::~mutex"
 ---
 
 std::mutex::~mutex - std::mutex::~mutex

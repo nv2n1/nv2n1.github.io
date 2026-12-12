@@ -20,52 +20,52 @@ description: "g_vanhove – calculates Van Hove displacement functions"
 <p> For all frames that are read the coordinates of the selected particles are stored in memory. Therefore the program may use a lot of memory. For options <code> -om</code> and <code> -ot</code> the program may be slow. This is because the calculation scales as the number of frames times <code> -fm</code> or <code> -ft</code>. Note that with the <code> -dt</code> option the memory usage and calculation time can be reduced.</p>
 <h2>FILES</h2>
 <p> <code>-f</code><i> traj.xtc</i> <code>Input</code><br/>
-&nbsp;<wbr>Trajectory: xtc trr trj gro g96 pdb cpt&nbsp;<wbr> </p>
+&nbsp;Trajectory: xtc trr trj gro g96 pdb cpt&nbsp; </p>
 <p> <code>-s</code><i> topol.tpr</i> <code>Input</code><br/>
-&nbsp;<wbr>Structure+mass(db): tpr tpb tpa gro g96 pdb&nbsp;<wbr> </p>
+&nbsp;Structure+mass(db): tpr tpb tpa gro g96 pdb&nbsp; </p>
 <p> <code>-n</code><i> index.ndx</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Index file&nbsp;<wbr> </p>
+&nbsp;Index file&nbsp; </p>
 <p> <code>-om</code><i> vanhove.xpm</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>X PixMap compatible matrix file&nbsp;<wbr> </p>
+&nbsp;X PixMap compatible matrix file&nbsp; </p>
 <p> <code>-or</code><i> vanhove_r.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <p> <code>-ot</code><i> vanhove_t.xvg</i> <code>Output, Opt.</code><br/>
-&nbsp;<wbr>xvgr/xmgr file&nbsp;<wbr> </p>
+&nbsp;xvgr/xmgr file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 19</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-b</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>First frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;First frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-e</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Last frame&nbsp;<wbr>(ps)&nbsp;<wbr>to read from trajectory </p>
+&nbsp;Last frame&nbsp;(ps)&nbsp;to read from trajectory </p>
 <p> <code>-dt</code><i> time</i><code> 0 </code><br/>
-&nbsp;<wbr>Only use frame when t MOD dt&nbsp;<wbr>=&nbsp;<wbr>first time&nbsp;<wbr>(ps) </p>
+&nbsp;Only use frame when t MOD dt&nbsp;=&nbsp;first time&nbsp;(ps) </p>
 <p> <code>-[no]w</code><i>no </i><br/>
-&nbsp;<wbr>View output xvg, xpm, eps and pdb files </p>
+&nbsp;View output xvg, xpm, eps and pdb files </p>
 <p> <code>-[no]xvgr</code><i>yes </i><br/>
-&nbsp;<wbr>Add specific codes&nbsp;<wbr>(legends etc.)&nbsp;<wbr>in the output xvg files for the xmgrace program </p>
+&nbsp;Add specific codes&nbsp;(legends etc.)&nbsp;in the output xvg files for the xmgrace program </p>
 <p> <code>-sqrt</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Use sqrt(t)&nbsp;<wbr>on the matrix axis which binspacing&nbsp;<wbr>&nbsp;<wbr>in sqrt(ps) </p>
+&nbsp;Use sqrt(t)&nbsp;on the matrix axis which binspacing&nbsp;&nbsp;in sqrt(ps) </p>
 <p> <code>-fm</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>Number of frames in the matrix, 0 is plot all </p>
+&nbsp;Number of frames in the matrix, 0 is plot all </p>
 <p> <code>-rmax</code><i> real</i><code> 2 </code><br/>
-&nbsp;<wbr>Maximum r in the matrix&nbsp;<wbr>(nm) </p>
+&nbsp;Maximum r in the matrix&nbsp;(nm) </p>
 <p> <code>-rbin</code><i> real</i><code> 0.01 </code><br/>
-&nbsp;<wbr>Binwidth in the matrix and for -or&nbsp;<wbr>(nm) </p>
+&nbsp;Binwidth in the matrix and for -or&nbsp;(nm) </p>
 <p> <code>-mmax</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Maximum density in the matrix, 0 is calculate&nbsp;<wbr>(1/nm) </p>
+&nbsp;Maximum density in the matrix, 0 is calculate&nbsp;(1/nm) </p>
 <p> <code>-nlevels</code><i> int</i><code> 81</code><br/>
-&nbsp;<wbr>Number of levels in the matrix </p>
+&nbsp;Number of levels in the matrix </p>
 <p> <code>-nr</code><i> int</i><code> 1</code><br/>
-&nbsp;<wbr>Number of curves for the -or output </p>
+&nbsp;Number of curves for the -or output </p>
 <p> <code>-fr</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>Frame spacing for the -or output </p>
+&nbsp;Frame spacing for the -or output </p>
 <p> <code>-rt</code><i> real</i><code> 0 </code><br/>
-&nbsp;<wbr>Integration limit for the -ot output&nbsp;<wbr>(nm) </p>
+&nbsp;Integration limit for the -ot output&nbsp;(nm) </p>
 <p> <code>-ft</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>Number of frames in the -ot output, 0 is plot all </p>
+&nbsp;Number of frames in the -ot output, 0 is plot all </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

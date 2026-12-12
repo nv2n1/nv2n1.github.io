@@ -5,6 +5,7 @@ name: "nvme-show-regs"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-show-regs/"
+description: "nvme-show-regs - Reads and shows the defined NVMe controller registers."
 ---
 
 nvme-show-regs - Reads and shows the defined NVMe controller registers. 
@@ -30,11 +31,9 @@ nvme-show-regs - Reads and shows the defined NVMe controller registers.
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Has the program map the nvme pci controller registers and prints them in a human readable format: 
+<dd> &bull; Has the program map the nvme pci controller registers and prints them in a human readable format: 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme show-regs /dev/nvme0
 </pre></dd></dl>
 </dl>

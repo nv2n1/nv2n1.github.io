@@ -4,6 +4,7 @@ name: "msr"
 section: "4"
 letter: "m"
 url: "/docs/linux/man/4-msr/"
+description: "msr - x86 CPU MSR access device"
 ---
 
 msr - x86 CPU MSR access device

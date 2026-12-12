@@ -7,13 +7,13 @@ url: "/docs/linux/man/8-ralsh/"
 description: "–"
 ---
 
-<p>&nbsp;<wbr>&#8211;&nbsp;<wbr> </p>
+<p>&nbsp;&#8211;&nbsp; </p>
 <p> vim: softtabstop=4 shiftwidth=4 expandtab</p>
 <h2>Synopsis</h2>
 <p>Use the Puppet RAL to directly interact with the system.</p>
 <h2>Usage</h2>
 <dl>
-<dt><code>ralsh [-h|&#8211;help] [-d|&#8211;debug] [-v|&#8211;verbose] [-e|&#8211;edit] [-H|&#8211;host &lt;host&gt;]</code></dt>
+<dt><code>ralsh [-h|--help] [-d|--debug] [-v|--verbose] [-e|--edit] [-H|--host &lt;host&gt;]</code></dt>
 <dd>[-p|&#8211;param &lt;param&gt;] [-t|&#8211;types] type &lt;name&gt;</dd></dl>
 <h2>Description</h2>
 <p>This command provides simple facilities for converting current system state into Puppet code, along with some ability to use Puppet to affect the current state. </p>

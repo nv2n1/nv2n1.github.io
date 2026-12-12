@@ -4,6 +4,7 @@ name: "abrt-action-save-package-data"
 section: "5"
 letter: "a"
 url: "/docs/linux/man/5-abrt-action-save-package-data/"
+description: "abrt-action-save-package-data.conf - Configuration file for abrt-action-save-package-data"
 ---
 
 abrt-action-save-package-data.conf - Configuration file for abrt-action-save-package-data

@@ -25,16 +25,14 @@ description: "rahosts – report network addresses in argus(8) data."
 <h2>EXAMPLES</h2>
 <p> By default, <code>rahosts</code> will output the unique IP addresses seen in an argus data stream. Using the -M mode options you can output all unique class B network addresses that access the server narly.wave.com:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>rahosts -r argus.data -M classB host narly.wave.com</code>
 </pre>
 </dd></dl>
 <p> Print the <i>ethernet</i> addresses used to support the HTTP service.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 <code>rahosts -r argus.data -M ether dst port http
 </code></pre>

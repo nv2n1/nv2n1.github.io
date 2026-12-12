@@ -39,7 +39,7 @@ description: "apt-secure – Archive authentication support for APT"
 <dl>
 <dd>&bull; <i>Create a toplevel Release file</i>, if it does not exist already. You can do this by running <code>apt-ftparchive release</code> (provided in apt-utils).</dd></dl>
 <dl>
-<dd>&bull; <i>Sign it</i>. You can do this by running <code>gpg &#8211;clearsign -o InRelease Release</code> and <code>gpg -abs -o Release.gpg Release</code>.</dd></dl>
+<dd>&bull; <i>Sign it</i>. You can do this by running <code>gpg --clearsign -o InRelease Release</code> and <code>gpg -abs -o Release.gpg Release</code>.</dd></dl>
 <dl>
 <dd>&bull; <i>Publish the key fingerprint</i>, so that your users will know what key they need to import in order to authenticate the files in the archive. It is best to ship your key in its own keyring package like Ubuntu does with ubuntu-keyring to be able to distribute updates and key transitions automatically later.</dd></dl>
 <dl>
@@ -57,10 +57,10 @@ description: "apt-secure – Archive authentication support for APT"
 <h2>Authors</h2>
 <p><code>Jason Gunthorpe</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <p> <code>APT team</code></p>
 <dl>
-<dd></dd></dl>
+</dl>
 <h2>Notes</h2>
 <dl>
 <dt> 1.</dt>

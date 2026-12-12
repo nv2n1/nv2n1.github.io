@@ -4,6 +4,7 @@ name: "ncl_histgr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_histgr/"
+description: "HISTGR - Plots a histogram with various options including specification of class values, spacing between histogram bars, shading of bars, windowing (i.e...."
 ---
 
 HISTGR - Plots a histogram with various options including specification of class values, spacing between histogram bars, shading of bars, windowing (i.e. scaling), specification of color, labels, titles, etc. Data values are partitioned into classes; histogram bars represent either number of occurrences within each class, or a Y-value associated with that class (user choice). Options are set by calls to subroutines HSTOPL, HSTOPR, HSTOPC, and HSTOPI before the call to HISTGR. 
@@ -23,74 +24,74 @@ HISTGR - Plots a histogram with various options including specification of class
 </dd><dt>IFLAG
 </dt><dd>An integer flag which selects one of four options provided by the HISTGR utility. The options are: 
  0 A single array of length NPTS is loaded 
-&nbsp;<wbr>&nbsp;<wbr>into the DAT1 array. HISTGR computes NCLASS 
-&nbsp;<wbr>&nbsp;<wbr>equally sized class intervals that vary 
-&nbsp;<wbr>&nbsp;<wbr>from the minimum value in DAT1 to the 
-&nbsp;<wbr>&nbsp;<wbr>maximum value in steps of&nbsp;<wbr>(MAX-MIN)/NCLASS. 
-&nbsp;<wbr>&nbsp;<wbr>All values of DAT1 that fall in each 
-&nbsp;<wbr>&nbsp;<wbr>class interval are separately accumulated 
-&nbsp;<wbr>&nbsp;<wbr>for that interval. The final tabulations 
-&nbsp;<wbr>&nbsp;<wbr>are plotted as a histogram of NCLASS bars. 
-&nbsp;<wbr>&nbsp;<wbr>The bar height can be labeled with the 
-&nbsp;<wbr>&nbsp;<wbr>number of points that fall within this 
-&nbsp;<wbr>&nbsp;<wbr>particular class interval&nbsp;<wbr>(bin size), or 
-&nbsp;<wbr>&nbsp;<wbr>it can be given as a percentage of the 
-&nbsp;<wbr>&nbsp;<wbr>number of values input, NPTS. 
-&nbsp;<wbr>&nbsp;<wbr>Note that under this option the user 
-&nbsp;<wbr>&nbsp;<wbr>has no control over the range of the 
-&nbsp;<wbr>&nbsp;<wbr>class intervals.&nbsp;<wbr>&nbsp;<wbr>They are internally 
-&nbsp;<wbr>&nbsp;<wbr>determined from the range of the data. 
+&nbsp;&nbsp;into the DAT1 array. HISTGR computes NCLASS 
+&nbsp;&nbsp;equally sized class intervals that vary 
+&nbsp;&nbsp;from the minimum value in DAT1 to the 
+&nbsp;&nbsp;maximum value in steps of&nbsp;(MAX-MIN)/NCLASS. 
+&nbsp;&nbsp;All values of DAT1 that fall in each 
+&nbsp;&nbsp;class interval are separately accumulated 
+&nbsp;&nbsp;for that interval. The final tabulations 
+&nbsp;&nbsp;are plotted as a histogram of NCLASS bars. 
+&nbsp;&nbsp;The bar height can be labeled with the 
+&nbsp;&nbsp;number of points that fall within this 
+&nbsp;&nbsp;particular class interval&nbsp;(bin size), or 
+&nbsp;&nbsp;it can be given as a percentage of the 
+&nbsp;&nbsp;number of values input, NPTS. 
+&nbsp;&nbsp;Note that under this option the user 
+&nbsp;&nbsp;has no control over the range of the 
+&nbsp;&nbsp;class intervals.&nbsp;&nbsp;They are internally 
+&nbsp;&nbsp;determined from the range of the data. 
  1 This option is similar to the IFLAG = 0 
-&nbsp;<wbr>&nbsp;<wbr>option except that the user can select 
-&nbsp;<wbr>&nbsp;<wbr>the range of the class intervals into 
-&nbsp;<wbr>&nbsp;<wbr>which the data are collected. For example, 
-&nbsp;<wbr>&nbsp;<wbr>say the user wants to collect the number 
-&nbsp;<wbr>&nbsp;<wbr>of occurrences of the DAT1 values that 
-&nbsp;<wbr>&nbsp;<wbr>fall within 5 equally spaced intervals 
-&nbsp;<wbr>&nbsp;<wbr>in the value range from 0. to 10. The 
-&nbsp;<wbr>&nbsp;<wbr>user would then input NCLASS+1 class 
-&nbsp;<wbr>&nbsp;<wbr>interval end points into array CLASS, 
-&nbsp;<wbr>&nbsp;<wbr>namely 0., 2., 4., 6., 8., and 10. 
-&nbsp;<wbr>&nbsp;<wbr>These values need not be entered in 
-&nbsp;<wbr>&nbsp;<wbr>monotonically increasing order and 
-&nbsp;<wbr>&nbsp;<wbr>need not be equally spaced. 
+&nbsp;&nbsp;option except that the user can select 
+&nbsp;&nbsp;the range of the class intervals into 
+&nbsp;&nbsp;which the data are collected. For example, 
+&nbsp;&nbsp;say the user wants to collect the number 
+&nbsp;&nbsp;of occurrences of the DAT1 values that 
+&nbsp;&nbsp;fall within 5 equally spaced intervals 
+&nbsp;&nbsp;in the value range from 0. to 10. The 
+&nbsp;&nbsp;user would then input NCLASS+1 class 
+&nbsp;&nbsp;interval end points into array CLASS, 
+&nbsp;&nbsp;namely 0., 2., 4., 6., 8., and 10. 
+&nbsp;&nbsp;These values need not be entered in 
+&nbsp;&nbsp;monotonically increasing order and 
+&nbsp;&nbsp;need not be equally spaced. 
  2 This option allows the user to enter 
-&nbsp;<wbr>&nbsp;<wbr>and display data which has already 
-&nbsp;<wbr>&nbsp;<wbr>been accumulated into class intervals, 
-&nbsp;<wbr>&nbsp;<wbr>i.e., already available histograms. 
-&nbsp;<wbr>&nbsp;<wbr>The data input to DAT1 thus have 
-&nbsp;<wbr>&nbsp;<wbr>percentage of total, or number of 
-&nbsp;<wbr>&nbsp;<wbr>occurrences values. In this case the 
-&nbsp;<wbr>&nbsp;<wbr>number of points in DAT1, NPTS, is 
-&nbsp;<wbr>&nbsp;<wbr>equal to the number of class intervals 
-&nbsp;<wbr>&nbsp;<wbr>(histogram bars), NCLASS. The NCLASS 
-&nbsp;<wbr>&nbsp;<wbr>class interval midpoints are loaded 
-&nbsp;<wbr>&nbsp;<wbr>into array CLASS. They do not have 
-&nbsp;<wbr>&nbsp;<wbr>to be of equal width. 
+&nbsp;&nbsp;and display data which has already 
+&nbsp;&nbsp;been accumulated into class intervals, 
+&nbsp;&nbsp;i.e., already available histograms. 
+&nbsp;&nbsp;The data input to DAT1 thus have 
+&nbsp;&nbsp;percentage of total, or number of 
+&nbsp;&nbsp;occurrences values. In this case the 
+&nbsp;&nbsp;number of points in DAT1, NPTS, is 
+&nbsp;&nbsp;equal to the number of class intervals 
+&nbsp;&nbsp;(histogram bars), NCLASS. The NCLASS 
+&nbsp;&nbsp;class interval midpoints are loaded 
+&nbsp;&nbsp;into array CLASS. They do not have 
+&nbsp;&nbsp;to be of equal width. 
  3 This option is the same as option 
-&nbsp;<wbr>&nbsp;<wbr>IFLAG&nbsp;<wbr>=&nbsp;<wbr>2 except that two histograms 
-&nbsp;<wbr>&nbsp;<wbr>can be displayed for comparison 
-&nbsp;<wbr>&nbsp;<wbr>purposes. The first histogram is 
-&nbsp;<wbr>&nbsp;<wbr>loaded into DAT1(NPTS,1). The second 
-&nbsp;<wbr>&nbsp;<wbr>histogram is loaded into DAT1(NPTS,2). 
-&nbsp;<wbr>&nbsp;<wbr>The first histogram can partially 
-&nbsp;<wbr>&nbsp;<wbr>shade or obscure the second histogram 
-&nbsp;<wbr>&nbsp;<wbr>by the appropriate selection of the 
-&nbsp;<wbr>&nbsp;<wbr>SPAC and OVERLP options.&nbsp;<wbr>&nbsp;<wbr>Note that 
-&nbsp;<wbr>&nbsp;<wbr>NPTS&nbsp;<wbr>=&nbsp;<wbr>NCLASS when IFLAG&nbsp;<wbr>=&nbsp;<wbr>2 or 3.
+&nbsp;&nbsp;IFLAG&nbsp;=&nbsp;2 except that two histograms 
+&nbsp;&nbsp;can be displayed for comparison 
+&nbsp;&nbsp;purposes. The first histogram is 
+&nbsp;&nbsp;loaded into DAT1(NPTS,1). The second 
+&nbsp;&nbsp;histogram is loaded into DAT1(NPTS,2). 
+&nbsp;&nbsp;The first histogram can partially 
+&nbsp;&nbsp;shade or obscure the second histogram 
+&nbsp;&nbsp;by the appropriate selection of the 
+&nbsp;&nbsp;SPAC and OVERLP options.&nbsp;&nbsp;Note that 
+&nbsp;&nbsp;NPTS&nbsp;=&nbsp;NCLASS when IFLAG&nbsp;=&nbsp;2 or 3.
 </dd><dt>CLASS
 </dt><dd>Real array containing class values, dimensioned (NCLASS+1). This array has the following IFLAG dependencies: 
  IFLAG = 0 CLASS is not used. 
  IFLAG = 1 NCLASS+1 class interval end points 
-&nbsp;<wbr>&nbsp;<wbr>are loaded into array CLASS in a 
-&nbsp;<wbr>&nbsp;<wbr>monotonically increasing order.&nbsp;<wbr>&nbsp;<wbr>The 
-&nbsp;<wbr>&nbsp;<wbr>intervals need not be of equal width. 
+&nbsp;&nbsp;are loaded into array CLASS in a 
+&nbsp;&nbsp;monotonically increasing order.&nbsp;&nbsp;The 
+&nbsp;&nbsp;intervals need not be of equal width. 
  IFLAG = 2 NCLASS midpoint intervals are loaded 
-&nbsp;<wbr>&nbsp;<wbr>into array CLASS. They must be in 
-&nbsp;<wbr>&nbsp;<wbr>monotonically increasing order, but 
-&nbsp;<wbr>&nbsp;<wbr>need not be of equal widths. The 
-&nbsp;<wbr>&nbsp;<wbr>histogram bars will however be 
-&nbsp;<wbr>&nbsp;<wbr>displayed with equal widths. 
+&nbsp;&nbsp;into array CLASS. They must be in 
+&nbsp;&nbsp;monotonically increasing order, but 
+&nbsp;&nbsp;need not be of equal widths. The 
+&nbsp;&nbsp;histogram bars will however be 
+&nbsp;&nbsp;displayed with equal widths. 
  IFLAG = 3 Same as for IFLAG = 2.
 </dd><dt>NCLASS
 </dt><dd>Number of class intervals (histogram bars) specified. NCLASS must be .GE. 1.

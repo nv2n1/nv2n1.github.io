@@ -14,8 +14,7 @@ description: "vpGetMatrix – retrieve the contents of a transformation matrix"
 <p> vpResult</p>
 <dl>
 <dt> <code>vpGetMatrix(</code><i>vpc, matrix_code, matrix</i><code>)</code></dt>
-<dd>
-</dd><dd>vpContext *<i>vpc;</i></dd>
+<dd>vpContext *<i>vpc;</i></dd>
 <dd>int <i>matrix_code;</i></dd>
 <dd>vpMatrix4 <i>matrix;</i></dd></dl>
 <h2>Arguments</h2>

@@ -639,7 +639,7 @@ $boilerplate
 <dd>Determine if the current message is SPAM/UCE as determined by SpamAssassin. Compares the score of the message against the threshold score (see below) and returns true if it is. Uses <code>spam_assassin_check</code> below. </dd>
 <dt><code>spam_assassin_check([ $config_file ])</code></dt>
 <dd>This function returns a four-element list of the form ($hits, $required, $tests, $report). $hits is the &quot;score&quot; given to the message by SpamAssassin (higher score means more likely SPAM). $required is the number of hits required before SpamAssassin concludes that the message is SPAM. $tests is a comma-separated list of SpamAssassin test names, and $report is text detailing which tests triggered and their point score. This gives you insight into why SpamAssassin concluded that the message is SPAM. Uses <code>spam_assassin_status</code> below.<br/>
-&nbsp;<wbr>&nbsp;<wbr></dd>
+&nbsp;&nbsp;</dd>
 <dt><code>spam_assassin_status([ $config_file ])</code></dt>
 <dd>This function returns a Mail::SpamAssasin::PerMsgStatus object. Read the SpamAssassin documentation for details about this object. You are responsible for calling the <code>finish</code> method when you are done with it. Uses <code>spam_assassin_init</code> and <code>spam_assassin_mail</code> below. </dd>
 <dt><code>spam_assassin_init([ $config_file ])</code></dt>
@@ -666,38 +666,22 @@ $boilerplate
 <p> &quot;quarantine&quot; &#8211; a virus was detected; quarantine it. </p>
 <p> &quot;tempfail&quot; &#8211; something went wrong; tempfail the message. </p>
 <dt><code>message_contains_virus_trend()</code></dt>
-<dd>
-</dd><dt><code>message_contains_virus_nai()</code></dt>
-<dd>
-</dd><dt><code>message_contains_virus_bdc()</code></dt>
-<dd>
-</dd><dt><code>message_contains_virus_nvcc()</code></dt>
-<dd>
-</dd><dt><code>message_contains_virus_csav()</code></dt>
-<dd>
-</dd><dt><code>message_contains_virus_fsav()</code></dt>
-<dd>
-</dd><dt><code>message_contains_virus_hbedv()</code></dt>
-<dd>
-</dd><dt><code>message_contains_virus_vexira()</code></dt>
-<dd>
-</dd><dt><code>message_contains_virus_sophos()</code></dt>
-<dd>
-</dd><dt><code>message_contains_virus_clamav()</code></dt>
-<dd>
-</dd><dt><code>message_contains_virus_avp()</code></dt>
-<dd>
-</dd><dt><code>message_contains_virus_avp5()</code></dt>
-<dd>
-</dd><dt><code>message_contains_virus_fprot()</code></dt>
-<dd>
-</dd><dt><code>message_contains_virus_fpscan()</code></dt>
-<dd>
-</dd><dt><code>message_contains_virus_fprotd()</code></dt>
-<dd>
-</dd><dt><code>message_contains_virus_fprotd_v6()</code></dt>
-<dd>
-</dd><dt><code>message_contains_virus_nod32()</code></dt>
+<dt><code>message_contains_virus_nai()</code></dt>
+<dt><code>message_contains_virus_bdc()</code></dt>
+<dt><code>message_contains_virus_nvcc()</code></dt>
+<dt><code>message_contains_virus_csav()</code></dt>
+<dt><code>message_contains_virus_fsav()</code></dt>
+<dt><code>message_contains_virus_hbedv()</code></dt>
+<dt><code>message_contains_virus_vexira()</code></dt>
+<dt><code>message_contains_virus_sophos()</code></dt>
+<dt><code>message_contains_virus_clamav()</code></dt>
+<dt><code>message_contains_virus_avp()</code></dt>
+<dt><code>message_contains_virus_avp5()</code></dt>
+<dt><code>message_contains_virus_fprot()</code></dt>
+<dt><code>message_contains_virus_fpscan()</code></dt>
+<dt><code>message_contains_virus_fprotd()</code></dt>
+<dt><code>message_contains_virus_fprotd_v6()</code></dt>
+<dt><code>message_contains_virus_nod32()</code></dt>
 <dd>These functions should be called in <code>list context</code>. They use the indicated anti-virus software to scan the message for viruses. These functions are intended for use in filter_begin() to make an initial scan of the e-mail message. </dd>
 <p> The supported virus scanners are:</p>
 <dt><code>nai</code></dt>
@@ -732,36 +716,21 @@ $boilerplate
 <dt><code>entity_contains_virus($entity)</code></dt>
 <dd>This function runs the specified MIME::Entity through <i>every</i> installed virus-scanner and returns the scanner results. The return values are the same as for <code>message_contains_virus()</code>. </dd>
 <dt><code>entity_contains_virus_trend($entity)</code></dt>
-<dd>
-</dd><dt><code>entity_contains_virus_nai($entity)</code></dt>
-<dd>
-</dd><dt><code>entity_contains_virus_bdc($entity)</code></dt>
-<dd>
-</dd><dt><code>entity_contains_virus_nvcc($entity)</code></dt>
-<dd>
-</dd><dt><code>entity_contains_virus_csav($entity)</code></dt>
-<dd>
-</dd><dt><code>entity_contains_virus_fsav($entity)</code></dt>
-<dd>
-</dd><dt><code>entity_contains_virus_hbedv($entity)</code></dt>
-<dd>
-</dd><dt><code>entity_contains_virus_sophos($entity)</code></dt>
-<dd>
-</dd><dt><code>entity_contains_virus_clamav($entity)</code></dt>
-<dd>
-</dd><dt><code>entity_contains_virus_avp($entity)</code></dt>
-<dd>
-</dd><dt><code>entity_contains_virus_avp5($entity)</code></dt>
-<dd>
-</dd><dt><code>entity_contains_virus_fprot($entity)</code></dt>
-<dd>
-</dd><dt><code>entity_contains_virus_fpscan($entity)</code></dt>
-<dd>
-</dd><dt><code>entity_contains_virus_fprotd($entity)</code></dt>
-<dd>
-</dd><dt><code>entity_contains_virus_fprotd_v6($entity)</code></dt>
-<dd>
-</dd><dt><code>entity_contains_virus_nod32($entity)</code></dt>
+<dt><code>entity_contains_virus_nai($entity)</code></dt>
+<dt><code>entity_contains_virus_bdc($entity)</code></dt>
+<dt><code>entity_contains_virus_nvcc($entity)</code></dt>
+<dt><code>entity_contains_virus_csav($entity)</code></dt>
+<dt><code>entity_contains_virus_fsav($entity)</code></dt>
+<dt><code>entity_contains_virus_hbedv($entity)</code></dt>
+<dt><code>entity_contains_virus_sophos($entity)</code></dt>
+<dt><code>entity_contains_virus_clamav($entity)</code></dt>
+<dt><code>entity_contains_virus_avp($entity)</code></dt>
+<dt><code>entity_contains_virus_avp5($entity)</code></dt>
+<dt><code>entity_contains_virus_fprot($entity)</code></dt>
+<dt><code>entity_contains_virus_fpscan($entity)</code></dt>
+<dt><code>entity_contains_virus_fprotd($entity)</code></dt>
+<dt><code>entity_contains_virus_fprotd_v6($entity)</code></dt>
+<dt><code>entity_contains_virus_nod32($entity)</code></dt>
 <dd>These functions, meant to be called from filter(), are similar to the message_contains_virus functions except they scan only the current part. They should be called from list context, and their return values are as described for the message_contains_virus functions. </dd>
 <dt><code>entity_contains_virus_carrier_scan($entity[, $host])</code></dt>
 <dd>Connects to the specified host:port:local_or_nonlocal (default <code>$CSSHost</code>), where the Symantec CarrierScan Server daemon is expected to be listening. Return values are the same as the other entity_contains_virus functions. </dd>

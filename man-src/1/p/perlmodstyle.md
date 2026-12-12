@@ -5,6 +5,7 @@ name: "perlmodstyle"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlmodstyle/"
+description: "perlmodstyle - Perl module style guide"
 ---
 
 perlmodstyle - Perl module style guide 
@@ -299,25 +300,19 @@ $obj-&gt;do_something(undef, undef, undef, undef, undef, 1024);
  An INSTALL file should be included, and should contain simple installation instructions. When using ExtUtils::MakeMaker this will usually be:
 <dl>
 <dt>perl Makefile.PL
-</dt><dd>
-</dd><dt>make
-</dt><dd>
-</dd><dt>make test
-</dt><dd>
-</dd><dt>make install
-</dt><dd></dd></dl>
+</dt><dt>make
+</dt><dt>make test
+</dt><dt>make install
+</dt></dl>
  
 
  When using Module::Build, this will usually be:
 <dl>
 <dt>perl Build.PL
-</dt><dd>
-</dd><dt>perl Build
-</dt><dd>
-</dd><dt>perl Build test
-</dt><dd>
-</dd><dt>perl Build install
-</dt><dd></dd></dl>
+</dt><dt>perl Build
+</dt><dt>perl Build test
+</dt><dt>perl Build install
+</dt></dl>
  
 
  Release notes or changelogs should be produced for each release of your software describing user-visible changes to your module, in terms relevant to the user. 
@@ -434,7 +429,7 @@ our $VERSION = "1.12_01";
 </dd><dt>&lt;<a rel="nofollow" HREF="http://pause.perl.org/">http://pause.perl.org/</a>&gt;
 </dt><dd> Perl Authors Upload Server. Contains links to information for module authors.
 </dd><dt>Any good book on software engineering
-</dt><dd></dd></dl>
+</dt></dl>
 
 <h2>AUTHOR</h2>
 
@@ -443,26 +438,10 @@ our $VERSION = "1.12_01";
 
 
 <dt><a HREF="#lbAJ">BEFORE YOU START WRITING A MODULE</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAO">DESIGNING AND WRITING YOUR MODULE</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAU">DOCUMENTING YOUR MODULE</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAX">RELEASE CONSIDERATIONS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBD">COMMON PITFALLS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBH">SEE ALSO</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBI">AUTHOR</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAO">DESIGNING AND WRITING YOUR MODULE</a>
+</dt><dt><a HREF="#lbAU">DOCUMENTING YOUR MODULE</a>
+</dt><dt><a HREF="#lbAX">RELEASE CONSIDERATIONS</a>
+</dt><dt><a HREF="#lbBD">COMMON PITFALLS</a>
+</dt><dt><a HREF="#lbBH">SEE ALSO</a>
+</dt><dt><a HREF="#lbBI">AUTHOR</a>
+</dt></dl>

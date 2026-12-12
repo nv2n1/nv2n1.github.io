@@ -10,47 +10,47 @@ description: "mv – move (rename) files"
 
 <p> mv &#8211; move (rename) files </p>
 <h2>SYNOPSIS</h2>
-<p> <code>mv</code> [<i>,OPTION/</i>]&#8230; [<i>,-T/</i>] <i>,SOURCE DEST/</i><br/>
- <code>mv</code> [<i>,OPTION/</i>]&#8230; <i>,SOURCE/</i>&#8230; <i>,DIRECTORY/</i><br/>
- <code>mv</code> [<i>,OPTION/</i>]&#8230; <i>,-t DIRECTORY SOURCE/</i>&#8230;</p>
+<p> <code>mv</code> [<i>OPTION</i>]&#8230; [<i>-T</i>] <i>SOURCE DEST</i><br/>
+ <code>mv</code> [<i>OPTION</i>]&#8230; <i>SOURCE</i>&#8230; <i>DIRECTORY</i><br/>
+ <code>mv</code> [<i>OPTION</i>]&#8230; <i>-t DIRECTORY SOURCE</i>&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Rename SOURCE to DEST, or move SOURCE(s) to DIRECTORY. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>&#8211;backup</code>[=<i>,CONTROL/</i>]</dt>
+<dt><code>--backup</code>[=<i>CONTROL</i>]</dt>
 <dd> make a backup of each existing destination file</dd>
 <dt><code>-b</code></dt>
-<dd> like <code>&#8211;backup</code> but does not accept an argument</dd>
-<dt><code>-f</code>, <code>&#8211;force</code></dt>
+<dd> like <code>--backup</code> but does not accept an argument</dd>
+<dt><code>-f</code>, <code>--force</code></dt>
 <dd> do not prompt before overwriting</dd>
-<dt><code>-i</code>, <code>&#8211;interactive</code></dt>
+<dt><code>-i</code>, <code>--interactive</code></dt>
 <dd> prompt before overwrite</dd>
-<dt><code>-n</code>, <code>&#8211;no-clobber</code></dt>
+<dt><code>-n</code>, <code>--no-clobber</code></dt>
 <dd> do not overwrite an existing file</dd></dl>
 <p> If you specify more than one of <code>-i</code>, <code>-f</code>, <code>-n</code>, only the final one takes effect.</p>
 <dl>
-<dt><code>&#8211;strip-trailing-slashes</code></dt>
+<dt><code>--strip-trailing-slashes</code></dt>
 <dd> remove any trailing slashes from each SOURCE argument</dd>
-<dt><code>-S</code>, <code>&#8211;suffix</code>=<i>,SUFFIX/</i></dt>
+<dt><code>-S</code>, <code>--suffix</code>=<i>SUFFIX</i></dt>
 <dd> override the usual backup suffix</dd>
-<dt><code>-t</code>, <code>&#8211;target-directory</code>=<i>,DIRECTORY/</i></dt>
+<dt><code>-t</code>, <code>--target-directory</code>=<i>DIRECTORY</i></dt>
 <dd> move all SOURCE arguments into DIRECTORY</dd>
-<dt><code>-T</code>, <code>&#8211;no-target-directory</code></dt>
+<dt><code>-T</code>, <code>--no-target-directory</code></dt>
 <dd> treat DEST as a normal file</dd>
-<dt><code>-u</code>, <code>&#8211;update</code></dt>
+<dt><code>-u</code>, <code>--update</code></dt>
 <dd> move only when the SOURCE file is newer than the destination file or when the destination file is missing</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> explain what is being done</dd>
-<dt><code>-Z</code>, <code>&#8211;context</code></dt>
+<dt><code>-Z</code>, <code>--context</code></dt>
 <dd> set SELinux security context of destination file to default type</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
-<p> The backup suffix is &#8216;~&#8217;, unless set with <code>&#8211;suffix</code> or SIMPLE_BACKUP_SUFFIX. The version control method may be selected via the <code>&#8211;backup</code> option or through the VERSION_CONTROL environment variable. Here are the values:</p>
+<p> The backup suffix is &#8216;~&#8217;, unless set with <code>--suffix</code> or SIMPLE_BACKUP_SUFFIX. The version control method may be selected via the <code>--backup</code> option or through the VERSION_CONTROL environment variable. Here are the values:</p>
 <dl>
 <dt>none, off</dt>
-<dd> never make backups (even if <code>&#8211;backup</code> is given)</dd>
+<dd> never make backups (even if <code>--backup</code> is given)</dd>
 <dt>numbered, t</dt>
 <dd> make numbered backups</dd>
 <dt>existing, nil</dt>

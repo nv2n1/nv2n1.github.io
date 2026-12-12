@@ -13,7 +13,7 @@ description: "foomatic-rip – Universal print filter/RIP wrapper"
 <h3>General Options:</h3>
 <p> <code>foomatic-rip</code>&nbsp;<code>[-v]&nbsp;[-q]</code><i>&nbsp;&lt;mode-specific options&gt;</i> </p>
 <h3>Spooler-less printing filter:</h3>
-<p> <code>foomatic-rip</code>&nbsp;<code>[-P</code><i>&nbsp;&lt;printer&gt;</i><code>&nbsp;</code> | &nbsp;<code>&#8211;ppd</code> &nbsp;<i>&lt;ppdfile&gt;</i> <code>]</code> &nbsp;[<code>-J</code>&nbsp;<i>&lt;jobtitle&gt;</i> ] [<code>-o</code> &nbsp;<i>&lt;option&gt;</i><code>=</code><i>&lt;value&gt;</i> &nbsp;[&#8230;]] &nbsp;<code>[</code><i>&lt;files&gt;</i><code>]</code> </p>
+<p> <code>foomatic-rip</code>&nbsp;<code>[-P</code><i>&nbsp;&lt;printer&gt;</i><code>&nbsp;</code> | &nbsp;<code>--ppd</code> &nbsp;<i>&lt;ppdfile&gt;</i> <code>]</code> &nbsp;[<code>-J</code>&nbsp;<i>&lt;jobtitle&gt;</i> ] [<code>-o</code> &nbsp;<i>&lt;option&gt;</i><code>=</code><i>&lt;value&gt;</i> &nbsp;[&#8230;]] &nbsp;<code>[</code><i>&lt;files&gt;</i><code>]</code> </p>
 <h3>CUPS filter:</h3>
 <p> <code>foomatic-rip</code>&nbsp;<i>&lt;jobid&gt;</i><i>&nbsp;&lt;user&gt;</i><code>&nbsp;</code><i>&lt;jobtitle&gt;</i><i>&nbsp;&lt;numcopies&gt;</i><code>&nbsp;</code><i>&lt;options&gt;</i><i>&nbsp;</i><code>[</code><i>&lt;file&gt;</i><code>]</code> </p>
 <h2>DESCRIPTION</h2>
@@ -39,7 +39,7 @@ description: "foomatic-rip – Universal print filter/RIP wrapper"
 <dd> quiet mode &#8211; minimal information output </dd>
 <dt><code>-P</code><i>&nbsp;&lt;printer&gt;</i></dt>
 <dd> <i>&lt;printer&gt;</i> is the configured printer which should be used for this job. </dd>
-<dt><code>&#8211;ppd</code><i>&nbsp;&lt;ppdfile&gt;</i></dt>
+<dt><code>--ppd</code><i>&nbsp;&lt;ppdfile&gt;</i></dt>
 <dd> The PPD file <i>&lt;ppdfile&gt;</i> should be applied for processing this job.</dd>
 <dt><code>-o</code><i>&nbsp;&lt;option&gt;</i><code>=</code><i>&lt;value&gt;</i></dt>
 <dd> Option settings for this job.</dd>
@@ -70,7 +70,7 @@ Character Replacement-- -- -- -- -- -- -- -- -- -- -
 <p> The file <code>/etc/cups/foomatic-rip.conf</code> or if it is not readable the file <code>/etc/foomatic/filter.conf</code> is read whenever foomatic-rip is executed. It allows one to configure the behavior of foomatic-rip as follows (lines beginning with <code>#</code> are comments and therefore get ignored): </p>
 <dl>
 <dt><code>debug: 0|1</code></dt>
-<dd> Turns on (<code>1</code>) or off (<code>0</code>) the debug mode. This is equivalent to supplying the <code>&#8211;debug</code> command line option. Default setting is <code>0</code>. </dd>
+<dd> Turns on (<code>1</code>) or off (<code>0</code>) the debug mode. This is equivalent to supplying the <code>--debug</code> command line option. Default setting is <code>0</code>. </dd>
 <dt><code>echo:</code><i>&nbsp;[&lt;path&gt;/]&lt;executable&gt;</i></dt>
 <dd> Sets the path to an <code><a href="/docs/linux/man/1-echo/">echo</a>(1)</code> executable which supports <code>-n</code>. </dd>
 <dt><code>gspath:</code><i>&nbsp;[&lt;path&gt;/]&lt;executable&gt;</i></dt>
@@ -85,13 +85,11 @@ Character Replacement-- -- -- -- -- -- -- -- -- -- -
 <h2>FILES</h2>
 <dl>
 <dt>/etc/cups/ppd/&lt;printer&gt;.ppd</dt>
-<dd>
-</dd><dt>/etc/direct/&lt;printer&gt;.ppd</dt>
+<dt>/etc/direct/&lt;printer&gt;.ppd</dt>
 <dd>
 <p> The PPD files of the currently defined printers </p>
 </dd><dt>/etc/cups/foomatic-rip.conf</dt>
-<dd>
-</dd><dt>/etc/foomatic/filter.conf</dt>
+<dt>/etc/foomatic/filter.conf</dt>
 <dd>
 <p> Configuration file for foomatic-rip </p>
 </dd></dl>

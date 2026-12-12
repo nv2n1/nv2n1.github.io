@@ -30,7 +30,7 @@ description: "slarrd.f –"
  See W. Kahan &quot;Accurate Eigenvalues of a Symmetric Tridiagonal
  Matrix&quot;, Report CS41, Computer Science Dept., Stanford
  University, July 21, 1966.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>RANGE</i> </dd>
@@ -178,7 +178,7 @@ description: "slarrd.f –"
  floating-point arithmetic.
  Cure: Increase the PARAMETER &quot;FUDGE&quot;,
  recompile, and try again.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Internal Parameters: </code></p>
 <dl>
 <dd>
@@ -193,12 +193,12 @@ description: "slarrd.f –"
 <p> <code>Contributors: </code></p>
 <dl>
 <dd>W. Kahan, University of California, Berkeley, USA </dd>
-<p>&nbsp;<wbr>Beresford Parlett, University of California, Berkeley, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Jim Demmel, University of California, Berkeley, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Inderjit Dhillon, University of Texas, Austin, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Osni Marques, LBNL/NERSC, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Christof Voemel, University of California, Berkeley, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;Beresford Parlett, University of California, Berkeley, USA&nbsp; </p>
+<p>&nbsp;Jim Demmel, University of California, Berkeley, USA&nbsp; </p>
+<p>&nbsp;Inderjit Dhillon, University of Texas, Austin, USA&nbsp; </p>
+<p>&nbsp;Osni Marques, LBNL/NERSC, USA&nbsp; </p>
+<p>&nbsp;Christof Voemel, University of California, Berkeley, USA&nbsp; </p>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

@@ -16,8 +16,7 @@ description: "gsel_norm_tran (Select normalization transformation) – selects a
 <dt>tran_num</dt>
 <dd>(Input) &#8211; A normalization transformation number. The number of available transformations is implementation specific. In the case of NCAR GKS-0A, two normalization transformations are provided: </dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>0</dt>
 <dd>Selects the identity transformation in which both the window and viewport have the range of 0. to 1. in both coordinate directions. This is the default. </dd>
 <dt>1</dt>

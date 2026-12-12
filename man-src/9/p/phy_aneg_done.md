@@ -4,6 +4,7 @@ name: "phy_aneg_done"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_aneg_done/"
+description: "phy_aneg_done - return auto-negotiation status"
 ---
 
 phy_aneg_done - return auto-negotiation status
@@ -15,7 +16,7 @@ phy_aneg_done - return auto-negotiation status
 <h2>Arguments</h2>
 
 <i>phydev</i>
-<dl><dd></dd><dd>target phy_device struct</dd></dl>
+<dl><dd>target phy_device struct</dd></dl>
 
 <h2>Description</h2>
 

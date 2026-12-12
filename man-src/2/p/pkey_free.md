@@ -35,8 +35,7 @@ int pkey_free(int pkey);
 <dd> <i>pkey</i>, <i>flags</i>, or <i>access_rights</i> is invalid.</dd>
 <dt><code>ENOSPC</code></dt>
 <dd> (<code>pkey_alloc</code>()) All protection keys available for the current process have been allocated. The number of keys available is architecture-specific and implementation-specific and may be reduced by kernel-internal use of certain keys. There are currently 15 keys available to user programs on x86.</dd>
-<dt>
-</dt><dd> This error will also be returned if the processor or operating system does not support protection keys. Applications should always be prepared to handle this error, since factors outside of the application&#8217;s control can reduce the number of available pkeys.</dd></dl>
+<dd> This error will also be returned if the processor or operating system does not support protection keys. Applications should always be prepared to handle this error, since factors outside of the application&#8217;s control can reduce the number of available pkeys.</dd></dl>
 <h2>VERSIONS</h2>
 <p> <code>pkey_alloc</code>() and <code>pkey_free</code>() were added to Linux in kernel 4.9; library support was added in glibc 2.27.</p>
 <h2>CONFORMING TO</h2>

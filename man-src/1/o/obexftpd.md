@@ -17,25 +17,25 @@ description: "obexftpd – Mobile Equipment file transfer server"
 <p> The ordering of options is important. The first transport option will start the server. Use basedir and verbose options prior to any transport. See <code>EXAMPLES</code></p>
 <h3>TRANSPORT OPTIONS</h3>
 <dl>
-<dt><code>-i</code>, <code>&#8211;irda</code></dt>
+<dt><code>-i</code>, <code>--irda</code></dt>
 <dd> Acceopt connections using the IrDA protocol.</dd>
-<dt><code>-b</code>, <code>&#8211;bluetooth</code></dt>
+<dt><code>-b</code>, <code>--bluetooth</code></dt>
 <dd> Accept connections via bluetooth.</dd>
-<dt><code>-t</code> <i>device</i>, <code>&#8211;tty</code> <i>device</i></dt>
+<dt><code>-t</code> <i>device</i>, <code>--tty</code> <i>device</i></dt>
 <dd> Accept connections from this tty device. NOT WORKING!</dd>
-<dt><code>-n</code> <i>host</i>, <code>&#8211;network</code> <i>host</i></dt>
+<dt><code>-n</code> <i>host</i>, <code>--network</code> <i>host</i></dt>
 <dd> Accept connections from the network to this port.</dd></dl>
 <h3>SETTING THE FILE PATH</h3>
 <dl>
-<dt><code>-c</code> <i>folder</i>, <code>&#8211;chdir</code> <i>folder</i></dt>
+<dt><code>-c</code> <i>folder</i>, <code>--chdir</code> <i>folder</i></dt>
 <dd> Set the base directory for the server.</dd></dl>
 <h3>VERSION INFORMATION AND HELP</h3>
 <dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Be verbose and give some additional infos.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Print version string and exit.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code>, <code>&#8211;usage</code></dt>
+<dt><code>-h</code>, <code>--help</code>, <code>--usage</code></dt>
 <dd> Print short usage instructions.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>

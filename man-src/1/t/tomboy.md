@@ -21,27 +21,27 @@ description: "tomboy – A simple note-taking application for Gnome"
 <h2>OPTIONS</h2>
 <p> The program follows the usual GNU command line syntax, with options starting with two dashes (`&#8211;&#8216;). A summary of options are included below.</p>
 <dl>
-<dt><code>&#8211;new-note</code></dt>
+<dt><code>--new-note</code></dt>
 <dd> Create and display a new note.</dd>
-<dt><code>&#8211;new-note TITLE</code></dt>
+<dt><code>--new-note TITLE</code></dt>
 <dd> Create and display a new note with the title given.</dd>
-<dt><code>&#8211;open-note TITLE/URL</code></dt>
+<dt><code>--open-note TITLE/URL</code></dt>
 <dd> Display the existing note matching TITLE or URL.</dd>
-<dt><code>&#8211;note-path [PATH]</code></dt>
+<dt><code>--note-path [PATH]</code></dt>
 <dd> Load/store note data in this directory.</dd>
-<dt><code>&#8211;start-here</code></dt>
+<dt><code>--start-here</code></dt>
 <dd> Display the &quot;Start Here&quot; note.</dd>
-<dt><code>&#8211;panel-applet</code></dt>
+<dt><code>--panel-applet</code></dt>
 <dd> Launches Tomboy as a panel applet. This feature is not meant for users, but must be utilized only by gnome-panel.</dd>
-<dt><code>&#8211;search TEXT</code></dt>
+<dt><code>--search TEXT</code></dt>
 <dd> Searches notes for the specified TEXT and opens the Search All Notes window with the search text</dd>
-<dt><code>&#8211;highlight-search TEXT</code></dt>
+<dt><code>--highlight-search TEXT</code></dt>
 <dd> Search and highlight TEXT in the opened note.</dd>
-<dt><code>&#8211;help<tt>&nbsp;<wbr>&nbsp;<wbr></tt></code></dt>
+<dt><code>--help<tt>&nbsp;&nbsp;</tt></code></dt>
 <dd> Show summary of options.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Show version of program.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Turn on debugging output. </dd>
 </dl>
 <h2>GCONF SETTINGS</h2>

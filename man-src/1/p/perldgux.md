@@ -5,6 +5,7 @@ name: "perldgux"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perldgux/"
+description: "perldgux - Perl under DG/UX."
 ---
 
 perldgux - Perl under DG/UX. 
@@ -83,6 +84,5 @@ perldgux - Perl under DG/UX.
 
 
 <dt><a HREF="#lbAJ">AUTHOR</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAK">SEE ALSO</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAK">SEE ALSO</a>
+</dt></dl>

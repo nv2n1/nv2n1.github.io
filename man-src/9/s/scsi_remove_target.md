@@ -13,8 +13,7 @@ description: "scsi_remove_target – try to remove a target and all its devices"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>generic starget or parent of generic stargets to be removed</dd></dl>
+<dd>generic starget or parent of generic stargets to be removed</dd></dl>
 <h2>Note</h2>
 <p>This is slightly racy. It is possible that if the user requests the addition of another device then the target won&#8217;t be removed.</p>
 <h2>Authors</h2>

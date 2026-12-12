@@ -32,9 +32,9 @@ If these functions fail to meet the postcondition (lock is locked by the calling
 <h2>Parameters</h2>
 <p>lock &#8211; an object of type Lock that meets the requirements of BasicLockable, which must be locked by the current thread<br/>
 timeout_time &#8211; an object of type std::chrono::time_point representing the time when to stop waiting<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;predicate which returns false if the waiting should be continued.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;predicate which returns false if the waiting should be continued.<br/>
 pred &#8211; The signature of the predicate function should be equivalent to the following:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;bool pred();</p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;bool pred();</p>
 <h2>Return value</h2>
 <p>1) std::cv_status::timeout if the absolute timeout specified by timeout_time was reached, std::cv_status::no_timeout overwise.<br/>
 2) false if the predicate pred still evaluates to false after the timeout_time timeout expired, otherwise true. If the timeout had already expired, evaluates and returns the result of pred. </p>
@@ -91,13 +91,13 @@ int main()
 }
 </code></pre>
 <h2>Possible output:</h2>
-<p>&nbsp;<wbr>&nbsp;Thread 1 timed out. i == 0<br/>
-&nbsp;<wbr>&nbsp;Notifying&#8230;<br/>
-&nbsp;<wbr>&nbsp;Thread 2 timed out. i == 0<br/>
-&nbsp;<wbr>&nbsp;Notifying again&#8230;<br/>
-&nbsp;<wbr>&nbsp;Thread 3 finished waiting. i == 1</p>
+<p>&nbsp;&nbsp;Thread 1 timed out. i == 0<br/>
+&nbsp;&nbsp;Notifying&#8230;<br/>
+&nbsp;&nbsp;Thread 2 timed out. i == 0<br/>
+&nbsp;&nbsp;Notifying again&#8230;<br/>
+&nbsp;&nbsp;Thread 3 finished waiting. i == 1</p>
 <h2>See also</h2>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;blocks the current thread until the condition variable is woken up<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;blocks the current thread until the condition variable is woken up<br/>
 wait <i>(public member function)</i><br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;blocks the current thread until the condition variable is woken up or after the specified timeout duration<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;blocks the current thread until the condition variable is woken up or after the specified timeout duration<br/>
 wait_for <i>(public member function)</i> </p>

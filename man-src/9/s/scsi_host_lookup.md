@@ -13,8 +13,7 @@ description: "scsi_host_lookup – get a reference to a Scsi_Host by host no"
 <h2>Arguments</h2>
 <p><i>hostnum</i></p>
 <dl>
-<dd>
-</dd><dd>host number to locate</dd></dl>
+<dd>host number to locate</dd></dl>
 <h2>Description</h2>
 <p>Return value: A pointer to located Scsi_Host or NULL. </p>
 <p> The caller must do a <code>scsi_host_put</code> to drop the reference that <code>scsi_host_get</code> took. The <code>put_device</code> below dropped the reference from <code>class_find_device</code>.</p>

@@ -13,8 +13,7 @@ description: "usb_composite_setup_continue – Continue with the control transfe
 <h2>Arguments</h2>
 <p><i>cdev</i></p>
 <dl>
-<dd>
-</dd><dd>the composite device who&#8217;s control transfer was kept waiting</dd></dl>
+<dd>the composite device who&#8217;s control transfer was kept waiting</dd></dl>
 <h2>Description</h2>
 <p>This function must be called by the USB function driver to continue with the control transfer&#8217;s data/status stage in case it had requested to delay the data/status stages. A USB function&#8217;s setup handler (e.g. <code>set_alt</code>) can request the composite framework to delay the setup request&#8217;s data/status stages by returning USB_GADGET_DELAYED_STATUS.</p>
 <h2>Author</h2>

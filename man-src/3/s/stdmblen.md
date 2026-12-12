@@ -4,6 +4,7 @@ name: "stdmblen"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdmblen/"
+description: "std::mblen - std::mblen"
 ---
 
 std::mblen - std::mblen
@@ -68,11 +69,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;zß水 is 10 bytes, but only 4 characters
+&nbsp;&nbsp;zß水 is 10 bytes, but only 4 characters
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts the next multibyte character to wide character 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts the next multibyte character to wide character 
 mbtowc <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the number of bytes in the next multibyte character, given state 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the number of bytes in the next multibyte character, given state 
 mbrlen <i>(function)</i> 

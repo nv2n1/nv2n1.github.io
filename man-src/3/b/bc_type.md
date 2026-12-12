@@ -45,7 +45,6 @@ Operator operator-(const Operator &amp;, const Operator &amp;);
 </code></pre>
 <p> <code>Possible enhancements</code></p>
 <dl>
-<dt>
-</dt><dd> add Richardson extrapolation</dd></dl>
+<dd> add Richardson extrapolation</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for QuantLib from the source code. </p>

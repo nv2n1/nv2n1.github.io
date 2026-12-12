@@ -13,8 +13,7 @@ description: "irq_chip_set_vcpu_affinity_parent – Set vcpu affinity on the par
 <h2>Arguments</h2>
 <p><i>data</i></p>
 <dl>
-<dd>
-</dd><dd>Pointer to interrupt specific data</dd></dl>
+<dd>Pointer to interrupt specific data</dd></dl>
 <p> <i>vcpu_info</i></p>
 <dl>
 <dd>The vcpu affinity information</dd></dl>

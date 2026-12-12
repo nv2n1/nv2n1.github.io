@@ -4,6 +4,7 @@ name: "stdchronomonth_daymonth_day"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronomonth_daymonth_day/"
+description: "std::chrono::month_day::month_day - std::chrono::month_day::month_day"
 ---
 
 std::chrono::month_day::month_day - std::chrono::month_day::month_day
@@ -25,5 +26,5 @@ A more convenient way to construct a month_day is with operator/, e.g., std::chr
 <h2>See also</h2>
 
 operator/ conventional syntax for Gregorian calendar date creation 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 (C++20) 

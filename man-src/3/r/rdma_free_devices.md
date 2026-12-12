@@ -4,6 +4,7 @@ name: "rdma_free_devices"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-rdma_free_devices/"
+description: "rdma_free_devices - Frees the list of devices returned by rdma_get_devices."
 ---
 
 rdma_free_devices - Frees the list of devices returned by rdma_get_devices.

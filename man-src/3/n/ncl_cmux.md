@@ -4,6 +4,7 @@ name: "ncl_cmux"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_cmux/"
+description: "CMUX - Converts from metacode coordinates to user coordinates."
 ---
 
 CMUX - Converts from metacode coordinates to user coordinates.

@@ -4,6 +4,7 @@ name: "xdr_terminate_string"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xdr_terminate_string/"
+description: "xdr_terminate_string - '\\0'-terminate a string residing in an xdr_buf"
 ---
 
 xdr_terminate_string - '\0'-terminate a string residing in an xdr_buf
@@ -15,7 +16,7 @@ xdr_terminate_string - '\0'-terminate a string residing in an xdr_buf
 <h2>Arguments</h2>
 
 <i>buf</i>
-<dl><dd></dd><dd>XDR buffer where string resides</dd></dl>
+<dl><dd>XDR buffer where string resides</dd></dl>
  
 
  <i>len</i>

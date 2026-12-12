@@ -15,10 +15,10 @@ description: "pagesize – Print supported system page sizes"
 <p> The pagesize utility prints the page sizes of a page of memory in bytes, as returned by getpagesizes(3). This is useful when creating portable shell scripts, configuring huge page pools with hugeadm or launching applications to use huge pages with hugectl. </p>
 <p> If no parameters are specified, <code>pagesize</code> prints the system base page size as returned by <code>getpagesize()</code>. The following parameters affect what other pagesizes are displayed. </p>
 <dl>
-<dt><code>&#8211;huge-only, -H</code></dt>
+<dt><code>--huge-only, -H</code></dt>
 <dd>
 <p> Display all huge pages supported by the system as returned by <code>gethugepagesizes()</code>. </p>
-</dd><dt><code>&#8211;all, -a</code></dt>
+</dd><dt><code>--all, -a</code></dt>
 <dd>
 <p> Display all page sizes supported by the system. </p>
 </dd></dl>

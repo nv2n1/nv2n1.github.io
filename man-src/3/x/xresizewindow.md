@@ -28,12 +28,10 @@ description: "XConfigureWindow, XMoveWindow, XResizeWindow, XMoveResizeWindow, X
 <dt><i>width</i></dt>
 <dd>Specifies the width of the window border.</dd>
 <dt><i>width</i></dt>
-<dd>
-</dd><dt><i>height</i></dt>
+<dt><i>height</i></dt>
 <dd>Specify the width and height, which are the interior dimensions of the window.</dd>
 <dt><i>x</i></dt>
-<dd>
-</dd><dt><i>y</i></dt>
+<dt><i>y</i></dt>
 <dd>Specify the x and y coordinates, which define the new location of the top-left pixel of the window&#8217;s border or the window itself if it has no border or define the new position of the window relative to its parent.</dd></dl>
 <h2>Description</h2>
 <p>The <code>XConfigureWindow</code> function uses the values specified in the <code>XWindowChanges</code> structure to reconfigure a window&#8217;s size, position, border, and stacking order. Values not specified are taken from the existing geometry of the window. </p>
@@ -99,11 +97,11 @@ description: "XConfigureWindow, XMoveWindow, XResizeWindow, XMoveResizeWindow, X
 </table>
 <p> /* Values */ </p>
 <p> typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int x, y;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int width, height;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int border_width;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Window sibling;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int stack_mode; } XWindowChanges; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int x, y;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int width, height;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int border_width;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Window sibling;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;int stack_mode; } XWindowChanges; </p>
 <p> The x and y members are used to set the window&#8217;s x and y coordinates, which are relative to the parent&#8217;s origin and indicate the position of the upper-left outer corner of the window. The width and height members are used to set the inside size of the window, not including the border, and must be nonzero, or a <code>BadValue</code> error results. Attempts to configure a root window have no effect. </p>
 <p> The border_width member is used to set the width of the border in pixels. Note that setting just the border width leaves the outer-left corner of the window in a fixed position but moves the absolute position of the window&#8217;s origin. If you attempt to set the border-width attribute of an <code>InputOnly</code> window nonzero, a <code>BadMatch</code> error results. </p>
 <p> The sibling member is used to set the sibling window for stacking operations. The stack_mode member is used to set how the window is to be restacked and can be set to <code>Above</code>, <code>Below</code>, <code>TopIf</code>, <code>BottomIf</code>, or <code>Opposite</code>.</p>

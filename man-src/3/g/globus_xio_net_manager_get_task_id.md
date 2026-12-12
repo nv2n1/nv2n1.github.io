@@ -18,7 +18,7 @@ description: "Globus XIO Net Manager Driver –"
 <p>Net Manager XIO Driver. </p>
 <p> The Globus XIO Network Manager Driver interfaces with the globus_net_manager library to integrate network manager functionality within the globus_xio network stack. The list of network managers and their options are configured by calling the GLOBUS_XIO_SET_STRING_OPTIONS attr_cntl with a string of attributes. The attribute names &#8216;task-id&#8217;, &#8216;service&#8217;, and &#8216;manager&#8217; are handled by this driver. Other attributes are interpreted as the attributes to pass on the most recently parsed value of the &#8216;manager&#8217; attribute. For example: </p>
 <pre>manager=first;arg=foo;another-arg=bar;manager=second;yet-another=baz</pre>
-<p>&nbsp;<wbr>will create a&nbsp;<wbr><code>context&nbsp;<wbr></code>&nbsp;<wbr>containing the network managers&nbsp;<wbr>&#8216;first&#8217;&nbsp;<wbr>and&nbsp;<wbr>&#8216;second&#8217;. It will synthesize&nbsp;<wbr><code>network manager attributes&nbsp;<wbr></code>&nbsp;<wbr>(scope, name, value)&nbsp;<wbr>containing: </p>
+<p>&nbsp;will create a&nbsp;<code>context&nbsp;</code>&nbsp;containing the network managers&nbsp;&#8216;first&#8217;&nbsp;and&nbsp;&#8216;second&#8217;. It will synthesize&nbsp;<code>network manager attributes&nbsp;</code>&nbsp;(scope, name, value)&nbsp;containing: </p>
 <p> (first, arg, foo) </p>
 <p> (first, another-arg, bar) </p>
 <p> (second, yet-another, baz) </p>

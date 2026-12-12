@@ -27,8 +27,7 @@ description: "shrinkfile – shrink a file on a line boundary"
 <h2>EXAMPLES</h2>
 <p> Example usage: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shrinkfile -s 4m curds
 shrinkfile -s 1g -v whey

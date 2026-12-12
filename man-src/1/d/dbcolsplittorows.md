@@ -17,27 +17,27 @@ description: "dbcolsplittorows – split an existing column into multiple new ro
 <p> When a null value is given, empty fields at the beginning and end of lines are suppressed (like perl split). Unlike perl, if ALL fields are empty, we generate one (and not zero) empty fields.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-C S</code> or <code>&#8211;element-separator S</code></dt>
+<dt><code>-C S</code> or <code>--element-separator S</code></dt>
 <dd> Specify the separator used to split columns. (Defaults to a single underscore.)</dd>
-<dt><code>-E</code> or <code>&#8211;enumerate</code></dt>
+<dt><code>-E</code> or <code>--enumerate</code></dt>
 <dd> Enumerate output columns: rather than assuming the column name uses the element separator, we keep it whole and fill in with indexes starting from 0.</dd>
-<dt><code>-N</code> or <code>&#8211;new-name</code> N</dt>
+<dt><code>-N</code> or <code>--new-name</code> N</dt>
 <dd> Name the new column N for enumeration. Defaults to <tt>&quot;index&quot;</tt>.</dd>
-<dt><code>-e E</code> or <code>&#8211;empty E</code></dt>
+<dt><code>-e E</code> or <code>--empty E</code></dt>
 <dd> give value E as the value for empty (null) records</dd></dl>
 <p> This module also supports the standard fsdb options:</p>
 <dl>
 <dt><code>-d</code></dt>
 <dd> Enable debugging output.</dd>
-<dt><code>-i</code> or <code>&#8211;input</code> InputSource</dt>
+<dt><code>-i</code> or <code>--input</code> InputSource</dt>
 <dd> Read from InputSource, typically a file name, or <tt>&quot;-&quot;</tt> for standard input, or (if in Perl) a IO::Handle, Fsdb::IO or Fsdb::BoundedQueue objects.</dd>
-<dt><code>-o</code> or <code>&#8211;output</code> OutputDestination</dt>
+<dt><code>-o</code> or <code>--output</code> OutputDestination</dt>
 <dd> Write to OutputDestination, typically a file name, or <tt>&quot;-&quot;</tt> for standard output, or (if in Perl) a IO::Handle, Fsdb::IO or Fsdb::BoundedQueue objects.</dd>
-<dt><code>&#8211;autorun</code> or <code>&#8211;noautorun</code></dt>
+<dt><code>--autorun</code> or <code>--noautorun</code></dt>
 <dd> By default, programs process automatically, but Fsdb::Filter objects in Perl do not run until you invoke the <i>run()</i> method. The <tt>&quot;--(no)autorun&quot;</tt> option controls that behavior within Perl.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show help.</dd>
-<dt><code>&#8211;man</code></dt>
+<dt><code>--man</code></dt>
 <dd> Show full manual.</dd></dl>
 <h2>SAMPLE USAGE</h2>
 <h3>Input:</h3>

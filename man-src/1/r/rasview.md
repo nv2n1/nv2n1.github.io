@@ -10,7 +10,7 @@ description: "rasview – Raster file previewer for the X Window System."
 
 <p> rasview &#8211; Raster file previewer for the X Window System.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>rasview</code> [ <code>-toolkitoption</code><i> &#8230;</i> ] [ <code>-ifmt</code><i> format</i> ] [ <code>-movie</code> ] [ <code>-pal</code><i> palette_file</i> ] [ <code>-quiet</code> ] [ <code>-Version</code> ] [ <i>file.ext</i> | <code>&#8211;</code> ] </p>
+<p> <code>rasview</code> [ <code>-toolkitoption</code><i> &#8230;</i> ] [ <code>-ifmt</code><i> format</i> ] [ <code>-movie</code> ] [ <code>-pal</code><i> palette_file</i> ] [ <code>-quiet</code> ] [ <code>-Version</code> ] [ <i>file.ext</i> | <code>--</code> ] </p>
 <h2>DESCRIPTION</h2>
 <p> <code>rasview</code> displays raster imagery from a file into an X window. By default rasview determines the format of an image file by looking at its file name extension. For example, an xwd (X11 Window Dump) file might be named <code>foo.xwd</code>. </p>
 <p> Raster image file formats come in a variety of flavors. <code>rasview</code> attempts to support 8-bit-indexed, and 24-bit-direct encodings of the image formats listed below. Similarly, only output devices with 8-bit or 24-bit depth are supported. <code>rasview </code> attempts to select an X11 Visual which best matches the encoding of the image file. A PseudoColor visual class is preferred for 8-bit-indexed imagery, while a DirectColor visual class is preferred for 24-bit-direct encoded imagery. In the case of 24-bit-direct encodings, if the output device only has 8-bit color the imagery is color-quantized down to 8 bits. </p>
@@ -25,13 +25,12 @@ description: "rasview – Raster file previewer for the X Window System."
 <dd> Normally when processing multi-image raster files, <code>rasview </code> waits for a mouse click before proceeding to the next frame. When this option is used <code>rasview</code> immediately advances the frame after <code>rasview</code> has completed drawing it.</dd>
 <dt><code>-pal</code><i> palette_file</i></dt>
 <dd> Use the color palette contained in the file <i>palette_file</i>. for displaying images. This palette will override the color palette stored with the image.</dd>
-<dt>
-</dt><dd> See <code>ras_palette(5NCARG)</code> for a description of palette file forats.</dd>
+<dd> See <code>ras_palette(5NCARG)</code> for a description of palette file forats.</dd>
 <dt><code>-quiet</code></dt>
 <dd> Operate in quiet mode.</dd>
 <dt><code>-Version</code></dt>
 <dd> Print the version number and then exit.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Read rasterfile from standard input (-ifmt option required).</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code>ctrans</code>(1NCARG), <code>rascat</code>(1NCARG), <code>ras_formats</code>(5NCARG), <code>ras_palette</code>(5NCARG), <code><a href="/docs/linux/man/1-xwd/">xwd</a></code>(1), <code><a href="/docs/linux/man/1-xwud/">xwud</a></code>(1) <code>X11</code>(7) </p>

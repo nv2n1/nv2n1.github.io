@@ -22,13 +22,13 @@ description: "drmaa_session_s –"
 <pre>
              Cyclic list (with sentinel) of job
 </pre>
-<p>&nbsp;<wbr>templates created in this DRMAA session.&nbsp;<wbr>&quot;<br/>
+<p>&nbsp;templates created in this DRMAA session.&nbsp;&quot;<br/>
  <code>drmaa_job_t</code> ** <code>job_hashtab</code><br/>
  <i></i> </p>
 <pre>
                Hash table of jobs
 </pre>
-<p>&nbsp;<wbr>which have to be remembered in DRMAA session&nbsp;<wbr>(was submitted in this session and its status was not removed).&nbsp;<wbr>&quot;<br/>
+<p>&nbsp;which have to be remembered in DRMAA session&nbsp;(was submitted in this session and its status was not removed).&nbsp;&quot;<br/>
  int <code>next_time_label</code><br/>
  <i>Will be assigned to next submitted job. </i><br/>
  pthread_mutex_t <code>conn_mutex</code><br/>
@@ -38,7 +38,7 @@ description: "drmaa_session_s –"
 <pre>
                Mutex for #jt_list, #job_list
 </pre>
-<p>&nbsp;<wbr>and&nbsp;<wbr><code>next_time_label</code>.&nbsp;<wbr>&quot;</p>
+<p>&nbsp;and&nbsp;<code>next_time_label</code>.&nbsp;&quot;</p>
 <h2>Detailed Description</h2>
 <p> DRMAA session data. </p>
 <h2>Field Documentation</h2>
@@ -50,12 +50,12 @@ description: "drmaa_session_s –"
 <pre>
              Cyclic list (with sentinel) of job
 </pre>
-<p>&nbsp;<wbr>templates created in this DRMAA session.&nbsp;<wbr></p>
+<p>&nbsp;templates created in this DRMAA session.&nbsp;</p>
 <h3><code>drmaa_job_t</code>** drmaa_session_s::job_hashtab</h3>
 <pre>
                Hash table of jobs
 </pre>
-<p>&nbsp;<wbr>which have to be remembered in DRMAA session&nbsp;<wbr>(was submitted in this session and its status was not removed).&nbsp;<wbr></p>
+<p>&nbsp;which have to be remembered in DRMAA session&nbsp;(was submitted in this session and its status was not removed).&nbsp;</p>
 <h3>int drmaa_session_s::next_time_label</h3>
 <p> Will be assigned to next submitted job.</p>
 <h3>pthread_mutex_t drmaa_session_s::conn_mutex</h3>
@@ -64,6 +64,6 @@ description: "drmaa_session_s –"
 <pre>
                Mutex for #jt_list, #job_list
 </pre>
-<p>&nbsp;<wbr>and&nbsp;<wbr><code>next_time_label</code>.&nbsp;<wbr> </p>
+<p>&nbsp;and&nbsp;<code>next_time_label</code>.&nbsp; </p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for torque from the source code. </p>

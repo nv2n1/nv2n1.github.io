@@ -88,8 +88,7 @@ description: "QwtPlotCurve –"
 <p> A curve is the representation of a series of points in the x-y plane. It supports different display styles, interpolation ( f.e. spline ) and symbols. </p>
 <p> <code>Usage</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>a) Assign curve properties </code></dt>
 <dd>When a curve is created, it is configured to draw black solid lines with in <code>QwtPlotCurve::Lines</code> style and no symbols. You can change this by calling <code>setPen()</code>, <code>setStyle()</code> and <code>setSymbol()</code>.</dd>
 <dt><code>b) Connect/Assign data. </code></dt>

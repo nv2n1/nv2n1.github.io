@@ -5,6 +5,7 @@ name: "perlport"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlport/"
+description: "perlport - Writing portable Perl"
 ---
 
 perlport - Writing portable Perl 
@@ -965,12 +966,9 @@ POSIX::_exit(0);
 </dt><dd> (RISC OS) Not implemented. 
  (Win32) Return values (especially for device and inode) may be bogus.
 </dd><dt>msgctl
-</dt><dd>
-</dd><dt>msgget
-</dt><dd>
-</dd><dt>msgsnd
-</dt><dd>
-</dd><dt>msgrcv
+</dt><dt>msgget
+</dt><dt>msgsnd
+</dt><dt>msgrcv
 </dt><dd> (Android, Win32, VMS, Plan 9, RISC OS, VOS) Not implemented.
 </dd><dt>open
 </dt><dd> (RISC OS) Open modes <tt>&quot;|-&quot;</tt> and <tt>&quot;-|&quot;</tt> are unsupported. 
@@ -987,10 +985,8 @@ POSIX::_exit(0);
  (RISC OS) Only reliable on sockets. 
  Note that the <tt>&quot;select FILEHANDLE&quot;</tt> form is generally portable.
 </dd><dt>semctl
-</dt><dd>
-</dd><dt>semget
-</dt><dd>
-</dd><dt>semop
+</dt><dt>semget
+</dt><dt>semop
 </dt><dd> (Android, Win32, VMS, RISC OS) Not implemented.
 </dd><dt>setgrent
 </dt><dd> (Android, VMS, Win32, RISC OS) Not implemented.
@@ -1003,12 +999,9 @@ POSIX::_exit(0);
 </dd><dt>setsockopt
 </dt><dd> (Plan 9) Not implemented.
 </dd><dt>shmctl
-</dt><dd>
-</dd><dt>shmget
-</dt><dd>
-</dd><dt>shmread
-</dt><dd>
-</dd><dt>shmwrite
+</dt><dt>shmget
+</dt><dt>shmread
+</dt><dt>shmwrite
 </dt><dd> (Android, Win32, VMS, RISC OS) Not implemented.
 </dd><dt>sleep
 </dt><dd> (Win32) Emulated using synchronization functions such that it can be interrupted by <tt>&quot;alarm&quot;</tt>, and limited to a maximum of 4294967 seconds, approximately 49 days.
@@ -1055,8 +1048,7 @@ POSIX::_exit(0);
 </dt><dd> (VMS, RISC OS) Only the modification time is updated. 
  (Win32) May not behave as expected. Behavior depends on the C runtime library's implementation of <tt>&quot;utime()&quot;</tt>, and the filesystem being used. The FAT filesystem typically does not support an ``access time'' field, and it may limit timestamps to a granularity of two seconds.
 </dd><dt>wait
-</dt><dd>
-</dd><dt>waitpid
+</dt><dt>waitpid
 </dt><dd> (Win32) Can only be applied to process handles returned for processes spawned using <tt>&quot;system(1, ...)&quot;</tt> or pseudo processes created with <tt>&quot;fork&quot;</tt>. 
  (RISC OS) Not useful.</dd></dl>
 
@@ -1065,27 +1057,18 @@ POSIX::_exit(0);
  The following platforms are known to build Perl 5.12 (as of April 2010, its release date) from the standard source code distribution available at &lt;<a rel="nofollow" HREF="http://www.cpan.org/src">http://www.cpan.org/src</a>&gt;
 <dl>
 <dt>Linux (x86, ARM, IA64)
-</dt><dd>
-</dd><dt>HP-UX
-</dt><dd>
-</dd><dt>AIX
-</dt><dd>
-</dd><dt>Win32
-</dt><dd>
-</dd><dl>
+</dt><dt>HP-UX
+</dt><dt>AIX
+</dt><dt>Win32
+</dt><dl>
 <dl>
 <dt>Windows 2000
-</dt><dd>
-</dd><dt>Windows XP
-</dt><dd>
-</dd><dt>Windows Server 2003
-</dt><dd>
-</dd><dt>Windows Vista
-</dt><dd>
-</dd><dt>Windows Server 2008
-</dt><dd>
-</dd><dt>Windows 7
-</dt><dd></dd></dl>
+</dt><dt>Windows XP
+</dt><dt>Windows Server 2003
+</dt><dt>Windows Vista
+</dt><dt>Windows Server 2008
+</dt><dt>Windows 7
+</dt></dl>
 </dl>
 
 <dl>
@@ -1107,62 +1090,44 @@ POSIX::_exit(0);
 </dl>
 
 <dt>Solaris (x86, SPARC)
-</dt><dd>
-</dd><dt>OpenVMS
-</dt><dd>
-</dd><dl>
+</dt><dt>OpenVMS
+</dt><dl>
 <dl>
 <dt>Alpha (7.2 and later)
-</dt><dd>
-</dd><dt>I64 (8.2 and later)
-</dt><dd></dd></dl>
+</dt><dt>I64 (8.2 and later)
+</dt></dl>
 </dl>
 
 <dl>
 </dl>
 
 <dt>Symbian
-</dt><dd>
-</dd><dt>NetBSD
-</dt><dd>
-</dd><dt>FreeBSD
-</dt><dd>
-</dd><dt>Debian GNU/kFreeBSD
-</dt><dd>
-</dd><dt>Haiku
-</dt><dd>
-</dd><dt>Irix (6.5. What else?)
-</dt><dd>
-</dd><dt>OpenBSD
-</dt><dd>
-</dd><dt>Dragonfly BSD
-</dt><dd>
-</dd><dt>Midnight BSD
-</dt><dd>
-</dd><dt>QNX Neutrino RTOS (6.5.0)
-</dt><dd>
-</dd><dt>MirOS BSD
-</dt><dd>
-</dd><dt>Stratus OpenVOS (17.0 or later)
+</dt><dt>NetBSD
+</dt><dt>FreeBSD
+</dt><dt>Debian GNU/kFreeBSD
+</dt><dt>Haiku
+</dt><dt>Irix (6.5. What else?)
+</dt><dt>OpenBSD
+</dt><dt>Dragonfly BSD
+</dt><dt>Midnight BSD
+</dt><dt>QNX Neutrino RTOS (6.5.0)
+</dt><dt>MirOS BSD
+</dt><dt>Stratus OpenVOS (17.0 or later)
 </dt><dd> Caveats:
 </dd><dl>
 <dl>
 <dt>time_t issues that may or may not be fixed
-</dt><dd></dd></dl>
+</dt></dl>
 </dl>
 
 <dl>
 </dl>
 
 <dt>Symbian (Series 60 v3, 3.2 and 5 - what else?)
-</dt><dd>
-</dd><dt>Stratus VOS / OpenVOS
-</dt><dd>
-</dd><dt>AIX
-</dt><dd>
-</dd><dt>Android
-</dt><dd>
-</dd><dt>FreeMINT
+</dt><dt>Stratus VOS / OpenVOS
+</dt><dt>AIX
+</dt><dt>Android
+</dt><dt>FreeMINT
 </dt><dd> Perl now builds with FreeMiNT/Atari. It fails a few tests, that needs some investigation. 
 
  The FreeMiNT port uses GNU dld for loadable module capabilities. So ensure you have that library installed when building perl.</dd></dl>
@@ -1174,33 +1139,27 @@ POSIX::_exit(0);
  The following platforms were supported by a previous version of Perl but have been officially removed from Perl's source code as of 5.20:
 <dl>
 <dt>AT&amp;T 3b1
-</dt><dd></dd></dl>
+</dt></dl>
 
 <h3>(Perl 5.14)</h3>
 
  The following platforms were supported up to 5.10. They may still have worked in 5.12, but supporting code has been removed for 5.14:
 <dl>
 <dt>Windows 95
-</dt><dd>
-</dd><dt>Windows 98
-</dt><dd>
-</dd><dt>Windows ME
-</dt><dd>
-</dd><dt>Windows NT4
-</dt><dd></dd></dl>
+</dt><dt>Windows 98
+</dt><dt>Windows ME
+</dt><dt>Windows NT4
+</dt></dl>
 
 <h3>(Perl 5.12)</h3>
 
  The following platforms were supported by a previous version of Perl but have been officially removed from Perl's source code as of 5.12:
 <dl>
 <dt>Atari MiNT
-</dt><dd>
-</dd><dt>Apollo Domain/OS
-</dt><dd>
-</dd><dt>Apple Mac OS 8/9
-</dt><dd>
-</dd><dt>Tenon Machten
-</dt><dd></dd></dl>
+</dt><dt>Apollo Domain/OS
+</dt><dt>Apple Mac OS 8/9
+</dt><dt>Tenon Machten
+</dt></dl>
 
 <h2>Supported Platforms (Perl 5.8)</h2>
 
@@ -1335,24 +1294,11 @@ POSIX::_exit(0);
 
 
 <dt><a HREF="#lbAT">CPAN Testers</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAU">PLATFORMS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBC">FUNCTION IMPLEMENTATIONS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBE">Supported Platforms</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBF">EOL Platforms</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBJ">Supported Platforms (Perl 5.8)</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBK">SEE ALSO</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBL">AUTHORS / CONTRIBUTORS</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAU">PLATFORMS</a>
+</dt><dt><a HREF="#lbBC">FUNCTION IMPLEMENTATIONS</a>
+</dt><dt><a HREF="#lbBE">Supported Platforms</a>
+</dt><dt><a HREF="#lbBF">EOL Platforms</a>
+</dt><dt><a HREF="#lbBJ">Supported Platforms (Perl 5.8)</a>
+</dt><dt><a HREF="#lbBK">SEE ALSO</a>
+</dt><dt><a HREF="#lbBL">AUTHORS / CONTRIBUTORS</a>
+</dt></dl>

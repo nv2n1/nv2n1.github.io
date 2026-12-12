@@ -5,6 +5,7 @@ name: "rdma_xclient"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rdma_xclient/"
+description: "rdma_xclient - RDMA CM communication client test program"
 ---
 
 rdma_xclient - RDMA CM communication client test program

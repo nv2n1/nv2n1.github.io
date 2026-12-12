@@ -43,7 +43,7 @@ description: "eggdrop – an IRC bot"
 <dl>
 <dt><code>EGG_LANG</code></dt>
 <dd> This variable can be set to the language in which you want Eggdrop to speak<br/>
-&nbsp;<wbr>to you. It defaults to English, but German, French, Finnish, and Danish are supported, too.</dd>
+&nbsp;to you. It defaults to English, but German, French, Finnish, and Danish are supported, too.</dd>
 <dt><code>EGG_LANGDIR</code></dt>
 <dd> Specifies the directory where all your language files are stored. The default is ./language.</dd></dl>
 <h2>SEE ALSO</h2>

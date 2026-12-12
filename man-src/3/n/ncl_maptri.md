@@ -4,6 +4,7 @@ name: "ncl_maptri"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_maptri/"
+description: "MAPTRI - Performs inverse transformations."
 ---
 
 MAPTRI - Performs inverse transformations. 

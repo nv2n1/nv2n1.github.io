@@ -4,6 +4,7 @@ name: "ncl_frst3"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_frst3/"
+description: "FRST3 - Specifies the first in a sequence of points connected by straight-line segments, the projections of which are to be drawn. (FRST3 is called for the..."
 ---
 
 FRST3 - Specifies the first in a sequence of points connected by straight-line segments, the projections of which are to be drawn. (FRST3 is called for the first point in the sequence and VECT3 is called for the rest.) 

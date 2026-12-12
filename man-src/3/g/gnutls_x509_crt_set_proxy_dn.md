@@ -26,7 +26,7 @@ description: "gnutls_x509_crt_set_proxy_dn – API function"
 <dd> holds the size of <i>name</i></dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This function will set the subject in <i>crt</i> to the end entity&#8217;s<br/>
-&nbsp;<wbr><i>eecrt</i>&nbsp;<wbr>subject name, and add a single Common Name component&nbsp;<wbr>&nbsp;<wbr><i>name</i>&nbsp;<wbr>of size&nbsp;<wbr>&nbsp;<wbr><i>sizeof_name</i>&nbsp;<wbr>.&nbsp;<wbr>&nbsp;<wbr>This corresponds to the required proxy certificate naming style. Note that if <i>name</i> is <code>NULL</code>, you MUST set it later by using <code>gnutls_x509_crt_set_dn_by_oid()</code> or similar.</p>
+&nbsp;<i>eecrt</i>&nbsp;subject name, and add a single Common Name component&nbsp;&nbsp;<i>name</i>&nbsp;of size&nbsp;&nbsp;<i>sizeof_name</i>&nbsp;.&nbsp;&nbsp;This corresponds to the required proxy certificate naming style. Note that if <i>name</i> is <code>NULL</code>, you MUST set it later by using <code>gnutls_x509_crt_set_dn_by_oid()</code> or similar.</p>
 <h2>RETURNS</h2>
 <p> On success, <code>GNUTLS_E_SUCCESS</code> (0) is returned, otherwise a negative error value.</p>
 <h2>REPORTING BUGS</h2>

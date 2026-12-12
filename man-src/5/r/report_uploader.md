@@ -4,6 +4,7 @@ name: "report_uploader"
 section: "5"
 letter: "r"
 url: "/docs/linux/man/5-report_uploader/"
+description: "report_uploader.conf - configuration file for libreport."
 ---
 
 report_uploader.conf - configuration file for libreport.

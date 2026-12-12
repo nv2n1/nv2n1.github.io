@@ -5,6 +5,7 @@ name: "pandoc"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pandoc/"
+description: "pandoc - general markup converter"
 ---
 
 pandoc - general markup converter 
@@ -35,16 +36,14 @@ pandoc - general markup converter
 
  If no input-files are specified, input is read from stdin. Output goes to stdout by default. For output to a file, use the -o option:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -o output.html input.txt
 </pre></dd></dl>
  
 
  By default, pandoc produces a document fragment. To produce a standalone document (e.g. a valid HTML file including &lt;head&gt; and &lt;body&gt;), use the -s or --standalone flag:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -s -o output.html input.txt
 </pre></dd></dl>
  
@@ -59,16 +58,14 @@ pandoc -s -o output.html input.txt
 
  The format of the input and output can be specified explicitly using command-line options. The input format can be specified using the -f/--from option, the output format using the -t/--to option. Thus, to convert hello.txt from Markdown to LaTeX, you could type:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -f markdown -t latex hello.txt
 </pre></dd></dl>
  
 
  To convert hello.html from HTML to Markdown:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -f html -t markdown hello.html
 </pre></dd></dl>
  
@@ -77,8 +74,7 @@ pandoc -f html -t markdown hello.html
 
  If the input or output format is not specified explicitly, pandoc will attempt to guess it from the extensions of the filenames. Thus, for example,
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -o hello.tex hello.txt
 </pre></dd></dl>
  
@@ -91,8 +87,7 @@ pandoc -o hello.tex hello.txt
 
  Pandoc uses the UTF-8 character encoding for both input and output. If your local character encoding is not UTF-8, you should pipe input and output through iconv:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 iconv -t utf-8 input.txt | pandoc | iconv -f utf-8
 </pre></dd></dl>
  
@@ -105,8 +100,7 @@ iconv -t utf-8 input.txt | pandoc | iconv -f utf-8
 
  To produce a PDF, specify an output file with a .pdf extension:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc test.txt -o test.pdf
 </pre></dd></dl>
  
@@ -125,16 +119,14 @@ pandoc test.txt -o test.pdf
 
  Instead of an input file, an absolute URI may be given. In this case pandoc will fetch the content using HTTP:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -f html -t markdown <a rel="nofollow" HREF="https://www.fsf.org">https://www.fsf.org</a>
 </pre></dd></dl>
  
 
  It is possible to supply a custom User-Agent string or other header when requesting a document from a URL:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -f html -t markdown --request-header User-Agent:&quot;Mozilla/5.0&quot; \
   <a rel="nofollow" HREF="https://www.fsf.org">https://www.fsf.org</a>
 </pre></dd></dl>
@@ -344,8 +336,7 @@ pandoc -f html -t markdown --request-header User-Agent:&quot;Mozilla/5.0&quot; \
 </dt><dd> Generate a bash completion script. To enable bash completion with pandoc, add this to your .bashrc:
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 eval &quot;$(pandoc --bash-completion)&quot;
 </pre></dd></dl>
 </dl>
@@ -392,16 +383,14 @@ eval &quot;$(pandoc --bash-completion)&quot;
 </dt><dd> Specify an executable to be used as a filter transforming the pandoc AST after the input is parsed and before the output is written. The executable should read JSON from stdin and write JSON to stdout. The JSON must be formatted like pandoc's own JSON input and output. The name of the output format will be passed to the filter as the first argument. Hence,
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc --filter ./caps.py -t latex
 </pre></dd></dl>
  
 
  is equivalent to
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -t json | ./caps.py latex | pandoc -f json -t latex
 </pre></dd></dl>
  
@@ -425,13 +414,11 @@ pandoc -t json | ./caps.py latex | pandoc -f json -t latex
 <dt>-L SCRIPT, --lua-filter=SCRIPT
 </dt><dd> Transform the document in a similar fashion as JSON filters (see --filter), but use pandoc's build-in Lua filtering system. The given Lua script is expected to return a list of Lua filters which will be applied in order. Each Lua filter must contain element-transforming functions indexed by the name of the AST element on which the filter function should be applied.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  The pandoc Lua module provides helper functions for element creation. It is always loaded into the script's Lua environment. 
  The following is an example Lua script for macro-expansion:
 </dd><dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 function expand_hello_world(inline) if inline.c == '&#123;&#123;helloworld}}' then
                                                    return pandoc.Emph
 {
@@ -482,8 +469,7 @@ else return inline end
 </dd><dt>-D FORMAT, --print-default-template=FORMAT
 </dt><dd> Print the system default template for an output FORMAT. (See -t for a list of possible FORMATs.) Templates in the user data directory are ignored. This option may be used with -o/--output to redirect output to a file, but -o/--output must come before --print-default-template on the command line.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  Note that some of the default templates use partials, for example styles.html. To print the partials, use --print-default-data-file: for example, --print-default-data-file=templates/styles.html.</dd></dl>
 
 <dt>--print-default-data-file=FILE
@@ -499,8 +485,7 @@ else return inline end
 </dd><dt>--toc, --table-of-contents
 </dt><dd> Include an automatically generated table of contents (or, in the case of latex, context, docx, odt, opendocument, rst, or ms, an instruction to create one) in the output document. This option has no effect unless -s/--standalone is used, and it has no effect on man, docbook4, docbook5, or jats output.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  Note that if you are producing a PDF via ms, the table of contents will appear at the beginning of the document, before the title. If you would prefer it to be at the end of the document, use the option --pdf-engine-opt=--no-toc-relocation.</dd></dl>
 
 <dt>--toc-depth=NUMBER
@@ -512,8 +497,7 @@ else return inline end
 </dd><dt>--highlight-style=STYLE|FILE
 </dt><dd> Specifies the coloring style to be used in highlighted source code. Options are pygments (the default), kate, monochrome, breezeDark, espresso, zenburn, haddock, and tango. For more information on syntax highlighting in pandoc, see Syntax highlighting, below. See also --list-highlight-styles.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  Instead of a STYLE name, a JSON file with extension .theme may be supplied. This will be parsed as a KDE syntax highlighting theme and (if valid) used as the highlighting style. 
  To generate the JSON version of an existing style, use --print-highlight-style.</dd></dl>
 
@@ -530,8 +514,7 @@ else return inline end
 </dd><dt>--resource-path=SEARCHPATH
 </dt><dd> List of paths to search for images and other resources. The paths should be separated by : on Linux, UNIX, and macOS systems, and by ; on Windows. If --resource-path is not specified, the default resource path is the working directory. Note that, if --resource-path is specified, the working directory must be explicitly listed or it will not be searched. For example: --resource-path=.:test will search the working directory and the test subdirectory, in that order.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  --resource-path only has an effect if (a) the output format embeds images (for example, docx, pdf, or html with --self-contained) or (b) it is used together with --extract-media.</dd></dl>
 
 <dt>--request-header=NAME:VAL
@@ -575,8 +558,7 @@ else return inline end
 </dd><dt>-c URL, --css=URL
 </dt><dd> Link to a CSS style sheet. This option can be used repeatedly to include multiple files. They will be included in the order specified.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  A stylesheet is required for generating EPUB. If none is provided using this option (or the css or stylesheet metadata fields), pandoc will look for a file epub.css in the user data directory (see --data-dir). If it is not found there, sensible defaults will be used.</dd></dl>
 
 <dt>--reference-doc=FILE
@@ -586,8 +568,7 @@ else return inline end
 <dt>Docx
 </dt><dd> For best results, the reference docx should be a modified version of a docx file produced using pandoc. The contents of the reference docx are ignored, but its stylesheets and document properties (including margins, page size, header, and footer) are used in the new docx. If no reference docx is specified on the command line, pandoc will look for a file reference.docx in the user data directory (see --data-dir). If this is not found either, sensible defaults will be used.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  To produce a custom reference.docx, first get a copy of the default reference.docx: pandoc -o custom-reference.docx --print-default-data-file reference.docx. Then open custom-reference.docx in Word, modify the styles as you wish, and save the file. For best results, do not make changes to this file other than modifying the styles used by pandoc: 
  Paragraph styles:
 </dd><dl>
@@ -674,15 +655,13 @@ else return inline end
 <dt>ODT
 </dt><dd> For best results, the reference ODT should be a modified version of an ODT produced using pandoc. The contents of the reference ODT are ignored, but its stylesheets are used in the new ODT. If no reference ODT is specified on the command line, pandoc will look for a file reference.odt in the user data directory (see --data-dir). If this is not found either, sensible defaults will be used.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  To produce a custom reference.odt, first get a copy of the default reference.odt: pandoc -o custom-reference.odt --print-default-data-file reference.odt. Then open custom-reference.odt in LibreOffice, modify the styles as you wish, and save the file.</dd></dl>
 
 <dt>PowerPoint
 </dt><dd> Templates included with Microsoft PowerPoint 2013 (either with .pptx or .potx extension) are known to work, as are most templates derived from these.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  The specific requirement is that the template should begin with the following first four layouts:
 </dd><dl>
 <dt>1.
@@ -707,8 +686,7 @@ else return inline end
 </dt><dd> Look in the specified XML file for metadata for the EPUB. The file should contain a series of Dublin Core elements. For example:
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
  &lt;dc:rights&gt;Creative Commons&lt;/dc:rights&gt;
  &lt;dc:language&gt;es-AR&lt;/dc:language&gt;
 </pre></dd></dl>
@@ -722,8 +700,7 @@ else return inline end
 </dt><dd> Embed the specified font in the EPUB. This option can be repeated to embed multiple fonts. Wildcards can also be used: for example, DejaVuSans-*.ttf. However, if you use wildcards on the command line, be sure to escape them or put the whole filename in single quotes, to prevent them from being interpreted by the shell. To use the embedded fonts, you will need to add declarations like the following to your CSS (see --css):
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 @font - face
 {
     font - family : DejaVuSans;
@@ -818,8 +795,7 @@ body
 </dt><dd> Enclose TeX math in &lt;eq&gt; tags in HTML output. The resulting HTML can then be processed by GladTeX to produce images of the typeset formulas and an HTML file with links to these images. So, the procedure is:
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -s --gladtex input.md -o myfile.htex
 gladtex -d myfile-images myfile.htex
 # produces myfile.html and images in myfile-images
@@ -836,16 +812,14 @@ gladtex -d myfile-images myfile.htex
 </dt><dd> Ignore command-line arguments (for use in wrapper scripts). Regular pandoc options are not ignored. Thus, for example,
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc --ignore-args -o foo.html -s foo.txt -- -e latin1
 </pre></dd></dl>
  
 
  is equivalent to
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -o foo.html -s
 </pre></dd></dl>
 </dl>
@@ -889,8 +863,7 @@ pandoc -o foo.html -s
 
  The --defaults option may be used to specify a package of options. Here is a sample defaults file demonstrating all of the fields that may be used:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 from : markdown + emoji
 #reader : may be used instead of from:
                       to : html5
@@ -986,8 +959,7 @@ from : markdown + emoji
 
  Fields that are omitted will just have their regular default values. So a defaults file can be as simple as one line:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 verbosity: INFO
 </pre></dd></dl>
  
@@ -1004,8 +976,7 @@ verbosity: INFO
 
  When the -s/--standalone option is used, pandoc uses a template to add header and footer material that is needed for a self-standing document. To see the default template that is used, just type
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -D *FORMAT*
 </pre></dd></dl>
  
@@ -1046,8 +1017,7 @@ pandoc -D *FORMAT*
 
  A slot for an interpolated variable is a variable name surrounded by matched delimiters. Variable names must begin with a letter and can contain letters, numbers, _, -, and .. The keywords it, if, else, endif, for, sep, and endfor may not be used as variable names. Examples:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 $foo$
         $foo.bar.baz$
             $foo_bar.baz -
@@ -1077,8 +1047,7 @@ $foo$
 
  A conditional begins with if(variable) (enclosed in matched delimiters) and ends with endif (enclosed in matched delimiters). It may optionally contain an else (enclosed in matched delimiters). The if section is used if variable has a non-empty value, otherwise the else section is used (if present). Examples:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 $if(foo) $bar$endif$
     $if(foo)
 $
@@ -1111,8 +1080,7 @@ ${foo.bar} ${else} no foo !$
 
  The keyword elseif may be used to simplify complex nested conditionals:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 $if(foo)$
 XXX
 $elseif(bar)$
@@ -1138,8 +1106,7 @@ $endif$
 
  Examples:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 $for(foo) $$foo$$sep$, $endfor$ $for(foo) $ - $foo.last$, $foo.first$ $endfor$ $
 {
     for (foo.bar)
@@ -1152,8 +1119,7 @@ $for(foo) $$foo$$sep$, $endfor$ $for(foo) $ - $foo.last$, $foo.first$ $endfor$ $
 
  You may optionally specify a separator between consecutive values using sep (enclosed in matched delimiters). The material between sep and the endfor is the separator.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 $
 {
     for (foo)
@@ -1167,8 +1133,7 @@ ${foo} ${sep}, $
 
  Instead of using variable inside the loop, the special anaphoric keyword it may be used.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 $
 {
     for (foo.bar)
@@ -1185,8 +1150,7 @@ $
 
  Partials (subtemplates stored in different files) may be included using the syntax
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ${ boilerplate() }
 </pre></dd></dl>
  
@@ -1195,8 +1159,7 @@ ${ boilerplate() }
 
  Partials may optionally be applied to variables using a colon:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 ${date : fancy()} $
 {
 articles:
@@ -1207,8 +1170,7 @@ articles:
 
  If articles is an array, this will iterate over its values, applying the partial bibentry() to each one. So the second example above is equivalent to
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 $
 {
     for (articles)
@@ -1228,8 +1190,7 @@ ${it : bibentry()} $
 
  A separator between values of an array may be specified in square brackets, immediately after the variable name or partial:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 ${months[, ]} $
     $
 {
@@ -1246,16 +1207,14 @@ articles:
 
  To ensure that content is &quot;nested,&quot; that is, subsequent lines indented, use the ha directive:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 $item.number$  $ha$$item.description$ ($item.price$)
 </pre></dd></dl>
  
 
  In this example, if item.description has multiple lines, they will all be indented to line up with the first line:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 00123  A fine bottle of 18-year old
        Oban whiskey. ($148)
 </pre></dd></dl>
@@ -1263,8 +1222,7 @@ $item.number$  $ha$$item.description$ ($item.price$)
 
  To nest multiple lines to the same level, align them with the ha directive in the template. For example:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 $item.number$  $ha$$item.description$ ($item.price$)
                (Available til $item.sellby$.)
 </pre></dd></dl>
@@ -1272,8 +1230,7 @@ $item.number$  $ha$$item.description$ ($item.price$)
 
  will produce
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 00123  A fine bottle of 18-year old
        Oban whiskey. ($148)
        (Available til March 30, 2020.)
@@ -1288,8 +1245,7 @@ $item.number$  $ha$$item.description$ ($item.price$)
 
  Normally, spaces in the template itself (as opposed to values of the interpolated variables) are not breakable, but they can be made breakable in part of the template by using the ~ keyword (ended with another ~).
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 $ ~$This long line may break if the document is rendered
     with a short line length.$ ~$
 </dd></dl>
@@ -1300,8 +1256,7 @@ $ ~$This long line may break if the document is rendered
 
  A pipe transforms the value of a variable or partial. Pipes are specified using a slash (/) between the variable name (or partial) and the pipe name. Example:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 $for(name)$
 $name/uppercase$
 $endfor$
@@ -1314,8 +1269,7 @@ $employee:name()/uppercase$
 
  Pipes may be chained:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 $for(employees/pairs)$
 $it.key/alpha/uppercase$. $it.name$
 $endfor$
@@ -1324,8 +1278,7 @@ $endfor$
 
  Some pipes take parameters:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 | -- -- -- -- -- -- -- -- -- -- -- | -- -- -- -- -- -- |
     $for(employee) $
         $it.name.first
@@ -1371,8 +1324,7 @@ $endfor$
 </dt><dd> allow identification of basic aspects of the document. Included in PDF metadata through LaTeX and ConTeXt. These can be set through a pandoc title block, which allows for multiple authors, or through a YAML metadata block:
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ---
 author:
 - Aristotle
@@ -1399,8 +1351,7 @@ author:
 
  Additionally, any root-level string metadata, not included in ODT, docx or pptx metadata is added as a custom property. The following YAML metadata block for instance:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ---
 title:  'This is the title'
 subtitle: &quot;This is the subtitle&quot;
@@ -1423,12 +1374,10 @@ description: |
 <dt>lang
 </dt><dd> identifies the main language of the document using IETF language tags (following the BCP 47 standard), such as en or en-GB. The Language subtag lookup tool can look up or verify these tags. This affects most formats, and controls hyphenation in PDF output when using LaTeX (through babel and polyglossia) or ConTeXt.
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  Use native pandoc Divs and Spans with the lang attribute to switch the language:
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
 -- -lang : en - GB... Text in the main document language(British English).:: : {lang = fr - CA} &gt; Cette citation est &amp;eacute;
 crite en fran &amp;ccedil;
 ais canadien.:: : More text in English.['Zitat auf Deutsch.'] { lang = de }
@@ -1438,8 +1387,7 @@ ais canadien.:: : More text in English.['Zitat auf Deutsch.'] { lang = de }
 <dt>dir
 </dt><dd> the base script direction, either rtl (right-to-left) or ltr (left-to-right).
 </dd><dl>
-<dt>
-</dt><dd> 
+<dd> 
  For bidirectional documents, native pandoc spans and divs with the dir attribute (value rtl or ltr) can be used to override the base direction in some output formats. This may not always be necessary if the final renderer (e.g. the browser, when generating HTML) supports the Unicode Bidirectional Algorithm. 
  When using LaTeX for bidirectional documents, only the xelatex engine is fully supported (use --pdf-engine=xelatex).</dd></dl>
 </dl>
@@ -1518,8 +1466,7 @@ ais canadien.:: : More text in English.['Zitat auf Deutsch.'] { lang = de }
 </dt><dd> make \paragraph and \subparagraph (fourth- and fifth-level headings, or fifth- and sixth-level with book classes) free-standing rather than run-in; requires further formatting to distinguish from \subsubsection (third- or fourth-level headings). Instead of using this option, KOMA-Script can adjust headings more extensively:
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 -- -documentclass : scrartcl
                         header -
         includes : |
@@ -1540,8 +1487,7 @@ ais canadien.:: : More text in English.['Zitat auf Deutsch.'] { lang = de }
 </dt><dd> option for document class, e.g. oneside; repeat for multiple options:
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ---
 classoption:
 - twocolumn
@@ -1556,8 +1502,7 @@ classoption:
 </dt><dd> option for geometry package, e.g. margin=1in; repeat for multiple options:
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ---
 geometry:
 - top=30mm
@@ -1571,8 +1516,7 @@ geometry:
 </dt><dd> option for hyperref package, e.g. linktoc=all; repeat for multiple options:
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ---
 hyperrefoptions:
 - linktoc=all
@@ -1606,8 +1550,7 @@ hyperrefoptions:
 </dt><dd> options for package used as fontfamily; repeat for multiple options. For example, to use the Libertine font with proportional lowercase (old-style) figures through the libertinus package:
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ---
 fontfamily: libertinus
 fontfamilyoptions:
@@ -1625,8 +1568,7 @@ fontfamilyoptions:
 </dt><dd> options to use with mainfont, sansfont, monofont, mathfont, CJKmainfont in xelatex and lualatex. Allow for any choices available through fontspec; repeat for multiple options. For example, to use the TeX Gyre version of Palatino with lowercase figures:
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ---
 mainfont: TeX Gyre Pagella
 mainfontoptions:
@@ -1784,8 +1726,7 @@ mainfontoptions:
 </dt><dd> source and destination filenames, as given on the command line. sourcefile can also be a list if input comes from multiple files, or empty if input is from stdin. You can use the following snippet in your template to distinguish them:
 </dd><dl>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 $if(sourcefile) $
     $for(sourcefile)
 $
@@ -1894,8 +1835,7 @@ $
 
  These identifiers are used to provide link targets in the table of contents generated by the --toc|--table-of-contents option. They also make it easy to provide links from one section of a document to another. A link to this section, for example, might look like this:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 See the section on
 [heading identifiers](#heading-identifiers-in-html-latex-and-context).
 </pre></dd></dl>
@@ -1961,8 +1901,7 @@ See the section on
 
  When converting HTML to Markdown, for example, you may want to drop all divs and spans:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -f html-native_divs-native_spans -t markdown
 </pre></dd></dl>
 
@@ -2008,16 +1947,14 @@ pandoc -f html-native_divs-native_spans -t markdown
 
  Examples:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -f markdown+lhs -t html
 </pre></dd></dl>
  
 
  reads literate Haskell source formatted with Markdown conventions and writes ordinary HTML (without bird tracks).
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -f markdown+lhs -t html+lhs
 </pre></dd></dl>
  
@@ -2091,8 +2028,7 @@ pandoc -f markdown+lhs -t html+lhs
 
  Markdown is designed to be easy to write, and, even more importantly, easy to read:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  A Markdown-formatted document should be publishable as-is, as plain text, without looking like it's been marked up with tags or formatting instructions. -- John Gruber</dd></dl>
  
 
@@ -2124,8 +2060,7 @@ pandoc -f markdown+lhs -t html+lhs
 
  A setext-style heading is a line of text &quot;underlined&quot; with a row of = signs (for a level-one heading) or - signs (for a level-two heading):
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 A level - one heading == == == == == == == == == =
                                                      A level - two heading-- -- -- -- -- -- -- -- -- -
 </dd></dl>
@@ -2139,8 +2074,7 @@ A level - one heading == == == == == == == == == =
 
  An ATX-style heading consists of one to six # signs and a line of text, optionally followed by any number of # signs. The number of # signs at the beginning of the line is the heading level:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ## A level-two heading
 ### A level-three heading ###
 </pre></dd></dl>
@@ -2148,8 +2082,7 @@ A level - one heading == == == == == == == == == =
 
  As with setext-style headings, the heading text can contain formatting:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # A level-one heading with a [link](/url) and *emphasis*
 </pre></dd></dl>
 
@@ -2159,8 +2092,7 @@ A level - one heading == == == == == == == == == =
 
  Standard Markdown syntax does not require a blank line before a heading. Pandoc does require this (except, of course, at the beginning of the document). The reason for the requirement is that it is all too easy for a # to end up at the beginning of a line by accident (perhaps through line wrapping). Consider, for example:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 I like several of their flavors of ice cream:
 #22, for example, and #5.
 </pre></dd></dl>
@@ -2183,16 +2115,14 @@ I like several of their flavors of ice cream:
 
  Headings can be assigned attributes using this syntax at the end of the line containing the heading text:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 {#identifier .class .class key=value key=value}
 </pre></dd></dl>
  
 
  Thus, for example, the following headings will all be assigned the identifier foo:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 #My heading{#foo }
 ##My heading##{#foo} My other heading
 {
@@ -2208,16 +2138,14 @@ I like several of their flavors of ice cream:
 
  Headings with the class unnumbered will not be numbered, even if --number-sections is specified. A single hyphen (-) in an attribute context is equivalent to .unnumbered, and preferable in non-English documents. So,
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # My heading {-}
 </pre></dd></dl>
  
 
  is just the same as
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # My heading {.unnumbered}
 </pre></dd></dl>
  
@@ -2230,32 +2158,28 @@ I like several of their flavors of ice cream:
 
  Pandoc behaves as if reference links have been defined for each heading. So, to link to a heading
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # Heading identifiers in HTML
 </pre></dd></dl>
  
 
  you can simply write
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 [Heading identifiers in HTML]
 </pre></dd></dl>
  
 
  or
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 [Heading identifiers in HTML][]
 </dd></dl>
  
 
  or
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 [the section on heading identifiers][heading identifiers in
                                          HTML]
 </dd></dl>
@@ -2263,8 +2187,7 @@ I like several of their flavors of ice cream:
 
  instead of giving the identifier explicitly:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 [Heading identifiers in HTML](#heading-identifiers-in-html)
 </pre></dd></dl>
  
@@ -2275,8 +2198,7 @@ I like several of their flavors of ice cream:
 
  Explicit link reference definitions always take priority over implicit heading references. So, in the following example, the link will point to bar, not to #foo:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 #Foo
 [foo] : bar
             See[foo]
@@ -2288,8 +2210,7 @@ I like several of their flavors of ice cream:
 
  Markdown uses email conventions for quoting blocks of text. A block quotation is one or more paragraphs or other block elements (such as lists or headings), with each line preceded by a &gt; character and an optional space. (The &gt; need not start at the left margin, but it should not be indented more than three spaces.)
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &gt; This is a block quote. This
 &gt; paragraph has two lines.
 &gt;
@@ -2300,8 +2221,7 @@ I like several of their flavors of ice cream:
 
  A &quot;lazy&quot; form, which requires the &gt; character only on the first line of each block, is also allowed:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &gt; This is a block quote. This
 paragraph has two lines.
 &gt; 1. This is a list inside a block quote.
@@ -2311,8 +2231,7 @@ paragraph has two lines.
 
  Among the block elements that can be contained in a block quote are other block quotes. That is, block quotes can be nested:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &gt; This is a block quote.
 &gt;
 &gt; &gt; A block quote within a block quote.
@@ -2321,8 +2240,7 @@ paragraph has two lines.
 
  If the &gt; character is followed by an optional space, that space will be considered part of the block quote marker and not part of the indentation of the contents. Thus, to put an indented code block in a block quote, you need five spaces after the &gt;:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &gt;     code
 </pre></dd></dl>
 
@@ -2332,8 +2250,7 @@ paragraph has two lines.
 
  Standard Markdown syntax does not require a blank line before a block quote. Pandoc does require this (except, of course, at the beginning of the document). The reason for the requirement is that it is all too easy for a &gt; to end up at the beginning of a line by accident (perhaps through line wrapping). So, unless the markdown_strict format is used, the following does not produce a nested block quote in pandoc:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &gt; This is a block quote.
 &gt;&gt; Nested.
 </pre></dd></dl>
@@ -2346,8 +2263,7 @@ paragraph has two lines.
 
  A block of text indented four spaces (or one tab) is treated as verbatim text: that is, special characters do not trigger special formatting, and all spaces and line breaks are preserved. For example,
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 if (a &gt; 3) {
     moveShip(5 * gravity, DOWN);
 }
@@ -2366,8 +2282,7 @@ if (a &gt; 3) {
 
  In addition to standard indented code blocks, pandoc supports fenced code blocks. These begin with a row of three or more tildes (~) and end with a row of tildes that must be at least as long as the starting row. Everything between these lines is treated as code. No indentation is necessary:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 ~~~~~~~if (a &gt; 3)
 {
     moveShip(5 * gravity, DOWN);
@@ -2380,8 +2295,7 @@ if (a &gt; 3) {
 
  If the code itself contains a row of tildes or backticks, just use a longer row of tildes or backticks at the start and end:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ~~~~~~~~~~~~~~~~
 ~~~~~~~~~~
 code including tildes
@@ -2401,8 +2315,7 @@ code including tildes
 
  Optionally, you may attach attributes to fenced or backtick code block using this syntax:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 ~~~~{#mycode.haskell.numberLines startFrom = "100"} qsort[] = [] qsort(x
                                                                        : xs) = qsort(filter(&lt; x) xs)++[x]++ qsort(filter(&gt;= x) xs) ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 </dd></dl>
@@ -2410,8 +2323,7 @@ code including tildes
 
  Here mycode is an identifier, haskell and numberLines are classes, and startFrom is an attribute with value 100. Some output formats can use this information to do syntax highlighting. Currently, the only output formats that uses this information are HTML, LaTeX, Docx, Ms, and PowerPoint. If highlighting is supported for your output format and language, then the code block above will appear highlighted, with numbered lines. (To see which languages are supported, type pandoc --list-highlight-languages.) Otherwise, the code block above will appear as follows:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;pre id=&quot;mycode&quot; class=&quot;haskell numberLines&quot; startFrom=&quot;100&quot;&gt;
   &lt;code&gt;
   ...
@@ -2424,8 +2336,7 @@ code including tildes
 
  A shortcut form can also be used for specifying the language of the code block:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 ```haskell
     qsort[] = []
 ```
@@ -2434,8 +2345,7 @@ code including tildes
 
  This is equivalent to:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 ``` {.haskell} qsort[] = []
 ```
 </dd></dl>
@@ -2453,8 +2363,7 @@ code including tildes
 
  A line block is a sequence of lines beginning with a vertical bar (|) followed by a space. The division into lines will be preserved in the output, as will any leading spaces; otherwise, the lines will be formatted as Markdown. This is useful for verse and addresses:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 | The limerick packs laughs anatomical
 | In space that is quite economical.
 |    But the good ones I've seen
@@ -2467,8 +2376,7 @@ code including tildes
 
  The lines can be hard-wrapped if needed, but the continuation line must begin with a space.
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 | The Right Honorable Most Venerable and Righteous Samuel L.
   Constable, Jr.
 | 200 Main St.
@@ -2486,8 +2394,7 @@ code including tildes
 
  A bullet list is a list of bulleted list items. A bulleted list item begins with a bullet (*, +, or -). Here is a simple example:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 * one
 * two
 * three
@@ -2496,8 +2403,7 @@ code including tildes
 
  This will produce a &quot;compact&quot; list. If you want a &quot;loose&quot; list, in which each item is formatted as a paragraph, put spaces between the items:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 * one
 * two
 * three
@@ -2508,8 +2414,7 @@ code including tildes
 
  List items look best if subsequent lines are flush with the first line (after the bullet):
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 * here is my first
   list item.
 * and my second.
@@ -2518,8 +2423,7 @@ code including tildes
 
  But Markdown also allows a &quot;lazy&quot; format:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 * here is my first
 list item.
 * and my second.
@@ -2531,8 +2435,7 @@ list item.
 
  A list item may contain multiple paragraphs and other block-level content. However, subsequent paragraphs must be preceded by a blank line and indented to line up with the first non-space content after the list marker.
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
   * First paragraph.
     Continued.
   * Second paragraph. With a code block, which must be indented
@@ -2543,8 +2446,7 @@ list item.
 
  Exception: if the list marker is followed by an indented code block, which must begin 5 spaces after the list marker, then subsequent paragraphs must begin two columns after the last character of the list marker:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 *     code
   continuation paragraph
 </pre></dd></dl>
@@ -2552,8 +2454,7 @@ list item.
 
  List items may include other lists. In this case the preceding blank line is optional. The nested list must be indented to line up with the first non-space character after the list marker of the containing list item.
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 * fruits
   + apples
     - macintosh
@@ -2568,8 +2469,7 @@ list item.
 
  As noted above, Markdown allows you to write list items &quot;lazily,&quot; instead of indenting continuation lines. However, if there are multiple paragraphs or other blocks in a list item, the first line of each must be indented.
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 + A lazy, lazy, list
 item.
 + Another one; this looks
@@ -2586,8 +2486,7 @@ list item.
 
  In standard Markdown, enumerators are decimal numbers followed by a period and a space. The numbers themselves are ignored, so there is no difference between this list:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 1.  one
 2.  two
 3.  three
@@ -2596,8 +2495,7 @@ list item.
 
  and this one:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 5.  one
 7.  two
 1.  three
@@ -2611,8 +2509,7 @@ list item.
 
  The fancy_lists extension also allows '#' to be used as an ordered list marker in place of a numeral:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 #. one
 #. two
 </pre></dd></dl>
@@ -2623,8 +2520,7 @@ list item.
 
  Pandoc also pays attention to the type of list marker used, and to the starting number, and both of these are preserved where possible in the output format. Thus, the following yields a list with numbers followed by a single parenthesis, starting with 9, and a sublist with lowercase roman numerals:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
  9)  Ninth
 10)  Tenth
 11)  Eleventh
@@ -2636,8 +2532,7 @@ list item.
 
  Pandoc will start a new list each time a different type of list marker is used. So, the following will create three lists:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 (2) Two
 (5) Three
 1.  Four
@@ -2647,8 +2542,7 @@ list item.
 
  If default list markers are desired, use #.:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 #.  one
 #.  two
 #.  three
@@ -2660,8 +2554,7 @@ list item.
 
  Pandoc supports task lists, using the syntax of GitHub-Flavored Markdown.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 - [] an unchecked task list item - [x] checked item
 </dd></dl>
 
@@ -2673,8 +2566,7 @@ list item.
 
  Pandoc supports definition lists, using the syntax of PHP Markdown Extra with some extensions.
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 Term 1
 :   Definition 1
 Term 2 with *inline markup*
@@ -2688,8 +2580,7 @@ Term 2 with *inline markup*
 
  A term may have multiple definitions, and each definition may consist of one or more block elements (paragraph, code block, list, etc.), each indented four spaces or one tab stop. The body of the definition (including the first line, aside from the colon or tilde) should be indented four spaces. However, as with other Markdown lists, you can &quot;lazily&quot; omit indentation except at the beginning of a paragraph or other block element:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 Term 1
 :   Definition
 with lazy continuation.
@@ -2699,8 +2590,7 @@ with lazy continuation.
 
  If you leave space before the definition (as in the example above), the text of the definition will be treated as a paragraph. In some output formats, this will mean greater spacing between term/definition pairs. For a more compact definition list, omit the space before the definition:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 Term 1
   ~ Definition 1
 Term 2
@@ -2719,8 +2609,7 @@ Term 2
 
  The special list marker @ can be used for sequentially numbered examples. The first list item with a @ marker will be numbered '1', the next '2', and so on, throughout the document. The numbered examples need not occur in a single list; each new list using @ will take up where the last stopped. So, for example:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 (@)  My first example will be numbered (1).
 (@)  My second example will be numbered (2).
 Explanation of examples.
@@ -2730,8 +2619,7 @@ Explanation of examples.
 
  Numbered examples can be labeled and referred to elsewhere in the document:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 (@good)  This is a good example.
 As (@good) illustrates, ...
 </pre></dd></dl>
@@ -2747,8 +2635,7 @@ As (@good) illustrates, ...
 
  Pandoc behaves differently from Markdown.pl on some &quot;edge cases&quot; involving lists. Consider this source:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 +   First
 +   Second:
     -   Fee
@@ -2766,8 +2653,7 @@ As (@good) illustrates, ...
 
  What if you want to put an indented code block after a list?
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 -   item one
 -   item two
     { my code block }
@@ -2778,8 +2664,7 @@ As (@good) illustrates, ...
 
  To &quot;cut off&quot; the list after item two, you can insert some non-indented content, like an HTML comment, which won't produce visible output in any format:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 - item one - item two&lt;!--end of list--&gt;
 {
     my code block
@@ -2789,8 +2674,7 @@ As (@good) illustrates, ...
 
  You can use the same trick if you want two consecutive lists instead of one big list:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 1.  one
 2.  two
 3.  three
@@ -2806,8 +2690,7 @@ As (@good) illustrates, ...
 
  A line containing a row of three or more *, -, or _ characters (optionally separated by spaces) produces a horizontal rule:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 ****-- -- -- -- -- -- -- -
 </dd></dl>
 
@@ -2829,8 +2712,7 @@ As (@good) illustrates, ...
 
  Simple tables look like this:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 Right Left Center Default-- -- -- - -- -- -- -- -- -- -- -- -- -- -- -12 12 12 12 123 123 123 123 1 1 1 1 Table : Demonstration of simple table syntax.
 </dd></dl>
  
@@ -2851,8 +2733,7 @@ Right Left Center Default-- -- -- - -- -- -- -- -- -- -- -- -- -- -- -12 12 12 1
 
  The column header row may be omitted, provided a dashed line is used to end the table. For example:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 -- -- -- - -- -- -- -- -- -- -- -- -- -- -- -12 12 12 12 123 123 123 123 1 1 1 1 -- -- -- - -- -- -- -- -- -- -- -- -- -- -- -
 </dd></dl>
  
@@ -2865,8 +2746,7 @@ Right Left Center Default-- -- -- - -- -- -- -- -- -- -- -- -- -- -- -12 12 12 1
 
  Multiline tables allow header and table rows to span multiple lines of text (but cells that span multiple columns or rows of the table are not supported). Here is an example:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -Centered Default Right Left
                                                                                                Header Aligned Aligned Aligned-- -- -- -- -- - -- -- -- - -- -- -- -- -- -- -- - -- -- -- -- -- -- -- -- -- -- -- -- -First row 12.0 Example of a row that
                                                                                                    spans multiple lines.Second row 5.0 Here's another one. Note the blank line between
@@ -2888,8 +2768,7 @@ Right Left Center Default-- -- -- - -- -- -- -- -- -- -- -- -- -- -- -12 12 12 1
 
  The header may be omitted in multiline tables as well as simple tables:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 -- -- -- -- -- - -- -- -- - -- -- -- -- -- -- -- - -- -- -- -- -- -- -- -- -- -- -- -- -First row 12.0 Example of a row that
                                                                                             spans multiple lines.Second row 5.0 Here's another one. Note the blank line between
                                                                                                 rows.-- -- -- -- -- - -- -- -- - -- -- -- -- -- -- -- - -- -- -- -- -- -- -- -- -- -- -- -- -
@@ -2905,8 +2784,7 @@ Right Left Center Default-- -- -- - -- -- -- -- -- -- -- -- -- -- -- -12 12 12 1
 
  Grid tables look like this:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 : Sample grid table.
 +---------------+---------------+--------------------+
 | Fruit         | Price         | Advantages         |
@@ -2924,8 +2802,7 @@ Right Left Center Default-- -- -- - -- -- -- -- -- -- -- -- -- -- -- -12 12 12 1
 
  Alignments can be specified as with pipe tables, by putting colons at the boundaries of the separator line after the header:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 + -- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -- -- --+ | Right | Left | Centered |
     += == == == == == ==
      =:+: == == == == == == == +: == == == == == == == == ==:+ | Bananas | $1 .34 | built - in wrapper | +-- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -- -- --+
@@ -2934,8 +2811,7 @@ Right Left Center Default-- -- -- - -- -- -- -- -- -- -- -- -- -- -- -12 12 12 1
 
  For headerless tables, the colons go on the top line instead:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 + -- -- -- -- -- -- --:+:-- -- -- -- -- -- --+:-- -- -- -- -- -- -- -- --:+ | Right | Left | Centered |
                                                                           +-- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -+-- -- -- -- -- -- -- -- -- --+
 </dd></dl>
@@ -2952,8 +2828,7 @@ Right Left Center Default-- -- -- - -- -- -- -- -- -- -- -- -- -- -- -12 12 12 1
 
  Pipe tables look like this:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 | Right | Left | Default | Center |
     | -- -- -- : | : -- -- - | -- -- -- -- - | : -- -- -- : |
                                                             | 12 | 12 | 12 | 12 |
@@ -2967,8 +2842,7 @@ Right Left Center Default-- -- -- - -- -- -- -- -- -- -- -- -- -- -- -12 12 12 1
 
  Since the pipes indicate column boundaries, columns need not be vertically aligned, as they are in the above example. So, this is a perfectly legal (though ugly) pipe table:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 fruit | price-- -- - | -- -- - : apple | 2.05 pear | 1.37 orange | 3.09
 </dd></dl>
  
@@ -2977,8 +2851,7 @@ fruit | price-- -- - | -- -- - : apple | 2.05 pear | 1.37 orange | 3.09
 
  Note: pandoc also recognizes pipe tables of the following form, as can be produced by Emacs' orgtbl-mode:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 | One | Two |
     | -- -- -+-- -- -- - |
     | my | table |
@@ -2996,8 +2869,7 @@ fruit | price-- -- - | -- -- - : apple | 2.05 pear | 1.37 orange | 3.09
 
  If the file begins with a title block
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 % title
 % author(s) (separated by semicolons)
 % date
@@ -3006,8 +2878,7 @@ fruit | price-- -- - | -- -- - : apple | 2.05 pear | 1.37 orange | 3.09
 
  it will be parsed as bibliographic information, not regular text. (It will be used, for example, in the title of standalone LaTeX or HTML output.) The block may contain just a title, a title and an author, or all three elements. If you want to include an author but no title, or a title and a date but no author, you need a blank line:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 %
 % Author
 % My title
@@ -3018,8 +2889,7 @@ fruit | price-- -- - | -- -- - : apple | 2.05 pear | 1.37 orange | 3.09
 
  The title may occupy multiple lines, but continuation lines must begin with leading space, thus:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 % My title
   on multiple lines
 </pre></dd></dl>
@@ -3027,8 +2897,7 @@ fruit | price-- -- - | -- -- - : apple | 2.05 pear | 1.37 orange | 3.09
 
  If a document has multiple authors, the authors may be put on separate lines with leading space, or separated by semicolons, or both. So, all of the following are equivalent:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 % Author One
   Author Two
 % Author One; Author Two
@@ -3045,24 +2914,21 @@ fruit | price-- -- - | -- -- - : apple | 2.05 pear | 1.37 orange | 3.09
 
  The man page writer extracts a title, man page section number, and other header and footer information from the title line. The title is assumed to be the first word on the title line, which may optionally end with a (single-digit) section number in parentheses. (There should be no space between the title and the parentheses.) Anything after this is assumed to be additional footer and header text. A single pipe character (|) should be used to separate the footer text from the header text. Thus,
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 % PANDOC(1)
 </pre></dd></dl>
  
 
  will yield a man page with the title PANDOC and section 1.
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 % PANDOC(1) Pandoc User Manuals
 </pre></dd></dl>
  
 
  will also have &quot;Pandoc User Manuals&quot; in the footer.
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 % PANDOC(1) Pandoc User Manuals | Version 4.0
 </pre></dd></dl>
  
@@ -3075,8 +2941,7 @@ fruit | price-- -- - | -- -- - : apple | 2.05 pear | 1.37 orange | 3.09
 
  A YAML metadata block is a valid YAML object, delimited by a line of three hyphens (---) at the top and a line of three hyphens (---) or three dots (...) at the bottom. A YAML metadata block may occur anywhere in the document, but if it is not at the beginning, it must be preceded by a blank line. (Note that, because of the way pandoc concatenates input files when several are provided, you may also keep the metadata in a separate YAML file and pass it to pandoc as an argument, along with your Markdown files:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc chap1.md chap2.md chap3.md metadata.yaml -s -o book.html
 </pre></dd></dl>
  
@@ -3091,8 +2956,7 @@ pandoc chap1.md chap2.md chap3.md metadata.yaml -s -o book.html
 
  Note that YAML escaping rules must be followed. Thus, for example, if a title contains a colon, it must be quoted. The pipe character (|) can be used to begin an indented block that will be interpreted literally, without need for escaping. This form is necessary when the field contains blank lines or block-level formatting:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ---
 title:  'This is the title: it contains a colon'
 author:
@@ -3108,8 +2972,7 @@ abstract: |
 
  Template variables will be set automatically from the metadata. Thus, for example, in writing HTML, the variable abstract will be set to the HTML equivalent of the Markdown in the abstract field:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;p&gt;This is the abstract.&lt;/p&gt;
 &lt;p&gt;It consists of two paragraphs.&lt;/p&gt;
 </pre></dd></dl>
@@ -3117,8 +2980,7 @@ abstract: |
 
  Variables can contain arbitrary YAML structures, but the template must match this structure. The author variable in the default templates expects a simple list or string, but can be changed to support more complicated structures. The following combination, for example, would add an affiliation to the author if one is given:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ---
 title: The document title
 author:
@@ -3132,8 +2994,7 @@ author:
 
  To use the structured authors in the example above, you would need a custom template:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 $for(author) $
     $if(author.name) $
     $author.name$$if(author.affiliation) $($author.affiliation$) $endif$
@@ -3146,8 +3007,7 @@ $for(author) $
 
  Raw content to include in the document's header may be specified using header-includes; however, it is important to mark up this content as raw code for a particular output format, using the raw_attribute extension), or it will be interpreted as markdown. For example:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 header - includes : - |
   ```
 {
@@ -3172,32 +3032,28 @@ header - includes : - |
 
  Except inside a code block or inline code, any punctuation or space character preceded by a backslash will be treated literally, even if it would normally indicate formatting. Thus, for example, if one writes
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 *\*hello\**
 </pre></dd></dl>
  
 
  one will get
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;em&gt;*hello*&lt;/em&gt;
 </pre></dd></dl>
  
 
  instead of
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;strong&gt;hello&lt;/strong&gt;
 </pre></dd></dl>
  
 
  This rule is easier to remember than standard Markdown's rule, which allows only the following characters to be backslash-escaped:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 \`*_{}[]() &gt; # + -.!
 </dd></dl>
  
@@ -3218,8 +3074,7 @@ header - includes : - |
 
  To emphasize some text, surround it with *s or _, like this:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 This text is _emphasized with underscores_, and this
 is *emphasized with asterisks*.
 </pre></dd></dl>
@@ -3227,16 +3082,14 @@ is *emphasized with asterisks*.
 
  Double * or _ produces strong emphasis:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 This is **strong emphasis** and __with underscores__.
 </pre></dd></dl>
  
 
  A * or _ character surrounded by spaces, or backslash-escaped, will not trigger emphasis:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 This is * not emphasized *, and \*neither is this\*.
 </pre></dd></dl>
 
@@ -3246,8 +3099,7 @@ This is * not emphasized *, and \*neither is this\*.
 
  Because _ is sometimes used inside words and identifiers, pandoc does not interpret a _ surrounded by alphanumeric characters as an emphasis marker. If you want to emphasize just part of a word, use *:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 feas*ible*, not feas*able*.
 </pre></dd></dl>
 
@@ -3259,8 +3111,7 @@ feas*ible*, not feas*able*.
 
  To strikeout a section of text with a horizontal line, begin and end it with ~~. Thus, for example,
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 This ~~is deleted text.~~
 </pre></dd></dl>
 
@@ -3272,8 +3123,7 @@ This ~~is deleted text.~~
 
  Superscripts may be written by surrounding the superscripted text by ha characters; subscripts may be written by surrounding the subscripted text by ~ characters. Thus, for example,
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 H~2~O is a liquid.  2ha10ha is 1024.
 </pre></dd></dl>
  
@@ -3286,16 +3136,14 @@ H~2~O is a liquid.  2ha10ha is 1024.
 
  To make a short span of text verbatim, put it inside backticks:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 What is the difference between `&gt;&gt;=` and `&gt;&gt;`?
 </pre></dd></dl>
  
 
  If the verbatim text includes a backtick, use double backticks:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 Here is a literal backtick `` ` ``.
 </pre></dd></dl>
  
@@ -3306,8 +3154,7 @@ Here is a literal backtick `` ` ``.
 
  Note that backslash-escapes (and other Markdown constructs) do not work in verbatim contexts:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 This is a backslash followed by an asterisk: `\*`.
 </pre></dd></dl>
 
@@ -3317,8 +3164,7 @@ This is a backslash followed by an asterisk: `\*`.
 
  Attributes can be attached to verbatim text, just as with fenced code blocks:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 `&lt;$&gt;`{.haskell}
 </pre></dd></dl>
 
@@ -3328,24 +3174,21 @@ This is a backslash followed by an asterisk: `\*`.
 
  To write small caps, use the smallcaps class:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 [Small caps] { .smallcaps }
 </dd></dl>
  
 
  Or, without the bracketed_spans extension:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;span class=&quot;smallcaps&quot;&gt;Small caps&lt;/span&gt;
 </pre></dd></dl>
  
 
  For compatibility with other Markdown flavors, CSS is also supported:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;span style=&quot;font-variant:small-caps;&quot;&gt;Small caps&lt;/span&gt;
 </pre></dd></dl>
  
@@ -3417,8 +3260,7 @@ This is a backslash followed by an asterisk: `\*`.
 
  Pandoc behaves this way when the markdown_strict format is used; but by default, pandoc interprets material between HTML block tags as Markdown. Thus, for example, pandoc will turn
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;table&gt;
 &lt;tr&gt;
 &lt;td&gt;*one*&lt;/td&gt;
@@ -3430,8 +3272,7 @@ This is a backslash followed by an asterisk: `\*`.
 
  into
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;table&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;em&gt;one&lt;/em&gt;&lt;/td&gt;
@@ -3465,16 +3306,14 @@ This is a backslash followed by an asterisk: `\*`.
 
  In addition to raw HTML, pandoc allows raw LaTeX, TeX, and ConTeXt to be included in a document. Inline TeX commands will be preserved and passed unchanged to the LaTeX and ConTeXt writers. Thus, for example, you can use LaTeX to include BibTeX citations:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 This result was proved in \cite{jones.1967}.
 </pre></dd></dl>
  
 
  Note that in LaTeX environments, like
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 \begin{tabular}
 {
     | l | l |
@@ -3503,8 +3342,7 @@ This result was proved in \cite{jones.1967}.
 
  Inline spans and fenced code blocks with a special kind of attribute will be parsed as raw content with the designated format. For example, the following produces a raw roff ms block:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ```{=ms}
 .MYMACRO
 blah blah
@@ -3514,16 +3352,14 @@ blah blah
 
  And the following produces a raw html inline element:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 This is `&lt;a&gt;html&lt;/a&gt;`{=html}
 </pre></dd></dl>
  
 
  This can be useful to insert raw xml into docx documents, e.g. a pagebreak:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ```{=openxml}
 &lt;w:p&gt;
   &lt;w:r&gt;
@@ -3548,8 +3384,7 @@ This is `&lt;a&gt;html&lt;/a&gt;`{=html}
 
  When this extension is enabled, pandoc will parse LaTeX macro definitions and apply the resulting macros to all LaTeX math and raw LaTeX. So, for example, the following will work in all output formats, not just LaTeX:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 \newcommand{\tuple}[1]{\langle #1 \rangle} $\tuple{a, b, c} $
 </dd></dl>
  
@@ -3572,8 +3407,7 @@ This is `&lt;a&gt;html&lt;/a&gt;`{=html}
 
  If you enclose a URL or email address in pointy brackets, it will become a link:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;<a rel="nofollow" HREF="https://google.com">https://google.com</a>&gt;
 &lt;sam [at] green.eggs.ham&gt;
 </pre></dd></dl>
@@ -3584,8 +3418,7 @@ This is `&lt;a&gt;html&lt;/a&gt;`{=html}
 
  An inline link consists of the link text in square brackets, followed by the URL in parentheses. (Optionally, the URL can be followed by a link title, in quotes.)
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 This is an [inline link](/url), and here's [one with
 a title](<a rel="nofollow" HREF="https://fsf.org">https://fsf.org</a> &quot;click here for a good time!&quot;).
 </pre></dd></dl>
@@ -3595,8 +3428,7 @@ a title](<a rel="nofollow" HREF="https://fsf.org">https://fsf.org</a> &quot;clic
 
  Email addresses in inline links are not autodetected, so they have to be prefixed with mailto:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 [Write me !](mailto
              : sam[at] green.eggs.ham)
 </dd></dl>
@@ -3611,8 +3443,7 @@ a title](<a rel="nofollow" HREF="https://fsf.org">https://fsf.org</a> &quot;clic
 
  Here are some examples:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 [my label 1] : / foo / bar.html "My title, optional"[my label 2] : / foo[my label 3] : https : // fsf.org (The free software foundation)
                                                                                                [my label 4] : /
                                                                                                               bar #special 'A title in single quotes'
@@ -3621,16 +3452,14 @@ a title](<a rel="nofollow" HREF="https://fsf.org">https://fsf.org</a> &quot;clic
 
  The URL may optionally be surrounded by angle brackets:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 [my label 5]: &lt;<a rel="nofollow" HREF="http://foo.bar.baz">http://foo.bar.baz</a>&gt;
 </pre></dd></dl>
  
 
  The title may go on the next line:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 [my label 3]: <a rel="nofollow" HREF="https://fsf.org">https://fsf.org</a>
   &quot;The free software foundation&quot;
 </pre></dd></dl>
@@ -3638,8 +3467,7 @@ a title](<a rel="nofollow" HREF="https://fsf.org">https://fsf.org</a> &quot;clic
 
  Note that link labels are not case sensitive. So, this will work:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 Here is[my link][FOO]
        [Foo] : /
                bar / baz
@@ -3648,8 +3476,7 @@ Here is[my link][FOO]
 
  In an implicit reference link, the second pair of brackets is empty:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 See[my website][].
     [my website] : http: // foo.bar.baz
 </dd></dl>
@@ -3657,8 +3484,7 @@ See[my website][].
 
  Note: In Markdown.pl and most other Markdown implementations, reference link definitions cannot occur in nested constructions such as list items or block quotes. Pandoc lifts this arbitrary seeming restriction. So the following is fine in pandoc, though not in most other implementations:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 &gt; My block[quote].&gt;&gt; [quote] : / foo
 </dd></dl>
 
@@ -3668,8 +3494,7 @@ See[my website][].
 
  In a shortcut reference link, the second pair of brackets may be omitted entirely:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 See[my website].
     [my website] : http: // foo.bar.baz
 </dd></dl>
@@ -3680,16 +3505,14 @@ See[my website].
 
  To link to another section of the same document, use the automatically generated identifier (see Heading identifiers). For example:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 See the [Introduction](#introduction).
 </pre></dd></dl>
  
 
  or
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 See the[Introduction].
     [Introduction] : #introduction
 </dd></dl>
@@ -3703,8 +3526,7 @@ See the[Introduction].
 
  A link immediately preceded by a ! will be treated as an image. The link text will be used as the image's alt text:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 ![la lune](lalune.jpg "Voyage to the moon") ![movie reel]
      [movie reel] : movie.gif
 </dd></dl>
@@ -3715,8 +3537,7 @@ See the[Introduction].
 
  An image with nonempty alt text, occurring by itself in a paragraph, will be rendered as a figure with a caption. The image's alt text will be used as the caption.
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ![This is the caption](/url/of/image.png)
 </pre></dd></dl>
  
@@ -3725,8 +3546,7 @@ See the[Introduction].
 
  If you just want a regular inline image, just make sure it is not the only thing in the paragraph. One way to do this is to insert a nonbreaking space after the image:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ![This image won't be a figure](/url/of/image.png)\
 </pre></dd></dl>
  
@@ -3739,8 +3559,7 @@ See the[Introduction].
 
  Attributes can be set on links and images:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 An inline ![image](foo.jpg) { #id.class width = 30 height = 20px } and a reference ![image][ref] with attributes.
                                                                            [ref] : foo.jpg "optional title"
 {
@@ -3755,8 +3574,7 @@ An inline ![image](foo.jpg) { #id.class width = 30 height = 20px } and a referen
 
  The width and height attributes on images are treated specially. When used without a unit, the unit is assumed to be pixels. However, any of the following unit identifiers can be used: px, cm, mm, in, inch and %. There must not be any spaces between the number and the unit. For example:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 ![](file.jpg) { width = 50 % }
 </dd><dt>&bull;
 </dt><dd> Dimensions are converted to inches for output in page-based formats like LaTeX. Dimensions are converted to pixels for output in HTML-like formats. Use the --dpi option to specify the number of pixels per inch. The default is 96dpi.
@@ -3791,8 +3609,7 @@ An inline ![image](foo.jpg) { #id.class width = 30 height = 20px } and a referen
 
  Example:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ::::: {#special .sidebar}
 Here is a paragraph.
 And another.
@@ -3802,8 +3619,7 @@ And another.
 
  Fenced divs can be nested. Opening fences are distinguished because they must have attributes:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ::: Warning ::::::
 This is a warning.
 ::: Danger
@@ -3821,8 +3637,7 @@ This is a warning within a warning.
 
  A bracketed sequence of inlines, as one would use to begin a link, will be treated as a Span with attributes if it is followed immediately by attributes:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 [This is * some text * ] { .class key = "val" }
 </dd></dl>
 
@@ -3834,8 +3649,7 @@ This is a warning within a warning.
 
  Pandoc's Markdown allows footnotes, using the following syntax:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 Here is a footnote reference, [ha1] and another.[halongnote][ha1] : Here is the footnote.[halongnote] : Here's one with multiple blocks. Subsequent paragraphs are indented to show that they belong to the previous footnote.{some.code} The whole paragraph can be indented, or just the first
                                                                                                                                                                                                                                                                                        line.In this way,
     multi - paragraph footnotes work like multi - paragraph list items.This paragraph won't be part of the note, because it isn't indented.
@@ -3852,8 +3666,7 @@ Here is a footnote reference, [ha1] and another.[halongnote][ha1] : Here is the 
 
  Inline footnotes are also allowed (though, unlike regular notes, they cannot contain multiple paragraphs). The syntax is as follows:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 Here is an inline note.ha[Inlines notes are easier to write, since
 you don't have to pick an identifier and move down to type the
 note.]
@@ -3870,8 +3683,7 @@ note.]
 
  Using an external filter, pandoc-citeproc, pandoc can automatically generate citations and a bibliography in a number of styles. Basic usage is
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc --filter pandoc-citeproc myinput.txt
 </pre></dd></dl>
  
@@ -3916,8 +3728,7 @@ pandoc --filter pandoc-citeproc myinput.txt
 
  As an alternative to specifying a bibliography file using --bibliography or the YAML metadata field bibliography, you can include the citation data directly in the references field of the document's YAML metadata. The field should contain an array of YAML-encoded references, for example:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ---
 references:
 - type: article-journal
@@ -3954,8 +3765,7 @@ references:
 
  Citations go inside square brackets and are separated by semicolons. Each citation must have a key, composed of '@' + the citation identifier from the database, and may optionally have a prefix, a locator, and a suffix. The citation key must begin with a letter, digit, or _, and may contain alphanumerics, _, and internal punctuation characters (:.#$%&amp;-+?&lt;&gt;~/). Here are some examples:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 Blah blah[see @doe99, pp.33 - 35; also @smith04, chap.1].Blah blah[@doe99, pp.33 - 35, 38 - 39 and *passim *].Blah blah[@smith04; @doe99].
 </dd></dl>
  
@@ -3964,8 +3774,7 @@ Blah blah[see @doe99, pp.33 - 35; also @smith04, chap.1].Blah blah[@doe99, pp.33
 
  pandoc-citeproc will use heuristics to distinguish the locator from the suffix. In complex cases, the locator can be enclosed in curly braces (using pandoc-citeproc 0.15 and higher only):
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 [ @smith{ii, A, D - Z}, with a suffix ]
     [@smith, {pp.iv, vi - xi, (xv) - (xvii)} with suffix here]
 </dd></dl>
@@ -3973,16 +3782,14 @@ Blah blah[see @doe99, pp.33 - 35; also @smith04, chap.1].Blah blah[@doe99, pp.33
 
  A minus sign (-) before the @ will suppress mention of the author in the citation. This can be useful when the author is already mentioned in the text:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 Smith says blah [-@smith04].
 </pre></dd></dl>
  
 
  You can also write an in-text citation, as follows:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 @smith04 says blah.
 @smith04 [p. 33] says blah.
 </pre></dd></dl>
@@ -3990,8 +3797,7 @@ Smith says blah [-@smith04].
 
  If the style calls for a list of works cited, it will be placed in a div with id refs, if one exists:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ::: {#refs}
 :::
 </pre></dd></dl>
@@ -4001,8 +3807,7 @@ Smith says blah [-@smith04].
 
  If you wish the bibliography to have a section heading, you can set reference-section-title in the metadata, or put the heading at the beginning of the div with id refs (if you are using it) or at the end of your document:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 last paragraph...
 # References
 </pre></dd></dl>
@@ -4012,8 +3817,7 @@ last paragraph...
 
  If you want to include items in the bibliography without actually citing them in the body text, you can define a dummy nocite metadata field and put the citations there:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ---
 nocite: |
   @item1, @item2
@@ -4026,8 +3830,7 @@ nocite: |
 
  It is possible to create a bibliography with all the citations, whether or not they appear in the document, by using a wildcard:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ---
 nocite: |
   @*
@@ -4075,8 +3878,7 @@ nocite: |
 
  Allow whitespace between the two components of a reference link, for example,
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 [foo][bar].
 </dd></dl>
 
@@ -4128,8 +3930,7 @@ nocite: |
 
  Enables a MultiMarkdown style title block at the top of the document, for example:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 Title:   My title
 Author:  John Doe
 Date:    September 1, 2008
@@ -4146,8 +3947,7 @@ Comment: This is a sample mmd title block, with
 
  Parses PHP Markdown Extra abbreviation keys, like
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 *[HTML]: Hypertext Markup Language
 </pre></dd></dl>
  
@@ -4166,8 +3966,7 @@ Comment: This is a sample mmd title block, with
 
  Parses multimarkdown style key-value attributes on link and image references. This extension should not be confused with the link_attributes extension.
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 This is a reference ![image][ref] with multimarkdown attributes.
     [ref] : https : // path.to/image "Image title" width=20px height=30px
                     id = myId class
@@ -4230,8 +4029,7 @@ This is a reference ![image][ref] with multimarkdown attributes.
 
  Here's the Markdown source for a simple slide show, habits.txt:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 % Habits % John Doe % March 22, 2005
 #In the morning
                                     ##Getting up -
@@ -4244,8 +4042,7 @@ This is a reference ![image][ref] with multimarkdown attributes.
 
  To produce an HTML/JavaScript slide show, simply type
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -t FORMAT -s habits.txt -o habits.html
 </pre></dd></dl>
  
@@ -4258,8 +4055,7 @@ pandoc -t FORMAT -s habits.txt -o habits.html
 
  To produce a PDF slide show using beamer, type
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -t beamer habits.txt -o habits.pdf
 </pre></dd></dl>
  
@@ -4268,8 +4064,7 @@ pandoc -t beamer habits.txt -o habits.pdf
 
  To produce a Powerpoint slide show, type
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc habits.txt -o habits.pptx
 </pre></dd></dl>
 
@@ -4303,8 +4098,7 @@ pandoc habits.txt -o habits.pptx
 
  By default, these writers produce lists that display &quot;all at once.&quot; If you want your lists to display incrementally (one item at a time), use the -i option. If you want a particular list to depart from the default, put it in a div block with class incremental or nonincremental. So, for example, using the fenced div syntax, the following would be incremental regardless of the document default:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ::: incremental
 - Eat spaghetti
 - Drink wine
@@ -4314,8 +4108,7 @@ pandoc habits.txt -o habits.pptx
 
  or
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ::: nonincremental
 - Eat spaghetti
 - Drink wine
@@ -4325,8 +4118,7 @@ pandoc habits.txt -o habits.pptx
 
  While using incremental and nonincremental divs are the recommended method of setting incremental lists on a per-case basis, an older method is also supported: putting lists inside a blockquote will depart from the document default (that is, it will display incrementally without the -i option and all at once with the -i option):
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &gt; - Eat spaghetti
 &gt; - Drink wine
 </pre></dd></dl>
@@ -4342,8 +4134,7 @@ pandoc habits.txt -o habits.pptx
 
  You can add &quot;pauses&quot; within a slide by including a paragraph containing three dots, separated by spaces:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # Slide with a pause
 content before the pause
 . . .
@@ -4363,8 +4154,7 @@ content after the pause
 
  All reveal.js configuration options can be set through variables. For example, themes can be used by setting the theme variable:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 -V theme=moon
 </pre></dd></dl>
  
@@ -4373,16 +4163,14 @@ content after the pause
 
  To style beamer slides, you can specify a theme, colortheme, fonttheme, innertheme, and outertheme, using the -V option:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -t beamer habits.txt -V theme:Warsaw -o habits.pdf
 </pre></dd></dl>
  
 
  Note that heading attributes will turn into slide attributes (on a &lt;div&gt; or &lt;section&gt;) in HTML slide formats, allowing you to style individual slides. In beamer, the only heading attribute that affects slides is the allowframebreaks class, which sets the allowframebreaks option, causing multiple slides to be created if the content overfills the frame. This is recommended especially for bibliographies:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # References {.allowframebreaks}
 </pre></dd></dl>
 
@@ -4392,8 +4180,7 @@ pandoc -t beamer habits.txt -V theme:Warsaw -o habits.pdf
 
  Speaker notes are supported in reveal.js and PowerPoint (pptx) output. You can add notes to your Markdown document thus:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ::: notes
 This is my note.
 - It can contain Markdown
@@ -4412,8 +4199,7 @@ This is my note.
 
  To put material in side by side columns, you can use a native div container with class columns, containing two or more div containers with class column and a width attribute:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 :: :: :: :: :: :: ::
 {
     .columns
@@ -4427,8 +4213,7 @@ This is my note.
 
  Sometimes it is necessary to add the LaTeX [fragile] option to a frame in beamer (for example, when using the minted environment). This can be forced by adding the fragile class to the heading introducing the slide:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # Fragile slide {.fragile}
 </pre></dd></dl>
  
@@ -4457,8 +4242,7 @@ This is my note.
 
  For example in reveal.js:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 ---
 title: My Slideshow
 parallaxBackgroundImage: /path/to/my/background_image.png
@@ -4480,8 +4264,7 @@ Slide 2 has a special image for its background, even though the heading has no c
 
  EPUB metadata may be specified using the --epub-metadata option, but if the source document is Markdown, it is better to use a YAML metadata block. Here is an example:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 ---
 title:
 - type: main
@@ -4563,16 +4346,14 @@ ibooks:
 
  For epub3 output, you can mark up the heading that corresponds to an EPUB chapter using the epub:type attribute. For example, to set the attribute to the value prologue, use this markdown:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # My chapter {epub:type=prologue}
 </pre></dd></dl>
  
 
  Which will result in:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;body epub:type=&quot;frontmatter&quot;&gt;
   &lt;section epub:type=&quot;prologue&quot;&gt;
     &lt;h1&gt;My chapter&lt;/h1&gt;
@@ -4613,8 +4394,7 @@ ibooks:
 
  By default, pandoc will download media referenced from any &lt;img&gt;, &lt;audio&gt;, &lt;video&gt; or &lt;source&gt; element present in the generated EPUB, and include it in the EPUB container, yielding a completely self-contained EPUB. If you want to link to external media resources instead, use raw HTML in your source and add data-external=&quot;1&quot; to the tag with the src attribute. For example:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 &lt;audio controls=&quot;1&quot;&gt;
   &lt;source src=&quot;<a rel="nofollow" HREF="https://example.com/music/toccata.mp3">https://example.com/music/toccata.mp3</a>&quot;
           data-external=&quot;1&quot; type=&quot;audio/mpeg&quot;&gt;
@@ -4628,8 +4408,7 @@ ibooks:
 
  When creating a Jupyter notebook, pandoc will try to infer the notebook structure. Code blocks with the class code will be taken as code cells, and intervening content will be taken as Markdown cells. Attachments will automatically be created for images in Markdown cells. Metadata will be taken from the jupyter metadata field. For example:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 ---
 title: My notebook
 jupyter:
@@ -4674,8 +4453,7 @@ included as a cell attachment.
 
  If you want to add cell attributes, group cells differently, or add output to code cells, then you need to include divs to indicate the structure. You can use either fenced divs or native divs for this. Here is an example:
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 :: :: ::{.cell.markdown}
 #Lorem
     * *Lorem ipsum **dolor sit amet,
@@ -4733,16 +4511,14 @@ hello
 
  If you are not satisfied with the predefined styles, you can use --print-highlight-style to generate a JSON .theme file which can be modified and used as the argument to --highlight-style. To get a JSON version of the pygments style, for example:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc --print-highlight-style pygments &gt; my.theme
 </pre></dd></dl>
  
 
  Then edit my.theme and use it like this:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc --highlight-style my.theme
 </pre></dd></dl>
  
@@ -4765,16 +4541,14 @@ pandoc --highlight-style my.theme
 
  If you define a div or span with the attribute custom-style, pandoc will apply your specified style to the contained elements (with the exception of elements whose function depends on a style, like headings, code blocks, block quotes, or links). So, for example, using the bracketed_spans syntax,
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 [Get out] { custom - style = "Emphatically" }, he said.
 </dd></dl>
  
 
  would produce a docx file with &quot;Get out&quot; styled with character style Emphatically. Similarly, using the fenced_divs syntax,
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
 Dickinson starts the poem simply : :: : {custom - style = "Poetry"} | A Bird came down the Walk-- -
                                         | He did not know I saw-- - :::
 </dd></dl>
@@ -4800,8 +4574,7 @@ Dickinson starts the poem simply : :: : {custom - style = "Poetry"} | A Bird cam
 
  Without the +styles extension:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 $ pandoc test/docx/custom-style-reference.docx -f docx -t markdown
 This is some text.
 This is text with an *emphasized* text style. And this is text with a
@@ -4812,8 +4585,7 @@ This is text with an *emphasized* text style. And this is text with a
 
  And with the extension:
 <dl>
-<dt>
-</dt><dd> <pre><code>
+<dd> <pre><code>
 $ pandoc test / docx / custom - style - reference.docx - f docx + styles - t markdown :: : {custom - style = "First Paragraph"} This is some text.:: : :: : {custom - style = "Body Text"} This is text with an[emphasized]{custom - style = "Emphatic"} text style.And this is text with a[strengthened]{custom - style = "Strengthened"} text style.:: : :: : {custom - style = "My Block Style"} &gt; Here is a styled paragraph that inherits from Block Text.:::
 </code></pre></dd></dl>
  
@@ -4828,16 +4600,14 @@ $ pandoc test / docx / custom - style - reference.docx - f docx + styles - t mar
 
  To use a custom writer, simply specify the path to the Lua script in place of the output format. For example:
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc -t data/sample.lua
 </pre></dd></dl>
  
 
  Creating a custom writer requires writing a Lua function for each possible element in a pandoc document. To get a documented example which you can modify according to your needs, do
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 pandoc --print-default-data-file sample.lua
 </pre></dd></dl>
  

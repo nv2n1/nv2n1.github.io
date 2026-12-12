@@ -5,6 +5,7 @@ name: "begin"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-begin/"
+description: "begin - start a new block of code Synopsis begin; [COMMANDS...;] end Description The begin builtin is used to create a new block of code. The block is..."
 ---
 
 begin - start a new block of code
@@ -60,4 +61,4 @@ end &gt; out.html
 </pre> 
 
  
-&nbsp;<wbr>
+&nbsp;

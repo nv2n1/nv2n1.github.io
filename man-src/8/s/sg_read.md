@@ -46,9 +46,9 @@ description: "sg_read – read multiple blocks of data, optionally with SCSI REA
 <dd>When <i>TI</i> is 0 (default) doesn&#8217;t perform timing. When 1, times transfer and does throughput calculation, starting at the first issued command until completion. When 2, times transfer and does throughput calculation, starting at the second issued command until completion. When 3 times from third command, etc. An average number of commands (SCSI READs or Unix read()s) executed per second is also output.</dd>
 <dt><code>verbose</code>=<i>VERB</i></dt>
 <dd>as <i>VERB</i> increases so does the amount of debug output sent to stderr. Default value is zero which yields the minimum amount of debug output. A value of 1 reports extra information that is not repetitive.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Output the usage message then exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Output the version string then exit.</dd></dl>
 <h2>Notes</h2>
 <p>Various numeric arguments (e.g. <i>SKIP</i>) may include multiplicative suffixes or be given in hexadecimal. See the &quot;NUMERIC ARGUMENTS&quot; section in the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page. </p>
@@ -59,9 +59,9 @@ description: "sg_read – read multiple blocks of data, optionally with SCSI REA
 <p>Let us assume that /dev/sg0 is a disk and we wish to time the disk&#8217;s cache performance. </p>
 <pre><code>sg_read if=/dev/sg0 bs=512 count=1MB mmap=1 time=2</code></pre>
 <p> This command will continually read 128 512 byte blocks from block 0. The &quot;128&quot; is the default value for &#8216;bpt&#8217; while &quot;block 0&quot; is chosen because the &#8216;skip&#8217; argument was not given. This will continue until 1,000,000 blocks are read. The idea behind using &#8216;time=2&#8217; is that the first 64 KiB read operation will involve reading the magnetic media while the remaining read operations will &quot;hit&quot; the disk&#8217;s cache. The output of third command will look like this:<br/>
-&nbsp;<wbr>&nbsp;<wbr>time from second command to end was 4.50 secs, 113.70 MB/sec </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Average number of READ commands per second was 1735.27 </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>1000000+0 records in, SCSI commands issued: 7813</p>
+&nbsp;&nbsp;time from second command to end was 4.50 secs, 113.70 MB/sec </p>
+<p>&nbsp;&nbsp;Average number of READ commands per second was 1735.27 </p>
+<p>&nbsp;&nbsp;1000000+0 records in, SCSI commands issued: 7813</p>
 <h2>Exit Status</h2>
 <p>The exit status of sg_read is 0 when it is successful. Otherwise see the <a href="/docs/linux/man/8-sg3_utils/">sg3_utils</a>(8) man page.</p>
 <h2>Authors</h2>

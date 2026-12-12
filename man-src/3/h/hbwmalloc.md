@@ -58,8 +58,7 @@ int hbw_set_policy(hbw_policy_t mode);
 <h2>ERRORS</h2>
 <dl>
 <dt>Error codes described here are the POSIX standard error codes as defined in &lt;errno.h&gt;</dt>
-<dd>
-</dd><dt><code>hbw_check_available</code>()</dt>
+<dt><code>hbw_check_available</code>()</dt>
 <dd> returns <code>ENODEV</code> if high-bandwidth memory is unavailable.</dd>
 <dt><code>hbw_posix_memalign</code>() and <code>hbw_posix_memalign_psize</code>()</dt>
 <dd> If the <i>alignment</i> parameter is not a power of two, or was not a multiple of <i>sizoeof(void *)</i>, then <code>EINVAL</code> is returned. If there was insufficient memory to satisfy the request then <code>ENOMEM</code> is returned.</dd>

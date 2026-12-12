@@ -4,6 +4,7 @@ name: "stdaligned_storage"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdaligned_storage/"
+description: "std::aligned_storage - std::aligned_storage"
 ---
 
 std::aligned_storage - std::aligned_storage
@@ -41,12 +42,12 @@ Except for default argument, aligned_storage is expressible in terms of alignas:
  
 
  
-&nbsp;<wbr>&nbsp;template&lt;std::size_t Len, std::size_t Align /* default alignment not implemented */&gt; 
-&nbsp;<wbr>&nbsp;struct aligned_storage { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct type { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;alignas(Align) unsigned char data[Len]; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}; 
-&nbsp;<wbr>&nbsp;};
+&nbsp;&nbsp;template&lt;std::size_t Len, std::size_t Align /* default alignment not implemented */&gt; 
+&nbsp;&nbsp;struct aligned_storage { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct type { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alignas(Align) unsigned char data[Len]; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}; 
+&nbsp;&nbsp;};
 
 <h2>Example</h2>
 
@@ -99,18 +100,18 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;***** 
-&nbsp;<wbr>&nbsp;**********
+&nbsp;&nbsp;***** 
+&nbsp;&nbsp;**********
 
 <h2>See also</h2>
 
 alignas_specifier specifies that the storage for the variable should be aligned by specific amount <i>(C++11)</i> 
 alignment_of obtains the type's alignment requirements 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 aligned_union defines the type suitable for use as uninitialized storage for all given types 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 max_align_t trivial type with alignment requirement as great as any other scalar type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(typedef)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(typedef)</i> 
 <i>(C++11)</i> 

@@ -5,6 +5,7 @@ name: "libsolv-history"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-libsolv-history/"
+description: "libsolv-history - how the libsolv library came into existence"
 ---
 
 libsolv-history - how the libsolv library came into existence 
@@ -18,13 +19,11 @@ libsolv-history - how the libsolv library came into existence
  Back in 2002, I researched that using a dictionary approach for storing dependencies can reduce the packages file to 1/3 of its size. Extending this idea a bit more, I decided to store all strings and relations as unique 32-bit numbers. This has three big advantages: 
 
 <dl>
-<dt>
-</dt><dd> &bull; because of the unification, testing whether two strings are equal is the same as testing the equality of two numbers, thus very fast</dd></dl>
+<dd> &bull; because of the unification, testing whether two strings are equal is the same as testing the equality of two numbers, thus very fast</dd></dl>
  
 
 <dl>
-<dt>
-</dt><dd> &bull; much space is saved, as numbers do not take up as much space as strings the internal memory representation does not take more space on a 64-bit system where a pointer is twice the size of a 32-bit number</dd></dl>
+<dd> &bull; much space is saved, as numbers do not take up as much space as strings the internal memory representation does not take more space on a 64-bit system where a pointer is twice the size of a 32-bit number</dd></dl>
  
 
  Thus, the solv format was created, which stores a repository as a string dictionary, a relation dictionary and then all packages dependencies. Tests showed that reading and merging multiple solv repositories takes just some milliseconds.
@@ -60,18 +59,15 @@ libsolv-history - how the libsolv library came into existence
  The progress with the repository format and the solver attracted another hacker to the project: Michael Matz from the compiler team. He started with improving the repository parsers so that patches and content files also generate solvables. After that, he concentrated on storing all of the other metadata of the repositories that are not used for solving, like the package summaries and descriptions. At the end of October, a first version of this &quot;attribute store&quot; was checked in. Its design goals were: 
 
 <dl>
-<dt>
-</dt><dd> &bull; space efficient storage of attributes</dd></dl>
+<dd> &bull; space efficient storage of attributes</dd></dl>
  
 
 <dl>
-<dt>
-</dt><dd> &bull; paging/on demand loading of data</dd></dl>
+<dd> &bull; paging/on demand loading of data</dd></dl>
  
 
 <dl>
-<dt>
-</dt><dd> &bull; page compression</dd></dl>
+<dd> &bull; page compression</dd></dl>
  
 
  The first version of the attribute store used a different format for storing information, we later merged this format with the solv file format.

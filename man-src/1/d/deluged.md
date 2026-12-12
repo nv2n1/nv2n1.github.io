@@ -17,36 +17,36 @@ description: "deluged – a bittorrent client daemon"
 <h2>OPTIONS</h2>
 <h3>General Options</h3>
 <dl>
-<dt><code>-c&nbsp;<wbr></code><i>path</i>,&nbsp;<wbr><code>&#8211;config=</code><i>path</i></dt>
+<dt><code>-c&nbsp;</code><i>path</i>,&nbsp;<code>--config=</code><i>path</i></dt>
 <dd> Set the config directory location. </dd>
 </dl>
 <h3>Daemon Options</h3>
 <dl>
-<dt><code>-p&nbsp;<wbr></code><i>port</i>,&nbsp;<wbr><code>&#8211;port=</code><i>port</i></dt>
+<dt><code>-p&nbsp;</code><i>port</i>,&nbsp;<code>--port=</code><i>port</i></dt>
 <dd> Port daemon will listen on, default is 58846</dd>
-<dt><code>-i&nbsp;<wbr></code><i>ip_address</i>,&nbsp;<wbr><code>&#8211;interface=</code><i>ip_address</i></dt>
+<dt><code>-i&nbsp;</code><i>ip_address</i>,&nbsp;<code>--interface=</code><i>ip_address</i></dt>
 <dd> Interface daemon will listen for bittorrent connections on, this should be an IP address</dd>
-<dt><code>-u&nbsp;<wbr></code><i>ip_address</i>,&nbsp;<wbr><code>&#8211;ui-interface=</code><i>ip_address</i></dt>
+<dt><code>-u&nbsp;</code><i>ip_address</i>,&nbsp;<code>--ui-interface=</code><i>ip_address</i></dt>
 <dd> Interface daemon will listen for UI connections on, this should be an IP address</dd>
-<dt><code>-d, &#8211;do-not-daemonize</code></dt>
+<dt><code>-d, --do-not-daemonize</code></dt>
 <dd> Do not daemonize</dd>
-<dt><code>-P&nbsp;<wbr></code><i>file</i>,&nbsp;<wbr><code>&#8211;pidfile=</code><i>file</i></dt>
+<dt><code>-P&nbsp;</code><i>file</i>,&nbsp;<code>--pidfile=</code><i>file</i></dt>
 <dd> Use pidfile to store process id </dd>
 </dl>
 <h3>Logging Options</h3>
 <dl>
-<dt><code>-l&nbsp;<wbr></code><i>file</i>,&nbsp;<wbr><code>&#8211;logfile=</code><i>file</i></dt>
+<dt><code>-l&nbsp;</code><i>file</i>,&nbsp;<code>--logfile=</code><i>file</i></dt>
 <dd> Output to designated logfile instead of stdout</dd>
-<dt><code>-L&nbsp;<wbr></code><i>loglevel</i>,&nbsp;<wbr><code>&#8211;loglevel=</code><i>loglevel</i></dt>
+<dt><code>-L&nbsp;</code><i>loglevel</i>,&nbsp;<code>--loglevel=</code><i>loglevel</i></dt>
 <dd> Set the log level (default is error): <code>none, info, warning, error, critical, debug</code></dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd> Sets the log level to &#8216;none&#8217;, same as `-L none` </dd>
 </dl>
 <h3>Help Options</h3>
 <dl>
-<dt><code>-v, &#8211;version</code></dt>
+<dt><code>-v, --version</code></dt>
 <dd> Show program&#8217;s version number and exit.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show help message and exit. </dd>
 </dl>
 <h2>SEE ALSO</h2>

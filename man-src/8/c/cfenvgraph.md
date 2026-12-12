@@ -13,8 +13,7 @@ description: "cfengine – network configuration engine"
 <h2>Command Line Options</h2>
 <dl>
 <dt>&#8211;help</dt>
-<dd>
-</dd><dt>&#8211;file</dt>
+<dt>&#8211;file</dt>
 <dd><code>Override default input database</code></dd>
 <dt>&#8211;erasehistory</dt>
 <dd><code>Erase machine-learned history of named traces. Comma separated list (no spaces)</code></dd>
@@ -35,7 +34,7 @@ description: "cfengine – network configuration engine"
 <dt>&#8211;now</dt>
 <dd><code>Show data for last four hours only in high resolution.</code></dd>
 <dt>&#8211;verbose</dt>
-<dd></dd></dl>
+</dl>
 <h2>Description</h2>
 <p><code>cfengine</code> is a language based system specifically designed for testing and configuring unix-like systems attached to a TCP/IP network. Cfenvd is part of the anomaly detection subsystem for cfagent. <code>cfenvgraph is a research tool for extracting graphs of the</code> learned history of system performance from the learned database. Users are referred to the web page <a rel="nofollow" href="http://www.cfengine.org/confdir/cfenvgraph.html">http://www.cfengine.org/confdir/cfenvgraph.html</a> for an explanation of this graphical tool. </p>
 <h2>Author</h2>

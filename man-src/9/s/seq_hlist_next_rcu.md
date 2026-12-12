@@ -13,8 +13,7 @@ description: "seq_hlist_next_rcu – move to the next position of the hlist prot
 <h2>Arguments</h2>
 <p><i>v</i></p>
 <dl>
-<dd>
-</dd><dd>the current iterator</dd></dl>
+<dd>the current iterator</dd></dl>
 <p> <i>head</i></p>
 <dl>
 <dd>the head of the hlist</dd></dl>

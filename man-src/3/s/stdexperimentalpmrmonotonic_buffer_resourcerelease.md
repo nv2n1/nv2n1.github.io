@@ -4,6 +4,7 @@ name: "stdexperimentalpmrmonotonic_buffer_resourcerelease"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalpmrmonotonic_buffer_resourcerelease/"
+description: "std::experimental::pmr::monotonic_buffer_resource::release - std::experimental::pmr::monotonic_buffer_resource::release"
 ---
 
 std::experimental::pmr::monotonic_buffer_resource::release - std::experimental::pmr::monotonic_buffer_resource::release
@@ -17,5 +18,5 @@ Memory is released back to the upstream resource even if deallocate has not been
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;deallocates memory 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;deallocates memory 
 deallocate <i>(public member function of std::experimental::pmr::memory_resource)</i> 

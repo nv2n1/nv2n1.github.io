@@ -4,6 +4,7 @@ name: "stdclock"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdclock/"
+description: "std::clock - std::clock"
 ---
 
 std::clock - std::clock
@@ -68,12 +69,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;CPU time used: 1590.00 ms 
-&nbsp;<wbr>&nbsp;Wall clock time passed: 808.23 ms
+&nbsp;&nbsp;CPU time used: 1590.00 ms 
+&nbsp;&nbsp;Wall clock time passed: 808.23 ms
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;converts a time_t object to a textual representation 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;converts a time_t object to a textual representation 
 ctime <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns the current time of the system as time since epoch 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns the current time of the system as time since epoch 
 time <i>(function)</i> 

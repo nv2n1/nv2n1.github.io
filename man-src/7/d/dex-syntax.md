@@ -43,7 +43,7 @@ description: "Syntax of syntax highlighting files used by dex."
 <dl>
 <dd>Use conditional <code>inlist</code> to test if a buffered string is in a list.</dd></dl>
 <dl>
-<dd>&nbsp;<wbr>-i Make list case-insensitive.</dd></dl>
+<dd>&nbsp;-i Make list case-insensitive.</dd></dl>
 <h3>Conditionals</h3>
 <p>bufis [-i] &lt;string&gt; &lt;destination&gt; [emit-name]</p>
 <dl>

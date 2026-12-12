@@ -4,6 +4,7 @@ name: "pmix_abort"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-pmix_abort/"
+description: "PMIx_Abort - Abort the specified processes"
 ---
 
 PMIx_Abort - Abort the specified processes

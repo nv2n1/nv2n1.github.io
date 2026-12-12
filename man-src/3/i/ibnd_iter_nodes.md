@@ -21,5 +21,4 @@ void ibnd_iter_nodes(ibnd_fabric_t *fabric, ibnd_iter_func_t func, void *user_da
 <h2>AUTHORS</h2>
 <dl>
 <dt>Ira Weiny &lt;weiny2 [at] llnl.gov&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

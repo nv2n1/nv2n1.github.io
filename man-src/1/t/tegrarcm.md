@@ -42,23 +42,23 @@ description: "tegrarcm – tegra firmware download utility"
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;bct </code><i>bctfile</i></dt>
+<dt><code>--bct </code><i>bctfile</i></dt>
 <dd> Specify the BCT file to download to the Tegra device. This file contains memory configuation information for the board. BCT files can be obtained through the NVIDIA L4T distribution or generated with cbootimage and a proper configuration file.</dd>
-<dt><code>&#8211;bootloader </code><i>blfile</i></dt>
+<dt><code>--bootloader </code><i>blfile</i></dt>
 <dd> Specify the bootloader file to download to the Tegra device. This is the firmware file that will be downloaded and executed.</dd>
-<dt><code>&#8211;loadaddr </code><i>loadaddr</i></dt>
+<dt><code>--loadaddr </code><i>loadaddr</i></dt>
 <dd> Specify the address the bootloader will be loaded at. This should be specified in hex and is typically 0x108000 for a Tegra20 device or 0x80108000 for a Tegra30, Tegra114, or Tegra124 device.</dd>
-<dt><code>&#8211;entryaddr </code><i>entryaddr</i></dt>
+<dt><code>--entryaddr </code><i>entryaddr</i></dt>
 <dd> Specify the entry address that control will be passed to after the firmware is loaded. This should be specified in hex. If this option is omitted it is assumed to be the same as the load address.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the version number and exit.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help text and exit.</dd>
-<dt><code>&#8211;miniloader </code><i>mlfile</i></dt>
+<dt><code>--miniloader </code><i>mlfile</i></dt>
 <dd> Read the miniloader from the specified file instead of using the built-in one.</dd>
-<dt><code>&#8211;miniloader_entry </code><i>mlentry</i></dt>
+<dt><code>--miniloader_entry </code><i>mlentry</i></dt>
 <dd> Specify the entry address of the miniloader.</dd>
-<dt><code>&#8211;usb-port-path </code><i>path</i></dt>
+<dt><code>--usb-port-path </code><i>path</i></dt>
 <dd> Specify the physical USB port path of the Tegra device to control. </dd>
 </dl>
 <h2>USB PORT PATH</h2>

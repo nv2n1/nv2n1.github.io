@@ -4,6 +4,7 @@ name: "stdgslice_arrayoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdgslice_arrayoperator/"
+description: "std::gslice_array<T>::operator= - std::gslice_array<T>::operator="
 ---
 
 std::gslice_array&lt;T&gt;::operator= - std::gslice_array&lt;T&gt;::operator=

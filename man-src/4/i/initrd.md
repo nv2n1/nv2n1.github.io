@@ -49,7 +49,7 @@ description: "initrd – boot loader initialized RAM disk"
 <p> echo 0x365 &gt;/proc/sys/kernel/real-root-dev </p>
 <p> For an NFS example, the following shell command lines would change the normal root device to the NFS directory <i>/var/nfsroot</i> on a local networked NFS server with IP number 193.8.232.7 for a system with IP number 193.8.232.2 and named &quot;idefix&quot;: </p>
 <p> echo /var/nfsroot &gt;/proc/sys/kernel/nfs-root-name echo 193.8.232.2:193.8.232.7::255.255.255.0:idefix \<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;&gt;/proc/sys/kernel/nfs-root-addrs echo 255 &gt;/proc/sys/kernel/real-root-dev </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&gt;/proc/sys/kernel/nfs-root-addrs echo 255 &gt;/proc/sys/kernel/real-root-dev </p>
 <p> <code>Note</code>: The use of <i>/proc/sys/kernel/real-root-dev</i> to change the root filesystem is obsolete. See the Linux kernel source file <i>Documentation/admin-guide/initrd.rst</i> (or <i>Documentation/initrd.txt</i> before Linux 4.10) as well as <code><a href="/docs/linux/man/2-pivot_root/">pivot_root</a></code>(2) and <code><a href="/docs/linux/man/8-pivot_root/">pivot_root</a></code>(8) for information on the modern method of changing the root filesystem.</p>
 <h3>Usage</h3>
 <p>The main motivation for implementing <code>initrd</code> was to allow for modular kernel configuration at system installation. </p>

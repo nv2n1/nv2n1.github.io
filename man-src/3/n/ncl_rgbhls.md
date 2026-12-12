@@ -4,6 +4,7 @@ name: "ncl_rgbhls"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_rgbhls/"
+description: "RGBHLS - Converts a color specification given in the Red, Green, Blue (RGB) color space to color values in the Hue, Lightness, Saturation (HLS) color space."
 ---
 
 RGBHLS - Converts a color specification given in the Red, Green, Blue (RGB) color space to color values in the Hue, Lightness, Saturation (HLS) color space.

@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-funsky/"
 description: "funsky – convert between image and sky coordinates"
 ---
 
-<p> <code>funsky &#8211; convert between image and sky coordinates</code></p>
+<p> <code>funsky -- convert between image and sky coordinates</code></p>
 <h2>SYNOPSIS</h2>
 <pre><code>
 funsky iname[ext] #RA, Dec(deg) or image pix from stdin funsky iname[ext][lname] #RA, Dec(deg) or image pix from list funsky iname[ext][col1][col2] #named cols : units from stdin funsky iname[ext][lname][col1][col2] #named cols : units from list

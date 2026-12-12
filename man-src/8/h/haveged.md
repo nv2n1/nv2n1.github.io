@@ -36,7 +36,7 @@ description: "haveged – Generate random numbers and feed linux random device."
 <dt>-r n, &#8211;run=n</dt>
 <dd>Set run level for daemon interface: </dd>
 <p> n = 0 Run as daemon &#8211; must be root. Fills /dev/random when the supply of random bits<br/>
-&nbsp;<wbr>falls below the low water mark of the device.&nbsp;<wbr> </p>
+&nbsp;falls below the low water mark of the device.&nbsp; </p>
 <p> n = 1 Display configuration info and terminate. </p>
 <p> n &gt; 1 Write &lt;n&gt; kb of output. Deprecated (use &#8211;number instead), only provided for backward compatibility. </p>
 <p> If &#8211;number is specified, values other than 0,1 are ignored. Default is 0.</p>

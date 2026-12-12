@@ -29,14 +29,12 @@ description: "xpbs – GUI front end to PBS commands"
 <h2>RUNNING XPBS</h2>
 <p> To run <code>xpbs</code> as a regular, non-privileged user, type:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code> </p>
 </dd></dl>
 <p> To run xpbs</code> with the additional purpose of terminating PBS servers, stopping and starting queues, or running/rerunning jobs, then run:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <code> </p>
 </dd></dl>
 <p> NOTE: Be sure to appropriately set ~/.rhosts file if you&#8217;re planning to submit jobs to some remote server, and expecting output files to be returned to the local host (where xpbs was run). Usually, adding the PBS hostname running the server to your .rhosts file locally, and adding the name of the local machine to the .rhosts file at remote host, should be sufficient. </p>
@@ -44,12 +42,11 @@ description: "xpbs – GUI front end to PBS commands"
 <h2>THE XPBS DISPLAY</h2>
 <p> This section describes the main parts of the <code>xpbs</code> display. The main window is composed of 5 distinct areas (subwindows) arranged vertically (one on top of another) in the following order:</p>
 <dl>
-<dt>
-</dt><dd> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1) Menu<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>2) Hosts<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>3) Queues<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>4) Jobs<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>5) Info
+<dd> &nbsp;&nbsp;&nbsp;1) Menu<br/>
+ &nbsp;&nbsp;&nbsp;2) Hosts<br/>
+ &nbsp;&nbsp;&nbsp;3) Queues<br/>
+ &nbsp;&nbsp;&nbsp;4) Jobs<br/>
+ &nbsp;&nbsp;&nbsp;5) Info
 </dd></dl>
 <p> <code>Menu</code>. The Menu area is composed of a row of command buttons that signal some action with a click of the left mouse button. The buttons are:</p>
 <dl>
@@ -81,9 +78,8 @@ description: "xpbs – GUI front end to PBS commands"
 </dl>
 <p> The server hosts can be chosen by specifying in the ~/.xpbsrc file (or .Xdefaults) the resource:</p>
 <dl>
-<dt>
-</dt><dd>
-<p> *serverHosts:<tt>&nbsp;<wbr>&nbsp;<wbr></tt>hostname1 hostname2 &#8230;</p>
+<dd>
+<p> *serverHosts:<tt>&nbsp;&nbsp;</tt>hostname1 hostname2 &#8230;</p>
 </dd></dl>
 <p> Another way of specifying the host is to click on the Preferences button in the Menu region, and manipulate the server Hosts entry widget from the preferences dialog box. </p>
 <p> <code>Queues</code>. The Queues area is composed of a leading horizontal QUEUES bar, a listbox, and a set of command buttons. The QUEUES bar lists the hosts that are consulted when listing queues; the bar also contains a minimize/maximize button for displaying or iconizing the Queues region. The listbox displays information about queues managed by the server host(s) selected from the Hosts listbox; each listbox entry is meant to be selected (highlighted) via a single left mouse button click, shift key + mouse button 1 click for contiguous selection, or cntrl key + mouse button 1 click for non-contiguous selection. The command buttons represent actions for operating on selected queue(s), and commonly found buttons are:</p>
@@ -174,10 +170,10 @@ description: "xpbs – GUI front end to PBS commands"
 <dd> <code>text</code> &#8211; an editor like widget. This widget is brought into focus with a click of the left mouse button. To manipulate this widget, simply type in the text. Use of arrow keys, backspace/delete key, mouse selection of text for deletion or overwrite, copying and pasting with sole use of mouse buttons are permitted. This widget is usually accompanied by a scrollbar for vertically scanning a long entry.</dd></dl>
 <h2>SUBMITTING JOBS</h2>
 <p> Submitting a PBS job requires only to manipulate the widgets found in the Submit window. The submit dialog box is composed of 4 distinct regions: </p>
-<p> &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>1) Job Script<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>2) OPTIONS<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>3) OTHER OPTIONS<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>4) Command Buttons </p>
+<p> &nbsp;&nbsp;&nbsp;1) Job Script<br/>
+ &nbsp;&nbsp;&nbsp;2) OPTIONS<br/>
+ &nbsp;&nbsp;&nbsp;3) OTHER OPTIONS<br/>
+ &nbsp;&nbsp;&nbsp;4) Command Buttons </p>
 <p> The Job Script file region is at the upper left, the OPTIONS region containing various widgets for setting job attributes is scattered all over the dialog box, the OTHER OPTIONS is located just below the Job Script file region, and Command Buttons region is at the bottom. </p>
 <p> The job script region is composed of a header box, the text box, FILE entry box, and a couple of buttons labeled <i> and If you have a script file containing PBS options and executable lines, then type the name of the file on the FILE entry box, and then click on the button. The various widgets in the Submit window will get loaded with values found in the script file. The script file text box will only be loaded with executable lines (non-PBS) found in the script. The job script header box has a entry box that can be modified to specify the PBS directive to look for when parsing a script file for PBS options. If you don&#8217;t have a script file, you can start typing the executable lines of the job in the file text box. </p>
 <p> To submit a job, perform the following steps:</p>
@@ -324,7 +320,7 @@ description: "xpbs – GUI front end to PBS commands"
 <dd> a curly-braced list of resource names as according to architecture known to xpbs. The format is as follows:<br/>
  { &lt;arch-type1&gt; resname1 resname2 &#8230; resnameN }<br/>
  { &lt;arch-type2&gt; resname1 resname2 &#8230; resnameN } </dd>
-<p>&nbsp;<wbr>. . .<br/>
+<p>&nbsp;. . .<br/>
  { &lt;arch-typeN&gt; resname1 resname2 &#8230; resnameN }</dl>
 <h2>XPBS AND PBS COMMANDS</h2>
 <p> <code>xpbs</code> calls PBS commands as follows:</p>
@@ -344,7 +340,7 @@ description: "xpbs – GUI front end to PBS commands"
 <dt>enable</dt>
 <dd> qenable &lt;selected queue(s)&gt;</dd>
 <dt>disable</dt>
-<dd> qdisable &lt;selected queue(s)&gt;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt></dd>
+<dd> qdisable &lt;selected queue(s)&gt;<tt>&nbsp;&nbsp;&nbsp;</tt></dd>
 <dt>detail (Jobs)</dt>
 <dd> qstat -f &lt;selected job(s)&gt;</dd>
 <dt>modify</dt>

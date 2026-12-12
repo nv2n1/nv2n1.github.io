@@ -14,7 +14,7 @@ description: "strmode – convert inode status information into a symbolic strin
 <p>In bsd/string.h Ft void Fn strmode mode_t mode char *bp</p>
 <h2>Description</h2>
 <p>The Fn strmode function converts a file Fa mode (the type and permission information associated with an inode, see <a href="/docs/linux/man/2-stat/">stat</a>(2)) into a symbolic string which is stored in the location referenced by Fa bp . This stored string is eleven characters in length plus a trailing <code>NUL</code> The first character is the inode type, and will be one of the following: </p>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd>regular file</dd>
 <dt><code>b</code></dt>
 <dd>block special</dd>
@@ -48,7 +48,7 @@ description: "strmode – convert inode status information into a symbolic strin
 <dd>If the character is part of the other permissions and the file is executable or the directory searchable by others, and the &#8220;sticky&#8221; (<code>S_ISVTX</code> ) bit is set.</dd>
 <dt><code>x</code></dt>
 <dd>The file is executable or the directory is searchable.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd>None of the above apply.</dd></dl>
 <p> The last character is a plus sign &#8220;+&#8221; if any there are any alternate or additional access control methods associated with the inode, otherwise it will be a space.</p>
 <h2>See Also</h2>

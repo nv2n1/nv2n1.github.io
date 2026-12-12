@@ -256,12 +256,12 @@ enum qb_log_target_slot __attribute__</code></pre>
 * qb_logt(LOG_INFO, 0, &quot;hello&quot;);
 * }
 * </pre>
-<p>&nbsp;<wbr>The code above will produce:&nbsp;<wbr> </p>
+<p>&nbsp;The code above will produce:&nbsp; </p>
 <pre>* [libqb] some message
 * [three] info hello
 * [MAIN ] info hello
 * </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h2>Macro Definition Documentation</h2>
 <h3>#define LOG_TRACE (LOG_DEBUG + 1)</h3>
 <h3>#define qb_enter() <code>qb_log</code>(<code>LOG_TRACE</code>, &#8216;ENTERING %s()&#8217;, __func__)</h3>
@@ -320,91 +320,59 @@ enum qb_log_target_slot __attribute__</code></pre>
 <p><code>Enumerator</code></p>
 <dl>
 <dt><i>QB_LOG_CONF_ENABLED </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_CONF_FACILITY </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_CONF_DEBUG </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_CONF_SIZE </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_CONF_THREADED </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_CONF_PRIORITY_BUMP </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_CONF_STATE_GET </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_CONF_FILE_SYNC </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_CONF_EXTENDED </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_CONF_IDENT </i></dt>
-<dd></dd></dl>
+<dt><i>QB_LOG_CONF_FACILITY </i></dt>
+<dt><i>QB_LOG_CONF_DEBUG </i></dt>
+<dt><i>QB_LOG_CONF_SIZE </i></dt>
+<dt><i>QB_LOG_CONF_THREADED </i></dt>
+<dt><i>QB_LOG_CONF_PRIORITY_BUMP </i></dt>
+<dt><i>QB_LOG_CONF_STATE_GET </i></dt>
+<dt><i>QB_LOG_CONF_FILE_SYNC </i></dt>
+<dt><i>QB_LOG_CONF_EXTENDED </i></dt>
+<dt><i>QB_LOG_CONF_IDENT </i></dt>
+</dl>
 <h3>enum <code>qb_log_filter_conf</code></h3>
 <p><code>Enumerator</code></p>
 <dl>
 <dt><i>QB_LOG_FILTER_ADD </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_FILTER_REMOVE </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_FILTER_CLEAR_ALL </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_TAG_SET </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_TAG_CLEAR </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_TAG_CLEAR_ALL </i></dt>
-<dd></dd></dl>
+<dt><i>QB_LOG_FILTER_REMOVE </i></dt>
+<dt><i>QB_LOG_FILTER_CLEAR_ALL </i></dt>
+<dt><i>QB_LOG_TAG_SET </i></dt>
+<dt><i>QB_LOG_TAG_CLEAR </i></dt>
+<dt><i>QB_LOG_TAG_CLEAR_ALL </i></dt>
+</dl>
 <h3>enum <code>qb_log_filter_type</code></h3>
 <p><code>Enumerator</code></p>
 <dl>
 <dt><i>QB_LOG_FILTER_FILE </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_FILTER_FUNCTION </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_FILTER_FORMAT </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_FILTER_FILE_REGEX </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_FILTER_FUNCTION_REGEX </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_FILTER_FORMAT_REGEX </i></dt>
-<dd></dd></dl>
+<dt><i>QB_LOG_FILTER_FUNCTION </i></dt>
+<dt><i>QB_LOG_FILTER_FORMAT </i></dt>
+<dt><i>QB_LOG_FILTER_FILE_REGEX </i></dt>
+<dt><i>QB_LOG_FILTER_FUNCTION_REGEX </i></dt>
+<dt><i>QB_LOG_FILTER_FORMAT_REGEX </i></dt>
+</dl>
 <h3>enum <code>qb_log_target_slot</code></h3>
 <p><code>Enumerator</code></p>
 <dl>
 <dt><i>QB_LOG_TARGET_START </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_TARGET_STATIC_START </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_SYSLOG </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_STDERR </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_BLACKBOX </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_STDOUT </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_TARGET_STATIC_MAX </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_TARGET_STATIC_END </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_TARGET_DYNAMIC_START </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_TARGET_MAX </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_TARGET_DYNAMIC_END </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_TARGET_END </i></dt>
-<dd></dd></dl>
+<dt><i>QB_LOG_TARGET_STATIC_START </i></dt>
+<dt><i>QB_LOG_SYSLOG </i></dt>
+<dt><i>QB_LOG_STDERR </i></dt>
+<dt><i>QB_LOG_BLACKBOX </i></dt>
+<dt><i>QB_LOG_STDOUT </i></dt>
+<dt><i>QB_LOG_TARGET_STATIC_MAX </i></dt>
+<dt><i>QB_LOG_TARGET_STATIC_END </i></dt>
+<dt><i>QB_LOG_TARGET_DYNAMIC_START </i></dt>
+<dt><i>QB_LOG_TARGET_MAX </i></dt>
+<dt><i>QB_LOG_TARGET_DYNAMIC_END </i></dt>
+<dt><i>QB_LOG_TARGET_END </i></dt>
+</dl>
 <h3>enum <code>qb_log_target_state</code></h3>
 <p><code>Enumerator</code></p>
 <dl>
 <dt><i>QB_LOG_STATE_UNUSED </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_STATE_DISABLED </i></dt>
-<dd>
-</dd><dt><i>QB_LOG_STATE_ENABLED </i></dt>
-<dd></dd></dl>
+<dt><i>QB_LOG_STATE_DISABLED </i></dt>
+<dt><i>QB_LOG_STATE_ENABLED </i></dt>
+</dl>
 <h2>Function Documentation</h2>
 <h3>struct <code>qb_log_callsite</code> __attribute__ ((aligned(8)))</h3>
 <h3>void qb_log_blackbox_print_from_file (const char *filename)</h3>
@@ -429,7 +397,7 @@ enum qb_log_target_slot __attribute__</code></pre>
 * _stop = dlsym (dl_handle, &quot;__stop___verbose&quot;);
 * qb_log_callsites_register(_start, _stop);
 * </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>int32_t qb_log_ctl (int32_ttarget, enum <code>qb_log_conf</code>conf_type, int32_targ)</h3>
 <p>Main logging control function. </p>
 <p> <code>Parameters:</code></p>
@@ -499,7 +467,7 @@ enum qb_log_target_slot __attribute__</code></pre>
 * }
 * }
 * </pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>void qb_log_fini (void)</h3>
 <p>Logging system finalization function. It releases any shared memory. Stops the logging thread if running. Flushes the last messages to their destinations.</p>
 <h3>void qb_log_format_set (int32_tt, const char *format)</h3>

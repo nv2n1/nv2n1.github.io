@@ -15,15 +15,13 @@ description: "makedepf90 – creates Makefile dependency list for Fortran source
 <p> <i>makedepf90</i> is a program for automatic creation of dependency lists and compilation rules for Makefiles. </p>
 <p> The original idea was to provide the same functionality for Fortran as</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> gcc -MM *.c</dd></dl>
 <p> does for C. Nowadays makedepf90 actually supersedes this functionality, making me wonder if I should extend makedepf90 to support C and C++ too ;-). </p>
 <p> <i>makedepf90</i> supports both <code>modules</code>, <code>include</code>:s, <code><a href="/docs/linux/man/1-cpp/">cpp</a></code>(1) <code>#include</code>:s, <code>f90ppr</code>(1) <code>$include</code>:s and <code>coco</code>(1) <code>??includes</code> and set-files. </p>
 <p> <i>makedepf90</i> reads Fortran source files given on the command line, and writes a dependency list to stdout; for every file it writes a line with the following format:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> <i>targets</i> : <i>prerequisites</i></dd></dl>
 <p> <i>Targets</i> are the files that will be the result of compiling the file with the <code>-c</code> option, and <i>prerequisites</i> are files that are needed to compile the file. In addition, <i>makedepf90</i> can optionally create the dependency line and make-rule needed to link the final executable.</p>
 <h3>Fortran dependencies</h3>
@@ -42,9 +40,9 @@ description: "makedepf90 – creates Makefile dependency list for Fortran source
 <h2>OPTIONS</h2>
 <p> These options may be given anywhere, in any order, on the command line. Space between an option and its argument is optional. Options may not be grouped (<code>-hW</code> is not the same thing as <code>-h -W</code>).</p>
 <dl>
-<dt><code>-h</code> or <code>&#8211;help</code></dt>
+<dt><code>-h</code> or <code>--help</code></dt>
 <dd> Print a short help message to stdout and quit.</dd>
-<dt><code>-V</code> or <code>&#8211;version</code></dt>
+<dt><code>-V</code> or <code>--version</code></dt>
 <dd> Print version and copyright information to stdout and quit</dd>
 <dt><code>-W</code> or <code>-Wmissing</code></dt>
 <dd> Print warnings about missing modules and include files</dd>
@@ -59,14 +57,12 @@ description: "makedepf90 – creates Makefile dependency list for Fortran source
 <dt><code>-r</code><i> rule</i></dt>
 <dd> Add <i>rule</i> (indented by a tab) to all dependency lines except lines given rule(s) with the <code>-R</code> option.</dd></dl>
 <dl>
-<dt>
-</dt><dd> <i>rule</i> may contains the following modifiers: <code>%f</code> for the name of the source file (without suffix) the dependency line is created for, and <code>%%</code> for &#8216;%&#8217;.</dd></dl>
+<dd> <i>rule</i> may contains the following modifiers: <code>%f</code> for the name of the source file (without suffix) the dependency line is created for, and <code>%%</code> for &#8216;%&#8217;.</dd></dl>
 <dl>
 <dt><code>-R</code><i> &#8216;pattern&#8217; &#8216;rule&#8217;</i></dt>
 <dd> Compile files matching the shell pattern <i>pattern</i> using the rule <i>rule</i>. In <i>pattern</i>, the following wildcards can be used: <code>*</code> = any number of any characters, <code>?</code> = any character and <code>[abc]</code> = any of <code>a</code>, <code>b</code> or <code>c</code>. Note that the patter-matching is to be performed by <i>makedepf90</i>, not the shell. Therefore <i>pattern</i> should be enclosed in quotes (<code>&quot;</code> or <code>&#8216;</code>). For <i>rule</i> applies the same rules as for <code>-r</code> above.</dd></dl>
 <dl>
-<dt>
-</dt><dd> Note that there is a subtle difference between &quot;<code>-r</code> <i>rule</i>&quot; and &quot;<code>-R</code> &#8216;*&#8217; <i>rule</i>&quot;. In the former case <i>rule</i> will be applied only to lines not given any rule using <code>-R</code>, while in the latter case, <i>rule</i> will be applied to <i>all</i> lines.</dd></dl>
+<dd> Note that there is a subtle difference between &quot;<code>-r</code> <i>rule</i>&quot; and &quot;<code>-R</code> &#8216;*&#8217; <i>rule</i>&quot;. In the former case <i>rule</i> will be applied only to lines not given any rule using <code>-R</code>, while in the latter case, <i>rule</i> will be applied to <i>all</i> lines.</dd></dl>
 <dl>
 <dt><code>-fixed</code> / <code>-free</code></dt>
 <dd> Treat the files as fixed/free source format. If both options are given, the latter is used. Default: Files with suffixes <code>.f, .F, .for, .FOR </code>or<code> .ftn</code> are treated as fixed format and <code>.f90, .F90, .f95 </code>or<code> .F95</code> are treated as free format.</dd>
@@ -91,36 +87,36 @@ description: "makedepf90 – creates Makefile dependency list for Fortran source
 <h3>Basic Usage</h3>
 <p> Here&#8217;s an example of basic <i>makedepf90</i> usage together with <code><a href="/docs/linux/man/1-make/">make</a></code>(1). Create a file named <code>Makefile</code> with the following contents: </p>
 <p> &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;-<br/>
-&nbsp;<wbr><br/>
-&nbsp;<wbr>#&nbsp;<wbr>FC&nbsp;<wbr>=&nbsp;<wbr>the compiler to use<br/>
-&nbsp;<wbr>FC=f90 </p>
-<p>&nbsp;<wbr>#&nbsp;<wbr>Compiler options<br/>
-&nbsp;<wbr>FFLAGS=-O </p>
-<p>&nbsp;<wbr>#&nbsp;<wbr>List libraries used by the program here<br/>
-&nbsp;<wbr>LIBS= </p>
-<p>&nbsp;<wbr>#&nbsp;<wbr>Suffix-rules:&nbsp;<wbr>&nbsp;<wbr>Begin by throwing away all old suffix-<br/>
-&nbsp;<wbr>#&nbsp;<wbr>rules, and then create new ones for compiling&nbsp;<wbr><br/>
-&nbsp;<wbr>#&nbsp;<wbr>*.f90-files.<br/>
-&nbsp;<wbr>.SUFFIXES:<br/>
-&nbsp;<wbr>.SUFFIXES: .f90 .o </p>
-<p>&nbsp;<wbr>.f90.o:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>$(FC) -c $(FFLAGS) $&lt;</p>
-<p>&nbsp;<wbr>#&nbsp;<wbr>Include the dependency-list created by makedepf90 below<br/>
-&nbsp;<wbr>include .depend </p>
-<p>&nbsp;<wbr>#&nbsp;<wbr>target&nbsp;<wbr>&#8216;clean&#8217;&nbsp;<wbr>for deleting object-&nbsp;<wbr>*.mod- and other&nbsp;<wbr><br/>
-&nbsp;<wbr>#&nbsp;<wbr>unwanted files<br/>
-&nbsp;<wbr>clean:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>rm -f *.o *.mod core</p>
-<p>&nbsp;<wbr>#&nbsp;<wbr>Create a dependency list using makedepf90.&nbsp;<wbr>&nbsp;<wbr>All files&nbsp;<wbr><br/>
-&nbsp;<wbr>#&nbsp;<wbr>that needs to be compiled to build the program,&nbsp;<wbr><br/>
-&nbsp;<wbr>#&nbsp;<wbr>i.e all source files except include files, should&nbsp;<wbr><br/>
-&nbsp;<wbr>#&nbsp;<wbr>be given on the command line to makedepf90.&nbsp;<wbr>&nbsp;<wbr><br/>
-&nbsp;<wbr>#<br/>
-&nbsp;<wbr>#&nbsp;<wbr>The argument to the&nbsp;<wbr>&#8216;-o&#8217;&nbsp;<wbr>option will be the name of the<br/>
-&nbsp;<wbr>#&nbsp;<wbr>resulting program when running&nbsp;<wbr>&#8216;make&#8217;, in this case&nbsp;<wbr><br/>
-&nbsp;<wbr>#&nbsp;<wbr>&#8216;foobar&#8217;<br/>
-&nbsp;<wbr>depend .depend:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>makedepf90 -o foobar *.f90 &gt; .depend</p>
+&nbsp;<br/>
+&nbsp;#&nbsp;FC&nbsp;=&nbsp;the compiler to use<br/>
+&nbsp;FC=f90 </p>
+<p>&nbsp;#&nbsp;Compiler options<br/>
+&nbsp;FFLAGS=-O </p>
+<p>&nbsp;#&nbsp;List libraries used by the program here<br/>
+&nbsp;LIBS= </p>
+<p>&nbsp;#&nbsp;Suffix-rules:&nbsp;&nbsp;Begin by throwing away all old suffix-<br/>
+&nbsp;#&nbsp;rules, and then create new ones for compiling&nbsp;<br/>
+&nbsp;#&nbsp;*.f90-files.<br/>
+&nbsp;.SUFFIXES:<br/>
+&nbsp;.SUFFIXES: .f90 .o </p>
+<p>&nbsp;.f90.o:<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>$(FC) -c $(FFLAGS) $&lt;</p>
+<p>&nbsp;#&nbsp;Include the dependency-list created by makedepf90 below<br/>
+&nbsp;include .depend </p>
+<p>&nbsp;#&nbsp;target&nbsp;&#8216;clean&#8217;&nbsp;for deleting object-&nbsp;*.mod- and other&nbsp;<br/>
+&nbsp;#&nbsp;unwanted files<br/>
+&nbsp;clean:<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>rm -f *.o *.mod core</p>
+<p>&nbsp;#&nbsp;Create a dependency list using makedepf90.&nbsp;&nbsp;All files&nbsp;<br/>
+&nbsp;#&nbsp;that needs to be compiled to build the program,&nbsp;<br/>
+&nbsp;#&nbsp;i.e all source files except include files, should&nbsp;<br/>
+&nbsp;#&nbsp;be given on the command line to makedepf90.&nbsp;&nbsp;<br/>
+&nbsp;#<br/>
+&nbsp;#&nbsp;The argument to the&nbsp;&#8216;-o&#8217;&nbsp;option will be the name of the<br/>
+&nbsp;#&nbsp;resulting program when running&nbsp;&#8216;make&#8217;, in this case&nbsp;<br/>
+&nbsp;#&nbsp;&#8216;foobar&#8217;<br/>
+&nbsp;depend .depend:<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>makedepf90 -o foobar *.f90 &gt; .depend</p>
 <p> &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8211; </p>
 <p> (Note that all the indented lines should be indented with tabs, not spaces) </p>
 <p> With this makefile, the command <code>make</code> should perform all the commands needed to compile and link the program <i>foobar</i> out of all *.f90 files in the working directory. </p>
@@ -128,22 +124,22 @@ description: "makedepf90 – creates Makefile dependency list for Fortran source
 <h3>Example With Coco</h3>
 <p> If you are using a pre-processor, things might get more complicated. If you are lucky, your compiler supports your pre-processor and runs it on your code automatically, but if it doesn&#8217;t, you have to give the commands to run the pre-processor yourself. Below is an example of an Makefile for <code>coco</code>(1)-users. </p>
 <p> &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8211;<br/>
-&nbsp;<wbr>FC=f90 </p>
-<p>&nbsp;<wbr>FFLAGS=-O </p>
-<p>&nbsp;<wbr>PREPROCESSOR=coco </p>
-<p>&nbsp;<wbr>.SUFFIXES:<br/>
-&nbsp;<wbr>.SUFFIXES: .f .f90 .o </p>
-<p>&nbsp;<wbr>#&nbsp;<wbr>Files ending in .f90 are compiled directly &#8230;<br/>
-&nbsp;<wbr>.f90.o: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>$(FC)&nbsp;<wbr>-c&nbsp;<wbr>$(FFLAGS)&nbsp;<wbr>$&lt; </p>
-<p>&nbsp;<wbr>#&nbsp;<wbr>&#8230; while those ending in .f are preprocessed first.<br/>
-&nbsp;<wbr>.f.o: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>$(PREPROCESSOR)&nbsp;<wbr>$*;&nbsp;<wbr>$(FC)&nbsp;<wbr>-c&nbsp;<wbr>$(FFLAGS)&nbsp;<wbr>$*.f90 </p>
-<p>&nbsp;<wbr>include .depend </p>
-<p>&nbsp;<wbr>clean:<br/>
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>rm -f *.o *.mod core</p>
-<p>&nbsp;<wbr>depend .depend: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>makedepf90 -coco -o foobar&nbsp;<wbr>*.f90&nbsp;<wbr>*.f&nbsp;<wbr>&gt;&nbsp;<wbr>.depend </p>
+&nbsp;FC=f90 </p>
+<p>&nbsp;FFLAGS=-O </p>
+<p>&nbsp;PREPROCESSOR=coco </p>
+<p>&nbsp;.SUFFIXES:<br/>
+&nbsp;.SUFFIXES: .f .f90 .o </p>
+<p>&nbsp;#&nbsp;Files ending in .f90 are compiled directly &#8230;<br/>
+&nbsp;.f90.o: </p>
+<p>&nbsp;&nbsp;$(FC)&nbsp;-c&nbsp;$(FFLAGS)&nbsp;$&lt; </p>
+<p>&nbsp;#&nbsp;&#8230; while those ending in .f are preprocessed first.<br/>
+&nbsp;.f.o: </p>
+<p>&nbsp;&nbsp;$(PREPROCESSOR)&nbsp;$*;&nbsp;$(FC)&nbsp;-c&nbsp;$(FFLAGS)&nbsp;$*.f90 </p>
+<p>&nbsp;include .depend </p>
+<p>&nbsp;clean:<br/>
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>rm -f *.o *.mod core</p>
+<p>&nbsp;depend .depend: </p>
+<p>&nbsp;&nbsp;makedepf90 -coco -o foobar&nbsp;*.f90&nbsp;*.f&nbsp;&gt;&nbsp;.depend </p>
 <p> &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8211; </p>
 <p> <code>NOTE:</code> Some implementations of <code><a href="/docs/linux/man/1-make/">make</a></code>(1) will not execute any commands &#8212; not even <code>make depend</code> &#8212; with the Makefiles above unless there exists a file named <i>.depend</i>. To overcome this problem, either run <i>makedepf90</i> manually, or begin by creating an empty <i>.depend</i> file with the command <code>touch .depend</code>. </p>
 <h2>DIAGNOSTICS</h2>

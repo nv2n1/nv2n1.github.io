@@ -12,18 +12,18 @@ description: "gdb – The GNU Debugger"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt><code>gdb</code></dt>
-<dd> [<code>-help</code>] [<code>-nx</code>] [<code>-q</code>] [<code>-batch</code>] [<code>-cd=</code><i>dir</i>] [<code>-f</code>] [<code>-b&nbsp;<wbr></code><i>bps</i>] [<code>-tty=</code><i>dev</i>] [<code>-s </code><i>symfile</i>] [<code>-e </code><i>prog</i>] [<code>-se </code><i>prog</i>] [<code>-c </code><i>core</i>] [<code>-x </code><i>cmds</i>] [<code>-d </code><i>dir</i>] [<i>prog</i>[<i>core</i>|<i>procID</i>]]</dd></dl>
+<dd> [<code>-help</code>] [<code>-nx</code>] [<code>-q</code>] [<code>-batch</code>] [<code>-cd=</code><i>dir</i>] [<code>-f</code>] [<code>-b&nbsp;</code><i>bps</i>] [<code>-tty=</code><i>dev</i>] [<code>-s </code><i>symfile</i>] [<code>-e </code><i>prog</i>] [<code>-se </code><i>prog</i>] [<code>-c </code><i>core</i>] [<code>-x </code><i>cmds</i>] [<code>-d </code><i>dir</i>] [<i>prog</i>[<i>core</i>|<i>procID</i>]]</dd></dl>
 <h2>DESCRIPTION</h2>
 <p> The purpose of a debugger such as GDB is to allow you to see what is going on &#8220;inside&#8221; another program while it executes&#8212;or what another program was doing at the moment it crashed. </p>
 <p> GDB can do four main kinds of things (plus other things in support of these) to help you catch bugs in the act: </p>
 <dl>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*</dt>
+<dt>&nbsp;&nbsp;&nbsp;*</dt>
 <dd> Start your program, specifying anything that might affect its behavior. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*</dt>
+<dt>&nbsp;&nbsp;&nbsp;*</dt>
 <dd> Make your program stop on specified conditions. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*</dt>
+<dt>&nbsp;&nbsp;&nbsp;*</dt>
 <dd> Examine what has happened, when your program has stopped. </dd>
-<dt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>*</dt>
+<dt>&nbsp;&nbsp;&nbsp;*</dt>
 <dd> Change things in your program, so you can experiment with correcting the effects of one bug and go on to learn about another.</dd></dl>
 <p> You can use GDB to debug programs written in C, C++, and Modula-2. Fortran support will be added when a GNU Fortran compiler is ready. </p>
 <p> GDB is invoked with the shell command <code>gdb</code>. Once started, it reads commands from the terminal until you tell it to exit with the GDB command <code>quit</code>. You can get online help from <code>gdb</code> itself by using the command <code>help</code>. </p>
@@ -60,45 +60,37 @@ description: "gdb – The GNU Debugger"
 <dd> Exit from GDB.</dd></dl>
 <p> For full details on GDB, see <i>Using GDB: A Guide to the GNU Source-Level Debugger</i>, by Richard M. Stallman and Roland H. Pesch. The same text is available online as the <code>gdb</code> entry in the <code>info</code> program.</p>
 <h2>OPTIONS</h2>
-<p> Any arguments other than options specify an executable file and core file (or process ID); that is, the first argument encountered with no associated option flag is equivalent to a `<code>-se</code>&#8216; option, and the second, if any, is equivalent to a `<code>-c</code>&#8216; option if it&#8217;s the name of a file. Many options have both long and short forms; both are shown here. The long forms are also recognized if you truncate them, so long as enough of the option is present to be unambiguous. (If you prefer, you can flag option arguments with `<code>+</code>&#8216; rather than `<code>&#8211;</code>&#8216;, though we illustrate the more usual convention.) </p>
+<p> Any arguments other than options specify an executable file and core file (or process ID); that is, the first argument encountered with no associated option flag is equivalent to a `<code>-se</code>&#8216; option, and the second, if any, is equivalent to a `<code>-c</code>&#8216; option if it&#8217;s the name of a file. Many options have both long and short forms; both are shown here. The long forms are also recognized if you truncate them, so long as enough of the option is present to be unambiguous. (If you prefer, you can flag option arguments with `<code>+</code>&#8216; rather than `<code>--</code>&#8216;, though we illustrate the more usual convention.) </p>
 <p> All the options and command line arguments you give are processed in sequential order. The order makes a difference when the `<code>-x</code>&#8216; option is used. </p>
 <dl>
 <dt><code>-help</code></dt>
-<dd>
-</dd><dt><code>-h</code></dt>
+<dt><code>-h</code></dt>
 <dd> List all options, with brief explanations. </dd>
 <dt><code>-symbols=</code><i>file</i></dt>
-<dd>
-</dd><dt><code>-s </code><i>file</i></dt>
+<dt><code>-s </code><i>file</i></dt>
 <dd> Read symbol table from file <i>file</i>. </dd>
 <dt><code>-write</code></dt>
 <dd> Enable writing into executable and core files. </dd>
 <dt><code>-exec=</code><i>file</i></dt>
-<dd>
-</dd><dt><code>-e </code><i>file</i></dt>
+<dt><code>-e </code><i>file</i></dt>
 <dd> Use file <i>file</i> as the executable file to execute when appropriate, and for examining pure data in conjunction with a core dump. </dd>
 <dt><code>-se=</code><i>file</i></dt>
 <dd> Read symbol table from file <i>file</i> and use it as the executable file. </dd>
 <dt><code>-core=</code><i>file</i></dt>
-<dd>
-</dd><dt><code>-c </code><i>file</i></dt>
+<dt><code>-c </code><i>file</i></dt>
 <dd> Use file <i>file</i> as a core dump to examine. </dd>
 <dt><code>-command=</code><i>file</i></dt>
-<dd>
-</dd><dt><code>-x </code><i>file</i></dt>
+<dt><code>-x </code><i>file</i></dt>
 <dd> Execute GDB commands from file <i>file</i>. </dd>
 <dt><code>-directory=</code><i>directory</i></dt>
-<dd>
-</dd><dt><code>-d </code><i>directory</i></dt>
+<dt><code>-d </code><i>directory</i></dt>
 <dd> Add <i>directory</i> to the path to search for source files.</dd></dl>
 <dl>
 <dt><code>-nx</code></dt>
-<dd>
-</dd><dt><code>-n</code></dt>
+<dt><code>-n</code></dt>
 <dd> Do not execute commands from any `<code>.gdbinit</code>&#8216; initialization files. Normally, the commands in these files are executed after all the command options and arguments have been processed. </dd>
 <dt><code>-quiet</code></dt>
-<dd>
-</dd><dt><code>-q</code></dt>
+<dt><code>-q</code></dt>
 <dd> &#8220;Quiet&#8221;. Do not print the introductory and copyright messages. These messages are also suppressed in batch mode. </dd>
 <dt><code>-batch</code></dt>
 <dd> Run in batch mode. Exit with status <code>0</code> after processing all the command files specified with `<code>-x</code>&#8216; (and `<code>.gdbinit</code>&#8216;, if not inhibited). Exit with nonzero status if an error occurs in executing the GDB commands in the command files. </dd>
@@ -108,9 +100,8 @@ description: "gdb – The GNU Debugger"
 <dt><code>-cd=</code><i>directory</i></dt>
 <dd> Run GDB using <i>directory</i> as its working directory, instead of the current directory. </dd>
 <dt><code>-fullname</code></dt>
-<dd>
-</dd><dt><code>-f</code></dt>
-<dd> Emacs sets this option when it runs GDB as a subprocess. It tells GDB to output the full file name and line number in a standard, recognizable fashion each time a stack frame is displayed (which includes each time the program stops). This recognizable format looks like two `<code>&nbsp;<wbr>32</code>&#8216; characters, followed by the file name, line number and character position separated by colons, and a newline. The Emacs-to-GDB interface program uses the two `<code>&nbsp;<wbr>32</code>&#8216; characters as a signal to display the source code for the frame. </dd>
+<dt><code>-f</code></dt>
+<dd> Emacs sets this option when it runs GDB as a subprocess. It tells GDB to output the full file name and line number in a standard, recognizable fashion each time a stack frame is displayed (which includes each time the program stops). This recognizable format looks like two `<code>&nbsp;32</code>&#8216; characters, followed by the file name, line number and character position separated by colons, and a newline. The Emacs-to-GDB interface program uses the two `<code>&nbsp;32</code>&#8216; characters as a signal to display the source code for the frame. </dd>
 <dt><code>-b </code><i>bps</i></dt>
 <dd> Set the line speed (baud rate or bits per second) of any serial interface used by GDB for remote debugging. </dd>
 <dt><code>-tty=</code><i>device</i></dt>

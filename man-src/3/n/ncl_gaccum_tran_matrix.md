@@ -32,8 +32,7 @@ description: "gaccum_tran_matrix (Accumulate transformation matrix) – Construc
 <dt>coord_switch</dt>
 <dd>(Input) &#8211; A coordinate switch to indicate whether the values for the arguments point and shift (described above) are in world coordinates or normalized device coordinates. Possible values include:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>GCOORD_WC</dt>
 <dd>World coordinates</dd>
 <dt>GCOORD_NDC</dt>

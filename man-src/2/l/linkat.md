@@ -43,9 +43,8 @@ int linkat(int olddirfd, const char *oldpath,
 <dd> If <i>oldpath</i> is an empty string, create a link to the file referenced by <i>olddirfd</i> (which may have been obtained using the <code><a href="/docs/linux/man/2-open/">open</a></code>(2) <code>O_PATH</code> flag). In this case, <i>olddirfd</i> can refer to any type of file except a directory. This will generally not work if the file has a link count of zero (files created with <code>O_TMPFILE</code> and without <code>O_EXCL</code> are an exception). The caller must have the <code>CAP_DAC_READ_SEARCH</code> capability in order to use this flag. This flag is Linux-specific; define <code>_GNU_SOURCE</code> to obtain its definition.</dd>
 <dt><code>AT_SYMLINK_FOLLOW</code> (since Linux 2.6.18)</dt>
 <dd> By default, <code>linkat</code>(), does not dereference <i>oldpath</i> if it is a symbolic link (like <code>link</code>()). The flag <code>AT_SYMLINK_FOLLOW</code> can be specified in <i>flags</i> to cause <i>oldpath</i> to be dereferenced if it is a symbolic link. If procfs is mounted, this can be used as an alternative to <code>AT_EMPTY_PATH</code>, like this:</dd>
-<dt>
-</dt><dd> linkat(AT_FDCWD, &quot;/proc/self/fd/&lt;fd&gt;&quot;, newdirfd,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;newname, AT_SYMLINK_FOLLOW);</dd></dl>
+<dd> linkat(AT_FDCWD, &quot;/proc/self/fd/&lt;fd&gt;&quot;, newdirfd,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;newname, AT_SYMLINK_FOLLOW);</dd></dl>
 <p> Before kernel 2.6.18, the <i>flags</i> argument was unused, and had to be specified as 0. </p>
 <p> See <code><a href="/docs/linux/man/2-openat/">openat</a></code>(2) for an explanation of the need for <code>linkat</code>().</p>
 <h2>RETURN VALUE</h2>
@@ -98,10 +97,8 @@ int linkat(int olddirfd, const char *oldpath,
 <dd> <code>AT_EMPTY_PATH</code> was specified in <i>flags</i>, but the caller did not have the <code>CAP_DAC_READ_SEARCH</code> capability.</dd>
 <dt><code>ENOENT</code></dt>
 <dd> An attempt was made to link to the <i>/proc/self/fd/NN</i> file corresponding to a file descriptor created with</dd>
-<dt>
-</dt><dd> open(path, O_TMPFILE | O_EXCL, mode);</dd>
-<dt>
-</dt><dd> See <code><a href="/docs/linux/man/2-open/">open</a></code>(2).</dd>
+<dd> open(path, O_TMPFILE | O_EXCL, mode);</dd>
+<dd> See <code><a href="/docs/linux/man/2-open/">open</a></code>(2).</dd>
 <dt><code>ENOENT</code></dt>
 <dd> An attempt was made to link to a <i>/proc/self/fd/NN</i> file corresponding to a file that has been deleted.</dd>
 <dt><code>ENOENT</code></dt>

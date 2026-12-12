@@ -4,6 +4,7 @@ name: "phy_find_valid"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_find_valid/"
+description: "phy_find_valid - find a PHY setting that matches the requested features mask"
 ---
 
 phy_find_valid - find a PHY setting that matches the requested features mask
@@ -15,7 +16,7 @@ phy_find_valid - find a PHY setting that matches the requested features mask
 <h2>Arguments</h2>
 
 <i>idx</i>
-<dl><dd></dd><dd>The first index in settings[] to search</dd></dl>
+<dl><dd>The first index in settings[] to search</dd></dl>
  
 
  <i>features</i>

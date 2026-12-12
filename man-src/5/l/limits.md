@@ -33,7 +33,7 @@ description: "limits.conf – configuration file for the pam_limits module"
 <p> <code>soft</code></p>
 <dl>
 <dd>for enforcing <code>soft</code> resource limits. These limits are ones that the user can move up or down within the permitted range by any pre-existing <code>hard</code> limits. The values specified with this token can be thought of as <i>default</i> values, for normal system usage.</dd></dl>
-<p> <code>&#8211;</code></p>
+<p> <code>--</code></p>
 <dl>
 <dd>for enforcing both <code>soft</code> and <code>hard</code> resource limits together. Note, if you specify a type of &#8216;-&#8216; but neglect to supply the item and value fields then the module will never enforce any limits on the specified user/group etc. .</dd></dl>
 </dl>

@@ -4,6 +4,7 @@ name: "xmltvgui"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmltvgui/"
+description: "XMLTV::GUI - Handles the choice of UI for XMLTV"
 ---
 
 <pre> XMLTV::GUI - Handles the choice of UI for XMLTV</pre><h2>Synopsis</h2><pre> use XMLTV::GUI;

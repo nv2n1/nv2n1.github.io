@@ -4,6 +4,7 @@ name: "gnutls_openpgp_crt_export-2"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-gnutls_openpgp_crt_export-2/"
+description: "gnutls_openpgp_crt_export - API function"
 ---
 
 gnutls_openpgp_crt_export - API function

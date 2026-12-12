@@ -13,8 +13,7 @@ description: "blkdev_get_by_dev – open a block device by device number"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device number of block device to open</dd></dl>
+<dd>device number of block device to open</dd></dl>
 <p> <i>mode</i></p>
 <dl>
 <dd>FMODE_* mask</dd></dl>

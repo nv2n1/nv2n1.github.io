@@ -4,6 +4,7 @@ name: "stdshared_ptrget"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_ptrget/"
+description: "std::shared_ptr<T>::get - std::shared_ptr<T>::get"
 ---
 
 std::shared_ptr&lt;T&gt;::get - std::shared_ptr&lt;T&gt;::get
@@ -48,11 +49,11 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Naked pointer 42 
-&nbsp;<wbr>&nbsp;Shared pointer with get() 42
+&nbsp;&nbsp;Naked pointer 42 
+&nbsp;&nbsp;Shared pointer with get() 42
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;dereferences the stored pointer 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dereferences the stored pointer 
 operator* <i>(public member function)</i> 
 operator-&gt; 

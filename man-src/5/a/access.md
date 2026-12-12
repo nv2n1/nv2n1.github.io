@@ -52,23 +52,17 @@ description: "access – Postfix SMTP server access table"
 <dt><i>.domain.tld</i></dt>
 <dd>Matches subdomains of <i>domain.tld</i>, but only when the string <code>smtpd_access_maps</code> is not listed in the Postfix <code>parent_domain_matches_subdomains</code> configuration setting.</dd>
 <dt><i>net.work.addr.ess</i></dt>
-<dd>
-</dd><dt><i>net.work.addr</i></dt>
-<dd>
-</dd><dt><i>net.work</i></dt>
-<dd>
-</dd><dt><i>net</i></dt>
+<dt><i>net.work.addr</i></dt>
+<dt><i>net.work</i></dt>
+<dt><i>net</i></dt>
 <dd>Matches the specified IPv4 host address or subnetwork. An IPv4 host address is a sequence of four decimal octets separated by &quot;.&quot;. </dd>
 <p> Subnetworks are matched by repeatedly truncating the last &quot;.octet&quot; from the remote IPv4 host address string until a match is found in the access table, or until further truncation is not possible. </p>
 <p> NOTE 1: The access map lookup key must be in canonical form: do not specify unnecessary null characters, and do not enclose network address information with &quot;[]&quot; characters. </p>
 <p> NOTE 2: use the <code>cidr</code> lookup table type to specify network/netmask patterns. See <code><a href="/docs/linux/man/5-cidr_table/">cidr_table</a></code>(5) for details.</p>
 <dt><i>net:work:addr:ess</i></dt>
-<dd>
-</dd><dt><i>net:work:addr</i></dt>
-<dd>
-</dd><dt><i>net:work</i></dt>
-<dd>
-</dd><dt><i>net</i></dt>
+<dt><i>net:work:addr</i></dt>
+<dt><i>net:work</i></dt>
+<dt><i>net</i></dt>
 <dd>Matches the specified IPv6 host address or subnetwork. An IPv6 host address is a sequence of three to eight hexadecimal octet pairs separated by &quot;:&quot;. </dd>
 <p> Subnetworks are matched by repeatedly truncating the last &quot;:octetpair&quot; from the remote IPv6 host address string until a match is found in the access table, or until further truncation is not possible. </p>
 <p> NOTE 1: the truncation and comparison are done with the string representation of the IPv6 host address. Thus, not all the &quot;:&quot; subnetworks will be tried. </p>
@@ -86,16 +80,13 @@ description: "access – Postfix SMTP server access table"
 <p>Postfix version 2.3 and later support enhanced status codes as defined in RFC 3463. When no code is specified at the beginning of the <i>text</i> below, Postfix inserts a default enhanced status code of &quot;5.7.1&quot; in the case of reject actions, and &quot;4.7.1&quot; in the case of defer actions. See &quot;ENHANCED STATUS CODES&quot; below.</p>
 <dl>
 <dt><code>4</code><i>NN text</i></dt>
-<dd>
-</dd><dt><code>5</code><i>NN text</i></dt>
+<dt><code>5</code><i>NN text</i></dt>
 <dd>Reject the address etc. that matches the pattern, and respond with the numerical three-digit code and text. <code>4</code><i>NN</i> means &quot;try again later&quot;, while <code>5</code><i>NN</i> means &quot;do not try again&quot;. </dd>
 <p> The following responses have special meaning for the Postfix SMTP server:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>421 </code><i>text</i> (Postfix 2.3 and later)</dt>
-<dd>
-</dd><dt><code>521 </code><i>text</i> (Postfix 2.6 and later)</dt>
+<dt><code>521 </code><i>text</i> (Postfix 2.6 and later)</dt>
 <dd>After responding with the numerical three-digit code and text, disconnect immediately from the SMTP client. This frees up SMTP server resources so that they can be made available to another SMTP client.</dd>
 <dd>Note: The &quot;521&quot; response should be used only with botnets and other malware where interoperability is of no concern. The &quot;send 521 and disconnect&quot; behavior is NOT defined in the SMTP standard.</dd></dl>
 </dl>

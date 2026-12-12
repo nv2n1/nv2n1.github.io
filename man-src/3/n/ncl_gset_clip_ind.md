@@ -16,8 +16,7 @@ description: "gset_clip_ind (Set clipping indicator) – controls whether data a
 <dt>clip_ind</dt>
 <dd>(Input) &#8211; A flag to turn clipping on or off.</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>GIND_NO_CLIP</dt>
 <dd>Clipping is off. Data outside of the window will be plotted.</dd>
 <dt>GIND_CLIP</dt>

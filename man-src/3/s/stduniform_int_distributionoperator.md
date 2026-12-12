@@ -4,6 +4,7 @@ name: "stduniform_int_distributionoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stduniform_int_distributionoperator/"
+description: "std::uniform_int_distribution<IntType>::operator() - std::uniform_int_distribution<IntType>::operator()"
 ---
 
 std::uniform_int_distribution&lt;IntType&gt;::operator() - std::uniform_int_distribution&lt;IntType&gt;::operator()

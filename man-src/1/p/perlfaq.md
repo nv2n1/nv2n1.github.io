@@ -32,23 +32,15 @@ description: "perlfaq – Frequently asked questions about Perl"
 <h2>TABLE OF CONTENTS</h2>
 <dl>
 <dt>perlfaq1 &#8211; General Questions About Perl</dt>
-<dd>
-</dd><dt>perlfaq2 &#8211; Obtaining and Learning about Perl</dt>
-<dd>
-</dd><dt>perlfaq3 &#8211; Programming Tools</dt>
-<dd>
-</dd><dt>perlfaq4 &#8211; Data Manipulation</dt>
-<dd>
-</dd><dt>perlfaq5 &#8211; Files and Formats</dt>
-<dd>
-</dd><dt>perlfaq6 &#8211; Regular Expressions</dt>
-<dd>
-</dd><dt>perlfaq7 &#8211; General Perl Language Issues</dt>
-<dd>
-</dd><dt>perlfaq8 &#8211; System Interaction</dt>
-<dd>
-</dd><dt>perlfaq9 &#8211; Web, Email and Networking</dt>
-<dd></dd></dl>
+<dt>perlfaq2 &#8211; Obtaining and Learning about Perl</dt>
+<dt>perlfaq3 &#8211; Programming Tools</dt>
+<dt>perlfaq4 &#8211; Data Manipulation</dt>
+<dt>perlfaq5 &#8211; Files and Formats</dt>
+<dt>perlfaq6 &#8211; Regular Expressions</dt>
+<dt>perlfaq7 &#8211; General Perl Language Issues</dt>
+<dt>perlfaq8 &#8211; System Interaction</dt>
+<dt>perlfaq9 &#8211; Web, Email and Networking</dt>
+</dl>
 <h2>THE QUESTIONS</h2>
 <h3>perlfaq1: General Questions About Perl</h3>
 <p> This section of the FAQ answers very general, high-level questions about Perl.</p>

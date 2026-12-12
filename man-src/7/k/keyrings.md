@@ -171,18 +171,16 @@ description: "keyrings – in-kernel key management and retention facility"
 <dd>This file exposes a list of the keys for which the reading thread has <i>view</i> permission, providing various information about each key. The thread need not possess the key for it to be visible in this file.</dd>
 <dd>The only keys included in the list are those that grant <i>view</i> permission to the reading process (regardless of whether or not it possesses them). LSM security checks are still performed, and may filter out further keys that the process is not authorized to view.</dd>
 <dd>An example of the data that one might see in this file (with the columns numbered for easy reference below) is the following:</dd>
-<dd>&nbsp;<wbr>&nbsp;(1)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(2)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(3)(4)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(5)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(6)&nbsp;<wbr>&nbsp;<wbr>&nbsp;(7)&nbsp;<wbr>&nbsp;<wbr>&nbsp;(8)&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(9) 009a2028 I&#8211;Q&#8212; 1 perm 3f010000 1000 1000 user krb_ccache:primary: 12 1806c4ba I&#8211;Q&#8212; 1 perm 3f010000 1000 1000 keyring _pid: 2 25d3a08f I&#8211;Q&#8212; 1 perm 1f3f0000 1000 65534 keyring _uid_ses.1000: 1 28576bd8 I&#8211;Q&#8212; 3 perm 3f010000 1000 1000 keyring _krb: 1 2c546d21 I&#8211;Q&#8212; 190 perm 3f030000 1000 1000 keyring _ses: 2 30a4e0be I&#8212;&#8212; 4 2d 1f030000 1000 65534 keyring _persistent.1000: 1 32100fab I&#8211;Q&#8212; 4 perm 1f3f0000 1000 65534 keyring _uid.1000: 2 32a387ea I&#8211;Q&#8212; 1 perm 3f010000 1000 1000 keyring _pid: 2 3ce56aea I&#8211;Q&#8212; 5 perm 3f030000 1000 1000 keyring _ses: 1</dd>
+<dd>&nbsp;&nbsp;(1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(2)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(3)(4)&nbsp;&nbsp;&nbsp;&nbsp;(5)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(6)&nbsp;&nbsp;&nbsp;(7)&nbsp;&nbsp;&nbsp;(8)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(9) 009a2028 I&#8211;Q&#8212; 1 perm 3f010000 1000 1000 user krb_ccache:primary: 12 1806c4ba I&#8211;Q&#8212; 1 perm 3f010000 1000 1000 keyring _pid: 2 25d3a08f I&#8211;Q&#8212; 1 perm 1f3f0000 1000 65534 keyring _uid_ses.1000: 1 28576bd8 I&#8211;Q&#8212; 3 perm 3f010000 1000 1000 keyring _krb: 1 2c546d21 I&#8211;Q&#8212; 190 perm 3f030000 1000 1000 keyring _ses: 2 30a4e0be I&#8212;&#8212; 4 2d 1f030000 1000 65534 keyring _persistent.1000: 1 32100fab I&#8211;Q&#8212; 4 perm 1f3f0000 1000 65534 keyring _uid.1000: 2 32a387ea I&#8211;Q&#8212; 1 perm 3f010000 1000 1000 keyring _pid: 2 3ce56aea I&#8211;Q&#8212; 5 perm 3f030000 1000 1000 keyring _ses: 1</dd>
 <dd>The fields shown in each line of this file are as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>ID (1)</dt>
 <dd>The ID (serial number) of the key, expressed in hexadecimal.</dd>
 <dt>Flags (2)</dt>
 <dd>A set of flags describing the state of the key:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>I</dt>
 <dd>The key has been instantiated.</dd>
 <dt>R</dt>
@@ -204,10 +202,8 @@ description: "keyrings – in-kernel key management and retention facility"
 <dd>The amount of time until the key will expire, expressed in human-readable form (weeks, days, hours, minutes, and seconds). The string <i>perm</i> here means that the key is permanent (no timeout). The string <i>expd</i> means that the key has already expired, but has not yet been garbage collected.</dd>
 <dt>Permissions (5)</dt>
 <dd>The key permissions, expressed as four hexadecimal bytes containing, from left to right, the possessor, user, group, and other permissions. Within each byte, the permission bits are as follows:</dd>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>0x01</dt>
 <dd><i>view</i></dd>
 <dt>Ox02</dt>
@@ -229,11 +225,10 @@ description: "keyrings – in-kernel key management and retention facility"
 <dd>The key type (user, keyring, etc.)</dd>
 <dt>Description (9)</dt>
 <dd>The key description (name). This field contains descriptive information about the key. For most key types, it has the form</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;name[: extra-info]</dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name[: extra-info]</dd>
 <dd>The <i>name</i> subfield is the key&#8217;s description (name). The optional <i>extra-info</i> field provides some further information about the key. The information that appears here depends on the key type, as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>&quot;user&quot;</i> and <i>&quot;logon&quot;</i></dt>
 <dd>The size in bytes of the key payload (expressed in decimal).</dd>
 <dt><i>&quot;keyring&quot;</i></dt>
@@ -242,11 +237,10 @@ description: "keyrings – in-kernel key management and retention facility"
 <dd>The payload size in bytes, followed either by the string <i>[file]</i>, if the key payload exceeds the threshold that means that the payload is stored in a (swappable) <code>tmpfs</code>(5) filesystem, or otherwise the string <i>[buff]</i>, indicating that the key is small enough to reside in kernel memory.</dd></dl>
 </dl>
 <dd>For the <i>&quot;.request_key_auth&quot;</i> key type (authorization key; see <code><a href="/docs/linux/man/2-request_key/">request_key</a></code>(2)), the description field has the form shown in the following example:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;key:c9a9b19 pid:28880 ci:10</dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;key:c9a9b19 pid:28880 ci:10</dd>
 <dd>The three subfields are as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>key</i></dt>
 <dd>The hexadecimal ID of the key being instantiated in the requesting program.</dd>
 <dt><i>pid</i></dt>
@@ -258,12 +252,11 @@ description: "keyrings – in-kernel key management and retention facility"
 </dl>
 <dt><i>/proc/key-users</i> (since Linux 2.6.10)</dt>
 <dd>This file lists various information for each user ID that has at least one key on the system. An example of the data that one might see in this file is the following:</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;0:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;10 9/9 2/1000000 22/25000000<br/>
-&nbsp;<wbr>&nbsp;42:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;9 9/9 8/200 106/20000 1000: 11 11/11 10/200 271/20000</dd>
+<dd>&nbsp;&nbsp;&nbsp;0:&nbsp;&nbsp;&nbsp;&nbsp;10 9/9 2/1000000 22/25000000<br/>
+&nbsp;&nbsp;42:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;9 9/9 8/200 106/20000 1000: 11 11/11 10/200 271/20000</dd>
 <dd>The fields shown in each line are as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>uid</i></dt>
 <dd>The user ID.</dd>
 <dt><i>usage</i></dt>

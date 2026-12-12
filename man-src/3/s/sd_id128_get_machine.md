@@ -21,6 +21,6 @@ int sd_id128_get_boot(sd_id128_t *ret);</code></pre>
 <h2>Return Value</h2>
 <p>The two calls return 0 on success (in which case <i>ret</i> is filled in), or a negative errno-style error code.</p>
 <h2>Notes</h2>
-<p>The <code>sd_id128_get_machine()</code> and <code>sd_id128_get_boot()</code> interfaces are available as a shared library, which can be compiled and linked to with the &quot;libsystemd&quot;&nbsp;<wbr><code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
+<p>The <code>sd_id128_get_machine()</code> and <code>sd_id128_get_boot()</code> interfaces are available as a shared library, which can be compiled and linked to with the &quot;libsystemd&quot;&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1), <code><a href="/docs/linux/man/3-sd-id128/">sd-id128</a></code>(3), <code><a href="/docs/linux/man/5-machine-id/">machine-id</a></code>(5), <code><a href="/docs/linux/man/4-random/">random</a></code>(4), <code><a href="/docs/linux/man/3-sd_id128_randomize/">sd_id128_randomize</a></code>(3) </p>

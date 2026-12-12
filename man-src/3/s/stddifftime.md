@@ -4,6 +4,7 @@ name: "stddifftime"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stddifftime/"
+description: "std::difftime - std::difftime"
 ---
 
 std::difftime - std::difftime
@@ -47,10 +48,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;Wall time passed: 7 s.
+&nbsp;&nbsp;Wall time passed: 7 s.
 
 <h2>See also</h2>
 
 duration a time interval 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

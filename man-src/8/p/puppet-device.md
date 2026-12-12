@@ -17,7 +17,7 @@ description: "puppet-device – Manage remote network devices"
 <dd>
 <pre> [-h|--help] [-l|--logdest syslog|&lt;file&gt;|console]
  [-v|--verbose] [-w|--waitforcert &lt;seconds&gt;]</pre>
-</dd><dd></dd></dl>
+</dd></dl>
 <h2>Description</h2>
 <p>Once the client has a signed certificate for a given remote device, it will retrieve its configuration and apply it.</p>
 <h2>Usage Notes</h2>

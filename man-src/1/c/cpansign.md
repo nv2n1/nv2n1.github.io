@@ -5,6 +5,7 @@ name: "cpansign"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cpansign/"
+description: "cpansign - CPAN signature management utility"
 ---
 
 cpansign - CPAN signature management utility 

@@ -129,12 +129,10 @@ void setCDKMenuTitleHighlight(
 <dt><code>menuPos</code></dt>
 <dd> tells whether the menu is to be on the top of the screen or the bottom. Valid values are <i>TOP</i> and <i>BOTTOM</i>.</dd>
 <dt><code>titleAttribute</code> and</dt>
-<dd>
-</dd><dt><code>subtitleAttribute</code></dt>
+<dt><code>subtitleAttribute</code></dt>
 <dd> are the character attributes of the title and sub-titles respectively.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
+<dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
 <dt><code>setCDKMenu</code></dt>
 <dd> lets the programmer modify certain elements of an existing menu widget. The parameters <code>menuItem</code> and <code>submenuItem</code> set which menu list and sub-menu item are going to be highlighted when the widget is activated. The other parameter names correspond to the same parameter names listed in the <code>newCDKMenu</code> function.</dd>
 <dt><code>setCDKMenuBackgroundAttrib</code></dt>

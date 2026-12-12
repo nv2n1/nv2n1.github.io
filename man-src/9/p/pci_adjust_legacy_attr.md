@@ -4,6 +4,7 @@ name: "pci_adjust_legacy_attr"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_adjust_legacy_attr/"
+description: "pci_adjust_legacy_attr - adjustment of legacy file attributes"
 ---
 
 pci_adjust_legacy_attr - adjustment of legacy file attributes
@@ -15,7 +16,7 @@ pci_adjust_legacy_attr - adjustment of legacy file attributes
 <h2>Arguments</h2>
 
 <i>b</i>
-<dl><dd></dd><dd>bus to create files under</dd></dl>
+<dl><dd>bus to create files under</dd></dl>
  
 
  <i>mmap_type</i>

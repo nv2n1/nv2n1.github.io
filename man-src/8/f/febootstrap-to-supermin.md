@@ -4,6 +4,7 @@ name: "febootstrap-to-supermin"
 section: "8"
 letter: "f"
 url: "/docs/linux/man/8-febootstrap-to-supermin/"
+description: "febootstrap-to-supermin - Convert febootstrap root to supermin appliance."
 ---
 
 febootstrap-to-supermin - Convert febootstrap root to supermin appliance.

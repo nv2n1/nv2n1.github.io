@@ -10,7 +10,7 @@ description: "mgd77track – Plot track-line map of MGD77 cruises"
 
 <p> mgd77track &#8211; Plot track-line map of MGD77 cruises</p>
 <h2>SYNOPSIS</h2>
-<p> <code>mgd77track</code> <i>NGDC-ids</i> <i>region</i> <i>parameters</i> [ [<code>c</code>][<i>size</i>][,<i>spacing</i>] ] [ [<code>p</code>|<code>s</code>]<i>parameters</i> ] [ <code>f</code>|<code>g</code>|<code>e</code> ] [ <code>-Da</code><i>startdate</i> ] [ <code>b</code><i>stopdate</i> ] [ ] [ <code>d</code>|<code>t</code>|<code>n</code><i>gap</i> ] [ <i>ignore</i> ] [ ] [ <i>trackticks</i> ] [ <code>-o</code><i>&lt;flags&gt;</i> ] [ <code>-p</code><i>&lt;flags&gt;</i> ] [ <code>a</code><i>startdist</i>[<code>u</code>] ] [ <code>b</code><i>stopdist</i>[<code>u</code>] ] [ <code>T</code>|<code>t</code>|<code>d</code><i>ms</i>,<i>mc</i>,<i>mfs</i>,<i>mf</i>,<i>mfc</i> ] [ [<i>just</i>/<i>dx</i>/<i>dy</i>/][<code>c</code>|<i>label</i>] ] [ [<i>level</i>] ] [ [<code>&#8211;</code>|<code>+</code>][<i>pen</i>] ] [ <i>x_offset</i> ] [ <i>y_offset</i> ] [ <code>-c</code><i>copies</i> ] [ <code>-p</code><i>&lt;flags&gt;</i> ] [ <code>-t</code><i>&lt;transp&gt;</i> ] </p>
+<p> <code>mgd77track</code> <i>NGDC-ids</i> <i>region</i> <i>parameters</i> [ [<code>c</code>][<i>size</i>][,<i>spacing</i>] ] [ [<code>p</code>|<code>s</code>]<i>parameters</i> ] [ <code>f</code>|<code>g</code>|<code>e</code> ] [ <code>-Da</code><i>startdate</i> ] [ <code>b</code><i>stopdate</i> ] [ ] [ <code>d</code>|<code>t</code>|<code>n</code><i>gap</i> ] [ <i>ignore</i> ] [ ] [ <i>trackticks</i> ] [ <code>-o</code><i>&lt;flags&gt;</i> ] [ <code>-p</code><i>&lt;flags&gt;</i> ] [ <code>a</code><i>startdist</i>[<code>u</code>] ] [ <code>b</code><i>stopdist</i>[<code>u</code>] ] [ <code>T</code>|<code>t</code>|<code>d</code><i>ms</i>,<i>mc</i>,<i>mfs</i>,<i>mf</i>,<i>mfc</i> ] [ [<i>just</i>/<i>dx</i>/<i>dy</i>/][<code>c</code>|<i>label</i>] ] [ [<i>level</i>] ] [ [<code>--</code>|<code>+</code>][<i>pen</i>] ] [ <i>x_offset</i> ] [ <i>y_offset</i> ] [ <code>-c</code><i>copies</i> ] [ <code>-p</code><i>&lt;flags&gt;</i> ] [ <code>-t</code><i>&lt;transp&gt;</i> ] </p>
 <p> <code>Note:</code> No space is allowed between the option flag and the associated arguments.</p>
 <h2>DESCRIPTION</h2>
 <p> <code>mgd77track</code> reads NGDC MGD77 cruises and creates PostScript code that will plot one or more ship tracks on a map using the specified projection. The PostScript code is written to standard output.</p>
@@ -40,8 +40,7 @@ description: "mgd77track – Plot track-line map of MGD77 cruises"
 <dt><code>-B</code>[<code>p</code>|<code>s</code>]<i>parameters</i> <i>(more &#8230;)</i></dt>
 <dd> Set map boundary intervals.</dd>
 <dt><code>-C</code><code>f</code>|<code>g</code>|<code>e</code></dt>
-<dd>
-</dd><dt><code>Select procedure for along-track distance calculation:</code></dt>
+<dt><code>Select procedure for along-track distance calculation:</code></dt>
 <dd> <code>f</code> Flat Earth distances. <code>g</code> Great circle distances [Default]. <code>e</code> Geodesic distances on current GMT ellipsoid.</dd>
 <dt><code>-Da</code><i>startdate</i></dt>
 <dd> Do not plot data collected before <i>startdate</i> (yyyy-mm-dd<code>T</code>[hh:mm:ss]) [Default is first day].</dd>
@@ -69,8 +68,8 @@ description: "mgd77track – Plot track-line map of MGD77 cruises"
 <dd> Controls the attributes of the three kinds of markers (<code>T</code> for the first time marker in a new day, <code>t</code> for additional time markers in the same day, and <code>d</code> for distance markers). For each of these you can specify the 5 comma-separated attributes <i>markersize</i>, <i>markercolor</i>, <i>markerfontsize</i>, <i>markerfont</i>, and <i>markerfontcolor</i>. Repeat the <code>-T</code> option for each marker type.</dd>
 <dt><code>-U</code>[<i>just</i>/<i>dx</i>/<i>dy</i>/][<code>c</code>|<i>label</i>] <i>(more &#8230;)</i></dt>
 <dd> Draw GMT time stamp logo on plot.</dd>
-<dt><code>-W</code>[<code>&#8211;</code>|<code>+</code>][<i>pen</i>]</dt>
-<dd> Append <i>pen</i> used for the trackline. [Defaults: width = default, color = black, style = solid]. A leading <code>+</code> will use the lookup color (via <code>-C</code>) for both symbol fill and outline pen color, while a leading <code>&#8211;</code> will set outline pen color and turn off symbol fill. </dd>
+<dt><code>-W</code>[<code>--</code>|<code>+</code>][<i>pen</i>]</dt>
+<dd> Append <i>pen</i> used for the trackline. [Defaults: width = default, color = black, style = solid]. A leading <code>+</code> will use the lookup color (via <code>-C</code>) for both symbol fill and outline pen color, while a leading <code>--</code> will set outline pen color and turn off symbol fill. </dd>
 <p> <code>-X</code>[<code>a</code>|<code>c</code>|<code>f</code>|<code>r</code>][<i>x-shift</i>[<code>u</code>]]</p>
 <dt><code>-Y</code>[<code>a</code>|<code>c</code>|<code>f</code>|<code>r</code>][<i>y-shift</i>[<code>u</code>]] <i>(more &#8230;)</i></dt>
 <dd> Shift plot origin.</dd>
@@ -82,15 +81,15 @@ description: "mgd77track – Plot track-line map of MGD77 cruises"
 <dd> Select perspective view.</dd>
 <dt><code>-t</code>[<i>transp</i>] <i>(more &#8230;)</i></dt>
 <dd> Set PDF transparency level in percent.</dd>
-<dt><code>-^</code> or just <code>&#8211;</code></dt>
-<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>&#8211;</code>).</dd>
+<dt><code>-^</code> or just <code>--</code></dt>
+<dd> Print a short message about the syntax of the command, then exits (NOTE: on Windows use just <code>--</code>).</dd>
 <dt><code>-+</code> or just <code>+</code></dt>
 <dd> Print an extensive usage (help) message, including the explanation of any module-specific option (but not the GMT common options), then exits.</dd>
 <dt><code>-?</code> or no arguments</dt>
 <dd> Print a complete usage (help) message, including the explanation of options, then exits.</dd>
-<dt><code>&#8211;</code><code>-version</code></dt>
+<dt><code>--</code><code>-version</code></dt>
 <dd> Print GMT version and exit.</dd>
-<dt><code>&#8211;</code><code>-show-datadir</code></dt>
+<dt><code>--</code><code>-show-datadir</code></dt>
 <dd> Print full path to GMT share directory and exit.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> To generate a Mercator plot of the track of the cruise 01010007 in the area 70W to 20E, 40S to 20N, using a Mercator scale of 0.1inch/degree, label the tracks with 10 points characters, annotate the boundaries every 10 degrees, draw gridlines every 5 degrees, and mark the track every day and 1000 km, with ticks every 6 hours and 250 km, and send the plot to the default printer, enter the following command: </p>

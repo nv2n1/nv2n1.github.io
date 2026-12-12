@@ -29,7 +29,7 @@ description: "slasd4.f –"
  where we assume the Euclidean norm of Z is 1.
  The method consists of approximating the rational functions in the
  secular equation by simpler interpolating rational functions.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -65,7 +65,7 @@ description: "slasd4.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &gt; 0: if INFO = 1, the updating process failed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Internal Parameters: </code></p>
 <dl>
 <dd>
@@ -77,7 +77,7 @@ description: "slasd4.f –"
  if we are working with THREE poles!
  MAXIT is the maximum number of iterations allowed for each
  eigenvalue.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

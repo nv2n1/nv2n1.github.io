@@ -16,74 +16,72 @@ description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 <p> Where necessary, XML data will be obtained using the <code>-X</code>, <code>-x</code>, or <code>-p</code> options.</p>
 <h2>Options</h2>
 <dl>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd>This text</dd>
-<dt>-$, <code>&#8211;version</code></dt>
+<dt>-$, <code>--version</code></dt>
 <dd>Version information</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd>Increase debug output</dd></dl>
 <h3>Commands:</h3>
 <dl>
-<dt><code>-u</code>, <code>&#8211;upgrade</code></dt>
+<dt><code>-u</code>, <code>--upgrade</code></dt>
 <dd>Upgrade the configuration to the latest syntax</dd>
-<dt><code>-Q</code>, <code>&#8211;query</code></dt>
+<dt><code>-Q</code>, <code>--query</code></dt>
 <dd>Query the contents of the CIB</dd>
-<dt><code>-E</code>, <code>&#8211;erase</code></dt>
+<dt><code>-E</code>, <code>--erase</code></dt>
 <dd>Erase the contents of the whole CIB</dd>
-<dt><code>-B</code>, <code>&#8211;bump</code></dt>
+<dt><code>-B</code>, <code>--bump</code></dt>
 <dd>Increase the CIB&#8217;s epoch value by 1</dd>
-<dt><code>-C</code>, <code>&#8211;create</code></dt>
+<dt><code>-C</code>, <code>--create</code></dt>
 <dd>Create an object in the CIB. Will fail if the object already exists.</dd>
-<dt><code>-M</code>, <code>&#8211;modify</code></dt>
+<dt><code>-M</code>, <code>--modify</code></dt>
 <dd>Find the object somewhere in the CIB&#8217;s XML tree and update it. Fails if the object does not exist unless <code>-c</code> is specified</dd>
-<dt><code>-P</code>, <code>&#8211;patch</code></dt>
+<dt><code>-P</code>, <code>--patch</code></dt>
 <dd>Supply an update in the form of an xml diff (See also: crm_diff)</dd>
-<dt><code>-R</code>, <code>&#8211;replace</code></dt>
+<dt><code>-R</code>, <code>--replace</code></dt>
 <dd>Recursively replace an object in the CIB</dd>
-<dt><code>-D</code>, <code>&#8211;delete</code></dt>
+<dt><code>-D</code>, <code>--delete</code></dt>
 <dd>Delete the first object matching the supplied criteria, Eg. &lt;op id=&quot;rsc1_op1&quot; name=&quot;monitor&quot;/&gt;</dd>
 <dd>The tagname and all attributes must match in order for the element to be deleted</dd>
-<dt><code>-d</code>, <code>&#8211;delete-all</code></dt>
-<dd>When used with <code>&#8211;xpath</code>, remove all matching objects in the configuration instead of just the first one</dd>
-<dt><code>-a</code>, <code>&#8211;empty</code></dt>
+<dt><code>-d</code>, <code>--delete-all</code></dt>
+<dd>When used with <code>--xpath</code>, remove all matching objects in the configuration instead of just the first one</dd>
+<dt><code>-a</code>, <code>--empty</code></dt>
 <dd>Output an empty CIB</dd>
-<dt><code>-5</code>, <code>&#8211;md5-sum</code></dt>
+<dt><code>-5</code>, <code>--md5-sum</code></dt>
 <dd>Calculate the on-disk CIB digest</dd>
-<dt><code>-6</code>, <code>&#8211;md5-sum-versioned</code></dt>
+<dt><code>-6</code>, <code>--md5-sum-versioned</code></dt>
 <dd>Calculate an on-the-wire versioned CIB digest</dd></dl>
 <h3>Additional options:</h3>
 <dl>
-<dt> <code>-f</code>, <code>&#8211;force</code></dt>
-<dt><code>-t</code>, <code>&#8211;timeout</code>=<i>value</i></dt>
-<dd>
-</dd><dd>Time (in seconds) to wait before declaring the operation failed</dd>
-<dt><code>-U</code>, <code>&#8211;user</code>=<i>value</i></dt>
+<dt> <code>-f</code>, <code>--force</code></dt>
+<dt><code>-t</code>, <code>--timeout</code>=<i>value</i></dt>
+<dd>Time (in seconds) to wait before declaring the operation failed</dd>
+<dt><code>-U</code>, <code>--user</code>=<i>value</i></dt>
 <dd>Run the command with permissions of the named user (valid only for the root and hacluster accounts)</dd>
-<dt><code>-s</code>, <code>&#8211;sync-call</code></dt>
+<dt><code>-s</code>, <code>--sync-call</code></dt>
 <dd>Wait for call to complete before returning</dd>
-<dt><code>-l</code>, <code>&#8211;local</code></dt>
+<dt><code>-l</code>, <code>--local</code></dt>
 <dd>Command takes effect locally. Should only be used for queries</dd>
-<dt><code>-c</code>, <code>&#8211;allow-create</code></dt>
-<dd>(Advanced) Allow the target of a <code>&#8211;modify</code>,-M operation to be created if they do not exist</dd>
-<dt><code>-n</code>, <code>&#8211;no-children</code></dt>
+<dt><code>-c</code>, <code>--allow-create</code></dt>
+<dd>(Advanced) Allow the target of a <code>--modify</code>,-M operation to be created if they do not exist</dd>
+<dt><code>-n</code>, <code>--no-children</code></dt>
 <dd>(Advanced) When querying an object, do not return include its children in the result</dd></dl>
 <h3>Data:</h3>
 <dl>
-<dt><code>-X</code>, <code>&#8211;xml-text</code>=<i>value</i></dt>
+<dt><code>-X</code>, <code>--xml-text</code>=<i>value</i></dt>
 <dd>Retrieve XML from the supplied string</dd>
-<dt><code>-x</code>, <code>&#8211;xml-file</code>=<i>value</i></dt>
+<dt><code>-x</code>, <code>--xml-file</code>=<i>value</i></dt>
 <dd>Retrieve XML from the named file</dd>
-<dt> <code>-p</code>, <code>&#8211;xml-pipe</code> Retrieve XML from stdin</dt>
-<dt><code>-o</code>, <code>&#8211;scope</code>=<i>value</i></dt>
-<dd>
-</dd><dd>Limit the scope of the operation to a specific section of the CIB.</dd>
+<dt> <code>-p</code>, <code>--xml-pipe</code> Retrieve XML from stdin</dt>
+<dt><code>-o</code>, <code>--scope</code>=<i>value</i></dt>
+<dd>Limit the scope of the operation to a specific section of the CIB.</dd>
 <dd>Valid values are: nodes, resources, constraints, crm_config, rsc_defaults, op_defaults, status</dd>
-<dt><code>-A</code>, <code>&#8211;xpath</code>=<i>value</i></dt>
-<dd>A valid XPath to use instead of <code>&#8211;scope</code>,-o</dd>
-<dt><code>-e</code>, <code>&#8211;node-path</code></dt>
+<dt><code>-A</code>, <code>--xpath</code>=<i>value</i></dt>
+<dd>A valid XPath to use instead of <code>--scope</code>,-o</dd>
+<dt><code>-e</code>, <code>--node-path</code></dt>
 <dd>When performing XPath queries, return the address of any matches found.</dd>
 <dd>Eg: /cib/configuration/resources/master[@id=&#8217;ms_RH1_SCS&#8217;]/primitive[@id=&#8217;prm_RH1_SCS&#8217;]</dd>
-<dt><code>-N</code>, <code>&#8211;node</code>=<i>value</i></dt>
+<dt><code>-N</code>, <code>--node</code>=<i>value</i></dt>
 <dd>(Advanced) Send command to the specified host</dd></dl>
 <h2>Examples</h2>
 <p>Query the configuration from the local node:</p>

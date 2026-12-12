@@ -17,7 +17,7 @@ description: "pdfseparate – Portable Document Format (PDF) page extractor"
 <p> PDF-page-pattern should contain <code>%d</code> (or any variant respecting printf format), since %d is replaced by the page number.</p>
 <dl>
 <dt>The PDF-file should not be encrypted.</dt>
-<dd></dd></dl>
+</dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt><code>-f</code><i> number</i></dt>
@@ -27,14 +27,13 @@ description: "pdfseparate – Portable Document Format (PDF) page extractor"
 <dt><code>-v</code></dt>
 <dd> Print copyright and version information.</dd>
 <dt><code>-h</code></dt>
-<dd> Print usage information. (<code>-help</code> and <code>&#8211;help</code> are equivalent.)</dd></dl>
+<dd> Print usage information. (<code>-help</code> and <code>--help</code> are equivalent.)</dd></dl>
 <h2>EXAMPLE</h2>
 <p> pdfseparate sample.pdf sample-%d.pdf</p>
 <dl>
 <dt>extracts all pages from sample.pdf, if i.e. sample.pdf has 3 pages, it produces</dt>
-<dd>
-</dd><dt>sample-1.pdf, sample-2.pdf, sample-3.pdf</dt>
-<dd></dd></dl>
+<dt>sample-1.pdf, sample-2.pdf, sample-3.pdf</dt>
+</dl>
 <h2>AUTHOR</h2>
 <p> The pdfseparate software and documentation are copyright 1996-2004 Glyph &amp; Cog, LLC and copyright 2005-2011 The Poppler Developers &#8211; <a rel="nofollow" href="http://poppler.freedesktop.org">http://poppler.freedesktop.org</a></p>
 <h2>SEE ALSO</h2>

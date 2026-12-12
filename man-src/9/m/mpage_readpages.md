@@ -13,8 +13,7 @@ description: "mpage_readpages – populate an address space with some pages & st
 <h2>Arguments</h2>
 <p><i>mapping</i></p>
 <dl>
-<dd>
-</dd><dd>the address_space</dd></dl>
+<dd>the address_space</dd></dl>
 <p> <i>pages</i></p>
 <dl>
 <dd>The address of a list_head which contains the target pages. These pages have their -&gt;index populated and are otherwise uninitialised. The page at <i>pages</i>-&gt;prev has the lowest file offset, and reads should be issued in <i>pages</i>-&gt;prev to <i>pages</i>-&gt;next order.</dd></dl>

@@ -15,15 +15,15 @@ description: "idevicebackup2 – Create or restore backups for devices running i
 <p> Create or restore backup from the current or specified directory. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-u, &#8211;udid UDID</code></dt>
+<dt><code>-u, --udid UDID</code></dt>
 <dd> target specific device by its 40-digit device UDID.</dd>
-<dt><code>-s, &#8211;source UDID</code></dt>
+<dt><code>-s, --source UDID</code></dt>
 <dd> use backup data from device specified by UDID.</dd>
-<dt><code>-i, &#8211;interactive</code></dt>
+<dt><code>-i, --interactive</code></dt>
 <dd> request passwords interactively on the command line.</dd>
-<dt><code>-d, &#8211;debug</code></dt>
+<dt><code>-d, --debug</code></dt>
 <dd> enable communication debugging.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> prints usage information. </dd>
 </dl>
 <h2>COMMANDS</h2>
@@ -32,17 +32,17 @@ description: "idevicebackup2 – Create or restore backups for devices running i
 <dd> create backup for the device.</dd>
 <dt><code>restore</code></dt>
 <dd> restore last backup to the device.</dd>
-<dt><code> &#8211;system</code></dt>
+<dt><code> --system</code></dt>
 <dd> restore system files, too.</dd>
-<dt><code> &#8211;reboot</code></dt>
+<dt><code> --reboot</code></dt>
 <dd> reboot the system when done.</dd>
-<dt><code> &#8211;copy</code></dt>
+<dt><code> --copy</code></dt>
 <dd> create a copy of backup folder before restoring.</dd>
-<dt><code> &#8211;settings</code></dt>
+<dt><code> --settings</code></dt>
 <dd> restore device settings from the backup.</dd>
-<dt><code> &#8211;remove</code></dt>
+<dt><code> --remove</code></dt>
 <dd> remove items which are not being restored.</dd>
-<dt><code> &#8211;password PWD</code></dt>
+<dt><code> --password PWD</code></dt>
 <dd> supply the password of the source backup.</dd>
 <dt><code>info</code></dt>
 <dd> show details about last completed backup of device.</dd>

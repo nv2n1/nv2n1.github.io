@@ -15,17 +15,17 @@ description: "cpupower frequency-set – A small tool which allows to modify cpu
 <p> cpupower frequency-set allows you to modify cpufreq settings without having to type e.g. &quot;/sys/devices/system/cpu/cpu0/cpufreq/scaling_set_speed&quot; all the time.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d</code> <code>&#8211;min</code> &lt;FREQ&gt;</dt>
+<dt><code>-d</code> <code>--min</code> &lt;FREQ&gt;</dt>
 <dd> new minimum CPU frequency the governor may select.</dd>
-<dt><code>-u</code> <code>&#8211;max</code> &lt;FREQ&gt;</dt>
+<dt><code>-u</code> <code>--max</code> &lt;FREQ&gt;</dt>
 <dd> new maximum CPU frequency the governor may select.</dd>
-<dt><code>-g</code> <code>&#8211;governor</code> &lt;GOV&gt;</dt>
+<dt><code>-g</code> <code>--governor</code> &lt;GOV&gt;</dt>
 <dd> new cpufreq governor.</dd>
-<dt><code>-f</code> <code>&#8211;freq</code> &lt;FREQ&gt;</dt>
+<dt><code>-f</code> <code>--freq</code> &lt;FREQ&gt;</dt>
 <dd> specific frequency to be set. Requires userspace governor to be available and loaded.</dd>
-<dt><code>-r</code> <code>&#8211;related</code></dt>
+<dt><code>-r</code> <code>--related</code></dt>
 <dd> modify all hardware-related CPUs at the same time</dd>
-<dt></dt></dl>
+</dl>
 <h2>REMARKS</h2>
 <dd>
 <p> By default values are applied on all cores. How to modify single core configurations is described in the <a href="/docs/linux/man/1-cpupower/">cpupower</a>(1) manpage in the &#8211;cpu option section. </p>

@@ -27,19 +27,19 @@ description: "ffado-bridgeco-downloader – firmware download application for Br
 </dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-?, &#8211;help, &#8211;usage</code></dt>
+<dt><code>-?, --help, --usage</code></dt>
 <dd> Display brief usage information and exit</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Show the program version and exit</dd>
-<dt><code>-p, &#8211;port=NUM</code></dt>
+<dt><code>-p, --port=NUM</code></dt>
 <dd> Specify use of IEEE1394 port <i>NUM</i></dd>
-<dt><code>-v, &#8211;verbose=LEVEL</code></dt>
+<dt><code>-v, --verbose=LEVEL</code></dt>
 <dd> Produce verbose output. The higher the <i>LEVEL</i> the more verbose the messages. The some verbose messages may only be available of FFADO was compiled with debugging enabled.</dd>
-<dt><code>-b, &#8211;noboot</code></dt>
+<dt><code>-b, --noboot</code></dt>
 <dd> Do not start the bootloader. Use this if the bootloader is already running.</dd>
-<dt><code>-f, &#8211;force</code></dt>
+<dt><code>-f, --force</code></dt>
 <dd> Force firmware download in the event the program doesn&#8217;t think it&#8217;s a good idea. Use with caution.</dd>
-<dt><code>-m, &#8211;magic=MAGIC</code></dt>
+<dt><code>-m, --magic=MAGIC</code></dt>
 <dd> A magic number you have to obtain before this program will work. Specifying it on the command line means that you accept the risks which come with this tool. The magic number can be obtained in the source code. </dd>
 </dl>
 <h2>NOTES</h2>

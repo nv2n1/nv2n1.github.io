@@ -13,8 +13,7 @@ description: "futex_wait_requeue_pi – Wait on uaddr and take uaddr2"
 <h2>Arguments</h2>
 <p><i>uaddr</i></p>
 <dl>
-<dd>
-</dd><dd>the futex we initially wait on (non-pi)</dd></dl>
+<dd>the futex we initially wait on (non-pi)</dd></dl>
 <p> <i>flags</i></p>
 <dl>
 <dd>futex flags (FLAGS_SHARED, FLAGS_CLOCKRT, etc.), they must be the same type, no requeueing from private to shared, etc.</dd></dl>

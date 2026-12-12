@@ -18,11 +18,11 @@ description: "docbook2texi – Convert DocBook to Texinfo"
 <p> The available options are essentially the union of the options for <code><a href="/docs/linux/man/1-db2x_xsltproc/">db2x_xsltproc</a></code>(1) and <code><a href="/docs/linux/man/1-db2x_texixml/">db2x_texixml</a></code>(1). </p>
 <p> Some commonly-used options are listed below:</p>
 <dl>
-<dt><code>&#8211;encoding=</code><i>encoding</i></dt>
+<dt><code>--encoding=</code><i>encoding</i></dt>
 <dd> Sets the character encoding of the output.</dd>
-<dt><code>&#8211;string-param </code><i>parameter</i><code>=</code><i>value</i></dt>
+<dt><code>--string-param </code><i>parameter</i><code>=</code><i>value</i></dt>
 <dd> Sets a stylesheet parameter (options that affect how the output looks). See &#8220;Stylesheet parameters&#8221; below for the parameters that can be set.</dd>
-<dt><code>&#8211;sgml</code></dt>
+<dt><code>--sgml</code></dt>
 <dd> Accept an SGML source document as input instead of XML.</dd></dl>
 <h3>STYLESHEET PARAMETERS</h3>
 <dl>
@@ -44,8 +44,7 @@ description: "docbook2texi – Convert DocBook to Texinfo"
 <p> When the hashtable extension is not available, the stylesheet cannot check for node name collisions, and in this case, setting this option and using explicit node names are recommended. </p>
 <p> This option is not set (i.e. false) by default.</p>
 <dl>
-<dt>
-</dt><dd> <code>Note</code> </dd>
+<dd> <code>Note</code> </dd>
 <p> The absolute fallback for generating node names is using the XSLT function <code>generate-id</code>, and the stylesheet always emits a warning in this case regardless of the setting of explicit-node-names.</dl>
 <dt>show-comments</dt>
 <dd> <code>Brief</code>. Display comment elements? </dd>
@@ -101,8 +100,7 @@ description: "docbook2texi – Convert DocBook to Texinfo"
 <p> <code>Default setting</code>. (blank) </p>
 <p> This parameter specifies the name of the final Info file, overriding the setting in the document itself and the automatic selection in the stylesheet. If the document is a set, this parameter has no effect.</p>
 <dl>
-<dt>
-</dt><dd> <code>Important</code> </dd>
+<dd> <code>Important</code> </dd>
 <p> Do <i>not</i> include the .info extension in the name.</dl>
 <p> (Note that this parameter has nothing to do with the name of the <i>Texi-XML output</i> by the XSLT processor you are running this stylesheet from.)</p>
 <dt>directory-category</dt>
@@ -110,16 +108,14 @@ description: "docbook2texi – Convert DocBook to Texinfo"
 <p> <code>Default setting</code>. (blank) </p>
 <p> This is set to the category that the document should go under in the Info directory of installed Info files. For example, General Commands.</p>
 <dl>
-<dt>
-</dt><dd> <code>Note</code> </dd>
+<dd> <code>Note</code> </dd>
 <p> Categories may also be set directly in the source document. But if this parameter is not empty, then it always overrides the setting in the source document.</dl>
 <dt>directory-description</dt>
 <dd> <code>Brief</code>. The description of the document in the Info directory </dd>
 <p> <code>Default setting</code>. (blank) </p>
 <p> This is a short description of the document that appears in the Info directory of installed Info files. For example, An Interactive Plotting Program.</p>
 <dl>
-<dt>
-</dt><dd> <code>Note</code> </dd>
+<dd> <code>Note</code> </dd>
 <p> Menu descriptions may also be set directly in the source document. But if this parameter is not empty, then it always overrides the setting in the source document.</dl>
 <dt>index-category</dt>
 <dd> <code>Brief</code>. The Texinfo index to use </dd>

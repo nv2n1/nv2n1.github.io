@@ -26,9 +26,9 @@ description: "dh_link – create symlinks in package build directories"
 <p> In contrast to <i><a href="/docs/linux/man/1-ln/">ln</a></i>(1), source and destination paths must be absolute (the leading slash is optional).</dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-A</code>, <code>&#8211;all</code></dt>
+<dt><code>-A</code>, <code>--all</code></dt>
 <dd> Create any links specified by command line parameters in ALL packages acted on, not just the first.</dd>
-<dt><code>-X</code><i>item</i>, <code>&#8211;exclude=</code><i>item</i></dt>
+<dt><code>-X</code><i>item</i>, <code>--exclude=</code><i>item</i></dt>
 <dd> Exclude symlinks that contain <i>item</i> anywhere in their filename from being corrected to comply with Debian policy.</dd>
 <dt><i>source destination</i> &#8230;</dt>
 <dd> Create a file named <i>destination</i> as a link to a file named <i>source</i>. Do this in the package build directory of the first package acted on. (Or in all packages if <code>-A</code> is specified.)</dd></dl>

@@ -18,38 +18,38 @@ description: "skill, snice – send a signal or report process status"
 <p> The default priority for snice is +4. Priority numbers range from +20 (slowest) to -20 (fastest). Negative priority numbers are restricted to administrative users.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-f</code>,<code>&nbsp;&#8211;fast</code></dt>
+<dt><code>-f</code>,<code>&nbsp;--fast</code></dt>
 <dd> Fast mode. This option has not been implemented.</dd>
-<dt><code>-i</code>,<code>&nbsp;&#8211;interactive</code></dt>
+<dt><code>-i</code>,<code>&nbsp;--interactive</code></dt>
 <dd> Interactive use. You will be asked to approve each action.</dd>
-<dt><code>-l</code>,<code>&nbsp;&#8211;list</code></dt>
+<dt><code>-l</code>,<code>&nbsp;--list</code></dt>
 <dd> List all signal names.</dd>
-<dt><code>-L</code>,<code>&nbsp;&#8211;table</code></dt>
+<dt><code>-L</code>,<code>&nbsp;--table</code></dt>
 <dd> List all signal names in a nice table.</dd>
-<dt><code>-n</code>,<code>&nbsp;&#8211;no-action</code></dt>
+<dt><code>-n</code>,<code>&nbsp;--no-action</code></dt>
 <dd> No action; perform a simulation of events that would occur but do not actually change the system.</dd>
-<dt><code>-v</code>,<code>&nbsp;&#8211;verbose</code></dt>
+<dt><code>-v</code>,<code>&nbsp;--verbose</code></dt>
 <dd> Verbose; explain what is being done.</dd>
-<dt><code>-w</code>,<code>&nbsp;&#8211;warnings</code></dt>
+<dt><code>-w</code>,<code>&nbsp;--warnings</code></dt>
 <dd> Enable warnings. This option has not been implemented.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display help text and exit.</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> Display version information.</dd></dl>
 <h2>PROCESS SELECTION OPTIONS</h2>
 <p> Selection criteria can be: terminal, user, pid, command. The options below may be used to ensure correct interpretation.</p>
 <dl>
-<dt><code>-t</code>, <code>&#8211;tty</code> <i>tty</i></dt>
+<dt><code>-t</code>, <code>--tty</code> <i>tty</i></dt>
 <dd> The next expression is a terminal (tty or pty).</dd>
-<dt><code>-u</code>, <code>&#8211;user</code> <i>user</i></dt>
+<dt><code>-u</code>, <code>--user</code> <i>user</i></dt>
 <dd> The next expression is a username.</dd>
-<dt><code>-p</code>, <code>&#8211;pid</code> <i>pid</i></dt>
+<dt><code>-p</code>, <code>--pid</code> <i>pid</i></dt>
 <dd> The next expression is a process ID number.</dd>
-<dt><code>-c</code>, <code>&#8211;command</code> <i>command</i></dt>
+<dt><code>-c</code>, <code>--command</code> <i>command</i></dt>
 <dd> The next expression is a command name.</dd>
-<dt><code>&#8211;ns </code><i>pid</i></dt>
+<dt><code>--ns </code><i>pid</i></dt>
 <dd> Match the processes that belong to the same namespace as pid.</dd>
-<dt><code>&#8211;nslist </code><i>ns/</i>,,<i>&#8230;/</i></dt>
+<dt><code>--nslist </code><i>ns/</i>,,<i>&#8230;/</i></dt>
 <dd> list which namespaces will be considered for the &#8211;ns option. Available namespaces: ipc, mnt, net, pid, user, uts.</dd></dl>
 <h2>SIGNALS</h2>
 <p> The behavior of signals is explained in <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7) manual page.</p>

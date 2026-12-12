@@ -4,6 +4,7 @@ name: "ncl_mpipai"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mpipai/"
+description: "MPIPAI - Given the area identifiers of two of the areas defined by whatever database was last read by the EZMAPB routines MPLNAM, MPLNDM, MPLNDR, and..."
 ---
 
 <pre><code>MPIPAI - Given the area identifiers of two of the areas defined by whatever

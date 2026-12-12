@@ -13,8 +13,7 @@ description: "snd_ctl_remove – remove the control from the card and release it
 <h2>Arguments</h2>
 <p><i>card</i></p>
 <dl>
-<dd>
-</dd><dd>the card instance</dd></dl>
+<dd>the card instance</dd></dl>
 <p> <i>kcontrol</i></p>
 <dl>
 <dd>the control instance to remove</dd></dl>

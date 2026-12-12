@@ -4,6 +4,7 @@ name: "stdget_money"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdget_money/"
+description: "std::get_money - std::get_money"
 ---
 
 std::get_money - std::get_money
@@ -64,12 +65,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;&quot;$1,234.56 2.22 USD 3.33&quot; parsed as: 123456, 222, 333
+&nbsp;&nbsp;&quot;$1,234.56 2.22 USD 3.33&quot; parsed as: 123456, 222, 333
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;parses and constructs a monetary value from an input character sequence 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;parses and constructs a monetary value from an input character sequence 
 money_get <i>(class template)</i> 
 put_money formats and outputs a monetary value 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 

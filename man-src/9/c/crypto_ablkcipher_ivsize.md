@@ -13,8 +13,7 @@ description: "crypto_ablkcipher_ivsize – obtain IV size"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>cipher handle</dd></dl>
+<dd>cipher handle</dd></dl>
 <h2>Description</h2>
 <p>The size of the IV for the ablkcipher referenced by the cipher handle is returned. This IV size may be zero if the cipher does not need an IV.</p>
 <h2>Return</h2>

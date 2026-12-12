@@ -13,8 +13,7 @@ description: "ata_dump_status – user friendly display of error info"
 <h2>Arguments</h2>
 <p><i>id</i></p>
 <dl>
-<dd>
-</dd><dd>id of the port in question</dd></dl>
+<dd>id of the port in question</dd></dl>
 <p> <i>tf</i></p>
 <dl>
 <dd>ptr to filled out taskfile</dd></dl>

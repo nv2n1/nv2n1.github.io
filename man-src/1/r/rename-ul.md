@@ -14,19 +14,19 @@ description: "rename – rename files"
 <p><code>rename</code> will rename the specified files by replacing the first occurrence of <i>expression</i> in their name by <i>replacement</i>.</p>
 <h2>Options</h2>
 <dl COMPACT>
-<dt><code>-s</code>,<code> &#8211;symlink</code></dt>
+<dt><code>-s</code>,<code> --symlink</code></dt>
 <dd>Do not rename a symlink but its target.</dd>
-<dt><code>-v</code>,<code> &#8211;verbose</code></dt>
+<dt><code>-v</code>,<code> --verbose</code></dt>
 <dd>Show which files were renamed, if any.</dd>
-<dt><code>-n</code>,<code> &#8211;no-act</code></dt>
-<dd>Do not make any changes; add <code>&#8211;verbose</code> to see what would be made.</dd>
-<dt><code>-o</code>,<code> &#8211;no-overwrite</code></dt>
-<dd>Do not overwrite existing files. When <code>&#8211;symlink</code> is active, do not overwrite symlinks pointing to existing targets.</dd>
-<dt><code>-i</code>,<code> &#8211;interactive</code></dt>
+<dt><code>-n</code>,<code> --no-act</code></dt>
+<dd>Do not make any changes; add <code>--verbose</code> to see what would be made.</dd>
+<dt><code>-o</code>,<code> --no-overwrite</code></dt>
+<dd>Do not overwrite existing files. When <code>--symlink</code> is active, do not overwrite symlinks pointing to existing targets.</dd>
+<dt><code>-i</code>,<code> --interactive</code></dt>
 <dd>Ask before overwriting existing files.</dd>
-<dt><code>-V</code>,<code> &#8211;version</code></dt>
+<dt><code>-V</code>,<code> --version</code></dt>
 <dd>Display version information and exit.</dd>
-<dt><code>-h</code>,<code> &#8211;help</code></dt>
+<dt><code>-h</code>,<code> --help</code></dt>
 <dd>Display help text and exit.</dd></dl>
 <h2>Examples</h2>
 <p>Given the files <i>foo1</i>, &#8230;, <i>foo9</i>, <i>foo10</i>, &#8230;, <i>foo278</i>, the commands</p>
@@ -47,7 +47,7 @@ rename foo foo0 foo??</pre>
 </dd></dl>
 <p> will remove the substring in the filenames.</p>
 <h2>Warning</h2>
-<p>The renaming has no safeguards by default or without any one of the options <code>&#8211;no-overwrite</code>, <code>&#8211;interactive</code> or <code>&#8211;no-act</code>. If the user has permission to rewrite file names, the command will perform the action without any questions. For example, the result can be quite drastic when the command is run as root in the /lib directory. Always make a backup before running the command, unless you truly know what you are doing.</p>
+<p>The renaming has no safeguards by default or without any one of the options <code>--no-overwrite</code>, <code>--interactive</code> or <code>--no-act</code>. If the user has permission to rewrite file names, the command will perform the action without any questions. For example, the result can be quite drastic when the command is run as root in the /lib directory. Always make a backup before running the command, unless you truly know what you are doing.</p>
 <h2>Interactive Mode</h2>
 <p>As most standard utilities rename can be used with a terminal device (tty in short) in canonical mode, where the line is buffered by the tty and you press ENTER to validate the user input. If you put your tty in cbreak mode however, rename requires only a single key press to answer the prompt. To set cbreak mode, run for example:</p>
 <dl COMPACT>
@@ -56,8 +56,7 @@ rename foo foo0 foo??</pre>
 </dd></dl>
 <h2>Exit Status</h2>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>0</code></dt>
 <dd>all requested rename operations were successful</dd>
 <dt><code>1</code></dt>

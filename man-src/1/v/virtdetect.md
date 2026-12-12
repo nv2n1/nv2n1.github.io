@@ -17,13 +17,13 @@ description: "virtdetect — Detect if this system is running as a virtual machi
 <p> if &#8211;detect-host is enabled, try and detect virtualization host (as opposed to guest) platforms</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Enable debug output</dd>
-<dt><code>&#8211;detect-host</code></dt>
+<dt><code>--detect-host</code></dt>
 <dd> Try to detect virtualization host (as opposed to guest) platform.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> This help</dd>
-<dt><code>&#8211;man</code></dt>
+<dt><code>--man</code></dt>
 <dd> Full manpage</dd></dl>
 <h2>EXIT STATUS</h2>
 <dl>

@@ -26,40 +26,37 @@ description: "sane-matsushita – SANE backend for Panasonic KV-SS high speed sc
 <dd>scanimage &#8211;help -d matsushita</dd></dl>
 <dl>
 <dt><code>Scan Mode</code></dt>
-<dd>
-</dd><dt><code>&#8211;mode</code></dt>
+<dt><code>--mode</code></dt>
 <dd>selects the basic mode of operation of the scanner.</dd>
-<dt><code>&#8211;resolution</code></dt>
+<dt><code>--resolution</code></dt>
 <dd>selects the resolution for a scan. Each model supports all or a subset of these resolutions: 100, 150, 200, 240, 300, 360, 400.</dd>
-<dt><code>&#8211;duplex</code></dt>
+<dt><code>--duplex</code></dt>
 <dd>indicates whether to scan both side of the sheet.</dd>
-<dt><code>&#8211;feeder-mode</code></dt>
+<dt><code>--feeder-mode</code></dt>
 <dd>selects the number of pages to scan (one or until the tray is empty).</dd>
 <dt><code>Geometry</code></dt>
-<dd>
-</dd><dt><code>&#8211;paper-size A4|&#8230;|Legal|Letter [A4]</code></dt>
+<dt><code>--paper-size A4|&#8230;|Legal|Letter [A4]</code></dt>
 <dd>options selects the area to scan. It adjust the <code>-l -t -x -y</code> options accordingly. It does not need to be the real size of the paper.</dd>
 <dt><code>-l -t -x -y</code></dt>
 <dd>control the scan area: -l sets the top left x coordinate, -t the top left y coordinate, -x selects the width and -y the height of the scan area. All parameters are specified in millimeters. It is possible to use the option <i>&#8211;paper-size</i> instead.</dd>
 <dt><code>Enhancement</code></dt>
-<dd>
-</dd><dt><code>&#8211;brightness</code></dt>
+<dt><code>--brightness</code></dt>
 <dd>controls the brightness of the acquired image. The value varies from 1 to 255, or less, depending on the scanner model.</dd>
-<dt><code>&#8211;contrast</code></dt>
+<dt><code>--contrast</code></dt>
 <dd>controls the contrast of the acquired image. Some models do not support that option.</dd>
-<dt><code>&#8211;automatic-threshold</code></dt>
+<dt><code>--automatic-threshold</code></dt>
 <dd>automatically sets brightness, contrast, white level, gamma, noise reduction and image emphasis. These options are not available when automatic-threshold is in use.</dd>
-<dt><code>&#8211;halftone-pattern</code></dt>
+<dt><code>--halftone-pattern</code></dt>
 <dd>option sets the tonal gradation for the halftone mode. Pattern downloading is not implemented by the backend.</dd>
-<dt><code>&#8211;autoseparation</code></dt>
+<dt><code>--autoseparation</code></dt>
 <dd>provides automatic separation of text and images.</dd>
-<dt><code>&#8211;white-level</code></dt>
+<dt><code>--white-level</code></dt>
 <dd>option indicate the source of the white base.</dd>
-<dt><code>&#8211;noise-reduction</code></dt>
+<dt><code>--noise-reduction</code></dt>
 <dd>reduces the isolated dot noise. This option is not supported by all scanners.</dd>
-<dt><code>&#8211;image-emphasis</code></dt>
+<dt><code>--image-emphasis</code></dt>
 <dd>option sets the image emphasis. Some selection are not available on all scanners.</dd>
-<dt><code>&#8211;gamma</code></dt>
+<dt><code>--gamma</code></dt>
 <dd>options set the gamma curve. It is only valid for Gray modes, and is not available on all scanners. Gamma downloading is not implemented by the backend. </dd>
 <h2>Configuration File</h2>
 <p>The configuration file <i>/etc/sane.d/matsushita.conf</i> supports the device name to use (eg <i>/dev/scanner</i>) and the SCSI option to auto-detect the scanners supported.</p>

@@ -5,6 +5,7 @@ name: "ppm3d"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppm3d/"
+description: "ppm3d – convert two portable pixmap into a red/blue 3d glasses pixmap"
 ---
 
 <p> ppm3d &#8211; convert two portable pixmap into a red/blue 3d glasses pixmap </p>

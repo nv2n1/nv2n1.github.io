@@ -4,6 +4,7 @@ name: "ncl_mapbla"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapbla/"
+description: "MAPBLA - Adds to the area map in the array IAMA the set of boundary lines, of projected geographical entities, determined by the current state of the..."
 ---
 
 MAPBLA - Adds to the area map in the array IAMA the set of boundary lines, of projected geographical entities, determined by the current state of the internal parameters of EZMAP. Note that this routine uses whichever old outline dataset is selected by the value of the internal parameter 'OU'; to access the new map database &quot;Earth..1&quot;, which was created in 1998, one must call instead the EZMAPB routine MPLNAM. 
@@ -19,7 +20,7 @@ MAPBLA - Adds to the area map in the array IAMA the set of boundary lines, of pr
  If the EZMAP parameter 'VS' has a value greater than zero, a second group, with the group identifier 'G2', is added to the area map. (The default value of 'VS' is 1; the default value of 'G2' is 2.) The purpose of the group 'G2' is to split up areas and thus reduce the number of points required to define a typical area. This may be necessary because some hardware devices fail if the number of points defining an area is too large. The group 'G2' consists of a copy of the perimeter and the limb line (if any), plus a set of vertical lines that split the area inside the perimeter into 'VS' vertical strips. 
 
  The perimeter and the limb in the groups 'G1' and 'G2' have the following left and right area identifiers:
-<dl COMPACT><dd></dd><dl COMPACT><dt>0
+<dl COMPACT><dl COMPACT><dt>0
 </dt><dd>Identifies the area inside the perimeter or limb.
 </dd><dt>-1
 </dt><dd>Identifies the area outside the perimeter or limb.</dd></dl></dl>

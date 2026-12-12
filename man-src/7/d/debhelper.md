@@ -9,7 +9,7 @@ description: "debhelper – the debhelper tool suite"
 
 <p>debhelper &#8211; the debhelper tool suite</p>
 <h2>Synopsis</h2>
-<p><code>dh_</code><i>*</i> [<code>-v</code>] [<code>-a</code>] [<code>-i</code>] [<code>&#8211;no-act</code>] [<code>-p</code><i>package</i>] [<code>-N</code><i>package</i>] [<code>-P</code><i>tmpdir</i>]</p>
+<p><code>dh_</code><i>*</i> [<code>-v</code>] [<code>-a</code>] [<code>-i</code>] [<code>--no-act</code>] [<code>-p</code><i>package</i>] [<code>-N</code><i>package</i>] [<code>-P</code><i>tmpdir</i>]</p>
 <h2>Description</h2>
 <p>Debhelper is used to help you build a Debian package. The philosophy behind debhelper is to provide a collection of small, simple, and easily understood tools that are used in <i>debian/rules</i> to automate various common aspects of building a package. This means less work for you, the packager. It also, to some degree means that these tools can be changed if Debian policy changes, and packages that use them will require only a rebuild to comply with the new policy. </p>
 <p> A typical <i>debian/rules</i> file that uses debhelper will call several debhelper commands in sequence, or use <i><a href="/docs/linux/man/1-dh/">dh</a></i>(1) to automate this process. Examples of rules files that use debhelper are in <i>/usr/share/doc/debhelper/examples/</i> </p>
@@ -151,29 +151,29 @@ description: "debhelper – the debhelper tool suite"
 <h2>Shared Debhelper Options</h2>
 <p>The following command line options are supported by all debhelper programs.</p>
 <dl>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>Verbose mode: show all commands that modify the package build directory.</dd>
-<dt><code>&#8211;no-act</code></dt>
+<dt><code>--no-act</code></dt>
 <dd>Do not really do anything. If used with -v, the result is that the command will output what it would have done.</dd>
-<dt><code>-a</code>, <code>&#8211;arch</code></dt>
+<dt><code>-a</code>, <code>--arch</code></dt>
 <dd>Act on architecture dependent packages that should be built for the <code>DEB_HOST_ARCH</code> architecture.</dd>
-<dt><code>-i</code>, <code>&#8211;indep</code></dt>
+<dt><code>-i</code>, <code>--indep</code></dt>
 <dd>Act on all architecture independent packages.</dd>
-<dt><code>-p</code><i>package</i>, <code>&#8211;package=</code><i>package</i></dt>
+<dt><code>-p</code><i>package</i>, <code>--package=</code><i>package</i></dt>
 <dd>Act on the package named <i>package</i>. This option may be specified multiple times to make debhelper operate on a given set of packages.</dd>
-<dt><code>-s</code>, <code>&#8211;same-arch</code></dt>
+<dt><code>-s</code>, <code>--same-arch</code></dt>
 <dd>Deprecated alias of <code>-a</code>. </dd>
 <p> This option is removed in compat 12.</p>
-<dt><code>-N</code><i>package</i>, <code>&#8211;no-package=</code><i>package</i></dt>
+<dt><code>-N</code><i>package</i>, <code>--no-package=</code><i>package</i></dt>
 <dd>Do not act on the specified package even if an <code>-a</code>, <code>-i</code>, or <code>-p</code> option lists the package as one that should be acted on.</dd>
-<dt><code>&#8211;remaining-packages</code></dt>
+<dt><code>--remaining-packages</code></dt>
 <dd>Do not act on the packages which have already been acted on by this debhelper command earlier (i.e. if the command is present in the package debhelper log). For example, if you need to call the command with special options only for a couple of binary packages, pass this option to the last call of the command to process the rest of packages with default settings.</dd>
-<dt><code>&#8211;ignore=</code><i>file</i></dt>
+<dt><code>--ignore=</code><i>file</i></dt>
 <dd>Ignore the specified file. This can be used if <i>debian/</i> contains a debhelper config file that a debhelper command should not act on. Note that <i>debian/compat</i>, <i>debian/control</i>, and <i>debian/changelog</i> can&#8217;t be ignored, but then, there should never be a reason to ignore those files. </dd>
-<p> For example, if upstream ships a <i>debian/init</i> that you don&#8217;t want <code>dh_installinit</code> to install, use <code>&#8211;ignore=debian/init</code></p>
-<dt><code>-P</code><i>tmpdir</i>, <code>&#8211;tmpdir=</code><i>tmpdir</i></dt>
+<p> For example, if upstream ships a <i>debian/init</i> that you don&#8217;t want <code>dh_installinit</code> to install, use <code>--ignore=debian/init</code></p>
+<dt><code>-P</code><i>tmpdir</i>, <code>--tmpdir=</code><i>tmpdir</i></dt>
 <dd>Use <i>tmpdir</i> for package build directory. The default is debian/<i>package</i></dd>
-<dt><code>&#8211;mainpackage=</code><i>package</i></dt>
+<dt><code>--mainpackage=</code><i>package</i></dt>
 <dd>This little-used option changes the package which debhelper considers the &#8220;main package&#8221;, that is, the first one listed in <i>debian/control</i>, and the one for which <i>debian/foo</i> files can be used instead of the usual <i>debian/package.foo</i> files.</dd>
 <dt><code>-O=</code><i>option</i>|<i>bundle</i></dt>
 <dd>This is used by <i><a href="/docs/linux/man/1-dh/">dh</a></i>(1) when passing user-specified options to all the commands it runs. If the command supports the specified option or option bundle, it will take effect. If the command does not support the option (or any part of an option bundle), it will be ignored.</dd></dl>
@@ -182,30 +182,30 @@ description: "debhelper – the debhelper tool suite"
 <dl>
 <dt><code>-n</code></dt>
 <dd>Do not modify <i>postinst</i>, <i>postrm</i>, etc. scripts.</dd>
-<dt><code>-X</code><i>item</i>, <code>&#8211;exclude=</code><i>item</i></dt>
+<dt><code>-X</code><i>item</i>, <code>--exclude=</code><i>item</i></dt>
 <dd>Exclude an item from processing. This option may be used multiple times, to exclude more than one thing. The IitemR is typically part of a filename, and any file containing the specified text will be excluded.</dd>
-<dt><code>-A</code>, <code>&#8211;all</code></dt>
+<dt><code>-A</code>, <code>--all</code></dt>
 <dd>Makes files or other items that are specified on the command line take effect in ALL packages acted on, not just the first.</dd></dl>
 <h2>Build System Options</h2>
 <p>The following command line options are supported by all of the <code>dh_auto_</code><i>*</i> debhelper programs. These programs support a variety of build systems, and normally heuristically determine which to use, and how to use them. You can use these command line options to override the default behavior. Typically these are passed to <i><a href="/docs/linux/man/1-dh/">dh</a></i>(1), which then passes them to all the <code>dh_auto_</code><i>*</i> programs.</p>
 <dl>
-<dt><code>-S</code><i>buildsystem</i>, <code>&#8211;buildsystem=</code><i>buildsystem</i></dt>
+<dt><code>-S</code><i>buildsystem</i>, <code>--buildsystem=</code><i>buildsystem</i></dt>
 <dd>Force use of the specified <i>buildsystem</i>, instead of trying to auto-select one which might be applicable for the package.</dd>
-<dt><code>-D</code><i>directory</i>, <code>&#8211;sourcedirectory=</code><i>directory</i></dt>
+<dt><code>-D</code><i>directory</i>, <code>--sourcedirectory=</code><i>directory</i></dt>
 <dd>Assume that the original package source tree is at the specified <i>directory</i> rather than the top level directory of the Debian source package tree.</dd>
-<dt><code>-B</code>[<i>directory</i>], <code>&#8211;builddirectory=</code>[<i>directory</i>]</dt>
+<dt><code>-B</code>[<i>directory</i>], <code>--builddirectory=</code>[<i>directory</i>]</dt>
 <dd>Enable out of source building and use the specified <i>directory</i> as the build directory. If <i>directory</i> parameter is omitted, a default build directory will be chosen. </dd>
-<p> If this option is not specified, building will be done in source by default unless the build system requires or prefers out of source tree building. In such a case, the default build directory will be used even if <code>&#8211;builddirectory</code> is not specified. </p>
+<p> If this option is not specified, building will be done in source by default unless the build system requires or prefers out of source tree building. In such a case, the default build directory will be used even if <code>--builddirectory</code> is not specified. </p>
 <p> If the build system prefers out of source tree building but still allows in source building, the latter can be re-enabled by passing a build directory path that is the same as the source directory path.</p>
-<dt><code>&#8211;parallel</code>, <code>&#8211;no-parallel</code></dt>
+<dt><code>--parallel</code>, <code>--no-parallel</code></dt>
 <dd>Control whether parallel builds should be used if underlying build system supports them. The number of parallel jobs is controlled by the <code>DEB_BUILD_OPTIONS</code> environment variable (&#8220;Debian Policy, section 4.9.1&#8221;) at build time. It might also be subject to a build system specific limit. </dd>
-<p> If neither option is specified, debhelper currently defaults to <code>&#8211;parallel</code> in compat 10 (or later) and <code>&#8211;no-parallel</code> otherwise. </p>
+<p> If neither option is specified, debhelper currently defaults to <code>--parallel</code> in compat 10 (or later) and <code>--no-parallel</code> otherwise. </p>
 <p> As an optimization, <code>dh</code> will try to avoid passing these options to subprocesses, if they are unnecessary and the only options passed. Notably this happens when <code>DEB_BUILD_OPTIONS</code> does not have a <i>parallel</i> parameter (or its value is 1).</p>
-<dt><code>&#8211;max-parallel=</code><i>maximum</i></dt>
-<dd>This option implies <code>&#8211;parallel</code> and allows further limiting the number of jobs that can be used in a parallel build. If the package build is known to only work with certain levels of concurrency, you can set this to the maximum level that is known to work, or that you wish to support. </dd>
-<p> Notably, setting the maximum to 1 is effectively the same as using <code>&#8211;no-parallel</code>.</p>
-<dt><code>&#8211;list</code>, <code>-l</code></dt>
-<dd>List all build systems supported by debhelper on this system. The list includes both default and third party build systems (marked as such). Also shows which build system would be automatically selected, or which one is manually specified with the <code>&#8211;buildsystem</code> option.</dd></dl>
+<dt><code>--max-parallel=</code><i>maximum</i></dt>
+<dd>This option implies <code>--parallel</code> and allows further limiting the number of jobs that can be used in a parallel build. If the package build is known to only work with certain levels of concurrency, you can set this to the maximum level that is known to work, or that you wish to support. </dd>
+<p> Notably, setting the maximum to 1 is effectively the same as using <code>--no-parallel</code>.</p>
+<dt><code>--list</code>, <code>-l</code></dt>
+<dd>List all build systems supported by debhelper on this system. The list includes both default and third party build systems (marked as such). Also shows which build system would be automatically selected, or which one is manually specified with the <code>--buildsystem</code> option.</dd></dl>
 <h2>Compatibility Levels</h2>
 <p>From time to time, major non-backwards-compatible changes need to be made to debhelper, to keep it clean and well-designed as needs change and its author gains more experience. To prevent such major changes from breaking existing packages, the concept of debhelper compatibility levels was introduced. You must tell debhelper which compatibility level it should use, and it modifies its behavior in various ways. The compatibility level is specified in the <i>debian/compat</i> file and the file must be present. </p>
 <p> Tell debhelper what compatibility level to use by writing a number to <i>debian/compat</i>. For example, to use v11 mode: </p>
@@ -223,8 +223,7 @@ description: "debhelper – the debhelper tool suite"
 <dt>v6</dt>
 <dd>Changes from v5 are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>Commands that generate maintainer script fragments will order the fragments in reverse order for the <i>prerm</i> and <i>postrm</i> scripts.</dd>
 <dt>&#8211;</dt>
@@ -239,10 +238,9 @@ description: "debhelper – the debhelper tool suite"
 <dt>v7</dt>
 <dd>Changes from v6 are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
-<dd><code>dh_install</code>, will fall back to looking for files in <i>debian/tmp</i> if it doesn&#8217;t find them in the current directory (or wherever you tell it look using <code>&#8211;sourcedir</code>). This allows <code>dh_install</code> to interoperate with <code>dh_auto_install</code>, which installs to <i>debian/tmp</i>, without needing any special parameters.</dd>
+<dd><code>dh_install</code>, will fall back to looking for files in <i>debian/tmp</i> if it doesn&#8217;t find them in the current directory (or wherever you tell it look using <code>--sourcedir</code>). This allows <code>dh_install</code> to interoperate with <code>dh_auto_install</code>, which installs to <i>debian/tmp</i>, without needing any special parameters.</dd>
 <dt>&#8211;</dt>
 <dd><code>dh_clean</code> will read <i>debian/clean</i> and delete files listed there.</dd>
 <dt>&#8211;</dt>
@@ -255,14 +253,13 @@ description: "debhelper – the debhelper tool suite"
 <dt>v8</dt>
 <dd>Changes from v7 are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>Commands will fail rather than warning when they are passed unknown options.</dd>
 <dt>&#8211;</dt>
 <dd><code>dh_makeshlibs</code> will run <code>dpkg-gensymbols</code> on all shared libraries that it generates shlibs files for. So <code>-X</code> can be used to exclude libraries. Also, libraries in unusual locations that <code>dpkg-gensymbols</code> would not have processed before will be passed to it, a behavior change that can cause some packages to fail to build.</dd>
 <dt>&#8211;</dt>
-<dd><code>dh</code> requires the sequence to run be specified as the first parameter, and any switches come after it. Ie, use &quot;<code>dh $@ &#8211;foo</code>&#8220;, not &#8221;<code>dh &#8211;foo $@</code>&quot;.</dd>
+<dd><code>dh</code> requires the sequence to run be specified as the first parameter, and any switches come after it. Ie, use &quot;<code>dh $@ --foo</code>&#8220;, not &#8221;<code>dh --foo $@</code>&quot;.</dd>
 <dt>&#8211;</dt>
 <dd><code>dh_auto_</code><i>*</i> prefer to use Perl&#8217;s <code>Module::Build</code> in preference to <i>Makefile.PL</i>.</dd></dl>
 </dl>
@@ -271,8 +268,7 @@ description: "debhelper – the debhelper tool suite"
 <dt>v9</dt>
 <dd>Changes from v8 are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>Multiarch support. In particular, <code>dh_auto_configure</code> passes multiarch directories to autoconf in &#8211;libdir and &#8211;libexecdir.</dd>
 <dt>&#8211;</dt>
@@ -294,12 +290,11 @@ description: "debhelper – the debhelper tool suite"
 <dd>Executable debhelper config files are run and their output used as the configuration.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>v10</dt>
 <dd>Changes from v9 are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd><code>dh_installinit</code> will no longer install a file named debian/<i>package</i> as an init script.</dd>
 <dt>&#8211;</dt>
@@ -311,15 +306,14 @@ description: "debhelper – the debhelper tool suite"
 <dt>&#8211;</dt>
 <dd><code>dh_installwm</code> refuses to create a broken package if no man page can be found (required to register for the x-window-manager alternative).</dd>
 <dt>&#8211;</dt>
-<dd>Debhelper will default to <code>&#8211;parallel</code> for all buildsystems that support parallel building. This can be disabled by using either <code>&#8211;no-parallel</code> or passing <code>&#8211;max-parallel</code> with a value of 1.</dd>
+<dd>Debhelper will default to <code>--parallel</code> for all buildsystems that support parallel building. This can be disabled by using either <code>--no-parallel</code> or passing <code>--max-parallel</code> with a value of 1.</dd>
 <dt>&#8211;</dt>
-<dd>The <code>dh</code> command will not accept any of the deprecated &#8220;manual sequence control&#8221; parameters (<code>&#8211;before</code>, <code>&#8211;after</code>, etc.). Please use override targets instead.</dd>
+<dd>The <code>dh</code> command will not accept any of the deprecated &#8220;manual sequence control&#8221; parameters (<code>--before</code>, <code>--after</code>, etc.). Please use override targets instead.</dd>
 <dt>&#8211;</dt>
 <dd>The <code>dh</code> command will no longer use log files to track which commands have been run. The <code>dh</code> command <i>still</i> keeps track of whether it already ran the &#8220;build&#8221; sequence and skip it if it did. </dd>
 <p> The main effects of this are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd>With this, it is now easier to debug the <i>install</i> or/and <i>binary</i> sequences because they can now trivially be re-run (without having to do a full &#8220;clean and rebuild&#8221; cycle)</dd>
 <dt>&#8211;</dt>
@@ -330,39 +324,38 @@ description: "debhelper – the debhelper tool suite"
  override_dh_bar:
  dh_bar
  dh_foo --remaining</pre>
-<p>In this case, the call to <code>dh_foo &#8211;remaining</code> will <i>also</i> include <i>my-pkg</i>, since <code>dh_foo -pmy-pkg</code> was run in a separate override target. This issue is not limited to <code>&#8211;remaining</code>, but also includes <code>-a</code>, <code>-i</code>, etc.</dl>
+<p>In this case, the call to <code>dh_foo --remaining</code> will <i>also</i> include <i>my-pkg</i>, since <code>dh_foo -pmy-pkg</code> was run in a separate override target. This issue is not limited to <code>--remaining</code>, but also includes <code>-a</code>, <code>-i</code>, etc.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>&#8211;</dt>
 <dd>The <code>dh_installdeb</code> command now shell-escapes the lines in the <i>maintscript</i> config file. This was the original intent but it did not work properly and packages have begun to rely on the incomplete shell escaping (e.g. quoting file names).</dd>
 <dt>&#8211;</dt>
-<dd>The <code>dh_installinit</code> command now defaults to <code>&#8211;restart-after-upgrade</code>. For packages needing the previous behaviour, please use <code>&#8211;no-restart-after-upgrade</code>.</dd>
+<dd>The <code>dh_installinit</code> command now defaults to <code>--restart-after-upgrade</code>. For packages needing the previous behaviour, please use <code>--no-restart-after-upgrade</code>.</dd>
 <dt>&#8211;</dt>
-<dd>The <code>autoreconf</code> sequence is now enabled by default. Please pass <code>&#8211;without autoreconf</code> to <code>dh</code> if this is not desirable for a given package</dd>
+<dd>The <code>autoreconf</code> sequence is now enabled by default. Please pass <code>--without autoreconf</code> to <code>dh</code> if this is not desirable for a given package</dd>
 <dt>&#8211;</dt>
-<dd>The <code>systemd</code> sequence is now enabled by default. Please pass <code>&#8211;without systemd</code> to <code>dh</code> if this is not desirable for a given package.</dd></dl>
+<dd>The <code>systemd</code> sequence is now enabled by default. Please pass <code>--without systemd</code> to <code>dh</code> if this is not desirable for a given package.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>v11</dt>
 <dd>This is the recommended mode of operation. </dd>
 <p> Changes from v10 are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
 <dd><code>dh_installinit</code> no longer installs <i>service</i> or <i>tmpfile</i> files, nor generates maintainer scripts for those files. Please use the new <code>dh_installsystemd</code> helper.</dd>
 <dt>&#8211;</dt>
 <dd>The <code>dh_systemd_enable</code> and <code>dh_systemd_start</code> helpers have been replaced by the new <code>dh_installsystemd</code> helper. For the same reason, the <code>systemd</code> sequence for <code>dh</code> has also been removed. If you need to disable the <code>dh_installsystemd</code> helper tool, please use an empty override target. </dd>
-<p> Please note that the <code>dh_installsystemd</code> tool has a slightly different behaviour in some cases (e.g. when using the <code>&#8211;name</code> parameter).</p>
+<p> Please note that the <code>dh_installsystemd</code> tool has a slightly different behaviour in some cases (e.g. when using the <code>--name</code> parameter).</p>
 <dt>&#8211;</dt>
 <dd><code>dh_installdirs</code> no longer creates debian/<i>package</i> directories unless explicitly requested (or it has to create a subdirectory in it). </dd>
 <p> The vast majority of all packages will be unaffected by this change.</p>
 <dt>&#8211;</dt>
-<dd>The <code>makefile</code> buildsystem now passes <code>INSTALL=install &#8211;strip-program=true</code> to <i><a href="/docs/linux/man/1-make/">make</a></i>(1). Derivative buildsystems (e.g. <code>configure</code> or <code>cmake</code>) are unaffected by this change.</dd>
+<dd>The <code>makefile</code> buildsystem now passes <code>INSTALL=install --strip-program=true</code> to <i><a href="/docs/linux/man/1-make/">make</a></i>(1). Derivative buildsystems (e.g. <code>configure</code> or <code>cmake</code>) are unaffected by this change.</dd>
 <dt>&#8211;</dt>
-<dd>The <code>autoconf</code> buildsystem now passes <code>&#8211;runstatedir=/run</code> to <i>./configure</i>.</dd>
+<dd>The <code>autoconf</code> buildsystem now passes <code>--runstatedir=/run</code> to <i>./configure</i>.</dd>
 <dt>&#8211;</dt>
 <dd>The <code>cmake</code> buildsystem now passes <code>-DCMAKE_INSTALL_RUNSTATEDIR=/run</code> to <i><a href="/docs/linux/man/1-cmake/">cmake</a></i>(1).</dd>
 <dt>&#8211;</dt>
@@ -373,8 +366,8 @@ description: "debhelper – the debhelper tool suite"
 <dd>The helpers <code>dh_installdocs</code>, <code>dh_installexamples</code>, <code>dh_installinfo</code>, and <code>dh_installman</code> now error out if their config has a pattern that does not match anything or reference a path that does not exist. </dd>
 <p> Known exceptions include building with the <code>nodoc</code> profile, where the above tools will silently permit failed matches where the patterns are used to specify documentation.</p>
 <dt>&#8211;</dt>
-<dd>The helpers <code>dh_installdocs</code>, <code>dh_installexamples</code>, <code>dh_installinfo</code>, and <code>dh_installman</code> now accept the parameter <code>&#8211;sourcedir</code> with same meaning as <code>dh_install</code>. Furthermore, they now also fall back to <i>debian/tmp</i> like <code>dh_install</code>. </dd>
-<p> Migration note: A bug in debhelper 11 up to 11.1.5 made <code>dh_installinfo</code> incorrectly ignore <code>&#8211;sourcedir</code>.</p>
+<dd>The helpers <code>dh_installdocs</code>, <code>dh_installexamples</code>, <code>dh_installinfo</code>, and <code>dh_installman</code> now accept the parameter <code>--sourcedir</code> with same meaning as <code>dh_install</code>. Furthermore, they now also fall back to <i>debian/tmp</i> like <code>dh_install</code>. </dd>
+<p> Migration note: A bug in debhelper 11 up to 11.1.5 made <code>dh_installinfo</code> incorrectly ignore <code>--sourcedir</code>.</p>
 <dt>&#8211;</dt>
 <dd>The <code>perl-makemaker</code> and <code>perl-build</code> build systems no longer pass <code>-I.</code> to perl. Packages that still need this behaviour can emulate it by using the <code>PERL5LIB</code> environment variable. E.g. by adding <code>export PERL5LIB=.</code> in their debian/rules file (or similar).</dd>
 <dt>&#8211;</dt>
@@ -384,42 +377,41 @@ description: "debhelper – the debhelper tool suite"
 <dd>The <code>dh_makeshlibs</code> helper will now exit with an error if objdump returns a non-zero exit from analysing a given file.</dd>
 <dt>&#8211;</dt>
 <dd>The <code>dh_installdocs</code> and <code>dh_installexamples</code> tools will now attempt to guess the &#8220;main package&#8221; for a given documentation package (e.g. <i>pkg-doc</i> will have <i>pkg</i> as main package if the latter exists). If a main package is found, <i>most</i> of the documentation will be installed into <i>/usr/share/doc/main-pkg</i> by default as recommended by Debian policy §12.3 since version 3.9.7. Notable exceptions include the copyright file and changelog files. </dd>
-<p> The <code>&#8211;doc-main-package</code> option can be used when the auto-detection is insufficient.</p>
+<p> The <code>--doc-main-package</code> option can be used when the auto-detection is insufficient.</p>
 <dt>&#8211;</dt>
 <dd>The <code>dh_strip</code> and <code>dh_shlibdeps</code> tools no longer uses filename patterns to determine which files to process. Instead, they open the file and look for an ELF header to determine if a given file is an shared object or an ELF executable. </dd>
 <p> This change may cause the tools to process more files than previously.</dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt>v12</dt>
 <dd>This compatibility level is still open for development; use with caution. </dd>
 <p> Changes from v11 are:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&#8211;</dt>
-<dd>The <code>-s</code> (<code>&#8211;same-arch</code>) option is removed. Please use <code>-a</code> (<code>&#8211;arch</code>) instead.</dd>
+<dd>The <code>-s</code> (<code>--same-arch</code>) option is removed. Please use <code>-a</code> (<code>--arch</code>) instead.</dd>
 <dt>&#8211;</dt>
 <dd>Invoking <code>dh_clean -k</code> now causes an error instead of a deprecation warning.</dd>
 <dt>&#8211;</dt>
-<dd>The <code>&#8211;no-restart-on-upgrade</code> option in <code>dh_installinit</code> has been removed. Please use the new name <code>&#8211;no-stop-on-upgrade</code></dd>
+<dd>The <code>--no-restart-on-upgrade</code> option in <code>dh_installinit</code> has been removed. Please use the new name <code>--no-stop-on-upgrade</code></dd>
 <dt>&#8211;</dt>
 <dd>There was a bug in the <code>doit</code> (and similar) functions from Debian::Debhelper::Dh_Lib that made them spawn a shell in one particular circumstance. This bug is now removed and will cause helpers that rely on the bug to fail with a &#8220;command not found&#8221;-error.</dd>
 <dt>&#8211;</dt>
-<dd>The <code>&#8211;list-missing</code> and <code>&#8211;fail-missing</code> in <code>dh_install</code> has been removed. Please use <code>dh_missing</code> and its corresponding options, which can also see the files installed by other helpers.</dd>
+<dd>The <code>--list-missing</code> and <code>--fail-missing</code> in <code>dh_install</code> has been removed. Please use <code>dh_missing</code> and its corresponding options, which can also see the files installed by other helpers.</dd>
 <dt>&#8211;</dt>
 <dd>The <code>dh_installinit</code> helper no longer installs configuration for the upstart init system. Instead, it will abort the build if it finds an old upstart configuration file. The error is there to remind the package maintainer to ensure the proper removal of the conffiles shipped in previous versions of the package (if any).</dd>
 <dt>&#8211;</dt>
 <dd>The <code>dh_installdeb</code> tool will do basic validation of some <i><a href="/docs/linux/man/1-dpkg-maintscript-helper/">dpkg-maintscript-helper</a></i>(1) commands and will error out if the commands appear to be invalid.</dd>
 <dt>&#8211;</dt>
-<dd>The <code>dh_missing</code> tool will now default to <code>&#8211;list-missing</code>.</dd>
+<dd>The <code>dh_missing</code> tool will now default to <code>--list-missing</code>.</dd>
 <dt>&#8211;</dt>
 <dd>The <code>dh_makeshlibs</code> tool will now only pass libraries to <i><a href="/docs/linux/man/1-dpkg-gensymbols/">dpkg-gensymbols</a></i>(1) if the ELF binary has a SONAME (containing &#8220;.so&#8221;).</dd>
 <dt>&#8211;</dt>
 <dd>The <code>dh_compress</code> tool no longer compresses examples (i.e. anything installed in <i>&lt;/usr/share/doc/package/examples</i>&gt;.)</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>Notes</h2>
 <h3>Multiple binary package support</h3>

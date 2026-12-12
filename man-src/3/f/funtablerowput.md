@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-funtablerowput/"
 description: "FunTableRowPut – put Funtools rows"
 ---
 
-<p> <code>FunTableRowPut &#8211; put Funtools rows</code></p>
+<p> <code>FunTableRowPut -- put Funtools rows</code></p>
 <h2>SYNOPSIS</h2>
 <p> int FunTableRowPut(Fun fun, void *rows, int nev, int idx, char *plist)</p>
 <h2>DESCRIPTION</h2>

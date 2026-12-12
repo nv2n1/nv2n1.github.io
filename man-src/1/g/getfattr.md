@@ -17,8 +17,7 @@ getfattr[-hRLP] - n name[-e en] pathname... getfattr[-hRLP] - d[-e en][-m patter
 <p> For each file, <code>getfattr</code> displays the file name, and the set of extended attribute names (and optionally values) which are associated with that file. Per default only attributes in the user namespace are displayed, see <code>-m</code>. </p>
 <p> The output format of <code>getfattr -d</code> is as follows:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  1:  # file: somedir/
  2:  user.name0=&quot;value0&quot;
@@ -30,29 +29,29 @@ getfattr[-hRLP] - n name[-e en] pathname... getfattr[-hRLP] - d[-e en][-m patter
 <p> Line 1 identifies the file name for which the following lines are being reported. The remaining lines (lines 2 to 4 above) show the <i>name</i> and <i>value</i> pairs associated with the specified file.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-n</code> <i>name</i>, <code>&#8211;name</code>=<i>name</i></dt>
+<dt><code>-n</code> <i>name</i>, <code>--name</code>=<i>name</i></dt>
 <dd> Dump the value of the named extended attribute.</dd>
-<dt><code>-d</code>, <code>&#8211;dump</code></dt>
+<dt><code>-d</code>, <code>--dump</code></dt>
 <dd> Dump the values of all matched extended attributes.</dd>
-<dt><code>-e</code> <i>en</i>, <code>&#8211;encoding</code>=<i>en</i></dt>
+<dt><code>-e</code> <i>en</i>, <code>--encoding</code>=<i>en</i></dt>
 <dd> Encode values after retrieving them. Valid values of <i>en</i> are &quot;text&quot;, &quot;hex&quot;, and &quot;base64&quot;. Values encoded as text strings are enclosed in double quotes (&quot;), while strings encoded as hexadecimal and base64 are prefixed with 0x and 0s, respectively.</dd>
-<dt><code>-h</code>, <code>&#8211;no-dereference</code></dt>
+<dt><code>-h</code>, <code>--no-dereference</code></dt>
 <dd> Do not dereference symlinks. Instead of the file a symlink refers to, the symlink itself is examined. Unless doing a logical (-L) traversal, do not traverse symlinks to directories.</dd>
-<dt><code>-m</code> <i>pattern</i>, <code>&#8211;match</code>=<i>pattern</i></dt>
+<dt><code>-m</code> <i>pattern</i>, <code>--match</code>=<i>pattern</i></dt>
 <dd> Only include attributes with names matching the regular expression <i>pattern</i>. The default value for <i>pattern</i> is &quot;^user\.&quot;, which includes all the attributes in the user namespace. Specify &quot;-&quot; for including all attributes. Refer to <code><a href="/docs/linux/man/5-attr/">attr</a></code>(5) for a more detailed discussion of namespaces.</dd>
-<dt><code>&#8211;absolute-names</code></dt>
+<dt><code>--absolute-names</code></dt>
 <dd> Do not strip leading slash characters (&#8216;/&#8217;). The default behaviour is to strip leading slash characters.</dd>
-<dt><code>&#8211;only-values</code></dt>
+<dt><code>--only-values</code></dt>
 <dd> Dump out the raw extended attribute value(s) without encoding them.</dd>
-<dt><code>-R</code>, <code>&#8211;recursive</code></dt>
+<dt><code>-R</code>, <code>--recursive</code></dt>
 <dd> List the attributes of all files and directories recursively.</dd>
-<dt><code>-L</code>, <code>&#8211;logical</code></dt>
+<dt><code>-L</code>, <code>--logical</code></dt>
 <dd> Logical walk, follow symbolic links to directories. The default behaviour is to follow symbolic link arguments unless &#8211;no-dereference is given, and to skip symbolic links encountered in subdirectories. Only effective in combination with -R.</dd>
-<dt><code>-P</code>, <code>&#8211;physical</code></dt>
+<dt><code>-P</code>, <code>--physical</code></dt>
 <dd> Physical walk, do not follow symbolic links to directories. This also skips symbolic link arguments. Only effective in combination with -R.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print the version of <code>getfattr</code> and exit.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help explaining the command line options.</dd>
 <dt><code>&#8212;</code></dt>
 <dd> End of command line options. All remaining parameters are interpreted as file names, even if they start with a dash character.</dd></dl>

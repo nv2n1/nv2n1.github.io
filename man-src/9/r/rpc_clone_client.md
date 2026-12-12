@@ -4,6 +4,7 @@ name: "rpc_clone_client"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_clone_client/"
+description: "rpc_clone_client - Clone an RPC client structure"
 ---
 
 rpc_clone_client - Clone an RPC client structure
@@ -15,7 +16,7 @@ rpc_clone_client - Clone an RPC client structure
 <h2>Arguments</h2>
 
 <i>clnt</i>
-<dl><dd></dd><dd>RPC client whose parameters are copied</dd></dl>
+<dl><dd>RPC client whose parameters are copied</dd></dl>
 
 <h2>Description</h2>
 

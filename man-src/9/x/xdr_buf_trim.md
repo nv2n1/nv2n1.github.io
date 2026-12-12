@@ -4,6 +4,7 @@ name: "xdr_buf_trim"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xdr_buf_trim/"
+description: "xdr_buf_trim - lop at most \"len\" bytes off the end of \"buf\""
 ---
 
 xdr_buf_trim - lop at most "len" bytes off the end of "buf"
@@ -15,7 +16,7 @@ xdr_buf_trim - lop at most "len" bytes off the end of "buf"
 <h2>Arguments</h2>
 
 <i>buf</i>
-<dl><dd></dd><dd>buf to be trimmed</dd></dl>
+<dl><dd>buf to be trimmed</dd></dl>
  
 
  <i>len</i>

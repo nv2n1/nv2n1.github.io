@@ -5,6 +5,7 @@ name: "vipe"
 section: "1"
 letter: "v"
 url: "/docs/linux/man/1-vipe/"
+description: "vipe - edit pipe"
 ---
 
 vipe - edit pipe 

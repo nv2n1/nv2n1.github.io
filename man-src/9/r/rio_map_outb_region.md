@@ -13,8 +13,7 @@ description: "rio_map_outb_region – – Map outbound memory region."
 <h2>Arguments</h2>
 <p><i>mport</i></p>
 <dl>
-<dd>
-</dd><dd>Master port.</dd></dl>
+<dd>Master port.</dd></dl>
 <p> <i>destid</i></p>
 <dl>
 <dd>destination id window points to</dd></dl>

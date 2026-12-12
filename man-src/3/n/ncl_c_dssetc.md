@@ -4,6 +4,7 @@ name: "ncl_c_dssetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_dssetc/"
+description: "c_dssetc - Set char valued parameters"
 ---
 
 c_dssetc - Set char valued parameters

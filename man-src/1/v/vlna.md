@@ -28,7 +28,7 @@ description: "vlna – adds tilde after each non-syllabic preposition"
 <dd> <p> Filter. The [<i>filenames</i>] are treated as follows: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>vlna -f </code><i>filename1 filename2</i></dt>
 <dd> <p> Input is <i>filename1</i>, output is <i>filename2</i>. </p>

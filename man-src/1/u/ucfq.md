@@ -15,27 +15,20 @@ usage : ucfq[options](/ path / to / file | package)[/ path / to / file | package
 </code></pre>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code> <code>h</code> Print out a usage message.</dt>
-<dd>
-</dd><dt><code>&#8211;debug</code> <code>-d</code> Turn on debugging mode.</dt>
-<dd>
-</dd><dt><code>&#8211;verbose</code> <code>-v</code> Make the script more verbose..</dt>
-<dd>
-</dd><dt><code>&#8211;with-colons</code> <code>-w</code></dt>
-<dd>
-</dd><dl>
+<dt><code>--help</code> <code>h</code> Print out a usage message.</dt>
+<dt><code>--debug</code> <code>-d</code> Turn on debugging mode.</dt>
+<dt><code>--verbose</code> <code>-v</code> Make the script more verbose..</dt>
+<dt><code>--with-colons</code> <code>-w</code></dt>
 <dl>
-<dt>
-</dt><dd> Normally, the script presents the information in a human readable tabular format, but that may be harder for a machine to parse. With this option, the output is a compact, colon separated line, with no dividers, headers, or footer.</dd></dl>
+<dl>
+<dd> Normally, the script presents the information in a human readable tabular format, but that may be harder for a machine to parse. With this option, the output is a compact, colon separated line, with no dividers, headers, or footer.</dd></dl>
 </dl>
 <dl>
 </dl>
-<dt><code>&#8211;state-dr</code> dir</dt>
-<dd>
-</dd><dl>
+<dt><code>--state-dr</code> dir</dt>
 <dl>
-<dt>
-</dt><dd> Set the state directory to <tt>&quot;/path/to/dir&quot;</tt> instead of the default <tt>&quot;/var/lib/ucf&quot;</tt>. Used mostly for testing.</dd></dl>
+<dl>
+<dd> Set the state directory to <tt>&quot;/path/to/dir&quot;</tt> instead of the default <tt>&quot;/var/lib/ucf&quot;</tt>. Used mostly for testing.</dd></dl>
 </dl>
 <dl>
 </dl>

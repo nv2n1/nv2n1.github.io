@@ -66,12 +66,10 @@ description: "postmulti – Postfix multi-instance manager"
 <dt>&bull;</dt>
 <dd> With &quot;status&quot; and other commands that don&#8217;t require a started instance, the command is executed for all instances.</dd></dl>
 </dl>
-<dt>
-</dt><dd> The <code>-p</code> option can also be used interactively to start/stop/etc. a named instance or instance group. For example, to start just the instances in the group &quot;msa&quot;, invoke <code><a href="/docs/linux/man/1-postmulti/">postmulti</a></code>(1) as follows:</dd>
+<dd> The <code>-p</code> option can also be used interactively to start/stop/etc. a named instance or instance group. For example, to start just the instances in the group &quot;msa&quot;, invoke <code><a href="/docs/linux/man/1-postmulti/">postmulti</a></code>(1) as follows:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> # postmulti -g msa -p start</dd></dl>
+<dd> # postmulti -g msa -p start</dd></dl>
 </dl>
 </dl>
 <h2>Command mode</h2>
@@ -110,8 +108,7 @@ description: "postmulti – Postfix multi-instance manager"
 <dd> This command is required before <code><a href="/docs/linux/man/1-postmulti/">postmulti</a></code>(1) can be used to manage Postfix instances. The &quot;postmulti -e init&quot; command updates the primary instance&#8217;s main.cf file by setting:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 multi_instance_wrapper =
         ${command_directory}/postmulti -p --
@@ -119,16 +116,14 @@ multi_instance_enable = yes
 </pre>
 </dd></dl>
 </dl>
-<dt>
-</dt><dd> You can set these by other means if you prefer.</dd>
+<dd> You can set these by other means if you prefer.</dd>
 <dt><code>create</code></dt>
 <dd> Create a new Postfix instance and add it to the multi_instance_directories parameter of the primary instance. The &quot;<code>-I </code><i>name</i>&quot; option is recommended to give the instance a short name that is used to construct default values for the private directories of the new instance. The &quot;<code>-G </code><i>group</i>&quot; option may be specified to assign the instance to a group, otherwise, the new instance is not a member of any groups. </dd>
 <p> The new instance main.cf is the stock main.cf with the parameters that specify the locations of shared files cloned from the primary instance. For &quot;nameless&quot; instances, you should manually adjust &quot;syslog_name&quot; to yield a unique &quot;logtag&quot; starting with &quot;postfix-&quot; that will uniquely identify the instance in the mail logs. It is simpler to assign the instance a short name with the &quot;<code>-I </code><i>name</i>&quot; option. </p>
 <p> Optional &quot;name=value&quot; arguments specify the instance config_directory, queue_directory and data_directory. For example:</p>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # postmulti -I postfix-mumble \
         -G mygroup -e create \
@@ -138,8 +133,7 @@ multi_instance_enable = yes
 </pre>
 </dd></dl>
 </dl>
-<dt>
-</dt><dd> If any of these pathnames is not supplied, the program attempts to generate the pathname by taking the corresponding primary instance pathname, and by replacing the last pathname component by the value of the <code>-I</code> option. </dd>
+<dd> If any of these pathnames is not supplied, the program attempts to generate the pathname by taking the corresponding primary instance pathname, and by replacing the last pathname component by the value of the <code>-I</code> option. </dd>
 <p> If the instance configuration directory already exists, and contains both a main.cf and master.cf file, <code>create</code> will &quot;import&quot; the instance as-is. For existing instances, <code>create</code> and <code>import</code> are identical.</p>
 <dt><code>import</code></dt>
 <dd> Import an existing instance into the list of instances managed by the <code><a href="/docs/linux/man/1-postmulti/">postmulti</a></code>(1) multi-instance manager. This adds the instance to the multi_instance_directories list of the primary instance. If the &quot;<code>-I </code><i>name</i>&quot; option is provided it specifies the new name for the instance and is used to define a default location for the instance configuration directory (as with <code>create</code> above). The &quot;<code>-G </code><i>group</i>&quot; option may be used to assign the instance to a group. Add a &quot;<code>config_directory=</code><i>/path</i>&quot; argument to override a default pathname based on &quot;<code>-I </code><i>name</i>&quot;.</dd>
@@ -151,7 +145,7 @@ multi_instance_enable = yes
 <dt><code>deport</code></dt>
 <dd> Deport a secondary instance from the list of managed instances. This deletes the instance configuration directory from the primary instance&#8217;s multi_instance_directories list, but does not remove any files or directories.</dd>
 <dt><code>assign</code></dt>
-<dd> Assign a new instance name or a new group name to the selected instance. Use &quot;<code>-G &#8211;</code>&quot; to specify &quot;no group&quot; and &quot;<code>-I &#8211;</code>&quot; to specify &quot;no name&quot;. If you choose to make an instance &quot;nameless&quot;, set a suitable syslog_name in the corresponding main.cf file.</dd>
+<dd> Assign a new instance name or a new group name to the selected instance. Use &quot;<code>-G --</code>&quot; to specify &quot;no group&quot; and &quot;<code>-I --</code>&quot; to specify &quot;no name&quot;. If you choose to make an instance &quot;nameless&quot;, set a suitable syslog_name in the corresponding main.cf file.</dd>
 <dt><code>enable</code></dt>
 <dd> Mark the selected instance as enabled. This just sets the multi_instance_enable parameter to &quot;yes&quot; in the instance&#8217;s main.cf file.</dd>
 <dt><code>disable</code></dt>

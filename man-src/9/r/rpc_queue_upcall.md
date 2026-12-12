@@ -13,8 +13,7 @@ description: "rpc_queue_upcall – queue an upcall message to userspace"
 <h2>Arguments</h2>
 <p><i>pipe</i></p>
 <dl>
-<dd>
-</dd><dd>upcall pipe on which to queue given message</dd></dl>
+<dd>upcall pipe on which to queue given message</dd></dl>
 <p> <i>msg</i></p>
 <dl>
 <dd>message to queue</dd></dl>

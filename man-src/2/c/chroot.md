@@ -22,7 +22,7 @@ description: "chroot – change root directory"
 _XOPEN_SOURCE &amp;&amp; !(_POSIX_C_SOURCE &amp; nbsp; &gt;= &amp;nbsp; 200112L) || /* Since glibc 2.20: */ _DEFAULT_SOURCE || /* Glibc versions &lt;= 2.19: */ _BSD_SOURCE
 </code></pre>
 </dd><dt>Before glibc 2.2.2: none</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>chroot</code>() changes the root directory of the calling process to that specified in <i>path</i>. This directory will be used for pathnames beginning with <i>/</i>. The root directory is inherited by all children of the calling process. </p>

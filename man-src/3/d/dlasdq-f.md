@@ -30,7 +30,7 @@ description: "dlasdq.f –"
  See &quot;Computing Small Singular Values of Bidiagonal Matrices With
  Guaranteed High Relative Accuracy,&quot; by J. Demmel and W. Kahan,
  LAPACK Working Note #3, for a detailed description of the algorithm.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -118,7 +118,7 @@ description: "dlasdq.f –"
  If INFO &lt; 0, argument number -INFO is illegal.
  If INFO &gt; 0, the algorithm did not converge, and INFO
  specifies how many superdiagonals did not converge.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

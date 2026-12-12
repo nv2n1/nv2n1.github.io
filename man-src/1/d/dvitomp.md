@@ -11,7 +11,7 @@ description: "dvitomp – convert a TeX DVI file to a MetaPost MPXFILE"
 <p> dvitomp &#8211; convert a TeX DVI file to a MetaPost MPXFILE </p>
 <h2>SYNOPSIS</h2>
 <p> <code>dvitomp</code> [<i>OPTIONS</i>] <i>dvifile</i>[<i></i><code>.dvi</code>] [<i>mpxfile</i>[<i></i><code>.mpx</code>]] </p>
-<p> <code>mpost </code> <code>&#8211;dvitomp</code> <i>dvifile</i>[<i></i><code>.dvi</code>] [<i>mpxfile</i>[<i></i><code>.mpx</code>]]</p>
+<p> <code>mpost </code> <code>--dvitomp</code> <i>dvifile</i>[<i></i><code>.dvi</code>] [<i>mpxfile</i>[<i></i><code>.mpx</code>]]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>dvitomp</code> translates the given <i>dvifile</i> to a MetaPost MPXFILE. The default <i>mpxfile</i> is the basename of <i>dvifile</i> extended with <code>.mpx</code>.</p>
 <h2>OPTIONS</h2>

@@ -4,6 +4,7 @@ name: "smokeping_probes_echopinghttps"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_echopinghttps/"
+description: "Smokeping::probes::EchoPingHttps - an echoping (1) probe for SmokePing"
 ---
 
 Smokeping::probes::EchoPingHttps - an 

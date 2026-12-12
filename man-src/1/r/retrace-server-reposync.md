@@ -15,13 +15,11 @@ description: "retrace-server-reposync – Maintains local repository cache for R
 <p> The tool downloads new packages from public repositories to a local repository cache. A proper plugin for every distribution needs to be installed in plugins directory (by default <i>/usr/share/retrace-server/plugins</i>). Should be set up in root&#8217;s or retrace&#8217;s crontab to run every day.</p>
 <h2>AUTHORS</h2>
 <dl>
-<dt>
-</dt><dd> &bull; Michal Toman &lt;m[blue]<code>_mtoman [at] redhat.com_</code>m[][1]&gt;</dd></dl>
+<dd> &bull; Michal Toman &lt;m[blue]<code>_mtoman [at] redhat.com_</code>m[][1]&gt;</dd></dl>
 <h2>NOTES</h2>
 <dl>
 <dt> 1.</dt>
 <dd> _mtoman [at] redhat.com_</dd>
 <dl>
-<dt>
-</dt><dd> mailto:_mtoman [at] redhat.com_</dd></dl>
+<dd> mailto:_mtoman [at] redhat.com_</dd></dl>
 </dl>

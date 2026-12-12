@@ -15,13 +15,13 @@ description: "krb5-config – give information on how to link code against Heimd
 <p> tells the application programmer what special flags to use to compile and link programs against the libraries installed by Heimdal. </p>
 <p> Options supported:</p>
 <dl>
-<dt><code>&#8211;prefix </code>[= <i>dir</i> ]</dt>
+<dt><code>--prefix </code>[= <i>dir</i> ]</dt>
 <dd> Print the prefix if no <i>dir</i> is specified, otherwise set prefix to <i>dir</i></dd>
-<dt><code>&#8211;exec-prefix </code>[= <i>dir</i> ]</dt>
+<dt><code>--exec-prefix </code>[= <i>dir</i> ]</dt>
 <dd> Print the exec-prefix if no <i>dir</i> is specified, otherwise set exec-prefix to <i>dir</i></dd>
-<dt><code>&#8211;libs</code></dt>
+<dt><code>--libs</code></dt>
 <dd> Output the set of libraries that should be linked against.</dd>
-<dt><code>&#8211;cflags</code></dt>
+<dt><code>--cflags</code></dt>
 <dd> Output the set of flags to give to the C compiler when using the Heimdal libraries.</dd></dl>
 <p> By default will output the set of flags and libraries to be used by a normal program using the krb5 API. The user can also supply a library to be used, the supported ones are:</p>
 <dl>

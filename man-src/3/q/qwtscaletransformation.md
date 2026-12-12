@@ -40,10 +40,9 @@ description: "QwtScaleTransformation – Operations for linear or logarithmic (b
  <i>s2</i> first border of logarithmic interval</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
-<dt><code>exp((x &#8211; p1) / (p2 &#8211; p1) * log(s2 / s1)) * s1; </code></dt>
-<dd></dd></dl>
+<dl COMPACT>
+<dt><code>exp((x -- p1) / (p2 -- p1) * log(s2 / s1)) * s1; </code></dt>
+</dl>
 </dl>
 <h3>Type QwtScaleTransformation::type () const [inline]</h3>
 <p><code>Returns:</code></p>
@@ -60,8 +59,7 @@ description: "QwtScaleTransformation – Operations for linear or logarithmic (b
  <i>y2</i> first border of target interval</dd></dl>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>linear mapping:</code></dt>
 <dd>y1 + (y2 &#8211; y1) / (x2 &#8211; x1) * (x &#8211; x1)</dd></dl>
 <dl COMPACT>

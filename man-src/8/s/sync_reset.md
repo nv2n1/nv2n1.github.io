@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-sync_reset/"
 description: "sync_reset – Account reset utility. DANGER."
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>sync_reset &#8211; Account reset utility. DANGER.</p>
 <h2>Synopsis</h2>
@@ -26,7 +26,7 @@ description: "sync_reset – Account reset utility. DANGER."
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-sync_client/">sync_client</a>(8)</code></p>
 <h2>Authors</h2>

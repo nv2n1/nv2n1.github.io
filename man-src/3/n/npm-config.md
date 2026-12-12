@@ -30,11 +30,10 @@ npm.config.set(key, val)</pre>
 <dt>&bull;</dt>
 <dd><code>edit</code>:</dd>
 <dd>Opens the config file in the default editor. This command isn&#8217;t very useful programmatically, but it is made available.</dd>
-<dd></dd></dl>
+</dl>
 <p> To programmatically access npm configuration settings, or set them for the duration of a program, use the <code>npm.config.set</code> and <code>npm.config.get</code> functions instead.</p>
 <h2>See Also</h2>
 <dl>
 <dt>&bull;</dt>
 <dd>npm apihelp npm</dd>
-<dd>
-</dd></dl>
+</dl>

@@ -4,6 +4,7 @@ name: "blk_rq_err_bytes"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_rq_err_bytes/"
+description: "blk_rq_err_bytes - determine number of bytes till the next failure boundary"
 ---
 
 blk_rq_err_bytes - determine number of bytes till the next failure boundary
@@ -15,7 +16,7 @@ blk_rq_err_bytes - determine number of bytes till the next failure boundary
 <h2>Arguments</h2>
 
 <i>rq</i>
-<dl><dd></dd><dd>request to examine</dd></dl>
+<dl><dd>request to examine</dd></dl>
 
 <h2>Description</h2>
 

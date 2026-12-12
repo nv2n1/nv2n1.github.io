@@ -13,8 +13,7 @@ description: "futex_top_waiter – Return the highest priority waiter on a futex
 <h2>Arguments</h2>
 <p><i>hb</i></p>
 <dl>
-<dd>
-</dd><dd>the hash bucket the futex_q&#8217;s reside in</dd></dl>
+<dd>the hash bucket the futex_q&#8217;s reside in</dd></dl>
 <p> <i>key</i></p>
 <dl>
 <dd>the futex key (to distinguish it from other futex futex_q&#8217;s)</dd></dl>

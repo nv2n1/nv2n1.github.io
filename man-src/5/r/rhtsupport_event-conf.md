@@ -4,6 +4,7 @@ name: "rhtsupport_event-conf"
 section: "5"
 letter: "r"
 url: "/docs/linux/man/5-rhtsupport_event-conf/"
+description: "rhtsupport_event.conf - configuration file for libreport."
 ---
 
 rhtsupport_event.conf - configuration file for libreport.

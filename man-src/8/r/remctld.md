@@ -10,8 +10,8 @@ description: "remctld – Server for remctl, a remote command execution utility"
 <p>remctld &#8211; Server for remctl, a remote command execution utility</p>
 <h2>Synopsis</h2>
 <p>remctld [<code>-dFhmSvZ</code>] [<code>-b</code> <i>bind-address</i> [<code>-b</code> <i>bind-address</i> &#8230;]]<br/>
-&nbsp;<wbr>[<code>-f</code>&nbsp;<wbr><i>config</i>]&nbsp;<wbr>[<code>-k</code>&nbsp;<wbr><i>keytab</i>]&nbsp;<wbr>[<code>-P</code>&nbsp;<wbr><i>file</i>]&nbsp;<wbr>[<code>-p</code>&nbsp;<wbr><i>port</i>]<br/>
-&nbsp;<wbr>[<code>-s</code>&nbsp;<wbr><i>service</i>]</p>
+&nbsp;[<code>-f</code>&nbsp;<i>config</i>]&nbsp;[<code>-k</code>&nbsp;<i>keytab</i>]&nbsp;[<code>-P</code>&nbsp;<i>file</i>]&nbsp;[<code>-p</code>&nbsp;<i>port</i>]<br/>
+&nbsp;[<code>-s</code>&nbsp;<i>service</i>]</p>
 <h2>Description</h2>
 <p><code>remctld</code> is the server for remctl. It accepts a connection from remctl, receives the command to execute and the arguments, verifies authorization of the user and executes the command, returning the result back to the client. All connections are authenticated using Kerberos GSS-API Kerberos, and all transmissions are also encrypted using the GSS-API privacy layer. </p>
 <p> <code>remctld</code> is normally started using <code>tcpserver</code> or from <code>inetd</code>, but it may be run in stand-alone mode as a daemon using <code>-m</code>. Either <code>-s</code> must be given to use an alternate identity (which will require the same flag be used for <code>remctl</code> client invocations), or it must be run as root to read the host keytab file. <code>remctld</code> logs its activity using syslog (the daemon facility). </p>
@@ -75,8 +75,7 @@ description: "remctld – Server for remctl, a remote command execution utility"
 <dt><i>option</i>=<i>value</i></dt>
 <dd>An option setting that applies to this command. Supported option settings, annotated with the version at which that option was added in its current form, are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>help=<i>arg</i></dt>
 <dd>[3.2] Specifies the argument for this command that will print help for a particular subcommand to standard output. </dd>
 <p> If remctld receives the command <tt>&quot;help&quot;</tt> with one or two arguments, and no <tt>&quot;help&quot;</tt> command is defined in the configuration file, the server will take the command arguments as a command and subcommand. It will then look through the configuration for a configuration line matching that command and subcommand with a <tt>&quot;help&quot;</tt> option set. If one is found and the user is authorized to run that command, the server will run the specified <i>executable</i> with the argument <i>arg</i> and second and optional third arguments taken from the arguments to the <tt>&quot;help&quot;</tt> command, sending the output back to the user. </p>
@@ -97,14 +96,13 @@ description: "remctld – Server for remctl, a remote command execution utility"
 <dd>[3.1] Run this command as the specified user, which can be given as either a username or as a UID.  Even if given as a UID, the user must be found in the user database (searched via <i><a href="/docs/linux/man/3-getpwuid/">getpwuid</a></i>(3)). <code>remctld</code> will run the command as the specified user, including that user&#8217;s primary and supplemental groups.</dd></dl>
 </dl>
 <dl>
-<dd></dd></dl>
+</dl>
 <dt><i>acl</i></dt>
 <dd>One or more entries of the form [<i>method</i>:]<i>data</i>, where <i>method</i> specifies an access control method to be used, and <i>data</i> contains parameters whose meaning depends on the method. If the method is omitted, the data is processed as described for the <tt>&quot;file&quot;</tt> method. </dd>
 <p> If <i>method</i> is omitted, <i>acl</i> must either begin with <tt>&quot;/&quot;</tt> or must not contain <tt>&quot;=&quot;</tt>. Otherwise, it will be parsed as an option instead. If there is any ambiguity, prepend the <i>method</i>. </p>
 <p> Each entry is checked in order, and access is granted as soon as an entry matches. If no entry matches, access is denied. The following methods may supported; however, be aware that the availability of several ACL types depends on whether <code>remctld</code> was built with that support. Each ACL type is annotated with the version in which it was added.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>file</dt>
 <dd>[2.13] The data is the full path of an ACL file or to a directory containing ACL files. Directories are handled as described for the include directive in configuration files. An ACL file contains one entry per line, in the [<i>method</i>:]<i>data</i> form described above. Entries are handled exactly as if they had appeared in the configuration file except that the default method is <tt>&quot;princ&quot;</tt> instead of <tt>&quot;file&quot;</tt>. Blank lines and lines beginning with <tt>&quot;#&quot;</tt> are ignored in the ACL files. </dd>
 <p> For backward compatibility, a line like: </p>
@@ -143,8 +141,7 @@ description: "remctld – Server for remctl, a remote command execution utility"
 <p><code>remctld</code> itself uses the following environment variables when run in stand-alone mode (<code>-m</code>):</p>
 <dl>
 <dt>LISTEN_FDS</dt>
-<dd>
-</dd><dt>LISTEN_PID</dt>
+<dt>LISTEN_PID</dt>
 <dd>If these environment variables are set, <code>remctld</code> will expect to be provided its listening sockets via the systemd socket activation protocol and will not attempt to bind its own sockets. For more details on the protocol, see <i><a href="/docs/linux/man/7-daemon/">daemon</a></i>(7) and <i><a href="/docs/linux/man/3-sd_listen_fds/">sd_listen_fds</a></i>(3).</dd>
 <dt>NOTIFY_SOCKET</dt>
 <dd>If this environment variable is set, <code>remctld</code> will notify the socket named in this variable when it is ready to accept incoming packets using the systemd status notification protocol. For more details, see <i><a href="/docs/linux/man/7-daemon/">daemon</a></i>(7) and <i><a href="/docs/linux/man/3-sd_notify/">sd_notify</a></i>(3). </dd>
@@ -153,8 +150,7 @@ description: "remctld – Server for remctl, a remote command execution utility"
 <p> The following environment variables will be set for any commands run via <code>remctld</code> (annotated with the version at which they were added):</p>
 <dl>
 <dt>REMOTE_USER</dt>
-<dd>
-</dd><dt>REMUSER</dt>
+<dt>REMUSER</dt>
 <dd>[1.0 for REMUSER, 2.1 for REMOTE_USER] Set to the Kerberos principal of the authenticated client.</dd>
 <dt>REMOTE_ADDR</dt>
 <dd>[2.1] The IP address of the remote host. This may be IPv4 or IPv6.</dd>

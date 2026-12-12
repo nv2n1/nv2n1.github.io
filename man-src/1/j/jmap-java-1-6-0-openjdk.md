@@ -33,7 +33,7 @@ description: "jmap – Memory Map"
 <dd>
 <pre><code>jmap -J-d64 -heap pid</code></pre>
 </dd></dl>
-<p> <code>NOTE &#8211; This utility is unsupported and may or may not be available in future versions of the JDK.</code> </p>
+<p> <code>NOTE -- This utility is unsupported and may or may not be available in future versions of the JDK.</code> </p>
 <p> The only forms of jmap available on the Windows platform are</p>
 <dl>
 <dd>jmap -dump:&lt;<i>dump-options</i>&gt; pid</dd></dl>
@@ -65,8 +65,7 @@ description: "jmap – Memory Map"
 </dl>
 <h2>See Also</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>*</dt>
 <dd>pmap (1)</dd>
 <dt>*</dt>
@@ -76,4 +75,4 @@ description: "jmap – Memory Map"
 <dt>*</dt>
 <dd>jsadebugd</dd></dl>
 </dl>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>

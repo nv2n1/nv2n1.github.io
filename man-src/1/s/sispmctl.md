@@ -54,10 +54,10 @@ description: "sispmctl – Gembird Silver Shield PM ConTroL program"
 <dd> get plannification for given outlet</dd>
 <dt>-A</dt>
 <dd> set plannification for given outlet<br/>
-&nbsp;<wbr>&#8211;Aat&nbsp;<wbr>&quot;date&quot;&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; sets an event time as a date&nbsp;<wbr>&#8216;%Y-%m-%d&nbsp;<wbr>%H:%M&#8217;<br/>
-&nbsp;<wbr>&#8211;Aafter N&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; sets an event time as N minutes after the previous one<br/>
-&nbsp;<wbr>&#8211;Ado&nbsp;<wbr>&lt;on|off&gt;&nbsp;<wbr>&#8211; sets the current event&#8217;s action<br/>
-&nbsp;<wbr>&#8211;Aloop N&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&#8211; loops to 1st event&#8217;s action after N minutes</dd>
+&nbsp;&#8211;Aat&nbsp;&quot;date&quot;&nbsp;&nbsp;&nbsp;&#8211; sets an event time as a date&nbsp;&#8216;%Y-%m-%d&nbsp;%H:%M&#8217;<br/>
+&nbsp;&#8211;Aafter N&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; sets an event time as N minutes after the previous one<br/>
+&nbsp;&#8211;Ado&nbsp;&lt;on|off&gt;&nbsp;&#8211; sets the current event&#8217;s action<br/>
+&nbsp;&#8211;Aloop N&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; loops to 1st event&#8217;s action after N minutes</dd>
 <dt>-v</dt>
 <dd> print version &amp; copyright </dd>
 </dl>
@@ -75,9 +75,9 @@ description: "sispmctl – Gembird Silver Shield PM ConTroL program"
 <p> Print the status of the forth outlet as zero or one: </p>
 <p> <code>sispmctl -nqg 4</code> </p>
 <p> Set a planification so outlet 2 on the first device gets turned &quot;ON&quot; on the given date and time: </p>
-<p> <code>sispmctl -A 2 &#8211;Aat &#8216;2011-07-27 20:45&#8217; &#8211;Ado on</code> </p>
+<p> <code>sispmctl -A 2 --Aat &#8216;2011-07-27 20:45&#8217; --Ado on</code> </p>
 <p> Set a planification so outlet 3 on the second device gets turned &quot;ON&quot; after 2 minutes and &quot;OFF&quot; after another 10 minutes. The planification will loop after 1 hour: </p>
-<p> <code>sispmctl -d 1 -A 3 &#8211;Aafter 2 &#8211;Ado on &#8211;Aafter 10 &#8211;Ado off &#8211;Aloop 60</code> </p>
+<p> <code>sispmctl -d 1 -A 3 --Aafter 2 --Ado on --Aafter 10 --Ado off --Aloop 60</code> </p>
 <p> Run sispmctl on the second device as a web-server: </p>
 <p> <code>sispmctl -d 1 -l</code> </p>
 <p> You can connect to it from the same machine by pointing to <a rel="nofollow" href="http://localhost:2638">http://localhost:2638</a> with your webbrowser </p>

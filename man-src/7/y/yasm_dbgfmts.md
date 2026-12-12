@@ -10,7 +10,7 @@ description: "yasm_dbgfmts – Yasm Supported Debugging Formats"
 <p>yasm_dbgfmts &#8211; Yasm Supported Debugging Formats</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>yasm</code> <code>-g&nbsp;<wbr></code><i>dbgfmt</i> <i>&#8230;</i></dt></dl>
+<dt> <code>yasm</code> <code>-g&nbsp;</code><i>dbgfmt</i> <i>&#8230;</i></dt></dl>
 <h2>Description</h2>
 <dd>The standard Yasm distribution includes a number of modules for different debugging formats. The debugging information is embedded into the object file. Use of a non-&#8220;null&#8221; debug format also causes Yasm to output all symbols to the object file (including local symbols). </dd>
 <p> The debug format is selected on the <code><a href="/docs/linux/man/1-yasm/">yasm</a></code>(1) command line by use of the <code>-g </code><i>dbgfmt</i> command line option.</p>

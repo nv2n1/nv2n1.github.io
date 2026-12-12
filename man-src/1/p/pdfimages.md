@@ -58,8 +58,7 @@ description: "pdfimages – Portable Document Format (PDF) image extractor (vers
 <dd> Write JPEG, JPEG2000, JBIG2, and CCITT images in their native format. CMYK files are written as TIFF files. All other images are written as PNG files. This is equivalent to specifying the options -png -tiff -j -jp2 -jbig2 -ccitt.</dd>
 <dt><code>-list</code></dt>
 <dd> Instead of writing the images, list the images along with various information for each image. Do not specify an <i>image-root</i> with this option.</dd>
-<dt>
-</dt><dd> The following information is listed for each image:</dd>
+<dd> The following information is listed for each image:</dd>
 <dl>
 <dl>
 <dt><code>page</code></dt>
@@ -69,17 +68,13 @@ description: "pdfimages – Portable Document Format (PDF) image extractor (vers
 <dt><code>type</code></dt>
 <dd> the image type:</dd></dl>
 <dl>
-<dt>
-</dt><dd> image &#8211; an opaque image</dd></dl>
+<dd> image &#8211; an opaque image</dd></dl>
 <dl>
-<dt>
-</dt><dd> mask &#8211; a monochrome mask image</dd></dl>
+<dd> mask &#8211; a monochrome mask image</dd></dl>
 <dl>
-<dt>
-</dt><dd> smask &#8211; a soft-mask image</dd></dl>
+<dd> smask &#8211; a soft-mask image</dd></dl>
 <dl>
-<dt>
-</dt><dd> stencil &#8211; a monochrome mask image used for painting a color or pattern</dd></dl>
+<dd> stencil &#8211; a monochrome mask image used for painting a color or pattern</dd></dl>
 <p> Note: Tranparency in images is represented in PDF using a separate image for the image and the mask/smask. The mask/smask used as part of a transparent image always immediately follows the image in the image list.</p>
 <dl>
 <dt><code>width</code></dt>
@@ -91,29 +86,21 @@ description: "pdfimages – Portable Document Format (PDF) image extractor (vers
 <dt><code>color</code></dt>
 <dd> image color space:</dd></dl>
 <dl>
-<dt>
-</dt><dd> gray &#8211; Gray</dd></dl>
+<dd> gray &#8211; Gray</dd></dl>
 <dl>
-<dt>
-</dt><dd> rgb &#8211; RGB</dd></dl>
+<dd> rgb &#8211; RGB</dd></dl>
 <dl>
-<dt>
-</dt><dd> cmyk &#8211; CMYK</dd></dl>
+<dd> cmyk &#8211; CMYK</dd></dl>
 <dl>
-<dt>
-</dt><dd> lab &#8211; L*a*b</dd></dl>
+<dd> lab &#8211; L*a*b</dd></dl>
 <dl>
-<dt>
-</dt><dd> icc &#8211; ICC Based</dd></dl>
+<dd> icc &#8211; ICC Based</dd></dl>
 <dl>
-<dt>
-</dt><dd> index &#8211; Indexed Color</dd></dl>
+<dd> index &#8211; Indexed Color</dd></dl>
 <dl>
-<dt>
-</dt><dd> sep &#8211; Separation</dd></dl>
+<dd> sep &#8211; Separation</dd></dl>
 <dl>
-<dt>
-</dt><dd> devn &#8211; DeviceN</dd></dl>
+<dd> devn &#8211; DeviceN</dd></dl>
 <dl>
 <dt><code>comp</code></dt>
 <dd> number of color components</dd>
@@ -122,20 +109,15 @@ description: "pdfimages – Portable Document Format (PDF) image extractor (vers
 <dt><code>enc</code></dt>
 <dd> encoding:</dd></dl>
 <dl>
-<dt>
-</dt><dd> image &#8211; raster image (may be Flate or LZW compressed but does not use an image encoding)</dd></dl>
+<dd> image &#8211; raster image (may be Flate or LZW compressed but does not use an image encoding)</dd></dl>
 <dl>
-<dt>
-</dt><dd> jpeg &#8211; Joint Photographic Experts Group</dd></dl>
+<dd> jpeg &#8211; Joint Photographic Experts Group</dd></dl>
 <dl>
-<dt>
-</dt><dd> jp2 &#8211; JPEG2000</dd></dl>
+<dd> jp2 &#8211; JPEG2000</dd></dl>
 <dl>
-<dt>
-</dt><dd> jbig2 &#8211; Joint Bi-Level Image Experts Group</dd></dl>
+<dd> jbig2 &#8211; Joint Bi-Level Image Experts Group</dd></dl>
 <dl>
-<dt>
-</dt><dd> ccitt &#8211; CCITT Group 3 or Group 4 Fax</dd></dl>
+<dd> ccitt &#8211; CCITT Group 3 or Group 4 Fax</dd></dl>
 <dl>
 <dt><code>interp</code></dt>
 <dd> &quot;yes&quot; if the interpolation is to be performed when scaling up the image</dd>
@@ -161,7 +143,7 @@ description: "pdfimages – Portable Document Format (PDF) image extractor (vers
 <dt><code>-v</code></dt>
 <dd> Print copyright and version information.</dd>
 <dt><code>-h</code></dt>
-<dd> Print usage information. (<code>-help</code> and <code>&#8211;help</code> are equivalent.)</dd></dl>
+<dd> Print usage information. (<code>-help</code> and <code>--help</code> are equivalent.)</dd></dl>
 <h2>EXIT CODES</h2>
 <p> The Xpdf tools use the following exit codes:</p>
 <dl>

@@ -4,6 +4,7 @@ name: "zlib"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zlib/"
+description: "zlib - compression/decompression library"
 ---
 
 zlib - compression/decompression library

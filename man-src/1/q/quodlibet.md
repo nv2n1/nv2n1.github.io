@@ -18,67 +18,67 @@ quodlibet[--print - playing | control] exfalso[directory]
 <p> This manual page is only a short reference for Quod Libet. Complete documentation is available at <i><a rel="nofollow" href="http://code.google.com/p/quodlibet/wiki/Guide">http://code.google.com/p/quodlibet/wiki/Guide</a></i>.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;enqueue filename|query</code></dt>
+<dt><code>--enqueue filename|query</code></dt>
 <dd> Enqueue a filename or query results</dd>
-<dt><code>&#8211;filter tag=value</code></dt>
+<dt><code>--filter tag=value</code></dt>
 <dd> Filter on a tag value</dd>
-<dt><code>&#8211;focus</code></dt>
+<dt><code>--focus</code></dt>
 <dd> Focus the running player</dd>
-<dt><code>&#8211;hide-window</code></dt>
+<dt><code>--hide-window</code></dt>
 <dd> Hide main window</dd>
-<dt><code>&#8211;next</code></dt>
+<dt><code>--next</code></dt>
 <dd> Jump to next song</dd>
-<dt><code>&#8211;list-browsers</code></dt>
+<dt><code>--list-browsers</code></dt>
 <dd> List available browsers</dd>
-<dt><code>&#8211;open-browser=</code><i>BrowserName</i></dt>
+<dt><code>--open-browser=</code><i>BrowserName</i></dt>
 <dd> Open a new browser</dd>
-<dt><code>&#8211;order=inorder|shuffle|weighted|onesong|toggle</code></dt>
+<dt><code>--order=inorder|shuffle|weighted|onesong|toggle</code></dt>
 <dd> Set or toggle the playback order</dd>
-<dt><code>&#8211;pause</code></dt>
+<dt><code>--pause</code></dt>
 <dd> Pause playback</dd>
-<dt><code>&#8211;play</code></dt>
+<dt><code>--play</code></dt>
 <dd> Start playback</dd>
-<dt><code>&#8211;play-file=</code><i>filename</i></dt>
+<dt><code>--play-file=</code><i>filename</i></dt>
 <dd> Play a file</dd>
-<dt><code>&#8211;play-pause</code></dt>
+<dt><code>--play-pause</code></dt>
 <dd> Toggle play/pause mode</dd>
-<dt><code>&#8211;previous</code></dt>
+<dt><code>--previous</code></dt>
 <dd> Jump to previous song or restart if near the beginning</dd>
-<dt><code>&#8211;force-previous</code></dt>
+<dt><code>--force-previous</code></dt>
 <dd> Jump to previous song</dd>
-<dt><code>&#8211;print-playlist</code></dt>
+<dt><code>--print-playlist</code></dt>
 <dd> Print the current playlist</dd>
-<dt><code>&#8211;print-queue</code></dt>
+<dt><code>--print-queue</code></dt>
 <dd> Print the contents of the queue</dd>
-<dt><code>&#8211;print-playing</code></dt>
+<dt><code>--print-playing</code></dt>
 <dd> Print out information about the currently playing song. You may provide in a string like the kind described in the RENAMING FILES section below.</dd>
-<dt><code>&#8211;query=</code><i>search-string</i></dt>
+<dt><code>--query=</code><i>search-string</i></dt>
 <dd> Search your audio library</dd>
-<dt><code>&#8211;quit</code></dt>
+<dt><code>--quit</code></dt>
 <dd> Exit Quod Libet</dd>
-<dt><code>&#8211;random=</code><i>tag</i></dt>
+<dt><code>--random=</code><i>tag</i></dt>
 <dd> Filter on a random value</dd>
-<dt><code>&#8211;repeat=off|on|t</code></dt>
+<dt><code>--repeat=off|on|t</code></dt>
 <dd> Turn repeat off, on, or toggle</dd>
-<dt><code>&#8211;seek=[+|-][HH:]MM:SS</code></dt>
+<dt><code>--seek=[+|-][HH:]MM:SS</code></dt>
 <dd> Seek within the playing song</dd>
-<dt><code>&#8211;set-browser=</code><i>BrowserName</i></dt>
+<dt><code>--set-browser=</code><i>BrowserName</i></dt>
 <dd> Set the current browser</dd>
-<dt><code>&#8211;set-rating=0.0..1.0</code></dt>
+<dt><code>--set-rating=0.0..1.0</code></dt>
 <dd> Rate the playing song</dd>
-<dt><code>&#8211;show-window</code></dt>
+<dt><code>--show-window</code></dt>
 <dd> Hide main window</dd>
-<dt><code>&#8211;start-playing</code></dt>
+<dt><code>--start-playing</code></dt>
 <dd> Begin playing immediately</dd>
-<dt><code>&#8211;status</code></dt>
+<dt><code>--status</code></dt>
 <dd> Print playing status</dd>
-<dt><code>&#8211;toggle-window</code></dt>
+<dt><code>--toggle-window</code></dt>
 <dd> Toggle main window visibility</dd>
-<dt><code>&#8211;unfilter</code></dt>
+<dt><code>--unfilter</code></dt>
 <dd> Remove active browser filters</dd>
-<dt><code>&#8211;unqueue=filename|query</code></dt>
+<dt><code>--unqueue=filename|query</code></dt>
 <dd> Unqueue a file or query</dd>
-<dt><code>&#8211;volume=(+|-|)0..100</code></dt>
+<dt><code>--volume=(+|-|)0..100</code></dt>
 <dd> Set the volume</dd></dl>
 <h2>ALBUM COVERS</h2>
 <p> Album covers should be put in the same directory as the songs they apply to, and have &quot;folder&quot;, &quot;front&quot;, or &quot;cover&quot; in their filenames. If you want to store multiple albums in the same directory but keep distinct cover images, the name of the appropriate image file must contain the labelid tag value, e.g. COCX-32760 cover.jpg.</p>
@@ -110,7 +110,7 @@ tag = |(value1, value2)
 <p> You can use a &#8216;|&#8217; to only text when a tag is present: </p>
 <p> <code>&lt;tracknumber|&lt;tracknumber&gt;. &gt;&lt;title~version&gt;</code> </p>
 <p> You can also specify literal text to use if the tag is missing by adding another &#8216;|&#8217;: </p>
-<p> <code>&lt;album|&lt;album&gt;|No Album&gt; &#8211; &lt;title&gt;</code> </p>
+<p> <code>&lt;album|&lt;album&gt;|No Album&gt; -- &lt;title&gt;</code> </p>
 <p> See <i><a rel="nofollow" href="http://code.google.com/p/quodlibet/wiki/Guide_Renaming">http://code.google.com/p/quodlibet/wiki/Guide_Renaming</a></i>.</p>
 <h2>AUDIO BACKENDS</h2>
 <p> Quod Libet uses GStreamer for audio playback. It tries to read your GConf GStreamer configuration, but if that fails it falls back to osssink. You can change the pipeline option in ~/.quodlibet/config to use a different sink, or pass options to the sink. For example, you might use esdsink or alsasink device=hw:1. </p>

@@ -5,6 +5,7 @@ name: "xsensors"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xsensors/"
+description: "xsensors - display hardware sensor information as a graphical read-out."
 ---
 
 xsensors - display hardware sensor information as a graphical read-out.

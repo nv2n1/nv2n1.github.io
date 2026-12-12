@@ -13,8 +13,7 @@ description: "ata_scsiop_mode_sense – Simulate MODE SENSE 6, 10 commands"
 <h2>Arguments</h2>
 <p><i>args</i></p>
 <dl>
-<dd>
-</dd><dd>device IDENTIFY data / SCSI command of interest.</dd></dl>
+<dd>device IDENTIFY data / SCSI command of interest.</dd></dl>
 <p> <i>rbuf</i></p>
 <dl>
 <dd>Response buffer, to which simulated SCSI cmd output is sent.</dd></dl>

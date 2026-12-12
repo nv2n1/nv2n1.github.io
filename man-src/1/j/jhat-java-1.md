@@ -70,4 +70,4 @@ description: "jhat – Java Heap Analysis Tool"
 <dt>o</dt>
 <dd> <i>hprof &#8211; Heap and CPU profiling tool</i> @ <a rel="nofollow" href="http://java.sun.com/developer/technicalArticles/Programming/HPROF.html">http://java.sun.com/developer/technicalArticles/Programming/HPROF.html</a></dd></dl>
 </dl>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

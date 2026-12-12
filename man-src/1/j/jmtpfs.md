@@ -21,11 +21,11 @@ description: "jmtpfs – FUSE based MTP filesystem"
 <dd> Show fuse help options.</dd></dl>
 <h3>Application Options:</h3>
 <dl>
-<dt><code>-l</code> or <code>&#8211;listDevices</code></dt>
+<dt><code>-l</code> or <code>--listDevices</code></dt>
 <dd> list available mtp devices (busLocation, devNum, productId, vendorId, product, vendor) and then exit.</dd>
 <dt><code>-device=&lt;busnum&gt;,&lt;devnum&gt;</code></dt>
 <dd> Device to mount. If not specified the first device found is used.</dd>
-<dt><code>-V</code> or <code>&#8211;version</code></dt>
+<dt><code>-V</code> or <code>--version</code></dt>
 <dd> Show jmtpfs and FUSE version information. </dd>
 </dl>
 <h2>UNMOUNT DEVICE</h2>

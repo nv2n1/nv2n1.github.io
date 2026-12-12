@@ -32,7 +32,7 @@ description: "xcb_circulate_request_event_t – NOT YET DOCUMENTED"
 <dt><i>window</i></dt>
 <dd>The restacked window.</dd>
 <dt><i>place</i></dt>
-<dd></dd></dl>
+</dl>
 <h2>Description</h2>
 <h2>See Also</h2>
 <p><code>xcb_generic_event_t</code>(3), <code><a href="/docs/linux/man/3-xcb_circulate_window/">xcb_circulate_window</a></code>(3)</p>

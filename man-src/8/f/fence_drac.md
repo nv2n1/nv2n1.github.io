@@ -63,6 +63,6 @@ description: "fence_drac – fencing agent for Dell Remote Access Card"
 <dd>Full path to an executable to generate the password for login.</dd>
 <dt><i>delay = &lt; param &gt;</i></dt>
 <dd>Wait X seconds before fencing is started</dd>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p>fence(8), <a href="/docs/linux/man/8-fence_node/">fence_node</a>(8) </p>

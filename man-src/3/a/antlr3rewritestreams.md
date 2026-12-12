@@ -28,13 +28,12 @@ description: "include/antlr3rewritestreams.h –"
  <i>This is an implementation of a token stream, which is basically an element stream that deals with tokens only. </i></p>
 <h2>Typedef Documentation</h2>
 <h3>typedef struct <code>ANTLR3_REWRITE_RULE_ELEMENT_STREAM_struct</code></h3>
-<p>&nbsp;<wbr>&nbsp;<wbr><code>ANTLR3_REWRITE_RULE_ELEMENT_STREAM</code>&quot; </p>
+<p>&nbsp;&nbsp;<code>ANTLR3_REWRITE_RULE_ELEMENT_STREAM</code>&quot; </p>
 <p> A generic list of elements tracked in an alternative to be used in a -&gt; rewrite rule. In the C implementation, all tree oriented streams return a pointer to the same type: pANTLR3_BASE_TREE. Anything that has subclassed from this still passes this type, within which there is a super pointer, which points to it&#8217;s own data and methods. Hence we do not need to implement this as the equivalent of an abstract class, but just fill in the appropriate interface as usual with this model. </p>
 <p> Once you start <code>next()</code>ing, do not try to add more elements. It will break the cursor tracking I believe. </p>
 <p> <code>See also:</code></p>
 <dl>
-<dt>
-</dt><dd> <code>pANTLR3_REWRITE_RULE_NODE_STREAM</code> </dd>
+<dd> <code>pANTLR3_REWRITE_RULE_NODE_STREAM</code> </dd>
 <p> <code>pANTLR3_REWRITE_RULE_ELEMENT_STREAM</code> </p>
 <p> <code>pANTLR3_REWRITE_RULE_SUBTREE_STREAM</code></dl>
 <p> TODO: add mechanism to detect/puke on modification after reading from stream</p>

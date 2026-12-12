@@ -4,6 +4,7 @@ name: "ncl_arscam"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_arscam/"
+description: "ARSCAM - Scans an area map from left to right, extracting the definitions of all the areas defined by the area map and delivering them to a user-defined..."
 ---
 
 ARSCAM - Scans an area map from left to right, extracting the definitions of all the areas defined by the area map and delivering them to a user-defined subroutine for processing. 
@@ -30,7 +31,7 @@ ARSCAM - Scans an area map from left to right, extracting the definitions of all
  (code to process the area defined by XCS, YCS, IAI, and IAG) 
  RETURN 
  END 
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>XCS,YCS
+</dd><dl COMPACT><dl COMPACT><dt>XCS,YCS
 </dt><dd>(input arrays, dimensioned NCS, of type REAL) - The X and Y coordinates, in NDCs, of NCS points defining a polygonal area. The last of these points is a duplicate of the first. Holes in an area are traced in a way that maximizes the probability of hardware fill working properly.
 </dd><dt>NCS
 </dt><dd>(an input expression of type INTEGER) - Number of X and Y coordinates in the arrays XCS and YCS.

@@ -20,8 +20,7 @@ description: "slapo-accesslog – Access Logging overlay to slapd"
 <dt><code>logops &lt;operations&gt;</code></dt>
 <dd>Specify which types of operations to log. The valid operation types are abandon, add, bind, compare, delete, extended, modify, modrdn, search, and unbind. Aliases for common sets of operations are also available:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>writes</code></dt>
 <dd>add, delete, modify, modrdn</dd>
 <dt><code>reads</code></dt>
@@ -40,12 +39,10 @@ description: "slapo-accesslog – Access Logging overlay to slapd"
 <dt><code>logpurge &lt;age&gt; &lt;interval&gt;</code></dt>
 <dd>Specify the maximum age for log entries to be retained in the database, and how often to scan the database for old entries. Both the <code>age</code> and <code>interval</code> are specified as a time span in days, hours, minutes, and seconds. The time format is [ddd+]hh:mm[:ss] i.e., the days and seconds components are optional but hours and minutes are required. Except for days, which can be up to 5 digits, each numeric field must be exactly two digits. For example</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>logpurge 2+00:00 1+00:00</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> would specify that the log database should be scanned every day for old entries, and entries older than two days should be deleted. When using a log database that supports ordered indexing on generalizedTime attributes, specifying an eq index on the <code>reqStart</code> attribute will greatly benefit the performance of the purge operation.</dl>
 <dt><code>logsuccess TRUE | FALSE</code></dt>
@@ -72,12 +69,12 @@ description: "slapo-accesslog – Access Logging overlay to slapd"
 <p> There is a basic <code>auditObject</code> class from which two additional classes, <code>auditReadObject</code> and <code>auditWriteObject</code> are derived. Object classes for each type of LDAP operation are further derived from these classes. This object class hierarchy is designed to allow flexible yet efficient searches of the log based on either a specific operation type&#8217;s class, or on more general classifications. The definition of the <code>auditObject</code> class is as follows: </p>
 <dl>
 <dd>( 1.3.6.1.4.1.4203.666.11.5.2.1<br/>
-&nbsp;<wbr>NAME&nbsp;<wbr>&#8216;auditObject&#8217;<br/>
-&nbsp;<wbr>DESC&nbsp;<wbr>&#8216;OpenLDAP request auditing&#8217;<br/>
-&nbsp;<wbr>SUP top STRUCTURAL<br/>
-&nbsp;<wbr>MUST&nbsp;<wbr>(&nbsp;<wbr>reqStart&nbsp;<wbr>$&nbsp;<wbr>reqType&nbsp;<wbr>$&nbsp;<wbr>reqSession&nbsp;<wbr>)<br/>
-&nbsp;<wbr>MAY&nbsp;<wbr>(&nbsp;<wbr>reqDN&nbsp;<wbr>$&nbsp;<wbr>reqAuthzID&nbsp;<wbr>$&nbsp;<wbr>reqControls&nbsp;<wbr>$&nbsp;<wbr>reqRespControls&nbsp;<wbr>$<br/>
-&nbsp;<wbr>&nbsp;<wbr>reqEnd&nbsp;<wbr>$&nbsp;<wbr>reqResult&nbsp;<wbr>$&nbsp;<wbr>reqMessage&nbsp;<wbr>$&nbsp;<wbr>reqReferral&nbsp;<wbr>)&nbsp;<wbr>)</dd></dl>
+&nbsp;NAME&nbsp;&#8216;auditObject&#8217;<br/>
+&nbsp;DESC&nbsp;&#8216;OpenLDAP request auditing&#8217;<br/>
+&nbsp;SUP top STRUCTURAL<br/>
+&nbsp;MUST&nbsp;(&nbsp;reqStart&nbsp;$&nbsp;reqType&nbsp;$&nbsp;reqSession&nbsp;)<br/>
+&nbsp;MAY&nbsp;(&nbsp;reqDN&nbsp;$&nbsp;reqAuthzID&nbsp;$&nbsp;reqControls&nbsp;$&nbsp;reqRespControls&nbsp;$<br/>
+&nbsp;&nbsp;reqEnd&nbsp;$&nbsp;reqResult&nbsp;$&nbsp;reqMessage&nbsp;$&nbsp;reqReferral&nbsp;)&nbsp;)</dd></dl>
 <p> Note that all of the OIDs used in the logging schema currently reside under the OpenLDAP Experimental branch. It is anticipated that they will migrate to a Standard branch in the future. </p>
 <p> An overview of the attributes follows: <code>reqStart</code> and <code>reqEnd</code> provide the start and end time of the operation, respectively. They use generalizedTime syntax. The <code>reqStart</code> attribute is also used as the RDN for each log entry. </p>
 <p> The <code>reqType</code> attribute is a simple string containing the type of operation being logged, e.g. <code>add</code>, <code>delete</code>, <code>search</code>, etc. For extended operations, the type also includes the OID of the extended operation, e.g. <code>extended(1.1.1.1)</code> </p>
@@ -90,83 +87,81 @@ description: "slapo-accesslog – Access Logging overlay to slapd"
 <p> Operation-specific classes are defined with additional attributes to carry all of the relevant parameters associated with the operation: </p>
 <dl>
 <dd>( 1.3.6.1.4.1.4203.666.11.5.2.4<br/>
-&nbsp;<wbr>NAME&nbsp;<wbr>&#8216;auditAbandon&#8217;<br/>
-&nbsp;<wbr>DESC&nbsp;<wbr>&#8216;Abandon operation&#8217;<br/>
-&nbsp;<wbr>SUP auditObject STRUCTURAL<br/>
-&nbsp;<wbr>MUST reqId&nbsp;<wbr>)</dd></dl>
+&nbsp;NAME&nbsp;&#8216;auditAbandon&#8217;<br/>
+&nbsp;DESC&nbsp;&#8216;Abandon operation&#8217;<br/>
+&nbsp;SUP auditObject STRUCTURAL<br/>
+&nbsp;MUST reqId&nbsp;)</dd></dl>
 <p> For the <code>Abandon</code> operation the <code>reqId</code> attribute contains the message ID of the request that was abandoned. </p>
 <dl>
 <dd>( 1.3.6.1.4.1.4203.666.11.5.2.5<br/>
-&nbsp;<wbr>NAME&nbsp;<wbr>&#8216;auditAdd&#8217;<br/>
-&nbsp;<wbr>DESC&nbsp;<wbr>&#8216;Add operation&#8217;<br/>
-&nbsp;<wbr>SUP auditWriteObject STRUCTURAL<br/>
-&nbsp;<wbr>MUST reqMod&nbsp;<wbr>)</dd></dl>
+&nbsp;NAME&nbsp;&#8216;auditAdd&#8217;<br/>
+&nbsp;DESC&nbsp;&#8216;Add operation&#8217;<br/>
+&nbsp;SUP auditWriteObject STRUCTURAL<br/>
+&nbsp;MUST reqMod&nbsp;)</dd></dl>
 <p> The <code>Add</code> class inherits from the <code>auditWriteObject</code> class. The Add and Modify classes are very similar. The <code>reqMod</code> attribute carries all of the attributes of the original entry being added. (Or in the case of a Modify operation, all of the modifications being performed.) The values are formatted as</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>attribute:&lt;+|-|=|#&gt; [ value]</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> Where &#8216;+&#8217; indicates an Add of a value, &#8216;-&#8216; for Delete, &#8216;=&#8217; for Replace, and &#8216;#&#8217; for Increment. In an Add operation, all of the reqMod values will have the &#8216;+&#8217; designator. </p>
 <dl>
 <dd>( 1.3.6.1.4.1.4203.666.11.5.2.6<br/>
-&nbsp;<wbr>NAME&nbsp;<wbr>&#8216;auditBind&#8217;<br/>
-&nbsp;<wbr>DESC&nbsp;<wbr>&#8216;Bind operation&#8217;<br/>
-&nbsp;<wbr>SUP auditObject STRUCTURAL<br/>
-&nbsp;<wbr>MUST&nbsp;<wbr>(&nbsp;<wbr>reqVersion&nbsp;<wbr>$&nbsp;<wbr>reqMethod&nbsp;<wbr>)&nbsp;<wbr>)</dd></dl>
+&nbsp;NAME&nbsp;&#8216;auditBind&#8217;<br/>
+&nbsp;DESC&nbsp;&#8216;Bind operation&#8217;<br/>
+&nbsp;SUP auditObject STRUCTURAL<br/>
+&nbsp;MUST&nbsp;(&nbsp;reqVersion&nbsp;$&nbsp;reqMethod&nbsp;)&nbsp;)</dd></dl>
 <p> The <code>Bind</code> class includes the <code>reqVersion</code> attribute which contains the LDAP protocol version specified in the Bind as well as the <code>reqMethod</code> attribute which contains the Bind Method used in the Bind. This will be the string <code>SIMPLE</code> for LDAP Simple Binds or <code>SASL(&lt;mech&gt;)</code> for SASL Binds. Note that unless configured as a global overlay, only Simple Binds using DNs that reside in the current database will be logged. </p>
 <dl>
 <dd>( 1.3.6.1.4.1.4203.666.11.5.2.7<br/>
-&nbsp;<wbr>NAME&nbsp;<wbr>&#8216;auditCompare&#8217;<br/>
-&nbsp;<wbr>DESC&nbsp;<wbr>&#8216;Compare operation&#8217;<br/>
-&nbsp;<wbr>SUP auditObject STRUCTURAL<br/>
-&nbsp;<wbr>MUST reqAssertion&nbsp;<wbr>)</dd></dl>
+&nbsp;NAME&nbsp;&#8216;auditCompare&#8217;<br/>
+&nbsp;DESC&nbsp;&#8216;Compare operation&#8217;<br/>
+&nbsp;SUP auditObject STRUCTURAL<br/>
+&nbsp;MUST reqAssertion&nbsp;)</dd></dl>
 <p> For the <code>Compare</code> operation the <code>reqAssertion</code> attribute carries the Attribute Value Assertion used in the compare request. </p>
 <dl>
 <dd>( 1.3.6.1.4.1.4203.666.11.5.2.8<br/>
-&nbsp;<wbr>NAME&nbsp;<wbr>&#8216;auditDelete&#8217;<br/>
-&nbsp;<wbr>DESC&nbsp;<wbr>&#8216;Delete operation&#8217;<br/>
-&nbsp;<wbr>SUP auditWriteObject STRUCTURAL<br/>
-&nbsp;<wbr>MAY reqOld&nbsp;<wbr>)</dd></dl>
+&nbsp;NAME&nbsp;&#8216;auditDelete&#8217;<br/>
+&nbsp;DESC&nbsp;&#8216;Delete operation&#8217;<br/>
+&nbsp;SUP auditWriteObject STRUCTURAL<br/>
+&nbsp;MAY reqOld&nbsp;)</dd></dl>
 <p> The <code>Delete</code> operation needs no further parameters. However, the <code>reqOld</code> attribute may optionally be used to record the contents of the entry prior to its deletion. The values are formatted as</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>attribute: value</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> The <code>reqOld</code> attribute is only populated if the entry being deleted matches the configured <code>logold</code> filter. </p>
 <dl>
 <dd>( 1.3.6.1.4.1.4203.666.11.5.2.9<br/>
-&nbsp;<wbr>NAME&nbsp;<wbr>&#8216;auditModify&#8217;<br/>
-&nbsp;<wbr>DESC&nbsp;<wbr>&#8216;Modify operation&#8217;<br/>
-&nbsp;<wbr>SUP auditWriteObject STRUCTURAL<br/>
-&nbsp;<wbr>MAY reqOld MUST reqMod&nbsp;<wbr>)</dd></dl>
+&nbsp;NAME&nbsp;&#8216;auditModify&#8217;<br/>
+&nbsp;DESC&nbsp;&#8216;Modify operation&#8217;<br/>
+&nbsp;SUP auditWriteObject STRUCTURAL<br/>
+&nbsp;MAY reqOld MUST reqMod&nbsp;)</dd></dl>
 <p> The <code>Modify</code> operation contains a description of modifications in the <code>reqMod</code> attribute, which was already described above in the Add operation. It may optionally contain the previous contents of any modified attributes in the <code>reqOld</code> attribute, using the same format as described above for the Delete operation. The <code>reqOld</code> attribute is only populated if the entry being modified matches the configured <code>logold</code> filter. </p>
 <dl>
 <dd>( 1.3.6.1.4.1.4203.666.11.5.2.10<br/>
-&nbsp;<wbr>NAME&nbsp;<wbr>&#8216;auditModRDN&#8217;<br/>
-&nbsp;<wbr>DESC&nbsp;<wbr>&#8216;ModRDN operation&#8217;<br/>
-&nbsp;<wbr>SUP auditWriteObject STRUCTURAL<br/>
-&nbsp;<wbr>MUST&nbsp;<wbr>(&nbsp;<wbr>reqNewRDN&nbsp;<wbr>$&nbsp;<wbr>reqDeleteOldRDN&nbsp;<wbr>)<br/>
-&nbsp;<wbr>MAY&nbsp;<wbr>(&nbsp;<wbr>reqNewSuperior&nbsp;<wbr>$&nbsp;<wbr>reqOld&nbsp;<wbr>)&nbsp;<wbr>)</dd></dl>
+&nbsp;NAME&nbsp;&#8216;auditModRDN&#8217;<br/>
+&nbsp;DESC&nbsp;&#8216;ModRDN operation&#8217;<br/>
+&nbsp;SUP auditWriteObject STRUCTURAL<br/>
+&nbsp;MUST&nbsp;(&nbsp;reqNewRDN&nbsp;$&nbsp;reqDeleteOldRDN&nbsp;)<br/>
+&nbsp;MAY&nbsp;(&nbsp;reqNewSuperior&nbsp;$&nbsp;reqOld&nbsp;)&nbsp;)</dd></dl>
 <p> The <code>ModRDN</code> class uses the <code>reqNewRDN</code> attribute to carry the new RDN of the request. The <code>reqDeleteOldRDN</code> attribute is a Boolean value showing <code>TRUE</code> if the old RDN was deleted from the entry, or <code>FALSE</code> if the old RDN was preserved. The <code>reqNewSuperior</code> attribute carries the DN of the new parent entry if the request specified the new parent. The <code>reqOld</code> attribute is only populated if the entry being modified matches the configured <code>logold</code> filter and contains attributes in the <code>logoldattr</code> list. </p>
 <dl>
 <dd>( 1.3.6.1.4.1.4203.666.11.5.2.11<br/>
-&nbsp;<wbr>NAME&nbsp;<wbr>&#8216;auditSearch&#8217;<br/>
-&nbsp;<wbr>DESC&nbsp;<wbr>&#8216;Search operation&#8217;<br/>
-&nbsp;<wbr>SUP auditReadObject STRUCTURAL<br/>
-&nbsp;<wbr>MUST&nbsp;<wbr>(&nbsp;<wbr>reqScope&nbsp;<wbr>$&nbsp;<wbr>reqDerefAliases&nbsp;<wbr>$&nbsp;<wbr>reqAttrsOnly&nbsp;<wbr>)<br/>
-&nbsp;<wbr>MAY&nbsp;<wbr>(&nbsp;<wbr>reqFilter&nbsp;<wbr>$&nbsp;<wbr>reqAttr&nbsp;<wbr>$&nbsp;<wbr>reqEntries&nbsp;<wbr>$&nbsp;<wbr>reqSizeLimit&nbsp;<wbr>$<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>reqTimeLimit&nbsp;<wbr>)&nbsp;<wbr>)</dd></dl>
+&nbsp;NAME&nbsp;&#8216;auditSearch&#8217;<br/>
+&nbsp;DESC&nbsp;&#8216;Search operation&#8217;<br/>
+&nbsp;SUP auditReadObject STRUCTURAL<br/>
+&nbsp;MUST&nbsp;(&nbsp;reqScope&nbsp;$&nbsp;reqDerefAliases&nbsp;$&nbsp;reqAttrsOnly&nbsp;)<br/>
+&nbsp;MAY&nbsp;(&nbsp;reqFilter&nbsp;$&nbsp;reqAttr&nbsp;$&nbsp;reqEntries&nbsp;$&nbsp;reqSizeLimit&nbsp;$<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;reqTimeLimit&nbsp;)&nbsp;)</dd></dl>
 <p> For the <code>Search</code> class the <code>reqScope</code> attribute contains the scope of the original search request, using the values specified for the LDAP URL format. I.e. <code>base</code>, <code>one</code>, <code>sub</code>, or <code>subord</code>. The <code>reqDerefAliases</code> attribute is one of <code>never</code>, <code>finding</code>, <code>searching</code>, or <code>always</code>, denoting how aliases will be processed during the search. The <code>reqAttrsOnly</code> attribute is a Boolean value showing <code>TRUE </code> if only attribute names were requested, or <code>FALSE</code> if attributes and their values were requested. The <code>reqFilter</code> attribute carries the filter used in the search request. The <code>reqAttr</code> attribute lists the requested attributes if specific attributes were requested. The <code>reqEntries</code> attribute is the integer count of how many entries were returned by this search request. The <code>reqSizeLimit</code> and <code>reqTimeLimit</code> attributes indicate what limits were requested on the search operation. </p>
 <dl>
 <dd>( 1.3.6.1.4.1.4203.666.11.5.2.12<br/>
-&nbsp;<wbr>NAME&nbsp;<wbr>&#8216;auditExtended&#8217;<br/>
-&nbsp;<wbr>DESC&nbsp;<wbr>&#8216;Extended operation&#8217;<br/>
-&nbsp;<wbr>SUP auditObject STRUCTURAL<br/>
-&nbsp;<wbr>MAY reqData&nbsp;<wbr>)</dd></dl>
+&nbsp;NAME&nbsp;&#8216;auditExtended&#8217;<br/>
+&nbsp;DESC&nbsp;&#8216;Extended operation&#8217;<br/>
+&nbsp;SUP auditObject STRUCTURAL<br/>
+&nbsp;MAY reqData&nbsp;)</dd></dl>
 <p> The <code>Extended</code> class represents an LDAP Extended Operation. As noted above, the actual OID of the operation is included in the <code>reqType</code> attribute of the parent class. If any optional data was provided with the request, it will be contained in the <code>reqData</code> attribute as an uninterpreted octet string.</p>
 <h2>Notes</h2>
 <p>The Access Log implemented by this overlay may be used for a variety of other tasks, e.g. as a ChangeLog for a replication mechanism, as well as for security/audit logging purposes. </p>

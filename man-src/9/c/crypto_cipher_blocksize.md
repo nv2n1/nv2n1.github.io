@@ -13,8 +13,7 @@ description: "crypto_cipher_blocksize – obtain block size for cipher"
 <h2>Arguments</h2>
 <p><i>tfm</i></p>
 <dl>
-<dd>
-</dd><dd>cipher handle</dd></dl>
+<dd>cipher handle</dd></dl>
 <h2>Description</h2>
 <p>The block size for the single block cipher referenced with the cipher handle tfm is returned. The caller may use that information to allocate appropriate memory for the data returned by the encryption or decryption operation</p>
 <h2>Return</h2>

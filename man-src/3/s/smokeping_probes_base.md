@@ -4,6 +4,7 @@ name: "smokeping_probes_base"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_base/"
+description: "Smokeping::probes::base - Base Class for implementing SmokePing Probes"
 ---
 
 Smokeping::probes::base - Base Class for implementing SmokePing Probes 

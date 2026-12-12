@@ -10,12 +10,11 @@ description: "crc_itu_t – Compute the CRC-ITU-T for the data buffer"
 <p>crc_itu_t &#8211; Compute the CRC-ITU-T for the data buffer</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>u16 crc_itu_t(u16&nbsp;<wbr></code><i>crc</i><code>, const u8&nbsp;<wbr>*&nbsp;<wbr></code><i>buffer</i><code>, size_t&nbsp;<wbr></code><i>len</i><code>);</code></dt></dl>
+<dt> <code>u16 crc_itu_t(u16&nbsp;</code><i>crc</i><code>, const u8&nbsp;*&nbsp;</code><i>buffer</i><code>, size_t&nbsp;</code><i>len</i><code>);</code></dt></dl>
 <h2>Arguments</h2>
 <p><i>crc</i></p>
 <dl>
-<dd>
-</dd><dd>previous CRC value</dd></dl>
+<dd>previous CRC value</dd></dl>
 <p> <i>buffer</i></p>
 <dl>
 <dd>data pointer</dd></dl>

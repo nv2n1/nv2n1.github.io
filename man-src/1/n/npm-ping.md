@@ -11,8 +11,7 @@ description: "npm-ping – Ping npm registry"
 <p> <code>npm-ping</code> &#8211; Ping npm registry </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm ping [--registry &lt;registry&gt;]
 </pre>
@@ -20,16 +19,14 @@ npm ping [--registry &lt;registry&gt;]
 <h3>Description</h3>
 <p> Ping the configured or given npm registry and verify authentication. If it works it will output something like: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Ping success: {*Details about registry*}
 </pre>
 </dd></dl>
 <p> otherwise you will get: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 Ping error: {*Detail about error}
 </pre>

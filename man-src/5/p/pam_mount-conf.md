@@ -20,11 +20,11 @@ description: "pam_mount.conf – Description of the pam_mount configuration file
 <dl>
 <dt><code>user=&quot;</code><i>username</i><code>&quot;</code></dt>
 <dd>Limit the volume to the specified user, identified by name</dd>
-<dt><code>uid=&quot;</code><i>number</i><code>&quot;</code> or <code>uid=&quot;</code><i>number</i><code>&#8211;</code><i>number</i><code>&quot;</code></dt>
+<dt><code>uid=&quot;</code><i>number</i><code>&quot;</code> or <code>uid=&quot;</code><i>number</i><code>--</code><i>number</i><code>&quot;</code></dt>
 <dd>Limit the volume to the specified user(s), identified by UID or UID range.</dd>
 <dt><code>pgrp=&quot;</code><i>groupname</i><code>&quot;</code></dt>
 <dd>Limit the volume to users which have the group identified by name as their primary group.</dd>
-<dt><code>gid=&quot;</code><i>number</i><code>&quot;</code> or <code>gid=&quot;</code><i>number</i><code>&#8211;</code><i>number</i><code>&quot;</code></dt>
+<dt><code>gid=&quot;</code><i>number</i><code>&quot;</code> or <code>gid=&quot;</code><i>number</i><code>--</code><i>number</i><code>&quot;</code></dt>
 <dd>Limit the volume to users which have the group(s) given by GID or GID range as a primary group.</dd>
 <dt><code>sgrp=&quot;</code><i>groupname</i><code>&quot;</code></dt>
 <dd>Limit the volume to users which are a member of the group identified by name (either as primary or secondary group).</dd></dl>
@@ -110,25 +110,17 @@ description: "pam_mount.conf – Description of the pam_mount configuration file
 <p> Commands for various mount programs. Not all have a dedicated umount helper because some do not need one.</p>
 <dl>
 <dt><code>&lt;cifsmount&gt;</code><i>mount.cifs &#8230;</i><code>&lt;/cifsmount&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;cryptmount&gt;</code><i>mount.crypt &#8230;</i><code>&lt;/cryptmount&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;cryptumount&gt;</code><i>umount.crypt %(MNTPT)</i><code>&lt;/cryptumount&gt;</code></dt>
+<dt><code>&lt;cryptmount&gt;</code><i>mount.crypt &#8230;</i><code>&lt;/cryptmount&gt;</code></dt>
+<dt><code>&lt;cryptumount&gt;</code><i>umount.crypt %(MNTPT)</i><code>&lt;/cryptumount&gt;</code></dt>
 <dd>Mount helpers for dm-crypt and LUKS volumes.</dd>
 <dt><code>&lt;fusemount&gt;</code><i>mount.fuse &#8230;</i><code>&lt;/fusemount&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;fuseumount&gt;</code><i>fuserumount &#8230;</i><code>&lt;/fuseumount&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;ncpmount&gt;</code><i>ncpmount &#8230;</i><code>&lt;/ncpmount&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;ncpumount&gt;</code><i>ncpumount &#8230;</i><code>&lt;/ncpumount&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;nfsmount&gt;</code><i>mount %(SERVER):%(VOLUME) &#8230;</i><code>&lt;/nfsmount&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;smbmount&gt;</code><i>smbmount &#8230;</i><code>&lt;/smbmount&gt;</code></dt>
-<dd>
-</dd><dt><code>&lt;smbumount&gt;</code><i>smbumount &#8230;</i><code>&lt;/smbumount&gt;</code></dt>
-<dd></dd></dl>
+<dt><code>&lt;fuseumount&gt;</code><i>fuserumount &#8230;</i><code>&lt;/fuseumount&gt;</code></dt>
+<dt><code>&lt;ncpmount&gt;</code><i>ncpmount &#8230;</i><code>&lt;/ncpmount&gt;</code></dt>
+<dt><code>&lt;ncpumount&gt;</code><i>ncpumount &#8230;</i><code>&lt;/ncpumount&gt;</code></dt>
+<dt><code>&lt;nfsmount&gt;</code><i>mount %(SERVER):%(VOLUME) &#8230;</i><code>&lt;/nfsmount&gt;</code></dt>
+<dt><code>&lt;smbmount&gt;</code><i>smbmount &#8230;</i><code>&lt;/smbmount&gt;</code></dt>
+<dt><code>&lt;smbumount&gt;</code><i>smbumount &#8230;</i><code>&lt;/smbumount&gt;</code></dt>
+</dl>
 <h3>Messages</h3>
 <dl>
 <dt><code>&lt;msg-authpw&gt;</code><i>pam_mount password:</i><code>&lt;/msg-authpw&gt;</code></dt>
@@ -153,9 +145,9 @@ description: "pam_mount.conf – Description of the pam_mount configuration file
 <dl>
 <dt><code>&lt;user&gt;</code><i>username</i><code>&lt;/user&gt;</code></dt>
 <dd>Match against the given username.</dd>
-<dt><code>&lt;uid&gt;</code><i>number</i><code>&lt;/uid&gt;</code> or <code>&lt;uid&gt;</code><i>number</i><code>&#8211;</code><i>number</i><code>&lt;/uid&gt;</code></dt>
+<dt><code>&lt;uid&gt;</code><i>number</i><code>&lt;/uid&gt;</code> or <code>&lt;uid&gt;</code><i>number</i><code>--</code><i>number</i><code>&lt;/uid&gt;</code></dt>
 <dd>Match the UID of the user logging in against a UID or UID range.</dd>
-<dt><code>&lt;gid&gt;</code><i>number</i><code>&lt;/gid&gt;</code> or <code>&lt;gid&gt;</code><i>number</i><code>&#8211;</code><i>number</i><code>&lt;/gid&gt;</code></dt>
+<dt><code>&lt;gid&gt;</code><i>number</i><code>&lt;/gid&gt;</code> or <code>&lt;gid&gt;</code><i>number</i><code>--</code><i>number</i><code>&lt;/gid&gt;</code></dt>
 <dd>Match the primary group of the user logging in against a GID or GID range.</dd>
 <dt><code>&lt;pgrp&gt;</code><i>groupname</i><code>&lt;/pgrp&gt;</code></dt>
 <dd>Check if the user logging in has <i>groupname</i> as the primary group.</dd>

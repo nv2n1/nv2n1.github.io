@@ -4,6 +4,7 @@ name: "ncl_c_ftkurv"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_ftkurv/"
+description: "c_ftkurv - interpolation for parametric curves"
 ---
 
 c_ftkurv - interpolation for parametric curves

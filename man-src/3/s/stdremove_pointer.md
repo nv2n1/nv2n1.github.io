@@ -4,6 +4,7 @@ name: "stdremove_pointer"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdremove_pointer/"
+description: "std::remove_pointer - std::remove_pointer"
 ---
 
 std::remove_pointer - std::remove_pointer
@@ -28,11 +29,11 @@ using remove_pointer_t = typename remove_pointer&lt;T&gt;::type;
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; struct remove_pointer {typedef T type;}; 
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; struct remove_pointer&lt;T*&gt; {typedef T type;}; 
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; struct remove_pointer&lt;T* const&gt; {typedef T type;}; 
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; struct remove_pointer&lt;T* volatile&gt; {typedef T type;}; 
-&nbsp;<wbr>&nbsp;template&lt; class T &gt; struct remove_pointer&lt;T* const volatile&gt; {typedef T type;};
+&nbsp;&nbsp;template&lt; class T &gt; struct remove_pointer {typedef T type;}; 
+&nbsp;&nbsp;template&lt; class T &gt; struct remove_pointer&lt;T*&gt; {typedef T type;}; 
+&nbsp;&nbsp;template&lt; class T &gt; struct remove_pointer&lt;T* const&gt; {typedef T type;}; 
+&nbsp;&nbsp;template&lt; class T &gt; struct remove_pointer&lt;T* volatile&gt; {typedef T type;}; 
+&nbsp;&nbsp;template&lt; class T &gt; struct remove_pointer&lt;T* const volatile&gt; {typedef T type;};
 
 <h2>Example</h2>
 
@@ -66,23 +67,23 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;false 
-&nbsp;<wbr>&nbsp;false 
-&nbsp;<wbr>&nbsp;----- 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;false 
-&nbsp;<wbr>&nbsp;----- 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;true 
-&nbsp;<wbr>&nbsp;true
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;false 
+&nbsp;&nbsp;false 
+&nbsp;&nbsp;----- 
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;false 
+&nbsp;&nbsp;----- 
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;true 
+&nbsp;&nbsp;true
 
 <h2>See also</h2>
 
 is_pointer checks if a type is a pointer type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 
 add_pointer adds a pointer to the given type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

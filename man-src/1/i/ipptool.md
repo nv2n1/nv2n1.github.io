@@ -10,19 +10,19 @@ description: "ipptool – perform internet printing protocol requests"
 
 <p> ipptool &#8211; perform internet printing protocol requests </p>
 <h2>SYNOPSIS</h2>
-<p> <code>ipptool</code> [ <code>&#8211;help</code> ] [ <code>&#8211;ippserver</code> <i>filename</i> ] [ <code>&#8211;stop-after-include-error</code> ] [ <code>&#8211;version</code> ] [ <code>-4</code> ] [ <code>-6</code> ] [ <code>-C</code> ] [ <code>-E</code> ] [ <code>-I</code> ] [ <code>-L</code> ] [ <code>-P</code> <i>filename.plist</i> ] [ <code>-S</code> ] [ <code>-T</code> <i>seconds</i> ] [ <code>-V</code> <i>version</i> ] [ <code>-X</code> ] [ <code>-c</code> ] [ <code>-d</code> <i>name=value</i> ] [ <code>-f</code> <i>filename</i> ] [ <code>-h</code> ] [ <code>-i</code> <i>seconds</i> ] [ <code>-j</code> ] [ <code>-n</code> <i>repeat-count</i> ] [ <code>-q</code> ] [ <code>-t</code> ] [ <code>-v ]</code> <i>printer-uri</i> <i>testfile</i> [ &#8230; <i>testfile</i> ]</p>
+<p> <code>ipptool</code> [ <code>--help</code> ] [ <code>--ippserver</code> <i>filename</i> ] [ <code>--stop-after-include-error</code> ] [ <code>--version</code> ] [ <code>-4</code> ] [ <code>-6</code> ] [ <code>-C</code> ] [ <code>-E</code> ] [ <code>-I</code> ] [ <code>-L</code> ] [ <code>-P</code> <i>filename.plist</i> ] [ <code>-S</code> ] [ <code>-T</code> <i>seconds</i> ] [ <code>-V</code> <i>version</i> ] [ <code>-X</code> ] [ <code>-c</code> ] [ <code>-d</code> <i>name=value</i> ] [ <code>-f</code> <i>filename</i> ] [ <code>-h</code> ] [ <code>-i</code> <i>seconds</i> ] [ <code>-j</code> ] [ <code>-n</code> <i>repeat-count</i> ] [ <code>-q</code> ] [ <code>-t</code> ] [ <code>-v ]</code> <i>printer-uri</i> <i>testfile</i> [ &#8230; <i>testfile</i> ]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>ipptool</code> sends IPP requests to the specified <i>printer-uri</i> and tests and/or displays the results. Each named <i>testfile</i> defines one or more requests, including the expected response status, attributes, and values. Output is either a plain text, formatted text, CSV, or XML report on the standard output, with a non-zero exit status indicating that one or more tests have failed. The <i>testfile</i> format is described in <code><a href="/docs/linux/man/5-ipptoolfile/">ipptoolfile</a></code>(5).</p>
 <h2>OPTIONS</h2>
 <p> The following options are recognized by <code>ipptool:</code></p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Shows program help.</dd>
-<dt><code>&#8211;ippserver </code><i>filename</i></dt>
+<dt><code>--ippserver </code><i>filename</i></dt>
 <dd> Specifies that the test results should be written to the named <code>ippserver</code> attributes file.</dd>
-<dt><code>&#8211;stop-after-include-error</code></dt>
+<dt><code>--stop-after-include-error</code></dt>
 <dd> Tells <code>ipptool</code> to stop if an error occurs in an included file. Normally <code>ipptool</code> will continue with subsequent tests after the INCLUDE directive.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Shows the version of <code>ipptool</code> being used.</dd>
 <dt><code>-4</code></dt>
 <dd> Specifies that <code>ipptool</code> must connect to the printer or server using IPv4.</dd>

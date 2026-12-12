@@ -4,6 +4,7 @@ name: "stdislowerstdlocale"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdislowerstdlocale/"
+description: "std::islower(std::locale) - std::islower(std::locale)"
 ---
 
 std::islower(std::locale) - std::islower(std::locale)
@@ -26,10 +27,10 @@ Returns true if the character is classified as lowercase, false otherwise.
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;template&lt; class charT &gt; 
-&nbsp;<wbr>&nbsp;bool islower( charT ch, const std::locale&amp; loc ) { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::use_facet&lt;std::ctype&lt;charT&gt;&gt;(loc).is(std::ctype_base::lower, ch); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template&lt; class charT &gt; 
+&nbsp;&nbsp;bool islower( charT ch, const std::locale&amp; loc ) { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::use_facet&lt;std::ctype&lt;charT&gt;&gt;(loc).is(std::ctype_base::lower, ch); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -50,12 +51,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;islower('π', C locale) returned false 
-&nbsp;<wbr>&nbsp;islower('π', Unicode locale) returned true
+&nbsp;&nbsp;islower('π', C locale) returned false 
+&nbsp;&nbsp;islower('π', Unicode locale) returned true
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if a character is lowercase 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if a character is lowercase 
 islower <i>(function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;checks if a wide character is lowercase 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if a wide character is lowercase 
 iswlower <i>(function)</i> 

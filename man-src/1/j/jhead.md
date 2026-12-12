@@ -16,7 +16,7 @@ description: "jhead – Digicam JPEG Exif header manipulation tool"
 <p> <code>jhead</code> can also be used to manipulate some aspects of the image relating to JPEG and Exif headers, such as changing the internal timestamps, removing the thumbnail, or transferring Exif headers back into edited images after graphical editors deleted the Exif header. <code>jhead</code> can also be used to launch other programs, similar in style to the UNIX <code>find</code> command, but much simpler. </p>
 <h2>GENERAL METADATA OPTIONS</h2>
 <dl>
-<dt><code>-te</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>-te</code><i>&nbsp;file</i></dt>
 <dd> Transplant Exif header from a JPEG (with Exif header) in <i>file</i> into the image that is manipulated. This option is useful if you like to edit the photos but still want the Exif header on your photos. As most photo editing programs will wipe out the Exif header, this option can be used to re-copy them back from original copies after editing the photos. </dd>
 <p> This feature has an interesting &#8216;relative path&#8217; option for specifying the thumbnail name. Whenever the &lt;name&gt; contains the characters &#8216;&amp;i&#8217;, will substitute the original filename for this name. This allows creating a jhead &#8216;relative name&#8217; when doing a whole batch of files. For example, the incantation: </p>
 <p> <i>jhead -te originals/&amp;i *.jpg</i> </p>
@@ -38,11 +38,11 @@ description: "jhead – Digicam JPEG Exif header manipulation tool"
 <dt><code>-ce</code></dt>
 <dd> Edit the JPEG header comment field (note, this comment field is outside the Exif structure and can be part of Exif and non Exif style JPEG images). </dd>
 <p> A temporary file containing the comment is created and a text editor is launched to edit the file. The editor is specified in the EDITOR environment variable. If none is specified notepad or vi are used under Windows and Unix respectively. After the editor exits, the data is transferred back into the image, and the temporary file deleted.</p>
-<dt><code>-cs</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>-cs</code><i>&nbsp;file</i></dt>
 <dd> Save comment section to a <i>file</i></dd>
-<dt><code>-ci</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>-ci</code><i>&nbsp;file</i></dt>
 <dd> Replace comment with text from <i>file</i></dd>
-<dt><code>-cl</code><i>&nbsp;<wbr>string</i></dt>
+<dt><code>-cl</code><i>&nbsp;string</i></dt>
 <dd> Replace comment with specified string from command line <i>file</i> </dd>
 </dl>
 <h2>DATE / TIME MANIPULATION OPTIONS</h2>
@@ -53,20 +53,20 @@ description: "jhead – Digicam JPEG Exif header manipulation tool"
 <dd> Sets the Exif timestamp to the file&#8217;s timestamp. Requires an Exif header to pre-exist. Use -mkexif option to create one if needed.</dd>
 <dt><code>-n</code><i>[format_string]</i></dt>
 <dd> This option causes files to be renamed and/ or mmoved using the date information from the Exif header &quot;DateTimeOriginal&quot; field. If the file is not an Exif file, or the DateTimeOriginal does not contain a valid value, the file date is used. Renaming is by default restricted to files whose names consist largely of digits. This effectively restricts renaming to files that have not already been manually renamed, as the default sequential names from digital cameras consist largely of digits. Use the <code>-n</code> option to force renaming of all files. If the new name contains a &#8216;/&#8217;, this will be interpreted as a new path, and the file will be moved accordingly.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> If the <i>format_string</i> is omitted, the file will be renamed to MMDD-HHMMSS. Note that this scheme doesn&#8217;t include the year (I never have photos from different years together anyway). </dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; If the <i>format_string</i> is omitted, the file will be renamed to MMDD-HHMMSS. Note that this scheme doesn&#8217;t include the year (I never have photos from different years together anyway). </dd>
 <p> If a <i>format_string</i> is provided, it will be passed to the strftime function as the format string. In addition, if the format string contains &#8216;%f&#8217;, this will substitute the original name of the file (minus extension). &#8216;%i&#8217; will substitute a sequence number. Leading zeros can be specified like with printf &#8211; i.e. &#8216;%04i&#8217; pads the number to 4 digits using leading zeros. </p>
 <p> If the name includes &#8216;/&#8217;, this is interpreted as a new path for the file. If the new path does not exist, the path will be created. </p>
 <p> If the target name already exists, the name will be appended with &quot;a&quot;, &quot;b&quot;, &quot;c&quot;, etc, unless the name ends with a letter, in which case it will be appended with &quot;0&quot;, &quot;1&quot;, &quot;2&quot;, etc. </p>
 <p> This feature is especially useful if more than one digital camera was used to take pictures of an event. By renaming them to a scheme according to date, they will automatically appear in order of taking in most directory listings and image browsers. Alternatively, if your image browser supports listing by file time, you can use the -ft option to set the file time to the time the photo was taken. </p>
 <p> Some of the more useful arguments for strftime are: </p>
-<p> <code>%H</code>&nbsp;<wbr>Hour in 24-hour format&nbsp;<wbr>(00 &#8211; 23)<br/>
- <code>%j</code>&nbsp;<wbr>Day of year as decimal number&nbsp;<wbr>(001 &#8211; 366)<br/>
- <code>%m</code>&nbsp;<wbr>Month as decimal number&nbsp;<wbr>(01 &#8211; 12)<br/>
- <code>%M</code>&nbsp;<wbr>Minute as decimal number&nbsp;<wbr>(00 &#8211; 59)<br/>
- <code>%S</code>&nbsp;<wbr>Second as decimal number&nbsp;<wbr>(00 &#8211; 59)<br/>
- <code>%w</code>&nbsp;<wbr>Weekday as decimal number&nbsp;<wbr>(0 &#8211; 6;&nbsp;<wbr>Sunday is 0)<br/>
- <code>%y</code>&nbsp;<wbr>Year without century, as decimal number&nbsp;<wbr>(00 &#8211; 99)<br/>
- <code>%Y</code>&nbsp;<wbr>Year with century, as decimal number </p>
+<p> <code>%H</code>&nbsp;Hour in 24-hour format&nbsp;(00 &#8211; 23)<br/>
+ <code>%j</code>&nbsp;Day of year as decimal number&nbsp;(001 &#8211; 366)<br/>
+ <code>%m</code>&nbsp;Month as decimal number&nbsp;(01 &#8211; 12)<br/>
+ <code>%M</code>&nbsp;Minute as decimal number&nbsp;(00 &#8211; 59)<br/>
+ <code>%S</code>&nbsp;Second as decimal number&nbsp;(00 &#8211; 59)<br/>
+ <code>%w</code>&nbsp;Weekday as decimal number&nbsp;(0 &#8211; 6;&nbsp;Sunday is 0)<br/>
+ <code>%y</code>&nbsp;Year without century, as decimal number&nbsp;(00 &#8211; 99)<br/>
+ <code>%Y</code>&nbsp;Year with century, as decimal number </p>
 <p> Example: </p>
 <p> <i>jhead -n%Y%m%d-%H%M%S *.jpg</i> </p>
 <p> This will rename files matched by *.jpg in the format YYYYMMDD-HHMMSS </p>
@@ -97,7 +97,7 @@ description: "jhead – Digicam JPEG Exif header manipulation tool"
 <dl>
 <dt><code>-dt</code></dt>
 <dd> Delete thumbnails from the Exif header, but leave the interesting parts intact. This option truncates the thumbnail from the Exif header, provided that the thumbnail is the last part of the Exif header (which so far as I know is always the case). Exif headers have a built-in thumbnail, which typically occupies around 10k of space. This thumbnail is used by digital cameras. Windows XP may also use this thumbnail if present (but it doesn&#8217;t need it). The thumbnails are too small to use even full screen on the digicam&#8217;s LCD. I have not encountered any adverse side effects of deleting the thumbnails, even from the software provided with my old Olympus digicam. Use with caution. </dd>
-<dt><code>-st</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>-st</code><i>&nbsp;file</i></dt>
 <dd> Save the integral thumbnail to <i>file</i> The thumbnail lives inside the Exif header, and is a very low-res JPEG image. Note that making any changes to a photo, except for with some programs, generally wipes out the Exif header and with it the thumbnail. </dd>
 <p> The thumbnail is too low res to really use for very much. </p>
 <p> This feature has an interesting &#8216;relative path&#8217; option for specifying the thumbnail name. Whenever the name for <i>file</i> contains the characters &#8216;&amp;i&#8217;, <code>jhead</code> will substitute the original filename for this name. This allows creating a &#8216;relative name&#8217; when doing a whole batch of files. For example, the incantation: </p>
@@ -106,7 +106,7 @@ description: "jhead – Digicam JPEG Exif header manipulation tool"
 <p> If a &#8216;-&#8216; is specified for the output file, the thumbnail is sent to stdout. (UNIX build only) </p>
 <dt><code>-rt</code></dt>
 <dd> Replace thumbnails from the Exif header. This only works if the exif header already contains a thumbnail, and the thumbnail is at the end of the header (both always the case if the photo came from a digital camera)</dd>
-<dt><code>-rgt</code><i>&nbsp;<wbr>size</i></dt>
+<dt><code>-rgt</code><i>&nbsp;size</i></dt>
 <dd> Regenerate exif thumbnail. &#8216;size&#8217; specifies maximum height or width of thumbnail. Relies on &#8216;mogrify&#8217; program (from ImageMagick) to regenerate the thumbnail. This only works if the image already contains a thumbnail. </dd>
 </dl>
 <h2>ROTATION OPTIONS</h2>

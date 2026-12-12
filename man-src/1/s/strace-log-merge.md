@@ -10,12 +10,12 @@ description: "strace-log-merge – merge strace -ff -tt output"
 
 <p> strace-log-merge &#8211; merge strace -ff -tt output </p>
 <h2>SYNOPSIS</h2>
-<p> <i>STRACE_LOG</i> <code>&#8211;help</code><i>&nbsp;</i></p>
+<p> <i>STRACE_LOG</i> <code>--help</code><i>&nbsp;</i></p>
 <h2>DESCRIPTION</h2>
 <p> <code>strace-log-merge</code> merges the output of <code>strace -ff -tt[t]</code> command, prepending PID to each line and sorting the result using time stamp as a key.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Show program usage and exit.</dd>
 <dt><i>STRACE_LOG</i></dt>
 <dd> Output file name prefix of files produced by a <code>strace -ff -tt[t]</code> command.</dd></dl>

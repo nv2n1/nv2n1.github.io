@@ -24,7 +24,7 @@ description: "zpttrs.f –"
  D is a diagonal matrix specified in the vector D, U (or L) is a unit
  bidiagonal matrix whose superdiagonal (subdiagonal) is specified in
  the vector E, and X and B are N by NRHS matrices.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -63,7 +63,7 @@ description: "zpttrs.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INFO = -k, the k-th argument had an illegal value</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

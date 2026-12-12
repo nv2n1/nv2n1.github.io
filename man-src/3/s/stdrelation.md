@@ -4,6 +4,7 @@ name: "stdrelation"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdrelation/"
+description: "std::Relation - std::Relation"
 ---
 
 std::Relation - std::Relation

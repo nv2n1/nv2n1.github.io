@@ -4,6 +4,7 @@ name: "xprt_set_retrans_timeout_rtt"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xprt_set_retrans_timeout_rtt/"
+description: "xprt_set_retrans_timeout_rtt - set a request's retransmit timeout"
 ---
 
 xprt_set_retrans_timeout_rtt - set a request's retransmit timeout
@@ -15,7 +16,7 @@ xprt_set_retrans_timeout_rtt - set a request's retransmit timeout
 <h2>Arguments</h2>
 
 <i>task</i>
-<dl><dd></dd><dd>task whose timeout is to be set</dd></dl>
+<dl><dd>task whose timeout is to be set</dd></dl>
 
 <h2>Description</h2>
 

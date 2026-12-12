@@ -47,5 +47,4 @@ enum ibv_wq_flags {
 <h2>AUTHORS</h2>
 <dl>
 <dt>Yishai Hadas &lt;yishaih [at] mellanox.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

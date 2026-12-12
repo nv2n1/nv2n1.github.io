@@ -36,8 +36,7 @@ description: "snmp.conf – configuration files for the Net-SNMP applications"
 <dt>transport HOSTSPECIFIER</dt>
 <dd>This special token should go into a hostname-specific configuration file in a <i>hosts</i> sub-directory. For example if the file <i>hosts/foo.conf</i> exists in the search path it will be loaded if a transport name of <i>foo</i> was used. Within the foo.conf file you may put both general snmp.conf settings as well as a special <i>transport</i> string to specify the destination to connect to. For example, putting:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>transport tcp:foo.example.com:9876</dd></dl>
 </dl>
 <dd>in the <i>hosts/foo.conf</i> file will make applications referencing the <i>foo</i> hostname (e.g. <i>snmpget</i>) to actually connect via TCP to <i>foo.exmaple.com</i> on port 9876.</dd>
@@ -87,26 +86,21 @@ description: "snmp.conf – configuration files for the Net-SNMP applications"
 <dd>defines the default security level to use for SNMPv3 requests. This can be overridden using the <code>-l</code> option.</dd>
 <dd>If not specified, the default value for this token is <i>noAuthNoPriv</i>.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd><i>authPriv</i> is only available if the software has been compiled to use the OpenSSL libraries.</dd></dl>
 </dl>
 <dt>defPassphrase STRING</dt>
-<dd>
-</dd><dt>defAuthPassphrase STRING</dt>
-<dd>
-</dd><dt>defPrivPassphrase STRING</dt>
+<dt>defAuthPassphrase STRING</dt>
+<dt>defPrivPassphrase STRING</dt>
 <dd>define the default authentication and privacy pass phrases to use for SNMPv3 requests. These can be overridden using the <code>-A</code> and <code>-X</code> options respectively.</dd>
 <dd>The <code>defPassphrase</code> value will be used for the authentication and/or privacy pass phrases if either of the other directives are not specified.</dd>
 <dt>defAuthType MD5|SHA</dt>
-<dd>
-</dd><dt>defPrivType DES|AES</dt>
+<dt>defPrivType DES|AES</dt>
 <dd>define the default authentication and privacy protocols to use for SNMPv3 requests. These can be overridden using the <code>-a</code> and <code>-x</code> options respectively.</dd>
 <dd>If not specified, SNMPv3 requests will default to MD5 authentication and DES encryption.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>If the software has not been compiled to use the OpenSSL libraries, then only MD5 authentication is supported. Neither SHA authentication nor any form of encryption will be available.</dd></dl>
 </dl>
@@ -116,12 +110,9 @@ description: "snmp.conf – configuration files for the Net-SNMP applications"
 <dt>defSecurityModel STRING</dt>
 <dd>defines the security model to use for SNMPv3 requests. The default value is &quot;usm&quot; which is the only widely used security model for SNMPv3.</dd>
 <dt>defAuthMasterKey 0xHEXSTRING</dt>
-<dd>
-</dd><dt>defPrivMasterKey 0xHEXSTRING</dt>
-<dd>
-</dd><dt>defAuthLocalizedKey 0xHEXSTRING</dt>
-<dd>
-</dd><dt>defPrivLocalizedKey 0xHEXSTRING</dt>
+<dt>defPrivMasterKey 0xHEXSTRING</dt>
+<dt>defAuthLocalizedKey 0xHEXSTRING</dt>
+<dt>defPrivLocalizedKey 0xHEXSTRING</dt>
 <dd>define the (hexadecimal) keys to be used for SNMPv3 secure communications. SNMPv3 keys are frequently derived from a passphrase, as discussed in the <i>defPassphrase</i> section above. However for improved security a truely random key can be generated and used instead (which would normally has better entropy than a password unless it is amazingly long). The directives are equivalent to the short-form command line options <code>-3m</code>, <code>-3M</code>, <code>-3k</code>, and <code>-3K</code>.</dd>
 <dd>Localized keys are master keys which have been converted to a unique key which is only suitable for on particular SNMP engine (agent). The length of the key needs to be appropriate for the authentication or encryption type being used (auth keys: MD5=16 bytes, SHA1=20 bytes; priv keys: DES=16 bytes (8 bytes of which is used as an IV and not a key), and AES=16 bytes).</dd>
 <dt>sshtosnmpsocket PATH</dt>
@@ -140,12 +131,10 @@ description: "snmp.conf – configuration files for the Net-SNMP applications"
 <dd>defines the directory where <code>snmpd</code> and <code>snmptrapd</code> store persistent configuration settings.</dd>
 <dd>If not specified, the persistent directory defaults to /var/lib/snmp</dd>
 <dt>noPersistentLoad yes</dt>
-<dd>
-</dd><dt>noPersistentSave yes</dt>
+<dt>noPersistentSave yes</dt>
 <dd>disable the loading and saving of persistent configuration information.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Note:</dt>
 <dd>This will break SNMPv3 operations (and other behaviour that relies on changes persisting across application restart). Use With Care.</dd></dl>
 </dl>

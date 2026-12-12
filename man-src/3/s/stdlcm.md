@@ -4,6 +4,7 @@ name: "stdlcm"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlcm/"
+description: "std::lcm - std::lcm"
 ---
 
 std::lcm - std::lcm
@@ -33,5 +34,5 @@ Throws no exceptions.
 <h2>See also</h2>
 
 gcd constexpr function template returning the greatest common divisor of two integers 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++17)</i> 

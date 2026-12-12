@@ -77,7 +77,7 @@ description: "firehol – An easy to use but powerful iptables stateful firewall
 <dl>
 <dl>
 <dt><i>/etc/firehol/firehol.conf</i></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <h2>AUTHOR</h2>
 <p> <code>firehol</code> written by Costa Tsaousis &lt;costa [at] tsaousis.gr&gt;. </p>

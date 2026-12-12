@@ -71,7 +71,7 @@ description: "qrsub – Submit an Advance Reservation (AR) to xxQS_NAMExx."
 <code>e</code>    error - rejects request if requirements cannot
      be fulfilled, default for <i>qrsub</i>
 </pre>
-<dt><code>-pe</code> <i>parallel_env n</i>[<code>&#8211;</code>[<i>m</i>]]|[<code>&#8211;</code>]<i>m</i>,&#8230;</dt>
+<dt><code>-pe</code> <i>parallel_env n</i>[<code>--</code>[<i>m</i>]]|[<code>--</code>]<i>m</i>,&#8230;</dt>
 <dd> Parallel programming environment (PE) to select for the AR queue reservation. Please see the details of a PE in</dd>
 <dt><code>-q</code> <i>wc_queue_list</i></dt>
 <dd> Defines or redefines a list of cluster queues, queue domains or queue instances that may be reserved by the AR. Please find a description of <i>wc_queue_list</i> in This parameter has all the properties of a resource request and will be merged with requirements derived from the <code>-l</code> option described above.</dd>
@@ -87,8 +87,7 @@ description: "qrsub – Submit an Advance Reservation (AR) to xxQS_NAMExx."
 <dd> If set, specifies the default xxQS_NAMExx cell. To address a xxQS_NAMExx cell, <i>qsub</i>, <i>qsh</i>, <i>qlogin</i> or <i>qalter</i> use (in the order of precedence): </dd>
 <dl>
 <dl>
-<dt>
-</dt><dd> The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
+<dd> The name of the cell specified in the environment variable xxQS_NAME_Sxx_CELL, if it is set. </dd>
 <p> The name of the default cell, i.e. <code>default</code>.</dl>
 </dl>
 <dt><code>xxQS_NAME_Sxx_DEBUG_LEVEL</code></dt>

@@ -26,14 +26,11 @@ description: "yum security plugin"
 <dl>
 <dt><code>list-updateinfo</code></dt>
 <dd>Is used to list all of the relevant errata notice information, from the updateinfo.xml data in yum. This includes bugzillas, CVEs, security updates and new.</dd>
-<dd>
-</dd><dt><code>bugzillas / bzs</code></dt>
+<dt><code>bugzillas / bzs</code></dt>
 <dd>Is the subset of the updateinfo information, pertaining to the bugzillas.</dd>
-<dd>
-</dd><dt><code>cves</code></dt>
+<dt><code>cves</code></dt>
 <dd>Is the subset of the updateinfo information, pertaining to the CVEs.</dd>
-<dd>
-</dd><dt><code>security / sec</code></dt>
+<dt><code>security / sec</code></dt>
 <dd>Is the subset of the updateinfo information, pertaining to security.</dd>
 <dt><code>bugfix</code></dt>
 <dd>Is the subset of the updateinfo information, pertaining to bugfixes.</dd>
@@ -43,19 +40,19 @@ description: "yum security plugin"
 <dd>Is the subset of the updateinfo information, pertaining to recommended updates.</dd>
 <dt><code>new-packages</code></dt>
 <dd>Is the subset of the updateinfo information, pertaining to new packages. These are packages which weren&#8217;t available at the initial release of your distribution.</dd>
-<dd></dd></dl>
+</dl>
 <h2>General Options</h2>
 <p>There are four options added to yum that are available in the &quot;list updates&quot;, &quot;info updates&quot;, &quot;check-update&quot; and &quot;update&quot; commands. They are: </p>
 <dl>
-<dt><code>&#8211;advisory</code></dt>
+<dt><code>--advisory</code></dt>
 <dd>This option includes packages coresponding to the advisory ID, Eg. FEDORA-2201-123.</dd>
-<dt><code>&#8211;bz</code></dt>
+<dt><code>--bz</code></dt>
 <dd>This option includes packages that say they fix a Bugzilla ID, Eg. 123.</dd>
-<dt><code>&#8211;cve</code></dt>
+<dt><code>--cve</code></dt>
 <dd>This option includes packages that say they fix a CVE &#8211; Common Vulnerabilities and Exposures ID (<a rel="nofollow" href="http://cve.mitre.org/about/">http://cve.mitre.org/about/</a>), Eg. CVE-2201-0123.</dd>
-<dt><code>&#8211;bugfixes</code></dt>
+<dt><code>--bugfixes</code></dt>
 <dd>This option includes packages that say they fix a bugfix issue.</dd>
-<dt><code>&#8211;security</code></dt>
+<dt><code>--security</code></dt>
 <dd>This option includes packages that say they fix a security issue.</dd></dl>
 <h2>Examples</h2>
 <p>To list all updates that are security relevant, and get a reutrn code on whether there are security updates use:</p>

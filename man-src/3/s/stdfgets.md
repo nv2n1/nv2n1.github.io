@@ -4,6 +4,7 @@ name: "stdfgets"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfgets/"
+description: "std::fgets - std::fgets"
 ---
 
 std::fgets - std::fgets
@@ -47,16 +48,16 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;&quot;Alan Tu&quot; 
-&nbsp;<wbr>&nbsp;&quot;ring 
-&nbsp;<wbr>&nbsp;&quot; 
-&nbsp;<wbr>&nbsp;&quot;John vo&quot; 
-&nbsp;<wbr>&nbsp;&quot;n Neuma&quot; 
-&nbsp;<wbr>&nbsp;&quot;nn 
-&nbsp;<wbr>&nbsp;&quot; 
-&nbsp;<wbr>&nbsp;&quot;Alonzo &quot; 
-&nbsp;<wbr>&nbsp;&quot;Church 
-&nbsp;<wbr>&nbsp;&quot;
+&nbsp;&nbsp;&quot;Alan Tu&quot; 
+&nbsp;&nbsp;&quot;ring 
+&nbsp;&nbsp;&quot; 
+&nbsp;&nbsp;&quot;John vo&quot; 
+&nbsp;&nbsp;&quot;n Neuma&quot; 
+&nbsp;&nbsp;&quot;nn 
+&nbsp;&nbsp;&quot; 
+&nbsp;&nbsp;&quot;Alonzo &quot; 
+&nbsp;&nbsp;&quot;Church 
+&nbsp;&nbsp;&quot;
 
 <h2>See also</h2>
 
@@ -64,8 +65,8 @@ scanf reads formatted input from stdin, a file stream or a buffer
 fscanf <i>(function)</i> 
 sscanf 
 gets reads a character string from stdin 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 (deprecated in C++11) 
 (removed in C++14) 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;writes a character string to a file stream 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;writes a character string to a file stream 
 fputs <i>(function)</i> 

@@ -10,7 +10,7 @@ description: "amverify – check an Amanda tape for errors"
 <p>amverify &#8211; check an Amanda tape for errors</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>amverify</code> <i>config</i> [<i>slot</i>&nbsp;<wbr>[<i>runtapes</i>]]</dt></dl>
+<dt> <code>amverify</code> <i>config</i> [<i>slot</i>&nbsp;[<i>runtapes</i>]]</dt></dl>
 <h2>Description</h2>
 <p><code>Amverify</code></p>
 <dd>reads an Amanda format tape and makes sure each backup image can be processed by <code>amrestore</code> and, if possible, the appropriate restore program (e.g. <code>tar</code>). </dd>

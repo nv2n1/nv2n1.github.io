@@ -4,6 +4,7 @@ name: "ncl_gflas4"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gflas4/"
+description: "GFLAS4 - Allows you to access a disk file of plotting instructions, generated with a GFLAS1 and GFLAS2 sequence in a previous job, for use in a GFLAS3 call."
 ---
 
 GFLAS4 - Allows you to access a disk file of plotting instructions, generated with a GFLAS1 and GFLAS2 sequence in a previous job, for use in a GFLAS3 call. 

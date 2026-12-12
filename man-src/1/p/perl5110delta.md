@@ -593,7 +593,7 @@ description: "perl5110delta – what is new for perl v5.11.0"
 <p> Two flag bits are currently supported. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&quot;SVf_UTF8&quot;</dt>
 <dd> <p> This will call <code>&quot;SvUTF8_on()&quot;</code> for you. (Note that this does not convert an sequence of ISO 8859-1 characters to UTF-8). A wrapper, <code>&quot;newSVpvn_utf8()&quot;</code> is available for this. </p>
@@ -758,7 +758,7 @@ description: "perl5110delta – what is new for perl v5.11.0"
 <dd> <p> The following modules will be removed from the core distribution in a future release, and should be installed from CPAN instead. Distributions on CPAN which require these should add them to their prerequisites. The core versions of these modules warnings will issue a deprecation warning. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <code>&quot;Class::ISA&quot;</code> </p>

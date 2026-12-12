@@ -22,8 +22,7 @@ description: "Lintian::Relation – Lintian operations on dependencies and relat
 <dt>new(RELATION)</dt>
 <dd>Creates a new Lintian::Relation object corresponding to the parsed relationship RELATION. This object can then be used to ask questions about that relationship. RELATION may be <tt>&quot;undef&quot;</tt> or the empty string, in which case the returned Lintian::Relation object is empty (always satisfied).</dd>
 <dt>parse_element</dt>
-<dd>
-</dd><dt>new_norestriction(RELATION)</dt>
+<dt>new_norestriction(RELATION)</dt>
 <dd>Creates a new Lintian::Relation object corresponding to the parsed relationship RELATION, ignoring architecture restrictions and restriction lists. This should be used in cases where we only care if a dependency is present in some cases and we don&#8217;t want to require that the architectures match (such as when checking for proper build dependencies, since if there are architecture constraints the maintainer is doing something beyond Lintian&#8217;s ability to analyze) or that the restrictions list match (Lintian can&#8217;t handle dependency implications with build profiles yet). RELATION may be <tt>&quot;undef&quot;</tt> or the empty string, in which case the returned Lintian::Relation object is empty (always satisfied).</dd>
 <dt>new_noarch(RELATION)</dt>
 <dd>An alias for new_norestriction.</dd>
@@ -41,17 +40,13 @@ description: "Lintian::Relation – Lintian operations on dependencies and relat
 <dd>Returns true if the relationship implies RELATION, meaning that if the Lintian::Relation object is satisfied, RELATION will always be satisfied. RELATION may be either a string or another Lintian::Relation object. </dd>
 <p> By default, architecture restrictions are honored in RELATION if it is a string. If architecture restrictions should be ignored in RELATION, create a Lintian::Relation object with <code>new_noarch()</code> and pass that in as RELATION instead of the string.</p>
 <dt>implies_element</dt>
-<dd>
-</dd><dt>implies_array</dt>
-<dd>
-</dd><dt>implies_inverse(RELATION)</dt>
+<dt>implies_array</dt>
+<dt>implies_inverse(RELATION)</dt>
 <dd>Returns true if the relationship implies that RELATION is certainly false, meaning that if the Lintian::Relation object is satisfied, RELATION cannot be satisfied. RELATION may be either a string or another Lintian::Relation object. </dd>
 <p> As with <code>implies()</code>, by default, architecture restrictions are honored in RELATION if it is a string. If architecture restrictions should be ignored in RELATION, create a Lintian::Relation object with <code>new_noarch()</code> and pass that in as RELATION instead of the string.</p>
 <dt>implies_element_inverse</dt>
-<dd>
-</dd><dt>implies_array_inverse</dt>
-<dd>
-</dd><dt><code>unparse()</code></dt>
+<dt>implies_array_inverse</dt>
+<dt><code>unparse()</code></dt>
 <dd>Returns the textual form of a relationship. This converts the internal form back into the textual representation and returns that, not the original argument, so the spacing is standardized. Returns undef on internal failures (such as an object in an unexpected format).</dd>
 <dt>matches (REGEX[, WHAT])</dt>
 <dd>Check if one of the predicates in this relation matches REGEX. WHAT determines what is tested against REGEX and if not given, defaults to VISIT_PRED_NAME. </dd>
@@ -59,8 +54,7 @@ description: "Lintian::Relation – Lintian operations on dependencies and relat
 <p> NOTE: Often &#8220;implies&#8221; (or &#8220;implies_inverse&#8221;) is a better choice than this method. This method should generally only be used when checking for a &#8220;pattern&#8221; package (e.g. phpapi-[\d\w+]+). </p>
 <p> WHAT can be one of:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>VISIT_PRED_NAME</dt>
 <dd>Match REGEX against the package name in each predicate (i.e. version and architecture constrains are ignored). Each predicate is tested in isolation. As an example: </dd>
 <pre> my $rel = Lintian::Relation-&gt;new ('somepkg | pkg-0 (&gt;= 1)');
@@ -91,13 +85,12 @@ description: "Lintian::Relation – Lintian operations on dependencies and relat
 </dl>
 </dl>
 <dl COMPACT>
-<dd></dd></dl>
+</dl>
 <dt>visit (CODE[, FLAGS])</dt>
 <dd>Visit clauses or predicates of this relation. Each clause or predicate is passed to CODE as first argument and will be available as <tt>$_</tt>. </dd>
 <p> The optional bitmask parameter, FLAGS, can be used to control what is visited and such. If FLAGS is not given, it defaults to VISIT_PRED_NAME. The possible values of FLAGS are:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>VISIT_PRED_NAME</dt>
 <dd>The package name in each predicate is visited, but the version and architecture part(s) are left out (if any).</dd>
 <dt>VISIT_PRED_FULL</dt>

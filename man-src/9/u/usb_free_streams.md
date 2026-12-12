@@ -4,6 +4,7 @@ name: "usb_free_streams"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_free_streams/"
+description: "usb_free_streams - free bulk endpoint stream IDs."
 ---
 
 usb_free_streams - free bulk endpoint stream IDs.
@@ -15,7 +16,7 @@ usb_free_streams - free bulk endpoint stream IDs.
 <h2>Arguments</h2>
 
 <i>interface</i>
-<dl><dd></dd><dd>alternate setting that includes all endpoints.</dd></dl>
+<dl><dd>alternate setting that includes all endpoints.</dd></dl>
  
 
  <i>eps</i>

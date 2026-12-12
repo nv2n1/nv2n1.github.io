@@ -4,6 +4,7 @@ name: "vmap"
 section: "9"
 letter: "v"
 url: "/docs/linux/man/9-vmap/"
+description: "vmap - map an array of pages into virtually contiguous space"
 ---
 
 vmap - map an array of pages into virtually contiguous space
@@ -15,7 +16,7 @@ vmap - map an array of pages into virtually contiguous space
 <h2>Arguments</h2>
 
 <i>pages</i>
-<dl><dd></dd><dd>array of page pointers</dd></dl>
+<dl><dd>array of page pointers</dd></dl>
  
 
  <i>count</i>

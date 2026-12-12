@@ -11,7 +11,7 @@ description: "apparmor_parser – loads AppArmor profiles into the kernel"
 <h2>Synopsis</h2>
 <p><code>apparmor_parser [options] &lt;command&gt; [profiles]&#8230;</code> </p>
 <p> <code>apparmor_parser [options] &lt;command&gt;</code> </p>
-<p> <code>apparmor_parser [-hv] [&#8211;help] [&#8211;version]</code></p>
+<p> <code>apparmor_parser [-hv] [--help] [--version]</code></p>
 <h2>Description</h2>
 <p><code>apparmor_parser</code> is used as a general tool to compile, and manage AppArmor policy, including loading new <code><a href="/docs/linux/man/5-apparmor-d/">apparmor.d</a></code>(5) profiles into the Linux kernel. </p>
 <p> AppArmor profiles restrict the operations available to processes. </p>
@@ -131,10 +131,10 @@ description: "apparmor_parser – loads AppArmor profiles into the kernel"
  auto - the # of cpus in the in the system
  x# - # * number of cpus</pre>
 <p>Eg.<br/>
-&nbsp;<wbr>&nbsp;-j8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;OR&nbsp;&#8211;jobs=8&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;allows for 8 parallel jobs<br/>
-&nbsp;<wbr>&nbsp;-jauto&nbsp;<wbr>&nbsp;OR&nbsp;&#8211;jobs=auto&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets the jobs to the&nbsp;#&nbsp;of cpus<br/>
-&nbsp;<wbr>&nbsp;-jx4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;OR&nbsp;&#8211;jobs=x4&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;sets the jobs to&nbsp;#&nbsp;of cpus&nbsp;*&nbsp;4<br/>
-&nbsp;<wbr>&nbsp;-jx1&nbsp;<wbr>&nbsp;<wbr>&nbsp;is equivalent to&nbsp;<wbr>&nbsp;<wbr>&nbsp;-jauto </p>
+&nbsp;&nbsp;-j8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;OR&nbsp;&#8211;jobs=8&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;allows for 8 parallel jobs<br/>
+&nbsp;&nbsp;-jauto&nbsp;&nbsp;OR&nbsp;&#8211;jobs=auto&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets the jobs to the&nbsp;#&nbsp;of cpus<br/>
+&nbsp;&nbsp;-jx4&nbsp;&nbsp;&nbsp;&nbsp;OR&nbsp;&#8211;jobs=x4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sets the jobs to&nbsp;#&nbsp;of cpus&nbsp;*&nbsp;4<br/>
+&nbsp;&nbsp;-jx1&nbsp;&nbsp;&nbsp;is equivalent to&nbsp;&nbsp;&nbsp;-jauto </p>
 <p> The default value is the number of cpus in the system. Note that if jobs is a positive integer number the &#8211;jobs-max parameter is automatically set to the same value.</p>
 <dt>&#8211;max-jobs n</dt>
 <dd>When &#8211;jobs is set to a scaling value (ie. auto or xN) the specify a hard cap on the value that can be specified by the &#8211;jobs flag. It takes the same set of options available to the &#8211;jobs option, and defaults to 8*cpus</dd>
@@ -154,13 +154,13 @@ description: "apparmor_parser – loads AppArmor profiles into the kernel"
 <p>An optional config file /etc/apparmor/parser.conf can be used to specify the default options for the parser, which then can be overridden using the command line options. </p>
 <p> The config file ignores leading whitespace and treats lines that begin with # as comments. Config options are specified one per line using the same format as the longform command line options (without the preceding &#8211;). </p>
 <p> Eg.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;#comment </p>
+&nbsp;&nbsp;&nbsp;&nbsp;#comment </p>
 <pre> optimize=no-expr-tree
  optimize=compress-fast</pre>
 <p>As with the command line some options accumulate and others override, ie. when there are conflicting versions of switch the last option is the one chosen. </p>
 <p> Eg.<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Optimize=no-minimize<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Optimize=minimize </p>
+&nbsp;&nbsp;&nbsp;&nbsp;Optimize=no-minimize<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Optimize=minimize </p>
 <p> would result in Optimize=minimize being set. </p>
 <p> The Include, Dump, and Optimize options accululate except for the inversion option (no-X vs. X), and a couple options that work by setting/clearing multiple options (compress-small). In that case the option will override the flags it sets but will may accumulate with others. </p>
 <p> All other options override previously set values.</p>

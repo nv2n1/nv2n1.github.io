@@ -13,8 +13,7 @@ description: "set_bit – Atomically set a bit in memory"
 <h2>Arguments</h2>
 <p><i>nr</i></p>
 <dl>
-<dd>
-</dd><dd>the bit to set</dd></dl>
+<dd>the bit to set</dd></dl>
 <p> <i>addr</i></p>
 <dl>
 <dd>the address to start counting from</dd></dl>

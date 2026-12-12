@@ -4,6 +4,7 @@ name: "withpricingengine"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-withpricingengine/"
+description: "QuantLib::MakeCapFloor - helper class"
 ---
 
 QuantLib::MakeCapFloor - helper class 

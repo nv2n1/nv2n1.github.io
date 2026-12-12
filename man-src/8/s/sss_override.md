@@ -17,13 +17,13 @@ description: "sss_override – create local overrides of user and group attribut
 <p> Overrides data are stored in the SSSD cache. If the cache is deleted, all local overrides are lost. Please note that after the first override is created using any of the following <i>user-add</i>, <i>group-add</i>, <i>user-import</i> or <i>group-import</i> command. SSSD needs to be restarted to take effect. <i>sss_override</i> prints message when a restart is required.</p>
 <h2>Available Commands</h2>
 <p>Argument <i>NAME</i> is the name of original object in all commands. It is not possible to override <i>uid</i> or <i>gid</i> to 0. </p>
-<p> <code>user-add</code> <i>NAME</i> [<code>-n,&#8211;name</code> NAME] [<code>-u,&#8211;uid</code> UID] [<code>-g,&#8211;gid</code> GID] [<code>-h,&#8211;home</code> HOME] [<code>-s,&#8211;shell</code> SHELL] [<code>-c,&#8211;gecos</code> GECOS] [<code>-x,&#8211;certificate</code> BASE64 ENCODED CERTIFICATE]</p>
+<p> <code>user-add</code> <i>NAME</i> [<code>-n,--name</code> NAME] [<code>-u,--uid</code> UID] [<code>-g,--gid</code> GID] [<code>-h,--home</code> HOME] [<code>-s,--shell</code> SHELL] [<code>-c,--gecos</code> GECOS] [<code>-x,--certificate</code> BASE64 ENCODED CERTIFICATE]</p>
 <dl>
 <dd>Override attributes of an user. Please be aware that calling this command will replace any previous override for the (NAMEd) user.</dd></dl>
 <p> <code>user-del</code> <i>NAME</i></p>
 <dl>
 <dd>Remove user overrides. However be aware that overridden attributes might be returned from memory cache. Please see SSSD option <i>memcache_timeout</i> for more details.</dd></dl>
-<p> <code>user-find</code> [<code>-d,&#8211;domain</code> DOMAIN]</p>
+<p> <code>user-find</code> [<code>-d,--domain</code> DOMAIN]</p>
 <dl>
 <dd>List all users with set overrides. If <i>DOMAIN</i> parameter is set, only users from the domain are listed.</dd></dl>
 <p> <code>user-show</code> <i>NAME</i></p>
@@ -40,13 +40,13 @@ description: "sss_override – create local overrides of user and group attribut
 <p> <code>user-export</code> <i>FILE</i></p>
 <dl>
 <dd>Export all overridden attributes and store them in <i>FILE</i>. See <i>user-import</i> for data format.</dd></dl>
-<p> <code>group-add</code> <i>NAME</i> [<code>-n,&#8211;name</code> NAME] [<code>-g,&#8211;gid</code> GID]</p>
+<p> <code>group-add</code> <i>NAME</i> [<code>-n,--name</code> NAME] [<code>-g,--gid</code> GID]</p>
 <dl>
 <dd>Override attributes of a group. Please be aware that calling this command will replace any previous override for the (NAMEd) group.</dd></dl>
 <p> <code>group-del</code> <i>NAME</i></p>
 <dl>
 <dd>Remove group overrides. However be aware that overridden attributes might be returned from memory cache. Please see SSSD option <i>memcache_timeout</i> for more details.</dd></dl>
-<p> <code>group-find</code> [<code>-d,&#8211;domain</code> DOMAIN]</p>
+<p> <code>group-find</code> [<code>-d,--domain</code> DOMAIN]</p>
 <dl>
 <dd>List all groups with set overrides. If <i>DOMAIN</i> parameter is set, only groups from the domain are listed.</dd></dl>
 <p> <code>group-show</code> <i>NAME</i></p>
@@ -65,7 +65,7 @@ description: "sss_override – create local overrides of user and group attribut
 <dd>Export all overridden attributes and store them in <i>FILE</i>. See <i>group-import</i> for data format.</dd></dl>
 <h2>Common Options</h2>
 <p>Those options are available with all commands. </p>
-<p> <code>&#8211;debug</code> <i>LEVEL</i></p>
+<p> <code>--debug</code> <i>LEVEL</i></p>
 <dl>
 <dd>SSSD supports two representations for specifying the debug level. The simplest is to specify a decimal value from 0-9, which represents enabling that level and all lower-level debug messages. The more comprehensive option is to specify a hexadecimal bitmask to enable or disable specific levels (such as if you wish to suppress a level). </dd>
 <p> Please note that each SSSD service logs into its own log file. Also please note that enabling &#8220;debug_level&#8221; in the &#8220;[sssd]&#8221; section only enables debugging just for the sssd process itself, not for the responder or provider processes. The &#8220;debug_level&#8221; parameter should be added to all sections that you wish to produce debug logs from. </p>
@@ -89,5 +89,5 @@ description: "sss_override – create local overrides of user and group attribut
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/8-sssd/">sssd</a></code>(8), <code><a href="/docs/linux/man/5-sssd-conf/">sssd.conf</a></code>(5), <code><a href="/docs/linux/man/5-sssd-ldap/">sssd-ldap</a></code>(5), <code><a href="/docs/linux/man/5-sssd-krb5/">sssd-krb5</a></code>(5), <code><a href="/docs/linux/man/5-sssd-simple/">sssd-simple</a></code>(5), <code><a href="/docs/linux/man/5-sssd-ipa/">sssd-ipa</a></code>(5), <code><a href="/docs/linux/man/5-sssd-ad/">sssd-ad</a></code>(5), <code><a href="/docs/linux/man/5-sssd-sudo/">sssd-sudo</a></code>(5),<code><a href="/docs/linux/man/8-sss_cache/">sss_cache</a></code>(8), <code><a href="/docs/linux/man/8-sss_debuglevel/">sss_debuglevel</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupadd/">sss_groupadd</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupdel/">sss_groupdel</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupshow/">sss_groupshow</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupmod/">sss_groupmod</a></code>(8), <code><a href="/docs/linux/man/8-sss_useradd/">sss_useradd</a></code>(8), <code><a href="/docs/linux/man/8-sss_userdel/">sss_userdel</a></code>(8), <code><a href="/docs/linux/man/8-sss_usermod/">sss_usermod</a></code>(8), <code><a href="/docs/linux/man/8-sss_obfuscate/">sss_obfuscate</a></code>(8), <code><a href="/docs/linux/man/8-sss_seed/">sss_seed</a></code>(8), <code><a href="/docs/linux/man/8-sssd_krb5_locator_plugin/">sssd_krb5_locator_plugin</a></code>(8), <code>sss_ssh_authorizedkeys</code>(8), <code>sss_ssh_knownhostsproxy</code>(8),<code><a href="/docs/linux/man/5-sssd-ifp/">sssd-ifp</a></code>(5),<code><a href="/docs/linux/man/8-pam_sss/">pam_sss</a></code>(8). <code><a href="/docs/linux/man/5-sss_rpcidmapd/">sss_rpcidmapd</a></code>(5)</p>
 <h2>Authors</h2>
-<p><code>The SSSD upstream &#8211; <a rel="nofollow" href="http://fedorahosted.org/sssd">http://fedorahosted.org/sssd</a></code></p>
+<p><code>The SSSD upstream -- <a rel="nofollow" href="http://fedorahosted.org/sssd">http://fedorahosted.org/sssd</a></code></p>
 </p>

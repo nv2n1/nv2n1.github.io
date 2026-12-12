@@ -4,6 +4,7 @@ name: "stdintegral"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdintegral/"
+description: "std::Integral - std::Integral"
 ---
 
 std::Integral - std::Integral
@@ -18,5 +19,5 @@ The concept Integral&lt;T&gt; is satisfied if and only if T is an integral type.
 <h2>See also</h2>
 
 is_integral checks if a type is an integral type 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

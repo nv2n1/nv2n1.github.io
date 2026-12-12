@@ -12,5 +12,5 @@ description: "Usage: – convert Keynote presentation into plain text"
 <h2>SYNOPSIS</h2>
 <p> <code>key2text</code> [<i>OPTION</i>] <i>&lt;KeyNote Document&gt; | &lt;KeyNote Directory&gt;</i></p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code> Shows this help message </p>
-<p> <code>&#8211;help</code> Shows this help message </p>
+<p> <code>--help</code> Shows this help message </p>
+<p> <code>--help</code> Shows this help message </p>

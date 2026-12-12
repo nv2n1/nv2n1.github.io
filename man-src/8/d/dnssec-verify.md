@@ -10,7 +10,7 @@ description: "dnssec-verify – DNSSEC zone verification tool"
 <p>dnssec-verify &#8211; DNSSEC zone verification tool</p>
 <h2>Synopsis</h2>
 <dl>
-<dt> <code>dnssec-verify</code> [<code>-c&nbsp;<wbr></code><i>class</i>] [<code>-E&nbsp;<wbr></code><i>engine</i>] [<code>-I&nbsp;<wbr></code><i>input-format</i>] [<code>-o&nbsp;<wbr></code><i>origin</i>] [<code>-v&nbsp;<wbr></code><i>level</i>] [<code>-x</code>] [<code>-z</code>] {zonefile}</dt></dl>
+<dt> <code>dnssec-verify</code> [<code>-c&nbsp;</code><i>class</i>] [<code>-E&nbsp;</code><i>engine</i>] [<code>-I&nbsp;</code><i>input-format</i>] [<code>-o&nbsp;</code><i>origin</i>] [<code>-v&nbsp;</code><i>level</i>] [<code>-x</code>] [<code>-z</code>] {zonefile}</dt></dl>
 <h2>Description</h2>
 <p><code>dnssec-verify</code></p>
 <dd>verifies that a zone is fully signed for each algorithm found in the DNSKEY RRset for the zone, and that the NSEC / NSEC3 chains are complete.</dd>

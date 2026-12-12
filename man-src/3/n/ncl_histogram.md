@@ -4,6 +4,7 @@ name: "ncl_histogram"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_histogram/"
+description: "Histogram - This utility is used to generate histograms. Histograms or bar charts are used to show the distribution of values in a like-sample dataset. The..."
 ---
 
 Histogram - This utility is used to generate histograms. Histograms or bar charts are used to show the distribution of values in a like-sample dataset. The individual values are sorted by size into a number of value ranges called class intervals. The number of samples out of the total which fall into a class interval are represented as a histogram bar height. The height of each histogram bar is proportional to the number of samples in that class interval. 
@@ -49,9 +50,9 @@ Histogram - This utility is used to generate histograms. Histograms or bar chart
 </dd><dt>HISTGR - WINDOW OPTION ERROR, RANGE IS 0. - 1.
 </dt><dd>The internal parameter options that define the part of the frame where the histogram is to be drawn have been entered incorrectly.
 </dd><dt>HSTOPC - UNDEFINED OPTION
-</dt><dd></dd><dt>HSTOPI - UNDEFINED OPTION
-</dt><dd></dd><dt>HSTOPL - UNDEFINED OPTION
-</dt><dd></dd><dt>HSTOPR - UNDEFINED OPTION
+</dt><dt>HSTOPI - UNDEFINED OPTION
+</dt><dt>HSTOPL - UNDEFINED OPTION
+</dt><dt>HSTOPR - UNDEFINED OPTION
 </dt><dd>Either an internal parameter name or value is incorrect. Check the spelling in the calls to whichever routine is cited.
 </dd><dt>HSTOPI - LCOL MUST EQUAL 8
 </dt><dd>The number of color indices input to HSTOPI cannot exceed 8.

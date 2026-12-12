@@ -4,6 +4,7 @@ name: "ncl_agsetr"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_agsetr/"
+description: "AGSETR - Allows a user program to store a real number as the value of a single parameter."
 ---
 
 AGSETR - Allows a user program to store a real number as the value of a single parameter. 

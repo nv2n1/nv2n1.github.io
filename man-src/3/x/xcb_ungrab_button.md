@@ -19,8 +19,7 @@ xcb_void_cookie_t xcb_ungrab_button(xcb_connection_t *conn, uint8_t button, xcb_
 <dt><i>button</i></dt>
 <dd>One of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>XCB_BUTTON_INDEX_ANY</i></dt>
 <dd>Any of the following (or none):</dd>
 <dt><i>XCB_BUTTON_INDEX_1</i></dt>

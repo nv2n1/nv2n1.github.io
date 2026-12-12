@@ -4,6 +4,7 @@ name: "stdfilesystemfile_statusoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdfilesystemfile_statusoperator/"
+description: "std::filesystem::file_status::operator= - std::filesystem::file_status::operator="
 ---
 
 std::filesystem::file_status::operator= - std::filesystem::file_status::operator=

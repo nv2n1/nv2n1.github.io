@@ -9,21 +9,21 @@ description: "grub-macbless – bless a mac file/directory"
 
 <p>grub-macbless &#8211; bless a mac file/directory</p>
 <h2>Synopsis</h2>
-<p><code>grub-macbless</code> [<i>,OPTION/</i>&#8230;] <i>,&#8211;ppc PATH|&#8211;x86 FILE/</i></p>
+<p><code>grub-macbless</code> [<i>OPTION</i>&#8230;] <i>&#8211;ppc PATH|&#8211;x86 FILE</i></p>
 <h2>Description</h2>
 <p>Mac-style bless on HFS or HFS+</p>
 <dl>
-<dt><code>-p</code>, <code>&#8211;ppc</code></dt>
+<dt><code>-p</code>, <code>--ppc</code></dt>
 <dd>bless for ppc-based macs</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd>print verbose messages.</dd>
-<dt><code>-x</code>, <code>&#8211;x86</code></dt>
+<dt><code>-x</code>, <code>--x86</code></dt>
 <dd>bless for x86-based macs</dd>
-<dt>-?, <code>&#8211;help</code></dt>
+<dt>-?, <code>--help</code></dt>
 <dd>give this help list</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd>give a short usage message</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd>print program version</dd></dl>
 <h2>Reporting Bugs</h2>
 <p>Report bugs to &lt;bug-grub [at] gnu.org&gt;.</p>

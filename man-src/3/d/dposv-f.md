@@ -28,7 +28,7 @@ description: "dposv.f –"
  where U is an upper triangular matrix and L is a lower triangular
  matrix. The factored form of A is then used to solve the system of
  equations A * X = B.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>UPLO</i> </dd>
@@ -71,7 +71,7 @@ description: "dposv.f –"
  &gt; 0: if INFO = i, the leading minor of order i of A is not
  positive definite, so the factorization could not be
  completed, and the solution has not been computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

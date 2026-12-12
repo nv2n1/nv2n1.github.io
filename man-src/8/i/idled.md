@@ -8,7 +8,7 @@ url: "/docs/linux/man/8-idled/"
 description: "idled – provide near real-time updates for IMAP IDLE"
 ---
 
-<p>&nbsp;<wbr>*</p>
+<p>&nbsp;*</p>
 
 <p>idled &#8211; provide near real-time updates for IMAP IDLE</p>
 <h2>Synopsis</h2>
@@ -23,6 +23,6 @@ description: "idled – provide near real-time updates for IMAP IDLE"
 <h2>Files</h2>
 <dl>
 <dt><code>/etc/imapd.conf</code></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/5-imapd-conf/">imapd.conf</a>(5)</code>, <code><a href="/docs/linux/man/8-cyrus-master/">cyrus-master</a>(8)</code> </p>

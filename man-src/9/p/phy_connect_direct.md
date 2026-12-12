@@ -4,6 +4,7 @@ name: "phy_connect_direct"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_connect_direct/"
+description: "phy_connect_direct - connect an ethernet device to a specific phy_device"
 ---
 
 phy_connect_direct - connect an ethernet device to a specific phy_device
@@ -15,7 +16,7 @@ phy_connect_direct - connect an ethernet device to a specific phy_device
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>the network device to connect</dd></dl>
+<dl><dd>the network device to connect</dd></dl>
  
 
  <i>phydev</i>

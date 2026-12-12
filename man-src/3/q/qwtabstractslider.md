@@ -141,28 +141,28 @@ description: "QwtAbstractSlider –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>Qt::Key_Left </dd>
-<p>&nbsp;<wbr>Add/Subtract&nbsp;<wbr><code>singleSteps()</code>&nbsp;<wbr>in direction to&nbsp;<wbr><code>lowerBound()</code>;</p>
+<p>&nbsp;Add/Subtract&nbsp;<code>singleSteps()</code>&nbsp;in direction to&nbsp;<code>lowerBound()</code>;</p>
 <dt>&bull;</dt>
 <dd>Qt::Key_Right </dd>
-<p>&nbsp;<wbr>Add/Subtract&nbsp;<wbr><code>singleSteps()</code>&nbsp;<wbr>in direction to&nbsp;<wbr><code>upperBound()</code>;</p>
+<p>&nbsp;Add/Subtract&nbsp;<code>singleSteps()</code>&nbsp;in direction to&nbsp;<code>upperBound()</code>;</p>
 <dt>&bull;</dt>
 <dd>Qt::Key_Down </dd>
-<p>&nbsp;<wbr>Subtract&nbsp;<wbr><code>singleSteps()</code>, when&nbsp;<wbr><code>invertedControls()</code>&nbsp;<wbr>is false</p>
+<p>&nbsp;Subtract&nbsp;<code>singleSteps()</code>, when&nbsp;<code>invertedControls()</code>&nbsp;is false</p>
 <dt>&bull;</dt>
 <dd>Qt::Key_Up </dd>
-<p>&nbsp;<wbr>Add&nbsp;<wbr><code>singleSteps()</code>, when&nbsp;<wbr><code>invertedControls()</code>&nbsp;<wbr>is false</p>
+<p>&nbsp;Add&nbsp;<code>singleSteps()</code>, when&nbsp;<code>invertedControls()</code>&nbsp;is false</p>
 <dt>&bull;</dt>
 <dd>Qt::Key_PageDown </dd>
-<p>&nbsp;<wbr>Subtract&nbsp;<wbr><code>pageSteps()</code>, when&nbsp;<wbr><code>invertedControls()</code>&nbsp;<wbr>is false</p>
+<p>&nbsp;Subtract&nbsp;<code>pageSteps()</code>, when&nbsp;<code>invertedControls()</code>&nbsp;is false</p>
 <dt>&bull;</dt>
 <dd>Qt::Key_PageUp </dd>
-<p>&nbsp;<wbr>Add&nbsp;<wbr><code>pageSteps()</code>, when&nbsp;<wbr><code>invertedControls()</code>&nbsp;<wbr>is false</p>
+<p>&nbsp;Add&nbsp;<code>pageSteps()</code>, when&nbsp;<code>invertedControls()</code>&nbsp;is false</p>
 <dt>&bull;</dt>
 <dd>Qt::Key_Home </dd>
-<p>&nbsp;<wbr>Set the value to the&nbsp;<wbr><code>minimum()</code></p>
+<p>&nbsp;Set the value to the&nbsp;<code>minimum()</code></p>
 <dt>&bull;</dt>
 <dd>Qt::Key_End </dd>
-<p>&nbsp;<wbr>Set the value to the&nbsp;<wbr><code>maximum()</code></dl>
+<p>&nbsp;Set the value to the&nbsp;<code>maximum()</code></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>event</i> Key event</dd></dl>

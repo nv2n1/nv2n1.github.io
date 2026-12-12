@@ -40,12 +40,9 @@ struct ibv_wc {
 <p> The attribute wc_flags describes the properties of the work completion. It is either 0 or the bitwise OR of one or more of the following flags: </p>
 <dl>
 <dt><code>IBV_WC_GRH </code> GRH is present (valid only for UD QPs)</dt>
-<dd>
-</dd><dt><code>IBV_WC_WITH_IMM </code> Immediate data value is valid</dt>
-<dd>
-</dd><dt><code>IBV_WC_WITH_INV </code> Invalidated RKey data value is valid (cannot be combined with IBV_WC_WITH_IMM)</dt>
-<dd>
-</dd><dt><code>IBV_WC_IP_CSUM_OK </code> TCP/UDP checksum over IPv4 and IPv4 header checksum are</dt>
+<dt><code>IBV_WC_WITH_IMM </code> Immediate data value is valid</dt>
+<dt><code>IBV_WC_WITH_INV </code> Invalidated RKey data value is valid (cannot be combined with IBV_WC_WITH_IMM)</dt>
+<dt><code>IBV_WC_IP_CSUM_OK </code> TCP/UDP checksum over IPv4 and IPv4 header checksum are</dt>
 <dd> verified. Valid only when <code>device_cap_flags</code> in device_attr indicates current QP is supported by checksum offload.</dd></dl>
 <p> Not all <i>wc</i> attributes are always valid. If the completion status is other than <code>IBV_WC_SUCCESS</code>, only the following attributes are valid: wr_id, status, qp_num, and vendor_err.</p>
 <h2>RETURN VALUE</h2>
@@ -59,5 +56,4 @@ struct ibv_wc {
 <h2>AUTHORS</h2>
 <dl>
 <dt>Dotan Barak &lt;dotanba [at] gmail.com&gt;</dt>
-<dd>
-</dd></dl>
+</dl>

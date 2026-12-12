@@ -52,8 +52,7 @@ void
 <p> <code>Tcl_GetRegExpFromObj</code>, <code>Tcl_RegExpExecObj</code>, and <code>Tcl_RegExpGetInfo</code> are object interfaces that provide the most direct control of Henry Spencer&#8217;s regular expression library. For users that need to modify compilation and execution options directly, it is recommended that you use these interfaces instead of calling the internal regexp functions. These interfaces handle the details of UTF to Unicode translations as well as providing improved performance through caching in the pattern and string objects. </p>
 <p> <code>Tcl_GetRegExpFromObj</code> attempts to return a compiled regular expression from the <i>patObj</i>. If the object does not already contain a compiled regular expression it will attempt to create one from the string in the object and assign it to the internal representation of the <i>patObj</i>. The return value of this function is of type <code>Tcl_RegExp</code>. The return value is a token for this compiled form, which can be used in subsequent calls to <code>Tcl_RegExpExecObj</code> or <code>Tcl_RegExpGetInfo</code>. If an error occurs while compiling the regular expression then <code>Tcl_GetRegExpFromObj</code> returns NULL and leaves an error message in the interpreter result. The regular expression token can be used as long as the internal representation of <i>patObj</i> refers to the compiled form. The <i>cflags</i> argument is a bit-wise OR of zero or more of the following flags that control the compilation of <i>patObj</i>:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>TCL_REG_ADVANCED</code></dt>
 <dd>Compile advanced regular expressions (&#8220;ARE&#8221;s). This mode corresponds to the normal regular expression syntax accepted by the Tcl <code>regexp</code> and <code>regsub</code> commands.</dd>
 <dt><code>TCL_REG_EXTENDED</code></dt>
@@ -80,8 +79,7 @@ void
 <p> Only one of <code>TCL_REG_EXTENDED</code>, <code>TCL_REG_ADVANCED</code>, <code>TCL_REG_BASIC</code>, and <code>TCL_REG_QUOTE</code> may be specified. </p>
 <p> <code>Tcl_RegExpExecObj</code> executes the regular expression pattern matcher. It returns 1 if <i>objPtr</i> contains a range of characters that match <i>regexp</i>, 0 if no match is found, and -1 if an error occurs. In the case of an error, <code>Tcl_RegExpExecObj</code> leaves an error message in the interpreter result. The <i>nmatches</i> value indicates to the matcher how many subexpressions are of interest. If <i>nmatches</i> is 0, then no subexpression match information is recorded, which may allow the matcher to make various optimizations. If the value is -1, then all of the subexpressions in the pattern are remembered. If the value is a positive integer, then only that number of subexpressions will be remembered. Matching begins at the specified Unicode character index given by <i>offset</i>. Unlike <code>Tcl_RegExpExec</code>, the behavior of anchors is not affected by the offset value. Instead the behavior of the anchors is explicitly controlled by the <i>eflags</i> argument, which is a bit-wise OR of zero or more of the following flags:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>TCL_REG_NOTBOL</code></dt>
 <dd>The starting character will not be treated as the beginning of a line or the beginning of the string, so &#8220;^&#8221; will not match there. Note that this flag has no effect on how &#8220;<code>\A</code>&#8221; matches.</dd>
 <dt><code>TCL_REG_NOTEOL</code></dt>

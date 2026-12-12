@@ -4,6 +4,7 @@ name: "rpc_bind_new_program"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_bind_new_program/"
+description: "rpc_bind_new_program - bind a new RPC program to an existing client"
 ---
 
 rpc_bind_new_program - bind a new RPC program to an existing client
@@ -15,7 +16,7 @@ rpc_bind_new_program - bind a new RPC program to an existing client
 <h2>Arguments</h2>
 
 <i>old</i>
-<dl><dd></dd><dd>old rpc_client</dd></dl>
+<dl><dd>old rpc_client</dd></dl>
  
 
  <i>program</i>

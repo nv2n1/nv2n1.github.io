@@ -5,6 +5,7 @@ name: "papi_native_avail"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-papi_native_avail/"
+description: "papi_native_avail - papi_native_avail utility. file native_avail.c"
 ---
 
 papi_native_avail - papi_native_avail utility. 

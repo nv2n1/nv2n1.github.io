@@ -4,6 +4,7 @@ name: "stdsystem"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdsystem/"
+description: "std::system - std::system"
 ---
 
 std::system - std::system
@@ -42,10 +43,10 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;total 16 
-&nbsp;<wbr>&nbsp;-rwxr-xr-x 1 2001 2000 8859 Sep 30 20:52 a.out 
-&nbsp;<wbr>&nbsp;-rw-rw-rw- 1 2001 2000 161 Sep 30 20:52 main.cpp 
-&nbsp;<wbr>&nbsp;-rw-r--r-- 1 2001 2000 0 Sep 30 20:52 test.txt
+&nbsp;&nbsp;total 16 
+&nbsp;&nbsp;-rwxr-xr-x 1 2001 2000 8859 Sep 30 20:52 a.out 
+&nbsp;&nbsp;-rw-rw-rw- 1 2001 2000 161 Sep 30 20:52 main.cpp 
+&nbsp;&nbsp;-rw-r--r-- 1 2001 2000 0 Sep 30 20:52 test.txt
 
 <h2>See also</h2>
 

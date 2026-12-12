@@ -18,8 +18,7 @@ description: "stgevc.f –"
 <p> <code>STGEVC</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  STGEVC computes some or all of the right and/or left eigenvectors of
  a pair of real matrices (S,P), where S is a quasi-triangular matrix
@@ -40,11 +39,10 @@ description: "stgevc.f –"
  factorization of a matrix pair (A,B), then Z*X and Q*Y
  are the matrices of right and left eigenvectors of (A,B).
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>SIDE</i> </dd>
+<dd> <i>SIDE</i> </dd>
 <pre>
           SIDE is CHARACTER*1
           = 'R': compute right eigenvectors only;
@@ -155,22 +153,19 @@ if HOWMNY<br/>
           &gt; 0:  the 2-by-2 block (INFO:INFO+1) does not have a complex
                 eigenvalue.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
   Allocation of workspace:
   ---------- -- ---------
@@ -214,7 +209,7 @@ if HOWMNY<br/>
           are adjacent to one another,
       whereas with the rowwise method, the elements accessed at a step are spaced LDS(and LDP) words apart.When finding left eigenvectors, the matrix in question is the transpose of the one in storage, so the rowwise method then actually accesses columns of A and B at each step, and so is the preferred method.
 </code></pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 295 of file stgevc.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

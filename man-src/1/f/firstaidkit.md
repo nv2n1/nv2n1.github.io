@@ -4,6 +4,7 @@ name: "firstaidkit"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-firstaidkit/"
+description: "firstaidkit(1) Linux manual page"
 ---
 
 <h2>NAME FirstAidKit</h2>

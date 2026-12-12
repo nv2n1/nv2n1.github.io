@@ -4,6 +4,7 @@ name: "stdbitsetto_ullong"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbitsetto_ullong/"
+description: "std::bitset<N>::to_ullong - std::bitset<N>::to_ullong"
 ---
 
 std::bitset&lt;N&gt;::to_ullong - std::bitset&lt;N&gt;::to_ullong
@@ -43,12 +44,12 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;0001001000110100010101100111100010011010101111001101111011110000 123456789abcdef0 
-&nbsp;<wbr>&nbsp;1110110111001011101010011000011101100101010000110010000100001111 edcba9876543210f
+&nbsp;&nbsp;0001001000110100010101100111100010011010101111001101111011110000 123456789abcdef0 
+&nbsp;&nbsp;1110110111001011101010011000011101100101010000110010000100001111 edcba9876543210f
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns a string representation of the data 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns a string representation of the data 
 to_string <i>(public member function)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;returns an unsigned long integer representation of the data 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;returns an unsigned long integer representation of the data 
 to_ulong <i>(public member function)</i> 

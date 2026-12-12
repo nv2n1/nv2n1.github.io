@@ -4,6 +4,7 @@ name: "stdios_baseopenmode"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdios_baseopenmode/"
+description: "std::ios_base::openmode - std::ios_base::openmode"
 ---
 
 std::ios_base::openmode - std::ios_base::openmode
@@ -33,7 +34,7 @@ ate seek to the end of stream immediately after open
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;opens a file and configures it as the associated character sequence 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;opens a file and configures it as the associated character sequence 
 open <i>(public member function of std::basic_filebuf&lt;CharT,Traits&gt;)</i> 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs a basic_stringbuf object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs a basic_stringbuf object 
 constructor <i>(public member function of std::basic_stringbuf&lt;CharT,Traits,Allocator&gt;)</i> 

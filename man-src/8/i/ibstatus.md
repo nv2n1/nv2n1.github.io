@@ -14,7 +14,7 @@ description: "IBSTATUS –"
 <h3>Description</h3>
 <p>ibstatus is a script which displays basic information obtained from the local IB driver. Output includes LID, SMLID, port state, link width active, and port physical state.</p>
 <h3>Options</h3>
-<p><code>-h, &#8211;help</code> show the usage message</p>
+<p><code>-h, --help</code> show the usage message</p>
 <dl>
 <dt><code>devname</code></dt>
 <dd>InfiniBand device name</dd>

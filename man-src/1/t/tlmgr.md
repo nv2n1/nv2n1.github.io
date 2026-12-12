@@ -21,8 +21,7 @@ description: "tlmgr – the native TeX Live Manager"
 <p> After successfully installing TeX Live, here are a few common operations with <tt>&quot;tlmgr&quot;</tt>:</p>
 <dl>
 <dt>&quot;tlmgr option repository ctan&quot;</dt>
-<dd>
-</dd><dt>&quot;tlmgr option repository <a rel="nofollow" href="https://mirror.ctan.org/systems/texlive/tlnet">https://mirror.ctan.org/systems/texlive/tlnet</a>&quot;</dt>
+<dt>&quot;tlmgr option repository <a rel="nofollow" href="https://mirror.ctan.org/systems/texlive/tlnet">https://mirror.ctan.org/systems/texlive/tlnet</a>&quot;</dt>
 <dd> Tell <tt>&quot;tlmgr&quot;</tt> to use a nearby CTAN mirror for future updates; useful if you installed TeX Live from the DVD image and want to have continuing updates. The two commands are equivalent; <tt>&quot;ctan&quot;</tt> is just an alias for the given url. </dd>
 <p> Caveat: <tt>&quot;mirror.ctan.org&quot;</tt> resolves to many different hosts, and they are not perfectly synchronized; we recommend updating only daily (at most), and not more often. You can choose a particular mirror if problems; the list of all CTAN mirrors with the status of each is at &lt;<a rel="nofollow" href="https://ctan.org/mirrors/mirmon">https://ctan.org/mirrors/mirmon</a>&gt;.</p>
 <dt>&quot;tlmgr update &#8211;list&quot;</dt>
@@ -35,7 +34,7 @@ description: "tlmgr – the native TeX Live Manager"
 <h2>OPTIONS</h2>
 <p> The following options to <tt>&quot;tlmgr&quot;</tt> are global options, not specific to any action. All options, whether global or action-specific, can be given anywhere on the command line, and in any order. The first non-option argument will be the main action. In all cases, <tt>&quot;--&quot;</tt><i>option</i> and <tt>&quot;-&quot;</tt><i>option</i> are equivalent, and an <tt>&quot;=&quot;</tt> is optional between an option name and its value.</p>
 <dl>
-<dt><code>&#8211;repository</code> <i>url|path</i></dt>
+<dt><code>--repository</code> <i>url|path</i></dt>
 <dd> Specify the package repository from which packages should be installed or updated, either a local directory or network location, as below. This overridesthe default package repository found in the installation&#8217;s TeX Live Package Database (a.k.a. the TLPDB, which is given entirely in the file <tt>&quot;tlpkg/texlive.tlpdb&quot;</tt>). </dd>
 <p> This <tt>&quot;--repository&quot;</tt> option changes the location only for the current run; to make a permanent change, use <tt>&quot;option repository&quot;</tt> (see the &#8220;option&#8221; action). </p>
 <p> As an example, you can choose a particular CTAN mirror with something like this: </p>
@@ -52,12 +51,10 @@ description: "tlmgr – the native TeX Live Manager"
 <dl>
 <dl>
 <dt>&quot;/some/local/dir&quot;</dt>
-<dd>
-</dd><dt>&quot;file:/some/local/dir&quot;</dt>
+<dt>&quot;file:/some/local/dir&quot;</dt>
 <dd> Equivalent ways of specifying a local directory.</dd>
 <dt>&quot;ctan&quot;</dt>
-<dd>
-</dd><dt>&quot;<a rel="nofollow" href="https://mirror.ctan.org/systems/texlive/tlnet">https://mirror.ctan.org/systems/texlive/tlnet</a>&quot;</dt>
+<dt>&quot;<a rel="nofollow" href="https://mirror.ctan.org/systems/texlive/tlnet">https://mirror.ctan.org/systems/texlive/tlnet</a>&quot;</dt>
 <dd> Pick a CTAN mirror automatically, trying for one that is both nearby and up-to-date. The chosen mirror is used for the entire download. The bare <tt>&quot;ctan&quot;</tt> is merely an alias for the full url. (See &lt;<a rel="nofollow" href="https://ctan.org">https://ctan.org</a>&gt; for more about CTAN and its mirrors.)</dd>
 <dt>&quot;<a rel="nofollow" href="http://server/path/to/tlnet">http://server/path/to/tlnet</a>&quot;</dt>
 <dd> Standard HTTP. If the (default) LWP method is used, persistent connections are supported. TL can also use <tt>&quot;curl&quot;</tt> or <tt>&quot;wget&quot;</tt> to do the downloads, or an arbitrary user-specified program, as described in the <tt>&quot;tlmgr&quot;</tt> documentation (&lt;<a rel="nofollow" href="https://tug.org/texlive/doc/tlmgr.html#ENVIRONMENT-VARIABLES">https://tug.org/texlive/doc/tlmgr.html#ENVIRONMENT-VARIABLES</a>&gt;).</dd>
@@ -66,17 +63,14 @@ description: "tlmgr – the native TeX Live Manager"
 <dt>&quot;<a href="ftp://server/path/to/tlnet">ftp://server/path/to/tlnet</a>&quot;</dt>
 <dd> If the (default) LWP method is used, persistent connections are supported.</dd>
 <dt>&quot;user [at] machine:/path/to/tlnet&quot;</dt>
-<dd>
-</dd><dt>&quot;<a href="scp://user@machine/path/to/tlnet">scp://user@machine/path/to/tlnet</a>&quot;</dt>
-<dd>
-</dd><dt>&quot;<a href="ssh://user@machine/path/to/tlnet">ssh://user@machine/path/to/tlnet</a>&quot;</dt>
+<dt>&quot;<a href="scp://user@machine/path/to/tlnet">scp://user@machine/path/to/tlnet</a>&quot;</dt>
+<dt>&quot;<a href="ssh://user@machine/path/to/tlnet">ssh://user@machine/path/to/tlnet</a>&quot;</dt>
 <dd> These forms are equivalent; they all use <tt>&quot;scp&quot;</tt> to transfer files. Using <tt>&quot;ssh-agent&quot;</tt> is recommended. (Info: &lt;<a rel="nofollow" href="https://en.wikipedia.org/wiki/OpenSSH">https://en.wikipedia.org/wiki/OpenSSH</a>&gt;, &lt;<a rel="nofollow" href="https://en.wikipedia.org/wiki/Ssh-agent">https://en.wikipedia.org/wiki/Ssh-agent</a>&gt;.)</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> If the repository is on the network, trailing <tt>&quot;/&quot;</tt> characters and/or trailing <tt>&quot;/tlpkg&quot;</tt> and/or <tt>&quot;/archive&quot;</tt> components are ignored.</dd></dl>
-<dt><code>&#8211;gui</code> [<i>action</i>]</dt>
+<dt><code>--gui</code> [<i>action</i>]</dt>
 <dd> Two notable GUI front-ends for <tt>&quot;tlmgr&quot;</tt>, <tt>&quot;tlshell&quot;</tt> and <tt>&quot;tlcockpit&quot;</tt>, are started up as separate programs; see their own documentation. </dd>
 <p> <tt>&quot;tlmgr&quot;</tt> itself has a graphical interface as well as the command line interface. You can give the option to invoke it, <tt>&quot;--gui&quot;</tt>, together with an action to be brought directly into the respective screen of the GUI. For example, running </p>
 <pre>
@@ -84,33 +78,32 @@ description: "tlmgr – the native TeX Live Manager"
 </pre>
 <p> starts you directly at the update screen. If no action is given, the GUI will be started at the main screen. See &#8220;GUI FOR TLMGR&#8221;. </p>
 <p> However, the native GUI requires Perl/TK, which is no longer included in TeX Live&#8217;s Perl distribution for Windows. You may find <tt>&quot;tlshell&quot;</tt> or <tt>&quot;tlcockpit&quot;</tt> easier to work with.</p>
-<dt><code>&#8211;gui-lang</code> <i>llcode</i></dt>
+<dt><code>--gui-lang</code> <i>llcode</i></dt>
 <dd> By default, the GUI tries to deduce your language from the environment (on Windows via the registry, on Unix via <tt>&quot;LC_MESSAGES&quot;</tt>). If that fails you can select a different language by giving this option with a language code (based on ISO 639-1). Currently supported (but not necessarily completely translated) are: English&nbsp;(en, default), Czech&nbsp;(cs), German&nbsp;(de), French&nbsp;(fr), Italian&nbsp;(it), Japanese&nbsp;(ja), Dutch&nbsp;(nl), Polish&nbsp;(pl), Brazilian Portuguese&nbsp;(pt_BR), Russian&nbsp;(ru), Slovak&nbsp;(sk), Slovenian&nbsp;(sl), Serbian&nbsp;(sr), Ukrainian&nbsp;(uk), Vietnamese&nbsp;(vi), simplified Chinese&nbsp;(zh_CN), and traditional Chinese&nbsp;(zh_TW). </dd>
 <p> tlshell shares its message catalog with tlmgr.</p>
-<dt><code>&#8211;command-logfile</code> <i>file</i></dt>
+<dt><code>--command-logfile</code> <i>file</i></dt>
 <dd> <tt>&quot;tlmgr&quot;</tt> logs the output of all programs invoked (mktexlr, mtxrun, fmtutil, updmap) to a separate log file, by default <tt>&quot;TEXMFSYSVAR/web2c/tlmgr-commands.log&quot;</tt>. This option allows you to specify a different file for the log.</dd>
-<dt><code>&#8211;debug-translation</code></dt>
+<dt><code>--debug-translation</code></dt>
 <dd> In GUI mode, this switch tells <tt>&quot;tlmgr&quot;</tt> to report any untranslated (or missing) messages to standard error. This can help translators to see what remains to be done.</dd>
-<dt><code>&#8211;machine-readable</code></dt>
+<dt><code>--machine-readable</code></dt>
 <dd> Instead of the normal output intended for human consumption, write (to standard output) a fixed format more suitable for machine parsing. See the &#8220;MACHINE-READABLE OUTPUT&#8221; section below.</dd>
-<dt><code>&#8211;no-execute-actions</code></dt>
+<dt><code>--no-execute-actions</code></dt>
 <dd> Suppress the execution of the execute actions as defined in the tlpsrc files. Documented only for completeness, as this is only useful in debugging.</dd>
-<dt><code>&#8211;package-logfile</code> <i>file</i></dt>
+<dt><code>--package-logfile</code> <i>file</i></dt>
 <dd> <tt>&quot;tlmgr&quot;</tt> logs all package actions (install, remove, update, failed updates, failed restores) to a separate log file, by default <tt>&quot;TEXMFSYSVAR/web2c/tlmgr.log&quot;</tt>. This option allows you to specify a different file for the log.</dd>
-<dt><code>&#8211;pause</code></dt>
+<dt><code>--pause</code></dt>
 <dd> This option makes <tt>&quot;tlmgr&quot;</tt> wait for user input before exiting. Useful on Windows to avoid disappearing command windows.</dd>
-<dt><code>&#8211;persistent-downloads</code></dt>
-<dd>
-</dd><dt><code>&#8211;no-persistent-downloads</code></dt>
+<dt><code>--persistent-downloads</code></dt>
+<dt><code>--no-persistent-downloads</code></dt>
 <dd> For network-based installations, this option (on by default) makes <tt>&quot;tlmgr&quot;</tt> try to set up a persistent connection (using the <tt>&quot;LWP&quot;</tt> Perl module). The idea is to open and reuse only one connection per session between your computer and the server, instead of initiating a new download for each package. </dd>
 <p> If this is not possible, <tt>&quot;tlmgr&quot;</tt> will fall back to using <tt>&quot;wget&quot;</tt>. To disable these persistent connections, use <tt>&quot;--no-persistent-downloads&quot;</tt>.</p>
-<dt><code>&#8211;pin-file</code></dt>
+<dt><code>--pin-file</code></dt>
 <dd> Change the pinning file location from <tt>&quot;TEXMFLOCAL/tlpkg/pinning.txt&quot;</tt> (see &#8220;Pinning&#8221; below). Documented only for completeness, as this is only useful in debugging.</dd>
-<dt><code>&#8211;usermode</code></dt>
+<dt><code>--usermode</code></dt>
 <dd> Activates user mode for this run of <tt>&quot;tlmgr&quot;</tt>; see &#8220;USER MODE&#8221; below.</dd>
-<dt><code>&#8211;usertree</code> <i>dir</i></dt>
+<dt><code>--usertree</code> <i>dir</i></dt>
 <dd> Uses <i>dir</i> for the tree in user mode; see &#8220;USER MODE&#8221; below.</dd>
-<dt><code>&#8211;verify-repo=[none|main|all]</code></dt>
+<dt><code>--verify-repo=[none|main|all]</code></dt>
 <dd> Defines the level of verification done: If <tt>&quot;none&quot;</tt> is specified, no verification whatsoever is done. If <tt>&quot;main&quot;</tt> is given and a working GnuPG (<tt>&quot;gpg&quot;</tt>) binary is available, all repositories are checked, but only the main repository is required to be signed. If <tt>&quot;all&quot;</tt> is given, then all repositories need to be signed. See &#8220;CRYPTOGRAPHIC VERIFICATION&#8221; below for details.</dd></dl>
 <p> The standard options for TeX Live programs are also accepted: <tt>&quot;--help/-h/-?&quot;</tt>, <tt>&quot;--version&quot;</tt>, <tt>&quot;-q&quot;</tt> (no informational messages), <tt>&quot;-v&quot;</tt> (debugging messages, can be repeated). For the details about these, see the <tt>&quot;TeXLive::TLUtils&quot;</tt> documentation. </p>
 <p> The <tt>&quot;--version&quot;</tt> option shows version information about the TeX Live release and about the <tt>&quot;tlmgr&quot;</tt> script itself. If <tt>&quot;-v&quot;</tt> is also given, revision number for the loaded TeX Live Perl modules are shown, too.</p>
@@ -122,21 +115,20 @@ description: "tlmgr – the native TeX Live Manager"
 <p> If <tt>&quot;-v&quot;</tt> has been given the revisions of the used modules are reported, too.</p>
 <h3>backup</h3>
 <dl>
-<dt><code>backup [</code>option<code>&#8230;] &#8211;all</code></dt>
-<dd>
-</dd><dt><code>backup [</code>option<code>&#8230;] </code>pkg<code>&#8230;</code></dt>
+<dt><code>backup [</code>option<code>&#8230;] --all</code></dt>
+<dt><code>backup [</code>option<code>&#8230;] </code>pkg<code>&#8230;</code></dt>
 <dd> If the <tt>&quot;--clean&quot;</tt> option is not specified, this action makes a backup of the given packages, or all packages given <tt>&quot;--all&quot;</tt>. These backups are saved to the value of the <tt>&quot;--backupdir&quot;</tt> option, if that is an existing and writable directory. If <tt>&quot;--backupdir&quot;</tt> is not given, the <tt>&quot;backupdir&quot;</tt> option setting in the TLPDB is used, if present. If both are missing, no backups are made. (The installer sets <tt>&quot;backupdir&quot;</tt> to <tt>&quot;.../tlpkg/backups&quot;</tt>, under the TL root installation directory, so it is usually defined; see the &#8220;option&#8221; description for more information.) </dd>
 <p> If the <tt>&quot;--clean&quot;</tt> option is specified, backups are pruned (removed) instead of saved. The optional integer value <i>N</i> may be specified to set the number of backups that will be retained when cleaning. If <tt>&quot;N&quot;</tt> is not given, the value of the <tt>&quot;autobackup&quot;</tt> option is used. If both are missing, an error is issued. For more details of backup pruning, see the <tt>&quot;option&quot;</tt> action. </p>
 <p> Options:</p>
 <dl>
 <dl>
-<dt><code>&#8211;backupdir</code> <i>directory</i></dt>
+<dt><code>--backupdir</code> <i>directory</i></dt>
 <dd> Overrides the <tt>&quot;backupdir&quot;</tt> option setting in the TLPDB. The <i>directory</i> argument is required and must specify an existing, writable directory where backups are to be placed.</dd>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> If <tt>&quot;--clean&quot;</tt> is not specified, make a backup of all packages in the TeX Live installation; this will take quite a lot of space and time. If <tt>&quot;--clean&quot;</tt> is specified, all packages are pruned.</dd>
-<dt><code>&#8211;clean</code>[=<i>N</i>]</dt>
+<dt><code>--clean</code>[=<i>N</i>]</dt>
 <dd> Instead of making backups, prune the backup directory of old backups, as explained above. The optional integer argument <i>N</i> overrides the <tt>&quot;autobackup&quot;</tt> option set in the TLPDB. You must use <tt>&quot;--all&quot;</tt> or a list of packages together with this option, as desired.</dd>
-<dt><code>&#8211;dry-run</code></dt>
+<dt><code>--dry-run</code></dt>
 <dd> Nothing is actually backed up or removed; instead, the actions to be performed are written to the terminal.</dd></dl>
 </dl>
 <dl>
@@ -161,26 +153,22 @@ description: "tlmgr – the native TeX Live Manager"
 <dl>
 <dl>
 <dt>&#8211; all items in &quot;TEXMFDBS&quot; have the &quot;!!&quot; prefix.</dt>
-<dd>
-</dd><dt>&#8211; all items in &quot;TEXMFBDS&quot; have an &quot;ls-R&quot; file (if they exist at all).</dt>
-<dd>
-</dd><dt>&#8211; all items in &quot;TEXMF&quot; with &quot;!!&quot; are listed in &quot;TEXMFDBS&quot;.</dt>
-<dd>
-</dd><dt>&#8211; all items in &quot;TEXMF&quot; with an &quot;ls-R&quot; file are listed in &quot;TEXMFDBS&quot;.</dt>
-<dd></dd></dl>
+<dt>&#8211; all items in &quot;TEXMFBDS&quot; have an &quot;ls-R&quot; file (if they exist at all).</dt>
+<dt>&#8211; all items in &quot;TEXMF&quot; with &quot;!!&quot; are listed in &quot;TEXMFDBS&quot;.</dt>
+<dt>&#8211; all items in &quot;TEXMF&quot; with an &quot;ls-R&quot; file are listed in &quot;TEXMFDBS&quot;.</dt>
+</dl>
 </dl>
 <dl>
 </dl>
 </dl>
 <p> Options:</p>
 <dl>
-<dt><code>&#8211;use-svn</code></dt>
+<dt><code>--use-svn</code></dt>
 <dd> Use the output of <tt>&quot;svn status&quot;</tt> instead of listing the files; for checking the TL development repository. (This is run nightly.)</dd></dl>
 <h3>conf</h3>
 <dl>
-<dt><code>conf [texmf|tlmgr|updmap [&#8211;conffile </code>file<code>] [&#8211;delete] [</code>key<code> [</code>value<code>]]]</code></dt>
-<dd>
-</dd><dt><code>conf auxtrees [&#8211;conffile </code>file<code>] [show|add|remove] [</code>value<code>]</code></dt>
+<dt><code>conf [texmf|tlmgr|updmap [--conffile </code>file<code>] [--delete] [</code>key<code> [</code>value<code>]]]</code></dt>
+<dt><code>conf auxtrees [--conffile </code>file<code>] [show|add|remove] [</code>value<code>]</code></dt>
 <dd> With only <tt>&quot;conf&quot;</tt>, show general configuration information for TeX Live, including active configuration files, path settings, and more. This is like running <tt>&quot;texconfig conf&quot;</tt>, but works on all supported platforms. </dd>
 <p> With one of <tt>&quot;conf texmf&quot;</tt>, <tt>&quot;conf tlmgr&quot;</tt>, or <tt>&quot;conf updmap&quot;</tt>, shows all key/value pairs (i.e., all settings) as saved in <tt>&quot;ROOT/texmf.cnf&quot;</tt>, the user-specific <tt>&quot;tlmgr&quot;</tt> configuration file (see below), or the first found (via <tt>&quot;kpsewhich&quot;</tt>) <tt>&quot;updmap.cfg&quot;</tt> file, respectively. </p>
 <p> If <i>key</i> is given in addition, shows the value of only that <i>key</i> in the respective file. If option <i>&#8211;delete</i> is also given, the value in the given configuration file is entirely removed (not just commented out). </p>
@@ -201,11 +189,11 @@ description: "tlmgr – the native TeX Live Manager"
 <p> Dump complete local or remote TLPDB to standard output, as-is. The output is analogous to the <tt>&quot;--machine-readable&quot;</tt> output; see &#8220;MACHINE-READABLE OUTPUT&#8221; section. </p>
 <p> Options:</p>
 <dl>
-<dt><code>&#8211;local</code></dt>
+<dt><code>--local</code></dt>
 <dd> Dump the local TLPDB.</dd>
-<dt><code>&#8211;remote</code></dt>
+<dt><code>--remote</code></dt>
 <dd> Dump the remote TLPDB.</dd>
-<dt><code>&#8211;json</code></dt>
+<dt><code>--json</code></dt>
 <dd> Instead of dumping the actual content, the database is dumped as JSON. For the format of JSON output see <tt>&quot;tlpkg/doc/JSON-formats.txt&quot;</tt>, format definition <tt>&quot;TLPDB&quot;</tt>.</dd></dl>
 <p> Exactly one of <tt>&quot;--local&quot;</tt> and <tt>&quot;--remote&quot;</tt> must be given. </p>
 <p> In either case, the first line of the output specifies the repository location, in this format: </p>
@@ -217,13 +205,10 @@ description: "tlmgr – the native TeX Live Manager"
 <h3>generate</h3>
 <dl>
 <dt><code>generate [</code>option<code>&#8230;] language</code></dt>
-<dd>
-</dd><dt><code>generate [</code>option<code>&#8230;] language.dat</code></dt>
-<dd>
-</dd><dt><code>generate [</code>option<code>&#8230;] language.def</code></dt>
-<dd>
-</dd><dt><code>generate [</code>option<code>&#8230;] language.dat.lua</code></dt>
-<dd></dd></dl>
+<dt><code>generate [</code>option<code>&#8230;] language.dat</code></dt>
+<dt><code>generate [</code>option<code>&#8230;] language.def</code></dt>
+<dt><code>generate [</code>option<code>&#8230;] language.dat.lua</code></dt>
+</dl>
 <p> The <tt>&quot;generate&quot;</tt> action overwrites any manual changes made in the respective files: it recreates them from scratch based on the information of the installed packages, plus local adaptions. The TeX Live installer and <tt>&quot;tlmgr&quot;</tt> routinely call <tt>&quot;generate&quot;</tt> for all of these files. </p>
 <p> For managing your own fonts, please read the <tt>&quot;updmap --help&quot;</tt> information and/or &lt;<a rel="nofollow" href="https://tug.org/fonts/fontinstall.html">https://tug.org/fonts/fontinstall.html</a>&gt;. </p>
 <p> For managing your own formats, please read the <tt>&quot;fmtutil --help&quot;</tt> information. </p>
@@ -245,11 +230,11 @@ description: "tlmgr – the native TeX Live Manager"
 <p> The form <tt>&quot;generate language&quot;</tt> recreates all three files <tt>&quot;language.dat&quot;</tt>, <tt>&quot;language.def&quot;</tt>, and <tt>&quot;language.dat.lua&quot;</tt>, while the forms with an extension recreates only that given language file. </p>
 <p> Options:</p>
 <dl>
-<dt><code>&#8211;dest</code> <i>output_file</i></dt>
+<dt><code>--dest</code> <i>output_file</i></dt>
 <dd> specifies the output file (defaults to the respective location in <tt>&quot;TEXMFSYSVAR&quot;</tt>). If <tt>&quot;--dest&quot;</tt> is given to <tt>&quot;generate language&quot;</tt>, it serves as a basename onto which <tt>&quot;.dat&quot;</tt> will be appended for the name of the <tt>&quot;language.dat&quot;</tt> output file, <tt>&quot;.def&quot;</tt> will be appended to the value for the name of the <tt>&quot;language.def&quot;</tt> output file, and <tt>&quot;.dat.lua&quot;</tt> to the name of the <tt>&quot;language.dat.lua&quot;</tt> file. (This is just to avoid overwriting; if you want a specific name for each output file, we recommend invoking <tt>&quot;tlmgr&quot;</tt> twice.)</dd>
-<dt><code>&#8211;localcfg</code> <i>local_conf_file</i></dt>
+<dt><code>--localcfg</code> <i>local_conf_file</i></dt>
 <dd> specifies the (optional) local additions (defaults to the respective location in <tt>&quot;TEXMFLOCAL&quot;</tt>).</dd>
-<dt><code>&#8211;rebuild-sys</code></dt>
+<dt><code>--rebuild-sys</code></dt>
 <dd> tells <tt>&quot;tlmgr&quot;</tt> to run necessary programs after config files have been regenerated. These are: <tt>&quot;fmtutil-sys --all&quot;</tt> after <tt>&quot;generate fmtutil&quot;</tt>, <tt>&quot;fmtutil-sys --byhyphen .../language.dat&quot;</tt> after <tt>&quot;generate language.dat&quot;</tt>, and <tt>&quot;fmtutil-sys --byhyphen .../language.def&quot;</tt> after <tt>&quot;generate language.def&quot;</tt>. </dd>
 <p> These subsequent calls cause the newly-generated files to actually take effect. This is not done by default since those calls are lengthy processes and one might want to made several related changes in succession before invoking these programs.</dl>
 <p> The respective locations are as follows: </p>
@@ -263,10 +248,8 @@ description: "tlmgr – the native TeX Live Manager"
 <h3>info</h3>
 <dl>
 <dt><code>info [</code>option<code>&#8230;] </code>pkg<code>&#8230;</code></dt>
-<dd>
-</dd><dt><code>info [</code>option<code>&#8230;] collections</code></dt>
-<dd>
-</dd><dt><code>info [</code>option<code>&#8230;] schemes</code></dt>
+<dt><code>info [</code>option<code>&#8230;] collections</code></dt>
+<dt><code>info [</code>option<code>&#8230;] schemes</code></dt>
 <dd> With no argument, lists all packages available at the package repository, prefixing those already installed with <tt>&quot;i&quot;</tt>. </dd>
 <p> With the single word <tt>&quot;collections&quot;</tt> or <tt>&quot;schemes&quot;</tt> as the argument, lists the request type instead of all packages. </p>
 <p> With any other arguments, display information about <i>pkg</i>: the name, category, short and long description, sizes, installation status, and TeX Live revision number. If <i>pkg</i> is not locally installed, searches in the remote installation source. </p>
@@ -277,18 +260,18 @@ description: "tlmgr – the native TeX Live Manager"
 <p> Options:</p>
 <dl>
 <dl>
-<dt><code>&#8211;list</code></dt>
+<dt><code>--list</code></dt>
 <dd> If the option <tt>&quot;--list&quot;</tt> is given with a package, the list of contained files is also shown, including those for platform-specific dependencies. When given with schemes and collections, <tt>&quot;--list&quot;</tt> outputs their dependencies in a similar way.</dd>
-<dt><code>&#8211;only-installed</code></dt>
+<dt><code>--only-installed</code></dt>
 <dd> If this option is given, the installation source will not be used; only locally installed packages, collections, or schemes are listed.</dd>
-<dt><code>&#8211;only-remote</code></dt>
+<dt><code>--only-remote</code></dt>
 <dd> Only list packages from the remote repository. Useful when checking what is available in a remote repository using <tt>&quot;tlmgr --repo ... --only-remote info&quot;</tt>. Note that <tt>&quot;--only-installed&quot;</tt> and <tt>&quot;--only-remote&quot;</tt> cannot both be specified.</dd>
-<dt><code>&#8211;data </code>&quot;item1,item2,&#8230;&quot;</dt>
+<dt><code>--data </code>&quot;item1,item2,&#8230;&quot;</dt>
 <dd> If the option <tt>&quot;--data&quot;</tt> is given, its argument must be a comma or colon separated list of field names from: <tt>&quot;name&quot;</tt>, <tt>&quot;category&quot;</tt>, <tt>&quot;localrev&quot;</tt>, <tt>&quot;remoterev&quot;</tt>, <tt>&quot;shortdesc&quot;</tt>, <tt>&quot;longdesc&quot;</tt>, <tt>&quot;installed&quot;</tt>, <tt>&quot;size&quot;</tt>, <tt>&quot;relocatable&quot;</tt>, <tt>&quot;depends&quot;</tt>, <tt>&quot;cat-version&quot;</tt>, <tt>&quot;cat-date&quot;</tt>, <tt>&quot;cat-license&quot;</tt>, plus various <tt>&quot;cat-contact-*&quot;</tt> fields (see below). </dd>
 <p> The <tt>&quot;cat-*&quot;</tt> fields all come from the TeX Catalogue (&lt;<a rel="nofollow" href="https://ctan.org/pkg/catalogue">https://ctan.org/pkg/catalogue</a>&gt;). For each, there are two more variants with prefix <tt>&quot;l&quot;</tt> and <tt>&quot;r&quot;</tt>, e.g., <tt>&quot;lcat-version&quot;</tt> and <tt>&quot;rcat-version&quot;</tt>, which indicate the local and remote information, respectively. The variants without <tt>&quot;l&quot;</tt> and <tt>&quot;r&quot;</tt> show the most current one, which is normally the remote value. </p>
 <p> The requested packages&#8217; information is listed in CSV format, one package per line, and the column information is given by the <tt>&quot;itemN&quot;</tt>. The <tt>&quot;depends&quot;</tt> column contains the names of all the dependencies separated by <tt>&quot;:&quot;</tt> characters. </p>
 <p> At this writing, the <tt>&quot;cat-contact-*&quot;</tt> fields include: <tt>&quot;home&quot;</tt>, <tt>&quot;repository&quot;</tt>, <tt>&quot;support&quot;</tt>, <tt>&quot;bugs&quot;</tt>, <tt>&quot;announce&quot;</tt>, <tt>&quot;development&quot;</tt>. Each may be empty or a url value. A brief description is on the CTAN upload page for new packages: &lt;<a rel="nofollow" href="https://ctan.org/upload">https://ctan.org/upload</a>&gt;.</p>
-<dt><code>&#8211;json</code></dt>
+<dt><code>--json</code></dt>
 <dd> In case <tt>&quot;--json&quot;</tt> is specified, the output is a JSON encoded array where each array element is the JSON representation of a single <tt>&quot;TLPOBJ&quot;</tt> but with additional information. For details see <tt>&quot;tlpkg/doc/JSON-formats.txt&quot;</tt>, format definition: <tt>&quot;TLPOBJINFO&quot;</tt>. If both <tt>&quot;--json&quot;</tt> and <tt>&quot;--data&quot;</tt> are given, <tt>&quot;--json&quot;</tt> takes precedence.</dd></dl>
 </dl>
 <dl>
@@ -300,22 +283,21 @@ description: "tlmgr – the native TeX Live Manager"
 <p> Install each <i>pkg</i> given on the command line, if it is not already installed. It does not touch existing packages; see the <tt>&quot;update&quot;</tt> action for how to get the latest version of a package. </p>
 <p> By default this also installs all packages on which the given <i>pkg</i>s are dependent. Options:</p>
 <dl>
-<dt><code>&#8211;dry-run</code></dt>
+<dt><code>--dry-run</code></dt>
 <dd> Nothing is actually installed; instead, the actions to be performed are written to the terminal.</dd>
-<dt><code>&#8211;file</code></dt>
+<dt><code>--file</code></dt>
 <dd> Instead of fetching a package from the installation repository, use the package files given on the command line. These files must be standard TeX Live package files (with contained tlpobj file).</dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd> If updates to <tt>&quot;tlmgr&quot;</tt> itself (or other parts of the basic infrastructure) are present, <tt>&quot;tlmgr&quot;</tt> will bail out and not perform the installation unless this option is given. Not recommended.</dd>
-<dt><code>&#8211;no-depends</code></dt>
+<dt><code>--no-depends</code></dt>
 <dd> Do not install dependencies. (By default, installing a package ensures that all dependencies of this package are fulfilled.)</dd>
-<dt><code>&#8211;no-depends-at-all</code></dt>
+<dt><code>--no-depends-at-all</code></dt>
 <dd> Normally, when you install a package which ships binary files the respective binary package will also be installed. That is, for a package <tt>&quot;foo&quot;</tt>, the package <tt>&quot;foo.i386-linux&quot;</tt> will also be installed on an <tt>&quot;i386-linux&quot;</tt> system. This option suppresses this behavior, and also implies <tt>&quot;--no-depends&quot;</tt>. Don&#8217;t use it unless you are sure of what you are doing.</dd>
-<dt><code>&#8211;reinstall</code></dt>
+<dt><code>--reinstall</code></dt>
 <dd> Reinstall a package (including dependencies for collections) even if it already seems to be installed (i.e, is present in the TLPDB). This is useful to recover from accidental removal of files in the hierarchy. </dd>
 <p> When re-installing, only dependencies on normal packages are followed (i.e., not those of category Scheme or Collection).</p>
-<dt><code>&#8211;with-doc</code></dt>
-<dd>
-</dd><dt><code>&#8211;with-src</code></dt>
+<dt><code>--with-doc</code></dt>
+<dt><code>--with-src</code></dt>
 <dd> While not recommended, the <tt>&quot;install-tl&quot;</tt> program provides an option to omit installation of all documentation and/or source files. (By default, everything is installed.) After such an installation, you may find that you want the documentation or source files for a given package after all. You can get them by using these options in conjunction with <tt>&quot;--reinstall&quot;</tt>, as in (using the <tt>&quot;fontspec&quot;</tt> package as the example): </dd>
 <pre>
   tlmgr install --reinstall --with-doc --with-src fontspec
@@ -325,10 +307,8 @@ description: "tlmgr – the native TeX Live Manager"
 <h3>key</h3>
 <dl>
 <dt><code>key list</code></dt>
-<dd>
-</dd><dt><code>key add </code>file</dt>
-<dd>
-</dd><dt><code>key remove </code>keyid</dt>
+<dt><code>key add </code>file</dt>
+<dt><code>key remove </code>keyid</dt>
 <dd> The action <tt>&quot;key&quot;</tt> allows listing, adding and removing additional GPG keys to the set of trusted keys, that is, those that are used to verify the TeX Live databases. </dd>
 <p> With the <tt>&quot;list&quot;</tt> argument, <tt>&quot;key&quot;</tt> lists all keys. </p>
 <p> The <tt>&quot;add&quot;</tt> argument requires another argument, either a filename or <tt>&quot;-&quot;</tt> for stdin, from which the key is added. The key is added to the local keyring <tt>&quot;GNUPGHOME/repository-keys.gpg&quot;</tt>, which is normally <tt>&quot;tlpkg/gpg/repository-keys.gpg&quot;</tt>. </p>
@@ -337,12 +317,10 @@ description: "tlmgr – the native TeX Live Manager"
 <p> Synonym for &#8220;info&#8221;.</p>
 <h3>option</h3>
 <dl>
-<dt><code>option [&#8211;json] [show]</code></dt>
-<dd>
-</dd><dt><code>option [&#8211;json] showall|help</code></dt>
-<dd>
-</dd><dt><code>option </code>key<code> [</code>value<code>]</code></dt>
-<dd></dd></dl>
+<dt><code>option [--json] [show]</code></dt>
+<dt><code>option [--json] showall|help</code></dt>
+<dt><code>option </code>key<code> [</code>value<code>]</code></dt>
+</dl>
 <p> The first form, <tt>&quot;show&quot;</tt>, shows the global TeX Live settings currently saved in the TLPDB with a short description and the <tt>&quot;key&quot;</tt> used for changing it in parentheses. </p>
 <p> The second form, <tt>&quot;showall&quot;</tt>, is similar, but also shows options which can be defined but are not currently set to any value (<tt>&quot;help&quot;</tt> is a synonym). </p>
 <p> Both <tt>&quot;show...&quot;</tt> forms take an option <tt>&quot;--json&quot;</tt>, which dumps the option information in JSON format. In this case, both forms dump the same data. For the format of the JSON output see <tt>&quot;tlpkg/doc/JSON-formats.txt&quot;</tt>, format definition <tt>&quot;TLOPTION&quot;</tt>. </p>
@@ -383,11 +361,9 @@ description: "tlmgr – the native TeX Live Manager"
 <h3>paper</h3>
 <dl>
 <dt><code>paper [a4|letter]</code></dt>
-<dd>
-</dd><dt><code>&lt;[xdvi|pdftex|dvips|dvipdfmx|context|psutils] paper [</code>papersize<code>|&#8211;list]</code>&gt;</dt>
-<dd>
-</dd><dt><code>paper &#8211;json</code></dt>
-<dd></dd></dl>
+<dt><code>&lt;[xdvi|pdftex|dvips|dvipdfmx|context|psutils] paper [</code>papersize<code>|--list]</code>&gt;</dt>
+<dt><code>paper --json</code></dt>
+</dl>
 <p> With no arguments (<tt>&quot;tlmgr paper&quot;</tt>), shows the default paper size setting for all known programs. </p>
 <p> With one argument (e.g., <tt>&quot;tlmgr paper a4&quot;</tt>), sets the default for all known programs to that paper size. </p>
 <p> With a program given as the first argument and no paper size specified (e.g., <tt>&quot;tlmgr dvips paper&quot;</tt>), shows the default paper size for that program. </p>
@@ -397,9 +373,8 @@ description: "tlmgr – the native TeX Live Manager"
 <p> Incidentally, this syntax of having a specific program name before the <tt>&quot;paper&quot;</tt> keyword is unusual. It is inherited from the longstanding <tt>&quot;texconfig&quot;</tt> script, which supports other configuration settings for some programs, notably <tt>&quot;dvips&quot;</tt>. <tt>&quot;tlmgr&quot;</tt> does not support those extra settings.</p>
 <h3>path</h3>
 <dl>
-<dt><code>path [&#8211;w32mode=user|admin] add</code></dt>
-<dd>
-</dd><dt><code>path [&#8211;w32mode=user|admin] remove</code></dt>
+<dt><code>path [--w32mode=user|admin] add</code></dt>
+<dt><code>path [--w32mode=user|admin] remove</code></dt>
 <dd> On Unix, adds or removes symlinks for executables, man pages, and info pages in the system directories specified by the respective options (see the &#8220;option&#8221; description above). Does not change any initialization files, either system or personal. Furthermore, any executables added or removed by future updates are not taken care of automatically; this command must be rerun as needed. </dd>
 <p> On Windows, the registry part where the binary directory is added or removed is determined in the following way: </p>
 <p> If the user has admin rights, and the option <tt>&quot;--w32mode&quot;</tt> is not given, the setting <i>w32_multi_user</i> determines the location (i.e., if it is on then the system path, otherwise the user path is changed). </p>
@@ -420,10 +395,8 @@ description: "tlmgr – the native TeX Live Manager"
 <h3>platform</h3>
 <dl>
 <dt><code>platform list|add|remove </code>platform<code>&#8230;</code></dt>
-<dd>
-</dd><dt><code>platform set </code>platform</dt>
-<dd>
-</dd><dt><code>platform set auto</code></dt>
+<dt><code>platform set </code>platform</dt>
+<dt><code>platform set auto</code></dt>
 <dd> <tt>&quot;platform list&quot;</tt> lists the TeX Live names of all the platforms (a.k.a. architectures), (<tt>&quot;i386-linux&quot;</tt>, &#8230;) available at the package repository. </dd>
 <p> <tt>&quot;platform add&quot;</tt> <i>platform</i>&#8230; adds the executables for each given platform <i>platform</i> to the installation from the repository. </p>
 <p> <tt>&quot;platform remove&quot;</tt> <i>platform</i>&#8230; removes the executables for each given platform <i>platform</i> from the installation, but keeps the currently running platform in any case. </p>
@@ -434,7 +407,7 @@ description: "tlmgr – the native TeX Live Manager"
 <p> Options:</p>
 <dl>
 <dl>
-<dt><code>&#8211;dry-run</code></dt>
+<dt><code>--dry-run</code></dt>
 <dd> Nothing is actually installed; instead, the actions to be performed are written to the terminal.</dd></dl>
 </dl>
 <dl>
@@ -443,17 +416,16 @@ description: "tlmgr – the native TeX Live Manager"
 <h3>postaction</h3>
 <dl>
 <dt><code>postaction [</code>option<code>&#8230;] install [shortcut|fileassoc|script] [</code>pkg<code>&#8230;]</code></dt>
-<dd>
-</dd><dt><code>postaction [</code>option<code>&#8230;] remove [shortcut|fileassoc|script] [</code>pkg<code>&#8230;]</code></dt>
+<dt><code>postaction [</code>option<code>&#8230;] remove [shortcut|fileassoc|script] [</code>pkg<code>&#8230;]</code></dt>
 <dd> Carry out the postaction <tt>&quot;shortcut&quot;</tt>, <tt>&quot;fileassoc&quot;</tt>, or <tt>&quot;script&quot;</tt> given as the second required argument in install or remove mode (which is the first required argument), for either the packages given on the command line, or for all if <tt>&quot;--all&quot;</tt> is given. </dd>
 <p> Options:</p>
 <dl>
 <dl>
-<dt><code>&#8211;w32mode=[user|admin]</code></dt>
+<dt><code>--w32mode=[user|admin]</code></dt>
 <dd> If the option <tt>&quot;--w32mode&quot;</tt> is given the value <tt>&quot;user&quot;</tt>, all actions will only be carried out in the user-accessible parts of the registry/filesystem, while the value <tt>&quot;admin&quot;</tt> selects the system-wide parts of the registry for the file associations. If you do not have enough permissions, using <tt>&quot;--w32mode=admin&quot;</tt> will not succeed.</dd>
-<dt><code>&#8211;fileassocmode=[1|2]</code></dt>
+<dt><code>--fileassocmode=[1|2]</code></dt>
 <dd> <tt>&quot;--fileassocmode&quot;</tt> specifies the action for file associations. If it is set to 1 (the default), only new associations are added; if it is set to 2, all associations are set to the TeX Live programs. (See also <tt>&quot;option fileassocs&quot;</tt>.)</dd>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> Carry out the postactions for all packages</dd></dl>
 </dl>
 <dl>
@@ -466,36 +438,30 @@ description: "tlmgr – the native TeX Live Manager"
 <h3>remove [<i>option</i>&#8230;] <i>pkg</i>&#8230;</h3>
 <p> Remove each <i>pkg</i> specified. Removing a collection removes all package dependencies (unless <tt>&quot;--no-depends&quot;</tt> is specified), but not any collection dependencies of that collection. However, when removing a package, dependencies are never removed. Options:</p>
 <dl>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> Uninstalls all of TeX Live, asking for confirmation unless <tt>&quot;--force&quot;</tt> is also specified.</dd>
-<dt><code>&#8211;backup</code></dt>
-<dd>
-</dd><dt><code>&#8211;backupdir</code> <i>directory</i></dt>
+<dt><code>--backup</code></dt>
+<dt><code>--backupdir</code> <i>directory</i></dt>
 <dd> These options behave just as with the update action (q.v.), except they apply to making backups of packages before they are removed. The default is to make such a backup, that is, to save a copy of packages before removal. </dd>
 <p> The &#8220;restore&#8221; action explains how to restore from a backup.</p>
-<dt><code>&#8211;no-depends</code></dt>
+<dt><code>--no-depends</code></dt>
 <dd> Do not remove dependent packages.</dd>
-<dt><code>&#8211;no-depends-at-all</code></dt>
+<dt><code>--no-depends-at-all</code></dt>
 <dd> See above under install (and beware).</dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd> By default, removal of a package or collection that is a dependency of another collection or scheme is not allowed. With this option, the package will be removed unconditionally. Use with care. </dd>
 <p> A package that has been removed using the <tt>&quot;--force&quot;</tt> option because it is still listed in an installed collection or scheme will not be updated, and will be mentioned as <tt>&quot;forcibly removed&quot;</tt> in the output of <tt>&quot;tlmgr update --list&quot;</tt>.</p>
-<dt><code>&#8211;dry-run</code></dt>
+<dt><code>--dry-run</code></dt>
 <dd> Nothing is actually removed; instead, the actions to be performed are written to the terminal.</dd></dl>
 <p> Except with <tt>&quot;--all&quot;</tt>, this <tt>&quot;remove&quot;</tt> action does not automatically remove symlinks to executables from system directories; you need to run <tt>&quot;tlmgr path remove&quot;</tt> (&#8220;path&#8221;) yourself if you remove an individual package with a symlink in a system directory.</p>
 <h3>repository</h3>
 <dl>
 <dt><code>repository list</code></dt>
-<dd>
-</dd><dt><code>repository list </code>path|url|tag</dt>
-<dd>
-</dd><dt><code>repository add </code>path<code> [</code>tag<code>]</code></dt>
-<dd>
-</dd><dt><code>repository remove </code>path|tag</dt>
-<dd>
-</dd><dt><code>repository set </code>path<code>[#</code>tag<code>] [</code>path<code>[#</code>tag<code>] &#8230;]</code></dt>
-<dd>
-</dd><dt><code>repository status</code></dt>
+<dt><code>repository list </code>path|url|tag</dt>
+<dt><code>repository add </code>path<code> [</code>tag<code>]</code></dt>
+<dt><code>repository remove </code>path|tag</dt>
+<dt><code>repository set </code>path<code>[#</code>tag<code>] [</code>path<code>[#</code>tag<code>] &#8230;]</code></dt>
+<dt><code>repository status</code></dt>
 <dd> This action manages the list of repositories. See MULTIPLE REPOSITORIES below for detailed explanations. </dd>
 <p> The first form, <tt>&quot;repository list&quot;</tt>, lists all configured repositories and the respective tags if set. If a path, url, or tag is given after the <tt>&quot;list&quot;</tt> keyword, it is interpreted as the source from which to initialize a TL database and lists the contained packages. This can also be an otherwise-unused repository, either local or remote. If the option <tt>&quot;--with-platforms&quot;</tt> is specified in addition, for each package the available platforms (if any) are also listed. </p>
 <p> The form <tt>&quot;repository add&quot;</tt> adds a repository (optionally attaching a tag) to the list of repositories, while <tt>&quot;repository remove&quot;</tt> removes a repository, either by full path/url, or by tag. </p>
@@ -509,16 +475,14 @@ description: "tlmgr – the native TeX Live Manager"
 <p> = a textual description of the verification status, as the last field extending to the end of line.</dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> That is, in normal (not machine-readable) output, the third field (numeric verification status) is not present. </p>
 <p> In all cases, one of the repositories must be tagged as <tt>&quot;main&quot;</tt>; otherwise, all operations will fail!</dd></dl>
 </dl>
 <h3>restore</h3>
 <dl>
 <dt><code>restore [</code>option<code>&#8230;] </code>pkg<code> [</code>rev<code>]</code></dt>
-<dd>
-</dd><dt><code>restore [</code>option<code>&#8230;] &#8211;all</code></dt>
+<dt><code>restore [</code>option<code>&#8230;] --all</code></dt>
 <dd> Restore a package from a previously-made backup. </dd>
 <p> If <tt>&quot;--all&quot;</tt> is given, try to restore the latest revision of all package backups found in the backup directory. </p>
 <p> Otherwise, if neither <i>pkg</i> nor <i>rev</i> are given, list the available backup revisions for all packages. With <i>pkg</i> given but no <i>rev</i>, list all available backup revisions of <i>pkg</i>. </p>
@@ -527,15 +491,15 @@ description: "tlmgr – the native TeX Live Manager"
 <p> Options:</p>
 <dl>
 <dl>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> Try to restore the latest revision of all package backups found in the backup directory. Additional non-option arguments (like <i>pkg</i>) are not allowed.</dd>
-<dt><code>&#8211;backupdir</code> <i>directory</i></dt>
+<dt><code>--backupdir</code> <i>directory</i></dt>
 <dd> Specify the directory where the backups are to be found. If not given it will be taken from the configuration setting in the TLPDB.</dd>
-<dt><code>&#8211;dry-run</code></dt>
+<dt><code>--dry-run</code></dt>
 <dd> Nothing is actually restored; instead, the actions to be performed are written to the terminal.</dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd> Don&#8217;t ask questions.</dd>
-<dt><code>&#8211;json</code></dt>
+<dt><code>--json</code></dt>
 <dd> When listing backups, the option <tt>&quot;--json&quot;</tt> turn on JSON output. The format is an array of JSON objects (<tt>&quot;name&quot;</tt>, <tt>&quot;rev&quot;</tt>, <tt>&quot;date&quot;</tt>). For details see <tt>&quot;tlpkg/doc/JSON-formats.txt&quot;</tt>, format definition: <tt>&quot;TLBACKUPS&quot;</tt>. If both <tt>&quot;--json&quot;</tt> and <tt>&quot;--data&quot;</tt> are given, <tt>&quot;--json&quot;</tt> takes precedence.</dd></dl>
 </dl>
 <dl>
@@ -544,21 +508,19 @@ description: "tlmgr – the native TeX Live Manager"
 <h3>search</h3>
 <dl>
 <dt><code>search [</code>option<code>&#8230;] </code>what</dt>
-<dd>
-</dd><dt><code>search [</code>option<code>&#8230;] &#8211;file </code>what</dt>
-<dd>
-</dd><dt><code>search [</code>option<code>&#8230;] &#8211;all </code>what</dt>
+<dt><code>search [</code>option<code>&#8230;] --file </code>what</dt>
+<dt><code>search [</code>option<code>&#8230;] --all </code>what</dt>
 <dd> By default, search the names, short descriptions, and long descriptions of all locally installed packages for the argument <i>what</i>, interpreted as a (Perl) regular expression. </dd>
 <p> Options:</p>
 <dl>
 <dl>
-<dt><code>&#8211;file</code></dt>
+<dt><code>--file</code></dt>
 <dd> List all filenames containing <i>what</i>.</dd>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> Search everything: package names, descriptions and filenames.</dd>
-<dt><code>&#8211;global</code></dt>
+<dt><code>--global</code></dt>
 <dd> Search the TeX Live Database of the installation medium, instead of the local installation.</dd>
-<dt><code>&#8211;word</code></dt>
+<dt><code>--word</code></dt>
 <dd> Restrict the search of package names and descriptions (but not filenames) to match only full words. For example, searching for <tt>&quot;table&quot;</tt> with this option will not output packages containing the word <tt>&quot;tables&quot;</tt> (unless they also contain the word <tt>&quot;table&quot;</tt> on its own).</dd></dl>
 </dl>
 <dl>
@@ -593,7 +555,7 @@ description: "tlmgr – the native TeX Live Manager"
 <h3>update [<i>option</i>&#8230;] [<i>pkg</i>&#8230;]</h3>
 <p> Updates the packages given as arguments to the latest version available at the installation source. Either <tt>&quot;--all&quot;</tt> or at least one <i>pkg</i> name must be specified. Options:</p>
 <dl>
-<dt><code>&#8211;all</code></dt>
+<dt><code>--all</code></dt>
 <dd> Update all installed packages except for <tt>&quot;tlmgr&quot;</tt> itself. If updates to <tt>&quot;tlmgr&quot;</tt> itself are present, this gives an error, unless also the option <tt>&quot;--force&quot;</tt> or <tt>&quot;--self&quot;</tt> is given. (See below.) </dd>
 <p> In addition to updating the installed packages, during the update of a collection the local installation is (by default) synchronized to the status of the collection on the server, for both additions and removals. </p>
 <p> This means that if a package has been removed on the server (and thus has also been removed from the respective collection), <tt>&quot;tlmgr&quot;</tt> will remove the package in the local installation. This is called &#8220;auto-remove&#8221; and is announced as such when using the option <tt>&quot;--list&quot;</tt>. This auto-removal can be suppressed using the option <tt>&quot;--no-auto-remove&quot;</tt> (not recommended, see option description). </p>
@@ -601,7 +563,7 @@ description: "tlmgr – the native TeX Live Manager"
 <p> An exception to the collection dependency checks (including the auto-installation of packages just mentioned) are those that have been &#8220;forcibly removed&#8221; by you, that is, you called <tt>&quot;tlmgr remove --force&quot;</tt> on them. (See the <tt>&quot;remove&quot;</tt> action documentation.) To reinstall any such forcibly removed packages use <tt>&quot;--reinstall-forcibly-removed&quot;</tt>. </p>
 <p> To reiterate: automatic removals and additions are entirely determined by comparison of collections. Thus, if you manually install an individual package <tt>&quot;foo&quot;</tt> which is later removed from the server, <tt>&quot;tlmgr&quot;</tt> will not notice and will not remove it locally. (It has to be this way, without major rearchitecture work, because the tlpdb does not record the repository from which packages come from.) </p>
 <p> If you want to exclude some packages from the current update run (e.g., due to a slow link), see the <tt>&quot;--exclude&quot;</tt> option below.</p>
-<dt><code>&#8211;self</code></dt>
+<dt><code>--self</code></dt>
 <dd> Update <tt>&quot;tlmgr&quot;</tt> itself (that is, the infrastructure packages) if updates to it are present. On Windows this includes updates to the private Perl interpreter shipped inside TeX Live. </dd>
 <p> If this option is given together with either <tt>&quot;--all&quot;</tt> or a list of packages, then <tt>&quot;tlmgr&quot;</tt> will be updated first and, if this update succeeds, the new version will be restarted to complete the rest of the updates. </p>
 <p> In short: </p>
@@ -612,11 +574,11 @@ tlmgr update-- self #update infrastructure only
     not *infrastructure
 #... this last at your own risk, not recommended !
 </code></pre>
-<dt><code>&#8211;dry-run</code></dt>
+<dt><code>--dry-run</code></dt>
 <dd> Nothing is actually installed; instead, the actions to be performed are written to the terminal. This is a more detailed report than <tt>&quot;--list&quot;</tt>.</dd>
-<dt><code>&#8211;list</code> [<i>pkg</i>]</dt>
+<dt><code>--list</code> [<i>pkg</i>]</dt>
 <dd> Concisely list the packages which would be updated, newly installed, or removed, without actually changing anything. If <tt>&quot;--all&quot;</tt> is also given, all available updates are listed. If <tt>&quot;--self&quot;</tt> is given, but not <tt>&quot;--all&quot;</tt>, only updates to the critical packages (tlmgr, texlive infrastructure, perl on Windows, etc.) are listed. If neither <tt>&quot;--all&quot;</tt> nor <tt>&quot;--self&quot;</tt> is given, and in addition no <i>pkg</i> is given, then <tt>&quot;--all&quot;</tt> is assumed (thus, <tt>&quot;tlmgr update --list&quot;</tt> is the same as <tt>&quot;tlmgr update --list --all&quot;</tt>). If neither <tt>&quot;--all&quot;</tt> nor <tt>&quot;--self&quot;</tt> is given, but specific package names are given, those packages are checked for updates.</dd>
-<dt><code>&#8211;exclude</code> <i>pkg</i></dt>
+<dt><code>--exclude</code> <i>pkg</i></dt>
 <dd> Exclude <i>pkg</i> from the update process. If this option is given more than once, its arguments accumulate. </dd>
 <p> An argument <i>pkg</i> excludes both the package <i>pkg</i> itself and all its related platform-specific packages <i>pkg.ARCH</i>. For example, </p>
 <pre>
@@ -625,9 +587,9 @@ tlmgr update-- self #update infrastructure only
 <p> will not update <tt>&quot;a2ping&quot;</tt>, <tt>&quot;a2ping.i386-linux&quot;</tt>, or any other <tt>&quot;a2ping.&quot;</tt><i></i><i>ARCH</i><i></i> package. </p>
 <p> If this option specifies a package that would otherwise be a candidate for auto-installation, auto-removal, or reinstallation of a forcibly removed package, <tt>&quot;tlmgr&quot;</tt> quits with an error message. Excludes are not supported in these circumstances. </p>
 <p> This option can also be set permanently in the tlmgr config file with the key <tt>&quot;update-exclude&quot;</tt>.</p>
-<dt><code>&#8211;no-auto-remove</code> [<i>pkg</i>&#8230;]</dt>
+<dt><code>--no-auto-remove</code> [<i>pkg</i>&#8230;]</dt>
 <dd> By default, <tt>&quot;tlmgr&quot;</tt> tries to remove packages in an existing collection which have disappeared on the server, as described above under <tt>&quot;--all&quot;</tt>. This option prevents such removals, either for all packages (with <tt>&quot;--all&quot;</tt>), or for just the given <i>pkg</i> names. This can lead to an inconsistent TeX installation, since packages are not infrequently renamed or replaced by their authors. Therefore this is not recommended.</dd>
-<dt><code>&#8211;no-auto-install</code> [<i>pkg</i>&#8230;]</dt>
+<dt><code>--no-auto-install</code> [<i>pkg</i>&#8230;]</dt>
 <dd> Under normal circumstances <tt>&quot;tlmgr&quot;</tt> will install packages which are new on the server, as described above under <tt>&quot;--all&quot;</tt>. This option prevents any such automatic installation, either for all packages (with <tt>&quot;--all&quot;</tt>), or the given <i>pkg</i> names. </dd>
 <p> Furthermore, after the <tt>&quot;tlmgr&quot;</tt> run using this has finished, the packages that would have been auto-installed <i>will be considered as forcibly removed</i>. So, if <tt>&quot;foobar&quot;</tt> is the only new package on the server, then </p>
 <pre>
@@ -639,24 +601,23 @@ tlmgr update-- self #update infrastructure only
   tlmgr remove --force foobar
 </pre>
 <p> Again, since packages are sometimes renamed or replaced, using this option is not recommended.</p>
-<dt><code>&#8211;reinstall-forcibly-removed</code></dt>
+<dt><code>--reinstall-forcibly-removed</code></dt>
 <dd> Under normal circumstances <tt>&quot;tlmgr&quot;</tt> will not install packages that have been forcibly removed by the user; that is, removed with <tt>&quot;remove --force&quot;</tt>, or whose installation was prohibited by <tt>&quot;--no-auto-install&quot;</tt> during an earlier update. </dd>
 <p> This option makes <tt>&quot;tlmgr&quot;</tt> ignore the forcible removals and re-install all such packages. This can be used to completely synchronize an installation with the server&#8217;s idea of what is available: </p>
 <pre>
   tlmgr update --reinstall-forcibly-removed --all
 </pre>
-<dt><code>&#8211;backup</code></dt>
-<dd>
-</dd><dt><code>&#8211;backupdir</code> <i>directory</i></dt>
+<dt><code>--backup</code></dt>
+<dt><code>--backupdir</code> <i>directory</i></dt>
 <dd> These two options control the creation of backups of packages <i>before</i> updating; that is, backing up packages as currently installed. If neither option is given, no backup will made. If <tt>&quot;--backupdir&quot;</tt> is given and specifies a writable directory then a backup will be made in that location. If only <tt>&quot;--backup&quot;</tt> is given, then a backup will be made to the directory previously set via the &#8220;option&#8221; action (see below). If both are given then a backup will be made to the specified <i>directory</i>. </dd>
 <p> You can also set options via the &#8220;option&#8221; action to automatically make backups for all packages, and/or keep only a certain number of backups. </p>
 <p> <tt>&quot;tlmgr&quot;</tt> always makes a temporary backup when updating packages, in case of download or other failure during an update. In contrast, the purpose of this <tt>&quot;--backup&quot;</tt> option is to save a persistent backup in case the actual <i>content</i> of the update causes problems, e.g., introduces an TeX incompatibility. </p>
 <p> The &#8220;restore&#8221; action explains how to restore from a backup.</p>
-<dt><code>&#8211;no-depends</code></dt>
+<dt><code>--no-depends</code></dt>
 <dd> If you call for updating a package normally all depending packages will also be checked for updates and updated if necessary. This switch suppresses this behavior.</dd>
-<dt><code>&#8211;no-depends-at-all</code></dt>
+<dt><code>--no-depends-at-all</code></dt>
 <dd> See above under install (and beware).</dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd> Force update of normal packages, without updating <tt>&quot;tlmgr&quot;</tt> itself (unless the <tt>&quot;--self&quot;</tt> option is also given). Not recommended. </dd>
 <p> Also, <tt>&quot;update --list&quot;</tt> is still performed regardless of this option.</dl>
 <p> If the package on the server is older than the package already installed (e.g., if the selected mirror is out of date), <tt>&quot;tlmgr&quot;</tt> does not downgrade. Also, packages for uninstalled platforms are not installed. </p>
@@ -673,23 +634,15 @@ tlmgr update-- self #update infrastructure only
 <p> The allowed keys are:</p>
 <dl>
 <dt>&quot;auto-remove&quot;, value 0 or 1 (default 1), same as command-line option.</dt>
-<dd>
-</dd><dt>&quot;gui-expertmode&quot;, value 0 or 1 (default 1). This switches between the full GUI and a simplified GUI with only the most common settings.</dt>
-<dd>
-</dd><dt>&quot;gui-lang&quot; <i>llcode</i>, with a language code value as with the command-line option.</dt>
-<dd>
-</dd><dt>&quot;no-checksums&quot;, value 0 or 1 (default 0, see below).</dt>
-<dd>
-</dd><dt>&quot;persistent-downloads&quot;, value 0 or 1 (default 1), same as command-line option.</dt>
-<dd>
-</dd><dt>&quot;require-verification&quot;, value 0 or 1 (default 0), same as command-line option.</dt>
-<dd>
-</dd><dt>&quot;tkfontscale&quot;, value any float. Controls the scaling of fonts in the Tk based frontends.</dt>
-<dd>
-</dd><dt>&quot;update-exclude&quot;, value: comma-separated list of packages (no space allowed). Same as the command line option &quot;&#8211;exclude&quot; for the action &quot;update&quot;.</dt>
-<dd>
-</dd><dt>&quot;verify-downloads&quot;, value 0 or 1 (default 1), same as command-line option.</dt>
-<dd></dd></dl>
+<dt>&quot;gui-expertmode&quot;, value 0 or 1 (default 1). This switches between the full GUI and a simplified GUI with only the most common settings.</dt>
+<dt>&quot;gui-lang&quot; <i>llcode</i>, with a language code value as with the command-line option.</dt>
+<dt>&quot;no-checksums&quot;, value 0 or 1 (default 0, see below).</dt>
+<dt>&quot;persistent-downloads&quot;, value 0 or 1 (default 1), same as command-line option.</dt>
+<dt>&quot;require-verification&quot;, value 0 or 1 (default 0), same as command-line option.</dt>
+<dt>&quot;tkfontscale&quot;, value any float. Controls the scaling of fonts in the Tk based frontends.</dt>
+<dt>&quot;update-exclude&quot;, value: comma-separated list of packages (no space allowed). Same as the command line option &quot;&#8211;exclude&quot; for the action &quot;update&quot;.</dt>
+<dt>&quot;verify-downloads&quot;, value 0 or 1 (default 1), same as command-line option.</dt>
+</dl>
 <p> The system-wide config file can contain one additional key:</p>
 <dl>
 <dt>&quot;allowed-actions&quot; <i>action1</i> [,<i>action</i>,&#8230;] The value is a comma-separated list of &quot;tlmgr&quot; actions which are allowed to be executed when &quot;tlmgr&quot; is invoked in system mode (that is, without &quot;&#8211;usermode&quot;).</dt>
@@ -938,14 +891,11 @@ tlmgr update-- self #update infrastructure only
 <dd> If xz is available (either from the system or TL) and working, use that.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> lz4 and gzip are faster in creating tlmgr&#8217;s local backups, hence they are preferred. The unconditional use of xz for the tlnet containers is unaffected, to minimize download sizes.</dd></dl>
 <dt>&quot;TEXLIVE_DOWNLOADER&quot;</dt>
-<dd>
-</dd><dt>&quot;TL_DOWNLOAD_PROGRAM&quot;</dt>
-<dd>
-</dd><dt>&quot;TL_DOWNLOAD_ARGS&quot;</dt>
+<dt>&quot;TL_DOWNLOAD_PROGRAM&quot;</dt>
+<dt>&quot;TL_DOWNLOAD_ARGS&quot;</dt>
 <dd> These options allow selecting different download programs then the ones automatically selected by the installer. The order of selection is:</dd>
 <dl>
 <dl>
@@ -961,8 +911,7 @@ tlmgr update-- self #update infrastructure only
 <dd> If wget is available (either from the system or TL) and working, use that.</dd></dl>
 </dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> TL provides <tt>&quot;wget&quot;</tt> binaries for platforms where necessary, so some download method should always be available.</dd></dl>
 <dt>&quot;TEXLIVE_PREFER_OWN&quot;</dt>
 <dd> By default, compression and download programs provided by the system, i.e., found along <tt>&quot;PATH&quot;</tt> are preferred over those shipped with TeX Live. </dd>

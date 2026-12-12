@@ -17,7 +17,7 @@ description: "entertainer – Media Center for the GNOME/Xfce Desktop"
 <h2>OPTIONS</h2>
 <p> These programs follow the usual GNU command line syntax, with long options starting with two dashes (&quot;-&quot;). A summary of options is included below.</p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of options.</dd></dl>
 <h2>AUTHORS</h2>
 <p> <code>entertainer</code> was originally written by Lauri Taimila &lt;lauri [at] taimila.com&gt; and is now maintained by the Entertainer Developers &lt;entertainer-dev [at] lists.ironlionsoftware.com&gt;. </p>

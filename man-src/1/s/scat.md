@@ -23,7 +23,7 @@ description: "scat – Find catalog stars in a square or circle on the sky"
 <dd> Reference catalog (gsc(=HST GSC), ua2(=USNO-A2.0), TMC(=2MASS Point Source Catalog), gsc2(=GSC II), ub1(=USNO-B1.0), local file, etc.)</dd>
 <dt><code>-d</code></dt>
 <dd>
-&nbsp;<wbr>Output RA and Dec in degrees instead of hh:mm:ss dd:mm:ss</dd>
+&nbsp;Output RA and Dec in degrees instead of hh:mm:ss dd:mm:ss</dd>
 <dt><code>-e</code></dt>
 <dd> Output ecliptic coordinates</dd>
 <dt><code>-f</code></dt>

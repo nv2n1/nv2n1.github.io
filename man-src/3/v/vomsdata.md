@@ -66,39 +66,39 @@ Data Fields</code></pre>
 <h2>Member Function Documentation</h2>
 <h3>void vomsdata::AddTarget (std::stringtarget)</h3>
 <p>Adds a target to the AC. </p>
-<pre> <br>
+<pre> <br/>
 aram target The target to be added. it should be a FQDN.</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>bool vomsdata::Contact (std::stringhostname, intport, std::stringservsubject, std::stringcommand)</h3>
 <p>Contacts a VOMS server to get a certificate </p>
 <pre> It is the equivalent of the voms_proxy_init command, but 
  without the --include functionality.
- <br>
+ <br/>
 aram hostname FQDN of the VOMS server
- <br>
+ <br/>
 aram port the port on which the VOMS server is listening
- <br>
+ <br/>
 aram servsubject the subject of the server's certificate
- <br>
+ <br/>
 aram command the command sent to the server
  eturn failure (F) or success (T)</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>bool vomsdata::Contact (std::stringhostname, intport, std::stringservsubject, std::stringcommand, inttimeout)</h3>
 <p>Contacts a VOMS server to get a certificate </p>
 <pre> It is the equivalent of the voms_proxy_init command, but 
  without the --include functionality.
- <br>
+ <br/>
 aram hostname FQDN of the VOMS server
- <br>
+ <br/>
 aram port the port on which the VOMS server is listening
- <br>
+ <br/>
 aram servsubject the subject of the server's certificate
- <br>
+ <br/>
 aram command the command sent to the server
- <br>
+ <br/>
 aram timeout Timeout for server connections in seconds
  eturn failure (F) or success (T)</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>bool vomsdata::ContactRaw (std::stringhostname, intport, std::stringservsubject, std::stringcommand, std::string &amp;raw, int &amp;version)</h3>
 <p>Same as Contact, however it does not start the verification process, and the message receviedfrom the server is not parsed. </p>
 <p> <code>Parameters:</code></p>
@@ -131,7 +131,7 @@ aram timeout Timeout for server connections in seconds
 <p>Get the default data extension from those present in the pseudo certificate</p>
 <h3>std::string vomsdata::ErrorMessage (void)</h3>
 <pre> Gets a textual description of the error.</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Returns:</code></p>
 <dl>
 <dd>A string containg the error message.</dd></dl>
@@ -194,9 +194,9 @@ aram timeout Timeout for server connections in seconds
 <p>Sets up the ordering of the results. </p>
 <pre> Defines the ordering of the data returned by Contact(). Results are
  ordered in the same order as the calls to this function.
- <br>
+ <br/>
 aram att The attribute to be ordered.</pre>
-<p>&nbsp;<wbr></p>
+<p>&nbsp;</p>
 <h3>void vomsdata::ResetOrder (void)</h3>
 <p>Resets the ordering.</p>
 <h3>void vomsdata::ResetTargets (void)</h3>
@@ -213,7 +213,7 @@ aram att The attribute to be ordered.</pre>
 <dd>failure (F) or success (T)</dd></dl>
 <h3>bool vomsdata::Retrieve (X509_EXTENSION *ext)</h3>
 <pre> Gets VOMS information from the given extension</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>ext</i> The extension to parse.</dd></dl>
@@ -232,7 +232,7 @@ aram att The attribute to be ordered.</pre>
 <p> Note: Does NOT verify that the proxy is valid. Such verification must be obtained through other means.</p>
 <h3>bool vomsdata::Retrieve (AC *ac)</h3>
 <pre> Gets VOMS information from the AC</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>ac</i> The extension to parse.</dd></dl>
@@ -241,7 +241,7 @@ aram att The attribute to be ordered.</pre>
 <dd>failure (F) or success (T)</dd></dl>
 <h3>bool vomsdata::RetrieveFromCred (<code>gss_cred_id_t</code>credential, <code>recurse_type</code>how)</h3>
 <pre> Gets VOMS information from the given globus credential</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>credential</i> The credential from which to retrieve the certificate.<br/>
@@ -251,7 +251,7 @@ aram att The attribute to be ordered.</pre>
 <dd>failure (F) or success (T)</dd></dl>
 <h3>bool vomsdata::RetrieveFromCtx (<code>gss_ctx_id_t</code>context, <code>recurse_type</code>how)</h3>
 <pre> Gets VOMS information from the given globus context</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>context</i> The context from which to retrieve the certificate.<br/>
@@ -261,7 +261,7 @@ aram att The attribute to be ordered.</pre>
 <dd>failure (F) or success (T)</dd></dl>
 <h3>bool vomsdata::RetrieveFromProxy (<code>recurse_type</code>how)</h3>
 <pre> Gets VOMS information from an existing globus proxy</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>how</i> Recursion type</dd></dl>

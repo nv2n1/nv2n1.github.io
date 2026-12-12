@@ -39,32 +39,32 @@ description: "rlm_always – FreeRADIUS Module"
 <dd>
 <pre>modules {
  ...
-<br>
+<br/>
  always ok {
-<br>
+<br/>
  rcode = ok
-<br>
+<br/>
  }
-<br>
+<br/>
  ...
-<br>
+<br/>
 }
-<br>
+<br/>
  ...
-<br>
+<br/>
 authorize {
  ...
-<br>
+<br/>
  redundant {
  sql1 # try to find the user in sql1
-<br>
+<br/>
  sql2 # try to find the user in sql2
-<br>
+<br/>
  ok # if still not found, it's OK.
-<br>
+<br/>
  }
  ...
-<br>
+<br/>
 }</pre>
 </dd></dl>
 <h2>Sections</h2>

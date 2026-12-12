@@ -19,8 +19,7 @@ evtest-capture &quot;/dev/input/eventX&quot; [evtest-capture.xml]
 <p> Together with with evtest-create-device.xsl, a simple uinput-based software input device can be created that replays the events as if the same input was performed on the physical device. This can be useful to replicate bugs with input devices in upper layers of the stack. </p>
 <p> To convert evtest-capture.xml into such a uinput device, run: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 xsltproc evtest-create-device.xls evtest-capture.xml &gt; mydevice.c
 gcc -o mydevice mydevice.c
@@ -38,6 +37,5 @@ gcc -o mydevice mydevice.c
 <dt> 1.</dt>
 <dd> peter.hutterer [at] redhat.com</dd>
 <dl>
-<dt>
-</dt><dd> mailto:peter.hutterer [at] redhat.com</dd></dl>
+<dd> mailto:peter.hutterer [at] redhat.com</dd></dl>
 </dl>

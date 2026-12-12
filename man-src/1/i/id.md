@@ -10,31 +10,30 @@ description: "id – print real and effective user and group IDs"
 
 <p> id &#8211; print real and effective user and group IDs </p>
 <h2>SYNOPSIS</h2>
-<p> <code>id</code> [<i>,OPTION/</i>]&#8230; [<i>,USER/</i>]&#8230;</p>
+<p> <code>id</code> [<i>OPTION</i>]&#8230; [<i>USER</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Print user and group information for each specified USER, or (when USER omitted) for the current user.</p>
 <dl>
 <dt><code>-a</code></dt>
 <dd> ignore, for compatibility with other versions</dd>
-<dt><code>-Z</code>, <code>&#8211;context</code></dt>
+<dt><code>-Z</code>, <code>--context</code></dt>
 <dd> print only the security context of the process</dd>
-<dt><code>-g</code>, <code>&#8211;group</code></dt>
+<dt><code>-g</code>, <code>--group</code></dt>
 <dd> print only the effective group ID</dd>
-<dt><code>-G</code>, <code>&#8211;groups</code></dt>
+<dt><code>-G</code>, <code>--groups</code></dt>
 <dd> print all group IDs</dd>
-<dt><code>-n</code>, <code>&#8211;name</code></dt>
+<dt><code>-n</code>, <code>--name</code></dt>
 <dd> print a name instead of a number, for <code>-ugG</code></dd>
-<dt><code>-r</code>, <code>&#8211;real</code></dt>
+<dt><code>-r</code>, <code>--real</code></dt>
 <dd> print the real ID instead of the effective ID, with <code>-ugG</code></dd>
-<dt><code>-u</code>, <code>&#8211;user</code></dt>
+<dt><code>-u</code>, <code>--user</code></dt>
 <dd> print only the effective user ID</dd>
-<dt><code>-z</code>, <code>&#8211;zero</code></dt>
+<dt><code>-z</code>, <code>--zero</code></dt>
 <dd> delimit entries with NUL characters, not whitespace;</dd>
-<dt>
-</dt><dd> not permitted in default format</dd>
-<dt><code>&#8211;help</code></dt>
+<dd> not permitted in default format</dd>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> Without any OPTION, print some useful set of identified information.</p>
 <h2>AUTHOR</h2>

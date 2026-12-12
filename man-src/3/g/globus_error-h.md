@@ -4,6 +4,7 @@ name: "globus_error-h"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_error-h/"
+description: "globus_error.h - Globus Error Handling."
 ---
 
 globus_error.h - 

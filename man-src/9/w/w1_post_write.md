@@ -13,8 +13,7 @@ description: "w1_post_write – post-write options"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>the master device</dd></dl>
+<dd>the master device</dd></dl>
 <h2>Description</h2>
 <p>Post-write operation, currently only supporting strong pullups. If a strong pullup was requested, clear it if the hardware supports them, or execute the delay otherwise, in either case clear the request.</p>
 <h2>Author</h2>

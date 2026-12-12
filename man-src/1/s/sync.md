@@ -10,18 +10,18 @@ description: "sync – Synchronize cached writes to persistent storage"
 
 <p> sync &#8211; Synchronize cached writes to persistent storage </p>
 <h2>SYNOPSIS</h2>
-<p> <code>sync</code> [<i>,OPTION/</i>] [<i>,FILE/</i>]&#8230;</p>
+<p> <code>sync</code> [<i>OPTION</i>] [<i>FILE</i>]&#8230;</p>
 <h2>DESCRIPTION</h2>
 <p> Synchronize cached writes to persistent storage </p>
 <p> If one or more files are specified, sync only them, or their containing file systems.</p>
 <dl>
-<dt><code>-d</code>, <code>&#8211;data</code></dt>
+<dt><code>-d</code>, <code>--data</code></dt>
 <dd> sync only file data, no unneeded metadata</dd>
-<dt><code>-f</code>, <code>&#8211;file-system</code></dt>
+<dt><code>-f</code>, <code>--file-system</code></dt>
 <dd> sync the file systems that contain the files</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>BUGS</h2>
 <p> Persistence guarantees vary per system. See the system calls below for more details.</p>

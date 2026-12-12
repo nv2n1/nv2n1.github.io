@@ -4,6 +4,7 @@ name: "snd_ctl_remove_id"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_ctl_remove_id/"
+description: "snd_ctl_remove_id - remove the control of the given id and release it"
 ---
 
 snd_ctl_remove_id - remove the control of the given id and release it
@@ -15,7 +16,7 @@ snd_ctl_remove_id - remove the control of the given id and release it
 <h2>Arguments</h2>
 
 <i>card</i>
-<dl><dd></dd><dd>the card instance</dd></dl>
+<dl><dd>the card instance</dd></dl>
  
 
  <i>id</i>

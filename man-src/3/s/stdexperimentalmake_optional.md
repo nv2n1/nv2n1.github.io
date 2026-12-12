@@ -4,6 +4,7 @@ name: "stdexperimentalmake_optional"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalmake_optional/"
+description: "std::experimental::make_optional - std::experimental::make_optional"
 ---
 
 std::experimental::make_optional - std::experimental::make_optional
@@ -30,5 +31,5 @@ Throws any exception thrown by the constructor of T.
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs the optional object 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs the optional object 
 constructor <i>(public member function)</i> 

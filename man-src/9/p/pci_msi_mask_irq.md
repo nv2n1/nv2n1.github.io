@@ -4,6 +4,7 @@ name: "pci_msi_mask_irq"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_msi_mask_irq/"
+description: "pci_msi_mask_irq - Generic irq chip callback to mask PCI/MSI interrupts"
 ---
 
 pci_msi_mask_irq - Generic irq chip callback to mask PCI/MSI interrupts
@@ -15,7 +16,7 @@ pci_msi_mask_irq - Generic irq chip callback to mask PCI/MSI interrupts
 <h2>Arguments</h2>
 
 <i>data</i>
-<dl><dd></dd><dd>pointer to irqdata associated to that interrupt</dd></dl>
+<dl><dd>pointer to irqdata associated to that interrupt</dd></dl>
 
 <h2>Copyright</h2>
 

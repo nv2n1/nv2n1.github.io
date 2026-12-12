@@ -4,6 +4,7 @@ name: "stdundeclare_reachable"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdundeclare_reachable/"
+description: "std::undeclare_reachable - std::undeclare_reachable"
 ---
 
 std::undeclare_reachable - std::undeclare_reachable
@@ -35,5 +36,5 @@ None
 <h2>See also</h2>
 
 declare_reachable declares that an object can not be recycled 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i> 
 <i>(C++11)</i> 

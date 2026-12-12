@@ -23,7 +23,7 @@ xcb_get_font_path_cookie_t xcb_get_font_path(xcb_connection_t *conn,</code></pre
 } <code>xcb_get_font_path_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_get_font_path_reply_t *<code>xcb_get_font_path_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_get_font_path_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_get_font_path_reply_t *<code>xcb_get_font_path_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_get_font_path_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>int <code>xcb_get_font_path_path_length</code>(const xcb_get_font_path_reply_t *<i>reply</i>);</dd>

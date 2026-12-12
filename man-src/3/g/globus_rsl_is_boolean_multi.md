@@ -46,12 +46,10 @@ description: "RSL Predicates –"
 </pre>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ast</i> Pointer to an RSL parse tree structure.</dd></dl>
+<dd> <i>ast</i> Pointer to an RSL parse tree structure.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_rsl_is_boolean()</code> function returns GLOBUS_TRUE if the RSL parse tree pointed to by <i>ast</i> is a boolean composition; otherwise, it returns GLOBUS_FALSE.</dd></dl>
+<dd> The <code>globus_rsl_is_boolean()</code> function returns GLOBUS_TRUE if the RSL parse tree pointed to by <i>ast</i> is a boolean composition; otherwise, it returns GLOBUS_FALSE.</dd></dl>
 <h3>int globus_rsl_is_boolean_and (globus_rsl_t *ast)</h3>
 <p> RSL boolean and test. The <code>globus_rsl_is_boolean_and()</code> function tests whether the the RSL pointed to by the <i>ast</i> parameter is a boolean &#8216;and&#8217; composition of RSL trees. </p>
 <p> An example of a boolean and relation is </p>
@@ -60,12 +58,10 @@ description: "RSL Predicates –"
 </pre>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ast</i> Pointer to an RSL parse tree structure.</dd></dl>
+<dd> <i>ast</i> Pointer to an RSL parse tree structure.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_rsl_is_boolean_and()</code> function returns GLOBUS_TRUE if the RSL parse tree pointed to by <i>ast</i> is a boolean and of RSL parse trees; otherwise, it returns GLOBUS_FALSE.</dd></dl>
+<dd> The <code>globus_rsl_is_boolean_and()</code> function returns GLOBUS_TRUE if the RSL parse tree pointed to by <i>ast</i> is a boolean and of RSL parse trees; otherwise, it returns GLOBUS_FALSE.</dd></dl>
 <h3>int globus_rsl_is_boolean_multi (globus_rsl_t *ast)</h3>
 <p> RSL boolean multi test. The <code>globus_rsl_is_boolean_multi()</code> function tests whether the the RSL pointed to by the <i>ast</i> parameter is a boolean &#8216;multi-request&#8217; composition of RSL trees. </p>
 <p> An example of a boolean multie-request relation is </p>
@@ -75,12 +71,10 @@ description: "RSL Predicates –"
 </pre>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ast</i> Pointer to an RSL parse tree structure.</dd></dl>
+<dd> <i>ast</i> Pointer to an RSL parse tree structure.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_rsl_is_boolean_multi()</code> function returns GLOBUS_TRUE if the RSL parse tree pointed to by <i>ast</i> is a boolean multi-request of RSL parse trees; otherwise, it returns GLOBUS_FALSE.</dd></dl>
+<dd> The <code>globus_rsl_is_boolean_multi()</code> function returns GLOBUS_TRUE if the RSL parse tree pointed to by <i>ast</i> is a boolean multi-request of RSL parse trees; otherwise, it returns GLOBUS_FALSE.</dd></dl>
 <h3>int globus_rsl_is_boolean_or (globus_rsl_t *ast)</h3>
 <p> RSL boolean or test. The <code>globus_rsl_is_boolean_or()</code> function tests whether the the RSL pointed to by the <i>ast</i> parameter is a boolean &#8216;or&#8217; composition of RSL trees. </p>
 <p> An example of a boolean or relation is </p>
@@ -89,12 +83,10 @@ description: "RSL Predicates –"
 </pre>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ast</i> Pointer to an RSL parse tree structure.</dd></dl>
+<dd> <i>ast</i> Pointer to an RSL parse tree structure.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_rsl_is_boolean_or()</code> function returns GLOBUS_TRUE if the RSL parse tree pointed to by <i>ast</i> is a boolean and of RSL parse trees; otherwise, it returns GLOBUS_FALSE.</dd></dl>
+<dd> The <code>globus_rsl_is_boolean_or()</code> function returns GLOBUS_TRUE if the RSL parse tree pointed to by <i>ast</i> is a boolean and of RSL parse trees; otherwise, it returns GLOBUS_FALSE.</dd></dl>
 <h3>int globus_rsl_is_relation (globus_rsl_t *ast)</h3>
 <p> RSL relation test. The <code>globus_rsl_is_relation()</code> function tests whether the the RSL pointed to by the <i>ast</i> parameter is a relation. The RSL syntax supports the following relation operations:</p>
 <dl>
@@ -123,27 +115,22 @@ description: "RSL Predicates –"
 </pre>
 <p> <code>Note:</code></p>
 <dl>
-<dt>
-</dt><dd> GRAM only supports equality relations.</dd></dl>
+<dd> GRAM only supports equality relations.</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ast</i> Pointer to an RSL parse tree structure.</dd></dl>
+<dd> <i>ast</i> Pointer to an RSL parse tree structure.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_rsl_is_relation()</code> function returns GLOBUS_TRUE if the RSL parse tree pointed to by <i>ast</i> is a relation; otherwise, it returns GLOBUS_FALSE.</dd></dl>
+<dd> The <code>globus_rsl_is_relation()</code> function returns GLOBUS_TRUE if the RSL parse tree pointed to by <i>ast</i> is a relation; otherwise, it returns GLOBUS_FALSE.</dd></dl>
 <h3>int globus_rsl_is_relation_attribute_equal (globus_rsl_t *ast, char *attribute)</h3>
 <p> RSL attribute name test. The <code>globus_rsl_is_relation_attribute_equal()</code> function tests whether the the RSL pointed to by the <i>ast</i> parameter is a relation with the attribute name which matches the string pointed to by the <i>attribute</i> parameter. This attribute name comparision is case-insensitive. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ast</i> Pointer to an RSL parse tree structure.<br/>
+<dd> <i>ast</i> Pointer to an RSL parse tree structure.<br/>
  <i>attribute</i> Name of the attribute to test</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_rsl_is_relation_attribute_equal()</code> function returns GLOBUS_TRUE if the RSL parse tree pointed to by <i>ast</i> is a relation and its attribute name matches the <i>attribute</i> parameter; otherwise, it returns GLOBUS_FALSE.</dd></dl>
+<dd> The <code>globus_rsl_is_relation_attribute_equal()</code> function returns GLOBUS_TRUE if the RSL parse tree pointed to by <i>ast</i> is a relation and its attribute name matches the <i>attribute</i> parameter; otherwise, it returns GLOBUS_FALSE.</dd></dl>
 <h3>int globus_rsl_is_relation_eq (globus_rsl_t *ast)</h3>
 <p> RSL equality operation test. The <code>globus_rsl_is_relation_eq()</code> function tests whether the the RSL pointed to by the <i>ast</i> parameter is an equality relation. An example of an equality relation is </p>
 <pre>
@@ -151,12 +138,10 @@ description: "RSL Predicates –"
 </pre>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ast</i> Pointer to an RSL parse tree structure.</dd></dl>
+<dd> <i>ast</i> Pointer to an RSL parse tree structure.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_rsl_is_relation_eq()</code> function returns GLOBUS_TRUE if the RSL parse tree pointed to by <i>ast</i> is an equality relation; otherwise, it returns GLOBUS_FALSE.</dd></dl>
+<dd> The <code>globus_rsl_is_relation_eq()</code> function returns GLOBUS_TRUE if the RSL parse tree pointed to by <i>ast</i> is an equality relation; otherwise, it returns GLOBUS_FALSE.</dd></dl>
 <h3>int globus_rsl_is_relation_lessthan (globus_rsl_t *ast)</h3>
 <p> RSL less than operation test. The <code>globus_rsl_is_relation_lessthan()</code> function tests whether the the RSL pointed to by the <i>ast</i> parameter is a less-than relation. An example of a less-than relation is </p>
 <pre>
@@ -164,12 +149,10 @@ description: "RSL Predicates –"
 </pre>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ast</i> Pointer to an RSL parse tree structure.</dd></dl>
+<dd> <i>ast</i> Pointer to an RSL parse tree structure.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_rsl_is_relation_lessthan()</code> function returns GLOBUS_TRUE if the RSL parse tree pointed to by <i>ast</i> is a less-than relation; otherwise, it returns GLOBUS_FALSE.</dd></dl>
+<dd> The <code>globus_rsl_is_relation_lessthan()</code> function returns GLOBUS_TRUE if the RSL parse tree pointed to by <i>ast</i> is a less-than relation; otherwise, it returns GLOBUS_FALSE.</dd></dl>
 <h3>int globus_rsl_value_is_concatenation (globus_rsl_value_t *ast)</h3>
 <p> RSL value concatenation test. The <code>globus_rsl_value_is_concatenation()</code> function tests whether the the RSL value pointed to by the <i>ast</i> parameter is a concatenation of RSL values. An example of an RSL value concatenation is </p>
 <pre>
@@ -177,12 +160,10 @@ $( &quot;GLOBUSRUN_GASS_URL&quot; ) # &quot;/input&quot;
 </pre>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ast</i> Pointer to an RSL value structure.</dd></dl>
+<dd> <i>ast</i> Pointer to an RSL value structure.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_rsl_value_is_concatenation()</code> function returns GLOBUS_TRUE if the RSL value pointed to by <i>ast</i> is a value concatenation; otherwise, it returns GLOBUS_FALSE.</dd></dl>
+<dd> The <code>globus_rsl_value_is_concatenation()</code> function returns GLOBUS_TRUE if the RSL value pointed to by <i>ast</i> is a value concatenation; otherwise, it returns GLOBUS_FALSE.</dd></dl>
 <h3>int globus_rsl_value_is_literal (globus_rsl_value_t *ast)</h3>
 <p> RSL literal string test. The <code>globus_rsl_value_is_literal()</code> function tests whether the the RSL value pointed to by the <i>ast</i> parameter is a literal string value. </p>
 <p> An example of a literal string is </p>
@@ -191,12 +172,10 @@ $( &quot;GLOBUSRUN_GASS_URL&quot; ) # &quot;/input&quot;
 </pre>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ast</i> Pointer to an RSL value structure.</dd></dl>
+<dd> <i>ast</i> Pointer to an RSL value structure.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_rsl_value_is_literal()</code> function returns GLOBUS_TRUE if the RSL value pointed to by <i>ast</i> is a literal string value; otherwise, it returns GLOBUS_FALSE.</dd></dl>
+<dd> The <code>globus_rsl_value_is_literal()</code> function returns GLOBUS_TRUE if the RSL value pointed to by <i>ast</i> is a literal string value; otherwise, it returns GLOBUS_FALSE.</dd></dl>
 <h3>int globus_rsl_value_is_sequence (globus_rsl_value_t *ast)</h3>
 <p> RSL value sequence test. The <code>globus_rsl_value_is_sequence()</code> function tests whether the the RSL value pointed to by the <i>ast</i> parameter is a sequence of RSL values. An example of a sequence of values is </p>
 <pre>
@@ -204,12 +183,10 @@ $( &quot;GLOBUSRUN_GASS_URL&quot; ) # &quot;/input&quot;
 </pre>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ast</i> Pointer to an RSL value structure.</dd></dl>
+<dd> <i>ast</i> Pointer to an RSL value structure.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_rsl_value_is_sequence()</code> function returns GLOBUS_TRUE if the RSL value pointed to by <i>ast</i> is a value sequnce; otherwise, it returns GLOBUS_FALSE.</dd></dl>
+<dd> The <code>globus_rsl_value_is_sequence()</code> function returns GLOBUS_TRUE if the RSL value pointed to by <i>ast</i> is a value sequnce; otherwise, it returns GLOBUS_FALSE.</dd></dl>
 <h3>int globus_rsl_value_is_variable (globus_rsl_value_t *ast)</h3>
 <p> RSL value variable test. The <code>globus_rsl_value_is_variable()</code> function tests whether the the RSL value pointed to by the <i>ast</i> parameter is a variable reference. RSL values. An example of a variable reference is </p>
 <pre>
@@ -217,11 +194,9 @@ $( &quot;GLOBUSRUN_GASS_URL&quot; )
 </pre>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>ast</i> Pointer to an RSL value structure.</dd></dl>
+<dd> <i>ast</i> Pointer to an RSL value structure.</dd></dl>
 <p> <code>Returns:</code></p>
 <dl>
-<dt>
-</dt><dd> The <code>globus_rsl_value_is_sequence()</code> function returns GLOBUS_TRUE if the RSL value pointed to by <i>ast</i> is a value sequnce; otherwise, it returns GLOBUS_FALSE.</dd></dl>
+<dd> The <code>globus_rsl_value_is_sequence()</code> function returns GLOBUS_TRUE if the RSL value pointed to by <i>ast</i> is a value sequnce; otherwise, it returns GLOBUS_FALSE.</dd></dl>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for globus_rsl from the source code. </p>

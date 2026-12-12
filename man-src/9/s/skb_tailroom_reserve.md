@@ -4,6 +4,7 @@ name: "skb_tailroom_reserve"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_tailroom_reserve/"
+description: "skb_tailroom_reserve - adjust reserved_tailroom"
 ---
 
 skb_tailroom_reserve - adjust reserved_tailroom
@@ -15,7 +16,7 @@ skb_tailroom_reserve - adjust reserved_tailroom
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to alter</dd></dl>
+<dl><dd>buffer to alter</dd></dl>
  
 
  <i>mtu</i>

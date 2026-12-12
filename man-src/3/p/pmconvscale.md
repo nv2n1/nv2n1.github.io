@@ -10,7 +10,7 @@ description: "pmConvScale – rescale a performance metric value"
 <p><code>pmConvScale</code> &#8211; rescale a performance metric value</p>
 <h2>C Synopsis</h2>
 <p><code> #include &lt;pcp/pmapi.h&gt; </p>
-<p> int pmConvScale(int </code><i>type</i>, const pmAtomValue *<i>ival</i>, const pmUnits&nbsp;<wbr>*<i>iunit</i>, pmAtomValue&nbsp;<wbr>*<i>oval</i>, const pmUnits&nbsp;<wbr>*<i>ounit</i>); </p>
+<p> int pmConvScale(int </code><i>type</i>, const pmAtomValue *<i>ival</i>, const pmUnits&nbsp;*<i>iunit</i>, pmAtomValue&nbsp;*<i>oval</i>, const pmUnits&nbsp;*<i>ounit</i>); </p>
 <p> cc &#8230; -lpcp</p>
 <h2>Description</h2>
 <p>All performance metric values may be encoded in a <i>pmAtomValue</i> union, defined as follows; </p>

@@ -4,6 +4,7 @@ name: "pcix_set_mmrbc"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pcix_set_mmrbc/"
+description: "pcix_set_mmrbc - set PCI-X maximum memory read byte count"
 ---
 
 pcix_set_mmrbc - set PCI-X maximum memory read byte count
@@ -15,7 +16,7 @@ pcix_set_mmrbc - set PCI-X maximum memory read byte count
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>PCI device to query</dd></dl>
+<dl><dd>PCI device to query</dd></dl>
  
 
  <i>mmrbc</i>

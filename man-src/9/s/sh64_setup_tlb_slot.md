@@ -13,8 +13,7 @@ description: "sh64_setup_tlb_slot – Load up a translation in a wired slot."
 <h2>Arguments</h2>
 <p><i>config_addr</i></p>
 <dl>
-<dd>
-</dd><dd>Address of TLB slot.</dd></dl>
+<dd>Address of TLB slot.</dd></dl>
 <p> <i>eaddr</i></p>
 <dl>
 <dd>Virtual address.</dd></dl>

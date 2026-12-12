@@ -13,8 +13,7 @@ description: "ata_sas_port_alloc – Allocate port for a SAS attached SATA devic
 <h2>Arguments</h2>
 <p><i>host</i></p>
 <dl>
-<dd>
-</dd><dd>ATA host container for all SAS ports</dd></dl>
+<dd>ATA host container for all SAS ports</dd></dl>
 <p> <i>port_info</i></p>
 <dl>
 <dd>Information from low-level host driver</dd></dl>

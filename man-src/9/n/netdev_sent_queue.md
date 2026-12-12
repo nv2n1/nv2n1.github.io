@@ -13,8 +13,7 @@ description: "netdev_sent_queue – report the number of bytes queued to hardwar
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>network device</dd></dl>
+<dd>network device</dd></dl>
 <p> <i>bytes</i></p>
 <dl>
 <dd>number of bytes queued to the hardware device queue</dd></dl>

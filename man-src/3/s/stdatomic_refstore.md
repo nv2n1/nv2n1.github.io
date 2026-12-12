@@ -4,6 +4,7 @@ name: "stdatomic_refstore"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomic_refstore/"
+description: "std::atomic_ref<T>::store - std::atomic_ref<T>::store"
 ---
 
 std::atomic_ref&lt;T&gt;::store - std::atomic_ref&lt;T&gt;::store

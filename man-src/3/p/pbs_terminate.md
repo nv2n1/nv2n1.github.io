@@ -11,15 +11,14 @@ description: "pbs_terminate – terminate a pbs batch server"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<pre><code>int pbs_terminate(int connect, int manner, char&nbsp;<wbr>*extend)
+<pre><code>int pbs_terminate(int connect, int manner, char&nbsp;*extend)
 </code></pre>
 <h2>Description</h2>
 <p>Issue a batch request to shut down a batch server. This request requires the privilege level usually reserved for batch operators and administrators. </p>
 <p> A <i>Server Shutdown</i> batch request is generated and sent to the server over the connection specified by <i> which is the return value of </i><code>pbs_connect</code>(). </p>
 <p> The parameter, <i> specifies the manner in which the server is shut down. The available manners are defined in pbs_ifl.h as:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>#define SHUT_IMMEDIATE 0</dt>
 <dd>Shutdown is to be immediate, runnings jobs are checkpointed, requeued, or deleted as required.</dd>
 <dt>#define SHUT_DELAY 1</dt>

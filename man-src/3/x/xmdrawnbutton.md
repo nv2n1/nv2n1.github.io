@@ -272,8 +272,7 @@ description: "XmDrawnButton — The DrawnButton widget class"
 <dt><code>XmNshadowType</code></dt>
 <dd>Describes the drawing style for the DrawnButton. This resource can have the following values:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt><code>XmSHADOW_IN</code></dt>
 <dd>Draws the DrawnButton so that the shadow appears inset. This means that the bottom shadow visuals and top shadow visuals are reversed.</dd>
 <dt><code>XmSHADOW_OUT</code></dt>

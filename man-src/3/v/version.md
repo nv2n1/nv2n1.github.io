@@ -4,6 +4,7 @@ name: "version"
 section: "3"
 letter: "v"
 url: "/docs/linux/man/3-version/"
+description: "XMLTV::Version - Adds a --version argument to XMLTV grabbers"
 ---
 
 XMLTV::Version - Adds a --version argument to XMLTV grabbers 

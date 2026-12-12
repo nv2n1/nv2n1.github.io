@@ -13,8 +13,7 @@ description: "rio_unregister_driver – unregister a RIO driver"
 <h2>Arguments</h2>
 <p><i>rdrv</i></p>
 <dl>
-<dd>
-</dd><dd>the RIO driver structure to unregister</dd></dl>
+<dd>the RIO driver structure to unregister</dd></dl>
 <h2>Description</h2>
 <p>Deletes the struct rio_driver from the list of registered RIO drivers, gives it a chance to clean up by calling its <code>remove</code> function for each device it was responsible for, and marks those devices as driverless.</p>
 <h2>Author</h2>

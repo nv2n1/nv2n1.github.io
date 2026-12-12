@@ -34,7 +34,7 @@ description: "zstegr.f –"
  NaNs. Normal execution may create these exceptiona values and hence
  may abort due to a floating point exception in environments which
  do not conform to the IEEE-754 standard.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>JOBZ</i> </dd>
@@ -143,7 +143,7 @@ description: "zstegr.f –"
  Here, the digit X = ABS( IINFO ) &lt; 10, where IINFO is
  the nonzero error code returned by DLARRE or
  ZLARRV, respectively.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -156,9 +156,9 @@ description: "zstegr.f –"
 <p> <code>Contributors: </code></p>
 <dl>
 <dd>Inderjit Dhillon, IBM Almaden, USA </dd>
-<p>&nbsp;<wbr>Osni Marques, LBNL/NERSC, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr>Christof Voemel, LBNL/NERSC, USA&nbsp;<wbr> </p>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;Osni Marques, LBNL/NERSC, USA&nbsp; </p>
+<p>&nbsp;Christof Voemel, LBNL/NERSC, USA&nbsp; </p>
+<p>&nbsp;</dl>
 <p> Definition at line 255 of file zstegr.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

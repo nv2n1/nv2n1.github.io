@@ -4,6 +4,7 @@ name: "qwtlicense"
 section: "3"
 letter: "q"
 url: "/docs/linux/man/3-qwtlicense/"
+description: "qwtlicense - Qwt License, Version 1.0 Qwt License Version 1.0, January 1, 2003 The Qwt library and included programs are provided under the terms of the GNU..."
 ---
 
 qwtlicense - Qwt License, Version 1.0 <pre> Qwt License

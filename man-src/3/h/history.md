@@ -37,7 +37,7 @@ description: "history – GNU History Library"
 <dt><code>!#</code></dt>
 <dd> The entire command line typed so far.</dd></dl>
 <h3>Word Designators</h3>
-<p> Word designators are used to select desired words from the event. A <code>:</code> separates the event specification from the word designator. It may be omitted if the word designator begins with a <code>^</code>, <code>$</code>, <code>*</code>, <code>&#8211;</code>, or <code>%</code>. Words are numbered from the beginning of the line, with the first word being denoted by 0 (zero). Words are inserted into the current line separated by single spaces. </p>
+<p> Word designators are used to select desired words from the event. A <code>:</code> separates the event specification from the word designator. It may be omitted if the word designator begins with a <code>^</code>, <code>$</code>, <code>*</code>, <code>--</code>, or <code>%</code>. Words are numbered from the beginning of the line, with the first word being denoted by 0 (zero). Words are inserted into the current line separated by single spaces. </p>
 <dl>
 <dt><code>0 (zero)</code></dt>
 <dd> The zeroth word. For the shell, this is the command word.</dd>
@@ -49,7 +49,7 @@ description: "history – GNU History Library"
 <dd> The last argument.</dd>
 <dt><code>%</code></dt>
 <dd> The word matched by the most recent `?<i>string</i>?&#8217; search.</dd>
-<dt><i>x</i><code>&#8211;</code>y</dt>
+<dt><i>x</i><code>--</code>y</dt>
 <dd> A range of words; `-<i>y</i>&#8216; abbreviates `0-<i>y</i>&#8216;.</dd>
 <dt><code>*</code></dt>
 <dd> All of the words but the zeroth. This is a synonym for `<i>1-$</i>&#8216;. It is not an error to use <code>*</code> if there is just one word in the event; the empty string is returned in that case.</dd>
@@ -227,7 +227,7 @@ typedef struct _hist_state {
 <p> <i>char</i> <code>history_comment_char</code><br/>
  During tokenization, if this character is seen as the first character of a word, then it and all subsequent characters up to a newline are ignored, suppressing history expansion for the remainder of the line. This is disabled by default. </p>
 <p> <i>char *</i> <code>history_word_delimiters</code><br/>
- The characters that separate tokens for <code>history_tokenize()</code>. The default value is <code>&quot;&nbsp;<wbr>	
+ The characters that separate tokens for <code>history_tokenize()</code>. The default value is <code>&quot;&nbsp;	
 ()&lt;&gt;;&amp;|&quot;</code>. </p>
 <p> <i>char *</i> <code>history_no_expand_chars</code><br/>
  The list of characters which inhibit history expansion if found immediately following <code>history_expansion_char</code>. The default is space, tab, newline, <code>
@@ -245,13 +245,10 @@ typedef struct _hist_state {
 <h2>SEE ALSO</h2>
 <dl>
 <dt><i>The Gnu Readline Library</i>, Brian Fox and Chet Ramey</dt>
-<dd>
-</dd><dt><i>The Gnu History Library</i>, Brian Fox and Chet Ramey</dt>
-<dd>
-</dd><dt><i><a href="/docs/linux/man/1-bash/">bash</a></i>(1)</dt>
-<dd>
-</dd><dt><i><a href="/docs/linux/man/3-readline/">readline</a></i>(3)</dt>
-<dd></dd></dl>
+<dt><i>The Gnu History Library</i>, Brian Fox and Chet Ramey</dt>
+<dt><i><a href="/docs/linux/man/1-bash/">bash</a></i>(1)</dt>
+<dt><i><a href="/docs/linux/man/3-readline/">readline</a></i>(3)</dt>
+</dl>
 <h2>AUTHORS</h2>
 <p> Brian Fox, Free Software Foundation<br/>
  bfox [at] gnu.org </p>

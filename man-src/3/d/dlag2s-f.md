@@ -24,7 +24,7 @@ description: "dlag2s.f –"
  DLAG2S checks that all the entries of A are between -RMAX and
  RMAX. If not the convertion is aborted and a flag is raised.
  This is an auxiliary routine so there is no argument checking.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>M</i> </dd>
@@ -52,7 +52,7 @@ description: "dlag2s.f –"
  = 1: an entry of the matrix A is greater than the SINGLE
  PRECISION overflow threshold, in this case, the content
  of SA in exit is unspecified.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

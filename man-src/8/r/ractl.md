@@ -9,12 +9,12 @@ description: "ractl – Router Advertisement Control (ratools/ractl)"
 
 <p>ractl &#8211; Router Advertisement Control (ratools/ractl)</p>
 <h2>Synopsis</h2>
-<p><code>ractl</code> [<code>-s|&#8211;socket</code> <i>UNIXSOCKET</i>] <i>command</i>&#8230;</p>
+<p><code>ractl</code> [<code>-s|--socket</code> <i>UNIXSOCKET</i>] <i>command</i>&#8230;</p>
 <h2>Description</h2>
 <p>Control program for the Router Advertisement Daemin (ratools/rad) providing an easy to use command line interface.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;socket</code></dt>
+<dt><code>--socket</code></dt>
 <dd>Override default path of the control socket.</dd></dl>
 <h2>Built-In Commands</h2>
 <dl>

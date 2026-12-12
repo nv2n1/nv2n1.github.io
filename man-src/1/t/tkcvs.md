@@ -29,12 +29,10 @@ description: "TkCVS – a Tk/Tcl Graphical Interface to CVS and Subversion"
 <dd> Start by displaying the directory browser (the default), the module browser, or the directory-merge tool. -win and -log are mutually exclusive.</dd></dl>
 <h2>Examples</h2>
 <dl>
-<dt>
-</dt><dd> % tkcvs -win module -root /jaz/repository</dd></dl>
+<dd> % tkcvs -win module -root /jaz/repository</dd></dl>
 <p> Browse the modules located in CVSROOT /jaz/repository</p>
 <dl>
-<dt>
-</dt><dd> % tkcvs -log tstheap.c</dd></dl>
+<dd> % tkcvs -log tstheap.c</dd></dl>
 <p> View the log of the file tstheap.c</p>
 <h2>Working Directory Browser</h2>
 <p> The working directory browser shows the files in your local working copy, or &quot;sandbox.&quot; It shows the status of the files at a glance and provides tools to help with most of the common CVS, SVN, and RCS operations you might do. </p>
@@ -155,10 +153,10 @@ description: "TkCVS – a Tk/Tcl Graphical Interface to CVS and Subversion"
 <h3>Searching the Diagram</h3>
 <p> You can search the canvas for tags, revisions, authors, and dates. </p>
 <p> The following special characters are used in the search pattern: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches any sequence of characters in string, including a null string. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>?&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Matches any single character in string. </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>[chars]&nbsp;<wbr>Matches any character in the set given by chars. If a sequence of the form x-y appears in chars, then any character between x and y, inclusive, will match. </p>
-<p>Matches the single character x. This provides a way of avoiding the special interpretation of the characters&nbsp;<wbr>*?[]&nbsp;<wbr>in pattern. </p>
+<p>&nbsp;&nbsp;*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches any sequence of characters in string, including a null string. </p>
+<p>&nbsp;&nbsp;?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Matches any single character in string. </p>
+<p>&nbsp;&nbsp;[chars]&nbsp;Matches any character in the set given by chars. If a sequence of the form x-y appears in chars, then any character between x and y, inclusive, will match. </p>
+<p>Matches the single character x. This provides a way of avoiding the special interpretation of the characters&nbsp;*?[]&nbsp;in pattern. </p>
 <p> If you only enter &quot;FOO&quot; (without the</p>
 <h3>Log Browser Buttons</h3>
 <p> The log browser contains the following buttons:</p>
@@ -235,9 +233,8 @@ description: "TkCVS – a Tk/Tcl Graphical Interface to CVS and Subversion"
 <dt><i>Module Name:</i></dt>
 <dd> A name for the module. This name must not already exist in the repository. Your organization could settle on a single unambiguous code for modules. One possibility is something like:</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>[project code]-[subsystem code]-[module code]</dd></dl>
+<dd>
+&nbsp;[project code]-[subsystem code]-[module code]</dd></dl>
 <dl>
 <dt><i>Module Path:</i></dt>
 <dd> The location in the repository tree where your new module will go.</dd>
@@ -276,14 +273,12 @@ description: "TkCVS – a Tk/Tcl Graphical Interface to CVS and Subversion"
 <p> There are two configuration files for TkCVS. The first is stored in the directory in which the *.tcl files for TkCVS are installed. This is called tkcvs_def.tcl. You can put a file called site_def in that directory, too. That&#8217;s a good place for site-specific things like tagcolours. Unlike tkcvs_def.tcl, it will not be overwritten when you install a newer version of TkCVS. </p>
 <p> Values in the site configuration files can be over-ridden at the user level by placing a .tkcvs file in your home directory. Commands in either of these files should use Tcl syntax. In other words, to set a variable name, you should have the following command in your .tkcvs file: </p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>set variablename value</dd></dl>
+<dd>
+&nbsp;set variablename value</dd></dl>
 <p> for example: </p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>set cvscfg(editor)&nbsp;<wbr>&quot;gvim&quot;</dd></dl>
+<dd>
+&nbsp;set cvscfg(editor)&nbsp;&quot;gvim&quot;</dd></dl>
 <p> The following variables are supported by TkCVS:</p>
 <h3>Startup</h3>
 <dl>
@@ -295,43 +290,35 @@ description: "TkCVS – a Tk/Tcl Graphical Interface to CVS and Subversion"
 <dd> If set, it overrides the CVSROOT environment variable.</dd></dl>
 <h3>Subversion</h3>
 <p> If your SVN repository has a structure similar to trunk, branches, and tags but with different names, you can tell TkCVS about it by setting variables in tkcvs_def.tcl:<br/>
-&nbsp;<wbr>set cvscfg(svn_trunkdir)&nbsp;<wbr>&quot;elephants&quot;<br/>
-&nbsp;<wbr>set cvscfg(svn_branchdir)&nbsp;<wbr>&quot;dogs&quot;<br/>
-&nbsp;<wbr>set cvscfg(svn_tagdir)&nbsp;<wbr>&quot;ducklings&quot; The branch browser depends on the convention of having a trunk, branches, and tags structure to draw the diagram. These variables may give you a little more flexibility.</p>
+&nbsp;set cvscfg(svn_trunkdir)&nbsp;&quot;elephants&quot;<br/>
+&nbsp;set cvscfg(svn_branchdir)&nbsp;&quot;dogs&quot;<br/>
+&nbsp;set cvscfg(svn_tagdir)&nbsp;&quot;ducklings&quot; The branch browser depends on the convention of having a trunk, branches, and tags structure to draw the diagram. These variables may give you a little more flexibility.</p>
 <h3>GUI</h3>
 <p> Most colors and fonts can be customized by using the options database. For example, you can add lines like these to your .tkcvs file: </p>
 <dl>
-<dt>
-</dt><dd>
-option add&nbsp;<wbr>*Canvas.background&nbsp;<wbr>#c3c3c3&nbsp;<wbr></dd></dl>
+<dd>
+option add&nbsp;*Canvas.background&nbsp;#c3c3c3&nbsp;</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-option add&nbsp;<wbr>*Menu.background&nbsp;<wbr>#c3c3c3&nbsp;<wbr></dd></dl>
+<dd>
+option add&nbsp;*Menu.background&nbsp;#c3c3c3&nbsp;</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-option add&nbsp;<wbr>*selectColor&nbsp;<wbr>#ffec8b&nbsp;<wbr></dd></dl>
+<dd>
+option add&nbsp;*selectColor&nbsp;#ffec8b&nbsp;</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-option add&nbsp;<wbr>*Text.background gray92&nbsp;<wbr></dd></dl>
+<dd>
+option add&nbsp;*Text.background gray92&nbsp;</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-option add&nbsp;<wbr>*Entry.background gray92&nbsp;<wbr></dd></dl>
+<dd>
+option add&nbsp;*Entry.background gray92&nbsp;</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-option add&nbsp;<wbr>*Listbox.background gray92&nbsp;<wbr></dd></dl>
+<dd>
+option add&nbsp;*Listbox.background gray92&nbsp;</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-option add&nbsp;<wbr>*ToolTip.background LightGoldenrod1&nbsp;<wbr></dd></dl>
+<dd>
+option add&nbsp;*ToolTip.background LightGoldenrod1&nbsp;</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-option add&nbsp;<wbr>*ToolTip.foreground black&nbsp;<wbr></dd></dl>
+<dd>
+option add&nbsp;*ToolTip.foreground black&nbsp;</dd></dl>
 <dl>
 <dt><code>cvscfg(picklist_items)</code></dt>
 <dd> Maximum number of visited directories and repositories to save in the picklist history</dd></dl>
@@ -346,9 +333,8 @@ option add&nbsp;<wbr>*ToolTip.foreground black&nbsp;<wbr></dd></dl>
 <dt><code>cvscfg(tagcolour,tagstring)</code></dt>
 <dd> Colors for marking tags. For example:</dd>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>set cvscfg(tagcolour,tkcvs_r6)&nbsp;<wbr>Purple</dd></dl>
+<dd>
+&nbsp;set cvscfg(tagcolour,tkcvs_r6)&nbsp;Purple</dd></dl>
 </dl>
 <h3>Module browser</h3>
 <dl>
@@ -379,8 +365,7 @@ option add&nbsp;<wbr>*ToolTip.foreground black&nbsp;<wbr></dd></dl>
 <dt><code>cvscfg(ldetail)</code></dt>
 <dd> Detail level for status reports (latest, summary, verbose)</dd>
 <dt><code>cvscfg(mergetoformat)</code></dt>
-<dd>
-</dd><dt><code>cvscfg(mergefromformat)</code></dt>
+<dt><code>cvscfg(mergefromformat)</code></dt>
 <dd> Format for mergeto- and mergefrom- tags. The _BRANCH_ part must be left as-is, but you can change the prefix and the date format, for example &quot;mergeto_BRANCH_%d%b%y&quot;. The date format must be the same for both. CVS rule: a tag must not contain the characters `$,.:;@&#8217;</dd>
 <dt><code>cvscfg(rdetail)</code></dt>
 <dd> Detail for repository and workdir reports (terse, summary, verbose)</dd>
@@ -433,17 +418,15 @@ option add&nbsp;<wbr>*ToolTip.foreground black&nbsp;<wbr></dd></dl>
 <h3>cvsmenu(command)</h3>
 <p> Setting a variable with this name to a value like &quot;commandname&quot; causes the CVS command &quot;cvs commandname&quot; to be run when this menu option is selected. For example, the following line: </p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>set cvsmenu(update_A)&nbsp;<wbr>&quot;update -A&quot;</dd></dl>
+<dd>
+&nbsp;set cvsmenu(update_A)&nbsp;&quot;update -A&quot;</dd></dl>
 <p> Causes a new menu option titled &quot;update_A&quot; to be added to the user defined menu that will run the command &quot;cvs update -A&quot; on the selected files when it is activated. </p>
 <p> (This example command, for versions of CVS later than 1.3, will force an update to the head version of a file, ignoring any sticky tags or versions attached to the file).</p>
 <h3>usermenu(command)</h3>
 <p> Setting a variable with this name to a value like &quot;commandname&quot; causes the command &quot;commandname&quot; to be run when this menu option is selected. For example, the following line: </p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>set usermenu(view)&nbsp;<wbr>&quot;cat&quot;</dd></dl>
+<dd>
+&nbsp;set usermenu(view)&nbsp;&quot;cat&quot;</dd></dl>
 <p> Causes a new menu option titled &quot;view&quot; to be added to the User defined menu that will run the command &quot;cat&quot; on the selected files when it is activated. </p>
 <p> Any user-defined commands will be passed a list of file names corresponding to the files selected on the directory listing on the main menu as arguments. </p>
 <p> The output of the user defined commands will be displayed in a window when the command is finished.</p>
@@ -451,71 +434,54 @@ option add&nbsp;<wbr>*ToolTip.foreground black&nbsp;<wbr></dd></dl>
 <p> If you haven&#8217;t put anything in your CVSROOT/modules file, please do so. See the &quot;Administrative Files&quot; section of the CVS manual. Then, you can add comments which TkCVS can use to title the modules and to display them in a tree structure. </p>
 <p> The simplest use of TkCVS&#8217;s &quot;#D&quot; directive is to display a meaningful title for the module: </p>
 <dl>
-<dt>
-</dt><dd> #D softproj Software Development Projects</dd></dl>
+<dd> #D softproj Software Development Projects</dd></dl>
 <dl>
-<dt>
-</dt><dd> softproj softproj</dd></dl>
+<dd> softproj softproj</dd></dl>
 <p> A fancier use is to organize the modules into a tree which will mimic their directory nesting in the repository when they appear in the module browser. For example, suppose we have a directory called &quot;chocolate&quot; which is organized like this: </p>
 <dl>
-<dt>
-</dt><dd> chocolate/</dd></dl>
+<dd> chocolate/</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>truffle/</dd></dl>
+<dd>
+&nbsp;truffle/</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>cocoa3/</dd></dl>
+<dd>
+&nbsp;&nbsp;cocoa3/</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>biter/</dd></dl>
+<dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;biter/</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>sniffer/</dd></dl>
+<dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sniffer/</dd></dl>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>snuffler/</dd></dl>
+<dd>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;snuffler/</dd></dl>
 <p> To display its hierarchy, as well as make the deepest directories more accessible by giving them module names, we could put this in the modules file: </p>
 <dl>
-<dt>
-</dt><dd> #D<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>chocolate<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Top Chocolate
+<dd> #D<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>chocolate<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Top Chocolate
 </dd></dl>
 <dl>
-<dt>
-</dt><dd> #D<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>chocolate/truffle<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Cocoa Level 2
+<dd> #D<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>chocolate/truffle<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Cocoa Level 2
 </dd></dl>
 <dl>
-<dt>
-</dt><dd> #D<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>chocolate/truffle/cocoa3<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Cocoa Level 3
+<dd> #D<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>chocolate/truffle/cocoa3<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Cocoa Level 3
 </dd></dl>
 <dl>
-<dt>
-</dt><dd> #D<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>sniffer<tt>&nbsp;<wbr></tt>Chocolate Sniffer
+<dd> #D<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>sniffer<tt>&nbsp;</tt>Chocolate Sniffer
 </dd></dl>
 <dl>
-<dt>
-</dt><dd> sniffer<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>chocolate/truffle/cocoa3/sniffer
+<dd> sniffer<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>chocolate/truffle/cocoa3/sniffer
 </dd></dl>
 <dl>
-<dt>
-</dt><dd> #D<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>snuff<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Chocolate Snuffler
+<dd> #D<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>snuff<tt>&nbsp;&nbsp;&nbsp;</tt>Chocolate Snuffler
 </dd></dl>
 <dl>
-<dt>
-</dt><dd> snuff<tt>&nbsp;<wbr>&nbsp;<wbr></tt>chocolate/truffle/cocoa3/snuffler
+<dd> snuff<tt>&nbsp;&nbsp;</tt>chocolate/truffle/cocoa3/snuffler
 </dd></dl>
 <dl>
-<dt>
-</dt><dd> #D<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>biter<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Chocolate Biter
+<dd> #D<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>biter<tt>&nbsp;&nbsp;&nbsp;</tt>Chocolate Biter
 </dd></dl>
 <dl>
-<dt>
-</dt><dd> biter<tt>&nbsp;<wbr>&nbsp;<wbr></tt>chocolate/truffle/cocoa3/biter
+<dd> biter<tt>&nbsp;&nbsp;</tt>chocolate/truffle/cocoa3/biter
 </dd></dl>
 <p> When you are installing TkCVS, you may like to add these additional lines to the modules file (remember to check out the modules module from the repository, and then commit it again when you have finished the edits). </p>
 <p> These extension lines commence with a &quot;#&quot; character, so CVS interprets them as comments. They can be safely left in the file whether you are using TkCVS or not. </p>

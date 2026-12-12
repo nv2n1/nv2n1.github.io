@@ -4,6 +4,7 @@ name: "stdbasic_ios"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdbasic_ios/"
+description: "std::basic_ios<CharT,Traits>::~basic_ios - std::basic_ios<CharT,Traits>::~basic_ios"
 ---
 
 std::basic_ios&lt;CharT,Traits&gt;::~basic_ios - std::basic_ios&lt;CharT,Traits&gt;::~basic_ios

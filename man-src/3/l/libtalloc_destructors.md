@@ -52,4 +52,4 @@ struct list_el *list_insert_free(TALLOC_CTX *mem_ctx,
     return el;
 }
 </code></pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>

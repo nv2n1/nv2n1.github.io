@@ -4,6 +4,7 @@ name: "stdatomic_flagoperator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomic_flagoperator/"
+description: "std::atomic_flag::operator= - std::atomic_flag::operator="
 ---
 
 std::atomic_flag::operator= - std::atomic_flag::operator=

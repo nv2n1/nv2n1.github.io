@@ -4,6 +4,7 @@ name: "init_dummy_netdev"
 section: "9"
 letter: "i"
 url: "/docs/linux/man/9-init_dummy_netdev/"
+description: "init_dummy_netdev - init a dummy network device for NAPI"
 ---
 
 init_dummy_netdev - init a dummy network device for NAPI
@@ -15,7 +16,7 @@ init_dummy_netdev - init a dummy network device for NAPI
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>device to init</dd></dl>
+<dl><dd>device to init</dd></dl>
 
 <h2>Description</h2>
 

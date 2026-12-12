@@ -75,23 +75,23 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>&nbsp;normal variate probabilities:<br/>
-&nbsp;<wbr>&nbsp;[-4:-3]: 0.13%<br/>
-&nbsp;<wbr>&nbsp;[-3:-2]: 2.14%<br/>
-&nbsp;<wbr>&nbsp;[-2:-1]: 13.59%<br/>
-&nbsp;<wbr>&nbsp;[-1: 0]: 34.13%<br/>
-&nbsp;<wbr>&nbsp;[ 0: 1]: 34.13%<br/>
-&nbsp;<wbr>&nbsp;[ 1: 2]: 13.59%<br/>
-&nbsp;<wbr>&nbsp;[ 2: 3]: 2.14%<br/>
-&nbsp;<wbr>&nbsp;[ 3: 4]: 0.13%<br/>
-&nbsp;<wbr>&nbsp;special values:<br/>
-&nbsp;<wbr>&nbsp;erf(-0) = -0.00<br/>
-&nbsp;<wbr>&nbsp;erf(Inf) = 1.00</p>
+<p>&nbsp;&nbsp;normal variate probabilities:<br/>
+&nbsp;&nbsp;[-4:-3]: 0.13%<br/>
+&nbsp;&nbsp;[-3:-2]: 2.14%<br/>
+&nbsp;&nbsp;[-2:-1]: 13.59%<br/>
+&nbsp;&nbsp;[-1: 0]: 34.13%<br/>
+&nbsp;&nbsp;[ 0: 1]: 34.13%<br/>
+&nbsp;&nbsp;[ 1: 2]: 13.59%<br/>
+&nbsp;&nbsp;[ 2: 3]: 2.14%<br/>
+&nbsp;&nbsp;[ 3: 4]: 0.13%<br/>
+&nbsp;&nbsp;special values:<br/>
+&nbsp;&nbsp;erf(-0) = -0.00<br/>
+&nbsp;&nbsp;erf(Inf) = 1.00</p>
 <h2>See also</h2>
 <p>erfc<br/>
 erfcf<br/>
 erfcl complementary error function<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function)</i><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

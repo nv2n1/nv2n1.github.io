@@ -11,7 +11,7 @@ description: "fauxv – print the auxiliary vector"
 <p> fauxv &#8211; print the auxiliary vector </p>
 <h2>SYNOPSIS</h2>
 <dl>
-<dt> <code>fauxv</code> [<i>options</i>] {<i>pid</i>&#8230; | <i>core-file</i>&nbsp;<wbr>[&nbsp;<wbr><i>core-executable</i>&nbsp;<wbr>]&#8230; }</dt></dl>
+<dt> <code>fauxv</code> [<i>options</i>] {<i>pid</i>&#8230; | <i>core-file</i>&nbsp;[&nbsp;<i>core-executable</i>&nbsp;]&#8230; }</dt></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>fauxv</code>prints the auxiliary vector of the specified process or core-file.</p>
 <h3>Standard Frysk Options</h3>
@@ -20,20 +20,16 @@ description: "fauxv – print the auxiliary vector"
 <dd>The full path of the executable to read.</dd></dl>
 <p> <code>-noexe</code></p>
 <dl>
-<dt>
-</dt><dd> Do not attempt to read the corresponding executable when loading a core file.</dd></dl>
+<dd> Do not attempt to read the corresponding executable when loading a core file.</dd></dl>
 <p> <code>-sysroot </code><i>directory</i></p>
 <dl>
-<dt>
-</dt><dd> The system root directory under which all executables, libraries, and source are located.</dd></dl>
+<dd> The system root directory under which all executables, libraries, and source are located.</dd></dl>
 <p> <code>-debug </code><i>class</i><code>=</code><i>level</i><code>&#8230;</code></p>
 <dl>
-<dt>
-</dt><dd> Set internal debug-tracing of the specified Java <i>class</i> to <i>level</i> (level can be NONE, INFO, WARNING, FINE, and FINEST). If the <i>level</i> is absent, FINE is assumed; if the <i>class</i> is absent, the global level is set.</dd></dl>
+<dd> Set internal debug-tracing of the specified Java <i>class</i> to <i>level</i> (level can be NONE, INFO, WARNING, FINE, and FINEST). If the <i>level</i> is absent, FINE is assumed; if the <i>class</i> is absent, the global level is set.</dd></dl>
 <h2>EXAMPLE</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 fauxv 1234
 </pre>

@@ -5,6 +5,7 @@ name: "globus_ftp_control_dcau_subject_s"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_ftp_control_dcau_subject_s/"
+description: "globus_ftp_control_dcau_subject_s - Control DCAU subject authentication type."
 ---
 
 globus_ftp_control_dcau_subject_s - 

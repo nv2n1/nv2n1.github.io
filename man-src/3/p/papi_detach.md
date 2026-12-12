@@ -33,7 +33,7 @@ original executing thread.
 @retval PAPI_EISRUN 
  The event set is currently counting events. 
 @par Examples:</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <pre>* int EventSet = PAPI_NULL;
 * unsigned long pid;
 * pid = fork( );
@@ -51,9 +51,9 @@ original executing thread.
 <p><code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_set_opt</code> </dd>
-<p>&nbsp;<wbr><code>PAPI_list_threads</code>&nbsp;<wbr> </p>
-<p>&nbsp;<wbr><code>PAPI_thread_id</code>&nbsp;<wbr> </p>
-<p>&nbsp;<wbr><code>PAPI_thread_init</code>&nbsp;<wbr></dl>
+<p>&nbsp;<code>PAPI_list_threads</code>&nbsp; </p>
+<p>&nbsp;<code>PAPI_thread_id</code>&nbsp; </p>
+<p>&nbsp;<code>PAPI_thread_init</code>&nbsp;</dl>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for PAPI from the source code.</p>
 </p>

@@ -10,16 +10,15 @@ description: "docker-wait – Block until a container stops, then print its exit
 
 <p> docker-wait &#8211; Block until a container stops, then print its exit code. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>docker wait</code> [<code>&#8211;help</code>] CONTAINER [CONTAINER&#8230;] </p>
+<p> <code>docker wait</code> [<code>--help</code>] CONTAINER [CONTAINER&#8230;] </p>
 <h2>DESCRIPTION</h2>
 <p> Block until a container stops, then print its exit code. </p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Print usage statement </p>
+<p> <code>--help</code><br/>
+&nbsp;&nbsp;Print usage statement </p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker run -d fedora sleep 99
 079b83f558a2bc52ecad6b2a5de13622d584e6bb1aea058c11b36511e85e7622

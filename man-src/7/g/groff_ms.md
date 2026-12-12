@@ -418,7 +418,7 @@ An Unnumbered Subheading
 <dd> <p> [<i>txt</i> [<i>post</i> [<i>pre</i>]]] Sets its first argument in <code>bold type</code>. If you specify a second argument, <i>groff</i> prints it in the previous font after the bold text, with no intervening space (this allows you to set punctuation after the highlighted text without highlighting the punctuation). Similarly, it prints the third argument (if any) in the previous font <code>before</code> the first argument. For example, </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> .B foo ) ( </p>
  </dd></dl>
@@ -549,7 +549,7 @@ An Unnumbered Subheading
 <p>You can specify symbolic footnotes by placing the mark character (such as <code>\(dg</code> for the dagger character) in the body text, followed by the text of the footnote enclosed by <code>FS&nbsp;\(dg</code> and <code>FE</code> macros. </p>
 <p>You can control how <i>groff</i> prints footnote numbers by changing the value of the <code>FF</code> register as follows: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>0</dt>
 <dd> <p> Prints the footnote number as a superscript; indents the footnote (default). </p>
@@ -575,7 +575,7 @@ An Unnumbered Subheading
 <dd> <p> Use the <code>OH</code> and <code>EH</code> macros to define headers for the odd and even pages, and <code>OF</code> and <code>EF</code> macros to define footers for the odd and even pages. This is more flexible than defining the individual strings. The syntax for these macros is as follows: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>.</code><i>XX</i><code> &#8216;</code><i>left</i><code>&#8216;</code><i>center</i><code>&#8216;</code><i>right</i><code>&#8216;</code> </p>
  </dd></dl>

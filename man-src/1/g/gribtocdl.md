@@ -12,7 +12,7 @@ description: "gribtocdl – create netCDF CDL-file from GRIB dataset"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt> <code></dt>
-<dd>gribtocdl [-v] [-g&nbsp;<wbr></code><i>tabfile</i>] [-q&nbsp;<wbr><i>qspecs</i>] <i>gribfiles</i></dd></dl>
+<dd>gribtocdl [-v] [-g&nbsp;</code><i>tabfile</i>] [-q&nbsp;<i>qspecs</i>] <i>gribfiles</i></dd></dl>
 <h2>DESCRIPTION</h2>
 <p> This program decodes GRIB products and generates to stdout the corresponding CDL code that can be used in <code><a href="/docs/linux/man/1-gribtonc/">gribtonc</a></code>(1) to convert the GRIB products to netCDF format. The default parameter translation is made according to a definition by UCAR, but the user may supply specific translations in a separate file by the -g tabfile option. The user-supplied translations will override the default ones. </p>
 <h2>OPTIONS</h2>
@@ -27,8 +27,7 @@ description: "gribtocdl – create netCDF CDL-file from GRIB dataset"
 <h2>FORMAT OF GRIB TO NETCDF TRANSLATION TABLE</h2>
 <p> The format of the translation table is as follows: Each line contains</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 GRIB parameter number
 netCDF parameter name (cannot start with digit, [A-Za-z0-9_] only )
@@ -41,24 +40,21 @@ An optional comment
 <h2>EXAMPLE</h2>
 <p> The command</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 gribtocdl -v -g my.tab sst.grib &gt; sst.cdl
 </pre>
 </dd></dl>
 <p> will decode the products in sst.grib and generate the corresponding CDL code into file sst.cdl. The file my.tab contains a specific conversion table to be used when naming a parameter from GRIB. Later the GRIB file may be converted to netCDF by using gribtonc:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 gribtonc -v -g my.tab sst.cdl sst.nc &lt; sst.grib
 </pre>
 </dd></dl>
 <p> The file my.tab looks like this:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 Grib;
 netCDF;

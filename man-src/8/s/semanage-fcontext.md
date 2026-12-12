@@ -9,7 +9,7 @@ description: "semanage-fcontext – SELinux Policy Management file context tool"
 
 <p>semanage-fcontext &#8211; SELinux Policy Management file context tool </p>
 <h2>Synopsis</h2>
-<p><code>semanage fcontext [-h] [-n] [-N] [-S STORE] [ &#8211;add ( -t TYPE -f FTYPE -r RANGE -s SEUSER | -e EQUAL ) FILE_SPEC ) | &#8211;delete ( -t TYPE -f FTYPE | -e EQUAL ) FILE_SPEC ) | &#8211;deleteall | &#8211;extract | &#8211;list [-C] | &#8211;modify ( -t TYPE -f FTYPE -r RANGE -s SEUSER | -e EQUAL ) FILE_SPEC ) ]</code> </p>
+<p><code>semanage fcontext [-h] [-n] [-N] [-S STORE] [ --add ( -t TYPE -f FTYPE -r RANGE -s SEUSER | -e EQUAL ) FILE_SPEC ) | --delete ( -t TYPE -f FTYPE | -e EQUAL ) FILE_SPEC ) | --deleteall | --extract | --list [-C] | --modify ( -t TYPE -f FTYPE -r RANGE -s SEUSER | -e EQUAL ) FILE_SPEC ) ]</code> </p>
 <h2>Description</h2>
 <p>semanage is used to configure certain elements of SELinux policy without requiring modification to or recompilation from policy sources. semanage fcontext is used to manage the default file system labeling on an SELinux system. This command maps file paths using regular expressions to SELinux labels. </p>
 <h2>Options</h2>

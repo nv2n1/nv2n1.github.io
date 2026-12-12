@@ -16,91 +16,91 @@ description: "gimptool-2.0 – script to perform various GIMPy functions"
 <h2>Options</h2>
 <p><i>gimptool-2.0</i> accepts the following options:</p>
 <dl>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Print the currently installed version of <i>GIMP</i> on the standard output.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Print out the help blurb, showing commonly used commandline options.</dd>
-<dt><code>&#8211;quiet</code></dt>
+<dt><code>--quiet</code></dt>
 <dd>Run quietly without echoing any of the build commands.</dd>
-<dt><code>&#8211;silent</code></dt>
+<dt><code>--silent</code></dt>
 <dd>Run silently without echoing any of the build commands. Same as &#8211;quiet.</dd>
 <dt><code>-n</code></dt>
 <dd>Test mode. Print the commands but don&#8217;t actually execute them. Useful for making dry runs for testing.</dd>
-<dt><code>&#8211;just-print</code></dt>
+<dt><code>--just-print</code></dt>
 <dd>Test mode. Print the commands but don&#8217;t actually execute them. Same as -n.</dd>
-<dt><code>&#8211;dry-run</code></dt>
+<dt><code>--dry-run</code></dt>
 <dd>Test mode. Print the commands but don&#8217;t actually execute them. Same as -n.</dd>
-<dt><code>&#8211;recon</code></dt>
+<dt><code>--recon</code></dt>
 <dd>Test mode. Print the commands but don&#8217;t actually execute them. Same as -n.</dd>
-<dt><code>&#8211;msvc-syntax</code></dt>
+<dt><code>--msvc-syntax</code></dt>
 <dd>Useful on Windows. Outputs the compiler and linker flags in the syntax used by Microsoft&#8217;s toolchain. Passed to the pkg-config command that does most of <i>gimptool-2.0</i>&#8216;s work.</dd>
-<dt><code>&#8211;bindir</code></dt>
+<dt><code>--bindir</code></dt>
 <dd>Outputs the bindir used to install the <i>GIMP</i>.</dd>
-<dt><code>&#8211;sbindir</code></dt>
+<dt><code>--sbindir</code></dt>
 <dd>Outputs the sbindir used to install the <i>GIMP</i>.</dd>
-<dt><code>&#8211;libexecdir</code></dt>
+<dt><code>--libexecdir</code></dt>
 <dd>Outputs the libexecdir used to install the <i>GIMP</i>.</dd>
-<dt><code>&#8211;datadir</code></dt>
+<dt><code>--datadir</code></dt>
 <dd>Outputs the datadir used to install the <i>GIMP</i>.</dd>
-<dt><code>&#8211;sysconfdir</code></dt>
+<dt><code>--sysconfdir</code></dt>
 <dd>Outputs the sysconfdir used to install the <i>GIMP</i>.</dd>
-<dt><code>&#8211;sharedstatedir</code></dt>
+<dt><code>--sharedstatedir</code></dt>
 <dd>Outputs the sharedstatedir used to install the <i>GIMP</i>.</dd>
-<dt><code>&#8211;localstatedir</code></dt>
+<dt><code>--localstatedir</code></dt>
 <dd>Outputs the localstatedir used to install the <i>GIMP</i>.</dd>
-<dt><code>&#8211;libdir</code></dt>
+<dt><code>--libdir</code></dt>
 <dd>Outputs the libdir used to install the <i>GIMP</i>.</dd>
-<dt><code>&#8211;infodir</code></dt>
+<dt><code>--infodir</code></dt>
 <dd>Outputs the infodir used to install the <i>GIMP</i>.</dd>
-<dt><code>&#8211;mandir</code></dt>
+<dt><code>--mandir</code></dt>
 <dd>Outputs the mandir used to install the <i>GIMP</i>.</dd>
-<dt><code>&#8211;includedir</code></dt>
+<dt><code>--includedir</code></dt>
 <dd>Outputs the includedir used to install the <i>GIMP</i>.</dd>
-<dt><code>&#8211;gimpdatadir</code></dt>
+<dt><code>--gimpdatadir</code></dt>
 <dd>Outputs the actual directory where the <i>GIMP</i> data files were installed.</dd>
-<dt><code>&#8211;gimpplugindir</code></dt>
+<dt><code>--gimpplugindir</code></dt>
 <dd>Outputs the actual directory where the <i>GIMP</i> plug-ins were installed.</dd>
-<dt><code>&#8211;build </code><i>plug-in.c</i></dt>
+<dt><code>--build </code><i>plug-in.c</i></dt>
 <dd>Compile and link <i>plug-in.c</i> into a <i>GIMP</i> plug-in.</dd>
-<dt><code>&#8211;build-strip </code><i>plug-in.c</i></dt>
+<dt><code>--build-strip </code><i>plug-in.c</i></dt>
 <dd>Compile,link, and strip <i>plug-in.c</i> into a <i>GIMP</i> plug-in.</dd>
-<dt><code>&#8211;install </code><i>plug-in.c</i></dt>
+<dt><code>--install </code><i>plug-in.c</i></dt>
 <dd>Compile, link, and install <i>plug-in.c</i> into the user&#8217;s personal <i>GIMP</i> plug-in directory (<code>$HOME</code>/.gimp-2.8/plug-ins)</dd>
-<dt><code>&#8211;install-strip </code><i>plug-in.c</i></dt>
+<dt><code>--install-strip </code><i>plug-in.c</i></dt>
 <dd>Compile, link,strip, and install <i>plug-in.c</i> into the user&#8217;s personal <i>GIMP</i> plug-in directory (<code>$HOME</code>/.gimp-2.8/plug-ins)</dd>
-<dt><code>&#8211;install-admin </code><i>plug-in.c</i></dt>
+<dt><code>--install-admin </code><i>plug-in.c</i></dt>
 <dd>Compile, link, and install <i>plug-in.c</i> into the system-wide <i>GIMP</i> plug-in directory (/usr/lib64/gimp/2.0/plug-ins)</dd>
-<dt><code>&#8211;install-bin </code><i>plug-in</i></dt>
+<dt><code>--install-bin </code><i>plug-in</i></dt>
 <dd>Install <i>plug-in</i> into the user&#8217;s personal <i>GIMP</i> plug-in directory (<code>$HOME</code>/.gimp-2.8/plug-ins)</dd>
-<dt><code>&#8211;install-admin-bin </code><i>plug-in</i></dt>
+<dt><code>--install-admin-bin </code><i>plug-in</i></dt>
 <dd>Install <i>plug-in</i> into the system-wide <i>GIMP</i> plug-in directory (/usr/lib64/gimp/2.0/plug-ins)</dd>
-<dt><code>&#8211;install-bin-strip </code><i>plug-in</i></dt>
+<dt><code>--install-bin-strip </code><i>plug-in</i></dt>
 <dd>Install stripped <i>plug-in</i> into the user&#8217;s personal <i>GIMP</i> plug-in directory (<code>$HOME</code>/.gimp-2.8/plug-ins)</dd>
-<dt><code>&#8211;install-admin-bin-strip </code><i>plug-in</i></dt>
+<dt><code>--install-admin-bin-strip </code><i>plug-in</i></dt>
 <dd>Install stripped <i>plug-in</i> into the system-wide <i>GIMP</i> plug-in directory (/usr/lib64/gimp/2.0/plug-ins)</dd>
-<dt><code>&#8211;install-script </code><i>script.scm</i></dt>
+<dt><code>--install-script </code><i>script.scm</i></dt>
 <dd>Install <i>script.scm</i> into the user&#8217;s personal <i>GIMP</i> script directory (<code>$HOME</code>/.gimp-2.8/scripts)</dd>
-<dt><code>&#8211;install-admin-script </code><i>script.scm</i></dt>
+<dt><code>--install-admin-script </code><i>script.scm</i></dt>
 <dd>Install <i>script.scm</i> into the system-wide <i>GIMP</i> script directory (/usr/share/gimp/2.0/scripts)</dd>
-<dt><code>&#8211;uninstall-bin </code><i>plug-in</i></dt>
+<dt><code>--uninstall-bin </code><i>plug-in</i></dt>
 <dd>Uninstall <i>plug-in</i> from the user&#8217;s personal <i>GIMP</i> plug-in directory (<code>$HOME</code>/.gimp-2.8/plug-ins)</dd>
-<dt><code>&#8211;uninstall-admin-bin </code><i>plug-in</i></dt>
+<dt><code>--uninstall-admin-bin </code><i>plug-in</i></dt>
 <dd>Uninstall <i>plug-in</i> from the system-wide <i>GIMP</i> plug-in directory (/usr/lib64/gimp/2.0/plug-ins)</dd>
-<dt><code>&#8211;uninstall-script </code><i>script.scm</i></dt>
+<dt><code>--uninstall-script </code><i>script.scm</i></dt>
 <dd>Uninstall <i>script.scm</i> from the user&#8217;s personal <i>GIMP</i> script directory (<code>$HOME</code>/.gimp-2.8/scripts)</dd>
-<dt><code>&#8211;uninstall-admin-script </code><i>script.scm</i></dt>
+<dt><code>--uninstall-admin-script </code><i>script.scm</i></dt>
 <dd>Uninstall <i>script.scm</i> from the system-wide <i>GIMP</i> script directory (/usr/share/gimp/2.0/scripts)</dd>
-<dt><code>&#8211;libs</code></dt>
+<dt><code>--libs</code></dt>
 <dd>Print the linker flags that are necessary to link a <i>GIMP</i> plug-in.</dd>
-<dt><code>&#8211;libs-noui</code></dt>
+<dt><code>--libs-noui</code></dt>
 <dd>Print the linker flags that are necessary to link a <i>GIMP</i> plug-in, for plug-ins that do not require the GTK+ libraries.</dd>
-<dt><code>&#8211;cflags</code></dt>
+<dt><code>--cflags</code></dt>
 <dd>Print the compiler flags that are necessary to compile a <i>GIMP</i> plug-in.</dd>
-<dt><code>&#8211;clags-noui</code></dt>
+<dt><code>--clags-noui</code></dt>
 <dd>Print the compiler flags that are necessary to compile a <i>GIMP</i> plug-in for plug-ins that do not require the GTK+ libraries.</dd>
-<dt><code>&#8211;prefix=PREFIX</code></dt>
+<dt><code>--prefix=PREFIX</code></dt>
 <dd>If specified, use PREFIX instead of the installation prefix that <i>GIMP</i> was built with when computing the output for the &#8211;cflags and &#8211;libs options. This option is also used for the exec prefix if &#8211;exec-prefix was not specified. This option must be specified before any &#8211;libs or &#8211;cflags options.</dd>
-<dt><code>&#8211;exec-prefix=PREFIX</code></dt>
+<dt><code>--exec-prefix=PREFIX</code></dt>
 <dd>If specified, use PREFIX instead of the installation exec prefix that <i>GIMP</i> was built with when computing the output for the &#8211;cflags and &#8211;libs options. This option must be specified before any &#8211;libs or &#8211;cflags options. </dd>
 </dl>
 <h2>Environment</h2>

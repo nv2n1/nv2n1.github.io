@@ -27,8 +27,7 @@ description: "git-guilt – calculate change between two revisions"
 <h2>Examples</h2>
 <p> Find blame on unstaged modified files:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ git guilt      (1)
 spacewander                   ++++
@@ -38,8 +37,7 @@ plusses means that the file has four lines, all contributed by spacewander.
 </dd></dl>
 <p> Find blame delta between two commits:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ git guilt HEAD ~3 HEAD ^
     spacewander++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ +(115)
@@ -49,8 +47,7 @@ $ git guilt HEAD ~3 HEAD ^
 </dd></dl>
 <p> Find blame delta over the last three weeks:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 $ git guilt `git log&#8211; until = &#8220;3 weeks ago&#8221; &#8211;format = &#8220;%H&#8221; &#8211; n 1` Paul Schreiber++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ +(349)spacewander++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ +(113)Mark Eissler++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++CJ++ ++ +nickl &#8211; -Jesse Sipprell &#8211;<br/>
                                                         Evan Grim &#8211;<br/>
                                                         Ben Parnell &#8211;<br/>
@@ -60,8 +57,7 @@ $ git guilt `git log&#8211; until = &#8220;3 weeks ago&#8221; &#8211;format = &#
 <p> $ git guilt @{3.weeks.ago} </p>
 <p> Find blame delta for a topic branch:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ git guilt `git merge - base master git - guilt` git - guilt spacewander++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ ++ +(112)
 </code></pre>

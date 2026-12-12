@@ -9,12 +9,12 @@ description: "userhelper – A helper interface to PAM."
 
 <p>userhelper &#8211; A helper interface to PAM.</p>
 <h2>Synopsis</h2>
-<p><code>userhelper</code> [&nbsp;<wbr>-t&nbsp;<wbr>] [&nbsp;<wbr>-w prog args&nbsp;<wbr>] [&nbsp;<wbr>-c&nbsp;<wbr>] [&nbsp;<wbr>-f full-name&nbsp;<wbr>] [&nbsp;<wbr>-o office&nbsp;<wbr>] [&nbsp;<wbr>-p office-phone&nbsp;<wbr>] [&nbsp;<wbr>-h home-phone&nbsp;<wbr>] [&nbsp;<wbr>-s shell&nbsp;<wbr>] [&nbsp;<wbr>username ] </p>
+<p><code>userhelper</code> [&nbsp;-t&nbsp;] [&nbsp;-w prog args&nbsp;] [&nbsp;-c&nbsp;] [&nbsp;-f full-name&nbsp;] [&nbsp;-o office&nbsp;] [&nbsp;-p office-phone&nbsp;] [&nbsp;-h home-phone&nbsp;] [&nbsp;-s shell&nbsp;] [&nbsp;username ] </p>
 <h2>Description</h2>
 <p>NOTE this program is NOT intended to be run interactively. If you want to change this information on the command line use <i><a href="/docs/linux/man/1-passwd/">passwd</a></i>(1), <i><a href="/docs/linux/man/1-chfn/">chfn</a></i>(1), or <i><a href="/docs/linux/man/1-chsh/">chsh</a></i>(1). This program provides a basic interface to change a user&#8217;s password, gecos information, and shell. The main difference between this program and its traditional equivalents is that prompts are written to standard out to make it easy for a GUI wrapper to interface to it as a child process. The output is in the form of:</p>
 <dl>
 <dt>&lt;number&gt; &lt;string&gt;</dt>
-<dd></dd></dl>
+</dl>
 <p> Where the number is the type of prompt returned from libpam, and the string is the prompt to give the user. The prompt numbers are as follows:</p>
 <dl>
 <dt>1</dt>

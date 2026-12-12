@@ -4,6 +4,7 @@ name: "oscap-vm"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-oscap-vm/"
+description: "oscap-vm - Tool for offline SCAP evaluation of virtual machines."
 ---
 
 oscap-vm - Tool for offline SCAP evaluation of virtual machines.
@@ -21,22 +22,22 @@ $ oscap-vm image VM_STORAGE_IMAGE xccdf eval [options] INPUT_CONTENT
  $ oscap-vm domain VM_DOMAIN xccdf eval [options] INPUT_CONTENT 
 
  supported oscap xccdf eval options are: 
-&nbsp;<wbr>&nbsp;<wbr>--profile 
-&nbsp;<wbr>&nbsp;<wbr>--tailoring-file 
-&nbsp;<wbr>&nbsp;<wbr>--tailoring-id 
-&nbsp;<wbr>&nbsp;<wbr>--cpe&nbsp;<wbr>(external OVAL dependencies are not supported yet!) 
-&nbsp;<wbr>&nbsp;<wbr>--oval-results 
-&nbsp;<wbr>&nbsp;<wbr>--sce-results 
-&nbsp;<wbr>&nbsp;<wbr>--check-engine-results 
-&nbsp;<wbr>&nbsp;<wbr>--results 
-&nbsp;<wbr>&nbsp;<wbr>--results-arf 
-&nbsp;<wbr>&nbsp;<wbr>--report 
-&nbsp;<wbr>&nbsp;<wbr>--skip-valid 
-&nbsp;<wbr>&nbsp;<wbr>--fetch-remote-resources 
-&nbsp;<wbr>&nbsp;<wbr>--progress 
-&nbsp;<wbr>&nbsp;<wbr>--datastream-id 
-&nbsp;<wbr>&nbsp;<wbr>--xccdf-id 
-&nbsp;<wbr>&nbsp;<wbr>--benchmark-id
+&nbsp;&nbsp;--profile 
+&nbsp;&nbsp;--tailoring-file 
+&nbsp;&nbsp;--tailoring-id 
+&nbsp;&nbsp;--cpe&nbsp;(external OVAL dependencies are not supported yet!) 
+&nbsp;&nbsp;--oval-results 
+&nbsp;&nbsp;--sce-results 
+&nbsp;&nbsp;--check-engine-results 
+&nbsp;&nbsp;--results 
+&nbsp;&nbsp;--results-arf 
+&nbsp;&nbsp;--report 
+&nbsp;&nbsp;--skip-valid 
+&nbsp;&nbsp;--fetch-remote-resources 
+&nbsp;&nbsp;--progress 
+&nbsp;&nbsp;--datastream-id 
+&nbsp;&nbsp;--xccdf-id 
+&nbsp;&nbsp;--benchmark-id
 
 <h3>Evaluation of OVAL content</h3>
 
@@ -45,15 +46,15 @@ $ oscap-vm image VM_STORAGE_IMAGE oval eval [options] INPUT_CONTENT
  $ oscap-vm domain VM_DOMAIN oval eval [options] INPUT_CONTENT 
 
  supported oscap oval eval options are: 
-&nbsp;<wbr>&nbsp;<wbr>--id 
-&nbsp;<wbr>&nbsp;<wbr>--variables 
-&nbsp;<wbr>&nbsp;<wbr>--directives 
-&nbsp;<wbr>&nbsp;<wbr>--results 
-&nbsp;<wbr>&nbsp;<wbr>--report 
-&nbsp;<wbr>&nbsp;<wbr>--skip-valid 
-&nbsp;<wbr>&nbsp;<wbr>--datastream-id 
-&nbsp;<wbr>&nbsp;<wbr>--oval-id 
-&nbsp;<wbr>&nbsp;<wbr>--probe-root
+&nbsp;&nbsp;--id 
+&nbsp;&nbsp;--variables 
+&nbsp;&nbsp;--directives 
+&nbsp;&nbsp;--results 
+&nbsp;&nbsp;--report 
+&nbsp;&nbsp;--skip-valid 
+&nbsp;&nbsp;--datastream-id 
+&nbsp;&nbsp;--oval-id 
+&nbsp;&nbsp;--probe-root
 
 <h3>Collection of OVAL System Characteristic</h3>
 
@@ -62,10 +63,10 @@ $ oscap-vm image VM_STORAGE_IMAGE oval collect [options] INPUT_CONTENT
  $ oscap-vm domain VM_DOMAIN oval collect [options] INPUT_CONTENT 
 
  supported oscap oval collect options are: 
-&nbsp;<wbr>&nbsp;<wbr>--id 
-&nbsp;<wbr>&nbsp;<wbr>--syschar 
-&nbsp;<wbr>&nbsp;<wbr>--variables 
-&nbsp;<wbr>&nbsp;<wbr>--skip-valid
+&nbsp;&nbsp;--id 
+&nbsp;&nbsp;--syschar 
+&nbsp;&nbsp;--variables 
+&nbsp;&nbsp;--skip-valid
 
 <h2>Reporting Bugs</h2>
 

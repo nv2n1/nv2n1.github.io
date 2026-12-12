@@ -10,7 +10,7 @@ description: "comm – compare two sorted files line by line"
 
 <p> comm &#8211; compare two sorted files line by line </p>
 <h2>SYNOPSIS</h2>
-<p> <code>comm</code> [<i>,OPTION/</i>]&#8230; <i>,FILE1 FILE2/</i></p>
+<p> <code>comm</code> [<i>OPTION</i>]&#8230; <i>FILE1 FILE2</i></p>
 <h2>DESCRIPTION</h2>
 <p> Compare sorted files FILE1 and FILE2 line by line. </p>
 <p> When FILE1 or FILE2 (not both) is -, read standard input. </p>
@@ -22,19 +22,19 @@ description: "comm – compare two sorted files line by line"
 <dd> suppress column 2 (lines unique to FILE2)</dd>
 <dt><code>-3</code></dt>
 <dd> suppress column 3 (lines that appear in both files)</dd>
-<dt><code>&#8211;check-order</code></dt>
+<dt><code>--check-order</code></dt>
 <dd> check that the input is correctly sorted, even if all input lines are pairable</dd>
-<dt><code>&#8211;nocheck-order</code></dt>
+<dt><code>--nocheck-order</code></dt>
 <dd> do not check that the input is correctly sorted</dd>
-<dt><code>&#8211;output-delimiter</code>=<i>,STR/</i></dt>
+<dt><code>--output-delimiter</code>=<i>STR</i></dt>
 <dd> separate columns with STR</dd>
-<dt><code>&#8211;total</code></dt>
+<dt><code>--total</code></dt>
 <dd> output a summary</dd>
-<dt><code>-z</code>, <code>&#8211;zero-terminated</code></dt>
+<dt><code>-z</code>, <code>--zero-terminated</code></dt>
 <dd> line delimiter is NUL, not newline</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> Note, comparisons honor the rules specified by &#8216;LC_COLLATE&#8217;.</p>
 <h2>EXAMPLES</h2>

@@ -13,8 +13,7 @@ description: "futex_proxy_trylock_atomic – Attempt an atomic lock for the top 
 <h2>Arguments</h2>
 <p><i>pifutex</i></p>
 <dl>
-<dd>
-</dd><dd>the user address of the to futex</dd></dl>
+<dd>the user address of the to futex</dd></dl>
 <p> <i>hb1</i></p>
 <dl>
 <dd>the from futex hash bucket, must be locked by the caller</dd></dl>

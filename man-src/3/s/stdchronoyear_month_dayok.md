@@ -4,6 +4,7 @@ name: "stdchronoyear_month_dayok"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdchronoyear_month_dayok/"
+description: "std::chrono::year_month_day::ok - std::chrono::year_month_day::ok"
 ---
 
 std::chrono::year_month_day::ok - std::chrono::year_month_day::ok
@@ -19,7 +20,7 @@ true if this year_month_day object represents a valid calendar date, that is, th
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;constexpr bool std::chrono::year_month_day::ok() const noexcept { 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return year().ok() &amp;&amp; month().ok() &amp;&amp; day().ok() &amp;&amp; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;day() &lt;= (year()/month()/std::chrono::last).day(); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;constexpr bool std::chrono::year_month_day::ok() const noexcept { 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return year().ok() &amp;&amp; month().ok() &amp;&amp; day().ok() &amp;&amp; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;day() &lt;= (year()/month()/std::chrono::last).day(); 
+&nbsp;&nbsp;}

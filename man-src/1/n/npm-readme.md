@@ -47,7 +47,7 @@ description: "npm – a JavaScript package manager"
 </dd></dl>
 <h3>Even Fancier</h3>
 <p>Get the code with git. Use <code>make</code> to build the docs and do other stuff. If you plan on hacking on npm, <code>make link</code> is your friend. </p>
-<p> If you&#8217;ve got the npm source code, you can also semi-permanently set arbitrary config keys using the <code>./configure &#8211;key=val &#8230;</code>, and then run npm commands by doing <code>node bin/npm-cli.js &lt;command&gt; &lt;args&gt;</code>. (This is helpful for testing, or running stuff without actually installing npm itself.)</p>
+<p> If you&#8217;ve got the npm source code, you can also semi-permanently set arbitrary config keys using the <code>./configure --key=val &#8230;</code>, and then run npm commands by doing <code>node bin/npm-cli.js &lt;command&gt; &lt;args&gt;</code>. (This is helpful for testing, or running stuff without actually installing npm itself.)</p>
 <h2>Windows Install or Upgrade</h2>
 <p>Many improvements for Windows users have been made in npm 3 &#8211; you will have a better experience if you run a recent version of npm. To upgrade, either use Microsoft&#8217;s upgrade tool <i><a rel="nofollow" href="https://github.com/felixrieseberg/npm-windows-upgrade">https://github.com/felixrieseberg/npm-windows-upgrade</a></i>, download a new version of Node <i><a rel="nofollow" href="https://nodejs.org/en/download/">https://nodejs.org/en/download/</a></i>, or follow the Windows upgrade instructions in the Installing/upgrading npm <i><a rel="nofollow" href="https://npm.community/t/installing-upgrading-npm/251/2">https://npm.community/t/installing-upgrading-npm/251/2</a></i> post. </p>
 <p> If that&#8217;s not fancy enough for you, then you can fetch the code with git, and mess with it directly.</p>
@@ -86,8 +86,7 @@ npm config get globalconfig # defaults to /usr/local/etc/npmrc</pre>
 <h2>Bugs</h2>
 <p>When you find issues, please report them:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd>web: <a rel="nofollow" href="https://npm.community/c/bugs">https://npm.community/c/bugs</a> </dd>
 </dl>
@@ -95,8 +94,7 @@ npm config get globalconfig # defaults to /usr/local/etc/npmrc</pre>
 <p> Be sure to include <i>all</i> of the output from the npm command that didn&#8217;t work as expected. The <code>npm-debug.log</code> file is also helpful to provide.</p>
 <h2>See Also</h2>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>&bull;</dt>
 <dd><a href="/docs/linux/man/1-npm/">npm</a>(1)</dd>
 <dt>&bull;</dt>

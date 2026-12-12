@@ -27,66 +27,51 @@ description: "opapmaquery"
 <dd> Port, numbered 1..n. If -h <i>hfi</i> is 0, then <i>port</i> is a system-wide port number. Default is first active port. </dd>
 <dt>-o <i>otype</i></dt>
 <dd> Output type. Default is getportstatus. </dd>
-<dt>
-</dt><dd> Valid output types are:</dd>
+<dd> Valid output types are:</dd>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> classportinfo List of port info records. </p>
 </dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> getportstatus List of port status records. </p>
-</dd><dt>
-</dt><dd> [-m port] [-w vl mask]</dd></dl>
+</dd><dd> [-m port] [-w vl mask]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> clearportstatus Clears the port status. </p>
-</dd><dt>
-</dt><dd> [-n port mask] [-e counter mask] [-w vl mask]</dd></dl>
+</dd><dd> [-n port mask] [-e counter mask] [-w vl mask]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> getdatacounters List of data counters. </p>
-</dd><dt>
-</dt><dd> [-n port mask] [-w vl mask]</dd></dl>
+</dd><dd> [-n port mask] [-w vl mask]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> geterrorcounters List of error counters. </p>
-</dd><dt>
-</dt><dd> [-n port mask] [-w vl mask]</dd></dl>
+</dd><dd> [-n port mask] [-w vl mask]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> geterrorinfo List of error info. </p>
-</dd><dt>
-</dt><dd> [-n port mask]</dd></dl>
+</dd><dd> [-n port mask]</dd></dl>
 </dl>
 <dl>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> clearerrorinfo Clears the error info. </p>
-</dd><dt>
-</dt><dd> [-n port mask] [-e counter mask]</dd></dl>
+</dd><dd> [-n port mask] [-e counter mask]</dd></dl>
 </dl>
 <dt><code>-h and -p options permit a variety of selections:</code></dt>
-<dd>
-</dd><dt>-h 0</dt>
+<dt>-h 0</dt>
 <dd> First active port in system (default). </dd>
 <dt>-h 0 -p 0</dt>
 <dd> First active port in system. </dd>
@@ -99,8 +84,7 @@ description: "opapmaquery"
 <dt>-h <i>x</i>#8217#160;-p <i>y</i></dt>
 <dd> HFI <i>x</i>, port <i>y</i>. </dd>
 <dt><code>otype options vary by report</code></dt>
-<dd>
-</dd><dt>-m <i>port</i></dt>
+<dt>-m <i>port</i></dt>
 <dd> Port in destination device to query/clear. Required when using -l option for all but -o classportinfo. </dd>
 <dt>-n <i>mask</i></dt>
 <dd> Port mask, in hexadecimal. Bits represent ports 63-0. For example: 0x2 for port 1, 0x6 for ports 1, 2. </dd>

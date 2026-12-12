@@ -19,18 +19,18 @@ template &lt;class T&gt;
 template &lt;class T&gt;
 (3)(since C++ 11)
     struct is_nothrow_move_assignable;</code></pre>
-<p>1)&nbsp;<wbr>If T is not a referenceable type&nbsp;<wbr>(i.e., possibly cv-qualified void or a function<br/>
+<p>1)&nbsp;If T is not a referenceable type&nbsp;(i.e., possibly cv-qualified void or a function<br/>
 type with a cv-qualifier-seq or a ref-qualifier), provides a member constant value<br/>
 equal to false. Otherwise, provides a member constant value equal to<br/>
 std::is_assignable&lt;T&amp;, T&amp;&amp;&gt;::value.<br/>
-2)&nbsp;<wbr>Same as 1), but uses std::is_trivially_assignable&lt;T&amp;, T&amp;&amp;&gt;<br/>
-3)&nbsp;<wbr>Same as 1), but uses std::is_nothrow_assignable&lt;T&amp;, T&amp;&amp;&gt;<br/>
-T shall be a complete type,&nbsp;<wbr>(possibly cv-qualified)&nbsp;<wbr>void, or an array of unknown<br/>
+2)&nbsp;Same as 1), but uses std::is_trivially_assignable&lt;T&amp;, T&amp;&amp;&gt;<br/>
+3)&nbsp;Same as 1), but uses std::is_nothrow_assignable&lt;T&amp;, T&amp;&amp;&gt;<br/>
+T shall be a complete type,&nbsp;(possibly cv-qualified)&nbsp;void, or an array of unknown<br/>
 bound. Otherwise, the behavior is undefined.<br/>
 If an instantiation of a template above depends, directly or indirectly, on an<br/>
 incomplete type, and that instantiation could yield a different result if that type<br/>
 were hypothetically completed, the behavior is undefined.<br/>
-&nbsp;<wbr>&nbsp;<wbr>Helper variable templates template&lt; class T &gt;</p>
+&nbsp;&nbsp;Helper variable templates template&lt; class T &gt;</p>
 <p>inline constexpr bool is_move_assignable_v =                           (since C++17)</p>
 <p>is_move_assignable&lt;T&gt;::value;</p>
 <p>template&lt; class T &gt;</p>
@@ -40,37 +40,37 @@ were hypothetically completed, the behavior is undefined.<br/>
 <p>inline constexpr bool is_nothrow_move_assignable_v =                   (since C++17)</p>
 <p>is_nothrow_move_assignable&lt;T&gt;::value; Inherited from std::integral_constant </p>
 <h2>Member constants</h2>
-<p>value&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>true if T is move-assignable, false otherwise<br/>
-<code>[static]</code>&nbsp;<wbr><i>(public static member constant)</i></p>
+<p>value&nbsp;&nbsp;&nbsp;&nbsp;true if T is move-assignable, false otherwise<br/>
+<code>[static]</code>&nbsp;<i>(public static member constant)</i></p>
 <h2>Member functions</h2>
 <p>operator bool converts the object to bool, returns value<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>(public member function)</i><br/>
-operator()&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>returns value<br/>
-<i>(C++14)</i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>(public member function)</i></p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i><br/>
+operator()&nbsp;&nbsp;&nbsp;&nbsp;returns value<br/>
+<i>(C++14)</i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(public member function)</i></p>
 <h2>Member types</h2>
-<p>Type&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Definition<br/>
+<p>Type&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Definition<br/>
 value_type bool<br/>
-type&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>std::integral_constant&lt;bool, value&gt;</p>
+type&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;std::integral_constant&lt;bool, value&gt;</p>
 <h2>Possible implementation</h2>
-<p>template&lt;&nbsp;<wbr>class T&gt;<br/>
+<p>template&lt;&nbsp;class T&gt;<br/>
 struct is_move_assignable<br/>
-&nbsp;<wbr>: std::is_assignable&lt;&nbsp;<wbr>typename std::add_lvalue_reference&lt;T&gt;::type,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>typename std::add_rvalue_reference&lt;T&gt;::type&gt;&nbsp;<wbr>{}; </p>
-<p>template&lt;&nbsp;<wbr>class T&gt;<br/>
+&nbsp;: std::is_assignable&lt;&nbsp;typename std::add_lvalue_reference&lt;T&gt;::type,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typename std::add_rvalue_reference&lt;T&gt;::type&gt;&nbsp;{}; </p>
+<p>template&lt;&nbsp;class T&gt;<br/>
 struct is_trivially_move_assignable<br/>
-&nbsp;<wbr>: std::is_trivially_assignable&lt;&nbsp;<wbr>typename std::add_lvalue_reference&lt;T&gt;::type,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>typename std::add_rvalue_reference&lt;T&gt;::type&gt;&nbsp;<wbr>{}; </p>
-<p>template&lt;&nbsp;<wbr>class T&gt;<br/>
+&nbsp;: std::is_trivially_assignable&lt;&nbsp;typename std::add_lvalue_reference&lt;T&gt;::type,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typename std::add_rvalue_reference&lt;T&gt;::type&gt;&nbsp;{}; </p>
+<p>template&lt;&nbsp;class T&gt;<br/>
 struct is_nothrow_move_assignable<br/>
-&nbsp;<wbr>: std::is_nothrow_assignable&lt;&nbsp;<wbr>typename std::add_lvalue_reference&lt;T&gt;::type,<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>typename std::add_rvalue_reference&lt;T&gt;::type&gt;&nbsp;<wbr>{};</p>
+&nbsp;: std::is_nothrow_assignable&lt;&nbsp;typename std::add_lvalue_reference&lt;T&gt;::type,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;typename std::add_rvalue_reference&lt;T&gt;::type&gt;&nbsp;{};</p>
 <h2>Notes</h2>
 <p>The trait std::is_move_assignable is less strict than MoveAssignable because it does<br/>
-not check the type of the result of the assignment&nbsp;<wbr>(which, for a MoveAssignable<br/>
+not check the type of the result of the assignment&nbsp;(which, for a MoveAssignable<br/>
 type, must be T&amp;), nor the semantic requirement that the target&#8217;s value after the<br/>
 assignment is equivalent to the source&#8217;s value before the assignment.<br/>
 The type does not have to implement a move assignment operator in order to satisfy<br/>
-this trait;&nbsp;<wbr>see MoveAssignable for details. </p>
+this trait;&nbsp;see MoveAssignable for details. </p>
 <h2>Example</h2>
 <p>// Run this code </p>
 <pre><code>#include &lt;iostream&gt;
@@ -110,21 +110,21 @@ int main()
 }
 </code></pre>
 <h2>Output:</h2>
-<p>&nbsp;<wbr>std::string is nothrow move-assignable?&nbsp;<wbr>true<br/>
-&nbsp;<wbr>int[2]&nbsp;<wbr>is move-assignable?&nbsp;<wbr>false<br/>
-&nbsp;<wbr>Foo is trivially move-assignable?&nbsp;<wbr>true<br/>
-&nbsp;<wbr>NoMove is move-assignable?&nbsp;<wbr>true<br/>
-&nbsp;<wbr>NoMove is nothrow move-assignable?&nbsp;<wbr>false</p>
+<p>&nbsp;std::string is nothrow move-assignable?&nbsp;true<br/>
+&nbsp;int[2]&nbsp;is move-assignable?&nbsp;false<br/>
+&nbsp;Foo is trivially move-assignable?&nbsp;true<br/>
+&nbsp;NoMove is move-assignable?&nbsp;true<br/>
+&nbsp;NoMove is nothrow move-assignable?&nbsp;false</p>
 <h2>See also</h2>
 <p>is_assignable<br/>
-is_trivially_assignable&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>checks if a type has a assignment operator for a<br/>
-is_nothrow_assignable&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>specific argument<br/>
-<i>(C++11)</i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>(class template)</i><br/>
+is_trivially_assignable&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;checks if a type has a assignment operator for a<br/>
+is_nothrow_assignable&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;specific argument<br/>
+<i>(C++11)</i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i><br/>
 is_copy_assignable<br/>
 is_trivially_copy_assignable<br/>
-is_nothrow_copy_assignable&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>checks if a type has a copy assignment operator<br/>
-<i>(C++11)</i>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr><i>(class template)</i><br/>
+is_nothrow_copy_assignable&nbsp;&nbsp;&nbsp;checks if a type has a copy assignment operator<br/>
+<i>(C++11)</i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i><br/>
 <i>(C++11)</i><br/>
 <i>(C++11)</i> </p>

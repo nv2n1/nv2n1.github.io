@@ -4,6 +4,7 @@ name: "devm_snd_soc_register_component"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-devm_snd_soc_register_component/"
+description: "devm_snd_soc_register_component - resource managed component registration"
 ---
 
 devm_snd_soc_register_component - resource managed component registration
@@ -15,7 +16,7 @@ devm_snd_soc_register_component - resource managed component registration
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>Device used to manage component</dd></dl>
+<dl><dd>Device used to manage component</dd></dl>
  
 
  <i>cmpnt_drv</i>

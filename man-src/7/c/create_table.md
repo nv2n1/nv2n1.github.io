@@ -80,14 +80,12 @@ and <i>table_constraint</i> is:
 <dd>The column is allowed to contain null values. This is the default. </dd>
 <p> This clause is only provided for compatibility with non-standard SQL databases. Its use is discouraged in new applications.</p>
 <dt><code>UNIQUE (column constraint)</code></dt>
-<dd>
-</dd><dt><code>UNIQUE ( </code><i>column_name</i><code> [, &#8230; ] ) (table constraint)</code></dt>
+<dt><code>UNIQUE ( </code><i>column_name</i><code> [, &#8230; ] ) (table constraint)</code></dt>
 <dd>The UNIQUE constraint specifies that a group of one or more columns of a table can contain only unique values. The behavior of the unique table constraint is the same as that for column constraints, with the additional capability to span multiple columns. </dd>
 <p> For the purpose of a unique constraint, null values are not considered equal. </p>
 <p> Each unique table constraint must name a set of columns that is different from the set of columns named by any other unique or primary key constraint defined for the table. (Otherwise it would just be the same constraint listed twice.)</p>
 <dt><code>PRIMARY KEY (column constraint)</code></dt>
-<dd>
-</dd><dt><code>PRIMARY KEY ( </code><i>column_name</i><code> [, &#8230; ] ) (table constraint)</code></dt>
+<dt><code>PRIMARY KEY ( </code><i>column_name</i><code> [, &#8230; ] ) (table constraint)</code></dt>
 <dd>The primary key constraint specifies that a column or columns of a table can contain only unique (non-duplicate), nonnull values. Technically, PRIMARY KEY is merely a combination of UNIQUE and NOT NULL, but identifying a set of columns as primary key also provides metadata about the design of the schema, as a primary key implies that other tables can rely on this set of columns as a unique identifier for rows. </dd>
 <p> Only one primary key can be specified for a table, whether as a column constraint or a table constraint. </p>
 <p> The primary key constraint should name a set of columns that is different from other sets of columns named by any unique constraint defined for the same table.</p>
@@ -95,14 +93,12 @@ and <i>table_constraint</i> is:
 <dd>The CHECK clause specifies an expression producing a Boolean result which new or updated rows must satisfy for an insert or update operation to succeed. Expressions evaluating to TRUE or UNKNOWN succeed. Should any row of an insert or update operation produce a FALSE result an error exception is raised and the insert or update does not alter the database. A check constraint specified as a column constraint should reference that column&#8217;s value only, while an expression appearing in a table constraint can reference multiple columns. </dd>
 <p> Currently, CHECK expressions cannot contain subqueries nor refer to variables other than columns of the current row.</p>
 <dt><code>REFERENCES </code><i>reftable</i><code> [ ( </code><i>refcolumn</i><code> ) ] [ MATCH </code><i>matchtype</i><code> ] [ ON DELETE </code><i>action</i><code> ] [ ON UPDATE </code><i>action</i><code> ] (column constraint)</code></dt>
-<dd>
-</dd><dt><code>FOREIGN KEY ( </code><i>column</i><code> [, &#8230; ] )</code></dt>
+<dt><code>FOREIGN KEY ( </code><i>column</i><code> [, &#8230; ] )</code></dt>
 <dd>These clauses specify a foreign key constraint, which requires that a group of one or more columns of the new table must only contain values that match values in the referenced column(s) of some row of the referenced table. If <i>refcolumn</i> is omitted, the primary key of the <i>reftable</i> is used. The referenced columns must be the columns of a unique or primary key constraint in the referenced table. Note that foreign key constraints cannot be defined between temporary tables and permanent tables. </dd>
 <p> A value inserted into the referencing column(s) is matched against the values of the referenced table and referenced columns using the given match type. There are three match types: MATCH FULL, MATCH PARTIAL, and MATCH SIMPLE, which is also the default. MATCH FULL will not allow one column of a multicolumn foreign key to be null unless all foreign key columns are null. MATCH SIMPLE allows some foreign key columns to be null while other parts of the foreign key are not null. MATCH PARTIAL is not yet implemented. </p>
 <p> In addition, when the data in the referenced columns is changed, certain actions are performed on the data in this table&#8217;s columns. The ON DELETE clause specifies the action to perform when a referenced row in the referenced table is being deleted. Likewise, the ON UPDATE clause specifies the action to perform when a referenced column in the referenced table is being updated to a new value. If the row is updated, but the referenced column is not actually changed, no action is done. Referential actions other than the NO ACTION check cannot be deferred, even if the constraint is declared deferrable. There are the following possible actions for each clause:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>NO ACTION</code></dt>
 <dd>Produce an error indicating that the deletion or update would create a foreign key constraint violation. If the constraint is deferred, this error will be produced at constraint check time if there still exist any referencing rows. This is the default action.</dd>
 <dt><code>RESTRICT</code></dt>
@@ -118,26 +114,22 @@ and <i>table_constraint</i> is:
 <p> If the referenced column(s) are changed frequently, it might be wise to add an index to the foreign key column so that referential actions associated with the foreign key column can be performed more efficiently.</p>
 <dl>
 <dt><code>DEFERRABLE</code></dt>
-<dd>
-</dd><dt><code>NOT DEFERRABLE</code></dt>
+<dt><code>NOT DEFERRABLE</code></dt>
 <dd>This controls whether the constraint can be deferred. A constraint that is not deferrable will be checked immediately after every command. Checking of constraints that are deferrable can be postponed until the end of the transaction (using the SET CONSTRAINTS [<code><a href="/docs/linux/man/7-set_constraints/">set_constraints</a></code>(7)] command). NOT DEFERRABLE is the default. Only foreign key constraints currently accept this clause. All other constraint types are not deferrable.</dd>
 <dt><code>INITIALLY IMMEDIATE</code></dt>
-<dd>
-</dd><dt><code>INITIALLY DEFERRED</code></dt>
+<dt><code>INITIALLY DEFERRED</code></dt>
 <dd>If a constraint is deferrable, this clause specifies the default time to check the constraint. If the constraint is INITIALLY IMMEDIATE, it is checked after each statement. This is the default. If the constraint is INITIALLY DEFERRED, it is checked only at the end of the transaction. The constraint check time can be altered with the SET CONSTRAINTS [<code><a href="/docs/linux/man/7-set_constraints/">set_constraints</a></code>(7)] command.</dd>
 <dt><code>WITH ( </code><i>storage_parameter</i><code> [= </code><i>value</i><code>] [, &#8230; ] )</code></dt>
 <dd>This clause specifies optional storage parameters for a table or index; see Storage Parameters [<code><a href="/docs/linux/man/7-create_table/">create_table</a></code>(7)] for more information. The WITH clause for a table can also include OIDS=TRUE (or just OIDS) to specify that rows of the new table should have OIDs (object identifiers) assigned to them, or OIDS=FALSE to specify that the rows should not have OIDs. If OIDS is not specified, the default setting depends upon the default_with_oids configuration parameter. (If the new table inherits from any tables that have OIDs, then OIDS=TRUE is forced even if the command says OIDS=FALSE.) </dd>
 <p> If OIDS=FALSE is specified or implied, the new table does not store OIDs and no OID will be assigned for a row inserted into it. This is generally considered worthwhile, since it will reduce OID consumption and thereby postpone the wraparound of the 32-bit OID counter. Once the counter wraps around, OIDs can no longer be assumed to be unique, which makes them considerably less useful. In addition, excluding OIDs from a table reduces the space required to store the table on disk by 4 bytes per row (on most machines), slightly improving performance. </p>
 <p> To remove OIDs from a table after it has been created, use ALTER TABLE [<code><a href="/docs/linux/man/7-alter_table/">alter_table</a></code>(7)].</p>
 <dt><code>WITH OIDS</code></dt>
-<dd>
-</dd><dt><code>WITHOUT OIDS</code></dt>
+<dt><code>WITHOUT OIDS</code></dt>
 <dd>These are obsolescent syntaxes equivalent to WITH (OIDS) and WITH (OIDS=FALSE), respectively. If you wish to give both an OIDS setting and storage parameters, you must use the WITH ( &#8230; ) syntax; see above.</dd>
 <dt><code>ON COMMIT</code></dt>
 <dd>The behavior of temporary tables at the end of a transaction block can be controlled using ON COMMIT. The three options are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>PRESERVE ROWS</code></dt>
 <dd>No special action is taken at the ends of transactions. This is the default behavior.</dd>
 <dt><code>DELETE ROWS</code></dt>

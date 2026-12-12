@@ -11,12 +11,11 @@ description: "XkbAllocGeomKeys – Allocate space for an arbitrary number of key
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Status XkbAllocGeomKeys</code> <code>(XkbRowPtr </code><i>row</i><code>,</code> <code>int </code><i>num_needed</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; row</i></dt>
-<dd>
-</dd><dd>row to which keys should be allocated</dd>
+<dd>row to which keys should be allocated</dd>
 <dt><i>&#8211; num_needed</i></dt>
 <dd>number of new keys required</dd></dl>
 <h2>Description</h2>

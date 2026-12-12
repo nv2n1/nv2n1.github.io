@@ -26,8 +26,8 @@ sox[global - options][format - options] infile1
 <p> SoX is a command-line audio processing tool, particularly suited to making quick, simple edits and to batch processing. If you need an interactive, graphical audio editor, use <code><a href="/docs/linux/man/1-audacity/">audacity</a></code>(1). <center></p>
 <table>
 <tr VALIGN=top>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center>*
 </td>
 </tr>
@@ -144,8 +144,8 @@ sox[global - options][format - options] infile1
 <p> Of course, further options and effects (as described below) can be added to the commands in either form. <center></p>
 <table>
 <tr VALIGN=top>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center>*
 </td>
 </tr>
@@ -173,11 +173,11 @@ sox[global - options][format - options] infile1
 <pre>
    play ... rate -m
 </pre>
-<p> or by using the <code>&#8211;play-rate-arg</code> option (see below). <center></p>
+<p> or by using the <code>--play-rate-arg</code> option (see below). <center></p>
 <table>
 <tr VALIGN=top>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center>*
 </td>
 </tr>
@@ -258,10 +258,10 @@ sox[global - options][format - options] infile1
 <h3>Special Filenames</h3>
 <p> The following special filenames may be used in certain circumstances in place of a normal filename on the command line:</p>
 <dl>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> SoX can be used in simple pipeline operations by using the special filename `-&#8216; which, if used as an input filename, will cause SoX will read audio data from `standard input&#8217; (stdin), and which, if used as the output filename, will cause SoX will send audio data to `standard output&#8217; (stdout). Note that when using this option for the output file, and sometimes when using it for an input file, the file-type (see <code>-t</code> below) must also be given.</dd>
 <dt><code>&quot;|</code><i>program </i>[<i>options</i>] &#8230;<code>&quot;</code></dt>
-<dd> This can be used in place of an input filename to specify the the given program&#8217;s standard output (stdout) be used as an input file. Unlike <code>&#8211;</code> (above), this can be used for several inputs to one SoX command. For example, if `genw&#8217; generates mono WAV formatted signals to its standard output, then the following command makes a stereo file from two generated signals: </dd>
+<dd> This can be used in place of an input filename to specify the the given program&#8217;s standard output (stdout) be used as an input file. Unlike <code>--</code> (above), this can be used for several inputs to one SoX command. For example, if `genw&#8217; generates mono WAV formatted signals to its standard output, then the following command makes a stereo file from two generated signals: </dd>
 <pre>
    sox -M &quot;|genw --imd -&quot; &quot;|genw --thd -&quot; out.wav
 </pre>
@@ -280,16 +280,16 @@ sox[global - options][format - options] infile1
    play --rate 6k &quot;*.vox&quot;
 </pre>
 <p> the given sample rate option will be applied to all three vox files.</p>
-<dt><code>-p</code>, <code>&#8211;sox-pipe</code></dt>
+<dt><code>-p</code>, <code>--sox-pipe</code></dt>
 <dd> This can be used in place of an output filename to specify that the SoX command should be used as in input pipe to another SoX command. For example, the command: </dd>
 <pre>
    play &quot;|sox -n -p synth 2&quot; &quot;|sox -n -p synth 2 tremolo 10&quot; stat
 </pre>
 <p> plays two `files&#8217; in succession, each with different effects. </p>
-<p> <code>-p</code> is in fact an alias for `<code>-t sox &#8211;</code>&#8216;.</p>
-<dt><code>-d</code>, <code>&#8211;default-device</code></dt>
+<p> <code>-p</code> is in fact an alias for `<code>-t sox --</code>&#8216;.</p>
+<dt><code>-d</code>, <code>--default-device</code></dt>
 <dd> This can be used in place of an input or output filename to specify that the default audio device (if one has been built into SoX) is to be used. This is akin to invoking <code>rec</code> or <code>play</code> (as described above).</dd>
-<dt><code>-n</code>, <code>&#8211;null</code></dt>
+<dt><code>-n</code>, <code>--null</code></dt>
 <dd> This can be used in place of an input or output filename to specify that a `null file&#8217; is to be used. Note that here, `null file&#8217; refers to a SoX-specific mechanism and is not related to any operating-system mechanism with a similar name. </dd>
 <p> Using a null file to input audio is equivalent to using a normal audio file that contains an infinite amount of silence, and as such is not generally useful unless used with an effect that specifies a finite time length (such as <code>trim</code> or <code>synth</code>). </p>
 <p> Using a null file to output audio amounts to discarding the audio and is useful mainly with effects that produce information about the audio instead of affecting it (such as <code>noiseprof</code> or <code>stat</code>). </p>
@@ -303,7 +303,7 @@ sox[global - options][format - options] infile1
 <pre>
    SOX_OPTS=&quot;--buffer 20000 --play-rate-arg -hs --temp /mnt/temp&quot;
 </pre>
-<p> Note that setting SOX_OPTS can potentially create unwanted changes in the behaviour of scripts or other programs that invoke SoX. SOX_OPTS might best be used for things (such as in the given example) that reflect the environment in which SoX is being run. Enabling options such as <code>&#8211;no-clobber</code> as default might be handled better using a shell alias since a shell alias will not affect operation in scripts etc. </p>
+<p> Note that setting SOX_OPTS can potentially create unwanted changes in the behaviour of scripts or other programs that invoke SoX. SOX_OPTS might best be used for things (such as in the given example) that reflect the environment in which SoX is being run. Enabling options such as <code>--no-clobber</code> as default might be handled better using a shell alias since a shell alias will not affect operation in scripts etc. </p>
 <p> One way to ensure that a script cannot be affected by SOX_OPTS is to clear SOX_OPTS at the start of the script, but this of course loses the benefit of SOX_OPTS carrying some system-wide default options. An alternative approach is to explicitly invoke SoX with default option values, e.g. </p>
 <pre>
    SOX_OPTS=&quot;-V --no-clobber&quot;
@@ -326,19 +326,19 @@ sox[global - options][format - options] infile1
 <p> MS-Windows GUI: via Control Panel : System : Advanced : Environment Variables </p>
 <p> Mac OS X GUI: Refer to Apple&#8217;s Technical Q&amp;A QA1067 document.</p>
 <dl>
-<dt><code>&#8211;buffer</code> <code>BYTES</code>, <code>&#8211;input-buffer</code> <code>BYTES</code></dt>
-<dd> Set the size in bytes of the buffers used for processing audio (default 8192). <code>&#8211;buffer</code> applies to input, effects, and output processing; <code>&#8211;input-buffer</code> applies only to input processing (for which it overrides <code>&#8211;buffer</code> if both are given). </dd>
-<p> Be aware that large values for <code>&#8211;buffer</code> will cause SoX to be become slow to respond to requests to terminate or to skip the current input file.</p>
-<dt><code>&#8211;clobber</code></dt>
+<dt><code>--buffer</code> <code>BYTES</code>, <code>--input-buffer</code> <code>BYTES</code></dt>
+<dd> Set the size in bytes of the buffers used for processing audio (default 8192). <code>--buffer</code> applies to input, effects, and output processing; <code>--input-buffer</code> applies only to input processing (for which it overrides <code>--buffer</code> if both are given). </dd>
+<p> Be aware that large values for <code>--buffer</code> will cause SoX to be become slow to respond to requests to terminate or to skip the current input file.</p>
+<dt><code>--clobber</code></dt>
 <dd> Don&#8217;t prompt before overwriting an existing file with the same name as that given for the output file. This is the default behaviour.</dd>
-<dt><code>&#8211;combine concatenate</code>|<code>merge</code>|<code>mix</code>|<code>mix-power</code>|<code>multiply</code>|<code>sequence</code></dt>
+<dt><code>--combine concatenate</code>|<code>merge</code>|<code>mix</code>|<code>mix-power</code>|<code>multiply</code>|<code>sequence</code></dt>
 <dd> Select the input file combining method; for some of these, short options are available: <code>-m</code> selects `mix&#8217;, <code>-M</code> selects `merge&#8217;, and <code>-T</code> selects `multiply&#8217;. </dd>
 <p> See <code>Input File Combining</code> above for a description of the different combining methods.</p>
-<dt><code>-D</code>, <code>&#8211;no-dither</code></dt>
+<dt><code>-D</code>, <code>--no-dither</code></dt>
 <dd> Disable automatic dither &#8211; see `Dithering&#8217; above. An example of why this might occasionally be useful is if a file has been converted from 16 to 24 bit with the intention of doing some processing on it, but in fact no processing is needed after all and the original 16 bit file has been lost, then, strictly speaking, no dither is needed if converting the file back to 16 bit. See also the <code>stats</code> effect for how to determine the actual bit depth of the audio within a file.</dd>
-<dt><code>&#8211;effects-file </code><i>FILENAME</i></dt>
+<dt><code>--effects-file </code><i>FILENAME</i></dt>
 <dd> Use FILENAME to obtain all effects and their arguments. The file is parsed as if the values were specified on the command line. A new line can be used in place of the special <code>:</code> marker to separate effect chains. For convenience, such markers at the end of the file are normally ignored; if you want to specify an empty last effects chain, use an explicit <code>:</code> by itself on the last line of the file. This option causes any effects specified on the command line to be discarded.</dd>
-<dt><code>-G</code>, <code>&#8211;guard</code></dt>
+<dt><code>-G</code>, <code>--guard</code></dt>
 <dd> Automatically invoke the <code>gain</code> effect to guard against clipping. E.g. </dd>
 <pre>
    sox -G infile -b 16 outfile rate 44100 dither -s
@@ -347,22 +347,22 @@ sox[global - options][format - options] infile1
 <pre>
    sox infile -b 16 outfile gain -h rate 44100 gain -rh dither -s
 </pre>
-<p> See also <code>-V,</code> <code>&#8211;norm,</code> and the <code>gain</code> effect.</p>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<p> See also <code>-V,</code> <code>--norm,</code> and the <code>gain</code> effect.</p>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show version number and usage information.</dd>
-<dt><code>&#8211;help-effect </code><i>NAME</i></dt>
+<dt><code>--help-effect </code><i>NAME</i></dt>
 <dd> Show usage information on the specified effect. The name <code>all</code> can be used to show usage on all effects.</dd>
-<dt><code>&#8211;help-format </code><i>NAME</i></dt>
+<dt><code>--help-format </code><i>NAME</i></dt>
 <dd> Show information about the specified file format. The name <code>all</code> can be used to show information on all formats.</dd>
-<dt><code>&#8211;i</code>, <code>&#8211;info</code></dt>
+<dt><code>--i</code>, <code>--info</code></dt>
 <dd> Only if given as the first parameter to <code>sox</code>, behave as <code><a href="/docs/linux/man/1-soxi/">soxi</a></code>(1).</dd>
 <dt><code>-m</code>|<code>-M</code></dt>
-<dd> Equivalent to <code>&#8211;combine mix</code> and <code>&#8211;combine merge</code>, respectively.</dd>
-<dt><code>&#8211;magic</code></dt>
+<dd> Equivalent to <code>--combine mix</code> and <code>--combine merge</code>, respectively.</dd>
+<dt><code>--magic</code></dt>
 <dd> If SoX has been built with the optional `libmagic&#8217; library then this option can be given to enable its use in helping to detect audio file types.</dd>
-<dt><code>&#8211;multi-threaded</code> | <code>&#8211;single-threaded</code></dt>
-<dd> By default, SoX is `single threaded&#8217;. If the <code>&#8211;multi-threaded</code> option is given however then SoX will process audio channels for most multi-channel effects in parallel on hyper-threading/multi-core architectures. This may reduce processing time, though sometimes it may be necessary to use this option in conjuction with a larger buffer size than is the default to gain any benefit from multi-threaded processing (e.g. 131072; see <code>&#8211;buffer</code> above).</dd>
-<dt><code>&#8211;no-clobber</code></dt>
+<dt><code>--multi-threaded</code> | <code>--single-threaded</code></dt>
+<dd> By default, SoX is `single threaded&#8217;. If the <code>--multi-threaded</code> option is given however then SoX will process audio channels for most multi-channel effects in parallel on hyper-threading/multi-core architectures. This may reduce processing time, though sometimes it may be necessary to use this option in conjuction with a larger buffer size than is the default to gain any benefit from multi-threaded processing (e.g. 131072; see <code>--buffer</code> above).</dd>
+<dt><code>--no-clobber</code></dt>
 <dd> Prompt before overwriting an existing file with the same name as that given for the output file. </dd>
 <p> <code>N.B.</code> Unintentionally overwriting a file is easier than you might think, for example, if you accidentally enter </p>
 <pre>
@@ -373,7 +373,7 @@ sox[global - options][format - options] infile1
    play file1 file2 effect1 effect2 ...
 </pre>
 <p> then, without this option, file2 will be overwritten. Hence, using this option is recommended. SOX_OPTS (above), a `shell&#8217; alias, script, or batch file may be an appropriate way of permanently enabling it.</p>
-<dt><code>&#8211;norm</code>[<code>=</code><i>dB-level</i>]</dt>
+<dt><code>--norm</code>[<code>=</code><i>dB-level</i>]</dt>
 <dd> Automatically invoke the <code>gain</code> effect to guard against clipping and to normalise the audio. E.g. </dd>
 <pre>
    sox --norm infile -b 16 outfile rate 44100 dither -s
@@ -387,21 +387,21 @@ sox[global - options][format - options] infile1
    sox --norm=-3 infile outfile
 </pre>
 <p> See also <code>-V,</code> <code>-G,</code> and the <code>gain</code> effect.</p>
-<dt><code>&#8211;play-rate-arg ARG</code></dt>
+<dt><code>--play-rate-arg ARG</code></dt>
 <dd> Selects a quality option to be used when the `rate&#8217; effect is automatically invoked whilst playing audio. This option is typically set via the <code>SOX_OPTS</code> environment variable (see above).</dd>
-<dt><code>&#8211;plot gnuplot</code>|<code>octave</code>|<code>off</code></dt>
-<dd> If not set to <code>off</code> (the default if <code>&#8211;plot</code> is not given), run in a mode that can be used, in conjunction with the gnuplot program or the GNU Octave program, to assist with the selection and configuration of many of the transfer-function based effects. For the first given effect that supports the selected plotting program, SoX will output commands to plot the effect&#8217;s transfer function, and then exit without actually processing any audio. E.g. </dd>
+<dt><code>--plot gnuplot</code>|<code>octave</code>|<code>off</code></dt>
+<dd> If not set to <code>off</code> (the default if <code>--plot</code> is not given), run in a mode that can be used, in conjunction with the gnuplot program or the GNU Octave program, to assist with the selection and configuration of many of the transfer-function based effects. For the first given effect that supports the selected plotting program, SoX will output commands to plot the effect&#8217;s transfer function, and then exit without actually processing any audio. E.g. </dd>
 <pre>
    sox --plot octave input-file -n highpass 1320 &gt; highpass.plt
    octave highpass.plt
 </pre>
-<dt><code>-q</code>, <code>&#8211;no-show-progress</code></dt>
+<dt><code>-q</code>, <code>--no-show-progress</code></dt>
 <dd> Run in quiet mode when SoX wouldn&#8217;t otherwise do so. This is the opposite of the <code>-S</code> option.</dd>
 <dt><code>-R</code></dt>
 <dd> Run in `repeatable&#8217; mode. When this option is given, where applicable, SoX will embed a fixed time-stamp in the output file (e.g. <code>AIFF</code>) and will `seed&#8217; pseudo random number generators (e.g. <code>dither</code>) with a fixed number, thus ensuring that successive SoX invocations with the same inputs and the same parameters yield the same output.</dd>
-<dt><code>&#8211;replay-gain track</code>|<code>album</code>|<code>off</code></dt>
+<dt><code>--replay-gain track</code>|<code>album</code>|<code>off</code></dt>
 <dd> Select whether or not to apply replay-gain adjustment to input files. The default is <code>off</code> for <code>sox</code> and <code>rec</code>, <code>album</code> for <code>play</code> where (at least) the first two input files are tagged with the same Artist and Album names, and <code>track</code> for <code>play</code> otherwise.</dd>
-<dt><code>-S</code>, <code>&#8211;show-progress</code></dt>
+<dt><code>-S</code>, <code>--show-progress</code></dt>
 <dd> Display input file format/header information, and processing progress as input file(s) percentage complete, elapsed time, and remaining time (if known; shown in brackets), and the number of samples written to the output file. Also shown is a peak-level meter, and an indication if clipping has occurred. The peak-level meter shows up to two channels and is calibrated for digital audio as follows (right channel shown): <center></dd>
 <table>
 <tr VALIGN=top>
@@ -465,10 +465,10 @@ sox[global - options][format - options] infile1
 <p> A three-second peak-held value of headroom in dBs will be shown to the right of the meter if this is below 6dB. </p>
 <p> This option is enabled by default when using SoX to play or record audio.</p>
 <dt><code>-T</code></dt>
-<dd> Equivalent to <code>&#8211;combine multiply</code>.</dd>
-<dt><code>&#8211;temp</code><i> DIRECTORY</i></dt>
-<dd> Specify that any temporary files should be created in the given <i>DIRECTORY</i>. This can be useful if there are permission or free-space problems with the default location. In this case, using `<code>&#8211;temp .</code>&#8216; (to use the current directory) is often a good solution.</dd>
-<dt><code>&#8211;version</code></dt>
+<dd> Equivalent to <code>--combine multiply</code>.</dd>
+<dt><code>--temp</code><i> DIRECTORY</i></dt>
+<dd> Specify that any temporary files should be created in the given <i>DIRECTORY</i>. This can be useful if there are permission or free-space problems with the default location. In this case, using `<code>--temp .</code>&#8216; (to use the current directory) is often a good solution.</dd>
+<dt><code>--version</code></dt>
 <dd> Show SoX&#8217;s version number and exit.</dd>
 <dt><code>-V</code>[<i>level</i>]</dt>
 <dd> Set verbosity. This is particularly useful for seeing how any automatic effects have been invoked by SoX. </dd>
@@ -486,21 +486,20 @@ sox[global - options][format - options] infile1
 <dt>4 and above</dt>
 <dd> Messages to help with debugging SoX are also shown.</dd></dl>
 </dl>
-<dt>
-</dt><dd> By default, the verbosity level is set to 2 (shows errors and warnings). Each occurrence of the <code>-V</code> option increases the verbosity level by 1. Alternatively, the verbosity level can be set to an absolute number by specifying it immediately after the <code>-V</code>, e.g. <code>-V0</code> sets it to 0.</dd>
+<dd> By default, the verbosity level is set to 2 (shows errors and warnings). Each occurrence of the <code>-V</code> option increases the verbosity level by 1. Alternatively, the verbosity level can be set to an absolute number by specifying it immediately after the <code>-V</code>, e.g. <code>-V0</code> sets it to 0.</dd>
 </dl>
 <h3>Input File Options</h3>
 <p> These options apply only to input files and may precede only input filenames on the command line.</p>
 <dl>
-<dt><code>&#8211;ignore-length</code></dt>
+<dt><code>--ignore-length</code></dt>
 <dd> Override an (incorrect) audio length given in an audio file&#8217;s header. If this option is given then SoX will keep reading audio until it reaches the end of the input file.</dd>
-<dt><code>-v</code>, <code>&#8211;volume</code> <i>FACTOR</i></dt>
+<dt><code>-v</code>, <code>--volume</code> <i>FACTOR</i></dt>
 <dd> Intended for use when combining multiple input files, this option adjusts the volume of the file that follows it on the command line by a factor of <i>FACTOR</i>. This allows it to be `balanced&#8217; w.r.t. the other input files. This is a linear (amplitude) adjustment, so a number less than 1 decreases the volume and a number greater than 1 increases it. If a negative number is given then in addition to the volume adjustment, the audio signal will be inverted. </dd>
 <p> See also the <code>norm</code>, <code>vol</code>, and <code>gain</code> effects, and see <code>Input File Balancing</code> above.</dl>
 <h3>Input &amp; Output File Format Options</h3>
 <p> These options apply to the input or output file whose name they immediately precede on the command line and are used mainly when working with headerless file formats or when specifying a format for the output file that is different to that of the input file.</p>
 <dl>
-<dt><code>-b</code> <i>BITS</i>, <code>&#8211;bits</code> <i>BITS</i></dt>
+<dt><code>-b</code> <i>BITS</i>, <code>--bits</code> <i>BITS</i></dt>
 <dd> The number of bits (a.k.a. bit-depth or sometimes word-length) in each encoded sample. Not applicable to complex encodings such as MP3 or GSM. Not necessary with encodings that have a fixed number of bits, e.g. A/&mu;-law, ADPCM. </dd>
 <p> For an input file, the most common use for this option is to inform SoX of the number of bits per sample in a `raw&#8217; (`headerless&#8217;) audio file. For example </p>
 <pre>
@@ -514,7 +513,7 @@ sox[global - options][format - options] infile1
 <p> converts raw CD digital audio (16-bit, signed-integer) to a 24-bit (signed-integer) `WAV&#8217; file.</p>
 <dt><code>-1</code>/<code>-2</code>/<code>-3</code>/<code>-4</code>/<code>-8</code></dt>
 <dd> The number of bytes in each encoded sample. Deprecated aliases for <code>-b 8</code>, <code>-b 16</code>, <code>-b 24</code>, <code>-b 32</code>, <code>-b 64</code> respectively.</dd>
-<dt><code>-c</code> <i>CHANNELS</i>, <code>&#8211;channels</code> <i>CHANNELS</i></dt>
+<dt><code>-c</code> <i>CHANNELS</i>, <code>--channels</code> <i>CHANNELS</i></dt>
 <dd> The number of audio channels in the audio file. This can be any number greater than zero. </dd>
 <p> For an input file, the most common use for this option is to inform SoX of the number of channels in a `raw&#8217; (`headerless&#8217;) audio file. Occasionally, it may be useful to use this option with a `headered&#8217; file, in order to override the (presumably incorrect) value in the header &#8211; note that this is only supported with certain file types. Examples: </p>
 <pre>
@@ -531,7 +530,7 @@ sox[global - options][format - options] infile1
    sox input.wav      output.wav bass -b 24 channels 1
 </pre>
 <p> though the second form is more flexible as it allows the effects to be ordered arbitrarily.</p>
-<dt><code>-e </code><i>ENCODING</i>, <code>&#8211;encoding</code> <i>ENCODING</i></dt>
+<dt><code>-e </code><i>ENCODING</i>, <code>--encoding</code> <i>ENCODING</i></dt>
 <dd> The audio encoding type. Sometimes needed with file-types that support more than one encoding type. For example, with raw, WAV, or AU (but not, for example, with MP3 or FLAC). The available encoding types are as follows:</dd>
 <dl>
 <dl>
@@ -554,7 +553,7 @@ sox[global - options][format - options] infile1
 <dt><code>gsm-full-rate</code></dt>
 <dd> GSM is currently used for the vast majority of the world&#8217;s digital wireless telephone calls. It utilises several audio formats with different bit-rates and associated speech quality. SoX has support for GSM&#8217;s original 13kbps `Full Rate&#8217; audio format. It is usually CPU-intensive to work with GSM audio.</dd></dl>
 </dl>
-<dt>&nbsp;<wbr></dt>
+<dt>&nbsp;</dt>
 <dd> Encoding names can be abbreviated where this would not be ambiguous; e.g. `unsigned-integer&#8217; can be given as `un&#8217;, but not `u&#8217; (ambiguous with `u-law&#8217;). </dd>
 <p> For an input file, the most common use for this option is to inform SoX of the encoding of a `raw&#8217; (`headerless&#8217;) audio file (see the examples in <code>-b</code> and <code>-c</code> above). </p>
 <p> For an output file, this option can be used (perhaps along with <code>-b</code>) to set the output encoding type For example </p>
@@ -566,13 +565,13 @@ sox[global - options][format - options] infile1
 <p> By default (i.e. if this option is not given), the output encoding type will (providing it is supported by the output file type) be set to the input encoding type.</p>
 <dt><code>-s</code>/<code>-u</code>/<code>-f</code>/<code>-A</code>/<code>-U</code>/<code>-o</code>/<code>-i</code>/<code>-a</code>/<code>-g</code></dt>
 <dd> Deprecated aliases for specifying the encoding types <code>signed-integer</code>, <code>unsigned-integer</code>, <code>floating-point</code>, <code>a-law</code>, <code>mu-law</code>, <code>oki-adpcm</code>, <code>ima-adpcm</code>, <code>ms-adpcm</code>, <code>gsm-full-rate</code> respectively (see <code>-e</code> above).</dd>
-<dt><code>&#8211;no-glob</code></dt>
+<dt><code>--no-glob</code></dt>
 <dd> Specifies that filename `globbing&#8217; (wild-card matching) should not be performed by SoX on the following filename. For example, if the current directory contains the two files `five-seconds.wav&#8217; and `five*.wav&#8217;, then </dd>
 <pre>
    play --no-glob &quot;five*.wav&quot;
 </pre>
 <p> can be used to play just the single file `five*.wav&#8217;.</p>
-<dt><code>-r, &#8211;rate</code> <i>RATE</i>[<code>k</code>]</dt>
+<dt><code>-r, --rate</code> <i>RATE</i>[<code>k</code>]</dt>
 <dd> Gives the sample rate in Hz (or kHz if appended with `k&#8217;) of the file. </dd>
 <p> For an input file, the most common use for this option is to inform SoX of the sample rate of a `raw&#8217; (`headerless&#8217;) audio file (see the examples in <code>-b</code> and <code>-c</code> above). Occasionally it may be useful to use this option with a `headered&#8217; file, in order to override the (presumably incorrect) value in the header &#8211; note that this is only supported with certain file types. For example, if audio was recorded with a sample-rate of say 48k from a source that played back a little, say 1.5%, too slowly, then </p>
 <pre>
@@ -585,7 +584,7 @@ sox[global - options][format - options] infile1
    sox input.wav        output.wav bass -b 24 rate 48k
 </pre>
 <p> though the second form is more flexible as it allows <code>rate</code> options to be given, and allows the effects to be ordered arbitrarily.</p>
-<dt><code>-t</code>, <code>&#8211;type</code> <i>FILE-TYPE</i></dt>
+<dt><code>-t</code>, <code>--type</code> <i>FILE-TYPE</i></dt>
 <dd> Gives the type of the audio file. For both input and output files, this option is commonly used to inform SoX of the type a `headerless&#8217; audio file (e.g. raw, mp3) where the actual/desired type cannot be determined from a given filename extension. For example: </dd>
 <pre>
    another-command | sox -t mp3 - output.wav
@@ -593,11 +592,11 @@ sox[global - options][format - options] infile1
 </pre>
 <p> It can also be used to override the type implied by an input filename extension, but if overriding with a type that has a header, SoX will exit with an appropriate error message if such a header is not actually present. </p>
 <p> See <code><a href="/docs/linux/man/7-soxformat/">soxformat</a></code>(7) for a list of supported file types.</dl>
-<p> <code>-L</code>, <code>&#8211;endian little</code><br/>
- <code>-B</code>, <code>&#8211;endian big</code><br/>
- <code>-x</code>, <code>&#8211;endian swap</code> </p>
+<p> <code>-L</code>, <code>--endian little</code><br/>
+ <code>-B</code>, <code>--endian big</code><br/>
+ <code>-x</code>, <code>--endian swap</code> </p>
 <dl>
-<dt>&nbsp;<wbr></dt>
+<dt>&nbsp;</dt>
 <dd> These options specify whether the byte-order of the audio data is, respectively, `little endian&#8217;, `big endian&#8217;, or the opposite to that of the system on which SoX is being used. Endianness applies only to data encoded as floating-point, or as signed or unsigned integers of 16 or more bits. It is often necessary to specify one of these options for headerless files, and sometimes necessary for (otherwise) self-describing files. A given endian-setting option may be ignored for an input file whose header contains a specific endianness identifier, or for an output file that is actually an audio device. </dd>
 <p> <code>N.B.</code> Unlike other format characteristics, the endianness (byte, nibble, &amp; bit ordering) of the input file is not automatically used for the output file; so, for example, when the following is run on a little-endian system: </p>
 <pre>
@@ -609,23 +608,23 @@ sox[global - options][format - options] infile1
 </pre>
 <p> must be used to preserve big-endianness in the output file. </p>
 <p> The <code>-V</code> option can be used to check the selected orderings.</p>
-<dt><code>-N</code>, <code>&#8211;reverse-nibbles</code></dt>
+<dt><code>-N</code>, <code>--reverse-nibbles</code></dt>
 <dd> Specifies that the nibble ordering (i.e. the 2 halves of a byte) of the samples should be reversed; sometimes useful with ADPCM-based formats. </dd>
 <p> <code>N.B.</code> See also N.B. in section on <code>-x</code> above.</p>
-<dt><code>-X</code>, <code>&#8211;reverse-bits</code></dt>
+<dt><code>-X</code>, <code>--reverse-bits</code></dt>
 <dd> Specifies that the bit ordering of the samples should be reversed; sometimes useful with a few (mostly headerless) formats. </dd>
 <p> <code>N.B.</code> See also N.B. in section on <code>-x</code> above.</dl>
 <h3>Output File Format Options</h3>
 <p> These options apply only to the output file and may precede only the output filename on the command line.</p>
 <dl>
-<dt><code>&#8211;add-comment </code><i>TEXT</i></dt>
+<dt><code>--add-comment </code><i>TEXT</i></dt>
 <dd> Append a comment in the output file header (where applicable).</dd>
-<dt><code>&#8211;comment </code><i>TEXT</i></dt>
+<dt><code>--comment </code><i>TEXT</i></dt>
 <dd> Specify the comment text to store in the output file header (where applicable). </dd>
-<p> SoX will provide a default comment if this option (or <code>&#8211;comment-file</code>) is not given. To specify that no comment should be stored in the output file, use <code>&#8211;comment &quot;&quot; .</code></p>
-<dt><code>&#8211;comment-file </code><i>FILENAME</i></dt>
+<p> SoX will provide a default comment if this option (or <code>--comment-file</code>) is not given. To specify that no comment should be stored in the output file, use <code>--comment &quot;&quot; .</code></p>
+<dt><code>--comment-file </code><i>FILENAME</i></dt>
 <dd> Specify a file containing the comment text to store in the output file header (where applicable).</dd>
-<dt><code>-C</code>, <code>&#8211;compression</code> <i>FACTOR</i></dt>
+<dt><code>-C</code>, <code>--compression</code> <i>FACTOR</i></dt>
 <dd> The compression factor for variably compressing output file formats. If this option is not given then a default compression factor will apply. The compression factor is interpreted differently for different compressing file formats. See the description of the file formats that use this option in <code><a href="/docs/linux/man/7-soxformat/">soxformat</a></code>(7) for more information.</dd></dl>
 <h2>EFFECTS</h2>
 <p> In addition to converting, playing and recording audio files, SoX can be used to invoke a number of audio `effects&#8217;. Multiple effects may be applied by specifying them one after another at the end of the SoX command line, forming an `effects chain&#8217;. Note that applying multiple effects in real-time (i.e. when playing audio) is likely to require a high performance computer. Stopping other applications may alleviate performance issues should they occur. </p>
@@ -634,7 +633,7 @@ sox[global - options][format - options] infile1
 <p> A single effects chain is made up of one or more effects. Audio from the input runs through the chain until either the end of the input file is reached or an effect in the chain requests to terminate the chain. </p>
 <p> SoX supports running multiple effects chains over the input audio. In this case, when one chain indicates it is done processing audio, the audio data is then sent through the next effects chain. This continues until either no more effects chains exist or the input has reached the end of the file. </p>
 <p> An effects chain is terminated by placing a <code>:</code> (colon) after an effect. Any following effects are a part of a new effects chain. </p>
-<p> It is important to place the effect that will stop the chain as the first effect in the chain. This is because any samples that are buffered by effects to the left of the terminating effect will be discarded. The amount of samples discarded is related to the <code>&#8211;buffer</code> option and it should be kept small, relative to the sample rate, if the terminating effect cannot be first. Further information on stopping effects can be found in the <code>Stopping SoX</code> section. </p>
+<p> It is important to place the effect that will stop the chain as the first effect in the chain. This is because any samples that are buffered by effects to the left of the terminating effect will be discarded. The amount of samples discarded is related to the <code>--buffer</code> option and it should be kept small, relative to the sample rate, if the terminating effect cannot be first. Further information on stopping effects can be found in the <code>Stopping SoX</code> section. </p>
 <p> There are a few pseudo-effects that aid using multiple effects chains. These include <code>newfile</code> which will start writing to a new output file before moving to the next effects chain and <code>restart</code> which will move back to the first effects chain. Pseudo-effects must be specified as the first effect in a chain and as the only effect in a chain (they must have a <code>:</code> before and after they are specified). </p>
 <p> The following is an example of multiple effects chains. It will split the input file into multiple files of 30 seconds in length. Each output filename will have unique number in its name as documented in the <code>Output Files</code> section. </p>
 <pre>
@@ -654,7 +653,7 @@ sox[global - options][format - options] infile1
 <dd> Used to specify the band-width of a filter. A number of different methods to specify the width are available (though not all for every effect). One of the characters shown may be appended to select the desired method as follows: <center></dd>
 <table>
 <tr VALIGN=top>
-<td ALIGN=center><i>&nbsp;<wbr></i></td>
+<td ALIGN=center><i>&nbsp;</i></td>
 <td ALIGN=center><i>Method</i></td>
 <td><i>Notes</i>
 </td>
@@ -662,19 +661,19 @@ sox[global - options][format - options] infile1
 <tr VALIGN=top>
 <td ALIGN=center><code>h</code></td>
 <td ALIGN=center>Hz</td>
-<td>&nbsp;<wbr>
+<td>&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center><code>k</code></td>
 <td ALIGN=center>kHz</td>
-<td>&nbsp;<wbr>
+<td>&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center><code>o</code></td>
 <td ALIGN=center>Octaves</td>
-<td>&nbsp;<wbr>
+<td>&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
@@ -692,14 +691,14 @@ sox[global - options][format - options] infile1
 <dl>
 <dt><code>allpass</code> <i>frequency</i>[<code>k</code>]<i> width</i>[<code>h</code>|<code>k</code>|<code>o</code>|<code>q</code>]</dt>
 <dd> Apply a two-pole all-pass filter with central frequency (in Hz) <i>frequency</i>, and filter-width <i>width</i>. An all-pass filter changes the audio&#8217;s frequency to phase relationship without changing its frequency to amplitude relationship. The filter is described in detail in [1]. </dd>
-<p> This effect supports the <code>&#8211;plot</code> global option.</p>
+<p> This effect supports the <code>--plot</code> global option.</p>
 <dt><code>band</code> [<code>-n</code>] <i>center</i>[<code>k</code>] [<i>width</i>[<code>h</code>|<code>k</code>|<code>o</code>|<code>q</code>]]</dt>
 <dd> Apply a band-pass filter. The frequency response drops logarithmically around the <i>center</i> frequency. The <i>width</i> parameter gives the slope of the drop. The frequencies at <i>center</i> + <i>width</i> and <i>center</i> &#8211; <i>width</i> will be half of their original amplitudes. <code>band</code> defaults to a mode oriented to pitched audio, i.e. voice, singing, or instrumental music. The <code>-n</code> (for noise) option uses the alternate mode for un-pitched audio (e.g. percussion). <code>Warning:</code> <code>-n</code> introduces a power-gain of about 11dB in the filter, so beware of output clipping. <code>band</code> introduces noise in the shape of the filter, i.e. peaking at the <i>center</i> frequency and settling around it. </dd>
-<p> This effect supports the <code>&#8211;plot</code> global option. </p>
+<p> This effect supports the <code>--plot</code> global option. </p>
 <p> See also <code>sinc</code> for a bandpass filter with steeper shoulders.</p>
 <dt><code>bandpass</code>|<code>bandreject</code> [<code>-c</code>] <i>frequency</i>[<code>k</code>]<i> width</i>[<code>h</code>|<code>k</code>|<code>o</code>|<code>q</code>]</dt>
 <dd> Apply a two-pole Butterworth band-pass or band-reject filter with central frequency <i>frequency</i>, and (3dB-point) band-width <i>width</i>. The <code>-c</code> option applies only to <code>bandpass</code> and selects a constant skirt gain (peak gain = Q) instead of the default: constant 0dB peak gain. The filters roll off at 6dB per octave (20dB per decade) and are described in detail in [1]. </dd>
-<p> These effects support the <code>&#8211;plot</code> global option. </p>
+<p> These effects support the <code>--plot</code> global option. </p>
 <p> See also <code>sinc</code> for a bandpass filter with steeper shoulders.</p>
 <dt><code>bandreject </code><i>frequency</i>[<code>k</code>]<i> width</i>[<code>h</code>|<code>k</code>|<code>o</code>|<code>q</code>]</dt>
 <dd> Apply a band-reject filter. See the description of the <code>bandpass</code> effect for details.</dd>
@@ -710,7 +709,7 @@ sox[global - options][format - options] infile1
 <p> <i>frequency</i> sets the filter&#8217;s central frequency and so can be used to extend or reduce the frequency range to be boosted or cut. The default value is 100 Hz (for <code>bass</code>) or 3 kHz (for <code>treble</code>). </p>
 <p> <i>width</i> determines how steep is the filter&#8217;s shelf transition. In addition to the common width specification methods described above, `slope&#8217; (the default, or if appended with `<code>s</code>&#8216;) may be used. The useful range of `slope&#8217; is about 0.3, for a gentle slope, to 1 (the maximum), for a steep slope; the default value is 0.5. </p>
 <p> The filters are described in detail in [1]. </p>
-<p> These effects support the <code>&#8211;plot</code> global option. </p>
+<p> These effects support the <code>--plot</code> global option. </p>
 <p> See also <code>equalizer</code> for a peaking equalisation effect.</p>
 <dt><code>bend</code> [<code>-f </code><i>frame-rate</i>(25)] [<code>-o </code><i>over-sample</i>(16)] { <i>delay</i><code>,</code><i>cents</i><code>,</code><i>duration</i> }</dt>
 <dd> Changes pitch by specified amounts at specified times. Each given triple: <i>delay</i><code>,</code><i>cents</i><code>,</code><i>duration</i> specifies one bend. <i>delay</i> is the amount of time after the start of the audio stream, or the end of the previous bend, at which to start bending the pitch; <i>cents</i> is the number of cents (100 cents = 1 semitone) by which to bend the pitch, and <i>duration</i> the length of time over which the pitch will be bent. </dd>
@@ -725,7 +724,7 @@ sox[global - options][format - options] infile1
 <dt><code>biquad </code><i>b0 b1 b2 a0 a1 a2</i></dt>
 <dd> Apply a biquad IIR filter with the given coefficients. Where b* and a* are the numerator and denominator coefficients respectively. </dd>
 <p> See <a rel="nofollow" href="http://en.wikipedia.org/wiki/Digital_biquad_filter">http://en.wikipedia.org/wiki/Digital_biquad_filter</a> (where a0 = 1). </p>
-<p> This effect supports the <code>&#8211;plot</code> global option.</p>
+<p> This effect supports the <code>--plot</code> global option.</p>
 <dt><code>channels </code><i>CHANNELS</i></dt>
 <dd> Invoke a simple algorithm to change the number of channels in the audio signal to the given number <i>CHANNELS</i>: mixing if decreasing the number of channels or duplicating if increasing the number of channels. </dd>
 <p> The <code>channels</code> effect is invoked automatically if SoX&#8217;s <code>-c</code> option specifies a number of channels that is different to that of the input file(s). Alternatively, if this effect is given explicitly, then SoX&#8217;s <code>-c</code> option need not be given. For example, the following two commands are equivalent: </p>
@@ -764,8 +763,8 @@ sox[global - options][format - options] infile1
 <p> The fifth (optional) parameter is a delay in seconds. The input signal is analysed immediately to control the compander, but it is delayed before being fed to the volume adjuster. Specifying a delay approximately equal to the attack/decay times allows the compander to effectively operate in a `predictive&#8217; rather than a reactive mode. A typical value is <code>0.2</code> seconds. <center></p>
 <table>
 <tr VALIGN=top>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center>*
 </td>
 </tr>
@@ -784,7 +783,7 @@ sox[global - options][format - options] infile1
 <pre>
    play infile compand .1,.1 -45.1,-45,-inf,0,-inf 45 -90 .1
 </pre>
-<p> This effect supports the <code>&#8211;plot</code> global option (for the transfer function). </p>
+<p> This effect supports the <code>--plot</code> global option (for the transfer function). </p>
 <p> See also <code>mcompand</code> for a multiple-band companding effect.</p>
 <dt><code>contrast </code>[<i>enhancement-amount</i>(75)]</dt>
 <dd> Comparable with compression, this effect modifies an audio signal to make it sound louder. <i>enhancement-amount</i> controls the amount of the enhancement and is a number in the range 0-100. Note that <i>enhancement-amount</i> = 0 still gives a significant contrast enhancement. </dd>
@@ -795,8 +794,8 @@ sox[global - options][format - options] infile1
 <p> An optional <i>limitergain</i> can be specified as well. It should have a value much less than 1 (e.g. 0.05 or 0.02) and is used only on peaks to prevent clipping. <center></p>
 <table>
 <tr VALIGN=top>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center>*
 </td>
 </tr>
@@ -823,7 +822,7 @@ sox[global - options][format - options] infile1
    play track1.wav deemph
 </pre>
 <p> The de-emphasis filter is implemented as a biquad; its maximum deviation from the ideal response is only 0.06dB (up to 20kHz). </p>
-<p> This effect supports the <code>&#8211;plot</code> global option. </p>
+<p> This effect supports the <code>--plot</code> global option. </p>
 <p> See also the <code>bass</code> and <code>treble</code> shelving equalisation effects.</p>
 <dt><code>delay</code> {<i>length</i>}</dt>
 <dd> Delay one or more audio channels. <i>length</i> can specify a time or, if appended with an `s&#8217;, a number of samples. Do not specify both time and samples delays in the same command. For example, <code>delay 1.5 0 0.5</code> delays the first channel by 1.5 seconds, the third channel by 0.5 seconds, and leaves the second channel (and any other channels that may be present) un-delayed. The following (one long) command plays a chime sound: </dd>
@@ -890,7 +889,7 @@ sox[global - options][format - options] infile1
 <p> <i>frequency</i> gives the filter&#8217;s central frequency in Hz, <i>width</i>, the band-width, and <i>gain</i> the required gain or attenuation in dB. Beware of <code>Clipping</code> when using a positive <i>gain</i>. </p>
 <p> In order to produce complex equalisation curves, this effect can be given several times, each with a different central frequency. </p>
 <p> The filter is described in detail in [1]. </p>
-<p> This effect supports the <code>&#8211;plot</code> global option. </p>
+<p> This effect supports the <code>--plot</code> global option. </p>
 <p> See also <code>bass</code> and <code>treble</code> for shelving equalisation effects.</p>
 <dt><code>fade</code> [<i>type</i>] <i>fade-in-length</i> [<i>stop-time</i> [<i>fade-out-length</i>]]</dt>
 <dd> Apply a fade effect to the beginning, end, or both of the audio. </dd>
@@ -917,13 +916,13 @@ sox[global - options][format - options] infile1
     -6.6502926320995331e-02
    ...
 </pre>
-<p> This effect supports the <code>&#8211;plot</code> global option.</p>
+<p> This effect supports the <code>--plot</code> global option.</p>
 <dt><code>flanger</code> [<i>delay depth regen width speed shape phase interp</i>]</dt>
 <dd> Apply a flanging effect to the audio. See [3] for a detailed description of flanging. </dd>
 <p> All parameters are optional (right to left). <center></p>
 <table>
 <tr VALIGN=top>
-<td ALIGN=center><i>&nbsp;<wbr></i></td>
+<td ALIGN=center><i>&nbsp;</i></td>
 <td ALIGN=center><i>Range</i></td>
 <td ALIGN=center><i>Default</i></td>
 <td><i>Description</i>
@@ -966,7 +965,7 @@ sox[global - options][format - options] infile1
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center><i>shape</i></td>
-<td ALIGN=center>&nbsp;<wbr></td>
+<td ALIGN=center>&nbsp;</td>
 <td ALIGN=center>sin</td>
 <td>Swept wave shape: <code>sine</code>|<code>triangle</code>.
 </td>
@@ -980,7 +979,7 @@ sox[global - options][format - options] infile1
 </tr>
 <tr VALIGN=top>
 <td ALIGN=center><i>interp</i></td>
-<td ALIGN=center>&nbsp;<wbr></td>
+<td ALIGN=center>&nbsp;</td>
 <td ALIGN=center>lin</td>
 <td> Digital delay-line interpolation: <code>linear</code>|<code>quadratic</code>.
 </td>
@@ -1025,13 +1024,13 @@ sox[global - options][format - options] infile1
 <p> See also the <code>norm</code> and <code>vol</code> effects.</p>
 <dt><code>highpass</code>|<code>lowpass</code> [<code>-1</code>|<code>-2</code>] <i>frequency</i>[<code>k</code>] [width[<code>q</code>|<code>o</code>|<code>h</code>|<code>k</code>]]</dt>
 <dd> Apply a high-pass or low-pass filter with 3dB point <i>frequency</i>. The filter can be either single-pole (with <code>-1</code>), or double-pole (the default, or with <code>-2</code>). <i>width</i> applies only to double-pole filters; the default is Q = 0.707 and gives a Butterworth response. The filters roll off at 6dB per pole per octave (20dB per pole per decade). The double-pole filters are described in detail in [1]. </dd>
-<p> These effects support the <code>&#8211;plot</code> global option. </p>
+<p> These effects support the <code>--plot</code> global option. </p>
 <p> See also <code>sinc</code> for filters with a steeper roll-off.</p>
 <dt><code>hilbert</code> [<code>-n </code><i>taps</i>]</dt>
 <dd> Apply an odd-tap Hilbert transform filter, phase-shifting the signal by 90 degrees. </dd>
 <p> This is used in many matrix coding schemes and for analytic signal generation. The process is often written as a multiplication by <i>i</i> (or <i>j</i>), the imaginary unit. </p>
 <p> An odd-tap Hilbert transform filter has a bandpass characteristic, attenuating the lowest and highest frequencies. Its bandwidth can be controlled by the number of filter taps, which can be specified with <code>-n</code>. By default, the number of taps is chosen for a cutoff frequency of about 75 Hz. </p>
-<p> This effect supports the <code>&#8211;plot</code> global option.</p>
+<p> This effect supports the <code>--plot</code> global option.</p>
 <dt><code>ladspa</code> <code>module</code> [<code>plugin</code>] [<code>argument</code>&#8230;]</dt>
 <dd> Apply a LADSPA [5] (Linux Audio Developer&#8217;s Simple Plugin API) plugin. Despite the name, LADSPA is not Linux-specific, and a wide range of effects is available as LADSPA plugins, such as cmt [6] (the Computer Music Toolkit) and Steve Harris&#8217;s plugin collection [7]. The first argument is the plugin module, the second the name of the plugin (a module can contain more than one plugin) and any other arguments are for the control ports of the plugin. Missing arguments are supplied by default values if possible. Only plugins with at most one audio input and one audio output port can be used. If found, the environment variable LADSPA_PATH will be used as search path for plugins.</dd>
 <dt><code>loudness</code> [<i>gain</i> [<i>reference</i>]]</dt>
@@ -1108,9 +1107,9 @@ sox[global - options][format - options] infile1
 <dd> Change the audio sampling rate (i.e. resample the audio) to any given <i>RATE</i> (even non-integer if this is supported by the output file format) using a quality level defined as follows: <center></dd>
 <table>
 <tr VALIGN=top>
-<td ALIGN=center><i>&nbsp;<wbr></i></td>
-<td ALIGN=center><i>Quality&nbsp;<wbr>&nbsp;<wbr></i></td>
-<td ALIGN=center><i> Band-width &nbsp;<wbr>&nbsp;<wbr></i></td>
+<td ALIGN=center><i>&nbsp;</i></td>
+<td ALIGN=center><i>Quality&nbsp;&nbsp;</i></td>
+<td ALIGN=center><i> Band-width &nbsp;&nbsp;</i></td>
 <td ALIGN=center><i>Rej dB</i></td>
 <td><i> Typical Use </i>
 </td>
@@ -1119,7 +1118,7 @@ sox[global - options][format - options] infile1
 <td ALIGN=center><code>-q</code></td>
 <td ALIGN=center> quick </td>
 <td ALIGN=center>n/a</td>
-<td ALIGN=center> ~=30 @ &nbsp;<wbr>Fs/4 </td>
+<td ALIGN=center> ~=30 @ &nbsp;Fs/4 </td>
 <td> playback on ancient hardware
 </td>
 </tr>
@@ -1167,8 +1166,8 @@ sox[global - options][format - options] infile1
 <p> though the second command is more flexible as it allows <code>rate</code> options to be given, and allows the effects to be ordered arbitrarily. <center></p>
 <table>
 <tr VALIGN=top>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center>*
 </td>
 </tr>
@@ -1222,8 +1221,8 @@ sox[global - options][format - options] infile1
 <p> very high quality resampling; overrides: intermediate phase, band-width 90%; to 48k sample rate; store output to 24-bit AIFF file. <center></p>
 <table>
 <tr VALIGN=top>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center>*
 </td>
 </tr>
@@ -1231,9 +1230,9 @@ sox[global - options][format - options] infile1
 <p></center> </p>
 <p> The <code>pitch</code> and <code>speed</code> effects use the <code>rate</code> effect at their core.</p>
 <dt><code>remix</code> [<code>-a</code>|<code>-m</code>|<code>-p</code>] &lt;<i>out-spec</i>&gt;</dt>
-<dd> <i>out-spec</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>= <i>in-spec</i>{<code>,</code><i>in-spec</i>} | <code>0</code></dd>
-<p> <i>in-spec</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>= [<i>in-chan</i>][<code>&#8211;</code>[<i>in-chan2</i>]][<i>vol-spec</i>]</p>
-<p> <i>vol-spec</i><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>= <code>p</code>|<code>i</code>|<code>v</code>[<i>volume</i>]</p>
+<dd> <i>out-spec</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>= <i>in-spec</i>{<code>,</code><i>in-spec</i>} | <code>0</code></dd>
+<p> <i>in-spec</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>= [<i>in-chan</i>][<code>--</code>[<i>in-chan2</i>]][<i>vol-spec</i>]</p>
+<p> <i>vol-spec</i><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>= <code>p</code>|<code>i</code>|<code>v</code>[<i>volume</i>]</p>
 <p> Select and mix input audio channels into output audio channels. Each output channel is specified, in turn, by a given <i>out-spec</i>: a list of contributing input channels and volume specifications. </p>
 <p> Note that this effect operates on the audio <i>channels</i> within the SoX effects processing chain; it should not be confused with the <code>-m</code> global option (where multiple <i>files</i> are mix-combined before entering the effects chain). </p>
 <p> An <i>out-spec</i> contains comma-separated input channel-numbers and hyphen-delimited channel-number ranges; alternatively, <code>0</code> may be given to create a silent output channel. For example, </p>
@@ -1300,8 +1299,8 @@ sox[global - options][format - options] infile1
 <p> If the <code>-p</code> option is given, then any automatic &sup1;/n scaling is replaced by &sup1;/srn (`power&#8217;) scaling; this gives a louder mix but one that might occasionally clip. <center></p>
 <table>
 <tr VALIGN=top>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center>*
 </td>
 </tr>
@@ -1319,7 +1318,7 @@ chans0 =`printf % 02i $chans` #2 digits hence up to 99 chans<br/>
 <p> See also the <code>swap</code> effect.</p>
 <dt><code>repeat</code> [<i>count</i> (1)]</dt>
 <dd> Repeat the entire audio <i>count</i> times, or once if <i>count</i> is not given. Requires temporary file space to store the audio to be repeated. Note that repeating once yields two copies: the original audio and the repeated audio.</dd>
-<dt><code>reverb</code> [<code>-w</code>|<code>&#8211;wet-only</code>] [<i>reverberance</i> (50%) [<i>HF-damping</i> (50%)</dt>
+<dt><code>reverb</code> [<code>-w</code>|<code>--wet-only</code>] [<i>reverberance</i> (50%) [<i>HF-damping</i> (50%)</dt>
 <dd> [<i>room-scale</i> (100%) [<i>stereo-depth</i> (100%)<br/>
  [<i>pre-delay</i> (0ms) [<i>wet-gain</i> (0dB)]]]]]] </dd>
 <p> Add reverberation to the audio using the `freeverb&#8217; algorithm. A reverberation effect is sometimes desirable for concert halls that are too small or contain so many people that the hall&#8217;s natural reverberance is diminished. Applying a small amount of stereo reverb to a (dry) mono signal will usually make it sound more natural. See [3] for a detailed description of reverberation. </p>
@@ -1336,7 +1335,7 @@ chans0 =`printf % 02i $chans` #2 digits hence up to 99 chans<br/>
 <dd> Reverse the audio completely. Requires temporary file space to store the audio to be reversed.</dd>
 <dt><code>riaa</code></dt>
 <dd> Apply RIAA vinyl playback equalisation. The sampling rate must be one of: 44.1, 48, 88.2, 96 kHz. </dd>
-<p> This effect supports the <code>&#8211;plot</code> global option.</p>
+<p> This effect supports the <code>--plot</code> global option.</p>
 <dt><code>silence </code>[<code>-l</code>] <i>above-periods</i> [<i>duration threshold</i>[<code>d</code>|<code>%</code>]</dt>
 <dd> [<i>below-periods duration threshold</i>[<code>d</code>|<code>%</code>]] </dd>
 <p> Removes silence from the beginning, middle, or end of the audio. `Silence&#8217; is determined by a specified threshold. </p>
@@ -1353,7 +1352,7 @@ chans0 =`printf % 02i $chans` #2 digits hence up to 99 chans<br/>
 <pre>
    rec <i>parameters filename other-effects</i> silence 1 5 2%
 </pre>
-<dt><code>sinc</code> [<code>-a</code><i> att</i>|<code>-b</code><i> beta</i>] [<code>-p</code><i> phase</i>|<code>-M</code>|<code>-I</code>|<code>-L</code>] :[<code>-t</code><i> tbw</i>|<code>-n</code><i> taps</i>] [<i>freqHP</i>]:[<code>&#8211;</code><i>freqLP</i> [<code>-t</code> tbw|<code>-n</code> taps]]</dt>
+<dt><code>sinc</code> [<code>-a</code><i> att</i>|<code>-b</code><i> beta</i>] [<code>-p</code><i> phase</i>|<code>-M</code>|<code>-I</code>|<code>-L</code>] :[<code>-t</code><i> tbw</i>|<code>-n</code><i> taps</i>] [<i>freqHP</i>]:[<code>--</code><i>freqLP</i> [<code>-t</code> tbw|<code>-n</code> taps]]</dt>
 <dd> Apply a sinc kaiser-windowed low-pass, high-pass, band-pass, or band-reject filter to the signal. The <i>freqHP</i> and <i>freqLP</i> parameters give the frequencies of the 6dB points of a high-pass and low-pass filter that may be invoked individually, or together. If both are given, then <i>freqHP</i> less than <i>freqLP</i> creates a band-pass filter, <i>freqHP</i> greater than <i>freqLP</i> creates a band-reject filter. For example, the invocations </dd>
 <pre>
    sinc 3k
@@ -1366,9 +1365,9 @@ chans0 =`printf % 02i $chans` #2 digits hence up to 99 chans<br/>
 <p> The default transition band-width of 5% of the total band can be overridden with <code>-t</code> (and <i>tbw</i> in Hertz); alternatively, the number of filter taps can be given directly with <code>-n</code>. </p>
 <p> If both <i>freqHP</i> and <i>freqLP</i> are given, then a <code>-t</code> or <code>-n</code> option given to the left of the frequencies applies to both frequencies; one of these options given to the right of the frequencies applies only to <i>freqLP</i>. </p>
 <p> The <code>-p</code>, <code>-M</code>, <code>-I</code>, and <code>-L</code> options control the filter&#8217;s phase response; see the <code>rate</code> effect for details. </p>
-<p> This effect supports the <code>&#8211;plot</code> global option.</p>
+<p> This effect supports the <code>--plot</code> global option.</p>
 <dt><code>spectrogram </code>[<i>options</i>]</dt>
-<dd> Create a spectrogram of the audio; the audio is passed unmodified through the SoX processing chain. This effect is optional &#8211; type <code>sox &#8211;help</code> and check the list of supported effects to see if it has been included. </dd>
+<dd> Create a spectrogram of the audio; the audio is passed unmodified through the SoX processing chain. This effect is optional &#8211; type <code>sox --help</code> and check the list of supported effects to see if it has been included. </dd>
 <p> The spectrogram is rendered in a Portable Network Graphic (PNG) file, and shows time in the X-axis, frequency in the Y-axis, and audio signal magnitude in the Z-axis. Z-axis values are represented by the colour (or optionally the intensity) of the pixels in the X-Y plane. If the audio signal contains multiple channels then these are shown from top to bottom starting from channel 1 (which is the left channel for stereo audio). </p>
 <p> For example, if `my.wav&#8217; is a stereo file, then with </p>
 <pre>
@@ -1402,23 +1401,23 @@ chans0 =`printf % 02i $chans` #2 digits hence up to 99 chans<br/>
 <p> <i>Options:</i></p>
 <dl>
 <dl>
-<dt><code>-x&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-x&nbsp;</code><i>num</i></dt>
 <dd> Change the (maximum) width (X-axis) of the spectrogram from its default value of 800 pixels to a given number between 100 and 200000. See also <code>-X</code> and <code>-d</code>.</dd>
-<dt><code>-X&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-X&nbsp;</code><i>num</i></dt>
 <dd> X-axis pixels/second; the default is auto-calculated to fit the given or known audio duration to the X-axis size, or 100 otherwise. If given in conjunction with <code>-d</code>, this option affects the width of the spectrogram; otherwise, it affects the duration of the spectrogram. <i>num</i> can be from 1 (low time resolution) to 5000 (high time resolution) and need not be an integer. SoX may make a slight adjustment to the given number for processing quantisation reasons; if so, SoX will report the actual number used (viewable when the SoX global option <code>-V</code> is in effect). See also <code>-x</code> and <code>-d</code>.</dd>
-<dt><code>-y&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-y&nbsp;</code><i>num</i></dt>
 <dd> Sets the Y-axis size in pixels (per channel); this is the number of frequency `bins&#8217; used in the Fourier analysis that produces the spectrogram. N.B. it can be slow to produce the spectrogram if this number is not one more than a power of two (e.g. 129). By default the Y-axis size is chosen automatically (depending on the number of channels). See <code>-Y</code> for alternative way of setting spectrogram height.</dd>
-<dt><code>-Y&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-Y&nbsp;</code><i>num</i></dt>
 <dd> Sets the target total height of the spectrogram(s). The default value is 550 pixels. Using this option (and by default), SoX will choose a height for individual spectrogram channels that is one more than a power of two, so the actual total height may fall short of the given number. However, there is also a minimum height per channel so if there are many channels, the number may be exceeded. See <code>-y</code> for alternative way of setting spectrogram height.</dd>
-<dt><code>-z&nbsp;<wbr></code><i>num</i></dt>
-<dd> Z-axis (colour) range in dB, default 120. This sets the dynamic-range of the spectrogram to be &#8211;<i>num</i>&nbsp;<wbr>dBFS to 0 dBFS. <i>Num</i> may range from 20 to 180. Decreasing dynamic-range effectively increases the `contrast&#8217; of the spectrogram display, and vice versa.</dd>
-<dt><code>-Z&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-z&nbsp;</code><i>num</i></dt>
+<dd> Z-axis (colour) range in dB, default 120. This sets the dynamic-range of the spectrogram to be &#8211;<i>num</i>&nbsp;dBFS to 0 dBFS. <i>Num</i> may range from 20 to 180. Decreasing dynamic-range effectively increases the `contrast&#8217; of the spectrogram display, and vice versa.</dd>
+<dt><code>-Z&nbsp;</code><i>num</i></dt>
 <dd> Sets the upper limit of the Z-axis in dBFS. A negative <i>num</i> effectively increases the `brightness&#8217; of the spectrogram display, and vice versa.</dd>
-<dt><code>-q&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-q&nbsp;</code><i>num</i></dt>
 <dd> Sets the Z-axis quantisation, i.e. the number of different colours (or intensities) in which to render Z-axis values. A small number (e.g. 4) will give a `poster&#8217;-like effect making it easier to discern magnitude bands of similar level. Small numbers also usually result in small PNG files. The number given specifies the number of colours to use inside the Z-axis range; two colours are reserved to represent out-of-range values.</dd>
-<dt><code>-w&nbsp;<wbr></code><i>name</i></dt>
+<dt><code>-w&nbsp;</code><i>name</i></dt>
 <dd> Window: Hann (default), Hamming, Bartlett, Rectangular or Kaiser. The spectrogram is produced using the Discrete Fourier Transform (DFT) algorithm. A significant parameter to this algorithm is the choice of `window function&#8217;. By default, SoX uses the Hann window which has good all-round frequency-resolution and dynamic-range properties. For better frequency resolution (but lower dynamic-range), select a Hamming window; for higher dynamic-range (but poorer frequency-resolution), select a Kaiser window. Bartlett and Rectangular windows are also available.</dd>
-<dt><code>-W&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-W&nbsp;</code><i>num</i></dt>
 <dd> Window adjustment parameter. This can be used to make small adjustments to the Kaiser window shape. A positive number (up to ten) increases its dynamic range, a negative number decreases it.</dd>
 <dt><code>-s</code></dt>
 <dd> Allow slack overlapping of DFT windows. This can, in some cases, increase image sharpness and give greater adherence to the <code>-x</code> value, but at the expense of a little spectral loss.</dd>
@@ -1426,7 +1425,7 @@ chans0 =`printf % 02i $chans` #2 digits hence up to 99 chans<br/>
 <dd> Creates a monochrome spectrogram (the default is colour).</dd>
 <dt><code>-h</code></dt>
 <dd> Selects a high-colour palette &#8211; less visually pleasing than the default colour palette, but it may make it easier to differentiate different levels. If this option is used in conjunction with <code>-m</code>, the result will be a hybrid monochrome/colour palette.</dd>
-<dt><code>-p&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-p&nbsp;</code><i>num</i></dt>
 <dd> Permute the colours in a colour or hybrid palette. The <i>num</i> parameter, from 1 (the default) to 6, selects the permutation.</dd>
 <dt><code>-l</code></dt>
 <dd> Creates a `printer friendly&#8217; spectrogram with a light background (the default has a dark background).</dd>
@@ -1436,19 +1435,19 @@ chans0 =`printf % 02i $chans` #2 digits hence up to 99 chans<br/>
 <dd> Raw spectrogram: suppress the display of axes and legends.</dd>
 <dt><code>-A</code></dt>
 <dd> Selects an alternative, fixed colour-set. This is provided only for compatibility with spectrograms produced by another package. It should not normally be used as it has some problems, not least, a lack of differentiation at the bottom end which results in masking of low-level artefacts.</dd>
-<dt><code>-t&nbsp;<wbr></code><i>text</i></dt>
+<dt><code>-t&nbsp;</code><i>text</i></dt>
 <dd> Set the image title &#8211; text to display above the spectrogram.</dd>
-<dt><code>-c&nbsp;<wbr></code><i>text</i></dt>
+<dt><code>-c&nbsp;</code><i>text</i></dt>
 <dd> Set (or clear) the image comment &#8211; text to display below and to the left of the spectrogram.</dd>
-<dt><code>-o&nbsp;<wbr></code><i>text</i></dt>
+<dt><code>-o&nbsp;</code><i>text</i></dt>
 <dd> Name of the spectrogram output PNG file, default `spectrogram.png&#8217;.</dd></dl>
 </dl>
-<dt>&nbsp;<wbr></dt>
+<dt>&nbsp;</dt>
 <dd> <i>Advanced Options:</i><br/>
  In order to process a smaller section of audio without affecting other effects or the output signal (unlike when the <code>trim</code> effect is used), the following options may be used.</dd>
 <dl>
 <dl>
-<dt><code>-d&nbsp;<wbr></code><i>duration</i></dt>
+<dt><code>-d&nbsp;</code><i>duration</i></dt>
 <dd> This option sets the X-axis resolution such that audio with the given <i>duration</i> ([[HH:]MM:]SS) fits the selected (or default) X-axis width. For example, </dd>
 <pre>
    sox input.mp3 output.wav -n spectrogram -d 1:00 stats
@@ -1456,14 +1455,14 @@ chans0 =`printf % 02i $chans` #2 digits hence up to 99 chans<br/>
 <p> creates a spectrogram showing the first minute of the audio, whilst </p>
 <p> the <code>stats</code> effect is applied to the entire audio signal. </p>
 <p> See also <code>-X</code> for an alternative way of setting the X-axis resolution.</p>
-<dt><code>-S&nbsp;<wbr></code><i>time</i></dt>
+<dt><code>-S&nbsp;</code><i>time</i></dt>
 <dd> Start the spectrogram at the given point in the audio stream. For example </dd>
 <pre>
    sox input.aiff output.wav spectrogram -S 1:00
 </pre>
 <p> creates a spectrogram showing all but the first minute of the audio (the output file however, receives the entire audio stream).</dl>
 </dl>
-<dt>&nbsp;<wbr></dt>
+<dt>&nbsp;</dt>
 <dd> For the ability to perform off-line processing of spectral data, see the <code>stat</code> effect.</dd>
 <dt><code>speed </code><i>factor</i>[<code>c</code>]</dt>
 <dd> Adjust the audio speed (pitch and tempo together). <i>factor</i> is either the ratio of the new speed to the old speed: greater than 1 speeds up, less than 1 slows down, or, if appended with the letter `c&#8217;, the number of cents (i.e. 100ths of a semitone) by which the pitch (and tempo) should be adjusted: greater than 0 increases, less than 0 decreases. </dd>
@@ -1553,8 +1552,8 @@ sox part1.wav piece.wav part2.wav &quot;$5&quot; splice \
 <p> In the above Bourne shell script, two splices are used to `copy and paste&#8217; audio. <center></p>
 <table>
 <tr VALIGN=top>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
-<td ALIGN=center>*&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td ALIGN=center>*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 <td ALIGN=center>*
 </td>
 </tr>
@@ -1572,7 +1571,7 @@ sox part1.wav piece.wav part2.wav &quot;$5&quot; splice \
 <tr VALIGN=top>
 <td><i>Samples read</i></td>
 <td><i>n</i>&#215;<i>c</i></td>
-<td>&nbsp;<wbr>
+<td>&nbsp;
 </td>
 </tr>
 <tr VALIGN=top>
@@ -1583,7 +1582,7 @@ sox part1.wav piece.wav part2.wav &quot;$5&quot; splice \
 </tr>
 <tr VALIGN=top>
 <td><i>Scaled by</i></td>
-<td>&nbsp;<wbr></td>
+<td>&nbsp;</td>
 <td>See -s below.
 </td>
 </tr>
@@ -1649,13 +1648,13 @@ sox part1.wav piece.wav part2.wav &quot;$5&quot; splice \
 </tr>
 <tr VALIGN=top>
 <td><i>Rough frequency</i></td>
-<td>&nbsp;<wbr></td>
+<td>&nbsp;</td>
 <td>In Hz.
 </td>
 </tr>
 <tr VALIGN=top>
 <td><i>Volume Adjustment</i></td>
-<td>&nbsp;<wbr></td>
+<td>&nbsp;</td>
 <td> The parameter to the <code>vol</code> effect which would make the audio as loud as possible without clipping. Note: See the discussion on <code>Clipping</code> above for reasons why it is rarely a good idea actually to do this.
 </td>
 </tr>
@@ -1674,7 +1673,7 @@ sox part1.wav piece.wav part2.wav &quot;$5&quot; splice \
 <table>
 <tr VALIGN=top>
 <td>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Overall&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Left&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>Right
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Overall&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Left&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Right
 </td>
 </tr>
 <tr VALIGN=top>
@@ -1753,7 +1752,7 @@ sox part1.wav piece.wav part2.wav &quot;$5&quot; splice \
 <dd> Change the audio duration (but not its pitch). This effect is broadly equivalent to the <code>tempo</code> effect with (<i>factor</i> inverted and) <i>search</i> set to zero, so in general, its results are comparatively poor; it is retained as it can sometimes out-perform <code>tempo</code> for small <i>factor</i>s. </dd>
 <p> <i>factor</i> of stretching: &gt;1 lengthen, &lt;1 shorten duration. <i>window</i> size is in ms. Default is 20ms. The <i>fade</i> option, can be `lin&#8217;. <i>shift</i> ratio, in [0 1]. Default depends on stretch factor. 1 to shorten, 0.8 to lengthen. The <i>fading</i> ratio, in [0 0.5]. The amount of a fade&#8217;s default depends on <i>factor</i> and <i>shift</i>. </p>
 <p> See also the <code>tempo</code> effect.</p>
-<dt><code>synth</code> [<code>-j </code><i>KEY</i>] [<code>-n</code>] [<i>len</i> [<i>off</i> [<i>ph</i> [<i>p1</i> [<i>p2</i> [<i>p3</i>]]]]]] {[<i>type</i>] [<i>combine</i>] :[[<code>%</code>]<i>freq</i>[<code>k</code>][<code>:</code>|<code>+</code>|<code>/</code>|<code>&#8211;</code>[<code>%</code>]<i>freq2</i>[<code>k</code>]]] [<i>off</i> [<i>ph</i> [<i>p1</i> [<i>p2</i> [<i>p3</i>]]]]]}</dt>
+<dt><code>synth</code> [<code>-j </code><i>KEY</i>] [<code>-n</code>] [<i>len</i> [<i>off</i> [<i>ph</i> [<i>p1</i> [<i>p2</i> [<i>p3</i>]]]]]] {[<i>type</i>] [<i>combine</i>] :[[<code>%</code>]<i>freq</i>[<code>k</code>][<code>:</code>|<code>+</code>|<code>/</code>|<code>--</code>[<code>%</code>]<i>freq2</i>[<code>k</code>]]] [<i>off</i> [<i>ph</i> [<i>p1</i> [<i>p2</i> [<i>p3</i>]]]]]}</dt>
 <dd> This effect can be used to generate fixed or swept frequency audio tones with various wave shapes, or to generate wide-band noise of various `colours&#8217;. Multiple synth effects can be cascaded to produce more complex waveforms; at each stage it is possible to choose whether the generated waveform will be mixed with, or modulated onto the output from the previous stage. Audio for each channel in a multi-channel audio file can be synthesised independently. </dd>
 <p> Though this effect is used to generate audio, an input file must still be given, the characteristics of which will be used to set the synthesised audio length, the number of channels, and the sampling rate; however, since the input file&#8217;s audio is not normally needed, a `null file&#8217; (with the special name <code>-n</code>) is often given instead (and the length specified as a parameter to <code>synth</code> or by another given effect that can has an associated length). </p>
 <p> For example, the following produces a 3 second, 48kHz, audio file containing a sine-wave swept from 300 to 3300 Hz: </p>
@@ -1798,10 +1797,10 @@ sox part1.wav piece.wav part2.wav &quot;$5&quot; splice \
 <dd> Square: a second-order function is used to change the tone.</dd>
 <dt><code>/</code></dt>
 <dd> Exponential: the tone will change by a fixed number of semitones per second.</dd>
-<dt><code>&#8211;</code></dt>
+<dt><code>--</code></dt>
 <dd> Exponential: as `/&#8217;, but initial phase always zero, and stepped (less smooth) frequency changes.</dd></dl>
 </dl>
-<dt>&nbsp;<wbr></dt>
+<dt>&nbsp;</dt>
 <dd> Not used for noise. </dd>
 <p> <i>off</i> is the bias (DC-offset) of the signal in percent; default=0. </p>
 <p> <i>ph</i> is the phase shift in percentage of 1 cycle; default=0. Not used for noise. </p>
@@ -1824,7 +1823,7 @@ sox part1.wav piece.wav part2.wav &quot;$5&quot; splice \
 <dd> Apply a treble tone-control effect. See the description of the <code>bass</code> effect for details.</dd>
 <dt><code>tremolo </code><i>speed</i> [<i>depth</i>]</dt>
 <dd> Apply a tremolo (low frequency amplitude modulation) effect to the audio. The tremolo frequency in Hz is given by <i>speed</i>, and the depth as a percentage by <i>depth</i> (default 40).</dd>
-<dt><code>trim</code> {[<code>=</code>|<code>&#8211;</code>]<i>position</i>}</dt>
+<dt><code>trim</code> {[<code>=</code>|<code>--</code>]<i>position</i>}</dt>
 <dd> Cuts portions out of the audio. Any number of <i>position</i>s may be given; audio is not sent to the output until the first <i>position</i> is reached. The effect then alternates between copying and discarding audio at each <i>position</i>. </dd>
 <p> If a <i>position</i> is preceded by an equals or minus sign, it is interpreted relative to the beginning or the end of the audio, respectively. (The audio length must be known for end-relative locations to work.) Otherwise, it is considered an offset from the last <i>position</i>, or from the start of audio for the first parameter. Using a value of 0 for the first <i>position</i> parameter allows copying from the beginning of the audio. </p>
 <p> All parameters can be specified using either an amount of time or an exact count of samples. The format for specifying lengths in time is hh:mm:ss.frac. A value of 1:30.5 for the first parameter will not start until 1 minute, thirty and &#189; seconds into the audio. The format for specifying sample counts is the number of samples with the letter `s&#8217; appended to it. A value of 8000s for the first parameter will wait until 8000 samples are read before starting to process audio. </p>
@@ -1858,46 +1857,46 @@ sox part1.wav piece.wav part2.wav &quot;$5&quot; splice \
  Default values are shown in parenthesis.</p>
 <dl>
 <dl>
-<dt><code>-t&nbsp;<wbr></code><i>num</i>&nbsp;<wbr>(7)</dt>
+<dt><code>-t&nbsp;</code><i>num</i>&nbsp;(7)</dt>
 <dd> The measurement level used to trigger activity detection. This might need to be changed depending on the noise level, signal level and other charactistics of the input audio.</dd>
-<dt><code>-T&nbsp;<wbr></code><i>num</i>&nbsp;<wbr>(0.25)</dt>
+<dt><code>-T&nbsp;</code><i>num</i>&nbsp;(0.25)</dt>
 <dd> The time constant (in seconds) used to help ignore short bursts of sound.</dd>
-<dt><code>-s&nbsp;<wbr></code><i>num</i>&nbsp;<wbr>(1)</dt>
+<dt><code>-s&nbsp;</code><i>num</i>&nbsp;(1)</dt>
 <dd> The amount of audio (in seconds) to search for quieter/shorter bursts of audio to include prior to the detected trigger point.</dd>
-<dt><code>-g&nbsp;<wbr></code><i>num</i>&nbsp;<wbr>(0.25)</dt>
+<dt><code>-g&nbsp;</code><i>num</i>&nbsp;(0.25)</dt>
 <dd> Allowed gap (in seconds) between quieter/shorter bursts of audio to include prior to the detected trigger point.</dd>
-<dt><code>-p&nbsp;<wbr></code><i>num</i>&nbsp;<wbr>(0)</dt>
+<dt><code>-p&nbsp;</code><i>num</i>&nbsp;(0)</dt>
 <dd> The amount of audio (in seconds) to preserve before the trigger point and any found quieter/shorter bursts.</dd></dl>
 </dl>
-<dt>&nbsp;<wbr></dt>
+<dt>&nbsp;</dt>
 <dd> <i>Advanced Options:</i><br/>
  These allow fine tuning of the algorithm&#8217;s internal parameters.</dd>
 <dl>
 <dl>
-<dt><code>-b&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-b&nbsp;</code><i>num</i></dt>
 <dd> The algorithm (internally) uses adaptive noise estimation/reduction in order to detect the start of the wanted audio. This option sets the time for the initial noise estimate.</dd>
-<dt><code>-N&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-N&nbsp;</code><i>num</i></dt>
 <dd> Time constant used by the adaptive noise estimator for when the noise level is increasing.</dd>
-<dt><code>-n&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-n&nbsp;</code><i>num</i></dt>
 <dd> Time constant used by the adaptive noise estimator for when the noise level is decreasing.</dd>
-<dt><code>-r&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-r&nbsp;</code><i>num</i></dt>
 <dd> Amount of noise reduction to use in the detection algorithm (e.g. 0, 0.5, &#8230;).</dd>
-<dt><code>-f&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-f&nbsp;</code><i>num</i></dt>
 <dd> Frequency of the algorithm&#8217;s processing/measurements.</dd>
-<dt><code>-m&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-m&nbsp;</code><i>num</i></dt>
 <dd> Measurement duration; by default, twice the measurement period; i.e. with overlap.</dd>
-<dt><code>-M&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-M&nbsp;</code><i>num</i></dt>
 <dd> Time constant used to smooth spectral measurements.</dd>
-<dt><code>-h&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-h&nbsp;</code><i>num</i></dt>
 <dd> `Brick-wall&#8217; frequency of high-pass filter applied at the input to the detector algorithm.</dd>
-<dt><code>-l&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-l&nbsp;</code><i>num</i></dt>
 <dd> `Brick-wall&#8217; frequency of low-pass filter applied at the input to the detector algorithm.</dd>
-<dt><code>-H&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-H&nbsp;</code><i>num</i></dt>
 <dd> `Brick-wall&#8217; frequency of high-pass lifter used in the detector algorithm.</dd>
-<dt><code>-L&nbsp;<wbr></code><i>num</i></dt>
+<dt><code>-L&nbsp;</code><i>num</i></dt>
 <dd> `Brick-wall&#8217; frequency of low-pass lifter used in the detector algorithm.</dd></dl>
 </dl>
-<dt>&nbsp;<wbr></dt>
+<dt>&nbsp;</dt>
 <dd> See also the <code>silence</code> effect.</dd>
 <dt><code>vol </code><i>gain</i> [<i>type</i> [<i>limitergain</i>]]</dt>
 <dd> Apply an amplification or an attenuation to the audio signal. Unlike the <code>-v</code> option (which is used for balancing multiple input files as they enter the SoX effects processing chain), <code>vol</code> is an effect like any other so can be applied anywhere, and several times if necessary, during the processing chain. </dd>

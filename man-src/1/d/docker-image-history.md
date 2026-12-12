@@ -15,8 +15,7 @@ description: "docker-image-history – Show the history of an image"
 <p> Show the history of when and how an image was created. </p>
 <h2>EXAMPLES</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker history fedora
 IMAGE          CREATED          CREATED BY                                      SIZE                COMMENT
@@ -28,8 +27,7 @@ IMAGE          CREATED          CREATED BY                                      
 <h2>Display comments in the image history</h2>
 <p> The docker commit command has a <code>-m</code> flag for adding comments to the image. These comments will be displayed in the image history. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ sudo docker history docker:scm
 IMAGE               CREATED             CREATED BY                                      SIZE                COMMENT
@@ -82,17 +80,16 @@ c69cab00d6ef        5 months ago        /bin/sh -c #(nop) MAINTAINER Lokesh Mand
 <p> When using the &#8211;format option, the history command will either output the data exactly as the template declares or, when using the table directive, will include column headers as well. </p>
 <p> The following example uses a template without headers and outputs the ID and CreatedSince entries separated by a colon for all images: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ docker images-- format "&#123;&#123;.ID}}: &#123;&#123;.CreatedSince}} ago" cc1b61406712 : 2 weeks ago&lt;missing&gt; : 2 weeks ago&lt;missing&gt; : 2 weeks ago&lt;missing&gt; : 2 weeks ago&lt;missing&gt; : 2 weeks ago&lt;missing&gt; : 3 weeks ago&lt;missing&gt; : 3 weeks ago&lt;missing&gt; : 3 weeks ago
 </code></pre>
 </dd></dl>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;format</code>=&quot;&quot; <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Pretty-print images using a Go template</p>
-<p> <code>-h</code>, <code>&#8211;help</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>help for history</p>
-<p> <code>-H</code>, <code>&#8211;human</code>[=true] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Print sizes and dates in human readable format</p>
-<p> <code>&#8211;no-trunc</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Don&#8217;t truncate output</p>
-<p> <code>-q</code>, <code>&#8211;quiet</code>[=false] <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>Only show image IDs</p>
+<p> <code>--format</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Pretty-print images using a Go template</p>
+<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for history</p>
+<p> <code>-H</code>, <code>--human</code>[=true] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Print sizes and dates in human readable format</p>
+<p> <code>--no-trunc</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Don&#8217;t truncate output</p>
+<p> <code>-q</code>, <code>--quiet</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Only show image IDs</p>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-docker-image/">docker-image</a>(1)</code> </p>

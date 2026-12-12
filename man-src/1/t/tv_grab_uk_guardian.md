@@ -11,10 +11,10 @@ description: "tv_grab_uk_guardian – Grab TV listings for UK from The Guardian 
 <p> tv_grab_uk_guardian &#8211; Grab TV listings for UK from The Guardian website. </p>
 <h2>DESCRIPTION</h2>
 <p> Output TV listings in XMLTV format for many channels available in UK. The data come from &lt;<a rel="nofollow" href="http://theguardian.co.uk">http://theguardian.co.uk</a>&gt; </p>
-<p> First you must run <code>tv_grab_uk_guardian &#8211;configure</code> to choose which channels you want to receive. </p>
+<p> First you must run <code>tv_grab_uk_guardian --configure</code> to choose which channels you want to receive. </p>
 <p> Then running <code>tv_grab_uk_guardian</code> with no arguments will get a listings in XML format for the channels you chose for available days including today.</p>
 <h2>OPTIONS</h2>
-<p> Please see <code>tv_grab_uk_guardian &#8211;help</code></p>
+<p> Please see <code>tv_grab_uk_guardian --help</code></p>
 <h2>INSTALLATION</h2>
 <p> The file <i>tv_grab_uk_guardian.map.conf</i> has two purposes. Firstly you can map the channel ids used by the site into something more meaningful to your PVR. E.g. </p>
 <pre>

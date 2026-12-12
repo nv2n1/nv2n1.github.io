@@ -4,6 +4,7 @@ name: "rpc_localaddr"
 section: "9"
 letter: "r"
 url: "/docs/linux/man/9-rpc_localaddr/"
+description: "rpc_localaddr - discover local endpoint address for an RPC client"
 ---
 
 rpc_localaddr - discover local endpoint address for an RPC client
@@ -15,7 +16,7 @@ rpc_localaddr - discover local endpoint address for an RPC client
 <h2>Arguments</h2>
 
 <i>clnt</i>
-<dl><dd></dd><dd>RPC client structure</dd></dl>
+<dl><dd>RPC client structure</dd></dl>
  
 
  <i>buf</i>

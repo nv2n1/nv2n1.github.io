@@ -72,8 +72,7 @@ SFX B y ied y</pre>
 <dt>IGNORE characters</dt>
 <dd>Sets characters to ignore dictionary words, affixes and input words. Useful for optional characters, as Arabic (harakat) or Hebrew (niqqud) diacritical marks (see tests/ignore.* test dictionary in Hunspell distribution). </dd>
 <dt>AF number_of_flag_vector_aliases</dt>
-<dd>
-</dd><dt>AF flag_vector</dt>
+<dt>AF flag_vector</dt>
 <dd>Hunspell can substitute affix flag sets with ordinal numbers in affix rules (alias compression, see makealias tool). First example with alias compression:</dd></dl>
 <dl>
 <dd>
@@ -102,8 +101,7 @@ work/AB</pre>
 <p> Note II: Use makealias utility in Hunspell distribution to compress aff and dic files.</p>
 <dl>
 <dt>AM number_of_morphological_aliases</dt>
-<dd>
-</dd><dt>AM morphological_fields</dt>
+<dt>AM morphological_fields</dt>
 <dd>Hunspell can substitute also morphological data with ordinal numbers in affix rules (alias compression). See tests/alias* examples.</dd></dl>
 <h2>Affix File Options For Suggestion</h2>
 <p>Suggestion parameters can optimize the default n-gram (similarity search in the dictionary words based on the common 1, 2, 3, 4-character length common character-sequences), character swap and deletion suggestions of Hunspell. REP is suggested to fix the typical and especially bad language specific bugs, because the REP suggestions have the highest priority in the suggestion list. PHONE is for languages with not pronunciation based orthography.</p>
@@ -138,8 +136,7 @@ KEY pyfgcrl|aeouidhtns|qjkxbmwvz</pre>
 <dt>SUGSWITHDOTS</dt>
 <dd>Add dot(s) to suggestions, if input word terminates in dot(s). (Not for OpenOffice.org dictionaries, because OpenOffice.org has an automatic dot expansion mechanism.)</dd>
 <dt>REP number_of_replacement_definitions</dt>
-<dd>
-</dd><dt>REP what replacement</dt>
+<dt>REP what replacement</dt>
 <dd>This table specifies modifications to try first. First REP is the header of this table and one or more REP data line are following it. With this table, Hunspell can suggest the right forms for the typical spelling mistakes when the incorrect form differs by more than 1 letter from the right form. The search string supports the regex boundary signs (^ and $). For example a possible English replacement table definition to handle misspelled consonants:</dd></dl>
 <dl>
 <dd>
@@ -160,8 +157,7 @@ REP onetwothree one_two_three</pre>
 <p> Note III: Replacement table can be used for a stricter compound word checking with the option CHECKCOMPOUNDREP. </p>
 <dl>
 <dt>MAP number_of_map_definitions</dt>
-<dd>
-</dd><dt>MAP string_of_related_chars_or_parenthesized_character_sequences</dt>
+<dt>MAP string_of_related_chars_or_parenthesized_character_sequences</dt>
 <dd>We can define language-dependent information on characters and character sequences that should be considered related (i.e. nearer than other chars not in the set) in the affix file (.aff) by a map table. With this table, Hunspell can suggest the right forms for words, which incorrectly choose the wrong letter or letter groups from a related set more than once in a word (see REP). </dd>
 <p> For example a possible mapping could be for the German umlauted ü versus the regular u; the word Frühstück really should be written with umlauted u&#8217;s and not regular ones</dl>
 <dl>
@@ -179,8 +175,7 @@ MAP (ọ́)o (composed Unicode character: ó with bottom dot)</pre>
 </dd></dl>
 <dl>
 <dt>PHONE number_of_phone_definitions</dt>
-<dd>
-</dd><dt>PHONE what replacement</dt>
+<dt>PHONE what replacement</dt>
 <dd>PHONE uses a table-driven phonetic transcription algorithm borrowed from Aspell. It is useful for languages with not pronunciation based orthography. You can add a full alphabet conversion and other rules for conversion of special letter sequences. For detailed documentation see <a rel="nofollow" href="http://aspell.net/man-html/Phonetic-Code.html.">http://aspell.net/man-html/Phonetic-Code.html.</a> Note: Multibyte UTF-8 characters have not worked with bracket expression yet. Dash expression has signed bytes and not UTF-8 characters yet.</dd>
 <dt>WARN flag</dt>
 <dd>This flag is for rare words, wich are also often spelling mistakes, see option -r of command line Hunspell and FORBIDWARN.</dd>
@@ -189,8 +184,7 @@ MAP (ọ́)o (composed Unicode character: ó with bottom dot)</pre>
 <h2>Options For Compounding</h2>
 <dl>
 <dt>BREAK number_of_break_definitions</dt>
-<dd>
-</dd><dt>BREAK character_or_character_sequence</dt>
+<dt>BREAK character_or_character_sequence</dt>
 <dd>Define new break points for breaking words and checking word parts separately. Use ^ and $ to delete characters at end and start of the word. Rationale: useful for compounding with joining character or strings (for example, hyphen in English and German or hyphen and n-dash in Hungarian). Dashes are often bad break points for tokenization, because compounds with dashes may contain not valid parts, too.) With BREAK, Hunspell can check both side of these compounds, breaking the words at dashes and n-dashes:</dd></dl>
 <dl>
 <dd>
@@ -221,8 +215,7 @@ BREAK -</pre>
 <p> Note III: For command line spell checking of words with extra characters, set WORDCHARS parameters: WORDCHARS &#8211;<code>&#8212;</code> (see tests/break.*) example</p>
 <dl>
 <dt>COMPOUNDRULE number_of_compound_definitions</dt>
-<dd>
-</dd><dt>COMPOUNDRULE compound_pattern</dt>
+<dt>COMPOUNDRULE compound_pattern</dt>
 <dd>Define custom compound patterns with a regex-like syntax. The first COMPOUNDRULE is a header with the number of the following COMPOUNDRULE definitions. Compound patterns consist compound flags, parentheses, star and question mark meta characters. A flag followed by a `*&#8217; matches a word sequence of 0 or more matches of words signed with this compound flag. A flag followed by a `?&#8217; matches a word sequence of 0 or 1 matches of a word signed with this compound flag. See tests/compound*.* examples. </dd>
 <p> Note: en_US dictionary of OpenOffice.org uses COMPOUNDRULE for ordinal number recognition (1st, 2nd, 11th, 12th, 22nd, 112th, 1000122nd etc.). </p>
 <p> Note II: In the case of long and numerical flag types use only parenthesized flags: (1500)*(2000)? </p>
@@ -258,8 +251,7 @@ BREAK -</pre>
 <dt>SIMPLIFIEDTRIPLE</dt>
 <dd>Allow simplified 2-letter forms of the compounds forbidden by CHECKCOMPOUNDTRIPLE. It&#8217;s useful for Swedish and Norwegian (and for the old German orthography: Schiff|fahrt -&gt; Schiffahrt).</dd>
 <dt>CHECKCOMPOUNDPATTERN number_of_checkcompoundpattern_definitions</dt>
-<dd>
-</dd><dt>CHECKCOMPOUNDPATTERN endchars[/flag] beginchars[/flag] [replacement]</dt>
+<dt>CHECKCOMPOUNDPATTERN endchars[/flag] beginchars[/flag] [replacement]</dt>
 <dd>Forbid compounding, if the first word in the compound ends with endchars, and next word begins with beginchars and (optionally) they have the requested flags. The optional replacement parameter allows simplified compound form. </dd>
 <p> The special &quot;endchars&quot; pattern 0 (zero) limits the rule to the unmodified stems (stems and stems with zero affixes):</dl>
 <dl>
@@ -277,12 +269,9 @@ BREAK -</pre>
 <h2>Affix File Options For Affix Creation</h2>
 <dl>
 <dt>PFX flag cross_product number</dt>
-<dd>
-</dd><dt>PFX flag stripping prefix [condition [morphological_fields&#8230;]]</dt>
-<dd>
-</dd><dt>SFX flag cross_product number</dt>
-<dd>
-</dd><dt>SFX flag stripping suffix [condition [morphological_fields&#8230;]]</dt>
+<dt>PFX flag stripping prefix [condition [morphological_fields&#8230;]]</dt>
+<dt>SFX flag cross_product number</dt>
+<dt>SFX flag stripping suffix [condition [morphological_fields&#8230;]]</dt>
 <dd>An affix is either a prefix or a suffix attached to root words to make other words. We can define affix classes with arbitrary number affix rules. Affix classes are signed with affix flags. The first line of an affix class definition is the header. The fields of an affix class header: </dd>
 <p> (0) Option name (PFX or SFX) </p>
 <p> (1) Flag (name of the affix class) </p>
@@ -309,12 +298,10 @@ BREAK -</pre>
 <dd>Forbid uppercased and capitalized forms of words signed with KEEPCASE flags. Useful for special orthographies (measurements and currency often keep their case in uppercased texts) and writing systems (e.g. keeping lower case of IPA characters). Also valuable for words erroneously written in the wrong case. </dd>
 <p> Note: With CHECKSHARPS declaration, words with sharp s and KEEPCASE flag may be capitalized and uppercased, but uppercased forms of these words may not contain sharp s, only SS. See germancompounding example in the tests directory of the Hunspell distribution. </p>
 <dt>ICONV number_of_ICONV_definitions</dt>
-<dd>
-</dd><dt>ICONV pattern pattern2</dt>
+<dt>ICONV pattern pattern2</dt>
 <dd>Define input conversion table. Note: useful to convert one type of quote to another one, or change ligature.</dd>
 <dt>OCONV number_of_OCONV_definitions</dt>
-<dd>
-</dd><dt>OCONV pattern pattern2</dt>
+<dt>OCONV pattern pattern2</dt>
 <dd>Define output conversion table.</dd>
 <dt>LEMMA_PRESENT flag</dt>
 <dd>Deprecated. Use &quot;st:&quot; field instead of LEMMA_PRESENT.</dd>

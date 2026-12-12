@@ -13,8 +13,7 @@ description: "ata_xfer_mode2mask – Find matching xfer_mask for XFER_*"
 <h2>Arguments</h2>
 <p><i>xfer_mode</i></p>
 <dl>
-<dd>
-</dd><dd>XFER_* of interest</dd></dl>
+<dd>XFER_* of interest</dd></dl>
 <h2>Description</h2>
 <p>Return matching xfer_mask for <i>xfer_mode</i>. </p>
 <p> LOCKING: None.</p>

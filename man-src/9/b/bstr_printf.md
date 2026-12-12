@@ -11,12 +11,12 @@ description: "bstr_printf – Format a string from binary arguments and place it
 <p>bstr_printf &#8211; Format a string from binary arguments and place it in a buffer </p>
 
 <dl>
-<dt><code>int bstr_printf(char&nbsp;<wbr>*&nbsp;<wbr></code><i>buf</i><code>, size_t&nbsp;<wbr></code><i>size</i><code>, const char&nbsp;<wbr>*&nbsp;<wbr></code><i>fmt</i><code>, const u32&nbsp;<wbr>*&nbsp;<wbr></code><i>bin_buf</i><code>);</code></dt>
+<dt><code>int bstr_printf(char&nbsp;*&nbsp;</code><i>buf</i><code>, size_t&nbsp;</code><i>size</i><code>, const char&nbsp;*&nbsp;</code><i>fmt</i><code>, const u32&nbsp;*&nbsp;</code><i>bin_buf</i><code>);</code></dt>
 </dl>
 <h2>ARGUMENTS</h2>
 <p> <i>buf</i> </p>
 <dl>
-<dd>  </dd>
+
 <dd> <p> The buffer to place the result into </p>
  </dd></dl>
 <p> <i>size</i> </p>

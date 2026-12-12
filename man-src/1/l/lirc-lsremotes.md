@@ -18,13 +18,13 @@ description: "lirc-lsremotes – parse lirc configuration files."
 <p> In the second form lirc-lsremotes displays remote configurations for a given config file. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-d, &#8211;dump</code></dt>
+<dt><code>-d, --dump</code></dt>
 <dd> Dump the complete configuration data for listed configurations.</dd>
-<dt><code>-s, &#8211;silent</code></dt>
+<dt><code>-s, --silent</code></dt>
 <dd> Only print diagnostics.</dd>
-<dt><code>-v &#8211;version</code></dt>
+<dt><code>-v --version</code></dt>
 <dd> Print version info</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print help message.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> Print a status line and possible diagnostics for a file: </p>
@@ -43,8 +43,7 @@ no_raw
 </dl>
 <p> List a status line for all remotes under remotes, saving diagnostics into a file:</p>
 <dl>
-<dt>
-</dt><dd> $ lirc-lsremotes remotes &gt; remotes.list 2&gt;warnings.txt </dd>
+<dd> $ lirc-lsremotes remotes &gt; remotes.list 2&gt;warnings.txt </dd>
 </dl>
 <h2>SEE ALSO</h2>
 <p> <a rel="nofollow" href="http://sourceforge.net/projects/lirc-remotes">http://sourceforge.net/projects/lirc-remotes</a> </p>

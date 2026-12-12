@@ -271,7 +271,7 @@ description: "minicom – friendly serial communication program"
 <dd> <p> Options to configure the logfile writing. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>A - File name</code></dt>
 <dd> <p> Here you can enter the name of the logfile. The file will be written in your home directory, and the default value is &quot;minicom.log&quot;. If you blank the name, all logging is turned off. </p>
@@ -292,7 +292,7 @@ description: "minicom – friendly serial communication program"
  </dd></dl>
 <p> <code>Serial port setup</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>A - Serial device</code></dt>
 <dd> <p> /dev/tty1 or /dev/ttyS1 for most people. /dev/cua&lt;n&gt; is still possible under GNU/Linux, but no longer recommended as these devices are obsolete and many systems with kernel 2.2.x or newer don&#8217;t have them. Use /dev/ttyS&lt;n&gt; instead. You may also have /dev/modem as a symlink to the real device. <br/>
@@ -347,7 +347,7 @@ description: "minicom – friendly serial communication program"
  </dd></dl>
 <p> <code>Screen and keyboard</code> </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>A - Command key is</code></dt>
 <dd> <p> the &#8216;Hot Key&#8217; that brings you into command mode. If this is set to &#8216;ALT&#8217; or &#8216;meta key&#8217;, you can directly call commands by alt-key instead of HotKey-key. </p>
@@ -395,7 +395,7 @@ description: "minicom – friendly serial communication program"
 <dd> <p> The active conversion table filename is shown here. If you can see no name, no conversion is active. Pressing O, you will see the conversion table edit menu. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>Edit Macros</code></dt>
 <dd> <p> Here, the macros for F1 through F10 are defined. The bottom of the window shows a legend of character combinations that have special meaning. They allow you to enter special control characters with plain text by prefixing them with a &#8216;^&#8216;, in which &#8216;^^&#8216; means &#8216;^&#8216; itself. You can send a 1 second delay with the &#8216;^~&#8216; code. This is useful when you are trying to login after ftp&#8217;ing or telnet&#8217;ing somewhere. You can also include your current username and password from the phone directory in the macros with &#8216;\u&#8217; and &#8216;\p&#8217;, respectively. If you need the backslash character in the macro, write it doubled as &#8216;\\&#8216;. To edit a macro, press the number (or letter for F10) and you will be moved to the end of the macro. When editing the line, you may use the left &amp; right arrows, Home &amp; End keys, Delete &amp; BackSpace, and ESC and RETURN. ESC cancels any changes made while ENTER accepts the changes. </p>
@@ -413,7 +413,7 @@ description: "minicom – friendly serial communication program"
 <dd> <p> This is where you can make your own modifications to the existing table. First you are asked the character value (in decimal) whose conversion you want to change. Next you&#8217;ll say which character you want to see on your screen when that character comes from the outside world. And then you&#8217;ll be asked what you want to be sent out when you enter that character from your keyboard. </p>
  </dd>
 <dt><code>D - next screen</code></dt>
-<dd>  </dd>
+
 <dt><code>E - prev screen</code></dt>
 <dd> <p> Yeah, you probably noticed that this screen shows you what kind of conversions are active. The screen just is (usually) too small to show the whole table at once in an easy-to-understand format. This is how you can scroll the table left and right. </p>
  </dd>

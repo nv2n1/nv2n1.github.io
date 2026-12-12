@@ -955,7 +955,7 @@ description: "xterm – terminal emulator for X"
 <dd> <p> Specifies whether or not <i>xterm</i> should ask the window manager to use a fullscreen layout on startup. <i>Xterm</i> accepts either a keyword (ignoring case) or the number shown in parentheses: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>false (0)</dt>
 <dd> <p> Fullscreen layout is not used initially, but may be later via menu-selection or control sequence. </p>
@@ -1043,7 +1043,7 @@ description: "xterm – terminal emulator for X"
 <dd> <p> Selectively omit one or more parts of <i>xterm</i>&#8216;s default translations at startup. The resource value is a comma-separated list of keywords, which may be abbreviated: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>default</dt>
 <dd> <p> ignore (mouse) button-down events which were not handled by other translations </p>
@@ -1336,7 +1336,7 @@ description: "xterm – terminal emulator for X"
 <dd> <p> <i>Xterm</i> accepts either a keyword (ignoring case) or the number shown in parentheses: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>false (0)</dt>
 <dd> <p> No active icon is shown. </p>
@@ -1597,7 +1597,7 @@ description: "xterm – terminal emulator for X"
 <dd> <p> <i>Xterm</i> accepts either a keyword (ignoring case) or the number shown in parentheses: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>false (0)</dt>
 <dd> <p> nothing is added to the scrollback. </p>
@@ -1627,7 +1627,7 @@ description: "xterm – terminal emulator for X"
 <dd> <p> DEC VT420 and up support a control sequence <code>DECRQCRA</code> which reports the checksum of the characters in a rectangle. <i>Xterm</i> supports this, with extensions that can be configured with bits of the <code>checksumExtension</code>: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>0</dt>
 <dd> <p> do not negate the result. </p>
@@ -1654,43 +1654,43 @@ description: "xterm – terminal emulator for X"
 <dd> <p> Specifies whether <i>xterm</i> should follow the traditional East Asian width convention. When turned on, characters with East Asian Ambiguous (A) category in UTR 11 have a column width of 2. You may have to set this option to ``true&#8217;&#8216; if you have some old East Asian terminal based programs that assume that line-drawing characters have a column width of 2. If this resource is false, the <code>mkWidth</code> resource controls the choice between the system&#8217;s <code>wcwidth</code> and <i>xterm</i>&#8216;s built-in tables. The default is ``false&#8217;&#8216;. </p>
  </dd>
 <dt><code>color0</code> (class <code> Color0</code>) </dt>
-<dd>  </dd>
+
 <dt><code>color1</code> (class <code> Color1</code>) </dt>
-<dd>  </dd>
+
 <dt><code>color2</code> (class <code> Color2</code>) </dt>
-<dd>  </dd>
+
 <dt><code>color3</code> (class <code> Color3</code>) </dt>
-<dd>  </dd>
+
 <dt><code>color4</code> (class <code> Color4</code>) </dt>
-<dd>  </dd>
+
 <dt><code>color5</code> (class <code> Color5</code>) </dt>
-<dd>  </dd>
+
 <dt><code>color6</code> (class <code> Color6</code>) </dt>
-<dd>  </dd>
+
 <dt><code>color7</code> (class <code> Color7</code>) </dt>
 <dd> <p> These specify the colors for the ISO-6429 extension. The defaults are, respectively, black, red3, green3, yellow3, a customizable dark blue, magenta3, cyan3, and gray90. The default shades of color are chosen to allow the colors 8-15 to be used as brighter versions. </p>
  </dd>
 <dt><code>color8</code> (class <code> Color8</code>) </dt>
-<dd>  </dd>
+
 <dt><code>color9</code> (class <code> Color9</code>) </dt>
-<dd>  </dd>
+
 <dt><code>color10</code> (class <code> Color10</code>) </dt>
-<dd>  </dd>
+
 <dt><code>color11</code> (class <code> Color11</code>) </dt>
-<dd>  </dd>
+
 <dt><code>color12</code> (class <code> Color12</code>) </dt>
-<dd>  </dd>
+
 <dt><code>color13</code> (class <code> Color13</code>) </dt>
-<dd>  </dd>
+
 <dt><code>color14</code> (class <code> Color14</code>) </dt>
-<dd>  </dd>
+
 <dt><code>color15</code> (class <code> Color15</code>) </dt>
 <dd> <p> These specify the colors for the ISO-6429 extension if the bold attribute is also enabled. The default resource values are respectively, gray50, red, green, yellow, a customized light blue, magenta, cyan, and white. </p>
  </dd>
 <dt><code>color16</code> (class <code> Color16</code>) </dt>
-<dd>  </dd>
+
 <dt>through</dt>
-<dd>  </dd>
+
 <dt><code>color255</code> (class <code> Color255</code>) </dt>
 <dd> <p> These specify the colors for the 256-color extension. The default resource values are for </p>
  </dd>
@@ -1776,7 +1776,7 @@ description: "xterm – terminal emulator for X"
 <dd> <p> Specifies whether to make the cursor blink. <i>Xterm</i> accepts either a keyword (ignoring case) or the number shown in parentheses: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>false (0)</dt>
 <dd> <p> The cursor will not blink, but may be combined with escape sequences according to the <code>cursorBlinkXOR</code> resource. </p>
@@ -1804,7 +1804,7 @@ description: "xterm – terminal emulator for X"
 <dd> <p> The <code>cursorBlinkXOR</code> resource determines how those inputs are combined: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>false</dt>
 <dd> <p> <br/>
@@ -1875,7 +1875,7 @@ description: "xterm – terminal emulator for X"
 <dd> <p> The names are listed below. <i>Xterm</i> ignores capitalization, but they are shown in mixed-case for clarity. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>SetColor</dt>
 <dd> <p> Set a specific dynamic color. </p>
@@ -1899,7 +1899,7 @@ description: "xterm – terminal emulator for X"
 <dd> <p> The names are listed below. <i>Xterm</i> ignores capitalization, but they are shown in mixed-case for clarity. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>SetFont</dt>
 <dd> <p> Set the specified font. </p>
@@ -1912,7 +1912,7 @@ description: "xterm – terminal emulator for X"
 <dd> <p> Specify which features will be disabled if <code>allowMouseOps</code> is false. This is a comma-separated list of names. The default value is ``*&#8216;&#8216; which matches all names. The names are listed below. <i>Xterm</i> ignores capitalization, but they are shown in mixed-case for clarity. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>X10</dt>
 <dd> <p> The original X10 mouse protocol. </p>
@@ -1962,7 +1962,7 @@ description: "xterm – terminal emulator for X"
 <dd> <p> The names are listed below: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>C0</dt>
 <dd> <p> all ASCII control characters. </p>
@@ -1989,7 +1989,7 @@ description: "xterm – terminal emulator for X"
 <dd> <p> The names are listed below. <i>Xterm</i> ignores capitalization, but they are shown in mixed-case for clarity. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>SetTcap</dt>
 <dd> <p> (not implemented) </p>
@@ -2011,7 +2011,7 @@ description: "xterm – terminal emulator for X"
 <dd> <p> The names are listed below. <i>Xterm</i> ignores capitalization, but they are shown in mixed-case for clarity. Where a number can be used as an alternative, it is given in parentheses after the name. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>GetChecksum</dt>
 <dd> <p> Report checksum of characters in a rectangular region. </p>
@@ -2114,7 +2114,7 @@ description: "xterm – terminal emulator for X"
 <dd> <p> The resource value is a string, evaluated as a boolean after startup. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>false</dt>
 <dd> <p> The key is sent unmodified. </p>
@@ -2274,7 +2274,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> Specify whether <i>xterm</i> should report an error if it fails to load a font: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>0</dt>
 <dd> <p> Never report an error (though the X libraries may). </p>
@@ -2519,7 +2519,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> Overrides the format of the escape sequence used to report modified keys with the <code>modifyOtherKeys</code> resource. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>0</dt>
 <dd> <p> send modified keys as parameters for function-key 27 (default). </p>
@@ -2543,7 +2543,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> The following table shows the interaction of the highlighting resources, abbreviated as shown to fit in this page: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>HCM</i></dt>
 <dd> <p> highlightColorMode </p>
@@ -2834,7 +2834,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> The default value of the resource displays the version of <i>xterm</i>, the cursor position and the time/date: <br/>
 &nbsp;.sp <br/>
 &nbsp;.in&nbsp;+4 </p>
-<pre><code>``%{version%}&nbsp;<wbr>&nbsp;%{position%}&nbsp;<wbr>&nbsp;%{unixtime%}''
+<pre><code>``%{version%}&nbsp;&nbsp;%{position%}&nbsp;&nbsp;%{unixtime%}''
 </code></pre>
 <p> <br/>
 &nbsp;.in -4 </p>
@@ -2886,7 +2886,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> Specifies how to use <i>luit</i>, an encoding converter between UTF-8 and locale encodings. The resource value (ignoring case) may be: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>true</i></dt>
 <dd> <p> <i>Xterm</i> will use the encoding specified by the users&#8217; LC_CTYPE locale (i.e., LC_ALL, LC_CTYPE, or LANG variables) as far as possible. This is realized by always enabling UTF-8 mode and invoking <i>luit</i> in non-UTF-8 locales. </p>
@@ -3061,7 +3061,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> Tells how to handle the special case where Control-, Shift-, Alt- or Meta-modifiers are used to add a parameter to the escape sequence returned by a cursor-key. The default is ``2&#8217;&#8216;: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>-1</dt>
 <dd> <p> disables the feature. </p>
@@ -3083,7 +3083,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> Tells how to handle the special case where Control-, Shift-, Alt- or Meta-modifiers are used to add a parameter to the escape sequence returned by a (numbered) function-key. The default is ``2&#8217;&#8216;. The resource values are similar to <code>modifyCursorKeys</code>: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>-1</dt>
 <dd> <p> permits the user to use shift- and control-modifiers to construct function-key strings using the normal encoding scheme. </p>
@@ -3104,7 +3104,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> If <code>modifyFunctionKeys</code> is zero, <i>xterm</i> uses Control- and Shift-modifiers to allow the user to construct numbered function-keys beyond the set provided by the keyboard: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>Control</dt>
 <dd> <p> adds the value given by the <code>ctrlFKeys</code> resource. </p>
@@ -3116,14 +3116,14 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> adds three times the value given by the <code>ctrlFKeys</code> resource. </p>
  </dd></dl>
 </dl>
-<dd>  </dd>
+
 <dt><code>modifyKeyboard</code> (class <code> ModifyKeyboard</code>) </dt>
 <dd> <p> Normally <i>xterm</i> makes a special case regarding modifiers (shift, control, etc.) to handle special keyboard layouts (<code>legacy</code> and <code>vt220</code>). This is done to provide compatible keyboards for DEC VT220 and related terminals that implement user-defined keys (UDK). </p>
  </dd>
 <dd> <p> The bits of the resource value selectively enable modification of the given category when these keyboards are selected. The default is ``0&#8217;&#8216;: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>0</dt>
 <dd> <p> The legacy/vt220 keyboards interpret only the Control-modifier when constructing numbered function-keys. Other special keys are not modified. </p>
@@ -3149,7 +3149,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> The default is ``0&#8217;&#8216;: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>0</dt>
 <dd> <p> disables this feature. </p>
@@ -3242,16 +3242,16 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> The old-style escape sequences resemble VT220 keys, but appear to have been invented for <i>xterm</i> in X11R4. </p>
  </dd>
 <dt><code>on2Clicks</code> (class <code> On2Clicks</code>) </dt>
-<dd>  </dd>
+
 <dt><code>on3Clicks</code> (class <code> On3Clicks</code>) </dt>
-<dd>  </dd>
+
 <dt><code>on4Clicks</code> (class <code> On4Clicks</code>) </dt>
-<dd>  </dd>
+
 <dt><code>on5Clicks</code> (class <code> On5Clicks</code>) </dt>
 <dd> <p> Specify selection behavior in response to multiple mouse clicks. A single mouse click is always interpreted as described in the <code>Selection Functions</code> section (see <code>POINTER USAGE</code>). Multiple mouse clicks (using the button which activates the <code>select-start</code> action) are interpreted according to the resource values of <code>on2Clicks</code>, etc. The resource value can be one of these: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>word</code></dt>
 <dd> <p> Select a ``word&#8217;&#8216; as determined by the <code>charClass</code> resource. See the <code>CHARACTER CLASSES</code> section. </p>
@@ -3309,7 +3309,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> Specifies when the pointer may be hidden as the user types. It will be redisplayed if the user moves the mouse, or clicks one of its buttons. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>0</dt>
 <dd> <p> never </p>
@@ -3327,7 +3327,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> Other shapes can be selected. Here is a list of the ``core&#8217;&#8216; (i.e., <i>standard</i>) names extracted from &lt;X11/cursorfont.h&gt;: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> X_cursor, arrow, based_arrow_down, based_arrow_up, boat, bogosity, bottom_left_corner, bottom_right_corner, bottom_side, bottom_tee, box_spiral, center_ptr, circle, clock, coffee_mug, cross, cross_reverse, crosshair, diamond_cross, dot, dotbox, double_arrow, draft_large, draft_small, draped_box, exchange, fleur, gobbler, gumby, hand1, hand2, heart, icon, iron_cross, left_ptr, left_side, left_tee, leftbutton, ll_angle, lr_angle, man, middlebutton, mouse, pencil, pirate, plus, question_arrow, right_ptr, right_side, right_tee, rightbutton, rtl_logo, sailboat, sb_down_arrow, sb_h_double_arrow, sb_left_arrow, sb_right_arrow, sb_up_arrow, sb_v_double_arrow, shuttle, sizing, spider, spraycan, star, target, tcross, top_left_arrow, top_left_corner, top_right_corner, top_side, top_tee, trek, ul_angle, umbrella, ur_angle, watch, xterm </p>
  </dd></dl>
@@ -3383,7 +3383,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 &nbsp;.IP&nbsp;&bull;&nbsp;4 If nonzero, the bits of this resource value (checked in descending order) select the range: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>8</dt>
 <dd> <p> selects the saved lines. </p>
@@ -3457,7 +3457,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> The resource values are strings, evaluated as booleans after startup. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>false</dt>
 <dd> <p> <br/>
@@ -3552,7 +3552,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> <i>Xterm</i> provides this mouse protocol by interpreting button- and motion-events in the functions which the <code>translations</code> resource calls for selecting and copying text: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <pre><code>
  insert-selection 
@@ -3568,7 +3568,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> The <code>shiftEscape</code> resource setting allows you to tell <i>xterm</i> whether to use the <i>shift</i>-key in this way (i.e., overriding the mouse protocol). <i>Xterm</i> accepts either a keyword (ignoring case) or the number shown in parentheses: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>false (0)</dt>
 <dd> <p> Mouse protocol does not send special escapes when <i>shift</i>-key is used. </p>
@@ -3626,7 +3626,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> <i>Xterm</i> accepts either a keyword (ignoring case) or the number shown in parentheses: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>false (0)</dt>
 <dd> <p> nothing is added to the scrollback. </p>
@@ -3665,7 +3665,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> Each bit (bit ``0&#8217;&#8216; is 1, bit ``1&#8217;&#8216; is 2, etc.) corresponds to one of the parameters set by the title modes control sequence: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>0</dt>
 <dd> <p> Set window/icon labels using hexadecimal </p>
@@ -3701,7 +3701,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> <i>Xterm</i> accepts either a keyword (ignoring case) or the number shown in parentheses: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>false (0)</dt>
 <dd> <p> UTF-8 mode is initially off. The command-line option <code>+u8</code> sets the resource to this value. Escape sequences for turning UTF-8 mode on/off are allowed. </p>
@@ -3724,7 +3724,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> <i>Xterm</i> accepts either a keyword (ignoring case) or the number shown in parentheses: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>false (0)</dt>
 <dd> <p> Use the ISO-8859-1 fonts. The menu entry is enabled, allowing the choice of fonts to be changed at runtime. </p>
@@ -3755,7 +3755,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <dd> <p> <i>Xterm</i> accepts either a keyword (ignoring case) or the number shown in parentheses: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>false (0)</dt>
 <dd> <p> Set only ISO-8859-1 title strings, e.g., using the ICCCM <code>WM_NAME</code> STRING property. The menu entry is enabled, allowing the choice of title-strings to be changed at runtime. </p>
@@ -4249,7 +4249,7 @@ test -n &quot;$FONT&quot; &amp;&amp; xfd -fn &quot;$FONT&quot;
 <p> The different types of data which are passed depend on what the receiving client asks for. These are termed <i>selection targets</i>. </p>
 <p> When asking for the selection data, <i>xterm</i> tries the following types in this order: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>UTF8_STRING</dt>
 <dd> <p> This is an XFree86 extension, which denotes that the data is encoded in UTF-8. When <i>xterm</i> is built with wide-character support, it both accepts and provides this type. </p>
@@ -4283,9 +4283,9 @@ u,i,s
 <p> The <i>xterm</i> <i>mainMenu</i> pops up when the ``control&#8217;&#8216; key and pointer button one are pressed in a window. This menu contains items that apply to both the VT <i>xxx</i> and Tektronix windows. There are several sections: </p>
 <dl>
 <dt>Commands for managing X events:</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>Toolbar</code> (resource <code>toolbar</code>) </dt>
 <dd> <p> Clicking on the ``Toolbar&#8217;&#8216; menu entry hides the toolbar if it is visible, and shows it if it is not. </p>
@@ -4301,9 +4301,9 @@ u,i,s
  </dd></dl>
 </dl>
 <dt>Commands for capturing output:</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>Log to File</code> (resource <code>logging</code>) </dt>
 <dd> <p> Captures text sent to the screen in a log file, as in the <code>-l</code> logging option. </p>
@@ -4383,9 +4383,9 @@ u,i,s
  </dd></dl>
 </dl>
 <dt>Modes for setting keyboard style:</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>8-Bit Controls</code> (resource <code>8-bit-control</code>) </dt>
 <dd> <p> Enabled for VT220 emulation, this controls whether <i>xterm</i> will send 8-bit control sequences rather than using 7-bit (ASCII) controls, e.g., sending a byte in the range 128-159 rather than the escape character followed by a second byte. <i>Xterm</i> always interprets both 8-bit and 7-bit control sequences (see <i>Xterm Control Sequences</i>). This corresponds to the <code>eightBitControl</code> resource. </p>
@@ -4403,32 +4403,32 @@ u,i,s
 <dd> <p> Controls whether the Delete key on the editing keypad should send DEL (127) or the VT220-style Remove escape sequence. This corresponds to the <code>deleteIsDEL</code> resource. </p>
  </dd>
 <dt><code>Old Function-Keys</code> (resource <code>oldFunctionKeys</code>) </dt>
-<dd>  </dd>
+
 <dt><code>HP Function-Keys</code> (resource <code>hpFunctionKeys</code>) </dt>
-<dd>  </dd>
+
 <dt><code>SCO Function-Keys</code> (resource <code>scoFunctionKeys</code>) </dt>
-<dd>  </dd>
+
 <dt><code>Sun Function-Keys</code> (resource <code>sunFunctionKeys</code>) </dt>
-<dd>  </dd>
+
 <dt><code>VT220 Keyboard</code> (resource <code>sunKeyboard</code>) </dt>
 <dd> <p> These act as a radio-button, selecting one style for the keyboard layout. The layout corresponds to more than one resource setting: <code>sunKeyboard</code>, <code>sunFunctionKeys</code>, <code>scoFunctionKeys</code> and <code>hpFunctionKeys</code>. </p>
  </dd></dl>
 </dl>
 <dt>Commands for process signalling:</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>Send STOP Signal</code> (resource <code>suspend</code>) </dt>
-<dd>  </dd>
+
 <dt><code>Send CONT Signal</code> (resource <code>continue</code>) </dt>
-<dd>  </dd>
+
 <dt><code>Send INT Signal</code> (resource <code>interrupt</code>) </dt>
-<dd>  </dd>
+
 <dt><code>Send HUP Signal</code> (resource <code>hangup</code>) </dt>
-<dd>  </dd>
+
 <dt><code>Send TERM Signal</code> (resource <code>terminate</code>) </dt>
-<dd>  </dd>
+
 <dt><code>Send KILL Signal</code> (resource <code>kill</code>) </dt>
 <dd> <p> These send the SIGTSTP, SIGCONT, SIGINT, SIGHUP, SIGTERM and SIGKILL signals respectively, to the process group of the process running under <i>xterm</i> (usually the shell). The <code>SIGCONT</code> function is especially useful if the user has accidentally typed CTRL-Z, suspending the process. </p>
  </dd>
@@ -4441,9 +4441,9 @@ u,i,s
 <p> The <i>xterm</i> <i>vtMenu</i> sets various modes in the VT <i>xxx</i> emulation, and is popped up when the ``control&#8217;&#8216; key and pointer button two are pressed in the VT <i>xxx</i> window. </p>
 <dl>
 <dt>VT <i>xxx</i> Modes:</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>Enable Scrollbar</code> (resource <code>scrollbar</code>) </dt>
 <dd> <p> Enable (or disable) the scrollbar. This corresponds to the <code>-sb</code> option and the <code>scrollBar</code> resource. </p>
@@ -4535,9 +4535,9 @@ u,i,s
  </dd></dl>
 </dl>
 <dt>VT <i>xxx</i> Commands:</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>Do Soft Reset</code> (resource <code>softreset</code>) </dt>
 <dd> <p> Reset scroll regions. This can be convenient when some program has left the scroll regions set incorrectly (often a problem when using VMS or TOPS-20). This corresponds to the VT220 DECSTR control sequence. </p>
@@ -4550,9 +4550,9 @@ u,i,s
  </dd></dl>
 </dl>
 <dt>Commands for setting the current screen:</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>Show Tek Window</code> (resource <code>tekshow</code>) </dt>
 <dd> <p> When enabled, pops the Tektronix 4014 window up (makes it visible). When disabled, hides the Tektronix 4014 window. </p>
@@ -4572,7 +4572,7 @@ u,i,s
 <p> The <i>xterm</i> <i>fontMenu</i> pops up when the ``control&#8217;&#8216; key and pointer button three are pressed in a window. It sets the font used in the VT <i>xxx</i> window, or modifies the way the font is specified or displayed. There are several sections. </p>
 <p> The first section allows you to select the font from a set of alternatives: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>Default</code> (resource <code>fontdefault</code>) </dt>
 <dd> <p> Set the font to the default, i.e., that given by the <code>*VT100.font</code> resource. </p>
@@ -4607,7 +4607,7 @@ u,i,s
 </dl>
 <p> The second section allows you to modify the way it is displayed: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>Bold Fonts</code> (resource <code>allow-bold-fonts</code>) </dt>
 <dd> <p> This is normally checked (enabled). When unchecked, <i>xterm</i> will not use bold fonts. The setting corresponds to the <code>allowBoldFonts</code> resource. </p>
@@ -4624,7 +4624,7 @@ u,i,s
 </dl>
 <p> The third section allows you to modify the way it is specified: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>TrueType Fonts</code> (resource <code>render-font</code>) </dt>
 <dd> <p> If the <code>renderFont</code> and corresponding resources were set, this is a further control whether <i>xterm</i> will actually use the Xft library calls to obtain a font. </p>
@@ -4651,7 +4651,7 @@ u,i,s
 </dl>
 <p> The fourth section allows you to enable or disable special operations which can be controlled by writing escape sequences to the terminal. These are disabled if the SendEvents feature is enabled: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>Allow Color Ops</code> (resource <code>allow-font-ops</code>) </dt>
 <dd> <p> This corresponds to the <code>allowColorOps</code> resource. Enable or disable control sequences that set/query the colors. </p>
@@ -4675,20 +4675,20 @@ u,i,s
 <h3>Tek Options</h3>
 <p> The <i>xterm</i> <i>tekMenu</i> sets various modes in the Tektronix emulation, and is popped up when the ``control&#8217;&#8216; key and pointer button two are pressed in the Tektronix window. The current font size is checked in the modes section of the menu. </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>Large Characters</code> (resource <code>tektextlarge</code>) </dt>
-<dd>  </dd>
+
 <dt><code>#2 Size Characters</code> (resource <code>tektext2</code>) </dt>
-<dd>  </dd>
+
 <dt><code>#3 Size Characters</code> (resource <code>tektext3</code>) </dt>
-<dd>  </dd>
+
 <dt><code>Small Characters</code> (resource <code>tektextsmall</code>) </dt>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <p> Commands: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>PAGE</code> (resource <code>tekpage</code>) </dt>
 <dd> <p> Simulates the Tektronix ``PAGE&#8217;&#8216; button by </p>
@@ -4708,14 +4708,14 @@ u,i,s
 </dl>
 <p> Windows: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>Show VT Window</code> (resource <code>vtshow</code>) </dt>
-<dd>  </dd>
+
 <dt><code>Switch to VT Mode</code> (resource <code>vtmode</code>) </dt>
-<dd>  </dd>
+
 <dt><code>Hide Tek Window</code> (resource <code>tekhide</code>) </dt>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h2>SECURITY</h2>
 <p> X environments differ in their security consciousness. <br/>
@@ -4889,7 +4889,7 @@ u,i,s
 <dd> <p> The <i>format</i> parameter allows these substitutions: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>%%</dt>
 <dd> <p> inserts a &quot;%&quot;. </p>
@@ -5012,7 +5012,7 @@ u,i,s
 <dd> <p> The action accepts optional parameters, which temporarily override resource settings. The parameter values are matched ignoring case: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>noFormFeed</dt>
 <dd> <p> no form feed will be sent at the end of the last line printed (i.e., <code>printerFormFeed</code> is ``false&#8217;&#8216;). </p>
@@ -5082,7 +5082,7 @@ u,i,s
 <dd> <p> Scroll to the given line relative to the beginning of the saved-lines. For instance, ``<code>scroll-to(0)</code>&#8216;&#8216; would scroll to the beginning. Two special nonnumeric parameters are recognized: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>scroll-to(begin)</code></dt>
 <dd> <p> Scroll to the beginning of the saved lines. </p>
@@ -5227,7 +5227,7 @@ u,i,s
 <dd> <p> This action sets the font used in the Tektronix window to the value of the selected resource according to the argument. The argument can be either a keyword or single-letter alias, as shown in parentheses: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>large (l)</dt>
 <dd> <p> Use resource <code>fontLarge</code>, same as menu entry <code>tektextlarge</code>. </p>
@@ -5270,7 +5270,7 @@ u,i,s
 <dd> <p> This action sets the font or fonts currently being used in the VT <i>xxx</i> window. The first argument is a single character that specifies the font to be used: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><i>d</i> or <i>D</i> indicate the default font (the font initially </dt>
 <dd> <p> used when <i>xterm</i> was started), </p>
@@ -5284,7 +5284,7 @@ u,i,s
 <dt><i>s</i> or <i>S</i> indicate the font selection (as made by programs such as <code><a href="/docs/linux/man/1-xfontsel/">xfontsel</a>(1)</code>) indicated by the second action argument. </dt>
 </dl>
 </dl>
-<dd>  </dd>
+
 <dd> <p> If <i>xterm</i> is configured to support wide characters, an additional two optional parameters are recognized for the <i>e</i> argument: wide font and wide bold font. </p>
  </dd>
 <dt><code>smaller-vt-font()</code></dt>
@@ -5740,14 +5740,14 @@ vi-up-line-or-history
 <dd> <p> This tells <i>xterm</i> whether its window has been maximized by the window manager, and if so, what type of maximizing: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>_NET_WM_STATE_FULLSCREEN</code></dt>
-<dd>  </dd>
+
 <dt><code>_NET_WM_STATE_MAXIMIZED_HORZ</code></dt>
-<dd>  </dd>
+
 <dt><code>_NET_WM_STATE_MAXIMIZED_VERT</code></dt>
-<dd>  </dd></dl>
+</dl>
 </dl>
 </dl>
 <h2>FILES</h2>

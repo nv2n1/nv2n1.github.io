@@ -11,15 +11,15 @@ description: "lore – convert documentations formats"
 <p> lore &#8211; convert documentations formats</p>
 <h2>SYNOPSIS</h2>
 <p> <code>lore [-l </code><i>linkrel</i>] [-d <i>docsdir</i>] [-i <i>input</i>] [-o <i>output</i>] [&#8211;config attribute[=value] [&#8230;]] [-p] [file [&#8230;]] </p>
-<p> <code>lore &#8211;help</code></p>
+<p> <code>lore --help</code></p>
 <h2>DESCRIPTION</h2>
-<p> The <code>&#8211;help</code> prints out a usage message to standard output.</p>
+<p> The <code>--help</code> prints out a usage message to standard output.</p>
 <dl>
-<dt><code>-p</code>, <code>&#8211;plain</code></dt>
+<dt><code>-p</code>, <code>--plain</code></dt>
 <dd> Use non-flashy progress bar &#8211; one file per line.</dd>
-<dt><code>-n</code>, <code>&#8211;null</code></dt>
+<dt><code>-n</code>, <code>--null</code></dt>
 <dd> Do not report progress at all.</dd>
-<dt><code>-N</code>, <code>&#8211;number</code></dt>
+<dt><code>-N</code>, <code>--number</code></dt>
 <dd> Add chapter/section numbers to section headings.</dd>
 <dt><i>-l</i>, <i>&#8211;linkrel</i></dt>
 <dd> Where non-document links should be relative to.</dd>
@@ -28,7 +28,7 @@ description: "lore – convert documentations formats"
 <dt><i>-e</i>, <i>&#8211;inputext</i> &lt;extension&gt;</dt>
 <dd> The extension that your Lore input files have (default: .xhtml)</dd>
 <dt><i>-i</i>, <i>&#8211;input</i></dt>
-<dd> Input format. New input formats can be dynamically registered. Lore itself comes with &quot;lore&quot; (the standard format), &quot;mlore&quot; (allows LaTeX equations) and &quot;man&quot; (man page format). If the input format is not registered as a plugin, a module of the named input will be searched. For example, <code>&#8211;i twisted.lore.default</code> is equivalent to using the default Lore input.</dd>
+<dd> Input format. New input formats can be dynamically registered. Lore itself comes with &quot;lore&quot; (the standard format), &quot;mlore&quot; (allows LaTeX equations) and &quot;man&quot; (man page format). If the input format is not registered as a plugin, a module of the named input will be searched. For example, <code>--i twisted.lore.default</code> is equivalent to using the default Lore input.</dd>
 <dt><i>-o</i>, <i>&#8211;output</i></dt>
 <dd> Output format. Available output formats depend on the input. For the core formats, lore and mlore support html, latex and lint, while man allows lore.</dd>
 <dt><i>-x</i>, <i>&#8211;index</i> &lt;filename&gt;</dt>

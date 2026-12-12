@@ -22,7 +22,7 @@ description: "clahqr.f –"
  eigenvalues and Schur decomposition already computed by CHSEQR, by
  dealing with the Hessenberg submatrix in rows and columns ILO to
  IHI.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>WANTT</i> </dd>
@@ -102,7 +102,7 @@ description: "clahqr.f –"
  (final value of Z) = (initial value of Z)*U
  where U is the orthogonal matrix in (*)
  (regardless of the value of WANTT.)</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -123,7 +123,7 @@ description: "clahqr.f –"
  It is (1) more robust against overflow and underflow and
  (2) adopts the more conservative Ahues &amp; Tisseur stopping
  criterion (LAWN 122, 1997).</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 195 of file clahqr.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

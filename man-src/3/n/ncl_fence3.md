@@ -4,6 +4,7 @@ name: "ncl_fence3"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_fence3/"
+description: "FENCE3 - Draws the projection of a curve, just as CURVE3 does, but with a \"fence\" of straight line segments that are parallel to one of the three axes and..."
 ---
 
 FENCE3 - Draws the projection of a curve, just as CURVE3 does, but with a &quot;fence&quot; of straight line segments that are parallel to one of the three axes and extend from the curve to a specified plane perpendicular to that axis. 
@@ -19,7 +20,7 @@ FENCE3 - Draws the projection of a curve, just as CURVE3 does, but with a &quot;
 </dt><dd>(an input expression of type INTEGER) is the number of points defining the curve.
 </dd><dt>IOREN
 </dt><dd>(an input expression of type INTEGER) is the direction in which fence lines are to be drawn, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>1
+</dd><dl COMPACT><dl COMPACT><dt>1
 </dt><dd>Parallel to the U axis.
 </dd><dt>2
 </dt><dd>Parallel to the V axis.
@@ -32,7 +33,7 @@ FENCE3 - Draws the projection of a curve, just as CURVE3 does, but with a &quot;
 
  The curve and the fence are drawn in the colors implied by the values of the variables ITHRMJ and ITHRMN, respectively, in the Threed COMMON block 
 
-<dl COMPACT><dd></dd><dl COMPACT><dd>COMMON /THRINT/ ITHRMJ,ITHRMN,ITHRTX</dd></dl></dl>
+<dl COMPACT><dl COMPACT><dd>COMMON /THRINT/ ITHRMJ,ITHRMN,ITHRTX</dd></dl></dl>
  
 
  The default value of both ITHRMJ and ITHRMN is 1; user code may change these values.

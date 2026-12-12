@@ -15,26 +15,20 @@ description: "amule – the all-platform eMule p2p client"
 <p> _untranslated<code>[</code>-h<code>]</code> </p>
 <h2>DESCRIPTION</h2>
 <dl>
-<dt><code>[ -c</code> <i>&lt;path&gt;</i>, <code>&#8211;config-dir</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
+<dt><code>[ -c</code> <i>&lt;path&gt;</i>, <code>--config-dir</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
 <dd> Read config from <i>&lt;path&gt;</i> instead of home</dd>
 <dt><code>[ -geometry </code><i>&lt;geom&gt;</i> <code>]</code></dt>
-<dd> Sets the geometry of the app. <i>&lt;geom&gt;</i> uses the same format as standard X11 apps:<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>[<code>=</code>][<i>&lt;width&gt;</i>{<code>xX</code>}<i>&lt;height&gt;</i>][{<code>+-</code>}<i>&lt;xoffset&gt;</i>{<code>+-</code>}<i>&lt;yoffset&gt;</i>]</dd>
-<dt>
-</dt><dd> Prints log messages to stdout.</dd>
-<dt>
-</dt><dd> Resets config to default values.</dd>
-<dt><code>[ -w</code> <i>&lt;path&gt;</i>, <code>&#8211;use-amuleweb</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
+<dd> Sets the geometry of the app. <i>&lt;geom&gt;</i> uses the same format as standard X11 apps:<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>[<code>=</code>][<i>&lt;width&gt;</i>{<code>xX</code>}<i>&lt;height&gt;</i>][{<code>+-</code>}<i>&lt;xoffset&gt;</i>{<code>+-</code>}<i>&lt;yoffset&gt;</i>]</dd>
+<dd> Prints log messages to stdout.</dd>
+<dd> Resets config to default values.</dd>
+<dt><code>[ -w</code> <i>&lt;path&gt;</i>, <code>--use-amuleweb</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
 <dd> Specify location of amuleweb binary to <i>&lt;path&gt;</i>.</dd>
-<dt>
-</dt><dd> Does not handle fatal exception.</dd>
-<dt>
-</dt><dd> Does not disable stdin.</dd>
-<dt><code>[ -t</code>, <code>&#8211;category</code>=<i>&lt;num&gt;</i> <code>]</code></dt>
+<dd> Does not handle fatal exception.</dd>
+<dd> Does not disable stdin.</dd>
+<dt><code>[ -t</code>, <code>--category</code>=<i>&lt;num&gt;</i> <code>]</code></dt>
 <dd> Set category for passed eD2k links to <i>&lt;num&gt;</i></dd>
-<dt>
-</dt><dd> Displays the current version number.</dd>
-<dt>
-</dt><dd> Prints a short usage description.</dd>
+<dd> Displays the current version number.</dd>
+<dd> Prints a short usage description.</dd>
 <dt><code>[ eD2k-link ]</code></dt>
 <dd> Adds an eD2k-link to the core.</dd></dl>
 <p> The eD2k link to be added can be:</p>

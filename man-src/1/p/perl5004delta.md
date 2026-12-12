@@ -340,8 +340,7 @@ A-&gt;VERSION(1.2);
 <dt>use autouse MODULE =&gt; qw(sub1 sub2 sub3)</dt>
 <dd> Defers <tt>&quot;require MODULE&quot;</tt> until someone calls one of the specified subroutines (which must be exported by MODULE). This pragma should be used with caution, and only when necessary.</dd>
 <dt>use blib</dt>
-<dd>
-</dd><dt>use blib &#8216;dir&#8217;</dt>
+<dt>use blib &#8216;dir&#8217;</dt>
 <dd> Looks for MakeMaker-like <i>&#8216;blib&#8217;</i> directory structure starting in <i>dir</i> (or current directory) and working back up to five levels of parent directories. </dd>
 <p> Intended for use on command line with <code>-M</code> option as a way of testing arbitrary scripts against an uninstalled version of a package.</p>
 <dt>use constant NAME =&gt; VALUE</dt>
@@ -486,7 +485,7 @@ $his = (stat($filename)-&gt;st_uid == pwent($whoever)-&gt;pw_uid);</p>
 <h3>pod2html</h3>
 <dl>
 <dt>Sends converted HTML to standard output</dt>
-<dd> The <i>pod2html</i> utility included with Perl 5.004 is entirely new. By default, it sends the converted HTML to its standard output, instead of writing it to a file like Perl 5.003&#8217;s <i>pod2html</i> did. Use the <code>&#8211;outfile=FILENAME</code> option to write to a file.</dd></dl>
+<dd> The <i>pod2html</i> utility included with Perl 5.004 is entirely new. By default, it sends the converted HTML to its standard output, instead of writing it to a file like Perl 5.003&#8217;s <i>pod2html</i> did. Use the <code>--outfile=FILENAME</code> option to write to a file.</dd></dl>
 <h3>xsubpp</h3>
 <dl>
 <dt>&quot;void&quot; XSUBs now default to returning nothing</dt>

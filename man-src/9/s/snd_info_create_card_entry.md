@@ -13,8 +13,7 @@ description: "snd_info_create_card_entry – create an info entry for the given 
 <h2>Arguments</h2>
 <p><i>card</i></p>
 <dl>
-<dd>
-</dd><dd>the card instance</dd></dl>
+<dd>the card instance</dd></dl>
 <p> <i>name</i></p>
 <dl>
 <dd>the file name</dd></dl>

@@ -4,6 +4,7 @@ name: "ncl_mapeod"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_mapeod/"
+description: "MAPEOD - Called by the EZMAP routines MAPLOT and MAPBLA. The default version does nothing. A user-written version may be supplied to examine each..."
 ---
 
 MAPEOD - Called by the EZMAP routines MAPLOT and MAPBLA. The default version does nothing. A user-written version may be supplied to examine each outline-dataset segment and, perhaps, to delete selected ones. Note that this routine is not called by any of the EZMAPB routines; for the same purpose, they call the routine MPCHLN. 
@@ -11,7 +12,7 @@ MAPEOD - Called by the EZMAP routines MAPLOT and MAPBLA. The default version doe
 <h2>Synopsis</h2>CALL MAPEOD (NOUT,NSEG,IDLS,IDRS,NPTS,PNTS)
 <h2>Description</h2><dl COMPACT><dt>NOUT
 </dt><dd>(an input expression of type INTEGER) is the number of the outline dataset from which the segment comes, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>NOUT
+</dd><dl COMPACT><dl COMPACT><dt>NOUT
 </dt><dd>Dataset from which the segment came
 </dd><dt>1
 </dt><dd>CO - Continental outlines only.

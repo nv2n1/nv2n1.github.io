@@ -23,8 +23,7 @@ tcp_socket = socket(AF_INET, SOCK_STREAM, 0);</code></pre>
 <dt><i>tcp_abc</i> (Integer; default: 0; Linux 2.6.15 to Linux 3.8)</dt>
 <dd>Control the Appropriate Byte Count (ABC), defined in RFC 3465. ABC is a way of increasing the congestion window (<i>cwnd</i>) more slowly in response to partial acknowledgments. Possible values are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>0</dt>
 <dd>increase <i>cwnd</i> once per acknowledgment (no ABC)</dd>
 <dt>1</dt>
@@ -64,8 +63,7 @@ tcp_socket = socket(AF_INET, SOCK_STREAM, 0);</code></pre>
 <dd>Enable RFC 3168 Explicit Congestion Notification.</dd>
 <dd>This file can have one of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>0</dt>
 <dd>Disable ECN. Neither initiate nor accept ECN. This was the default up to and including Linux 2.6.30.</dd>
 <dt>1</dt>
@@ -84,8 +82,7 @@ tcp_socket = socket(AF_INET, SOCK_STREAM, 0);</code></pre>
 <dd>Enable F-RTO, an enhanced recovery algorithm for TCP retransmission timeouts (RTOs). It is particularly beneficial in wireless environments where packet loss is typically due to random radio interference rather than intermediate router congestion. See RFC 4138 for more details.</dd>
 <dd>This file can have one of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>0</dt>
 <dd>Disabled. This was the default up to and including Linux 2.6.23.</dd>
 <dt>1</dt>
@@ -97,8 +94,7 @@ tcp_socket = socket(AF_INET, SOCK_STREAM, 0);</code></pre>
 <dt><i>tcp_frto_response</i> (integer; default: 0; since Linux 2.6.22)</dt>
 <dd>When F-RTO has detected that a TCP retransmission timeout was spurious (i.e., the timeout would have been avoided had TCP set a longer retransmission timeout), TCP has several options concerning what to do next. Possible values are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>0</dt>
 <dd>Rate halving based; a smooth and conservative response, results in halved congestion window (<i>cwnd</i>) and slow-start threshold (<i>ssthresh</i>) after one RTT.</dd>
 <dt>1</dt>
@@ -120,7 +116,7 @@ tcp_socket = socket(AF_INET, SOCK_STREAM, 0);</code></pre>
 <dt><i>tcp_max_syn_backlog</i> (integer; default: see below; since Linux 2.2)</dt>
 <dd>The maximum number of queued connection requests which have still not received an acknowledgement from the connecting client. If this number is exceeded, the kernel will begin dropping requests. The default value of 256 is increased to 1024 when the memory present in the system is adequate or greater (&gt;= 128 MB), and reduced to 128 for those systems with very low memory (&lt;= 32 MB).</dd>
 <dd>Prior to Linux 2.6.20, it was recommended that if this needed to be increased above 1024, the size of the SYNACK hash table (<code>TCP_SYNQ_HSIZE</code>) in <i>include/net/tcp.h</i> should be modified to keep</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;TCP_SYNQ_HSIZE&nbsp;*&nbsp;16&nbsp;&lt;=&nbsp;tcp_max_syn_backlog</dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;TCP_SYNQ_HSIZE&nbsp;*&nbsp;16&nbsp;&lt;=&nbsp;tcp_max_syn_backlog</dd>
 <dd>and the kernel should be recompiled. In Linux 2.6.20, the fixed sized <code>TCP_SYNQ_HSIZE</code> was removed in favor of dynamic sizing.</dd>
 <dt><i>tcp_max_tw_buckets</i> (integer; default: see below; since Linux 2.4)</dt>
 <dd>The maximum number of sockets in TIME_WAIT state allowed in the system. This limit exists only to prevent simple denial-of-service attacks. The default value of NR_FILE*2 is adjusted depending on the memory in the system. If this number is exceeded, the socket is closed and a warning is printed.</dd>
@@ -129,8 +125,7 @@ tcp_socket = socket(AF_INET, SOCK_STREAM, 0);</code></pre>
 <dt><i>tcp_mem</i> (since Linux 2.4)</dt>
 <dd>This is a vector of 3 integers: [low, pressure, high]. These bounds, measured in units of the system page size, are used by TCP to track its memory usage. The defaults are calculated at boot time from the amount of available memory. (TCP can only use <i>low memory</i> for this, which is limited to around 900 megabytes on 32-bit systems. 64-bit systems do not suffer this limitation.)</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>low</i></dt>
 <dd>TCP doesn&#8217;t regulate its memory allocation when the number of pages it has allocated globally is below this number.</dd>
 <dt><i>pressure</i></dt>
@@ -141,8 +136,7 @@ tcp_socket = socket(AF_INET, SOCK_STREAM, 0);</code></pre>
 <dt><i>tcp_mtu_probing</i> (integer; default: 0; since Linux 2.6.17)</dt>
 <dd>This parameter controls TCP Packetization-Layer Path MTU Discovery. The following values may be assigned to the file:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>0</dt>
 <dd>Disabled</dd>
 <dt>1</dt>
@@ -167,15 +161,14 @@ tcp_socket = socket(AF_INET, SOCK_STREAM, 0);</code></pre>
 <dt><i>tcp_rmem</i> (since Linux 2.4)</dt>
 <dd>This is a vector of 3 integers: [min, default, max]. These parameters are used by TCP to regulate receive buffer sizes. TCP dynamically adjusts the size of the receive buffer from the defaults listed below, in the range of these values, depending on memory available in the system.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>min</i></dt>
 <dd>minimum size of the receive buffer used by each TCP socket. The default value is the system page size. (On Linux 2.4, the default value is 4 kB, lowered to <code>PAGE_SIZE</code> bytes in low-memory systems.) This value is used to ensure that in memory pressure mode, allocations below this size will still succeed. This is not used to bound the size of the receive buffer declared using <code>SO_RCVBUF</code> on a socket.</dd>
 <dt><i>default</i></dt>
 <dd>the default size of the receive buffer for a TCP socket. This value overwrites the initial default buffer size from the generic global <i>net.core.rmem_default</i> defined for all protocols. The default value is 87380 bytes. (On Linux 2.4, this will be lowered to 43689 in low-memory systems.) If larger receive buffer sizes are desired, this value should be increased (to affect all sockets). To employ large TCP windows, the <i>net.ipv4.tcp_window_scaling</i> must be enabled (default).</dd>
 <dt><i>max</i></dt>
 <dd>the maximum size of the receive buffer used by each TCP socket. This value does not override the global <i>net.core.rmem_max</i>. This is not used to limit the size of the receive buffer declared using <code>SO_RCVBUF</code> on a socket. The default value is calculated using the formula</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;max(87380, min(4 MB,&nbsp;<i>tcp_mem</i>[1]*PAGE_SIZE/128))</dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;max(87380, min(4 MB,&nbsp;<i>tcp_mem</i>[1]*PAGE_SIZE/128))</dd>
 <dd>(On Linux 2.4, the default is 87380*2 bytes, lowered to 87380 in low-memory systems).</dd></dl>
 </dl>
 <dt><i>tcp_sack</i> (Boolean; default: enabled; since Linux 2.2)</dt>
@@ -191,8 +184,7 @@ tcp_socket = socket(AF_INET, SOCK_STREAM, 0);</code></pre>
 <dt><i>tcp_syncookies</i> (integer; default: 1; since Linux 2.2)</dt>
 <dd>Enable TCP syncookies. The kernel must be compiled with <code>CONFIG_SYN_COOKIES</code>. The syncookies feature attempts to protect a socket from a SYN flood attack. This should be used as a last resort, if at all. This is a violation of the TCP protocol, and conflicts with other areas of TCP such as TCP extensions. It can cause problems for clients and relays. It is not recommended as a tuning mechanism for heavily loaded servers to help with overloaded or misconfigured conditions. For recommended alternatives see <i>tcp_max_syn_backlog</i>, <i>tcp_synack_retries</i>, and <i>tcp_abort_on_overflow</i>. Set to one of the following values:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>0</dt>
 <dd>Disable TCP syncookies.</dd>
 <dt>1</dt>
@@ -203,8 +195,7 @@ tcp_socket = socket(AF_INET, SOCK_STREAM, 0);</code></pre>
 <dt><i>tcp_timestamps</i> (integer; default: 1; since Linux 2.2)</dt>
 <dd>Set to one of the following values to enable or disable RFC 1323 TCP timestamps:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>0</dt>
 <dd>Disable timestamps.</dd>
 <dt>1</dt>
@@ -227,15 +218,14 @@ tcp_socket = socket(AF_INET, SOCK_STREAM, 0);</code></pre>
 <dt><i>tcp_wmem</i> (since Linux 2.4)</dt>
 <dd>This is a vector of 3 integers: [min, default, max]. These parameters are used by TCP to regulate send buffer sizes. TCP dynamically adjusts the size of the send buffer from the default values listed below, in the range of these values, depending on memory available.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>min</i></dt>
 <dd>Minimum size of the send buffer used by each TCP socket. The default value is the system page size. (On Linux 2.4, the default value is 4 kB.) This value is used to ensure that in memory pressure mode, allocations below this size will still succeed. This is not used to bound the size of the send buffer declared using <code>SO_SNDBUF</code> on a socket.</dd>
 <dt><i>default</i></dt>
 <dd>The default size of the send buffer for a TCP socket. This value overwrites the initial default buffer size from the generic global <i>/proc/sys/net/core/wmem_default</i> defined for all protocols. The default value is 16 kB. If larger send buffer sizes are desired, this value should be increased (to affect all sockets). To employ large TCP windows, the <i>/proc/sys/net/ipv4/tcp_window_scaling</i> must be set to a nonzero value (default).</dd>
 <dt><i>max</i></dt>
 <dd>The maximum size of the send buffer used by each TCP socket. This value does not override the value in <i>/proc/sys/net/core/wmem_max</i>. This is not used to limit the size of the send buffer declared using <code>SO_SNDBUF</code> on a socket. The default value is calculated using the formula</dd>
-<dd>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;max(65536, min(4 MB,&nbsp;<i>tcp_mem</i>[1]*PAGE_SIZE/128))</dd>
+<dd>&nbsp;&nbsp;&nbsp;&nbsp;max(65536, min(4 MB,&nbsp;<i>tcp_mem</i>[1]*PAGE_SIZE/128))</dd>
 <dd>(On Linux 2.4, the default value is 128 kB, lowered 64 kB depending on low-memory systems.)</dd></dl>
 </dl>
 <dt><i>tcp_workaround_signed_windows</i> (Boolean; default: disabled; since Linux 2.6.26)</dt>

@@ -6,6 +6,7 @@ name: "ocf_heartbeat_icp"
 section: "7"
 letter: "o"
 url: "/docs/linux/man/7-ocf_heartbeat_icp/"
+description: "ocf_heartbeat_ICP – Manages an ICP Vortex clustered host drive ICP [start | stop | status | monitor | meta-data | validate-all]"
 ---
 
 <p> ocf_heartbeat_ICP &#8211; Manages an ICP Vortex clustered host drive </p>

@@ -4,6 +4,7 @@ name: "stdexperimentalnonesuch"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalnonesuch/"
+description: "std::experimental::nonesuch - std::experimental::nonesuch"
 ---
 
 std::experimental::nonesuch - std::experimental::nonesuch

@@ -121,7 +121,7 @@ description: "gitrepository-layout – Git Repository Layout"
 <dd>Records all changes made to the tag named <code>name</code>.</dd></dl>
 <p> shallow</p>
 <dl>
-<dd>This is similar to <code>info/grafts</code> but is internally used and maintained by shallow clone mechanism. See <code>&#8211;depth</code> option to <code><a href="/docs/linux/man/1-git-clone/">git-clone</a></code>(1) and <code><a href="/docs/linux/man/1-git-fetch/">git-fetch</a></code>(1). This file is ignored if $GIT_COMMON_DIR is set and &quot;$GIT_COMMON_DIR/shallow&quot; will be used instead.</dd></dl>
+<dd>This is similar to <code>info/grafts</code> but is internally used and maintained by shallow clone mechanism. See <code>--depth</code> option to <code><a href="/docs/linux/man/1-git-clone/">git-clone</a></code>(1) and <code><a href="/docs/linux/man/1-git-fetch/">git-fetch</a></code>(1). This file is ignored if $GIT_COMMON_DIR is set and &quot;$GIT_COMMON_DIR/shallow&quot; will be used instead.</dd></dl>
 <p> commondir</p>
 <dl>
 <dd>If this file exists, $GIT_COMMON_DIR (see <code><a href="/docs/linux/man/1-git/">git</a></code>(1)) will be set to the path specified in this file if it is not explicitly set. If the specified path is relative, it is relative to $GIT_DIR. The repository with commondir is incomplete without the repository pointed by &quot;commondir&quot;.</dd></dl>

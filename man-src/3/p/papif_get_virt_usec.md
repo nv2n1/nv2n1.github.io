@@ -14,7 +14,7 @@ description: "PAPIF_get_virt_usec –"
 <p><code>Fortran Interface:</code></p>
 <dl COMPACT>
 <dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<wbr><code>PAPIF_get_virt_usec(&nbsp;<wbr>C_LONG_LONG time&nbsp;<wbr>)</code></dl>
+<p>&nbsp;<code>PAPIF_get_virt_usec(&nbsp;C_LONG_LONG time&nbsp;)</code></dl>
 <p> <code>See Also:</code></p>
 <dl COMPACT>
 <dd><code>PAPI_get_virt_usec</code></dd></dl>

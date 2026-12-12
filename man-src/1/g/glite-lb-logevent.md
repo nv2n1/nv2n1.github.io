@@ -10,7 +10,7 @@ description: "glite-lb-logevent – program for logging events to L&B subsystem"
 
 <p> glite-lb-logevent &#8211; program for logging events to L&amp;B subsystem</p>
 <h2>SYNOPSIS</h2>
-<p> <code>glite-lb-logevent</code> <code>-s Application -e UserTag</code> <code>-j</code> <i>JOBID </i> <code>-c</code> <i>SEQCODE </i> <code>&#8211;name </code> <i>NAME</i> <code>&#8211;value</code> <i>VALUE</i> </p>
+<p> <code>glite-lb-logevent</code> <code>-s Application -e UserTag</code> <code>-j</code> <i>JOBID </i> <code>-c</code> <i>SEQCODE </i> <code>--name </code> <i>NAME</i> <code>--value</code> <i>VALUE</i> </p>
 <h2>DESCRIPTION</h2>
 <p> <code>glite-lb-logevent </code> is a low-level program for logging events to the L&amp;B service. It is used internally by WMS components and has many more options, that are not recomend to be used at the user level. At the user level it is supposed to be used only for logging user tag events. </p>
 <h2>USAGE</h2>

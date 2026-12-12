@@ -5,6 +5,7 @@ name: "nvme-fw-activate"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-fw-activate/"
+description: "nvme-fw-activate - Used to verify and commit a firmware image."
 ---
 
 nvme-fw-activate - Used to verify and commit a firmware image. 
@@ -29,8 +30,7 @@ nvme fw - activate&lt;device&gt;[--slot = &lt;slot&gt; | -s&lt;slot&gt;]
  No further action is automatically taken to reset the device, which is usually required to complete the activation process. If your kernel and driver are recent enough, you can activate the firmware by issuing a reset through Linux sysfs, for example: 
 
 <dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
  # echo 1 &gt; /sys/class/misc/nvme0/device/reset
 </pre></dd></dl>
  
@@ -43,8 +43,7 @@ nvme fw - activate&lt;device&gt;[--slot = &lt;slot&gt; | -s&lt;slot&gt;]
 
  -a &lt;action&gt;, --action=&lt;action&gt;
 <dl>
-<dt>
-</dt><dd> Activate Action: This field specifies the action that is taken on the image downloaded with the Firmware Image Download command or on a previously downloaded and placed image. <table BORDER> <tr VALIGN=top><td> Value </td><td> Definition 
+<dd> Activate Action: This field specifies the action that is taken on the image downloaded with the Firmware Image Download command or on a previously downloaded and placed image. <table BORDER> <tr VALIGN=top><td> Value </td><td> Definition 
 </td></tr> <tr VALIGN=top><td> 0 </td><td> Downloaded image replaces the image indicated by the Firmware Slot field. This image is not activated. 
 </td></tr> <tr VALIGN=top><td> 1 </td><td> Downloaded image replaces the image indicated by the Firmware Slot field. This image is activated at the next reset. 
 </td></tr> <tr VALIGN=top><td> 2 </td><td> The image indicated by the Firmware Slot field is activated at the next reset. 
@@ -55,19 +54,16 @@ nvme fw - activate&lt;device&gt;[--slot = &lt;slot&gt; | -s&lt;slot&gt;]
 
  -s &lt;slot&gt;, --slot=&lt;slot&gt;
 <dl>
-<dt>
-</dt><dd> Firmware Slot: Specifies the firmware slot that shall be used for the Activate Action, if applicable. If the value specified is 0h, then the controller shall choose the firmware slot (slot 1 - 7) to use for the operation.</dd></dl>
+<dd> Firmware Slot: Specifies the firmware slot that shall be used for the Activate Action, if applicable. If the value specified is 0h, then the controller shall choose the firmware slot (slot 1 - 7) to use for the operation.</dd></dl>
 
 <h2>EXAMPLES</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Activate the last downloaded fw to slot 1. 
+<dd> &bull; Activate the last downloaded fw to slot 1. 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme fw-activate /dev/nvme0 --slot=1 --action=2
 </pre></dd></dl>
 </dl>

@@ -20,16 +20,13 @@ description: "unwrapdiff – demangle word-wrapped patches"
 <h2>OPTIONS</h2>
 <p> <code>-v</code></p>
 <dl>
-<dt>
-</dt><dd> Verbose operation. A list of lines that are modified in a way that might be wrong is sent to stderr.</dd></dl>
-<p> <code>&#8211;help</code></p>
+<dd> Verbose operation. A list of lines that are modified in a way that might be wrong is sent to stderr.</dd></dl>
+<p> <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Display a short usage message.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> Display a short usage message.</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Display the version number of unwrapdiff.</dd></dl>
+<dd> Display the version number of unwrapdiff.</dd></dl>
 <h2>LIMITATIONS</h2>
 <p> Some heuristics are used to decide whether use a space to recombine a wrapped line, or just join them together. Currently this is done by comparing with last three characters of a line with the first two characters of its continuation, and using a space if any of them are different. </p>
 <p> The patch needs to have been valid before being word-wrapped. </p>
@@ -37,5 +34,4 @@ description: "unwrapdiff – demangle word-wrapped patches"
 <h2>AUTHOR</h2>
 <p> <code>Tim Waugh</code> &lt;twaugh [at] redhat.com&gt;</p>
 <dl>
-<dt>
-</dt><dd> Package maintainer</dd></dl>
+<dd> Package maintainer</dd></dl>

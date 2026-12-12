@@ -22,21 +22,21 @@ description: "slapd-monitor – Monitor backend to slapd"
 <p>The usage is:</p>
 <dl>
 <dt>1) enable the <code>monitor</code> backend at configure:</dt>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>
 <pre>configure --enable-monitor</pre>
 </dd></dl>
 <dl>
 <dt>2) activate the <code>monitor</code> database in the <code><a href="/docs/linux/man/5-slapd-conf/">slapd.conf</a></code>(5) file:</dt>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>
 <pre>database monitor</pre>
 </dd></dl>
 <dl>
 <dt>3) add ACLs as detailed in <code><a href="/docs/linux/man/5-slapd-access/">slapd.access</a></code>(5) to control access to the database, e.g.:</dt>
-<dd></dd></dl>
+</dl>
 <dl>
 <dd>
 <pre>access to dn.subtree=&quot;cn=Monitor&quot;

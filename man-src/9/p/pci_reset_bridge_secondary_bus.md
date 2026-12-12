@@ -4,6 +4,7 @@ name: "pci_reset_bridge_secondary_bus"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_reset_bridge_secondary_bus/"
+description: "pci_reset_bridge_secondary_bus - Reset the secondary bus on a PCI bridge."
 ---
 
 pci_reset_bridge_secondary_bus - Reset the secondary bus on a PCI bridge.
@@ -15,7 +16,7 @@ pci_reset_bridge_secondary_bus - Reset the secondary bus on a PCI bridge.
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>Bridge device</dd></dl>
+<dl><dd>Bridge device</dd></dl>
 
 <h2>Description</h2>
 

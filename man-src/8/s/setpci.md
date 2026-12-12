@@ -23,11 +23,11 @@ description: "setpci – configure PCI devices"
 <dd>`Demo mode&#8217; &#8212; don&#8217;t write anything to the configuration registers. It&#8217;s useful to try <code>setpci -vD</code> to verify that your complex sequence of <code>setpci</code> operations does what you think it should do.</dd>
 <dt><code>-r</code></dt>
 <dd>Avoids bus scan if each operation selects a specific device (uses the <code>-s</code> selector with specific domain, bus, slot, and function). This is faster, but if the device does not exist, it fails instead of matching an empty set of devices.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Show <i>setpci</i> version. This option should be used stand-alone.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Show detailed help on available options. This option should be used stand-alone.</dd>
-<dt><code>&#8211;dumpregs</code></dt>
+<dt><code>--dumpregs</code></dt>
 <dd>Show a list of all known PCI registers and capabilities. This option should be used stand-alone. </dd>
 </dl>
 <h3>PCI access options</h3>
@@ -59,9 +59,9 @@ description: "setpci – configure PCI devices"
 <dt>&bull;</dt>
 <dd>Tell its address in hexadecimal.</dd>
 <dt>&bull;</dt>
-<dd>Spell its name. Setpci knows the names of all registers in the standard configuration headers. Use `<code>setpci &#8211;dumpregs</code>&#8216; to get the complete list. See PCI bus specifications for the precise meaning of these registers or consult <code>header.h</code> or <code>/usr/include/pci/pci.h</code> for a brief sketch.</dd>
+<dd>Spell its name. Setpci knows the names of all registers in the standard configuration headers. Use `<code>setpci --dumpregs</code>&#8216; to get the complete list. See PCI bus specifications for the precise meaning of these registers or consult <code>header.h</code> or <code>/usr/include/pci/pci.h</code> for a brief sketch.</dd>
 <dt>&bull;</dt>
-<dd>If the register is a part of a PCI capability, you can specify the name of the capability to get the address of its first register. See the names starting with `CAP_&#8217; or `ECAP_&#8217; in the <code>&#8211;dumpregs</code> output.</dd>
+<dd>If the register is a part of a PCI capability, you can specify the name of the capability to get the address of its first register. See the names starting with `CAP_&#8217; or `ECAP_&#8217; in the <code>--dumpregs</code> output.</dd>
 <dt>&bull;</dt>
 <dd>If the name of the capability is not known to <code>setpci</code>, you can refer to it by its number in the form CAP<code>id</code> or ECAP<code>id</code>, where <code>id</code> is the numeric identifier of the capability in hexadecimal.</dd>
 <dt>&bull;</dt>

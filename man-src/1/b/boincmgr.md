@@ -10,34 +10,34 @@ description: "boincmgr – The graphical BOINC manager for the client."
 
 <p> boincmgr &#8211; The graphical BOINC manager for the client.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>boincmgr</code> [<code>&#8211;verbose</code>] [<code>-a</code>] [<code>-e</code> <i>client_dir</i>] [<code>-d</code> <i>data_dir</i>] [<code>-n</code> <i>hostname</i>] [<code>-g</code> <i>port</i>] [<code>-p</code> <i>passwd</i>] [<code>-b</code> <i>BOINC_ARGS</i>] [<code>-i</code>] [<code>-c</code>] [<code>-m</code>] <code>boincmgr</code> [<code>-h</code> | <code>&#8211;help</code>]</p>
+<p> <code>boincmgr</code> [<code>--verbose</code>] [<code>-a</code>] [<code>-e</code> <i>client_dir</i>] [<code>-d</code> <i>data_dir</i>] [<code>-n</code> <i>hostname</i>] [<code>-g</code> <i>port</i>] [<code>-p</code> <i>passwd</i>] [<code>-b</code> <i>BOINC_ARGS</i>] [<code>-i</code>] [<code>-c</code>] [<code>-m</code>] <code>boincmgr</code> [<code>-h</code> | <code>--help</code>]</p>
 <h2>DESCRIPTION</h2>
 <p> The BOINC manager (<code>boincmgr</code>) is a graphical controlling and monitoring utility for the BOINC client (<code><a href="/docs/linux/man/1-boinc/">boinc</a></code>(1)). It communicates with a running client using port 31416 over TCP/IP. It can only connect to one client at a time.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show all options.</dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Generate verbose log messages.</dd>
-<dt><code>-a</code>, <code>&#8211;autostart</code></dt>
+<dt><code>-a</code>, <code>--autostart</code></dt>
 <dd> Tells the BOINC Manager that it was started by the operating system automatically. Use this if the Manager is started at login time.</dd>
-<dt><code>-e</code> <i>client_dir</i>, <code>&#8211;clientdir=</code><i>client_dir</i></dt>
+<dt><code>-e</code> <i>client_dir</i>, <code>--clientdir=</code><i>client_dir</i></dt>
 <dd> Directory containing the <i>locale</i> directory containing the Manager localisation files.</dd>
-<dt><code>-d</code> <i>data_dir</i>, <code>&#8211;datadir=</code><i>data_dir</i></dt>
+<dt><code>-d</code> <i>data_dir</i>, <code>--datadir=</code><i>data_dir</i></dt>
 <dd> Directory containing the configuration files .</dd>
-<dt><code>-n</code> <i>hostname</i>, <code>&#8211;namehost=</code><i>hostname</i></dt>
+<dt><code>-n</code> <i>hostname</i>, <code>--namehost=</code><i>hostname</i></dt>
 <dd> Hostname or IP address of client to which the manager should connect to.</dd>
-<dt><code>-g</code> <i>port</i>, <code>&#8211;gui_rpc_port=</code><i>port</i></dt>
+<dt><code>-g</code> <i>port</i>, <code>--gui_rpc_port=</code><i>port</i></dt>
 <dd> RPC port number used to communicate with the client. Has to be the same value as on the client (see <code><a href="/docs/linux/man/1-boinc/">boinc</a></code>(1)).</dd>
-<dt><code>-p</code> <i>passwd</i>, <code>&#8211;password=</code><i>passwd</i></dt>
+<dt><code>-p</code> <i>passwd</i>, <code>--password=</code><i>passwd</i></dt>
 <dd> Use <i>passwd</i> as password for RPC authentication. If the current working directory contains a file <i>gui_rpc_auth.cfg</i>, <code>boincmgr</code> will read the password from this file.</dd>
-<dt><code>-b</code> <i>BOINC_ARGS</i>, <code>&#8211;boincargs=</code><i>BOINC_ARGS</i></dt>
+<dt><code>-b</code> <i>BOINC_ARGS</i>, <code>--boincargs=</code><i>BOINC_ARGS</i></dt>
 <dd> Startup the BOINC client with these optional arguments if necessary.</dd>
-<dt><code>-i</code>, <code>&#8211;insecure</code></dt>
+<dt><code>-i</code>, <code>--insecure</code></dt>
 <dd> Disable BOINC security users and permissions.</dd>
-<dt><code>-c</code>, <code>&#8211;checkskins</code></dt>
+<dt><code>-c</code>, <code>--checkskins</code></dt>
 <dd> Set skin debugging mode to enable skin manager error messages.</dd>
-<dt><code>-m</code>, <code>&#8211;multiple</code></dt>
+<dt><code>-m</code>, <code>--multiple</code></dt>
 <dd> Allow multiple instances of BOINC manager on this host.</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code><a href="/docs/linux/man/1-boinc/">boinc</a></code>(1), <code><a href="/docs/linux/man/1-boinccmd/">boinccmd</a></code>(1) </p>

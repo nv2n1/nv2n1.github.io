@@ -60,7 +60,7 @@ description: "setxkbmap – set the keyboard using the X Keyboard Extension"
 <dd> Prints the program&#8217;s version number.</dd></dl>
 <h2>USING WITH xkbcomp</h2>
 <p> If you have an Xserver and a client shell running on different computers and some XKB configuration files on those machines are different, you can get problems specifying a keyboard map by model, layout, and options names. This is because <code>setxkbmap</code> converts its arguments to names of XKB configuration files according to files that are on the client-side computer, then sends these file names to the server where <code>xkbcomp</code> has to compose a complete keyboard map using files which the server has. Thus if the sets of files differ in some way, the names that <code>setxkbmap</code> generates can be unacceptable on the server side. You can solve this problem by running the <code>xkbcomp</code> on the client side too. With the <i>-print</i> option <code>setxkbmap</code> just prints the file names in an appropriate format to its stdout and this output can be piped directly to the <code>xkbcomp</code> input. For example, the command </p>
-<p> <code>setxkbmap us -print | xkbcomp &#8211; $DISPLAY</code> </p>
+<p> <code>setxkbmap us -print | xkbcomp -- $DISPLAY</code> </p>
 <p> makes both steps run on the same (client) machine and loads a keyboard map into the server.</p>
 <h2>SEE ALSO</h2>
 <p> <a href="/docs/linux/man/1-xkbcomp/">xkbcomp</a>(1), <a href="/docs/linux/man/7-xkeyboard-config/">xkeyboard-config</a>(7)</p>

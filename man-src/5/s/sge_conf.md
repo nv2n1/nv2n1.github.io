@@ -60,34 +60,28 @@ description: "xxqs_name_sxx_conf – xxQS_NAMExx configuration files"
 <dt><i>$stdin_path</i></dt>
 <dd>The pathname of the stdin file. This is always /dev/null for prolog, pe_start, pe_stop and epilog. It is the pathname of the stdin file for the job in the job script. When delegated file staging is enabled, this path is set to $fs_stdin_tmp_path. When delegated file staging is not enabled, it is the stdin pathname given via DRMAA or qsub.</dd>
 <dt><i>$stdout_path</i></dt>
-<dd>
-</dd><dt><i>$stderr_path</i></dt>
+<dt><i>$stderr_path</i></dt>
 <dd>The pathname of the stdout/stderr file. This always points to the output/error file. When delegated file staging is enabled, this path is set to $fs_stdout_tmp_path/$fs_stderr_tmp_path. When delegated file staging is not enabled, it is the stdout/stderr pathname given via DRMAA or qsub.</dd>
 <dt><i>$merge_stderr</i></dt>
 <dd>If this flag is 1, stdout and stderr are merged in one file, the stdout file. Otherwise (the default), no merging is done. Merging of stderr and stdout can be requested via the DRMAA job template attribute &#8216;drmaa_join_files&#8217; (see or the qsub parameter &#8216;-j y&#8217; (see</dd>
 <dt><i>$fs_stdin_host</i></dt>
 <dd>When delegated file staging is requested for the stdin file, this is the name of the host where the stdin file has to be copied from before the job is started.</dd>
 <dt><i>$fs_stdout_host</i></dt>
-<dd>
-</dd><dt><i>$fs_stderr_host</i></dt>
+<dt><i>$fs_stderr_host</i></dt>
 <dd>When delegated file staging is requested for the stdout/stderr file, this is the name of the host where the stdout/stderr file has to be copied to after the job has run.</dd>
 <dt><i>$fs_stdin_path</i></dt>
 <dd>When delegated file staging is requested for the stdin file, this is the pathname of the stdin file on the host $fs_stdin_host.</dd>
 <dt><i>$fs_stdout_path</i></dt>
-<dd>
-</dd><dt><i>$fs_stderr_path</i></dt>
+<dt><i>$fs_stderr_path</i></dt>
 <dd>When delegated file staging is requested for the stdout/stderr file, this is the pathname of the stdout/stderr file on the host $fs_stdout_host/$fs_stderr_host.</dd>
 <dt><i>$fs_stdin_tmp_path</i></dt>
 <dd>When delegated file staging is requested for the stdin file, this is the destination pathname of the stdin file on the execution host. The prolog must copy the stdin file from $fs_stdin_host:$fs_stdin_path to localhost:$fs_stdin_tmp_path to establish delegated file staging of the stdin file.</dd>
 <dt><i>$fs_stdout_tmp_path</i></dt>
-<dd>
-</dd><dt><i>$fs_stderr_tmp_path</i></dt>
+<dt><i>$fs_stderr_tmp_path</i></dt>
 <dd>When delegated file staging is requested for the stdout/stderr file, this is the source pathname of the stdout/stderr file on the execution host. The epilog must copy the stdout file from localhost:$fs_stdout_tmp_path to $fs_stdout_host:$fs_stdout_path (the stderr file from localhost:$fs_stderr_tmp_path to $fs_stderr_host:$fs_stderr_path) to establish delegated file staging of the stdout/stderr file.</dd>
 <dt><i>$fs_stdin_file_staging</i></dt>
-<dd>
-</dd><dt><i>$fs_stdout_file_staging</i></dt>
-<dd>
-</dd><dt><i>$fs_stderr_file_staging</i></dt>
+<dt><i>$fs_stdout_file_staging</i></dt>
+<dt><i>$fs_stderr_file_staging</i></dt>
 <dd>When delegated file staging is requested for the stdin/stdout/stderr file, the flag is set to &quot;1&quot;, otherwise it is set to &quot;0&quot; (see in <code>delegated_file_staging</code> how to enable delegated file staging). These three flags correspond to the DRMAA job template attribute &#8216;drmaa_transfer_files&#8217; (see</dd></dl>
 <p> If the prolog is written in shell script, the usual care must be exercised, e.g. when expanding such values from the command line or the environment which are user-supplied. In particular, note that the job name could be of the form &quot;; evil doings;&quot;. Also, use absolute path names for commands if inheriting the user&#8217;s environment. </p>
 <p> The global configuration entry for this value may be overwritten by the execution host local configuration. </p>
@@ -257,7 +251,7 @@ forge -u $1 -t $2 | SetToken
 <p> Changing <code>shepherd_cmd</code> will take immediate effect. The default for <code>shepherd_cmd</code> is none. </p>
 <p> The global configuration entry for this value may be overwritten by the execution host local configuration.</p>
 <h3><code>gid_range</code></h3>
-<p>The <code>gid_range</code> is a comma-separated list of range expressions of the form <i>m</i><code>&#8211;</code><i>n</i>, where <i>m</i> and <i>n</i> are integer numbers greater than 99, and <i>m</i> is an abbreviation for <i>m</i><code>&#8211;</code><i>m</i>. These numbers are used in to identify processes belonging to the same job. </p>
+<p>The <code>gid_range</code> is a comma-separated list of range expressions of the form <i>m</i><code>--</code><i>n</i>, where <i>m</i> and <i>n</i> are integer numbers greater than 99, and <i>m</i> is an abbreviation for <i>m</i><code>--</code><i>m</i>. These numbers are used in to identify processes belonging to the same job. </p>
 <p> Each may use a separate set of group ids for this purpose. All numbers in the group id range have to be unused supplementary group ids on the system, where the is started. </p>
 <p> Changing <code>gid_range</code> will take immediate effect. There is no default for <code>gid_range</code>. The administrator will have to assign a value for <code>gid_range</code> during installation of xxQS_NAMExx. </p>
 <p> The global configuration entry for this value may be overwritten by the execution host local configuration.</p>

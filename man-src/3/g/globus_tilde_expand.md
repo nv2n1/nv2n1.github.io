@@ -106,8 +106,7 @@ description: "Globus Common API –"
 <h3><code>globus_result_t</code> globus_eval_path (const char *pathstring, char **bufp)</h3>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>pathstring</i> A string containing any number of variable path references using the syntax ${PATH-NAME} Supported path elements are</dd>
+<dd> <i>pathstring</i> A string containing any number of variable path references using the syntax ${PATH-NAME} Supported path elements are</dd>
 <dl>
 <dt>&bull;</dt>
 <dd> prefix</dd>
@@ -142,8 +141,7 @@ description: "Globus Common API –"
 <p> Expand ~ and/or ~user in path strings. Expand the leading ~ (or ~user) characters from inpath to the home directory path of the current user (or user specified in ~user); the result is stored in a newly allocated buffer *outpath (which will need to be freed by a call to globus_free.) The string following the ~/or ~user/ is copied verbatim to the output string. </p>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>options</i> The expansion is conditioned by the options as defined in <code>globus_tilde_expand.h</code>:</dd>
+<dd> <i>options</i> The expansion is conditioned by the options as defined in <code>globus_tilde_expand.h</code>:</dd>
 <dl>
 <dt>&bull;</dt>
 <dd> GLOBUS_TILDE_EXPAND: expand ~</dd>

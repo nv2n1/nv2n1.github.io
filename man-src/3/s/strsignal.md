@@ -16,25 +16,23 @@ char *sigabbrev_np(int sig);
 extern const char *const sys_siglist[];</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>sigabbrev_np</code>(), <code>sigdescr_np</code>():</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>_GNU_SOURCE</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> <code>strsignal</code>():</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>From glibc 2.10 to 2.31:</dt>
 <dd>_POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200809L</dd>
 <dt>Before glibc 2.10:</dt>
 <dd>_GNU_SOURCE</dd></dl>
 </dl>
 <p> <i>sys_siglist</i>:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Since glibc 2.19:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_DEFAULT_SOURCE<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Glibc 2.19 and earlier:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;_BSD_SOURCE</p>
+&nbsp;&nbsp;&nbsp;&nbsp;Since glibc 2.19:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_DEFAULT_SOURCE<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;Glibc 2.19 and earlier:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;_BSD_SOURCE</p>
 <h2>Description</h2>
 <p>The <code>strsignal</code>() function returns a string describing the signal number passed in the argument <i>sig</i>. The string can be used only until the next call to <code>strsignal</code>(). The string returned by <code>strsignal</code>() is localized according to the <code>LC_MESSAGES</code> category in the current locale. </p>
 <p> The <code>sigdescr_np</code>() function returns a string describing the signal number passed in the argument <i>sig</i>. Unlike <code>strsignal</code>() this string is not influenced by the current locale. </p>

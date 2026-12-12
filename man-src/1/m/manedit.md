@@ -16,21 +16,21 @@ description: "manedit – UNIX Manual Page IDE"
 <p> Editing of UNIX manual pages is done using ManEdit&#8217;s Editor, which edits UNIX manual pages using a simplified version of the XML format, eliminating the need for the user to use the more complex GROFF/TROFF format (native UNIX manual page format). </p>
 <p> The UNIX manual page that you are editing can then be viewed at any time using ManEdit&#8217;s Viewer by going to View-&gt;Preview. </p>
 <p> To start learning how to create and edit UNIX manual pages using ManEdit, run <code>manedit</code> and go to Help-&gt;Tutorial. </p>
-<p> The [<i>section</i>] specifies the section number from 1 to 8 (used only with the <code>&#8211;viewer</code> option). </p>
-<p> The [<i>manual_page</i>] specifies the path to the manual page file to open at startup or the name of the manual page when using the <code>&#8211;viewer</code> option.</p>
+<p> The [<i>section</i>] specifies the section number from 1 to 8 (used only with the <code>--viewer</code> option). </p>
+<p> The [<i>manual_page</i>] specifies the path to the manual page file to open at startup or the name of the manual page when using the <code>--viewer</code> option.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;config</code> &lt;<i>path</i>&gt;</dt>
+<dt><code>--config</code> &lt;<i>path</i>&gt;</dt>
 <dd> Specifies the configuration file.</dd>
-<dt><code>&#8211;rcfile</code></dt>
-<dd> Same as <code>&#8211;config</code>.</dd>
+<dt><code>--rcfile</code></dt>
+<dd> Same as <code>--config</code>.</dd>
 <dt><code>-f</code></dt>
-<dd> Same as <code>&#8211;config</code>.</dd>
-<dt><code>&#8211;viewer</code></dt>
+<dd> Same as <code>--config</code>.</dd>
+<dt><code>--viewer</code></dt>
 <dd> Specifies to start up with the Viewer.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Prints the help screen and exits.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Prints the version information and exits.</dd></dl>
 <h2>FILES</h2>
 <dl>

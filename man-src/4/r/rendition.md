@@ -12,7 +12,7 @@ description: "rendition – Rendition video driver"
 <pre><code>Section N'34'DeviceN'34'</code>
 <code> Identifier N'34'</code><i>devname</i><code>N'34'</code>
 <code> Driver N'34'renditionN'34'</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>rendition </code> is an Xorg driver for Rendition/Micron based video cards. The driver supports following framebuffer depths: 8, 15 (Verite V1000 only), 16 and 24. Acceleration and multi-head configurations are not supported yet, but are work in progress.</p>
@@ -46,10 +46,9 @@ description: "rendition – Rendition video driver"
 <dt><code>Option N&#8217;34&#8217;ShadowFBN&#8217;34&#8217; N&#8217;34&#8217;</code><i>boolean</i><code>N&#8217;34&#8217;</code></dt>
 <dd>If this option is enabled, the driver will cause the CPU to do each drawing operation first into a shadow frame buffer in system virtual memory and then copy the result into video memory. If this option is not active, the CPU will draw directly into video memory. Enabling this option is beneficial for those systems where reading from video memory is, on average, slower than the corresponding read/modify/write operation in system virtual memory. This is normally the case for PCI or AGP adapters, and, so, this option is enabled by default unless acceleration is enabled. Default: Enabled unless acceleration is used.</dd>
 <dt><code>Option N&#8217;34&#8217;RotateN&#8217;34&#8217; N&#8217;34&#8217;CWN&#8217;34&#8217;</code></dt>
-<dd>
-</dd><dt><code>Option N&#8217;34&#8217;RotateN&#8217;34&#8217; N&#8217;34&#8217;CCWN&#8217;34&#8217;</code></dt>
+<dt><code>Option N&#8217;34&#8217;RotateN&#8217;34&#8217; N&#8217;34&#8217;CCWN&#8217;34&#8217;</code></dt>
 <dd>Rotate the display clockwise or counterclockwise. This mode is unaccelerated. Default: no rotation.</dd>
-<dt></dt></dl>
+</dl>
 <h2>Notes</h2>
 <dd>For the moment the driver defaults to not request write-combine for any chipset as there has been indications of problems with it. Use <code>Option N&#8217;34&#8217;MTRRN&#8217;34&#8217;</code> to let the driver request write-combining of memory access on the video board.</dd>
 <h2>See Also</h2>

@@ -75,7 +75,7 @@ FORMAT := {
 <p> For example: </p>
 <dl>
 <dd>tc qdisc add dev eth0 root handle 1: red limit 500K avpkt 1K \<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;qevent early_drop block 10</dd></dl>
+&nbsp;&nbsp;&nbsp;qevent early_drop block 10</dd></dl>
 <dl>
 <dd>tc filter add block 10 matchall action mirred egress mirror dev eth1</dd></dl>
 <h2>Classless Qdiscs</h2>
@@ -177,8 +177,7 @@ FORMAT := {
 <dt>RATES</dt>
 <dd>Bandwidths or rates. These parameters accept a floating point number, possibly followed by either a unit (both SI and IEC units supported), or a float followed by a &#8216;%&#8217; character to specify the rate as a percentage of the device&#8217;s speed (e.g. 5%, 99.5%). Warning: specifying the rate as a percentage means a fraction of the current speed; if the speed changes, the value will not be recalculated.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>bit or a bare number</dt>
 <dd>Bits per second</dd>
 <dt>kbit</dt>
@@ -205,8 +204,7 @@ FORMAT := {
 <dt>TIMES</dt>
 <dd>Length of time. Can be specified as a floating point number followed by an optional unit:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>s, sec or secs</dt>
 <dd>Whole seconds</dd>
 <dt>ms, msec or msecs</dt>
@@ -218,8 +216,7 @@ FORMAT := {
 <dt>SIZES</dt>
 <dd>Amounts of data. Can be specified as a floating point number followed by an optional unit:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>b or a bare number</dt>
 <dd>Bytes.</dd>
 <dt>kbit</dt>
@@ -283,10 +280,10 @@ FORMAT := {
 <dd>specifies path to the config file. This option is used in conjunction with other options (e.g. <code>-nm</code>). </dd>
 <dt><code>-t,</code> -timestamp</dt>
 <dd>When<code>&nbsp;tc monitor</code>&nbsp;runs, print timestamp before the event message in format:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;Timestamp:&nbsp;&lt;Day&gt;&nbsp;&lt;Month&gt;&nbsp;&lt;DD&gt;&nbsp;&lt;hh:mm:ss&gt;&nbsp;&lt;YYYY&gt;&nbsp;&lt;usecs&gt;&nbsp;usec </dd>
+&nbsp;&nbsp;&nbsp;Timestamp:&nbsp;&lt;Day&gt;&nbsp;&lt;Month&gt;&nbsp;&lt;DD&gt;&nbsp;&lt;hh:mm:ss&gt;&nbsp;&lt;YYYY&gt;&nbsp;&lt;usecs&gt;&nbsp;usec </dd>
 <dt><code>-ts,</code> -tshort</dt>
 <dd>When<code>&nbsp;tc monitor</code>&nbsp;runs, prints short timestamp before the event message in format:<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;[&lt;YYYY&gt;-&lt;MM&gt;-&lt;DD&gt;T&lt;hh:mm:ss&gt;.&lt;ms&gt;] </dd>
+&nbsp;&nbsp;&nbsp;[&lt;YYYY&gt;-&lt;MM&gt;-&lt;DD&gt;T&lt;hh:mm:ss&gt;.&lt;ms&gt;] </dd>
 </dl>
 <h2>Format</h2>
 <p>The show command has additional formatting options: </p>

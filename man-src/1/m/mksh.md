@@ -89,8 +89,8 @@ $ { { echo foo; echo bar; } }
 <dt><code>{ </code><i>list ; </i><code>}</code></dt>
 <dd> <p> Compound construct; <i>list</i> is executed, but not in a subshell. Note that `{&#8216; and `}&#8216; are reserved words, not meta-characters. </p>
  </dd>
-<dt><code> case </code><i>word </i><code>in</code> [[(] <i>pattern</i> [| <i>pat</i> ] <code>... )</code><i>list</i> [;; | ;&amp; | ;|&nbsp;<wbr>] ... esac] </dt>
-<dd>  </dd>
+<dt><code> case </code><i>word </i><code>in</code> [[(] <i>pattern</i> [| <i>pat</i> ] <code>... )</code><i>list</i> [;; | ;&amp; | ;|&nbsp;] ... esac] </dt>
+
 <dd> <p> The <code>case</code> statement attempts to match <i>word</i> against a specified <i>pattern</i> the <i>list</i> associated with the first successfully matched pattern is executed. Patterns used in <code>case</code> statements are the same as those used for file name patterns except that the restrictions regarding `.&#8216; and `/&#8216; are dropped. Note that any unquoted space before and after a pattern is stripped; any space within a pattern must be quoted. Both the word and the patterns are subject to parameter, command, and arithmetic substitution, as well as tilde substitution. </p>
 <p> For historical reasons, open and close braces may be used instead of <code>in</code> and <code>esac</code> e.g. <code>case $foo { *) echo bar;; }</code> </p>
 <p> The list terminators are: </p>
@@ -107,45 +107,45 @@ $ { { echo foo; echo bar; } }
  </dd></dl>
 <p> The exit status of a <code>case</code> statement is that of the executed <i>list</i> if no <i>list</i> is executed, the exit status is zero. </p>
 <dt><code> for </code><i>name</i> [in <i>word </i><code>... </code>] <code>do </code><i>list ; </i><code>done</code></dt>
-<dd>  </dd>
+
 <dd> <p> For each <i>word</i> in the specified word list, the parameter <i>name</i> is set to the word and <i>list</i> is executed. If <code>in</code> is not used to specify a word list, the positional parameters ($1, $2, etc.) are used instead. For historical reasons, open and close braces may be used instead of <code>do</code> and <code>done</code> e.g. <code>for i; { echo $i; }</code> The exit status of a <code>for</code> statement is the last exit status of <i>list</i> if <i>list</i> is never executed, the exit status is zero. </p>
  </dd>
 <dt><code> if </code><i>list</i><code>then </code><i>list</i> [elif <i>list</i><code>then </code><i>list ; </i>] <code>...</code> [else <i>list ; </i>] <code>fi</code></dt>
-<dd>  </dd>
+
 <dd> <p> If the exit status of the first <i>list</i> is zero, the second <i>list</i> is executed; otherwise, the <i>list</i> following the <code>elif</code> if any, is executed with similar consequences. If all the lists following the <code>if</code> and <code>elif s</code> fail (i.e. exit with non-zero status), the <i>list</i> following the <code>else</code> is executed. The exit status of an <code>if</code> statement is that of non-conditional <i>list</i> that is executed; if no non-conditional <i>list</i> is executed, the exit status is zero. </p>
  </dd>
 <dt><code> select </code><i>name</i> [in <i>word </i><code>... </code>] <code>do </code><i>list ; </i><code>done</code></dt>
-<dd>  </dd>
-<dd> <p> The <code>select</code> statement provides an automatic method of presenting the user with a menu and selecting from it. An enumerated list of the specified <i>word </i><code>(s)</code> is printed on standard error, followed by a prompt Po <code>PS3: normally</code> `#?&nbsp;<wbr>&#8216; Pc . A number corresponding to one of the enumerated words is then read from standard input, <i>name</i> is set to the selected word (or unset if the selection is not valid), <code>REPLY</code> is set to what was read (leading/trailing space is stripped), and <i>list</i> is executed. If a blank line (i.e. zero or more <code>IFS</code> octets) is entered, the menu is reprinted without executing <i>list</i> </p>
+
+<dd> <p> The <code>select</code> statement provides an automatic method of presenting the user with a menu and selecting from it. An enumerated list of the specified <i>word </i><code>(s)</code> is printed on standard error, followed by a prompt Po <code>PS3: normally</code> `#?&nbsp;&#8216; Pc . A number corresponding to one of the enumerated words is then read from standard input, <i>name</i> is set to the selected word (or unset if the selection is not valid), <code>REPLY</code> is set to what was read (leading/trailing space is stripped), and <i>list</i> is executed. If a blank line (i.e. zero or more <code>IFS</code> octets) is entered, the menu is reprinted without executing <i>list</i> </p>
 <p> When <i>list</i> completes, the enumerated list is printed if <code>REPLY</code> is <code>NULL</code> the prompt is printed, and so on. This process continues until an end-of-file is read, an interrupt is received, or a <code>break</code> statement is executed inside the loop. If ``in word ...&#8216;&#8216; is omitted, the positional parameters are used (i.e. $1, $2, etc.). For historical reasons, open and close braces may be used instead of <code>do</code> and <code>done</code> e.g. <code>select i; { echo $i; }</code> The exit status of a <code>select</code> statement is zero if a <code>break</code> statement is used to exit the loop, non-zero otherwise. </p>
  </dd>
 <dt><code> until </code><i>list</i><code>do </code><i>list</i><code>done</code></dt>
-<dd>  </dd>
+
 <dd> <p> This works like <code>while</code> except that the body is executed only while the exit status of the first <i>list</i> is non-zero. </p>
  </dd>
 <dt><code> while </code><i>list</i><code>do </code><i>list</i><code>done</code></dt>
-<dd>  </dd>
+
 <dd> <p> A <code>while</code> is a pre-checked loop. Its body is executed as often as the exit status of the first <i>list</i> is zero. The exit status of a <code>while</code> statement is the last exit status of the <i>list</i> in the body of the loop; if the body is not executed, the exit status is zero. </p>
  </dd>
 <dt><code> function </code><i>name</i><code>{ </code><i>list ; </i><code>}</code></dt>
-<dd>  </dd>
+
 <dd> <p> Defines the function <i>name</i> (see Sx Functions below). Note that redirections specified after a function definition are performed whenever the function is executed, not when the function definition is executed. </p>
  </dd>
 <dt><i>name </i><code>() </code><i>command</i></dt>
 <dd> <p> Mostly the same as <code>function</code> (see Sx Functions below). Whitespace (space or tab) after <i>name</i> will be ignored most of the time. </p>
  </dd>
 <dt><code> function </code><i>name </i><code>()</code><code>{ </code><i>list ; </i><code>}</code></dt>
-<dd>  </dd>
+
 <dd> <p> The same as <i>name </i><code>()</code> (<code>bash ism</code> ) The <code>function</code> keyword is ignored. </p>
  </dd>
 <dt><code> time </code>[-<code>p</code> ] [<i>pipeline</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> The Sx Command execution section describes the <code>time</code> reserved word. </p>
  </dd>
 <dt><code>(( </code><i>expression </i><code>))</code></dt>
 <dd> <p> The arithmetic expression <i>expression</i> is evaluated; equivalent to ``let expression&#8217;&#8216; (see Sx Arithmetic expressions and the <code>let</code> command, below). </p>
  </dd>
-<dt><code>Bq </code>Bq <i>&nbsp;<wbr>expression&nbsp;<wbr></i></dt>
+<dt><code>Bq </code>Bq <i>&nbsp;expression&nbsp;</i></dt>
 <dd> <p> Similar to the <code>test</code> and <code>[ ... ]</code> commands (described later), with the following exceptions: </p>
  </dd>
 <ul>
@@ -193,13 +193,13 @@ type='whence -v'
 </blockquote>
 <p> Tracked aliases allow the shell to remember where it found a particular command. The first time the shell does a path search for a command that is marked as a tracked alias, it saves the full path of the command. The next time the command is executed, the shell checks the saved path to see that it is still valid, and if so, avoids repeating the path search. Tracked aliases can be listed and created using <code>alias -t</code> Note that changing the <code>PATH</code> parameter clears the saved paths for all tracked aliases. If the <code>trackall</code> option is set (i.e. <code>set -o trackall</code> or <code>set -h )</code> the shell tracks all commands. This option is set automatically for non-interactive shells. For interactive shells, only the following commands are automatically tracked: <a href="/docs/linux/man/1-cat/">cat</a>(1), <a href="/docs/linux/man/1-cc/">cc</a>(1), <a href="/docs/linux/man/1-chmod/">chmod</a>(1), <a href="/docs/linux/man/1-cp/">cp</a>(1), <a href="/docs/linux/man/1-date/">date</a>(1), <a href="/docs/linux/man/1-ed/">ed</a>(1), <a href="/docs/linux/man/1-emacs/">emacs</a>(1), <a href="/docs/linux/man/1-grep/">grep</a>(1), <a href="/docs/linux/man/1-ls/">ls</a>(1), <a href="/docs/linux/man/1-make/">make</a>(1), <a href="/docs/linux/man/1-mv/">mv</a>(1), <a href="/docs/linux/man/1-pr/">pr</a>(1), <a href="/docs/linux/man/1-rm/">rm</a>(1), <a href="/docs/linux/man/1-sed/">sed</a>(1), <a href="/docs/linux/man/1-sh/">sh</a>(1), <a href="/docs/linux/man/1-vi/">vi</a>(1), and <a href="/docs/linux/man/1-who/">who</a>(1).  </p>
 <h3>Substitution</h3>
-<p> The first step the shell takes in executing a simple-command is to perform substitutions on the words of the command. There are three kinds of substitution: parameter, command, and arithmetic. Parameter substitutions, which are described in detail in the next section, take the form $ <i>name</i> or ${ <i>... </i><code>}</code> command substitutions take the form $( <i>command </i><code>)</code> or (deprecated) ` <i>command </i><code>`</code> or (executed in the current environment) ${&nbsp;<wbr> <i>command </i><code>;}</code> and strip trailing newlines; and arithmetic substitutions take the form $(( <i>expression </i><code>))</code> Parsing the current-environment command substitution requires a space, tab or newline after the opening brace and that the closing brace be recognised as a keyword (i.e. is preceded by a newline or semicolon). They are also called funsubs (function substitutions) and behave like functions in that <code>local</code> and <code>return</code> work, and in that <code>exit</code> terminates the parent shell. </p>
+<p> The first step the shell takes in executing a simple-command is to perform substitutions on the words of the command. There are three kinds of substitution: parameter, command, and arithmetic. Parameter substitutions, which are described in detail in the next section, take the form $ <i>name</i> or ${ <i>... </i><code>}</code> command substitutions take the form $( <i>command </i><code>)</code> or (deprecated) ` <i>command </i><code>`</code> or (executed in the current environment) ${&nbsp; <i>command </i><code>;}</code> and strip trailing newlines; and arithmetic substitutions take the form $(( <i>expression </i><code>))</code> Parsing the current-environment command substitution requires a space, tab or newline after the opening brace and that the closing brace be recognised as a keyword (i.e. is preceded by a newline or semicolon). They are also called funsubs (function substitutions) and behave like functions in that <code>local</code> and <code>return</code> work, and in that <code>exit</code> terminates the parent shell. </p>
 <p> Another variant of substitution are the valsubs (value substitutions) ${| <i>command </i><code>;}</code> which are also executed in the current environment, like funsubs, but share their I/O with the parent; instead, they evaluate to whatever the, initially empty, expression-local variable <code>REPLY</code> is set to within the <i>command </i><code>s</code> </p>
 <p> If a substitution appears outside of double quotes, the results of the substitution are generally subject to word or field splitting according to the current value of the <code>IFS</code> parameter. The <code>IFS</code> parameter specifies a list of octets which are used to break a string up into several words; any octets from the set space, tab, and newline that appear in the <code>IFS</code> octets are called ``IFS whitespace&#8217;&#8216; Sequences of one or more <code>IFS</code> whitespace octets, in combination with zero or one non- <code>IFS</code> whitespace octets, delimit a field. As a special case, leading and trailing <code>IFS</code> whitespace and trailing <code>IFS</code> non-whitespace are stripped (i.e. no leading or trailing empty field is created by it); leading non- <code>IFS</code> whitespace does create an empty field. </p>
 <p> Example: If <code>IFS</code> is set to ``&lt;space&gt;:&#8216;&#8216; and VAR is set to ``&lt;space&gt;A&lt;space&gt;:&lt;space&gt;&lt;space&gt;B::D&#8217;&#8216; the substitution for $VAR results in four fields: `A&#8217; `B&#8217; `(an empty field),&#8216; and `D&#8217; Note that if the <code>IFS</code> parameter is set to the <code>NULL</code> string, no field splitting is done; if the parameter is unset, the default value of space, tab, and newline is used. </p>
 <p> Also, note that the field splitting applies only to the immediate result of the substitution. Using the previous example, the substitution for $VAR:E results in the fields: `A&#8217; `B&#8217; `,&#8216; and `D:E&#8217; not `A&#8217; `B&#8217; `,&#8216; `D&#8217; and `E&#8217; This behavior is POSIX compliant, but incompatible with some other shell implementations which do field splitting on the word which contained the substitution or use <code>IFS</code> as a general whitespace delimiter. </p>
 <p> The results of substitution are, unless otherwise specified, also subject to brace expansion and file name expansion (see the relevant sections below). </p>
-<p> A command substitution is replaced by the output generated by the specified command which is run in a subshell. For $( <i>command </i><code>)</code> and ${&nbsp;<wbr> <i>command </i><code>;}</code> substitutions, normal quoting rules are used when <i>command</i> is parsed; however, for the deprecated ` <i>command </i><code>`</code> form, a `\&#8216; followed by any of `$&#8216; , ``&#8216; , or `\&#8216; is stripped (a `\&#8216; followed by any other character is unchanged). As a special case in command substitutions, a command of the form &lt; <i>file</i> is interpreted to mean substitute the contents of <i>file</i> Note that <code>$(&lt;foo)</code> has the same effect as <code>$(cat foo)</code> </p>
+<p> A command substitution is replaced by the output generated by the specified command which is run in a subshell. For $( <i>command </i><code>)</code> and ${&nbsp; <i>command </i><code>;}</code> substitutions, normal quoting rules are used when <i>command</i> is parsed; however, for the deprecated ` <i>command </i><code>`</code> form, a `\&#8216; followed by any of `$&#8216; , ``&#8216; , or `\&#8216; is stripped (a `\&#8216; followed by any other character is unchanged). As a special case in command substitutions, a command of the form &lt; <i>file</i> is interpreted to mean substitute the contents of <i>file</i> Note that <code>$(&lt;foo)</code> has the same effect as <code>$(cat foo)</code> </p>
 <p> Note that some shells do not use a recursive parser for command substitutions, leading to failure for certain constructs; to be portable, use as workaround `x=$(cat)&#8216; &lt;&lt;EOF (or the newline-keeping `x=&lt;&lt;EOF&#8217; extension) instead to merely slurp the string. St -p1003.1 recommends to use case statements of the form `x=$(case&#8217; $foo in (bar) echo $bar ;; (*) echo $baz ;; esac) instead, which would work but not serve as example for this portability issue. </p>
 <blockquote><pre><code>x=$(case $foo in bar) echo $bar ;; *) echo $baz ;; esac)
 # above fails to parse on old shells; below is the workaround
@@ -236,7 +236,7 @@ EOF
 <dd> <p> The number of positional parameters if <i>name</i> is `*&#8216; , `@&#8216; , or not specified; otherwise the length (in characters) of the string value of parameter <i>name</i> </p>
  </dd>
 <dt><code>${# </code><i>name </i><code>[*]}</code></dt>
-<dd>  </dd>
+
 <dt><code>${# </code><i>name </i><code>[@]}</code></dt>
 <dd> <p> The number of elements in the array <i>name</i> </p>
  </dd>
@@ -247,34 +247,34 @@ EOF
 <dd> <p> The name of the variable referred to by <i>name</i> This will be <i>name</i> except when <i>name</i> is a name reference (bound variable), created by the <code>nameref</code> command (which is an alias for <code>typeset -n</code> </p>
  </dd>
 <dt><code>${! </code><i>name </i><code>[*]}</code></dt>
-<dd>  </dd>
+
 <dt><code>${! </code><i>name </i><code>[@]}</code></dt>
 <dd> <p> The names of indices (keys) in the array <i>name</i> </p>
  </dd>
 <dt> ${ <i>name</i> # <i>pattern </i><code>}</code></dt>
-<dd>  </dd>
+
 <dt> ${ <i>name</i> ## <i>pattern </i><code>}</code></dt>
-<dd>  </dd>
+
 <dd> <p> If <i>pattern</i> matches the beginning of the value of parameter <i>name</i> the matched text is deleted from the result of substitution. A single `#&#8216; results in the shortest match, and two of them result in the longest match. Cannot be applied to a vector (${*} or ${@} or ${array[*]} or ${array[@]}) </p>
  </dd>
 <dt> ${ <i>name</i> % <i>pattern </i><code>}</code></dt>
-<dd>  </dd>
+
 <dt> ${ <i>name</i> %% <i>pattern </i><code>}</code></dt>
-<dd>  </dd>
+
 <dd> <p> Like ${..#..} substitution, but it deletes from the end of the value. Cannot be applied to a vector. </p>
  </dd>
 <dt> ${ <i>name</i> / <i>pattern / string </i><code>}</code></dt>
-<dd>  </dd>
+
 <dt> ${ <i>name</i> // <i>pattern / string </i><code>}</code></dt>
-<dd>  </dd>
+
 <dd> <p> Like ${..#..} substitution, but it replaces the longest match of <i>pattern</i> anchored anywhere in the value, with <i>string</i> If <i>pattern</i> begins with `#&#8216; , it is anchored at the beginning of the value; if it begins with `%&#8216; , it is anchored at the end. Patterns that are empty or consist only of wildcards are invalid. A single `/&#8216; replaces the first occurence of the search <i>pattern</i> and two of them replace all occurences. If / <i>string</i> is omitted, the <i>pattern</i> is replaced by the empty string, i.e. deleted. Cannot be applied to a vector. Inefficiently implemented, may be slow. </p>
  </dd>
 <dt> ${ <i>name : </i><i>pos</i> : <i>len </i><code>}</code></dt>
-<dd>  </dd>
+
 <dd> <p> The first <i>len</i> characters of <i>name</i> starting at position <i>pos</i> are substituted. Both <i>pos</i> and : <i>len</i> are optional. If <i>pos</i> is negative, counting starts at the end of the string; if it is omitted, it defaults to 0. If <i>len</i> is omitted or greater than the length of the remaining string, all of it is substituted. Both <i>pos</i> and <i>len</i> are evaluated as arithmetic expressions. Currently, <i>pos</i> must start with a space, opening parenthesis or digit to be recognised. Cannot be applied to a vector. </p>
  </dd>
 <dt> ${ <i>name</i> @# [<i>seed </i><code>}</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> The internal hash of the expansion of <i>name</i> with an optional (defaulting to zero) [<i>seed</i> ] At the moment, this is NZAAT (a 32-bit hash based on Bob Jenkins&#8217; one-at-a-time hash), but this is not set. This is the hash the shell uses internally for its associative arrays. </p>
  </dd>
 <dt><code>${ </code><i>name </i><code>@Q}</code></dt>
@@ -398,7 +398,7 @@ EOF
  </dd>
 <dt><code>PS1</code></dt>
 <dd> <p> The primary prompt for interactive shells. Parameter, command, and arithmetic substitutions are performed, and `!&#8216; is replaced with the current command number (see the <code>fc</code> command below). A literal `!&#8216; can be put in the prompt by placing `!!&#8216; in <code>PS1</code> </p>
-<p> The default prompt is `$&nbsp;<wbr>&#8216; for non-root users, `#&nbsp;<wbr>&#8216; for root. If is invoked by root and <code>PS1</code> does not contain a `#&#8216; character, the default value will be used even if <code>PS1</code> already exists in the environment. </p>
+<p> The default prompt is `$&nbsp;&#8216; for non-root users, `#&nbsp;&#8216; for root. If is invoked by root and <code>PS1</code> does not contain a `#&#8216; character, the default value will be used even if <code>PS1</code> already exists in the environment. </p>
 <p> The distribution comes with a sample dot.mkshrc containing a sophisticated example, but you might like the following one (note that ${HOSTNAME:=$(hostname)} and the root-vs-user distinguishing clause are (in this example) executed at <code>PS1</code> assignment time, while the $USER and $PWD are escaped and thus will be evaluated each time a prompt is displayed): </p>
 <pre><code>PS1='${USER:=$(id -un)}'&quot;@${HOSTNAME:=$(hostname)}:\$PWD $(
         if (( USER_ID )); then print \$; else print \#; fi) &quot;
@@ -415,13 +415,13 @@ PS1=&quot;$x$(print \\r)$x$(tput smso)$x\$PWD$x$(tput rmso)$x&gt; &quot;
 </blockquote>
  </dd>
 <dt><code>PS2</code></dt>
-<dd> <p> Secondary prompt string, by default `&gt;&nbsp;<wbr>&#8216; used when more input is needed to complete a command. </p>
+<dd> <p> Secondary prompt string, by default `&gt;&nbsp;&#8216; used when more input is needed to complete a command. </p>
  </dd>
 <dt><code>PS3</code></dt>
-<dd> <p> Prompt used by the <code>select</code> statement when reading a menu selection. The default is `#?&nbsp;<wbr>&#8216; </p>
+<dd> <p> Prompt used by the <code>select</code> statement when reading a menu selection. The default is `#?&nbsp;&#8216; </p>
  </dd>
 <dt><code>PS4</code></dt>
-<dd> <p> Used to prefix commands that are printed during execution tracing (see the <code>set -x</code> command below). Parameter, command, and arithmetic substitutions are performed before it is printed. The default is `+&nbsp;<wbr>&#8216; You may want to set it to `[$EPOCHREALTIME]&nbsp;<wbr>&#8216; instead, to include timestamps. </p>
+<dd> <p> Used to prefix commands that are printed during execution tracing (see the <code>set -x</code> command below). Parameter, command, and arithmetic substitutions are performed before it is printed. The default is `+&nbsp;&#8216; You may want to set it to `[$EPOCHREALTIME]&nbsp;&#8216; instead, to include timestamps. </p>
  </dd>
 <dt><code>PWD</code></dt>
 <dd> <p> The current working directory. May be unset or <code>NULL</code> if the shell doesn&#8217;t know where it is. </p>
@@ -528,7 +528,7 @@ PS1=&quot;$x$(print \\r)$x$(tput smso)$x\$PWD$x$(tput rmso)$x&gt; &quot;
 <dd> <p> Same as <code>&gt; </code><i>file 2&gt;&amp;1</i> This is a GNU <code>bash</code> extension supported by which also supports the preceding explicit fd number, for example, <code>3&amp;&gt; </code><i>file</i> is the same as <code>3&gt; </code><i>file 2&gt;&amp;3</i> in but a syntax error in GNU <code>bash</code> Setting the -<code>o </code><i>posix</i> or -<code>o </code><i>sh</i> shell options disable parsing of this redirection; it&#8217;s a compatibility feature to legacy scripts, to not be used when writing new shell code. </p>
  </dd>
 <dt><code>&amp;&gt;| </code><i>file</i><code>&amp;&gt;&gt; </code><i>file</i><code>&amp;&gt;&amp; </code><i>fd</i></dt>
-<dd>  </dd>
+
 <dd> <p> Same as <code>&gt;| </code><i>file</i> <code>&gt;&gt; </code><i>file</i> or <code>&gt;&amp; </code><i>fd</i> followed by <code>2&gt;&amp;1</code> as above. These are extensions. </p>
  </dd></dl>
 <p> In any of the above redirections, the file descriptor that is redirected (i.e. standard input or standard output) can be explicitly given by preceding the redirection with a number (portably, only a single digit). Parameter, command, and arithmetic substitutions, tilde substitutions, and (if the shell is interactive) file name generation are all performed on the <i>file</i> <i>marker</i> and <i>fd</i> arguments of redirections. Note, however, that the results of any file name generation are only used if a single file is matched; if multiple files match, the word with the expanded file name generation characters is used. Note that in restricted shells, redirections which can create files cannot be used. </p>
@@ -593,7 +593,7 @@ PS1=&quot;$x$(print \\r)$x$(tput smso)$x\$PWD$x$(tput rmso)$x&gt; &quot;
 <dd> <p> Assignment; the variable on the left is set to the value on the right. </p>
  </dd>
 <dt><code>+= -= *= /= %= &lt;&lt;&lt;= &gt;&gt;&gt;=</code><code>&lt;&lt;= &gt;&gt;= &amp;= ^= |=</code></dt>
-<dd>  </dd>
+
 <dd> <p> Assignment operators. Ao Ar var Ac Xo Aq Ar op <code>= Aq </code><i>expr</i> is the same as Ao Ar var Ac Xo <code>= Aq </code><i>var</i> Aq Ar op Aq Ar expr , with any operator precedence in Aq Ar expr preserved. For example, ``var1 *= 5 + 3&#8217;&#8216; is the same as specifying ``var1 = var1 * (5 + 3)&#8216;&#8216; </p>
  </dd>
 <dt><code>||</code></dt>
@@ -636,7 +636,7 @@ PS1=&quot;$x$(print \\r)$x$(tput smso)$x\$PWD$x$(tput rmso)$x&gt; &quot;
 <dd> <p> Remainder; the result is the remainder of the division of the left argument by the right. </p>
  </dd>
 <dt> Aq Ar arg1 ? Aq Ar arg2 : Aq Ar arg3 </dt>
-<dd>  </dd>
+
 <dd> <p> If Aq Ar arg1 is non-zero, the result is Aq Ar arg2 ; otherwise the result is Aq Ar arg3 . The non-result argument is not evaluated. </p>
  </dd></dl>
 <h3>Co-processes</h3>
@@ -690,11 +690,11 @@ PS1=&quot;$x$(print \\r)$x$(tput smso)$x\$PWD$x$(tput rmso)$x&gt; &quot;
 <dd> <p> See <code>test</code> </p>
  </dd>
 <dt><code> alias</code> [-<code>d | t </code>[-<code>r |</code>] <code>+-x </code>] [-<code>p</code> ] [<code>+</code> ] [<i>name</i> [<code>= </code><i>value</i> ] <i>... </i>] </dt>
-<dd>  </dd>
+
 <dd> <p> Without arguments, <code>alias</code> lists all aliases. For any name without a value, the existing alias is listed. Any name with a value defines an alias (see Sx Aliases above). </p>
 <p> When listing aliases, one of two formats is used. Normally, aliases are listed as <i>name </i><code>= </code><i>value</i> where <i>value</i> is quoted. If options were preceded with `+&#8216; , or a lone `+&#8216; is given on the command line, only <i>name</i> is printed. </p>
 <p> The -<code>d</code> option causes directory aliases which are used in tilde expansion to be listed or set (see Sx Tilde expansion above). </p>
-<p> If the -<code>p</code> option is used, each alias is prefixed with the string ``alias&nbsp;<wbr>&#8216;&#8216; </p>
+<p> If the -<code>p</code> option is used, each alias is prefixed with the string ``alias&nbsp;&#8216;&#8216; </p>
 <p> The -<code>t</code> option indicates that tracked aliases are to be listed/set (values specified on the command line are ignored for tracked aliases). The -<code>r</code> option indicates that all tracked aliases are to be reset. </p>
 <p> The -<code>x</code> option sets (<code>+x clears</code> ) the export attribute of an alias, or, if no names are given, lists the aliases with the export attribute (exporting an alias has no effect). </p>
  </dd>
@@ -705,9 +705,9 @@ PS1=&quot;$x$(print \\r)$x$(tput smso)$x\$PWD$x$(tput rmso)$x&gt; &quot;
 <dd> <p> The current bindings are listed. If the -<code>l</code> flag is given, <code>bind</code> instead lists the names of the functions to which keys may be bound. See Sx Emacs editing mode for more information. </p>
  </dd>
 <dt><code> bind </code>[-<code>m</code> ] <i>string </i><code>= </code>[<i>substitute</i> ] <i>...</i></dt>
-<dd>  </dd>
+
 <dt><code> bind</code><i>string </i><code>= </code>[<i>editing-command</i> ] <i>...</i></dt>
-<dd>  </dd>
+
 <dd> <p> The specified editing command is bound to the given <i>string</i> which should consist of a control character optionally preceded by one of the two prefix characters and optionally succeded by a tilde character. Future input of the <i>string</i> will cause the editing command to be immediately invoked. If the -<code>m</code> flag is given, the specified input <i>string</i> will afterwards be immediately replaced by the given <i>substitute</i> string which may contain editing commands but not other macros. If a tilde postfix is given, a tilde trailing the one or two prefices and the control character is ignored, any other trailing character will be processed afterwards. </p>
 <p> Control characters may be written using caret notation i.e. ^X represents Ctrl-X. Note that although only two prefix characters (usually ESC and ^X) are supported, some multi-character sequences can be supported. </p>
 <p> The following default bindings show how the arrow keys, the home, end and delete key on a BSD wsvt25, xterm-xfree86 or GNU screen terminal are bound (of course some escape sequences won&#8217;t work out quite this nicely): </p>
@@ -731,30 +731,30 @@ bind '^X3~'=delete-char-forward
 <dd> <p> Exit the <i>level </i><code>th</code> inner-most <code>for</code> <code>select</code> <code>until</code> or <code>while</code> loop. <i>level</i> defaults to 1. </p>
  </dd>
 <dt><code>builtin</code> [-<code>-</code> ] <i>command </i>[<i>arg ...</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Execute the built-in command <i>command</i> </p>
  </dd>
 <dt><code>cat</code> [-<code>u</code> ] [<i>file ...</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Read files sequentially, in command line order, and write them to standard output. If a <i>file</i> is a single dash (`-&#8216; ) or absent, read from standard input. Unless compiled with <code>MKSH_NO_EXTERNAL_CAT</code> if any options are given, an external <a href="/docs/linux/man/1-cat/">cat</a>(1) utility is invoked instead if called from the shell. For direct builtin calls, the <code>POSIX</code> -<code>u</code> option is supported as a no-op. </p>
  </dd>
 <dt><code>cd</code> [-<code>L</code> ] [<i>dir</i> ] </dt>
-<dd>  </dd>
+
 <dt><code>cd</code> -<code>P </code>[-<code>e</code> ] [<i>dir</i> ] </dt>
-<dd>  </dd>
+
 <dt><code>chdir</code> [-<code>eLP</code> ] [<i>dir</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Set the working directory to <i>dir</i> If the parameter <code>CDPATH</code> is set, it lists the search path for the directory containing <i>dir</i> A <code>NULL</code> path means the current directory. If <i>dir</i> is found in any component of the <code>CDPATH</code> search path other than the <code>NULL</code> path, the name of the new working directory will be written to standard output. If <i>dir</i> is missing, the home directory <code>HOME</code> is used. If <i>dir</i> is `-&#8216; , the previous working directory is used (see the <code>OLDPWD</code> parameter). </p>
 <p> If the -<code>L</code> option (logical path) is used or if the <code>physical</code> option isn&#8217;t set (see the <code>set</code> command below), references to `..&#8216; in <i>dir</i> are relative to the path used to get to the directory. If the -<code>P</code> option (physical path) is used or if the <code>physical</code> option is set, `..&#8216; is relative to the filesystem directory tree. The <code>PWD</code> and <code>OLDPWD</code> parameters are updated to reflect the current and old working directory, respectively. If the -<code>e</code> option is set for physical filesystem traversal, and <code>PWD</code> could not be set, the exit code is 1; greater than 1 if an error occurred, 0 otherwise. </p>
  </dd>
 <dt><code>cd</code> [-<code>eLP</code> ] <i>old new</i></dt>
-<dd>  </dd>
+
 <dt><code>chdir</code> [-<code>eLP</code> ] <i>old new</i></dt>
-<dd>  </dd>
+
 <dd> <p> The string <i>new</i> is substituted for <i>old</i> in the current directory, and the shell attempts to change to the new directory. </p>
  </dd>
 <dt><code>command</code> [-<code>pVv </code><i>cmd</i> ] [<i>arg ...</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If neither the -<code>v</code> nor -<code>V</code> option is given, <i>cmd</i> is executed exactly as if <code>command</code> had not been specified, with two exceptions: firstly, <i>cmd</i> cannot be a shell function; and secondly, special built-in commands lose their specialness (i.e. redirection and utility errors do not cause the shell to exit, and command assignments are not permanent). </p>
 <p> If the -<code>p</code> option is given, a default search path is used instead of the current value of <code>PATH</code> the actual value of which is system dependent. </p>
 <p> If the -<code>v</code> option is given, instead of executing <i>cmd</i> information about what would be executed is given (and the same is done for <i>arg ... )</i> For special and regular built-in commands and functions, their names are simply printed; for aliases, a command that defines them is printed; and for commands found by searching the <code>PATH</code> parameter, the full path of the command is printed. If no command is found (i.e. the path search fails), nothing is printed and <code>command</code> exits with a non-zero status. The -<code>V</code> option is like the -<code>v</code> option, except it is more verbose. </p>
@@ -774,7 +774,7 @@ bind '^X3~'=delete-char-forward
 <dd> <p> The arguments are concatenated (with spaces between them) to form a single string which the shell then parses and executes in the current environment. </p>
  </dd>
 <dt><code>exec</code> [<i>command </i>[<i>arg ...</i> ] ] </dt>
-<dd>  </dd>
+
 <dd> <p> The command is executed without forking, replacing the shell process. </p>
 <p> If no command is given except for I/O redirection, the I/O redirection is permanent and the shell is not replaced. Any file descriptors greater than 2 which are opened or <a href="/docs/linux/man/2-dup/">dup</a>(2)Ns&#8217;d in this way are not made available to other executed commands (i.e. commands that are not built-in to the shell). Note that the Bourne shell differs here; it does pass these file descriptors on. </p>
  </dd>
@@ -782,7 +782,7 @@ bind '^X3~'=delete-char-forward
 <dd> <p> The shell exits with the specified exit status. If <i>status</i> is not specified, the exit status is the current value of the <code>$?</code> parameter. </p>
  </dd>
 <dt><code>export</code> [-<code>p</code> ] [<i>parameter </i>[= <i>value</i> ] ] </dt>
-<dd>  </dd>
+
 <dd> <p> Sets the export attribute of the named parameters. Exported parameters are passed in the environment to executed commands. If values are specified, the named parameters are also assigned. </p>
 <p> If no parameters are specified, all parameters with the export attribute set are printed one per line; either their names, or, if a `-&#8216; with no option letter is specified, name=value pairs, or, with -<code>p</code> <code>export</code> commands suitable for re-entry. </p>
  </dd>
@@ -795,14 +795,14 @@ bind '^X3~'=delete-char-forward
 <dd> <p> and <i>last</i> select commands from the history. Commands can be selected by history number or a string specifying the most recent command starting with that string. The -<code>l</code> option lists the command on standard output, and -<code>n</code> inhibits the default command numbers. The -<code>r</code> option reverses the order of the list. Without -<code>l</code> the selected commands are edited by the editor specified with the -<code>e</code> option, or if no -<code>e</code> is specified, the editor specified by the <code>FCEDIT</code> parameter (if this parameter is not set, /bin/ed is used), and then executed by the shell. </p>
  </dd>
 <dt><code>fc</code><code>-e - | -s</code> [-<code>g</code> ] [<i>old </i><code>= </code><i>new</i> ] [<i>prefix</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Re-execute the selected command (the previous command by default) after performing the optional substitution of <i>old</i> with <i>new</i> If -<code>g</code> is specified, all occurrences of <i>old</i> are replaced with <i>new</i> The meaning of <code>-e -</code> and -<code>s</code> is identical: re-execute the selected command without invoking an editor. This command is usually accessed with the predefined: <code>alias r=&#8216;fc -e -&#8216;</code> </p>
  </dd>
 <dt><code>fg </code>[<i>job ...</i> ] </dt>
 <dd> <p> Resume the specified job(s) in the foreground. If no jobs are specified, <code>%+</code> is assumed. See Sx Job control below for more information. </p>
  </dd>
 <dt><code>getopts</code><i>optstring name</i> [<i>arg ...</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Used by shell procedures to parse the specified arguments (or positional parameters, if no arguments are given) and to check for legal options. <i>optstring</i> contains the option letters that <code>getopts</code> is to recognise. If a letter is followed by a colon, the option is expected to have an argument. Options that do not take arguments may be grouped in a single argument. If an option takes an argument and the option character is not the last character of the argument it is found in, the remainder of the argument is taken to be the option&#8217;s argument; otherwise, the next argument is the option&#8217;s argument. </p>
 <p> Each time <code>getopts</code> is invoked, it places the next option in the shell parameter <i>name</i> and the index of the argument to be processed by the next call to <code>getopts</code> in the shell parameter <code>OPTIND</code> If the option was introduced with a `+&#8216; , the option placed in <i>name</i> is prefixed with a `+&#8216; When an option requires an argument, <code>getopts</code> places it in the shell parameter <code>OPTARG</code> </p>
 <p> When an illegal option or a missing option argument is encountered, a question mark or a colon is placed in <i>name</i> (indicating an illegal option or missing argument, respectively) and <code>OPTARG</code> is set to the option character that caused the problem. Furthermore, if <i>optstring</i> does not begin with a colon, a question mark is placed in <i>name</i> <code>OPTARG</code> is unset, and an error message is printed to standard error. </p>
@@ -814,19 +814,19 @@ bind '^X3~'=delete-char-forward
 <dd> <p> See <code>typeset</code> </p>
  </dd>
 <dt><code>hash</code> [-<code>r</code> ] [<i>name ...</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Without arguments, any hashed executable command pathnames are listed. The -<code>r</code> option causes all hashed commands to be removed from the hash table. Each <i>name</i> is searched as if it were a command name and added to the hash table if it is an executable command. </p>
  </dd>
 <dt><code>jobs</code> [-<code>lnp</code> ] [<i>job ...</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Display information about the specified job(s); if no jobs are specified, all jobs are displayed. The -<code>n</code> option causes information to be displayed only for jobs that have changed state since the last notification. If the -<code>l</code> option is used, the process ID of each process in a job is also listed. The -<code>p</code> option causes only the process group of each job to be printed. See Sx Job control below for the format of <i>job</i> and the displayed job. </p>
  </dd>
 <dt><code>kill</code> [-<code>s </code><i>signame |</i><code>- </code><i>signum |</i><code>- </code><i>signame </i>] <code>{ </code><i>job | pid | pgrp </i><code>}</code><i>...</i></dt>
-<dd>  </dd>
+
 <dd> <p> Send the specified signal to the specified jobs, process IDs, or process groups. If no signal is specified, the <code>TERM</code> signal is sent. If a job is specified, the signal is sent to the job&#8217;s process group. See Sx Job control below for the format of <i>job</i> </p>
  </dd>
 <dt><code>kill</code> -<code>l</code> [<i>exit-status ...</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Print the signal name corresponding to <i>exit-status</i> If no arguments are specified, a list of all the signals, their numbers, and a short description of them are printed. </p>
  </dd>
 <dt><code>let </code>[<i>expression ...</i> ] </dt>
@@ -836,9 +836,9 @@ bind '^X3~'=delete-char-forward
 <dd> <p> Internally used alias for <code>let</code> </p>
  </dd>
 <dt><code>mknod</code> [-<code>m </code><i>mode</i> ] <i>name</i><code>b|c</code><i>major minor</i></dt>
-<dd>  </dd>
+
 <dt><code>mknod</code> [-<code>m </code><i>mode</i> ] <i>name</i><code>p</code></dt>
-<dd>  </dd>
+
 <dd> <p> Create a device special file. The file type may be <code>b</code> (block type device), <code>c</code> (character type device), or <code>p</code> (named pipe , <code>FIFO</code> ) The file created may be modified according to its <i>mode</i> (via the -<code>m</code> option), <i>major</i> (major device number), and <i>minor</i> (minor device number). </p>
 <p> See mknod(8) for further information. </p>
  </dd>
@@ -855,7 +855,7 @@ bind '^X3~'=delete-char-forward
 <dd> <p> Print the present working directory. If the -<code>L</code> option is used or if the <code>physical</code> option isn&#8217;t set (see the <code>set</code> command below), the logical path is printed (i.e. the path used to <code>cd</code> to the current directory). If the -<code>P</code> option (physical path) is used or if the <code>physical</code> option is set, the path determined from the filesystem (by following `..&#8216; directories to the root directory) is printed. </p>
  </dd>
 <dt><code>read</code> [-<code>A | -a</code> ] [-<code>d </code><i>x</i> ] [-<code>N </code><i>z |</i> -<code>n </code><i>z </i>] [-<code>p |</code> -<code>u </code>[<i>n</i> ] [-<code>t </code><i>n</i> ] ] [-<code>rs</code> ] [<i>p ...</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Reads a line of input, separates the input into fields using the <code>IFS</code> parameter (see Sx Substitution above), and assigns each field to the specified parameters <i>p</i> If no parameters are specified, the <code>REPLY</code> parameter is used to store the result. With the -<code>A</code> and -<code>a</code> options, only no or one parameter is accepted. If there are more parameters than fields, the extra parameters are set to the empty string or 0; if there are more fields than parameters, the last parameter is assigned the remaining fields (including the word separators). </p>
 <p> The options are as follows: </p>
  </dd>
@@ -911,23 +911,23 @@ exec 3&gt;&amp;p; exec 3&gt;&amp;-
 </code></pre>
 </blockquote>
 <dt><code>readonly</code> [-<code>p</code> ] [<i>parameter</i> [<code>= </code><i>value</i> ] <i>... </i>] </dt>
-<dd>  </dd>
+
 <dd> <p> Sets the read-only attribute of the named parameters. If values are given, parameters are set to them before setting the attribute. Once a parameter is made read-only, it cannot be unset and its value cannot be changed. </p>
 <p> If no parameters are specified, the names of all parameters with the read-only attribute are printed one per line, unless the -<code>p</code> option is used, in which case <code>readonly</code> commands defining all read-only parameters, including their values, are printed. </p>
  </dd>
 <dt><code>realpath</code> [-<code>-</code> ] <i>name</i></dt>
-<dd>  </dd>
+
 <dd> <p> Prints the resolved absolute pathname corresponding to <i>name</i> If <i>name</i> ends with a slash (`/&#8216; ) it&#8217;s also checked for existence and whether it is a directory; otherwise, <code>realpath</code> returns 0 if the pathname either exists or can be created immediately, i.e. all but the last component exist and are directories. </p>
  </dd>
 <dt><code>rename</code> [-<code>-</code> ] <i>from to</i></dt>
-<dd>  </dd>
+
 <dd> <p> Renames the file <i>from</i> to <i>to</i> Both must be complete pathnames and on the same device. This builtin is intended for emergency situations where /bin/mv becomes unusable, and directly calls <a href="/docs/linux/man/2-rename/">rename</a>(2). </p>
  </dd>
 <dt><code>return </code>[<i>status</i> ] </dt>
 <dd> <p> Returns from a function or <code>.</code> script, with exit status <i>status</i> If no <i>status</i> is given, the exit status of the last executed command is used. If used outside of a function or <code>.</code> script, it has the same effect as <code>exit</code> Note that treats both profile and <code>ENV</code> files as <code>.</code> scripts, while the original Korn shell only treats profiles as <code>.</code> scripts. </p>
  </dd>
 <dt><code>set </code>[<code>+-abCefhiklmnprsUuvXx </code>[<code>+-o </code><i>option</i> ] ] [<code>+-A </code><i>name</i> ] [-<code>-</code> ] [<i>arg ...</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> The <code>set</code> command can be used to set (<code>-</code> ) or clear (<code>+</code> ) shell options, set the positional parameters, or set an array parameter. Options can be changed using the <code>+-o </code><i>option</i> syntax, where <i>option</i> is the long name of an option, or using the <code>+- </code><i>letter</i> syntax, where <i>letter</i> is the option&#8217;s single letter name (not all options have a single letter name). The following table lists both option letters (if they exist) and long names along with a description of what the option does: </p>
  </dd>
 <dl>
@@ -1051,7 +1051,7 @@ exec 3&gt;&amp;p; exec 3&gt;&amp;-
 <dd> <p> Like <code>. Po </code>Do dot Dc Pc , except that the current working directory is appended to the <code>PATH</code> in GNU <code>bash</code> and <code>mksh</code> In <code>ksh93</code> and <code>mksh</code> this is implemented as a shell alias instead of a builtin. </p>
  </dd>
 <dt><code>test </code><i>expression</i></dt>
-<dd>  </dd>
+
 <dt><code>[ </code><i>expression </i><code>]</code></dt>
 <dd> <p> <code>test</code> evaluates the <i>expression</i> and returns zero status if true, 1 if false, or greater than 1 if there was an error. It is normally used as the condition command of <code>if</code> and <code>while</code> statements. Symbolic links are followed for all <i>file</i> expressions except -<code>h</code> and -<code>L</code> </p>
 <p> The following basic expressions are available: </p>
@@ -1189,7 +1189,7 @@ expr -a expr Logical AND.
 <p> <code>Note</code> A common mistake is to use ``if [ $foo = bar ]&#8216;&#8216; which fails if parameter ``foo&#8217;&#8216; is <code>NULL</code> or unset, if it has embedded spaces (i.e. <code>IFS</code> octets), or if it is a unary operator like `!&#8216; or `-<code>n</code> &#8216; Use tests like ``if [ x$foo = xbar ]&#8216;&#8216; instead, or the double-bracket operator ``if [[ $foo = bar ]]&#8216;&#8216; or, to avoid pattern matching (see <code>[[</code> above): ``if [[ $foo = $bar ]]&#8216;&#8216; </p>
 <p> The <code>[[ ... ]]</code> construct is not only more secure to use but also often faster. </p>
 <dt><code>time</code> [-<code>p</code> ] [<i>pipeline</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> If a <i>pipeline</i> is given, the times used to execute the pipeline are reported. If no pipeline is given, then the user and system time used by the shell itself, and all the commands it has run since it was started, are reported. The times reported are the real time (elapsed time from start to finish), the user CPU time (time spent running in user mode), and the system CPU time (time spent running in kernel mode). Times are reported to standard error; the format of the output is: </p>
 <blockquote><p> <code>&quot;0m0.00s real 0m0.00s user 0m0.00s system&quot;</code> </p>
 </blockquote>
@@ -1224,9 +1224,9 @@ sys 0.00
 <dd> <p> A command that exits with a zero value. </p>
  </dd>
 <dt><code>global</code> [[<code>+-alpnrtUux</code> ] [-<code>L </code>[<i>n</i> ] ] [-<code>R </code>[<i>n</i> ] ] [-<code>Z </code>[<i>n</i> ] ] [-<code>i </code>[<i>n</i> ] ] <code>| -f </code>[-<code>tux </code>] ] [<i>name</i> [<code>= </code><i>value</i> ] <i>... </i>] </dt>
-<dd>  </dd>
+
 <dt><code>typeset</code> [[<code>+-alpnrtUux</code> ] [-<code>LRZ </code>[<i>n</i> ] ] [-<code>i </code>[<i>n</i> ] ] <code>| -f </code>[-<code>tux </code>] ] [<i>name</i> [<code>= </code><i>value</i> ] <i>... </i>] </dt>
-<dd>  </dd>
+
 <dd> <p> Display or set parameter attributes. With no <i>name</i> arguments, parameter attributes are displayed; if no options are used, the current attributes of all parameters are printed as <code>typeset</code> commands; if an option is given (or `-&#8216; with no option letter), all parameters and their values with the specified attributes are printed; if options are introduced with `+&#8216; , parameter values are not printed. </p>
 <p> If <i>name</i> arguments are given, the attributes of the named parameters are set (<code>-</code> ) or cleared (<code>+</code> ) Values for parameters may optionally be specified. For <i>name </i><code>[*]</code> the change affects the entire array, and no value may be specified. </p>
 <p> If <code>typeset</code> is used inside a function, any parameters specified are localised. This is not done by the otherwise identical <code>global</code> <i>Note</i> This means that <code>&#8216;s global</code> command is <i>not</i> equivalent to other programming languages&#8217; as it does not allow a function called from another function to access a parameter at truly global scope, but only prevents putting an accessed one into local scope. </p>
@@ -1279,7 +1279,7 @@ sys 0.00
  </dd></dl>
 <p> If any of the -<code>i</code> -<code>L</code> -<code>l</code> -<code>R</code> -<code>U</code> -<code>u</code> or -<code>Z</code> options are changed, all others from this set are cleared, unless they are also given on the same command line. </p>
 <dt><code>ulimit</code> [-<code>aBCcdefHiLlMmnOPpqrSsTtVvw</code> ] [<i>value</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Display or set process limits. If no options are used, the file size limit (-<code>f</code> ) is assumed. <i>value</i> if specified, may be either an arithmetic expression or the word ``unlimited&#8217;&#8216; The limits affect the shell and any processes created by the shell after a limit is imposed. Note that some systems may not allow limits to be increased once they are set. Also note that the types of limits available are system dependent --- some systems have only the -<code>f</code> limit. </p>
  </dd>
 <dl>
@@ -1363,16 +1363,16 @@ sys 0.00
  </dd></dl>
 <p> As far as <code>ulimit</code> is concerned, a block is 512 bytes. </p>
 <dt><code>umask</code> [-<code>S</code> ] [<i>mask</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Display or set the file permission creation mask, or umask (see <a href="/docs/linux/man/2-umask/">umask</a>(2)). If the -<code>S</code> option is used, the mask displayed or set is symbolic; otherwise, it is an octal number. </p>
 <p> Symbolic masks are like those used by <a href="/docs/linux/man/1-chmod/">chmod</a>(1). When used, they describe what permissions may be made available (as opposed to octal masks in which a set bit means the corresponding bit is to be cleared). For example, ``ug=rwx,o=&#8216;&#8216; sets the mask so files will not be readable, writable, or executable by ``others&#8217;&#8216; and is equivalent (on most systems) to the octal mask ``007&#8217;&#8216; </p>
  </dd>
 <dt><code>unalias</code> [-<code>adt</code> ] [<i>name ...</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> The aliases for the given names are removed. If the -<code>a</code> option is used, all aliases are removed. If the -<code>t</code> or -<code>d</code> options are used, the indicated operations are carried out on tracked or directory aliases, respectively. </p>
  </dd>
 <dt><code>unset</code> [-<code>fv</code> ] <i>parameter ...</i></dt>
-<dd>  </dd>
+
 <dd> <p> Unset the named parameters Po -<code>v</code> the default Pc or functions (-<code>f</code> ) With <i>parameter </i><code>[*]</code> attributes are kept, only values are unset. </p>
 <p> The exit status is non-zero if any of the parameters have the read-only attribute set, zero otherwise. </p>
  </dd>
@@ -1381,7 +1381,7 @@ sys 0.00
 <p> If no jobs are specified, <code>wait</code> waits for all currently running jobs (if any) to finish and exits with a zero status. If job monitoring is enabled, the completion status of jobs is printed (this is not the case when jobs are explicitly specified). </p>
  </dd>
 <dt><code>whence</code> [-<code>pv</code> ] [<i>name ...</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> For each <i>name</i> the type of command is listed (reserved word, built-in, alias, function, tracked alias, or executable). If the -<code>p</code> option is used, a path search is performed even if <i>name</i> is a reserved word, alias, etc. Without the -<code>v</code> option, <code>whence</code> is similar to <code>command -v</code> except that <code>whence</code> will find reserved words and won&#8217;t print aliases as alias commands. With the -<code>v</code> option, <code>whence</code> is the same as <code>command -V</code> Note that for <code>whence</code> the -<code>p</code> option does not affect the search path used, as it does for <code>command</code> If the type of one or more of the names could not be determined, the exit status is non-zero. </p>
  </dd></dl>
 <h3>Job control</h3>
@@ -1449,11 +1449,11 @@ sys 0.00
 <dd> <p> Simply causes the character to appear as literal input. Most ordinary characters are bound to this. </p>
  </dd>
 <dt><code> backward-char:</code> [<i>n</i> ] <code>^B , ^XD , ANSI-CurLeft</code></dt>
-<dd>  </dd>
+
 <dd> <p> Moves the cursor backward <i>n</i> characters. </p>
  </dd>
 <dt><code> backward-word:</code> [<i>n</i> ] <code>^[b , ANSI-Ctrl-CurLeft , ANSI-Alt-CurLeft</code></dt>
-<dd>  </dd>
+
 <dd> <p> Moves the cursor backward to the beginning of the word; words consist of alphanumerics, underscore (`_&#8216; ) and dollar sign (`$&#8216; ) characters. </p>
  </dd>
 <dt><code>beginning-of-history: ^[&lt;</code></dt>
@@ -1463,7 +1463,7 @@ sys 0.00
 <dd> <p> Moves the cursor to the beginning of the edited input line. </p>
  </dd>
 <dt><code> capitalise-word:</code> [<i>n</i> ] <code>^[C , ^[c</code></dt>
-<dd>  </dd>
+
 <dd> <p> Uppercase the first character in the next <i>n</i> words, leaving the cursor past the end of the last word. </p>
  </dd>
 <dt><code>clear-screen: ^[^L</code></dt>
@@ -1485,31 +1485,31 @@ sys 0.00
 <dd> <p> Complete as much as is possible of the current word, and list the possible completions for it. If only one completion is possible, match as in the <code>complete</code> command above. Note that ^I is usually generated by the TAB (tabulator) key. </p>
  </dd>
 <dt><code> delete-char-backward:</code> [<i>n</i> ] <code>ERASE , ^? , ^H</code></dt>
-<dd>  </dd>
+
 <dd> <p> Deletes <i>n</i> characters before the cursor. </p>
  </dd>
 <dt><code> delete-char-forward:</code> [<i>n</i> ] <code>ANSI-Del</code></dt>
-<dd>  </dd>
+
 <dd> <p> Deletes <i>n</i> characters after the cursor. </p>
  </dd>
 <dt><code> delete-word-backward:</code> [<i>n</i> ] <code>WERASE , ^[^? , ^[^H , ^[h</code></dt>
-<dd>  </dd>
+
 <dd> <p> Deletes <i>n</i> words before the cursor. </p>
  </dd>
 <dt><code> delete-word-forward:</code> [<i>n</i> ] <code>^[d</code></dt>
-<dd>  </dd>
+
 <dd> <p> Deletes characters after the cursor up to the end of <i>n</i> words. </p>
  </dd>
 <dt><code> down-history:</code> [<i>n</i> ] <code>^N , ^XB , ANSI-CurDown</code></dt>
-<dd>  </dd>
+
 <dd> <p> Scrolls the history buffer forward <i>n</i> lines (later). Each input line originally starts just after the last entry in the history buffer, so <code>down-history</code> is not useful until either <code>search-history</code> <code>search-history-up</code> or <code>up-history</code> has been performed. </p>
  </dd>
 <dt><code> downcase-word:</code> [<i>n</i> ] <code>^[L , ^[l</code></dt>
-<dd>  </dd>
+
 <dd> <p> Lowercases the next <i>n</i> words. </p>
  </dd>
 <dt><code> edit-line:</code> [<i>n</i> ] <code>^Xe </code></dt>
-<dd>  </dd>
+
 <dd> <p> Edit line <i>n</i> or the current line, if not specified, interactively. The actual command executed is <code>fc -e ${VISUAL:-${EDITOR:-vi}} </code><i>n</i> </p>
  </dd>
 <dt><code>end-of-history: ^[&gt;</code></dt>
@@ -1522,7 +1522,7 @@ sys 0.00
 <dd> <p> Acts as an end-of-file; this is useful because edit-mode input disables normal terminal input canonicalization. </p>
  </dd>
 <dt><code> eot-or-delete:</code> [<i>n</i> ] <code>^D</code></dt>
-<dd>  </dd>
+
 <dd> <p> Acts as <code>eot</code> if alone on a line; otherwise acts as <code>delete-char-forward</code> </p>
  </dd>
 <dt><code>error: (not bound)</code></dt>
@@ -1535,15 +1535,15 @@ sys 0.00
 <dd> <p> Appends a `*&#8216; to the current word and replaces the word with the result of performing file globbing on the word. If no files match the pattern, the bell is rung. </p>
  </dd>
 <dt><code> forward-char:</code> [<i>n</i> ] <code>^F , ^XC , ANSI-CurRight</code></dt>
-<dd>  </dd>
+
 <dd> <p> Moves the cursor forward <i>n</i> characters. </p>
  </dd>
 <dt><code> forward-word:</code> [<i>n</i> ] <code>^[f , ANSI-Ctrl-CurRight , ANSI-Alt-CurRight</code></dt>
-<dd>  </dd>
+
 <dd> <p> Moves the cursor forward to the end of the <i>n </i><code>th</code> word. </p>
  </dd>
 <dt><code> goto-history:</code> [<i>n</i> ] <code>^[g</code></dt>
-<dd>  </dd>
+
 <dd> <p> Goes to history number <i>n</i> </p>
  </dd>
 <dt><code>kill-line: KILL</code></dt>
@@ -1553,7 +1553,7 @@ sys 0.00
 <dd> <p> Deletes the input between the cursor and the mark. </p>
  </dd>
 <dt><code> kill-to-eol:</code> [<i>n</i> ] <code>^K</code></dt>
-<dd>  </dd>
+
 <dd> <p> Deletes the input from the cursor to the end of the line if <i>n</i> is not specified; otherwise deletes characters between the cursor and column <i>n</i> </p>
  </dd>
 <dt><code>list: ^[?</code></dt>
@@ -1581,7 +1581,7 @@ sys 0.00
 <dd> <p> Introduces a 2-character command sequence. </p>
  </dd>
 <dt><code> prev-hist-word:</code> [<i>n</i> ] <code>^[. , ^[_</code></dt>
-<dd>  </dd>
+
 <dd> <p> The last word, or, if given, the <i>n </i><code>th</code> word (zero-based) of the previous (on repeated execution, second-last, third-last, etc.) command is inserted at the cursor. Use of this editing command trashes the mark. </p>
  </dd>
 <dt><code>quote: ^^ , ^V</code></dt>
@@ -1591,11 +1591,11 @@ sys 0.00
 <dd> <p> Reprints the last line of the prompt string and the current input line on a new line. </p>
  </dd>
 <dt><code> search-character-backward:</code> [<i>n</i> ] <code>^[^]</code></dt>
-<dd>  </dd>
+
 <dd> <p> Search backward in the current line for the <i>n </i><code>th</code> occurrence of the next character typed. </p>
  </dd>
 <dt><code> search-character-forward:</code> [<i>n</i> ] <code>^]</code></dt>
-<dd>  </dd>
+
 <dd> <p> Search forward in the current line for the <i>n </i><code>th</code> occurrence of the next character typed. </p>
  </dd>
 <dt><code>search-history: ^R</code></dt>
@@ -1614,11 +1614,11 @@ sys 0.00
 <dd> <p> If at the end of line, or if the <code>gmacs</code> option is set, this exchanges the two previous characters; otherwise, it exchanges the previous and current characters and moves the cursor one character to the right. </p>
  </dd>
 <dt><code> up-history:</code> [<i>n</i> ] <code>^P , ^XA , ANSI-CurUp </code></dt>
-<dd>  </dd>
+
 <dd> <p> Scrolls the history buffer backward <i>n</i> lines (earlier). </p>
  </dd>
 <dt><code> upcase-word:</code> [<i>n</i> ] <code>^[U , ^[u</code></dt>
-<dd>  </dd>
+
 <dd> <p> Uppercase the next <i>n</i> words. </p>
  </dd>
 <dt><code>version: ^[^V</code></dt>
@@ -1672,25 +1672,25 @@ sys 0.00
 <p> The following commands are not in, or are different from, the normal vi file editor: </p>
 <dl>
 <dt> [<i>n </i><code>_</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Insert a space followed by the <i>n </i><code>th</code> big-word from the last command in the history at the current position and enter insert mode; if <i>n</i> is not specified, the last word is inserted. </p>
  </dd>
 <dt><code>#</code></dt>
 <dd> <p> Insert the comment character (`#&#8216; ) at the start of the current line and return the line to the shell (equivalent to <code>I#^J )</code> </p>
  </dd>
 <dt> [<i>n </i><code>g</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Like <code>G</code> except if <i>n</i> is not specified, it goes to the most recent remembered line. </p>
  </dd>
 <dt> [<i>n </i><code>v</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Edit line <i>n</i> using the <a href="/docs/linux/man/1-vi/">vi</a>(1) editor; if <i>n</i> is not specified, the current line is edited. The actual command executed is <code>fc -e ${VISUAL:-${EDITOR:-vi}} </code><i>n</i> </p>
  </dd>
 <dt><code>* and ^X</code></dt>
 <dd> <p> Command or file name expansion is applied to the current big-word (with an appended `*&#8216; if the word contains no file globbing characters) --- the big-word is replaced with the resulting words. If the current big-word is the first on the line or follows one of the characters `;&#8216; , `|&#8216; `&amp;&#8216; , `(&#8216; , or `)&#8216; , and does not contain a slash (`/&#8216; ) then command expansion is done; otherwise file name expansion is done. Command expansion will match the big-word against all aliases, functions, and built-in commands as well as any executable files found by searching the directories in the <code>PATH</code> parameter. File name expansion matches the big-word against the files in the current directory. After expansion, the cursor is placed just past the last word and the editor is in insert mode. </p>
  </dd>
 <dt> [<i>n </i><code>\</code> ] [<i>n </i><code>^F</code> ] [<i>n </i><code>Aq </code>tab ] <code>and</code> [<i>n </i><code>Aq </code>esc ] </dt>
-<dd>  </dd>
+
 <dd> <p> Command/file name completion. Replace the current big-word with the longest unique match obtained after performing command and file name expansion. Aq tab is only recognised if the <code>vi-tabcomplete</code> option is set, while Aq esc is only recognised if the <code>vi-esccomplete</code> option is set (see <code>set -o )</code> If <i>n</i> is specified, the <i>n </i><code>th</code> possible completion is selected (as reported by the command/file name enumeration command). </p>
  </dd>
 <dt><code>= and ^E</code></dt>
@@ -1705,11 +1705,11 @@ sys 0.00
 <p> Intra-line movement commands: </p>
 <dl>
 <dt> [<i>n </i><code>h and</code> ] [<i>n </i><code>^H</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move left <i>n</i> characters. </p>
  </dd>
 <dt> [<i>n </i><code>l and</code> ] [<i>n </i><code>Aq </code>space ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move right <i>n</i> characters. </p>
  </dd>
 <dt><code>0</code></dt>
@@ -1719,95 +1719,95 @@ sys 0.00
 <dd> <p> Move to the first non-whitespace character. </p>
  </dd>
 <dt> [<i>n </i><code>|</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move to column <i>n</i> </p>
  </dd>
 <dt><code>$</code></dt>
 <dd> <p> Move to the last character. </p>
  </dd>
 <dt> [<i>n </i><code>b</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move back <i>n</i> words. </p>
  </dd>
 <dt> [<i>n </i><code>B</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move back <i>n</i> big-words. </p>
  </dd>
 <dt> [<i>n </i><code>e</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move forward to the end of the word, <i>n</i> times. </p>
  </dd>
 <dt> [<i>n </i><code>E</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move forward to the end of the big-word, <i>n</i> times. </p>
  </dd>
 <dt> [<i>n </i><code>w</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move forward <i>n</i> words. </p>
  </dd>
 <dt> [<i>n </i><code>W</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move forward <i>n</i> big-words. </p>
  </dd>
 <dt><code>%</code></dt>
 <dd> <p> Find match. The editor looks forward for the nearest parenthesis, bracket, or brace and then moves the cursor to the matching parenthesis, bracket, or brace. </p>
  </dd>
 <dt> [<i>n </i><code>f </code><i>c</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move forward to the <i>n </i><code>th</code> occurrence of the character <i>c</i> </p>
  </dd>
 <dt> [<i>n </i><code>F </code><i>c</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move backward to the <i>n </i><code>th</code> occurrence of the character <i>c</i> </p>
  </dd>
 <dt> [<i>n </i><code>t </code><i>c</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move forward to just before the <i>n </i><code>th</code> occurrence of the character <i>c</i> </p>
  </dd>
 <dt> [<i>n </i><code>T </code><i>c</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move backward to just before the <i>n </i><code>th</code> occurrence of the character <i>c</i> </p>
  </dd>
 <dt> [<i>n </i><code>;</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Repeats the last <code>f , F , t</code> or <code>T</code> command. </p>
  </dd>
 <dt> [<i>n </i><code>,</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Repeats the last <code>f , F , t</code> or <code>T</code> command, but moves in the opposite direction. </p>
  </dd></dl>
 <p> Inter-line movement commands: </p>
 <dl>
 <dt> [<i>n </i><code>j</code> ] [<i>n </i><code>+</code> ] <code>and</code> [<i>n </i><code>^N</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move to the <i>n </i><code>th</code> next line in the history. </p>
  </dd>
 <dt> [<i>n </i><code>k</code> ] [<i>n </i><code>-</code> ] <code>and</code> [<i>n </i><code>^P</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move to the <i>n </i><code>th</code> previous line in the history. </p>
  </dd>
 <dt> [<i>n </i><code>G</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Move to line <i>n</i> in the history; if <i>n</i> is not specified, the number of the first remembered line is used. </p>
  </dd>
 <dt> [<i>n </i><code>g</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Like <code>G</code> except if <i>n</i> is not specified, it goes to the most recent remembered line. </p>
  </dd>
 <dt> [<i>n </i><code>/ </code><i>string</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Search backward through the history for the <i>n </i><code>th</code> line containing <i>string</i> if <i>string</i> starts with `^&#8216; , the remainder of the string must appear at the start of the history line for it to match. </p>
  </dd>
 <dt> [<i>n </i><code>? </code><i>string</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Same as <code>/</code> except it searches forward through the history. </p>
  </dd>
 <dt> [<i>n </i><code>n</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Search for the <i>n </i><code>th</code> occurrence of the last search string; the direction of the search is the same as the last search. </p>
  </dd>
 <dt> [<i>n </i><code>N</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Search for the <i>n </i><code>th</code> occurrence of the last search string; the direction of the search is the opposite of the last search. </p>
  </dd>
 <dt><i>ANSI-CurUp </i>Take the characters from the beginning of the line to the current </dt>
@@ -1816,75 +1816,75 @@ sys 0.00
 <p> Edit commands </p>
 <dl>
 <dt> [<i>n </i><code>a</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Append text <i>n</i> times; goes into insert mode just after the current position. The append is only replicated if command mode is re-entered i.e. Aq esc is used. </p>
  </dd>
 <dt> [<i>n </i><code>A</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Same as <code>a</code> except it appends at the end of the line. </p>
  </dd>
 <dt> [<i>n </i><code>i</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Insert text <i>n</i> times; goes into insert mode at the current position. The insertion is only replicated if command mode is re-entered i.e. Aq esc is used. </p>
  </dd>
 <dt> [<i>n </i><code>I</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Same as <code>i</code> except the insertion is done just before the first non-blank character. </p>
  </dd>
 <dt> [<i>n </i><code>s</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Substitute the next <i>n</i> characters (i.e. delete the characters and go into insert mode). </p>
  </dd>
 <dt><code>S</code></dt>
 <dd> <p> Substitute whole line. All characters from the first non-blank character to the end of the line are deleted and insert mode is entered. </p>
  </dd>
 <dt> [<i>n </i><code>c </code><i>move-cmd</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Change from the current position to the position resulting from <i>n move-cmd </i><code>s</code> (i.e. delete the indicated region and go into insert mode); if <i>move-cmd</i> is <code>c</code> the line starting from the first non-blank character is changed. </p>
  </dd>
 <dt><code>C</code></dt>
 <dd> <p> Change from the current position to the end of the line (i.e. delete to the end of the line and go into insert mode). </p>
  </dd>
 <dt> [<i>n </i><code>x</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Delete the next <i>n</i> characters. </p>
  </dd>
 <dt> [<i>n </i><code>X</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Delete the previous <i>n</i> characters. </p>
  </dd>
 <dt><code>D</code></dt>
 <dd> <p> Delete to the end of the line. </p>
  </dd>
 <dt> [<i>n </i><code>d </code><i>move-cmd</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Delete from the current position to the position resulting from <i>n move-cmd </i><code>s</code> <i>move-cmd</i> is a movement command (see above) or <code>d</code> in which case the current line is deleted. </p>
  </dd>
 <dt> [<i>n </i><code>r </code><i>c</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Replace the next <i>n</i> characters with the character <i>c</i> </p>
  </dd>
 <dt> [<i>n </i><code>R</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Replace. Enter insert mode but overwrite existing characters instead of inserting before existing characters. The replacement is repeated <i>n</i> times. </p>
  </dd>
 <dt> [<i>n </i><code>~</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Change the case of the next <i>n</i> characters. </p>
  </dd>
 <dt> [<i>n </i><code>y </code><i>move-cmd</i> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Yank from the current position to the position resulting from <i>n move-cmd </i><code>s</code> into the yank buffer; if <i>move-cmd</i> is <code>y</code> the whole line is yanked. </p>
  </dd>
 <dt><code>Y</code></dt>
 <dd> <p> Yank from the current position to the end of the line. </p>
  </dd>
 <dt> [<i>n </i><code>p</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Paste the contents of the yank buffer just after the current position, <i>n</i> times. </p>
  </dd>
 <dt> [<i>n </i><code>P</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Same as <code>p</code> except the buffer is pasted at the current position. </p>
  </dd></dl>
 <p> Miscellaneous vi commands </p>
@@ -1896,7 +1896,7 @@ sys 0.00
 <dd> <p> Redraw the current line. </p>
  </dd>
 <dt> [<i>n </i><code>.</code> ] </dt>
-<dd>  </dd>
+
 <dd> <p> Redo the last edit command <i>n</i> times. </p>
  </dd>
 <dt><code>u</code></dt>
@@ -1931,16 +1931,16 @@ sys 0.00
 <p> <a rel="nofollow" href="http://docsrv.sco.com:507/en/man/html.C/sh.C.html">http://docsrv.sco.com:507/en/man/html.C/sh.C.html</a> </p>
 <p> <a rel="nofollow" href="https://www.mirbsd.org/ksh-chan.htm">https://www.mirbsd.org/ksh-chan.htm</a> </p>
 <dl>
-<dd> <p> Morris Bolsky <i>&quot;The KornShell Command and Programming Language&quot;</i> 1989 &quot;xvi&nbsp;<wbr>+&nbsp;<wbr>356 pages&quot; &quot;ISBN 978-0-13-516972-8 (0-13-516972-0)&quot; </p>
+<dd> <p> Morris Bolsky <i>&quot;The KornShell Command and Programming Language&quot;</i> 1989 &quot;xvi&nbsp;+&nbsp;356 pages&quot; &quot;ISBN 978-0-13-516972-8 (0-13-516972-0)&quot; </p>
  </dd></dl>
 <dl>
-<dd> <p> Morris I. Bolsky David G. Korn <i>&quot;The New KornShell Command and Programming Language (2nd Edition)&quot;</i> 1995 &quot;xvi&nbsp;<wbr>+&nbsp;<wbr>400 pages&quot; &quot;ISBN 978-0-13-182700-4 (0-13-182700-6)&quot; </p>
+<dd> <p> Morris I. Bolsky David G. Korn <i>&quot;The New KornShell Command and Programming Language (2nd Edition)&quot;</i> 1995 &quot;xvi&nbsp;+&nbsp;400 pages&quot; &quot;ISBN 978-0-13-182700-4 (0-13-182700-6)&quot; </p>
  </dd></dl>
 <dl>
-<dd> <p> Stephen G. Kochan Patrick H. Wood <i>&quot;\*(tNUNIX\*(sP Shell Programming&quot;</i> &quot;Revised Edition&quot; 1990 &quot;xi&nbsp;<wbr>+&nbsp;<wbr>490 pages&quot; &quot;ISBN 978-0-672-48448-3 (0-672-48448-X)&quot; </p>
+<dd> <p> Stephen G. Kochan Patrick H. Wood <i>&quot;\*(tNUNIX\*(sP Shell Programming&quot;</i> &quot;Revised Edition&quot; 1990 &quot;xi&nbsp;+&nbsp;490 pages&quot; &quot;ISBN 978-0-672-48448-3 (0-672-48448-X)&quot; </p>
  </dd></dl>
 <dl>
-<dd> <p> &quot;IEEE Inc.&quot; <i>&quot;\*(tNIEEE\*(sP Standard for Information Technology --- Portable Operating System Interface (POSIX)&quot;</i> &quot;Part 2: Shell and Utilities&quot; 1993 &quot;xvii&nbsp;<wbr>+&nbsp;<wbr>1195 pages&quot; &quot;ISBN 978-1-55937-255-8 (1-55937-255-9)&quot; </p>
+<dd> <p> &quot;IEEE Inc.&quot; <i>&quot;\*(tNIEEE\*(sP Standard for Information Technology --- Portable Operating System Interface (POSIX)&quot;</i> &quot;Part 2: Shell and Utilities&quot; 1993 &quot;xvii&nbsp;+&nbsp;1195 pages&quot; &quot;ISBN 978-1-55937-255-8 (1-55937-255-9)&quot; </p>
  </dd></dl>
 <dl>
 <dd> <p> Bill Rosenblatt <i>&quot;Learning the Korn Shell&quot;</i> 1993 &quot;360 pages&quot; &quot;ISBN 978-1-56592-054-5 (1-56592-054-6)&quot; </p>
@@ -1949,7 +1949,7 @@ sys 0.00
 <dd> <p> Bill Rosenblatt Arnold Robbins <i>&quot;Learning the Korn Shell, Second Edition&quot;</i> 2002 &quot;432 pages&quot; &quot;ISBN 978-0-596-00195-7 (0-596-00195-9)&quot; </p>
  </dd></dl>
 <dl>
-<dd> <p> Barry Rosenberg <i>&quot;KornShell Programming Tutorial&quot;</i> 1991 &quot;xxi&nbsp;<wbr>+&nbsp;<wbr>324 pages&quot; &quot;ISBN 978-0-201-56324-5 (0-201-56324-X)&quot; </p>
+<dd> <p> Barry Rosenberg <i>&quot;KornShell Programming Tutorial&quot;</i> 1991 &quot;xxi&nbsp;+&nbsp;324 pages&quot; &quot;ISBN 978-0-201-56324-5 (0-201-56324-X)&quot; </p>
  </dd></dl>
 <h2>AUTHORS</h2>
 <p> <code>The MirBSD Korn Shell</code> is developed by An Thorsten Glaser Aq tg [at] mirbsd.org and currently maintained as part of The MirOS Project. This shell is based upon the Public Domain Korn SHell. The developer of mksh recognises the efforts of the pdksh authors, who had dedicated their work into Public Domain, our users, and all contributors, such as the Debian and OpenBSD projects. See the documentation, CVS, and web site for details.  </p>

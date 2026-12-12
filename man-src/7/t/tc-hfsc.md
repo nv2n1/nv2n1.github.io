@@ -12,8 +12,7 @@ description: "tc-hfcs – Hierarchical Fair Service Curve"
 <p>HFSC (Hierarchical Fair Service Curve) is a network packet scheduling algorithm that was first presented at SIGCOMM&#8217;97. Developed as a part of ALTQ (ALTernative Queuing) on NetBSD, found its way quickly to other BSD systems, and then a few years ago became part of the linux kernel. Still, it&#8217;s not the most popular scheduling algorithm &#8211; especially if compared to HTB &#8211; and it&#8217;s not well documented for the enduser. This introduction aims to explain how HFSC works without using too much math (although some math it will be inevitable). </p>
 <p> In short HFSC aims to:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>1)</code></dt>
 <dd>guarantee precise bandwidth and delay allocation for all leaf classes (realtime criterion)</dd>
 <dt><code>2)</code></dt>
@@ -26,7 +25,7 @@ description: "tc-hfcs – Hierarchical Fair Service Curve"
 <p> Feature <code>(3)</code> is mentioned due to the nature of the problem. There may be situations where it&#8217;s either not possible to guarantee service of all curves at the same time, and/or it&#8217;s impossible to do so fairly. Both will be explained later. Note that this is mainly related to interior (aka aggregate) classes, as the leafs are already handled by <code>(1)</code>. Still, it&#8217;s perfectly possible to create a leaf class without realtime service, and in such a case the caveats will naturally extend to leaf classes as well.</p>
 <h2>Abbreviations</h2>
 <p>For the remaining part of the document, we&#8217;ll use following shortcuts: </p>
-<pre><dl><dt></dt><dd>RT - realtime
+<pre><dl><dd>RT - realtime
 LS - linkshare
 UL - upperlimit
 SC - service curve
@@ -35,8 +34,7 @@ SC - service curve
 <p>To understand how HFSC works, we must first introduce a service curve. Overall, it&#8217;s a nondecreasing function of some time unit, returning the amount of service (an allowed or allocated amount of bandwidth) at some specific point in time. The purpose of it should be subconsciously obvious: if a class was allowed to transfer not less than the amount specified by its service curve, then the service curve is not violated. </p>
 <p> Still, we need more elaborate criterion than just the above (although in the most generic case it can be reduced to it). The criterion has to take two things into account:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>idling periods</dd>
 <dt>&bull;</dt>
@@ -50,8 +48,7 @@ SC - service curve
 </dl>
 <p> Here &#8216;w&#8217; denotes the amount of service received during some time period between t0 and t1. B is a set of all times, where a session becomes active after idling period (further denoted as &#8216;becoming backlogged&#8217;). For a clearer picture, imagine two situations:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>a)</code></dt>
 <dd>our session was active during two periods, with a small time gap between them</dd>
 <dt><code>b)</code></dt>
@@ -61,8 +58,7 @@ SC - service curve
 <p> If the gap is larger <code>(b)</code> &#8211; then it&#8217;s less likely to happen (unless the excess bandwidth allocated during the 1st part was really large). Still, the larger the gap &#8211; the less interesting is what happened in the past (e.g. 10 minutes ago) &#8211; what matters is the current traffic that just started. </p>
 <p> From HFSC&#8217;s perspective, more interesting is answering the following question: when should we start transferring packets, so a service curve of a class is not violated. Or rephrasing it: How much X() amount of service should a session receive by time t, so the service curve is not violated. Function X() defined as below is the basic building block of HFSC, used in: eligible, deadline, virtual-time and fit-time curves. Of course, X() is based on equation <code>(1)</code> and is defined recursively: </p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>At the 1st backlogged period beginning function X is initialized to generic service curve assigned to a class</dd>
 <dt>&bull;</dt>
@@ -73,8 +69,7 @@ SC - service curve
 <p> HFSC uses either linear, or two-piece linear service curves. In case of linear or two-piece linear convex functions (first slope &lt; second slope), min() in X&#8217;s definition reduces to the 2nd argument. But in case of two-piece concave functions, the 1st argument might quickly become lesser for some t&gt;=t0. Note, that for some backlogged period, X() is defined only from that period&#8217;s beginning. We also define X^(-1)(w) as smallest t&gt;=t0, for which X(t)~=~w. We have to define it this way, as X() is usually not an injection. </p>
 <p> The above generic X() can be one of the following:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>E()</dt>
 <dd>In realtime criterion, selects packets eligible for sending. If none are eligible, HFSC will use linkshare criterion. Eligible time &#8216;et&#8217; is calculated with reference to packets&#8217; heads ( et~=~E^(-1)(w) ). It&#8217;s based on RT service curve, <i>but in case of a convex curve, uses its 2nd slope only.</i></dd>
 <dt>D()</dt>
@@ -89,8 +84,7 @@ SC - service curve
 <p>RT criterion <i>ignores class hierarchy</i> and guarantees precise bandwidth and delay allocation. We say that a packet is eligible for sending, when the current real time is later than the eligible time of the packet. From all eligible packets, the one most suited for sending is the one with the shortest deadline time. This sounds simple, but consider the following example: </p>
 <p> Interface 10Mbit, two classes, both with two-piece linear service curves:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>1st class &#8211; 2Mbit for 100ms, then 7Mbit (convex &#8211; 1st slope &lt; 2nd slope)</dd>
 <dt>&bull;</dt>

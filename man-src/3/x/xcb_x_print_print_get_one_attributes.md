@@ -24,7 +24,7 @@ Request function
 } <code>xcb_x_print_print_get_one_attributes_reply_t</code>;</pre>
 <h3>Reply function</h3>
 <dl>
-<dd>xcb_x_print_print_get_one_attributes_reply_t *<code>xcb_x_print_print_get_one_attributes_reply</code>(xcb_connection_t&nbsp;<wbr>*<i>conn</i>, xcb_x_print_print_get_one_attributes_cookie_t&nbsp;<wbr><i>cookie</i>, xcb_generic_error_t&nbsp;<wbr>**<i>e</i>);</dd></dl>
+<dd>xcb_x_print_print_get_one_attributes_reply_t *<code>xcb_x_print_print_get_one_attributes_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_x_print_print_get_one_attributes_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);</dd></dl>
 <h3>Reply accessors</h3>
 <dl>
 <dd>xcb_x_print_string8_t *<code>xcb_x_print_print_get_one_attributes_value</code>(const xcb_x_print_print_get_one_attributes_request_t *<i>reply</i>);</dd>

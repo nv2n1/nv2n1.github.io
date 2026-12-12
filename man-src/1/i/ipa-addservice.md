@@ -21,9 +21,9 @@ description: "ipa-addservice – Add a service principal"
 <p> The hostname must resolve to a DNS A record in order to ensure that it will work with Kerberos. Use the &#8211;force flag to force the creation of a principal.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd> Force the creation of the given principal name.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Display the XML-RPC request and response for more verbose debugging output.</dd></dl>
 <h2>EXAMPLES</h2>
 <dl>

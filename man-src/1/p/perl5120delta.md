@@ -229,28 +229,28 @@ description: "perl5120delta – what is new for perl v5.12.0"
 <p> You can silence these deprecation warnings by installing the modules in question from CPAN. To install the latest version of all of them, just install <code>&quot;Task::Deprecations::5_12&quot;</code>. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>Class::ISA</dt>
-<dd>  </dd>
+
 <dt>Pod::Plainer</dt>
-<dd>  </dd>
+
 <dt>Shell</dt>
-<dd>  </dd>
+
 <dt>Switch</dt>
 <dd> <p> Switch is buggy and should be avoided. You may find Perl&#8217;s new <code>&quot;given&quot;</code>/<code>&quot;when&quot;</code> feature a suitable replacement. See ``Switch statements&#8217;&#8216; in perlsyn for more information. </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>Assignment to $[</dt>
-<dd>  </dd>
+
 <dt>Use of the attribute :locked on subroutines</dt>
-<dd>  </dd>
+
 <dt>Use of &quot;locked&quot; with the attributes pragma</dt>
-<dd>  </dd>
+
 <dt>Use of &quot;unique&quot; with the attributes pragma</dt>
-<dd>  </dd>
+
 <dt>Perl_pmflag</dt>
 <dd> <p> <code>&quot;Perl_pmflag&quot;</code> is no longer part of Perl&#8217;s public API. Calling it now generates a deprecation warning, and it will be removed in a future release. Although listed as part of the API, it was never documented, and only ever used in <i>toke.c</i>, and prior to 5.10, <i>regcomp.c</i>. In core, it has been replaced by a static function. </p>
  </dd>
@@ -863,7 +863,7 @@ description: "perl5120delta – what is new for perl v5.12.0"
 <p> Two flag bits are currently supported. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <code>&quot;SVf_UTF8&quot;</code> will call <code>&quot;SvUTF8_on()&quot;</code> for you. (Note that this does not convert a sequence of ISO 8859-1 characters to UTF-8). A wrapper, <code>&quot;newSVpvn_utf8()&quot;</code> is available for this. </p>
@@ -1057,7 +1057,7 @@ description: "perl5120delta – what is new for perl v5.12.0"
 <dd> <p> Perl 5.12 provides a number of new diagnostic messages to help you write better code. See perldiag for details of these new messages. </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <code>&quot;Bad plugin affecting keyword &#8216;%s&#8217;&quot;</code> </p>
@@ -1124,7 +1124,7 @@ description: "perl5120delta – what is new for perl v5.12.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h3>Changed Diagnostics</h3>
 <p> A number of existing diagnostic messages have been improved or corrected: </p>
@@ -1134,12 +1134,12 @@ description: "perl5120delta – what is new for perl v5.12.0"
 <p> The two warnings: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&quot;Illegal character in prototype for %s : %s&quot;</dt>
-<dd>  </dd>
+
 <dt>&quot;Prototype after &#8216;%c&#8217; for %s : %s&quot;</dt>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <dl>
 <dd> <p> have been moved from the <code>&quot;syntax&quot;</code> top-level warnings category into a new first-level category, <code>&quot;illegalproto&quot;</code>. These two warnings are currently the only ones emitted during parsing of an invalid/illegal prototype, so one can now use </p>
@@ -1472,17 +1472,17 @@ description: "perl5120delta – what is new for perl v5.12.0"
 <h3>Discontinued Platforms</h3>
 <dl>
 <dt>Domain/OS</dt>
-<dd>  </dd>
+
 <dt>MiNT</dt>
-<dd>  </dd>
+
 <dt>Tenon MachTen</dt>
-<dd>  </dd></dl>
+</dl>
 <h3>Updated Platforms</h3>
 <dl>
 <dt>AIX</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Removed <i>libbsd</i> for AIX 5L and 6.1. Only <code>&quot;flock()&quot;</code> was used from <i>libbsd</i>. </p>
@@ -1495,11 +1495,11 @@ description: "perl5120delta – what is new for perl v5.12.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>Cygwin</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Perl now supports IPv6 on Cygwin 1.7 and newer. </p>
@@ -1509,11 +1509,11 @@ description: "perl5120delta – what is new for perl v5.12.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>Darwin (Mac OS X)</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Skip testing the be_BY.CP1131 locale on Darwin 10 (Mac OS X 10.6), as it&#8217;s still buggy. </p>
@@ -1523,55 +1523,55 @@ description: "perl5120delta – what is new for perl v5.12.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>DragonFly BSD</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Fix thread library selection [perl #69686] </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>FreeBSD</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> The hints files now identify the correct threading libraries on FreeBSD 7 and later. </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>Irix</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> We now work around a bizarre preprocessor bug in the Irix 6.5 compiler: <code>&quot;cc -E -&quot;</code> unfortunately goes into K&amp;R mode, but <code>&quot;cc -E file.c&quot;</code> doesn&#8217;t. </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>NetBSD</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Hints now supports versions 5.*. </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>OpenVMS</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> <code>&quot;-UDEBUGGING&quot;</code> is now the default on VMS. </p>
@@ -1597,33 +1597,33 @@ description: "perl5120delta – what is new for perl v5.12.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>Stratus VOS</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Various changes from Stratus have been merged in. </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>Symbian</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> There is now support for Symbian S60 3.2 SDK and S60 5.0 SDK. </p>
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>Windows</dt>
-<dd>  </dd>
+
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Perl 5.12 supports Windows 2000 and later. The supporting code for legacy versions of Windows is still included, but will be removed during the next development cycle. </p>
@@ -1665,7 +1665,7 @@ description: "perl5120delta – what is new for perl v5.12.0"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 </dl>
 <h2>Known Problems</h2>
 <p> This is a list of some significant unfixed bugs, which are regressions from either 5.10.x or 5.8.x. </p>

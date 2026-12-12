@@ -236,65 +236,38 @@ description: "sudo_logsrv.proto – Sudo log server protocol"
 <p> The following <i>InfoMessage</i> entries are required:</p>
 <dl>
 <dt><code>Key Ta </code><code>Type Ta </code><code>Description</code></dt>
-<dd>
-</dd><dt><code>command Ta </code>string Ta command that was submitted</dt>
-<dd>
-</dd><dt><code>runuser Ta </code>string Ta name of user the command was run as</dt>
-<dd>
-</dd><dt><code>submithost Ta </code>string Ta name of host the command was submitted on</dt>
-<dd>
-</dd><dt><code>submituser Ta </code>string Ta name of user submitting the command</dt>
-<dd></dd></dl>
+<dt><code>command Ta </code>string Ta command that was submitted</dt>
+<dt><code>runuser Ta </code>string Ta name of user the command was run as</dt>
+<dt><code>submithost Ta </code>string Ta name of host the command was submitted on</dt>
+<dt><code>submituser Ta </code>string Ta name of user submitting the command</dt>
+</dl>
 <p> The following <i>InfoMessage</i> entries are recognized, but not required:</p>
 <dl>
 <dt><code>Key Ta </code><code>Type Ta </code><code>Description</code></dt>
-<dd>
-</dd><dt><code>clientargv Ta </code>StringList Ta client&#8217;s original argument vector</dt>
-<dd>
-</dd><dt><code>clientpid Ta </code>int64 Ta client&#8217;s process ID</dt>
-<dd>
-</dd><dt><code>clientppid Ta </code>int64 Ta client&#8217;s parent process ID</dt>
-<dd>
-</dd><dt><code>clientsid Ta </code>int64 Ta client&#8217;s terminal session ID</dt>
-<dd>
-</dd><dt><code>columns Ta </code>int64 Ta number of columns in the terminal</dt>
-<dd>
-</dd><dt><code>lines Ta </code>int64 Ta number of lines in the terminal</dt>
-<dd>
-</dd><dt><code>runargv Ta </code>StringList Ta argument vector of command to run</dt>
-<dd>
-</dd><dt><code>runchroot Ta </code>string Ta root directory of command to run</dt>
-<dd>
-</dd><dt><code>runcwd Ta </code>string Ta running command&#8217;s working directory</dt>
-<dd>
-</dd><dt><code>runenv Ta </code>StringList Ta the running command&#8217;s environment</dt>
-<dd>
-</dd><dt><code>rungid Ta </code>int64 Ta primary group-ID of the command</dt>
-<dd>
-</dd><dt><code>rungids Ta </code>NumberList Ta supplementary group-IDs for the command</dt>
-<dd>
-</dd><dt><code>rungroup Ta </code>string Ta primary group name of the command</dt>
-<dd>
-</dd><dt><code>rungroups Ta </code>StringList Ta supplementary group names for the command</dt>
-<dd>
-</dd><dt><code>runuid Ta </code>int64 Ta run user&#8217;s user-ID</dt>
-<dd>
-</dd><dt><code>submitcwd Ta </code>string Ta submit user&#8217;s current working directory</dt>
-<dd>
-</dd><dt><code>submitenv Ta </code>StringList Ta the submit user&#8217;s environment</dt>
-<dd>
-</dd><dt><code>submitgid Ta </code>int64 Ta submit user&#8217;s primary group-ID</dt>
-<dd>
-</dd><dt><code>submitgids Ta </code>NumberList Ta submit user&#8217;s supplementary group-IDs</dt>
+<dt><code>clientargv Ta </code>StringList Ta client&#8217;s original argument vector</dt>
+<dt><code>clientpid Ta </code>int64 Ta client&#8217;s process ID</dt>
+<dt><code>clientppid Ta </code>int64 Ta client&#8217;s parent process ID</dt>
+<dt><code>clientsid Ta </code>int64 Ta client&#8217;s terminal session ID</dt>
+<dt><code>columns Ta </code>int64 Ta number of columns in the terminal</dt>
+<dt><code>lines Ta </code>int64 Ta number of lines in the terminal</dt>
+<dt><code>runargv Ta </code>StringList Ta argument vector of command to run</dt>
+<dt><code>runchroot Ta </code>string Ta root directory of command to run</dt>
+<dt><code>runcwd Ta </code>string Ta running command&#8217;s working directory</dt>
+<dt><code>runenv Ta </code>StringList Ta the running command&#8217;s environment</dt>
+<dt><code>rungid Ta </code>int64 Ta primary group-ID of the command</dt>
+<dt><code>rungids Ta </code>NumberList Ta supplementary group-IDs for the command</dt>
+<dt><code>rungroup Ta </code>string Ta primary group name of the command</dt>
+<dt><code>rungroups Ta </code>StringList Ta supplementary group names for the command</dt>
+<dt><code>runuid Ta </code>int64 Ta run user&#8217;s user-ID</dt>
+<dt><code>submitcwd Ta </code>string Ta submit user&#8217;s current working directory</dt>
+<dt><code>submitenv Ta </code>StringList Ta the submit user&#8217;s environment</dt>
+<dt><code>submitgid Ta </code>int64 Ta submit user&#8217;s primary group-ID</dt>
+<dt><code>submitgids Ta </code>NumberList Ta submit user&#8217;s supplementary group-IDs</dt>
 <dt><code>submitgroup Ta </code>string Ta submitting user&#8217;s primary group name</dt>
-<dd>
-</dd><dd>
-</dd><dt><code>submitgroups Ta </code>StringList Ta submit user&#8217;s supplementary group names</dt>
-<dd>
-</dd><dt><code>submituid Ta </code>int64 Ta submit user&#8217;s user-ID</dt>
-<dd>
-</dd><dt><code>ttyname Ta </code>string Ta the terminal the command was submitted from</dt>
-<dd></dd></dl>
+<dt><code>submitgroups Ta </code>StringList Ta submit user&#8217;s supplementary group names</dt>
+<dt><code>submituid Ta </code>int64 Ta submit user&#8217;s user-ID</dt>
+<dt><code>ttyname Ta </code>string Ta the terminal the command was submitted from</dt>
+</dl>
 <p> The server must accept other variables not listed above but may ignore them.</p>
 <h2>Examples</h2>
 <p>The Protocol Buffers description of the log server protocol is included in full below. Note that this uses the newer &#8220;proto3&#8221; syntax. </p>

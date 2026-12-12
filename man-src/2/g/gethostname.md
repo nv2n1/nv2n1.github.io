@@ -16,8 +16,7 @@ description: "gethostname, sethostname – get/set hostname"
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
 <p> <code>gethostname</code>():</p>
 <dl>
-<dt>
-</dt><dd> Since glibc 2.12: _BSD_SOURCE || _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
+<dd> Since glibc 2.12: _BSD_SOURCE || _XOPEN_SOURCE&nbsp;&gt;=&nbsp;500<br/>
  || /* Since glibc 2.12: */ _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;200112L</dd></dl>
 <p> <code>sethostname</code>(): </p>
 <pre><code>

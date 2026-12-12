@@ -21,17 +21,17 @@ description: "pq2-rm – Remove one or more datasets from a dataset meta-reposit
 <dd> Datasets to be removed; the &#8216;*&#8217; wild card in the items (in such a case the full string, as shown by pq2-ls, should be given, e.g. &#8216;/default/ganis/h1-set5*&#8217;.</dd></dl>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Display help information.</dd>
-<dt><code>-k</code>, <code>&#8211;keep</code></dt>
+<dt><code>-k</code>, <code>--keep</code></dt>
 <dd> Keep the temporary files created during the analysis under $TMPDIR</dd>
 <dt><code>-v</code></dt>
 <dd> Verbose mode</dd>
-<dt><code>-d</code> &lt;<i>dataset</i>&gt;, <code>&#8211;dataset</code>=&lt;<i>dataset</i>&gt;</dt>
+<dt><code>-d</code> &lt;<i>dataset</i>&gt;, <code>--dataset</code>=&lt;<i>dataset</i>&gt;</dt>
 <dd> Alternative way to define the datasets to be removed.</dd>
-<dt><code>-u</code> &lt;<i>serverurl</i>&gt;, <code>&#8211;url</code>=&lt;<i>serverurl</i>&gt;</dt>
+<dt><code>-u</code> &lt;<i>serverurl</i>&gt;, <code>--url</code>=&lt;<i>serverurl</i>&gt;</dt>
 <dd> URL of the PROOF master or data server providing the information; for data servers, it must include the directory. Can also be specified via the environment variables PQ2PROOFURL or PQ2DSSRVURL (see ENVIRONMENT VARIABLES).&quot;</dd>
-<dt><code>-t</code> &lt;<i>dir</i>&gt;, <code>&#8211;tmpdir</code>=&lt;<i>dir</i>&gt;</dt>
+<dt><code>-t</code> &lt;<i>dir</i>&gt;, <code>--tmpdir</code>=&lt;<i>dir</i>&gt;</dt>
 <dd> Directory for temporary files; defualt is /tmp/&lt;username&gt;.</dd></dl>
 <h2>ENVIRONMENT VARIABLES</h2>
 <p> See <i>setup-pq2</i>(1).</p>

@@ -4,6 +4,7 @@ name: "xstandards"
 section: "7"
 letter: "x"
 url: "/docs/linux/man/7-xstandards/"
+description: "XStandards - X Window System Standards and Specifications"
 ---
 
 XStandards - X Window System Standards and Specifications

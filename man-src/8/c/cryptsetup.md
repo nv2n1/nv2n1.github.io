@@ -92,7 +92,7 @@ description: "cryptsetup – manage plain dm-crypt and LUKS encrypted volumes"
 <p> LUKS2 is a new version of header format that allows additional extensions like different PBKDF algorithm or authenticated encryption. You can format device with LUKS2 header if you specify <i>&#8211;type luks2</i> in <i>luksFormat</i> command. For activation, the format is already recognized automatically. </p>
 <p> Each passphrase, also called a <code>key</code> in this document, is associated with one of 8 key-slots. Key operations that do not specify a slot affect the first slot that matches the supplied passphrase or the first empty slot if a new passphrase is added. </p>
 <p> The <code>&lt;device&gt;</code> parameter can also be specified by a LUKS UUID in the format UUID=&lt;uuid&gt;. Translation to real device name uses symlinks in /dev/disk/by-uuid directory. </p>
-<p> To specify a detached header, the <code>&#8211;header</code> parameter can be used in all LUKS commands and always takes precedence over the positional <code>&lt;device&gt;</code> parameter. </p>
+<p> To specify a detached header, the <code>--header</code> parameter can be used in all LUKS commands and always takes precedence over the positional <code>&lt;device&gt;</code> parameter. </p>
 <p> The following are valid LUKS actions: </p>
 <p> <i>luksFormat</i> &lt;device&gt; [&lt;key file&gt;]</p>
 <dl>
@@ -191,7 +191,7 @@ description: "cryptsetup – manage plain dm-crypt and LUKS encrypted volumes"
 <dl>
 <dd>Converts the device between LUKS1 and LUKS2 format (if possible). The conversion will not be performed if there is an additional LUKS2 feature or LUKS1 has unsupported header size. </dd>
 <p> Conversion (both directions) must be performed on inactive device. There must not be active dm-crypt mapping established for LUKS header requested for conversion. </p>
-<p> <code>&#8211;type</code> option is mandatory with following accepted values: <i>luks1</i> or <i>luks2</i>. </p>
+<p> <code>--type</code> option is mandatory with following accepted values: <i>luks1</i> or <i>luks2</i>. </p>
 <p> <code>WARNING:</code> The <i>convert</i> action can destroy the LUKS header in the case of a crash during conversion or if a media error occurs. Always create a header backup before performing this operation! </p>
 <p> <code>&lt;options&gt;</code> can be [&#8211;header, &#8211;type].</dl>
 <p> <i>config</i> &lt;device&gt;</p>
@@ -211,27 +211,27 @@ description: "cryptsetup – manage plain dm-crypt and LUKS encrypted volumes"
 <p> <code>WARNING:</code> The loop-AES extension cannot use the direct input of key file on real terminal because the keys are separated by end-of-line and only part of the multi-key file would be read.<br/>
  If you need it in script, just use the pipe redirection:<br/>
  echo $keyfile | cryptsetup loopaesOpen &#8211;key-file=- &lt;device&gt; &lt;name&gt; </p>
-<p> Use <code>&#8211;keyfile-size</code> to specify the proper key length if needed. </p>
-<p> Use <code>&#8211;offset</code> to specify device offset. Note that the units need to be specified in number of 512 byte sectors. </p>
-<p> Use <code>&#8211;skip</code> to specify the IV offset. If the original device used an offset and but did not use it in IV sector calculations, you have to explicitly use <code>&#8211;skip 0</code> in addition to the offset parameter. </p>
-<p> Use <code>&#8211;hash</code> to override the default hash function for passphrase hashing (otherwise it is detected according to key size). </p>
+<p> Use <code>--keyfile-size</code> to specify the proper key length if needed. </p>
+<p> Use <code>--offset</code> to specify device offset. Note that the units need to be specified in number of 512 byte sectors. </p>
+<p> Use <code>--skip</code> to specify the IV offset. If the original device used an offset and but did not use it in IV sector calculations, you have to explicitly use <code>--skip 0</code> in addition to the offset parameter. </p>
+<p> Use <code>--hash</code> to override the default hash function for passphrase hashing (otherwise it is detected according to key size). </p>
 <p> <code>&lt;options&gt;</code> can be [&#8211;key-file, &#8211;key-size, &#8211;offset, &#8211;skip, &#8211;hash, &#8211;readonly, &#8211;allow-discards, &#8211;refresh].</dl>
 <p> See also section 7 of the FAQ and <code><a rel="nofollow" href="http://loop-aes.sourceforge.net">http://loop-aes.sourceforge.net</a></code> for more information regarding loop-AES.</p>
 <h2>TCRYPT (TrueCrypt-compatible and VeraCrypt) EXTENSION</h2>
-<p>cryptsetup supports mapping of TrueCrypt, tcplay or VeraCrypt (with <code>&#8211;veracrypt</code> option) encrypted partition using a native Linux kernel API. Header formatting and TCRYPT header change is not supported, cryptsetup never changes TCRYPT header on-device. </p>
+<p>cryptsetup supports mapping of TrueCrypt, tcplay or VeraCrypt (with <code>--veracrypt</code> option) encrypted partition using a native Linux kernel API. Header formatting and TCRYPT header change is not supported, cryptsetup never changes TCRYPT header on-device. </p>
 <p> TCRYPT extension requires kernel userspace crypto API to be available (introduced in Linux kernel 2.6.38). If you are configuring kernel yourself, enable &quot;User-space interface for symmetric key cipher algorithms&quot; in &quot;Cryptographic API&quot; section (CRYPTO_USER_API_SKCIPHER .config option). </p>
 <p> Because TCRYPT header is encrypted, you have to always provide valid passphrase and keyfiles. </p>
 <p> Cryptsetup should recognize all header variants, except legacy cipher chains using LRW encryption mode with 64 bits encryption block (namely Blowfish in LRW mode is not recognized, this is limitation of kernel crypto API). </p>
-<p> To recognize a VeraCrypt device use the <code>&#8211;veracrypt</code> option. VeraCrypt is just extension of TrueCrypt header with increased iteration count so unlocking can take quite a lot of time (in comparison with TCRYPT device). </p>
-<p> To open a VeraCrypt device with a custom Personal Iteration Multiplier (PIM) value, <code>additionally to &#8211;veracrypt </code> use either the <code>&#8211;veracrypt-pim=&lt;PIM&gt;</code> option to directly specify the PIM on the command- line or use <code>&#8211;veracrypt-query-pim</code> to be prompted for the PIM. </p>
+<p> To recognize a VeraCrypt device use the <code>--veracrypt</code> option. VeraCrypt is just extension of TrueCrypt header with increased iteration count so unlocking can take quite a lot of time (in comparison with TCRYPT device). </p>
+<p> To open a VeraCrypt device with a custom Personal Iteration Multiplier (PIM) value, <code>additionally to --veracrypt </code> use either the <code>--veracrypt-pim=&lt;PIM&gt;</code> option to directly specify the PIM on the command- line or use <code>--veracrypt-query-pim</code> to be prompted for the PIM. </p>
 <p> The PIM value affects the number of iterations applied during key derivation. Please refer to <code><a rel="nofollow" href="https://www.veracrypt.fr/en/Personal%20Iterations%20Multiplier%20%28PIM%29.html">https://www.veracrypt.fr/en/Personal%20Iterations%20Multiplier%20%28PIM%29.html</a></code> for more detailed information. </p>
 <p> <code>NOTE:</code> Activation with <code>tcryptOpen</code> is supported only for cipher chains using LRW or XTS encryption modes. </p>
 <p> The <code>tcryptDump</code> command should work for all recognized TCRYPT devices and doesn&#8217;t require superuser privilege. </p>
-<p> To map system device (device with boot loader where the whole encrypted system resides) use <code>&#8211;tcrypt-system</code> option. You can use partition device as the parameter (parameter must be real partition device, not an image in a file), then only this partition is mapped. </p>
+<p> To map system device (device with boot loader where the whole encrypted system resides) use <code>--tcrypt-system</code> option. You can use partition device as the parameter (parameter must be real partition device, not an image in a file), then only this partition is mapped. </p>
 <p> If you have the whole TCRYPT device as a file image and you want to map multiple partition encrypted with system encryption, please create loopback mapping with partitions first (<code>losetup -P</code>, see <a href="/docs/linux/man/8-losetup/">losetup</a>(8) man page for more info), and use loop partition as the device parameter. </p>
 <p> If you use the whole base device as a parameter, one device for the whole system encryption is mapped. This mode is available only for backward compatibility with older cryptsetup versions which mapped TCRYPT system encryption using the whole device. </p>
-<p> To use hidden header (and map hidden device, if available), use <code>&#8211;tcrypt-hidden</code> option. </p>
-<p> To explicitly use backup (secondary) header, use <code>&#8211;tcrypt-backup</code> option. </p>
+<p> To use hidden header (and map hidden device, if available), use <code>--tcrypt-hidden</code> option. </p>
+<p> To explicitly use backup (secondary) header, use <code>--tcrypt-backup</code> option. </p>
 <p> <code>NOTE:</code> There is no protection for a hidden volume if the outer volume is mounted. The reason is that if there were any protection, it would require some metadata describing what to protect in the outer volume and the hidden volume would become detectable. </p>
 <p> <i>open</i> &#8211;type tcrypt &lt;device&gt; &lt;name&gt;<br/>
  <i>tcryptOpen</i> &lt;device&gt; &lt;name&gt; (<code>old syntax</code>)</p>
@@ -239,7 +239,7 @@ description: "cryptsetup – manage plain dm-crypt and LUKS encrypted volumes"
 <dd>Opens the TCRYPT (a TrueCrypt-compatible) &lt;device&gt; and sets up a mapping &lt;name&gt;. </dd>
 <p> <code>&lt;options&gt;</code> can be [&#8211;key-file, &#8211;tcrypt-hidden, &#8211;tcrypt-system, &#8211;tcrypt-backup, &#8211;readonly, &#8211;test-passphrase, &#8211;allow-discards, &#8211;veracrypt, &#8211;veracrypt-pim, &#8211;veracrypt-query-pim]. </p>
 <p> The keyfile parameter allows a combination of file content with the passphrase and can be repeated. Note that using keyfiles is compatible with TCRYPT and is different from LUKS keyfile logic. </p>
-<p> <code>WARNING:</code> Option <code>&#8211;allow-discards</code> cannot be combined with option <code>&#8211;tcrypt-hidden</code>. For normal mapping, it can cause the <code>destruction of hidden volume</code> (hidden volume appears as unused space for outer volume so this space can be discarded). </p>
+<p> <code>WARNING:</code> Option <code>--allow-discards</code> cannot be combined with option <code>--tcrypt-hidden</code>. For normal mapping, it can cause the <code>destruction of hidden volume</code> (hidden volume appears as unused space for outer volume so this space can be discarded). </p>
 </dl>
 <p> <i>tcryptDump</i> &lt;device&gt;</p>
 <dl>
@@ -258,91 +258,90 @@ description: "cryptsetup – manage plain dm-crypt and LUKS encrypted volumes"
 <p> <i>benchmark</i> &lt;options&gt;</p>
 <dl>
 <dd>Benchmarks ciphers and KDF (key derivation function). Without parameters, it tries to measure few common configurations. </dd>
-<p> To benchmark other ciphers or modes, you need to specify <code>&#8211;cipher</code> and <code>&#8211;key-size</code> options or <code>&#8211;hash</code> for KDF test. </p>
+<p> To benchmark other ciphers or modes, you need to specify <code>--cipher</code> and <code>--key-size</code> options or <code>--hash</code> for KDF test. </p>
 <p> <code>NOTE:</code> This benchmark is using memory only and is only informative. You cannot directly predict real storage encryption speed from it. </p>
 <p> For testing block ciphers, this benchmark requires kernel userspace crypto API to be available (introduced in Linux kernel 2.6.38). If you are configuring kernel yourself, enable &quot;User-space interface for symmetric key cipher algorithms&quot; in &quot;Cryptographic API&quot; section (CRYPTO_USER_API_SKCIPHER .config option). </p>
 <p> <code>&lt;options&gt;</code> can be [&#8211;cipher, &#8211;key-size, &#8211;hash].</dl>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;verbose, -v</code></dt>
+<dt><code>--verbose, -v</code></dt>
 <dd>Print more information on command execution.</dd>
-<dt><code>&#8211;debug or &#8211;debug-json</code></dt>
+<dt><code>--debug or --debug-json</code></dt>
 <dd>Run in debug mode with full diagnostic logs. Debug output lines are always prefixed by &#8216;#&#8217;. If &#8211;debug-json is used, additional LUKS2 JSON data structures are printed.</dd>
-<dt><code>&#8211;type &lt;device-type&gt;</code></dt>
+<dt><code>--type &lt;device-type&gt;</code></dt>
 <dd>Specifies required device type, for more info read <i>BASIC COMMANDS</i> section.</dd>
-<dt><code>&#8211;hash, -h </code><i>&lt;hash-spec&gt;</i></dt>
+<dt><code>--hash, -h </code><i>&lt;hash-spec&gt;</i></dt>
 <dd>Specifies the passphrase hash for <i>open</i> (for plain and loopaes device types). </dd>
 <p> Specifies the hash used in the LUKS key setup scheme and volume key digest for <i>luksFormat</i>. The specified hash is used as hash-parameter for PBKDF2 and for the AF splitter. </p>
 <p> The specified hash name is passed to the compiled-in crypto backend. Different backends may support different hashes. For <i>luksFormat</i>, the hash algorithm must provide at least 160 bits of output, which excludes, e.g., MD5. Do not use a non-crypto hash like <code>&quot;crc32&quot;</code> as this breaks security. </p>
 <p> Values compatible with old version of cryptsetup are <code>&quot;ripemd160&quot;</code> for <i>open &#8211;type plain</i> and <code>&quot;sha1&quot;</code> for <i>luksFormat</i>. </p>
 <p> Use <i>cryptsetup &#8211;help</i> to show the defaults.</p>
-<dt><code>&#8211;cipher, -c </code><i>&lt;cipher-spec&gt;</i></dt>
+<dt><code>--cipher, -c </code><i>&lt;cipher-spec&gt;</i></dt>
 <dd>Set the cipher specification string. </dd>
 <p> <i>cryptsetup &#8211;help</i> shows the compiled-in defaults. The current default in the distributed sources is &quot;aes-cbc-essiv:sha256&quot; for plain dm-crypt and &quot;aes-xts-plain64&quot; for LUKS. </p>
 <p> If a hash is part of the cipher specification, then it is used as part of the IV generation. For example, ESSIV needs a hash function, while &quot;plain64&quot; does not and hence none is specified. </p>
 <p> For XTS mode you can optionally set a key size of 512 bits with the -s option. Key size for XTS mode is twice that for other modes for the same security level. </p>
 <p> XTS mode requires kernel 2.6.24 or later and plain64 requires kernel 2.6.33 or later. More information can be found in the FAQ.</p>
-<dt><code>&#8211;verify-passphrase, -y</code></dt>
+<dt><code>--verify-passphrase, -y</code></dt>
 <dd>When interactively asking for a passphrase, ask for it twice and complain if both inputs do not match. Advised when creating a regular mapping for the first time, or when running <i>luksFormat</i>. Ignored on input from file or stdin.</dd>
-<dt><code>&#8211;key-file, -d </code><i>name</i></dt>
+<dt><code>--key-file, -d </code><i>name</i></dt>
 <dd>Read the passphrase from file. </dd>
 <p> If the name given is &quot;-&quot;, then the passphrase will be read from stdin. In this case, reading will not stop at newline characters. </p>
 <p> With LUKS, passphrases supplied via &#8211;key-file are always the existing passphrases requested by a command, except in the case of <i>luksFormat</i> where &#8211;key-file is equivalent to the positional key file argument. </p>
 <p> If you want to set a new passphrase via key file, you have to use a positional argument to <i>luksAddKey</i>. </p>
 <p> See section <code>NOTES ON PASSPHRASE PROCESSING</code> for more information.</p>
-<dt><code>&#8211;keyfile-offset </code><i>value</i></dt>
+<dt><code>--keyfile-offset </code><i>value</i></dt>
 <dd>Skip <i>value</i> bytes at the beginning of the key file. Works with all commands that accept key files.</dd>
-<dt><code>&#8211;keyfile-size, -l </code><i>value</i></dt>
+<dt><code>--keyfile-size, -l </code><i>value</i></dt>
 <dd>Read a maximum of <i>value</i> bytes from the key file. The default is to read the whole file up to the compiled-in maximum that can be queried with &#8211;help. Supplying more data than the compiled-in maximum aborts the operation. </dd>
 <p> This option is useful to cut trailing newlines, for example. If &#8211;keyfile-offset is also given, the size count starts after the offset. Works with all commands that accept key files.</p>
-<dt><code>&#8211;new-keyfile-offset </code><i>value</i></dt>
+<dt><code>--new-keyfile-offset </code><i>value</i></dt>
 <dd>Skip <i>value</i> bytes at the start when adding a new passphrase from key file with <i>luksAddKey</i>.</dd>
-<dt><code>&#8211;new-keyfile-size </code><i>value</i></dt>
+<dt><code>--new-keyfile-size </code><i>value</i></dt>
 <dd>Read a maximum of <i>value</i> bytes when adding a new passphrase from key file with <i>luksAddKey</i>. The default is to read the whole file up to the compiled-in maximum length that can be queried with &#8211;help. Supplying more than the compiled in maximum aborts the operation. When &#8211;new-keyfile-offset is also given, reading starts after the offset.</dd>
-<dt><code>&#8211;master-key-file</code></dt>
+<dt><code>--master-key-file</code></dt>
 <dd>Use a master key stored in a file. </dd>
 <p> For <i>luksFormat</i> this allows creating a LUKS header with this specific master key. If the master key was taken from an existing LUKS header and all other parameters are the same, then the new header decrypts the data encrypted with the header the master key was taken from. </p>
 <p> Action <i>luksDump</i> together with &#8211;dump-master-key option: The volume (master) key is stored in a file instead of being printed out to standard output. </p>
 <p> <code>WARNING:</code> If you create your own master key, you need to make sure to do it right. Otherwise, you can end up with a low-entropy or otherwise partially predictable master key which will compromise security. </p>
 <p> For <i>luksAddKey</i> this allows adding a new passphrase without having to know an existing one. </p>
 <p> For <i>open</i> this allows one to open the LUKS device without giving a passphrase.</p>
-<dt><code>&#8211;dump-master-key</code></dt>
+<dt><code>--dump-master-key</code></dt>
 <dd>For <i>luksDump</i> this option includes the master key in the displayed information. Use with care, as the master key can be used to bypass the passphrases, see also option &#8211;master-key-file.</dd>
-<dt><code>&#8211;json-file</code></dt>
+<dt><code>--json-file</code></dt>
 <dd>Read token json from a file or write token to it. See <i>token</i> action for more information. &#8211;json-file=- reads json from standard input or writes it to standard output respectively.</dd>
-<dt><code>&#8211;use-random</code></dt>
-<dd>
-</dd><dt><code>&#8211;use-urandom</code></dt>
+<dt><code>--use-random</code></dt>
+<dt><code>--use-urandom</code></dt>
 <dd>For <i>luksFormat</i> these options define which kernel random number generator will be used to create the master key (which is a long-term key). </dd>
 <p> See <code>NOTES ON RANDOM NUMBER GENERATORS</code> for more information. Use <i>cryptsetup &#8211;help</i> to show the compiled-in default random number generator. </p>
 <p> <code>WARNING:</code> In a low-entropy situation (e.g. in an embedded system), both selections are problematic. Using /dev/urandom can lead to weak keys. Using /dev/random can block a long time, potentially forever, if not enough entropy can be harvested by the kernel.</p>
-<dt><code>&#8211;key-slot, -S &lt;0-7&gt;</code></dt>
+<dt><code>--key-slot, -S &lt;0-7&gt;</code></dt>
 <dd>For LUKS operations that add key material, this options allows you to specify which key slot is selected for the new key. This option can be used for <i>luksFormat</i>, and <i>luksAddKey</i>.<br/>
  In addition, for <i>open</i>, this option selects a specific key-slot to compare the passphrase against. If the given passphrase would only match a different key-slot, the operation fails.</dd>
-<dt><code>&#8211;key-size, -s &lt;bits&gt;</code></dt>
+<dt><code>--key-size, -s &lt;bits&gt;</code></dt>
 <dd>Sets key size in bits. The argument has to be a multiple of 8. The possible key-sizes are limited by the cipher and mode used. </dd>
 <p> See /proc/crypto for more information. Note that key-size in /proc/crypto is stated in bytes. </p>
 <p> This option can be used for <i>open &#8211;type plain</i> or <i>luksFormat</i>. All other LUKS actions will use the key-size specified in the LUKS header. Use <i>cryptsetup &#8211;help</i> to show the compiled-in defaults.</p>
-<dt><code>&#8211;size, -b &lt;number of 512 byte sectors&gt;</code></dt>
+<dt><code>--size, -b &lt;number of 512 byte sectors&gt;</code></dt>
 <dd>Set the size of the device in sectors of 512 bytes. This option is only relevant for the <i>open</i> and <i>resize</i> actions.</dd>
-<dt><code>&#8211;offset, -o &lt;number of 512 byte sectors&gt;</code></dt>
+<dt><code>--offset, -o &lt;number of 512 byte sectors&gt;</code></dt>
 <dd>Start offset in the backend device in 512-byte sectors. This option is only relevant for the <i>open</i> action with plain or loopaes device types or for LUKS devices in <i>luksFormat</i>. </dd>
 <p> For LUKS, the &#8211;offset option sets the data offset (payload) of data device and must be be aligned to 4096-byte sectors (must be multiple of 8). This option cannot be combined with &#8211;align-payload option.</p>
-<dt><code>&#8211;skip, -p &lt;number of 512 byte sectors&gt;</code></dt>
+<dt><code>--skip, -p &lt;number of 512 byte sectors&gt;</code></dt>
 <dd>Start offset used in IV calculation in 512-byte sectors (how many sectors of the encrypted data to skip at the beginning). This option is only relevant for the <i>open</i> action with plain or loopaes device types. </dd>
 <p> Hence, if &#8211;offset <i>n</i>, and &#8211;skip <i>s</i>, sector <i>n</i> (the first sector of the encrypted device) will get a sector number of <i>s</i> for the IV calculation.</p>
-<dt><code>&#8211;device-size </code><i>size[units]</i></dt>
+<dt><code>--device-size </code><i>size[units]</i></dt>
 <dd>Instead of real device size, use specified value. </dd>
 <p> With <i>reencrypt</i> action it means that only specified area (from the start of the device to the specified size) will be reencrypted. </p>
 <p> With <i>resize</i> action it sets new size of the device. </p>
 <p> If no unit suffix is specified, the size is in bytes. </p>
 <p> Unit suffix can be S for 512 byte sectors, K/M/G/T (or KiB,MiB,GiB,TiB) for units with 1024 base or KB/MB/GB/TB for 1000 base (SI scale). </p>
 <p> <code>WARNING:</code> This is destructive operation when used with reencrypt command.</p>
-<dt><code>&#8211;readonly, -r</code></dt>
+<dt><code>--readonly, -r</code></dt>
 <dd>set up a read-only mapping.</dd>
-<dt><code>&#8211;shared</code></dt>
+<dt><code>--shared</code></dt>
 <dd>Creates an additional mapping for one common ciphertext device. Arbitrary mappings are supported. This option is only relevant for the <i>open &#8211;type plain</i> action. Use &#8211;offset, &#8211;size and &#8211;skip to specify the mapped area.</dd>
-<dt><code>&#8211;pbkdf &lt;PBKDF spec&gt;</code></dt>
+<dt><code>--pbkdf &lt;PBKDF spec&gt;</code></dt>
 <dd>Set Password-Based Key Derivation Function (PBKDF) algorithm for LUKS keyslot. The PBKDF can be: <i>pbkdf2</i> (for PBKDF2 according to RFC2898), <i>argon2i</i> for Argon2i or <i>argon2id</i> for Argon2id (see <a rel="nofollow" href="https://www.cryptolux.org/index.php/Argon2">https://www.cryptolux.org/index.php/Argon2</a> for more info). </dd>
 <p> For LUKS1, only PBKDF2 is accepted (no need to use this option). The default PBKDF2 for LUKS2 is set during compilation time and is available in <i>cryptsetup &#8211;help</i> output. </p>
 <p> A PBKDF is used for increasing dictionary and brute-force attack cost for keyslot passwords. The parameters can be time, memory and parallel cost. </p>
@@ -350,141 +349,141 @@ description: "cryptsetup – manage plain dm-crypt and LUKS encrypted volumes"
 <p> Note that increasing memory cost also increases time, so the final parameter values are measured by a benchmark. The benchmark tries to find iteration time (<i>&#8211;iter-time</i>) with required memory cost <i>&#8211;pbkdf-memory</i>. If it is not possible, the memory cost is decreased as well. The parallel cost <i>&#8211;pbkdf-parallel</i> is constant, is is checked against available CPU cores (if not available, it is decreased) and the maximum parallel cost is 4. </p>
 <p> You can see all PBKDF parameters for particular LUKS2 keyslot with <i>luksDump</i> command. </p>
 <p> <code>NOTE:</code> If you do not want to use benchmark and want to specify all parameters directly, use <i>&#8211;pbkdf-force-iterations</i> with <i>&#8211;pbkdf-memory</i> and <i>&#8211;pbkdf-parallel</i>. This will override the values without benchmarking. Note it can cause extremely long unlocking time. Use only is specified cases, for example, if you know that the formatted device will be used on some small embedded system. In this case, the LUKS PBKDF2 digest will be set to the minimum iteration count.</p>
-<dt><code>&#8211;iter-time, -i &lt;number of milliseconds&gt;</code></dt>
+<dt><code>--iter-time, -i &lt;number of milliseconds&gt;</code></dt>
 <dd>The number of milliseconds to spend with PBKDF passphrase processing. This option is only relevant for LUKS operations that set or change passphrases, such as <i>luksFormat</i> or <i>luksAddKey</i>. Specifying 0 as parameter selects the compiled-in default.</dd>
-<dt><code>&#8211;pbkdf-memory &lt;number&gt;</code></dt>
+<dt><code>--pbkdf-memory &lt;number&gt;</code></dt>
 <dd>Set the memory cost for PBKDF (for Argon2i/id the number represents kilobytes). Note that it is maximal value, PBKDF benchmark or available physical memory can decrease it. This option is not available for PBKDF2.</dd>
-<dt><code>&#8211;pbkdf-parallel &lt;number&gt;</code></dt>
+<dt><code>--pbkdf-parallel &lt;number&gt;</code></dt>
 <dd>Set the parallel cost for PBKDF (number of threads, up to 4). Note that it is maximal value, it is decreased automatically if CPU online count is lower. This option is not available for PBKDF2.</dd>
-<dt><code>&#8211;pbkdf-force-iterations &lt;num&gt;</code></dt>
+<dt><code>--pbkdf-force-iterations &lt;num&gt;</code></dt>
 <dd>Avoid PBKDF benchmark and set time cost (iterations) directly. It can be used for LUKS/LUKS2 device only. See <i>&#8211;pbkdf</i> option for more info.</dd>
-<dt><code>&#8211;batch-mode, -q</code></dt>
+<dt><code>--batch-mode, -q</code></dt>
 <dd>Suppresses all confirmation questions. Use with care! </dd>
 <p> If the -y option is not specified, this option also switches off the passphrase verification for <i>luksFormat</i>.</p>
-<dt><code>&#8211;progress-frequency &lt;seconds&gt;</code></dt>
+<dt><code>--progress-frequency &lt;seconds&gt;</code></dt>
 <dd>Print separate line every &lt;seconds&gt; with wipe progress.</dd>
-<dt><code>&#8211;timeout, -t &lt;number of seconds&gt;</code></dt>
+<dt><code>--timeout, -t &lt;number of seconds&gt;</code></dt>
 <dd>The number of seconds to wait before timeout on passphrase input via terminal. It is relevant every time a passphrase is asked, for example for <i>open</i>, <i>luksFormat</i> or <i>luksAddKey</i>. It has no effect if used in conjunction with &#8211;key-file.<br/>
  This option is useful when the system should not stall if the user does not input a passphrase, e.g. during boot. The default is a value of 0 seconds, which means to wait forever.</dd>
-<dt><code>&#8211;tries, -T</code></dt>
+<dt><code>--tries, -T</code></dt>
 <dd>How often the input of the passphrase shall be retried. This option is relevant every time a passphrase is asked, for example for <i>open</i>, <i>luksFormat</i> or <i>luksAddKey</i>. The default is 3 tries.</dd>
-<dt><code>&#8211;align-payload &lt;number of 512 byte sectors&gt;</code></dt>
+<dt><code>--align-payload &lt;number of 512 byte sectors&gt;</code></dt>
 <dd>Align payload at a boundary of <i>value</i> 512-byte sectors. This option is relevant for <i>luksFormat</i>. </dd>
 <p> If not specified, cryptsetup tries to use the topology info provided by the kernel for the underlying device to get the optimal alignment. If not available (or the calculated value is a multiple of the default) data is by default aligned to a 1MiB boundary (i.e. 2048 512-byte sectors). </p>
 <p> For a detached LUKS header, this option specifies the offset on the data device. See also the &#8211;header option. </p>
 <p> <code>WARNING:</code> This option is DEPRECATED and has often unexpected impact to the data offset and keyslot area size (for LUKS2) due to the complex rounding. For fixed data device offset use <i>&#8211;offset</i> option instead. </p>
-<dt><code>&#8211;uuid=</code><i>UUID</i></dt>
+<dt><code>--uuid=</code><i>UUID</i></dt>
 <dd>Use the provided <i>UUID</i> for the <i>luksFormat</i> command instead of generating a new one. Changes the existing UUID when used with the <i>luksUUID</i> command. </dd>
 <p> The UUID must be provided in the standard UUID format, e.g. 12345678-1234-1234-1234-123456789abc.</p>
-<dt><code>&#8211;allow-discards</code></dt>
+<dt><code>--allow-discards</code></dt>
 <dd>Allow the use of discard (TRIM) requests for the device. This option is only relevant for <i>open</i> action. </dd>
 <p> <code>WARNING:</code> This command can have a negative security impact because it can make filesystem-level operations visible on the physical device. For example, information leaking filesystem type, used space, etc. may be extractable from the physical device if the discarded blocks can be located later. If in doubt, do not use it. </p>
 <p> A kernel version of 3.1 or later is needed. For earlier kernels, this option is ignored.</p>
-<dt><code>&#8211;perf-same_cpu_crypt</code></dt>
+<dt><code>--perf-same_cpu_crypt</code></dt>
 <dd>Perform encryption using the same cpu that IO was submitted on. The default is to use an unbound workqueue so that encryption work is automatically balanced between available CPUs. This option is only relevant for <i>open</i> action. </dd>
 <p> <code>NOTE:</code> This option is available only for low-level dm-crypt performance tuning, use only if you need a change to default dm-crypt behaviour. Needs kernel 4.0 or later.</p>
-<dt><code>&#8211;perf-submit_from_crypt_cpus</code></dt>
+<dt><code>--perf-submit_from_crypt_cpus</code></dt>
 <dd>Disable offloading writes to a separate thread after encryption. There are some situations where offloading write bios from the encryption threads to a single thread degrades performance significantly. The default is to offload write bios to the same thread. This option is only relevant for <i>open</i> action. </dd>
 <p> <code>NOTE:</code> This option is available only for low-level dm-crypt performance tuning, use only if you need a change to default dm-crypt behaviour. Needs kernel 4.0 or later.</p>
-<dt><code>&#8211;test-passphrase</code></dt>
+<dt><code>--test-passphrase</code></dt>
 <dd>Do not activate the device, just verify passphrase. This option is only relevant for <i>open</i> action (the device mapping name is not mandatory if this option is used).</dd>
-<dt><code>&#8211;header</code> &lt;device or file storing the LUKS header&gt;</dt>
+<dt><code>--header</code> &lt;device or file storing the LUKS header&gt;</dt>
 <dd>Use a detached (separated) metadata device or file where the LUKS header is stored. This option allows one to store ciphertext and LUKS header on different devices. </dd>
 <p> This option is only relevant for LUKS devices and can be used with the <i>luksFormat</i>, <i>open</i>, <i>luksSuspend</i>, <i>luksResume</i>, <i>status</i> and <i>resize</i> commands. </p>
 <p> For <i>luksFormat</i> with a file name as the argument to &#8211;header, the file will be automatically created if it does not exist. See the cryptsetup FAQ for header size calculation. </p>
 <p> For other commands that change the LUKS header (e.g. <i>luksAddKey</i>), specify the device or file with the LUKS header directly as the LUKS device. </p>
 <p> If used with <i>luksFormat</i>, the &#8211;align-payload option is taken as absolute sector alignment on ciphertext device and can be zero. </p>
 <p> <code>WARNING:</code> There is no check whether the ciphertext device specified actually belongs to the header given. In fact, you can specify an arbitrary device as the ciphertext device for <i>open</i> with the &#8211;header option. Use with care.</p>
-<dt><code>&#8211;header-backup-file &lt;file&gt;</code></dt>
+<dt><code>--header-backup-file &lt;file&gt;</code></dt>
 <dd>Specify file with header backup for <i>luksHeaderBackup</i> or <i>luksHeaderRestore</i> actions.</dd>
-<dt><code>&#8211;force-password</code></dt>
+<dt><code>--force-password</code></dt>
 <dd>Do not use password quality checking for new LUKS passwords. </dd>
 <p> This option applies only to <i>luksFormat</i>, <i>luksAddKey</i> and <i>luksChangeKey</i> and is ignored if cryptsetup is built without password quality checking support. </p>
 <p> For more info about password quality check, see the manual page for <code><a href="/docs/linux/man/5-pwquality-conf/">pwquality.conf</a>(5)</code> and <code><a href="/docs/linux/man/5-passwdqc-conf/">passwdqc.conf</a>(5)</code>.</p>
-<dt><code>&#8211;deferred</code></dt>
+<dt><code>--deferred</code></dt>
 <dd>Defers device removal in <i>close</i> command until the last user closes it.</dd>
-<dt><code>&#8211;disable-locks</code></dt>
+<dt><code>--disable-locks</code></dt>
 <dd>Disable lock protection for metadata on disk. This option is valid only for LUKS2 and ignored for other formats. </dd>
 <p> <code>WARNING:</code> Do not use this option unless you run cryptsetup in a restricted environment where locking is impossible to perform (where /run directory cannot be used).</p>
-<dt><code>&#8211;disable-keyring</code></dt>
+<dt><code>--disable-keyring</code></dt>
 <dd>Do not load volume key in kernel keyring and store it directly in the dm-crypt target instead. This option is supported only for the LUKS2 format.</dd>
-<dt><code>&#8211;key-description &lt;text&gt;</code></dt>
+<dt><code>--key-description &lt;text&gt;</code></dt>
 <dd>Set key description in keyring for use with <i>token</i> command.</dd>
-<dt><code>&#8211;priority &lt;normal|prefer|ignore&gt;</code></dt>
+<dt><code>--priority &lt;normal|prefer|ignore&gt;</code></dt>
 <dd>Set a priority for LUKS2 keyslot. The <i>prefer</i> priority marked slots are tried before <i>normal</i> priority. The <i>ignored</i> priority means, that slot is never used, if not explicitly requested by <i>&#8211;key-slot</i> option.</dd>
-<dt><code>&#8211;token-id</code></dt>
+<dt><code>--token-id</code></dt>
 <dd>Specify what token to use in actions <i>token</i>, <i>open</i> or <i>resize</i>. If omitted, all available tokens will be checked before proceeding further with passphrase prompt.</dd>
-<dt><code>&#8211;token-only</code></dt>
+<dt><code>--token-only</code></dt>
 <dd>Do not proceed further with action (any of <i>token</i>, <i>open</i> or <i>resize</i>) if token activation failed. Without the option, action asks for passphrase to proceed further.</dd>
-<dt><code>&#8211;sector-size &lt;bytes&gt;</code></dt>
+<dt><code>--sector-size &lt;bytes&gt;</code></dt>
 <dd>Set sector size for use with disk encryption. It must be power of two and in range 512 &#8211; 4096 bytes. The default is 512 bytes sectors. This option is available only in the LUKS2 mode. </dd>
 <p> Note that if sector size is higher than underlying device hardware sector and there is not integrity protection that uses data journal, using this option can increase risk on incomplete sector writes during a power fail. </p>
 <p> If used together with <i>&#8211;integrity</i> option and dm-integrity journal, the atomicity of writes is guaranteed in all cases (but it cost write performance &#8211; data has to be written twice). </p>
 <p> Increasing sector size from 512 bytes to 4096 bytes can provide better performance on most of the modern storage devices and also with some hw encryption accelerators.</p>
-<dt><code>&#8211;persistent</code></dt>
+<dt><code>--persistent</code></dt>
 <dd>If used with LUKS2 devices and activation commands like <i>open</i>, the specified activation flags are persistently written into metadata and used next time automatically even for normal activation. (No need to use cryptab or other system configuration files.) Only <i>&#8211;allow-discards</i>, <i>&#8211;perf-same_cpu_crypt</i>, <i>&#8211;perf-submit_from_crypt_cpus</i> and <i>&#8211;integrity-no-journal</i> can be stored persistently.</dd>
-<dt><code>&#8211;refresh</code></dt>
+<dt><code>--refresh</code></dt>
 <dd>Refreshes an active device with new set of parameters. See action <i>refresh</i> description for more details.</dd>
-<dt><code>&#8211;label &lt;LABEL&gt;</code></dt>
-<dd><code>&#8211;subsystem &lt;SUBSYSTEM&gt;</code> Set label and subsystem description for LUKS2 device, can be used in <i>config</i> and <i>format</i> actions. The label and subsystem are optional fields and can be later used in udev scripts for triggering user actions once device marked by these labels is detected.</dd>
-<dt><code>&#8211;integrity &lt;integrity algorithm&gt;</code></dt>
+<dt><code>--label &lt;LABEL&gt;</code></dt>
+<dd><code>--subsystem &lt;SUBSYSTEM&gt;</code> Set label and subsystem description for LUKS2 device, can be used in <i>config</i> and <i>format</i> actions. The label and subsystem are optional fields and can be later used in udev scripts for triggering user actions once device marked by these labels is detected.</dd>
+<dt><code>--integrity &lt;integrity algorithm&gt;</code></dt>
 <dd>Specify integrity algorithm to be used for authenticated disk encryption in LUKS2. </dd>
 <p> <code>WARNING: This extension is EXPERIMENTAL</code> and requires dm-integrity kernel target (available since kernel version 4.12). For native AEAD modes, also enable &quot;User-space interface for AEAD cipher algorithms&quot; in &quot;Cryptographic API&quot; section (CONFIG_CRYPTO_USER_API_AEAD .config option). </p>
 <p> For more info, see <i>AUTHENTICATED DISK ENCRYPTION</i> section.</p>
-<dt><code>&#8211;luks2-metadata-size &lt;size&gt;</code></dt>
+<dt><code>--luks2-metadata-size &lt;size&gt;</code></dt>
 <dd>This option can be used to enlarge the LUKS2 metadata (JSON) area. The size includes 4096 bytes for binary metadata (usable JSON area is smaller of the binary area). According to LUKS2 specification, only these values are valid: 16, 32, 64, 128, 256, 512, 1024, 2048 and 4096 kB The &lt;size&gt; can be specified with unit suffix (for example 128k).</dd>
-<dt><code>&#8211;luks2-keyslots-size &lt;size&gt;</code></dt>
+<dt><code>--luks2-keyslots-size &lt;size&gt;</code></dt>
 <dd>This option can be used to set specific size of the LUKS2 binary keyslot area (key material is encrypted there). The value must be aligned to multiple of 4096 bytes with maximum size 128MB. The &lt;size&gt; can be specified with unit suffix (for example 128k).</dd>
-<dt><code>&#8211;keyslot-cipher &lt;cipher-spec&gt;</code></dt>
+<dt><code>--keyslot-cipher &lt;cipher-spec&gt;</code></dt>
 <dd>This option can be used to set specific cipher encryption for the LUKS2 keyslot area.</dd>
-<dt><code>&#8211;keyslot-key-size &lt;bits&gt;</code></dt>
+<dt><code>--keyslot-key-size &lt;bits&gt;</code></dt>
 <dd>This option can be used to set specific key size for the LUKS2 keyslot area.</dd>
-<dt><code>&#8211;integrity-no-journal</code></dt>
+<dt><code>--integrity-no-journal</code></dt>
 <dd>Activate device with integrity protection without using data journal (direct write of data and integrity tags). Note that without journal power fail can cause non-atomic write and data corruption. Use only if journalling is performed on a different storage layer.</dd>
-<dt><code>&#8211;integrity-no-wipe</code></dt>
+<dt><code>--integrity-no-wipe</code></dt>
 <dd>Skip wiping of device authentication (integrity) tags. If you skip this step, sectors will report invalid integrity tag until an application write to the sector. </dd>
 <p> <code>NOTE:</code> Even some writes to the device can fail if the write is not aligned to page size and page-cache initiates read of a sector with invalid integrity tag.</p>
-<dt><code>&#8211;unbound</code></dt>
+<dt><code>--unbound</code></dt>
 <dd>Creates new LUKS2 unbound keyslot. See <i>luksAddKey</i> action for more details.</dd>
-<dt><code>&#8211;tcrypt-hidden</code></dt>
-<dd><code>&#8211;tcrypt-system</code> <code>&#8211;tcrypt-backup</code> Specify which TrueCrypt on-disk header will be used to open the device. See <i>TCRYPT</i> section for more info.</dd>
-<dt><code>&#8211;veracrypt</code></dt>
+<dt><code>--tcrypt-hidden</code></dt>
+<dd><code>--tcrypt-system</code> <code>--tcrypt-backup</code> Specify which TrueCrypt on-disk header will be used to open the device. See <i>TCRYPT</i> section for more info.</dd>
+<dt><code>--veracrypt</code></dt>
 <dd>Allow VeraCrypt compatible mode. Only for TCRYPT extension. See <i>TCRYPT</i> section for more info.</dd>
-<dt><code>&#8211;veracrypt-pim</code></dt>
-<dd><code>&#8211;veracrypt-query-pim</code> Use a custom Personal Iteration Multiplier (PIM) for VeraCrypt device. See <i>TCRYPT</i> section for more info.</dd>
-<dt><code>&#8211;serialize-memory-hard-pbkdf</code></dt>
+<dt><code>--veracrypt-pim</code></dt>
+<dd><code>--veracrypt-query-pim</code> Use a custom Personal Iteration Multiplier (PIM) for VeraCrypt device. See <i>TCRYPT</i> section for more info.</dd>
+<dt><code>--serialize-memory-hard-pbkdf</code></dt>
 <dd>Use a global lock to serialize unlocking of keyslots using memory-hard PBKDF. </dd>
 <p> <code>NOTE:</code> This is (ugly) workaround for a specific situation when multiple devices are activated in parallel and system instead of reporting out of memory starts unconditionally stop processes using out-of-memory killer. </p>
 <p> <code>DO NOT USE</code> this switch until you are implementing boot environment with parallel devices activation!</p>
-<dt><code>&#8211;encrypt</code></dt>
+<dt><code>--encrypt</code></dt>
 <dd>Initialize (and run) device encryption (<i>reencrypt</i> action parameter)</dd>
-<dt><code>&#8211;decrypt</code></dt>
+<dt><code>--decrypt</code></dt>
 <dd>Initialize (and run) device decryption (<i>reencrypt</i> action parameter)</dd>
-<dt><code>&#8211;init-only</code></dt>
+<dt><code>--init-only</code></dt>
 <dd>Initialize reencryption (any variant) operation in LUKS2 metadata only and exit. If any reencrypt operation is already initialized in metadata, the command with &#8211;init-only parameter fails.</dd>
-<dt><code>&#8211;resume-only</code></dt>
+<dt><code>--resume-only</code></dt>
 <dd>Resume reencryption (any variant) operation already described in LUKS2 metadata. If no reencrypt operation is initialized, the command with &#8211;resume-only parameter fails. Useful for resuming reencrypt operation without accidentally triggering new reencryption operation.</dd>
-<dt><code>&#8211;resilience &lt;mode&gt;</code></dt>
+<dt><code>--resilience &lt;mode&gt;</code></dt>
 <dd>Reencryption resilience mode can be one of <i>checksum</i>, <i>journal</i> or <i>none</i>. </dd>
 <p> <i>checksum</i>: default mode, where individual checksums of ciphertext hotzone sectors are stored, so the recovery process can detect which sectors where already reencrypted. It requires that the device sector write is atomic. </p>
 <p> <i>journal</i>: the hotzone is journaled in the binary area (so the data are written twice). </p>
 <p> <i>none</i>: performance mode. There is no protection and the only way it&#8217;s safe to interrupt the reencryption is similar to old offline reencryption utility. (ctrl+c). </p>
 <p> The option is ignored if reencryption with datashift mode is in progress.</p>
-<dt><code>&#8211;resilience-hash &lt;hash&gt;</code></dt>
+<dt><code>--resilience-hash &lt;hash&gt;</code></dt>
 <dd>The hash algorithm used with &quot;&#8211;resilience checksum&quot; only. The default hash is sha256. With other resilience modes, the hash parameter is ignored.</dd>
-<dt><code>&#8211;hotzone-size &lt;size&gt;</code></dt>
+<dt><code>--hotzone-size &lt;size&gt;</code></dt>
 <dd>This option can be used to set an upper limit on the size of reencryption area (hotzone). The &lt;size&gt; can be specified with unit suffix (for example 50M). Note that actual hotzone size may be less than specified &lt;size&gt; due to other limitations (free space in keyslots area or available memory).</dd>
-<dt><code>&#8211;reduce-device-size &lt;size&gt;</code></dt>
+<dt><code>--reduce-device-size &lt;size&gt;</code></dt>
 <dd>Initialize LUKS2 reencryption with data device size reduction (currently only &#8211;encrypt variant is supported). </dd>
 <p> Last &lt;size&gt; sectors of &lt;device&gt; will be used to properly initialize device reencryption. That means any data at last &lt;size&gt; sectors will be lost. </p>
 <p> It could be useful if you added some space to underlying partition or logical volume (so last &lt;size&gt; sectors contains no data). </p>
 <p> Recommended minimal size is twice the default LUKS2 header size (&#8211;reduce-device-size 32M) for &#8211;encrypt use case. Be sure to have enough (at least &#8211;reduce-device-size value of free space at the end of &lt;device&gt;). </p>
 <p> WARNING: This is a destructive operation and cannot be reverted. Use with extreme care &#8211; accidentally overwritten filesystems are usually unrecoverable.</p>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd>Show the program version.</dd>
-<dt><code>&#8211;usage</code></dt>
+<dt><code>--usage</code></dt>
 <dd>Show short option help.</dd>
-<dt><code>&#8211;help, -?</code></dt>
+<dt><code>--help, -?</code></dt>
 <dd>Show help text and default parameters.</dd></dl>
 <h2>Return Codes</h2>
 <p>Cryptsetup returns 0 on success and a non-zero value on error. </p>

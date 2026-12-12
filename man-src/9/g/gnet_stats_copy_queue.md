@@ -13,8 +13,7 @@ description: "gnet_stats_copy_queue – copy queue statistics into statistics TL
 <h2>Arguments</h2>
 <p><i>d</i></p>
 <dl>
-<dd>
-</dd><dd>dumping handle</dd></dl>
+<dd>dumping handle</dd></dl>
 <p> <i>cpu_q</i></p>
 <dl>
 <dd>per cpu queue statistics</dd></dl>

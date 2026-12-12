@@ -19,8 +19,7 @@ description: "smtpd – Simple Mail Transfer Protocol daemon"
 <p><code>smtpd</code> is a Simple Mail Transfer Protocol (SMTP) daemon which can be used as a machine&#8217;s primary mail system. <code>smtpd</code> can listen on a network interface and handle SMTP transactions; it can also be fed messages through the standard <code>sendmail</code>(8) interface. It can relay messages through remote mail transfer agents or store them locally using either the mbox or maildir format. This implementation supports SMTP as defined by RFC 5321 as well as several extensions. A running <code>smtpd</code> can be controlled through <code><a href="/docs/linux/man/8-smtpctl/">smtpctl</a></code>(8). </p>
 <p> The options are as follows:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>-D</code> <i>macro</i>=<i>value</i></dt>
 <dd>Define <i>macro</i> to be set to <i>value</i> on the command line. Overrides the definition of <i>macro</i> in the configuration file.</dd>
 <dt><code>-d</code></dt>
@@ -34,8 +33,7 @@ description: "smtpd – Simple Mail Transfer Protocol daemon"
 <dt><code>-P</code> <i>system</i></dt>
 <dd>Pause a specific subsystem at startup. Normal operation can be resumed using <code><a href="/docs/linux/man/8-smtpctl/">smtpctl</a></code>(8). This option can be used multiple times. The accepted values are:</dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>mda</dt>
 <dd>Do not schedule local deliveries.</dd>
 <dt>mta</dt>
@@ -47,8 +45,7 @@ description: "smtpd – Simple Mail Transfer Protocol daemon"
 <dt><code>-T</code> <i>trace</i></dt>
 <dd>Enables real-time tracing at startup. Normal operation can be resumed using <code><a href="/docs/linux/man/8-smtpctl/">smtpctl</a></code>(8). This option can be used multiple times. The accepted values are:</dd></dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>imsg</dd>
 <dt>&bull;</dt>
@@ -82,8 +79,7 @@ description: "smtpd – Simple Mail Transfer Protocol daemon"
 </dl>
 <h2>Files</h2>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>/etc/opensmtpd/mailname</code></dt>
 <dd>Alternate server name to use.</dd>
 <dt><code>/etc/opensmtpd/smtpd.conf</code></dt>

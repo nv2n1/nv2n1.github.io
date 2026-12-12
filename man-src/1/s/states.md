@@ -17,23 +17,23 @@ description: "states – awk alike text processing tool"
 <p> The biggest difference between <code>states</code> and awk, besides state machine extensions, is that <code>states</code> is not line-oriented. It matches regular expression tokens from the input and once a match is processed, it continues processing from the current position, not from the beginning of the next input line. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-D </code><i>var</i><code>=</code><i>val</i><code>, &#8211;define=</code><i>var</i><code>=</code><i>val</i></dt>
+<dt><code>-D </code><i>var</i><code>=</code><i>val</i><code>, --define=</code><i>var</i><code>=</code><i>val</i></dt>
 <dd> Define variable <i>var</i> to have string value <i>val</i>. Command line definitions overwrite variable definitions found from the config file.</dd>
-<dt><code>-f </code><i>file</i><code>, &#8211;file=</code><i>file</i></dt>
+<dt><code>-f </code><i>file</i><code>, --file=</code><i>file</i></dt>
 <dd> Read state definitions from file <i>file</i>. As a default, <code>states</code> tries to read state definitions from file <code>states.st</code> in the current working directory.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Print short help message and exit.</dd>
-<dt><code>-o </code><i>file</i><code>, &#8211;output=</code><i>file</i></dt>
+<dt><code>-o </code><i>file</i><code>, --output=</code><i>file</i></dt>
 <dd> Save output to file <i>file</i> instead of printing it to <code>stdout</code>.</dd>
-<dt><code>-p </code><i>path</i><code>, &#8211;path=</code><i>path</i></dt>
+<dt><code>-p </code><i>path</i><code>, --path=</code><i>path</i></dt>
 <dd> Set the load path to <i>path</i>. The load path defaults to the directory, from which the state definitions file is loaded.</dd>
-<dt><code>-s </code><i>state</i><code>, &#8211;state=</code><i>state</i></dt>
+<dt><code>-s </code><i>state</i><code>, --state=</code><i>state</i></dt>
 <dd> Start execution from state <code>state</code>. This definition overwrites start state resolved from the <code>start</code> block.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Increase the program verbosity.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd> Print <code>states</code> version and exit.</dd>
-<dt><code>-W </code><i>level</i><code>, &#8211;warning=</code><i>level</i></dt>
+<dt><code>-W </code><i>level</i><code>, --warning=</code><i>level</i></dt>
 <dd> Set the warning level to <i>level</i>. Possible values for <i>level</i> are:</dd>
 <dl>
 <dl>
@@ -47,8 +47,7 @@ description: "states – awk alike text processing tool"
 <p> <code>States</code> program files can contain on <i>start</i> block, <i>startrules</i> and <i>namerules</i> blocks to specify the initial state, <i>state</i> definitions and <i>expressions</i>. </p>
 <p> The <i>start</i> block is the main() of the <code>states</code> program, it is executed on script startup for each input file and it can perform any initialization the script needs. It normally also calls the <code>check_startrules()</code> and <code>check_namerules()</code> primitives which resolve the initial state from the input file name or the data found from the beginning of the input file. Here is a sample start block which initializes two variables and does the standard start state resolving: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 start
 {
@@ -62,8 +61,7 @@ start
 <p> Once the start block is processed, the input processing is continued from the initial state. </p>
 <p> The initial state is resolved by the information found from the <i>startrules</i> and <i>namerules</i> blocks. Both blocks contain regular expression &#8211; symbol pairs, when the regular expression is matched from the name of from the beginning of the input file, the initial state is named by the corresponding symbol. For example, the following start and name rules can distinguish C and Fortran files: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 namerules
 {
@@ -79,7 +77,7 @@ startrules
 </dd></dl>
 <p> If these rules are used with the previously shown start block, <code>states</code> first check the beginning of input file. If it has string <code>-*- c -*-</code>, the file is assumed to contain C code and the processing is started from state called <code>c</code>. If the beginning of the input file has string <code>-*- fortran -*-</code>, the initial state is <code>fortran</code>. If none of the start rules matched, the name of the input file is matched with the namerules. If the name ends to suffix <code>c</code> or <code>C</code>, we go to state <code>c</code>. If the suffix is <code>f</code> or <code>F</code>, the initial state is fortran. </p>
 <p> If both start and name rules failed to resolve the start state, <code>states</code> just copies its input to output unmodified. </p>
-<p> The start state can also be specified from the command line with option <code>-s</code>, <code>&#8211;state</code>. </p>
+<p> The start state can also be specified from the command line with option <code>-s</code>, <code>--state</code>. </p>
 <p> State definitions have the following syntax: </p>
 <p> <code>state { </code><i>expr</i> {<i>statements</i>} &#8230; } </p>
 <p> where <i>expr</i> is: a regular expression, special expression or symbol and <i>statements</i> is a list of statements. When the expression <i>expr</i> is matched from the input, the statement block is executed. The statement block can call <code>states</code>&#8216; primitives, user-defined subroutines, call other states, etc. Once the block is executed, the input processing is continued from the current intput position (which might have been changed if the statement block called other states). </p>

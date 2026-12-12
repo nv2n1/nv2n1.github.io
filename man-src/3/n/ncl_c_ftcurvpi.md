@@ -4,6 +4,7 @@ name: "ncl_c_ftcurvpi"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_ftcurvpi/"
+description: "c_ftcurvpi - calculate integrals for periodic functions"
 ---
 
 c_ftcurvpi - calculate integrals for periodic functions

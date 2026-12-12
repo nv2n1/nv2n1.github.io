@@ -22,8 +22,7 @@ description: "XmFileSelectionBoxGetChild — A FileSelectionBox function used to
 <dt><i>child</i></dt>
 <dd>Specifies a component within the FileSelectionBox. The following are legal values for this parameter:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmDIALOG_APPLY_BUTTON</code></dd>
 <dt> &bull;</dt>

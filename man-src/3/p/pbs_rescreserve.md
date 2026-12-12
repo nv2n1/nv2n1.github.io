@@ -11,19 +11,17 @@ description: "pbs_rescreserve, pbs_rescrelease – reserve/free batch resources"
 <h2>Synopsis</h2>
 <pre><code>#include &lt;pbs_error.h&gt;
 #include &lt;pbs_ifl.h&gt;</code></pre>
-<pre>int pbs_rescreserve(int connect, char&nbsp;<wbr>**resourcelist, int arraysize,
+<pre>int pbs_rescreserve(int connect, char&nbsp;**resourcelist, int arraysize,
 resource_t *resource_id)
 int pbs_rescrelease(int connect, resource_t resource_id)</pre>
 <h2>Description</h2>
 <dl>
 <dt> <code>pbs_rescreserver</code></dt>
-<dd>
-</dd><dd>Issue a request to the batch server to reserve specified resources. <i> is the connection returned by </i><code>pbs_connect</code>(). <i> is an array of one or more strings specifying the resources to be queried. is the is the number of strings in resourcelist. is a pointer to a resource handle. The pointer cannot be null. If the present value of the resource handle is </i><code>RESOURCE_T_NULL ,</code> this request is for a new reservation and if successful, a resource handle will be returned in resource_id.</dd>
+<dd>Issue a request to the batch server to reserve specified resources. <i> is the connection returned by </i><code>pbs_connect</code>(). <i> is an array of one or more strings specifying the resources to be queried. is the is the number of strings in resourcelist. is a pointer to a resource handle. The pointer cannot be null. If the present value of the resource handle is </i><code>RESOURCE_T_NULL ,</code> this request is for a new reservation and if successful, a resource handle will be returned in resource_id.</dd>
 <dd>If the value of resource_id as supplied by the caller is not <code>RESOURCE_T_NULL ,</code> this is a existing (partial) reservation. Resources currently reserved for this handle will be released and the full reservation will be attempted again. If the caller wishes to release the resources allocated to a partial reservation, the caller should pass the resource handle to <code>pbs_rescrelease</code>().</dd>
 <dd>At the present time the only resources which may be specified are &quot;nodes&quot;. It should be specified as <code> where specification is what a user specifies in the -l option arguement list for nodes, see </code><i>qsub (1B).</i></dd>
 <dt> <code>pbs_rescrelease</code></dt>
-<dd>
-</dd><dd>The <code>pbs_rescrelease</code>() call releases or frees resources reserved with the resource handle of <i> returned from a prior </i><code>pbs_rescreserve</code>() call. <i> is the connection returned by </i><code>pbs_connect</code>().</dd></dl>
+<dd>The <code>pbs_rescrelease</code>() call releases or frees resources reserved with the resource handle of <i> returned from a prior </i><code>pbs_rescreserve</code>() call. <i> is the connection returned by </i><code>pbs_connect</code>().</dd></dl>
 <p> Both functions require that the issuing user have operator or administrator privilege.</p>
 <h2>See Also</h2>
 <p>qsub(1B), pbs_connect(3B), pbs_disconnect(3B), pbs_rescquery(3B) and pbs_resources(7B)</p>

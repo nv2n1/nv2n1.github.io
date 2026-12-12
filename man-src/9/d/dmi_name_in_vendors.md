@@ -4,6 +4,7 @@ name: "dmi_name_in_vendors"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dmi_name_in_vendors/"
+description: "dmi_name_in_vendors - Check if string is in the DMI system or board vendor name"
 ---
 
 dmi_name_in_vendors - Check if string is in the DMI system or board vendor name
@@ -15,7 +16,7 @@ dmi_name_in_vendors - Check if string is in the DMI system or board vendor name
 <h2>Arguments</h2>
 
 <i>str</i>
-<dl><dd></dd><dd>Case sensitive Name</dd></dl>
+<dl><dd>Case sensitive Name</dd></dl>
 
 <h2>Copyright</h2>
 

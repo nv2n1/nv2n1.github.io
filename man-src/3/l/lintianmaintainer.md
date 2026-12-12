@@ -21,8 +21,7 @@ description: "Lintian::Maintainer — Lintian checks shared between multiple scr
 <dd>Checks the maintainer name and address MAINTAINER for Policy compliance and other issues. FIELD is the context in which the maintainer name and address was seen and should be one of <tt>&quot;maintainer&quot;</tt> (the Maintainer field in a control file), <tt>&quot;uploader&quot;</tt> (the Uploaders field in a control file), or <tt>&quot;changed-by&quot;</tt> (the Changed-By field in a changes file). </dd>
 <p> The following tags may be issued by this function. The string <tt>%s</tt> in the tags below will be replaced with the value of FIELD.</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>%s-address-is-on-localhost</dt>
 <dd>The e-mail address portion of MAINTAINER is at <tt>&quot;localhost&quot;</tt> or some other similar domain. </dd>
 <p> = item <tt>%s</tt>-address-is-root-user </p>

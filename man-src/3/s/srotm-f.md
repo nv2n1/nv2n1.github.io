@@ -28,7 +28,7 @@ description: "srotm.f –"
  H=( ) ( ) ( ) ( )
  (SH21 SH22), (SH21 1.E0), (-1.E0 SH22), (0.E0 1.E0).
  SEE SROTMG FOR A DESCRIPTION OF DATA STORAGE IN SPARAM.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>N</i> </dd>
@@ -53,7 +53,7 @@ description: "srotm.f –"
  SPARAM(3)=SH21
  SPARAM(4)=SH12
  SPARAM(5)=SH22</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

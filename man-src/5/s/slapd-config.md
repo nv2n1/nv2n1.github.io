@@ -15,8 +15,7 @@ description: "slapd-config – configuration backend to slapd"
 <p> The <code>config</code> backend is backward compatible with the older <code><a href="/docs/linux/man/5-slapd-conf/">slapd.conf</a></code>(5) file but provides the ability to change the configuration dynamically at runtime. If slapd is run with only a <code>slapd.conf</code> file dynamic changes will be allowed but they will not persist across a server restart. Dynamic changes are only saved when slapd is running from a <code>slapd.d</code> configuration directory. </p>
 <p> Unlike other backends, there can only be one instance of the <code>config</code> backend, and most of its structure is predefined. The root of the database is hardcoded to <code>cn=config</code> and this root entry contains global settings for slapd. Multiple child entries underneath the root entry are used to carry various other settings:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>cn=Module</code></dt>
 <dd>dynamically loaded modules</dd>
 <dt><code>cn=Schema</code></dt>
@@ -52,10 +51,9 @@ description: "slapd-config – configuration backend to slapd"
 <dl>
 <dd>The rules are mechanisms to specify which identities are allowed to perform proxy authorization. The <i>authzFrom</i> attribute in an entry specifies which other users are allowed to proxy login to this entry. The <i>authzTo</i> attribute in an entry specifies which other users this user can authorize as. Use of <i>authzTo</i> rules can be easily abused if users are allowed to write arbitrary values to this attribute. In general the <i>authzTo</i> attribute must be protected with ACLs such that only privileged users can modify it. The value of <i>authzFrom</i> and <i>authzTo</i> describes an <code>identity </code> or a set of identities; it can take five forms:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code><a href="ldap:///">ldap:///</a>&lt;base&gt;??[&lt;scope&gt;]?&lt;filter&gt;</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd><code>dn[.&lt;dnstyle&gt;]:&lt;pattern&gt;</code></dd></dl>
@@ -73,33 +71,28 @@ description: "slapd-config – configuration backend to slapd"
 <dt><code>olcAuthzRegexp: &lt;match&gt; &lt;replace&gt;</code></dt>
 <dd>Used by the authentication framework to convert simple user names, such as provided by SASL subsystem, to an LDAP DN used for authorization purposes. Note that the resultant DN need not refer to an existing entry to be considered valid. When an authorization request is received from the SASL subsystem, the SASL <code>USERNAME</code>, <code>REALM</code>, and <code>MECHANISM</code> are taken, when available, and combined into a name of the form</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>UID=&lt;username&gt;[[,CN=&lt;realm&gt;],CN=&lt;mechanism&gt;],CN=auth</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> This name is then compared against the <code>match</code> POSIX (&#8221;extended&#8221;) regular expression, and if the match is successful, the name is replaced with the <code>replace</code> string. If there are wildcard strings in the <code>match</code> regular expression that are enclosed in parenthesis, e.g.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>UID=([^,]*),CN=.*</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> then the portion of the name that matched the wildcard will be stored in the numbered placeholder variable $1. If there are other wildcard strings in parenthesis, the matching strings will be in $2, $3, etc. up to $9. The placeholders can then be used in the <code>replace</code> string, e.g.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>UID=$1,OU=Accounts,DC=example,DC=com </code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> The replaced name can be either a DN, i.e. a string prefixed by &quot;dn:&quot;, or an LDAP URI. If the latter, the server will use the URI to search its own database(s) and, if the search returns exactly one entry, the name is replaced by the DN of that entry. The LDAP URI must have no hostport, attrs, or extensions components, but the filter is mandatory, e.g.</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code><a href="ldap:///OU=Accounts,DC=example,DC=com??one?(UID=$1)">ldap:///OU=Accounts,DC=example,DC=com??one?(UID=$1)</a></code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> The protocol portion of the URI must be strictly <code>ldap</code>. Note that this search is subject to access controls. Specifically, the authentication identity must have &quot;auth&quot; access in the subject. </p>
 <p> Multiple <code>olcAuthzRegexp </code> values can be specified to allow for multiple matching and replacement patterns. The matching patterns are checked in the order they appear in the attribute, stopping at the first successful match. </p>
@@ -138,10 +131,8 @@ description: "slapd-config – configuration backend to slapd"
 <dt><code>olcLogLevel: &lt;integer&gt; [&#8230;]</code></dt>
 <dd>Specify the level at which debugging statements and operation statistics should be syslogged (currently logged to the <code>syslogd</code>(8) LOG_LOCAL4 facility). They must be considered subsystems rather than increasingly verbose log levels. Some messages with higher priority are logged regardless of the configured loglevel as soon as any logging is configured. Log levels are additive, and available levels are:</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>1</code></dt>
 <dd><code>(0x1 trace)</code> trace function calls</dd>
 <dt><code>2</code></dt>
@@ -192,7 +183,7 @@ description: "slapd-config – configuration backend to slapd"
 <dt><code>olcRootDSE: &lt;file&gt;</code></dt>
 <dd>Specify the name of an <a href="/docs/linux/man/5-ldif/">LDIF</a>(5) file containing user defined attributes for the root DSE. These attributes are returned in addition to the attributes normally produced by slapd. </dd>
 <p> The root DSE is an entry with information about the server and its capabilities, in operational attributes. It has the empty DN, and can be read with e.g.:<br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr> ldapsearch -x -b &quot;&quot; -s base &quot;+&quot;<br/>
+ &nbsp;&nbsp;&nbsp;&nbsp; ldapsearch -x -b &quot;&quot; -s base &quot;+&quot;<br/>
  See RFC 4512 section 5.1 for details.</p>
 <dt><code>olcSaslAuxprops: &lt;plugin&gt; [&#8230;]</code></dt>
 <dd>Specify which auxprop plugins to use for authentication lookups. The default is empty, which just uses slapd&#8217;s internal support. Usually no other auxprop plugins are needed.</dd>
@@ -225,10 +216,8 @@ description: "slapd-config – configuration backend to slapd"
 <dt><code>olcTLSCipherSuite: &lt;cipher-suite-spec&gt;</code></dt>
 <dd>Permits configuring what ciphers will be accepted and the preference order. &lt;cipher-suite-spec&gt; should be a cipher specification for the TLS library in use (OpenSSL, GnuTLS, or Mozilla NSS). Example:</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><i>OpenSSL:</i></dt>
 <dd>olcTLSCipherSuite: HIGH:MEDIUM:+SSLv2</dd>
 <dt><i>GnuTLS:</i></dt>
@@ -236,7 +225,7 @@ description: "slapd-config – configuration backend to slapd"
 </dl>
 <p> To check what ciphers a given spec selects in OpenSSL, use: </p>
 <pre> openssl ciphers -v &lt;cipher-suite-spec&gt;</pre>
-<p>With GnuTLS the available specs can be found in the manual page of <code>gnutls-cli</code>(1) (see the description of the option <code>&#8211;priority</code>). </p>
+<p>With GnuTLS the available specs can be found in the manual page of <code>gnutls-cli</code>(1) (see the description of the option <code>--priority</code>). </p>
 <p> In older versions of GnuTLS, where gnutls-cli does not support the option &#8211;priority, you can obtain the &#8212; more limited &#8212; list of ciphers by calling: </p>
 <pre> gnutls-cli -l</pre>
 <p>When using Mozilla NSS, the OpenSSL cipher suite specifications are used and translated into the format used internally by Mozilla NSS. There isn&#8217;t an easy way to list the cipher suites from the command line. The authoritative list is in the source code for Mozilla NSS in the file sslinfo.c in the structure </p>
@@ -271,8 +260,7 @@ description: "slapd-config – configuration backend to slapd"
 <dt><code>olcTLSVerifyClient: &lt;level&gt;</code></dt>
 <dd>Specifies what checks to perform on client certificates in an incoming TLS session, if any. The <code>&lt;level&gt;</code> can be specified as one of the following keywords:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>never</code></dt>
 <dd>This is the default. <code>slapd</code> will not ask the client for a certificate.</dd>
 <dt><code>allow</code></dt>
@@ -286,8 +274,7 @@ description: "slapd-config – configuration backend to slapd"
 <dt><code>olcTLSCRLCheck: &lt;level&gt;</code></dt>
 <dd>Specifies if the Certificate Revocation List (CRL) of the CA should be used to verify if the client certificates have not been revoked. This requires <code>olcTLSCACertificatePath</code> parameter to be set. This parameter is ignored with GnuTLS and Mozilla NSS. <code>&lt;level&gt;</code> can be specified as one of the following keywords:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>none</code></dt>
 <dd>No CRL checks are performed</dd>
 <dt><code>peer</code></dt>
@@ -307,21 +294,18 @@ description: "slapd-config – configuration backend to slapd"
 <h2>Schema Options</h2>
 <p>Schema definitions are created as entries in the <code>cn=schema,cn=config</code> subtree. These entries must have the olcSchemaConfig objectClass. As noted above, the actual <code>cn=schema,cn=config</code> entry is predefined and any values specified for it are ignored. </p>
 <dl>
-<dt> <code>olcAttributetypes: (&nbsp;<wbr>&lt;oid&gt;<br/>
-&nbsp;<wbr>[NAME&nbsp;<wbr>&lt;name&gt;]&nbsp;<wbr>[DESC&nbsp;<wbr>&lt;description&gt;]&nbsp;<wbr>[OBSOLETE]&nbsp;<wbr>[SUP&nbsp;<wbr>&lt;oid&gt;]&nbsp;<wbr>[EQUALITY&nbsp;<wbr>&lt;oid&gt;]&nbsp;<wbr>[ORDERING&nbsp;<wbr>&lt;oid&gt;]&nbsp;<wbr>[SUBSTR&nbsp;<wbr>&lt;oid&gt;]&nbsp;<wbr>[SYNTAX&nbsp;<wbr>&lt;oidlen&gt;]&nbsp;<wbr>[SINGLE-VALUE]&nbsp;<wbr>[COLLECTIVE]&nbsp;<wbr>[NO-USER-MODIFICATION]&nbsp;<wbr>[USAGE&nbsp;<wbr>&lt;attributeUsage&gt;]&nbsp;<wbr>)</code></dt>
+<dt> <code>olcAttributetypes: (&nbsp;&lt;oid&gt;<br/>
+&nbsp;[NAME&nbsp;&lt;name&gt;]&nbsp;[DESC&nbsp;&lt;description&gt;]&nbsp;[OBSOLETE]&nbsp;[SUP&nbsp;&lt;oid&gt;]&nbsp;[EQUALITY&nbsp;&lt;oid&gt;]&nbsp;[ORDERING&nbsp;&lt;oid&gt;]&nbsp;[SUBSTR&nbsp;&lt;oid&gt;]&nbsp;[SYNTAX&nbsp;&lt;oidlen&gt;]&nbsp;[SINGLE-VALUE]&nbsp;[COLLECTIVE]&nbsp;[NO-USER-MODIFICATION]&nbsp;[USAGE&nbsp;&lt;attributeUsage&gt;]&nbsp;)</code></dt>
 <dl>
-<dd>
-</dd><dd>Specify an attribute type using the LDAPv3 syntax defined in RFC 4512. The slapd parser extends the RFC 4512 definition by allowing string forms as well as numeric OIDs to be used for the attribute OID and attribute syntax OID. (See the <code>olcObjectIdentifier</code> description.)</dd></dl>
-<dt> <code>olcDitContentRules: (&nbsp;<wbr>&lt;oid&gt;<br/>
-&nbsp;<wbr>[NAME&nbsp;<wbr>&lt;name&gt;]&nbsp;<wbr>[DESC&nbsp;<wbr>&lt;description&gt;]&nbsp;<wbr>[OBSOLETE]&nbsp;<wbr>[AUX&nbsp;<wbr>&lt;oids&gt;]&nbsp;<wbr>[MUST&nbsp;<wbr>&lt;oids&gt;]&nbsp;<wbr>[MAY&nbsp;<wbr>&lt;oids&gt;]&nbsp;<wbr>[NOT&nbsp;<wbr>&lt;oids&gt;]&nbsp;<wbr>)</code></dt>
+<dd>Specify an attribute type using the LDAPv3 syntax defined in RFC 4512. The slapd parser extends the RFC 4512 definition by allowing string forms as well as numeric OIDs to be used for the attribute OID and attribute syntax OID. (See the <code>olcObjectIdentifier</code> description.)</dd></dl>
+<dt> <code>olcDitContentRules: (&nbsp;&lt;oid&gt;<br/>
+&nbsp;[NAME&nbsp;&lt;name&gt;]&nbsp;[DESC&nbsp;&lt;description&gt;]&nbsp;[OBSOLETE]&nbsp;[AUX&nbsp;&lt;oids&gt;]&nbsp;[MUST&nbsp;&lt;oids&gt;]&nbsp;[MAY&nbsp;&lt;oids&gt;]&nbsp;[NOT&nbsp;&lt;oids&gt;]&nbsp;)</code></dt>
 <dl>
-<dd>
-</dd><dd>Specify an DIT Content Rule using the LDAPv3 syntax defined in RFC 4512. The slapd parser extends the RFC 4512 definition by allowing string forms as well as numeric OIDs to be used for the attribute OID and attribute syntax OID. (See the <code>olcObjectIdentifier</code> description.)</dd></dl>
-<dt> <code>olcObjectClasses: (&nbsp;<wbr>&lt;oid&gt;<br/>
-&nbsp;<wbr>[NAME&nbsp;<wbr>&lt;name&gt;]&nbsp;<wbr>[DESC&nbsp;<wbr>&lt;description&gt;]&nbsp;<wbr>[OBSOLETE]&nbsp;<wbr>[SUP&nbsp;<wbr>&lt;oids&gt;]&nbsp;<wbr>[{&nbsp;<wbr>ABSTRACT | STRUCTURAL | AUXILIARY&nbsp;<wbr>}]&nbsp;<wbr>[MUST&nbsp;<wbr>&lt;oids&gt;]&nbsp;<wbr>[MAY&nbsp;<wbr>&lt;oids&gt;]&nbsp;<wbr>)</code></dt>
+<dd>Specify an DIT Content Rule using the LDAPv3 syntax defined in RFC 4512. The slapd parser extends the RFC 4512 definition by allowing string forms as well as numeric OIDs to be used for the attribute OID and attribute syntax OID. (See the <code>olcObjectIdentifier</code> description.)</dd></dl>
+<dt> <code>olcObjectClasses: (&nbsp;&lt;oid&gt;<br/>
+&nbsp;[NAME&nbsp;&lt;name&gt;]&nbsp;[DESC&nbsp;&lt;description&gt;]&nbsp;[OBSOLETE]&nbsp;[SUP&nbsp;&lt;oids&gt;]&nbsp;[{&nbsp;ABSTRACT | STRUCTURAL | AUXILIARY&nbsp;}]&nbsp;[MUST&nbsp;&lt;oids&gt;]&nbsp;[MAY&nbsp;&lt;oids&gt;]&nbsp;)</code></dt>
 <dl>
-<dd>
-</dd><dd>Specify an objectclass using the LDAPv3 syntax defined in RFC 4512. The slapd parser extends the RFC 4512 definition by allowing string forms as well as numeric OIDs to be used for the object class OID. (See the <code>olcObjectIdentifier</code> description.) Object classes are &quot;STRUCTURAL&quot; by default.</dd></dl>
+<dd>Specify an objectclass using the LDAPv3 syntax defined in RFC 4512. The slapd parser extends the RFC 4512 definition by allowing string forms as well as numeric OIDs to be used for the object class OID. (See the <code>olcObjectIdentifier</code> description.) Object classes are &quot;STRUCTURAL&quot; by default.</dd></dl>
 <dt><code>olcObjectIdentifier: &lt;name&gt; { &lt;oid&gt; | &lt;name&gt;[:&lt;suffix&gt;] }</code></dt>
 <dd>Define a string name that equates to the given OID. The string can be used in place of the numeric OID in objectclass and attribute definitions. The name can also be used with a suffix of the form &quot;:xx&quot; in which case the value &quot;oid.xx&quot; will be used. </dd>
 </dl>
@@ -359,14 +343,12 @@ description: "slapd-config – configuration backend to slapd"
 <dt><code>olcSecurity: &lt;factors&gt;</code></dt>
 <dd>Specify a set of security strength factors (separated by white space) to require (see <code>olcSaslSecprops</code>&#8216;s <code>minssf</code> option for a description of security strength factors). The directive may be specified globally and/or per-database. <code>ssf=&lt;n&gt;</code> specifies the overall security strength factor. <code>transport=&lt;n&gt;</code> specifies the transport security strength factor. <code>tls=&lt;n&gt;</code> specifies the TLS security strength factor. <code>sasl=&lt;n&gt;</code> specifies the SASL security strength factor. <code>update_ssf=&lt;n&gt;</code> specifies the overall security strength factor to require for directory updates. <code>update_transport=&lt;n&gt;</code> specifies the transport security strength factor to require for directory updates. <code>update_tls=&lt;n&gt;</code> specifies the TLS security strength factor to require for directory updates. <code>update_sasl=&lt;n&gt;</code> specifies the SASL security strength factor to require for directory updates. <code>simple_bind=&lt;n&gt;</code> specifies the security strength factor required for <i>simple</i> username/password authentication. Note that the <code>transport</code> factor is measure of security provided by the underlying transport, e.g. ldapi:// (and eventually IPSEC). It is not normally used.</dd>
 <dt><code>olcSizeLimit: {&lt;integer&gt;|unlimited}</code></dt>
-<dd>
-</dd><dt><code>olcSizeLimit: size[.{soft|hard|unchecked}]=&lt;integer&gt; [&#8230;]</code></dt>
+<dt><code>olcSizeLimit: size[.{soft|hard|unchecked}]=&lt;integer&gt; [&#8230;]</code></dt>
 <dd>Specify the maximum number of entries to return from a search operation. The default size limit is 500. Use <code>unlimited</code> to specify no limits. The second format allows a fine grain setting of the size limits. Extra args can be added in the same value or as additional values. See <code>olcLimits</code> for an explanation of the different flags.</dd>
 <dt><code>olcSortVals: &lt;attr&gt; [&#8230;]</code></dt>
 <dd>Specify a list of multi-valued attributes whose values will always be maintained in sorted order. Using this option will allow Modify, Compare, and filter evaluations on these attributes to be performed more efficiently. The resulting sort order depends on the attributes&#8217; syntax and matching rules and may not correspond to lexical order or any other recognizable order. This setting is only allowed in the frontend entry.</dd>
 <dt><code>olcTimeLimit: {&lt;integer&gt;|unlimited}</code></dt>
-<dd>
-</dd><dt><code>olcTimeLimit: time[.{soft|hard}]=&lt;integer&gt; [&#8230;]</code></dt>
+<dt><code>olcTimeLimit: time[.{soft|hard}]=&lt;integer&gt; [&#8230;]</code></dt>
 <dd>Specify the maximum number of seconds (in real time) <code>slapd</code> will spend answering a search request. The default time limit is 3600. Use <code>unlimited</code> to specify no limits. The second format allows a fine grain setting of the time limits. Extra args can be added in the same value or as additional values. See <code>olcLimits</code> for an explanation of the different flags. </dd>
 </dl>
 <h2>General Database Options</h2>
@@ -381,23 +363,18 @@ description: "slapd-config – configuration backend to slapd"
 <dt><code>olcLimits: &lt;selector&gt; &lt;limit&gt; [&lt;limit&gt; [&#8230;]]</code></dt>
 <dd>Specify time and size limits based on the operation&#8217;s initiator or base DN. The argument <code>&lt;selector&gt;</code> can be any of</dd>
 <dl>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt>anonymous | users | [&lt;dnspec&gt;=]&lt;pattern&gt; | group[/oc[/at]]=&lt;pattern&gt;</dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <p> with</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&lt;dnspec&gt; ::= dn[.&lt;type&gt;][.&lt;style&gt;]</dt>
-<dd>
-</dd><dt>&lt;type&gt; ::= self | this</dt>
-<dd>
-</dd><dt>&lt;style&gt; ::= exact | base | onelevel | subtree | children | regex | anonymous</dt>
-<dd></dd></dl>
+<dt>&lt;type&gt; ::= self | this</dt>
+<dt>&lt;style&gt; ::= exact | base | onelevel | subtree | children | regex | anonymous</dt>
+</dl>
 </dl>
 <p> DN type <code>self</code> is the default and means the bound user, while <code>this</code> means the base DN of the operation. The term <code>anonymous</code> matches all unauthenticated clients. The term <code>users</code> matches all authenticated clients; otherwise an <code>exact</code> dn pattern is assumed unless otherwise specified by qualifying the (optional) key string <code>dn</code> with <code>exact</code> or <code>base</code> (which are synonyms), to require an exact match; with <code>onelevel</code>, to require exactly one level of depth match; with <code>subtree</code>, to allow any level of depth match, including the exact match; with <code>children</code>, to allow any level of depth match, not including the exact match; <code>regex</code> explicitly requires the (default) match based on POSIX (&#8221;extended&#8221;) regular expression pattern. Finally, <code>anonymous</code> matches unbound operations; the <code>pattern</code> field is ignored. The same behavior is obtained by using the <code>anonymous</code> form of the <code>&lt;selector&gt;</code> clause. The term <code>group</code>, with the optional objectClass <code>oc</code> and attributeType <code>at</code> fields, followed by <code>pattern</code>, sets the limits for any DN listed in the values of the <code>at</code> attribute (default <code>member</code>) of the <code>oc</code> group objectClass (default <code>groupOfNames</code>) whose DN exactly matches <code>pattern</code>. </p>
 <p> The currently supported limits are <code>size</code> and <code>time</code>. </p>
@@ -439,8 +416,7 @@ description: "slapd-config – configuration backend to slapd"
 <dd>Store the syncrepl contextCSN in a subentry instead of the context entry of the database. The subentry&#8217;s RDN will be &quot;cn=ldapsync&quot;. The default is FALSE, meaning the contextCSN is stored in the context entry.</dd>
 <dt> <code>olcSyncrepl: rid=&lt;replica ID&gt;</code> <code>provider=ldap[s]://&lt;hostname&gt;[:port]</code> <code>searchbase=&lt;base DN&gt;</code> <code>[type=refreshOnly|refreshAndPersist]</code> <code>[interval=dd:hh:mm:ss]</code> <code>[retry=[&lt;retry interval&gt; &lt;# of retries&gt;]+]</code> <code>[filter=&lt;filter str&gt;]</code> <code>[scope=sub|one|base|subord]</code> <code>[attrs=&lt;attr list&gt;]</code> <code>[exattrs=&lt;attr list&gt;]</code> <code>[attrsonly]</code> <code>[sizelimit=&lt;limit&gt;]</code> <code>[timelimit=&lt;limit&gt;]</code> <code>[schemachecking=on|off]</code> <code>[network-timeout=&lt;seconds&gt;]</code> <code>[timeout=&lt;seconds&gt;]</code> <code>[bindmethod=simple|sasl]</code> <code>[binddn=&lt;dn&gt;]</code> <code>[saslmech=&lt;mech&gt;]</code> <code>[authcid=&lt;identity&gt;]</code> <code>[authzid=&lt;identity&gt;]</code> <code>[credentials=&lt;passwd&gt;]</code> <code>[realm=&lt;realm&gt;]</code> <code>[secprops=&lt;properties&gt;]</code> <code>[keepalive=&lt;idle&gt;:&lt;probes&gt;:&lt;interval&gt;]</code> <code>[starttls=yes|critical]</code> <code>[tls_cert=&lt;file&gt;]</code> <code>[tls_key=&lt;file&gt;]</code> <code>[tls_cacert=&lt;file&gt;]</code> <code>[tls_cacertdir=&lt;path&gt;]</code> <code>[tls_reqcert=never|allow|try|demand]</code> <code>[tls_ciphersuite=&lt;ciphers&gt;]</code> <code>[tls_crlcheck=none|peer|all]</code> <code>[tls_protocol_min=&lt;major&gt;[.&lt;minor&gt;]]</code> <code>[suffixmassage=&lt;real DN&gt;]</code> <code>[logbase=&lt;base DN&gt;]</code> <code>[logfilter=&lt;filter str&gt;]</code> <code>[syncdata=default|accesslog|changelog]</code></dt>
 <dl>
-<dd>
-</dd><dd>Specify the current database as a replica which is kept up-to-date with the master content by establishing the current <code><a href="/docs/linux/man/8-slapd/">slapd</a></code>(8) as a replication consumer site running a <code>syncrepl</code> replication engine. The replica content is kept synchronized to the master content using the LDAP Content Synchronization protocol. Refer to the &quot;OpenLDAP Administrator&#8217;s Guide&quot; for detailed information on setting up a replicated <code>slapd</code> directory service using the <code>syncrepl</code> replication engine. </dd>
+<dd>Specify the current database as a replica which is kept up-to-date with the master content by establishing the current <code><a href="/docs/linux/man/8-slapd/">slapd</a></code>(8) as a replication consumer site running a <code>syncrepl</code> replication engine. The replica content is kept synchronized to the master content using the LDAP Content Synchronization protocol. Refer to the &quot;OpenLDAP Administrator&#8217;s Guide&quot; for detailed information on setting up a replicated <code>slapd</code> directory service using the <code>syncrepl</code> replication engine. </dd>
 <p> <code>rid</code> identifies the current <code>syncrepl</code> directive within the replication consumer site. It is a non-negative integer having no more than three decimal digits. </p>
 <p> <code>provider</code> specifies the replication provider site containing the master content as an LDAP URI. If &lt;port&gt; is not given, the standard LDAP port number (389 or 636) is used. </p>
 <p> The content of the <code>syncrepl</code> replica is defined using a search specification as its result set. The consumer <code>slapd</code> will send search requests to the provider <code>slapd</code> according to the search specification. The search specification includes <code>searchbase, scope, filter, attrs, attrsonly, sizelimit,</code> and <code>timelimit</code> parameters as in the normal search specification. The <code>exattrs</code> option may also be used to specify attributes that should be omitted from incoming entries. The <code>scope</code> defaults to <code>sub</code>, the <code>filter</code> defaults to <code>(objectclass=*)</code>, and there is no default <code>searchbase</code>. The <code>attrs</code> list defaults to <code>&quot;*,+&quot;</code> to return all user and operational attributes, and <code>attrsonly</code> and <code>exattrs</code> are unset by default. The <code>sizelimit</code> and <code>timelimit</code> only accept &quot;unlimited&quot; and positive integers, and both default to &quot;unlimited&quot;. Note, however, that any provider-side limits for the replication identity will be enforced by the provider regardless of the limits requested by the LDAP Content Synchronization operation, much like for any other search operation. </p>

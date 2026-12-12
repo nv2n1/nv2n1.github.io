@@ -41,17 +41,17 @@ description: "infotopam – convert Amiga .info icons to PAM"
 <dl>
 <dt><code>-forcecolor</code></dt>
 <dd>
-<p>&nbsp;<wbr>&nbsp;<wbr> </p>
+<p>&nbsp;&nbsp; </p>
 <p> Forces <code>infotopam</code> to convert 1 bit-plane icons to color PAM<br/>
-&nbsp;<wbr>&nbsp;<wbr>images instead of bitmap PAM images.&nbsp;<wbr>&nbsp;<wbr><code>infotopam</code>&nbsp;<wbr>uses the index 2<br/>
-&nbsp;<wbr>&nbsp;<wbr>color for black and the index 1 color for white&nbsp;<wbr>(more on this<br/>
-&nbsp;<wbr>&nbsp;<wbr>below). </p>
+&nbsp;&nbsp;images instead of bitmap PAM images.&nbsp;&nbsp;<code>infotopam</code>&nbsp;uses the index 2<br/>
+&nbsp;&nbsp;color for black and the index 1 color for white&nbsp;(more on this<br/>
+&nbsp;&nbsp;below). </p>
 </dd><dt><code>-numcolors</code> <i>numcolors</i></dt>
 <dd>
-<p>&nbsp;<wbr>&nbsp;<wbr> </p>
+<p>&nbsp;&nbsp; </p>
 <p> Tells <code>infotopam</code> how many colors to override. Pixels in the<br/>
-&nbsp;<wbr>&nbsp;<wbr>Amiga .info files are assigned an index value rather than a specific color.<br/>
-&nbsp;<wbr>&nbsp;<wbr>The standard colors for a 2 bit-plane icon are: </p>
+&nbsp;&nbsp;Amiga .info files are assigned an index value rather than a specific color.<br/>
+&nbsp;&nbsp;The standard colors for a 2 bit-plane icon are: </p>
 <pre>
     Index 0:  Blue   (00, 55, AA)
     Index 1:  White  (FF, FF, FF)
@@ -59,18 +59,18 @@ description: "infotopam – convert Amiga .info icons to PAM"
     Index 3:  Orange (FF, 8A, 00)
 </pre>
 <p> To override the colors, first specify how many colors to override using<br/>
-&nbsp;<wbr>&nbsp;<wbr><i>-numcolors</i>, then specify an&nbsp;<wbr>(<i>index color</i>)&nbsp;<wbr>pair for each color<br/>
-&nbsp;<wbr>&nbsp;<wbr>you want to override, where&nbsp;<wbr><i>index</i>&nbsp;<wbr>is a value from 0 to 3 and<br/>
-&nbsp;<wbr>&nbsp;<wbr><i>color</i>&nbsp;<wbr>the new color for that index.&nbsp;<wbr>&nbsp;<wbr>Specify&nbsp;<wbr><i>color</i>&nbsp;<wbr>as<br/>
-&nbsp;<wbr>&nbsp;<wbr>described for the&nbsp;<wbr> <code>ppm_parsecolor()</code> argument . </p>
+&nbsp;&nbsp;<i>-numcolors</i>, then specify an&nbsp;(<i>index color</i>)&nbsp;pair for each color<br/>
+&nbsp;&nbsp;you want to override, where&nbsp;<i>index</i>&nbsp;is a value from 0 to 3 and<br/>
+&nbsp;&nbsp;<i>color</i>&nbsp;the new color for that index.&nbsp;&nbsp;Specify&nbsp;<i>color</i>&nbsp;as<br/>
+&nbsp;&nbsp;described for the&nbsp; <code>ppm_parsecolor()</code> argument . </p>
 </dd><dt><code>-selected</code></dt>
 <dd>
-<p>&nbsp;<wbr>&nbsp;<wbr> Tells <code>infotopam</code> to convert the selected (second) icon instead of<br/>
-&nbsp;<wbr>&nbsp;<wbr>the normal&nbsp;<wbr>(first)&nbsp;<wbr>icon.&nbsp;<wbr>&nbsp;<wbr>Each Amiga .info icon file contains two icon<br/>
-&nbsp;<wbr>&nbsp;<wbr>images.&nbsp;<wbr>&nbsp;<wbr>The first image is the normal, unselected icon, and the second<br/>
-&nbsp;<wbr>&nbsp;<wbr>image is the selected icon.&nbsp;<wbr>&nbsp;<wbr>By default&nbsp;<wbr><code>infotopam</code>&nbsp;<wbr>converts the first<br/>
-&nbsp;<wbr>&nbsp;<wbr>icon.&nbsp;<wbr>&nbsp;<wbr>You can tell&nbsp;<wbr><code>infotopam</code>&nbsp;<wbr>to convert the second icon by using the<br/>
-&nbsp;<wbr>&nbsp;<wbr><i>-selected</i>&nbsp;<wbr>option. </p>
+<p>&nbsp;&nbsp; Tells <code>infotopam</code> to convert the selected (second) icon instead of<br/>
+&nbsp;&nbsp;the normal&nbsp;(first)&nbsp;icon.&nbsp;&nbsp;Each Amiga .info icon file contains two icon<br/>
+&nbsp;&nbsp;images.&nbsp;&nbsp;The first image is the normal, unselected icon, and the second<br/>
+&nbsp;&nbsp;image is the selected icon.&nbsp;&nbsp;By default&nbsp;<code>infotopam</code>&nbsp;converts the first<br/>
+&nbsp;&nbsp;icon.&nbsp;&nbsp;You can tell&nbsp;<code>infotopam</code>&nbsp;to convert the second icon by using the<br/>
+&nbsp;&nbsp;<i>-selected</i>&nbsp;option. </p>
 </dd></dl>
 <p> All options can be abbreviated to their shortest unique prefix. </p>
 <h2>SEE ALSO</h2>
@@ -106,11 +106,10 @@ description: "infotopam – convert Amiga .info icons to PAM"
 <p> Each icon header contains the icon width and height, which can be smaller than the object width and height, and the number of bit-planes. </p>
 <p> The icon data has the following format: </p>
 <dl>
-<dt>
-</dt><dd>
-&nbsp;<wbr> </dd>
+<dd>
+&nbsp; </dd>
 <p> <i>BIT-PLANE</i> planes, each with <i>HEIGHT</i> rows of (<i>WIDTH</i><br/>
-&nbsp;<wbr>+15)&nbsp;<wbr>/&nbsp;<wbr>16&nbsp;<wbr>*&nbsp;<wbr>2 bytes length.</dl>
+&nbsp;+15)&nbsp;/&nbsp;16&nbsp;*&nbsp;2 bytes length.</dl>
 <p> So if you have a 9x3x2 icon, the icon data will look like this: </p>
 <pre>
     aaaa aaaa a000 0000

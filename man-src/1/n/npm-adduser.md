@@ -11,8 +11,7 @@ description: "npm-adduser – Add a registry user account"
 <p> <code>npm-adduser</code> &#8211; Add a registry user account </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm adduser[--registry = url][--scope = @orgname][--always - auth][--auth - type = legacy] aliases : login, add - user
 </code></pre>
@@ -32,8 +31,7 @@ npm adduser[--registry = url][--scope = @orgname][--always - auth][--auth - type
 <p> Default: none </p>
 <p> If specified, the user and login credentials given will be associated with the specified scope. See npm help <code>scope</code>. You can use both at the same time, e.g. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     npm adduser --registry=<a rel="nofollow" href="http://myregistry.example.com">http://myregistry.example.com</a> --scope=@myco
 </pre>
@@ -41,10 +39,9 @@ npm adduser[--registry = url][--scope = @orgname][--always - auth][--auth - type
 <p> This will set a registry for the given scope and login or create a user for that registry at the same time.</p>
 <h3>always-auth</h3>
 <p> Default: false </p>
-<p> If specified, save configuration indicating that all requests to the given registry should include authorization information. Useful for private registries. Can be used with <code>&#8211;registry</code> and / or <code>&#8211;scope</code>, e.g. </p>
+<p> If specified, save configuration indicating that all requests to the given registry should include authorization information. Useful for private registries. Can be used with <code>--registry</code> and / or <code>--scope</code>, e.g. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
     npm adduser --registry=<a rel="nofollow" href="http://private-registry.example.com">http://private-registry.example.com</a> --always-auth
 </pre>

@@ -66,12 +66,9 @@ $ pkg - config-- print - errors-- define - variable = prefix = / foo-- variable 
 <dt><i>&#8211;uninstalled</i></dt>
 <dd> Normally if you request the package &quot;foo&quot; and the package &quot;foo-uninstalled&quot; exists, <i>pkg-config</i> will prefer the &quot;-uninstalled&quot; variant. This allows compilation/linking against uninstalled packages. If you specify the &quot;&#8211;uninstalled&quot; option, <i>pkg-config</i> will return successfully if any &quot;-uninstalled&quot; packages are being used, and return failure (false) otherwise. (The PKG_CONFIG_DISABLE_UNINSTALLED environment variable keeps <i>pkg-config</i> from implicitly choosing &quot;-uninstalled&quot; packages, so if that variable is set, they will only have been used if you pass a name like &quot;foo-uninstalled&quot; on the command line explicitly.)</dd>
 <dt><i>&#8211;exists</i></dt>
-<dd>
-</dd><dt><i>&#8211;atleast-version=VERSION</i></dt>
-<dd>
-</dd><dt><i>&#8211;exact-version=VERSION</i></dt>
-<dd>
-</dd><dt><i>&#8211;max-version=VERSION</i></dt>
+<dt><i>&#8211;atleast-version=VERSION</i></dt>
+<dt><i>&#8211;exact-version=VERSION</i></dt>
+<dt><i>&#8211;max-version=VERSION</i></dt>
 <dd> These options test whether the package or list of packages on the command line are known to <i>pkg-config</i>, and optionally whether the version number of a package meets certain constraints. If all packages exist and meet the specified version constraints, <i>pkg-config</i> exits successfully. Otherwise it exits unsuccessfully. Only the first VERSION comparing option will be honored. Subsequent options of this type will be ignored. </dd>
 <p> Rather than using the version-test options, you can simply give a version constraint after each package name, for example: </p>
 <pre>

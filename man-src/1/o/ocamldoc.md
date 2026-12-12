@@ -10,7 +10,7 @@ description: "ocamldoc – The OCaml documentation generator"
 
 <p> ocamldoc &#8211; The OCaml documentation generator </p>
 <h2>SYNOPSIS</h2>
-<p> <code>ocamldoc</code> [ <i>options</i> ] <i>filename</i>&nbsp;<wbr>&#8230; </p>
+<p> <code>ocamldoc</code> [ <i>options</i> ] <i>filename</i>&nbsp;&#8230; </p>
 <h2>DESCRIPTION</h2>
 <p> The OCaml documentation generator <code><a href="/docs/linux/man/1-ocamldoc/">ocamldoc</a></code>(1) generates documentation from special comments embedded in source files. The comments used by <code>ocamldoc</code> are of the form <i>(** &#8230; *)</i> and follow the format described in the <i>The OCaml user&#8217;s manual</i>. </p>
 <p> <code>ocamldoc</code> can produce documentation in various formats: HTML, LaTeX, TeXinfo, Unix man pages, and <code><a href="/docs/linux/man/1-dot/">dot</a></code>(1) dependency graphs. Moreover, users can add their own custom generators. </p>
@@ -28,26 +28,26 @@ description: "ocamldoc – The OCaml documentation generator"
 <dt><code>-man</code></dt>
 <dd> Generate documentation as a set of Unix man pages. The generated pages are stored in the current directory, or in the directory specified with the <code>-d</code> option.</dd>
 <dt><code>-dot</code></dt>
-<dd> Generate a dependency graph for the toplevel modules, in a format suitable for displaying and processing by <i><a href="/docs/linux/man/1-dot/">dot</a></i>(1). The <i><a href="/docs/linux/man/1-dot/">dot</a></i>(1) tool is available from <i><a rel="nofollow" href="http://www.research.att.com/sw/tools/graphviz/">http://www.research.att.com/sw/tools/graphviz/</a></i>. The textual representation of the graph is written to the file <i>ocamldoc.out</i>, or to the file specified with the <code>-o</code> option. Use <code>dot</code><i>&nbsp;<wbr>ocamldoc.out</i> to display it.</dd>
-<dt><code>-g</code><i>&nbsp;<wbr>file</i></dt>
+<dd> Generate a dependency graph for the toplevel modules, in a format suitable for displaying and processing by <i><a href="/docs/linux/man/1-dot/">dot</a></i>(1). The <i><a href="/docs/linux/man/1-dot/">dot</a></i>(1) tool is available from <i><a rel="nofollow" href="http://www.research.att.com/sw/tools/graphviz/">http://www.research.att.com/sw/tools/graphviz/</a></i>. The textual representation of the graph is written to the file <i>ocamldoc.out</i>, or to the file specified with the <code>-o</code> option. Use <code>dot</code><i>&nbsp;ocamldoc.out</i> to display it.</dd>
+<dt><code>-g</code><i>&nbsp;file</i></dt>
 <dd> Dynamically load the given file (which extension usually is .cmo or .cma), which defines a custom documentation generator. If the given file is a simple one and does not exist in the current directory, then <code>ocamldoc</code> looks for it in the custom generators default directory, and in the directories specified with the <code>-i</code> option.</dd>
 <dt><code>-customdir</code></dt>
 <dd> Display the custom generators default directory.</dd>
-<dt><code>-i</code><i>&nbsp;<wbr>directory</i></dt>
+<dt><code>-i</code><i>&nbsp;directory</i></dt>
 <dd> Add the given directory to the path where to look for custom generators.</dd></dl>
 <h3>General options</h3>
 <dl>
-<dt><code>-d</code><i>&nbsp;<wbr>dir</i></dt>
+<dt><code>-d</code><i>&nbsp;dir</i></dt>
 <dd> Generate files in directory <i>dir</i>, rather than the current directory.</dd>
-<dt><code>-dump</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>-dump</code><i>&nbsp;file</i></dt>
 <dd> Dump collected information into <i>file</i>. This information can be read with the <code>-load</code> option in a subsequent invocation of <code><a href="/docs/linux/man/1-ocamldoc/">ocamldoc</a></code>(1).</dd>
-<dt><code>-hide</code><i>&nbsp;<wbr>modules</i></dt>
+<dt><code>-hide</code><i>&nbsp;modules</i></dt>
 <dd> Hide the given complete module names in the generated documentation. <i>modules</i> is a list of complete module names are separated by commas (,), without blanks. For instance: <i>Pervasives,M2.M3</i>.</dd>
 <dt><code>-inv-merge-ml-mli</code></dt>
 <dd> Reverse the precedence of implementations and interfaces when merging. All elements in implementation files are kept, and the <code>-m</code> option indicates which parts of the comments in interface files are merged with the comments in implementation files.</dd>
 <dt><code>-keep-code</code></dt>
 <dd> Always keep the source code for values, methods and instance variables, when available. The source code is always kept when a .ml file is given, but is by default discarded when a .mli is given. This option allows to always keep the source code.</dd>
-<dt><code>-load</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>-load</code><i>&nbsp;file</i></dt>
 <dd> Load information from <i>file</i>, which has been produced by <code>ocamldoc -dump</code>. Several <code>-load</code> options can be given.</dd>
 <dt><code>-m</code><i>flags</i></dt>
 <dd> Specify merge options between interfaces and implementations. <i>flags</i> can be one or several of the following characters: </dd>
@@ -65,19 +65,19 @@ description: "ocamldoc – The OCaml documentation generator"
 <dd> Do not allow custom @-tags.</dd>
 <dt><code>-no-stop</code></dt>
 <dd> Keep elements placed after the <code>(**/**)</code> special comment.</dd>
-<dt><code>-o</code><i>&nbsp;<wbr>file</i></dt>
-<dd> Output the generated documentation to <i>file</i> instead of <i>ocamldoc.out</i>. This option is meaningful only in conjunction with the <code>-latex</code>,<code>&nbsp;<wbr>-texi</code>, or<code>&nbsp;<wbr>-dot</code> options.</dd>
-<dt><code>-pp</code><i>&nbsp;<wbr>command</i></dt>
+<dt><code>-o</code><i>&nbsp;file</i></dt>
+<dd> Output the generated documentation to <i>file</i> instead of <i>ocamldoc.out</i>. This option is meaningful only in conjunction with the <code>-latex</code>,<code>&nbsp;-texi</code>, or<code>&nbsp;-dot</code> options.</dd>
+<dt><code>-pp</code><i>&nbsp;command</i></dt>
 <dd> Pipe sources through preprocessor <i>command</i>.</dd>
-<dt><code>-ppx</code><i>&nbsp;<wbr>command</i></dt>
+<dt><code>-ppx</code><i>&nbsp;command</i></dt>
 <dd> Pipe abstract syntax tree through preprocessor <i>command</i>.</dd>
 <dt><code>-sort</code></dt>
 <dd> Sort the list of top-level modules before generating the documentation.</dd>
 <dt><code>-stars</code></dt>
 <dd> Remove blank characters until the first asterisk (&#8216;*&#8217;) in each line of comments.</dd>
-<dt><code>-t</code><i>&nbsp;<wbr>title</i></dt>
+<dt><code>-t</code><i>&nbsp;title</i></dt>
 <dd> Use <i>title</i> as the title for the generated documentation.</dd>
-<dt><code>-intro</code><i>&nbsp;<wbr>file</i></dt>
+<dt><code>-intro</code><i>&nbsp;file</i></dt>
 <dd> Use content of <i>file</i> as <code>ocamldoc</code> text to use as introduction (HTML, LaTeX and TeXinfo only). For HTML, the file is used to create the whole &quot;index.html&quot; file.</dd>
 <dt><code>-v</code></dt>
 <dd> Verbose mode. Display progress information.</dd>
@@ -89,24 +89,24 @@ description: "ocamldoc – The OCaml documentation generator"
 <dd> Treat <code>ocamldoc</code> warnings as errors.</dd>
 <dt><code>-hide-warnings</code></dt>
 <dd> Do not print <code>ocamldoc</code> warnings.</dd>
-<dt><code>-help</code>&nbsp;<wbr>or<code>&nbsp;<wbr>&#8211;help</code></dt>
+<dt><code>-help</code>&nbsp;or<code>&nbsp;--help</code></dt>
 <dd> Display a short usage summary and exit.</dd></dl>
 <h3>Type-checking options</h3>
-<p> <code><a href="/docs/linux/man/1-ocamldoc/">ocamldoc</a></code>(1) calls the OCaml type-checker to obtain type information. The following options impact the type-checking phase. They have the same meaning as for the <code><a href="/docs/linux/man/1-ocamlc/">ocamlc</a></code>(1)&nbsp;<wbr>and<code>&nbsp;<wbr><a href="/docs/linux/man/1-ocamlopt/">ocamlopt</a></code>(1) commands.</p>
+<p> <code><a href="/docs/linux/man/1-ocamldoc/">ocamldoc</a></code>(1) calls the OCaml type-checker to obtain type information. The following options impact the type-checking phase. They have the same meaning as for the <code><a href="/docs/linux/man/1-ocamlc/">ocamlc</a></code>(1)&nbsp;and<code>&nbsp;<a href="/docs/linux/man/1-ocamlopt/">ocamlopt</a></code>(1) commands.</p>
 <dl>
-<dt><code>-I</code><i>&nbsp;<wbr>directory</i></dt>
+<dt><code>-I</code><i>&nbsp;directory</i></dt>
 <dd> Add <i>directory</i> to the list of directories search for compiled interface files (.cmi files).</dd>
 <dt><code>-nolabels</code></dt>
 <dd> Ignore non-optional labels in types.</dd>
 <dt><code>-rectypes</code></dt>
 <dd>
-&nbsp;<wbr>Allow arbitrary recursive types.&nbsp;<wbr>(See the <code>-rectypes</code> option to <code><a href="/docs/linux/man/1-ocamlc/">ocamlc</a></code>(1).)</dd></dl>
+&nbsp;Allow arbitrary recursive types.&nbsp;(See the <code>-rectypes</code> option to <code><a href="/docs/linux/man/1-ocamlc/">ocamlc</a></code>(1).)</dd></dl>
 <h3>Options for generating HTML pages</h3>
 <p> The following options apply in conjunction with the <code>-html</code> option:</p>
 <dl>
 <dt><code>-all-params</code></dt>
 <dd> Display the complete list of parameters for functions and methods.</dd>
-<dt><code>-css-style</code><i>&nbsp;<wbr>filename</i></dt>
+<dt><code>-css-style</code><i>&nbsp;filename</i></dt>
 <dd> Use <i>filename</i> as the Cascading Style Sheet file.</dd>
 <dt><code>-colorize-code</code></dt>
 <dd> Colorize the OCaml code enclosed in [ ] and \{[ ]\}, using colors to emphasize keywords, etc. If the code fragments are not syntactically correct, no color is added.</dd>
@@ -120,7 +120,7 @@ description: "ocamldoc – The OCaml documentation generator"
 <dt><code>-latex-value-prefix prefix</code></dt>
 <dd> Give a prefix to use for the labels of the values in the generated LaTeX document. The default prefix is the empty string. You can also use the options <code>-latex-type-prefix</code>, <code>-latex-exception-prefix</code>, <code>-latex-module-prefix</code>, <code>-latex-module-type-prefix</code>, <code>-latex-class-prefix</code>, <code>-latex-class-type-prefix</code>, <code>-latex-attribute-prefix</code>, and <code>-latex-method-prefix</code>. </dd>
 <p> These options are useful when you have, for example, a type and a value with the same name. If you do not specify prefixes, LaTeX will complain about multiply defined labels.</p>
-<dt><code>-latextitle</code><i>&nbsp;<wbr>n,style</i></dt>
+<dt><code>-latextitle</code><i>&nbsp;n,style</i></dt>
 <dd> Associate style number <i>n</i> to the given LaTeX sectioning command <i>style</i>, e.g. <code>section</code>or<code>subsection</code>. (LaTeX only.) This is useful when including the generated document in another LaTeX document, at a given sectioning level. The default association is 1 for section, 2 for subsection, 3 for subsubsection, 4 for paragraph and 5 for subparagraph.</dd>
 <dt><code>-noheader</code></dt>
 <dd> Suppress header in generated documentation.</dd>
@@ -148,7 +148,7 @@ description: "ocamldoc – The OCaml documentation generator"
 <h3>Options for generating dot graphs</h3>
 <p> The following options apply in conjunction with the <code>-dot</code> option:</p>
 <dl>
-<dt><code>-dot-colors</code><i>&nbsp;<wbr>colors</i></dt>
+<dt><code>-dot-colors</code><i>&nbsp;colors</i></dt>
 <dd> Specify the colors to use in the generated dot code. When generating module dependencies, <code><a href="/docs/linux/man/1-ocamldoc/">ocamldoc</a></code>(1) uses different colors for modules, depending on the directories in which they reside. When generating types dependencies, <code><a href="/docs/linux/man/1-ocamldoc/">ocamldoc</a></code>(1) uses different colors for types, depending on the modules in which they are defined. <i>colors</i> is a list of color names separated by commas (,), as in <code>Red,Blue,Green</code>. The available colors are the ones supported by the <code><a href="/docs/linux/man/1-dot/">dot</a></code>(1) tool.</dd>
 <dt><code>-dot-include-all</code></dt>
 <dd> Include all modules in the <code><a href="/docs/linux/man/1-dot/">dot</a></code>(1) output, not only modules given on the command line or loaded with the <code>-load</code> option.</dd>

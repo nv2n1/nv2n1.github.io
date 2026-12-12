@@ -25,13 +25,13 @@ description: "llvm-install-name-tool – LLVM tool for manipulating install-name
 <dd> Delete an rpath named <code>&lt;rpath&gt;</code> from the specified binary. Can be specified multiple times to delete multiple rpaths. Throws an error if <code>&lt;rpath&gt;</code> is not listed in the binary.</dd>
 <dt><code>-delete_all_rpaths</code></dt>
 <dd> Deletes all rpaths from the binary.</dd>
-<dt><code>&#8211;help, -h</code></dt>
+<dt><code>--help, -h</code></dt>
 <dd> Print a summary of command line options.</dd>
 <dt><code>-id &lt;name&gt;</code></dt>
 <dd> Change shared library's identification name under LC_ID_DYLIB to <code>&lt;name&gt;</code> in the specified binary. If specified multiple times, only the last <i>-id</i> option is selected. Option is ignored if the specified Mach-O binary is not a dynamic shared library.</dd>
 <dt><code>-rpath &lt;old_rpath&gt; &lt;new_rpath&gt;</code></dt>
 <dd> Change an rpath named <code>&lt;old_rpath&gt;</code> to <code>&lt;new_rpath&gt;</code> in the specified binary. Can be specified multiple times to change multiple rpaths. Throws an error if <code>&lt;old_rpath&gt;</code> is not listed in the binary or <code>&lt;new_rpath&gt;</code> is already listed in the binary.</dd>
-<dt><code>&#8211;version, -V</code></dt>
+<dt><code>--version, -V</code></dt>
 <dd> Display the version of the <code>llvm-install-name-tool</code> executable.</dd></dl>
 <h2>EXIT STATUS</h2>
 <p> <code>llvm-install-name-tool</code> exits with a non-zero exit code if there is an error. Otherwise, it exits with code 0.</p>

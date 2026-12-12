@@ -4,6 +4,7 @@ name: "stdsemiregular"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdsemiregular/"
+description: "std::Semiregular - std::Semiregular"
 ---
 
 std::Semiregular - std::Semiregular

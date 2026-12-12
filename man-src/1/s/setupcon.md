@@ -18,27 +18,27 @@ description: "setupcon – sets up the font and the keyboard on the console"
 <dl>
 <dt><i>VARIANT</i></dt>
 <dd> Specifies which configuration file to use. With no variant, the configuration files of <code>setupcon</code> are named <i>console-setup</i> and <i>keyboard</i>. On the other hand, if you use e.g. <i>chukchi</i> as <i>VARIANT</i> then the configuration files are <i>console-setup.chukchi</i> and <i>keyboard.chukchi</i>. In this way you can have easy access to several different configurations &#8211; for example one for the Chukchi language and another for the default configuration. </dd>
-<dt><code>-v</code>,&nbsp;<code>&#8211;verbose</code></dt>
+<dt><code>-v</code>,&nbsp;<code>--verbose</code></dt>
 <dd> Be more verbose. Use this option if something goes wrong or while experimenting with the configuration files. </dd>
-<dt><code>-k</code>,&nbsp;<code>&#8211;keyboard-only</code></dt>
+<dt><code>-k</code>,&nbsp;<code>--keyboard-only</code></dt>
 <dd> Setup the keyboard only, do not setup the font or the terminal. On Linux it is enough to do this configuration only once. </dd>
-<dt><code>-f</code>,&nbsp;<code>&#8211;font-only</code></dt>
+<dt><code>-f</code>,&nbsp;<code>--font-only</code></dt>
 <dd> Setup the font only, do not setup the keyboard or the terminal. On Linux this configuration should be repeated each time a new console driver is activated (for example when the frame buffer becomes active). </dd>
-<dt><code>-t</code>,&nbsp;<code>&#8211;terminal-only</code></dt>
+<dt><code>-t</code>,&nbsp;<code>--terminal-only</code></dt>
 <dd> Setup the terminal only, do not setup the keyboard or the font. </dd>
-<dt><code>&#8211;current-tty</code></dt>
+<dt><code>--current-tty</code></dt>
 <dd> Setup the only the current virtual terminal. </dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd> Do not check whether we are on the console. Notice that you can be forced to hard-reboot your computer if you run <code>setupcon</code> with this option and the screen is controlled by a X server. </dd>
-<dt><code>&#8211;save</code></dt>
+<dt><code>--save</code></dt>
 <dd> This option can be useful if you want to use <code>setupcon</code> early in the boot process while <i>/usr</i> is not yet mounted and the required data are not available. This option will make <code>setupcon</code> copy the required files in <i>/etc/console-setup/</i> in order to make them available before <i>/usr</i> is mounted. If you use <code>setupcon</code> early in the boot process, then you should run it with this option after every change of the console configuration. </dd>
-<dt><code>&#8211;save-only</code></dt>
+<dt><code>--save-only</code></dt>
 <dd> The same as <i>&#8211;save</i>, but does not setup anything. This option can be useful if you want to save the required files while the screen is controlled by a X server. </dd>
-<dt><code>&#8211;save-keyboard&nbsp;</code><i>FILE</i></dt>
+<dt><code>--save-keyboard&nbsp;</code><i>FILE</i></dt>
 <dd> For use by initrd builders. Do not configure anything. Save an usable keyboard layout in <i>FILE</i>. </dd>
-<dt><code>&#8211;setup-dir&nbsp;</code><i>DIR</i></dt>
+<dt><code>--setup-dir&nbsp;</code><i>DIR</i></dt>
 <dd> For use by initrd builders. Do not configure anything. Arrange in the directory <i>DIR</i> everything necessary in order to configure the console. The file <i>DIR/morefiles</i> lists all binaries the initrd builder has to install in the initrd image. All other files in <i>DIR</i> have to be copied unchanged in the initrd. In order to configure the console one has to run the script <i>DIR/bin/setupcon</i>. </dd>
-<dt><code>-h</code>,&nbsp;<code>&#8211;help</code></dt>
+<dt><code>-h</code>,&nbsp;<code>--help</code></dt>
 <dd> Display usage information. </dd>
 </dl>
 <h2>FILES</h2>

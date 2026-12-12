@@ -27,74 +27,74 @@ description: "gzip, gunzip, zcat – compress or expand files"
 <p> The <i>gzip</i> file format is specified in P. Deutsch, GZIP file format specification version 4.3, &lt;<a href="ftp://ftp.isi.edu/in-notes/rfc1952.txt">ftp://ftp.isi.edu/in-notes/rfc1952.txt</a>&gt;, Internet RFC 1952 (May 1996). The <i>zip</i> deflation format is specified in P. Deutsch, DEFLATE Compressed Data Format Specification version 1.3, &lt;<a href="ftp://ftp.isi.edu/in-notes/rfc1951.txt">ftp://ftp.isi.edu/in-notes/rfc1951.txt</a>&gt;, Internet RFC 1951 (May 1996). </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-a &#8211;ascii</code></dt>
+<dt><code>-a --ascii</code></dt>
 <dd> Ascii text mode: convert end-of-lines using local conventions. This option is supported only on some non-Unix systems. For MSDOS, CR LF is converted to LF when compressing, and LF is converted to CR LF when decompressing.</dd>
-<dt><code>-c &#8211;stdout &#8211;to-stdout</code></dt>
+<dt><code>-c --stdout --to-stdout</code></dt>
 <dd> Write output on standard output; keep original files unchanged. If there are several input files, the output consists of a sequence of independently compressed members. To obtain better compression, concatenate all input files before compressing them.</dd>
-<dt><code>-d &#8211;decompress &#8211;uncompress</code></dt>
+<dt><code>-d --decompress --uncompress</code></dt>
 <dd> Decompress.</dd>
-<dt><code>-f &#8211;force</code></dt>
+<dt><code>-f --force</code></dt>
 <dd> Force compression or decompression even if the file has multiple links or the corresponding file already exists, or if the compressed data is read from or written to a terminal. If the input data is not in a format recognized by <i>gzip,</i> and if the option &#8211;stdout is also given, copy the input data without change to the standard output: let <i>zcat</i> behave as <i>cat.</i> If <code>-f</code> is not given, and when not running in the background, <i>gzip</i> prompts to verify whether an existing file should be overwritten.</dd>
-<dt><code>-h &#8211;help</code></dt>
+<dt><code>-h --help</code></dt>
 <dd> Display a help screen and quit.</dd>
-<dt><code>-l &#8211;list</code></dt>
+<dt><code>-l --list</code></dt>
 <dd> For each compressed file, list the following fields: </dd>
-<p>&nbsp;<wbr>compressed size: size of the compressed file<br/>
-&nbsp;<wbr>uncompressed size: size of the uncompressed file<br/>
-&nbsp;<wbr>ratio: compression ratio&nbsp;<wbr>(0.0%&nbsp;<wbr>if unknown)<br/>
-&nbsp;<wbr>uncompressed_name: name of the uncompressed file </p>
+<p>&nbsp;compressed size: size of the compressed file<br/>
+&nbsp;uncompressed size: size of the uncompressed file<br/>
+&nbsp;ratio: compression ratio&nbsp;(0.0%&nbsp;if unknown)<br/>
+&nbsp;uncompressed_name: name of the uncompressed file </p>
 <p> The uncompressed size is given as -1 for files not in gzip format, such as compressed .Z files. To get the uncompressed size for such a file, you can use: </p>
-<p>&nbsp;<wbr>zcat file.Z | wc -c </p>
+<p>&nbsp;zcat file.Z | wc -c </p>
 <p> In combination with the &#8211;verbose option, the following fields are also displayed: </p>
-<p>&nbsp;<wbr>method: compression method<br/>
-&nbsp;<wbr>crc: the 32-bit CRC of the uncompressed data<br/>
-&nbsp;<wbr>date&nbsp;<wbr>&amp;&nbsp;<wbr>time: time stamp for the uncompressed file </p>
+<p>&nbsp;method: compression method<br/>
+&nbsp;crc: the 32-bit CRC of the uncompressed data<br/>
+&nbsp;date&nbsp;&amp;&nbsp;time: time stamp for the uncompressed file </p>
 <p> The compression methods currently supported are deflate, compress, lzh (SCO compress -H) and pack. The crc is given as ffffffff for a file not in gzip format. </p>
 <p> With &#8211;name, the uncompressed name, date and time are those stored within the compress file if present. </p>
 <p> With &#8211;verbose, the size totals and compression ratio for all files is also displayed, unless some sizes are unknown. With &#8211;quiet, the title and totals lines are not displayed.</p>
-<dt><code>-L &#8211;license</code></dt>
+<dt><code>-L --license</code></dt>
 <dd> Display the <i>gzip</i> license and quit.</dd>
-<dt><code>-n &#8211;no-name</code></dt>
+<dt><code>-n --no-name</code></dt>
 <dd> When compressing, do not save the original file name and time stamp by default. (The original name is always saved if the name had to be truncated.) When decompressing, do not restore the original file name if present (remove only the <i>gzip</i> suffix from the compressed file name) and do not restore the original time stamp if present (copy it from the compressed file). This option is the default when decompressing.</dd>
-<dt><code>-N &#8211;name</code></dt>
+<dt><code>-N --name</code></dt>
 <dd> When compressing, always save the original file name and time stamp; this is the default. When decompressing, restore the original file name and time stamp if present. This option is useful on systems which have a limit on file name length or when the time stamp has been lost after a file transfer.</dd>
-<dt><code>-q &#8211;quiet</code></dt>
+<dt><code>-q --quiet</code></dt>
 <dd> Suppress all warnings.</dd>
-<dt><code>-r &#8211;recursive</code></dt>
+<dt><code>-r --recursive</code></dt>
 <dd> Travel the directory structure recursively. If any of the file names specified on the command line are directories, <i>gzip</i> will descend into the directory and compress all the files it finds there (or decompress them in the case of <i>gunzip</i> ).</dd>
-<dt><code>-S .suf &#8211;suffix .suf</code></dt>
+<dt><code>-S .suf --suffix .suf</code></dt>
 <dd> When compressing, use suffix .suf instead of .gz. Any non-empty suffix can be given, but suffixes other than .z and .gz should be avoided to avoid confusion when files are transferred to other systems. </dd>
 <p> When decompressing, add .suf to the beginning of the list of suffixes to try, when deriving an output file name from an input file name. </p>
 <p> <i>pack</i>(1).</p>
-<dt><code>-t &#8211;test</code></dt>
+<dt><code>-t --test</code></dt>
 <dd> Test. Check the compressed file integrity.</dd>
-<dt><code>-v &#8211;verbose</code></dt>
+<dt><code>-v --verbose</code></dt>
 <dd> Verbose. Display the name and percentage reduction for each file compressed or decompressed.</dd>
-<dt><code>-V &#8211;version</code></dt>
+<dt><code>-V --version</code></dt>
 <dd> Version. Display the version number and compilation options then quit.</dd>
-<dt><code>-# &#8211;fast &#8211;best</code></dt>
-<dd> Regulate the speed of compression using the specified digit <i>#</i>, where <code>-1</code> or <code>&#8211;fast</code> indicates the fastest compression method (less compression) and <code>-9</code> or <code>&#8211;best</code> indicates the slowest compression method (best compression). The default compression level is <code>-6</code> (that is, biased towards high compression at expense of speed).</dd></dl>
+<dt><code>-# --fast --best</code></dt>
+<dd> Regulate the speed of compression using the specified digit <i>#</i>, where <code>-1</code> or <code>--fast</code> indicates the fastest compression method (less compression) and <code>-9</code> or <code>--best</code> indicates the slowest compression method (best compression). The default compression level is <code>-6</code> (that is, biased towards high compression at expense of speed).</dd></dl>
 <h2>ADVANCED USAGE</h2>
 <p> Multiple compressed files can be concatenated. In this case, <i>gunzip</i> will extract all members at once. For example: </p>
-<p>gzip -c file1&nbsp;<wbr>&nbsp;<wbr>&gt;&nbsp;<wbr>foo.gz<br/>
-gzip -c file2&nbsp;<wbr>&gt;&gt;&nbsp;<wbr>foo.gz </p>
+<p>gzip -c file1&nbsp;&nbsp;&gt;&nbsp;foo.gz<br/>
+gzip -c file2&nbsp;&gt;&gt;&nbsp;foo.gz </p>
 <p> Then </p>
 <p>gunzip -c foo </p>
 <p> is equivalent to </p>
 <p>cat file1 file2 </p>
 <p> In case of damage to one member of a .gz file, other members can still be recovered (if the damaged member is removed). However, you can get better compression by compressing all members at once: </p>
-<p>cat file1 file2 | gzip&nbsp;<wbr>&gt;&nbsp;<wbr>foo.gz </p>
+<p>cat file1 file2 | gzip&nbsp;&gt;&nbsp;foo.gz </p>
 <p> compresses better than </p>
-<p>gzip -c file1 file2&nbsp;<wbr>&gt;&nbsp;<wbr>foo.gz </p>
+<p>gzip -c file1 file2&nbsp;&gt;&nbsp;foo.gz </p>
 <p> If you want to recompress concatenated files to get better compression, do: </p>
-<p>gzip -cd old.gz | gzip&nbsp;<wbr>&gt;&nbsp;<wbr>new.gz </p>
+<p>gzip -cd old.gz | gzip&nbsp;&gt;&nbsp;new.gz </p>
 <p> If a compressed file consists of several members, the uncompressed size and CRC reported by the &#8211;list option applies to the last member only. If you need the uncompressed size for all members, you can use: </p>
 <p>gzip -cd file.gz | wc -c </p>
 <p> If you wish to create a single archive file with multiple members so that members can later be extracted independently, use an archiver such as tar or zip. GNU tar supports the -z option to invoke gzip transparently. gzip is designed as a complement to tar, not as a replacement.</p>
 <h2>ENVIRONMENT</h2>
 <p> The environment variable <code>GZIP</code> can hold a set of default options for <i>gzip.</i> These options are interpreted first and can be overwritten by explicit command line parameters. For example:<br/>
-for sh:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>GZIP=&quot;-8v &#8211;name&quot;;&nbsp;<wbr>export GZIP<br/>
-for csh:&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>setenv GZIP&nbsp;<wbr>&quot;-8v &#8211;name&quot;<br/>
+for sh:&nbsp;&nbsp;&nbsp;&nbsp;GZIP=&quot;-8v &#8211;name&quot;;&nbsp;export GZIP<br/>
+for csh:&nbsp;&nbsp;&nbsp;setenv GZIP&nbsp;&quot;-8v &#8211;name&quot;<br/>
 for MSDOS: set GZIP=-8v &#8211;name </p>
 <p> On Vax/VMS, the name of the environment variable is GZIP_OPT, to avoid a conflict with the symbol set for invocation of the program.</p>
 <h2>SEE ALSO</h2>
@@ -109,7 +109,7 @@ for MSDOS: set GZIP=-8v &#8211;name </p>
 <dd> The file specified to <i>gunzip</i> has not been compressed.</dd>
 <dt><i>file</i>: Corrupt input. Use zcat to recover some data.</dt>
 <dd> The compressed file has been damaged. The data up to the point of failure can be recovered using </dd>
-<p>zcat&nbsp;<wbr><i>file</i>&nbsp;<wbr>&gt;&nbsp;<wbr>recover</p>
+<p>zcat&nbsp;<i>file</i>&nbsp;&gt;&nbsp;recover</p>
 <dt><i>file</i>: compressed with <i>xx</i> bits, can only handle <i>yy</i> bits</dt>
 <dd> <i>File</i> was compressed (using LZW) by a program that could deal with more <i>bits</i> than the decompress code on this machine. Recompress the file with gzip, which compresses better and uses less memory.</dd>
 <dt><i>file</i>: already has .gz suffix &#8212; no change</dt>
@@ -126,8 +126,8 @@ for MSDOS: set GZIP=-8v &#8211;name </p>
 <dd> The input file has links; it is left unchanged. See <i><a href="/docs/linux/man/1-ln/">ln</a></i>(1) for more information. Use the <code>-f</code> flag to force compression of multiply-linked files.</dd></dl>
 <h2>CAVEATS</h2>
 <p> When writing compressed data to a tape, it is generally necessary to pad the output with zeroes up to a block boundary. When the data is read and the whole block is passed to <i>gunzip</i> for decompression, <i>gunzip</i> detects that there is extra trailing garbage after the compressed data and emits a warning by default. You have to use the &#8211;quiet option to suppress the warning. This option can be set in the <code>GZIP</code> environment variable as in:<br/>
-&nbsp;<wbr>&nbsp;<wbr>for sh:&nbsp;<wbr>&nbsp;<wbr>GZIP=&quot;-q&quot;&nbsp;<wbr>&nbsp;<wbr>tar -xfz &#8211;block-compress&nbsp;<wbr>/dev/rst0<br/>
-&nbsp;<wbr>&nbsp;<wbr>for csh:&nbsp;<wbr>(setenv GZIP -q;&nbsp;<wbr>tar -xfz &#8211;block-compr&nbsp;<wbr>/dev/rst0 </p>
+&nbsp;&nbsp;for sh:&nbsp;&nbsp;GZIP=&quot;-q&quot;&nbsp;&nbsp;tar -xfz &#8211;block-compress&nbsp;/dev/rst0<br/>
+&nbsp;&nbsp;for csh:&nbsp;(setenv GZIP -q;&nbsp;tar -xfz &#8211;block-compr&nbsp;/dev/rst0 </p>
 <p> In the above example, gzip is invoked implicitly by the -z option of GNU tar. Make sure that the same block size (-b option of tar) is used for reading and writing compressed data on tapes. (This example assumes you are using the GNU version of tar.)</p>
 <h2>BUGS</h2>
 <p> The gzip format represents the input size modulo 2^32, so the &#8211;list option reports incorrect uncompressed sizes and compression ratios for uncompressed files 4 GB and larger. To work around this problem, you can use the following command to discover a large uncompressed file&#8217;s true size: </p>

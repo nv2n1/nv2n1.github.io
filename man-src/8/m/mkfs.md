@@ -16,19 +16,19 @@ description: "mkfs – build a Linux filesystem"
 <p> The exit status returned by <code>mkfs</code> is 0 on success and 1 on failure. </p>
 <p> In actuality, <code>mkfs</code> is simply a front-end for the various filesystem builders (<code>mkfs.</code><i>fstype</i>) available under Linux. The filesystem-specific builder is searched for via your <code>PATH</code> environment setting only. Please see the filesystem-specific builder manual pages for further details.</p>
 <h2>Options</h2>
-<p><code>-t</code>, <code>&#8211;type</code> <i>type</i></p>
+<p><code>-t</code>, <code>--type</code> <i>type</i></p>
 <dl>
 <dd>Specify the <i>type</i> of filesystem to be built. If not specified, the default filesystem type (currently ext2) is used.</dd></dl>
 <p> <i>fs-options</i></p>
 <dl>
 <dd>Filesystem-specific options to be passed to the real filesystem builder.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;verbose</code></p>
+<p> <code>-V</code>, <code>--verbose</code></p>
 <dl>
 <dd>Produce verbose output, including all filesystem-specific commands that are executed. Specifying this option more than once inhibits execution of any filesystem-specific commands. This is really only useful for testing.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
-<dd>Display version information and exit. (Option <code>-V</code> will display version information only when it is the only parameter, otherwise it will work as <code>&#8211;verbose</code>.)</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd>Display version information and exit. (Option <code>-V</code> will display version information only when it is the only parameter, otherwise it will work as <code>--verbose</code>.)</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
 <dd>Display help text and exit.</dd></dl>
 <h2>Bugs</h2>

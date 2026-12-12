@@ -21,6 +21,6 @@ int sd_id128_from_string(const char *s, sd_id128_t *ret);</code></pre>
 <h2>Return Value</h2>
 <p><code>sd_id128_to_string()</code> always succeeds and returns a pointer to the string array passed in. <code>sd_id128_from_string</code> returns 0 on success, in which case <i>ret</i> is filled in, or a negative errno-style error code.</p>
 <h2>Notes</h2>
-<p>The <code>sd_id128_to_string()</code> and <code>sd_id128_from_string()</code> interfaces are available as a shared library, which can be compiled and linked to with the &quot;libsystemd&quot;&nbsp;<wbr><code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
+<p>The <code>sd_id128_to_string()</code> and <code>sd_id128_from_string()</code> interfaces are available as a shared library, which can be compiled and linked to with the &quot;libsystemd&quot;&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file.</p>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1), <code><a href="/docs/linux/man/3-sd-id128/">sd-id128</a></code>(3), <code><a href="/docs/linux/man/3-printf/">printf</a></code>(3) </p>

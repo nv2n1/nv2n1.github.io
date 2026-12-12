@@ -24,7 +24,7 @@ description: "cgtsv.f –"
  partial pivoting.
  Note that the equation A**T *X = B may be solved by interchanging the
  order of the arguments DU and DL.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>N</i> </dd>
@@ -65,7 +65,7 @@ description: "cgtsv.f –"
  &gt; 0: if INFO = i, U(i,i) is exactly zero, and the solution
  has not been computed. The factorization has not been
  completed unless i = N.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

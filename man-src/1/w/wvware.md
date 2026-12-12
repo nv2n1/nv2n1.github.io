@@ -9,7 +9,7 @@ description: "wvWare – convert msword documents"
 
 <p>wvWare &#8211; convert msword documents</p>
 <h2>Synopsis</h2>
-<p><code>wvWare [-c charset] [&#8211;charset charset] [-p password] [&#8211;password password] [-x config.xml] [&#8211;config config.xml] [-d dir] [&#8211;dir dir] filename</code> </p>
+<p><code>wvWare [-c charset] [--charset charset] [-p password] [--password password] [-x config.xml] [--config config.xml] [-d dir] [--dir dir] filename</code> </p>
 <h2>Description</h2>
 <p><i>wvWare converts word documents into other formats</i> such as PS,PDF,HTML,LaTeX,DVI,ABW</p>
 <h3>Options</h3>
@@ -27,7 +27,7 @@ description: "wvWare – convert msword documents"
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/1-wvabw/">wvAbw</a>(1),</code> <code><a href="/docs/linux/man/1-wvhtml/">wvHtml</a>(1),</code> <code><a href="/docs/linux/man/1-wvlatex/">wvLatex</a>(1),</code> <code><a href="/docs/linux/man/1-wvcleanlatex/">wvCleanLatex</a>(1),</code> <code><a href="/docs/linux/man/1-wvps/">wvPS</a>(1),</code> <code><a href="/docs/linux/man/1-wvdvi/">wvDVI</a>(1),</code> <code><a href="/docs/linux/man/1-wvpdf/">wvPDF</a>(1),</code> <code><a href="/docs/linux/man/1-wvrtf/">wvRTF</a>(1),</code> <code><a href="/docs/linux/man/1-wvtext/">wvText</a>(1),</code> <code><a href="/docs/linux/man/1-wvwml/">wvWml</a>(1),</code> <code><a href="/docs/linux/man/1-wvmime/">wvMime</a>(1),</code> <code><a href="/docs/linux/man/1-catdoc/">catdoc</a>(1),</code> <code>word2x(1)</code></p>
 <h2>Author</h2>
-<p>&nbsp;<wbr>Dom Lachowicz&nbsp;<wbr>(current author and maintainer)&nbsp;<wbr><br/>
-&nbsp;<wbr>Caolan McNamara&nbsp;<wbr>(original author)<br/>
-&nbsp;<wbr>WEB:&nbsp;<wbr><a rel="nofollow" href="http://wvware.sourceforge.net">http://wvware.sourceforge.net</a><br/>
-&nbsp;<wbr>MAIL: cinamod [at] hotmail.com</p>
+<p>&nbsp;Dom Lachowicz&nbsp;(current author and maintainer)&nbsp;<br/>
+&nbsp;Caolan McNamara&nbsp;(original author)<br/>
+&nbsp;WEB:&nbsp;<a rel="nofollow" href="http://wvware.sourceforge.net">http://wvware.sourceforge.net</a><br/>
+&nbsp;MAIL: cinamod [at] hotmail.com</p>

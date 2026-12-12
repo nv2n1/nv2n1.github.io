@@ -167,7 +167,7 @@ description: "pth – GNU Portable Threads"
 <dd> <p> This is a generalized query/control function for the <code>Pth</code> library. The argument <i>query</i> is a bitmask formed out of one or more <code>&quot;PTH_CTRL_&quot;</code><i></i><i>XXXX</i><i></i> queries. Currently the following queries are supported: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&quot;PTH_CTRL_GETTHREADS&quot;</dt>
 <dd> <p> This returns the total number of threads currently in existence. This query actually is formed out of the combination of queries for threads in a particular state, i.e., the <code>&quot;PTH_CTRL_GETTHREADS&quot;</code> query is equal to the OR-combination of all the following specialized queries: </p>
@@ -368,7 +368,7 @@ description: "pth – GNU Portable Threads"
 <dd> <p> This creates a new event ring consisting of a single initial event. The type of the generated event is specified by <i>spec</i>. The following types are available: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&quot;PTH_EVENT_FD&quot;</dt>
 <dd> <p> This is a file descriptor event. One or more of <code>&quot;PTH_UNTIL_FD_READABLE&quot;</code>, <code>&quot;PTH_UNTIL_FD_WRITEABLE&quot;</code> or <code>&quot;PTH_UNTIL_FD_EXCEPTION&quot;</code> have to be OR-ed into <i>spec</i> to specify on which state of the file descriptor you want to wait. The file descriptor itself has to be given as an additional argument. Example: `<code>&quot;pth_event(PTH_EVENT_FD|PTH_UNTIL_FD_READABLE, fd)&quot;</code>&#8216;. </p>
@@ -394,7 +394,7 @@ description: "pth – GNU Portable Threads"
  </dd></dl>
 </dl>
 <dl>
-<dd>  </dd></dl>
+</dl>
 <dt>unsigned long <code>pth_event_typeof</code>(pth_event_t <i>ev</i>);</dt>
 <dd> <p> This returns the type of event <i>ev</i>. It&#8217;s a combination of the describing <code>&quot;PTH_EVENT_XX&quot;</code> and <code>&quot;PTH_UNTIL_XX&quot;</code> value. This is especially useful to know which arguments have to be supplied to the <i>pth_event_extract</i>(3) function. </p>
  </dd>

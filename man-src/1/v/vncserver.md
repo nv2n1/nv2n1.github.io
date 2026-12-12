@@ -17,8 +17,7 @@ description: "vncserver – start or stop a VNC server"
 <p> <code>vncserver</code> is used to start a VNC (Virtual Network Computing) desktop. <code>vncserver</code> is a Perl script which simplifies the process of starting an Xvnc server. It runs Xvnc with appropriate options and starts a window manager on the VNC desktop. </p>
 <p> <code>vncserver</code> can be run with no options at all. In this case it will choose the first available display number (usually :1), start Xvnc with that display number, and start the default window manager in the Xvnc session. You can also specify the display number, in which case vncserver will attempt to start Xvnc with that display number and exit if the display number is not available. For example: </p>
 <dl>
-<dt>
-</dt><dd> vncserver :13</dd></dl>
+<dd> vncserver :13</dd></dl>
 <p> Editing the file $HOME/.vnc/xstartup allows you to change the applications run at startup (but note that this will not affect an existing VNC session.) </p>
 <h2>OPTIONS</h2>
 <p> You can get a list of options by passing <code>-h</code> as an option to vncserver. In addition to the options listed below, any unrecognised options will be passed to Xvnc &#8211; see the Xvnc man page, or &quot;Xvnc -help&quot;, for details. </p>

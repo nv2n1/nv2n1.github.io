@@ -4,6 +4,7 @@ name: "std__detail_hash_node"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-std__detail_hash_node/"
+description: "std::__detail::_Hash_node< _Value, _Cache_hash_code > -"
 ---
 
 std::__detail::_Hash_node&lt; _Value, _Cache_hash_code &gt; -

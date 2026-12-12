@@ -13,8 +13,7 @@ description: "alloc_contig_range – – tries to allocate given range of pages"
 <h2>Arguments</h2>
 <p><i>start</i></p>
 <dl>
-<dd>
-</dd><dd>start PFN to allocate</dd></dl>
+<dd>start PFN to allocate</dd></dl>
 <p> <i>end</i></p>
 <dl>
 <dd>one-past-the-last PFN to allocate</dd></dl>

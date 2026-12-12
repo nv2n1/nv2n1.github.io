@@ -16,8 +16,7 @@ int toupper_l(int c, locale_t locale);
 int tolower_l(int c, locale_t locale);</code></pre>
 <p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): <code>toupper_l</code>(), <code>tolower_l</code>():</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>Since glibc 2.10:</dt>
 <dd>_XOPEN_SOURCE&nbsp;&gt;=&nbsp;700</dd>
 <dt>Before glibc 2.10:</dt>

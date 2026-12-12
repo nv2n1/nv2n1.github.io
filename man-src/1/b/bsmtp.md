@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-bsmtp/"
 description: "bsmtp – Bacula's SMTP client (mail submission program)"
 ---
 
-<p>&nbsp;<wbr>bsmtp &#8211; Bacula&#8217;s SMTP client&nbsp;<wbr>(mail submission program)</p>
+<p>&nbsp;bsmtp &#8211; Bacula&#8217;s SMTP client&nbsp;(mail submission program)</p>
 <h2>SYNOPSIS</h2>
 <p> <code>bsmtp</code> [<i>options</i>] <i>&lt;recipient&gt; &lt;&#8230;&gt;</i> </p>
 <h2>DESCRIPTION</h2>
@@ -25,13 +25,13 @@ description: "bsmtp – Bacula's SMTP client (mail submission program)"
 <dd> Use any ip protocol for address resolution.</dd>
 <dt><code>-c</code></dt>
 <dd> Set the <code>Cc:</code> header.</dd>
-<dt><code>-d&nbsp;<wbr></code><i>nn</i></dt>
+<dt><code>-d&nbsp;</code><i>nn</i></dt>
 <dd> Set debug level to <i>nn</i>.</dd>
 <dt><code>-dt</code></dt>
 <dd> Print timestamp in debug output.</dd>
 <dt><code>-f</code></dt>
 <dd> Set the <code>From:</code> header. If not specified, <code>bsmtp</code> will try to use your username.</dd>
-<dt><code>-h&nbsp;<wbr></code><i>mailhost:port</i></dt>
+<dt><code>-h&nbsp;</code><i>mailhost:port</i></dt>
 <dd> Use mailhost:port as the SMTP server. (default port: 25)</dd>
 <dt><code>-s</code></dt>
 <dd> Set the <code>Subject:</code> header.</dd>
@@ -50,15 +50,15 @@ description: "bsmtp – Bacula's SMTP client (mail submission program)"
 <h2>CONFIGURATION</h2>
 <p> These commands should each appear on a single line in the configuration file. </p>
 <p> Messages {<br/>
-&nbsp;<wbr>&nbsp;<wbr>Name&nbsp;<wbr>=&nbsp;<wbr>Standard<br/>
-&nbsp;<wbr>&nbsp;<wbr>mailcommand&nbsp;<wbr>=&nbsp;<wbr>&quot;/home/bacula/bin/bsmtp -h mail.domain.com -f&nbsp;<wbr>\&quot;\(Bacula\)&nbsp;<wbr>\&lt;%r\&gt;\&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-s&nbsp;<wbr>\&quot;Bacula:&nbsp;<wbr>%t&nbsp;<wbr>%e of&nbsp;<wbr>%c&nbsp;<wbr>%l\&quot;&nbsp;<wbr>%r&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>operatorcommand&nbsp;<wbr>=&nbsp;<wbr>&quot;/home/bacula/bin/bsmtp -h mail.domain.com -f&nbsp;<wbr>\&quot;\(Bacula\)&nbsp;<wbr>\&lt;%r\&gt;\&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>-s&nbsp;<wbr>\&quot;Bacula: Intervention needed for&nbsp;<wbr>%j\&quot;&nbsp;<wbr>%r&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>mail&nbsp;<wbr>=&nbsp;<wbr>sysadmin [at] site.domain.com&nbsp;<wbr>=&nbsp;<wbr>all,&nbsp;<wbr>!skipped<br/>
-&nbsp;<wbr>&nbsp;<wbr>operator&nbsp;<wbr>=&nbsp;<wbr>sysop [at] site.domain.com&nbsp;<wbr>=&nbsp;<wbr>mount<br/>
-&nbsp;<wbr>&nbsp;<wbr>console&nbsp;<wbr>=&nbsp;<wbr>all,&nbsp;<wbr>!skipped,&nbsp;<wbr>!saved<br/>
-&nbsp;<wbr>} </p>
+&nbsp;&nbsp;Name&nbsp;=&nbsp;Standard<br/>
+&nbsp;&nbsp;mailcommand&nbsp;=&nbsp;&quot;/home/bacula/bin/bsmtp -h mail.domain.com -f&nbsp;\&quot;\(Bacula\)&nbsp;\&lt;%r\&gt;\&quot;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-s&nbsp;\&quot;Bacula:&nbsp;%t&nbsp;%e of&nbsp;%c&nbsp;%l\&quot;&nbsp;%r&quot;<br/>
+&nbsp;&nbsp;operatorcommand&nbsp;=&nbsp;&quot;/home/bacula/bin/bsmtp -h mail.domain.com -f&nbsp;\&quot;\(Bacula\)&nbsp;\&lt;%r\&gt;\&quot;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-s&nbsp;\&quot;Bacula: Intervention needed for&nbsp;%j\&quot;&nbsp;%r&quot;<br/>
+&nbsp;&nbsp;mail&nbsp;=&nbsp;sysadmin [at] site.domain.com&nbsp;=&nbsp;all,&nbsp;!skipped<br/>
+&nbsp;&nbsp;operator&nbsp;=&nbsp;sysop [at] site.domain.com&nbsp;=&nbsp;mount<br/>
+&nbsp;&nbsp;console&nbsp;=&nbsp;all,&nbsp;!skipped,&nbsp;!saved<br/>
+&nbsp;} </p>
 <p> <i>home/bacula/bin</i> is replaced with the path to the Bacula binary directory, and mail.domain.com is replaced with the fully qualified name of an SMTP server, which usually listen on port 25. </p>
 <h2>ENVIRONMENT</h2>
 <p> If the <code>-h</code> option is not specified, <code>bsmtp</code> will use environment variable <code>SMTPSERVER</code>, or &#8216;localhost&#8217; if not set. </p>

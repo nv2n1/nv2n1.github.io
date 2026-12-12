@@ -16,7 +16,7 @@ description: "redis-check-aof – Redis AOF file checker and repairer"
 <p> The <code>redis-check-aof</code> command to check or repair redis-server AOF files. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;fix</code></dt>
+<dt><code>--fix</code></dt>
 <dd> Fix the file </dd>
 </dl>
 <h2>BUGS</h2>

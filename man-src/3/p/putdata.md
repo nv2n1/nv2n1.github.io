@@ -27,8 +27,7 @@ size_t putdata(DIRFILE *dirfile, const char *field_code, off_t
 <p> Although calling <code>putdata</code>() using both samples and frames is possible, the function is typically called with either <i>num_samples</i> and <i>first_sample</i>, or <i>num_frames</i> and <i>first_frames</i>, equal to zero. </p>
 <p> The <i>data_type</i> argument should be one of the following symbols, which indicates the type of the input data:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>GD_UINT8</i></dt>
 <dd>unsigned 8-bit integer</dd>
 <dt><i>GD_INT8</i></dt>

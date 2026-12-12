@@ -4,6 +4,7 @@ name: "rassplit"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rassplit/"
+description: "rassplit(1) Linux manual page"
 ---
 
 <h2><code>NAME</code></h2>

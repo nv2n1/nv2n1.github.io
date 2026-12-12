@@ -4,6 +4,7 @@ name: "stdexperimentalrangesreference_tstdexperimentalrangesrvalue_reference_tst
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesreference_tstdexperimentalrangesrvalue_reference_tstdexperimentalrangesiter_common_reference_t/"
+description: "std::experimental::ranges::reference_t,std::experimental::ranges::rvalue_reference_t,std::experimental::ranges::iter_common_reference_t -..."
 ---
 
 std::experimental::ranges::reference_t,std::experimental::ranges::rvalue_reference_t,std::experimental::ranges::iter_common_reference_t - std::experimental::ranges::reference_t,std::experimental::ranges::rvalue_reference_t,std::experimental::ranges::iter_common_reference_t

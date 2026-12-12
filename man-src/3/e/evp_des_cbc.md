@@ -90,7 +90,7 @@ description: "EVP generic crypto functions –"
 <p> const EVP_CIPHER * <code>EVP_get_cipherbyname</code> (const char *name) </p>
 <p> int <code>EVP_BytesToKey</code> (const EVP_CIPHER *type, const EVP_MD *md, const void *salt, const void *data, size_t datalen, unsigned int count, void *keydata, void *ivdata) </p>
 <h2>Detailed Description</h2>
-<p>See the <code>EVP &#8211; generic crypto interface</code> for description and examples.</p>
+<p>See the <code>EVP -- generic crypto interface</code> for description and examples.</p>
 <h2>Function Documentation</h2>
 <h3>const EVP_CIPHER* EVP_aes_128_cbc (void)</h3>
 <p>The AES-128 cipher type </p>

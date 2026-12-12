@@ -23,14 +23,12 @@ description: "sendfiles – send multiple files via a MIME message"
 <p> The <code>-compress</code> command line switch can be used to override the run-time determination of the compression program by <code>sendfiles</code>. <code>-compress</code> <i>none</i> (alternatively, <code>-none</code>) disables compression. </p>
 <p> Sometimes you want <code>sendfiles</code> to pause after posting a partial message. This is usually the case when you are running <code>sendmail</code> and expect to generate a lot of partial messages. The <code>-delay</code> switch specifies the number of seconds to pause in between postings, e.g., </p>
 <dl>
-<dt>
-</dt><dd> sendfiles -delay 30 -to recipient -subject &#8220;subject&#8221; files &#8230;</dd></dl>
+<dd> sendfiles -delay 30 -to recipient -subject &#8220;subject&#8221; files &#8230;</dd></dl>
 <p> will pause 30 seconds in between each posting. An alternate form of the switch with just the delay time, <code>-30</code>, for example, is also supported. </p>
 <h3>Extracting the Received Files</h3>
 <p> When these messages are received, invoke <code>mhstore</code> once for the list of messages. The default is for <code>mhstore</code> to store the combined parts as a new message in the current folder, although this can be changed using storage formatting strings. You can then use <code>mhlist</code> to find out what&#8217;s inside; possibly followed by <code>mhstore</code> again to write the archive to a file where you can subsequently uncompress and untar it. For instance: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 % mhlist 5-8
  msg part  type/subtype             size description
@@ -52,8 +50,7 @@ reassembling partials 5,6,7,8 to folder inbox as message 9
 </dd></dl>
 <p> Alternately, by using the <code>-auto</code> switch, <code>mhstore</code> will automatically do the extraction for you: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 % mhlist 5-8
  msg part  type/subtype             size description

@@ -4,6 +4,7 @@ name: "l2tp-secrets"
 section: "5"
 letter: "l"
 url: "/docs/linux/man/5-l2tp-secrets/"
+description: "l2tp-secrets - L2TPD secrets file"
 ---
 
 l2tp-secrets - L2TPD secrets file
@@ -29,8 +30,8 @@ Please address bugs and comment to xl2tpd [at] lists.xelerance.com
 Michael Richardson &lt;mcr [at] xelerance.com&gt; Paul Wouters &lt;paul [at] xelerance.com&gt; 
 
  Patched contributed by: 
-&nbsp;<wbr>&nbsp;<wbr>Jacco de Leeuw&nbsp;<wbr>&lt;jacco2 [at] dds.nl&gt; 
-&nbsp;<wbr>&nbsp;<wbr>Cedric Schieli&nbsp;<wbr>&lt;cschieli [at] gmail.com&gt; 
+&nbsp;&nbsp;Jacco de Leeuw&nbsp;&lt;jacco2 [at] dds.nl&gt; 
+&nbsp;&nbsp;Cedric Schieli&nbsp;&lt;cschieli [at] gmail.com&gt; 
 
  Previous development was hosted at sourceforge (<a rel="nofollow" HREF="http://www.sourceforge.net/projects/l2tpd)">http://www.sourceforge.net/projects/l2tpd)</a> by: 
 

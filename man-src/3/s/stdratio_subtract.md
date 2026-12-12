@@ -4,6 +4,7 @@ name: "stdratio_subtract"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdratio_subtract/"
+description: "std::ratio_subtract - std::ratio_subtract"
 ---
 
 std::ratio_subtract - std::ratio_subtract
@@ -36,4 +37,4 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;2/3 - 1/6 = 1/2
+&nbsp;&nbsp;2/3 - 1/6 = 1/2

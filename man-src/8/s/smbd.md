@@ -10,7 +10,7 @@ description: "smbd – server to provide SMB/CIFS services to clients"
 <p>smbd &#8211; server to provide SMB/CIFS services to clients</p>
 <h2>Synopsis</h2>
 <dl>
-<dd>smbd [-D|&#8211;daemon] [-F|&#8211;foreground] [-S|&#8211;log-stdout] [-i|&#8211;interactive] [-V] [-b|&#8211;build-options] [-d&nbsp;<wbr>&lt;debug level&gt;] [-l|&#8211;log-basename&nbsp;<wbr>&lt;log directory&gt;] [-p&nbsp;<wbr>&lt;port number(s)&gt;] [-P&nbsp;<wbr>&lt;profiling level&gt;] [-s&nbsp;<wbr>&lt;configuration file&gt;] [&#8211;no-process-group]</dd></dl>
+<dd>smbd [-D|&#8211;daemon] [-F|&#8211;foreground] [-S|&#8211;log-stdout] [-i|&#8211;interactive] [-V] [-b|&#8211;build-options] [-d&nbsp;&lt;debug level&gt;] [-l|&#8211;log-basename&nbsp;&lt;log directory&gt;] [-p&nbsp;&lt;port number(s)&gt;] [-P&nbsp;&lt;profiling level&gt;] [-s&nbsp;&lt;configuration file&gt;] [&#8211;no-process-group]</dd></dl>
 <h2>Description</h2>
 <p>This program is part of the <code><a href="/docs/linux/man/7-samba/">samba</a></code>(7) suite. </p>
 <p> smbd is the server daemon that provides filesharing and printing services to Windows clients. The server provides filespace and printer services to clients using the SMB (or CIFS) protocol. This is compatible with the LanManager protocol, and can service LanManager clients. These include MSCLIENT 3.0 for DOS, Windows for Workgroups, Windows 95/98/ME, Windows NT, Windows 2000, OS/2, DAVE for Macintosh, and smbfs for Linux. </p>

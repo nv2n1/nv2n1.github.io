@@ -13,8 +13,7 @@ description: "generic_setlease – sets a lease on an open file"
 <h2>Arguments</h2>
 <p><i>filp</i></p>
 <dl>
-<dd>
-</dd><dd>file pointer</dd></dl>
+<dd>file pointer</dd></dl>
 <p> <i>arg</i></p>
 <dl>
 <dd>type of lease to obtain</dd></dl>

@@ -30,7 +30,7 @@ will be emptied before storing the segments
 v.size() &lt;= maxSegments. The string is scanned from left to right
 so v[maxSegments - 1] may contain a string containing the delimiter
 character.</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> <code>Returns:</code></p>
 <dl COMPACT>
 <dd>The actual number of segments (limited by maxSegments).</dd></dl>

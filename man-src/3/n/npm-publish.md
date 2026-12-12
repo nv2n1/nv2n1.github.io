@@ -17,7 +17,7 @@ description: "npm-publish — Publish a package"
 <dd><code>&lt;folder&gt;</code>: A folder containing a package.json file</dd>
 <dt>&bull;</dt>
 <dd><code>&lt;tarball&gt;</code>: A url or file path to a gzipped tar archive containing a single folder with a package.json file inside.</dd>
-<dd></dd></dl>
+</dl>
 <p> If the package array is empty, npm will try to publish something in the current working directory. </p>
 <p> This command could fails if one of the packages specified already exists in the registry. Overwrites when the &quot;force&quot; environment variable is set.</p>
 <h2>See Also</h2>
@@ -28,5 +28,4 @@ description: "npm-publish — Publish a package"
 <dd>npm help adduser</dd>
 <dt>&bull;</dt>
 <dd>npm apihelp owner</dd>
-<dd>
-</dd></dl>
+</dl>

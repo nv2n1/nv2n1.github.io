@@ -25,7 +25,7 @@ description: "cppsvx.f –"
  packed format and X and B are N-by-NRHS matrices.
  Error bounds on the solution and a condition estimate are also
  provided.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Description: </code></p>
 <dl COMPACT>
 <dd>
@@ -57,7 +57,7 @@ description: "cppsvx.f –"
  6. If equilibration was used, the matrix X is premultiplied by
  diag(S) so that it solves the original system before
  equilibration.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>FACT</i> </dd>
@@ -186,7 +186,7 @@ description: "cppsvx.f –"
  there are a number of situations where the
  computed solution can be more accurate than the
  value of RCOND would suggest.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -208,7 +208,7 @@ description: "cppsvx.f –"
  a44
  Packed storage of the upper triangle of A:
  AP = [ a11, a12, a22, a13, a23, a33, a14, a24, a34, a44 ]</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 311 of file cppsvx.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

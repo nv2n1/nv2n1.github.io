@@ -5,6 +5,7 @@ name: "abrt-bodhi"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-bodhi/"
+description: "abrt-bodhi - The ABRT bodhi client."
 ---
 
 abrt-bodhi - The ABRT bodhi client. 
@@ -27,14 +28,12 @@ abrt-bodhi - The ABRT bodhi client.
 
  -v, --verbose
 <dl>
-<dt>
-</dt><dd> Be verbose</dd></dl>
+<dd> Be verbose</dd></dl>
  
 
  -r[RELEASE], --release[RELEASE]
 <dl>
-<dt>
-</dt><dd> Specify a release (f16|rawhide)</dd></dl>
+<dd> Specify a release (f16|rawhide)</dd></dl>
  
 
  -b, --bugs ID1,ID2,.. Specify any number of Bugzilla IDs (--bugs=1234,5678)
@@ -44,5 +43,4 @@ abrt-bodhi - The ABRT bodhi client.
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

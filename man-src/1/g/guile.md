@@ -19,39 +19,39 @@ description: "guile – The GNU Project Extension Language"
 <p> This manual page provides only brief instruction in invoking <code>guile</code> from the command line. Please consult the Guile info documentation for more information, (type <code> info &quot;(guile)Invoking Guile&quot;</code> at a command prompt).</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-L</code><i>&nbsp;<wbr>DIRECTORY</i></dt>
+<dt><code>-L</code><i>&nbsp;DIRECTORY</i></dt>
 <dd> Add <i>DIRECTORY</i> to the front of Guile&#8217;s module load path.</dd>
-<dt><code>-l</code><i>&nbsp;<wbr>FILE</i></dt>
+<dt><code>-l</code><i>&nbsp;FILE</i></dt>
 <dd> Load Scheme source code from <i>FILE</i>.</dd>
-<dt><code>-e</code><i>&nbsp;<wbr>FUNCTION</i></dt>
+<dt><code>-e</code><i>&nbsp;FUNCTION</i></dt>
 <dd> After reading <i>SCRIPT</i>, apply <i>FUNCTION</i> to command-line arguments. Note that <i>FUNCTION</i> is evaluated, so, for example, <code>(@ (my-module) my-proc)</code> is valid here.</dd>
 <dt><code>\</code></dt>
 <dd> The &quot;meta switch&quot;, used to work around limitations in #! scripts. See &quot;The Meta Switch&quot; in the texinfo documentation for more details.</dd>
 <dt><code>&#8212;</code></dt>
 <dd> Stop argument processing, and start <code>guile</code> in interactive mode.</dd>
-<dt><code>-c</code><i>&nbsp;<wbr>EXPR</i></dt>
+<dt><code>-c</code><i>&nbsp;EXPR</i></dt>
 <dd> Stop argument processing, and evaluate <i>EXPR</i> as a Scheme expression.</dd>
-<dt><code>-s</code><i>&nbsp;<wbr>SCRIPT-FILE</i></dt>
+<dt><code>-s</code><i>&nbsp;SCRIPT-FILE</i></dt>
 <dd> Load Scheme source from <i>SCRIPT-FILE</i> and execute as a script. Note that in many cases it is not necessary to use <code>-s</code>; one may invoke <code>guile</code> simply as <code>guile</code> <i>SCRIPT-FILE ARG&#8230;</i></dd>
 <dt><code>-ds</code></dt>
 <dd> Carry out <code>-s </code><i>SCRIPT</i> at this point in the option sequence. Note that this argument must be used in conjunction with <code>-s</code>.</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> Start <code>guile</code> with the debugging VM. By default, debugging is on when <code>guile</code> is invoked interactively; it is off otherwise.</dd>
-<dt><code>&#8211;no-debug</code></dt>
+<dt><code>--no-debug</code></dt>
 <dd> Start <code>guile</code> without the debugging VM, even if <code>guile</code> is being run interactively.</dd>
-<dt><code>&#8211;auto-compile</code></dt>
+<dt><code>--auto-compile</code></dt>
 <dd> Compile source files automatically (default behavior).</dd>
-<dt><code>&#8211;no-autocompile</code></dt>
+<dt><code>--no-autocompile</code></dt>
 <dd> Disable automatic source file compilation.</dd>
-<dt><code>&#8211;listen</code>[=<i>P</i>]</dt>
+<dt><code>--listen</code>[=<i>P</i>]</dt>
 <dd> Listen on a port or socket for remote REPL connections. See the manual for more details.</dd>
-<dt><code>&#8211;use-srfi</code>=<i>N,M</i>&#8230;</dt>
-<dd> Load SRFI extensions <i>N</i>, <i>M</i>, etc. For example, <code> &#8211;use-srfi</code>=<i>8,13</i>.</dd>
-<dt><code>-x</code><i>&nbsp;<wbr>EXTENSION</i></dt>
+<dt><code>--use-srfi</code>=<i>N,M</i>&#8230;</dt>
+<dd> Load SRFI extensions <i>N</i>, <i>M</i>, etc. For example, <code> --use-srfi</code>=<i>8,13</i>.</dd>
+<dt><code>-x</code><i>&nbsp;EXTENSION</i></dt>
 <dd> Add <i>EXTENSION</i> to the <code>guile</code> load extension list.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Describe command-line options and exit.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd> Display guile version and exit.</dd>
 <dt><code>-q</code></dt>
 <dd> In interactive mode, suppress loading the user&#8217;s initialization file, <i>~/.guile.</i></dd></dl>
@@ -66,18 +66,15 @@ description: "guile – The GNU Project Extension Language"
 <dt><i>~/.guile</i></dt>
 <dd> A Guile script that is executed before any other processing occurs. For example, the following <i>.guile</i> activates guile&#8217;s readline interface: </dd>
 <dl>
-<dt>
-</dt><dd> <code>(use-modules (ice-9 readline))</code></dd>
+<dd> <code>(use-modules (ice-9 readline))</code></dd>
 <dl>
-<dt>
-</dt><dd> <code>(activate-readline)</code></dd></dl>
+<dd> <code>(activate-readline)</code></dd></dl>
 </dl>
 </dl>
 <h2>SEE ALSO</h2>
 <p> The full documentation for Guile is maintained as a Texinfo manual. If the <code>info</code> and <code>guile</code> programs are properly installed at your site, the command</p>
 <dl>
-<dt>
-</dt><dd> <code>info guile</code></dd></dl>
+<dd> <code>info guile</code></dd></dl>
 <p> should give you access to the complete manual. </p>
 <p> <a rel="nofollow" href="http://www.schemers.org">http://www.schemers.org</a> provides a general introduction to the Scheme language.</p>
 <h2>REPORTING BUGS</h2>

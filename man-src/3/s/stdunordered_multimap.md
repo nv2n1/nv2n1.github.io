@@ -4,6 +4,7 @@ name: "stdunordered_multimap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdunordered_multimap/"
+description: "std::unordered_multimap<Key,T,Hash,KeyEqual,Allocator>::~unordered_multimap - std::unordered_multimap<Key,T,Hash,KeyEqual,Allocator>::~unordered_multimap"
 ---
 
 std::unordered_multimap&lt;Key,T,Hash,KeyEqual,Allocator&gt;::~unordered_multimap - std::unordered_multimap&lt;Key,T,Hash,KeyEqual,Allocator&gt;::~unordered_multimap

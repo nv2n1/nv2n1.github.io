@@ -11,8 +11,7 @@ description: "npm-uninstall – Remove a package"
 <p> <code>npm-uninstall</code> &#8211; Remove a package </p>
 <h3>Synopsis</h3>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm uninstall[&lt;@scope&gt; / ]&lt;pkg&gt;[@&lt;version&gt;]...[-S | --save | -D | --save - dev | -O | --save - optional | --no - save] aliases : remove, rm, r, un, unlink
 </code></pre>
@@ -21,32 +20,30 @@ npm uninstall[&lt;@scope&gt; / ]&lt;pkg&gt;[@&lt;version&gt;]...[-S | --save | -
 <p> This uninstalls a package, completely removing everything npm installed on its behalf. </p>
 <p> Example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 npm uninstall sax
 </pre>
 </dd></dl>
-<p> In global mode (ie, with <code>-g</code> or <code>&#8211;global</code> appended to the command), it uninstalls the current package context as a global package. </p>
+<p> In global mode (ie, with <code>-g</code> or <code>--global</code> appended to the command), it uninstalls the current package context as a global package. </p>
 <p> <code>npm uninstall</code> takes 3 exclusive, optional flags which save or update the package version in your main package.json:</p>
 <dl>
 <dl>
 <dt>&bull;</dt>
-<dd> <code>-S, &#8211;save</code>: Package will be removed from your <code>dependencies</code>.</dd>
+<dd> <code>-S, --save</code>: Package will be removed from your <code>dependencies</code>.</dd>
 <dt>&bull;</dt>
-<dd> <code>-D, &#8211;save-dev</code>: Package will be removed from your <code>devDependencies</code>.</dd>
+<dd> <code>-D, --save-dev</code>: Package will be removed from your <code>devDependencies</code>.</dd>
 <dt>&bull;</dt>
-<dd> <code>-O, &#8211;save-optional</code>: Package will be removed from your <code>optionalDependencies</code>.</dd>
+<dd> <code>-O, --save-optional</code>: Package will be removed from your <code>optionalDependencies</code>.</dd>
 <dt>&bull;</dt>
-<dd> <code>&#8211;no-save</code>: Package will not be removed from your <code>package.json</code> file. </dd>
+<dd> <code>--no-save</code>: Package will not be removed from your <code>package.json</code> file. </dd>
 </dl>
 </dl>
 <p> Further, if you have an <code>npm-shrinkwrap.json</code> then it will be updated as well. </p>
 <p> Scope is optional and follows the usual rules for npm help <code>scope</code>. </p>
 <p> Examples: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 npm uninstall sax-- save
             npm uninstall @myorg /

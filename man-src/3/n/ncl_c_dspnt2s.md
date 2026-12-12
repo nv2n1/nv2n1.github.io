@@ -4,14 +4,15 @@ name: "ncl_c_dspnt2s"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_dspnt2s/"
+description: "c_dspnt2s - Interpolate at a single point (or points) in 2D in single precision"
 ---
 
 c_dspnt2s - Interpolate at a single point (or points) in 2D in single precision 
 
 <h2>Function Prototype</h2><pre>void c_dspnt2s(int, float [], float [], float [],
-<br>
+<br/>
  int, float [], float [], float *, int *);</pre><h2>Synopsis</h2><pre>void c_dspnt2s (int n, float x[], float y[], float z[], 
-<br>
+<br/>
  int m, float xo[], float yo[], float zo, int *ier); </pre><h2>Description</h2><dl COMPACT><dt>n
 </dt><dd>The number of input data points.
 </dd><dt>x

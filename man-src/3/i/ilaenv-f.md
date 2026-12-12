@@ -31,7 +31,7 @@ description: "ilaenv.f –"
  and problem size information in the arguments.
  This routine will not function correctly if it is converted to all
  lower case. Converting it to all upper case is allowed.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>ISPEC</i> </dd>
@@ -85,7 +85,7 @@ description: "ilaenv.f –"
 <pre> N4 is INTEGER
  Problem dimensions for the subroutine NAME; these may not all
  be required.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>
@@ -113,7 +113,7 @@ description: "ilaenv.f –"
  the optimal blocksize for STRTRI as follows:
  NB = ILAENV( 1, 'STRTRI', UPLO // DIAG, N, -1, -1, -1 )
  IF( NB.LE.1 ) NB = MAX( 1, N )</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 163 of file ilaenv.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

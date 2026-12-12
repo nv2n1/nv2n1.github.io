@@ -13,8 +13,7 @@ description: "ata_dev_revalidate – Revalidate ATA device"
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>device to revalidate</dd></dl>
+<dd>device to revalidate</dd></dl>
 <p> <i>new_class</i></p>
 <dl>
 <dd>new class code</dd></dl>

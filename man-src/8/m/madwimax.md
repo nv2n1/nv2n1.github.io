@@ -22,29 +22,29 @@ description: "madwimax – driver for mobile WiMAX equipment based on Samsung CM
 <p> The driver is completely user-space. It requires libusb-1.0 and TUN/TAP driver to work.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-d, &#8211;daemonize</code></dt>
+<dt><code>-d, --daemonize</code></dt>
 <dd>Daemonize after startup.</dd>
-<dt><code>&#8211;device</code>=<i>VID:PID</i></dt>
+<dt><code>--device</code>=<i>VID:PID</i></dt>
 <dd>Specify the USB device by <i>VID:PID</i> combination.</dd>
-<dt><code>-e</code> <i>FILE</i>, <code>&#8211;event-script</code>=<i>FILE</i></dt>
+<dt><code>-e</code> <i>FILE</i>, <code>--event-script</code>=<i>FILE</i></dt>
 <dd>Specify path to the event script.</dd>
-<dt><code>&#8211;exact-device</code>=<i>BUS/DEVICE</i></dt>
+<dt><code>--exact-device</code>=<i>BUS/DEVICE</i></dt>
 <dd>Specify the exact USB <i>BUS/DEVICE</i> (use with care!).</dd>
-<dt><code>-f, &#8211;detach-dvd</code></dt>
+<dt><code>-f, --detach-dvd</code></dt>
 <dd>Detach pseudo-DVD kernel driver on startup.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Display help.</dd>
-<dt><code>-l</code> <i>FILE</i>, <code>&#8211;log-file</code>=<i>FILE</i></dt>
+<dt><code>-l</code> <i>FILE</i>, <code>--log-file</code>=<i>FILE</i></dt>
 <dd>Write log to the specified <i>FILE</i> instead of the other methods.</dd>
-<dt><code>-o, &#8211;diode-off</code></dt>
+<dt><code>-o, --diode-off</code></dt>
 <dd>Turn off the diode (diode is turned on by default).</dd>
-<dt><code>-q, &#8211;quiet</code></dt>
+<dt><code>-q, --quiet</code></dt>
 <dd>Switch off logging.</dd>
-<dt><code>-V, &#8211;version</code></dt>
+<dt><code>-V, --version</code></dt>
 <dd>Print the program version number.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Increase the log level.</dd>
-<dt><code>&#8211;ssid</code>=<i>SSID</i></dt>
+<dt><code>--ssid</code>=<i>SSID</i></dt>
 <dd>Specify service set identifier, or SSID, which is a friendly name that identifies a particular 802.16e wireless network.</dd></dl>
 <h2>Exit Status</h2>
 <dl>

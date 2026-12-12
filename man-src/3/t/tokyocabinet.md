@@ -59,7 +59,7 @@ description: "tokyocabinet – a modern implementation of DBM"
 <p>Tokyo Cabinet provides API of the C language and it is available by programs conforming to the C89 (ANSI C) standard or the C99 standard. As the header files of Tokyo Cabinet are provided as `<code>tcutil.h</code>&#8216;, `<code>tchdb.h</code>&#8216;, and `<code>tcbdb.h</code>&#8216;, applications should include one or more of them accordingly to use the API. As the library is provided as `<code>libtokyocabinet.a</code>&#8216; and `<code>libtokyocabinet.so</code>&#8216; and they depends `<code>libz.so</code>&#8216;, `<code>librt.so</code>&#8216;, `<code>libpthread.so</code>&#8216;, `<code>libm.so</code>&#8216;, and `<code>libc.so</code>&#8216;, linker options `<code>-ltokyocabinet</code>&#8216;, `<code>-lz</code>&#8216;, `<code>-lbz2</code>&#8216;, `<code>-lrt</code>&#8216;, `<code>-lpthread</code>&#8216;, `<code>-lm</code>&#8216;, and `<code>-lc</code>&#8216; are required for build command. A typical build command is the following. </p>
 <dl>
 <dd>gcc -I/usr/local/include tc_example.c -o tc_example \ </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>-L/usr/local/lib -ltokyocabinet -lz -lbz2 -lrt -lpthread -lm -lc</dl>
+<p>&nbsp;&nbsp;-L/usr/local/lib -ltokyocabinet -lz -lbz2 -lrt -lpthread -lm -lc</dl>
 <p> You can also use Tokyo Cabinet in programs written in C++. Because each header is wrapped in C linkage (`<code>extern &quot;C&quot;</code>&#8216; block), you can simply include them into your C++ programs.</p>
 <h2>License</h2>
 <p>Tokyo Cabinet is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License or any later version. </p>

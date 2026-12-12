@@ -32,7 +32,7 @@ description: "tcmodinfo – Get and Set information in transcode modules"
  This option is used for debug purposes, you usually shouldn&#8217;t need it.<br/>
  Caution: -C can&#8217;t be used together with -M</dd>
 <dt><code>-s</code> <i>socket</i></dt>
-<dd> Connect to socket <i>socket</i>. You can use this socket to do runtime configuration of transcode. For all the boring details about the socket protocol have a look at /docs/filter-socket.txt. transcode has to be started with the <code>&#8211;socket</code> option to open the socket.</dd>
+<dd> Connect to socket <i>socket</i>. You can use this socket to do runtime configuration of transcode. For all the boring details about the socket protocol have a look at /docs/filter-socket.txt. transcode has to be started with the <code>--socket</code> option to open the socket.</dd>
 <dt><code>-d</code> <i>verbosity</i></dt>
 <dd> Specify the verbosiness level to use, like transcode does. Default value is 1 (TC_INFO verbosiness).</dd>
 <dt><code>-p</code></dt>
@@ -49,7 +49,7 @@ description: "tcmodinfo – Get and Set information in transcode modules"
 <p> same as above for raw multiplexor </p>
 <p> <code>tcmodinfo -i xvid -t encode</code> </p>
 <p> same as above for XviD encoder </p>
-<p> <code>transcode &#8211;socket /tmp/tc-socket &amp;</code><br/>
+<p> <code>transcode --socket /tmp/tc-socket &amp;</code><br/>
  <code>echo help | tcmodinfo -s /tmp/tc-socket</code> </p>
 <p> prints the socket help text and exits. </p>
 <p> <code>tcmodinfo -s /tmp/tc-socket</code> </p>

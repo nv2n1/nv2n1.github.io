@@ -4,6 +4,7 @@ name: "ncl_areas_params"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_areas_params/"
+description: "Areas_params - This document briefly describes all Areas parameters."
 ---
 
 Areas_params - This document briefly describes all Areas parameters. 
@@ -15,7 +16,7 @@ Areas_params - This document briefly describes all Areas parameters.
 </dt><dd>Arrowhead Length. AL specifies the length of each arrowhead used on a debug plot produced by ARDBPA. The value is interpreted as a fraction of the width of the plotter frame. Using a value which is less than or equal to zero causes arrowheads to be omitted. The default value is .008.
 </dd><dt>'AT' - Integer
 </dt><dd>Arithmetic Type flag. AT allows the user to specify the type of arithmetic Areas is to use or to find out what type it decided to use. A call to set the value of AT should precede any other call to an Areas routine (except, possibly, one to set the value of LC) and it should only be done once. A call to get the value of AT will either return the value you set or a value picked by Areas.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>&lt; 1
+</dd><dl COMPACT><dl COMPACT><dt>&lt; 1
 </dt><dd>Areas decides what sort of arithmetic to use.
 </dd><dt> 1
 </dt><dd>Real arithmetic is to be used.
@@ -34,7 +35,7 @@ Areas_params - This document briefly describes all Areas parameters.
 </dt><dd>Arrowhead Width. AL specifies the half-width of each arrowhead used on a debug plot produced by ARDBPA. The value is interpreted as a fraction of the width of the plotter frame. Using a value which is less than or equal to zero causes arrowheads to be omitted. The default value is .002.
 </dd><dt>'DB' - Integer
 </dt><dd>DeBug-plots flag. DB allows the user to study the area map.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt> 0
+</dd><dl COMPACT><dl COMPACT><dt> 0
 </dt><dd>Debugging turned off. This is the default.
 </dd><dt>&gt; 0
 </dt><dd>Debugging is on. At selected break points, ARPRAM produces plots showing all edge segments in the area map that belong to the edge group with group identifier DB.</dd></dl></dl><dt>'DC' - Integer
@@ -43,7 +44,7 @@ Areas_params - This document briefly describes all Areas parameters.
  By default, DC=100, so ARDBPA defines and uses color indices 101 through 105.
 </dd><dt>'DI' - Integer
 </dt><dd>Direction Indicator flag. The value of DI is for retrieval only and cannot be set by the user. A value returned for DI is meaningful only when the call to ARGETI that retrieves it originates from the user-written routine (dummy argument &quot;APR&quot;) that is called by ARSCAM. It then gives you information about the area whose polygonal boundary is defined by the values of APR's arguments. The two possible values of DI are:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>1
+</dd><dl COMPACT><dl COMPACT><dt>1
 </dt><dd>Edge of the area is given in counterclockwise order (with the interior to the left).
 </dd><dt>2
 </dt><dd>Edge of the area is given in clockwise order (with the interior to the right). 
@@ -65,7 +66,7 @@ Areas_params - This document briefly describes all Areas parameters.
  <a HREF="/docs/linux/man/1-rc/">RC</a>(1) is associated with edge group 1, RC(2) with edge group 2, and so on. An edge group with a group identifier greater than 16 is associated with RC(16). 
 
  When the set of possible area identifiers for a given area in a given group is contradictory, some algorithm must be used to choose an identifier for the area. The value of that element of RC that is associated with the group determines what algorithm will be used, as follows:
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>0
+</dd><dl COMPACT><dl COMPACT><dt>0
 </dt><dd>The default scheme: If any of the possible area identifiers is negative, use -1 as the identifier for the area. Otherwise, if none of the possible values is non-zero, use a zero identifier. Otherwise, from among the non-zero possibilities, use the one most recently seen by AREAS.
 </dd><dt>1
 </dt><dd>The set of possible identifiers is examined: Zeroes are ignored, negatives are treated as -1's, and the value that occurs most frequently in the resulting set is used as the identifier for the area.

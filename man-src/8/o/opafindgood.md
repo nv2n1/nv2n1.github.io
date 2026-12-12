@@ -46,24 +46,20 @@ description: "opafindgood Checks for hosts that are able to be pinged, accessed 
 <dt>-p <i>ports</i></dt>
 <dd>List of local HFI ports used to access fabric(s) for analysis. The default is the first active port. The first HFI in the system is 1. The first port on an HFI is 1.Uses the format hfi:port, for example:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0:0 First active port in system.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dd>0: <i>y</i> Port <i>y</i> within system.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
-<dd>&nbsp;<wbr><i>x</i>:0&nbsp;<wbr> First active port on HFI <i>x</i>.</dd></dl>
+<dl>
+<dd>&nbsp;<i>x</i>:0&nbsp; First active port on HFI <i>x</i>.</dd></dl>
 </dl>
 <dl>
-<dd>
-</dd><dl>
-<dd>&nbsp;<wbr><i>x</i>:&nbsp;<wbr><i>y</i>&nbsp;<wbr> HFI <i>x</i>, port <i>y</i>.</dd></dl>
+<dl>
+<dd>&nbsp;<i>x</i>:&nbsp;<i>y</i>&nbsp; HFI <i>x</i>, port <i>y</i>.</dd></dl>
 </dl>
 <dt>-T <i>timelimit</i></dt>
 <dd>Time limit in seconds for host to respond to SSH. Default = 20 seconds. </dd>

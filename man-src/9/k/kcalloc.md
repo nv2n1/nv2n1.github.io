@@ -4,6 +4,7 @@ name: "kcalloc"
 section: "9"
 letter: "k"
 url: "/docs/linux/man/9-kcalloc/"
+description: "kcalloc - allocate memory for an array. The memory is set to zero."
 ---
 
 kcalloc - allocate memory for an array. The memory is set to zero.
@@ -15,7 +16,7 @@ kcalloc - allocate memory for an array. The memory is set to zero.
 <h2>Arguments</h2>
 
 <i>n</i>
-<dl><dd></dd><dd>number of elements.</dd></dl>
+<dl><dd>number of elements.</dd></dl>
  
 
  <i>size</i>

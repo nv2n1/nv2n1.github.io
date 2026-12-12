@@ -16,40 +16,25 @@ description: "pls – list directory contents"
 <p> Forward slashes (&#8216;/&#8217;) on the command line are converted to backward slashes (&#8216;\&#8217;). </p>
 <dl>
 <dt>File attributes</dt>
-<dd>
-</dd><dt>
-</dt><dd> A Archive</dd>
-<dt>
-</dt><dd> C Compressed</dd>
-<dt>
-</dt><dd> D Directory</dd>
-<dt>
-</dt><dd> H Hidden</dd>
-<dt>
-</dt><dd> I In ROM</dd>
-<dt>
-</dt><dd> M ROM module (can only be executed, not read!)</dd>
-<dt>
-</dt><dd> N Normal</dd>
-<dt>
-</dt><dd> R Read-only</dd>
-<dt>
-</dt><dd> S System</dd>
-<dt>
-</dt><dd> T Temporary </dd>
+<dd> A Archive</dd>
+<dd> C Compressed</dd>
+<dd> D Directory</dd>
+<dd> H Hidden</dd>
+<dd> I In ROM</dd>
+<dd> M ROM module (can only be executed, not read!)</dd>
+<dd> N Normal</dd>
+<dd> R Read-only</dd>
+<dd> S System</dd>
+<dd> T Temporary </dd>
 </dl>
 <h2>OPTIONS</h2>
 <dl>
 <dt>-d <i>LEVEL</i></dt>
 <dd> Set debug log level:</dd>
-<dt>
-</dt><dd> 0 &#8211; No logging (default)</dd>
-<dt>
-</dt><dd> 1 &#8211; Errors only</dd>
-<dt>
-</dt><dd> 2 &#8211; Errors and warnings</dd>
-<dt>
-</dt><dd> 3 &#8211; Everything </dd>
+<dd> 0 &#8211; No logging (default)</dd>
+<dd> 1 &#8211; Errors only</dd>
+<dd> 2 &#8211; Errors and warnings</dd>
+<dd> 3 &#8211; Everything </dd>
 <dt>-p <i>DEVNAME</i></dt>
 <dd> Use the device with the given name, instead of the default. </dd>
 <dt>-a</dt>

@@ -16,19 +16,19 @@ description: "rdnssd – IPv6 Recursive DNS Server discovery Daemon"
 <p> On Linux, since version 2.6.24, rdnssd takes advantage of a new netlink interface, forwarding RDNSS options validated by the kernel to userland. Otherwise, it merely listens to all ICMPv6 traffic through a raw socket.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>-f</code> or <code>&#8211;foreground</code></dt>
+<dt><code>-f</code> or <code>--foreground</code></dt>
 <dd>Do not detach from the console. Run the program in the foreground. </dd>
-<dt><code>-H merge-hook</code> or <code>&#8211;merge-hook merge-hook</code></dt>
+<dt><code>-H merge-hook</code> or <code>--merge-hook merge-hook</code></dt>
 <dd>Execute this hook whenever resolv.conf is updated. If this option is not specified, then no hook will be called. </dd>
-<dt><code>-h</code> or <code>&#8211;help</code></dt>
+<dt><code>-h</code> or <code>--help</code></dt>
 <dd>Display some help and exit. </dd>
-<dt><code>-p pidfile</code> or <code>&#8211;pidfile pidfile</code></dt>
+<dt><code>-p pidfile</code> or <code>--pidfile pidfile</code></dt>
 <dd>Override the location of the pidfile. </dd>
-<dt><code>-r resolv-file</code> or <code>&#8211;resolv-file resolv-file</code></dt>
+<dt><code>-r resolv-file</code> or <code>--resolv-file resolv-file</code></dt>
 <dd>Set the path to the generated resolv.conf file. </dd>
-<dt><code>-u username</code> or <code>&#8211;user username</code></dt>
+<dt><code>-u username</code> or <code>--user username</code></dt>
 <dd>Override the user that the program will run as. By default, it runs as <code>nobody</code>. </dd>
-<dt><code>-V</code> or <code>&#8211;version</code></dt>
+<dt><code>-V</code> or <code>--version</code></dt>
 <dd>Display program version and license and exit. </dd>
 </dl>
 <h2>Files</h2>

@@ -4,6 +4,7 @@ name: "blk_pre_runtime_resume"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-blk_pre_runtime_resume/"
+description: "blk_pre_runtime_resume - Pre runtime resume processing"
 ---
 
 blk_pre_runtime_resume - Pre runtime resume processing
@@ -15,7 +16,7 @@ blk_pre_runtime_resume - Pre runtime resume processing
 <h2>Arguments</h2>
 
 <i>q</i>
-<dl><dd></dd><dd>the queue of the device</dd></dl>
+<dl><dd>the queue of the device</dd></dl>
 
 <h2>Description</h2>
 

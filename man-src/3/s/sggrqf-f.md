@@ -36,7 +36,7 @@ description: "sggrqf.f –"
  A*inv(B) = (R*inv(T))*Z**T
  where inv(B) denotes the inverse of the matrix B, and Z**T denotes the
  transpose of the matrix Z.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>M</i> </dd>
@@ -99,7 +99,7 @@ description: "sggrqf.f –"
 <pre> INFO is INTEGER
  = 0: successful exit
  &lt; 0: if INF0= -i, the i-th argument had an illegal value.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>
@@ -130,7 +130,7 @@ description: "sggrqf.f –"
  and taub in TAUB(i).
  To form Z explicitly, use LAPACK subroutine SORGQR.
  To use Z to update another matrix, use LAPACK subroutine SORMQR.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 214 of file sggrqf.f.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for LAPACK from the source code.</p>

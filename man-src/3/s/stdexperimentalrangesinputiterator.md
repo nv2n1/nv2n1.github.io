@@ -4,6 +4,7 @@ name: "stdexperimentalrangesinputiterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesinputiterator/"
+description: "std::experimental::ranges::InputIterator - std::experimental::ranges::InputIterator"
 ---
 
 std::experimental::ranges::InputIterator - std::experimental::ranges::InputIterator

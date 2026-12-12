@@ -75,28 +75,22 @@ description: "ipptoolfile – ipptool file format"
 <dt><code>FILE-ID &quot;</code><i>identifier</i><code>&quot;</code></dt>
 <dd>Specifies an identifier string for the current file.</dd>
 <dt><code>IGNORE-ERRORS yes</code></dt>
-<dd>
-</dd><dt><code>IGNORE-ERRORS no</code></dt>
+<dt><code>IGNORE-ERRORS no</code></dt>
 <dd>Specifies whether, by default, <code>ipptool</code>(8) will ignore errors and continue with subsequent tests.</dd>
 <dt><code>INCLUDE &quot;</code><i>filename</i><code>&quot;</code></dt>
-<dd>
-</dd><dt><code>INCLUDE &lt;</code><i>filename</i><code>&gt;</code></dt>
+<dt><code>INCLUDE &lt;</code><i>filename</i><code>&gt;</code></dt>
 <dd>Includes another test file. The first form includes a file relative to the current test file, while the second form includes a file from the <code>ipptool</code>(8) include directory.</dd>
 <dt><code>INCLUDE-IF-DEFINED </code><i>name </i><code>&quot;</code><i>filename</i><code>&quot;</code></dt>
-<dd>
-</dd><dt><code>INCLUDE-IF-DEFINED </code><i>name </i><code>&lt;</code><i>filename</i><code>&gt;</code></dt>
+<dt><code>INCLUDE-IF-DEFINED </code><i>name </i><code>&lt;</code><i>filename</i><code>&gt;</code></dt>
 <dd>Includes another test file if the named variable is defined. The first form includes a file relative to the current test file, while the second form includes a file from the <code>ipptool</code>(8) include directory.</dd>
 <dt><code>INCLUDE-IF-NOT-DEFINED </code><i>name </i><code>&quot;</code><i>filename</i><code>&quot;</code></dt>
-<dd>
-</dd><dt><code>INCLUDE-IF-NOT-DEFINED </code><i>name </i><code>&lt;</code><i>filename</i><code>&gt;</code></dt>
+<dt><code>INCLUDE-IF-NOT-DEFINED </code><i>name </i><code>&lt;</code><i>filename</i><code>&gt;</code></dt>
 <dd>Includes another test file if the named variable is not defined. The first form includes a file relative to the current test file, while the second form includes a file from the <code>ipptool</code>(8) include directory.</dd>
 <dt><code>SKIP-IF-DEFINED </code><i>variable-name</i></dt>
-<dd>
-</dd><dt><code>SKIP-IF-NOT-DEFINED </code><i>variable-name</i></dt>
+<dt><code>SKIP-IF-NOT-DEFINED </code><i>variable-name</i></dt>
 <dd>Specifies that the remainder of the test file should be skipped when the variable is or is not defined.</dd>
 <dt><code>STOP-AFTER-INCLUDE-ERROR no</code></dt>
-<dd>
-</dd><dt><code>STOP-AFTER-INCLUDE-ERROR yes</code></dt>
+<dt><code>STOP-AFTER-INCLUDE-ERROR yes</code></dt>
 <dd>Specifies whether tests will be stopped after an error in an included file.</dd>
 <dt><code>TRANSFER auto</code></dt>
 <dd>Specifies that tests will, by default, use &quot;Transfer-Encoding: chunked&quot; for requests with attached files and &quot;Content-Length:&quot; for requests without attached files.</dd>
@@ -105,51 +99,40 @@ description: "ipptoolfile – ipptool file format"
 <dt><code>TRANSFER length</code></dt>
 <dd>Specifies that tests will, by default, use the HTTP/1.0 &quot;Content-Length:&quot; header. This is equivalent to specifying <i>-l</i> on the <code>ipptool</code>(8) command-line. Support for content length requests is required for conformance with all versions of IPP.</dd>
 <dt><code>VERSION 1.0</code></dt>
-<dd>
-</dd><dt><code>VERSION 1.1</code></dt>
-<dd>
-</dd><dt><code>VERSION 2.0</code></dt>
-<dd>
-</dd><dt><code>VERSION 2.1</code></dt>
-<dd>
-</dd><dt><code>VERSION 2.2</code></dt>
+<dt><code>VERSION 1.1</code></dt>
+<dt><code>VERSION 2.0</code></dt>
+<dt><code>VERSION 2.1</code></dt>
+<dt><code>VERSION 2.2</code></dt>
 <dd>Specifies the default IPP version number to use for the tests that follow.</dd></dl>
 <h3>Test Directives</h3>
 <p>The following directives are understood within a <i>test</i>:</p>
 <dl>
 <dt><code>ATTR </code><i>out-of-band-tag attribute-name</i></dt>
-<dd>
-</dd><dt><code>ATTR </code><i>tag attribute-name value(s)</i></dt>
+<dt><code>ATTR </code><i>tag attribute-name value(s)</i></dt>
 <dd>Adds an attribute to the test request. Out-of-band tags (admin-define, delete-attribute, no-value, not-settable, unknown, unsupported) have no value. Values for other tags are delimited by the comma (&quot;,&quot;) character &#8211; escape commas using the &quot;\&quot; character. Common attributes and values are listed in the IANA IPP registry &#8211; see references below.</dd>
 <dt><code>ATTR collection </code><i>attribute-name </i><code>{ MEMBER </code><i>tag member-name value(s) &#8230; </i><code>}</code> [ <i>&#8230; </i><code>,{ </code><i>&#8230; </i><code>} </code>]</dt>
 <dd>Adds a collection attribute to the test request. Member attributes follow the same syntax as regular attributes and can themselves be nested collections. Multiple collection values can be supplied as needed, separated by commas.</dd>
 <dt><code>COMPRESSION deflate</code></dt>
-<dd>
-</dd><dt><code>COMPRESSION gzip</code></dt>
-<dd>
-</dd><dt><code>COMPRESSION none</code></dt>
+<dt><code>COMPRESSION gzip</code></dt>
+<dt><code>COMPRESSION none</code></dt>
 <dd>Uses the specified compression on the document data following the attributes in a Print-Job or Send-Document request.</dd>
 <dt><code>DELAY </code><i>seconds</i>[<i>,repeat-seconds</i>]</dt>
 <dd>Specifies a delay in seconds before this test will be run. If two values are specified, the second value is used as the delay between repeated tests.</dd>
 <dt><code>DISPLAY </code><i>attribute-name</i></dt>
 <dd>Specifies that value of the named attribute should be output as part of the test report.</dd>
 <dt><code>EXPECT </code><i>attribute-name </i>[ <i>predicate(s) </i>]</dt>
-<dd>
-</dd><dt><code>EXPECT ?</code><i>attribute-name predicate(s)</i></dt>
-<dd>
-</dd><dt><code>EXPECT !</code><i>attribute-name</i></dt>
+<dt><code>EXPECT ?</code><i>attribute-name predicate(s)</i></dt>
+<dt><code>EXPECT !</code><i>attribute-name</i></dt>
 <dd>Specifies that the response must/may/must not include the named attribute. Additional requirements can be added as predicates &#8211; see the &quot;EXPECT PREDICATES&quot; section for more information on predicates. Attribute names can specify member attributes by separating the attribute and member names with the forward slash, for example &quot;media-col/media-size/x-dimension&quot;.</dd>
 <dt><code>EXPECT-ALL </code><i>attribute-name </i>[ <i>predicate(s) </i>]</dt>
-<dd>
-</dd><dt><code>EXPECT-ALL ?</code><i>attribute-name predicate(s)</i></dt>
+<dt><code>EXPECT-ALL ?</code><i>attribute-name predicate(s)</i></dt>
 <dd>Specifies that the response must/may include the named attribute and that all occurrences of that attribute must match the given predicates.</dd>
 <dt><code>FILE filename</code></dt>
 <dd>Specifies a file to include at the end of the request. This is typically used when sending a test print file.</dd>
 <dt><code>GROUP tag</code></dt>
 <dd>Specifies the group tag for subsequent attributes in the request.</dd>
 <dt><code>IGNORE-ERRORS yes</code></dt>
-<dd>
-</dd><dt><code>IGNORE-ERRORS no</code></dt>
+<dt><code>IGNORE-ERRORS no</code></dt>
 <dd>Specifies whether <code>ipptool</code>(8) will ignore errors and continue with subsequent tests.</dd>
 <dt><code>MONITOR-PRINTER-STATE </code>[ <i>printer-uri </i>] <code>{ EXPECT </code><i>attribute-name </i>[ <i>predicate(s) </i>] <code>}</code></dt>
 <dd>Specifies printer state monitoring tests to run in parallel with the test operation. The monitoring tests will run until all of the <code>EXPECT</code> conditions are satisfied or the primary test operation has completed, whichever occurs first.</dd>
@@ -158,24 +141,20 @@ description: "ipptoolfile – ipptool file format"
 <dt><code>OPERATION </code><i>operation-code</i></dt>
 <dd>Specifies the operation to be performed.</dd>
 <dt><code>PASS-IF-DEFINED </code><i>variable-name</i></dt>
-<dd>
-</dd><dt><code>PASS-IF-NOT-DEFINED </code><i>variable-name</i></dt>
+<dt><code>PASS-IF-NOT-DEFINED </code><i>variable-name</i></dt>
 <dd>Specifies that the current test should be passed automatically when the variable is or is not defined.</dd>
 <dt><code>PAUSE &quot;</code><i>message</i><code>&quot;</code></dt>
 <dd>Displays the provided message and waits for the user to press a key to continue.</dd>
 <dt><code>REQUEST-ID </code><i>number</i></dt>
-<dd>
-</dd><dt><code>REQUEST-ID random</code></dt>
+<dt><code>REQUEST-ID random</code></dt>
 <dd>Specifies the request-id value to use in the request, either an integer or the word &quot;random&quot; to use a randomly generated value (the default).</dd>
 <dt><code>RESOURCE </code><i>path</i></dt>
 <dd>Specifies an alternate resource path that is used for the HTTP POST request. The default is the resource from the URI provided to the <code>ipptool</code>(8) program.</dd>
 <dt><code>SKIP-IF-DEFINED </code><i>variable-name</i></dt>
-<dd>
-</dd><dt><code>SKIP-IF-NOT-DEFINED </code><i>variable-name</i></dt>
+<dt><code>SKIP-IF-NOT-DEFINED </code><i>variable-name</i></dt>
 <dd>Specifies that the current test should be skipped when the variable is or is not defined.</dd>
 <dt><code>SKIP-PREVIOUS-ERROR yes</code></dt>
-<dd>
-</dd><dt><code>SKIP-PREVIOUS-ERROR no</code></dt>
+<dt><code>SKIP-PREVIOUS-ERROR no</code></dt>
 <dd>Specifies whether <code>ipptool</code>(8) will skip the current test if the previous test resulted in an error/failure.</dd>
 <dt><code>STATUS </code><i>status-code </i>[ <i>predicate</i> ]</dt>
 <dd>Specifies an expected response status-code value. Additional requirements can be added as predicates &#8211; see the &quot;STATUS PREDICATES&quot; section for more information on predicates.</dd>
@@ -188,14 +167,10 @@ description: "ipptoolfile – ipptool file format"
 <dt><code>TRANSFER length</code></dt>
 <dd>Specifies that this test will use the HTTP/1.0 &quot;Content-Length:&quot; header.</dd>
 <dt><code>VERSION 1.0</code></dt>
-<dd>
-</dd><dt><code>VERSION 1.1</code></dt>
-<dd>
-</dd><dt><code>VERSION 2.0</code></dt>
-<dd>
-</dd><dt><code>VERSION 2.1</code></dt>
-<dd>
-</dd><dt><code>VERSION 2.2</code></dt>
+<dt><code>VERSION 1.1</code></dt>
+<dt><code>VERSION 2.0</code></dt>
+<dt><code>VERSION 2.1</code></dt>
+<dt><code>VERSION 2.2</code></dt>
 <dd>Specifies the IPP version number to use for this test.</dd></dl>
 <h3>Expect Predicates</h3>
 <p>The following predicates are understood following the <code>EXPECT</code> test directive:</p>
@@ -221,66 +196,51 @@ description: "ipptoolfile – ipptool file format"
 <dt><code>REPEAT-LIMIT </code><i>number</i></dt>
 <dd>Specifies the maximum number of times to repeat if the <code>REPEAT-MATCH</code> or <code>REPEAT-NO-MATCH</code> predicate is specified. The default value is 1000.</dd>
 <dt><code>REPEAT-MATCH</code></dt>
-<dd>
-</dd><dt><code>REPEAT-NO-MATCH</code></dt>
+<dt><code>REPEAT-NO-MATCH</code></dt>
 <dd>Specifies that the current test should be repeated when the <code>EXPECT</code> condition matches or does not match.</dd>
 <dt><code>SAME-COUNT-AS </code><i>attribute-name</i></dt>
 <dd>Requires the <code>EXPECT</code> attribute to have the same number of values as the specified parallel attribute.</dd>
 <dt><code>WITH-ALL-HOSTNAMES &quot;</code><i>literal string</i><code>&quot;</code></dt>
-<dd>
-</dd><dt><code>WITH-ALL-HOSTNAMES &quot;/</code><i>regular expression</i><code>/&quot;</code></dt>
+<dt><code>WITH-ALL-HOSTNAMES &quot;/</code><i>regular expression</i><code>/&quot;</code></dt>
 <dd>Requires that all URI values contain a matching hostname.</dd>
 <dt><code>WITH-ALL-RESOURCES &quot;</code><i>literal string</i><code>&quot;</code></dt>
-<dd>
-</dd><dt><code>WITH-ALL-RESOURCES &quot;/</code><i>regular expression</i><code>/&quot;</code></dt>
+<dt><code>WITH-ALL-RESOURCES &quot;/</code><i>regular expression</i><code>/&quot;</code></dt>
 <dd>Requires that all URI values contain a matching resource (including leading /).</dd>
 <dt><code>WITH-ALL-SCHEMES &quot;</code><i>literal string</i><code>&quot;</code></dt>
-<dd>
-</dd><dt><code>WITH-ALL-SCHEMES &quot;/</code><i>regular expression</i><code>/&quot;</code></dt>
+<dt><code>WITH-ALL-SCHEMES &quot;/</code><i>regular expression</i><code>/&quot;</code></dt>
 <dd>Requires that all URI values contain a matching scheme.</dd>
 <dt><code>WITH-ALL-VALUES &quot;</code><i>literal string</i><code>&quot;</code></dt>
 <dd>Requires that all values of the <code>EXPECT</code> attribute match the literal string. Comparisons are case-sensitive.</dd>
 <dt><code>WITH-ALL-VALUES &lt;</code><i>number</i></dt>
-<dd>
-</dd><dt><code>WITH-ALL-VALUES =</code><i>number</i></dt>
-<dd>
-</dd><dt><code>WITH-ALL-VALUES &gt;</code><i>number</i></dt>
-<dd>
-</dd><dt><code>WITH-ALL-VALUES </code><i>number</i>[<i>,&#8230;,number</i>]</dt>
+<dt><code>WITH-ALL-VALUES =</code><i>number</i></dt>
+<dt><code>WITH-ALL-VALUES &gt;</code><i>number</i></dt>
+<dt><code>WITH-ALL-VALUES </code><i>number</i>[<i>,&#8230;,number</i>]</dt>
 <dd>Requires that all values of the <code>EXPECT</code> attribute match the number(s) or numeric comparison. When comparing rangeOfInteger values, the &quot;&lt;&quot; and &quot;&gt;&quot; operators only check the upper bound of the range.</dd>
 <dt><code>WITH-ALL-VALUES &quot;false&quot;</code></dt>
-<dd>
-</dd><dt><code>WITH-ALL-VALUES &quot;true&quot;</code></dt>
+<dt><code>WITH-ALL-VALUES &quot;true&quot;</code></dt>
 <dd>Requires that all values of the <code>EXPECT</code> attribute match the boolean value given.</dd>
 <dt><code>WITH-ALL-VALUES &quot;/</code><i>regular expression</i><code>/&quot;</code></dt>
 <dd>Requires that all values of the <code>EXPECT</code> attribute match the regular expression, which must conform to the POSIX regular expression syntax. Comparisons are case-sensitive.</dd>
 <dt><code>WITH-DISTINCT-VALUES</code></dt>
 <dd>Requires that all values of the <code>EXPECT</code> attribute are unique. Comparisons are case-sensitive. Only charset, collection, enum, integer, keyword, mimeMediaType, naturalLanguage, rangeOfInteger, resolution, uriScheme attributes support this predicate.</dd>
 <dt><code>WITH-HOSTNAME &quot;</code><i>literal string</i><code>&quot;</code></dt>
-<dd>
-</dd><dt><code>WITH-HOSTNAME &quot;/</code><i>regular expression</i><code>/&quot;</code></dt>
+<dt><code>WITH-HOSTNAME &quot;/</code><i>regular expression</i><code>/&quot;</code></dt>
 <dd>Requires that at least one URI value contains a matching hostname.</dd>
 <dt><code>WITH-RESOURCE &quot;</code><i>literal string</i><code>&quot;</code></dt>
-<dd>
-</dd><dt><code>WITH-RESOURCE &quot;/</code><i>regular expression</i><code>/&quot;</code></dt>
+<dt><code>WITH-RESOURCE &quot;/</code><i>regular expression</i><code>/&quot;</code></dt>
 <dd>Requires that at least one URI value contains a matching resource (including leading /).</dd>
 <dt><code>WITH-SCHEME &quot;</code><i>literal string</i><code>&quot;</code></dt>
-<dd>
-</dd><dt><code>WITH-SCHEME &quot;/</code><i>regular expression</i><code>/&quot;</code></dt>
+<dt><code>WITH-SCHEME &quot;/</code><i>regular expression</i><code>/&quot;</code></dt>
 <dd>Requires that at least one URI value contains a matching scheme.</dd>
 <dt><code>WITH-VALUE &quot;</code><i>literal string</i><code>&quot;</code></dt>
 <dd>Requires that at least one value of the <code>EXPECT</code> attribute matches the literal string. Comparisons are case-sensitive.</dd>
 <dt><code>WITH-VALUE &lt;</code><i>number</i></dt>
-<dd>
-</dd><dt><code>WITH-VALUE =</code><i>number</i></dt>
-<dd>
-</dd><dt><code>WITH-VALUE &gt;</code><i>number</i></dt>
-<dd>
-</dd><dt><code>WITH-VALUE </code><i>number</i>[<i>,&#8230;,number</i>]</dt>
+<dt><code>WITH-VALUE =</code><i>number</i></dt>
+<dt><code>WITH-VALUE &gt;</code><i>number</i></dt>
+<dt><code>WITH-VALUE </code><i>number</i>[<i>,&#8230;,number</i>]</dt>
 <dd>Requires that at least one value of the <code>EXPECT</code> attribute matches the number(s) or numeric comparison. When comparing rangeOfInteger values, the &quot;&lt;&quot; and &quot;&gt;&quot; operators only check the upper bound of the range.</dd>
 <dt><code>WITH-VALUE &quot;false&quot;</code></dt>
-<dd>
-</dd><dt><code>WITH-VALUE &quot;true&quot;</code></dt>
+<dt><code>WITH-VALUE &quot;true&quot;</code></dt>
 <dd>Requires that at least one value of the <code>EXPECT</code> attribute matches the boolean value given.</dd>
 <dt><code>WITH-VALUE &quot;/</code><i>regular expression</i><code>/&quot;</code></dt>
 <dd>Requires that at least one value of the <code>EXPECT</code> attribute matches the regular expression, which must conform to the POSIX regular expression syntax. Comparisons are case-sensitive.</dd>
@@ -300,8 +260,7 @@ description: "ipptoolfile – ipptool file format"
 <dt><code>REPEAT-LIMIT </code><i>number</i></dt>
 <dd>Specifies the maximum number of times to repeat. The default value is 1000.</dd>
 <dt><code>REPEAT-MATCH</code></dt>
-<dd>
-</dd><dt><code>REPEAT-NO-MATCH</code></dt>
+<dt><code>REPEAT-NO-MATCH</code></dt>
 <dd>Specifies that the current test should be repeated when the response status-code matches or does not match the value specified by the STATUS directive.</dd></dl>
 <h3>Operation Codes</h3>
 <p>Operation codes correspond to the hexadecimal numbers (0xHHHH) and names from RFC 8011 and other IPP extension specifications. Here is a complete list of names supported by <code>ipptool</code>(8): </p>

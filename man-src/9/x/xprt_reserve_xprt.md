@@ -4,6 +4,7 @@ name: "xprt_reserve_xprt"
 section: "9"
 letter: "x"
 url: "/docs/linux/man/9-xprt_reserve_xprt/"
+description: "xprt_reserve_xprt - serialize write access to transports"
 ---
 
 xprt_reserve_xprt - serialize write access to transports
@@ -15,7 +16,7 @@ xprt_reserve_xprt - serialize write access to transports
 <h2>Arguments</h2>
 
 <i>xprt</i>
-<dl><dd></dd><dd>pointer to the target transport</dd></dl>
+<dl><dd>pointer to the target transport</dd></dl>
  
 
  <i>task</i>

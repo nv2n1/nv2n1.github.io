@@ -4,6 +4,7 @@ name: "dpkgbuildenv"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-dpkgbuildenv/"
+description: "Dpkg::BuildEnv - track build environment"
 ---
 
 Dpkg::BuildEnv - track build environment 

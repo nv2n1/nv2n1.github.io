@@ -14,7 +14,7 @@ description: "rygel.conf – Rygel configuration file"
 <dt> <code>/etc/rygel.conf</code></dt></dl>
 <h2>Description</h2>
 <p><code>rygel</code></p>
-<dd>reads its configuration values from the file $XDG_CONFIG_DIR/rygel.conf or a file given on command line with the <code>&#8211;config</code> option. If that file does not exist it uses the file /etc/rygel.conf. </dd>
+<dd>reads its configuration values from the file $XDG_CONFIG_DIR/rygel.conf or a file given on command line with the <code>--config</code> option. If that file does not exist it uses the file /etc/rygel.conf. </dd>
 <p> Most of the options may be overriden by commandline arguments or envronment variables. See <code><a href="/docs/linux/man/1-rygel/">rygel</a></code>(1) for details on those.</p>
 <h2>General Directives</h2>
 <p>Lists in the configuration files are separated by a semicolon (<code>;</code>). Boolean values may be either <code>true</code> or <code>false</code>. </p>

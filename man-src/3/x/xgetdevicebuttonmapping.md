@@ -4,6 +4,7 @@ name: "xgetdevicebuttonmapping"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xgetdevicebuttonmapping/"
+description: "XSetDeviceButtonMapping, XGetDeviceButtonMapping - query or change device button mappings"
 ---
 
 XSetDeviceButtonMapping, XGetDeviceButtonMapping - query or change device button mappings 

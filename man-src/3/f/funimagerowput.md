@@ -8,7 +8,7 @@ url: "/docs/linux/man/3-funimagerowput/"
 description: "FunImageRowPut – put row(s) of an image"
 ---
 
-<p> <code>FunImageRowPut &#8211; put row(s) of an image</code></p>
+<p> <code>FunImageRowPut -- put row(s) of an image</code></p>
 <h2>SYNOPSIS</h2>
 <pre><code>
 #include &lt;funtools.h&gt;

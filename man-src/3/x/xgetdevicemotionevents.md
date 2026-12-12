@@ -4,6 +4,7 @@ name: "xgetdevicemotionevents"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xgetdevicemotionevents/"
+description: "XGetDeviceMotionEvents, XDeviceTimeCoord - get device motion history"
 ---
 
 XGetDeviceMotionEvents, XDeviceTimeCoord - get device motion history 

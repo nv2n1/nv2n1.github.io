@@ -4,6 +4,7 @@ name: "get_gendisk"
 section: "9"
 letter: "g"
 url: "/docs/linux/man/9-get_gendisk/"
+description: "get_gendisk - get partitioning information for a given device"
 ---
 
 get_gendisk - get partitioning information for a given device
@@ -15,7 +16,7 @@ get_gendisk - get partitioning information for a given device
 <h2>Arguments</h2>
 
 <i>devt</i>
-<dl><dd></dd><dd>device to get partitioning information for</dd></dl>
+<dl><dd>device to get partitioning information for</dd></dl>
  
 
  <i>partno</i>

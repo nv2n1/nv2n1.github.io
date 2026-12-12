@@ -17,41 +17,35 @@ description: "modhex – convert data to/from modhex encoding"
 <p> The string DATA is the data to convert. </p>
 <p> <code>-d</code></p>
 <dl>
-<dt>
-</dt><dd> Decode data (the default is to encode data).</dd></dl>
+<dd> Decode data (the default is to encode data).</dd></dl>
 <p> <code>-h</code></p>
 <dl>
-<dt>
-</dt><dd> Use hex encoding for all non-modhex data.</dd></dl>
+<dd> Use hex encoding for all non-modhex data.</dd></dl>
 <h2>EXAMPLES</h2>
 <p> ModHex encode ASCII-string &quot;test&quot;: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 modhex test
 </pre>
 </dd></dl>
 <p> Decode ModHex data &quot;ifhgieif&quot; into ASCII string: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 modhex -d ifhgieif
 </pre>
 </dd></dl>
 <p> ModHex encode hex-encoded data &quot;b565716f&quot;: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 modhex -h b565716f
 </pre>
 </dd></dl>
 <p> Decode ModHex data &quot;nghgibhv&quot; and print hex-encode data: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 modhex -d -h nghgibhv
 </pre>

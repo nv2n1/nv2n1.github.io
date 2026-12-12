@@ -11,12 +11,11 @@ description: "XkbBellEvent – Provides a function that initiates a bell event f
 <h2>Synopsis</h2>
 <dl COMPACT>
 <dt> <code>Bool XkbBellEvent</code> <code>(Display *</code><i>display</i><code>,</code> <code>Window </code><i>window</i><code>,</code> <code>int </code><i>percent</i><code>,</code> <code>Atom </code><i>name</i><code>);</code><br/>
- &nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</dt></dl>
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dt></dl>
 <h2>Arguments</h2>
 <dl COMPACT>
 <dt><i>&#8211; display</i></dt>
-<dd>
-</dd><dd>connection to the X server</dd>
+<dd>connection to the X server</dd>
 <dt><i>&#8211; window</i></dt>
 <dd>the event window, or None</dd>
 <dt><i>&#8211; percent,</i></dt>

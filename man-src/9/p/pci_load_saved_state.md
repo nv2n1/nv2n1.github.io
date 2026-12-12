@@ -13,8 +13,7 @@ description: "pci_load_saved_state – Reload the provided save state into struc
 <h2>Arguments</h2>
 <p><i>dev</i></p>
 <dl>
-<dd>
-</dd><dd>PCI device that we&#8217;re dealing with</dd></dl>
+<dd>PCI device that we&#8217;re dealing with</dd></dl>
 <p> <i>state</i></p>
 <dl>
 <dd>Saved state returned from <code>pci_store_saved_state</code></dd></dl>

@@ -253,18 +253,18 @@ description: "lcovrc – lcov configuration file"
 <p> Use this option in situations where geninfo cannot find the correct path to source code files of a project. By providing a <i>pattern</i> in Perl regular expression format (see <code><a href="/docs/linux/man/1-perlre/">perlre</a></code>(1)) and an optional replacement string, you can instruct geninfo to remove or change parts of the incorrect source path. </p>
 <p> <code>Example:</code> </p>
 <p> 1. When geninfo reports that it cannot find source file </p>
-<p>&nbsp;<wbr>/path/to/src/.libs/file.c </p>
+<p>&nbsp;/path/to/src/.libs/file.c </p>
 <p> while the file is actually located in </p>
-<p>&nbsp;<wbr>/path/to/src/file.c </p>
+<p>&nbsp;/path/to/src/file.c </p>
 <p> use the following parameter: </p>
-<p>&nbsp;<wbr>geninfo_adjust_src_path&nbsp;<wbr>=&nbsp;<wbr>/.libs </p>
+<p>&nbsp;geninfo_adjust_src_path&nbsp;=&nbsp;/.libs </p>
 <p> This will remove all &quot;/.libs&quot; strings from the path. </p>
 <p> 2. When geninfo reports that it cannot find source file </p>
-<p>&nbsp;<wbr>/tmp/build/file.c </p>
+<p>&nbsp;/tmp/build/file.c </p>
 <p> while the file is actually located in </p>
-<p>&nbsp;<wbr>/usr/src/file.c </p>
+<p>&nbsp;/usr/src/file.c </p>
 <p> use the following parameter: </p>
-<p>&nbsp;<wbr>geninfo_adjust_src_path&nbsp;<wbr>=&nbsp;<wbr>/tmp/build&nbsp;<wbr>=&gt;&nbsp;<wbr>/usr/src </p>
+<p>&nbsp;geninfo_adjust_src_path&nbsp;=&nbsp;/tmp/build&nbsp;=&gt;&nbsp;/usr/src </p>
 <p> This will change all &quot;/tmp/build&quot; strings in the path to &quot;/usr/src&quot;.</dl>
 <p> <code>geninfo_auto_base</code> = <i>0</i>|<i>1</i></p>
 <dl>

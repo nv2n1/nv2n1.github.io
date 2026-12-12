@@ -57,8 +57,7 @@ description: "XmProcessTraversal — A function that determines which component 
 <dd>A non-tab-group widget is eligible for this kind of traversal if the widget is traversable and has no tab group ancestors up to the containing tab group. If the tab group contains no traversable non-tab-group widgets, <code>XmProcessTraversal</code> returns False.</dd>
 <dd>Following are the possible values of the <i>direction</i> argument. Note that when actions wrap, wrapping occurs in the traversal direction. The following describes what happens in a left to right environment:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmTRAVERSE_RIGHT</code>&#8212;If the <code>XmNnavigationType</code> of the containing tab group is not <code>XmEXCLUSIVE_TAB_GROUP</code>, focus moves to the next traversable non-tab-group widget to the right of the widget that currently has focus. In a left to right environment, at the right side of the tab group this action wraps to the non-tab-group widget at the left side and next toward the bottom. At the rightmost widget in the bottom row of the tab group this action wraps to the non-tab-group widget at the leftmost widget in the upper row.</dd>
 <dd>In a right to left environment, at the right side of the tab group, this action wraps to the non-tab-group widget at the left side and next toward the top. At the rightmost widget in the upper row of the tab group this action wraps to the non-tab-group widget at the leftmost widget in the bottom row.</dd>
@@ -87,8 +86,7 @@ description: "XmProcessTraversal — A function that determines which component 
 <dd>Traversal to a tab group. These actions first determine the current widget hierarchy and the containing tab group. The current widget hierarchy is the widget hierarchy whose root is the nearest shell ancestor of the widget that currently has focus. The containing tab group is is the tab group containing the widget that currently has focus. If the current widget hierarchy contains no traversable tab groups, <code>XmProcessTraversal</code> returns False.</dd>
 <dd>Following are the possible values of the <i>direction</i> argument. If any tab group in the current widget hierarchy has an <code>XmNnavigationType</code> of <code>XmEXCLUSIVE_TAB_GROUP</code>, traversal of tab groups in the hierarchy proceeds to widgets in the order in which their <code>XmNnavigationType</code> resources were specified as <code>XmEXCLUSIVE_TAB_GROUP</code> or <code>XmSTICKY_TAB_GROUP</code>.:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmTRAVERSE_NEXT_TAB_GROUP</code>&#8212;Finds the hierarchy that contains <i>widget</i>, finds the active tab group (if any), and makes the next tab group the active tab group in the hierarchy.</dd>
 <dt> &bull;</dt>
@@ -98,8 +96,7 @@ description: "XmProcessTraversal — A function that determines which component 
 <dd>Traversal to any widget. In this case the <i>widget</i> argument is the widget to which <code>XmProcessTraversal</code> tries to give focus. If the widget is not traversable, <code>XmProcessTraversal</code> returns False.</dd>
 <dd>Following are the possible values of the <i>direction</i> argument:</dd>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt> &bull;</dt>
 <dd><code>XmTRAVERSE_CURRENT</code>&#8212;Finds the hierarchy and the tab group that contain <i>widget</i>. If this tab group is not the active tab group, this action makes it the active tab group. If <i>widget</i> is an item in the active tab group, this action makes it the active item. If <i>widget</i> is the active tab group, this action makes the first traversable item in the tab group the active item.</dd></dl>
 </dl>

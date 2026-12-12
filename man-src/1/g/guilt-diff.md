@@ -16,12 +16,10 @@ description: "guilt-diff – Outputs various diffs"
 <h2>OPTIONS</h2>
 <p> -z</p>
 <dl>
-<dt>
-</dt><dd> Output a interdiff against the top-most applied patch. This should produce the same diff as &quot;guilt-new -f foo&quot;.</dd></dl>
+<dd> Output a interdiff against the top-most applied patch. This should produce the same diff as &quot;guilt-new -f foo&quot;.</dd></dl>
 <p> &lt;path&gt;&#8230;</p>
 <dl>
-<dt>
-</dt><dd> Restrict diff output to a given set of files.</dd></dl>
+<dd> Restrict diff output to a given set of files.</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[][1]&gt;</p>
 <h2>DOCUMENTATION</h2>
@@ -33,6 +31,5 @@ description: "guilt-diff – Outputs various diffs"
 <dt> 1.</dt>
 <dd> jeffpc [at] josefsipek.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
 </dl>

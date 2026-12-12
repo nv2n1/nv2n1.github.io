@@ -4,6 +4,7 @@ name: "stdoptionalreset"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdoptionalreset/"
+description: "std::optional<T>::reset - std::optional<T>::reset"
 ---
 
 std::optional&lt;T&gt;::reset - std::optional&lt;T&gt;::reset

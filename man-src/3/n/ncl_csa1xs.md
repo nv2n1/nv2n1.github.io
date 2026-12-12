@@ -4,6 +4,7 @@ name: "ncl_csa1xs"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_csa1xs/"
+description: "CSA1XS - cubic spline approximation, expanded entry for one-dimensional input"
 ---
 
 CSA1XS - cubic spline approximation, expanded entry for one-dimensional input

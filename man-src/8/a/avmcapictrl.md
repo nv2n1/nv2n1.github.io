@@ -11,7 +11,7 @@ description: "avmcapictrl – Add, reset or remove active AVM cards and load fir
 <h2>Synopsis</h2>
 <p>avmcapictrl add &lt;portbase&gt; &lt;irq&gt; &lt;type&gt;<br/>
  avmcapictrl load &lt;bootcode&gt; [&lt;contrnr&gt; [&lt;protocol&gt; </p>
-<p>&nbsp;<wbr>[P2P |&nbsp;<wbr>&lt;dn1&gt;:&lt;spid1&gt;&nbsp;<wbr>[&lt;dn2&gt;:&lt;spid2&gt;]]]]<br/>
+<p>&nbsp;[P2P |&nbsp;&lt;dn1&gt;:&lt;spid1&gt;&nbsp;[&lt;dn2&gt;:&lt;spid2&gt;]]]]<br/>
  avmcapictrl reset [contrnr]<br/>
  avmcapictrl remove [contrnr]<br/>
  avmcapictrl trace [contrnr] [off|short|on|full|shortnodata|nodata]<br/>

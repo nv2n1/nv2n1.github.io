@@ -13,8 +13,7 @@ description: "scsi_sequential_lun_scan – sequentially scan a SCSI target"
 <h2>Arguments</h2>
 <p><i>starget</i></p>
 <dl>
-<dd>
-</dd><dd>pointer to target structure to scan</dd></dl>
+<dd>pointer to target structure to scan</dd></dl>
 <p> <i>bflags</i></p>
 <dl>
 <dd>black/white list flag for LUN 0</dd></dl>

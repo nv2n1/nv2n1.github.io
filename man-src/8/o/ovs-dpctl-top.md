@@ -38,31 +38,31 @@ description: "ovs-dpctl-top – Top like behavior for ovs-dpctl dump-flows"
 <dd>f &#8211; cycle through flow fields</dd>
 <dd>q &#8211; q for quit.</dd></dl>
 <h3>Accumulate Mode</h3>
-<p>There are two supported modes: live and accumulate. The default is live. The parameter <code>&#8211;accumulate</code> or the &#8216;a&#8217; character in top mode enables the latter. In live mode, recent dump-flow content is presented. Where as accumulate mode keeps track of the prior historical information until the flow is reset not when the flow is purged. Reset flows are determined when the packet count for a flow has decreased from its previous sample. There is one caveat, eventually the system will run out of memory if, after the accumulate-decay period any flows that have not been refreshed are purged. The goal here is to free memory of flows that are not active. Statistics are not decremented. Their purpose is to reflect the overall history of the flow fields.</p>
+<p>There are two supported modes: live and accumulate. The default is live. The parameter <code>--accumulate</code> or the &#8216;a&#8217; character in top mode enables the latter. In live mode, recent dump-flow content is presented. Where as accumulate mode keeps track of the prior historical information until the flow is reset not when the flow is purged. Reset flows are determined when the packet count for a flow has decreased from its previous sample. There is one caveat, eventually the system will run out of memory if, after the accumulate-decay period any flows that have not been refreshed are purged. The goal here is to free memory of flows that are not active. Statistics are not decremented. Their purpose is to reflect the overall history of the flow fields.</p>
 <h3>Debugging Errors</h3>
-<p>Parsing errors are counted and displayed in the status line at the beginning of the output. Use the <code>&#8211;verbose</code> option with <code>&#8211;script to see what output was not parsed, like this: $ ovs-dpctl dump-flows | ovs-dpctl-top &#8211;script</code> <code>&#8211;verbose</code> Error messages will identify content that failed to parse.</p>
+<p>Parsing errors are counted and displayed in the status line at the beginning of the output. Use the <code>--verbose</code> option with <code>--script to see what output was not parsed, like this: $ ovs-dpctl dump-flows | ovs-dpctl-top --script</code> <code>--verbose</code> Error messages will identify content that failed to parse.</p>
 <h3>Access Remote Hosts</h3>
-<p>The <code>&#8211;host</code> must follow the format user [at] hostname. This script simply calls &#8216;ssh user [at] Hostname&#8217; without checking for login credentials therefore public keys should be installed on the system identified by hostname, such as: $ ssh-copy-id user [at] hostname Consult ssh-copy-id man pages for more details.</p>
+<p>The <code>--host</code> must follow the format user [at] hostname. This script simply calls &#8216;ssh user [at] Hostname&#8217; without checking for login credentials therefore public keys should be installed on the system identified by hostname, such as: $ ssh-copy-id user [at] hostname Consult ssh-copy-id man pages for more details.</p>
 <h3>Expected usage</h3>
-<p>$ ovs-dpctl-top or to run as a script: $ ovs-dpctl dump-flows &gt; dump-flows.log $ ovs-dpctl-top <code>&#8211;script</code> <code>&#8211;flow-file</code> dump-flows.log</p>
+<p>$ ovs-dpctl-top or to run as a script: $ ovs-dpctl dump-flows &gt; dump-flows.log $ ovs-dpctl-top <code>--script</code> <code>--flow-file</code> dump-flows.log</p>
 <h3>Options</h3>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd>show this help message and exit.</dd>
-<dt><code>-v</code>, <code>&#8211;version</code></dt>
+<dt><code>-v</code>, <code>--version</code></dt>
 <dd>show program&#8217;s version number and exit.</dd>
-<dt><code>-f</code> FLOWFILES, <code>&#8211;flow-file</code> FLOWFILES</dt>
+<dt><code>-f</code> FLOWFILES, <code>--flow-file</code> FLOWFILES</dt>
 <dd>file containing flows from ovs-dpctl dump-flow.</dd>
-<dt><code>-V</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-V</code>, <code>--verbose</code></dt>
 <dd>enable debug level verbosity.</dd>
-<dt><code>-s</code>, <code>&#8211;script</code></dt>
+<dt><code>-s</code>, <code>--script</code></dt>
 <dd>Run from a script (no user interface).</dd>
-<dt><code>&#8211;host</code> HOST</dt>
+<dt><code>--host</code> HOST</dt>
 <dd>Specify a user [at] host for retrieving flows see Accessing Remote Hosts for more information.</dd>
-<dt><code>-a</code>, <code>&#8211;accumulate</code></dt>
+<dt><code>-a</code>, <code>--accumulate</code></dt>
 <dd>Accumulate dump-flow content.</dd>
-<dt><code>&#8211;accumulate-decay</code> ACCUMULATEDECAY</dt>
+<dt><code>--accumulate-decay</code> ACCUMULATEDECAY</dt>
 <dd>Decay old accumulated flows. The default is 5 minutes. A value of 0 disables decay.</dd>
-<dt><code>-d</code> DELAY, <code>&#8211;delay</code> DELAY</dt>
+<dt><code>-d</code> DELAY, <code>--delay</code> DELAY</dt>
 <dd>Delay in milliseconds to collect dump-flow content (sample rate). </dd>
 </dl>

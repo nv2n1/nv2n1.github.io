@@ -67,10 +67,10 @@ description: "QwtMatrixRasterData –"
 <dl COMPACT>
 <dt>&bull;</dt>
 <dd>NearestNeighbour </dd>
-<p>&nbsp;<wbr><code>pixelHint()</code>&nbsp;<wbr>returns the surrounding pixel of the top left value in the matrix.</p>
+<p>&nbsp;<code>pixelHint()</code>&nbsp;returns the surrounding pixel of the top left value in the matrix.</p>
 <dt>&bull;</dt>
 <dd>BilinearInterpolation </dd>
-<p>&nbsp;<wbr>Returns an empty rectangle recommending to render in target device&nbsp;<wbr>(&nbsp;<wbr>f.e. screen&nbsp;<wbr>)&nbsp;<wbr>resolution.</dl>
+<p>&nbsp;Returns an empty rectangle recommending to render in target device&nbsp;(&nbsp;f.e. screen&nbsp;)&nbsp;resolution.</dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>area</i> Requested area, ignored</dd></dl>

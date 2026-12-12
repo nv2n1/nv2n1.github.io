@@ -4,6 +4,7 @@ name: "stdweak_ptrswap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdweak_ptrswap/"
+description: "std::weak_ptr<T>::swap - std::weak_ptr<T>::swap"
 ---
 
 std::weak_ptr&lt;T&gt;::swap - std::weak_ptr&lt;T&gt;::swap

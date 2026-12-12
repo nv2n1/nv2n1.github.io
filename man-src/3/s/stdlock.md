@@ -4,6 +4,7 @@ name: "stdlock"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdlock/"
+description: "std::lock - std::lock"
 ---
 
 std::lock - std::lock
@@ -111,24 +112,24 @@ int main()
 
 <h2>Possible output:</h2>
 
-&nbsp;<wbr>&nbsp;alice and bob are waiting for locks 
-&nbsp;<wbr>&nbsp;alice and bob got locks 
-&nbsp;<wbr>&nbsp;christina and bob are waiting for locks 
-&nbsp;<wbr>&nbsp;christina and bob got locks 
-&nbsp;<wbr>&nbsp;christina and alice are waiting for locks 
-&nbsp;<wbr>&nbsp;christina and alice got locks 
-&nbsp;<wbr>&nbsp;dave and bob are waiting for locks 
-&nbsp;<wbr>&nbsp;dave and bob got locks 
-&nbsp;<wbr>&nbsp;Employee alice has lunch partners: bob christina 
-&nbsp;<wbr>&nbsp;Employee bob has lunch partners: alice christina dave 
-&nbsp;<wbr>&nbsp;Employee christina has lunch partners: bob alice 
-&nbsp;<wbr>&nbsp;Employee dave has lunch partners: bob
+&nbsp;&nbsp;alice and bob are waiting for locks 
+&nbsp;&nbsp;alice and bob got locks 
+&nbsp;&nbsp;christina and bob are waiting for locks 
+&nbsp;&nbsp;christina and bob got locks 
+&nbsp;&nbsp;christina and alice are waiting for locks 
+&nbsp;&nbsp;christina and alice got locks 
+&nbsp;&nbsp;dave and bob are waiting for locks 
+&nbsp;&nbsp;dave and bob got locks 
+&nbsp;&nbsp;Employee alice has lunch partners: bob christina 
+&nbsp;&nbsp;Employee bob has lunch partners: alice christina dave 
+&nbsp;&nbsp;Employee christina has lunch partners: bob alice 
+&nbsp;&nbsp;Employee dave has lunch partners: bob
 
 <h2>See also</h2>
 
 try_lock attempts to obtain ownership of mutexes via repeated calls to try_lock 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 scoped_lock deadlock-avoiding RAII wrapper for multiple mutexes 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++17)</i> 

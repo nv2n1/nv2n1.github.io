@@ -56,11 +56,11 @@ description: "tcmodchain – Query compatibily of transcode modules chains."
  y4m </p>
 <h2>RETURN VALUES</h2>
 <p> <code>tcmodchain</code> uses following return values: </p>
-<p>&nbsp;<wbr>0&nbsp;<wbr>&nbsp;<wbr>successfull </p>
-<p>&nbsp;<wbr>1&nbsp;<wbr>&nbsp;<wbr>bad parameter or command line option </p>
-<p>&nbsp;<wbr>2&nbsp;<wbr>&nbsp;<wbr>error while&nbsp;<wbr>(un)loading a module </p>
-<p>&nbsp;<wbr>3&nbsp;<wbr>&nbsp;<wbr>given module pair isn&#8217;t compatible </p>
-<p>&nbsp;<wbr>4&nbsp;<wbr>&nbsp;<wbr>error while looking for module(s) </p>
+<p>&nbsp;0&nbsp;&nbsp;successfull </p>
+<p>&nbsp;1&nbsp;&nbsp;bad parameter or command line option </p>
+<p>&nbsp;2&nbsp;&nbsp;error while&nbsp;(un)loading a module </p>
+<p>&nbsp;3&nbsp;&nbsp;given module pair isn&#8217;t compatible </p>
+<p>&nbsp;4&nbsp;&nbsp;error while looking for module(s) </p>
 <h2>AUTHORS</h2>
 <p> <code>tcmodchain</code> was written by Francesco Romani<br/>
  &lt;fromani [at] gmail.com&gt; with contributions from many others. See AUTHORS for details.</p>

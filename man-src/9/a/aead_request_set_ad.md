@@ -13,8 +13,7 @@ description: "aead_request_set_ad – set associated data information"
 <h2>Arguments</h2>
 <p><i>req</i></p>
 <dl>
-<dd>
-</dd><dd>request handle</dd></dl>
+<dd>request handle</dd></dl>
 <p> <i>assoclen</i></p>
 <dl>
 <dd>number of bytes in associated data</dd></dl>

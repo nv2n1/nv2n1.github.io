@@ -73,56 +73,39 @@ description: "calamaris – generate statistic out of log files from Proxy-Cache
 <dt><i>-S n[,n[,n[,&#8230;]]]</i></dt>
 <dd> Show: Shows only the defined reports in the specified order. Default is to display the reports as they are defined through the report-switches above. The following numbers are defined: </dd>
 <dl>
-<dt>
-</dt><dd> 0 Summary</dd></dl>
+<dd> 0 Summary</dd></dl>
 <dl>
-<dt>
-</dt><dd> 1 Incoming request peak per protocol</dd></dl>
+<dd> 1 Incoming request peak per protocol</dd></dl>
 <dl>
-<dt>
-</dt><dd> 2 Incoming transfer volume per protocol</dd></dl>
+<dd> 2 Incoming transfer volume per protocol</dd></dl>
 <dl>
-<dt>
-</dt><dd> 3 Incoming requests by method</dd></dl>
+<dd> 3 Incoming requests by method</dd></dl>
 <dl>
-<dt>
-</dt><dd> 4 Incoming UDP-requests by status</dd></dl>
+<dd> 4 Incoming UDP-requests by status</dd></dl>
 <dl>
-<dt>
-</dt><dd> 5 Incoming TCP-requests by status</dd></dl>
+<dd> 5 Incoming TCP-requests by status</dd></dl>
 <dl>
-<dt>
-</dt><dd> 6 Outgoing requests by status</dd></dl>
+<dd> 6 Outgoing requests by status</dd></dl>
 <dl>
-<dt>
-</dt><dd> 7 Outgoing requests by destination</dd></dl>
+<dd> 7 Outgoing requests by destination</dd></dl>
 <dl>
-<dt>
-</dt><dd> 8 Request-destinations by 2ndlevel-domain</dd></dl>
+<dd> 8 Request-destinations by 2ndlevel-domain</dd></dl>
 <dl>
-<dt>
-</dt><dd> 9 Request-destinations by toplevel-domain</dd></dl>
+<dd> 9 Request-destinations by toplevel-domain</dd></dl>
 <dl>
-<dt>
-</dt><dd> 10 TCP-Request-protocol</dd></dl>
+<dd> 10 TCP-Request-protocol</dd></dl>
 <dl>
-<dt>
-</dt><dd> 11 Requested content-type</dd></dl>
+<dd> 11 Requested content-type</dd></dl>
 <dl>
-<dt>
-</dt><dd> 12 Requested extensions</dd></dl>
+<dd> 12 Requested extensions</dd></dl>
 <dl>
-<dt>
-</dt><dd> 13 Incoming UDP-requests by host</dd></dl>
+<dd> 13 Incoming UDP-requests by host</dd></dl>
 <dl>
-<dt>
-</dt><dd> 14 Incoming TCP-requests by host</dd></dl>
+<dd> 14 Incoming TCP-requests by host</dd></dl>
 <dl>
-<dt>
-</dt><dd> 15 Distribution Histogram</dd></dl>
+<dd> 15 Distribution Histogram</dd></dl>
 <dl>
-<dt>
-</dt><dd> 16 Performance in minute steps </dd>
+<dd> 16 Performance in minute steps </dd>
 <p> <code>Note:</code> Using this doesn&#8217;t make <code>Calamaris</code> any faster, the internal calculations will be done as the report-switches were set (see above). </p>
 </dl>
 </dl>

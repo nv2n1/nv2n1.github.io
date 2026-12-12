@@ -4,6 +4,7 @@ name: "stdhashstdexperimentalstring_viewstdexperimentalwstring_viewstdexperiment
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdhashstdexperimentalstring_viewstdexperimentalwstring_viewstdexperimentalu16string_viewstdexperimentalu32string_view/"
+description: "std::hash(std::experimental::string_view,std::experimental::wstring_view,std::experimental::u16string_view,std::experimental::u32string_view) -..."
 ---
 
 std::hash(std::experimental::string_view,std::experimental::wstring_view,std::experimental::u16string_view,std::experimental::u32string_view) - std::hash(std::experimental::string_view,std::experimental::wstring_view,std::experimental::u16string_view,std::experimental::u32string_view)
@@ -25,5 +26,5 @@ Template specializations of std::hash for the various view classes for hashing v
 <h2>See also</h2>
 
 hash hash function object 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(class template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(class template)</i> 
 <i>(C++11)</i> 

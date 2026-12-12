@@ -20,7 +20,7 @@ description: "Lintian::Processable::Installable – Lintian interface to binary 
 <h2>Instance Methods</h2>
 <dl COMPACT>
 <dt>unpack</dt>
-<dd></dd></dl>
+</dl>
 <h2>Author</h2>
 <p> Originally written by Frank Lichtenheld &lt;djpig [at] debian.org&gt; for Lintian.</p>
 <h2>See Also</h2>

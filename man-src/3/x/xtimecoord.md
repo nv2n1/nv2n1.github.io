@@ -26,8 +26,7 @@ description: "XSendEvent, XDisplayMotionBufferSize, XGetMotionEvents, XTimeCoord
 <dt><i>propagate</i></dt>
 <dd>Specifies a Boolean value.</dd>
 <dt><i>start</i></dt>
-<dd>
-</dd><dt><i>stop</i></dt>
+<dt><i>stop</i></dt>
 <dd>Specify the time interval in which the events are returned from the motion history buffer. You can pass a timestamp or <code>CurrentTime</code>. <code>PointerWindow</code>, or <code>InputFocus</code>.</dd>
 <dt><i>w</i></dt>
 <dd>Specifies the window the window the event is to be sent to.</dd></dl>
@@ -53,8 +52,8 @@ description: "XSendEvent, XDisplayMotionBufferSize, XGetMotionEvents, XTimeCoord
 <h2>Structures</h2>
 <p>The <code>XTimeCoord</code> structure contains: </p>
 <p> typedef struct {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Time time;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;short x, y; } XTimeCoord; </p>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Time time;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;short x, y; } XTimeCoord; </p>
 <p> The time member is set to the time, in milliseconds. The x and y members are set to the coordinates of the pointer and are reported relative to the origin of the specified window.</p>
 <h2>Diagnostics</h2>
 <dl COMPACT>

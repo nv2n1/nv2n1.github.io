@@ -13,8 +13,7 @@ description: "pci_create_slot – create or increment refcount for physical PCI 
 <h2>Arguments</h2>
 <p><i>parent</i></p>
 <dl>
-<dd>
-</dd><dd>struct pci_bus of parent bridge</dd></dl>
+<dd>struct pci_bus of parent bridge</dd></dl>
 <p> <i>slot_nr</i></p>
 <dl>
 <dd>PCI_SLOT(pci_dev-&gt;devfn) or -1 for placeholder</dd></dl>

@@ -4,6 +4,7 @@ name: "stdexperimentalmake_exceptional_future"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalmake_exceptional_future/"
+description: "std::experimental::make_exceptional_future - std::experimental::make_exceptional_future"
 ---
 
 std::experimental::make_exceptional_future - std::experimental::make_exceptional_future
@@ -32,5 +33,5 @@ A future object associated with the shared state that was created.
 <h2>See also</h2>
 
 make_ready_future produces a future that is ready immediately and holds the given value 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 (concurrency TS) 

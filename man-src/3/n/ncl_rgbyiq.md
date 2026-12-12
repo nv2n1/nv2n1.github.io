@@ -4,6 +4,7 @@ name: "ncl_rgbyiq"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_rgbyiq/"
+description: "RGBYIQ - Converts a color specification given in the RGB Red, Green, Blue, (RGB) color space to a color specification in the YIQ color space."
 ---
 
 RGBYIQ - Converts a color specification given in the RGB Red, Green, Blue, (RGB) color space to a color specification in the YIQ color space.

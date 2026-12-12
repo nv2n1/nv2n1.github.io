@@ -56,12 +56,9 @@ description: "dnssec-trigger, dnssec-triggerd, dnssec-trigger-panel, dnssec-trig
 <dt><code>login-location: </code><a rel="nofollow" href="http://www.nlnetlabs.nl/projects/dnssec-trigger">http://www.nlnetlabs.nl/projects/dnssec-trigger</a></dt>
 <dd>The url that is opened with the web browser. Used as commandline argument.</dd>
 <dt><code>server-key-file: </code>/etc/dnssec-trigger/dnssec_trigger_server.key</dt>
-<dd>
-</dd><dt><code>server-cert-file: </code>/etc/dnssec-trigger/dnssec_trigger_server.pem</dt>
-<dd>
-</dd><dt><code>control-key-file: </code>/etc/dnssec-trigger/dnssec_trigger_control.key</dt>
-<dd>
-</dd><dt><code>control-cert-file: </code>/etc/dnssec-trigger/dnssec_trigger_control.pem</dt>
+<dt><code>server-cert-file: </code>/etc/dnssec-trigger/dnssec_trigger_server.pem</dt>
+<dt><code>control-key-file: </code>/etc/dnssec-trigger/dnssec_trigger_control.key</dt>
+<dt><code>control-cert-file: </code>/etc/dnssec-trigger/dnssec_trigger_control.pem</dt>
 <dd>The files used for SSL secured communication with dnssec-triggerd. These files can be created with dnssec-trigger-control-setup (run as root).</dd>
 <dt><code>check-updates: </code>&lt;yes or no&gt;</dt>
 <dd>Check for software updates, if there are, download them and present the user with a dialog that allows them to run the installer to upgrade the software. It checks a SHA256 checksum on the download, the checksum is signed with DNSSEC (from a TXT record). On windows and osx the default is yes. On other systems the default is no (it&#8217;ll download the source tarball if enabled).</dd>

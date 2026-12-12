@@ -5,6 +5,7 @@ name: "neotoppm"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-neotoppm/"
+description: "neotoppm – convert an Atari Neochrome .neo into a portable pixmap"
 ---
 
 <p> neotoppm &#8211; convert an Atari Neochrome .neo into a portable pixmap </p>

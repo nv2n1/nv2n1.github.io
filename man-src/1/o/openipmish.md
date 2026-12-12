@@ -16,23 +16,23 @@ description: "openipmish – Shell interface to an IPMI system"
 <p> <code>openipmish</code> starts up with no connections or anything of that nature. You must enter commands to make connections to domains. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;dmsg</code></dt>
+<dt><code>--dmsg</code></dt>
 <dd> Turn on message debugging, this will dump all messages to debug log output.</dd>
-<dt><code>&#8211;drawmsg</code></dt>
+<dt><code>--drawmsg</code></dt>
 <dd> Turn on raw message debugging, this will dump all low-level messages to debug log output. This differs from normal message debugging in that all protocol messages are also dumped, not just IPMI messages.</dd>
-<dt><code>&#8211;dmem</code></dt>
+<dt><code>--dmem</code></dt>
 <dd> Turn on memory debugging, this will cause memory allocation and deallocations to be checked. When the program terminates, it will dump all memory that was not properly freed (leaked).</dd>
-<dt><code>&#8211;dmsgerr</code></dt>
+<dt><code>--dmsgerr</code></dt>
 <dd> Turn on printing out low-level message errors.</dd>
-<dt><code>&#8211;dlock</code></dt>
+<dt><code>--dlock</code></dt>
 <dd> Turn on lock debugging, this will check lock operations to make sure that locks are help in all the proper places and make sure that locks are properly nested.</dd>
-<dt><code>-x</code>&nbsp;<wbr>&lt;string&gt;,&nbsp;<wbr><code>&#8211;execute</code>&nbsp;<wbr>&lt;string&gt;</dt>
+<dt><code>-x</code>&nbsp;&lt;string&gt;,&nbsp;<code>--execute</code>&nbsp;&lt;string&gt;</dt>
 <dd> Execute the given string at startup. This may be entered multiple times for multiple commands.</dd>
-<dt><code>&#8211;glib</code></dt>
+<dt><code>--glib</code></dt>
 <dd> Use glib for the OS handler.</dd>
-<dt><code>&#8211;snmp</code></dt>
+<dt><code>--snmp</code></dt>
 <dd> Enable the SNMP trap handler. <code>openipmish</code> must be compiled with SNMP code enabled for this option to be available.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Help output </dd>
 </dl>
 <h2>COMMANDS</h2>

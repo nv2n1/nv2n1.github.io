@@ -5,6 +5,7 @@ name: "inw"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-inw/"
+description: "inb, outb, inw, outw, inl, outl - access I/O ports"
 ---
 
 inb, outb, inw, outw, inl, outl - access I/O ports 

@@ -25,7 +25,7 @@ description: "ctrsyl.f –"
  M-by-M and B is N-by-N; the right hand side C and the solution X are
  M-by-N; and scale is an output scale factor, set &lt;= 1 to avoid
  overflow in X.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl COMPACT>
 <dd><i>TRANA</i> </dd>
@@ -80,7 +80,7 @@ description: "ctrsyl.f –"
  = 1: A and B have common or very close eigenvalues; perturbed
  values were used to solve the equation (but the matrices
  A and B are unchanged).</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

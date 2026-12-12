@@ -4,6 +4,7 @@ name: "snd_rawmidi_transmit_ack"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_rawmidi_transmit_ack/"
+description: "snd_rawmidi_transmit_ack - acknowledge the transmission"
 ---
 
 snd_rawmidi_transmit_ack - acknowledge the transmission
@@ -15,7 +16,7 @@ snd_rawmidi_transmit_ack - acknowledge the transmission
 <h2>Arguments</h2>
 
 <i>substream</i>
-<dl><dd></dd><dd>the rawmidi substream</dd></dl>
+<dl><dd>the rawmidi substream</dd></dl>
  
 
  <i>count</i>

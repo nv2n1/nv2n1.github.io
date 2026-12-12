@@ -24,8 +24,7 @@ description: "isdninfo – ISDN status device"
 <dt><code>usage</code></dt>
 <dd>is the tag of line 4. In this line for every virtual channel, the current usage is shown. The following usage constants are defined:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>ISDN_USAGE_NONE</code> (0)</dt>
 <dd>Unused channel</dd>
 <dt><code>ISDN_USAGE_RAW</code> (1)</dt>

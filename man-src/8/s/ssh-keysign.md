@@ -19,20 +19,14 @@ description: "ssh-keysign – OpenSSH helper for host-based authentication"
 <dt><code>/etc/ssh/ssh_config </code></dt>
 <dd>Controls whether <code>ssh-keysign</code> is enabled. </dd>
 <dt><code>/etc/ssh/ssh_host_dsa_key </code></dt>
-<dd>
-</dd><dt><code>/etc/ssh/ssh_host_ecdsa_key </code></dt>
-<dd>
-</dd><dt><code>/etc/ssh/ssh_host_ed25519_key </code></dt>
-<dd>
-</dd><dt><code>/etc/ssh/ssh_host_rsa_key </code></dt>
+<dt><code>/etc/ssh/ssh_host_ecdsa_key </code></dt>
+<dt><code>/etc/ssh/ssh_host_ed25519_key </code></dt>
+<dt><code>/etc/ssh/ssh_host_rsa_key </code></dt>
 <dd>These files contain the private parts of the host keys used to generate the digital signature. They should be owned by root, readable only by root, and not accessible to others. Since they are readable only by root, <code>ssh-keysign</code> must be set-uid root if host-based authentication is used. </dd>
 <dt><code>/etc/ssh/ssh_host_dsa_key-cert.pub </code></dt>
-<dd>
-</dd><dt><code>/etc/ssh/ssh_host_ecdsa_key-cert.pub </code></dt>
-<dd>
-</dd><dt><code>/etc/ssh/ssh_host_ed25519_key-cert.pub </code></dt>
-<dd>
-</dd><dt><code>/etc/ssh/ssh_host_rsa_key-cert.pub </code></dt>
+<dt><code>/etc/ssh/ssh_host_ecdsa_key-cert.pub </code></dt>
+<dt><code>/etc/ssh/ssh_host_ed25519_key-cert.pub </code></dt>
+<dt><code>/etc/ssh/ssh_host_rsa_key-cert.pub </code></dt>
 <dd>If these files exist they are assumed to contain public certificate information corresponding with the private keys above.</dd></dl>
 <h2>See Also</h2>
 <p><a href="/docs/linux/man/1-ssh/">ssh</a>(1), ssh-keygen1, ssh_config5, <a href="/docs/linux/man/8-sshd/">sshd</a>(8)</p>

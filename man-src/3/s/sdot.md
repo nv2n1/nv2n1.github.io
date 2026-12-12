@@ -5,6 +5,7 @@ name: "sdot"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdot/"
+description: "sdot(3) Linux manual page"
 ---
 
 sdot.f - 
@@ -34,19 +35,17 @@ sdot.f -
 
  <b>SDOT</b> <b>Purpose: </b>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <pre>
     SDOT forms the dot product of two vectors.
     uses unrolled loops for increments equal to one.
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  <b>Author:</b>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee 
+<dd> Univ. of Tennessee 
  Univ. of California Berkeley 
  Univ. of Colorado Denver 
  NAG Ltd.</dd></dl>
@@ -54,19 +53,17 @@ sdot.f -
 
  <b>Date:</b>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
  
 
  <b>Further Details: </b>
 <dl>
-<dt>
-</dt><dd> 
+<dd> 
  <pre>
      jack dongarra, linpack, 3/11/78.
      modified 12/3/93, array(1) declarations changed to array(*)
 </pre> 
-&nbsp;<wbr></dd></dl>
+&nbsp;</dd></dl>
  
 
  

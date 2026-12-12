@@ -4,6 +4,7 @@ name: "bio_split"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bio_split/"
+description: "bio_split - split a bio"
 ---
 
 bio_split - split a bio
@@ -15,7 +16,7 @@ bio_split - split a bio
 <h2>Arguments</h2>
 
 <i>bio</i>
-<dl><dd></dd><dd>bio to split</dd></dl>
+<dl><dd>bio to split</dd></dl>
  
 
  <i>sectors</i>

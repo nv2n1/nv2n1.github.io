@@ -14,7 +14,7 @@ description: "auditctl – a utility to assist controlling the kernel's audit sy
 <p>The <code>auditctl</code> program is used to configure kernel options related to auditing, to see status of the configuration, and to load discretionary audit rules.</p>
 <h2>Configuration Options</h2>
 <dl>
-<dt><code>-b&nbsp;<wbr></code><i>backlog</i></dt>
+<dt><code>-b&nbsp;</code><i>backlog</i></dt>
 <dd>Set max number of outstanding audit buffers allowed (Kernel Default=64) If all buffers are full, the failure flag is consulted by the kernel for action.</dd>
 <dt><code>-c</code></dt>
 <dd>Continue loading rules in spite of an error. This summarizes the results of loading the rules. The exit code will not be success if any rule fails to load.</dd>
@@ -28,15 +28,15 @@ description: "auditctl – a utility to assist controlling the kernel's audit sy
 <dd>Help</dd>
 <dt><code>-i</code></dt>
 <dd>When given by itself, ignore errors when reading rules from a file. This causes auditctl to always return a success exit code. If passed as an argument to <code>-s</code> then it gives an interpretation of the numbers to human readable words if possible.</dd>
-<dt><code>&#8211;loginuid-immutable</code></dt>
+<dt><code>--loginuid-immutable</code></dt>
 <dd>This option tells the kernel to make loginuids unchangeable once they are set. Changing loginuids requires CAP_AUDIT_CONTROL. So, its not something that can be done by unprivileged users. Setting this makes loginuid tamper-proof, but can cause some problems in certain kinds of containers.</dd>
-<dt><code>-q&nbsp;<wbr></code><i>mount-point,subtree</i></dt>
+<dt><code>-q&nbsp;</code><i>mount-point,subtree</i></dt>
 <dd>If you have an existing directory watch and bind or move mount another subtree in the watched subtree, you need to tell the kernel to make the subtree being mounted equivalent to the directory being watched. If the subtree is already mounted at the time the directory watch is issued, the subtree is automatically tagged for watching. Please note the comma separating the two values. Omitting it will cause errors.</dd>
-<dt><code>-r&nbsp;<wbr></code><i>rate</i></dt>
+<dt><code>-r&nbsp;</code><i>rate</i></dt>
 <dd>Set limit in messages/sec (<code>0</code>=none). If this <i>rate</i> is non-zero and is exceeded, the failure flag is consulted by the kernel for action. The default value is <code>0</code>.</dd>
-<dt><code>&#8211;reset-lost</code></dt>
+<dt><code>--reset-lost</code></dt>
 <dd>Reset the lost record counter shown by the status command.</dd>
-<dt><code>-R&nbsp;<wbr></code><i>file</i></dt>
+<dt><code>-R&nbsp;</code><i>file</i></dt>
 <dd>Read rules from a <i>file</i>. The rules must be 1 per line and in the order that they are to be executed in. The rule file must be owned by root and not readable by other users or it will be rejected. The rule file may have comments embedded by starting the line with a &#8216;#&#8217; character. Rules that are read from a file are identical to what you would type on a command line except they are not preceded by auditctl (since auditctl is the one executing the file) and you would not use shell escaping since auditctl is reading the file instead of bash.</dd>
 <dt><code>-t</code></dt>
 <dd>Trim the subtrees after a mount command.</dd></dl>
@@ -44,7 +44,7 @@ description: "auditctl – a utility to assist controlling the kernel's audit sy
 <dl>
 <dt><code>-l</code></dt>
 <dd>List all rules 1 per line. Two more options may be given to this command. You can give either a key option (-k) to list rules that match a key or a (-i) to have a0 through a3 interpreted to help determine the syscall argument values are correct .</dd>
-<dt><code>-m&nbsp;<wbr></code><i>text</i></dt>
+<dt><code>-m&nbsp;</code><i>text</i></dt>
 <dd>Send a user space message into the audit system. This can only be done if you have CAP_AUDIT_WRITE capability (normally the root user has this). The resulting event will be the USER type.</dd>
 <dt><code>-s</code></dt>
 <dd>Report the kernel&#8217;s audit subsystem status. It will tell you the in-kernel values that can be set by <code>-e</code>, <code>-f</code>, <code>-r</code>, and <code>-b</code> options. The pid value is the process number of the audit daemon. Note that a pid of 0 indicates that the audit daemon is not running. The lost entry will tell you how many event records that have been discarded due to the kernel audit queue overflowing. The backlog field tells how many event records are currently queued waiting for auditd to read them. This option can be followed by the <code>-i</code> to get a couple fields interpreted.</dd>
@@ -53,11 +53,10 @@ description: "auditctl – a utility to assist controlling the kernel's audit sy
 </dl>
 <h2>Rule Options</h2>
 <dl>
-<dt><code>-a&nbsp;<wbr></code><i>[</i><code>list,action</code><i>|</i><code>action,list</code><i>]</i></dt>
+<dt><code>-a&nbsp;</code><i>[</i><code>list,action</code><i>|</i><code>action,list</code><i>]</i></dt>
 <dd>Append rule to the end of <i>list</i> with <i>action</i>. Please note the comma separating the two values. Omitting it will cause errors. The fields may be in either order. It could be list,action or action,list. The following describes the valid <i>list</i> names:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>task</code></dt>
 <dd>Add a rule to the per task list. This rule list is used only at the time a task is created &#8212; when fork() or clone() are called by the parent task. When using this list, you should only use fields that are known at task creation time, such as the uid, gid, etc.</dd>
 <dt><code>exit</code></dt>
@@ -69,32 +68,29 @@ description: "auditctl – a utility to assist controlling the kernel's audit sy
 </dl>
 <p> The following describes the valid <i>actions</i> for the rule:</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>never</code></dt>
 <dd>No audit records will be generated. This can be used to suppress event generation. In general, you want suppressions at the top of the list instead of the bottom. This is because the event triggers on the first matching rule.</dd>
 <dt><code>always</code></dt>
 <dd>Allocate an audit context, always fill it in at syscall entry time, and always write out a record at syscall exit time.</dd></dl>
 </dl>
-<dt><code>-A&nbsp;<wbr></code><i>list</i><code>,</code><i>action</i></dt>
+<dt><code>-A&nbsp;</code><i>list</i><code>,</code><i>action</i></dt>
 <dd>Add rule to the beginning <i>list</i> with <i>action</i>.</dd>
 <dt><code>-C</code> [<i>f</i><code>=</code><i>f</i> | <i>f</i><code>!=</code><i>f</i>]</dt>
 <dd>Build an inter-field comparison rule: field, operation, field. You may pass multiple comparisons on a single command line. Each one must start with <code>-C</code>. Each inter-field equation is anded with each other as well as equations starting with <code>-F</code> to trigger an audit record. There are 2 operators supported &#8211; equal, and not equal. Valid fields are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>auid, uid, euid, suid, fsuid, obj_uid; and gid, egid, sgid, fsgid, obj_gid</code></dt>
-<dd></dd></dl>
+</dl>
 </dl>
 <dl>
 <dd>The two groups of uid and gid cannot be mixed. But any comparison within the group can be made. The obj_uid/gid fields are collected from the object of the event such as a file or directory.</dd></dl>
-<dt><code>-d&nbsp;<wbr></code><i>list</i><code>,</code><i>action</i></dt>
+<dt><code>-d&nbsp;</code><i>list</i><code>,</code><i>action</i></dt>
 <dd>Delete rule from <i>list</i> with <i>action</i>. The rule is deleted only if it exactly matches syscall name(s) and every field name and value.</dd>
 <dt><code>-F</code> [<i>n</i><code>=</code><i>v</i> | <i>n</i><code>!=</code><i>v</i> | <i>n</i><code>&lt;</code><i>v</i> | <i>n</i><code>&gt;</code><i>v</i> | <i>n</i><code>&lt;=</code><i>v</i> | <i>n</i><code>&gt;=</code><i>v</i> | <i>n</i><code>&amp;</code><i>v</i> | <i>n</i><code>&amp;=</code><i>v</i>]</dt>
 <dd>Build a rule field: name, operation, value. You may have up to 64 fields passed on a single command line. Each one must start with <code>-F</code>. Each field equation is anded with each other (as well as equations starting with <code>-C</code>) to trigger an audit record. There are 8 operators supported &#8211; equal, not equal, less than, greater than, less than or equal, and greater than or equal, bit mask, and bit test respectively. Bit test will &quot;and&quot; the values and check that they are equal, bit mask just &quot;ands&quot; the values. Fields that take a user ID may instead have the user&#8217;s name; the program will convert the name to user ID. The same is true of group names. Valid fields are:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>a0, a1, a2, a3</code></dt>
 <dd>Respectively, the first 4 arguments to a syscall. Note that string arguments are not supported. This is because the kernel is passed a pointer to the string. Triggering on a pointer address value is not likely to work. So, when using this, you should only use on numeric values. This is most likely to be used on platforms that multiplex socket or IPC operations.</dd>
 <dt><code>arch</code></dt>
@@ -172,15 +168,15 @@ description: "auditctl – a utility to assist controlling the kernel's audit sy
 <dt><code>uid</code></dt>
 <dd>User ID. May be numeric or the user account name.</dd></dl>
 </dl>
-<dt><code>-k&nbsp;<wbr></code><i>key</i></dt>
+<dt><code>-k&nbsp;</code><i>key</i></dt>
 <dd>Set a filter key on an audit rule. The filter key is an arbitrary string of text that can be up to 31 bytes long. It can uniquely identify the audit records produced by a rule. Typical use is for when you have several rules that together satisfy a security requirement. The key value can be searched on with ausearch so that no matter which rule triggered the event, you can find its results. The key can also be used on delete all (-D) and list rules (-l) to select rules with a specific key. You may have more than one key on a rule if you want to be able to search logged events in multiple ways or if you have an audispd plugin that uses a key to aid its analysis.</dd>
 <dt><code>-p</code> [<code>r</code>|<code>w</code>|<code>x</code>|<code>a</code>]</dt>
 <dd>Describe the permission access type that a file system watch will trigger on. <code>r</code>=read, <code>w</code>=write, <code>x</code>=execute, <code>a</code>=attribute change. These permissions are not the standard file permissions, but rather the kind of syscall that would do this kind of thing. The read &amp; write syscalls are omitted from this set since they would overwhelm the logs. But rather for reads or writes, the open flags are looked at to see what permission was requested.</dd>
 <dt><code>-S</code> [<i>Syscall name or number</i>|<code>all</code>]</dt>
 <dd>Any <i>syscall name</i> or <i>number</i> may be used. The word &#8216;<code>all</code>&#8216; may also be used. If the given syscall is made by a program, then start an audit record. If a field rule is given and no syscall is specified, it will default to all syscalls. You may also specify multiple syscalls in the same rule by using multiple -S options in the same rule. Doing so improves performance since fewer rules need to be evaluated. Alternatively, you may pass a comma separated list of syscall names. If you are on a bi-arch system, like x86_64, you should be aware that auditctl simply takes the text, looks it up for the native arch (in this case b64) and sends that rule to the kernel. If there are no additional arch directives, IT WILL APPLY TO BOTH 32 &amp; 64 BIT SYSCALLS. This can have undesirable effects since there is no guarantee that any syscall has the same number on both 32 and 64 bit interfaces. You will likely want to control this and write 2 rules, one with arch equal to b32 and one with b64 to make sure the kernel finds the events that you intend. See the arch field discussion for more info.</dd>
-<dt><code>-w&nbsp;<wbr></code><i>path</i></dt>
+<dt><code>-w&nbsp;</code><i>path</i></dt>
 <dd>Insert a watch for the file system object at <i>path</i>. You cannot insert a watch to the top level directory. This is prohibited by the kernel. Wildcards are not supported either and will generate a warning. The way that watches work is by tracking the inode internally. If you place a watch on a file, its the same as using the -F path option on a syscall rule. If you place a watch on a directory, its the same as using the -F dir option on a syscall rule. The -w form of writing watches is for backwards compatibility and the syscall based form is more expressive. Unlike most syscall auditing rules, watches do not impact performance based on the number of rules sent to the kernel. The only valid options when using a watch are the -p and -k. If you need to anything fancy like audit a specific user accessing a file, then use the syscall auditing form with the path or dir fields. See the EXAMPLES section for an example of converting one form to another.</dd>
-<dt><code>-W&nbsp;<wbr></code><i>path</i></dt>
+<dt><code>-W&nbsp;</code><i>path</i></dt>
 <dd>Remove a watch for the file system object at <i>path</i>. The rule must match exactly. See <code>-d</code> discussion for more info.</dd></dl>
 <h2>Performance Tips</h2>
 <p>Syscall rules get evaluated for each syscall for every program. If you have 10 syscall rules, every program on your system will delay during a syscall while the audit system evaluates each rule. Too many syscall rules will hurt performance. Try to combine as many as you can whenever the filter, action, key, and fields are identical. For example: </p>
@@ -209,7 +205,7 @@ description: "auditctl – a utility to assist controlling the kernel's audit sy
 <h2>Files</h2>
 <dl>
 <dt><i>/etc/audit/audit.rules</i></dt>
-<dd></dd></dl>
+</dl>
 <h2>See Also</h2>
 <p><code><a href="/docs/linux/man/7-audit-rules/">audit.rules</a></code>(7), <code><a href="/docs/linux/man/8-auditd/">auditd</a></code>(8). </p>
 <h2>Author</h2>

@@ -4,6 +4,7 @@ name: "phy_stop"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_stop/"
+description: "phy_stop - Bring down the PHY link, and stop checking the status"
 ---
 
 phy_stop - Bring down the PHY link, and stop checking the status
@@ -15,7 +16,7 @@ phy_stop - Bring down the PHY link, and stop checking the status
 <h2>Arguments</h2>
 
 <i>phydev</i>
-<dl><dd></dd><dd>target phy_device struct</dd></dl>
+<dl><dd>target phy_device struct</dd></dl>
 
 <h2>Copyright</h2>
 

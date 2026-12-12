@@ -17,8 +17,7 @@ description: "get_nfields_by_type — report the number of fields of a given typ
 <dd>The <code>get_nfields_by_type</code>() function queries a <a href="/docs/linux/man/5-dirfile/">dirfile</a>(5) database specified by <i>dirfile</i> and returns the number of fields of type <i>type</i> defined in the database. Notably, this count does not include /META fields. </dd>
 <p> The <i>dirfile</i> argument must point to a valid DIRFILE object previously created by a call to <code><a href="/docs/linux/man/3-dirfile_open/">dirfile_open</a></code>(3). The <i>type</i> argument should be one of the following symbols indicating the type of field to count:</p>
 <dl>
-<dt>
-</dt><dd> <code>GD_RAW_ENTRY</code>,~<code>GD_LINCOM_ENTRY</code>,~<code>GD_LINTERP_ENTRY</code>,~ <code>GD_BIT_ENTRY</code>,~<code>GD_MULTIPLY_ENTRY</code>,~<code>GD_PHASE_ENTRY</code>,~ <code>GD_CONST_ENTRY</code>,~<code>GD_STRING_ENTRY</code>,~<code>GD_INDEX_ENTRY</code> </dd>
+<dd> <code>GD_RAW_ENTRY</code>,~<code>GD_LINCOM_ENTRY</code>,~<code>GD_LINTERP_ENTRY</code>,~ <code>GD_BIT_ENTRY</code>,~<code>GD_MULTIPLY_ENTRY</code>,~<code>GD_PHASE_ENTRY</code>,~ <code>GD_CONST_ENTRY</code>,~<code>GD_STRING_ENTRY</code>,~<code>GD_INDEX_ENTRY</code> </dd>
 </dl>
 <h2>RETURN VALUE</h2>
 <p> Upon successful completion, <code>get_nfields_by_type</code>() returns the number of defined fields in the dirfile. On error, it returns zero and sets the dirfile error to a non-zero error value. Possible error values are:</p>

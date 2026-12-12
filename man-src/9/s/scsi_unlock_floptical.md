@@ -13,8 +13,7 @@ description: "scsi_unlock_floptical – unlock device via a special MODE SENSE c
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>scsi device to send command to</dd></dl>
+<dd>scsi device to send command to</dd></dl>
 <p> <i>result</i></p>
 <dl>
 <dd>area to store the result of the MODE SENSE</dd></dl>

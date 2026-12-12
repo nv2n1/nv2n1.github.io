@@ -5,6 +5,7 @@ name: "abrt-install-ccpp-hook"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-abrt-install-ccpp-hook/"
+description: "abrt-install-ccpp-hook - Install coredump handler."
 ---
 
 abrt-install-ccpp-hook - Install coredump handler. 
@@ -27,25 +28,21 @@ abrt-install-ccpp-hook - Install coredump handler.
 
  install
 <dl>
-<dt>
-</dt><dd> Install coredump handler.</dd></dl>
+<dd> Install coredump handler.</dd></dl>
  
 
  uninstall
 <dl>
-<dt>
-</dt><dd> Uninstall coredump handler.</dd></dl>
+<dd> Uninstall coredump handler.</dd></dl>
  
 
  is-installed
 <dl>
-<dt>
-</dt><dd> Returns 0 if handler is installed, otherwise 1.</dd></dl>
+<dd> Returns 0 if handler is installed, otherwise 1.</dd></dl>
 
 <h2>AUTHORS</h2>
 
  
 
 <dl>
-<dt>
-</dt><dd> &bull; ABRT team</dd></dl>
+<dd> &bull; ABRT team</dd></dl>

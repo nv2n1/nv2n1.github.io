@@ -24,32 +24,32 @@ description: "pki-upgrade – Tool for upgrading system-wide configuration for C
 <h2>Options</h2>
 <h3>General options</h3>
 <dl>
-<dt><code>&#8211;silent</code></dt>
+<dt><code>--silent</code></dt>
 <dd>Upgrade in silent mode.</dd>
-<dt><code>&#8211;status</code></dt>
+<dt><code>--status</code></dt>
 <dd>Show upgrade status only <code>without</code> performing the upgrade.</dd>
-<dt><code>&#8211;revert</code></dt>
+<dt><code>--revert</code></dt>
 <dd>Revert the last version.</dd>
 <dt><code>-X</code></dt>
 <dd>Show advanced options.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd>Run in verbose mode.</dd>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd>Show this help message. </dd>
 </dl>
 <h3>Advanced options</h3>
 <p>The advanced options circumvent the normal component tracking process by changing the scriptlet order or changing the tracker information. </p>
 <p> <code>WARNING:</code> These options may render the system unusable. </p>
 <dl>
-<dt><code>&#8211;scriptlet-version &lt;version&gt;</code></dt>
+<dt><code>--scriptlet-version &lt;version&gt;</code></dt>
 <dd>Run scriptlets for a specific version only.</dd>
-<dt><code>&#8211;scriptlet-index &lt;index&gt;</code></dt>
+<dt><code>--scriptlet-index &lt;index&gt;</code></dt>
 <dd>Run a specific scriptlet only.</dd>
-<dt><code>&#8211;remove-tracker</code></dt>
+<dt><code>--remove-tracker</code></dt>
 <dd>Remove the tracker.</dd>
-<dt><code>&#8211;reset-tracker</code></dt>
+<dt><code>--reset-tracker</code></dt>
 <dd>Reset the tracker to match the package version.</dd>
-<dt><code>&#8211;set-tracker &lt;version&gt;</code></dt>
+<dt><code>--set-tracker &lt;version&gt;</code></dt>
 <dd>Set the tracker to a specific version. </dd>
 </dl>
 <h2>Operations</h2>
@@ -59,20 +59,20 @@ description: "pki-upgrade – Tool for upgrading system-wide configuration for C
 <p> If there is an error, it will stop and show the error.</p>
 <h3>Silent mode</h3>
 <p>The upgrade process can also be done silently without user interaction: </p>
-<p> <code>% pki-upgrade &#8211;silent</code> </p>
+<p> <code>% pki-upgrade --silent</code> </p>
 <p> If there is an error, it will stop and show the error.</p>
 <h3>Checking upgrade status</h3>
 <p>It is possible to check the status of a running upgrade process. </p>
-<p> <code>% pki-upgrade &#8211;status</code></p>
+<p> <code>% pki-upgrade --status</code></p>
 <h3>Troubleshooting</h3>
 <p>If there is an error, rerun the upgrade in verbose mode: </p>
-<p> <code>% pki-upgrade &#8211;verbose</code> </p>
+<p> <code>% pki-upgrade --verbose</code> </p>
 <p> Check the scriptlet to see which operations are being executed. Once the error is identified and corrected, the upgrade can be resumed by re-running <code>pki-upgrade</code>. </p>
 <p> It is possible to rerun a failed script by itself, specifying the instance and subsystem, version, and scriptlet index: </p>
-<p> <code>% pki-upgrade &#8211;scriptlet-version 10.0.1 &#8211;scriptlet-index 1</code></p>
+<p> <code>% pki-upgrade --scriptlet-version 10.0.1 --scriptlet-index 1</code></p>
 <h3>Reverting an upgrade</h3>
 <p>If necessary, the upgrade can be reverted: </p>
-<p> <code>% pki-upgrade &#8211;revert</code> </p>
+<p> <code>% pki-upgrade --revert</code> </p>
 <p> Files and folders that were created by the scriptlet will be removed. Files and folders that were modified or removed by the scriptlet will be restored.</p>
 <h2>Files</h2>
 <p><i>/usr/sbin/pki-upgrade</i></p>

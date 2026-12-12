@@ -15,8 +15,7 @@ description: "foomatic-ppd-options – show the PPD options"
 <p> The <code>foomatic-ppd-options</code> program reads the specified PPD files or stdin and decodes the PPD file to produce a list of options. This is really just a text based version of other print configuration tools. </p>
 <p> The output format consists of a set of lines, each starting with a keyword, followed by a set of options and the default value. For example:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 makemodel = Tektronix Phaser 350 Foomatic / Postscript(recommended)
                                                 name = PageSize;
@@ -32,7 +31,7 @@ options = Letter(US Letter), A4(A4), ...
 <dl>
 <dt><code>-d</code><i>debuglevel</i></dt>
 <dd> Set the debug level. 0 disables debug messages. </dd>
-<dt><code>[&nbsp;<wbr>files&nbsp;<wbr>]</code></dt>
+<dt><code>[&nbsp;files&nbsp;]</code></dt>
 <dd> The list of PPD files to read for options. A &#8216;-&#8216; causes STDIN to be read. </dd>
 </dl>
 <h2>EXIT STATUS</h2>

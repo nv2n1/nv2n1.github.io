@@ -25,9 +25,9 @@ mdefault}{TeXName}&quot; work correctly. See the EXAMPLE section for more; check
 <h3>OpenType Features</h3>
 <p> OpenType fonts support optional <i>features</i> that change their appearance. Use the <code>-f</code> option to turn on selected features. For example, &quot;<code>-f</code>smcp&quot; replaces lower-case letters with the corresponding small capitals, in fonts that support this. </p>
 <p> You&#8217;ll generally provide at least the &quot;<code>-f</code>kern&quot; and &quot;<code>-f</code>liga&quot; options, which activate pair kerns and f-ligatures. Other interesting features include &quot;<code>-f</code>cpsp&quot;, for capital spacing; &quot;<code>-f</code>dlig&quot;, for optional ligatures; &quot;<code>-f</code>lnum&quot;, &quot;<code>-f</code>onum&quot;, &quot;<code>-f</code>pnum&quot;, and &quot;<code>-f</code>tnum&quot;, to control digit glyphs; &quot;<code>-f</code>smcp&quot;, for small capitals; &quot;<code>-f</code>swsh&quot;, for swash variants; and &quot;<code>-f</code>cswh&quot;, for contextual swash. See the FEATURE DIRECTORY section below for more. The program will report which features a font supports; run &quot;<code>otfinfo</code> <code>-f</code> <i>fontfile</i>&quot;. </p>
-<p> Feature options can also apply a feature to a subset of characters in the font. For example, &quot;<code>&#8211;lf</code> smcp&quot; <i>only</i> replaces letters with small capitals, whereas &quot;<code>-f</code>smcp&quot; might additionally replace digits and punctuation marks with small-capital versions.</p>
+<p> Feature options can also apply a feature to a subset of characters in the font. For example, &quot;<code>--lf</code> smcp&quot; <i>only</i> replaces letters with small capitals, whereas &quot;<code>-f</code>smcp&quot; might additionally replace digits and punctuation marks with small-capital versions.</p>
 <h3>Automatic Mode</h3>
-<p> Automatic mode, triggered by the <code>-a</code>/<code>&#8211;automatic</code> option, installs font metrics and encoding files where TeX can find them, and additionally installs a Type 1 font and mapping for This requires a TeX installation that follows the TeX Directory Structure standard (<a rel="nofollow" href="http://www.tug.org/tds/">http://www.tug.org/tds/</a>), such as most Unix TeX installations. </p>
+<p> Automatic mode, triggered by the <code>-a</code>/<code>--automatic</code> option, installs font metrics and encoding files where TeX can find them, and additionally installs a Type 1 font and mapping for This requires a TeX installation that follows the TeX Directory Structure standard (<a rel="nofollow" href="http://www.tug.org/tds/">http://www.tug.org/tds/</a>), such as most Unix TeX installations. </p>
 <p> Automatic mode should run seamlessly out of the box. <code>Otftotfm</code> will install metrics files, encodings, map files, and Type~1 fonts into <i>$HOME/.texmf-var</i> or any other writable TEXMF directory, and run to update the global lists of installed fonts. (On older teTeX installations, you may first need to copy the system&#8217;s <i>updmap.cfg</i> file to <i>$HOME/texmf/web2c</i> and run On newer TeXLive installations, you may need to set the TEXMFVAR environment variable.) You can then run &quot;<code>otftotfm</code> <code>-a</code> <i>fontfile</i> <i>texname</i> and immediately refer to the font in TeX using the <i>texname</i> you supplied. Again, you will have to write &quot;.fd&quot; files and/or typescripts to make the font conveniently accessible from LaTeX or ConTeXt. See the DIAGNOSTICS section if you have problems with these instructions. </p>
 <p> In automatic mode, <code>otftotfm</code> searches your $TEXMFVAR or $TEXMF path for a writable directory, then installs files under that directory tree as follows: </p>
 <table>
@@ -86,8 +86,8 @@ mdefault}{TeXName}&quot; work correctly. See the EXAMPLE section for more; check
 </td>
 </tr>
 </table>
-<p> &quot;TEXMF&quot; stands for the writable TEXMF directory. <i>Texname</i> is the font name supplied as <code>otftotfm</code>&#8216;s second argument. The <i>vendor</i> and <i>typeface</i> strings are required by TDS; they default to &quot;lcdftools&quot; and the font&#8217;s family name, respectively, but see the <code>&#8211;vendor</code> and <code>&#8211;typeface</code> options. <i>Signature</i> is an opaque 6-character encoding signature. </p>
-<p> <code>Otftotfm</code> also installs a font file suitable for printing. PostScript-flavored OpenType fonts are translated to Type 1 format and installed as PFB fonts. TrueType-flavored fonts are normally installed as is, since pdftex and pdflatex can read TrueType directly; but if you provide the <code>&#8211;type42</code> option, <code>otftotfm</code> will translate TrueType fonts to Type 42 format, which dvips understands. <code>Otftotfm</code> does not overwrite existing font files. </p>
+<p> &quot;TEXMF&quot; stands for the writable TEXMF directory. <i>Texname</i> is the font name supplied as <code>otftotfm</code>&#8216;s second argument. The <i>vendor</i> and <i>typeface</i> strings are required by TDS; they default to &quot;lcdftools&quot; and the font&#8217;s family name, respectively, but see the <code>--vendor</code> and <code>--typeface</code> options. <i>Signature</i> is an opaque 6-character encoding signature. </p>
+<p> <code>Otftotfm</code> also installs a font file suitable for printing. PostScript-flavored OpenType fonts are translated to Type 1 format and installed as PFB fonts. TrueType-flavored fonts are normally installed as is, since pdftex and pdflatex can read TrueType directly; but if you provide the <code>--type42</code> option, <code>otftotfm</code> will translate TrueType fonts to Type 42 format, which dvips understands. <code>Otftotfm</code> does not overwrite existing font files. </p>
 <p> The installation paths are as follows, where <i>PSname</i> is the font&#8217;s PostScript name. </p>
 <table>
 <tr VALIGN=top>
@@ -172,13 +172,12 @@ mdefault}{TeXName}&quot; work correctly. See the EXAMPLE section for more; check
 </td>
 </tr>
 </table>
-<p> <code>Otftotfm</code> will update the <i>TEXMF/ls-R</i> file when installing files under TEXMF. It will also run the program after changing a map file, unless the <code>&#8211;no-updmap</code> option was supplied. However, if an executable file called <i>TEXMF/dvips/updmap</i> exists, this file is executed (from the <i>TEXMF/dvips</i> directory) rather than the global <code>updmap</code>. This is so you can write a fast, customized version of <code>updmap</code> if desired.</p>
+<p> <code>Otftotfm</code> will update the <i>TEXMF/ls-R</i> file when installing files under TEXMF. It will also run the program after changing a map file, unless the <code>--no-updmap</code> option was supplied. However, if an executable file called <i>TEXMF/dvips/updmap</i> exists, this file is executed (from the <i>TEXMF/dvips</i> directory) rather than the global <code>updmap</code>. This is so you can write a fast, customized version of <code>updmap</code> if desired.</p>
 <h2>EXAMPLE</h2>
 <p> This section uses MinionPro to show one way to install OpenType fonts for LaTeX. We begin with six fonts: &quot;MinionPro-Regular.otf&quot;, &quot;MinionPro-It.otf&quot;, &quot;MinionPro-Semibold.otf&quot;, &quot;MinionPro-SemiboldIt.otf&quot;, &quot;MinionPro-Bold.otf&quot;, and &quot;MinionPro-BoldIt.otf&quot;. </p>
 <p> Our first task is to decide how to encode the fonts. The &quot;encoding scheme&quot; is used by TeX to decide how to typeset accents and symbols like &quot;$&quot;. The &quot;LY1&quot; encoding scheme has reasonable accent support and is a good choice for many OpenType fonts. LY1 corresponds to the &quot;texnansx.enc&quot; encoding file, so we will supply <code>otftotfm</code> with the &quot;<code>-e</code> texnansx&quot; option.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> Expert note: Strictly speaking, LY1 corresponds to the &quot;texnansi.enc&quot; encoding file. Since the &quot;texnansx.enc&quot; version omits duplicate characters, it has more room for font-specific glyphs and is generally a better choice; but if you plan to type characters like &quot;ae&quot; directly into your editor, rather than using TeX commands like e, you should use &quot;texnansi.enc&quot;.</dd></dl>
 <p> Next, we decide on a naming scheme for the font metric files. Let&#8217;s use the OpenType font names as a base. (There&#8217;s generally no need to follow the six-character &quot;Karl Berry&quot; naming scheme.) Just in case we come back later and add a different encoding scheme, we&#8217;ll prepend &quot;LY1&#8211;&quot; to each name. </p>
 <p> We&#8217;re now ready to run <code>otftotfm</code> for the first set of fonts. Note the &quot;<code>-f</code>kern <code>-f</code>liga&quot; options, which access pair kerns and the default &quot;f&quot; ligatures. </p>
@@ -259,11 +258,11 @@ otftotfm - a - e texnansx MinionPro - Regular.otf - fkern - fliga LY1-- MinionPr
 <dd> <p> Activate the feature named <i>feature</i>, but only for letters. For instance, the &quot;-f smcp&quot; option will apply the small-caps feature to all characters in the encoding; this may result in changes to punctuation and numbers as well as letters. The &quot;--lf smcp&quot; option will apply the small-caps feature only to letters, meaning characters with the &quot;Letter&quot; Unicode property. </p>
  </dd>
 <dt><code>--subs-filter</code><i> pattern</i></dt>
-<dd>  </dd>
+
 <dt><code>--include-subs</code><i> pattern</i></dt>
-<dd>  </dd>
+
 <dt><code>--exclude-subs</code><i> pattern</i></dt>
-<dd>  </dd>
+
 <dt><code>--clear-subs</code></dt>
 <dd> <p> Limit the characters that <code>otftotfm</code> will substitute. Substitution is allowed on an input character if it matches at least one of the <code>--include</code> patterns, and none of the <code>--exclude</code> patterns. Each pattern applies to all following features, except that the <code>--clear</code> option clears any accumulated patterns. The <code>--subs-filter</code><i> pattern</i> option acts like <code>--clear-subs</code> followed by <code>--include-subs</code><i> pattern</i>. For pattern syntax, see GLYPH PATTERNS, below. </p>
 <p> In the command line below, the &#8216;&lt;Number&gt;&#8216; pattern will force the &quot;onum&quot; feature to substitute only numbers (and not, for example, punctuation). The &quot;salt&quot; feature can still substitute any character. </p>
@@ -318,11 +317,11 @@ otftotfm - a - e texnansx MinionPro - Regular.otf - fkern - fliga LY1-- MinionPr
 <dd> <p> Activate the feature named <i>feature</i> for the <code>--altselector-char</code> mechanism. Give this option multiple times to activate multiple features. This option activates features only for use with <code>--altselector-char</code>; use the <code>--feature</code> option to activate features globally. Defaults to the <i>salt</i> and <i>dlig</i> features. </p>
  </dd>
 <dt><code>--alternates-filter=</code><i>pattern</i></dt>
-<dd>  </dd>
+
 <dt><code>--include-alternates=</code><i>pattern</i></dt>
-<dd>  </dd>
+
 <dt><code>--exclude-alternates=</code><i>pattern</i></dt>
-<dd>  </dd>
+
 <dt><code>--clear-alternates</code></dt>
 <dd> <p> Limit the alternate characters that <code>otftotfm</code> will select. An alternate is used if it matches at least one of the <code>--include</code> patterns, and none of the <code>--exclude</code> patterns. Each pattern applies to all following features, except that the <code>--clear</code> option clears any accumulated patterns. The <code>--alternates-filter</code><i> pattern</i> option acts like <code>--clear-alternates</code> followed by <code>--include-alternates</code><i> pattern</i>. For pattern syntax, see GLYPH PATTERNS, below. </p>
 <p> OpenType fonts can have many alternates per character, most of which aren&#8217;t interesting. For example, the character &quot;a&quot; in WarnockPro-Regular has five alternates, &quot;ordfeminine&quot;, &quot;Asmall&quot;, &quot;asuperior&quot;, &quot;a.end&quot;, and &quot;orn.013&quot;. The <code>--altselector-char</code> option lets you cycle through these alternates, but it&#8217;s better to leave out the ones you don&#8217;t want, to avoid overfull encodings. Thus, if you were only interested in &quot;.end&quot; variants, you might supply an &#8216;--include-alternates=&quot;*.end&quot;&#8216; option. </p>
@@ -413,21 +412,21 @@ otftotfm - a - e texnansx MinionPro - Regular.otf - fkern - fliga LY1-- MinionPr
 <h3>File Location Options</h3>
 <dl>
 <dt><code>--tfm-directory=</code><i>dir</i></dt>
-<dd>  </dd>
+
 <dt><code>--pl-directory=</code><i>dir</i></dt>
-<dd>  </dd>
+
 <dt><code>--vf-directory=</code><i>dir</i></dt>
-<dd>  </dd>
+
 <dt><code>--vpl-directory=</code><i>dir</i></dt>
-<dd>  </dd>
+
 <dt><code>--encoding-directory=</code><i>dir</i></dt>
-<dd>  </dd>
+
 <dt><code>--type1-directory=</code><i>dir</i></dt>
-<dd>  </dd>
+
 <dt><code>--truetype-directory=</code><i>dir</i></dt>
-<dd>  </dd>
+
 <dt><code>--type42-directory=</code><i>dir</i></dt>
-<dd>  </dd>
+
 <dt><code>--directory=</code><i>dir</i></dt>
 <dd> <p> Set the directory used for various output types. Each directory may be set by an environment variable, and defaults to a TDS directory in automatic mode, or to &quot;.&quot; otherwise. Environment variable names and default TDS locations are described in the Automatic Mode section above. The <code>--directory</code> option sets the default directory for all output types. </p>
  </dd>
@@ -723,7 +722,7 @@ otftotfm - a - e texnansx MinionPro - Regular.otf - fkern - fliga LY1-- MinionPr
 <dd> <p> <code>Otftotfm</code> could not find a writable directory in your $TEXMFVAR or $TEXMF path. Did you create a <i>$HOME/.texmf-var</i> or <i>$HOME/texmf</i> directory? If so, run the command &quot;kpsewhich --expand-path=&#8216;$TEXMF&#8217;&quot; to verify that directory is not being found. You may need to set your TEXMF environment variable, to &#8216;{!!&#8216;&quot;$HOME&quot;&#8216;/texmf,!!$TEXMFMAIN}&#8216;, for instance (note the different kinds of quotes; on my machine, this expands to &#8216;{!!/home/kohler/texmf,!!$TEXMFMAIN}&#8216;). </p>
  </dd>
 <dt>&#8216;<i>char</i>&#8216; has no encoding, ignoring kern removal</dt>
-<dd>  </dd>
+
 <dt>(or ligature removal, lig/kern removal, or ligature)</dt>
 <dd> <p> These messages indicate a slight problem with your encoding file: one of the LIGKERN commands referred to a character not present in the encoding. This might be due to a misspelling in the LIGKERN command or the encoding file, or it might be an oversight. Either fix the encoding file or ignore the warning. </p>
  </dd>

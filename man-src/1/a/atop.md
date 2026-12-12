@@ -52,17 +52,17 @@ description: "atop – Advanced System & Process Monitor"
 <p> For the resource consumption on system level, <i>atop</i> uses colors to indicate that a critical occupation percentage has been (almost) reached. A critical occupation percentage means that is likely that this load causes a noticeable negative performance influence for applications using this resource. The critical percentage depends on the type of resource: e.g. the performance influence of a disk with a busy percentage of 80% might be more noticeable for applications/user than a CPU with a busy percentage of 90%.<br/>
  Currently <i>atop</i> uses the following default values to calculate a weighted percentage per resource: </p>
 <dl>
-<dt><code>&nbsp;<wbr>Processor</code></dt>
+<dt><code>&nbsp;Processor</code></dt>
 <dd> A busy percentage of 90% or higher is considered `critical&#8217;.</dd>
-<dt><code>&nbsp;<wbr>Disk</code></dt>
+<dt><code>&nbsp;Disk</code></dt>
 <dd> A busy percentage of 70% or higher is considered `critical&#8217;.</dd>
-<dt><code>&nbsp;<wbr>Network</code></dt>
+<dt><code>&nbsp;Network</code></dt>
 <dd> A busy percentage of 90% or higher for the load of an interface is considered `critical&#8217;.</dd>
-<dt><code>&nbsp;<wbr>Memory</code></dt>
+<dt><code>&nbsp;Memory</code></dt>
 <dd> An occupation percentage of 90% is considered `critical&#8217;. Notice that this occupation percentage is the accumulated memory consumption of the kernel (including slab) and all processes; the memory for the page cache (`cache&#8217; and `buff&#8217; in the MEM-line) and the reclaimable part of the slab (`slrec`) is not implied!<br/>
  If the number of pages swapped out (`swout&#8217; in the PAG-line) is larger than 10 per second, the memory resource is considered `critical&#8217;. A value of at least 1 per second is considered `almost critical&#8217;.<br/>
  If the committed virtual memory exceeds the limit (`vmcom&#8217; and `vmlim&#8217; in the SWP-line), the SWP-line is colored due to overcommitting the system.</dd>
-<dt><code>&nbsp;<wbr>Swap</code></dt>
+<dt><code>&nbsp;Swap</code></dt>
 <dd> An occupation percentage of 80% is considered `critical&#8217; because swap space might be completely exhausted in the near future; it is not critical from a performance point-of-view.</dd></dl>
 <p> These default values can be modified in the configuration file (see separate man-page of atoprc). </p>
 <p> When a resource exceeds its critical occupation percentage, the concerning values in the screen line are colored red by default.<br/>
@@ -260,7 +260,7 @@ description: "atop – Advanced System & Process Monitor"
 <p> When <code>atop</code> is installed, the script <code>atop.daily</code> is stored in the <i>/etc/atop</i> directory. This scripts takes care that <code>atop</code> is activated every day at midnight to write compressed binary data to the file <code>/var/log/atop/atop_</code><i>YYYYMMDD</i> with an interval of 10 minutes.<br/>
  Furthermore the script removes all raw files which are older than four weeks.<br/>
  The script is activated via the <code>cron</code> daemon using the file <i>/etc/cron.d/atop</i> with the contents<br/>
- <code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>0 0 * * * root /etc/atop/atop.daily</code> </p>
+ <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 0 * * * root /etc/atop/atop.daily</code> </p>
 <p> When the package <code>psacct</code> is installed, the process accounting is automatically restarted via the <code>logrotate</code> mechanism. The file <code>/etc/logrotate.d/psaccs_atop</code> takes care that <code>atop</code> is finished just before the rotation of the process accounting file and the file <code>/etc/logrotate.d/psaccu_atop</code> takes care that <code>atop</code> is restarted again after the rotation. When the package <code>psacct</code> is not installed, these logrotate-files have no effect.</p>
 <h2>OUTPUT DESCRIPTION</h2>
 <p> The first sample shows the system level activity since boot (the elapsed time in the header shows the time since boot). Note that particular counters could have reached their maximum value (several times) and started by zero again, so do not rely on these figures. </p>
@@ -602,26 +602,26 @@ description: "atop – Advanced System & Process Monitor"
 <h2>EXAMPLES</h2>
 <p> To monitor the current system load interactively with an interval of 5 seconds: </p>
 <dl>
-<dt><code>&nbsp;<wbr> atop 5</code></dt>
-<dd></dd></dl>
+<dt><code>&nbsp; atop 5</code></dt>
+</dl>
 <p> To monitor the system load and write it to a file (in plain ASCII) with an interval of one minute during half an hour with active processes sorted on memory consumption: </p>
 <dl>
-<dt><code>&nbsp;<wbr> atop -M 60 30 &gt; /log/atop.mem</code></dt>
-<dd></dd></dl>
+<dt><code>&nbsp; atop -M 60 30 &gt; /log/atop.mem</code></dt>
+</dl>
 <p> Store information about the system and process activity in binary compressed form to a file with an interval of ten minutes during an hour: </p>
 <dl>
-<dt><code>&nbsp;<wbr> atop -w /tmp/atop.raw 600 6</code></dt>
-<dd></dd></dl>
+<dt><code>&nbsp; atop -w /tmp/atop.raw 600 6</code></dt>
+</dl>
 <p> View the contents of this file interactively: </p>
-<p> <code>&nbsp;<wbr> atop -r /tmp/atop.raw</code> </p>
+<p> <code>&nbsp; atop -r /tmp/atop.raw</code> </p>
 <p> View the processor and disk utilization of this file in parseable format: </p>
-<p> <code>&nbsp;<wbr> atop -PCPU,DSK -r /tmp/atop.raw</code> </p>
+<p> <code>&nbsp; atop -PCPU,DSK -r /tmp/atop.raw</code> </p>
 <p> View the contents of today&#8217;s standard logfile interactively: </p>
-<p> <code>&nbsp;<wbr> atop -r</code> </p>
+<p> <code>&nbsp; atop -r</code> </p>
 <p> View the contents of the standard logfile of the day before yesterday interactively: </p>
-<p> <code>&nbsp;<wbr> atop -r yy</code> </p>
+<p> <code>&nbsp; atop -r yy</code> </p>
 <p> View the contents of the standard logfile of 2014, June 7 from 02:00 PM onwards interactively: </p>
-<p> <code>&nbsp;<wbr> atop -r 20140607 -b 14:00</code> </p>
+<p> <code>&nbsp; atop -r 20140607 -b 14:00</code> </p>
 <h2>FILES</h2>
 <dl>
 <dt><code>/var/run/pacct_shadow.d/</code></dt>

@@ -18,8 +18,7 @@ description: "dpbsv.f –"
 <p> <code> DPBSV computes the solution to system of linear equations A * X = B for OTHER matrices</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  DPBSV computes the solution to a real system of linear equations
     A * X = B,
@@ -33,11 +32,10 @@ description: "dpbsv.f –"
  subdiagonals as A.  The factored form of A is then used to solve the
  system of equations A * X = B.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>UPLO</i> </dd>
+<dd> <i>UPLO</i> </dd>
 <pre>
           UPLO is CHARACTER*1
           = 'U':  Upper triangle of A is stored;
@@ -100,22 +98,19 @@ description: "dpbsv.f –"
                 positive definite, so the factorization could not be
                 completed, and the solution has not been computed.
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> <code>Further Details: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   The band storage scheme is illustrated by the following example, when
   N = 6, KD = 2, and UPLO = 'U':
@@ -130,7 +125,7 @@ description: "dpbsv.f –"
      a31  a42  a53  a64   *    *      l31  l42  l53  l64   *    *
   Array elements marked * are not used by the routine.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> Definition at line 165 of file dpbsv.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

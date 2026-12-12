@@ -4,6 +4,7 @@ name: "pci_mmap_legacy_io"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_mmap_legacy_io/"
+description: "pci_mmap_legacy_io - map legacy PCI IO into user memory space"
 ---
 
 pci_mmap_legacy_io - map legacy PCI IO into user memory space
@@ -15,7 +16,7 @@ pci_mmap_legacy_io - map legacy PCI IO into user memory space
 <h2>Arguments</h2>
 
 <i>filp</i>
-<dl><dd></dd><dd>open sysfs file</dd></dl>
+<dl><dd>open sysfs file</dd></dl>
  
 
  <i>kobj</i>

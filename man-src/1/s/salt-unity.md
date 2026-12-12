@@ -5,6 +5,7 @@ name: "salt-unity"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-salt-unity/"
+description: "salt-unity - salt-unity Command A unified invocation wrapper around other Salt CLI scripts."
 ---
 
 salt-unity - salt-unity Command 

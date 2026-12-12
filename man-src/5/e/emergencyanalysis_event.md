@@ -4,6 +4,7 @@ name: "emergencyanalysis_event"
 section: "5"
 letter: "e"
 url: "/docs/linux/man/5-emergencyanalysis_event/"
+description: "emergencyanalysis_event.conf - configuration file for libreport."
 ---
 
 emergencyanalysis_event.conf - configuration file for libreport.

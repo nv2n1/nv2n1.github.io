@@ -29,41 +29,33 @@ description: "gforth, gforth-fast, gforthmi – a fast and portable Forth system
 <p> gforthmi asm.fi -m 1M asm.fs </p>
 <p> creates an image asm.fi that has a default dictionary size of 1MB and has the file asm.fs loaded. </p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code> </p>
+<p> <code>--help</code> </p>
 <dl>
 <dt><code>-h</code><i></dt>
 <dd> Lists the available options, including some not described here (see also the manual).</dd>
-<dt></i><code>&#8211;image-file </code><i>file</i></dt>
-<dd>
-</dd><dt><code>-i </code><i>file</dt>
+<dt></i><code>--image-file </code><i>file</i></dt>
+<dt><code>-i </code><i>file</dt>
 <dd> Loads the Forth image file</i> instead of the default gforth.fi.</dd>
-<dt><code>&#8211;path </code><i>path</i></dt>
-<dd>
-</dd><dt><code>-p </code><i>path</dt>
+<dt><code>--path </code><i>path</i></dt>
+<dt><code>-p </code><i>path</dt>
 <dd> Uses path</i> for searching the image file and Forth source code files instead of the default in the environment variable GFORTHPATH or the path specified at installation time (typically /usr/local/lib/gforth:.. A path is given as a <code>:</code>-separated list.</dd>
-<dt><code>&#8211;dictionary-size </code><i>size</i></dt>
-<dd>
-</dd><dt><code>-m </code><i>size</dt>
+<dt><code>--dictionary-size </code><i>size</i></dt>
+<dt><code>-m </code><i>size</dt>
 <dd> Allocate size</i> space for the Forth dictionary space instead of using the default specified in the image (typically 256K). The <i>size</i> specification consists of an integer and a unit (e.g., 4M). The unit can be one of b (bytes), e (element size, in this case Cells), k (kilobytes), and M (Megabytes). If no unit is specified, e is used.</dd>
-<dt><code>&#8211;data-stack-size </code><i>size</i></dt>
-<dd>
-</dd><dt><code>-d </code><i>size</dt>
+<dt><code>--data-stack-size </code><i>size</i></dt>
+<dt><code>-d </code><i>size</dt>
 <dd> Allocate size</i> space for the data stack instead of using the default specified in the image (typically 16K).</dd>
-<dt><code>&#8211;return-stack-size </code><i>size</i></dt>
-<dd>
-</dd><dt><code>-r </code><i>size</dt>
+<dt><code>--return-stack-size </code><i>size</i></dt>
+<dt><code>-r </code><i>size</dt>
 <dd> Allocate size</i> space for the return stack instead of using the default specified in the image (typically 16K).</dd>
-<dt><code>&#8211;fp-stack-size </code><i>size</i></dt>
-<dd>
-</dd><dt><code>-f </code><i>size</dt>
+<dt><code>--fp-stack-size </code><i>size</i></dt>
+<dt><code>-f </code><i>size</dt>
 <dd> Allocate size</i> space for the floating point stack instead of using the default specified in the image (typically 16K). In this case the unit specifier e refers to floating point numbers.</dd>
-<dt><code>&#8211;locals-stack-size </code><i>size</i></dt>
-<dd>
-</dd><dt><code>-l </code><i>size</dt>
+<dt><code>--locals-stack-size </code><i>size</i></dt>
+<dt><code>-l </code><i>size</dt>
 <dd> Allocate size</i> space for the locals stack instead of using the default specified in the image (typically 16K). </dd>
-<dt><code>&#8211;evaluate </code><i>forth</i></dt>
-<dd>
-</dd><dt><code>-e </code><i>forth</dt>
+<dt><code>--evaluate </code><i>forth</i></dt>
+<dt><code>-e </code><i>forth</dt>
 <dd> Evaluates the forth</i> code. This option takes only one argument; if you want to evaluate more Forth words, you have to quote them or use several -es. To exit after processing the command line (instead of entering interactive mode) append -e bye to the command line. This is an image-specific option of the default image.</dd></dl>
 <h2>FILES</h2>
 <pre>

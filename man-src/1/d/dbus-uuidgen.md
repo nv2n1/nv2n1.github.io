@@ -12,16 +12,14 @@ description: "dbus-uuidgen – Utility to generate UUIDs"
 <h2>SYNOPSIS</h2>
 <dl>
 <dt> <code>dbus-uuidgen</code> [&#8211;version] [&#8211;ensure&nbsp;[<i>=FILENAME</i>]] [&#8211;get&nbsp;[<i>=FILENAME</i>]]</dt>
-<dd>
-</dd></dl>
+</dl>
 <h2>DESCRIPTION</h2>
 <dd>The <code>dbus-uuidgen</code> command generates or reads a universally unique ID. </dd>
 <p> Note that the D-Bus UUID has no relationship to RFC 4122 and does not generate UUIDs compatible with that spec. Many systems have a separate command for that (often called &quot;uuidgen&quot;). </p>
 <p> See m[blue]<code><a rel="nofollow" href="http://www.freedesktop.org/software/dbus/">http://www.freedesktop.org/software/dbus/</a></code>m[] for more information about D-Bus. </p>
 <p> The primary usage of <code>dbus-uuidgen</code> is to run in the post-install script of a D-Bus package like this: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
   dbus-uuidgen --ensure
 </pre>
@@ -34,18 +32,15 @@ description: "dbus-uuidgen – Utility to generate UUIDs"
 <p> The UUID should be different on two different virtual machines, because there are two different kernels.</p>
 <h2>OPTIONS</h2>
 <p> The following options are supported: </p>
-<p> <code>&#8211;get[=FILENAME]</code></p>
+<p> <code>--get[=FILENAME]</code></p>
 <dl>
-<dt>
-</dt><dd> If a filename is not given, defaults to localstatedir/lib/dbus/machine-id (localstatedir is usually /var). If this file exists and is valid, the uuid in the file is printed on stdout. Otherwise, the command exits with a nonzero status.</dd></dl>
-<p> <code>&#8211;ensure[=FILENAME]</code></p>
+<dd> If a filename is not given, defaults to localstatedir/lib/dbus/machine-id (localstatedir is usually /var). If this file exists and is valid, the uuid in the file is printed on stdout. Otherwise, the command exits with a nonzero status.</dd></dl>
+<p> <code>--ensure[=FILENAME]</code></p>
 <dl>
-<dt>
-</dt><dd> If a filename is not given, defaults to localstatedir/lib/dbus/machine-id (localstatedir is usually /var). If this file exists then it will be validated, and a failure code returned if it contains the wrong thing. If the file does not exist, it will be created with a new uuid in it. On success, prints no output.</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> If a filename is not given, defaults to localstatedir/lib/dbus/machine-id (localstatedir is usually /var). If this file exists then it will be validated, and a failure code returned if it contains the wrong thing. If the file does not exist, it will be created with a new uuid in it. On success, prints no output.</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print the version of dbus-uuidgen</dd></dl>
+<dd> Print the version of dbus-uuidgen</dd></dl>
 <h2>AUTHOR</h2>
 <p> See m[blue]<code><a rel="nofollow" href="http://www.freedesktop.org/software/dbus/doc/AUTHORS">http://www.freedesktop.org/software/dbus/doc/AUTHORS</a></code>m[]</p>
 <h2>BUGS</h2>

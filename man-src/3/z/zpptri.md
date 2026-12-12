@@ -21,7 +21,7 @@ description: "zpptri.f –"
 <pre> ZPPTRI computes the inverse of a complex Hermitian positive definite
  matrix A using the Cholesky factorization A = U**H*U or A = L*L**H
  computed by ZPPTRF.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
 <dd><i>UPLO</i> </dd>
@@ -47,7 +47,7 @@ description: "zpptri.f –"
  &lt; 0: if INFO = -i, the i-th argument had an illegal value
  &gt; 0: if INFO = i, the (i,i) element of the factor U or L is
  zero, and the inverse could not be computed.</pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
 <dd>Univ. of Tennessee </dd>

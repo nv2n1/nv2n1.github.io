@@ -4,6 +4,7 @@ name: "pci_find_parent_resource"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_find_parent_resource/"
+description: "pci_find_parent_resource - return resource region of parent bus of given region"
 ---
 
 pci_find_parent_resource - return resource region of parent bus of given region
@@ -15,7 +16,7 @@ pci_find_parent_resource - return resource region of parent bus of given region
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>PCI device structure contains resources to be searched</dd></dl>
+<dl><dd>PCI device structure contains resources to be searched</dd></dl>
  
 
  <i>res</i>

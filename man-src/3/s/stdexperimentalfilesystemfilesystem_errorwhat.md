@@ -4,6 +4,7 @@ name: "stdexperimentalfilesystemfilesystem_errorwhat"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalfilesystemfilesystem_errorwhat/"
+description: "std::experimental::filesystem::filesystem_error::what - std::experimental::filesystem::filesystem_error::what"
 ---
 
 std::experimental::filesystem::filesystem_error::what - std::experimental::filesystem::filesystem_error::what

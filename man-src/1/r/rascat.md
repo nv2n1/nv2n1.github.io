@@ -10,7 +10,7 @@ description: "Rascat – concatenate, convert raster files"
 
 <p> Rascat &#8211; concatenate, convert raster files</p>
 <h2>SYNOPSIS</h2>
-<p> <code>rascat</code> [ <code>-help </code> ] [ <code>-ifmt</code><i> format</i> ] [ <code>-ira</code><i> algorithm</i> ] [ <code>-ofmt</code><i> format</i> ] [ <code>-output</code><i> file</i> ] [ <code>-resolution</code><i> resolution</i> ] [ <code>-rgbscale</code><i> scale-factor</i> ] [ <code>-scale</code><i> scale-factor</i> ] [ <code>-verbose</code> ] [ <code>-Version</code> ] [ <code>-window</code><i> nx ny x y</i> ] [ <code>-pal</code><i> palette_file</i> ] [ <code>&#8211;</code><i>|</i><code>file&#8230;</code> ]</p>
+<p> <code>rascat</code> [ <code>-help </code> ] [ <code>-ifmt</code><i> format</i> ] [ <code>-ira</code><i> algorithm</i> ] [ <code>-ofmt</code><i> format</i> ] [ <code>-output</code><i> file</i> ] [ <code>-resolution</code><i> resolution</i> ] [ <code>-rgbscale</code><i> scale-factor</i> ] [ <code>-scale</code><i> scale-factor</i> ] [ <code>-verbose</code> ] [ <code>-Version</code> ] [ <code>-window</code><i> nx ny x y</i> ] [ <code>-pal</code><i> palette_file</i> ] [ <code>--</code><i>|</i><code>file&#8230;</code> ]</p>
 <h2>DESCRIPTION</h2>
 <p> <code>rascat</code> reads each <i>file</i> in sequence and copies its contents to the standard output performing any format conversion and data massaging necessary as specified by the command line options. By default, <code>rascat</code> determines the format of a file by looking at the file name extension. If there are multiple files input into rascat with varying file formats <code>rascat </code> will perform format conversion such that the resulting concatenated file will be in the format of the first file processed. </p>
 <p> Input files must all have the same spatial resolution and have the same depth; 8-bit and 24-bit files may not be intermixed. Furthermore, if an input file contains multiple images each image in that file must have the same spatial resolution and be of the same depth. </p>
@@ -30,8 +30,7 @@ description: "Rascat – concatenate, convert raster files"
 <dd> Specify an ouput file name and possibly an implicit output format. By default rascat writes to the standard output. When this option is used output is written to <i>file</i>. If the <code>-ofmt</code> option is not specified <i>file</i> must have a file name extension recognized by <code>rascat.</code> In which case the file name extension will determine the output format.</dd>
 <dt><code>-resolution</code><i> resolution</i></dt>
 <dd> Resample the spatial resolution of input imagery to <i>resolution</i>, where <i>resolution</i> is the number of pixels in the x direction, followed by an <code>x</code>, followed by the number of pixels in the y direction, with no intervening spaces. For example, 512&#215;512, specifies a 512 by 512 pixel resolution.</dd>
-<dt>
-</dt><dd> Warning: Aspect ratios are not preserved by this option. If the resolution of your input imagery has a different aspect ratio then that specified by <i>resolution</i> the resultant image will be distorted.</dd>
+<dd> Warning: Aspect ratios are not preserved by this option. If the resolution of your input imagery has a different aspect ratio then that specified by <i>resolution</i> the resultant image will be distorted.</dd>
 <dt><code>-rgbscale</code><i> scale-factor</i></dt>
 <dd> Specify a floating point scaling factor, <i>scale-factor</i>, to be applied to all the color intensities contained in the input files. This option may be fairly computationally expensive with 24-bit-direct encoded imagery.</dd>
 <dt><code>-scale</code><i> scale-factor</i></dt>
@@ -51,18 +50,15 @@ description: "Rascat – concatenate, convert raster files"
 <h2>EXAMPLES</h2>
 <p> In the following example a NRIF file, a Sun raster image file, and a XWD file are concatenated and converted into a single NRIF file: </p>
 <dl>
-<dt>
-</dt><dd> % rascat file1.nrif file2.sun file3.xwd &gt; file123.nrif</dd></dl>
+<dd> % rascat file1.nrif file2.sun file3.xwd &gt; file123.nrif</dd></dl>
 <p> In this example the same files are converted and concatenated into a sun file: </p>
 <dl>
-<dt>
-</dt><dd> % rascat -ofmt sun file1.nrif file2.sun file3.xwd &gt; file123.sun </dd>
+<dd> % rascat -ofmt sun file1.nrif file2.sun file3.xwd &gt; file123.sun </dd>
 </dl>
 <p> The <code>-ofmt</code> option is necessary in this example because the first file <code>rascat</code> encounters is an NRIF file. </p>
 <p> Finally, in this example the upper left 512 by 512 rectangle of the file <code>foo.sun</code> is extracted and written to the file <code>foo.512&#215;512.sun</code>: </p>
 <dl>
-<dt>
-</dt><dd> % rascat -window 512 512 0 0 foo.sun &gt; foo.512&#215;512.sun</dd></dl>
+<dd> % rascat -window 512 512 0 0 foo.sun &gt; foo.512&#215;512.sun</dd></dl>
 <h2>SEE ALSO</h2>
 <p> <code>rasgetpal(1NCARG),</code> <code>rasls(1NCARG),</code> <code>rassplit(1NCARG),</code> <code>rasview(1NCARG),</code> <code>ras_formats(5NCARG),</code> <code>ras_palette(5NCARG)</code> </p>
 <p> Hardcopy: NCAR Graphics Fundamentals, UNIX Version</p>

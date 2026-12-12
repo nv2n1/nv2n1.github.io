@@ -13,45 +13,36 @@ description: "uuidgen – create a new UUID value"
 <p> <code>uuidgen</code> [options]</p>
 <h2>DESCRIPTION</h2>
 <p> The <code>uuidgen</code> program creates (and prints) a new universally unique identifier (UUID) using the <code>libuuid</code>(3) library. The new UUID can reasonably be considered unique among all UUIDs created on the local system, and among UUIDs created on other systems in the past and in the future. </p>
-<p> There are three types of UUIDs which <code>uuidgen</code> can generate: time-based UUIDs, random-based UUIDs, and hash-based UUIDs. By default <code>uuidgen</code> will generate a random-based UUID if a high-quality random number generator is present. Otherwise, it will choose a time-based UUID. It is possible to force the generation of one of these first two UUID types by using the <code>&#8211;random</code> or <code>&#8211;time</code> options. </p>
-<p> The third type of UUID is generated with the <code>&#8211;md5</code> or <code>&#8211;sha1</code> options, followed by <code>&#8211;namespace</code> <i>namespace</i> and <code>&#8211;name</code> <i>name</i>. The <i>namespace</i> may either be a well-known UUID, or else an alias to one of the well-known UUIDs defined in RFC 4122, that is <code>@dns</code>, <code>@url</code>, <code>@oid</code>, or <code>@x500</code>. The <i>name</i> is an arbitrary string value. The generated UUID is the digest of the concatenation of the namespace UUID and the name value, hashed with the MD5 or SHA1 algorithms. It is, therefore, a predictable value which may be useful when UUIDs are being used as handles or nonces for more complex values or values which shouldn&#8217;t be disclosed directly. See the RFC for more information.</p>
+<p> There are three types of UUIDs which <code>uuidgen</code> can generate: time-based UUIDs, random-based UUIDs, and hash-based UUIDs. By default <code>uuidgen</code> will generate a random-based UUID if a high-quality random number generator is present. Otherwise, it will choose a time-based UUID. It is possible to force the generation of one of these first two UUID types by using the <code>--random</code> or <code>--time</code> options. </p>
+<p> The third type of UUID is generated with the <code>--md5</code> or <code>--sha1</code> options, followed by <code>--namespace</code> <i>namespace</i> and <code>--name</code> <i>name</i>. The <i>namespace</i> may either be a well-known UUID, or else an alias to one of the well-known UUIDs defined in RFC 4122, that is <code>@dns</code>, <code>@url</code>, <code>@oid</code>, or <code>@x500</code>. The <i>name</i> is an arbitrary string value. The generated UUID is the digest of the concatenation of the namespace UUID and the name value, hashed with the MD5 or SHA1 algorithms. It is, therefore, a predictable value which may be useful when UUIDs are being used as handles or nonces for more complex values or values which shouldn&#8217;t be disclosed directly. See the RFC for more information.</p>
 <h2>OPTIONS</h2>
-<p> <code>-r</code>, <code>&#8211;random</code></p>
+<p> <code>-r</code>, <code>--random</code></p>
 <dl>
-<dt>
-</dt><dd> Generate a random-based UUID. This method creates a UUID consisting mostly of random bits. It requires that the operating system has a high quality random number generator, such as <i>/dev/random</i>.</dd></dl>
-<p> <code>-t</code>, <code>&#8211;time</code></p>
+<dd> Generate a random-based UUID. This method creates a UUID consisting mostly of random bits. It requires that the operating system has a high quality random number generator, such as <i>/dev/random</i>.</dd></dl>
+<p> <code>-t</code>, <code>--time</code></p>
 <dl>
-<dt>
-</dt><dd> Generate a time-based UUID. This method creates a UUID based on the system clock plus the system&#8217;s ethernet hardware address, if present.</dd></dl>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<dd> Generate a time-based UUID. This method creates a UUID based on the system clock plus the system&#8217;s ethernet hardware address, if present.</dd></dl>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Display help text and exit.</dd></dl>
-<p> <code>-V</code>, <code>&#8211;version</code></p>
+<dd> Display help text and exit.</dd></dl>
+<p> <code>-V</code>, <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Display version information and exit.</dd></dl>
-<p> <code>-m</code>, <code>&#8211;md5</code></p>
+<dd> Display version information and exit.</dd></dl>
+<p> <code>-m</code>, <code>--md5</code></p>
 <dl>
-<dt>
-</dt><dd> Use MD5 as the hash algorithm.</dd></dl>
-<p> <code>-s</code>, <code>&#8211;sha1</code></p>
+<dd> Use MD5 as the hash algorithm.</dd></dl>
+<p> <code>-s</code>, <code>--sha1</code></p>
 <dl>
-<dt>
-</dt><dd> Use SHA1 as the hash algorithm.</dd></dl>
-<p> <code>-n</code>, <code>&#8211;namespace</code> <i>namespace</i></p>
+<dd> Use SHA1 as the hash algorithm.</dd></dl>
+<p> <code>-n</code>, <code>--namespace</code> <i>namespace</i></p>
 <dl>
-<dt>
-</dt><dd> Generate the hash with the <i>namespace</i> prefix. The <i>namespace</i> is UUID, or &#8216;@ns&#8217; where &quot;ns&quot; is well-known predefined UUID addressed by namespace name (see above).</dd></dl>
-<p> <code>-N</code>, <code>&#8211;name</code> <i>name</i></p>
+<dd> Generate the hash with the <i>namespace</i> prefix. The <i>namespace</i> is UUID, or &#8216;@ns&#8217; where &quot;ns&quot; is well-known predefined UUID addressed by namespace name (see above).</dd></dl>
+<p> <code>-N</code>, <code>--name</code> <i>name</i></p>
 <dl>
-<dt>
-</dt><dd> Generate the hash of the <i>name</i>.</dd></dl>
-<p> <code>-x</code>, <code>&#8211;hex</code></p>
+<dd> Generate the hash of the <i>name</i>.</dd></dl>
+<p> <code>-x</code>, <code>--hex</code></p>
 <dl>
-<dt>
-</dt><dd> Interpret name <i>name</i> as a hexadecimal string.</dd></dl>
+<dd> Interpret name <i>name</i> as a hexadecimal string.</dd></dl>
 <h2>CONFORMING TO</h2>
 <p> OSF DCE 1.1</p>
 <h2>EXAMPLES</h2>

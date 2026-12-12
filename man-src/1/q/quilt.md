@@ -350,13 +350,13 @@ description: "quilt – tool to manage series of patches"
 </dd></dl>
 <h2>COMMON OPTIONS TO ALL COMMANDS</h2>
 <dl>
-<dt><code>&#8211;trace</code></dt>
+<dt><code>--trace</code></dt>
 <dd>
 <p> Runs the command in bash trace mode (-x). For internal debugging. </p>
-</dd><dt><code>&#8211;quiltrc</code> file</dt>
+</dd><dt><code>--quiltrc</code> file</dt>
 <dd>
 <p> Use the specified configuration file instead of ~/.quiltrc (or /etc/quilt.quiltrc if ~/.quiltrc does not exist). See the pdf documentation for details about its possible contents. The special value &quot;-&quot; causes quilt not to read any configuration file. </p>
-</dd><dt><code>&#8211;version</code></dt>
+</dd><dt><code>--version</code></dt>
 <dd>
 <p> Print the version number and exit immediately. </p>
 </dd></dl>
@@ -365,8 +365,7 @@ description: "quilt – tool to manage series of patches"
 <p> An exit status of 2 denotes that quilt did not do anything to complete the command. This happens in particular when asking to push when the whole stack is already pushed, or asking to pop when the whole stack is already popped. This behavior is intended to ease the scripting around quilt. </p>
 <h2>EXAMPLE OF WORKING TREE</h2>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 work/
 ├── patches/
@@ -461,8 +460,7 @@ work/
 </dl>
 </dl>
 <dl>
-<dt>
-</dt><dd> In addition, the <code>clear</code> format name is used to turn off special coloring. Its value is 0; it is not advised to modify it. </dd>
+<dd> In addition, the <code>clear</code> format name is used to turn off special coloring. Its value is 0; it is not advised to modify it. </dd>
 <p> The content of QUILT_COLORS supersedes default values. So the value diff_hdr=35;44 will get you the diff headers in magenta over blue instead of the default green over unchanged background. For that, add the following content to ~/.quiltrc (or /etc/quilt.quiltrc): </p>
 <pre>
 QUILT_DIFF_ARGS=&quot;--color&quot;

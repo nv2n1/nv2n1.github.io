@@ -4,6 +4,7 @@ name: "stdexperimentalrangesiterator"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalrangesiterator/"
+description: "std::experimental::ranges::Iterator - std::experimental::ranges::Iterator"
 ---
 
 std::experimental::ranges::Iterator - std::experimental::ranges::Iterator

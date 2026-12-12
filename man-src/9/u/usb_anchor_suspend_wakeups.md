@@ -4,6 +4,7 @@ name: "usb_anchor_suspend_wakeups"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_anchor_suspend_wakeups/"
+description: "usb_anchor_suspend_wakeups -"
 ---
 
 usb_anchor_suspend_wakeups -
@@ -15,7 +16,7 @@ usb_anchor_suspend_wakeups -
 <h2>Arguments</h2>
 
 <i>anchor</i>
-<dl><dd></dd><dd>the anchor you want to suspend wakeups on</dd></dl>
+<dl><dd>the anchor you want to suspend wakeups on</dd></dl>
 
 <h2>Description</h2>
 

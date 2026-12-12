@@ -26,44 +26,35 @@ description: "pdftosrc – extract source file or stream from PDF file"
 <p> At success the exit code of <code>pdftosrc</code> is 0, else 1. </p>
 <p> All messages go to stderr. At program invocation, <code>pdftosrc</code> issues the current version number of the program <code>xpdf</code>, on which <code>pdftosrc</code> is based: </p>
 <dl>
-<dt>
-</dt><dd> pdftosrc version 3.01 </dd>
+<dd> pdftosrc version 3.01 </dd>
 </dl>
 <p> When <code>pdftosrc</code> was successful with the output file writing, one of the following messages will be issued: </p>
 <dl>
-<dt>
-</dt><dd> Source file extracted to <i>source-file-name</i> </dd>
+<dd> Source file extracted to <i>source-file-name</i> </dd>
 </dl>
 <p> or </p>
 <dl>
-<dt>
-</dt><dd> Stream object extracted to <i>PDF-file</i>.<i>stream-object-number</i> </dd>
+<dd> Stream object extracted to <i>PDF-file</i>.<i>stream-object-number</i> </dd>
 </dl>
 <p> or </p>
 <dl>
-<dt>
-</dt><dd> Cross-reference table extracted to <i>PDF-file</i>.xref </dd>
+<dd> Cross-reference table extracted to <i>PDF-file</i>.xref </dd>
 </dl>
 <p> When the object given by the <i>stream-object-number</i> does not contain a stream, <code>pdftosrc</code> issues the following error message: </p>
 <dl>
-<dt>
-</dt><dd> Not a Stream object </dd>
+<dd> Not a Stream object </dd>
 </dl>
 <p> When the <i>PDF-file</i> can&#8217;t be opened, the error message is: </p>
 <dl>
-<dt>
-</dt><dd> Error: Couldn&#8217;t open file &#8216;<i>PDF-file</i>&#8216;. </dd>
+<dd> Error: Couldn&#8217;t open file &#8216;<i>PDF-file</i>&#8216;. </dd>
 </dl>
 <p> When <code>pdftosrc</code> encounters an invalid PDF file, the error message (several lines) is: </p>
 <dl>
-<dt>
-</dt><dd> Error: May not be a PDF file (continuing anyway)</dd></dl>
+<dd> Error: May not be a PDF file (continuing anyway)</dd></dl>
 <dl>
-<dt>
-</dt><dd> (more lines)</dd></dl>
+<dd> (more lines)</dd></dl>
 <dl>
-<dt>
-</dt><dd> Invalid PDF file </dd>
+<dd> Invalid PDF file </dd>
 </dl>
 <p> There are also more error messages from <code>pdftosrc</code> for various kinds of broken PDF files.</p>
 <h2>NOTES</h2>
@@ -76,10 +67,10 @@ description: "pdftosrc – extract source file or stream from PDF file"
 <h2>EXAMPLES</h2>
 <p> When using pdftex, a source file can be embedded into some <i>PDF-file</i> by using pdftex primitives, as illustrated by the following example: </p>
 <p> \immediate\pdfobj<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;stream attr&nbsp;{/Type&nbsp;/SourceFile&nbsp;/SourceName&nbsp;(myfile.zip)}</p>
+&nbsp;&nbsp;&nbsp;&nbsp;stream attr&nbsp;{/Type&nbsp;/SourceFile&nbsp;/SourceName&nbsp;(myfile.zip)}</p>
 <dl>
 </dl>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;file{myfile.zip}</p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;file{myfile.zip}</p>
 <dl>
 </dl>
 <p> \pdfcatalog{/SourceObject 	he\pdflastobj\space 0 R} </p>

@@ -18,18 +18,18 @@ description: "make_ndx – makes index files"
 <p> The atom numbering in the editor and the index file starts at 1.</p>
 <h2>FILES</h2>
 <p> <code>-f</code><i> conf.gro</i> <code>Input, Opt.</code><br/>
-&nbsp;<wbr>Structure file: gro g96 pdb tpr tpb tpa&nbsp;<wbr> </p>
+&nbsp;Structure file: gro g96 pdb tpr tpb tpa&nbsp; </p>
 <p> <code>-n</code><i> index.ndx</i> <code>Input, Opt., Mult.</code><br/>
-&nbsp;<wbr>Index file&nbsp;<wbr> </p>
+&nbsp;Index file&nbsp; </p>
 <p> <code>-o</code><i> index.ndx</i> <code>Output</code><br/>
-&nbsp;<wbr>Index file&nbsp;<wbr> </p>
+&nbsp;Index file&nbsp; </p>
 <h2>OTHER OPTIONS</h2>
 <p> <code>-[no]h</code><i>no </i><br/>
-&nbsp;<wbr>Print help info and quit </p>
+&nbsp;Print help info and quit </p>
 <p> <code>-nice</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>Set the nicelevel </p>
+&nbsp;Set the nicelevel </p>
 <p> <code>-natoms</code><i> int</i><code> 0</code><br/>
-&nbsp;<wbr>set number of atoms&nbsp;<wbr>(default: read from coordinate or index file) </p>
+&nbsp;set number of atoms&nbsp;(default: read from coordinate or index file) </p>
 <h2>SEE ALSO</h2>
 <p> <code>gromacs(7)</code> </p>
 <p> More information about <code>GROMACS</code> is available at &lt;<i><a rel="nofollow" href="http://www.gromacs.org/">http://www.gromacs.org/</a></i>&gt;. </p>

@@ -4,6 +4,7 @@ name: "smokeping_probes_telnetiosping"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_telnetiosping/"
+description: "Smokeping::probes::TelnetIOSPing - Cisco IOS Probe for SmokePing"
 ---
 
 Smokeping::probes::TelnetIOSPing - Cisco IOS Probe for SmokePing 
@@ -69,8 +70,8 @@ Smokeping::probes::TelnetIOSPing - Cisco IOS Probe for SmokePing
 </dt><dd>The (optional) psource option specifies an alternate IP address or Interface from which you wish to source your pings from. Routers can have many many IP addresses, and interfaces. When you ping from a router you have the ability to choose which interface and/or which IP address the ping is sourced from. Specifying an IP/interface does not necessarily specify the interface from which the ping will leave, but will specify which address the packet(s) appear to come from. If this option is left out the IOS Device will source the packet automatically based on routing and/or metrics. If this doesn't make sense to you then just leave it out. 
  Example value: 192.168.2.129
 </dd><dt>source
-</dt><dd>The source option specifies the IOS device to which we telnet. This is an IP address of an IOS Device that you/your server: <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>1) Have the ability to telnet to
- <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>2) Have a valid username and password for
+</dt><dd>The source option specifies the IOS device to which we telnet. This is an IP address of an IOS Device that you/your server: <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>1) Have the ability to telnet to
+ <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>2) Have a valid username and password for
  Example value: 192.168.2.1 
  This setting is mandatory.</dd></dl><h2>Authors</h2>John A Jackson &lt;geonjay [at] infoave.net&gt; 
 

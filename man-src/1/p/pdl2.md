@@ -5,6 +5,7 @@ name: "pdl2"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pdl2/"
+description: "pdl2 - Simple shell (version 2) for PDL"
 ---
 
 pdl2 - Simple shell (version 2) for PDL 

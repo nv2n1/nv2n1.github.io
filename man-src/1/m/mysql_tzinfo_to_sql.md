@@ -16,8 +16,7 @@ description: "mysql_tzinfo_to_sql – load the time zone tables"
 <dd>The <code>mysql_tzinfo_to_sql</code> program loads the time zone tables in the mysql database. It is used on systems that have a <i>zoneinfo</i> database (the set of files describing time zones). Examples of such systems are Linux, FreeBSD, Solaris, and macOS. One likely location for these files is the /usr/share/zoneinfo directory (/usr/share/lib/zoneinfo on Solaris). If your system does not have a zoneinfo database, you can use the downloadable package described in Section 5.1.13, &#8220;MySQL Server Time Zone Support&#8221;. </dd>
 <p> <code>mysql_tzinfo_to_sql</code> can be invoked several ways: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>mysql_tzinfo_to_sql </code><i>tz_dir</i>
 shell&gt; <code>mysql_tzinfo_to_sql </code><i>tz_file tz_name</i>
@@ -26,8 +25,7 @@ shell&gt; <code>mysql_tzinfo_to_sql --leap </code><i>tz_file</i>
 </dd></dl>
 <p> For the first invocation syntax, pass the zoneinfo directory path name to <code>mysql_tzinfo_to_sql</code> and send the output into the <code>mysql</code> program. For example: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root mysql</code>
 </pre>
@@ -35,16 +33,14 @@ shell&gt; <code>mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root mysql</c
 <p> <code>mysql_tzinfo_to_sql</code> reads your system&#8217;s time zone files and generates SQL statements from them. <code>mysql</code> processes those statements to load the time zone tables. </p>
 <p> The second syntax causes <code>mysql_tzinfo_to_sql</code> to load a single time zone file <i>tz_file</i> that corresponds to a time zone name <i>tz_name</i>: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>mysql_tzinfo_to_sql </code><i>tz_file</i><i>tz_name</i><code> | mysql -u root mysql</code>
 </pre>
 </dd></dl>
 <p> If your time zone needs to account for leap seconds, invoke <code>mysql_tzinfo_to_sql</code> using the third syntax, which initializes the leap second information. <i>tz_file</i> is the name of your time zone file: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 shell&gt; <code>mysql_tzinfo_to_sql --leap </code><i>tz_file</i><code> | mysql -u root mysql</code>
 </pre>

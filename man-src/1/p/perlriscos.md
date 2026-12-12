@@ -5,6 +5,7 @@ name: "perlriscos"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlriscos/"
+description: "perlriscos - Perl version 5 for RISC OS"
 ---
 
 perlriscos - Perl version 5 for RISC OS 

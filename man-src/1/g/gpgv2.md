@@ -20,30 +20,27 @@ description: "gpgv2 – Verify OpenPGP signatures"
 <h2>OPTIONS</h2>
 <p> <code>gpgv2</code> recognizes these options: </p>
 <dl>
-<dt><code>&#8211;verbose</code></dt>
-<dd>
-</dd><dt><code>-v</code></dt>
+<dt><code>--verbose</code></dt>
+<dt><code>-v</code></dt>
 <dd> Gives more information during processing. If used twice, the input data is listed in detail. </dd>
-<dt><code>&#8211;quiet</code></dt>
-<dd>
-</dd><dt><code>-q</code></dt>
+<dt><code>--quiet</code></dt>
+<dt><code>-q</code></dt>
 <dd> Try to be as quiet as possible. </dd>
-<dt><code>&#8211;keyring </code><i>file</i></dt>
+<dt><code>--keyring </code><i>file</i></dt>
 <dd> Add <i>file</i> to the list of keyrings. If <i>file</i> begins with a tilde and a slash, these are replaced by the HOME directory. If the filename does not contain a slash, it is assumed to be in the home-directory (&quot;~/.gnupg&quot; if &#8211;homedir is not used). </dd>
-<dt><code>&#8211;status-fd </code><i>n</i></dt>
+<dt><code>--status-fd </code><i>n</i></dt>
 <dd> Write special status strings to the file descriptor <i>n</i>. See the file DETAILS in the documentation for a listing of them. </dd>
-<dt><code>&#8211;logger-fd n</code></dt>
+<dt><code>--logger-fd n</code></dt>
 <dd> Write log output to file descriptor <code>n</code> and not to stderr. </dd>
-<dt><code>&#8211;ignore-time-conflict</code></dt>
+<dt><code>--ignore-time-conflict</code></dt>
 <dd> GnuPG normally checks that the timestamps associated with keys and signatures have plausible values. However, sometimes a signature seems to be older than the key due to clock problems. This option turns these checks into warnings. </dd>
-<dt><code>&#8211;homedir </code><i>dir</i></dt>
+<dt><code>--homedir </code><i>dir</i></dt>
 <dd> Set the name of the home directory to <i>dir</i>. If this option is not used, the home directory defaults to &#8216;<i>~/.gnupg</i>&#8216;. It is only recognized when given on the command line. It also overrides any home directory stated through the environment variable &#8216;<i>GNUPGHOME</i>&#8216; or (on W32 systems) by means of the Registry entry <i>HKCU\Software\GNU\GnuPG:HomeDir</i>. </dd>
 </dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dt><code>gpgv2 pgpfile</code></dt>
-<dd>
-</dd><dt><code>gpgv2 sigfile</code> [<code>datafile</code>]</dt>
+<dt><code>gpgv2 sigfile</code> [<code>datafile</code>]</dt>
 <dd> Verify the signature of the file. The second form is used for detached signatures, where <code>sigfile</code> is the detached signature (either ASCII-armored or binary) and <code>datafile</code> contains the signed data; if <code>datafile</code> is &quot;-&quot; the signed data is expected on <code>stdin</code>; if <code>datafile</code> is not given the name of the file holding the signed data is constructed by cutting off the extension (&quot;.asc&quot;, &quot;.sig&quot; or &quot;.sign&quot;) from <code>sigfile</code>. </dd>
 </dl>
 <h2>FILES</h2>
@@ -62,8 +59,7 @@ description: "gpgv2 – Verify OpenPGP signatures"
 <p> <code><a href="/docs/linux/man/1-gpg2/">gpg2</a></code>(1) </p>
 <p> The full documentation for this tool is maintained as a Texinfo manual. If GnuPG and the info program are properly installed at your site, the command </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 info gnupg
 </pre>

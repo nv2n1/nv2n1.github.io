@@ -15,8 +15,7 @@ description: "CURLOPT_SSLVERSION – set preferred TLS/SSL version"
 <p>Pass a long as parameter to control which version of SSL/TLS to attempt to use. </p>
 <p> Use one of the available defines for this purpose. The available options are:</p>
 <dl COMPACT>
-<dd>
-</dd><dl COMPACT>
+<dl COMPACT>
 <dt>CURL_SSLVERSION_DEFAULT</dt>
 <dd>The default action. This will attempt to figure out the remote SSL protocol version.</dd>
 <dt>CURL_SSLVERSION_TLSv1</dt>

@@ -16,22 +16,22 @@ description: "pdnssec – PowerDNSSEC command and control"
 <h2>OPTIONS</h2>
 <p> A summary of options is included below.</p>
 <dl>
-<dt><code>-h [ &#8211;help ]</code></dt>
+<dt><code>-h [ --help ]</code></dt>
 <dd>
  Show summary of options.</dd>
-<dt><code>-v [ &#8211;verbose ]</code></dt>
+<dt><code>-v [ --verbose ]</code></dt>
 <dd>
  Be more verbose.</dd>
-<dt><code>&#8211;force</code></dt>
+<dt><code>--force</code></dt>
 <dd>
  force an action</dd>
-<dt><code>&#8211;config-name arg</code></dt>
+<dt><code>--config-name arg</code></dt>
 <dd>
  Virtual configuration name</dd>
-<dt><code>&#8211;config-dir arg (=/etc/powerdns)</code></dt>
+<dt><code>--config-dir arg (=/etc/powerdns)</code></dt>
 <dd>
  Location of pdns.conf</dd>
-<dt><code>&#8211;commands arg</code></dt>
+<dt><code>--commands arg</code></dt>
 <dd>
  Commands given as an argument</dd></dl>
 <h2>COMMANDS</h2>

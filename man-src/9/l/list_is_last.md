@@ -4,6 +4,7 @@ name: "list_is_last"
 section: "9"
 letter: "l"
 url: "/docs/linux/man/9-list_is_last/"
+description: "list_is_last - tests whether list is the last entry in list head"
 ---
 
 list_is_last - tests whether <i>list</i> is the last entry in list <i>head</i>
@@ -15,7 +16,7 @@ list_is_last - tests whether <i>list</i> is the last entry in list <i>head</i>
 <h2>Arguments</h2>
 
 <i>list</i>
-<dl><dd></dd><dd>the entry to test</dd></dl>
+<dl><dd>the entry to test</dd></dl>
  
 
  <i>head</i>

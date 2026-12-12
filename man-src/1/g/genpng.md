@@ -10,12 +10,11 @@ description: "genpng – Generate an overview image from a source file"
 
 <p> genpng &#8211; Generate an overview image from a source file</p>
 <h2>SYNOPSIS</h2>
-<p> <code>genpng</code> [<code>-h</code>|<code>&#8211;help</code>] [<code>-v</code>|<code>&#8211;version</code>]</p>
+<p> <code>genpng</code> [<code>-h</code>|<code>--help</code>] [<code>-v</code>|<code>--version</code>]</p>
 <dl>
-<dt>
-</dt><dd>
- [<code>-t</code>|<code>&#8211;tab-size</code> <i>tabsize</i>] [<code>-w</code>|<code>&#8211;width</code> <i>width</i>]<br/>
- [<code>-o</code>|<code>&#8211;output-filename</code> <i>output-filename</i>]<br/>
+<dd>
+ [<code>-t</code>|<code>--tab-size</code> <i>tabsize</i>] [<code>-w</code>|<code>--width</code> <i>width</i>]<br/>
+ [<code>-o</code>|<code>--output-filename</code> <i>output-filename</i>]<br/>
  <i>source-file</i></dd></dl>
 <h2>DESCRIPTION</h2>
 <p> <code>genpng</code> creates an overview image for a given source code file of either plain text or .gcov file format. </p>
@@ -23,33 +22,28 @@ description: "genpng – Generate an overview image from a source file"
 <p> Note also that <code>genpng</code> is called from within <code>genhtml</code> so that there is usually no need to call it directly. </p>
 <h2>OPTIONS</h2>
 <p> <code>-h</code><br/>
- <code>&#8211;help</code></p>
+ <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Print a short help text, then exit.</dd></dl>
+<dd> Print a short help text, then exit.</dd></dl>
 <p> <code>-v</code><br/>
- <code>&#8211;version</code></p>
+ <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print version number, then exit.</dd></dl>
+<dd> Print version number, then exit.</dd></dl>
 <p> <code>-t </code><i>tab-size</i><br/>
- <code>&#8211;tab-size </code><i>tab-size</i></p>
+ <code>--tab-size </code><i>tab-size</i></p>
 <dl>
-<dt>
-</dt><dd> Use <i>tab-size</i> spaces in place of tab. </dd>
+<dd> Use <i>tab-size</i> spaces in place of tab. </dd>
 <p> All occurrences of tabulator signs in the source code file will be replaced by the number of spaces defined by <i>tab-size</i> (default is 4).</dl>
 <p> <code>-w </code><i>width</i><br/>
- <code>&#8211;width </code><i>width</i></p>
+ <code>--width </code><i>width</i></p>
 <dl>
-<dt>
-</dt><dd> Set width of output image to <i>width</i> pixel. </dd>
+<dd> Set width of output image to <i>width</i> pixel. </dd>
 <p> The resulting image will be exactly <i>width</i> pixel wide (default is 80). </p>
 <p> Note that source code lines which are longer than <i>width</i> will be truncated.</dl>
 <p> <code>-o </code><i>filename</i><br/>
- <code>&#8211;output-filename </code><i>filename</i></p>
+ <code>--output-filename </code><i>filename</i></p>
 <dl>
-<dt>
-</dt><dd> Write image to <i>filename</i>. </dd>
+<dd> Write image to <i>filename</i>. </dd>
 <p> Specify a name for the resulting image file (default is <i>source-file</i>.png).</dl>
 <h2>AUTHOR</h2>
 <p> Peter Oberparleiter &lt;Peter.Oberparleiter [at] de.ibm.com&gt; </p>

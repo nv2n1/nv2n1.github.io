@@ -4,6 +4,7 @@ name: "ncl_dpdraw"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dpdraw/"
+description: "DPDRAW - Used to draw a curve when fractional coordinates are available and no smoothing is to be done."
 ---
 
 DPDRAW - Used to draw a curve when fractional coordinates are available and no smoothing is to be done. 

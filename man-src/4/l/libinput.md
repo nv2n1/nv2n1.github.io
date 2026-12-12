@@ -13,7 +13,7 @@ description: "libinput – libinput-based X.Org input driver"
 <code> Identifier &#34;</code><i>devname</i><code>&#34;</code>
 <code> Driver &#34;libinput&#34;</code>
 <code> Option &#34;Device&#34; &#34;</code><i>devpath</i><code>&#34;</code>
-&nbsp;<wbr>&nbsp;...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Note</h2>
 <p>This is the man page for the X input driver. If you are looking for the library documentation, go to <code><a rel="nofollow" href="http://wayland.freedesktop.org/libinput/doc/">http://wayland.freedesktop.org/libinput/doc/</a></code></p>
@@ -143,20 +143,20 @@ description: "libinput – libinput-based X.Org input driver"
 <p> If in &quot;pairs&quot; mode, each button can be assigned a target locking button. On button click, the target lock button is held logically down until the next click of the same button. The button events themselves are discarded and only the target button events are sent.</p>
 <dl>
 <dt>This feature is provided by this driver, not by libinput.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Tablet Tool Pressurecurve</h2>
 <p>The pressure curve affects how stylus pressure is reported. By default, the hardware pressure is reported as-is. By setting a pressure curve, the feel of the stylus can be adjusted to be more like e.g. a pencil or a brush. </p>
 <p> The pressure curve is a cubic Bezier curve, drawn within a normalized range of 0.0 to 1.0 between the four points provided. This normalized range is applied to the tablet&#8217;s pressure input so that the highest pressure maps to 1.0. The points must have increasing x coordinates, if x0 is larger than 0.0 all pressure values lower than x0 are equivalent to y0. If x3 is less than 1.0, all pressure values higher than x3 are equivalent to y3. </p>
 <p> The input for a linear curve (default) is &quot;0.0/0.0 0.0/0.0 1.0/1.0 1.0/1.0&quot;; a slightly depressed curve (firmer) might be &quot;0.0/0.0 0.05/0.0 1.0/0.95 1.0/1.0&quot;; a slightly raised curve (softer) might be &quot;0.0/0.0 0.0/0.05 0.95/1.0 1.0/1.0&quot;.</p>
 <dl>
 <dt>This feature is provided by this driver, not by libinput.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Tablet Tool Area Ratio</h2>
 <p>By default, a tablet tool can access the whole sensor area and the tablet area is mapped to the available screen area. For external tablets like the Wacom Intuos series, the height:width ratio of the tablet may be different to that of the monitor, causing the skew of input data. </p>
 <p> To avoid this skew of input data, an area ratio may be set to match the ratio of the screen device. For example, a ratio of 4:3 will reduce the available area of the tablet to the largest available area with a ratio of 4:3. Events within this area will scale to the tablet&#8217;s announced axis range, the area ratio is thus transparent to the X server. Any events outside this area will send events equal to the maximum value of that axis. The area always starts at the device&#8217;s origin in it&#8217;s current rotation, i.e. it takes left-handed-ness into account.</p>
 <dl>
 <dt>This feature is provided by this driver, not by libinput.</dt>
-<dd></dd></dl>
+</dl>
 <h2>Scroll Pixel Distance</h2>
 <p>The X server does not support per-pixel scrolling but it does support smooth scrolling. All scroll events however are based around a logical unit of scrolling (traditionally corresponding to a wheel click). It is thus not possible to scroll by 10 pixels, but it is possible for a driver to scroll by 1/10th of a logical wheel click. </p>
 <p> libinput provides scroll data in pixels. The <code>ScrollPixelDistance</code> option defines the amount of movement equivalent to one wheel click. For example, a value of 50 means the user has to move a finger by 50 pixels to generate one logical click event and each pixel is 1/50th of a wheel click.</p>

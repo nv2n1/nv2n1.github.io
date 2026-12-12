@@ -21,7 +21,7 @@ int sd_watchdog_enabled(int unset_environment, uint64_t *usec);</code></pre>
 <h2>Return Value</h2>
 <p>On failure, this call returns a negative errno-style error code. If the service manager expects watchdog keep-alive notification messages to be sent, &gt; 0 is returned, otherwise 0 is returned. Only if the return value is &gt; 0, the <i>usec</i> parameter is valid after the call.</p>
 <h2>Notes</h2>
-<p>These APIs are implemented as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<wbr><code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file. </p>
+<p>These APIs are implemented as a shared library, which can be compiled and linked to with the <code>libsystemd</code>&nbsp;<code><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></code>(1) file. </p>
 <p> Internally, this functions parses the <i>$WATCHDOG_PID</i> and <i>$WATCHDOG_USEC</i> environment variable. The call will ignore these variables if <i>$WATCHDOG_PID</i> does not contain the PID of the current process, under the assumption that in that case, the variables were set for a different process further up the process tree.</p>
 <h2>Environment</h2>
 <p><i>$WATCHDOG_PID</i></p>

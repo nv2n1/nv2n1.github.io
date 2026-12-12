@@ -4,6 +4,7 @@ name: "snd_soc_jack_get_type"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_jack_get_type/"
+description: "snd_soc_jack_get_type - Based on the mic bias value, this function returns the type of jack from the zones declared in the jack type"
 ---
 
 snd_soc_jack_get_type - Based on the mic bias value, this function returns the type of jack from the zones declared in the jack type
@@ -15,7 +16,7 @@ snd_soc_jack_get_type - Based on the mic bias value, this function returns the t
 <h2>Arguments</h2>
 
 <i>jack</i>
-<dl><dd></dd><dd>ASoC jack</dd></dl>
+<dl><dd>ASoC jack</dd></dl>
  
 
  <i>micbias_voltage</i>

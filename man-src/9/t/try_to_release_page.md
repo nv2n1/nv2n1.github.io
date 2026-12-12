@@ -4,6 +4,7 @@ name: "try_to_release_page"
 section: "9"
 letter: "t"
 url: "/docs/linux/man/9-try_to_release_page/"
+description: "try_to_release_page - release old fs-specific metadata on a page"
 ---
 
 try_to_release_page - release old fs-specific metadata on a page
@@ -15,7 +16,7 @@ try_to_release_page - release old fs-specific metadata on a page
 <h2>Arguments</h2>
 
 <i>page</i>
-<dl><dd></dd><dd>the page which the kernel is trying to free</dd></dl>
+<dl><dd>the page which the kernel is trying to free</dd></dl>
  
 
  <i>gfp_mask</i>

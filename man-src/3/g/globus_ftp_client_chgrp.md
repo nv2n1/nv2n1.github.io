@@ -5,6 +5,7 @@ name: "globus_ftp_client_chgrp"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_ftp_client_chgrp/"
+description: "FTP Operations - Typedefs typedef void(* globus_ftp_client_complete_callback_t )(void *user_arg, globus_ftp_client_handle_t *handle, globus_object_t *error)..."
 ---
 
 FTP Operations - 
@@ -227,8 +228,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>user_arg</i> The user_arg parameter passed to the operation. 
+<dd> <i>user_arg</i> The user_arg parameter passed to the operation. 
  <i>handle</i> The handle on which the operation was done. 
  <i>error</i> A Globus error object indicating any problem which occurred, or GLOBUS_SUCCESS, if the operation completed successfully.</dd></dl>
  
@@ -247,8 +247,7 @@ FTP Operations -
 
  <b>See Also:</b>
 <dl>
-<dt>
-</dt><dd> <b>globus_ftp_client_feat</b>, <b>globus_ftp_client_features_init</b>, <b>globus_ftp_client_features_destroy</b></dd></dl>
+<dd> <b>globus_ftp_client_feat</b>, <b>globus_ftp_client_features_init</b>, <b>globus_ftp_client_features_destroy</b></dd></dl>
  
 
  
@@ -277,8 +276,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> Handle which to abort.</dd></dl>
+<dd> <i>u_handle</i> Handle which to abort.</dd></dl>
  
 
  
@@ -293,8 +291,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the change operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the change operation. 
  <i>url</i> The URL of the file to modify group membership. 
  <i>group</i> The group name or numeric identifier for the group that the file should become a member of. 
  <i>attr</i> Attributes for this operation. 
@@ -304,8 +301,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> handle is GLOBUS_NULL
@@ -336,8 +332,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the move operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the move operation. 
  <i>url</i> The URL of the file to modify permissions. 
  <i>mode</i> The integer file mode to change to. Be sure that the integer is in the proper base, i.e. 0777 (octal) vs 777 (decimal). 
  <i>attr</i> Attributes for this operation. 
@@ -347,8 +342,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> handle is GLOBUS_NULL
@@ -379,8 +373,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
  <i>url</i> The URL to list. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this file transfer. 
  <i>cksm</i> A pointer to a buffer to be filled with the checksum of the file. On error the buffer contents are undefined. 
@@ -393,8 +386,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> handle is GLOBUS_NULL
@@ -427,8 +419,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the cwd operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the cwd operation. 
  <i>url</i> The URL for the directory to cd into. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this operation. 
  <i>cwd_buffer</i> A pointer to a globus_byte_t * to be allocated and filled with the directory name returned by the CWD, if it succeeds. Otherwise, the value pointed to by it is undefined. It is up the user to free this memory. 
@@ -439,8 +430,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> u_handle is GLOBUS_NULL
@@ -475,8 +465,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the delete operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the delete operation. 
  <i>url</i> The URL for the file to delete. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this file transfer. 
  <i>complete_callback</i> Callback to be invoked once the delete is completed. 
@@ -485,8 +474,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> u_handle is GLOBUS_NULL
@@ -515,8 +503,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the existence check operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the existence check operation. 
  <i>url</i> The URL of the directory or file to check. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes to use for this operation. 
  <i>complete_callback</i> Callback to be invoked once the existence operation is completed. 
@@ -525,8 +512,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> u_handle is GLOBUS_NULL
@@ -559,8 +545,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> An FTP Client handle to use for the get operation. 
+<dd> <i>handle</i> An FTP Client handle to use for the get operation. 
  <i>url</i> The URL to download. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this file transfer. 
  <i>restart</i> Pointer to a restart marker. 
@@ -571,8 +556,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> handle is GLOBUS_NULL
@@ -593,8 +577,7 @@ FTP Operations -
 
  <b>See Also:</b>
 <dl>
-<dt>
-</dt><dd> <b>globus_ftp_client_register_read()</b></dd></dl>
+<dd> <b>globus_ftp_client_register_read()</b></dd></dl>
  
 
  
@@ -611,8 +594,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> An FTP Client handle to use for the put operation. 
+<dd> <i>handle</i> An FTP Client handle to use for the put operation. 
  <i>url</i> The URL to store the data to. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this file transfer. 
  <i>restart</i> Pointer to a restart marker. 
@@ -623,8 +605,7 @@ FTP Operations -
 
  <b>See Also:</b>
 <dl>
-<dt>
-</dt><dd> <b>globus_ftp_client_register_write()</b></dd></dl>
+<dd> <b>globus_ftp_client_register_write()</b></dd></dl>
  
 
  
@@ -641,8 +622,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> An FTP Client handle to use for the get operation. 
+<dd> <i>handle</i> An FTP Client handle to use for the get operation. 
  <i>source_url</i> The URL to transfer. The URL may be an ftp or gsiftp URL. 
  <i>source_attr</i> Attributes for the souce URL. 
  <i>eret_alg_str</i> 
@@ -656,8 +636,7 @@ FTP Operations -
 
  <b>Note:</b>
 <dl>
-<dt>
-</dt><dd> The source_attr and dest_attr MUST be compatible. For example, the MODE and TYPE should match for both the source and destination.</dd></dl>
+<dd> The source_attr and dest_attr MUST be compatible. For example, the MODE and TYPE should match for both the source and destination.</dd></dl>
  
 
  
@@ -668,8 +647,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
  <i>url</i> The URL to list. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this file transfer. 
  <i>u_features</i> A pointer to a globus_ftp_client_features_t to be filled with the feature set supported by the server. 
@@ -679,8 +657,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> u_handle is GLOBUS_NULL
@@ -709,14 +686,12 @@ FTP Operations -
 
  <b>Note:</b>
 <dl>
-<dt>
-</dt><dd> Structure passed to this function must have been previously initialized by <b>globus_ftp_client_features_init()</b>.</dd></dl>
+<dd> Structure passed to this function must have been previously initialized by <b>globus_ftp_client_features_init()</b>.</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> GLOBUS_SUCCESS on success, otherwise error.</dd></dl>
+<dd> GLOBUS_SUCCESS on success, otherwise error.</dd></dl>
  
 
  
@@ -727,14 +702,12 @@ FTP Operations -
 
  <b>Note:</b>
 <dl>
-<dt>
-</dt><dd> Structure initialized by this function must be destroyed using <b>globus_ftp_client_features_destroy()</b></dd></dl>
+<dd> Structure initialized by this function must be destroyed using <b>globus_ftp_client_features_destroy()</b></dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> GLOBUS_SUCCESS on success, otherwise error.</dd></dl>
+<dd> GLOBUS_SUCCESS on success, otherwise error.</dd></dl>
  
 
  
@@ -749,8 +722,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> An FTP Client handle to use for the get operation. 
+<dd> <i>handle</i> An FTP Client handle to use for the get operation. 
  <i>url</i> The URL to download. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this file transfer. 
  <i>restart</i> Pointer to a restart marker. 
@@ -760,8 +732,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> handle is GLOBUS_NULL
@@ -782,8 +753,7 @@ FTP Operations -
 
  <b>See Also:</b>
 <dl>
-<dt>
-</dt><dd> <b>globus_ftp_client_register_read()</b></dd></dl>
+<dd> <b>globus_ftp_client_register_read()</b></dd></dl>
  
 
  
@@ -798,16 +768,14 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_features</i> list of features, as returned by <b>globus_ftp_client_feat()</b> 
+<dd> <i>u_features</i> list of features, as returned by <b>globus_ftp_client_feat()</b> 
  <i>answer</i> this variable will contain the answer 
  <i>feature</i> feature number, 0 &lt;= feature &lt; GLOBUS_FTP_CLIENT_FEATURE_MAX</dd></dl>
  
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> error when any of the parameters is null or badly initialized</dd></dl>
+<dd> error when any of the parameters is null or badly initialized</dd></dl>
  
 
  
@@ -822,8 +790,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
  <i>url</i> The URL to list. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this file transfer. 
  <i>complete_callback</i> Callback to be invoked once the 'list' is completed. 
@@ -832,8 +799,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> handle is GLOBUS_NULL
@@ -854,8 +820,7 @@ FTP Operations -
 
  <b>See Also:</b>
 <dl>
-<dt>
-</dt><dd> <b>globus_ftp_client_register_read()</b></dd></dl>
+<dd> <b>globus_ftp_client_register_read()</b></dd></dl>
  
 
  
@@ -870,8 +835,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
  <i>url</i> The URL to list. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this file transfer. 
  <i>complete_callback</i> Callback to be invoked once the 'list' is completed. 
@@ -880,8 +844,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> handle is GLOBUS_NULL
@@ -902,8 +865,7 @@ FTP Operations -
 
  <b>See Also:</b>
 <dl>
-<dt>
-</dt><dd> <b>globus_ftp_client_register_read()</b></dd></dl>
+<dd> <b>globus_ftp_client_register_read()</b></dd></dl>
  
 
  
@@ -918,8 +880,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the mkdir operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the mkdir operation. 
  <i>url</i> The URL for the directory to create. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this operation. 
  <i>complete_callback</i> Callback to be invoked once the mkdir is completed. 
@@ -928,8 +889,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> u_handle is GLOBUS_NULL
@@ -960,8 +920,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
  <i>url</i> The URL of a file or directory to list. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this file transfer. 
  <i>mlst_buffer</i> A pointer to a globus_byte_t * to be allocated and filled with the MLST fact string of the file, if it exists. Otherwise, the value pointed to by it is undefined. It is up to the user to free this memory. 
@@ -972,8 +931,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> handle is GLOBUS_NULL
@@ -1008,8 +966,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
  <i>url</i> The URL to list. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this file transfer. 
  <i>modification_time</i> A pointer to a globus_abstime_t to be filled with the modification time of the file, if it exists. Otherwise, the value pointed to by it is undefined. 
@@ -1019,8 +976,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> handle is GLOBUS_NULL
@@ -1053,8 +1009,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the move operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the move operation. 
  <i>source_url</i> The URL for the file to move. 
  <i>dest_url</i> The URL for the target of the move. The host:port part of this URL is ignored. 
  <i>attr</i> Attributes for this operation. 
@@ -1064,8 +1019,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> handle is GLOBUS_NULL
@@ -1096,8 +1050,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> An FTP Client handle to use for the get operation. 
+<dd> <i>handle</i> An FTP Client handle to use for the get operation. 
  <i>url</i> The URL to download. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this file transfer. 
  <i>restart</i> Pointer to a restart marker. 
@@ -1109,8 +1062,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> handle is GLOBUS_NULL
@@ -1141,8 +1093,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> An FTP Client handle to use for the put operation. 
+<dd> <i>handle</i> An FTP Client handle to use for the put operation. 
  <i>url</i> The URL to store the data to. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this file transfer. 
  <i>restart</i> Pointer to a restart marker. 
@@ -1154,8 +1105,7 @@ FTP Operations -
 
  <b>See Also:</b>
 <dl>
-<dt>
-</dt><dd> <b>globus_ftp_client_register_write()</b></dd></dl>
+<dd> <b>globus_ftp_client_register_write()</b></dd></dl>
  
 
  
@@ -1170,8 +1120,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> An FTP Client handle to use for the get operation. 
+<dd> <i>handle</i> An FTP Client handle to use for the get operation. 
  <i>source_url</i> The URL to transfer. The URL may be an ftp or gsiftp URL. 
  <i>source_attr</i> Attributes for the souce URL. 
  <i>dest_url</i> The destination URL for the transfer. The URL may be an ftp or gsiftp URL. 
@@ -1185,8 +1134,7 @@ FTP Operations -
 
  <b>Note:</b>
 <dl>
-<dt>
-</dt><dd> The source_attr and dest_attr MUST be compatible. For example, the MODE and TYPE should match for both the source and destination.</dd></dl>
+<dd> The source_attr and dest_attr MUST be compatible. For example, the MODE and TYPE should match for both the source and destination.</dd></dl>
  
 
  
@@ -1201,8 +1149,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> An FTP Client handle to use for the put operation. 
+<dd> <i>handle</i> An FTP Client handle to use for the put operation. 
  <i>url</i> The URL to store the data to. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this file transfer. 
  <i>restart</i> Pointer to a restart marker. 
@@ -1212,8 +1159,7 @@ FTP Operations -
 
  <b>See Also:</b>
 <dl>
-<dt>
-</dt><dd> <b>globus_ftp_client_register_write()</b></dd></dl>
+<dd> <b>globus_ftp_client_register_write()</b></dd></dl>
  
 
  
@@ -1228,8 +1174,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
  <i>url</i> The URL to list. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this file transfer. 
  <i>complete_callback</i> Callback to be invoked once the 'list' is completed. 
@@ -1238,8 +1183,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> handle is GLOBUS_NULL
@@ -1260,8 +1204,7 @@ FTP Operations -
 
  <b>See Also:</b>
 <dl>
-<dt>
-</dt><dd> <b>globus_ftp_client_register_read()</b></dd></dl>
+<dd> <b>globus_ftp_client_register_read()</b></dd></dl>
  
 
  
@@ -1276,8 +1219,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the rmdir operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the rmdir operation. 
  <i>url</i> The URL for the directory to create. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this operation. 
  <i>complete_callback</i> Callback to be invoked once the rmdir is completed. 
@@ -1286,8 +1228,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> u_handle is GLOBUS_NULL
@@ -1318,14 +1259,12 @@ FTP Operations -
 
  <b>Note:</b>
 <dl>
-<dt>
-</dt><dd> In ASCII mode, the size will be the size of the file after conversion to ASCII mode. The actual amount of data which is returned in the data callbacks may be less than this amount.</dd></dl>
+<dd> In ASCII mode, the size will be the size of the file after conversion to ASCII mode. The actual amount of data which is returned in the data callbacks may be less than this amount.</dd></dl>
  
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
  <i>url</i> The URL to list. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this file transfer. 
  <i>size</i> A pointer to a globus_off_t to be filled with the total size of the file, if it exists. Otherwise, the value pointed to by it is undefined. 
@@ -1335,8 +1274,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> handle is GLOBUS_NULL
@@ -1369,8 +1307,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
  <i>url</i> The URL of a file or directory to list. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this file transfer. 
  <i>stat_buffer</i> A pointer to a globus_byte_t * to be allocated and filled with the STAT listing of the file, if it exists. Otherwise, the value pointed to by it is undefined. It is up to the user to free this memory. 
@@ -1381,8 +1318,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> handle is GLOBUS_NULL
@@ -1417,8 +1353,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the move operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the move operation. 
  <i>source_url</i> The URL for the symbolic link to create. 
  <i>link_url</i> The URL for the target of the link. The host:port part of this URL is ignored. 
  <i>attr</i> Attributes for this operation. 
@@ -1428,8 +1363,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> handle is GLOBUS_NULL
@@ -1460,8 +1394,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>handle</i> An FTP Client handle to use for the get operation. 
+<dd> <i>handle</i> An FTP Client handle to use for the get operation. 
  <i>source_url</i> The URL to transfer. The URL may be an ftp or gsiftp URL. 
  <i>source_attr</i> Attributes for the souce URL. 
  <i>dest_url</i> The destination URL for the transfer. The URL may be an ftp or gsiftp URL. 
@@ -1473,8 +1406,7 @@ FTP Operations -
 
  <b>Note:</b>
 <dl>
-<dt>
-</dt><dd> The source_attr and dest_attr MUST be compatible. For example, the MODE and TYPE should match for both the source and destination.</dd></dl>
+<dd> The source_attr and dest_attr MUST be compatible. For example, the MODE and TYPE should match for both the source and destination.</dd></dl>
  
 
  
@@ -1489,8 +1421,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the change operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the change operation. 
  <i>url</i> The URL of the file to modify group membership. 
  <i>utime_time</i> The absolute time to which the file's modification time should be set. 
  <i>attr</i> Attributes for this operation. 
@@ -1500,8 +1431,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> handle is GLOBUS_NULL
@@ -1532,8 +1462,7 @@ FTP Operations -
 
  <b>Parameters:</b>
 <dl>
-<dt>
-</dt><dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
+<dd> <i>u_handle</i> An FTP Client handle to use for the list operation. 
  <i>url</i> The URL to list. The URL may be an ftp or gsiftp URL. 
  <i>attr</i> Attributes for this file transfer. 
  <i>complete_callback</i> Callback to be invoked once the 'list' is completed. 
@@ -1542,8 +1471,7 @@ FTP Operations -
 
  <b>Returns:</b>
 <dl>
-<dt>
-</dt><dd> This function returns an error when any of these conditions are true:
+<dd> This function returns an error when any of these conditions are true:
 </dd><dl>
 <dt>&bull;
 </dt><dd> handle is GLOBUS_NULL
@@ -1564,8 +1492,7 @@ FTP Operations -
 
  <b>See Also:</b>
 <dl>
-<dt>
-</dt><dd> <b>globus_ftp_client_register_read()</b></dd></dl>
+<dd> <b>globus_ftp_client_register_read()</b></dd></dl>
  
 
  
@@ -1579,12 +1506,6 @@ FTP Operations -
 
 
 <dt><a HREF="#lbBE">Enumeration Type Documentation</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBH">Function Documentation</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbCP">Author</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbBH">Function Documentation</a>
+</dt><dt><a HREF="#lbCP">Author</a>
+</dt></dl>

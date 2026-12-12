@@ -4,6 +4,7 @@ name: "ncl_gqln"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_gqln/"
+description: "GQLN (Inquire line type) - retrieves the current setting for linetype."
 ---
 
 GQLN (Inquire line type) - retrieves the current setting for linetype.
@@ -15,7 +16,7 @@ GQLN (Inquire line type) - retrieves the current setting for linetype.
 </dt><dd>(Integer, Output) - If the inquired value cannot be returned correctly, a non-zero error indicator is returned in ERRIND, otherwise a zero is returned. Consult &quot;User's Guide for NCAR GKS-0A Graphics&quot; for a description of the meaning of the error indicators.
 </dd><dt>LTYPE
 </dt><dd>(Integer, Output) - Returns the current value for the line type as set by default or by a call to GSLN.
-</dd><dl COMPACT><dd></dd><dl COMPACT><dt>1
+</dd><dl COMPACT><dl COMPACT><dt>1
 </dt><dd>Solid
 </dd><dt>2
 </dt><dd>Dashed

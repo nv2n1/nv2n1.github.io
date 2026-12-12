@@ -36,64 +36,58 @@ description: "redis-cli – Redis client"
 <dd> Multi-bulk delimiter in for raw formatting (default: .</dd>
 <dt><code>-c</code></dt>
 <dd> Enable cluster mode (follow -ASK and -MOVED redirections).</dd>
-<dt><code>&#8211;raw</code></dt>
+<dt><code>--raw</code></dt>
 <dd> Use raw formatting for replies (default when STDOUT is not a tty).</dd>
-<dt><code>&#8211;no-raw</code></dt>
+<dt><code>--no-raw</code></dt>
 <dd> Force formatted output even when STDOUT is not a tty.</dd>
-<dt><code>&#8211;csv</code></dt>
+<dt><code>--csv</code></dt>
 <dd> Output in CSV format.</dd>
-<dt><code>&#8211;stat</code></dt>
+<dt><code>--stat</code></dt>
 <dd> Print rolling stats about server: mem, clients, &#8230;</dd>
-<dt><code>&#8211;latency</code></dt>
+<dt><code>--latency</code></dt>
 <dd> Enter a special mode continuously sampling latency.</dd>
-<dt><code>&#8211;latency-history</code></dt>
+<dt><code>--latency-history</code></dt>
 <dd> Like &#8211;latency but tracking latency changes over time. Default time interval is 15 sec. Change it using -i.</dd>
-<dt><code>&#8211;latency-dist</code></dt>
+<dt><code>--latency-dist</code></dt>
 <dd> Shows latency as a spectrum, requires xterm 256 colors. Default time interval is 1 sec. Change it using -i.</dd>
-<dt><code>&#8211;lru-test</code></dt>
+<dt><code>--lru-test</code></dt>
 <dd> Simulate a cache workload with an 80-20 distribution.</dd>
-<dt><code>&#8211;slave</code></dt>
+<dt><code>--slave</code></dt>
 <dd> Simulate a slave showing commands received from the master.</dd>
-<dt><code>&#8211;rdb </code><i>filename</i></dt>
+<dt><code>--rdb </code><i>filename</i></dt>
 <dd> Transfer an RDB dump from remote server to local file.</dd>
-<dt><code>&#8211;pipe</code></dt>
+<dt><code>--pipe</code></dt>
 <dd> Transfer raw Redis protocol from stdin to server.</dd>
-<dt><code>&#8211;pipe-timeout </code><i>n</i></dt>
+<dt><code>--pipe-timeout </code><i>n</i></dt>
 <dd> In &#8211;pipe mode, abort with error if after sending all data. no reply is received within <i>n</i> seconds. Default timeout: 30. Use 0 to wait forever.</dd>
-<dt><code>&#8211;bigkeys</code></dt>
+<dt><code>--bigkeys</code></dt>
 <dd> Sample Redis keys looking for big keys.</dd>
-<dt><code>&#8211;scan</code></dt>
+<dt><code>--scan</code></dt>
 <dd> List all keys using the SCAN command.</dd>
-<dt><code>&#8211;pattern </code><i>pat</i></dt>
+<dt><code>--pattern </code><i>pat</i></dt>
 <dd> Useful with &#8211;scan to specify a SCAN pattern.</dd>
-<dt><code>&#8211;intrinsic-latency </code><i>sec</i></dt>
+<dt><code>--intrinsic-latency </code><i>sec</i></dt>
 <dd> Run a test to measure intrinsic system latency. The test will run for the specified amount of seconds.</dd>
-<dt><code>&#8211;eval </code><i>file</i></dt>
+<dt><code>--eval </code><i>file</i></dt>
 <dd> Send an EVAL command using the Lua script at <i>file</i>.</dd>
-<dt><code>&#8211;ldb</code></dt>
+<dt><code>--ldb</code></dt>
 <dd> Used with &#8211;eval enable the Redis Lua debugger.</dd>
-<dt><code>&#8211;ldb-sync-mode</code></dt>
+<dt><code>--ldb-sync-mode</code></dt>
 <dd> Like &#8211;ldb but uses the synchronous Lua debugger, in this mode the server is blocked and script changes are are not rolled back from the server memory.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Output this help and exit.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Output version and exit. </dd>
 </dl>
 <h2>EXAMPLES</h2>
 <dl>
 <dt>cat /etc/passwd | redis-cli -x set mypasswd</dt>
-<dd>
-</dd><dt>redis-cli get mypasswd</dt>
-<dd>
-</dd><dt>redis-cli -r 100 lpush mylist x</dt>
-<dd>
-</dd><dt>redis-cli -r 100 -i 1 info | grep used_memory_human:</dt>
-<dd>
-</dd><dt>redis-cli &#8211;eval myscript.lua key1 key2 , arg1 arg2 arg3</dt>
-<dd>
-</dd><dt>redis-cli &#8211;scan &#8211;pattern &#8216;*:12345*&#8217;</dt>
-<dd>
-</dd></dl>
+<dt>redis-cli get mypasswd</dt>
+<dt>redis-cli -r 100 lpush mylist x</dt>
+<dt>redis-cli -r 100 -i 1 info | grep used_memory_human:</dt>
+<dt>redis-cli &#8211;eval myscript.lua key1 key2 , arg1 arg2 arg3</dt>
+<dt>redis-cli &#8211;scan &#8211;pattern &#8216;*:12345*&#8217;</dt>
+</dl>
 <h2>BUGS</h2>
 <p> See: <code><a rel="nofollow" href="http://redis.io/support">http://redis.io/support</a></code> and <code><a rel="nofollow" href="https://github.com/antirez/redis/issues">https://github.com/antirez/redis/issues</a></code> </p>
 <h2>COPYRIGHT</h2>

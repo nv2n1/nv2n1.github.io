@@ -9,11 +9,11 @@ description: "ktutil – manage Kerberos keytabs"
 
 <p><code>ktutil</code> &#8211; manage Kerberos keytabs</p>
 <h2>Synopsis</h2>
-<p>[-<code>k </code><i>keytab | </i> &#8211;<code>-keytab= </code><i>keytab</i> ] [-<code>v | &#8211;verbose</code> ] [-<code>-version</code> ] [-<code>h | &#8211;help</code> ] <i>command</i> [<i>args</i> ]</p>
+<p>[-<code>k </code><i>keytab | </i> &#8211;<code>-keytab= </code><i>keytab</i> ] [-<code>v | --verbose</code> ] [-<code>-version</code> ] [-<code>h | --help</code> ] <i>command</i> [<i>args</i> ]</p>
 <h2>Description</h2>
 <p>is a program for managing keytabs. Supported options:</p>
 <dl>
-<dt><code>-v , &#8211;verbose</code></dt>
+<dt><code>-v , --verbose</code></dt>
 <dd>Verbose output.</dd></dl>
 <p> <i>command</i> can be one of the following:</p>
 <dl>

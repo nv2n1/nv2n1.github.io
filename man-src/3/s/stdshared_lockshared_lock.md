@@ -4,6 +4,7 @@ name: "stdshared_lockshared_lock"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdshared_lockshared_lock/"
+description: "std::shared_lock<Mutex>::~shared_lock - std::shared_lock<Mutex>::~shared_lock"
 ---
 
 std::shared_lock&lt;Mutex&gt;::~shared_lock - std::shared_lock&lt;Mutex&gt;::~shared_lock

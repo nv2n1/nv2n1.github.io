@@ -5,6 +5,7 @@ name: "gabbi"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gabbi/"
+description: "gabbi - Gabbi Documentation Gabbi tests are expressed in YAML as a series of HTTP requests with their expected response: tests: - name: retrieve root GET: /..."
 ---
 
 gabbi - Gabbi Documentation 
@@ -849,18 +850,15 @@ tests:
 </dt><dd> Assert the iterable contains expected or print some output. 
  If the output is long, it is limited by either GABBI_MAX_CHARS_OUTPUT in the environment or the MAX_CHARS_OUTPUT constant.
 </dd><dt><b>base_test = {'status': '200', 'xfail': False, 'redirects': False, 'verbose': False, 'query_parameters': {}, 'url': '', 'skip': '', 'name': '', 'ssl': False, 'request_headers': {}, 'poll': {}, 'data': '', 'method': 'GET', 'desc': ''}</b>
-</dt><dd>
-</dd><dt><b>get_content_handler(content_type)</b>
+</dt><dt><b>get_content_handler(content_type)</b>
 </dt><dd> Determine the content handler for this media type.
 </dd><dt><b>replace_template(message)</b>
 </dt><dd> Replace magic strings in message.
 </dd><dt><b>run(result=None)</b>
 </dt><dd> Store the current result handler on this test.
 </dd><dt><b>setUp()</b>
-</dt><dd>
-</dd><dt><b>tearDown()</b>
-</dt><dd>
-</dd><dt><b>test_request()</b>
+</dt><dt><b>tearDown()</b>
+</dt><dt><b>test_request()</b>
 </dt><dd> Run this request if it has not yet run. 
  If there is a prior test in the sequence, run it first.
 </dd><dt><b>gabbi.case.potentialFailure(func)</b>
@@ -884,8 +882,7 @@ tests:
 </dt><dd> Read YAML files from a directory to create tests. 
  Each YAML file represents an ordered sequence of HTTP requests.
 </dd><dt><b>Parameters</b>
-</dt><dd>
-</dd><dt>&bull;
+</dt><dt>&bull;
 </dt><dd> <b>path</b> -- The directory where yaml files are located.
 </dd><dt>&bull;
 </dt><dd> <b>loader</b> -- The TestLoader.
@@ -931,8 +928,7 @@ tests:
 </dt><dd> Bases: <b>type</b> 
  Metaclass to munge a dynamically created test.
 </dd><dt><b>required_attributes = {'has_run': False}</b>
-</dt><dd>
-</dd><dt><b>class gabbi.suitemaker.TestMaker(test_base_name, test_defaults, test_directory, fixture_classes, loader, host, port, intercept, prefix, response_handlers, content_handlers, test_loader_name=None, inner_fixtures=None)</b>
+</dt><dt><b>class gabbi.suitemaker.TestMaker(test_base_name, test_defaults, test_directory, fixture_classes, loader, host, port, intercept, prefix, response_handlers, content_handlers, test_loader_name=None, inner_fixtures=None)</b>
 </dt><dd> Bases: <b>object</b> 
  A class for encapsulating test invariants. 
  All of the tests in a single gabbi file have invariants which are provided when creating each HTTPTestCase. It is not useful to pass these around when making each test case. So they are wrapped in this class which then has make_one_test called multiple times to generate all the tests in the suite.
@@ -943,8 +939,7 @@ tests:
 </dt><dd> Generate a GabbiSuite from a dict represent a list of tests. 
  The dict takes the form:
 </dd><dt><b>Parameters</b>
-</dt><dd>
-</dd><dt>&bull;
+</dt><dt>&bull;
 </dt><dd> <b>fixtures</b> -- An optional list of fixture classes that this suite can use.
 </dd><dt>&bull;
 </dt><dd> <b>defaults</b> -- An optional dictionary of default values to be used in each test.
@@ -975,8 +970,7 @@ tests:
 </dt><dd> Bases: <b>gabbi.fixture.GabbiFixture</b> 
  A fixture that skips all the tests in the current suite.
 </dd><dt><b>start_fixture()</b>
-</dt><dd>
-</dd><dt><b>gabbi.fixture.nest(*args, **kwds)</b>
+</dt><dt><b>gabbi.fixture.nest(*args, **kwds)</b>
 </dt><dd> Nest a series of fixtures. 
  This is duplicated from <b>nested</b> in the stdlib, which has been deprecated because of issues with how exceptions are difficult to handle during <b>__init__</b>. Gabbi needs to nest an unknown number of fixtures dynamically, so the <b>with</b> syntax that replaces <b>nested</b> will not work.</dd></dl>
 
@@ -1018,9 +1012,8 @@ tests:
 </dd><dt><b>preprocess(test)</b>
 </dt><dd> Do any pre-single-test preprocessing.
 </dd><dt><b>test_key_suffix = ''</b>
-</dt><dd>
-</dd><dt><b>test_key_value = []</b>
-</dt><dd></dd></dl>
+</dt><dt><b>test_key_value = []</b>
+</dt></dl>
 
 <h3><b>handlers.core</b> Module</h3>
 
@@ -1032,31 +1025,23 @@ tests:
 </dt><dd> Bases: <b>gabbi.handlers.base.ResponseHandler</b> 
  Test that listed headers are not in the response.
 </dd><dt><b>action(test, forbidden, value=None)</b>
-</dt><dd>
-</dd><dt><b>test_key_suffix = 'forbidden_headers'</b>
-</dt><dd>
-</dd><dt><b>test_key_value = []</b>
-</dt><dd>
-</dd><dt><b>class gabbi.handlers.core.HeadersResponseHandler</b>
+</dt><dt><b>test_key_suffix = 'forbidden_headers'</b>
+</dt><dt><b>test_key_value = []</b>
+</dt><dt><b>class gabbi.handlers.core.HeadersResponseHandler</b>
 </dt><dd> Bases: <b>gabbi.handlers.base.ResponseHandler</b> 
  Compare expected headers with actual headers. 
  If a header value is wrapped in <b>/</b> it is treated as a raw regular expression. 
  Headers values are always treated as strings.
 </dd><dt><b>action(test, header, value=None)</b>
-</dt><dd>
-</dd><dt><b>test_key_suffix = 'headers'</b>
-</dt><dd>
-</dd><dt><b>test_key_value = {}</b>
-</dt><dd>
-</dd><dt><b>class gabbi.handlers.core.StringResponseHandler</b>
+</dt><dt><b>test_key_suffix = 'headers'</b>
+</dt><dt><b>test_key_value = {}</b>
+</dt><dt><b>class gabbi.handlers.core.StringResponseHandler</b>
 </dt><dd> Bases: <b>gabbi.handlers.base.ResponseHandler</b> 
  Test for matching strings in the the response body.
 </dd><dt><b>action(test, expected, value=None)</b>
-</dt><dd>
-</dd><dt><b>test_key_suffix = 'strings'</b>
-</dt><dd>
-</dd><dt><b>test_key_value = []</b>
-</dt><dd></dd></dl>
+</dt><dt><b>test_key_suffix = 'strings'</b>
+</dt><dt><b>test_key_value = []</b>
+</dt></dl>
 
 <h3><b>handlers.jsonhandler</b> Module</h3>
 
@@ -1076,22 +1061,17 @@ tests:
 </dd><dt>&bull;
 </dt><dd> JSONPaths in $RESPONSE substitutions are supported.
 </dd><dt><b>static accepts(content_type)</b>
-</dt><dd>
-</dd><dt><b>action(test, path, value=None)</b>
+</dt><dt><b>action(test, path, value=None)</b>
 </dt><dd> Test json_paths against json data.
 </dd><dt><b>static dumps(data, pretty=False)</b>
-</dt><dd>
-</dd><dt><b>static extract_json_path_value(data, path)</b>
+</dt><dt><b>static extract_json_path_value(data, path)</b>
 </dt><dd> Extract the value at JSON Path path from the data. 
  The input data is a Python datastructure, not a JSON string.
 </dd><dt><b>static loads(data)</b>
-</dt><dd>
-</dd><dt><b>classmethod replacer(response_data, match)</b>
-</dt><dd>
-</dd><dt><b>test_key_suffix = 'json_paths'</b>
-</dt><dd>
-</dd><dt><b>test_key_value = {}</b>
-</dt><dd></dd></dl>
+</dt><dt><b>classmethod replacer(response_data, match)</b>
+</dt><dt><b>test_key_suffix = 'json_paths'</b>
+</dt><dt><b>test_key_value = {}</b>
+</dt></dl>
 
 <h2>SUITE MODULE</h2>
 
@@ -1125,8 +1105,7 @@ tests:
 <dt><b>gabbi.runner.extract_file_paths(argv)</b>
 </dt><dd> Extract command-line arguments following the <i>--</i> end-of-options delimiter, if any.
 </dd><dt><b>gabbi.runner.initialize_handlers(response_handlers)</b>
-</dt><dd>
-</dd><dt><b>gabbi.runner.load_response_handlers(import_path)</b>
+</dt><dt><b>gabbi.runner.load_response_handlers(import_path)</b>
 </dt><dd> Load and return custom response handlers from the given Python package or module. 
  The import path references either a specific response handler class (&quot;package.module:class&quot;) or a module that contains one or more response handler classes (&quot;package.module&quot;). 
  For the latter, the module is expected to contain a <b>gabbi_response_handlers</b> object, which is either a list of response handler classes or a function returning such a list.
@@ -1179,24 +1158,15 @@ gabbi-run <a rel="nofollow" HREF="http://example.com">http://example.com</a> -- 
  A TextTestResult with simple but useful output. 
  If the output is a tty or GABBI_FORCE_COLOR is set in the environment, output will be colorized.
 </dd><dt><b>addError(test, err)</b>
-</dt><dd>
-</dd><dt><b>addExpectedFailure(test, err)</b>
-</dt><dd>
-</dd><dt><b>addFailure(test, err)</b>
-</dt><dd>
-</dd><dt><b>addSkip(test, reason)</b>
-</dt><dd>
-</dd><dt><b>addSuccess(test)</b>
-</dt><dd>
-</dd><dt><b>addUnexpectedSuccess(test)</b>
-</dt><dd>
-</dd><dt><b>getDescription(test)</b>
-</dt><dd>
-</dd><dt><b>printErrorList(flavor, errors)</b>
-</dt><dd>
-</dd><dt><b>startTest(test)</b>
-</dt><dd>
-</dd><dt><b>class gabbi.reporter.ConciseTestRunner(stream=&lt;open file '&lt;stderr&gt;', mode 'w' at 0x7f4c0e5a81e0&gt;, descriptions=True, verbosity=1, failfast=False, buffer=False, resultclass=None)</b>
+</dt><dt><b>addExpectedFailure(test, err)</b>
+</dt><dt><b>addFailure(test, err)</b>
+</dt><dt><b>addSkip(test, reason)</b>
+</dt><dt><b>addSuccess(test)</b>
+</dt><dt><b>addUnexpectedSuccess(test)</b>
+</dt><dt><b>getDescription(test)</b>
+</dt><dt><b>printErrorList(flavor, errors)</b>
+</dt><dt><b>startTest(test)</b>
+</dt><dt><b>class gabbi.reporter.ConciseTestRunner(stream=&lt;open file '&lt;stderr&gt;', mode 'w' at 0x7f4c0e5a81e0&gt;, descriptions=True, verbosity=1, failfast=False, buffer=False, resultclass=None)</b>
 </dt><dd> Bases: <b>unittest.runner.TextTestRunner</b> 
  A TextTestRunner that uses ConciseTestResult for reporting results.
 </dd><dt><b>resultclass</b>
@@ -1210,13 +1180,10 @@ gabbi-run <a rel="nofollow" HREF="http://example.com">http://example.com</a> -- 
 </dd><dt>&bull;
 </dt><dd> use pytest's skip and xfail methods
 </dd><dt><b>addError(test, err)</b>
-</dt><dd>
-</dd><dt><b>addExpectedFailure(test, err)</b>
-</dt><dd>
-</dd><dt><b>addFailure(test, err)</b>
-</dt><dd>
-</dd><dt><b>addSkip(test, reason)</b>
-</dt><dd></dd></dl>
+</dt><dt><b>addExpectedFailure(test, err)</b>
+</dt><dt><b>addFailure(test, err)</b>
+</dt><dt><b>addSkip(test, reason)</b>
+</dt></dl>
 
 <h2>UTILS MODULE</h2>
 
@@ -1268,8 +1235,7 @@ gabbi-run <a rel="nofollow" HREF="http://example.com">http://example.com</a> -- 
  A subclass of the urllib3.PoolManager to munge the data. 
  This transforms the response to look more like what httplib2 provided when it was used as the httpclient.
 </dd><dt><b>request(absolute_uri, method, body, headers, redirect)</b>
-</dt><dd>
-</dd><dt><b>class gabbi.httpclient.VerboseHttp(**kwargs)</b>
+</dt><dt><b>class gabbi.httpclient.VerboseHttp(**kwargs)</b>
 </dt><dd> Bases: <b>gabbi.httpclient.Http</b> 
  A subclass of Http that verbosely reports on activity. 
  If the output is a tty or <b>GABBI_FORCE_COLOR</b> is set in the environment, then output will be colorized according to <b>COLORMAP</b>. 
@@ -1285,14 +1251,10 @@ gabbi-run <a rel="nofollow" HREF="http://example.com">http://example.com</a> -- 
 </dt><dd> GABBI_STATUS_COLOR 
  to any of: BLACK RED GREEN YELLOW BLUE MAGENTA CYAN WHITE
 </dd><dt><b>COLORMAP = {'status': 'CYAN', 'caption': 'BLUE', 'request': 'CYAN', 'header': 'YELLOW'}</b>
-</dt><dd>
-</dd><dt><b>HEADER_BLACKLIST = ['status', 'reason']</b>
-</dt><dd>
-</dd><dt><b>REQUEST_PREFIX = '&gt;'</b>
-</dt><dd>
-</dd><dt><b>RESPONSE_PREFIX = '&lt;'</b>
-</dt><dd>
-</dd><dt><b>request(absolute_uri, method, body, headers, redirect)</b>
+</dt><dt><b>HEADER_BLACKLIST = ['status', 'reason']</b>
+</dt><dt><b>REQUEST_PREFIX = '&gt;'</b>
+</dt><dt><b>RESPONSE_PREFIX = '&lt;'</b>
+</dt><dt><b>request(absolute_uri, method, body, headers, redirect)</b>
 </dt><dd> Display request parameters before requesting.
 </dd><dt><b>gabbi.httpclient.get_http(verbose=False, caption='')</b>
 </dt><dd> Return an Http class for making requests.</dd></dl>
@@ -1345,100 +1307,47 @@ tests:
 
 
 <dt><a HREF="#lbAG">FIXTURES</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAH">RESPONSE HANDLERS</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAI">SUBSTITUTION</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAJ">DATA</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAK">UNITTEST STYLE LOADER</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAL">PYTEST</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAM">EXTENSIONS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbAO">1.27.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAP">1.26.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAQ">1.25.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAR">1.24.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAS">1.23.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAT">1.22.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAU">1.21.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAV">1.20.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAW">1.19.1</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAX">1.19.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAY">1.17.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbAZ">1.16.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBA">1.13.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBB">1.11.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBC">1.7.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBD">1.4.0 AND 1.5.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBE">1.3.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBF">1.2.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBG">1.1.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBH">1.0.0</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBI">GENERAL</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBK">WORKAROUNDS</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBM">TESTING STYLE</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBP">CASE MODULE</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBQ">DRIVER MODULE</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBR">SUITEMAKER MODULE</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBS">FIXTURE MODULE</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBT">HANDLERS MODULE</a>
-</dt><dd>
-
-
-</dd><dt><a HREF="#lbBX">SUITE MODULE</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBY">RUNNER MODULE</a>
-</dt><dd>
-</dd><dt><a HREF="#lbBZ">REPORTER MODULE</a>
-</dt><dd>
-</dd><dt><a HREF="#lbCA">UTILS MODULE</a>
-</dt><dd>
-</dd><dt><a HREF="#lbCB">EXCEPTION MODULE</a>
-</dt><dd>
-</dd><dt><a HREF="#lbCC">HTTPCLIENT MODULE</a>
-</dt><dd>
-</dd><dt><a HREF="#lbCD">JSON_PARSER MODULE</a>
-</dt><dd>
-</dd><dt><a HREF="#lbCE">PURPOSE</a>
-</dt><dd>
-</dd><dt><a HREF="#lbCF">AUTHOR</a>
-</dt><dd></dd></dl>
+</dt><dt><a HREF="#lbAH">RESPONSE HANDLERS</a>
+</dt><dt><a HREF="#lbAI">SUBSTITUTION</a>
+</dt><dt><a HREF="#lbAJ">DATA</a>
+</dt><dt><a HREF="#lbAK">UNITTEST STYLE LOADER</a>
+</dt><dt><a HREF="#lbAL">PYTEST</a>
+</dt><dt><a HREF="#lbAM">EXTENSIONS</a>
+</dt><dt><a HREF="#lbAO">1.27.0</a>
+</dt><dt><a HREF="#lbAP">1.26.0</a>
+</dt><dt><a HREF="#lbAQ">1.25.0</a>
+</dt><dt><a HREF="#lbAR">1.24.0</a>
+</dt><dt><a HREF="#lbAS">1.23.0</a>
+</dt><dt><a HREF="#lbAT">1.22.0</a>
+</dt><dt><a HREF="#lbAU">1.21.0</a>
+</dt><dt><a HREF="#lbAV">1.20.0</a>
+</dt><dt><a HREF="#lbAW">1.19.1</a>
+</dt><dt><a HREF="#lbAX">1.19.0</a>
+</dt><dt><a HREF="#lbAY">1.17.0</a>
+</dt><dt><a HREF="#lbAZ">1.16.0</a>
+</dt><dt><a HREF="#lbBA">1.13.0</a>
+</dt><dt><a HREF="#lbBB">1.11.0</a>
+</dt><dt><a HREF="#lbBC">1.7.0</a>
+</dt><dt><a HREF="#lbBD">1.4.0 AND 1.5.0</a>
+</dt><dt><a HREF="#lbBE">1.3.0</a>
+</dt><dt><a HREF="#lbBF">1.2.0</a>
+</dt><dt><a HREF="#lbBG">1.1.0</a>
+</dt><dt><a HREF="#lbBH">1.0.0</a>
+</dt><dt><a HREF="#lbBI">GENERAL</a>
+</dt><dt><a HREF="#lbBK">WORKAROUNDS</a>
+</dt><dt><a HREF="#lbBM">TESTING STYLE</a>
+</dt><dt><a HREF="#lbBP">CASE MODULE</a>
+</dt><dt><a HREF="#lbBQ">DRIVER MODULE</a>
+</dt><dt><a HREF="#lbBR">SUITEMAKER MODULE</a>
+</dt><dt><a HREF="#lbBS">FIXTURE MODULE</a>
+</dt><dt><a HREF="#lbBT">HANDLERS MODULE</a>
+</dt><dt><a HREF="#lbBX">SUITE MODULE</a>
+</dt><dt><a HREF="#lbBY">RUNNER MODULE</a>
+</dt><dt><a HREF="#lbBZ">REPORTER MODULE</a>
+</dt><dt><a HREF="#lbCA">UTILS MODULE</a>
+</dt><dt><a HREF="#lbCB">EXCEPTION MODULE</a>
+</dt><dt><a HREF="#lbCC">HTTPCLIENT MODULE</a>
+</dt><dt><a HREF="#lbCD">JSON_PARSER MODULE</a>
+</dt><dt><a HREF="#lbCE">PURPOSE</a>
+</dt><dt><a HREF="#lbCF">AUTHOR</a>
+</dt></dl>

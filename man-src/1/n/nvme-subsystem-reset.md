@@ -5,6 +5,7 @@ name: "nvme-subsystem-reset"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nvme-subsystem-reset/"
+description: "nvme-subsystem-reset - Reset the nvme subsystem."
 ---
 
 nvme-subsystem-reset - Reset the nvme subsystem. 
@@ -34,11 +35,9 @@ nvme-subsystem-reset - Reset the nvme subsystem.
  
 
 <dl>
-<dt>
-</dt><dd> &bull; Resets the subsystem. 
+<dd> &bull; Resets the subsystem. 
 </dd><dl>
-<dt>
-</dt><dd> <pre>
+<dd> <pre>
 # nvme subsystem-reset /dev/nvme0
 </pre></dd></dl>
 </dl>

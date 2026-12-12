@@ -23,13 +23,11 @@ maddress
 <dl>
 <dt><code>dev</code><i> NAME </i><code>(default)</code></dt>
 <dd>the device name.</dd>
-<dt><code>ip maddress add &#8211; add a multicast address</code></dt>
-<dd>
-</dd><dt><code>ip maddress delete &#8211; delete a multicast address</code></dt>
+<dt><code>ip maddress add -- add a multicast address</code></dt>
+<dt><code>ip maddress delete -- delete a multicast address</code></dt>
 <dd>These commands attach/detach a static link-layer multicast address to listen on the interface. Note that it is impossible to join protocol multicast groups statically. This command only manages link-layer addresses.</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>address</code><i> LLADDRESS </i><code>(default)</code></dt>
 <dd>the link-layer multicast address.</dd>
 <dt><code>dev</code><i> NAME</i></dt>

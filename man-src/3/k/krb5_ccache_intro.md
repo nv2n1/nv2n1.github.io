@@ -5,6 +5,7 @@ name: "krb5_ccache_intro"
 section: "3"
 letter: "k"
 url: "/docs/linux/man/3-krb5_ccache_intro/"
+description: "krb5_ccache_intro - The credential cache functions"
 ---
 
 krb5_ccache_intro - The credential cache functions
@@ -69,4 +70,4 @@ int main(int argc, char **argv)
 </code></pre> 
 
  
-&nbsp;<wbr>
+&nbsp;

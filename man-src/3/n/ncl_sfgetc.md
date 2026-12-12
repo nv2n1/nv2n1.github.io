@@ -4,6 +4,7 @@ name: "ncl_sfgetc"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_sfgetc/"
+description: "SFGETC - Used to retrieve the current value of a specified internal parameter."
 ---
 
 SFGETC - Used to retrieve the current value of a specified internal parameter.

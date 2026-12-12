@@ -13,8 +13,7 @@ description: "bio_alloc_bioset – allocate a bio for I/O"
 <h2>Arguments</h2>
 <p><i>gfp_mask</i></p>
 <dl>
-<dd>
-</dd><dd>the GFP_ mask given to the slab allocator</dd></dl>
+<dd>the GFP_ mask given to the slab allocator</dd></dl>
 <p> <i>nr_iovecs</i></p>
 <dl>
 <dd>number of iovecs to pre-allocate</dd></dl>

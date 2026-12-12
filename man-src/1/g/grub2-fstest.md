@@ -12,45 +12,39 @@ description: "grub-fstest — Debug tool for GRUB's filesystem driver."
 <h2>SYNOPSIS</h2>
 <p> <code>grub-fstest</code> [-c | &#8211;diskcount=<i>NUM</i>] [-C | &#8211;crypto]</p>
 <dl>
-<dt>
-</dt><dd> [-d | &#8211;debug=<i>STRING</i>] [-K | &#8211;zfs-key=<i>FILE</i>|<i>prompt</i>]</dd></dl>
+<dd> [-d | &#8211;debug=<i>STRING</i>] [-K | &#8211;zfs-key=<i>FILE</i>|<i>prompt</i>]</dd></dl>
 <dl>
-<dt>
-</dt><dd> [-n | &#8211;length=<i>NUM</i>] [-r | &#8211;root=<i>DEVICE_NAME</i>]</dd></dl>
+<dd> [-n | &#8211;length=<i>NUM</i>] [-r | &#8211;root=<i>DEVICE_NAME</i>]</dd></dl>
 <dl>
-<dt>
-</dt><dd> [-s | &#8211;skip=<i>NUM</i>] [-u | &#8211;uncompress] [-v | &#8211;verbose]</dd></dl>
+<dd> [-s | &#8211;skip=<i>NUM</i>] [-u | &#8211;uncompress] [-v | &#8211;verbose]</dd></dl>
 <dl>
-<dt>
-</dt><dd> <i>IMAGE_PATH</i> &lt;blocklist <i>FILE</i> | cat <i>FILE</i> |</dd></dl>
+<dd> <i>IMAGE_PATH</i> &lt;blocklist <i>FILE</i> | cat <i>FILE</i> |</dd></dl>
 <dl>
-<dt>
-</dt><dd> cmp <i>FILE</i> <i>LOCAL</i> | cp <i>FILE</i> <i>LOCAL</i> | crc <i>FILE</i> |</dd></dl>
+<dd> cmp <i>FILE</i> <i>LOCAL</i> | cp <i>FILE</i> <i>LOCAL</i> | crc <i>FILE</i> |</dd></dl>
 <dl>
-<dt>
-</dt><dd> hex <i>FILE</i> | ls <i>PATH</i> | xnu_uuid <i>DEVICE</i>&gt; </dd>
+<dd> hex <i>FILE</i> | ls <i>PATH</i> | xnu_uuid <i>DEVICE</i>&gt; </dd>
 </dl>
 <h2>DESCRIPTION</h2>
 <p> <code>grub-fstest</code> is a tool for testing GRUB&#8217;s filesystem drivers. You should not normally need to run this program. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>&#8211;diskcount</code>=<i>NUM</i></dt>
+<dt><code>--diskcount</code>=<i>NUM</i></dt>
 <dd> Specify the number of input files. </dd>
-<dt><code>&#8211;crypto</code></dt>
+<dt><code>--crypto</code></dt>
 <dd> Mount cryptographic devices. </dd>
-<dt><code>&#8211;debug</code>=<i>STRING</i></dt>
+<dt><code>--debug</code>=<i>STRING</i></dt>
 <dd> Set debug environment variable. </dd>
-<dt><code>&#8211;zfs-key</code>=<i>FILE</i>|<i>prompt</i></dt>
+<dt><code>--zfs-key</code>=<i>FILE</i>|<i>prompt</i></dt>
 <dd> Load ZFS cryptographic key. </dd>
-<dt><code>&#8211;length</code>=<i>NUM</i></dt>
+<dt><code>--length</code>=<i>NUM</i></dt>
 <dd> Handle NUM bytes in output file. </dd>
-<dt><code>&#8211;root</code>=<i>DEVICE_NAME</i></dt>
+<dt><code>--root</code>=<i>DEVICE_NAME</i></dt>
 <dd> Set root device. </dd>
-<dt><code>&#8211;skip</code>=<i>NUM</i></dt>
+<dt><code>--skip</code>=<i>NUM</i></dt>
 <dd> Skip NUM bytes from output file. </dd>
-<dt><code>&#8211;uncompress</code></dt>
+<dt><code>--uncompress</code></dt>
 <dd> Uncompress data. </dd>
-<dt><code>&#8211;verbose</code></dt>
+<dt><code>--verbose</code></dt>
 <dd> Print verbose messages. </dd>
 </dl>
 <h2>COMMANDS</h2>

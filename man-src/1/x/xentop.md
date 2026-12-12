@@ -15,23 +15,23 @@ description: "xentop – displays real-time information about a Xen system and d
 <p> <code>xentop</code> displays information about the Xen system and domains, in a continually-updating manner. Command-line options and interactive commands can change the detail and format of the information displayed by <code>xentop</code>. </p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> display help and exit</dd>
-<dt><code>-V</code>, <code>&#8211;version</code></dt>
+<dt><code>-V</code>, <code>--version</code></dt>
 <dd> output version information and exit</dd>
-<dt><code>-d</code>, <code>&#8211;delay</code>=<i>SECONDS</i></dt>
+<dt><code>-d</code>, <code>--delay</code>=<i>SECONDS</i></dt>
 <dd> seconds between updates (default 3)</dd>
-<dt><code>-n</code>, <code>&#8211;networks</code></dt>
+<dt><code>-n</code>, <code>--networks</code></dt>
 <dd> output network information</dd>
-<dt><code>-x</code>, <code>&#8211;vbds</code></dt>
+<dt><code>-x</code>, <code>--vbds</code></dt>
 <dd> output vbd block device data</dd>
-<dt><code>-r</code>, <code>&#8211;repeat-header</code></dt>
+<dt><code>-r</code>, <code>--repeat-header</code></dt>
 <dd> repeat table header before each domain</dd>
-<dt><code>-v</code>, <code>&#8211;vcpus</code></dt>
+<dt><code>-v</code>, <code>--vcpus</code></dt>
 <dd> output VCPU data</dd>
-<dt><code>-b</code>, <code>&#8211;batch</code></dt>
+<dt><code>-b</code>, <code>--batch</code></dt>
 <dd> output data in batch mode (to stdout)</dd>
-<dt><code>-i</code>, <code>&#8211;iterations</code>=<i>ITERATIONS</i></dt>
+<dt><code>-i</code>, <code>--iterations</code>=<i>ITERATIONS</i></dt>
 <dd> maximum number of iterations xentop should produce before ending </dd>
 </dl>
 <h2>INTERACTIVE COMMANDS</h2>

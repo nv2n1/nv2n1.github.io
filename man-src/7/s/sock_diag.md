@@ -66,19 +66,17 @@ diag_socket = socket(AF_NETLINK, socket_type, NETLINK_SOCK_DIAG);</code></pre>
 <dt><i>udiag_show</i></dt>
 <dd>This is a set of flags defining what kind of information to report. Each requested kind of information is reported back as a netlink attribute as described below:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>UDIAG_SHOW_NAME</code></dt>
 <dd>The attribute reported in answer to this request is <code>UNIX_DIAG_NAME</code>. The payload associated with this attribute is the pathname to which the socket was bound (a sequence of bytes up to <code>UNIX_PATH_MAX</code> length).</dd>
 <dt><code>UDIAG_SHOW_VFS</code></dt>
 <dd>The attribute reported in answer to this request is <code>UNIX_DIAG_VFS</code>. The payload associated with this attribute is represented in the following structure:</dd>
 <dd>struct unix_diag_vfs {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 udiag_vfs_dev;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 udiag_vfs_ino; };</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 udiag_vfs_dev;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 udiag_vfs_ino; };</dd>
 <dd>The fields of this structure are as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>udiag_vfs_dev</i></dt>
 <dd>The device number of the corresponding on-disk socket inode.</dd>
 <dt><i>udiag_vfs_ino</i></dt>
@@ -91,12 +89,11 @@ diag_socket = socket(AF_NETLINK, socket_type, NETLINK_SOCK_DIAG);</code></pre>
 <dt><code>UDIAG_SHOW_RQLEN</code></dt>
 <dd>The attribute reported in answer to this request is <code>UNIX_DIAG_RQLEN</code>. The payload associated with this attribute is represented in the following structure:</dd>
 <dd>struct unix_diag_rqlen {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 udiag_rqueue;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 udiag_wqueue; };</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 udiag_rqueue;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 udiag_wqueue; };</dd>
 <dd>The fields of this structure are as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>udiag_rqueue</i></dt>
 <dd>For listening sockets: the number of pending connections. The length of the array associated with the <code>UNIX_DIAG_ICONS</code> response attribute is equal to this value.</dd>
 <dd>For established sockets: the amount of data in incoming queue.</dd>
@@ -170,8 +167,7 @@ diag_socket = socket(AF_NETLINK, socket_type, NETLINK_SOCK_DIAG);</code></pre>
 <dt><i>idiag_ext</i></dt>
 <dd>This is a set of flags defining what kind of extended information to report. Each requested kind of information is reported back as a netlink attribute as described below:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><code>INET_DIAG_TOS</code></dt>
 <dd>The payload associated with this attribute is a __u8 value which is the TOS of the socket.</dd>
 <dt><code>INET_DIAG_TCLASS</code></dt>
@@ -179,14 +175,13 @@ diag_socket = socket(AF_NETLINK, socket_type, NETLINK_SOCK_DIAG);</code></pre>
 <dt><code>INET_DIAG_MEMINFO</code></dt>
 <dd>The payload associated with this attribute is represented in the following structure:</dd>
 <dd>struct inet_diag_meminfo {<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 idiag_rmem;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 idiag_wmem;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 idiag_fmem;<br/>
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;__u32 idiag_tmem; };</dd>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 idiag_rmem;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 idiag_wmem;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 idiag_fmem;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;__u32 idiag_tmem; };</dd>
 <dd>The fields of this structure are as follows:</dd>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt><i>idiag_rmem</i></dt>
 <dd>The amount of data in the receive queue.</dd>
 <dt><i>idiag_wmem</i></dt>
@@ -242,10 +237,8 @@ diag_socket = socket(AF_NETLINK, socket_type, NETLINK_SOCK_DIAG);</code></pre>
 <dd>This denotes socket state as in <i>struct inet_diag_req_v2</i>.</dd>
 <dt><i>idiag_timer</i></dt>
 <dd>For TCP sockets, this field describes the type of timer that is currently active for the socket. It is set to one of the following constants:</dd>
-<dd>
-</dd><dl>
-<dd>
-</dd><dl>
+<dl>
+<dl>
 <dt><code>0</code></dt>
 <dd>no timer is active</dd>
 <dt><code>1</code></dt>
@@ -369,206 +362,206 @@ print_diag(const struct unix_diag_msg *diag, unsigned int len)
                 memcpy(path, RTA_DATA(attr), path_len);
                 path[path_len] = '</code>\0';
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;case UNIX_DIAG_PEER:
+&nbsp;<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case UNIX_DIAG_PEER:
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(RTA_PAYLOAD(attr)&nbsp;&gt;=&nbsp;sizeof(peer))
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(RTA_PAYLOAD(attr)&nbsp;&gt;=&nbsp;sizeof(peer))
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;peer&nbsp;=&nbsp;*(unsigned int&nbsp;*)&nbsp;RTA_DATA(attr);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;peer&nbsp;=&nbsp;*(unsigned int&nbsp;*)&nbsp;RTA_DATA(attr);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;break;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;inode=%u&quot;, diag-&gt;udiag_ino);
+&nbsp;<p> &nbsp;&nbsp;&nbsp;printf(&quot;inode=%u&quot;, diag-&gt;udiag_ino);
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(peer)
+&nbsp;<p> &nbsp;&nbsp;&nbsp;if&nbsp;(peer)
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;, peer=%u&quot;, peer);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;, peer=%u&quot;, peer);
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(path_len)
+&nbsp;<p> &nbsp;&nbsp;&nbsp;if&nbsp;(path_len)
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;printf(&quot;, name=%s%s&quot;,&nbsp;*path&nbsp;?&nbsp;&quot;&quot;&nbsp;:&nbsp;&quot;@&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;printf(&quot;, name=%s%s&quot;,&nbsp;*path&nbsp;?&nbsp;&quot;&quot;&nbsp;:&nbsp;&quot;@&quot;,
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;*path&nbsp;?&nbsp;path : path&nbsp;+&nbsp;1);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*path&nbsp;?&nbsp;path : path&nbsp;+&nbsp;1);
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;putchar('\n');
+&nbsp;<p> &nbsp;&nbsp;&nbsp;putchar('\n');
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return 0;
+&nbsp;&nbsp;&nbsp;&nbsp;return 0;
 }
  </p>
 static int
 receive_responses(int fd)
 {
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;long buf[8192&nbsp;/&nbsp;sizeof(long)];
+&nbsp;<p> &nbsp;&nbsp;&nbsp;long buf[8192&nbsp;/&nbsp;sizeof(long)];
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct sockaddr_nl nladdr&nbsp;=&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;struct sockaddr_nl nladdr&nbsp;=&nbsp;{
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.nl_family&nbsp;=&nbsp;AF_NETLINK
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.nl_family&nbsp;=&nbsp;AF_NETLINK
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;};
+&nbsp;&nbsp;&nbsp;&nbsp;};
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct iovec iov&nbsp;=&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;struct iovec iov&nbsp;=&nbsp;{
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.iov_base&nbsp;=&nbsp;buf,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.iov_base&nbsp;=&nbsp;buf,
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.iov_len&nbsp;=&nbsp;sizeof(buf)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.iov_len&nbsp;=&nbsp;sizeof(buf)
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;};
+&nbsp;&nbsp;&nbsp;&nbsp;};
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int flags&nbsp;=&nbsp;0;
+&nbsp;&nbsp;&nbsp;&nbsp;int flags&nbsp;=&nbsp;0;
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for&nbsp;(;;)&nbsp;{
+&nbsp;<p> &nbsp;&nbsp;&nbsp;for&nbsp;(;;)&nbsp;{
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;struct msghdr msg&nbsp;=&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;struct msghdr msg&nbsp;=&nbsp;{
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.msg_name&nbsp;=&nbsp;&amp;nladdr,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.msg_name&nbsp;=&nbsp;&amp;nladdr,
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.msg_namelen&nbsp;=&nbsp;sizeof(nladdr),
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.msg_namelen&nbsp;=&nbsp;sizeof(nladdr),
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.msg_iov&nbsp;=&nbsp;&amp;iov,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.msg_iov&nbsp;=&nbsp;&amp;iov,
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;.msg_iovlen&nbsp;=&nbsp;1
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.msg_iovlen&nbsp;=&nbsp;1
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;};
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;};
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;ssize_t ret&nbsp;=&nbsp;recvmsg(fd,&nbsp;&amp;msg, flags);
+&nbsp;<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ssize_t ret&nbsp;=&nbsp;recvmsg(fd,&nbsp;&amp;msg, flags);
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(ret&nbsp;&lt;&nbsp;0)&nbsp;{
+&nbsp;<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(ret&nbsp;&lt;&nbsp;0)&nbsp;{
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(errno&nbsp;==&nbsp;EINTR)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(errno&nbsp;==&nbsp;EINTR)
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;continue;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;continue;
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;recvmsg&quot;);
+&nbsp;<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;recvmsg&quot;);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return -1;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return -1;
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(ret&nbsp;==&nbsp;0)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(ret&nbsp;==&nbsp;0)
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return 0;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 0;
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;const struct nlmsghdr&nbsp;*h&nbsp;=&nbsp;(struct nlmsghdr&nbsp;*)&nbsp;buf;
+&nbsp;<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const struct nlmsghdr&nbsp;*h&nbsp;=&nbsp;(struct nlmsghdr&nbsp;*)&nbsp;buf;
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(!NLMSG_OK(h, ret))&nbsp;{
+&nbsp;<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(!NLMSG_OK(h, ret))&nbsp;{
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fputs(&quot;!NLMSG_OK\n&quot;, stderr);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fputs(&quot;!NLMSG_OK\n&quot;, stderr);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return -1;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return -1;
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;for&nbsp;(;&nbsp;NLMSG_OK(h, ret);&nbsp;h&nbsp;=&nbsp;NLMSG_NEXT(h, ret))&nbsp;{
+&nbsp;<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(;&nbsp;NLMSG_OK(h, ret);&nbsp;h&nbsp;=&nbsp;NLMSG_NEXT(h, ret))&nbsp;{
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(h-&gt;nlmsg_type&nbsp;==&nbsp;NLMSG_DONE)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(h-&gt;nlmsg_type&nbsp;==&nbsp;NLMSG_DONE)
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return 0;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 0;
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(h-&gt;nlmsg_type&nbsp;==&nbsp;NLMSG_ERROR)&nbsp;{
+&nbsp;<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(h-&gt;nlmsg_type&nbsp;==&nbsp;NLMSG_ERROR)&nbsp;{
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;const struct nlmsgerr&nbsp;*err&nbsp;=&nbsp;NLMSG_DATA(h);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const struct nlmsgerr&nbsp;*err&nbsp;=&nbsp;NLMSG_DATA(h);
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(h-&gt;nlmsg_len&nbsp;&lt;&nbsp;NLMSG_LENGTH(sizeof(*err)))&nbsp;{
+&nbsp;<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(h-&gt;nlmsg_len&nbsp;&lt;&nbsp;NLMSG_LENGTH(sizeof(*err)))&nbsp;{
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fputs(&quot;NLMSG_ERROR\n&quot;, stderr);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fputs(&quot;NLMSG_ERROR\n&quot;, stderr);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}&nbsp;else&nbsp;{
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}&nbsp;else&nbsp;{
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;errno&nbsp;=&nbsp;-err-&gt;error;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;errno&nbsp;=&nbsp;-err-&gt;error;
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;NLMSG_ERROR&quot;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;NLMSG_ERROR&quot;);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return -1;
+&nbsp;<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return -1;
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(h-&gt;nlmsg_type&nbsp;!=&nbsp;SOCK_DIAG_BY_FAMILY)&nbsp;{
+&nbsp;<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(h-&gt;nlmsg_type&nbsp;!=&nbsp;SOCK_DIAG_BY_FAMILY)&nbsp;{
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;fprintf(stderr,&nbsp;&quot;unexpected nlmsg_type&nbsp;%u\n&quot;,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fprintf(stderr,&nbsp;&quot;unexpected nlmsg_type&nbsp;%u\n&quot;,
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;(unsigned)&nbsp;h-&gt;nlmsg_type);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(unsigned)&nbsp;h-&gt;nlmsg_type);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return -1;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return -1;
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(print_diag(NLMSG_DATA(h), h-&gt;nlmsg_len))
+&nbsp;<p> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(print_diag(NLMSG_DATA(h), h-&gt;nlmsg_len))
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return -1;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return -1;
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
 }
  </p>
 int
 main(void)
 {
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int fd&nbsp;=&nbsp;socket(AF_NETLINK, SOCK_RAW, NETLINK_SOCK_DIAG);
+&nbsp;<p> &nbsp;&nbsp;&nbsp;int fd&nbsp;=&nbsp;socket(AF_NETLINK, SOCK_RAW, NETLINK_SOCK_DIAG);
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;if&nbsp;(fd&nbsp;&lt;&nbsp;0)&nbsp;{
+&nbsp;<p> &nbsp;&nbsp;&nbsp;if&nbsp;(fd&nbsp;&lt;&nbsp;0)&nbsp;{
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;perror(&quot;socket&quot;);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;perror(&quot;socket&quot;);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return 1;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return 1;
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;&nbsp;&nbsp;}
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;int ret&nbsp;=&nbsp;send_query(fd)&nbsp;|| receive_responses(fd);
+&nbsp;<p> &nbsp;&nbsp;&nbsp;int ret&nbsp;=&nbsp;send_query(fd)&nbsp;|| receive_responses(fd);
  </p>
 
 
-&nbsp;<p> <wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;close(fd);
+&nbsp;<p> &nbsp;&nbsp;&nbsp;close(fd);
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return ret;
+&nbsp;&nbsp;&nbsp;&nbsp;return ret;
 }
 
  </p>

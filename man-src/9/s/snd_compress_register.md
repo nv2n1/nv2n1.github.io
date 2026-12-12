@@ -4,6 +4,7 @@ name: "snd_compress_register"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_compress_register/"
+description: "snd_compress_register - register compressed device"
 ---
 
 snd_compress_register - register compressed device
@@ -15,7 +16,7 @@ snd_compress_register - register compressed device
 <h2>Arguments</h2>
 
 <i>device</i>
-<dl><dd></dd><dd>compressed device to register</dd></dl>
+<dl><dd>compressed device to register</dd></dl>
 
 <h2>Copyright</h2>
 

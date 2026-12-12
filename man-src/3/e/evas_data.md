@@ -106,7 +106,7 @@ description: "Evas_Data.h – These routines are used for Evas data types."
  break;
  }
  }</pre>
-<p>&nbsp;<wbr> </p>
+<p>&nbsp; </p>
 <p> References _Evas_List::accounting, _Evas_List::next, and _Evas_List::prev.</p>
 <h2>Author</h2>
 <p>Generated automatically by Doxygen for Evas from the source code.</p>

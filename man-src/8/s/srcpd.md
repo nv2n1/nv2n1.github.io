@@ -20,7 +20,7 @@ description: "srcpd – SRCP speaking daemon"
 <dd>Do not daemonize upon start-up. The srcpd does not switch into background mode. This option can be used with the Ubuntu upstart system.</dd>
 <dt><code>-v</code></dt>
 <dd>Print program version, SRCP level and exit</dd>
-<dt><code>-f&nbsp;<wbr>&lt;filename&gt;</code></dt>
+<dt><code>-f&nbsp;&lt;filename&gt;</code></dt>
 <dd>Use the specified filename as the configuration file. The default value will be defined at compile time and can be displayed using the <code>-h</code> parameter. </dd>
 </dl>
 <h2>Notes</h2>

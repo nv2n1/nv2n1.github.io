@@ -14,13 +14,13 @@ description: "update-locale – Modify global locale settings"
 <p>This program can be called by maintainer scripts when Debian packages are installed or removed, it updates the <code>/etc/default/locale</code> file to reflect changes in system configuration related to global locale settings. When variables have no value assigned, they are removed from the locale file. Some basic checks are performed to ensure that requested settings are valid.</p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd>Display an help message and exit.</dd>
-<dt><code>&#8211;reset</code></dt>
+<dt><code>--reset</code></dt>
 <dd>Variables which are not set on command-line are cleared out.</dd>
-<dt><code>&#8211;locale-file</code><i> FILE</i></dt>
+<dt><code>--locale-file</code><i> FILE</i></dt>
 <dd>Define file containing locale variables. (Default: <code>/etc/default/locale</code>)</dd>
-<dt><code>&#8211;no-checks</code></dt>
+<dt><code>--no-checks</code></dt>
 <dd>Do not perform sanity checks on locale variables.</dd></dl>
 <h2>Example</h2>
 <pre>The command

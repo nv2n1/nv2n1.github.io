@@ -4,6 +4,7 @@ name: "stdexperimentalatomic_shared_ptratomic_shared_ptr"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalatomic_shared_ptratomic_shared_ptr/"
+description: "std::experimental::atomic_shared_ptr<T>::atomic_shared_ptr - std::experimental::atomic_shared_ptr<T>::atomic_shared_ptr"
 ---
 
 std::experimental::atomic_shared_ptr&lt;T&gt;::atomic_shared_ptr - std::experimental::atomic_shared_ptr&lt;T&gt;::atomic_shared_ptr

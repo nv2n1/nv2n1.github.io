@@ -11,17 +11,17 @@ description: "p11-kit – Tool for operating on configured PKCS#11 modules"
 <h2>Synopsis</h2>
 <dl>
 <dt> <code>p11-kit list-modules</code></dt>
-<dt> <code>p11-kit extract</code> &#8230; <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt></dt>
-<dt> <code>p11-kit server</code> &#8230; <tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;</tt>
+<dt> <code>p11-kit extract</code> &#8230; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dt>
+<dt> <code>p11-kit server</code> &#8230; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>
 </dt></dl>
 <h2>Description</h2>
 <p><code>p11-kit</code></p>
 <dd>is a command line tool that can be used to perform operations on PKCS#11 modules configured on the system. </dd>
 <p> See the various sub commands below. The following global options can be used: </p>
-<p> <code>-v, &#8211;verbose</code></p>
+<p> <code>-v, --verbose</code></p>
 <dl>
 <dd>Run in verbose mode with debug output.</dd></dl>
-<p> <code>-q, &#8211;quiet</code></p>
+<p> <code>-q, --quiet</code></p>
 <dl>
 <dd>Run in quiet mode without warning or failure messages.</dd></dl>
 <h2>List Modules</h2>

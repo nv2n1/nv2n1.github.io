@@ -28,9 +28,9 @@ description: "llvm-otool – Mach-O dumping tool"
 <dd> Print universal headers.</dd>
 <dt><code>-G</code></dt>
 <dd> Print data-in-code table.</dd>
-<dt><code>&#8211;help-hidden</code></dt>
+<dt><code>--help-hidden</code></dt>
 <dd> Print help for hidden flags.</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> Print help.</dd>
 <dt><code>-h</code></dt>
 <dd> Print mach header.</dd>
@@ -56,7 +56,7 @@ description: "llvm-otool – Mach-O dumping tool"
 <dd> Print contents of section.</dd>
 <dt><code>-t</code></dt>
 <dd> Print text section.</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> Print version.</dd>
 <dt><code>-V</code></dt>
 <dd> Symbolize disassembled operands (implies <i>-v</i>).</dd>

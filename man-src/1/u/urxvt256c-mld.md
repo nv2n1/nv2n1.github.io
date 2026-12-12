@@ -20,18 +20,18 @@ description: "urxvt256c-mld – urxvt256c-ml terminal daemon"
 <h2>OPTIONS</h2>
 <p> <code>urxvt256c-mld</code> currently understands a few options only. Bundling of options is not yet supported.</p>
 <dl>
-<dt><code>-q</code>, <code>&#8211;quiet</code></dt>
+<dt><code>-q</code>, <code>--quiet</code></dt>
 <dd> Normally, <code>urxvt256c-mld</code> outputs the message <tt>&quot;rxvt-unicode daemon listening on &lt;path&gt;&quot;</tt> after binding to its control socket. This option will suppress this message (errors and warnings will still be logged).</dd>
-<dt><code>-o</code>, <code>&#8211;opendisplay</code></dt>
+<dt><code>-o</code>, <code>--opendisplay</code></dt>
 <dd> This forces <code>urxvt256c-mld</code> to open a connection to the current <tt>$DISPLAY</tt> and keep it open. </dd>
 <p> This is useful if you want to bind an instance of <code>urxvt256c-mld</code> to the lifetime of a specific display/server. If the server does a reset, <code>urxvt256c-mld</code> will be killed automatically.</p>
-<dt><code>-f</code>, <code>&#8211;fork</code></dt>
+<dt><code>-f</code>, <code>--fork</code></dt>
 <dd> This makes <code>urxvt256c-mld</code> fork after it has bound itself to its control socket.</dd>
-<dt><code>-m</code>, <code>&#8211;mlock</code></dt>
+<dt><code>-m</code>, <code>--mlock</code></dt>
 <dd> This makes <code>urxvt256c-mld</code> call <i><a href="/docs/linux/man/2-mlockall/">mlockall</a></i>(2) on itself. This locks <code>urxvt256c-mld</code> in RAM and prevents it from being swapped out to disk, at the cost of consuming a lot more memory on most operating systems. </dd>
 <p> Note: In order to use this feature, your system administrator must have set your user&#8217;s RLIMIT_MEMLOCK to a size greater than or equal to the size of the <code>urxvt256c-mld</code> binary (or to unlimited). See <i>/etc/security/limits.conf</i>. </p>
 <p> Note 2: There is a known bug in glibc (possibly fixed in 2.8 and later versions) where calloc returns non-zeroed memory when mlockall is in effect. If you experience crashes or other odd behaviour while using &#8211;mlock, try it without it.</p>
-<dt><code>-e</code>, <code>&#8211;eval</code> <i>perlstring</i></dt>
+<dt><code>-e</code>, <code>--eval</code> <i>perlstring</i></dt>
 <dd> Evaluate the given perl code after basic initialisation (requires perl support to be enabled when compiling <code>urxvt256c-mld</code>). </dd>
 <p> This can be used for example to configure the internal perl interpreter, which is shared between all terminal instances, or create additional listening sockets for additional protocols. </p>
 <p> The code is currently executed <i>before</i> creating the normal listening sockets: this might change in future versions.</dl>

@@ -4,6 +4,7 @@ name: "usb_register_device_driver"
 section: "9"
 letter: "u"
 url: "/docs/linux/man/9-usb_register_device_driver/"
+description: "usb_register_device_driver - register a USB device (not interface) driver"
 ---
 
 usb_register_device_driver - register a USB device (not interface) driver
@@ -15,7 +16,7 @@ usb_register_device_driver - register a USB device (not interface) driver
 <h2>Arguments</h2>
 
 <i>new_udriver</i>
-<dl><dd></dd><dd>USB operations for the device driver</dd></dl>
+<dl><dd>USB operations for the device driver</dd></dl>
  
 
  <i>owner</i>

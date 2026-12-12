@@ -99,8 +99,7 @@ description: "irattach – binds the Linux-IrDA stack to a IrDA port"
 <p> HP Omnibook 800 </p>
 <p> (options: ..).</p>
 <dl>
-<dd>
-</dd><dl>
+<dl>
 <dt>&bull;</dt>
 <dd>clksrc int, description &quot;clock input source selection&quot;</dd>
 <dt>&bull;</dt>

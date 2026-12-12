@@ -4,6 +4,7 @@ name: "smbldap-userdel"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-smbldap-userdel/"
+description: "smbldap-userdel - Delete a user account and related files"
 ---
 
 smbldap-userdel - Delete a user account and related files

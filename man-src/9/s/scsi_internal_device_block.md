@@ -13,8 +13,7 @@ description: "scsi_internal_device_block – internal function to put a device t
 <h2>Arguments</h2>
 <p><i>sdev</i></p>
 <dl>
-<dd>
-</dd><dd>device to block</dd></dl>
+<dd>device to block</dd></dl>
 <h2>Description</h2>
 <p>Block request made by scsi lld&#8217;s to temporarily stop all scsi commands on the specified device. Called from interrupt or normal process context. </p>
 <p> Returns zero if successful or error if not</p>

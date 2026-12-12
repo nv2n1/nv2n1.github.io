@@ -4,6 +4,7 @@ name: "ncl_dsgrid2d"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_dsgrid2d/"
+description: "DSGRID2D - double precision Fortran entry for iterpolation from 2D random data to an output grid."
 ---
 
 DSGRID2D - double precision Fortran entry for iterpolation from 2D random data to an output grid.

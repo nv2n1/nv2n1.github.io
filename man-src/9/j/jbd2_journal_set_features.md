@@ -13,8 +13,7 @@ description: "jbd2_journal_set_features – Mark a given journal feature in the 
 <h2>Arguments</h2>
 <p><i>journal</i></p>
 <dl>
-<dd>
-</dd><dd>Journal to act on.</dd></dl>
+<dd>Journal to act on.</dd></dl>
 <p> <i>compat</i></p>
 <dl>
 <dd>bitmask of compatible features</dd></dl>

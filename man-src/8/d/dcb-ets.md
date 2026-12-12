@@ -55,7 +55,7 @@ PRIO := { 0 .. 7 }
 <p> # dcb ets set dev eth0 prio-tc 0:0 1:1 2:2 3:3 4:4 5:5 6:6 7:7 </p>
 <p> Set TSA and transmit bandwidth configuration: </p>
 <p> # dcb ets set dev eth0 tc-tsa all:strict 0:ets 1:ets 2:ets \ </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;tc-bw all:0 0:33 1:33 2:34 </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tc-bw all:0 0:33 1:33 2:34 </p>
 <p> Show what was set: </p>
 <p> # dcb ets show dev eth0 prio-tc tc-tsa tc-bw<br/>
  prio-tc 0:0 1:1 2:2 3:3 4:4 5:5 6:6 7:7<br/>

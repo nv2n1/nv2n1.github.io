@@ -337,7 +337,7 @@ description: "stap – systemtap script translator/driver"
 <dd> <p> Display the status of the requested <i>SERVERS</i>, where <i>SERVERS</i> is a comma-separated list of server attributes. The list of attributes is combined to filter the list of servers displayed. Supported attributes are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>all</code></dt>
 <dd> <p> specifies all known servers (trusted SSL peers, trusted module signers, online servers). </p>
@@ -365,7 +365,7 @@ description: "stap – systemtap script translator/driver"
 <dd> <p> Grant or revoke trust in compile-servers, specified using <i>--use-server</i> as specified by TRUST_SPEC, where TRUST_SPEC is a comma-separated list specifying the trust which is to be granted or revoked. Supported elements are: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>ssl</code></dt>
 <dd> <p> trust the specified servers as SSL peers. </p>
@@ -400,7 +400,7 @@ description: "stap – systemtap script translator/driver"
 <dd> <p> Set the execution target to the given host. This option may be repeated to target multiple execution targets. Passes 1-4 are completed locally as normal to build the script, and then pass 5 will copy the module to the target and run it. Acceptable URL forms include: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>[USER@]HOSTNAME</code>, <code><a href="ssh://[USER@]HOSTNAME">ssh://[USER@]HOSTNAME</a></code></dt>
 <dd> <p> This mode uses ssh, optionally using a username not matching your own. If a custom ssh_config file is in use, add <code>SendEnv LANG</code> to retain internationalization functionality. </p>
@@ -421,7 +421,7 @@ description: "stap – systemtap script translator/driver"
 <dd> <p> Special loopback mode to run on the local host. </p>
  </dd></dl>
 </dl>
-<dd>  </dd>
+
 <dt><code>--remote-prefix</code></dt>
 <dd> <p> Prefix each line of remote output with &quot;N: &quot;, where N is the index of the remote execution target from which the given line originated. </p>
  </dd>
@@ -429,7 +429,7 @@ description: "stap – systemtap script translator/driver"
 <dd> <p> Enable, disable or set a timeout for the automatic debuginfo downloading feature offered by abrt as specified by OPTION, where OPTION is one of the following: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>yes</code></dt>
 <dd> <p> enable automatic downloading of debuginfo with no timeout. This is the same as not providing an OPTION value to <i>--download-debuginfo</i> </p>
@@ -444,7 +444,7 @@ description: "stap – systemtap script translator/driver"
 <dd> <p> specify a timeout as a positive number to stop the download if it is taking longer than &lt;timeout&gt; seconds. </p>
  </dd></dl>
 </dl>
-<dd>  </dd>
+
 <dt><code>--rlimit-as</code><i>=NUM</i></dt>
 <dd> <p> Specify the maximum size of the process&#8217;s virtual memory (address space), in bytes. </p>
  </dd>
@@ -485,7 +485,7 @@ description: "stap – systemtap script translator/driver"
 <dd> <p> Enables an interface to display status information about the module(uptime, module name, invoker uid, memory sizes, global variables, list of probes with their statistics). An optional argument INTERVAL can be supplied to set the refresh rate in seconds of the status window. The module can also be controlled by a list of commands using the following keys: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt><code>c</code></dt>
 <dd> <p> Resets all global variables to their initial values or zeroes them if they did not have an initial value. </p>
@@ -860,7 +860,7 @@ function f():2 { print(&quot;third function&quot;) }
 <h3>PRINTING</h3>
 <p> There are a set of function names that are specially treated by the translator. They format values for printing to the standard systemtap output stream in a more convenient way (note that data generated in the kernel module need to get transferred to user-space in order to get printed). </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>The <i>sprint*</i> variants return the formatted string instead of printing it. </p>
+&nbsp;&nbsp;The <i>sprint*</i> variants return the formatted string instead of printing it. </p>
 <dl>
 <dt><code>print</code>, <code>sprint</code></dt>
 <dd> <p> Print one or more values of any type, concatenated directly together. </p>
@@ -879,7 +879,7 @@ function f():2 { print(&quot;third function&quot;) }
  </dd></dl>
 <p> The <i>printf</i> formatting directives similar to those of C, except that they are fully type-checked by the translator: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>%b</dt>
 <dd> <p> Writes a binary blob of the value given, instead of ASCII text. The width specifier determines the number of bytes to write; valid specifiers are %b %1b %2b %4b %8b. Default (%b) is 8 bytes. </p>
@@ -1107,7 +1107,7 @@ function increment() %{
 <p> The translator begins pass 1 by parsing the given input script, and all scripts (files named <i>*.stp</i>) found in a tapset directory. The directories listed with <code>-I</code> are processed in sequence, each processed in &quot;guru mode&quot;. For each directory, a number of subdirectories are also searched. These subdirectories are derived from the selected kernel version (the <code>-R</code> option), in order to allow more kernel-version-specific scripts to override less specific ones. For example, for a kernel version <i>2.6.12-23.FC3</i> the following patterns would be searched, in sequence: <i>2.6.12-23.FC3/*.stp</i>, <i>2.6.12/*.stp</i>, <i>2.6/*.stp</i>, and finally <i>*.stp</i>. Stopping the translator after pass 1 causes it to print the parse trees. </p>
 <p> In pass 2, the translator analyzes the input script to resolve symbols and types. References to variables, functions, and probe aliases that are unresolved internally are satisfied by searching through the parsed tapset script files. If any tapset script file is selected because it defines an unresolved symbol, then the entirety of that file is added to the translator&#8217;s resolution queue. This process iterates until all symbols are resolved and a subset of tapset script files is selected. </p>
 <p> Next, all probe point descriptions are validated against the wide variety supported by the translator. Probe points that refer to code locations (&quot;synchronous probe points&quot;) require the appropriate kernel debugging information to be installed. In the associated probe handlers, target-side variables (whose names begin with &quot;$&quot;) are found and have their run-time locations decoded. </p>
-<p> Next, all probes and functions are analyzed for optimization opportunities, in order to remove variables, expressions, and functions that have no useful value and no side-effect. Embedded-C functions are assumed to have side-effects unless they include the magic string <code>/*&nbsp;<wbr>pure&nbsp;<wbr>*/</code>. Since this optimization can hide latent code errors such as type mismatches or invalid $context variables, it sometimes may be useful to disable the optimizations with the <code>-u</code> option. </p>
+<p> Next, all probes and functions are analyzed for optimization opportunities, in order to remove variables, expressions, and functions that have no useful value and no side-effect. Embedded-C functions are assumed to have side-effects unless they include the magic string <code>/*&nbsp;pure&nbsp;*/</code>. Since this optimization can hide latent code errors such as type mismatches or invalid $context variables, it sometimes may be useful to disable the optimizations with the <code>-u</code> option. </p>
 <p> Finally, all variable, function, parameter, array, and index types are inferred from context (literals and operators). Stopping the translator after pass 2 causes it to list all the probes, functions, and variables, along with all inferred types. Any inconsistent or unresolved types cause an error. </p>
 <p> In pass 3, the translator writes C code that represents the actions of all selected script files, and creates a <i>Makefile</i> to build that into a kernel object. These files are placed into a temporary directory. Stopping the translator at this point causes it to print the contents of the C file. </p>
 <p> In pass 4, the translator invokes the Linux kernel build system to create the actual kernel object file. This involves running <i>make</i> in the temporary directory, and requires a kernel module build system (headers, config and Makefiles) to be installed in the usual spot <i>/lib/modules/VERSION/build</i>. Stopping the translator after pass 4 is the last chance before running the kernel object. This may be useful if you want to archive the file. </p>
@@ -1232,7 +1232,7 @@ function increment() %{
 <p> However, a restricted set of systemtap&#8217;s features can be made available to trusted, unprivileged users. These users are members of the group stapusr only, or members of the groups stapusr and stapsys. These users can load systemtap modules which have been compiled and certified by a trusted systemtap compile-server. See the descriptions of the options <i>--privilege</i> and <i>--use-server</i>. See <i>README.unprivileged</i> in the systemtap source code for information about setting up a trusted compile server. </p>
 <p> The restrictions enforced when <i>--privilege=stapsys</i> is specified are designed to prevent unprivileged users from: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> harming the system maliciously. </p>
@@ -1240,7 +1240,7 @@ function increment() %{
 </dl>
 <p> The restrictions enforced when <i>--privilege=stapusr</i> is specified are designed to prevent unprivileged users from: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> harming the system maliciously. </p>
@@ -1256,7 +1256,7 @@ function increment() %{
 <p> A member of the groups stapusr and stapsys may use all probe points. </p>
 <p> A member of only the group stapusr may use only the following probes: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> begin, begin(n) </p>
@@ -1283,7 +1283,7 @@ function increment() %{
 <h3>SCRIPT LANGUAGE RESTRICTIONS</h3>
 <p> The following scripting language features are unavailable to all unprivileged users: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> any feature enabled by the Guru Mode (-g) option. </p>
@@ -1295,7 +1295,7 @@ function increment() %{
 <h3>RUNTIME RESTRICTIONS</h3>
 <p> The following runtime restrictions are placed upon all unprivileged users: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Only the default runtime code (see <i>-R</i>) may be used. </p>
@@ -1303,7 +1303,7 @@ function increment() %{
 </dl>
 <p> Additional restrictions are placed on members of only the group stapusr: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> Probing of processes owned by other users is not permitted. </p>
@@ -1315,7 +1315,7 @@ function increment() %{
 <h3>COMMAND LINE OPTION RESTRICTIONS</h3>
 <p> Some command line options provide access to features which must not be available to all unprivileged users: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>&bull;</dt>
 <dd> <p> -g may not be specified. </p>

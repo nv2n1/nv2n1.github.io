@@ -4,6 +4,7 @@ name: "dma_pool_free"
 section: "9"
 letter: "d"
 url: "/docs/linux/man/9-dma_pool_free/"
+description: "dma_pool_free - put block back into dma pool"
 ---
 
 dma_pool_free - put block back into dma pool
@@ -15,7 +16,7 @@ dma_pool_free - put block back into dma pool
 <h2>Arguments</h2>
 
 <i>pool</i>
-<dl><dd></dd><dd>the dma pool holding the block</dd></dl>
+<dl><dd>the dma pool holding the block</dd></dl>
  
 
  <i>vaddr</i>

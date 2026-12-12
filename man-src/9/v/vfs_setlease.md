@@ -4,6 +4,7 @@ name: "vfs_setlease"
 section: "9"
 letter: "v"
 url: "/docs/linux/man/9-vfs_setlease/"
+description: "vfs_setlease - sets a lease on an open file"
 ---
 
 vfs_setlease - sets a lease on an open file
@@ -15,7 +16,7 @@ vfs_setlease - sets a lease on an open file
 <h2>Arguments</h2>
 
 <i>filp</i>
-<dl><dd></dd><dd>file pointer</dd></dl>
+<dl><dd>file pointer</dd></dl>
  
 
  <i>arg</i>

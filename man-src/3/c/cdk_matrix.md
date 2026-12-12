@@ -172,8 +172,7 @@ void setCDKMatrixVerticalChar(
 <dt>Otherwise</dt>
 <dd> unless modified by preprocessing, postprocessing or key bindings, the function returns -1. The widget data <i>exitType</i> is set to <i>vEARLY_EXIT</i>.</dd></dl>
 </dl>
-<dt>
-</dt><dd> The matrix cell contents can be retrieved by using the <code>info</code> array of the matrix widget.</dd>
+<dd> The matrix cell contents can be retrieved by using the <code>info</code> array of the matrix widget.</dd>
 <dt><code>jumpToCell</code></dt>
 <dd> provides an interactive method of moving to a cell. It pops up a scale widget and asks which cell the user wants to go to. Then it performs the jump.</dd>
 <dt><code>moveCDKMatrix</code></dt>
@@ -191,26 +190,22 @@ void setCDKMatrixVerticalChar(
 <dt><code>ypos</code></dt>
 <dd> controls the placement of the object along the vertical axis. It may be an integer or one of the pre-defined values <i>TOP</i>, <i>BOTTOM</i>, and <i>CENTER</i>.</dd>
 <dt><code>screenRows</code> and</dt>
-<dd>
-</dd><dt><code>screenCols</code></dt>
+<dt><code>screenCols</code></dt>
 <dd> are the number of rows and columns to be displayed on the screen respectively.</dd>
 <dt><code>actualRows</code> and</dt>
-<dd>
-</dd><dt><code>actualCols</code></dt>
+<dt><code>actualCols</code></dt>
 <dd> are the number of actual rows and columns the matrix has.</dd>
 <dt><code>title</code></dt>
 <dd> is the string which will be displayed at the top of the widget. The title can be more than one line; just provide a carriage return character at the line break.</dd>
 <dt><code>rowTitles</code> and</dt>
-<dd>
-</dd><dt><code>colTitles</code></dt>
+<dt><code>colTitles</code></dt>
 <dd> are the titles along the row and columns respectively.</dd>
 <dt><code>columnWidths</code></dt>
 <dd> is an array of integers stating how wide the individual columns are to be.</dd>
 <dt><code>columnTypes</code></dt>
 <dd> is an array of integers which correspond to the individual column display types. The values of the array should be assigned a value of type <i>EDisplayType</i>. See <code>cdk_display (3)</code> for legal values of <i>EDisplayType</i>.</dd>
 <dt><code>rowSpace</code> and</dt>
-<dd>
-</dd><dt><code>colSpace</code></dt>
+<dt><code>colSpace</code></dt>
 <dd> dictate how much white space is to be between rows and columns respectively.</dd>
 <dt><code>filler</code></dt>
 <dd> is the character to use in empty space within a cell.</dd>
@@ -223,14 +218,12 @@ void setCDKMatrixVerticalChar(
 <dt><code>shadow</code></dt>
 <dd> turns the shadow on or off around this widget.</dd></dl>
 </dl>
-<dt>
-</dt><dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
+<dd> If the widget could not be created then a <i>NULL</i> pointer is returned.</dd>
 <dt><code>positionCDKMatrix</code></dt>
 <dd> allows the user to move the widget around the screen via the cursor/keypad keys. See <code>cdk_position (3)</code> for key bindings.</dd>
 <dt><code>setCDKMatrix</code></dt>
 <dd> lets the programmer modify certain elements of an existing matrix widget. The parameter <code>info</code> is an array of <i>char *</i> which contains the cell information. The parameter <code>rows</code> has the number of rows the parameter <code>info</code> contains, while <code>columnLengths</code> has the lengths of the individual columns in <code>info</code>.</dd>
-<dt>
-</dt><dd> Do not use this function. It is obsolete, provided only for compatibility with older versions of CDK. Use <code>setCDKMatrixCells</code>.</dd>
+<dd> Do not use this function. It is obsolete, provided only for compatibility with older versions of CDK. Use <code>setCDKMatrixCells</code>.</dd>
 <dt><code>setCDKMatrixBackgroundAttrib</code></dt>
 <dd> sets the background attribute of the widget. The parameter <code>attribute</code> is a curses attribute, e.g., A_BOLD.</dd>
 <dt><code>setCDKMatrixBackgroundColor</code></dt>

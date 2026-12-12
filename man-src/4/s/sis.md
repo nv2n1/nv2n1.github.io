@@ -12,7 +12,7 @@ description: "sis – SiS and XGI video driver"
 <pre><code>Section &#34;Device&#34;</code>
 <code> Identifier &#34;</code><i>devname</i><code>&#34;</code>
 <code> Driver &#34;sis&#34;</code>
-&nbsp;<wbr>&nbsp;<wbr>...
+&nbsp;&nbsp;...
 <code>EndSection</code></pre>
 <h2>Description</h2>
 <p><code>sis</code> is an Xorg driver for SiS (Silicon Integrated Systems) and XGI video chips. The driver is accelerated and provides support for colordepths of 8, 16 and 24 bpp. XVideo, Render and other extensions are supported as well.</p>
@@ -119,16 +119,14 @@ description: "sis – SiS and XGI video driver"
 <p> However, if you are running a 2.4 series Linux kernel and use sisfb for video memory management only, ie you started sisfb with mode=none and still have a text mode console, there is no communication between sisfb and the X driver. For this purpose, the</p>
 <dl>
 <dt><code>Option &#34;MaxXFBMem&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
-<dd></dd></dl>
+</dl>
 <p> exists. This option must be set to the same value as given to sisfb through its &quot;mem&quot; parameter, ie the amount of memory to use for X in kilobytes. </p>
 <p> If you started sisfb without the mem argument, sisfb will reserve</p>
 <dl>
 <dt>12288KB if more than 16MB of total video RAM is available,</dt>
-<dd>
-</dd><dt>8192KB if between 12 and 16MB of video RAM is available,</dt>
-<dd>
-</dd><dt>4096KB in all other cases.</dt>
-<dd></dd></dl>
+<dt>8192KB if between 12 and 16MB of video RAM is available,</dt>
+<dt>4096KB in all other cases.</dt>
+</dl>
 <p> If you intend to use DRI on an integrated chipset (540, 630, 730), I recommend setting the total video memory in the BIOS setup utility to 64MB. </p>
 <p> PLEASE NOTE: As of Linux 2.6.3 and under *BSD, sisfb is not required for memory management. Hence, this option is mandatory on such systems not running sisfb to decide how much memory X should reserve for DRI. If the option is omitted, DRI will have no memory assigned, and all DRI applications will quit with errors like &quot;failed to allocate Z-buffer&quot; or the like.</p>
 <dl>

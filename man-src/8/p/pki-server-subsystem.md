@@ -49,7 +49,7 @@ description: "pki-server-subsystem – Command-Line Interface for managing Certi
 <h2>Options</h2>
 <p>The CLI options are described in <code><a href="/docs/linux/man/8-pki-server/">pki-server</a></code>(8).</p>
 <h2>Operations</h2>
-<p>To view available subsystem management commands, type <code>pki-server subsystem</code>. To view each command&#8217;s usage, type <code> pki-server subsystem-&lt;command&gt; &#8211;help</code>. </p>
+<p>To view available subsystem management commands, type <code>pki-server subsystem</code>. To view each command&#8217;s usage, type <code> pki-server subsystem-&lt;command&gt; --help</code>. </p>
 <p> All pki-server commands must be executed as the system administrator.</p>
 <h2>Authors</h2>
 <p>Ade Lee &lt;alee [at] redhat.com&gt;</p>

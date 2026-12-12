@@ -44,7 +44,7 @@ description: "glances – A cross-platform curses-based monitoring tool"
 <dd> Define the client/server TCP port (default: 61209)</dd>
 <dt><code>-P PASSWORD</code></dt>
 <dd> Define a client/server password</dd>
-<dt><code>&#8211;password</code></dt>
+<dt><code>--password</code></dt>
 <dd> Define a client/server password from the prompt</dd>
 <dt><code>-r</code></dt>
 <dd> Disable process list (for low CPU consumption)</dd>

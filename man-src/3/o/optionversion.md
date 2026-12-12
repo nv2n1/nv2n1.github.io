@@ -4,6 +4,7 @@ name: "optionversion"
 section: "3"
 letter: "o"
 url: "/docs/linux/man/3-optionversion/"
+description: "optionVersion - return the compiled AutoOpts version number"
 ---
 
 optionVersion - return the compiled AutoOpts version number

@@ -10,20 +10,19 @@ description: "docker-version – Show the Docker version information."
 
 <p> docker-version &#8211; Show the Docker version information. </p>
 <h2>SYNOPSIS</h2>
-<p> <code>docker version</code> [<code>&#8211;help</code>] [<code>-f</code>|<code>&#8211;format</code>[=<i>FORMAT</i>]] </p>
+<p> <code>docker version</code> [<code>--help</code>] [<code>-f</code>|<code>--format</code>[=<i>FORMAT</i>]] </p>
 <h2>DESCRIPTION</h2>
 <p> This command displays version information for both the Docker client and daemon. </p>
 <h2>OPTIONS</h2>
-<p> <code>&#8211;help</code><br/>
-&nbsp;<wbr>Print usage statement </p>
-<p> <code>-f</code>, <code>&#8211;format</code>=&quot;&quot;<br/>
-&nbsp;<wbr>Format the output using the given go template. </p>
+<p> <code>--help</code><br/>
+&nbsp;Print usage statement </p>
+<p> <code>-f</code>, <code>--format</code>=&quot;&quot;<br/>
+&nbsp;Format the output using the given go template. </p>
 <h2>EXAMPLES</h2>
 <h2>Display Docker version information</h2>
 <p> The default output: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $ docker version
 Client:
@@ -44,8 +43,7 @@ Server:
 </dd></dl>
 <p> Get server version: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ docker version-- format '&#123;&#123;.Server.Version}}' 1.8.0
 </code></pre>
@@ -53,8 +51,7 @@ $ docker version-- format '&#123;&#123;.Server.Version}}' 1.8.0
 <p> Dump raw data: </p>
 <p> To view all available fields, you can use the format &#123;&#123;json .}}. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 $ docker version-- format '&#123;&#123;json .}}'
 {

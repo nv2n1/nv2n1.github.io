@@ -4,6 +4,7 @@ name: "stdliteralschrono_literalsoperatorms"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdliteralschrono_literalsoperatorms/"
+description: "std::literals::chrono_literals::operator\"\"ms - std::literals::chrono_literals::operator\"\"ms"
 ---
 
 std::literals::chrono_literals::operator&quot;&quot;ms - std::literals::chrono_literals::operator&quot;&quot;ms
@@ -28,14 +29,14 @@ The std::chrono::duration literal.
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;constexpr std::chrono::milliseconds operator &quot;&quot;ms(unsigned long long ms) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return chrono::milliseconds(ms); 
-&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;constexpr std::chrono::duration&lt;long double, std::milli&gt; operator &quot;&quot;ms(long double ms) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return std::chrono::duration&lt;long double, std::milli&gt;(ms); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;constexpr std::chrono::milliseconds operator &quot;&quot;ms(unsigned long long ms) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return chrono::milliseconds(ms); 
+&nbsp;&nbsp;} 
+&nbsp;&nbsp;constexpr std::chrono::duration&lt;long double, std::milli&gt; operator &quot;&quot;ms(long double ms) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return std::chrono::duration&lt;long double, std::milli&gt;(ms); 
+&nbsp;&nbsp;}
 
 <h2>Notes</h2>
 
@@ -58,10 +59,10 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;250ms = 250 milliseconds 
-&nbsp;<wbr>&nbsp;1s = 1000 milliseconds
+&nbsp;&nbsp;250ms = 250 milliseconds 
+&nbsp;&nbsp;1s = 1000 milliseconds
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;constructs new duration 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;constructs new duration 
 constructor <i>(public member function of std::chrono::duration&lt;Rep,Period&gt;)</i> 

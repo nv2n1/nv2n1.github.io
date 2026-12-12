@@ -10,22 +10,21 @@ description: "docker-rmi – Remove one or more images"
 
 <p> docker-rmi &#8211; Remove one or more images </p>
 <h2>SYNOPSIS</h2>
-<p> <code>docker rmi</code> [<code>-f</code>|<code>&#8211;force</code>] [<code>&#8211;help</code>] [<code>&#8211;no-prune</code>] IMAGE [IMAGE&#8230;] </p>
+<p> <code>docker rmi</code> [<code>-f</code>|<code>--force</code>] [<code>--help</code>] [<code>--no-prune</code>] IMAGE [IMAGE&#8230;] </p>
 <h2>DESCRIPTION</h2>
 <p> Removes one or more images from the host node. This does not remove images from a registry. You cannot remove an image of a running container unless you use the <code>-f</code> option. To see all images on a host use the <code>docker images</code> command. </p>
 <h2>OPTIONS</h2>
-<p> <code>-f</code>, <code>&#8211;force</code>=<i>true</i>|<i>false</i><br/>
-Force removal of the image. The default is&nbsp;<wbr><i>false</i>. </p>
-<p> <code>&#8211;help</code><br/>
-&nbsp;<wbr>&nbsp;<wbr>Print usage statement </p>
-<p> <code>&#8211;no-prune</code>=<i>true</i>|<i>false</i><br/>
-Do not delete untagged parents. The default is&nbsp;<wbr><i>false</i>. </p>
+<p> <code>-f</code>, <code>--force</code>=<i>true</i>|<i>false</i><br/>
+Force removal of the image. The default is&nbsp;<i>false</i>. </p>
+<p> <code>--help</code><br/>
+&nbsp;&nbsp;Print usage statement </p>
+<p> <code>--no-prune</code>=<i>true</i>|<i>false</i><br/>
+Do not delete untagged parents. The default is&nbsp;<i>false</i>. </p>
 <h2>EXAMPLES</h2>
 <h2>Removing an image</h2>
 <p> Here is an example of removing an image: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 docker rmi fedora/httpd
 </pre>

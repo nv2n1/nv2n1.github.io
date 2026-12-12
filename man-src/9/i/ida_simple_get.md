@@ -13,8 +13,7 @@ description: "ida_simple_get – get a new id."
 <h2>Arguments</h2>
 <p><i>ida</i></p>
 <dl>
-<dd>
-</dd><dd>the (initialized) ida.</dd></dl>
+<dd>the (initialized) ida.</dd></dl>
 <p> <i>start</i></p>
 <dl>
 <dd>the minimum id (inclusive, &lt; 0x8000000)</dd></dl>

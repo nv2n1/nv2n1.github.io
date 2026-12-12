@@ -30,49 +30,49 @@ description: "grub-install — Install GRUB on a device."
 <p><code>grub-install</code> installs GRUB onto a device. This includes copying GRUB images into the target directory (generally <i>/boot/grub</i>), and on some platforms may also include installing GRUB onto a boot sector. </p>
 <h2>Options</h2>
 <dl>
-<dt><code>&#8211;modules</code>=<i>MODULES</i></dt>
+<dt><code>--modules</code>=<i>MODULES</i></dt>
 <dd>Pre-load modules specified by <i>MODULES</i>. </dd>
-<dt><code>&#8211;install-modules</code>=<i>MODULES</i></dt>
+<dt><code>--install-modules</code>=<i>MODULES</i></dt>
 <dd>Install only <i>MODULES</i> and their dependencies. The default is to install all available modules. </dd>
-<dt><code>&#8211;themes</code>=<i>THEMES</i></dt>
+<dt><code>--themes</code>=<i>THEMES</i></dt>
 <dd>Install <i>THEMES</i>. The default is to install the <i>starfield</i> theme, if available. </dd>
-<dt><code>&#8211;fonts</code>=<i>FONTS</i></dt>
+<dt><code>--fonts</code>=<i>FONTS</i></dt>
 <dd>Install <i>FONTS</i>. The default is to install the <i>unicode</i> font. </dd>
-<dt><code>&#8211;locales</code>=<i>LOCALES</i></dt>
+<dt><code>--locales</code>=<i>LOCALES</i></dt>
 <dd>Install only locales listed in <i>LOCALES</i>. The default is to install all available locales. </dd>
-<dt><code>&#8211;compress</code>=<i>no</i>,<i>xz</i>,<i>gz</i>,<i>lzo</i></dt>
+<dt><code>--compress</code>=<i>no</i>,<i>xz</i>,<i>gz</i>,<i>lzo</i></dt>
 <dd>Compress GRUB files using the specified compression algorithm. </dd>
-<dt><code>&#8211;directory</code>=<i>DIR</i></dt>
+<dt><code>--directory</code>=<i>DIR</i></dt>
 <dd>Use images and modules in <i>DIR</i>. </dd>
-<dt><code>&#8211;grub-mkimage</code>=<i>FILE</i></dt>
+<dt><code>--grub-mkimage</code>=<i>FILE</i></dt>
 <dd>Use <i>FILE</i> as <code>grub-mkimage</code>. The default is <i>/usr/bin/grub-mkimage</i>. </dd>
-<dt><code>&#8211;boot-directory</code>=<i>DIR</i></dt>
+<dt><code>--boot-directory</code>=<i>DIR</i></dt>
 <dd>Use <i>DIR</i> as the boot directory. The default is <i>/boot</i>. GRUB will put its files in a subdirectory of this directory named <i>grub</i>. </dd>
-<dt><code>&#8211;target</code>=<i>TARGET</i></dt>
+<dt><code>--target</code>=<i>TARGET</i></dt>
 <dd>Install GRUB for <i>TARGET</i> platform. The default is the platform <code>grub-install</code> is running on. </dd>
-<dt><code>&#8211;grub-setup</code>=<i>FILE</i></dt>
+<dt><code>--grub-setup</code>=<i>FILE</i></dt>
 <dd>Use <i>FILE</i> as <code>grub-setup</code>. The default is <i>/usr/bin/grub-setup</i>. </dd>
-<dt><code>&#8211;grub-mkrelpath</code>=<i>FILE</i></dt>
+<dt><code>--grub-mkrelpath</code>=<i>FILE</i></dt>
 <dd>Use <i>FILE</i> as <code>grub-mkrelpath</code>. The default is <i>/usr/bin/grub-mkrelpath</i>. </dd>
-<dt><code>&#8211;grub-probe</code>=<i>FILE</i></dt>
+<dt><code>--grub-probe</code>=<i>FILE</i></dt>
 <dd>Use <i>FILE</i> as <code>grub-probe</code>. The default is <i>/usr/bin/grub-mkrelpath</i>. </dd>
-<dt><code>&#8211;allow-floppy</dt>
+<dt><code>--allow-floppy</dt>
 <dd>Make the device also bootable as a floppy. This option is the default for /dev/fdX devices. Some BIOSes will not boot images created with this option. </dd>
-<dt>&#8211;recheck</dt>
+<dt>--recheck</dt>
 <dd>Delete any existing device map and create a new one if necessary. </dd>
-<dt>&#8211;force</dt>
+<dt>--force</dt>
 <dd>Install even if problems are detected. </dd>
-<dt>&#8211;force-file-id</dt>
+<dt>--force-file-id</dt>
 <dd>Use identifier file even if UUID is available. </dd>
-<dt>&#8211;disk-module</code>=<i>MODULE</i></dt>
+<dt>--disk-module</code>=<i>MODULE</i></dt>
 <dd>Use <i>MODULE</i> for disk access. This allows you to manually specify either <i>biosdisk</i> or <i>native</i> disk access. This option is only available on the BIOS target platform. </dd>
-<dt><code>&#8211;no-nvram</dt>
+<dt><code>--no-nvram</dt>
 <dd>Do not update the </code><i>boot-device</i> NVRAM variable. This option is only available on IEEE1275 target platforms. </dd>
-<dt><code>&#8211;removable</dt>
+<dt><code>--removable</dt>
 <dd>Treat the target device as if it is removeable. This option is only available on the EFI target platform. </dd>
-<dt>&#8211;bootloader-id</code>=<i>ID</i></dt>
+<dt>--bootloader-id</code>=<i>ID</i></dt>
 <dd>Use <i>ID</i> as the bootloader ID. This opption is only available on the EFI target platform. </dd>
-<dt><code>&#8211;efi-directory</code>=<i>DIR</i></dt>
+<dt><code>--efi-directory</code>=<i>DIR</i></dt>
 <dd>Use <i>DIR</i> as the EFI System Partition root. This opption is only available on the EFI ta rget platform. </dd>
 <dt><i>INSTALL_DEVICE</i></dt>
 <dd>Install GRUB to the block device <i>INSTALL_DEVICE</i>. </dd>

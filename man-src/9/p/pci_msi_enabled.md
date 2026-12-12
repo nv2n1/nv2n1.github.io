@@ -4,6 +4,7 @@ name: "pci_msi_enabled"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_msi_enabled/"
+description: "pci_msi_enabled - is MSI enabled?"
 ---
 
 pci_msi_enabled - is MSI enabled?
@@ -15,7 +16,7 @@ pci_msi_enabled - is MSI enabled?
 <h2>Arguments</h2>
 
 <i>void</i>
-<dl><dd></dd><dd>no arguments</dd></dl>
+<dl><dd>no arguments</dd></dl>
 
 <h2>Description</h2>
 

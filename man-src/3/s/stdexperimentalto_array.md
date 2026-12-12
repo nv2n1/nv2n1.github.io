@@ -4,6 +4,7 @@ name: "stdexperimentalto_array"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdexperimentalto_array/"
+description: "std::experimental::to_array - std::experimental::to_array"
 ---
 
 std::experimental::to_array - std::experimental::to_array
@@ -25,21 +26,21 @@ An std::array object whose elements are copy-initialized from the corresponding 
 
 <h2>Possible implementation</h2>
 
-&nbsp;<wbr>&nbsp;namespace detail { 
-&nbsp;<wbr>&nbsp;template &lt;class T, std::size_t N, std::size_t... I&gt; 
-&nbsp;<wbr>&nbsp;constexpr std::array&lt;std::remove_cv_t&lt;T&gt;, N&gt; 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;to_array_impl(T (&amp;a)[N], std::index_sequence&lt;I...&gt;) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return { {a[I]...} }; 
-&nbsp;<wbr>&nbsp;} 
-&nbsp;<wbr>&nbsp;} 
+&nbsp;&nbsp;namespace detail { 
+&nbsp;&nbsp;template &lt;class T, std::size_t N, std::size_t... I&gt; 
+&nbsp;&nbsp;constexpr std::array&lt;std::remove_cv_t&lt;T&gt;, N&gt; 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to_array_impl(T (&amp;a)[N], std::index_sequence&lt;I...&gt;) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return { {a[I]...} }; 
+&nbsp;&nbsp;} 
+&nbsp;&nbsp;} 
 
  
-&nbsp;<wbr>&nbsp;template &lt;class T, std::size_t N&gt; 
-&nbsp;<wbr>&nbsp;constexpr std::array&lt;std::remove_cv_t&lt;T&gt;, N&gt; to_array(T (&amp;a)[N]) 
-&nbsp;<wbr>&nbsp;{ 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;return detail::to_array_impl(a, std::make_index_sequence&lt;N&gt;{}); 
-&nbsp;<wbr>&nbsp;}
+&nbsp;&nbsp;template &lt;class T, std::size_t N&gt; 
+&nbsp;&nbsp;constexpr std::array&lt;std::remove_cv_t&lt;T&gt;, N&gt; to_array(T (&amp;a)[N]) 
+&nbsp;&nbsp;{ 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return detail::to_array_impl(a, std::make_index_sequence&lt;N&gt;{}); 
+&nbsp;&nbsp;}
 
 <h2>Example</h2>
 
@@ -67,5 +68,5 @@ int main()
 
 <h2>See also</h2>
 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;Creates a std::array object whose size and optionally element type are deduced from the arguments 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Creates a std::array object whose size and optionally element type are deduced from the arguments 
 make_array <i>(function template)</i> 

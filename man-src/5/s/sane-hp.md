@@ -77,10 +77,8 @@ option connect-device</pre>
 <dt><code>SANE_HOME_HP</code></dt>
 <dd>Only used for OS/2 and along with use of HP PhotoSmart PhotoScanner. Must be set to the directory where the directory .sane is located. Is used to save and read the calibration file.</dd>
 <dt><code>SANE_HP_KEEPOPEN_SCSI</code></dt>
-<dd>
-</dd><dt><code>SANE_HP_KEEPOPEN_USB</code></dt>
-<dd>
-</dd><dt><code>SANE_HP_KEEPOPEN_DEVICE</code></dt>
+<dt><code>SANE_HP_KEEPOPEN_USB</code></dt>
+<dt><code>SANE_HP_KEEPOPEN_DEVICE</code></dt>
 <dd>For each type of connection (connect-scsi, connect-usb, connect-device) it can be specified if the connection to the device should be kept open (&quot;1&quot;) or not (&quot;0&quot;). Usually the connections are closed after an operation is performed. Keeping connection open to SCSI-devices can result in errors during device IO when the scanner has not been used for some time. By default, USB-connections are kept open. Other connections are closed.</dd>
 <dt><code>SANE_HP_RDREDO</code></dt>
 <dd>Specifies number of retries for read operation before returning an EOF error. Only supported for non-SCSI devices. Default: 1 retry. Time between retries is 0.1 seconds. </dd>

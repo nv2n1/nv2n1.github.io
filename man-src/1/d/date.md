@@ -10,33 +10,33 @@ description: "date – print or set the system date and time"
 
 <p> date &#8211; print or set the system date and time </p>
 <h2>SYNOPSIS</h2>
-<p> <code>date</code> [<i>,OPTION/</i>]&#8230; [<i>,+FORMAT/</i>]<br/>
- <code>date</code> [<i>,-u|&#8211;utc|&#8211;universal/</i>] [<i>,MMDDhhmm/</i>[[<i>,CC/</i>]<i>,YY/</i>][<i>,.ss/</i>]]</p>
+<p> <code>date</code> [<i>OPTION</i>]&#8230; [<i>+FORMAT</i>]<br/>
+ <code>date</code> [<i>-u|&#8211;utc|&#8211;universal</i>] [<i>MMDDhhmm</i>[[<i>CC</i>]<i>YY</i>][<i>.ss</i>]]</p>
 <h2>DESCRIPTION</h2>
 <p> Display the current time in the given FORMAT, or set the system date. </p>
 <p> Mandatory arguments to long options are mandatory for short options too.</p>
 <dl>
-<dt><code>-d</code>, <code>&#8211;date</code>=<i>,STRING/</i></dt>
+<dt><code>-d</code>, <code>--date</code>=<i>STRING</i></dt>
 <dd> display time described by STRING, not &#8216;now&#8217;</dd>
-<dt><code>&#8211;debug</code></dt>
+<dt><code>--debug</code></dt>
 <dd> annotate the parsed date, and warn about questionable usage to stderr</dd>
-<dt><code>-f</code>, <code>&#8211;file</code>=<i>,DATEFILE/</i></dt>
-<dd> like <code>&#8211;date</code>; once for each line of DATEFILE</dd>
-<dt><code>-I[FMT]</code>, <code>&#8211;iso-8601</code>[=<i>,FMT/</i>]</dt>
+<dt><code>-f</code>, <code>--file</code>=<i>DATEFILE</i></dt>
+<dd> like <code>--date</code>; once for each line of DATEFILE</dd>
+<dt><code>-I[FMT]</code>, <code>--iso-8601</code>[=<i>FMT</i>]</dt>
 <dd> output date/time in ISO 8601 format. FMT=&#8217;date&#8217; for date only (the default), &#8216;hours&#8217;, &#8216;minutes&#8217;, &#8216;seconds&#8217;, or &#8216;ns&#8217; for date and time to the indicated precision. Example: 2006-08-14T02:34:56-06:00</dd>
-<dt><code>-R</code>, <code>&#8211;rfc-email</code></dt>
+<dt><code>-R</code>, <code>--rfc-email</code></dt>
 <dd> output date and time in RFC 5322 format. Example: Mon, 14 Aug 2006 02:34:56 <code>-0600</code></dd>
-<dt><code>&#8211;rfc-3339</code>=<i>,FMT/</i></dt>
+<dt><code>--rfc-3339</code>=<i>FMT</i></dt>
 <dd> output date/time in RFC 3339 format. FMT=&#8217;date&#8217;, &#8216;seconds&#8217;, or &#8216;ns&#8217; for date and time to the indicated precision. Example: 2006-08-14 02:34:56-06:00</dd>
-<dt><code>-r</code>, <code>&#8211;reference</code>=<i>,FILE/</i></dt>
+<dt><code>-r</code>, <code>--reference</code>=<i>FILE</i></dt>
 <dd> display the last modification time of FILE</dd>
-<dt><code>-s</code>, <code>&#8211;set</code>=<i>,STRING/</i></dt>
+<dt><code>-s</code>, <code>--set</code>=<i>STRING</i></dt>
 <dd> set time described by STRING</dd>
-<dt><code>-u</code>, <code>&#8211;utc</code>, <code>&#8211;universal</code></dt>
+<dt><code>-u</code>, <code>--utc</code>, <code>--universal</code></dt>
 <dd> print or set Coordinated Universal Time (UTC)</dd>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <p> FORMAT controls the output. Interpreted sequences are:</p>
 <dl>
@@ -150,16 +150,13 @@ description: "date – print or set the system date and time"
 <h2>EXAMPLES</h2>
 <p> Convert seconds since the epoch (1970-01-01 UTC) to a date</p>
 <dl>
-<dt>
-</dt><dd> <tt>$ date --date='@2147483647'</tt></dd></dl>
+<dd> <tt>$ date --date='@2147483647'</tt></dd></dl>
 <p> Show the time on the west coast of the US (use <a href="/docs/linux/man/1-tzselect/">tzselect</a>(1) to find TZ)</p>
 <dl>
-<dt>
-</dt><dd> <tt>$ TZ='America/Los_Angeles' date</tt></dd></dl>
+<dd> <tt>$ TZ='America/Los_Angeles' date</tt></dd></dl>
 <p> Show the local time for 9AM next Friday on the west coast of the US</p>
 <dl>
-<dt>
-</dt><dd> <tt>$ date --date='TZ=&quot;America/Los_Angeles&quot; 09:00 next Fri'</tt></dd></dl>
+<dd> <tt>$ date --date='TZ=&quot;America/Los_Angeles&quot; 09:00 next Fri'</tt></dd></dl>
 <h2>DATE STRING</h2>
 <p> The &#8211;date=STRING is a mostly free format human readable date string such as &quot;Sun, 29 Feb 2004 16:21:42 -0800&quot; or &quot;2004-02-29 16:21:42&quot; or even &quot;next Thursday&quot;. A date string may contain items indicating calendar date, time of day, time zone, day of week, relative time, relative date, and numbers. An empty string indicates the beginning of the day. The date string format is more complex than is easily documented here but is fully described in the info documentation.</p>
 <h2>AUTHOR</h2>

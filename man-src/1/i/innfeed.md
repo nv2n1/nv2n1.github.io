@@ -20,8 +20,7 @@ description: "innfeed – multi-host, multi-connection, streaming NNTP feeder."
 <p> The recommended way to restart innfeed when run in channel mode is therefore to tell innd to close the pipe and spawn a new innfeed process. This can be done with &#8220;ctlinnd flush &lt;feed&gt;&#8221; where &lt;feed&gt; is the name of the innfeed channel feed in &#8220;<i>newsfeeds</i>&#8221;. </p>
 <p> Funnel-file mode is used when a filename is given as an argument or the &#8220;input-file&#8221; keyword is given in the config file. In funnel file mode it reads the specified file for the same formatted information as innd would give in channel mode. It is expected that innd is continually writing to this file, so when innfeed reaches the end of the file it will check periodically for new information. To prevent the funnel file from growing without bounds, you will need to periodically move the file to the side (or simply remove it) and have innd flush the file. Then, after the file is flushed by innd, you can send innfeed a SIGALRM, and it too will close the file and open the new file created by innd. Something like: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 innfeed -p /var/run/news/innfeed.pid my-funnel-file &amp;
 while true; do
@@ -40,8 +39,7 @@ done
 <p> This last file (&#8220;<i>foo</i>&#8221;) is never created by innfeed, but if innfeed notices it, it will rename it to &#8220;<i>foo.input</i>&#8221; at the next opportunity and will start reading from it. This lets you create a batch file and put it in a place where innfeed will find it. You should never alter the .input or .output files of a running innfeed. </p>
 <p> The format of these last three files is one of the following: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 /path/to/article &lt;message-id&gt;
 @token@ &lt;message-id&gt;
@@ -156,8 +154,8 @@ done
 <p> Innfeed does not automatically grab the file out of out.going&#8211;this needs to be prepared for it by external means. </p>
 <p> Probably too many other bugs to count.</p>
 <h2>FILES</h2>
-<p> innfeed.conf<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>config file.</p>
-<p> innfeed<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt><tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>directory for backlog files.</p>
+<p> innfeed.conf<tt>&nbsp;&nbsp;&nbsp;</tt>config file.</p>
+<p> innfeed<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>directory for backlog files.</p>
 <h2>HISTORY</h2>
 <p> Written by James Brister &lt;brister [at] vix.com&gt; for InterNetNews. This is revision 7799, dated 2008-04-26.</p>
 <h2>SEE ALSO</h2>

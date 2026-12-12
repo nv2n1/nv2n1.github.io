@@ -4,15 +4,16 @@ name: "ncl_c_csvorod"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_c_csvorod/"
+description: "c_csvorod - calculate Voronoi polygons for points on a sphere."
 ---
 
 c_csvorod - calculate Voronoi polygons for points on a sphere.
 <h2>Function Prototype</h2><pre>void c_csvorod(int, double [], double [], 
-<br>
+<br/>
  int, int, double [], double [], double [], 
-<br>
+<br/>
  int *, int *, int [], int *);</pre><h2>Synopsis</h2><pre>void *c_csvorod (n, rlat, rlon, ni, nf, plat, plon, rc,
-<br>
+<br/>
  nca, numv, nv, ier);</pre><h2>Description</h2><dl COMPACT><dt>n
 </dt><dd>The number of input data points, n &gt; 2.
 </dd><dt>rlat

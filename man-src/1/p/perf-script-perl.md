@@ -23,8 +23,7 @@ perf script [-s[Perl]:script[.pl]]
 <p> Most of the event&#8217;s field values are passed as arguments to the handler function; some of the less common ones aren&#8217;t &#8211; those are available as calls back into the perf executable (see below). </p>
 <p> As an example, the following perf record command can be used to record all sched_wakeup events in the system: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 # perf record -a -e sched:sched_wakeup
 </pre>
@@ -32,8 +31,7 @@ perf script [-s[Perl]:script[.pl]]
 <p> Traces meant to be processed using a script should be recorded with the above option: -a to enable system-wide collection. </p>
 <p> The format file for the sched_wakep event defines the following fields (see /sys/kernel/debug/tracing/events/sched/sched_wakeup/format): </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 .ft C<br/>
     format : field : unsigned short common_type;<br/>
 field : unsigned char common_flags;<br/>
@@ -48,8 +46,7 @@ field : int target_cpu;<br/>
 </dd></dl>
 <p> The handler function for this event would be defined as: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 .ft C
 sub sched::sched_wakeup
@@ -65,8 +62,7 @@ sub sched::sched_wakeup
 <p> The $common_* arguments in the handler&#8217;s argument list are the set of arguments passed to all event handlers; some of the fields correspond to the common_* fields in the format file, but some are synthesized, and some of the common_* fields aren&#8217;t common enough to to be passed to every event as arguments but are available as library functions. </p>
 <p> Here&#8217;s a brief description of each of the invariant event args: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 $event_name                the name of the event as text
 $context                   an opaque 'cookie' used in calls back into perf
@@ -82,8 +78,7 @@ $common_comm               the name of the current process
 <h2>SCRIPT LAYOUT</h2>
 <p> Every perf script Perl script should start by setting up a Perl module search path and &#8216;use&#8217;ing a few support modules (see module descriptions below): </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 .ft C
     use lib "$ENV{'PERF_EXEC_PATH'}/scripts/perl/Perf-Trace-Util/lib";
@@ -98,8 +93,7 @@ use Perf::Trace::Util;
 <p> Aside from the event handler functions discussed above, every script can implement a set of optional functions: </p>
 <p> <code>trace_begin</code>, if defined, is called before any event is processed and gives scripts a chance to do setup tasks: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 .ft C
  sub trace_begin
@@ -110,8 +104,7 @@ use Perf::Trace::Util;
 </dd></dl>
 <p> <code>trace_end</code>, if defined, is called after all events have been processed and gives scripts a chance to do end-of-script tasks, such as display results: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 .ft C
 sub trace_end
@@ -122,8 +115,7 @@ sub trace_end
 </dd></dl>
 <p> <code>trace_unhandled</code>, if defined, is called after for any event that doesn&#8217;t have a handler explicitly defined for it. The standard set of common arguments are passed into it: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 .ft C
 sub trace_unhandled
@@ -141,8 +133,7 @@ sub trace_unhandled
 <p> These functions provide some essential functions to user scripts. </p>
 <p> The <code>flag_str</code> and <code>symbol_str</code> functions provide human-readable strings for flag and symbolic fields. These correspond to the strings and values parsed from the <i>print fmt</i> fields of the event format files: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 flag_str($event_name, $field_name, $field_value) - returns the string representation corresponding to $field_value for the flag field $field_name of event $event_name
 symbol_str($event_name, $field_name, $field_value) - returns the string representation corresponding to $field_value for the symbolic field $field_name of event $event_name
@@ -152,8 +143,7 @@ symbol_str($event_name, $field_name, $field_value) - returns the string represen
 <p> Some of the <i>common</i> fields in the event format file aren&#8217;t all that common, but need to be made accessible to user scripts nonetheless. </p>
 <p> Perf::Trace::Context defines a set of functions that can be used to access this data in the context of the current event. Each of these functions expects a $context variable, which is the same as the $context variable passed into every event handler as the second argument. </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 common_pc($context) - returns common_preempt count for the current event
 common_flags($context) - returns common_flags for the current event
@@ -163,8 +153,7 @@ common_lock_depth($context) - returns common_lock_depth for the current event
 <h3>Perf::Trace::Util Module</h3>
 <p> Various utility functions for use with perf script: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
 nsecs($secs, $nsecs) - returns total nsecs given secs/nsecs pair
 nsecs_secs($nsecs) - returns whole secs portion given nsecs

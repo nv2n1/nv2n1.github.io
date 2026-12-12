@@ -10,13 +10,11 @@ description: "kermit – C-Kermit 9.0: transport- and platform-independent inter
 
 <p> kermit &#8211; <code>C-Kermit 9.0:</code> transport- and platform-independent interactive and scriptable communications software.</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p> This document is intended to give the beginner sufficient information to make basic (if not advanced) use of C-Kermit 9.0. Although it might be rather long for a Unix manual page, it&#8217;s still far shorter than the C-Kermit manual, which should be consulted for advanced topics such as customization, character-sets, scripting, etc. We also attempt to provide a clear structural overview of C-Kermit&#8217;s many capabilities, functional areas, states, and modes and their interrelation, that should be helpful to beginners and veterans alike, as well as to those upgrading to version 9.0 from earlier releases.</dd></dl>
 <p> This document is also available as a Web page at:</p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <p><a rel="nofollow" href="http://www.columbia.edu/kermit/ckututor.html">http://www.columbia.edu/kermit/ckututor.html</a></dd></dl>
 <h2>DESCRIPTION</h2>
 <p> C-Kermit is an all-purpose communications software package from the Kermit Project at Columbia University that: </p>
@@ -39,17 +37,17 @@ Is customizable in every aspect of its operation.
 <p> C-Kermit is a modem program, a Telnet client, an Rlogin client, an FTP client, an HTTP client, and on selected platforms, also an X.25 client. It can make its own secure Internet connections using IETF-approved security methods including Kerberos IV, Kerberos V, SSL/TLS, and SRP and it can also make SSH connections through your external SSH client application. It can be the far-end file-transfer or client/server partner of your desktop Kermit client. It can also accept incoming dialed and network connections. It can even be installed as an Internet service on its own standard TCP socket, 1649 [RFC2839, RFC2840]. </p>
 <p> And perhaps most important, everything you can do &quot;by hand&quot; (interactively) with C-Kermit, can be &quot;scripted&quot; (automated) using its built-in cross-platform transport-independent script programming language, which happens to be identical to its interactive command language. </p>
 <p> This manual page offers an overview of C-Kermit 9.0 for Unix (&quot;Unix&quot; is an operating system family that includes AIX, DG/UX, FreeBSD, HP-UX, IRIX, Linux, Mac OS X, NetBSD, OpenBSD, Open Server, Open Unix, QNX, Solaris, SunOS, System V R3, System V R4, Tru64 Unix, Unixware, Xenix, and many others). For thorough coverage, please consult the published C-Kermit manual and supplements (see DOCUMENTATION below). For further information about C-Kermit, Kermit software for other platforms, and Kermit manuals, visit the Kermit Project website: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://www.columbia.edu/kermit/">http://www.columbia.edu/kermit/</a> </p>
+<p>&nbsp;&nbsp;<a rel="nofollow" href="http://www.columbia.edu/kermit/">http://www.columbia.edu/kermit/</a> </p>
 <p> This is a longer-than-average manual page, and yet it barely scratches the surface. Don&#8217;t be daunted. C-Kermit is a large and complex package, evolving over decades of practice and experience, but that doesn&#8217;t mean it&#8217;s hard to learn or use. Its most commonly used functions are explained here with pointers to additional information elsewhere.</p>
 <h2>SYNOPSIS</h2>
-<p> <code>kermit [</code> <i>filename</i> <code>] [</code> <i>options</i> <code>] [ {=,&#8211;,+}</code> <i>text</i> <code>] ]</code> </p>
+<p> <code>kermit [</code> <i>filename</i> <code>] [</code> <i>options</i> <code>] [ {=,--,+}</code> <i>text</i> <code>] ]</code> </p>
 <p> or: </p>
 <p> <code>kermit </code> <i>URL</i> </p>
 <p> If the first command-line argument is the name of a file, interactive-mode commands are executed from the file. The &#8216;=&#8217; (or &quot;&#8211;&quot;) argument tells Kermit not to parse the remainder of the command line, but to make the words following &#8216;=&#8217; available as \%1, \%2, &#8230; \%9. The &quot;+&quot; argument is like &quot;=&quot; but for use in &quot;kerbang scripts&quot; (explained below). A second command-line format allows the one and only argument to be a Telnet, FTP, HTTP, or IKSD URL. </p>
 <p> Order of execution:</p>
 <dl>
 <dt>
-&nbsp;<wbr>1.</dt>
+&nbsp;1.</dt>
 <dd> The command file (if any).</dd>
 <dt>
 <pre>
@@ -57,25 +55,24 @@ Is customizable in every aspect of its operation.
 The initialization file, if any, unless suppressed with -Y.
 </pre>
 </dd><dt>
-&nbsp;<wbr>3.</dt>
+&nbsp;3.</dt>
 <dd> The customization file (if it is executed by the initialization file).</dd>
 <dt>
-&nbsp;<wbr>4.</dt>
+&nbsp;4.</dt>
 <dd> The command-line URL (if any, and if so, execution stops here).</dd>
 <dt>
-&nbsp;<wbr>5.</dt>
+&nbsp;5.</dt>
 <dd> Command-line options (if any).</dd>
 <dt>
-&nbsp;<wbr>6.</dt>
+&nbsp;6.</dt>
 <dd> Interactive commands.</dd></dl>
 <p> Some command-line options can cause actions (such as -s to send a file); others just set parameters. If any action options are included on the command line, Kermit exits when finished unless also given the -S (&quot;stay&quot;) option. If no action options are given, no initialization or command files contained an EXIT or QUIT command, and no fatal errors occurred, Kermit issues its prompt and waits for you to type commands.</p>
 <dl>
-<dt>
-</dt><dd> Bear in mind that C-Kermit can be built with selected features disabled, and also that certain features are not available on all platforms. For example, C-Kermit can&#8217;t be built with TCP/IP support on a platform that does not have TCP/IP header files and libraries (and even if Kermit does include TCP/IP support, it can&#8217;t be used to make TCP/IP connections on a computer that does not have a TCP/IP stack installed). If your version of C-Kermit lacks a feature mentioned here, use its SHOW FEATURES command to see what might have been excluded.</dd></dl>
+<dd> Bear in mind that C-Kermit can be built with selected features disabled, and also that certain features are not available on all platforms. For example, C-Kermit can&#8217;t be built with TCP/IP support on a platform that does not have TCP/IP header files and libraries (and even if Kermit does include TCP/IP support, it can&#8217;t be used to make TCP/IP connections on a computer that does not have a TCP/IP stack installed). If your version of C-Kermit lacks a feature mentioned here, use its SHOW FEATURES command to see what might have been excluded.</dd></dl>
 <p> C-Kermit has three kinds of commands: regular single-letter command-line options, extended-format command-line options, and interactive commands. </p>
 <p> Like most Unix commands, C-Kermit can be be given options on the command line. But C-Kermit also can be used interactively by giving it commands composed of words, which are more intuitive than cryptic command-line options, and more flexible too. In other words, you don&#8217;t have to use C-Kermit&#8217;s command-line options, but they are available if you want to. (By the same token, you don&#8217;t have to use its interactive commands either &#8212; you can use either or both in any combination.) </p>
 <p> C-Kermit is generally installed in the PATH as &quot;kermit&quot;, and therefore is invoked by typing the word &quot;kermit&quot; (lowercase) at the shell prompt, and then pressing the Return or Enter key. If you wish to include command-line options, put them after the word &quot;kermit&quot; but before pressing Return or Enter, separated by spaces, for example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>$&nbsp;<wbr>kermit -s ckermit.tar.gz </p>
+<p>&nbsp;&nbsp;$&nbsp;kermit -s ckermit.tar.gz </p>
 <p> (&#8216;$&#8217; is the shell prompt; &quot;kermit -s ckermit.tar.gz&quot; is what you type, followed by Return or Enter.)</p>
 <h2>OPTIONS</h2>
 <p> Here is a list of C-Kermit&#8217;s single-letter command-line options, which start with a single dash (-), in ASCII (&quot;alphabetical&quot;) order. Alphabetic case is significant (-A is not the same as -a). Action options are tagged &quot;ACTION&quot;.</p>
@@ -177,31 +174,31 @@ The initialization file, if any, unless suppressed with -Y.
 <p> Extended command-line options (necessary because single-letter ones are about used up) start with two dashes (&#8211;), with words rather than single letters as option names. If an extended option takes an argument, it is separated from the option word by a colon (:). Extended options include: </p>
 <dl>
 <dt>
-&nbsp;<wbr>&#8211;bannerfile:filename</dt>
+&nbsp;&#8211;bannerfile:filename</dt>
 <dd> File to display upon startup or IKSD login.</dd>
 <dt>
-&nbsp;<wbr>&#8211;cdfile:filename</dt>
+&nbsp;&#8211;cdfile:filename</dt>
 <dd> File to be sent for display to the client when server changes directory (filename is relative to the changed-to directory).</dd>
 <dt>
-&nbsp;<wbr>&#8211;cdmessage:{on,off}</dt>
+&nbsp;&#8211;cdmessage:{on,off}</dt>
 <dd> Enable/disable the server CD message feature.</dd>
 <dt>
-&nbsp;<wbr>&#8211;help</dt>
+&nbsp;&#8211;help</dt>
 <dd> Prints usage message for extended options.</dd>
 <dt>
-&nbsp;<wbr>&#8211;helpfile:filename</dt>
+&nbsp;&#8211;helpfile:filename</dt>
 <dd> Designates a file containing custom text to replace the top-level HELP command.</dd>
 <dt>
-&nbsp;<wbr>&#8211;nointerrupts</dt>
+&nbsp;&#8211;nointerrupts</dt>
 <dd> Disables keyboard interrupts.</dd>
 <dt>
-&nbsp;<wbr>&#8211;noperms</dt>
+&nbsp;&#8211;noperms</dt>
 <dd> Disables the Kermit protocol file Permissions attribute, to prevent transmission of file permissions (protection) from sender to receiver.</dd>
 <dt>
-&nbsp;<wbr>&#8211;version</dt>
+&nbsp;&#8211;version</dt>
 <dd> (ACTION) C-Kermit prints its version number.</dd></dl>
 <p> Plus several other IKSD-Only options described at: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://www.columbia.edu/kermit/iksd.html">http://www.columbia.edu/kermit/iksd.html</a> </p>
+<p>&nbsp;&nbsp;<a rel="nofollow" href="http://www.columbia.edu/kermit/iksd.html">http://www.columbia.edu/kermit/iksd.html</a> </p>
 <p> See the file-transfer section for examples of command-line invocation.</p>
 <h2>COMMAND LANGUAGE</h2>
 <p> C-Kermit&#8217;s interactive command language is the subject of a 622-page book and another several hundred pages of updates, far too much for a manual page. But it&#8217;s not hard to get started. At the shell prompt, just type &quot;kermit&quot; to get C-Kermit&#8217;s interactive command prompt: </p>
@@ -211,9 +208,9 @@ The initialization file, if any, unless suppressed with -Y.
 </pre>
 <p> Begin by typing &quot;help&quot; (and then press the Return or Enter key) for a top-level overview, read it, and go from there. Your second command should probably be &quot;intro&quot; (introduction). Note the prompt shows your current directory (unless you tell Kermit to prompt you with something else). </p>
 <p> Interactive commands are composed mainly of regular English words, usually in the form of imperative sentences, such as: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>send oofa.txt </p>
+<p>&nbsp;&nbsp;send oofa.txt </p>
 <p> which tells Kermit to send (transfer) the file whose name is oofa.txt, or: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>set transfer mode automatic </p>
+<p>&nbsp;&nbsp;set transfer mode automatic </p>
 <p> which sets Kermit&#8217;s &quot;transfer mode&quot; to &quot;automatic&quot; (whatever that means). </p>
 <p> While typing commands, you can abbreviate, ask for help (by pressing the &quot;?&quot; key anywhere in a command), complete keywords or filenames (with the Tab or Esc key), and edit your typing with Backspace or Delete, Ctrl-W, Ctrl-U, etc. You can also recall previous commands, save your command history, and who knows what else. Give the INTRO command for details. </p>
 <p> C-Kermit has hundreds of commands, and they can be issued in infinite variety and combinations, including commands for:<br/>
@@ -244,32 +241,32 @@ Interacting with local programs(RUN, EXEC, PTY, &#8230;)</p>
 <p>    &amp; bull;<br/>
 Logging things(LOG SESSION, LOG PACKETS, LOG DEBUG, &#8230;)<br/>
  And of course QUIT or EXIT to get out and HELP to get help, and for programmers: loops, decision making, variables, arrays, associative arrays, integer and floating point arithmetic, macros, built-in and user-defined functions, string manipulation, pattern matching, block structure, scoping, recursion, and all the rest. To get a list of all C-Kermit&#8217;s commands, type a question mark (?) at the prompt. To get a description of any command, type HELP followed by the name of the command, for example: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>help send </p>
+<p>&nbsp;&nbsp;help send </p>
 <p> The command interruption character is Ctrl-C (hold down the Ctrl key and press the C key). </p>
 <p> The command language &quot;escape character&quot;, used to introduce variable names, function invocations, and so on, is backslash (). If you need to include a literal backslash in a command, type two of them, e.g.: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>get c:\k95\k95custom.ini</p>
+<p>&nbsp;&nbsp;get c:\k95\k95custom.ini</p>
 <h3>Command Files, Macros, and Scripts</h3>
 <p> A file containing Kermit commands is called a Kermit command file or Kermit script. It can be executed with Kermit&#8217;s TAKE command: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>(/current/dir)&nbsp;<wbr>C-Kermit&gt;&nbsp;<wbr>take commandfile </p>
+<p>&nbsp;&nbsp;(/current/dir)&nbsp;C-Kermit&gt;&nbsp;take commandfile </p>
 <p> (where &quot;commandfile&quot; is the name of the command file). Please don&#8217;t pipe a command file into Kermit&#8217;s standard input (which might or might not work); if you have Kermit commands in a file, tell Kermit to TAKE the file. </p>
 <p> In Unix only, a Kermit command file can also be executed directly by including a &quot;kerbang&quot; line as the first line of the file: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#!/usr/local/bin/kermit&nbsp;<wbr>+ </p>
+<p>&nbsp;&nbsp;#!/usr/local/bin/kermit&nbsp;+ </p>
 <p> That is, a top line that starts with &quot;#!&quot;, followed immediately by the full path of the Kermit executable, and then, if the Kermit script is to be given arguments on the command line, a space and a plus sign. The script file must also have execute permission: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>chmod&nbsp;<wbr>+x commandfile </p>
+<p>&nbsp;&nbsp;chmod&nbsp;+x commandfile </p>
 <p> Except for the &quot; +&quot; part, this is exactly the same as you would do for a shell script, a Perl script, etc. Here&#8217;s a simple but useless example script that regurgitates its arguments (up to three of them): </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>#!/usr/local/bin/kermit&nbsp;<wbr>+<br/>
-&nbsp;<wbr>&nbsp;<wbr>if defined&nbsp;<wbr>\%1 echo&nbsp;<wbr>&quot;Argument 1:&nbsp;<wbr>\%1&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>if defined&nbsp;<wbr>\%2 echo&nbsp;<wbr>&quot;Argument 2:&nbsp;<wbr>\%2&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>if defined&nbsp;<wbr>\%3 echo&nbsp;<wbr>&quot;Argument 3:&nbsp;<wbr>\%3&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>if defined&nbsp;<wbr>\%4 echo&nbsp;<wbr>&quot;etc&#8230;&quot;<br/>
-&nbsp;<wbr>&nbsp;<wbr>exit </p>
+<p>&nbsp;&nbsp;#!/usr/local/bin/kermit&nbsp;+<br/>
+&nbsp;&nbsp;if defined&nbsp;\%1 echo&nbsp;&quot;Argument 1:&nbsp;\%1&quot;<br/>
+&nbsp;&nbsp;if defined&nbsp;\%2 echo&nbsp;&quot;Argument 2:&nbsp;\%2&quot;<br/>
+&nbsp;&nbsp;if defined&nbsp;\%3 echo&nbsp;&quot;Argument 3:&nbsp;\%3&quot;<br/>
+&nbsp;&nbsp;if defined&nbsp;\%4 echo&nbsp;&quot;etc&#8230;&quot;<br/>
+&nbsp;&nbsp;exit </p>
 <p> If this file is stored in your current directory as &quot;commandfile&quot;, then: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>./commandfile one two three four five </p>
+<p>&nbsp;&nbsp;./commandfile one two three four five </p>
 <p> prints: </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>Argument 1: one<br/>
-&nbsp;<wbr>&nbsp;<wbr>Argument 2: two<br/>
-&nbsp;<wbr>&nbsp;<wbr>Argument 3: three<br/>
-&nbsp;<wbr>&nbsp;<wbr>etc&#8230; </p>
+<p>&nbsp;&nbsp;Argument 1: one<br/>
+&nbsp;&nbsp;Argument 2: two<br/>
+&nbsp;&nbsp;Argument 3: three<br/>
+&nbsp;&nbsp;etc&#8230; </p>
 <p> This illustrates the basic structure of a standalone Kermit script: the &quot;kerbang line&quot;, then some commands. It should end with &quot;exit&quot; unless you want the Kermit prompt to appear when it is finished. \%1 is the first argument, \%2 the second, and so on. </p>
 <p> You can also create your own commands by defining named macros composed of other Kermit commands (or macros). For example: </p>
 <p>define mydelete<br/>
@@ -300,7 +297,7 @@ define myundelete<br/>
 }<br/>
  These sample macros are not exactly production quality (they don&#8217;t handle filenames that include path segments, they don&#8217;t handle multiple files, etc), but you get the idea: you can pass arguments to macros, and they can check them and make other kinds of decisions. If you put the above lines into your initialization or customization file (explained below), you&#8217;ll have MYDELETE and MYUNDELETE commands available every time you start Kermit, at least as long as you don&#8217;t suppress execution of the initialization file. (Exercise for the reader: Make these macros generally useful: remove limitations, add trashcan display, browsing, emptying, etc.) </p>
 <p> Kerbang scripts execute without the initialization file. This to keep them portable and also to make them start faster. If you want to write Kerbang scripts that depend on the initialization file, include the command </p>
-<p>&nbsp;<wbr>&nbsp;<wbr>take&nbsp;<wbr>(home).kermrc </p>
+<p>&nbsp;&nbsp;take&nbsp;(home).kermrc </p>
 <p> at the desired spot in the script. By the way, (xxx) is a built-in variable (xxx is the variable name, &quot;home&quot; in this case). To see what built-in variables are available, type &quot;show variables&quot; at the C-Kermit prompt. To see what else you can show, type &quot;show ?&quot;. \m(xxx) is a user defined variable (strictly speaking, it is a macro used as a variable).</p>
 <h3>Command List</h3>
 <p> C-Kermit has more than 200 top-level commands, and some of these, such as SET, branch off into hundreds of subcommands of their own, so it&#8217;s not practical to describe them all here. Instead, here&#8217;s a concise list of the most commonly used top-level commands, grouped by category. To learn about each command, type &quot;help&quot; followed by the command name, e.g. &quot;help set&quot;. Terms such as Command state and Connect state are explained in subsequent sections. </p>
@@ -553,8 +550,7 @@ define myundelete<br/>
 </dl>
 <h3>Script Programming</h3>
 <dl>
-<dt>
-</dt><dd> DEFINE, DECLARE, UNDEFINE, UNDECLARE, ASSIGN, EVALUATE, SEXPRESSION, ARRAY, SORT, INPUT, OUTPUT, IF, FOR, WHILE, SWITCH, GOTO, ECHO, ASK, GETC, GETOK, ASSERT, WAIT, SLEEP, FOPEN, FREAD, FWRITE, FCLOSE, STOP, END, RETURN, LEARN, SHIFT, TRACE, VOID, INCREMENT, DECREMENT, &#8230; For these and many more you&#8217;ll need to consult the manual and supplements, and/or visit the Kermit Script Library, which also includes a brief tutorial. Hint: HELP LEARN to find out how to get Kermit to write simple scripts for you.</dd></dl>
+<dd> DEFINE, DECLARE, UNDEFINE, UNDECLARE, ASSIGN, EVALUATE, SEXPRESSION, ARRAY, SORT, INPUT, OUTPUT, IF, FOR, WHILE, SWITCH, GOTO, ECHO, ASK, GETC, GETOK, ASSERT, WAIT, SLEEP, FOPEN, FREAD, FWRITE, FCLOSE, STOP, END, RETURN, LEARN, SHIFT, TRACE, VOID, INCREMENT, DECREMENT, &#8230; For these and many more you&#8217;ll need to consult the manual and supplements, and/or visit the Kermit Script Library, which also includes a brief tutorial. Hint: HELP LEARN to find out how to get Kermit to write simple scripts for you.</dd></dl>
 <p> Many of Kermit&#8217;s commands have synonyms, variants, relatives, and so on. For example, MSEND is a version of SEND that accepts a list of file specifications to be sent, rather than just one file specification, and MPUT is a synonym of MSEND. MOVE means to SEND and then DELETE the source file if successful. MMOVE is like MOVE, but accepts a list of filespecs, and so on. These are described in the full documentation. </p>
 <p> Use question mark to feel your way through an unfamiliar command, as in this example: </p>
 <pre>
@@ -585,24 +581,24 @@ define myundelete<br/>
 <dl>
 <dt>Command state</dt>
 <dd> In this state, Kermit reads commands from: </dd>
-<p> &bull;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>Your keyboard; or:</p>
-<p> &bull;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>A file, or:</p>
-<p> &bull;<tt>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></tt>A macro definition.</p>
+<p> &bull;<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Your keyboard; or:</p>
+<p> &bull;<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>A file, or:</p>
+<p> &bull;<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>A macro definition.</p>
 <p> You can exit from Command state back to Unix with the EXIT or QUIT command (same thing). You can enter Connect state with any of various commands (CONNECT, DIAL, TELNET, etc). You can enter file transfer state with commands like SEND, RECEIVE, and GET. You can enter Server state with the SERVER command. The TAKE command tells Kermit to read and execute commands from a file. The (perhaps implied) DO command tells Kermit to read and execute commands from a macro definition. While in Command state, you can interrupt any command, macro, or command file by typing Ctrl-C (hold down the Ctrl key and press the C key); this normally brings you back to the prompt.</p>
 <dt>Shell state</dt>
 <dd> You can invoke an inferior shell or external command from the Kermit command prompt by using the PUSH, RUN (!), EDIT, or BROWSE command. While the inferior shell or command is active, Kermit is suspended and does nothing. Return to Kermit Command state by exiting from the inferior shell or application.</dd>
 <dt>Connect state</dt>
 <dd> In this state, which can be entered only when in Local mode (i.e. when Kermit has made a connection to another computer), Kermit is acting as a terminal to the remote computer. Your keystrokes are sent to the remote computer and characters that arrive over the communication connection are displayed on your screen. This state is entered when you give a CONNECT, DIAL, TELNET, RLOGIN, or IKSD command. You can return to command state by logging out of the remote computer, or by typing: </dd>
-<p>&nbsp;<wbr>&nbsp;<wbr>Ctrl-\c </p>
+<p>&nbsp;&nbsp;Ctrl-\c </p>
 <p> That is: Hold down the Ctrl key and press the backslash key, then let go of the Ctrl key and press the C key. This is called escaping back. Certain other escape-level commands are also provided; type Ctrl-\? for a list. For example, you can enter Shell state with: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>Ctrl-\! </p>
+&nbsp;&nbsp;Ctrl-\! </p>
 <p> To send a Ctrl-\ to the host while in Connect state, type two of them in a row. See HELP CONNECT and HELP SET ESCAPE for more info. </p>
 <dt>Local file-transfer state</dt>
 <dd> <p> In this state, Kermit is sending packets back and forth with the other computer in order to transfer a file or accomplish some other file-related task. And at the same time, it is displaying its progress on your screen and watching your keyboard for interruptions. In this state, the following single-keystroke commands are accepted: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>X</dt>
 <dd> <p> Interrupt the current file and go on to the next (if any). </p>
@@ -650,7 +646,7 @@ define myundelete<br/>
 <dt>Making an SSH Connection</dt>
 <dd> <p> Unlike Telnet and Rlogin, SSH connections are not built-in, but handled by running your external SSH client through a pseudoterminal. Using C-Kermit to control the SSH client gives you all of Kermit&#8217;s features (file transfer, character-set conversion, scripting, etc) over SSH. </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>ssh foo.bar.com </p>
+&nbsp;&nbsp;ssh foo.bar.com </p>
 <p> More info: HELP SSH, HELP SET SSH. </p>
  </dd>
 <dt>Dialing with a Modem</dt>
@@ -698,22 +694,22 @@ define myundelete<br/>
 <dt>Downloading Files</dt>
 <dd> <p> Let&#8217;s say you have Kermit 95, C-Kermit, or MS-DOS Kermit on your desktop computer, with a connection to a Unix computer that has C-Kermit installed as &quot;kermit&quot;. To download a file (send it from Unix to your desktop computer), just type the following command at your Unix shell prompt: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>kermit -s oofa.txt </p>
+&nbsp;&nbsp;kermit -s oofa.txt </p>
 <p> (where oofa.txt is the filename). If you want to send more than one file, you can put as many filenames as you want on the command line, and they can be any combination of text and binary: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>kermit -s oofa.txt oofa.zip oofa.html oofa.tar.gz </p>
+&nbsp;&nbsp;kermit -s oofa.txt oofa.zip oofa.html oofa.tar.gz </p>
 <p> and/or you can use wildcards to send groups of files: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>kermit -s oofa.* </p>
+&nbsp;&nbsp;kermit -s oofa.* </p>
 <p> If you want to send a file under an assumed name, use: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>kermit -s friday.txt -a today.txt </p>
+&nbsp;&nbsp;kermit -s friday.txt -a today.txt </p>
 <p> This sends the file friday.txt but tells the receiving Kermit that its name is today.txt. In all cases, as noted, when the file transfer is finished, your desktop Kermit returns automatically to Connect state. No worries about escaping back, re-connecting, text/binary mode switching. Almost too easy, right? </p>
  </dd>
 <dt>Uploading Files</dt>
 <dd> <p> To upload files (send them from your desktop computer to the remote Unix computer) do the same thing, but use the -g (GET) option instead of -s: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>kermit -g oofa.txt </p>
+&nbsp;&nbsp;kermit -g oofa.txt </p>
 <p> This causes your local Kermit to enter server mode; then the remote Kermit program requests the named file and the local Kermit sends it and returns automatically to Connect state when done. </p>
 <p> If you want to upload multiple files, you have have use shell quoting rules, since these aren&#8217;t local files: </p>
 <pre><code>  kermit -g &quot;oofa.txt oofa.zip oofa.html oofa.tar.gz&quot;
@@ -721,24 +717,24 @@ define myundelete<br/>
 </code></pre>
 <p> If you want to upload a file but store it under a different name, use: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>kermit -g friday.txt -a today.txt </p>
+&nbsp;&nbsp;kermit -g friday.txt -a today.txt </p>
  </dd>
 <dt>Kermit Transfers the Old-Fashioned Way</dt>
 <dd> <p> If your desktop communications software does not support autoupload or autodownload, or it does not include Kermit server mode, the procedure requires more steps. </p>
 <p> To download a file, type: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>kermit -s filename </p>
+&nbsp;&nbsp;kermit -s filename </p>
 <p> on the host as before, but if nothing happens automatically in response to this command, you have to switch your desktop communications software into Kermit Receive state. This might be done by escaping back using keyboard characters or hot keys (Alt-x is typical) and/or with a command (like RECEIVE) or a menu. When the file transfer is complete, you have to go back to Connect state, Terminal emulation, or whatever terminology applies to your desktop communications software. </p>
 <p> To upload a file, type: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>kermit -r </p>
+&nbsp;&nbsp;kermit -r </p>
 <p> on the host (rather than &quot;kermit -g&quot;). This tells C-Kermit to wait passively for a file to start arriving. Then regain the attention of your desktop software (Alt-x or whatever) and instruct it to send the desired file(s) with Kermit protocol. When the transfer is finished, return to the Connect or Terminal screen. </p>
  </dd>
 <dt>If File Transfer Fails</dt>
 <dd> <p> Although every aspect of Kermit&#8217;s operation can be finely tuned, there are also three short and simple &quot;omnibus tuning&quot; commands you can use for troubleshooting: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>FAST</dt>
 <dd> <p> Use fast file-transfer settings. This has been the default since C-Kermit 7.0 now that most modern computers and connections support it. If transfers fail with fast settings, try . . . </p>
@@ -756,7 +752,7 @@ define myundelete<br/>
 <dd> <p> Obviously there is a lot more to Kermit file transfer, including all sorts of interactive commands, preferences, options, logging, debugging, troubleshooting, and anything else you can imagine but that&#8217;s what the manual and updates are for. Here are a few topics you can explore if you&#8217;re interested by Typing HELP for the listed commands: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>Logging transfers:</dt>
 <dd> <p> LOG TRANSACTIONS (HELP LOG) </p>
@@ -820,7 +816,7 @@ define myundelete<br/>
  </dd></dl>
 <p> Pending publication of the next edition of the manual, the Kermit FTP client is thoroughly documented at the Kermit Project website: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://www.columbia.edu/kermit/ftpclient.html">http://www.columbia.edu/kermit/ftpclient.html</a> </p>
+&nbsp;&nbsp;<a rel="nofollow" href="http://www.columbia.edu/kermit/ftpclient.html">http://www.columbia.edu/kermit/ftpclient.html</a> </p>
 <p> You also can use HELP FTP and HELP SET FTP to get descriptions of Kermit&#8217;s FTP-related commands. </p>
 <p> The HTTP client is similar to the FTP one, except you prefix each command with HTTP instead of FTP: HTTP OPEN, HTTP GET, HTTP PUT, HTTP CLOSE, etc. Type HELP HTTP for details, or visit the to view the manual supplements. HTTP connections can be open at the same time as regular serial or Telnet connections and FTP connections. So Kermit can manage up to three types connections simultaneously.  </p>
 <h2>INTERNET KERMIT SERVICE</h2>
@@ -831,38 +827,38 @@ define myundelete<br/>
 </code></pre>
 <p> The IKSD command is equivalent to a TELNET command specifying port 1649. For more information about making and using connections to an IKSD, see: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://www.columbia.edu/kermit/cuiksd.html">http://www.columbia.edu/kermit/cuiksd.html</a> </p>
+&nbsp;&nbsp;<a rel="nofollow" href="http://www.columbia.edu/kermit/cuiksd.html">http://www.columbia.edu/kermit/cuiksd.html</a> </p>
 <p> You can run an Internet Kermit Service on your own computer too (if you are the system administrator). For instructions, see: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://www.columbia.edu/kermit/iksd.html">http://www.columbia.edu/kermit/iksd.html</a>  </p>
+&nbsp;&nbsp;<a rel="nofollow" href="http://www.columbia.edu/kermit/iksd.html">http://www.columbia.edu/kermit/iksd.html</a>  </p>
 <h2>SECURITY</h2>
 <p> All of C-Kermit&#8217;s built-in TCP/IP networking methods (Telnet, Rlogin, IKSD, FTP, and HTTP) can be secured by one or more of the following IETF-approved methods: </p>
-<p> &bull;<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>MIT Kerberos IV<br/>
+<p> &bull;<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>MIT Kerberos IV<br/>
  <br/>
- &bull;<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>MIT Kerberos V<br/>
+ &bull;<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>MIT Kerberos V<br/>
  <br/>
- &bull;<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>SSL/TLS<br/>
+ &bull;<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>SSL/TLS<br/>
  <br/>
- &bull;<code>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr></code>Stanford SRP<br/>
+ &bull;<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>Stanford SRP<br/>
  </p>
 <p> For complete instructions see: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://www.columbia.edu/kermit/security.html">http://www.columbia.edu/kermit/security.html</a> </p>
+&nbsp;&nbsp;<a rel="nofollow" href="http://www.columbia.edu/kermit/security.html">http://www.columbia.edu/kermit/security.html</a> </p>
 <p> And as noted previously, you can also make SSH connections with C-Kermit if you already have an SSH client installed.  </p>
 <h2>ALTERNATIVE COMMAND-LINE PERSONALITIES</h2>
 <p> When invoked as &quot;kermit&quot; or any other name besides &quot;ftp&quot; or &quot;telnet&quot;, C-Kermit has the command-line options described above in the OPTIONS section. However, if you invoke C-Kermit as &quot;telnet&quot; or &quot;ftp&quot;, it changes its command-line personality to match. This can be done (among other ways) with symbolic links (symlinks). For example, if you want C-Kermit to be your regular Telnet client, or the Telnet helper of your Web browser, you can create a link like the following in a directory that lies in your PATH ahead of the regular telnet program: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>ln -s&nbsp;<wbr>/usr/local/bin/kermit telnet </p>
+&nbsp;&nbsp;ln -s&nbsp;/usr/local/bin/kermit telnet </p>
 <p> Now when you give a &quot;telnet&quot; command, you are invoking Kermit instead, but with its Telnet command-line personality so, for example: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>telnet xyzcorp.com </p>
+&nbsp;&nbsp;telnet xyzcorp.com </p>
 <p> Makes a Telnet connection to xyzcorp.com, and Kermit exits automatically when the connection is closed (just like the regular Telnet client). Type &quot;telnet -h&quot; to get a list of Kermit&#8217;s Telnet-personality command-line options, which are intended to be as compatible as possible with the regular Telnet client. </p>
 <p> Similarly for FTP: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>ln -s&nbsp;<wbr>/usr/local/bin/kermit ftp </p>
+&nbsp;&nbsp;ln -s&nbsp;/usr/local/bin/kermit ftp </p>
 <p> And now type &quot;ftp -h&quot; to see its command-line options, and command lines just like you would give your regular FTP client: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr>ftp xyzcorp.com </p>
+&nbsp;&nbsp;ftp xyzcorp.com </p>
 <p> but with additional options allowing an entire session to be specified on the command line. Finally, if Kermit&#8217;s first command-line option is a Telnet, FTP, IKSD, or HTTP URL, Kermit automatically makes the appropriate kind of connection and, if indicated by the URL, takes the desired action: </p>
 <dl>
 <dt>kermit telnet:xyzcorp.com</dt>
@@ -886,7 +882,7 @@ define myundelete<br/>
 <h2>LICENSE</h2>
 <p> C-Kermit has an unusual license, but a fair and sensible one since the Kermit Project must support itself out of revenue: it&#8217;s not a BSD license, not GPL, not Artistic, not commercial, not shareware, not freeware. It can be summed up like this: if you want C-Kermit for your own use, you can download and use it without cost or license (but we&#8217;d appreciate it if you would purchase the manual). But if you want to sell C-Kermit or bundle it with a product or otherwise distribute it in a commercial setting EXCEPT WITH AN OPEN-SOURCE OPERATING SYSTEM DISTRIBUTION such as Linux, FreeBSD, NetBSD, or OpenBSD, you must license it. To see the complete license, give the LICENSE command at the prompt, or see the COPYING.TXT file distributed with C-Kermit 7.0 or later, or download it from </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr><a href="ftp://kermit.columbia.edu/kermit/c-kermit/COPYING.TXT">ftp://kermit.columbia.edu/kermit/c-kermit/COPYING.TXT</a> </p>
+&nbsp;&nbsp;<a href="ftp://kermit.columbia.edu/kermit/c-kermit/COPYING.TXT">ftp://kermit.columbia.edu/kermit/c-kermit/COPYING.TXT</a> </p>
 <p> Send licensing inquiries to kermit [at] columbia.edu.  </p>
 <h2>BUGS</h2>
 <p> See the following files for listings of known bugs, limitations, workarounds, hints and tips: </p>
@@ -902,14 +898,14 @@ define myundelete<br/>
 kermit-support [at] columbia.edu. </p>
 <p> Before requesting technical support, please read the hints here: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://www.columbia.edu/kermit/support.html">http://www.columbia.edu/kermit/support.html</a> </p>
+&nbsp;&nbsp;<a rel="nofollow" href="http://www.columbia.edu/kermit/support.html">http://www.columbia.edu/kermit/support.html</a> </p>
 <p> and also read the C-Kermit Frequently Asked Questions: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://www.columbia.edu/kermit/ckfaq.html">http://www.columbia.edu/kermit/ckfaq.html</a>  </p>
+&nbsp;&nbsp;<a rel="nofollow" href="http://www.columbia.edu/kermit/ckfaq.html">http://www.columbia.edu/kermit/ckfaq.html</a>  </p>
 <h2>OTHER TOPICS</h2>
 <p> There&#8217;s way more to C-Kermit than we&#8217;ve touched on here -- troubleshooting, customization, character sets, dialing directories, sending pages, script writing, and on and on, all of which are covered in the manual and updates and supplements. For the most up-to-date information on documentation (or updated documentation itself) visit the Kermit Project website: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://www.columbia.edu/kermit/">http://www.columbia.edu/kermit/</a> </p>
+&nbsp;&nbsp;<a rel="nofollow" href="http://www.columbia.edu/kermit/">http://www.columbia.edu/kermit/</a> </p>
 <p> There you will also find Kermit software packages for other platforms: different Unix varieties, Windows, DOS, VMS, IBM mainframes, and many others: 20+ years&#8217; worth.  </p>
 <h2>DOCUMENTATION AND UPDATES</h2>
 <p> The manual for C-Kermit is: </p>
@@ -928,7 +924,7 @@ kermit-support [at] columbia.edu. </p>
  </dd></dl>
 <p> Visit C-Kermit home page: </p>
 <p> <br/>
-&nbsp;<wbr>&nbsp;<wbr><a rel="nofollow" href="http://www.columbia.edu/kermit/ckermit.html">http://www.columbia.edu/kermit/ckermit.html</a> </p>
+&nbsp;&nbsp;<a rel="nofollow" href="http://www.columbia.edu/kermit/ckermit.html">http://www.columbia.edu/kermit/ckermit.html</a> </p>
 <p> to learn about new versions, Beta tests, and other news; to read case studies and tutorials; to download source code, install packages, and prebuilt binaries for many platforms. Also visit: </p>
 <dl>
 <dt><a rel="nofollow" href="http://www.columbia.edu/kermit/scriptlib.html">http://www.columbia.edu/kermit/scriptlib.html</a></dt>

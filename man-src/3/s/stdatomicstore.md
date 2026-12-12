@@ -4,6 +4,7 @@ name: "stdatomicstore"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdatomicstore/"
+description: "std::atomic<T>::store - std::atomic<T>::store"
 ---
 
 std::atomic&lt;T&gt;::store - std::atomic&lt;T&gt;::store
@@ -31,6 +32,6 @@ order - memory order constraints to enforce
 operator=             (public member function)</code></pre> 
 atomic_store 
 atomic_store_explicit atomically replaces the value of the atomic object with a non-atomic argument 
-&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<i>(function template)</i> 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>(function template)</i> 
 <i>(C++11)</i> 
 <i>(C++11)</i> 

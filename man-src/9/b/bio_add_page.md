@@ -4,6 +4,7 @@ name: "bio_add_page"
 section: "9"
 letter: "b"
 url: "/docs/linux/man/9-bio_add_page/"
+description: "bio_add_page - attempt to add page to bio"
 ---
 
 bio_add_page - attempt to add page to bio
@@ -15,7 +16,7 @@ bio_add_page - attempt to add page to bio
 <h2>Arguments</h2>
 
 <i>bio</i>
-<dl><dd></dd><dd>destination bio</dd></dl>
+<dl><dd>destination bio</dd></dl>
  
 
  <i>page</i>

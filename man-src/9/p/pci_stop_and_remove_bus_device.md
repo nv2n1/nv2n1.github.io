@@ -4,6 +4,7 @@ name: "pci_stop_and_remove_bus_device"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-pci_stop_and_remove_bus_device/"
+description: "pci_stop_and_remove_bus_device - remove a PCI device and any children"
 ---
 
 pci_stop_and_remove_bus_device - remove a PCI device and any children
@@ -15,7 +16,7 @@ pci_stop_and_remove_bus_device - remove a PCI device and any children
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>the device to remove</dd></dl>
+<dl><dd>the device to remove</dd></dl>
 
 <h2>Description</h2>
 

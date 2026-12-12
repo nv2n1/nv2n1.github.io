@@ -13,8 +13,7 @@ description: "ata_tf_to_fis – Convert ATA taskfile to SATA FIS structure"
 <h2>Arguments</h2>
 <p><i>tf</i></p>
 <dl>
-<dd>
-</dd><dd>Taskfile to convert</dd></dl>
+<dd>Taskfile to convert</dd></dl>
 <p> <i>pmp</i></p>
 <dl>
 <dd>Port multiplier port</dd></dl>

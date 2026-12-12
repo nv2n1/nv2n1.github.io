@@ -24,7 +24,7 @@ description: "ilatrans.f –"
  ILATRANS returns an INTEGER. If ILATRANS &lt; 0, then the input is not
  a character indicating a transposition operator. Otherwise ILATRANS
  returns the constant value corresponding to TRANS.</pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Author:</code></p>
 <dl COMPACT>
 <dd>Univ. of Tennessee </dd>

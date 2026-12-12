@@ -19,27 +19,21 @@ description: "glib-compile-schemas – GSettings schema compiler"
 <p> In addition to schema files, glib-compile-schemas reads &#8216;vendor override&#8217; files, which are key files that can override default values for keys in the schemas. The group names in the key files are the schema id, and the values are written in serialized GVariant form. Vendor override files must have the filename extension .gschema.override. </p>
 <p> By convention, vendor override files begin with nn_ where nn is a number from 00 to 99. Higher numbered files have higher priority (eg: if the same override is made in a file numbered 10 and then again in a file numbered 20, the override from 20 will take precedence).</p>
 <h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>&#8211;help</code></p>
+<p> <code>-h</code>, <code>--help</code></p>
 <dl>
-<dt>
-</dt><dd> Print help and exit</dd></dl>
-<p> <code>&#8211;version</code></p>
+<dd> Print help and exit</dd></dl>
+<p> <code>--version</code></p>
 <dl>
-<dt>
-</dt><dd> Print program version and exit</dd></dl>
-<p> <code>&#8211;targetdir=</code><i>TARGET</i></p>
+<dd> Print program version and exit</dd></dl>
+<p> <code>--targetdir=</code><i>TARGET</i></p>
 <dl>
-<dt>
-</dt><dd> Store gschemas.compiled in the <i>TARGET</i> directory instead of <i>DIRECTORY</i>.</dd></dl>
-<p> <code>&#8211;strict</code></p>
+<dd> Store gschemas.compiled in the <i>TARGET</i> directory instead of <i>DIRECTORY</i>.</dd></dl>
+<p> <code>--strict</code></p>
 <dl>
-<dt>
-</dt><dd> Abort on any errors in schemas. Without this option, faulty schema files are simply omitted from the resulting compiled schema.</dd></dl>
-<p> <code>&#8211;dry-run</code></p>
+<dd> Abort on any errors in schemas. Without this option, faulty schema files are simply omitted from the resulting compiled schema.</dd></dl>
+<p> <code>--dry-run</code></p>
 <dl>
-<dt>
-</dt><dd> Don&#8217;t write gschemas.compiled. This option can be used to check .gschema.xml sources for errors.</dd></dl>
-<p> <code>&#8211;allow-any-name</code></p>
+<dd> Don&#8217;t write gschemas.compiled. This option can be used to check .gschema.xml sources for errors.</dd></dl>
+<p> <code>--allow-any-name</code></p>
 <dl>
-<dt>
-</dt><dd> Do not enforce restrictions on key names. Note that this option is purely to facility the transition from GConf, and will be removed at some time in the future.</dd></dl>
+<dd> Do not enforce restrictions on key names. Note that this option is purely to facility the transition from GConf, and will be removed at some time in the future.</dd></dl>

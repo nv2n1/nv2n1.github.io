@@ -18,8 +18,7 @@ description: "cunglq.f –"
 <p> <code>CUNGLQ</code> </p>
 <p> <code>Purpose: </code></p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre>
  CUNGLQ generates an M-by-N complex matrix Q with orthonormal rows,
  which is defined as the first M rows of a product of K elementary
@@ -27,11 +26,10 @@ description: "cunglq.f –"
        Q  =  H(k)**H . . . H(2)**H H(1)**H
  as returned by CGELQF.
 </pre>
-<p>&nbsp;<wbr></dd></dl>
+<p>&nbsp;</dd></dl>
 <p> <code>Parameters:</code></p>
 <dl>
-<dt>
-</dt><dd> <i>M</i> </dd>
+<dd> <i>M</i> </dd>
 <pre>
           M is INTEGER
           The number of rows of the matrix Q. M &gt;= 0.
@@ -88,18 +86,16 @@ description: "cunglq.f –"
           = 0:  successful exit;
           &lt; 0:  if INFO = -i, the i-th argument has an illegal value
 </pre>
-<p>&nbsp;<wbr></dl>
+<p>&nbsp;</dl>
 <p> <code>Author:</code></p>
 <dl>
-<dt>
-</dt><dd> Univ. of Tennessee </dd>
+<dd> Univ. of Tennessee </dd>
 <p> Univ. of California Berkeley </p>
 <p> Univ. of Colorado Denver </p>
 <p> NAG Ltd.</dl>
 <p> <code>Date:</code></p>
 <dl>
-<dt>
-</dt><dd> November 2011</dd></dl>
+<dd> November 2011</dd></dl>
 <p> Definition at line 128 of file cunglq.f.</p>
 <h2>Author</h2>
 <p> Generated automatically by Doxygen for LAPACK from the source code. </p>

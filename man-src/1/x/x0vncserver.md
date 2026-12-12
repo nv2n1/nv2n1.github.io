@@ -19,11 +19,11 @@ description: "x0vncserver – TigerVNC Server for X displays"
 <p> <code>x0vncserver</code> interprets the command line as a list of parameters with optional values. Running <code>x0vncserver -h</code> will show a list of all valid parameters with short descriptions. All parameters are optional, but normally you would have to use the <code>PasswordFile</code> parameter (see its description below). </p>
 <p> There are several forms of specifying parameters in the command line (here we use `<i>SomeParameter</i>&#8216; as an example parameter name): </p>
 <dl>
-<dt><code>&#8211;</code><i>SomeParameter</i></dt>
+<dt><code>--</code><i>SomeParameter</i></dt>
 <dd> Enable the parameter, turn the feature on. This form can be used with parameters that simply enable or disable some feature.</dd>
-<dt><code>&#8211;</code><i>SomeParameter</i>=0</dt>
+<dt><code>--</code><i>SomeParameter</i>=0</dt>
 <dd> Disable the parameter, turn the feature off.</dd>
-<dt><code>&#8211;</code><i>SomeParameter</i>=<i>value</i></dt>
+<dt><code>--</code><i>SomeParameter</i>=<i>value</i></dt>
 <dd> Assign the specified <i>value</i> to the parameter. The leading dash can be omitted, or it can be doubled if desired (like in GNU-style long options).</dd></dl>
 <p> Parameter names are case-insensitive, their order in the command line can be arbitrary. </p>
 <h2>PARAMETERS</h2>

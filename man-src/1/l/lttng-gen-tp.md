@@ -20,11 +20,11 @@ lttng-gen-tp [OPTIONS] TEMPLATE_FILE
 <h2>OPTIONS</h2>
 <p> This program follows the usual GNU command line syntax with long options starting with two dashes. Below is a summary of the available options. </p>
 <dl>
-<dt><code>-h, &#8211;help</code></dt>
+<dt><code>-h, --help</code></dt>
 <dd> Show summary of possible options and commands.</dd>
-<dt><code>-v, &#8211;verbose</code></dt>
+<dt><code>-v, --verbose</code></dt>
 <dd> Increase verbosity.</dd>
-<dt><code>-o, &#8211;output</code></dt>
+<dt><code>-o, --output</code></dt>
 <dd> Specify the generated file. The type of the generated file depend on the file extension (.h, .c, .o). This option can be specified multiple times to generate different file type. </dd>
 </dl>
 <p> When no output is specified the default files are generated with the same base filename as the template file. The default files are: .h, .c, .o. </p>
@@ -33,10 +33,9 @@ lttng-gen-tp [OPTIONS] TEMPLATE_FILE
 <p> You write them as you would write them in a C header file. You can add comments with <code>/* */</code>, <code>//</code> and <code>#</code>. </p>
 <p> The provider name (the first field of TRACEPOINT_EVENT) must be the same for the whole file. </p>
 <dl>
-<dt></dt></dl>
+</dl>
 <h2>Example</h2>
-<dd>
-</dd><dl>
+<dl>
 <dt>
 <pre>
 </dt><dd>TRACEPOINT_EVENT(

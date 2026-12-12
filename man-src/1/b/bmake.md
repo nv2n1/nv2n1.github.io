@@ -118,7 +118,7 @@ description: "bmake – maintain program dependencies"
 <p> Targets and sources may contain the shell wildcard values `?&#8217; , `*&#8217; , `[]&#8217; , and `{}&#8217; The values `?&#8217; , `*&#8217; , and `[]&#8217; may only be used as part of the final component of the target or source, and must be used to describe existing files. The value `{}&#8217; need not necessarily be used to describe existing files. Expansion is in directory order, not alphabetically as done in the shell.</p>
 <h2>SHELL COMMANDS</h2>
 <p> Each target may have associated with it a series of shell commands, normally used to create the target. Each of the commands in this script <i>must</i> be preceded by a tab. While any target may appear on a dependency line, only one of these dependencies may be followed by a creation script, unless the `<code>::</code> &#8216; operator is used. </p>
-<p> If the first characters of the command line are any combination of `<code>@</code> &#8216; , `<code>+</code> &#8216; , or `<code>&#8211;</code> &#8216; , the command is treated specially. A `<code>@</code> &#8216; causes the command not to be echoed before it is executed. A `<code>+</code> &#8216; causes the command to be executed even when &#8211;<code>n</code> is given. This is similar to the effect of the .MAKE special source, except that the effect can be limited to a single line of a script. A `<code>&#8211;</code> &#8216; causes any non-zero exit status of the command line to be ignored.</p>
+<p> If the first characters of the command line are any combination of `<code>@</code> &#8216; , `<code>+</code> &#8216; , or `<code>--</code> &#8216; , the command is treated specially. A `<code>@</code> &#8216; causes the command not to be echoed before it is executed. A `<code>+</code> &#8216; causes the command to be executed even when &#8211;<code>n</code> is given. This is similar to the effect of the .MAKE special source, except that the effect can be limited to a single line of a script. A `<code>--</code> &#8216; causes any non-zero exit status of the command line to be ignored.</p>
 <h2>VARIABLE ASSIGNMENTS</h2>
 <p> Variables in make are much like variables in the shell, and, by tradition, consist of all upper-case letters.</p>
 <h3>Variable assignment modifiers</h3>
@@ -277,12 +277,10 @@ due uno quattro tre
 <dt><code>:tw</code></dt>
 <dd> Causes the value to be treated as a sequence of words delimited by white space. See also `<code>:[@]</code> &#8216;</dd>
 <dt><code>:S / </code><i>old_string </i> <code>/ </code><i>new_string</i> <code>/ </code>[<code>1gW</code> ]</dt>
-<dd>
-</dd><dd>Modify the first occurrence of <i>old_string</i> in the variable&#8217;s value, replacing it with <i>new_string</i> If a `g&#8217; is appended to the last slash of the pattern, all occurrences in each word are replaced. If a `1&#8242; is appended to the last slash of the pattern, only the first word is affected. If a `W&#8217; is appended to the last slash of the pattern, then the value is treated as a single word (possibly containing embedded white space). If <i>old_string</i> begins with a caret (`^&#8217; ) <i>old_string</i> is anchored at the beginning of each word. If <i>old_string</i> ends with a dollar sign (`$&#8217; ) it is anchored at the end of each word. Inside <i>new_string</i> an ampersand (`Am]&#8217; ) is replaced by <i>old_string</i> (without any `^&#8217; or `$&#8217; ) . Any character may be used as a delimiter for the parts of the modifier string. The anchoring, ampersand and delimiter characters may be escaped with a backslash (`\&#8217; ) </dd>
+<dd>Modify the first occurrence of <i>old_string</i> in the variable&#8217;s value, replacing it with <i>new_string</i> If a `g&#8217; is appended to the last slash of the pattern, all occurrences in each word are replaced. If a `1&#8242; is appended to the last slash of the pattern, only the first word is affected. If a `W&#8217; is appended to the last slash of the pattern, then the value is treated as a single word (possibly containing embedded white space). If <i>old_string</i> begins with a caret (`^&#8217; ) <i>old_string</i> is anchored at the beginning of each word. If <i>old_string</i> ends with a dollar sign (`$&#8217; ) it is anchored at the end of each word. Inside <i>new_string</i> an ampersand (`Am]&#8217; ) is replaced by <i>old_string</i> (without any `^&#8217; or `$&#8217; ) . Any character may be used as a delimiter for the parts of the modifier string. The anchoring, ampersand and delimiter characters may be escaped with a backslash (`\&#8217; ) </dd>
 <p> Variable expansion occurs in the normal fashion inside both <i>old_string</i> and <i>new_string</i> with the single exception that a backslash is used to prevent the expansion of a dollar sign (`$&#8217; ) not a preceding dollar sign as is usual.</p>
 <dt><code>:C / </code><i>pattern </i> <code>/ </code><i>replacement</i> <code>/ </code>[<code>1gW</code> ]</dt>
-<dd>
-</dd><dd>The <code>:C</code> modifier is just like the <code>:S</code> modifier except that the old and new strings, instead of being simple strings, are a regular expression (see <a href="/docs/linux/man/3-regex/">regex</a>(3)) string <i>pattern</i> and an <a href="/docs/linux/man/1-ed/">ed</a>(1)Ns-style string <i>replacement</i> Normally, the first occurrence of the pattern <i>pattern</i> in each word of the value is substituted with <i>replacement</i> The `1&#8242; modifier causes the substitution to apply to at most one word; the `g&#8217; modifier causes the substitution to apply to as many instances of the search pattern <i>pattern</i> as occur in the word or words it is found in; the `W&#8217; modifier causes the value to be treated as a single word (possibly containing embedded white space). Note that `1&#8242; and `g&#8217; are orthogonal; the former specifies whether multiple words are potentially affected, the latter whether multiple substitutions can potentially occur within each affected word.</dd>
+<dd>The <code>:C</code> modifier is just like the <code>:S</code> modifier except that the old and new strings, instead of being simple strings, are a regular expression (see <a href="/docs/linux/man/3-regex/">regex</a>(3)) string <i>pattern</i> and an <a href="/docs/linux/man/1-ed/">ed</a>(1)Ns-style string <i>replacement</i> Normally, the first occurrence of the pattern <i>pattern</i> in each word of the value is substituted with <i>replacement</i> The `1&#8242; modifier causes the substitution to apply to at most one word; the `g&#8217; modifier causes the substitution to apply to as many instances of the search pattern <i>pattern</i> as occur in the word or words it is found in; the `W&#8217; modifier causes the value to be treated as a single word (possibly containing embedded white space). Note that `1&#8242; and `g&#8217; are orthogonal; the former specifies whether multiple words are potentially affected, the latter whether multiple substitutions can potentially occur within each affected word.</dd>
 <dt><code>:T</code></dt>
 <dd> Replaces each word in the variable with its last component.</dd>
 <dt><code>:u</code></dt>
@@ -293,8 +291,7 @@ due uno quattro tre
 <dd> This is the AT&amp;T System V style variable substitution. It must be the last modifier specified. If <i>old_string</i> or <i>new_string</i> do not contain the pattern matching character <i>%</i> then it is assumed that they are anchored at the end of each word, so only suffixes or entire words may be replaced. Otherwise <i>%</i> is the substring of <i>old_string</i> to be replaced in <i>new_string</i> </dd>
 <p> Variable expansion occurs in the normal fashion inside both <i>old_string</i> and <i>new_string</i> with the single exception that a backslash is used to prevent the expansion of a dollar sign (`$&#8217; ) not a preceding dollar sign as is usual.</p>
 <dt><code>:@ </code><i>temp </i><code>@ </code> <i>string </i><code>@</code></dt>
-<dd>
-</dd><dd>This is the loop expansion mechanism from the OSF Development Environment (ODE) make. Unlike <code>.for</code> loops expansion occurs at the time of reference. Assign <i>temp</i> to each word in the variable and evaluate <i>string</i> The ODE convention is that <i>temp</i> should start and end with a period. For example. </dd>
+<dd>This is the loop expansion mechanism from the OSF Development Environment (ODE) make. Unlike <code>.for</code> loops expansion occurs at the time of reference. Assign <i>temp</i> to each word in the variable and evaluate <i>string</i> The ODE convention is that <i>temp</i> should start and end with a period. For example. </dd>
 <blockquote><p><tt>${LINKS:@.LINK.@${LN} ${TARGET} ${.LINK.}@}</tt></p></blockquote>
 <dt><code>:U </code><i>newval</i></dt>
 <dd> If the variable is undefined <i>newval</i> is the value. If the variable is defined, the existing value is returned. This is another ODE make feature. It is handy for setting per-target CFLAGS for instance: </dd>
@@ -347,37 +344,27 @@ due uno quattro tre
 <dt><code>.undef </code><i>variable</i></dt>
 <dd> Un-define the specified global variable. Only global variables may be un-defined.</dd>
 <dt> <code>.if</code> [! <i>expression</i> ] [<i>operator expression &#8230;</i> ]</dt>
-<dd>
-</dd><dd>Test the value of an expression.</dd>
+<dd>Test the value of an expression.</dd>
 <dt> <code>.ifdef</code> [! <i>variable</i> ] [<i>operator variable &#8230;</i> ]</dt>
-<dd>
-</dd><dd>Test the value of a variable.</dd>
+<dd>Test the value of a variable.</dd>
 <dt> <code>.ifndef</code> [! <i>variable</i> ] [<i>operator variable &#8230;</i> ]</dt>
-<dd>
-</dd><dd>Test the value of a variable.</dd>
+<dd>Test the value of a variable.</dd>
 <dt> <code>.ifmake</code> [! <i>target</i> ] [<i>operator target &#8230;</i> ]</dt>
-<dd>
-</dd><dd>Test the target being built.</dd>
+<dd>Test the target being built.</dd>
 <dt> <code>.ifnmake</code> [! <i>target</i> ] [<i>operator target &#8230;</i> ]</dt>
-<dd>
-</dd><dd>Test the target being built.</dd>
+<dd>Test the target being built.</dd>
 <dt><code>.else</code></dt>
 <dd> Reverse the sense of the last conditional.</dd>
 <dt> <code>.elif</code> [! <i>expression</i> ] [<i>operator expression &#8230;</i> ]</dt>
-<dd>
-</dd><dd>A combination of `<code>.else</code> &#8216; followed by `<code>.if</code> &#8216;</dd>
+<dd>A combination of `<code>.else</code> &#8216; followed by `<code>.if</code> &#8216;</dd>
 <dt> <code>.elifdef</code> [! <i>variable</i> ] [<i>operator variable &#8230;</i> ]</dt>
-<dd>
-</dd><dd>A combination of `<code>.else</code> &#8216; followed by `<code>.ifdef</code> &#8216;</dd>
+<dd>A combination of `<code>.else</code> &#8216; followed by `<code>.ifdef</code> &#8216;</dd>
 <dt> <code>.elifndef</code> [! <i>variable</i> ] [<i>operator variable &#8230;</i> ]</dt>
-<dd>
-</dd><dd>A combination of `<code>.else</code> &#8216; followed by `<code>.ifndef</code> &#8216;</dd>
+<dd>A combination of `<code>.else</code> &#8216; followed by `<code>.ifndef</code> &#8216;</dd>
 <dt> <code>.elifmake</code> [! <i>target</i> ] [<i>operator target &#8230;</i> ]</dt>
-<dd>
-</dd><dd>A combination of `<code>.else</code> &#8216; followed by `<code>.ifmake</code> &#8216;</dd>
+<dd>A combination of `<code>.else</code> &#8216; followed by `<code>.ifmake</code> &#8216;</dd>
 <dt> <code>.elifnmake</code> [! <i>target</i> ] [<i>operator target &#8230;</i> ]</dt>
-<dd>
-</dd><dd>A combination of `<code>.else</code> &#8216; followed by `<code>.ifnmake</code> &#8216;</dd>
+<dd>A combination of `<code>.else</code> &#8216; followed by `<code>.ifnmake</code> &#8216;</dd>
 <dt><code>.endif</code></dt>
 <dd> End the body of the conditional.</dd></dl>
 <p> The <i>operator</i> may be any one of the following:</p>
@@ -407,11 +394,9 @@ due uno quattro tre
 <p> For loops are typically used to apply a set of rules to a list of files. The syntax of a for loop is: </p>
 <dl>
 <dt> <code>.for</code> <i>variable</i> [<i>variable &#8230;</i> ] <code>in</code> <i>expression</i></dt>
-<dd>
-</dd><dt><code>Aq </code>make-rules</dt>
-<dd>
-</dd><dt><code>.endfor</code></dt>
-<dd></dd></dl>
+<dt><code>Aq </code>make-rules</dt>
+<dt><code>.endfor</code></dt>
+</dl>
 <dd>After the for <code>expression</code> is evaluated, it is split into words. On each iteration of the loop, one word is taken and assigned to each <code>variable</code> in order, and these <code>variables</code> are substituted into the <code>make-rules</code> inside the body of the for loop. The number of words must come out even; that is, if there are three iteration variables, the number of words provided must be a multiple of three.</dd>
 <h2>COMMENTS</h2>
 <p> Comments begin with a hash (`#&#8217; ) character, anywhere but in a shell command line, and continue to the end of an unescaped new line.</p>

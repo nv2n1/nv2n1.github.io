@@ -5,6 +5,7 @@ name: "drmaa_job_ids_s"
 section: "3"
 letter: "d"
 url: "/docs/linux/man/3-drmaa_job_ids_s/"
+description: "drmaa_job_ids_s -"
 ---
 
 drmaa_job_ids_s - 

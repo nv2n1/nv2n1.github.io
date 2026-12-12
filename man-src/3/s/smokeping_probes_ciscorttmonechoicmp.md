@@ -4,6 +4,7 @@ name: "smokeping_probes_ciscorttmonechoicmp"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_ciscorttmonechoicmp/"
+description: "Smokeping::probes::CiscoRTTMonEchoICMP - Probe for SmokePing"
 ---
 
 Smokeping::probes::CiscoRTTMonEchoICMP - Probe for SmokePing 

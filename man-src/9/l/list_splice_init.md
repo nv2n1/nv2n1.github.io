@@ -4,6 +4,7 @@ name: "list_splice_init"
 section: "9"
 letter: "l"
 url: "/docs/linux/man/9-list_splice_init/"
+description: "list_splice_init - join two lists and reinitialise the emptied list."
 ---
 
 list_splice_init - join two lists and reinitialise the emptied list.
@@ -15,7 +16,7 @@ list_splice_init - join two lists and reinitialise the emptied list.
 <h2>Arguments</h2>
 
 <i>list</i>
-<dl><dd></dd><dd>the new list to add.</dd></dl>
+<dl><dd>the new list to add.</dd></dl>
  
 
  <i>head</i>

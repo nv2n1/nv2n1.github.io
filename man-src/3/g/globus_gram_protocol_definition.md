@@ -38,7 +38,7 @@ description: "globus_gram_protocol_definition – GRAM Protocol Definition The G
 rsl: &amp;( executable = &quot;/bin/echo&quot; )
  ( arguments = &quot;hello&quot; )
 </pre>
-<p>&nbsp;<wbr>becomes&nbsp;<wbr> </p>
+<p>&nbsp;becomes&nbsp; </p>
 <pre>
 rsl: &quot;&amp;( executable =   (arguments = 
 </pre>

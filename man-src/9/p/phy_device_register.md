@@ -4,6 +4,7 @@ name: "phy_device_register"
 section: "9"
 letter: "p"
 url: "/docs/linux/man/9-phy_device_register/"
+description: "phy_device_register - Register the phy device on the MDIO bus"
 ---
 
 phy_device_register - Register the phy device on the MDIO bus
@@ -15,7 +16,7 @@ phy_device_register - Register the phy device on the MDIO bus
 <h2>Arguments</h2>
 
 <i>phydev</i>
-<dl><dd></dd><dd>phy_device structure to be added to the MDIO bus</dd></dl>
+<dl><dd>phy_device structure to be added to the MDIO bus</dd></dl>
 
 <h2>Copyright</h2>
 

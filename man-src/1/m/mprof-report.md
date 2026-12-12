@@ -4,6 +4,7 @@ name: "mprof-report"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mprof-report/"
+description: "mprof-report(1) Linux manual page"
 ---
 
 <h2>The Mono log profiler</h2>

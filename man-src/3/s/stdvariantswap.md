@@ -4,6 +4,7 @@ name: "stdvariantswap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-stdvariantswap/"
+description: "std::variant<Types...>::swap - std::variant<Types...>::swap"
 ---
 
 std::variant&lt;Types...&gt;::swap - std::variant&lt;Types...&gt;::swap
@@ -52,5 +53,5 @@ int main()
 
 <h2>Output:</h2>
 
-&nbsp;<wbr>&nbsp;2 abc 
-&nbsp;<wbr>&nbsp;abc 2
+&nbsp;&nbsp;2 abc 
+&nbsp;&nbsp;abc 2

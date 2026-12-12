@@ -4,6 +4,7 @@ name: "wimax_state_change"
 section: "9"
 letter: "w"
 url: "/docs/linux/man/9-wimax_state_change/"
+description: "wimax_state_change - Set the current state of a WiMAX device"
 ---
 
 wimax_state_change - Set the current state of a WiMAX device
@@ -15,7 +16,7 @@ wimax_state_change - Set the current state of a WiMAX device
 <h2>Arguments</h2>
 
 <i>wimax_dev</i>
-<dl><dd></dd><dd>WiMAX device descriptor (properly referenced)</dd></dl>
+<dl><dd>WiMAX device descriptor (properly referenced)</dd></dl>
  
 
  <i>new_state</i>

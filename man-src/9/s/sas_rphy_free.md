@@ -13,8 +13,7 @@ description: "sas_rphy_free – free a SAS remote PHY"
 <h2>Arguments</h2>
 <p><i>rphy</i></p>
 <dl>
-<dd>
-</dd><dd>SAS remote PHY to free</dd></dl>
+<dd>SAS remote PHY to free</dd></dl>
 <h2>Description</h2>
 <p>Frees the specified SAS remote PHY.</p>
 <h2>Note</h2>

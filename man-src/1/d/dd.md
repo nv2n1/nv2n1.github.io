@@ -10,8 +10,8 @@ description: "dd – convert and copy a file"
 
 <p> dd &#8211; convert and copy a file </p>
 <h2>SYNOPSIS</h2>
-<p> <code>dd</code> [<i>,OPERAND/</i>]&#8230;<br/>
- <code>dd</code> <i>,OPTION/</i></p>
+<p> <code>dd</code> [<i>OPERAND</i>]&#8230;<br/>
+ <code>dd</code> <i>OPTION</i></p>
 <h2>DESCRIPTION</h2>
 <p> Copy a file, converting and formatting according to the operands.</p>
 <dl>
@@ -109,9 +109,9 @@ description: "dd – convert and copy a file"
 <p> Sending a USR1 signal to a running &#8216;dd&#8217; process makes it print I/O statistics to standard error and then resume copying. </p>
 <p> Options are:</p>
 <dl>
-<dt><code>&#8211;help</code></dt>
+<dt><code>--help</code></dt>
 <dd> display this help and exit</dd>
-<dt><code>&#8211;version</code></dt>
+<dt><code>--version</code></dt>
 <dd> output version information and exit</dd></dl>
 <h2>AUTHOR</h2>
 <p> Written by Paul Rubin, David MacKenzie, and Stuart Kemp.</p>

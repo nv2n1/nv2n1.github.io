@@ -4,6 +4,7 @@ name: "strnchr"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-strnchr/"
+description: "strnchr - Find a character in a length limited string"
 ---
 
 strnchr - Find a character in a length limited string
@@ -15,7 +16,7 @@ strnchr - Find a character in a length limited string
 <h2>Arguments</h2>
 
 <i>s</i>
-<dl><dd></dd><dd>The string to be searched</dd></dl>
+<dl><dd>The string to be searched</dd></dl>
  
 
  <i>count</i>

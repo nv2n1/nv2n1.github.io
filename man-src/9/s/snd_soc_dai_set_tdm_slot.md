@@ -4,6 +4,7 @@ name: "snd_soc_dai_set_tdm_slot"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-snd_soc_dai_set_tdm_slot/"
+description: "snd_soc_dai_set_tdm_slot - Configures a DAI for TDM operation"
 ---
 
 snd_soc_dai_set_tdm_slot - Configures a DAI for TDM operation
@@ -15,7 +16,7 @@ snd_soc_dai_set_tdm_slot - Configures a DAI for TDM operation
 <h2>Arguments</h2>
 
 <i>dai</i>
-<dl><dd></dd><dd>The DAI to configure</dd></dl>
+<dl><dd>The DAI to configure</dd></dl>
  
 
  <i>tx_mask</i>

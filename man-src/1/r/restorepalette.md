@@ -16,8 +16,7 @@ description: "restorepalette – set the color palette for textmode."
 <p> With a <i>filename</i> argument a custom palette can be loaded (feature added by Charles Blake &lt;chuckb [at] alice.wonderland.caltech.edu&gt;). </p>
 <p> This allow a user to set up a file that looks like this one (These color map definitions are the same as the default VGA ones. Alter to suite personal tastes). The first column contains the number of the color to set, then follow three integers in range 0 &#8211; 63 (lowest to highest intensity) for red, green, blue. </p>
 <dl>
-<dt>
-</dt><dd> <code> 0 0 0 0 # black</code><br/>
+<dd> <code> 0 0 0 0 # black</code><br/>
  <code> 1 0 0 42 # blue</code><br/>
  <code> 2 0 42 0 # green</code><br/>
  <code> 3 0 42 42 # cyan</code><br/>

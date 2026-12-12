@@ -14,13 +14,11 @@ description: "kfd – receive forwarded tickets"
 <p>This is the daemon for <a href="/docs/linux/man/1-kf/">kf</a>(1). Supported options:</p>
 <dl>
 <dt> &#8211;<code>p </code><i>port</i> &#8211;<code>-port = </code><i>port</i></dt>
-<dd>
-</dd><dd>port to listen to</dd>
+<dd>port to listen to</dd>
 <dt><code>-i , -inetd</code></dt>
 <dd>not started from inetd</dd>
 <dt> &#8211;<code>R </code><i>regpag</i> &#8211;<code>-regpag= </code><i>regpag</i></dt>
-<dd>
-</dd><dd>path to regpag binary</dd></dl>
+<dd>path to regpag binary</dd></dl>
 <h2>Examples</h2>
 <p>Put the following in /etc/inetd.conf </p>
 <pre>kf stream tcp nowait root /usr/heimdal/libexec/kfd kfd</pre>

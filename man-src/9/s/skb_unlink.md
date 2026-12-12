@@ -4,6 +4,7 @@ name: "skb_unlink"
 section: "9"
 letter: "s"
 url: "/docs/linux/man/9-skb_unlink/"
+description: "skb_unlink - remove a buffer from a list"
 ---
 
 skb_unlink - remove a buffer from a list
@@ -15,7 +16,7 @@ skb_unlink - remove a buffer from a list
 <h2>Arguments</h2>
 
 <i>skb</i>
-<dl><dd></dd><dd>buffer to remove</dd></dl>
+<dl><dd>buffer to remove</dd></dl>
  
 
  <i>list</i>

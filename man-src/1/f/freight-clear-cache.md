@@ -15,11 +15,11 @@ description: "freight-clear-cache – clears existing package repositories"
 <p> <code>freight-clear-cache</code> clears the cache generated during <code>freight-cache</code> runs so that it can be regenerated on the next <code>freight-cache</code> invocation.</p>
 <h2>OPTIONS</h2>
 <dl>
-<dt><code>-c</code> <i>conf</i>, <code>&#8211;conf=</code><i>conf</i></dt>
+<dt><code>-c</code> <i>conf</i>, <code>--conf=</code><i>conf</i></dt>
 <dd> Use an alternate configuration file.</dd>
-<dt><code>-v</code>, <code>&#8211;verbose</code></dt>
+<dt><code>-v</code>, <code>--verbose</code></dt>
 <dd> Verbose mode.</dd>
-<dt><code>-h</code>, <code>&#8211;help</code></dt>
+<dt><code>-h</code>, <code>--help</code></dt>
 <dd> Show a help message.</dd></dl>
 <h2>FILES</h2>
 <dl>

@@ -8,7 +8,7 @@ url: "/docs/linux/man/1-pammosaicknit/"
 description: "pammosaicknit – validate a mosaic knitting pattern"
 ---
 
-<p>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&nbsp;<wbr>&quot;<a rel="nofollow" href="http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd</a>&quot;&gt; </p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&quot;<a rel="nofollow" href="http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd</a>&quot;&gt; </p>
 <p> Table Of Contents </p>
 
 <p> pammosaicknit &#8211; validate a mosaic knitting pattern </p>

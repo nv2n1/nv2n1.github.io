@@ -4,6 +4,7 @@ name: "ht_create_irq"
 section: "9"
 letter: "h"
 url: "/docs/linux/man/9-ht_create_irq/"
+description: "ht_create_irq - create an irq and attach it to a device."
 ---
 
 ht_create_irq - create an irq and attach it to a device.
@@ -15,7 +16,7 @@ ht_create_irq - create an irq and attach it to a device.
 <h2>Arguments</h2>
 
 <i>dev</i>
-<dl><dd></dd><dd>The hypertransport device to find the irq capability on.</dd></dl>
+<dl><dd>The hypertransport device to find the irq capability on.</dd></dl>
  
 
  <i>idx</i>

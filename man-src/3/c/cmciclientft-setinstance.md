@@ -12,19 +12,19 @@ description: "CMCIClientFT.setInstance() – Replace class instance"
 <pre><code>#include &lt;cmci.h&gt;</code>
 <code>CMPIStatus</code><i>*</i>
 <code>CMCIClientFT.setInstance</code><i>(CMCIClient*</i><code>cl,</code>
-<br>
+<br/>
 <code>CMPIObjectPath*</code><i>op,</i>
-<br>
+<br/>
 <code>CMPIFlags</code><i>flags,</i>
-<br>
+<br/>
 <code>char**</code><i>properties,</i>
-<br>
+<br/>
 <code>CMPIStatus*</code><i>rc);</i>
-<br></pre>
+<br/></pre>
 <h2>Description</h2>
 <p>Replace a class instance with <i>inst</i> using <i>op</i> as reference. The content of the returned class instance structure can be controled using the <i>flags</i> parameter. </p>
 <p> Arguments are the client object pointer <i>cl</i>, an ObjectPath object pointer <i>op</i> that contains namespace and classname components, <i>flags</i> to affect the returned class instance structure content,<br/>
-&nbsp;<wbr><i>properties</i>&nbsp;<wbr>array, and&nbsp;<wbr><i>rc</i>&nbsp;<wbr>which returns the operation status&nbsp;<wbr> (suppressed when NULL). </p>
+&nbsp;<i>properties</i>&nbsp;array, and&nbsp;<i>rc</i>&nbsp;which returns the operation status&nbsp; (suppressed when NULL). </p>
 <p> The <i>flags</i> argument is a bit mask that can contain the following flag &#8211; <i>CMPI_FLAG_IncludeQualifiers</i>. </p>
 <p> The <i>properties</i> array defines what properties should be returned for the class. If this argument is not NULL, only the class properties in the list are returned. If it&#8217;s NULL all class properties are returned. </p>
 <h2>Return Value</h2>

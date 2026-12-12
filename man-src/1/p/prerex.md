@@ -23,8 +23,7 @@ description: "prerex – interactive editor of prerequisite-chart descriptions"
 <h2>USAGE</h2>
 <p> If <code>prerex</code> is invoked on one existing file, a back-up copy is made of it, the <i>x,y</i> coordinate grid is turned on, the file is processed by using a system call to <code><a href="/docs/linux/man/1-pdflatex/">pdflatex</a></code>(1), and then the user gets a command summary and an interactive prompt of the form</p>
 <dl>
-<dt>
-</dt><dd> <i>file.tex&gt;</i></dd></dl>
+<dd> <i>file.tex&gt;</i></dd></dl>
 <p> If no file argument is given on the command line, the user is prompted to supply a file name. In either case, if the file name provided does not have a <i>.tex </i> extension, <i>.tex</i> is appended to it. </p>
 <p> If the <i>file.tex </i> file named does <i>not </i> already exist, a new &quot;empty&quot; chart file with that name is created, and then it is processed as above. </p>
 <p> If a <i>second </i> filename is provided, the first filename is treated as the base file of a LaTeX document and the second as an included file that contains the <i>chart </i> environment to be edited. This allows more than one document to share an included chart file and allows more than one chart to be included in a single document. </p>

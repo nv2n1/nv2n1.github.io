@@ -19,37 +19,29 @@ git - send - bugzilla[OPTIONS](--dry - run | &lt;bugid&gt;)&lt;since&gt;[..&lt;u
 <h2>OPTIONS</h2>
 <p> -b|&#8211;url &lt;url&gt;</p>
 <dl>
-<dt>
-</dt><dd> The Bugzilla URL.</dd></dl>
+<dd> The Bugzilla URL.</dd></dl>
 <p> -u|&#8211;username &lt;username&gt;</p>
 <dl>
-<dt>
-</dt><dd> Your Bugzilla user name.</dd></dl>
+<dd> Your Bugzilla user name.</dd></dl>
 <p> -p|&#8211;password &lt;password&gt;</p>
 <dl>
-<dt>
-</dt><dd> Your Bugzilla password.</dd></dl>
+<dd> Your Bugzilla password.</dd></dl>
 <p> -s|&#8211;squash</p>
 <dl>
-<dt>
-</dt><dd> Send all the selected commits as a single patch.</dd></dl>
+<dd> Send all the selected commits as a single patch.</dd></dl>
 <p> -n|&#8211;numbered</p>
 <dl>
-<dt>
-</dt><dd> Prefix attachment names with [n/m].</dd></dl>
+<dd> Prefix attachment names with [n/m].</dd></dl>
 <p> &#8211;start-number &lt;n&gt;</p>
 <dl>
-<dt>
-</dt><dd> Start numbering the patches at &lt;n&gt; instead of 1.</dd></dl>
+<dd> Start numbering the patches at &lt;n&gt; instead of 1.</dd></dl>
 <p> &#8211;dry-run</p>
 <dl>
-<dt>
-</dt><dd> Doncqt do anything for real. If you use this option you shouldncqt specify a bug id.</dd></dl>
+<dd> Doncqt do anything for real. If you use this option you shouldncqt specify a bug id.</dd></dl>
 <h2>CONFIGURATION</h2>
 <p> You can specify an URL, an user name and a password for the bugzilla in the repository configuration as follows: </p>
 <dl>
-<dt>
-</dt><dd>
+<dd>
 <pre><code>
 [bugzilla] url = "http://bugzilla.kernel.org" username = "wanda [at] gnome.org" password = "********"
 </code></pre>
@@ -66,6 +58,5 @@ git - send - bugzilla[OPTIONS](--dry - run | &lt;bugid&gt;)&lt;since&gt;[..&lt;u
 <dt> 1.</dt>
 <dd> code [at] istique.net</dd>
 <dl>
-<dt>
-</dt><dd> mailto:code [at] istique.net</dd></dl>
+<dd> mailto:code [at] istique.net</dd></dl>
 </dl>

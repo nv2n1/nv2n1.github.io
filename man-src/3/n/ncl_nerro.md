@@ -4,6 +4,7 @@ name: "ncl_nerro"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-ncl_nerro/"
+description: "NERRO - Referenced by a user to obtain the current value of the internal error flag of SETER."
 ---
 
 NERRO - Referenced by a user to obtain the current value of the internal error flag of SETER. 

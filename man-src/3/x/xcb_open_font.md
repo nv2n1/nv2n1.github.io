@@ -4,6 +4,7 @@ name: "xcb_open_font"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xcb_open_font/"
+description: "xcb_open_font - opens a font"
 ---
 
 xcb_open_font - opens a font

@@ -114,7 +114,7 @@ description: "duplicity – Encrypted incremental backup to local or remote stor
 <p> The interaction between the <code>--archive-dir</code> and the <code>--name</code> options allows for four possible combinations for the location of the archive dir: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>1.</dt>
 <dd> <p> neither specified (default) <br/>
@@ -709,7 +709,7 @@ description: "duplicity – Encrypted incremental backup to local or remote stor
 <p> It uses environment variables for authentification: <code>AZURE_ACCOUNT_NAME</code> (required), <code>AZURE_ACCOUNT_KEY</code> (optional), <code>AZURE_SHARED_ACCESS_SIGNATURE</code> (optional). One of <code>AZURE_ACCOUNT_KEY</code> or <code>AZURE_SHARED_ACCESS_SIGNATURE</code> is required. </p>
 <p> A container name must be a valid DNS name, conforming to the following naming rules: </p>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dt>1.</dt>
 <dd> <p> Container names must start with a letter or number, and can contain only letters, numbers, and the dash (-) character. </p>
@@ -743,7 +743,7 @@ description: "duplicity – Encrypted incremental backup to local or remote stor
 <dd> <p> &quot;some_dir&quot; must already exist in the Dropbox folder. Depending on access token kind it may be: </p>
  </dd>
 <dl>
-<dd>  </dd>
+
 <dl>
 <dd> <p> <code>Full Dropbox:</code> path is absolute and starts from &#8216;Dropbox&#8217; root folder. <br/>
  <code>App Folder:</code> path is related to application folder. Dropbox client will show it in <code>~/Dropbox/Apps/&lt;app-name&gt;</code> </p>
@@ -1010,9 +1010,9 @@ get_refresh_token: True
 <h2>AUTHOR</h2>
 <dl>
 <dt><code>Original Author</code> - Ben Escoto &lt;bescoto [at] stanford.edu&gt; </dt>
-<dd>  </dd>
+
 <dt><code>Current Maintainer</code> - Kenneth Loafman &lt;kenneth [at] loafman.com&gt; </dt>
-<dd>  </dd>
+
 <dt><code>Continuous Contributors</code></dt>
 <dd> <p> Edgar Soldin, Mike Terry </p>
  </dd></dl>

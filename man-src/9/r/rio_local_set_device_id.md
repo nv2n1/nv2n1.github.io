@@ -13,8 +13,7 @@ description: "rio_local_set_device_id – Set the base/extended device id for a 
 <h2>Arguments</h2>
 <p><i>port</i></p>
 <dl>
-<dd>
-</dd><dd>RIO master port</dd></dl>
+<dd>RIO master port</dd></dl>
 <p> <i>did</i></p>
 <dl>
 <dd>Device ID value to be written</dd></dl>
